@@ -131,18 +131,17 @@ final class Pagine: ObservableObject {
     var chatAlto: CGFloat?
     /// 13.9 (19) · issue 24: dove finisce la chat e se la tastiera è aperta (allora la tab si apre sopra la chat, in alto a sinistra).
     var chatBasso: CGFloat?
-    var tastiera = false
-    /// 13.9 (20): la misura della tab a tastiera chiusa (l'ultima calcolata): con la tastiera resta esattamente questa.
-    private var misuraNormale: CGSize?
-    /// 13.9 (23) (il signore, 08:48: «la piccola non è la stessa dimensione con la tastiera»): l'ultima larghezza a tastiera chiusa.
-    /// La piccola con la tastiera prende questa (come la piccola senza tastiera), non la più larga mai vista.
-    private var larghezzaNormale: CGFloat?
-    /// 13.9 (24) (il signore, 09:23: «ancora non è della stessa dimensione»): la larghezza esatta della piccola nella schermata
-    /// principale, l'ultima volta che si è vista lì (ricordata anche fra un avvio e l'altro): la piccola con la tastiera è questa, punto.
-    private var larghezzaPiccolaCasa: CGFloat? = {
-        let w = UserDefaults.standard.double(forKey: "tabBassaPiccolaLarga")
-        return w > 0 ? CGFloat(w) : nil
+    var tastiera = false { didSet { if tastiera != oldValue { tastieraCambiata = Date() } } }
+    /// 13.9 (25) (il signore, 29 nov 00:33: «la tab bassa aperta in tastiera è diversa da quella aperta in home: voglio siano
+    /// identiche»): UNA misura sola, quella della schermata principale presa solo a schermata ferma (tastiera chiusa da almeno
+    /// 1 s: mai durante lo scorrimento della tastiera e del reattore). Con la tastiera la tab, grande o piccola, ha esattamente questa misura.
+    /// Prima (13.9 (20)–(24)) la grande prendeva la più grande mai vista (cresceva soltanto: un calcolo di passaggio la gonfiava
+    /// per sempre) e la piccola un'altra misura salvata anche durante il passaggio. Ricordata anche fra un avvio e l'altro.
+    private var misuraCasa: CGSize? = {
+        let w = UserDefaults.standard.double(forKey: "tabBassaCasaW"), h = UserDefaults.standard.double(forKey: "tabBassaCasaH")
+        return w > 0 && h > 0 ? CGSize(width: w, height: h) : nil
     }()
+    private var tastieraCambiata = Date.distantPast
     /// Dove sta la tab adesso e dove i suoi tre tasti (un tocco fuori la rimpicciolisce; sui tasti fanno solo il loro).
     var rett: CGRect = .zero
     var rettTasti: CGRect = .zero
@@ -180,9 +179,9 @@ final class Pagine: ObservableObject {
         // la tastiera è chiusa, punto»): con la tastiera la tab ha ESATTAMENTE la misura che ha a tastiera chiusa (l'ultima misurata
         // lì) e sta in basso a sinistra, appoggiata al fondo della chat. FILO non cambia. Come il mockup (Telefono v19)
         if tastiera, let a = chatAlto {
-            let m = misuraNormale ?? CGSize(width: max(90, rigaMin, 212), height: 134 + 30)
+            let m = misuraCasa ?? CGSize(width: max(90, rigaMin, 212), height: 134 + 30)
             let fondo = chatBasso ?? (a + 200)
-            return CGRect(x: S, y: (fondo - m.height).rounded(), width: m.width, height: m.height)
+            return CGRect(x: S, y: (fondo - m.height).rounded(), width: max(m.width, rigaMin), height: m.height)
         }
         // 13.8 (il signore, 22 nov: «la tab bassa si muove a caso»): la riga sotto lo stato (TelemetriaHUD) cambia ogni 2,5 s e
         // ha lunghezze diverse; la tab la seguiva e si allargava e stringeva. Ora si ferma prima della più lunga (MEMORIA SINCRONIZZATA
@@ -204,12 +203,13 @@ final class Pagine: ObservableObject {
         let alto = (colonna.max().map { $0 + 4 } ?? giu - 112) - 10 - 30
         let h = min(134 + 30, giu - alto)
         let z = CGRect(x: S, y: alto.rounded(), width: max(90, rigaMin, (destra - S).rounded()), height: max(Pagine.altaPiccola, h.rounded()))
-        // 13.9 (20): con la tastiera la tab tiene questa misura. 13.9 (21) (il signore, 05:49: «con la tastiera la tab alta grande e
-        // la bassa torna piccola: devono convivere entrambe grandi»): la misura cresce soltanto, come la riga di stato. Mentre la
-        // tastiera si chiude la chat è ancora in alto e un calcolo di passaggio dava una tab piccola, che poi restava con la tastiera
-        let m = misuraNormale ?? .zero
-        misuraNormale = CGSize(width: max(m.width, z.width), height: max(m.height, z.height))
-        larghezzaNormale = z.width
+        // 13.9 (25): la misura per la tastiera si prende solo a schermata ferma (tastiera chiusa da 1 s, stato o telemetria
+        // al loro posto): mentre la tastiera si chiude la chat è ancora in alto e il calcolo di passaggio è sbagliato
+        if !tastiera, !sinistre.isEmpty, chatAlto != nil, Date().timeIntervalSince(tastieraCambiata) > 1, misuraCasa != z.size {
+            misuraCasa = z.size
+            UserDefaults.standard.set(Double(z.width), forKey: "tabBassaCasaW")
+            UserDefaults.standard.set(Double(z.height), forKey: "tabBassaCasaH")
+        }
         return z
     }
 
@@ -217,19 +217,13 @@ final class Pagine: ObservableObject {
     func posto() -> CGRect {
         let z = zona()
         // 13.9 (20): con la tastiera anche la piccola sta appoggiata al fondo della chat
+        // 13.9 (25): la piccola è sempre larga esattamente come la grande dello stesso momento (con la tastiera: la misura di casa)
         if piccola, tastiera {
-            // 13.9 (24): esattamente la larghezza della piccola nella schermata principale (l'ultima vista lì)
-            let w = larghezzaPiccolaCasa ?? zonaPiccola?.width ?? larghezzaNormale ?? z.width
-            return CGRect(x: z.minX, y: z.maxY - Pagine.altaPiccola, width: max(w, rigaMin), height: Pagine.altaPiccola)
+            return CGRect(x: z.minX, y: z.maxY - Pagine.altaPiccola, width: z.width, height: Pagine.altaPiccola)
         }
         if piccola {
             let zp = zonaPiccola ?? CGRect(x: z.minX, y: z.minY, width: z.width, height: Pagine.altaPiccola)
-            let w = max(zp.width, rigaMin)
-            if larghezzaPiccolaCasa != w {                                        // 13.9 (24): la sua misura, per la tastiera
-                larghezzaPiccolaCasa = w
-                UserDefaults.standard.set(Double(w), forKey: "tabBassaPiccolaLarga")
-            }
-            return CGRect(x: zp.minX, y: zp.minY, width: w, height: zp.height)   // revisione 13.8 (6): anche piccola, i tasti dentro
+            return CGRect(x: zp.minX, y: zp.minY, width: max(z.width, rigaMin), height: zp.height)   // revisione 13.8 (6): i tasti dentro
         }
         return z
     }
@@ -281,9 +275,7 @@ final class Pagine: ObservableObject {
         guard su, avvio == nil, chiusura == nil, piccola != si else { return }
         if si {
             let z = zona()
-            // 13.9 (23): stretta con la tastiera, la larghezza è quella a tastiera chiusa (come la piccola di sempre)
-            let w = tastiera ? (larghezzaPiccolaCasa ?? larghezzaNormale ?? z.width) : z.width
-            zonaPiccola = CGRect(x: z.minX, y: z.minY, width: w, height: Pagine.altaPiccola)
+            zonaPiccola = CGRect(x: z.minX, y: z.minY, width: z.width, height: Pagine.altaPiccola)
         }
         withAnimation(.timingCurve(0.2, 0.8, 0.2, 1, duration: 0.25)) { piccola = si }
     }
@@ -297,7 +289,7 @@ final class Pagine: ObservableObject {
             try? await Task.sleep(for: .milliseconds(450))
             guard self.su, self.piccola, self.zonaPiccola == nil else { return }
             let z = self.zona()
-            self.zonaPiccola = CGRect(x: z.minX, y: z.minY, width: self.larghezzaNormale ?? z.width, height: Pagine.altaPiccola)
+            self.zonaPiccola = CGRect(x: z.minX, y: z.minY, width: z.width, height: Pagine.altaPiccola)
         }
     }
 
