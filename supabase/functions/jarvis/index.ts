@@ -3180,8 +3180,10 @@ const RICHIESTA_LUNGA = /(spieg|come funziona|nel dettaglio|nei dettagli|dettagl
 /// v156 (prove sui dialoghi del 25 nov): la regola della lunghezza ripetuta subito prima della frase del signore viene rispettata molto
 /// di più che solo nelle istruzioni (Sonnet scriveva due paragrafi anche con la regola ferrea scritta in alto). Non nel briefing.
 /// 27 nov (issue 21): la misura del turno quando il signore manda più foto insieme (sostituisce MISURA_TURNO, che diceva «al massimo tre frasi»).
+/// 29 nov (dialogo 18:29–18:43, il signore: «che mi dici del resto del messaggio»): con più argomenti nella stessa frase ne teneva uno
+/// solo (la cassa di Dolly Noire, Bea, l'Apple Watch, le chiavi caduti). Ora una frase breve per ciascun argomento, in ordine.
 const misuraFotoInsieme = (n: number) => `[Come rispondere adesso: a voce, una frase (al massimo due) per ciascuna delle ${n} foto, TUTTE e ${n}, in ordine («La prima…», «La seconda…»…), niente paragrafi né righe vuote; per questa risposta è la misura giusta, non troppo lunga]`;
-const MISURA_TURNO = "[Come rispondere adesso: a voce, una o due frasi, al massimo tre; niente paragrafi né righe vuote; niente spiegazioni di come funzioni tu; niente formule d'attesa («Con calma, ci sono», «Mi dica pure»); se il signore chiede una spiegazione vera o un testo da scrivere, vale quello che chiede]";
+const MISURA_TURNO = "[Come rispondere adesso: a voce, una o due frasi, al massimo tre; se nella sua frase il signore tocca più argomenti diversi (es. la serata, Bea e un lavoro), una frase breve per CIASCUNO, tutti, nell'ordine in cui li ha detti, anche se così supera le tre frasi: nessun argomento lasciato cadere; niente paragrafi né righe vuote; niente spiegazioni di come funzioni tu; niente formule d'attesa («Con calma, ci sono», «Mi dica pure»); se il signore chiede una spiegazione vera o un testo da scrivere, vale quello che chiede]";
 
 /// 25 nov (v153): il momento della giornata in parole, dall'ora di Roma.
 function momentoDelGiorno(h: number, m: number): string {
