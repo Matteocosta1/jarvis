@@ -2730,6 +2730,7 @@ final class Jarvis: NSObject, ObservableObject {
             messaggi[i].testo = TagVoce.togli(grezzo, inCorso: true)     // in chat senza i toni della voce
         }
         stato = nil
+        if misuraTurno == id { TempiVoce.segna("ms_parola") }             // 13.9 (26)
         accodaVoce(pezzo, di: id)                                         // la voce li riceve tutti
     }
 
@@ -2868,6 +2869,7 @@ final class Jarvis: NSObject, ObservableObject {
         u.rate = AVSpeechUtteranceDefaultSpeechRate * 1.03
         u.volume = Jarvis.volumeVoce                   // «sbatti»: sottovoce
         let chiave = ObjectIdentifier(u)
+        if let risposta, risposta == misuraTurno { TempiVoce.primaFrase(chiave) }   // 13.9 (26)
         inCoda.insert(chiave)
         frasiVive[chiave] = u
         if let risposta { frasiRisposta[chiave] = (risposta, frase) }
@@ -3807,6 +3809,7 @@ final class VoceCloud: NSObject {
     private var fermaDa: Date?                 // da quando è fermo ad aspettare
     private var fermoTotale: TimeInterval = 0  // quanto è stato fermo in tutto (la fine di una frase in streaming non si anticipa)
     private var datiLettore: Data?             // l'audio della frase già pronta che sta suonando (per ripartire dall'inizio della parola)
+    private var chiaveInSuono: ObjectIdentifier?   // 13.9 (26): la frase che sta per suonare (per i tempi della prima frase)
     private var flussoAttivo = false           // una frase in streaming suona nel motore: la ripresa la fa `suonaFlusso`
     private var riavvolgi: Bool?               // ripresa chiesta a `suonaFlusso` (true: dall'ultima pausa della frase, dopo «Dicevo…»)
     private static let sfumaFerma = 0.06
@@ -4036,18 +4039,21 @@ final class VoceCloud: NSObject {
         let token = Portachiavi.leggi()
         let id = Impostazioni.idVoceCloud
         let url = URL(string: Impostazioni.indirizzo)
+        let k = ObjectIdentifier(u)                                    // 13.9 (26): per i tempi della prima frase
         let audio = Task { [weak self] () async -> Sorgente? in
             guard let url, let self else { return nil }
+            TempiVoce.segna("ms_voce_coda", per: k)
             // 12 nov (E1): la prima frase della risposta anticipata si stava già preparando: si aspetta quella, non se ne chiede un'altra
-            if prima == nil, let inArrivo = self.preparazioni[testo] { await inArrivo.value }
+            if prima == nil, let inArrivo = self.preparazioni[testo] { await inArrivo.value; TempiVoce.segna("ms_voce_preparata", per: k) }
             // le frasi già dette una volta sono in cache: partono subito, senza rete e senza consumare credito
-            if prima == nil, let pronta = CacheVoce.leggi(testo, id: id) { return .intero(pronta) }
+            if prima == nil, let pronta = CacheVoce.leggi(testo, id: id) { TempiVoce.segna("ms_voce_cache", per: k); return .intero(pronta) }
             // al massimo 2 frasi scaricate insieme: ElevenLabs ne accetta poche in parallelo,
             // e se si esagera alcune frasi tornano con la voce dell'iPhone (voce che cambia a metà)
             while self.inDownload >= 2 && !Task.isCancelled { try? await Task.sleep(for: .milliseconds(60)) }
             if Task.isCancelled { return nil }
             self.inDownload += 1
             // in streaming: la voce comincia mentre ElevenLabs sta ancora generando il resto della frase
+            TempiVoce.segna("ms_voce_chiesta", per: k)
             let a = VoceCloud.avviaFlusso(testo, id: id, url: url, token: token, prima: prima)
             self.flussi.append(a)
             Task { @MainActor [weak self] in
@@ -4058,7 +4064,9 @@ final class VoceCloud: NSObject {
                 if let codice = a.codiceErrore, codice == 503 || codice == 401 { self.sospesaFino = Date().addingTimeInterval(300) }
                 if prima == nil, let d = a.perCache() { CacheVoce.salva(d, testo: testo, id: id) }   // la prossima volta parte dalla cache
             }
-            switch await a.attendiInizio() {
+            let inizioVoce = await a.attendiInizio()
+            TempiVoce.segna("ms_voce_risposta", per: k)
+            switch inizioVoce {
             case .pcm: return .flusso(a)
             case .intero:
                 await a.attendiFine()
@@ -4116,6 +4124,8 @@ final class VoceCloud: NSObject {
             // 13 nov: fermo ad aspettare il signore (fra una frase e l'altra): la frase dopo parte solo quando riprende
             while g == generazione, esitazione != .no { try? await Task.sleep(for: .milliseconds(30)) }
             guard g == generazione else { return }
+            chiaveInSuono = ObjectIdentifier(p.frase)                // 13.9 (26)
+            TempiVoce.segna("ms_voce_pronta", per: chiaveInSuono)
             iniziaFrase?(ObjectIdentifier(p.frase))
             var detta = false
             switch sorgente {
@@ -4177,6 +4187,7 @@ final class VoceCloud: NSObject {
         }
         guard g == generazione else { return true }
         guard a.quanti >= 2, let pronto = preparaMotore(frequenza) else { return false }
+        TempiVoce.segna("ms_suono_vero", per: chiaveInSuono)       // 13.9 (26): il motore suona (il primo pezzo segue subito)
         let (m, n, formato) = pronto
         flussoAttivo = true
         defer { if g == generazione { flussoAttivo = false } }
@@ -4321,7 +4332,7 @@ final class VoceCloud: NSObject {
         return await withCheckedContinuation { (c: CheckedContinuation<Bool, Never>) in
             attesa = c
             attuale = ObjectIdentifier(p)
-            if !p.play() { rilascia(false) }
+            if !p.play() { rilascia(false) } else { TempiVoce.segna("ms_suono_vero", per: chiaveInSuono) }   // 13.9 (26)
         }
     }
 
@@ -4873,6 +4884,9 @@ extension Jarvis {
     /// Comincia la misura di un turno detto a voce: da quando il signore ha smesso di parlare al primo suono della risposta.
     fileprivate func iniziaMisura(id: UUID, fineVoce: Date?, anticipo esitoAnticipo: String) {
         guard let fineVoce else { misuraDa = nil; misuraTurno = nil; return }
+        // 13.9 (26): i passi della voce del turno di prima vanno con i suoi tempi; da qui si misurano quelli di questo
+        let vecchi = TempiVoce.parti()
+        if var t = tempiDaMandare, !vecchi.isEmpty { for (nome, ms) in vecchi where t[nome] == nil { t[nome] = ms }; tempiDaMandare = t }
         misuraDa = fineVoce
         misuraTurno = id
         misura = ["esito": "voce", "chiusura": motivoChiusura.isEmpty ? "altro" : motivoChiusura, "riavvii": riavviiAscolto,
