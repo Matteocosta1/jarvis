@@ -58,6 +58,15 @@ Punto fermo: la conversazione era perfetta prima della modifica del volume (403c
 Dopo la 8.0 (5), se il dialogo va, si rimettono uno alla volta: volume all'avvio, comandi LiDAR/Sentinella/Wiretap,
 comandi Allenatore/Interprete/rapidi — una build per pezzo, provata ogni volta.
 
+## ⭐ CERVELLO DI RIFERIMENTO — «il migliore che abbiamo mai fatto» (Alessandro, 29 nov 2026 19:44: «salviamolo, facciamo sì che da ogni cambiamento si possa tornare a questo»)
+
+- **jarvis versione 181**, sha256 `0f8a33f9cc1ab7e14392c8a4fc0acce08c6e9e7616f6f6793120edb74abfd53d`
+- **jarvis-briefing versione 50**, sha256 `25ee3928c70080333b689382fb8e4069c544f031889bcdb982e9a0cf80492da2`
+- Fissati due volte: nel commit **`ed80e5d8bafa2df418ada01e656d500922eff166`** (non cambia mai) e in copia in `supabase/riferimento/cervello-migliore-29nov/` (jarvis/index.ts e jarvis-briefing/index.ts, stesse impronte). L'etichetta git non si può creare da qui: il proxy della sessione la rifiuta (403).
+- **Per tornarci** (sempre con il via del signore): jarvis-deploy `?funzione=jarvis&da=github&ref=ed80e5d8bafa2df418ada01e656d500922eff166&sha=0f8a33f9cc1ab7e14392c8a4fc0acce08c6e9e7616f6f6793120edb74abfd53d`, poi lo stesso con `funzione=jarvis-briefing&sha=25ee3928c70080333b689382fb8e4069c544f031889bcdb982e9a0cf80492da2`. La prova generale vale anche per il ritorno.
+- Ogni cambiamento futuro al cervello si confronta con questo: se un dialogo peggiora, si torna qui.
+- Fuori da git restano i segreti di Supabase (chiavi e interruttori come ANTICIPO, SFORZO, MODELLO_*): al 29 nov non sono stati toccati.
+
 ## Stato al 25 ott 2026, 03:15 (passaggio a una chat nuova)
 
 - **Rami:** app su `claude/build-23` (il ramo del suo Xcode; `claude/build-24` uguale) · cervello vivo = `jarvis` **v113** da `claude/decisioni-cervello` @ 86ed032 (sha256 index.ts ab6e8b2b…), tabella `jarvis_arbitro` creata · `jarvis-briefing` v21 · archivio del codice della 23: `claude/archivio-9.0-23`.
