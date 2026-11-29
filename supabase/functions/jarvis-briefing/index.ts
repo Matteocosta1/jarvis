@@ -202,6 +202,7 @@ Rispondi SOLO con un array JSON di al massimo 3 oggetti: {"titolo": "la novità 
   const messaggi: any[] = [{ role: "user", content: `OGGI: ${oraLeggibile(new Date().toISOString())}\n\nGIÀ DETTE:\n${giaDette}\n\nCerca le novità di oggi per lui.` }];
   const uso = { in: 0, cache: 0, scrittura: 0, out: 0, ricerche: 0 };
   let finale: any = null;
+  const query: string[] = [];                                  // 29 nov: le ricerche fatte, per capire perché mancano i graffiti
   for (let giro = 0; giro < 3; giro++) {                       // «pause_turn»: le ricerche lunghe si riprendono, al massimo 3 volte
     const r = await fetch("https://api.anthropic.com/v1/messages", {
       method: "POST", signal: AbortSignal.timeout(110_000),
@@ -218,11 +219,12 @@ Rispondi SOLO con un array JSON di al massimo 3 oggetti: {"titolo": "la novità 
     uso.in += u.input_tokens ?? 0; uso.cache += u.cache_read_input_tokens ?? 0; uso.scrittura += u.cache_creation_input_tokens ?? 0;
     uso.out += u.output_tokens ?? 0; uso.ricerche += u.server_tool_use?.web_search_requests ?? 0;
     finale = d;
+    for (const c of d.content ?? []) if (c?.type === "server_tool_use" && c?.input?.query) query.push(String(c.input.query).slice(0, 120));
     if (d.stop_reason !== "pause_turn" || uso.ricerche >= RICERCHE_MAX) break;
     messaggi.push({ role: "assistant", content: d.content });
   }
   await db.from("jarvis_consumi").insert({ servizio: "novita", modello: MODELLO_NOVITA, token_in: uso.in, token_cache: uso.cache,
-    token_cache_scrittura: uso.scrittura, token_out: uso.out, esito: finale?.stop_reason ?? null, app: { ricerche: uso.ricerche } }).then(() => {}, () => {});
+    token_cache_scrittura: uso.scrittura, token_out: uso.out, esito: finale?.stop_reason ?? null, app: { ricerche: uso.ricerche, query } }).then(() => {}, () => {});
   const out = (finale?.content ?? []).filter((b: any) => b.type === "text").map((b: any) => b.text).join("").trim();
   const a = out.lastIndexOf("[", out.indexOf("{") >= 0 ? out.indexOf("{") : out.length), b = out.lastIndexOf("]");
   let trovate: any[] = [];
@@ -665,13 +667,13 @@ Deno.serve(async (req) => {
   try {
     // 26 nov: le novità del giro di stanotte, se ci sono: il cervello le dice con le sue parole, in una frase in più
     const novita = await novitaDaDire().catch(() => []);
-    const conNovita = novita.length
-      ? " In più, con parole tue e in una sola frase, digli le novità trovate stanotte per lui (lascia fuori quelle che non ti sembrano all'altezza): " +
-        novita.map((n) => n.titolo + (n.perche ? ` (${n.perche})` : "")).join("; ") + "."
-      : "";
+    // 29 nov: le novità ora sono nei dati del briefing del cervello (le legge anche il briefing chiesto a voce): qui solo l'invito
+    const conNovita = novita.length ? " Digli anche le novità trovate stanotte per lui (sono nei dati del briefing)." : "";
     // 27 nov: Instagram delle ultime 24 ore (commenti, tag, follower), se la chiave della sezione Social c'è
     const ig = await instagramDaDire().catch((e) => { console.error("instagram nel briefing:", (e as Error).message); return ""; });
-    const conIg = ig ? ` Poi, in una sola frase, Instagram: nomina prima gli account importanti (più di 10.000 follower) che hanno commentato o l'hanno taggato, poi i numeri; se non ci sono account importanti, solo i numeri in mezza frase. Dati: ${ig}` : "";
+    // 29 nov: Instagram si lascia al cervello (jarvis_cache), così lo dice anche il briefing chiesto a voce fino a sera
+    if (ig) await db.from("jarvis_cache").upsert({ chiave: "briefing_instagram", valore: { testo: ig }, aggiornato: new Date().toISOString() }).then(() => {}, () => {});
+    const conIg = ig ? " Poi Instagram (è nei dati del briefing)." : "";
     const testoCervello = await chiediAlCervello(
       "Buongiorno Jarvis. Preparami il briefing del mattino per una notifica sul telefono: meteo di oggi a Milano, email importanti arrivate da ieri sera, " +
       `note aperte o in scadenza, prossima serata se nota. Al massimo ${["quattro", "cinque", "sei"][(novita.length ? 1 : 0) + (ig ? 1 : 0)]} frasi brevi, da maggiordomo al mattino, senza elenchi. ` +
