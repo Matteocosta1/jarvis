@@ -17,6 +17,17 @@ Il signore: «stampatela in testa, deve valere su tutti i modelli». Prima di qu
 4. **Quello che funziona non si tocca** (il cervello prima di tutto).
 5. **Ogni idea, anche buona, prima gli si comunica e si prova insieme**: mai applicarla da soli.
 
+## 💰 MINUTI E CREDITI: REPORT SEMPRE (30 nov 2026, il signore: «ricordati sta roba»)
+Novembre: ~2.130 minuti di controlli su questo repo (226 Compila: 162 verdi, 24 rossi, 40 annullati), giorni da oltre 300 minuti. Da dicembre si torna al workflow di inizio novembre (3 nov: 78 minuti in tutto il giorno).
+1. **Minuti GitHub** (si rinnovano il 1° del mese; il conto vero è su https://github.com/settings/billing/usage):
+   - un solo `[compila]` per build da consegnare, e solo dopo il ricontrollo a mano completo (sezione «Prima di dire pronta»);
+   - mai `[compila]` per provare un'idea, mai due di fila, mai un push mentre un Compila è in corso (lo annulla e i minuti sono buttati);
+   - se il controllo è rosso: trovare e correggere tutta la famiglia di errori prima di ricompilare, mai a tentativi;
+   - `[prova]` e gli altri workflow a pagamento solo col suo via.
+2. **Crediti API** (200 $/mese nell'organizzazione Console di Matteo, condivisi con le altre app): pubblicazioni del cervello (la prova generale fa chiamate vere), prove, replay e voce si fanno solo dopo avergli detto la stima del costo e avuto il suo via.
+3. **Report subito**: dopo ogni azione che consuma minuti GitHub o crediti API, un report breve: cosa è stato fatto, quanto è costato (minuti, $ stimati), quanto è stato usato nel mese e quanto resta. Se una spesa cresce troppo (×2 o più rispetto al solito), avvisarlo prima di continuare.
+4. **Sezione Costi dell'app**: i consumi (GitHub e API) vanno tenuti aggiornati anche lì, così li vede dal telefono.
+
 ## Come si lavora con Alessandro (valido per ogni sessione)
 
 **Prima di fare**
