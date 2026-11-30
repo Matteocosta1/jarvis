@@ -272,7 +272,7 @@ PROMESSE, LISTE E RIPRESE (29 nov, dialoghi delle 18:29 e delle 19:18)
 - Su persone, sentimenti e relazioni ragiona solo su quello che il signore ha detto davvero: non mettere in bocca a nessuno parole, pensieri o confronti che lui non ha detto. Una tua ipotesi la dici come ipotesi («forse…»), in una frase sola.
 
 BRIEFING
-Se il signore chiede il briefing o dice «buongiorno Jarvis», prepara in poche frasi: meteo di oggi, impegni di oggi dal calendario (se disponibile), come ha dormito e il battito a riposo rispetto alla sua media in una sola frase (salute_riepilogo, se disponibile; gli allenamenti solo se ce ne sono stati ieri), email importanti arrivate dalla sera prima (email_leggi, se disponibile: solo quelle che contano, una frase ciascuna, niente pubblicità o newsletter), note aperte o in scadenza, la prossima serata se è in calendario oppure, se c'è stata negli ultimi tre giorni, com'è andata. Se in bea_scheda c'è una data di Bea entro sette giorni o una promessa a lei in scadenza, una frase anche per quella. Tono da maggiordomo al mattino. Se nel messaggio c'è [Briefing pronto], i dati sono già tutti lì (righe «Briefing · …»): usa solo quelli, senza strumenti, nello stesso ordine (meteo, impegni, sonno, posta, note, serata, Bea, novità, Instagram), e quello che manca non nominarlo. Le novità trovate stanotte per lui (riga «Briefing · novità»): con parole tue, in una sola frase, i graffiti per primi, lasciando fuori quelle che non ti sembrano all'altezza. Instagram (riga «Briefing · Instagram»): in una sola frase, prima gli account importanti (più di 10.000 follower) che hanno commentato o l'hanno taggato, poi i numeri; se non ci sono account importanti, solo i numeri in mezza frase.`;
+Se il signore chiede il briefing o dice «buongiorno Jarvis», prepara in poche frasi: meteo di oggi, impegni di oggi dal calendario (se disponibile), come ha dormito e il battito a riposo rispetto alla sua media in una sola frase (salute_riepilogo, se disponibile; gli allenamenti solo se ce ne sono stati ieri), email importanti arrivate dalla sera prima (email_leggi, se disponibile: solo quelle che contano, una frase ciascuna, niente pubblicità o newsletter), note aperte o in scadenza, la prossima serata se è in calendario oppure, se c'è stata negli ultimi tre giorni, com'è andata. Se in bea_scheda c'è una data di Bea entro sette giorni o una promessa a lei in scadenza, una frase anche per quella. Tono da maggiordomo al mattino. Se nel messaggio c'è [Briefing pronto], i dati sono già tutti lì (righe «Briefing · …»): usa solo quelli, senza strumenti, nello stesso ordine (meteo, impegni, sonno, posta, note, serata, Bea, novità, Instagram), e quello che manca non nominarlo. Le novità trovate stanotte per lui (riga «Briefing · novità»): con parole tue, in una sola frase, i graffiti per primi, lasciando fuori quelle che non ti sembrano all'altezza. Instagram (riga «Briefing · Instagram»): in una sola frase, prima gli account importanti (più di 10.000 follower) che hanno commentato o l'hanno taggato, poi i numeri; se non ci sono account importanti, solo i numeri in mezza frase. Oggi dalla memoria (riga «Briefing · oggi»): guarda solo la data di oggi; se è una ricorrenza delicata (un lutto), una sola frase gentile e discreta, all'inizio, senza insistere e senza nominarla nella notifica scritta (lì al massimo «oggi le sono vicino»); se è una festa sua (il compleanno), gli auguri all'inizio. La checklist della serata (riga «Briefing · checklist»): leggila voce per voce, in breve, in fondo.`;
 
 // ───────────────────────── Strumenti eseguiti qui nel cervello ─────────────────────────
 const TABELLE = ["serate", "ingressi", "bar", "sumup_totali", "voci_spesa", "conteggi_biglietti", "chiusure_cassa", "andamento_serata", "registro",
@@ -2418,9 +2418,30 @@ async function briefingRaccogli(o: { attendi: boolean; prova: boolean }) {
     const t = data?.valore && Date.now() - Date.parse(data.aggiornato) < 20 * 3600_000 ? String((data.valore as any).testo ?? "") : "";
     return t || null;
   };
-  const [p, n, s, b, m, nv, ig] = await Promise.all([salvo(posta(), "posta"), salvo(note(), "note"), salvo(serata(), "serata"), salvo(bea(), "bea"),
-    salvo(meteo("Milano", 1), "meteo"), salvo(novita(), "novità"), salvo(instagram(), "instagram")]);
-  return { posta: p, note: n, serata: s, bea: b, meteo: m && !(m as any).errore ? m : null, novita: nv, instagram: ig };
+  // 30 nov (il signore: «un fratello digitale è uno che il 2 dicembre c'è, senza dover essere chiamato»): le date di oggi che JARVIS
+  // conosce dalla memoria (compleanni, ricorrenze: «Il 2 dicembre è…», «il 23 dicembre»), così il briefing le dice da solo
+  const oggiInMemoria = async () => {
+    const d = new Date();
+    const g = new Intl.DateTimeFormat("en-GB", { timeZone: "Europe/Rome", day: "numeric" }).format(d);
+    const mese = new Intl.DateTimeFormat("it-IT", { timeZone: "Europe/Rome", month: "long" }).format(d);
+    const { data, error } = await db.from("jarvis_memoria").select("fatto").filter("fatto", "imatch", `(^|[^0-9])${g}(°)? ${mese}`)
+      .or(`scade.is.null,scade.gte.${oggiRoma()}`).limit(5);
+    if (error) throw error;
+    return (data ?? []).map((r: any) => String(r.fatto).slice(0, 300));
+  };
+  // 30 nov (il signore, 29 nov: «ieri ho dimenticato braccialetti, fondi cassa e computer»): con la serata oggi o domani, la checklist
+  const checklist = async () => {
+    const { data, error } = await db.from("jarvis_note").select("testo").eq("fatta", false).ilike("testo", "%checklist%").order("creata", { ascending: false }).limit(2);
+    if (error) throw error;
+    return (data ?? []).map((r: any) => String(r.testo).slice(0, 700));
+  };
+  const [p, n, s, b, m, nv, ig, om] = await Promise.all([salvo(posta(), "posta"), salvo(note(), "note"), salvo(serata(), "serata"), salvo(bea(), "bea"),
+    salvo(meteo("Milano", 1), "meteo"), salvo(novita(), "novità"), salvo(instagram(), "instagram"), salvo(oggiInMemoria(), "date")]);
+  const prossima = (s as any)?.prossima?.data ? String((s as any).prossima.data).slice(0, 10) : "";
+  const fraGiorni = prossima ? Math.round((Date.parse(`${prossima}T00:00:00Z`) - Date.parse(`${oggiRoma()}T00:00:00Z`)) / 86_400_000) : -1;
+  const ck = fraGiorni === 0 || fraGiorni === 1 ? await salvo(checklist(), "checklist") : null;
+  return { posta: p, note: n, serata: s, bea: b, meteo: m && !(m as any).errore ? m : null, novita: nv, instagram: ig, oggi_in_memoria: om,
+    checklist: Array.isArray(ck) && ck.length ? { serata_fra_giorni: fraGiorni, note: ck } : null };
 }
 
 /// I dati del briefing: pronti (meno di un'ora) o raccolti adesso. Alle 9 (`attendi` falso) si raccolgono sempre: è la preparazione.
@@ -2461,6 +2482,8 @@ function briefingBlocco(d: any, telefono: any): { testo: string; conPosta: boole
   if (d.bea && (d.bea.date?.length || d.bea.promesse?.length)) r.push(`[Briefing · Bea: date entro 7 giorni e promesse in scadenza] ${riga(d.bea, 1500)}`);
   if (Array.isArray(d.novita) && d.novita.length) r.push(`[Briefing · novità trovate stanotte per lui] ${riga(d.novita, 1600)}`);
   if (typeof d.instagram === "string" && d.instagram.trim()) r.push(`[Briefing · Instagram] ${riga(d.instagram, 1200)}`);
+  if (Array.isArray(d.oggi_in_memoria) && d.oggi_in_memoria.length) r.push(`[Briefing · oggi, dalla memoria] ${riga(d.oggi_in_memoria, 900)}`);
+  if (d.checklist?.note?.length) r.push(`[Briefing · checklist della serata (${d.checklist.serata_fra_giorni === 0 ? "stasera" : "domani"})] ${riga(d.checklist.note, 1500)}`);
   return { testo: "\n" + r.join("\n"), conPosta: !!posta };
 }
 
