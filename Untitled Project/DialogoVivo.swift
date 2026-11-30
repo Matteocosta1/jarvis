@@ -124,6 +124,11 @@ final class RitmoSignore {
     /// Era stato tagliato: la prossima volta un po' più di pazienza.
     func ripresa() { cambia(fattore + 0.08) }
 
+    /// 30 nov sera (il signore: «non mi tagliare mentre ti parlo»): l'ha detto lui, quindi vale tre riprese. Serve perché quando
+    /// JARVIS ha già risposto, il seguito della frase tagliata arriva come frase nuova e `ripresa()` non scatta mai
+    /// (quella sera il fattore è rimasto a 1 per tutto il dialogo).
+    func lamentato() { cambia(fattore + 0.24) }
+
     /// Una frase chiusa bene: si torna piano verso i tempi normali.
     func fraseChiusaBene() { cambia(fattore - 0.01) }
 
@@ -269,9 +274,21 @@ nonisolated enum FineFrase {
         let racconto = ["oggi", "ieri", "stamattina", "stasera", "allora", "ascolta", "senti", "praticamente", "sai", "comunque",
                         "quindi", "ti volevo", "volevo", "ti racconto", "ti devo", "devo dirti", "pensavo", "secondo me", "io", "noi",
                         "l'altro giorno", "prima", "aspetta", "scusa"]
-        if guardaRacconto || racconto.contains(where: { frase == $0 || frase.hasPrefix($0 + " ") }) { return 1.8 }
-        if parole.count >= 15 { return 1.6 }                    // discorso lungo: pause di pensiero più probabili
+        // 30 nov sera (il signore, tagliato due volte a metà racconto): 1,8 → 1,95 e 1,6 → 1,95. Resta sotto i 2 s, così
+        // l'intonazione continua a regolarla (`conVoce`): la voce che scende risponde comunque in circa 1,4 s
+        if guardaRacconto || racconto.contains(where: { frase == $0 || frase.hasPrefix($0 + " ") }) { return 1.95 }
+        if parole.count >= 15 { return 1.95 }                   // discorso lungo: pause di pensiero più probabili
         return 1.2
+    }
+
+    /// 30 nov sera: il signore dice che JARVIS lo taglia mentre parla («non mi tagliare», «mi tagli il parlato», «fammi finire»).
+    /// Solo le frasi che parlano del taglio: «tagliami il pane» o «hai finito?» no.
+    static func lamentaTaglio(_ testo: String) -> Bool {
+        let t = " " + parole(testo).joined(separator: " ") + " "
+        let frasi = [" non mi tagliare ", " non tagliarmi ", " mi tagli ", " mi hai tagliato ", " mi stai tagliando ", " mi tagli il parlato ",
+                     " fammi finire ", " lasciami finire ", " non interrompermi ", " non mi interrompere ", " mi interrompi sempre ",
+                     " aspetta che finisco ", " fammi finire di parlare "]
+        return frasi.contains { t.contains($0) }
     }
 
     /// Esitazioni di chi sta cercando le parole: intercalari («ehm», «cioè», «tipo») e parole piccole ripetute di seguito

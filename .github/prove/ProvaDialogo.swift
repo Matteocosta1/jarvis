@@ -35,9 +35,17 @@ struct ProvaDialogo {
         let casi: [(String, Double)] = [
             ("sì sì", 0.6), ("no no", 0.6), ("ok ok", 0.6), ("grazie grazie", 0.6), ("sì", 0.6), ("va bene", 0.6), ("sì, mandala pure", 0.6),
             ("Che ore sono?", 0.7), ("Perché?", 0.7), ("che ore sono", 1.2), ("Gli ho detto che", 2.4), ("ci sono ancora delle delle", 2.4),
-            ("apri il meteo", 0.9), ("Jarvis, apri il meteo", 0.9), ("oggi sono stato a Bari", 1.8), ("fammi pensare", 2.4),
+            ("apri il meteo", 0.9), ("Jarvis, apri il meteo", 0.9), ("oggi sono stato a Bari", 1.95), ("fammi pensare", 2.4),
             ("ciao ciao", 1.2), ("piano piano", 1.2), ("No, aspetta", 2.4), ("che tempo fa domani", 0.8), ("allora,", 2.4),
+            // 30 nov sera: racconto e discorso lungo aspettano 1,95 s (prima 1,8 e 1,6)
+            ("Ho una buona notizia tra poco sta passando Matteo mi porta il sedici pro max così domani cambi casa", 1.95),
         ]
+        let tagli: [(String, Bool)] = [("non mi tagliare mentre ti parlo", true), ("però non mi tagliare, che mi tagli il parlato", true),
+                                       ("fammi finire di parlare", true), ("Jarvis, non interrompermi", true),
+                                       ("tagliami il pane", false), ("hai finito?", false), ("mi taglio i capelli domani", false)]
+        for (frase, atteso) in tagli {
+            controlla(FineFrase.lamentaTaglio(frase) == atteso, "lamenta il taglio «\(frase)» = \(!atteso ? "no" : "sì")")
+        }
         for (frase, attesa) in casi {
             let p = FineFrase.pausa(frase, nomi: nomi)
             controlla(abs(p - attesa) < 0.001, "pausa «\(frase)» = \(p) s (attesa \(attesa))")

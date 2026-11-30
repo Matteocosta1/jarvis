@@ -604,6 +604,11 @@ final class Orecchio {
         let input = motore.inputNode
         // cancellazione dell'eco: il microfono non sente la voce che esce dall'altoparlante
         if !input.isVoiceProcessingEnabled { try input.setVoiceProcessingEnabled(true) }
+        // 30 nov sera (il signore: «si è abbassato il volume mentre parlavi, l'ho dovuto rialzare»): con la cancellazione dell'eco
+        // accesa iOS abbassa da solo gli altri suoni dell'app, e la voce di JARVIS (che suona da un altro lettore) per lui è uno
+        // di quelli. Al minimo non abbassa niente; la cancellazione dell'eco resta com'è (iOS 17+, l'app parte da 17.6)
+        input.voiceProcessingOtherAudioDuckingConfiguration =
+            AVAudioVoiceProcessingOtherAudioDuckingConfiguration(enableAdvancedDucking: false, duckingLevel: .min)
         let formato = input.outputFormat(forBus: 0)
         guard formato.sampleRate > 0, formato.channelCount > 0 else {
             throw NSError(domain: "Orecchio", code: 1, userInfo: [NSLocalizedDescriptionKey: "nessun ingresso audio"])
