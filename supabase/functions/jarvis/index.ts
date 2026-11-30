@@ -3109,7 +3109,7 @@ async function sviluppo() {
     ultimi: [...daGitHub, ...daReport].sort((a, b) => b.t - a.t).slice(0, 6).map(({ t: _t, ...x }) => x),
     api_dollari_mese: r2(mie.reduce((t, r) => t + (Number(r.dollari) || 0), 0)),
     nota: (privato ? "minuti = quelli che GitHub mette in conto (Mac ×10) sui 2.000 inclusi del piano" : "repository pubblico: i controlli non consumano minuti")
-      + (stimati ? `; ${stimati} controlli stimati (durata ×10) perché GitHub non li ha dati` : "") + "; i minuti si rinnovano il 1° del mese, i crediti API il 3",
+      + (stimati ? `; ${stimati} controlli stimati (durata ×10) perché GitHub non li ha dati` : "") + "; i minuti si rinnovano il 1° del mese, i crediti API il 30",
     ...(errore ? { errore_github: errore } : {}) };
   if (!errore) svilMemo = { t: Date.now(), v };
   return v;
