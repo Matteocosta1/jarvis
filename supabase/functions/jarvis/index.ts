@@ -380,7 +380,7 @@ const STRUMENTI_SERVER: any[] = [
     input_schema: { type: "object", properties: { giorni: { type: "number", description: "7-180, default 30" } } } },
   { name: "prodotto_scansiona", description: "Scheda di un prodotto alimentare dal codice a barre (EAN), con i dati aperti di Open Food Facts: nome, marca, voto 0-100 calcolato da JARVIS (eccellente/buono/mediocre/scarso), Nutri-Score, NOVA, additivi con il loro rischio, nutrienti per 100 g, ingredienti, allergeni.",
     input_schema: { type: "object", properties: { codice: { type: "string", description: "il numero del codice a barre" } }, required: ["codice"] } },
-  { name: "costi", description: "Quanto è costato JARVIS in un periodo: il cervello (Claude, per modello, in dollari stimati dai token) e la voce (caratteri letti con ElevenLabs). Per «stamattina», «ieri», «da lunedì», «questo mese»… calcola tu «da» e «a» in ISO 8601 con fuso di Roma partendo dall'ora attuale. Fissi: Supabase Pro 25 $/mese, Apple Developer 99 €/anno. Dà sempre anche lo SVILUPPO del mese (la scheda Costi › SVILUPPO): minuti dei controlli GitHub su soglia 200 (rinnovo il 1° del mese), quanti controlli, verdi, rossi, annullati, e le ultime spese di sviluppo (controlli Compila, pubblicazioni del cervello come «Cervello v191» col loro costo). Usalo per «quanti minuti ho usato/sprecato», «quanti controlli», «quando si rinnova», «parlami di GitHub» nei costi, «quanto è costato il cervello v…» (con «da» = inizio del mese).",
+  { name: "costi", description: "Quanto è costato JARVIS in un periodo: il cervello (Claude, per modello, in dollari stimati dai token) e la voce (caratteri letti con ElevenLabs). Per «stamattina», «ieri», «da lunedì», «questo mese»… calcola tu «da» e «a» in ISO 8601 con fuso di Roma partendo dall'ora attuale. Fissi: Supabase Pro 25 $/mese, Apple Developer 99 €/anno. Dà sempre anche lo SVILUPPO del mese (la scheda Costi › SVILUPPO): minuti GitHub che GitHub mette in conto sui 2.000 inclusi (repository pubblico = gratis; privato: Mac ×10; rinnovo il 1° del mese), quanti controlli, verdi, rossi, annullati, e le ultime spese di sviluppo (controlli Compila, pubblicazioni del cervello come «Cervello v191» col loro costo). Usalo per «quanti minuti ho usato/sprecato», «quanti controlli», «quando si rinnova», «parlami di GitHub» nei costi, «quanto è costato il cervello v…» (con «da» = inizio del mese).",
     input_schema: { type: "object", properties: { da: { type: "string", description: "inizio del periodo, ISO 8601 (es. 2026-10-19T06:00:00+02:00)" }, a: { type: "string", description: "fine del periodo, ISO 8601; se manca, adesso" } }, required: ["da"] } },
   { name: "credito", description: "Il credito delle API di Anthropic che fa funzionare JARVIS (stima dai token consumati, in dollari). azione stato: quanto resta. azione ricarica: il signore ha appena ricaricato «importo» dollari (si somma al residuo). azione saldo: il signore legge dalla Console il saldo esatto «importo» (riparte da lì). azione mensile: il credito incluso nel piano, «importo» dollari al mese che si rinnovano il «giorno» del mese (ogni mese il conto riparte da lì).",
     input_schema: { type: "object", properties: { azione: { type: "string", enum: ["stato", "ricarica", "saldo", "mensile"] }, importo: { type: "number" }, giorno: { type: "integer", description: "solo per mensile: il giorno del mese in cui si rinnova (1-31)" } }, required: ["azione"] } },
@@ -3023,14 +3023,17 @@ async function consumi() {
     fissi: [{ nome: "Supabase Pro", costo: "25 $/mese" }, { nome: "Apple Developer", costo: "99 €/anno" }],
     chiamate_mese: modelli.reduce((a, m) => a + m.chiamate, 0), chiamate_oggi: oggi.reduce((a, m) => a + m.chiamate, 0), modelli,
     caratteri_voce_mese: voceMese.caratteri, caratteri_voce_oggi: voceOggi.caratteri, voce,
-    dal: righe.length ? quando(righe[0].creato) : "", credito: statoCr, giorni, sviluppo: await svilP };
+    dal: righe.length ? quando(righe[0].creato) : "", credito: statoCr, giorni,
+    sviluppo: await svilP.then((sv: any) => sv && !sv.errore_github ? sv : null) };   // GitHub illeggibile: il riquadro sparisce, mai zeri falsi
 }
 
 // ───────── SVILUPPO (30 nov, il signore: «creiamola con massima competenza»): la scheda Costi › SVILUPPO e le domande a voce ─────────
-// Minuti dei controlli GitHub del mese (durata dei workflow non saltati del repository, non il conto fatturato da GitHub: si rinnovano
-// il 1° del mese) + le spese di sviluppo che Claude registra a ogni report (tabella jarvis_sviluppo). Nessun modello chiamato: costo zero.
+// Minuti GitHub del mese come li conta GitHub (30 nov, il signore: «aggiornamento in reale», «controlla bene»): repository pubblico =
+// i controlli non consumano minuti (verificato: billable {}); privato = minuti fatturati di ogni controllo (endpoint timing: Mac ×10,
+// Windows ×2, Linux ×1, ogni job arrotondato al minuto intero) sui 2.000 inclusi del piano GitHub, che si rinnovano il 1° del mese.
+// + le spese di sviluppo che Claude registra a ogni report (tabella jarvis_sviluppo). Nessun modello chiamato: costo zero.
 const REPO_SVILUPPO = Deno.env.get("REPO_SVILUPPO") || "Matteocosta1/jarvis";
-const SOGLIA_MINUTI = Number(Deno.env.get("SOGLIA_MINUTI_GITHUB")) || 200;
+const SOGLIA_MINUTI = Number(Deno.env.get("SOGLIA_MINUTI_GITHUB")) || 2000;   // minuti inclusi nel piano GitHub
 let svilMemo: { t: number; v: any } | null = null;
 /// Una pagina dell'API di GitHub: col token se può, altrimenti come lettura pubblica (il token non ha il permesso Actions).
 async function ghLeggi(q: string) {
@@ -3049,6 +3052,20 @@ async function corseDi(esito: string, giorno: string) {
   return [prima, ...altre].flatMap((d: any) => d?.workflow_runs ?? []);
 }
 const virgola = (n: number, cifre: number) => n.toFixed(cifre).replace(".", ",");
+const MOLTIPLICA: Record<string, number> = { UBUNTU: 1, LINUX: 1, WINDOWS: 2, MACOS: 10 };
+/// I minuti che GitHub mette in conto per una corsa (repository privato): ogni job arrotondato al minuto intero, per il moltiplicatore
+/// del sistema. null se la lettura non riesce (il token non ha il permesso Actions in lettura).
+async function minutiFatturati(id: number): Promise<number | null> {
+  try {
+    const d: any = await gh(`/repos/${REPO_SVILUPPO}/actions/runs/${id}/timing`);
+    if (!d) return null;
+    return Object.entries(d.billable ?? {}).reduce((t: number, [so, b]: [string, any]) => {
+      const molt = MOLTIPLICA[so] ?? 1, lavori: any[] = Array.isArray(b?.job_runs) ? b.job_runs : [];
+      const minuti = lavori.length ? lavori.reduce((m: number, j: any) => m + Math.ceil(num(j.duration_ms) / 60000), 0) : Math.ceil(num(b?.total_ms) / 60000);
+      return t + minuti * molt;
+    }, 0);
+  } catch { return null; }
+}
 const quandoBreve = (iso: unknown) => quando(iso).replace(",", "");
 async function sviluppo() {
   if (svilMemo && Date.now() - svilMemo.t < 10 * 60_000) return svilMemo.v;
@@ -3056,27 +3073,43 @@ async function sviluppo() {
   const g = oggiRoma(), anno = Number(g.slice(0, 4)), mese = Number(g.slice(5, 7));
   const rinnovo = new Intl.DateTimeFormat("it-IT", { timeZone: "Europe/Rome", day: "numeric", month: "short" })
     .format(new Date(Date.UTC(mese === 12 ? anno + 1 : anno, mese % 12, 1, 12)));
-  const [corse, righe] = await Promise.all([
+  const [corse, righe, repo] = await Promise.all([
     Promise.all(["success", "failure", "cancelled", "timed_out"].map((e) => corseDi(e, giorno))).then((l) => l.flat())
       .catch((e) => ({ errore: (e as Error).message })),
     db.from("jarvis_sviluppo").select("creato, tipo, cosa, minuti, dollari").gte("creato", inizio.toISOString()).order("creato", { ascending: false }).limit(20),
+    ghLeggi(`/repos/${REPO_SVILUPPO}`).catch(() => null),
   ]);
   const errore = Array.isArray(corse) ? "" : (corse as any).errore;
   const vere = (Array.isArray(corse) ? corse : []).filter((c: any) => c.run_started_at && new Date(c.run_started_at) >= inizio);
   const durata = (c: any) => Math.max(0, (new Date(c.updated_at).getTime() - new Date(c.run_started_at).getTime()) / 60000);
   const conta = (...esiti: string[]) => vere.filter((c: any) => esiti.includes(c.conclusion)).length;
   const nome = (c: any) => { const v = String(c.display_title ?? "").match(/^\d+\.\d+ \(\d+\)/)?.[0]; return v ? `${c.name} ${v}` : String(c.name); };
-  const daGitHub = vere.map((c: any) => ({ t: new Date(c.run_started_at).getTime(), quando: quandoBreve(c.run_started_at), cosa: nome(c),
-    costo: `${virgola(durata(c), 1)} min`, ko: c.conclusion === "failure" || c.conclusion === "timed_out", esito: c.conclusion }));
+  // pubblico: gratis; privato: i minuti fatturati (le 100 corse più recenti lette da GitHub, le altre e quelle illeggibili stimate)
+  const privato = repo ? !!(repo as any).private : true;
+  const recenti = [...vere].sort((a: any, b: any) => +new Date(b.run_started_at) - +new Date(a.run_started_at));
+  const letti = privato ? await Promise.all(recenti.slice(0, 100).map((c: any) => minutiFatturati(c.id))) : [];
+  let stimati = 0;
+  const fatt = new Map<number, number>(recenti.map((c: any, k: number): [number, number] => {
+    if (!privato) return [c.id, 0];
+    const m = k < letti.length ? letti[k] : null;
+    if (m != null) return [c.id, m];
+    stimati++; return [c.id, Math.ceil(durata(c)) * 10];
+  }));
+  const daGitHub = vere.map((c: any) => { const m = fatt.get(c.id) ?? 0;
+    return { t: new Date(c.run_started_at).getTime(), quando: quandoBreve(c.run_started_at), cosa: nome(c),
+      costo: m > 0 ? `${m} min` : "gratis", ko: c.conclusion === "failure" || c.conclusion === "timed_out", esito: c.conclusion }; });
   const mie = ((righe as any).data ?? []) as any[];
   const daReport = mie.map((r) => ({ t: new Date(r.creato).getTime(), quando: quandoBreve(r.creato), cosa: String(r.cosa),
     costo: r.dollari != null ? `${virgola(Number(r.dollari), 2)} $` : r.minuti != null ? `${virgola(Number(r.minuti), 1)} min` : "", ko: false, esito: String(r.tipo) }));
-  const minuti = Math.round(vere.reduce((t: number, c: any) => t + durata(c), 0));
-  const v = { mese: g.slice(0, 7), repo: REPO_SVILUPPO, minuti, soglia: SOGLIA_MINUTI, oltre: minuti > SOGLIA_MINUTI, controlli: vere.length,
+  const minuti = [...fatt.values()].reduce((t, m) => t + m, 0);
+  const v = { mese: g.slice(0, 7), repo: REPO_SVILUPPO, repository: privato ? "privato" : "pubblico", minuti, soglia: SOGLIA_MINUTI,
+    oltre: minuti > SOGLIA_MINUTI, restano: Math.max(0, SOGLIA_MINUTI - minuti), durata_controlli_minuti: Math.round(vere.reduce((t: number, c: any) => t + durata(c), 0)),
+    controlli: vere.length,
     verdi: conta("success"), rossi: conta("failure", "timed_out"), annullati: conta("cancelled"), rinnovo,
     ultimi: [...daGitHub, ...daReport].sort((a, b) => b.t - a.t).slice(0, 6).map(({ t: _t, ...x }) => x),
     api_dollari_mese: r2(mie.reduce((t, r) => t + (Number(r.dollari) || 0), 0)),
-    nota: "minuti = durata dei controlli GitHub del repository (non il conto fatturato da GitHub); i minuti si rinnovano il 1° del mese, i crediti API il 3",
+    nota: (privato ? "minuti = quelli che GitHub mette in conto (Mac ×10) sui 2.000 inclusi del piano" : "repository pubblico: i controlli non consumano minuti")
+      + (stimati ? `; ${stimati} controlli stimati (durata ×10) perché GitHub non li ha dati` : "") + "; i minuti si rinnovano il 1° del mese, i crediti API il 3",
     ...(errore ? { errore_github: errore } : {}) };
   if (!errore) svilMemo = { t: Date.now(), v };
   return v;

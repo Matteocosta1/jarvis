@@ -19,7 +19,7 @@ Il signore: «stampatela in testa, deve valere su tutti i modelli». Prima di qu
 
 ## 💰 MINUTI E CREDITI: REPORT SEMPRE (30 nov 2026, il signore: «ricordati sta roba»)
 Novembre: ~2.130 minuti di controlli su questo repo (226 Compila: 162 verdi, 24 rossi, 40 annullati), giorni da oltre 300 minuti. Da dicembre si torna al workflow di inizio novembre (3 nov: 78 minuti in tutto il giorno).
-1. **Minuti GitHub** (si rinnovano il 1° del mese; il conto vero è su https://github.com/settings/billing/usage):
+1. **Minuti GitHub** (2.000 inclusi nel piano, si rinnovano il 1° del mese; il conto vero è su https://github.com/settings/billing/usage). **Repository pubblico = i controlli sono gratis** (verificato il 30 nov: `billable {}`). **Privato = il Mac conta ×10**: un Compila da 12-14 minuti costa 120-140 dei 2.000, cioè circa 14 controlli al mese (novembre da privato sarebbe stato ~24.000 minuti). Per chiudere il repository, prima il token GitHub di JARVIS deve avere **Actions: lettura**, altrimenti Costi › SVILUPPO non legge i minuti:
    - un solo `[compila]` per build da consegnare, e solo dopo il ricontrollo a mano completo (sezione «Prima di dire pronta»);
    - mai `[compila]` per provare un'idea, mai due di fila, mai un push mentre un Compila è in corso (lo annulla e i minuti sono buttati);
    - se il controllo è rosso: trovare e correggere tutta la famiglia di errori prima di ricompilare, mai a tentativi;
