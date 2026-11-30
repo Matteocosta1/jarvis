@@ -554,6 +554,13 @@ Cervello **v139** (commit 784a26a, impronta 6ac92616…) poi **v140** (Gemini pr
 5. **Memoria per significato**: l'avviso vero nei log è «Built-in ONNX inference is being considered for deprecation… (used: Supabase.ai.Session("gte-small"))», senza data. Ora ogni riga di memoria, ricordi, note, diario ed episodi ha anche il vettore **Gemini** (`gemini-embedding-001`, 768 numeri, colonna `vettore_g`, funzione `jarvis_significato_g`), con la chiave Gemini già nei segreti (quota gratuita; in Europa i dati non servono a Google per addestrare: termini di Gemini API, «Paid Services» valgono anche per la quota gratuita in SEE/CH/UK). Misurato sulle righe vere (4 domande dette con parole diverse sulla memoria): **Gemini mette la riga giusta al primo posto 4 su 4, gte-small 1 su 4** (gte dà ≥ 0,82 all'88 % delle coppie di righe qualsiasi: in italiano non distingue). Quindi dal **cervello v140** il motore primo è Gemini, gte-small resta di riserva (se Gemini non risponde o finisce la quota del minuto). Soglie tradotte con la taratura misurata (0,82 → 0,65; doppioni 0,97 → 0,96). Per tornare a prima: segreto `MOTORE_SIGNIFICATO=gte`. Limite: la quota gratuita ha dato 429 dopo ~86 vettori in un minuto (riempimento iniziale); per le domande di tutti i giorni (1-3 al turno) basta, e se scatta risponde gte.
 6. **Fatto n. 42** corretto: «Alessandro usa per JARVIS i 200 $ al mese di crediti API Anthropic inclusi nel piano dell'account di Matteo (dal 20 nov 2026…)».
 
+## 30 nov, 10:20 · cervello versione 187 (nessuna build) · dopo il dialogo delle 09:47–10:13
+
+- Il signore: «perfetto fallo».
+- Musica: «partito» / «in riproduzione» solo dopo lo strumento e solo se il titolo combacia; altrimenti dice cosa suona davvero (prima: «Kind of Blue è partito» con un'altra traccia).
+- Modalità: la conferma si dice una volta sola (prima ripeteva «modalità ufficio attiva»).
+- Da capire nell'app: perché è partita la traccia sbagliata (il risultato dello strumento non è nei registri).
+
 ## 30 nov, 09:50 · cervello versione 186 (nessuna build) · dopo il test delle 09:42
 
 - Il signore: «briefing perfetto», «procedi con le due correzioni».
