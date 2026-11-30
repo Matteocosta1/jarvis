@@ -954,7 +954,7 @@ final class OrecchioComandi {
         presa.metti(nil)?.endAudio()
         compito?.cancel()
         compito = nil
-        if !Vocabolario.modalitaDelCervello(frase), let c = ComandoVocale.riconosci(frase, serveJarvis: true, dentro: dentro) {
+        if !Pronunce.modalitaDelCervello(frase), let c = ComandoVocale.riconosci(frase, serveJarvis: true, dentro: dentro) {
             // MARK XI: «sezioni aperte», «quella di prima», «chiudi il meteo»… li esegue la schermata principale
             if c.navigaSezioni { ComandiSezioni.invia(c) } else { comando?(c) }
         }
