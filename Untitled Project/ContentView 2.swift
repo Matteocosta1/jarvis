@@ -2225,7 +2225,11 @@ struct ContentView: View {
     private var registro: some View {
         ScrollViewReader { proxy in
             ScrollView {
-                LazyVStack(alignment: .leading, spacing: 14) {
+                // 13.9 (27) (il signore, 29 nov: «a volte la chat non visualizza i messaggi», e tornano appena la tocca): la pila «pigra»
+                // (LazyVStack) disegnava solo le righe che credeva in vista e, quando la chat cambiava altezza mentre scorreva da sola
+                // all'ultimo messaggio (reattore, tastiera, messaggio nuovo), a volte non ne disegnava nessuna fino al primo tocco.
+                // I messaggi sono al massimo 60 (`salva`): si disegnano sempre tutti, e il conto non si può più sbagliare.
+                VStack(alignment: .leading, spacing: 14) {
                     ForEach(visibili) { m in
                         RigaAnimata { q in RigaMessaggio(m: m, rimescola: q) }
                             .modifier(ScivolaVia(attivo: regiaChat.fase == .normale) {          // 13.9 (16): via dallo schermo
@@ -2269,7 +2273,9 @@ struct ContentView: View {
     private var caldoVetro: Bool { jarvis.fase == .elaboro || jarvis.fase == .parlo }
 
     /// 13.9 (16): i messaggi che si vedono in chat (senza quelli tolti con lo swipe; il cervello li legge tutti).
-    private var visibili: [Messaggio] { jarvis.messaggi.filter { $0.tolto != true } }
+    /// 13.9 (27): gli ultimi 60, quanti ne restano dopo una riapertura (`salva`): con la pila non più «pigra» una sessione lunghissima
+    /// non disegna centinaia di righe.
+    private var visibili: [Messaggio] { Array(jarvis.messaggi.filter { $0.tolto != true }.suffix(60)) }
 
     /// 13.9 (15): la chat si sta stampando (la maschera è quella della riga che scende, niente sfumature).
     private var inStampa: Bool {

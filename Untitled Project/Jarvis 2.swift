@@ -528,7 +528,7 @@ final class Jarvis: NSObject, ObservableObject {
         cloud.iniziaFrase = { [weak self] chiave in self?.suonoIniziato(chiave) }   // 11 nov: il primo suono della risposta (i tempi)
         richiamo.applauso = { [weak self] in self?.applaudito() }
         IsolaJarvis.fineDialogo = { [weak self] in self?.fineDialogoFuori() }   // 12 nov: «Fine» sull'isola VOCE
-        IsolaJarvis.attesaScaduta = { [weak self] in self?.attesaScadutaIsola() ?? true }   // 13.9 (22): 30 s in attesa, l'isola va via
+        IsolaJarvis.attesaScaduta = { [weak self] forza in self?.attesaScadutaIsola(forza: forza) ?? true }   // 13.9 (22): 30 s in attesa, l'isola va via
         richiamo.inRisposta = { [weak self] in self?.fase == .elaboro && self?.idTurno != nil }   // idea C: una risposta in preparazione
         strumenti.apriOcchi = { [weak self] automatico, video, zoom in
             guard let self else { return [] }
@@ -3539,10 +3539,14 @@ final class Jarvis: NSObject, ObservableObject {
     /// 13.9 (22) (il signore, 28 nov 06:36): l'isola è su IN ATTESA da 30 secondi e lui non dice niente: si chiude da sola, come
     /// «Fine». Con l'app dietro si spegne anche il microfono (il dialogo fuori è finito); dentro l'app resta tutto com'è (l'isola lì
     /// non si vede). Falso: proprio adesso sta dicendo la frase dopo «Jarvis» (si riguarda fra poco).
-    private func attesaScadutaIsola() -> Bool {
-        guard fase == .attesa else { return false }                   // non è più in attesa: niente chiusura
-        guard inCoda.isEmpty else { return false }                      // sta ancora per dire qualcosa
-        if richiamo.sveglio, VoceAttiva.condivisa.silenzioPerFineFrase < 4 { return false }
+    private func attesaScadutaIsola(forza: Bool = false) -> Bool {
+        if !forza {
+            guard fase == .attesa else { return false }                   // non è più in attesa: niente chiusura
+            guard inCoda.isEmpty else { return false }                      // sta ancora per dire qualcosa
+            if richiamo.sveglio, VoceAttiva.condivisa.silenzioPerFineFrase < 4 { return false }
+        } else if fase != .attesa {
+            return false                                                    // 13.9 (27): sta parlando con lui: il dialogo non si tocca
+        }
         guard UIApplication.shared.applicationState != .active else { return true }
         if richiamo.sveglio { richiamo.ferma() }
         richiamo.seguitoFinoA = .distantPast

@@ -127,7 +127,9 @@ enum IsolaJarvis {
     /// con «Fine». Lo fa JARVIS (`attesaScaduta`: microfono spento se l'app è dietro); risponde falso se proprio adesso lui sta parlando
     /// (allora si riguarda fra 10 secondi). Il conto vale anche con l'app sospesa da iOS: un compito in background la tiene sveglia
     /// per quei secondi, e se iOS lo toglie prima l'isola si chiude subito, invece di restare accesa.
-    static var attesaScaduta: (() -> Bool)?
+    /// 13.9 (27): `forza` vero = si chiude comunque (iOS sospende l'app, o i rinvii sono finiti): il microfono fuori dall'app si spegne
+    /// anche se c'è chi parla, così non resta acceso senza l'isola che lo mostra.
+    static var attesaScaduta: ((_ forza: Bool) -> Bool)?
     static let durataAttesa: TimeInterval = 30
     private static var chiusuraAttesa: Task<Void, Never>?
     private static let compitoAttesa = CompitoSfondo()
@@ -139,19 +141,33 @@ enum IsolaJarvis {
         if compitoAttesa.id == .invalid {
             compitoAttesa.id = UIApplication.shared.beginBackgroundTask(withName: "jarvis-isola-attesa") {
                 MainActor.assumeIsolated {
-                    // iOS sta per sospendere JARVIS prima dei 30 secondi: l'isola non resta accesa da sola
+                    // iOS sta per sospendere JARVIS prima dei 30 secondi: l'isola non resta accesa da sola.
+                    // 13.9 (27): in ATTESA si chiude sempre. Prima si chiudeva solo se nessuno stava parlando: con voci intorno restava accesa
+                    // per ore, perché dopo la sospensione nessuno la spegneva più.
                     chiusuraAttesa?.cancel(); chiusuraAttesa = nil
-                    if attesaScaduta?() ?? true { chiudiVoci() }
+                    // in ATTESA si chiude comunque (microfono fuori dall'app spento); se sta parlando con lui il dialogo non si tocca
+                    if attesaScaduta?(true) ?? true { chiudiVoci() }
                     compitoAttesa.chiudi()
                 }
             }
         }
         chiusuraAttesa = Task { @MainActor in
             var attesa = durataAttesa
+            var rinvii = 0
             while !Task.isCancelled {
                 try? await Task.sleep(for: .seconds(attesa))
                 guard !Task.isCancelled else { return }
-                if attesaScaduta?() ?? true { break }
+                if attesaScaduta?(false) ?? true { break }
+                // 13.9 (27) (29 nov, isola «ATTESA» accesa dalle 19:42 alle 19:52): con voci o rumore intorno si rimandava di 10 s
+                // senza fine. Ora al massimo due volte (50 s in tutto), poi si chiude: se il signore parla davvero a JARVIS, la fase
+                // non è più ATTESA e questa chiusura non parte nemmeno.
+                rinvii += 1
+                if rinvii > 2 {
+                    guard attesaScaduta?(true) ?? true else {                // nel frattempo è cominciato un dialogo: non si chiude
+                        chiusuraAttesa = nil; compitoAttesa.chiudi(); return
+                    }
+                    break
+                }
                 attesa = 10                                    // stava parlando proprio adesso: si riguarda fra poco
             }
             guard !Task.isCancelled else { return }

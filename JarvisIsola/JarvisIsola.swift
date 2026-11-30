@@ -50,7 +50,9 @@ struct IsolaJarvisWidget: Widget {
             } compactTrailing: {
                 DestraCompatta(stato: ctx.state)
             } minimal: {
-                DestraCompatta(stato: ctx.state)
+                // 13.9 (27) (il signore, 29 nov: «ATT…» che non va mai via): con un'altra isola accesa iOS mostra JARVIS nel tondino;
+                // la VOCE lì ha il reattore (la parola non ci sta e usciva «ATT…»). Le altre restano come prima.
+                if ctx.state.tipo == "voce" { ReattoreIsola(lato: 22) } else { DestraCompatta(stato: ctx.state) }
             }
             .widgetURL(comando("apri"))
             .keylineTint(ciano)
