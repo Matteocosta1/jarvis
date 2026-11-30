@@ -28,6 +28,8 @@ struct Messaggio: Identifiable, Codable, Equatable {
     var nascosto: String? = nil
     /// 13.9 (22): le FOTO di Occhi mandate con questa domanda (in chat la loro pila sotto il testo, finché sono sul telefono).
     var fotoOcchi: [UUID]? = nil
+    /// 13.9 (28): le foto scelte dalla libreria e mandate con questo messaggio (FotoOcchi, stato `chat`): in chat la pila, un tocco le rivede.
+    var fotoChat: [UUID]? = nil
     /// 13.9 (16) · tolto dallo schermo con lo swipe (il signore, 28 nov: «solo esteticamente»): in chat non si vede più, ma il
     /// cervello lo legge ancora come prima (finestra, filo e cache restano uguali). «Pulisci» lo cancella con tutto il resto.
     var tolto: Bool? = nil
@@ -605,7 +607,7 @@ final class Jarvis: NSObject, ObservableObject {
             Task { @MainActor [weak self] in self?.audioInterrotto(iniziato: tipo == .began) }
         }
         carica()
-        FotoOcchi.condivise.tieni(Set(messaggi.flatMap { $0.fotoOcchi ?? [] }))   // 13.9 (22): sul telefono restano le FOTO ancora in chat (e quelle da scegliere)
+        FotoOcchi.condivise.tieni(Set(messaggi.flatMap { ($0.fotoOcchi ?? []) + ($0.fotoChat ?? []) }))   // 13.9 (22): sul telefono restano le FOTO ancora in chat (e quelle da scegliere)
     }
 
     /// L'audio dell'iPhone è stato preso da altro (telefonata, Siri, allarme) o restituito.
@@ -2055,6 +2057,14 @@ final class Jarvis: NSObject, ObservableObject {
             var m = Messaggio(ruolo: "user", testo: testo, conFoto: fotoDaMandare != nil || !giroDaMandare.isEmpty || !insiemeDaMandare.isEmpty)
             if !insiemeDaMandare.isEmpty { m.nFoto = insiemeDaMandare.count }
             if let legaFoto, fotoDaMandare != nil || !giroDaMandare.isEmpty || !insiemeDaMandare.isEmpty { m.fotoOcchi = legaFoto }
+            // 13.9 (28): le foto della libreria (non di Occhi) restano sul telefono, legate al messaggio, per rivederle in chat
+            else if legaFoto == nil, !nascosta {
+                let dallaLibreria = !insiemeDaMandare.isEmpty ? insiemeDaMandare : fotoDaMandare.map { [$0] } ?? []
+                if !dallaLibreria.isEmpty {
+                    let ids = FotoOcchi.condivise.aggiungiChat(dallaLibreria)
+                    if !ids.isEmpty { m.fotoChat = ids }
+                }
+            }
             if nascosta { m.tolto = true }
             // foto nuova: diventa quella di cui si parla, legata a questo messaggio
             if let f = fotoDaMandare { fotoRecenti = [f]; idFotoRecente = m.id; quandoFotoRecenti = Date() }

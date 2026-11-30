@@ -13,7 +13,9 @@ import QuartzCore
 // «scartala». Le foto stanno sul telefono (Application Support/FotoOcchi) finché sono da scegliere o si vedono in chat.
 
 /// Da scegliere (nella miniatura e in FOTO) o già nell'Archivio (resta in chat col bordo acceso).
-nonisolated enum StatoFotoOcchi: String, Codable, Sendable { case attesa, archivio }
+/// 13.9 (28): `chat` = una foto scelta dalla libreria e mandata in chat (il signore, 30 nov: «io non posso rivedere le vecchie foto»):
+/// resta sul telefono finché il suo messaggio è in chat, si rivede in FOTO, non va nell'Archivio e non si sceglie.
+nonisolated enum StatoFotoOcchi: String, Codable, Sendable { case attesa, archivio, chat }
 
 nonisolated struct ScattoOcchi: Identifiable, Codable, Equatable, Sendable {
     let id: UUID
@@ -96,6 +98,19 @@ final class FotoOcchi: ObservableObject {
     }
 
     func scatto(_ id: UUID) -> Scatto? { scatti.first { $0.id == id } }
+
+    /// 13.9 (28): le foto della libreria mandate in chat: una per foto, già mandate, da rivedere (non da scegliere). Gli id vanno al messaggio.
+    func aggiungiChat(_ dati: [Data]) -> [UUID] {
+        var ids: [UUID] = []
+        for d in dati {
+            let id = UUID()
+            guard (try? d.write(to: file(id, 0), options: .atomic)) != nil else { continue }
+            scatti.append(Scatto(id: id, quando: Date(), stato: .chat, fotogrammi: 1, inviata: true))
+            ids.append(id)
+        }
+        if !ids.isEmpty { salvaIndice() }
+        return ids
+    }
 
     /// La foto piccola (lato 720) per la miniatura, il cover flow e la chat: letta una volta e tenuta.
     func anteprima(_ id: UUID) -> UIImage? {
@@ -295,11 +310,14 @@ struct FotoInChat: View {
                 Suoni.tocco()
                 if let prima = gruppo.first(where: { $0.stato == .attesa }) {
                     withAnimation(.easeOut(duration: 0.22)) { foto.dallaChat = (prima.id, gruppo.map(\.id)) }
+                } else if let prima = gruppo.first(where: { $0.stato == .chat }) {    // 13.9 (28): le foto mandate dalla libreria si rivedono
+                    withAnimation(.easeOut(duration: 0.22)) { foto.dallaChat = (prima.id, gruppo.filter { $0.stato == .chat }.map(\.id)) }
                 } else {
                     OcchiAperti.parla?("Sono nell'archivio, Sir: Sistemi, Archivio, cartella occhi.")
                 }
             }
-            .accessibilityLabel(gruppo.count > 1 ? "\(gruppo.count) foto di Occhi" : "Foto di Occhi")
+            .accessibilityLabel(gruppo.allSatisfy { $0.stato == .chat } ? (gruppo.count > 1 ? "\(gruppo.count) foto mandate" : "Foto mandata")
+                                : (gruppo.count > 1 ? "\(gruppo.count) foto di Occhi" : "Foto di Occhi"))
             .accessibilityAddTraits(.isButton)
         }
     }
@@ -316,7 +334,9 @@ struct FotoDallaChat: View {
     @ObservedObject private var foto = FotoOcchi.condivise
     var body: some View {
         if let k = foto.dallaChat {
-            FlussoFoto(conCamera: false, inizio: k.id, solo: k.ids) { withAnimation(.easeIn(duration: 0.16)) { foto.dallaChat = nil } }
+            // 13.9 (28): le foto mandate dalla libreria si guardano soltanto (niente archivio né scarta)
+            let vedi = k.ids.allSatisfy { foto.scatto($0)?.stato == .chat }
+            FlussoFoto(conCamera: false, inizio: k.id, solo: k.ids, vedi: vedi) { withAnimation(.easeIn(duration: 0.16)) { foto.dallaChat = nil } }
                 .transition(.opacity)
         }
     }
@@ -331,6 +351,8 @@ struct FlussoFoto: View {
     let inizio: UUID?
     /// Dalla chat: solo le foto di quel messaggio.
     var solo: [UUID]? = nil
+    /// 13.9 (28): solo da guardare (le foto mandate dalla libreria): niente ↑ ARCHIVIO / ↓ SCARTA, di lato e il tocco come sempre.
+    var vedi: Bool = false
     let chiudi: () -> Void
 
     @ObservedObject private var foto = FotoOcchi.condivise
@@ -356,13 +378,13 @@ struct FlussoFoto: View {
             Text("↑ ARCHIVIO")
                 .font(.system(size: 10, weight: .bold, design: .monospaced)).tracking(3)
                 .foregroundStyle(Color.ciano)
-                .opacity(guida(su: true))
+                .opacity(vedi ? 0 : guida(su: true))
                 .padding(.top, 10)
             GeometryReader { g in palco(g.size) }
             Text("↓ SCARTA")
                 .font(.system(size: 10, weight: .bold, design: .monospaced)).tracking(3)
                 .foregroundStyle(Color(red: 1, green: 0.42, blue: 0.38))
-                .opacity(guida(su: false))
+                .opacity(vedi ? 0 : guida(su: false))
                 .padding(.bottom, 6)
             Text(avviso ?? conto)
                 .font(.system(size: 9, weight: .semibold, design: .monospaced)).tracking(1.5)
@@ -384,6 +406,7 @@ struct FlussoFoto: View {
             guard !lista.isEmpty else { chiudi(); return }
             off = Double(inizio.flatMap { lista.firstIndex(of: $0) } ?? 0)
             withAnimation(.timingCurve(0.2, 0.8, 0.2, 1, duration: 0.24)) { aperto = true }
+            guard !vedi else { return }                    // da guardare: «salvala» / «scartala» a voce non valgono qui
             foto.flusso = { verso in
                 guard lista.indices.contains(Int(off.rounded())), vola == nil else { return false }
                 via(lista[Int(off.rounded())], verso: verso)
@@ -402,13 +425,16 @@ struct FlussoFoto: View {
     }
 
     /// Le foto da scegliere (dalla chat solo quelle di quel messaggio).
-    private var daScegliere: [UUID] { foto.inAttesa.map(\.id).filter { solo?.contains($0) ?? true } }
+    private var daScegliere: [UUID] {
+        if vedi { return (solo ?? []).filter { foto.scatto($0) != nil } }   // 13.9 (28): le foto mandate, nell'ordine del messaggio
+        return foto.inAttesa.map(\.id).filter { solo?.contains($0) ?? true }
+    }
 
     private var testata: some View {
         HStack(alignment: .center, spacing: 10) {
             VStack(alignment: .leading, spacing: 2) {
                 Text("FOTO").font(.system(size: 16, weight: .bold, design: .monospaced)).tracking(4)
-                Text("OCCHI · \(lista.count) FOTO DA SCEGLIERE")
+                Text(vedi ? "CHAT · \(lista.count) FOTO" : "OCCHI · \(lista.count) FOTO DA SCEGLIERE")
                     .font(.system(size: 9, weight: .medium, design: .monospaced)).tracking(2)
                     .opacity(0.7)
                     .contentTransition(.numericText())
@@ -544,7 +570,7 @@ struct FlussoFoto: View {
             off0 = off.rounded()
             let sopra = cartaSotto(v.startLocation, W: W, H: H, w: w, h: h)
             let alCentro = sopra != nil && sopra == lista[min(lista.count - 1, Int(off.rounded()))]
-            asse = abs(dx) >= abs(Double(dyy)) ? (piena ? .nulla : .lato) : (alCentro ? .su : .nulla)
+            asse = abs(dx) >= abs(Double(dyy)) ? (piena ? .nulla : .lato) : (alCentro && !vedi ? .su : .nulla)
             cartaSu = asse == .su ? sopra : nil
         }
         switch asse {

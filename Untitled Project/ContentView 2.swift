@@ -2564,6 +2564,7 @@ struct RigaMessaggio: View {
                     .shadow(color: jarvis ? Color.ciano.opacity(0.2) : .clear, radius: jarvis ? 5 : 0)  // 13.9 (15) · il testo di JARVIS ha la sua luce
                     .textSelection(.enabled)
                 if let k = m.fotoOcchi, !k.isEmpty { FotoInChat(ids: k) }   // 13.9 (22): la pila delle FOTO di Occhi, un tocco apre FOTO
+                if let k = m.fotoChat, !k.isEmpty { FotoInChat(ids: k) }    // 13.9 (28): le foto mandate dalla libreria, un tocco le rivede
                 if let immagini = m.immagini, !immagini.isEmpty {
                     GalleriaMessaggio(immagini: immagini)
                         .padding(.top, 2)
