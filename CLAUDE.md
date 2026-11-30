@@ -24,7 +24,7 @@ Novembre: ~2.130 minuti di controlli su questo repo (226 Compila: 162 verdi, 24 
    - mai `[compila]` per provare un'idea, mai due di fila, mai un push mentre un Compila è in corso (lo annulla e i minuti sono buttati);
    - se il controllo è rosso: trovare e correggere tutta la famiglia di errori prima di ricompilare, mai a tentativi;
    - `[prova]` e gli altri workflow a pagamento solo col suo via.
-2. **Crediti API** (200 $/mese nell'organizzazione Console di Matteo, condivisi con le altre app; si rinnovano col ciclo dell'abbonamento Ultra, **il 3 di ogni mese all'01:00**, e quello che avanza scade; saldo vero: Console › Fatturazione, al 30 nov 117,99 $): pubblicazioni del cervello (la prova generale fa chiamate vere), prove, replay e voce si fanno solo dopo avergli detto la stima del costo e avuto il suo via.
+2. **Crediti API** (200 $/mese nell'organizzazione Console di Matteo, condivisi con le altre app; si rinnovano col ciclo dell'abbonamento Ultra, **il 3 di ogni mese all'01:00**, e quello che avanza scade; saldo vero: Console › Fatturazione (ricaricare la pagina), al 30 nov ore 14 circa 82 $ rimasti; la stima dai token di JARVIS era giusta (80 $)): pubblicazioni del cervello (la prova generale fa chiamate vere), prove, replay e voce si fanno solo dopo avergli detto la stima del costo e avuto il suo via.
 3. **Report subito**: dopo ogni azione che consuma minuti GitHub o crediti API, un report breve: cosa è stato fatto, quanto è costato (minuti, $ stimati), quanto è stato usato nel mese e quanto resta. Se una spesa cresce troppo (×2 o più rispetto al solito), avvisarlo prima di continuare.
 4. **Sezione Costi dell'app**: i consumi (GitHub e API) vanno tenuti aggiornati anche lì, così li vede dal telefono.
 
