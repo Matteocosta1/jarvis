@@ -52,6 +52,23 @@ enum Pronunce {
     /// Storpiature che sono anche parole normali («il leader», «il Lidl», «uno scan»): valgono solo in una frase di comando.
     nonisolated static let soloConVerbo: Set<String> = ["leader", "raider", "lider", "lida", "li da", "brief", "brif", "scan",
                                                         "vital", "vitali", "idi", "edi", "eddie", "eddy", "heidi", "edita", "edito", "editto", "e mail"]
+    /// 13.9 (29) (il signore, 30 nov: punto 5 della revisione del cervello): «modalità ufficio», «modalità serata», «fine modalità»…
+    /// sono le modalità del cervello: la frase va a lui e non apre una sezione («modalità serata» apriva SERATA, perché «modalità»
+    /// conta come verbo d'apertura). Restano all'app le sue: «modalità ologramma» nel Trainer, «modalità video», «modalità
+    /// confidente», «modalità profiler», e «piano» che fa parlare sottovoce.
+    nonisolated static let modalitaCervello: Set<String> = ["vetrina", "missione", "ammissione", "ufficio", "lavoro", "laboratorio",
+                                                            "pista", "serata", "focus", "lezione", "confronto", "relax"]
+    nonisolated static func modalitaDelCervello(_ frase: String) -> Bool {
+        let t = FineFrase.paroleNude(frase)
+        let spegni: Set<String> = ["fine", "chiudi", "spegni", "togli", "disattiva", "basta"]
+        for (k, p) in t.enumerated() where p == "modalita" {
+            let dopo = k + 1 < t.count ? t[k + 1] : nil
+            if let dopo, modalitaCervello.contains(dopo) { return true }
+            if k > 0, spegni.contains(t[k - 1]), dopo == nil || ["la", "il"].contains(dopo ?? "") { return true }   // «fine modalità»
+        }
+        return false
+    }
+
     nonisolated static let verbiComando: Set<String> = ["apri", "aprimi", "attiva", "avvia", "accendi", "lancia", "mostra", "mostrami", "vai",
                                                         "entra", "fammi", "portami", "vediamo", "chiudi", "chiudimi", "esci", "togli", "toglimi", "levami"]
 
@@ -937,7 +954,7 @@ final class OrecchioComandi {
         presa.metti(nil)?.endAudio()
         compito?.cancel()
         compito = nil
-        if let c = ComandoVocale.riconosci(frase, serveJarvis: true, dentro: dentro) {
+        if !Vocabolario.modalitaDelCervello(frase), let c = ComandoVocale.riconosci(frase, serveJarvis: true, dentro: dentro) {
             // MARK XI: «sezioni aperte», «quella di prima», «chiudi il meteo»… li esegue la schermata principale
             if c.navigaSezioni { ComandiSezioni.invia(c) } else { comando?(c) }
         }

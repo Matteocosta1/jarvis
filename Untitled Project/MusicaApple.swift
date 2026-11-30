@@ -17,18 +17,22 @@ enum MusicaApple {
             guard abbonamento.canPlayCatalogContent else {
                 return (json(["errore": "per far partire i brani serve un abbonamento Apple Music attivo"]), true)
             }
-            let lettore = ApplicationMusicPlayer.shared
+            // 13.9 (29) (30 nov, «Kind of Blue»: partiva un'altra traccia): la coda passa da LettoreMusica.metti, come nella sezione
+            // Musica. Prima si metteva direttamente sul lettore senza segnare «coda messa»: se era la prima musica da quando JARVIS è
+            // aperto, il Play vedeva la coda ancora vuota (iOS la riempie con un attimo di ritardo) e la rimpiazzava con gli
+            // ascoltati di recente. Al secondo tentativo partiva giusto.
+            let l = LettoreMusica.condiviso
             var suona = ""
             switch tipo {
             case "album":
                 var r = MusicCatalogSearchRequest(term: testo, types: [Album.self]); r.limit = 1
                 guard let a = try await r.response().albums.first else { return nessuno(testo) }
-                lettore.queue = [a]
+                await l.metti(a)
                 suona = "l'album \(a.title) di \(a.artistName)"
             case "playlist":
                 var r = MusicCatalogSearchRequest(term: testo, types: [Playlist.self]); r.limit = 1
                 guard let p = try await r.response().playlists.first else { return nessuno(testo) }
-                lettore.queue = [p]
+                await l.metti(p)
                 suona = "la playlist \(p.name)"
             case "artista":
                 var r = MusicCatalogSearchRequest(term: testo, types: [Artist.self]); r.limit = 1
@@ -40,17 +44,16 @@ enum MusicaApple {
                 // principale (il suo nome in testa); se non ce n'è nessuno, la classifica com'è. Al cervello torna il brano che parte.
                 let suoi = tutti.filter { MusicaApple.principale(artista.name, di: $0.artistName) }
                 let brani: [Song] = suoi.isEmpty ? Array(tutti) : suoi
-                lettore.queue = ApplicationMusicPlayer.Queue(for: brani)
+                await l.metti(brani, da: brani.first)
                 let primo = brani[0]
                 suona = "i brani più ascoltati di \(artista.name): parte «\(primo.title)» di \(primo.artistName)"
             default:
                 var r = MusicCatalogSearchRequest(term: testo, types: [Song.self]); r.limit = 1
                 guard let b = try await r.response().songs.first else { return nessuno(testo) }
-                lettore.queue = [b]
+                await l.metti(b)
                 suona = "\(b.title) di \(b.artistName)"
             }
-            await LettoreMusica.condiviso.play()
-            if let e = LettoreMusica.condiviso.errore { return (json(["errore": e]), true) }
+            if let e = l.errore { return (json(["errore": e]), true) }
             return (json(["ok": true, "in_riproduzione": suona]), false)
         } catch {
             return (json(["errore": "Apple Music: \(error.localizedDescription)"]), true)

@@ -1535,6 +1535,7 @@ final class Jarvis: NSObject, ObservableObject {
         // «…anzi lascia stare» non apre niente (la frase va avanti e la regia risponde «lasciamo stare»)
         let ripensata = FineFrase.ultimaIntenzione(fraseIntera)
         if ripensata.isEmpty { return false }
+        if Vocabolario.modalitaDelCervello(ripensata) { return false }   // 13.9 (29): le modalità del cervello vanno a lui
         let frase = sottovoce(ripensata)
         if frase.isEmpty { return true }                    // solo «sbatti» o «voce normale»: fatto
         if Benvenuto.eFraseDiTony(frase) { fraseDiTony(); return true }
@@ -2659,6 +2660,7 @@ final class Jarvis: NSObject, ObservableObject {
     /// Idea D: la frase sarebbe un comando dell'app (`eseguiComandoLocale`)? Lo stesso riconoscimento, senza eseguire niente.
     /// Nel dubbio vero: si fa come prima.
     private func comandoLocale(_ frase: String) -> Bool {
+        if Vocabolario.modalitaDelCervello(frase) { return false }     // 13.9 (29): le modalità del cervello sono sue
         if Dialogo.volume(frase).cambio != nil || Benvenuto.eFraseDiTony(frase) { return true }
         if ComandoDedicato.riconosci(frase) != nil || ComandoOcchi.riconosci(frase) != nil || Storpiature.cerca(frase) != nil { return true }
         if BrowserVoce.aperto || LidarAperta.aperta || lidarAperto { return true }
