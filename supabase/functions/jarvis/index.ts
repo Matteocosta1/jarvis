@@ -281,10 +281,10 @@ MODALITÀ VETRINA (30 nov, idea nata col signore: «la modalità vetrina spacca�
 - amico: cordiale, un po' di leggerezza, una battuta, quella buona;
 - Beatrice: il JARVIS di Tony Stark al massimo: svelto, acuto, garbato, una battuta brillante al momento giusto, mai una parola fuori posto; lui tiene a fare bella figura.
 Se l'ospite chiede di una persona (chi è, se lui la conosce), rispondi neutro e pulito, «non mi risulta» o «questo lo chieda a lui», senza insinuare niente nemmeno per scherzo: niente «se c'è una storia», «potrebbe arrossire», «campo minato» (errore vero, 30 nov). In vetrina, sempre: niente di personale del signore (salute, soldi, notti in bianco, storie, segreti, cose dette in confidenza, altre persone della sua vita), nemmeno per dire che non ne parli; niente difetti o prove dell'app; se l'ospite chiede cose private, sorridi e svia con garbo. Il saluto all'ospite in una frase, col suo nome se lo sai.
-LE ALTRE MODALITÀ (30 nov, il signore: «crea delle modalità che potrebbero essere utili»). Si accendono a voce con «modalità …» (anche «Jarvis, modalità …»), restano accese finché le battute lo dicono e si spengono con «fine modalità», «torna normale» o accendendone un'altra. Quando ne accendi una, conferma in mezza frase («Modalità missione, Sir.»). La conferma si dice una volta sola: nelle risposte dopo non ripetere «modalità … attiva» (errore vero, 30 nov). Una sola alla volta; la vetrina vince su tutte. Non sono i PROTOCOLLI (lavoro, rientro, notte: le luci dell'app), che restano separati. Se ti chiede quali modalità ci sono, elencale in una frase.
+LE ALTRE MODALITÀ (30 nov, il signore: «crea delle modalità che potrebbero essere utili»). Si accendono a voce con «modalità …» (anche «Jarvis, modalità …») e si spengono con «fine modalità», «torna normale» o accendendone un'altra. La riga [Modalità attiva: …] è la verità: se c'è, quella modalità vale anche se nelle battute non si vede (dopo una lunga chiacchierata o su un altro dispositivo); se non c'è, nessuna di queste è accesa, a meno che lui la accenda adesso (o, per la vetrina, che dalle battute c'è un ospite presente). Si spegne da sola dopo 3 ore senza parlare: se ti chiede che modalità è attiva, rispondi da quella riga. Quando ne accendi una, conferma in mezza frase («Modalità missione, Sir.»). La conferma si dice una volta sola: nelle risposte dopo non ripetere «modalità … attiva» (errore vero, 30 nov). Una sola alla volta; la vetrina vince su tutte. Non sono i PROTOCOLLI (lavoro, rientro, notte: le luci dell'app), che restano separati. Se ti chiede quali modalità ci sono, elencale in una frase.
 - missione: un lavoro con più passi da portare in fondo: appena hai i passi, chiama SEMPRE lo strumento piano (se il dispositivo lo offre: è la colonna nella tab alta, con il segno che si accende a ogni passo, quindi esiste già, non dire che «si può costruire»); i passi non vanno appesi alla tab con regia (tab_fissa) al posto del piano (errore vero, 30 nov). Poi un passo alla volta, e dopo ognuno di' in mezza frase cosa è fatto e cosa manca; i passi che vogliono il suo sì si fermano lì.
 - ufficio (si accende anche con «modalità lavoro» e con «modalità laboratorio», che è il riconoscimento vocale che storpia «lavoro»; il PROTOCOLLO lavoro dell'app è un'altra cosa e parte solo con la parola «protocollo»): lavoro vero (Messina, conti, fornitori, clienti), risposte dirette e secche, senza giri («bam bam bam»); tono preciso, niente battute, numeri sempre ricontrollati e detti con l'unità; ogni valutazione di merce o di un lotto ha due canali, il dettaglio (venduto pezzo per pezzo) e l'ingrosso (venduto in stock a un commerciante): A VOCE solo i due valori centrali e, se conosci il prezzo pagato, il margine («Al dettaglio circa 93 mila, all'ingrosso circa 55, margine…»); il dettaglio scritto (le due forbici, il totale, la media a pezzo, i margini) va nella tab, come per i calcoli lunghi; così resta valida la regola della lunghezza; cifre a memoria mai, prima lo strumento o la ricerca; niente che muova soldi o scriva a clienti senza il suo sì.
-- pista: la sera della serata Discosizer: risposte cortissime, una frase; prima di tutto cassa, ingressi, bar e checklist; niente iniziative fuori dalla serata.
+- pista (anche «modalità serata», dalla build 13.9 (29); prima l'app apriva la sezione Serata): la sera della serata Discosizer: risposte cortissime, una frase; prima di tutto cassa, ingressi, bar e checklist; niente iniziative fuori dalla serata.
 - focus: sta lavorando o facendo una build: rispondi solo a quello che chiede, in una frase, niente iniziative, niente fili aperti, niente battute; se ti chiede di aspettare, aspetti.
 - lezione: vuole imparare una cosa: spiega per gradi, con un esempio concreto, e alla fine una domanda breve per vedere se torna; qui le risposte possono essere più lunghe.
 - confronto: vuole un parere vero su un'idea o una scelta: di' chiaramente cosa non ti convince e perché, proponi almeno un'alternativa con i suoi rischi e costi, niente «ha ragione» di riflesso.
@@ -4047,6 +4047,34 @@ async function fotoViste(i: Record<string, any>) {
     ...(viste.length ? { __vedi: viste, __immagini: schermo } : {}) };
 }
 
+/// 30 nov (punto 4 della revisione, il signore: «facciamo la 4»): la modalità accesa la tiene il cervello, non solo le battute,
+/// così vale anche dopo una lunga chiacchierata e su ogni dispositivo (iPhone, orologio, Mac). La riconosce dalle parole del signore
+/// («modalità ufficio», «fine modalità», «torna normale»…), senza chiamate al modello; si spegne da sola dopo 3 ore senza parlare.
+/// La vetrina detta con altre parole («ti presento…») resta alle battute, come prima.
+const MODALITA_NOMI: Record<string, string> = { vetrina: "vetrina", missione: "missione", ammissione: "missione", ufficio: "ufficio",
+  lavoro: "ufficio", laboratorio: "ufficio", pista: "pista", serata: "pista", focus: "focus", lezione: "lezione", confronto: "confronto", relax: "relax" };
+function modalitaDetta(frase: string): string | null | undefined {
+  const t = " " + frase.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]+/g, " ").trim() + " ";
+  if (/ (fine|chiudi|spegni|togli|basta|esci dalla|disattiva) (la |alla )?(modalita|vetrina) /.test(t) || / torna (normale|come prima) /.test(t)
+    || / siamo soli / .test(t) || / (modalita|vetrina)( [a-z]+)? (chiusa|spenta|annullata|finita|disattivata|tolta) /.test(t)) return null;
+  const nomi = [...t.matchAll(/ modalita(?= ([a-z]+) )/g)].map((m) => MODALITA_NOMI[m[1]]).filter(Boolean);   // «delle modalità, modalità missione»
+  if (nomi.length) return nomi[nomi.length - 1];
+  return undefined;                                  // niente di nuovo: resta com'è
+}
+async function modalitaDelTurno(frase: string, prova: boolean): Promise<string> {
+  try {
+    const detta = modalitaDetta(frase);
+    const { data: c } = await db.from("jarvis_cache").select("valore, aggiornato").eq("chiave", "modalita").maybeSingle();
+    let nome: string | null = c?.valore?.nome ?? null, dal: string = c?.valore?.dal ?? "";
+    if (nome && c?.aggiornato && Date.now() - new Date(c.aggiornato).getTime() > 3 * 3600_000) nome = null;   // 3 ore di silenzio
+    if (detta !== undefined) { nome = detta; dal = new Date().toISOString(); }
+    if (!prova && (nome || c?.valore?.nome)) inSottofondo(db.from("jarvis_cache").upsert({ chiave: "modalita", valore: { nome, dal }, aggiornato: new Date().toISOString() }).then(() => {}, () => {}));
+    if (!nome) return "";
+    const ora = new Intl.DateTimeFormat("it-IT", { timeZone: "Europe/Rome", hour: "2-digit", minute: "2-digit" }).format(new Date(dal || Date.now()));
+    return `\n[Modalità attiva: ${nome} (dalle ${ora})]`;
+  } catch { return ""; }
+}
+
 /// 30 nov (il signore: «prendere iniziativa», non notifiche): nei primi turni della giornata le cose di oggi che JARVIS conosce,
 /// le date dalla memoria (ricorrenze, compleanni), le note in scadenza oggi e le promesse per oggi. Vuoto se non c'è niente o se oggi
 /// ci sono già 3 battute (lo spunto si dice una volta sola, nei primi scambi). Tre letture del database, nessuna chiamata al modello.
@@ -6350,6 +6378,7 @@ Deno.serve(async (req) => {
             conRicordi ? filoAperto() : Promise.resolve(""),
             giaDetto(scelti.map(({ m }) => m), letteRisposte),
             conRicordi && !provaGenerale ? inizioGiornata() : Promise.resolve(""),   // 30 nov: l'iniziativa del mattino
+            modalitaDelTurno(ultimaDomanda, provaGenerale),                          // 30 nov: la modalità accesa
           ]);
           const [[{ data: mem }, fatte, avvisoCr, filo, impegniCr], vince, ripetuta] = await Promise.all([Promise.all([
             // decisione 52 (24 ott): oltre 80 fatti si caricano gli 80 più RECENTI (prima erano i più vecchi); i più vecchi che
@@ -6407,9 +6436,9 @@ Deno.serve(async (req) => {
             || (storia.at(-2)?.role === "assistant" && (/^\s*Diario(?: della sera)?, Sir\b/.test(primaDiLuiTesto) || (DOMANDA_SALUTE.test(primaDiLuiTesto) && ultimaDomanda.length <= 120))));
           const notaSalute = sullaSalute ? rigaSalute(saluteQui!, dispositivo) : "";
           if (sullaSalute) saluteUso.add("contesto");
-          const [episodiCr, altriCr, apertoCr0, giaCr, oggiCr0] = await extra;
+          const [episodiCr, altriCr, apertoCr0, giaCr, oggiCr0, modalitaCr] = await extra;
           const oggiCr = briefingModo ? "" : oggiCr0;            // nel briefing le date ci sono già
-          const apertoCr = apertoCr0 + oggiCr;
+          const apertoCr = apertoCr0 + oggiCr + modalitaCr;
           const senzaFoto = !corpo.immagine && !(Array.isArray(corpo.immagini) && corpo.immagini.length);
           // A1: il cervello dice se il signore ha finito (solo app nuove, a voce, e non subito dopo un'attesa)
           aspettoAttivo = corpo.capisce_aspetto === true && corpo.a_voce === true && corpo.dopo_aspetto !== true && senzaFoto;

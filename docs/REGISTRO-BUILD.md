@@ -563,6 +563,13 @@ Cervello **v139** (commit 784a26a, impronta 6ac92616…) poi **v140** (Gemini pr
 5. **Memoria per significato**: l'avviso vero nei log è «Built-in ONNX inference is being considered for deprecation… (used: Supabase.ai.Session("gte-small"))», senza data. Ora ogni riga di memoria, ricordi, note, diario ed episodi ha anche il vettore **Gemini** (`gemini-embedding-001`, 768 numeri, colonna `vettore_g`, funzione `jarvis_significato_g`), con la chiave Gemini già nei segreti (quota gratuita; in Europa i dati non servono a Google per addestrare: termini di Gemini API, «Paid Services» valgono anche per la quota gratuita in SEE/CH/UK). Misurato sulle righe vere (4 domande dette con parole diverse sulla memoria): **Gemini mette la riga giusta al primo posto 4 su 4, gte-small 1 su 4** (gte dà ≥ 0,82 all'88 % delle coppie di righe qualsiasi: in italiano non distingue). Quindi dal **cervello v140** il motore primo è Gemini, gte-small resta di riserva (se Gemini non risponde o finisce la quota del minuto). Soglie tradotte con la taratura misurata (0,82 → 0,65; doppioni 0,97 → 0,96). Per tornare a prima: segreto `MOTORE_SIGNIFICATO=gte`. Limite: la quota gratuita ha dato 429 dopo ~86 vettori in un minuto (riempimento iniziale); per le domande di tutti i giorni (1-3 al turno) basta, e se scatta risponde gte.
 6. **Fatto n. 42** corretto: «Alessandro usa per JARVIS i 200 $ al mese di crediti API Anthropic inclusi nel piano dell'account di Matteo (dal 20 nov 2026…)».
 
+## 30 nov, 12:50 · cervello versione 190 (nessuna build) · punto 4: la modalità la tiene il cervello
+
+- Il signore: «con massima competenza facciamo la 4 e la 5».
+- La modalità accesa sta in jarvis_cache (chiave «modalita»): il cervello la riconosce dalle parole del signore («modalità ufficio / lavoro / laboratorio / serata…», «fine modalità», «torna normale», «modalità … chiusa/spenta/annullata», «siamo soli»), senza chiamate al modello, e a ogni turno mette [Modalità attiva: … (dalle hh:mm)]. Vale dopo lunghe chiacchierate e su ogni dispositivo; si spegne da sola dopo 3 ore senza parlare. La vetrina detta con altre parole («ti presento…») resta alle battute.
+- «modalità serata» = pista (arriva al cervello dalla build 13.9 (29)).
+- Costo: una lettura e una scrittura del database a turno (gratis), circa 15 token quando una modalità è accesa.
+
 ## 30 nov, 12:35 · cervello versione 189 (nessuna build) · revisione del cervello 188, punti 1 2 3 7
 
 - Il signore: «fai la 1 2 3 e 7».
