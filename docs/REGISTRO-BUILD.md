@@ -554,10 +554,10 @@ Cervello **v139** (commit 784a26a, impronta 6ac92616…) poi **v140** (Gemini pr
 5. **Memoria per significato**: l'avviso vero nei log è «Built-in ONNX inference is being considered for deprecation… (used: Supabase.ai.Session("gte-small"))», senza data. Ora ogni riga di memoria, ricordi, note, diario ed episodi ha anche il vettore **Gemini** (`gemini-embedding-001`, 768 numeri, colonna `vettore_g`, funzione `jarvis_significato_g`), con la chiave Gemini già nei segreti (quota gratuita; in Europa i dati non servono a Google per addestrare: termini di Gemini API, «Paid Services» valgono anche per la quota gratuita in SEE/CH/UK). Misurato sulle righe vere (4 domande dette con parole diverse sulla memoria): **Gemini mette la riga giusta al primo posto 4 su 4, gte-small 1 su 4** (gte dà ≥ 0,82 all'88 % delle coppie di righe qualsiasi: in italiano non distingue). Quindi dal **cervello v140** il motore primo è Gemini, gte-small resta di riserva (se Gemini non risponde o finisce la quota del minuto). Soglie tradotte con la taratura misurata (0,82 → 0,65; doppioni 0,97 → 0,96). Per tornare a prima: segreto `MOTORE_SIGNIFICATO=gte`. Limite: la quota gratuita ha dato 429 dopo ~86 vettori in un minuto (riempimento iniziale); per le domande di tutti i giorni (1-3 al turno) basta, e se scatta risponde gte.
 6. **Fatto n. 42** corretto: «Alessandro usa per JARVIS i 200 $ al mese di crediti API Anthropic inclusi nel piano dell'account di Matteo (dal 20 nov 2026…)».
 
-## 30 nov, mattina · 13.9 (28) · foto della libreria rivedibili in chat + cervello versione 183
+## 30 nov, mattina · 13.9 (28) (controllo VERDE, run 46341674767, commit 74520bc, 0 errori, 0 warning) · foto della libreria rivedibili in chat + cervello versione 183 (pubblicato, prova generale superata, impronta 19547198…)
 
 - Analisi del dialogo 19:51–03:22, via del signore alle 03:28 («si a tutto»).
-- **Cervello versione 183** (preparato, si pubblica con questa consegna):
+- **Cervello versione 183** (pubblicato il 30 nov):
   - prezzi, quotazioni e valori di mercato: sempre una ricerca web prima di dare una cifra (30 nov: IWC Eternal Calendar stimato «15–60 mila» a memoria, il listino è circa 180.000 $);
   - nuovo strumento **web_fetch** (legge una pagina intera già comparsa nella conversazione): al massimo 2 pagine a turno, 12.000 token l'una, circa 2,4 centesimi a pagina; è fra le fonti non fidate (dopo una lettura le azioni a rischio chiedono conferma);
   - dopo la conferma del signore («sì», «fallo», «salva tutto») rifà subito TUTTE le azioni fermate dalla protezione;
