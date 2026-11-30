@@ -58,7 +58,16 @@ Punto fermo: la conversazione era perfetta prima della modifica del volume (403c
 Dopo la 8.0 (5), se il dialogo va, si rimettono uno alla volta: volume all'avvio, comandi LiDAR/Sentinella/Wiretap,
 comandi Allenatore/Interprete/rapidi — una build per pezzo, provata ogni volta.
 
-## ⭐ CERVELLO DI RIFERIMENTO — «il migliore che abbiamo mai fatto» (Alessandro, 29 nov 2026 19:44: «salviamolo, facciamo sì che da ogni cambiamento si possa tornare a questo»)
+## ⭐ CERVELLO DI RIFERIMENTO — 30 nov 2026, 11:04 (Alessandro: «per me questo è il miglior cervello»)
+
+- **jarvis versione 187**, sha256 `1f407a64b366d333832964b9638e7044c9fad72c7ac495a4c317df8aaf610c34`
+- **jarvis-briefing versione 50** (invariato), sha256 `25ee3928c70080333b689382fb8e4069c544f031889bcdb982e9a0cf80492da2`
+- Fissati nel commit **`ccbd47f145891d56d9d266d7558c419272f666b9`** e in copia in `supabase/riferimento/cervello-migliore-30nov/` (stesse impronte).
+- Rispetto al 29 nov: prezzi sempre con ricerca web, web_fetch, conferme che rifanno le azioni fermate, niente abitudini inventate, briefing con le date di oggi e la checklist, iniziativa del mattino, modalità (vetrina, missione, ufficio, pista, focus, lezione, confronto, relax), segreti mai nominati, «Aisha» = issue, musica annunciata solo se partita davvero.
+- **Per tornarci** (sempre con il via del signore): jarvis-deploy `?funzione=jarvis&da=github&ref=ccbd47f145891d56d9d266d7558c419272f666b9&sha=1f407a64b366d333832964b9638e7044c9fad72c7ac495a4c317df8aaf610c34` (il briefing è lo stesso del 29 nov).
+- Il riferimento del 29 nov (sotto) resta come seconda via di ritorno.
+
+## Riferimento precedente — «il migliore che abbiamo mai fatto» (Alessandro, 29 nov 2026 19:44: «salviamolo, facciamo sì che da ogni cambiamento si possa tornare a questo»)
 
 - **jarvis versione 181**, sha256 `0f8a33f9cc1ab7e14392c8a4fc0acce08c6e9e7616f6f6793120edb74abfd53d`
 - **jarvis-briefing versione 50**, sha256 `25ee3928c70080333b689382fb8e4069c544f031889bcdb982e9a0cf80492da2`
