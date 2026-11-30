@@ -912,6 +912,7 @@ struct VistaCosti: View {
                 }
                 pannelloCervello(c)
                 pannelloVoce(c)
+                pannelloSviluppo(c)                                       // 30 nov (Mark 14): minuti GitHub e spese di sviluppo
                 Pannello(titolo: "FISSI", tinta: tinta) {
                     ForEach(Array(c.lista("fissi").enumerated()), id: \.offset) { _, f in
                         HStack {
@@ -942,9 +943,15 @@ struct VistaCosti: View {
         guard let c = dati else { return Schermo.unisci("Costi", [errore.map { "errore: \($0)" } ?? "i costi si stanno calcolando"]) }
         let modelli = c.lista("modelli").map { "\(Self.nomeModello($0.s("modello"))) \(Self.soldi($0.s("dollari")))$ (\($0.n("chiamate")) risposte)" }
         let voce: String? = c.voce("voce").map { "voce ElevenLabs: piano \($0.s("piano")), \($0.n("percento"))% usato, rinnovo \($0.s("rinnovo"))" }
+        // 30 nov: lo SVILUPPO a schermo, così JARVIS risponde a voce su quello che il signore vede
+        let sviluppo: String? = c.voce("sviluppo").map { s in
+            let ultimi = s.lista("ultimi").map { "\($0.s("quando")) \($0.s("cosa")) \($0.s("costo"))\($0.b("ko") ? " (rosso)" : "")" }
+            return "sviluppo: GitHub \(s.n("minuti")) di \(s.n("soglia")) minuti, \(s.n("controlli")) controlli (\(s.n("verdi")) verdi, \(s.n("rossi")) rossi, \(s.n("annullati")) annullati), rinnovo \(s.s("rinnovo"))"
+                + (ultimi.isEmpty ? "" : "; ultimi: " + ultimi.joined(separator: "; "))
+        }
         return Schermo.unisci("Costi", ["mese \(c.s("mese")): \(Self.soldi(c.s("dollari_mese")))$ (\(c.n("chiamate_mese")) risposte)",
                                         "oggi \(Self.soldi(c.s("dollari_oggi")))$, ieri \(Self.soldi(c.s("dollari_ieri")))$, 7 giorni \(Self.soldi(c.s("dollari_7_giorni")))$",
-                                        modelli.isEmpty ? nil : "cervello: " + modelli.joined(separator: ", "), voce,
+                                        modelli.isEmpty ? nil : "cervello: " + modelli.joined(separator: ", "), voce, sviluppo,
                                         "fissi: " + c.lista("fissi").map { "\($0.s("nome")) \($0.s("costo"))" }.joined(separator: ", "),
                                         "stima dai token con i listini pubblici"])
     }
@@ -967,6 +974,83 @@ struct VistaCosti: View {
                 }
             }
         }
+    }
+
+    /// 30 nov (Mark 14, mockup «JARVIS Costi · Sviluppo» approvato): i minuti dei controlli GitHub del mese sulla soglia, gli esiti
+    /// e le ultime spese di sviluppo (controlli e pubblicazioni del cervello). Rosso quando i minuti superano la soglia.
+    @ViewBuilder private func pannelloSviluppo(_ c: Voce) -> some View {
+        if let s = c.voce("sviluppo") {
+            let minuti = s.n("minuti"), soglia = max(1, s.n("soglia")), oltre = minuti > soglia
+            let colore: Color = oltre ? .red : tinta
+            Pannello(titolo: "SVILUPPO", tinta: tinta) {
+                HStack(spacing: 10) {
+                    Self.casella("MINUTI", Self.migliaia(minuti), valore: oltre ? .red : .white, tinta: tinta)
+                    Self.casella("CONTROLLI", "\(s.n("controlli"))", valore: .white, tinta: tinta)
+                    Self.casella("RINNOVO", s.s("rinnovo"), valore: .white, tinta: tinta)
+                }
+                HStack(alignment: .firstTextBaseline) {
+                    Text("GITHUB").font(.system(size: 9, weight: .semibold, design: .monospaced)).tracking(1.5).foregroundStyle(colore)
+                    Spacer()
+                    Text("\(Self.migliaia(minuti)) di \(soglia) min").font(.system(size: 12, weight: .semibold, design: .monospaced)).foregroundStyle(oltre ? Color.red : .white)
+                }
+                Self.barra(Double(minuti) / Double(soglia), tinta: colore)
+                HStack(spacing: 8) {
+                    Self.esito(s.n("verdi"), "VERDI", valore: .white, tinta: tinta)
+                    Self.esito(s.n("rossi"), "ROSSI", valore: s.n("rossi") > 0 ? .red : .white, tinta: tinta)
+                    Self.esito(s.n("annullati"), "ANNULLATI", valore: .white, tinta: tinta)
+                }
+                Text("ULTIMI").font(.system(size: 9, weight: .semibold, design: .monospaced)).tracking(1.5).foregroundStyle(tinta.opacity(0.85))
+                let ultimi = s.lista("ultimi")
+                if ultimi.isEmpty {
+                    Text("Nessuna spesa di sviluppo questo mese.").font(.footnote).foregroundStyle(Color.tenue)
+                }
+                ForEach(Array(ultimi.enumerated()), id: \.offset) { _, u in
+                    VStack(spacing: 6) {
+                        Rectangle().fill(tinta.opacity(0.1)).frame(height: 1)
+                        HStack(alignment: .firstTextBaseline, spacing: 8) {
+                            Text(u.s("quando")).font(.system(size: 10, design: .monospaced)).foregroundStyle(Color.tenue).lineLimit(1).fixedSize()
+                            Text(u.s("cosa")).font(.system(size: 13)).foregroundStyle(u.b("ko") ? Color.red : .white).lineLimit(1).truncationMode(.tail)
+                            Spacer(minLength: 4)
+                            Text(u.s("costo")).font(.system(size: 11, design: .monospaced)).foregroundStyle(tinta).lineLimit(1).fixedSize()
+                        }
+                    }
+                }
+            }
+        }
+    }
+
+    /// Una casella come Valore, col numero che può diventare rosso (MINUTI oltre la soglia).
+    static func casella(_ titolo: String, _ testo: String, valore: Color, tinta: Color) -> some View {
+        VStack(alignment: .leading, spacing: 4) {
+            Text(titolo).font(.system(size: 9, weight: .semibold, design: .monospaced)).tracking(1.5).foregroundStyle(tinta.opacity(0.85))
+            Text(testo).font(.system(size: 22, weight: .semibold, design: .rounded)).foregroundStyle(valore).minimumScaleFactor(0.6).lineLimit(1)
+        }
+        .padding(12)
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .background(tinta.opacity(0.07))
+        .clipShape(RoundedRectangle(cornerRadius: 14))
+        .overlay(RoundedRectangle(cornerRadius: 14).stroke(tinta.opacity(0.2), lineWidth: 1))
+    }
+
+    /// Un esito dei controlli: il numero e sotto il nome (VERDI, ROSSI, ANNULLATI).
+    static func esito(_ n: Int, _ nome: String, valore: Color, tinta: Color) -> some View {
+        VStack(spacing: 2) {
+            Text("\(n)").font(.system(size: 17, weight: .semibold)).foregroundStyle(valore)
+            Text(nome).font(.system(size: 9, design: .monospaced)).tracking(1).foregroundStyle(Color.tenue)
+        }
+        .frame(maxWidth: .infinity)
+        .padding(.vertical, 8)
+        .overlay(RoundedRectangle(cornerRadius: 10).stroke(tinta.opacity(0.18), lineWidth: 1))
+    }
+
+    /// 2131 → «2.131», come i numeri italiani.
+    nonisolated static func migliaia(_ n: Int) -> String {
+        var gruppi = ""
+        for (i, cifra) in String(abs(n)).reversed().enumerated() {
+            if i > 0 && i % 3 == 0 { gruppi.append(".") }
+            gruppi.append(cifra)
+        }
+        return (n < 0 ? "-" : "") + String(gruppi.reversed())
     }
 
     @ViewBuilder private func pannelloVoce(_ c: Voce) -> some View {

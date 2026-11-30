@@ -102,6 +102,15 @@ struct VistaCostiOrologio: View {
                         Text("\(Self.soldi(m["dollari"])) $").font(.system(size: 11, design: .monospaced)).foregroundStyle(ciano)
                     }
                 }
+                // 30 nov (Mark 14): lo SVILUPPO come sull'iPhone, in piccolo (minuti GitHub, controlli, rossi, rinnovo)
+                if let s = c["sviluppo"] as? [String: Any] {
+                    let minuti = Self.numero(s["minuti"]), soglia = max(1, Self.numero(s["soglia"])), rossi = Self.numero(s["rossi"])
+                    IntestazioneOrologio(testo: "SVILUPPO")
+                    ValoreOrologio(titolo: "MINUTI", valore: "\(Self.puntini(minuti)) di \(soglia)", colore: minuti > soglia ? Color.red : nil)
+                    rigaSviluppo("Controlli", Self.intero(s["controlli"]), rosso: false)
+                    rigaSviluppo("Rossi", Self.intero(s["rossi"]), rosso: rossi > 0)
+                    rigaSviluppo("Rinnovo", s["rinnovo"] as? String ?? "", rosso: false)
+                }
                 Text("Stima dai token con i listini pubblici.").font(.system(size: 8)).foregroundStyle(.secondary)
             } else if let errore {
                 Text(errore).font(.footnote).foregroundStyle(.orange)
@@ -122,6 +131,27 @@ struct VistaCostiOrologio: View {
     private static func intero(_ v: Any?) -> String {
         let d = (v as? NSNumber)?.doubleValue ?? Double(v as? String ?? "") ?? 0
         return String(format: "%.0f", d)
+    }
+    /// Un numero intero arrivato dal cervello (minuti, controlli): Int64, perché al polso Int è a 32 bit.
+    private static func numero(_ v: Any?) -> Int64 {
+        (v as? NSNumber)?.int64Value ?? Int64(v as? String ?? "") ?? 0
+    }
+    /// 2131 → «2.131», come sull'iPhone.
+    private static func puntini(_ n: Int64) -> String {
+        var gruppi = ""
+        for (i, cifra) in String(n < 0 ? -n : n).reversed().enumerated() {
+            if i > 0 && i % 3 == 0 { gruppi.append(".") }
+            gruppi.append(cifra)
+        }
+        return (n < 0 ? "-" : "") + String(gruppi.reversed())
+    }
+    /// Una riga dello SVILUPPO: nome a sinistra, valore a destra (rosso se serve).
+    private func rigaSviluppo(_ nome: String, _ valore: String, rosso: Bool) -> some View {
+        HStack {
+            Text(nome).font(.system(size: 12))
+            Spacer()
+            Text(valore).font(.system(size: 11, design: .monospaced)).foregroundStyle(rosso ? Color.red : ciano)
+        }
     }
     private static func nomeModello(_ m: String) -> String {
         if m.contains("opus") { return "Opus" }

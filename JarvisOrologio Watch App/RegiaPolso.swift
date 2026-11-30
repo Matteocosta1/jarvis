@@ -48,7 +48,7 @@ import WatchKit
         Meta(nome: "GitHub", chiavi: ["github", "cantiere", "repository"], reparto: .github, polso: nil),
         Meta(nome: "Supabase", chiavi: ["supabase", "database", "salamacchine"], reparto: .supabase, polso: nil),
         Meta(nome: "Archivio", chiavi: ["archivio", "file", "documenti"], reparto: .archivio, polso: nil),
-        Meta(nome: "Costi", chiavi: ["costi", "consumi"], reparto: .costi, polso: nil),
+        Meta(nome: "Costi", chiavi: ["costi", "consumi", "sviluppo"], reparto: .costi, polso: nil),   // 30 nov: anche «sviluppo»
         Meta(nome: "Impostazioni", chiavi: ["impostazioni", "opzioni"], reparto: .impostazioni, polso: nil),
     ]
 

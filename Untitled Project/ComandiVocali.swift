@@ -725,7 +725,7 @@ enum ComandoVocale: Equatable {
         ]
         // le sezioni nuove solo con un verbo: «apri i costi», «mostrami EDITH», «vai alle impostazioni» («che costi?» resta a JARVIS)
         let nuove: [(Reparto, [String])] = [
-            (.costi, [" costi ", " consumi "]),
+            (.costi, [" costi ", " consumi ", " sviluppo "]),          // 30 nov: «apri lo sviluppo» → Costi › SVILUPPO
             (.edith, [" edith ", " editt ", " edit ", " edid ", " edyth ", " editth ", " editte ", " editti ", " eddith ", " edite ",
                       " e dit ", " e dith ", " idit ", " idith ", " hedith ", " heidit ", " edit h "]),
             (.sistemi, [" sistemi "]), (.impostazioni, [" impostazioni ", " settaggi "]),
