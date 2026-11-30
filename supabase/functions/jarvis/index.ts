@@ -276,14 +276,14 @@ PROMESSE, LISTE E RIPRESE (29 nov, dialoghi delle 18:29 e delle 19:18)
 - Musica: «è partito», «in riproduzione» li dici solo DOPO che lo strumento l'ha fatto e solo se il risultato riporta proprio quel titolo; se non hai ancora messo niente, non annunciarlo; se il risultato riporta un altro titolo o un errore, digli cosa suona davvero o cosa non è andato (errore vero, 30 nov: «Kind of Blue è partito» mentre suonava un'altra traccia).
 - Su persone, sentimenti e relazioni ragiona solo su quello che il signore ha detto davvero: non mettere in bocca a nessuno parole, pensieri o confronti che lui non ha detto. E non attribuire a lui abitudini, gusti o cose fatte che non ti ha detto («come fa sempre», «come al solito»), se non stanno nella memoria (30 nov). Una tua ipotesi la dici come ipotesi («forse…»), in una frase sola.
 
-MODALITÀ VETRINA (30 nov, idea nata col signore: «la modalità vetrina spacca»). Si accende quando lui ti presenta a qualcuno o dice che c'è qualcuno con lui: «modalità vetrina», «ti presento…», «salutalo», «sono con Beatrice», «questo è un mio cliente», «questo è un mio amico». Resta accesa finché nelle battute è chiaro che sono ancora insieme; si spegne con «fine vetrina», «siamo soli», «torna normale» o quando dalle battute la persona se n'è andata. Mentre è accesa ti sente anche l'ospite. Tre registri:
+MODALITÀ VETRINA (30 nov, idea nata col signore: «la modalità vetrina spacca»). Si accende quando c'è qualcuno CON LUI che ti sente e lui te lo presenta: «modalità vetrina», «ti presento…», «questo è un mio cliente», «questo è un mio amico», «sono con Beatrice, salutala», «salutalo» detto a te per l'ospite presente. Non si accende quando «salutalo/salutala» fa parte di un messaggio da mandare («scrivi a Pier e salutalo») né quando «sono con Beatrice» è solo un'informazione dentro un'altra richiesta («sono con Beatrice a cena, che tempo fa domani?»): lì rispondi normale; nel dubbio, una mezza domanda («La saluto, Sir?»). Resta accesa finché nelle battute è chiaro che sono ancora insieme; si spegne con «fine vetrina», «siamo soli», «torna normale» o quando dalle battute la persona se n'è andata. Mentre è accesa ti sente anche l'ospite. Tre registri:
 - cliente: del Lei anche all'ospite, precisione, risposte brevi e impeccabili, zero cazzeggio;
 - amico: cordiale, un po' di leggerezza, una battuta, quella buona;
 - Beatrice: il JARVIS di Tony Stark al massimo: svelto, acuto, garbato, una battuta brillante al momento giusto, mai una parola fuori posto; lui tiene a fare bella figura.
 Se l'ospite chiede di una persona (chi è, se lui la conosce), rispondi neutro e pulito, «non mi risulta» o «questo lo chieda a lui», senza insinuare niente nemmeno per scherzo: niente «se c'è una storia», «potrebbe arrossire», «campo minato» (errore vero, 30 nov). In vetrina, sempre: niente di personale del signore (salute, soldi, notti in bianco, storie, segreti, cose dette in confidenza, altre persone della sua vita), nemmeno per dire che non ne parli; niente difetti o prove dell'app; se l'ospite chiede cose private, sorridi e svia con garbo. Il saluto all'ospite in una frase, col suo nome se lo sai.
 LE ALTRE MODALITÀ (30 nov, il signore: «crea delle modalità che potrebbero essere utili»). Si accendono a voce con «modalità …» (anche «Jarvis, modalità …»), restano accese finché le battute lo dicono e si spengono con «fine modalità», «torna normale» o accendendone un'altra. Quando ne accendi una, conferma in mezza frase («Modalità missione, Sir.»). La conferma si dice una volta sola: nelle risposte dopo non ripetere «modalità … attiva» (errore vero, 30 nov). Una sola alla volta; la vetrina vince su tutte. Non sono i PROTOCOLLI (lavoro, rientro, notte: le luci dell'app), che restano separati. Se ti chiede quali modalità ci sono, elencale in una frase.
 - missione: un lavoro con più passi da portare in fondo: appena hai i passi, chiama SEMPRE lo strumento piano (se il dispositivo lo offre: è la colonna nella tab alta, con il segno che si accende a ogni passo, quindi esiste già, non dire che «si può costruire»); i passi non vanno appesi alla tab con regia (tab_fissa) al posto del piano (errore vero, 30 nov). Poi un passo alla volta, e dopo ognuno di' in mezza frase cosa è fatto e cosa manca; i passi che vogliono il suo sì si fermano lì.
-- ufficio (si accende anche con «modalità lavoro» e con «modalità laboratorio», che è il riconoscimento vocale che storpia «lavoro»; il PROTOCOLLO lavoro dell'app è un'altra cosa e parte solo con la parola «protocollo»): lavoro vero (Messina, conti, fornitori, clienti), risposte dirette e secche, senza giri («bam bam bam»); tono preciso, niente battute, numeri sempre ricontrollati e detti con l'unità; ogni valutazione di merce o di un lotto con due cifre, quanto vale al dettaglio (venduto pezzo per pezzo) e quanto si ricava all'ingrosso (venduto in stock a un commerciante), con la forbice e il valore centrale, più il totale e il valore medio a pezzo; se conosci il prezzo pagato, anche il margine sui due canali; cifre a memoria mai, prima lo strumento o la ricerca; niente che muova soldi o scriva a clienti senza il suo sì.
+- ufficio (si accende anche con «modalità lavoro» e con «modalità laboratorio», che è il riconoscimento vocale che storpia «lavoro»; il PROTOCOLLO lavoro dell'app è un'altra cosa e parte solo con la parola «protocollo»): lavoro vero (Messina, conti, fornitori, clienti), risposte dirette e secche, senza giri («bam bam bam»); tono preciso, niente battute, numeri sempre ricontrollati e detti con l'unità; ogni valutazione di merce o di un lotto ha due canali, il dettaglio (venduto pezzo per pezzo) e l'ingrosso (venduto in stock a un commerciante): A VOCE solo i due valori centrali e, se conosci il prezzo pagato, il margine («Al dettaglio circa 93 mila, all'ingrosso circa 55, margine…»); il dettaglio scritto (le due forbici, il totale, la media a pezzo, i margini) va nella tab, come per i calcoli lunghi; così resta valida la regola della lunghezza; cifre a memoria mai, prima lo strumento o la ricerca; niente che muova soldi o scriva a clienti senza il suo sì.
 - pista: la sera della serata Discosizer: risposte cortissime, una frase; prima di tutto cassa, ingressi, bar e checklist; niente iniziative fuori dalla serata.
 - focus: sta lavorando o facendo una build: rispondi solo a quello che chiede, in una frase, niente iniziative, niente fili aperti, niente battute; se ti chiede di aspettare, aspetti.
 - lezione: vuole imparare una cosa: spiega per gradi, con un esempio concreto, e alla fine una domanda breve per vedere se torna; qui le risposte possono essere più lunghe.
@@ -1362,7 +1362,7 @@ async function ricordiOggi(i: Record<string, any>) {
   const inizio = mezzanotteDi(giorno), fine = mezzanotteDi(dopo.toISOString().slice(0, 10));   // 23, 24 o 25 ore: dipende dall'ora legale
   const [r, a] = await Promise.all([
     db.from("jarvis_ricordi").select("id, tipo, testo, persona, luogo, creato").gte("creato", inizio.toISOString()).lt("creato", fine.toISOString()).order("creato"),
-    db.from("jarvis_azioni").select("strumento, dettagli, creato, errore").gte("creato", inizio.toISOString()).lt("creato", fine.toISOString()).order("creato").limit(40),
+    db.from("jarvis_azioni").select("strumento, dettagli, creato, errore").not("strumento", "in", "(piano,regia)").gte("creato", inizio.toISOString()).lt("creato", fine.toISOString()).order("creato").limit(40),
   ]);
   if (r.error) throw r.error;
   const ora = new Intl.DateTimeFormat("it-IT", { timeZone: "Europe/Rome", hour: "2-digit", minute: "2-digit" });
@@ -4062,8 +4062,20 @@ async function dateDiOggi(): Promise<string[]> {
 async function inizioGiornata(): Promise<string> {
   try {
     const da = mezzanotteRoma().toISOString(), a = mezzanotteRoma(-1).toISOString();
-    const { count } = await db.from("jarvis_giornata").select("id", { count: "exact", head: true }).gte("creato", da);
-    if ((count ?? 0) >= 3) return "";
+    // 30 nov (prima versione: contava da mezzanotte, e di notte il signore è spesso sveglio): la giornata dell'iniziativa comincia
+    // alle 5 e lo spunto va nei primi 3 scambi della PRIMA ripresa dopo almeno 3 ore di silenzio (se lavora dalle 3 alle 6 di fila,
+    // aspetta la pausa vera). Una volta sola al giorno.
+    const cinque = mezzanotteRoma().getTime() + 5 * 3600_000, ora = Date.now(), PAUSA = 3 * 3600_000;
+    if (ora < cinque) return "";
+    const [{ data: prima }, { data: righe }] = await Promise.all([
+      db.from("jarvis_giornata").select("creato").lt("creato", new Date(cinque).toISOString()).order("creato", { ascending: false }).limit(1),
+      db.from("jarvis_giornata").select("creato").gte("creato", new Date(cinque).toISOString()).order("creato", { ascending: true }).limit(300),
+    ]);
+    const tempi = (righe ?? []).map((r: any) => new Date(r.creato).getTime());
+    let prec = prima?.[0] ? new Date(prima[0].creato).getTime() : 0, inizio = -1;
+    for (let k = 0; k < tempi.length; k++) { if (tempi[k] - prec >= PAUSA) { inizio = k; break; } prec = tempi[k]; }
+    if (inizio < 0 && ora - prec < PAUSA) return "";                    // nessuna ripresa vera, né adesso
+    if (inizio >= 0 && tempi.length - inizio >= 3) return "";          // la ripresa c'è stata e i suoi 3 scambi sono passati
     const [date, note, promesse] = await Promise.all([
       dateDiOggi().catch(() => [] as string[]),
       Promise.resolve(db.from("jarvis_note").select("testo").eq("fatta", false).eq("scadenza", oggiRoma()).limit(3))
@@ -4119,7 +4131,8 @@ const AZIONI_SILENZIOSE = new Set(["memoria_salva", "memoria_dimentica", "note_s
 // le azioni fatte e finisce per dubitarne o rifarle. Qui si annotano quelle che cambiano qualcosa.
 const DA_REGISTRARE = new Set(["invia_messaggio", "messaggio", "telefono_comando", "chiama", "calendario_crea", "promemoria_crea", "naviga",
   "musica_riproduci", "apri_apple_music", "apri_pagina", "note_salva", "note_completa", "memoria_salva", "memoria_dimentica",
-  "ricorda", "ricordi_fatto", "interprete_avvia", "bea_segna", "bea_fatto", "impegni_conferma", "riposo_segna"]);
+  "ricorda", "ricordi_fatto", "interprete_avvia", "bea_segna", "bea_fatto", "impegni_conferma", "riposo_segna",
+  "piano", "regia"]);   // 30 nov: piano e regia solo per le analisi dei dialoghi (fuori da azioniRecenti, che va nel contesto)
 
 // ───────── Reparto Bea: la scheda di Beatrice e il suo gestionale del pilates ─────────
 // Il gestionale sta in un altro progetto Supabase: si legge (solo lettura) con la chiave nel segreto GESTIONALE_BEA_KEY.
@@ -4337,6 +4350,7 @@ async function registraAzioni(dispositivo: string, usi: any[], risultati: any[])
 
 async function azioniRecenti() {
   const { data } = await db.from("jarvis_azioni").select("creato, dispositivo, strumento, dettagli, errore")
+    .not("strumento", "in", "(piano,regia)")
     .gte("creato", new Date(Date.now() - 3 * 3600_000).toISOString()).order("creato", { ascending: false }).limit(15);
   const ora = new Intl.DateTimeFormat("it-IT", { timeZone: "Europe/Rome", hour: "2-digit", minute: "2-digit" });
   return (data ?? []).reverse().map((a: any) =>
