@@ -35,6 +35,9 @@
 - **Tirare a indovinare invece di dire «non lo so».** Sul perché il modello si abbassava ho proposto due teorie sbagliate (carico server, poi instradamento) prima di ammettere che non lo sapevo. → **Lezione:** se non so, lo dico subito e verifico; niente ipotesi vendute per fatti.
 - **Dare comandi senza verificare l'ambiente.** Ho suggerito `/model` e `/effort` come se fossero di `claude.ai`: sono comandi di Claude Code. Su `claude.ai` il modello/sforzo si cambiano col **selettore in basso** (Opus 5.5, Alto). → **Lezione:** verificare dov'è l'utente prima di dare istruzioni operative.
 - **Troppe scuse.** All'inizio mi scusavo troppo e cedevo troppo. → **Lezione:** accountability senza auto-flagellazione.
+- **Troppi cambi in una notte (30 nov–1 dic).** Tre cervelli (v195, v196, v197) e la build 31 uno dopo l'altro, senza vederne funzionare uno sul telefono: il dialogo è peggiorato e non si sapeva più per colpa di cosa. → **Lezione:** un cambio, una prova vera sul telefono, poi il prossimo. Se un cervello piace (la v195 delle 22:12), si fissa prima di toccare altro.
+- **Toccare un numero senza leggere la catena che lo usa (build 31).** Ho allungato la pausa dei racconti (1,8 → 1,95 s), ma una seconda regola la accorcia al 70% quando la voce scende: l'aumento reale era un decimo di secondo. → **Lezione:** prima di cambiare un valore si legge tutto il codice che lo usa e si misura sui dati veri cosa cambia.
+- **Proposte non richieste.** Pulizie di memoria e ritocchi che lui non aveva sentito come problema. → **Lezione:** si propone solo ciò che corregge un fastidio che lui ha sentito sul telefono, o un errore misurato che si ripete.
 
 ### 4b. Errori del cervello di JARVIS (trovati nei dialoghi e corretti)
 - **Prezzi a memoria.** Ha stimato un orologio IWC «15–60 mila» quando il listino è ~180.000 $. → Regola: **ricerca web prima di qualsiasi cifra** di mercato.
@@ -43,6 +46,7 @@
 - **Dichiarare riuscito ciò che non lo era.** «Kind of Blue è partito» mentre suonava un'altra traccia (causa poi trovata nell'app). → Regola: annuncia «partito/in riproduzione» solo dopo che lo strumento conferma quel titolo.
 - **Nominare un segreto per dire che non lo nomina.** In «modalità vetrina» ha citato proprio la cosa intima che non andava nominata. → Regola: le cose intime non si nominano mai ad alta voce, nemmeno per dire che non se ne parla.
 - **Ripetizioni e lunghezza.** Ripeteva la conferma della modalità; a voce dava valutazioni troppo lunghe. → Regole: la conferma si dice una volta; a voce due cifre + il resto nella tab.
+- **Regole di stile scritte «verso il chiedere» (v196, 30 nov).** Due righe («se non sai una cosa, dillo e poi chiedi», «o chiedi e aspetti, o fai») hanno spinto JARVIS a fare domande invece di agire: dialogo dell'1 dic 01:34 «orribile», poi il ritorno a v195. → **Lezione:** le regole di stile si scrivono verso il fare, e si provano da sole prima di aggiungerne altre.
 
 ### 4c. Errori tecnici / di build
 - **Il disastro del 25 nov:** spesa API moltiplicata, 4 build e 12 cervelli buttati facendo troppe cose insieme e prove a pagamento senza via. → Da lì la REGOLA FONDAMENTALE (§3) e il report costi sempre.
