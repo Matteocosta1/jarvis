@@ -6,6 +6,16 @@
 
 ---
 
+## 0. Come far girare questa chat al massimo (leggere per primo)
+
+Per avere qui la stessa capacità delle chat migliori:
+
+- **Modello e sforzo:** tenere la chat su **Opus 5.5** con sforzo **alto** (`/model`, `/effort high`). È la potenza di base.
+- **Niente argomenti di cyber-sicurezza in questa chat.** Sono il tema che fa scattare un classificatore di sicurezza e declassa il modello per l'intera conversazione. Qualunque discussione di quel tipo va tenuta in una **chat separata, usa-e-getta**; questa resta sul lavoro dell'app di JARVIS e così resta su Opus 5.5.
+- **Un pezzo alla volta, richieste precise:** vale la REGOLA FONDAMENTALE di `CLAUDE.md` (risparmio, niente cambi non richiesti).
+
+---
+
 ## 1. Stato attuale (verificato il 30 nov 2026)
 
 - **Ramo Xcode:** `claude/build-23`. **Version app:** `13.9`. **Ultima build:** `13.9 (29)` — controllo Compila **VERDE** (0 errori, 0 warning), pronta da caricare con Pull + Archive + TestFlight.
