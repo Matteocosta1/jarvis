@@ -569,7 +569,7 @@ Cervello **v139** (commit 784a26a, impronta 6ac92616…) poi **v140** (Gemini pr
 - Ripubblicato il file del commit 70f949b (impronta 96b1a46e…, identica a v195): Supabase lo numera v199. Prova generale superata, ~1,22 $ (jarvis_sviluppo). index.ts sul ramo = v195.
 - Da provare: il signore stanotte con la build 13.9 (30) (la stessa combinazione del 30 nov 22:01).
 
-## 1 dic, 04:50 · build 13.9 (32) — controllo VERDE (run 46571246899), NON consegnata: il signore deve dire se la vuole = 13.9 (30) + solo l'isola della 31 (richiesta del signore)
+## 1 dic, 04:50 · build 13.9 (32) — controllo VERDE (run 46571246899), consegnata (05:07, il signore la carica su TestFlight) = 13.9 (30) + solo l'isola della 31 (richiesta del signore)
 
 - Unica differenza dalla 30: IsolaJarvis.swift com'era nella 31 (commit e486f73): l'attesa in sottofondo si chiude 5 s prima che iOS sospenda l'app, il compito in sottofondo finisce solo dopo che l'isola VOCE è chiusa davvero, e alla chiusura dell'app (multitasking) l'isola VOCE si spegne (al massimo 1,5 s). Provata nella 31 alle 04:2x: «l'isola mi sembra che funzioni».
 - Niente pause nuove, niente «non mi tagliare», niente cambio di volume col microfono: tutto il resto è la 30.
