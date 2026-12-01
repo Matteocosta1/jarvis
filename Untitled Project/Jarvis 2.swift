@@ -2032,8 +2032,6 @@ final class Jarvis: NSObject, ObservableObject {
         // 11 nov: il ritmo del signore. Ha ripreso a parlare subito dopo che la frase era stata chiusa (aggiunta): era stato tagliato,
         // la prossima volta JARVIS aspetta un po' di più; una frase detta e chiusa bene riporta piano ai tempi normali
         if fineVoce != nil, !ripetuta { if unisciA != nil || comeAggiunta { RitmoSignore.condiviso.ripresa() } else { RitmoSignore.condiviso.fraseChiusaBene() } }
-        // 30 nov sera: «non mi tagliare», «fammi finire»: lo dice lui, da qui in poi JARVIS aspetta di più (vale tre riprese)
-        if fineVoce != nil, !ripetuta, FineFrase.lamentaTaglio(testoGrezzo) { RitmoSignore.condiviso.lamentato() }
         var testo = testoGrezzo.trimmingCharacters(in: .whitespacesAndNewlines)
         let fotoDaMandare = foto
         let giroDaMandare = fotoGiro

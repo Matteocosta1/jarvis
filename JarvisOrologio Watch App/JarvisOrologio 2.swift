@@ -385,8 +385,6 @@ final class JarvisOrologio: NSObject, ObservableObject {
             if fase == .elaboro { compito = nil; fase = .attesa }   // solo «piano» o «voce normale»: prima restava a «pensare»
             return
         }
-        // 30 nov sera, come l'iPhone: «non mi tagliare», «fammi finire»: da qui in poi aspetta di più (vale tre riprese)
-        if aVoce, FineFrase.lamentaTaglio(testo) { RitmoSignore.condiviso.lamentato() }
         if Self.eSoloSilenzio(testo) {                          // «muto», «stop», «basta», «zitto», «Jarvis, basta»: tace e resta in attesa
             if fase == .elaboro || fase == .parlo { segnaInterruzione() }
             fraseIncompleta = nil                               // 12 nov (E12): zittito, la frase rimasta a metà non si riprende

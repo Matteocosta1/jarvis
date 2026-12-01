@@ -22,10 +22,6 @@ enum IsolaJarvis {
     /// All'avvio dell'app: i tasti dell'isola che non aprono JARVIS (ComandoIsola) passano da qui; il cervello riceve il
     /// gettone per accendere l'isola della PIOGGIA anche ad app chiusa.
     static func prepara() {
-        // 30 nov sera: chiuso JARVIS (multitasking, o iOS mentre ascoltava fuori dall'app), l'isola VOCE non resta accesa
-        _ = NotificationCenter.default.addObserver(forName: UIApplication.willTerminateNotification, object: nil, queue: .main) { _ in
-            IsolaJarvis.spegniVociAllaChiusura()
-        }
         ComandiIsola.esegui = { a in
             switch a {
             case "basta": AvvisoTravel.spegni()
@@ -149,13 +145,9 @@ enum IsolaJarvis {
                     // 13.9 (27): in ATTESA si chiude sempre. Prima si chiudeva solo se nessuno stava parlando: con voci intorno restava accesa
                     // per ore, perché dopo la sospensione nessuno la spegneva più.
                     chiusuraAttesa?.cancel(); chiusuraAttesa = nil
-                    // in ATTESA si chiude comunque (microfono fuori dall'app spento); se sta parlando con lui il dialogo non si tocca.
-                    // 30 nov sera: il compito finisce solo dopo che l'isola è chiusa davvero (prima finiva subito, e l'isola restava)
-                    let chiude = attesaScaduta?(true) ?? true
-                    Task { @MainActor in
-                        if chiude { await chiudiVociDavvero() }
-                        compitoAttesa.chiudi()
-                    }
+                    // in ATTESA si chiude comunque (microfono fuori dall'app spento); se sta parlando con lui il dialogo non si tocca
+                    if attesaScaduta?(true) ?? true { chiudiVoci() }
+                    compitoAttesa.chiudi()
                 }
             }
         }
@@ -163,18 +155,8 @@ enum IsolaJarvis {
             var attesa = durataAttesa
             var rinvii = 0
             while !Task.isCancelled {
-                // 30 nov sera (isola IN ATTESA rimasta accesa con JARVIS chiuso): in sottofondo iOS concede circa 30 s; si chiude
-                // 5 s prima che finiscano, così la chiusura arriva davvero (dopo, iOS sospende l'app e nessuno la spegne più)
-                let margine = UIApplication.shared.backgroundTimeRemaining - 5
-                let ultimaOccasione = margine < attesa
-                try? await Task.sleep(for: .seconds(max(0.5, min(attesa, margine))))
+                try? await Task.sleep(for: .seconds(attesa))
                 guard !Task.isCancelled else { return }
-                if ultimaOccasione {
-                    guard attesaScaduta?(true) ?? true else {                // sta parlando con lui: il dialogo non si tocca
-                        chiusuraAttesa = nil; compitoAttesa.chiudi(); return
-                    }
-                    break
-                }
                 if attesaScaduta?(false) ?? true { break }
                 // 13.9 (27) (29 nov, isola «ATTESA» accesa dalle 19:42 alle 19:52): con voci o rumore intorno si rimandava di 10 s
                 // senza fine. Ora al massimo due volte (50 s in tutto), poi si chiude: se il signore parla davvero a JARVIS, la fase
@@ -191,31 +173,9 @@ enum IsolaJarvis {
             guard !Task.isCancelled else { return }
             chiusuraAttesa = nil
             if attivita?.content.state.tipo == "voce" { attivita = nil }
-            // 30 nov sera: prima l'isola si chiude davvero, poi si lascia sospendere l'app. Prima `chiudiVoci()` chiedeva la
-            // chiusura e subito dopo il compito in sottofondo finiva: iOS sospendeva JARVIS prima che la chiusura arrivasse
-            await chiudiVociDavvero()
+            chiudiVoci()
             compitoAttesa.chiudi()
         }
-    }
-
-    /// 30 nov sera: chiude le isole VOCE e aspetta che iOS le abbia chiuse (da chiamare prima di lasciar sospendere l'app).
-    private static func chiudiVociDavvero() async {
-        for a in Activity<AttivitaJarvis>.activities where a.content.state.tipo == "voce" {
-            await a.end(nil, dismissalPolicy: .immediate)
-        }
-    }
-
-    /// 30 nov sera: JARVIS sta per essere chiuso (dal multitasking, o da iOS mentre ascoltava in sottofondo). L'isola VOCE si spegne
-    /// adesso: dopo nessuno potrebbe più farlo, e toccandola l'app ripartirebbe dall'avvio. Si aspetta al massimo 1,5 s.
-    nonisolated static func spegniVociAllaChiusura() {
-        let fatto = DispatchSemaphore(value: 0)
-        Task.detached {
-            for a in Activity<AttivitaJarvis>.activities where a.content.state.tipo == "voce" {
-                await a.end(nil, dismissalPolicy: .immediate)
-            }
-            fatto.signal()
-        }
-        _ = fatto.wait(timeout: .now() + 1.5)
     }
 
     private static func fermaAttesa() {
