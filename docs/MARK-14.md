@@ -16,11 +16,11 @@ Per avere qui la stessa capacità delle chat migliori:
 
 ---
 
-## 1. Stato attuale (verificato il 1 dic 2026, 21:00)
+## 1. Stato attuale (verificato il 2 dic 2026, 01:50)
 
 - **Chat di lavoro:** una sola chat alla volta tocca codice e cervello (1 dic, il signore: «lavora questa», la sessione `session_014JqBbK…`). Le altre, se aperte, leggono e scrivono solo documenti: due chat che caricano sullo stesso ramo si pestano i commit e un push durante un Compila lo annulla.
-- **Ramo Xcode:** `claude/build-23`. **Version app:** `13.9`. **Ultima build:** `13.9 (32)` = la 13.9 (30) + solo l'isola che si spegne della 31 (Compila VERDE, run 46571246899; caricata dal signore il 1 dic 05:07). La 13.9 (31) è scartata (pause più lunghe e «non mi tagliare» non hanno tolto i tagli).
-- **Cervello vivo:** `jarvis` **versione 199** = il file della **v195** (commit `70f949b`, sha256 `96b1a46e9ff82856dca98cf4e7cbf0f7ead745a50d5a34da2d82087d3bd73352`), ripubblicato il 1 dic 05:02. v196–v198 scartati (vedi registro). `jarvis-briefing` **versione 50**.
+- **Ramo Xcode:** `claude/build-23`. **Version app:** `13.9`. **Ultima build:** `13.9 (33)` = la 32 + cuffie (la voce segue l'uscita nuova) + anticipo anche dopo le foto + frase doppia non ridetta + misure (folla, voce fuori). Compila VERDE (run 46778843379), 2 dic. La 13.9 (32) era la 30 + l'isola; la 31 è scartata.
+- **Cervello vivo:** `jarvis` **versione 200** = v195 + tre vizi corretti («da qui non vedo», note dell'app dette ad alta voce, «lo prendo da quello che mi dice lei»), commit `99700cc`, sha256 `069db63b…`, 2 dic 01:20. `jarvis-briefing` **versione 50**.
 - **Problemi aperti (1 dic):** tagli quando si ferma a pensare (il verdetto «aspetto» del cervello arriva dopo che la pausa è scaduta); anticipo spento per 10 minuti dopo ogni foto (risposte a ~3,4 s invece di ~0,8 s); la memoria legge solo gli 80 fatti più recenti e perde quelli importanti ma vecchi (Vinyl Hustler); l'archivio salva doppioni e nomi storpiati; vizi «da qui non vedo» e «lo prendo da quello che mi dice lei»; voce sparita con l'isola uscendo per scegliere una foto (causa da capire).
 - **⭐ Cervello di riferimento (il migliore, da cui tornare sempre, col suo via):** `jarvis` **v187** (sha256 `1f407a64…`, commit **`ccbd47f145891d56d9d266d7558c419272f666b9`**, copia in `supabase/riferimento/cervello-migliore-30nov/`) + `jarvis-briefing` v50 (sha256 `25ee3928…`). Comando di ritorno in cima a `docs/REGISTRO-BUILD.md`. Secondo punto di ritorno: v181 del 29 nov (`supabase/riferimento/cervello-migliore-29nov/`).
 - **Supabase:** progetto «Discosizer Serate» (`axalouhijcsizqgnneco`). Cervello = Edge Function `jarvis`, file unico `supabase/functions/jarvis/index.ts`.
