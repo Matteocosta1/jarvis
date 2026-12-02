@@ -3691,7 +3691,6 @@ async function giaDetto(storia: any[], letteGia: Promise<UltimeRisposte>): Promi
   // 25 nov (v153, analisi del dialogo delle 7:39): passato al tu, «fratello» in quattro risposte, la stessa domanda rifatta, una
   // domanda in fondo a ogni risposta. Si leggono dalle ultime risposte (senza le citazioni, che possono essere messaggi per altri)
   const parlato = (t: string) => senzaToni(t).replace(/«[^»]*»|"[^"]*"|“[^”]*”/g, " ");
-  const conTu = mie.slice(-3).some((t) => TU_A_LUI.test(parlato(t)));
   const conFratello = mie.slice(-3).some((t) => FRATELLO_A_LUI.test(parlato(t)));
   const domande = tutte.slice(-16).flatMap((t) => senzaToni(t).split(/(?<=[.!?…])\s+/).filter((f) => f.trim().endsWith("?")))
     .map((f) => f.trim()).filter((f) => f.split(/\s+/).length >= 2).slice(-6);   // 27 nov: dalle ultime 16 risposte (erano 3)
@@ -3733,7 +3732,6 @@ async function giaDetto(storia: any[], letteGia: Promise<UltimeRisposte>): Promi
     corregge ? "adesso ti sta correggendo o è seccato con te: rispondi calmo e naturale, con poche parole, come una persona che ha capito; niente battute né risate, niente «ha ragione» né «me lo segno», niente regole nuove promesse su di te, niente spiegazioni del perché hai sbagliato, e non chiedergli di dirti l'errore o da dove ripartire" : "",
     haRagione ? `«ha ragione» l'hai già detto ${haRagione === 1 ? "una volta" : `${haRagione} volte`} di recente: non dirlo più` : "",
     toniUsati.length ? `registro delle ultime risposte: ${toniUsati.join(" → ")} (vale solo se il suo umore è ancora quello: se è cambiato, se ti corregge o è seccato, segui il suo tono di adesso, senza strascichi)` : "",
-    conTu ? "nelle ultime risposte gli hai dato del tu: torna al lei, senza farlo notare" : "",
     conFratello ? "nelle ultime risposte l'hai chiamato «fratello»: lui si chiama «Sir», la parola fratello resta sua" : "",
     domande.length ? `domande che gli hai già fatto: «${domande.join("», «")}»: non rifarle, né uguali né con altre parole (se ha già risposto, la risposta ce l'hai; se non ha risposto, lascia stare)` : "",
     fattiCitati.length ? `cose su di lui che hai già citato oggi, da non ripetere: «${fattiCitati.join("», «")}»` : "",
@@ -6519,7 +6517,15 @@ Deno.serve(async (req) => {
           correzione = ilSignoreCorregge(ultimaDomanda);   // v154
           // v161 (replay del v160: «Ha ragione, sbaglio io», «mi dica pure se vuole che lo segni» anche col [Già detto]): le note
           // che valgono per QUESTA risposta stanno subito prima delle sue parole, accanto al promemoria della misura
+          // 2 dic (v206): il lei è grammatica, quindi regola fissa. Prova del 2 dic: le risposte col tu rimaste nella conversazione
+          // trascinano le successive (06:54, anche senza richiesta) e la nota in fondo a [Già detto] non bastava. Ora la nota sta qui,
+          // subito prima delle sue parole, quando nelle ultime 3 risposte c'è del tu, quando lui chiede il tu o lo chiama fratello.
+          const mieRecenti = scelti.filter(({ m }) => m.role === "assistant" && typeof m.content === "string").slice(-3)
+            .map(({ m }) => String(m.content).replace(/\[[a-z][a-z \-]{0,23}\]\s*/gi, "").replace(/«[^»]*»|"[^"]*"|“[^”]*”/g, " "));
+          const tuInPiu = /\b(?:voler|dir|dar|far|aiutar|sentir|chieder|ricordar|mandar|veder|ascoltar|scriver|lasciar|portar)ti\b|\b(?:con|per|a|da|tra) te\b/i;
+          const notaLei = mieRecenti.some((t) => TU_A_LUI.test(t) || tuInPiu.test(t)) || /\b(?:del|al) tu\b|\bdammi il tuo\b|\b(?:fratello|fratè|bro)\b/i.test(ultimaDomanda);
           const notaAdesso = [
+            notaLei ? "rispondi col lei in ogni parola (la, le, Lei; vuole, sa, me lo dica): il tu è suo, il lei è tuo; se nelle tue risposte di prima c'è del tu, era un errore: non continuarlo" : "",
             correzione ? "ti sta correggendo o è deluso: calmo, poche parole; niente «ha ragione», niente «me lo segno», niente promesse su di te né domande su cosa sistemare" : "",
             SUL_FUNZIONAMENTO.test(ultimaDomanda) ? "parla dell'app o di come funzioni: il sintomo che racconta è vero, una frase sul fatto, niente cause né diagnosi; note e issue solo se le chiede lui" : "",
           ].filter(Boolean).join("; ");
