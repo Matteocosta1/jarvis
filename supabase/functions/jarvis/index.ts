@@ -3883,6 +3883,10 @@ async function ponteContesto(domanda: string, primaDiLui: string): Promise<strin
 /// P6 (12 nov): il signore si è fermato a metà e tace da qualche secondo. Una persona chiede il pezzo che manca, sul punto.
 const NOTA_DOPO_ASPETTO = `\n[Ascolto: il signore si è fermato a metà di questa frase e tace da qualche secondo. Se la frase basta per rispondere, rispondi. Se si aggancia a una cosa che ha già detto lui nelle battute appena prima («ti ho detto…», «come dicevo…», «prima…»), il pezzo c'è già: collega e rispondi a quello. Solo se manca davvero il pezzo che conta (una persona o una cosa che non compare da nessuna parte: «Gli ho detto che…» → «Cosa gli ha detto?»), chiediglielo con una domanda brevissima sul punto, senza ripetere la sua frase.]`;
 /// P5 (12 nov): una frase presa dal microfono sempre acceso, senza «Jarvis»: se non era per lui, JARVIS tace come farebbe una persona.
+/// v226 (2 dic 12:57: «Siri, chiama Ivan de Vincenzi», detto da Matteo al suo telefono, preso da JARVIS per un ordine): una frase
+/// sentita senza «Jarvis» che comincia col nome di un altro assistente è per quell'assistente. «Google» solo con «ok/ehi» davanti
+/// («Google dice che…» può essere detto a lui).
+const ALTRO_ASSISTENTE = /^\s*(?:(?:(?:ehi|ehy|hey|ok|okay)[,\s]+)?(?:siri|alexa)\b|(?:ehi|ehy|hey|ok|okay)[,\s]+google\b)/i;
 const NOTA_SILENZIO = `\n[Ascolto libero: questa frase l'ha sentita il microfono sempre acceso, senza «Jarvis». Se è chiaro che il signore non sta parlando con te (parla con un'altra persona o al telefono, legge ad alta voce, canta, commenta la TV o la musica), rispondi soltanto «[silenzio]» e nient'altro: l'app resta zitta. Se la frase è per te, o nel dubbio, rispondi normalmente.]`;
 /// 12.0 (10) · il silenzio prudente: quanto dopo la sua risposta ha parlato il signore (`dopo_risposta_s`), al polso più cauto, e
 /// gli errori recenti (frasi su cui JARVIS ha taciuto e il signore l'ha dovuto richiamare: erano per lui).
@@ -6797,6 +6801,8 @@ Deno.serve(async (req) => {
           aspettoAttivo = corpo.capisce_aspetto === true && corpo.a_voce === true && corpo.dopo_aspetto !== true && senzaFoto;
           // P5: la frase l'ha presa il microfono sempre acceso, senza «Jarvis»: se non era per lui, tace (mai con il suo nome dentro)
           silenzioAttivo = corpo.capisce_silenzio === true && corpo.ascolto_libero === true && corpo.a_voce === true && senzaFoto && !NOMI_JARVIS.test(ultimaDomanda) && !NOMI_JARVIS_INIZIO.test(ultimaDomanda);
+          // v226: parlata a Siri o ad Alexa (senza «Jarvis»): silenzio subito, senza chiamare il modello
+          if (silenzioAttivo && ALTRO_ASSISTENTE.test(ultimaDomanda)) { invia({ t: "silenzio" }); segnaTempi("silenzio"); chiudi(); return; }
           // P6: dopo una frase a metà e qualche secondo di silenzio, la domanda sul punto
           const dopoRisposta = Number.isFinite(Number(corpo.dopo_risposta_s)) && corpo.dopo_risposta_s !== null ? Number(corpo.dopo_risposta_s) : null;
           const notaRecupero = corpo.recupero === "nome" ? NOTA_RECUPERO_NOME : corpo.recupero === "libero" ? NOTA_RECUPERO_LIBERO : "";
