@@ -462,7 +462,7 @@ const STRUMENTI_SERVER: any[] = [
     { name: "posta_rispondi", description: "Manda la risposta a una mail dalla casella iCloud del signore (Re: con lo stesso oggetto, al mittente). SOLO dopo che il signore ha approvato il testo esatto in questa conversazione: prima proponi il testo e chiedi «la mando?». Indica id (da posta_priorita o email_leggi di questa conversazione) oppure mittente (nome o parte dell'oggetto): vale solo per mail viste nelle ultime 48 ore; se più mail corrispondono, il risultato elenca le candidate e devi chiedere quale.",
       input_schema: { type: "object", properties: { id: { type: "string" }, mittente: { type: "string" }, testo: { type: "string", description: "il testo approvato dal signore, senza firma" },
         rimanda: { type: "boolean", description: "true SOLO per rimandare una risposta rimasta incerta («Non so se è partita»), con lo stesso testo, dopo il sì esplicito del signore («sì, rimandala»); si può solo dopo 10 minuti" } }, required: ["testo"] } }] : []),
-  { name: "radar_pioggia", description: "RADAR: la pioggia nelle prossime 2 ore, a quarti d'ora, dove si trova il signore adesso: se piove, fra quanti minuti, quanti mm nella prima mezz'ora, verso che ora smette. Per «pioverà tra poco?», «mi serve l'ombrello?», «radar pioggia». Per domani o i prossimi giorni usa meteo.",
+  { name: "radar_pioggia", description: "RADAR: la pioggia nelle prossime 2 ore, a quarti d'ora, dove si trova il signore adesso: se piove, fra quanti minuti, quanti mm nella prima mezz'ora, verso che ora smette. Per «pioverà tra poco?», «mi serve l'ombrello?», «radar pioggia». Per domani o i prossimi giorni usa meteo. Gli avvisi arrivano anche da soli, come notifica: la pioggia in arrivo (dalle 8 alle 23:30) e il gelo, una volta al giorno quando fuori si scende sotto zero (dalle 7 alle 23:30).",
     input_schema: { type: "object", properties: {} } },
 ];
 const WEB_SEARCH = { type: "web_search_20250305", name: "web_search", max_uses: 3,
@@ -2167,13 +2167,45 @@ function avvisoPioggia(x: { inizia_min: number; mm_30: number }) {
 /// Ogni 10 minuti (pg_cron → jarvis-briefing → qui): decide se mandare l'avviso. Una volta per pioggia: si riarma solo
 /// dopo un'ora asciutta. Mai tra le 23:30 e le 8; al massimo un avviso ogni 3 ore. Solo pioggia vera (almeno 0,3 mm
 /// nella prima mezz'ora) e vicina (entro 45 minuti).
+/// 2 dic (v208, il signore alle 7:15: «nuova regola, quando scende sotto lo zero mi avverti»): il RADAR avvisa anche del gelo.
+/// Pioggia dalle 8:00 alle 23:30 (come prima); gelo dalle 7:00 alle 23:30, una volta al giorno, solo notifica (niente isola).
 async function radarAvviso() {
   const parti = Object.fromEntries(new Intl.DateTimeFormat("en-GB", { timeZone: "Europe/Rome", hour: "2-digit", minute: "2-digit", hourCycle: "h23" })
     .formatToParts(new Date()).map((p) => [p.type, p.value]));
   const minuti = Number(parti.hour) * 60 + Number(parti.minute);
-  if (minuti >= 23 * 60 + 30 || minuti < 8 * 60) return { manda: false, motivo: "notte (23:30-8:00)" };
+  if (minuti >= 23 * 60 + 30 || minuti < 7 * 60) return { manda: false, motivo: "notte (23:30-7:00)" };
   const pos = await posizioneSalvata(12);
   if (!pos) return { manda: false, motivo: "nessuna posizione recente dall'iPhone" };
+  if (minuti >= 8 * 60) {
+    const p = await pioggiaAvviso(pos);
+    if (p.manda) return p;
+    const g = await geloAvviso(pos).catch((e) => ({ manda: false, motivo: `gelo: ${(e as Error).message}` }));
+    return g.manda ? g : p;
+  }
+  return await geloAvviso(pos);
+}
+
+/// v208: sotto zero dove si trova il signore → un avviso al giorno (jarvis_cache «gelo» tiene il giorno dell'ultimo).
+async function geloAvviso(pos: { lat: number; lon: number }) {
+  const url = `https://api.open-meteo.com/v1/forecast?latitude=${pos.lat.toFixed(4)}&longitude=${pos.lon.toFixed(4)}` +
+    `&current=temperature_2m,apparent_temperature&timezone=Europe%2FRome`;
+  const r = await fetch(url, { signal: AbortSignal.timeout(8000) });
+  if (!r.ok) throw new Error(`Open-Meteo non risponde: ${r.status}`);
+  const d = await r.json();
+  const t = Number(d?.current?.temperature_2m), perc = Number(d?.current?.apparent_temperature);
+  if (!Number.isFinite(t)) return { manda: false, motivo: "temperatura non disponibile" };
+  if (t >= 0) return { manda: false, motivo: `sopra zero (${t} °C)`, temperatura: t };
+  const oggi = new Intl.DateTimeFormat("sv-SE", { timeZone: "Europe/Rome" }).format(new Date());
+  const { data: c } = await db.from("jarvis_cache").select("valore").eq("chiave", "gelo").maybeSingle();
+  if (c?.valore?.giorno === oggi) return { manda: false, motivo: "gelo già avvisato oggi", temperatura: t };
+  await db.from("jarvis_cache").upsert({ chiave: "gelo", valore: { giorno: oggi, temperatura: t }, aggiornato: new Date().toISOString() });
+  const gradi = (x: number) => `${Math.round(x) === 0 ? 0 : Math.round(x)} °C`;
+  const percepiti = Number.isFinite(perc) && Math.round(perc) !== Math.round(t) ? `, percepiti ${gradi(perc)}` : "";
+  return { manda: true, tipo: "gelo", titolo: "Gelo", testo: `Sir, fuori siamo a ${gradi(t)}${percepiti}: si copra bene.`, temperatura: t };
+}
+
+/// La pioggia in arrivo (prima era tutto radarAvviso): una volta per pioggia, riarmata dopo un'ora asciutta.
+async function pioggiaAvviso(pos: { lat: number; lon: number }): Promise<any> {
   const r = await radarPioggia(pos.lat, pos.lon);
   const { data: c } = await db.from("jarvis_cache").select("valore").eq("chiave", "radar").maybeSingle();
   const stato: { evento?: boolean; avvisato?: string; asciutto_da?: string | null } = c?.valore ?? {};
@@ -6523,7 +6555,7 @@ Deno.serve(async (req) => {
           // 07:01 un tu trascinato da risposte più vecchie), quando lui chiede il tu o lo chiama fratello.
           const mieRecenti = scelti.filter(({ m }) => m.role === "assistant" && typeof m.content === "string")
             .map(({ m }) => String(m.content).replace(/\[[a-z][a-z \-]{0,23}\]\s*/gi, "").replace(/«[^»]*»|"[^"]*"|“[^”]*”/g, " "));
-          const tuInPiu = /\b(?:voler|dir|dar|far|aiutar|sentir|chieder|ricordar|mandar|veder|ascoltar|scriver|lasciar|portar)ti\b|\b(?:con|per|a|da|tra) te\b/i;
+          const tuInPiu = /\b(?:voler|dir|dar|far|aiutar|sentir|chieder|ricordar|mandar|veder|ascoltar|scriver|lasciar|portar)ti\b|\b(?:con|per|a|da|tra) te\b|\b(?:figurati|fidati|immagina|tranquillizzati)\b/i;
           const notaLei = mieRecenti.some((t) => TU_A_LUI.test(t) || tuInPiu.test(t)) || /\b(?:del|al) tu\b|\bdammi il tuo\b|\b(?:fratello|fratè|bro)\b/i.test(ultimaDomanda);
           const notaAdesso = [
             notaLei ? "rispondi col lei in ogni parola (la, le, Lei; vuole, sa, me lo dica): il tu è suo, il lei è tuo; se nelle tue risposte di prima c'è del tu, era un errore: non continuarlo" : "",

@@ -5,6 +5,7 @@
 // { promesse: true } (pg_cron ogni 15 minuti) manda le promesse della seconda memoria in scadenza;
 // { diario: true } (pg_cron alle 23:30 di Roma) manda la domanda della sera del diario;
 // { radar: true } (pg_cron ogni 10 minuti) manda l'avviso di pioggia quando il cervello dice che sta per piovere (una volta per pioggia);
+//   2 dic: anche l'avviso del gelo (sotto zero, una volta al giorno, dalle 7), solo notifica;
 //   26 ott sera: insieme alla notifica accende anche la Dynamic Island PIOGGIA sull'iPhone, anche ad app chiusa (push-to-start);
 // { isola_gettone: "…" } (dall'app) il gettone push-to-start dell'iPhone per l'isola della PIOGGIA (tabella jarvis_isola);
 // { notte: true } (pg_cron, alle 4 di Roma) rilegge le frasi del giorno e trova gli impegni detti di passaggio: il briefing li chiede.
@@ -619,7 +620,8 @@ Deno.serve(async (req) => {
       if (!d.manda || typeof d.testo !== "string") return json({ inviata: false, motivo: d.motivo ?? d.errore ?? `cervello ${r.status}` });
       const titolo = String(d.titolo || "Radar");
       const esito = await mandaATutti(titolo, d.testo, "radar");
-      const isola = await isolaPioggia(titolo, d.testo, d).catch((e) => ({ isola: (e as Error).message }));   // 26 ott sera
+      // 2 dic (v208): il gelo è solo una notifica; l'isola resta della pioggia
+      const isola = d.tipo === "gelo" ? { isola: "gelo: solo notifica" } : await isolaPioggia(titolo, d.testo, d).catch((e) => ({ isola: (e as Error).message }));   // 26 ott sera
       return json({ ...esito, ...isola, testo: d.testo });
     } catch (e) { return json({ inviata: false, errore: (e as Error).message }); }
   }
