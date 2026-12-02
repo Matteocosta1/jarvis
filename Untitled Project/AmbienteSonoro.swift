@@ -18,6 +18,11 @@ nonisolated final class AmbienteSonoro: NSObject, SNResultsObserving, @unchecked
     private var ultimoSospiro = Date.distantPast
     private var ultimoSussurro = Date.distantPast
     private var jarvisRideFino = Date.distantPast     // JARVIS sta ridendo lui («[laughs]»): quella risata non è del signore
+    // 2 dic (issue 26): solo misura. L'ultimo suono che ha fatto scattare la «confusione», quando, e se JARVIS stava parlando
+    private var parlaJarvis = false
+    private var ultimaEtichetta = ""
+    private var ultimaConfusione = Date.distantPast
+    private var ultimaMentreParla = false
 
     /// Mac: la musica d'avvio e la voce di JARVIS escono dall'altoparlante del Mac e rientrano dal suo microfono.
     /// Il classificatore le prenderebbe per «musica» o «voce sintetica» e renderebbe JARVIS sordo per 12 secondi
@@ -42,6 +47,20 @@ nonisolated final class AmbienteSonoro: NSObject, SNResultsObserving, @unchecked
     var affollato: Bool {
         lock.lock(); defer { lock.unlock() }
         return Date() < confusioneFino
+    }
+
+    /// 2 dic (issue 26): solo misura, non cambia niente di quello che fa l'app. JARVIS sta parlando (anche sull'iPhone).
+    func segnaParla(_ attivo: Bool) {
+        lock.lock(); parlaJarvis = attivo; lock.unlock()
+    }
+
+    /// 2 dic (issue 26): per i tempi del turno. L'ultimo suono che ha fatto credere «gente intorno» negli ultimi 30 secondi:
+    /// etichetta del classificatore, quanti secondi fa, e «parlava» se JARVIS in quel momento stava parlando.
+    func ultimaConfusionePerMisura() -> String? {
+        lock.lock(); defer { lock.unlock() }
+        let fa = Date().timeIntervalSince(ultimaConfusione)
+        guard fa < 30, !ultimaEtichetta.isEmpty else { return nil }
+        return "\(ultimaEtichetta) \(Int(fa))s" + (ultimaMentreParla ? " parlava" : "")
     }
 
     /// Un analizzatore per il microfono che sta per partire (nil se il classificatore non è disponibile).
@@ -86,7 +105,15 @@ nonisolated final class AmbienteSonoro: NSObject, SNResultsObserving, @unchecked
         let adesso = Date()
         lock.lock()
         let suoNoMio = !(suonaJarvis || adesso < suonaJarvisFino)
-        if rumoroso && suoNoMio { confusioneFino = adesso.addingTimeInterval(12) }
+        if rumoroso && suoNoMio {
+            confusioneFino = adesso.addingTimeInterval(12)
+            // 2 dic (issue 26): solo misura, quale suono è stato
+            let colpevole = r.classifications.filter { c in AmbienteSonoro.segnali.contains(where: { c.identifier.contains($0) })
+                || AmbienteSonoro.gente.contains(where: { c.identifier.contains($0) }) }.max(by: { $0.confidence < $1.confidence })
+            ultimaEtichetta = colpevole?.identifier ?? "folla"
+            ultimaConfusione = adesso
+            ultimaMentreParla = parlaJarvis
+        }
         if suoNoMio && folla < 0.3 {
             // la sua voce (non la stanza, non JARVIS): una risata, un sospiro, un sussurro
             if risata > 0.5 && adesso >= jarvisRideFino { ultimaRisata = adesso }

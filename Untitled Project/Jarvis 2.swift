@@ -246,6 +246,7 @@ final class Jarvis: NSObject, ObservableObject {
             if fase == .attesa { attesaDa = Date() }                       // 26 nov (musica ferma): da quando è libero
             AmbienteSonoro.condiviso.jarvisSuona(avvioInCorso || (Jarvis.usaAscoltoCloud && fase == .parlo))   // la musica d'avvio (e sul Mac la sua voce) non è «confusione»
             BattitoMani.jarvisParla(Jarvis.usaAscoltoCloud && fase == .parlo)   // Mac: la sua voce rientra dal microfono dell'attesa, non sono battiti
+            AmbienteSonoro.condiviso.segnaParla(fase == .parlo)   // 2 dic: solo misura (la «folla» sentita mentre parla JARVIS?)
             EcoMac.condivisa.jarvisParla(Jarvis.usaAscoltoCloud && fase == .parlo)   // difetto 2: quello che sente mentre parla può essere eco
             aggiornaRichiamo()
             if dialogoFuori || IsolaJarvis.voceAccesa { aggiornaIsolaVoce() }   // 12 nov: l'isola VOCE segue il dialogo fuori dall'app
@@ -2875,6 +2876,12 @@ final class Jarvis: NSObject, ObservableObject {
         // i toni («[whispers]») li sa dire solo la voce di JARVIS dal cloud: la voce dell'iPhone li salta
         let detta = vocePerCloud ? frase : TagVoce.togli(frase)
         if detta.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty { return }
+        // 2 dic (1 dic 05:17, il signore: «hai ripetuto la frase due volte»): la stessa frase appena messa in coda per questa risposta
+        // non si ridice. Il controllo sta qui, prima di qualsiasi cambio di stato; il segno resta nei tempi del turno per trovarne la causa
+        if vocePerCloud, risposta != nil, detta.count >= 12, frasiVoce.last == detta {
+            TempiVoce.segna("ms_voce_doppia")
+            return
+        }
         if vocePerCloud, detta.contains("[laughs]") { AmbienteSonoro.condiviso.jarvisRide(per: 6) }   // 12 nov (P2): è la sua risata
         let u = AVSpeechUtterance(string: detta)
         u.voice = Jarvis.voceScelta()
@@ -4022,9 +4029,37 @@ final class VoceCloud: NSObject {
     /// Falso per qualche minuto se il cervello dice che la voce cloud non è configurata.
     var disponibile: Bool { Date() >= sospesaFino }
 
+    /// 2 dic: l'avviso di iOS quando cambia l'uscita audio (cuffie infilate o tolte)
+    private var osservaUscita: NSObjectProtocol?
+    /// 2 dic: l'uscita è cambiata mentre una frase suonava: `suonaFlusso` riaccende il motore sull'uscita nuova
+    private var uscitaCambiata = false
+
     override init() {
         super.init()
         riserva.delegate = self
+        // 2 dic (il signore: «se stacco le cuffie la voce continua ad andare in cuffia, se le infilo mentre parli non ci vai»): il
+        // motore della voce restava agganciato all'uscita di prima finché non si riaccendeva da solo. Ora, quando iOS cambia uscita
+        // per delle cuffie infilate o tolte, la frase che suona riparte dall'inizio della parola sull'uscita nuova; fra una frase e
+        // l'altra il motore si spegne e la frase dopo lo riaccende già sull'uscita giusta
+        osservaUscita = NotificationCenter.default.addObserver(forName: AVAudioSession.routeChangeNotification, object: nil, queue: .main) { [weak self] n in
+            let motivo = (n.userInfo?[AVAudioSessionRouteChangeReasonKey] as? UInt).flatMap(AVAudioSession.RouteChangeReason.init(rawValue:))
+            guard motivo == .newDeviceAvailable || motivo == .oldDeviceUnavailable else { return }
+            let io = self
+            Task { @MainActor in io?.cambiaUscita() }
+        }
+    }
+
+    /// 2 dic: cuffie infilate o tolte. Mentre una frase suona in streaming la riprende dall'inizio della parola sull'uscita nuova
+    /// (la ripresa di quando il signore gli parla sopra, `riavvolgi`); altrimenti spegne il motore, che la frase dopo riaccende.
+    private func cambiaUscita() {
+        TempiVoce.segna("ms_uscita_cambiata")
+        guard let m = motore else { return }
+        if flussoAttivo {
+            uscitaCambiata = true
+            if riavvolgi == nil { riavvolgi = false }
+        } else if m.isRunning {
+            m.stop()
+        }
     }
 
     /// 12 nov (E1): le frasi della risposta anticipata in preparazione (testo → scaricamento in corso).
@@ -4204,6 +4239,7 @@ final class VoceCloud: NSObject {
         guard g == generazione else { return true }
         guard a.quanti >= 2, let pronto = preparaMotore(frequenza) else { return false }
         TempiVoce.segna("ms_suono_vero", per: chiaveInSuono)       // 13.9 (26): il motore suona (il primo pezzo segue subito)
+        if UIApplication.shared.applicationState != .active { TempiVoce.segna("ms_voce_fuori") }   // 2 dic: misura, parla fuori dall'app
         let (m, n, formato) = pronto
         flussoAttivo = true
         defer { if g == generazione { flussoAttivo = false } }
@@ -4222,6 +4258,9 @@ final class VoceCloud: NSObject {
                 riavvolgi = nil
                 let suonato = fatti[min(suonati.valore, fatti.count - 1)]
                 let da = VoceCloud.puntoDiRipresa(pcm: a.tutto, campione: suonato, hz: frequenza, lungo: lungo)
+                // 2 dic: cuffie infilate o tolte: il motore si spegne qui (il punto di ripresa è già preso) e si riaccende più sotto,
+                // agganciato all'uscita nuova
+                if uscitaCambiata { uscitaCambiata = false; m.stop() }
                 n.stop()                                       // i pezzi in fila si tolgono (i loro avvisi vanno al contatore vecchio)
                 suonati = Contatore()
                 fatti = [0]
@@ -4252,6 +4291,7 @@ final class VoceCloud: NSObject {
                 // riorganizza (uscita dall'app, cuffie, il microfono dell'orecchio). Prima si riprovava senza riattivare l'audio e,
                 // se non ripartiva, la frase restava muta fino in fondo. Ora: audio riattivato, motore riacceso; se proprio non
                 // riparte, la frase la dice la voce dell'iPhone (JARVIS non resta mai muto)
+                TempiVoce.segna("ms_motore_ripartito")         // 2 dic: misura (voce sparita uscendo dall'app, cuffie)
                 try? AVAudioSession.sharedInstance().setActive(true)
                 m.prepare()
                 if (try? m.start()) != nil { if esitazione == .no { n.play() } } else {
@@ -4671,23 +4711,35 @@ extension Jarvis {
     /// il cervello risponde comunque, o chiede il pezzo che manca (P6). `senza`: la frase è ancora in chat (P6, aspettando che
     /// continui) ma partirà dopo esserne tolta: la conversazione per il cervello e il punto in cui si adotta sono quelli di allora.
     private func lanciaAnticipo(_ m: Messaggio, dopoAspetto: Bool, senza: UUID? = nil) {
-        // 27 nov (issue 21): la richiesta anticipata non porta le foto di poco fa (foto_storia): con una foto ancora «in discorso»
-        // (ultimi 10 minuti) la frase parte solo con `invia`, che la rimette al suo posto. Prima: «guarda anche le altre due» →
-        // «non mi sono arrivate». Stessa regola del giro unico del Mac (partiGiroUnico)
-        if idFotoRecente != nil, !fotoRecenti.isEmpty, Date().timeIntervalSince(quandoFotoRecenti) < 600 { return }
+        // 2 dic (il signore: «la fluidità e la dinamicità prima di tutto»): con una foto ancora «in discorso» (ultimi 10 minuti) la
+        // richiesta anticipata porta anche lei la foto di poco fa al suo posto nella conversazione (foto_storia), come `invia`.
+        // Prima (27 nov, issue 21) l'anticipo restava spento 10 minuti dopo ogni foto: 1 dic, voce dopo 3,4 s invece di 0,8.
+        // «Cosa vedi?» vuole una foto nuova: lì, come prima, la frase parte solo con `invia`
+        let vista = finestraCervello().filter { $0.id != senza }
+        var fotoStoria: (Int, [Data])?
+        if let idF = idFotoRecente, !fotoRecenti.isEmpty, Date().timeIntervalSince(quandoFotoRecenti) < 600 {
+            if Jarvis.chiedeVista(m.testo) { return }
+            if let k = vista.firstIndex(where: { $0.id == idF }) {
+                fotoStoria = (k, fotoRecenti)
+                quandoFotoRecenti = Date()          // finché se ne parla, la tiene davanti (come `invia`)
+            }
+        }
         anticipiTurno += 1
         var ultimoPrima = messaggi.last?.id
         if let s = senza, let i = messaggi.firstIndex(where: { $0.id == s }) { ultimoPrima = i > 0 ? messaggi[i - 1].id : nil }
         let a = Anticipo(messaggio: m, ultimoPrima: ultimoPrima)
         a.dopoAspetto = dopoAspetto
         anticipo = a
-        var storia: [[String: Any]] = finestraCervello().filter { $0.id != senza }.map(Jarvis.perCervello)
+        var storia: [[String: Any]] = vista.map(Jarvis.perCervello)
         storia.append(Jarvis.perCervello(m))
         // 12 nov (P4, P5): anche qui la frase d'attesa sulla richiesta e il silenzio se la frase non era per JARVIS
         var corpo: [String: Any] = ["messaggi": storia, "dispositivo": Impostazioni.dispositivo, "strumenti_client": Strumenti.nomi,
                                     "strumenti_client_def": Regia.definizioni,                       // 12.0 (10): la regia
                                     "a_voce": true, "anticipo": true, "capisce_silenzio": true, "ponte_contesto": true]
         if dopoAspetto { corpo["dopo_aspetto"] = true } else { corpo["capisce_aspetto"] = true }   // 12 nov (A1)
+        if let fs = fotoStoria {      // 2 dic: la foto di poco fa, al suo posto nella conversazione (come `invia`)
+            corpo["foto_storia"] = ["indice": fs.0, "immagini": fs.1.map { $0.base64EncodedString() }] as [String: Any]
+        }
         if richiamo.sveglio && !richiamo.conNome {
             corpo["ascolto_libero"] = true
             if let s = FineFrase.dopoRisposta(fine: fineUltimaRisposta, inizio: richiamo.inizioFrase) { corpo["dopo_risposta_s"] = s }   // 12.0 (10)
@@ -4925,6 +4977,8 @@ extension Jarvis {
         if !chiusaDa.isEmpty { misura["fine_da"] = chiusaDa }
         chiusaDa = ""
         if let f = VoceAttiva.condivisa.fondoDb { misura["fondo_db"] = f }
+        // 2 dic (issue 26, «ogni macchina che passa devo dire Jarvis»): l'ultimo suono che ha fatto credere «gente intorno»
+        if let folla = AmbienteSonoro.condiviso.ultimaConfusionePerMisura() { misura["folla"] = folla }
         anticipiButtati = 0
         motivoChiusura = ""
     }
