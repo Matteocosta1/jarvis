@@ -3721,7 +3721,7 @@ async function impegniGiaRicordati(): Promise<string[]> {
   return detti.filter(Boolean);
 }
 /// v158: i fatti sul suo stato che JARVIS tende a ricitare (la notte in bianco, la stanchezza…).
-const FATTI_SU_DI_LUI = /(notte in bianco|non ha dormito|senza dormire|poco sonno|dormito poco|stanco morto|è stanco|stanchezza|in piedi dalle [a-zà]+|il mal di testa|la schiena|la discussione con bea|la lite con bea)/gi;
+const FATTI_SU_DI_LUI = /(notte in bianco|non ha dormito|senza dormire|poco sonno|dormito poco|stanco morto|è stanco|stanchezza|in piedi dalle [a-zà]+|nottata|notte lunga|la notte che ha fatto|fino alle (?:due|tre|quattro|cinque|sei)(?: e [a-z]+)?|il mal di testa|la schiena|la discussione con bea|la lite con bea)/gi;   // v225: anche la nottata
 /// v154 (dialogo delle 8:57): il signore lo sta correggendo, si lamenta di lui o è seccato. Allora niente risate né tono da gioco,
 /// qualunque cosa scelga il modello. Toglie solo allegria, non aggiunge niente: un falso allarme dà al massimo una voce di base.
 /// Se però ride anche lui («ah ah», «che ridere») vale il suo tono.
@@ -4403,18 +4403,25 @@ async function inizioGiornata(): Promise<string> {
 }
 
 /// v224 (2 dic, alle 7:09 «Lei come ha dormito?» dopo 109 frasi tra l'una e le sei: il cervello non sapeva che era stato sveglio).
-/// Di mattina (6–14) una riga sola: se stanotte (0–6) avete parlato, da che ora a che ora. Una lettura del database, nessuna chiamata.
+/// v225 (test delle 12:00: «Quattro ore scarse» inventate; la riga diceva «fino alle 05:10» ma si era parlato fino alle 10:43 e la
+/// sola pausa lunga era 10:43–11:59): di mattina (6–14) una riga da mezzanotte ad adesso: da che ora si parla e la pausa più lunga
+/// (l'unico posto dove può esserci stato il sonno). Una lettura del database, nessuna chiamata.
 async function rigaNotte(): Promise<string> {
   try {
     const ore = Number(new Intl.DateTimeFormat("en-GB", { timeZone: "Europe/Rome", hour: "2-digit", hourCycle: "h23" }).format(new Date()));
     if (ore < 6 || ore >= 14) return "";
     const zero = mezzanotteRoma().getTime();
     const { data } = await db.from("jarvis_giornata").select("creato").gte("creato", new Date(zero).toISOString())
-      .lt("creato", new Date(zero + 6 * 3600_000).toISOString()).order("creato", { ascending: true }).limit(500);
-    const t = (data ?? []).map((r: any) => new Date(r.creato));
-    if (t.length < 5) return "";
-    const hm = (d: Date) => new Intl.DateTimeFormat("it-IT", { timeZone: "Europe/Rome", hour: "2-digit", minute: "2-digit", hourCycle: "h23" }).format(d);
-    return `\n[Stanotte: era sveglio, avete parlato dalle ${hm(t[0])} alle ${hm(t[t.length - 1])} (${t.length} frasi). La notte la conosci già: se si parla di sonno o di stanchezza parti da qui, senza ripeterlo a ogni risposta.]`;
+      .order("creato", { ascending: true }).limit(600);
+    const t = (data ?? []).map((r: any) => new Date(r.creato).getTime());
+    if (t.filter((x) => x < zero + 6 * 3600_000).length < 5) return "";        // stanotte non avete parlato davvero
+    const punti = [...t, Date.now()];
+    let da = 0, a = 0;
+    for (let k = 1; k < punti.length; k++) if (punti[k] - punti[k - 1] > a - da) { da = punti[k - 1]; a = punti[k]; }
+    const hm = (x: number) => new Intl.DateTimeFormat("it-IT", { timeZone: "Europe/Rome", hour: "2-digit", minute: "2-digit", hourCycle: "h23" }).format(new Date(x));
+    const min = Math.round((a - da) / 60_000), durata = min >= 60 ? `${Math.floor(min / 60)} h ${String(min % 60).padStart(2, "0")}` : `${min} minuti`;
+    const pausa = a === punti[punti.length - 1] ? `dalle ${hm(da)} fino ad adesso (${durata})` : `dalle ${hm(da)} alle ${hm(a)} (${durata})`;
+    return `\n[Da mezzanotte: avete parlato dalle ${hm(t[0])} (${t.length} frasi); la pausa più lunga è ${pausa}: il sonno, se c'è stato, sta lì. Le ore di sonno le dici solo se le hai da qui o dalla Salute; se si parla di sonno o di stanchezza parti da qui, senza ripeterlo a ogni risposta.]`;
   } catch { return ""; }
 }
 
