@@ -4470,6 +4470,7 @@ const AZIONI_SILENZIOSE = new Set(["memoria_salva", "memoria_dimentica", "note_s
 const DA_REGISTRARE = new Set(["invia_messaggio", "messaggio", "telefono_comando", "chiama", "calendario_crea", "promemoria_crea", "naviga",
   "musica_riproduci", "apri_apple_music", "apri_pagina", "note_salva", "note_completa", "memoria_salva", "memoria_dimentica",
   "ricorda", "ricordi_fatto", "interprete_avvia", "bea_segna", "bea_fatto", "impegni_conferma", "riposo_segna",
+  "foto_cerca", "foto_viste", "immagini_cerca",   // v229 (2 dic): mettono foto sullo schermo; al turno dopo sa cosa ha mostrato
   "piano", "regia"]);   // 30 nov: piano e regia solo per le analisi dei dialoghi (fuori da azioniRecenti, che va nel contesto)
 
 // ───────── Reparto Bea: la scheda di Beatrice e il suo gestionale del pilates ─────────
