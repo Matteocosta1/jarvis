@@ -4254,17 +4254,30 @@ async function fotoViste(i: Record<string, any>) {
 /// La vetrina detta con altre parole («ti presento…») resta alle battute, come prima.
 const MODALITA_NOMI: Record<string, string> = { vetrina: "vetrina", missione: "missione", ammissione: "missione", ufficio: "ufficio",
   lavoro: "ufficio", laboratorio: "ufficio", pista: "pista", serata: "pista", focus: "focus", lezione: "lezione", confronto: "confronto", relax: "relax" };
-function modalitaDetta(frase: string): string | null | undefined {
-  const t = " " + frase.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]+/g, " ").trim() + " ";
+const normModalita = (s: string) => " " + String(s ?? "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]+/g, " ").trim() + " ";
+/// 2 dic (v210, regole fisse delle modalità, dal dialogo delle 03:51): una modalità nominata dentro una domanda non si accende
+/// («vuoi lavorare in modalità lezione?»); «l'età …» è il riconoscimento che storpia «modalità …»; un sì alla domanda di JARVIS
+/// («Spengo la vetrina?», «Accendo la modalità confronto?») la spegne o l'accende davvero (prima restava com'era).
+function modalitaDetta(frase: string, precedente = ""): string | null | undefined {
+  const t = normModalita(frase);
   if (/ (fine|chiudi|spegni|togli|basta|esci dalla|disattiva) (la |alla )?(modalita|vetrina) /.test(t) || / torna (normale|come prima) /.test(t)
     || / siamo soli / .test(t) || / (modalita|vetrina)( [a-z]+)? (chiusa|spenta|annullata|finita|disattivata|tolta) /.test(t)) return null;
-  const nomi = [...t.matchAll(/ modalita(?= ([a-z]+) )/g)].map((m) => MODALITA_NOMI[m[1]]).filter(Boolean);   // «delle modalità, modalità missione»
+  const domanda = / (vuoi|vuole|preferisci|preferisce|ti va|le va|quale|quali|secondo te|elenca|elencami|che modalita) /.test(t);
+  const nomi = domanda ? [] : [...t.matchAll(/ (?:modalita|l eta|la eta)(?= ([a-z]+) )/g)].map((m) => MODALITA_NOMI[m[1]]).filter(Boolean);   // «delle modalità, modalità missione»
   if (nomi.length) return nomi[nomi.length - 1];
+  const sua = senzaRichiamo(frase);
+  const assenso = ASSENSO.test(sua) || /^(?:sì|si|ok|okay|va bene|certo|esatto|perfetto|volentieri|assolutamente|ovvio)(?=$|[\s,.!?;:])/.test(sua);
+  if (assenso && /\?\s*$/.test(String(precedente ?? "").trim())) {
+    const p = normModalita(precedente);
+    if (/ (spengo|chiudo|tolgo) (la )?(vetrina|modalita)| torniamo noi due /.test(p)) return null;
+    const m = p.match(/ (?:accendo|attivo|metto|passo alla|passiamo alla) (?:la )?modalita ([a-z]+) /);
+    if (m && MODALITA_NOMI[m[1]]) return MODALITA_NOMI[m[1]];
+  }
   return undefined;                                  // niente di nuovo: resta com'è
 }
-async function modalitaDelTurno(frase: string, prova: boolean): Promise<string> {
+async function modalitaDelTurno(frase: string, prova: boolean, precedente = ""): Promise<string> {
   try {
-    const detta = modalitaDetta(frase);
+    const detta = modalitaDetta(frase, precedente);
     const { data: c } = await db.from("jarvis_cache").select("valore, aggiornato").eq("chiave", "modalita").maybeSingle();
     let nome: string | null = c?.valore?.nome ?? null, dal: string = c?.valore?.dal ?? "";
     if (nome && c?.aggiornato && Date.now() - new Date(c.aggiornato).getTime() > 3 * 3600_000) nome = null;   // 3 ore di silenzio
@@ -6608,7 +6621,8 @@ Deno.serve(async (req) => {
             conRicordi ? filoAperto() : Promise.resolve(""),
             giaDetto(scelti.map(({ m }) => m), letteRisposte),
             conRicordi && !provaGenerale ? inizioGiornata() : Promise.resolve(""),   // 30 nov: l'iniziativa del mattino
-            modalitaDelTurno(ultimaDomanda, provaGenerale),                          // 30 nov: la modalità accesa
+            modalitaDelTurno(ultimaDomanda, provaGenerale,                           // 30 nov: la modalità accesa
+              String([...scelti].reverse().find(({ m }) => m.role === "assistant")?.m?.content ?? "")),
           ]);
           const [[{ data: mem }, fatte, avvisoCr, filo, impegniCr], vince, ripetuta] = await Promise.all([Promise.all([
             // decisione 52 (24 ott): oltre 80 fatti si caricano gli 80 più RECENTI (prima erano i più vecchi); i più vecchi che
