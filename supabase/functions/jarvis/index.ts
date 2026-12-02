@@ -4254,15 +4254,19 @@ async function fotoViste(i: Record<string, any>) {
 /// La vetrina detta con altre parole («ti presento…») resta alle battute, come prima.
 const MODALITA_NOMI: Record<string, string> = { vetrina: "vetrina", missione: "missione", ammissione: "missione", ufficio: "ufficio",
   lavoro: "ufficio", laboratorio: "ufficio", pista: "pista", serata: "pista", focus: "focus", lezione: "lezione", confronto: "confronto", relax: "relax" };
+const NOMI_MODALITA = "vetrina|modalita|confronto|lezione|missione|ufficio|pista|focus|relax";
+/// v212: la frase parla di modalità (anche senza cambiarla): allora la riga dice lo stato anche quando non ce n'è nessuna
+const parlaDiModalita = (f: string) => new RegExp(` (modalit[a-z]*|l eta|${NOMI_MODALITA}) `).test(normModalita(f));
 const normModalita = (s: string) => " " + String(s ?? "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]+/g, " ").trim() + " ";
 /// 2 dic (v210, regole fisse delle modalità, dal dialogo delle 03:51): una modalità nominata dentro una domanda non si accende
 /// («vuoi lavorare in modalità lezione?»); «l'età …» è il riconoscimento che storpia «modalità …»; un sì alla domanda di JARVIS
 /// («Spengo la vetrina?», «Accendo la modalità confronto?») la spegne o l'accende davvero (prima restava com'era).
 function modalitaDetta(frase: string, precedente = ""): string | null | undefined {
   const t = normModalita(frase);
-  if (/ (fine|chiudi|spegni|togli|basta|esci dalla|disattiva) (la |alla )?(modalita|vetrina) /.test(t) || / torna (normale|come prima) /.test(t)
-    || / siamo soli / .test(t) || / (modalita|vetrina)( [a-z]+)? (chiusa|spenta|annullata|finita|disattivata|tolta) /.test(t)
-    || / (spegnila|spegniamola|chiudila|chiudiamola|toglila|togliamola) /.test(t)) return null;   // v211
+  // v212: ogni forma di spegnere/chiudere/togliere («spengo la modalità», «chiudi il confronto», «spegnilo», «spegniamola»)
+  if (new RegExp(` (fine|basta|esci dalla) (la |alla |il )?(${NOMI_MODALITA}) | torna (normale|come prima) | siamo soli `).test(t)
+    || new RegExp(` (spegn|speng|chiud|togl|tolg|disattiv)[a-z]* (la |il |alla )?(${NOMI_MODALITA}) `).test(t) || / (spegn|speng|chiud|togl)[a-z]*(la|lo) /.test(t)
+    || new RegExp(` (${NOMI_MODALITA})( [a-z]+)? (chiusa|spenta|annullata|finita|disattivata|tolta) `).test(t)) return null;
   const domanda = / (vuoi|vuole|preferisci|preferisce|ti va|le va|quale|quali|secondo te|elenca|elencami|che modalita) /.test(t);
   const nomi = domanda ? [] : [...t.matchAll(/ (?:modalita|l eta|la eta)(?= ([a-z]+) )/g)].map((m) => MODALITA_NOMI[m[1]]).filter(Boolean);   // «delle modalità, modalità missione»
   if (nomi.length) return nomi[nomi.length - 1];
@@ -4270,7 +4274,7 @@ function modalitaDetta(frase: string, precedente = ""): string | null | undefine
   const assenso = ASSENSO.test(sua) || /^(?:sì|si|ok|okay|va bene|certo|esatto|perfetto|volentieri|assolutamente|ovvio)(?=$|[\s,.!?;:])/.test(sua);
   if (assenso && /\?\s*$/.test(String(precedente ?? "").trim())) {
     const p = normModalita(precedente);
-    if (/ (spengo|spenga|spegniamo|spegnere|chiudo|chiuda|chiudiamo|tolgo|tolga|togliamo)( la| il)? (vetrina|modalita|confronto|lezione|missione|ufficio|pista|focus|relax) | torniamo noi due /.test(p)) return null;
+    if (new RegExp(` (spengo|spenga|spegniamo|spegnere|chiudo|chiuda|chiudiamo|tolgo|tolga|togliamo)( la| il)? (${NOMI_MODALITA}) | torniamo noi due `).test(p)) return null;
     const m = p.match(/ (?:accendo|accenda|accendiamo|attivo|attivi|attiviamo|metto|mettiamo|passo alla|passiamo alla|passiamo in) (?:la )?modalita ([a-z]+) /);
     if (m && MODALITA_NOMI[m[1]]) return MODALITA_NOMI[m[1]];
   }
@@ -4285,9 +4289,11 @@ async function modalitaDelTurno(frase: string, prova: boolean, precedente = ""):
     if (detta !== undefined) { nome = detta; dal = new Date().toISOString(); }
     if (!prova && (nome || c?.valore?.nome)) inSottofondo(db.from("jarvis_cache").upsert({ chiave: "modalita", valore: { nome, dal }, aggiornato: new Date().toISOString() }).then(() => {}, () => {}));
     if (detta === null) return "\n[Modalità: spenta adesso]";   // v211: JARVIS conferma solo quello che è cambiato davvero
-    if (!nome) return "";
+    const neParla = detta === undefined && parlaDiModalita(frase);   // v212: ne parla ma non cambia niente: la riga lo dice chiaro
+    if (!nome) return neParla ? "\n[Modalità: nessuna accesa, adesso non è cambiato niente]" : "";
     const ora = new Intl.DateTimeFormat("it-IT", { timeZone: "Europe/Rome", hour: "2-digit", minute: "2-digit" }).format(new Date(dal || Date.now()));
-    return detta ? `\n[Modalità attiva: ${nome} (accesa adesso)]` : `\n[Modalità attiva: ${nome} (dalle ${ora})]`;
+    return detta ? `\n[Modalità attiva: ${nome} (accesa adesso)]`
+      : `\n[Modalità attiva: ${nome} (dalle ${ora}${neParla ? "; adesso non è cambiato niente" : ""})]`;
   } catch { return ""; }
 }
 
