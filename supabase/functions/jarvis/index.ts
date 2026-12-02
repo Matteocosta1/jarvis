@@ -6134,7 +6134,9 @@ function segnaPromessaVuota(testo: string, strumenti: number, dispositivo: strin
   if (strumenti > 0) return;
   // 25 nov: le 9 segnalazioni vere erano tutte domande («Lo segno nella issue diciassette?»): una domanda non è una promessa.
   // Si guarda frase per frase e si saltano quelle che finiscono con il punto di domanda.
-  const frasi = testo.split(/(?<=[.!?…])\s+|\n+/).map((f) => f.trim()).filter((f) => f && !/\?["»”)]*$/.test(f));
+  // v227 (2 dic, test delle 12:56–13:11: «Se ha dormito altro, mi dica quanto e lo segno» contata 3 volte): una frase con «se»
+  // è un'offerta a condizione, non una cosa detta fatta.
+  const frasi = testo.split(/(?<=[.!?…])\s+|\n+/).map((f) => f.trim()).filter((f) => f && !/\?["»”)]*$/.test(f) && !/(^|[^\p{L}])se([^\p{L}]|$)/iu.test(f));
   if (!frasi.some((f) => PROMESSA_VUOTA.test(f))) return;
   inSottofondo(db.from("jarvis_consumi").insert({ servizio: "promessa_vuota", app: { testo: testo.slice(0, 300), dispositivo } }).then(() => {}, () => {}));
 }
