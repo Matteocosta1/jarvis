@@ -1372,7 +1372,7 @@ async function ricordiOggi(i: Record<string, any>) {
   const inizio = mezzanotteDi(giorno), fine = mezzanotteDi(dopo.toISOString().slice(0, 10));   // 23, 24 o 25 ore: dipende dall'ora legale
   const [r, a] = await Promise.all([
     db.from("jarvis_ricordi").select("id, tipo, testo, persona, luogo, creato").gte("creato", inizio.toISOString()).lt("creato", fine.toISOString()).order("creato"),
-    db.from("jarvis_azioni").select("strumento, dettagli, creato, errore").not("strumento", "in", "(piano,regia)").gte("creato", inizio.toISOString()).lt("creato", fine.toISOString()).order("creato").limit(40),
+    db.from("jarvis_azioni").select("strumento, dettagli, creato, errore").not("strumento", "in", "(piano,regia,mano)").gte("creato", inizio.toISOString()).lt("creato", fine.toISOString()).order("creato").limit(40),
   ]);
   if (r.error) throw r.error;
   const ora = new Intl.DateTimeFormat("it-IT", { timeZone: "Europe/Rome", hour: "2-digit", minute: "2-digit" });
@@ -4471,7 +4471,8 @@ const DA_REGISTRARE = new Set(["invia_messaggio", "messaggio", "telefono_comando
   "musica_riproduci", "apri_apple_music", "apri_pagina", "note_salva", "note_completa", "memoria_salva", "memoria_dimentica",
   "ricorda", "ricordi_fatto", "interprete_avvia", "bea_segna", "bea_fatto", "impegni_conferma", "riposo_segna",
   "foto_cerca", "foto_viste", "immagini_cerca",   // v229 (2 dic): mettono foto sullo schermo; al turno dopo sa cosa ha mostrato
-  "piano", "regia"]);   // 30 nov: piano e regia solo per le analisi dei dialoghi (fuori da azioniRecenti, che va nel contesto)
+  "comando_app",                                   // v230 (2 dic): apre le sezioni (alle 20:35 la sezione Foto rimasta sopra la chat)
+  "piano", "regia", "mano"]);   // 30 nov: piano, regia (v230: e mano) solo per le analisi dei dialoghi (fuori da azioniRecenti, che va nel contesto)
 
 // ───────── Reparto Bea: la scheda di Beatrice e il suo gestionale del pilates ─────────
 // Il gestionale sta in un altro progetto Supabase: si legge (solo lettura) con la chiave nel segreto GESTIONALE_BEA_KEY.
@@ -4680,7 +4681,10 @@ async function registraAzioni(dispositivo: string, usi: any[], risultati: any[])
   const esiti = new Map(risultati.map((r: any) => [String(r.tool_use_id), r]));
   const righe = usi.filter((b: any) => b?.type === "tool_use" && DA_REGISTRARE.has(b.name)).map((b: any) => {
     const r: any = esiti.get(String(b.id));
-    const testo = r ? (typeof r.content === "string" ? r.content : JSON.stringify(r.content)) : "nessun esito";
+    // v230: con le foto allegate (foto_viste) si registra il testo, non l'inizio della foto codificata
+    const testo = r ? (typeof r.content === "string" ? r.content
+      : Array.isArray(r.content) ? (r.content.filter((x: any) => x?.type === "text").map((x: any) => String(x.text ?? "")).join(" ") || "(solo immagini)")
+      : JSON.stringify(r.content)) : "nessun esito";
     const errore = !!r?.is_error || /"errore"|"ok":\s*false/.test(testo);
     return { dispositivo, strumento: b.name, dettagli: JSON.stringify(b.input ?? {}).slice(0, 300), esito: testo.slice(0, 200), errore };
   });
@@ -4689,7 +4693,7 @@ async function registraAzioni(dispositivo: string, usi: any[], risultati: any[])
 
 async function azioniRecenti() {
   const { data } = await db.from("jarvis_azioni").select("creato, dispositivo, strumento, dettagli, errore")
-    .not("strumento", "in", "(piano,regia)")
+    .not("strumento", "in", "(piano,regia,mano)")
     .gte("creato", new Date(Date.now() - 3 * 3600_000).toISOString()).order("creato", { ascending: false }).limit(15);
   const ora = new Intl.DateTimeFormat("it-IT", { timeZone: "Europe/Rome", hour: "2-digit", minute: "2-digit" });
   return (data ?? []).reverse().map((a: any) =>
