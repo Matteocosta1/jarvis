@@ -576,6 +576,8 @@ Cervello **v139** (commit 784a26a, impronta 6ac92616…) poi **v140** (Gemini pr
 2. **Cuffie** (deciso dal signore: «cuffie staccate deve continuare»): come Apple: infilate → continua in cuffia; staccate → continua dall'altoparlante; motore della voce rifatto dopo il passaggio di iOS, ripresa dalla parola; misure dell'uscita e della ripartenza.
 3. **`tempi_app` anche sui turni anticipati** (oggi 5 resoconti su 23 turni).
 4. Da chiedere al signore prima: la riga del volume della build 31 in Orecchio.swift (`voiceProcessingOtherAudioDuckingConfiguration` .min); la protezione dall'eco per i comandi delle sezioni.
+5. **Chat vuota** (il signore, 2 dic 09:34, foto delle 09:31: «quando è vuota è un po' bruttina così»): sotto «Mi parli · un tocco: solo «Jarvis»» resta un riquadro stretto e alto, vuoto, con gli angoli e la lineetta. Da sistemare in questa build o in quella grafica del nuovo «Wake up, daddy's home»; **le proposte le chiede lui quando ha finito col cervello** (mockup prima, niente si applica da solo).
+- Da decidere col signore: build 34 e build grafica del «Wake up, daddy's home» insieme o separate.
 
 ## 2 dic, 09:08 · cervello versione 216 = v215 + l'archivista vede i fatti più recenti; 19 doppioni tolti (via del signore: «confermo procedi»)
 
