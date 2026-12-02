@@ -6519,8 +6519,9 @@ Deno.serve(async (req) => {
           // che valgono per QUESTA risposta stanno subito prima delle sue parole, accanto al promemoria della misura
           // 2 dic (v206): il lei è grammatica, quindi regola fissa. Prova del 2 dic: le risposte col tu rimaste nella conversazione
           // trascinano le successive (06:54, anche senza richiesta) e la nota in fondo a [Già detto] non bastava. Ora la nota sta qui,
-          // subito prima delle sue parole, quando nelle ultime 3 risposte c'è del tu, quando lui chiede il tu o lo chiama fratello.
-          const mieRecenti = scelti.filter(({ m }) => m.role === "assistant" && typeof m.content === "string").slice(-3)
+          // subito prima delle sue parole, quando nelle risposte della conversazione c'è del tu (v207: tutte, non solo le ultime 3:
+          // 07:01 un tu trascinato da risposte più vecchie), quando lui chiede il tu o lo chiama fratello.
+          const mieRecenti = scelti.filter(({ m }) => m.role === "assistant" && typeof m.content === "string")
             .map(({ m }) => String(m.content).replace(/\[[a-z][a-z \-]{0,23}\]\s*/gi, "").replace(/«[^»]*»|"[^"]*"|“[^”]*”/g, " "));
           const tuInPiu = /\b(?:voler|dir|dar|far|aiutar|sentir|chieder|ricordar|mandar|veder|ascoltar|scriver|lasciar|portar)ti\b|\b(?:con|per|a|da|tra) te\b/i;
           const notaLei = mieRecenti.some((t) => TU_A_LUI.test(t) || tuInPiu.test(t)) || /\b(?:del|al) tu\b|\bdammi il tuo\b|\b(?:fratello|fratè|bro)\b/i.test(ultimaDomanda);
