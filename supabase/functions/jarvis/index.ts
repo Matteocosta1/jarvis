@@ -6477,6 +6477,14 @@ Deno.serve(async (req) => {
           servizio: corpo.continua ? "turno_seguito" : "turno", modello: modelloTurno, esito,
           ms_prima_parola: primaTurno ? primaTurno - arrivo : null, ms_totale: Date.now() - arrivo,
           ...(saluteUso.size ? { app: { salute: [...saluteUso].filter((x) => saluteUso.size === 1 || x !== "arrivata").join("+") } } : {}),
+          // v221 (2 dic, la misura chiesta dal signore): dal 1° dic il 42% della spesa dei turni è andato in risposte preparate e
+          // buttate (218 «interrotto», 96 «aspetto»). Qui si segna la frase a metà su cui erano partite, per vedere quali la fanno
+          // partire a vuoto; nessuna chiamata in più.
+          ...((esito === "interrotto" || esito === "aspetto") && Array.isArray(corpo.messaggi) ? (() => {
+            const u = corpo.messaggi.at(-1);
+            const f = u?.role === "user" && typeof u?.content === "string" ? senzaNoteApp(u.content).replace(/^\[[^\]]{1,24}\]\s*/, "").trim() : "";
+            return f ? { app: { ...(saluteUso.size ? { salute: [...saluteUso].join("+") } : {}), frase_a_meta: f.slice(-200), parole: f.split(/\s+/).length, anticipo } } : {};
+          })() : {}),
         }).then(() => {}, () => {}));
       };
       try {
