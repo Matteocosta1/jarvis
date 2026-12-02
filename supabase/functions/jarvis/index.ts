@@ -5428,6 +5428,13 @@ LINGUE STRANIERE: le parole e i nomi stranieri si scrivono come sono, mai riscri
 // 24 ott (punto 4): «prima» sono le frasi già dette della stessa risposta. Vanno a ElevenLabs come previous_text: non si
 // dicono e non si pagano, servono solo a continuare l'intonazione, così le frasi suonano come un discorso unico.
 const conContesto = (modello: string) => !/eleven_v3/.test(modello);   // la v3 non lo accetta; v4, v4 Turbo, Flash e Multilingual sì
+/// v232 (2 dic, «trova l'errore delle parole doppie»): come contesto solo la parte di prima che finisce una frase (. ! ? …).
+/// Con un pezzo a metà (2 dic 03:25: «[laughs] Ci mancherebbe,» e subito dopo «ho la pelle dura.») la voce lo ridiceva:
+/// «ci mancherebbe, ci mancherebbe». Senza frase finita, niente contesto.
+function soloFrasiFinite(t: string): string {
+  const m = t.match(/^[\s\S]*[.!?…]["»”'’)\]]*(?=\s|$)/);
+  return m ? m[0].trim() : "";
+}
 async function voceTts(testo: string, idVoce: unknown, flusso = false, primaGrezza: unknown = "") {
   // 12 nov (audizione): con Eleven v4 le parole straniere suonano meglio scritte come sono; le riscritture all'italiana (PRONUNCE)
   // restano solo per i modelli di prima, se un giorno si tornasse indietro
@@ -5435,7 +5442,7 @@ async function voceTts(testo: string, idVoce: unknown, flusso = false, primaGrez
   const originali = chiaveVoce ? /eleven_v4/.test(await scegliModelloVoce(chiaveVoce).catch(() => "")) : false;
   const dire = (x: string) => originali ? x : pronuncia(x);
   const t = dire(testo.trim().slice(0, 1500));
-  const prima = typeof primaGrezza === "string" ? dire(primaGrezza.trim().slice(-300)) : "";
+  const prima = typeof primaGrezza === "string" ? soloFrasiFinite(dire(primaGrezza.trim().slice(-300))) : "";
   if (!t) return json({ errore: "testo vuoto" }, 400);
   // 13 nov (punto 4): una frase fatta solo di toni («[laughs]») non va a ElevenLabs: la rifiuta (testo vuoto) e si perdeva
   // tempo in due tentativi. L'app nuova la lega alla frase dopo; questa è la rete di sicurezza per le app di prima
