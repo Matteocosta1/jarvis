@@ -23,6 +23,7 @@ Vale per le istruzioni del cervello di JARVIS (J200) e per quello del lavoro (M2
 2. **Ampliare non è allungare.** Niente eccezioni appese («…tranne quando…», «…anche se…»): una regola ampliata dice meglio il principio, con un esempio buono, e resta corta.
 3. **Dire cosa fare, non cosa evitare.** Mai citare la frase sbagliata dentro la regola (la insegna invece di toglierla): si descrive il comportamento giusto con un esempio.
 4. **La storia sta nel registro, non nel cervello.** Date, «errore vero», dialoghi d'origine vanno in `docs/REGISTRO-BUILD.md`, non nelle istruzioni (al modello sono rumore e costano a ogni frase).
+5. **Dopo ogni pubblicazione, il test preciso** (il signore, 2 dic: «si procede così ogni volta»): le frasi esatte da dire a JARVIS, per ognuna cosa è giusto e cosa è sbagliato, quando farle. Poi lui scrive «analizza il test» e si leggono le risposte dal database (jarvis_giornata, jarvis_consumi).
 Le regole che devono essere certe (modalità, scelta del modello, comandi, audio) stanno nel codice, non nel carattere.
 
 ## 💰 MINUTI E CREDITI: REPORT SEMPRE (30 nov 2026, il signore: «ricordati sta roba»)
