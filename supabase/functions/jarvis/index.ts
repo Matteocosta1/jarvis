@@ -6882,6 +6882,7 @@ Deno.serve(async (req) => {
 
         let tenuto = "";
         let paragrafoChiuso = false;
+        let annuncio = false;   // v234: il primo paragrafo annunciava (finiva con i due punti o era corto): niente taglio
         const giaRisposte = await letteRisposte;
         const tono = tenitoreTono(giaRisposte.registri, giaRisposte.risata, correzione);   // 25 nov: il registro tenuto su ogni frase, passaggi graduali; v153: niente due risate di fila
         let contaminato = turnoContaminato(lavoro) || briefingConPosta;
@@ -6903,9 +6904,17 @@ Deno.serve(async (req) => {
               // v157 (prove del 25 nov: due paragrafi anche col promemoria): in una chiacchierata a voce, senza strumenti e senza una
               // spiegazione o un testo chiesti, la risposta finisce col primo paragrafo; il resto non va né alla voce né alla chat
               if (paragrafoChiuso) return;
-              if (tagliaParagrafi && azioni.length === 0 && modello !== MODELLO) {
-                const k = (detto + d).indexOf("\n\n");
-                if (k >= 0 && (detto + d).slice(0, k).trim().length >= 20) { d = (detto + d).slice(detto.length, k); paragrafoChiuso = true; }
+              if (tagliaParagrafi && !annuncio && azioni.length === 0 && modello !== MODELLO) {
+                // v234 (2 dic 21:31–21:32: «Eccole, tre per la vita di tutti i giorni.» e le tre modalità tagliate, quattro volte): un
+                // primo paragrafo che annuncia soltanto (finisce con i due punti, o è sotto i 100 caratteri) non è la risposta: quello
+                // che annuncia arriva tutto, senza taglio
+                const tutto = detto + d;
+                const k = tutto.indexOf("\n\n");
+                if (k >= 0) {
+                  const primo = tutto.slice(0, k).trim();
+                  if (primo.length < 100 || primo.endsWith(":")) annuncio = true;
+                  else if (primo.length >= 20) { d = tutto.slice(detto.length, k); paragrafoChiuso = true; }
+                }
               }
               primaTurno ??= Date.now(); detto += d;
               const conTono = tono.aggiungi(d); if (conTono) invia({ t: "testo", d: conTono });
