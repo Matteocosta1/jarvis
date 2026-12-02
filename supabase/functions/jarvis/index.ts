@@ -3904,7 +3904,9 @@ async function memoriaAutomatica(lavoro: any[], risposta: string, dispositivo = 
     // 25 nov: i fatti scaduti si tolgono qui (l'archivista lavora dopo ogni turno vero)
     inSottofondo(db.from("jarvis_memoria").delete().lt("scade", oggiRoma()).then(() => {}, () => {}));
     const [{ data: mem }, { data: aperti }] = await Promise.all([
-      memoriaValida(db.from("jarvis_memoria").select("id, fatto, categoria, scade")).order("id").limit(300),
+      // v216: i più RECENTI per primi (come il cervello dalla decisione 52). Con 334 fatti e i primi 300 per numero, l'archivista
+      // non vedeva gli ultimi 34 e li riscriveva come nuovi (377 = 356, 379 = 378 nel test delle 9:03)
+      memoriaValida(db.from("jarvis_memoria").select("id, fatto, categoria, scade")).order("id", { ascending: false }).limit(400),
       db.from("jarvis_aperti").select("id, testo").eq("chiuso", false).gte("dal", new Date(Date.now() - 4 * 86400_000).toISOString()).limit(20),
     ]);
     const note = (mem ?? []).map((m: any) => `#${m.id} (${m.categoria}) ${m.fatto}${m.scade ? ` [vale fino al ${m.scade}]` : ""}`).join("\n") || "(vuota)";
