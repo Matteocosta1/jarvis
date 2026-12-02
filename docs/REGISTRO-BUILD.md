@@ -633,14 +633,49 @@ Cervello **v139** (commit 784a26a, impronta 6ac92616…) poi **v140** (Gemini pr
 - v217 (commit 694ba4b, sha256 ce755f65…): nel paragrafo sul «fratello» gli esempi diventano «con parole ogni volta diverse, nate da quello che ha appena detto lui (per esempio «Anche lei per me, Sir.»)». Una frase esce, nessuna entra.
 - Voce tagliata (segnalata dal signore: «ha iniziato una frase… poi si è staccata»): alle 09:14:48 il telefono ha chiesto una voce di 17 caratteri fuori da ogni risposta = «Riprendo il filo:» (`Battute.dicevo()`, l'unica di 17 tra le frasi di ripresa), e dopo nessun'altra voce; dopo «vale doppio» nessuna voce nuova fino alla risposta sul PVC. È l'app (`riprendiSeChiesto` in Jarvis 2.swift), non il cervello → nella build 34 (sotto).
 
-## DA FARE nella build 13.9 (34) (elenco unico, aggiornato il 2 dic 09:27)
+## DA FARE: build 13.9 (34) e build Mark XIV (aggiornato il 2 dic 15:55, analisi chiesta dal signore)
 
-1. **«Riprendo il filo» senza niente dopo** (approvato dal signore il 2 dic 09:26: «correzione nella build»): in `riprendiSeChiesto` la frase di ripresa (`Battute.dicevo()`) e la ripresa stessa solo se nel resto c'è davvero qualcosa da dire (qualche parola vera, non solo punteggiatura o un pezzo di parola); altrimenti la risposta è finita (`avevoFinito`, o niente). E una riga di misura: cosa ha suonato il telefono e perché (ripresa, risposta, frase d'attacco), così si vede nei dati.
-2. **Cuffie** (deciso dal signore: «cuffie staccate deve continuare»): come Apple: infilate → continua in cuffia; staccate → continua dall'altoparlante; motore della voce rifatto dopo il passaggio di iOS, ripresa dalla parola; misure dell'uscita e della ripartenza.
-3. **`tempi_app` anche sui turni anticipati** (oggi 5 resoconti su 23 turni).
-4. Da chiedere al signore prima: la riga del volume della build 31 in Orecchio.swift (`voiceProcessingOtherAudioDuckingConfiguration` .min); la protezione dall'eco per i comandi delle sezioni.
-5. **Chat vuota** (il signore, 2 dic 09:34, foto delle 09:31: «quando è vuota è un po' bruttina così»): sotto «Mi parli · un tocco: solo «Jarvis»» resta un riquadro stretto e alto, vuoto, con gli angoli e la lineetta. Da sistemare in questa build o in quella grafica del nuovo «Wake up, daddy's home»; **le proposte le chiede lui quando ha finito col cervello** (mockup prima, niente si applica da solo).
-- Da decidere col signore: build 34 e build grafica del «Wake up, daddy's home» insieme o separate.
+Proposta: due build in fila, non insieme e non in parallelo. Toccano lo stesso cuore dell'audio (sessione audio, cancellazione
+dell'eco, orecchio, motore della voce): se si rompe qualcosa bisogna sapere quale delle due. La 34 per prima (correzioni, si prova in
+una sera); il mockup della Mark XIV si prepara mentre il signore prova la 34. Decide il signore.
+
+### Build 13.9 (34): solo correzioni
+1. **Cuffie** (issue #30; deciso: staccate → continua dall'altoparlante, infilate → continua in cuffia). La correzione della 33
+   (`cambiaUscita`, Jarvis 2.swift) riaccende il motore mentre iOS sta ancora cambiando uscita: aspettare la fine del passaggio
+   (`AVAudioEngineConfigurationChange`), rifare il motore e riprendere dalla parola. Misura dell'uscita e della ripartenza.
+2. **Volume con l'orecchio acceso** (riga della 31, persa col ritorno alla 30): `voiceProcessingOtherAudioDuckingConfiguration` al
+   minimo in Orecchio.swift. Da sola, senza il resto della 31 (i tagli della 31 venivano da altro). Serve anche alla Mark XIV: con la
+   cancellazione dell'eco accesa iOS abbassa «l'altro audio», quindi anche i Clash sotto la voce.
+3. **«Riprendo il filo» senza niente dopo** (approvato 2 dic 09:26): in `riprendiSeChiesto` la frase di ripresa solo se nel resto ci
+   sono parole vere; altrimenti la risposta è finita. Più una misura di cosa suona il telefono (ripresa, risposta, frase d'attacco).
+4. **`tempi_app` anche sui turni anticipati**: oggi 6 resoconti su 58 turni (10%). Senza, le prove della 34 e della XIV sono al buio.
+5. **Da approvare: protezione dall'eco per i comandi delle sezioni** (1 dic 03:35: JARVIS ha detto «posta e messaggi» e l'orecchio ha
+   aperto Messaggi). Diventa obbligatoria con la Mark XIV: il briefing letto a microfono aperto dice proprio «posta», «meteo»,
+   «messaggi», cioè i nomi delle sezioni.
+6. **Da provare prima (pochi centesimi, col via): frase doppia** («ci mancherebbe, ci mancherebbe», 2 dic 03:26; parole mangiate nel
+   briefing delle 9, 1 dic). Ipotesi: due pezzi della stessa frase chiesti insieme a ElevenLabs, il primo come contesto del secondo
+   (`accoda(_:prima:)`). Se la prova lo conferma, la correzione va nella 34.
+
+### Build Mark XIV (35): grafica e funzioni nuove, prima nel mockup
+1. **Chat vuota** (foto 2 dic 09:31): il riquadro stretto e alto vuoto sotto «Mi parli». Proposte quando le chiede il signore.
+2. **Ascolto «aperto»** (deciso nella recap del 2 dic): il microfono resta aperto finché il signore non tocca, come la chat vocale di
+   Claude; può tacere 5 secondi senza essere tagliato. Da definire nel mockup: si chiude solo col tocco o anche dopo un silenzio
+   lungo; modalità fissa o scelta nelle Impostazioni; come convive con RISERVATO (musica che suona) e con l'anticipo (col tocco
+   l'anticipo non serve: niente risposte buttate). Risolve anche l'issue #26 e le pause dell'issue #28.
+3. **Rito «Wake up, daddy's home» + briefing** (issue #29, scena definitiva 2 dic 03:13): battito di mani da solo (frase facoltativa),
+   riconosciuto meglio (prima la misura dei battiti persi, poi le soglie); Clash sotto per tutta la scena, più bassi quando JARVIS
+   parla; check dei sistemi → ologrammi ai lati → tab piccola con le miniature → tab grande; «Buonasera, Sir. Tutti i sistemi sono
+   operativi. Questo è il briefing di oggi.»; il briefing si scrive nella tab grande con il selettore che evidenzia punto per punto
+   mentre lo legge; a fine briefing le tab si chiudono. Niente rito se suona musica di altre app.
+4. Domande aperte per la XIV: abbonamento Apple Music sul telefono (brano intero = `ApplicationMusicPlayer`, che non ha un volume
+   suo da abbassare: da verificare sul telefono; oggi il rito usa l'anteprima di 30 s con `AVPlayer`, che si abbassa bene ma finisce
+   prima del briefing); a fine scena la musica sfuma o continua; il rito anche all'apertura dell'app al posto dell'avvio di oggi o
+   solo col battito; la scritta MARK XIII → MARK XIV.
+
+### Da verificare sul telefono e chiudere
+- Issue #22 (vetri arancioni) e #24 (tab bassa con la tastiera): fatte nella 13.9 (18) e (19), mai confermate.
+- Issue #17 (reattore, linee del «Parlo»): stato da ricontrollare.
+- `docs/MARK-14.md` è fermo al 30 nov (cervello vivo v200, riferimento v187): da aggiornare (v227, riferimento da decidere).
 
 ## 2 dic, 09:08 · cervello versione 216 = v215 + l'archivista vede i fatti più recenti; 19 doppioni tolti (via del signore: «confermo procedi»)
 
