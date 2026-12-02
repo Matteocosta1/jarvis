@@ -3678,11 +3678,48 @@ async function ultimeRisposte(prova = false): Promise<UltimeRisposte> {
       .gte("creato", new Date(da).toISOString()).order("creato", { ascending: false }).limit(40);
     const tutte = (data ?? []) as { jarvis: string | null; creato: string }[];
     const righe = tutte.filter((r) => Date.parse(r.creato) >= venti).slice(0, 3).reverse().map((r) => String(r.jarvis ?? ""));
-    const fattiOggi = [...new Set(tutte.flatMap((r) => [...String(r.jarvis ?? "").matchAll(FATTI_SU_DI_LUI)].map((m) => m[0].toLowerCase())))].slice(0, 6);
+    const giaRicordati = await impegniGiaRicordati().catch(() => [] as string[]);   // v223
+    const fattiOggi = [...giaRicordati, ...new Set(tutte.flatMap((r) => [...String(r.jarvis ?? "").matchAll(FATTI_SU_DI_LUI)].map((m) => m[0].toLowerCase())))].slice(0, 6);
     return { registri: righe.map((t) => registroDi(t) ?? "base"), risata: RISATA.test(righe.at(-1) ?? ""), fattiOggi };
   } catch { return { registri: [], risata: false, fattiOggi: [] }; }
 }
 const RISATA = /\[(laughs|chuckles|laughs softly)\]/i;
+/// v223 (2 dic, test delle 10:25: «Vado a fare due passi» → «Se passa vicino a Dolly Noire, la consegna è nel pomeriggio», dopo
+/// averla ricordata già più volte in mattinata e con l'avviso delle 15 segnato; il signore: «non me lo ricordare 10 volte»).
+/// I nomi degli impegni di oggi (e dei fatti in memoria che scadono oggi o domani) già detti in una risposta di oggi, anche in
+/// un'altra conversazione o dopo «svuota la chat»: finiscono tra le cose già citate, da ridire solo se lo chiede lui.
+async function impegniGiaRicordati(): Promise<string[]> {
+  const oggi = oggiRoma();
+  const domani = new Date(Date.parse(`${oggi}T12:00:00Z`) + 86400_000).toISOString().slice(0, 10);
+  const [{ data: imp }, { data: mem }] = await Promise.all([
+    db.from("jarvis_impegni").select("testo, persona").eq("giorno", oggi).in("stato", ["proposto", "segnato"]).limit(6),
+    memoriaValida(db.from("jarvis_memoria").select("fatto")).gte("scade", oggi).lte("scade", domani).limit(8),
+  ]);
+  const nomi = new Map<string, string>();   // prima parola in minuscolo → nome intero
+  for (const r of imp ?? []) {                // la persona dell'impegno è già un nome («Dolly Noir»)
+    const p = String((r as any).persona ?? "").trim(), prima = p.split(/\s+/)[0]?.replace(/[^\p{L}'’]/gu, "") ?? "";
+    if (prima.length >= 4 && !/^(Alessandro|Jarvis|Sir)$/i.test(prima)) nomi.set(prima.toLowerCase(), p);
+  }
+  for (const t of [...(imp ?? []).map((r: any) => String(r.testo ?? "")), ...(mem ?? []).map((r: any) => String(r.fatto ?? ""))]) {
+    const parole = t.split(/\s+/);
+    let nome: string[] = [];
+    const chiudi = () => { if (nome.length && !nomi.has(nome[0].toLowerCase())) nomi.set(nome[0].toLowerCase(), nome.join(" ")); nome = []; };
+    parole.forEach((w, i) => {
+      const pulita = w.replace(/[^\p{L}'’]/gu, "");
+      const inizioFrase = i === 0 || /[.!?:]$/.test(parole[i - 1] ?? "");
+      if (!inizioFrase && /^\p{Lu}\p{Ll}{3,}$/u.test(pulita) && !/^(Alessandro|Jarvis|Sir)$/i.test(pulita)) nome.push(pulita); else chiudi();
+      if (/[,;.!?:]$/.test(w)) chiudi();
+    });
+    chiudi();
+  }
+  if (!nomi.size) return [];
+  const da = mezzanotteRoma().toISOString();
+  const detti = await Promise.all([...nomi].slice(0, 4).map(async ([chiave, nome]) => {
+    const { count } = await db.from("jarvis_giornata").select("id", { count: "exact", head: true }).gte("creato", da).ilike("jarvis", `%${chiave}%`);
+    return (count ?? 0) > 0 ? `${nome} (impegno di oggi già ricordato: lo ridici solo se te lo chiede lui)` : "";
+  }));
+  return detti.filter(Boolean);
+}
 /// v158: i fatti sul suo stato che JARVIS tende a ricitare (la notte in bianco, la stanchezza…).
 const FATTI_SU_DI_LUI = /(notte in bianco|non ha dormito|senza dormire|poco sonno|dormito poco|stanco morto|è stanco|stanchezza|in piedi dalle [a-zà]+|il mal di testa|la schiena|la discussione con bea|la lite con bea)/gi;
 /// v154 (dialogo delle 8:57): il signore lo sta correggendo, si lamenta di lui o è seccato. Allora niente risate né tono da gioco,
