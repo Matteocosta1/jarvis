@@ -6739,10 +6739,13 @@ Deno.serve(async (req) => {
             !provaGenerale && PARLA_DEL_TEMPO.test(ultimaDomanda) ? rigaMeteo(turno) : Promise.resolve(""),   // v220: il meteo vero
             conRicordi && !provaGenerale ? rigaNotte() : Promise.resolve(""),                                  // v224: la notte sveglio
           ]);
-          const [[{ data: mem }, fatte, avvisoCr, filo, impegniCr], vince, ripetuta] = await Promise.all([Promise.all([
+          const [[{ data: mem }, { data: fissi }, fatte, avvisoCr, filo, impegniCr], vince, ripetuta] = await Promise.all([Promise.all([
             // decisione 52 (24 ott): oltre 80 fatti si caricano gli 80 più RECENTI (prima erano i più vecchi); i più vecchi che
             // servono li aggiunge qui sotto la ricerca per significato
             memoriaValida(db.from("jarvis_memoria").select("id, fatto, categoria, creata")).order("creata", { ascending: false }).order("id", { ascending: false }).limit(80),
+            // v228 (2 dic): la casa e il lessico ci sono sempre, anche se vecchi (stasera «il calendario del ritiro non lo ho»
+            // con la differenziata in memoria dal 21 nov; e le storpiature dell'orecchio già spiegate)
+            memoriaValida(db.from("jarvis_memoria").select("id, fatto, categoria, creata")).in("categoria", ["casa", "lessico"]).order("id").limit(60),
             azioniRecenti().catch(() => [] as string[]),
             avvisoCredito(),
             conFilo ? leggiFilo(dispositivo, battute).catch(() => ({ riassunto: "", uscite: [] as Battuta[], ereditate: [] as boolean[] }))
@@ -6764,9 +6767,11 @@ Deno.serve(async (req) => {
           if (typeof corpo.audio_domanda === "string") filoDopo = filo0; else filo0();
           // memoria lunga (oltre 80 fatti): si aggiungono quelli più vicini per significato a ciò che chiede adesso
           // nel contesto restano nell'ordine di prima: per categoria, poi dal più vecchio al più nuovo
-          let memoriaTurno: any[] = [...(mem ?? [])].sort((a: any, b: any) => String(a.categoria ?? "").localeCompare(String(b.categoria ?? ""))
+          const recenti = new Set((mem ?? []).map((m: any) => Number(m.id)));
+          let memoriaTurno: any[] = [...(mem ?? []), ...(fissi ?? []).filter((m: any) => !recenti.has(Number(m.id)))]
+            .sort((a: any, b: any) => String(a.categoria ?? "").localeCompare(String(b.categoria ?? ""))
             || (Date.parse(a.creata) || 0) - (Date.parse(b.creata) || 0) || Number(a.id) - Number(b.id));
-          if (memoriaTurno.length >= 80 && ultimaDomanda.trim().length > 8) {
+          if ((mem ?? []).length >= 80 && ultimaDomanda.trim().length > 8) {
             const vicine = await vicini("jarvis_memoria", ultimaDomanda, 12).catch(() => []);
             const presenti = new Set(memoriaTurno.map((m: any) => Number(m.id)));
             const mancano = vicine.filter((v) => !presenti.has(v.id)).map((v) => v.id);
