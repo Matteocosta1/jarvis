@@ -4402,6 +4402,22 @@ async function inizioGiornata(): Promise<string> {
   } catch { return ""; }
 }
 
+/// v224 (2 dic, alle 7:09 «Lei come ha dormito?» dopo 109 frasi tra l'una e le sei: il cervello non sapeva che era stato sveglio).
+/// Di mattina (6–14) una riga sola: se stanotte (0–6) avete parlato, da che ora a che ora. Una lettura del database, nessuna chiamata.
+async function rigaNotte(): Promise<string> {
+  try {
+    const ore = Number(new Intl.DateTimeFormat("en-GB", { timeZone: "Europe/Rome", hour: "2-digit", hourCycle: "h23" }).format(new Date()));
+    if (ore < 6 || ore >= 14) return "";
+    const zero = mezzanotteRoma().getTime();
+    const { data } = await db.from("jarvis_giornata").select("creato").gte("creato", new Date(zero).toISOString())
+      .lt("creato", new Date(zero + 6 * 3600_000).toISOString()).order("creato", { ascending: true }).limit(500);
+    const t = (data ?? []).map((r: any) => new Date(r.creato));
+    if (t.length < 5) return "";
+    const hm = (d: Date) => new Intl.DateTimeFormat("it-IT", { timeZone: "Europe/Rome", hour: "2-digit", minute: "2-digit", hourCycle: "h23" }).format(d);
+    return `\n[Stanotte: era sveglio, avete parlato dalle ${hm(t[0])} alle ${hm(t[t.length - 1])} (${t.length} frasi). La notte la conosci già: se si parla di sonno o di stanchezza parti da qui, senza ripeterlo a ogni risposta.]`;
+  } catch { return ""; }
+}
+
 /// Le proposte della notte ancora senza risposta, per il contesto del turno (vuoto se non ce ne sono: niente in più nel turno).
 async function impegniDaConfermare(): Promise<string> {
   try {
@@ -6708,6 +6724,7 @@ Deno.serve(async (req) => {
             modalitaDelTurno(ultimaDomanda, provaGenerale,                           // 30 nov: la modalità accesa
               String([...scelti].reverse().find(({ m }) => m.role === "assistant")?.m?.content ?? "")),
             !provaGenerale && PARLA_DEL_TEMPO.test(ultimaDomanda) ? rigaMeteo(turno) : Promise.resolve(""),   // v220: il meteo vero
+            conRicordi && !provaGenerale ? rigaNotte() : Promise.resolve(""),                                  // v224: la notte sveglio
           ]);
           const [[{ data: mem }, fatte, avvisoCr, filo, impegniCr], vince, ripetuta] = await Promise.all([Promise.all([
             // decisione 52 (24 ott): oltre 80 fatti si caricano gli 80 più RECENTI (prima erano i più vecchi); i più vecchi che
@@ -6765,7 +6782,7 @@ Deno.serve(async (req) => {
             || (storia.at(-2)?.role === "assistant" && (/^\s*Diario(?: della sera)?, Sir\b/.test(primaDiLuiTesto) || (DOMANDA_SALUTE.test(primaDiLuiTesto) && ultimaDomanda.length <= 120))));
           const notaSalute = sullaSalute ? rigaSalute(saluteQui!, dispositivo) : "";
           if (sullaSalute) saluteUso.add("contesto");
-          const [episodiCr, altriCr, apertoCr0, giaCr, oggiCr0, modalitaCr, meteoCr] = await extra;
+          const [episodiCr, altriCr, apertoCr0, giaCr, oggiCr0, modalitaCr, meteoCr, notteCr] = await extra;
           const oggiCr = briefingModo ? "" : oggiCr0;            // nel briefing le date ci sono già
           const apertoCr = apertoCr0 + oggiCr + modalitaCr;
           const senzaFoto = !corpo.immagine && !(Array.isArray(corpo.immagini) && corpo.immagini.length);
@@ -6789,7 +6806,7 @@ Deno.serve(async (req) => {
           const imgs = immaginiValide(corpo.immagine, corpo.immagini);
           const fotoInsiemeN = corpo.foto_insieme === true && imgs.length > 1 ? imgs.length : 0;
           const misura = fotoInsiemeN ? misuraFotoInsieme(fotoInsiemeN) : MISURA_TURNO;
-          const testoUtente = `${contesto(dispositivo, memOrdinata.map((m: any) => `(${m.categoria}) ${unaRiga(String(m.fatto))}`), fatte, turno)}${episodiCr}${testoFilo}${altriCr}${apertoCr}${giaCr}${avvisoCr}${impegniCr}${notaAccettata}${notaSalute}${notaAspetto}${notaBriefing}${meteoCr}${briefingModo ? "" : `\n${misura}`}${notaAdesso ? `\n[Adesso: ${notaAdesso}]` : ""}\n\n${ultimo}`;
+          const testoUtente = `${contesto(dispositivo, memOrdinata.map((m: any) => `(${m.categoria}) ${unaRiga(String(m.fatto))}`), fatte, turno)}${episodiCr}${testoFilo}${altriCr}${apertoCr}${giaCr}${avvisoCr}${impegniCr}${notaAccettata}${notaSalute}${notaAspetto}${notaBriefing}${meteoCr}${notteCr}${briefingModo ? "" : `\n${misura}`}${notaAdesso ? `\n[Adesso: ${notaAdesso}]` : ""}\n\n${ultimo}`;
           if (imgs.length) { turno.foto = imgs[0]; turno.fotoTutte = imgs; }
           // 27 nov · FOTO INSIEME: dall'app 13.9 (12) più foto scelte dalla libreria arrivano con foto_insieme: sono foto diverse, non un giro
           const nota = imgs.length > 1 ? (corpo.foto_insieme === true
