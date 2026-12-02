@@ -4738,7 +4738,12 @@ function scegliModello(testo: string, conImmagine: boolean, dispositivo = "iphon
 /// «\b» in JavaScript non vale per le lettere accentate: qui servono solo parole senza accento in testa.
 const GIA_FATTO = /\b(?:hai|ha|abbiamo|avete|hanno)\s+(?:gia\s+|già\s+|bene\s+)?(?:analizzat|valutat|confrontat|ragionat|approfondit)\w*/g;
 const OPUS_SU_RICHIESTA = new RegExp([
-  "\\b(pensaci bene|pensa bene|ragiona|ragionaci|ragionamento|analizz|analisi|confront|valuta|approfondisc|nel dettaglio|nei dettagli|spiegami bene|spiegamelo bene)",
+  // v214 (2 dic): «analisi» e «confronto» da soli non chiedono di ragionare («un'ottima analisi», «da questa analisi», «a confronto»):
+  // Opus solo per la richiesta vera («fammi un'analisi», «fai un confronto», «confronto tra», «confronta», «confrontiamoci»)
+  "\\b(pensaci bene|pensa bene|ragiona|ragionaci|ragionamento|analizz|valuta|approfondisc|nel dettaglio|nei dettagli|spiegami bene|spiegamelo bene)",
+  "\\b(?:fa(?:mmi|i|ccia|cciamo)|fare|serve|voglio|vorrei|prepara(?:mi)?)\\s+(?:un['’ ]\\s*|una |l['’ ]\\s*)?(?:analisi|confronto)\\b",
+  "\\bconfronto (?:tra|fra)\\b",
+  "\\bconfront(?:a|ami|are|ate|iamo|iamoci|ando)\\b",
   "\\b(strategi|pianific|progetta|business plan|pro e contro|conviene di piu|cosa conviene)",
   "\\b(scrivi|scrivimi|prepara|preparami|redigi|stendi|componi)\\b.{0,30}\\b(mail|email|e-mail|lettera|proposta|post|relazione|testo|contratto|preventivo|messaggio lungo|discorso|presentazione)",
   "\\b(codice|script|bug|funzione javascript|query sql)\\b",
