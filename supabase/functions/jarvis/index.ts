@@ -6592,6 +6592,8 @@ Deno.serve(async (req) => {
           const tuInPiu = /\b(?:voler|dir|dar|far|aiutar|sentir|chieder|ricordar|mandar|veder|ascoltar|scriver|lasciar|portar)ti\b|\b(?:con|per|a|da|tra) te\b|\b(?:figurati|fidati|immagina|tranquillizzati)\b/i;
           const notaLei = mieRecenti.some((t) => TU_A_LUI.test(t) || tuInPiu.test(t)) || /\b(?:del|al) tu\b|\bdammi il tuo\b|\b(?:fratello|fratè|bro)\b/i.test(ultimaDomanda);
           const notaAdesso = [
+            // v213: sulle modalità vale lo stato di adesso, non quello che ha detto prima (test delle 08:40: «Nessuna» con confronto acceso)
+            parlaDiModalita(ultimaDomanda) ? "sulle modalità vale solo lo stato di adesso scritto qui sopra, anche se prima hai detto altro; dillo con parole tue, senza nominare righe o note" : "",
             notaLei ? "rispondi col lei in ogni parola (la, le, Lei; vuole, sa, me lo dica): il tu è suo, il lei è tuo; se nelle tue risposte di prima c'è del tu, era un errore: non continuarlo" : "",
             correzione ? "ti sta correggendo o è deluso: calmo, poche parole; niente «ha ragione», niente «me lo segno», niente promesse su di te né domande su cosa sistemare" : "",
             SUL_FUNZIONAMENTO.test(ultimaDomanda) ? "parla dell'app o di come funzioni: il sintomo che racconta è vero, una frase sul fatto, niente cause né diagnosi; note e issue solo se le chiede lui" : "",
