@@ -3691,6 +3691,20 @@ const FATTI_SU_DI_LUI = /(notte in bianco|non ha dormito|senza dormire|poco sonn
 const CORREZIONE = /(me l'ha(i|) (già )?dett|l'hai (già )?dett|hai detto|mi hai detto|ti ho (già )?detto|te l'ho detto|non si dice|non (devi|è (il tono|giusto|così|questo)|ci siamo|hai capito|va bene|mi piace|ha senso|c'è (niente|nulla) da ridere)|non si può sentire|non (essere|fare) così|sbagli|hai sbagliato|sbagliato|inopportun|fuori luogo|che cazzo|porco dio|madonna|smettila|basta (con|così|ridere)|ti correggo|ti sto correggendo|perch[ée] ridi|risatin|(100|cento|mille) volte|sempre la stessa|peggio di prima|non è umano|lascia (così|stare|perdere)|zitto|stai zitto|cadono le braccia|(sempre )?più scemo|sempre peggio|fa(i)? schifo|mi fai (degli |tanti |troppi )?errori|perch[ée] (parli|dici|rispondi|fai) (così|in quel modo|al femminile)|al femminile)/i;
 /// v160 (replay del 25 nov: «ti sento più piano… per lo sbatti del microfono» → «lo segniamo come difetto da sistemare dal Mac»):
 /// il signore parla di come funziona JARVIS (microfono, volume, voce, tempi, app, build). La regola nel prompt non bastava.
+/// v220 (2 dic, test delle 09:51: «gela ancora?» → «il ghiaccio sui marciapiedi è ancora lì», «per stanotte sì, è probabile», senza
+/// guardare): quando la frase parla del tempo, il meteo di dove si trova il signore entra nel turno (Open-Meteo, gratis), e JARVIS
+/// risponde coi numeri invece che a sensazione, senza un giro in più per lo strumento.
+const PARLA_DEL_TEMPO = /\bgel(?:a|o|ata|ate|ano|erà|eranno|ido|ida)(?![\wàèéìòù])|\bghiacci|\bpiov|\bpioggi|\bnevic|\bneve\b|\bgrandin|\btemporal|\bombrell|\bmeteo\b|che tempo|\btemperatur|\bgradi\b|\bfa (?:freddo|caldo)\b|\b(?:freddo|caldo) fuori\b|\bnebbia\b|\bvento\b/i;
+async function rigaMeteo(turno: any): Promise<string> {
+  try {
+    const pos = typeof turno?.lat === "number" && typeof turno?.lon === "number" ? { lat: turno.lat, lon: turno.lon } : await posizioneSalvata(12);
+    if (!pos) return "";
+    const m: any = await meteoPunto(pos.lat, pos.lon, "dove si trova lui", 2, 1500);
+    if (!m?.adesso || !Array.isArray(m.giorni) || m.giorni.length < 2) return "";
+    const g = (x: any) => `min ${Math.round(x.minima)} °C, max ${Math.round(x.massima)} °C, ${x.cielo}, pioggia ${x.probabilita_pioggia ?? 0}%`;
+    return `\n[Meteo dove si trova lui, letto adesso: ${Math.round(m.adesso.temperatura)} °C (percepiti ${Math.round(m.adesso.percepita)} °C), ${m.adesso.cielo}, vento ${Math.round(m.adesso.vento_kmh)} km/h. Oggi: ${g(m.giorni[0])}. Domani: ${g(m.giorni[1])} (la minima di domani è quella di stanotte). Sul tempo rispondi con questi numeri, senza aggiungere cose che qui non ci sono.]`;
+  } catch { return ""; }
+}
 const SUL_FUNZIONAMENTO = /(microfono|(il tuo |la tua )?(volume|voce) (è |era )?(basso|bassa|più basso|più bassa)|ti sento (più |un po' più )?(piano|basso)|non mi senti|mi ascolti bene|\bbuild\b|il tuo cervello|cervello nuovo|(rispondi|sei) (più |un po' più )?lent|mi rispondi (più )?lentamente|\bissue\b|claude code|ti sento (più )?piano|cuffi|altoparlant|non ti sento)/i;
 const RIDE_ANCHE_LUI = /(\bah ?ah\b|\bahah|haha|che ridere|mi fai (morire|ridere)|😂|🤣)/i;
 function ilSignoreCorregge(testo: string): boolean {
@@ -6648,6 +6662,7 @@ Deno.serve(async (req) => {
             conRicordi && !provaGenerale ? inizioGiornata() : Promise.resolve(""),   // 30 nov: l'iniziativa del mattino
             modalitaDelTurno(ultimaDomanda, provaGenerale,                           // 30 nov: la modalità accesa
               String([...scelti].reverse().find(({ m }) => m.role === "assistant")?.m?.content ?? "")),
+            !provaGenerale && PARLA_DEL_TEMPO.test(ultimaDomanda) ? rigaMeteo(turno) : Promise.resolve(""),   // v220: il meteo vero
           ]);
           const [[{ data: mem }, fatte, avvisoCr, filo, impegniCr], vince, ripetuta] = await Promise.all([Promise.all([
             // decisione 52 (24 ott): oltre 80 fatti si caricano gli 80 più RECENTI (prima erano i più vecchi); i più vecchi che
@@ -6705,7 +6720,7 @@ Deno.serve(async (req) => {
             || (storia.at(-2)?.role === "assistant" && (/^\s*Diario(?: della sera)?, Sir\b/.test(primaDiLuiTesto) || (DOMANDA_SALUTE.test(primaDiLuiTesto) && ultimaDomanda.length <= 120))));
           const notaSalute = sullaSalute ? rigaSalute(saluteQui!, dispositivo) : "";
           if (sullaSalute) saluteUso.add("contesto");
-          const [episodiCr, altriCr, apertoCr0, giaCr, oggiCr0, modalitaCr] = await extra;
+          const [episodiCr, altriCr, apertoCr0, giaCr, oggiCr0, modalitaCr, meteoCr] = await extra;
           const oggiCr = briefingModo ? "" : oggiCr0;            // nel briefing le date ci sono già
           const apertoCr = apertoCr0 + oggiCr + modalitaCr;
           const senzaFoto = !corpo.immagine && !(Array.isArray(corpo.immagini) && corpo.immagini.length);
@@ -6729,7 +6744,7 @@ Deno.serve(async (req) => {
           const imgs = immaginiValide(corpo.immagine, corpo.immagini);
           const fotoInsiemeN = corpo.foto_insieme === true && imgs.length > 1 ? imgs.length : 0;
           const misura = fotoInsiemeN ? misuraFotoInsieme(fotoInsiemeN) : MISURA_TURNO;
-          const testoUtente = `${contesto(dispositivo, memOrdinata.map((m: any) => `(${m.categoria}) ${unaRiga(String(m.fatto))}`), fatte, turno)}${episodiCr}${testoFilo}${altriCr}${apertoCr}${giaCr}${avvisoCr}${impegniCr}${notaAccettata}${notaSalute}${notaAspetto}${notaBriefing}${briefingModo ? "" : `\n${misura}`}${notaAdesso ? `\n[Adesso: ${notaAdesso}]` : ""}\n\n${ultimo}`;
+          const testoUtente = `${contesto(dispositivo, memOrdinata.map((m: any) => `(${m.categoria}) ${unaRiga(String(m.fatto))}`), fatte, turno)}${episodiCr}${testoFilo}${altriCr}${apertoCr}${giaCr}${avvisoCr}${impegniCr}${notaAccettata}${notaSalute}${notaAspetto}${notaBriefing}${meteoCr}${briefingModo ? "" : `\n${misura}`}${notaAdesso ? `\n[Adesso: ${notaAdesso}]` : ""}\n\n${ultimo}`;
           if (imgs.length) { turno.foto = imgs[0]; turno.fotoTutte = imgs; }
           // 27 nov · FOTO INSIEME: dall'app 13.9 (12) più foto scelte dalla libreria arrivano con foto_insieme: sono foto diverse, non un giro
           const nota = imgs.length > 1 ? (corpo.foto_insieme === true
