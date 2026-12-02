@@ -17,6 +17,14 @@ Il signore: «stampatela in testa, deve valere su tutti i modelli». Prima di qu
 4. **Quello che funziona non si tocca** (il cervello prima di tutto).
 5. **Ogni idea, anche buona, prima gli si comunica e si prova insieme**: mai applicarla da soli.
 
+## 🧠 COME SI MODIFICA IL CERVELLO (2 dic 2026, il signore: «aggiornare e ampliare quelle che ci sono già»)
+Vale per le istruzioni del cervello di JARVIS (J200) e per quello del lavoro (M200). Nato dalla notte del 2 dic: vietata la frase «da qui non vedo», il modello è passato ai sinonimi («lo vede lei, non posso dirne la causa», 4 volte in 8 risposte).
+1. **Una entra, una esce.** A ogni errore nuovo prima si cerca la regola che già lo copre e si riscrive quella, più chiara e più generale. Una regola nuova solo se ne assorbe o sostituisce un'altra: le istruzioni non crescono, calano.
+2. **Ampliare non è allungare.** Niente eccezioni appese («…tranne quando…», «…anche se…»): una regola ampliata dice meglio il principio, con un esempio buono, e resta corta.
+3. **Dire cosa fare, non cosa evitare.** Mai citare la frase sbagliata dentro la regola (la insegna invece di toglierla): si descrive il comportamento giusto con un esempio.
+4. **La storia sta nel registro, non nel cervello.** Date, «errore vero», dialoghi d'origine vanno in `docs/REGISTRO-BUILD.md`, non nelle istruzioni (al modello sono rumore e costano a ogni frase).
+Le regole che devono essere certe (modalità, scelta del modello, comandi, audio) stanno nel codice, non nel carattere.
+
 ## 💰 MINUTI E CREDITI: REPORT SEMPRE (30 nov 2026, il signore: «ricordati sta roba»)
 Novembre: ~2.130 minuti di controlli su questo repo (226 Compila: 162 verdi, 24 rossi, 40 annullati), giorni da oltre 300 minuti. Da dicembre si torna al workflow di inizio novembre (3 nov: 78 minuti in tutto il giorno).
 1. **Minuti GitHub** (2.000 inclusi nel piano, si rinnovano il 1° del mese; il conto vero è su https://github.com/settings/billing/usage). **Repository pubblico = i controlli sono gratis** (verificato il 30 nov: `billable {}`). **Privato = il Mac conta ×10**: un Compila da 12-14 minuti costa 120-140 dei 2.000, cioè circa 14 controlli al mese (novembre da privato sarebbe stato ~24.000 minuti). Per chiudere il repository, prima il token GitHub di JARVIS deve avere **Actions: lettura**, altrimenti Costi › SVILUPPO non legge i minuti:
