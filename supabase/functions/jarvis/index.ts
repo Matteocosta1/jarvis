@@ -2175,7 +2175,12 @@ async function radarAvviso() {
   const minuti = Number(parti.hour) * 60 + Number(parti.minute);
   if (minuti >= 23 * 60 + 30 || minuti < 7 * 60) return { manda: false, motivo: "notte (23:30-7:00)" };
   const pos = await posizioneSalvata(12);
-  if (!pos) return { manda: false, motivo: "nessuna posizione recente dall'iPhone" };
+  if (!pos) {
+    // v209: il gelo è di zona, basta una posizione degli ultimi 2 giorni; la pioggia vuole quella fresca
+    const vecchia = await posizioneSalvata(48);
+    if (!vecchia) return { manda: false, motivo: "nessuna posizione dall'iPhone negli ultimi 2 giorni" };
+    return await geloAvviso(vecchia);
+  }
   if (minuti >= 8 * 60) {
     const p = await pioggiaAvviso(pos);
     if (p.manda) return p;
@@ -6364,6 +6369,14 @@ Deno.serve(async (req) => {
   const p = corpo.posizione;
   if (p && typeof p.lat === "number" && typeof p.lon === "number" && Math.abs(p.lat) <= 90 && Math.abs(p.lon) <= 180) {
     turno.lat = p.lat; turno.lon = p.lon; if (typeof p.precisione === "number") turno.precisione = p.precisione;
+    // 2 dic (v209): la posizione di ogni domanda aggiorna anche quella salvata, così il RADAR (pioggia e gelo) sa dove guardare.
+    // Prima si aggiornava solo quando l'iPhone si spostava di molto: a casa restava vecchia di un giorno e gli avvisi tacevano.
+    if (corpo.prova_generale !== true) {
+      const disp = corpo.dispositivo === "orologio" ? "orologio" : corpo.dispositivo === "mac" ? "mac" : "iphone";
+      inSottofondo(Promise.resolve(db.from("jarvis_posizione").upsert({ dispositivo: disp, lat: p.lat, lon: p.lon,
+        precisione: typeof p.precisione === "number" ? p.precisione : null, quando: new Date().toISOString(), aggiornato: new Date().toISOString() }))
+        .then(() => {}, () => {}));
+    }
   }
   // 8 nov notte: la sezione aperta e cosa mostra (l'app la manda a ogni domanda): una riga, al massimo 6.000 caratteri (una mail aperta intera ci sta)
   if (typeof corpo.schermo === "string" && corpo.schermo.trim()) turno.schermo = corpo.schermo.replace(/[\r\n\t]+/g, " ").replace(/\]/g, ")").slice(0, 6000);
