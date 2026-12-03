@@ -1606,6 +1606,11 @@ struct ContentView: View {
         case .daParte: if pila.voceDavanti != nil { liberaSopra(); naviga.chiesta = .aggancio }
         case .diPrima: if let id = sezioneDiPrima() { liberaSopra(); naviga.chiesta = .porta(id) }
         case .sfoglia: if !pila.voci.isEmpty { liberaSopra(); naviga.chiesta = .sfoglio }
+        case .pagine(let si):                                       // 13.9 (34): la tab bassa PAGINE a voce, come la richiama il dito
+            let p = Pagine.condivisa
+            if !si { p.chiudi(muto: false) }
+            else if p.su { p.stringi(false) }                       // già lì, piccola: si apre grande
+            else { p.apri(davanti: pila.voci.firstIndex { $0.id == ultimaDavanti } ?? max(0, pila.voci.count - 1)) }
         }
     }
 

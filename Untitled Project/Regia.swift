@@ -62,6 +62,8 @@ final class Regia {
     /// Le strade della schermata principale (le collega ContentView).
     enum Strada {
         case apri(Reparto), pagina(String), chiudi(String), chiudiTutto, daParte, diPrima, sfoglia
+        /// 13.9 (34): la tab bassa PAGINE, aperta (true) o chiusa (false)
+        case pagine(Bool)
     }
     /// Esegue una strada (ContentView).
     var vai: ((Strada) -> Void)?
@@ -302,7 +304,7 @@ final class Regia {
         }
         pezzi.append("SI APRONO: " + Regia.destinazioni.map(\.nome).joined(separator: ", "))
         // 14 nov (il signore: «come Iron Man: attivo, sveglio, reattivo»): la tab mostra da sola i dati che servono per decidere
-        pezzi.append("SEMPRE: apri(sezione), chiudi(sezione), da_parte (quella davanti va dietro, resta accesa), di_prima (torna davanti quella di prima), sfoglia, chiudi_tutto, mostra(sezione, titolo, riga): il dato nella tab in alto a destra (FILO), divisa per argomento (sezione = di quale argomento è: Meteo, Briefing per l'agenda, Messaggi, Travel…), senza aprire sezioni. LA TAB DA SOLA: ogni volta che nella risposta dai un dato che serve al signore per decidere (meteo e pioggia, orari, impegni, percorsi e mezzi, numeri, incassi, un messaggio) e non è già sullo schermo davanti, mettilo nella tab con mostra mentre rispondi (titolo una parola, riga il dato in breve; l'agenda un impegno dopo l'altro separati da « · »; ogni altro elenco, cioè più voci dello stesso argomento come una lista o dei passi, con le voci una per riga dentro riga, separate da un a capo (\\n), fino a 20 e ognuna breve: la tab le mette in colonna e il signore le scorre col dito); per chiacchiere, pareri e battute niente tab. Resta finché parli, poi sparisce da sola; «fissalo» la tiene. «Mostrami…», «fammi vedere…» non aprono sezioni; «apri…» apre la sezione. Più cose in una frase («mettilo dietro e apri i messaggi», «torna allo studio»): fai tutto, in ordine. LA TAB A VOCE (sezione vuota): tab_fissa(titolo) e tab_sgancia(titolo) (titolo = l'argomento: Meteo, Agenda, Messaggi…; vuoto = quello di cui si parla), tab_togli(titolo), tab_vuota, tab_nascondi (va via, si richiama), tab_richiama. Le viste dell'ologramma della sezione davanti: vista(nome), coi nomi delle sue chip. Scorrere la pagina: mano scorri. «Mandalo a Foto», «portalo in Musica», «mandalo a LiDAR»: se il nome è di una sezione e non di una persona della rubrica è andare in quella sezione (apri), non un messaggio")
+        pezzi.append("SEMPRE: apri(sezione), chiudi(sezione), da_parte (quella davanti va dietro, resta accesa), di_prima (torna davanti quella di prima), sfoglia, chiudi_tutto, pagine_apri (la tab bassa PAGINE, in basso a sinistra: le sezioni aperte a dischi; se una sezione è davanti, prima la mette dietro), pagine_chiudi, mostra(sezione, titolo, riga): il dato nella tab in alto a destra (FILO), divisa per argomento (sezione = di quale argomento è: Meteo, Briefing per l'agenda, Messaggi, Travel…), senza aprire sezioni. LA TAB DA SOLA: ogni volta che nella risposta dai un dato che serve al signore per decidere (meteo e pioggia, orari, impegni, percorsi e mezzi, numeri, incassi, un messaggio) e non è già sullo schermo davanti, mettilo nella tab con mostra mentre rispondi (titolo una parola, riga il dato in breve; l'agenda un impegno dopo l'altro separati da « · »; ogni altro elenco, cioè più voci dello stesso argomento come una lista o dei passi, con le voci una per riga dentro riga, separate da un a capo (\\n), fino a 20 e ognuna breve: la tab le mette in colonna e il signore le scorre col dito); per chiacchiere, pareri e battute niente tab. Resta finché parli, poi sparisce da sola; «fissalo» la tiene. «Mostrami…», «fammi vedere…» non aprono sezioni; «apri…» apre la sezione. Più cose in una frase («mettilo dietro e apri i messaggi», «torna allo studio»): fai tutto, in ordine. LA TAB A VOCE (sezione vuota): tab_fissa(titolo) e tab_sgancia(titolo) (titolo = l'argomento: Meteo, Agenda, Messaggi…; vuoto = quello di cui si parla), tab_togli(titolo), tab_vuota, tab_nascondi (va via, si richiama), tab_richiama. Le viste dell'ologramma della sezione davanti: vista(nome), coi nomi delle sue chip. Scorrere la pagina: mano scorri. «Mandalo a Foto», «portalo in Musica», «mandalo a LiDAR»: se il nome è di una sezione e non di una persona della rubrica è andare in quella sezione (apri), non un messaggio")
         let recenti = eventi.filter { Date().timeIntervalSince($0.quando) < 600 }
         if !recenti.isEmpty {
             let f = DateFormatter()
@@ -338,8 +340,8 @@ final class Regia {
                     "items": [
                         "type": "object",
                         "properties": [
-                            "sezione": ["type": "string", "description": "Il nome della sezione (Spesa, Meteo, Musica…); vuoto per da_parte, di_prima, sfoglia, chiudi_tutto"],
-                            "azione": ["type": "string", "description": "apri, chiudi, da_parte, di_prima, sfoglia, chiudi_tutto, mostra, tab_fissa, tab_sgancia, tab_togli, tab_vuota, tab_nascondi, tab_richiama, oppure un'azione della sezione"],
+                            "sezione": ["type": "string", "description": "Il nome della sezione (Spesa, Meteo, Musica…); vuoto per da_parte, di_prima, sfoglia, chiudi_tutto, pagine_apri, pagine_chiudi"],
+                            "azione": ["type": "string", "description": "apri, chiudi, da_parte, di_prima, sfoglia, chiudi_tutto, pagine_apri, pagine_chiudi, mostra, tab_fissa, tab_sgancia, tab_togli, tab_vuota, tab_nascondi, tab_richiama, oppure un'azione della sezione"],
                             "valori": ["type": "object", "description": "I valori dell'azione, come testo (es. {\"cosa\": \"latte, uova\"})",
                                        "additionalProperties": ["type": "string"]],
                         ] as [String: Any],
@@ -481,6 +483,26 @@ final class Regia {
             return .fatto("tab nascosta (si richiama)")
         case "tabrichiama":
             return Filo.condiviso.richiama() ? .fatto("tab richiamata: " + Filo.condiviso.visti.map(\.nome).joined(separator: ", ")) : .fatto("tab richiamata vuota: nessuna notifica")
+        // 13.9 (34) (il signore, 3 dic 18:06: «non hai aperto la TAB bassa, l'ho aperta io col dito… bisogna poterla aprire anche con
+        // il comando vocale»): la tab bassa PAGINE a voce, come la tab alta. Con una sezione davanti la tab non c'è (come col dito):
+        // prima la sezione va dietro, poi la tab si apre
+        case "pagineapri", "tabbassa":
+            if let d = nomeDavanti {
+                vai?(.daParte)
+                evento("\(d) messa da parte")
+                var attesa = 0
+                while pila?.voceDavanti != nil && attesa < 30 { try? await Task.sleep(for: .milliseconds(50)); attesa += 1 }
+            }
+            vai?(.pagine(true))
+            guard Pagine.condivisa.su else { return .no("la tab bassa adesso non si apre (è in corso l'avvio)") }
+            evento("tab bassa aperta")
+            let nomi: [String] = pila?.voci.map { $0.sezione.nome } ?? []
+            return .fatto(nomi.isEmpty ? "tab bassa (PAGINE) aperta: nessuna pagina aperta" : "tab bassa (PAGINE) aperta, \(nomi.count) pagine: " + nomi.joined(separator: ", "))
+        case "paginechiudi":
+            guard Pagine.condivisa.su else { return .fatto("la tab bassa non c'era già") }
+            vai?(.pagine(false))
+            evento("tab bassa chiusa")
+            return .fatto("tab bassa chiusa")
         default:
             break
         }
