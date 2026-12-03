@@ -87,19 +87,12 @@ final class Piano {
             if passi.allSatisfy({ $0.stato == .fatto }) { Congedo.condiviso.cosaVera() }
             Regia.condivisa.evento("piano finito: \(riassunto)")
         }
-        mostra()
         // 14 nov (il signore: «i feedback aptici… che seguano una logica»; come al polso): finita tutta bene «fatto», chiusa a metà un
-        // tocco morbido; un passo fatto un tocco secco, il passo che aspetta il sì bussa due volte, un errore l'errore di Apple
-        if fine {
-            if passi.allSatisfy({ $0.stato == .fatto }) { Aptica.pronto() } else { Aptica.tabVia() }
-        } else if let esito {
-            switch esito {
-            case .fatto: Aptica.passoFatto()
-            case .aspetta: Aptica.passoAspetta()
-            case .errore: Aptica.passoErrore()
-            default: break
-            }
-        }
+        // tocco morbido; un passo fatto un tocco secco, il passo che aspetta il sì bussa due volte, un errore l'errore di Apple.
+        // 13.9 (34): l'aptica arriva insieme alla spunta che si vede (vedi `mostra`)
+        let tocco: Tocco? = fine ? (passi.allSatisfy({ $0.stato == .fatto }) ? .pronto : .via)
+            : esito == .fatto ? .fatto : esito == .aspetta ? .aspetta : esito == .errore ? .errore : nil
+        mostra(tocco)
         return (Regia.json(["piano": perCervello ?? "", "nota": finito ? "piano chiuso: di' il risultato in una frase" : "vai avanti col passo in corso"]), false)
     }
 
@@ -192,13 +185,44 @@ final class Piano {
         return (finito ? "PIANO FINITO" : "PIANO IN CORSO") + (titolo.isEmpty ? "" : " «\(titolo)»") + ": " + righe.joined(separator: "; ")
     }
 
+    /// 13.9 (34) (il signore, 3 dic: le 4 spunte del piano nello stesso secondo, 18:03:54): quando il cervello segna più passi insieme,
+    /// la tab li spunta uno dopo l'altro, a 0,45 s, ognuno col suo tocco; il cervello sa subito com'è il piano.
+    private var prossimaVista = Date.distantPast
+    /// Il tocco che accompagna la spunta.
+    private enum Tocco { case pronto, via, fatto, aspetta, errore }
+
+    private static func suona(_ t: Tocco?) {
+        switch t {
+        case .pronto?: Aptica.pronto()
+        case .via?: Aptica.tabVia()
+        case .fatto?: Aptica.passoFatto()
+        case .aspetta?: Aptica.passoAspetta()
+        case .errore?: Aptica.passoErrore()
+        case nil: break
+        }
+    }
+
     /// Il piano in FILO: un passo per riga, nel suo ordine. Mentre lavora resta; finito, sparisce da solo dopo qualche secondo.
-    private func mostra() {
-        let righe = passi.enumerated().map { k, p in
+    private func mostra(_ tocco: Tocco? = nil) {
+        let righe: [RigaFilo] = passi.enumerated().map { k, p in
             RigaFilo(id: "piano#\(k)", titolo: "Piano", riga: Piano.segno(p.stato) + " " + p.testo + (p.nota.map { " · " + $0 } ?? ""),
                      sezione: nil, alle: Date(), resta: !finito)
         }
-        Filo.condiviso.mostraPiano(titolo: titolo, righe: righe, finito: finito)
+        let t = titolo, f = finito
+        let adesso = Date()
+        let quando = max(adesso, prossimaVista)
+        prossimaVista = quando.addingTimeInterval(0.45)
+        let attesa = quando.timeIntervalSince(adesso)
+        guard attesa > 0.01 else {
+            Filo.condiviso.mostraPiano(titolo: t, righe: righe, finito: f)
+            Piano.suona(tocco)
+            return
+        }
+        Task { @MainActor in
+            try? await Task.sleep(for: .seconds(attesa))
+            Filo.condiviso.mostraPiano(titolo: t, righe: righe, finito: f)
+            Piano.suona(tocco)
+        }
     }
 }
 #endif

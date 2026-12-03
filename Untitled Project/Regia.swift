@@ -430,7 +430,7 @@ final class Regia {
             return .fatto("le sezioni aperte si sfogliano sullo schermo")
         case "mostra", "widget", "filo":                                 // 12.0 (16): il widget FILO, senza aprire niente
             let titolo = (p.valori["titolo"] ?? p.sezione).trimmingCharacters(in: .whitespacesAndNewlines)
-            let riga = (p.valori["riga"] ?? p.valori["testo"] ?? "").trimmingCharacters(in: .whitespacesAndNewlines)
+            var riga = (p.valori["riga"] ?? p.valori["testo"] ?? "").trimmingCharacters(in: .whitespacesAndNewlines)
             // «mostra» senza riga, con una sezione: come prima, la apre (i passi scritti prima della 12.0 (16))
             if riga.isEmpty, !p.sezione.isEmpty, Regia.chiave(p.azione) == "mostra" { return await apri(p.sezione) }
             guard !titolo.isEmpty, !riga.isEmpty else { return .no("mostra vuole titolo e riga") }
@@ -440,6 +440,15 @@ final class Regia {
             // taglio è per impegno (prima un'agenda lunga si troncava a metà di un impegno) e un elenco a capo diventa il suo formato
             let corto: String = String(titolo.prefix(14))
             let sezioneVera: String? = Regia.destinazione(p.sezione)?.nome
+            // 13.9 (34) (dialogo delle 18:03: nella tab «Milano… niente pioggia» dal briefing, mentre la sezione Meteo diceva pioggia in
+            // arrivo a Rozzano): il meteo di una riga nella tab è quello vero di Apple, qui dove si trova il signore (oggi, stasera o
+            // domani, come dice la riga del cervello); un elenco di più giorni resta com'è. Se Apple Meteo non risponde, la riga del cervello
+            var meteoVero = false
+            if Filo.argomento(sezione: sezioneVera, titolo: corto) == "Meteo", !riga.contains("\n") {
+                let l = riga.lowercased()
+                let giorno: String = l.contains("domani") ? "domani" : l.contains("stasera") ? "stasera" : "oggi"
+                if let vero = await MeteoQui.rigaFilo(giorno) { riga = vero.riga; meteoVero = true }
+            }
             let agenda: Bool = Filo.argomento(sezione: sezioneVera, titolo: corto) == "Agenda"
             let voci: [String] = agenda
                 ? Filo.voci(riga).flatMap { $0.components(separatedBy: " · ") }.map { $0.trimmingCharacters(in: .whitespaces) }.filter { !$0.isEmpty }
@@ -456,7 +465,7 @@ final class Regia {
             let oltre: String = voci.count > scelte.count ? " (le prime \(scelte.count) di \(voci.count))" : ""
             let taglio: String = (voci.first ?? riga).count > 90 ? " (tagliato a 90 caratteri)" : ""
             let esito: String = colonna ? "\(scelte.count) voci in colonna\(oltre), si scorrono col dito se non entrano tutte" : Filo.inLinea(mostrata) + taglio
-            return .fatto("widget FILO: \(titolo) · \(esito). Mandato alla tab: come si vede sullo schermo lo sa solo il signore")
+            return .fatto("widget FILO: \(titolo) · \(esito)\(meteoVero ? " (il meteo vero di adesso, da Apple Meteo dove si trova il signore: di' questo)" : ""). Mandato alla tab: come si vede sullo schermo lo sa solo il signore")
         // 14 nov (il signore: «apri il meteo e fissalo» faceva metà): la tab a voce anche per il cervello
         case "tabfissa", "tabsgancia":
             let si = Regia.chiave(p.azione) == "tabfissa"
