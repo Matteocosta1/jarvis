@@ -3573,7 +3573,7 @@ const EPISODIO_PAUSA_MS = 45 * 60_000;   // 12 nov: come SESSIONE_PAUSA_MS (prim
 let episodiInCorso = false;
 const TETTO_SIGNIFICATO_MS = 150;   // 12 nov (errore 5): oltre, quel turno fa a meno della ricerca per significato fra le conversazioni
 /// Il signore parla del passato: allora vale la pena cercare fra le conversazioni per significato (anche a metà conversazione).
-const PARLA_DEL_PASSATO = /\b(ti ricordi|ricordi quando|ricordi che|l'altra volta|l'altro giorno|l'altra sera|ieri|settimana scorsa|mese scorso|ti avevo detto|mi avevi detto|mi avevi consigliato|ti dicevo|mi dicevi|come dicevamo|di cosa parlavamo|cosa ci siamo detti|ne avevamo parlato|avevamo parlato|abbiamo parlato|quella volta|(?:molto|poco|un po'(?: di)?|qualche|parecchio) tempo fa|giorni fa|qualche giorno fa|l'ultima volta)\b/i;
+const PARLA_DEL_PASSATO = /\b(ti ricordi|ricordi quando|ricordi che|l'altra volta|l'altro giorno|l'altra sera|ieri|settimana scorsa|mese scorso|ti avevo (?:già )?detto|te l['’]avevo (?:già )?(?:detto|raccontato)|mi avevi (?:già )?detto|mi avevi consigliato|ti dicevo|mi dicevi|come dicevamo|di cosa parlavamo|cosa ci siamo detti|(?:avevamo|abbiamo) (?:già )?parlato|quella volta|(?:molto|poco|un po'(?: di)?|qualche|parecchio) tempo fa|giorni fa|qualche giorno fa|l'ultima volta)\b/i;
 /// Il nome di JARVIS nella frase (anche come lo storpia il riconoscimento): una frase detta a lui non è mai «[silenzio]».
 const NOMI_JARVIS = /(jarvi|giarvi|giàrvi|jervis|charvis|jarves|jarbis)/i;
 /// 13 nov (il dialogo del 13, 18:57): il riconoscimento ha scritto «Jarvis» come «Gianni» e «Avis». All'inizio della frase sono il suo
@@ -3650,14 +3650,15 @@ Rispondi SOLO con un oggetto JSON: {"banale": false, "riassunto": "...", "umore"
 /// - le battute appena uscite per la pausa di 45 minuti, se la loro conversazione non è ancora riassunta (errore 6: prima la prima
 ///   frase dopo la pausa non vedeva né le battute né il riassunto, che si stava ancora scrivendo).
 async function episodiPerContesto(o: { domanda: string; cercaSignificato: boolean; inizioFinestra: number | null;
-  tagliate: { r: string; t: string; q: number | null }[] }): Promise<string> {
+  tagliate: { r: string; t: string; q: number | null }[]; passato?: boolean }): Promise<string> {
   try {
     const vicine: Promise<{ id: number }[]> = o.cercaSignificato && o.domanda.trim().length > 10
       ? conTetto(vicini("jarvis_episodi", o.domanda, 2, 0.8), TETTO_SIGNIFICATO_MS, [] as { id: number }[])
       : Promise.resolve([] as { id: number }[]);
-    const [{ data: recenti }, simili] = await Promise.all([
+    const [{ data: recenti }, simili, battute] = await Promise.all([
       db.from("jarvis_episodi").select("id, inizio, fine, umore, riassunto, banale").gte("fine", new Date(Date.now() - 48 * 3600_000).toISOString()).order("fine", { ascending: false }).limit(4),
       vicine,
+      o.passato ? battutePassate(senzaNoteApp(o.domanda), o.inizioFinestra ?? Date.now()).catch(() => "") : Promise.resolve(""),   // v240
     ]);
     const ultimaFine = recenti?.[0]?.fine ? Date.parse(recenti[0].fine) : null;   // anche le banali: dicono fin dove si è riassunto
     const fuori = (e: any) => o.inizioFinestra === null || Date.parse(e.fine) < o.inizioFinestra;   // non già nella finestra
@@ -3678,8 +3679,42 @@ async function episodiPerContesto(o: { domanda: string; cercaSignificato: boolea
       const da = ore(o.tagliate[0].q), a = ore(ultimaTagliata);
       testo += `\n[Prima della pausa${da && a ? ` (dalle ${da} alle ${a})` : ""}: ${o.tagliate.map((b) => `${b.r === "user" ? "Signore" : "Tu"}: ${senzaNoteApp(b.t).replace(/\s+/g, " ").slice(0, 220)}`).join(" · ")}]`;
     }
-    return testo;
+    return testo + battute;
   } catch { return ""; }
+}
+
+/// v240 (3 dic 15:39: «mi sa che ne abbiamo già parlato» → «non ne ho traccia sicura», e il 30 nov alle 22:04 la scena di Doom
+/// l'aveva raccontata JARVIS stesso): quando il signore dice che ne avete già parlato, le battute passate (sue e di JARVIS, fuori
+/// dalla conversazione in corso) con le parole più rare della sua frase. Solo database: niente modello, niente crediti.
+const GIA_PARLATO = /\b(?:(?:avevamo|abbiamo) (?:già )?parlato|te l['’]avevo (?:già )?(?:detto|raccontato)|ti avevo (?:già )?detto|mi avevi (?:già )?detto)\b/i;
+const PAROLE_DI_PASSAGGIO = new Set(("cioè però dico dire forse guarda pratic succed perché dopo allora quindi niente qualco ecco " +
+  "vabbè tipo proprio molto tanto bene bello bella fare sai sapere vero adesso sempre volev voglio abbiam avevam parlat").split(" "));
+async function battutePassate(domanda: string, primaDi: number): Promise<string> {
+  const prima = new Date(primaDi).toISOString();
+  const radici = [...new Set(domanda.toLowerCase().normalize("NFC").split(/[^\p{L}\p{N}]+/u)
+    .filter((p) => p.length > 2 && !PAROLE_VUOTE.has(p)).map((p) => p.slice(0, 6)).filter((r) => !PAROLE_DI_PASSAGGIO.has(r)))].slice(0, 30);
+  if (!radici.length) return "";
+  const dove = (r: string) => `signore.ilike.%${r.replace(/[%,()]/g, "")}%,jarvis.ilike.%${r.replace(/[%,()]/g, "")}%`;
+  // quante battute passate ha ogni parola: le rare (un nome, «maschera») dicono di cosa parla, le comuni no
+  const conti = await Promise.all(radici.map((r) => Promise.resolve(db.from("jarvis_giornata").select("id", { count: "exact", head: true })
+    .lt("creato", prima).or(dove(r))).then((x: any) => Number(x?.count ?? 0), () => 0)));
+  const rare = radici.map((r, i) => ({ r, n: conti[i] })).filter((x) => x.n > 0 && x.n <= 40).sort((a, b) => a.n - b.n).slice(0, 6);
+  if (!rare.length) return "";
+  const { data } = await db.from("jarvis_giornata").select("creato, signore, jarvis").lt("creato", prima)
+    .or(rare.map((x) => dove(x.r)).join(",")).order("creato", { ascending: false }).limit(150);
+  const scelte = (data ?? []).map((b: any) => {
+    const t = `${b.signore ?? ""} ${b.jarvis ?? ""}`.toLowerCase();
+    const prese = rare.filter((x) => t.includes(x.r));
+    return { b, quante: prese.length, peso: prese.reduce((s, x) => s + 1 / x.n, 0) };
+  }).filter((x) => x.quante >= Math.min(2, rare.length)).sort((a, b) => b.quante - a.quante || b.peso - a.peso).slice(0, 3)
+    .sort((a, b) => Date.parse(a.b.creato) - Date.parse(b.b.creato));
+  if (!scelte.length) return "";
+  const corto = (t: unknown, n: number) => {
+    const s = String(t ?? "").replace(/\[[^\]]*\]\s*/g, "").replace(/\s+/g, " ").trim();
+    return s.length <= n ? s : `${s.slice(0, n).replace(/\s+\S*$/, "")}…`;
+  };
+  const righe = scelte.map(({ b }) => `(${fmtQuando.format(new Date(b.creato))}) Signore: «${corto(b.signore, 220)}»${b.jarvis ? ` Tu: «${corto(b.jarvis, 320)}»` : ""}`);
+  return `\n[Conversazioni precedenti, le vostre battute su questo: ${righe.join(" · ")}]`;
 }
 
 /// D4 · un filo solo: quello che il signore ha detto negli ultimi 60 minuti dagli ALTRI dispositivi.
@@ -6803,7 +6838,7 @@ Deno.serve(async (req) => {
               .then((r: any) => (r?.data ?? []).map((x: any) => String(x?.app?.frase ?? "").replace(/\s+/g, " ").trim().slice(0, 120)).filter((f: string) => f.length > 0), () => [] as string[])
             : Promise.resolve([] as string[]);
           const extra = Promise.all([
-            conRicordi ? episodiPerContesto({ domanda: ultimaDomanda, cercaSignificato, inizioFinestra, tagliate }) : Promise.resolve(""),
+            conRicordi ? episodiPerContesto({ domanda: ultimaDomanda, cercaSignificato, inizioFinestra, tagliate, passato: GIA_PARLATO.test(ultimaDomanda) }) : Promise.resolve(""),
             conRicordi ? altriDispositivi(dispositivo) : Promise.resolve(""),
             conRicordi ? filoAperto() : Promise.resolve(""),
             giaDetto(scelti.map(({ m }) => m), letteRisposte),
