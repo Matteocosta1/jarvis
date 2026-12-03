@@ -3811,10 +3811,12 @@ async function impegniGiaRicordati(): Promise<string[]> {
 }
 /// v158: i fatti sul suo stato che JARVIS tende a ricitare (la notte in bianco, la stanchezza…).
 /// v233 (2 dic 21:27–21:28: «vada a dormire» in 4 risposte su 5, il classificatore dei consigli ne aveva preso 1): anche i modi di
-/// mandarlo a dormire contano come già citati, con un nome solo, così dopo la prima volta il cervello lo trova scritto
-const CONSIGLIO_SONNO = /(?:vad[ao]|andare|fili|filare|corra)(?: pure)? a (?:dormire|letto|riposare|riposarsi|nanna)|si riposi|riposat[oaie]\b|un buon sonno|dorm(?:a|ire) (?:bene|un po'|qualche ora)/i;
+/// mandarlo a dormire contano come già citati, con un nome solo, così dopo la prima volta il cervello lo trova scritto.
+/// v242 (4 dic 00:44–00:45: tre rinvii a domattina in un minuto e mezzo, con parole che la guardia non vedeva): anche la testa
+/// fresca o sveglia e il «conviene farlo domattina»
+const CONSIGLIO_SONNO = /(?:vad[ao]|andare|fili|filare|corra)(?: pure)? a (?:dormire|letto|riposare|riposarsi|nanna)|si riposi|riposat[oaie]\b|un buon sonno|dorm(?:a|ire) (?:bene|un po'|qualche ora)|test(?:a|e) (?:fresc(?:a|he)|svegli(?:a|e)|riposat(?:a|e))|ment(?:e|i) fresc(?:a|he)|(?:conviene|meglio|merita)\b[^.!?]{0,40}\b(?:domattina|domani mattina)|(?:domattina|domani mattina) con (?:calma|la testa)/i;
 const FATTI_SU_DI_LUI = new RegExp(`(notte in bianco|non ha dormito|senza dormire|poco sonno|dormito poco|stanco morto|è stanco|stanchezza|in piedi dalle [a-zà]+|nottata|notte lunga|la notte che ha fatto|fino alle (?:due|tre|quattro|cinque|sei)(?: e [a-z]+)?|il mal di testa|la schiena|la discussione con bea|la lite con bea|${CONSIGLIO_SONNO.source})`, "gi");   // v225: anche la nottata
-const citato = (x: string) => CONSIGLIO_SONNO.test(x) ? "il consiglio di andare a dormire o riposare" : x.toLowerCase();
+const citato = (x: string) => CONSIGLIO_SONNO.test(x) ? "il consiglio di riposare o di rimandare a domattina" : x.toLowerCase();
 /// v154 (dialogo delle 8:57): il signore lo sta correggendo, si lamenta di lui o è seccato. Allora niente risate né tono da gioco,
 /// qualunque cosa scelga il modello. Toglie solo allegria, non aggiunge niente: un falso allarme dà al massimo una voce di base.
 /// Se però ride anche lui («ah ah», «che ridere») vale il suo tono.
