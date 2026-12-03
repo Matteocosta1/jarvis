@@ -4950,7 +4950,7 @@ function pulisci(messaggi: any[]) {
 const modelliAssenti = new Set<string>();   // modelli che l'account non ha: per questa istanza si saltano
 // Decisione 4 (24 ott): quando l'app chiude la linea (il signore ha interrotto) il cervello si ferma subito: nessun nuovo giro.
 const LINEA_CHIUSA = "linea chiusa dall'app: il signore ha interrotto";
-async function chiamaClaude(messages: any[], modelloChiesto: string, tools: any[], suTesto: (d: string) => void, suStacco: () => void = () => {}, linea?: AbortSignal, voceRapida = false, senzaStrumenti = false): Promise<any> {
+async function chiamaClaude(messages: any[], modelloChiesto: string, tools: any[], suTesto: (d: string) => void, suStacco: () => void = () => {}, linea?: AbortSignal, voceRapida = false, senzaStrumenti = false, senzaRagionare = false): Promise<any> {
   // in ordine: il modello chiesto, poi le riserve; quelli che l'account non ha si saltano.
   // Revisione 24 ott: in fondo anche il modello principale. Quasi tutte le domande a voce vanno sulla riserva (Sonnet):
   // se era proprio lei a essere sovraccarica, prima non c'era nessun altro da provare e il signore sentiva l'errore.
@@ -4960,7 +4960,7 @@ async function chiamaClaude(messages: any[], modelloChiesto: string, tools: any[
   for (const modello of fila) {
     if (linea?.aborted) throw new Error(LINEA_CHIUSA);   // decisione 4: dopo l'interruzione nemmeno il modello di riserva parte
     try {
-      return await chiamaClaudeUnaVolta(messages, modello, tools, suTesto, suStacco, linea, voceRapida, senzaStrumenti);
+      return await chiamaClaudeUnaVolta(messages, modello, tools, suTesto, suStacco, linea, voceRapida, senzaStrumenti, senzaRagionare);
     } catch (e) {
       // modello non disponibile o sovraccarico prima di aver detto nulla: si prova il successivo
       const m = (e as Error).message;
@@ -5045,7 +5045,7 @@ function voceRapida(corpo: any, ultimaDomanda: string) {
 // (prima ci pensava il suo limite di 120 s). Se per 90 secondi non arriva nemmeno un byte (Anthropic manda i suoi «ping»
 // anche mentre pensa o cerca sul web), la chiamata si chiude e il signore sente «Il mio cervello ci sta mettendo troppo».
 const SILENZIO_ANTHROPIC_MS = 90_000;
-async function chiamaClaudeUnaVolta(messages: any[], modello: string, tools: any[], suTesto: (d: string) => void, suStacco: () => void = () => {}, linea?: AbortSignal, voceRapida = false, senzaStrumenti = false) {
+async function chiamaClaudeUnaVolta(messages: any[], modello: string, tools: any[], suTesto: (d: string) => void, suStacco: () => void = () => {}, linea?: AbortSignal, voceRapida = false, senzaStrumenti = false, senzaRagionare = false) {
   if (linea?.aborted) throw new Error(LINEA_CHIUSA);
   const inizio = new Date();
   let primaParola: Date | null = null;
@@ -5073,7 +5073,8 @@ async function chiamaClaudeUnaVolta(messages: any[], modello: string, tools: any
   // (thinking «disabled», accettato solo da Haiku): la prova del 13 nov alle 02:55 con il ragionamento acceso dava 1.700 token e la
   // prima parola dopo 8,6 s; il briefing è un riassunto di dati già pronti, il ragionamento non serve
   let nessunoStrumento = senzaStrumenti && !senzaScelta.has(modello);
-  let senzaPensiero = senzaStrumenti && /haiku/i.test(modello) && !pensieroObbligato.has(modello);
+  // v239: anche il briefing con calendario e salute chiesti al telefono (gli strumenti ci sono, il ragionamento no)
+  let senzaPensiero = (senzaStrumenti || senzaRagionare) && /haiku/i.test(modello) && !pensieroObbligato.has(modello);
   const cacheSistema = modello === MODELLO || modello === MODELLO_RISERVA ? { type: "ephemeral", ttl: "1h" } : senzaStrumenti && /haiku/i.test(modello) ? null : { type: "ephemeral" };
   // 27 nov (issue 21, prova delle 16:27): con lo sforzo «low» Sonnet chiude intorno ai 300 token, e con 4 foto insieme ne descriveva 2
   // qualunque cosa dicesse la nota. Solo quando il messaggio del signore ha più foto insieme (le etichette «Foto N di M») lo sforzo è «medium»
@@ -6630,6 +6631,9 @@ Deno.serve(async (req) => {
         let rapida = false;   // idea A: Opus a voce con sforzo «low» (si porta dietro in tutto il turno, anche dopo gli strumenti del dispositivo)
         // 13 nov (briefing già pronto): un passaggio solo, senza strumenti; con la posta dentro il turno ha letto testo altrui
         let briefingUnico = false, briefingConPosta = false;
+        // v239 (3 dic 15:17: 6,9 s di ragionamento prima della prima parola): il briefing non ragiona in nessun giro; nel ritorno dal
+        // telefono lo dice il lavoro stesso (Haiku con gli strumenti chiesti senza ragionamento: il giro dopo uguale)
+        let senzaRagionare = false;
         if (corpo.continua) {
           if (await giaFatta(invia)) { chiudi(); return; }   // la linea era caduta e la risposta c'era già
           // ritorno dal dispositivo con i risultati dei suoi strumenti
@@ -6639,6 +6643,9 @@ Deno.serve(async (req) => {
           const [nomeModello, segno] = String(c.modello ?? "").split("|");
           modello = MODELLI.has(nomeModello) ? nomeModello : MODELLO;
           rapida = segno === "voce";
+          const ultimoJ = [...lavoro].reverse().find((m: any) => m?.role === "assistant");
+          senzaRagionare = /haiku/i.test(modello) && Array.isArray(ultimoJ?.content)
+            && ultimoJ.content.some((b: any) => b?.type === "tool_use") && !ultimoJ.content.some((b: any) => PENSIERO.has(b?.type));   // v239
           azioni = Array.isArray(c.azioni) ? c.azioni.map(String) : [];
           detto = String(c.detto ?? "");
           // 11 nov · risposta anticipata: la risposta preparata durante la pausa del signore si era fermata davanti a uno strumento
@@ -6916,6 +6923,7 @@ Deno.serve(async (req) => {
           // 25 ott (chiesto dal signore): il briefing del mattino con il modello che spende meno (prima finiva su Opus: «briefing», «email»)
           // 13 nov: anche quando lo chiede toccando la notifica o a voce (prima finiva su Opus); sempre Haiku 5.5
           if (briefingModo) modello = MODELLO_RAPIDO;
+          senzaRagionare = briefingModo;   // v239
           rapida = voceRapida(corpo, ultimaDomanda);
           // B4: con Opus la prima parola arriva dopo qualche secondo: una frase d'attesa che riprende la richiesta (solo app nuove)
           // P4 (12 nov): anche con Sonnet e Haiku, se dopo 0,7 s non hanno ancora detto niente (uno strumento, una ricerca); con Opus
@@ -6974,7 +6982,7 @@ Deno.serve(async (req) => {
             },
             // 24 ott: prima di uno strumento la frase già scritta («Un attimo, controllo.») chiude con uno spazio, così l'app la dice
             // subito invece di tenerla ferma fino alla risposta dello strumento (e non la incolla alla frase dopo)
-            () => { const resto = tono.svuota(); if (resto) invia({ t: "testo", d: resto }); if (detto && !/\s$/.test(detto)) { detto += " "; invia({ t: "testo", d: " " }); } }, linea.signal, rapida, (giro === 0 && briefingUnico) || (provaGenerale && corpo.senza_strumenti === true));
+            () => { const resto = tono.svuota(); if (resto) invia({ t: "testo", d: resto }); if (detto && !/\s$/.test(detto)) { detto += " "; invia({ t: "testo", d: " " }); } }, linea.signal, rapida, (giro === 0 && briefingUnico) || (provaGenerale && corpo.senza_strumenti === true), senzaRagionare);
           { const resto = tono.svuota(); if (resto) invia({ t: "testo", d: resto }); }
           daEseguire = false;
           if (segnale) {
