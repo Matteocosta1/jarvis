@@ -445,8 +445,10 @@ final class Regia {
             // domani, come dice la riga del cervello); un elenco di più giorni resta com'è. Se Apple Meteo non risponde, la riga del cervello
             var meteoVero = false
             if Filo.argomento(sezione: sezioneVera, titolo: corto) == "Meteo", !riga.contains("\n") {
+                // 13.9 (35) (test delle 19:29: «Adesso 1°, sereno · oggi… · domani -2°/7°» diventava il meteo di domani): il giorno è quello
+                // con cui comincia la riga, non una parola qualsiasi dentro
                 let l = riga.lowercased()
-                let giorno: String = l.contains("domani") ? "domani" : l.contains("stasera") ? "stasera" : "oggi"
+                let giorno: String = l.hasPrefix("domani") ? "domani" : l.hasPrefix("stasera") ? "stasera" : "oggi"
                 if let vero = await MeteoQui.rigaFilo(giorno) { riga = vero.riga; meteoVero = true }
             }
             let agenda: Bool = Filo.argomento(sezione: sezioneVera, titolo: corto) == "Agenda"
@@ -506,7 +508,7 @@ final class Regia {
             guard Pagine.condivisa.su else { return .no("la tab bassa adesso non si apre (è in corso l'avvio)") }
             evento("tab bassa aperta")
             let nomi: [String] = pila?.voci.map { $0.sezione.nome } ?? []
-            return .fatto(nomi.isEmpty ? "tab bassa (PAGINE) aperta: nessuna pagina aperta" : "tab bassa (PAGINE) aperta, \(nomi.count) pagine: " + nomi.joined(separator: ", "))
+            return .fatto(nomi.isEmpty ? "tab bassa (PAGINE) aperta: nessuna pagina aperta" : "tab bassa (PAGINE) aperta, \(nomi.count) \(nomi.count == 1 ? "pagina" : "pagine"): " + nomi.joined(separator: ", "))
         case "paginechiudi":
             guard Pagine.condivisa.su else { return .fatto("la tab bassa non c'era già") }
             vai?(.pagine(false))

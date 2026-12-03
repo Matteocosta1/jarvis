@@ -153,7 +153,7 @@ struct VistaOrologio: View {
     @State private var accese = 0                        // quante icone si sono già accese all'avvio
     @State private var acceso = false                    // sequenza di avvio: reattore e icone si accendono in fila
     @State private var zeroAvvio: Date?                  // 13.7: l'inizio della traccia d'avvio (sul suono che si sente): la testa si scrive a tempo
-    @State private var testaFinita = false               // 13.7: la testa ha finito di scriversi (J.A.R.V.I.S. · MARK XIII · SISTEMI IN LINEA)
+    @State private var testaFinita = false               // 13.7: la testa ha finito di scriversi (J.A.R.V.I.S. · MARK XIV · SISTEMI IN LINEA)
     /// 13.8 (2) (il signore, 22 nov 08:44, video: «le icone caricano così e non è bello»): aprendo l'app il Watch mostra per un attimo
     /// la sua foto dell'ultima volta (la schermata piena, perfino quella di una versione vecchia), poi tutto si spegne e parte l'avvio.
     /// In sottofondo la schermata resta solo col suo fondo, come il primo istante dell'avvio: la foto che il Watch tiene è quella, e
@@ -492,7 +492,7 @@ struct VistaOrologio: View {
         ScrollView {
             VStack(spacing: 8) {
                 // 13.7 (il signore, 21 nov 21:47: «questo è il layout da seguire»; mockup «JARVIS Approvato»): in alto J.A.R.V.I.S. e
-                // MARK XIII con sotto la riga dei sistemi; SINTESI grande; le icone un po' sopra il reattore; sotto le icone lo stato
+                // MARK XIV con sotto la riga dei sistemi; SINTESI grande; le icone un po' sopra il reattore; sotto le icone lo stato
                 // del microfono in ciano (dal 13.8 solo la parola, senza la frase sotto)
                 VStack(spacing: 4) {
                     TestaPolso(zero: zeroAvvio, finita: testaFinita)
@@ -1358,7 +1358,7 @@ struct TestoChatOrologio: View {
 enum VoceAvvioPolso {
     static let importing = 10.02        // «Importing»: J.A.R.V.I.S. comincia a scriversi…
     static let from = 11.30             // …fino a «from»
-    static let home = 11.46             // «home interface»: MARK XIII
+    static let home = 11.46             // «home interface»: MARK XIV
     static let fineInterface = 12.20
     static let systems = 13.14          // «Systems»: AVVIO SISTEMI diventa SISTEMI IN LINEA…
     static let operational = 14.44      // …fino a «operational», con un lampo
@@ -1366,8 +1366,8 @@ enum VoceAvvioPolso {
 }
 
 /// 13.7 · la testa del polso (il signore, 21 nov 21:47: «questo è il layout da seguire»; mockup «JARVIS Approvato»): J.A.R.V.I.S. a
-/// sinistra e MARK XIII a destra, sotto al centro e piccola, in grigio, la riga dei sistemi. All'avvio si scrivono decodificandosi
-/// a tempo con la voce: AVVIO SISTEMI col reattore, J.A.R.V.I.S. su «Importing… from», MARK XIII su «home interface», poi AVVIO
+/// sinistra e MARK XIV a destra, sotto al centro e piccola, in grigio, la riga dei sistemi. All'avvio si scrivono decodificandosi
+/// a tempo con la voce: AVVIO SISTEMI col reattore, J.A.R.V.I.S. su «Importing… from», MARK XIV su «home interface», poi AVVIO
 /// SISTEMI diventa SISTEMI IN LINEA, lettera per lettera, da «Systems» a «operational», con un lampo. Tutto è una funzione del
 /// tempo della traccia (niente ritardi in fila).
 private struct TestaPolso: View {
@@ -1376,7 +1376,7 @@ private struct TestaPolso: View {
     /// La testa è scritta (finita la voce, o toccato il reattore durante l'avvio).
     let finita: Bool
 
-    private static let testa = "J.A.R.V.I.S.", marca = "MARK XIII", avvio = "AVVIO SISTEMI", linea = "SISTEMI IN LINEA"
+    private static let testa = "J.A.R.V.I.S.", marca = "MARK XIV", avvio = "AVVIO SISTEMI", linea = "SISTEMI IN LINEA"   // 3 dic: MARK XIV
     private static let glifi = Array("ABCDEFGHJKLMNPQRSTUVWXYZ0123456789#%&*+=<>/\\|▪▫░▒")
 
     var body: some View {
@@ -1421,7 +1421,7 @@ private struct TestaPolso: View {
         }
         .padding(.horizontal, 13)                          // 17 punti dal bordo, come il mockup (la vista ne ha già 4)
         .accessibilityElement(children: .ignore)
-        .accessibilityLabel("J.A.R.V.I.S. MARK XIII, sistemi in linea")
+        .accessibilityLabel("J.A.R.V.I.S. MARK XIV, sistemi in linea")
     }
 
     /// La scritta che si decodifica: le lettere scoperte, tre glifi che cambiano davanti, il resto vuoto (spazi e punti restano).
