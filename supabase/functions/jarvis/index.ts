@@ -571,8 +571,17 @@ const METEO_CODICI: Record<number, string> = { 0: "sereno", 1: "quasi sereno", 2
 
 // ───────── Difesa dalle istruzioni nascoste ─────────
 // Strumenti che portano dentro testo scritto da altri (web, email, GitHub, prodotti, log, foto, trascrizioni).
-const NON_FIDATI = new Set(["edith_link", "edith_dominio", "edith_reputazione", "web_search", "web_fetch", "email_leggi", "posta_priorita", "calendario_leggi", "github_file", "github_commit", "github_commit_dettaglio", "github_issue",
+const NON_FIDATI = new Set(["edith_link", "edith_dominio", "edith_reputazione", "web_search", "web_fetch", "email_leggi", "posta_priorita", "calendario_leggi", "github_commit", "github_commit_dettaglio", "github_issue",
   "prodotto_scansiona", "discogs_cerca", "immagini_cerca", "guarda", "foto_viste", "instagram", "supabase_log"]);
+/// v246 (4 dic, il signore: «diamogli un po' di fiducia in più»): i file dei suoi repository li scrivono lui, Matteo, Code o JARVIS,
+/// quindi leggerli non conta come testo da fuori. Un repository di un altro proprietario («altro/nome») sì.
+function daFuori(b: any): boolean {
+  if (b?.name === "github_file") {
+    const repo = String(b?.input?.repo ?? "").trim().toLowerCase();
+    return repo.includes("/") && repo.split("/")[0] !== REPO_SVILUPPO.split("/")[0].toLowerCase();
+  }
+  return NON_FIDATI.has(b?.name);
+}
 // Azioni che escono verso il mondo o cancellano: dopo aver letto testo altrui, servono una conferma del signore.
 const SEMPRE_PERICOLOSI = new Set(["posta_rispondi", "invia_messaggio", "messaggio", "chiama", "apri_pagina", "telefono_comando", "github_scrivi", "archivio_apri", "archivio_elimina",
   "diario_cancella", "memoria_dimentica", "memoria_salva", "comando_app", "mac_comando"]);
@@ -593,7 +602,7 @@ function turnoContaminato(lavoro: any[]) {
     const m = lavoro[k];
     const testo = typeof m?.content === "string" ? m.content : Array.isArray(m?.content) ? m.content.map((b: any) => b?.type === "text" ? b.text : "").join("") : "";
     if (m?.role === "user" && k === inizio && testo.includes("[TRASCRIZIONE]")) return true;
-    if (m?.role === "assistant" && Array.isArray(m.content) && m.content.some((b: any) => (b?.type === "tool_use" || b?.type === "server_tool_use") && NON_FIDATI.has(b.name))) return true;
+    if (m?.role === "assistant" && Array.isArray(m.content) && m.content.some((b: any) => (b?.type === "tool_use" || b?.type === "server_tool_use") && daFuori(b))) return true;
   }
   return false;
 }
@@ -6368,7 +6377,7 @@ Deno.serve(async (req) => {
     const a = corpo.anticipo_adottato, lavoro = Array.isArray(a.lavoro) ? a.lavoro : [], testo = String(a.testo ?? "").trim();
     if (!lavoro.length || !testo) return json({ ok: false });
     const contaminato = lavoro.some((m: any) => Array.isArray(m?.content)
-      && m.content.some((b: any) => (b?.type === "server_tool_use" || b?.type === "tool_use") && NON_FIDATI.has(b.name)));
+      && m.content.some((b: any) => (b?.type === "server_tool_use" || b?.type === "tool_use") && daFuori(b)));
     if (!contaminato) inSottofondo(memoriaAutomatica(lavoro, testo, String(corpo.dispositivo ?? "iphone")));
     segnaPromessaVuota(testo, strumentiDelTurno(lavoro), String(corpo.dispositivo ?? "iphone"));   // 13 nov (punto 5)
     inSottofondo(registraGiornata(lavoro, testo, String(corpo.dispositivo ?? "iphone"), contaminato));
@@ -7083,7 +7092,7 @@ Deno.serve(async (req) => {
           aspettoAttivo = false; silenzioAttivo = false;
           if (!r.giaNelLavoro) lavoro.push({ role: "assistant", content: r.content });
           if (filoDopo) { filoDopo(); filoDopo = null; }
-          for (const b of r.content) if ((b.type === "server_tool_use" || b.type === "tool_use") && NON_FIDATI.has(b.name)) contaminato = true;
+          for (const b of r.content) if ((b.type === "server_tool_use" || b.type === "tool_use") && daFuori(b)) contaminato = true;
           for (const b of r.content) if (b.type === "server_tool_use") { azioni.push(b.name); invia({ t: "stato", d: STATI[b.name] ?? b.name }); }
           if (r.stop_reason === "pause_turn") continue; // ricerca web lunga: si rimanda il messaggio così com'è
           // 11 nov · anticipo: davanti a uno strumento ci si ferma (mail, messaggi, chiamate, note: niente parte prima che il signore
