@@ -134,6 +134,23 @@ RoomPlan (Apple) per la cattura, con numeri dal vivo (pareti, m², altezza); poi
 - **Icone in alto come il Dock** (dal 5 nov): il primo tocco le ingrandisce, il tocco sull'icona grande la apre; alzando il dito non si apre niente.
 - File: `RuotaCorona.swift`, `OlogrammaRuota.swift`, `LenteDock.swift`, `StratoSezioni.swift`, `NavigaSezioni.swift`, `FotoLocali 2.swift`, `DizionarioFoto.swift`, `OlogrammiSezioni.swift`, `OlogrammaFoto.swift`; al polso `RuotaPolso.swift`, `OlogrammaPolso.swift`, `RigaCorona.swift`. Dettagli nel registro delle build (11.0 (1), (2) e (3)).
 
+## 11e. JARVIS su Supabase e sul codice, per gradi (progetto approvato dal signore il 4 dic 2026)
+
+L'idea è di JARVIS stesso (4 dic, 01:57): «pieni poteri no, per gradi e sempre col suo sì».
+
+**Già prima:** sul database solo lettura (`supabase_stato`, `supabase_log`, `supabase_query`); scrive solo nelle sue tabelle (note, memoria, diario, spesa, Bea, ricordi) coi suoi strumenti.
+
+**Grado 1 — i dati delle serate (cervello v249, `supabase_scrivi`)**
+- Tabelle e colonne che può aggiungere o modificare: `serate` (nome, data, capienza_max, traguardo), `prezzi_serata` (prezzo, per serata), `voci_spesa` (spese della serata: categoria, nome, importo, ordine), `bar_prodotti` (nome, categoria, unità, contenuto, formato, costo, scorta minima, attivo, ordine, nota), `bar_carichi` (data, prodotto, confezioni, costo, fornitore, nota).
+- Fuori: cassa e ingressi contati (`chiusure_cassa`, `ingressi`, SumUp), profili e permessi, `persone_dentro` della serata, tutte le tabelle di JARVIS. Niente cancellazioni, niente struttura (tabelle, colonne, funzioni): quelle restano a Claude Code.
+- Sempre in due tempi: la prima chiamata dà l'anteprima («serata del 13: prezzo 15 → 20»), JARVIS la dice e chiede il sì; solo col sì nel messaggio dopo (entro 5 minuti, valori identici) scrive. La stessa chiamata rifatta nello stesso turno non passa.
+- Ogni scrittura si segna in `jarvis_modifiche_db` (prima e dopo); «annulla l'ultima modifica» la rimette com'era, anche lei col sì (entro 24 ore; se la riga nel frattempo è cambiata, non la tocca). L'unica cancellazione possibile è togliere una riga che JARVIS stesso aveva aggiunto, per annullarla.
+- Le modifiche alle serate e alle spese finiscono anche nel `registro` dell'app Discosizer (trigger già esistenti).
+
+**Grado 2 — il codice (da fare dopo il grado 1)**
+- Il codice delle app JARVIS lo scrive solo su un ramo suo (`jarvis/…`), mai su quello di Xcode; i documenti `.md` come adesso.
+- Poi Claude Code lo ricontrolla, lancia il controllo di compilazione e lo porta sul ramo di Xcode; il signore fa Pull + Archive come sempre. Il Pull in Xcode resta suo.
+
 ## 12. Lavori in sospeso
 
 1. **Build 16**: in upload il 20 ott mattina. Avviso Xcode «CFBundleVersion 15 vs 16»: i tre target risultano a 16, probabilmente avviso vecchio; se l'upload fallisce, Clean Build Folder e ricontrollare Build Settings › Current Project Version.

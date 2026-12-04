@@ -446,6 +446,9 @@ const STRUMENTI_SERVER: any[] = [
       input_schema: { type: "object", properties: { ore: { type: "number", description: "1-168, default 6" }, funzione: { type: "string", description: "es. jarvis, jarvis-allarme" }, solo_errori: { type: "boolean" }, quanti: { type: "number" } } } },
     { name: "supabase_query", description: "Un'interrogazione SELECT di sola lettura su tutto il database del cervello (schema public e storage), max 200 righe. Per contare, aggregare, cercare in tabelle che dati_leggi non copre.",
       input_schema: { type: "object", properties: { sql: { type: "string" } }, required: ["sql"] } },
+    { name: "supabase_scrivi", description: "Aggiunge o modifica righe nei dati delle serate: serate (nome, data, capienza_max, traguardo), prezzi_serata (serata_id, prezzo d'ingresso), voci_spesa (le spese di una serata: serata_id, categoria, nome, importo), bar_prodotti, bar_carichi. Non cancella, non tocca cassa né ingressi. Sempre in due tempi: la prima chiamata non scrive e ti dà l'anteprima (prima → dopo): dilla al signore in una frase e chiedi il sì; dopo il suo sì rifai la stessa chiamata, uguale, e scrive. azione «annulla» rimette com'era l'ultima modifica (anche lei col sì). L'id della riga lo trovi prima con supabase_query.",
+      input_schema: { type: "object", properties: { azione: { type: "string", enum: ["aggiungi", "modifica", "annulla"] }, tabella: { type: "string", enum: ["serate", "prezzi_serata", "voci_spesa", "bar_prodotti", "bar_carichi"] },
+        id: { type: "string", description: "per modifica: l'id della riga (per prezzi_serata il serata_id)" }, valori: { type: "object", description: "colonna → valore nuovo" } }, required: ["azione"] } },
   ] : []),
   { name: "archivio_salva", description: "Salva nell'Archivio cloud del signore (Supabase Storage): un testo (verbale, appunto, scheda), oppure l'ultima foto vista in questo turno (ultima_foto=true). cartella: es. denim, serate, contratti, profiler, verbali, varie. Restituisce il percorso.",
     input_schema: { type: "object", properties: { nome: { type: "string", description: "nome del file, senza estensione se è un testo" }, cartella: { type: "string" }, testo: { type: "string" }, ultima_foto: { type: "boolean" }, descrizione: { type: "string", description: "una riga per ritrovarlo cercando" } } } },
@@ -641,7 +644,7 @@ async function segnaFermo(nome: string, i: Record<string, any>, lavoro: any[]) {
 
 /// Ciò che il cervello sa del turno in corso: posizione dell'iPhone e ultima foto vista (occhi o foto del signore).
 type Turno = { lat?: number; lon?: number; precisione?: number; foto?: string | null; fotoTutte?: string[]; ip?: string; schermo?: string; voce?: string;
-  salute?: SalutePronta | null; vicino?: string };
+  salute?: SalutePronta | null; vicino?: string; frase?: string; prova?: boolean };
 
 // Revisione 24 ott: uno strumento del cervello non tiene fermo il turno più di 90 secondi. Prima ci pensava il limite di 120 s
 // dell'app; con il segno di vita ({"t":"vivo"}) l'app aspetterebbe all'infinito un servizio esterno appeso (meteo, Discogs, web…).
@@ -763,6 +766,7 @@ async function esegui(nome: string, i: Record<string, any>, turno: Turno = {}) {
     case "supabase_stato": return await supabaseStato();
     case "supabase_log": return await supabaseLog(i);
     case "supabase_query": return await supabaseQuery(i);
+    case "supabase_scrivi": return await supabaseScrivi(i, turno);
     case "archivio_salva": return await archivioSalva(i, turno);
     case "archivio_cerca": return await archivioCerca(i);
     case "archivio_apri": return await archivioLink(String(i.percorso ?? ""));
@@ -2972,6 +2976,108 @@ async function supabaseLog(i: Record<string, any>) {
     ms: r.execution_time_ms ?? undefined, url: r.url ? String(r.url).replace(/^https?:\/\/[^/]+\/functions\/v1\//, "").replace(/\?.*$/, "") : undefined, messaggio: String(r.event_message ?? r.errore ?? "").slice(0, 300) });
   const filtra = (arr: any[]) => arr.map(pulisci).filter((x) => !fn || String(x.funzione).includes(fn) || String(x.url ?? "").startsWith(fn));
   return { ore, solo_errori: soloErrori, richieste: filtra(edge), console: filtra(console_) };
+}
+// ───────── v249 · SUPABASE A VOCE, GRADO 1 (4 dic, il signore: «avanti con il lavoro di Supabase») ─────────
+/// Le tabelle delle serate che JARVIS può aggiungere o modificare, colonna per colonna. Non cancella e non tocca la struttura; cassa e
+/// ingressi contati restano fuori. Ogni scrittura in due tempi: l'anteprima (prima → dopo), poi il sì del signore nel messaggio dopo.
+/// Ogni scrittura si segna in jarvis_modifiche_db, e «annulla» rimette com'era l'ultima (anche lei col sì).
+type TipoDb = "testo" | "numero" | "intero" | "data" | "si_no" | "uuid";
+const DB_SCRIVIBILI: Record<string, { chiave: string; colonne: Record<string, TipoDb> }> = {
+  serate: { chiave: "id", colonne: { nome: "testo", data: "data", capienza_max: "intero", traguardo: "intero" } },
+  prezzi_serata: { chiave: "serata_id", colonne: { serata_id: "uuid", prezzo: "numero" } },
+  voci_spesa: { chiave: "id", colonne: { serata_id: "uuid", categoria: "testo", nome: "testo", importo: "numero", ordine: "intero" } },
+  bar_prodotti: { chiave: "id", colonne: { nome: "testo", categoria: "testo", unita: "testo", contenuto: "numero", formato: "testo",
+    costo_confezione: "numero", scorta_minima: "numero", attivo: "si_no", ordine: "intero", nota: "testo" } },
+  bar_carichi: { chiave: "id", colonne: { data: "data", prodotto_id: "uuid", confezioni: "numero", costo_confezione: "numero", fornitore: "testo", nota: "testo" } },
+};
+const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+function valoreDb(tipo: TipoDb, v: unknown): { ok: true; v: unknown } | { ok: false } {
+  if (v === null || v === undefined) return { ok: false };
+  const t = String(v).trim();
+  switch (tipo) {
+    case "testo": return t.length <= 300 ? { ok: true, v: t } : { ok: false };
+    case "numero": { const n = Number(t.replace(/\s|€/g, "").replace(",", ".")); return Number.isFinite(n) ? { ok: true, v: n } : { ok: false }; }
+    case "intero": { const n = Number(t.replace(/\s/g, "")); return Number.isInteger(n) ? { ok: true, v: n } : { ok: false }; }
+    case "data": return /^\d{4}-\d{2}-\d{2}$/.test(t) && !Number.isNaN(Date.parse(`${t}T12:00:00Z`)) ? { ok: true, v: t } : { ok: false };
+    case "si_no": return typeof v === "boolean" ? { ok: true, v } : /^(sì|si|true|vero)$/i.test(t) ? { ok: true, v: true } : /^(no|false|falso)$/i.test(t) ? { ok: true, v: false } : { ok: false };
+    case "uuid": return UUID.test(t) ? { ok: true, v: t.toLowerCase() } : { ok: false };
+  }
+  return { ok: false };
+}
+const descriviRiga = (r: any) => [r?.nome, r?.data, r?.categoria].filter((x) => x !== null && x !== undefined && x !== "").join(" · ");
+async function confermaDb(chiave: string, frase: string): Promise<boolean> {
+  const { data } = await db.from("jarvis_cache").select("valore").eq("chiave", "db_attesa").maybeSingle();
+  const v: any = data?.valore;
+  const ok = !!v && v.chiave === chiave && Date.now() - Number(v.quando ?? 0) < 5 * 60_000 && frase.trim() !== String(v.frase ?? "").trim()
+    && SI_CONFERMA.test(frase) && !NO_CONFERMA.test(frase);
+  if (ok) await db.from("jarvis_cache").delete().eq("chiave", "db_attesa");
+  else await db.from("jarvis_cache").upsert({ chiave: "db_attesa", valore: { chiave, frase, quando: Date.now() }, aggiornato: new Date().toISOString() });
+  return ok;
+}
+const DA_CHIEDERE = "Non ho scritto niente. Di' al signore l'anteprima in una frase e chiedigli il sì; dopo il suo sì rifai questa stessa chiamata, uguale.";
+async function supabaseScrivi(i: Record<string, any>, turno: Turno) {
+  if (turno.prova) return { errore: "nella prova generale non si scrive" };
+  const azione = String(i.azione ?? "");
+  const frase = turno.frase ?? "";
+  if (azione === "annulla") {
+    const { data: u } = await db.from("jarvis_modifiche_db").select("*").eq("annullata", false).gte("creato", new Date(Date.now() - 86400_000).toISOString())
+      .order("creato", { ascending: false }).limit(1).maybeSingle();
+    if (!u) return { errore: "nelle ultime 24 ore non c'è nessuna modifica mia da annullare" };
+    const reg = DB_SCRIVIBILI[u.tabella];
+    if (!reg) return { errore: `tabella ${u.tabella} non scrivibile` };
+    const { data: ora } = await db.from(u.tabella).select("*").eq(reg.chiave, u.riga_id).maybeSingle();
+    const cambiate = Object.keys(u.dopo ?? {}).filter((k) => k in reg.colonne);
+    if (u.azione === "modifica" && (!ora || cambiate.some((k) => String(ora[k]) !== String(u.dopo[k])))) return { errore: "da allora quella riga è cambiata di nuovo: non la rimetto da solo, meglio guardarla insieme" };
+    const anteprima = u.azione === "aggiungi" ? `tolgo da ${u.tabella} la riga che avevo aggiunto (${descriviRiga(u.dopo)})`
+      : `${u.tabella} ${descriviRiga(ora)}: ${cambiate.map((k) => `${k} ${ora?.[k]} → ${u.prima?.[k]}`).join(", ")}`;
+    if (!(await confermaDb(JSON.stringify(["annulla", u.id]), frase))) return { anteprima, da_fare: DA_CHIEDERE };
+    if (u.azione === "aggiungi") { const { error } = await db.from(u.tabella).delete().eq(reg.chiave, u.riga_id); if (error) return { errore: error.message }; }
+    else {
+      const indietro: Record<string, unknown> = {}; for (const k of cambiate) indietro[k] = u.prima?.[k] ?? null;
+      if (u.tabella === "bar_prodotti") indietro.aggiornato_il = new Date().toISOString();
+      const { error } = await db.from(u.tabella).update(indietro).eq(reg.chiave, u.riga_id); if (error) return { errore: error.message };
+    }
+    await db.from("jarvis_modifiche_db").update({ annullata: true }).eq("id", u.id);
+    return { ok: true, fatto: `annullato: ${anteprima}` };
+  }
+  const tabella = String(i.tabella ?? "");
+  const reg = DB_SCRIVIBILI[tabella];
+  if (!reg) return { errore: `tabella non scrivibile: ${tabella || "manca"}. Posso: ${Object.keys(DB_SCRIVIBILI).join(", ")}` };
+  if (azione !== "aggiungi" && azione !== "modifica") return { errore: "azione: aggiungi, modifica o annulla" };
+  const valori: Record<string, unknown> = {};
+  for (const [k, v] of Object.entries(i.valori ?? {})) {
+    const tipo = reg.colonne[k];
+    if (!tipo) return { errore: `colonna non scrivibile in ${tabella}: ${k}. Posso: ${Object.keys(reg.colonne).join(", ")}` };
+    if (azione === "modifica" && k === reg.chiave) return { errore: `${k} identifica la riga: non si cambia` };
+    const c = valoreDb(tipo, v);
+    if (!c.ok) return { errore: `valore non valido per ${k} (${tipo}): ${String(v).slice(0, 60)}` };
+    valori[k] = c.v;
+  }
+  if (!Object.keys(valori).length) return { errore: "mancano i valori da scrivere" };
+  if (azione === "modifica") {
+    const id = String(i.id ?? "").trim().toLowerCase();
+    if (!UUID.test(id)) return { errore: "per modificare serve l'id della riga (cercalo con supabase_query)" };
+    const { data: prima, error: e1 } = await db.from(tabella).select("*").eq(reg.chiave, id).maybeSingle();
+    if (e1) return { errore: e1.message };
+    if (!prima) return { errore: `in ${tabella} non c'è una riga con ${reg.chiave} ${id}` };
+    const cambi = Object.keys(valori).filter((k) => String(prima[k]) !== String(valori[k]));
+    if (!cambi.length) return { errore: "è già così: niente da cambiare" };
+    const anteprima = `${tabella} ${descriviRiga(prima)}: ${cambi.map((k) => `${k} ${prima[k]} → ${valori[k]}`).join(", ")}`;
+    if (!(await confermaDb(JSON.stringify([tabella, "modifica", id, Object.keys(valori).sort().map((k) => [k, valori[k]])]), frase))) return { anteprima, da_fare: DA_CHIEDERE };
+    const nuovi: Record<string, unknown> = {}; for (const k of cambi) nuovi[k] = valori[k];
+    if (tabella === "bar_prodotti") nuovi.aggiornato_il = new Date().toISOString();
+    const { error } = await db.from(tabella).update(nuovi).eq(reg.chiave, id);
+    if (error) return { errore: error.message };
+    const vecchi: Record<string, unknown> = {}; for (const k of cambi) vecchi[k] = prima[k];
+    await db.from("jarvis_modifiche_db").insert({ tabella, azione, riga_id: id, prima: vecchi, dopo: nuovi });
+    return { ok: true, fatto: anteprima };
+  }
+  const anteprima = `aggiungo in ${tabella}: ${Object.entries(valori).map(([k, v]) => `${k} ${v}`).join(", ")}`;
+  if (!(await confermaDb(JSON.stringify([tabella, "aggiungi", Object.keys(valori).sort().map((k) => [k, valori[k]])]), frase))) return { anteprima, da_fare: DA_CHIEDERE };
+  const { data: nuova, error } = await db.from(tabella).insert(valori).select("*").maybeSingle();
+  if (error) return { errore: error.message };
+  await db.from("jarvis_modifiche_db").insert({ tabella, azione, riga_id: String(nuova?.[reg.chiave] ?? ""), prima: null, dopo: nuova });
+  return { ok: true, fatto: anteprima, id: nuova?.[reg.chiave] };
 }
 async function supabaseQuery(i: Record<string, any>) {
   const q = String(i.sql ?? "").trim();
@@ -7170,6 +7276,7 @@ Deno.serve(async (req) => {
             if (pronta !== null) { risultatiServer.push({ type: "tool_result", tool_use_id: b.id, content: pronta }); saluteUso.add("da_qui"); continue; }
             if (client.has(b.name)) { richieste.push({ id: b.id, name: b.name, input: b.input ?? {} }); continue; }
             if (STATI[b.name]) invia({ t: "stato", d: STATI[b.name] });
+            turno.frase = fraseDelSignore(lavoro); turno.prova = provaGenerale;   // v249: il sì per supabase_scrivi
             let out: any; try { out = await eseguiConLimite(b.name, b.input ?? {}, turno); } catch (e) { out = { errore: (e as Error).message }; }
             if (out && Array.isArray(out.__immagini)) { invia({ t: "immagini", d: out.__immagini }); delete out.__immagini; }
             // 27 nov · cronologia delle foto: le foto ritrovate arrivano anche al modello, che così le rivede davvero
