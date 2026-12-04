@@ -5304,13 +5304,19 @@ const utenteVero = (m: any) => m.role === "user" && (typeof m.content === "strin
 const NOTA_INTERRUZIONE_VECCHIA = "se è una domanda nuova, rispondi solo a questa, senza riprendere la risposta interrotta)";
 const NOTA_INTERRUZIONE_NUOVA = "se è una domanda nuova, rispondi a questa senza ripetere la risposta interrotta; se quella era su una cosa che mi importa e non l'avevo ancora sentita, o solo l'inizio, alla fine offri in mezza frase di riprenderla)";
 const notaNuova = (t: string) => t.includes(NOTA_INTERRUZIONE_VECCHIA) ? t.replace(NOTA_INTERRUZIONE_VECCHIA, NOTA_INTERRUZIONE_NUOVA) : t;
+/// v257 (4 dic, vetrina: il microfono scriveva «Andreucci, etti» e JARVIS chiamava l'ospite «signor Andreucci»): il cognome del
+/// signore come lo sente il riconoscimento vocale diventa quello giusto prima che il modello legga la frase. Già giusto resta uguale.
+const NOMI_SENTITI: [RegExp, string][] = [[/\bAndreucci(?:\s*[,.]?\s*etti)?(?![\p{L}])/giu, "Andreuccetti"]];
+const nomiGiusti = (t: string) => NOMI_SENTITI.reduce((x, [re, giusto]) => x.replace(re, giusto), t);
+
 function pulisci(messaggi: any[]) {
   let inizio = -1;
   for (let i = messaggi.length - 1; i >= 0; i--) if (utenteVero(messaggi[i])) { inizio = i; break; }
   const out: any[] = [];
   messaggi.forEach((m, i) => {
     if (m.role === "user") {
-      if (typeof m.content === "string") return out.push(m.content.includes(NOTA_INTERRUZIONE_VECCHIA) ? { ...m, content: notaNuova(m.content) } : m);
+      if (typeof m.content === "string") { const c = nomiGiusti(m.content); return out.push({ ...m, content: c.includes(NOTA_INTERRUZIONE_VECCHIA) ? notaNuova(c) : c }); }
+      if (Array.isArray(m.content)) m = { ...m, content: m.content.map((b: any) => b?.type === "text" ? { ...b, text: nomiGiusti(String(b.text ?? "")) } : b) };
       if (Array.isArray(m.content) && m.content.some((b: any) => b?.type === "text" && String(b.text ?? "").includes(NOTA_INTERRUZIONE_VECCHIA)))
         return out.push({ ...m, content: m.content.map((b: any) => b?.type === "text" ? { ...b, text: notaNuova(String(b.text ?? "")) } : b) });
       return out.push(m);
