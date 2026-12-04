@@ -632,7 +632,14 @@ struct StratoSezioniVista<Vista: View>: View {
             return
         }
         let agganciata = tiro.agganciata
-        if su >= (agganciata ? TiroPagina.lancioVOlo : TiroPagina.lancioV) && corsa >= TiroPagina.lancioMin {
+        // 14.0 (2), 4 dic (il signore: «in Studio e in Social, per scorrere, mi manda in back»): nelle pagine web (Studio, Social,
+        // Browser) il dito che scorre parte spesso dal fondo con un colpo corto e veloce. Lì il lancio vale solo se è più deciso:
+        // più veloce e più lungo. La trascinata lenta (28%) resta com'è, e nelle altre sezioni non cambia niente
+        let web: Bool = pila.voci.first(where: { $0.id == id })?.sezione.paginaWeb ?? false
+        let lancioMinimo: CGFloat = web ? max(TiroPagina.lancioVWeb, agganciata ? TiroPagina.lancioVOlo : TiroPagina.lancioV)
+                                        : (agganciata ? TiroPagina.lancioVOlo : TiroPagina.lancioV)
+        let corsaMinima: CGFloat = web ? TiroPagina.lancioMinWeb : TiroPagina.lancioMin
+        if su >= lancioMinimo && corsa >= corsaMinima {
             let vp = tiro.velocitaPagina()                                // lanciata: continua il lancio dentro il reattore
             aggancio(id: id, base: tiro.viva, velocita: CGVector(dx: v.x * 0.85, dy: v.y * 0.85), scala: vp.s)
         } else if su > -TiroPagina.giuV && (agganciata || corsa >= altezza * TiroPagina.soglia) {
@@ -1142,6 +1149,8 @@ final class TiroPagina: NSObject, ObservableObject {
     static let lancioV: CGFloat = 550                  // lanciata: oltre 550 punti al secondo…
     static let lancioVOlo: CGFloat = 750               // …750 se le pagine sono già comparse
     static let lancioMin: CGFloat = 24                 // dopo almeno 24 punti
+    static let lancioVWeb: CGFloat = 900               // 14.0 (2): nelle pagine web (Studio, Social, Browser) il lancio è più deciso…
+    static let lancioMinWeb: CGFloat = 110             // …e più lungo: almeno 110 punti (circa due centimetri)
     static let giuV: CGFloat = 350                     // tirata giù: oltre 350 punti al secondo, torna com'era
     /// 4 nov, «Jarvis, mettila da parte»: il lancio di un dito medio (900 punti al secondo in su, la pagina che rimpicciolisce
     /// di 1,2 al secondo, come a 150 punti di corsa); l'ologramma arriva in 0,15 s.

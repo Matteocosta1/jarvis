@@ -458,6 +458,11 @@ final class Jarvis: NSObject, ObservableObject {
     /// sparisce. Così riparte al suo posto nella conversazione, e grazie alla cache del cervello costa circa
     /// un decimo di una foto nuova finché se ne parla. Resta finché arriva una foto nuova, per 10 minuti di silenzio.
     private var fotoRecenti: [Data] = []
+    /// 14.0 (2), 4 dic (il signore: «in Studio e in Social è più lento a rispondere»): le foto rimesse nella storia viaggiavano a
+    /// grandezza piena a ogni risposta finché se ne parlava (prima parola in 1,4 s di mediana invece di 0,8). Lui le ha già viste e
+    /// descritte: per il seguito ne basta una copia più piccola (lato lungo 640 pixel, circa un quarto). Fatte una volta sola per foto.
+    private var fotoRecentiLeggere: [Data] = []
+    private var fotoRecentiLeggereDi: [Data] = []
     private var idFotoRecente: UUID?
     private var quandoFotoRecenti = Date.distantPast       // quando è partita l'ultima richiesta al cervello
     private var aggiuntaInArrivo = false           // ha detto solo «aspetta, ascoltami»: la prossima frase completa la richiesta
@@ -2091,7 +2096,7 @@ final class Jarvis: NSObject, ObservableObject {
         if fotoDaMandare == nil, giroDaMandare.isEmpty, insiemeDaMandare.isEmpty, !Jarvis.chiedeVista(testo), let idF = idFotoRecente, !fotoRecenti.isEmpty,
            Date().timeIntervalSince(quandoFotoRecenti) < 600,
            let k = recenti.firstIndex(where: { $0.id == idF }), k < recenti.count - 1 {
-            fotoStoria = (k, fotoRecenti)
+            fotoStoria = (k, fotoLeggerePerStoria())
             quandoFotoRecenti = Date()          // finché se ne parla, la tiene davanti
         }
         var risposta = Messaggio(ruolo: "assistant", testo: "")
@@ -3036,6 +3041,29 @@ final class Jarvis: NSObject, ObservableObject {
         guard fotoInsieme.indices.contains(k) else { return }
         fotoInsieme.remove(at: k)
         if fotoInsieme.count == 1 { foto = fotoInsieme[0]; fotoInsieme = [] }
+    }
+
+    /// 14.0 (2): le foto di poco fa, rimesse nella storia, nella copia piccola (fatta una volta sola per ogni foto nuova).
+    private func fotoLeggerePerStoria() -> [Data] {
+        if fotoRecentiLeggereDi != fotoRecenti {
+            fotoRecentiLeggere = fotoRecenti.map { Jarvis.leggera($0) ?? $0 }
+            fotoRecentiLeggereDi = fotoRecenti
+        }
+        return fotoRecentiLeggere
+    }
+
+    /// 14.0 (2): la copia piccola di una foto già vista: lato lungo al massimo 640 pixel, JPEG al 70%. Se è già piccola resta com'è.
+    static func leggera(_ dati: Data) -> Data? {
+        guard let immagine = UIImage(data: dati) else { return nil }
+        let lato: CGFloat = 640
+        let lungo: CGFloat = max(immagine.size.width * immagine.scale, immagine.size.height * immagine.scale)
+        guard lungo > lato else { return dati }
+        let scala: CGFloat = lato / lungo
+        let misura = CGSize(width: (immagine.size.width * immagine.scale * scala).rounded(), height: (immagine.size.height * immagine.scale * scala).rounded())
+        let formato = UIGraphicsImageRendererFormat.default()
+        formato.scale = 1
+        let ridotta = UIGraphicsImageRenderer(size: misura, format: formato).image { _ in immagine.draw(in: CGRect(origin: .zero, size: misura)) }
+        return ridotta.jpegData(compressionQuality: 0.7)
     }
 
     /// La foto pronta per il cervello: lato lungo al massimo 1280 pixel, JPEG al 70%.
@@ -4720,7 +4748,7 @@ extension Jarvis {
         if let idF = idFotoRecente, !fotoRecenti.isEmpty, Date().timeIntervalSince(quandoFotoRecenti) < 600 {
             if Jarvis.chiedeVista(m.testo) { return }
             if let k = vista.firstIndex(where: { $0.id == idF }) {
-                fotoStoria = (k, fotoRecenti)
+                fotoStoria = (k, fotoLeggerePerStoria())
                 quandoFotoRecenti = Date()          // finché se ne parla, la tiene davanti (come `invia`)
             }
         }

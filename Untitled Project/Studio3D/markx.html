@@ -738,6 +738,10 @@ button.voce.fatta { color: var(--tenue); text-decoration: line-through; }
 .tvp.su { transform: none; }
 /* ══ STUDIO (build 32, rifatto il 25 ott sera): il piano olografico fisso al centro, la creazione a voce lì sopra ══ */
 .sd { background: var(--fondo); }
+/* 14.0 (2), 4 dic (il signore: «in Studio non si riesce più a scorrere»): col pannello del banco aperto il contenuto è più alto dello
+   schermo; prima finiva sotto senza modo di arrivarci. Scorre questo contenitore; il foglio in basso resta fuori, fermo sul fondo. */
+.sd-scorri { position: absolute; inset: 0; display: flex; flex-direction: column; overflow-y: auto; overflow-x: hidden; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; scrollbar-width: none; }
+.sd-scorri::-webkit-scrollbar { display: none; }
 /* 7 nov (il signore: «le pagine devono avere tutte lo stesso sfondo»): anche lo Studio con il chiarore ciano e la quadrettatura sfumata */
 .sd::before, .sd::after { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; }
 .sd::before { background: radial-gradient(circle 420px at 50% 0, rgba(79,227,255,.16), rgba(79,227,255,0)); }
@@ -6259,7 +6263,7 @@ function studio(ok) {
   corpo.hidden = true; sezione.classList.add("pieno");
   const A = document.createElement("div"); A.className = "allen sd";
   const rail = (lista) => lista.map(([k, n]) => `<button type="button" data-sdt="${k}" aria-pressed="false" aria-label="${n}"><i>${SD_ICO[k]}</i>${n}</button>`).join("");
-  A.innerHTML = `<div class="sd-su"><div class="anello">${ICONE.Studio}</div><div><b>STUDIO</b><small data-sd="prog">${progAtt()?.nome ? `STUDIO · ${progAtt().nome.toUpperCase()}` : "CREATIVE STUDIO"}</small><div class="oc-info" data-sd="info"></div></div><button type="button" class="sd-arch" data-sdarch>${SD_ICO.archivio}ARCHIVIO</button><button type="button" class="sd-chiudi">Chiudi</button></div>
+  A.innerHTML = `<div class="sd-scorri"><div class="sd-su"><div class="anello">${ICONE.Studio}</div><div><b>STUDIO</b><small data-sd="prog">${progAtt()?.nome ? `STUDIO · ${progAtt().nome.toUpperCase()}` : "CREATIVE STUDIO"}</small><div class="oc-info" data-sd="info"></div></div><button type="button" class="sd-arch" data-sdarch>${SD_ICO.archivio}ARCHIVIO</button><button type="button" class="sd-chiudi">Chiudi</button></div>
     <div class="sd-vista"><div class="sd-modi">${[["solido", "SOLIDO"], ["reticolo", "WIREFRAME"], ["raggi", "RAGGI X"]].map(([k, n], i) => `<button type="button" data-sdv="${k}" aria-pressed="${!i}">${n}</button>`).join("")}<button type="button" data-sdg aria-pressed="true">SNAP 5</button></div>
       <div class="sd-storia"><button type="button" data-sda="annulla" aria-label="Annulla" class="spento">${SD_ICO.annulla}</button><button type="button" data-sda="ripeti" aria-label="Ripeti" class="spento">${SD_ICO.ripeti}</button></div></div>
     <div class="sd-banco"><div class="sd-angoli"></div>
@@ -6274,7 +6278,7 @@ function studio(ok) {
     <form class="sd-scrivi"><input data-sd="input" placeholder="…oppure lo scriva: «un vaso alto 12 cm»" enterkeyhint="send" autocomplete="off"><button type="submit">CREA</button></form>
     <div class="sd-dock"><div class="sd-fonti">${[["disegna", "SCHIZZO"], ["foto", "FOTO"], ["carica", "IMPORTA"], ["lidar", "LIDAR"], ["occhi", "OCCHI"]].map(([k, n]) => `<button type="button" data-sdf="${k}">${SD_ICO[k]}${n}</button>`).join("")}</div>
       <div class="sd-azioni"><button type="button" class="pieno spento" data-sdx="stampa">${SD_ICO.stampa}STAMPA 3D</button><button type="button" class="vuoto spento" data-sdx="condividi">${SD_ICO.condividi}CONDIVIDI</button></div></div>
-    <input type="file" accept="image/*,.stl" hidden data-sd="file"><input type="file" accept="image/*" capture="environment" hidden data-sd="cam">`;
+    <input type="file" accept="image/*,.stl" hidden data-sd="file"><input type="file" accept="image/*" capture="environment" hidden data-sd="cam"></div>`;
   const sdDopo = Date.now();   // v291 (il signore: «tutte uguali»): il nome del progetto arriva con la sezione, come i sottotitoli di tutte
   sezione.appendChild(A);   // v291: il banco c'è già quando finisce il caricamento (prima compariva 0,25 s dopo: un attimo di buio)
   const $sd = (k) => A.querySelector(`[data-sd="${k}"]`);
