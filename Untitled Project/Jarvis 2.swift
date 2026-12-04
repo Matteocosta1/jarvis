@@ -2893,19 +2893,36 @@ final class Jarvis: NSObject, ObservableObject {
                 // abbassa niente. Succedeva quando il richiamo era già ripartito (a volte non ancora: per questo era a intermittenza).
                 // Ora: se la musica suona e l'audio non la stava già abbassando, il richiamo si ferma (mentre parla non serve) e
                 // l'audio si spegne e si riaccende, così iOS la abbassa davvero.
-                let daRiaccendere = !sessione.categoryOptions.contains(.duckOthers) && sessione.isOtherAudioPlaying
+                // 14.0 (6), 4 dic (il signore: «con Mappe davanti JARVIS diventa muto»): con l'app dietro iOS non lascia riaccendere
+                // l'audio spento (col microfono non lo lascia ripartire) e la voce non usciva, con la tab che diceva «parla». Dietro:
+                // niente spegni-riaccendi e niente cambio d'impostazione; JARVIS parla sull'audio già acceso (l'altra app non si abbassa)
+                let dietro: Bool = UIApplication.shared.applicationState != .active
+                let daRiaccendere = !dietro && !sessione.categoryOptions.contains(.duckOthers) && sessione.isOtherAudioPlaying
                 if daRiaccendere {
                     richiamo.ferma()
                     try? sessione.setActive(false)
                 }
-                if conOrecchio {
+                if dietro {
+                    // l'impostazione dell'attesa (altoparlante e microfono, insieme alle altre app) sa già far parlare JARVIS
+                } else if conOrecchio {
                     // altoparlante e microfono insieme: JARVIS parla e intanto sente se il signore lo chiama
                     try? sessione.setCategory(.playAndRecord, mode: .default, options: [.defaultToSpeaker, .duckOthers])
                 } else {
                     try? sessione.setCategory(.playback, mode: .spokenAudio, options: [.duckOthers])
                 }
             }
-            try? sessione.setActive(true)
+            do {
+                try sessione.setActive(true)
+            } catch where !Jarvis.usaAscoltoCloud && !MicrofonoSezioni.occupato {   // il Mac e il microfono del Wiretap non si toccano
+                // 14.0 (6): iOS l'ha rifiutato (succede con l'app dietro): JARVIS parla solo dall'altoparlante, insieme alle altre app,
+                // così almeno si sente; il microfono torna quando il signore rientra nell'app. Nei tempi del turno resta scritto
+                let codice: Int = (error as NSError).code
+                try? sessione.setCategory(.playback, mode: .spokenAudio, options: [.mixWithOthers])
+                let ripreso: Bool = (try? sessione.setActive(true)) != nil
+                if misuraTurno != nil { misura["audio"] = (ripreso ? "ripiego " : "muto ") + String(codice) }
+            } catch {
+                // Mac e Wiretap: come prima, si va avanti con l'audio com'è
+            }
             // la scelta si fa solo qui, quando nessuna delle due voci sta parlando: così non si accavallano
             vocePerCloud = Impostazioni.voceCloud && cloud.disponibile
             // l'orecchio sta per accendere il microfono con la cancellazione d'eco: l'audio dell'iPhone si riassesta
