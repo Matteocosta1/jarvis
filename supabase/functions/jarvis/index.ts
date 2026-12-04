@@ -4180,7 +4180,11 @@ async function registraGiornata(lavoro: any[], risposta: string, dispositivo: st
     const frase = senzaNoteApp(senzaContesto(testoDi(lavoro[k].content))).trim();
     const prima = k > 0 && lavoro[k - 1]?.role === "assistant" ? testoDi(lavoro[k - 1].content) : "";
     if (frase.length < 8 || NON_MEMORIZZARE.test(frase) || NON_MEMORIZZARE.test(prima)) return;
-    await db.from("jarvis_giornata").insert({ dispositivo, signore: frase.slice(0, 1500), jarvis: contaminato ? null : risposta.trim().slice(0, 400) || null });
+    // v247 (4 dic, il signore: «io le farei rimanere»): la risposta dei turni che hanno letto da fuori resta, in una colonna a parte che
+    // nessuna lettura del cervello pesca (serve alle analisi); nella colonna «jarvis» quei turni restano vuoti come prima
+    const detta = risposta.trim();
+    await db.from("jarvis_giornata").insert({ dispositivo, signore: frase.slice(0, 1500), jarvis: contaminato ? null : detta.slice(0, 400) || null,
+      jarvis_fuori: contaminato ? detta.slice(0, 2000) || null : null });
   } catch (e) { console.log(`giornata non registrata: ${(e as Error).message}`); }
 }
 
