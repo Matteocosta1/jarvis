@@ -3743,6 +3743,8 @@ const RICHIESTA_LUNGA = /(spieg|come funziona|nel dettaglio|nei dettagli|dettagl
 /// 29 nov (dialogo 18:29–18:43, il signore: «che mi dici del resto del messaggio»): con più argomenti nella stessa frase ne teneva uno
 /// solo (la cassa di Dolly Noire, Bea, l'Apple Watch, le chiavi caduti). Ora una frase breve per ciascun argomento, in ordine.
 const misuraFotoInsieme = (n: number) => `[Come rispondere adesso: a voce, una frase (al massimo due) per ciascuna delle ${n} foto, TUTTE e ${n}, in ordine («La prima…», «La seconda…»…), niente paragrafi né righe vuote; per questa risposta è la misura giusta, non troppo lunga]`;
+/// v260 (4 dic, VIDEO): foto e video di Occhi partiti insieme: una frase per ciascuno, il video come video
+const misuraFotoVideo = (n: number) => `[Come rispondere adesso: a voce, una frase (al massimo due) per ciascuna delle ${n} cose mandate, foto e video, TUTTE e ${n}, in ordine, niente paragrafi né righe vuote; per questa risposta è la misura giusta, non troppo lunga]`;
 const MISURA_TURNO = "[Come rispondere adesso: a voce, una o due frasi, al massimo tre; se nella sua frase il signore tocca più argomenti diversi (es. la serata, Bea e un lavoro), una frase breve per CIASCUNO, tutti, nell'ordine in cui li ha detti, anche se così supera le tre frasi: nessun argomento lasciato cadere; niente paragrafi né righe vuote; niente spiegazioni di come funzioni tu; niente formule d'attesa («Con calma, ci sono», «Mi dica pure»); se il signore chiede una spiegazione vera o un testo da scrivere, vale quello che chiede]";
 
 /// 25 nov (v153): il momento della giornata in parole, dall'ora di Roma.
@@ -5130,9 +5132,9 @@ async function azioniRecenti() {
 }
 
 // Immagini mandate dal dispositivo: una sola («immagine») o i fotogrammi di un giro con gli occhi («immagini», al massimo 6).
-function immaginiValide(una: unknown, tante: unknown): string[] {
+function immaginiValide(una: unknown, tante: unknown, massimo = 6): string[] {
   const ok = (x: unknown) => typeof x === "string" && x.length > 100 && x.length < 7_000_000;
-  const lista = Array.isArray(tante) ? tante.filter(ok).slice(0, 6) as string[] : [];
+  const lista = Array.isArray(tante) ? tante.filter(ok).slice(0, massimo) as string[] : [];
   if (lista.length) return lista;
   return ok(una) ? [una as string] : [];
 }
@@ -5143,8 +5145,8 @@ const blocchiImmagine = (lista: string[]) =>
   lista.map((d, k) => k === lista.length - 1 ? { ...bloccoImmagine(d), cache_control: { type: "ephemeral" } } : bloccoImmagine(d));
 /// 27 nov (issue 21): le foto mandate insieme, ognuna con la sua etichetta davanti («Foto 1 di 4:»), come consiglia Anthropic per più
 /// immagini: con 4 foto di fila ne descriveva 2. Le etichette non sono testo del signore: `testoDi` le salta.
-const blocchiFotoNumerate = (lista: string[]) =>
-  blocchiImmagine(lista).flatMap((b, k) => [{ type: "text", text: `Foto ${k + 1} di ${lista.length}:` }, b]);
+const blocchiFotoNumerate = (lista: string[], parola = "Foto") =>
+  blocchiImmagine(lista).flatMap((b, k) => [{ type: "text", text: `${parola} ${k + 1} di ${lista.length}:` }, b]);
 
 /// La frase del signore senza le note che l'app mette davanti (interruzione, aggiunta, ripresa, foto): per cercare
 /// nella memoria per significato conta solo quello che ha detto lui (le stesse note che toglie scegliModello).
@@ -7292,17 +7294,24 @@ Deno.serve(async (req) => {
           briefingUnico = !!blocco && (telefonoBriefing !== null || client.size === 0);
           // 27 nov (issue 21, prova delle 14:23): con più foto insieme la misura di sempre («al massimo tre frasi») vinceva sulla nota:
           // 4 foto, due frasi sulla prima. Qui la misura è una frase per foto
-          const imgs = immaginiValide(corpo.immagine, corpo.immagini);
+          // v260 (4 dic, VIDEO, app 14.0 (7)): un video arriva come fotogrammi (fino a 8) con la nota «video»: durata, parlato e, se
+          // parte con foto o altri video, quali immagini sono di quale video
+          const notaVideo = typeof corpo.video === "string" ? String(corpo.video).replace(/[\[\]]/g, "").slice(0, 2500) : "";
+          const imgs = immaginiValide(corpo.immagine, corpo.immagini, notaVideo ? 8 : 6);
           const fotoInsiemeN = corpo.foto_insieme === true && imgs.length > 1 ? imgs.length : 0;
-          const misura = fotoInsiemeN ? misuraFotoInsieme(fotoInsiemeN) : MISURA_TURNO;
+          const coseVideo = notaVideo && fotoInsiemeN ? (notaVideo.match(/immagin[ei] \d/g) ?? []).length : 0;
+          const misura = coseVideo ? misuraFotoVideo(coseVideo) : notaVideo ? MISURA_TURNO : fotoInsiemeN ? misuraFotoInsieme(fotoInsiemeN) : MISURA_TURNO;
           const testoUtente = `${contesto(dispositivo, memOrdinata.map((m: any) => `(${m.categoria}) ${unaRiga(String(m.fatto))}`), fatte, turno)}${episodiCr}${testoFilo}${altriCr}${apertoCr}${giaCr}${avvisoCr}${impegniCr}${notaAccettata}${notaSalute}${notaAspetto}${notaBriefing}${meteoCr}${notteCr}${briefingModo ? "" : `\n${misura}`}${notaAdesso ? `\n[Adesso: ${notaAdesso}]` : ""}\n\n${ultimo}`;
           if (imgs.length) { turno.foto = imgs[0]; turno.fotoTutte = imgs; }
           // 27 nov · FOTO INSIEME: dall'app 13.9 (12) più foto scelte dalla libreria arrivano con foto_insieme: sono foto diverse, non un giro
-          const nota = imgs.length > 1 ? (corpo.foto_insieme === true
+          const nota = notaVideo && imgs.length ? (corpo.foto_insieme === true && imgs.length > 1
+            ? `\n[${imgs.length} immagini mandate insieme dal signore: ${notaVideo}. Parla di ogni foto e di ogni video, nell'ordine; un video lo racconti come un video (cosa succede e cosa si sente), non fotogramma per fotogramma]`
+            : `\n[Il signore ti manda un ${notaVideo}. Raccontalo come un video: cosa succede dall'inizio alla fine e cosa si sente, non fotogramma per fotogramma]`)
+            : imgs.length > 1 ? (corpo.foto_insieme === true
             ? `\n[${imgs.length} foto diverse mandate insieme dal signore, nell'ordine in cui le ha scelte: parla di TUTTE le ${imgs.length} nella stessa risposta, in ordine, almeno una frase per ciascuna («La prima…», «La seconda…»), senza saltarne nessuna; qui la misura è una o due frasi per foto, non le tre frasi di sempre]`
             : `\n[${imgs.length} fotogrammi in ordine di tempo, da un giro di pochi secondi con gli occhi: una sola scena vista muovendosi]`) : "";
           storia[storia.length - 1] = imgs.length
-            ? { role: "user", content: [...(corpo.foto_insieme === true && imgs.length > 1 ? blocchiFotoNumerate(imgs) : blocchiImmagine(imgs)), { type: "text", text: testoUtente + nota }] }
+            ? { role: "user", content: [...(corpo.foto_insieme === true && imgs.length > 1 ? blocchiFotoNumerate(imgs, notaVideo ? "Immagine" : "Foto") : blocchiImmagine(imgs)), { type: "text", text: testoUtente + nota }] }
             : { role: "user", content: testoUtente };
           const primaDiLui = storia.at(-2);   // l'ultima risposta di JARVIS: finiva con una domanda?
           // controllo 24 ott: se il signore l'ha interrotto, conta anche la parte che ha sentito («La mando? (qui il signore mi ha

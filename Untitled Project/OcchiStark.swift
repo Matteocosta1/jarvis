@@ -803,7 +803,7 @@ struct RigheOcchi: View {
 // MARK: - Le tre icone sopra lo zoom: ETICHETTE, OLOGRAMMA, CERCA (disegnate come nel mockup)
 
 nonisolated enum IconaOcchi {
-    nonisolated enum Tipo: Sendable { case etichette, ologramma, cerca, aereo }
+    nonisolated enum Tipo: Sendable { case etichette, ologramma, cerca, aereo, flash }
 
     /// Il disegno dell'icona (viewBox 24×24 del mockup) in un quadrato di `lato` punti.
     static func percorso(_ tipo: Tipo, lato: CGFloat) -> Path {
@@ -837,6 +837,9 @@ nonisolated enum IconaOcchi {
             path.addLine(to: p(3, 16)); path.addLine(to: p(3, 14)); path.addLine(to: p(10.5, 9.5)); path.addLine(to: p(10.5, 5))
             path.addCurve(to: p(12, 2.5), control1: p(10.5, 3.7), control2: p(11, 2.5))
             path.closeSubpath()
+        case .flash:              // 4 dic · VIDEO: il fulmine del FLASH (M13 2 4 14h6l-1 8 9-12h-6z, pagina «JARVIS · Video»)
+            path.move(to: p(13, 2)); path.addLine(to: p(4, 14)); path.addLine(to: p(10, 14)); path.addLine(to: p(9, 22))
+            path.addLine(to: p(18, 10)); path.addLine(to: p(12, 10)); path.closeSubpath()
         }
         return path
     }

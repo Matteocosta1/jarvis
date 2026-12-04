@@ -369,7 +369,7 @@ enum ComandoVocale: Equatable {
     /// I comandi dentro l'Interprete: i due tasti, la lingua, i turni, «ripeti».
     enum AzioneInterprete: Equatable { case ascoltaMe, ascoltaAltro, lingua(String), sceltaLingua, ripeti, turniAutomatici(Bool) }
     /// I comandi rapidi: la sezione si apre già al lavoro.
-    enum AzioneRapida: Equatable { case diario, confidente, cucina, riunione }   // «che canzone è?» no: lo fa già il cervello (riconosci_musica)
+    enum AzioneRapida: Equatable { case diario, confidente, cucina, riunione, video }   // «che canzone è?» no: lo fa già il cervello (riconosci_musica)
     /// I tasti delle schede, a voce (21 ott). Niente «cancella», «elimina», «svuota»: a voce sono troppo rischiosi.
     enum AzioneScheda: Equatable {
         case diarioAVoce, diarioNeParliamo
@@ -380,6 +380,7 @@ enum ComandoVocale: Equatable {
         case apriMail, postaRiassumi
         case spesaLeggi, spesaWhatsApp
         case occhiGiro, occhiGira, occhiZoomAvanti, occhiZoomIndietro, occhiZoomNormale
+        case occhiVideo, occhiStop, occhiFlashSi, occhiFlashNo     // 4 dic · VIDEO: «registra un video», «stop», il flash
         case scannerAltro, scannerGiudizio, scannerIngredienti
     }
     /// I tasti del Profiler, a voce, più la scheda del soggetto dettata.
@@ -615,7 +616,12 @@ enum ComandoVocale: Equatable {
                     " allontana ", " allontanati ", " indietro con lo zoom "]) { return .scheda(.occhiZoomIndietro) }
             if t.count <= 5, uno([" zoom ", " zooma ", " zoomma ", " avvicina ", " avvicinati ", " piu vicino ", " ingrandisci ", " zoom avanti ",
                     " piu zoom ", " stringi "]) { return .scheda(.occhiZoomAvanti) }
-            if t.count <= 7, uno([" fai un giro ", " giro ", " video ", " in video ", " fai un video ", " riprendi ", " registra ", " panoramica ",
+            // 4 dic · VIDEO: il video vero (REC tenuto premuto) a voce, lo stop, il flash; il giro resta «fai un giro», «panoramica»…
+            if t.count <= 5, uno([" stop ", " basta ", " ferma ", " fermati ", " ferma il video ", " ferma la registrazione ", " stop video "]) { return .scheda(.occhiStop) }
+            if t.count <= 6, uno([" accendi il flash ", " metti il flash ", " flash acceso ", " accendi la torcia ", " con il flash ", " col flash "]) { return .scheda(.occhiFlashSi) }
+            if t.count <= 6, uno([" spegni il flash ", " togli il flash ", " flash spento ", " senza flash ", " spegni la torcia "]) { return .scheda(.occhiFlashNo) }
+            if t.count <= 6, uno([" fai un video ", " registra un video ", " registra ", " riprendi ", " filma ", " gira un video ", " fammi un video ", " registrami "]) { return .scheda(.occhiVideo) }
+            if t.count <= 7, uno([" fai un giro ", " giro ", " video ", " in video ", " panoramica ",
                     " guardati intorno ", " guarda tutto intorno ", " guarda in giro ", " dai un occhiata in giro ", " fammi vedere tutto ",
                     " scorri lo scaffale ", " tutto lo scaffale ", " tutta la stanza ", " tutto il frigo ", " tutta la dispensa ", " tutto il frigorifero "]) { return .scheda(.occhiGiro) }
         case .scanner?:
@@ -663,6 +669,8 @@ enum ComandoVocale: Equatable {
             if c(" ho bisogno di parlarti ") || c(" devo parlarti ") || c(" ti devo parlare ") || c(" posso parlarti ") { return .rapido(.confidente) }
             if c(" cosa cucino ") || c(" cosa posso cucinare ") || c(" cosa preparo da mangiare ") { return .rapido(.cucina) }
             if c(" registra la riunione ") || c(" registra questa riunione ") || c(" registra la conversazione ") { return .rapido(.riunione) }
+            // 4 dic · VIDEO (il signore: «ogni azione tramite comandi vocali»): gli Occhi si aprono e registrano subito
+            if c(" registra un video ") || c(" fai un video ") || c(" fammi un video ") || c(" registrami un video ") || c(" gira un video ") { return .rapido(.video) }
         }
 
         // 13.1: da qui in giù si aprono le sezioni: con «mostrami…», «fammi vedere…», «vediamo…» no (sull'iPhone è FILO)

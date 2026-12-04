@@ -4,6 +4,9 @@ import Combine
 import UIKit
 import ImageIO
 import QuartzCore
+import AVFoundation
+import AVKit
+import CoreMedia
 
 // MARK: - 13.9 (22) · FOTO di Occhi (il signore, 28 nov 06:04–06:27, mockup Telefono approvato)
 // Negli Occhi manuali (dall'icona o a voce) ogni scatto va a JARVIS e la fotocamera resta aperta. Lo scatto diventa una FOTO da
@@ -27,6 +30,12 @@ nonisolated struct ScattoOcchi: Identifiable, Codable, Equatable, Sendable {
     var inviata: Bool = false
     /// Il nome con cui è andata nell'Archivio: cancellata lì, sparisce anche dal telefono e dalla chat.
     var nomeArchivio: String? = nil
+    /// 4 dic · VIDEO (pagina «JARVIS · Video» v3, approvata dal signore alle 23:58): un video di Occhi è uno scatto come le foto.
+    /// `secondi` la durata (nil: una foto o un giro), `parlato` quello che si sente; i suoi `fotogrammi` sono quelli scelti per JARVIS
+    /// e il filmato sta accanto (`<id>.mov`).
+    var secondi: Double? = nil
+    var parlato: String? = nil
+    var eVideo: Bool { secondi != nil }
 }
 
 @MainActor
@@ -48,20 +57,93 @@ final class FotoOcchi: ObservableObject {
     /// scelte tutte (lo fa Jarvis: `sceltaFinita`), quando gli Occhi si chiudono, o con una domanda detta insieme allo scatto.
     var sceltaFinita: (() -> Void)?
 
-    /// Le foto non scartate e non ancora mandate (al massimo `massimo` immagini; un giro conta i suoi fotogrammi), segnate come
-    /// mandate: gli id per il messaggio in chat e le immagini per il cervello.
-    func prendiDaMandare(massimo: Int) -> (ids: [UUID], dati: [Data]) {
-        var ids: [UUID] = [], dati: [Data] = []
-        for i in scatti.indices where !scatti[i].inviata {
+    /// Quello che parte a JARVIS: gli id per il messaggio in chat, le immagini per il cervello e, se ci sono video, la `nota` che
+    /// dice quali immagini sono di un video (durata e parlato); `soloVideo`: un video da solo (va come un giro, non come foto
+    /// diverse); `etichetta` per la chat («2 foto e 1 video»), `durata` del video da solo.
+    struct DaMandare {
+        var ids: [UUID] = []
+        var dati: [Data] = []
+        var nota: String?
+        var soloVideo = false
+        var etichetta: String?
+        var durata: String?
+    }
+
+    /// Le foto e i video non scartati e non ancora mandati (al massimo `massimo` immagini; un giro conta i suoi fotogrammi, un video
+    /// i suoi, 4 se parte insieme ad altro), segnati come mandati.
+    func prendiDaMandare(massimo: Int) -> DaMandare {
+        var r = DaMandare()
+        let pronti = scatti.indices.filter { !scatti[$0].inviata }
+        let insieme = pronti.count > 1
+        var righe: [String] = [], nFoto = 0, nVideo = 0
+        for i in pronti {
             let s = scatti[i]
-            let fotogrammi = (0..<s.fotogrammi).compactMap { try? Data(contentsOf: file(s.id, $0)) }
-            guard !fotogrammi.isEmpty, dati.count + fotogrammi.count <= massimo else { continue }
-            dati += fotogrammi
-            ids.append(s.id)
+            var fotogrammi = (0..<s.fotogrammi).compactMap { try? Data(contentsOf: file(s.id, $0)) }
+            if s.eVideo && insieme { fotogrammi = VideoBreve.perStoria(fotogrammi) }
+            guard !fotogrammi.isEmpty, r.dati.count + fotogrammi.count <= massimo else { continue }
+            let primo = r.dati.count + 1, ultimo = r.dati.count + fotogrammi.count
+            if let sec = s.secondi {
+                let si = s.parlato.map { "nel video si sente «\($0)»" } ?? "parlato: nessuno o non si capisce"
+                righe.append("immagini \(primo)-\(ultimo): un video di \(VideoBreve.durata(sec)), fotogrammi in ordine di tempo; \(si)")
+                nVideo += 1
+                r.durata = VideoBreve.durata(sec)
+            } else if fotogrammi.count > 1 {
+                righe.append("immagini \(primo)-\(ultimo): un giro di pochi secondi con gli occhi")
+                nFoto += 1
+            } else {
+                righe.append("immagine \(primo): una foto")
+                nFoto += 1
+            }
+            r.dati += fotogrammi
+            r.ids.append(s.id)
             scatti[i].inviata = true
         }
-        if !ids.isEmpty { salvaIndice() }
-        return (ids, dati)
+        if !r.ids.isEmpty { salvaIndice() }
+        if nVideo > 0 {
+            r.soloVideo = r.ids.count == 1
+            if r.soloVideo, let s = scatti.first(where: { $0.id == r.ids[0] }), let sec = s.secondi {
+                r.nota = "video di \(VideoBreve.durata(sec)): \(r.dati.count) fotogrammi in ordine di tempo; "
+                    + (s.parlato.map { "nel video si sente «\($0)»" } ?? "parlato: nessuno o non si capisce")
+            } else {
+                r.nota = righe.joined(separator: "; ")
+                r.etichetta = [nFoto > 0 ? "\(nFoto) foto" : nil, nVideo == 1 ? "1 video" : "\(nVideo) video"].compactMap { $0 }.joined(separator: " e ")
+            }
+        }
+        if !r.soloVideo { r.durata = nil }
+        return r
+    }
+
+    /// 4 dic · VIDEO: il filmato di uno scatto video (sul telefono finché si sceglie).
+    func filmato(_ id: UUID) -> URL? {
+        let u = cartella.appendingPathComponent("\(id.uuidString).mov")
+        return FileManager.default.fileExists(atPath: u.path) ? u : nil
+    }
+
+    /// 4 dic · VIDEO: un video registrato con Occhi diventa una carta da scegliere: il filmato si sposta qui, i fotogrammi per JARVIS
+    /// accanto (il primo fa da anteprima ferma).
+    func aggiungiVideo(_ url: URL, letto: VideoBreve.Letto) -> UUID? {
+        guard !letto.fotogrammi.isEmpty else { return nil }
+        let id = UUID()
+        let dest = cartella.appendingPathComponent("\(id.uuidString).mov")
+        do { try FileManager.default.moveItem(at: url, to: dest) } catch { return nil }
+        for (k, d) in letto.fotogrammi.enumerated() {
+            guard (try? d.write(to: file(id, k), options: .atomic)) != nil else { try? FileManager.default.removeItem(at: dest); return nil }
+        }
+        withAnimation(.timingCurve(0.2, 0.8, 0.2, 1, duration: 0.2)) {
+            scatti.append(Scatto(id: id, quando: Date(), stato: .attesa, fotogrammi: letto.fotogrammi.count, secondi: letto.secondi, parlato: letto.parlato))
+        }
+        salvaIndice()
+        return id
+    }
+
+    /// 4 dic · VIDEO: «il prossimo», «quello prima» (-1/+1), «fammelo vedere», «fermalo» con FOTO aperto (li imposta FOTO).
+    var muovi: ((Int) -> Bool)?
+    var mostraGrande: ((Bool) -> Bool)?
+
+    /// La testata di FOTO: «3 FOTO E 1 VIDEO».
+    func conteggio(_ ids: [UUID]) -> String {
+        let v = ids.filter { scatto($0)?.eVideo == true }.count, f = ids.count - v
+        return [f > 0 ? "\(f) FOTO" : nil, v > 0 ? "\(v) VIDEO" : nil].compactMap { $0 }.joined(separator: " E ")
     }
 
     private var anteprime: [UUID: UIImage] = [:]
@@ -135,6 +217,30 @@ final class FotoOcchi: ObservableObject {
         let s = scatti[i]
         let nome = "Occhi " + FotoOcchi.quando(s.quando)          // coi secondi: due foto dello stesso minuto non si sovrascrivono
         let detto = descrizione?(id)
+        if s.eVideo {
+            // 4 dic · VIDEO: su = Archivio (ricompresso a 1280 px, sotto i 50 MB dell'Archivio) e rullino. Si lavora su una copia,
+            // così il filmato può uscire dal telefono quando vuole
+            guard let f = filmato(id) else { return false }
+            let copia = FileManager.default.temporaryDirectory.appendingPathComponent("archivio-\(id.uuidString).mov")
+            try? FileManager.default.removeItem(at: copia)
+            guard (try? FileManager.default.copyItem(at: f, to: copia)) != nil else { return false }
+            Task {
+                _ = await VideoBreve.salvaNelRullino(copia)
+                if let piccolo = try? await VideoSocial.comprimi(copia) {
+                    if let d = try? Data(contentsOf: piccolo), d.count <= ArchivioCentrale.limite {
+                        ArchivioCentrale.copia(nome: nome, cartella: "occhi", tipo: "video/mp4", dati: d,
+                                               descrizione: detto.map { "Occhi · \($0)" } ?? "Occhi · video")
+                    }
+                    try? FileManager.default.removeItem(at: piccolo)
+                }
+                try? FileManager.default.removeItem(at: copia)
+            }
+            scatti[i].stato = .archivio
+            scatti[i].nomeArchivio = nome
+            salvaIndice()
+            if !muto { Suoni.pronto() }
+            return true
+        }
         let gruppo = s.fotogrammi > 1 ? "occhi-\(id.uuidString)" : nil
         for k in 0..<s.fotogrammi {
             guard let d = try? Data(contentsOf: file(id, k)) else { continue }
@@ -203,6 +309,7 @@ final class FotoOcchi: ObservableObject {
 
     private func togliFile(_ s: Scatto) {
         for k in 0..<s.fotogrammi { try? FileManager.default.removeItem(at: file(s.id, k)) }
+        if let f = filmato(s.id) { try? FileManager.default.removeItem(at: f) }
         anteprime[s.id] = nil
     }
 }
@@ -222,7 +329,10 @@ struct MiniaturaFoto: View {
                     if lista.count >= 3 { bordoDietro.offset(x: 8, y: -8).opacity(0.55) }
                     if lista.count >= 2 { bordoDietro.offset(x: 4, y: -4) }
                     Group {
-                        if let a = foto.anteprima(ultima.id) { Image(uiImage: a).resizable().scaledToFill() } else { Color.black }
+                        if ultima.eVideo, let f = foto.filmato(ultima.id) {          // 4 dic · VIDEO: i primi 3 s in loop, muti
+                            AnteprimaVideo(url: f, secondi: ultima.secondi ?? 3)
+                                .overlay(alignment: .bottomTrailing) { DurataVideo(secondi: ultima.secondi ?? 0, misura: 8) }
+                        } else if let a = foto.anteprima(ultima.id) { Image(uiImage: a).resizable().scaledToFill() } else { Color.black }
                     }
                     .frame(width: 38, height: 38)
                     .clipShape(RoundedRectangle(cornerRadius: 9, style: .continuous))
@@ -251,7 +361,7 @@ struct MiniaturaFoto: View {
             }
             .buttonStyle(StileStark())
             .animation(.timingCurve(0.2, 0.8, 0.2, 1, duration: 0.2), value: lista.map(\.id))
-            .accessibilityLabel(lista.count > 1 ? "\(lista.count) foto da scegliere" : "Una foto da scegliere")
+            .accessibilityLabel(lista.count > 1 ? "\(lista.count) da scegliere" : (ultima.eVideo ? "Un video da scegliere" : "Una foto da scegliere"))
             .transition(.scale(scale: 0.5).combined(with: .opacity))
         }
     }
@@ -412,8 +522,20 @@ struct FlussoFoto: View {
                 via(lista[Int(off.rounded())], verso: verso)
                 return true
             }
+            foto.muovi = { verso in                            // 4 dic: «il prossimo» (+1), «quello prima» (-1)
+                guard vola == nil, !lista.isEmpty else { return false }
+                piena = false
+                vaiA(Int(off.rounded()) + verso)
+                return true
+            }
+            foto.mostraGrande = { apri in                       // 4 dic: «fammelo vedere» (a tutto schermo), «fermalo» (torna)
+                guard lista.indices.contains(Int(off.rounded())), vola == nil else { return false }
+                if apri && !piena { grande = foto.immagine(lista[Int(off.rounded())]) }
+                withAnimation(.timingCurve(0.2, 0.8, 0.2, 1, duration: 0.26)) { piena = apri }
+                return true
+            }
         }
-        .onDisappear { foto.flusso = nil }
+        .onDisappear { foto.flusso = nil; foto.muovi = nil; foto.mostraGrande = nil }
         // archiviata o scartata a voce da fuori (FOTO chiuso non succede; qui per sicurezza): esce anche dal flusso
         .onChange(of: daScegliere) { _, ids in
             let restano = lista.filter { ids.contains($0) || $0 == vola?.id }
@@ -434,7 +556,7 @@ struct FlussoFoto: View {
         HStack(alignment: .center, spacing: 10) {
             VStack(alignment: .leading, spacing: 2) {
                 Text("FOTO").font(.system(size: 16, weight: .bold, design: .monospaced)).tracking(4)
-                Text(vedi ? "CHAT · \(lista.count) FOTO" : "OCCHI · \(lista.count) FOTO DA SCEGLIERE")
+                Text(vedi ? "CHAT · \(foto.conteggio(lista))" : "OCCHI · \(foto.conteggio(lista)) DA SCEGLIERE")
                     .font(.system(size: 9, weight: .medium, design: .monospaced)).tracking(2)
                     .opacity(0.7)
                     .contentTransition(.numericText())
@@ -488,7 +610,7 @@ struct FlussoFoto: View {
                     let su = cartaSu == id ? dy : 0
                     let u = min(1, Double(abs(su)) / (h * 1.1))
                     let voloVia = vola?.id == id
-                    carta(id, w: ww, h: hh, scuro: 0.45 * min(1, ad), tutta: tutta)
+                    carta(id, w: ww, h: hh, scuro: 0.45 * min(1, ad), tutta: tutta, alCentro: alCentro && vola?.id != id)
                         .modifier(EffettoFlussoFoto(d: d, cw: w))
                         .scaleEffect(CGFloat(voloVia ? 0.82 : 1 - 0.18 * u))
                         .rotationEffect(.degrees(voloVia && (vola?.verso ?? 0) > 0 ? 6 : 0))
@@ -512,23 +634,32 @@ struct FlussoFoto: View {
         .clipped()
     }
 
-    private func carta(_ id: UUID, w: Double, h: Double, scuro: Double, tutta: Bool) -> some View {
+    private func carta(_ id: UUID, w: Double, h: Double, scuro: Double, tutta: Bool, alCentro: Bool) -> some View {
         let forma = RoundedRectangle(cornerRadius: 12, style: .continuous)
         let img = (tutta ? grande : nil) ?? foto.anteprima(id)
+        let s = foto.scatto(id)
+        let film = s?.eVideo == true ? foto.filmato(id) : nil
         let vista = Group {
-            if let img {
+            if let film, tutta {
+                VideoIntero(url: film)                                        // 4 dic · VIDEO: a tutto schermo, con l'audio
+            } else if let film, alCentro {
+                AnteprimaVideo(url: film, secondi: s?.secondi ?? 3)           // al centro: i primi 3 secondi in loop, muti
+            } else if let img {
                 if tutta { Image(uiImage: img).resizable().scaledToFit() } else { Image(uiImage: img).resizable().scaledToFill() }
             } else { Color.black }
         }
         return vista
             .frame(width: w, height: h)
+            .overlay(alignment: .bottomTrailing) {                        // 4 dic · VIDEO: la durata in ciano
+                if let sec = s?.secondi, !tutta { DurataVideo(secondi: sec, misura: 13).padding(4) }
+            }
             .background(Color.black)
             .overlay(Color.black.opacity(scuro))
             .clipShape(forma)
             .shadow(color: .black.opacity(0.65), radius: 18, y: 9)
             .overlay(alignment: .top) {
                 if !tutta {                                           // il riflesso sotto, che sfuma
-                    vista
+                    Group { if let img { Image(uiImage: img).resizable().scaledToFill() } else { Color.black } }
                         .frame(width: w, height: h)
                         .overlay(Color.black.opacity(scuro))
                         .clipShape(forma)
@@ -643,7 +774,8 @@ struct FlussoFoto: View {
         }
         UIImpactFeedbackGenerator(style: verso < 0 ? .medium : .light).impactOccurred()
         let nome = foto.scatto(id).map { "Occhi " + FotoOcchi.quando($0.quando) }
-        mostra(verso < 0 ? "ARCHIVIO › OCCHI · \((nome ?? "").uppercased())" : "SCARTATA")
+        let video = foto.scatto(id)?.eVideo == true
+        mostra(verso < 0 ? "ARCHIVIO › OCCHI · \((nome ?? "").uppercased())\(video ? " · E NEL RULLINO" : "")" : (video ? "SCARTATO" : "SCARTATA"))
         withAnimation(.timingCurve(0.4, 0, 0.6, 1, duration: 0.26)) { vola = (id, CGFloat(verso)) }
         Task { @MainActor in
             try? await Task.sleep(for: .milliseconds(270))
@@ -675,6 +807,61 @@ struct FlussoFoto: View {
             guard mio == giroAvviso else { return }
             withAnimation(.easeOut(duration: 0.2)) { avviso = nil }
         }
+    }
+}
+
+// MARK: - 4 dic · VIDEO: l'anteprima che gira, la durata, il video intero
+
+/// I primi 3 secondi (o meno, se il video è più corto) in loop, senza audio: nella pila sopra CERCA e sulla carta al centro di FOTO.
+struct AnteprimaVideo: UIViewRepresentable {
+    let url: URL
+    let secondi: Double
+    func makeUIView(context: Context) -> VistaGiraVideo { VistaGiraVideo(url: url, secondi: min(3, max(0.5, secondi))) }
+    func updateUIView(_ v: VistaGiraVideo, context: Context) {}
+    static func dismantleUIView(_ v: VistaGiraVideo, coordinator: ()) { v.ferma() }
+}
+
+final class VistaGiraVideo: UIView {
+    override class var layerClass: AnyClass { AVPlayerLayer.self }
+    private let lettore = AVQueuePlayer()
+    private var giro: AVPlayerLooper?
+
+    init(url: URL, secondi: Double) {
+        super.init(frame: .zero)
+        let strato = layer as? AVPlayerLayer
+        strato?.player = lettore
+        strato?.videoGravity = .resizeAspectFill
+        lettore.isMuted = true
+        lettore.preventsDisplaySleepDuringVideoPlayback = false
+        giro = AVPlayerLooper(player: lettore, templateItem: AVPlayerItem(url: url),
+                              timeRange: CMTimeRange(start: .zero, duration: CMTime(seconds: secondi, preferredTimescale: 600)))
+        lettore.play()
+    }
+    required init?(coder: NSCoder) { nil }
+    func ferma() { lettore.pause(); giro?.disableLooping(); giro = nil }
+}
+
+/// Il video a tutto schermo in FOTO, con l'audio (un tocco torna alla carta).
+struct VideoIntero: View {
+    let url: URL
+    @State private var lettore: AVPlayer?
+    var body: some View {
+        VideoPlayer(player: lettore)
+            .onAppear { let p = AVPlayer(url: url); lettore = p; p.play() }
+            .onDisappear { lettore?.pause(); lettore = nil }
+    }
+}
+
+/// La durata del video in ciano, in basso a destra (come nell'anteprima della chat).
+struct DurataVideo: View {
+    let secondi: Double
+    let misura: CGFloat
+    var body: some View {
+        Text(VideoBreve.durata(secondi))
+            .font(.system(size: misura, weight: .bold, design: .monospaced))
+            .foregroundStyle(Color.ciano)
+            .shadow(color: .black, radius: 2)
+            .padding(.trailing, 2).padding(.bottom, 1)
     }
 }
 

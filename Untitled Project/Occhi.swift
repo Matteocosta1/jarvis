@@ -25,6 +25,13 @@ enum OcchiAperti {
     /// 13.9 (21–22): gli Occhi manuali restano aperti e consegnano qui ogni foto (la imposta Jarvis: la manda a JARVIS con la
     /// frase detta e la mette fra le FOTO da scegliere).
     static var consegna: (([Data]) -> Void)?
+    /// 4 dic · VIDEO (pagina «JARVIS · Video» v3, approvata dal signore alle 23:58): il video registrato tenendo premuto REC (o a voce)
+    /// va a Jarvis, che ne fa una carta in FOTO come le foto.
+    static var consegnaVideo: ((URL) -> Void)?
+    /// «Registra un video» dalla schermata principale: gli Occhi registrano appena la fotocamera è pronta.
+    static var videoSubito = false
+    /// «Fammi vedere le foto» con gli Occhi aperti: si apre FOTO.
+    static var apriFoto: (() -> Bool)?
     /// 26 ott: aperti dallo Studio (tasto OCCHI): STUDIO già acceso, inquadra e scatta e la foto torna nello Studio.
     static var studioAcceso = false
     /// 26 ott sera: aperti da Social (riquadro OCCHI di PUBBLICA): lo scatto torna a Social, pronto da pubblicare.
@@ -86,6 +93,13 @@ struct Occhi: View {
     /// 26 ott sera: il video per Social (REC con gli Occhi aperti da Social).
     @State private var filmando = false
     @State private var inizioFilm = Date()
+    /// 4 dic · VIDEO: il video di adesso è per JARVIS (REC tenuto premuto o «registra un video»), non per Social.
+    @State private var perJarvis = false
+    /// 4 dic · VIDEO: il FLASH (foto col flash; giro e video con la torcia), il dito su REC, il tempo che decide tocco o video.
+    @State private var flash = false
+    @State private var premutoREC = false
+    @State private var fermaAlRilascio = false
+    @State private var attesaREC: Task<Void, Never>?
     /// La didascalia scritta in Social prima di venire qui: torna a Social con lo scatto.
     @State private var didaSocial: String?
     @State private var mancano = 5
@@ -302,6 +316,10 @@ struct Occhi: View {
                     // le tre icone sopra lo zoom: ETICHETTE, OLOGRAMMA (si accendono e si spengono), CERCA (il solo bersaglio)
                     // 8 nov (il signore): cinque icone più piccole, 14 fra l'una e l'altra; AEREO sempre, l'ultima a destra
                     HStack(alignment: .top, spacing: 14) {
+                        // 4 dic · VIDEO (pagina «JARVIS · Video» v3): FLASH, la prima a sinistra: foto col flash, giro e video con la torcia
+                        TastoOcchi(tipo: .flash, titolo: "FLASH", acceso: flash) {
+                            Suoni.tocco(); impostaFlash(!flash)
+                        }
                         TastoOcchi(tipo: .etichette, titolo: "ETICHETTE", acceso: stark.eti) {
                             guard !occupato else { return }
                             Suoni.tocco(); mettiEtichette(!stark.eti)
@@ -360,16 +378,26 @@ struct Occhi: View {
                         .accessibilityLabel("Scatta")
                         // giro di 5 secondi: muova il telefono lungo lo scaffale o la stanza
                         // 26 ott sera: aperti da Social, REC registra il video per Social (tocco = parte, tocco = stop)
-                        Button { if modoSocial && manualeStark { filma() } else { Task { await giro() } } } label: {
-                            ZStack {
-                                Circle().stroke(Color.red.opacity(0.85), lineWidth: 2).frame(width: 54, height: 54)
-                                Text("REC").font(.system(size: 12, weight: .bold, design: .monospaced)).foregroundStyle(.white)
-                            }
-                            .shadow(color: .red.opacity(0.5), radius: 8)
+                        // 4 dic · VIDEO (pagina «JARVIS · Video», approvata): tocco = il giro di sempre; tenuto premuto = video per JARVIS
+                        // con l'audio (lasciato il dito si ferma, al massimo 30 s); partito a voce, un tocco lo ferma. Per Social come prima
+                        ZStack {
+                            Circle().stroke(Color.red.opacity(filmando ? 1 : 0.85), lineWidth: 2).frame(width: 54, height: 54)
+                            Text("REC").font(.system(size: 12, weight: .bold, design: .monospaced)).foregroundStyle(.white)
                         }
-                        .buttonStyle(StileStark())
-                        .disabled(!agganciato || scattando || registrando)
-                        .accessibilityLabel(modoSocial && manualeStark ? (filmando ? "Ferma il video" : "Video per Social") : "Giro di cinque secondi")
+                        .shadow(color: .red.opacity(filmando ? 0.9 : 0.5), radius: filmando ? 12 : 8)
+                        .scaleEffect(premutoREC ? 1.12 : 1)
+                        .animation(.easeOut(duration: 0.15), value: premutoREC)
+                        .contentShape(Circle())
+                        .gesture(
+                            DragGesture(minimumDistance: 0)
+                                .onChanged { _ in premeREC() }
+                                .onEnded { _ in lasciaREC() }
+                        )
+                        .allowsHitTesting(agganciato && !scattando && !registrando)
+                        .accessibilityElement()
+                        .accessibilityAddTraits(.isButton)
+                        .accessibilityLabel(filmando ? "Ferma il video" : (modoSocial && manualeStark ? "Video per Social" : "Giro di cinque secondi; tenuto premuto, video"))
+                        .accessibilityAction { lasciaRECAccessibile() }
                     }
                     .onGeometryChange(for: CGRect.self) { $0.frame(in: .global) } action: { riservati["tasti"] = $0 }
                 }
@@ -425,7 +453,8 @@ struct Occhi: View {
                      riprendi: { motore.avvia(posizione: davanti ? .front : .back) { _ in }; Suoni.aperturaCamera() })
         .onDisappear {
             cielo.spegni(); ComandoOcchi.aereoAgganciato = false
-            OcchiAperti.scatta = nil; OcchiAperti.giro = nil; OcchiAperti.comando = nil; OcchiAperti.stark = nil
+            OcchiAperti.scatta = nil; OcchiAperti.giro = nil; OcchiAperti.comando = nil; OcchiAperti.stark = nil; OcchiAperti.apriFoto = nil
+            attesaREC?.cancel(); attesaREC = nil
             stark.visore.imposta(attivo: false, olo: false, bersaglio: nil)
             motore.ferma()
         }
@@ -567,6 +596,80 @@ struct Occhi: View {
             PaginaMarkX.apri(AperturaPagina(sezione: k == "studio" ? "Studio" : "Social", foto: img, nomeFoto: nome,
                                             didascalia: k == "social" ? didaSocial : nil))
         }
+    }
+
+    // MARK: 4 dic · VIDEO per JARVIS (pagina «JARVIS · Video» v3, approvata dal signore alle 23:58)
+
+    /// Il dito su REC: dopo 0,35 s (ancora giù) parte il video; se sta già registrando (partito a voce) il rilascio lo ferma.
+    private func premeREC() {
+        guard !premutoREC else { return }
+        premutoREC = true
+        if modoSocial && manualeStark { return }                      // per Social il REC resta tocco = parte, tocco = ferma
+        if filmando { fermaAlRilascio = true; return }
+        fermaAlRilascio = false
+        attesaREC?.cancel()
+        attesaREC = Task { @MainActor in
+            try? await Task.sleep(for: .milliseconds(350))
+            guard !Task.isCancelled, premutoREC else { return }
+            attesaREC = nil
+            filmaPerJarvis()
+        }
+    }
+
+    /// Il dito si alza: tocco breve = il giro (o il REC di Social); dopo un video tenuto premuto, il video si ferma.
+    private func lasciaREC() {
+        premutoREC = false
+        if modoSocial && manualeStark { fermaAlRilascio = false; filma(); return }
+        if fermaAlRilascio { fermaAlRilascio = false; Suoni.tocco(); motore.fermaFilm(); return }
+        if let a = attesaREC { a.cancel(); attesaREC = nil; Task { await giro() }; return }
+        if filmando && perJarvis { motore.fermaFilm() }
+    }
+
+    /// VoiceOver: il tocco di REC (giro, o ferma il video).
+    private func lasciaRECAccessibile() {
+        if modoSocial && manualeStark { filma() } else if filmando { motore.fermaFilm() } else { Task { await giro() } }
+    }
+
+    /// Registra un video con l'audio per JARVIS (al massimo 30 s), con la torcia se il FLASH è acceso. Finito, va a Jarvis (carta in
+    /// FOTO, come le foto).
+    private func filmaPerJarvis() {
+        guard agganciato, !scattando, !registrando, !chiuso, !cambiando, !filmando else { return }
+        let url = FileManager.default.temporaryDirectory.appendingPathComponent("occhi-video-\(UUID().uuidString).mov")
+        filmando = true
+        perJarvis = true
+        inizioFilm = Date()
+        stato = flash ? "REGISTRO · TORCIA ACCESA" : "REGISTRO"
+        UIImpactFeedbackGenerator(style: .rigid).impactOccurred()
+        motore.filma(url, massimo: 30, torcia: flash, partito: { ok in
+            guard !ok else { return }
+            Task { @MainActor in
+                filmando = false
+                perJarvis = false
+                Suoni.errore()
+                OcchiAperti.parla?("Il video non parte, Sir: riprovi.")
+            }
+        }, finito: { u in
+            Task { @MainActor in finitoVideoJarvis(u) }
+        })
+    }
+
+    private func finitoVideoJarvis(_ u: URL?) {
+        filmando = false
+        perJarvis = false
+        UIImpactFeedbackGenerator(style: .light).impactOccurred()
+        guard !chiuso else { if let u { try? FileManager.default.removeItem(at: u) }; return }
+        guard let u else { Suoni.errore(); OcchiAperti.parla?("Il video non è riuscito, Sir: riprovi."); return }
+        Suoni.tocco()
+        stato = "INQUADRI E SCATTI"
+        OcchiAperti.consegnaVideo?(u)
+    }
+
+    /// Il FLASH: le foto col flash; il giro e i video con la torcia (anche accesa a metà registrazione).
+    private func impostaFlash(_ acceso: Bool) {
+        flash = acceso
+        motore.impostaFlash(acceso)
+        if filmando || registrando { motore.torcia(acceso) }
+        avvisa(acceso ? "FLASH ACCESO" : "FLASH SPENTO")
     }
 
     /// 26 ott sera · il video per Social: REC parte, REC ferma (al massimo 60 s). Il video, ricompresso per Instagram, va a Social
@@ -720,6 +823,15 @@ struct Occhi: View {
                     let prima = preselezioni.last(where: { $0 < zoom - 0.05 }) ?? (preselezioni.first ?? 1)
                     imposta(prima, animato: true)
                 case .occhiZoomNormale: imposta(1, animato: true)
+                case .occhiVideo:                      // 4 dic · VIDEO: «registra un video», «stop», il flash
+                    guard !filmando else { return false }
+                    filmaPerJarvis()
+                    return true
+                case .occhiStop:
+                    guard filmando else { return false }
+                    motore.fermaFilm()
+                case .occhiFlashSi: impostaFlash(true)
+                case .occhiFlashNo: impostaFlash(false)
                 default: return false
                 }
                 Suoni.tocco()
@@ -729,6 +841,18 @@ struct Occhi: View {
                 guard agganciato, !scattando, !registrando, !chiuso, !cambiando else { return false }
                 Task { await giro() }
                 return true
+            }
+            OcchiAperti.apriFoto = {                   // 4 dic: «fammi vedere le foto»
+                guard !FotoOcchi.condivise.inAttesa.isEmpty, !chiuso else { return false }
+                withAnimation(.easeOut(duration: 0.22)) { fotoAperte = true }
+                return true
+            }
+            if OcchiAperti.videoSubito {               // 4 dic: «registra un video» dalla schermata principale
+                OcchiAperti.videoSubito = false
+                Task { @MainActor in
+                    try? await Task.sleep(for: .milliseconds(700))     // il tempo di mettere a fuoco
+                    filmaPerJarvis()
+                }
             }
             if manualeStark {
                 // deciso dal signore (24 ott): all'apertura niente acceso; aperti a voce, acceso solo quello che chiede
@@ -879,6 +1003,7 @@ struct Occhi: View {
         guard agganciato, !scattando, !registrando, !chiuso else { return }
         registrando = true
         stato = "ACQUISIZIONE IN MOVIMENTO"
+        if flash { motore.torcia(true) }                         // 4 dic: col FLASH acceso il giro ha la torcia
         UIImpactFeedbackGenerator(style: .rigid).impactOccurred()
         let inizio = Date()
         let passo = Occhi.durataGiro / Double(Occhi.fotogrammiGiro)
@@ -903,6 +1028,7 @@ struct Occhi: View {
         let resto = Occhi.durataGiro - Date().timeIntervalSince(inizio)
         if resto > 0 { try? await Task.sleep(for: .seconds(resto)) }
         conto.cancel()
+        if flash { motore.torcia(false) }
         guard !chiuso else { return }
         registrando = false
         Suoni.tocco()
@@ -1162,7 +1288,18 @@ nonisolated final class MotoreOcchi: NSObject, AVCapturePhotoCaptureDelegate, AV
     private var finitoFilm: (@Sendable (URL?) -> Void)?
 
     /// Parte a registrare in `url` (al massimo `massimo` secondi). `partito(false)` se non si può; `finito` con il file (o nil) alla fine.
-    func filma(_ url: URL, massimo: Double, partito: @escaping @Sendable (Bool) -> Void, finito: @escaping @Sendable (URL?) -> Void) {
+    /// 4 dic · VIDEO: il FLASH degli Occhi: le foto (non i fotogrammi veloci del giro) col flash; giro e video con la torcia.
+    private var flash = false
+    func impostaFlash(_ acceso: Bool) { coda.async { self.flash = acceso } }
+    func torcia(_ accesa: Bool) { coda.async { self.metteTorcia(accesa) } }
+    private func metteTorcia(_ accesa: Bool) {             // sulla coda
+        guard let cam = camera, cam.hasTorch, (try? cam.lockForConfiguration()) != nil else { return }
+        if accesa, cam.isTorchModeSupported(.on) { try? cam.setTorchModeOn(level: AVCaptureDevice.maxAvailableTorchLevel) }
+        else if cam.isTorchModeSupported(.off) { cam.torchMode = .off }
+        cam.unlockForConfiguration()
+    }
+
+    func filma(_ url: URL, massimo: Double, torcia: Bool = false, partito: @escaping @Sendable (Bool) -> Void, finito: @escaping @Sendable (URL?) -> Void) {
         coda.async {
             guard self.sessione.isRunning, !self.film.isRecording, let cam = self.camera else { partito(false); return }
             let zoom = cam.videoZoomFactor
@@ -1189,6 +1326,7 @@ nonisolated final class MotoreOcchi: NSObject, AVCapturePhotoCaptureDelegate, AV
             self.film.maxRecordedDuration = CMTime(seconds: massimo, preferredTimescale: 600)
             self.finitoFilm = finito
             self.film.startRecording(to: url, recordingDelegate: self)
+            if torcia { self.metteTorcia(true) }
             partito(true)
         }
     }
@@ -1201,6 +1339,7 @@ nonisolated final class MotoreOcchi: NSObject, AVCapturePhotoCaptureDelegate, AV
         coda.async {
             let finito = self.finitoFilm
             self.finitoFilm = nil
+            self.metteTorcia(false)                                         // 4 dic: la torcia si spegne con la registrazione
             let zoom = self.camera?.videoZoomFactor
             self.sessione.beginConfiguration()
             self.sessione.removeOutput(self.film)
@@ -1225,6 +1364,7 @@ nonisolated final class MotoreOcchi: NSObject, AVCapturePhotoCaptureDelegate, AV
             self.consegna = fine
             let impostazioni = AVCapturePhotoSettings(format: [AVVideoCodecKey: AVVideoCodecType.jpeg])
             if veloce { impostazioni.photoQualityPrioritization = .speed }
+            if !veloce, self.flash, self.uscita.supportedFlashModes.contains(.on) { impostazioni.flashMode = .on }   // 4 dic: FLASH
             self.uscita.capturePhoto(with: impostazioni, delegate: self)
         }
     }

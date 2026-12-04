@@ -221,13 +221,19 @@ struct ContentView: View {
                 // 27 nov · FOTO INSIEME: dalla libreria il selettore di iOS con la scelta multipla (fino a 6); la fotocamera, una foto
                 Group {
                     if sorgenteFoto == .photoLibrary || !UIImagePickerController.isSourceTypeAvailable(.camera) {
-                        SceltaFoto(limite: 6) { immagini in
+                        SceltaFoto(limite: 6, suFoto: { immagini in
                             jarvis.impostaFoto(immagini)
                             Task { @MainActor in
                                 try? await Task.sleep(for: .milliseconds(450))   // il selettore finisce di chiudersi
                                 tastiera = true
                             }
-                        }
+                        }, suVideo: { url, altre in                                 // 4 dic · VIDEO: anche i video, uno alla volta
+                            jarvis.impostaVideo(url, conAltre: altre)
+                            Task { @MainActor in
+                                try? await Task.sleep(for: .milliseconds(450))
+                                tastiera = true
+                            }
+                        })
                     } else {
                 Fotocamera(sorgente: .camera) { immagine in
                     jarvis.impostaFoto(immagine)
@@ -2305,6 +2311,29 @@ struct ContentView: View {
                 }
                 .padding(.horizontal, 16)
             }
+            // 4 dic · VIDEO (pagina «JARVIS · Video», approvata alle 23:40): il primo fotogramma con la durata in ciano; mentre il
+            // telefono prepara fotogrammi e parlato «Guardo il video…», poi «Video pronto…»; la x lo toglie
+            if jarvis.videoAttivo {
+                HStack(spacing: 10) {
+                    MiniaturaVideo(dati: jarvis.videoCopertina, durata: jarvis.videoSecondi > 0 ? VideoBreve.durata(jarvis.videoSecondi) : "")
+                    Group {
+                        if jarvis.videoPronto == nil {
+                            HStack(spacing: 6) {
+                                ProgressView().controlSize(.mini).tint(Color.ciano)
+                                Text("Guardo il video…")
+                            }
+                        } else {
+                            Text(jarvis.videoAltre ? "Video pronto (le foto scelte insieme restano fuori): mi dica cosa vuole sapere, o invii così."
+                                                   : "Video pronto: mi dica cosa vuole sapere, o invii così.")
+                        }
+                    }
+                    .font(.footnote).foregroundStyle(Color.tenue)
+                    Spacer()
+                    Button { jarvis.togliVideo() } label: { Image(systemName: "xmark.circle.fill").foregroundStyle(Color.tenue) }
+                        .accessibilityLabel("Togli il video")
+                }
+                .padding(.horizontal, 16)
+            }
             // 27 nov · FOTO INSIEME (mockup v111): le foto scelte in fila, ognuna con la sua x; la x a destra le toglie tutte
             if !jarvis.fotoInsieme.isEmpty {
                 HStack(spacing: 10) {
@@ -2375,7 +2404,7 @@ struct ContentView: View {
                     .background(Color.ciano2)
                     .clipShape(RoundedRectangle(cornerRadius: 12))
             }
-            .disabled((testo.trimmingCharacters(in: .whitespaces).isEmpty && jarvis.foto == nil && jarvis.fotoInsieme.isEmpty) || (!telefono && jarvis.fase == .elaboro))   // iPhone: anche mentre pensa (vale come interromperlo); iPad e Mac come prima
+            .disabled((testo.trimmingCharacters(in: .whitespaces).isEmpty && jarvis.foto == nil && jarvis.fotoInsieme.isEmpty && jarvis.videoPronto == nil) || (!telefono && jarvis.fase == .elaboro))   // iPhone: anche mentre pensa (vale come interromperlo); iPad e Mac come prima
             .accessibilityLabel("Invia")
             }
             .padding(.horizontal, 16)
@@ -2566,7 +2595,7 @@ struct RigaMessaggio: View {
                     .font(.system(size: 10, weight: .medium, design: .monospaced))
                     .tracking(2)
                     .foregroundStyle(jarvis ? Color.ciano : Color.tenue)
-                Text(Glifi.rimescola(m.testo.isEmpty ? "…" : (m.conFoto ? (m.nFoto.map { "📷 \($0) foto · " } ?? "📷 ") + m.testo : m.testo), rimescola))
+                Text(Glifi.rimescola(m.testo.isEmpty ? "…" : (m.conFoto ? (m.fotoVideo.map { "📷 \($0) · " } ?? m.video.map { "🎞 \($0) · " } ?? m.nFoto.map { "📷 \($0) foto · " } ?? "📷 ") + m.testo : m.testo), rimescola))
                     .font(.system(size: 16))
                     .foregroundStyle(Color(red: 0.81, green: 0.91, blue: 0.95))
                     .shadow(color: jarvis ? Color.ciano.opacity(0.2) : .clear, radius: jarvis ? 5 : 0)  // 13.9 (15) · il testo di JARVIS ha la sua luce
@@ -2790,6 +2819,32 @@ func descriviAzioni(_ azioni: [String]) -> String {
         let n = conta[a] ?? 1
         return n > 1 ? "\(frase) (\(n) \(unita))" : frase
     }.joined(separator: " · ")
+}
+
+/// 4 dic · VIDEO: il video scelto, sopra il campo: il primo fotogramma con la durata in ciano in basso a destra.
+private struct MiniaturaVideo: View {
+    let dati: Data?
+    let durata: String
+    var body: some View {
+        ZStack(alignment: .bottomTrailing) {
+            if let dati, let img = UIImage(data: dati) {
+                Image(uiImage: img).resizable().scaledToFill().frame(width: 44, height: 44)
+            } else {
+                Color.fondo.frame(width: 44, height: 44)
+            }
+            if !durata.isEmpty {
+                Text(durata)
+                    .font(.system(size: 9.5, weight: .bold, design: .monospaced))
+                    .foregroundStyle(Color.ciano)
+                    .shadow(color: .black, radius: 2)
+                    .padding(.trailing, 3).padding(.bottom, 2)
+            }
+        }
+        .frame(width: 44, height: 44)
+        .clipShape(RoundedRectangle(cornerRadius: 8))
+        .overlay(RoundedRectangle(cornerRadius: 8).stroke(Color(red: 0.11, green: 0.21, blue: 0.25), lineWidth: dati == nil ? 1 : 0))
+        .accessibilityLabel(durata.isEmpty ? "Video" : "Video di \(durata)")
+    }
 }
 
 /// 27 nov · FOTO INSIEME: una delle foto scelte, sopra il campo, con la sua x per toglierla.
