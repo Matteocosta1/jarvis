@@ -64,6 +64,13 @@ jobs:
             if [ -s problemi.txt ]; then echo '```'; head -200 problemi.txt; echo '```'; else echo "Compilazione pulita."; fi
           } | tee -a "$GITHUB_STEP_SUMMARY"
           cat problemi.txt
+          # 4 dic (grado 2B): il totale e i primi errori e warning anche come annotazioni del controllo, così JARVIS li legge
+          # dall'API di GitHub (al massimo 10 + 10, il limite di GitHub per passo). Non cambiano l'esito: lo decide la riga in fondo.
+          echo "::notice::Risultato: $n_err errori, $n_warn warning"
+          for tipo in error warning; do
+            grep -F ": $tipo: " problemi.txt | head -10 | sed -nE "s/^([^:|]+):([0-9]+):([0-9]+): $tipo: (.*)$/\1|\2|\4/p" \
+              | while IFS='|' read -r f l m; do echo "::$tipo file=$f,line=$l::$(printf '%s' "$m" | sed 's/%/%25/g')"; done || true
+          done
           [ "$n_err" = "0" ] && [ "$n_warn" = "0" ]
 
       - name: Salva il registro completo

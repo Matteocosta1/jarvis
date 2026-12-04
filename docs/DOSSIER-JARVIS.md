@@ -147,9 +147,10 @@ L'idea è di JARVIS stesso (4 dic, 01:57): «pieni poteri no, per gradi e sempre
 - Ogni scrittura si segna in `jarvis_modifiche_db` (prima e dopo); «annulla l'ultima modifica» la rimette com'era, anche lei col sì (entro 24 ore; se la riga nel frattempo è cambiata, non la tocca). L'unica cancellazione possibile è togliere una riga che JARVIS stesso aveva aggiunto, per annullarla.
 - Le modifiche alle serate e alle spese finiscono anche nel `registro` dell'app Discosizer (trigger già esistenti).
 
-**Grado 2 — il codice (da fare dopo il grado 1)**
-- Il codice delle app JARVIS lo scrive solo su un ramo suo (`jarvis/…`), mai su quello di Xcode; i documenti `.md` come adesso.
-- Poi Claude Code lo ricontrolla, lancia il controllo di compilazione e lo porta sul ramo di Xcode; il signore fa Pull + Archive come sempre. Il Pull in Xcode resta suo.
+**Grado 2 — il codice**
+- **2A (cervello v250, pubblicato il 4 dic):** il codice lo scrive solo su un ramo suo (`jarvis/…`, creato dal ramo di Xcode), mai su quello di Xcode; i documenti `.md` come prima. Il controllo di compilazione parte solo con `controlla=true` all'ultima scrittura (il `[compila]` lo mette il cervello). Cervello (`supabase/`), controlli (`.github/`), regole di Claude (`.claude/`, `CLAUDE.md`) e progetto Xcode non li scrive.
+- **2B (cervello v251, `github_controllo`):** «com'è andato il controllo?» → verde, rosso, in corso o annullato, da quanto; se è rosso gli errori e i warning con file e riga. Il controllo Compila li scrive come annotazioni (al massimo 10 + 10, più la riga «Risultato: N errori, M warning»). Repository pubblico: si leggono senza permessi; privato: il token di JARVIS deve avere Actions e Checks in lettura.
+- **2C (cervello v251, `github_porta`):** porta un ramo `jarvis/…` sul ramo di Xcode, in due tempi come il grado 1 (anteprima → sì entro 5 minuti). Solo se: il controllo dell'ultimo commit del ramo è verde, il ramo contiene già tutto il ramo di Xcode, non tocca file protetti, sul ramo di Xcode non c'è un controllo in corso (un push lo annullerebbe), Version e Build sono uguali su tutti i target. Fa un commit sopra il ramo con la build +1 su tutti i target e sposta il ramo di Xcode in avanti veloce (mai forzato); poi il signore fa Pull + Archive come sempre. Il Pull in Xcode resta suo.
 
 ## 12. Lavori in sospeso
 

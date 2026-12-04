@@ -438,6 +438,10 @@ const STRUMENTI_SERVER: any[] = [
       input_schema: { type: "object", properties: { repo: { type: "string" }, percorso: { type: "string", description: "es. README.md, Sources/App.swift, oppure una cartella; vuoto = radice" }, ramo: { type: "string" }, da_riga: { type: "number" }, righe: { type: "number" } } } },
     { name: "github_scrivi", description: "Scrive in un file di un repository e fa il commit. Solo su richiesta esplicita del signore. modo «intero» (file nuovo o da rifare): contenuto completo. modo «aggiungi»: contenuto = solo il testo nuovo, va in fondo al file. modo «cambia»: vecchio = il testo esatto che c'è adesso (unico nel file, anche più righe), nuovo = come diventa; così aggiungi o correggi dentro un punto senza riscrivere il resto. Il codice (ogni file che non è un .md) va sempre su un ramo tuo, ramo «jarvis/nome-breve»: si crea da solo dal ramo di Xcode e l'app del signore non si tocca finché lui non dice di portarlo su. controlla=true solo all'ultima scrittura di una modifica: fa partire il controllo di compilazione su GitHub (minuti Mac, uno per modifica). Cervello, controlli di GitHub, regole di Claude e progetto Xcode non li scrivi.",
       input_schema: { type: "object", properties: { repo: { type: "string" }, percorso: { type: "string" }, modo: { type: "string", enum: ["intero", "aggiungi", "cambia"] }, contenuto: { type: "string" }, vecchio: { type: "string" }, nuovo: { type: "string" }, messaggio: { type: "string", description: "messaggio del commit" }, ramo: { type: "string" }, controlla: { type: "boolean" } }, required: ["percorso"] } },
+    { name: "github_controllo", description: "Il controllo di compilazione su GitHub di un ramo (vuoto = il ramo di Xcode) o di un commit: in corso, verde, rosso o annullato, da quanto, e se è rosso gli errori e i warning con file e riga.",
+      input_schema: { type: "object", properties: { repo: { type: "string" }, ramo: { type: "string" }, commit: { type: "string" } } } },
+    { name: "github_porta", description: "Porta un tuo ramo «jarvis/…» sul ramo di Xcode, così il signore fa Pull: solo col controllo verde sull'ultimo commit, e alza la build di 1 su tutti i target. La prima chiamata dà l'anteprima da dire al signore; dopo il suo sì rifai la stessa chiamata, uguale.",
+      input_schema: { type: "object", properties: { repo: { type: "string" }, ramo: { type: "string" } }, required: ["ramo"] } },
   ] : []),
   ...(Deno.env.get("JARVIS_SUPABASE_TOKEN") ? [
     { name: "supabase_stato", description: "La sala macchine: stato del progetto Supabase del cervello, dimensione del database, tabelle con le righe, storage, funzioni edge con versione e stato.",
@@ -763,6 +767,8 @@ async function esegui(nome: string, i: Record<string, any>, turno: Turno = {}) {
     case "github_file": return await githubFile(i);
     case "github_commit_dettaglio": return await githubCommitDettaglio(i);
     case "github_scrivi": return await githubScrivi(i);
+    case "github_controllo": return await githubControllo(i);
+    case "github_porta": return await githubPorta(i, turno);
     case "supabase_stato": return await supabaseStato();
     case "supabase_log": return await supabaseLog(i);
     case "supabase_query": return await supabaseQuery(i);
@@ -2913,6 +2919,122 @@ async function githubScrivi(i: Record<string, any>) {
   return { ok: true, repository: r.name, file: percorso, modo, commit: String(d?.commit?.sha ?? "").slice(0, 7), url: d?.content?.html_url,
     ...(ramo ? { ramo } : {}), ...(nuovoRamo ? { ramo_creato_da: nuovoRamo } : {}),
     ...(controlla ? { controllo: "partito: il controllo di compilazione su GitHub dura circa 12-15 minuti" } : {}) };
+}
+// ───────── v251 · grado 2B e 2C (4 dic, il signore: «2, 2b, 2c») ─────────
+/// L'ultimo controllo di compilazione («Compila», non quelli saltati perché il commit non lo chiedeva) di un ramo o di un commit.
+async function ultimoControllo(fullName: string, filtro: string) {
+  const d: any = await ghLeggi(`/repos/${fullName}/actions/runs?${filtro}&per_page=30`);
+  return ((d?.workflow_runs ?? []) as any[]).find((c) => c.name === "Compila" && c.conclusion !== "skipped") ?? null;
+}
+const statoControllo = (c: any) => c.status !== "completed" ? "in corso" : c.conclusion === "success" ? "verde" : c.conclusion === "failure" ? "rosso"
+  : c.conclusion === "cancelled" ? "annullato" : String(c.conclusion ?? "sconosciuto");
+/// 2B: com'è andato il controllo; se è rosso, gli errori e i warning che il controllo scrive come annotazioni (al massimo 10 + 10).
+async function githubControllo(i: Record<string, any>) {
+  const r = await ghRepo(i.repo);
+  let commit = String(i.commit ?? "").trim();
+  const ramo = String(i.ramo ?? "").trim() || (commit ? "" : RAMO_XCODE[String(r.full_name).toLowerCase()] ?? String(r.default_branch ?? "main"));
+  if (commit && commit.length < 40) {
+    const c: any = await gh(`/repos/${r.full_name}/commits/${encodeURIComponent(commit)}`);
+    if (!c?.sha) return { errore: `commit ${commit} non trovato in ${r.name}` };
+    commit = String(c.sha);
+  }
+  const c = await ultimoControllo(r.full_name, commit ? `head_sha=${commit}` : `branch=${encodeURIComponent(ramo)}`);
+  if (!c) return { repository: r.name, ...(ramo ? { ramo } : { commit: commit.slice(0, 7) }), controllo: "qui non c'è nessun controllo di compilazione: parte solo con controlla=true (o [compila] nel commit)" };
+  const stato = statoControllo(c);
+  const fine = c.status === "completed" ? Date.parse(c.updated_at) : Date.now();
+  const out: Record<string, any> = { repository: r.name, ramo: c.head_branch, commit: String(c.head_sha).slice(0, 7),
+    messaggio: String(c.head_commit?.message ?? "").split("\n")[0].replace(/\s*\[compila\]/i, "").slice(0, 140), stato, partito: quando(c.run_started_at),
+    minuti: Math.max(0, Math.round((fine - Date.parse(c.run_started_at)) / 60000)), url: c.html_url };
+  if (stato === "in corso") out.nota = "in tutto dura circa 12-15 minuti";
+  if (stato === "rosso") {
+    try {
+      const j: any = await ghLeggi(`/repos/${r.full_name}/actions/runs/${c.id}/jobs`);
+      const lavoro = (j?.jobs ?? [])[0];
+      out.passi_rossi = ((lavoro?.steps ?? []) as any[]).filter((p) => p.conclusion === "failure").map((p) => p.name);
+      const a: any[] = lavoro ? ((await ghLeggi(`/repos/${r.full_name}/check-runs/${lavoro.id}/annotations?per_page=50`)) ?? []) : [];
+      const veri = a.filter((x) => x.path && x.path !== ".github" && (x.annotation_level === "failure" || x.annotation_level === "warning"));
+      const riga = (x: any) => `${x.path}:${x.start_line} ${String(x.message ?? "").slice(0, 240)}`;
+      out.errori = veri.filter((x) => x.annotation_level === "failure").map(riga);
+      out.warning = veri.filter((x) => x.annotation_level === "warning").map(riga);
+      const conto = a.find((x) => /^Risultato: \d+ errori, \d+ warning/.test(String(x.message ?? "")));
+      if (conto) out.totale = String(conto.message);
+      if (!veri.length) out.nota = "il dettaglio degli errori qui non c'è: lo legge Claude Code dal registro del controllo";
+    } catch { out.nota = "il dettaglio degli errori non si legge da qui: lo legge Claude Code dal registro del controllo"; }
+  }
+  return out;
+}
+/// 2C: il progetto Xcode di ogni repository col ramo di Xcode (per il numero di build).
+const PROGETTO_XCODE: Record<string, string> = { "matteocosta1/jarvis": "Untitled Project.xcodeproj/project.pbxproj" };
+const fileProtetto = (p: string) => { const m = p.toLowerCase();
+  return /^(supabase|\.github|\.claude)\//.test(m) || /(^|\/)claude\.md$/.test(m) || /\.xcodeproj(\/|$)/.test(m) || m.endsWith(".pbxproj"); };
+/// Il sì del signore per portare un ramo: la sua frase del turno dopo l'anteprima, entro 5 minuti, per lo stesso ramo e lo stesso commit.
+async function confermaPorta(chiave: string, frase: string): Promise<boolean> {
+  const { data } = await db.from("jarvis_cache").select("valore").eq("chiave", "porta_attesa").maybeSingle();
+  const v: any = data?.valore;
+  const ok = !!v && v.chiave === chiave && Date.now() - Number(v.quando ?? 0) < 5 * 60_000 && frase.trim() !== String(v.frase ?? "").trim()
+    && SI_CONFERMA.test(frase) && !NO_CONFERMA.test(frase);
+  if (ok) await db.from("jarvis_cache").delete().eq("chiave", "porta_attesa");
+  else await db.from("jarvis_cache").upsert({ chiave: "porta_attesa", valore: { chiave, frase, quando: Date.now() }, aggiornato: new Date().toISOString() });
+  return ok;
+}
+/// 2C: il ramo di JARVIS va sul ramo di Xcode (avanti veloce, nessun commit di unione) con la build alzata di 1 su tutti i target,
+/// in un commit nuovo sopra l'ultimo del ramo. Solo col controllo verde su quell'ultimo commit, col ramo che contiene già tutto il
+/// ramo di Xcode, senza file protetti e senza un controllo in corso sul ramo di Xcode (un push lo annullerebbe).
+async function githubPorta(i: Record<string, any>, turno: Turno) {
+  if (turno.prova) return { errore: "nella prova generale non si porta niente" };
+  const r = await ghRepo(i.repo);
+  const nome = String(r.full_name).toLowerCase();
+  const ramo = String(i.ramo ?? "").trim();
+  if (!/^jarvis\/[a-z0-9][a-z0-9._-]{0,60}$/i.test(ramo)) return { errore: "sul ramo di Xcode porto solo i rami tuoi «jarvis/…»" };
+  const base = RAMO_XCODE[nome], progetto = PROGETTO_XCODE[nome];
+  if (!base || !progetto) return { errore: `per ${r.name} il ramo di Xcode lo gestisce Claude Code` };
+  const cmp: any = await gh(`/repos/${r.full_name}/compare/${ramoPerUrl(base)}...${ramoPerUrl(ramo)}`);
+  if (!cmp) return { errore: `il ramo ${ramo} non c'è in ${r.name}` };
+  if (num(cmp.ahead_by) === 0) return { errore: `${ramo} non ha niente di nuovo rispetto a ${base}` };
+  if (num(cmp.behind_by) > 0) return { errore: `dopo ${ramo} il ramo di Xcode è andato avanti di ${num(cmp.behind_by)} commit: ${ramo} va aggiornato e ricontrollato prima (lo fa Claude Code)` };
+  const file: string[] = ((cmp.files ?? []) as any[]).map((f) => String(f.filename));
+  const vietati = file.filter(fileProtetto);
+  if (vietati.length) return { errore: `${ramo} tocca file che non porto io: ${vietati.slice(0, 4).join(", ")}` };
+  const testa: any = await gh(`/repos/${r.full_name}/git/ref/heads/${ramoPerUrl(ramo)}`);
+  const sha = String(testa?.object?.sha ?? "");
+  if (!sha) return { errore: `non leggo l'ultimo commit di ${ramo}` };
+  const ctl = await ultimoControllo(r.full_name, `head_sha=${sha}`);
+  if (!ctl) return { errore: `l'ultimo commit di ${ramo} non ha il controllo di compilazione: rifai l'ultima scrittura del codice con controlla=true` };
+  const st = statoControllo(ctl);
+  if (st !== "verde") return { errore: st === "in corso" ? `il controllo di ${ramo} è ancora in corso: lo porto quando è verde` : `il controllo dell'ultimo commit di ${ramo} è ${st}: lo porto solo verde` };
+  const suBase = await ultimoControllo(r.full_name, `branch=${encodeURIComponent(base)}`);
+  if (suBase && suBase.status !== "completed") return { errore: `su ${base} c'è un controllo in corso: portarlo adesso lo annullerebbe. Riprova quando finisce` };
+  const pf: any = await gh(`/repos/${r.full_name}/contents/${percorsoSicuro(progetto)}?ref=${encodeURIComponent(sha)}`);
+  if (!pf || pf.encoding !== "base64" || typeof pf.content !== "string") return { errore: "non leggo il progetto Xcode" };
+  const testo = new TextDecoder().decode(Uint8Array.from(atob(pf.content.replace(/\n/g, "")), (c) => c.charCodeAt(0)));
+  const build = [...testo.matchAll(/CURRENT_PROJECT_VERSION = (\d+);/g)].map((m) => Number(m[1]));
+  const versioni = [...new Set([...testo.matchAll(/MARKETING_VERSION = ([^;\n]+);/g)].map((m) => m[1].trim()))];
+  if (!build.length || new Set(build).size !== 1 || versioni.length !== 1) return { errore: "Version e Build non sono uguali su tutti i target: li sistema Claude Code" };
+  const prima = build[0], dopo = prima + 1, versione = versioni[0];
+  const commit: any[] = cmp.commits ?? [];
+  const anteprima = `porto ${ramo} su ${base}: ${commit.length} commit (${commit.slice(-3).map((c) => String(c.commit?.message ?? "").split("\n")[0].replace(/\s*\[compila\]/i, "").slice(0, 70)).join(" · ")}), `
+    + `${file.length} file (${file.slice(0, 4).join(", ")}${file.length > 4 ? "…" : ""}); controllo verde; build ${versione} (${prima}) → ${versione} (${dopo}); poi il signore fa Pull e Archive`;
+  if (!(await confermaPorta(JSON.stringify(["porta", nome, ramo, sha, dopo]), turno.frase ?? ""))) return { anteprima, da_fare: DA_CHIEDERE };
+  // il commit della build si fa coi dati di git (blob, albero, commit) sopra l'ultimo del ramo: se il ramo di Xcode non si sposta, non resta niente in giro
+  const nuovo = testo.replace(/CURRENT_PROJECT_VERSION = \d+;/g, `CURRENT_PROJECT_VERSION = ${dopo};`);
+  const byte = new TextEncoder().encode(nuovo);
+  let binario = "";
+  for (let k = 0; k < byte.length; k += 0x8000) binario += String.fromCharCode(...byte.subarray(k, k + 0x8000));
+  try {
+    const blob: any = await gh(`/repos/${r.full_name}/git/blobs`, { method: "POST", body: JSON.stringify({ content: btoa(binario), encoding: "base64" }) });
+    const padre: any = await gh(`/repos/${r.full_name}/git/commits/${sha}`);
+    const albero: any = await gh(`/repos/${r.full_name}/git/trees`, { method: "POST", body: JSON.stringify({ base_tree: padre?.tree?.sha,
+      tree: [{ path: progetto, mode: "100644", type: "blob", sha: blob?.sha }] }) });
+    const c: any = await gh(`/repos/${r.full_name}/git/commits`, { method: "POST", body: JSON.stringify({ message: `JARVIS: ${ramo} su ${base}, build ${versione} (${dopo})`,
+      tree: albero?.sha, parents: [sha] }) });
+    if (!c?.sha) return { errore: "il commit della build non si è creato: non ho portato niente" };
+    await gh(`/repos/${r.full_name}/git/refs/heads/${ramoPerUrl(base)}`, { method: "PATCH", body: JSON.stringify({ sha: c.sha, force: false }) });
+    // anche il ramo di JARVIS va avanti fin lì, così resta pari al ramo di Xcode per la prossima modifica
+    await gh(`/repos/${r.full_name}/git/refs/heads/${ramoPerUrl(ramo)}`, { method: "PATCH", body: JSON.stringify({ sha: c.sha, force: false }) }).catch(() => null);
+    return { ok: true, portato: `${ramo} → ${base}`, build: `${versione} (${dopo})`, commit: String(c.sha).slice(0, 7), da_fare: "il signore fa Pull (Integrate › Pull) e Archive per TestFlight" };
+  } catch (e) {
+    return { errore: `non l'ho portato: ${(e as Error).message.slice(0, 160)}. Il ramo di Xcode è com'era` };
+  }
 }
 /// Cosa è cambiato in un commit: i file toccati con righe aggiunte e tolte e un pezzo di diff ciascuno.
 async function githubCommitDettaglio(i: Record<string, any>) {
@@ -6474,7 +6596,7 @@ const STATI: Record<string, string> = {
   instagram: "guardo Instagram",
   web_search: "cerco sul web", web_fetch: "leggo la pagina", meteo: "guardo il meteo", serata_riepilogo: "faccio i conti della serata", dati_leggi: "consulto le serate",
   bar_magazzino: "controllo bar e magazzino", immagini_cerca: "cerco le immagini", diagnostica: "controllo tutti i collegamenti",
-  github_repo: "guardo GitHub", github_commit: "leggo i commit", github_issue: "controllo le issue", github_file: "apro il file su GitHub", github_commit_dettaglio: "leggo il commit", github_scrivi: "scrivo su GitHub",
+  github_repo: "guardo GitHub", github_commit: "leggo i commit", github_issue: "controllo le issue", github_file: "apro il file su GitHub", github_commit_dettaglio: "leggo il commit", github_scrivi: "scrivo su GitHub", github_controllo: "guardo il controllo", github_porta: "porto il ramo su Xcode",
   credito: "controllo il credito", impegni_conferma: "segno gli impegni", prodotto_scansiona: "leggo l'etichetta", supabase_stato: "controllo la sala macchine", supabase_log: "leggo i log", supabase_query: "interrogo il database", archivio_salva: "salvo nell'archivio", archivio_cerca: "cerco nell'archivio",
   posta_priorita: "smisto la posta", posta_rispondi: "spedisco la risposta", radar_pioggia: "guardo il radar",
   discogs_cerca: "cerco su Discogs", note_cerca: "consulto le note", vitals: "leggo i suoi parametri vitali", diario_leggi: "sfoglio il diario", riposo_segna: "segno il riposo", ricordi_cerca: "cerco tra i ricordi", ricordi_oggi: "ripercorro la giornata", calendario_leggi: "guardo il calendario", contatti_cerca: "cerco in rubrica",
