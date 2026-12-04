@@ -597,6 +597,42 @@ function turnoContaminato(lavoro: any[]) {
   }
   return false;
 }
+/// v243 (4 dic 01:22: «conferma e salva» fermato due volte): per aggiornare un file JARVIS lo rilegge, la lettura ferma di nuovo il
+/// turno e la conferma non passava mai. Ora l'azione fermata si segna (quale strumento, su cosa) e, se nel messaggio dopo il signore
+/// dice di sì, proprio quella passa anche se il turno ha riletto: una volta sola, entro 5 minuti.
+const SI_CONFERMA = /(?:^|[^\p{L}])(?:sì|conferm[oai]|confermato|salva(?:lo|la|li)?|scrivi(?:lo|la|li)?|manda(?:lo|la|li)?|invia(?:lo|la|li)?|vai|procedi|fallo|fai pure|ok|okay|certo|esatto|va bene|d'accordo)(?=$|[^\p{L}])|^\s*si(?=$|[^\p{L}])/iu;
+const NO_CONFERMA = /(?:^|[^\p{L}])(?:no|non (?:lo |la )?(?:fare|salvare|scrivere|mandare|inviare|confermo)|aspetta|lascia (?:stare|perdere)|annulla|fermati|ferma)(?=$|[^\p{L}])/iu;
+function fraseDelSignore(lavoro: any[]): string {
+  for (let k = lavoro.length - 1; k >= 0; k--) {
+    const m = lavoro[k];
+    if (m?.role !== "user") continue;
+    if (typeof m.content === "string") return senzaNoteApp(m.content);
+    if (Array.isArray(m.content) && !m.content.some((b: any) => b?.type === "tool_result"))
+      return senzaNoteApp(m.content.filter((b: any) => b?.type === "text").map((b: any) => String(b.text)).join(" "));
+  }
+  return "";
+}
+function chiaveAzione(nome: string, i: Record<string, any>): string {
+  const pulito = (v: any) => String(v).trim().toLowerCase().replace(/^\/+/, "");
+  if (nome === "github_scrivi") return [nome, pulito(i?.repo ?? "").split("/").pop(), pulito(i?.percorso ?? "")].join("|");
+  return [nome, ...["a", "destinatario", "numero", "contatto", "id", "url"].map((k) => i?.[k]).filter((v) => v != null && v !== "").map(pulito)].join("|");
+}
+async function confermataDopoFermo(nome: string, i: Record<string, any>, lavoro: any[]): Promise<boolean> {
+  try {
+    const frase = fraseDelSignore(lavoro);
+    const { data } = await db.from("jarvis_cache").select("valore").eq("chiave", "conferma_attesa").maybeSingle();
+    const v: any = data?.valore;
+    const ok = !!v && v.chiave === chiaveAzione(nome, i) && Date.now() - Number(v.quando ?? 0) < 5 * 60_000
+      && frase.trim() !== String(v.frase ?? "").trim() && SI_CONFERMA.test(frase) && !NO_CONFERMA.test(frase);
+    if (ok) await db.from("jarvis_cache").delete().eq("chiave", "conferma_attesa");
+    return ok;
+  } catch { return false; }
+}
+async function segnaFermo(nome: string, i: Record<string, any>, lavoro: any[]) {
+  try {
+    await db.from("jarvis_cache").upsert({ chiave: "conferma_attesa", valore: { chiave: chiaveAzione(nome, i), frase: fraseDelSignore(lavoro), quando: Date.now() }, aggiornato: new Date().toISOString() });
+  } catch { /* senza il segno resta il fermo di sempre */ }
+}
 
 /// Ciò che il cervello sa del turno in corso: posizione dell'iPhone e ultima foto vista (occhi o foto del signore).
 type Turno = { lat?: number; lon?: number; precisione?: number; foto?: string | null; fotoTutte?: string[]; ip?: string; schermo?: string; voce?: string;
@@ -7090,7 +7126,8 @@ Deno.serve(async (req) => {
           for (const b of usi) {
             if (staccato) break;   // decisione 4: gli strumenti non ancora partiti non partono più
             azioni.push(b.name);
-            if (contaminato && pericoloso(b.name, b.input ?? {})) {
+            if (contaminato && pericoloso(b.name, b.input ?? {}) && (provaGenerale || !(await confermataDopoFermo(b.name, b.input ?? {}, lavoro)))) {
+              if (!provaGenerale) await segnaFermo(b.name, b.input ?? {}, lavoro);   // v243
               risultatiServer.push({ type: "tool_result", tool_use_id: b.id, content: JSON.stringify({ errore: FERMATO }) });
               continue;
             }
