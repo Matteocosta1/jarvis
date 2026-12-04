@@ -894,6 +894,9 @@ final class Jarvis: NSObject, ObservableObject {
         // 4 dic · VIDEO: anche al maschile («salvalo», «scartalo») e col video
         if t.range(of: #"^(salvalo|archivialo|mettilo in archivio|salva (il|questo) video|archivia (il|questo) video)$"#, options: .regularExpression) != nil { return -1 }
         if t.range(of: #"^(scartalo|buttalo|scarta (il|questo) video|butta (il|questo) video)$"#, options: .regularExpression) != nil { return 1 }
+        // 5 dic (il signore: «metti più comandi vocali»)
+        if t.range(of: #"^(tienilo|tienila|lo tengo|la tengo|questo lo tengo|questa la tengo|salvalo nell'archivio|salvala nell'archivio|mettilo nell'archivio|mettila nell'archivio|salva il video|salva la foto)$"#, options: .regularExpression) != nil { return -1 }
+        if t.range(of: #"^(buttalo via|buttala via|lo scarto|la scarto|scarta il video|scarta la foto|non lo voglio|non la voglio|via questo|via questa)$"#, options: .regularExpression) != nil { return 1 }
         return nil
     }
 
@@ -905,11 +908,12 @@ final class Jarvis: NSObject, ObservableObject {
             .replacingOccurrences(of: #"[^a-z ]"#, with: " ", options: .regularExpression)
             .replacingOccurrences(of: #"\s+(sir|jarvis)\s*$"#, with: "", options: .regularExpression)
             .split(separator: " ").joined(separator: " ")
-        if t.range(of: #"^(il prossimo|la prossima|prossimo|prossima|il successivo|la successiva|quello dopo|quella dopo|avanti|vai avanti)$"#, options: .regularExpression) != nil { return .prossimo }
-        if t.range(of: #"^(quello prima|quella prima|il precedente|la precedente|torna indietro|indietro)$"#, options: .regularExpression) != nil { return .precedente }
-        if t.range(of: #"^(fammelo vedere|fammela vedere|fai partire il video|fallo partire|riproducilo|aprilo|aprila|guardalo)$"#, options: .regularExpression) != nil { return .mostra }
-        if t.range(of: #"^(fermalo|fermala|ferma il video|chiudilo|chiudila)$"#, options: .regularExpression) != nil { return .ferma }
-        if t.range(of: #"^(fammi vedere le foto|apri le foto|fammi vedere i video|apri foto|le foto)$"#, options: .regularExpression) != nil { return .apri }
+        // 5 dic (il signore: «metti più comandi vocali»): più frasi per ognuna («il video dopo», «mostramelo», «chiudi il video»…)
+        if t.range(of: #"^(il prossimo|la prossima|prossimo|prossima|il successivo|la successiva|quello dopo|quella dopo|avanti|vai avanti|il prossimo video|la prossima foto|il video dopo|la foto dopo|vai al prossimo|vai alla prossima|passa al prossimo|passa alla prossima|un altro|un'altra|un altra|successivo|successiva)$"#, options: .regularExpression) != nil { return .prossimo }
+        if t.range(of: #"^(quello prima|quella prima|il precedente|la precedente|torna indietro|indietro|il video prima|la foto prima|il video di prima|la foto di prima|torna a quello prima|torna a quella prima|vai indietro|precedente)$"#, options: .regularExpression) != nil { return .precedente }
+        if t.range(of: #"^(fammelo vedere|fammela vedere|fai partire il video|fallo partire|riproducilo|aprilo|aprila|guardalo|fammelo vedere grande|fammela vedere grande|mostramelo|mostramela|aprilo grande|aprila grande|guardiamolo|vediamolo|vediamola|fammi vedere il video|fai partire|parti col video)$"#, options: .regularExpression) != nil { return .mostra }
+        if t.range(of: #"^(fermalo|fermala|ferma il video|chiudilo|chiudila|chiudi il video|chiudi la foto|esci dal video|torna alle foto|torna alle carte|basta video)$"#, options: .regularExpression) != nil { return .ferma }
+        if t.range(of: #"^(fammi vedere le foto|apri le foto|fammi vedere i video|apri foto|le foto|mostrami le foto|mostrami i video|apri i video|i video|le foto e i video|fammi vedere foto e video|vediamo le foto|vediamo i video|fammi vedere cosa ho fatto)$"#, options: .regularExpression) != nil { return .apri }
         return nil
     }
 
@@ -948,7 +952,7 @@ final class Jarvis: NSObject, ObservableObject {
 
     /// 4 dic · VIDEO: la frase parla di un video o è al maschile («salvalo», «scartalo»).
     nonisolated static func fotoAlMaschile(_ frase: String) -> Bool {
-        frase.lowercased().range(of: #"\b(salvalo|archivialo|scartalo|buttalo|eliminalo|cancellalo|mettilo)\b|video"#, options: .regularExpression) != nil
+        frase.lowercased().range(of: #"\b(salvalo|archivialo|scartalo|buttalo|eliminalo|cancellalo|mettilo|tienilo|lo tengo|lo scarto|lo voglio|via questo)\b|video"#, options: .regularExpression) != nil
     }
 
     /// 13.9 (22): la frase chiede cosa c'è davanti adesso («cosa vedi?», «che vedi», «cosa sto guardando?», «cos'è questo?», «dimmi
@@ -1655,6 +1659,8 @@ final class Jarvis: NSObject, ObservableObject {
             apriReparto(reparto)
             return true
         case .torna?:
+            // 5 dic: con gli Occhi che registrano, «basta» ferma il video (se non registrano, tutto come prima)
+            if occhi != nil, Jarvis.eSoloSilenzio(frase), let c = OcchiAperti.comando, c(.occhiStop) { return true }
             if Jarvis.eSoloSilenzio(frase) { return false }          // «basta», «stop»: restano un ordine di silenzio
             chiudiInterruzione()
             UIImpactFeedbackGenerator(style: .medium).impactOccurred()
@@ -1697,7 +1703,7 @@ final class Jarvis: NSObject, ObservableObject {
             case .occhiGira, .occhiZoomAvanti, .occhiZoomIndietro, .occhiZoomNormale:
                 if let c = OcchiAperti.comando, c(azione) { return true }
                 return true                               // fotocamera occupata un attimo: niente scatto per sbaglio
-            case .occhiVideo, .occhiStop, .occhiFlashSi, .occhiFlashNo:      // 4 dic · VIDEO: se non vale (niente da fermare…) la frase va avanti
+            case .occhiVideo, .occhiStop, .occhiFlashSi, .occhiFlashNo, .occhiVideoFlash:   // 4 dic · VIDEO: se non vale (niente da fermare…) la frase va avanti
                 if let c = OcchiAperti.comando, c(azione) { return true }
                 return false
             case .apriMail:
@@ -1791,14 +1797,16 @@ final class Jarvis: NSObject, ObservableObject {
         case .confidente: chiediDiario("Modalità confidente. Mi racconti pure, Sir: la ascolto.")        // come «A voce» nel Confidente
         case .cucina: guardaCucina()
         case .riunione: riunioneSubito = true; repartoRichiesto = .wiretap
-        case .video: videoAVoce()
+        case .video(let flash): videoAVoce(flash: flash)
+        case .occhiFlash: OcchiAperti.flashSubito = true; guardaManuale(aVoce: true)
         }
     }
 
     /// 4 dic · VIDEO a voce («registra un video» dalla schermata principale): si aprono gli Occhi manuali e la registrazione parte da
-    /// sola appena la fotocamera è pronta; si ferma con un tocco su REC, con «stop» o a 30 secondi.
-    func videoAVoce() {
+    /// sola appena la fotocamera è pronta; si ferma con un tocco su REC, con «stop» o a 30 secondi. 5 dic: detto col flash, col FLASH acceso.
+    func videoAVoce(flash: Bool = false) {
         OcchiAperti.videoSubito = true
+        OcchiAperti.flashSubito = flash
         guardaManuale(aVoce: true)
     }
 

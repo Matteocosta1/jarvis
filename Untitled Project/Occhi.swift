@@ -30,6 +30,8 @@ enum OcchiAperti {
     static var consegnaVideo: ((URL) -> Void)?
     /// «Registra un video» dalla schermata principale: gli Occhi registrano appena la fotocamera è pronta.
     static var videoSubito = false
+    /// 5 dic: «registra un video col flash», «apri gli Occhi col flash»: gli Occhi si aprono col FLASH acceso.
+    static var flashSubito = false
     /// «Fammi vedere le foto» con gli Occhi aperti: si apre FOTO.
     static var apriFoto: (() -> Bool)?
     /// 26 ott: aperti dallo Studio (tasto OCCHI): STUDIO già acceso, inquadra e scatta e la foto torna nello Studio.
@@ -832,6 +834,11 @@ struct Occhi: View {
                     motore.fermaFilm()
                 case .occhiFlashSi: impostaFlash(true)
                 case .occhiFlashNo: impostaFlash(false)
+                case .occhiVideoFlash:                 // 5 dic: «registra col flash»
+                    guard !filmando else { return false }
+                    if !flash { impostaFlash(true) }
+                    filmaPerJarvis()
+                    return true
                 default: return false
                 }
                 Suoni.tocco()
@@ -846,6 +853,10 @@ struct Occhi: View {
                 guard !FotoOcchi.condivise.inAttesa.isEmpty, !chiuso else { return false }
                 withAnimation(.easeOut(duration: 0.22)) { fotoAperte = true }
                 return true
+            }
+            if OcchiAperti.flashSubito {               // 5 dic: «… col flash» dalla schermata principale
+                OcchiAperti.flashSubito = false
+                impostaFlash(true)
             }
             if OcchiAperti.videoSubito {               // 4 dic: «registra un video» dalla schermata principale
                 OcchiAperti.videoSubito = false

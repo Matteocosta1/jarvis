@@ -369,7 +369,8 @@ enum ComandoVocale: Equatable {
     /// I comandi dentro l'Interprete: i due tasti, la lingua, i turni, «ripeti».
     enum AzioneInterprete: Equatable { case ascoltaMe, ascoltaAltro, lingua(String), sceltaLingua, ripeti, turniAutomatici(Bool) }
     /// I comandi rapidi: la sezione si apre già al lavoro.
-    enum AzioneRapida: Equatable { case diario, confidente, cucina, riunione, video }   // «che canzone è?» no: lo fa già il cervello (riconosci_musica)
+    /// `video(flash:)`: gli Occhi si aprono e registrano (col FLASH acceso se l'ha detto); `occhiFlash`: gli Occhi col FLASH acceso.
+    enum AzioneRapida: Equatable { case diario, confidente, cucina, riunione, video(flash: Bool), occhiFlash }   // «che canzone è?» no: lo fa già il cervello (riconosci_musica)
     /// I tasti delle schede, a voce (21 ott). Niente «cancella», «elimina», «svuota»: a voce sono troppo rischiosi.
     enum AzioneScheda: Equatable {
         case diarioAVoce, diarioNeParliamo
@@ -381,6 +382,7 @@ enum ComandoVocale: Equatable {
         case spesaLeggi, spesaWhatsApp
         case occhiGiro, occhiGira, occhiZoomAvanti, occhiZoomIndietro, occhiZoomNormale
         case occhiVideo, occhiStop, occhiFlashSi, occhiFlashNo     // 4 dic · VIDEO: «registra un video», «stop», il flash
+        case occhiVideoFlash                                       // 5 dic: «registra col flash» (il FLASH si accende e parte il video)
         case scannerAltro, scannerGiudizio, scannerIngredienti
     }
     /// I tasti del Profiler, a voce, più la scheda del soggetto dettata.
@@ -451,7 +453,9 @@ enum ComandoVocale: Equatable {
             var resto = Array(t[(k + 1)...])
             if let p = resto.first, ["di", "del", "della", "dello", "dei", "degli", "delle", "su", "sul", "sulla", "con"].contains(p) { resto.removeFirst() }
             if resto.last == "youtube" { resto.removeLast(); if resto.last == "su" { resto.removeLast() } }
-            if !resto.isEmpty, !resto.contains("jarvis") {
+            // 5 dic: «fammi un video col flash» è un video da registrare (Occhi), non una ricerca su YouTube
+            let soloFlash = resto.allSatisfy { ["col", "con", "il", "la", "flash", "torcia", "luce", "acceso", "accesa"].contains($0) }
+            if !resto.isEmpty, !resto.contains("jarvis"), !soloFlash {
                 let q = resto.joined(separator: " ")
                 CercaVideo.richiesta = (q, Date())              // il Browser la prende appena si apre (entro 8 s)
                 return .apri(.browser)
@@ -495,7 +499,8 @@ enum ComandoVocale: Equatable {
         // «spegni la Sentinella»: come «torna». «Ferma il Wiretap», «ferma la registrazione» (4 nov, MARK XI): il Wiretap per nome,
         // anche se registra dietro un'altra sezione (con del testo parte il verbale), non la sezione davanti
         if t.count <= 4, ["spegni", "disattiva", "ferma"].contains(t[0]) {
-            if c(" wiretap ") || c(" wire tap ") || c(" registrazione ") { return .chiudiSezione("Wiretap") }
+            // 5 dic: con gli Occhi davanti «ferma la registrazione» è il loro video (sotto), non il Wiretap
+            if c(" wiretap ") || c(" wire tap ") || (c(" registrazione ") && dentro != .occhi && dentro != .cucina) { return .chiudiSezione("Wiretap") }
             if c(" sentinella ") { return .torna }
         }
 
@@ -610,17 +615,30 @@ enum ComandoVocale: Equatable {
             // «Jarvis, guarda là in fondo», «guarda qua vicino», «guarda l'insieme»: lì ogni frase è già la domanda dello scatto
             if t.count <= 6, uno([" girati ", " gira la fotocamera ", " girala ", " cambia fotocamera ", " cambia camera ", " selfie ", " fai un selfie ",
                     " fotocamera davanti ", " fotocamera dietro ", " camera davanti ", " camera dietro ", " inquadra me ", " inquadrami ", " guardami ",
-                    " guarda me ", " gira ", " girà "]) { return .scheda(.occhiGira) }
+                    " guarda me ", " gira ", " girà "]), !c(" video ") { return .scheda(.occhiGira) }      // «gira un video» registra
             if t.count <= 5, uno([" zoom normale ", " uno x ", " 1x ", " togli lo zoom ", " senza zoom "]) || solo([" normale "]) { return .scheda(.occhiZoomNormale) }
             if t.count <= 5, uno([" allarga ", " allargati ", " piu largo ", " zoom indietro ", " meno zoom ", " grandangolo ", " rimpicciolisci ",
                     " allontana ", " allontanati ", " indietro con lo zoom "]) { return .scheda(.occhiZoomIndietro) }
             if t.count <= 5, uno([" zoom ", " zooma ", " zoomma ", " avvicina ", " avvicinati ", " piu vicino ", " ingrandisci ", " zoom avanti ",
                     " piu zoom ", " stringi "]) { return .scheda(.occhiZoomAvanti) }
             // 4 dic · VIDEO: il video vero (REC tenuto premuto) a voce, lo stop, il flash; il giro resta «fai un giro», «panoramica»…
-            if t.count <= 5, uno([" stop ", " basta ", " ferma ", " fermati ", " ferma il video ", " ferma la registrazione ", " stop video "]) { return .scheda(.occhiStop) }
-            if t.count <= 6, uno([" accendi il flash ", " metti il flash ", " flash acceso ", " accendi la torcia ", " con il flash ", " col flash "]) { return .scheda(.occhiFlashSi) }
-            if t.count <= 6, uno([" spegni il flash ", " togli il flash ", " flash spento ", " senza flash ", " spegni la torcia "]) { return .scheda(.occhiFlashNo) }
-            if t.count <= 6, uno([" fai un video ", " registra un video ", " registra ", " riprendi ", " filma ", " gira un video ", " fammi un video ", " registrami "]) { return .scheda(.occhiVideo) }
+            // 5 dic (il signore: «metti più comandi vocali»): più frasi per video, stop e flash; «registra col flash» fa le due cose
+            if t.count <= 5, uno([" stop ", " basta ", " ferma ", " fermati ", " ferma il video ", " ferma la registrazione ", " stop video ",
+                    " stop registrazione ", " interrompi ", " fine ", " finito ", " ho finito ", " smetti di registrare ", " basta registrare ",
+                    " fine video ", " fine registrazione ", " taglia "]) { return .scheda(.occhiStop) }
+            let videoOcchi = [" fai un video ", " registra un video ", " registra ", " registrare ", " registrami ", " riprendi ", " filma ", " filmami ",
+                              " gira un video ", " fammi un video ", " modalita video ", " videocamera ", " fai una ripresa ", " inizia a registrare ",
+                              " comincia a registrare ", " avvia la registrazione ", " rec "]
+            if t.count <= 8, uno(videoOcchi), uno([" flash ", " torcia ", " luce "]), !c(" senza ") { return .scheda(.occhiVideoFlash) }
+            if t.count <= 6, uno([" spegni il flash ", " togli il flash ", " flash spento ", " senza flash ", " spegni la torcia ", " spegni flash ",
+                    " togli flash ", " flash off ", " disattiva il flash ", " disattiva flash ", " niente flash ", " via il flash ", " spegni la luce ",
+                    " togli la luce "]) { return .scheda(.occhiFlashNo) }
+            if t.count <= 6, uno([" accendi il flash ", " metti il flash ", " flash acceso ", " accendi la torcia ", " con il flash ", " col flash ",
+                    " accendi flash ", " metti flash ", " attiva il flash ", " attiva flash ", " usa il flash ", " flash on ", " accendi la luce ",
+                    " piu luce ", " dammi luce ", " fammi luce ", " poca luce ", " troppo buio ", " e buio "]) || solo([" flash ", " luce ", " torcia "]) {
+                return .scheda(.occhiFlashSi)
+            }
+            if t.count <= 7, uno(videoOcchi) { return .scheda(.occhiVideo) }
             if t.count <= 7, uno([" fai un giro ", " giro ", " video ", " in video ", " panoramica ",
                     " guardati intorno ", " guarda tutto intorno ", " guarda in giro ", " dai un occhiata in giro ", " fammi vedere tutto ",
                     " scorri lo scaffale ", " tutto lo scaffale ", " tutta la stanza ", " tutto il frigo ", " tutta la dispensa ", " tutto il frigorifero "]) { return .scheda(.occhiGiro) }
@@ -669,8 +687,23 @@ enum ComandoVocale: Equatable {
             if c(" ho bisogno di parlarti ") || c(" devo parlarti ") || c(" ti devo parlare ") || c(" posso parlarti ") { return .rapido(.confidente) }
             if c(" cosa cucino ") || c(" cosa posso cucinare ") || c(" cosa preparo da mangiare ") { return .rapido(.cucina) }
             if c(" registra la riunione ") || c(" registra questa riunione ") || c(" registra la conversazione ") { return .rapido(.riunione) }
-            // 4 dic · VIDEO (il signore: «ogni azione tramite comandi vocali»): gli Occhi si aprono e registrano subito
-            if c(" registra un video ") || c(" fai un video ") || c(" fammi un video ") || c(" registrami un video ") || c(" gira un video ") { return .rapido(.video) }
+        }
+        // 4 dic · VIDEO (il signore: «ogni azione tramite comandi vocali»): gli Occhi si aprono e registrano subito.
+        // 5 dic (il signore: «metti più comandi vocali»): anche «modalità video», «apri Occhi e registra», «videocamera»; detto col
+        // flash («registra un video col flash») parte col FLASH acceso; «apri gli Occhi col flash» li apre col FLASH acceso.
+        // «Accendi la torcia» e «accendi il flash» da soli restano a JARVIS (la torcia del telefono, come sempre).
+        // Le domande («come si registra un video?») restano a JARVIS.
+        let unaDomanda = ["come", "quanto", "quanta", "quanti", "perche", "cosa", "che", "dove", "quando", "posso", "si", "puoi"].contains(t[0])
+        if dentro == nil, t.count <= 7, !unaDomanda {
+            let conFlash = (c(" flash ") || c(" torcia ") || c(" luce ")) && !c(" senza ")
+            let occhi = c(" occhi ") || c(" occhio ")
+            let video = uno([" registra un video ", " registrami un video ", " fai un video ", " fammi un video ", " gira un video ", " girami un video ",
+                             " riprendi un video ", " modalita video ", " modalita registrazione ", " apri la videocamera ", " accendi la videocamera ",
+                             " attiva la videocamera ", " fai una ripresa ", " fammi una ripresa ", " inizia a filmare ", " comincia a filmare ",
+                             " filmami ", " video col flash ", " video con il flash "]) || solo([" filma ", " videocamera ", " registra video "])
+                || (occhi && uno([" registra ", " registrare ", " registrami ", " filma ", " riprendi ", " rec "]))
+            if video { return .rapido(.video(flash: conFlash)) }
+            if occhi && conFlash && !c(" spegni ") { return .rapido(.occhiFlash) }
         }
 
         // 13.1: da qui in giù si aprono le sezioni: con «mostrami…», «fammi vedere…», «vediamo…» no (sull'iPhone è FILO)
@@ -696,7 +729,7 @@ enum ComandoVocale: Equatable {
         if c(" sentinella ") && comanda { return .apri(.sentinella) }
         if (c(" wiretap ") || c(" wire tap ") || c(" waiter tap ") || c(" intercett")) && comanda { return .apri(.wiretap) }
         if (c(" profiler ") || c(" profilo ") || c(" profila ")) && comanda { return .apri(.profiler) }
-        if c(" fai un giro ") || c(" fammi un giro ") || ((c(" giro ") || c(" video ")) && comanda && c(" occhi ")) || c(" modalita video ") {
+        if c(" fai un giro ") || c(" fammi un giro ") || ((c(" giro ") || c(" video ")) && comanda && c(" occhi ")) || c(" modalita giro ") || c(" modalita panoramica ") {   // 5 dic: «modalità video» ora registra
             return .apri(.giro)
         }
         if c(" occhi ") && comanda { return .apri(.occhi) }
