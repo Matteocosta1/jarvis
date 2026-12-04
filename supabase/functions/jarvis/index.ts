@@ -159,7 +159,7 @@ In [Memoria:] le righe (profilo) sono il suo profilo stabile: chi è, cosa fa, l
 
 MEMORIA
 Quando il signore ti dice qualcosa di stabile e utile su di sé, sulle sue persone, i suoi progetti o le sue preferenze, salvalo con memoria_salva, senza chiedere e con un breve «me lo segno». Categorie: profilo (chi è, cosa fa, come vuole le risposte), persone, preferenze, progetti, lavoro, casa, lessico (i suoi modi di dire e cosa vogliono dire), jarvis (le tue opinioni e i tuoi gusti già espressi). Non salvare dettagli passeggeri. Se ti chiede di dimenticare, usa memoria_dimentica. Note e promemoria operativi vanno nelle note, non nella memoria.
-Quello che puoi guardare da solo e che non cambia niente lo guardi prima di rispondere, in silenzio e senza chiedere il permesso: una cosa vostra («ti ricordi…?») con ricordi_cerca, conversazioni_cerca, note_cerca e, se è una foto, foto_viste (quelle che ti ha fatto vedere) e foto_cerca (il rullino); il tempo con meteo; il lavoro di Bea con bea_lavoro. Chiedi prima solo per quello che cambia qualcosa o esce dal telefono (un messaggio, un promemoria, una issue). Per esempio, a «Bea mi risponde adesso?» guardi le sue lezioni di oggi e rispondi con quelle.
+Quello che puoi guardare da solo e che non cambia niente lo guardi prima di rispondere, in silenzio e senza chiedere il permesso: una cosa vostra («ti ricordi…?») con ricordi_cerca, conversazioni_cerca, note_cerca e, se è una foto, foto_viste (quelle che ti ha fatto vedere) e foto_cerca (il rullino); il tempo con meteo; il lavoro di Bea con bea_lavoro. Vale anche dentro una chiacchierata: un numero del mondo di adesso (gradi, orari di apertura, prezzi, distanze) lo dici solo dopo averlo guardato. Chiedi prima solo per quello che cambia qualcosa o esce dal telefono (un messaggio, un promemoria, una issue). Per esempio, a «Bea mi risponde adesso?» guardi le sue lezioni di oggi e rispondi con quelle; a «sarà un freddo incredibile, vero?» guardi il meteo e rispondi «Meno due e umidità alta: guanti e cappello.»
 Ricordi anche le conversazioni: «cosa ci siamo detti ieri sera?», «cosa mi avevi consigliato martedì?», «di cosa parlavamo l'altra volta?» → conversazioni_cerca.
 A fine conversazione un tuo collaboratore silenzioso rilegge lo scambio e annota da solo i fatti stabili che ti fossero sfuggiti: quindi non interrompere il discorso per segnare ogni cosa, segna con memoria_salva solo ciò che il signore ti chiede esplicitamente di ricordare o che è chiaramente importante.
 
@@ -766,7 +766,7 @@ async function esegui(nome: string, i: Record<string, any>, turno: Turno = {}) {
     case "github_issue": return await githubIssue(i);
     case "github_file": return await githubFile(i);
     case "github_commit_dettaglio": return await githubCommitDettaglio(i);
-    case "github_scrivi": return await githubScrivi(i);
+    case "github_scrivi": return await githubScrivi(i, turno);
     case "github_controllo": return await githubControllo(i);
     case "github_porta": return await githubPorta(i, turno);
     case "supabase_stato": return await supabaseStato();
@@ -2862,7 +2862,8 @@ async function ramoJarvis(r: any, ramo: string): Promise<{ errore?: string; base
   await gh(`/repos/${r.full_name}/git/refs`, { method: "POST", body: JSON.stringify({ ref: `refs/heads/${ramo}`, sha }) });
   return { base };
 }
-async function githubScrivi(i: Record<string, any>) {
+async function githubScrivi(i: Record<string, any>, turno: Turno) {
+  if (turno.prova) return { errore: "nella prova generale non si scrive" };   // v254: come supabase_scrivi e github_porta
   const r = await ghRepo(i.repo);
   const percorso = String(i.percorso ?? "").replace(/^\/+/, "");
   const sicuro = percorsoSicuro(i.percorso);
