@@ -436,8 +436,8 @@ const STRUMENTI_SERVER: any[] = [
       input_schema: { type: "object", properties: { repo: { type: "string" }, sha: { type: "string" } }, required: ["sha"] } },
     { name: "github_file", description: "Legge un file (o elenca una cartella) di un repository GitHub. Per i file lunghi usa da_riga e righe (default 300 righe).",
       input_schema: { type: "object", properties: { repo: { type: "string" }, percorso: { type: "string", description: "es. README.md, Sources/App.swift, oppure una cartella; vuoto = radice" }, ramo: { type: "string" }, da_riga: { type: "number" }, righe: { type: "number" } } } },
-    { name: "github_scrivi", description: "Scrive in un file di un repository e fa il commit. Solo su richiesta esplicita del signore. modo «intero» (file nuovo o da rifare): contenuto completo. modo «aggiungi»: contenuto = solo il testo nuovo, va in fondo al file. modo «cambia»: vecchio = il testo esatto che c'è adesso (unico nel file, anche più righe), nuovo = come diventa; così aggiungi o correggi dentro un punto senza riscrivere il resto.",
-      input_schema: { type: "object", properties: { repo: { type: "string" }, percorso: { type: "string" }, modo: { type: "string", enum: ["intero", "aggiungi", "cambia"] }, contenuto: { type: "string" }, vecchio: { type: "string" }, nuovo: { type: "string" }, messaggio: { type: "string", description: "messaggio del commit" }, ramo: { type: "string" } }, required: ["percorso"] } },
+    { name: "github_scrivi", description: "Scrive in un file di un repository e fa il commit. Solo su richiesta esplicita del signore. modo «intero» (file nuovo o da rifare): contenuto completo. modo «aggiungi»: contenuto = solo il testo nuovo, va in fondo al file. modo «cambia»: vecchio = il testo esatto che c'è adesso (unico nel file, anche più righe), nuovo = come diventa; così aggiungi o correggi dentro un punto senza riscrivere il resto. Il codice (ogni file che non è un .md) va sempre su un ramo tuo, ramo «jarvis/nome-breve»: si crea da solo dal ramo di Xcode e l'app del signore non si tocca finché lui non dice di portarlo su. controlla=true solo all'ultima scrittura di una modifica: fa partire il controllo di compilazione su GitHub (minuti Mac, uno per modifica). Cervello, controlli di GitHub, regole di Claude e progetto Xcode non li scrivi.",
+      input_schema: { type: "object", properties: { repo: { type: "string" }, percorso: { type: "string" }, modo: { type: "string", enum: ["intero", "aggiungi", "cambia"] }, contenuto: { type: "string" }, vecchio: { type: "string" }, nuovo: { type: "string" }, messaggio: { type: "string", description: "messaggio del commit" }, ramo: { type: "string" }, controlla: { type: "boolean" } }, required: ["percorso"] } },
   ] : []),
   ...(Deno.env.get("JARVIS_SUPABASE_TOKEN") ? [
     { name: "supabase_stato", description: "La sala macchine: stato del progetto Supabase del cervello, dimensione del database, tabelle con le righe, storage, funzioni edge con versione e stato.",
@@ -2842,13 +2842,41 @@ async function githubFile(i: Record<string, any>) {
   const da = Math.max(1, num(i.da_riga) || 1), a = Math.min(righe.length, da + (num(i.righe) || 300) - 1);
   return { repository: r.name, file: percorso, righe_totali: righe.length, da, a, url: d.html_url, testo: righe.slice(da - 1, a).join("\n").slice(0, 12000), sha: d.sha };
 }
+/// v250: il ramo di Xcode di ogni repository (dove il signore fa Pull); per gli altri il ramo principale del repository.
+const RAMO_XCODE: Record<string, string> = { "matteocosta1/jarvis": "claude/build-23" };
+const ramoPerUrl = (x: string) => x.split("/").map(encodeURIComponent).join("/");
+/// v250: il ramo «jarvis/…» c'è già, oppure si crea adesso dal ramo di Xcode. Restituisce il ramo di partenza se l'ha creato.
+async function ramoJarvis(r: any, ramo: string): Promise<{ errore?: string; base?: string }> {
+  const c = await gh(`/repos/${r.full_name}/git/ref/heads/${ramoPerUrl(ramo)}`);
+  if (c && !Array.isArray(c) && c.object?.sha) return {};
+  const base = RAMO_XCODE[String(r.full_name).toLowerCase()] ?? String(r.default_branch ?? "main");
+  const b = await gh(`/repos/${r.full_name}/git/ref/heads/${ramoPerUrl(base)}`);
+  const sha = b && !Array.isArray(b) ? b.object?.sha : undefined;
+  if (!sha) return { errore: `non trovo il ramo di partenza ${base} in ${r.name}` };
+  await gh(`/repos/${r.full_name}/git/refs`, { method: "POST", body: JSON.stringify({ ref: `refs/heads/${ramo}`, sha }) });
+  return { base };
+}
 async function githubScrivi(i: Record<string, any>) {
   const r = await ghRepo(i.repo);
   const percorso = String(i.percorso ?? "").replace(/^\/+/, "");
   const sicuro = percorsoSicuro(i.percorso);
   if (!percorso || !sicuro) return { errore: "serve un percorso valido" };
+  // v250 · grado 2 (4 dic, il signore: «che possa scrivere delle build e poi rifaccio Pull»): il codice solo su un ramo suo,
+  // creato dal ramo di Xcode; il controllo di compilazione quando lo chiede. Cervello, controlli, regole di Claude e progetto Xcode no
+  const minuscolo = percorso.toLowerCase();
+  if (/^(supabase|\.github|\.claude)\//.test(minuscolo) || /(^|\/)claude\.md$/.test(minuscolo) || /\.xcodeproj(\/|$)/.test(minuscolo) || minuscolo.endsWith(".pbxproj"))
+    return { errore: "questo file non lo scrivo io: cervello, controlli di GitHub, regole di Claude e progetto Xcode passano da Claude Code col sì del signore" };
+  const codice = !/\.md$/i.test(percorso);
+  const ramo = String(i.ramo ?? "").trim();
+  let nuovoRamo: string | undefined;
+  if (codice) {
+    if (!/^jarvis\/[a-z0-9][a-z0-9._-]{0,60}$/i.test(ramo)) return { errore: "il codice va su un ramo tuo: ramo «jarvis/nome-breve» (minuscole e trattini)" };
+    const r2 = await ramoJarvis(r, ramo);
+    if (r2.errore) return { errore: r2.errore };
+    nuovoRamo = r2.base;
+  }
   const modo = ["aggiungi", "cambia"].includes(String(i.modo)) ? String(i.modo) : "intero";
-  const esistente = await gh(`/repos/${r.full_name}/contents/${sicuro}${i.ramo ? `?ref=${encodeURIComponent(String(i.ramo))}` : ""}`);
+  const esistente = await gh(`/repos/${r.full_name}/contents/${sicuro}${ramo ? `?ref=${encodeURIComponent(ramo)}` : ""}`);
   const file = esistente && !Array.isArray(esistente) ? esistente : null;
   // v248 (4 dic, 11–14 s di silenzio a ogni scrittura: il modello riscriveva il file intero): «aggiungi» e «cambia» li compone il
   // cervello sul file com'è adesso, e il modello detta solo la parte nuova
@@ -2875,11 +2903,16 @@ async function githubScrivi(i: Record<string, any>) {
   const byte = new TextEncoder().encode(testo);
   let binario = "";
   for (let k = 0; k < byte.length; k += 0x8000) binario += String.fromCharCode(...byte.subarray(k, k + 0x8000));
-  const corpo: any = { message: String(i.messaggio || `JARVIS: aggiorna ${percorso}`).slice(0, 200), content: btoa(binario) };
+  const controlla = codice && i.controlla === true;
+  // «[compila]» lo mette solo il cervello, e solo sul ramo di JARVIS: mai un controllo per sbaglio sul ramo di Xcode
+  const messaggio = String(i.messaggio || `JARVIS: aggiorna ${percorso}`).replace(/\[compila\]/gi, "").trim().slice(0, 190);
+  const corpo: any = { message: controlla ? `${messaggio} [compila]` : messaggio, content: btoa(binario) };
   if (file?.sha) corpo.sha = file.sha;
-  if (i.ramo) corpo.branch = String(i.ramo);
+  if (ramo) corpo.branch = ramo;
   const d = await gh(`/repos/${r.full_name}/contents/${sicuro}`, { method: "PUT", body: JSON.stringify(corpo) });
-  return { ok: true, repository: r.name, file: percorso, modo, commit: String(d?.commit?.sha ?? "").slice(0, 7), url: d?.content?.html_url };
+  return { ok: true, repository: r.name, file: percorso, modo, commit: String(d?.commit?.sha ?? "").slice(0, 7), url: d?.content?.html_url,
+    ...(ramo ? { ramo } : {}), ...(nuovoRamo ? { ramo_creato_da: nuovoRamo } : {}),
+    ...(controlla ? { controllo: "partito: il controllo di compilazione su GitHub dura circa 12-15 minuti" } : {}) };
 }
 /// Cosa è cambiato in un commit: i file toccati con righe aggiunte e tolte e un pezzo di diff ciascuno.
 async function githubCommitDettaglio(i: Record<string, any>) {
