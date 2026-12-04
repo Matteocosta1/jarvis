@@ -567,6 +567,7 @@ Cervello **v139** (commit 784a26a, impronta 6ac92616…) poi **v140** (Gemini pr
 - Database: colonna nuova `jarvis_giornata.jarvis_fuori` (testo, con commento), migrazione `giornata_jarvis_fuori`.
 - v247 (commit 30703fa, sha256 ec2c8736…): `registraGiornata` scrive la risposta dei turni che hanno letto da fuori (web, posta, issue) in `jarvis_fuori` (fino a 2.000 caratteri); `jarvis` resta vuota come prima. Nessuna lettura del cervello prende `jarvis_fuori` (controllato: tutte le select della giornata elencano le colonne, nessuna `*`). Costo: 1,22 $.
 - Test: «Jarvis, cerca sul web l'ultima versione di Disctale sull'App Store e dimmi cosa c'è di nuovo». ✓ risponde; nel database la riga ha `jarvis` vuota e la risposta intera in `jarvis_fuori`.
+- Esito (02:34) ✓: riga 2069 con `jarvis` vuota e in `jarvis_fuori` la risposta intera («versione attuale 1.0.8, gratuita, abbonamento Collector facoltativo… novità “Make your bag yours”… il dettaglio delle note di rilascio non l'ho trovato»): onesto su quello che non ha trovato. Prima parola 4,2 s (ricerca sul web), Sonnet, cache letta.
 - In coda (decisi col signore, uno alla volta): 2) scritture con «aggiungi» e «cambia questo pezzo» (meno silenzio); 3) build iPhone per la voce in sottofondo e i tempi dei turni con strumenti, prima di rendere privato il repository; 4) progetto scritto di JARVIS su Supabase e codice per gradi.
 
 ## 4 dic, 02:13 · cervello versione 246 = i suoi repository sono di casa (via del signore: «pubblica github»)
