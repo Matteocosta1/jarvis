@@ -602,14 +602,10 @@ function turnoContaminato(lavoro: any[]) {
 /// dice di sì, proprio quella passa anche se il turno ha riletto: una volta sola, entro 5 minuti.
 const SI_CONFERMA = /(?:^|[^\p{L}])(?:sì|conferm[oai]|confermato|salva(?:lo|la|li)?|scrivi(?:lo|la|li)?|manda(?:lo|la|li)?|invia(?:lo|la|li)?|vai|procedi|fallo|fai pure|ok|okay|certo|esatto|va bene|d'accordo)(?=$|[^\p{L}])|^\s*si(?=$|[^\p{L}])/iu;
 const NO_CONFERMA = /(?:^|[^\p{L}])(?:no|non (?:lo |la )?(?:fare|salvare|scrivere|mandare|inviare|confermo)|aspetta|lascia (?:stare|perdere)|annulla|fermati|ferma)(?=$|[^\p{L}])/iu;
+/// v244 (test delle 01:31: «Sì, conferma… conferma e salva» fermato ancora): il messaggio del turno porta davanti il contesto del
+/// cervello (schermo, memoria, istruzioni, dove c'è anche «lascia stare»), e il no lo trovava lì. Solo le sue parole, come nella giornata.
 function fraseDelSignore(lavoro: any[]): string {
-  for (let k = lavoro.length - 1; k >= 0; k--) {
-    const m = lavoro[k];
-    if (m?.role !== "user") continue;
-    if (typeof m.content === "string") return senzaNoteApp(m.content);
-    if (Array.isArray(m.content) && !m.content.some((b: any) => b?.type === "tool_result"))
-      return senzaNoteApp(m.content.filter((b: any) => b?.type === "text").map((b: any) => String(b.text)).join(" "));
-  }
+  for (let k = lavoro.length - 1; k >= 0; k--) if (utenteVero(lavoro[k])) return senzaNoteApp(senzaContesto(testoDi(lavoro[k].content))).trim();
   return "";
 }
 function chiaveAzione(nome: string, i: Record<string, any>): string {
