@@ -168,7 +168,7 @@ final class BancoStudio: ObservableObject {
                 guard let r = await self?.banco("comando", f) else { return .no("Studio non è aperto") }
                 return .fatto("il banco risponde: \(r)")
             },
-            AzioneRegia("crea", "un pezzo nuovo sul banco: «un cilindro alto 40 diametro 30», «una piastra 80 x 40 x 4 con quattro fori da 4»; una forma che Studio non conosce la inventa il suo cervello (a pagamento, come dalla barra di Studio)", valore: "cosa") { [weak self] v in
+            AzioneRegia("crea", "un pezzo nuovo sul banco: «un cilindro alto 40 diametro 30», «una piastra 80 x 40 x 4 con quattro fori da 4», «una R stile King Rusto»; una forma che Studio non conosce la inventa il suo cervello", valore: "cosa") { [weak self] v in
                 let c = (v["cosa"] ?? "").trimmingCharacters(in: .whitespacesAndNewlines)
                 guard !c.isEmpty else { return .no("cosa creo?") }
                 let frase = c.lowercased().hasPrefix("crea") ? c : "crea " + c

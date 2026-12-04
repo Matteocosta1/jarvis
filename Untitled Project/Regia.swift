@@ -1355,6 +1355,9 @@ final class Regia {
                                "esatto", "perfetto", "giusto", "fallo", "falla", "mandalo", "mandala", "mandali", "mandale", "manda",
                                "invia", "invialo", "inviala", "inviali", "chiama", "chiamalo", "chiamala", "elimina", "eliminalo",
                                "eliminala", "cancella", "cancellalo", "cancellala", "pubblica", "pubblicalo", "pubblicala", "sicuro",
+                               // 14.0 (5), 4 dic (il signore: «la stampa non va»): «sì, stampala» per STAMPA 3D e CONDIVIDI di Studio
+                               "stampa", "stampala", "stampalo", "stampali", "stampale", "stampare", "condividi", "condividila", "condividilo",
+                               "condividili", "condividere",
                                "assolutamente", "ovvio", "affermativo", "andiamo", "yes", "va", "bene", "dai", "pure", "sir", "grazie",
                                "lo", "la", "e", "cosi", "adesso", "ora", "subito", "tutto", "benissimo", "ottimo"]
         let contro: Set<String> = ["no", "non", "aspetta", "aspetti", "ferma", "fermo", "fermati", "annulla", "lascia", "stop", "niente",
