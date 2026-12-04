@@ -464,6 +464,8 @@ final class Jarvis: NSObject, ObservableObject {
     private var fotoRecentiLeggere: [Data] = []
     private var fotoRecentiLeggereDi: [Data] = []
     private var idFotoRecente: UUID?
+    /// 14.0 (3): il turno che porta la schermata di Studio, Social o Browser (id della risposta, nome della sezione)
+    private var schermataTurno: (id: UUID, sezione: String)?
     private var quandoFotoRecenti = Date.distantPast       // quando è partita l'ultima richiesta al cervello
     private var aggiuntaInArrivo = false           // ha detto solo «aspetta, ascoltami»: la prossima frase completa la richiesta
 
@@ -911,6 +913,25 @@ final class Jarvis: NSObject, ObservableObject {
         return [" cosa vedi ", " che vedi ", " che cosa vedi ", " cosa stai vedendo ", " cosa sto guardando ", " che sto guardando ",
                 " cos e questo ", " cos e questa ", " che cos e questo ", " che cos e questa ", " cosa c e qui ", " cosa c e davanti "]
             .contains { t.contains($0) }
+    }
+
+    /// 14.0 (3): con Studio, Social o Browser davanti e una frase su quello che c'è sullo schermo, il turno parte con la schermata.
+    private func schermataServe(_ frase: String) -> Bool {
+        guard Regia.condivisa.pila?.voceDavanti?.sezione.paginaWeb == true else { return false }
+        return Jarvis.parlaDelloSchermo(frase)
+    }
+
+    /// 14.0 (3): la frase parla di quello che c'è sullo schermo (si chiede solo con Studio, Social o Browser davanti).
+    nonisolated static func parlaDelloSchermo(_ frase: String) -> Bool {
+        let t = " " + frase.lowercased().folding(options: .diacriticInsensitive, locale: Locale(identifier: "it_IT"))
+            .replacingOccurrences(of: #"[^a-z ]"#, with: " ", options: .regularExpression)
+            .split(separator: " ").joined(separator: " ") + " "
+        let chiavi: [String] = [" foto ", " immagine ", " schermo ", " schermata ", " pezzo ", " banco ", " disegno ", " sagoma ", " scultura ",
+                                " rilievo ", " ologramma ", " oggetto ", " modello ",
+                                " vedi ", " vede ", " guarda ", " guardi ", " guardare ", " vedere ", " questo qui ", " questa qui ",
+                                " cosa ne pensi ", " che ne pensi ", " come ti sembra ", " ti piace ", " e venuto ", " e venuta ",
+                                " aiutami ", " mi aiuti ", " aiutarmi ", " come faccio ", " cosa cambio ", " cosa devo ", " come miglioro "]
+        return chiavi.contains { t.contains($0) }
     }
 
     /// 13.9 (19) · issue 23: la domanda sulla foto, senza la parola dello scatto («scatta, che cos'è?» → «che cos'è?»).
@@ -2039,7 +2060,14 @@ final class Jarvis: NSObject, ObservableObject {
         // la prossima volta JARVIS aspetta un po' di più; una frase detta e chiusa bene riporta piano ai tempi normali
         if fineVoce != nil, !ripetuta { if unisciA != nil || comeAggiunta { RitmoSignore.condiviso.ripresa() } else { RitmoSignore.condiviso.fraseChiusaBene() } }
         var testo = testoGrezzo.trimmingCharacters(in: .whitespacesAndNewlines)
-        let fotoDaMandare = foto
+        // 14.0 (3), 4 dic (il signore: «gli ho mandato la foto e non la vede: il parlare con Studio va rivisto»): la foto caricata nel
+        // banco di Studio resta nella pagina, e il cervello non vedeva niente. Con Studio, Social o Browser davanti, se la frase parla di
+        // quello che c'è sullo schermo, al cervello va quello che vede lui: la schermata (solo in quei turni)
+        let vuoleSchermo: Bool = foto == nil && fotoGiro.isEmpty && fotoInsieme.isEmpty && schermataServe(testo)
+        let schermata: Data? = vuoleSchermo ? SchermoVisto.istantanea() : nil
+        let sezioneSchermata: String = Regia.condivisa.pila?.voceDavanti?.sezione.nome ?? "Studio"
+        let foto0 = foto                          // la foto vera del signore (nil se c'è solo la schermata)
+        let fotoDaMandare = foto ?? schermata
         let giroDaMandare = fotoGiro
         let insiemeDaMandare = fotoInsieme       // 27 nov · FOTO INSIEME
         let legaFoto = fotoOcchiDaLegare          // 13.9 (22): la FOTO di Occhi che va sotto questa domanda in chat
@@ -2061,11 +2089,11 @@ final class Jarvis: NSObject, ObservableObject {
             messaggi[i].testo += " … " + testo
             messaggi.removeSubrange((i + 1)...)
         } else {
-            var m = Messaggio(ruolo: "user", testo: testo, conFoto: fotoDaMandare != nil || !giroDaMandare.isEmpty || !insiemeDaMandare.isEmpty)
+            var m = Messaggio(ruolo: "user", testo: testo, conFoto: foto0 != nil || !giroDaMandare.isEmpty || !insiemeDaMandare.isEmpty)
             if !insiemeDaMandare.isEmpty { m.nFoto = insiemeDaMandare.count }
             if let legaFoto, fotoDaMandare != nil || !giroDaMandare.isEmpty || !insiemeDaMandare.isEmpty { m.fotoOcchi = legaFoto }
             // 13.9 (28): le foto della libreria (non di Occhi) restano sul telefono, legate al messaggio, per rivederle in chat
-            else if legaFoto == nil, !nascosta {
+            else if legaFoto == nil, !nascosta, schermata == nil {
                 let dallaLibreria = !insiemeDaMandare.isEmpty ? insiemeDaMandare : fotoDaMandare.map { [$0] } ?? []
                 if !dallaLibreria.isEmpty {
                     let ids = FotoOcchi.condivise.aggiungiChat(dallaLibreria)
@@ -2117,6 +2145,7 @@ final class Jarvis: NSObject, ObservableObject {
         fase = .elaboro
         flussoFinito = false
         let fotoDaRimettere = fotoStoria
+        schermataTurno = schermata == nil ? nil : (id: risposta.id, sezione: sezioneSchermata)
         compitoRete = Task { await self.turno(storia: storia, foto: fotoDaMandare, giro: insiemeDaMandare.isEmpty ? giroDaMandare : insiemeDaMandare,
                                               insieme: !insiemeDaMandare.isEmpty, allegato: allegatoDaMandare,
                                               fotoStoria: fotoDaRimettere, id: risposta.id, fineVoce: fineVoce,
@@ -2265,7 +2294,12 @@ final class Jarvis: NSObject, ObservableObject {
         if let allegato { corpo["allegato"] = allegato }                                  // la trascrizione del Wiretap
         // 8 nov notte: la sezione aperta e cosa mostra (campi scritti, voce aperta, risultati): JARVIS vede quello che vede lui.
         // 12.0 (10): il catalogo della regia (davanti, dietro, azioni, cosa si apre, cosa è appena successo)
-        corpo["schermo"] = Regia.condivisa.catalogo(rigaVecchia: Schermo.perCervello(sezione: sezioneAperta))
+        var schermo: String = Regia.condivisa.catalogo(rigaVecchia: Schermo.perCervello(sezione: sezioneAperta))
+        // 14.0 (3): l'immagine di questo turno è la schermata, non una foto mandata da lui. In testa: il cervello taglia la riga a 6000 caratteri
+        if let st = schermataTurno, st.id == id {
+            schermo = "IMMAGINE DI QUESTO TURNO: la schermata di \(st.sezione) presa adesso dall'app, cioè quello che il signore ha davanti (non una foto mandata da lui): guardala e rispondi su quella · " + schermo
+        }
+        corpo["schermo"] = schermo
         // 13 nov (il signore: «A», il briefing già pronto): la richiesta del briefing (notifica delle 9, «Briefing a voce», a voce) porta
         // con sé il calendario di oggi e la salute, letti adesso e insieme (al massimo 0,8 s) mentre il GPS cerca la posizione: il
         // cervello ha già pronto il resto e risponde in un passaggio solo, senza tornare qui a chiederli (prima 17–34 secondi prima
@@ -4739,6 +4773,9 @@ extension Jarvis {
     /// il cervello risponde comunque, o chiede il pezzo che manca (P6). `senza`: la frase è ancora in chat (P6, aspettando che
     /// continui) ma partirà dopo esserne tolta: la conversazione per il cervello e il punto in cui si adotta sono quelli di allora.
     private func lanciaAnticipo(_ m: Messaggio, dopoAspetto: Bool, senza: UUID? = nil) {
+        // 14.0 (3): la frase sullo schermo di Studio, Social o Browser parte solo con `invia`, insieme alla schermata: una risposta
+        // anticipata senza l'immagine verrebbe buttata (una chiamata pagata per niente)
+        if schermataServe(m.testo) { return }
         // 2 dic (il signore: «la fluidità e la dinamicità prima di tutto»): con una foto ancora «in discorso» (ultimi 10 minuti) la
         // richiesta anticipata porta anche lei la foto di poco fa al suo posto nella conversazione (foto_storia), come `invia`.
         // Prima (27 nov, issue 21) l'anticipo restava spento 10 minuti dopo ogni foto: 1 dic, voce dopo 3,4 s invece di 0,8.

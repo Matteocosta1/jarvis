@@ -739,8 +739,10 @@ button.voce.fatta { color: var(--tenue); text-decoration: line-through; }
 /* ══ STUDIO (build 32, rifatto il 25 ott sera): il piano olografico fisso al centro, la creazione a voce lì sopra ══ */
 .sd { background: var(--fondo); }
 /* 14.0 (2), 4 dic (il signore: «in Studio non si riesce più a scorrere»): col pannello del banco aperto il contenuto è più alto dello
-   schermo; prima finiva sotto senza modo di arrivarci. Scorre questo contenitore; il foglio in basso resta fuori, fermo sul fondo. */
-.sd-scorri { position: absolute; inset: 0; display: flex; flex-direction: column; overflow-y: auto; overflow-x: hidden; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; scrollbar-width: none; }
+   schermo; prima finiva sotto senza modo di arrivarci. Scorre questo contenitore; il foglio in basso resta fuori, fermo sul fondo.
+   14.0 (3) (il signore: «le scritte passano sotto STUDIO, come in Social»): titolo e riga SOLIDO · WIREFRAME · RAGGI X · SNAP restano
+   fermi in alto, come titolo e schede in Social; scorre solo quello che c'è sotto. */
+.sd-scorri { position: relative; flex: 1; min-height: 0; display: flex; flex-direction: column; overflow-y: auto; overflow-x: hidden; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; scrollbar-width: none; }
 .sd-scorri::-webkit-scrollbar { display: none; }
 /* 7 nov (il signore: «le pagine devono avere tutte lo stesso sfondo»): anche lo Studio con il chiarore ciano e la quadrettatura sfumata */
 .sd::before, .sd::after { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; }
@@ -6263,10 +6265,10 @@ function studio(ok) {
   corpo.hidden = true; sezione.classList.add("pieno");
   const A = document.createElement("div"); A.className = "allen sd";
   const rail = (lista) => lista.map(([k, n]) => `<button type="button" data-sdt="${k}" aria-pressed="false" aria-label="${n}"><i>${SD_ICO[k]}</i>${n}</button>`).join("");
-  A.innerHTML = `<div class="sd-scorri"><div class="sd-su"><div class="anello">${ICONE.Studio}</div><div><b>STUDIO</b><small data-sd="prog">${progAtt()?.nome ? `STUDIO · ${progAtt().nome.toUpperCase()}` : "CREATIVE STUDIO"}</small><div class="oc-info" data-sd="info"></div></div><button type="button" class="sd-arch" data-sdarch>${SD_ICO.archivio}ARCHIVIO</button><button type="button" class="sd-chiudi">Chiudi</button></div>
+  A.innerHTML = `<div class="sd-su"><div class="anello">${ICONE.Studio}</div><div><b>STUDIO</b><small data-sd="prog">${progAtt()?.nome ? `STUDIO · ${progAtt().nome.toUpperCase()}` : "CREATIVE STUDIO"}</small><div class="oc-info" data-sd="info"></div></div><button type="button" class="sd-arch" data-sdarch>${SD_ICO.archivio}ARCHIVIO</button><button type="button" class="sd-chiudi">Chiudi</button></div>
     <div class="sd-vista"><div class="sd-modi">${[["solido", "SOLIDO"], ["reticolo", "WIREFRAME"], ["raggi", "RAGGI X"]].map(([k, n], i) => `<button type="button" data-sdv="${k}" aria-pressed="${!i}">${n}</button>`).join("")}<button type="button" data-sdg aria-pressed="true">SNAP 5</button></div>
       <div class="sd-storia"><button type="button" data-sda="annulla" aria-label="Annulla" class="spento">${SD_ICO.annulla}</button><button type="button" data-sda="ripeti" aria-label="Ripeti" class="spento">${SD_ICO.ripeti}</button></div></div>
-    <div class="sd-banco"><div class="sd-angoli"></div>
+    <div class="sd-scorri"><div class="sd-banco"><div class="sd-angoli"></div>
       <div class="sd-rail sx">${rail([["seleziona", "SELEZIONA"], ["sposta", "SPOSTA"], ["ruota", "RUOTA"], ["scala", "SCALA"], ["allinea", "ALLINEA"], ["misura", "QUOTE"], ["sezione", "SEZIONE"]])}</div>
       <div class="sd-rail dx">${rail([["estrudi", "ESTRUDI"], ["smussa", "RACCORDO"], ["foro", "FORO"], ["guscio", "GUSCIO"], ["specchia", "SPECCHIA"], ["serie", "SERIE"], ["elimina", "ELIMINA"]])}</div>
       <div class="sd-scena" data-sd="scena"></div><div class="sd-dati" data-sd="dati"></div>

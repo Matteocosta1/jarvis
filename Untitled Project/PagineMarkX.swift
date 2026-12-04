@@ -28,6 +28,23 @@ struct AperturaPagina: Identifiable {
     var conRichiesta: Bool { voce != nil || foto != nil || video != nil || lidar != nil || scheda != nil }
 }
 
+/// 14.0 (3): quello che il signore vede adesso nell'app (la finestra intera: testata, pagina web e banco 3D compresi), per JARVIS.
+enum SchermoVisto {
+    static func istantanea() -> Data? {
+        let finestre = UIApplication.shared.connectedScenes.compactMap { $0 as? UIWindowScene }.flatMap(\.windows)
+        guard let w = finestre.first(where: { $0.isKeyWindow }) ?? finestre.first, w.bounds.width > 0, w.bounds.height > 0 else { return nil }
+        let quadro: CGRect = w.bounds
+        // lato lungo 1280 pixel veri (come le foto per il cervello): le scritte del banco restano leggibili
+        let formato = UIGraphicsImageRendererFormat.default()
+        formato.scale = min(max(1, w.traitCollection.displayScale), 1280 / max(quadro.width, quadro.height))
+        formato.opaque = true
+        let immagine: UIImage = UIGraphicsImageRenderer(bounds: quadro, format: formato).image { _ in
+            MainActor.assumeIsolated { _ = w.drawHierarchy(in: quadro, afterScreenUpdates: false) }
+        }
+        return immagine.jpegData(compressionQuality: 0.7)
+    }
+}
+
 enum PaginaMarkX {
     /// 12.0 (16): il codice da far girare nella pagina aperta (Studio o Social), per il lavoro insieme sul post (Sessione.swift).
     /// Lo mette la pagina quando si costruisce e lo toglie quando si smonta: nil, nessuna pagina aperta.
