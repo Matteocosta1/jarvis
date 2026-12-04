@@ -436,8 +436,8 @@ const STRUMENTI_SERVER: any[] = [
       input_schema: { type: "object", properties: { repo: { type: "string" }, sha: { type: "string" } }, required: ["sha"] } },
     { name: "github_file", description: "Legge un file (o elenca una cartella) di un repository GitHub. Per i file lunghi usa da_riga e righe (default 300 righe).",
       input_schema: { type: "object", properties: { repo: { type: "string" }, percorso: { type: "string", description: "es. README.md, Sources/App.swift, oppure una cartella; vuoto = radice" }, ramo: { type: "string" }, da_riga: { type: "number" }, righe: { type: "number" } } } },
-    { name: "github_scrivi", description: "Scrive o aggiorna un file in un repository e fa il commit. Solo su richiesta esplicita del signore, con il contenuto completo del file.",
-      input_schema: { type: "object", properties: { repo: { type: "string" }, percorso: { type: "string" }, contenuto: { type: "string" }, messaggio: { type: "string", description: "messaggio del commit" }, ramo: { type: "string" } }, required: ["percorso", "contenuto"] } },
+    { name: "github_scrivi", description: "Scrive in un file di un repository e fa il commit. Solo su richiesta esplicita del signore. modo «intero» (file nuovo o da rifare): contenuto completo. modo «aggiungi»: contenuto = solo il testo nuovo, va in fondo al file. modo «cambia»: vecchio = il testo esatto che c'è adesso (unico nel file, anche più righe), nuovo = come diventa; così aggiungi o correggi dentro un punto senza riscrivere il resto.",
+      input_schema: { type: "object", properties: { repo: { type: "string" }, percorso: { type: "string" }, modo: { type: "string", enum: ["intero", "aggiungi", "cambia"] }, contenuto: { type: "string" }, vecchio: { type: "string" }, nuovo: { type: "string" }, messaggio: { type: "string", description: "messaggio del commit" }, ramo: { type: "string" } }, required: ["percorso"] } },
   ] : []),
   ...(Deno.env.get("JARVIS_SUPABASE_TOKEN") ? [
     { name: "supabase_stato", description: "La sala macchine: stato del progetto Supabase del cervello, dimensione del database, tabelle con le righe, storage, funzioni edge con versione e stato.",
@@ -2842,14 +2842,40 @@ async function githubScrivi(i: Record<string, any>) {
   const r = await ghRepo(i.repo);
   const percorso = String(i.percorso ?? "").replace(/^\/+/, "");
   const sicuro = percorsoSicuro(i.percorso);
-  if (!percorso || !sicuro || typeof i.contenuto !== "string") return { errore: "servono un percorso valido e il contenuto" };
+  if (!percorso || !sicuro) return { errore: "serve un percorso valido" };
+  const modo = ["aggiungi", "cambia"].includes(String(i.modo)) ? String(i.modo) : "intero";
   const esistente = await gh(`/repos/${r.full_name}/contents/${sicuro}${i.ramo ? `?ref=${encodeURIComponent(String(i.ramo))}` : ""}`);
-  const corpo: any = { message: String(i.messaggio || `JARVIS: aggiorna ${percorso}`).slice(0, 200),
-    content: btoa(String.fromCharCode(...new TextEncoder().encode(i.contenuto))) };
-  if (esistente && !Array.isArray(esistente) && esistente.sha) corpo.sha = esistente.sha;
+  const file = esistente && !Array.isArray(esistente) ? esistente : null;
+  // v248 (4 dic, 11–14 s di silenzio a ogni scrittura: il modello riscriveva il file intero): «aggiungi» e «cambia» li compone il
+  // cervello sul file com'è adesso, e il modello detta solo la parte nuova
+  let testo: string;
+  if (modo === "intero") {
+    if (typeof i.contenuto !== "string") return { errore: "per il modo intero serve il contenuto completo" };
+    testo = i.contenuto;
+  } else {
+    if (!file || file.encoding !== "base64" || typeof file.content !== "string") return { errore: `«${percorso}» non esiste in ${r.name} (o è troppo grande): per un file nuovo usa il modo intero` };
+    const attuale = new TextDecoder().decode(Uint8Array.from(atob(file.content.replace(/\n/g, "")), (c) => c.charCodeAt(0)));
+    if (modo === "aggiungi") {
+      const pezzo = String(i.contenuto ?? "").replace(/^\n+/, "").replace(/\s+$/, "");
+      if (!pezzo) return { errore: "manca il testo da aggiungere (contenuto)" };
+      testo = `${attuale.replace(/\s+$/, "")}\n${pezzo}\n`;
+    } else {
+      const vecchio = String(i.vecchio ?? ""), nuovo = String(i.nuovo ?? "");
+      if (!vecchio) return { errore: "manca il testo da cambiare (vecchio)" };
+      const volte = attuale.split(vecchio).length - 1;
+      if (volte === 0) return { errore: "il testo da cambiare non c'è così nel file: rileggilo con github_file e copialo esatto" };
+      if (volte > 1) return { errore: `il testo da cambiare c'è ${volte} volte: prendine un pezzo più lungo, che sia unico` };
+      testo = attuale.replace(vecchio, () => nuovo);
+    }
+  }
+  const byte = new TextEncoder().encode(testo);
+  let binario = "";
+  for (let k = 0; k < byte.length; k += 0x8000) binario += String.fromCharCode(...byte.subarray(k, k + 0x8000));
+  const corpo: any = { message: String(i.messaggio || `JARVIS: aggiorna ${percorso}`).slice(0, 200), content: btoa(binario) };
+  if (file?.sha) corpo.sha = file.sha;
   if (i.ramo) corpo.branch = String(i.ramo);
   const d = await gh(`/repos/${r.full_name}/contents/${sicuro}`, { method: "PUT", body: JSON.stringify(corpo) });
-  return { ok: true, repository: r.name, file: percorso, commit: String(d?.commit?.sha ?? "").slice(0, 7), url: d?.content?.html_url };
+  return { ok: true, repository: r.name, file: percorso, modo, commit: String(d?.commit?.sha ?? "").slice(0, 7), url: d?.content?.html_url };
 }
 /// Cosa è cambiato in un commit: i file toccati con righe aggiunte e tolte e un pezzo di diff ciascuno.
 async function githubCommitDettaglio(i: Record<string, any>) {
