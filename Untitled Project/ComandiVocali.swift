@@ -57,10 +57,7 @@ enum Pronunce {
     /// conta come verbo d'apertura). Restano all'app le sue: «modalità ologramma» nel Trainer, «modalità video», «modalità
     /// confidente», «modalità profiler», e «piano» che fa parlare sottovoce.
     nonisolated static let modalitaCervello: Set<String> = ["vetrina", "missione", "ammissione", "ufficio", "lavoro", "laboratorio",
-                                                            "pista", "serata", "focus", "lezione", "confronto", "relax",
-                                                            // 14.0 (7), cervello v258: le modalità nuove («modalità studio» apriva
-                                                            // STUDIO, «modalità sviluppo» apriva Costi › SVILUPPO)
-                                                            "graffiti", "writing", "studio", "test", "coding", "sviluppo"]
+                                                            "pista", "serata", "focus", "lezione", "confronto", "relax"]
     nonisolated static func modalitaDelCervello(_ frase: String) -> Bool {
         let t = FineFrase.paroleNude(frase)
         let spegni: Set<String> = ["fine", "chiudi", "spegni", "togli", "disattiva", "basta"]
