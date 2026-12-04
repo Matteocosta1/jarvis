@@ -566,6 +566,7 @@ Cervello **v139** (commit 784a26a, impronta 6ac92616…) poi **v140** (Gemini pr
 ## 4 dic, 01:36 · cervello versione 244 = la conferma solo nelle sue parole (via del signore: «pubblica»)
 - v244 (commit fb99138, sha256 b2db29d8…): `fraseDelSignore` prende la frase come `registraGiornata` (`utenteVero` + `senzaContesto` + `senzaNoteApp`), non il messaggio intero col contesto del cervello. Resto della v243 uguale. Costo: 1,22 $.
 - Test: lo stesso della v243 (aggiungere le due righe al file delle funzioni, poi «sì, conferma e salva» entro 5 minuti).
+- Esito (01:37–01:38) ✓ superato (il signore: «perfect»): 01:37:41 richiesta → fermo e domanda; 01:38:06 «sì conferma» → passato, commit `66f4952` delle 01:38:04 nel repo Discogs, file aggiornato e resto intatto (cambiata solo la riga del mini mix, da «da valutare» a «da fare»; aggiunte le sezioni 5 «Regola Disctale» e 6 «Mini JARVIS per la navigazione»); segno di conferma consumato e cancellato (una volta sola ✓). Da tenere d'occhio: la «Regola Disctale» è scritta più larga di come l'ha detta lui («se Disctale ha una funzione, la mettiamo anche noi, fatta meglio, in stile Discosizer»: lui aveva parlato del mini mix); la nota «valutare prima una navigazione a regole» è firmata come nota di JARVIS.
 
 ## 4 dic, 01:30 · cervello versione 243 = la conferma dopo un fermo vale davvero (via del signore: «pubblica», soluzione A)
 - Causa (dialogo delle 01:22): per aggiornare un file esistente il modello lo rilegge, la lettura ferma il turno e al «conferma e salva» lo rilegge di nuovo: giro chiuso.
