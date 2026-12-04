@@ -54,6 +54,8 @@ struct VistaStudio: View {
     @State private var caricamentoVia = false
     /// 12.0 (16): il lavoro insieme sul post (Social › PUBBLICA): lo stato del compositore e le azioni di Social per la regia.
     @ObservedObject private var sessione = Sessione.condivisa
+    /// 14.0 (4): il banco di Studio per la regia di JARVIS (cosa c'è sopra e i suoi comandi).
+    @ObservedObject private var banco = BancoStudio.condiviso
 
     var body: some View {
         ZStack {
@@ -87,8 +89,9 @@ struct VistaStudio: View {
         }
         .statusBarHidden(false)
         // 12.0 (16): Social si presenta alla regia (cosa c'è in PUBBLICA, e didascalia, formato, quando, scheda, foto, pubblica)
-        .regia(nome == "Social" ? "Social" : "Studio", stato: nome == "Social" ? sessione.statoSocial : "Studio · banco 3D",
-               azioni: nome == "Social" ? sessione.azioniSocial() : [])
+        .regia(nome == "Social" ? "Social" : "Studio",
+               stato: nome == "Social" ? sessione.statoSocial : (banco.stato.isEmpty ? "Studio · banco 3D" : banco.stato),
+               azioni: nome == "Social" ? sessione.azioniSocial() : banco.azioni())
         .interactiveDismissDisabled(presa)
         .onAppear {
             BattitoMani.paginaAperta(true)                   // 26 ott: i tick della pagina (Web Audio) non sono battiti di mani
@@ -135,6 +138,81 @@ struct VistaStudio: View {
 }
 
 /// 8 nov: i tasti della riga in alto dell'app (BarraSezione) che comandano la pagina di Studio e Social: «Chiudi» e ARCHIVIO.
+/// 14.0 (4) (il signore, 4 dic: «perché non glielo facciamo comandare un po' il banco? Sarebbe veramente la Tony Stark»): il banco
+/// di Studio per la regia di JARVIS. La pagina dice cosa c'è sul banco (messaggio «banco»); le azioni passano alla pagina e tornano
+/// con la risposta del banco, che poi dice JARVIS (la pagina non parla). I comandi li capisce l'interprete di Studio, lo stesso della
+/// sua barra: gira nel telefono, non costa niente. Stampa e condividi solo col sì del signore.
+final class BancoStudio: ObservableObject {
+    static let condiviso = BancoStudio()
+    /// Una riga: i pezzi, quello selezionato con le misure, strumento, vista, snap, la foto e le righe in alto ("" = Studio chiuso).
+    @Published var stato: String = ""
+    /// Fa girare il codice nella pagina di Studio aperta e torna con la risposta (nil: nessuna pagina).
+    var chiedi: (@MainActor (String) async -> String?)?
+
+    /// Un comando di JARVIS al banco (`window.STUDIO_ATTIVO.jarvis`), col testo come argomento.
+    private func banco(_ metodo: String, _ argomento: String = "") async -> String? {
+        await chiedi?("const J = window.STUDIO_ATTIVO && window.STUDIO_ATTIVO.jarvis; return J ? String(J.\(metodo)(\(RegiaStudio.js(argomento)))) : null;")
+    }
+
+    /// Tocca un tasto del banco; spento o assente: non succede niente e lo dice.
+    private func tocca(_ selettore: String, fatto: String, spento: String) async -> EsitoRegia {
+        guard let r = await banco("tocca", selettore) else { return .no("Studio non è aperto") }
+        return r == "ok" ? .fatto(fatto) : .no(r == "spento" ? spento : r)
+    }
+
+    func azioni() -> [AzioneRegia] {
+        [
+            AzioneRegia("comando", "una modifica sul pezzo selezionato, detta come la capisce Studio: misure («alto 50 mm», «più largo di 10», «il doppio»), fori («due fori da 5», «togli i fori»), spigoli («arrotonda gli spigoli di 2»), spostamenti («alzalo di 10», «sposta a destra di 20», «al centro»), «svuotalo», «fallo diventare un foro»; torna la risposta del banco", valore: "frase") { [weak self] v in
+                let f = (v["frase"] ?? "").trimmingCharacters(in: .whitespacesAndNewlines)
+                guard !f.isEmpty else { return .no("quale modifica?") }
+                guard let r = await self?.banco("comando", f) else { return .no("Studio non è aperto") }
+                return .fatto("il banco risponde: \(r)")
+            },
+            AzioneRegia("crea", "un pezzo nuovo sul banco: «un cilindro alto 40 diametro 30», «una piastra 80 x 40 x 4 con quattro fori da 4»; una forma che Studio non conosce la inventa il suo cervello (a pagamento, come dalla barra di Studio)", valore: "cosa") { [weak self] v in
+                let c = (v["cosa"] ?? "").trimmingCharacters(in: .whitespacesAndNewlines)
+                guard !c.isEmpty else { return .no("cosa creo?") }
+                let frase = c.lowercased().hasPrefix("crea") ? c : "crea " + c
+                guard let r = await self?.banco("comando", frase) else { return .no("Studio non è aperto") }
+                return .fatto("il banco risponde: \(r)")
+            },
+            AzioneRegia("seleziona", "sceglie un pezzo del banco per nome", valore: "pezzo") { [weak self] v in
+                guard let r = await self?.banco("seleziona", v["pezzo"] ?? "") else { return .no("Studio non è aperto") }
+                return r.hasPrefix("selezionato") ? .fatto(r) : .no(r)
+            },
+            AzioneRegia("solido", "vista SOLIDO", frasi: ["solido", "vista solida", "vista solido"]) { [weak self] _ in
+                await self?.tocca("[data-sdv=\"solido\"]", fatto: "vista SOLIDO", spento: "vista non disponibile") ?? .no("Studio non è aperto")
+            },
+            AzioneRegia("wireframe", "vista WIREFRAME", frasi: ["wireframe", "vista wireframe", "fil di ferro"]) { [weak self] _ in
+                await self?.tocca("[data-sdv=\"reticolo\"]", fatto: "vista WIREFRAME", spento: "vista non disponibile") ?? .no("Studio non è aperto")
+            },
+            AzioneRegia("raggi_x", "vista RAGGI X", frasi: ["raggi x", "vista raggi x", "ai raggi x"]) { [weak self] _ in
+                await self?.tocca("[data-sdv=\"raggi\"]", fatto: "vista RAGGI X", spento: "vista non disponibile") ?? .no("Studio non è aperto")
+            },
+            AzioneRegia("snap", "accende o spegne lo SNAP (passi di 5 mm e 15°)", frasi: ["snap"]) { [weak self] _ in
+                guard let r = await self?.banco("snap") else { return .no("Studio non è aperto") }
+                return .fatto(r)
+            },
+            AzioneRegia("annulla", "annulla l'ultima modifica del banco", frasi: ["annulla"]) { [weak self] _ in
+                await self?.tocca("[data-sda=\"annulla\"]", fatto: "annullata l'ultima modifica del banco", spento: "non c'è niente da annullare") ?? .no("Studio non è aperto")
+            },
+            AzioneRegia("ripeti", "rifà la modifica appena annullata", frasi: ["ripeti", "rifai"]) { [weak self] _ in
+                await self?.tocca("[data-sda=\"ripeti\"]", fatto: "rifatta la modifica annullata", spento: "non c'è niente da ripetere") ?? .no("Studio non è aperto")
+            },
+            AzioneRegia("modo_foto", "la foto importata come DISEGNO, OGGETTO o RILIEVO", valore: "modo") { [weak self] v in
+                let m = (v["modo"] ?? "").lowercased().trimmingCharacters(in: .whitespacesAndNewlines)
+                guard ["disegno", "oggetto", "rilievo"].contains(m) else { return .no("modo: DISEGNO, OGGETTO o RILIEVO") }
+                return await self?.tocca("[data-modof=\"\(m)\"]", fatto: "foto come \(m.uppercased())", spento: "adesso non c'è una foto sul banco") ?? .no("Studio non è aperto")
+            },
+            AzioneRegia("stampa_3d", "apre STAMPA 3D del pezzo selezionato", conferma: true) { [weak self] _ in
+                await self?.tocca("[data-sdx=\"stampa\"]", fatto: "STAMPA 3D aperta", spento: "il banco è vuoto") ?? .no("Studio non è aperto")
+            },
+            AzioneRegia("condividi", "apre CONDIVIDI del banco", conferma: true) { [weak self] _ in
+                await self?.tocca("[data-sdx=\"condividi\"]", fatto: "CONDIVIDI aperto", spento: "il banco è vuoto") ?? .no("Studio non è aperto")
+            },
+        ]
+    }
+}
+
 final class TelecomandoStudio {
     var chiudi: () -> Void = {}
     var archivio: () -> Void = {}
@@ -290,6 +368,8 @@ final class RegiaStudio: NSObject, WKURLSchemeHandler, WKScriptMessageHandler, W
         }
         // 12.0 (16): JARVIS muove la pagina aperta (il lavoro insieme sul post, Sessione.swift)
         PaginaMarkX.esegui = { [weak self] codice in self?.esegui(codice) }
+        // 14.0 (4): le azioni di Studio chiedono alla pagina e aspettano la risposta del banco
+        BancoStudio.condiviso.chiedi = { [weak self] corpo in await self?.chiedi(corpo) }
         return w
     }
 
@@ -307,6 +387,8 @@ final class RegiaStudio: NSObject, WKURLSchemeHandler, WKScriptMessageHandler, W
     func smonta() {
         chiuso = true
         PaginaMarkX.esegui = nil                                        // 12.0 (16): la pagina non c'è più
+        BancoStudio.condiviso.chiedi = nil                              // 14.0 (4): né il banco
+        BancoStudio.condiviso.stato = ""
         Sessione.condivisa.social = Sessione.StatoSocial()
         dettatura.ferma()
         salvaOra()
@@ -359,6 +441,8 @@ final class RegiaStudio: NSObject, WKURLSchemeHandler, WKScriptMessageHandler, W
                 _ = try? await web?.takeSnapshot(configuration: c)
                 self?.pronta()
             }
+        case "banco":                                                    // 14.0 (4): cosa c'è sul banco, per la regia di JARVIS
+            BancoStudio.condiviso.stato = String((o["stato"] as? String ?? "").prefix(900))
         case "testata":                                                  // 8 nov: la sezione che la pagina mostra e il suo sottotitolo
             testata(o["sezione"] as? String ?? "", o["sotto"] as? String ?? "")
         case "passaggio":                                                // 8 nov: la pagina passa a un'altra sezione: si ricopre col caricamento
@@ -510,6 +594,13 @@ final class RegiaStudio: NSObject, WKURLSchemeHandler, WKScriptMessageHandler, W
     private func esegui(_ codice: String) {
         guard !chiuso else { return }
         web?.evaluateJavaScript(codice, completionHandler: nil)
+    }
+
+    /// 14.0 (4): il codice gira nella pagina (corpo di una funzione) e torna con la sua risposta, se è un testo.
+    private func chiedi(_ corpo: String) async -> String? {
+        guard !chiuso, let web else { return nil }
+        let r: Any? = try? await web.callAsyncJavaScript(corpo, arguments: [:], in: nil, contentWorld: .page)
+        return r as? String
     }
 
     // MARK: CREA libero (cervello)

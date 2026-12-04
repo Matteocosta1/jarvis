@@ -744,6 +744,10 @@ button.voce.fatta { color: var(--tenue); text-decoration: line-through; }
    fermi in alto, come titolo e schede in Social; scorre solo quello che c'è sotto. */
 .sd-scorri { position: relative; flex: 1; min-height: 0; display: flex; flex-direction: column; overflow-y: auto; overflow-x: hidden; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; scrollbar-width: none; }
 .sd-scorri::-webkit-scrollbar { display: none; }
+/* 14.0 (4) (il signore: «quel saltino ogni volta che tocco qualcosa»): in Studio le righe d'informazione tengono sempre il posto di
+   tre (11 punti l'una, 4 fra l'una e l'altra), così la testata non cambia altezza quando le righe passano da una a tre. */
+.sd-su .oc-info { min-height: 41px; align-content: start; }
+.sd-su .oc-info div { line-height: 11px; height: 11px; white-space: nowrap; overflow: hidden; }   /* una riga lunga si taglia invece di andare a capo */
 /* 7 nov (il signore: «le pagine devono avere tutte lo stesso sfondo»): anche lo Studio con il chiarore ciano e la quadrettatura sfumata */
 .sd::before, .sd::after { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; }
 .sd::before { background: radial-gradient(circle 420px at 50% 0, rgba(79,227,255,.16), rgba(79,227,255,0)); }
@@ -6285,11 +6289,35 @@ function studio(ok) {
   sezione.appendChild(A);   // v291: il banco c'è già quando finisce il caricamento (prima compariva 0,25 s dopo: un attimo di buio)
   const $sd = (k) => A.querySelector(`[data-sd="${k}"]`);
   const vivo = () => ok() && A.isConnected;
+  // 14.0 (4) (il signore: «quel saltino ogni volta che tocco qualcosa… si ridimensiona»): il banco tiene l'altezza che ha col
+  // pannello vuoto (lo spazio sotto la testata, meno voce, barra e tasti); il pannello sotto scorre e il banco non cambia più misura
+  // quando il pannello cambia (DISEGNO, OGGETTO, RILIEVO, strumenti). Si rimisura solo se cambia la larghezza (il telefono girato).
+  { const banco = A.querySelector(".sd-banco"), ctx = $sd("ctx"); let largo = 0;
+    new ResizeObserver(() => { const w = A.clientWidth; if (!w || w === largo || !A.isConnected) return;
+      const prima = ctx.style.display; banco.style.flex = ""; banco.style.height = ""; ctx.style.display = "none";
+      const h = banco.offsetHeight; ctx.style.display = prima;
+      if (h > 0) { largo = w; banco.style.flex = "none"; banco.style.height = h + "px"; } }).observe(A); }
+  // 14.0 (4) (il signore: «perché non glielo facciamo comandare un po' il banco?»): JARVIS sa cosa c'è sul banco (regia di Studio).
+  // Una riga sola, mandata all'app 0,3 s dopo l'ultimo cambio e solo se è diversa da quella di prima
+  function statoJarvis() {
+    const r = [oggetti.length ? `banco: ${oggetti.length} ${oggetti.length === 1 ? "pezzo" : "pezzi"} (${oggetti.slice(0, 8).map((o) => o.nome).join(", ")})` : "banco vuoto"];
+    if (sel && B) { const g = B.ingombro(sel); r.push(`selezionato «${sel.nome}» ${Math.round(g.l)} × ${Math.round(g.p)} × ${Math.round(g.h)} mm${sel.foro ? ", è un foro" : ""}${sel.p?.fori ? `, ${sel.p.fori} ${sel.p.fori === 1 ? "foro" : "fori"} da ${String(sel.p.df).replace(".", ",")} mm` : ""}`); }
+    r.push(`strumento ${String(strumento).toUpperCase()}`, `vista ${({ solido: "SOLIDO", reticolo: "WIREFRAME", raggi: "RAGGI X" })[vistaModo] ?? vistaModo}`, `snap ${griglia ? "acceso" : "spento"}`);
+    if (sceltaFoto) r.push(`foto «${sceltaFoto.nome}» come ${String(sceltaFoto.modo).toUpperCase()}`);
+    const righe = [...($sd("info")?.children ?? [])].map((d) => d.textContent).filter(Boolean);
+    if (righe.length) r.push("righe: " + righe.join(" / "));
+    return "Studio · " + r.join(" · ");
+  }
+  function dilloAJarvis() {
+    clearTimeout(A.__jarvisT);
+    A.__jarvisT = setTimeout(() => { if (!vivo()) return; let s; try { s = statoJarvis(); } catch { return; }
+      if (s === A.__jarvisS) return; A.__jarvisS = s; window.webkit?.messageHandlers?.jarvis?.postMessage({ tipo: "banco", stato: s }); }, 300);
+  }
   A.querySelector(".sd-chiudi").addEventListener("click", () => { suona("aTick"); if (!B) { $("chiudiSez").click(); return; } chiediSalva(() => $("chiudiSez").click(), "Chiudo Studio"); });
   A.querySelector("[data-sdarch]").addEventListener("click", () => { suona("aTick"); if (!B) { parlaMock("Un attimo, Sir: il banco si sta accendendo.", 2000); return; } archivio(); });
   suona("aScheda");
   // le righe in alto, come negli Occhi
-  const info = (righe) => { const box = $sd("info"); box.innerHTML = ""; righe.forEach((t, j) => { const d = document.createElement("div"); d.textContent = t; d.style.animationDelay = j * 90 + "ms"; box.appendChild(d); }); };
+  const info = (righe) => { dilloAJarvis(); const box = $sd("info"); box.innerHTML = ""; righe.forEach((t, j) => { const d = document.createElement("div"); d.textContent = t; d.style.animationDelay = j * 90 + "ms"; box.appendChild(d); }); };
   info(["BANCO OLOGRAFICO · ACCENSIONE"]);
 
   // ── lo stato: gli oggetti sono parametrici (come in Fusion): tipo + misure; la geometria si rifà a ogni modifica ──
@@ -6351,7 +6379,7 @@ function studio(ok) {
   }
   function azioni() { const vuoto = !oggetti.length; A.querySelectorAll("[data-sdx]").forEach((b) => b.classList.toggle("spento", vuoto)); salva(); }
   let caricando = false;                                              // mentre i pezzi di un progetto si riaccendono non si salva (niente progetti a metà)
-  const salva = () => { if (caricando) return; window.STUDIO_BANCO = { oggetti: copia(), num }; autosalva(); };
+  const salva = () => { dilloAJarvis(); if (caricando) return; window.STUDIO_BANCO = { oggetti: copia(), num }; autosalva(); };
   // ── ARCHIVIO: il progetto aperto si salva da solo (0,7 s dopo l'ultima modifica), con la miniatura del banco ──
   let tSalva = 0;
   const nomeProg = () => { let n = ARCH.progetti.length + 1; while (ARCH.progetti.some((p) => p.nome === `Progetto ${n}`)) n++; return `Progetto ${n}`; };
@@ -6544,9 +6572,9 @@ function studio(ok) {
   }));
   A.querySelector('[data-sdt="seleziona"]').setAttribute("aria-pressed", "true");
   $sd("scena").addEventListener("click", (e) => { const b = e.target.closest("[data-sdo]"); if (b) seleziona(oggetti.find((o) => o.id === b.dataset.sdo)); });
-  A.querySelectorAll("[data-sdv]").forEach((b) => b.addEventListener("click", () => { suona("aTick"); vistaModo = b.dataset.sdv; A.querySelectorAll("[data-sdv]").forEach((x) => x.setAttribute("aria-pressed", x === b)); B?.modo(vistaModo); }));
+  A.querySelectorAll("[data-sdv]").forEach((b) => b.addEventListener("click", () => { suona("aTick"); vistaModo = b.dataset.sdv; A.querySelectorAll("[data-sdv]").forEach((x) => x.setAttribute("aria-pressed", x === b)); B?.modo(vistaModo); dilloAJarvis(); }));
   // GRIGLIA 5: la griglia fine da 5 mm sul tavolo e l'aggancio (spostare, ruotare, scalare, disegnare vanno a passi di 5 mm e 15°)
-  A.querySelector("[data-sdg]").addEventListener("click", (e) => { suona("aTick"); griglia = !griglia; e.currentTarget.setAttribute("aria-pressed", griglia); B?.griglia(griglia); contesto();
+  A.querySelector("[data-sdg]").addEventListener("click", (e) => { suona("aTick"); griglia = !griglia; e.currentTarget.setAttribute("aria-pressed", griglia); B?.griglia(griglia); contesto(); dilloAJarvis();
     parlaMock(griglia ? "Griglia da 5 millimetri accesa, Sir: i pezzi si agganciano a passi di 5 millimetri e 15 gradi." : "Griglia spenta, Sir: i pezzi si muovono liberi, al millimetro.", 2600); });
   A.querySelectorAll("[data-sda]").forEach((b) => b.addEventListener("click", () => {
     if (skAzioni) { skAzioni[b.dataset.sda](); return; }
@@ -7604,7 +7632,16 @@ Regole: Y è l'alto, il piano è y=0; "pos" è il CENTRO del pezzo; "rot" in gra
       await dl.save({ filename: nome, data: dati }); return "ok"; } catch (e) { return e?.code || "errore"; }
   }
   const esitoSalva = (r, cosa) => r === "ok" ? `${cosa}, Sir.` : r === "declined" ? "Salvataggio annullato." : window.JARVIS_APP ? "Il salvataggio non è riuscito, Sir: riprovi." : "Qui il salvataggio non è disponibile: nell'app va in File.";
-  window.STUDIO_ATTIVO = { vivo, voce: (t) => ascolta(t.replace(/^./, (c) => c.toLowerCase())), foto: (im, nome) => { A.querySelector(".sd-cam")?.remove(); leggiFoto(im, nome || "foto", "oggetto"); },
+  window.STUDIO_ATTIVO = { vivo, voce: (t) => ascolta(t.replace(/^./, (c) => c.toLowerCase())),
+    // 14.0 (4): i comandi di JARVIS al banco (regia di Studio). Tornano la risposta del banco, che poi dice JARVIS: qui non si parla
+    jarvis: {
+      comando: (t) => { const f = String(t || "").trim(); if (!f) return "frase vuota"; const r = capisci(f.toLowerCase()); dilloAJarvis();
+        return r || "Studio la sta preparando col suo cervello (forma nuova): quando è pronta compare sul banco e lo dice Studio."; },
+      seleziona: (n) => { const k = String(n || "").toLowerCase().trim(); const o = oggetti.find((x) => x.nome.toLowerCase() === k) || (k ? oggetti.find((x) => x.nome.toLowerCase().includes(k)) : null);
+        if (!o) return `sul banco non c'è «${n}»: ${oggetti.length ? "ci sono " + oggetti.map((x) => x.nome).join(", ") : "il banco è vuoto"}`; seleziona(o); return `selezionato «${o.nome}»`; },
+      tocca: (q) => { const b = A.querySelector(q); if (!b) return "quel tasto adesso non c'è"; if (b.classList.contains("spento") || b.disabled) return "spento"; b.click(); dilloAJarvis(); return "ok"; },
+      snap: () => { griglia = !griglia; A.querySelector("[data-sdg]")?.setAttribute("aria-pressed", griglia); B?.griglia(griglia); contesto(); dilloAJarvis(); return griglia ? "snap acceso (5 mm e 15°)" : "snap spento"; },
+      stato: () => statoJarvis() }, foto: (im, nome) => { A.querySelector(".sd-cam")?.remove(); leggiFoto(im, nome || "foto", "oggetto"); },
     // per il collaudo automatico: mettere un oggetto in un punto preciso, leggere lo stato
     prova: { oggetti: () => oggetti.map((o) => ({ id: o.id, tipo: o.tipo, nome: o.nome, foro: !!o.foro, pos: o.pos, ...B.ingombro(o), vol: Math.round(B.volume(o)), chiuso: B.chiuso(o) })),
       metti: (i, x, z) => { const o = oggetti[i]; o.pos = { ...o.pos, x, z }; B.posa(o); }, capisci: (t) => capisci(t.toLowerCase()), ritratto: (im, prof) => ritrattoArrivato(im, prof), sceglie: (x, punto) => sceltaMaglia(x, punto), chiusoRicetta: (pezzi) => { const R = B.ricetta(pezzi); const k = "x" + Math.random(); GEO_DATI.set(k, { pos: R.pos, norm: R.norm }); const o = nuovo("unito", { k }, "Prova", { anim: "nessuna" }); const c = B.chiuso(o); const stl = B.stl(o); elimina(o); return window.STL_PROVA = stl, c; }, banco: () => B, dati: (i) => oggetti[i], scegli: (i) => seleziona(oggetti[i]) } };

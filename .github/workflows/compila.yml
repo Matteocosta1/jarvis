@@ -14,7 +14,9 @@ concurrency:
 
 jobs:
   compila:
-    if: github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[compila]')
+    # 4 dic: non parte quando si crea un ramo (JARVIS che apre il suo ramo «jarvis/…» dal ramo di Xcode si portava dietro il
+    # «[compila]» dell'ultimo commit e faceva partire un controllo inutile, annullato un secondo dopo dalla sua scrittura)
+    if: github.event_name == 'workflow_dispatch' || (contains(github.event.head_commit.message, '[compila]') && !github.event.created)
     runs-on: xcode-27
     timeout-minutes: 45
     steps:

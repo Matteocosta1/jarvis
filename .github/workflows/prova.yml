@@ -15,7 +15,8 @@ concurrency:
 
 jobs:
   prova:
-    if: github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[prova]')
+    # 4 dic: come Compila, non parte quando si crea un ramo (un ramo «jarvis/…» nato da un commit con «[prova]» la rifarebbe, a pagamento)
+    if: github.event_name == 'workflow_dispatch' || (contains(github.event.head_commit.message, '[prova]') && !github.event.created)
     runs-on: xcode-27
     timeout-minutes: 75
     steps:
