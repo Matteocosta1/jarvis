@@ -594,6 +594,13 @@ Cervello **v139** (commit 784a26a, impronta 6ac92616…) poi **v140** (Gemini pr
   - prova generale ≈0,89 $ contro ≈1,33 $ del 265.
 - 22:33 · **PUBBLICATO** (il signore 22:32: «proviamo, al massimo possiamo tornare subito indietro»): **versione 266**, commit 314112f, impronta bc21973d… (la stessa del banco), prova saltata, 0 $.
 - Per tornare al 265: `?funzione=jarvis&da=github&salta_prova=1&ref=c5dd7ae8836b0c081873574ce2403d075511ba36&sha=ecbc841d49eb14438909931d47d70e4e35aee5ed06bbd2e654ff04042cc2d8b3` (0 $, un minuto).
+- **Test 22:34–23:26 (14.0 (15) installata + cervello 266)**, 19 chiamate, ≈0,95 $ (di cui ≈0,32 $ la prima riscrittura della cache dopo la pubblicazione, che non avevo messo nella stima del test):
+  - rullino: «tutte le foto di treni con i graffiti» → 30 foto 2017–2026 ✓; «… di novembre» → 20 foto e 1 video, il nucleo l'8 nov 15:55–15:57 ✓ (**la correzione della 15 funziona**: prima 0); «foto e video del mio pezzo dell'8 novembre» → 15 foto e 15 video, il blocco 15:55–15:57 ✓;
+  - «la ciambella che ti ho fatto vedere stamattina» → foto_viste (ciambella, 5 dic) ✓, trovata quella delle 08:53; la risposta (134 token) risulta interrotta, quindi non è nella giornata;
+  - meteo ✓ (una chiamata sola: il meteo era già nel contesto); foto in chat (storia Instagram) descritta senza errori ✓; «non memorizzare niente» rispettato: 0 fatti nuovi;
+  - cache: in tutti i turni con lo strumento la 2ª chiamata ha riletto ~85.000 token e scritto solo 1.200–2.000 (≈0,013 $ invece di ≈0,03 $); le frasi di una chiamata sola costano ≈0,039 $ invece di ≈0,034 $, come previsto;
+  - non provata: la domanda sul credito;
+  - da valutare col signore: nello screenshot ha letto ad alta voce la risposta che lui stava scrivendo («un po' di privacy»).
 
 ## 5 dic, 22:00 · 14.0 (15) · LA RICERCA CON LA DATA (test delle 21:54, il signore 21:56: «prepara la build 15… se no non se ne esce… massima competenza»)
 - Test: «trovami le foto del mio pezzo di novembre» → foto_cerca con descrizione e tutto novembre → 0 foto; «la foto del treno coi graffiti» → prima l'8 novembre (dal ricordo) → 0, poi tutto il rullino → 12. JARVIS ha concluso «forse non è mai stato salvato nel rullino», sbagliato: la foto dell'8 novembre 15:57 col treno c'è (trovata e descritta alle 10:12).
