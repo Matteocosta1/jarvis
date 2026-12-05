@@ -567,7 +567,7 @@ Cervello **v139** (commit 784a26a, impronta 6ac92616…) poi **v140** (Gemini pr
 - Dal test: «trovami la foto del treno qui graffiti» → foto_cerca nel rullino, 12 trovate (il cervello 262 funziona). «Mettilo nella TAB, mettilo nella TAB» (detta due volte) non è stata riconosciuta dal telefono ed è andata al cervello, che non aveva un'azione per le foto nella tab: ha messo una riga di testo («Treno…») e ha detto «la tab mostra solo testo» (falso). «Le metti nella tavola» = la trascrizione di «nella TAB». ≈0,07 $.
 - Comandi delle tab: la frase detta due volte vale una; «nella tavola» → «nella tab» (anche per foto_cerca: «…mettila nella tavola»).
 - Regia: azione nuova foto_tab (descritta al cervello dall'app, nella lista SEMPRE): le foto dell'ultima foto_cerca nella tab, vere (il primo grande, i video muti, «+N»); senza ricerca risponde «prima foto_cerca». Nessuna pubblicazione del cervello.
-- «Mettila nella tab» senza una ricerca nel rullino: solo il suono, niente tab vuota (test delle 07:22).
+- «Mettila nella tab» senza una ricerca nel rullino: resta come la 14.0 (10), riapre la tab com'era (il signore, 07:33: «NO questo no», scelta «come la 14.0 (10)»). Il primo controllo (dd86313, run 47489547059) è stato fermato apposta per toglierlo.
 - Costo: 0 (tutto sul telefono); la descrizione della regia cresce di una riga (trascurabile).
 
 ## 5 dic, 07:28 · CERVELLO 262 PUBBLICATO (il signore, 07:25: «pubblica il cervello») · test della 14.0 (10) delle 07:22

@@ -441,8 +441,6 @@ final class Filo: ObservableObject {
             // con le foto («mettila nella tab», «riapri la tab con i graffiti»): le foto dell'ultima ricerca; senza: la tab com'era (e se
             // non c'è più niente da riportare ma c'è l'ultima ricerca, quella: issue 33, «dopo la riapertura la tab era vuota»)
             if foto || (visti.isEmpty && argomenti.isEmpty), mettiFotoNellaTab() { break }
-            // 5 dic (test delle 07:22): le foto chieste ma nessuna ricerca nel rullino da metterci: solo il suono, niente tab vuota
-            if foto { Suoni.errore(); break }
             if visti.isEmpty { withAnimation(curva) { _ = richiama() } } else { withAnimation(curva) { apri() } }
         case .riduci:
             if visti.isEmpty { Suoni.errore() } else { withAnimation(curva) { riduci() } }
