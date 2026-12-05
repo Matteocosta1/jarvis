@@ -239,6 +239,8 @@ private struct SchedaFilo: View {
     @State private var viva: CGFloat?
     @State private var appoggio: (scala: CGFloat, mag: CGFloat) = (1, 1)
     @State private var limiteZoom = 0
+    /// 07:42: questo pizzico è cominciato su una tab che non si ingrandisce (piccola o vuota): fino a dita alzate non fa niente.
+    @State private var pizzicoNo = false
     @GestureState private var pizzica = false
     @State private var lampoZoom: Double = 0
 
@@ -248,8 +250,10 @@ private struct SchedaFilo: View {
     static let altezzaConFoto: CGFloat = 268
     /// 5 dic: la misura grande dello zoom, che resta tutta nello schermo (10 punti di margine per lato).
     static var zoomMassimo: CGFloat { ZoomTab.massimoAlta }
-    /// La misura che si vede adesso: quella sotto le dita, o quella lasciata.
-    private var scalaViva: CGFloat { viva ?? filo.scala }
+    /// 07:42 (il signore): si ingrandisce solo aperta e con qualcosa dentro (foto, video, info, missione); piccola o vuota resta com'è.
+    private var zoomPossibile: Bool { filo.fuoco && !argomenti.isEmpty }
+    /// La misura che si vede adesso: quella sotto le dita, o quella lasciata (piccola o vuota: la sua).
+    private var scalaViva: CGFloat { zoomPossibile ? (viva ?? filo.scala) : 1 }
 
     /// Quanto è pieno il fondo scuro. 13.7 (il signore, 22 nov 01:04: «la trasparenza dinamica: piccola 55 %, aperta 60 %»): uguale
     /// sulla schermata di JARVIS e sopra una sezione, con il vetro sfocato dietro (prima 0,93 su JARVIS; 0,88 / 0,5 sopra una sezione).
@@ -413,7 +417,7 @@ private struct SchedaFilo: View {
         // 06:20 (il signore: «le trasparenze si confondono con quello che c'è sotto»): tutta la scheda prende il dito, anche dove è
         // trasparente
         .contentShape(Rectangle())
-        .overlay { if pizzica { VeloZoom(scala: scalaViva) } }
+        .overlay { if pizzica && viva != nil { VeloZoom(scala: scalaViva) } }
         .brightness(lampoZoom)
         .scaleEffect(scalaViva, anchor: .topTrailing)
         .simultaneousGesture(
@@ -423,9 +427,17 @@ private struct SchedaFilo: View {
                 .onEnded { _ in posaZoom() }
         )
         .onChange(of: pizzica) { _, si in
-            Filo.condiviso.toccato(si, da: "pizzico")                    // con le dita sopra le notifiche aspettano
             ZoomTab.pizzico(si)                                           // intanto i tocchi non aprono niente
-            if si { ZoomTab.tocca(true) } else if viva != nil { posaZoom() }   // interrotto: resta dov'è
+            if si {
+                // piccola o vuota: il pizzico non la sveglia e non la ingrandisce (07:42)
+                guard zoomPossibile else { return }
+                Filo.condiviso.toccato(true, da: "pizzico")               // con le dita sopra le notifiche aspettano
+                ZoomTab.tocca(true)
+            } else {
+                Filo.condiviso.toccato(false, da: "pizzico")
+                pizzicoNo = false
+                if viva != nil { posaZoom() }                             // interrotto: resta dov'è
+            }
         }
         .modifier(NascitaFilo(fase: fase))
         .onAppear { withAnimation(.timingCurve(0.2, 0.8, 0.2, 1, duration: 0.3)) { fase = 1 } }
@@ -438,9 +450,14 @@ private struct SchedaFilo: View {
 extension SchedaFilo {
     /// Le dita: la misura nuova (ferma ai limiti); arrivata a un limite, il colpo e un lampo.
     fileprivate func seguiZoom(_ mag: CGFloat) {
-        if viva == nil { appoggio = (filo.scala, mag); limiteZoom = ZoomTab.limite(filo.scala, massimo: Self.zoomMassimo) }
+        if viva == nil {
+            guard !pizzicoNo else { return }
+            guard zoomPossibile else { pizzicoNo = true; return }
+            appoggio = (filo.scala, mag)
+            limiteZoom = ZoomTab.limite(filo.scala, massimo: Self.zoomMassimo)
+        }
         var a = appoggio
-        let s = ZoomTab.segui(&a, mag: mag, massimo: Self.zoomMassimo)
+        let s = ZoomTab.segui(&a, mag: mag, massimo: Self.zoomMassimo, prima: viva ?? filo.scala)
         appoggio = a
         viva = s
         let l = ZoomTab.limite(s, massimo: Self.zoomMassimo)

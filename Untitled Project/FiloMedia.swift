@@ -462,10 +462,14 @@ enum ZoomTab {
     /// La misura sotto le dita: mai oltre i limiti.
     static func limita(_ s: CGFloat, massimo: CGFloat) -> CGFloat { min(massimo, max(1, s)) }
 
-    /// Lasciata: resta lì; a un soffio da un limite, esattamente sul limite.
+    /// 07:42 (il signore: «quando la rimpicciolisco voglio che si senta bene con le dita e che scatti il tocco poco prima di tornare
+    /// alla misura piccola»): stringendo, sotto questa misura la tab scatta da sola alla misura di nascita, col colpo.
+    static let scattoPiccola: CGFloat = 1.06
+
+    /// Lasciata: resta lì; vicino a un limite, esattamente sul limite.
     static func posa(_ s: CGFloat, massimo: CGFloat) -> CGFloat {
         let v = limita(s, massimo: massimo)
-        return v < 1.02 ? 1 : (v > massimo - 0.02 ? massimo : v)
+        return v < scattoPiccola ? 1 : (v > massimo - 0.02 ? massimo : v)
     }
 
     /// -1 alla misura di nascita, 1 al massimo, 0 in mezzo: quando cambia verso un limite, il colpo.
@@ -473,9 +477,11 @@ enum ZoomTab {
 
     /// Il pizzico che continua: la misura nuova dalle dita. Fermo a un limite, si riparte da lì (stringendo dopo aver spinto oltre
     /// il massimo, la tab cala subito, senza un tratto morto).
-    static func segui(_ appoggio: inout (scala: CGFloat, mag: CGFloat), mag: CGFloat, massimo: CGFloat) -> CGFloat {
+    /// Stringendo (`prima` è la misura di un attimo fa) sotto `scattoPiccola` scatta a 1, e si riparte da lì.
+    static func segui(_ appoggio: inout (scala: CGFloat, mag: CGFloat), mag: CGFloat, massimo: CGFloat, prima: CGFloat) -> CGFloat {
         let grezza = appoggio.scala * mag / max(0.01, appoggio.mag)
-        let s = limita(grezza, massimo: massimo)
+        var s = limita(grezza, massimo: massimo)
+        if s < scattoPiccola, s < prima { s = 1 }
         if s != grezza { appoggio = (s, mag) }
         return s
     }

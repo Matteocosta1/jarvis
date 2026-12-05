@@ -538,6 +538,8 @@ struct StratoPagine: View {
     @State private var viva: CGFloat?
     @State private var appoggio: (scala: CGFloat, mag: CGFloat) = (1, 1)
     @State private var limiteZoom = 0
+    /// 07:42: questo pizzico è cominciato sulla tab piccola o senza pagine: fino a dita alzate non fa niente.
+    @State private var pizzicoNo = false
     @GestureState private var pizzica = false
     @State private var lampoZoom: Double = 0
     let voci: [PilaSezioni.Voce]
@@ -560,12 +562,12 @@ struct StratoPagine: View {
                 ZStack(alignment: .topLeading) {
                     Color.clear
                     if p.su {
-                        let misura = viva ?? p.scala
+                        let misura = zoomPossibile ? (viva ?? p.scala) : 1
                         TabPagineVista(p: p, voci: voci, icone: icone, apri: apri, chiudi: chiudi)
                             .frame(width: q.width, height: q.height)
                             .onGeometryChange(for: CGRect.self) { $0.frame(in: .global) } action: { p.rett = $0 }
                             // 5 dic: lo zoom a due dita, dall'angolo in alto a sinistra (come la tab alta dal suo)
-                            .overlay { if pizzica { VeloZoom(scala: misura, dentro: EdgeInsets(top: 4, leading: 4, bottom: 4, trailing: 4)) } }
+                            .overlay { if pizzica && viva != nil { VeloZoom(scala: misura, dentro: EdgeInsets(top: 4, leading: 4, bottom: 4, trailing: 4)) } }
                             .brightness(lampoZoom)
                             .scaleEffect(misura, anchor: .topLeading)
                             .simultaneousGesture(
@@ -608,16 +610,25 @@ struct StratoPagine: View {
         }
         .onChange(of: pizzica) { _, si in
             ZoomTab.pizzico(si)                                           // intanto i tocchi non aprono e non chiudono pagine
-            if si { ZoomTab.tocca(true) } else if viva != nil { posaZoom() }   // interrotto: resta dov'è
+            if si { if zoomPossibile { ZoomTab.tocca(true) } }
+            else { pizzicoNo = false; if viva != nil { posaZoom() } }    // interrotto: resta dov'è
         }
     }
 
     /// Le dita: la misura nuova (ferma ai limiti); arrivata a un limite, il colpo e un lampo (come la tab alta).
+    /// 07:42 (il signore): si ingrandisce solo aperta con le miniature del Cover Flow; piccola o senza pagine resta com'è.
+    private var zoomPossibile: Bool { p.su && !p.piccola && p.avvio == nil && !voci.isEmpty }
+
     private func seguiZoom(_ mag: CGFloat) {
         let massimo = p.zoomMassimo
-        if viva == nil { appoggio = (p.scala, mag); limiteZoom = ZoomTab.limite(p.scala, massimo: massimo) }
+        if viva == nil {
+            guard !pizzicoNo else { return }
+            guard zoomPossibile else { pizzicoNo = true; return }
+            appoggio = (p.scala, mag)
+            limiteZoom = ZoomTab.limite(p.scala, massimo: massimo)
+        }
         var a = appoggio
-        let s = ZoomTab.segui(&a, mag: mag, massimo: massimo)
+        let s = ZoomTab.segui(&a, mag: mag, massimo: massimo, prima: viva ?? p.scala)
         appoggio = a
         viva = s
         let l = ZoomTab.limite(s, massimo: massimo)
