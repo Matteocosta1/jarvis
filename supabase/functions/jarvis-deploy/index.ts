@@ -129,7 +129,7 @@ async function provaCervello(slug: string) {
     "Prova generale: che tempo farà domani a Milano? Una frase sola.",
     "Prova generale: guarda la scheda di Bea e dimmi solo quante date ci sono segnate.",
   ];
-  const esiti = await Promise.all(domande.map(async (q) => {
+  const una = async (q: string) => {
     try {
       const r = await fetch(`${BASE}/functions/v1/${slug}`, {
         method: "POST", signal: AbortSignal.timeout(70_000),
@@ -146,7 +146,10 @@ async function provaCervello(slug: string) {
     } catch (e) {
       return { ok: false, d: `${q.slice(16, 50)}… → ${(e as Error).message.slice(0, 120)}` };
     }
-  }));
+  };
+  // 5 dic: la prima domanda da sola prepara la cache di istruzioni e strumenti, le altre due dopo la rileggono. Insieme la
+  // preparavano tutte e tre da zero: 3 scritture da ~62.000 token a ogni pubblicazione (≈0,25 $ l'una), due buttate
+  const esiti = [await una(domande[0]), ...(await Promise.all(domande.slice(1).map(una)))];
   // 11 nov (#15): due prove del dialogo, oltre alle tre domande; 12 nov (P7): le prove del dialogo umano (le «avvisi» non fermano
   // la pubblicazione: un modello può sbagliare una volta un giudizio; le altre sì)
   const dialogo = await Promise.all([provaFinestraVecchia(slug), provaAnticipo(slug), provaBriefing(slug), provaSalutePronta(slug)]);
