@@ -5199,6 +5199,25 @@ function conCacheStoria(messaggi: any[]) {
   return out;
 }
 
+/// 5 dic (il signore: «preparalo con massima competenza»): il segno anche sull'ultimo pezzo della richiesta. In un turno con
+/// strumenti si fanno in media 2,65 chiamate e ognuna rimandava intero il messaggio del turno (~10.500 token: contesto, memoria,
+/// registro) per aggiungere in fondo ~500 token. Col segno la chiamata dopo rilegge dalla cache tutto fino a qui e paga solo il
+/// pezzo nuovo. Il testo che il modello legge resta identico. Va dopo conCacheStoria: la storia ha la precedenza, e se i 3 segni
+/// della conversazione sono già presi (foto di prima, foto di adesso, storia) qui non si aggiunge niente. Solo su un messaggio del
+/// signore (la sua frase o i risultati degli strumenti): dopo una ricerca web lunga («pause_turn») l'ultimo è di JARVIS e resta com'è.
+const SEGNABILI = new Set(["text", "image", "document", "tool_result"]);
+function conSegnoFinale(messaggi: any[]) {
+  let segni = 0;
+  for (const m of messaggi) if (Array.isArray(m?.content)) for (const b of m.content) if (b?.cache_control) segni++;
+  const m = messaggi.at(-1);
+  if (!m || m.role !== "user" || segni >= 3) return messaggi;
+  const blocchi: any[] = typeof m.content === "string" ? (m.content.trim() ? [{ type: "text", text: m.content }] : []) : m.content.map((b: any) => ({ ...b }));
+  const ultimo = blocchi.at(-1);
+  if (!ultimo || ultimo.cache_control || !SEGNABILI.has(ultimo.type) || (ultimo.type === "text" && !String(ultimo.text ?? "").trim())) return messaggi;
+  blocchi[blocchi.length - 1] = { ...ultimo, cache_control: { type: "ephemeral" } };
+  return [...messaggi.slice(0, -1), { ...m, content: blocchi }];
+}
+
 /// v155 (dialogo delle 9:43: «cosa stai facendo? È sbagliato… cosa stai facendo? È sbagliato…» tre volte nella stessa frase): il
 /// riconoscimento dell'iPhone, ripartendo a metà frase, a volte rimette davanti il pezzo già detto. Un blocco di almeno 5 parole che
 /// si ripete subito dopo (anche allungato) resta una volta sola, nella versione più lunga.
@@ -5500,7 +5519,7 @@ async function chiamaClaudeUnaVolta(messages: any[], modello: string, tools: any
   const fotoInsieme = Array.isArray(ultimoVero?.content) && ultimoVero.content.filter((b: any) => b?.type === "text" && ETICHETTA_FOTO.test(String(b.text))).length > 1;
   const sforzoTurno = (() => { const s0 = sforzo(modello, voceRapida); return s0 && fotoInsieme ? "medium" : s0; })();
   const corpo = (conSforzo: boolean) => JSON.stringify({
-    model: modello, max_tokens: 8000, stream: true, tools, messages: cacheSistema ? conCacheStoria(pulisci(messages)) : pulisci(messages),
+    model: modello, max_tokens: 8000, stream: true, tools, messages: cacheSistema ? conSegnoFinale(conCacheStoria(pulisci(messages))) : pulisci(messages),
     // 25 nov (approvato dal signore): la cache da 1 ora (scrittura a prezzo doppio) solo per il modello di tutti i giorni, che la rilegge
     // davvero. Il briefing già pronto (Haiku, un passaggio, una volta al giorno) la scriveva ogni volta senza rileggerla mai: niente
     // cache. Opus e Haiku con gli strumenti: la cache normale da 5 minuti (basta per i giri di strumenti dello stesso turno).

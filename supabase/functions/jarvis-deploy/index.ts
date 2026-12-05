@@ -75,6 +75,9 @@ Deno.serve(async (req) => {
     const esito = funzione === "jarvis" ? await provaCervello(`${funzione}-prova`) : await provaAccensione(`${funzione}-prova`);
     await togli(`${funzione}-prova`, token);   // la copia di prova non resta in giro, comunque sia andata
     if (!esito.ok) return json({ errore: "prova generale NON superata: la funzione vera resta quella di prima", prova: esito.dettagli, file: riassunto }, 409);
+    // 5 dic (il signore: «sarebbe bello poter testare su macchine virtuali e non proprio su JARVIS»): con ?solo_prova=1 ci si ferma
+    // alla copia, il JARVIS vero resta com'è. Se va bene, si pubblica la stessa impronta con ?salta_prova=1&sha=… (la prova non si paga due volte)
+    if (url.searchParams.get("solo_prova") === "1") return json({ ok: true, funzione, solo_prova: true, prova: esito.dettagli, file: riassunto });
   }
   const vera = await pubblica(funzione, files, token);
   if (!vera.ok) return json({ errore: `deploy ${vera.errore}` }, 502);
@@ -152,7 +155,7 @@ async function provaCervello(slug: string) {
   const esiti = [await una(domande[0]), ...(await Promise.all(domande.slice(1).map(una)))];
   // 11 nov (#15): due prove del dialogo, oltre alle tre domande; 12 nov (P7): le prove del dialogo umano (le «avvisi» non fermano
   // la pubblicazione: un modello può sbagliare una volta un giudizio; le altre sì)
-  const dialogo = await Promise.all([provaFinestraVecchia(slug), provaAnticipo(slug), provaBriefing(slug), provaSalutePronta(slug)]);
+  const dialogo = await Promise.all([provaFinestraVecchia(slug), provaAnticipo(slug), provaBriefing(slug), provaSalutePronta(slug), ...provaFoto(slug)]);
   const umano = await provaDialogo(slug);
   const tutte = [...esiti, ...dialogo, ...umano.filter((e) => e.bloccante)];
   const avvisi = umano.filter((e) => !e.bloccante);
@@ -221,6 +224,36 @@ async function provaSalutePronta(slug: string) {
     const testo = String(righe.find((x) => x?.t === "fine")?.testo ?? "").trim();
     return { ok: !!testo, d: `salute pronta (un passaggio) → ${testo.slice(0, 120) || "nessuna risposta"}` };
   } catch (e) { return { ok: false, d: `salute pronta → ${(e as Error).message.slice(0, 120)}` }; }
+}
+
+/// 5 dic (cervello 266, il segno di cache anche sull'ultimo pezzo della richiesta): Anthropic accetta al massimo 4 segni per chiamata e
+/// le foto ne usano uno ciascuna. Due prove arrivano proprio al tetto: una foto adesso (istruzioni, storia, foto, segno finale) e una foto
+/// di prima più una adesso (lì il segno finale non deve esserci). Se il conto dei segni sbaglia, Anthropic rifiuta e la prova lo vede.
+const FOTO_ROSSA = "/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAoHBwgHBgoICAgLCgoLDhgQDg0NDh0VFhEYIx8lJCIfIiEmKzcvJik0KSEiMEExNDk7Pj4+JS5ESUM8SDc9Pjv/2wBDAQoLCw4NDhwQEBw7KCIoOzs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozv/wAARCABAAEADASIAAhEBAxEB/8QAHwAAAQUBAQEBAQEAAAAAAAAAAAECAwQFBgcICQoL/8QAtRAAAgEDAwIEAwUFBAQAAAF9AQIDAAQRBRIhMUEGE1FhByJxFDKBkaEII0KxwRVS0fAkM2JyggkKFhcYGRolJicoKSo0NTY3ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc3R1dnd4eXqDhIWGh4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uHi4+Tl5ufo6erx8vP09fb3+Pn6/8QAHwEAAwEBAQEBAQEBAQAAAAAAAAECAwQFBgcICQoL/8QAtREAAgECBAQDBAcFBAQAAQJ3AAECAxEEBSExBhJBUQdhcRMiMoEIFEKRobHBCSMzUvAVYnLRChYkNOEl8RcYGRomJygpKjU2Nzg5OkNERUZHSElKU1RVVldYWVpjZGVmZ2hpanN0dXZ3eHl6goOEhYaHiImKkpOUlZaXmJmaoqOkpaanqKmqsrO0tba3uLm6wsPExcbHyMnK0tPU1dbX2Nna4uPk5ebn6Onq8vP09fb3+Pn6/9oADAMBAAIRAxEAPwDmaKKK8g/RAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigD//Z";
+const FOTO_BLU = "/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAoHBwgHBgoICAgLCgoLDhgQDg0NDh0VFhEYIx8lJCIfIiEmKzcvJik0KSEiMEExNDk7Pj4+JS5ESUM8SDc9Pjv/2wBDAQoLCw4NDhwQEBw7KCIoOzs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozv/wAARCABAAEADASIAAhEBAxEB/8QAHwAAAQUBAQEBAQEAAAAAAAAAAAECAwQFBgcICQoL/8QAtRAAAgEDAwIEAwUFBAQAAAF9AQIDAAQRBRIhMUEGE1FhByJxFDKBkaEII0KxwRVS0fAkM2JyggkKFhcYGRolJicoKSo0NTY3ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc3R1dnd4eXqDhIWGh4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uHi4+Tl5ufo6erx8vP09fb3+Pn6/8QAHwEAAwEBAQEBAQEBAQAAAAAAAAECAwQFBgcICQoL/8QAtREAAgECBAQDBAcFBAQAAQJ3AAECAxEEBSExBhJBUQdhcRMiMoEIFEKRobHBCSMzUvAVYnLRChYkNOEl8RcYGRomJygpKjU2Nzg5OkNERUZHSElKU1RVVldYWVpjZGVmZ2hpanN0dXZ3eHl6goOEhYaHiImKkpOUlZaXmJmaoqOkpaanqKmqsrO0tba3uLm6wsPExcbHyMnK0tPU1dbX2Nna4uPk5ebn6Onq8vP09fb3+Pn6/9oADAMBAAIRAxEAPwDjqKKK+8PKCiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKAP//Z";
+function provaFoto(slug: string) {
+  const ora = Date.now();
+  const caso = async (nome: string, corpo: Record<string, unknown>) => {
+    try {
+      const righe = await chiedi(slug, corpo);
+      const errore = righe.find((x) => x?.t === "errore");
+      if (errore) return { ok: false, d: `${nome} → errore: ${String(errore.tecnico ?? errore.d).slice(0, 120)}` };
+      const testo = String(righe.find((x) => x?.t === "fine")?.testo ?? "").trim();
+      return { ok: !!testo, d: `${nome} → ${testo.slice(0, 120) || "nessuna risposta"}` };
+    } catch (e) { return { ok: false, d: `${nome} → ${(e as Error).message.slice(0, 120)}` }; }
+  };
+  return [
+    caso("foto adesso", { immagine: FOTO_BLU, messaggi: [
+      { role: "user", content: "Prova generale: che ore sono? Una frase.", quando: ora - 60_000 },
+      { role: "assistant", content: "È sera, Sir.", quando: ora - 55_000 },
+      { role: "user", content: "Prova generale: di che colore è questa foto? Una parola.", quando: ora },
+    ] }),
+    caso("foto di prima e foto adesso", { immagine: FOTO_BLU, foto_storia: { indice: 0, immagini: [FOTO_ROSSA] }, messaggi: [
+      { role: "user", content: "Prova generale: guarda questa foto.", quando: ora - 60_000 },
+      { role: "assistant", content: "Vedo un quadrato rosso.", quando: ora - 55_000 },
+      { role: "user", content: "Prova generale: di che colore è la foto di adesso? Una parola.", quando: ora },
+    ] }),
+  ];
 }
 
 /// La risposta anticipata: con uno strumento si ferma («sospeso»), poi l'app la fa ripartire (continua con «esegui») e arriva in fondo.

@@ -574,6 +574,17 @@ Cervello **v139** (commit 784a26a, impronta 6ac92616…) poi **v140** (Gemini pr
   - l'ingresso fuori cache è il messaggio del turno ([Contesto], [Memoria] con ~104 fatti ≈ 14.000 caratteri, registro, filo), rimandato a ogni giro di strumenti (2,65 chiamate a frase).
   - Proposta da approvare: la memoria in un blocco in cache (≈4 $ al giorno, stima).
 - Test B e C (22:03–22:05): 7 frasi su 7 sul modello giusto; Opus con la cache scritta una volta e riletta; costo 1,38 $.
+- 22:20 · la memoria nelle istruzioni NON si fa (il signore: «analizziamo bene se ne vale davvero la pena, JARVIS oggi costa ma funziona molto bene»):
+  - netto ≈3 $/giorno, perché ogni fatto nuovo (35 al giorno) fa riscrivere memoria e conversazione;
+  - rischio sul modo in cui legge i fatti.
+- Al suo posto, nello stesso 266 (il signore: «preparalo con massima competenza»), **il segno di cache anche sull'ultimo pezzo della richiesta** (`conSegnoFinale`, dopo `conCacheStoria`):
+  - la chiamata dopo, nello stesso turno, rilegge dalla cache il messaggio del turno (~10.500 token) e paga solo il pezzo nuovo (in media 495 token); il testo che il modello legge è identico;
+  - contato sulle chiamate vere 29 nov–5 dic: ingresso fuori cache 76,81 $ → 48,19 $ (−28,6 $ a settimana, ≈4 $ al giorno), già tolto il prezzo un po' più alto della prima chiamata;
+  - si mette solo su un messaggio del signore (frase o risultati degli strumenti), mai dopo un «pause_turn», e solo se nella conversazione ci sono meno di 3 segni (tetto di Anthropic: 4 con le istruzioni);
+  - banco senza rete (`/tmp/banco266/segni.mjs`, le funzioni prese dal cervello vero): 10 casi su 10 giusti (senza strumenti, 2° e 3° giro, prima frase del giorno, foto adesso, foto di prima più foto adesso, pause_turn, frase vuota), mai più di 4 segni, testo sempre identico; tipi senza errori nuovi.
+- jarvis-deploy, il banco sulla copia («macchina virtuale», il signore: «sarebbe bello poter testare su macchine virtuali e non proprio su JARVIS»):
+  - con `?solo_prova=1` la prova generale gira sulla copia e si ferma lì, il JARVIS vero resta com'è; se va bene, si pubblica la stessa impronta con `?salta_prova=1&sha=…` e la prova non si paga due volte;
+  - due prove nuove con le foto, proprio al tetto dei 4 segni: «foto adesso» e «foto di prima più foto adesso»; due foto da 64×64, ≈0,03 $ l'una.
 
 ## 5 dic, 22:00 · 14.0 (15) · LA RICERCA CON LA DATA (test delle 21:54, il signore 21:56: «prepara la build 15… se no non se ne esce… massima competenza»)
 - Test: «trovami le foto del mio pezzo di novembre» → foto_cerca con descrizione e tutto novembre → 0 foto; «la foto del treno coi graffiti» → prima l'8 novembre (dal ricordo) → 0, poi tutto il rullino → 12. JARVIS ha concluso «forse non è mai stato salvato nel rullino», sbagliato: la foto dell'8 novembre 15:57 col treno c'è (trovata e descritta alle 10:12).
