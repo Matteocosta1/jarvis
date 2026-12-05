@@ -592,6 +592,8 @@ Cervello **v139** (commit 784a26a, impronta 6ac92616…) poi **v140** (Gemini pr
   - «foto di prima più foto adesso»: il segno finale non c'è (8.276 token fuori cache, come previsto dal tetto);
   - nelle frasi di una chiamata sola il messaggio del turno (~8.000 token) si scrive a 1,25×: ≈0,004 $ in più, già nel conto;
   - prova generale ≈0,89 $ contro ≈1,33 $ del 265.
+- 22:33 · **PUBBLICATO** (il signore 22:32: «proviamo, al massimo possiamo tornare subito indietro»): **versione 266**, commit 314112f, impronta bc21973d… (la stessa del banco), prova saltata, 0 $.
+- Per tornare al 265: `?funzione=jarvis&da=github&salta_prova=1&ref=c5dd7ae8836b0c081873574ce2403d075511ba36&sha=ecbc841d49eb14438909931d47d70e4e35aee5ed06bbd2e654ff04042cc2d8b3` (0 $, un minuto).
 
 ## 5 dic, 22:00 · 14.0 (15) · LA RICERCA CON LA DATA (test delle 21:54, il signore 21:56: «prepara la build 15… se no non se ne esce… massima competenza»)
 - Test: «trovami le foto del mio pezzo di novembre» → foto_cerca con descrizione e tutto novembre → 0 foto; «la foto del treno coi graffiti» → prima l'8 novembre (dal ricordo) → 0, poi tutto il rullino → 12. JARVIS ha concluso «forse non è mai stato salvato nel rullino», sbagliato: la foto dell'8 novembre 15:57 col treno c'è (trovata e descritta alle 10:12).
