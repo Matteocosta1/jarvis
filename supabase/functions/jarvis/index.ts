@@ -5264,11 +5264,15 @@ const GIA_FATTO = /\b(?:hai|ha|abbiamo|avete|hanno)\s+(?:gia\s+|già\s+|bene\s+)
 const OPUS_SU_RICHIESTA = new RegExp([
   // v214 (2 dic): «analisi» e «confronto» da soli non chiedono di ragionare («un'ottima analisi», «da questa analisi», «a confronto»):
   // Opus solo per la richiesta vera («fammi un'analisi», «fai un confronto», «confronto tra», «confronta», «confrontiamoci»)
-  "\\b(pensaci bene|pensa bene|ragiona|ragionaci|ragionamento|analizz|valuta|approfondisc|nel dettaglio|nei dettagli|spiegami bene|spiegamelo bene)",
+  // 5 dic: come «codice», queste parole mandano su Opus solo quando lui chiede di farlo. Prima «un ottimo ragionamento», «per analizzarti»,
+  // «i video da analizzare», «torna da valutare» finivano su Opus (6 frasi su 10 in 4 giorni, 0,4–1,3 $ l'una)
+  "\\b(pensaci bene|pensa bene|ragionaci|ragiona bene|ragioniamo(?:ci)?|nel dettaglio|nei dettagli|spiegami bene|spiegamelo bene)",
+  "\\banalizz(?:a(?:mi|lo|la|li|le|melo|mela|meli)?|iamo(?:lo|la|li|le)?)\\b|\\b(?:puoi|potresti|riesci a|devi)\\s+(?:me\\s+)?(?:lo\\s+|la\\s+|li\\s+|le\\s+)?analizzar\\w*|\\b(?:voglio|vorrei) che\\s+(?:tu\\s+)?(?:me\\s+)?(?:lo\\s+|la\\s+|li\\s+|le\\s+)?analizz\\w*",
+  "(?<!la )\\bvaluta(?:mi|lo|la|li|le)?\\b|\\bvalutiamo\\w*|\\bapprofond(?:isci|iamo)\\w*",
   "\\b(?:fa(?:mmi|i|ccia|cciamo)|fare|serve|voglio|vorrei|prepara(?:mi)?)\\s+(?:un['’ ]\\s*|una |l['’ ]\\s*)?(?:analisi|confronto)\\b",
   "\\bconfronto (?:tra|fra)\\b",
   "\\bconfront(?:a|ami|are|ate|iamo|iamoci|ando)\\b",
-  "\\b(strategi|pianific|progetta|business plan|pro e contro|conviene di piu|cosa conviene)",
+  "\\b(strategi|pianific|progettami|progettiamo|business plan|pro e contro|conviene di piu|cosa conviene)|\\bprogetta\\b",
   "\\b(scrivi|scrivimi|prepara|preparami|redigi|stendi|componi)\\b.{0,30}\\b(mail|email|e-mail|lettera|proposta|post|relazione|testo|contratto|preventivo|messaggio lungo|discorso|presentazione)",
   "\\b(script|bug|funzione javascript|query sql)\\b",
   // 5 dic: «codice» da solo non chiede di lavorarci («è lo stesso codice dei tuoi occhi» finiva su Opus): serve l'invito a farlo
