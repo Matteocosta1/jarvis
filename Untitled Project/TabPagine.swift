@@ -737,6 +737,7 @@ private struct TabPagineVista: View {
         })
         // tenuta premuta (0,45 s, il dito fermo): si fissa ◆ / si sgancia
         .simultaneousGesture(LongPressGesture(minimumDuration: 0.45, maximumDistance: 10).onEnded { _ in
+            guard !ZoomTab.tocchiFermi else { return }                    // 5 dic: due dita ferme prima del pizzico non fissano
             withAnimation(.timingCurve(0.2, 0.8, 0.2, 1, duration: 0.22)) { p.fissaOSgancia() }
         })
         .allowsHitTesting(p.avvio == nil && p.chiusura == nil)
@@ -914,6 +915,8 @@ private struct TabPagineVista: View {
 
     private func fineTesta(_ v: DragGesture.Value) {
         guard !p.piccola, v.translation.width < 0, TabPagineVista.deciso(v) else { return }
+        // 5 dic (video delle 08:32: pizzicando la tab grande, il dito che va a sinistra la mandava via): col pizzico non chiude
+        guard !ZoomTab.tocchiFermi else { return }
         p.chiudi(muto: false)
     }
 

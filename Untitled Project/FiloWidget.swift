@@ -367,6 +367,7 @@ private struct SchedaFilo: View {
             .allowsHitTesting(false)
         }
         .onGeometryChange(for: CGRect.self) { $0.frame(in: .global) } action: { filo.rettScheda = $0 }
+        .onChange(of: scalaViva, initial: true) { _, s in filo.scalaVista = s }   // la misura dentro rettScheda (che è già ingrandita)
         .onChange(of: fondoVoluto, initial: true) { _, nuovo in
             // il fondo riparte da dove si trova adesso verso il nuovo valore (anche a metà di un cambio)
             let p = min(1, max(0, Date().timeIntervalSince(scuro.t0) / 0.35))
@@ -742,7 +743,9 @@ struct TastiTab: View {
     }
 
     private func tasto(_ nome: String, azione: @escaping () -> Void, segno: @escaping (inout Path) -> Void) -> some View {
-        Button(action: azione) {
+        // 5 dic (video delle 08:32: pizzicando la tab bassa grande, un dito cadeva sul «riduci» e la tab tornava piccola): mentre due
+        // dita pizzicano, e mezzo secondo dopo, i tre tasti delle tab non fanno niente
+        Button(action: { if !ZoomTab.tocchiFermi { azione() } }) {
             let k = lato * 10 / 16 / 12                                   // il disegno (12 unità) è 10 punti nel tasto da 16
             Canvas { gc, size in
                 var p = Path()

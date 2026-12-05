@@ -143,6 +143,8 @@ final class Filo: ObservableObject {
     private var riposa: Task<Void, Never>?
     /// Dove sta la scheda sullo schermo (coordinate della finestra): un tocco fuori la manda in secondo piano.
     var rettScheda: CGRect = .zero
+    /// 5 dic: la misura con cui la tab si vede adesso (rettScheda è già ingrandita: divisa per questa torna quella di nascita).
+    var scalaVista: CGFloat = 1
     /// 13.7: dove stanno i tre tasti (chiudi, riduci, apri): il dito lì non sveglia la tab (se no da piccola si aprirebbe sotto il
     /// dito e il tasto non arriverebbe), come il mockup.
     var rettTasti: CGRect = .zero

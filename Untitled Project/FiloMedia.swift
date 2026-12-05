@@ -452,9 +452,10 @@ enum ZoomTab {
         // 5 dic (il signore, 06:23: «i conflitti coi comandi touch di entrambe»): con la tab bassa aperta la alta cresce fino a
         // toccarla e non oltre, così le due tab non si coprono mai (sotto quella alta la bassa non si potrebbe toccare)
         let f = Filo.condiviso.rettScheda, p = Pagine.condivisa
-        if p.su, f.height > 0 {
+        let alta = f.height / max(1, Filo.condiviso.scalaVista)          // l'altezza di nascita (rettScheda è già ingrandita)
+        if p.su, alta > 0 {
             let q = p.posto()
-            if q.height > 0, q.minY > f.minY { m = min(m, max(1, (q.minY - 8 - f.minY) / f.height)) }
+            if q.height > 0, q.minY > f.minY { m = min(m, max(1, (q.minY - 8 - f.minY) / alta)) }
         }
         return m
     }
