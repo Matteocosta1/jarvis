@@ -558,9 +558,7 @@ struct VistaFotoScheda: View {
     @State private var quandoRisultati = Date.distantPast
     @State private var apertaIl = Date()
     // 5 dic · RICERCA in tutto il rullino: la frase tradotta da Apple per l'indice nuovo (descrizioni), e di quale frase è
-    @State private var tradotta: String?
-    @State private var tradottaDi = ""
-    @State private var nonTradotta = ""
+    @State private var traduzione: TraduzioneRicerca?
     @Environment(\.accessibilityReduceMotion) private var riduci
     @Environment(\.sezioneDietro) private var dietro    // dietro (MARK XI) la rilettura delle foto si ferma
 
@@ -650,14 +648,12 @@ struct VistaFotoScheda: View {
             }
         }
         // la ricerca si ripete mentre l'analisi della galleria va avanti (ogni 400 foto): escono anche le foto appena analizzate
-        .task(id: "\(periodo.rawValue)|\(cerca)|\(cerca.isEmpty ? 0 : analisi.passo)|\(cerca.isEmpty ? -1 : analisi.passoClip)|\(tradottaDi)|\(tradotta ?? "")|\(nonTradotta)|\(analisi.clip.pronto)") {
+        .task(id: "\(periodo.rawValue)|\(cerca)|\(cerca.isEmpty ? 0 : analisi.passo)|\(cerca.isEmpty ? -1 : analisi.passoClip)|\(traduzione?.it ?? "")|\(traduzione?.en ?? "-")|\(analisi.clip.pronto)") {
             try? await Task.sleep(for: .milliseconds(cerca.isEmpty ? 0 : 450))
             if !Task.isCancelled { await carica() }
         }
         // 5 dic: una descrizione («treno coi graffiti di notte») va all'indice nuovo in inglese: la traduce Apple, sul telefono
-        .modifier(TraduciRicerca(testo: daTradurre) { it, en in
-            if let en, !en.isEmpty { tradotta = en; tradottaDi = it } else { nonTradotta = it }
-        })
+        .modifier(TraduciRicerca(testo: daTradurre, risultato: $traduzione))
         .onChange(of: analisi.clip.fase) { prima, adesso in
             if prima == .indice && adesso == .completo && pannello { Suoni.fatto() }    // l'indice nuovo finito, davanti a lui
         }
@@ -748,7 +744,7 @@ struct VistaFotoScheda: View {
         let frase = daTradurre
         var inglese: String?
         if !frase.isEmpty && analisi.clip.pronto {
-            if tradottaDi == frase { inglese = tradotta } else if TraduciRicerca.disponibile && nonTradotta != frase { return }
+            if let t = traduzione, t.it == frase { inglese = t.en } else if TraduciRicerca.disponibile { return }   // en nil: il dizionario
         }
         let esito = await FotoLocali.cercaTesto(c, da: da, a: a, quante: c.isEmpty ? 120 : 300, inglese: inglese)
         guard !Task.isCancelled else { return }                        // un'altra ricerca è già partita

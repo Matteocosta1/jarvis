@@ -86,7 +86,7 @@ actor IndiceClip {
         guard lavoro == nil, fraPoco == nil else { return }
         fraPoco = Task(priority: .utility) {
             try? await Task.sleep(for: .seconds(20))
-            await self.avviaDaAttesa()
+            self.avviaDaAttesa()                 // il compito è dell'indice: la chiamata è diretta
         }
     }
 
