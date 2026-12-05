@@ -439,10 +439,10 @@ nonisolated struct VisoreFilo: Identifiable {
 
 /// La misura delle tab col pizzico. Il signore (5 dic, 06:20): «che si allarghi, ma a una certa si fermi: quando arrivi al punto
 /// massimo senti il feedback e si ferma; la pinzi indietro e altro feedback alla dimensione in cui si è aperta». Segue le dita tra
-/// la misura di nascita (1) e 1,4 (meno se lo schermo è stretto); ai due limiti si ferma con un colpo; lasciata resta dove l'ha
+/// la misura di nascita (1) e 1,5 (08:39; meno se lo schermo è stretto); ai due limiti si ferma con un colpo; lasciata resta dove l'ha
 /// lasciata il dito (issue 34). Niente elastico oltre i limiti.
 enum ZoomTab {
-    static let grande: CGFloat = 1.4
+    static let grande: CGFloat = 1.5                                  // 08:39 (il signore): 1,5 tutte e due
     /// La molla di iOS (risposta 0,36 s, smorzamento 0,8): un filo di rimbalzo e poi ferma, come lo zoom delle Foto.
     static let molla = Animation.spring(response: 0.36, dampingFraction: 0.8)
     /// La misura grande della tab alta che resta tutta nello schermo (212 punti di tab, 10 di margine per lato).

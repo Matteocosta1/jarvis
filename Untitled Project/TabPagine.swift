@@ -98,7 +98,7 @@ final class Pagine: ObservableObject {
     @Published private(set) var su = false
     @Published private(set) var piccola = false
     /// 5 dic · ZOOM A DUE DITA (il signore, 05:14: «anche su quella bassa ha senso, così scelgo meglio le pagine da chiudere, e il
-    /// Cover Flow è più visibile e cool»; 06:20: «si ingrandisce un po', il giusto»): la misura della tab (1 la sua, fino a 1,4); resta
+    /// Cover Flow è più visibile e cool»; 06:20: «si ingrandisce un po', il giusto»): la misura della tab (1 la sua, fino a 1,5); resta
     /// finché lui non la cambia.
     @Published var scala: CGFloat = 1
 

@@ -105,7 +105,7 @@ final class Filo: ObservableObject {
     var daParte = false
     /// Dove finiscono le icone di sistema in alto (in punti, sullo schermo): FILO sta subito sotto.
     @Published var sottoIcone: CGFloat = 0
-    /// 5 dic · ZOOM A DUE DITA (il signore, 05:10–06:20): la misura della tab (1 la sua, fino a 1,4); resta finché lui non la cambia.
+    /// 5 dic · ZOOM A DUE DITA (il signore, 05:10–08:39): la misura della tab (1 la sua, fino a 1,5); resta finché lui non la cambia.
     @Published var scala: CGFloat = 1
     /// 5 dic: il visore a tutto schermo delle foto e dei video nella tab (un tocco; a voce «aprila», «la seconda»). Il signore
     /// (06:20: «quando esco, la tab deve rimanere come l'ho trovata»): mentre il visore è aperto la tab è come tenuta col dito (non si
