@@ -235,8 +235,10 @@ private struct SchedaFilo: View {
     @State private var dx: CGFloat = 0
     @State private var fase: Double = 0     // la nascita (0 → 1)
     @GestureState private var trascina = false   // il dito trascina sulla scheda (torna falso da solo anche se il gesto si interrompe)
-    // 5 dic · ZOOM A DUE DITA: il pizzico di adesso (sopra la misura scelta), se le dita ci sono, il lampo quando scatta
-    @State private var pizzico: CGFloat = 1
+    // 5 dic · ZOOM A DUE DITA: la misura sotto le dita (nil: niente pizzico), da dove riparte, il limite toccato, il lampo al limite
+    @State private var viva: CGFloat?
+    @State private var appoggio: (scala: CGFloat, mag: CGFloat) = (1, 1)
+    @State private var limiteZoom = 0
     @GestureState private var pizzica = false
     @State private var lampoZoom: Double = 0
 
@@ -246,8 +248,8 @@ private struct SchedaFilo: View {
     static let altezzaConFoto: CGFloat = 268
     /// 5 dic: la misura grande dello zoom, che resta tutta nello schermo (10 punti di margine per lato).
     static var zoomMassimo: CGFloat { ZoomTab.massimoAlta }
-    /// La misura che si vede adesso: quella scelta per il pizzico in corso, con l'elastico oltre i limiti.
-    private var scalaViva: CGFloat { ZoomTab.elastico(filo.scala * pizzico, massimo: Self.zoomMassimo) }
+    /// La misura che si vede adesso: quella sotto le dita, o quella lasciata.
+    private var scalaViva: CGFloat { viva ?? filo.scala }
 
     /// Quanto è pieno il fondo scuro. 13.7 (il signore, 22 nov 01:04: «la trasparenza dinamica: piccola 55 %, aperta 60 %»): uguale
     /// sulla schermata di JARVIS e sopra una sezione, con il vetro sfocato dietro (prima 0,93 su JARVIS; 0,88 / 0,5 sopra una sezione).
@@ -255,7 +257,7 @@ private struct SchedaFilo: View {
     /// dinamica la fa il fondo, come le pagine della PILA: sopra una sezione, a fuoco, quasi pieno (70 %, TintaTab.vetroDavanti, come la pagina davanti), così
     /// si legge; in secondo piano e sulla schermata di JARVIS trasparente (50 %, piccola 45 %).
     private var fondoVoluto: Double {
-        if filo.scala * pizzico > 1.05 { return TintaTab.vetroDavanti }        // 5 dic: grande è un ologramma davanti (70 %): sotto non si legge
+        if scalaViva > 1.05 { return TintaTab.vetroDavanti }        // 5 dic: grande è un ologramma davanti (70 %): sotto non si legge
         return vetro && filo.fuoco ? TintaTab.vetroDavanti : (filo.fuoco ? TintaTab.vetroAperta : TintaTab.vetroPiccola)
     }
 
@@ -378,9 +380,12 @@ private struct SchedaFilo: View {
             DragGesture(minimumDistance: 20)
                 .updating($trascina) { _, stato, _ in stato = true }
                 .onChanged { v in
+                    if ZoomTab.tocchiFermi { dx = 0; return }                   // 5 dic: col pizzico la tab non scivola
                     if v.translation.width > 0, v.translation.width > abs(v.translation.height) * 2.5 { dx = v.translation.width }
                 }
                 .onEnded { v in
+                    // 5 dic: un dito del pizzico che va a destra non la manda via
+                    if ZoomTab.tocchiFermi { withAnimation(.easeOut(duration: 0.2)) { dx = 0 }; return }
                     // 14 nov: basta anche un colpo veloce verso destra (corto ma lanciato), come le notifiche di iOS
                     let lanciata = v.translation.width > 30 && v.predictedEndTranslation.width > 170
                     if v.translation.width > 80 || lanciata, v.translation.width > abs(v.translation.height) * 2.5 {
@@ -402,21 +407,25 @@ private struct SchedaFilo: View {
             Filo.condiviso.toccato(v, da: "trascina")                     // finito (o interrotto): altri 2,8 secondi
             if !v, dx != 0 { withAnimation(.easeOut(duration: 0.2)) { dx = 0 } }
         }
-        // 5 dic · ZOOM A DUE DITA (il signore, 05:10–05:16: «sempre in modo olografico, sempre cool», «super fluido in stile Apple»,
-        // stretta «torna alla sua reale misura»): la tab e quello che c'è dentro crescono dall'angolo in alto a destra seguendo le dita;
-        // intanto la griglia olografica e la scala; lasciata, la molla di iOS alla misura più vicina (1× o 1,6×) col lampo
+        // 5 dic · ZOOM A DUE DITA (il signore, 05:10–05:16: «sempre in modo olografico, sempre cool», «super fluido in stile Apple»;
+        // 06:20: «a una certa si fermi», il colpo al massimo e alla misura di nascita): la tab e quello che c'è dentro crescono
+        // dall'angolo in alto a destra seguendo le dita, tra 1 e 1,4; intanto la griglia olografica e la scala; lasciata resta lì
+        // 06:20 (il signore: «le trasparenze si confondono con quello che c'è sotto»): tutta la scheda prende il dito, anche dove è
+        // trasparente
+        .contentShape(Rectangle())
         .overlay { if pizzica { VeloZoom(scala: scalaViva) } }
         .brightness(lampoZoom)
         .scaleEffect(scalaViva, anchor: .topTrailing)
         .simultaneousGesture(
             MagnifyGesture(minimumScaleDelta: 0.01)
                 .updating($pizzica) { _, stato, _ in stato = true }
-                .onChanged { v in pizzico = v.magnification }
-                .onEnded { v in scattaZoom(velocita: v.velocity) }
+                .onChanged { v in seguiZoom(v.magnification) }
+                .onEnded { _ in posaZoom() }
         )
         .onChange(of: pizzica) { _, si in
             Filo.condiviso.toccato(si, da: "pizzico")                    // con le dita sopra le notifiche aspettano
-            if si { ZoomTab.tocca(true) } else if pizzico != 1 { scattaZoom(velocita: 0) }   // interrotto: scatta lo stesso
+            ZoomTab.pizzico(si)                                           // intanto i tocchi non aprono niente
+            if si { ZoomTab.tocca(true) } else if viva != nil { posaZoom() }   // interrotto: resta dov'è
         }
         .modifier(NascitaFilo(fase: fase))
         .onAppear { withAnimation(.timingCurve(0.2, 0.8, 0.2, 1, duration: 0.3)) { fase = 1 } }
@@ -427,16 +436,30 @@ private struct SchedaFilo: View {
 }
 
 extension SchedaFilo {
-    /// Lasciata: la misura più vicina (anche secondo la velocità delle dita), con la molla di iOS, un lampo e un colpo.
-    fileprivate func scattaZoom(velocita: CGFloat) {
-        let m = ZoomTab.scatto(scalaViva, velocita: velocita, massimo: Self.zoomMassimo)
+    /// Le dita: la misura nuova (ferma ai limiti); arrivata a un limite, il colpo e un lampo.
+    fileprivate func seguiZoom(_ mag: CGFloat) {
+        if viva == nil { appoggio = (filo.scala, mag); limiteZoom = ZoomTab.limite(filo.scala, massimo: Self.zoomMassimo) }
+        var a = appoggio
+        let s = ZoomTab.segui(&a, mag: mag, massimo: Self.zoomMassimo)
+        appoggio = a
+        viva = s
+        let l = ZoomTab.limite(s, massimo: Self.zoomMassimo)
+        guard l != limiteZoom else { return }
+        limiteZoom = l
+        if l != 0 {
+            ZoomTab.tocca(false)
+            lampoZoom = 0.35
+            withAnimation(.easeOut(duration: 0.42)) { lampoZoom = 0 }
+        }
+    }
+
+    /// Lasciata: resta dove l'ha lasciata il dito (a un soffio da un limite, sul limite, con la molla).
+    fileprivate func posaZoom() {
+        let m = ZoomTab.posa(scalaViva, massimo: Self.zoomMassimo)
         withAnimation(ZoomTab.molla) {
             filo.scala = m
-            pizzico = 1
+            viva = nil
         }
-        ZoomTab.tocca(false)
-        lampoZoom = 0.35
-        withAnimation(.easeOut(duration: 0.42)) { lampoZoom = 0 }
     }
 }
 
@@ -530,6 +553,7 @@ private struct ArgomentoVista: View {
         .simultaneousGesture(
             LongPressGesture(minimumDuration: 0.45)
                 .onEnded { _ in
+                    guard !ZoomTab.tocchiFermi else { return }                  // 5 dic: due dita ferme prima del pizzico non fissano
                     Aptica.tabFissa(!a.fisso)                                   // 14 nov: fissata un colpo pieno, sganciata la selezione
                     withAnimation(.timingCurve(0.2, 0.8, 0.2, 1, duration: 0.22)) { Filo.condiviso.fissaArgomento(a.nome) }
                 }
@@ -542,6 +566,7 @@ private struct ArgomentoVista: View {
                     let dx = v.translation.width, dy = abs(v.translation.height)
                     let svelto = -v.predictedEndTranslation.width > 170                 // circa 0,35 punti al millisecondo
                     guard dx < -40, -dx > dy * 2, -dx > 70 || svelto else { return }
+                    guard !ZoomTab.tocchiFermi else { return }                  // 5 dic: un dito del pizzico che va a sinistra non chiude
                     chiudiASinistra()
                 }
         )
@@ -556,6 +581,10 @@ private struct ArgomentoVista: View {
         Button {
             guard !Filo.condiviso.consumaSveglia() else { return }       // era compatta: il tocco l'ha solo riaperta
             guard !Filo.condiviso.consumaFissa() else { return }         // 21 nov: la pressione lunga ha appena fissato
+            guard !ZoomTab.tocchiFermi else { return }                    // 5 dic: il dito che si alza dal pizzico non apre la sezione
+            // 5 dic (il signore, 06:11: «spesso si apre FOTO»; scelta delle 06:12: «solo le foto si toccano»): la riga sopra le foto
+            // non apre FOTO; si toccano le foto (il visore). FOTO si apre a voce o dalla sua icona
+            guard r.media.isEmpty else { return }
             if let s = r.sezione { Suoni.tocco(); Regia.condivisa.porta(s) }
         } label: {
             HStack(alignment: .firstTextBaseline, spacing: 8) {
@@ -604,7 +633,7 @@ private struct ArgomentoVista: View {
             .contentShape(Rectangle())
         }
         .buttonStyle(.plain)
-        .accessibilityHint(r.sezione == nil ? "" : "Apre \(r.sezione ?? "")")
+        .accessibilityHint(r.sezione == nil || !r.media.isEmpty ? "" : "Apre \(r.sezione ?? "")")
     }
 
     private func accendi() {

@@ -2194,6 +2194,10 @@ final class Jarvis: NSObject, ObservableObject {
         dopoAspetta = .no
         ultimaFraseAVoce = fraseAVoce                 // vuota se la domanda è scritta: si imparano solo le frasi dette a voce
         fraseAVoce = ""
+        // 5 dic: la frase va agli strumenti (le foto nella tab solo se la chiede: «…aprimela nella tab»); da qui «aprila» e «la
+        // seconda» senza «foto» non sono più per le foto della tab (potrebbero voler dire altro)
+        strumenti.fraseInCorso = testoGrezzo
+        Filo.condiviso.nuovaRichiesta()
         // idea A e B (25 ott): la frase detta a voce lo dice al cervello (sforzo di Opus, un solo JARVIS risponde)
         let fineVoce: Date? = ultimaFraseAVoce.isEmpty ? nil : (fineFraseVoce ?? Date())
         fineFraseVoce = nil

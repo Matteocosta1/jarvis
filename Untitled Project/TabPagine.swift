@@ -98,7 +98,8 @@ final class Pagine: ObservableObject {
     @Published private(set) var su = false
     @Published private(set) var piccola = false
     /// 5 dic · ZOOM A DUE DITA (il signore, 05:14: «anche su quella bassa ha senso, così scelgo meglio le pagine da chiudere, e il
-    /// Cover Flow è più visibile e cool»): la misura della tab (1 la sua, fino a 1,6); resta finché lui non la cambia.
+    /// Cover Flow è più visibile e cool»; 06:20: «si ingrandisce un po', il giusto»): la misura della tab (1 la sua, fino a 1,4); resta
+    /// finché lui non la cambia.
     @Published var scala: CGFloat = 1
 
     /// La misura grande che resta tutta nello schermo (cresce dall'angolo in alto a sinistra: a destra e in basso c'è il limite).
@@ -106,7 +107,54 @@ final class Pagine: ObservableObject {
         let q = posto()
         let w = FasciaAlta.finestra?.bounds.width ?? 390, h = FasciaAlta.finestra?.bounds.height ?? 844
         guard q.width > 0, q.height > 0 else { return 1 }
-        return min(1.72, max(1, min((w - q.minX - 10) / q.width, (h - q.minY - 90) / q.height)))
+        return min(ZoomTab.grande, max(1, min((w - q.minX - 10) / q.width, (h - q.minY - 90) / q.height)))
+    }
+
+    /// 5 dic · per la voce («pagina dopo», «apri questa pagina», «chiudi questa pagina»): le pagine nell'ordine delle carte, l'ultima
+    /// stata davanti e come aprirne o chiuderne una. Li mette lo strato (StratoPagine).
+    var ordine: [UUID] = []
+    var indiceUltima = 0
+    var apriPagina: ((UUID) -> Void)?
+    var chiudiPagina: ((UUID) -> Void)?
+    /// La carta al centro adesso.
+    private var alCentro: Int? {
+        guard su, avvio == nil, !ordine.isEmpty else { return nil }
+        return max(0, min(ordine.count - 1, Int(offAdesso(Date()).rounded())))
+    }
+
+    /// «Pagina dopo» / «pagina prima»: la carta accanto al centro, con lo scatto della ruota. Falso se non c'è.
+    @discardableResult
+    func sposta(_ passo: Int) -> Bool {
+        guard let k = alCentro else { return false }
+        let a = k + passo
+        guard ordine.indices.contains(a) else { return false }
+        stringi(false)
+        vaiA(a, totale: ordine.count)
+        return true
+    }
+
+    /// «Apri questa pagina»: quella al centro, come un tocco su di lei.
+    @discardableResult
+    func apriAlCentro() -> Bool {
+        guard let k = alCentro, let apriP = apriPagina else { return false }
+        let id = ordine[k]
+        chiudi(muto: true)
+        Task { @MainActor in
+            try? await Task.sleep(for: .milliseconds(120))
+            apriP(id)
+        }
+        return true
+    }
+
+    /// «Chiudi questa pagina»: quella al centro se ne va (la sezione si chiude), le altre si stringono.
+    @discardableResult
+    func chiudiAlCentro() -> Bool {
+        guard let k = alCentro, let chiudiP = chiudiPagina else { return false }
+        let n = ordine.count
+        Suoni.filoVia()
+        chiudiP(ordine[k])
+        vaiA(min(k, max(0, n - 2)), totale: max(1, n - 1))
+        return true
     }
 
     /// «Pagine grandi», «pagine normali»: la stessa molla del pizzico.
@@ -260,6 +308,7 @@ final class Pagine: ObservableObject {
         nataDa = Date()
         su = true
         Suoni.filo()
+        Filo.condiviso.adattaZoom()                                       // 5 dic: la alta ingrandita non la copre
     }
 
     /// Chiusa da lui (swipe, tasto): scivola verso il bordo sinistro; da sola (una sezione davanti, l'avvio finito): si richiude in
@@ -485,8 +534,10 @@ final class Pagine: ObservableObject {
 /// bordo sinistro che la richiama.
 struct StratoPagine: View {
     @ObservedObject private var p = Pagine.condivisa
-    // 5 dic · ZOOM A DUE DITA: il pizzico di adesso, se le dita ci sono, il lampo quando scatta (come la tab alta)
-    @State private var pizzico: CGFloat = 1
+    // 5 dic · ZOOM A DUE DITA (come la tab alta): la misura sotto le dita (nil: niente pizzico), da dove riparte, il limite toccato
+    @State private var viva: CGFloat?
+    @State private var appoggio: (scala: CGFloat, mag: CGFloat) = (1, 1)
+    @State private var limiteZoom = 0
     @GestureState private var pizzica = false
     @State private var lampoZoom: Double = 0
     let voci: [PilaSezioni.Voce]
@@ -509,19 +560,19 @@ struct StratoPagine: View {
                 ZStack(alignment: .topLeading) {
                     Color.clear
                     if p.su {
-                        let viva = ZoomTab.elastico(p.scala * pizzico, massimo: p.zoomMassimo)
+                        let misura = viva ?? p.scala
                         TabPagineVista(p: p, voci: voci, icone: icone, apri: apri, chiudi: chiudi)
                             .frame(width: q.width, height: q.height)
                             .onGeometryChange(for: CGRect.self) { $0.frame(in: .global) } action: { p.rett = $0 }
                             // 5 dic: lo zoom a due dita, dall'angolo in alto a sinistra (come la tab alta dal suo)
-                            .overlay { if pizzica { VeloZoom(scala: viva, dentro: EdgeInsets(top: 4, leading: 4, bottom: 4, trailing: 4)) } }
+                            .overlay { if pizzica { VeloZoom(scala: misura, dentro: EdgeInsets(top: 4, leading: 4, bottom: 4, trailing: 4)) } }
                             .brightness(lampoZoom)
-                            .scaleEffect(viva, anchor: .topLeading)
+                            .scaleEffect(misura, anchor: .topLeading)
                             .simultaneousGesture(
                                 MagnifyGesture(minimumScaleDelta: 0.01)
                                     .updating($pizzica) { _, stato, _ in stato = true }
-                                    .onChanged { v in pizzico = v.magnification }
-                                    .onEnded { v in scattaZoom(velocita: v.velocity) }
+                                    .onChanged { v in seguiZoom(v.magnification) }
+                                    .onEnded { _ in posaZoom() }
                             )
                             .offset(x: q.minX - o.x, y: q.minY - o.y)
                             .animation(.timingCurve(0.2, 0.8, 0.2, 1, duration: 0.25), value: q)
@@ -545,21 +596,47 @@ struct StratoPagine: View {
             if prima != si { p.cambiaTastiera() }
         }
         .onChange(of: Set(voci.map(\.id))) { _, ids in p.tieni(ids) }
+        // 5 dic: quello che serve alla voce (l'ordine delle carte, l'ultima davanti, aprire e chiudere)
+        .onChange(of: voci.map(\.id), initial: true) { _, ids in
+            p.ordine = ids
+            p.indiceUltima = ids.firstIndex { $0 == ultima } ?? max(0, ids.count - 1)
+        }
+        .onChange(of: ultima, initial: true) { _, u in p.indiceUltima = p.ordine.firstIndex { $0 == u } ?? max(0, p.ordine.count - 1) }
+        .onAppear {
+            p.apriPagina = apri
+            p.chiudiPagina = chiudi
+        }
         .onChange(of: pizzica) { _, si in
-            if si { ZoomTab.tocca(true) } else if pizzico != 1 { scattaZoom(velocita: 0) }   // interrotto: scatta lo stesso
+            ZoomTab.pizzico(si)                                           // intanto i tocchi non aprono e non chiudono pagine
+            if si { ZoomTab.tocca(true) } else if viva != nil { posaZoom() }   // interrotto: resta dov'è
         }
     }
 
-    /// Lasciata: la misura più vicina (anche secondo la velocità delle dita), con la molla di iOS, un lampo e un colpo.
-    private func scattaZoom(velocita: CGFloat) {
-        let m = ZoomTab.scatto(ZoomTab.elastico(p.scala * pizzico, massimo: p.zoomMassimo), velocita: velocita, massimo: p.zoomMassimo)
+    /// Le dita: la misura nuova (ferma ai limiti); arrivata a un limite, il colpo e un lampo (come la tab alta).
+    private func seguiZoom(_ mag: CGFloat) {
+        let massimo = p.zoomMassimo
+        if viva == nil { appoggio = (p.scala, mag); limiteZoom = ZoomTab.limite(p.scala, massimo: massimo) }
+        var a = appoggio
+        let s = ZoomTab.segui(&a, mag: mag, massimo: massimo)
+        appoggio = a
+        viva = s
+        let l = ZoomTab.limite(s, massimo: massimo)
+        guard l != limiteZoom else { return }
+        limiteZoom = l
+        if l != 0 {
+            ZoomTab.tocca(false)
+            lampoZoom = 0.35
+            withAnimation(.easeOut(duration: 0.42)) { lampoZoom = 0 }
+        }
+    }
+
+    /// Lasciata: resta dove l'ha lasciata il dito (a un soffio da un limite, sul limite, con la molla).
+    private func posaZoom() {
+        let m = ZoomTab.posa(viva ?? p.scala, massimo: p.zoomMassimo)
         withAnimation(ZoomTab.molla) {
             p.scala = m
-            pizzico = 1
+            viva = nil
         }
-        ZoomTab.tocca(false)
-        lampoZoom = 0.35
-        withAnimation(.easeOut(duration: 0.42)) { lampoZoom = 0 }
     }
 }
 
@@ -831,6 +908,7 @@ private struct TabPagineVista: View {
 
     private func finePiccola(_ v: DragGesture.Value) {
         guard Date().timeIntervalSince(p.fissataAlle) > 0.8 else { return }   // la pressione lunga ha appena fissato
+        guard !ZoomTab.tocchiFermi else { return }                           // 5 dic: il dito che si alza dal pizzico non fa niente
         if v.translation.width < 0, TabPagineVista.deciso(v) { p.chiudi(muto: false); return }
         if abs(v.translation.width) < 10, abs(v.translation.height) < 10 { p.stringi(false) }
     }
@@ -857,6 +935,8 @@ private struct LibroPagine: View {
     @State private var ultimoScatto = -1
     /// 23 nov: quando il dito si è appoggiato (lo swipe veloce verso sinistra chiude la tab).
     @State private var appoggio: Date?
+    /// 5 dic: questo trascinamento è diventato un pizzico (due dita): fino a dita alzate non fa niente.
+    @State private var pizzicato = false
 
     var body: some View {
         GeometryReader { g in
@@ -942,6 +1022,17 @@ private struct LibroPagine: View {
 
     private func segue(_ v: DragGesture.Value, W: Double, CW: Double, CH: Double) {
         guard p.avvio == nil, vola == nil, !voci.isEmpty else { return }
+        // 5 dic (il signore, 06:23: «trova i conflitti coi comandi touch»): col pizzico il dito non fa scorrere le carte e non alza una
+        // pagina (lasciata andrebbe via e si chiuderebbe): quello che aveva cominciato torna com'era
+        if ZoomTab.tocchiFermi || pizzicato {
+            if !pizzicato {
+                pizzicato = true
+                if asse == .lato { p.off = off0 }
+                if alzata != 0 { withAnimation(.spring(duration: 0.26, bounce: 0.35)) { alzata = 0 } }
+                cartaSu = nil
+            }
+            return
+        }
         if appoggio == nil { appoggio = Date() }
         let dx = Double(v.translation.width), dy = Double(v.translation.height)
         if asse == .nessuno {
@@ -965,7 +1056,14 @@ private struct LibroPagine: View {
 
     private func fine(_ v: DragGesture.Value, W: Double, CW: Double, CH: Double) {
         let partito = appoggio
-        defer { asse = .nessuno; appoggio = nil }
+        let eraPizzico = pizzicato || ZoomTab.tocchiFermi
+        defer { asse = .nessuno; appoggio = nil; pizzicato = false }
+        if eraPizzico {                                                   // col pizzico: niente tocco, niente chiusura, carte ferme
+            if asse == .lato { p.vaiA(Int(off0.rounded()), totale: voci.count) }
+            alzata = 0
+            cartaSu = nil
+            return
+        }
         guard p.avvio == nil, vola == nil, !voci.isEmpty else { return }
         let n = voci.count
         switch asse {

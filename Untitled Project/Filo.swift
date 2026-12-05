@@ -105,10 +105,17 @@ final class Filo: ObservableObject {
     var daParte = false
     /// Dove finiscono le icone di sistema in alto (in punti, sullo schermo): FILO sta subito sotto.
     @Published var sottoIcone: CGFloat = 0
-    /// 5 dic · ZOOM A DUE DITA (il signore, 05:10–05:13): la misura della tab (1 la sua, 1,6 grande); resta finché lui non la cambia.
+    /// 5 dic · ZOOM A DUE DITA (il signore, 05:10–06:20): la misura della tab (1 la sua, fino a 1,4); resta finché lui non la cambia.
     @Published var scala: CGFloat = 1
-    /// 5 dic: il visore a tutto schermo delle foto e dei video nella tab (un tocco; a voce «aprila», «la seconda»).
-    @Published var visore: VisoreFilo?
+    /// 5 dic: il visore a tutto schermo delle foto e dei video nella tab (un tocco; a voce «aprila», «la seconda»). Il signore
+    /// (06:20: «quando esco, la tab deve rimanere come l'ho trovata»): mentre il visore è aperto la tab è come tenuta col dito (non si
+    /// stringe e non va via); chiuso, riparte il suo tempo intero.
+    @Published var visore: VisoreFilo? {
+        didSet { if (visore == nil) != (oldValue == nil) { toccato(visore != nil, da: "visore") } }
+    }
+    /// 5 dic: le foto dell'ultima ricerca (tutte, nell'ordine), per metterle nella tab quando lo chiede lui («mettila nella tab»,
+    /// «riapri la tab con i graffiti»): la tab con le foto non si apre più da sola a ogni ricerca (il signore, 06:20).
+    private(set) var ultimeFoto: (media: [MediaFilo], totale: Int, video: Int)?
     /// Quello che si vede adesso.
     var visti: [ArgomentoFilo] { argomenti.filter { !$0.nascosto } }
     /// 13.1 (il signore, 14 nov: «se copre una sezione aperta usa la trasparenza dinamica della navigazione olografica»): FILO è
@@ -348,6 +355,8 @@ final class Filo: ObservableObject {
     /// FOTO con la riga di cosa sono, il primo grande e gli altri sotto; la cosa entra nel filo («fissala», «toglila»).
     func mostraMedia(_ media: [MediaFilo], totale: Int, video: Int) {
         guard let primo = media.first else { return }
+        ultimeFoto = (media, totale, video)
+        fotoUltimaParola = true
         let n = max(totale, media.count)
         let foto = max(0, n - video)
         let riga: String
@@ -365,6 +374,28 @@ final class Filo: ObservableObject {
         mostra("foto:rullino", titolo: "Foto", riga: riga, sezione: "Foto", media: media, totale: n)
     }
 
+    /// Le foto sono l'ultima cosa arrivata: «aprila», «la seconda» (senza «foto») valgono per loro finché lui non chiede altro a JARVIS.
+    private(set) var fotoUltimaParola = false
+    /// C'è un'ultima ricerca da mettere nella tab.
+    var haFoto: Bool { ultimeFoto != nil }
+    /// Una domanda nuova parte verso il cervello: da qui «aprila» e «la seconda» possono voler dire altro.
+    func nuovaRichiesta() { fotoUltimaParola = false }
+
+    /// L'ultima ricerca nel rullino: le foto si ricordano, nella tab vanno solo se lui la chiede.
+    func ricordaFoto(_ media: [MediaFilo], totale: Int, video: Int) {
+        guard !media.isEmpty else { return }
+        ultimeFoto = (media, totale, video)
+    }
+
+    /// «Mettila nella tab», «aprimela nella tab», «riapri la tab con le foto»: le foto dell'ultima ricerca nella tab. Falso se non
+    /// ce ne sono.
+    @discardableResult
+    func mettiFotoNellaTab() -> Bool {
+        guard let u = ultimeFoto else { return false }
+        mostraMedia(u.media, totale: u.totale, video: u.video)
+        return true
+    }
+
     /// Le foto e i video della tab adesso sullo schermo (a fuoco): «aprila», «la seconda», «a tutto schermo» valgono qui.
     var mediaInVista: Bool { fuoco && visti.contains { $0.righe.contains { !$0.media.isEmpty } } }
 
@@ -376,6 +407,13 @@ final class Filo: ObservableObject {
         guard r.media.indices.contains(k) else { return false }
         visore = VisoreFilo(lista: r.media, da: k)
         return true
+    }
+
+    /// 5 dic: la tab bassa si è aperta sotto la alta ingrandita: la alta scende alla misura che non la copre (con la molla).
+    func adattaZoom() {
+        let m = ZoomTab.massimoAlta
+        guard scala > m + 0.001 else { return }
+        withAnimation(ZoomTab.molla) { scala = m }
     }
 
     /// 5 dic · lo zoom della tab a voce («ingrandisci la tab», «tab normale»): la stessa molla del pizzico; da compatta si riapre.
@@ -391,17 +429,52 @@ final class Filo: ObservableObject {
     func comando(_ c: ComandoTab) -> Bool {
         let curva = Animation.timingCurve(0.2, 0.8, 0.2, 1, duration: 0.26)
         switch c {
-        case .vedi(let i):
-            guard mediaInVista else { return false }                        // «aprila» senza foto nella tab: è un'altra cosa
+        case .vedi(let i, let esplicito):
+            // «aprila» senza foto nella tab, o dopo un'altra domanda a JARVIS (e senza «foto»): è un'altra cosa
+            guard mediaInVista, esplicito || fotoUltimaParola else { return false }
             if !apriMedia(i) { Suoni.errore() }
         case .pagine(let grande):
             if Pagine.condivisa.su { Pagine.condivisa.zoom(grande) } else { Suoni.errore() }
         case .zoom(let grande):
             if visti.isEmpty { Suoni.errore() } else { zoom(grande) }
-        case .apri:
+        case .apri(let foto):
+            // con le foto («mettila nella tab», «riapri la tab con i graffiti»): le foto dell'ultima ricerca; senza: la tab com'era (e se
+            // non c'è più niente da riportare ma c'è l'ultima ricerca, quella: issue 33, «dopo la riapertura la tab era vuota»)
+            if foto || (visti.isEmpty && argomenti.isEmpty), mettiFotoNellaTab() { break }
             if visti.isEmpty { withAnimation(curva) { _ = richiama() } } else { withAnimation(curva) { apri() } }
         case .riduci:
             if visti.isEmpty { Suoni.errore() } else { withAnimation(curva) { riduci() } }
+        case .pagineSu(let su):
+            // come la regia (13.9 (34)): con una sezione davanti prima va da parte, poi la tab bassa si apre
+            if !su, !Pagine.condivisa.su { Suoni.errore(); break }
+            Task { _ = await Regia.condivisa.esegui(["azione": su ? "pagineapri" : "paginechiudi"]) }
+        case .pagineFissa(let si):
+            let p = Pagine.condivisa
+            if !p.su { Suoni.errore() } else if p.fissa != si { p.fissaOSgancia() }
+        // «pagina dopo», «apri questa pagina», «chiudi questa pagina»: solo con la tab bassa aperta; se no la frase è per altro
+        // (la pagina web del Browser, il diario) e va avanti
+        case .pagina(let passo):
+            guard Pagine.condivisa.su else { return false }
+            if !Pagine.condivisa.sposta(passo) { Suoni.errore() }
+        case .paginaApri:
+            guard Pagine.condivisa.su else { return false }
+            if !Pagine.condivisa.apriAlCentro() { Suoni.errore() }
+        case .paginaChiudi:
+            guard Pagine.condivisa.su else { return false }
+            if !Pagine.condivisa.chiudiAlCentro() { Suoni.errore() }
+        case .tutte(let grande):
+            let p = Pagine.condivisa
+            guard p.su || !visti.isEmpty else { Suoni.errore(); break }
+            if !visti.isEmpty { zoom(grande) }
+            if p.su { p.zoom(grande) }
+        case .tutteVia:
+            let p = Pagine.condivisa
+            guard p.su || !visti.isEmpty else { Suoni.errore(); break }
+            if !visti.isEmpty {
+                Suoni.filoVia()
+                withAnimation(.timingCurve(0.4, 0, 0.8, 0.4, duration: 0.24)) { rimandaVia() }
+            }
+            if p.su { p.chiudi(muto: !visti.isEmpty) }                   // un suono solo
         case .chiudi:
             if visti.isEmpty { Suoni.errore() } else {
                 Suoni.filoVia()

@@ -80,6 +80,12 @@ final class Strumenti {
     var comandoDaEseguire: String?
     /// 26 nov · DOCUMENTI: il documento preparato dal cervello; l'anteprima si apre appena JARVIS ha finito di parlare.
     var documentoDaAprire: DocumentoJarvis?
+    /// 5 dic: la frase del signore che ha fatto partire la richiesta in corso (per sapere se vuole le foto nella tab).
+    var fraseInCorso = ""
+    /// La frase chiede la tab: «aprimela nella tab», «mettile nella tab», «nella TAB» (anche trascritto «tap»).
+    nonisolated static func vuoleLaTab(_ frase: String) -> Bool {
+        frase.lowercased().range(of: #"\bta[bp]\b"#, options: .regularExpression) != nil
+    }
 
     func prendiFotoOcchi() -> [Data] {
         defer { fotoOcchi = [] }
@@ -426,10 +432,16 @@ final class Strumenti {
                                            raggioKm: 5, album: i["album"] as? String, quante: quante)
         immaginiNuove.append(contentsOf: esito.trovate.map { Immagine(fonte: "Le sue foto", locale: $0, secondi: esito.durate[$0]) })
         let video = esito.durate.count, foto = esito.trovate.count - video
-        // 5 dic · FOTO nella tab alta (il signore, 04:13–05:06): quello che ha trovato (o guarda) compare anche lì, il primo grande
+        // 5 dic · FOTO nella tab alta (il signore, 04:13–05:06), ma solo quando la chiede lui (06:20: «cerca la foto coi graffiti,
+        // aprimela nella tab; non che ogni foto che cerco me la apre per forza»): se la frase dice «tab» vanno lì, il primo grande;
+        // se no si ricordano, per «mettila nella tab». Tutte, così «+N» e il visore arrivano anche alle altre
         if !esito.trovate.isEmpty {
-            Filo.condiviso.mostraMedia(esito.trovate.prefix(5).map { MediaFilo(id: $0, secondi: esito.durate[$0]) },
-                                       totale: esito.trovate.count, video: video)
+            let tutte = esito.trovate.prefix(60).map { MediaFilo(id: $0, secondi: esito.durate[$0]) }
+            if Strumenti.vuoleLaTab(fraseInCorso) {
+                Filo.condiviso.mostraMedia(Array(tutte), totale: esito.trovate.count, video: video)
+            } else {
+                Filo.condiviso.ricordaFoto(Array(tutte), totale: esito.trovate.count, video: video)
+            }
         }
         var out: [String: Any] = ["trovate": esito.trovate.count, "foto": esito.righe, "esaminate": esito.esaminate,
                                   "nota_per_te": video > 0 ? "\(foto) foto e \(video) video, già sullo schermo del signore" : "le foto trovate sono già sullo schermo del signore"]

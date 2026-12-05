@@ -245,7 +245,9 @@ struct BloccoMediaFilo: View {
         .brightness(0.6 * lampo)
         .shadow(color: Olo.azzurro.opacity(arrivata ? 0.16 + 0.8 * lampo : 0), radius: 4 + 6 * lampo)
         .contentShape(Rectangle())
-        .onTapGesture { if case .media(let i) = c { apri(i) } }
+        // 5 dic (il signore, 06:20: «+8, cliccando lì non si aprivano altri treni»): «+N» apre il visore sulla prima foto che non si
+        // vede (poi si scorrono tutte)
+        .onTapGesture { switch c { case .media(let i): apri(i); case .piu: apri(4) } }
         .accessibilityElement()
         .accessibilityLabel(etichetta(c))
         .accessibilityAddTraits(.isButton)
@@ -296,6 +298,7 @@ struct BloccoMediaFilo: View {
     }
 
     private func apri(_ i: Int) {
+        guard !ZoomTab.tocchiFermi else { return }                    // il dito che si alza dal pizzico non apre il visore
         UIImpactFeedbackGenerator(style: .light).impactOccurred(intensity: 0.6)
         _ = Filo.condiviso.apriMedia(i)
     }
@@ -434,29 +437,54 @@ nonisolated struct VisoreFilo: Identifiable {
 
 // MARK: - lo zoom a due dita (tab alta e tab bassa)
 
-/// La misura delle tab col pizzico: 1 la loro, 1,6 grande (o meno, se lo schermo è stretto); oltre si sente l'elastico.
+/// La misura delle tab col pizzico. Il signore (5 dic, 06:20): «che si allarghi, ma a una certa si fermi: quando arrivi al punto
+/// massimo senti il feedback e si ferma; la pinzi indietro e altro feedback alla dimensione in cui si è aperta». Segue le dita tra
+/// la misura di nascita (1) e 1,4 (meno se lo schermo è stretto); ai due limiti si ferma con un colpo; lasciata resta dove l'ha
+/// lasciata il dito (issue 34). Niente elastico oltre i limiti.
 enum ZoomTab {
-    static let grande: CGFloat = 1.6
+    static let grande: CGFloat = 1.4
     /// La molla di iOS (risposta 0,36 s, smorzamento 0,8): un filo di rimbalzo e poi ferma, come lo zoom delle Foto.
     static let molla = Animation.spring(response: 0.36, dampingFraction: 0.8)
     /// La misura grande della tab alta che resta tutta nello schermo (212 punti di tab, 10 di margine per lato).
     static var massimoAlta: CGFloat {
         let w = FasciaAlta.finestra?.bounds.width ?? 390
-        return min(1.72, max(1, (w - 20) / 212))
+        var m = min(grande, max(1, (w - 20) / 212))
+        // 5 dic (il signore, 06:23: «i conflitti coi comandi touch di entrambe»): con la tab bassa aperta la alta cresce fino a
+        // toccarla e non oltre, così le due tab non si coprono mai (sotto quella alta la bassa non si potrebbe toccare)
+        let f = Filo.condiviso.rettScheda, p = Pagine.condivisa
+        if p.su, f.height > 0 {
+            let q = p.posto()
+            if q.height > 0, q.minY > f.minY { m = min(m, max(1, (q.minY - 8 - f.minY) / f.height)) }
+        }
+        return m
     }
 
-    static func elastico(_ s: CGFloat, massimo: CGFloat) -> CGFloat {
-        if s > massimo { return massimo + (s - massimo) * 0.25 }
-        if s < 1 { return 1 - (1 - s) * 0.25 }
+    /// La misura sotto le dita: mai oltre i limiti.
+    static func limita(_ s: CGFloat, massimo: CGFloat) -> CGFloat { min(massimo, max(1, s)) }
+
+    /// Lasciata: resta lì; a un soffio da un limite, esattamente sul limite.
+    static func posa(_ s: CGFloat, massimo: CGFloat) -> CGFloat {
+        let v = limita(s, massimo: massimo)
+        return v < 1.02 ? 1 : (v > massimo - 0.02 ? massimo : v)
+    }
+
+    /// -1 alla misura di nascita, 1 al massimo, 0 in mezzo: quando cambia verso un limite, il colpo.
+    static func limite(_ s: CGFloat, massimo: CGFloat) -> Int { s <= 1.001 ? -1 : (s >= massimo - 0.001 ? 1 : 0) }
+
+    /// Il pizzico che continua: la misura nuova dalle dita. Fermo a un limite, si riparte da lì (stringendo dopo aver spinto oltre
+    /// il massimo, la tab cala subito, senza un tratto morto).
+    static func segui(_ appoggio: inout (scala: CGFloat, mag: CGFloat), mag: CGFloat, massimo: CGFloat) -> CGFloat {
+        let grezza = appoggio.scala * mag / max(0.01, appoggio.mag)
+        let s = limita(grezza, massimo: massimo)
+        if s != grezza { appoggio = (s, mag) }
         return s
     }
 
-    /// Dove va lasciata: la misura più vicina a dove arriverebbe con la velocità delle dita (un gesto svelto decide da solo).
-    static func scatto(_ s: CGFloat, velocita v: CGFloat, massimo: CGFloat) -> CGFloat {
-        let dove = s + v * 0.18
-        let g = min(grande, massimo)
-        return abs(g - dove) < abs(1 - dove) ? g : 1
-    }
+    /// Mentre due dita pizzicano, e per mezzo secondo dopo, i tocchi sulle tab non aprono niente (il dito che si alza non apre la
+    /// sezione né il visore).
+    static var fermoFino = Date.distantPast
+    static var tocchiFermi: Bool { Date() < fermoFino }
+    static func pizzico(_ inCorso: Bool) { fermoFino = inCorso ? .distantFuture : Date().addingTimeInterval(0.5) }
 
     static func tocca(_ inizio: Bool) {
         if inizio { UIImpactFeedbackGenerator(style: .soft).impactOccurred(intensity: 0.6) }
@@ -500,41 +528,89 @@ struct VeloZoom: View {
 // adatti e cool»). «Fissala», «tienila», «riportami la tab» c'erano già (Insieme).
 
 nonisolated enum ComandoTab: Equatable {
-    case zoom(Bool)              // «ingrandisci la tab» / «tab normale»
-    case apri                    // «apri la tab»
-    case riduci                  // «riduci la tab»
-    case chiudi                  // «chiudi la tab», «via la tab»
-    case vedi(Int)               // «aprila», «a tutto schermo» (0), «la seconda» (1)…, «l'ultima» (-1)
-    case pagine(Bool)            // «pagine grandi» / «pagine normali» (la tab bassa)
+    case zoom(Bool)                   // «ingrandisci la tab» / «tab normale»
+    case apri(foto: Bool)             // «apri la tab»; con le foto: «mettila nella tab», «riapri la tab con i graffiti»
+    case riduci                       // «riduci la tab»
+    case chiudi                       // «chiudi la tab», «via la tab»
+    case vedi(Int, esplicito: Bool)   // «aprila», «a tutto schermo» (0), «la seconda» (1)…, «l'ultima» (-1); esplicito: dice «foto»/«video»
+    case pagine(Bool)                 // «pagine grandi» / «pagine normali» (la tab bassa)
+    // 5 dic (il signore, 06:25: «i comandi vocali che ci aiutano di più nella navigazione fluida e precisa delle due tab»; issue 31)
+    case pagineSu(Bool)               // «apri la tab bassa», «mostrami le pagine» / «chiudi la tab bassa», «nascondi le pagine»
+    case pagineFissa(Bool)            // «fissa la tab bassa» / «sgancia la tab bassa»
+    case pagina(Int)                  // «pagina dopo» (+1) / «pagina prima» (-1): la carta al centro del Cover Flow
+    case paginaApri                   // «apri questa pagina»: quella al centro
+    case paginaChiudi                 // «chiudi questa pagina»: quella al centro vola via
+    case tutte(zoom: Bool)            // «tab grandi» / «tab normali»: tutte e due
+    case tutteVia                     // «chiudi le tab», «via le tab»: tutte e due
 
     static func riconosci(_ frase: String) -> ComandoTab? {
-        let t = frase.lowercased().folding(options: .diacriticInsensitive, locale: Locale(identifier: "it_IT"))
+        var t = frase.lowercased().folding(options: .diacriticInsensitive, locale: Locale(identifier: "it_IT"))
             .replacingOccurrences(of: #"[^a-z ]"#, with: " ", options: .regularExpression)
-            .replacingOccurrences(of: #"\s+(sir|jarvis)\s*$"#, with: "", options: .regularExpression)
             .split(separator: " ").joined(separator: " ")
+            .replacingOccurrences(of: #"\btap\b"#, with: "tab", options: .regularExpression)     // la trascrizione a volte scrive «tap»
+        // 5 dic (06:06, «Comunque riapri la TAB» finito al cervello): le parole di contorno davanti e dietro non contano
+        var prima = ""
+        while prima != t {
+            prima = t
+            t = t.replacingOccurrences(of: #"^(comunque|allora|ok|okay|dai|ora|adesso|e|ehi|senti|su|perfetto|bene|va bene|per favore|jarvis|sir) "#,
+                                       with: "", options: .regularExpression)
+                .replacingOccurrences(of: #" (per favore|grazie|adesso|ora|subito|dai|sir|jarvis)$"#, with: "", options: .regularExpression)
+        }
         func e(_ r: String) -> Bool { t.range(of: "^(" + r + ")$", options: .regularExpression) != nil }
         if e("ingrandisci la tab|ingrandisci la tab alta|ingrandiscila|tab grande|la tab grande|fai la tab grande|allarga la tab|zooma la tab|zoom sulla tab") { return .zoom(true) }
         if e("tab normale|la tab normale|rimpicciolisci la tab|rimpiccioliscila|rimetti la tab normale|torna normale|tab alla misura normale") { return .zoom(false) }
         if e("riduci la tab|riducila|stringi la tab|compatta la tab|riduci la tab alta") { return .riduci }
-        if e("apri la tab|apri la tab intera|tab intera|riapri la tab|apri la tab alta") { return .apri }
         if e("chiudi la tab|chiudi la tab alta|via la tab|togli la tab|nascondi la tab") { return .chiudi }
         if e("pagine grandi|ingrandisci le pagine|ingrandisci la tab bassa|tab bassa grande|la tab bassa grande") { return .pagine(true) }
         if e("pagine normali|rimpicciolisci le pagine|tab bassa normale|la tab bassa normale|rimpicciolisci la tab bassa") { return .pagine(false) }
-        if e("aprila|aprilo|fammela vedere|fammelo vedere|mostramela|mostramelo|a tutto schermo|mettila a tutto schermo|mettilo a tutto schermo|aprila a tutto schermo|aprilo a tutto schermo") { return .vedi(0) }
+        // la tab bassa (PAGINE). «Chiudi le pagine» no: si confonde con «chiudi tutte le pagine», che chiude le sezioni
+        if e("(apri|aprimi|mostrami|fammi vedere|tira fuori) (la tab bassa|le pagine)|la tab bassa|tab bassa|tab delle pagine|la tab delle pagine") { return .pagineSu(true) }
+        if e("(chiudi|nascondi|togli) la tab bassa|via la tab bassa|nascondi le pagine|via le pagine|togli le pagine") { return .pagineSu(false) }
+        if e("fissa (la tab bassa|le pagine)") { return .pagineFissa(true) }
+        if e("sgancia (la tab bassa|le pagine)") { return .pagineFissa(false) }
+        if e("(la )?pagina dopo|(la )?prossima pagina|(la )?pagina successiva|avanti di una pagina|vai alla pagina dopo") { return .pagina(1) }
+        if e("(la )?pagina prima|(la )?pagina precedente|indietro di una pagina|vai alla pagina prima") { return .pagina(-1) }
+        if e("apri (questa|la) pagina|aprimi (questa|la) pagina|apri (quella|la pagina) al centro") { return .paginaApri }
+        if e("chiudi (questa|la) pagina|chiudimi questa pagina|via questa pagina|togli questa pagina") { return .paginaChiudi }
+        // tutte e due
+        if e("(le )?tab grandi|ingrandisci le tab|ingrandisci tutte e due le tab") { return .tutte(zoom: true) }
+        if e("(le )?tab normali|rimpicciolisci le tab|tab tutte normali") { return .tutte(zoom: false) }
+        if e("chiudi le tab|via le tab|nascondi le tab|togli le tab|chiudi tutte e due le tab") { return .tutteVia }
+        // le foto dell'ultima ricerca nella tab, quando lo chiede lui (il signore, 06:20: «la tab devo dirlo io che la voglio vedere lì»)
+        if e("(mettil|mettimel|aprimel|mostramel|portal|portamel|fammel)[aoei]( vedere)? (nella|sulla|in) tab|metti (le|la) foto (nella|sulla|in) tab|metti (i|il) video (nella|sulla|in) tab|(le foto|i video|la foto|il video) (nella|sulla|in) tab|nella tab") {
+            return .apri(foto: true)
+        }
+        let riapre = "(ri)?apri(mi)?|rimetti(mi)?|ridammi"
+        if e("(" + riapre + ") la tab|apri la tab intera|tab intera|apri la tab alta|(" + riapre + ") la tab alta") { return .apri(foto: false) }
+        // «riapri la tab con i graffiti», «rimettimi la tab delle foto»: la tab con le foto (non la sezione FOTO, non il cervello)
+        if let r = t.range(of: "^(" + riapre + ") la tab (con|coi|col|delle|dei|degli|della|del|di) ", options: .regularExpression) {
+            let resto = String(t[r.upperBound...])
+            if resto.range(of: #"pagin|bass|sotto"#, options: .regularExpression) != nil { return nil }   // la tab bassa: non è questa
+            return .apri(foto: true)
+        }
+        let esplicito = t.range(of: #"\b(foto|video)\b"#, options: .regularExpression) != nil
+        if e("aprila|aprilo|fammela vedere|fammelo vedere|mostramela|mostramelo|a tutto schermo|mettila a tutto schermo|mettilo a tutto schermo|aprila a tutto schermo|aprilo a tutto schermo") { return .vedi(0, esplicito: false) }
         // «la seconda», «il terzo», «apri la quarta foto», «fammi vedere il secondo video», «l'ultima»
         let ordinali = ["prim": 0, "second": 1, "terz": 2, "quart": 3, "quint": 4]
         let m = t.replacingOccurrences(of: #"^(apri |aprimi |fammi vedere |mostrami |guarda |vediamo )"#, with: "", options: .regularExpression)
             .replacingOccurrences(of: #" (foto|video)$"#, with: "", options: .regularExpression)
-        for (radice, i) in ordinali where m == "la " + radice + "a" || m == "il " + radice + "o" { return .vedi(i) }
-        if m == "l ultima" || m == "l ultimo" || m == "lultima" || m == "lultimo" { return .vedi(-1) }
+        for (radice, i) in ordinali where m == "la " + radice + "a" || m == "il " + radice + "o" { return .vedi(i, esplicito: esplicito) }
+        if m == "l ultima" || m == "l ultimo" || m == "lultima" || m == "lultimo" { return .vedi(-1, esplicito: esplicito) }
+        // «le altre», «fammi vedere le altre foto»: quelle dietro «+N» (la prima che non si vede)
+        if m == "le altre" || m == "gli altri" || m == "tutte le altre" { return .vedi(4, esplicito: esplicito) }
         return nil
     }
 
-    /// Senza «Jarvis» vale solo quando la cosa di cui parla è sullo schermo (la tab alta, le sue foto, la tab bassa).
+    /// Senza «Jarvis» vale solo quando la cosa di cui parla è sullo schermo (la tab alta, le sue foto, la tab bassa). «Aprila», «la
+    /// seconda» senza «foto» valgono per la tab solo finché lui non ha chiesto altro a JARVIS (poi potrebbero voler dire altro: una
+    /// mail appena letta, una domanda di JARVIS «la prima o la seconda?»).
     @MainActor var valeSenzaNome: Bool {
         switch self {
-        case .vedi: return Filo.condiviso.mediaInVista
-        case .pagine: return Pagine.condivisa.su
+        case .vedi(_, let esplicito): return Filo.condiviso.mediaInVista && (esplicito || Filo.condiviso.fotoUltimaParola)
+        case .pagine, .pagineFissa, .pagina, .paginaApri, .paginaChiudi: return Pagine.condivisa.su
+        case .pagineSu(let su): return su ? false : Pagine.condivisa.su        // aprirla vuole «Jarvis»
+        case .tutte, .tutteVia: return Pagine.condivisa.su || !Filo.condiviso.visti.isEmpty
+        case .apri(let foto): return foto ? Filo.condiviso.haFoto : !Filo.condiviso.visti.isEmpty
         default: return !Filo.condiviso.visti.isEmpty
         }
     }
