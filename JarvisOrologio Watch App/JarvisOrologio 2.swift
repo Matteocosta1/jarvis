@@ -1350,7 +1350,7 @@ final class JarvisOrologio: NSObject, ObservableObject {
                 switch a {
                 case .diario: comando = .apri(.diario)
                 case .confidente: comando = .apri(.confidente)
-                case .cucina, .riunione, .video, .occhiFlash: comando = nil    // vivono sull'iPhone: la frase va al cervello
+                case .cucina, .riunione, .video, .occhiFlash, .indiceFoto: comando = nil    // vivono sull'iPhone: la frase va al cervello
                 }
             }
             // MARK X: «apri Instagram», «leggimi i messaggi di Instagram»: SOCIAL al polso; lo Studio vive sull'iPhone
@@ -2025,7 +2025,7 @@ final class JarvisOrologio: NSObject, ObservableObject {
         if case .rapido(let a)? = comando {
             switch a {
             case .diario, .confidente: return false
-            case .cucina, .riunione, .video, .occhiFlash: comando = nil
+            case .cucina, .riunione, .video, .occhiFlash, .indiceFoto: comando = nil
             }
         }
         if case .apri(_)? = comando { return false }

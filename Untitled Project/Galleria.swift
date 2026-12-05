@@ -1,6 +1,8 @@
 import SwiftUI
 import Photos
 import SafariServices
+import AVKit
+import AVFoundation
 
 /// Un'immagine da mostrare: dal web (Brave, Discogs, Shazam) oppure dalla galleria del signore (`locale`).
 nonisolated struct Immagine: Codable, Hashable, Sendable, Identifiable {
@@ -10,11 +12,14 @@ nonisolated struct Immagine: Codable, Hashable, Sendable, Identifiable {
     var pagina: String?
     var fonte: String?
     var locale: String?          // localIdentifier della foto nella libreria
+    var secondi: Double?         // 5 dic: un video del rullino (la durata in ciano sulla miniatura; a tutto schermo si guarda)
 
     var id: String { locale ?? grande ?? miniatura ?? pagina ?? titolo ?? "?" }
 
-    init(titolo: String? = nil, miniatura: String? = nil, grande: String? = nil, pagina: String? = nil, fonte: String? = nil, locale: String? = nil) {
+    init(titolo: String? = nil, miniatura: String? = nil, grande: String? = nil, pagina: String? = nil, fonte: String? = nil, locale: String? = nil,
+         secondi: Double? = nil) {
         self.titolo = titolo; self.miniatura = miniatura; self.grande = grande; self.pagina = pagina; self.fonte = fonte; self.locale = locale
+        self.secondi = secondi
     }
 
     /// Dalle righe JSON del cervello (evento «immagini»).
@@ -94,6 +99,12 @@ struct Miniatura: View {
                 segnaposto
             }
         }
+        // 5 dic: un video del rullino ha la sua durata in ciano in basso a destra, come in chat e in FOTO
+        .overlay(alignment: .bottomTrailing) {
+            if let s = immagine.secondi, immagine.locale != nil, lato < 1000 {
+                DurataVideo(secondi: s, misura: 11).padding(.trailing, 3).padding(.bottom, 2)
+            }
+        }
         .task(id: immagine.locale) {
             guard let id = immagine.locale else { return }
             locale = await FotoLocali.immagine(id: id, lato: lato)
@@ -127,8 +138,13 @@ struct VistaImmagini: View {
             TabView(selection: $iniziale) {
                 ForEach(Array(immagini.enumerated()), id: \.offset) { k, img in
                     VStack(spacing: 12) {
-                        Miniatura(immagine: img, lato: 1600, adatta: true)
-                            .frame(maxWidth: .infinity, maxHeight: .infinity)
+                        if let id = img.locale, img.secondi != nil {
+                            VideoRullino(id: id, attivo: k == iniziale)      // 5 dic: i video del rullino si guardano qui, con l'audio
+                                .frame(maxWidth: .infinity, maxHeight: .infinity)
+                        } else {
+                            Miniatura(immagine: img, lato: 1600, adatta: true)
+                                .frame(maxWidth: .infinity, maxHeight: .infinity)
+                        }
                         if let t = img.titolo, !t.isEmpty {
                             Text(t).font(.footnote).foregroundStyle(.white).multilineTextAlignment(.center).padding(.horizontal)
                         }
@@ -159,6 +175,36 @@ struct VistaImmagini: View {
     }
 
     private var attuale: Immagine? { immagini.indices.contains(iniziale) ? immagini[iniziale] : nil }
+}
+
+/// 5 dic · Un video del rullino a tutto schermo, con l'audio (anche da iCloud, in streaming). Parte quando la sua pagina è davanti.
+struct VideoRullino: View {
+    let id: String
+    let attivo: Bool
+    @State private var lettore: AVPlayer?
+    @State private var finito = false
+
+    var body: some View {
+        ZStack {
+            if let lettore {
+                VideoPlayer(player: lettore)
+            } else if finito {
+                Text("Il video non si apre, Sir.").font(.footnote).foregroundStyle(Color.tenue)
+            } else {
+                ProgressView().tint(Color.ciano)
+            }
+        }
+        .task(id: id) {
+            let elemento = await RullinoClip.elemento(id)
+            finito = true
+            guard let elemento else { return }
+            let p = AVPlayer(playerItem: elemento)
+            lettore = p
+            if attivo { p.play() }
+        }
+        .onChange(of: attivo) { _, si in if si { lettore?.play() } else { lettore?.pause() } }
+        .onDisappear { lettore?.pause() }
+    }
 }
 
 /// Browser dentro l'app (Safari, con lettore, condivisione e «apri in Safari»).

@@ -1799,6 +1799,27 @@ final class Jarvis: NSObject, ObservableObject {
         case .riunione: riunioneSubito = true; repartoRichiesto = .wiretap
         case .video(let flash): videoAVoce(flash: flash)
         case .occhiFlash: OcchiAperti.flashSubito = true; guardaManuale(aVoce: true)
+        case .indiceFoto: annuncia(fraseIndice())
+        }
+    }
+
+    /// 5 dic · RICERCA: «a che punto è l'indice?»: il modello, l'indice nuovo, il rullino letto (lo sa il telefono, niente cervello).
+    private func fraseIndice() -> String {
+        let c = AvanzamentoFoto.condiviso.clip
+        let n = { (x: Int) -> String in FotoLocali.cifre(x) }
+        switch c.fase {
+        case .scarico: return "Sto scaricando il modello per la ricerca, Sir: \(Int(c.scaricatiMB)) MB su \(Int(IndiceClip.totaleMB))."
+        case .compilo: return "Il modello è arrivato, Sir: lo sto preparando."
+        case .indice:
+            let p = c.totale > 0 ? c.fatte * 100 / c.totale : 0
+            return "Indice a \(n(c.fatte)) su \(n(c.totale)), Sir: \(p) per cento."
+        case .completo: return "Rullino letto tutto, Sir: \(n(c.totale - c.video)) foto e \(n(c.video)) video."
+        case .senzaRete:
+            Task { await IndiceClip.condiviso.avvia() }
+            return "Il modello per la ricerca non è ancora arrivato, Sir: riprovo adesso a scaricarlo."
+        case .fermo:
+            Task { await IndiceClip.condiviso.avvia() }
+            return "Parto adesso con l'indice del rullino, Sir."
         }
     }
 
@@ -2482,7 +2503,7 @@ final class Jarvis: NSObject, ObservableObject {
                         var esito: [String: Any] = ["tool_use_id": q["id"] as? String ?? "", "content": contenuto, "is_error": errore]
                         let viste = strumenti.prendiFotoOcchi()
                         if !viste.isEmpty {
-                            fotoRecenti = viste                 // la foto scattata con «guarda»: è quella di cui si parlerà,
+                            fotoRecenti = VideoBreve.perStoria(viste)   // la foto scattata con «guarda» (di un video del rullino: 4 fotogrammi)
                             quandoFotoRecenti = Date()          // legata alla domanda che l'ha fatta scattare
                             if let i = messaggi.firstIndex(where: { $0.id == id }), i > 0, messaggi[i - 1].ruolo == "user" {
                                 idFotoRecente = messaggi[i - 1].id

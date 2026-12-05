@@ -32,6 +32,7 @@ struct JarvisApp: App {
             if nuova == .active {
                 PonteTelefono.condiviso.invia()   // parola d'ordine sempre aggiornata sull'orologio
                 Posizione.risveglia()             // il GPS si scalda: la prima domanda non aspetta
+                Task { await IndiceClip.condiviso.avviaFraPoco() }   // 5 dic: l'indice del rullino (foto e video), con l'app aperta
             } else {
                 Posizione.dormi()
             }

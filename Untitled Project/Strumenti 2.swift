@@ -417,12 +417,38 @@ final class Strumenti {
         }
         let cosa: [String] = (i["cosa"] as? [String]) ?? ((i["cosa"] as? String).map { $0.components(separatedBy: ",") } ?? [])
         let quante = (i["quante"] as? Int) ?? (i["quante"] as? Double).map { Int($0) } ?? 12
-        let esito = await FotoLocali.cerca(cosa: cosa, da: Strumenti.data(i["da"]), a: Strumenti.data(i["a"]), luogo: luogo,
+        // 5 dic · RICERCA in tutto il rullino: la descrizione (inglese) con l'indice nuovo, foto e video, e «guarda»
+        let descrizione = (i["descrizione"] as? String)?.trimmingCharacters(in: .whitespacesAndNewlines)
+        let tipo = TipoMedia(rawValue: (i["tipo"] as? String) ?? "tutto") ?? .tutto
+        let guarda = (i["guarda"] as? Bool) ?? false
+        let esito = await FotoLocali.cerca(cosa: cosa, descrizione: descrizione?.isEmpty == false ? descrizione : nil, tipo: tipo,
+                                           da: Strumenti.data(i["da"]), a: Strumenti.data(i["a"]), luogo: luogo,
                                            raggioKm: 5, album: i["album"] as? String, quante: quante)
-        immaginiNuove.append(contentsOf: esito.trovate.map { Immagine(fonte: "Le sue foto", locale: $0) })
+        immaginiNuove.append(contentsOf: esito.trovate.map { Immagine(fonte: "Le sue foto", locale: $0, secondi: esito.durate[$0]) })
+        let video = esito.durate.count, foto = esito.trovate.count - video
         var out: [String: Any] = ["trovate": esito.trovate.count, "foto": esito.righe, "esaminate": esito.esaminate,
-                                  "nota_per_te": "le foto trovate sono già sullo schermo del signore"]
+                                  "nota_per_te": video > 0 ? "\(foto) foto e \(video) video, già sullo schermo del signore" : "le foto trovate sono già sullo schermo del signore"]
+        if esito.descrizione { out["ordine"] = "dalla più simile alla descrizione" }
         if let n = esito.nota { out["nota"] = n }
+        if guarda, let primo = esito.trovate.first {
+            if esito.durate[primo] != nil {
+                // il primo è un video: fotogrammi e parlato, come un video mandato in chat (circa 1 centesimo)
+                if let letto = await RullinoClip.guarda(primo) {
+                    fotoOcchi = letto.fotogrammi
+                    out["guardato"] = "il primo risultato è un \(letto.nota). I fotogrammi sono allegati qui, in ordine di tempo: raccontalo come un video (cosa succede dall'inizio alla fine e cosa si sente), non fotogramma per fotogramma"
+                } else {
+                    out["guardato"] = "il primo risultato è un video che non si apre (forse è solo su iCloud e la rete non risponde): l'ha sullo schermo, non l'hai visto"
+                }
+            } else {
+                // le prime 3 foto (dalla più simile, o dalla più recente)
+                var dati: [Data] = []
+                for id in esito.trovate.filter({ esito.durate[$0] == nil }).prefix(3) {
+                    if let img = await FotoLocali.immagine(id: id, lato: 768), let j = img.jpegData(compressionQuality: 0.7) { dati.append(j) }
+                }
+                fotoOcchi = dati
+                if !dati.isEmpty { out["guardate"] = "le prime \(dati.count) foto trovate sono allegate qui, nell'ordine delle righe" }
+            }
+        }
         return json(out)
     }
 

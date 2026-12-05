@@ -370,7 +370,7 @@ enum ComandoVocale: Equatable {
     enum AzioneInterprete: Equatable { case ascoltaMe, ascoltaAltro, lingua(String), sceltaLingua, ripeti, turniAutomatici(Bool) }
     /// I comandi rapidi: la sezione si apre già al lavoro.
     /// `video(flash:)`: gli Occhi si aprono e registrano (col FLASH acceso se l'ha detto); `occhiFlash`: gli Occhi col FLASH acceso.
-    enum AzioneRapida: Equatable { case diario, confidente, cucina, riunione, video(flash: Bool), occhiFlash }   // «che canzone è?» no: lo fa già il cervello (riconosci_musica)
+    enum AzioneRapida: Equatable { case diario, confidente, cucina, riunione, video(flash: Bool), occhiFlash, indiceFoto }   // «che canzone è?» no: lo fa già il cervello (riconosci_musica)
     /// I tasti delle schede, a voce (21 ott). Niente «cancella», «elimina», «svuota»: a voce sono troppo rischiosi.
     enum AzioneScheda: Equatable {
         case diarioAVoce, diarioNeParliamo
@@ -692,6 +692,11 @@ enum ComandoVocale: Equatable {
         // 5 dic (il signore: «metti più comandi vocali»): anche «modalità video», «apri Occhi e registra», «videocamera»; detto col
         // flash («registra un video col flash») parte col FLASH acceso; «apri gli Occhi col flash» li apre col FLASH acceso.
         // «Accendi la torcia» e «accendi il flash» da soli restano a JARVIS (la torcia del telefono, come sempre).
+        // 5 dic · RICERCA: «a che punto è l'indice?» lo sa il telefono (il cervello no): risponde l'app, da ovunque
+        if t.count <= 9, (c(" indice ") && (c(" a che punto ") || c(" quanto manca ") || c(" come va ") || c(" come procede ") || c(" hai finito ")))
+            || c(" a che punto e l analisi delle foto ") || c(" a che punto sei con le foto ") || c(" a che punto sei con il rullino ") {
+            return .rapido(.indiceFoto)
+        }
         // Le domande («come si registra un video?») restano a JARVIS.
         let unaDomanda = ["come", "quanto", "quanta", "quanti", "perche", "cosa", "che", "dove", "quando", "posso", "si", "puoi"].contains(t[0])
         if dentro == nil, t.count <= 7, !unaDomanda {

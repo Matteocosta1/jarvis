@@ -557,11 +557,18 @@ struct VistaFotoScheda: View {
     @State private var ritardi: [String: Double] = [:]
     @State private var quandoRisultati = Date.distantPast
     @State private var apertaIl = Date()
+    // 5 dic · RICERCA in tutto il rullino: la frase tradotta da Apple per l'indice nuovo (descrizioni), e di quale frase è
+    @State private var tradotta: String?
+    @State private var tradottaDi = ""
+    @State private var nonTradotta = ""
     @Environment(\.accessibilityReduceMotion) private var riduci
     @Environment(\.sezioneDietro) private var dietro    // dietro (MARK XI) la rilettura delle foto si ferma
 
     var body: some View {
-        CorniceScheda(titolo: "Foto", sottotitolo: foto.map { "\($0.count) foto · \(periodo.rawValue.lowercased())" } ?? "sfoglio la galleria", icona: "photo.on.rectangle", tinta: tinta, pronto: foto != nil) {
+        CorniceScheda(titolo: "Foto", sottotitolo: foto.map { (f: [Immagine]) -> String in
+            let v = f.filter { $0.secondi != nil }.count                  // 5 dic: anche i video («10 foto e 5 video · tutte»)
+            return "\(f.count - v) foto\(v > 0 ? " e \(v) video" : "") · \(periodo.rawValue.lowercased())"
+        } ?? "sfoglio la galleria", icona: "photo.on.rectangle", tinta: tinta, pronto: foto != nil) {
             ScrollView(.horizontal, showsIndicators: false) {
                 HStack(spacing: 8) {
                     ForEach(Periodo.allCases) { p in
@@ -580,7 +587,7 @@ struct VistaFotoScheda: View {
             }
             HStack {
                 Image(systemName: "magnifyingglass").foregroundStyle(tinta)
-                TextField("Cosa cerca? cane, mare, concerto, vinile…", text: $cerca).foregroundStyle(.white).submitLabel(.search)
+                TextField("Cosa cerca? cane, mare, treno coi graffiti…", text: $cerca).foregroundStyle(.white).submitLabel(.search)
                     .campoRegia("ricerca", testo: $cerca, cerca: true)   // 12.0 (12) · B2
                     .focused($cercaAttiva)
                 if !cerca.isEmpty { Button { cerca = "" } label: { Image(systemName: "xmark.circle.fill").foregroundStyle(Color.tenue) } }
@@ -643,9 +650,16 @@ struct VistaFotoScheda: View {
             }
         }
         // la ricerca si ripete mentre l'analisi della galleria va avanti (ogni 400 foto): escono anche le foto appena analizzate
-        .task(id: "\(periodo.rawValue)|\(cerca)|\(cerca.isEmpty ? 0 : analisi.passo)") {
+        .task(id: "\(periodo.rawValue)|\(cerca)|\(cerca.isEmpty ? 0 : analisi.passo)|\(cerca.isEmpty ? -1 : analisi.passoClip)|\(tradottaDi)|\(tradotta ?? "")|\(nonTradotta)|\(analisi.clip.pronto)") {
             try? await Task.sleep(for: .milliseconds(cerca.isEmpty ? 0 : 450))
             if !Task.isCancelled { await carica() }
+        }
+        // 5 dic: una descrizione («treno coi graffiti di notte») va all'indice nuovo in inglese: la traduce Apple, sul telefono
+        .modifier(TraduciRicerca(testo: daTradurre) { it, en in
+            if let en, !en.isEmpty { tradotta = en; tradottaDi = it } else { nonTradotta = it }
+        })
+        .onChange(of: analisi.clip.fase) { prima, adesso in
+            if prima == .indice && adesso == .completo && pannello { Suoni.fatto() }    // l'indice nuovo finito, davanti a lui
         }
         .onAppear { apertaIl = Date(); aggiornaPannello() }
         .onChange(of: analisi.fatte) { _, _ in aggiornaPannello() }
@@ -719,15 +733,27 @@ struct VistaFotoScheda: View {
         ]
     }
 
+    /// 5 dic: la frase da tradurre per l'indice nuovo: quella scritta (senza «video»), se ha parole che non sono categorie di Apple.
+    private var daTradurre: String {
+        let (frase, _) = FotoLocali.togliVideo(cerca)
+        return DizionarioFoto.capisci(frase).nonCapite.isEmpty ? "" : frase
+    }
+
     private func carica() async {
         guard await FotoLocali.autorizza() else { nota = "Serve l'accesso alle foto: Impostazioni › App › Jarvis › Foto."; foto = []; return }
         limitato = FotoLocali.accessoLimitato
         let (da, a) = periodo.intervallo
         let c = cerca.trimmingCharacters(in: .whitespaces)
-        let esito = await FotoLocali.cercaTesto(c, da: da, a: a, quante: c.isEmpty ? 120 : 300)
+        // 5 dic: una descrizione aspetta la traduzione di Apple (un attimo); se non riesce, o prima di iOS 18, il dizionario
+        let frase = daTradurre
+        var inglese: String?
+        if !frase.isEmpty && analisi.clip.pronto {
+            if tradottaDi == frase { inglese = tradotta } else if TraduciRicerca.disponibile && nonTradotta != frase { return }
+        }
+        let esito = await FotoLocali.cercaTesto(c, da: da, a: a, quante: c.isEmpty ? 120 : 300, inglese: inglese)
         guard !Task.isCancelled else { return }                        // un'altra ricerca è già partita
         nota = esito.nota
-        let nuove = esito.trovate.map { Immagine(fonte: "Le sue foto", locale: $0) }
+        let nuove = esito.trovate.map { Immagine(fonte: "Le sue foto", locale: $0, secondi: esito.durate[$0]) }
         // le foto che arrivano adesso (non quelle già a schermo) si materializzano una dopo l'altra; non sotto il caricamento
         // della sezione e non con «Riduci movimento»
         var r: [String: Double] = [:]

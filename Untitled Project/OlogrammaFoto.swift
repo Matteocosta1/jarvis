@@ -21,7 +21,7 @@ struct PannelloAnalisi: View {
                 Text(intestazione)
                     .font(.system(size: 10, weight: .bold, design: .monospaced))
                     .tracking(2)
-                    .foregroundStyle(completa ? Color.white : tinta)
+                    .foregroundStyle(fase == .completa ? Color.white : tinta)
                     .lineLimit(1)
                     .minimumScaleFactor(0.8)
                     .contentTransition(.numericText())
@@ -31,7 +31,7 @@ struct PannelloAnalisi: View {
                     .foregroundStyle(tinta)
                     .contentTransition(.numericText())
             }
-            .animation(.easeOut(duration: 0.2), value: analisi.fatte)
+            .animation(.easeOut(duration: 0.2), value: contatore)
             OlogrammaAnalisi(analisi: analisi)
                 .frame(height: 150)
             GeometryReader { g in
@@ -43,8 +43,8 @@ struct PannelloAnalisi: View {
                 }
             }
             .frame(height: 3)
-            .animation(.linear(duration: 0.25), value: analisi.fatte)
-            Text(completa ? "Ora cerco in tutta la galleria." : ritmo)
+            .animation(.linear(duration: 0.25), value: contatore)
+            Text(sotto)
                 .font(.system(size: 10, weight: .medium, design: .monospaced))
                 .foregroundStyle(Color.tenue)
         }
@@ -54,27 +54,79 @@ struct PannelloAnalisi: View {
         .clipShape(RoundedRectangle(cornerRadius: 16))
         .overlay(RoundedRectangle(cornerRadius: 16).stroke(tinta.opacity(0.22), lineWidth: 1))
         .overlay { AngoliOlo(tinta: tinta).padding(-1).allowsHitTesting(false) }
-        .onChange(of: analisi.fatte, initial: true) { _, n in
+        .onChange(of: fase) { _, _ in misure = [] }             // 5 dic: un conto nuovo (modello, indice): il ritmo riparte
+        .onChange(of: contatore, initial: true) { _, n in
             let ora = Date()
             misure.append((ora, n))
             while misure.count > 2, let prima = misure.first, ora.timeIntervalSince(prima.0) > 4 { misure.removeFirst() }
         }
     }
 
-    private var intestazione: String {
-        completa ? "ANALISI COMPLETA · \(PannelloAnalisi.numero(analisi.totale)) FOTO"
-                 : "ANALISI · \(PannelloAnalisi.numero(analisi.fatte)) / \(PannelloAnalisi.numero(analisi.totale))"
+    /// 5 dic · cosa racconta il pannello adesso: l'analisi di Apple (se è in corso), poi il modello per le descrizioni che arriva e si
+    /// prepara, poi l'indice nuovo (foto e video); alla fine i numeri del rullino.
+    private enum Fase { case analisi, modello, preparo, indice, completa }
+    private var fase: Fase {
+        if !completa && analisi.attivo { return .analisi }
+        switch analisi.clip.fase {
+        case .scarico: return .modello
+        case .compilo: return .preparo
+        case .indice: return .indice
+        default: return completa || !analisi.attivo ? .completa : .analisi
+        }
     }
 
-    private var frazione: CGFloat { completa ? 1 : CGFloat(analisi.totale > 0 ? Double(analisi.fatte) / Double(analisi.totale) : 0) }
-    private var percento: Int { completa ? 100 : analisi.totale > 0 ? analisi.fatte * 100 / analisi.totale : 0 }
+    /// Il numero che sta salendo adesso (per il ritmo e per le animazioni).
+    private var contatore: Int {
+        switch fase {
+        case .analisi: return analisi.fatte
+        case .indice: return analisi.clip.fatte
+        case .modello: return Int(analisi.clip.scaricatiMB)
+        default: return -1
+        }
+    }
+    private var totaleAttivo: Int { fase == .indice ? analisi.clip.totale : analisi.totale }
 
-    /// «45 foto al secondo · fine fra 3 min», dalle foto analizzate negli ultimi 4 secondi.
+    private var intestazione: String {
+        let c = analisi.clip
+        switch fase {
+        case .analisi: return "ANALISI · \(PannelloAnalisi.numero(analisi.fatte)) / \(PannelloAnalisi.numero(analisi.totale))"
+        case .modello: return "MODELLO · \(Int(c.scaricatiMB)) / \(Int(IndiceClip.totaleMB)) MB"
+        case .preparo: return "MODELLO · PREPARO"
+        case .indice: return "INDICE · \(PannelloAnalisi.numero(c.fatte)) / \(PannelloAnalisi.numero(c.totale))"
+        case .completa:
+            return c.fase == .completo ? "\(PannelloAnalisi.numero(c.totale - c.video)) FOTO · \(PannelloAnalisi.numero(c.video)) VIDEO"
+                                       : "ANALISI COMPLETA · \(PannelloAnalisi.numero(analisi.totale)) FOTO"
+        }
+    }
+
+    private var frazione: CGFloat {
+        let c = analisi.clip
+        switch fase {
+        case .analisi: return CGFloat(analisi.totale > 0 ? Double(analisi.fatte) / Double(analisi.totale) : 0)
+        case .modello: return CGFloat(min(1, c.scaricatiMB / IndiceClip.totaleMB))
+        case .preparo: return 1
+        case .indice: return CGFloat(c.totale > 0 ? Double(c.fatte) / Double(c.totale) : 0)
+        case .completa: return 1
+        }
+    }
+    private var percento: Int { Int((frazione * 100).rounded(.down)) }
+
+    /// La riga sotto la barra.
+    private var sotto: String {
+        switch fase {
+        case .analisi, .indice: return ritmo
+        case .modello: return "Scarico il modello di Apple: una volta sola"
+        case .preparo: return "Preparo il modello sul telefono"
+        case .completa: return analisi.clip.fase == .completo ? "Analisi completa: ora cerco in tutto il rullino, anche per descrizione." : "Ora cerco in tutta la galleria."
+        }
+    }
+
+    /// «45 foto al secondo · fine fra 3 min», dalle foto analizzate negli ultimi 4 secondi (nell'indice: «45 al secondo», ci sono i video).
     private var ritmo: String {
         guard let a = misure.first, let b = misure.last, b.0.timeIntervalSince(a.0) > 0.6, b.1 > a.1 else { return " " }
-        let r = Double(b.1 - a.1) / b.0.timeIntervalSince(a.0), resta = Double(max(0, analisi.totale - analisi.fatte)) / max(0.1, r)
+        let r = Double(b.1 - a.1) / b.0.timeIntervalSince(a.0), resta = Double(max(0, totaleAttivo - contatore)) / max(0.1, r)
         let fine = resta > 90 ? "\(Int((resta / 60).rounded())) min" : "\(max(5, Int((resta / 5).rounded()) * 5)) s"
-        return "\(Int(r.rounded())) foto al secondo · fine fra \(fine)"
+        return "\(Int(r.rounded()))\(fase == .indice ? "" : " foto") al secondo · fine fra \(fine)"
     }
 
     /// I numeri con il punto delle migliaia («8.312»).

@@ -21,6 +21,8 @@ nonisolated enum FotoLocali {
         var nota: String?
         var nonCapite: [String] = []        // le parole che non sono né categorie di Apple né album (come le ha scritte lui)
         var capite: [String] = []           // le cose capite, come le ha scritte lui: si mostrano sotto il campo («CANI + MARE»)
+        var durate: [String: Double] = [:]  // 5 dic: i video fra le trovate, con la durata (la durata in ciano sulle miniature)
+        var descrizione = false             // 5 dic: cercate per descrizione con l'indice nuovo (IndiceClip), dalla più simile
     }
 
     /// Una cosa da trovare: basta una delle sue categorie o dei suoi album.
@@ -39,7 +41,9 @@ nonisolated enum FotoLocali {
 
     /// Per il cervello e l'orologio: `cosa` sono parole (le categorie inglesi di Vision, o italiane) e basta che una corrisponda.
     /// `limiteAI`: quante foto fra le più recenti si analizzano subito, se l'analisi della galleria non ci è ancora arrivata.
-    @concurrent static func cerca(cosa: [String], da: Date?, a: Date?, luogo: CLLocation?, raggioKm: Double, album: String?, quante: Int, limiteAI: Int = 400) async -> Esito {
+    /// 5 dic: `descrizione` (una frase in inglese) cerca con l'indice nuovo, dal più simile; `tipo` foto, video o tutti e due.
+    @concurrent static func cerca(cosa: [String], descrizione: String? = nil, tipo: TipoMedia = .foto, da: Date?, a: Date?, luogo: CLLocation?,
+                                  raggioKm: Double, album: String?, quante: Int, limiteAI: Int = 400) async -> Esito {
         var g = Gruppo(), ignote: [String] = []
         for p in cosa {
             let l = DizionarioFoto.capisci(p)
@@ -52,53 +56,115 @@ nonisolated enum FotoLocali {
             }
         }
         let vuota = g.etichette.isEmpty && g.album.isEmpty
+        if let descrizione, !descrizione.isEmpty {
+            // con la descrizione le parole di Apple non servono (se il modello non c'è ancora, si usano quelle)
+            var esito = await trova(gruppi: vuota ? [] : [g], descrizione: descrizione, tipo: tipo, da: da, a: a, luogo: luogo, raggioKm: raggioKm,
+                                    album: album, quante: max(1, min(quante, 30)), recenti: limiteAI)
+            esito.nonCapite = esito.descrizione ? [] : ignote
+            return esito
+        }
         if vuota && !ignote.isEmpty {
             var e = Esito()
             e.nonCapite = ignote
             e.nota = "nessuna di queste parole è tra le cose che l'AI di Apple riconosce nelle foto: \(ignote.joined(separator: ", "))"
             return e
         }
-        var esito = await trova(gruppi: vuota ? [] : [g], da: da, a: a, luogo: luogo, raggioKm: raggioKm, album: album,
-                                quante: max(1, min(quante, 30)), recenti: limiteAI)
+        // i video non hanno le etichette di Apple: per loro le stesse cose passano dall'indice nuovo (in inglese)
+        let perVideo = vuota || tipo == .foto ? nil : inglese(etichette: g.etichette)
+        var esito = await trova(gruppi: vuota ? [] : [g], descrizione: tipo == .video ? perVideo : nil, tipo: tipo, videoCon: perVideo,
+                                da: da, a: a, luogo: luogo, raggioKm: raggioKm, album: album, quante: max(1, min(quante, 30)), recenti: limiteAI)
         esito.nonCapite = ignote
         return esito
     }
 
     /// Per la sezione Foto: il testo scritto dal signore. Ogni cosa riconosciuta deve esserci («cani al mare»: cani e mare);
     /// le parole che non sono categorie né album si segnalano. Senza parole da cercare: le foto del periodo.
-    @concurrent static func cercaTesto(_ testo: String, da: Date?, a: Date?, quante: Int) async -> Esito {
-        let lettura = DizionarioFoto.capisci(testo)
+    /// 5 dic: le foto e i video insieme; «video» (o «filmati») nel testo: solo i video. Le parole che non sono categorie di Apple
+    /// fanno della frase una descrizione: `inglese` è la frase tradotta da Apple sul telefono (la sezione Foto); senza, la frase
+    /// passa all'indice con le parole che il dizionario sa dire in inglese.
+    @concurrent static func cercaTesto(_ testo: String, da: Date?, a: Date?, quante: Int, inglese tradotta: String? = nil) async -> Esito {
+        let (frase, soloVideo) = togliVideo(testo)
+        let tipo: TipoMedia = soloVideo ? .video : .tutto
+        let lettura = DizionarioFoto.capisci(frase)
         let cose = lettura.cose, ignote = lettura.nonCapite
-        if cose.isEmpty && !ignote.isEmpty {
-            var e = Esito()
-            e.nonCapite = ignote
-            e.nota = "Non riconosco «\(ignote.joined(separator: " "))»: l'AI di Apple riconosce cose, animali e luoghi nelle foto, non le persone per nome."
-            return e
-        }
         let gruppi: [Gruppo] = cose.map { c in
             switch c {
             case .etichette(let e): return Gruppo(etichette: e, album: [])
             case .album(let t): return Gruppo(etichette: [], album: [t])
             }
         }
-        var esito = await trova(gruppi: gruppi, da: da, a: a, luogo: nil, raggioKm: 5, album: nil, quante: quante, recenti: 60)
-        esito.nonCapite = ignote
-        esito.capite = lettura.scritte
-        if !ignote.isEmpty && !esito.trovate.isEmpty {
-            esito.nota = "Non riconosco «\(ignote.joined(separator: " "))»: cerco solo il resto."
+        let etichette = gruppi.reduce(into: Set<UInt16>()) { $0.formUnion($1.etichette) }
+        var descrizione: String?
+        if !ignote.isEmpty { descrizione = tradotta ?? ingleseDiRipiego(frase) }
+        else if soloVideo && !etichette.isEmpty { descrizione = inglese(etichette: etichette) }
+        let perVideo = descrizione == nil && !etichette.isEmpty ? inglese(etichette: etichette) : nil
+        var esito = await trova(gruppi: gruppi, descrizione: descrizione, tipo: tipo, videoCon: perVideo, da: da, a: a, luogo: nil, raggioKm: 5,
+                                album: nil, quante: quante, recenti: 60)
+        let video = soloVideo ? ["video"] : []
+        if esito.descrizione {
+            esito.capite = (frase.isEmpty ? [] : ["descrizione · " + frase]) + video
+            if esito.nota == nil && !esito.trovate.isEmpty { esito.nota = "Dalla più simile alla descrizione." }
+        } else {
+            esito.nonCapite = ignote
+            esito.capite = lettura.scritte + video
+            if cose.isEmpty && !ignote.isEmpty && esito.nota == nil {
+                esito.nota = "Non riconosco «\(ignote.joined(separator: " "))»: l'AI di Apple riconosce cose, animali e luoghi nelle foto, non le persone per nome."
+            } else if !ignote.isEmpty && !esito.trovate.isEmpty && esito.nota == nil {
+                esito.nota = "Non riconosco «\(ignote.joined(separator: " "))»: cerco solo il resto."
+            }
         }
         return esito
+    }
+
+    /// «video», «i video», «filmati» nel testo: solo i video; il resto della frase resta com'è.
+    nonisolated static func togliVideo(_ testo: String) -> (String, Bool) {
+        let parole = testo.split(whereSeparator: { $0.isWhitespace }).map(String.init)
+        let chiave = { (p: String) -> String in p.lowercased().folding(options: .diacriticInsensitive, locale: Locale(identifier: "it_IT")) }
+        let video: Set<String> = ["video", "filmati", "filmato", "filmino", "filmini"]
+        let resto = parole.filter { !video.contains(chiave($0)) }
+        guard resto.count < parole.count else { return (testo.trimmingCharacters(in: .whitespaces), false) }
+        var r = resto
+        while let u = r.last, ["i", "il", "dei", "del", "di", "coi", "con", "e"].contains(chiave(u)) { r.removeLast() }
+        while let p = r.first, ["i", "il", "dei", "del", "di", "e"].contains(chiave(p)) { r.removeFirst() }
+        return (r.joined(separator: " "), true)
+    }
+
+    /// Le categorie di Apple in inglese («dog, beach»), per cercare le stesse cose nei video con l'indice nuovo.
+    nonisolated static func inglese(etichette: Set<UInt16>) -> String? {
+        let nomi = etichette.compactMap { k -> String? in
+            Int(k) < DizionarioFoto.etichette.count ? DizionarioFoto.etichette[Int(k)].replacingOccurrences(of: "_", with: " ") : nil
+        }
+        // le più corte: la categoria generale («dog») invece delle razze
+        let scelti = Array(Set(nomi)).sorted { $0.count < $1.count || $0.count == $1.count && $0 < $1 }.prefix(3)
+        return scelti.isEmpty ? nil : scelti.joined(separator: ", ")
+    }
+
+    /// Senza la traduzione di Apple (iPhone con iOS 17, o la traduzione non riuscita): le parole che il dizionario conosce in
+    /// inglese, le altre come sono (molte valgono uguale: graffiti, neon, vinyl…), senza articoli e preposizioni.
+    nonisolated static func ingleseDiRipiego(_ testo: String) -> String {
+        let vuote: Set<String> = ["il", "lo", "la", "l", "i", "gli", "le", "un", "una", "uno", "di", "del", "dello", "della", "dei", "degli", "delle",
+                                  "col", "coi", "con", "e", "a", "al", "alla", "ai", "in", "nel", "nella", "sul", "sulla", "da", "che", "mio", "mia"]
+        let parole = testo.lowercased().split(whereSeparator: { !$0.isLetter && !$0.isNumber }).map(String.init).filter { !vuote.contains($0) }
+        return parole.map { p -> String in
+            if case .etichette(let e)? = DizionarioFoto.capisci(p).cose.first, let n = inglese(etichette: e)?.split(separator: ",").first {
+                return String(n)
+            }
+            return p
+        }.joined(separator: " ")
     }
 
     // MARK: il cuore della ricerca
 
     /// `gruppi`: tutti insieme (in ognuno basta una categoria o un album); poi le date, il luogo, l'album col nome.
-    private static func trova(gruppi: [Gruppo], da: Date?, a: Date?, luogo: CLLocation?, raggioKm: Double, album: String?,
+    /// 5 dic: `descrizione` (inglese) cerca con l'indice nuovo, dalla più simile (senza il modello si usano i gruppi); `tipo`: foto,
+    /// video o tutti e due; `videoCon`: con i gruppi, le stesse cose in inglese per trovare anche i video (che non hanno etichette).
+    private static func trova(gruppi: [Gruppo], descrizione: String? = nil, tipo: TipoMedia = .foto, videoCon: String? = nil,
+                              da: Date?, a: Date?, luogo: CLLocation?, raggioKm: Double, album: String?,
                               quante: Int, recenti: Int) async -> Esito {
         var esito = Esito()
         let opzioni = PHFetchOptions()
         opzioni.sortDescriptors = [NSSortDescriptor(key: "creationDate", ascending: false)]
-        var condizioni = [NSPredicate(format: "mediaType == %d", PHAssetMediaType.image.rawValue)]
+        var condizioni = [predicato(tipo)]
         if let da { condizioni.append(NSPredicate(format: "creationDate >= %@", da as NSDate)) }
         if let a { condizioni.append(NSPredicate(format: "creationDate <= %@", a as NSDate)) }
         opzioni.predicate = NSCompoundPredicate(andPredicateWithSubpredicates: condizioni)
@@ -114,9 +180,38 @@ nonisolated enum FotoLocali {
         let base = raccolta.map { PHAsset.fetchAssets(in: $0, options: opzioni) } ?? PHAsset.fetchAssets(with: opzioni)
         let indice = IndiceFoto.condiviso
         await indice.avvia()                                          // l'analisi di tutta la galleria, se non c'è ancora
+        let clip = IndiceClip.condiviso
+        await clip.avvia()                                            // 5 dic: l'indice per le descrizioni e i video, se non c'è ancora
+        let dentro: Set<String>? = raccolta == nil ? nil : idsDi(base)
 
         var scelte: [PHAsset] = []
-        if gruppi.isEmpty {
+        var fatta = false
+        if let descrizione, !descrizione.isEmpty {
+            if let trovati = await clip.cerca(descrizione, tipo: tipo, quante: 400) {
+                // dalla più simile: le date, il tipo, l'album e il luogo filtrano, l'ordine resta quello della somiglianza
+                esito.descrizione = true
+                fatta = true
+                var punti: [String: Float] = [:]
+                for t in trovati { punti[t.id] = t.punti }
+                let r = PHAsset.fetchAssets(withLocalIdentifiers: trovati.map(\.id), options: opzioni)
+                var buone: [PHAsset] = []
+                for k in 0..<r.count {
+                    let f = r.object(at: k)
+                    if let dentro, !dentro.contains(f.localIdentifier) { continue }
+                    if vicina(f, a: luogo, raggioKm: raggioKm) { buone.append(f) }
+                }
+                buone.sort { (punti[$0.localIdentifier] ?? 0) > (punti[$1.localIdentifier] ?? 0) }
+                scelte = Array(buone.prefix(quante))
+                let s = await clip.statoAttuale()
+                esito.esaminate = s.fatte
+                if s.fase == .indice { esito.nota = "Finora: sto ancora leggendo il rullino (\(cifre(s.fatte)) di \(cifre(s.totale)))." }
+                else if scelte.isEmpty { esito.nota = "Niente di simile nel rullino." }
+            } else {
+                esito.nota = await notaModello()
+                if gruppi.isEmpty { return esito }                    // senza il modello e senza parole di Apple: niente da cercare
+            }
+        }
+        if !fatta && gruppi.isEmpty {
             esito.esaminate = base.count
             var k = 0
             while k < base.count && scelte.count < quante {
@@ -124,10 +219,10 @@ nonisolated enum FotoLocali {
                 if vicina(f, a: luogo, raggioKm: raggioKm) { scelte.append(f) }
                 k += 1
             }
-        } else {
+        } else if !fatta {
             // le più recenti (anche appena scattate) si analizzano subito; il resto lo fa l'analisi della galleria
             var nuove: [String] = []
-            for k in 0..<min(base.count, recenti) { nuove.append(base.object(at: k).localIdentifier) }
+            for k in 0..<min(base.count, recenti) where base.object(at: k).mediaType == .image { nuove.append(base.object(at: k).localIdentifier) }
             await indice.assicura(nuove)
             var buone: Set<String>?
             for g in gruppi {
@@ -135,11 +230,14 @@ nonisolated enum FotoLocali {
                 for t in g.album { s.formUnion(idsAlbum(t)) }
                 buone = buone.map { $0.intersection(s) } ?? s
             }
+            // 5 dic: i video con le stesse cose, dall'indice nuovo (se c'è)
+            if let videoCon, tipo != .foto, let v = await clip.cerca(videoCon, tipo: .video, quante: 200) {
+                buone = (buone ?? []).union(v.map(\.id))
+            }
             esito.esaminate = await indice.analizzate
             let ids = Array(buone ?? [])
             if !ids.isEmpty {
                 let trovati = PHAsset.fetchAssets(withLocalIdentifiers: ids, options: opzioni)
-                let dentro: Set<String>? = raccolta == nil ? nil : idsDi(base)
                 var k = 0
                 while k < trovati.count && scelte.count < quante {
                     let f = trovati.object(at: k)
@@ -156,24 +254,49 @@ nonisolated enum FotoLocali {
         let etichette = await indice.etichette(di: scelte.prefix(30).map(\.localIdentifier))
         for c in scelte {
             esito.trovate.append(c.localIdentifier)
+            if c.mediaType == .video { esito.durate[c.localIdentifier] = c.duration }
             guard esito.righe.count < 30 else { continue }
             var riga: [String: String] = ["data": c.creationDate.map { f.string(from: $0) } ?? "senza data"]
+            if c.mediaType == .video { riga["video"] = VideoBreve.durata(c.duration) }
             if let e = etichette[c.localIdentifier], !e.isEmpty {
                 riga["contenuto"] = e.prefix(5).map { DizionarioFoto.etichette[Int($0)].replacingOccurrences(of: "_", with: " ") }.joined(separator: ", ")
             }
             if let p = c.location { riga["coordinate"] = String(format: "%.4f, %.4f", p.coordinate.latitude, p.coordinate.longitude) }
             esito.righe.append(riga)
         }
-        if esito.trovate.isEmpty {
+        if esito.trovate.isEmpty && esito.nota == nil {
             let stato = await indice.stato()
             if !gruppi.isEmpty && !stato.completa && stato.totale > 0 {
                 esito.nota = "Nessuna finora: sto ancora analizzando la galleria (\(stato.fatte) di \(stato.totale) foto)."
             } else {
-                esito.nota = "nessuna foto con questi criteri"
+                esito.nota = tipo == .video ? "nessun video con questi criteri" : "nessuna foto con questi criteri"
             }
         }
         return esito
     }
+
+    /// Foto, video o tutti e due.
+    private static func predicato(_ tipo: TipoMedia) -> NSPredicate {
+        switch tipo {
+        case .foto: return NSPredicate(format: "mediaType == %d", PHAssetMediaType.image.rawValue)
+        case .video: return NSPredicate(format: "mediaType == %d", PHAssetMediaType.video.rawValue)
+        case .tutto: return NSPredicate(format: "mediaType == %d OR mediaType == %d", PHAssetMediaType.image.rawValue, PHAssetMediaType.video.rawValue)
+        }
+    }
+
+    /// Perché le descrizioni non si possono ancora cercare: il modello che arriva, che si prepara, o che aspetta la rete.
+    private static func notaModello() async -> String {
+        let s = await IndiceClip.condiviso.statoAttuale()
+        let mb = await MainActor.run { AvanzamentoFoto.condiviso.clip.scaricatiMB }
+        switch s.fase {
+        case .scarico: return "Le descrizioni arrivano col modello (\(Int(mb)) di \(Int(IndiceClip.totaleMB)) MB): intanto cerco con le parole di Apple."
+        case .compilo: return "Il modello per le descrizioni si sta preparando: ancora qualche secondo."
+        default: return "Il modello per le descrizioni non è ancora arrivato (serve la rete): lo scarico appena posso. Intanto cerco con le parole di Apple."
+        }
+    }
+
+    /// I numeri con il punto delle migliaia («8.312»), come nel pannello.
+    nonisolated static func cifre(_ n: Int) -> String { n.formatted(.number.locale(Locale(identifier: "it_IT"))) }
 
     private static func vicina(_ f: PHAsset, a luogo: CLLocation?, raggioKm: Double) -> Bool {
         guard let luogo else { return true }
@@ -499,6 +622,25 @@ final class AvanzamentoFoto: ObservableObject {
 
     /// La foto riletta a galleria finita (vedi IndiceFoto.rileggi).
     func mostra(_ c: CampioneFoto) { if campione != c { campione = c } }
+
+    /// 5 dic · l'indice per descrizione e per i video (IndiceClip): il modello che arriva (MB), poi le foto e i video letti.
+    @Published private(set) var clip = StatoClip()
+    /// Sale ogni 1.000 foto dell'indice nuovo: una ricerca per descrizione aperta si ripete e trova anche quelle appena lette.
+    @Published private(set) var passoClip = -1
+
+    func aggiornaClip(_ s: StatoClip) {
+        var n = s
+        if s.fase == .scarico && clip.fase == .scarico { n.scaricatiMB = max(s.scaricatiMB, clip.scaricatiMB) }
+        if clip != n { clip = n }
+        let p = n.fase == .indice ? n.fatte / 1000 : -1
+        if passoClip != p { passoClip = p }
+    }
+
+    /// I MB del modello mentre arriva (4 volte al secondo).
+    func modello(mb: Double) {
+        guard clip.fase == .scarico, mb > clip.scaricatiMB + 0.05 else { return }
+        clip.scaricatiMB = min(IndiceClip.totaleMB, mb)
+    }
 
     func aggiorna(fatte: Int, totale: Int, attivo: Bool, campione: CampioneFoto? = nil) {
         if self.fatte != fatte { self.fatte = fatte }
