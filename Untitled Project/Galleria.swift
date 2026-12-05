@@ -132,6 +132,9 @@ struct VistaImmagini: View {
     @State var iniziale: Int
     @Environment(\.chiudiOVia) private var chiudi
     @State private var pagina: PaginaWeb?
+    /// 5 dic (il signore, 03:24: «gli ho detto chiudi il video, ha chiuso direttamente l'app»): con il visore aperto le frasi di FOTO
+    /// valgono qui, senza il cervello: «il prossimo», «quello prima», «chiudi il video» (chiude il visore, non la sezione), «chiudi».
+    static var aVoce: ((Jarvis.AzioneFlusso) -> Bool)?
 
     var body: some View {
         NavigationStack {
@@ -172,6 +175,25 @@ struct VistaImmagini: View {
             .sheet(item: $pagina) { p in BrowserInterno(url: p.url).ignoresSafeArea() }
         }
         .preferredColorScheme(.dark)
+        .onAppear {
+            let n = immagini.count
+            VistaImmagini.aVoce = { a in
+                switch a {
+                case .prossimo:
+                    guard iniziale + 1 < n else { Suoni.errore(); return true }    // l'ultima: un suono, niente cervello
+                    withAnimation(.easeOut(duration: 0.25)) { iniziale += 1 }
+                case .precedente:
+                    guard iniziale > 0 else { Suoni.errore(); return true }        // la prima
+                    withAnimation(.easeOut(duration: 0.25)) { iniziale -= 1 }
+                case .ferma: chiudi()
+                case .mostra: break                                  // è già a tutto schermo (un video parte da solo)
+                case .apri: return false
+                }
+                Suoni.tocco()
+                return true
+            }
+        }
+        .onDisappear { VistaImmagini.aVoce = nil }
     }
 
     private var attuale: Immagine? { immagini.indices.contains(iniziale) ? immagini[iniziale] : nil }

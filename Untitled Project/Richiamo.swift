@@ -306,6 +306,15 @@ final class Richiamo {
         return ""
     }
 
+    /// 5 dic: una frase che negli Occhi è un loro comando (video, stop, flash, giro, zoom, girati) o «basta»/«stop» da soli.
+    static func comandoDegliOcchi(_ t: String) -> Bool {
+        if Jarvis.eSoloSilenzio(t) { return true }
+        guard case .scheda(let a)? = ComandoVocale.riconosci(t, dentro: .occhi) else { return false }
+        let occhi: [ComandoVocale.AzioneScheda] = [.occhiVideo, .occhiVideoFlash, .occhiStop, .occhiFlashSi, .occhiFlashNo, .occhiGiro,
+                                                  .occhiGira, .occhiZoomAvanti, .occhiZoomIndietro, .occhiZoomNormale]
+        return occhi.contains(a)
+    }
+
     /// Il riconoscimento sull'iPhone, dopo una pausa, a volte ricomincia la trascrizione da capo invece di allungarla.
     /// Vero se il testo nuovo non è il seguito del precedente ma un pezzo nuovo.
     nonisolated static func pezzoNuovo(precedente: String, nuovo: String, pausa: TimeInterval) -> Bool {
@@ -342,6 +351,9 @@ final class Richiamo {
                 if trovato == nil, !soloNome, occhiAspettano?() == true {
                     let t = segmento.trimmingCharacters(in: CharacterSet(charactersIn: " ,.!?;:"))
                     if Richiamo.cominciaConScatto(t) || Jarvis.azioneFoto(t) != nil || Jarvis.azioneFotoSecca(t) != nil { trovato = t; soloDopoNome = false }   // 13.9 (22): anche «salvala», «archivia», «elimina»
+                    // 5 dic (il signore, 03:26: i comandi di FOTO «non funzionano»): anche quelli di FOTO («il prossimo», «mostramelo»,
+                    // «chiudi il video») e del video («stop», «basta», «accendi flash», «registra») valgono senza «Jarvis»
+                    else if Jarvis.azioneFlusso(t) != nil || Richiamo.comandoDegliOcchi(t) { trovato = t; soloDopoNome = false }
                 }
                 // decisione del signore (24 ott, M8): mentre usa l'orologio, per 10 secondi l'iPhone non prende le frasi senza «Jarvis»
                 // (sentirebbe la domanda fatta al polso, o la voce dell'orologio, e risponderebbe anche lui)

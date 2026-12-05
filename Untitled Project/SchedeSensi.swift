@@ -593,8 +593,8 @@ struct VistaFotoScheda: View {
             .padding(12)
             .background(tinta.opacity(0.07))
             .clipShape(RoundedRectangle(cornerRadius: 12))
-            .id("fotoCerca")                                     // 12 nov (CampoInAlto): con la tastiera su, in cima con i risultati sotto
-            .onChange(of: cercaAttiva) { _, su in if su { CampoInAlto.porta("fotoCerca") } }
+            // 5 dic (il signore, video delle 03:33: «quando clicco per cercare mi va in alto e si mescola le scritte, deve rimanere
+            // centrato»): in Foto il campo resta dov'è quando sale la tastiera (prima saliva in cima e la pagina finiva sotto l'ora)
 
             // 11.0 (3): le cose capite, in fila col «+» (devono esserci tutte nella foto)
             if !capite.isEmpty {

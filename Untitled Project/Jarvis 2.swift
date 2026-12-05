@@ -578,7 +578,10 @@ final class Jarvis: NSObject, ObservableObject {
         // 13.9 (22): nell'Archivio la foto porta come descrizione la prima frase di quello che ha detto JARVIS guardandola
         FotoOcchi.condivise.descrizione = { [weak self] id in self?.descrizioneFotoOcchi(id) }
         // 13.9 (21–22): con gli Occhi aperti che aspettano lo scatto a voce, «scatta» (e «salvala», «scartala») vale anche senza «Jarvis»
-        richiamo.occhiAspettano = { [weak self] in self?.occhi != nil && OcchiAperti.scatta != nil }
+        richiamo.occhiAspettano = { [weak self] in
+            // 5 dic: anche con FOTO aperto (dagli Occhi o dalla chat) o col visore a tutto schermo davanti
+            (self?.occhi != nil && OcchiAperti.scatta != nil) || FotoOcchi.condivise.flusso != nil || VistaImmagini.aVoce != nil
+        }
         // 12.0 (10): la regia (Regia.swift): il sì delle conferme lo controlla l'app sull'ultima frase del signore; le sezioni col
         // microfono o la fotocamera aperte dal cervello si aprono quando JARVIS ha finito di parlare
         Regia.condivisa.ultimaFrase = { [weak self] in
@@ -923,10 +926,12 @@ final class Jarvis: NSObject, ObservableObject {
     }
 
     private func eseguiFlusso(_ a: AzioneFlusso) -> Bool {
+        if let v = VistaImmagini.aVoce, v(a) { return true }          // 5 dic: il visore a tutto schermo (Foto, chat) davanti
         let f = FotoOcchi.condivise
         switch a {
-        case .prossimo: return f.muovi?(1) ?? false
-        case .precedente: return f.muovi?(-1) ?? false
+        // 5 dic: con FOTO aperto la frase è sua anche quando non si può andare oltre (la prima, l'ultima): un suono, niente cervello
+        case .prossimo: guard let m = f.muovi else { return false }; if !m(1) { Suoni.errore() }; return true
+        case .precedente: guard let m = f.muovi else { return false }; if !m(-1) { Suoni.errore() }; return true
         case .mostra: return f.mostraGrande?(true) ?? false
         case .ferma: return f.mostraGrande?(false) ?? false
         case .apri: return occhi != nil ? (OcchiAperti.apriFoto?() ?? false) : false
@@ -936,6 +941,9 @@ final class Jarvis: NSObject, ObservableObject {
     /// 13.9 (22) · FOTO: la foto al centro di FOTO (o l'ultima da scegliere) va nell'Archivio (-1) o si scarta (+1); vero se l'ha fatto
     /// (o se ha detto che non c'è nessuna foto). Falso: non si sta parlando di foto, la frase va al cervello.
     private func comandoFoto(_ verso: Int, maschile: Bool = false) -> Bool {
+        // 5 dic: nel visore a tutto schermo (galleria, chat) «tienilo» e «buttalo via» non valgono (quello è già nel rullino): un
+        // suono, e mai sulle carte degli Occhi rimaste dietro
+        if VistaImmagini.aVoce != nil { Suoni.errore(); return true }
         let f = FotoOcchi.condivise
         let delleFoto = occhi != nil || f.flusso != nil || messaggi.last(where: { $0.ruolo == "user" })?.fotoOcchi != nil
         guard delleFoto else { return false }
@@ -1624,6 +1632,10 @@ final class Jarvis: NSObject, ObservableObject {
         if Pronunce.modalitaDelCervello(ripensata) { return false }   // 13.9 (29): le modalità del cervello vanno a lui
         let frase = sottovoce(ripensata)
         if frase.isEmpty { return true }                    // solo «sbatti» o «voce normale»: fatto
+        // 5 dic (il signore: «comandi che non creano conflitti»): con FOTO, il visore o gli Occhi davanti le loro frasi vengono prima
+        // dei comandi generali: «indietro» è quello prima (non chiude), «chiudilo» e «chiudi la foto» chiudono il video o il visore (non
+        // la sezione), «fammi vedere le foto» negli Occhi apre FOTO (non la galleria). Senza niente davanti eseguiFlusso è falso.
+        if let a = Jarvis.azioneFlusso(Jarvis.togliRichiamo(frase).0), eseguiFlusso(a) { return true }
         if Benvenuto.eFraseDiTony(frase) { fraseDiTony(); return true }
         // 9 nov (logica approvata dal signore): «spegni il microfono» = SPENTO (come la pressione lunga sul reattore)
         let ordine = frase.lowercased().trimmingCharacters(in: CharacterSet(charactersIn: " ,.!?;:"))
@@ -1667,6 +1679,8 @@ final class Jarvis: NSObject, ObservableObject {
             // 5 dic: con gli Occhi che registrano, «basta» ferma il video (se non registrano, tutto come prima)
             if occhi != nil, Jarvis.eSoloSilenzio(frase), let c = OcchiAperti.comando, c(.occhiStop) { return true }
             if Jarvis.eSoloSilenzio(frase) { return false }          // «basta», «stop»: restano un ordine di silenzio
+            // 5 dic: col visore a tutto schermo davanti, «chiudi» chiude il visore (non la sezione sotto)
+            if let v = VistaImmagini.aVoce, v(.ferma) { return true }
             chiudiInterruzione()
             UIImpactFeedbackGenerator(style: .medium).impactOccurred()
             chiudiChiesto = true
