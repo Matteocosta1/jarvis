@@ -5270,7 +5270,9 @@ const OPUS_SU_RICHIESTA = new RegExp([
   "\\bconfront(?:a|ami|are|ate|iamo|iamoci|ando)\\b",
   "\\b(strategi|pianific|progetta|business plan|pro e contro|conviene di piu|cosa conviene)",
   "\\b(scrivi|scrivimi|prepara|preparami|redigi|stendi|componi)\\b.{0,30}\\b(mail|email|e-mail|lettera|proposta|post|relazione|testo|contratto|preventivo|messaggio lungo|discorso|presentazione)",
-  "\\b(codice|script|bug|funzione javascript|query sql)\\b",
+  "\\b(script|bug|funzione javascript|query sql)\\b",
+  // 5 dic: «codice» da solo non chiede di lavorarci («è lo stesso codice dei tuoi occhi» finiva su Opus): serve l'invito a farlo
+  "\\b(?:scrivi|scrivimi|scriviamo|riscrivi|correggi|correggimi|correggiamo|sistemami|sistemalo|sistemiamo|guardami|guardiamo|guardalo|controlla|controllami|controlliamo|leggi|leggimi|rileggi|rivedi|modifica|modifichiamo|cambia|cambiamo|prepara|preparami|genera|ottimizza|fammi vedere)\\b[^,.;:!?]{0,20}\\bcodice\\b(?! fiscale)",
   "\\b(conti della serata|bilancio|incassi della serata|chiusura della serata|contratto)",
   "^wiretap:|\\bverbale\\b",
 ].join("|"));
