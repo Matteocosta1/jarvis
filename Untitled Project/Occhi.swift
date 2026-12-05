@@ -82,6 +82,8 @@ struct Occhi: View {
 
     /// Il giro: quanto dura e quanti fotogrammi manda a JARVIS.
     static let durataGiro = 5.0
+    /// 5 dic (il signore, 03:10): tenuto mezzo secondo (l'anello attorno a REC si riempie) = video; prima = il giro.
+    static let sogliaREC = 0.5
     static let fotogrammiGiro = 4
 
     @State private var motore = MotoreOcchi()
@@ -102,6 +104,13 @@ struct Occhi: View {
     @State private var premutoREC = false
     @State private var fermaAlRilascio = false
     @State private var attesaREC: Task<Void, Never>?
+    /// 5 dic (il signore, 03:10: «vorrei che il pulsante diventasse rosso… il feedback aptico in timing con l'azione… la cosa di
+    /// pressione»): l'anello che si riempie tenendo premuto, il video davvero partito (rosso pieno e colpo forte in quell'istante),
+    /// il dito ancora giù (rete di sicurezza se iOS si prende il gesto: il tasto non resta mai bloccato).
+    @State private var caricaREC: CGFloat = 0
+    @State private var inOnda = false
+    @State private var fermatoDalDito = false
+    @GestureState private var ditoREC = false
     /// La didascalia scritta in Social prima di venire qui: torna a Social con lo scatto.
     @State private var didaSocial: String?
     @State private var mancano = 5
@@ -382,19 +391,28 @@ struct Occhi: View {
                         // 26 ott sera: aperti da Social, REC registra il video per Social (tocco = parte, tocco = stop)
                         // 4 dic · VIDEO (pagina «JARVIS · Video», approvata): tocco = il giro di sempre; tenuto premuto = video per JARVIS
                         // con l'audio (lasciato il dito si ferma, al massimo 30 s); partito a voce, un tocco lo ferma. Per Social come prima
+                        // 5 dic: premuto = si schiaccia e l'anello si riempie; giro o video in corso = rosso pieno
                         ZStack {
-                            Circle().stroke(Color.red.opacity(filmando ? 1 : 0.85), lineWidth: 2).frame(width: 54, height: 54)
+                            Circle().fill(Color.red.opacity(recAttivo ? 1 : 0)).frame(width: 54, height: 54)
+                            Circle().stroke(Color.red.opacity(recAttivo ? 1 : 0.85), lineWidth: 2).frame(width: 54, height: 54)
+                            Circle().trim(from: 0, to: caricaREC)
+                                .stroke(Color.red, style: StrokeStyle(lineWidth: 3, lineCap: .round))
+                                .rotationEffect(.degrees(-90))
+                                .frame(width: 64, height: 64)
                             Text("REC").font(.system(size: 12, weight: .bold, design: .monospaced)).foregroundStyle(.white)
                         }
-                        .shadow(color: .red.opacity(filmando ? 0.9 : 0.5), radius: filmando ? 12 : 8)
-                        .scaleEffect(premutoREC ? 1.12 : 1)
-                        .animation(.easeOut(duration: 0.15), value: premutoREC)
+                        .shadow(color: .red.opacity(recAttivo ? 0.95 : 0.5), radius: recAttivo ? 14 : 8)
+                        .scaleEffect(premutoREC && !recAttivo ? 0.92 : 1)
+                        .animation(.easeOut(duration: 0.12), value: premutoREC)
+                        .animation(.easeOut(duration: 0.15), value: recAttivo)
                         .contentShape(Circle())
                         .gesture(
                             DragGesture(minimumDistance: 0)
+                                .updating($ditoREC) { _, giu, _ in giu = true }
                                 .onChanged { _ in premeREC() }
                                 .onEnded { _ in lasciaREC() }
                         )
+                        .onChange(of: ditoREC) { _, giu in if !giu { ditoPerso() } }
                         .allowsHitTesting(agganciato && !scattando && !registrando)
                         .accessibilityElement()
                         .accessibilityAddTraits(.isButton)
@@ -602,29 +620,60 @@ struct Occhi: View {
 
     // MARK: 4 dic · VIDEO per JARVIS (pagina «JARVIS · Video» v3, approvata dal signore alle 23:58)
 
-    /// Il dito su REC: dopo 0,35 s (ancora giù) parte il video; se sta già registrando (partito a voce) il rilascio lo ferma.
+    /// REC rosso pieno: il giro in corso, il video davvero partito (o quello per Social).
+    private var recAttivo: Bool { registrando || inOnda || (filmando && !perJarvis) }
+
+    /// Il dito su REC: un colpo leggero e il tasto si schiaccia; l'anello si riempie in mezzo secondo e, se il dito è ancora giù,
+    /// parte il video. Se sta già registrando (partito a voce) il rilascio lo ferma.
     private func premeREC() {
         guard !premutoREC else { return }
         premutoREC = true
+        UIImpactFeedbackGenerator(style: .soft).impactOccurred()
         if modoSocial && manualeStark { return }                      // per Social il REC resta tocco = parte, tocco = ferma
         if filmando { fermaAlRilascio = true; return }
         fermaAlRilascio = false
+        caricaREC = 0
+        withAnimation(.linear(duration: Occhi.sogliaREC)) { caricaREC = 1 }
         attesaREC?.cancel()
         attesaREC = Task { @MainActor in
-            try? await Task.sleep(for: .milliseconds(350))
+            try? await Task.sleep(for: .seconds(Occhi.sogliaREC))
             guard !Task.isCancelled, premutoREC else { return }
             attesaREC = nil
             filmaPerJarvis()
         }
     }
 
-    /// Il dito si alza: tocco breve = il giro (o il REC di Social); dopo un video tenuto premuto, il video si ferma.
+    /// Il dito si alza: tocco breve = il giro (o il REC di Social); dopo un video tenuto premuto, il video si ferma (col colpo
+    /// nell'istante in cui si ferma).
     private func lasciaREC() {
         premutoREC = false
+        withAnimation(.easeOut(duration: 0.12)) { caricaREC = 0 }
         if modoSocial && manualeStark { fermaAlRilascio = false; filma(); return }
-        if fermaAlRilascio { fermaAlRilascio = false; Suoni.tocco(); motore.fermaFilm(); return }
+        if fermaAlRilascio { fermaAlRilascio = false; fermaVideoDalDito(); return }
         if let a = attesaREC { a.cancel(); attesaREC = nil; Task { await giro() }; return }
-        if filmando && perJarvis { motore.fermaFilm() }
+        if filmando && perJarvis { fermaVideoDalDito() }
+    }
+
+    private func fermaVideoDalDito() {
+        fermatoDalDito = true
+        UIImpactFeedbackGenerator(style: .medium).impactOccurred()
+        Suoni.tocco()
+        motore.fermaFilm()
+    }
+
+    /// iOS si è preso il dito (un altro gesto, una notifica) senza il rilascio: niente giro per sbaglio, il video si ferma, il tasto
+    /// torna libero. Un attimo dopo, così il rilascio normale arriva prima.
+    private func ditoPerso() {
+        Task { @MainActor in
+            try? await Task.sleep(for: .milliseconds(80))
+            guard premutoREC else { return }
+            premutoREC = false
+            withAnimation(.easeOut(duration: 0.12)) { caricaREC = 0 }
+            attesaREC?.cancel()
+            attesaREC = nil
+            if modoSocial && manualeStark { return }
+            if filmando && perJarvis { fermaAlRilascio = false; fermaVideoDalDito() }
+        }
     }
 
     /// VoiceOver: il tocco di REC (giro, o ferma il video).
@@ -641,10 +690,16 @@ struct Occhi: View {
         perJarvis = true
         inizioFilm = Date()
         stato = flash ? "REGISTRO · TORCIA ACCESA" : "REGISTRO"
-        UIImpactFeedbackGenerator(style: .rigid).impactOccurred()
+        fermatoDalDito = false
         motore.filma(url, massimo: 30, torcia: flash, partito: { ok in
-            guard !ok else { return }
             Task { @MainActor in
+                if ok {
+                    // 5 dic: il colpo forte e il rosso pieno nell'istante in cui il video parte davvero
+                    UIImpactFeedbackGenerator(style: .heavy).impactOccurred()
+                    inOnda = true
+                    caricaREC = 0
+                    return
+                }
                 filmando = false
                 perJarvis = false
                 Suoni.errore()
@@ -658,7 +713,9 @@ struct Occhi: View {
     private func finitoVideoJarvis(_ u: URL?) {
         filmando = false
         perJarvis = false
-        UIImpactFeedbackGenerator(style: .light).impactOccurred()
+        inOnda = false
+        if !fermatoDalDito { UIImpactFeedbackGenerator(style: .medium).impactOccurred() }   // fermato dai 30 secondi o a voce
+        fermatoDalDito = false
         guard !chiuso else { if let u { try? FileManager.default.removeItem(at: u) }; return }
         guard let u else { Suoni.errore(); OcchiAperti.parla?("Il video non è riuscito, Sir: riprovi."); return }
         Suoni.tocco()
@@ -1039,6 +1096,7 @@ struct Occhi: View {
         let resto = Occhi.durataGiro - Date().timeIntervalSince(inizio)
         if resto > 0 { try? await Task.sleep(for: .seconds(resto)) }
         conto.cancel()
+        UIImpactFeedbackGenerator(style: .medium).impactOccurred()    // 5 dic: il giro finisce (il tasto torna vuoto) nello stesso istante
         if flash { motore.torcia(false) }
         guard !chiuso else { return }
         registrando = false

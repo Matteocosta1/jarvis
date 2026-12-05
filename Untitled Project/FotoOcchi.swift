@@ -35,6 +35,8 @@ nonisolated struct ScattoOcchi: Identifiable, Codable, Equatable, Sendable {
     /// e il filmato sta accanto (`<id>.mov`).
     var secondi: Double? = nil
     var parlato: String? = nil
+    /// 5 dic: salvata, aspetta che JARVIS l'abbia guardata per andare nell'Archivio (resta sul telefono finché non ci va).
+    var daCopiare: Bool? = nil
     var eVideo: Bool { secondi != nil }
 }
 
@@ -50,6 +52,9 @@ final class FotoOcchi: ObservableObject {
     var flusso: ((Int) -> Bool)?
     /// La descrizione per l'Archivio (la prima frase della risposta di JARVIS): la dà Jarvis.
     var descrizione: ((UUID) -> String?)?
+    /// 5 dic: una carta salvata che JARVIS non ha ancora visto: prima la guarda (e dice cos'è), poi va nell'Archivio con la sua frase
+    /// (`copiaInArchivio`, la chiama Jarvis). Lo imposta Jarvis.
+    var guardaPrima: ((UUID) -> Void)?
 
     var inAttesa: [Scatto] { scatti.filter { $0.stato == .attesa } }
 
@@ -71,9 +76,10 @@ final class FotoOcchi: ObservableObject {
 
     /// Le foto e i video non scartati e non ancora mandati (al massimo `massimo` immagini; un giro conta i suoi fotogrammi, un video
     /// i suoi, 4 se parte insieme ad altro), segnati come mandati.
-    func prendiDaMandare(massimo: Int) -> DaMandare {
+    /// 5 dic: `soli`: solo queste carte (lo scatto con la domanda, la carta appena salvata).
+    func prendiDaMandare(massimo: Int, soli: Set<UUID>? = nil) -> DaMandare {
         var r = DaMandare()
-        let pronti = scatti.indices.filter { !scatti[$0].inviata }
+        let pronti = scatti.indices.filter { !scatti[$0].inviata && (soli?.contains(scatti[$0].id) ?? true) }
         let insieme = pronti.count > 1
         var righe: [String] = [], nFoto = 0, nVideo = 0
         for i in pronti {
@@ -211,11 +217,43 @@ final class FotoOcchi: ObservableObject {
 
     /// Su: nell'Archivio di JARVIS (cartella «occhi»), con la coda sicura dell'Archivio (riparte da sola se manca la rete).
     /// Esce dalle FOTO da scegliere; in chat resta, col bordo acceso.
+    /// 5 dic: una carta che JARVIS non ha ancora visto prima la guarda lui (`guardaPrima`): esce subito dalle FOTO, nell'Archivio
+    /// va quando ha risposto, con la sua frase.
     @discardableResult
     func archivia(_ id: UUID, muto: Bool = false) -> Bool {
         guard let i = scatti.firstIndex(where: { $0.id == id }), scatti[i].stato == .attesa else { return false }
         let s = scatti[i]
         let nome = "Occhi " + FotoOcchi.quando(s.quando)          // coi secondi: due foto dello stesso minuto non si sovrascrivono
+        let primaGuarda = !s.inviata && guardaPrima != nil
+        if !primaGuarda {
+            guard copia(s, nome: nome) else { return false }      // già vista da JARVIS: nell'Archivio adesso, con la sua frase
+        }
+        scatti[i].stato = .archivio
+        scatti[i].nomeArchivio = nome
+        if primaGuarda { scatti[i].daCopiare = true }
+        salvaIndice()
+        if !muto { Suoni.pronto() }
+        if primaGuarda { guardaPrima?(id) }
+        return true
+    }
+
+    /// 5 dic: la carta salvata, guardata da JARVIS: adesso va nell'Archivio, con la sua frase.
+    func copiaInArchivio(_ id: UUID) {
+        guard let i = scatti.firstIndex(where: { $0.id == id }), scatti[i].stato == .archivio, scatti[i].daCopiare == true,
+              let nome = scatti[i].nomeArchivio else { return }
+        scatti[i].daCopiare = nil
+        salvaIndice()
+        _ = copia(scatti[i], nome: nome)
+    }
+
+    /// 5 dic: all'avvio, le carte salvate che non sono arrivate nell'Archivio (l'app chiusa mentre JARVIS le guardava): ci vanno adesso.
+    func copiaRimaste() {
+        for s in scatti where s.stato == .archivio && s.daCopiare == true { copiaInArchivio(s.id) }
+    }
+
+    /// La copia nell'Archivio (cartella «occhi»): la foto o i fotogrammi del giro; il video ricompresso, e anche nel rullino.
+    private func copia(_ s: Scatto, nome: String) -> Bool {
+        let id = s.id
         let detto = descrizione?(id)
         if s.eVideo {
             // 4 dic · VIDEO: su = Archivio (ricompresso a 1280 px, sotto i 50 MB dell'Archivio) e rullino. Si lavora su una copia,
@@ -235,10 +273,6 @@ final class FotoOcchi: ObservableObject {
                 }
                 try? FileManager.default.removeItem(at: copia)
             }
-            scatti[i].stato = .archivio
-            scatti[i].nomeArchivio = nome
-            salvaIndice()
-            if !muto { Suoni.pronto() }
             return true
         }
         let gruppo = s.fotogrammi > 1 ? "occhi-\(id.uuidString)" : nil
@@ -247,11 +281,15 @@ final class FotoOcchi: ObservableObject {
             ArchivioCentrale.copia(nome: s.fotogrammi > 1 ? "\(nome) · giro \(k + 1)" : nome, cartella: "occhi", tipo: "image/jpeg", dati: d,
                                    descrizione: detto.map { "Occhi · \($0)" } ?? "Occhi", gruppo: gruppo)
         }
-        scatti[i].stato = .archivio
-        scatti[i].nomeArchivio = nome
-        salvaIndice()
-        if !muto { Suoni.pronto() }
         return true
+    }
+
+    /// «5 DIC 03.19.10»: giorno e ora coi secondi, per la riga sotto FOTO.
+    nonisolated static func breve(_ d: Date) -> String {
+        let f = DateFormatter()
+        f.locale = Locale(identifier: "it_IT")
+        f.dateFormat = "d MMM HH.mm.ss"
+        return f.string(from: d).uppercased()
     }
 
     /// «28 nov 2026 06.10.23»: data e ora coi secondi per il nome nell'Archivio.
@@ -300,7 +338,7 @@ final class FotoOcchi: ObservableObject {
 
     /// Restano le foto da scegliere e quelle ancora in chat (`legate`); le altre (archiviate, uscite dalla chat) si tolgono dal telefono.
     func tieni(_ legate: Set<UUID>) {
-        let via = scatti.filter { $0.stato != .attesa && !legate.contains($0.id) }
+        let via = scatti.filter { $0.stato != .attesa && !legate.contains($0.id) && $0.daCopiare != true }
         guard !via.isEmpty else { return }
         via.forEach(togliFile)
         scatti.removeAll { s in via.contains { $0.id == s.id } }
@@ -500,6 +538,7 @@ struct FlussoFoto: View {
                 .font(.system(size: 9, weight: .semibold, design: .monospaced)).tracking(1.5)
                 .foregroundStyle(Color.tenue)
                 .lineLimit(1)
+                .minimumScaleFactor(0.75)                               // 5 dic: sugli iPhone piccoli si stringe invece di tagliarsi
                 .frame(minHeight: 14)
                 .padding(.horizontal, 20)
                 .padding(.bottom, 20)
@@ -773,9 +812,11 @@ struct FlussoFoto: View {
             return
         }
         UIImpactFeedbackGenerator(style: verso < 0 ? .medium : .light).impactOccurred()
-        let nome = foto.scatto(id).map { "Occhi " + FotoOcchi.quando($0.quando) }
+        // 5 dic (il signore, 03:19: «non ci viene scritto nel rullino»): la riga era lunga (col nome intero e l'anno) e si tagliava
+        // proprio su «E NEL RULLINO». Ora come nel mockup: «ARCHIVIO › OCCHI · 5 DIC 03.19.10 · E NEL RULLINO»
+        let nome = foto.scatto(id).map { FotoOcchi.breve($0.quando) }
         let video = foto.scatto(id)?.eVideo == true
-        mostra(verso < 0 ? "ARCHIVIO › OCCHI · \((nome ?? "").uppercased())\(video ? " · E NEL RULLINO" : "")" : (video ? "SCARTATO" : "SCARTATA"))
+        mostra(verso < 0 ? "ARCHIVIO › OCCHI · \(nome ?? "")\(video ? " · E NEL RULLINO" : "")" : (video ? "SCARTATO" : "SCARTATA"))
         withAnimation(.timingCurve(0.4, 0, 0.6, 1, duration: 0.26)) { vola = (id, CGFloat(verso)) }
         Task { @MainActor in
             try? await Task.sleep(for: .milliseconds(270))

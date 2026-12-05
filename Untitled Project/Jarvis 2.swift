@@ -563,13 +563,17 @@ final class Jarvis: NSObject, ObservableObject {
         // Occhi si chiudono, o subito se lo scatto porta una domanda («scatta, cos'è?»)
         // 07:01 (il signore: «il miglior compromesso»): aperti dall'icona invece ogni scatto va a JARVIS subito, e lui dice cos'è (lo
         // scatto dopo lo interrompe); la scelta in FOTO è la stessa. Alla chiusura degli Occhi le foto non scartate vanno nell'Archivio
+        // 5 dic (il signore, 03:13: «tocchi qualcosa e Jarvis subito parla… sarebbe bello che parlasse se uno decide di mettere in
+        // archivio; se si scarta è inutile che parla, mi fa solo spendere soldi»; scelte delle 03:20): ogni scatto, giro e video è
+        // solo una carta in FOTO e JARVIS sta zitto (costo 0). Parla soltanto quando una carta va nell'Archivio (la guarda e dice
+        // cos'è: la sua frase è la descrizione nell'Archivio; una carta alla volta, senza interrompersi) o quando lo scatto porta una
+        // domanda («scatta, cos'è?»). Le carte non scelte restano in FOTO anche quando gli Occhi si chiudono.
         OcchiAperti.consegna = { [weak self] dati in
             guard let self, !dati.isEmpty else { return }
-            _ = FotoOcchi.condivise.aggiungi(dati)
-            let detta = self.prendiDomandaOcchi()
-            if self.occhi?.aVoce == true { if let detta { self.mandaFotoOcchi(detta) } } else { self.mandaFotoOcchi(detta, nascosta: true) }
+            let id = FotoOcchi.condivise.aggiungi(dati)
+            if let detta = self.prendiDomandaOcchi(), let id { self.mandaFotoOcchi(detta, nascosta: self.occhi?.aVoce != true, soli: [id]) }
         }
-        FotoOcchi.condivise.sceltaFinita = { [weak self] in self?.mandaFotoOcchi(nil) }
+        FotoOcchi.condivise.guardaPrima = { [weak self] id in self?.guardaEArchivia(id) }
         OcchiAperti.consegnaVideo = { [weak self] url in self?.ricevutoVideoOcchi(url) }   // 4 dic · VIDEO: REC tenuto premuto
         // 13.9 (22): nell'Archivio la foto porta come descrizione la prima frase di quello che ha detto JARVIS guardandola
         FotoOcchi.condivise.descrizione = { [weak self] id in self?.descrizioneFotoOcchi(id) }
@@ -627,6 +631,7 @@ final class Jarvis: NSObject, ObservableObject {
         }
         carica()
         FotoOcchi.condivise.tieni(Set(messaggi.flatMap { ($0.fotoOcchi ?? []) + ($0.fotoChat ?? []) }))   // 13.9 (22): sul telefono restano le FOTO ancora in chat (e quelle da scegliere)
+        FotoOcchi.condivise.copiaRimaste()           // 5 dic: le carte salvate rimaste a metà (app chiusa mentre JARVIS le guardava)
     }
 
     /// L'audio dell'iPhone è stato preso da altro (telefonata, Siri, allarme) o restituito.
@@ -1916,8 +1921,9 @@ final class Jarvis: NSObject, ObservableObject {
 
     /// 13.9 (22): le FOTO di Occhi non scartate e non ancora mandate partono adesso a JARVIS, in un solo messaggio (una come foto,
     /// più d'una come FOTO INSIEME, al massimo 6), con la frase detta o «Cosa vedi?». Il messaggio in chat porta la loro pila.
-    private func mandaFotoOcchi(_ domanda: String?, nascosta: Bool = false) {
-        let m = FotoOcchi.condivise.prendiDaMandare(massimo: 8)
+    /// 5 dic: `soli`: solo queste carte (lo scatto con la domanda, la carta appena salvata), non tutte quelle in attesa.
+    private func mandaFotoOcchi(_ domanda: String?, nascosta: Bool = false, soli: Set<UUID>? = nil) {
+        let m = FotoOcchi.condivise.prendiDaMandare(massimo: 8, soli: soli)
         let dati = m.dati
         guard !dati.isEmpty else { return }
         fotoOcchiDaLegare = m.ids
@@ -1938,6 +1944,38 @@ final class Jarvis: NSObject, ObservableObject {
     private var notaVideoOcchi: String?
     private var etichettaOcchi: String?
     private var durataVideoOcchi: String?
+
+    /// 5 dic: le carte salvate (su, o «salvala») che JARVIS non ha ancora visto: una alla volta, quando ha finito di parlare,
+    /// la guarda e dice cos'è; poi la carta va nell'Archivio con la sua prima frase come descrizione.
+    private var codaArchivioOcchi: [UUID] = []
+    private var codaArchivioInCorso = false
+
+    private func guardaEArchivia(_ id: UUID) {
+        codaArchivioOcchi.append(id)
+        guard !codaArchivioInCorso else { return }
+        codaArchivioInCorso = true
+        Task { @MainActor [weak self] in
+            while true {
+                guard let self else { return }
+                guard !self.codaArchivioOcchi.isEmpty else { self.codaArchivioInCorso = false; return }
+                let prossima = self.codaArchivioOcchi.removeFirst()
+                await self.aspettaCheTaccia()                      // finisce la frase della carta di prima: nessuna interruzione
+                self.mandaFotoOcchi(nil, nascosta: self.occhi?.aVoce != true, soli: [prossima])
+                try? await Task.sleep(for: .milliseconds(1500))    // il messaggio è partito: JARVIS pensa, poi parla
+                await self.aspettaCheTaccia()
+                try? await Task.sleep(for: .milliseconds(300))
+                FotoOcchi.condivise.copiaInArchivio(prossima)
+            }
+        }
+    }
+
+    /// Finché JARVIS pensa o parla (al massimo 40 secondi).
+    private func aspettaCheTaccia() async {
+        for _ in 0..<80 {
+            if fase == .attesa || fase == .ascolto { return }
+            try? await Task.sleep(for: .milliseconds(500))
+        }
+    }
 
     /// 13.9 (22) (il signore, 07:01: «quelle salvate vanno sia in chat sia in archivio, sotto dettatura di Jarvis»): gli Occhi si sono
     /// chiusi: le FOTO non scartate e non ancora scelte vanno nell'Archivio. Si aspetta che JARVIS abbia risposto (al massimo 40
@@ -1992,7 +2030,7 @@ final class Jarvis: NSObject, ObservableObject {
             let detta = prendiDomandaOcchi()
             // 13.9 (22): gli Occhi si sono chiusi: le FOTO non scartate e non ancora mandate partono adesso, tutte insieme, e quelle non
             // scartate vanno nell'Archivio (con la frase di JARVIS, appena ha risposto)
-            guard !dati.isEmpty else { mandaFotoOcchi(detta); archiviaFotoOcchi(); return }
+            guard !dati.isEmpty else { return }                  // 5 dic: le carte non scelte restano in FOTO, JARVIS zitto
             preparaFoto(dati)
             await invia(detta ?? (dati.count > 1 ? "Cosa vedi in questo giro?" : "Cosa vedi?"))
         }
@@ -2008,7 +2046,7 @@ final class Jarvis: NSObject, ObservableObject {
                 occhi = o
             }
             let detta = prendiDomandaOcchi()
-            guard !dati.isEmpty else { if !o.cucina { mandaFotoOcchi(detta); archiviaFotoOcchi() }; return }   // 13.9 (22): come guardaManuale
+            guard !dati.isEmpty else { return }                  // 5 dic: come guardaManuale (le carte restano in FOTO)
             preparaFoto(dati)
             if o.cucina {
                 await invia(detta.map { "Cucina: \($0)" } ?? "Cosa cucino stasera con quello che vedi? Proponimi due o tre piatti e dimmi se manca qualcosa da mettere nella lista della spesa.")
@@ -3245,13 +3283,13 @@ final class Jarvis: NSObject, ObservableObject {
         Task { [weak self] in
             let letto = await VideoBreve.leggi(url)
             guard let self else { try? FileManager.default.removeItem(at: url); return }
-            guard let letto, FotoOcchi.condivise.aggiungiVideo(url, letto: letto) != nil else {
+            guard let letto, let id = FotoOcchi.condivise.aggiungiVideo(url, letto: letto) else {
                 try? FileManager.default.removeItem(at: url)
                 self.annuncia("Il video non sono riuscito a guardarlo, Sir.")
                 return
             }
-            let detta = self.prendiDomandaOcchi()
-            if self.occhi?.aVoce == true { if let detta { self.mandaFotoOcchi(detta) } } else { self.mandaFotoOcchi(detta, nascosta: true) }
+            // 5 dic: come gli scatti: una carta in FOTO, JARVIS parla solo con una domanda detta o quando lo si salva
+            if let detta = self.prendiDomandaOcchi() { self.mandaFotoOcchi(detta, nascosta: self.occhi?.aVoce != true, soli: [id]) }
         }
     }
 
