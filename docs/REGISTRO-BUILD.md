@@ -585,6 +585,13 @@ Cervello **v139** (commit 784a26a, impronta 6ac92616…) poi **v140** (Gemini pr
 - jarvis-deploy, il banco sulla copia («macchina virtuale», il signore: «sarebbe bello poter testare su macchine virtuali e non proprio su JARVIS»):
   - con `?solo_prova=1` la prova generale gira sulla copia e si ferma lì, il JARVIS vero resta com'è; se va bene, si pubblica la stessa impronta con `?salta_prova=1&sha=…` e la prova non si paga due volte;
   - due prove nuove con le foto, proprio al tetto dei 4 segni: «foto adesso» e «foto di prima più foto adesso»; due foto da 64×64, ≈0,03 $ l'una.
+- 22:27 (il signore: «via») · jarvis-deploy **versione 36** pubblicata (commit 314112f, impronta 6951fe99…, 0 $).
+- 22:28 · **banco del cervello 266 sulla copia** (impronta bc21973d…, il JARVIS vero non è stato toccato): **15 prove su 15 superate**, comprese le due con le foto (risposta «Blu.»: Anthropic accetta i 4 segni). Dai consumi (18 chiamate, ≈0,89 $):
+  - la prima domanda prepara la cache e le altre la rileggono (62.064 token letti), al posto delle 3 scritture in parallelo;
+  - meteo e Bea, 2° giro: 2 token fuori cache e circa 70.000 riletti, contro gli ~8.000 rimandati interi prima;
+  - «foto di prima più foto adesso»: il segno finale non c'è (8.276 token fuori cache, come previsto dal tetto);
+  - nelle frasi di una chiamata sola il messaggio del turno (~8.000 token) si scrive a 1,25×: ≈0,004 $ in più, già nel conto;
+  - prova generale ≈0,89 $ contro ≈1,33 $ del 265.
 
 ## 5 dic, 22:00 · 14.0 (15) · LA RICERCA CON LA DATA (test delle 21:54, il signore 21:56: «prepara la build 15… se no non se ne esce… massima competenza»)
 - Test: «trovami le foto del mio pezzo di novembre» → foto_cerca con descrizione e tutto novembre → 0 foto; «la foto del treno coi graffiti» → prima l'8 novembre (dal ricordo) → 0, poi tutto il rullino → 12. JARVIS ha concluso «forse non è mai stato salvato nel rullino», sbagliato: la foto dell'8 novembre 15:57 col treno c'è (trovata e descritta alle 10:12).
