@@ -5435,6 +5435,12 @@ function voceRapida(corpo: any, ultimaDomanda: string) {
 // (prima ci pensava il suo limite di 120 s). Se per 90 secondi non arriva nemmeno un byte (Anthropic manda i suoi «ping»
 // anche mentre pensa o cerca sul web), la chiamata si chiude e il signore sente «Il mio cervello ci sta mettendo troppo».
 const SILENZIO_ANTHROPIC_MS = 90_000;
+/// 5 dic (il signore: «la scelta del modello va ottimizzata, massima competenza»): con la cache di Opus vuota due chiamate quasi
+/// insieme la scrivevano tutte e due (≈73.000 token l'una): succede con le risposte anticipate mentre il signore fa le pause
+/// (3 dic 15:31, 5 dic 20:44). Ora una chiamata Opus aspetta che quella partita prima abbia aperto la cache (message_start),
+/// al massimo OPUS_IN_FILA_MS, e poi la rilegge invece di riscriverla. Sonnet e Haiku non aspettano mai.
+const OPUS_IN_FILA_MS = 8_000;
+let opusInCorso: Promise<void> | null = null;
 async function chiamaClaudeUnaVolta(messages: any[], modello: string, tools: any[], suTesto: (d: string) => void, suStacco: () => void = () => {}, linea?: AbortSignal, voceRapida = false, senzaStrumenti = false, senzaRagionare = false) {
   if (linea?.aborted) throw new Error(LINEA_CHIUSA);
   const inizio = new Date();
@@ -5446,7 +5452,8 @@ async function chiamaClaudeUnaVolta(messages: any[], modello: string, tools: any
   // (ragiona, prepara uno strumento, cerca sul web): prima si fermava solo alla prima parola successiva
   const suLinea = () => freno.abort();
   linea?.addEventListener("abort", suLinea, { once: true });
-  const fineAttese = () => { clearTimeout(silenzio); linea?.removeEventListener("abort", suLinea); };
+  let liberaOpus = () => {};
+  const fineAttese = () => { clearTimeout(silenzio); linea?.removeEventListener("abort", suLinea); liberaOpus(); };
   // il freno vale anche se il flusso non lo ascolta da sé: ogni attesa finisce appena si tira
   const tirato = new Promise<never>((_, no) => freno.signal.addEventListener("abort", () => no(new Error("aborted")), { once: true }));
   tirato.catch(() => {});
@@ -5458,6 +5465,19 @@ async function chiamaClaudeUnaVolta(messages: any[], modello: string, tools: any
     }
   };
   riarma();
+  // 5 dic: Opus in fila (vedi OPUS_IN_FILA_MS). La linea chiusa dall'app ferma anche l'attesa (conFreno)
+  if (/opus/i.test(modello)) {
+    const prima = opusInCorso;
+    let apri = () => {};
+    const mia = new Promise<void>((ok) => { apri = ok; });
+    opusInCorso = mia;
+    liberaOpus = () => { liberaOpus = () => {}; apri(); if (opusInCorso === mia) opusInCorso = null; };
+    if (prima) {
+      try { await conFreno(Promise.race([prima, new Promise<void>((ok) => setTimeout(ok, OPUS_IN_FILA_MS))])); }
+      catch (e) { fineAttese(); throw e; }
+      riarma();
+    }
+  }
   // 13 nov (briefing già pronto): i dati sono già nel messaggio, un passaggio solo. Gli strumenti restano nella richiesta (la cache di
   // istruzioni e strumenti non cambia), ma il modello non li usa: tool_choice «none». E Haiku 5.5 non ragiona prima di parlare
   // (thinking «disabled», accettato solo da Haiku): la prova del 13 nov alle 02:55 con il ragionamento acceso dava 1.700 token e la
@@ -5465,7 +5485,11 @@ async function chiamaClaudeUnaVolta(messages: any[], modello: string, tools: any
   let nessunoStrumento = senzaStrumenti && !senzaScelta.has(modello);
   // v239: anche il briefing con calendario e salute chiesti al telefono (gli strumenti ci sono, il ragionamento no)
   let senzaPensiero = (senzaStrumenti || senzaRagionare) && /haiku/i.test(modello) && !pensieroObbligato.has(modello);
-  const cacheSistema = modello === MODELLO || modello === MODELLO_RISERVA ? { type: "ephemeral", ttl: "1h" } : senzaStrumenti && /haiku/i.test(modello) ? null : { type: "ephemeral" };
+  // 5 dic: Opus torna alla cache da 5 minuti. Si usa a sprazzi: in 7 giorni, su 64 chiamate, 21 scritture da zero (la scrittura da
+  // un'ora costa il doppio dell'ingresso, quella da 5 minuti 1,25 volte) e solo 7 riletture salvate dall'ora: ≈12,7 $ contro ≈10,4 $
+  const cacheSistema = /opus/i.test(modello) ? { type: "ephemeral" }
+    : modello === MODELLO || modello === MODELLO_RISERVA ? { type: "ephemeral", ttl: "1h" }
+    : senzaStrumenti && /haiku/i.test(modello) ? null : { type: "ephemeral" };
   // 27 nov (issue 21, prova delle 16:27): con lo sforzo «low» Sonnet chiude intorno ai 300 token, e con 4 foto insieme ne descriveva 2
   // qualunque cosa dicesse la nota. Solo quando il messaggio del signore ha più foto insieme (le etichette «Foto N di M») lo sforzo è «medium»
   const ultimoVero = [...messages].reverse().find((m: any) => m?.role === "user" && utenteVero(m));
@@ -5544,6 +5568,7 @@ async function chiamaClaudeUnaVolta(messages: any[], modello: string, tools: any
         if (e.type === "message_start") {
           const u = e.message?.usage ?? {};
           uso.token_in = num(u.input_tokens); uso.token_cache = num(u.cache_read_input_tokens); uso.token_cache_scrittura = num(u.cache_creation_input_tokens);
+          liberaOpus();   // 5 dic: la cache è aperta (letta o scritta): la chiamata Opus in fila può partire e rileggerla
         } else if (e.type === "content_block_start") {
           blocchi[e.index] = structuredClone(e.content_block);
           if (e.content_block.type === "tool_use" || e.content_block.type === "server_tool_use") { jsonParziale[e.index] = ""; suStacco(); }   // 24 ott: la frase scritta prima dello strumento si stacca e si dice subito
