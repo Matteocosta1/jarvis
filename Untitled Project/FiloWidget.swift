@@ -112,6 +112,11 @@ struct StratoFilo: View {
         .animation(.timingCurve(0.2, 0.8, 0.2, 1, duration: 0.3), value: visti.isEmpty)
         .animation(.timingCurve(0.2, 0.8, 0.2, 1, duration: 0.3), value: filo.vuota)
         .onChange(of: daParte, initial: true) { _, v in filo.daParte = v }
+        // 5 dic: il visore delle foto e dei video della tab (un tocco, «aprila», «la seconda»): qui, così resta aperto anche se la
+        // tab intanto sparisce
+        .fullScreenCover(item: $filo.visore) { v in
+            VistaImmagini(immagini: v.lista.map { Immagine(fonte: "Le sue foto", locale: $0.id, secondi: $0.secondi) }, iniziale: v.da)
+        }
     }
 }
 
@@ -230,19 +235,34 @@ private struct SchedaFilo: View {
     @State private var dx: CGFloat = 0
     @State private var fase: Double = 0     // la nascita (0 → 1)
     @GestureState private var trascina = false   // il dito trascina sulla scheda (torna falso da solo anche se il gesto si interrompe)
+    // 5 dic · ZOOM A DUE DITA: il pizzico di adesso (sopra la misura scelta), se le dita ci sono, il lampo quando scatta
+    @State private var pizzico: CGFloat = 1
+    @GestureState private var pizzica = false
+    @State private var lampoZoom: Double = 0
 
     static let larghezza: CGFloat = 212
     static let altezzaMassima: CGFloat = 200
+    /// 5 dic: con le foto la lista è più alta (il grande e la fila sotto si vedono interi, come il mockup).
+    static let altezzaConFoto: CGFloat = 268
+    /// 5 dic: la misura grande dello zoom, che resta tutta nello schermo (10 punti di margine per lato).
+    static var zoomMassimo: CGFloat { ZoomTab.massimoAlta }
+    /// La misura che si vede adesso: quella scelta per il pizzico in corso, con l'elastico oltre i limiti.
+    private var scalaViva: CGFloat { ZoomTab.elastico(filo.scala * pizzico, massimo: Self.zoomMassimo) }
 
     /// Quanto è pieno il fondo scuro. 13.7 (il signore, 22 nov 01:04: «la trasparenza dinamica: piccola 55 %, aperta 60 %»): uguale
     /// sulla schermata di JARVIS e sopra una sezione, con il vetro sfocato dietro (prima 0,93 su JARVIS; 0,88 / 0,5 sopra una sezione).
     /// 13.8 (4) (il signore, 12:45: «quell'effetto sfocato di Apple deve sparire da ogni ologramma»): niente sfocatura; la trasparenza
     /// dinamica la fa il fondo, come le pagine della PILA: sopra una sezione, a fuoco, quasi pieno (70 %, TintaTab.vetroDavanti, come la pagina davanti), così
     /// si legge; in secondo piano e sulla schermata di JARVIS trasparente (50 %, piccola 45 %).
-    private var fondoVoluto: Double { vetro && filo.fuoco ? TintaTab.vetroDavanti : (filo.fuoco ? TintaTab.vetroAperta : TintaTab.vetroPiccola) }
+    private var fondoVoluto: Double {
+        if filo.scala * pizzico > 1.05 { return TintaTab.vetroDavanti }        // 5 dic: grande è un ologramma davanti (70 %): sotto non si legge
+        return vetro && filo.fuoco ? TintaTab.vetroDavanti : (filo.fuoco ? TintaTab.vetroAperta : TintaTab.vetroPiccola)
+    }
 
     var body: some View {
-        let altezza = min(Self.altezzaMassima, max(30, contenuto))
+        let conFoto = argomenti.contains { $0.righe.contains { !$0.media.isEmpty } }
+        let massima = conFoto && filo.fuoco ? Self.altezzaConFoto : Self.altezzaMassima
+        let altezza = min(massima, max(30, contenuto))
         VStack(alignment: .leading, spacing: 0) {
             // 14 nov (il signore: «in alto FILO, ma che c'entra? mostri solo l'headline con scritto meteo»): niente testata FILO,
             // si vedono solo gli argomenti (METEO, AGENDA…) col loro nome
@@ -294,7 +314,7 @@ private struct SchedaFilo: View {
                 .animation(.timingCurve(0.2, 0.8, 0.2, 1, duration: 0.26), value: filo.fuoco)
                 .onGeometryChange(for: CGFloat.self) { $0.size.height } action: { h in
                     contenuto = h
-                    if #unavailable(iOS 18.0) { sotto = h > Self.altezzaMassima + 4 }   // iOS 17: c'è altro sotto
+                    if #unavailable(iOS 18.0) { sotto = h > massima + 4 }   // iOS 17: c'è altro sotto
                 }
             }
             .scrollIndicators(.hidden)
@@ -382,11 +402,41 @@ private struct SchedaFilo: View {
             Filo.condiviso.toccato(v, da: "trascina")                     // finito (o interrotto): altri 2,8 secondi
             if !v, dx != 0 { withAnimation(.easeOut(duration: 0.2)) { dx = 0 } }
         }
+        // 5 dic · ZOOM A DUE DITA (il signore, 05:10–05:16: «sempre in modo olografico, sempre cool», «super fluido in stile Apple»,
+        // stretta «torna alla sua reale misura»): la tab e quello che c'è dentro crescono dall'angolo in alto a destra seguendo le dita;
+        // intanto la griglia olografica e la scala; lasciata, la molla di iOS alla misura più vicina (1× o 1,6×) col lampo
+        .overlay { if pizzica { VeloZoom(scala: scalaViva) } }
+        .brightness(lampoZoom)
+        .scaleEffect(scalaViva, anchor: .topTrailing)
+        .simultaneousGesture(
+            MagnifyGesture(minimumScaleDelta: 0.01)
+                .updating($pizzica) { _, stato, _ in stato = true }
+                .onChanged { v in pizzico = v.magnification }
+                .onEnded { v in scattaZoom(velocita: v.velocity) }
+        )
+        .onChange(of: pizzica) { _, si in
+            Filo.condiviso.toccato(si, da: "pizzico")                    // con le dita sopra le notifiche aspettano
+            if si { ZoomTab.tocca(true) } else if pizzico != 1 { scattaZoom(velocita: 0) }   // interrotto: scatta lo stesso
+        }
         .modifier(NascitaFilo(fase: fase))
         .onAppear { withAnimation(.timingCurve(0.2, 0.8, 0.2, 1, duration: 0.3)) { fase = 1 } }
         .accessibilityElement(children: .contain)
         .accessibilityLabel("FILO")
         .accessibilityAction(named: "Nascondi") { Filo.condiviso.rimandaVia() }
+    }
+}
+
+extension SchedaFilo {
+    /// Lasciata: la misura più vicina (anche secondo la velocità delle dita), con la molla di iOS, un lampo e un colpo.
+    fileprivate func scattaZoom(velocita: CGFloat) {
+        let m = ZoomTab.scatto(scalaViva, velocita: velocita, massimo: Self.zoomMassimo)
+        withAnimation(ZoomTab.molla) {
+            filo.scala = m
+            pizzico = 1
+        }
+        ZoomTab.tocca(false)
+        lampoZoom = 0.35
+        withAnimation(.easeOut(duration: 0.42)) { lampoZoom = 0 }
     }
 }
 
@@ -464,7 +514,10 @@ private struct ArgomentoVista: View {
                 TimelineView(.explicit(Filo.cambiDetta(coppie, voce: filo.voceOra))) { tl in
                     let detta = Filo.rigaDetta(coppie, voce: filo.voceOra, ora: tl.date)
                     VStack(alignment: .leading, spacing: 1) {
-                        ForEach(tutte) { r in riga(r, detta: r.id == detta) }
+                        ForEach(tutte) { r in
+                            riga(r, detta: r.id == detta)
+                            if !r.media.isEmpty { BloccoMediaFilo(media: r.media, totale: r.totale, nato: r.nato) }   // 5 dic
+                        }
                     }
                 }
                 .transition(.opacity)
@@ -599,7 +652,8 @@ private struct ArgomentoVista: View {
                                            ora: k == 0 ? ora : nil, icona: k == 0 ? r.icona : nil))
                     }
                 } else {
-                    v.append(RigaVista(id: r.id, testo: Filo.testo(di: r, in: a.nome), sezione: r.sezione, ora: ora, icona: r.icona))
+                    v.append(RigaVista(id: r.id, testo: Filo.testo(di: r, in: a.nome), sezione: r.sezione, ora: ora, icona: r.icona,
+                                       media: r.media, totale: r.totale, nato: r.alle))
                 }
             }
         }
@@ -707,6 +761,10 @@ private struct RigaVista: Identifiable {
     var icona: String? = nil
     /// 14 nov: il segno del passo del piano (○ ▸ ✓ ◇ ✕), disegnato in uno spazio fisso davanti al testo.
     var segno: String? = nil
+    /// 5 dic: le foto e i video del rullino sotto la riga (FOTO), quanti sono in tutto e quando sono arrivati (la loro nascita).
+    var media: [MediaFilo] = []
+    var totale = 0
+    var nato = Date.distantPast
 }
 
 /// La sfumatura in alto e in basso quando c'è altro da scorrere.

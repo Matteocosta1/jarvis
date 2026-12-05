@@ -355,6 +355,11 @@ final class Richiamo {
                     // «chiudi il video») e del video («stop», «basta», «accendi flash», «registra») valgono senza «Jarvis»
                     else if Jarvis.azioneFlusso(t) != nil || Richiamo.comandoDegliOcchi(t) { trovato = t; soloDopoNome = false }
                 }
+                // 5 dic: con le tab sullo schermo i loro comandi valgono anche senza «Jarvis» («ingrandisci la tab», «aprila», «la seconda»)
+                if trovato == nil, !soloNome {
+                    let t = segmento.trimmingCharacters(in: CharacterSet(charactersIn: " ,.!?;:"))
+                    if let c = ComandoTab.riconosci(t), c.valeSenzaNome { trovato = t; soloDopoNome = false }
+                }
                 // decisione del signore (24 ott, M8): mentre usa l'orologio, per 10 secondi l'iPhone non prende le frasi senza «Jarvis»
                 // (sentirebbe la domanda fatta al polso, o la voce dell'orologio, e risponderebbe anche lui)
                 if trovato == nil, !OrologioInUso.attivo, !soloNome {

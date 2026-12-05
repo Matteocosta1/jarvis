@@ -97,6 +97,24 @@ final class Pagine: ObservableObject {
     // la tab
     @Published private(set) var su = false
     @Published private(set) var piccola = false
+    /// 5 dic · ZOOM A DUE DITA (il signore, 05:14: «anche su quella bassa ha senso, così scelgo meglio le pagine da chiudere, e il
+    /// Cover Flow è più visibile e cool»): la misura della tab (1 la sua, fino a 1,6); resta finché lui non la cambia.
+    @Published var scala: CGFloat = 1
+
+    /// La misura grande che resta tutta nello schermo (cresce dall'angolo in alto a sinistra: a destra e in basso c'è il limite).
+    var zoomMassimo: CGFloat {
+        let q = posto()
+        let w = FasciaAlta.finestra?.bounds.width ?? 390, h = FasciaAlta.finestra?.bounds.height ?? 844
+        guard q.width > 0, q.height > 0 else { return 1 }
+        return min(1.72, max(1, min((w - q.minX - 10) / q.width, (h - q.minY - 90) / q.height)))
+    }
+
+    /// «Pagine grandi», «pagine normali»: la stessa molla del pizzico.
+    func zoom(_ grande: Bool) {
+        let m: CGFloat = grande ? min(ZoomTab.grande, zoomMassimo) : 1
+        withAnimation(ZoomTab.molla) { scala = m }
+        ZoomTab.tocca(false)
+    }
     @Published private(set) var fissa = false
     @Published private(set) var nataDa = Date()
     /// Si sta chiudendo: verso il bordo sinistro (lui) o richiudendosi in una riga (da sola).
@@ -467,6 +485,10 @@ final class Pagine: ObservableObject {
 /// bordo sinistro che la richiama.
 struct StratoPagine: View {
     @ObservedObject private var p = Pagine.condivisa
+    // 5 dic · ZOOM A DUE DITA: il pizzico di adesso, se le dita ci sono, il lampo quando scatta (come la tab alta)
+    @State private var pizzico: CGFloat = 1
+    @GestureState private var pizzica = false
+    @State private var lampoZoom: Double = 0
     let voci: [PilaSezioni.Voce]
     let icone: [String: String]
     /// L'ultima sezione stata davanti (quella al centro quando la tab si apre).
@@ -487,9 +509,20 @@ struct StratoPagine: View {
                 ZStack(alignment: .topLeading) {
                     Color.clear
                     if p.su {
+                        let viva = ZoomTab.elastico(p.scala * pizzico, massimo: p.zoomMassimo)
                         TabPagineVista(p: p, voci: voci, icone: icone, apri: apri, chiudi: chiudi)
                             .frame(width: q.width, height: q.height)
                             .onGeometryChange(for: CGRect.self) { $0.frame(in: .global) } action: { p.rett = $0 }
+                            // 5 dic: lo zoom a due dita, dall'angolo in alto a sinistra (come la tab alta dal suo)
+                            .overlay { if pizzica { VeloZoom(scala: viva, dentro: EdgeInsets(top: 4, leading: 4, bottom: 4, trailing: 4)) } }
+                            .brightness(lampoZoom)
+                            .scaleEffect(viva, anchor: .topLeading)
+                            .simultaneousGesture(
+                                MagnifyGesture(minimumScaleDelta: 0.01)
+                                    .updating($pizzica) { _, stato, _ in stato = true }
+                                    .onChanged { v in pizzico = v.magnification }
+                                    .onEnded { v in scattaZoom(velocita: v.velocity) }
+                            )
                             .offset(x: q.minX - o.x, y: q.minY - o.y)
                             .animation(.timingCurve(0.2, 0.8, 0.2, 1, duration: 0.25), value: q)
                             .zIndex(1)
@@ -512,6 +545,21 @@ struct StratoPagine: View {
             if prima != si { p.cambiaTastiera() }
         }
         .onChange(of: Set(voci.map(\.id))) { _, ids in p.tieni(ids) }
+        .onChange(of: pizzica) { _, si in
+            if si { ZoomTab.tocca(true) } else if pizzico != 1 { scattaZoom(velocita: 0) }   // interrotto: scatta lo stesso
+        }
+    }
+
+    /// Lasciata: la misura più vicina (anche secondo la velocità delle dita), con la molla di iOS, un lampo e un colpo.
+    private func scattaZoom(velocita: CGFloat) {
+        let m = ZoomTab.scatto(ZoomTab.elastico(p.scala * pizzico, massimo: p.zoomMassimo), velocita: velocita, massimo: p.zoomMassimo)
+        withAnimation(ZoomTab.molla) {
+            p.scala = m
+            pizzico = 1
+        }
+        ZoomTab.tocca(false)
+        lampoZoom = 0.35
+        withAnimation(.easeOut(duration: 0.42)) { lampoZoom = 0 }
     }
 }
 

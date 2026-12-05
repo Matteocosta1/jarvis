@@ -1636,6 +1636,8 @@ final class Jarvis: NSObject, ObservableObject {
         // dei comandi generali: «indietro» è quello prima (non chiude), «chiudilo» e «chiudi la foto» chiudono il video o il visore (non
         // la sezione), «fammi vedere le foto» negli Occhi apre FOTO (non la galleria). Senza niente davanti eseguiFlusso è falso.
         if let a = Jarvis.azioneFlusso(Jarvis.togliRichiamo(frase).0), eseguiFlusso(a) { return true }
+        // 5 dic: le tab a voce («ingrandisci la tab», «riduci la tab», «chiudi la tab», «aprila», «la seconda», «pagine grandi»)
+        if let c = ComandoTab.riconosci(Jarvis.togliRichiamo(frase).0), Filo.condiviso.comando(c) { return true }
         if Benvenuto.eFraseDiTony(frase) { fraseDiTony(); return true }
         // 9 nov (logica approvata dal signore): «spegni il microfono» = SPENTO (come la pressione lunga sul reattore)
         let ordine = frase.lowercased().trimmingCharacters(in: CharacterSet(charactersIn: " ,.!?;:"))

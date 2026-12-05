@@ -2,6 +2,7 @@
 import Foundation
 import Combine
 import CoreGraphics      // sottoIcone (CGFloat)
+import SwiftUI           // 5 dic: withAnimation (lo zoom della tab a voce)
 
 // MARK: - 12.0 (16) · IL FILO DEL DISCORSO e i WIDGET FILO
 // Il signore (13 nov sera): «JARVIS deve sempre sapere cosa sono "questo", "quello", "la", "quella di prima", anche dopo cinque
@@ -50,6 +51,16 @@ struct RigaFilo: Identifiable, Equatable {
     var resta = false
     /// 14 nov: un simbolo davanti alla riga (la batteria): le informazioni dell'iniziativa si vedono, non solo si sentono.
     var icona: String? = nil
+    /// 5 dic · FOTO nella tab (il signore, 04:13–04:57): le foto e i video del rullino trovati o guardati da JARVIS (al più 5: il primo
+    /// grande, gli altri sotto) e quanti sono in tutto (per il «+N»).
+    var media: [MediaFilo] = []
+    var totale = 0
+}
+
+/// 5 dic · una foto o un video del rullino nella tab: l'identificativo della libreria e, per un video, la durata.
+nonisolated struct MediaFilo: Identifiable, Equatable, Sendable {
+    let id: String
+    let secondi: Double?
 }
 
 /// Un argomento di FILO (METEO, AGENDA, MESSAGGI…): la sua testata, le sue righe, fissato o no.
@@ -94,6 +105,10 @@ final class Filo: ObservableObject {
     var daParte = false
     /// Dove finiscono le icone di sistema in alto (in punti, sullo schermo): FILO sta subito sotto.
     @Published var sottoIcone: CGFloat = 0
+    /// 5 dic · ZOOM A DUE DITA (il signore, 05:10–05:13): la misura della tab (1 la sua, 1,6 grande); resta finché lui non la cambia.
+    @Published var scala: CGFloat = 1
+    /// 5 dic: il visore a tutto schermo delle foto e dei video nella tab (un tocco; a voce «aprila», «la seconda»).
+    @Published var visore: VisoreFilo?
     /// Quello che si vede adesso.
     var visti: [ArgomentoFilo] { argomenti.filter { !$0.nascosto } }
     /// 13.1 (il signore, 14 nov: «se copre una sezione aperta usa la trasparenza dinamica della navigazione olografica»): FILO è
@@ -243,6 +258,13 @@ final class Filo: ObservableObject {
     /// 2,8 s come sempre; ogni voce in più di un elenco (o impegno dell'agenda) altri 0,9 s, fino a 20 s (20 voci ≈ 19,9 s; 23 nov: prima 14 s, con 12 voci al massimo).
     static func durata(_ a: ArgomentoFilo) -> TimeInterval {
         guard a.nome != "Piano" else { return durataNotifica }           // il piano ha le sue regole (resta mentre lavora, finito 5 s)
+        // 5 dic (scelta del signore, 05:06: «un giro del video»): le foto e i video come un elenco (0,9 s per miniatura); se il primo
+        // è un video, resta finché ha fatto un giro intero, al massimo 15 s
+        if let r = a.righe.first(where: { !$0.media.isEmpty }) {
+            let miniature: TimeInterval = durataNotifica + 0.9 * Double(max(0, min(r.media.count, 4) - 1))
+            let giro: TimeInterval = r.media.first?.secondi.map { min(15, $0 + 1.2) } ?? 0
+            return min(max(miniature, giro), 20)
+        }
         let n: Int = a.righe.reduce(0) { (somma: Int, r: RigaFilo) -> Int in
             let voci: Int = a.nome == "Agenda" ? r.riga.components(separatedBy: " · ").count : Filo.voci(r.riga).count
             return somma + max(1, voci)
@@ -275,10 +297,17 @@ final class Filo: ObservableObject {
     /// Mostra (o aggiorna) un dato nel suo argomento, che passa davanti. `resta`: non è una notifica (il messaggio che aspetta il
     /// sì); `dura`: notifica di un'altra durata; `fisso`: «fissalo».
     func mostra(_ chiave: String, titolo: String, riga: String, sezione: String?, dura: TimeInterval? = nil, suono: Bool = true,
-                resta: Bool = false, fisso: Bool = false, icona: String? = nil) {
+                resta: Bool = false, fisso: Bool = false, icona: String? = nil, media: [MediaFilo] = [], totale: Int = 0) {
         let nome = Filo.argomento(sezione: sezione, titolo: titolo)
         let appare = visti.isEmpty && !vuota                              // 14 nov (il signore): ogni volta che la tab compare, il suo suono
-        let nuova = RigaFilo(id: chiave, titolo: titolo, riga: riga, sezione: sezione, alle: Date(), resta: resta, icona: icona)
+        var nuova = RigaFilo(id: chiave, titolo: titolo, riga: riga, sezione: sezione, alle: Date(), resta: resta, icona: icona,
+                             media: media, totale: max(totale, media.count))
+        // 5 dic: lo stesso dato riscritto senza le foto («fissala» dal cervello) le tiene, e tiene la loro nascita
+        if media.isEmpty, let vecchia = argomenti.lazy.flatMap(\.righe).first(where: { $0.id == chiave && !$0.media.isEmpty }) {
+            nuova.media = vecchia.media
+            nuova.totale = vecchia.totale
+            nuova.alle = vecchia.alle
+        }
         var a: ArgomentoFilo
         if let i = argomenti.firstIndex(where: { $0.nome == nome }) {
             a = argomenti.remove(at: i)
@@ -313,6 +342,73 @@ final class Filo: ObservableObject {
         programma()
         svegli()
         if suono || appare { Suoni.filo() }
+    }
+
+    /// 5 dic · FOTO nella tab (il signore, 04:13–05:06): le foto e i video che JARVIS ha trovato o guardato nel rullino. L'argomento
+    /// FOTO con la riga di cosa sono, il primo grande e gli altri sotto; la cosa entra nel filo («fissala», «toglila»).
+    func mostraMedia(_ media: [MediaFilo], totale: Int, video: Int) {
+        guard let primo = media.first else { return }
+        let n = max(totale, media.count)
+        let foto = max(0, n - video)
+        let riga: String
+        if n == 1 {
+            riga = (primo.secondi == nil ? "Foto" : "Video") + (FiloMedia.quando(primo.id).map { " · " + $0 } ?? "")
+        } else if video == 0 {
+            riga = "\(n) foto"
+        } else if foto == 0 {
+            riga = "\(n) video"
+        } else {
+            riga = "\(foto) foto e \(video) video"
+        }
+        metti(CosaFilo(chiave: "foto:rullino", tipo: "lista", nomi: ["foto", "video"], titolo: "Foto", riga: riga, detto: "le foto",
+                       sezione: "Foto"))
+        mostra("foto:rullino", titolo: "Foto", riga: riga, sezione: "Foto", media: media, totale: n)
+    }
+
+    /// Le foto e i video della tab adesso sullo schermo (a fuoco): «aprila», «la seconda», «a tutto schermo» valgono qui.
+    var mediaInVista: Bool { fuoco && visti.contains { $0.righe.contains { !$0.media.isEmpty } } }
+
+    /// Apre nel visore a tutto schermo la foto `i` della tab (-1: l'ultima). Falso se non c'è.
+    @discardableResult
+    func apriMedia(_ i: Int) -> Bool {
+        guard let r = visti.lazy.flatMap(\.righe).first(where: { !$0.media.isEmpty }) else { return false }
+        let k = i < 0 ? r.media.count - 1 : i
+        guard r.media.indices.contains(k) else { return false }
+        visore = VisoreFilo(lista: r.media, da: k)
+        return true
+    }
+
+    /// 5 dic · lo zoom della tab a voce («ingrandisci la tab», «tab normale»): la stessa molla del pizzico; da compatta si riapre.
+    func zoom(_ grande: Bool) {
+        let m: CGFloat = grande ? min(ZoomTab.grande, ZoomTab.massimoAlta) : 1
+        withAnimation(ZoomTab.molla) { scala = m }
+        ZoomTab.tocca(false)
+        svegli()
+    }
+
+    /// 5 dic · le tab a voce (il signore, 05:08–05:09: «tutto comandato vocalmente, tipo fissa la tab»; «trova comandi adatti e
+    /// cool»). Vero se la frase era per le tab: anche quando non c'è niente da fare (un suono, niente cervello). Falso: va avanti.
+    func comando(_ c: ComandoTab) -> Bool {
+        let curva = Animation.timingCurve(0.2, 0.8, 0.2, 1, duration: 0.26)
+        switch c {
+        case .vedi(let i):
+            guard mediaInVista else { return false }                        // «aprila» senza foto nella tab: è un'altra cosa
+            if !apriMedia(i) { Suoni.errore() }
+        case .pagine(let grande):
+            if Pagine.condivisa.su { Pagine.condivisa.zoom(grande) } else { Suoni.errore() }
+        case .zoom(let grande):
+            if visti.isEmpty { Suoni.errore() } else { zoom(grande) }
+        case .apri:
+            if visti.isEmpty { withAnimation(curva) { _ = richiama() } } else { withAnimation(curva) { apri() } }
+        case .riduci:
+            if visti.isEmpty { Suoni.errore() } else { withAnimation(curva) { riduci() } }
+        case .chiudi:
+            if visti.isEmpty { Suoni.errore() } else {
+                Suoni.filoVia()
+                withAnimation(.timingCurve(0.4, 0, 0.8, 0.4, duration: 0.24)) { rimandaVia() }
+            }
+        }
+        return true
     }
 
     /// 14 nov · il PIANO in FILO (Piano.swift): un argomento suo, i passi nel loro ordine (fino a 8). Mentre il cervello lavora resta e

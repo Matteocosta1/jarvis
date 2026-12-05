@@ -426,6 +426,11 @@ final class Strumenti {
                                            raggioKm: 5, album: i["album"] as? String, quante: quante)
         immaginiNuove.append(contentsOf: esito.trovate.map { Immagine(fonte: "Le sue foto", locale: $0, secondi: esito.durate[$0]) })
         let video = esito.durate.count, foto = esito.trovate.count - video
+        // 5 dic · FOTO nella tab alta (il signore, 04:13–05:06): quello che ha trovato (o guarda) compare anche lì, il primo grande
+        if !esito.trovate.isEmpty {
+            Filo.condiviso.mostraMedia(esito.trovate.prefix(5).map { MediaFilo(id: $0, secondi: esito.durate[$0]) },
+                                       totale: esito.trovate.count, video: video)
+        }
         var out: [String: Any] = ["trovate": esito.trovate.count, "foto": esito.righe, "esaminate": esito.esaminate,
                                   "nota_per_te": video > 0 ? "\(foto) foto e \(video) video, già sullo schermo del signore" : "le foto trovate sono già sullo schermo del signore"]
         if esito.descrizione { out["ordine"] = "dalla più simile alla descrizione" }
