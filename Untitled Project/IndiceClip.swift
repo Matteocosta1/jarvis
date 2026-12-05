@@ -79,6 +79,27 @@ actor IndiceClip {
 
     func statoAttuale() -> StatoClip { stato }
 
+    /// I due modelli sono già sul telefono (scaricati e compilati una volta): manca solo caricarli.
+    nonisolated static var modelloSulTelefono: Bool {
+        pacchetti.allSatisfy { FileManager.default.fileExists(atPath: compilato($0.nome).path) }
+    }
+
+    /// 5 dic (test delle 08:25: appena aperta la build nuova «trovami la foto del treno coi graffiti» trovava zero e diceva «serve la
+    /// rete», perché l'indice parte 20 secondi dopo l'apertura): col modello già sul telefono una ricerca per descrizione lo fa partire
+    /// subito e aspetta che sia pronto, al massimo `secondi`. Falso se il modello non c'è (va scaricato) o non è pronto in tempo.
+    func aspettaPronto(_ secondi: Double) async -> Bool {
+        if stato.pronto, modelloImmagine != nil { return true }
+        guard Self.modelloSulTelefono else { return false }
+        fraPoco?.cancel()                                    // parte adesso, non fra 20 secondi
+        avvia()
+        let fine = Date().addingTimeInterval(secondi)
+        while Date() < fine {
+            if stato.pronto, modelloImmagine != nil { return true }
+            try? await Task.sleep(for: .milliseconds(150))
+        }
+        return stato.pronto && modelloImmagine != nil
+    }
+
     // MARK: l'avvio
 
     /// All'apertura dell'app (dopo l'avvio e la voce): parte l'indice, se il signore ha già dato l'accesso alle foto.

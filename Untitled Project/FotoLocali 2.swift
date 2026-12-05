@@ -187,6 +187,7 @@ nonisolated enum FotoLocali {
         var scelte: [PHAsset] = []
         var fatta = false
         if let descrizione, !descrizione.isEmpty {
+            _ = await clip.aspettaPronto(10)                          // appena aperta l'app: il modello c'è, si carica e si aspetta
             if let trovati = await clip.cerca(descrizione, tipo: tipo, quante: 400) {
                 // dalla più simile: le date, il tipo, l'album e il luogo filtrano, l'ordine resta quello della somiglianza
                 esito.descrizione = true
@@ -291,6 +292,9 @@ nonisolated enum FotoLocali {
         switch s.fase {
         case .scarico: return "Le descrizioni arrivano col modello (\(Int(mb)) di \(Int(IndiceClip.totaleMB)) MB): intanto cerco con le parole di Apple."
         case .compilo: return "Il modello per le descrizioni si sta preparando: ancora qualche secondo."
+        // il modello è sul telefono, l'indice si sta caricando (appena aperta l'app): la verità, non «serve la rete»
+        case _ where IndiceClip.modelloSulTelefono:
+            return "Il modello per le descrizioni è sul telefono e si sta caricando: ancora qualche secondo. Intanto cerco con le parole di Apple."
         default: return "Il modello per le descrizioni non è ancora arrivato (serve la rete): lo scarico appena posso. Intanto cerco con le parole di Apple."
         }
     }
