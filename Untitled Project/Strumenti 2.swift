@@ -84,7 +84,7 @@ final class Strumenti {
     var fraseInCorso = ""
     /// La frase chiede la tab: «aprimela nella tab», «mettile nella tab», «nella TAB» (anche trascritto «tap»).
     nonisolated static func vuoleLaTab(_ frase: String) -> Bool {
-        frase.lowercased().range(of: #"\bta[bp]\b"#, options: .regularExpression) != nil
+        frase.lowercased().range(of: #"\bta[bp]\b|\b(nella|sulla) tavola\b"#, options: .regularExpression) != nil
     }
 
     func prendiFotoOcchi() -> [Data] {

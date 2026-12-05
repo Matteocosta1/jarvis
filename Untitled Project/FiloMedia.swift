@@ -556,6 +556,13 @@ nonisolated enum ComandoTab: Equatable {
                                        with: "", options: .regularExpression)
                 .replacingOccurrences(of: #" (per favore|grazie|adesso|ora|subito|dai|sir|jarvis)$"#, with: "", options: .regularExpression)
         }
+        // 5 dic (test delle 07:30: «Mettilo nella TAB, mettilo nella TAB» finito al cervello): la frase detta due volte vale una
+        let parole = t.split(separator: " ")
+        if parole.count >= 2, parole.count % 2 == 0, parole[..<(parole.count / 2)].elementsEqual(parole[(parole.count / 2)...]) {
+            t = parole[..<(parole.count / 2)].joined(separator: " ")
+        }
+        // «nella tavola»: la trascrizione di «nella TAB» (07:31, «perché non le metti nella tavola»)
+        t = t.replacingOccurrences(of: #" (nella|sulla) tavola$"#, with: " nella tab", options: .regularExpression)
         func e(_ r: String) -> Bool { t.range(of: "^(" + r + ")$", options: .regularExpression) != nil }
         if e("ingrandisci la tab|ingrandisci la tab alta|ingrandiscila|tab grande|la tab grande|fai la tab grande|allarga la tab|zooma la tab|zoom sulla tab") { return .zoom(true) }
         if e("tab normale|la tab normale|rimpicciolisci la tab|rimpiccioliscila|rimetti la tab normale|torna normale|tab alla misura normale") { return .zoom(false) }
