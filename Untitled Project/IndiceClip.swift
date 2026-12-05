@@ -457,7 +457,8 @@ actor IndiceClip {
     // MARK: la ricerca
 
     /// Le foto e i video più vicini alla frase (in inglese), dal più simile. nil: il modello non c'è ancora (intanto parte).
-    func cerca(_ frase: String, tipo: TipoMedia, quante: Int) -> [TrovatoClip]? {
+    /// `tra`: se c'è, la somiglianza si calcola solo su quelle foto (le foto di una data o di un album: 5 dic, test delle 21:54).
+    func cerca(_ frase: String, tipo: TipoMedia, quante: Int, tra: Set<String>? = nil) -> [TrovatoClip]? {
         guard stato.pronto, modelloImmagine != nil else {
             avvia()
             return nil
@@ -468,6 +469,7 @@ actor IndiceClip {
         var tutti: [TrovatoClip] = []
         tutti.reserveCapacity(voci.count)
         for (id, numeri) in voci {
+            if let tra, !tra.contains(id) { continue }
             let eVideo = video.contains(id)
             if tipo == .foto && eVideo || tipo == .video && !eVideo { continue }
             var migliore: Float = -1

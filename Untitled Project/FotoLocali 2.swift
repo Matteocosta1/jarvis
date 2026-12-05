@@ -183,12 +183,16 @@ nonisolated enum FotoLocali {
         let clip = IndiceClip.condiviso
         await clip.avvia()                                            // 5 dic: l'indice per le descrizioni e i video, se non c'è ancora
         let dentro: Set<String>? = raccolta == nil ? nil : idsDi(base)
+        // 5 dic (test delle 21:54: «trovami le foto del mio pezzo di novembre» dava 0): con una data o un album la descrizione si
+        // confronta solo con le foto di quel periodo. Prima si prendevano le 400 più simili di tutto il rullino (63.000) e solo dopo
+        // si teneva la data: quelle di un mese o di un giorno quasi mai erano fra le 400, e la ricerca tornava vuota
+        let periodo: Set<String>? = (da != nil || a != nil || raccolta != nil) ? (dentro ?? idsDi(base)) : nil
 
         var scelte: [PHAsset] = []
         var fatta = false
         if let descrizione, !descrizione.isEmpty {
             _ = await clip.aspettaPronto(10)                          // appena aperta l'app: il modello c'è, si carica e si aspetta
-            if let trovati = await clip.cerca(descrizione, tipo: tipo, quante: 400) {
+            if let trovati = await clip.cerca(descrizione, tipo: tipo, quante: 400, tra: periodo) {
                 // dalla più simile: le date, il tipo, l'album e il luogo filtrano, l'ordine resta quello della somiglianza
                 esito.descrizione = true
                 fatta = true
@@ -232,7 +236,7 @@ nonisolated enum FotoLocali {
                 buone = buone.map { $0.intersection(s) } ?? s
             }
             // 5 dic: i video con le stesse cose, dall'indice nuovo (se c'è)
-            if let videoCon, tipo != .foto, let v = await clip.cerca(videoCon, tipo: .video, quante: 200) {
+            if let videoCon, tipo != .foto, let v = await clip.cerca(videoCon, tipo: .video, quante: 200, tra: periodo) {
                 buone = (buone ?? []).union(v.map(\.id))
             }
             esito.esaminate = await indice.analizzate
