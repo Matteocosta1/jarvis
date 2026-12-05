@@ -499,38 +499,6 @@ enum ZoomTab {
     }
 }
 
-/// Mentre le dita lavorano: la griglia olografica che scorre dentro la cornice, la luce ai bordi e la scala («ZOOM 140%»).
-struct VeloZoom: View {
-    let scala: CGFloat
-    var dentro = EdgeInsets(top: 24, leading: 4, bottom: 3, trailing: 4)
-    var body: some View {
-        TimelineView(.animation) { tl in
-            let s = CGFloat(tl.date.timeIntervalSinceReferenceDate.truncatingRemainder(dividingBy: 0.9) / 0.9 * 12)
-            Canvas { gc, size in
-                var p = Path()
-                var x = s
-                while x < size.width { p.move(to: CGPoint(x: x, y: 0)); p.addLine(to: CGPoint(x: x, y: size.height)); x += 12 }
-                var y = s
-                while y < size.height { p.move(to: CGPoint(x: 0, y: y)); p.addLine(to: CGPoint(x: size.width, y: y)); y += 12 }
-                gc.stroke(p, with: .color(Olo.azzurro.opacity(0.07)), lineWidth: 1)
-            }
-        }
-        .overlay(RoundedRectangle(cornerRadius: 2).stroke(Olo.azzurro.opacity(0.35), lineWidth: 6).blur(radius: 8))
-        .clipShape(RoundedRectangle(cornerRadius: 2))
-        .padding(dentro)
-        .overlay(alignment: .topLeading) {
-            Text("ZOOM \(Int((scala * 100).rounded()))%")
-                .font(.system(size: 8, weight: .bold, design: .monospaced)).tracking(1.6)
-                .foregroundStyle(TintaTab.chiaro)
-                .shadow(color: Olo.azzurro.opacity(0.95), radius: 3)
-                .padding(.leading, 10)
-                .padding(.top, 4)
-        }
-        .allowsHitTesting(false)
-        .transition(.opacity)
-    }
-}
-
 // MARK: - i comandi a voce delle tab (il signore, 05:08: «tutto comandato vocalmente, tipo fissa la tab»; 05:09: «trova comandi
 // adatti e cool»). «Fissala», «tienila», «riportami la tab» c'erano già (Insieme).
 

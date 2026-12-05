@@ -414,11 +414,10 @@ private struct SchedaFilo: View {
         }
         // 5 dic · ZOOM A DUE DITA (il signore, 05:10–05:16: «sempre in modo olografico, sempre cool», «super fluido in stile Apple»;
         // 06:20: «a una certa si fermi», il colpo al massimo e alla misura di nascita): la tab e quello che c'è dentro crescono
-        // dall'angolo in alto a destra seguendo le dita, tra 1 e 1,4; intanto la griglia olografica e la scala; lasciata resta lì
+        // dall'angolo in alto a destra seguendo le dita, tra 1 e 1,5; sul vetro niente in più (10:20, il signore: «solo vetro scuro olografico come è sempre stato, anche nell'ingrandimento»); lasciata resta lì
         // 06:20 (il signore: «le trasparenze si confondono con quello che c'è sotto»): tutta la scheda prende il dito, anche dove è
         // trasparente
         .contentShape(Rectangle())
-        .overlay { if pizzica && viva != nil { VeloZoom(scala: scalaViva) } }
         .brightness(lampoZoom)
         .scaleEffect(scalaViva, anchor: .topTrailing)
         .simultaneousGesture(

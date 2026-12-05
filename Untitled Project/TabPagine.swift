@@ -567,7 +567,6 @@ struct StratoPagine: View {
                             .frame(width: q.width, height: q.height)
                             .onGeometryChange(for: CGRect.self) { $0.frame(in: .global) } action: { p.rett = $0 }
                             // 5 dic: lo zoom a due dita, dall'angolo in alto a sinistra (come la tab alta dal suo)
-                            .overlay { if pizzica && viva != nil { VeloZoom(scala: misura, dentro: EdgeInsets(top: 4, leading: 4, bottom: 4, trailing: 4)) } }
                             .brightness(lampoZoom)
                             .scaleEffect(misura, anchor: .topLeading)
                             .simultaneousGesture(
