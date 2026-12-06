@@ -178,14 +178,14 @@ struct VistaConfidente: View {
             .scrollDismissesKeyboard(.interactively)
             // 12 nov: toccato il testo, la pagina lo porta in cima: sotto restano la domanda e «Chieda a JARVIS», sopra la tastiera
             .onChange(of: scrivendo) { _, su in
-                guard su else { return }
+                guard su, !ProvaTastiera.senzaScorrere else { return }
                 Task { @MainActor in
                     try? await Task.sleep(for: .milliseconds(350))
                     withAnimation(.timingCurve(0.32, 0.72, 0, 1, duration: 0.32)) { lettore.scrollTo("confidenteTesto", anchor: .top) }
                 }
             }
             .onChange(of: chiedendo) { _, su in
-                guard su else { return }
+                guard su, !ProvaTastiera.senzaScorrere else { return }
                 Task { @MainActor in
                     try? await Task.sleep(for: .milliseconds(350))
                     withAnimation(.timingCurve(0.32, 0.72, 0, 1, duration: 0.32)) { lettore.scrollTo("confidenteDomanda", anchor: .top) }
@@ -197,7 +197,7 @@ struct VistaConfidente: View {
         // 14.0 (19) (il signore, video 21:44: «quando clicco sulla tastiera sale su e va a confondersi con le scritte»): toccato il
         // riquadro, iOS spingeva in su TUTTA la pagina, testata compresa, e il riquadro finiva sotto l'ora e l'isola. La pagina ora
         // resta ferma sotto la tastiera (come il reattore): sale solo il contenuto che scorre, sotto la testata che non si muove.
-        .ignoresSafeArea(.keyboard, edges: .bottom)
+        .ignoresSafeArea(ProvaTastiera.variante == 2 ? [] : .keyboard, edges: .bottom)   // banco tastiera (6 dic): 2 = come la 18
         .task { stato = await SaluteOggi.leggi() }
         // 14.0 (18): la chat esportata (zip; un .txt da Android), aperta col lettore della chat: vocali, foto e video compresi
         .fileImporter(isPresented: $sceltaChat, allowedContentTypes: [.zip, .plainText]) { esito in

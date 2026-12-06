@@ -32,6 +32,7 @@ jobs:
           scelto = (pro or tutti)[-1]
           print(scelto['udid']); print(scelto['name'], file=sys.stderr)")
           echo "UDID=$UDID" >> "$GITHUB_ENV"
+          defaults write com.apple.iphonesimulator ConnectHardwareKeyboard -bool false || true   # 6 dic: la tastiera di iOS sullo schermo
           xcrun simctl boot "$UDID" || true
           xcrun simctl bootstatus "$UDID" -b
           xcrun simctl status_bar "$UDID" override --time "9:41" --batteryLevel 100 --cellularBars 4 || true
@@ -42,7 +43,36 @@ jobs:
           xcodebuild -project "Untitled Project.xcodeproj" -scheme "Untitled Project" -configuration Debug -destination "id=$UDID" \
             -derivedDataPath dd CODE_SIGNING_ALLOWED=NO -skipPackagePluginValidation -skipMacroValidation build 2>&1 | tee build-prova.log | grep -E "error: |BUILD (SUCCEEDED|FAILED)"
 
+      - name: Installa l'app
+        run: |
+          APP=$(ls -d dd/Build/Products/Debug-iphonesimulator/*.app | grep -v -i watch | head -1)
+          ID=$(/usr/libexec/PlistBuddy -c "Print CFBundleIdentifier" "$APP/Info.plist")
+          echo "ID=$ID" >> "$GITHUB_ENV"
+          xcrun simctl install "$UDID" "$APP"
+          xcrun simctl privacy "$UDID" grant all "$ID" || true
+
+      # 6 dic (banco della tastiera, video del signore 21:44 / 22:17 / 22:19): con [tastiera] nel commit apre Messaggi e Confidente,
+      # tocca il primo campo (-provaTastiera) e fotografa la salita della tastiera, per ogni correzione candidata (-provaVariante)
+      - name: Fotografa la tastiera nelle sezioni
+        if: contains(github.event.head_commit.message, '[tastiera]')
+        run: |
+          mkdir -p foto
+          for r in messaggi confidente; do
+            for v in 0 1 2 3 4 5 6 7; do
+              xcrun simctl terminate "$UDID" "$ID" 2>/dev/null || true
+              xcrun simctl launch "$UDID" "$ID" -provaSezione "$r" -provaTastiera 1 -provaVariante "$v" > /dev/null
+              sleep 10
+              xcrun simctl io "$UDID" screenshot "foto/tastiera_${r}_v${v}_0.png" > /dev/null
+              for k in 1 2 3 4 5 6 7 8; do
+                sleep 0.5
+                xcrun simctl io "$UDID" screenshot "foto/tastiera_${r}_v${v}_${k}.png" > /dev/null
+              done
+            done
+          done
+          ls foto | wc -l
+
       - name: Fotografa gli ologrammi
+        if: ${{ !contains(github.event.head_commit.message, '[tastiera]') }}
         run: |
           APP=$(ls -d dd/Build/Products/Debug-iphonesimulator/*.app | grep -v -i watch | head -1)
           ID=$(/usr/libexec/PlistBuddy -c "Print CFBundleIdentifier" "$APP/Info.plist")

@@ -173,6 +173,11 @@ struct ContentView: View {
                 try? await Task.sleep(for: .seconds(6))
                 jarvis.repartoRichiesto = r
             }
+            .task {                                             // 6 dic: -provaTastiera 1, il primo campo della sezione prende la tastiera
+                guard UserDefaults.standard.bool(forKey: "provaTastiera") else { return }
+                try? await Task.sleep(for: .seconds(12))
+                ProvaTastiera.tocca()
+            }
             .overlay {                                          // -provaBanco costi: il banco degli ologrammi coi dati del mockup
                 if let b = UserDefaults.standard.string(forKey: "provaBanco") { BancoProveOlo(sezione: b) }
             }
@@ -357,6 +362,7 @@ struct ContentView: View {
                     // il posto un attimo dopo: per quell'attimo il contenuto è più alto dello spazio e iOS lo centrava, spingendo su la
                     // testata. Ancorato in alto, la testata resta ferma (l'eccedenza va in basso, dietro la tastiera che sale).
                     .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .top)
+                    .ignoresSafeArea(ProvaTastiera.schermataFerma && pilaCopre ? .keyboard : [], edges: .bottom)   // banco tastiera (6 dic)
                     // build 23: il reattore sopra la schermata, nel suo posto grande o in quello piccolo (vola dall'uno all'altro)
                     .overlayPreferenceValue(PostiReattore.self) { posti in reattoreVolante(posti) }
                     .overlayPreferenceValue(PostiTesta.self) { posti in ologrammiAvvio(posti) }   // 20 nov: avvio SINGOLO, sopra il reattore
@@ -418,6 +424,7 @@ struct ContentView: View {
                 // scendono come le altre schede e JARVIS sotto resta sempre disegnato. Sopra tutto, anche la tendina (19-20).
                 // MARK XI: le sezioni, nel contenitore (davanti una, dietro le altre vive)
                 strato
+                    .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: ProvaTastiera.variante == 5 ? .top : .center)   // banco tastiera (6 dic)
                     .zIndex(25)
                 // 12.0 (16): i widget FILO («mostrami…», «fissalo»), in alto a destra sopra le sezioni
                 StratoFilo(daParte: mostraSistemi || tendinaAperta || tendinaTrascina != 0,   // 13.1: col menu SISTEMI e i PROTOCOLLI si fa da parte
