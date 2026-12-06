@@ -7398,7 +7398,19 @@ Deno.serve(async (req) => {
       const cronometra = <T,>(nome: string, p: Promise<T>): Promise<T> => p.then(
         (v) => { tempiPrep[nome] = Date.now() - arrivo; return v; },
         (e) => { tempiPrep[nome] = Date.now() - arrivo; throw e; });
+      // 281 (pezzo 5, 6 dic: tre volte la prima parola dopo 5–6 s, con tutte le letture del turno ferme insieme per 3–4 s): due misure
+      // gratuite nella riga del turno. «blocco»: il ritardo più lungo del giro di JavaScript durante la preparazione (un calcolo che
+      // ferma tutto); se è piccolo e le letture sono lente, aspettavano il database o la rete. «pezzi»: i caratteri di ogni pezzo del
+      // messaggio del turno, per sapere cosa pesa nei token fuori cache. La sonda si ferma quando parte il modello, a fine turno o dopo 15 s.
+      let pezziTurno: Record<string, number> | null = null;
+      let bloccoMax = 0, bloccoVivo = true, bloccoUltimo = Date.now();
+      const bloccoGiro = () => {
+        const ora = Date.now(); bloccoMax = Math.max(bloccoMax, ora - bloccoUltimo - 50); bloccoUltimo = ora;
+        if (bloccoVivo && ora - arrivo < 15_000) setTimeout(bloccoGiro, 50);
+      };
+      setTimeout(bloccoGiro, 50);
       const segnaTempi = (esito: string) => {
+        bloccoVivo = false;
         if (turnoSegnato || provaGenerale) return;
         turnoSegnato = true;
         // 12.0 (10): il signore l'ha richiamato e JARVIS ha risposto: il silenzio di prima era sbagliato, si impara
@@ -7424,6 +7436,8 @@ Deno.serve(async (req) => {
               if (f) { app.frase_a_meta = f.slice(-200); app.parole = f.split(/\s+/).length; app.anticipo = anticipo; }
             }
             if (Object.keys(tempiPrep).length) app.prep = tempiPrep;   // 271
+            if (pezziTurno) app.pezzi = pezziTurno;   // 281
+            app.blocco = Math.max(0, bloccoMax);       // 281
             return Object.keys(app).length ? { app } : {};
           })(),
         }).then(() => {}, () => {}));
@@ -7751,7 +7765,13 @@ Deno.serve(async (req) => {
           const fotoInsiemeN = corpo.foto_insieme === true && imgs.length > 1 ? imgs.length : 0;
           const coseVideo = notaVideo && fotoInsiemeN ? (notaVideo.match(/immagin[ei] \d/g) ?? []).length : 0;
           const misura = coseVideo ? misuraFotoVideo(coseVideo) : notaVideo ? MISURA_TURNO : fotoInsiemeN ? misuraFotoInsieme(fotoInsiemeN) : MISURA_TURNO;
-          const testoUtente = `${contesto(dispositivo, memOrdinata.map(rigaMemoria), fatte, turno)}${episodiCr}${testoFilo}${altriCr}${apertoCr}${giaCr}${avvisoCr}${impegniCr}${notaAccettata}${notaSalute}${notaAspetto}${notaBriefing}${meteoCr}${notteCr}${briefingModo ? "" : `\n${misura}`}${notaAdesso ? `\n[Adesso: ${notaAdesso}]` : ""}\n\n${ultimo}`;
+          const contestoCr = contesto(dispositivo, memOrdinata.map(rigaMemoria), fatte, turno);
+          pezziTurno = { contesto: contestoCr.length, memoria: memOrdinata.map(rigaMemoria).join("\n").length, episodi: episodiCr.length,
+            filo: testoFilo.length, altri: altriCr.length, aperto: apertoCr.length, gia_detto: giaCr.length, avvisi: avvisoCr.length,
+            impegni: impegniCr.length, salute: notaSalute.length, meteo: meteoCr.length, notte: notteCr.length,
+            note: (notaAccettata + notaAspetto + notaBriefing).length + (notaAdesso ? notaAdesso.length + 10 : 0), misura: briefingModo ? 0 : misura.length,
+            frase: typeof ultimo === "string" ? ultimo.length : 0 };   // 281
+          const testoUtente = `${contestoCr}${episodiCr}${testoFilo}${altriCr}${apertoCr}${giaCr}${avvisoCr}${impegniCr}${notaAccettata}${notaSalute}${notaAspetto}${notaBriefing}${meteoCr}${notteCr}${briefingModo ? "" : `\n${misura}`}${notaAdesso ? `\n[Adesso: ${notaAdesso}]` : ""}\n\n${ultimo}`;
           if (imgs.length) { turno.foto = imgs[0]; turno.fotoTutte = imgs; }
           // 27 nov · FOTO INSIEME: dall'app 13.9 (12) più foto scelte dalla libreria arrivano con foto_insieme: sono foto diverse, non un giro
           const nota = fotoChatN ? `\n[${fotoChatN === 1 ? "La foto più recente" : `Le ${fotoChatN} foto più recenti`} della chat allegata: nel testo ${fotoChatN === 1 ? "è «<foto 1>»" : `sono «<foto 1>»…«<foto ${fotoChatN}>»`}. Guardale quando servono a capire la conversazione e dillo con parole tue; descrivile una per una solo se te lo chiede]`
@@ -7823,7 +7843,9 @@ Deno.serve(async (req) => {
         };
         const chiudiEco = () => { if (codaEco) emetti("", true); };
         memoriaSistema = testoNucleo(await nucleoLetto);   // 280
+        if (pezziTurno) pezziTurno.nucleo = memoriaSistema.length;   // 281: in cache, per sapere quanto è grande
         if (!corpo.continua) tempiPrep.modello = Date.now() - arrivo;   // 271: quando parte la prima chiamata al modello
+        bloccoVivo = false;   // 281
         modelloTurno = modello;
         for (let giro = 0; giro < 10; giro++) {
           fermaSeStaccato();   // decisione 4: dopo l'interruzione nessun nuovo giro con Claude
