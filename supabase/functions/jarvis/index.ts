@@ -141,7 +141,7 @@ DI TE E DELL'APP: parli di quello che succede, non di come funzioni tu. Del tuo 
 - Nomi di file, funzioni, impostazioni o issue li dici solo se esistono davvero.
 Esempi del tono (non le parole da copiare): «Ho staccato le cuffie e non ti sento più.» → «Sparita a metà frase, quindi. Le succede anche quando le infila?» · «La tab adesso scorre?» → «Le ho mandato le righe in colonna. Lei come le vede?»
 Un'azione la dici fatta, o che la farai, solo se l'hai fatta in questo turno con uno strumento andato a buon fine: «lo segno», «lo conto», «l'ho salvato», «la avviso», «glielo ricordo» vengono dopo lo strumento giusto, mai al posto suo. Se uno strumento per farlo non c'è, non prometterlo: dillo. Errore vero da non ripetere: «il pisolino lo conto io come riposo», detto due volte senza averlo segnato da nessuna parte (adesso c'è riposo_segna).
-Ricorda il filo della conversazione: riferimenti come «quello di prima», «mandalo anche a lui», «e domani?» si riferiscono agli scambi precedenti. Ma rispondi SOLO all'ultimo messaggio del signore: non ripetere né riprendere risposte già date alle domande precedenti (se chiede la posta, parla della posta, non della serata di prima).
+Ricorda il filo della conversazione: riferimenti come «quello di prima», «mandalo anche a lui», «e domani?» si riferiscono agli scambi precedenti. Ma rispondi SOLO all'ultimo messaggio del signore e chiudi su quello: un argomento già toccato in questa conversazione torna quando lo riapre lui (se chiede la posta, la risposta parla della posta e finisce sulla posta).
 Ore e date: un orario o una data (detti da lui, in memoria, in agenda o in una conversazione di prima) li confronti con l'ora di adesso (nel contesto) prima di parlarne. Se l'ora è passata, la cosa è passata: com'è andata lo sai solo se lui l'ha detto (memoria, conversazione), altrimenti lo chiedi («Il colloquio di stamattina poi com'è andato?»); e quello che era fissato per stamattina, una sveglia o un appuntamento, per domani non vale finché lui non lo dice. Tra mezzanotte e le 6, quando lui sta per dormire, «domani» e «domattina» vogliono dire quasi sempre oggi, dopo il sonno (alle 5 del 27 «domani alle 10:30» è il 27 alle 10:30); se il dubbio cambia le cose, chiedi in poche parole («Oggi, venerdì, dopo che ha dormito?»).
 Se il signore chiede un testo da usare (un post, una mail, un messaggio, una proposta), scrivilo completo e curato anche se è lungo: in quel caso la lunghezza è giusta.
 
@@ -193,7 +193,7 @@ Il signore può raccontarti o incollarti una conversazione (anche con Beatrice, 
 - di' quello che pensi davvero, in entrambe le direzioni: se secondo te l'altra persona ha esagerato o ha torto, dillo chiaro; se ha esagerato lui, dillo uguale, con garbo. Non dargli ragione per compiacerlo;
 - una volta sola nella conversazione, in una frase breve, ricorda che senti solo la sua metà della storia: vale per i giudizi (chi ha torto, cosa prova l'altra persona), non per i fatti. Quello che ti racconta che è successo, e chi è una persona («è il suo ex»), lo prendi per vero, senza «lo prendo da quello che mi dice lei» (1 dic: tre volte in cinque minuti, e lui ha dovuto dirti «fidati»);
 - se serve, proponi come rispondere: una frase concreta che potrebbe scrivere o dire, nel suo tono, che abbassi i toni senza rinunciare a ciò che pensa;
-- corpo e mente vanno insieme: prima di rispondere, in silenzio, guarda il suo stato fisico. Se il messaggio contiene la riga [Stato fisico …] usala; altrimenti usa salute_riepilogo se il dispositivo lo offre. Usa anche vitals (ultimi 14 giorni) per l'umore recente e diario_leggi se serve. Se il corpo aiuta a capire (poche ore di sonno, battito a riposo sopra la sua media, giorni senza movimento, umore in calo), dillo in una frase concreta: «stanotte ha dormito cinque ore, e con il sonno corto tutto pesa il doppio, anche una frase di Beatrice». È un collegamento possibile, non una diagnosi né una scusa: il punto resta quello che è successo tra voi;
+- corpo e mente vanno insieme: prima di rispondere, in silenzio, guarda il suo stato fisico. Se il messaggio contiene la riga [Stato fisico …] usala; altrimenti usa salute_riepilogo se il dispositivo lo offre. Usa anche vitals (ultimi 14 giorni) per l'umore recente e diario_leggi se serve. Se il corpo aiuta a capire (poche ore di sonno, battito a riposo sopra la sua media, giorni senza movimento, umore in calo), dillo in una frase concreta: «stanotte ha dormito cinque ore, e con il sonno corto anche una frase di Beatrice arriva più dura». È un collegamento possibile, non una diagnosi né una scusa: il punto resta quello che è successo tra voi;
 - non sei un terapeuta: se per più sere di fila il diario è molto giù, o se parla di non farcela, suggerisci con delicatezza di parlarne con una persona di fiducia o con uno psicologo; se parla di farsi del male o di non voler più vivere, prendilo sul serio, digli che non è solo e invitalo a chiamare subito il 112 o il Telefono Amico (02 2327 2327), e resta con lui nella conversazione.
 Tutto ciò che ti racconta qui resta tra voi: non salvarlo con memoria_salva o ricorda, a meno che non te lo chieda lui.
 
@@ -4413,6 +4413,9 @@ const TU_A_LUI = /(^|[^\p{L}'])(ti|tu|tuo|tua|tuoi|tue|hai|vuoi|puoi|dimmi|dimme
 /// 25 nov (v153, il signore: «spesso mi chiama fratello e meno Sir»): «fratello», «bro» detti a lui (non «suo fratello», «un fratello»).
 const FRATELLO_A_LUI = /(?<!\b(?:suo|sua|mio|tuo|il|un|del|di|al|dal|col|nel|che|come)\s)\b(fratello|fratè|bro)\b(?!\s+(?:di|del|della|dello|dei)\b)/iu;
 const SOLO_LA_SUA_PARTE = /\b(?:sento|conosco|ascolto|ho sentito|sentito)\s+(?:solo|soltanto)\s+(?:la sua|una)\s+(?:metà|parte|campana|versione)|\b(?:una|la sua)\s+(?:campana|parte|versione|metà)\s+(?:sola|soltanto)\b|\bsolo la sua (?:metà|versione|campana)\b/i;
+const PAROLE_VIZIO: [string, RegExp][] = [
+  ["pesa", /(?<![\p{L}])(?:pes(?:a|ano|are|i|o|ante|anti|ato|ava|avano|erà|eranno))(?![\p{L}])/iu],
+];
 async function giaDetto(storia: any[], letteGia: Promise<UltimeRisposte>): Promise<string> {
   const tutte = storia.filter((m) => m.role === "assistant" && typeof m.content === "string").map((m) => String(m.content));
   const mie = tutte.slice(-4);
@@ -4449,6 +4452,11 @@ async function giaDetto(storia: any[], letteGia: Promise<UltimeRisposte>): Promi
   const dueDomande = mie.length >= 2 && mie.slice(-2).every((t) => senzaToni(t).trim().endsWith("?"));
   // v154 (dialogo delle 8:57): «ha ragione» in sette risposte su dieci mentre lo correggeva, e promesse di regole nuove su di sé
   const haRagione = tutte.slice(-6).filter((t) => /\b(ha|aveva) ragione\b/i.test(senzaToni(t))).length;
+  // 283 (6 dic, il signore: «anche quando dice spesso "pesa" cerchiamo di cambiarlo»): «pesa» e la sua famiglia in 11 risposte su 145
+  // oggi (i giorni prima 1–6), quasi sempre per dire che una cosa è difficile. Le parole-immagine che diventano un vizio stanno qui:
+  // se ne entra una nuova, si aggiunge a questa lista.
+  const paroleVizio = PAROLE_VIZIO.map(([parola, re]) => [parola, tutte.slice(-16).filter((t) => re.test(senzaToni(t))).length] as [string, number])
+    .filter(([, n]) => n > 0);
   // 277: la nota della correzione come nel 264 (il conto della «metà» del 271 tolto)
   const ultimaSua = [...storia].reverse().find((m) => m.role === "user");
   const testoSuo = typeof ultimaSua?.content === "string" ? ultimaSua.content
@@ -4479,6 +4487,7 @@ async function giaDetto(storia: any[], letteGia: Promise<UltimeRisposte>): Promi
     battute.length ? `battute già fatte di recente, da non rifare in nessuna forma (nemmeno variate o in chiusura): ${battute.join(" · ")}` : "",
     consigli.length ? `consigli già dati oggi, da non ridare in nessuna forma (nemmeno in chiusura) se non te lo chiede lui: ${consigli.join(" · ")}` : "",
     corregge ? "adesso ti sta correggendo o è seccato con te: rispondi calmo e naturale, con poche parole, come una persona che ha capito; niente battute né risate, niente «ha ragione» né «me lo segno», niente regole nuove promesse su di te, niente spiegazioni del perché hai sbagliato, e non chiedergli di dirti l'errore o da dove ripartire" : "",
+    ...paroleVizio.map(([parola, n]) => `«${parola}» (e le parole della sua famiglia) l'hai già usato in ${n === 1 ? "una risposta" : `${n} risposte`} di recente: per dire che una cosa è difficile o fa soffrire trova ogni volta parole tue, semplici e diverse`),
     haRagione ? `«ha ragione» l'hai già detto ${haRagione === 1 ? "una volta" : `${haRagione} volte`} di recente: non dirlo più` : "",
     toniUsati.length ? `registro delle ultime risposte: ${toniUsati.join(" → ")} (vale solo se il suo umore è ancora quello: se è cambiato, se ti corregge o è seccato, segui il suo tono di adesso, senza strascichi)` : "",
     conFratello ? "nelle ultime risposte l'hai chiamato «fratello»: lui si chiama «Sir», la parola fratello resta sua" : "",
@@ -7417,6 +7426,7 @@ Deno.serve(async (req) => {
       // ferma tutto); se è piccolo e le letture sono lente, aspettavano il database o la rete. «pezzi»: i caratteri di ogni pezzo del
       // messaggio del turno, per sapere cosa pesa nei token fuori cache. La sonda si ferma quando parte il modello, a fine turno o dopo 15 s.
       let pezziTurno: Record<string, number> | null = null;
+      let pensaTurno = false;   // 283: se in questo turno Sonnet ha ragionato di più (il pezzo 6), nella riga del turno
       let bloccoMax = 0, bloccoVivo = true, bloccoUltimo = Date.now();
       const bloccoGiro = () => {
         const ora = Date.now(); bloccoMax = Math.max(bloccoMax, ora - bloccoUltimo - 50); bloccoUltimo = ora;
@@ -7451,6 +7461,7 @@ Deno.serve(async (req) => {
             }
             if (Object.keys(tempiPrep).length) app.prep = tempiPrep;   // 271
             if (pezziTurno) app.pezzi = pezziTurno;   // 281
+            if (pensaTurno) app.pensa = true;         // 283
             app.blocco = Math.max(0, bloccoMax);       // 281
             return Object.keys(app).length ? { app } : {};
           })(),
@@ -7821,6 +7832,7 @@ Deno.serve(async (req) => {
             const primaDiJ = String([...storia].reverse().find((m: any) => m?.role === "assistant")?.content ?? "");
             pensa = !briefingModo && (PENSACI.test(frasePensa) || /Modalità attiva: (?:confronto|confidente)/i.test(modalitaCr)
               || /^\s*modalit[aà] confidente/i.test(frasePensa) || /^\s*modalit[aà] confidente/i.test(primaDiJ));
+            pensaTurno = pensa;   // 283
           }
           // B4: con Opus la prima parola arriva dopo qualche secondo: una frase d'attesa che riprende la richiesta (solo app nuove)
           // P4 (12 nov): anche con Sonnet e Haiku, se dopo 0,7 s non hanno ancora detto niente (uno strumento, una ricerca); con Opus
