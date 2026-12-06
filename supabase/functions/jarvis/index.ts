@@ -5049,8 +5049,15 @@ const normModalita = (s: string) => " " + String(s ?? "").toLowerCase().normaliz
 /// 2 dic (v210, regole fisse delle modalità, dal dialogo delle 03:51): una modalità nominata dentro una domanda non si accende
 /// («vuoi lavorare in modalità lezione?»); «l'età …» è il riconoscimento che storpia «modalità …»; un sì alla domanda di JARVIS
 /// («Spengo la vetrina?», «Accendo la modalità confronto?») la spegne o l'accende davvero (prima restava com'era).
+/// 289 (6 dic, test delle 16:47): «modalità relax» detto a voce è arrivato come «Evitare relax Età relax». «età» da sola vale
+/// «modalità» (per accendere e per spegnere) solo col nome di una modalità subito dopo e, prima, l'inizio della frase, «Jarvis», un
+/// verbo che la comanda o il nome di una modalità ripetuto: «alla mia età lavoro ancora» e «a quest'età relax» restano frasi normali.
+const PRIMA_DI_ETA = ["jarvis", "ok", "ehi", "dai", "attiva", "attivo", "attiviamo", "attivare", "accendi", "accendo", "accendiamo", "metti", "mettiti",
+  "mettiamo", "passa", "passo", "passiamo", "vai", "entra", "entriamo", "torna", "torniamo", "usa", "fine", "basta", "spegni", "spengo", "spegniamo",
+  "chiudi", "chiudo", "togli", "tolgo", "disattiva", "modalita", "eta", ...Object.keys(MODALITA_NOMI)];
+const ETA_MODALITA = new RegExp(`(?<=^ | (?:${PRIMA_DI_ETA.join("|")}) )eta (?=(?:${Object.keys(MODALITA_NOMI).join("|")}) )`, "g");
 function modalitaDetta(frase: string, precedente = ""): string | null | undefined {
-  const t = normModalita(frase);
+  const t = normModalita(frase).replace(ETA_MODALITA, "modalita ");
   // v212: ogni forma di spegnere/chiudere/togliere («spengo la modalità», «chiudi il confronto», «spegnilo», «spegniamola»)
   if (new RegExp(` (fine|basta|esci dalla) (in |la |alla |il )?(${NOMI_MODALITA}) | torna (normale|come prima) | siamo soli `).test(t)   // 287: «Fine in modalità» (4 dic 22:34)
     || new RegExp(` (spegn|speng|chiud|togl|tolg|disattiv)[a-z]* (la |il |alla )?(${NOMI_MODALITA}) `).test(t) || / (spegn|speng|chiud|togl)[a-z]*(la|lo) /.test(t)
@@ -5065,7 +5072,7 @@ function modalitaDetta(frase: string, precedente = ""): string | null | undefine
     if (!MODALITA_NOMI[m[1]]) return false;
     const k = t.slice(0, m.index! + m[0].length).trim().split(" ").length;          // posizione del nome della modalità
     const prima = parole.slice(Math.max(0, k - 5), k - 1).join(" ");                // le parole subito prima di «modalità»
-    if (/(?:^| )(?:sei|siamo|stai|stiamo|eri|era|ero|eravamo|sono stato|con|senza|niente|non)(?: (?:ancora|gia|in|la|alla|nella))*$/.test(prima)) return false;
+    if (/(?:^| )(?:sei|siamo|stai|stiamo|eri|era|ero|eravamo|sono stato|con|senza|niente|non)(?: (?:ancora|gia|in|la|alla|nella|l))*$/.test(prima)) return false;   // 289: «con l'età ufficio»
     return k <= 4 || k >= parole.length - 2
       || /(?:^| )(?:attiva|attivo|attiviamo|accendi|accendo|accendiamo|metti|mettiti|mettiamo|mettiamoci|passa|passo|passiamo|entra|entriamo|vai|andiamo|torna|torniamo|usa|fai|facciamo|lavoriamo)(?: |$)/.test(prima);
   }).map((m) => MODALITA_NOMI[m[1]]);   // «delle modalità, modalità missione»
