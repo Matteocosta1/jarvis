@@ -20,6 +20,7 @@ struct VistaConfidente: View {
     @State private var giroBozza = 0
     @State private var sceltaChat = false            // 14.0 (18): il selettore dell'app File per la chat esportata
     @FocusState private var scrivendo: Bool
+    @FocusState private var chiedendo: Bool          // 14.0 (19): anche il campo della domanda sale in cima (CampoInAlto)
 
     @Environment(\.chiudiOVia) private var chiudi
 
@@ -139,6 +140,8 @@ struct VistaConfidente: View {
 
                     TextField("Cosa vuole sapere? (es. ho esagerato io?)", text: $domanda, axis: .vertical)
                         .campoRegia("domanda", testo: $domanda)   // 12.0 (12) · B2
+                        .focused($chiedendo)
+                        .id("confidenteDomanda")
                         .lineLimit(1...3)
                         .padding(12)
                         .foregroundStyle(.white)
@@ -169,7 +172,8 @@ struct VistaConfidente: View {
                 }
                 .padding(16)
                 // 12 nov (CampoInAlto, come le altre schede): con la tastiera su, lo spazio perché il testo possa salire in cima
-                if scrivendo { Color.clear.frame(height: 220).accessibilityHidden(true) }
+                // 14.0 (19): la pagina non si accorcia più con la tastiera (vedi sotto), quindi lo spazio è quello della tastiera
+                if scrivendo || chiedendo { Color.clear.frame(height: 420).accessibilityHidden(true) }
             }
             .scrollDismissesKeyboard(.interactively)
             // 12 nov: toccato il testo, la pagina lo porta in cima: sotto restano la domanda e «Chieda a JARVIS», sopra la tastiera
@@ -180,9 +184,20 @@ struct VistaConfidente: View {
                     withAnimation(.timingCurve(0.32, 0.72, 0, 1, duration: 0.32)) { lettore.scrollTo("confidenteTesto", anchor: .top) }
                 }
             }
+            .onChange(of: chiedendo) { _, su in
+                guard su else { return }
+                Task { @MainActor in
+                    try? await Task.sleep(for: .milliseconds(350))
+                    withAnimation(.timingCurve(0.32, 0.72, 0, 1, duration: 0.32)) { lettore.scrollTo("confidenteDomanda", anchor: .top) }
+                }
+            }
             }
             .modifier(ConBarraChiudi(tinta: Color.ciano, testata: DatiTestata(titolo: "Confidente", sottotitolo: "mi racconti", icona: "person.2.wave.2")) { chiudi() })   // 7 nov sera: la testata nella riga di «Chiudi»
         }
+        // 14.0 (19) (il signore, video 21:44: «quando clicco sulla tastiera sale su e va a confondersi con le scritte»): toccato il
+        // riquadro, iOS spingeva in su TUTTA la pagina, testata compresa, e il riquadro finiva sotto l'ora e l'isola. La pagina ora
+        // resta ferma sotto la tastiera (come il reattore): sale solo il contenuto che scorre, sotto la testata che non si muove.
+        .ignoresSafeArea(.keyboard, edges: .bottom)
         .task { stato = await SaluteOggi.leggi() }
         // 14.0 (18): la chat esportata (zip; un .txt da Android), aperta col lettore della chat: vocali, foto e video compresi
         .fileImporter(isPresented: $sceltaChat, allowedContentTypes: [.zip, .plainText]) { esito in
