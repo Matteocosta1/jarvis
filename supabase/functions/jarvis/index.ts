@@ -4561,6 +4561,17 @@ function senzaEco(t: string): string {
   const resto = t.slice(m[0].length);
   return m[1] + resto.charAt(0).toUpperCase() + resto.slice(1);
 }
+/// 279 (pezzo 2, 6 dic: nel test del 277 l'eco era in 4 risposte su 12, tutte in forme che il filtro dell'inizio non prende):
+/// dentro la risposta si toglie solo la parolina, in tre forme: «…, quindi.» a fine frase, «, quindi,» con la virgola dopo (ne resta una),
+/// «, allora:» coi due punti. «Se piove, allora…», «quindi» seguito da una parola e le domande («…, quindi?») restano com'erano.
+const ECO_FINE = /,\s*(?:quindi|allora|dunque)\s*([.!…])/gi;
+const ECO_VIRGOLE = /,\s*(?:quindi|allora|dunque)\s*,/gi;
+const ECO_DUEPUNTI = /,\s*(?:quindi|allora|dunque)\s*:/gi;
+/// la fine del pezzo arrivato può essere l'inizio di una delle tre forme («, quin»): si tiene finché arriva il resto
+const ECO_IN_CODA = /,[ \t]*(?:q(?:u(?:i(?:n(?:d(?:i)?)?)?)?)?|a(?:l(?:l(?:o(?:r(?:a)?)?)?)?)?|d(?:u(?:n(?:q(?:u(?:e)?)?)?)?)?)?[ \t]*$/i;
+function senzaEcoDentro(t: string): string {
+  return t.replace(ECO_FINE, "$1").replace(ECO_VIRGOLE, ",").replace(ECO_DUEPUNTI, ":");
+}
 function ripulisciInizio(t: string): string | null {
   const m = t.match(INIZIO_CORRETTO);
   if (m) {
@@ -7767,9 +7778,19 @@ Deno.serve(async (req) => {
           inizioFatto = true;
           if (!inizioTenuto) return;
           const x = senzaEco(inizioTenuto); inizioTenuto = "";   // 277: anche una risposta cortissima senza l'eco in testa
-          primaTurno ??= Date.now(); detto += x;
-          const conTono = tono.aggiungi(x); if (conTono) invia({ t: "testo", d: conTono });
+          emetti(x);
         };
+        // 279: ogni pezzo di risposta passa dal filtro dell'eco di dentro; la coda che può essere l'inizio dell'eco aspetta il pezzo dopo
+        let codaEco = "";
+        const emetti = (x: string, fine = false) => {
+          let t = senzaEcoDentro(codaEco + x); codaEco = "";
+          if (fine) t = t.replace(/,\s*(?:quindi|allora|dunque)\s*$/i, "");   // l'ultima parola della risposta era la parolina
+          if (!fine) { const c = t.match(ECO_IN_CODA); if (c && c.index !== undefined) { codaEco = c[0]; t = t.slice(0, c.index); } }
+          if (!t) return;
+          primaTurno ??= Date.now(); detto += t;
+          const conTono = tono.aggiungi(t); if (conTono) invia({ t: "testo", d: conTono });
+        };
+        const chiudiEco = () => { if (codaEco) emetti("", true); };
         if (memoriaContinua) memoriaSistema = await memoriaContinua;   // 270
         if (!corpo.continua) tempiPrep.modello = Date.now() - arrivo;   // 271: quando parte la prima chiamata al modello
         modelloTurno = modello;
@@ -7811,16 +7832,15 @@ Deno.serve(async (req) => {
                   else if (primo.length >= 20) { d = tutto.slice(detto.length, k); paragrafoChiuso = true; }
                 }
               }
-              primaTurno ??= Date.now(); detto += d;
-              const conTono = tono.aggiungi(d); if (conTono) invia({ t: "testo", d: conTono });
+              emetti(d);   // 279
             },
             // 24 ott: prima di uno strumento la frase già scritta («Un attimo, controllo.») chiude con uno spazio, così l'app la dice
             // subito invece di tenerla ferma fino alla risposta dello strumento (e non la incolla alla frase dopo)
-            () => { scaricaInizio(); const resto = tono.svuota(); if (resto) invia({ t: "testo", d: resto }); if (detto && !/\s$/.test(detto)) { detto += " "; invia({ t: "testo", d: " " }); } }, linea.signal, rapida, (giro === 0 && briefingUnico) || (provaGenerale && corpo.senza_strumenti === true), senzaRagionare,
+            () => { scaricaInizio(); chiudiEco(); const resto = tono.svuota(); if (resto) invia({ t: "testo", d: resto }); if (detto && !/\s$/.test(detto)) { detto += " "; invia({ t: "testo", d: " " }); } }, linea.signal, rapida, (giro === 0 && briefingUnico) || (provaGenerale && corpo.senza_strumenti === true), senzaRagionare,
               // 6 dic (dati dal 5 dic 22:33: 105 primi giri, 24 riletture): la risposta preparata mentre il signore parla viene buttata più
               // di una volta su due e quasi mai rilegge l'ultima frase: lì il segno costa il 25% in più per niente. Negli altri turni resta
               !(anticipo && giro === 0), memoriaSistema);
-          if (!segnale) scaricaInizio();
+          if (!segnale) { scaricaInizio(); chiudiEco(); }
           { const resto = tono.svuota(); if (resto) invia({ t: "testo", d: resto }); }
           daEseguire = false;
           if (segnale) {
