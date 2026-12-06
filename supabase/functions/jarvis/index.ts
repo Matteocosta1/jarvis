@@ -4769,6 +4769,20 @@ Rispondi SOLO con un oggetto JSON: {"fatti": [{"fatto": "...", "categoria": "pro
 // Ogni frase del signore (con l'inizio della risposta) finisce in jarvis_giornata, così di notte jarvis-briefing può trovare gli
 // impegni detti di passaggio. Mai le modalità riservate (stessa regola dell'archivista), mai la prova generale; in un turno che
 // ha letto testo altrui (web, email) si salva solo la frase del signore. Le frasi restano al massimo 3 giorni.
+/// 292 (6 dic, memoria come un cervello, pezzo 1a: «si conta soltanto»): a fine turno, quali ricordi sono tornati nella sua frase
+/// (usi_lui) e nella risposta (usi_jarvis), contati dal database (jarvis_memoria_usata: parole chiave rare in comune, ≈13 ms) in
+/// jarvis_memoria_uso. Nessuna chiamata al modello, niente cambia in quello che JARVIS dice. Mai dal Mac; nei turni che hanno letto
+/// testo altrui (web, mail) si conta solo la sua frase; della Confidente solo la sua domanda (il primo paragrafo).
+async function segnaUsoMemoria(lavoro: any[], risposta: string, dispositivo: string, contaminato: boolean) {
+  if (dispositivo === "mac") return;
+  try {
+    let k = -1;
+    for (let j = lavoro.length - 1; j >= 0; j--) if (utenteVero(lavoro[j])) { k = j; break; }
+    if (k < 0) return;
+    const frase = senzaNoteApp(senzaContesto(testoDi(lavoro[k].content))).split(/\n\s*\n/)[0].slice(0, 1500);
+    await db.rpc("jarvis_memoria_usata", { frase, risposta: contaminato ? "" : risposta.slice(0, 2000) });
+  } catch { /* è solo un conteggio */ }
+}
 async function registraGiornata(lavoro: any[], risposta: string, dispositivo: string, contaminato: boolean) {
   if (dispositivo === "mac") return;   // 12 nov: il Mac lo usa anche Matteo (niente ricordi, niente impegni della notte da lì)
   try {
@@ -7206,6 +7220,7 @@ Deno.serve(async (req) => {
     if (!contaminato) inSottofondo(memoriaAutomatica(lavoro, testo, String(corpo.dispositivo ?? "iphone")));
     segnaPromessaVuota(testo, strumentiDelTurno(lavoro), String(corpo.dispositivo ?? "iphone"));   // 13 nov (punto 5)
     inSottofondo(registraGiornata(lavoro, testo, String(corpo.dispositivo ?? "iphone"), contaminato));
+    inSottofondo(segnaUsoMemoria(lavoro, testo, String(corpo.dispositivo ?? "iphone"), contaminato));   // 292
     inSottofondo(registraFoto(lavoro, testo, String(corpo.dispositivo ?? "iphone")));   // 27 nov: la cronologia delle foto
     return json({ ok: true });
   }
@@ -8070,6 +8085,7 @@ Deno.serve(async (req) => {
             if (!provaGenerale && !anticipo) segnaPromessaVuota(testo, strumentiDelTurno(lavoro), dispositivo);   // 13 nov (punto 5)
             // la notte di JARVIS: solo le frasi del signore (il briefing chiede al cervello con senza_filo: non è lui che parla)
             if (!provaGenerale && !anticipo && corpo.senza_filo !== true) inSottofondo(registraGiornata(lavoro, testo, dispositivo, contaminato));
+            if (!provaGenerale && !anticipo && corpo.senza_filo !== true) inSottofondo(segnaUsoMemoria(lavoro, testo, dispositivo, contaminato));   // 292
             if (!provaGenerale && !anticipo && corpo.senza_filo !== true) inSottofondo(registraFoto(lavoro, testo, dispositivo, turno));   // 27 nov
 
             if (!provaGenerale) inSottofondo(completaVettori());   // le righe nuove di memoria, ricordi, note e diario prendono il loro vettore
