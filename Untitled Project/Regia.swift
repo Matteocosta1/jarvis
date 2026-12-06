@@ -595,6 +595,8 @@ final class Regia {
     /// Le azioni più usate partono subito: la frase chiede un'azione della sezione davanti («aggiungi il latte» con la Spesa
     /// davanti)? Allora la fa e restituisce la battuta di JARVIS (vuota: basta la vibrazione). Nil: la frase va al cervello.
     func subito(_ fraseDetta: String) async -> String? {
+        // 14.0 (16): la prima frase dopo un consiglio di JARVIS insegna al punteggio delle iniziative (non cambia cosa succede dopo)
+        Iniziativa.condivisa.reazione(fraseDetta)
         // 12.0 (12) · B6: aveva appena proposto qualcosa («La solita playlist?»): un sì la fa, qualsiasi altra frase la lascia cadere
         if let p = proposta {
             proposta = nil

@@ -38,7 +38,19 @@ final class Iniziativa {
     /// leggo?», aspettano; le altre iniziative (che non chiedono niente) no.
     var aspettaSi: (() -> Bool)?
 
-    private enum Tipo { case impegno, messaggio, batteria, pioggia, uscita, domani }
+    private enum Tipo {
+        case impegno, messaggio, batteria, pioggia, uscita, domani
+        /// 14.0 (16): i consigli hanno il punteggio; i fatti (un messaggio di una persona, l'ora di uscire) parlano sempre.
+        var consiglio: Consiglio? {
+            switch self {
+            case .batteria: return .batteria
+            case .pioggia: return .pioggia
+            case .uscita: return .uscita
+            case .domani: return .domani
+            case .impegno, .messaggio: return nil
+            }
+        }
+    }
     private struct Avviso {
         let chiave: String
         let tipo: Tipo
@@ -107,6 +119,7 @@ final class Iniziativa {
             while !Task.isCancelled {
                 guard let self else { return }
                 if UIApplication.shared.applicationState == .active {
+                    self.scadenzaReazione()                                       // 14.0 (16): nessuna frase in 60 s
                     if Date().timeIntervalSince(self.ultimoControllo) >= 60 {
                         self.ultimoControllo = Date()
                         self.controllaBatteria()
@@ -132,6 +145,7 @@ final class Iniziativa {
     func ferma() {
         giro?.cancel()
         giro = nil
+        inReazione = nil                                                  // 14.0 (16): è uscito dall'app, non è un «ignorato»
         attesaPausa?.cancel()
         let compito = CompitoSfondo()
         compito.id = UIApplication.shared.beginBackgroundTask(withName: "jarvis-iniziativa") { compito.chiudi() }
@@ -283,7 +297,13 @@ final class Iniziativa {
     private func controllaBatteria() {
         let d = UIDevice.current
         guard d.isBatteryMonitoringEnabled, d.batteryLevel >= 0 else { return }
-        if d.batteryState == .charging || d.batteryState == .full { dette["batteria20"] = nil; dette["batteria10"] = nil; return }
+        if d.batteryState == .charging || d.batteryState == .full {
+            dette["batteria20"] = nil; dette["batteria10"] = nil
+            // 14.0 (16): messo in carica entro un quarto d'ora dal consiglio (batteria o batteria prima di uscire): +1, una volta
+            if let c = caricaDopo, Date().timeIntervalSince(c.quando) <= 900 { segna(c.consiglio, 1, "fatto") }
+            caricaDopo = nil
+            return
+        }
         let p = Int((d.batteryLevel * 100).rounded())
         let soglia = p <= 10 ? "batteria10" : p <= 20 ? "batteria20" : nil
         guard let soglia, dette[soglia] == nil, !coda.contains(where: { $0.chiave == soglia }) else { return }
@@ -361,7 +381,13 @@ final class Iniziativa {
     /// «Non ora», «basta iniziative», «riprendi le iniziative»: la battuta di JARVIS (nil: non è un comando delle iniziative).
     func comando(_ frase: String) -> String? {
         let n = Regia.paroleComando(frase).joined(separator: " ")
-        if n == "non ora" {
+        if ["come vanno le iniziative", "come vanno le tue iniziative", "come stanno le iniziative", "a che punto sono le iniziative"].contains(n) {
+            Regia.condivisa.evento("iniziative: i punteggi")
+            return comeVanno()
+        }
+        // 14.0 (16): paroleComando toglie l'«ora» finale («non ora» → «non»): il comando non scattava mai e la frase andava al cervello
+        let nuda = FineFrase.paroleNude(frase).joined(separator: " ")
+        if n == "non ora" || nuda == "non ora" || nuda == "non adesso" {
             pausaFino = Date().addingTimeInterval(3600)
             coda.removeAll { !$0.urgente && $0.tipo == .messaggio }
             Regia.condivisa.evento("iniziative: zitto per un'ora")
@@ -395,6 +421,129 @@ final class Iniziativa {
         return nil
     }
 
+    // MARK: - 14.0 (16) · IL PUNTEGGIO (il signore, 5–6 dic: «autoimparante, una entra e una esce, come la memoria umana»)
+    // Ogni consiglio ha un punteggio da 0 a 10 che parte da 5 e impara da come il signore reagisce. La prima frase entro 60 s dopo il
+    // consiglio decide: un sì, un grazie o una frase sul tema +1; un «no» −1; «non ora» −2 (e zitto un'ora, come prima); un'altra
+    // frase: niente. Nessuna frase in 60 s: −0,5 (ignorato). Messo in carica entro un quarto d'ora: +1. Sotto 3 il consiglio resta
+    // solo scritto (FILO). Una entra, una esce: al massimo 6 tipi con la voce; uno nuovo entrerà in prova e prenderà la voce solo
+    // superando il più debole. Ogni consiglio e ogni reazione vanno nel registro, che arriva al cervello coi tempi del turno.
+
+    enum Consiglio: String, CaseIterable {
+        case batteria, pioggia, uscita, domani, abitudini
+        var nome: String {
+            switch self {
+            case .batteria: return "batteria"
+            case .pioggia: return "pioggia"
+            case .uscita: return "batteria prima di uscire"
+            case .domani: return "domani mattina"
+            case .abitudini: return "abitudini"
+            }
+        }
+        /// Le parole che dicono «sto rispondendo proprio a questo».
+        var tema: [String] {
+            switch self {
+            case .batteria, .uscita: return ["carica", "caricabatterie", "caricatore", "batteria"]
+            case .pioggia: return ["ombrello", "piove", "pioggia", "piovera"]
+            case .domani: return ["domani", "sveglia", "riunione", "appuntamento"]
+            case .abitudini: return ["metti", "mettila", "mettilo", "apri", "aprila", "aprilo"]
+            }
+        }
+    }
+    static let sogliaVoce = 3.0
+    static let postiVoce = 6
+    private var tuttiPunti: [String: Double] = (UserDefaults.standard.dictionary(forKey: "iniziativa.punti") as? [String: Double]) ?? [:] {
+        didSet { UserDefaults.standard.set(tuttiPunti, forKey: "iniziativa.punti") }
+    }
+    /// Il consiglio appena detto aspetta la prima frase del signore (60 s).
+    private var inReazione: (consiglio: Consiglio, quando: Date)?
+    /// Il consiglio della batteria appena detto: se la mette in carica entro un quarto d'ora, l'ha fatto.
+    private var caricaDopo: (consiglio: Consiglio, quando: Date)?
+    /// Il registro da mandare al cervello (al massimo 60 righe in attesa).
+    private var registro: [[String: Any]] = (UserDefaults.standard.array(forKey: "iniziativa.registro") as? [[String: Any]]) ?? [] {
+        didSet { UserDefaults.standard.set(registro, forKey: "iniziativa.registro") }
+    }
+
+    func punti(_ c: Consiglio) -> Double { tuttiPunti[c.rawValue] ?? 5 }
+
+    /// Ha la voce: punteggio almeno 3 e fra i primi 6.
+    func aVoce(_ c: Consiglio) -> Bool {
+        let ordine = Consiglio.allCases.sorted { punti($0) > punti($1) }
+        return punti(c) >= Iniziativa.sogliaVoce && (ordine.firstIndex(of: c) ?? 0) < Iniziativa.postiVoce
+    }
+
+    /// Un consiglio detto a voce: apre la finestra della reazione (e, per la batteria, quella del «messo in carica»).
+    func detto(_ c: Consiglio) {
+        if let r = inReazione { segna(r.consiglio, -0.5, "ignorata") }   // un altro consiglio prima della risposta: il primo è passato
+        inReazione = (c, Date())
+        if c == .batteria || c == .uscita { caricaDopo = (c, Date()) }
+        registra(c, "detta")
+    }
+
+    /// La prima frase del signore dopo un consiglio (Regia.subito, prima di tutto il resto): il punteggio impara.
+    func reazione(_ frase: String) {
+        guard let r = inReazione else { return }
+        inReazione = nil
+        guard Date().timeIntervalSince(r.quando) <= 60 else { segna(r.consiglio, -0.5, "ignorata"); return }
+        // le parole come dette (senza «Jarvis»): paroleComando toglierebbe «grazie», «ok» e anche l'«ora» di «non ora»
+        let parole = FineFrase.paroleNude(frase)
+        let n = parole.joined(separator: " ")
+        if n.hasPrefix("non ora") || n.hasPrefix("non adesso") {
+            segna(r.consiglio, -2, "non_ora")
+        } else if ["no", "no grazie", "lascia stare", "lascia perdere", "non serve", "non mi serve", "non importa"].contains(n) {
+            segna(r.consiglio, -1, "no")
+        } else if Regia.eAssenso(frase) || ["grazie", "ok", "okay", "perfetto", "giusto", "bravo", "ottimo"].contains(parole.first ?? "")
+                    || n.hasPrefix("va bene") || n.hasPrefix("d accordo") || parole.contains(where: { r.consiglio.tema.contains($0) }) {
+            segna(r.consiglio, 1, "si")
+        } else {
+            registra(r.consiglio, "altro")
+        }
+    }
+
+    /// Nessuna frase in 60 s dopo il consiglio: ignorato (−0,5). Lo guarda il giro, ogni 20 s.
+    private func scadenzaReazione() {
+        guard let r = inReazione, Date().timeIntervalSince(r.quando) > 60 else { return }
+        inReazione = nil
+        segna(r.consiglio, -0.5, "ignorata")
+    }
+
+    private func segna(_ c: Consiglio, _ delta: Double, _ reazione: String) {
+        let nuovo = min(10, max(0, ((punti(c) + delta) * 2).rounded() / 2))
+        tuttiPunti[c.rawValue] = nuovo
+        registra(c, reazione)
+        Regia.condivisa.evento("iniziativa \(c.nome): \(reazione) → \(Iniziativa.puntiScritti(nuovo))\(aVoce(c) ? "" : ", da adesso solo scritta")")
+    }
+
+    /// Una riga del registro: tipo, ora, reazione, punteggio dopo.
+    private func registra(_ c: Consiglio, _ reazione: String) {
+        var r = registro
+        r.append(["t": c.rawValue, "q": ISO8601DateFormatter().string(from: Date()), "r": reazione, "p": punti(c)])
+        registro = Array(r.suffix(60))
+    }
+
+    /// Le righe del registro da mandare al cervello con la prossima richiesta (al massimo 30: il cervello ne tiene 4.000 caratteri).
+    func registroDaMandare() -> [[String: Any]]? {
+        guard !registro.isEmpty else { return nil }
+        let pezzo = Array(registro.prefix(30))
+        registro = Array(registro.dropFirst(pezzo.count))
+        return pezzo
+    }
+
+    /// «Come vanno le iniziative?»: i punteggi su dieci, detti dal telefono.
+    private func comeVanno() -> String {
+        let ordine = Consiglio.allCases.sorted { punti($0) > punti($1) }
+        let elenco = ordine.map { "\($0.nome) \(Iniziativa.puntiDetti(punti($0)))" }.joined(separator: ", ")
+        let zitte = ordine.filter { !aVoce($0) }.map(\.nome)
+        let coda = zitte.isEmpty ? "Tutte a voce." : "Per ora solo scritt\(zitte.count > 1 ? "e" : "a"): \(zitte.joined(separator: " e "))."
+        return "Su dieci: \(elenco). \(coda)"
+    }
+
+    static func puntiDetti(_ p: Double) -> String {
+        Battute.numero(Int(p)) + (p - Double(Int(p)) >= 0.5 ? " e mezzo" : "")
+    }
+    static func puntiScritti(_ p: Double) -> String {
+        p == p.rounded() ? String(Int(p)) : String(format: "%.1f", p).replacingOccurrences(of: ".", with: ",")
+    }
+
     // MARK: Quando dirlo
 
     /// Dice la prossima cosa, se può adesso (le scadute si buttano). Vero se l'ha detta.
@@ -409,6 +558,14 @@ final class Iniziativa {
         guard let k = coda.firstIndex(where: \.urgente) ?? coda.indices.first else { return false }
         let a = coda[k]
         if a.tipo == .messaggio, aspettaSi?() == true { return false }   // 14 nov: un «sì» detto dopo sarebbe di chi?
+        // 14.0 (16): un consiglio col punteggio sotto la soglia (o fuori dai posti con la voce) resta solo scritto: FILO l'ha già mostrato
+        if let c = a.tipo.consiglio, !aVoce(c) {
+            coda.remove(at: k)
+            segnaDetta(a.chiave)
+            registra(c, "scritta")
+            Regia.condivisa.evento("iniziativa solo scritta (\(c.nome), punteggio \(Iniziativa.puntiScritti(punti(c))))")
+            return false
+        }
         if a.urgente {
             guard libero?(true) == true else { return false }
         } else {
@@ -431,6 +588,7 @@ final class Iniziativa {
         guard !frase.isEmpty else { return false }
         Regia.condivisa.evento("JARVIS di sua iniziativa: «\(frase.count > 120 ? String(frase.prefix(120)) + "…" : frase)»")
         parla?(frase)
+        if let c = a.tipo.consiglio { detto(c) }                         // 14.0 (16): la prima frase dopo decide
         return true
     }
 

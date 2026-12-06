@@ -2490,7 +2490,13 @@ final class Jarvis: NSObject, ObservableObject {
             if misuraTurno == id { misura["ms_dati"] = Int(Date().timeIntervalSince(inizioGps) * 1000) }
         }
         // 11 nov: i tempi del turno di prima (solo se questa richiesta parte davvero: con l'anticipo adottato è già fatta)
-        if primo == nil, let t = tempiDaMandare { corpo["tempi_app"] = t; tempiDaMandare = nil }
+        if primo == nil {
+            var t = tempiDaMandare ?? [:]
+            tempiDaMandare = nil
+            // 14.0 (16): il registro delle iniziative (consigli detti, solo scritti, reazioni, punteggi) va al cervello coi tempi del turno
+            if let r = Iniziativa.condivisa.registroDaMandare() { t["iniziative"] = r; if t["esito"] == nil { t["esito"] = "iniziative" } }
+            if !t.isEmpty { corpo["tempi_app"] = t }
+        }
         // iOS ci lascia finire la risposta anche se lo schermo si spegne o il signore cambia app per un momento
         let sfondo = UIApplication.shared.beginBackgroundTask(withName: "jarvis-risposta") { }
         defer { if sfondo != .invalid { UIApplication.shared.endBackgroundTask(sfondo) } }
@@ -3951,6 +3957,7 @@ final class Jarvis: NSObject, ObservableObject {
             // 13 nov (prova dei tre punti): non durante la sequenza d'avvio (app appena aperta): finirebbe sopra la musica
             guard let self, self.fase == .attesa, !self.avvioInCorso, !self.inBenvenuto, !self.musicaSuona, !self.riservato, !self.micSpento, !Impostazioni.muto,
                   !Iniziativa.condivisa.tace,                   // 14 nov: «non ora», «basta iniziative» valgono anche per le proposte
+                  Iniziativa.condivisa.aVoce(.abitudini),       // 14.0 (16): sotto la soglia del punteggio le abitudini tacciono
                   UIApplication.shared.applicationState == .active, Regia.condivisa.davantiNome == nil, Regia.condivisa.proposta == nil,
                   let p = Abitudini.previsione() else { return }
             let frase: String
@@ -3972,6 +3979,7 @@ final class Jarvis: NSObject, ObservableObject {
             Regia.condivisa.proposta = (frase, Date(), fai)
             Regia.condivisa.evento("proposto: \(frase)")
             self.annuncia(frase)
+            Iniziativa.condivisa.detto(.abitudini)      // 14.0 (16): la prima frase dopo decide il punteggio
         }
     }
 
