@@ -5066,16 +5066,21 @@ function modalitaDetta(frase: string, precedente = ""): string | null | undefine
   }
   return undefined;                                  // niente di nuovo: resta com'è
 }
-async function modalitaDelTurno(frase: string, prova: boolean, precedente = ""): Promise<string> {
+/// 286 (6 dic, correzione 1): nei messaggi della Confidente, del Profiler e del Wiretap (`riservata`, come l'archivista) il testo è
+/// materiale, non un comando: non accende né spegne le modalità (una chat incollata con «torna normale» spegneva quella accesa) e la
+/// riga della modalità non entra (dal 5 dic sera «ufficio» restava accesa e la Confidente riceveva «niente battute, risposte secche»
+/// più «nessuna accesa» e la nota sulle modalità). Resta solo la vetrina: con un ospite presente vale anche lì.
+async function modalitaDelTurno(frase: string, prova: boolean, precedente = "", riservata = false): Promise<string> {
   try {
-    const detta = modalitaDetta(frase, precedente);
+    const detta = riservata ? undefined : modalitaDetta(frase, precedente);
     const { data: c } = await db.from("jarvis_cache").select("valore, aggiornato").eq("chiave", "modalita").maybeSingle();
     let nome: string | null = c?.valore?.nome ?? null, dal: string = c?.valore?.dal ?? "";
     if (nome && c?.aggiornato && Date.now() - new Date(c.aggiornato).getTime() > 3 * 3600_000) nome = null;   // 3 ore di silenzio
     if (detta !== undefined) { nome = detta; dal = new Date().toISOString(); }
     if (!prova && (nome || c?.valore?.nome)) inSottofondo(db.from("jarvis_cache").upsert({ chiave: "modalita", valore: { nome, dal }, aggiornato: new Date().toISOString() }).then(() => {}, () => {}));
+    if (riservata && nome !== "vetrina") return "";   // 286
     if (detta === null) return "\n[Modalità: spenta adesso]";   // v211: JARVIS conferma solo quello che è cambiato davvero
-    const neParla = detta === undefined && parlaDiModalita(frase);   // v212: ne parla ma non cambia niente: la riga lo dice chiaro
+    const neParla = !riservata && detta === undefined && parlaDiModalita(frase);   // v212: ne parla ma non cambia niente: la riga lo dice chiaro
     if (!nome) return neParla ? "\n[Modalità: nessuna accesa, adesso non è cambiato niente]" : "";
     const ora = new Intl.DateTimeFormat("it-IT", { timeZone: "Europe/Rome", hour: "2-digit", minute: "2-digit" }).format(new Date(dal || Date.now()));
     return detta ? `\n[Modalità attiva: ${nome} (accesa adesso)]`
@@ -7652,6 +7657,7 @@ Deno.serve(async (req) => {
           const conFilo = !provaGenerale && corpo.senza_filo !== true;
           const ultimaDomanda = togliRipetute(senzaNoteApp(String(scelti.at(-1)?.m?.content ?? "")));   // revisione 24 ott: senza le note dell'app, che col significato non c'entrano
           correzione = ilSignoreCorregge(ultimaDomanda);   // v154
+          const domandaRiservata = NON_MEMORIZZARE.test(ultimaDomanda);   // 286: Confidente, Profiler, Wiretap
           // v161 (replay del v160: «Ha ragione, sbaglio io», «mi dica pure se vuole che lo segni» anche col [Già detto]): le note
           // che valgono per QUESTA risposta stanno subito prima delle sue parole, accanto al promemoria della misura
           // 2 dic (v206): il lei è grammatica, quindi regola fissa. Prova del 2 dic: le risposte col tu rimaste nella conversazione
@@ -7668,7 +7674,7 @@ Deno.serve(async (req) => {
           const notaAdesso = [
             nomiChat.length ? `nella chat chi scrive lo chiami per nome (${nomiChat.join(", ")}) e il signore è Lei: «lei le ha scritto» → «${nomiChat[0]} le ha scritto»` : "",
             // v213: sulle modalità vale lo stato di adesso, non quello che ha detto prima (test delle 08:40: «Nessuna» con confronto acceso)
-            parlaDiModalita(ultimaDomanda) ? "sulle modalità vale solo lo stato di adesso scritto qui sopra, anche se prima hai detto altro; dillo con parole tue, senza nominare righe o note" : "",
+            !domandaRiservata && parlaDiModalita(ultimaDomanda) ? "sulle modalità vale solo lo stato di adesso scritto qui sopra, anche se prima hai detto altro; dillo con parole tue, senza nominare righe o note" : "",
             notaLei ? "rispondi col lei in ogni parola (la, le, Lei; vuole, sa, me lo dica): il tu è suo, il lei è tuo; se nelle tue risposte di prima c'è del tu, era un errore: non continuarlo" : "",
             correzione ? "ti sta correggendo o è deluso: calmo, poche parole; niente «ha ragione», niente «me lo segno», niente promesse su di te né domande su cosa sistemare" : "",
             SUL_FUNZIONAMENTO.test(ultimaDomanda) ? "parla dell'app o di come funzioni: il sintomo che racconta è vero, una frase sul fatto, niente cause né diagnosi; note e issue solo se le chiede lui" : "",
@@ -7709,7 +7715,7 @@ Deno.serve(async (req) => {
             cronometra("gia_detto", giaDetto(scelti.map(({ m }) => m), letteRisposte)),
             cronometra("giornata", conRicordi && !provaGenerale ? inizioGiornata() : Promise.resolve("")),   // 30 nov: l'iniziativa del mattino
             cronometra("modalita", modalitaDelTurno(ultimaDomanda, provaGenerale,                           // 30 nov: la modalità accesa
-              String([...scelti].reverse().find(({ m }) => m.role === "assistant")?.m?.content ?? ""))),
+              String([...scelti].reverse().find(({ m }) => m.role === "assistant")?.m?.content ?? ""), domandaRiservata)),   // 286
             cronometra("meteo", !provaGenerale && PARLA_DEL_TEMPO.test(ultimaDomanda) ? rigaMeteo(turno, client.has("meteo_qui")) : Promise.resolve("")),   // v220: il meteo vero; 271: sull'iPhone Apple
             cronometra("notte", conRicordi && !provaGenerale ? rigaNotte() : Promise.resolve("")),                                  // v224: la notte sveglio
           ]);
