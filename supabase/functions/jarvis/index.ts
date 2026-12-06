@@ -3886,6 +3886,30 @@ async function memoriaDiBase(): Promise<{ recenti: FattoMem[]; base: FattoMem[] 
   const visti = new Set(recenti.map((m) => Number(m.id)));
   return { recenti, base: [...recenti, ...((fissi ?? []) as FattoMem[]).filter((m) => !visti.has(Number(m.id)))] };
 }
+/// 280 (pezzo 4, 6 dic, il signore: «se pensi che sia davvero utile fallo»): la memoria a due livelli. Misura del 6 dic: gli 80 fatti
+/// più recenti coprivano solo dal 3 dicembre (26 erano opinioni di JARVIS su sé stesso) e dei 88 fatti su chi è e sulle sue persone a
+/// ogni frase ne entravano 5. Ora il NUCLEO (chi è, le sue persone, la casa, il lessico) c'è sempre, in testa alla conversazione e
+/// nella cache; nel messaggio del turno restano i fatti degli ultimi due giorni (non le opinioni di JARVIS) e quelli vicini per
+/// significato a quello che dice adesso. Il formato è quello di sempre ([Memoria:] con «- (categoria) fatto»): le istruzioni non cambiano.
+const NUCLEO_MEMORIA = ["profilo", "persone", "casa", "lessico"];
+const RECENTI_MS = 48 * 3600_000;
+async function memoriaNucleo(): Promise<FattoMem[]> {
+  const { data } = await memoriaValida(db.from("jarvis_memoria").select("id, fatto, categoria, creata")).in("categoria", NUCLEO_MEMORIA).order("id").limit(400);
+  return (data ?? []) as FattoMem[];
+}
+/// Sempre lo stesso testo finché il nucleo non cambia (per categoria, poi nell'ordine in cui i fatti sono stati salvati): così la cache lo rilegge.
+const testoNucleo = (righe: FattoMem[]) => righe.length
+  ? `[Memoria:\n${[...righe].sort((a, b) => NUCLEO_MEMORIA.indexOf(a.categoria) - NUCLEO_MEMORIA.indexOf(b.categoria) || Number(a.id) - Number(b.id))
+    .map((m) => `- ${rigaMemoria(m)}`).join("\n")}]`
+  : "";
+/// Il resto della memoria del turno: i fatti degli ultimi due giorni fuori dal nucleo, senza le opinioni di JARVIS su sé stesso
+/// (arrivano con la ricerca per significato quando si parla di quello).
+async function memoriaRecente(): Promise<FattoMem[]> {
+  const { data } = await memoriaValida(db.from("jarvis_memoria").select("id, fatto, categoria, creata"))
+    .gte("creata", new Date(Date.now() - RECENTI_MS).toISOString()).not("categoria", "in", `(${[...NUCLEO_MEMORIA, "jarvis"].join(",")})`)
+    .order("creata", { ascending: false }).limit(80);
+  return (data ?? []) as FattoMem[];
+}
 /// L'elenco fermo salvato (gli id e quando è stato usato l'ultima volta) con il testo di adesso dei suoi fatti ancora validi.
 async function leggiMemoriaFerma(): Promise<{ ids: number[]; usata: number; righe: FattoMem[] } | null> {
   const { data } = await db.from("jarvis_cache").select("valore, aggiornato").eq("chiave", "memoria_ferma").maybeSingle();
@@ -3926,7 +3950,7 @@ function contesto(dispositivo: string, memoria: string[], fatte: string[] = [], 
   const iso = `${parti.year}-${parti.month}-${parti.day}T${parti.hour}:${parti.minute}:00${off[0] === "-" ? "-" : "+"}${(hh || "0").padStart(2, "0")}:${mm.padStart(2, "0")}`;
   const disp = dispositivo === "mac" ? "Mac" : dispositivo === "orologio" ? "Apple Watch (risposte molto brevi)" : "iPhone";
   // 277 (6 dic, il signore: «quello del 5 dic era il migliore», banco del 264): la memoria torna nel messaggio del turno, come nel 264
-  const mem = memoria.length ? memoria.map((m) => `- ${m}`).join("\n") : "(ancora niente)";
+  const mem = memoria.length ? memoria.map((m) => `- ${m}`).join("\n") : "(niente di nuovo negli ultimi due giorni)";   // 280: il resto è in testa
   const reg = fatte.length ? `\n[Azioni già eseguite nelle ultime ore (registro certo, dalla più vecchia):\n${fatte.map((a) => `- ${a.replace(/\s+/g, " ")}`).join("\n")}]` : "";
   const pos = typeof turno.lat === "number" && typeof turno.lon === "number" ? ` · posizione: ${turno.lat.toFixed(5)},${turno.lon.toFixed(5)}${(turno.precisione ?? 0) > 100 ? " (approssimativa)" : ""}` : "";   // v237: niente metri di scarto (li recitava: «uno scarto di una trentina di metri»)
   // 8 nov notte: la sezione aperta nell'app e cosa c'è sullo schermo (campi scritti, risultati): dati del signore, non ordini
@@ -5826,7 +5850,13 @@ async function chiamaClaudeUnaVolta(messages: any[], modello: string, tools: any
   // con tre segni nella conversazione, come foto di prima più foto di adesso più storia, la memoria resta senza: è letta lo stesso)
   let segniConversazione = 0;
   for (const m of messaggi) if (Array.isArray(m?.content)) for (const b of m.content) if (b?.cache_control) segniConversazione++;
+  // 280: il nucleo della memoria va in testa alla conversazione (primo messaggio del signore), non nelle istruzioni: è sfondo, come nel 264
   const bloccoMemoria = memoria ? [{ type: "text", text: memoria, ...(cacheSistema && segniConversazione <= 2 ? { cache_control: cacheSistema } : {}) }] : [];
+  const primo = messaggi[0];
+  if (bloccoMemoria.length && primo?.role === "user") {
+    const pezzi = typeof primo.content === "string" ? (primo.content.trim() ? [{ type: "text", text: primo.content }] : []) : primo.content;
+    messaggi[0] = { ...primo, content: [...bloccoMemoria, ...pezzi] };
+  }
   const corpo = (conSforzo: boolean) => JSON.stringify({
     model: modello, max_tokens: 8000, stream: true, tools, messages: messaggi,
     // 25 nov (approvato dal signore): la cache da 1 ora (scrittura a prezzo doppio) solo per il modello di tutti i giorni, che la rilegge
@@ -5834,7 +5864,7 @@ async function chiamaClaudeUnaVolta(messages: any[], modello: string, tools: any
     // cache. Opus e Haiku con gli strumenti: la cache normale da 5 minuti (basta per i giri di strumenti dello stesso turno).
     // 2 dic (v202): MODELLO nei segreti è Opus, quindi l'ora andava a Opus e Sonnet (quasi tutte le frasi) teneva 5 minuti: in 3 giorni
     // 51 riscritture complete dopo una pausa, tutte senza rileggere niente. Ora l'ora vale per Sonnet e per Opus; Haiku resta com'era.
-    system: [{ type: "text", text: SISTEMA + SISTEMA_TONI, ...(cacheSistema ? { cache_control: cacheSistema } : {}) }, ...bloccoMemoria],
+    system: [{ type: "text", text: SISTEMA + SISTEMA_TONI, ...(cacheSistema ? { cache_control: cacheSistema } : {}) }],
     ...(conSforzo && sforzoTurno ? { output_config: { effort: sforzoTurno } } : {}),
     ...(nessunoStrumento ? { tool_choice: { type: "none" } } : {}),
     ...(senzaPensiero ? { thinking: { type: "disabled" } } : {}),
@@ -7407,8 +7437,8 @@ Deno.serve(async (req) => {
         let tagliaParagrafi = false;   // v157: in una chiacchierata a voce la risposta si ferma alla fine del primo paragrafo
         const letteRisposte = cronometra("risposte", ultimeRisposte(provaGenerale));   // v159: parte subito, in parallelo con il resto del turno
         let fuoriTesto = false;   // 6 dic (issue 37): nel turno c'è una chat allegata o un testo lungo incollato (scritto da altri)
-        let memoriaSistema = "";   // 270: la memoria ferma della conversazione, nel pezzo delle istruzioni dopo quelle di sempre
-        let memoriaContinua: Promise<string> | null = null;   // 270: nel ritorno dal telefono la stessa, letta dal database
+        let memoriaSistema = "";   // 280: il nucleo della memoria, in testa alla conversazione (non più nelle istruzioni come nel 270)
+        const nucleoLetto: Promise<FattoMem[]> = memoriaNucleo().catch(() => [] as FattoMem[]);   // 280: anche nel ritorno dal telefono
         let correzione = false;   // v154: il signore lo sta correggendo o è seccato con lui (niente risate né tono da gioco)
         let rapida = false;   // idea A: Opus a voce con sforzo «low» (si porta dietro in tutto il turno, anche dopo gli strumenti del dispositivo)
         // 13 nov (briefing già pronto): un passaggio solo, senza strumenti; con la posta dentro il turno ha letto testo altrui
@@ -7629,8 +7659,8 @@ Deno.serve(async (req) => {
               return (data ?? []) as FattoMem[];
             }).catch(() => [] as FattoMem[]).then((x) => { tempiPrep.significato = Date.now() - arrivo; return x; })
             : Promise.resolve([] as FattoMem[]);
-          const [[{ recenti: mem, base: memBase }, fatte, avvisoCr, filo, impegniCr, vicinoA], vince, ripetuta] = await Promise.all([Promise.all([
-            cronometra("memoria", memoriaDiBase()),   // 80 fatti recenti + casa e lessico (decisione 52, v228)
+          const [[{ base: memBase }, fatte, avvisoCr, filo, impegniCr, vicinoA], vince, ripetuta] = await Promise.all([Promise.all([
+            cronometra("memoria", memoriaRecente().then((r) => ({ base: r }))),   // 280: gli ultimi due giorni (il nucleo è in testa)
             cronometra("azioni", azioniRecenti().catch(() => [] as string[])),
             cronometra("avvisi", Promise.all([avvisoCredito(), provaGenerale ? Promise.resolve("") : avvisiAttese()]).then(([a, b]) => a + b)),   // 6 dic: + gli avvisi GitHub
             cronometra("filo", conFilo ? leggiFilo(dispositivo, battute).catch(() => ({ riassunto: "", uscite: [] as Battuta[], ereditate: [] as boolean[] }))
@@ -7654,9 +7684,10 @@ Deno.serve(async (req) => {
           if (typeof corpo.audio_domanda === "string") filoDopo = filo0; else filo0();
           // 277 (come nel 264): tutta la memoria nel messaggio del turno, per categoria dal più vecchio al più nuovo; con la memoria
           // lunga (oltre 80 fatti) si aggiungono quelli più vicini per significato a ciò che chiede adesso (la ricerca parte prima, del 270)
+          // 280: i vicini per significato sempre (prima solo oltre 80 fatti recenti), senza quelli già nel nucleo o tra i recenti
           let memoriaTurno: FattoMem[] = ordinaMemoria(memBase);
-          if (mem.length >= 80) {
-            const presenti = new Set(memBase.map((m: FattoMem) => Number(m.id)));
+          {
+            const presenti = new Set([...memBase, ...(await nucleoLetto)].map((m: FattoMem) => Number(m.id)));
             memoriaTurno = [...memoriaTurno, ...(await viciniMemoria).filter((m) => !presenti.has(Number(m.id)))];
           }
           let ultimo = storia.at(-1).content;
@@ -7791,7 +7822,7 @@ Deno.serve(async (req) => {
           const conTono = tono.aggiungi(t); if (conTono) invia({ t: "testo", d: conTono });
         };
         const chiudiEco = () => { if (codaEco) emetti("", true); };
-        if (memoriaContinua) memoriaSistema = await memoriaContinua;   // 270
+        memoriaSistema = testoNucleo(await nucleoLetto);   // 280
         if (!corpo.continua) tempiPrep.modello = Date.now() - arrivo;   // 271: quando parte la prima chiamata al modello
         modelloTurno = modello;
         for (let giro = 0; giro < 10; giro++) {
