@@ -4678,7 +4678,9 @@ async function memoriaAutomatica(lavoro: any[], risposta: string, dispositivo = 
     const [{ data: mem }, { data: aperti }] = await Promise.all([
       // v216: i più RECENTI per primi (come il cervello dalla decisione 52). Con 334 fatti e i primi 300 per numero, l'archivista
       // non vedeva gli ultimi 34 e li riscriveva come nuovi (377 = 356, 379 = 378 nel test delle 9:03)
-      memoriaValida(db.from("jarvis_memoria").select("id, fatto, categoria, scade")).order("id", { ascending: false }).limit(400),
+      // 288 (6 dic): con 427 fatti validi i 400 più recenti lasciavano fuori i 27 più vecchi (profilo, persone, casa, lessico del
+      // primo giorno): li legge tutti, fino al tetto delle letture del database (1.000 righe, ≈45.000 token: Haiku resta sotto i 100.000)
+      memoriaValida(db.from("jarvis_memoria").select("id, fatto, categoria, scade")).order("id", { ascending: false }).limit(1000),
       db.from("jarvis_aperti").select("id, testo").eq("chiuso", false).gte("dal", new Date(Date.now() - 4 * 86400_000).toISOString()).limit(20),
     ]);
     const note = (mem ?? []).map((m: any) => `#${m.id} (${m.categoria}) ${m.fatto}${m.scade ? ` [vale fino al ${m.scade}]` : ""}`).join("\n") || "(vuota)";
