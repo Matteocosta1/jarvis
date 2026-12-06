@@ -4510,6 +4510,20 @@ const NOTA_RECUPERO_LIBERO = `\n[Recupero possibile: sulla prima parte (prima di
 /// A1 e P5 (errore 11): l'inizio della risposta è un segnale per l'app? «[aspetto]» (anche storpiato: «[aspett…», «[Aspetto]»),
 /// «[silenzio]», magari dopo un tono («[softly] [aspetto]»). «forse»: è ancora presto per dirlo (c'è solo una parentesi quadra aperta,
 /// o solo dei toni). Una risposta normale non si trattiene mai: alla prima lettera fuori da una parentesi quadra passa.
+/// 272 (6 dic 07:35 «Chiamala… no, la chiami», 07:52 «Anche per me, fratello… no, Sir»): il modello comincia ripetendo una parola
+/// del signore e si corregge ad alta voce, ma la voce ha già detto il primo pezzo. Finché l'inizio della risposta può essere un
+/// pezzetto che finisce coi puntini, si tiene; se segue «no,» il pezzetto e il «no,» non arrivano né alla voce né alla chat.
+/// null = ancora in dubbio (si tiene); altrimenti il testo da lasciar andare (ripulito se serviva).
+const INIZIO_CORRETTO = /^((?:\s*\[[a-z][a-z \-]{0,23}\])*\s*)[^.!?…\n\[]{1,40}?(?:\.{2,3}|…)\s*no,\s*/i;
+const INIZIO_IN_DUBBIO = /^(?:\s*\[(?:[a-z][a-z \-]{0,23}\]?)?)*\s*[^.!?…\n\[]{0,40}(?:\.{1,3}|…)?\s*(?:no?)?$/i;
+function ripulisciInizio(t: string): string | null {
+  const m = t.match(INIZIO_CORRETTO);
+  if (m) {
+    const resto = t.slice(m[0].length);
+    return resto.trim() ? m[1] + resto.charAt(0).toUpperCase() + resto.slice(1) : null;
+  }
+  return t.length <= 70 && INIZIO_IN_DUBBIO.test(t) ? null : t;
+}
 function segnaleIniziale(t: string, aspetto: boolean, silenzio: boolean): "aspetto" | "silenzio" | "forse" | "no" {
   // 28 nov: anche il segnale dentro un tono («[slightly silenzio]», «[softly aspetto]») è il segnale, non un tono
   const resto = t.replace(/^(?:\[(?![^\]]*(?:aspett|silenz))[a-z][a-z \-]{0,23}\]\s*)+/i, "");
@@ -7695,11 +7709,20 @@ Deno.serve(async (req) => {
         }
 
         let tenuto = "";
+        let inizioTenuto = "", inizioFatto = false;   // 272: l'inizio tenuto finché si capisce se si corregge da solo
         let paragrafoChiuso = false;
         let annuncio = false;   // v234: il primo paragrafo annunciava (finiva con i due punti o era corto): niente taglio
         const giaRisposte = await letteRisposte;
         const tono = tenitoreTono(giaRisposte.registri, giaRisposte.risata, correzione);   // 25 nov: il registro tenuto su ogni frase, passaggi graduali; v153: niente due risate di fila
         let contaminato = turnoContaminato(lavoro) || briefingConPosta || fuoriTesto;   // 6 dic: + la chat allegata o incollata
+        // 272: l'inizio rimasto in dubbio fino alla fine (una risposta cortissima) o fino a uno strumento va com'è
+        const scaricaInizio = () => {
+          inizioFatto = true;
+          if (!inizioTenuto) return;
+          const x = inizioTenuto; inizioTenuto = "";
+          primaTurno ??= Date.now(); detto += x;
+          const conTono = tono.aggiungi(x); if (conTono) invia({ t: "testo", d: conTono });
+        };
         if (memoriaContinua) memoriaSistema = await memoriaContinua;   // 270
         if (!corpo.continua) tempiPrep.modello = Date.now() - arrivo;   // 271: quando parte la prima chiamata al modello
         modelloTurno = modello;
@@ -7719,6 +7742,13 @@ Deno.serve(async (req) => {
                 d = tenuto; tenuto = ""; aspettoAttivo = false; silenzioAttivo = false;
               }
               if (segnale) return;
+              if (!inizioFatto && !detto) {   // 272: «Chiamala… no, la chiami» → «La chiami»
+                inizioTenuto += d;
+                const pronto = ripulisciInizio(inizioTenuto);
+                if (pronto === null) return;
+                d = pronto; inizioTenuto = ""; inizioFatto = true;
+              }
+              inizioFatto = true;
               // v157 (prove del 25 nov: due paragrafi anche col promemoria): in una chiacchierata a voce, senza strumenti e senza una
               // spiegazione o un testo chiesti, la risposta finisce col primo paragrafo; il resto non va né alla voce né alla chat
               if (paragrafoChiuso) return;
@@ -7739,10 +7769,11 @@ Deno.serve(async (req) => {
             },
             // 24 ott: prima di uno strumento la frase già scritta («Un attimo, controllo.») chiude con uno spazio, così l'app la dice
             // subito invece di tenerla ferma fino alla risposta dello strumento (e non la incolla alla frase dopo)
-            () => { const resto = tono.svuota(); if (resto) invia({ t: "testo", d: resto }); if (detto && !/\s$/.test(detto)) { detto += " "; invia({ t: "testo", d: " " }); } }, linea.signal, rapida, (giro === 0 && briefingUnico) || (provaGenerale && corpo.senza_strumenti === true), senzaRagionare,
+            () => { scaricaInizio(); const resto = tono.svuota(); if (resto) invia({ t: "testo", d: resto }); if (detto && !/\s$/.test(detto)) { detto += " "; invia({ t: "testo", d: " " }); } }, linea.signal, rapida, (giro === 0 && briefingUnico) || (provaGenerale && corpo.senza_strumenti === true), senzaRagionare,
               // 6 dic (dati dal 5 dic 22:33: 105 primi giri, 24 riletture): la risposta preparata mentre il signore parla viene buttata più
               // di una volta su due e quasi mai rilegge l'ultima frase: lì il segno costa il 25% in più per niente. Negli altri turni resta
               !(anticipo && giro === 0), memoriaSistema);
+          if (!segnale) scaricaInizio();
           { const resto = tono.svuota(); if (resto) invia({ t: "testo", d: resto }); }
           daEseguire = false;
           if (segnale) {
