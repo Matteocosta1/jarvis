@@ -303,8 +303,8 @@ const TABELLE = ["serate", "ingressi", "bar", "sumup_totali", "voci_spesa", "con
   "bar_prodotti", "bar_ricette", "bar_ricetta_ingredienti", "bar_costi_ricette", "bar_inventari", "bar_inventario_righe", "bar_carichi"];
 
 const STRUMENTI_SERVER: any[] = [
-  { name: "memoria_salva", description: "Salva un fatto stabile sul signore (persone, preferenze, progetti, abitudini). Una frase breve e autosufficiente. Non per le modifiche all'app JARVIS né per lo stato delle build (quelle vanno nelle note o nelle issue). Se il fatto vale solo fino a un giorno (un impegno, un lavoro con le date), metti scade.",
-    input_schema: { type: "object", properties: { fatto: { type: "string" }, categoria: { type: "string", description: "es. persone, preferenze, progetti, lavoro, casa" }, scade: { type: "string", description: "AAAA-MM-GG: l'ultimo giorno in cui il fatto vale (facoltativo)" } }, required: ["fatto"] } },
+  { name: "memoria_salva", description: "Salva un fatto stabile sul signore (persone, preferenze, progetti, abitudini). Una frase breve e autosufficiente. Non per le modifiche all'app JARVIS né per lo stato delle build (quelle vanno nelle note o nelle issue). Se il fatto vale solo fino a un giorno (un impegno, un lavoro con le date), metti scade. Se corregge, completa o cambia un fatto che c'è già (lui ti corregge, una cosa è cambiata, aggiunge un dettaglio alla stessa cosa), in sostituisce metti alcune parole del fatto vecchio e in fatto la versione nuova e completa: il vecchio viene riscritto, non se ne fa uno accanto.",
+    input_schema: { type: "object", properties: { fatto: { type: "string" }, categoria: { type: "string", description: "es. persone, preferenze, progetti, lavoro, casa" }, scade: { type: "string", description: "AAAA-MM-GG: l'ultimo giorno in cui il fatto vale (facoltativo)" }, sostituisce: { type: "string", description: "alcune parole del fatto vecchio da riscrivere (facoltativo)" }, sostituisce_id: { type: "integer", description: "il numero del fatto vecchio, dall'elenco che ti ho dato" } }, required: ["fatto"] } },
   { name: "memoria_dimentica", description: "Cancella dalla memoria i fatti che contengono questo testo (al massimo due). Se le parole ne trovano di più non cancella niente e ti dà l'elenco con i numeri: chiedi al signore quale intende e richiama con id.",
     input_schema: { type: "object", properties: { testo: { type: "string" }, id: { type: "integer", description: "il numero del fatto da cancellare, dall'elenco che ti ho dato" } } } },
   { name: "note_salva", description: "Salva una nota operativa o un appunto su un progetto (es. Discosizer, laser, Discogs, denim). Per un avviso a un'ora precisa sul telefono preferisci promemoria_crea se disponibile.",
@@ -676,8 +676,17 @@ async function esegui(nome: string, i: Record<string, any>, turno: Turno = {}) {
     case "costi": return await costiPeriodo(i);
     case "prodotto_scansiona": return await prodotto(String(i.codice ?? ""));
     case "memoria_salva": {
+      // 296 (6 dic, test delle 20:17: la correzione «la ciambella è del bar in piazza Repubblica» era finita in un fatto nuovo accanto
+      // a quello vecchio): con sostituisce il fatto vecchio si riscrive (lo storico tiene la versione di prima, i conteggi d'uso restano)
+      if (num(i.sostituisce_id) > 0 || String(i.sostituisce ?? "").trim().length >= 3) {
+        const r = await memoriaSostituisci(String(i.fatto).slice(0, 500), i.categoria ? String(i.categoria) : null, i.scade ? dataScadenza(i.scade) : undefined,
+          String(i.sostituisce ?? ""), num(i.sostituisce_id));
+        if (r) return r;
+      }
       const esito = await memoriaSenzaDoppioni(String(i.fatto).slice(0, 500), i.categoria || "generale", dataScadenza(i.scade));
-      return { ok: true, ...(esito.aggiornato ? { aggiornato: true, nota: "c'era già un ricordo quasi uguale: l'ho aggiornato invece di farne un doppione" } : {}) };
+      const cercato = num(i.sostituisce_id) > 0 || String(i.sostituisce ?? "").trim().length >= 3;
+      return { ok: true, ...(esito.aggiornato ? { aggiornato: true, nota: "c'era già un ricordo quasi uguale: l'ho aggiornato invece di farne un doppione" }
+        : cercato ? { nota: "il fatto vecchio con quelle parole non l'ho trovato: questo è salvato come nuovo" } : {}) };
     }
     case "memoria_dimentica": {
       // 25 nov (approvato dal signore): prima «dimentica Molotov» cancellava tutto ciò che conteneva la parola (con «Alessandro»
@@ -1126,6 +1135,38 @@ async function tettoOpinioni() {
     if (fuori.length) await db.from("jarvis_memoria").delete().in("id", fuori);
   } catch { /* la prossima volta */ }
 }
+/// 296: riscrive il fatto vecchio che il nuovo corregge. Il fatto si trova dal numero o dalle parole (prima la frase intera, poi le
+/// parole più lunghe tutte insieme), solo tra quelli validi. Uno solo → riscritto; più di uno → niente si tocca e torna l'elenco;
+/// nessuno → null, e il fatto si salva come nuovo (con una nota).
+async function memoriaSostituisci(fatto: string, categoria: string | null, scade: string | null | undefined, parole: string, id: number) {
+  const campi = { fatto, vettore: null, vettore_g: null, ...(categoria ? { categoria } : {}), ...(scade !== undefined ? { scade } : {}) };
+  const riscrivi = async (n: number) => {
+    const { data: prima } = await db.from("jarvis_memoria").select("fatto").eq("id", n).maybeSingle();
+    if (!prima) return null;
+    const { error } = await db.from("jarvis_memoria").update(campi).eq("id", n);
+    if (error) throw error;
+    return { ok: true, sostituito: true, prima: String(prima.fatto) };
+  };
+  if (id > 0) return (await riscrivi(id)) ?? { ok: false, nota: "nessun fatto con quel numero: richiama senza sostituisce_id" };
+  const esc = (t: string) => t.replace(/[\\%_]/g, (c) => "\\" + c);
+  const t = parole.trim();
+  let { data: trovati, error } = await memoriaValida(db.from("jarvis_memoria").select("id, fatto")).ilike("fatto", `%${esc(t)}%`).limit(8);
+  if (error) throw error;
+  if (!trovati?.length) {
+    const lunghe = [...new Set(t.split(/[^\p{L}\p{N}]+/u).filter((w) => w.length > 3))].sort((a, b) => b.length - a.length).slice(0, 4);
+    if (lunghe.length) {
+      let q: any = memoriaValida(db.from("jarvis_memoria").select("id, fatto"));
+      for (const w of lunghe) q = q.ilike("fatto", `%${esc(w)}%`);
+      ({ data: trovati, error } = await q.limit(8));
+      if (error) throw error;
+    }
+  }
+  if (!trovati?.length) return null;
+  if (trovati.length === 1) return await riscrivi(Number(trovati[0].id));
+  return { ok: false, salvato: false, fatti: trovati.slice(0, 6).map((r: any) => ({ id: r.id, fatto: r.fatto })),
+    nota: "Queste parole sono in più fatti: non ho salvato niente. Scegli dal testo quello che il nuovo corregge e richiama memoria_salva con sostituisce_id." };
+}
+
 async function memoriaSenzaDoppioni(fatto: string, categoria: string, scade: string | null = null): Promise<{ aggiornato: boolean }> {
   // 11 nov, verificato sui 24 fatti veri: con questi vettori anche due fatti DIVERSI arrivano a 0,93-0,94 di somiglianza
   // («parli in modo umano» e «impari dal dialogo»). Quindi è lo stesso fatto solo se è vicinissimo (0,97) E dice quasi le stesse
