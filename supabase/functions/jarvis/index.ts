@@ -5208,7 +5208,7 @@ const blocchiFotoNumerate = (lista: string[], parola = "Foto") =>
 
 /// 6 dic (issue 37): una chat o un file allegato dall'app («Apri con JARVIS» da WhatsApp › Esporta chat, o il tasto File) arriva dopo
 /// la frase del signore, fra «[Allegato …]» e «[Fine allegato]». È testo di altri: le sue parole restano solo quelle prima.
-const ALLEGATO = /\n?\[Allegato ([^\]\n]{0,240})\]\n[\s\S]*?(?:\n\[Fine allegato\]|$)/g;
+const ALLEGATO = /\n?\[Allegato ([^\]\n]{0,240})\][ \n][\s\S]*?(?:\n?\[Fine allegato\]|$)/g;
 const conAllegato = (t: string) => { ALLEGATO.lastIndex = 0; return ALLEGATO.test(t); };
 /// Al posto della chat resta il suo nome («[allegato «WhatsApp Chat - Bea»]»): nella giornata, nel filo, nei riassunti, nei sì e nei no.
 const senzaAllegato = (t: string) => t.replace(ALLEGATO, (_m, testa: string) => ` [allegato ${String(testa).split(" · ")[0].trim()}]`);
@@ -5284,6 +5284,14 @@ function conSegnoFinale(messaggi: any[]) {
 /// v155 (dialogo delle 9:43: «cosa stai facendo? È sbagliato… cosa stai facendo? È sbagliato…» tre volte nella stessa frase): il
 /// riconoscimento dell'iPhone, ripartendo a metà frase, a volte rimette davanti il pezzo già detto. Un blocco di almeno 5 parole che
 /// si ripete subito dopo (anche allungato) resta una volta sola, nella versione più lunga.
+/// 6 dic (test della 17, 03:27–03:29): `togliRipetute` rimette le parole in fila con uno spazio, e sulla chat allegata toglieva gli a capo:
+/// il cervello non riconosceva più l'allegato (le parole del PDF hanno scelto Opus, la chat è finita nella giornata) e su una chat di
+/// 78.000 caratteri il confronto parola per parola sarebbe costato secondi di calcolo. Si pulisce solo la parte detta dal signore.
+function soloParole(t: string): string {
+  const k = t.search(/\n\[Allegato /);
+  if (k >= 0) return togliRipetute(t.slice(0, k)) + t.slice(k);
+  return t.length > 4000 ? t : togliRipetute(t);
+}
 function togliRipetute(t: string): string {
   let w = String(t ?? "").split(/\s+/).filter(Boolean);
   if (w.length < 10) return String(t ?? "");
@@ -7145,6 +7153,7 @@ Deno.serve(async (req) => {
           // ritorno dal dispositivo con i risultati dei suoi strumenti
           const c = corpo.continua;
           lavoro = Array.isArray(c.lavoro) ? c.lavoro : [];
+          fuoriTesto = lavoro.some((m: any) => m?.role === "user" && conAllegato(testoDi(m.content)));   // 6 dic: la chat o il PDF di prima
           // idea A: «modello|voce» è il segno che il turno andava a voce rapida (l'app rimanda il modello così com'era)
           const [nomeModello, segno] = String(c.modello ?? "").split("|");
           modello = MODELLI.has(nomeModello) ? nomeModello : MODELLO;
@@ -7264,7 +7273,7 @@ Deno.serve(async (req) => {
             if (fotoPrima.length && i === fs.indice && m.role === "user" && i !== grezzi.length - 1) {
               return { role: "user", content: [...blocchiImmagine(fotoPrima), { type: "text", text: testo }] };
             }
-            return { role: m.role, content: m.role === "assistant" ? tonoUnico(testo) : togliRipetute(testo) };   // v155
+            return { role: m.role, content: m.role === "assistant" ? tonoUnico(testo) : soloParole(testo) };   // v155
           });
           if (fotoPrima.length) { turno.foto = fotoPrima[0]; turno.fotoTutte = fotoPrima; }   // anche «ricorda questo» può usare la foto di prima
           while (storia.length && storia[0].role !== "user") storia.shift();
