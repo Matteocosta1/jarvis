@@ -1,11 +1,15 @@
 #if os(iOS)
 import SwiftUI
 import UIKit
+import UniformTypeIdentifiers
+import Combine
 
 /// Il confidente: il signore incolla una conversazione (WhatsApp, messaggi) o racconta cosa è successo,
 /// e JARVIS gli dice cosa ne pensa, schietto in entrambe le direzioni. Oppure glielo racconta a voce.
 /// Quello che si dice qui non finisce nella memoria di JARVIS.
 struct VistaConfidente: View {
+    /// 14.0 (18): la chat esportata da WhatsApp si apre con lo stesso lettore della chat (`impostaFile`): pronta, parte con la domanda.
+    @ObservedObject var jarvis: Jarvis
     /// Manda il testo a JARVIS (chiude la pagina); il secondo testo va al cervello ma non si vede in chat (lo stato fisico).
     let invia: (_ testo: String, _ nascosto: String) -> Void
     /// Apre l'ascolto a voce (chiude la pagina).
@@ -14,6 +18,7 @@ struct VistaConfidente: View {
     @State private var stato: SaluteOggi?          // corpo e mente insieme: lo stato fisico di oggi accompagna ogni domanda
     @State private var domanda = ""
     @State private var giroBozza = 0
+    @State private var sceltaChat = false            // 14.0 (18): il selettore dell'app File per la chat esportata
     @FocusState private var scrivendo: Bool
 
     @Environment(\.chiudiOVia) private var chiudi
@@ -78,33 +83,53 @@ struct VistaConfidente: View {
                     }
                     .buttonStyle(StileStark())
 
-                    Text("OPPURE INCOLLI LA CONVERSAZIONE")
-                        .font(.system(size: 10, weight: .semibold, design: .monospaced)).tracking(2)
-                        .foregroundStyle(Color.ciano)
-
-                    ZStack(alignment: .topLeading) {
-                        if testo.isEmpty {
-                            Text("Su WhatsApp: tenga premuto un messaggio › Inoltra o Copia, poi incolli qui. Oppure scriva cosa è successo.")
-                                .font(.system(size: 14)).foregroundStyle(Color.tenue)
-                                .padding(.horizontal, 5).padding(.vertical, 8)
+                    // 14.0 (18), 6 dic (il signore: «anche confidente potesse… leggere le conversazioni esportate»; «cerca nel layout
+                    // lo spazio migliore»): «Chat» sulla riga della conversazione, a destra. La chat esportata (WhatsApp › Esporta chat ›
+                    // Salva in File) prende il posto del riquadro da incollare; la x la toglie e torna il riquadro
+                    HStack(alignment: .center, spacing: 8) {
+                        Text("OPPURE INCOLLI LA CONVERSAZIONE")
+                            .font(.system(size: 10, weight: .semibold, design: .monospaced)).tracking(2)
+                            .foregroundStyle(Color.ciano)
+                            .lineLimit(1).minimumScaleFactor(0.8)
+                        Spacer(minLength: 0)
+                        Button { Suoni.tocco(); sceltaChat = true } label: {
+                            Label("Chat", systemImage: "square.and.arrow.down")
+                                .font(.system(size: 12, weight: .semibold, design: .monospaced))
+                                .foregroundStyle(Color.ciano)
+                                .padding(.horizontal, 12).frame(height: 30)
+                                .overlay(RoundedRectangle(cornerRadius: 9).stroke(Color.ciano.opacity(0.7), lineWidth: 1))
                         }
-                        TextEditor(text: $testo)
-                            .campoRegia("conversazione", testo: $testo)   // 12.0 (12) · B2
-                            .focused($scrivendo)
-                            .scrollContentBackground(.hidden)
-                            .font(.system(size: 15))
-                            .foregroundStyle(.white)
-                            .frame(minHeight: 200)
+                        .buttonStyle(StileStark())
+                        .accessibilityLabel("Apri una chat esportata da WhatsApp")
                     }
-                    .padding(8)
-                    .background(Color.ciano.opacity(0.05))
-                    .overlay(RoundedRectangle(cornerRadius: 12).stroke(Color.ciano.opacity(0.35), lineWidth: 0.8))
-                    .clipShape(RoundedRectangle(cornerRadius: 12))
-                    .overlay(AngoliOlo(tinta: Color.ciano).padding(-1).allowsHitTesting(false))   // 27 ott: la cornice olografica
-                    .id("confidenteTesto")                    // 12 nov (CampoInAlto)
+
+                    if jarvis.fileInLettura != nil || jarvis.filePronto != nil {
+                        chatImportata
+                    } else {
+                        ZStack(alignment: .topLeading) {
+                            if testo.isEmpty {
+                                Text("Su WhatsApp: tenga premuto un messaggio › Inoltra o Copia, poi incolli qui. Oppure scriva cosa è successo.")
+                                    .font(.system(size: 14)).foregroundStyle(Color.tenue)
+                                    .padding(.horizontal, 5).padding(.vertical, 8)
+                            }
+                            TextEditor(text: $testo)
+                                .campoRegia("conversazione", testo: $testo)   // 12.0 (12) · B2
+                                .focused($scrivendo)
+                                .scrollContentBackground(.hidden)
+                                .font(.system(size: 15))
+                                .foregroundStyle(.white)
+                                .frame(minHeight: 200)
+                        }
+                        .padding(8)
+                        .background(Color.ciano.opacity(0.05))
+                        .overlay(RoundedRectangle(cornerRadius: 12).stroke(Color.ciano.opacity(0.35), lineWidth: 0.8))
+                        .clipShape(RoundedRectangle(cornerRadius: 12))
+                        .overlay(AngoliOlo(tinta: Color.ciano).padding(-1).allowsHitTesting(false))   // 27 ott: la cornice olografica
+                        .id("confidenteTesto")                    // 12 nov (CampoInAlto)
+                    }
 
                     // 4 nov (il signore): la bozza resta riaprendo; «Cancella», come in Messaggi, la svuota
-                    if !testo.isEmpty || !domanda.isEmpty {
+                    if !conChat, !testo.isEmpty || !domanda.isEmpty {   // 14.0 (18): con la chat importata la toglie la sua x
                         HStack {
                             Spacer()
                             Button { Suoni.tocco(); svuota() } label: { Text("Cancella").font(.system(size: 12)) }.tint(Color.ciano)
@@ -124,9 +149,10 @@ struct VistaConfidente: View {
                     Button {
                         Suoni.tocco()
                         let d = domanda.trimmingCharacters(in: .whitespacesAndNewlines)
-                        let t = testo.trimmingCharacters(in: .whitespacesAndNewlines)
-                        svuota()                                  // mandata: la bozza non serve più
-                        invia("Modalità confidente. \(d.isEmpty ? "Cosa ne pensi? Dimmi la verità." : d)\n\n\(t)", rigaStato)
+                        // 14.0 (18): con la chat importata il testo incollato resta nella bozza (torna togliendo la chat)
+                        let t = conChat ? "" : testo.trimmingCharacters(in: .whitespacesAndNewlines)
+                        if conChat { domanda = "" } else { svuota() }           // mandata: la bozza non serve più
+                        invia("Modalità confidente. \(d.isEmpty ? "Cosa ne pensi? Dimmi la verità." : d)\(t.isEmpty ? "" : "\n\n\(t)")", rigaStato)
                     } label: {
                         Label("Chieda a JARVIS", systemImage: "person.2.wave.2")
                             .font(.system(size: 14, weight: .semibold, design: .monospaced))
@@ -135,8 +161,8 @@ struct VistaConfidente: View {
                             .overlay(RoundedRectangle(cornerRadius: 12).stroke(Color.ciano.opacity(0.7), lineWidth: 1))
                     }
                     .buttonStyle(StileStark())
-                    .disabled(testo.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty)
-                    .opacity(testo.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty ? 0.4 : 1)
+                    .disabled(!puoChiedere)
+                    .opacity(puoChiedere ? 1 : 0.4)
 
                     Text("Resta tra voi: JARVIS non lo salva nella memoria, a meno che non glielo chieda lei.")
                         .font(.footnote).foregroundStyle(Color.tenue)
@@ -158,6 +184,11 @@ struct VistaConfidente: View {
             .modifier(ConBarraChiudi(tinta: Color.ciano, testata: DatiTestata(titolo: "Confidente", sottotitolo: "mi racconti", icona: "person.2.wave.2")) { chiudi() })   // 7 nov sera: la testata nella riga di «Chiudi»
         }
         .task { stato = await SaluteOggi.leggi() }
+        // 14.0 (18): la chat esportata (zip; un .txt da Android), aperta col lettore della chat: vocali, foto e video compresi
+        .fileImporter(isPresented: $sceltaChat, allowedContentTypes: [.zip, .plainText]) { esito in
+            guard case .success(let url) = esito else { return }
+            jarvis.impostaFile(url)
+        }
         .tastiAVoce { a in
             switch a {
             case .confidenteIncolla:
@@ -169,6 +200,14 @@ struct VistaConfidente: View {
         .onAppear {
             // con la conversazione incollata, quello che dice a voce è la sua domanda («Jarvis, ho esagerato io?»)
             ConfidenteAperto.domanda = { frase in
+                // 14.0 (18): con la chat importata pronta, la frase detta è la domanda sulla chat
+                if jarvis.filePronto != nil {
+                    let d = frase.trimmingCharacters(in: .whitespacesAndNewlines)
+                    domanda = ""
+                    invia("Modalità confidente. \(d.isEmpty ? "Cosa ne pensi? Dimmi la verità." : d)", rigaStato)
+                    return true
+                }
+                guard jarvis.fileInLettura == nil else { return false }
                 var t = testo.trimmingCharacters(in: .whitespacesAndNewlines)
                 // niente incollato, ma parla di «questo messaggio», «questa chat»…: prende quello che ha copiato
                 let basso = frase.lowercased()
@@ -196,6 +235,51 @@ struct VistaConfidente: View {
         .toolbarColorScheme(.dark, for: .navigationBar)
         .preferredColorScheme(.dark)
         .aperturaHUD("Confidente", icona: "person.2.wave.2")
+    }
+
+    /// 14.0 (18): c'è una chat esportata (in lettura o pronta) al posto del testo incollato.
+    private var conChat: Bool { jarvis.filePronto != nil || jarvis.fileInLettura != nil }
+    /// «Chieda a JARVIS»: col testo incollato, o con la chat importata pronta.
+    private var puoChiedere: Bool {
+        conChat ? jarvis.filePronto != nil : !testo.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
+    }
+
+    /// 14.0 (18): la chat importata, nello stesso riquadro del testo da incollare: il foglio con la sigla, il nome, i conti
+    /// («1.240 messaggi · dal 3 novembre al 5 dicembre · 12 vocali trascritti, 6 foto»); mentre il telefono la apre, la frase
+    /// («Trascrivo i vocali… 3 di 12»); la x la toglie.
+    private var chatImportata: some View {
+        HStack(alignment: .top, spacing: 12) {
+            IconaFile(sigla: jarvis.filePronto?.sigla ?? jarvis.siglaInLettura)
+            VStack(alignment: .leading, spacing: 4) {
+                if let f = jarvis.filePronto {
+                    Text(f.titolo)
+                        .font(.system(size: 15, weight: .semibold))
+                        .foregroundStyle(.white)
+                        .lineLimit(1)
+                    Text(f.dettaglio)
+                        .font(.footnote).foregroundStyle(Color.tenue)
+                        .fixedSize(horizontal: false, vertical: true)
+                } else {
+                    HStack(spacing: 6) {
+                        ProgressView().controlSize(.mini).tint(Color.ciano)
+                        Text(jarvis.fileInLettura ?? "")
+                    }
+                    .font(.footnote).foregroundStyle(Color.tenue)
+                }
+            }
+            Spacer(minLength: 0)
+            Button { Suoni.tocco(); jarvis.togliFile() } label: {
+                Image(systemName: "xmark.circle.fill").font(.system(size: 20)).foregroundStyle(Color.tenue)
+            }
+            .accessibilityLabel("Togli la chat")
+        }
+        .padding(14)
+        .frame(maxWidth: .infinity, alignment: .topLeading)
+        .background(Color.ciano.opacity(0.05))
+        .overlay(RoundedRectangle(cornerRadius: 12).stroke(Color.ciano.opacity(0.35), lineWidth: 0.8))
+        .clipShape(RoundedRectangle(cornerRadius: 12))
+        .overlay(AngoliOlo(tinta: Color.ciano).padding(-1).allowsHitTesting(false))
+        .id("confidenteTesto")
     }
 
     /// La bozza si scrive un attimo dopo l'ultimo tasto (sul telefono, protetta); vuota, sparisce.

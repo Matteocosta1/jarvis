@@ -1745,7 +1745,8 @@ struct ContentView: View {
         case .occhi:
             if let o = v.occhiata {
                 Occhi(automatico: o.automatico, video: o.video, cucina: o.cucina, zoomIniziale: o.zoom,
-                      oloIniziale: o.olo, etiIniziale: o.eti, agganciaIniziale: o.aggancia, mandaIniziale: o.manda, aereoIniziale: o.aereo) { dati in jarvis.occhiChiusi(dati) }
+                      oloIniziale: o.olo, etiIniziale: o.eti, agganciaIniziale: o.aggancia, mandaIniziale: o.manda, aereoIniziale: o.aereo,
+                      recSecondi: o.rec) { dati in jarvis.occhiChiusi(dati) }
                     .aperturaHUD(o.cucina ? "Cucina" : "Occhi", icona: o.cucina ? "fork.knife" : "eye", conX: true, soloSfuma: true)      // 26 ott notte: il caricamento come le altre schede
             }
         case .interprete:
@@ -1782,7 +1783,7 @@ struct ContentView: View {
         case .ricordi:
             VistaRicordi(iniziale: v.ricordi ?? .ricordi, guida: guidaRicordi, salva: salvaRicordi) { frase in mostraRicordi = nil; chiedi(frase) }.paginaPiena()
         case .confidente:
-            VistaConfidente(invia: { testo, nascosto in mostraConfidente = false; chiedi(testo, nascosto: nascosto) },
+            VistaConfidente(jarvis: jarvis, invia: { testo, nascosto in mostraConfidente = false; chiedi(testo, nascosto: nascosto) },
                             aVoce: { mostraConfidente = false; jarvis.chiediDiario("Modalità confidente. Mi racconti pure, Sir: la ascolto.") }).paginaPiena()
         case .scheda(let sc):
             vistaScheda(sc).paginaPiena()

@@ -527,8 +527,8 @@ const STRUMENTI_CLIENT: Record<string, any> = {
     input_schema: { type: "object", properties: { ore: { type: "number", description: "quante ore successive, 1-12, default 6" } } } },
   apri_pagina: { description: "Apre una pagina web nel browser dentro l'app JARVIS.",
     input_schema: { type: "object", properties: { url: { type: "string" } }, required: ["url"] } },
-  guarda: { description: "Apre gli occhi di JARVIS: la fotocamera posteriore dell'iPhone si apre, mette a fuoco e scatta da sola dopo un secondo. La foto ti arriva allegata al risultato. Per tutto ciò che il signore ha davanti a sé: oggetti, dischi, cartelli, menù, piante, luoghi, testi da leggere o tradurre. Con video: true fa un «giro» di 5 secondi mentre il signore muove il telefono e ti arrivano 4 fotogrammi in ordine: per scaffali, file di dischi, stanze, magazzino, tutto ciò che non sta in una foto sola.",
-    input_schema: { type: "object", properties: { cosa: { type: "string", description: "facoltativo: cosa devi cercare nella foto, in breve" }, video: { type: "boolean", description: "true per il giro di 5 secondi con 4 fotogrammi" },
+  guarda: { description: "Apre gli occhi di JARVIS: la fotocamera posteriore dell'iPhone si apre, mette a fuoco e scatta da sola dopo un secondo. La foto ti arriva allegata al risultato. Per tutto ciò che il signore ha davanti a sé: oggetti, dischi, cartelli, menù, piante, luoghi, testi da leggere o tradurre. Con video: true fa un «giro» di 5 secondi mentre il signore muove il telefono e ti arrivano 4 fotogrammi in ordine: per scaffali, file di dischi, stanze, magazzino, tutto ciò che non sta in una foto sola. Con registra: true gira un video vero di 10 secondi con l'audio, che si ferma da solo: ti arrivano i fotogrammi dove la scena cambia e il parlato trascritto. Per quello che si muove o parla: un film o la TV, una persona che parla, una scena che cambia.",
+    input_schema: { type: "object", properties: { cosa: { type: "string", description: "facoltativo: cosa devi cercare nella foto, in breve" }, video: { type: "boolean", description: "true per il giro di 5 secondi con 4 fotogrammi" }, registra: { type: "boolean", description: "true per un video vero di 10 secondi con l'audio (film, TV, chi parla)" },
       zoom: { type: "number", description: "zoom con cui si aprono gli occhi: 1 normale (predefinito, «guarda vicino»); 2 via di mezzo («guarda lì», «lì più avanti», «un po' più in là»); 3 per cose lontane, cartelli, insegne, scritte piccole («guarda da lontano», «con lo zoom», «leggimi quel cartello»); 5-10 per cose molto lontane («ingrandisci al massimo»); 0.5 grandangolo per la stanza intera o una scena larga («guarda tutta la stanza», «dammi una visione d'insieme»)" } } } },
   interprete_avvia: { description: "Apre la modalità interprete dell'app: il signore parla italiano e JARVIS lo dice nell'altra lingua a voce; l'altro risponde nella sua lingua e JARVIS la traduce in italiano.",
     input_schema: { type: "object", properties: { lingua: { type: "string", description: "codice lingua: en, es, fr, de, pt, zh, ja, ar, ru, tr, ro, nl, pl, el, hi" } }, required: ["lingua"] } },
@@ -4540,7 +4540,9 @@ const NOTA_ASPETTO = `\n[Ascolto: la frase qui sotto è detta a voce. Se è chia
 const CATEGORIE_MEMORIA = new Set(["profilo", "persone", "preferenze", "progetti", "lavoro", "casa", "lessico", "jarvis", "generale"]);
 const NON_MEMORIZZARE = /^(Modalità confidente|Modalità Profiler|Wiretap:)/i;
 const ETICHETTA_FOTO = /^Foto \d+ di \d+:$/;   // 27 nov: le etichette davanti alle foto mandate insieme (blocchiFotoNumerate)
-const testoDi = (c: unknown): string => typeof c === "string" ? c : Array.isArray(c) ? c.filter((b: any) => b?.type === "text" && !ETICHETTA_FOTO.test(String(b.text))).map((b: any) => b.text).join("\n") : "";
+/// 14.0 (18): le foto di una chat di WhatsApp allegata («Foto 1 della chat:»): non sono parole del signore, e non sono foto da descrivere una per una
+const ETICHETTA_FOTO_CHAT = /^Foto \d+ della chat:$/;
+const testoDi = (c: unknown): string => typeof c === "string" ? c : Array.isArray(c) ? c.filter((b: any) => b?.type === "text" && !ETICHETTA_FOTO.test(String(b.text)) && !ETICHETTA_FOTO_CHAT.test(String(b.text))).map((b: any) => b.text).join("\n") : "";
 // il contesto è un blocco unico in testa, senza righe vuote dentro (memoria, azioni, filo): finisce alla prima riga vuota
 const senzaContesto = (t: string) => {
   // 6 dic (269): nell'ultimo messaggio l'allegato sta in un pezzo suo, davanti a tutto (per la cache): si toglie e si rimette in fondo
@@ -7661,13 +7663,17 @@ Deno.serve(async (req) => {
           // parte con foto o altri video, quali immagini sono di quale video
           const notaVideo = typeof corpo.video === "string" ? String(corpo.video).replace(/[\[\]]/g, "").slice(0, 2500) : "";
           const imgs = immaginiValide(corpo.immagine, corpo.immagini, notaVideo ? 8 : 6);
+          // 14.0 (18), 6 dic (il signore: «integra i file multimedia in WhatsApp»): dall'app le foto più recenti di una chat allegata
+          // arrivano con foto_chat; nel testo della chat sono «<foto N>», le altre una riga con le cose che si vedono
+          const fotoChatN = corpo.foto_chat === true && !notaVideo && corpo.foto_insieme !== true ? imgs.length : 0;
           const fotoInsiemeN = corpo.foto_insieme === true && imgs.length > 1 ? imgs.length : 0;
           const coseVideo = notaVideo && fotoInsiemeN ? (notaVideo.match(/immagin[ei] \d/g) ?? []).length : 0;
           const misura = coseVideo ? misuraFotoVideo(coseVideo) : notaVideo ? MISURA_TURNO : fotoInsiemeN ? misuraFotoInsieme(fotoInsiemeN) : MISURA_TURNO;
           const testoUtente = `${contesto(dispositivo, memOrdinata.map(rigaMemoria), fatte, turno)}${episodiCr}${testoFilo}${altriCr}${apertoCr}${giaCr}${avvisoCr}${impegniCr}${notaAccettata}${notaSalute}${notaAspetto}${notaBriefing}${meteoCr}${notteCr}${briefingModo ? "" : `\n${misura}`}${notaAdesso ? `\n[Adesso: ${notaAdesso}]` : ""}\n\n${ultimo}`;
           if (imgs.length) { turno.foto = imgs[0]; turno.fotoTutte = imgs; }
           // 27 nov · FOTO INSIEME: dall'app 13.9 (12) più foto scelte dalla libreria arrivano con foto_insieme: sono foto diverse, non un giro
-          const nota = notaVideo && imgs.length ? (corpo.foto_insieme === true && imgs.length > 1
+          const nota = fotoChatN ? `\n[${fotoChatN === 1 ? "La foto più recente" : `Le ${fotoChatN} foto più recenti`} della chat allegata: nel testo ${fotoChatN === 1 ? "è «<foto 1>»" : `sono «<foto 1>»…«<foto ${fotoChatN}>»`}. Guardale quando servono a capire la conversazione e dillo con parole tue; descrivile una per una solo se te lo chiede]`
+            : notaVideo && imgs.length ? (corpo.foto_insieme === true && imgs.length > 1
             ? `\n[${imgs.length} immagini mandate insieme dal signore: ${notaVideo}. Parla di ogni foto e di ogni video, nell'ordine; un video lo racconti come un video (cosa succede e cosa si sente), non fotogramma per fotogramma]`
             : `\n[Il signore ti manda un ${notaVideo}. Raccontalo come un video: cosa succede dall'inizio alla fine e cosa si sente, non fotogramma per fotogramma]`)
             : imgs.length > 1 ? (corpo.foto_insieme === true
@@ -7675,7 +7681,8 @@ Deno.serve(async (req) => {
             : `\n[${imgs.length} fotogrammi in ordine di tempo, da un giro di pochi secondi con gli occhi: una sola scena vista muovendosi]`) : "";
           const pezzoAllegato: any[] = allegatoUltimo ? [{ type: "text", text: allegatoUltimo.allegato, cache_control: { type: "ephemeral" } }] : [];   // 269
           storia[storia.length - 1] = imgs.length
-            ? { role: "user", content: [...(corpo.foto_insieme === true && imgs.length > 1 ? blocchiFotoNumerate(imgs, notaVideo ? "Immagine" : "Foto") : blocchiImmagine(imgs)), ...pezzoAllegato, { type: "text", text: testoUtente + nota }] }
+            ? { role: "user", content: [...(fotoChatN ? blocchiImmagine(imgs).flatMap((b, k) => [{ type: "text", text: `Foto ${k + 1} della chat:` }, b])
+              : corpo.foto_insieme === true && imgs.length > 1 ? blocchiFotoNumerate(imgs, notaVideo ? "Immagine" : "Foto") : blocchiImmagine(imgs)), ...pezzoAllegato, { type: "text", text: testoUtente + nota }] }
             : allegatoUltimo ? { role: "user", content: [...pezzoAllegato, { type: "text", text: testoUtente }] }
             : { role: "user", content: testoUtente };
           const primaDiLui = storia.at(-2);   // l'ultima risposta di JARVIS: finiva con una domanda?

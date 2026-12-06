@@ -323,6 +323,8 @@ final class Jarvis: NSObject, ObservableObject {
     @Published var documento: DocumentoJarvis?   // 26 nov · DOCUMENTI: l'anteprima del documento preparato (Documenti.swift)
     @Published var allenatore = false      // modalità allenatore aperta
     private var attesaOcchi: CheckedContinuation<[Data], Never>?
+    /// 14.0 (18): il video da 10 secondi chiesto da JARVIS, finché gli Occhi non lo consegnano (nil: chiusi o non riuscito).
+    private var attesaRec: CheckedContinuation<URL?, Never>?
 
     let strumenti = Strumenti()
 
@@ -563,6 +565,10 @@ final class Jarvis: NSObject, ObservableObject {
             guard let self else { return [] }
             return await self.apriOcchi(automatico: automatico, video: video, zoom: CGFloat(zoom))
         }
+        strumenti.registraOcchi = { [weak self] zoom in                                       // 14.0 (18): «guarda» con registra
+            guard let self else { return nil }
+            return await self.registraVideo(secondi: 10, zoom: CGFloat(zoom))
+        }
         strumenti.apriPagina = { [weak self] url in self?.pagina = PaginaWeb(url: url) }
         strumenti.domandaOcchi = { [weak self] in self?.prendiDomandaOcchi() }
         strumenti.apriOcchiManuali = { [weak self] in self?.guardaManuale(aVoce: true) }   // 13.9 (20–22): «apri gli occhi» → a mano, le foto si scelgono
@@ -584,6 +590,7 @@ final class Jarvis: NSObject, ObservableObject {
         }
         FotoOcchi.condivise.guardaPrima = { [weak self] id in self?.guardaEArchivia(id) }
         OcchiAperti.consegnaVideo = { [weak self] url in self?.ricevutoVideoOcchi(url) }   // 4 dic · VIDEO: REC tenuto premuto
+        OcchiAperti.consegnaRec = { [weak self] url in self?.finitoRec(url) }                 // 14.0 (18): il video da 10 s per «guarda»
         // 13.9 (22): nell'Archivio la foto porta come descrizione la prima frase di quello che ha detto JARVIS guardandola
         FotoOcchi.condivise.descrizione = { [weak self] id in self?.descrizioneFotoOcchi(id) }
         // 13.9 (21–22): con gli Occhi aperti che aspettano lo scatto a voce, «scatta» (e «salvala», «scartala») vale anche senza «Jarvis»
@@ -2042,9 +2049,35 @@ final class Jarvis: NSObject, ObservableObject {
 
     func occhiChiusi(_ dati: [Data]) {
         if occhi != nil { occhi = nil }
+        if let r = attesaRec { attesaRec = nil; r.resume(returning: nil) }   // 14.0 (18): chiusi prima della fine del video
         guard let c = attesaOcchi else { return }
         attesaOcchi = nil
         c.resume(returning: dati)
+    }
+
+    /// 14.0 (18), 6 dic (il signore: «guarda che film sto guardando, fai un video così capisci… il rec da 10 secondi con comando
+    /// vocale»): il video vero chiesto dal cervello («guarda» con registra). Gli Occhi si aprono, registrano `secondi` con l'audio e si
+    /// fermano da soli («stop» li ferma prima); il video diventa fotogrammi (dove la scena cambia) e parlato trascritto sul telefono
+    /// (VideoBreve), poi il file si cancella. Nil se il signore chiude gli Occhi o il video non riesce.
+    func registraVideo(secondi: Double, zoom: CGFloat) async -> VideoBreve.Letto? {
+        if OcchiLidar.scatta != nil || soccorsoAperto { return nil }     // LiDAR o il Tocco d'aiuto di Bea davanti: niente Occhi
+        occhiChiusi([])                                                  // se ne era rimasta aperta una, si chiude
+        let url: URL? = await withCheckedContinuation { (c: CheckedContinuation<URL?, Never>) in
+            attesaRec = c
+            var o = Occhiata(automatico: true, zoom: zoom)
+            o.rec = secondi
+            occhi = o
+        }
+        guard let url else { return nil }
+        let letto = await VideoBreve.leggi(url)
+        try? FileManager.default.removeItem(at: url)
+        return letto
+    }
+
+    private func finitoRec(_ url: URL?) {
+        guard let c = attesaRec else { if let url { try? FileManager.default.removeItem(at: url) }; return }
+        attesaRec = nil
+        c.resume(returning: url)
     }
 
     /// Icona 👁️: mirino con il tasto, poi JARVIS guarda la foto (comodo per le copertine).
@@ -2245,6 +2278,9 @@ final class Jarvis: NSObject, ObservableObject {
         let giroDaMandare = videoDaMandare?.fotogrammi ?? fotoGiro
         let insiemeDaMandare = videoDaMandare == nil ? fotoInsieme : []       // 27 nov · FOTO INSIEME
         let fileDaMandare = filePronto            // 6 dic · FILE: la chat, il PDF o il testo pronti sopra il campo
+        // 14.0 (18): le foto più recenti della chat (nel testo «<foto N>») vanno al cervello con la domanda, se non ci sono altre foto
+        let fotoDelFile: [Data] = fotoDaMandare == nil && giroDaMandare.isEmpty && insiemeDaMandare.isEmpty
+            ? (fileDaMandare.map { ArchivioAllegati.foto($0.id) } ?? []) : []
         let legaFoto = fotoOcchiDaLegare          // 13.9 (22): la FOTO di Occhi che va sotto questa domanda in chat
         fotoOcchiDaLegare = nil
         let nascosta = prossimaNascosta           // 13.9 (22): dagli Occhi aperti dall'icona: domanda e risposta non vanno in chat
@@ -2327,8 +2363,9 @@ final class Jarvis: NSObject, ObservableObject {
         flussoFinito = false
         let fotoDaRimettere = fotoStoria
         schermataTurno = schermata == nil ? nil : (id: risposta.id, sezione: sezioneSchermata)
-        compitoRete = Task { await self.turno(storia: storia, foto: fotoDaMandare, giro: insiemeDaMandare.isEmpty ? giroDaMandare : insiemeDaMandare,
-                                              insieme: !insiemeDaMandare.isEmpty, video: notaVideo, allegato: allegatoDaMandare,
+        let immaginiTurno: [Data] = !insiemeDaMandare.isEmpty ? insiemeDaMandare : !giroDaMandare.isEmpty ? giroDaMandare : fotoDelFile
+        compitoRete = Task { await self.turno(storia: storia, foto: fotoDaMandare, giro: immaginiTurno, insieme: !insiemeDaMandare.isEmpty,
+                                              fotoChat: !fotoDelFile.isEmpty, video: notaVideo, allegato: allegatoDaMandare,
                                               fotoStoria: fotoDaRimettere, id: risposta.id, fineVoce: fineVoce,
                                               dopoAspetto: dopoAspetto, comeParla: comeParla, libera: libera,
                                               recupero: recupero, inizioFrase: inizioFrase) }
@@ -2433,7 +2470,7 @@ final class Jarvis: NSObject, ObservableObject {
     fileprivate enum Esito { case fine(String, [String]), client([String: Any]), errore(String), doppione, lascia(String), ripiega,
                          sospeso([String: Any]), noAnticipo, aspetto, silenzio }
 
-    private func turno(storia: [[String: Any]], foto: Data?, giro: [Data] = [], insieme: Bool = false, video: String? = nil, allegato: String? = nil,
+    private func turno(storia: [[String: Any]], foto: Data?, giro: [Data] = [], insieme: Bool = false, fotoChat: Bool = false, video: String? = nil, allegato: String? = nil,
                        fotoStoria: (Int, [Data])? = nil, id: UUID, fineVoce: Date? = nil, unico: GiroUnicoMac? = nil,
                        primo: Esito? = nil, dopoAspetto: Bool = false, comeParla: String? = nil, libera: Bool = false,
                        recupero: String? = nil, inizioFrase: Date? = nil) async {
@@ -2472,6 +2509,7 @@ final class Jarvis: NSObject, ObservableObject {
         if let foto { corpo["immagine"] = foto.base64EncodedString() }
         if !giro.isEmpty { corpo["immagini"] = giro.map { $0.base64EncodedString() } }   // i fotogrammi del giro, in ordine
         if insieme { corpo["foto_insieme"] = true }   // 27 nov · FOTO INSIEME: non è un giro, sono foto diverse scelte dal signore
+        if fotoChat { corpo["foto_chat"] = true }     // 14.0 (18): le foto più recenti della chat allegata («<foto N>» nel testo)
         if let video { corpo["video"] = video }       // 4 dic · VIDEO: i fotogrammi sono di un video (durata, istanti, parlato)
         if let allegato { corpo["allegato"] = allegato }                                  // la trascrizione del Wiretap
         // 8 nov notte: la sezione aperta e cosa mostra (campi scritti, voce aperta, risultati): JARVIS vede quello che vede lui.
@@ -2573,6 +2611,8 @@ final class Jarvis: NSObject, ObservableObject {
                         try Task.checkCancellation()
                         let nome = q["name"] as? String ?? ""
                         if nome == "riconosci_musica" { await aspettaFineVoce() }   // Shazam non deve sentire JARVIS
+                        // 14.0 (18): nemmeno il video da 10 secondi (l'audio diventa testo: dentro ci sarebbe la sua voce)
+                        if nome == "guarda", (q["input"] as? [String: Any])?["registra"] as? Bool == true { await aspettaFineVoce() }
                         try Task.checkCancellation()
                         stato = Strumenti.descrizione(nome)
                         let (contenuto, errore) = await strumenti.esegui(nome, q["input"] as? [String: Any] ?? [:])
@@ -3317,12 +3357,16 @@ final class Jarvis: NSObject, ObservableObject {
         siglaInLettura = LettoreFile.sigla(url)
         fileInLettura = LettoreFile.lettura(url)
         compitoFile = Task { [weak self] in
-            let esito = await Task.detached(priority: .userInitiated) { LettoreFile.leggi(url) }.value
+            // 14.0 (18): con i media (zip «con media») il telefono trascrive i vocali e guarda foto e video: la frase lo dice
+            let esito = await LettoreFile.leggiTutto(url) { [weak self] frase in
+                Task { @MainActor [weak self] in if self?.fileInLettura != nil { self?.fileInLettura = frase } }
+            }
             guard let self, !Task.isCancelled else { return }
             self.fileInLettura = nil
             switch esito {
-            case .success(let (file, testo)):
+            case .success(let (file, testo, foto)):
                 ArchivioAllegati.salva(file.id, testo)
+                if !foto.isEmpty { ArchivioAllegati.salvaFoto(file.id, foto) }
                 self.filePronto = file
             case .failure(let guasto):
                 self.annuncia(guasto.testo)

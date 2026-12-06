@@ -28,6 +28,8 @@ enum OcchiAperti {
     /// 4 dic · VIDEO (pagina «JARVIS · Video» v3, approvata dal signore alle 23:58): il video registrato tenendo premuto REC (o a voce)
     /// va a Jarvis, che ne fa una carta in FOTO come le foto.
     static var consegnaVideo: ((URL) -> Void)?
+    /// 14.0 (18): il video da 10 secondi chiesto da JARVIS («guarda» con registra): va a lui (nil se non è riuscito).
+    static var consegnaRec: ((URL?) -> Void)?
     /// «Registra un video» dalla schermata principale: gli Occhi registrano appena la fotocamera è pronta.
     static var videoSubito = false
     /// 5 dic: «registra un video col flash», «apri gli Occhi col flash»: gli Occhi si aprono col FLASH acceso.
@@ -60,6 +62,9 @@ struct Occhiata: Identifiable {
     /// 13.9 (22) (il signore, 28 nov 07:01): aperti a voce («apri gli occhi», «Jarvis, …» o scritto): gli scatti si raccolgono e si
     /// scelgono in FOTO, e le foto tenute partono a JARVIS tutte insieme. Dall'icona: ogni scatto va a JARVIS subito.
     var aVoce = false
+    /// 14.0 (18), 6 dic (il signore: «guarda che film sto guardando, fai un video così capisci… il rec da 10 secondi con comando
+    /// vocale»): gli Occhi registrano un video vero di questi secondi, con l'audio, e si fermano da soli («stop» lo ferma prima).
+    var rec: Double? = nil
 }
 
 struct Occhi: View {
@@ -77,6 +82,8 @@ struct Occhi: View {
     var mandaIniziale: String? = nil
     /// MARK X · AEREO: aperti a voce con «che aereo è quello?» (o una domanda sull'aereo).
     var aereoIniziale: (p: String, frase: String)? = nil
+    /// 14.0 (18): il video da 10 secondi chiesto da JARVIS (si apre, registra, si ferma e si chiude da solo).
+    var recSecondi: Double? = nil
     /// Le foto scattate: una, oppure i fotogrammi del giro. Vuoto = chiuso senza scattare.
     let fine: ([Data]) -> Void
 
@@ -201,7 +208,9 @@ struct Occhi: View {
                         Circle().fill(Color.red).frame(width: 10, height: 10)
                             .shadow(color: .red, radius: 6)
                         TimelineView(.periodic(from: inizioFilm, by: 1)) { t in
-                            let s = max(0, Int(t.date.timeIntervalSince(inizioFilm)))
+                            // 14.0 (18): il video da 10 secondi chiesto da JARVIS conta all'indietro
+                            let passati = t.date.timeIntervalSince(inizioFilm)
+                            let s = recSecondi.map { max(0, Int(($0 - passati).rounded(.up))) } ?? max(0, Int(passati))
                             Text("REC · \(s / 60):\(String(format: "%02d", s % 60))")
                                 .font(.system(size: 14, weight: .bold, design: .monospaced))
                                 .tracking(3)
@@ -258,7 +267,7 @@ struct Occhi: View {
                             Text(" ").hidden()
                             if agganciato {
                                 TestoCodice(testo: modoVisto ? (cucina ? (video ? "GIRO DEL FRIGO" : Occhi.richiesteCucina[min(modoCucina, 2)])
-                                                                       : (video ? "GIRO" : automatico ? "AUTOMATICO" : "MANUALE"))
+                                                                       : (recSecondi != nil ? "VIDEO" : video ? "GIRO" : automatico ? "AUTOMATICO" : "MANUALE"))
                                                              : TestiCaricamento.di(cucina ? "Cucina" : "Occhi").uppercased())
                             }
                         }
@@ -682,8 +691,8 @@ struct Occhi: View {
     }
 
     /// Registra un video con l'audio per JARVIS (al massimo 30 s), con la torcia se il FLASH è acceso. Finito, va a Jarvis (carta in
-    /// FOTO, come le foto).
-    private func filmaPerJarvis() {
+    /// FOTO, come le foto). 14.0 (18): `massimo` 10 per il video chiesto da JARVIS.
+    private func filmaPerJarvis(massimo: Double = 30) {
         guard agganciato, !scattando, !registrando, !chiuso, !cambiando, !filmando else { return }
         let url = FileManager.default.temporaryDirectory.appendingPathComponent("occhi-video-\(UUID().uuidString).mov")
         filmando = true
@@ -691,7 +700,7 @@ struct Occhi: View {
         inizioFilm = Date()
         stato = flash ? "REGISTRO · TORCIA ACCESA" : "REGISTRO"
         fermatoDalDito = false
-        motore.filma(url, massimo: 30, torcia: flash, partito: { ok in
+        motore.filma(url, massimo: massimo, torcia: flash, partito: { ok in
             Task { @MainActor in
                 if ok {
                     // 5 dic: il colpo forte e il rosso pieno nell'istante in cui il video parte davvero
@@ -717,6 +726,13 @@ struct Occhi: View {
         if !fermatoDalDito { UIImpactFeedbackGenerator(style: .medium).impactOccurred() }   // fermato dai 30 secondi o a voce
         fermatoDalDito = false
         guard !chiuso else { if let u { try? FileManager.default.removeItem(at: u) }; return }
+        // 14.0 (18): il video da 10 secondi chiesto da JARVIS va a lui (che lo guarda e risponde), e gli Occhi si chiudono
+        if recSecondi != nil {
+            if u == nil { Suoni.errore() } else { Suoni.tocco() }
+            OcchiAperti.consegnaRec?(u)
+            chiudi([])
+            return
+        }
         guard let u else { Suoni.errore(); OcchiAperti.parla?("Il video non è riuscito, Sir: riprovi."); return }
         Suoni.tocco()
         stato = "INQUADRI E SCATTI"
@@ -850,7 +866,17 @@ struct Occhi: View {
         if resta > 0 { try? await Task.sleep(for: .seconds(resta)) }
         agganciato = true
         Suoni.aperturaCamera()
-        if video {
+        if let s = recSecondi {
+            // 14.0 (18): il video da 10 secondi chiesto da JARVIS: parte da solo, «stop» lo ferma prima, finito va a lui
+            stato = "SISTEMI OTTICI ATTIVI"
+            OcchiAperti.comando = { a in
+                guard case .occhiStop = a, filmando else { return false }
+                fermaVideoDalDito()
+                return true
+            }
+            try? await Task.sleep(for: .milliseconds(700))     // il tempo di mettere a fuoco
+            filmaPerJarvis(massimo: s)
+        } else if video {
             stato = "SISTEMI OTTICI ATTIVI"
             try? await Task.sleep(for: .milliseconds(700))     // il tempo di mettere a fuoco
             await giro()

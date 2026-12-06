@@ -68,6 +68,8 @@ final class Strumenti {
     var pulireChat = false
     /// Gli occhi di JARVIS: apre la fotocamera (automatica o manuale; foto o giro) e restituisce le foto, vuoto se chiusa.
     var apriOcchi: ((Bool, Bool, Double) async -> [Data])?
+    /// 14.0 (18): il video vero di 10 secondi per «guarda» con registra (la imposta Jarvis): fotogrammi e parlato, nil se non c'è.
+    var registraOcchi: ((Double) async -> VideoBreve.Letto?)?
     /// La frase che il signore ha detto mentre la fotocamera era aperta (lo scatto è partito a voce).
     var domandaOcchi: (() -> String?)?
     /// 13.9 (20) · issue 23: «apri gli occhi» senza una domanda: gli Occhi si aprono a mano e aspettano «scatta» (la imposta Jarvis).
@@ -152,7 +154,8 @@ final class Strumenti {
             case "conversazione_pulisci":
                 pulireChat = true
                 return (json(["ok": true, "nota": "la chat sullo schermo si pulisce appena hai finito di rispondere; memoria e note restano"]), false)
-            case "guarda": return await guarda(video: (i["video"] as? Bool) ?? false, zoom: (i["zoom"] as? NSNumber)?.doubleValue ?? 1)
+            case "guarda": return await guarda(video: (i["video"] as? Bool) ?? false, zoom: (i["zoom"] as? NSNumber)?.doubleValue ?? 1,
+                                               registra: (i["registra"] as? Bool) ?? false)
             case "interprete_avvia":
                 guard let l = Lingua.trova(i["lingua"] as? String ?? "") else {
                     return (json(["errore": "lingua non disponibile; scegli tra: \(Lingua.tutte.map(\.codice).joined(separator: ", "))"]), true)
@@ -471,8 +474,17 @@ final class Strumenti {
 
     // MARK: Occhi (fotocamera)
 
-    private func guarda(video: Bool, zoom: Double = 1) async -> (String, Bool) {
+    private func guarda(video: Bool, zoom: Double = 1, registra: Bool = false) async -> (String, Bool) {
         guard let apri = apriOcchi else { return (json(["errore": "fotocamera non disponibile"]), true) }
+        // 14.0 (18), 6 dic (il signore: «guarda che film sto guardando, fai un video così capisci»): il video vero di 10 secondi
+        if registra, let rec = registraOcchi {
+            guard let letto = await rec(min(max(zoom, 0.5), 15)) else {
+                return (json(["visto": false, "nota": "nessun video: il signore ha chiuso gli Occhi o la registrazione non è riuscita"]), false)
+            }
+            fotoOcchi = letto.fotogrammi
+            return (json(["visto": true, "video": true, "fotogrammi": letto.fotogrammi.count,
+                          "nota": "qui sono allegati i fotogrammi di un \(letto.nota), registrato adesso con gli Occhi. Raccontalo come un video: cosa succede e cosa si sente, non fotogramma per fotogramma"]), false)
+        }
         // 13.9 (20) · ISSUE 23 (il signore, 28 nov 04:57: «ho aperto occhi dicendogli: Jarvis, apri occhi. Lui ha aperto e ha
         // scattato subito»): se ha chiesto solo di aprirli, senza una domanda su cosa c'è davanti, gli Occhi si aprono a mano e la
         // foto parte quando dice «scatta». «Cosa sto guardando?», «guarda là» e il giro scattano da soli come sempre.
