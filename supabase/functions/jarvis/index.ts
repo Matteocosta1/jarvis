@@ -4320,7 +4320,7 @@ async function impegniGiaRicordati(): Promise<string[]> {
 /// v242 (4 dic 00:44–00:45: tre rinvii a domattina in un minuto e mezzo, con parole che la guardia non vedeva): anche la testa
 /// fresca o sveglia e il «conviene farlo domattina»
 const CONSIGLIO_SONNO = /(?:vad[ao]|andare|fili|filare|corra)(?: pure)? a (?:dormire|letto|riposare|riposarsi|nanna)|si riposi|riposat[oaie]\b|un buon sonno|dorm(?:a|ire) (?:bene|un po'|qualche ora)|test(?:a|e) (?:fresc(?:a|he)|svegli(?:a|e)|riposat(?:a|e))|ment(?:e|i) fresc(?:a|he)|(?:conviene|meglio|merita)\b[^.!?]{0,40}\b(?:domattina|domani mattina)|(?:domattina|domani mattina) con (?:calma|la testa)/i;
-const FATTI_SU_DI_LUI = new RegExp(`(notte in bianco|non ha dormito|senza dormire|poco sonno|dormito poco|stanco morto|è stanco|stanchezza|in piedi dalle [a-zà]+|nottata|notte lunga|la notte che ha fatto|fino alle (?:due|tre|quattro|cinque|sei)(?: e [a-z]+)?|il mal di testa|la schiena|la discussione con bea|la lite con bea|${CONSIGLIO_SONNO.source})`, "gi");   // v225: anche la nottata
+const FATTI_SU_DI_LUI = new RegExp(`(notte in bianco|non ha dormito|senza dormire|senza aver(?:e)? dormito|poco sonno|dormito poco|stanco morto|è stanco|stanchezza|in piedi dalle [a-zà]+|nottata|notte lunga|la notte che ha fatto|fino alle (?:due|tre|quattro|cinque|sei)(?: e [a-z]+)?|il mal di testa|la schiena|la discussione con bea|la lite con bea|${CONSIGLIO_SONNO.source})`, "gi");   // v225: anche la nottata
 const citato = (x: string) => CONSIGLIO_SONNO.test(x) ? "il consiglio di riposare o di rimandare a domattina" : x.toLowerCase();
 /// v154 (dialogo delle 8:57): il signore lo sta correggendo, si lamenta di lui o è seccato. Allora niente risate né tono da gioco,
 /// qualunque cosa scelga il modello. Toglie solo allegria, non aggiunge niente: un falso allarme dà al massimo una voce di base.
@@ -7498,7 +7498,8 @@ Deno.serve(async (req) => {
           // voce. Il «lei» detto da lui è sempre un'altra persona (a JARVIS dà del tu): allora quella persona per nome
           const suoiRecenti = scelti.filter(({ m }) => m.role === "user" && typeof m.content === "string").slice(-3)
             .map(({ m }) => senzaNoteApp(String(m.content)).replace(/\[[^\]]*\]/g, " ").replace(/«[^»]*»/g, " "));
-          const parlaDiLei = !nomiChat.length && suoiRecenti.some((t) => /(?<!\bdel\s)\blei\b/i.test(t));
+          // (07:36: «vediamo come ragiona lei» quando lui aveva detto «Bea» e «Beatrice», non «lei»: vale anche il suo nome)
+          const parlaDiLei = !nomiChat.length && suoiRecenti.some((t) => /(?<!\bdel\s)\blei\b|\bbea(?:trice)?\b/i.test(t));
           const nomeLei = parlaDiLei ? nomeDiLei(suoiRecenti, mieRecenti) : "";
           const notaAdesso = [
             nomiChat.length ? `nella chat chi scrive lo chiami per nome (${nomiChat.join(", ")}) e il signore è Lei: «lei le ha scritto» → «${nomiChat[0]} le ha scritto»`
