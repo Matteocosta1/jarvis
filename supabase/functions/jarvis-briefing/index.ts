@@ -610,7 +610,28 @@ Deno.serve(async (req) => {
             msg = String(c.head_commit?.message ?? "").split("\n")[0].replace(/\s*\[compila\]/i, "").slice(0, 90);
             esito = `il controllo di ${breve} su ${a.ramo} è ${stato}`;
           }
-        } else {
+        } else if (a.tipo === "commit") {                              // 6 dic (268): un commit nuovo su quel ramo
+          const b: any = await gh(`/repos/${a.repo}/branches/${encodeURIComponent(a.ramo)}`).catch(() => null);
+          const sha = String(b?.commit?.sha ?? "");
+          if (sha && sha !== String(a.base)) {
+            msg = String(b?.commit?.commit?.message ?? "").split("\n")[0].replace(/\s*\[compila\]/i, "").slice(0, 90);
+            esito = `su ${breve}/${a.ramo} è arrivato un commit nuovo`;
+          }
+        } else if (a.tipo === "ramo_nuovo") {                          // 6 dic (268): un ramo che prima non c'era
+          const rami: any[] = [];
+          for (let pagina = 1; pagina <= 5; pagina++) {
+            const p: any[] = (await gh(`/repos/${a.repo}/branches?per_page=100&page=${pagina}`)) ?? [];
+            rami.push(...p);
+            if (p.length < 100) break;
+          }
+          const prima = new Set<string>(JSON.parse(String(a.base || "[]")));
+          const nuovi = rami.filter((b) => !prima.has(String(b.name)) && (!a.ramo || String(b.name).startsWith(a.ramo)));
+          if (nuovi.length) {
+            const c: any = await gh(`/repos/${a.repo}/commits/${nuovi[0].commit?.sha}`).catch(() => null);
+            msg = String(c?.commit?.message ?? "").split("\n")[0].replace(/\s*\[compila\]/i, "").slice(0, 90);
+            esito = `in ${breve} c'è il ramo nuovo ${nuovi.map((b) => b.name).slice(0, 3).join(", ")}`;
+          }
+        } else {                                                        // «ramo» del 267 (gli avvisi già messi): com'era
           const rami: any[] = [];
           for (let pagina = 1; pagina <= 5; pagina++) {
             const p: any[] = (await gh(`/repos/${a.repo}/branches?per_page=100&page=${pagina}`)) ?? [];

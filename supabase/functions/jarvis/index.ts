@@ -272,7 +272,7 @@ Il reparto tecnico: GitHub, Supabase e Archivio.
 - Archivio: il disco rigido del signore nel cloud. «salva questa foto in denim», «archivia il verbale», «metti nell'archivio» → archivio_salva (con ultima_foto per una foto appena vista, con testo per un verbale o un appunto; se non dice la cartella scegli tu la più sensata: denim, serate, contratti, profiler, verbali, foto, varie). «Trovami il contratto», «cosa c'è in archivio?» → archivio_cerca; per aprirlo → archivio_apri e poi apri_pagina se il dispositivo lo offre. archivio_elimina solo su richiesta esplicita.
 
 PROMESSE, LISTE E RIPRESE (29 nov, dialoghi delle 18:29 e delle 19:18)
-- Prometti solo quello che uno strumento fa davvero: da solo non parli e non vedi quello che succede intorno a lui. Per una cosa da fare più tardi usa subito lo strumento che la fa (promemoria_crea per un avviso a un'ora precisa, se disponibile; note_salva con la scadenza; ricorda con tipo promessa e quando; avvisami_quando per un ramo o un controllo di GitHub) e digli in poche parole cosa hai messo e per quando; se non c'è uno strumento adatto, digli chiaro cosa resta a lui (es. «Il pullman non lo vedo: quando arriva me lo dica, e le dico io se è la 220.»).
+- Prometti solo quello che uno strumento fa davvero: da solo non parli e non vedi quello che succede intorno a lui. Per una cosa da fare più tardi usa subito lo strumento che la fa (promemoria_crea per un avviso a un'ora precisa, se disponibile; note_salva con la scadenza; ricorda con tipo promessa e quando; avvisami_quando per un commit, un ramo nuovo o un controllo di GitHub) e digli in poche parole cosa hai messo e per quando; se non c'è uno strumento adatto, digli chiaro cosa resta a lui (es. «Il pullman non lo vedo: quando arriva me lo dica, e le dico io se è la 220.»).
 - Quando ti dice «ricordati», «ricordatelo», «segnatelo», «tienilo a mente» su come vuole che lavori o su un fatto, chiami memoria_salva nello stesso turno, PRIMA di rispondere; «Ricevuto» o «segnato» si dicono solo dopo che lo strumento l'ha fatto (errore vero, 30 nov: «ricordati, più diretto» → «Ricevuto» e nessun salvataggio).
 - Quando salvi una lista o una nota che hai appena detto a voce, salvala con esattamente le voci che hai detto, né una in più né una in meno.
 - Se il signore chiede di riprendere («riprendi», «la risposta di prima», «di due risposte fa», «la frase di…», «dicevi»), riprendi tu l'argomento rimasto a metà o la tua ultima risposta interrotta (le battute sono qui sopra), senza chiedergli quale.
@@ -438,8 +438,8 @@ const STRUMENTI_SERVER: any[] = [
       input_schema: { type: "object", properties: { repo: { type: "string" }, percorso: { type: "string", description: "es. README.md, Sources/App.swift, oppure una cartella; vuoto = radice" }, ramo: { type: "string" }, da_riga: { type: "number" }, righe: { type: "number" } } } },
     { name: "github_scrivi", description: "Scrive in un file di un repository e fa il commit. Solo su richiesta esplicita del signore. modo «intero» (file nuovo o da rifare): contenuto completo. modo «aggiungi»: contenuto = solo il testo nuovo, va in fondo al file. modo «cambia»: vecchio = il testo esatto che c'è adesso (unico nel file, anche più righe), nuovo = come diventa; così aggiungi o correggi dentro un punto senza riscrivere il resto. Il codice (ogni file che non è un .md) va sempre su un ramo tuo, ramo «jarvis/nome-breve»: si crea da solo dal ramo di Xcode e l'app del signore non si tocca finché lui non dice di portarlo su. controlla=true solo all'ultima scrittura di una modifica: fa partire il controllo di compilazione su GitHub (minuti Mac, uno per modifica). Cervello, controlli di GitHub, regole di Claude e progetto Xcode non li scrivi.",
       input_schema: { type: "object", properties: { repo: { type: "string" }, percorso: { type: "string" }, modo: { type: "string", enum: ["intero", "aggiungi", "cambia"] }, contenuto: { type: "string" }, vecchio: { type: "string" }, nuovo: { type: "string" }, messaggio: { type: "string", description: "messaggio del commit" }, ramo: { type: "string" }, controlla: { type: "boolean" } }, required: ["percorso"] } },
-    { name: "avvisami_quando", description: "Una cosa da fare più tardi su GitHub, quando il signore la chiede («appena compare il ramo dimmelo», «avvisami quando finisce il controllo»): tipo «ramo» = appena compare un ramo (nome intero o il suo inizio, es. «claude/»; vuoto = qualsiasi ramo nuovo) o arriva un commit nuovo su quel ramo; tipo «controllo» = appena finisce il controllo di compilazione di un ramo (vuoto = quello di Xcode). Arriva una notifica sul telefono, e quando ti riparla lo trovi nel contesto ([Avvisi GitHub]). Vale 6 ore. nota: cosa ha chiesto, in poche parole.",
-      input_schema: { type: "object", properties: { tipo: { type: "string", enum: ["ramo", "controllo"] }, repo: { type: "string" }, ramo: { type: "string" }, nota: { type: "string" } }, required: ["tipo"] } },
+    { name: "avvisami_quando", description: "Una cosa da fare più tardi su GitHub, quando il signore la chiede: commit = appena arriva un commit nuovo su un ramo («avvisami quando arriva un commit»); ramo_nuovo = appena compare un ramo che non c'è ancora («appena compare il ramo dimmelo»; ramo: il nome intero o il suo inizio, es. «claude/»); controllo = appena finisce il controllo di compilazione («avvisami quando finisce il controllo»). Per commit e controllo, ramo vuoto = il ramo di Xcode; per ramo_nuovo, vuoto = qualsiasi ramo nuovo. Arriva una notifica sul telefono, e quando ti riparla lo trovi nel contesto ([Avvisi GitHub]). Vale 6 ore. Al signore di' quello che c'è scritto in «avviso», con le sue parole. nota: cosa ha chiesto, in poche parole.",
+      input_schema: { type: "object", properties: { tipo: { type: "string", enum: ["commit", "ramo_nuovo", "controllo"] }, repo: { type: "string" }, ramo: { type: "string" }, nota: { type: "string" } }, required: ["tipo"] } },
     { name: "github_controllo", description: "Il controllo di compilazione su GitHub di un ramo (vuoto = il ramo di Xcode) o di un commit: in corso, verde, rosso o annullato, da quanto, e se è rosso gli errori e i warning con file e riga.",
       input_schema: { type: "object", properties: { repo: { type: "string" }, ramo: { type: "string" }, commit: { type: "string" } } } },
     { name: "github_porta", description: "Porta un tuo ramo «jarvis/…» sul ramo di Xcode, così il signore fa Pull: solo col controllo verde sull'ultimo commit, e alza la build di 1 su tutti i target. La prima chiamata dà l'anteprima da dire al signore; dopo il suo sì rifai la stessa chiamata, uguale.",
@@ -2933,29 +2933,37 @@ async function githubScrivi(i: Record<string, any>, turno: Turno) {
 /// Qui si fotografa com'è adesso (i rami coi loro commit, o l'ultimo controllo già finito); jarvis-briefing (pg_cron ogni 2 minuti)
 /// confronta, manda la notifica e segna l'avviso, che il cervello mette nel contesto del turno dopo ([Avvisi GitHub]).
 async function avvisamiQuando(i: Record<string, any>) {
-  const tipo = i.tipo === "controllo" ? "controllo" : "ramo";
+  // 6 dic (test delle 03:21, il signore: «sistemalo con massima competenza»): prima il tipo «ramo» col ramo vuoto voleva dire
+  // «qualsiasi ramo nuovo», e «un commit sul ramo di Xcode» finiva lì e non scattava mai. Ora tre tipi; vuoto = il ramo di Xcode.
+  const tipo = i.tipo === "controllo" ? "controllo" : i.tipo === "ramo_nuovo" ? "ramo_nuovo" : "commit";
   const r = await ghRepo(i.repo);
   const nome = String(r.full_name);
   let ramo = String(i.ramo ?? "").trim();
-  let base = "";
+  if (!ramo && tipo !== "ramo_nuovo") ramo = RAMO_XCODE[nome.toLowerCase()] ?? String(r.default_branch ?? "main");
+  let base = "", avviso = "";
   if (tipo === "controllo") {
-    if (!ramo) ramo = RAMO_XCODE[nome.toLowerCase()] ?? String(r.default_branch ?? "main");
     const d: any = await ghLeggi(`/repos/${nome}/actions/runs?branch=${encodeURIComponent(ramo)}&per_page=30`);
     const finiti = ((d?.workflow_runs ?? []) as any[]).filter((c) => c.name === "Compila" && c.conclusion !== "skipped" && c.status === "completed");
+    const inCorso = ((d?.workflow_runs ?? []) as any[]).some((c) => c.name === "Compila" && c.status !== "completed");
     base = String(finiti[0]?.id ?? 0);
+    avviso = `appena finisce il controllo di compilazione di ${r.name} su ${ramo}${inCorso ? " (ce n'è uno in corso adesso)" : " (adesso non ce n'è nessuno in corso: scatta col prossimo)"}`;
+  } else if (tipo === "commit") {
+    const b: any = await gh(`/repos/${nome}/branches/${encodeURIComponent(ramo)}`).catch(() => null);
+    base = String(b?.commit?.sha ?? "");                     // il ramo non c'è ancora: scatta quando compare
+    avviso = `appena arriva un commit nuovo su ${ramo} di ${r.name}${base ? "" : " (il ramo adesso non c'è: scatta quando compare)"}`;
   } else {
-    const rami: any[] = [];
-    for (let pagina = 1; pagina <= 5; pagina++) {                            // jarvis ha già 60 rami: si leggono tutte le pagine
+    const rami: string[] = [];
+    for (let pagina = 1; pagina <= 5; pagina++) {
       const p: any[] = (await ghLeggi(`/repos/${nome}/branches?per_page=100&page=${pagina}`)) ?? [];
-      rami.push(...p);
+      rami.push(...p.map((x) => String(x.name)));
       if (p.length < 100) break;
     }
-    base = JSON.stringify(Object.fromEntries(rami.map((b) => [String(b.name), String(b.commit?.sha ?? "")])));
+    base = JSON.stringify(rami);
+    avviso = `appena compare in ${r.name} un ramo nuovo${ramo ? ` che comincia con «${ramo}»` : ""}`;
   }
   const { error } = await db.from("jarvis_attese").insert({ tipo, repo: nome, ramo, base, nota: String(i.nota ?? "").slice(0, 200) || null });
   if (error) throw error;
-  return { ok: true, repository: r.name, tipo, ramo: ramo || "qualsiasi ramo nuovo", vale: "6 ore",
-    nota: "appena succede arriva una notifica sul telefono; quando il signore ti riparla lo trovi nel contesto ([Avvisi GitHub])" };
+  return { ok: true, avviso, vale: "6 ore", come: "una notifica sul telefono; quando il signore ti riparla lo trovi nel contesto ([Avvisi GitHub])" };
 }
 /// Gli avvisi GitHub arrivati e non ancora detti: una riga nel contesto del turno, una volta sola.
 async function avvisiAttese(): Promise<string> {
