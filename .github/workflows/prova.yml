@@ -57,18 +57,23 @@ jobs:
         if: contains(github.event.head_commit.message, '[tastiera]')
         run: |
           mkdir -p foto
-          for r in messaggi confidente; do
-            for v in 0 1 2 3 4 5 6 7; do
+          scatta() {   # nome: la foto, e una copia piccola nel registro (base64), leggibile anche senza scaricare l'artefatto
+            xcrun simctl io "$UDID" screenshot "foto/$1.png" > /dev/null
+            sips -s format jpeg -s formatOptions 45 -Z 640 "foto/$1.png" --out "foto/$1.jpg" > /dev/null 2>&1 || true
+            if [ -f "foto/$1.jpg" ]; then echo "IMG $1 $(base64 -i "foto/$1.jpg" | tr -d '\n')"; fi
+          }
+          prova() {   # sezione, varianti
+            r=$1; shift
+            for v in "$@"; do
               xcrun simctl terminate "$UDID" "$ID" 2>/dev/null || true
               xcrun simctl launch "$UDID" "$ID" -provaSezione "$r" -provaTastiera 1 -provaVariante "$v" > /dev/null
               sleep 10
-              xcrun simctl io "$UDID" screenshot "foto/tastiera_${r}_v${v}_0.png" > /dev/null
-              for k in 1 2 3 4 5 6 7 8; do
-                sleep 0.5
-                xcrun simctl io "$UDID" screenshot "foto/tastiera_${r}_v${v}_${k}.png" > /dev/null
-              done
+              scatta "tastiera_${r}_v${v}_0"
+              for k in 1 2 3 4 5; do sleep 0.8; scatta "tastiera_${r}_v${v}_${k}"; done
             done
-          done
+          }
+          prova messaggi 0 1 3 4 6 7
+          prova confidente 0 1 2 3 6 7
           ls foto | wc -l
 
       - name: Fotografa gli ologrammi
