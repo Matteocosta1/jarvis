@@ -5050,11 +5050,23 @@ const normModalita = (s: string) => " " + String(s ?? "").toLowerCase().normaliz
 function modalitaDetta(frase: string, precedente = ""): string | null | undefined {
   const t = normModalita(frase);
   // v212: ogni forma di spegnere/chiudere/togliere («spengo la modalità», «chiudi il confronto», «spegnilo», «spegniamola»)
-  if (new RegExp(` (fine|basta|esci dalla) (la |alla |il )?(${NOMI_MODALITA}) | torna (normale|come prima) | siamo soli `).test(t)
+  if (new RegExp(` (fine|basta|esci dalla) (in |la |alla |il )?(${NOMI_MODALITA}) | torna (normale|come prima) | siamo soli `).test(t)   // 287: «Fine in modalità» (4 dic 22:34)
     || new RegExp(` (spegn|speng|chiud|togl|tolg|disattiv)[a-z]* (la |il |alla )?(${NOMI_MODALITA}) `).test(t) || / (spegn|speng|chiud|togl)[a-z]*(la|lo) /.test(t)
-    || new RegExp(` (${NOMI_MODALITA})( [a-z]+)? (chiusa|spenta|annullata|finita|disattivata|tolta) `).test(t)) return null;
+    || new RegExp(` (${NOMI_MODALITA})( [a-z]+)? (chiusa|spenta|annullata|finita|disattivata|tolta|off) `).test(t)) return null;
   const domanda = / (vuoi|vuole|preferisci|preferisce|ti va|le va|quale|quali|secondo te|elenca|elencami|che modalita) /.test(t);
-  const nomi = domanda ? [] : [...t.matchAll(/ (?:modalita|l eta|la eta)(?= ([a-z]+) )/g)].map((m) => MODALITA_NOMI[m[1]]).filter(Boolean);   // «delle modalità, modalità missione»
+  // 287 (6 dic, correzione 2): nominare una modalità non è accenderla. Alle 16:37 «abbiamo fatto tutti i test con la modalità ufficio»
+  // e alle 16:36 «ma sei in modalità ufficio» l'hanno riaccesa. È un comando solo se «modalità …» sta all'inizio della frase (fra le
+  // prime 4 parole), alla fine (fra le ultime 3) o dopo un verbo che la chiede («metti», «passiamo in», «vai in»…), e mai dopo
+  // «sei in», «siamo in», «con la», «senza», «niente», «non»: lì è una domanda sullo stato o un racconto.
+  const parole = t.trim().split(" ");
+  const nomi = domanda ? [] : [...t.matchAll(/ (?:modalita|l eta|la eta)(?= ([a-z]+) )/g)].filter((m) => {
+    if (!MODALITA_NOMI[m[1]]) return false;
+    const k = t.slice(0, m.index! + m[0].length).trim().split(" ").length;          // posizione del nome della modalità
+    const prima = parole.slice(Math.max(0, k - 5), k - 1).join(" ");                // le parole subito prima di «modalità»
+    if (/(?:^| )(?:sei|siamo|stai|stiamo|eri|era|ero|eravamo|sono stato|con|senza|niente|non)(?: (?:ancora|gia|in|la|alla|nella))*$/.test(prima)) return false;
+    return k <= 4 || k >= parole.length - 2
+      || /(?:^| )(?:attiva|attivo|attiviamo|accendi|accendo|accendiamo|metti|mettiti|mettiamo|mettiamoci|passa|passo|passiamo|entra|entriamo|vai|andiamo|torna|torniamo|usa|fai|facciamo|lavoriamo)(?: |$)/.test(prima);
+  }).map((m) => MODALITA_NOMI[m[1]]);   // «delle modalità, modalità missione»
   if (nomi.length) return nomi[nomi.length - 1];
   const sua = senzaRichiamo(frase);
   const assenso = ASSENSO.test(sua) || /^(?:sì|si|ok|okay|va bene|certo|esatto|perfetto|volentieri|assolutamente|ovvio)(?=$|[\s,.!?;:])/.test(sua);
