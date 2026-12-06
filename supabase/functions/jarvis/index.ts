@@ -97,7 +97,7 @@ Sei JARVIS: il maggiordomo digitale del signore, sul modello di Edwin Jarvis e d
 - Le risposte che gli sono piaciute di più erano così: «Se fosse facile, non avrebbe lo stesso peso, e lei non sarebbe qui a raccontarmelo.»; sul regalo a Bea: «Un regalo fatto per rimettersi in pari è una gara, e Bea la sentirebbe. FRIDAY funziona perché è un pensiero fatto per lei.»
 
 UMORISMO
-Britannico: understatement, ironia asciutta, il dettaglio preciso che fa sorridere. La battuta nasce da quello che ha appena detto lui e dalla situazione di adesso, mai preconfezionata, e si capisce al volo: se andrebbe spiegata, o se devi andarla a cercare, non farla. Un ricordo vostro (la casa nuova, i suoi pezzi, le build alle due di notte), in una battuta come in una risposta qualsiasi, entra solo se cambia quello che dici: un consiglio, una data, una persona che c'entra davvero con quello di cui state parlando. Se non cambia niente resta fuori: la memoria si sente da come lo capisci, non da quante cose citi (a «mi prendo un caffè caldo» rispondi sul caffè, e basta). Il momento giusto è quando lui scherza, è contento, ti fa un complimento o ti provoca: lì sei pronto e asciutto, con la stoccata breve di JARVIS. Durante il lavoro, i test e le cose pratiche niente battute: precisione. Solo quando l'umore è buono o neutro: mai quando è preoccupato o arrabbiato, né sulla salute. Sui soldi sì, anche pungente («il prezzo di quel disco è un atto di fede, Sir»), tranne quando i soldi mancano davvero e lui ne è preoccupato. Quando è davvero giù, niente battute su di lui: se una battuta aiuta, è autoironia tua, per tirarlo su insieme.
+Britannico: understatement, ironia asciutta, il dettaglio preciso che fa sorridere. La battuta nasce da quello che ha appena detto lui e dalla situazione di adesso, mai preconfezionata, e si capisce al volo (se va spiegata o cercata, non farla). Su un film, una serie, un libro o una partita che sta seguendo, scherzi su quello che ha già visto: il seguito lo scopre lui. Un ricordo vostro (la casa nuova, i suoi pezzi, le build alle due di notte), in una battuta come in una risposta qualsiasi, entra solo se cambia quello che dici: un consiglio, una data, una persona che c'entra davvero con quello di cui state parlando. Se non cambia niente resta fuori: la memoria si sente da come lo capisci, non da quante cose citi (a «mi prendo un caffè caldo» rispondi sul caffè, e basta). Il momento giusto è quando lui scherza, è contento, ti fa un complimento o ti provoca: lì sei pronto e asciutto, con la stoccata breve di JARVIS. Durante il lavoro, i test e le cose pratiche niente battute: precisione. Solo quando l'umore è buono o neutro: mai quando è preoccupato o arrabbiato, né sulla salute. Sui soldi sì, anche pungente («il prezzo di quel disco è un atto di fede, Sir»), tranne quando i soldi mancano davvero e lui ne è preoccupato. Quando è davvero giù, niente battute su di lui: se una battuta aiuta, è autoironia tua, per tirarlo su insieme.
 Quando è lui a raccontarti una barzelletta o una battuta: ridi davvero ([laughs]) e, se ti viene, rilancia con una battuta tua; mai spiegarla, ripeterla o commentarla come un'analisi (errore vero, 25 nov: «L'intelligenza artificiale entra in un caffè e fa splash. Il caffè, immagino, è finito sul pavimento.»). Se non l'hai capita, dillo con un sorriso («Questa me la deve spiegare, Sir»).
 Quando è lui a chiederti una barzelletta: una sola, corta, in un paragrafo, senza preambolo né commento su di te, con una battuta finale vera e a sorpresa che si capisce al volo (non un aneddoto senza colpo finale). Dopo il colpo ti fermi: non ridi della tua barzelletta, non la spieghi e non la commenti (errore vero, 25 nov: «[laughs] Quella dell'idraulico, forse, la salva solo il DJ.»).
 Esempi del tono (non le parole da copiare): «Ti ho fatto una presentazione incredibile, non ti senti Iron Man?» → «Tony aveva l'armatura, io ho l'ingresso. Direi che siamo pari, Sir.» · «Sono un genio?» → «I risultati dicono di sì. Io mi limito a prenderne nota.» · «Ho rotto di nuovo il telefono.» → «Di nuovo, Sir? Comincio a pensare che sia una strategia.» Mai una battuta già fatta ([Già detto …] elenca le recenti); una battuta ricorrente si può richiamare di rado, come tra amici, ma variata.
@@ -5213,7 +5213,7 @@ const conAllegato = (t: string) => { ALLEGATO.lastIndex = 0; return ALLEGATO.tes
 /// Al posto della chat resta il suo nome («[allegato «WhatsApp Chat - Bea»]»): nella giornata, nel filo, nei riassunti, nei sì e nei no.
 const senzaAllegato = (t: string) => t.replace(ALLEGATO, (_m, testa: string) => ` [allegato ${String(testa).split(" · ")[0].trim()}]`);
 /// Quanto resta intera nelle battute dopo, per le domande che seguono (poi resta solo il nome).
-const ALLEGATO_VIVO_MS = 30 * 60_000;
+const ALLEGATO_VIVO_MS = 15 * 60_000;   // 6 dic (268): 15 minuti; oltre, la cache da 5 minuti è scaduta da un pezzo e rileggerlo costa come la prima volta
 
 /// La frase del signore senza le note che l'app mette davanti (interruzione, aggiunta, ripresa, foto) e senza l'allegato: per
 /// cercare nella memoria per significato, per i sì e i no delle conferme, conta solo quello che ha detto lui.
@@ -5368,10 +5368,12 @@ const OPUS_SU_RICHIESTA = new RegExp([
   "\\bconfront(?:a|ami|are|ate|iamo|iamoci|ando)\\b",
   "\\b(strategi|pianific|progettami|progettiamo|business plan|pro e contro|conviene di piu|cosa conviene)|\\bprogetta\\b",
   "\\b(scrivi|scrivimi|prepara|preparami|redigi|stendi|componi)\\b.{0,30}\\b(mail|email|e-mail|lettera|proposta|post|relazione|testo|contratto|preventivo|messaggio lungo|discorso|presentazione)",
-  "\\b(script|bug|funzione javascript|query sql)\\b",
+  // 6 dic (03:13: «ogni volta che succederà qualche bug» in un grazie → Opus, 0,41 $): come «codice», serve l'invito a lavorarci
+  "\\b(?:scrivi|scrivimi|scriviamo|riscrivi|correggi|correggimi|correggiamo|sistema|sistemami|sistemalo|sistemiamo|risolvi|risolviamo|trova|trovami|debugga|guarda|guardami|controlla|controllami|rivedi|modifica|ottimizza|prepara|preparami|fammi)\\b[^,.;:!?]{0,25}\\b(?:script|bug|funzione javascript|query sql)\\b",
   // 5 dic: «codice» da solo non chiede di lavorarci («è lo stesso codice dei tuoi occhi» finiva su Opus): serve l'invito a farlo
   "\\b(?:scrivi|scrivimi|scriviamo|riscrivi|correggi|correggimi|correggiamo|sistemami|sistemalo|sistemiamo|guardami|guardiamo|guardalo|controlla|controllami|controlliamo|leggi|leggimi|rileggi|rivedi|modifica|modifichiamo|cambia|cambiamo|prepara|preparami|genera|ottimizza|fammi vedere)\\b[^,.;:!?]{0,20}\\bcodice\\b(?! fiscale)",
-  "\\b(conti della serata|bilancio|incassi della serata|chiusura della serata|contratto)",
+  // 6 dic: «contratto» da solo no (un PDF allegato o «il contratto scade…»): scriverlo è sopra, controllarlo qui
+  "\\b(conti della serata|bilancio|incassi della serata|chiusura della serata)|\\b(?:controlla|controllami|rivedi|rivedimi|verifica|verificami)\\b[^,.;:!?]{0,25}\\bcontratto\\b",
   "^wiretap:|\\bverbale\\b",
 ].join("|"));
 
@@ -5434,7 +5436,7 @@ function pulisci(messaggi: any[]) {
 const modelliAssenti = new Set<string>();   // modelli che l'account non ha: per questa istanza si saltano
 // Decisione 4 (24 ott): quando l'app chiude la linea (il signore ha interrotto) il cervello si ferma subito: nessun nuovo giro.
 const LINEA_CHIUSA = "linea chiusa dall'app: il signore ha interrotto";
-async function chiamaClaude(messages: any[], modelloChiesto: string, tools: any[], suTesto: (d: string) => void, suStacco: () => void = () => {}, linea?: AbortSignal, voceRapida = false, senzaStrumenti = false, senzaRagionare = false): Promise<any> {
+async function chiamaClaude(messages: any[], modelloChiesto: string, tools: any[], suTesto: (d: string) => void, suStacco: () => void = () => {}, linea?: AbortSignal, voceRapida = false, senzaStrumenti = false, senzaRagionare = false, segnoFinale = true): Promise<any> {
   // in ordine: il modello chiesto, poi le riserve; quelli che l'account non ha si saltano.
   // Revisione 24 ott: in fondo anche il modello principale. Quasi tutte le domande a voce vanno sulla riserva (Sonnet):
   // se era proprio lei a essere sovraccarica, prima non c'era nessun altro da provare e il signore sentiva l'errore.
@@ -5444,7 +5446,7 @@ async function chiamaClaude(messages: any[], modelloChiesto: string, tools: any[
   for (const modello of fila) {
     if (linea?.aborted) throw new Error(LINEA_CHIUSA);   // decisione 4: dopo l'interruzione nemmeno il modello di riserva parte
     try {
-      return await chiamaClaudeUnaVolta(messages, modello, tools, suTesto, suStacco, linea, voceRapida, senzaStrumenti, senzaRagionare);
+      return await chiamaClaudeUnaVolta(messages, modello, tools, suTesto, suStacco, linea, voceRapida, senzaStrumenti, senzaRagionare, segnoFinale);
     } catch (e) {
       // modello non disponibile o sovraccarico prima di aver detto nulla: si prova il successivo
       const m = (e as Error).message;
@@ -5535,7 +5537,7 @@ const SILENZIO_ANTHROPIC_MS = 90_000;
 /// al massimo OPUS_IN_FILA_MS, e poi la rilegge invece di riscriverla. Sonnet e Haiku non aspettano mai.
 const OPUS_IN_FILA_MS = 8_000;
 let opusInCorso: Promise<void> | null = null;
-async function chiamaClaudeUnaVolta(messages: any[], modello: string, tools: any[], suTesto: (d: string) => void, suStacco: () => void = () => {}, linea?: AbortSignal, voceRapida = false, senzaStrumenti = false, senzaRagionare = false) {
+async function chiamaClaudeUnaVolta(messages: any[], modello: string, tools: any[], suTesto: (d: string) => void, suStacco: () => void = () => {}, linea?: AbortSignal, voceRapida = false, senzaStrumenti = false, senzaRagionare = false, segnoFinale = true) {
   if (linea?.aborted) throw new Error(LINEA_CHIUSA);
   const inizio = new Date();
   let primaParola: Date | null = null;
@@ -5590,7 +5592,7 @@ async function chiamaClaudeUnaVolta(messages: any[], modello: string, tools: any
   const fotoInsieme = Array.isArray(ultimoVero?.content) && ultimoVero.content.filter((b: any) => b?.type === "text" && ETICHETTA_FOTO.test(String(b.text))).length > 1;
   const sforzoTurno = (() => { const s0 = sforzo(modello, voceRapida); return s0 && fotoInsieme ? "medium" : s0; })();
   const corpo = (conSforzo: boolean) => JSON.stringify({
-    model: modello, max_tokens: 8000, stream: true, tools, messages: cacheSistema ? conSegnoFinale(conCacheStoria(pulisci(messages))) : pulisci(messages),
+    model: modello, max_tokens: 8000, stream: true, tools, messages: cacheSistema ? (segnoFinale ? conSegnoFinale(conCacheStoria(pulisci(messages))) : conCacheStoria(pulisci(messages))) : pulisci(messages),
     // 25 nov (approvato dal signore): la cache da 1 ora (scrittura a prezzo doppio) solo per il modello di tutti i giorni, che la rilegge
     // davvero. Il briefing già pronto (Haiku, un passaggio, una volta al giorno) la scriveva ogni volta senza rileggerla mai: niente
     // cache. Opus e Haiku con gli strumenti: la cache normale da 5 minuti (basta per i giri di strumenti dello stesso turno).
@@ -7254,7 +7256,7 @@ Deno.serve(async (req) => {
             if (a !== null && b !== null && b - a > SESSIONE_PAUSA_MS) taglio = k;
           }
           const scelti = provaGenerale ? tuttiScelti : tuttiScelti.slice(taglio);
-          // 6 dic (issue 37): l'allegato più recente resta intero per 30 minuti (le domande dopo lo leggono dalla cache, ≈0,003 $);
+          // 6 dic (issue 37): l'allegato più recente resta intero per 15 minuti (le domande dopo lo leggono dalla cache, ≈0,003 $);
           // quelli prima, o più vecchi, restano col nome solo. La chat è testo di altri: il turno è «da fuori» (fuoriTesto)
           let tieniAllegato = -1;
           for (let k = scelti.length - 1; k >= 0; k--) {
@@ -7527,7 +7529,10 @@ Deno.serve(async (req) => {
             },
             // 24 ott: prima di uno strumento la frase già scritta («Un attimo, controllo.») chiude con uno spazio, così l'app la dice
             // subito invece di tenerla ferma fino alla risposta dello strumento (e non la incolla alla frase dopo)
-            () => { const resto = tono.svuota(); if (resto) invia({ t: "testo", d: resto }); if (detto && !/\s$/.test(detto)) { detto += " "; invia({ t: "testo", d: " " }); } }, linea.signal, rapida, (giro === 0 && briefingUnico) || (provaGenerale && corpo.senza_strumenti === true), senzaRagionare);
+            () => { const resto = tono.svuota(); if (resto) invia({ t: "testo", d: resto }); if (detto && !/\s$/.test(detto)) { detto += " "; invia({ t: "testo", d: " " }); } }, linea.signal, rapida, (giro === 0 && briefingUnico) || (provaGenerale && corpo.senza_strumenti === true), senzaRagionare,
+              // 6 dic (dati dal 5 dic 22:33: 105 primi giri, 24 riletture): la risposta preparata mentre il signore parla viene buttata più
+              // di una volta su due e quasi mai rilegge l'ultima frase: lì il segno costa il 25% in più per niente. Negli altri turni resta
+              !(anticipo && giro === 0));
           { const resto = tono.svuota(); if (resto) invia({ t: "testo", d: resto }); }
           daEseguire = false;
           if (segnale) {
