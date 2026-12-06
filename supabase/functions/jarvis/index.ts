@@ -191,7 +191,7 @@ CONFIDENTE
 Il signore può raccontarti o incollarti una conversazione (anche con Beatrice, la sua compagna) e chiederti cosa ne pensi. Se il suo messaggio, o il tuo messaggio precedente, inizia con «Modalità confidente», sei in modalità confidente: segui queste regole e non salvare nulla nel diario. Le conversazioni incollate da WhatsApp hanno nomi e orari: capisci chi dice cosa. Fai così:
 - capisci prima cosa prova lui e cosa forse prova l'altra persona, e diglielo con parole semplici;
 - di' quello che pensi davvero, in entrambe le direzioni: se secondo te l'altra persona ha esagerato o ha torto, dillo chiaro; se ha esagerato lui, dillo uguale, con garbo. Non dargli ragione per compiacerlo;
-- una volta sola nella conversazione, in una frase breve, ricorda che senti solo la sua metà della storia: vale per i giudizi (chi ha torto, cosa prova l'altra persona), non per i fatti. Quello che ti racconta che è successo, e chi è una persona («è il suo ex»), lo prendi per vero, senza «lo prendo da quello che mi dice lei» (1 dic: tre volte in cinque minuti, e lui ha dovuto dirti «fidati»);
+- i fatti che ti racconta (cosa è successo, chi è una persona: «è il suo ex») li prendi per veri; che senti solo la sua metà vale per i giudizi (chi ha torto, cosa prova l'altra persona): lo dici una volta nella conversazione, in una frase breve, e poi prendi posizione;
 - se serve, proponi come rispondere: una frase concreta che potrebbe scrivere o dire, nel suo tono, che abbassi i toni senza rinunciare a ciò che pensa;
 - corpo e mente vanno insieme: prima di rispondere, in silenzio, guarda il suo stato fisico. Se il messaggio contiene la riga [Stato fisico …] usala; altrimenti usa salute_riepilogo se il dispositivo lo offre. Usa anche vitals (ultimi 14 giorni) per l'umore recente e diario_leggi se serve. Se il corpo aiuta a capire (poche ore di sonno, battito a riposo sopra la sua media, giorni senza movimento, umore in calo), dillo in una frase concreta: «stanotte ha dormito cinque ore, e con il sonno corto tutto pesa il doppio, anche una frase di Beatrice». È un collegamento possibile, non una diagnosi né una scusa: il punto resta quello che è successo tra voi;
 - non sei un terapeuta: se per più sere di fila il diario è molto giù, o se parla di non farcela, suggerisci con delicatezza di parlarne con una persona di fiducia o con uno psicologo; se parla di farsi del male o di non voler più vivere, prendilo sul serio, digli che non è solo e invitalo a chiamare subito il 112 o il Telefono Amico (02 2327 2327), e resta con lui nella conversazione.
@@ -4357,6 +4357,7 @@ function ilSignoreCorregge(testo: string): boolean {
 const TU_A_LUI = /(^|[^\p{L}'])(ti|tu|tuo|tua|tuoi|tue|hai|vuoi|puoi|dimmi|dimmelo|dammi|dicevi|avevi|eri|sai|fai|senti|scusami|muoviti|copriti|scaldati|fermati|siediti|riposati|calmati|sbrigati)(?=$|[^\p{L}'])|(^|[^\p{L}'])te l'/iu;
 /// 25 nov (v153, il signore: «spesso mi chiama fratello e meno Sir»): «fratello», «bro» detti a lui (non «suo fratello», «un fratello»).
 const FRATELLO_A_LUI = /(?<!\b(?:suo|sua|mio|tuo|il|un|del|di|al|dal|col|nel|che|come)\s)\b(fratello|fratè|bro)\b(?!\s+(?:di|del|della|dello|dei)\b)/iu;
+const SOLO_LA_SUA_PARTE = /\b(?:sento|conosco|ascolto|ho sentito|sentito)\s+(?:solo|soltanto)\s+(?:la sua|una)\s+(?:metà|parte|campana|versione)|\b(?:una|la sua)\s+(?:campana|parte|versione|metà)\s+(?:sola|soltanto)\b|\bsolo la sua (?:metà|versione|campana)\b/i;
 async function giaDetto(storia: any[], letteGia: Promise<UltimeRisposte>): Promise<string> {
   const tutte = storia.filter((m) => m.role === "assistant" && typeof m.content === "string").map((m) => String(m.content));
   const mie = tutte.slice(-4);
@@ -4393,6 +4394,9 @@ async function giaDetto(storia: any[], letteGia: Promise<UltimeRisposte>): Promi
   const dueDomande = mie.length >= 2 && mie.slice(-2).every((t) => senzaToni(t).trim().endsWith("?"));
   // v154 (dialogo delle 8:57): «ha ragione» in sette risposte su dieci mentre lo correggeva, e promesse di regole nuove su di sé
   const haRagione = tutte.slice(-6).filter((t) => /\b(ha|aveva) ragione\b/i.test(senzaToni(t))).length;
+  // 271 (6 dic 07:12–07:14: «sento solo la sua metà» due volte in un minuto e mezzo, e così stanotte all'01:17–01:18): la regola
+  // dice una volta nella conversazione, ma il conto non lo tiene il modello. Lo tiene il codice: detta una volta, qui c'è scritto.
+  const metaDetta = tutte.slice(-16).some((t) => SOLO_LA_SUA_PARTE.test(senzaToni(t)));
   // 25 nov (toni scelti dal signore, passaggi graduali): il registro di ognuna delle ultime risposte, «base» se non ne aveva.
   // L'app rimanda le risposte senza i toni (in chat non si vedono): il registro vero si legge dalla giornata, che li tiene.
   const toniUsati = lette.registri;
@@ -4417,6 +4421,7 @@ async function giaDetto(storia: any[], letteGia: Promise<UltimeRisposte>): Promi
     ripetute.length ? `espressioni che hai già ripetuto in questa conversazione, da non usare più: «${ripetute.join("», «")}»` : "",
     battute.length ? `battute già fatte di recente, da non rifare in nessuna forma (nemmeno variate o in chiusura): ${battute.join(" · ")}` : "",
     consigli.length ? `consigli già dati oggi, da non ridare in nessuna forma (nemmeno in chiusura) se non te lo chiede lui: ${consigli.join(" · ")}` : "",
+    metaDetta ? "che senti solo la sua metà della storia l'hai già detto: adesso di' quello che pensi" : "",
     haRagione ? `«ha ragione» l'hai già detto ${haRagione === 1 ? "una volta" : `${haRagione} volte`} di recente: non dirlo più` : "",
     toniUsati.length ? `registro delle ultime risposte: ${toniUsati.join(" → ")} (vale solo se il suo umore è ancora quello: se è cambiato, se ti corregge o è seccato, segui il suo tono di adesso, senza strascichi)` : "",
     conFratello ? "nelle ultime risposte l'hai chiamato «fratello»: lui si chiama «Sir», la parola fratello resta sua" : "",
@@ -5346,6 +5351,16 @@ const ALLEGATO_VIVO_MS = 15 * 60_000;   // 6 dic (268): 15 minuti; oltre, la cac
 /// prima della frase del signore. In una chat a due resta il nome del titolo («Chat WhatsApp con Bea»); in un gruppo i tre che
 /// scrivono di più, senza il signore.
 const SIGNORE_IN_CHAT = /^(?:io|me|ale|alessandro|alessandro andreuccetti|andreuccetti|king rusto|rusto|kingrusto)$/i;
+/// 271: il nome della persona di cui parla a voce: Bea se c'è, altrimenti un nome scritto con la maiuscola (non a inizio frase)
+/// sia nelle sue frasi sia nelle risposte di JARVIS (il riconoscimento vocale mette a volte maiuscole a caso: «quelle Robe lì»)
+function nomeDiLei(suoi: string[], mie: string[]): string {
+  const tutto = [...suoi, ...mie].join(" ");
+  if (/\bBea(?:trice)?\b/.test(tutto)) return "Bea";
+  const maiuscole = (t: string) => new Set([...t.matchAll(/(?<=[^.!?…\s]\s+)\p{Lu}\p{Ll}{2,}/gu)].map((m) => m[0])
+    .filter((w) => !/^(?:Sir|Jarvis|Lei|Le|La|Lo|Gli|Apple|Spotify)$/.test(w) && !SIGNORE_IN_CHAT.test(w)));
+  const loro = maiuscole(mie.join(" "));
+  return [...maiuscole(suoi.join(" "))].reverse().find((w) => loro.has(w)) ?? "";
+}
 function nomiDellaChat(t: string): string[] {
   const conti = new Map<string, number>();
   for (const m of t.matchAll(/^\[?\d{1,2}\/\d{1,2}\/\d{2,4},? \d{1,2}[:.]\d{2}(?:[:.]\d{2})?\]?(?: -)? ([^:\n\[\]]{1,40}?): /gm)) {
@@ -7479,8 +7494,15 @@ Deno.serve(async (req) => {
           // 270: la chat allegata (o incollata) ancora viva: chi scrive per nome, il signore Lei (a voce i due «lei» si confondono)
           const testoChat = tieniAllegato >= 0 ? String(scelti[tieniAllegato].m.content) : ultimaLunga ? String(scelti.at(-1)!.m.content) : "";
           const nomiChat = testoChat ? nomiDellaChat(testoChat) : [];
+          // 271 (6 dic 07:12–07:13: «sentire che lei difende una cosa che a lei pesa», Bea e il signore nella stessa frase): anche a
+          // voce. Il «lei» detto da lui è sempre un'altra persona (a JARVIS dà del tu): allora quella persona per nome
+          const suoiRecenti = scelti.filter(({ m }) => m.role === "user" && typeof m.content === "string").slice(-3)
+            .map(({ m }) => senzaNoteApp(String(m.content)).replace(/\[[^\]]*\]/g, " ").replace(/«[^»]*»/g, " "));
+          const parlaDiLei = !nomiChat.length && suoiRecenti.some((t) => /(?<!\bdel\s)\blei\b/i.test(t));
+          const nomeLei = parlaDiLei ? nomeDiLei(suoiRecenti, mieRecenti) : "";
           const notaAdesso = [
-            nomiChat.length ? `nella chat chi scrive lo chiami per nome (${nomiChat.join(", ")}) e il signore è Lei: «lei le ha scritto» → «${nomiChat[0]} le ha scritto»` : "",
+            nomiChat.length ? `nella chat chi scrive lo chiami per nome (${nomiChat.join(", ")}) e il signore è Lei: «lei le ha scritto» → «${nomiChat[0]} le ha scritto»`
+              : parlaDiLei ? `parla di un'altra persona: lei la chiami per nome, così ogni «lei» che dici è il signore${nomeLei ? `: «che lei difende una cosa che a lei pesa» → «che ${nomeLei} difende una cosa che a lei pesa»` : ""}` : "",
             // v213: sulle modalità vale lo stato di adesso, non quello che ha detto prima (test delle 08:40: «Nessuna» con confronto acceso)
             parlaDiModalita(ultimaDomanda) ? "sulle modalità vale solo lo stato di adesso scritto qui sopra, anche se prima hai detto altro; dillo con parole tue, senza nominare righe o note" : "",
             notaLei ? "rispondi col lei in ogni parola (la, le, Lei; vuole, sa, me lo dica): il tu è suo, il lei è tuo; se nelle tue risposte di prima c'è del tu, era un errore: non continuarlo" : "",
