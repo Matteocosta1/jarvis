@@ -73,8 +73,8 @@ jobs:
               for k in 1 2 3 4 5; do sleep 0.8; scatta "tastiera_${r}_v${v}_${k}"; done
             done
           }
-          prova confidente 0 8
-          prova messaggi 0 8
+          prova confidente 0
+          prova messaggi 0
           ls foto | wc -l
 
       - name: Fotografa gli ologrammi

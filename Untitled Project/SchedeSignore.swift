@@ -112,7 +112,7 @@ struct CorniceScheda<Contenuto: View>: View {
             .onReceive(NotificationCenter.default.publisher(for: UIResponder.keyboardWillHideNotification)) { _ in tastieraAperta = false }
             // 12 nov: un campo da scrivere toccato (CampoInAlto.porta) sale in cima alla pagina, appena la tastiera ha fatto posto
             .onReceive(NotificationCenter.default.publisher(for: .jarvisCampoInAlto)) { n in
-                guard mostrato, !ProvaTastiera.senzaScorrere, let id = n.userInfo?["id"] as? String else { return }
+                guard mostrato, let id = n.userInfo?["id"] as? String else { return }
                 Task { @MainActor in
                     try? await Task.sleep(for: .milliseconds(350))
                     withAnimation(.timingCurve(0.32, 0.72, 0, 1, duration: 0.32)) { lettore.scrollTo(id, anchor: .top) }

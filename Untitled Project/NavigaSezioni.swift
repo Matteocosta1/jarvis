@@ -405,7 +405,6 @@ struct StratoSezioniVista<Vista: View>: View {
         let p = posa(v)
         let web = v.sezione.paginaWeb
         vista(v)
-                .ignoresSafeArea(ProvaTastiera.paginaFerma ? .keyboard : [], edges: .bottom)   // banco tastiera (6 dic)
                 // 8 nov notte (il signore, video 21:57: «stacco e discrepanza sui colori… deve sembrare un'unica scheda»): niente più
                 // «cappello» sopra la pagina (uno sfondo in più, con i quadretti sfasati e il chiarore che ripartiva sotto l'ora). Lo
                 // sfondo del foglio è uno solo, dal bordo alto dello schermo, e lo disegna la sezione stessa (SfondoAncorato, in

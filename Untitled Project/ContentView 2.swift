@@ -180,7 +180,6 @@ struct ContentView: View {
             }
             .overlay {                                          // -provaBanco costi: il banco degli ologrammi coi dati del mockup
                 if let b = UserDefaults.standard.string(forKey: "provaBanco") { BancoProveOlo(sezione: b) }
-                if UserDefaults.standard.bool(forKey: "provaTastiera") { EtichettaMisure().allowsHitTesting(false) }
             }
             #endif
             .onChange(of: jarvis.chiudiChiesto) { _, si in       // «Jarvis, chiudi» / «torna»: si torna alla schermata principale
@@ -362,9 +361,8 @@ struct ContentView: View {
                     // ~10 punti e ridiscendevano in 0,2 s. Lo spazio si accorcia subito (sale la tastiera) ma il reattore grande lascia
                     // il posto un attimo dopo: per quell'attimo il contenuto è più alto dello spazio e iOS lo centrava, spingendo su la
                     // testata. Ancorato in alto, la testata resta ferma (l'eccedenza va in basso, dietro la tastiera che sale).
-                    .frame(maxWidth: .infinity, maxHeight: ProvaTastiera.tettoAltezza ? g.size.height : .infinity, alignment: .top)
-                    .misuraProva("1 schermata")
-                    .ignoresSafeArea(ProvaTastiera.schermataFerma && pilaCopre ? .keyboard : [], edges: .bottom)   // banco tastiera (6 dic)
+                    // 14.0 (20) (video del signore 21:44 / 22:17 / 22:19, banco nel simulatore 6 dic): mai più alta dello spazio, vedi tendina(_:)
+                    .frame(maxWidth: .infinity, maxHeight: g.size.height, alignment: .top)
                     // build 23: il reattore sopra la schermata, nel suo posto grande o in quello piccolo (vola dall'uno all'altro)
                     .overlayPreferenceValue(PostiReattore.self) { posti in reattoreVolante(posti) }
                     .overlayPreferenceValue(PostiTesta.self) { posti in ologrammiAvvio(posti) }   // 20 nov: avvio SINGOLO, sopra il reattore
@@ -420,28 +418,22 @@ struct ContentView: View {
                              tendina: tendinaAperta || tendinaTrascina != 0,
                              apri: { id in portaDavanti(id) },
                              chiudi: { id in chiudiDietro(id) })
-                    .misuraProva("3 pagine")
                     .zIndex(9)
                 // 26 ott sera (video del signore 21:58: alla chiusura di Studio e Social quasi un secondo di nero): STUDIO e SOCIAL
                 // non sono più una schermata di iOS ma uno strato qui sopra JARVIS (StratoPagina, in PaginaPiena.swift): salgono e
                 // scendono come le altre schede e JARVIS sotto resta sempre disegnato. Sopra tutto, anche la tendina (19-20).
                 // MARK XI: le sezioni, nel contenitore (davanti una, dietro le altre vive)
                 strato
-                    .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: ProvaTastiera.variante == 5 ? .top : .center)   // banco tastiera (6 dic)
-                    .misuraProva("4 sezioni")
                     .zIndex(25)
                 // 12.0 (16): i widget FILO («mostrami…», «fissalo»), in alto a destra sopra le sezioni
                 StratoFilo(daParte: mostraSistemi || tendinaAperta || tendinaTrascina != 0,   // 13.1: col menu SISTEMI e i PROTOCOLLI si fa da parte
                            suSezione: pila.davanti != nil)                                 // 13.1: sopra una sezione, vetro con la trasparenza dinamica
-                    .misuraProva("5 filo")
                     .zIndex(26)
                 // MARK XI: Studio e Social stanno nel contenitore come le altre sezioni (la pagina web resta viva dietro)
             }
             .environment(\.jarvisCoperto, pilaCopre)
-            .misuraProva("6 insieme")
 
             .frame(width: g.size.width, height: g.size.height)
-            .misuraProva("7 cornice")
             // 26 ott notte (foto del signore 23:29, «menu a tendina inutile»): tolto il blocco dello swipe di iOS dall'alto: con il
             // blocco iOS mostrava sempre la sua linguetta grigia sotto la Dynamic Island. I PROTOCOLLI si aprono tirando giù da titolo,
             // reattore e testi, come prima.
@@ -1335,8 +1327,13 @@ struct ContentView: View {
                         else { withAnimation(ContentView.curvaTendina) { tendinaTrascina = 0 } }
                     }
             )
-            .frame(maxHeight: ProvaTastiera.tettoAltezza ? g.size.height : .infinity, alignment: .top)
-            .misuraProva("2 tendina")
+            // 14.0 (20) (il signore, video 21:44 / 22:17 / 22:19: «quando clicco sulla tastiera sale su e va a confondersi con le
+            // scritte», in Confidente e Messaggi; trovato col banco nel simulatore, 6 dic): con «maxHeight: .infinity» la tendina, anche
+            // chiusa, diceva alla schermata di essere alta quanto è (≈ 600 punti). Con la tastiera su lo spazio è più basso: la schermata
+            // diventava più alta della cornice e iOS la centrava, spingendo in su TUTTO (sezioni, testata e «Chiudi» sotto l'ora).
+            // Col tetto all'altezza dello spazio la tendina non allarga più la schermata (quello che avanza resta sotto, dietro la
+            // tastiera), e la pagina resta ferma: sale solo il campo, dentro la pagina, sotto la sua testata.
+            .frame(maxHeight: g.size.height, alignment: .top)
             .ignoresSafeArea(edges: .top)
             .ignoresSafeArea(.keyboard)
             .opacity(quanto > 0 ? 1 : 0)                       // chiusa del tutto: nemmeno l'ombra sotto la barra di stato
