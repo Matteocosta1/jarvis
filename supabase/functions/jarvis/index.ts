@@ -3745,6 +3745,62 @@ async function avvisoCredito(): Promise<string> {
   } catch { return ""; }
 }
 
+// ───────── 271 · La cache tenuta calda (il signore, 6 dic: «procedi») ─────────
+// Dopo più di un'ora di silenzio la cache delle istruzioni e degli strumenti scade e la prima frase la riscrive da capo (≈69.000
+// token, ≈0,28 $; 25 volte in 6 giorni e mezzo, tutte su iPhone). Il giro programmato del database chiama qui ogni 5 minuti: se
+// da 45 minuti non c'è stata una chiamata a Sonnet, una richiesta con max_tokens 0 (il pre-riscaldamento indicato da Anthropic)
+// rilegge istruzioni e strumenti dell'iPhone e ne rinnova la durata: ≈0,007 $, nessuna risposta generata. Deve coincidere con le
+// chiamate vere: stessi strumenti (gli ultimi mandati dall'iPhone), stesse istruzioni con lo stesso segno, stesso sforzo.
+// Protezione: se due riscaldi di fila riscrivono invece di rileggere (la lettura non rinnova l'ora), per quel giorno si ferma.
+const RISCALDO_DOPO_MS = 45 * 60_000;
+let firmaStrumentiIphone = "";
+function ricordaStrumentiIphone(nomi: string[], descritti: any[]) {
+  const valore = { nomi: [...new Set(nomi)].sort(), descritti };
+  const firma = JSON.stringify(valore);
+  if (firma === firmaStrumentiIphone) return;
+  firmaStrumentiIphone = firma;
+  inSottofondo(db.from("jarvis_cache").upsert({ chiave: "strumenti_iphone", valore, aggiornato: new Date().toISOString() }).then(() => {}, () => {}));
+}
+async function riscaldaCache(forza = false) {
+  const modello = MODELLO_RISERVA;   // Sonnet: quasi tutte le frasi
+  const oggi = oggiRoma();
+  const [{ data: fermo }, { data: ultima }, { data: st }] = await Promise.all([
+    db.from("jarvis_cache").select("valore").eq("chiave", "riscaldo_fermo").maybeSingle(),
+    db.from("jarvis_consumi").select("creato, esito").eq("servizio", "claude").eq("modello", modello).order("creato", { ascending: false }).limit(1).maybeSingle(),
+    db.from("jarvis_cache").select("valore").eq("chiave", "strumenti_iphone").maybeSingle(),
+  ]);
+  if (!forza && fermo?.valore?.giorno === oggi) return { fatto: false, motivo: "fermo per oggi (due riscaldi di fila hanno riscritto)" };
+  if (!forza && ultima && Date.now() - Date.parse(String(ultima.creato)) < RISCALDO_DOPO_MS) return { fatto: false, motivo: "ancora calda" };
+  if (!Array.isArray(st?.valore?.nomi)) return { fatto: false, motivo: "strumenti dell'iPhone non ancora ricevuti" };
+  const { tools } = strumentiPer(st.valore.nomi.map(String), Array.isArray(st.valore.descritti) ? st.valore.descritti : []);
+  const sf = sforzo(modello);
+  const r = await fetch("https://api.anthropic.com/v1/messages", {
+    method: "POST", signal: AbortSignal.timeout(30_000),
+    headers: { "content-type": "application/json", "x-api-key": Deno.env.get("ANTHROPIC_API_KEY") ?? "", "anthropic-version": "2023-06-01" },
+    body: JSON.stringify({
+      model: modello, max_tokens: 0, tools,
+      system: [{ type: "text", text: SISTEMA + SISTEMA_TONI, cache_control: { type: "ephemeral", ttl: "1h" } }],
+      messages: [{ role: "user", content: "riscaldo" }],
+      ...(sf ? { output_config: { effort: sf } } : {}),
+    }),
+  });
+  const d: any = await r.json().catch(() => ({}));
+  if (!r.ok) {
+    console.log(`riscaldo: Anthropic ${r.status} ${JSON.stringify(d).slice(0, 200)}`);
+    return { fatto: false, motivo: `Anthropic ${r.status}: ${String(d?.error?.message ?? "").slice(0, 160)}` };
+  }
+  const u = d.usage ?? {};
+  const letti = num(u.cache_read_input_tokens), scritti = num(u.cache_creation_input_tokens);
+  const esito = scritti > 1000 ? "riscaldo_scritto" : "riscaldo";
+  // nei consumi come le altre chiamate (così entra nella sezione Costi), con l'esito che lo distingue
+  await db.from("jarvis_consumi").insert({ servizio: "claude", modello, esito, token_in: num(u.input_tokens), token_cache: letti, token_cache_scrittura: scritti, token_out: num(u.output_tokens) });
+  if (esito === "riscaldo_scritto" && ultima?.esito === "riscaldo_scritto") {
+    await db.from("jarvis_cache").upsert({ chiave: "riscaldo_fermo", valore: { giorno: oggi }, aggiornato: new Date().toISOString() });
+    return { fatto: true, letti, scritti, fermo: true };
+  }
+  return { fatto: true, letti, scritti };
+}
+
 // ───────── Pulsazione: le richieste al cervello nell'ultima ora, minuto per minuto ─────────
 async function pulsazione() {
   const da = new Date(Date.now() - 60 * 60_000);
@@ -6836,6 +6892,7 @@ Deno.serve(async (req) => {
   const arrivo = Date.now();   // 24 ott: da qui si misura il turno (prima parola e totale)
   if (req.method !== "POST") return json({ errore: "metodo non ammesso" }, 405);
   const segreto = Deno.env.get("JARVIS_TOKEN") ?? "";
+  let soloRiscaldo = false;   // 271: chiamata dal giro programmato del database
   if (!segreto || !uguali(req.headers.get("x-jarvis-token") ?? "", segreto)) {
     // collaudo: un codice usa-e-getta della tabella jarvis_deploy_codici (come jarvis-deploy), valido per una sola richiesta.
     // Lo crea solo chi ha già le chiavi del database: serve a provare il cervello vero prima di consegnarlo al signore.
@@ -6845,12 +6902,22 @@ Deno.serve(async (req) => {
       const { data } = await db.from("jarvis_deploy_codici").delete().eq("codice", codice).gt("scade", new Date().toISOString()).select("codice");
       ok = (data?.length ?? 0) > 0;
     }
-    if (!ok) return json({ errore: "parola d'ordine errata" }, 401);
+    // 271: il giro programmato del database (pg_cron, con la chiave interna) può chiedere solo il riscaldo della cache
+    if (!ok) {
+      const interna = req.headers.get("x-chiave-interna") ?? "";
+      const { data } = interna ? await db.rpc("verifica_chiave_interna", { p: interna }) : { data: false };
+      if (data !== true) return json({ errore: "parola d'ordine errata" }, 401);
+      soloRiscaldo = true;
+    }
   }
 
   const ipChiamante = (req.headers.get("cf-connecting-ip") ?? req.headers.get("x-real-ip") ?? req.headers.get("x-forwarded-for") ?? "").split(",")[0].trim();
   let corpo: any;
   try { corpo = await req.json(); } catch { return json({ errore: "richiesta non valida" }, 400); }
+  if (corpo?.riscalda === true) {                                                           // 271: la cache tenuta calda
+    try { return json(await riscaldaCache(!soloRiscaldo && corpo.forza === true)); } catch (e) { return json({ errore: (e as Error).message }, 500); }
+  }
+  if (soloRiscaldo) return json({ errore: "parola d'ordine errata" }, 401);
   if (typeof corpo?.voce === "string") return await voceTts(corpo.voce, corpo.id_voce, corpo.flusso === true, corpo.prima);   // una frase da dire con la voce di JARVIS
   if (typeof corpo?.trascrivi === "string") return await trascriviVeloce(corpo.trascrivi);                      // Mac: la frase detta, da audio a testo
   if (Array.isArray(corpo?.voce_prova)) return json(await provaToni(corpo.voce_prova, corpo.id_voce));   // 25 nov: prova d'ascolto dei toni (collaudo)
@@ -7142,6 +7209,8 @@ Deno.serve(async (req) => {
   };
   const segnaEsito = (esito: unknown) => { if (richiestaValida) db.from("jarvis_richieste").update({ esito }).eq("id", numeroRichiesta).then(() => {}, () => {}); };
   const { tools, client } = strumentiPer(Array.isArray(corpo.strumenti_client) ? corpo.strumenti_client.map(String) : [], strumentiDescritti(corpo.strumenti_client_def));
+  // 271: gli strumenti dell'iPhone (nomi e descrizioni mandate dall'app) restano da parte per il riscaldo della cache
+  if (dispositivo === "iphone" && !provaGenerale && Array.isArray(corpo.strumenti_client)) ricordaStrumentiIphone(corpo.strumenti_client.map(String), strumentiDescritti(corpo.strumenti_client_def));
   // 13 nov: la Salute letta dal dispositivo mentre il signore parlava (se è arrivata ed è fresca)
   const saluteQui = salutePronta(corpo.salute_pronta);
   /// Uno strumento di Salute a cui si risponde da qui, con i dati arrivati: il dispositivo li ha appena letti (nil: va chiesto a lui).
