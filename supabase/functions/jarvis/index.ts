@@ -3827,7 +3827,7 @@ async function riscaldaCache(forza = false) {
   const esito = scritti > 1000 ? "riscaldo_scritto" : "riscaldo";
   // nei consumi come le altre chiamate (così entra nella sezione Costi), con l'esito che lo distingue
   await db.from("jarvis_consumi").insert({ servizio: "claude", modello, esito, token_in: num(u.input_tokens), token_cache: letti, token_cache_scrittura: scritti, token_out: num(u.output_tokens),
-    app: misuraCache(tools, partita, { sforzo: sf ?? null }) });   // 285: la stessa impronta delle chiamate vere
+    app: misuraCache(tools, partita, { sforzo: sf ?? null, ...(u.cache_creation ? { scritti_5m: num(u.cache_creation.ephemeral_5m_input_tokens), scritti_1h: num(u.cache_creation.ephemeral_1h_input_tokens) } : {}) }) });   // 285: la stessa impronta delle chiamate vere; 290: scritture divise
   if (esito === "riscaldo_scritto" && ultima?.esito === "riscaldo_scritto") {
     await db.from("jarvis_cache").upsert({ chiave: "riscaldo_fermo", valore: { giorno: oggi }, aggiornato: new Date().toISOString() });
     return { fatto: true, letti, scritti, fermo: true };
@@ -5978,6 +5978,9 @@ async function chiamaClaudeUnaVolta(messages: any[], modello: string, tools: any
   const jsonParziale: Record<number, string> = {};
   let stop = "end_turn";
   const uso = { token_in: 0, token_cache: 0, token_cache_scrittura: 0, token_out: 0 };
+  // 290 (6 dic): le scritture della cache divise come le conta Anthropic: da 5 minuti (1,25× l'ingresso: il segno finale, Opus) e da
+  // un'ora (2×: istruzioni, memoria, storia di Sonnet). Servono a sapere se il segno finale si ripaga e a contare giusto i costi.
+  let scritte: { scritti_5m: number | null; scritti_1h: number | null } = { scritti_5m: null, scritti_1h: null };
   const lettore = r.body.pipeThrough(new TextDecoderStream()).getReader();
   let buf = "";
   // controllo 24 ott: anche una chiamata che non arriva in fondo (il signore interrompe e l'app chiude la linea, un errore a metà,
@@ -6000,6 +6003,7 @@ async function chiamaClaudeUnaVolta(messages: any[], modello: string, tools: any
         if (e.type === "message_start") {
           const u = e.message?.usage ?? {};
           uso.token_in = num(u.input_tokens); uso.token_cache = num(u.cache_read_input_tokens); uso.token_cache_scrittura = num(u.cache_creation_input_tokens);
+          if (u.cache_creation) scritte = { scritti_5m: num(u.cache_creation.ephemeral_5m_input_tokens), scritti_1h: num(u.cache_creation.ephemeral_1h_input_tokens) };   // 290
           liberaOpus();   // 5 dic: la cache è aperta (letta o scritta): la chiamata Opus in fila può partire e rileggerla
         } else if (e.type === "content_block_start") {
           blocchi[e.index] = structuredClone(e.content_block);
@@ -6041,7 +6045,7 @@ async function chiamaClaudeUnaVolta(messages: any[], modello: string, tools: any
         inSottofondo(db.from("jarvis_consumi").insert({
           servizio: "claude", modello, ...uso, token_out: Math.max(uso.token_out, Math.ceil(scritti / 3.5)), esito: "interrotta",
           ms_prima_parola: primaParola ? primaParola.getTime() - inizio.getTime() : null, ms_totale: Date.now() - inizio.getTime(),
-          app: misuraCache(tools, inizio, { sforzo: sforzoTurno ?? null }),   // 285
+          app: misuraCache(tools, inizio, { sforzo: sforzoTurno ?? null, ...scritte }),   // 285, 290
         }).then(() => {}, () => {}));
       }
     }
@@ -6051,7 +6055,7 @@ async function chiamaClaudeUnaVolta(messages: any[], modello: string, tools: any
   inSottofondo(db.from("jarvis_consumi").insert({
     servizio: "claude", modello, ...uso,
     ms_prima_parola: primaParola ? primaParola.getTime() - inizio.getTime() : null, ms_totale: Date.now() - inizio.getTime(),
-    app: misuraCache(tools, inizio, { sforzo: sforzoTurno ?? null }),   // 285
+    app: misuraCache(tools, inizio, { sforzo: sforzoTurno ?? null, ...scritte }),   // 285, 290
   }).then(() => {}, () => {}));
   langfuse(modello, inizio, primaParola, uso, stop, blocchi);
   return { content: blocchi.filter(Boolean), stop_reason: stop };
