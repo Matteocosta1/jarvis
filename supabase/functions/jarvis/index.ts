@@ -3913,8 +3913,13 @@ async function memoriaDiBase(): Promise<{ recenti: FattoMem[]; base: FattoMem[] 
 /// significato a quello che dice adesso. Il formato è quello di sempre ([Memoria:] con «- (categoria) fatto»): le istruzioni non cambiano.
 const NUCLEO_MEMORIA = ["profilo", "persone", "casa", "lessico"];
 const RECENTI_MS = 48 * 3600_000;
+/// 294 (6 dic, test del 293: il cinema e il drone entrati nel nucleo l'hanno fatto riscrivere due volte in 3 frasi, 12.687 token da un'ora;
+/// in una settimana 57 ricordi nuovi nel nucleo, ≈8 al giorno, ≈0,25–0,5 $ e mezzo secondo in più su quelle frasi): il nucleo cambia una
+/// volta al giorno. Ci stanno solo i ricordi senza scadenza salvati prima della mezzanotte di oggi; quelli di oggi e quelli che scadono
+/// stanno nei recenti (memoriaRecente), che JARVIS vede lo stesso. Un ricordo corretto o tolto lo cambia ancora subito (succede di rado).
 async function memoriaNucleo(): Promise<FattoMem[]> {
-  const { data } = await memoriaValida(db.from("jarvis_memoria").select("id, fatto, categoria, creata")).in("categoria", NUCLEO_MEMORIA).order("id").limit(400);
+  const { data } = await memoriaValida(db.from("jarvis_memoria").select("id, fatto, categoria, creata")).in("categoria", NUCLEO_MEMORIA)
+    .is("scade", null).lt("creata", mezzanotteRoma().toISOString()).order("id").limit(400);
   return (data ?? []) as FattoMem[];
 }
 /// Sempre lo stesso testo finché il nucleo non cambia (per categoria, poi nell'ordine in cui i fatti sono stati salvati): così la cache lo rilegge.
@@ -3925,10 +3930,18 @@ const testoNucleo = (righe: FattoMem[]) => righe.length
 /// Il resto della memoria del turno: i fatti degli ultimi due giorni fuori dal nucleo, senza le opinioni di JARVIS su sé stesso
 /// (arrivano con la ricerca per significato quando si parla di quello).
 async function memoriaRecente(): Promise<FattoMem[]> {
-  const { data } = await memoriaValida(db.from("jarvis_memoria").select("id, fatto, categoria, creata"))
-    .gte("creata", new Date(Date.now() - RECENTI_MS).toISOString()).not("categoria", "in", `(${[...NUCLEO_MEMORIA, "jarvis"].join(",")})`)
+  // 294: anche i ricordi delle categorie del nucleo che il nucleo non ha ancora (salvati oggi) o non avrà (con scadenza)
+  const da = new Date(Date.now() - RECENTI_MS).toISOString();
+  const { data, error } = await memoriaValida(db.from("jarvis_memoria").select("id, fatto, categoria, creata"))
+    .gte("creata", da).neq("categoria", "jarvis")
+    .or(`categoria.not.in.(${NUCLEO_MEMORIA.join(",")}),scade.not.is.null,creata.gte."${mezzanotteRoma().toISOString()}"`)
     .order("creata", { ascending: false }).limit(80);
-  return (data ?? []) as FattoMem[];
+  if (!error) return (data ?? []) as FattoMem[];
+  // se il filtro non passasse, i recenti di prima (mai un turno senza memoria recente)
+  console.log(`memoria recente: ${error.message}`);
+  const { data: prima } = await memoriaValida(db.from("jarvis_memoria").select("id, fatto, categoria, creata"))
+    .gte("creata", da).not("categoria", "in", `(${[...NUCLEO_MEMORIA, "jarvis"].join(",")})`).order("creata", { ascending: false }).limit(80);
+  return (prima ?? []) as FattoMem[];
 }
 /// L'elenco fermo salvato (gli id e quando è stato usato l'ultima volta) con il testo di adesso dei suoi fatti ancora validi.
 async function leggiMemoriaFerma(): Promise<{ ids: number[]; usata: number; righe: FattoMem[] } | null> {
