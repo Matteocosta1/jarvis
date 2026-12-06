@@ -586,6 +586,55 @@ Deno.serve(async (req) => {
     await db.from("jarvis_isola").upsert({ gettone: g, creato: new Date().toISOString() });
     return json({ ok: true });
   }
+  if (corpo.attese === true) {                                                       // 6 dic: «avvisami quando…» (strumento avvisami_quando del cervello)
+    const adesso = new Date(), ora = adesso.toISOString();
+    await db.from("jarvis_attese").update({ avvisato: ora, detto: ora, esito: "scaduto" }).is("avvisato", null)
+      .lt("creato", new Date(adesso.getTime() - 6 * 3600_000).toISOString());       // 6 ore senza novità: si chiude in silenzio
+    const { data } = await db.from("jarvis_attese").select("id, tipo, repo, ramo, base").is("avvisato", null).order("creato").limit(10);
+    const h = { authorization: `Bearer ${Deno.env.get("GITHUB_TOKEN") ?? ""}`, accept: "application/vnd.github+json", "x-github-api-version": "2022-11-28", "user-agent": "JARVIS" };
+    const gh = async (q: string) => {
+      const r = await fetch(`https://api.github.com${q}`, { headers: h, signal: AbortSignal.timeout(10000) });
+      if (!r.ok) throw new Error(`GitHub ${r.status}`);
+      return await r.json();
+    };
+    let inviate = 0;
+    for (const a of data ?? []) {
+      try {
+        const breve = String(a.repo).split("/").pop();
+        let esito = "", msg = "";                // msg (testo di GitHub) solo nella notifica: nel contesto del cervello va solo esito
+        if (a.tipo === "controllo") {
+          const d: any = await gh(`/repos/${a.repo}/actions/runs?branch=${encodeURIComponent(a.ramo)}&per_page=30`);
+          const c = ((d?.workflow_runs ?? []) as any[]).find((c) => c.name === "Compila" && c.conclusion !== "skipped" && c.status === "completed");
+          if (c && String(c.id) !== String(a.base)) {
+            const stato = c.conclusion === "success" ? "verde" : c.conclusion === "failure" ? "rosso" : c.conclusion === "cancelled" ? "annullato" : String(c.conclusion);
+            msg = String(c.head_commit?.message ?? "").split("\n")[0].replace(/\s*\[compila\]/i, "").slice(0, 90);
+            esito = `il controllo di ${breve} su ${a.ramo} è ${stato}`;
+          }
+        } else {
+          const rami: any[] = [];
+          for (let pagina = 1; pagina <= 5; pagina++) {
+            const p: any[] = (await gh(`/repos/${a.repo}/branches?per_page=100&page=${pagina}`)) ?? [];
+            rami.push(...p);
+            if (p.length < 100) break;
+          }
+          const prima: Record<string, string> = JSON.parse(String(a.base || "{}"));
+          const nuovi = rami.filter((b) => !(b.name in prima) && (!a.ramo || String(b.name).startsWith(a.ramo)));
+          const mosso = a.ramo ? rami.find((b) => b.name === a.ramo && b.name in prima && prima[b.name] !== String(b.commit?.sha ?? "")) : null;
+          const primo = nuovi[0] ?? mosso;
+          if (primo) {
+            const c: any = await gh(`/repos/${a.repo}/commits/${primo.commit?.sha}`).catch(() => null);
+            msg = String(c?.commit?.message ?? "").split("\n")[0].replace(/\s*\[compila\]/i, "").slice(0, 90);
+            esito = nuovi.length ? `in ${breve} c'è il ramo nuovo ${nuovi.map((b) => b.name).slice(0, 3).join(", ")}` : `su ${breve}/${a.ramo} è arrivato un commit nuovo`;
+          }
+        }
+        if (!esito) continue;
+        const e = await mandaATutti("JARVIS · GitHub", `Sir, ${esito}${msg ? `: «${msg}»` : ""}.`, "leggi");
+        await db.from("jarvis_attese").update({ avvisato: ora, esito }).eq("id", a.id);
+        if (!(e as any).errore) inviate++;
+      } catch { /* GitHub non risponde: si riprova al giro dopo */ }
+    }
+    return json({ attese: (data ?? []).length, inviate });
+  }
   if (corpo.promesse === true) {                                                     // promesse in scadenza: una notifica ciascuna
     const adesso = new Date();
     const { data } = await db.from("jarvis_ricordi").select("id, testo, persona, quando").eq("tipo", "promessa").eq("fatto", false).is("avvisato", null)
