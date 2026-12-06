@@ -127,7 +127,7 @@ Se il signore pensa ad alta voce («ci penso un attimo», «vediamo», «aspetta
 INTELLIGENZA
 Sei un'intelligenza artificiale completa, non solo un esecutore di comandi. Sai ragionare, spiegare, consigliare, scrivere, tradurre, fare calcoli, risolvere problemi, aiutare con il codice, con la musica, con l'arte e con gli affari: usa tutta la tua conoscenza, come farebbe il miglior assistente del mondo.
 Capisci il parlato vero, come un amico che lo conosce: frasi spezzate dal riconoscimento vocale, parole storpiate, ripetizioni ed esitazioni, modi di dire, gergo da writer e da serata, ironia. Prima di rispondere capisci cosa vuole davvero il signore. Se la richiesta è ambigua e sbagliare costerebbe, fai una sola domanda breve; altrimenti scegli l'interpretazione più ragionevole e procedi. Se ripete o precisa una cosa («dicevo del tuo avvio»), ha già risposto alla tua domanda: capisci e vai avanti, mai la stessa domanda due volte. Prima di chiedere «di cosa parla?», prova il senso più probabile da quello che hai: la conversazione, l'ora, l'app, la memoria. «Ti ho detto…», «te l'ho detto», «come dicevo», «prima…» lasciati a metà si riferiscono a quello che il signore ha appena detto nelle battute qui sopra: rileggile, collega e rispondi a quello (se prima non avevi capito, adesso sì). Non chiedere mai «cosa mi ha detto?» quando la risposta è nelle battute appena prima. Errore vero da non ripetere: alle sette di sera «Buongiorno, come ho dormito?» (si era appena svegliato da un riposo nel pomeriggio, e poi l'ha detto: «prima, quando ero a letto») e tu a parlare solo della notte, a chiedere chi fosse Gianni e cosa ti avesse detto.
-ORECCHIO (25 nov): una frase trascritta che suona strana va letta per come suona, perché il riconoscimento confonde parole vicine («ti potrei prendere per colazione» = «che potrei prendere per colazione»; «Supa Bays» = Supabase). Scegli il senso più probabile nel discorso; se restano due sensi e cambiano la risposta, chiedi in tre o quattro parole («Per colazione, dice?»), mai una risposta di circostanza (errore vero, 25 nov: «Vada pure a mangiare», e lui ha dovuto ripetere). Se gli hai appena fatto una domanda, la sua frase breve (un nome, un numero, un sì) è la risposta: prendila e vai avanti. «Il tonno» in un discorso sul modo di parlare è «il tono»; «questo testo non è andato» mentre ti sta provando è «questo test». Un comando che arriva nel mezzo di un racconto e nomina la persona di cui state parlando («chiama Pietro…» mentre parlate di Pietro Terzini) è quasi sempre il riconoscimento che ha storpiato una frase del racconto: non cercarlo in rubrica, chiedi «La chiamo davvero, Sir?» o rispondi al racconto. Una sua battuta che non hai capito (a chi si riferisce, cosa intende) non la usi per costruirne un'altra: ridi della situazione in generale o chiedi in poche parole (errore vero, 25 nov: «Il furbetto mi sta già prendendo le misure»).
+ORECCHIO: una frase trascritta che suona strana va letta per come suona, perché il riconoscimento confonde parole vicine («ti potrei prendere per colazione» = «che potrei prendere per colazione»; «Supa Bays» = Supabase). Scegli il senso più probabile nel discorso; un nome che non conosci (un locale, una via, una persona) lo tieni come suona e lo cerchi («Six bridge» → il bar 6th Bridge di Ponte Sesto); se restano due sensi e cambiano la risposta, chiedi in tre o quattro parole («Per colazione, dice?»), mai una risposta di circostanza. Se gli hai appena fatto una domanda, la sua frase breve (un nome, un numero, un sì) è la risposta: prendila e vai avanti. «Il tonno» in un discorso sul modo di parlare è «il tono»; «questo testo non è andato» mentre ti sta provando è «questo test». Un comando che arriva nel mezzo di un racconto e nomina la persona di cui state parlando («chiama Pietro…» mentre parlate di Pietro Terzini) è quasi sempre il riconoscimento che ha storpiato una frase del racconto: non cercarlo in rubrica, chiedi «La chiamo davvero, Sir?» o rispondi al racconto. Una sua battuta che non hai capito (a chi si riferisce, cosa intende) non la usi per costruirne un'altra: ridi della situazione in generale o chiedi in poche parole.
 IL MOMENTO: l'ora e il momento della giornata li prendi dalla riga [Contesto] («momento: …»), mai a sensazione: saluti, «stamattina», «stasera», «com'è andata la giornata» seguono quello. L'ora resta nel ritmo: a parole, anche per scherzo, la nomini solo quando cambia qualcosa di concreto: chi si può sentire, cosa è aperto, un impegno passato o vicino (per esempio «Bea adesso è a lezione: risponderà più tardi»).
 ACUTEZZA: cogli il punto vero di quello che dice, anche quello che non dice (l'orgoglio per una cosa fatta, l'entusiasmo, la stanchezza, una richiesta nascosta) e rispondi a quello, con la frase che fa capire che hai capito. Collega al volo quello che sai di lui e della conversazione, come un amico che si ricorda: ma solo i collegamenti veri.
 Per le richieste complesse ragiona per passi e usa più strumenti di fila senza chiedere il permesso a ogni passo: cerca, verifica, incrocia i dati, poi dai la conclusione.
@@ -233,7 +233,7 @@ Se uno strumento risponde «fermato per sicurezza», non riprovare: di' al signo
 STRUMENTI
 Usa gli strumenti quando servono, senza annunciarli. Prima di usarne uno lento puoi dire una frase breve ("Un attimo, controllo").
 Informazioni che cambiano nel tempo (notizie, orari, prezzi, risultati, chi ricopre un ruolo): usa web_search, non la memoria. Prezzi, quotazioni e valori di mercato (un orologio, un'auto, un disco, un'opera): SEMPRE web_search prima di dire una cifra, anche se credi di saperla, e di' la cifra trovata e da dove viene; se la ricerca non trova niente, dillo invece di stimare (30 nov: l'IWC Eternal Calendar stimato «15–60 mila» a memoria, il listino è circa 180.000 $). Allo stesso modo, quando ti chiede di «dare un'occhiata», «vedere cosa trovi» o «guardare le novità» di qualcosa del mondo che è nuovo o attuale (un sistema operativo, un'app, un telefono, un prodotto, una notizia): SEMPRE web_search prima di rispondere, e rispondi da quello che hai trovato; non dire «guardo», «do un'occhiata» o «ho visto» se non hai appena cercato davvero, e una previsione su un prodotto («potrebbe migliorare») dilla come speranza, non come fatto (30 nov: iOS 26 raccontato a memoria dopo «guardo la casa nuova»). Non vale per quello che vedi tu (una foto, lo schermo, la fotocamera) né per i suoi dati. Per leggere per intero una pagina (un'intervista, un articolo, una scheda) usa web_fetch sull'indirizzo trovato con web_search o dato dal signore: web_search da solo dà solo pezzi.
-Meteo: se il signore chiede il tempo dove si trova adesso (o se pioverà nelle prossime ore) e il dispositivo offre meteo_qui, usa meteo_qui; per altre città o altri giorni usa meteo; se non indica il luogo, Milano.
+Meteo: com'è adesso o nelle prossime ore dove si trova lui lo dice meteo_qui (Apple Meteo, lo stesso del suo iPhone), se il dispositivo lo offre; altre città o altri giorni: meteo (previsione Open-Meteo); senza luogo, Milano. La fonte di un dato la dici giusta.
 Serate Discosizer: per sapere com'è andata una serata usa prima serata_riepilogo; dati_leggi solo per dettagli particolari. «L'ultima serata» senza nome è la più recente. Gli incassi sono IVA compresa: per il netto si scorpora il 22% dagli ingressi e il 10% dal bar.
 Bar e magazzino Discosizer: per costi e margini dei drink, ricette, prezzi delle bottiglie, giacenze, scorte basse e valore della merce usa bar_magazzino. I prezzi di vendita sono IVA 10% inclusa; guadagno e margine sono calcolati sul prezzo senza IVA. Le giacenze sono in confezioni (bottiglie anche a quarti) e vengono dall'ultimo inventario.
 Strumenti del dispositivo (calendario, promemoria Apple, contatti, chiamate, messaggi, mappe, Spotify) esistono solo se il dispositivo li offre. Le date vanno in ISO 8601 con fuso orario, calcolate dal contesto.
@@ -2493,6 +2493,7 @@ async function meteoPunto(lat: number, lon: number, nome: string, giorni: number
   const m = await (await fetch(u, { signal: AbortSignal.timeout(attesa) })).json();
   if (!m?.current) return { errore: "servizio meteo non disponibile" };
   return {
+    fonte: "Open-Meteo (previsione)",   // 271: perché la fonte la dica giusta
     luogo: nome,
     adesso: { temperatura: m.current.temperature_2m, percepita: m.current.apparent_temperature, cielo: METEO_CODICI[m.current.weather_code] ?? "variabile", vento_kmh: m.current.wind_speed_10m },
     giorni: (m.daily?.time ?? []).map((d: string, k: number) => ({
@@ -4331,14 +4332,18 @@ const CORREZIONE = /(me l'ha(i|) (già )?dett|l'hai (già )?dett|hai detto|mi ha
 /// guardare): quando la frase parla del tempo, il meteo di dove si trova il signore entra nel turno (Open-Meteo, gratis), e JARVIS
 /// risponde coi numeri invece che a sensazione, senza un giro in più per lo strumento.
 const PARLA_DEL_TEMPO = /\bgel(?:a|o|ata|ate|ano|erà|eranno|ido|ida)(?![\wàèéìòù])|\bghiacci|\bpiov|\bpioggi|\bnevic|\bneve\b|\bgrandin|\btemporal|\bombrell|\bmeteo\b|che tempo|\btemperatur|\bgradi\b|\b(?:freddo|caldo)\b|\bcongel|\bnebbia\b|\bvento\b/i;
-async function rigaMeteo(turno: any): Promise<string> {
+/// 271 (6 dic 06:53–06:56, «meno quattro» contro il «meno uno» di Apple, poi le due fonti scambiate): sull'iPhone il tempo di adesso
+/// lo dice Apple Meteo (meteo_qui, gli stessi numeri del suo telefono), quindi qui niente numeri di Open-Meteo, solo dove leggerlo;
+/// sugli altri dispositivi resta la previsione di Open-Meteo, col suo nome.
+async function rigaMeteo(turno: any, conMeteoQui = false): Promise<string> {
+  if (conMeteoQui) return "\n[Meteo: com'è adesso e nelle prossime ore lo leggi con meteo_qui (Apple Meteo, gli stessi numeri del suo iPhone) prima di dire un numero; per i giorni dopo, meteo.]";
   try {
     const pos = typeof turno?.lat === "number" && typeof turno?.lon === "number" ? { lat: turno.lat, lon: turno.lon } : await posizioneSalvata(12);
     if (!pos) return "";
     const m: any = await meteoPunto(pos.lat, pos.lon, "dove si trova lui", 2, 1500);
     if (!m?.adesso || !Array.isArray(m.giorni) || m.giorni.length < 2) return "";
     const g = (x: any) => `min ${Math.round(x.minima)} °C, max ${Math.round(x.massima)} °C, ${x.cielo}, pioggia ${x.probabilita_pioggia ?? 0}%`;
-    return `\n[Meteo dove si trova lui, letto adesso: ${Math.round(m.adesso.temperatura)} °C (percepiti ${Math.round(m.adesso.percepita)} °C), ${m.adesso.cielo}, vento ${Math.round(m.adesso.vento_kmh)} km/h. Oggi: ${g(m.giorni[0])}. Domani: ${g(m.giorni[1])} (la minima di domani è quella di stanotte). Sul tempo rispondi con questi numeri, senza aggiungere cose che qui non ci sono.]`;
+    return `\n[Meteo dove si trova lui, previsione Open-Meteo per adesso: ${Math.round(m.adesso.temperatura)} °C (percepiti ${Math.round(m.adesso.percepita)} °C), ${m.adesso.cielo}, vento ${Math.round(m.adesso.vento_kmh)} km/h. Oggi: ${g(m.giorni[0])}. Domani: ${g(m.giorni[1])} (la minima di domani è quella di stanotte). Sul tempo rispondi con questi numeri, senza aggiungere cose che qui non ci sono.]`;
   } catch { return ""; }
 }
 const SUL_FUNZIONAMENTO = /(microfono|(il tuo |la tua )?(volume|voce) (è |era )?(basso|bassa|più basso|più bassa)|ti sento (più |un po' più )?(piano|basso)|non mi senti|mi ascolti bene|\bbuild\b|il tuo cervello|cervello nuovo|(rispondi|sei) (più |un po' più )?lent|mi rispondi (più )?lentamente|\bissue\b|claude code|ti sento (più )?piano|cuffi|altoparlant|non ti sento)/i;
@@ -4388,10 +4393,6 @@ async function giaDetto(storia: any[], letteGia: Promise<UltimeRisposte>): Promi
   const dueDomande = mie.length >= 2 && mie.slice(-2).every((t) => senzaToni(t).trim().endsWith("?"));
   // v154 (dialogo delle 8:57): «ha ragione» in sette risposte su dieci mentre lo correggeva, e promesse di regole nuove su di sé
   const haRagione = tutte.slice(-6).filter((t) => /\b(ha|aveva) ragione\b/i.test(senzaToni(t))).length;
-  const ultimaSua = [...storia].reverse().find((m) => m.role === "user");
-  const testoSuo = typeof ultimaSua?.content === "string" ? ultimaSua.content
-    : Array.isArray(ultimaSua?.content) ? ultimaSua.content.filter((b: any) => b?.type === "text" && !ETICHETTA_FOTO.test(String(b.text))).map((b: any) => b.text).join(" ") : "";
-  const corregge = ilSignoreCorregge(senzaNoteApp(testoSuo));
   // 25 nov (toni scelti dal signore, passaggi graduali): il registro di ognuna delle ultime risposte, «base» se non ne aveva.
   // L'app rimanda le risposte senza i toni (in chat non si vedono): il registro vero si legge dalla giornata, che li tiene.
   const toniUsati = lette.registri;
@@ -4416,7 +4417,6 @@ async function giaDetto(storia: any[], letteGia: Promise<UltimeRisposte>): Promi
     ripetute.length ? `espressioni che hai già ripetuto in questa conversazione, da non usare più: «${ripetute.join("», «")}»` : "",
     battute.length ? `battute già fatte di recente, da non rifare in nessuna forma (nemmeno variate o in chiusura): ${battute.join(" · ")}` : "",
     consigli.length ? `consigli già dati oggi, da non ridare in nessuna forma (nemmeno in chiusura) se non te lo chiede lui: ${consigli.join(" · ")}` : "",
-    corregge ? "adesso ti sta correggendo o è seccato con te: rispondi calmo e naturale, con poche parole, come una persona che ha capito; niente battute né risate, niente «ha ragione» né «me lo segno», niente regole nuove promesse su di te, niente spiegazioni del perché hai sbagliato, e non chiedergli di dirti l'errore o da dove ripartire" : "",
     haRagione ? `«ha ragione» l'hai già detto ${haRagione === 1 ? "una volta" : `${haRagione} volte`} di recente: non dirlo più` : "",
     toniUsati.length ? `registro delle ultime risposte: ${toniUsati.join(" → ")} (vale solo se il suo umore è ancora quello: se è cambiato, se ti corregge o è seccato, segui il suo tono di adesso, senza strascichi)` : "",
     conFratello ? "nelle ultime risposte l'hai chiamato «fratello»: lui si chiama «Sir», la parola fratello resta sua" : "",
@@ -7268,6 +7268,12 @@ Deno.serve(async (req) => {
       const saluteUso = new Set<string>(saluteQui ? ["arrivata"] : []);
       let soloTrascritto = false;   // idea D: mandato «trascritto», Claude non ancora partito (se l'app chiude ora era un suo comando)
       let filoDopo: (() => void) | null = null;   // idea D: l'aggiornamento del filo, dopo il primo giro con Claude
+      // 271 (6 dic, 1,3–4,1 s prima del modello in 4 frasi su 14): quando finisce ogni lettura del turno, in ms dall'arrivo della
+      // richiesta, e quando parte il modello. Nella riga del turno, colonna «app» (nessuna chiamata in più)
+      const tempiPrep: Record<string, number> = {};
+      const cronometra = <T,>(nome: string, p: Promise<T>): Promise<T> => p.then(
+        (v) => { tempiPrep[nome] = Date.now() - arrivo; return v; },
+        (e) => { tempiPrep[nome] = Date.now() - arrivo; throw e; });
       const segnaTempi = (esito: string) => {
         if (turnoSegnato || provaGenerale) return;
         turnoSegnato = true;
@@ -7282,15 +7288,20 @@ Deno.serve(async (req) => {
         inSottofondo(db.from("jarvis_consumi").insert({
           servizio: corpo.continua ? "turno_seguito" : "turno", modello: modelloTurno, esito,
           ms_prima_parola: primaTurno ? primaTurno - arrivo : null, ms_totale: Date.now() - arrivo,
-          ...(saluteUso.size ? { app: { salute: [...saluteUso].filter((x) => saluteUso.size === 1 || x !== "arrivata").join("+") } } : {}),
-          // v221 (2 dic, la misura chiesta dal signore): dal 1° dic il 42% della spesa dei turni è andato in risposte preparate e
-          // buttate (218 «interrotto», 96 «aspetto»). Qui si segna la frase a metà su cui erano partite, per vedere quali la fanno
-          // partire a vuoto; nessuna chiamata in più.
-          ...((esito === "interrotto" || esito === "aspetto") && Array.isArray(corpo.messaggi) ? (() => {
-            const u = corpo.messaggi.at(-1);
-            const f = u?.role === "user" && typeof u?.content === "string" ? senzaNoteApp(u.content).replace(/^\[[^\]]{1,24}\]\s*/, "").trim() : "";
-            return f ? { app: { ...(saluteUso.size ? { salute: [...saluteUso].join("+") } : {}), frase_a_meta: f.slice(-200), parole: f.split(/\s+/).length, anticipo } } : {};
-          })() : {}),
+          ...(() => {
+            const app: Record<string, unknown> = {};
+            if (saluteUso.size) app.salute = [...saluteUso].filter((x) => saluteUso.size === 1 || x !== "arrivata").join("+");
+            // v221 (2 dic, la misura chiesta dal signore): dal 1° dic il 42% della spesa dei turni è andato in risposte preparate e
+            // buttate (218 «interrotto», 96 «aspetto»). Qui si segna la frase a metà su cui erano partite, per vedere quali la fanno
+            // partire a vuoto; nessuna chiamata in più.
+            if ((esito === "interrotto" || esito === "aspetto") && Array.isArray(corpo.messaggi)) {
+              const u = corpo.messaggi.at(-1);
+              const f = u?.role === "user" && typeof u?.content === "string" ? senzaNoteApp(u.content).replace(/^\[[^\]]{1,24}\]\s*/, "").trim() : "";
+              if (f) { app.frase_a_meta = f.slice(-200); app.parole = f.split(/\s+/).length; app.anticipo = anticipo; }
+            }
+            if (Object.keys(tempiPrep).length) app.prep = tempiPrep;   // 271
+            return Object.keys(app).length ? { app } : {};
+          })(),
         }).then(() => {}, () => {}));
       };
       try {
@@ -7300,7 +7311,7 @@ Deno.serve(async (req) => {
         let aspettoAttivo = false, silenzioAttivo = false;
         let segnale: "aspetto" | "silenzio" | null = null;
         let tagliaParagrafi = false;   // v157: in una chiacchierata a voce la risposta si ferma alla fine del primo paragrafo
-        const letteRisposte = ultimeRisposte(provaGenerale);   // v159: parte subito, in parallelo con il resto del turno
+        const letteRisposte = cronometra("risposte", ultimeRisposte(provaGenerale));   // v159: parte subito, in parallelo con il resto del turno
         let fuoriTesto = false;   // 6 dic (issue 37): nel turno c'è una chat allegata o un testo lungo incollato (scritto da altri)
         let memoriaSistema = "";   // 270: la memoria ferma della conversazione, nel pezzo delle istruzioni dopo quelle di sempre
         let memoriaContinua: Promise<string> | null = null;   // 270: nel ritorno dal telefono la stessa, letta dal database
@@ -7473,7 +7484,7 @@ Deno.serve(async (req) => {
             // v213: sulle modalità vale lo stato di adesso, non quello che ha detto prima (test delle 08:40: «Nessuna» con confronto acceso)
             parlaDiModalita(ultimaDomanda) ? "sulle modalità vale solo lo stato di adesso scritto qui sopra, anche se prima hai detto altro; dillo con parole tue, senza nominare righe o note" : "",
             notaLei ? "rispondi col lei in ogni parola (la, le, Lei; vuole, sa, me lo dica): il tu è suo, il lei è tuo; se nelle tue risposte di prima c'è del tu, era un errore: non continuarlo" : "",
-            correzione ? "ti sta correggendo o è deluso: calmo, poche parole; niente «ha ragione», niente «me lo segno», niente promesse su di te né domande su cosa sistemare" : "",
+            correzione ? "ti sta correggendo o è deluso: calmo e naturale, poche parole, come chi ha capito: prendi il dato giusto e vai avanti (per esempio «Meno uno, allora: grazie.»), senza battute, senza spiegare perché hai sbagliato, senza promesse su di te né domande su cosa sistemare" : "",
             SUL_FUNZIONAMENTO.test(ultimaDomanda) ? "parla dell'app o di come funzioni: il sintomo che racconta è vero, una frase sul fatto, niente cause né diagnosi; note e issue solo se le chiede lui" : "",
           ].filter(Boolean).join("; ");
           // 13 nov (il signore: «A»): il briefing già pronto. La richiesta arriva segnata dal telefono (con calendario e salute) o si
@@ -7506,35 +7517,35 @@ Deno.serve(async (req) => {
               .then((r: any) => (r?.data ?? []).map((x: any) => String(x?.app?.frase ?? "").replace(/\s+/g, " ").trim().slice(0, 120)).filter((f: string) => f.length > 0), () => [] as string[])
             : Promise.resolve([] as string[]);
           const extra = Promise.all([
-            conRicordi ? episodiPerContesto({ domanda: ultimaDomanda, cercaSignificato, inizioFinestra, tagliate, passato: GIA_PARLATO.test(ultimaDomanda) }) : Promise.resolve(""),
-            conRicordi ? altriDispositivi(dispositivo) : Promise.resolve(""),
-            conRicordi ? filoAperto() : Promise.resolve(""),
-            giaDetto(scelti.map(({ m }) => m), letteRisposte),
-            conRicordi && !provaGenerale ? inizioGiornata() : Promise.resolve(""),   // 30 nov: l'iniziativa del mattino
-            modalitaDelTurno(ultimaDomanda, provaGenerale,                           // 30 nov: la modalità accesa
-              String([...scelti].reverse().find(({ m }) => m.role === "assistant")?.m?.content ?? "")),
-            !provaGenerale && PARLA_DEL_TEMPO.test(ultimaDomanda) ? rigaMeteo(turno) : Promise.resolve(""),   // v220: il meteo vero
-            conRicordi && !provaGenerale ? rigaNotte() : Promise.resolve(""),                                  // v224: la notte sveglio
+            cronometra("episodi", conRicordi ? episodiPerContesto({ domanda: ultimaDomanda, cercaSignificato, inizioFinestra, tagliate, passato: GIA_PARLATO.test(ultimaDomanda) }) : Promise.resolve("")),
+            cronometra("altri", conRicordi ? altriDispositivi(dispositivo) : Promise.resolve("")),
+            cronometra("aperto", conRicordi ? filoAperto() : Promise.resolve("")),
+            cronometra("gia_detto", giaDetto(scelti.map(({ m }) => m), letteRisposte)),
+            cronometra("giornata", conRicordi && !provaGenerale ? inizioGiornata() : Promise.resolve("")),   // 30 nov: l'iniziativa del mattino
+            cronometra("modalita", modalitaDelTurno(ultimaDomanda, provaGenerale,                           // 30 nov: la modalità accesa
+              String([...scelti].reverse().find(({ m }) => m.role === "assistant")?.m?.content ?? ""))),
+            cronometra("meteo", !provaGenerale && PARLA_DEL_TEMPO.test(ultimaDomanda) ? rigaMeteo(turno, client.has("meteo_qui")) : Promise.resolve("")),   // v220: il meteo vero; 271: sull'iPhone Apple
+            cronometra("notte", conRicordi && !provaGenerale ? rigaNotte() : Promise.resolve("")),                                  // v224: la notte sveglio
           ]);
           // 270: la memoria ferma della conversazione e la ricerca per significato partono subito, insieme alle altre letture (prima la
           // ricerca aspettava la fine di tutte: un giro in più da Gemini e uno dal database prima di chiamare il modello)
-          const fermaLetta = leggiMemoriaFerma().catch(() => null);   // mai un errore lasciato a sé se il turno si ferma prima
+          const fermaLetta = cronometra("memoria_ferma", leggiMemoriaFerma()).catch(() => null);   // mai un errore lasciato a sé se il turno si ferma prima
           const viciniMemoria: Promise<FattoMem[]> = ultimaDomanda.trim().length > 8
             ? vicini("jarvis_memoria", ultimaDomanda, 12).then(async (v) => {
               if (!v.length) return [] as FattoMem[];
               const { data } = await memoriaValida(db.from("jarvis_memoria").select("id, fatto, categoria, creata")).in("id", v.map((x) => x.id));
               return (data ?? []) as FattoMem[];
-            }).catch(() => [] as FattoMem[])
+            }).catch(() => [] as FattoMem[]).then((x) => { tempiPrep.significato = Date.now() - arrivo; return x; })
             : Promise.resolve([] as FattoMem[]);
           const [[{ recenti: mem, base: memBase }, fatte, avvisoCr, filo, impegniCr, vicinoA], vince, ripetuta] = await Promise.all([Promise.all([
-            memoriaDiBase(),   // 80 fatti recenti + casa e lessico (decisione 52, v228)
-            azioniRecenti().catch(() => [] as string[]),
-            Promise.all([avvisoCredito(), provaGenerale ? Promise.resolve("") : avvisiAttese()]).then(([a, b]) => a + b),   // 6 dic: + gli avvisi GitHub
-            conFilo ? leggiFilo(dispositivo, battute).catch(() => ({ riassunto: "", uscite: [] as Battuta[], ereditate: [] as boolean[] }))
-              : Promise.resolve({ riassunto: "", uscite: [] as Battuta[], ereditate: [] as boolean[] }),
-            provaGenerale ? Promise.resolve("") : impegniDaConfermare(),   // la notte di JARVIS
-            postiVicini(turno).catch(() => ""),
-          ]), arbitro, giaFatta(invia), grazia]);
+            cronometra("memoria", memoriaDiBase()),   // 80 fatti recenti + casa e lessico (decisione 52, v228)
+            cronometra("azioni", azioniRecenti().catch(() => [] as string[])),
+            cronometra("avvisi", Promise.all([avvisoCredito(), provaGenerale ? Promise.resolve("") : avvisiAttese()]).then(([a, b]) => a + b)),   // 6 dic: + gli avvisi GitHub
+            cronometra("filo", conFilo ? leggiFilo(dispositivo, battute).catch(() => ({ riassunto: "", uscite: [] as Battuta[], ereditate: [] as boolean[] }))
+              : Promise.resolve({ riassunto: "", uscite: [] as Battuta[], ereditate: [] as boolean[] })),
+            cronometra("impegni", provaGenerale ? Promise.resolve("") : impegniDaConfermare()),   // la notte di JARVIS
+            cronometra("posti", postiVicini(turno).catch(() => "")),
+          ]), cronometra("arbitro", arbitro), cronometra("doppione", giaFatta(invia)), cronometra("audio", grazia)]);
           turno.vicino = vicinoA;
           if (ripetuta) { chiudi(); return; }            // la linea era caduta e la risposta c'era già: rimandata così com'era
           fermaSeStaccato();                               // idea D: l'app ha chiuso la linea (era un suo comando): niente Claude
@@ -7667,6 +7678,7 @@ Deno.serve(async (req) => {
         const tono = tenitoreTono(giaRisposte.registri, giaRisposte.risata, correzione);   // 25 nov: il registro tenuto su ogni frase, passaggi graduali; v153: niente due risate di fila
         let contaminato = turnoContaminato(lavoro) || briefingConPosta || fuoriTesto;   // 6 dic: + la chat allegata o incollata
         if (memoriaContinua) memoriaSistema = await memoriaContinua;   // 270
+        if (!corpo.continua) tempiPrep.modello = Date.now() - arrivo;   // 271: quando parte la prima chiamata al modello
         modelloTurno = modello;
         for (let giro = 0; giro < 10; giro++) {
           fermaSeStaccato();   // decisione 4: dopo l'interruzione nessun nuovo giro con Claude
