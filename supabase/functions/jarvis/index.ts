@@ -3806,6 +3806,7 @@ async function riscaldaCache(forza = false) {
   if (!Array.isArray(st?.valore?.nomi)) return { fatto: false, motivo: "strumenti dell'iPhone non ancora ricevuti" };
   const { tools } = strumentiPer(st.valore.nomi.map(String), Array.isArray(st.valore.descritti) ? st.valore.descritti : []);
   const sf = sforzo(modello);
+  const partita = new Date();   // 285
   const r = await fetch("https://api.anthropic.com/v1/messages", {
     method: "POST", signal: AbortSignal.timeout(30_000),
     headers: { "content-type": "application/json", "x-api-key": Deno.env.get("ANTHROPIC_API_KEY") ?? "", "anthropic-version": "2023-06-01" },
@@ -3825,7 +3826,8 @@ async function riscaldaCache(forza = false) {
   const letti = num(u.cache_read_input_tokens), scritti = num(u.cache_creation_input_tokens);
   const esito = scritti > 1000 ? "riscaldo_scritto" : "riscaldo";
   // nei consumi come le altre chiamate (così entra nella sezione Costi), con l'esito che lo distingue
-  await db.from("jarvis_consumi").insert({ servizio: "claude", modello, esito, token_in: num(u.input_tokens), token_cache: letti, token_cache_scrittura: scritti, token_out: num(u.output_tokens) });
+  await db.from("jarvis_consumi").insert({ servizio: "claude", modello, esito, token_in: num(u.input_tokens), token_cache: letti, token_cache_scrittura: scritti, token_out: num(u.output_tokens),
+    app: misuraCache(tools, partita, { sforzo: sf ?? null }) });   // 285: la stessa impronta delle chiamate vere
   if (esito === "riscaldo_scritto" && ultima?.esito === "riscaldo_scritto") {
     await db.from("jarvis_cache").upsert({ chiave: "riscaldo_fermo", valore: { giorno: oggi }, aggiornato: new Date().toISOString() });
     return { fatto: true, letti, scritti, fermo: true };
@@ -5814,6 +5816,25 @@ const SILENZIO_ANTHROPIC_MS = 90_000;
 /// al massimo OPUS_IN_FILA_MS, e poi la rilegge invece di riscriverla. Sonnet e Haiku non aspettano mai.
 const OPUS_IN_FILA_MS = 8_000;
 let opusInCorso: Promise<void> | null = null;
+/// 285 (pezzo A, 6 dic, il signore: «sì… valutare tutto bene»): perché la cache si riscrive da zero. Dal 4 dic 137 riscritture
+/// intere (≈0,30 $ l'una): 17 dopo una pubblicazione, 9 dopo più di un'ora, 40 con due chiamate partite insieme, 32 un secondo dopo
+/// una chiamata che aveva riletto, 39 senza spiegazione. Ogni riga «claude» dei consumi tiene l'impronta degli strumenti e delle
+/// istruzioni mandate, quando è partita e quanti strumenti c'erano: così si vede quale richiesta era diversa. Solo misura: si
+/// calcola dopo la risposta, non cambia niente di quello che arriva ad Anthropic.
+function improntaVeloce(s: string): string {
+  let h = 0x811c9dc5;
+  for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 0x01000193); }
+  return (h >>> 0).toString(16).padStart(8, "0");
+}
+let improntaIstruzioniFatta = "";
+/// pigra: SISTEMA_TONI è dichiarata più giù nel file, quindi si legge alla prima chiamata, mai all'avvio
+const improntaIstruzioni = () => improntaIstruzioniFatta ||= improntaVeloce(SISTEMA + SISTEMA_TONI);
+function misuraCache(tools: any[], inizio: Date, extra: Record<string, unknown> = {}) {
+  try {
+    return { impronta_strumenti: improntaVeloce(JSON.stringify(tools)), impronta_istruzioni: improntaIstruzioni(), strumenti: tools.length,
+      partita: inizio.toISOString(), cervello: "jarvis", ...extra };
+  } catch { return { cervello: "jarvis" }; }
+}
 async function chiamaClaudeUnaVolta(messages: any[], modello: string, tools: any[], suTesto: (d: string) => void, suStacco: () => void = () => {}, linea?: AbortSignal, voceRapida = false, senzaStrumenti = false, senzaRagionare = false, segnoFinale = true, memoria = "", pensa = false) {
   if (linea?.aborted) throw new Error(LINEA_CHIUSA);
   const inizio = new Date();
@@ -5994,6 +6015,7 @@ async function chiamaClaudeUnaVolta(messages: any[], modello: string, tools: any
         inSottofondo(db.from("jarvis_consumi").insert({
           servizio: "claude", modello, ...uso, token_out: Math.max(uso.token_out, Math.ceil(scritti / 3.5)), esito: "interrotta",
           ms_prima_parola: primaParola ? primaParola.getTime() - inizio.getTime() : null, ms_totale: Date.now() - inizio.getTime(),
+          app: misuraCache(tools, inizio, { sforzo: sforzoTurno ?? null }),   // 285
         }).then(() => {}, () => {}));
       }
     }
@@ -6003,6 +6025,7 @@ async function chiamaClaudeUnaVolta(messages: any[], modello: string, tools: any
   inSottofondo(db.from("jarvis_consumi").insert({
     servizio: "claude", modello, ...uso,
     ms_prima_parola: primaParola ? primaParola.getTime() - inizio.getTime() : null, ms_totale: Date.now() - inizio.getTime(),
+    app: misuraCache(tools, inizio, { sforzo: sforzoTurno ?? null }),   // 285
   }).then(() => {}, () => {}));
   langfuse(modello, inizio, primaParola, uso, stop, blocchi);
   return { content: blocchi.filter(Boolean), stop_reason: stop };
