@@ -3,6 +3,7 @@ import Combine
 import AVFoundation
 import QuartzCore
 import UIKit
+import UniformTypeIdentifiers
 
 /// Le schede delle icone della corona.
 /// Le ultime righe di stato del menu SISTEMI, ricordate sul telefono: all'apertura si vedono subito, poi si aggiornano.
@@ -33,6 +34,7 @@ struct ContentView: View {
     @State private var aperturaPagina: AperturaPagina?   // MARK X: STUDIO e SOCIAL, la pagina del mockup (icone in alto, voce, Occhi)
     @State private var chiediPulizia = false
     @State private var sorgenteFoto: UIImagePickerController.SourceType?
+    @State private var sceltaFile = false            // 6 dic · FILE: il selettore dell'app File (fotocamera › Allega un file)
     @State private var primaApertura = true
     @State private var avvioRimandato = false        // 14 nov: l'app svegliata dietro (dal polso, da una notifica): l'avvio aspetta che lei la apra
     @State private var ascoltaDopoAvvio = false      // l'ascolto all'apertura parte a sequenza finita: col microfono aperto l'iPhone abbassa l'altoparlante (e il Mac registrerebbe la musica)
@@ -500,6 +502,15 @@ struct ContentView: View {
             if ImportaScanner.accetta(url) {
                 LidarAperta.importa = url
                 apriReparto(.lidar)
+                return
+            }
+            // 6 dic · FILE (issue 37): WhatsApp › Esporta chat › JARVIS (o «Apri con» un PDF o un testo): pronto sopra il campo
+            if LettoreFile.accetta(url) {
+                jarvis.impostaFile(url)
+                Task { @MainActor in
+                    try? await Task.sleep(for: .milliseconds(600))
+                    if acceso && PaginaMarkX.schermoLibero() { tastiera = true }   // non durante l'avvio, non sotto un'altra schermata
+                }
                 return
             }
             guard let c = IsolaJarvis.comando(url) else { return }
@@ -2334,6 +2345,28 @@ struct ContentView: View {
                 }
                 .padding(.horizontal, 16)
             }
+            // 6 dic · FILE (pagina «JARVIS · Video», scheda FILE): il foglio con la sigla; mentre il telefono lo apre «Apro la chat…»,
+            // poi «Chat con Bea pronta: 1.240 messaggi, dal … al …»; la x lo toglie
+            if jarvis.fileInLettura != nil || jarvis.filePronto != nil {
+                HStack(spacing: 10) {
+                    IconaFile(sigla: jarvis.filePronto?.sigla ?? jarvis.siglaInLettura)
+                    Group {
+                        if let f = jarvis.filePronto {
+                            Text(f.frasePronta)
+                        } else {
+                            HStack(spacing: 6) {
+                                ProgressView().controlSize(.mini).tint(Color.ciano)
+                                Text(jarvis.fileInLettura ?? "")
+                            }
+                        }
+                    }
+                    .font(.footnote).foregroundStyle(Color.tenue)
+                    Spacer()
+                    Button { jarvis.togliFile() } label: { Image(systemName: "xmark.circle.fill").foregroundStyle(Color.tenue) }
+                        .accessibilityLabel("Togli il file")
+                }
+                .padding(.horizontal, 16)
+            }
             // 27 nov · FOTO INSIEME (mockup v111): le foto scelte in fila, ognuna con la sua x; la x a destra le toglie tutte
             if !jarvis.fotoInsieme.isEmpty {
                 HStack(spacing: 10) {
@@ -2360,6 +2393,7 @@ struct ContentView: View {
                     Button { sorgenteFoto = .camera } label: { Label("Scatta una foto", systemImage: "camera") }
                 }
                 Button { sorgenteFoto = .photoLibrary } label: { Label("Scegli dalla libreria", systemImage: "photo") }
+                Button { sceltaFile = true } label: { Label("Allega un file", systemImage: "doc") }   // 6 dic · FILE (issue 37)
             } label: {
                 Image(systemName: "camera.fill")
                     .font(.system(size: 17))
@@ -2368,6 +2402,15 @@ struct ContentView: View {
                     .overlay(RoundedRectangle(cornerRadius: 12).stroke(Color(red: 0.11, green: 0.21, blue: 0.25)))
             }
             .accessibilityLabel("Fotocamera")
+            // 6 dic · FILE: una chat di WhatsApp esportata (zip), un PDF o un testo; letto, resta sopra il campo e si apre la tastiera
+            .fileImporter(isPresented: $sceltaFile, allowedContentTypes: [.zip, .pdf, .plainText, .commaSeparatedText]) { esito in
+                guard case .success(let url) = esito else { return }
+                jarvis.impostaFile(url)
+                Task { @MainActor in
+                    try? await Task.sleep(for: .milliseconds(450))   // il selettore finisce di chiudersi
+                    tastiera = true
+                }
+            }
             TextField("Oppure scriva qui, signore…", text: $testo, axis: .vertical)
                 .lineLimit(1...4)
                 .focused($tastiera)
@@ -2404,7 +2447,7 @@ struct ContentView: View {
                     .background(Color.ciano2)
                     .clipShape(RoundedRectangle(cornerRadius: 12))
             }
-            .disabled((testo.trimmingCharacters(in: .whitespaces).isEmpty && jarvis.foto == nil && jarvis.fotoInsieme.isEmpty && jarvis.videoPronto == nil) || (!telefono && jarvis.fase == .elaboro))   // iPhone: anche mentre pensa (vale come interromperlo); iPad e Mac come prima
+            .disabled((testo.trimmingCharacters(in: .whitespaces).isEmpty && jarvis.foto == nil && jarvis.fotoInsieme.isEmpty && jarvis.videoPronto == nil && jarvis.filePronto == nil) || (!telefono && jarvis.fase == .elaboro))   // iPhone: anche mentre pensa (vale come interromperlo); iPad e Mac come prima
             .accessibilityLabel("Invia")
             }
             .padding(.horizontal, 16)
@@ -2602,6 +2645,7 @@ struct RigaMessaggio: View {
                     .textSelection(.enabled)
                 if let k = m.fotoOcchi, !k.isEmpty { FotoInChat(ids: k) }   // 13.9 (22): la pila delle FOTO di Occhi, un tocco apre FOTO
                 if let k = m.fotoChat, !k.isEmpty { FotoInChat(ids: k) }    // 13.9 (28): le foto mandate dalla libreria, un tocco le rivede
+                if let f = m.allegatoFile { ChipFile(file: f) }              // 6 dic · FILE: la chat, il PDF o il testo mandati
                 if let immagini = m.immagini, !immagini.isEmpty {
                     GalleriaMessaggio(immagini: immagini)
                         .padding(.top, 2)

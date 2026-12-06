@@ -35,6 +35,9 @@ struct Messaggio: Identifiable, Codable, Equatable {
     /// 13.9 (16) · tolto dallo schermo con lo swipe (il signore, 28 nov: «solo esteticamente»): in chat non si vede più, ma il
     /// cervello lo legge ancora come prima (finestra, filo e cache restano uguali). «Pulisci» lo cancella con tutto il resto.
     var tolto: Bool? = nil
+    /// 6 dic · FILE (issue 37): la chat di WhatsApp, il PDF o il testo mandati con questa domanda. In chat il chip sotto il testo;
+    /// al cervello il testo intero per 30 minuti (Jarvis.perCervello), poi solo il nome.
+    var allegatoFile: FileAllegato? = nil
 
     /// Come il messaggio viene ricordato al cervello nei turni successivi (solo testo).
     var testoPerCervello: String {
@@ -273,6 +276,12 @@ final class Jarvis: NSObject, ObservableObject {
     @Published var videoAltre = false
     private var compitoVideo: Task<Void, Never>?
     private var allegato: String?          // un testo lungo (la trascrizione del Wiretap) che parte col prossimo messaggio
+    /// 6 dic · FILE (issue 37): il file scelto (dall'app File o arrivato con «Apri con JARVIS»): `fileInLettura` mentre il telefono lo
+    /// apre («Apro la chat…»), poi `filePronto`, che parte col prossimo messaggio (scritto o detto), come la foto pronta.
+    @Published var filePronto: FileAllegato?
+    @Published var fileInLettura: String?
+    @Published var siglaInLettura = "TXT"
+    private var compitoFile: Task<Void, Never>?
     @Published var repartoRichiesto: Reparto?   // comando vocale: la schermata apre questo reparto
     var guidaTraccia = false                     // build 22: Ricordi › TRACCIA si apre con la Guida (fotocamera) accesa
     var salvaTraccia = false                     // build 22: Ricordi › TRACCIA salva subito il posto dove si trova («ricorda questo luogo»)
@@ -798,7 +807,7 @@ final class Jarvis: NSObject, ObservableObject {
     func inviaScritto(_ testo: String) async {
         // 12.0 (16): anche scritta, una frase del dialogo («rispondile che…», «mostrami il meteo», «sì») la fa subito l'app
         let scritta = testo.trimmingCharacters(in: .whitespacesAndNewlines)
-        if !scritta.isEmpty, fase == .attesa, let battuta = await Regia.condivisa.subito(scritta) {
+        if !scritta.isEmpty, fase == .attesa, filePronto == nil, fileInLettura == nil, let battuta = await Regia.condivisa.subito(scritta) {
             Congedo.condiviso.zitto()
             messaggi.append(Messaggio(ruolo: "user", testo: scritta))
             salva()
@@ -1292,7 +1301,7 @@ final class Jarvis: NSObject, ObservableObject {
         Congedo.condiviso.zitto()                                         // 12.0 (16): ha parlato lui, niente congedo in arrivo
         if !pulito.isEmpty { Battute.ritmo(pulito, dopoRisposta: FineFrase.dopoRisposta(fine: fineUltimaRisposta, inizio: inizioUltimaFrase)) }
         let inizioComando = Date()
-        if !pulito.isEmpty, var battuta = await Regia.condivisa.subito(pulito) {
+        if !pulito.isEmpty, filePronto == nil, fileInLettura == nil, var battuta = await Regia.condivisa.subito(pulito) {
             // 13.1 (2): col telefono bloccato (tasto Azione) la sezione si apre, ma lui non la vede: lo dice
             if !Jarvis.usaAscoltoCloud, UIApplication.shared.applicationState == .background, Regia.condivisa.apertaAlle >= inizioComando { battuta = "La trova aperta appena sblocca, Sir." }
             chiudiInterruzione()
@@ -2223,7 +2232,7 @@ final class Jarvis: NSObject, ObservableObject {
         // 14.0 (3), 4 dic (il signore: «gli ho mandato la foto e non la vede: il parlare con Studio va rivisto»): la foto caricata nel
         // banco di Studio resta nella pagina, e il cervello non vedeva niente. Con Studio, Social o Browser davanti, se la frase parla di
         // quello che c'è sullo schermo, al cervello va quello che vede lui: la schermata (solo in quei turni)
-        let vuoleSchermo: Bool = foto == nil && fotoGiro.isEmpty && fotoInsieme.isEmpty && videoPronto == nil && schermataServe(testo)
+        let vuoleSchermo: Bool = foto == nil && fotoGiro.isEmpty && fotoInsieme.isEmpty && videoPronto == nil && filePronto == nil && schermataServe(testo)
         let schermata: Data? = vuoleSchermo ? SchermoVisto.istantanea() : nil
         let sezioneSchermata: String = Regia.condivisa.pila?.voceDavanti?.sezione.nome ?? "Studio"
         let foto0 = foto                          // la foto vera del signore (nil se c'è solo la schermata)
@@ -2235,12 +2244,14 @@ final class Jarvis: NSObject, ObservableObject {
         notaVideoOcchi = nil; etichettaOcchi = nil; durataVideoOcchi = nil
         let giroDaMandare = videoDaMandare?.fotogrammi ?? fotoGiro
         let insiemeDaMandare = videoDaMandare == nil ? fotoInsieme : []       // 27 nov · FOTO INSIEME
+        let fileDaMandare = filePronto            // 6 dic · FILE: la chat, il PDF o il testo pronti sopra il campo
         let legaFoto = fotoOcchiDaLegare          // 13.9 (22): la FOTO di Occhi che va sotto questa domanda in chat
         fotoOcchiDaLegare = nil
         let nascosta = prossimaNascosta           // 13.9 (22): dagli Occhi aperti dall'icona: domanda e risposta non vanno in chat
         prossimaNascosta = false
-        if testo.isEmpty && fotoDaMandare == nil && giroDaMandare.isEmpty && insiemeDaMandare.isEmpty { fase = .attesa; return }
-        if testo.isEmpty { testo = durataVideo != nil ? "Cosa succede in questo video?" : "Che cos'è?" }
+        if testo.isEmpty && fotoDaMandare == nil && giroDaMandare.isEmpty && insiemeDaMandare.isEmpty && fileDaMandare == nil { fase = .attesa; return }
+        if testo.isEmpty { testo = fileDaMandare?.domanda ?? (durataVideo != nil ? "Cosa succede in questo video?" : "Che cos'è?") }
+        if fileDaMandare != nil { filePronto = nil }      // parte con questa domanda: il suo testo resta nell'archivio
         if videoDaMandare != nil { togliVideo() }
         foto = nil
         fotoGiro = []
@@ -2253,6 +2264,7 @@ final class Jarvis: NSObject, ObservableObject {
         if let unisciA, let i = messaggi.lastIndex(where: { $0.id == unisciA }) {
             // «…e anche X»: la domanda di prima si allunga, la risposta interrotta viene tolta
             messaggi[i].testo += " … " + testo
+            if messaggi[i].allegatoFile == nil, let fileDaMandare { messaggi[i].allegatoFile = fileDaMandare }
             messaggi.removeSubrange((i + 1)...)
         } else {
             var m = Messaggio(ruolo: "user", testo: testo, conFoto: foto0 != nil || !giroDaMandare.isEmpty || !insiemeDaMandare.isEmpty)
@@ -2275,9 +2287,10 @@ final class Jarvis: NSObject, ObservableObject {
             else if !insiemeDaMandare.isEmpty { fotoRecenti = notaVideo != nil ? Array(insiemeDaMandare.prefix(6)) : insiemeDaMandare; idFotoRecente = m.id; quandoFotoRecenti = Date() }
             if comeAggiunta { m.aggiunta = true } else if let q = interrottoSu { m.interruzione = q } else if comeSeguito { m.seguito = true }
             if let n = nascosto?.trimmingCharacters(in: .whitespacesAndNewlines), !n.isEmpty { m.nascosto = n }
+            if let fileDaMandare { m.allegatoFile = fileDaMandare }
             // 11 nov · risposta anticipata: la frase è proprio quella su cui JARVIS stava già preparando la risposta? Allora si
             // adotta quella (è già pronta o quasi) invece di farne un'altra
-            if let a = anticipo, !a.adottato, fotoDaMandare == nil, giroDaMandare.isEmpty, insiemeDaMandare.isEmpty, allegatoDaMandare == nil, a.vale(per: m, dopo: messaggi.last?.id) {
+            if let a = anticipo, !a.adottato, fotoDaMandare == nil, giroDaMandare.isEmpty, insiemeDaMandare.isEmpty, allegatoDaMandare == nil, fileDaMandare == nil, a.vale(per: m, dopo: messaggi.last?.id) {
                 adotta(a, fineVoce: fineVoce, libera: libera)
                 return
             }
@@ -3253,6 +3266,7 @@ final class Jarvis: NSObject, ObservableObject {
 
     func impostaFoto(_ immagine: UIImage) {
         togliVideo()
+        togliFile()
         fotoInsieme = []
         foto = Jarvis.riduci(immagine)
     }
@@ -3260,6 +3274,7 @@ final class Jarvis: NSObject, ObservableObject {
     /// 27 nov · FOTO INSIEME: le foto scelte dalla libreria (al massimo 6). Una sola resta la «foto pronta» di sempre.
     func impostaFoto(_ immagini: [UIImage]) {
         togliVideo()
+        togliFile()
         let dati: [Data] = immagini.prefix(6).compactMap { Jarvis.riduci($0) }
         if dati.count > 1 { foto = nil; fotoInsieme = dati } else { fotoInsieme = []; foto = dati.first }
     }
@@ -3268,6 +3283,7 @@ final class Jarvis: NSObject, ObservableObject {
     /// e il parlato (VideoBreve, sul telefono); il file temporaneo si cancella appena letto.
     func impostaVideo(_ url: URL, conAltre: Bool) {
         togliVideo()
+        togliFile()
         foto = nil
         fotoInsieme = []
         videoAttivo = true
@@ -3290,6 +3306,36 @@ final class Jarvis: NSObject, ObservableObject {
                 self.annuncia("Questo video non riesco ad aprirlo, Sir.")
             }
         }
+    }
+
+    /// 6 dic · FILE: legge il file fuori dal thread principale; pronto, resta sopra il campo finché il signore chiede o lo toglie.
+    func impostaFile(_ url: URL) {
+        togliFile()
+        togliVideo()
+        foto = nil
+        fotoInsieme = []
+        siglaInLettura = LettoreFile.sigla(url)
+        fileInLettura = LettoreFile.lettura(url)
+        compitoFile = Task { [weak self] in
+            let esito = await Task.detached(priority: .userInitiated) { LettoreFile.leggi(url) }.value
+            guard let self, !Task.isCancelled else { return }
+            self.fileInLettura = nil
+            switch esito {
+            case .success(let (file, testo)):
+                ArchivioAllegati.salva(file.id, testo)
+                self.filePronto = file
+            case .failure(let guasto):
+                self.annuncia(guasto.testo)
+            }
+        }
+    }
+
+    func togliFile() {
+        compitoFile?.cancel()
+        compitoFile = nil
+        fileInLettura = nil
+        if let f = filePronto { ArchivioAllegati.cancella(f.id) }     // mai mandato: il suo testo non serve più
+        filePronto = nil
     }
 
     func togliVideo() {
@@ -4039,6 +4085,7 @@ final class Jarvis: NSObject, ObservableObject {
     private func carica() {
         if let d = UserDefaults.standard.data(forKey: "messaggi"),
            let m = try? JSONDecoder().decode([Messaggio].self, from: d) { messaggi = m.filter { !$0.testo.isEmpty } }
+        ArchivioAllegati.pulisci(tenendo: Set(messaggi.compactMap { $0.allegatoFile?.id }))   // 6 dic · FILE
     }
 
     // MARK: Ponti fuori dal thread principale
@@ -5260,7 +5307,17 @@ extension Jarvis {
 
     /// Una battuta come la riceve il cervello, con il momento in cui è stata detta (giorno e ora per il cervello).
     fileprivate static func perCervello(_ m: Messaggio) -> [String: Any] {
-        ["role": m.ruolo, "content": m.testoPerCervello, "quando": Int((m.data.timeIntervalSince1970 * 1000).rounded())]
+        var contenuto = m.testoPerCervello
+        // 6 dic · FILE (issue 37): il file dopo la domanda, fra «[Allegato …]» e «[Fine allegato]» (il cervello 267 lo riconosce),
+        // intero per 30 minuti (le domande dopo lo rileggono dalla cache), poi solo il nome: lo stesso che fa il cervello
+        if let f = m.allegatoFile {
+            if Date().timeIntervalSince(m.data) < ArchivioAllegati.vivo, let t = ArchivioAllegati.testo(f.id) {
+                contenuto += "\n\(f.intestazione)\n\(t)\n[Fine allegato]"
+            } else {
+                contenuto += " [allegato «\(f.titolo)»]"
+            }
+        }
+        return ["role": m.ruolo, "content": contenuto, "quando": Int((m.data.timeIntervalSince1970 * 1000).rounded())]
     }
 
     // MARK: I tempi del turno
