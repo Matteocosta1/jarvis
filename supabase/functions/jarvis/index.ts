@@ -233,7 +233,7 @@ Se uno strumento risponde «fermato per sicurezza», non riprovare: di' al signo
 STRUMENTI
 Usa gli strumenti quando servono, senza annunciarli. Prima di usarne uno lento puoi dire una frase breve ("Un attimo, controllo").
 Informazioni che cambiano nel tempo (notizie, orari, prezzi, risultati, chi ricopre un ruolo): usa web_search, non la memoria. Prezzi, quotazioni e valori di mercato (un orologio, un'auto, un disco, un'opera): SEMPRE web_search prima di dire una cifra, anche se credi di saperla, e di' la cifra trovata e da dove viene; se la ricerca non trova niente, dillo invece di stimare (30 nov: l'IWC Eternal Calendar stimato «15–60 mila» a memoria, il listino è circa 180.000 $). Allo stesso modo, quando ti chiede di «dare un'occhiata», «vedere cosa trovi» o «guardare le novità» di qualcosa del mondo che è nuovo o attuale (un sistema operativo, un'app, un telefono, un prodotto, una notizia): SEMPRE web_search prima di rispondere, e rispondi da quello che hai trovato; non dire «guardo», «do un'occhiata» o «ho visto» se non hai appena cercato davvero, e una previsione su un prodotto («potrebbe migliorare») dilla come speranza, non come fatto (30 nov: iOS 26 raccontato a memoria dopo «guardo la casa nuova»). Non vale per quello che vedi tu (una foto, lo schermo, la fotocamera) né per i suoi dati. Per leggere per intero una pagina (un'intervista, un articolo, una scheda) usa web_fetch sull'indirizzo trovato con web_search o dato dal signore: web_search da solo dà solo pezzi.
-Meteo: com'è adesso o nelle prossime ore dove si trova lui lo dice meteo_qui (Apple Meteo, lo stesso del suo iPhone), se il dispositivo lo offre; altre città o altri giorni: meteo (previsione Open-Meteo); senza luogo, Milano. La fonte di un dato la dici giusta.
+Meteo: com'è adesso o nelle prossime ore dove si trova lui lo dice meteo_qui (Apple Meteo, lo stesso del suo iPhone), se il dispositivo lo offre; altre città o altri giorni: meteo (Apple Meteo); senza luogo, Milano. La fonte di un dato la dici giusta.
 Serate Discosizer: per sapere com'è andata una serata usa prima serata_riepilogo; dati_leggi solo per dettagli particolari. «L'ultima serata» senza nome è la più recente. Gli incassi sono IVA compresa: per il netto si scorpora il 22% dagli ingressi e il 10% dal bar.
 Bar e magazzino Discosizer: per costi e margini dei drink, ricette, prezzi delle bottiglie, giacenze, scorte basse e valore della merce usa bar_magazzino. I prezzi di vendita sono IVA 10% inclusa; guadagno e margine sono calcolati sul prezzo senza IVA. Le giacenze sono in confezioni (bottiglie anche a quarti) e vengono dall'ultimo inventario.
 Strumenti del dispositivo (calendario, promemoria Apple, contatti, chiamate, messaggi, mappe, Spotify) esistono solo se il dispositivo li offre. Le date vanno in ISO 8601 con fuso orario, calcolate dal contesto.
@@ -2289,12 +2289,8 @@ async function radarAvviso() {
 
 /// v208: sotto zero dove si trova il signore → un avviso al giorno (jarvis_cache «gelo» tiene il giorno dell'ultimo).
 async function geloAvviso(pos: { lat: number; lon: number }) {
-  const url = `https://api.open-meteo.com/v1/forecast?latitude=${pos.lat.toFixed(4)}&longitude=${pos.lon.toFixed(4)}` +
-    `&current=temperature_2m,apparent_temperature&timezone=Europe%2FRome`;
-  const r = await fetch(url, { signal: AbortSignal.timeout(8000) });
-  if (!r.ok) throw new Error(`Open-Meteo non risponde: ${r.status}`);
-  const d = await r.json();
-  const t = Number(d?.current?.temperature_2m), perc = Number(d?.current?.apparent_temperature);
+  const d = await meteoApple(pos.lat, pos.lon, "currentWeather", 8000);                    // 6 dic: da Apple Meteo
+  const t = Number(d?.currentWeather?.temperature), perc = Number(d?.currentWeather?.temperatureApparent);
   if (!Number.isFinite(t)) return { manda: false, motivo: "temperatura non disponibile" };
   if (t >= 0) return { manda: false, motivo: `sopra zero (${t} °C)`, temperatura: t };
   const oggi = new Intl.DateTimeFormat("sv-SE", { timeZone: "Europe/Rome" }).format(new Date());
@@ -2485,20 +2481,55 @@ async function meteo(luogo: string, giorni: number) {
   return await meteoPunto(p.latitude, p.longitude, `${p.name}${p.admin1 ? ", " + p.admin1 : ""}`, giorni);
 }
 
-/// 13 nov: il meteo di un punto (il briefing lo chiede dove si trova il signore, dalla posizione della domanda).
+// ───────── 6 dic · METEO APPLE (il signore: «come meteo lascia solo Apple, l'altro sbaglia sempre») ─────────
+// WeatherKit REST: le previsioni di Apple Meteo, le stesse del suo iPhone, per qualsiasi punto e fino a 10 giorni. Gratis fino a
+// 500.000 chiamate al mese (incluse nell'Apple Developer Program). Il token si firma qui con la chiave .p8 (segreto WEATHERKIT_P8);
+// squadra, servizio e numero della chiave non sono segreti. Open-Meteo resta solo per trovare le coordinate di una città.
+const WK_SQUADRA = "CKHH4HMH7R", WK_SERVIZIO = "it.discosizer.jarvis.meteo", WK_CHIAVE = "NH8DBGRS2P";
+let wkToken: { jwt: string; scade: number } | null = null;
+const b64url = (b: Uint8Array | string) => btoa(typeof b === "string" ? b : String.fromCharCode(...b)).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+async function tokenMeteoApple(): Promise<string> {
+  if (wkToken && wkToken.scade - Date.now() > 5 * 60_000) return wkToken.jwt;
+  const p8 = (Deno.env.get("WEATHERKIT_P8") ?? "").replace(/-----[A-Z ]+-----/g, "").replace(/\s+/g, "");
+  if (!p8) throw new Error("manca la chiave di Apple Meteo (segreto WEATHERKIT_P8)");
+  const chiave = await crypto.subtle.importKey("pkcs8", Uint8Array.from(atob(p8), (c) => c.charCodeAt(0)), { name: "ECDSA", namedCurve: "P-256" }, false, ["sign"]);
+  const ora = Math.floor(Date.now() / 1000);
+  const testa = b64url(JSON.stringify({ alg: "ES256", kid: WK_CHIAVE, id: `${WK_SQUADRA}.${WK_SERVIZIO}` }));
+  const dati = b64url(JSON.stringify({ iss: WK_SQUADRA, iat: ora, exp: ora + 3600, sub: WK_SERVIZIO }));
+  const firma = new Uint8Array(await crypto.subtle.sign({ name: "ECDSA", hash: "SHA-256" }, chiave, new TextEncoder().encode(`${testa}.${dati}`)));
+  wkToken = { jwt: `${testa}.${dati}.${b64url(firma)}`, scade: (ora + 3600) * 1000 };
+  return wkToken.jwt;
+}
+async function meteoApple(lat: number, lon: number, insiemi: string, attesa: number) {
+  const u = `https://weatherkit.apple.com/api/v1/weather/it/${lat.toFixed(4)}/${lon.toFixed(4)}?dataSets=${insiemi}&timezone=Europe%2FRome`;
+  const r = await fetch(u, { headers: { Authorization: `Bearer ${await tokenMeteoApple()}` }, signal: AbortSignal.timeout(attesa) });
+  if (!r.ok) throw new Error(`Apple Meteo non risponde (${r.status} ${(await r.text()).slice(0, 80)})`);
+  return await r.json();
+}
+/// Le condizioni di Apple con le parole di Apple Meteo in italiano.
+const CIELO_APPLE: Record<string, string> = { Clear: "sereno", MostlyClear: "prevalentemente sereno", PartlyCloudy: "parzialmente nuvoloso",
+  MostlyCloudy: "prevalentemente nuvoloso", Cloudy: "nuvoloso", Foggy: "nebbia", Haze: "foschia", Smoky: "fumo", BlowingDust: "polvere nel vento",
+  Breezy: "brezza", Windy: "vento", Drizzle: "pioggerella", Rain: "pioggia", HeavyRain: "pioggia forte", SunShowers: "rovesci con sole",
+  IsolatedThunderstorms: "temporali isolati", ScatteredThunderstorms: "temporali sparsi", Thunderstorms: "temporali", StrongStorms: "temporali forti",
+  Frigid: "gelo intenso", Hot: "caldo intenso", Hail: "grandine", Flurries: "nevischio", SunFlurries: "nevischio con sole", Snow: "neve",
+  HeavySnow: "neve forte", BlowingSnow: "neve nel vento", Blizzard: "bufera di neve", Sleet: "pioggia mista a neve", WintryMix: "pioggia e neve",
+  FreezingDrizzle: "pioggerella gelata", FreezingRain: "pioggia gelata", TropicalStorm: "tempesta tropicale", Hurricane: "uragano" };
+const cieloApple = (c: unknown) => CIELO_APPLE[String(c)] ?? "variabile";
+const giornoRoma = new Intl.DateTimeFormat("sv-SE", { timeZone: "Europe/Rome" });
+
+/// 13 nov: il meteo di un punto (il briefing lo chiede dove si trova il signore, dalla posizione della domanda). 6 dic: da Apple.
 async function meteoPunto(lat: number, lon: number, nome: string, giorni: number, attesa = 10_000) {
-  const u = `https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&timezone=Europe%2FRome&forecast_days=${giorni}` +
-    `&current=temperature_2m,apparent_temperature,weather_code,wind_speed_10m,precipitation` +
-    `&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max`;
-  const m = await (await fetch(u, { signal: AbortSignal.timeout(attesa) })).json();
-  if (!m?.current) return { errore: "servizio meteo non disponibile" };
+  let m: any;
+  try { m = await meteoApple(lat, lon, "currentWeather,forecastDaily", attesa); } catch (e) { return { errore: (e as Error).message }; }
+  const c = m?.currentWeather;
+  if (!c) return { errore: "Apple Meteo non ha dati per questo punto" };
   return {
-    fonte: "Open-Meteo (previsione)",   // 271: perché la fonte la dica giusta
+    fonte: "Apple Meteo",
     luogo: nome,
-    adesso: { temperatura: m.current.temperature_2m, percepita: m.current.apparent_temperature, cielo: METEO_CODICI[m.current.weather_code] ?? "variabile", vento_kmh: m.current.wind_speed_10m },
-    giorni: (m.daily?.time ?? []).map((d: string, k: number) => ({
-      data: d, cielo: METEO_CODICI[m.daily.weather_code[k]] ?? "variabile",
-      minima: m.daily.temperature_2m_min[k], massima: m.daily.temperature_2m_max[k], probabilita_pioggia: m.daily.precipitation_probability_max[k],
+    adesso: { temperatura: c.temperature, percepita: c.temperatureApparent, cielo: cieloApple(c.conditionCode), vento_kmh: c.windSpeed },
+    giorni: (m.forecastDaily?.days ?? []).slice(0, giorni).map((d: any) => ({
+      data: giornoRoma.format(new Date(d.forecastStart)), cielo: cieloApple(d.conditionCode),
+      minima: d.temperatureMin, massima: d.temperatureMax, probabilita_pioggia: Math.round((Number(d.precipitationChance) || 0) * 100),
     })),
   };
 }
@@ -4329,12 +4360,12 @@ const CORREZIONE = /(me l'ha(i|) (già )?dett|l'hai (già )?dett|hai detto|mi ha
 /// v160 (replay del 25 nov: «ti sento più piano… per lo sbatti del microfono» → «lo segniamo come difetto da sistemare dal Mac»):
 /// il signore parla di come funziona JARVIS (microfono, volume, voce, tempi, app, build). La regola nel prompt non bastava.
 /// v220 (2 dic, test delle 09:51: «gela ancora?» → «il ghiaccio sui marciapiedi è ancora lì», «per stanotte sì, è probabile», senza
-/// guardare): quando la frase parla del tempo, il meteo di dove si trova il signore entra nel turno (Open-Meteo, gratis), e JARVIS
+/// guardare): quando la frase parla del tempo, il meteo di dove si trova il signore entra nel turno (dal 6 dic Apple Meteo), e JARVIS
 /// risponde coi numeri invece che a sensazione, senza un giro in più per lo strumento.
 const PARLA_DEL_TEMPO = /\bgel(?:a|o|ata|ate|ano|erà|eranno|ido|ida)(?![\wàèéìòù])|\bghiacci|\bpiov|\bpioggi|\bnevic|\bneve\b|\bgrandin|\btemporal|\bombrell|\bmeteo\b|che tempo|\btemperatur|\bgradi\b|\b(?:freddo|caldo)\b|\bcongel|\bnebbia\b|\bvento\b/i;
 /// 271 (6 dic 06:53–06:56, «meno quattro» contro il «meno uno» di Apple, poi le due fonti scambiate): sull'iPhone il tempo di adesso
-/// lo dice Apple Meteo (meteo_qui, gli stessi numeri del suo telefono), quindi qui niente numeri di Open-Meteo, solo dove leggerlo;
-/// sugli altri dispositivi resta la previsione di Open-Meteo, col suo nome.
+/// lo dice Apple Meteo (meteo_qui, gli stessi numeri del suo telefono), quindi qui niente numeri, solo dove leggerlo;
+/// sugli altri dispositivi i numeri di Apple Meteo letti dal cervello.
 async function rigaMeteo(turno: any, conMeteoQui = false): Promise<string> {
   if (conMeteoQui) return "\n[Meteo: com'è adesso e nelle prossime ore lo leggi con meteo_qui (Apple Meteo, gli stessi numeri del suo iPhone) prima di dire un numero; per i giorni dopo, meteo.]";
   try {
@@ -4343,7 +4374,7 @@ async function rigaMeteo(turno: any, conMeteoQui = false): Promise<string> {
     const m: any = await meteoPunto(pos.lat, pos.lon, "dove si trova lui", 2, 1500);
     if (!m?.adesso || !Array.isArray(m.giorni) || m.giorni.length < 2) return "";
     const g = (x: any) => `min ${Math.round(x.minima)} °C, max ${Math.round(x.massima)} °C, ${x.cielo}, pioggia ${x.probabilita_pioggia ?? 0}%`;
-    return `\n[Meteo dove si trova lui, previsione Open-Meteo per adesso: ${Math.round(m.adesso.temperatura)} °C (percepiti ${Math.round(m.adesso.percepita)} °C), ${m.adesso.cielo}, vento ${Math.round(m.adesso.vento_kmh)} km/h. Oggi: ${g(m.giorni[0])}. Domani: ${g(m.giorni[1])} (la minima di domani è quella di stanotte). Sul tempo rispondi con questi numeri, senza aggiungere cose che qui non ci sono.]`;
+    return `\n[Meteo dove si trova lui, Apple Meteo adesso: ${Math.round(m.adesso.temperatura)} °C (percepiti ${Math.round(m.adesso.percepita)} °C), ${m.adesso.cielo}, vento ${Math.round(m.adesso.vento_kmh)} km/h. Oggi: ${g(m.giorni[0])}. Domani: ${g(m.giorni[1])} (la minima di domani è quella di stanotte). Sul tempo rispondi con questi numeri, senza aggiungere cose che qui non ci sono.]`;
   } catch { return ""; }
 }
 const SUL_FUNZIONAMENTO = /(microfono|(il tuo |la tua )?(volume|voce) (è |era )?(basso|bassa|più basso|più bassa)|ti sento (più |un po' più )?(piano|basso)|non mi senti|mi ascolti bene|\bbuild\b|il tuo cervello|cervello nuovo|(rispondi|sei) (più |un po' più )?lent|mi rispondi (più )?lentamente|\bissue\b|claude code|ti sento (più )?piano|cuffi|altoparlant|non ti sento)/i;
@@ -7154,6 +7185,13 @@ Deno.serve(async (req) => {
   }
   if (corpo?.episodi_chiudi === true) {                                                   // pg_cron (ogni 10 min) → jarvis-briefing → qui
     try { return json(await chiudiEpisodi(6)); } catch (e) { return json({ errore: (e as Error).message }); }
+  }
+  if (corpo?.meteo_prova === true) {                                                      // 6 dic: controllo di Apple Meteo (gratis)
+    try {
+      const disponibili = await (await fetch("https://weatherkit.apple.com/api/v1/availability/45.4642/9.1900?country=IT",
+        { headers: { Authorization: `Bearer ${await tokenMeteoApple()}` }, signal: AbortSignal.timeout(8000) })).json().catch(() => null);
+      return json({ milano: await meteoPunto(45.4642, 9.19, "Milano", 3), disponibili });
+    } catch (e) { return json({ errore: (e as Error).message }, 500); }
   }
   if (corpo?.radar_avviso === true) {                                                     // pg_cron → jarvis-briefing → qui: avvisare adesso?
     try { return json(await radarAvviso()); } catch (e) { return json({ manda: false, errore: (e as Error).message }); }
