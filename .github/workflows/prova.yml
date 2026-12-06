@@ -50,6 +50,7 @@ jobs:
           echo "ID=$ID" >> "$GITHUB_ENV"
           xcrun simctl install "$UDID" "$APP"
           xcrun simctl privacy "$UDID" grant all "$ID" || true
+          xcrun simctl privacy "$UDID" grant contacts "$ID" || true
 
       # 6 dic (banco della tastiera, video del signore 21:44 / 22:17 / 22:19): con [tastiera] nel commit apre Messaggi e Confidente,
       # tocca il primo campo (-provaTastiera) e fotografa la salita della tastiera, per ogni correzione candidata (-provaVariante)
@@ -72,8 +73,8 @@ jobs:
               for k in 1 2 3 4 5; do sleep 0.8; scatta "tastiera_${r}_v${v}_${k}"; done
             done
           }
-          prova messaggi 0 1 3 4 6 7
-          prova confidente 0 1 2 3 6 7
+          prova confidente 0 8
+          prova messaggi 0 8
           ls foto | wc -l
 
       - name: Fotografa gli ologrammi
