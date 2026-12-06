@@ -5690,7 +5690,7 @@ function pulisci(messaggi: any[]) {
 const modelliAssenti = new Set<string>();   // modelli che l'account non ha: per questa istanza si saltano
 // Decisione 4 (24 ott): quando l'app chiude la linea (il signore ha interrotto) il cervello si ferma subito: nessun nuovo giro.
 const LINEA_CHIUSA = "linea chiusa dall'app: il signore ha interrotto";
-async function chiamaClaude(messages: any[], modelloChiesto: string, tools: any[], suTesto: (d: string) => void, suStacco: () => void = () => {}, linea?: AbortSignal, voceRapida = false, senzaStrumenti = false, senzaRagionare = false, segnoFinale = true, memoria = ""): Promise<any> {
+async function chiamaClaude(messages: any[], modelloChiesto: string, tools: any[], suTesto: (d: string) => void, suStacco: () => void = () => {}, linea?: AbortSignal, voceRapida = false, senzaStrumenti = false, senzaRagionare = false, segnoFinale = true, memoria = "", pensa = false): Promise<any> {
   // in ordine: il modello chiesto, poi le riserve; quelli che l'account non ha si saltano.
   // Revisione 24 ott: in fondo anche il modello principale. Quasi tutte le domande a voce vanno sulla riserva (Sonnet):
   // se era proprio lei a essere sovraccarica, prima non c'era nessun altro da provare e il signore sentiva l'errore.
@@ -5700,7 +5700,7 @@ async function chiamaClaude(messages: any[], modelloChiesto: string, tools: any[
   for (const modello of fila) {
     if (linea?.aborted) throw new Error(LINEA_CHIUSA);   // decisione 4: dopo l'interruzione nemmeno il modello di riserva parte
     try {
-      return await chiamaClaudeUnaVolta(messages, modello, tools, suTesto, suStacco, linea, voceRapida, senzaStrumenti, senzaRagionare, segnoFinale, memoria);
+      return await chiamaClaudeUnaVolta(messages, modello, tools, suTesto, suStacco, linea, voceRapida, senzaStrumenti, senzaRagionare, segnoFinale, memoria, pensa);
     } catch (e) {
       // modello non disponibile o sovraccarico prima di aver detto nulla: si prova il successivo
       const m = (e as Error).message;
@@ -5770,10 +5770,24 @@ function langfuse(modello: string, inizio: Date, primaParola: Date | null, uso: 
 const senzaSforzo = new Set<string>();
 const senzaScelta = new Set<string>();   // 13 nov: i modelli che non accettano tool_choice «none» (si ricorda, come lo sforzo)
 const pensieroObbligato = new Set<string>();   // 13 nov: i modelli che non accettano thinking «disabled» (si ricorda)
-const sforzo = (modello: string, voceRapida = false) =>
+const sforzo = (modello: string, voceRapida = false, pensa = false) =>
   Deno.env.get("SFORZO") === "off" || senzaSforzo.has(modello) ? null
+    : /sonnet/i.test(modello) && pensa ? "medium"   // 282
     : /haiku|sonnet/i.test(modello) ? "low"
     : voceRapida && /opus/i.test(modello) && Deno.env.get("OPUS_VOCE_SFORZO") !== "off" ? "low" : null;
+/// 282 (pezzo 6, 6 dic, i modelli dinamici): Sonnet resta (cache calda, nessun cambio di modello) ma nei momenti che chiedono
+/// giudizio ragiona di più: sforzo «medium» invece di «low». Dati della settimana: Opus 1a parola 6,1 s e 4 volte il costo di Sonnet,
+/// Haiku 3,5 s (cache sempre fredda); «secondo te» / «che ne pensi» da soli erano chiacchiera in 13 frasi su 18. Quindi: il consiglio
+/// chiesto su una cosa vera (amore, vita, lavoro), quando il signore è giù, e le modalità confronto e Confidente. Opus resta su richiesta.
+const PAROLA = (x: string) => `(?<![\\p{L}])(?:${x})(?![\\p{L}])`;
+const CHIEDE_CONSIGLIO = "secondo te|che ne pensi|cosa ne pensi|cosa faresti|cosa devo fare|cosa dovrei fare|che dovrei fare|dovrei|come mi comporto|dammi un consiglio|mi dai un consiglio|che mi consigli|cosa mi consigli|consigliami|aiutami a (?:capire|decidere|scegliere)";
+const COSA_VERA = "bea|beatrice|amore|relazione|litig\\p{L}*|vita|lavoro|soldi|invest\\p{L}*|scelt\\p{L}*|decid\\p{L}*|futuro|amic\\p{L}*|figli\\p{L}*|famiglia|messina|discosizer|matteo|client\\p{L}*|graffiti|dipinger\\p{L}*|carriera|tecnologia";
+const PENSACI = new RegExp([
+  `${PAROLA(CHIEDE_CONSIGLIO)}[\\s\\S]{0,160}${PAROLA(COSA_VERA)}`,
+  `${PAROLA(COSA_VERA)}[\\s\\S]{0,160}${PAROLA(CHIEDE_CONSIGLIO)}`,
+  PAROLA("mi sento (?:un po['’ ]\\s*)?(?:solo|sola|giù|giu|triste|a pezzi|male|vuoto|demoralizzato|depresso)|sono (?:un po['’ ]\\s*)?(?:giù|giu|triste|a pezzi|demoralizzato|depresso)|sto (?:male|giù|giu|a pezzi)"),
+  PAROLA("ho litigato|non so (?:più )?(?:cosa|che) fare|non ce la faccio"),
+].join("|"), "iu");
 /// Idea A: le richieste che meritano il ragionamento pieno anche a voce.
 const RAGIONAMENTO = /\b(analizz|confront|ragion|valut|decid|calcol|conti\b|serat|incass|bilanc|progett|strateg|pianific|codice|script|profil|scriv|prepar|propost|riassum|pro e contro|convien|nel dettaglio|nei dettagli|spiegami bene|spiegamelo bene)/;
 function voceRapida(corpo: any, ultimaDomanda: string) {
@@ -5791,7 +5805,7 @@ const SILENZIO_ANTHROPIC_MS = 90_000;
 /// al massimo OPUS_IN_FILA_MS, e poi la rilegge invece di riscriverla. Sonnet e Haiku non aspettano mai.
 const OPUS_IN_FILA_MS = 8_000;
 let opusInCorso: Promise<void> | null = null;
-async function chiamaClaudeUnaVolta(messages: any[], modello: string, tools: any[], suTesto: (d: string) => void, suStacco: () => void = () => {}, linea?: AbortSignal, voceRapida = false, senzaStrumenti = false, senzaRagionare = false, segnoFinale = true, memoria = "") {
+async function chiamaClaudeUnaVolta(messages: any[], modello: string, tools: any[], suTesto: (d: string) => void, suStacco: () => void = () => {}, linea?: AbortSignal, voceRapida = false, senzaStrumenti = false, senzaRagionare = false, segnoFinale = true, memoria = "", pensa = false) {
   if (linea?.aborted) throw new Error(LINEA_CHIUSA);
   const inizio = new Date();
   let primaParola: Date | null = null;
@@ -5844,7 +5858,7 @@ async function chiamaClaudeUnaVolta(messages: any[], modello: string, tools: any
   // qualunque cosa dicesse la nota. Solo quando il messaggio del signore ha più foto insieme (le etichette «Foto N di M») lo sforzo è «medium»
   const ultimoVero = [...messages].reverse().find((m: any) => m?.role === "user" && utenteVero(m));
   const fotoInsieme = Array.isArray(ultimoVero?.content) && ultimoVero.content.filter((b: any) => b?.type === "text" && ETICHETTA_FOTO.test(String(b.text))).length > 1;
-  const sforzoTurno = (() => { const s0 = sforzo(modello, voceRapida); return s0 && fotoInsieme ? "medium" : s0; })();
+  const sforzoTurno = (() => { const s0 = sforzo(modello, voceRapida, pensa); return s0 && fotoInsieme ? "medium" : s0; })();
   const messaggi = cacheSistema ? (segnoFinale ? conSegnoFinale(conCacheStoria(pulisci(messages))) : conCacheStoria(pulisci(messages))) : pulisci(messages);
   // 270: il segno sulla memoria ferma solo se c'è posto (al massimo 4 segni in tutto: istruzioni, memoria e due nella conversazione;
   // con tre segni nella conversazione, come foto di prima più foto di adesso più storia, la memoria resta senza: è letta lo stesso)
@@ -7455,6 +7469,7 @@ Deno.serve(async (req) => {
         const nucleoLetto: Promise<FattoMem[]> = memoriaNucleo().catch(() => [] as FattoMem[]);   // 280: anche nel ritorno dal telefono
         let correzione = false;   // v154: il signore lo sta correggendo o è seccato con lui (niente risate né tono da gioco)
         let rapida = false;   // idea A: Opus a voce con sforzo «low» (si porta dietro in tutto il turno, anche dopo gli strumenti del dispositivo)
+        let pensa = false;    // 282: Sonnet ragiona di più (consigli su cose vere, quando è giù, modalità confronto e Confidente)
         // 13 nov (briefing già pronto): un passaggio solo, senza strumenti; con la posta dentro il turno ha letto testo altrui
         let briefingUnico = false, briefingConPosta = false;
         // v239 (3 dic 15:17: 6,9 s di ragionamento prima della prima parola): il briefing non ragiona in nessun giro; nel ritorno dal
@@ -7801,6 +7816,12 @@ Deno.serve(async (req) => {
           if (briefingModo) modello = MODELLO_RAPIDO;
           senzaRagionare = briefingModo;   // v239
           rapida = voceRapida(corpo, ultimaDomanda);
+          {   // 282
+            const frasePensa = senzaNoteApp(ultimaDomanda).toLowerCase();
+            const primaDiJ = String([...storia].reverse().find((m: any) => m?.role === "assistant")?.content ?? "");
+            pensa = !briefingModo && (PENSACI.test(frasePensa) || /Modalità attiva: (?:confronto|confidente)/i.test(modalitaCr)
+              || /^\s*modalit[aà] confidente/i.test(frasePensa) || /^\s*modalit[aà] confidente/i.test(primaDiJ));
+          }
           // B4: con Opus la prima parola arriva dopo qualche secondo: una frase d'attesa che riprende la richiesta (solo app nuove)
           // P4 (12 nov): anche con Sonnet e Haiku, se dopo 0,7 s non hanno ancora detto niente (uno strumento, una ricerca); con Opus
           // subito, perché tarda sempre. Anche nella risposta anticipata: l'app la tiene da parte e la usa solo se la adotta e tarda
@@ -7892,7 +7913,7 @@ Deno.serve(async (req) => {
             () => { scaricaInizio(); chiudiEco(); const resto = tono.svuota(); if (resto) invia({ t: "testo", d: resto }); if (detto && !/\s$/.test(detto)) { detto += " "; invia({ t: "testo", d: " " }); } }, linea.signal, rapida, (giro === 0 && briefingUnico) || (provaGenerale && corpo.senza_strumenti === true), senzaRagionare,
               // 6 dic (dati dal 5 dic 22:33: 105 primi giri, 24 riletture): la risposta preparata mentre il signore parla viene buttata più
               // di una volta su due e quasi mai rilegge l'ultima frase: lì il segno costa il 25% in più per niente. Negli altri turni resta
-              !(anticipo && giro === 0), memoriaSistema);
+              !(anticipo && giro === 0), memoriaSistema, pensa);   // 282
           if (!segnale) { scaricaInizio(); chiudiEco(); }
           { const resto = tono.svuota(); if (resto) invia({ t: "testo", d: resto }); }
           daEseguire = false;
