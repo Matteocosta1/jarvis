@@ -494,13 +494,15 @@ async function jwtApple() {
 // l'app (build 22 in poi) li toglie dallo schermo da sé e li fa dire alla voce. Stessa forma dei toni del cervello.
 const senzaToni = (t: string) => t.replace(/(^|\s)\[[a-z][a-z \-]{0,23}\](?!\()[ \t]*/g, "$1").replace(/[ \t]+([.,;:!?…])/g, "$1").replace(/[ \t]{2,}/g, " ").trim();
 
-async function push(host: string, jwt: string, token: string, titolo: string, testo: string, azione: string) {
+// 7 dic, 14.0 (21), pezzo A1: con `voce` (il link breve del file con la frase detta da JARVIS) la notifica porta "mutable-content":
+// sull'iPhone JarvisVoce lo scarica e lo mette come suono; se non ci riesce, resta il suono di sempre.
+async function push(host: string, jwt: string, token: string, titolo: string, testo: string, azione: string, voce = "") {
   const r = await fetch(`${host}/3/device/${token}`, {
     method: "POST",
     headers: { authorization: `bearer ${jwt}`, "apns-topic": Deno.env.get("JARVIS_BUNDLE_ID") ?? "", "apns-push-type": "alert", "apns-priority": "10", "content-type": "application/json" },
     body: JSON.stringify({
-      aps: { alert: { title: titolo, body: senzaToni(testo).slice(0, 1500) }, sound: "default", "interruption-level": "active" },
-      jarvis_azione: azione, jarvis_testo: testo.slice(0, 3000),
+      aps: { alert: { title: titolo, body: senzaToni(testo).slice(0, 1500) }, sound: "default", "interruption-level": "active", ...(voce ? { "mutable-content": 1 } : {}) },
+      jarvis_azione: azione, jarvis_testo: testo.slice(0, 3000), ...(voce ? { voce } : {}),
     }),
   });
   let motivo = "";
@@ -508,7 +510,7 @@ async function push(host: string, jwt: string, token: string, titolo: string, te
   return { ok: r.ok, stato: r.status, motivo };
 }
 
-async function mandaATutti(titolo: string, testo: string, azione: string) {
+async function mandaATutti(titolo: string, testo: string, azione: string, voce = "") {
   const jwt = await jwtApple();
   if (!jwt) return { errore: "chiavi Apple per le notifiche (APNS_KEY_P8, APNS_KEY_ID, APNS_TEAM_ID) non configurate" };
   if (!Deno.env.get("JARVIS_BUNDLE_ID")) return { errore: "manca il segreto JARVIS_BUNDLE_ID (identificatore dell'app in Xcode)" };
@@ -517,12 +519,50 @@ async function mandaATutti(titolo: string, testo: string, azione: string) {
   if (!tokens.length) return { errore: "nessun iPhone registrato: aprire l'app JARVIS una volta e accettare le notifiche" };
   let inviate = 0; const esiti: string[] = [];
   for (const t of tokens) {
-    let e = await push("https://api.push.apple.com", jwt, t, titolo, testo, azione);
-    if (!e.ok && e.motivo === "BadDeviceToken") e = await push("https://api.sandbox.push.apple.com", jwt, t, titolo, testo, azione);  // build di sviluppo da Xcode
+    let e = await push("https://api.push.apple.com", jwt, t, titolo, testo, azione, voce);
+    if (!e.ok && e.motivo === "BadDeviceToken") e = await push("https://api.sandbox.push.apple.com", jwt, t, titolo, testo, azione, voce);  // build di sviluppo da Xcode
     if (!e.ok && (e.stato === 410 || e.motivo === "BadDeviceToken" || e.motivo === "Unregistered")) await db.from("jarvis_dispositivi").delete().eq("token", t);
     if (e.ok) inviate++; else esiti.push(`${e.stato} ${e.motivo}`.trim());
   }
   return { inviate, dispositivi: tokens.length, ...(esiti.length ? { errori: esiti } : {}) };
+}
+
+// ───────── 7 dic · 14.0 (21) · PEZZO A1: LA VOCE DI JARVIS NELLE NOTIFICHE, AD APP CHIUSA (il signore, 6 dic 22:06 e 22:15; 7 dic 02:08) ─────────
+// La frase la dice il cervello con la voce di sempre (stessa voce, stesso modello, stessi consumi: la richiesta «voce» con «flusso»,
+// PCM 16 bit mono), qui diventa un wav (iOS suona come notifica solo aiff, wav o caf, sotto i 30 secondi), va in un secchio privato
+// e nella notifica entra un link che scade dopo 10 minuti. Ogni problema → null: la notifica parte col suono di sempre.
+const SECCHIO_VOCE = "jarvis-voce-notifiche";
+async function voceNotifica(testo: string): Promise<string | null> {
+  try {
+    const r = await fetch(`${Deno.env.get("SUPABASE_URL")}/functions/v1/jarvis`, {
+      method: "POST", signal: AbortSignal.timeout(25_000),
+      headers: { "content-type": "application/json", "x-jarvis-token": Deno.env.get("JARVIS_TOKEN") ?? "" },
+      body: JSON.stringify({ voce: testo.slice(0, 400), flusso: true }),
+    });
+    const tipo = r.headers.get("content-type") ?? "";
+    if (!r.ok || !tipo.startsWith("audio/pcm")) return null;
+    const frequenza = Number(tipo.match(/rate=(\d+)/)?.[1] ?? 24000) || 24000;
+    let pcm = new Uint8Array(await r.arrayBuffer());
+    if (pcm.length % 2) pcm = pcm.subarray(0, pcm.length - 1);
+    if (pcm.length < frequenza / 5 || pcm.length > frequenza * 2 * 29) return null;   // vuoto o oltre 29 secondi
+    const wav = new Uint8Array(44 + pcm.length);
+    const v = new DataView(wav.buffer);
+    const scrivi = (da: number, t: string) => { for (let i = 0; i < t.length; i++) wav[da + i] = t.charCodeAt(i); };
+    scrivi(0, "RIFF"); v.setUint32(4, 36 + pcm.length, true); scrivi(8, "WAVE");
+    scrivi(12, "fmt "); v.setUint32(16, 16, true); v.setUint16(20, 1, true); v.setUint16(22, 1, true);
+    v.setUint32(24, frequenza, true); v.setUint32(28, frequenza * 2, true); v.setUint16(32, 2, true); v.setUint16(34, 16, true);
+    scrivi(36, "data"); v.setUint32(40, pcm.length, true);
+    wav.set(pcm, 44);
+    const nome = `${Date.now()}-${crypto.randomUUID().slice(0, 8)}.wav`;
+    const { error } = await db.storage.from(SECCHIO_VOCE).upload(nome, wav, { contentType: "audio/wav", upsert: false });
+    if (error) return null;
+    const { data } = await db.storage.from(SECCHIO_VOCE).createSignedUrl(nome, 600);
+    // le voci di più di un giorno non servono più (l'iPhone le ha già scaricate)
+    const { data: vecchie } = await db.storage.from(SECCHIO_VOCE).list("", { limit: 100, sortBy: { column: "created_at", order: "asc" } });
+    const via = (vecchie ?? []).filter((f: any) => f.created_at && Date.parse(f.created_at) < Date.now() - 86_400_000).map((f: any) => String(f.name));
+    if (via.length) await db.storage.from(SECCHIO_VOCE).remove(via);
+    return data?.signedUrl?.startsWith("https://") ? data.signedUrl : null;
+  } catch { return null; }
 }
 
 // ───────── 26 ott sera: la Dynamic Island della PIOGGIA, accesa dal cervello anche ad app chiusa (push-to-start, iOS 17.2+) ─────────
@@ -585,6 +625,11 @@ Deno.serve(async (req) => {
     if (!g) return json({ errore: "gettone vuoto" }, 400);
     await db.from("jarvis_isola").upsert({ gettone: g, creato: new Date().toISOString() });
     return json({ ok: true });
+  }
+  if (corpo.prova_voce === true) {                                                   // 7 dic, pezzo A1: la notifica di prova con la voce (solo a mano)
+    const testo = "Sir, prova della voce: mi sente?";
+    const voce = await voceNotifica(testo);
+    return json({ ...(await mandaATutti("JARVIS", testo, "avviso", voce ?? "")), voce: !!voce });
   }
   if (corpo.attese === true) {                                                       // 6 dic: «avvisami quando…» (strumento avvisami_quando del cervello)
     const adesso = new Date(), ora = adesso.toISOString();
