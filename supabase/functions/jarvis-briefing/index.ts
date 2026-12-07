@@ -710,7 +710,7 @@ Deno.serve(async (req) => {
       .lte("quando", adesso.toISOString()).gte("quando", new Date(adesso.getTime() - 6 * 3600_000).toISOString()).order("quando").limit(5);
     let inviate = 0;
     for (const r of data ?? []) {
-      const testo = `Sir, aveva detto${r.persona ? ` a ${r.persona}` : ""}: ${r.testo}`;
+      const testo = r.persona ? `Sir, aveva detto a ${r.persona}: ${r.testo}` : `Sir, promemoria: ${r.testo}`;   // 7 dic: i promemoria con l'ora ora passano da qui
       const e = await mandaATutti("Promemoria di JARVIS", testo, "leggi");
       await db.from("jarvis_ricordi").update({ avvisato: adesso.toISOString() }).eq("id", r.id);
       if (!(e as any).errore) inviate++;
