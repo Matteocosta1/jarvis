@@ -663,6 +663,19 @@ Deno.serve(async (req) => {
     const voce = await voceNotifica(testo);
     return json({ ...(await mandaATutti("JARVIS", testo, "avviso", voce ?? "")), voce: !!voce });
   }
+  if (corpo.maggiordomo === true) {                                                  // 7 dic, B pezzo 3: il giro del maggiordomo (10, 15, 19 di Roma)
+    if (daCron && !corpo.forza && ![10, 15, 19].includes(oraRoma())) return json({ saltato: true, ora_roma: oraRoma() });
+    try {
+      const r = await fetch(`${Deno.env.get("SUPABASE_URL")}/functions/v1/jarvis`, {
+        method: "POST", signal: AbortSignal.timeout(40_000),
+        headers: { "content-type": "application/json", "x-jarvis-token": Deno.env.get("JARVIS_TOKEN") ?? "" },
+        body: JSON.stringify({ maggiordomo: true }),
+      });
+      const d: any = await r.json().catch(() => ({}));
+      if (!d.manda || typeof d.testo !== "string") return json({ inviata: false, motivo: d.motivo ?? d.errore ?? `cervello ${r.status}` });
+      return json({ ...(await mandaATutti("JARVIS", d.testo, "avviso")), testo: d.testo });
+    } catch (e) { return json({ inviata: false, errore: (e as Error).message }); }
+  }
   if (corpo.build === true) {                                                        // 7 dic, B pezzo 2: la build finita, detta da solo
     try { return json(await buildFinita(corpo.prova === true)); } catch (e) { return json({ errore: (e as Error).message }); }
   }

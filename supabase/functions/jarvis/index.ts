@@ -3067,6 +3067,60 @@ async function avvisiAttese(): Promise<string> {
   } catch { return ""; }
 }
 
+// ───────── 7 dic · B, PEZZO 3: IL GIRO DEL MAGGIORDOMO (il signore 03:08: «giro del maggiordomo»; 03:43: «procedi») ─────────
+/// Alle 10, alle 15 e alle 19 (pg_cron → jarvis-briefing → qui) JARVIS guarda da solo le cose in sospeso e le date di oggi e sceglie al
+/// massimo UNA cosa che conta adesso; se niente conta, tace. Nessun modello se il signore sta parlando con lui (ultima frase da meno
+/// di 20 minuti), se è in vetrina, focus o serata, o se non c'è niente da guardare. Il modello piccolo, una chiamata.
+const ISTRUZIONI_MAGGIORDOMO = `Sei JARVIS, il maggiordomo di ${NOME}: lo chiami «Sir» e gli dai del Lei. Tre volte al giorno guardi da solo le cose che sai e decidi se dirgliene UNA adesso, con una notifica che lui sente con la tua voce. Ricevi l'ora, quello che gli hai già detto oggi e le cose: quelle in sospeso (#numero, con il giorno se c'è, da quando aspettano e se gliel'hai già detta) e le date di oggi dalla memoria (#data).
+Scegli la cosa che adesso gli è utile davvero: una che ha il giorno oggi o domani, una data di oggi (un compleanno con gli auguri; una ricorrenza delicata con una frase gentile e discreta), oppure una che aspetta da giorni e che oggi può fare. Se nessuna gli serve adesso, taci: è la scelta di un buon maggiordomo.
+La notifica si legge anche sullo schermo bloccato, davanti ad altri: regali e sorprese, liti, salute, soldi e cose di altre persone li tieni per quando parlate a voce.
+Una cosa detta oggi o negli ultimi due giorni la lasci riposare.
+Una frase sola, che comincia con «Sir,», al massimo 160 caratteri, concreta e naturale, come un maggiordomo che ricorda una cosa al momento giusto (es. «Sir, stasera passa la carta: il sacco va fuori dopo cena.»).
+Rispondi SOLO con un oggetto JSON: {"dire": false} oppure {"dire": true, "id": il numero della cosa (null per una data), "testo": "la frase"}.`;
+async function maggiordomo(): Promise<{ manda: boolean; testo?: string; motivo?: string }> {
+  const ora = new Date();
+  const { data: c } = await db.from("jarvis_cache").select("valore, aggiornato").eq("chiave", "modalita").maybeSingle();
+  const modo = c?.valore?.nome && c?.aggiornato && ora.getTime() - Date.parse(String(c.aggiornato)) < 3 * 3600_000 ? String(c.valore.nome) : "";
+  if (["vetrina", "focus", "serata"].includes(modo)) return { manda: false, motivo: `modalità ${modo}` };
+  const { data: ultima } = await db.from("jarvis_giornata").select("creato").order("creato", { ascending: false }).limit(1).maybeSingle();
+  if (ultima?.creato && ora.getTime() - Date.parse(String(ultima.creato)) < 20 * 60_000) return { manda: false, motivo: "sta parlando con JARVIS" };
+  const oggi = new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Rome" }).format(ora);
+  const { data: m } = await db.from("jarvis_cache").select("valore").eq("chiave", "maggiordomo").maybeSingle();
+  const detti: string[] = m?.valore?.giorno === oggi && Array.isArray(m?.valore?.detti) ? m.valore.detti.map((x: unknown) => String(x)) : [];
+  const [{ data: aperte }, date] = await Promise.all([
+    db.from("jarvis_aperti").select("id, testo, scade, dal, offerto_il").eq("chiuso", false).order("dal", { ascending: false }).limit(20),
+    dateDiOggi().catch(() => [] as string[]),
+  ]);
+  const giorno = (x: unknown) => new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Rome" }).format(new Date(String(x)));
+  const righe: string[] = [
+    ...(aperte ?? []).map((a: any) => `#${a.id} ${String(a.testo).replace(/\s+/g, " ")}${a.scade ? ` [giorno: ${a.scade}]` : ""} [aspetta dal ${giorno(a.dal)}]${a.offerto_il ? ` [già detta il ${giorno(a.offerto_il)}]` : ""}`),
+    ...(date as string[]).map((d: string) => `#data ${d}`),
+  ];
+  if (!righe.length) return { manda: false, motivo: "niente da guardare" };
+  const adesso = new Intl.DateTimeFormat("it-IT", { timeZone: "Europe/Rome", weekday: "long", day: "numeric", month: "long", hour: "2-digit", minute: "2-digit" }).format(ora);
+  const domanda = `ADESSO: ${adesso} (oggi è il ${oggi})\nGIÀ DETTO OGGI: ${detti.join(" · ") || "niente"}\nCOSE:\n${righe.join("\n")}`;
+  const out = await testoBreve(ISTRUZIONI_MAGGIORDOMO, domanda, 300, 20000);
+  inSottofondo(db.from("jarvis_consumi").insert({ servizio: "maggiordomo", modello: MODELLO_RAPIDO, caratteri: ISTRUZIONI_MAGGIORDOMO.length + domanda.length + out.length }).then(() => {}, () => {}));
+  let o: any = null;
+  try { o = JSON.parse(out.slice(out.indexOf("{"), out.lastIndexOf("}") + 1)); } catch { /* sotto: si tace */ }
+  const testo = typeof o?.testo === "string" ? o.testo.trim().slice(0, 300) : "";
+  if (o?.dire !== true || testo.length < 10) return { manda: false, motivo: "niente che conta adesso" };
+  const id = Number(o?.id);
+  if (Number.isInteger(id) && (aperte ?? []).some((a: any) => Number(a.id) === id)) await db.from("jarvis_aperti").update({ offerto_il: ora.toISOString() }).eq("id", id);
+  await db.from("jarvis_cache").upsert({ chiave: "maggiordomo", valore: { giorno: oggi, detti: [...detti, testo].slice(-6), ultimo: { testo, quando: ora.toISOString() } }, aggiornato: ora.toISOString() });
+  return { manda: true, testo };
+}
+/// La notifica del maggiordomo nel contesto del turno dopo (entro 2 ore, una volta sola): così se il signore risponde, JARVIS sa a cosa.
+async function maggiordomoDetto(): Promise<string> {
+  try {
+    const { data } = await db.from("jarvis_cache").select("valore").eq("chiave", "maggiordomo").maybeSingle();
+    const v = data?.valore, u = v?.ultimo;
+    if (!u?.testo || !u?.quando || Date.now() - Date.parse(String(u.quando)) > 2 * 3600_000 || v?.letto === u.quando) return "";
+    await db.from("jarvis_cache").update({ valore: { ...v, letto: u.quando } }).eq("chiave", "maggiordomo");
+    return `\n[Notifica che gli hai mandato da solo, con la tua voce (${quando(u.quando)}): «${String(u.testo)}»]`;
+  } catch { return ""; }
+}
+
 /// L'ultimo controllo di compilazione («Compila», non quelli saltati perché il commit non lo chiedeva) di un ramo o di un commit.
 async function ultimoControllo(fullName: string, filtro: string) {
   const d: any = await ghLeggi(`/repos/${fullName}/actions/runs?${filtro}&per_page=30`);
@@ -7487,6 +7541,9 @@ Deno.serve(async (req) => {
       return json({ milano: await meteoPunto(45.4642, 9.19, "Milano", 3), disponibili });
     } catch (e) { return json({ errore: (e as Error).message }, 500); }
   }
+  if (corpo?.maggiordomo === true) {                                                      // 7 dic: pg_cron → jarvis-briefing → qui: dire una cosa adesso?
+    try { return json(await maggiordomo()); } catch (e) { return json({ manda: false, errore: (e as Error).message }); }
+  }
   if (corpo?.radar_avviso === true) {                                                     // pg_cron → jarvis-briefing → qui: avvisare adesso?
     try { return json(await radarAvviso()); } catch (e) { return json({ manda: false, errore: (e as Error).message }); }
   }
@@ -7923,7 +7980,7 @@ Deno.serve(async (req) => {
           const [[{ base: memBase }, fatte, avvisoCr, filo, impegniCr, vicinoA], vince, ripetuta] = await Promise.all([Promise.all([
             cronometra("memoria", memoriaRecente().then((r) => ({ base: r }))),   // 280: gli ultimi due giorni (il nucleo è in testa)
             cronometra("azioni", azioniRecenti().catch(() => [] as string[])),
-            cronometra("avvisi", Promise.all([avvisoCredito(), provaGenerale ? Promise.resolve("") : avvisiAttese()]).then(([a, b]) => a + b)),   // 6 dic: + gli avvisi GitHub
+            cronometra("avvisi", Promise.all([avvisoCredito(), provaGenerale ? Promise.resolve("") : avvisiAttese(), provaGenerale ? Promise.resolve("") : maggiordomoDetto()]).then(([a, b, m]) => a + b + m)),   // 6 dic: + gli avvisi GitHub; 7 dic: + il maggiordomo
             cronometra("filo", conFilo ? leggiFilo(dispositivo, battute).catch(() => ({ riassunto: "", uscite: [] as Battuta[], ereditate: [] as boolean[] }))
               : Promise.resolve({ riassunto: "", uscite: [] as Battuta[], ereditate: [] as boolean[] })),
             cronometra("impegni", provaGenerale ? Promise.resolve("") : impegniDaConfermare()),   // la notte di JARVIS
