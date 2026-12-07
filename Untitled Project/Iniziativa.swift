@@ -378,6 +378,17 @@ final class Iniziativa {
 
     // MARK: I comandi a voce (come nel mockup)
 
+    /// 14.0 (22) (7 dic, il signore: «mi devo concentrare niente distrazioni per un'ora» andava al cervello, che rispondeva «un'ora di
+    /// silenzio» senza poterlo fare): chiedere di concentrarsi o di non essere disturbato vale come «non ora». Solo frasi corte e senza
+    /// un messaggio da mandare, così «scrivi a Matteo che mi devo concentrare» o una domanda lunga vanno al cervello come prima.
+    static func chiedeConcentrazione(_ nuda: String) -> Bool {
+        let parole = nuda.split(separator: " ")
+        guard parole.count <= 10 else { return false }
+        if ["scrivi", "scrivigli", "scrivile", "manda", "mandagli", "mandale", "messaggio", "rispondi", "dille", "digli"].contains(where: { p in parole.contains { $0 == p } }) { return false }
+        return ["niente distrazioni", "nessuna distrazione", "non disturbarmi", "non mi disturbare", "devo concentrarmi",
+                "mi devo concentrare", "fammi concentrare", "lasciami concentrare"].contains { nuda.contains($0) }
+    }
+
     /// «Non ora», «basta iniziative», «riprendi le iniziative»: la battuta di JARVIS (nil: non è un comando delle iniziative).
     func comando(_ frase: String) -> String? {
         let n = Regia.paroleComando(frase).joined(separator: " ")
@@ -387,7 +398,7 @@ final class Iniziativa {
         }
         // 14.0 (16): paroleComando toglie l'«ora» finale («non ora» → «non»): il comando non scattava mai e la frase andava al cervello
         let nuda = FineFrase.paroleNude(frase).joined(separator: " ")
-        if n == "non ora" || nuda == "non ora" || nuda == "non adesso" {
+        if n == "non ora" || nuda == "non ora" || nuda == "non adesso" || Self.chiedeConcentrazione(nuda) {
             pausaFino = Date().addingTimeInterval(3600)
             coda.removeAll { !$0.urgente && $0.tipo == .messaggio }
             Regia.condivisa.evento("iniziative: zitto per un'ora")
