@@ -115,7 +115,7 @@ struct StratoFilo: View {
         // 5 dic: il visore delle foto e dei video della tab (un tocco, «aprila», «la seconda»): qui, così resta aperto anche se la
         // tab intanto sparisce
         .fullScreenCover(item: $filo.visore) { v in
-            VistaImmagini(immagini: v.lista.map { Immagine(fonte: "Le sue foto", locale: $0.id, secondi: $0.secondi) }, iniziale: v.da)
+            VistaImmagini(immagini: v.lista.map(\.immagine), iniziale: v.da)      // 14.0 (23): anche le immagini del web
         }
     }
 }

@@ -2978,6 +2978,8 @@ final class Jarvis: NSObject, ObservableObject {
         for n in nuove where !tutte.contains(where: { $0.id == n.id }) { tutte.append(n) }
         messaggi[i].immagini = Array(tutte.prefix(40))
         salva()
+        // 14.0 (23) (il signore, 18:38: «me le metti sulla TAB»): le immagini del web e di Discogs pronte per la tab, come le foto
+        Filo.condiviso.ricordaImmagini(tutte, nellaTab: Strumenti.vuoleLaTab(strumenti.fraseInCorso))
     }
 
     /// Prima di ascoltare la musica: finisce di dire la frase in corso («Ascolto.») e poi tace.

@@ -276,7 +276,7 @@ struct BloccoMediaFilo: View {
         return Group {
             switch c {
             case .media(let i):
-                Miniatura(immagine: Immagine(locale: media[i].id), lato: 160)
+                Miniatura(immagine: media[i].immagine, lato: 160)
                     .saturation(0)
                     .colorMultiply(Olo.ciano)
                     .opacity(0.9)
@@ -304,7 +304,7 @@ struct BloccoMediaFilo: View {
     }
 
     private func etichetta(_ m: MediaFilo) -> String {
-        m.secondi.map { "Video di \(VideoBreve.durata($0))" } ?? "Foto"
+        m.secondi.map { "Video di \(VideoBreve.durata($0))" } ?? (m.web == nil ? "Foto" : "Immagine")
     }
 
     private func etichetta(_ c: Cella) -> String {
@@ -325,7 +325,7 @@ private struct MediaTab: View {
 
     var body: some View {
         ZStack(alignment: .bottomTrailing) {
-            Miniatura(immagine: Immagine(locale: media.id), lato: grande ? 420 : 160)
+            Miniatura(immagine: media.immagine, lato: grande ? 420 : 160)
             if media.secondi != nil {
                 VideoMutoFilo(id: media.id, lettore: lettore, gira: gira)
                     .allowsHitTesting(false)
@@ -559,7 +559,8 @@ nonisolated enum ComandoTab: Equatable {
         if e("(le )?tab normali|rimpicciolisci le tab|tab tutte normali") { return .tutte(zoom: false) }
         if e("chiudi le tab|via le tab|nascondi le tab|togli le tab|chiudi tutte e due le tab") { return .tutteVia }
         // le foto dell'ultima ricerca nella tab, quando lo chiede lui (il signore, 06:20: «la tab devo dirlo io che la voglio vedere lì»)
-        if e("(mettil|mettimel|aprimel|mostramel|portal|portamel|fammel)[aoei]( vedere)? (nella|sulla|in) tab|metti (le|la) foto (nella|sulla|in) tab|metti (i|il) video (nella|sulla|in) tab|(le foto|i video|la foto|il video) (nella|sulla|in) tab|nella tab") {
+        // 14.0 (23): anche le immagini del web e di Discogs («metti le immagini nella tab»)
+        if e("(mettil|mettimel|aprimel|mostramel|portal|portamel|fammel)[aoei]( vedere)? (nella|sulla|in) tab|metti (le|la) (foto|immagini|immagine) (nella|sulla|in) tab|metti (i|il) video (nella|sulla|in) tab|(le foto|i video|la foto|il video|le immagini|l immagine) (nella|sulla|in) tab|nella tab") {
             return .apri(foto: true)
         }
         let riapre = "(ri)?apri(mi)?|rimetti(mi)?|ridammi"

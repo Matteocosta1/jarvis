@@ -1,6 +1,8 @@
 #if os(iOS)
 import Foundation
 import AVFoundation
+import AudioToolbox      // 14.0 (23): ExtAudioFile (i vocali)
+import CoreAudioTypes    // AudioStreamBasicDescription
 import Speech
 import Vision
 import ImageIO
@@ -15,7 +17,7 @@ import CoreGraphics
 // - i video (gli ultimi 3): durata, cosa si vede nel primo fotogramma e cosa si sente: «<video 0:12 · si vede: auto · si sente: «…»>».
 // Il tetto di tempo (90 s) vale per tutto: quello che non si fa in tempo resta un segno semplice («<vocale 0:42>»).
 // I vocali di WhatsApp sono Opus dentro Ogg, che iOS non apre: si travasano (gli stessi pacchetti, nessuna ricompressione) in un CAF,
-// che AVFoundation legge (Opus in CAF, come i messaggi audio di iMessage); da lì un CAF semplice (PCM) per il riconoscimento.
+// che AudioToolbox legge (Opus in CAF, come i messaggi audio di iMessage); da lì un CAF semplice (PCM, 16 kHz) per il riconoscimento.
 nonisolated enum MediaChat {
     static let massimoFoto = 6          // al cervello (come le foto insieme)
     static let massimoEtichette = 24    // le altre foto più recenti: una riga con le cose che si vedono
@@ -205,7 +207,7 @@ nonisolated enum MediaChat {
 
 /// Un vocale di WhatsApp è Opus dentro Ogg (RFC 7845), che iOS non apre. Qui si leggono le pagine Ogg, si rimettono insieme i
 /// pacchetti Opus e si travasano così come sono in un CAF (Core Audio Format, che per l'Opus vuole la tabella dei pacchetti):
-/// AVFoundation lo apre e lo decodifica. Nessuna ricompressione, nessuna libreria.
+/// AudioToolbox (ExtAudioFile) lo apre e lo decodifica. Nessuna ricompressione, nessuna libreria.
 nonisolated enum OggOpus {
     nonisolated struct Letto: Sendable {
         var canali: Int
@@ -321,22 +323,42 @@ nonisolated enum OggOpus {
         return (await VideoBreve.trascrivi(url: pcm), quanto)
     }
 
-    /// Dal CAF Opus a un CAF PCM (quello che il riconoscimento apre di sicuro). Falso se AVFoundation non lo legge.
+    /// Il vocale più lungo che si trascrive: oltre, il riconoscimento non finirebbe comunque nei suoi 25 secondi.
+    static let massimoSecondi = 300
+
+    /// Dal CAF Opus a un CAF PCM a 16 kHz mono (il formato del riconoscimento vocale). Falso se non si legge.
+    /// 14.0 (23), 7 dic (crash delle 18:21 sulla chat con Matteo: `-[AVAudioFile framePosition]` → eccezione Objective-C, che Swift
+    /// non può prendere, e l'app chiusa): qui solo ExtAudioFile di AudioToolbox, che a ogni passo risponde con un codice d'errore e
+    /// non lancia mai eccezioni. Si legge finché il vocale finisce, senza chiedere a che punto si è.
     private static func decodifica(_ da: URL, in a: URL) -> Bool {
-        guard let ingresso = try? AVAudioFile(forReading: da) else { return false }
-        let formato = ingresso.processingFormat
-        guard let buffer = AVAudioPCMBuffer(pcmFormat: formato, frameCapacity: 16_384) else { return false }
-        var scritti: AVAudioFramePosition = 0
-        do {
-            let uscita = try AVAudioFile(forWriting: a, settings: formato.settings, commonFormat: formato.commonFormat, interleaved: formato.isInterleaved)
-            while ingresso.framePosition < ingresso.length {
-                try ingresso.read(into: buffer)
-                if buffer.frameLength == 0 { break }
-                try uscita.write(from: buffer)
-                scritti += AVAudioFramePosition(buffer.frameLength)
+        var aperto: ExtAudioFileRef?
+        guard ExtAudioFileOpenURL(da as CFURL, &aperto) == 0, let entrata = aperto else { return false }
+        defer { ExtAudioFileDispose(entrata) }
+        var pcm = AudioStreamBasicDescription(mSampleRate: 16_000, mFormatID: kAudioFormatLinearPCM,
+                                              mFormatFlags: kAudioFormatFlagIsSignedInteger | kAudioFormatFlagIsPacked,
+                                              mBytesPerPacket: 2, mFramesPerPacket: 1, mBytesPerFrame: 2, mChannelsPerFrame: 1,
+                                              mBitsPerChannel: 16, mReserved: 0)
+        let misura = UInt32(MemoryLayout<AudioStreamBasicDescription>.size)
+        guard ExtAudioFileSetProperty(entrata, kExtAudioFileProperty_ClientDataFormat, misura, &pcm) == 0 else { return false }
+        var creato: ExtAudioFileRef?
+        guard ExtAudioFileCreateWithURL(a as CFURL, kAudioFileCAFType, &pcm, nil, AudioFileFlags.eraseFile.rawValue, &creato) == 0,
+              let uscita = creato else { return false }
+        defer { ExtAudioFileDispose(uscita) }
+        let quadri: UInt32 = 4_096
+        var campioni = [Int16](repeating: 0, count: Int(quadri))
+        var scritti = 0
+        while scritti < massimoSecondi * 16_000 {
+            var letti = quadri
+            let stato: OSStatus = campioni.withUnsafeMutableBytes { byte in
+                var lista = AudioBufferList(mNumberBuffers: 1,
+                                            mBuffers: AudioBuffer(mNumberChannels: 1, mDataByteSize: UInt32(byte.count), mData: byte.baseAddress))
+                let s = ExtAudioFileRead(entrata, &letti, &lista)
+                guard s == 0, letti > 0 else { return s }
+                lista.mBuffers.mDataByteSize = letti * 2
+                return ExtAudioFileWrite(uscita, letti, &lista)
             }
-        } catch {
-            return scritti > 0
+            if stato != 0 || letti == 0 { break }
+            scritti += Int(letti)
         }
         return scritti > 0
     }

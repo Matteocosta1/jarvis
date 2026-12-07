@@ -61,6 +61,12 @@ struct RigaFilo: Identifiable, Equatable {
 nonisolated struct MediaFilo: Identifiable, Equatable, Sendable {
     let id: String
     let secondi: Double?
+    /// 14.0 (23), 7 dic (il signore, 18:38: «me le metti sulla TAB» dopo le immagini dal web): un'immagine del web o di Discogs.
+    /// Nil: una foto o un video del rullino (`id` è l'identificativo della libreria).
+    var web: Immagine? = nil
+
+    /// Quello che mostrano la tab e il visore: l'immagine del web, o la foto del rullino.
+    var immagine: Immagine { web ?? Immagine(fonte: "Le sue foto", locale: id, secondi: secondi) }
 }
 
 /// Un argomento di FILO (METEO, AGENDA, MESSAGGI…): la sua testata, le sue righe, fissato o no.
@@ -360,6 +366,15 @@ final class Filo: ObservableObject {
         ultimeFoto = (media, totale, video)
         fotoUltimaParola = true
         let n = max(totale, media.count)
+        // 14.0 (23): le immagini del web e di Discogs hanno il loro argomento, IMMAGINI, accanto a FOTO (il rullino)
+        if primo.web != nil {
+            let titolo = (primo.web?.titolo ?? "").trimmingCharacters(in: .whitespacesAndNewlines)
+            let riga = n > 1 ? "\(n) immagini" : (titolo.isEmpty ? "Immagine" : String(titolo.prefix(60)))
+            metti(CosaFilo(chiave: Filo.chiaveWeb, tipo: "lista", nomi: ["immagini", "immagine", "foto"], titolo: "Immagini", riga: riga,
+                           detto: "le immagini"))
+            mostra(Filo.chiaveWeb, titolo: "Immagini", riga: riga, sezione: nil, media: media, totale: n)
+            return
+        }
         let foto = max(0, n - video)
         let riga: String
         if n == 1 {
@@ -371,9 +386,9 @@ final class Filo: ObservableObject {
         } else {
             riga = "\(foto) foto e \(video) video"
         }
-        metti(CosaFilo(chiave: "foto:rullino", tipo: "lista", nomi: ["foto", "video"], titolo: "Foto", riga: riga, detto: "le foto",
+        metti(CosaFilo(chiave: Filo.chiaveRullino, tipo: "lista", nomi: ["foto", "video"], titolo: "Foto", riga: riga, detto: "le foto",
                        sezione: "Foto"))
-        mostra("foto:rullino", titolo: "Foto", riga: riga, sezione: "Foto", media: media, totale: n)
+        mostra(Filo.chiaveRullino, titolo: "Foto", riga: riga, sezione: "Foto", media: media, totale: n)
     }
 
     /// Le foto sono l'ultima cosa arrivata: «aprila», «la seconda» (senza «foto») valgono per loro finché lui non chiede altro a JARVIS.
@@ -387,6 +402,40 @@ final class Filo: ObservableObject {
     func ricordaFoto(_ media: [MediaFilo], totale: Int, video: Int) {
         guard !media.isEmpty else { return }
         ultimeFoto = (media, totale, video)
+    }
+
+    /// Le righe della tab con le foto del rullino e con le immagini del web.
+    static let chiaveRullino = "foto:rullino"
+    static let chiaveWeb = "foto:web"
+
+    /// 14.0 (23), 7 dic (il signore, 18:38: «me le metti sulla TAB» dopo «trovami i treni dipinti»): le immagini arrivate sotto la
+    /// risposta (web, Discogs) si ricordano come le foto del rullino: vince l'ultima ricerca, quale che sia. Nella tab vanno quando lui
+    /// la chiede (`nellaTab`: la frase dice «tab»), se no con «mettile nella tab» o regia foto_tab. Le foto del rullino (`locale`)
+    /// no: quelle le ricorda già foto_cerca, coi video.
+    func ricordaImmagini(_ immagini: [Immagine], nellaTab: Bool) {
+        let media = immagini.filter { $0.locale == nil && ($0.grande ?? $0.miniatura) != nil }
+            .prefix(60).map { MediaFilo(id: $0.id, secondi: nil, web: $0) }
+        guard !media.isEmpty else { return }
+        if nellaTab { mostraMedia(Array(media), totale: media.count, video: 0) } else { ricordaFoto(Array(media), totale: media.count, video: 0) }
+    }
+
+    /// 14.0 (23), 7 dic (il signore, 18:38: «chiudi la tab e chiudi le foto» → «le foto non erano aperte», mentre le vedeva): quello
+    /// che lui chiama «le foto» quando la sezione FOTO è chiusa. Prima il visore a tutto schermo, poi le foto nella tab (anche se la
+    /// tab è appena andata via nello stesso comando: erano lì). Nil: davvero non c'è niente di foto sullo schermo.
+    func chiudiFotoVisibili() -> String? {
+        if visore != nil {
+            visore = nil
+            return "chiuso il visore delle foto a tutto schermo"
+        }
+        let chiavi = [Filo.chiaveRullino, Filo.chiaveWeb]
+        let conFoto = argomenti.filter { a in a.righe.contains { chiavi.contains($0.id) } }
+        guard !conFoto.isEmpty else { return nil }
+        let viste = conFoto.contains { !$0.nascosto }
+        let ora = Date()
+        let appena = conFoto.contains { a in a.nascostoAlle.map { quando in ora.timeIntervalSince(quando) < 15 } ?? false }
+        guard viste || appena else { return nil }
+        for c in chiavi { togli(c) }
+        return viste ? "tolte dalla tab le foto che si vedevano" : "le foto erano nella tab, andata via con lei: tolte anche dal richiamo"
     }
 
     /// «Mettila nella tab», «aprimela nella tab», «riapri la tab con le foto»: le foto dell'ultima ricerca nella tab. Falso se non

@@ -304,7 +304,7 @@ final class Regia {
         }
         pezzi.append("SI APRONO: " + Regia.destinazioni.map(\.nome).joined(separator: ", "))
         // 14 nov (il signore: «come Iron Man: attivo, sveglio, reattivo»): la tab mostra da sola i dati che servono per decidere
-        pezzi.append("SEMPRE: apri(sezione), chiudi(sezione), da_parte (quella davanti va dietro, resta accesa), di_prima (torna davanti quella di prima), sfoglia, chiudi_tutto, pagine_apri (la tab bassa PAGINE, in basso a sinistra: le sezioni aperte a dischi; se una sezione è davanti, prima la mette dietro), pagine_chiudi. Al signore insegni le sue frasi, che il telefono capisce da solo: «apri la tab bassa», «chiudi la tab bassa» o «via le pagine», «pagina dopo», «apri questa pagina», «chiudi questa pagina». mostra(sezione, titolo, riga): il dato nella tab in alto a destra (FILO), divisa per argomento (sezione = di quale argomento è: Meteo, Briefing per l'agenda, Messaggi, Travel…), senza aprire sezioni. LA TAB DA SOLA: ogni volta che nella risposta dai un dato che serve al signore per decidere (meteo e pioggia, orari, impegni, percorsi e mezzi, numeri, incassi, un messaggio) e non è già sullo schermo davanti, mettilo nella tab con mostra mentre rispondi (titolo una parola, riga il dato in breve; l'agenda un impegno dopo l'altro separati da « · »; ogni altro elenco, cioè più voci dello stesso argomento come una lista o dei passi, con le voci una per riga dentro riga, separate da un a capo (\\n), fino a 20 e ognuna breve: la tab le mette in colonna e il signore le scorre col dito); per chiacchiere, pareri e battute niente tab. Resta finché parli, poi sparisce da sola; «fissalo» la tiene. «Mostrami…», «fammi vedere…» non aprono sezioni; «apri…» apre la sezione. Più cose in una frase («mettilo dietro e apri i messaggi», «torna allo studio»): fai tutto, in ordine. LA TAB A VOCE (sezione vuota): tab_fissa(titolo) e tab_sgancia(titolo) (titolo = l'argomento: Meteo, Agenda, Messaggi…; vuoto = quello di cui si parla), tab_togli(titolo), tab_vuota, tab_nascondi (va via, si richiama), tab_richiama, foto_tab (le foto dell'ultima foto_cerca nella tab alta, vere: il primo grande, i video che girano muti, gli altri sotto; quando chiede le foto nella tab). Le viste dell'ologramma della sezione davanti: vista(nome), coi nomi delle sue chip. Scorrere la pagina: mano scorri. «Mandalo a Foto», «portalo in Musica», «mandalo a LiDAR»: se il nome è di una sezione e non di una persona della rubrica è andare in quella sezione (apri), non un messaggio")
+        pezzi.append("SEMPRE: apri(sezione), chiudi(sezione), da_parte (quella davanti va dietro, resta accesa), di_prima (torna davanti quella di prima), sfoglia, chiudi_tutto, pagine_apri (la tab bassa PAGINE, in basso a sinistra: le sezioni aperte a dischi; se una sezione è davanti, prima la mette dietro), pagine_chiudi. Al signore insegni le sue frasi, che il telefono capisce da solo: «apri la tab bassa», «chiudi la tab bassa» o «via le pagine», «pagina dopo», «apri questa pagina», «chiudi questa pagina». mostra(sezione, titolo, riga): il dato nella tab in alto a destra (FILO), divisa per argomento (sezione = di quale argomento è: Meteo, Briefing per l'agenda, Messaggi, Travel…), senza aprire sezioni. LA TAB DA SOLA: ogni volta che nella risposta dai un dato che serve al signore per decidere (meteo e pioggia, orari, impegni, percorsi e mezzi, numeri, incassi, un messaggio) e non è già sullo schermo davanti, mettilo nella tab con mostra mentre rispondi (titolo una parola, riga il dato in breve; l'agenda un impegno dopo l'altro separati da « · »; ogni altro elenco, cioè più voci dello stesso argomento come una lista o dei passi, con le voci una per riga dentro riga, separate da un a capo (\\n), fino a 20 e ognuna breve: la tab le mette in colonna e il signore le scorre col dito); per chiacchiere, pareri e battute niente tab. Resta finché parli, poi sparisce da sola; «fissalo» la tiene. «Mostrami…», «fammi vedere…» non aprono sezioni; «apri…» apre la sezione. Più cose in una frase («mettilo dietro e apri i messaggi», «torna allo studio»): fai tutto, in ordine. LA TAB A VOCE (sezione vuota): tab_fissa(titolo) e tab_sgancia(titolo) (titolo = l'argomento: Meteo, Agenda, Messaggi…; vuoto = quello di cui si parla), tab_togli(titolo), tab_vuota, tab_nascondi (va via, si richiama), tab_richiama, foto_tab (nella tab alta le ultime trovate, le foto di foto_cerca o le immagini di immagini_cerca e Discogs, vere: il primo grande, i video che girano muti, gli altri sotto; quando chiede le foto o le immagini nella tab). Le viste dell'ologramma della sezione davanti: vista(nome), coi nomi delle sue chip. Scorrere la pagina: mano scorri. «Mandalo a Foto», «portalo in Musica», «mandalo a LiDAR»: se il nome è di una sezione e non di una persona della rubrica è andare in quella sezione (apri), non un messaggio")
         let recenti = eventi.filter { Date().timeIntervalSince($0.quando) < 600 }
         if !recenti.isEmpty {
             let f = DateFormatter()
@@ -409,7 +409,16 @@ final class Regia {
             return await apri(p.sezione)
         case "chiudi":
             let nome: String? = p.sezione.isEmpty ? nomeDavanti : (Regia.destinazione(p.sezione)?.nome ?? p.sezione)
-            guard let nome, pila?.voci.contains(where: { $0.sezione.nome == nome }) == true else { return .no("\(p.sezione) non è aperta") }
+            guard let nome, pila?.voci.contains(where: { $0.sezione.nome == nome }) == true else {
+                // 14.0 (23), 7 dic (il signore, 18:38: «chiudi la tab e chiudi le foto» → «le foto non erano aperte», mentre le
+                // vedeva nella tab): con FOTO chiusa, «le foto» sono quelle sullo schermo (il visore, la tab)
+                if ["foto", "immagini", "immagine", "galleria", "visore"].contains(Regia.chiave(nome ?? p.sezione)),
+                   let fatto = Filo.condiviso.chiudiFotoVisibili() {
+                    evento(fatto)
+                    return .fatto(fatto + " (la sezione Foto non era aperta)")
+                }
+                return .no("\(p.sezione) non è aperta")
+            }
             vai?(.chiudi(nome))
             evento("chiusa \(nome)")
             return .fatto("\(nome) chiusa")
@@ -490,9 +499,9 @@ final class Regia {
         // 5 dic (test delle 07:30: «mettilo nella TAB» è arrivato al cervello, che ha messo una riga di testo e ha detto «la tab mostra
         // solo testo»): le foto dell'ultima ricerca nel rullino nella tab, come «mettila nella tab» sul telefono
         case "fototab", "fotonellatab", "tabfoto":
-            guard Filo.condiviso.haFoto else { return .no("nessuna ricerca nel rullino da mettere nella tab: prima foto_cerca (con la descrizione)") }
+            guard Filo.condiviso.haFoto else { return .no("nessuna foto né immagine da mettere nella tab: prima foto_cerca (il rullino) o immagini_cerca (il web)") }
             Filo.condiviso.mettiFotoNellaTab()
-            return .fatto("nella tab le foto dell'ultima ricerca (il primo grande, i video girano muti, gli altri sotto; «+N» apre le altre)")
+            return .fatto("nella tab " + (Filo.condiviso.ultimeFoto?.media.first?.web != nil ? "le immagini" : "le foto") + " dell'ultima ricerca (il primo grande, i video girano muti, gli altri sotto; «+N» apre le altre)")
         case "tabnascondi":
             guard !Filo.condiviso.visti.isEmpty || Filo.condiviso.vuota else { return .fatto("la tab non si vede già") }
             Suoni.filoVia()
