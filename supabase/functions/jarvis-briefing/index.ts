@@ -568,6 +568,35 @@ async function voceNotifica(testo: string): Promise<string | null> {
   } catch { return null; }
 }
 
+// ───────── 7 dic · B, PEZZO 2: LA BUILD FINITA, DETTA DA SOLO (il signore 03:08: «build finita»; 03:25: «procedi») ─────────
+// Ogni controllo di compilazione («Compila», non quelli saltati o annullati) finito sul ramo di Xcode di JARVIS lo dice da sé, con la
+// voce: «Sir, il controllo della 21 è verde: può fare Archive.» o «… è rosso.». pg_cron ogni 2 minuti ({ build: true }): una lettura
+// a GitHub, nessun modello. Il primo giro (o un controllo finito da più di 30 minuti) si segna senza avvisare.
+const REPO_JARVIS = "Matteocosta1/jarvis", RAMO_XCODE_JARVIS = "claude/build-23";   // lo stesso ramo di RAMO_XCODE nel cervello
+async function buildFinita(prova = false) {
+  const h = { authorization: `Bearer ${Deno.env.get("GITHUB_TOKEN") ?? ""}`, accept: "application/vnd.github+json", "x-github-api-version": "2022-11-28", "user-agent": "JARVIS" };
+  const r = await fetch(`https://api.github.com/repos/${REPO_JARVIS}/actions/runs?branch=${encodeURIComponent(RAMO_XCODE_JARVIS)}&per_page=20`, { headers: h, signal: AbortSignal.timeout(10000) });
+  if (!r.ok) return { errore: `GitHub ${r.status}` };
+  const d: any = await r.json();
+  const c = ((d?.workflow_runs ?? []) as any[]).find((x) => x.name === "Compila" && x.status === "completed" && ["success", "failure"].includes(x.conclusion));
+  if (!c) return { build: "nessun controllo finito" };
+  if (!prova) {
+    const { data: v } = await db.from("jarvis_cache").select("valore").eq("chiave", "build_avvisata").maybeSingle();
+    const prima = String(v?.valore?.id ?? "");
+    if (prima === String(c.id)) return { build: "già detta" };
+    await db.from("jarvis_cache").upsert({ chiave: "build_avvisata", valore: { id: String(c.id) }, aggiornato: new Date().toISOString() });
+    if (!prima || Date.now() - Date.parse(String(c.updated_at)) > 30 * 60_000) return { build: "segnata senza avviso" };
+  }
+  const n = String(c.head_commit?.message ?? "").match(/\b\d+\.\d+ \((\d+)\)/)?.[1];
+  const verde = c.conclusion === "success";
+  const testo = `Sir, il controllo ${n ? `della ${n}` : "di compilazione"} è ${verde ? "verde: può fare Archive" : "rosso"}.`;
+  const e = await mandaATutti("JARVIS · Build", testo, "avviso");
+  // chi aveva chiesto «avvisami quando finisce il controllo» è già servito: una notifica sola, e il cervello lo trova nel contesto
+  if (!prova) await db.from("jarvis_attese").update({ avvisato: new Date().toISOString(), esito: `il controllo di jarvis su ${RAMO_XCODE_JARVIS} è ${verde ? "verde" : "rosso"}` })
+    .eq("tipo", "controllo").is("avvisato", null).ilike("repo", REPO_JARVIS).eq("ramo", RAMO_XCODE_JARVIS);
+  return { build: testo, ...e };
+}
+
 // ───────── 26 ott sera: la Dynamic Island della PIOGGIA, accesa dal cervello anche ad app chiusa (push-to-start, iOS 17.2+) ─────────
 // La notifica resta quella di sempre (arriva anche all'orologio); l'isola mostra il conto alla rovescia, i millimetri, Radar e Ok.
 // Le date del contenuto sono in secondi dal 1° gennaio 2001 (come le legge iOS), non dal 1970.
@@ -634,6 +663,9 @@ Deno.serve(async (req) => {
     const voce = await voceNotifica(testo);
     return json({ ...(await mandaATutti("JARVIS", testo, "avviso", voce ?? "")), voce: !!voce });
   }
+  if (corpo.build === true) {                                                        // 7 dic, B pezzo 2: la build finita, detta da solo
+    try { return json(await buildFinita(corpo.prova === true)); } catch (e) { return json({ errore: (e as Error).message }); }
+  }
   if (corpo.attese === true) {                                                       // 6 dic: «avvisami quando…» (strumento avvisami_quando del cervello)
     const adesso = new Date(), ora = adesso.toISOString();
     await db.from("jarvis_attese").update({ avvisato: ora, detto: ora, esito: "scaduto" }).is("avvisato", null)
@@ -651,6 +683,8 @@ Deno.serve(async (req) => {
         const breve = String(a.repo).split("/").pop();
         let esito = "", msg = "";                // msg (testo di GitHub) solo nella notifica: nel contesto del cervello va solo esito
         if (a.tipo === "controllo") {
+          // 7 dic: il ramo di Xcode di JARVIS lo avvisa già buildFinita (ogni 2 minuti), che chiude anche questa attesa
+          if (String(a.repo).toLowerCase() === REPO_JARVIS.toLowerCase() && a.ramo === RAMO_XCODE_JARVIS) continue;
           const d: any = await gh(`/repos/${a.repo}/actions/runs?branch=${encodeURIComponent(a.ramo)}&per_page=30`);
           const c = ((d?.workflow_runs ?? []) as any[]).find((c) => c.name === "Compila" && c.conclusion !== "skipped" && c.status === "completed");
           if (c && String(c.id) !== String(a.base)) {
