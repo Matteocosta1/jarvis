@@ -423,6 +423,7 @@ final class Regia {
             evento("chiusa \(nome)")
             return .fatto("\(nome) chiusa")
         case "chiuditutto":
+            Filo.condiviso.chiudiVisore()                    // 14.0 (24): «chiudi tutto» chiude anche la foto della tab a tutto schermo
             vai?(.chiudiTutto)
             evento("chiuse tutte le sezioni")
             return .fatto("tutte chiuse, davanti JARVIS")

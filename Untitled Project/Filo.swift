@@ -404,6 +404,13 @@ final class Filo: ObservableObject {
         ultimeFoto = (media, totale, video)
     }
 
+    /// 14.0 (24), 7 dic (il signore, 22:14: «se dalla tab apro una foto a tutto schermo e gli dico chiudi la tab e chiudi le foto,
+    /// chiudi tutto, deve chiudere anche quella»): il visore nasce dalla tab. Quando la tab va via per un comando (a voce, dalla regia)
+    /// o se ne tolgono le foto, si chiude con lei. Se invece la tab sparisce da sola, il visore resta (5 dic): qui non si passa.
+    func chiudiVisore() {
+        if visore != nil { visore = nil }
+    }
+
     /// Le righe della tab con le foto del rullino e con le immagini del web.
     static let chiaveRullino = "foto:rullino"
     static let chiaveWeb = "foto:web"
@@ -579,6 +586,7 @@ final class Filo: ObservableObject {
     func togli(_ chiave: String? = nil) -> Bool {
         if let chiave {
             guard let i = argomenti.firstIndex(where: { $0.righe.contains { $0.id == chiave } }) else { return false }
+            if argomenti[i].righe.contains(where: { $0.id == chiave && !$0.media.isEmpty }) { chiudiVisore() }   // 14.0 (24)
             argomenti[i].righe.removeAll { $0.id == chiave }
             if argomenti[i].righe.isEmpty { argomenti.remove(at: i) }
             else if !argomenti[i].fisso, !argomenti[i].righe.contains(where: \.resta), argomenti[i].scade == nil {
@@ -615,6 +623,7 @@ final class Filo: ObservableObject {
     @discardableResult
     func togliArgomento(_ nome: String) -> Bool {
         guard let i = argomenti.firstIndex(where: { $0.nome == nome }) else { return false }
+        if argomenti[i].righe.contains(where: { !$0.media.isEmpty }) { chiudiVisore() }    // 14.0 (24): via le foto, via la foto grande
         argomenti.remove(at: i)
         fineSeVuoto()
         return true
@@ -624,6 +633,7 @@ final class Filo: ObservableObject {
     @discardableResult
     func togliTutti() -> Int {
         let n = argomenti.count
+        chiudiVisore()                                                                   // 14.0 (24)
         argomenti.removeAll()
         richiamato = false
         vuota = false
@@ -663,6 +673,7 @@ final class Filo: ObservableObject {
 
     /// Lo swipe a destra su FILO: tutto via (resta da richiamare con lo swipe dal bordo; per cancellare c'è la X).
     func rimandaVia() {
+        chiudiVisore()                                                                   // 14.0 (24)
         let ora = Date()
         for k in argomenti.indices where !argomenti[k].nascosto {
             argomenti[k].nascosto = true
