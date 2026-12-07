@@ -510,13 +510,16 @@ async function push(host: string, jwt: string, token: string, titolo: string, te
   return { ok: r.ok, stato: r.status, motivo };
 }
 
-async function mandaATutti(titolo: string, testo: string, azione: string, voce = "") {
+async function mandaATutti(titolo: string, testo: string, azione: string, voce: string | null = null) {
   const jwt = await jwtApple();
   if (!jwt) return { errore: "chiavi Apple per le notifiche (APNS_KEY_P8, APNS_KEY_ID, APNS_TEAM_ID) non configurate" };
   if (!Deno.env.get("JARVIS_BUNDLE_ID")) return { errore: "manca il segreto JARVIS_BUNDLE_ID (identificatore dell'app in Xcode)" };
   const { data } = await db.from("jarvis_dispositivi").select("token");
   const tokens = (data ?? []).map((d: any) => String(d.token));
   if (!tokens.length) return { errore: "nessun iPhone registrato: aprire l'app JARVIS una volta e accettare le notifiche" };
+  // 7 dic (il signore 03:01: «funziona», 03:04: «solo sul mio»): la voce di JARVIS su tutte le notifiche corte (fino a 350 caratteri,
+  // circa 25 secondi di parlato); le lunghe (il briefing del mattino) restano col suono di sempre, senza spendere caratteri
+  if (voce === null) voce = senzaToni(testo).length <= 350 ? (await voceNotifica(testo)) ?? "" : "";
   let inviate = 0; const esiti: string[] = [];
   for (const t of tokens) {
     let e = await push("https://api.push.apple.com", jwt, t, titolo, testo, azione, voce);
@@ -535,7 +538,7 @@ const SECCHIO_VOCE = "jarvis-voce-notifiche";
 async function voceNotifica(testo: string): Promise<string | null> {
   try {
     const r = await fetch(`${Deno.env.get("SUPABASE_URL")}/functions/v1/jarvis`, {
-      method: "POST", signal: AbortSignal.timeout(25_000),
+      method: "POST", signal: AbortSignal.timeout(12_000),   // la notifica non aspetta oltre: parte col suono di sempre
       headers: { "content-type": "application/json", "x-jarvis-token": Deno.env.get("JARVIS_TOKEN") ?? "" },
       body: JSON.stringify({ voce: testo.slice(0, 400), flusso: true }),
     });
