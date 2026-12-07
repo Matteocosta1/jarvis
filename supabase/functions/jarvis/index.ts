@@ -307,8 +307,9 @@ const STRUMENTI_SERVER: any[] = [
     input_schema: { type: "object", properties: { fatto: { type: "string" }, categoria: { type: "string", description: "es. persone, preferenze, progetti, lavoro, casa" }, scade: { type: "string", description: "AAAA-MM-GG: l'ultimo giorno in cui il fatto vale (facoltativo)" }, sostituisce: { type: "string", description: "alcune parole del fatto vecchio da riscrivere (facoltativo)" }, sostituisce_id: { type: "integer", description: "il numero del fatto vecchio, dall'elenco che ti ho dato" } }, required: ["fatto"] } },
   { name: "memoria_dimentica", description: "Cancella dalla memoria i fatti che contengono questo testo (al massimo due). Se le parole ne trovano di più non cancella niente e ti dà l'elenco con i numeri: chiedi al signore quale intende e richiama con id.",
     input_schema: { type: "object", properties: { testo: { type: "string" }, id: { type: "integer", description: "il numero del fatto da cancellare, dall'elenco che ti ho dato" } } } },
-  { name: "note_salva", description: "Salva una nota operativa o un appunto su un progetto (es. Discosizer, laser, Discogs, denim). Per un avviso a un'ora precisa usa ricorda (promessa con quando).",
-    input_schema: { type: "object", properties: { testo: { type: "string" }, progetto: { type: "string" }, scadenza: { type: "string", description: "data YYYY-MM-DD" } }, required: ["testo"] } },
+  { name: "note_salva", description: "Salva una nota operativa o un appunto su un progetto (es. Discosizer, laser, Discogs, denim). Se corregge o completa una nota già salvata, il testo intero aggiornato con sostituisce: la nota si riscrive, non se ne aggiunge un'altra. Per un avviso a un'ora precisa usa ricorda (promessa con quando).",
+    input_schema: { type: "object", properties: { testo: { type: "string" }, progetto: { type: "string" }, scadenza: { type: "string", description: "data YYYY-MM-DD" },
+      sostituisce: { type: "string", description: "alcune parole della nota da riscrivere (es. «fondo cassa»)" }, sostituisce_id: { type: "integer", description: "il numero della nota da riscrivere, se lo sai" } }, required: ["testo"] } },
   { name: "note_cerca", description: "Cerca tra le note per parola o progetto. Senza parametri restituisce le più recenti.",
     input_schema: { type: "object", properties: { query: { type: "string" }, progetto: { type: "string" }, solo_aperte: { type: "boolean" } } } },
   { name: "note_completa", description: "Segna una nota come fatta, o la elimina se elimina=true.",
@@ -710,8 +711,15 @@ async function esegui(nome: string, i: Record<string, any>, turno: Turno = {}) {
       return { cancellati: trovati.length, fatti: trovati.map((r: any) => r.fatto) };
     }
     case "note_salva": {
+      // 7 dic (il signore 14:22: «procedi»): correggere o completare una nota la riscrive. Prima ne nasceva una seconda (fondo cassa,
+      // note 61 e 62) e JARVIS diceva «aggiornata».
+      if (i.sostituisce || num(i.sostituisce_id)) {
+        const r = await notaSostituisci(String(i.testo).slice(0, 2000), i.progetto, i.scadenza, String(i.sostituisce ?? ""), Number(num(i.sostituisce_id) ?? 0));
+        if (r) return r;
+      }
       const { data, error } = await db.from("jarvis_note").insert({ testo: String(i.testo).slice(0, 2000), progetto: i.progetto ?? null, scadenza: i.scadenza ?? null }).select("id").single();
-      if (error) throw error; return { ok: true, id: data.id };
+      if (error) throw error;
+      return { ok: true, id: data.id, ...(i.sostituisce || num(i.sostituisce_id) ? { nota: "nessuna nota aperta da riscrivere con quelle parole: salvata come nuova" } : {}) };
     }
     case "note_cerca": return await noteCerca(i);
     case "note_completa": {
@@ -1138,6 +1146,40 @@ async function tettoOpinioni() {
 /// 296: riscrive il fatto vecchio che il nuovo corregge. Il fatto si trova dal numero o dalle parole (prima la frase intera, poi le
 /// parole più lunghe tutte insieme), solo tra quelli validi. Uno solo → riscritto; più di uno → niente si tocca e torna l'elenco;
 /// nessuno → null, e il fatto si salva come nuovo (con una nota).
+/// 7 dic: come memoriaSostituisci, per le note aperte. Una sola trovata → riscritta; più di una → niente salvato, la lista per
+/// richiamare con sostituisce_id; nessuna → null (si salva come nuova, e lo si dice).
+async function notaSostituisci(testo: string, progetto: unknown, scadenza: unknown, parole: string, id: number) {
+  const campi: Record<string, unknown> = { testo, vettore: null, vettore_g: null };
+  if (progetto !== undefined) campi.progetto = progetto ?? null;
+  if (scadenza !== undefined) campi.scadenza = scadenza ?? null;
+  const riscrivi = async (n: number) => {
+    const { data: prima } = await db.from("jarvis_note").select("testo").eq("id", n).maybeSingle();
+    if (!prima) return null;
+    const { error } = await db.from("jarvis_note").update(campi).eq("id", n);
+    if (error) throw error;
+    return { ok: true, id: n, riscritta: true, prima: String(prima.testo).slice(0, 300) };
+  };
+  if (id > 0) return (await riscrivi(id)) ?? { ok: false, salvato: false, nota: "nessuna nota con quel numero: richiama con sostituisce (le parole) o senza" };
+  const esc = (t: string) => t.replace(/[\\%_]/g, (c) => "\\" + c);
+  const t = parole.trim();
+  if (!t) return null;
+  let { data: trovate, error } = await db.from("jarvis_note").select("id, testo").eq("fatta", false).ilike("testo", `%${esc(t)}%`).order("creata", { ascending: false }).limit(8);
+  if (error) throw error;
+  if (!trovate?.length) {
+    const lunghe = [...new Set(t.split(/[^\p{L}\p{N}]+/u).filter((w) => w.length > 3))].sort((a, b) => b.length - a.length).slice(0, 4);
+    if (lunghe.length) {
+      let q: any = db.from("jarvis_note").select("id, testo").eq("fatta", false);
+      for (const w of lunghe) q = q.ilike("testo", `%${esc(w)}%`);
+      ({ data: trovate, error } = await q.order("creata", { ascending: false }).limit(8));
+      if (error) throw error;
+    }
+  }
+  if (!trovate?.length) return null;
+  if (trovate.length === 1) return await riscrivi(Number(trovate[0].id));
+  return { ok: false, salvato: false, note: trovate.slice(0, 6).map((r: any) => ({ id: r.id, testo: String(r.testo).slice(0, 200) })),
+    nota: "Queste parole sono in più note aperte: non ho salvato niente. Scegli quella che il nuovo testo corregge e richiama note_salva con sostituisce_id." };
+}
+
 async function memoriaSostituisci(fatto: string, categoria: string | null, scade: string | null | undefined, parole: string, id: number) {
   const campi = { fatto, vettore: null, vettore_g: null, ...(categoria ? { categoria } : {}), ...(scade !== undefined ? { scade } : {}) };
   const riscrivi = async (n: number) => {
