@@ -58,7 +58,17 @@ Punto fermo: la conversazione era perfetta prima della modifica del volume (403c
 Dopo la 8.0 (5), se il dialogo va, si rimettono uno alla volta: volume all'avvio, comandi LiDAR/Sentinella/Wiretap,
 comandi Allenatore/Interprete/rapidi — una build per pezzo, provata ogni volta.
 
-## ⭐ CERVELLO DI RIFERIMENTO — 30 nov 2026, 11:04 (Alessandro: «per me questo è il miglior cervello»)
+## ⭐ CERVELLO DI RIFERIMENTO — 7 dic 2026, 06:05 (Alessandro, 03:54: «questo forse è davvero il miglior cervello»; fissato dopo il test del 307 sul pronome, come promesso)
+
+- **jarvis versione 307**, sha256 `aef868575f5002d6ff568971cf682f2693b3f23e458a84227a39b7c8acfd3a1a`
+- **jarvis-briefing versione 59**, sha256 `b5fe653e541df4752893372b407bf8f10c2c280f6c489e49a5c1a10b98a09509`
+- Fissati nel commit **`64e2ef7de68ef09784e5582bff5ddf6a94963c31`** (il briefing 59 è lo stesso da `e7da346`) e in copia in `supabase/riferimento/cervello-migliore-7dic/` (stesse impronte).
+- Rispetto al 30 nov: interruzioni misurate (295–297), vetrina che si spegne solo col suo sì, memoria che corregge invece di duplicare (296), ricordi da persona e da IA consapevole (298), modalità chieste e mai annunciate false (299), parte riservata coi nomi (300), pronomi per lui e per gli altri (305–307), le cose in sospeso con «una entra, una esce» (303), il maggiordomo (304); briefing: la voce di JARVIS nelle notifiche, promemoria al minuto, build finita, maggiordomo alle 10-15-19.
+- Test del 307 (06:02): «Bea l'ha bloccato su tutto» ✓. Da tenere d'occhio: nella frase dopo ha riassunto il messaggio di Bea con parole sue («riprendere con calma» invece di «tornare normale»).
+- **Per tornarci** (sempre con il via del signore): jarvis-deploy `?funzione=jarvis&da=github&ref=64e2ef7de68ef09784e5582bff5ddf6a94963c31&sha=aef868575f5002d6ff568971cf682f2693b3f23e458a84227a39b7c8acfd3a1a` e `?funzione=jarvis-briefing&da=github&ref=64e2ef7de68ef09784e5582bff5ddf6a94963c31&sha=b5fe653e541df4752893372b407bf8f10c2c280f6c489e49a5c1a10b98a09509`.
+- Il riferimento del 30 nov (sotto) resta come seconda via di ritorno.
+
+## Riferimento precedente — 30 nov 2026, 11:04 (Alessandro: «per me questo è il miglior cervello»)
 
 - **jarvis versione 187**, sha256 `1f407a64b366d333832964b9638e7044c9fad72c7ac495a4c317df8aaf610c34`
 - **jarvis-briefing versione 50** (invariato), sha256 `25ee3928c70080333b689382fb8e4069c544f031889bcdb982e9a0cf80492da2`
