@@ -713,13 +713,15 @@ async function esegui(nome: string, i: Record<string, any>, turno: Turno = {}) {
     case "note_salva": {
       // 7 dic (il signore 14:22: «procedi»): correggere o completare una nota la riscrive. Prima ne nasceva una seconda (fondo cassa,
       // note 61 e 62) e JARVIS diceva «aggiornata».
+      // 7 dic, 309: se chiede di riscrivere e la nota non c'è, non si salva niente (alle 14:33 una riscrittura di una nota già tolta
+      // ne aveva creata una nuova, la 63): una nota nuova nasce solo senza sostituisce.
       if (i.sostituisce || num(i.sostituisce_id)) {
-        const r = await notaSostituisci(String(i.testo).slice(0, 2000), i.progetto, i.scadenza, String(i.sostituisce ?? ""), Number(num(i.sostituisce_id) ?? 0));
-        if (r) return r;
+        return (await notaSostituisci(String(i.testo).slice(0, 2000), i.progetto, i.scadenza, String(i.sostituisce ?? ""), num(i.sostituisce_id)))
+          ?? { ok: false, salvato: false, nota: "Nessuna nota aperta con quelle parole: non ho salvato niente. Se è una nota nuova, richiama note_salva senza sostituisce." };
       }
       const { data, error } = await db.from("jarvis_note").insert({ testo: String(i.testo).slice(0, 2000), progetto: i.progetto ?? null, scadenza: i.scadenza ?? null }).select("id").single();
       if (error) throw error;
-      return { ok: true, id: data.id, ...(i.sostituisce || num(i.sostituisce_id) ? { nota: "nessuna nota aperta da riscrivere con quelle parole: salvata come nuova" } : {}) };
+      return { ok: true, id: data.id };
     }
     case "note_cerca": return await noteCerca(i);
     case "note_completa": {
@@ -1147,7 +1149,7 @@ async function tettoOpinioni() {
 /// parole più lunghe tutte insieme), solo tra quelli validi. Uno solo → riscritto; più di uno → niente si tocca e torna l'elenco;
 /// nessuno → null, e il fatto si salva come nuovo (con una nota).
 /// 7 dic: come memoriaSostituisci, per le note aperte. Una sola trovata → riscritta; più di una → niente salvato, la lista per
-/// richiamare con sostituisce_id; nessuna → null (si salva come nuova, e lo si dice).
+/// richiamare con sostituisce_id; nessuna → null (309: niente salvato, lo dice note_salva).
 async function notaSostituisci(testo: string, progetto: unknown, scadenza: unknown, parole: string, id: number) {
   const campi: Record<string, unknown> = { testo, vettore: null, vettore_g: null };
   if (progetto !== undefined) campi.progetto = progetto ?? null;
