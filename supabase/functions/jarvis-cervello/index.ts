@@ -109,7 +109,9 @@ const BANCO_VUOTE = new Set(("il lo la i gli le un uno una di a da in con su per
   "ricordami ricordo sai sapere fare fatto faccio fai fa sto stai sta essere avere molto poco tutto tutti tutta tutte niente nulla qualcosa " +
   "ora adesso domani dopo sempre mai solito solita volte volta cioè cioe tipo bene vero devo deve devi puoi può posso vuoi voglio " +
   "piace piacciono piaciuto prendo prendi prende preso comprato comprare compro compra vado vai andato andata andare detto dire dico dice " +
-  "messo mettere metto visto vedere vedo sentito pensato pensare penso avevo avevi aveva").split(" "));
+  "messo mettere metto visto vedere vedo sentito pensato pensare penso avevo avevi aveva " +
+  "dell nell sull dall all quest qual com cos però pero anzi pare cui dovrei parliamo spieghi spiegami parlavi cerca cercale cercami " +
+  "rispondi dimmelo raccontami tre quattro").split(" "));
 /// Le parole troppo comuni nella memoria (in più di 25 fatti, come «JARVIS») non distinguono niente: si lasciano al significato.
 const BANCO_DF_MAX = 25;
 const bancoTaglia = (t: string, n: number) => { const s = String(t ?? "").replace(/\s+/g, " ").trim(); return s.length > n ? s.slice(0, n - 1).trimEnd() + "…" : s; };
@@ -188,14 +190,19 @@ async function bancoDelTurno(frase: string, prima: BancoPrima | null, quando: Da
   const mezzanotte = bancoMezzanotte(quando);
   const q = quando.toISOString();
   // il nucleo di JARVIS (stessa regola di memoriaNucleo): quei fatti sono già in testa, qui non si ripetono
-  const nucleo = await bancoSql`select id from public.jarvis_memoria
+  const nucleoP = bancoSql`select id from public.jarvis_memoria
     where categoria in ${bancoSql(BANCO_CATEGORIE_NUCLEO)} and scade is null and creata < ${mezzanotte.toISOString()}`;
-  const idNucleo = new Set<number>(nucleo.map((r: any) => Number(r.id)));
   const conPrima = !!prima && prima.distanza < BANCO_CONTESTO_MIN * 60_000 && !!(prima.signore || prima.jarvis);
   const indizi = conPrima ? [frase, `${frase}\n(prima: ${bancoTaglia(prima!.signore, 200)} / ${bancoTaglia(prima!.jarvis, 200)})`] : [frase];
-  const parole = bancoParole(frase.length < 40 && conPrima ? `${frase} ${prima!.signore}` : frase);
+  const proprie = bancoParole(frase);
+  const parole = proprie.length < 2 && conPrima ? bancoParole(`${frase} ${prima!.signore}`) : proprie;
   const finestra = bancoFinestra(frase, quando);
-  const vettori = (await Promise.all(indizi.map((t) => bancoVettore(t)))).filter((v): v is string => !!v);
+  // fase 1, tutto insieme: il nucleo, i vettori degli indizi e quanto sono rare le parole nella memoria
+  const [nucleo, vettoriTutti, df] = await Promise.all([nucleoP, Promise.all(indizi.map((t) => bancoVettore(t))),
+    parole.length ? bancoSql`select w, (select count(*) from public.jarvis_memoria m
+      where to_tsvector('italian', m.fatto) @@ to_tsquery('italian', w))::int as df from unnest(${parole}::text[]) as w` : Promise.resolve([] as any[])]);
+  const idNucleo = new Set<number>(nucleo.map((r: any) => Number(r.id)));
+  const vettori = vettoriTutti.filter((v): v is string => !!v);
   const v0 = vettori[0] ?? null;
   const simDi = (col: any) => v0 ? bancoSql`1 - (${col} <=> ${v0}::extensions.vector)` : bancoSql`0::float8`;
 
@@ -216,8 +223,6 @@ async function bancoDelTurno(frase: string, prima: BancoPrima | null, quando: Da
       where r.vettore_g is not null and r.creato < ${q}
       order by r.vettore_g <=> ${v}::extensions.vector limit 15)`;
   // 2) parole e nomi (ricerca per parole, italiano): solo le parole rare nella memoria, come fa l'IDF della ricerca classica
-  const df = parole.length ? await bancoSql`select w, (select count(*) from public.jarvis_memoria m
-      where to_tsvector('italian', m.fatto) @@ to_tsquery('italian', w))::int as df from unnest(${parole}::text[]) as w` : [];
   const paroleBuone = df.filter((r: any) => Number(r.df) <= BANCO_DF_MAX).map((r: any) => String(r.w));
   const tsq = paroleBuone.join(" | ");
   const perParole = tsq ? bancoSql`
@@ -319,7 +324,7 @@ async function bancoDelTurno(frase: string, prima: BancoPrima | null, quando: Da
     entra(c);
   }
   // CONTIGUITÀ: i fatti nati insieme a un ricordo forte (stessi 3 minuti, stesso argomento) tornano con lui
-  const ancore = fatti.filter((c) => c.tipo === "fatto" && c.att >= BANCO_FORTE).slice(0, 3);
+  const ancore = fatti.filter((c) => c.tipo === "fatto" && c.categoria !== "jarvis" && c.att >= BANCO_FORTE).sort((a, b) => b.att - a.att).slice(0, 3);
   let legati = 0;
   if (ancore.length) {
     const vicini = await bancoSql`
@@ -338,7 +343,8 @@ async function bancoDelTurno(frase: string, prima: BancoPrima | null, quando: Da
     }
   }
   // un ricordo forte c'è? (il «so di sapere»: se no, la riga manda agli strumenti invece di inventare)
-  const forte = [...fatti, ...episodi].some((c) => c.att >= BANCO_FORTE && c.via !== "recente");
+  const forte = [...fatti, ...episodi].some((c) => c.att >= BANCO_FORTE && c.via !== "recente")
+    || [...cand.values()].some((c) => c.tipo === "fatto" && idNucleo.has(c.id) && (c.att >= BANCO_FORTE || c.lex > 0));
 
   const righe = fatti.map((c) => c.tipo === "ricordo"
     ? `(ricordo${c.categoria ? ` · ${c.categoria}` : ""}, ${bancoQuando(c.data)}) ${bancoTaglia(c.testo, BANCO_CAR_RICORDO)}`
