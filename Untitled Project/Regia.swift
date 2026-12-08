@@ -483,10 +483,17 @@ final class Regia {
             let si = Regia.chiave(p.azione) == "tabfissa"
             let detto = (p.valori["titolo"] ?? p.sezione).trimmingCharacters(in: .whitespacesAndNewlines)
             let filo = Filo.condiviso
+            // 14.0 (26), 8 dic (il signore, 03:30): senza titolo «fissala» è la tab, com'è sullo schermo o l'ultima sparita; mai la
+            // risposta di JARVIS
+            if si, detto.isEmpty {
+                guard filo.fissaTab(appena: filo.questo) else { return .no("non c'è nessuna tab da fissare: chiedi al signore cosa fissare") }
+                let nomi: String = filo.visti.map(\.nome).joined(separator: ", ")
+                return .fatto(nomi.isEmpty ? "tab vuota fissata" : "tab fissata: \(nomi)")
+            }
             if let nome = filo.nomeArgomento(detto) ?? (detto.isEmpty ? filo.visti.first?.nome : nil), filo.fissa(argomento: nome, si: si) {
                 return .fatto("tab: \(nome) " + (si ? "fissata" : "sganciata"))
             }
-            if si, let c = filo.questo { filo.fissa(c); return .fatto("tab: fissata «\(c.titolo)»") }
+            if si, let c = filo.questo, c.tipo != "risposta" { filo.fissa(c); return .fatto("tab: fissata «\(c.titolo)»") }
             return .no("nella tab non c'è «\(detto)»: " + filo.argomenti.map(\.nome).joined(separator: ", "))
         case "tabtogli":
             let detto = (p.valori["titolo"] ?? p.sezione).trimmingCharacters(in: .whitespacesAndNewlines)

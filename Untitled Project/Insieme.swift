@@ -284,8 +284,9 @@ final class Insieme {
             return Battute.una("richiamaTab", ["Ecco, Sir.", "Di nuovo in vista.", "Eccolo qui."])
         case .fissa(let q):
             aggiornaBrano()
-            guard let r = q.genere == nil ? filo.questo : filo.cosa(genere: q.genere, plurale: q.plurale) else { return Battute.nienteDaMostrare() }
-            filo.fissa(r)
+            // 14.0 (26), 8 dic (il signore, 03:30): «fissala» è la tab (Filo.fissaTab); la risposta di JARVIS nella tab mai
+            let c = q.genere == nil ? filo.questo : filo.cosa(genere: q.genere, plurale: q.plurale)
+            guard filo.fissaTab(appena: c) else { return "Sir, fisso che cosa?" }
             return Battute.fissato()
         case .messaggi:
             let arr = Insieme.arrivatiOggi()

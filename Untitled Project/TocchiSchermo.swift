@@ -113,10 +113,10 @@ private final class OsservaTocchi: UIGestureRecognizer, UIGestureRecognizerDeleg
     override func touchesBegan(_ touches: Set<UITouch>, with event: UIEvent) {
         BattitoMani.ignora(per: Self.silenzio)
         TocchiSchermo.ultimoTocco = Date()
-        // 13.1: FILO sa dove si appoggia il dito (su di lui: a fuoco e fermo; fuori: in secondo piano)
+        // 13.1: FILO sa dove si appoggia il dito (su di lui: a fuoco e fermo); 14.0 (26): fuori le tab restano come sono
         if let t = touches.first {
             Filo.condiviso.toccoSchermo(t.location(in: nil))
-            Pagine.condivisa.toccoSchermo(t.location(in: nil))     // 13.7: fuori dalla tab PAGINE la rimpicciolisce
+            Pagine.condivisa.toccoSchermo(t.location(in: nil))     // i tre tasti della tab PAGINE
         }
     }
 

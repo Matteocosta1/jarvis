@@ -369,23 +369,11 @@ final class Pagine: ObservableObject {
         if fissa { stringi(false) }
     }
 
-    /// Un dito sullo schermo (TocchiSchermo, coordinate della finestra): fuori dalla tab (la ruota, il reattore, le scritte) la
-    /// rimpicciolisce, se non è fissata.
+    /// Un dito sullo schermo (TocchiSchermo, coordinate della finestra): segna se è sui tre tasti della tab. 14.0 (26), 8 dic (il
+    /// signore, 03:21: «toccare fuori dalla tab non la rimpicciolisce più, e nemmeno quella bassa»): il dito fuori non la stringe
+    /// più; piccola solo col tasto «riduci».
     func toccoSchermo(_ p: CGPoint) {
         suTasti = rettTasti.width > 0 && rettTasti.insetBy(dx: -2, dy: -7.5).contains(p)
-        guard su, avvio == nil, chiusura == nil else { return }
-        if rett.contains(p) { return }
-        if fascia(zona()).contains(p) { return }
-        // 23 nov (il signore: «le tab possono rimanere ingrandite entrambe»): il dito su FILO (la tab alta) non la rimpicciolisce
-        let filo = Filo.condiviso
-        if filo.rettScheda.width > 0, !filo.daParte, !filo.visti.isEmpty || filo.vuota, filo.rettScheda.contains(p) { return }
-        // 13.9 (21) (il signore: «se apro la tab alta grande, quella bassa torna piccola»): anche i tre tasti della tab alta
-        // (apri, riduci, chiudi) sono la tab alta, non «fuori»: la tab bassa resta grande
-        if filo.rettTasti.width > 0, filo.rettTasti.insetBy(dx: -4, dy: -7).contains(p) { return }
-        // 13.9 (22) (il signore, 06:34: «apro quella grande e quella bassa diventa piccola»): il dito che richiama la tab alta dal
-        // bordo destro (la sua fascia) non è «fuori»: la tab bassa resta grande
-        if filo.rettFascia.width > 0, filo.rettFascia.insetBy(dx: -6, dy: -6).contains(p) { return }
-        if !fissa { stringi(true) }
     }
 
     /// La fascia invisibile sul bordo sinistro, alta quanto la tab: lo swipe verso destra la richiama.

@@ -125,15 +125,15 @@ final class Filo: ObservableObject {
     /// Quello che si vede adesso.
     var visti: [ArgomentoFilo] { argomenti.filter { !$0.nascosto } }
     /// 13.1 (il signore, 14 nov: «se copre una sezione aperta usa la trasparenza dinamica della navigazione olografica»): FILO è
-    /// a fuoco quando arriva, si aggiorna, viene richiamato o toccato; 2,8 s dopo (o appena il dito tocca fuori, sulla sezione)
-    /// va in secondo piano e sopra una sezione diventa vetro trasparente (come le pagine dietro della PILA). Toccato torna a fuoco.
+    /// a fuoco quando arriva, si aggiorna, viene richiamato o toccato; 2,8 s dopo va in secondo piano e sopra una sezione diventa
+    /// vetro trasparente (come le pagine dietro della PILA). Toccato torna a fuoco. 14.0 (26): il dito fuori non la stringe più.
     /// 14 nov (scelta del signore, 09:08): in secondo piano la tab è COMPATTA, una riga per argomento (il nome e il dato); toccata
     /// torna intera (il primo tocco la riapre e basta, come il Dock). Come il mockup.
     @Published private(set) var fuoco = true
     /// Quando il dito l'ha appena svegliata (era compatta): quel tocco la riapre e basta, non apre e non chiude niente.
     private var svegliataAlle: Date?
     /// 13.9 (22) (il signore, 28 nov 07:35: «quando è grande anche quell'altra rimane grande»): aperta grande da lui (richiamata dal
-    /// bordo, il tasto «apri», riaperta col dito) resta grande, come la tab bassa: si stringe solo col tasto «riduci» o col dito fuori.
+    /// bordo, il tasto «apri», riaperta col dito) resta grande, come la tab bassa: si stringe solo col tasto «riduci».
     /// Arrivata da sola (una notifica) si stringe dopo 2,8 s come sempre.
     private var grandeDaLui = false
     /// 21 nov: quando la pressione lunga ha appena fissato (o sganciato) un argomento: il dito che si alza non apre e non chiude niente.
@@ -612,6 +612,56 @@ final class Filo: ObservableObject {
         if appare { Suoni.filo() }
     }
 
+    /// 14.0 (26), 8 dic (il signore, 03:30: «fissala» è la tab; la frase di JARVIS fissata nella tab è un bug). La tab sullo schermo
+    /// si fissa com'è (vuota, resta vuota anche dopo le cose che arrivano e vanno); sparita (scaduta o chiusa), torna l'ultima cosa
+    /// che c'era, fissata; mai aperta: falso, niente tab («Sir, fisso che cosa?»). La cosa aperta nella stessa frase («apri il
+    /// meteo e fissalo», `appena`: entrata nel filo meno di 3 s fa, dopo l'ultima della tab) va nella tab fissata, come prima; la
+    /// risposta di JARVIS mai.
+    func fissaTab(appena c: CosaFilo?) -> Bool {
+        let ultimaTab: Date = argomenti.map(\.aggiornato).max() ?? .distantPast
+        if let c, c.tipo != "risposta", Date().timeIntervalSince(c.quando) < 3, c.quando > ultimaTab {
+            fissa(c)
+            return true
+        }
+        if !visti.isEmpty {
+            for k in argomenti.indices where !argomenti[k].nascosto && !argomenti[k].fisso {
+                argomenti[k].fisso = true
+                argomenti[k].scade = nil
+                argomenti[k].giro += 1
+            }
+            programma()
+            svegli()
+            Suoni.filo()
+            return true
+        }
+        if vuota {
+            vuotaFissa = true
+            Suoni.filo()
+            return true
+        }
+        guard let ultima = argomenti.compactMap(\.nascostoAlle).max() else { return false }
+        let da = ultima.addingTimeInterval(-0.5)                         // l'ultima tab: quelle sparite insieme per ultime
+        for k in argomenti.indices where argomenti[k].nascosto && (argomenti[k].nascostoAlle ?? .distantPast) >= da {
+            argomenti[k].nascosto = false
+            argomenti[k].nascostoAlle = nil
+            argomenti[k].fisso = true
+            argomenti[k].scade = nil
+            argomenti[k].giro += 1
+        }
+        richiamato = false
+        vuota = false
+        programma()
+        svegli()
+        Suoni.filo()
+        return true
+    }
+
+    /// 14.0 (26): la tab vuota fissata («fissala» con la tab aperta vuota) resta aperta anche quando le cose arrivate se ne vanno.
+    private var vuotaFissa = false
+    private func restaVuotaSeFissa() {
+        if vuotaFissa, visti.isEmpty { vuota = true }
+    }
+
     /// «Fissalo»: l'argomento di quella cosa resta (se c'è già non si duplica).
     func fissa(_ c: CosaFilo) {
         let nome = Filo.argomento(sezione: c.sezione, titolo: c.titolo)
@@ -684,6 +734,7 @@ final class Filo: ObservableObject {
         argomenti.removeAll()
         richiamato = false
         vuota = false
+        vuotaFissa = false
         controllo?.cancel()
         pulizia?.cancel()
         riposa?.cancel()
@@ -729,6 +780,7 @@ final class Filo: ObservableObject {
         richiamato = false
         grandeDaLui = false
         vuota = false
+        vuotaFissa = false
         controllo?.cancel()
         riposa?.cancel()
         fuoco = true
@@ -783,8 +835,8 @@ final class Filo: ObservableObject {
     }
 
     /// Un dito si appoggia sullo schermo (TocchiSchermo, coordinate della finestra). Su FILO: FILO a fuoco e il conto delle
-    /// notifiche fermo finché il dito non si alza. Fuori: lui lavora su quello che c'è sotto (la sezione, la corona), FILO va
-    /// subito in secondo piano.
+    /// notifiche fermo finché il dito non si alza. Fuori: 14.0 (26), 8 dic (il signore, 03:11: «la tab deve rimanere grande
+    /// sempre, qualsiasi cosa che tocco»; 03:21: «e nemmeno quella bassa»): FILO resta com'è.
     func toccoSchermo(_ p: CGPoint) {
         guard !visti.isEmpty || vuota, !daParte, rettScheda.width > 0 else { return }
         if rettTasti.width > 0, rettTasti.insetBy(dx: -4, dy: -7).contains(p) { return }   // 13.7: i tre tasti fanno solo il loro
@@ -798,10 +850,6 @@ final class Filo: ObservableObject {
             if !fuoco { Aptica.click(); grandeDaLui = true }             // 14 nov: si riapre sotto il dito, la selezione fine (13.9 (22): e resta)
             svegliataAlle = fuoco ? nil : Date()                         // era compatta: questo tocco la riapre e basta
             toccato(true, da: "appoggiato")
-        } else if fuoco, !tocco {
-            riposa?.cancel()
-            grandeDaLui = false
-            fuoco = false
         }
     }
 
@@ -900,6 +948,7 @@ final class Filo: ObservableObject {
 
     private func fineSeVuoto() {
         if visti.isEmpty { richiamato = false }
+        restaVuotaSeFissa()
         programma()
         programmaPulizia()
     }
@@ -965,6 +1014,7 @@ final class Filo: ObservableObject {
                     self.argomenti[k].nascostoAlle = Date()
                 }
             }
+            self.restaVuotaSeFissa()
             self.programma()
             self.programmaPulizia()
         }
