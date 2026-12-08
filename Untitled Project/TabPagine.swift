@@ -133,8 +133,6 @@ final class Pagine: ObservableObject {
         return true
     }
 
-    /// «Apri questa pagina»: quella al centro, come un tocco su di lei.
-    @discardableResult
     /// 14.0 (30) · «lanciala nella tab» (il signore, 17:41: «lo mettiamo anche vocale perché siamo dei pazzi»): la pagina al centro
     /// vola nella 3V come lanciata col dito (LibroPagine la prende e la lancia). Falso: niente da lanciare (piccola, vuota, l'avvio).
     @Published private(set) var lancioVoce = 0
@@ -144,6 +142,8 @@ final class Pagine: ObservableObject {
         return true
     }
 
+    /// «Apri questa pagina»: quella al centro, come un tocco su di lei.
+    @discardableResult
     func apriAlCentro() -> Bool {
         guard let k = alCentro, let apriP = apriPagina else { return false }
         let id = ordine[k]
