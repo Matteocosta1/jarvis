@@ -140,7 +140,8 @@ final class Insieme {
         switch i {
         case .sessione: return false                                  // la sessione la propone il cervello
         case .mostra(let cosa, let pron): return mostraLocale(cosa, pron: pron, frase: frase)
-        case .togli, .togliTutti, .richiama: return !filo.argomenti.isEmpty   // FILO vuoto: «toglilo» è forse della sezione davanti
+        case .togli, .richiama: return !filo.argomenti.isEmpty           // FILO vuoto: «toglilo» è forse della sezione davanti
+        case .togliTutti: return !filo.argomenti.isEmpty || filo.vuota || Pagine.condivisa.su   // 14.0 (27): anche la tab bassa
         case .salva(let q):
             let r = q.nome != nil ? filo.cosa(nome: q.nome) : filo.cosa(genere: q.genere, plurale: q.plurale)
             return r?.tipo == "brano" || r?.tipo == "post"
@@ -195,8 +196,9 @@ final class Insieme {
         if Insieme.cerca(#"^(?:rifammi vedere|fammi rivedere|fammel[oaie] rivedere|riportami la tab|ridammi la tab|cosa mi hai mostrato|rimetti in vista|rimettimel[oaie] in vista|riportamel[oaie])$"#, n) != nil { return .richiama }
         if Insieme.cerca(#"^(?:togli tutto|togli tutti|via tutto|via tutti|togli i widget|pulisci tutto)$"#, n) != nil { return .togliTutti }
         if Insieme.cerca(#"^(?:toglil[oaie]|togli questo|togli quello|via questo|togli il widget|staccal[oa]|stacca)$"#, n) != nil || n == "via" { return .togli }
-        if let m = Insieme.cerca(#"^(?:fissal([oaie])|fissa(?: quest([oa]))?|tienil([oa]) in vista|appuntal([oa]))$"#, n) {
-            let p = (m[1] ?? m[2] ?? m[3] ?? m[4]).map { Insieme.pron($0) }
+        // 14.0 (27): anche «fissa la» staccato, come lo scrive la dettatura (8 dic 05:23 era finito al cervello), e «fissa la tab»
+        if let m = Insieme.cerca(#"^(?:fissal([oaie])|fissa(?: quest([oa]))?|tienil([oa]) in vista|appuntal([oa])|fissa l([oaie])(?: tab)?)$"#, n) {
+            let p = (m[1] ?? m[2] ?? m[3] ?? m[4] ?? m[5]).map { Insieme.pron($0) }
             return .fissa(QualeCosa(genere: p?.genere, plurale: p?.plurale ?? false))
         }
         // i messaggi: «apri i messaggi» apre la sezione (la regia); qui «chi mi ha scritto», «leggimi quello di Bea»
@@ -275,7 +277,14 @@ final class Insieme {
             Suoni.filoVia()
             return Battute.staccato()
         case .togliTutti:
-            guard filo.togliTutti() > 0 else { return nil }                  // FILO vuoto: forse «togli tutto» della sezione davanti
+            // 14.0 (27), 8 dic (issue #39: «dopo "togli tutto" la tab bassa è rimasta visibile»): via anche la tab bassa (PAGINE),
+            // e la tab alta anche se era aperta vuota
+            let eraVuota = filo.vuota
+            let pagine = Pagine.condivisa
+            let bassa = pagine.su
+            let tolti = filo.togliTutti()
+            guard tolti > 0 || eraVuota || bassa else { return nil }         // niente tab: forse «togli tutto» della sezione davanti
+            if bassa { pagine.chiudi(muto: true) }
             Suoni.filoVia()
             return Battute.angoloLibero()
         case .richiama:

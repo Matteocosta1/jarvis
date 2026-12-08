@@ -125,16 +125,17 @@ final class Filo: ObservableObject {
     /// Quello che si vede adesso.
     var visti: [ArgomentoFilo] { argomenti.filter { !$0.nascosto } }
     /// 13.1 (il signore, 14 nov: «se copre una sezione aperta usa la trasparenza dinamica della navigazione olografica»): FILO è
-    /// a fuoco quando arriva, si aggiorna, viene richiamato o toccato; 2,8 s dopo va in secondo piano e sopra una sezione diventa
-    /// vetro trasparente (come le pagine dietro della PILA). Toccato torna a fuoco. 14.0 (26): il dito fuori non la stringe più.
+    /// a fuoco quando arriva, si aggiorna, viene richiamato o toccato; in secondo piano sopra una sezione diventa vetro trasparente
+    /// (come le pagine dietro della PILA). Toccato torna a fuoco. 14.0 (26): il dito fuori non la stringe più; 14.0 (27): nemmeno il
+    /// tempo, in secondo piano va solo col tasto «riduci».
     /// 14 nov (scelta del signore, 09:08): in secondo piano la tab è COMPATTA, una riga per argomento (il nome e il dato); toccata
     /// torna intera (il primo tocco la riapre e basta, come il Dock). Come il mockup.
     @Published private(set) var fuoco = true
     /// Quando il dito l'ha appena svegliata (era compatta): quel tocco la riapre e basta, non apre e non chiude niente.
     private var svegliataAlle: Date?
     /// 13.9 (22) (il signore, 28 nov 07:35: «quando è grande anche quell'altra rimane grande»): aperta grande da lui (richiamata dal
-    /// bordo, il tasto «apri», riaperta col dito) resta grande, come la tab bassa: si stringe solo col tasto «riduci».
-    /// Arrivata da sola (una notifica) si stringe dopo 2,8 s come sempre.
+    /// bordo, il tasto «apri», riaperta col dito) resta grande, come la tab bassa: si stringe solo col tasto «riduci». 14.0 (27):
+    /// ormai vale per tutte, anche per quelle arrivate da sole.
     private var grandeDaLui = false
     /// 21 nov: quando la pressione lunga ha appena fissato (o sganciato) un argomento: il dito che si alza non apre e non chiude niente.
     private var fissatoAlle: Date?
@@ -274,7 +275,14 @@ final class Filo: ObservableObject {
     /// 2,8 s come sempre; ogni voce in più di un elenco (o impegno dell'agenda) altri 0,9 s, fino a 20 s (20 voci ≈ 19,9 s; 23 nov: prima 14 s, con 12 voci al massimo).
     /// 14.0 (25), 8 dic (il signore, 02:11: «non deve stringersi e deve stare qualche secondo in più, almeno 5»): le foto nella tab
     /// restano almeno 6 secondi dopo l'ultima parola di JARVIS, e restano grandi fino a quando spariscono («fissala» le tiene).
+    /// 14.0 (27): le foto non scadono più (restano finché non le chiude lui, vedi `mostra`); questa durata resta per i conti dell'elenco.
     static let durataFoto: TimeInterval = 6
+
+    /// 14.0 (27): un argomento che non scade da solo anche senza essere fissato: dentro c'è qualcosa che aspetta il sì, oppure foto o
+    /// immagini (il signore, 05:27: restano finché non le chiude lui).
+    static func restaDaSolo(_ a: ArgomentoFilo) -> Bool {
+        a.righe.contains { $0.resta || !$0.media.isEmpty }
+    }
 
     static func durata(_ a: ArgomentoFilo) -> TimeInterval {
         guard a.nome != "Piano" else { return durataNotifica }           // il piano ha le sue regole (resta mentre lavora, finito 5 s)
@@ -343,8 +351,10 @@ final class Filo: ObservableObject {
         a.righe.insert(nuova, at: 0)
         if a.righe.count > 4 { a.righe.removeLast(a.righe.count - 4) }
         if fisso { a.fisso = true }
-        // una notifica scade; un argomento fissato, o con dentro qualcosa che aspetta il sì, resta
-        a.scade = a.fisso || a.righe.contains(where: \.resta) ? nil : Date().addingTimeInterval(max(dura ?? Filo.durataNotifica, Filo.durata(a)))
+        // una notifica scade; un argomento fissato, o con dentro qualcosa che aspetta il sì, resta. 14.0 (27), 8 dic (il signore,
+        // 05:27: «dopo sei secondi le immagini sono sparite dalla tab, questa cosa va cambiata»; issue #39: «restare finché non le
+        // toglie lui»): anche le foto e le immagini restano, finché non le chiude lui
+        a.scade = a.fisso || Filo.restaDaSolo(a) ? nil : Date().addingTimeInterval(max(dura ?? Filo.durataNotifica, Filo.durata(a)))
         a.nascosto = false
         a.nascostoAlle = nil
         a.giro += 1
@@ -439,14 +449,17 @@ final class Filo: ObservableObject {
     }
 
     /// Per il cervello: le ricerche che si possono rimettere nella tab, dall'ultima.
+    /// 14.0 (27), 8 dic (05:25: «Già in tab, i treni di Dondi» detto con la tab vuota dopo «togli tutto»; issue #39 punto 3): la
+    /// riga dice sempre, anche con una ricerca sola, se adesso nella tab ci sono le foto o no.
     var ricercheDette: String? {
-        guard ricerche.count > 1 else { return nil }
+        guard !ricerche.isEmpty else { return nil }
         let righe = ricerche.reversed().enumerated().map { k, r -> String in
             let fonte = r.web ? "web" : "rullino"
             let cosa = r.etichetta.isEmpty ? "senza frase" : "«\(r.etichetta)»"
             return "\(k) \(cosa) (\(fonte), \(max(r.totale, r.media.count)))"
         }
-        return "RICERCHE FOTO (0 è quella nella tab; foto_tab con valori {\"indietro\":\"N\"} rimette la N): " + righe.joined(separator: " · ")
+        let adesso: String = fotoNellaTab ? "nella tab adesso c'è la 0" : "nella tab adesso NON ci sono foto"
+        return "RICERCHE FOTO (\(adesso); foto_tab rimette l'ultima, con valori {\"indietro\":\"N\"} la N): " + righe.joined(separator: " · ")
     }
 
     /// La voce FOTO adesso sullo schermo: una ricerca nuova la aggiorna (il signore, 02:11: «la tab è dinamica e si aggiorna con i
@@ -531,6 +544,10 @@ final class Filo: ObservableObject {
 
     /// 5 dic · le tab a voce (il signore, 05:08–05:09: «tutto comandato vocalmente, tipo fissa la tab»; «trova comandi adatti e
     /// cool»). Vero se la frase era per le tab: anche quando non c'è niente da fare (un suono, niente cervello). Falso: va avanti.
+    /// 14.0 (27): la tab alta è sullo schermo, anche aperta vuota («NESSUNA NOTIFICA», magari fissata): i comandi a voce valgono
+    /// anche lì (prima «chiudi la tab» sulla tab vuota dava errore, e fissata vuota non si chiudeva più a voce).
+    var aperta: Bool { !visti.isEmpty || vuota }
+
     func comando(_ c: ComandoTab) -> Bool {
         let curva = Animation.timingCurve(0.2, 0.8, 0.2, 1, duration: 0.26)
         switch c {
@@ -541,14 +558,14 @@ final class Filo: ObservableObject {
         case .pagine(let grande):
             if Pagine.condivisa.su { Pagine.condivisa.zoom(grande) } else { Suoni.errore() }
         case .zoom(let grande):
-            if visti.isEmpty { Suoni.errore() } else { zoom(grande) }
+            if aperta { zoom(grande) } else { Suoni.errore() }
         case .apri(let foto):
             // con le foto («mettila nella tab», «riapri la tab con i graffiti»): le foto dell'ultima ricerca; senza: la tab com'era (e se
             // non c'è più niente da riportare ma c'è l'ultima ricerca, quella: issue 33, «dopo la riapertura la tab era vuota»)
             if foto || (visti.isEmpty && argomenti.isEmpty), mettiFotoNellaTab() { break }
             if visti.isEmpty { withAnimation(curva) { _ = richiama() } } else { withAnimation(curva) { apri() } }
         case .riduci:
-            if visti.isEmpty { Suoni.errore() } else { withAnimation(curva) { riduci() } }
+            if aperta { withAnimation(curva) { riduci() } } else { Suoni.errore() }
         case .pagineSu(let su):
             // come la regia (13.9 (34)): con una sezione davanti prima va da parte, poi la tab bassa si apre
             if !su, !Pagine.condivisa.su { Suoni.errore(); break }
@@ -569,19 +586,20 @@ final class Filo: ObservableObject {
             if !Pagine.condivisa.chiudiAlCentro() { Suoni.errore() }
         case .tutte(let grande):
             let p = Pagine.condivisa
-            guard p.su || !visti.isEmpty else { Suoni.errore(); break }
-            if !visti.isEmpty { zoom(grande) }
+            guard p.su || aperta else { Suoni.errore(); break }
+            if aperta { zoom(grande) }
             if p.su { p.zoom(grande) }
         case .tutteVia:
             let p = Pagine.condivisa
-            guard p.su || !visti.isEmpty else { Suoni.errore(); break }
-            if !visti.isEmpty {
+            let alta = aperta
+            guard p.su || alta else { Suoni.errore(); break }
+            if alta {
                 Suoni.filoVia()
                 withAnimation(.timingCurve(0.4, 0, 0.8, 0.4, duration: 0.24)) { rimandaVia() }
             }
-            if p.su { p.chiudi(muto: !visti.isEmpty) }                   // un suono solo
+            if p.su { p.chiudi(muto: alta) }                             // un suono solo
         case .chiudi:
-            if visti.isEmpty { Suoni.errore() } else {
+            if !aperta { Suoni.errore() } else {
                 Suoni.filoVia()
                 withAnimation(.timingCurve(0.4, 0, 0.8, 0.4, duration: 0.24)) { rimandaVia() }
             }
@@ -686,7 +704,7 @@ final class Filo: ObservableObject {
             if argomenti[i].righe.contains(where: { $0.id == chiave && !$0.media.isEmpty }) { chiudiVisore() }   // 14.0 (24)
             argomenti[i].righe.removeAll { $0.id == chiave }
             if argomenti[i].righe.isEmpty { argomenti.remove(at: i) }
-            else if !argomenti[i].fisso, !argomenti[i].righe.contains(where: \.resta), argomenti[i].scade == nil {
+            else if !argomenti[i].fisso, !Filo.restaDaSolo(argomenti[i]), argomenti[i].scade == nil {
                 argomenti[i].scade = Date().addingTimeInterval(Filo.durata(argomenti[i]))   // non aspetta più niente: torna una notifica
             }
             fineSeVuoto()
@@ -809,29 +827,11 @@ final class Filo: ObservableObject {
         svegli()
     }
 
-    /// 20 nov: quanto aspetta prima di stringersi: 2,8 s, o di più se sullo schermo c'è un elenco (come la sua scadenza).
-    private var attesaCompatta: TimeInterval { visti.map { Filo.durata($0) }.max() ?? Filo.durataNotifica }
-
-    /// FILO a fuoco adesso; in secondo piano (compatta) 2,8 s dopo, se nessuno lo tocca.
-    /// 14 nov: mai mentre JARVIS parla (riparte da quando ha finito, `jarvisParla`); e se sullo schermo c'è solo roba che sta per
-    /// sparire, non si stringe: sparisce e basta.
+    /// FILO a fuoco adesso. 14.0 (27), 8 dic (il signore, 05:29: «la tab la devo restringere io, solo con il bottone. Basta che si
+    /// restringe in automatico»): non si stringe mai da sola, nemmeno fissata; piccola solo col tasto «riduci» o «riduci la tab».
     private func svegli() {
         fuoco = true
         riposa?.cancel()
-        guard !tocco else { return }
-        let attesa: TimeInterval = attesaCompatta
-        riposa = Task { @MainActor [weak self] in
-            try? await Task.sleep(for: .seconds(attesa))
-            // 14 nov (il signore: «il saltello tra un'azione e l'altra, no»): durante la missione non si stringe, se no a ogni passo
-            // si riaprirebbe (a missione finita riparte il conto)
-            guard let self, !Task.isCancelled, !self.tocco, !self.voce, !Piano.condiviso.inCorso, !self.grandeDaLui else { return }
-            // 14.0 (25) (il signore, 02:11: «non deve stringersi»): con le foto sullo schermo la tab resta grande finché non sparisce
-            guard !self.visti.contains(where: { a in a.righe.contains { !$0.media.isEmpty } }) else { return }
-            let tra = Date().addingTimeInterval(0.6)
-            let resta = self.richiamato || self.visti.contains { $0.fisso || ($0.scade ?? .distantFuture) > tra }
-            guard resta else { return }
-            self.fuoco = false
-        }
     }
 
     /// Un dito si appoggia sullo schermo (TocchiSchermo, coordinate della finestra). Su FILO: FILO a fuoco e il conto delle
@@ -993,7 +993,8 @@ final class Filo: ObservableObject {
         guard let i = argomenti.firstIndex(where: { $0.nome == nome }) else { return }
         fissatoAlle = Date()
         argomenti[i].fisso.toggle()
-        argomenti[i].scade = argomenti[i].fisso ? nil : Date().addingTimeInterval(Filo.durata(argomenti[i]))
+        // 14.0 (27): sganciate, le foto restano lo stesso (non scadono più); le notifiche tornano a scadere
+        argomenti[i].scade = argomenti[i].fisso || Filo.restaDaSolo(argomenti[i]) ? nil : Date().addingTimeInterval(Filo.durata(argomenti[i]))
         argomenti[i].giro += 1
         programma()
         svegli()

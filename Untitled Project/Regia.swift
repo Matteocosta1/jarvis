@@ -501,9 +501,14 @@ final class Regia {
             if detto.isEmpty, Filo.condiviso.togli() { Suoni.filoVia(); return .fatto("tab: tolto l'argomento di cui si parlava") }
             return .no("nella tab non c'è «\(detto)»")
         case "tabvuota":
+            // 14.0 (27) (issue #39): come «togli tutto» a voce, via anche la tab bassa (PAGINE)
+            let pagine = Pagine.condivisa
+            let bassa = pagine.su
             let n = Filo.condiviso.togliTutti()
+            if bassa { pagine.chiudi(muto: n > 0) }
             if n > 0 { Suoni.filoVia() }
-            return .fatto(n > 0 ? "tab vuota (tolti \(n) argomenti)" : "la tab era già vuota")
+            let detto: String = n > 0 ? "tab vuota (tolti \(n) argomenti)" : "la tab alta era già vuota"
+            return .fatto(detto + (bassa ? "; chiusa anche la tab bassa" : ""))
         // 5 dic (test delle 07:30: «mettilo nella TAB» è arrivato al cervello, che ha messo una riga di testo e ha detto «la tab mostra
         // solo testo»): le foto dell'ultima ricerca nel rullino nella tab, come «mettila nella tab» sul telefono
         case "fototab", "fotonellatab", "tabfoto":

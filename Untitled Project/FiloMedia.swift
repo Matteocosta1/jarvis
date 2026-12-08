@@ -592,9 +592,9 @@ nonisolated enum ComandoTab: Equatable {
         case .vedi(_, let esplicito): return Filo.condiviso.mediaInVista && (esplicito || Filo.condiviso.fotoUltimaParola)
         case .pagine, .pagineFissa, .pagina, .paginaApri, .paginaChiudi: return Pagine.condivisa.su
         case .pagineSu(let su): return su ? false : Pagine.condivisa.su        // aprirla vuole «Jarvis»
-        case .tutte, .tutteVia: return Pagine.condivisa.su || !Filo.condiviso.visti.isEmpty
+        case .tutte, .tutteVia: return Pagine.condivisa.su || Filo.condiviso.aperta
         case .apri(let foto): return foto ? Filo.condiviso.haFoto : !Filo.condiviso.visti.isEmpty
-        default: return !Filo.condiviso.visti.isEmpty
+        default: return Filo.condiviso.aperta                           // 14.0 (27): anche la tab aperta vuota
         }
     }
 }
