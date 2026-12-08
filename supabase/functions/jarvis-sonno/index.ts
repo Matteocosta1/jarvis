@@ -35,21 +35,35 @@ const oraRoma = (d: Date) => new Intl.DateTimeFormat("it-IT", { timeZone: "Europ
 const giornoRoma = (d: Date) => new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Rome" }).format(d);
 
 type Tab = "fatto" | "ricordo";
-type Voce = { tabella: Tab; id: number; testo: string; categoria: string; nato: Date; sim: number };
-type Relazione = { id?: unknown; tabella?: unknown; tipo?: unknown; motivo?: unknown };
-type Giudizio = { fonte?: unknown; correzione?: unknown; relazioni?: unknown };
+// nato: quando il ricordo è nato; scritto: quando ha preso il testo di adesso (un fatto riscritto dall'archivista o corretto dal
+// signore tiene la data di nascita, ma la sua fonte è la conversazione della riscrittura: jarvis_memoria_storia, «modificato»)
+type Voce = { tabella: Tab; id: number; testo: string; categoria: string; nato: Date; scritto: Date; sim: number };
+type Relazione = { id?: unknown; tabella?: unknown; tipo?: unknown; si_perde?: unknown; aggiunge?: unknown; motivo?: unknown };
+type Giudizio = { fonte?: unknown; citazione?: unknown; correzione?: unknown; relazioni?: unknown };
 type Proposta = { tipo: string; tabella: Tab; elemento: number; testo: string; altro_tabella?: Tab; altro?: number; altro_testo?: string;
   somiglianza?: number; motivo?: string; proposta?: Record<string, unknown> };
 
-const SISTEMA = `Sei l'ippocampo di JARVIS durante il sonno: ripassi un ricordo nuovo. Ricevi il ricordo, a volte le frasi della conversazione da cui è nato, e i ricordi vecchi che gli somigliano. Rispondi SOLO con un oggetto JSON, senza altro testo.
-1) "fonte", solo se c'è la conversazione (altrimenti ""): "ok" se il ricordo dice quello che il signore ha detto davvero; "corregge" se lo dice in modo sbagliato, e allora in "correzione" scrivi il ricordo giusto, con le stesse parole il più possibile; "dubbio" se dalla conversazione non si capisce.
-2) "relazioni": un elemento per ogni ricordo vecchio, con il suo id, la sua tabella e "tipo":
-- "uguale": dicono la stessa cosa e il nuovo non aggiunge niente di vero;
-- "aggiorna": è la stessa cosa ma cambiata, oppure il nuovo la dice in modo più completo o più preciso: il nuovo prende il posto del vecchio;
-- "contraddice": dicono cose opposte sulla stessa cosa e non si capisce quale valga;
-- "diverso": parlano di cose diverse anche se si somigliano (due persone, due posti, due momenti, due argomenti).
-Nel dubbio: "diverso". "motivo": poche parole.
-Formato esatto: {"fonte":"ok","correzione":"","relazioni":[{"id":123,"tabella":"fatto","tipo":"diverso","motivo":"poche parole"}]}`;
+// 8 dic, seconda versione. Sulla prima notte di prova il giudice univa e «correggeva» troppo: 2 proposte giuste su 7 tra doppioni e
+// aggiornamenti, 1 su 6 tra le correzioni (riscriveva fatti giusti, o tornava indietro su correzioni del signore). Ora deve dire cosa
+// si perderebbe e citare le parole del signore, e il codice controlla: niente si ritira se si perde qualcosa, niente si corregge
+// se la citazione non è nella conversazione (lo stesso principio di LightMem e dello studio Microsoft: togliere solo i doppioni veri).
+const SISTEMA = `Sei l'ippocampo di JARVIS durante il sonno: ripassi un ricordo nuovo. Ricevi il ricordo, a volte le frasi della conversazione da cui è nato, e i ricordi vecchi che gli somigliano. Sei prudente: togliere o cambiare un ricordo giusto è molto peggio che lasciare un doppione. Rispondi SOLO con un oggetto JSON, senza altro testo.
+
+1) Solo se c'è la conversazione (altrimenti "fonte": ""):
+- "fonte": "ok" se il signore ha detto quello che il ricordo dice, o se la conversazione non lo smentisce; "corregge" solo se le parole del signore dicono chiaramente un'altra cosa sullo stesso punto, oppure se il ricordo contiene un dettaglio preciso (un numero, un nome, una data, un posto) che nella conversazione nessuno ha detto; "dubbio" se non si capisce. Riformulare, riassumere o aggiungere cose non è correggere.
+- "citazione": se "corregge", le parole esatte del signore, copiate dalla conversazione, che lo mostrano.
+- "correzione": se "corregge", il ricordo giusto: togli o sistema solo la parte sbagliata, senza aggiungere niente.
+
+2) "relazioni": un elemento per ogni ricordo vecchio, con il suo id e la sua tabella:
+- "si_perde": cosa dice il vecchio che il nuovo non dice (un nome, un numero, un modo di fare, un esempio, un perché); "" se niente.
+- "aggiunge": cosa dice il nuovo che il vecchio non dice; "" se niente.
+- "tipo": "uguale" se dicono la stessa cosa; "aggiorna" se è la stessa cosa ma il nuovo la cambia o la completa e del vecchio non si perde niente; "contraddice" se dicono cose opposte sullo stesso punto preciso; "diverso" in tutti gli altri casi, anche quando parlano dello stesso argomento ma di aspetti diversi. Nel dubbio: "diverso".
+- "motivo": poche parole.
+
+Formato esatto: {"fonte":"","citazione":"","correzione":"","relazioni":[{"id":123,"tabella":"fatto","si_perde":"","aggiunge":"","tipo":"diverso","motivo":"poche parole"}]}`;
+
+/// Per confrontare una citazione con la conversazione: minuscole, senza accenti né punteggiatura.
+const norma = (t: string) => t.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/[^a-z0-9]+/g, " ").trim();
 
 /// Fa lavorare f su tutti gli elementi, al massimo n alla volta, e tiene l'ordine.
 async function aGruppi<T, R>(xs: T[], n: number, f: (x: T) => Promise<R>): Promise<R[]> {
@@ -114,15 +128,16 @@ async function vicini(v: Voce, notte: string): Promise<Voce[]> {
       where r.vettore_g is not null and r.creato < ${v.nato} and not ${jarvis}
       order by r.vettore_g <=> q.e limit ${MAX_VICINI})`;
   return righe.map((r: any): Voce => ({ tabella: r.tabella === "ricordo" ? "ricordo" : "fatto", id: Number(r.id), testo: String(r.testo ?? ""),
-      categoria: String(r.categoria ?? ""), nato: new Date(r.nato), sim: Number(r.sim) }))
+      categoria: String(r.categoria ?? ""), nato: new Date(r.nato), scritto: new Date(r.nato), sim: Number(r.sim) }))
     .filter((r: Voce) => r.sim >= SOGLIA_VICINO).sort((a: Voce, b: Voce) => b.sim - a.sim).slice(0, MAX_VICINI);
 }
 
-/// Le frasi da cui è nato un fatto del signore (le opinioni di JARVIS e i ricordi non si controllano con la fonte).
+/// Le frasi da cui viene il testo di adesso di un fatto del signore (quelle della nascita, o della riscrittura se è stato riscritto);
+/// le opinioni di JARVIS e i ricordi non si controllano con la fonte.
 async function conversazione(v: Voce): Promise<string[]> {
   if (v.tabella !== "fatto" || v.categoria === "jarvis") return [];
   const battute = await sql`select signore, jarvis, jarvis_fuori from public.jarvis_giornata
-    where creato >= ${new Date(v.nato.getTime() - 10 * 60_000)} and creato <= ${new Date(v.nato.getTime() + 60_000)}
+    where creato >= ${new Date(v.scritto.getTime() - 10 * 60_000)} and creato <= ${new Date(v.scritto.getTime() + 60_000)}
     order by creato desc limit ${MAX_BATTUTE}`;
   return [...battute].reverse().flatMap((b: any) => [
     b.signore ? `- Signore: ${taglia(b.signore, 300)}` : "",
@@ -146,15 +161,20 @@ Deno.serve(async (req) => {
   const giro = crypto.randomUUID(), notte = giornoRoma(a);
 
   try {
-    // 1. RIPASSO: i ricordi nati nella finestra, con i vicini vecchi e le frasi d'origine (solo SQL, gratis)
+    // 1. RIPASSO: i ricordi nati o riscritti nella finestra, con i vicini vecchi e le frasi d'origine (solo SQL, gratis)
     const voci: Voce[] = (await sql`
-      select 'fatto' as tabella, id, fatto as testo, coalesce(categoria, '') as categoria, creata as nato from public.jarvis_memoria
-       where creata >= ${da} and creata < ${a} and vettore_g is not null
+      select 'fatto' as tabella, m.id, m.fatto as testo, coalesce(m.categoria, '') as categoria, m.creata as nato,
+             greatest(m.creata, coalesce((select max(s.quando) from public.jarvis_memoria_storia s
+                                           where s.memoria_id = m.id and s.motivo = 'modificato'), m.creata)) as scritto
+        from public.jarvis_memoria m
+       where m.vettore_g is not null and ((m.creata >= ${da} and m.creata < ${a})
+          or exists (select 1 from public.jarvis_memoria_storia s where s.memoria_id = m.id and s.motivo = 'modificato'
+                       and s.quando >= ${da} and s.quando < ${a}))
       union all
-      select 'ricordo', id, testo, 'ricordo ' || coalesce(tipo, ''), creato from public.jarvis_ricordi
-       where creato >= ${da} and creato < ${a} and vettore_g is not null
-      order by 5`).map((r: any): Voce => ({ tabella: r.tabella === "ricordo" ? "ricordo" : "fatto", id: Number(r.id), testo: String(r.testo ?? ""),
-        categoria: String(r.categoria ?? ""), nato: new Date(r.nato), sim: 1 }));
+      select 'ricordo', r.id, r.testo, 'ricordo ' || coalesce(r.tipo, ''), r.creato, r.creato from public.jarvis_ricordi r
+       where r.creato >= ${da} and r.creato < ${a} and r.vettore_g is not null
+      order by 6`).map((r: any): Voce => ({ tabella: r.tabella === "ricordo" ? "ricordo" : "fatto", id: Number(r.id), testo: String(r.testo ?? ""),
+        categoria: String(r.categoria ?? ""), nato: new Date(r.nato), scritto: new Date(r.scritto), sim: 1 }));
     const preparati = await aGruppi(voci, IN_PARALLELO, async (v) => ({ v, simili: await vicini(v, notte), frasi: await conversazione(v) }));
     const scelti = preparati.length > max
       ? [...preparati].sort((x, y) => (y.simili[0]?.sim ?? 0) - (x.simili[0]?.sim ?? 0)).slice(0, max)
@@ -164,10 +184,11 @@ Deno.serve(async (req) => {
     // 2. FONTE e UNA ENTRA, UNA ESCE: un giudizio di Haiku per ricordo
     const proposte: Proposta[] = [];
     const chiamate: { tin: number; tout: number; ms: number }[] = [];
-    const falliti: string[] = [];
+    const falliti: string[] = [], scartate: string[] = [];
     let conFonte = 0;
     await aGruppi(daGiudicare, IN_PARALLELO, async ({ v, simili, frasi }) => {
-      const testo = `RICORDO NUOVO (${v.tabella} ${v.id}, ${v.categoria || "senza categoria"}, nato ${oraRoma(v.nato)}):\n${taglia(v.testo, 500)}\n\n` +
+      const quando = v.scritto.getTime() > v.nato.getTime() + 60_000 ? `nato ${oraRoma(v.nato)}, riscritto ${oraRoma(v.scritto)}` : `nato ${oraRoma(v.nato)}`;
+      const testo = `RICORDO NUOVO (${v.tabella} ${v.id}, ${v.categoria || "senza categoria"}, ${quando}):\n${taglia(v.testo, 500)}\n\n` +
         (frasi.length ? `CONVERSAZIONE DA CUI È NATO (dalla frase più vecchia):\n${frasi.join("\n")}\n\n` : "") +
         `RICORDI VECCHI SIMILI:\n${simili.length
           ? simili.map((s) => `- ${s.tabella} ${s.id} (${s.categoria || "senza categoria"}, ${oraRoma(s.nato)}, somiglianza ${s.sim.toFixed(2)}): ${taglia(s.testo, 400)}`).join("\n")
@@ -179,8 +200,14 @@ Deno.serve(async (req) => {
       const base = { tabella: v.tabella, elemento: v.id, testo: taglia(v.testo, 1000) };
       if (frasi.length) {
         conFonte++;
-        const f = g.fonte === "ok" ? "fonte_ok" : g.fonte === "corregge" ? "fonte_corregge" : "fonte_dubbio";
-        proposte.push({ ...base, tipo: f, ...(f === "fonte_corregge" && g.correzione ? { proposta: { correzione: taglia(g.correzione, 500) } } : {}) });
+        let f = g.fonte === "ok" ? "fonte_ok" : g.fonte === "corregge" ? "fonte_corregge" : "fonte_dubbio";
+        let motivo: string | undefined;
+        // una correzione vale solo se le parole citate del signore sono davvero nella conversazione
+        const detto = norma(frasi.filter((l) => l.startsWith("- Signore:")).map((l) => l.slice(10)).join(" | "));
+        const citazione = norma(String(g.citazione ?? ""));
+        if (f === "fonte_corregge" && (citazione.length < 3 || !detto.includes(citazione))) { f = "fonte_dubbio"; motivo = "correzione senza citazione vera"; }
+        proposte.push({ ...base, tipo: f, ...(motivo ? { motivo } : {}),
+          ...(f === "fonte_corregge" ? { proposta: { correzione: taglia(g.correzione, 500), citazione: taglia(g.citazione, 300) } } : {}) });
       }
       const visti = new Set<string>();
       for (const rel of (Array.isArray(g.relazioni) ? g.relazioni : []) as Relazione[]) {
@@ -189,8 +216,18 @@ Deno.serve(async (req) => {
         const tipo = String(rel?.tipo ?? "");
         if (!s || !RELAZIONI.has(tipo) || tipo === "diverso" || visti.has(`${tab} ${s.id}`)) continue;   // solo i ricordi mostrati, una volta
         visti.add(`${tab} ${s.id}`);
+        const siPerde = taglia(rel?.si_perde, 200), aggiunge = taglia(rel?.aggiunge, 200);
         const nuovo = { tabella: v.tabella, id: v.id }, vecchio = { tabella: s.tabella, id: s.id };
-        const proposta: Record<string, unknown> = s.tabella !== v.tabella
+        const stessa = s.tabella === v.tabella;
+        // chi si ritirerebbe: con «uguale» il nuovo (o, fra un fatto e un ricordo, il fatto); con «aggiorna» il vecchio.
+        // Si ritira solo se di lui non si perde niente: quello che ha in più deve essere vuoto.
+        const ritiraNuovo = tipo === "uguale" && (stessa || v.tabella === "fatto");
+        const ritiraVecchio = (tipo === "uguale" && !stessa && v.tabella === "ricordo") || (tipo === "aggiorna" && stessa);
+        if ((ritiraNuovo && aggiunge) || (ritiraVecchio && siPerde)) {
+          scartate.push(`${tipo} ${v.tabella} ${v.id} ~ ${s.tabella} ${s.id}: si perderebbe «${ritiraNuovo ? aggiunge : siPerde}»`);
+          continue;
+        }
+        const proposta: Record<string, unknown> = !stessa
           ? tipo === "uguale"
             ? { tieni: v.tabella === "ricordo" ? nuovo : vecchio, ritira: v.tabella === "ricordo" ? vecchio : nuovo, perche: "stesso ricordo in due tabelle: resta quello col posto, la foto o la data" }
             : { chiedi_al_signore: true }
@@ -198,12 +235,12 @@ Deno.serve(async (req) => {
           : tipo === "aggiorna" ? { tieni: nuovo, ritira: vecchio, perche: "superato" }
           : { tieni: nuovo, ritira: vecchio, in_attesa: true, chiedi_al_signore: true };
         proposte.push({ ...base, tipo, altro_tabella: s.tabella, altro: s.id, altro_testo: taglia(s.testo, 1000), somiglianza: +s.sim.toFixed(3),
-          motivo: taglia(rel?.motivo, 200), proposta });
+          motivo: taglia(rel?.motivo, 200), proposta: { ...proposta, ...(siPerde ? { si_perde: siPerde } : {}), ...(aggiunge ? { aggiunge } : {}) } });
       }
     });
 
     // 3. LEGAMI: i fatti nati insieme che parlano della stessa cosa (solo SQL)
-    const idFatti = voci.filter((v) => v.tabella === "fatto").map((v) => v.id);
+    const idFatti = voci.filter((v) => v.tabella === "fatto" && v.nato >= da && v.nato < a).map((v) => v.id);   // solo i nati nella finestra
     const legami: any[] = idFatti.length ? await sql`
       select a.id as a, b.id as b, a.fatto as ta, b.fatto as tb, 1 - (a.vettore_g <=> b.vettore_g) as sim
         from public.jarvis_memoria a join public.jarvis_memoria b
@@ -229,6 +266,7 @@ Deno.serve(async (req) => {
     const tin = chiamate.reduce((s, c) => s + c.tin, 0), tout = chiamate.reduce((s, c) => s + c.tout, 0);
     return json({ giro, notte, da: da.toISOString(), a: a.toISOString(), ricordi: voci.length, scelti: scelti.length,
       giudicati: daGiudicare.length, con_fonte: conFonte, chiamate: chiamate.length, errori: falliti.length, falliti: falliti.slice(0, 10),
+      scartate: scartate.length, perche_scartate: scartate.slice(0, 20),
       token_in: tin, token_out: tout, dollari: +((tin * PREZZO_IN + tout * PREZZO_OUT) / 1e6).toFixed(4), ms: Date.now() - t0,
       conti: Object.fromEntries(TIPI.map((t) => [t, proposte.filter((p) => p.tipo === t).length])),
       ...(prova ? { proposte } : {}) });
