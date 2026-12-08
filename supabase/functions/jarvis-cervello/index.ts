@@ -192,22 +192,37 @@ function bancoCercaPassato(frase: string): boolean {
   return false;
 }
 
-async function bancoVettore(testo: string): Promise<string | null> {
+async function bancoVettore(testo: string): Promise<string | null> { return (await bancoVettori([testo]))[0]; }
+/// v9.3 · Tutti gli indizi in una chiamata (batchEmbedContents): metà delle richieste a Google e un'attesa sola.
+/// Se Google rifiuta (troppe richieste, errore suo) o la rete cade, riprova una volta dopo 300 ms.
+async function bancoVettori(testi: string[]): Promise<(string | null)[]> {
   const chiave = Deno.env.get("GEMINI_API_KEY") ?? "";
-  if (!chiave) return null;
-  try {
-    const r = await fetch("https://generativelanguage.googleapis.com/v1beta/models/gemini-embedding-001:embedContent", {
-      method: "POST", signal: AbortSignal.timeout(6000),
-      headers: { "content-type": "application/json", "x-goog-api-key": chiave },
-      body: JSON.stringify({ model: "models/gemini-embedding-001", content: { parts: [{ text: testo.replace(/\s+/g, " ").trim().slice(0, 6000) }] },
-        taskType: "RETRIEVAL_QUERY", outputDimensionality: BANCO_DIM }),
-    });
-    if (!r.ok) return null;
-    const v: number[] = ((await r.json())?.embedding?.values ?? []).map(Number);
-    if (v.length !== BANCO_DIM || !v.every(Number.isFinite)) return null;
-    const n = Math.sqrt(v.reduce((a, x) => a + x * x, 0));
-    return n > 0 ? `[${v.map((x) => x / n).join(",")}]` : null;
-  } catch { return null; }
+  if (!chiave || !testi.length) return testi.map(() => null);
+  const corpoRichiesta = JSON.stringify({ requests: testi.map((t) => ({ model: "models/gemini-embedding-001",
+    content: { parts: [{ text: t.replace(/\s+/g, " ").trim().slice(0, 6000) }] }, taskType: "RETRIEVAL_QUERY", outputDimensionality: BANCO_DIM })) });
+  for (let tentativo = 0; tentativo < 2; tentativo++) {
+    try {
+      const r = await fetch("https://generativelanguage.googleapis.com/v1beta/models/gemini-embedding-001:batchEmbedContents", {
+        method: "POST", signal: AbortSignal.timeout(tentativo ? 3000 : 4000),
+        headers: { "content-type": "application/json", "x-goog-api-key": chiave }, body: corpoRichiesta });
+      if (!r.ok) {
+        console.log(`banco: vettori ${r.status}${tentativo ? " (secondo tentativo)" : ""}`);
+        if (r.status === 429 || r.status >= 500) { await new Promise((ok) => setTimeout(ok, 300)); continue; }
+        return testi.map(() => null);
+      }
+      const e: any[] = (await r.json())?.embeddings ?? [];
+      return testi.map((_, k) => {
+        const v: number[] = (e[k]?.values ?? []).map(Number);
+        if (v.length !== BANCO_DIM || !v.every(Number.isFinite)) return null;
+        const n = Math.sqrt(v.reduce((a, x) => a + x * x, 0));
+        return n > 0 ? `[${v.map((x) => x / n).join(",")}]` : null;
+      });
+    } catch (err) {
+      console.log(`banco: vettori, rete (${(err as Error).name})${tentativo ? " (secondo tentativo)" : ""}`);
+      if (!tentativo) await new Promise((ok) => setTimeout(ok, 300));
+    }
+  }
+  return testi.map(() => null);
 }
 
 type BancoTurno = { righe: string[]; episodi: string; conti: Record<string, number>; candidati?: any[] };
@@ -243,7 +258,7 @@ async function bancoDelTurno(frase: string, prima: BancoPrima | null, quando: Da
   const finestra = nuove ? (bancoCercaPassato(frase) ? bancoFinestra(frase, quando) : null) : bancoFinestraV92(frase, quando);
   // fase 1, tutto insieme: il nucleo, i vettori degli indizi e quanto sono rare le parole nella memoria
   let msVettori = 0;
-  const [nucleo, vettoriTutti, df] = await Promise.all([nucleoP, Promise.all(indizi.map((t) => bancoVettore(t))).then((v) => { msVettori = Date.now() - t0; return v; }),
+  const [nucleo, vettoriTutti, df] = await Promise.all([nucleoP, bancoVettori(indizi).then((v) => { msVettori = Date.now() - t0; return v; }),
     parole.length ? bancoSql`select w, (select count(*) from public.jarvis_memoria m
       where to_tsvector('italian', m.fatto) @@ to_tsquery('italian', w))::int as df,
       (select count(*) from public.jarvis_memoria)::int as n from unnest(${parole}::text[]) as w` : Promise.resolve([] as any[])]);
@@ -374,14 +389,24 @@ async function bancoDelTurno(frase: string, prima: BancoPrima | null, quando: Da
     }
     dentro.add(k);
   };
+  // RISERVA (v9.3): senza vettori (Google non risponde) il significato non si misura. Il banco allora fa come la memoria di JARVIS
+  // di sempre: prima i ricordi con le parole rare della frase, poi i fatti più recenti (48 ore), finché c'è posto. Mai vuoto.
+  const riserva = nuove && vettori.length === 0;
+  if (riserva) {
+    const conParole = tutti.filter((c) => c.lex > 0 && (c.pesoParole ?? 1) >= 0.5)
+      .sort((a, b) => (b.pesoParole ?? 0) - (a.pesoParole ?? 0) || b.lex - a.lex);
+    const recenti = tutti.filter((c) => c.tipo === "fatto" && c.via.includes("recente") && c.categoria !== "jarvis")
+      .sort((a, b) => b.data.getTime() - a.data.getTime());
+    for (const c of [...conParole, ...recenti]) entra(c);
+  }
   // le cose dette nelle ultime 3 ore ci sono sempre (la memoria a breve)
   let sempre = 0;
-  for (const c of tutti) {
+  for (const c of riserva ? [] : tutti) {
     if (sempre >= 6 || c.tipo !== "fatto" || c.categoria === "jarvis" || tempoMs - c.data.getTime() >= BANCO_ORE_SEMPRE * 3_600_000) continue;
     if (nuove && c.sem < BANCO_SEM_FRESCO) continue;   // v9.3: fresco non vuol dire pertinente
     const n = fatti.length; entra(c); if (fatti.length > n) sempre++;
   }
-  for (const c of tutti) {
+  for (const c of riserva ? [] : tutti) {
     if (c.att < (c.categoria === "jarvis" ? BANCO_SOGLIA_OPINIONI : BANCO_SOGLIA)) continue;
     // gli episodi sono lunghi: entrano solo se il significato c'è davvero (come la normalizzazione per lunghezza di BM25),
     // tranne quando la frase nomina il loro momento («oggi», «ieri»…)
@@ -422,7 +447,7 @@ async function bancoDelTurno(frase: string, prima: BancoPrima | null, quando: Da
     righe,
     episodi: testoEpisodi,
     conti: { banco_fatti: fatti.length, banco_episodi: episodi.length, banco_legati: legati, banco_parole: paroleBuone.length,
-      banco_tempo: finestra ? 1 : 0, banco_forte: forte ? 1 : 0, banco_indizi: vettori.length, banco_ms: Date.now() - t0,
+      banco_tempo: finestra ? 1 : 0, banco_forte: forte ? 1 : 0, banco_indizi: vettori.length, banco_riserva: riserva ? 1 : 0, banco_ms: Date.now() - t0,
       banco_ms_vettori: msVettori, banco_ms_fase1: t1 - t0, banco_ms_cerca: t2 - t1, banco_ms_uso: t3 - t2, banco_ms_legati: t4 - t3 },
     ...(diagnosi ? { regole: nuove ? "9.3" : "9.2", candidati: tutti.slice(0, 25).map((c) => ({ tipo: c.tipo, id: c.id, cat: c.categoria, via: c.via,
       sem: +c.sem.toFixed(3), att: +c.att.toFixed(3), peso_parole: c.pesoParole === undefined ? null : +c.pesoParole.toFixed(2),
