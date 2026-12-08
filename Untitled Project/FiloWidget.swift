@@ -282,6 +282,8 @@ private struct SchedaFilo: View {
             // 13.7 (il signore, 21 nov 20:22–20:38): i tre tasti come quelli di Apple, in alto a destra dentro la tab, con la linea
             // sotto; si toccano anche da piccola (e il dito lì non la sveglia)
             HStack(spacing: 0) {
+                // 14.0 (30) (il signore, 17:27–17:41): la tab fissata si vede, con la puntina (come il commento fissato su Instagram)
+                if filo.tabFissata { Puntina(lato: 9).padding(.leading, 1).transition(.opacity) }
                 Spacer(minLength: 0)
                 TastiTab(chiudi: {
                     Suoni.filoVia()                                                // suono e tocco insieme (Aptica.tabVia)
@@ -527,13 +529,7 @@ private struct ArgomentoVista: View {
                         .truncationMode(.tail)
                         .fixedSize(horizontal: a.etichetta == nil, vertical: false)   // 14 nov: il titolo lungo del piano si accorcia, la X resta
                         .layoutPriority(1)
-                    if a.fisso {
-                        Text("◆")
-                            .font(.system(size: 7, weight: .bold, design: .monospaced))
-                            .foregroundStyle(TintaTab.chiaro.opacity(0.95))
-                            .shadow(color: Olo.azzurro.opacity(0.9), radius: 3)
-                            .accessibilityLabel("fissato")
-                    }
+                    if a.fisso { Puntina(lato: 8) }                    // 14.0 (30): la puntina al posto del rombo
                     if compatta {
                         // compatta: al posto della linea e della X, il dato che conta
                         Text(tutte.first.map { r in (r.segno.map { $0 + " " } ?? "") + r.testo } ?? "")
@@ -681,7 +677,10 @@ private struct ArgomentoVista: View {
         Filo.condiviso.esceASinistra = nome
         Task { @MainActor in
             await Task.yield()                                         // la sua uscita (a sinistra) è già quella nuova
-            withAnimation(.timingCurve(0.4, 0, 0.2, 1, duration: 0.26)) { _ = Filo.condiviso.togliArgomento(nome) }
+            withAnimation(.timingCurve(0.4, 0, 0.2, 1, duration: 0.26)) {
+                _ = Filo.condiviso.togliArgomento(nome)
+                Filo.condiviso.restaAccesaVuota()                      // 14.0 (30): l'ultima via, la tab resta («NESSUNA NOTIFICA»)
+            }
             try? await Task.sleep(for: .milliseconds(320))
             if Filo.condiviso.esceASinistra == nome { Filo.condiviso.esceASinistra = nil }
         }
@@ -902,6 +901,22 @@ enum CorniceFilo {
             }
             gc.stroke(bordo, with: .color(TintaTab.chiaro.opacity(0.85 * bersaglio)), lineWidth: 1)
         }
+    }
+}
+
+/// 14.0 (30) · la puntina: la tab (o la cosa) fissata, come il commento fissato su Instagram (il signore, 17:41). Al posto del rombo,
+/// nelle due tab: in testata della 3V, accanto al nome di quello che è fissato, accanto al nome in basso della tab bassa.
+struct Puntina: View {
+    var lato: CGFloat = 8
+
+    var body: some View {
+        Image(systemName: "pin.fill")
+            .font(.system(size: lato, weight: .bold))
+            .rotationEffect(.degrees(45))
+            .foregroundStyle(TintaTab.chiaro)
+            .shadow(color: Olo.azzurro.opacity(0.9), radius: 2.5)
+            .frame(width: lato + 2, height: lato + 2)
+            .accessibilityLabel("fissata")
     }
 }
 #endif

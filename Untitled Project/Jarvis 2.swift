@@ -1652,8 +1652,22 @@ final class Jarvis: NSObject, ObservableObject {
         // dei comandi generali: «indietro» è quello prima (non chiude), «chiudilo» e «chiudi la foto» chiudono il video o il visore (non
         // la sezione), «fammi vedere le foto» negli Occhi apre FOTO (non la galleria). Senza niente davanti eseguiFlusso è falso.
         if let a = Jarvis.azioneFlusso(Jarvis.togliRichiamo(frase).0), eseguiFlusso(a) { return true }
-        // 5 dic: le tab a voce («ingrandisci la tab», «riduci la tab», «chiudi la tab», «aprila», «la seconda», «pagine grandi»)
-        if let c = ComandoTab.riconosci(Jarvis.togliRichiamo(frase).0), Filo.condiviso.comando(c) { return true }
+        // 5 dic: le tab a voce. 14.0 (30): la mappa approvata (ComandoTab), tutta qui, senza cervello. «Chiudi la tab» con tutte e due
+        // aperte: «Sir, quale tab?», e la risposta («la bassa», «l'alta», «tutte e due») entro 12 secondi chiude quella
+        let detta = Jarvis.togliRichiamo(frase).0
+        let filo = Filo.condiviso
+        if let fino = filo.chiedeQualeFino {
+            filo.chiedeQualeFino = nil
+            if Date() < fino, let q = ComandoTab.rispostaQuale(detta) { _ = filo.comando(.chiudi(q)); return true }
+        }
+        if let c = ComandoTab.riconosci(detta) {
+            if c == .chiudi(.vista), filo.aperta, Pagine.condivisa.su {
+                filo.chiedeQualeFino = Date().addingTimeInterval(12)
+                annunciaConSeguito("Sir, quale tab?")
+                return true
+            }
+            if filo.comando(c) { return true }
+        }
         if Benvenuto.eFraseDiTony(frase) { fraseDiTony(); return true }
         // 9 nov (logica approvata dal signore): «spegni il microfono» = SPENTO (come la pressione lunga sul reattore)
         let ordine = frase.lowercased().trimmingCharacters(in: CharacterSet(charactersIn: " ,.!?;:"))
@@ -2935,6 +2949,11 @@ final class Jarvis: NSObject, ObservableObject {
         let dentro: Reparto? = occhi != nil ? .occhi : (lidarAperto ? .lidar : sezioneAperta)
         // 12.0 (12) · B1: anche quello che la regia fa da sola (niente risposta anticipata del cervello: sarebbe buttata)
         if Regia.condivisa.forseLocale(frase) { return true }
+        // 14.0 (30): i comandi delle tab li fa l'app (prima partiva comunque la risposta anticipata del cervello, pagata e buttata:
+        // test delle 17:05, tre chiamate), e così la risposta a «Sir, quale tab?»
+        let detta = Jarvis.togliRichiamo(frase).0
+        if ComandoTab.riconosci(detta) != nil { return true }
+        if let fino = Filo.condiviso.chiedeQualeFino, Date() < fino, ComandoTab.rispostaQuale(detta) != nil { return true }
         let ripensata = FineFrase.ultimaIntenzione(frase)
         return !ripensata.isEmpty && !FineFrase.comandoComposto(ripensata) && ComandoVocale.riconosci(ripensata, dentro: dentro) != nil
     }

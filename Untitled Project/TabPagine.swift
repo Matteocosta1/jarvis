@@ -135,6 +135,15 @@ final class Pagine: ObservableObject {
 
     /// «Apri questa pagina»: quella al centro, come un tocco su di lei.
     @discardableResult
+    /// 14.0 (30) · «lanciala nella tab» (il signore, 17:41: «lo mettiamo anche vocale perché siamo dei pazzi»): la pagina al centro
+    /// vola nella 3V come lanciata col dito (LibroPagine la prende e la lancia). Falso: niente da lanciare (piccola, vuota, l'avvio).
+    @Published private(set) var lancioVoce = 0
+    func lancia() -> Bool {
+        guard su, avvio == nil, !piccola, alCentro != nil, !Trascina.condiviso.attiva else { return false }
+        lancioVoce += 1
+        return true
+    }
+
     func apriAlCentro() -> Bool {
         guard let k = alCentro, let apriP = apriPagina else { return false }
         let id = ordine[k]
@@ -776,14 +785,7 @@ private struct TabPagineVista: View {
                 .monospacedDigit()
                 .foregroundStyle(Olo.ciano)
                 .shadow(color: Olo.azzurro.opacity(0.95), radius: 3)
-            if p.fissa {
-                Text("◆")
-                    .font(.system(size: 7, weight: .bold, design: .monospaced))
-                    .foregroundStyle(TintaTab.chiaro)
-                    .shadow(color: Olo.azzurro.opacity(0.9), radius: 2.5)
-                    .padding(.leading, 0.5)
-                    .accessibilityLabel("fissata")
-            }
+            // 14.0 (30): la tab fissata non sta più qui (spingeva la riga: il «saltino» del video delle 17:12), ma accanto al nome in basso
             Spacer(minLength: 1)
             HStack(spacing: 0.5) {
                 GlifoTab(disegno: .telefono).frame(width: 5.5 * 8 / 14, height: 5.5)
@@ -867,6 +869,7 @@ private struct TabPagineVista: View {
                             .font(.system(size: 6.5, weight: .bold, design: .monospaced)).tracking(1)
                             .foregroundStyle(Olo.ciano.opacity(0.62))
                             .padding(.leading, 2)
+                        if p.fissa { Puntina(lato: 7) }                    // 14.0 (30): fissata
                     }
                     .frame(maxWidth: .infinity, alignment: .leading)
                     .clipped()
@@ -881,6 +884,7 @@ private struct TabPagineVista: View {
                             .foregroundStyle(TintaTab.chiaro)
                             .shadow(color: Olo.azzurro.opacity(0.9), radius: 3)
                             .truncationMode(.tail)
+                        if p.fissa { Puntina(lato: 7) }                    // 14.0 (30): fissata, accanto al nome (come nella 3V)
                     }
                     .font(.system(size: 6.5, weight: .bold, design: .monospaced)).tracking(1)
                     .monospacedDigit()
@@ -1009,16 +1013,17 @@ private struct LibroPagine: View {
                     .onEnded { v in fine(v, W: W, CW: CW, CH: CH) }
             )
             .onGeometryChange(for: CGRect.self) { $0.frame(in: .global) } action: { rettGlobale = $0 }
+            .onChange(of: p.lancioVoce) { _, _ in lanciaAlCentro(W: W, CW: CW, CH: CH) }
         }
         .frame(minHeight: 30)
         .mask(Rectangle().padding(.top, -90))                         // in alto la pagina tirata su esce e sfuma; ai lati e sotto resta dentro
     }
 
-    /// 14.0 (29): fra 0,45 s, se il dito è ancora fermo sulla carta, la carta si aggancia.
+    /// 14.0 (29): fra 0,45 s (14.0 (30): 0,35), se il dito è ancora fermo sulla carta, la carta si aggancia.
     private func programmaPresa(_ i: Int, W: Double, CW: Double, CH: Double, dito: CGPoint) {
         presaTask?.cancel()
         presaTask = Task { @MainActor in
-            try? await Task.sleep(for: .milliseconds(450))
+            try? await Task.sleep(for: .milliseconds(350))                  // 14.0 (30): 0,35 s (il signore, 17:27)
             guard !Task.isCancelled, asse == .nessuno, !pizzicato, !ZoomTab.tocchiFermi, p.avvio == nil, vola == nil, appoggio != nil,
                   voci.indices.contains(i) else { return }
             prendi(i, W: W, CW: CW, CH: CH, dito: dito)
@@ -1037,6 +1042,15 @@ private struct LibroPagine: View {
         Trascina.condiviso.prendi(voce: v.id, nome: v.sezione.nome, immagine: Pagine.miniatura(v), centro: centro,
                                   misura: CGSize(width: CW * s, height: CH * s), dito: globale(dito, W: W), indice: i, totale: voci.count,
                                   chiudi: chiudi)
+    }
+
+    /// 14.0 (30) · «lanciala nella tab»: la carta al centro si aggancia (si vede il lampo) e parte verso la 3V, come lanciata col dito.
+    private func lanciaAlCentro(W: Double, CW: Double, CH: Double) {
+        guard p.avvio == nil, vola == nil, presaID == nil, !voci.isEmpty else { return }
+        let i = max(0, min(voci.count - 1, Int(p.offAdesso(Date()).rounded())))
+        prendi(i, W: W, CW: CW, CH: CH, dito: CGPoint(x: W / 2, y: 3 + CH / 2))
+        presaID = nil                                                     // nessun dito: la carta è della voce
+        Trascina.condiviso.lanciaVerso3V()
     }
 
     /// Un punto del libro nelle coordinate della finestra.

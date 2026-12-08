@@ -75,6 +75,11 @@ final class Trascina: ObservableObject {
     @Published private(set) var fantasma: UUID?
     private(set) var immagine: UIImage?
     private(set) var misura: CGSize = .zero
+    /// 14.0 (30) (il signore, 17:11: «cerca di fluidificarlo il più possibile»): il bordo di luce e il bagliore, fotografati una volta
+    /// quando la pagina si prende (per misura): in volo si sposta una foto, non si ridisegnano ombra e sfocatura a ogni fotogramma.
+    private(set) var alone: UIImage?
+    private var aloni: [String: UIImage] = [:]
+    static let margineAlone: CGFloat = 26
 
     private var nome = ""
     private var voce: UUID?
@@ -113,6 +118,7 @@ final class Trascina: ObservableObject {
         nome = n
         immagine = im
         misura = m
+        alone = aloneDi(m)
         dito = d
         inizio = d
         scarto = CGSize(width: centro.x - d.x, height: centro.y - d.y)
@@ -155,6 +161,24 @@ final class Trascina: ObservableObject {
         if !mosso && !dentro { torna(da: pos, fissa: true); return }        // tenuta ferma: fissa la tab bassa, come prima
         if sp > 0.4 { Aptica.lancioTab(); lancia(da: pos, v: v, sp: sp, dentro: dentro); return }
         if dentro { sciogli(da: pos) } else { torna(da: pos, fissa: false) }
+    }
+
+    /// 14.0 (30) · «lanciala nella tab»: appena agganciata (il lampo si vede), parte verso il centro della 3V alla velocità di un
+    /// lancio deciso, e ci entra come lanciata col dito. La 3V appena richiamata: si aspetta che abbia il suo posto.
+    func lanciaVerso3V() {
+        guard attiva, case .dito = fase else { return }
+        let da = CGPoint(x: dito.x + scarto.width, y: dito.y + scarto.height)
+        let filo = Filo.condiviso
+        Task { @MainActor in
+            try? await Task.sleep(for: .milliseconds(filo.rettScheda.width > 20 ? 180 : 420))
+            guard self.attiva, case .dito = self.fase else { return }
+            let r = filo.rettScheda
+            guard filo.aperta, r.width > 20 else { self.torna(da: da, fissa: false); return }
+            let verso = CGPoint(x: r.midX - da.x, y: r.midY - da.y)
+            let n = max(1, hypot(verso.x, verso.y))
+            Aptica.lancioTab()
+            self.lancia(da: da, v: CGSize(width: verso.x / n * 2400, height: verso.y / n * 2400), sp: 2.4, dentro: false)
+        }
     }
 
     /// Interrotta (il pizzico): torna alla sua carta.
@@ -273,6 +297,26 @@ final class Trascina: ObservableObject {
         chiudiSezione = nil
     }
 
+    /// Il bordo di luce e il bagliore della pagina presa, grande `m`, fotografati (uno per misura, poi si riusano).
+    private func aloneDi(_ m: CGSize) -> UIImage? {
+        let chiave = "\(Int(m.width.rounded()))x\(Int(m.height.rounded()))"
+        if let a = aloni[chiave] { return a }
+        let forma = RoundedRectangle(cornerRadius: 4)
+        let vista = ZStack {
+            forma.stroke(Olo.azzurro.opacity(0.3), lineWidth: 6).blur(radius: 5).clipShape(forma)
+            forma.strokeBorder(TintaTab.chiaro.opacity(0.85), lineWidth: 1)
+        }
+        .frame(width: m.width, height: m.height)
+        .shadow(color: Olo.azzurro.opacity(0.45), radius: 12)
+        .padding(Trascina.margineAlone)
+        let foto = ImageRenderer(content: vista)
+        foto.scale = FasciaAlta.finestra?.traitCollection.displayScale ?? 3
+        guard let a = foto.uiImage else { return nil }
+        if aloni.count > 12 { aloni.removeAll() }
+        aloni[chiave] = a
+        return a
+    }
+
     private static func esce(_ u: Double) -> Double { 1 - pow(1 - u, 3) }
     private static func fra(_ a: CGPoint, _ b: CGPoint, _ e: Double) -> CGPoint {
         CGPoint(x: a.x + (b.x - a.x) * CGFloat(e), y: a.y + (b.y - a.y) * CGFloat(e))
@@ -289,7 +333,7 @@ struct StratoTrascina: View {
             if t.attiva {
                 TimelineView(.animation(minimumInterval: nil, paused: !t.attiva)) { tl in
                     let v = t.vista(tl.date)
-                    OlografiaPresa(immagine: t.immagine, misura: t.misura)
+                    OlografiaPresa(immagine: t.immagine, alone: t.alone, misura: t.misura)
                         .scaleEffect(v.scala)
                         .brightness(v.luce)
                         .opacity(v.opacita)
@@ -304,8 +348,10 @@ struct StratoTrascina: View {
 }
 
 /// L'ologramma: la pagina vera, trasparente (si riconosce), velata di ciano, col bordo di luce. Niente altro.
+/// 14.0 (30): il bordo e il bagliore sono una foto (`alone`), fatta quando la pagina si prende.
 private struct OlografiaPresa: View {
     let immagine: UIImage?
+    let alone: UIImage?
     let misura: CGSize
 
     var body: some View {
@@ -328,9 +374,15 @@ private struct OlografiaPresa: View {
         }
         .frame(width: misura.width, height: misura.height)
         .clipShape(forma)
-        .overlay(forma.strokeBorder(TintaTab.chiaro.opacity(0.85), lineWidth: 1))
-        .overlay(forma.stroke(Olo.azzurro.opacity(0.3), lineWidth: 6).blur(radius: 5).clipShape(forma))
-        .shadow(color: Olo.azzurro.opacity(0.45), radius: 12)
+        .overlay {
+            if let alone {
+                Image(uiImage: alone)
+                    .resizable()
+                    .frame(width: misura.width + 2 * Trascina.margineAlone, height: misura.height + 2 * Trascina.margineAlone)
+            } else {
+                forma.strokeBorder(TintaTab.chiaro.opacity(0.85), lineWidth: 1)
+            }
+        }
     }
 }
 

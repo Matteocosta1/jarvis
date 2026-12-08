@@ -559,67 +559,162 @@ final class Filo: ObservableObject {
         svegli()
     }
 
-    /// 5 dic · le tab a voce (il signore, 05:08–05:09: «tutto comandato vocalmente, tipo fissa la tab»; «trova comandi adatti e
-    /// cool»). Vero se la frase era per le tab: anche quando non c'è niente da fare (un suono, niente cervello). Falso: va avanti.
-    /// 14.0 (27): la tab alta è sullo schermo, anche aperta vuota («NESSUNA NOTIFICA», magari fissata): i comandi a voce valgono
-    /// anche lì (prima «chiudi la tab» sulla tab vuota dava errore, e fissata vuota non si chiudeva più a voce).
+    /// 14.0 (30): con tutte e due le tab aperte «chiudi la tab» chiede quale: fino a quando vale la risposta («la bassa», «l'alta»).
+    var chiedeQualeFino: Date?
+
+    /// 14.0 (30): la tab è fissata (la puntina in testata): fissata vuota, o fissato tutto quello che c'è.
+    var tabFissata: Bool { vuota ? vuotaFissa : (!visti.isEmpty && visti.allSatisfy(\.fisso)) }
+
+    /// 14.0 (30) · «sganciala»: la tab torna a sparire da sola, come le notifiche (quello che c'è riparte dai suoi secondi).
+    func sganciaTab() -> Bool {
+        guard aperta, tabFissata || visti.contains(where: \.fisso) else { return false }
+        let ora = Date()
+        for k in argomenti.indices where !argomenti[k].nascosto && argomenti[k].fisso {
+            argomenti[k].fisso = false
+            argomenti[k].scade = ora.addingTimeInterval(6)
+            argomenti[k].giro += 1
+        }
+        vuotaFissa = false
+        programma()
+        svegli()
+        return true
+    }
+
+    /// 14.0 (30) · tolta l'ultima voce con lo swipe a sinistra (normale o ingrandita): la tab resta, vuota, con «NESSUNA NOTIFICA»
+    /// (il signore, 17:12 e 17:29: «può servire all'altra tab, non è giusto che venga chiusa»), come la tab bassa con «NESSUNA PAGINA».
+    func restaAccesaVuota() {
+        guard visti.isEmpty, !vuota else { return }
+        vuota = true
+        richiamato = true
+        grandeDaLui = true
+        controllo?.cancel()
+        svegli()
+    }
+
+    /// 5 dic · le tab a voce. 14.0 (30): la mappa approvata (ComandoTab). Vero se la frase era per le tab: anche quando non c'è
+    /// niente da fare (un suono d'errore, niente cervello). Falso: va avanti. `.chiudi(.vista)` con tutte e due aperte la decide
+    /// prima Jarvis (chiede «quale tab?»): qui arriva già con la tab.
+    /// 14.0 (27): la tab alta è sullo schermo anche aperta vuota («NESSUNA NOTIFICA», magari fissata): i comandi valgono anche lì.
     var aperta: Bool { !visti.isEmpty || vuota }
 
     func comando(_ c: ComandoTab) -> Bool {
         let curva = Animation.timingCurve(0.2, 0.8, 0.2, 1, duration: 0.26)
+        let p = Pagine.condivisa
+        let dueAperte = aperta && p.su
+        // «la tab»: quella che si vede, prima l'alta; nessuna delle due: l'alta (da richiamare)
+        func quale(_ q: QualeTab) -> QualeTab { q == .vista ? (aperta || !p.su ? .alta : .bassa) : q }
+        func tutteE(_ q: QualeTab, alta: () -> Bool, bassa: () -> Bool) {
+            switch quale(q) {
+            case .alta: if !alta() { Suoni.errore() }
+            case .bassa: if !bassa() { Suoni.errore() }
+            default:
+                let a = aperta ? alta() : false, b = p.su ? bassa() : false
+                if !a && !b { Suoni.errore() }
+            }
+        }
         switch c {
         case .vedi(let i, let esplicito):
             // «aprila» senza foto nella tab, o dopo un'altra domanda a JARVIS (e senza «foto»): è un'altra cosa
             guard mediaInVista, esplicito || fotoUltimaParola else { return false }
             if !apriMedia(i) { Suoni.errore() }
-        case .pagine(let grande):
-            if Pagine.condivisa.su { Pagine.condivisa.zoom(grande) } else { Suoni.errore() }
-        case .zoom(let grande):
-            if aperta { zoom(grande) } else { Suoni.errore() }
-        case .apri(let foto):
-            // con le foto («mettila nella tab», «riapri la tab con i graffiti»): le foto dell'ultima ricerca; senza: la tab com'era (e se
-            // non c'è più niente da riportare ma c'è l'ultima ricerca, quella: issue 33, «dopo la riapertura la tab era vuota»)
-            if foto || (visti.isEmpty && argomenti.isEmpty), mettiFotoNellaTab() { break }
+        case .foto:
+            // le foto dell'ultima ricerca; se non ce ne sono, la tab com'era
+            if mettiFotoNellaTab() { break }
             if visti.isEmpty { withAnimation(curva) { _ = richiama() } } else { withAnimation(curva) { apri() } }
-        case .riduci:
-            if aperta { withAnimation(curva) { riduci() } } else { Suoni.errore() }
-        case .pagineSu(let su):
-            // come la regia (13.9 (34)): con una sezione davanti prima va da parte, poi la tab bassa si apre
-            if !su, !Pagine.condivisa.su { Suoni.errore(); break }
-            Task { _ = await Regia.condivisa.esegui(["azione": su ? "pagineapri" : "paginechiudi"]) }
-        case .pagineFissa(let si):
-            let p = Pagine.condivisa
-            if !p.su { Suoni.errore() } else if p.fissa != si { p.fissaOSgancia() }
+        case .gradino(let su, let q):
+            // un gradino: piccola · normale · grande (il signore, 17:40: «riduci la tab la fa ridurre se è zoomata; se non è zoomata
+            // la fa diventare piccolina»)
+            tutteE(q, alta: {
+                guard aperta else { return false }
+                if su {
+                    if !fuoco { withAnimation(curva) { apri() } } else if scala < 1.01 { zoom(true) } else { return false }
+                } else {
+                    if scala > 1.01 { zoom(false) } else if fuoco { withAnimation(curva) { riduci() } } else { return false }
+                }
+                return true
+            }, bassa: {
+                guard p.su else { return false }
+                if su {
+                    if p.piccola { p.stringi(false) } else if p.scala < 1.01 { p.zoom(true) } else { return false }
+                } else {
+                    if p.scala > 1.01 { p.zoom(false) } else if !p.piccola { p.stringi(true) } else { return false }
+                }
+                return true
+            })
+        case .misura(let m, let q):
+            tutteE(q, alta: {
+                guard aperta else { return false }
+                switch m {
+                case .piccola: if scala > 1.01 { zoom(false) }; withAnimation(curva) { riduci() }
+                case .normale: zoom(false); withAnimation(curva) { apri() }
+                case .grande: withAnimation(curva) { apri() }; zoom(true)
+                }
+                return true
+            }, bassa: {
+                guard p.su else { return false }
+                switch m {
+                case .piccola: if p.scala > 1.01 { p.zoom(false) }; p.stringi(true)
+                case .normale: p.stringi(false); p.zoom(false)
+                case .grande: p.stringi(false); p.zoom(true)
+                }
+                return true
+            })
+        case .fissa(let si, let q):
+            tutteE(q, alta: {
+                guard si else { return sganciaTab() }
+                return fissaTab(appena: questo)                             // vuota, piena, o l'ultima sparita (come «fissala»)
+            }, bassa: {
+                guard p.su else { return false }
+                if p.fissa != si { p.fissaOSgancia() }
+                return true
+            })
+        case .nascondi(let q):
+            // va via e si richiama; le sezioni restano aperte
+            tutteE(q, alta: {
+                guard aperta else { return false }
+                Suoni.filoVia()
+                withAnimation(.timingCurve(0.4, 0, 0.8, 0.4, duration: 0.24)) { rimandaVia() }
+                return true
+            }, bassa: {
+                guard p.su else { return false }
+                p.chiudi(muto: dueAperte && quale(q) == .tutte)             // tutte e due: un suono solo
+                return true
+            })
+        case .chiudi(let q):
+            // chiude, con quello che c'è dentro (il signore, 17:36: «chiudere è chiudere»): l'alta si svuota e va via; la bassa va
+            // via e si chiudono tutte le sezioni aperte
+            tutteE(q, alta: {
+                guard aperta else { return false }
+                Suoni.filoVia()
+                withAnimation(.timingCurve(0.4, 0, 0.8, 0.4, duration: 0.24)) { _ = togliTutti() }
+                return true
+            }, bassa: {
+                guard p.su else { return false }
+                p.chiudi(muto: dueAperte && quale(q) == .tutte)
+                Task { _ = await Regia.condivisa.esegui(["azione": "chiuditutto"]) }
+                return true
+            })
+        case .richiama(let q):
+            let r: QualeTab = q == .vista ? .alta : q
+            // niente da riportare ma c'è l'ultima ricerca: quella (issue 33, «dopo la riapertura la tab era vuota»)
+            if r == .alta || r == .tutte, !(visti.isEmpty && argomenti.isEmpty && mettiFotoNellaTab()) {
+                if visti.isEmpty { withAnimation(curva) { _ = richiama() } } else { withAnimation(curva) { apri() } }
+            }
+            // come la regia (13.9 (34)): con una sezione davanti prima va da parte, poi la tab bassa si apre (già lì e piccola: grande)
+            if r == .bassa || r == .tutte { Task { _ = await Regia.condivisa.esegui(["azione": "pagineapri"]) } }
+        case .lancia:
+            guard p.su, p.lancia() else { Suoni.errore(); break }
         // «pagina dopo», «apri questa pagina», «chiudi questa pagina»: solo con la tab bassa aperta; se no la frase è per altro
         // (la pagina web del Browser, il diario) e va avanti
         case .pagina(let passo):
-            guard Pagine.condivisa.su else { return false }
-            if !Pagine.condivisa.sposta(passo) { Suoni.errore() }
+            guard p.su else { return false }
+            if !p.sposta(passo) { Suoni.errore() }
         case .paginaApri:
-            guard Pagine.condivisa.su else { return false }
-            if !Pagine.condivisa.apriAlCentro() { Suoni.errore() }
+            guard p.su else { return false }
+            if !p.apriAlCentro() { Suoni.errore() }
         case .paginaChiudi:
-            guard Pagine.condivisa.su else { return false }
-            if !Pagine.condivisa.chiudiAlCentro() { Suoni.errore() }
-        case .tutte(let grande):
-            let p = Pagine.condivisa
-            guard p.su || aperta else { Suoni.errore(); break }
-            if aperta { zoom(grande) }
-            if p.su { p.zoom(grande) }
-        case .tutteVia:
-            let p = Pagine.condivisa
-            let alta = aperta
-            guard p.su || alta else { Suoni.errore(); break }
-            if alta {
-                Suoni.filoVia()
-                withAnimation(.timingCurve(0.4, 0, 0.8, 0.4, duration: 0.24)) { rimandaVia() }
-            }
-            if p.su { p.chiudi(muto: alta) }                             // un suono solo
-        case .chiudi:
-            if !aperta { Suoni.errore() } else {
-                Suoni.filoVia()
-                withAnimation(.timingCurve(0.4, 0, 0.8, 0.4, duration: 0.24)) { rimandaVia() }
-            }
+            guard p.su else { return false }
+            if !p.chiudiAlCentro() { Suoni.errore() }
         }
         return true
     }

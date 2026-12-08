@@ -500,25 +500,41 @@ enum ZoomTab {
 }
 
 // MARK: - i comandi a voce delle tab (il signore, 05:08: «tutto comandato vocalmente, tipo fissa la tab»; 05:09: «trova comandi
-// adatti e cool»). «Fissala», «tienila», «riportami la tab» c'erano già (Insieme).
+// adatti e cool»). 14.0 (30), 8 dic (il signore, 17:31–17:41: «nessun conflitto, nessun doppione… farli con massima competenza»):
+// la mappa approvata, uguale per le due tab, tutta qui (una frase, un'azione) e tutta fatta dall'app, senza cervello:
+// «ingrandisci» un gradino su, «riduci» un gradino giù (piccola · normale · grande), «compatta» subito piccola, «tab normale»,
+// «fissala» / «sganciala» (la puntina), «nascondi» (va via, le sezioni restano aperte), «chiudi» (chiude con le sezioni dentro;
+// con tutte e due aperte chiede «quale tab?»), «richiama», «lanciala nella tab». «La tab» è quella che si vede, prima l'alta;
+// «la tab bassa» / «le pagine» la bassa; «le tab» tutte e due. «Chiudila» da sola resta la sezione davanti (ComandoVocale),
+// «toglila» l'ultima cosa della tab (Insieme), «ingrandisci» da solo lo zoom della fotocamera (Occhi, Cucina).
+
+/// Quale tab: quella alta (3V), quella bassa (PAGINE), tutte e due, o quella che si vede (prima l'alta).
+nonisolated enum QualeTab: Equatable {
+    case alta, bassa, tutte, vista
+}
+
+/// Le tre misure di una tab: piccola (compatta, il tasto −), normale, grande (lo zoom del pizzico).
+nonisolated enum MisuraTab: Equatable {
+    case piccola, normale, grande
+}
 
 nonisolated enum ComandoTab: Equatable {
-    case zoom(Bool)                   // «ingrandisci la tab» / «tab normale»
-    case apri(foto: Bool)             // «apri la tab»; con le foto: «mettila nella tab», «riapri la tab con i graffiti»
-    case riduci                       // «riduci la tab»
-    case chiudi                       // «chiudi la tab», «via la tab»
+    case gradino(su: Bool, QualeTab)  // «ingrandisci la tab» (su) / «riduci la tab», «rimpicciolisci la tab» (giù)
+    case misura(MisuraTab, QualeTab)  // «compatta la tab», «tab normale», «tab grande», «pagine grandi»
+    case fissa(Bool, QualeTab)        // «fissala», «fissa la tab bassa» / «sganciala»
+    case nascondi(QualeTab)           // «nascondi la tab», «via la tab»: va via, si richiama, le sezioni restano aperte
+    case chiudi(QualeTab)             // «chiudi la tab»: chiude, con le sezioni dentro
+    case richiama(QualeTab)           // «richiama la tab», «riapri la tab», «apri la tab bassa», «mostrami le pagine»
+    case lancia                       // «lanciala nella tab»: la pagina al centro della tab bassa vola nella 3V
+    case foto                         // «mettila nella tab», «riapri la tab con i graffiti»: le foto dell'ultima ricerca
     case vedi(Int, esplicito: Bool)   // «aprila», «a tutto schermo» (0), «la seconda» (1)…, «l'ultima» (-1); esplicito: dice «foto»/«video»
-    case pagine(Bool)                 // «pagine grandi» / «pagine normali» (la tab bassa)
-    // 5 dic (il signore, 06:25: «i comandi vocali che ci aiutano di più nella navigazione fluida e precisa delle due tab»; issue 31)
-    case pagineSu(Bool)               // «apri la tab bassa», «mostrami le pagine» / «chiudi la tab bassa», «nascondi le pagine»
-    case pagineFissa(Bool)            // «fissa la tab bassa» / «sgancia la tab bassa»
     case pagina(Int)                  // «pagina dopo» (+1) / «pagina prima» (-1): la carta al centro del Cover Flow
     case paginaApri                   // «apri questa pagina»: quella al centro
     case paginaChiudi                 // «chiudi questa pagina»: quella al centro vola via
-    case tutte(zoom: Bool)            // «tab grandi» / «tab normali»: tutte e due
-    case tutteVia                     // «chiudi le tab», «via le tab»: tutte e due
 
-    static func riconosci(_ frase: String) -> ComandoTab? {
+    /// La frase normalizzata come la vede `riconosci` (minuscole, senza accenti né punteggiatura, senza le parole di contorno, la
+    /// parola balbettata e la frase ripetuta una volta sola).
+    static func pulisci(_ frase: String) -> String {
         var t = frase.lowercased().folding(options: .diacriticInsensitive, locale: Locale(identifier: "it_IT"))
             .replacingOccurrences(of: #"[^a-z ]"#, with: " ", options: .regularExpression)
             .split(separator: " ").joined(separator: " ")
@@ -531,8 +547,7 @@ nonisolated enum ComandoTab: Equatable {
                                        with: "", options: .regularExpression)
                 .replacingOccurrences(of: #" (per favore|grazie|adesso|ora|subito|dai|sir|jarvis)$"#, with: "", options: .regularExpression)
         }
-        // 14.0 (28), 8 dic (video delle 06:46: «riduci, riduci la tab» finito al cervello, che ha nascosto la tab): la parola
-        // balbettata vale una («riduci riduci la tab» → «riduci la tab»)
+        // 14.0 (28), 8 dic (video delle 06:46: «riduci, riduci la tab» finito al cervello): la parola balbettata vale una
         let tutte = t.split(separator: " ")
         t = tutte.enumerated().filter { $0.offset == 0 || tutte[$0.offset - 1] != $0.element }.map(\.element).joined(separator: " ")
         // 5 dic (test delle 07:30: «Mettilo nella TAB, mettilo nella TAB» finito al cervello): la frase detta due volte vale una
@@ -541,40 +556,77 @@ nonisolated enum ComandoTab: Equatable {
             t = parole[..<(parole.count / 2)].joined(separator: " ")
         }
         // «nella tavola»: la trascrizione di «nella TAB» (07:31, «perché non le metti nella tavola»)
-        t = t.replacingOccurrences(of: #" (nella|sulla) tavola$"#, with: " nella tab", options: .regularExpression)
+        return t.replacingOccurrences(of: #" (nella|sulla) tavola$"#, with: " nella tab", options: .regularExpression)
+    }
+
+    /// Chi riceve il comando, detto in fondo alla frase (dal più lungo).
+    private static let bersagli: [(String, QualeTab)] = [
+        (" tutte e due le tab", .tutte), (" entrambe le tab", .tutte), (" le due tab", .tutte), (" le tab", .tutte),
+        (" la tab alta", .alta), (" la tab di sopra", .alta), (" la tab in alto", .alta),
+        (" la tab bassa", .bassa), (" la tab di sotto", .bassa), (" la tab in basso", .bassa), (" la tab delle pagine", .bassa), (" le pagine", .bassa),
+        (" la tab", .vista), (" tab", .vista),
+    ]
+
+    /// I verbi della mappa. `pronome`: detto col pronome attaccato vale per la tab che si vede («fissala», «riducila»).
+    private enum Verbo { case su, giu, compatta, fissa, sgancia, nascondi, chiudi, richiama }
+    private static let verbi: [String: Verbo] = [
+        "ingrandisci": .su, "allarga": .su, "zooma": .su,
+        "riduci": .giu, "rimpicciolisci": .giu,
+        "compatta": .compatta, "stringi": .compatta,
+        "fissa": .fissa, "sgancia": .sgancia,
+        "nascondi": .nascondi, "via": .nascondi, "togli": .nascondi, "manda via": .nascondi, "metti via": .nascondi,
+        "chiudi": .chiudi,
+        "richiama": .richiama, "riapri": .richiama, "rimetti": .richiama, "ridammi": .richiama, "riportami": .richiama,
+        "apri": .richiama, "aprimi": .richiama, "mostrami": .richiama, "fammi vedere": .richiama, "tira fuori": .richiama,
+    ]
+    /// Col pronome attaccato (o staccato come lo scrive la dettatura, «fissa la»): la tab che si vede. Mai «chiudila» (la sezione
+    /// davanti), «aprila» (la foto a tutto schermo), «toglila» (l'ultima cosa della tab).
+    private static let conPronome: [String: Verbo] = [
+        "ingrandiscila": .su, "allargala": .su, "riducila": .giu, "rimpiccioliscila": .giu, "compattala": .compatta,
+        "fissala": .fissa, "sganciala": .sgancia, "nascondila": .nascondi, "richiamala": .richiama, "riaprila": .richiama,
+        "ingrandisci la": .su, "riduci la": .giu, "rimpicciolisci la": .giu, "compatta la": .compatta, "fissa la": .fissa,
+        "sgancia la": .sgancia, "nascondi la": .nascondi, "richiama la": .richiama,
+    ]
+
+    static func riconosci(_ frase: String) -> ComandoTab? {
+        let t = pulisci(frase)
         func e(_ r: String) -> Bool { t.range(of: "^(" + r + ")$", options: .regularExpression) != nil }
-        // 14.0 (28): anche col pronome staccato come lo scrive la dettatura («ingrandisci la», «riduci la»), come «fissa la»
-        if e("ingrandisci la tab|ingrandisci la tab alta|ingrandisci ?la|tab grande|la tab grande|fai la tab grande|allarga la tab|zooma la tab|zoom sulla tab") { return .zoom(true) }
-        if e("tab normale|la tab normale|rimpicciolisci la tab|rimpicciolisci ?la|rimetti la tab normale|torna normale|tab alla misura normale") { return .zoom(false) }
-        if e("riduci la tab|riduci ?la|stringi la tab|compatta la tab|riduci la tab alta") { return .riduci }
-        if e("chiudi la tab|chiudi la tab alta|via la tab|togli la tab|nascondi la tab") { return .chiudi }
-        if e("pagine grandi|ingrandisci le pagine|ingrandisci la tab bassa|tab bassa grande|la tab bassa grande") { return .pagine(true) }
-        if e("pagine normali|rimpicciolisci le pagine|tab bassa normale|la tab bassa normale|rimpicciolisci la tab bassa") { return .pagine(false) }
-        // la tab bassa (PAGINE). «Chiudi le pagine» no: si confonde con «chiudi tutte le pagine», che chiude le sezioni
-        if e("(apri|aprimi|mostrami|fammi vedere|tira fuori) (la tab bassa|le pagine)|la tab bassa|tab bassa|tab delle pagine|la tab delle pagine") { return .pagineSu(true) }
-        if e("(chiudi|nascondi|togli) la tab bassa|via la tab bassa|nascondi le pagine|via le pagine|togli le pagine") { return .pagineSu(false) }
-        if e("fissa (la tab bassa|le pagine)") { return .pagineFissa(true) }
-        if e("sgancia (la tab bassa|le pagine)") { return .pagineFissa(false) }
+        // le misure dette con l'aggettivo
+        if e("(la )?tab grande|fai la tab grande|tab alta grande") { return .misura(.grande, .vista) }
+        if e("pagine grandi|(la )?tab bassa grande") { return .misura(.grande, .bassa) }
+        if e("(le )?tab grandi") { return .misura(.grande, .tutte) }
+        if e("(la )?tab normale|rimetti la tab normale|torna normale|tab alla misura normale|apri la tab intera|tab intera") { return .misura(.normale, .vista) }
+        if e("pagine normali|(la )?tab bassa normale") { return .misura(.normale, .bassa) }
+        if e("(le )?tab normali|tab tutte normali") { return .misura(.normale, .tutte) }
+        // il lancio: la pagina al centro della tab bassa nella 3V
+        if e("(lancia|lanciala|lancialo|lanciami|butta|buttala|buttalo|manda|mandala|mandalo)( la pagina| questa pagina| la sezione)? (nella|sulla|in) tab( alta| di sopra| grande)?") { return .lancia }
+        // la tab bassa detta da sola: la richiama
+        if e("la tab bassa|tab bassa|tab delle pagine|la tab delle pagine") { return .richiama(.bassa) }
+        // il verbo col pronome, da solo
+        if let v = conPronome[t] { return comando(v, .vista) }
+        // il verbo e la tab in fondo
+        for (fondo, q) in bersagli where t.hasSuffix(fondo) {
+            let resto = String(t.dropLast(fondo.count))
+            guard let v = verbi[resto] else { continue }
+            if v == .chiudi, q == .bassa, fondo == " le pagine" { return nil }   // «chiudi le pagine»: è «chiudi tutte le pagine» (le sezioni)
+            return comando(v, q)
+        }
+        // pagina dopo, pagina prima, apri o chiudi quella al centro
         if e("(la )?pagina dopo|(la )?prossima pagina|(la )?pagina successiva|avanti di una pagina|vai alla pagina dopo") { return .pagina(1) }
         if e("(la )?pagina prima|(la )?pagina precedente|indietro di una pagina|vai alla pagina prima") { return .pagina(-1) }
         if e("apri (questa|la) pagina|aprimi (questa|la) pagina|apri (quella|la pagina) al centro") { return .paginaApri }
         if e("chiudi (questa|la) pagina|chiudimi questa pagina|via questa pagina|togli questa pagina") { return .paginaChiudi }
-        // tutte e due
-        if e("(le )?tab grandi|ingrandisci le tab|ingrandisci tutte e due le tab") { return .tutte(zoom: true) }
-        if e("(le )?tab normali|rimpicciolisci le tab|tab tutte normali") { return .tutte(zoom: false) }
-        if e("chiudi le tab|via le tab|nascondi le tab|togli le tab|chiudi tutte e due le tab") { return .tutteVia }
         // le foto dell'ultima ricerca nella tab, quando lo chiede lui (il signore, 06:20: «la tab devo dirlo io che la voglio vedere lì»)
         // 14.0 (23): anche le immagini del web e di Discogs («metti le immagini nella tab»)
         if e("(mettil|mettimel|aprimel|mostramel|portal|portamel|fammel)[aoei]( vedere)? (nella|sulla|in) tab|metti (le|la) (foto|immagini|immagine) (nella|sulla|in) tab|metti (i|il) video (nella|sulla|in) tab|(le foto|i video|la foto|il video|le immagini|l immagine) (nella|sulla|in) tab|nella tab") {
-            return .apri(foto: true)
+            return .foto
         }
-        let riapre = "(ri)?apri(mi)?|rimetti(mi)?|ridammi"
-        if e("(" + riapre + ") la tab|apri la tab intera|tab intera|apri la tab alta|(" + riapre + ") la tab alta") { return .apri(foto: false) }
         // «riapri la tab con i graffiti», «rimettimi la tab delle foto»: la tab con le foto (non la sezione FOTO, non il cervello)
+        let riapre = "(ri)?apri(mi)?|rimetti(mi)?|ridammi"
         if let r = t.range(of: "^(" + riapre + ") la tab (con|coi|col|delle|dei|degli|della|del|di) ", options: .regularExpression) {
             let resto = String(t[r.upperBound...])
             if resto.range(of: #"pagin|bass|sotto"#, options: .regularExpression) != nil { return nil }   // la tab bassa: non è questa
-            return .apri(foto: true)
+            return .foto
         }
         let esplicito = t.range(of: #"\b(foto|video)\b"#, options: .regularExpression) != nil
         if e("aprila|aprilo|fammela vedere|fammelo vedere|mostramela|mostramelo|a tutto schermo|mettila a tutto schermo|mettilo a tutto schermo|aprila a tutto schermo|aprilo a tutto schermo") { return .vedi(0, esplicito: false) }
@@ -589,17 +641,51 @@ nonisolated enum ComandoTab: Equatable {
         return nil
     }
 
-    /// Senza «Jarvis» vale solo quando la cosa di cui parla è sullo schermo (la tab alta, le sue foto, la tab bassa). «Aprila», «la
-    /// seconda» senza «foto» valgono per la tab solo finché lui non ha chiesto altro a JARVIS (poi potrebbero voler dire altro: una
-    /// mail appena letta, una domanda di JARVIS «la prima o la seconda?»).
+    private static func comando(_ v: Verbo, _ q: QualeTab) -> ComandoTab {
+        switch v {
+        case .su: return .gradino(su: true, q)
+        case .giu: return .gradino(su: false, q)
+        case .compatta: return .misura(.piccola, q)
+        case .fissa: return .fissa(true, q)
+        case .sgancia: return .fissa(false, q)
+        case .nascondi: return .nascondi(q)
+        case .chiudi: return .chiudi(q)
+        case .richiama: return .richiama(q)
+        }
+    }
+
+    /// La risposta a «Sir, quale tab?» (dopo «chiudi la tab» con tutte e due aperte).
+    static func rispostaQuale(_ frase: String) -> QualeTab? {
+        let t = pulisci(frase).replacingOccurrences(of: #"^(chiudi |chiudimi )"#, with: "", options: .regularExpression)
+        let bassa: Set<String> = ["la bassa", "quella bassa", "bassa", "la tab bassa", "quella sotto", "la sotto", "sotto", "quella di sotto",
+                                  "la piccola", "quella piccola", "le pagine", "quella delle pagine", "la tab delle pagine"]
+        let alta: Set<String> = ["l alta", "la alta", "lalta", "quella alta", "alta", "la tab alta", "quella sopra", "la sopra", "sopra",
+                                 "quella di sopra", "la grande", "quella grande", "la v", "la tre v"]
+        let tutte: Set<String> = ["tutte e due", "tutte e due le tab", "entrambe", "tutte", "tutte due", "le tab", "tutte e due chiudile"]
+        if bassa.contains(t) { return .bassa }
+        if alta.contains(t) { return .alta }
+        if tutte.contains(t) { return .tutte }
+        return nil
+    }
+
+    /// Senza «Jarvis» vale solo quando la tab di cui parla è sullo schermo. «Aprila», «la seconda» senza «foto» valgono per la tab
+    /// solo finché lui non ha chiesto altro a JARVIS (poi potrebbero voler dire altro: una mail appena letta, una domanda di JARVIS
+    /// «la prima o la seconda?»). Richiamare una tab che non c'è vuole «Jarvis».
     @MainActor var valeSenzaNome: Bool {
+        let alta = Filo.condiviso.aperta, bassa = Pagine.condivisa.su
+        func vale(_ q: QualeTab) -> Bool {
+            switch q {
+            case .alta: return alta
+            case .bassa: return bassa
+            case .tutte, .vista: return alta || bassa
+            }
+        }
         switch self {
         case .vedi(_, let esplicito): return Filo.condiviso.mediaInVista && (esplicito || Filo.condiviso.fotoUltimaParola)
-        case .pagine, .pagineFissa, .pagina, .paginaApri, .paginaChiudi: return Pagine.condivisa.su
-        case .pagineSu(let su): return su ? false : Pagine.condivisa.su        // aprirla vuole «Jarvis»
-        case .tutte, .tutteVia: return Pagine.condivisa.su || Filo.condiviso.aperta
-        case .apri(let foto): return foto ? Filo.condiviso.haFoto : !Filo.condiviso.visti.isEmpty
-        default: return Filo.condiviso.aperta                           // 14.0 (27): anche la tab aperta vuota
+        case .foto: return Filo.condiviso.haFoto
+        case .pagina, .paginaApri, .paginaChiudi, .lancia: return bassa
+        case .richiama: return false
+        case .gradino(_, let q), .misura(_, let q), .fissa(_, let q), .nascondi(let q), .chiudi(let q): return vale(q)
         }
     }
 }

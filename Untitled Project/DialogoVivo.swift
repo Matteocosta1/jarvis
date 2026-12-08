@@ -205,7 +205,7 @@ nonisolated enum FineFrase {
 
     /// 14.0 (28): i verbi della tab che col pronome attaccato sono un comando intero («fissala», «riducila», «ingrandiscila»,
     /// «rimpiccioliscila»), anche quando la dettatura li scrive staccati («fissa la»).
-    static let verbiTab: Set<String> = ["fissa", "riduci", "ingrandisci", "rimpicciolisci"]
+    static let verbiTab: Set<String> = ["fissa", "riduci", "ingrandisci", "rimpicciolisci", "sgancia", "nascondi", "compatta", "richiama"]   // 14.0 (30): la mappa
 
     /// Le parole di una frase, minuscole, senza punteggiatura (l'apostrofo resta: «c'è», «com'è»).
     static func parole(_ testo: String) -> [String] {
