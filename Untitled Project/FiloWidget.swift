@@ -226,6 +226,12 @@ private struct SchedaFilo: View {
     @ObservedObject private var filo = Filo.condiviso
     /// Il fondo scuro: da quanto a quanto sta andando, e da quando (lo legge la cornice a ogni fotogramma, 120 Hz).
     @State private var scuro: (da: Double, a: Double, t0: Date) = (da: 0.93, a: 0.93, t0: .distantPast)
+    /// 14.0 (29): la cornice si accende mentre una pagina della tab bassa è in mano (0,45), di più quando è sopra (1), e all'arrivo un
+    /// lampo che si spegne in mezzo secondo (come la pagina di prova «Trascina»): da quanto a quanto sta andando, da quando, in quanto.
+    @State private var luceBersaglio: (da: Double, a: Double, t0: Date, dura: Double) = (da: 0, a: 0, t0: .distantPast, dura: 0.18)
+    private static func luce(_ l: (da: Double, a: Double, t0: Date, dura: Double), _ ora: Date) -> Double {
+        l.da + (l.a - l.da) * Olo.liscia(min(1, max(0, ora.timeIntervalSince(l.t0) / l.dura)))
+    }
     /// Il vetro (sfocatura) entra a nascita finita, come il fondo che si apre.
     @State private var vetroPronto = false
     @State private var nata = Date()
@@ -350,11 +356,12 @@ private struct SchedaFilo: View {
                     // 13.9 (18) · issue 22: sulla schermata di JARVIS il vetro si scalda con lo sfondo; sopra una sezione dietro c'è la
                     // sezione, non lo sfondo: resta com'è
                     let caldo = vetro ? 0 : CaloreVetro.condiviso.valore(tl.date)
+                    let bersaglio = Self.luce(luceBersaglio, tl.date)
                     // 23 nov (il signore: «il cerchio che le lancia è tagliato da 2 spigoli, come fosse un quadrato»): il bagliore del
                     // punto di luce (6 punti dall'angolo, largo 10) usciva dalla tela; la tela sporge 12 punti per lato
                     Canvas(rendersAsynchronously: false) { gc, size in
                         gc.translateBy(x: CorniceFilo.sporge, y: CorniceFilo.sporge)
-                        CorniceFilo.disegna(&gc, CorniceFilo.dentro(size), t: t, fondo: fondo, caldo: caldo)
+                        CorniceFilo.disegna(&gc, CorniceFilo.dentro(size), t: t, fondo: fondo, caldo: caldo, bersaglio: bersaglio)
                     }
                     .padding(-CorniceFilo.sporge)
                 }
@@ -367,6 +374,11 @@ private struct SchedaFilo: View {
             .allowsHitTesting(false)
         }
         .onGeometryChange(for: CGRect.self) { $0.frame(in: .global) } action: { filo.rettScheda = $0 }
+        .onChange(of: filo.bersaglio, initial: true) { _, n in
+            let ora = Date()
+            luceBersaglio = n == 3 ? (da: 1.6, a: 0, t0: ora, dura: 0.5)
+                                   : (da: Self.luce(luceBersaglio, ora), a: n == 2 ? 1 : (n == 1 ? 0.45 : 0), t0: ora, dura: 0.18)
+        }
         .onChange(of: scalaViva, initial: true) { _, s in filo.scalaVista = s }   // la misura dentro rettScheda (che è già ingrandita)
         .onChange(of: fondoVoluto, initial: true) { _, nuovo in
             // il fondo riparte da dove si trova adesso verso il nuovo valore (anche a metà di un cambio)
@@ -555,8 +567,12 @@ private struct ArgomentoVista: View {
                     let detta = Filo.rigaDetta(coppie, voce: filo.voceOra, ora: tl.date)
                     VStack(alignment: .leading, spacing: 1) {
                         ForEach(tutte) { r in
-                            riga(r, detta: r.id == detta)
-                            if !r.media.isEmpty { BloccoMediaFilo(media: r.media, totale: r.totale, nato: r.nato) }   // 5 dic
+                            if let sc = r.scheda {
+                                SchedaTabVista(s: sc)                          // 14.0 (29): la sezione trascinata dalla tab bassa
+                            } else {
+                                riga(r, detta: r.id == detta)
+                                if !r.media.isEmpty { BloccoMediaFilo(media: r.media, totale: r.totale, nato: r.nato) }   // 5 dic
+                            }
                         }
                     }
                 }
@@ -678,7 +694,9 @@ private struct ArgomentoVista: View {
     private static func righeDi(_ a: ArgomentoFilo) -> [RigaVista] {
         var v: [RigaVista] = []
         for r in a.righe {
-            if a.nome == "Piano" {                                         // 14 nov: i passi del piano, senza l'ora; il segno a parte
+            if let sc = r.scheda {                                         // 14.0 (29): la scheda di una sezione, intera
+                v.append(RigaVista(id: r.id, testo: r.riga, sezione: r.sezione, ora: nil, scheda: sc))
+            } else if a.nome == "Piano" {                                         // 14 nov: i passi del piano, senza l'ora; il segno a parte
                 let pezzi = r.riga.split(separator: " ", maxSplits: 1, omittingEmptySubsequences: false)
                 let segno: String? = pezzi.count == 2 && pezzi[0].count == 1 ? String(pezzi[0]) : nil
                 v.append(RigaVista(id: r.id, testo: segno == nil ? r.riga : String(pezzi[1]), sezione: nil, ora: nil, segno: segno))
@@ -813,6 +831,8 @@ private struct RigaVista: Identifiable {
     var media: [MediaFilo] = []
     var totale = 0
     var nato = Date.distantPast
+    /// 14.0 (29): la scheda di una sezione trascinata dalla tab bassa.
+    var scheda: SchedaTab? = nil
 }
 
 /// La sfumatura in alto e in basso quando c'è altro da scorrere.
@@ -839,7 +859,8 @@ enum CorniceFilo {
         CGSize(width: max(0, tela.width - 2 * sporge), height: max(0, tela.height - 2 * sporge))
     }
 
-    static func disegna(_ gc: inout GraphicsContext, _ size: CGSize, t: Double, fondo: Double = 0.93, specchio: Bool = false, caldo: Double = 0) {
+    static func disegna(_ gc: inout GraphicsContext, _ size: CGSize, t: Double, fondo: Double = 0.93, specchio: Bool = false, caldo: Double = 0,
+                        bersaglio: Double = 0) {
         let W = Double(size.width), H = Double(size.height)
         let u0 = min(1, t / 0.5)
         gc.opacity = u0 < 1 ? (sin(u0 * 40) > -0.2 ? u0 : u0 * 0.3) : 1          // si accende sfarfallando
@@ -871,6 +892,16 @@ enum CorniceFilo {
         }
         gc.stroke(ang, with: .color(TintaTab.chiaro.opacity(0.9)), style: Olo.tratto(1.5))
         // 23 nov (il signore: «senza l'animazione della riga che scende»): niente più riga di scansione
+        // 14.0 (29): una pagina della tab bassa in mano, la tab si accende (bordo chiaro e bagliore dentro e fuori, come la pagina di
+        // prova «Trascina»); sopra la tab, di più. Il bagliore resta dentro la tela (sporge 12 punti)
+        if bersaglio > 0.001 {
+            let bordo = Path(CGRect(x: bx, y: by, width: bw * u, height: bh))
+            gc.drawLayer { l in
+                l.addFilter(.blur(radius: 4))
+                l.stroke(bordo, with: .color(Olo.azzurro.opacity(0.55 * bersaglio)), lineWidth: 6)
+            }
+            gc.stroke(bordo, with: .color(TintaTab.chiaro.opacity(0.85 * bersaglio)), lineWidth: 1)
+        }
     }
 }
 #endif

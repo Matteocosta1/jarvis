@@ -429,6 +429,9 @@ struct ContentView: View {
                 StratoFilo(daParte: mostraSistemi || tendinaAperta || tendinaTrascina != 0,   // 13.1: col menu SISTEMI e i PROTOCOLLI si fa da parte
                            suSezione: pila.davanti != nil)                                 // 13.1: sopra una sezione, vetro con la trasparenza dinamica
                     .zIndex(26)
+                // 14.0 (29): la pagina presa dalla tab bassa vola qui sopra, sopra le due tab (non prende mai il dito)
+                StratoTrascina()
+                    .zIndex(27)
                 // MARK XI: Studio e Social stanno nel contenitore come le altre sezioni (la pagina web resta viva dietro)
             }
             .environment(\.jarvisCoperto, pilaCopre)

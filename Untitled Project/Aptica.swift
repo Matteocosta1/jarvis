@@ -220,6 +220,48 @@ enum Aptica {
         suona(intensita: 0.7, nitidezza: 0.4)
     }
 
+    /// 14.0 (29) · la pagina presa dalla tab bassa (il signore, 08:29: «quando la prendo è importantissimo, sento che l'ho
+    /// agganciata»): due colpi pieni e secchi, sempre (anche subito dopo un altro tocco).
+    static func presaTab() {
+        guard disponibile else { return }
+        ultimoTransitorio = Date()
+        BattitoMani.ignora(per: 0.5)
+        permettiColMicrofono()
+        if let m = accendi(), let p = try? m.makePlayer(with: pattern(transitori: [(0, 1, 0.8), (0.07, 0.75, 0.55)])) {
+            try? p.start(atTime: CHHapticTimeImmediate)
+        } else {
+            forte.impactOccurred(intensity: 1)
+            forte.prepare()
+        }
+    }
+
+    /// La pagina in mano arriva sopra la 3V: un tocco leggero e netto.
+    static func sopraTab() {
+        guard disponibile, libero() else { return }
+        suona(intensita: 0.45, nitidezza: 0.8)
+    }
+
+    /// La pagina entra nella 3V: due colpi, il secondo più leggero (insieme al suono della tab).
+    static func arrivoTab() {
+        guard disponibile else { return }
+        ultimoTransitorio = Date()
+        BattitoMani.ignora(per: 0.5)
+        permettiColMicrofono()
+        if let m = accendi(), let p = try? m.makePlayer(with: pattern(transitori: [(0, 0.85, 0.5), (0.055, 0.55, 0.35)])) {
+            try? p.start(atTime: CHHapticTimeImmediate)
+        } else {
+            medio.impactOccurred(intensity: 0.9)
+            medio.prepare()
+        }
+    }
+
+    /// La pagina lanciata parte: un colpo pieno e morbido.
+    static func lancioTab() {
+        guard disponibile else { return }
+        ultimoTransitorio = Date()
+        suona(intensita: 0.8, nitidezza: 0.4, corpo: 0.03)
+    }
+
     /// Va via dalla tab (lo swipe, la X, «toglilo»), o la missione chiusa a metà: un tocco leggero e morbido.
     static func tabVia() {
         guard disponibile, libero() else { return }

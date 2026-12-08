@@ -164,6 +164,9 @@ final class Pagine: ObservableObject {
         ZoomTab.tocca(false)
     }
     @Published private(set) var fissa = false
+    /// 14.0 (29): il dito è appoggiato su una carta: lì la pressione lunga aggancia la carta (ologramma) e non fissa la tab; tenuta
+    /// ferma e lasciata, la tab si fissa all'alzarsi del dito (Trascina).
+    var ditoSuCarta = false
     @Published private(set) var nataDa = Date()
     /// Si sta chiudendo: verso il bordo sinistro (lui) o richiudendosi in una riga (da sola).
     enum Chiusura: Equatable { case via, muto }
@@ -725,6 +728,7 @@ private struct TabPagineVista: View {
         // tenuta premuta (0,45 s, il dito fermo): si fissa ◆ / si sgancia
         .simultaneousGesture(LongPressGesture(minimumDuration: 0.45, maximumDistance: 10).onEnded { _ in
             guard !ZoomTab.tocchiFermi else { return }                    // 5 dic: due dita ferme prima del pizzico non fissano
+            guard !p.ditoSuCarta else { return }                          // 14.0 (29): sulla carta si aggancia la carta
             withAnimation(.timingCurve(0.2, 0.8, 0.2, 1, duration: 0.22)) { p.fissaOSgancia() }
         })
         .allowsHitTesting(p.avvio == nil && p.chiusura == nil)
@@ -938,6 +942,12 @@ private struct LibroPagine: View {
     @State private var appoggio: Date?
     /// 5 dic: questo trascinamento è diventato un pizzico (due dita): fino a dita alzate non fa niente.
     @State private var pizzicato = false
+    /// 14.0 (29) · IL TRASCINAMENTO: la carta tenuta ferma 0,45 s diventa ologramma (Trascina); dove sta il libro nella finestra
+    /// (per portare il dito nelle coordinate della finestra, anche con la tab ingrandita); la carta in mano.
+    @State private var presaTask: Task<Void, Never>?
+    @State private var presaID: UUID?
+    @State private var rettGlobale: CGRect = .zero
+    @ObservedObject private var trascina = Trascina.condiviso
 
     var body: some View {
         GeometryReader { g in
@@ -976,8 +986,10 @@ private struct LibroPagine: View {
                             return voci.indices.contains(i) ? Pagine.miniatura(voci[i]) : nil
                         }()
                         let icona: String = avvio.map { $0.icone[i] } ?? (icone[voci[i].sezione.nome] ?? voci[i].sezione.iconaDiRiserva)
+                        let inMano: Bool = avvio == nil && voci.indices.contains(i) && trascina.fantasma == voci[i].id   // 14.0 (29)
                         CartaPagina(foto: foto, icona: icona, cur: ad < 0.5, lum: 1.15 - 0.45 * min(1, ad))
                             .frame(width: CW, height: CH)
+                            .opacity(inMano ? 0.16 : 1)                    // 14.0 (29): la carta in mano resta come un'ombra
                             .modifier(CoverFlow(d: d, cw: CW, ch: CH))
                             .modifier(Alza(dy: cartaSu == i ? alzata : 0, ch: CH, via: vola == i))
                             .opacity(ad > 3.2 ? 0 : min(1, 3.6 - ad))
@@ -996,9 +1008,41 @@ private struct LibroPagine: View {
                     .onChanged { v in segue(v, W: W, CW: CW, CH: CH) }
                     .onEnded { v in fine(v, W: W, CW: CW, CH: CH) }
             )
+            .onGeometryChange(for: CGRect.self) { $0.frame(in: .global) } action: { rettGlobale = $0 }
         }
         .frame(minHeight: 30)
         .mask(Rectangle().padding(.top, -90))                         // in alto la pagina tirata su esce e sfuma; ai lati e sotto resta dentro
+    }
+
+    /// 14.0 (29): fra 0,45 s, se il dito è ancora fermo sulla carta, la carta si aggancia.
+    private func programmaPresa(_ i: Int, W: Double, CW: Double, CH: Double, dito: CGPoint) {
+        presaTask?.cancel()
+        presaTask = Task { @MainActor in
+            try? await Task.sleep(for: .milliseconds(450))
+            guard !Task.isCancelled, asse == .nessuno, !pizzicato, !ZoomTab.tocchiFermi, p.avvio == nil, vola == nil, appoggio != nil,
+                  voci.indices.contains(i) else { return }
+            prendi(i, W: W, CW: CW, CH: CH, dito: dito)
+        }
+    }
+
+    /// La carta `i` diventa ologramma: grande quanto si vede (con la tab ingrandita, ingrandita), dove si vede, sotto il dito.
+    private func prendi(_ i: Int, W: Double, CW: Double, CH: Double, dito: CGPoint) {
+        let off = p.offAdesso(Date())
+        let d = Double(i) - off, ad = abs(d), a = min(1, ad), sg: Double = d < 0 ? -1 : (d > 0 ? 1 : 0)
+        let px = sg * (a * CW * 0.64 + max(0, ad - 1) * CW * 0.26), z = -a * 22 - max(0, ad - 1) * 4, k = 150 / (150 - z)
+        let s = Double(rettGlobale.width) / max(1, W)
+        let centro = CGPoint(x: Double(rettGlobale.minX) + (W / 2 + px * k) * s, y: Double(rettGlobale.minY) + (3 + CH / 2) * s)
+        let v = voci[i]
+        presaID = v.id
+        Trascina.condiviso.prendi(voce: v.id, nome: v.sezione.nome, immagine: Pagine.miniatura(v), centro: centro,
+                                  misura: CGSize(width: CW * s, height: CH * s), dito: globale(dito, W: W), indice: i, totale: voci.count,
+                                  chiudi: chiudi)
+    }
+
+    /// Un punto del libro nelle coordinate della finestra.
+    private func globale(_ q: CGPoint, W: Double) -> CGPoint {
+        let k = rettGlobale.width / max(1, CGFloat(W))
+        return CGPoint(x: rettGlobale.minX + q.x * k, y: rettGlobale.minY + q.y * k)
     }
 
     /// Lo scatto della click wheel quando una carta passa al centro (mai durante l'avvio: c'è la traccia).
@@ -1023,6 +1067,18 @@ private struct LibroPagine: View {
 
     private func segue(_ v: DragGesture.Value, W: Double, CW: Double, CH: Double) {
         guard p.avvio == nil, vola == nil, !voci.isEmpty else { return }
+        // 14.0 (29): la carta in mano segue il dito (uno a uno, nella finestra); col pizzico torna alla sua carta
+        if presaID != nil {
+            if ZoomTab.tocchiFermi { Trascina.condiviso.annulla(); presaID = nil; return }
+            Trascina.condiviso.segui(globale(v.location, W: W))
+            return
+        }
+        // appoggiato su una carta: se resta fermo 0,45 s la carta si aggancia (la pressione lunga della tab non fissa)
+        if appoggio == nil {
+            let carta = cartaSotto(Double(v.startLocation.x), W: W, CW: CW)
+            p.ditoSuCarta = carta != nil
+            if let i = carta { programmaPresa(i, W: W, CW: CW, CH: CH, dito: v.startLocation) }
+        }
         // 5 dic (il signore, 06:23: «trova i conflitti coi comandi touch»): col pizzico il dito non fa scorrere le carte e non alza una
         // pagina (lasciata andrebbe via e si chiuderebbe): quello che aveva cominciato torna com'era
         if ZoomTab.tocchiFermi || pizzicato {
@@ -1059,6 +1115,17 @@ private struct LibroPagine: View {
         let partito = appoggio
         let eraPizzico = pizzicato || ZoomTab.tocchiFermi
         defer { asse = .nessuno; appoggio = nil; pizzicato = false }
+        presaTask?.cancel()
+        presaTask = nil
+        p.ditoSuCarta = false
+        if presaID != nil {                                               // 14.0 (29): la carta in mano
+            presaID = nil
+            let k = rettGlobale.width / max(1, CGFloat(W))
+            Trascina.condiviso.lascia(dito: globale(v.location, W: W), velocita: CGSize(width: v.velocity.width * k, height: v.velocity.height * k))
+            alzata = 0
+            cartaSu = nil
+            return
+        }
         if eraPizzico {                                                   // col pizzico: niente tocco, niente chiusura, carte ferme
             if asse == .lato { p.vaiA(Int(off0.rounded()), totale: voci.count) }
             alzata = 0

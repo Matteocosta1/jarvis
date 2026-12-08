@@ -55,6 +55,8 @@ struct RigaFilo: Identifiable, Equatable {
     /// grande, gli altri sotto) e quanti sono in tutto (per il «+N»).
     var media: [MediaFilo] = []
     var totale = 0
+    /// 14.0 (29): la scheda di una sezione trascinata qui dalla tab bassa (il piccolo ologramma e i suoi dati).
+    var scheda: SchedaTab? = nil
 }
 
 /// 5 dic · una foto o un video del rullino nella tab: l'identificativo della libreria e, per un video, la durata.
@@ -161,6 +163,9 @@ final class Filo: ObservableObject {
     /// 13.7: l'argomento che sta uscendo a sinistra (chiuso con lo swipe): la sua uscita va verso sinistra invece che a destra.
     @Published var esceASinistra: String?
     private var pulizia: Task<Void, Never>?
+    /// 14.0 (29): una pagina della tab bassa è in mano (1: la tab si accende), è sopra la tab (2: si accende di più), è entrata (3: il
+    /// lampo dell'arrivo, poi torna 0).
+    @Published var bersaglio = 0
 
     // MARK: Il filo
 
@@ -325,11 +330,13 @@ final class Filo: ObservableObject {
     /// Mostra (o aggiorna) un dato nel suo argomento, che passa davanti. `resta`: non è una notifica (il messaggio che aspetta il
     /// sì); `dura`: notifica di un'altra durata; `fisso`: «fissalo».
     func mostra(_ chiave: String, titolo: String, riga: String, sezione: String?, dura: TimeInterval? = nil, suono: Bool = true,
-                resta: Bool = false, fisso: Bool = false, icona: String? = nil, media: [MediaFilo] = [], totale: Int = 0) {
+                resta: Bool = false, fisso: Bool = false, icona: String? = nil, media: [MediaFilo] = [], totale: Int = 0,
+                scheda: SchedaTab? = nil) {
         let nome = Filo.argomento(sezione: sezione, titolo: titolo)
         let appare = visti.isEmpty && !vuota                              // 14 nov (il signore): ogni volta che la tab compare, il suo suono
         var nuova = RigaFilo(id: chiave, titolo: titolo, riga: riga, sezione: sezione, alle: Date(), resta: resta, icona: icona,
                              media: media, totale: max(totale, media.count))
+        nuova.scheda = scheda
         // 5 dic: lo stesso dato riscritto senza le foto («fissala» dal cervello) le tiene, e tiene la loro nascita
         if media.isEmpty, let vecchia = argomenti.lazy.flatMap(\.righe).first(where: { $0.id == chiave && !$0.media.isEmpty }) {
             nuova.media = vecchia.media
@@ -372,6 +379,16 @@ final class Filo: ObservableObject {
         programma()
         svegli()
         if suono || appare { Suoni.filo() }
+    }
+
+    /// 14.0 (29) · una sezione trascinata (o lanciata) qui dalla tab bassa: la sua scheda, fissata (resta finché non la toglie lui);
+    /// nel filo del discorso come la sezione («fissala», «toglila»). Compatta, la riga dice il dato che conta.
+    func mostraScheda(_ s: SchedaTab) {
+        let chiave = "scheda:" + Regia.chiave(s.sezione)
+        let riassunto: String = ([s.grande] + s.piccole.prefix(1)).joined(separator: " · ")
+        metti(CosaFilo(chiave: chiave, tipo: "sezione", nomi: [s.sezione.lowercased()], titolo: s.sezione, riga: riassunto, detto: s.sezione,
+                       sezione: s.sezione))
+        mostra(chiave, titolo: s.sezione, riga: riassunto, sezione: s.sezione, fisso: true, scheda: s)
     }
 
     /// 5 dic · FOTO nella tab (il signore, 04:13–05:06): le foto e i video che JARVIS ha trovato o guardato nel rullino. L'argomento
@@ -762,8 +779,9 @@ final class Filo: ObservableObject {
 
     /// Lo swipe verso sinistra dal bordo destro, nella fascia di FILO: tutto quello che c'era torna, e resta. Senza niente da
     /// riportare (13.8) si apre vuota, con «NESSUNA NOTIFICA». Il valore dice se c'era qualcosa da riportare.
+    /// 14.0 (29): `muto` quando la richiama la pagina presa dalla tab bassa (suona all'arrivo, non alla presa).
     @discardableResult
-    func richiama() -> Bool {
+    func richiama(muto: Bool = false) -> Bool {
         guard !argomenti.isEmpty else {
             let eraVia = !vuota
             vuota = true
@@ -771,7 +789,7 @@ final class Filo: ObservableObject {
             grandeDaLui = true
             controllo?.cancel()
             svegli()
-            if eraVia { Suoni.filo() }
+            if eraVia && !muto { Suoni.filo() }
             return false
         }
         vuota = false
@@ -783,7 +801,7 @@ final class Filo: ObservableObject {
         grandeDaLui = true
         controllo?.cancel()
         svegli()
-        Suoni.filo()
+        if !muto { Suoni.filo() }
         return true
     }
 

@@ -270,6 +270,10 @@ final class Regia {
         return righe.isEmpty ? nil : righe.joined(separator: " · ")
     }
 
+    /// 14.0 (29): quello che mostra una sezione aperta (davanti o dietro), per la sua scheda nella 3V quando la si trascina lì
+    /// dalla tab bassa. Nil: la sezione non lo dice.
+    func statoPerTab(_ nome: String) -> String? { statoDi(nome) }
+
     // MARK: Il catalogo per il cervello
 
     /// Il catalogo (va nella riga [Schermo], una riga sola): la sezione davanti, cosa mostra e cosa sa fare; quelle dietro; le
