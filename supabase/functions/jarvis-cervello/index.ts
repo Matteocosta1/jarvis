@@ -242,10 +242,12 @@ async function bancoDelTurno(frase: string, prima: BancoPrima | null, quando: Da
   const parole = proprie.length < 2 && conPrima ? bancoParole(`${frase} ${prima!.signore}`) : proprie;
   const finestra = nuove ? (bancoCercaPassato(frase) ? bancoFinestra(frase, quando) : null) : bancoFinestraV92(frase, quando);
   // fase 1, tutto insieme: il nucleo, i vettori degli indizi e quanto sono rare le parole nella memoria
-  const [nucleo, vettoriTutti, df] = await Promise.all([nucleoP, Promise.all(indizi.map((t) => bancoVettore(t))),
+  let msVettori = 0;
+  const [nucleo, vettoriTutti, df] = await Promise.all([nucleoP, Promise.all(indizi.map((t) => bancoVettore(t))).then((v) => { msVettori = Date.now() - t0; return v; }),
     parole.length ? bancoSql`select w, (select count(*) from public.jarvis_memoria m
       where to_tsvector('italian', m.fatto) @@ to_tsquery('italian', w))::int as df,
       (select count(*) from public.jarvis_memoria)::int as n from unnest(${parole}::text[]) as w` : Promise.resolve([] as any[])]);
+  const t1 = Date.now();
   const idNucleo = new Set<number>(nucleo.map((r: any) => Number(r.id)));
   const vettori = vettoriTutti.filter((v): v is string => !!v);
   const v0 = vettori[0] ?? null;
@@ -318,6 +320,7 @@ async function bancoDelTurno(frase: string, prima: BancoPrima | null, quando: Da
   const [semRighe, lexRighe, recRighe, tempoRighe] = await Promise.all([
     Promise.all(vettori.map((v) => perSignificato(v))).then((x) => x.flat()), perParole, perRecenza, perTempo]);
 
+  const t2 = Date.now();
   // le attivazioni si sommano per ricordo (vale il significato migliore fra gli indizi)
   const cand = new Map<string, BancoCand>();
   const prendi = (r: any, via: string) => {
@@ -341,6 +344,7 @@ async function bancoDelTurno(frase: string, prima: BancoPrima | null, quando: Da
     const usi = await bancoSql`select id_fatto, coalesce(usi_lui, 0) * 2 + coalesce(usi_jarvis, 0) as usi from public.jarvis_memoria_uso where id_fatto = any(${idFatti}::bigint[])`;
     for (const u of usi) { const c = cand.get(`fatto:${u.id_fatto}`); if (c) c.usi = Number(u.usi) || 0; }
   }
+  const t3 = Date.now();
   const maxUsi = Math.max(1, ...[...cand.values()].map((c) => c.usi));
   const tempoMs = quando.getTime();
   for (const c of cand.values()) {
@@ -403,6 +407,7 @@ async function bancoDelTurno(frase: string, prima: BancoPrima | null, quando: Da
       const prima0 = fatti.length; entra(c); if (fatti.length > prima0) legati++;
     }
   }
+  const t4 = Date.now();
   // un ricordo forte c'è? (il «so di sapere»: se no, la riga manda agli strumenti invece di inventare)
   const forte = [...fatti, ...episodi].some((c) => c.att >= BANCO_FORTE && c.via !== "recente")
     || [...cand.values()].some((c) => c.tipo === "fatto" && idNucleo.has(c.id) && (c.att >= BANCO_FORTE || c.lex > 0));
@@ -417,7 +422,8 @@ async function bancoDelTurno(frase: string, prima: BancoPrima | null, quando: Da
     righe,
     episodi: testoEpisodi,
     conti: { banco_fatti: fatti.length, banco_episodi: episodi.length, banco_legati: legati, banco_parole: paroleBuone.length,
-      banco_tempo: finestra ? 1 : 0, banco_forte: forte ? 1 : 0, banco_indizi: vettori.length, banco_ms: Date.now() - t0 },
+      banco_tempo: finestra ? 1 : 0, banco_forte: forte ? 1 : 0, banco_indizi: vettori.length, banco_ms: Date.now() - t0,
+      banco_ms_vettori: msVettori, banco_ms_fase1: t1 - t0, banco_ms_cerca: t2 - t1, banco_ms_uso: t3 - t2, banco_ms_legati: t4 - t3 },
     ...(diagnosi ? { regole: nuove ? "9.3" : "9.2", candidati: tutti.slice(0, 25).map((c) => ({ tipo: c.tipo, id: c.id, cat: c.categoria, via: c.via,
       sem: +c.sem.toFixed(3), att: +c.att.toFixed(3), peso_parole: c.pesoParole === undefined ? null : +c.pesoParole.toFixed(2),
       ore: +((tempoMs - c.data.getTime()) / 3_600_000).toFixed(1), dentro: dentro.has(`${c.tipo}:${c.id}`), testo: bancoTaglia(c.testo, 70) })),
