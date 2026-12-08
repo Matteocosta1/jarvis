@@ -117,7 +117,7 @@ const BANCO_VUOTE = new Set(("il lo la i gli le un uno una di a da in con su per
 const BANCO_DF_MAX = 25;
 /// v9.3 · Un indizio di parola o di tempo aiuta solo un ricordo già vicino per significato (in ACT-R la spinta va ai ricordi associati,
 /// non a tutti quelli che contengono la parola); i ricordi freschi (ultime 3 ore) entrano solo se c'entrano almeno un po'.
-const BANCO_SEM_AIUTO = 0.65, BANCO_SEM_FRESCO = 0.62;
+const BANCO_SEM_AIUTO = 0.65, BANCO_SEM_AIUTO_RARA = 0.60, BANCO_SEM_FRESCO = 0.62;
 const bancoTaglia = (t: string, n: number) => { const s = String(t ?? "").replace(/\s+/g, " ").trim(); return s.length > n ? s.slice(0, n - 1).trimEnd() + "…" : s; };
 const bancoQuando = (d: Date) => d.toLocaleString("it-IT", { timeZone: "Europe/Rome", day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" });
 
@@ -158,7 +158,7 @@ function bancoFinestra(frase: string, q: Date): { da: Date; a: Date } | null {
     const indietro = ((oggiN - d + 7) % 7) || 7;
     return { da: bancoMezzanotte(q, indietro), a: bancoMezzanotte(q, indietro - 1) };
   }
-  if (/\bpoco fa\b|\bappena (detto|fatto)\b|\b(detto|fatto|parlato|chiesto|visto|dicevi|dicevo|parlavamo) (poco )?prima\b|\bprima (mi )?(hai|ho|abbiamo) (detto|fatto|parlato|chiesto|visto)\b/.test(f))
+  if (/\bpoco fa\b|\bappena (detto|fatto)\b|\b(detto|fatto|parlato|chiesto|visto|dicevi|dicevo|dicevamo|parlavi|parlavo|parlavamo|mostrato|spiegato) (poco )?prima\b|\bprima (mi )?(hai|ho|abbiamo) (detto|fatto|parlato|chiesto|visto)\b/.test(f))
     return { da: new Date(q.getTime() - 3 * 3_600_000), a: q };
   return null;
 }
@@ -178,7 +178,8 @@ function bancoCercaPassato(frase: string): boolean {
   // una domanda: la parola interrogativa sta all'inizio («com'è andata oggi», «cosa ho fatto ieri»), non in mezzo («oggi devo fare una cosa»)
   const DOMANDA = new Set(["cosa", "cos'", "com'", "come", "chi", "dove", "quando", "quanto", "quanti", "quanta", "quante", "quale", "quali", "perché", "perche"]);
   if (w.slice(0, 4).some((x) => DOMANDA.has(x))) return true;
-  if (w.some((x) => x === "ricordi" || x === "ricordami" || x === "raccontami" || x === "ricordo")) return true;
+  const RICHIAMO = new Set(["ricordi", "ricordami", "raccontami", "ricordo", "parlavi", "parlavamo", "dicevi", "dicevamo", "accennavi", "nominavi", "dicesti"]);
+  if (w.some((x) => RICHIAMO.has(x))) return true;
   // un fatto già successo: ausiliare + participio («ho preso», «sono andato», «è successo»), anche con una parola in mezzo
   const AUS = new Set(["ho", "hai", "ha", "abbiamo", "avete", "hanno", "sono", "sei", "è", "siamo", "siete", "era", "ero", "eri", "eravamo",
     "avevo", "avevi", "aveva", "avevamo"]);
@@ -364,8 +365,11 @@ async function bancoDelTurno(frase: string, prima: BancoPrima | null, quando: Da
   const tempoMs = quando.getTime();
   for (const c of cand.values()) {
     const ore = Math.max(0, (tempoMs - c.data.getTime()) / 3_600_000);
+    // v9.3: la spinta va da metà (parola in tanti ricordi) a piena (parola in uno o due ricordi, come un nome: «meringhe»);
+    // serve un significato vicino, un po' meno vicino se la parola è rarissima (indizio specifico, come nella mente)
+    const w = c.pesoParole ?? (c.lex > 0 ? 1 : 0);
     const spintaParole = !nuove ? (c.lex > 0 ? BANCO_PESO_PAROLE : 0)
-      : c.sem >= BANCO_SEM_AIUTO ? BANCO_PESO_PAROLE * (c.pesoParole ?? (c.lex > 0 ? 1 : 0)) : 0;
+      : c.lex > 0 && c.sem >= (w >= 0.9 ? BANCO_SEM_AIUTO_RARA : BANCO_SEM_AIUTO) ? BANCO_PESO_PAROLE * (0.5 + 0.5 * w) : 0;
     c.att = c.sem + spintaParole + BANCO_PESO_RECENZA * Math.exp(-ore / BANCO_ORE_RECENTI)
       + BANCO_PESO_USO * Math.log1p(c.usi) / Math.log1p(maxUsi) + (c.tempo ? BANCO_PESO_TEMPO : 0);
   }
