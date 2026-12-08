@@ -351,9 +351,6 @@ final class Filo: ObservableObject {
         a.righe.insert(nuova, at: 0)
         if a.righe.count > 4 { a.righe.removeLast(a.righe.count - 4) }
         if fisso { a.fisso = true }
-        // 14.0 (28), 8 dic (il signore, 05:58: «la tab ridotta e senza notifiche… vorrei non accadesse più»): la tab fissata vuota
-        // passa il fissaggio a quello che arriva; chiuso quello, la tab se ne va (niente «NESSUNA NOTIFICA» rimasto lì)
-        if vuotaFissa { a.fisso = true; vuotaFissa = false }
         // una notifica scade; un argomento fissato, o con dentro qualcosa che aspetta il sì, resta. 14.0 (27), 8 dic (il signore,
         // 05:27: «dopo sei secondi le immagini sono sparite dalla tab, questa cosa va cambiata»; issue #39: «restare finché non le
         // toglie lui»): anche le foto e le immagini restano, finché non le chiude lui
@@ -619,7 +616,6 @@ final class Filo: ObservableObject {
         if let i = argomenti.firstIndex(where: { $0.nome == nome }) { a = argomenti.remove(at: i) } else { a = ArgomentoFilo(nome: nome, righe: []) }
         a.righe = Array(righe.prefix(8))
         a.etichetta = "\u{00A0}"                                          // 14 nov (il signore): nessuna scritta, solo i passi
-        vuotaFissa = false                                               // 14.0 (28): il piano ha le sue regole, la tab vuota fissata finisce qui
         a.scade = finito ? Date().addingTimeInterval(5) : nil
         a.nascosto = false
         a.nascostoAlle = nil
@@ -635,7 +631,7 @@ final class Filo: ObservableObject {
     }
 
     /// 14.0 (26), 8 dic (il signore, 03:30: «fissala» è la tab; la frase di JARVIS fissata nella tab è un bug). La tab sullo schermo
-    /// si fissa com'è (vuota: resta aperta, e la prima cosa che arriva prende il fissaggio, 14.0 (28)); sparita (scaduta o chiusa), torna l'ultima cosa
+    /// si fissa com'è (vuota, resta vuota anche dopo le cose che arrivano e vanno); sparita (scaduta o chiusa), torna l'ultima cosa
     /// che c'era, fissata; mai aperta: falso, niente tab («Sir, fisso che cosa?»). La cosa aperta nella stessa frase («apri il
     /// meteo e fissalo», `appena`: entrata nel filo meno di 3 s fa, dopo l'ultima della tab) va nella tab fissata, come prima; la
     /// risposta di JARVIS mai.
@@ -678,9 +674,11 @@ final class Filo: ObservableObject {
         return true
     }
 
-    /// 14.0 (26): la tab aperta vuota è stata fissata («fissala»): la prima cosa che arriva prende il fissaggio (14.0 (28); prima la
-    /// tab tornava vuota, «NESSUNA NOTIFICA», quando le cose arrivate se ne andavano).
+    /// 14.0 (26): la tab vuota fissata («fissala» con la tab aperta vuota) resta aperta anche quando le cose arrivate se ne vanno.
     private var vuotaFissa = false
+    private func restaVuotaSeFissa() {
+        if vuotaFissa, visti.isEmpty { vuota = true }
+    }
 
     /// «Fissalo»: l'argomento di quella cosa resta (se c'è già non si duplica).
     func fissa(_ c: CosaFilo) {
@@ -950,6 +948,7 @@ final class Filo: ObservableObject {
 
     private func fineSeVuoto() {
         if visti.isEmpty { richiamato = false }
+        restaVuotaSeFissa()
         programma()
         programmaPulizia()
     }
@@ -1016,6 +1015,7 @@ final class Filo: ObservableObject {
                     self.argomenti[k].nascostoAlle = Date()
                 }
             }
+            self.restaVuotaSeFissa()
             self.programma()
             self.programmaPulizia()
         }
