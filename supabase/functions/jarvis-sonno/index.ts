@@ -15,10 +15,14 @@
 //   (tra un fatto e un ricordo, aggiorna e contraddice si chiedono sempre al signore)
 // Giudice: Claude Haiku 5.5 (0,10 $ / 0,50 $ per milione di token), una richiesta piccola per ricordo e nessuna se non c'è niente da
 // controllare; tetto di 50 ricordi a giro: oltre, prima quelli col vicino più simile (dove riordinare rende di più: Mattar e Daw).
+// SECONDO CONTROLLO (8 dic, il signore: «ok»): le poche proposte che cambierebbero la memoria o farebbero una domanda al signore,
+// dopo i controlli del codice, le riguarda Claude Sonnet 5.5 (2 $ / 10 $ per milione di token), una alla volta e con la regola
+// «nel dubbio è sbagliata». Serve dove le parole non bastano: «ha creato JARVIS» non è dentro «ha creato la voce di JARVIS».
 // Costi in jarvis_consumi come le altre chiamate (servizio claude: entrano nella sezione Costi) ma col modello
-// «claude-haiku-5-5 (sonno)»: prezzo di Haiku, riga a parte, nessuna confusione col riscaldo della cache di JARVIS.
+// «claude-haiku-5-5 (sonno)» o «claude-sonnet-5-5 (sonno)»: prezzo giusto, riga a parte, nessuna confusione col riscaldo di JARVIS.
 // Chiamata: POST con x-chiave-interna. Corpo: { da?, a? (ISO; di base le 24 ore prima di adesso), max? (≤ 200), prova? }.
-// Con prova: true non scrive nemmeno le proposte: le restituisce. Tabella: migrazione «jarvis_sonno» dell'8 dic.
+// Con prova: true non scrive nemmeno le proposte: le restituisce. Con { verifica: true, notte? } fa solo il secondo controllo sulle
+// proposte già scritte e non ancora controllate. Tabella: migrazione «jarvis_sonno» dell'8 dic.
 import "jsr:@supabase/functions-js/edge-runtime.d.ts";
 import postgres from "https://deno.land/x/postgresjs@v3.4.5/mod.js";
 
@@ -29,6 +33,9 @@ const SOGLIA_VICINO = 0.80, SOGLIA_LEGAME = 0.72, MAX_VICINI = 5, MAX_BATTUTE = 
 const RELAZIONI = new Set(["uguale", "aggiorna", "contraddice", "diverso"]);
 const TIPI = ["fonte_ok", "fonte_corregge", "fonte_non_detto", "fonte_dubbio", "uguale", "aggiorna", "contraddice", "legame"];
 const CONTENUTO_MIN = 0.8;   // per ritirare un ricordo, almeno l'80% delle sue parole piene (e tutti i numeri) deve stare in quello che resta
+const VERIFICATORE = "claude-sonnet-5-5", ETICHETTA_V = `${VERIFICATORE} (sonno)`;
+const PREZZO_V_IN = 2, PREZZO_V_OUT = 10;   // $ per milione di token
+const AZIONI = ["uguale", "aggiorna", "contraddice", "fonte_corregge", "fonte_non_detto"];   // le proposte che passano dal secondo controllo
 
 const json = (o: unknown, status = 200) => new Response(JSON.stringify(o), { status, headers: { "content-type": "application/json" } });
 const taglia = (t: unknown, n: number) => { const s = String(t ?? "").replace(/\s+/g, " ").trim(); return s.length > n ? s.slice(0, n - 1) + "…" : s; };
@@ -164,6 +171,131 @@ async function conversazione(v: Voce): Promise<string[]> {
   ].filter(Boolean));
 }
 
+// ───────────────────────── Secondo controllo (Sonnet) ─────────────────────────
+const SECONDO = `Sei il secondo controllo del sonno di JARVIS: un primo giudice, più veloce, propone di cambiare la memoria del signore e tu verifichi se ha ragione. Togliere o cambiare un ricordo giusto è molto peggio che lasciare tutto com'è: nel dubbio la proposta è sbagliata. Rispondi SOLO con un oggetto JSON: {"giusta": true oppure false, "motivo": "poche parole"}.
+La proposta è giusta solo se:
+- RITIRARE un ricordo: tutto quello che dice, con lo stesso senso, sta già nel ricordo che resta (stesse persone, stesse cose, stessi numeri, stesso periodo). Non bastano le stesse parole: «ha creato JARVIS» non è dentro «ha creato la voce di JARVIS».
+- CONTRADDIZIONE: i due ricordi non possono essere veri insieme, perché dicono cose opposte sullo stesso punto preciso. Due cose diverse che possono essere vere tutte e due non sono una contraddizione.
+- DOMANDA AL SIGNORE su due ricordi: parlano davvero della stessa cosa, e uno ripete o cambia l'altro.
+- CORREZIONE: le parole del signore nella conversazione mostrano che il ricordo è sbagliato, e la correzione toglie solo l'errore senza perdere niente di vero.
+- DETTAGLIO MAI DETTO: nella conversazione nessuno ha detto quel dettaglio e niente lo fa capire.`;
+
+/// La proposta raccontata al secondo controllo, con i testi che servono per giudicarla.
+function descrivi(p: Proposta, frasi: string[]): string {
+  const conv = frasi.length ? `\n\nCONVERSAZIONE (dalla frase più vecchia):\n${frasi.join("\n")}` : "\n\nCONVERSAZIONE: non c'è più";
+  const q: any = p.proposta ?? {};
+  if (p.tipo === "fonte_corregge")
+    return `PROPOSTA: CORREZIONE del ${p.tabella} ${p.elemento}\nRICORDO: ${p.testo}\nCORREZIONE PROPOSTA: ${q.correzione ?? ""}\nPAROLE DEL SIGNORE CITATE: ${q.citazione ?? ""}${conv}`;
+  if (p.tipo === "fonte_non_detto")
+    return `PROPOSTA: DETTAGLIO MAI DETTO nel ${p.tabella} ${p.elemento}: «${q.dettaglio ?? ""}»\nRICORDO: ${p.testo}${conv}`;
+  const coppia = `RICORDO NUOVO (${p.tabella} ${p.elemento}): ${p.testo}\nRICORDO VECCHIO (${p.altro_tabella} ${p.altro}): ${p.altro_testo ?? ""}`;
+  if (p.tipo === "contraddice" && q.ritira)
+    return `PROPOSTA: CONTRADDIZIONE. Si terrebbe il nuovo, il vecchio aspetterebbe la risposta del signore.\n${coppia}`;
+  if (q.ritira && q.tieni)
+    return `PROPOSTA: RITIRARE il ${q.ritira.tabella} ${q.ritira.id}, perché tutto quello che dice sta già nel ${q.tieni.tabella} ${q.tieni.id}, che resta.\n${coppia}`;
+  return `PROPOSTA: DOMANDA AL SIGNORE quale dei due tenere (il primo giudice dice: ${p.tipo === "contraddice" ? "si contraddicono" : "il nuovo cambia o ripete il vecchio"}).\n${coppia}`;
+}
+
+/// Una richiesta a Sonnet: ragionamento con sforzo «low» (se il modello non lo accetta, si riprova senza); un altro tentativo solo se
+/// Anthropic è occupato o la rete cade. Risponde giusta true/false, oppure null se non è riuscito a giudicare.
+let senzaSforzoV = false;
+async function verifica(testo: string): Promise<{ giusta: boolean | null; motivo: string; tin: number; tout: number }> {
+  const chiave = Deno.env.get("ANTHROPIC_API_KEY") ?? "";
+  if (!chiave) return { giusta: null, motivo: "manca ANTHROPIC_API_KEY", tin: 0, tout: 0 };
+  const messages = [{ role: "user", content: testo }];
+  for (let tentativo = 0; tentativo < 3; tentativo++) {
+    try {
+      const corpo = { model: VERIFICATORE, max_tokens: 1500, system: SECONDO, messages, ...(senzaSforzoV ? {} : { output_config: { effort: "low" } }) };
+      const r = await fetch("https://api.anthropic.com/v1/messages", {
+        method: "POST", signal: AbortSignal.timeout(60_000),
+        headers: { "content-type": "application/json", "x-api-key": chiave, "anthropic-version": "2023-06-01" },
+        body: JSON.stringify(corpo),
+      });
+      const d: any = await r.json().catch(() => null);
+      if (r.status === 400 && !senzaSforzoV && /effort|output_config/i.test(JSON.stringify(d))) { senzaSforzoV = true; continue; }
+      if ((r.status === 429 || r.status >= 500) && tentativo < 2) { await new Promise((ok) => setTimeout(ok, 2000)); continue; }
+      if (!r.ok) return { giusta: null, motivo: `sonnet ${r.status} ${taglia(JSON.stringify(d), 160)}`, tin: 0, tout: 0 };
+      const tin = Number(d?.usage?.input_tokens) || 0, tout = Number(d?.usage?.output_tokens) || 0;
+      const t = String(d?.content?.find((b: any) => b?.type === "text")?.text ?? "");
+      const i = t.indexOf("{"), j = t.lastIndexOf("}");
+      if (i < 0 || j <= i) return { giusta: null, motivo: d?.stop_reason === "max_tokens" ? "risposta tagliata" : "risposta senza JSON", tin, tout };
+      try {
+        const o = JSON.parse(t.slice(i, j + 1));
+        return { giusta: o?.giusta === true ? true : o?.giusta === false ? false : null, motivo: taglia(o?.motivo, 200), tin, tout };
+      } catch { return { giusta: null, motivo: "JSON non valido", tin, tout }; }
+    } catch (e) {
+      if (tentativo < 2) continue;
+      return { giusta: null, motivo: (e as Error).message, tin: 0, tout: 0 };
+    }
+  }
+  return { giusta: null, motivo: "nessuna risposta", tin: 0, tout: 0 };
+}
+
+/// Passa le proposte dal secondo controllo e le segna: sbagliata → scartata; giusta → verificata; non riuscito → resta da controllare.
+async function secondoControllo(lista: { p: Proposta; frasi: string[] }[], chiamate: { tin: number; tout: number; ms: number }[]) {
+  await aGruppi(lista, IN_PARALLELO, async ({ p, frasi }) => {
+    const t1 = Date.now();
+    const v = await verifica(descrivi(p, frasi));
+    if (v.tin || v.tout) chiamate.push({ tin: v.tin, tout: v.tout, ms: Date.now() - t1 });
+    if (v.giusta === false) { p.stato = "scartata"; p.nota = `secondo controllo: ${v.motivo}`; }
+    p.proposta = { ...(p.proposta ?? {}), verificata: v.giusta, ...(v.giusta === null ? { verifica_non_riuscita: v.motivo } : { secondo_controllo: v.motivo }) };
+  });
+}
+
+/// I costi, una riga per chiamata come le altre (servizio claude: entrano nella sezione Costi).
+async function segnaCosti(chiamate: { tin: number; tout: number; ms: number }[], etichetta: string, app: Record<string, unknown>) {
+  if (!chiamate.length) return;
+  await sql`insert into public.jarvis_consumi ${sql(chiamate.map((c) => ({
+    servizio: "claude", modello: etichetta, token_in: c.tin, token_out: c.tout, ms_totale: c.ms, esito: "sonno",
+    app: sql.json({ organo: "sonno", ...app } as any) })))}`;
+}
+
+/// Solo il secondo controllo, sulle proposte già scritte e non ancora controllate (al massimo 100 a giro). Una proposta su un ricordo
+/// che nel frattempo è cambiato non vale più: si scarta senza chiedere niente a nessuno.
+async function verificaScritte(notte: string | null, t0: number) {
+  const righe: any[] = await sql`
+    select s.id, s.tipo, s.tabella, s.elemento, s.testo, s.altro_tabella, s.altro, s.altro_testo, s.proposta,
+      case s.tabella when 'fatto' then (select fatto from public.jarvis_memoria where id = s.elemento)
+                     else (select testo from public.jarvis_ricordi where id = s.elemento) end as testo_ora,
+      case s.altro_tabella when 'fatto' then (select fatto from public.jarvis_memoria where id = s.altro)
+                           when 'ricordo' then (select testo from public.jarvis_ricordi where id = s.altro) end as altro_ora,
+      m.categoria, m.creata as nato,
+      greatest(m.creata, coalesce((select max(h.quando) from public.jarvis_memoria_storia h
+                                    where h.memoria_id = m.id and h.motivo = 'modificato'), m.creata)) as scritto
+      from public.jarvis_sonno s left join public.jarvis_memoria m on s.tabella = 'fatto' and m.id = s.elemento
+     where s.stato = 'proposta' and s.tipo = any(${AZIONI}::text[]) and (s.proposta->>'verificata') is null
+       and (${notte}::date is null or s.notte = ${notte}::date)
+     order by s.id limit 100`;
+  const lista: { p: Proposta; frasi: string[]; id: number }[] = [];
+  const cambiati: number[] = [];
+  for (const r of righe) {
+    const p: Proposta = { tipo: String(r.tipo), tabella: r.tabella === "ricordo" ? "ricordo" : "fatto", elemento: Number(r.elemento),
+      testo: String(r.testo ?? ""), ...(r.altro_tabella ? { altro_tabella: r.altro_tabella === "ricordo" ? "ricordo" : "fatto", altro: Number(r.altro),
+      altro_testo: String(r.altro_testo ?? "") } : {}), proposta: r.proposta ?? {} };
+    const cambiato = r.testo_ora == null || taglia(r.testo_ora, 1000) !== p.testo
+      || (p.altro_tabella && (r.altro_ora == null || taglia(r.altro_ora, 1000) !== p.altro_testo));
+    if (cambiato) { cambiati.push(Number(r.id)); continue; }
+    const frasi = p.tipo.startsWith("fonte_") && p.tabella === "fatto" && r.nato
+      ? await conversazione({ tabella: "fatto", id: p.elemento, testo: p.testo, categoria: String(r.categoria ?? ""), nato: new Date(r.nato),
+          scritto: new Date(r.scritto), sim: 1 })
+      : [];
+    lista.push({ p, frasi, id: Number(r.id) });
+  }
+  const chiamateV: { tin: number; tout: number; ms: number }[] = [];
+  await secondoControllo(lista, chiamateV);
+  for (const { p, id } of lista)
+    await sql`update public.jarvis_sonno set stato = ${p.stato ?? "proposta"}, nota = ${p.nota ?? null}, proposta = ${sql.json(p.proposta as any)} where id = ${id}`;
+  if (cambiati.length)
+    await sql`update public.jarvis_sonno set stato = 'scartata', nota = 'il ricordo è cambiato dopo quella notte' where id = any(${cambiati}::bigint[])`;
+  await segnaCosti(chiamateV, ETICHETTA_V, { secondo_controllo: true, solo_verifica: true });
+  const vin = chiamateV.reduce((s, c) => s + c.tin, 0), vout = chiamateV.reduce((s, c) => s + c.tout, 0);
+  const esito = (x: boolean | null) => lista.filter(({ p }) => (p.proposta as any)?.verificata === x).length;
+  return { verificate: lista.length, giuste: esito(true), sbagliate: esito(false), non_riuscite: esito(null), cambiate_nel_frattempo: cambiati.length,
+    token_in: vin, token_out: vout, dollari: +((vin * PREZZO_V_IN + vout * PREZZO_V_OUT) / 1e6).toFixed(4), ms: Date.now() - t0,
+    dettaglio: lista.map(({ p, id }) => ({ id, tipo: p.tipo, elemento: `${p.tabella} ${p.elemento}`, altro: p.altro ? `${p.altro_tabella} ${p.altro}` : null,
+      giusta: (p.proposta as any)?.verificata ?? null, motivo: (p.proposta as any)?.secondo_controllo ?? (p.proposta as any)?.verifica_non_riuscita ?? null })) };
+}
+
 Deno.serve(async (req) => {
   if (req.method !== "POST") return json({ errore: "solo POST" }, 405);
   const interna = req.headers.get("x-chiave-interna") ?? "";
@@ -172,6 +304,10 @@ Deno.serve(async (req) => {
   if (!autorizzato) return json({ errore: "parola d'ordine errata" }, 401);
   const corpo: any = await req.json().catch(() => ({}));
   const t0 = Date.now();
+  if (corpo?.verifica === true) {
+    try { return json(await verificaScritte(typeof corpo.notte === "string" ? corpo.notte : null, t0)); }
+    catch (e) { return json({ errore: (e as Error).message }, 500); }
+  }
   const a = corpo?.a ? new Date(corpo.a) : new Date();
   const da = corpo?.da ? new Date(corpo.da) : new Date(a.getTime() - 24 * 3_600_000);
   if (isNaN(a.getTime()) || isNaN(da.getTime()) || !(da < a)) return json({ errore: "intervallo non valido" }, 400);
@@ -204,8 +340,10 @@ Deno.serve(async (req) => {
     const proposte: Proposta[] = [];
     const chiamate: { tin: number; tout: number; ms: number }[] = [];
     const falliti: string[] = [];
+    const frasiDi = new Map<string, string[]>();
     let conFonte = 0;
     await aGruppi(daGiudicare, IN_PARALLELO, async ({ v, simili, frasi }) => {
+      frasiDi.set(`${v.tabella} ${v.id}`, frasi);
       const quando = v.scritto.getTime() > v.nato.getTime() + 60_000 ? `nato ${oraRoma(v.nato)}, riscritto ${oraRoma(v.scritto)}` : `nato ${oraRoma(v.nato)}`;
       const testo = `RICORDO NUOVO (${v.tabella} ${v.id}, ${v.categoria || "senza categoria"}, ${quando}):\n${taglia(v.testo, 500)}\n\n` +
         (frasi.length ? `CONVERSAZIONE DA CUI È NATO (dalla frase più vecchia):\n${frasi.join("\n")}\n\n` : "") +
@@ -285,6 +423,12 @@ Deno.serve(async (req) => {
       altro_tabella: "fatto", altro: Number(l.b), altro_testo: taglia(l.tb, 1000), somiglianza: +Number(l.sim).toFixed(3), motivo: "nati insieme",
       proposta: { lega: [Number(l.a), Number(l.b)] } });
 
+    // 4. SECONDO CONTROLLO: Sonnet sulle poche proposte che cambierebbero la memoria o farebbero una domanda al signore
+    const chiamateV: { tin: number; tout: number; ms: number }[] = [];
+    const daVerificare = proposte.filter((p) => p.stato !== "scartata" && AZIONI.includes(p.tipo))
+      .map((p) => ({ p, frasi: p.tipo.startsWith("fonte_") ? frasiDi.get(`${p.tabella} ${p.elemento}`) ?? [] : [] }));
+    if (corpo?.secondo_controllo !== false) await secondoControllo(daVerificare, chiamateV);
+
     // le proposte (mai la memoria) e i costi, una riga per chiamata come le altre
     if (!prova && proposte.length) {
       await sql`insert into public.jarvis_sonno ${sql(proposte.map((p) => ({
@@ -293,17 +437,17 @@ Deno.serve(async (req) => {
         somiglianza: p.somiglianza ?? null, motivo: p.motivo || null, proposta: p.proposta ? sql.json(p.proposta as any) : null,
         stato: p.stato ?? "proposta", nota: p.nota ?? null })))}`;
     }
-    if (chiamate.length) {
-      await sql`insert into public.jarvis_consumi ${sql(chiamate.map((c) => ({
-        servizio: "claude", modello: ETICHETTA, token_in: c.tin, token_out: c.tout, ms_totale: c.ms, esito: "sonno",
-        app: sql.json({ organo: "sonno", giro, notte, prova } as any) })))}`;
-    }
+    await segnaCosti(chiamate, ETICHETTA, { giro, notte, prova });
+    await segnaCosti(chiamateV, ETICHETTA_V, { giro, notte, prova, secondo_controllo: true });
     const tin = chiamate.reduce((s, c) => s + c.tin, 0), tout = chiamate.reduce((s, c) => s + c.tout, 0);
+    const vin = chiamateV.reduce((s, c) => s + c.tin, 0), vout = chiamateV.reduce((s, c) => s + c.tout, 0);
     const scartate = proposte.filter((p) => p.stato === "scartata");
     return json({ giro, notte, da: da.toISOString(), a: a.toISOString(), ricordi: voci.length, scelti: scelti.length,
       giudicati: daGiudicare.length, con_fonte: conFonte, chiamate: chiamate.length, errori: falliti.length, falliti: falliti.slice(0, 10),
-      scartate: scartate.length, perche_scartate: scartate.map((p) => `${p.tipo} ${p.tabella} ${p.elemento}${p.altro ? ` ~ ${p.altro_tabella} ${p.altro}` : ""}: ${p.nota}`).slice(0, 20),
-      token_in: tin, token_out: tout, dollari: +((tin * PREZZO_IN + tout * PREZZO_OUT) / 1e6).toFixed(4), ms: Date.now() - t0,
+      verificate: daVerificare.length, scartate: scartate.length,
+      perche_scartate: scartate.map((p) => `${p.tipo} ${p.tabella} ${p.elemento}${p.altro ? ` ~ ${p.altro_tabella} ${p.altro}` : ""}: ${p.nota}`).slice(0, 20),
+      token_in: tin, token_out: tout, token_in_sonnet: vin, token_out_sonnet: vout,
+      dollari: +((tin * PREZZO_IN + tout * PREZZO_OUT + vin * PREZZO_V_IN + vout * PREZZO_V_OUT) / 1e6).toFixed(4), ms: Date.now() - t0,
       conti: Object.fromEntries(TIPI.map((t) => [t, proposte.filter((p) => p.tipo === t && p.stato !== "scartata").length])),
       ...(prova ? { proposte } : {}) });
   } catch (e) {
