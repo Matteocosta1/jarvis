@@ -178,7 +178,7 @@ La proposta è giusta solo se:
 - CONTRADDIZIONE: i due ricordi non possono essere veri insieme, perché dicono cose opposte sullo stesso punto preciso. Due cose diverse che possono essere vere tutte e due non sono una contraddizione.
 - DOMANDA AL SIGNORE su due ricordi: parlano davvero della stessa cosa, e uno ripete o cambia l'altro.
 - CORREZIONE: le parole del signore nella conversazione mostrano che il ricordo è sbagliato, e la correzione toglie solo l'errore senza perdere niente di vero.
-- DETTAGLIO MAI DETTO: nella conversazione nessuno ha detto quel dettaglio e niente lo fa capire.`;
+- DETTAGLIO MAI DETTO: qui la proposta è solo chiedere al signore se il dettaglio è vero. È giusta se nella conversazione nessuno l'ha detto e il controllo del codice non lo trova nelle frasi del signore né nei riassunti.`;
 
 /// La proposta raccontata al secondo controllo, con i testi che servono per giudicarla.
 function descrivi(p: Proposta, frasi: string[]): string {
@@ -231,11 +231,28 @@ async function verifica(testo: string): Promise<{ giusta: boolean | null; motivo
   return { giusta: null, motivo: "nessuna risposta", tin: 0, tout: 0 };
 }
 
+/// Per un dettaglio «mai detto», la prova che il secondo controllo da solo non può vedere: in quante frasi salvate (gli ultimi 3 giorni,
+/// tutti i dispositivi) e in quanti riassunti di conversazioni (tutti) compare. Prima prova (8 dic): Sonnet ha scartato «porta il 44
+/// di scarpe» perché «potrebbe venire da prima»; il 44 non c'è in nessuna frase né in nessun riassunto.
+async function provaDettaglio(dettaglio: string): Promise<string> {
+  const d = dettaglio.trim();
+  if (norma(d).length < 2) return "";
+  const re = `\\m${d.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}\\M`;
+  const [r] = await sql`select
+      (select count(*) from public.jarvis_giornata where signore ~* ${re}) as dal_signore,
+      (select count(*) from public.jarvis_giornata where jarvis ~* ${re} or jarvis_fuori ~* ${re}) as da_jarvis,
+      (select count(*) from public.jarvis_episodi where riassunto ~* ${re}) as riassunti,
+      (select min(creato) from public.jarvis_giornata) as dal`;
+  return `\n\nCONTROLLO DEL CODICE su «${d}»: detto dal signore in ${r.dal_signore} frasi salvate (tutte le conversazioni dal ${oraRoma(new Date(r.dal))}), ` +
+    `da JARVIS in ${r.da_jarvis}, presente in ${r.riassunti} riassunti di conversazioni (tutti, dal 12 novembre).`;
+}
+
 /// Passa le proposte dal secondo controllo e le segna: sbagliata → scartata; giusta → verificata; non riuscito → resta da controllare.
 async function secondoControllo(lista: { p: Proposta; frasi: string[] }[], chiamate: { tin: number; tout: number; ms: number }[]) {
   await aGruppi(lista, IN_PARALLELO, async ({ p, frasi }) => {
     const t1 = Date.now();
-    const v = await verifica(descrivi(p, frasi));
+    const extra = p.tipo === "fonte_non_detto" ? await provaDettaglio(String((p.proposta as any)?.dettaglio ?? "")).catch(() => "") : "";
+    const v = await verifica(descrivi(p, frasi) + extra);
     if (v.tin || v.tout) chiamate.push({ tin: v.tin, tout: v.tout, ms: Date.now() - t1 });
     if (v.giusta === false) { p.stato = "scartata"; p.nota = `secondo controllo: ${v.motivo}`; }
     p.proposta = { ...(p.proposta ?? {}), verificata: v.giusta, ...(v.giusta === null ? { verifica_non_riuscita: v.motivo } : { secondo_controllo: v.motivo }) };
