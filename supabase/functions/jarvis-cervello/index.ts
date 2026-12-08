@@ -34,8 +34,9 @@ const db = createClient(Deno.env.get("SUPABASE_URL")!, Deno.env.get("SUPABASE_SE
 // Legge la stessa memoria di JARVIS ma NON scrive niente nel database (tranne i costi, segnati app.clone), non salva foto e non
 // segna l'uso dei ricordi; gli strumenti che scrivono o agiscono fuori (memoria, note, ricordi, diario, mail, GitHub…) fanno finta.
 // Si parla al clone con la chiave interna (x-chiave-interna). Differenza vera rispetto alla 316: il blocco [Memoria:] del turno
-// e le [Conversazioni precedenti:] li prepara l'ORGANO 1, il banco (sotto, v9). Il nucleo in testa resta quello di sempre.
-// Prove: «solo_banco» dà il banco senza chiamare il modello (gratis); «prova_quando» (ms) fa rispondere all'ora vera della frase.
+// e le [Conversazioni precedenti:] li prepara l'ORGANO 1, il banco (sotto, v9.3). Il nucleo in testa resta quello di sempre.
+// Prove: «solo_banco» dà il banco senza chiamare il modello (gratis; «banco_regole»: "9.2" per confrontare con le regole vecchie);
+// «prova_quando» (ms) fa rispondere all'ora vera della frase.
 const CLONE = "jarvis-cervello";
 function segnaClone(righe: any) {
   const una = (r: any) => ({ ...r, app: { ...(r?.app && typeof r.app === "object" ? r.app : {}), clone: CLONE } });
@@ -114,6 +115,9 @@ const BANCO_VUOTE = new Set(("il lo la i gli le un uno una di a da in con su per
   "rispondi dimmelo raccontami tre quattro").split(" "));
 /// Le parole troppo comuni nella memoria (in più di 25 fatti, come «JARVIS») non distinguono niente: si lasciano al significato.
 const BANCO_DF_MAX = 25;
+/// v9.3 · Un indizio di parola o di tempo aiuta solo un ricordo già vicino per significato (in ACT-R la spinta va ai ricordi associati,
+/// non a tutti quelli che contengono la parola); i ricordi freschi (ultime 3 ore) entrano solo se c'entrano almeno un po'.
+const BANCO_SEM_AIUTO = 0.65, BANCO_SEM_FRESCO = 0.62;
 const bancoTaglia = (t: string, n: number) => { const s = String(t ?? "").replace(/\s+/g, " ").trim(); return s.length > n ? s.slice(0, n - 1).trimEnd() + "…" : s; };
 const bancoQuando = (d: Date) => d.toLocaleString("it-IT", { timeZone: "Europe/Rome", day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" });
 
@@ -145,8 +149,47 @@ function bancoFinestra(frase: string, q: Date): { da: Date; a: Date } | null {
   if (/\bstamattina|stamani\b/.test(f)) return { da: ore(5), a: ore(13) };
   if (/\bstasera\b/.test(f)) return { da: ore(17), a: q };
   if (/\boggi|stamane|in giornata\b/.test(f)) return { da: m0, a: q };
-  if (/\bpoco fa|prima\b|appena (detto|fatto)/.test(f)) return { da: new Date(q.getTime() - 3 * 3_600_000), a: q };
+  // v9.3 · un giorno della settimana: l'ultimo passato («cosa è successo domenica»)
+  const parole = f.normalize("NFC").split(/[^\p{L}]+/u);
+  const GIORNI = ["domenica", "lunedì", "martedì", "mercoledì", "giovedì", "venerdì", "sabato"];
+  const oggiN = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"].indexOf(new Intl.DateTimeFormat("en-US", { timeZone: "Europe/Rome", weekday: "short" }).format(q));
+  for (let d = 0; d < 7 && oggiN >= 0; d++) {
+    if (!parole.includes(GIORNI[d]) && !parole.includes(GIORNI[d].replace("ì", "i"))) continue;
+    const indietro = ((oggiN - d + 7) % 7) || 7;
+    return { da: bancoMezzanotte(q, indietro), a: bancoMezzanotte(q, indietro - 1) };
+  }
+  if (/\bpoco fa\b|\bappena (detto|fatto)\b|\b(detto|fatto|parlato|chiesto|visto|dicevi|dicevo|parlavamo) (poco )?prima\b|\bprima (mi )?(hai|ho|abbiamo) (detto|fatto|parlato|chiesto|visto)\b/.test(f))
+    return { da: new Date(q.getTime() - 3 * 3_600_000), a: q };
   return null;
+}
+
+/// v9.2 (solo per le prove di confronto): ogni «oggi» e ogni «prima» aprivano la finestra.
+function bancoFinestraV92(frase: string, q: Date): { da: Date; a: Date } | null {
+  const f = frase.toLowerCase();
+  if (/\bpoco fa|prima\b|appena (detto|fatto)/.test(f)) return bancoFinestra(frase, q) ?? { da: new Date(q.getTime() - 3 * 3_600_000), a: q };
+  return bancoFinestra(frase, q);
+}
+
+/// v9.3 · Il momento nominato fa da richiamo solo quando la frase cerca nel passato (una domanda o un fatto già successo):
+/// «cosa ho fatto oggi», «com'è andata ieri», «stamattina ho preso…» sì; «oggi resto a casa», «stasera vado» no (è un programma).
+function bancoCercaPassato(frase: string): boolean {
+  if (frase.includes("?")) return true;
+  const w = frase.toLowerCase().normalize("NFC").replace(/[’']/g, "' ").split(/[^\p{L}']+/u).filter(Boolean);
+  // una domanda: la parola interrogativa sta all'inizio («com'è andata oggi», «cosa ho fatto ieri»), non in mezzo («oggi devo fare una cosa»)
+  const DOMANDA = new Set(["cosa", "cos'", "com'", "come", "chi", "dove", "quando", "quanto", "quanti", "quanta", "quante", "quale", "quali", "perché", "perche"]);
+  if (w.slice(0, 4).some((x) => DOMANDA.has(x))) return true;
+  if (w.some((x) => x === "ricordi" || x === "ricordami" || x === "raccontami" || x === "ricordo")) return true;
+  // un fatto già successo: ausiliare + participio («ho preso», «sono andato», «è successo»), anche con una parola in mezzo
+  const AUS = new Set(["ho", "hai", "ha", "abbiamo", "avete", "hanno", "sono", "sei", "è", "siamo", "siete", "era", "ero", "eri", "eravamo",
+    "avevo", "avevi", "aveva", "avevamo"]);
+  const PART = /^(\p{L}{2,}(ato|ata|ati|ate|uto|uta|uti|ute|ito|ita|iti|ite)|(fatt|dett|pres|mess|vist|scritt|lett|chiest|rimast|success|stat|venut|mort|nat|piaciut)[oaie])$/u;
+  // in mezzo solo un avverbio o un pronome («ho già fatto», «mi è piaciuto»): «è una giornata» non è un passato
+  const IN_MEZZO = new Set(["già", "gia", "mai", "appena", "ancora", "anche", "poi", "sempre", "ci", "ne", "lo", "la", "li", "le", "gli", "mi", "ti", "si", "vi", "l'"]);
+  for (let k = 0; k < w.length; k++) {
+    if (!AUS.has(w[k])) continue;
+    if (PART.test(w[k + 1] ?? "") || (IN_MEZZO.has(w[k + 1] ?? "") && PART.test(w[k + 2] ?? ""))) return true;
+  }
+  return false;
 }
 
 async function bancoVettore(testo: string): Promise<string | null> {
@@ -182,9 +225,10 @@ function bancoPrima(scelti: { m: any }[]): BancoPrima | null {
 }
 
 type BancoCand = { tipo: string; id: number; testo: string; categoria: string | null; data: Date; sem: number; lex: number; tempo: boolean;
-  usi: number; att: number; via: string };
+  usi: number; att: number; via: string; pesoParole?: number };
 
-async function bancoDelTurno(frase: string, prima: BancoPrima | null, quando: Date = new Date(), diagnosi = false): Promise<BancoTurno> {
+async function bancoDelTurno(frase: string, prima: BancoPrima | null, quando: Date = new Date(), diagnosi = false, regole = "9.3"): Promise<BancoTurno> {
+  const nuove = regole !== "9.2";   // le prove gratis confrontano le regole vecchie e nuove sulle stesse frasi
   const t0 = Date.now();
   const oggi = new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Rome" }).format(quando);   // AAAA-MM-GG
   const mezzanotte = bancoMezzanotte(quando);
@@ -196,11 +240,12 @@ async function bancoDelTurno(frase: string, prima: BancoPrima | null, quando: Da
   const indizi = conPrima ? [frase, `${frase}\n(prima: ${bancoTaglia(prima!.signore, 200)} / ${bancoTaglia(prima!.jarvis, 200)})`] : [frase];
   const proprie = bancoParole(frase);
   const parole = proprie.length < 2 && conPrima ? bancoParole(`${frase} ${prima!.signore}`) : proprie;
-  const finestra = bancoFinestra(frase, quando);
+  const finestra = nuove ? (bancoCercaPassato(frase) ? bancoFinestra(frase, quando) : null) : bancoFinestraV92(frase, quando);
   // fase 1, tutto insieme: il nucleo, i vettori degli indizi e quanto sono rare le parole nella memoria
   const [nucleo, vettoriTutti, df] = await Promise.all([nucleoP, Promise.all(indizi.map((t) => bancoVettore(t))),
     parole.length ? bancoSql`select w, (select count(*) from public.jarvis_memoria m
-      where to_tsvector('italian', m.fatto) @@ to_tsquery('italian', w))::int as df from unnest(${parole}::text[]) as w` : Promise.resolve([] as any[])]);
+      where to_tsvector('italian', m.fatto) @@ to_tsquery('italian', w))::int as df,
+      (select count(*) from public.jarvis_memoria)::int as n from unnest(${parole}::text[]) as w` : Promise.resolve([] as any[])]);
   const idNucleo = new Set<number>(nucleo.map((r: any) => Number(r.id)));
   const vettori = vettoriTutti.filter((v): v is string => !!v);
   const v0 = vettori[0] ?? null;
@@ -225,20 +270,29 @@ async function bancoDelTurno(frase: string, prima: BancoPrima | null, quando: Da
   // 2) parole e nomi (ricerca per parole, italiano): solo le parole rare nella memoria, come fa l'IDF della ricerca classica
   const paroleBuone = df.filter((r: any) => Number(r.df) <= BANCO_DF_MAX).map((r: any) => String(r.w));
   const tsq = paroleBuone.join(" | ");
+  // EFFETTO VENTAGLIO (fan effect, Anderson 1974; ACT-R: S = S_max − ln fan): una parola che sta in tanti ricordi spinge poco ciascuno.
+  // Peso da 0 a 1: ln(N/df) / ln(N) («Dondi», in 1 fatto, pesa 1; «casa», in 20, circa la metà).
+  const pesoParola = new Map<string, number>(df.map((r: any) => {
+    const n = Math.max(2, Number(r.n) || 2), d = Math.min(n, Math.max(1, Number(r.df) || 1));
+    return [String(r.w), Math.log(n / d) / Math.log(n)];
+  }));
+  const quali = (col: any) => bancoSql`array(select w from unnest(${paroleBuone}::text[]) as w where to_tsvector('italian', ${col}) @@ to_tsquery('italian', w))`;
   const perParole = tsq ? bancoSql`
     with p as (select to_tsquery('italian', ${tsq}) as tq)
     (select 'fatto' as tipo, m.id, m.fatto as testo, m.categoria, m.creata as data, ${simDi(bancoSql`m.vettore_g`)} as sem,
-            ts_rank(to_tsvector('italian', m.fatto), p.tq) as lex
+            ts_rank(to_tsvector('italian', m.fatto), p.tq) as lex, ${quali(bancoSql`m.fatto`)} as quali
        from public.jarvis_memoria m, p
       where to_tsvector('italian', m.fatto) @@ p.tq and m.creata < ${q} and (m.scade is null or m.scade >= ${oggi}::date)
       order by lex desc limit 15)
     union all
-    (select 'episodio', e.id, e.riassunto, null, e.fine, ${simDi(bancoSql`e.vettore_g`)}, ts_rank(to_tsvector('italian', e.riassunto), p.tq)
+    (select 'episodio', e.id, e.riassunto, null, e.fine, ${simDi(bancoSql`e.vettore_g`)}, ts_rank(to_tsvector('italian', e.riassunto), p.tq),
+            ${quali(bancoSql`e.riassunto`)}
        from public.jarvis_episodi e, p
       where to_tsvector('italian', e.riassunto) @@ p.tq and e.riservato is null and coalesce(e.banale, false) = false and e.fine < ${q}
       order by 7 desc limit 8)
     union all
-    (select 'ricordo', r.id, r.testo, r.tipo, coalesce(r.quando, r.creato), ${simDi(bancoSql`r.vettore_g`)}, ts_rank(to_tsvector('italian', r.testo), p.tq)
+    (select 'ricordo', r.id, r.testo, r.tipo, coalesce(r.quando, r.creato), ${simDi(bancoSql`r.vettore_g`)}, ts_rank(to_tsvector('italian', r.testo), p.tq),
+            ${quali(bancoSql`r.testo`)}
        from public.jarvis_ricordi r, p
       where to_tsvector('italian', r.testo) @@ p.tq and r.creato < ${q}
       order by 7 desc limit 8)` : Promise.resolve([] as any[]);
@@ -272,6 +326,7 @@ async function bancoDelTurno(frase: string, prima: BancoPrima | null, quando: Da
       data: new Date(r.data), sem: 0, lex: 0, tempo: false, usi: 0, att: 0, via: "" };
     c.sem = Math.max(c.sem, Number(r.sem) || 0);
     if (r.lex !== undefined) c.lex = Math.max(c.lex, Number(r.lex) || 0);
+    if (Array.isArray(r.quali)) c.pesoParole = Math.max(c.pesoParole ?? 0, ...r.quali.map((w: string) => pesoParola.get(String(w)) ?? 0));
     if (via === "tempo") c.tempo = true;
     if (!c.via.includes(via)) c.via = c.via ? `${c.via}+${via}` : via;
     cand.set(k, c);
@@ -290,7 +345,9 @@ async function bancoDelTurno(frase: string, prima: BancoPrima | null, quando: Da
   const tempoMs = quando.getTime();
   for (const c of cand.values()) {
     const ore = Math.max(0, (tempoMs - c.data.getTime()) / 3_600_000);
-    c.att = c.sem + (c.lex > 0 ? BANCO_PESO_PAROLE : 0) + BANCO_PESO_RECENZA * Math.exp(-ore / BANCO_ORE_RECENTI)
+    const spintaParole = !nuove ? (c.lex > 0 ? BANCO_PESO_PAROLE : 0)
+      : c.sem >= BANCO_SEM_AIUTO ? BANCO_PESO_PAROLE * (c.pesoParole ?? (c.lex > 0 ? 1 : 0)) : 0;
+    c.att = c.sem + spintaParole + BANCO_PESO_RECENZA * Math.exp(-ore / BANCO_ORE_RECENTI)
       + BANCO_PESO_USO * Math.log1p(c.usi) / Math.log1p(maxUsi) + (c.tempo ? BANCO_PESO_TEMPO : 0);
   }
 
@@ -317,6 +374,7 @@ async function bancoDelTurno(frase: string, prima: BancoPrima | null, quando: Da
   let sempre = 0;
   for (const c of tutti) {
     if (sempre >= 6 || c.tipo !== "fatto" || c.categoria === "jarvis" || tempoMs - c.data.getTime() >= BANCO_ORE_SEMPRE * 3_600_000) continue;
+    if (nuove && c.sem < BANCO_SEM_FRESCO) continue;   // v9.3: fresco non vuol dire pertinente
     const n = fatti.length; entra(c); if (fatti.length > n) sempre++;
   }
   for (const c of tutti) {
@@ -360,8 +418,9 @@ async function bancoDelTurno(frase: string, prima: BancoPrima | null, quando: Da
     episodi: testoEpisodi,
     conti: { banco_fatti: fatti.length, banco_episodi: episodi.length, banco_legati: legati, banco_parole: paroleBuone.length,
       banco_tempo: finestra ? 1 : 0, banco_forte: forte ? 1 : 0, banco_indizi: vettori.length, banco_ms: Date.now() - t0 },
-    ...(diagnosi ? { candidati: tutti.slice(0, 25).map((c) => ({ tipo: c.tipo, id: c.id, cat: c.categoria, via: c.via,
-      sem: +c.sem.toFixed(3), att: +c.att.toFixed(3), dentro: dentro.has(`${c.tipo}:${c.id}`), testo: bancoTaglia(c.testo, 70) })),
+    ...(diagnosi ? { regole: nuove ? "9.3" : "9.2", candidati: tutti.slice(0, 25).map((c) => ({ tipo: c.tipo, id: c.id, cat: c.categoria, via: c.via,
+      sem: +c.sem.toFixed(3), att: +c.att.toFixed(3), peso_parole: c.pesoParole === undefined ? null : +c.pesoParole.toFixed(2),
+      ore: +((tempoMs - c.data.getTime()) / 3_600_000).toFixed(1), dentro: dentro.has(`${c.tipo}:${c.id}`), testo: bancoTaglia(c.testo, 70) })),
       parole: paroleBuone, finestra: finestra ? [finestra.da.toISOString(), finestra.a.toISOString()] : null } : {}),
   } as BancoTurno;
 }
@@ -7739,7 +7798,7 @@ Deno.serve(async (req) => {
       const msgs: any[] = Array.isArray(corpo.messaggi) ? corpo.messaggi : [];
       const frase = String([...msgs].reverse().find((m) => m?.role === "user")?.content ?? "").trim();
       const quandoP = Number.isFinite(Number(corpo.prova_quando)) && Number(corpo.prova_quando) > 0 ? new Date(Number(corpo.prova_quando)) : new Date();
-      return json(await bancoDelTurno(frase, bancoPrima(msgs.map((m) => ({ m }))), quandoP, true));
+      return json(await bancoDelTurno(frase, bancoPrima(msgs.map((m) => ({ m }))), quandoP, true, corpo.banco_regole === "9.2" ? "9.2" : "9.3"));
     } catch (e) { return json({ errore: (e as Error).message }, 500); }
   }
   if (typeof corpo?.voce === "string") return await voceTts(corpo.voce, corpo.id_voce, corpo.flusso === true, corpo.prima);   // una frase da dire con la voce di JARVIS
