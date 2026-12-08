@@ -89,7 +89,7 @@ const cloneFinto = (nome: string, i: Record<string, any>) =>
 // 2. SELEZIONE a capacità limitata: entra chi supera la soglia, dal più attivo, finché c'è posto (tetto in caratteri, non in
 //    numero di ricordi). Le cose dette nelle ultime 3 ore ci sono sempre. Le opinioni di JARVIS solo se richiamate forte o
 //    legate a un ricordo forte. Se niente è richiamato forte, la riga «non so» manda agli strumenti invece di inventare.
-// Con «quando» (prove) il banco vede solo la memoria che c'era in quel momento.
+// Con «quando» (prove) il banco vede solo la memoria che c'era in quel momento (episodi già finiti, fatti già salvati).
 const bancoSql = postgres(Deno.env.get("SUPABASE_DB_URL")!, { prepare: false, max: 3 });
 const BANCO_CATEGORIE_NUCLEO = ["profilo", "persone", "casa", "lessico"];
 const BANCO_DIM = 768;
@@ -215,7 +215,7 @@ async function bancoDelTurno(frase: string, prima: BancoPrima | null, quando: Da
     union all
     (select 'episodio', e.id, e.riassunto, null, e.fine, 1 - (e.vettore_g <=> ${v}::extensions.vector)
        from public.jarvis_episodi e
-      where e.vettore_g is not null and e.riservato is null and coalesce(e.banale, false) = false and e.inizio < ${q}
+      where e.vettore_g is not null and e.riservato is null and coalesce(e.banale, false) = false and e.fine < ${q}
       order by e.vettore_g <=> ${v}::extensions.vector limit 15)
     union all
     (select 'ricordo', r.id, r.testo, r.tipo, coalesce(r.quando, r.creato), 1 - (r.vettore_g <=> ${v}::extensions.vector)
@@ -235,7 +235,7 @@ async function bancoDelTurno(frase: string, prima: BancoPrima | null, quando: Da
     union all
     (select 'episodio', e.id, e.riassunto, null, e.fine, ${simDi(bancoSql`e.vettore_g`)}, ts_rank(to_tsvector('italian', e.riassunto), p.tq)
        from public.jarvis_episodi e, p
-      where to_tsvector('italian', e.riassunto) @@ p.tq and e.riservato is null and coalesce(e.banale, false) = false and e.inizio < ${q}
+      where to_tsvector('italian', e.riassunto) @@ p.tq and e.riservato is null and coalesce(e.banale, false) = false and e.fine < ${q}
       order by 7 desc limit 8)
     union all
     (select 'ricordo', r.id, r.testo, r.tipo, coalesce(r.quando, r.creato), ${simDi(bancoSql`r.vettore_g`)}, ts_rank(to_tsvector('italian', r.testo), p.tq)
@@ -252,7 +252,7 @@ async function bancoDelTurno(frase: string, prima: BancoPrima | null, quando: Da
   const perTempo = finestra ? bancoSql`
     (select 'episodio' as tipo, e.id, e.riassunto as testo, null as categoria, e.fine as data, ${simDi(bancoSql`e.vettore_g`)} as sem
        from public.jarvis_episodi e
-      where e.fine >= ${finestra.da.toISOString()} and e.inizio < ${finestra.a.toISOString()} and e.inizio < ${q}
+      where e.fine >= ${finestra.da.toISOString()} and e.inizio < ${finestra.a.toISOString()} and e.fine < ${q}
         and e.riservato is null and coalesce(e.banale, false) = false
       order by e.fine desc limit 4)
     union all
