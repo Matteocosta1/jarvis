@@ -438,13 +438,14 @@ final class Strumenti {
         // 5 dic · FOTO nella tab alta (il signore, 04:13–05:06), ma solo quando la chiede lui (06:20: «cerca la foto coi graffiti,
         // aprimela nella tab; non che ogni foto che cerco me la apre per forza»): se la frase dice «tab» vanno lì, il primo grande;
         // se no si ricordano, per «mettila nella tab». Tutte, così «+N» e il visore arrivano anche alle altre
+        // 14.0 (25), 8 dic (il signore, 02:11: «la tab è dinamica e si aggiorna con i nuovi risultati»): se la voce FOTO è già sullo
+        // schermo, la ricerca nuova prende il suo posto; e ogni ricerca resta tra le ultime, da rimettere («quella di prima»)
         if !esito.trovate.isEmpty {
             let tutte = esito.trovate.prefix(60).map { MediaFilo(id: $0, secondi: esito.durate[$0]) }
-            if Strumenti.vuoleLaTab(fraseInCorso) {
-                Filo.condiviso.mostraMedia(Array(tutte), totale: esito.trovate.count, video: video)
-            } else {
-                Filo.condiviso.ricordaFoto(Array(tutte), totale: esito.trovate.count, video: video)
-            }
+            let filo = Filo.condiviso
+            let aggiorna = filo.fotoNellaTab
+            filo.ricordaFoto(Array(tutte), totale: esito.trovate.count, video: video, etichetta: fraseInCorso)
+            if Strumenti.vuoleLaTab(fraseInCorso) || aggiorna { filo.mettiFotoNellaTab() }
         }
         var out: [String: Any] = ["trovate": esito.trovate.count, "foto": esito.righe, "esaminate": esito.esaminate,
                                   "nota_per_te": video > 0 ? "\(foto) foto e \(video) video, già sullo schermo del signore" : "le foto trovate sono già sullo schermo del signore"]

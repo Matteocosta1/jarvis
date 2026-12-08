@@ -2978,8 +2978,18 @@ final class Jarvis: NSObject, ObservableObject {
         for n in nuove where !tutte.contains(where: { $0.id == n.id }) { tutte.append(n) }
         messaggi[i].immagini = Array(tutte.prefix(40))
         salva()
-        // 14.0 (23) (il signore, 18:38: «me le metti sulla TAB»): le immagini del web e di Discogs pronte per la tab, come le foto
-        Filo.condiviso.ricordaImmagini(tutte, nellaTab: Strumenti.vuoleLaTab(strumenti.fraseInCorso))
+        // 14.0 (23) (il signore, 18:38: «me le metti sulla TAB»): le immagini del web e di Discogs pronte per la tab, come le foto.
+        // 14.0 (25), 8 dic (il signore, 02:11: «una ricerca di immagini apre la tab da sola, ok»): quelle di una ricerca sul web vanno
+        // subito nella tab; Discogs, il meteo, i ricordi, Instagram e Shazam solo se la frase dice «tab»
+        let frase = strumenti.fraseInCorso
+        let nonRicerca: Set<String> = ["Discogs", "Apple Meteo", "Seconda memoria", "Cronologia delle foto", "Instagram @kingrusto", "Shazam",
+                                       "Le sue foto"]
+        let dalWeb = tutte.filter { $0.locale == nil && !nonRicerca.contains($0.fonte ?? "") }
+        if !dalWeb.isEmpty {
+            Filo.condiviso.ricordaImmagini(dalWeb, nellaTab: true, etichetta: frase)
+        } else {
+            Filo.condiviso.ricordaImmagini(tutte, nellaTab: Strumenti.vuoleLaTab(frase), etichetta: frase)
+        }
     }
 
     /// Prima di ascoltare la musica: finisce di dire la frase in corso («Ascolto.») e poi tace.

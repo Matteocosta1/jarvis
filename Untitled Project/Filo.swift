@@ -226,7 +226,7 @@ final class Filo: ObservableObject {
     /// La riga per il cervello (dentro [Schermo]): il filo dal più recente, coi generi.
     func perCervello() -> String? {
         let v = Array(vive.prefix(8))
-        guard !v.isEmpty else { return nil }
+        guard !v.isEmpty else { return ricercheDette }                  // 14.0 (25): le ricerche di foto da rimettere
         let righe = v.enumerated().map { i, r -> String in
             if r.tipo == "persona" { return "\(i + 1). \(r.detto) (persona, \(r.genere == "f" ? "lei" : "lui"))" }
             let nomi = r.nomi.map { "\($0) \(Filo.generi[$0] ?? "m")" }.joined(separator: ", ")
@@ -240,6 +240,7 @@ final class Filo: ObservableObject {
             }
             riga += " ‖ FILO sullo schermo: " + schede.joined(separator: "; ")
         }
+        if let r = ricercheDette { riga += " ‖ " + r }
         return riga
     }
 
@@ -271,6 +272,10 @@ final class Filo: ObservableObject {
 
     /// 20 nov (il signore: «OK», l'elenco che sparisce): una notifica resta in base a quante voci ha l'argomento. Un dato solo
     /// 2,8 s come sempre; ogni voce in più di un elenco (o impegno dell'agenda) altri 0,9 s, fino a 20 s (20 voci ≈ 19,9 s; 23 nov: prima 14 s, con 12 voci al massimo).
+    /// 14.0 (25), 8 dic (il signore, 02:11: «non deve stringersi e deve stare qualche secondo in più, almeno 5»): le foto nella tab
+    /// restano almeno 6 secondi dopo l'ultima parola di JARVIS, e restano grandi fino a quando spariscono («fissala» le tiene).
+    static let durataFoto: TimeInterval = 6
+
     static func durata(_ a: ArgomentoFilo) -> TimeInterval {
         guard a.nome != "Piano" else { return durataNotifica }           // il piano ha le sue regole (resta mentre lavora, finito 5 s)
         // 5 dic (scelta del signore, 05:06: «un giro del video»): le foto e i video come un elenco (0,9 s per miniatura); se il primo
@@ -278,7 +283,7 @@ final class Filo: ObservableObject {
         if let r = a.righe.first(where: { !$0.media.isEmpty }) {
             let miniature: TimeInterval = durataNotifica + 0.9 * Double(max(0, min(r.media.count, 4) - 1))
             let giro: TimeInterval = r.media.first?.secondi.map { min(15, $0 + 1.2) } ?? 0
-            return min(max(miniature, giro), 20)
+            return min(max(miniature, giro, Filo.durataFoto), 20)     // 14.0 (25): le foto si guardano, almeno 6 s
         }
         let n: Int = a.righe.reduce(0) { (somma: Int, r: RigaFilo) -> Int in
             let voci: Int = a.nome == "Agenda" ? r.riga.components(separatedBy: " · ").count : Filo.voci(r.riga).count
@@ -361,34 +366,34 @@ final class Filo: ObservableObject {
 
     /// 5 dic · FOTO nella tab (il signore, 04:13–05:06): le foto e i video che JARVIS ha trovato o guardato nel rullino. L'argomento
     /// FOTO con la riga di cosa sono, il primo grande e gli altri sotto; la cosa entra nel filo («fissala», «toglila»).
+    /// 14.0 (25), 8 dic (il signore, 02:11: «non si capisce più cosa si sta guardando», due voci FOTO e IMMAGINI insieme): una voce
+    /// sola, FOTO, per il rullino e per il web. La ricerca nuova prende il suo posto; la riga dice da dove vengono.
     func mostraMedia(_ media: [MediaFilo], totale: Int, video: Int) {
         guard let primo = media.first else { return }
         ultimeFoto = (media, totale, video)
         fotoUltimaParola = true
         let n = max(totale, media.count)
-        // 14.0 (23): le immagini del web e di Discogs hanno il loro argomento, IMMAGINI, accanto a FOTO (il rullino)
+        let riga: String
         if primo.web != nil {
             let titolo = (primo.web?.titolo ?? "").trimmingCharacters(in: .whitespacesAndNewlines)
-            let riga = n > 1 ? "\(n) immagini" : (titolo.isEmpty ? "Immagine" : String(titolo.prefix(60)))
-            metti(CosaFilo(chiave: Filo.chiaveWeb, tipo: "lista", nomi: ["immagini", "immagine", "foto"], titolo: "Immagini", riga: riga,
-                           detto: "le immagini"))
-            mostra(Filo.chiaveWeb, titolo: "Immagini", riga: riga, sezione: nil, media: media, totale: n)
-            return
-        }
-        let foto = max(0, n - video)
-        let riga: String
-        if n == 1 {
-            riga = (primo.secondi == nil ? "Foto" : "Video") + (FiloMedia.quando(primo.id).map { " · " + $0 } ?? "")
-        } else if video == 0 {
-            riga = "\(n) foto"
-        } else if foto == 0 {
-            riga = "\(n) video"
+            riga = n > 1 ? "\(n) immagini dal web" : (titolo.isEmpty ? "Immagine dal web" : String(titolo.prefix(60)))
         } else {
-            riga = "\(foto) foto e \(video) video"
+            let foto = max(0, n - video)
+            if n == 1 {
+                riga = (primo.secondi == nil ? "Foto" : "Video") + (FiloMedia.quando(primo.id).map { " · " + $0 } ?? "")
+            } else if video == 0 {
+                riga = "\(n) foto"
+            } else if foto == 0 {
+                riga = "\(n) video"
+            } else {
+                riga = "\(foto) foto e \(video) video"
+            }
         }
-        metti(CosaFilo(chiave: Filo.chiaveRullino, tipo: "lista", nomi: ["foto", "video"], titolo: "Foto", riga: riga, detto: "le foto",
-                       sezione: "Foto"))
-        mostra(Filo.chiaveRullino, titolo: "Foto", riga: riga, sezione: "Foto", media: media, totale: n)
+        // la sezione FOTO (il tocco sulla testata la apre) solo per il rullino; per il web niente sezione: l'argomento è «Foto» lo stesso
+        let sezione: String? = primo.web == nil ? "Foto" : nil
+        metti(CosaFilo(chiave: Filo.chiaveFoto, tipo: "lista", nomi: ["foto", "immagini", "immagine", "video"], titolo: "Foto", riga: riga,
+                       detto: "le foto", sezione: sezione))
+        mostra(Filo.chiaveFoto, titolo: "Foto", riga: riga, sezione: sezione, media: media, totale: n)
     }
 
     /// Le foto sono l'ultima cosa arrivata: «aprila», «la seconda» (senza «foto») valgono per loro finché lui non chiede altro a JARVIS.
@@ -398,11 +403,55 @@ final class Filo: ObservableObject {
     /// Una domanda nuova parte verso il cervello: da qui «aprila» e «la seconda» possono voler dire altro.
     func nuovaRichiesta() { fotoUltimaParola = false }
 
-    /// L'ultima ricerca nel rullino: le foto si ricordano, nella tab vanno solo se lui la chiede.
-    func ricordaFoto(_ media: [MediaFilo], totale: Int, video: Int) {
-        guard !media.isEmpty else { return }
-        ultimeFoto = (media, totale, video)
+    /// 14.0 (25), 8 dic (il signore, 02:11: «se gli dico "aspetta, mostrami di nuovo quello di prima che hai messo in tab" lui lo
+    /// rimette: la tab deve essere una ricerca visiva visualizzabile»): le ultime ricerche di foto, del web e del rullino, dalla più
+    /// vecchia all'ultima, con la frase che le ha chieste. La tab mostra l'ultima; «quella di prima» si rimette (regia foto_tab con
+    /// «indietro»). Chiusa la tab, restano.
+    nonisolated struct RicercaFoto: Sendable {
+        let etichetta: String
+        let media: [MediaFilo]
+        let totale: Int
+        let video: Int
+        var web: Bool { media.first?.web != nil }
     }
+    private(set) var ricerche: [RicercaFoto] = []
+
+    /// Una ricerca nuova (rullino o web): si ricorda in cima alle altre. Nella tab va con `mettiFotoNellaTab`.
+    func ricordaFoto(_ media: [MediaFilo], totale: Int, video: Int, etichetta: String = "") {
+        guard let primo = media.first else { return }
+        ultimeFoto = (media, totale, video)
+        let e = etichetta.trimmingCharacters(in: .whitespacesAndNewlines)
+        let nuova = RicercaFoto(etichetta: String(e.prefix(80)), media: media, totale: totale, video: video)
+        // la stessa ricerca che cresce (altre immagini nella stessa risposta) prende il posto dell'ultima, non ne aggiunge una
+        if let ultima = ricerche.last, ultima.media.first?.id == primo.id { ricerche[ricerche.count - 1] = nuova; return }
+        ricerche.append(nuova)
+        if ricerche.count > 6 { ricerche.removeFirst(ricerche.count - 6) }
+    }
+
+    /// Rimette nella tab la ricerca di `indietro` volte prima (0: l'ultima, 1: quella di prima…). Falso se non c'è.
+    @discardableResult
+    func mostraRicerca(indietro: Int) -> Bool {
+        let i = ricerche.count - 1 - max(0, indietro)
+        guard ricerche.indices.contains(i) else { return false }
+        let r = ricerche[i]
+        mostraMedia(r.media, totale: r.totale, video: r.video)
+        return true
+    }
+
+    /// Per il cervello: le ricerche che si possono rimettere nella tab, dall'ultima.
+    var ricercheDette: String? {
+        guard ricerche.count > 1 else { return nil }
+        let righe = ricerche.reversed().enumerated().map { k, r -> String in
+            let fonte = r.web ? "web" : "rullino"
+            let cosa = r.etichetta.isEmpty ? "senza frase" : "«\(r.etichetta)»"
+            return "\(k) \(cosa) (\(fonte), \(max(r.totale, r.media.count)))"
+        }
+        return "RICERCHE FOTO (0 è quella nella tab; foto_tab con valori {\"indietro\":\"N\"} rimette la N): " + righe.joined(separator: " · ")
+    }
+
+    /// La voce FOTO adesso sullo schermo: una ricerca nuova la aggiorna (il signore, 02:11: «la tab è dinamica e si aggiorna con i
+    /// nuovi risultati»).
+    var fotoNellaTab: Bool { visti.contains { $0.righe.contains { $0.id == Filo.chiaveFoto } } }
 
     /// 14.0 (24), 7 dic (il signore, 22:14: «se dalla tab apro una foto a tutto schermo e gli dico chiudi la tab e chiudi le foto,
     /// chiudi tutto, deve chiudere anche quella»): il visore nasce dalla tab. Quando la tab va via per un comando (a voce, dalla regia)
@@ -411,19 +460,18 @@ final class Filo: ObservableObject {
         if visore != nil { visore = nil }
     }
 
-    /// Le righe della tab con le foto del rullino e con le immagini del web.
-    static let chiaveRullino = "foto:rullino"
-    static let chiaveWeb = "foto:web"
+    /// La riga della tab con le foto: una sola, per il rullino e per il web (14.0 (25)).
+    static let chiaveFoto = "foto:ricerca"
 
     /// 14.0 (23), 7 dic (il signore, 18:38: «me le metti sulla TAB» dopo «trovami i treni dipinti»): le immagini arrivate sotto la
-    /// risposta (web, Discogs) si ricordano come le foto del rullino: vince l'ultima ricerca, quale che sia. Nella tab vanno quando lui
-    /// la chiede (`nellaTab`: la frase dice «tab»), se no con «mettile nella tab» o regia foto_tab. Le foto del rullino (`locale`)
-    /// no: quelle le ricorda già foto_cerca, coi video.
-    func ricordaImmagini(_ immagini: [Immagine], nellaTab: Bool) {
+    /// risposta si ricordano come le foto del rullino. 14.0 (25), 8 dic (il signore, 02:11: «una ricerca di immagini apre la tab da
+    /// sola, ok»): `nellaTab` le porta subito nella tab. Le foto del rullino (`locale`) no: quelle le ricorda già foto_cerca, coi video.
+    func ricordaImmagini(_ immagini: [Immagine], nellaTab: Bool, etichetta: String) {
         let media = immagini.filter { $0.locale == nil && ($0.grande ?? $0.miniatura) != nil }
             .prefix(60).map { MediaFilo(id: $0.id, secondi: nil, web: $0) }
         guard !media.isEmpty else { return }
-        if nellaTab { mostraMedia(Array(media), totale: media.count, video: 0) } else { ricordaFoto(Array(media), totale: media.count, video: 0) }
+        ricordaFoto(media, totale: media.count, video: 0, etichetta: etichetta)
+        if nellaTab { mettiFotoNellaTab() }
     }
 
     /// 14.0 (23), 7 dic (il signore, 18:38: «chiudi la tab e chiudi le foto» → «le foto non erano aperte», mentre le vedeva): quello
@@ -434,14 +482,13 @@ final class Filo: ObservableObject {
             visore = nil
             return "chiuso il visore delle foto a tutto schermo"
         }
-        let chiavi = [Filo.chiaveRullino, Filo.chiaveWeb]
-        let conFoto = argomenti.filter { a in a.righe.contains { chiavi.contains($0.id) } }
+        let conFoto = argomenti.filter { a in a.righe.contains { $0.id == Filo.chiaveFoto } }
         guard !conFoto.isEmpty else { return nil }
         let viste = conFoto.contains { !$0.nascosto }
         let ora = Date()
         let appena = conFoto.contains { a in a.nascostoAlle.map { quando in ora.timeIntervalSince(quando) < 15 } ?? false }
         guard viste || appena else { return nil }
-        for c in chiavi { togli(c) }
+        togli(Filo.chiaveFoto)
         return viste ? "tolte dalla tab le foto che si vedevano" : "le foto erano nella tab, andata via con lei: tolte anche dal richiamo"
     }
 
@@ -726,6 +773,8 @@ final class Filo: ObservableObject {
             // 14 nov (il signore: «il saltello tra un'azione e l'altra, no»): durante la missione non si stringe, se no a ogni passo
             // si riaprirebbe (a missione finita riparte il conto)
             guard let self, !Task.isCancelled, !self.tocco, !self.voce, !Piano.condiviso.inCorso, !self.grandeDaLui else { return }
+            // 14.0 (25) (il signore, 02:11: «non deve stringersi»): con le foto sullo schermo la tab resta grande finché non sparisce
+            guard !self.visti.contains(where: { a in a.righe.contains { !$0.media.isEmpty } }) else { return }
             let tra = Date().addingTimeInterval(0.6)
             let resta = self.richiamato || self.visti.contains { $0.fisso || ($0.scade ?? .distantFuture) > tra }
             guard resta else { return }
