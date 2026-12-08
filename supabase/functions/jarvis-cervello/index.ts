@@ -31,15 +31,20 @@ const db = createClient(Deno.env.get("SUPABASE_URL")!, Deno.env.get("SUPABASE_SE
 
 // ═══════════════ CLONE «jarvis-cervello» (8 dic 2026) ═══════════════
 // Copia esatta del cervello 316 per provare gli organi del cervello digitale senza toccare JARVIS. Il signore: «si fa su un clone».
-// Legge la stessa memoria di JARVIS ma NON scrive niente nel database (tranne i costi, segnati app.clone), non salva foto e non
-// segna l'uso dei ricordi; gli strumenti che scrivono o agiscono fuori (memoria, note, ricordi, diario, mail, GitHub…) fanno finta.
+// Legge la stessa memoria di JARVIS ma NON scrive niente nel database (tranne i costi, segnati app.clone e col modello «… (clone)»),
+// non salva foto e non segna l'uso dei ricordi; gli strumenti che scrivono o agiscono fuori (memoria, note, ricordi, diario, mail,
+// GitHub…) fanno finta.
 // Si parla al clone con la chiave interna (x-chiave-interna). Differenza vera rispetto alla 316: il blocco [Memoria:] del turno
 // e le [Conversazioni precedenti:] li prepara l'ORGANO 1, il banco (sotto, v9.4: v9.3 più la cornice). Il nucleo in testa resta quello di sempre.
 // Prove: «solo_banco» dà il banco senza chiamare il modello (gratis; «banco_regole»: "9.2" per confrontare con le regole vecchie);
 // «prova_quando» (ms) fa rispondere all'ora vera della frase.
 const CLONE = "jarvis-cervello";
 function segnaClone(righe: any) {
-  const una = (r: any) => ({ ...r, app: { ...(r?.app && typeof r.app === "object" ? r.app : {}), clone: CLONE } });
+  // 8 dic (il signore: «sì»): anche il nome del modello porta «(clone)». Il riscaldo della cache di JARVIS guarda l'ultima chiamata
+  // Sonnet nei costi: con il nome uguale scambiava le chiamate del clone (cache diversa) per le sue e saltava il riscaldo. Nei Costi
+  // il prezzo resta giusto: il listino si sceglie da «sonnet»/«haiku» dentro il nome.
+  const una = (r: any) => ({ ...r, ...(typeof r?.modello === "string" && !r.modello.endsWith(" (clone)") ? { modello: `${r.modello} (clone)` } : {}),
+    app: { ...(r?.app && typeof r.app === "object" ? r.app : {}), clone: CLONE } });
   return Array.isArray(righe) ? righe.map(una) : una(righe);
 }
 {
