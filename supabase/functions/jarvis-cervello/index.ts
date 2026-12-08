@@ -321,6 +321,9 @@ async function bancoDelTurno(frase: string, prima: BancoPrima | null, quando: Da
   }
   for (const c of tutti) {
     if (c.att < (c.categoria === "jarvis" ? BANCO_SOGLIA_OPINIONI : BANCO_SOGLIA)) continue;
+    // gli episodi sono lunghi: entrano solo se il significato c'è davvero (come la normalizzazione per lunghezza di BM25),
+    // tranne quando la frase nomina il loro momento («oggi», «ieri»…)
+    if (c.tipo === "episodio" && !c.tempo && (c.att < BANCO_FORTE || c.sem < 0.66)) continue;
     entra(c);
   }
   // CONTIGUITÀ: i fatti nati insieme a un ricordo forte (stessi 3 minuti, stesso argomento) tornano con lui
