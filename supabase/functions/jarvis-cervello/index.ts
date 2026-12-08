@@ -112,7 +112,10 @@ const BANCO_VUOTE = new Set(("il lo la i gli le un uno una di a da in con su per
   "piace piacciono piaciuto prendo prendi prende preso comprato comprare compro compra vado vai andato andata andare detto dire dico dice " +
   "messo mettere metto visto vedere vedo sentito pensato pensare penso avevo avevi aveva " +
   "dell nell sull dall all quest qual com cos però pero anzi pare cui dovrei parliamo spieghi spiegami parlavi cerca cercale cercami " +
-  "rispondi dimmelo raccontami tre quattro").split(" "));
+  "rispondi dimmelo raccontami tre quattro " +
+  // v9.3: verbi di tutti i giorni che nella memoria sono rari ma nella lingua no (non sono indizi specifici)
+  "tornato tornata tornati tornare torno torna uscito uscita uscire esco esce arrivato arrivata arrivare arrivo arriva partito partita " +
+  "entrato entrata rimasto rimasta restare resto resta stato stata stati andando venuto venuta venire vieni viene finito finita").split(" "));
 /// Le parole troppo comuni nella memoria (in più di 25 fatti, come «JARVIS») non distinguono niente: si lasciano al significato.
 const BANCO_DF_MAX = 25;
 /// v9.3 · Un indizio di parola o di tempo aiuta solo un ricordo già vicino per significato (in ACT-R la spinta va ai ricordi associati,
@@ -367,9 +370,12 @@ async function bancoDelTurno(frase: string, prima: BancoPrima | null, quando: Da
     const ore = Math.max(0, (tempoMs - c.data.getTime()) / 3_600_000);
     // v9.3: la spinta va da metà (parola in tanti ricordi) a piena (parola in uno o due ricordi, come un nome: «meringhe»);
     // serve un significato vicino, un po' meno vicino se la parola è rarissima (indizio specifico, come nella mente)
+    // spinta da 0,02 + 0,06·w² (parola comune ≈ 0,04; parola in un solo ricordo, come un nome, 0,08) e soglia di significato
+    // che scende con continuità da 0,65 a 0,60 per le parole rarissime (w da 0,7 a 1)
     const w = c.pesoParole ?? (c.lex > 0 ? 1 : 0);
+    const sogliaAiuto = BANCO_SEM_AIUTO - (BANCO_SEM_AIUTO - BANCO_SEM_AIUTO_RARA) * Math.min(1, Math.max(0, (w - 0.7) / 0.3));
     const spintaParole = !nuove ? (c.lex > 0 ? BANCO_PESO_PAROLE : 0)
-      : c.lex > 0 && c.sem >= (w >= 0.9 ? BANCO_SEM_AIUTO_RARA : BANCO_SEM_AIUTO) ? BANCO_PESO_PAROLE * (0.5 + 0.5 * w) : 0;
+      : c.lex > 0 && c.sem >= sogliaAiuto ? 0.02 + 0.06 * w * w : 0;
     c.att = c.sem + spintaParole + BANCO_PESO_RECENZA * Math.exp(-ore / BANCO_ORE_RECENTI)
       + BANCO_PESO_USO * Math.log1p(c.usi) / Math.log1p(maxUsi) + (c.tempo ? BANCO_PESO_TEMPO : 0);
   }
