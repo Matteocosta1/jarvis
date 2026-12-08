@@ -2820,9 +2820,9 @@ async function discogs(i: Record<string, any>) {
 
 // 8 dic (test delle 22:01, 00:47 e 01:02: tre volte su tre il modello ha messo «wholecar» nella ricerca dei 3D sui treni, anche con la
 // regola, e Google ha dato i modellini da stampare di MakerWorld; poi i template di Procreate): nelle ricerche sui graffiti il codice
-// esclude stampa 3D, template e clipart, con gli operatori di Google e togliendo dai risultati quelli che restano. Le istruzioni non cambiano.
+// toglie dai risultati stampa 3D, template e clipart. Le istruzioni non cambiano. (313: gli operatori «-stl -"3d print"…» nella query
+// facevano rispondere Serper con un errore e la ricerca finiva su Wikimedia: 01:43, «trovate 0», poi 3 foto d'archivio. Tolti.)
 const GRAFFITI = /graffit|writer|wholecar|whole car|top to bottom|end to end|trainwrit|wildstyle|throw.?up|bombing/i;
-const ESCLUSI_GRAFFITI = ' -stl -makerworld -printables -thingiverse -"3d print" -"3d model" -procreate -template -clipart -vector';
 const NON_GRAFFITI = /makerworld|printables|thingiverse|cults3d|\bstl\b|3d print|3d model|procreate|template|clipart|vector|freepik|shutterstock|dreamstime|vecteezy/i;
 function soloGraffiti(r: any, quante: number) {
   if (!Array.isArray(r?.__immagini)) return r;
@@ -2834,7 +2834,7 @@ function soloGraffiti(r: any, quante: number) {
 async function immagini(query: string, quante: number) {
   if (!query.trim()) return { errore: "manca cosa cercare" };
   if (GRAFFITI.test(query)) {
-    const r = await immaginiTutte(query + ESCLUSI_GRAFFITI, Math.max(quante, 20));
+    const r = await immaginiTutte(query, Math.max(quante, 20));
     return soloGraffiti(r, quante);
   }
   return await immaginiTutte(query, quante);
@@ -2846,7 +2846,7 @@ async function immaginiTutte(query: string, quante: number) {
     if (g.trovate || g.errore === undefined) return g;   // trovate, oppure davvero nessun risultato
     // Serper non risponde o crediti finiti: si passa alle altre fonti
   }
-  if (!BRAVE) return await immaginiLibere(query.replace(/ -("[^"]*"|\S+)/g, ""), quante);
+  if (!BRAVE) return await immaginiLibere(query, quante);
   const q = new URLSearchParams({ q: query, count: String(Math.max(quante, 10)), safesearch: "strict", search_lang: "it", country: "IT" });
   const r = await fetch(`https://api.search.brave.com/res/v1/images/search?${q}`, { headers: { Accept: "application/json", "X-Subscription-Token": BRAVE } });
   if (!r.ok) return { errore: `ricerca immagini non riuscita (${r.status})` };
