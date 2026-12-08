@@ -34,7 +34,7 @@ const db = createClient(Deno.env.get("SUPABASE_URL")!, Deno.env.get("SUPABASE_SE
 // Legge la stessa memoria di JARVIS ma NON scrive niente nel database (tranne i costi, segnati app.clone), non salva foto e non
 // segna l'uso dei ricordi; gli strumenti che scrivono o agiscono fuori (memoria, note, ricordi, diario, mail, GitHub…) fanno finta.
 // Si parla al clone con la chiave interna (x-chiave-interna). Differenza vera rispetto alla 316: il blocco [Memoria:] del turno
-// e le [Conversazioni precedenti:] li prepara l'ORGANO 1, il banco (sotto, v9.3). Il nucleo in testa resta quello di sempre.
+// e le [Conversazioni precedenti:] li prepara l'ORGANO 1, il banco (sotto, v9.4: v9.3 più la cornice). Il nucleo in testa resta quello di sempre.
 // Prove: «solo_banco» dà il banco senza chiamare il modello (gratis; «banco_regole»: "9.2" per confrontare con le regole vecchie);
 // «prova_quando» (ms) fa rispondere all'ora vera della frase.
 const CLONE = "jarvis-cervello";
@@ -102,6 +102,11 @@ const BANCO_PESO_PAROLE = 0.05, BANCO_PESO_RECENZA = 0.04, BANCO_PESO_USO = 0.01
 const BANCO_ORE_RECENTI = 48, BANCO_ORE_SEMPRE = 3, BANCO_CONTESTO_MIN = 10;
 const BANCO_CAR_FATTI = 3600, BANCO_MAX_FATTI = 14, BANCO_CAR_EPISODI = 1500, BANCO_MAX_EPISODI = 3;
 const BANCO_CAR_RICORDO = 400, BANCO_CAR_EPISODIO = 500;
+/// v9.4 · Pezzo 2 dell'organo 1: venire in mente non vuol dire dirlo. Una riga in testa ai ricordi richiamati (Shi e altri, ICML 2023:
+/// dire al modello di lasciar perdere il contesto che non serve riduce gli errori da distrazione). Le prove la spengono con
+/// «banco_cornice»: false, per confrontare.
+const BANCO_CORNICE = "(ricordi che questa frase ha richiamato, insieme alle conversazioni precedenti qui sotto: non tutti servono. " +
+  "Usane uno solo se serve davvero a quello che il signore dice o fa adesso; se non serve, lascialo dov'è)";
 const BANCO_VUOTE = new Set(("il lo la i gli le un uno una di a da in con su per tra fra e o ma se che chi cosa come quando dove perché perche " +
   "quale quali quanto quanti quanta quante non più piu anche ancora già gia poi allora quindi sono sei è era ho hai ha abbiamo avete hanno " +
   "mi ti si ci vi me te lui lei noi voi loro mio mia miei mie tuo tua tuoi tue suo sua suoi sue nostro nostra questo questa questi queste " +
@@ -8584,8 +8589,11 @@ Deno.serve(async (req) => {
           const coseVideo = notaVideo && fotoInsiemeN ? (notaVideo.match(/immagin[ei] \d/g) ?? []).length : 0;
           const misura = coseVideo ? misuraFotoVideo(coseVideo) : notaVideo ? MISURA_TURNO : fotoInsiemeN ? misuraFotoInsieme(fotoInsiemeN) : MISURA_TURNO;
           const bancoCr = await bancoP;   // CLONE: [Memoria:] = il banco
-          const contestoCr = contesto(dispositivo, bancoCr.righe, fatte, turno);
-          pezziTurno = { contesto: contestoCr.length, memoria: bancoCr.righe.join("\n").length, ...bancoCr.conti, episodi: episodiCr.length,
+          const righeBanco = corpo.banco_cornice !== false && ((bancoCr.conti.banco_fatti ?? 0) > 0 || (bancoCr.conti.banco_episodi ?? 0) > 0)
+            ? [BANCO_CORNICE, ...bancoCr.righe] : bancoCr.righe;   // v9.4: la cornice solo se c'è qualcosa da incorniciare
+          const contestoCr = contesto(dispositivo, righeBanco, fatte, turno);
+          pezziTurno = { contesto: contestoCr.length, memoria: righeBanco.join("\n").length, ...bancoCr.conti,
+            banco_cornice: righeBanco.length > bancoCr.righe.length ? 1 : 0, episodi: episodiCr.length,
             filo: testoFilo.length, altri: altriCr.length, aperto: apertoCr.length, gia_detto: giaCr.length, avvisi: avvisoCr.length,
             impegni: impegniCr.length, salute: notaSalute.length, meteo: meteoCr.length, notte: notteCr.length,
             note: (notaAccettata + notaAspetto + notaBriefing).length + (notaAdesso ? notaAdesso.length + 10 : 0), misura: briefingModo ? 0 : misura.length,
