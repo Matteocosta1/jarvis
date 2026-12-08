@@ -61,27 +61,36 @@ async function aGruppi<T, R>(xs: T[], n: number, f: (x: T) => Promise<R>): Promi
   return out;
 }
 
-/// Una richiesta a Haiku; un secondo tentativo solo se Anthropic è occupato o la rete cade (quelle risposte non si pagano).
+/// Una richiesta a Haiku. I modelli 5.5 ragionano da soli prima di scrivere (l'aveva già visto JARVIS, testoBreve): la prima notte di
+/// prova il ragionamento si è mangiato i 600 token d'uscita in 14 giudizi su 21 e il JSON non arrivava. Qui il ragionamento è spento
+/// (thinking «disabled», come JARVIS fa con Haiku); se il modello non lo accettasse, si riprova con lo sforzo «low» e più spazio.
+/// Un altro tentativo solo se Anthropic è occupato o la rete cade (quelle risposte non si pagano).
+let senzaSpegnere = false;
 async function giudica(testo: string): Promise<{ g: Giudizio | null; tin: number; tout: number; errore?: string }> {
   const chiave = Deno.env.get("ANTHROPIC_API_KEY") ?? "";
   if (!chiave) return { g: null, tin: 0, tout: 0, errore: "manca ANTHROPIC_API_KEY" };
-  for (let tentativo = 0; tentativo < 2; tentativo++) {
+  const messages = [{ role: "user", content: testo }];
+  for (let tentativo = 0; tentativo < 3; tentativo++) {
     try {
+      const corpo = senzaSpegnere
+        ? { model: MODELLO, max_tokens: 2000, system: SISTEMA, messages, output_config: { effort: "low" } }
+        : { model: MODELLO, max_tokens: 800, system: SISTEMA, messages, thinking: { type: "disabled" } };
       const r = await fetch("https://api.anthropic.com/v1/messages", {
         method: "POST", signal: AbortSignal.timeout(30_000),
         headers: { "content-type": "application/json", "x-api-key": chiave, "anthropic-version": "2023-06-01" },
-        body: JSON.stringify({ model: MODELLO, max_tokens: 600, system: SISTEMA, messages: [{ role: "user", content: testo }] }),
+        body: JSON.stringify(corpo),
       });
       const d: any = await r.json().catch(() => null);
-      if ((r.status === 429 || r.status >= 500) && tentativo === 0) { await new Promise((ok) => setTimeout(ok, 1500)); continue; }
+      if (r.status === 400 && !senzaSpegnere && /thinking/i.test(JSON.stringify(d))) { senzaSpegnere = true; continue; }
+      if ((r.status === 429 || r.status >= 500) && tentativo < 2) { await new Promise((ok) => setTimeout(ok, 1500)); continue; }
       if (!r.ok) return { g: null, tin: 0, tout: 0, errore: `haiku ${r.status} ${taglia(JSON.stringify(d), 200)}` };
       const tin = Number(d?.usage?.input_tokens) || 0, tout = Number(d?.usage?.output_tokens) || 0;
       const t = String(d?.content?.find((b: any) => b?.type === "text")?.text ?? "");
       const i = t.indexOf("{"), j = t.lastIndexOf("}");
-      if (i < 0 || j <= i) return { g: null, tin, tout, errore: "risposta senza JSON" };
+      if (i < 0 || j <= i) return { g: null, tin, tout, errore: d?.stop_reason === "max_tokens" ? "risposta tagliata" : "risposta senza JSON" };
       try { return { g: JSON.parse(t.slice(i, j + 1)) as Giudizio, tin, tout }; } catch { return { g: null, tin, tout, errore: "JSON non valido" }; }
     } catch (e) {
-      if (tentativo === 0) continue;
+      if (tentativo < 2) continue;
       return { g: null, tin: 0, tout: 0, errore: (e as Error).message };
     }
   }
