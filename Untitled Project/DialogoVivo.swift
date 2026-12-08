@@ -203,6 +203,10 @@ nonisolated enum FineFrase {
                                              "comunque", "però", "mentre", "oppure", "magari", "sono", "è", "ho", "hai", "abbiamo", "volevo",
                                              "vorrei", "devo", "dobbiamo", "questo", "questa", "quel", "quella", "mio", "mia", "tuo", "tua"]
 
+    /// 14.0 (28): i verbi della tab che col pronome attaccato sono un comando intero («fissala», «riducila», «ingrandiscila»,
+    /// «rimpiccioliscila»), anche quando la dettatura li scrive staccati («fissa la»).
+    static let verbiTab: Set<String> = ["fissa", "riduci", "ingrandisci", "rimpicciolisci"]
+
     /// Le parole di una frase, minuscole, senza punteggiatura (l'apostrofo resta: «c'è», «com'è»).
     static func parole(_ testo: String) -> [String] {
         testo.replacingOccurrences(of: "’", with: "'").lowercased()
@@ -244,6 +248,12 @@ nonisolated enum FineFrase {
                                           "quali", "c'è", "com'è", "dov'è"]
         let verbiFinali: Set<String> = ["sono", "è", "ho", "hai", "sei", "siamo", "c'è"]
         if interrogative.contains(prima), verbiFinali.contains(ultima), parole.count >= 2, parole.count <= 6, !basso.contains("?") { return 1.2 }
+
+        // 14.0 (28), 8 dic (video delle 06:41: «Fissa la» detto staccato non ha fatto niente, il signore l'ha ripetuto): la dettatura
+        // stacca il pronome («fissala» → «fissa la») e «la» in fondo sembrava una frase a metà. Un comando della tab col pronome
+        // staccato è già finito, anche balbettato («riduci, riduci la»): si risponde come a un comando
+        let nucleo: [String] = parole.enumerated().filter { $0.offset == 0 || parole[$0.offset - 1] != $0.element }.map(\.element)
+        if nucleo.count == 2, verbiTab.contains(nucleo[0]), ["la", "lo", "le", "li"].contains(nucleo[1]) { return 0.9 }
 
         // si è fermato a metà o sta pensando ad alta voce («…e», «…perché», «no, aspetta», «fammi pensare»)
         // «aspetta», «senti», «guarda» in fondo: sta per dire la cosa vera (non «mi senti», «lo guarda»)

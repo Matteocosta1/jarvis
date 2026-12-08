@@ -37,6 +37,8 @@ struct ProvaDialogo {
             ("Che ore sono?", 0.7), ("Perché?", 0.7), ("che ore sono", 1.2), ("Gli ho detto che", 2.4), ("ci sono ancora delle delle", 2.4),
             ("apri il meteo", 0.9), ("Jarvis, apri il meteo", 0.9), ("oggi sono stato a Bari", 1.8), ("fammi pensare", 2.4),
             ("ciao ciao", 1.2), ("piano piano", 1.2), ("No, aspetta", 2.4), ("che tempo fa domani", 0.8), ("allora,", 2.4),
+            // 14.0 (28): il comando della tab col pronome staccato è finito; «metti la…» resta a metà
+            ("Fissa la", 0.9), ("Jarvis, fissa la", 0.9), ("riduci, riduci la", 0.9), ("ingrandisci la", 0.9), ("metti la", 2.4),
         ]
         for (frase, attesa) in casi {
             let p = FineFrase.pausa(frase, nomi: nomi)

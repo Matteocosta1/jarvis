@@ -531,6 +531,10 @@ nonisolated enum ComandoTab: Equatable {
                                        with: "", options: .regularExpression)
                 .replacingOccurrences(of: #" (per favore|grazie|adesso|ora|subito|dai|sir|jarvis)$"#, with: "", options: .regularExpression)
         }
+        // 14.0 (28), 8 dic (video delle 06:46: «riduci, riduci la tab» finito al cervello, che ha nascosto la tab): la parola
+        // balbettata vale una («riduci riduci la tab» → «riduci la tab»)
+        let tutte = t.split(separator: " ")
+        t = tutte.enumerated().filter { $0.offset == 0 || tutte[$0.offset - 1] != $0.element }.map(\.element).joined(separator: " ")
         // 5 dic (test delle 07:30: «Mettilo nella TAB, mettilo nella TAB» finito al cervello): la frase detta due volte vale una
         let parole = t.split(separator: " ")
         if parole.count >= 2, parole.count % 2 == 0, parole[..<(parole.count / 2)].elementsEqual(parole[(parole.count / 2)...]) {
@@ -539,9 +543,10 @@ nonisolated enum ComandoTab: Equatable {
         // «nella tavola»: la trascrizione di «nella TAB» (07:31, «perché non le metti nella tavola»)
         t = t.replacingOccurrences(of: #" (nella|sulla) tavola$"#, with: " nella tab", options: .regularExpression)
         func e(_ r: String) -> Bool { t.range(of: "^(" + r + ")$", options: .regularExpression) != nil }
-        if e("ingrandisci la tab|ingrandisci la tab alta|ingrandiscila|tab grande|la tab grande|fai la tab grande|allarga la tab|zooma la tab|zoom sulla tab") { return .zoom(true) }
-        if e("tab normale|la tab normale|rimpicciolisci la tab|rimpiccioliscila|rimetti la tab normale|torna normale|tab alla misura normale") { return .zoom(false) }
-        if e("riduci la tab|riducila|stringi la tab|compatta la tab|riduci la tab alta") { return .riduci }
+        // 14.0 (28): anche col pronome staccato come lo scrive la dettatura («ingrandisci la», «riduci la»), come «fissa la»
+        if e("ingrandisci la tab|ingrandisci la tab alta|ingrandisci ?la|tab grande|la tab grande|fai la tab grande|allarga la tab|zooma la tab|zoom sulla tab") { return .zoom(true) }
+        if e("tab normale|la tab normale|rimpicciolisci la tab|rimpicciolisci ?la|rimetti la tab normale|torna normale|tab alla misura normale") { return .zoom(false) }
+        if e("riduci la tab|riduci ?la|stringi la tab|compatta la tab|riduci la tab alta") { return .riduci }
         if e("chiudi la tab|chiudi la tab alta|via la tab|togli la tab|nascondi la tab") { return .chiudi }
         if e("pagine grandi|ingrandisci le pagine|ingrandisci la tab bassa|tab bassa grande|la tab bassa grande") { return .pagine(true) }
         if e("pagine normali|rimpicciolisci le pagine|tab bassa normale|la tab bassa normale|rimpicciolisci la tab bassa") { return .pagine(false) }
