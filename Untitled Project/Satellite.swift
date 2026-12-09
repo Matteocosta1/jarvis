@@ -221,6 +221,10 @@ struct VistaSatellite: View {
         // 14.0 (33): la scheda nella 3V (come la pagina di prova): il luogo scelto e la distanza, i luoghi salvati più vicini; un tocco
         // porta SATELLITE davanti con la mappa sopra quel luogo (come «Jarvis, portami su…»)
         .schedaTab("Satellite", perLaTab) { id in
+            if id == "travel" {
+                await MiniSezioni.apriEFai("Satellite", "travel")
+                return nil
+            }
             guard let l = tutti.first(where: { $0.chiave == id }) else { return nil }
             await MiniSezioni.apriEFai("Satellite", "scegli", valori: ["luogo": l.nome])
             return nil
@@ -231,7 +235,8 @@ struct VistaSatellite: View {
         guard let l = scelto else { return MiniSezioni.Dati() }
         let voci: [MiniSezioni.Voce] = tutti.filter { $0.chiave != l.chiave }.prefix(3).map { MiniSezioni.Voce(id: $0.chiave, testo: $0.nome, coda: distanza($0)) }
         let piccole: [String]? = l.via.isEmpty ? nil : [l.via]
-        return MiniSezioni.Dati(grande: "\(l.nome) · \(distanza(l))", piccole: piccole, voci: voci)
+        let travel = MiniSezioni.Tasto(id: "travel", testo: "TRAVEL", frasi: ["travel", "coi mezzi", "con i mezzi", "come ci arrivo coi mezzi"])
+        return MiniSezioni.Dati(grande: "\(l.nome) · \(distanza(l))", piccole: piccole, voci: voci, tasti: [travel])
     }
 
     // MARK: 12.0 (10) · La regia
@@ -277,6 +282,13 @@ struct VistaSatellite: View {
                 guard let l = scelto else { return .no("nessun luogo scelto") }
                 apri(.guida(l))
                 return .fatto("GUIDA verso \(l.nome)", battuta: { "" })
+            },
+            // 14.0 (34): TRAVEL dalla scheda della 3V (e a voce con Satellite davanti): come il tasto Travel di qui
+            AzioneRegia("travel", "apre TRAVEL (coi mezzi: quando uscire, i passaggi, l'avviso) verso il luogo scelto",
+                        frasi: ["travel", "coi mezzi", "con i mezzi", "come ci arrivo coi mezzi"]) { _ in
+                guard let l = scelto else { return .no("nessun luogo scelto") }
+                apri(.travel(l, .mezzi))
+                return .fatto("TRAVEL verso \(l.nome)", battuta: { Battute.una("sat.travel", ["Coi mezzi verso \(l.nome), Sir.", "Ecco come arrivare a \(l.nome)."]) })
             },
             AzioneRegia("dossier", "apre il DOSSIER del luogo scelto (note, visite, meteo)", frasi: ["dossier", "apri il dossier", "il dossier"]) { _ in
                 guard let l = scelto else { return .no("nessun luogo scelto") }

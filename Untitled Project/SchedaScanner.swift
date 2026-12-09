@@ -35,6 +35,45 @@ struct VistaScanner: View {
     @State private var giroElimina = 0
     @State private var inPausa = false                // 7 nov: dietro (MARK XI) la fotocamera si ferma e davanti riparte
     @State private var orecchio = OrecchioComandi()   // «Jarvis, un altro», «Jarvis, fa bene?», «Jarvis, cosa c'è dentro?»
+    @State private var nellaSpesa: (id: Int, testo: String)?   // 14.0 (34): il prodotto scansionato è da comprare nella Spesa
+
+    private var perLaTab: MiniSezioni.Dati {
+        guard let p = prodotto else { return MiniSezioni.Dati(grande: "Pronto", piccole: ["Inquadri un codice a barre"]) }
+        let sotto: String = ["Voto \(p.n("voto"))/100", p.s("marca")].filter { !$0.isEmpty }.joined(separator: " · ")
+        let tasti: [MiniSezioni.Tasto] = nellaSpesa == nil ? []
+            : [MiniSezioni.Tasto(id: "spunta", testo: "È NELLA SPESA: SPUNTA", frasi: ["spuntalo", "spuntalo dalla spesa", "spuntala", "e nella spesa"])]
+        return MiniSezioni.Dati(grande: p.s("nome"), piccole: [sotto], tasti: tasti)
+    }
+
+    /// 14.0 (34): il prodotto appena letto è fra le cose da comprare? (la lista della Spesa aperta, se no quella del cervello)
+    private func cercaNellaSpesa() async {
+        nellaSpesa = nil
+        guard let p = prodotto else { return }
+        let nome = p.s("nome")
+        if let lista = MiniSezioni.condivise.spesa {
+            if let v = lista.first(where: { !$0.presa && VistaScanner.combacia(prodotto: nome, voce: $0.testo) }) { nellaSpesa = (v.id, v.testo) }
+            return
+        }
+        guard let o = await VistaVitals.chiama(["ricordi": true]), prodotto?.s("nome") == nome else { return }
+        for r in o["spesa"] as? [[String: Any]] ?? [] {
+            guard let id = (r["id"] as? NSNumber)?.intValue, let t = r["testo"] as? String, VistaScanner.combacia(prodotto: nome, voce: t) else { continue }
+            nellaSpesa = (id, t)
+            return
+        }
+    }
+
+    /// «Latte d'avena» nella lista e «Latte d'avena Alpro» scansionato; «Caffè in grani» e «Caffè Lavazza»: la voce intera dentro il nome,
+    /// o la prima parola uguale (almeno 4 lettere).
+    static func combacia(prodotto: String, voce: String) -> Bool {
+        let p = Regia.chiave(prodotto), v = Regia.chiave(voce)
+        guard v.count >= 3, !p.isEmpty else { return false }
+        if p.contains(v) { return true }
+        let prima: (String) -> String = { s in
+            Regia.chiave(String(s.split(separator: " ").first ?? ""))
+        }
+        let pv = prima(voce), pp = prima(prodotto)
+        return pv.count >= 4 && pv == pp
+    }
     @Environment(\.chiudiOVia) private var chiudiScheda
 
     var body: some View {
@@ -76,6 +115,19 @@ struct VistaScanner: View {
         // MARK XI: dietro i comandi a voce in pausa; 7 nov (screenshot del signore: tornato davanti il lettore era nero) anche la
         // fotocamera si ferma e davanti riparte da capo
         .pausaDietro(ferma: { orecchio.ferma(); inPausa = true }, riprendi: { inPausa = false; orecchio.avvia() })
+        // 14.0 (34): la scheda nella 3V (come la pagina di prova): l'ultimo prodotto e il voto; se è nella Spesa, SPUNTA lo spunta lì
+        .onChange(of: prodotto?.s("codice")) { Task { await cercaNellaSpesa() } }
+        .schedaTab("Scanner", perLaTab) { id in
+            guard id == "spunta", let v = nellaSpesa else { return nil }
+            if MiniSezioni.condivise.spesa?.contains(where: { $0.id == v.id && !$0.presa }) == true {
+                MiniSezioni.condivise.toccaSpesa?(v.id)                                  // la Spesa è aperta: si spunta anche lì
+            } else {
+                Suoni.fatto()
+                _ = await VistaVitals.chiama(["ricordo_fatto": v.id])
+            }
+            nellaSpesa = nil
+            return "Spuntato nella Spesa: «\(v.testo)»"
+        }
         // 8 nov (controllo): «CANCELLARE TUTTO?» olografico come il mockup v277 (prima la domanda di iOS)
         .domandaCancella($chiediCancella, sotto: "\(storico.count) prodotti scansionati",
                          nota: "Si cancella solo la cronologia di Scanner sull'iPhone. Per uno solo: ELIMINA sulla sua riga.") {

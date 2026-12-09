@@ -111,7 +111,8 @@ struct VistaShazam: View {
         let piccola: String = stato == .trovata ? "\(prima?.artista ?? "") · un tocco: la suona" : (storico.isEmpty ? "Tocchi ASCOLTA" : "Un tocco: la suona")
         let voci: [MiniSezioni.Voce] = storico.prefix(3).map { MiniSezioni.Voce(id: $0.id.uuidString, testo: "\($0.titolo) – \($0.artista)") }
         return MiniSezioni.Dati(grande: grande, piccole: [piccola], voci: voci,
-                                tasti: [MiniSezioni.Tasto(id: "ascolta", testo: "ASCOLTA", acceso: stato == .ascolto)])
+                                tasti: [MiniSezioni.Tasto(id: "ascolta", testo: "ASCOLTA", acceso: stato == .ascolto,
+                                                          frasi: ["che canzone e", "che canzone e questa", "riconosci la canzone", "ascolta la canzone"])])
     }
 
     // MARK: 12.0 (10) · La regia
@@ -885,7 +886,8 @@ struct VistaSerata: View {
 
     private var perLaTab: MiniSezioni.Dati {
         let voci: [MiniSezioni.Voce] = serate.prefix(3).map { MiniSezioni.Voce(id: $0.id, testo: $0.nome, coda: String($0.data.prefix(10))) }
-        let tasti: [MiniSezioni.Tasto] = scelta == nil ? [] : [MiniSezioni.Tasto(id: "confronta", testo: "CONFRONTA")]
+        let tasti: [MiniSezioni.Tasto] = scelta == nil ? [] : [MiniSezioni.Tasto(id: "confronta", testo: "CONFRONTA",
+                                                                                 frasi: ["confronta", "confronta la serata", "confrontala con la serata prima"])]
         return MiniSezioni.Dati(voci: voci, tasti: tasti)
     }
 

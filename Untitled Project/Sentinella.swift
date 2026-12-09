@@ -486,7 +486,8 @@ struct VistaSentinella: View {
             ? s.eventi.prefix(3).map { MiniSezioni.Voce(id: $0.id.uuidString, testo: $0.cosa, coda: DatiTravel.ora($0.quando)) }   // i più recenti in cima
             : []
         return MiniSezioni.Dati(grande: grande, piccole: [piccola], voci: voci,
-                                tasti: [MiniSezioni.Tasto(id: "registro", testo: "REGISTRO", acceso: registroTab)])
+                                tasti: [MiniSezioni.Tasto(id: "registro", testo: "REGISTRO", acceso: registroTab,
+                                                          frasi: ["registro", "il registro", "mostrami il registro", "chiudi il registro"])])
     }
 
     private var colore: Color { s.violato ? .red : (s.notte ? Color(red: 0.35, green: 1, blue: 0.45) : .ciano) }

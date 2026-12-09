@@ -642,6 +642,8 @@ struct SchedaTabVista: View {
         VStack(alignment: .leading, spacing: 6) {
             if k == "musica" {
                 MiniMusica(apri: apri)
+            } else if s.voce != nil, k == "lidar", let stanza = ArchivioLidar.condiviso.scansioni.first {
+                MiniLidar(stanza: stanza, apri: apri)
             } else if s.voce != nil, k == "spesa", let lista = mini.spesa {
                 miniSpesa(lista)
             } else if s.voce != nil, k == "briefing", let agenda = mini.agenda {
@@ -861,6 +863,8 @@ final class MiniSezioni: ObservableObject {
         let testo: String
         var acceso = false
         var rosso = false
+        /// 14.0 (34): le frasi che lo premono a voce (solo con la sua scheda nella 3V sullo schermo).
+        var frasi: [String] = []
     }
     /// Il tocco su una voce o un tasto (l'id): fa quello che fa la sezione e dice com'è andata (nil: niente da scrivere).
     typealias Tocco = @MainActor (String) async -> String?
@@ -896,6 +900,58 @@ final class MiniSezioni: ObservableObject {
         schede[k] = nil
         tocchi[k] = nil
         esiti[k] = nil
+    }
+
+    // MARK: 14.0 (34) · A VOCE (il signore, 13:51: «comandi vocali compresi, valuta conflitti»)
+    // La frase di un tasto vale solo con la sua scheda nella 3V sullo schermo, e detta intera (niente pezzi dentro altre frasi): così
+    // fuori dalla 3V le stesse parole restano quelle di prima (il cervello, gli altri comandi). Si prova dopo i comandi delle tab.
+
+    /// Le sezioni con la scheda nella 3V che si vede adesso.
+    private var nella3V: [PilaSezioni.Voce] {
+        guard Filo.condiviso.aperta, let pila = Regia.condivisa.pila else { return [] }
+        let in3V = Pagine.condivisa.in3V
+        return pila.voci.filter { in3V.contains($0.id) }
+    }
+
+    /// Cosa farebbe la frase (senza farlo): la sezione e il tasto.
+    private func perFrase(_ frase: String) -> (sezione: String, id: String)? {
+        let t = ComandoTab.pulisci(frase)
+        guard !t.isEmpty else { return nil }
+        for v in nella3V {
+            let k = Regia.chiave(v.sezione.nome)
+            if k == "spesa", let id = spuntaDetta(t) { return (v.sezione.nome, "spesa:\(id)") }
+            if k == "meteo", ["avvisami quando piove", "avvisami se piove", "avviso pioggia", "accendi l avviso pioggia"].contains(t),
+               !PosizioneSfondo.condiviso.sempre { return (v.sezione.nome, "pioggia") }
+            guard let d = schede[k] else { continue }
+            if let tasto = d.tasti.first(where: { $0.frasi.contains { ComandoTab.pulisci($0) == t } }) { return (v.sezione.nome, tasto.id) }
+        }
+        return nil
+    }
+
+    /// «spunta il latte», «ho preso il latte», «preso il pane»: la voce della lista nella scheda della Spesa.
+    private func spuntaDetta(_ t: String) -> Int? {
+        guard let lista = spesa,
+              let r = t.range(of: #"^(spunta|spuntami|ho preso|preso|rimetti) (il |la |lo |l |i |le |gli |un |una |del |della |dei |delle )?"#,
+                              options: .regularExpression) else { return nil }
+        let k = Regia.chiave(String(t[r.upperBound...]))
+        guard !k.isEmpty else { return nil }
+        let rimetti = t.hasPrefix("rimetti")
+        let tra = lista.filter { $0.presa == rimetti }
+        return (tra.first { Regia.chiave($0.testo) == k } ?? tra.first { Regia.chiave($0.testo).hasPrefix(k) }
+                ?? tra.first { Regia.chiave($0.testo).contains(k) })?.id
+    }
+
+    /// La frase è per un tasto di una scheda della 3V (per non far partire la risposta anticipata del cervello).
+    func riconosce(_ frase: String) -> Bool { perFrase(frase) != nil }
+
+    /// La frase preme il tasto della scheda nella 3V. Vero: fatta.
+    func aVoce(_ frase: String) -> Bool {
+        guard let p = perFrase(frase) else { return false }
+        if p.id == "pioggia" { Suoni.tocco(); PosizioneSfondo.condiviso.chiediSempre(); return true }
+        if p.id.hasPrefix("spesa:"), let n = Int(p.id.dropFirst(6)) { toccaSpesa?(n); return true }
+        Suoni.tocco()
+        tocca(p.sezione, p.id)
+        return true
     }
 
     /// Un tocco nella scheda: una volta sola finché non ha finito.
@@ -1244,6 +1300,87 @@ private struct MiniMusica: View {
     private static func minuti(_ s: Double) -> String {
         let n = max(0, Int(s.rounded(.down)))
         return String(format: "%d:%02d", n / 60, n % 60)
+    }
+}
+
+/// 14.0 (34) · LIDAR nella 3V (come la pagina di prova): l'ultima stanza scansionata in fil di ferro olografico (pareti, porte,
+/// finestre), girata col dito di lato; un tocco senza girarla apre LiDAR.
+private struct MiniLidar: View {
+    let stanza: ScansioneLidar
+    let apri: () -> Void
+    @State private var giro: Double = -0.6
+    @GestureState private var gira: Double = 0
+    private static let testo = Color(red: 230 / 255, green: 244 / 255, blue: 248 / 255)
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 6) {
+            VStack(alignment: .leading, spacing: 1) {
+                Text("\(stanza.nome) · \(LidarFormato.m2(stanza.area))")
+                    .font(.system(size: 13, weight: .semibold))
+                    .foregroundStyle(MiniLidar.testo)
+                    .lineLimit(1)
+                Text("Altezza \(LidarFormato.m(stanza.altezza, 2)) · \(MiniLidar.conta(stanza.porte.count, "porta", "porte")), \(MiniLidar.conta(stanza.finestre.count, "finestra", "finestre"))")
+                    .font(.system(size: 10))
+                    .foregroundStyle(MiniLidar.testo.opacity(0.72))
+                Text("Lo giri col dito")
+                    .font(.system(size: 10))
+                    .foregroundStyle(MiniLidar.testo.opacity(0.72))
+            }
+            Canvas { ctx, size in MiniLidar.disegna(stanza, angolo: giro + gira, in: &ctx, size: size) }
+                .frame(height: 118)
+                .contentShape(Rectangle())
+                .highPriorityGesture(
+                    DragGesture(minimumDistance: 6)
+                        .updating($gira) { v, stato, _ in stato = Double(v.translation.width) * 0.02 }
+                        .onEnded { v in giro += Double(v.translation.width) * 0.02 }
+                )
+                .onTapGesture { apri() }
+                .accessibilityLabel("La stanza \(stanza.nome) in 3D: un tocco apre LiDAR")
+        }
+    }
+
+    private static func conta(_ n: Int, _ una: String, _ tante: String) -> String { n == 1 ? "1 \(una)" : "\(n) \(tante)" }
+
+    /// Le linee della stanza (in metri): pavimento e soffitto di ogni parete, gli spigoli, porte e finestre (come il mockup).
+    private static func linee(_ s: ScansioneLidar) -> [(SIMD3<Double>, SIMD3<Double>, Double)] {
+        let h = max(s.altezza, 2)
+        var l: [(SIMD3<Double>, SIMD3<Double>, Double)] = []
+        for p in s.pareti {
+            let a0 = SIMD3(p.ax, 0, p.az), b0 = SIMD3(p.bx, 0, p.bz), a1 = SIMD3(p.ax, h, p.az), b1 = SIMD3(p.bx, h, p.bz)
+            l += [(a0, b0, 1), (a1, b1, 1), (a0, a1, 1), (b0, b1, 1)]
+        }
+        func rettangolo(_ t: TrattoPianta, _ basso: Double, _ alto: Double) {
+            let a0 = SIMD3(t.ax, basso, t.az), b0 = SIMD3(t.bx, basso, t.bz), a1 = SIMD3(t.ax, alto, t.az), b1 = SIMD3(t.bx, alto, t.bz)
+            l += [(a0, b0, 0.8), (a1, b1, 0.8), (a0, a1, 0.8), (b0, b1, 0.8)]
+        }
+        for p in s.porte { rettangolo(p, p.basso ?? 0, p.alto ?? min(2.1, h)) }
+        for f in s.finestre { rettangolo(f, f.basso ?? 1, f.alto ?? min(2.2, h)) }
+        return l
+    }
+
+    private static func disegna(_ s: ScansioneLidar, angolo: Double, in ctx: inout GraphicsContext, size: CGSize) {
+        let tutte = linee(s)
+        guard !tutte.isEmpty, size.width > 0 else { return }
+        let punti = tutte.flatMap { [$0.0, $0.1] }
+        let cx = (punti.map(\.x).min()! + punti.map(\.x).max()!) / 2, cz = (punti.map(\.z).min()! + punti.map(\.z).max()!) / 2
+        let cy = max(s.altezza, 2) / 2
+        let raggio = punti.map { hypot($0.x - cx, $0.z - cz) }.max() ?? 1
+        let ca = cos(angolo), sa = sin(angolo), b = -0.42, cb = cos(b), sb = sin(b)
+        let k = min(Double(size.width) * 0.88 / (2 * max(raggio, 0.5)), Double(size.height) * 0.86 / (2 * (cy * cb + raggio * abs(sb))))
+        func proietta(_ q: SIMD3<Double>) -> (CGPoint, Double) {
+            let x = q.x - cx, y = q.y - cy, z = q.z - cz
+            let rx = x * ca + z * sa, rz = -x * sa + z * ca, ry = y * cb - rz * sb, rz2 = y * sb + rz * cb, f = 6 / (6 + rz2)
+            return (CGPoint(x: Double(size.width) / 2 + rx * k * f, y: Double(size.height) / 2 - ry * k * f), rz2)
+        }
+        ctx.addFilter(.shadow(color: Olo.azzurro.opacity(0.8), radius: 2))
+        for (a, c, forza) in tutte {
+            let (p, za) = proietta(a), (q, zc) = proietta(c)
+            let alfa = forza * max(0.25, min(1, 0.75 - (za + zc) / 2 * 0.18))
+            var tratto = Path()
+            tratto.move(to: p)
+            tratto.addLine(to: q)
+            ctx.stroke(tratto, with: .color(Olo.ciano.opacity(alfa)), lineWidth: forza < 1 ? 0.8 : 1.1)
+        }
     }
 }
 

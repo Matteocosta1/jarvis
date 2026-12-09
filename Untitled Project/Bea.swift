@@ -155,8 +155,11 @@ struct VistaBea: View {
             d.nota = "Manca il numero di Bea: si sceglie nella sezione"
             return d
         }
-        d.tasti = [MiniSezioni.Tasto(id: "tipenso", testo: pensieroTab == nil ? "TI PENSO" : "UN ALTRO")]
-        if pensieroTab != nil { d.tasti.append(MiniSezioni.Tasto(id: "whatsapp", testo: "WHATSAPP")) }
+        d.tasti = [MiniSezioni.Tasto(id: "tipenso", testo: pensieroTab == nil ? "TI PENSO" : "UN ALTRO",
+                                     frasi: ["ti penso", "scrivile ti penso", "mandale un ti penso", "un altro ti penso", "scrivine un altro"])]
+        if pensieroTab != nil {
+            d.tasti.append(MiniSezioni.Tasto(id: "whatsapp", testo: "WHATSAPP", frasi: ["mandalo su whatsapp", "aprilo su whatsapp", "su whatsapp"]))
+        }
         return d
     }
 

@@ -120,7 +120,10 @@ struct Interprete: View {
 
     private var perLaTab: MiniSezioni.Dati {
         let scelta: String? = lin?.codice
-        let tasti: [MiniSezioni.Tasto] = Lingua.tutte.prefix(6).map { MiniSezioni.Tasto(id: $0.codice, testo: $0.nome.uppercased(), acceso: scelta == $0.codice) }
+        let tasti: [MiniSezioni.Tasto] = Lingua.tutte.prefix(6).map { l in
+            let n = l.nome.lowercased()
+            return MiniSezioni.Tasto(id: l.codice, testo: l.nome.uppercased(), acceso: scelta == l.codice, frasi: [n, "in " + n, "traduci in " + n, "parla " + n])
+        }
         let grande: String = lin.map { "Italiano ⇄ \($0.nome)" } ?? "Interprete"
         return MiniSezioni.Dati(grande: grande, piccole: [lin == nil ? "Scelga la lingua" : "Un tocco: cambia lingua"], tasti: tasti)
     }

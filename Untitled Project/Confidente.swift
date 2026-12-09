@@ -252,7 +252,7 @@ struct VistaConfidente: View {
         .aperturaHUD("Confidente", icona: "person.2.wave.2")
         // 14.0 (33): la scheda nella 3V (come la pagina di prova): INCOLLA come il tasto di qui (la conversazione copiata); poi si
         // chiede a voce («Jarvis, cosa ne pensi?»), come sempre
-        .schedaTab("Confidente", MiniSezioni.Dati(tasti: [MiniSezioni.Tasto(id: "incolla", testo: "INCOLLA LA CONVERSAZIONE")])) { _ in
+        .schedaTab("Confidente", MiniSezioni.Dati(tasti: [MiniSezioni.Tasto(id: "incolla", testo: "INCOLLA LA CONVERSAZIONE", frasi: ["incolla", "incollala", "incolla la conversazione", "incolla la chat"])])) { _ in
             guard let c = UIPasteboard.general.string, !c.isEmpty else { return "Niente da incollare: copi prima la conversazione" }
             testo = testo.isEmpty ? c : testo + "\n" + c
             Suoni.tocco()

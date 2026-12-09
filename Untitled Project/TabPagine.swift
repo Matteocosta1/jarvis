@@ -24,13 +24,34 @@ final class StatoPolso: ObservableObject {
     @Published private(set) var batteria: Int?
     @Published private(set) var carica = false
     private(set) var quando = Date.distantPast
+    /// 14.0 (34): il battito misurato adesso dall'orologio («MISURA ADESSO» del Cuore), o perché non c'è.
+    @Published private(set) var battito: Int?
+    @Published private(set) var battitoQuando: Date?
+    @Published private(set) var erroreBattito: String?
 
     /// Dal ponte con l'orologio (fuori dal main actor): si prendono solo i numeri, poi si passa al main actor.
     nonisolated static func ricevi(_ m: [String: Any]) {
+        if let v = m["polso_battito"] as? Double {
+            let t = (m["quando"] as? Double).map { Date(timeIntervalSince1970: $0) } ?? Date()
+            let bpm = Int(v.rounded())
+            Task { @MainActor in StatoPolso.condiviso.misurato(bpm, nil, t) }
+            return
+        }
+        if let e = m["polso_battito_errore"] as? String {
+            let t = (m["quando"] as? Double).map { Date(timeIntervalSince1970: $0) } ?? Date()
+            Task { @MainActor in StatoPolso.condiviso.misurato(nil, e, t) }
+            return
+        }
         guard let b = m["polso_batteria"] as? Int else { return }
         let c = m["polso_carica"] as? Bool ?? false
         let t = (m["quando"] as? Double).map { Date(timeIntervalSince1970: $0) } ?? Date()
         Task { @MainActor in StatoPolso.condiviso.aggiorna(b, c, t) }
+    }
+
+    private func misurato(_ bpm: Int?, _ errore: String?, _ t: Date) {
+        if let bpm { battito = bpm }
+        erroreBattito = errore
+        battitoQuando = t
     }
 
     private func aggiorna(_ b: Int, _ c: Bool, _ t: Date) {

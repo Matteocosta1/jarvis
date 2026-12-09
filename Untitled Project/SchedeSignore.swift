@@ -5,6 +5,7 @@ import UIKit
 import SwiftUI
 import Charts
 import HealthKit
+import UserNotifications
 
 // MARK: - I pezzi comuni a tutte le schede
 
@@ -884,7 +885,8 @@ struct VistaDiario: View {
             },
         ])
         // 14.0 (33): la scheda nella 3V (come la pagina di prova): il tasto fa partire la pagina di oggi, come qui
-        .schedaTab("Diario", MiniSezioni.Dati(tasti: [MiniSezioni.Tasto(id: "scrivi", testo: paginaDiOggi == nil ? "SCRIVI LA PAGINA DI OGGI" : "AGGIUNGI A OGGI")])) { _ in
+        .schedaTab("Diario", MiniSezioni.Dati(tasti: [MiniSezioni.Tasto(id: "scrivi", testo: paginaDiOggi == nil ? "SCRIVI LA PAGINA DI OGGI" : "AGGIUNGI A OGGI",
+                                                                         frasi: ["scrivi la pagina di oggi", "scrivi il diario", "scriviamo il diario", "aggiungi a oggi"])])) { _ in
             scrivi()
             return "«Mi racconti com'è andata oggi» · la ascolto"
         }
@@ -1051,6 +1053,51 @@ struct VistaDiario: View {
 
 // MARK: - SONNO: la notte, fase per fase
 
+/// 14.0 (34) · SVEGLIA IDEALE (scelta del signore, 9 dic: su iOS 18 nessuna app mette una sveglia vera nell'Orologio): una notifica
+/// di JARVIS che suona alla fine di un ciclo di sonno (cicli da 90 minuti, 15 minuti per addormentarsi), quella più vicina all'ora a cui
+/// si è svegliato stanotte (senza passarla di più di 10 minuti). Non suona in Silenzioso né in Full Immersion.
+enum SvegliaIdeale {
+    private static let chiave = "svegliaIdeale"
+    private static let avviso = "sveglia-ideale"
+
+    /// Quella messa e non ancora passata.
+    static var messa: Date? {
+        guard let d = UserDefaults.standard.object(forKey: chiave) as? Date, d > Date() else { return nil }
+        return d
+    }
+
+    /// L'ora giusta: a letto adesso se è sera o notte, se no alle 23:30.
+    static func calcola(sveglioStanotte: Date?) -> Date {
+        let cal = Calendar.current, ora = Date()
+        let h = cal.component(.hour, from: ora)
+        let letto: Date = (h >= 5 && h < 20) ? (cal.date(bySettingHour: 23, minute: 30, second: 0, of: ora) ?? ora) : ora
+        let addormentato = letto.addingTimeInterval(15 * 60)
+        let solita: DateComponents = sveglioStanotte.map { cal.dateComponents([.hour, .minute], from: $0) } ?? DateComponents(hour: 7, minute: 30)
+        let obiettivo = cal.nextDate(after: addormentato, matching: solita, matchingPolicy: .nextTime) ?? addormentato.addingTimeInterval(8 * 3600)
+        var migliore = addormentato.addingTimeInterval(2 * 5400)
+        for k in 2...7 {
+            let fine = addormentato.addingTimeInterval(Double(k) * 5400)
+            if fine <= obiettivo.addingTimeInterval(600) { migliore = fine }
+        }
+        return migliore
+    }
+
+    static func metti(_ quando: Date) {
+        let c = UNMutableNotificationContent()
+        c.title = "SVEGLIA"
+        c.body = "Buongiorno, Sir: fine del ciclo, il momento migliore per alzarsi."
+        c.sound = .default
+        let t = UNTimeIntervalNotificationTrigger(timeInterval: max(quando.timeIntervalSinceNow, 1), repeats: false)
+        UNUserNotificationCenter.current().add(UNNotificationRequest(identifier: avviso, content: c, trigger: t))
+        UserDefaults.standard.set(quando, forKey: chiave)
+    }
+
+    static func togli() {
+        UNUserNotificationCenter.current().removePendingNotificationRequests(withIdentifiers: [avviso])
+        UserDefaults.standard.removeObject(forKey: chiave)
+    }
+}
+
 struct VistaSonno: View {
     let chiedi: (String) -> Void
     private let tinta = Tinte.sonno
@@ -1059,6 +1106,7 @@ struct VistaSonno: View {
     @State private var fasi: [Salute.Tratto] = []
     @State private var notti: [(Date, Double)] = []
     @State private var caricato = false
+    @State private var sveglia = SvegliaIdeale.messa       // 14.0 (34): la sveglia ideale messa dalla scheda della 3V
 
     var body: some View {
         CorniceScheda(titolo: "Sonno", sottotitolo: oggi?.orari.map { "stanotte \($0)" } ?? "la notte scorsa", icona: "bed.double", tinta: tinta, pronto: caricato) {
@@ -1104,6 +1152,33 @@ struct VistaSonno: View {
             }
         }
         .regia("Sonno", stato: testoSchermo, azioni: [])                 // 12.0 (10): la notte, per JARVIS
+        // 14.0 (34): la scheda nella 3V (come la pagina di prova): SVEGLIA IDEALE all'ora di fine ciclo (una notifica che suona)
+        .schedaTab("Sonno", perLaTab) { id in
+            switch id {
+            case "sveglia":
+                let q = SvegliaIdeale.calcola(sveglioStanotte: fasi.last?.a)
+                SvegliaIdeale.metti(q)
+                sveglia = q
+                Suoni.fatto()
+                return "Sveglia messa alle \(DatiTravel.ora(q)), a fine ciclo"
+            case "togli":
+                SvegliaIdeale.togli()
+                sveglia = nil
+                return "Sveglia tolta"
+            default:
+                return nil
+            }
+        }
+    }
+
+    private var perLaTab: MiniSezioni.Dati {
+        if let s = sveglia, s > Date() {
+            return MiniSezioni.Dati(tasti: [MiniSezioni.Tasto(id: "togli", testo: "TOGLI LA SVEGLIA", frasi: ["togli la sveglia", "niente sveglia"])],
+                                    nota: "Sveglia alle \(DatiTravel.ora(s)), a fine ciclo")
+        }
+        let q = SvegliaIdeale.calcola(sveglioStanotte: fasi.last?.a)
+        return MiniSezioni.Dati(tasti: [MiniSezioni.Tasto(id: "sveglia", testo: "SVEGLIA IDEALE \(DatiTravel.ora(q))",
+                                                          frasi: ["sveglia ideale", "mettimi la sveglia ideale", "svegliami a fine ciclo", "metti la sveglia ideale"])])
     }
 
     /// 12.0 (10): la notte a schermo, per JARVIS (quanto ha dormito, le fasi, la media, i pisolini).
@@ -1157,6 +1232,26 @@ struct VistaSonno: View {
 
 // MARK: - CUORE: battito di oggi, a riposo e variabilità
 
+/// 14.0 (34) · «MISURA ADESSO» (scelta del signore, 9 dic): l'iPhone fa partire l'app di JARVIS sull'orologio con una sessione di
+/// Salute (MisuraPolso sul polso), che legge il battito per 15 secondi e lo rimanda (PonteOrologio → StatoPolso). Nil: partita.
+enum MisuraDalPolso {
+    private static let store = HKHealthStore()
+
+    static func avvia() async -> String? {
+        guard HKHealthStore.isHealthDataAvailable() else { return "Salute non c'è su questo dispositivo" }
+        let c = HKWorkoutConfiguration()
+        c.activityType = .mindAndBody
+        c.locationType = .indoor
+        let s = store
+        return await withCheckedContinuation { (k: CheckedContinuation<String?, Never>) in
+            let fine: @Sendable (Bool, (any Error)?) -> Void = { ok, errore in
+                k.resume(returning: ok ? nil : "Non riesco ad avviare l'orologio" + (errore.map { ": \($0.localizedDescription)" } ?? ""))
+            }
+            s.startWatchApp(with: c, completion: fine)
+        }
+    }
+}
+
 struct VistaCuoreTelefono: View {
     let chiedi: (String) -> Void
     private let tinta = Tinte.cuore
@@ -1169,6 +1264,8 @@ struct VistaCuoreTelefono: View {
     @State private var confermaSOS = false
     @State private var esitoSOS: String?
     @State private var inviando = false
+    @ObservedObject private var polso = StatoPolso.condiviso       // 14.0 (34): il battito misurato adesso dall'orologio
+    @State private var misuraDa: Date?
 
     var body: some View {
         CorniceScheda(titolo: "Cuore", sottotitolo: ultimo.map { "ultimo battito \(Int($0.1)) bpm · \($0.0.formatted(date: .omitted, time: .shortened))" } ?? "ascolto il polso",
@@ -1253,6 +1350,31 @@ struct VistaCuoreTelefono: View {
             }
         }
         .regia("Cuore", stato: testoSchermo, azioni: [])                 // 12.0 (10): il cuore, per JARVIS (l'SOS resta col dito)
+        // 14.0 (34): la scheda nella 3V (come la pagina di prova): MISURA ADESSO fa partire l'app di JARVIS sull'orologio, che legge il
+        // battito per 15 secondi e lo manda qui (la misura non resta in Salute)
+        .schedaTab("Cuore", perLaTab) { id in
+            guard id == "misura", misuraDa == nil else { return nil }
+            let da = Date()
+            misuraDa = da
+            defer { misuraDa = nil }
+            if let errore = await MisuraDalPolso.avvia() { return errore }
+            for _ in 0..<90 {                                                // fino a 45 secondi
+                try? await Task.sleep(for: .milliseconds(500))
+                if let q = polso.battitoQuando, q >= da {
+                    if let e = polso.erroreBattito { return e }
+                    return "Misurato adesso dall'orologio"
+                }
+            }
+            return "L'orologio non ha risposto: lo tenga al polso, con l'app di JARVIS installata, e riprovi"
+        }
+    }
+
+    private var perLaTab: MiniSezioni.Dati {
+        let tasto = MiniSezioni.Tasto(id: "misura", testo: misuraDa == nil ? "MISURA ADESSO" : "MISURO…", acceso: misuraDa != nil,
+                                      frasi: ["misura il battito", "misurami il battito", "misura il cuore", "misurami il cuore", "misura adesso"])
+        guard let b = polso.battito, let q = polso.battitoQuando, polso.erroreBattito == nil else { return MiniSezioni.Dati(tasti: [tasto]) }
+        return MiniSezioni.Dati(grande: "\(b) bpm", piccole: ["Dall'orologio · \(DatiTravel.ora(q))"], tasti: [tasto])
+    }
     }
 
     /// 12.0 (10): il cuore a schermo, per JARVIS.

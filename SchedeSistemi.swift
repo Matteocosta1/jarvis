@@ -96,7 +96,7 @@ struct VistaGitHub: View {
         ])
         // 14.0 (33): la scheda nella 3V (come la pagina di prova): NUOVA ISSUE A VOCE, JARVIS chiede dove e cosa e la apre (come la
         // issue scritta qui, la apre il cervello)
-        .schedaTab("GitHub", MiniSezioni.Dati(tasti: [MiniSezioni.Tasto(id: "issue", testo: "NUOVA ISSUE A VOCE")])) { _ in
+        .schedaTab("GitHub", MiniSezioni.Dati(tasti: [MiniSezioni.Tasto(id: "issue", testo: "NUOVA ISSUE A VOCE", frasi: ["nuova issue", "nuova issue a voce", "apri una issue"])])) { _ in
             MiniSezioni.chiedi?("Jarvis, voglio aprire una issue su GitHub: chiedimi in quale repository e cosa scrivere, poi aprila.")
             return "Detti l'issue a JARVIS…"
         }
@@ -427,7 +427,7 @@ struct VistaSupabase: View {
             },
         ])
         // 14.0 (33): la scheda nella 3V (come la pagina di prova): COME STA? è il «Come sta?» di qui (una risposta del cervello)
-        .schedaTab("Supabase", MiniSezioni.Dati(tasti: [MiniSezioni.Tasto(id: "comesta", testo: "COME STA?")])) { _ in
+        .schedaTab("Supabase", MiniSezioni.Dati(tasti: [MiniSezioni.Tasto(id: "comesta", testo: "COME STA?", frasi: ["come sta supabase", "come sta il cervello", "come sta la sala macchine"])])) { _ in
             MiniSezioni.chiedi?("Come sta il cervello su Supabase? Stato, spazio, errori recenti: in poche frasi, prima ciò che non va.")
             return "Chiesto a JARVIS: risponde a voce"
         }
@@ -958,15 +958,16 @@ struct VistaCosti: View {
 
     private var perLaTab: MiniSezioni.Dati {
         guard let c = dati else { return MiniSezioni.Dati() }
-        let periodi: [(nome: String, dollari: String, risposte: String?)] = [
-            ("Oggi", c.s("dollari_oggi"), "\(c.n("chiamate_oggi")) risposte"),
-            ("Ieri", c.s("dollari_ieri"), nil),
-            ("7 giorni", c.s("dollari_7_giorni"), nil),
-            ("Questo mese", c.s("dollari_mese"), "\(c.n("chiamate_mese")) risposte"),
+        let periodi: [(nome: String, dollari: String, risposte: String?, frasi: [String])] = [
+            ("Oggi", c.s("dollari_oggi"), "\(c.n("chiamate_oggi")) risposte", ["costi di oggi", "i costi di oggi"]),
+            ("Ieri", c.s("dollari_ieri"), nil, ["costi di ieri", "i costi di ieri"]),
+            ("7 giorni", c.s("dollari_7_giorni"), nil, ["costi della settimana", "costi degli ultimi sette giorni", "i costi della settimana"]),
+            ("Questo mese", c.s("dollari_mese"), "\(c.n("chiamate_mese")) risposte", ["costi del mese", "costi di questo mese", "i costi del mese"]),
         ]
         let p = periodi[min(max(periodoTab, 0), periodi.count - 1)]
         return MiniSezioni.Dati(grande: "\(Self.soldi(p.dollari)) $", piccole: [[p.nome, p.risposte].compactMap { $0 }.joined(separator: " · ")],
-                                tasti: periodi.enumerated().map { MiniSezioni.Tasto(id: "\($0.offset)", testo: $0.element.nome.uppercased(), acceso: $0.offset == periodoTab) })
+                                tasti: periodi.enumerated().map { MiniSezioni.Tasto(id: "\($0.offset)", testo: $0.element.nome.uppercased(),
+                                                                                     acceso: $0.offset == periodoTab, frasi: $0.element.frasi) })
     }
 
     /// 12.0 (10): i costi per JARVIS, come a schermo (stima dai token).

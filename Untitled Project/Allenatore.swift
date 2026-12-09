@@ -7,6 +7,7 @@ import UIKit
 import CoreVideo
 import CoreMedia
 import simd
+import HealthKit
 
 /// L'allenatore di JARVIS: inquadra chi si allena, l'iPhone riconosce lo scheletro del corpo (Vision, tutto in locale)
 /// e lo disegna in stile HUD sopra la ripresa. JARVIS commenta la postura a voce (schiena, spalle, braccia),
@@ -147,6 +148,26 @@ struct Allenatore: View {
         .pausaDietro(ferma: { orecchio.ferma(); motore.ferma() },                         // MARK XI: dietro in pausa
                      riprendi: { Task { await motore.avvia(); Suoni.aperturaCamera(); orecchio.avvia() } })
         .aperturaHUD("Trainer", icona: "figure.pilates", conX: true, fotocamera: true)
+        // 14.0 (34): la scheda nella 3V (come la pagina di prova): l'ultima serie e SALVA IN VITALS (un allenamento nell'app Salute,
+        // che Vitals legge)
+        .schedaTab("Trainer", perLaTab) { id in
+            guard id == "salva", var s = motore.ultimaSerie, !s.salvata else { return nil }
+            if let errore = await SerieAllenatore.salva(s) { return errore }
+            s.salvata = true
+            motore.ultimaSerie = s
+            Suoni.fatto()
+            return "Salvata in Vitals: \(s.ripetizioni) ripetizioni"
+        }
+    }
+
+    private var perLaTab: MiniSezioni.Dati {
+        guard let s = motore.ultimaSerie else { return MiniSezioni.Dati(grande: "Nessuna serie", piccole: ["«Jarvis, fine serie» la chiude e la conta"]) }
+        var piccole: [String] = ["\(s.ripetizioni) ripetizion\(s.ripetizioni == 1 ? "e" : "i") · \(s.giunto)"]
+        let postura: [String] = [s.schiena.map { "Schiena \($0)°" }, s.simmetria.map { "simmetria \($0)%" }].compactMap { $0 }
+        if !postura.isEmpty { piccole.append(postura.joined(separator: " · ")) }
+        let tasti: [MiniSezioni.Tasto] = s.salvata ? []
+            : [MiniSezioni.Tasto(id: "salva", testo: "SALVA IN VITALS", frasi: ["salva in vitals", "salva la serie", "salva l allenamento", "salvala in vitals"])]
+        return MiniSezioni.Dati(grande: "Ultima serie", piccole: piccole, tasti: tasti, nota: s.salvata ? "Salvata in Vitals" : nil)
     }
 
     private func dato(_ titolo: String, _ valore: String, caldo: Bool) -> some View {
@@ -625,11 +646,49 @@ struct AnteprimaAllenatore: UIViewRepresentable {
 // MARK: - Il motore: fotocamera, Vision, conteggio e commenti
 
 @MainActor
+/// 14.0 (34) · una serie chiusa del Trainer: «SALVA IN VITALS» la scrive nell'app Salute come allenamento (forza funzionale), con le
+/// ripetizioni; Vitals legge gli allenamenti da Salute.
+struct SerieAllenatore: Equatable {
+    let ripetizioni: Int
+    let inizio: Date
+    let fine: Date
+    let giunto: String
+    let schiena: Int?
+    let simmetria: Int?
+    var salvata = false
+
+    /// Nil: salvata; se no il perché, in parole semplici.
+    static func salva(_ s: SerieAllenatore) async -> String? {
+        guard HKHealthStore.isHealthDataAvailable() else { return "Salute non c'è su questo dispositivo" }
+        let store = HKHealthStore()
+        let tipo = HKObjectType.workoutType()
+        do {
+            try await store.requestAuthorization(toShare: [tipo], read: [])
+            guard store.authorizationStatus(for: tipo) == .sharingAuthorized else {
+                return "Serve il permesso: Salute › Condivisione › JARVIS › Allenamenti"
+            }
+            let c = HKWorkoutConfiguration()
+            c.activityType = .functionalStrengthTraining
+            c.locationType = .indoor
+            let b = HKWorkoutBuilder(healthStore: store, configuration: c, device: .local())
+            try await b.beginCollection(at: s.inizio)
+            try await b.addMetadata([HKMetadataKeyIndoorWorkout: true, "JARVIS ripetizioni": s.ripetizioni])
+            try await b.endCollection(at: max(s.fine, s.inizio.addingTimeInterval(1)))
+            _ = try await b.finishWorkout()
+            return nil
+        } catch {
+            return "Salute non l'ha salvata: \(error.localizedDescription)"
+        }
+    }
+}
+
 final class MotoreAllenatore: NSObject, ObservableObject {
     enum Giunto { case busto, mani, ginocchia, ologramma }   // build 23: l'Ologramma al posto dello Specchio
 
     @Published var posa: [VNHumanBodyPoseObservation.JointName: CGPoint]?
     @Published var ripetizioni = 0
+    /// 14.0 (34): l'ultima serie chiusa, per la scheda della 3V («SALVA IN VITALS»).
+    @Published var ultimaSerie: SerieAllenatore?
     @Published var inclinazioneSchiena: Double = 0
     @Published var simmetria: Double = 100
     @Published var posturaFuori = false
@@ -767,8 +826,23 @@ final class MotoreAllenatore: NSObject, ObservableObject {
         }
         commento = frase
         Task { await parla(frase) }
+        if n > 0 {
+            ultimaSerie = SerieAllenatore(ripetizioni: n, inizio: inizioSerie, fine: Date(), giunto: nomeGiunto,
+                                          schiena: serieSchiena.isEmpty ? nil : Int(schiena.rounded()),
+                                          simmetria: serieSimmetria.isEmpty ? nil : Int(simm.rounded()))
+        }
         azzera()
         commento = frase
+    }
+
+    /// Il giunto contato, come lo dicono i tasti.
+    private var nomeGiunto: String {
+        switch giunto {
+        case .busto: return "busto"
+        case .mani: return "mani"
+        case .ginocchia: return "ginocchia"
+        case .ologramma: return "ologramma"
+        }
     }
 
     private func configura(frontale nuova: Bool) {

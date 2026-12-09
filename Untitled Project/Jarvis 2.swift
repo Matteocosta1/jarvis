@@ -1672,6 +1672,8 @@ final class Jarvis: NSObject, ObservableObject {
             }
             if filo.comando(c) { return true }
         }
+        // 14.0 (34): la frase di un tasto delle schede nella 3V (ASCOLTA, REC, TI PENSO…), solo con la sua scheda sullo schermo
+        if MiniSezioni.condivise.aVoce(detta) { return true }
         if Benvenuto.eFraseDiTony(frase) { fraseDiTony(); return true }
         // 9 nov (logica approvata dal signore): «spegni il microfono» = SPENTO (come la pressione lunga sul reattore)
         let ordine = frase.lowercased().trimmingCharacters(in: CharacterSet(charactersIn: " ,.!?;:"))
@@ -2957,6 +2959,7 @@ final class Jarvis: NSObject, ObservableObject {
         // test delle 17:05, tre chiamate), e così la risposta a «Sir, quale tab?»
         let detta = Jarvis.togliRichiamo(frase).0
         if ComandoTab.riconosci(detta) != nil { return true }
+        if MiniSezioni.condivise.riconosce(detta) { return true }                 // 14.0 (34): i tasti delle schede nella 3V
         if let fino = Filo.condiviso.chiedeQualeFino, Date() < fino, ComandoTab.rispostaQuale(detta) != nil { return true }
         let ripensata = FineFrase.ultimaIntenzione(frase)
         return !ripensata.isEmpty && !FineFrase.comandoComposto(ripensata) && ComandoVocale.riconosci(ripensata, dentro: dentro) != nil

@@ -553,7 +553,8 @@ extension VistaWiretap {
         return MiniSezioni.Dati(grande: w.attivo ? (w.inPausa ? "IN PAUSA \(tempo)" : "REC \(tempo)") : (w.confermato.isEmpty ? "Pronto" : "Fermo \(tempo)"),
                                 piccole: ["Trascrive la stanza · l'audio non si salva"],
                                 voci: righe.enumerated().map { MiniSezioni.Voce(id: "riga\($0.offset)", testo: $0.element) },
-                                tasti: [MiniSezioni.Tasto(id: "rec", testo: w.attivo ? "STOP" : "REC", acceso: w.attivo, rosso: true)])
+                                tasti: [MiniSezioni.Tasto(id: "rec", testo: w.attivo ? "STOP" : "REC", acceso: w.attivo, rosso: true,
+                                                          frasi: w.attivo ? [] : ["registra", "rec", "avvia la registrazione", "inizia a registrare", "registra la stanza"])])
     }
 
     fileprivate func chiediChiusura() {

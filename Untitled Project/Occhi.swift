@@ -487,6 +487,34 @@ struct Occhi: View {
             stark.visore.imposta(attivo: false, olo: false, bersaglio: nil)
             motore.ferma()
         }
+        // 14.0 (34): la scheda nella 3V. CUCINA: AGGIUNGI ALLA SPESA chiede a JARVIS di mettere nella Spesa quello che manca per la ricetta
+        // che ha appena proposto (una risposta del cervello). OCCHI: le etichette e CERCA vivono sulla fotocamera, che c'è solo davanti:
+        // il tasto riporta gli Occhi davanti e le accende
+        .schedaTab(cucina ? "Cucina" : "Occhi", perLaTab) { id in
+            switch id {
+            case "spesa":
+                MiniSezioni.chiedi?("Jarvis, aggiungi alla spesa quello che manca per la ricetta che mi hai appena proposto.")
+                return "Chiesto a JARVIS: mette nella Spesa quello che manca"
+            case "etichette", "cerca":
+                _ = await Regia.condivisa.esegui(["sezione": "Occhi", "azione": "apri"])
+                try? await Task.sleep(for: .milliseconds(500))
+                _ = OcchiAperti.stark?(id == "cerca" ? .cerca : .etichette(true))
+                return nil
+            default:
+                return nil
+            }
+        }
+    }
+
+    private var perLaTab: MiniSezioni.Dati {
+        if cucina {
+            return MiniSezioni.Dati(grande: "Cucina", piccole: ["Quello che manca va nella Spesa"],
+                                    tasti: [MiniSezioni.Tasto(id: "spesa", testo: "AGGIUNGI ALLA SPESA",
+                                                              frasi: ["aggiungi alla spesa", "aggiungilo alla spesa", "aggiungi quello che manca", "metti in lista quello che manca"])])
+        }
+        return MiniSezioni.Dati(grande: "Occhi", piccole: ["Un tocco: tornano davanti"],
+                                tasti: [MiniSezioni.Tasto(id: "etichette", testo: "ETICHETTE", frasi: ["mostra le etichette", "accendi le etichette"]),
+                                        MiniSezioni.Tasto(id: "cerca", testo: "CERCA", frasi: ["cerca questo sul web", "cercalo sul web"])])
     }
 
     // MARK: Build 23 — riconoscimento, ologramma, CERCA
