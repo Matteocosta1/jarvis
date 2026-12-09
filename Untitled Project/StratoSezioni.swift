@@ -50,11 +50,11 @@ enum WiretapAperto {
     static var quandoSiApre: (() -> Void)?
     static var quandoSiChiude: (() -> Void)?
     /// Il Wiretap sta registrando: il microfono è suo.
-    private(set) static var registra = false
+    private(set) static var inRegistrazione = false
     /// Il Wiretap prende (`si`) o lascia il microfono: lo dice a JARVIS.
     static func microfono(_ si: Bool) {
-        guard si != registra else { return }
-        registra = si
+        guard si != inRegistrazione else { return }
+        inRegistrazione = si
         if si { quandoSiApre?() } else { quandoSiChiude?() }
     }
     /// 13.9 (3) (il signore, 24 nov: «Wiretap funziona malissimo: registra alcune parole, dopo una pausa perde il resto, il verbale
@@ -78,7 +78,7 @@ enum MicrofonoSezioni {
     static func entra(_ o: AnyObject) { orecchi[ObjectIdentifier(o)] = Debole(o) }
     static func esce(_ o: AnyObject) { orecchi[ObjectIdentifier(o)] = nil }
     static var occupato: Bool {
-        if WiretapAperto.registra { return true }                        // 14.0 (31): solo mentre registra
+        if WiretapAperto.inRegistrazione { return true }                        // 14.0 (31): solo mentre registra
         orecchi = orecchi.filter { $0.value.oggetto != nil }
         return !orecchi.isEmpty
     }

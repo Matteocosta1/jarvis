@@ -712,7 +712,7 @@ final class Jarvis: NSObject, ObservableObject {
     func ascoltaSubito(bip: Bool = false) {
         guard fase == .attesa else { return }
         // 13.9 (4): il microfono è del Wiretap (aperto, anche dietro): lo dice invece di restare zitto
-        if WiretapAperto.registra { avviso = "Il microfono è del Wiretap che registra, Sir."; return }   // 14.0 (31): solo mentre registra
+        if WiretapAperto.inRegistrazione { avviso = "Il microfono è del Wiretap che registra, Sir."; return }   // 14.0 (31): solo mentre registra
         Task { await avviaAscolto(bip: bip) }
     }
 
@@ -1354,7 +1354,7 @@ final class Jarvis: NSObject, ObservableObject {
     }
 
     private func aggiornaRichiamo() {
-        if WiretapAperto.registra {                      // 13.9 (3): il microfono è del Wiretap, nemmeno il «Jarvis» in attesa (14.0 (31): solo mentre registra)
+        if WiretapAperto.inRegistrazione {                      // 13.9 (3): il microfono è del Wiretap, nemmeno il «Jarvis» in attesa (14.0 (31): solo mentre registra)
             avvioRichiamo?.cancel()
             if Jarvis.usaAscoltoCloud { attesaMac.ferma() } else { richiamo.ferma() }
             return
@@ -3493,7 +3493,7 @@ final class Jarvis: NSObject, ObservableObject {
     private func avviaAscolto(bip: Bool = false, tentativo: Int = 0, dalNome: Bool = false, silenzio: Double? = nil) async {
         avviso = nil
         guard fase == .attesa, !micSpento else { return }      // microfono spento a mano: nessun ascolto finché non ritocca
-        guard !WiretapAperto.registra else { return }          // 13.9 (3): il microfono è del Wiretap che registra (anche il seguito, il diario…)
+        guard !WiretapAperto.inRegistrazione else { return }          // 13.9 (3): il microfono è del Wiretap che registra (anche il seguito, il diario…)
         guard await Jarvis.chiediPermessi() else {
             avviso = "Servono microfono e riconoscimento vocale: li attivi in Impostazioni › Jarvis."
             return
@@ -5532,7 +5532,7 @@ extension Jarvis {
     /// approvata (Apri e Fine) e il pallino arancione di iOS. Il dialogo fuori dall'app è quello di sempre (#16): finito, il
     /// microfono si spegne da solo. Falso: non può (Mac, microfono spento a mano).
     func ascoltaDaFuori() -> Bool {
-        guard !Jarvis.usaAscoltoCloud, !micSpento, !WiretapAperto.registra else { return false }
+        guard !Jarvis.usaAscoltoCloud, !micSpento, !WiretapAperto.inRegistrazione else { return false }
         tacePerPolso = false                           // gli parla lui: JARVIS risponde a voce
         attesaPolso = false
         if UIApplication.shared.applicationState != .background {

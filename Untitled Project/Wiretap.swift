@@ -101,7 +101,7 @@ final class Wiretap: ObservableObject {
         // 14.0 (31): il microfono lo prende adesso che registra (aperto e fermo era di JARVIS): JARVIS glielo lascia, un attimo e parte
         WiretapAperto.microfono(true)
         try? await Task.sleep(for: .milliseconds(250))
-        guard !attivo, WiretapAperto.registra else { return }           // intanto chiuso (o già partito): niente
+        guard !attivo, WiretapAperto.inRegistrazione else { return }           // intanto chiuso (o già partito): niente
         do {
             try accendiMicrofono(categoria: true)
         } catch {
@@ -244,17 +244,9 @@ final class Wiretap: ObservableObject {
         parziale = ""
         presa.metti(nil)
         compito = nil
-        if let c = ComandoVocale.riconosci(chiuso, serveJarvis: true, dentro: .wiretap) {   // «Jarvis, fai il verbale»
-            // 13.9 (3): «Jarvis, fai il verbale» manda la trascrizione a JARVIS, come il tasto (prima la salvava nell'Archivio
-            // e chiudeva, senza verbale). «Fine riunione», «ferma la registrazione»: come prima.
-            if c == .chiudiSezione("Wiretap"), Wiretap.chiedeVerbale(chiuso), let v = verbaleAVoce { v(); return }
-            comando?(c)                       // la frase di comando non entra nel verbale
-            // MARK XI: «Jarvis, quella di prima», «mettila da parte»… muovono le sezioni, «Jarvis, apri…» manda il Wiretap dietro e,
-            // col Wiretap dietro, «Jarvis, chiudi» vale per la sezione davanti: la registrazione continua, se il comando non l'ha
-            // fermata (la vista del Wiretap ferma da sé quando serve). Le dettature (Messaggi, Studio) come prima.
-            if attivo, comando != nil || c.navigaSezioni { nuovaFrase() }
-            return
-        }
+        // 14.0 (31) (il signore, 9 dic 04:30: «quando sta registrando e qualcuno dice Jarvis, registra Jarvis; e Jarvis non deve
+        // prendere il comando che parte da Wiretap»): mentre registra niente è un comando, tutto va nel testo. Si comanda coi tasti
+        // (Stop, Verbale, Chiudi). Prima «Jarvis, fai il verbale», «Jarvis, apri…» detti nella stanza diventavano comandi.
         if !chiuso.isEmpty { confermato.append(chiuso) }
         // una frase chiusa appena aperta (un errore del riconoscimento, niente parlato): la prossima tra mezzo secondo, non a raffica
         if Date().timeIntervalSince(inizioFrase) < 0.5 {
