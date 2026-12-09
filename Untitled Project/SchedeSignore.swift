@@ -1375,7 +1375,6 @@ struct VistaCuoreTelefono: View {
         guard let b = polso.battito, let q = polso.battitoQuando, polso.erroreBattito == nil else { return MiniSezioni.Dati(tasti: [tasto]) }
         return MiniSezioni.Dati(grande: "\(b) bpm", piccole: ["Dall'orologio · \(DatiTravel.ora(q))"], tasti: [tasto])
     }
-    }
 
     /// 12.0 (10): il cuore a schermo, per JARVIS.
     private var testoSchermo: String {
