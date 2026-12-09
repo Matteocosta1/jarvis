@@ -5908,9 +5908,9 @@ function scegliModello(testo: string, conImmagine: boolean, dispositivo = "iphon
   //   né per le parole comuni («spiega», «ricorda», «email», «serata», «prepara»…). Una foto da sola non basta più per Opus.
   if (secco && !conImmagine && MODELLO_RISERVA) return MODELLO_RISERVA;
   if (dispositivo === "orologio" && MODELLO_RISERVA) return MODELLO_RISERVA;   // al polso conta la prontezza
-  // 30 nov sera (dialogo della cassa: 11,7 s per «quindi hai analizzato entrambe le casse…?»): le domande su un lavoro già fatto
-  // («hai analizzato…?», «l'hai valutato?», «abbiamo confrontato…») non chiedono un'analisi nuova: niente Opus per quelle parole.
-  const pesante = OPUS_SU_RICHIESTA.test(t.replace(GIA_FATTO, " ").replace(/(?:modalit[aà]|l['’ ]?et[aà]|la et[aà])\s+confront\w*/g, " "));   // v211: il nome della modalità non è una richiesta di ragionare
+  // Niente Opus per le parole che non chiedono niente a JARVIS: un lavoro già fatto («hai analizzato…?», 30 nov) e quello che il
+  // signore racconta di aver detto a un altro («gli dicevo scrivi una mail a Meta», 9 dic), fino alla virgola o al punto.
+  const pesante = OPUS_SU_RICHIESTA.test(t.replace(RIFERITO, " ").replace(GIA_FATTO, " ").replace(/(?:modalit[aà]|l['’ ]?et[aà]|la et[aà])\s+confront\w*/g, " "));   // v211: il nome della modalità non è una richiesta di ragionare
   if (!pesante && MODELLO_RISERVA && Deno.env.get("SEMPRE_OPUS") !== "1") return MODELLO_RISERVA;
   return MODELLO;
 }
@@ -5918,6 +5918,7 @@ function scegliModello(testo: string, conImmagine: boolean, dispositivo = "iphon
 /// scrivere un testo vero (mail, lettera, proposta, post, relazione), codice e conti. «Pensaci bene» lo chiede apposta.
 /// «\b» in JavaScript non vale per le lettere accentate: qui servono solo parole senza accento in testa.
 const GIA_FATTO = /\b(?:hai|ha|abbiamo|avete|hanno)\s+(?:gia\s+|già\s+|bene\s+)?(?:analizzat|valutat|confrontat|ragionat|approfondit)\w*/g;
+const RIFERITO = /\b(?:gli|le)\s+(?:dico|dicevo|ho detto|avevo detto|chiedo|chiedevo|ho chiesto|avevo chiesto)\b[^,.;:!?]*/g;
 const OPUS_SU_RICHIESTA = new RegExp([
   // v214 (2 dic): «analisi» e «confronto» da soli non chiedono di ragionare («un'ottima analisi», «da questa analisi», «a confronto»):
   // Opus solo per la richiesta vera («fammi un'analisi», «fai un confronto», «confronto tra», «confronta», «confrontiamoci»)
