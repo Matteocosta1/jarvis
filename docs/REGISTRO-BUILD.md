@@ -58,7 +58,16 @@ Punto fermo: la conversazione era perfetta prima della modifica del volume (403c
 Dopo la 8.0 (5), se il dialogo va, si rimettono uno alla volta: volume all'avvio, comandi LiDAR/Sentinella/Wiretap,
 comandi Allenatore/Interprete/rapidi — una build per pezzo, provata ogni volta.
 
-## ⭐ CERVELLO DI RIFERIMENTO — 7 dic 2026, 06:05 (Alessandro, 03:54: «questo forse è davvero il miglior cervello»; fissato dopo il test del 307 sul pronome, come promesso)
+## ⭐ CERVELLO DI RIFERIMENTO — 9 dic 2026, 13:15 (Alessandro, 12:20: «appena sappiamo che il riscaldamento funziona il 318 diventa il migliore»; prima: «è meglio il 317», «questo cervello è davvero il migliore che abbiamo creato»)
+
+- **jarvis versione 318**, sha256 `07dad7bc4a7811d00aae40a207759db5b2424e53d83a608ca77cbff0c8121335`
+- **jarvis-briefing versione 59** (la stessa del 7 dic), sha256 `b5fe653e541df4752893372b407bf8f10c2c280f6c489e49a5c1a10b98a09509`
+- Fissati nel commit **`28b1c4cd1f45c15f39c7dc4e49f68e40ffa82c45`** e in copia in `supabase/riferimento/cervello-migliore-9dic/` (stesse impronte).
+- Rispetto al 307: le istruzioni del 317 (il 307 migliorato) e il riscaldo che scalda la memoria delle chiamate vere (318). **Verificato alle 12:50:02**, dopo 48 minuti di silenzio: esito «riscaldo», impronta 9de16550 come le frasi vere, 70.902 token letti dalla memoria, 0 scritti (≈0,007 $). Prima del 318 ogni prima frase dopo una pausa riscriveva ~77.000 token (≈0,31 $).
+- **Per tornarci** (sempre con il via del signore): jarvis-deploy `?funzione=jarvis&da=github&ref=28b1c4cd1f45c15f39c7dc4e49f68e40ffa82c45&sha=07dad7bc4a7811d00aae40a207759db5b2424e53d83a608ca77cbff0c8121335` (il briefing è già il 59).
+- Il riferimento del 7 dic (307, sotto) resta come seconda via di ritorno.
+
+## Riferimento precedente — 7 dic 2026, 06:05 (Alessandro, 03:54: «questo forse è davvero il miglior cervello»; fissato dopo il test del 307 sul pronome, come promesso)
 
 - **jarvis versione 307**, sha256 `aef868575f5002d6ff568971cf682f2693b3f23e458a84227a39b7c8acfd3a1a`
 - **jarvis-briefing versione 59**, sha256 `b5fe653e541df4752893372b407bf8f10c2c280f6c489e49a5c1a10b98a09509`
@@ -624,6 +633,7 @@ Cervello **v139** (commit 784a26a, impronta 6ac92616…) poi **v140** (Gemini pr
 - **Verifiche gratis prima di pubblicare:** sintassi (TypeScript, 0 errori); controllo dei tipi identico al 317 (le stesse 123 segnalazioni di Deno e moduli che qui non ci sono, nessuna nuova); prova in node con gli strumenti veri presi dal database: col 317 riscaldo ≠ chiamate vere, col 318 uguali, anche con 200 ordini delle chiavi diversi. Dopo: la funzione risponde (405 a una richiesta senza corpo, nessun crash).
 - Da verificare al primo riscaldo dopo 45 minuti di silenzio: impronta 9de16550 come le frasi vere e «riscaldo» (lettura, ≈0,007 $), non «riscaldo_scritto».
 - Costo della pubblicazione: 0 $ (prova saltata, istruzioni identiche).
+- **12:50 riscaldo verificato** (controllato alle 13:15): «riscaldo», impronta 9de16550, 70.902 letti, 0 scritti. Il 318 diventa il cervello di riferimento (in testa al registro).
 - 12:03 primo controllo: nessun riscaldo ancora (il signore ha parlato 11:56–12:02); le sue frasi leggono la memoria con l'impronta 9de16550, nessuna riscrittura (la prima dopo 46 minuti: 77.483 letti, 0 scritti, pronta in 2 s). Secondo controllo alle 13:20.
 - 12:17 (il signore: «sì»): memoria 457 riscritta senza doppio senso. Prima «ciambella… preferita ai frutti di bosco» (letta come «preferita rispetto ai frutti di bosco»: alle 12:00 JARVIS ha detto «crema»), ora «la farcitura preferita è la marmellata ai frutti di bosco, il pistacchio è la seconda scelta» (vettori azzerati, si rifanno da soli). Dal dialogo delle 12, ricontrollato: le tre risposte «assenti» (11:09, 11:58:11, 11:58:51) non sono un buco: sono turni che hanno letto testo da fuori (briefing con la posta, log) e la risposta sta in jarvis_fuori, come deciso col v247 (4 dic). Il 405 (il mio controllo dopo la pubblicazione, GET senza corpo) JARVIS l'aveva spiegato con prudenza («se a quell'ora ha lanciato qualcosa a mano, è quello») e ha confermato solo dopo che il signore ha detto di aver lanciato un controllo dal Mac: nessun difetto. Errore mio di lettura, corretto.
 

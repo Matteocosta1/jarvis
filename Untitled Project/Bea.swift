@@ -181,7 +181,7 @@ struct VistaBea: View {
             let ammessi = CharacterSet.urlQueryAllowed.subtracting(CharacterSet(charactersIn: "&+=?#"))
             if let c = t.addingPercentEncoding(withAllowedCharacters: ammessi),
                let u = URL(string: "https://wa.me/\(Rubrica.internazionale(numero))?text=\(c)") {
-                UIApplication.shared.open(u)
+                _ = await UIApplication.shared.open(u)
             }
             pensieroTab = nil
             return "«Ti penso» scritto in WhatsApp: lo manda lei"
