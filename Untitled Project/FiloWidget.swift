@@ -225,7 +225,7 @@ private struct SchedaFilo: View {
     var fermo = false
     @ObservedObject private var filo = Filo.condiviso
     /// 14.0 (31): con una scheda in mano (il ritorno verso la tab bassa) la lista non scorre e la tab non va via col dito.
-    @ObservedObject private var trascina = Trascina.condiviso
+    @ObservedObject private var ologramma = Trascina.condiviso
     /// Il fondo scuro: da quanto a quanto sta andando, e da quando (lo legge la cornice a ogni fotogramma, 120 Hz).
     @State private var scuro: (da: Double, a: Double, t0: Date) = (da: 0.93, a: 0.93, t0: .distantPast)
     /// 14.0 (29): la cornice si accende mentre una pagina della tab bassa è in mano (0,45), di più quando è sopra (1), e all'arrivo un
@@ -335,7 +335,7 @@ private struct SchedaFilo: View {
             }
             .scrollIndicators(.hidden)
             .scrollBounceBehavior(.basedOnSize)
-            .scrollDisabled(trascina.attiva)
+            .scrollDisabled(ologramma.attiva)
             .frame(height: altezza)
             .animation(.timingCurve(0.2, 0.8, 0.2, 1, duration: 0.26), value: altezza)   // si stringe e si riapre col contenuto
             .mask { Sfuma(sopra: sopra, sotto: sotto) }
