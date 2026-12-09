@@ -525,7 +525,7 @@ nonisolated enum ComandoTab: Equatable {
     case nascondi(QualeTab)           // «nascondi la tab», «via la tab»: va via, si richiama, le sezioni restano aperte
     case chiudi(QualeTab)             // «chiudi la tab»: chiude, con le sezioni dentro
     case richiama(QualeTab)           // «richiama la tab», «riapri la tab», «apri la tab bassa», «mostrami le pagine»
-    case lancia                       // «lanciala nella tab»: la pagina al centro della tab bassa vola nella 3V
+    case lancia(QualeTab)             // «lanciala nella tab (alta)»: la pagina al centro della tab bassa vola nella 3V (verso la bassa: con la base)
     case foto                         // «mettila nella tab», «riapri la tab con i graffiti»: le foto dell'ultima ricerca
     case vedi(Int, esplicito: Bool)   // «aprila», «a tutto schermo» (0), «la seconda» (1)…, «l'ultima» (-1); esplicito: dice «foto»/«video»
     case pagina(Int)                  // «pagina dopo» (+1) / «pagina prima» (-1): la carta al centro del Cover Flow
@@ -599,7 +599,11 @@ nonisolated enum ComandoTab: Equatable {
         if e("pagine normali|(la )?tab bassa normale") { return .misura(.normale, .bassa) }
         if e("(le )?tab normali|tab tutte normali") { return .misura(.normale, .tutte) }
         // il lancio: la pagina al centro della tab bassa nella 3V
-        if e("(lancia|lanciala|lancialo|lanciami|butta|buttala|buttalo|manda|mandala|mandalo)( la pagina| questa pagina| la sezione)? (nella|sulla|in) tab( alta| di sopra| grande)?") { return .lancia }
+        if e("(lancia|lanciala|lancialo|lanciami|butta|buttala|buttalo|manda|mandala|mandalo)( la pagina| questa pagina| la sezione)? (nella|sulla|in) tab( alta| di sopra| grande| bassa| di sotto| piccola)?") {
+            if t.hasSuffix(" bassa") || t.hasSuffix(" di sotto") || t.hasSuffix(" piccola") { return .lancia(.bassa) }
+            if t.hasSuffix(" alta") || t.hasSuffix(" di sopra") || t.hasSuffix(" grande") { return .lancia(.alta) }
+            return .lancia(.vista)
+        }
         // la tab bassa detta da sola: la richiama
         if e("la tab bassa|tab bassa|tab delle pagine|la tab delle pagine") { return .richiama(.bassa) }
         // il verbo col pronome, da solo
@@ -639,6 +643,29 @@ nonisolated enum ComandoTab: Equatable {
         // «le altre», «fammi vedere le altre foto»: quelle dietro «+N» (la prima che non si vede)
         if m == "le altre" || m == "gli altri" || m == "tutte le altre" { return .vedi(4, esplicito: esplicito) }
         return nil
+    }
+
+    /// 14.0 (31) (il signore, 19:33–19:35: «se mi parli al singolare, con due tab è ovvio che Jarvis deve chiedere quale»): detto
+    /// senza dire quale tab, con tutte e due aperte, il comando aspetta la risposta a «Sir, quale tab?». Con una sola aperta va a
+    /// quella. Richiamare no (non è aperta: va all'alta).
+    var senzaQuale: Bool {
+        switch self {
+        case .gradino(_, let q), .misura(_, let q), .fissa(_, let q), .nascondi(let q), .chiudi(let q), .lancia(let q): return q == .vista
+        default: return false
+        }
+    }
+
+    /// Lo stesso comando, per la tab della risposta.
+    func per(_ q: QualeTab) -> ComandoTab {
+        switch self {
+        case .gradino(let su, _): return .gradino(su: su, q)
+        case .misura(let m, _): return .misura(m, q)
+        case .fissa(let si, _): return .fissa(si, q)
+        case .nascondi: return .nascondi(q)
+        case .chiudi: return .chiudi(q)
+        case .lancia: return .lancia(q)
+        default: return self
+        }
     }
 
     private static func comando(_ v: Verbo, _ q: QualeTab) -> ComandoTab {
@@ -683,7 +710,8 @@ nonisolated enum ComandoTab: Equatable {
         switch self {
         case .vedi(_, let esplicito): return Filo.condiviso.mediaInVista && (esplicito || Filo.condiviso.fotoUltimaParola)
         case .foto: return Filo.condiviso.haFoto
-        case .pagina, .paginaApri, .paginaChiudi, .lancia: return bassa
+        case .pagina, .paginaApri, .paginaChiudi: return bassa
+        case .lancia: return alta || bassa
         case .richiama: return false
         case .gradino(_, let q), .misura(_, let q), .fissa(_, let q), .nascondi(let q), .chiudi(let q): return vale(q)
         }

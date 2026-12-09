@@ -560,7 +560,9 @@ final class Filo: ObservableObject {
     }
 
     /// 14.0 (30): con tutte e due le tab aperte «chiudi la tab» chiede quale: fino a quando vale la risposta («la bassa», «l'alta»).
+    /// 14.0 (31): tutti i comandi detti senza dire quale tab (ComandoTab.senzaQuale): quello che aspetta la risposta.
     var chiedeQualeFino: Date?
+    var inAttesaDiQuale: ComandoTab?
 
     /// 14.0 (30): la tab è fissata (la puntina in testata): fissata vuota, o fissato tutto quello che c'è.
     var tabFissata: Bool { vuota ? vuotaFissa : (!visti.isEmpty && visti.allSatisfy(\.fisso)) }
@@ -702,8 +704,11 @@ final class Filo: ObservableObject {
             }
             // come la regia (13.9 (34)): con una sezione davanti prima va da parte, poi la tab bassa si apre (già lì e piccola: grande)
             if r == .bassa || r == .tutte { Task { _ = await Regia.condivisa.esegui(["azione": "pagineapri"]) } }
-        case .lancia:
-            guard p.su, p.lancia() else { Suoni.errore(); break }
+        case .lancia(let q):
+            // nella tab alta: la pagina al centro della bassa ci vola dentro. Nella bassa (dalla 3V): arriva con la base, per ora no.
+            // Detto senza quale con una sola tab aperta: la bassa aperta lancia nell'alta, l'alta da sola non ha da dove lanciare
+            let verso: QualeTab = q == .vista ? (p.su ? .alta : .bassa) : q
+            guard verso == .alta, p.su, p.lancia() else { Suoni.errore(); break }
         // «pagina dopo», «apri questa pagina», «chiudi questa pagina»: solo con la tab bassa aperta; se no la frase è per altro
         // (la pagina web del Browser, il diario) e va avanti
         case .pagina(let passo):

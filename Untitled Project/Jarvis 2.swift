@@ -1656,13 +1656,16 @@ final class Jarvis: NSObject, ObservableObject {
         // aperte: «Sir, quale tab?», e la risposta («la bassa», «l'alta», «tutte e due») entro 12 secondi chiude quella
         let detta = Jarvis.togliRichiamo(frase).0
         let filo = Filo.condiviso
-        if let fino = filo.chiedeQualeFino {
+        if let fino = filo.chiedeQualeFino, let attesa = filo.inAttesaDiQuale {
             filo.chiedeQualeFino = nil
-            if Date() < fino, let q = ComandoTab.rispostaQuale(detta) { _ = filo.comando(.chiudi(q)); return true }
+            filo.inAttesaDiQuale = nil
+            if Date() < fino, let q = ComandoTab.rispostaQuale(detta) { _ = filo.comando(attesa.per(q)); return true }
         }
         if let c = ComandoTab.riconosci(detta) {
-            if c == .chiudi(.vista), filo.aperta, Pagine.condivisa.su {
+            // 14.0 (31): con tutte e due le tab aperte, ogni comando senza «quale» chiede (il signore, 19:33)
+            if c.senzaQuale, filo.aperta, Pagine.condivisa.su {
                 filo.chiedeQualeFino = Date().addingTimeInterval(12)
+                filo.inAttesaDiQuale = c
                 annunciaConSeguito("Sir, quale tab?")
                 return true
             }
