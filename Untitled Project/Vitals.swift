@@ -80,6 +80,19 @@ struct VistaVitals: View {
                 return .fatto("periodo \(g) giorni", battuta: { Battute.lampo() })
             },
         ])
+        // 14.0 (33): la scheda nella 3V (come la pagina di prova): «PERCHÉ 87%?» chiede a JARVIS cosa tiene giù la prontezza
+        // (una risposta del cervello, come «Jarvis, come sto oggi?»)
+        .schedaTab("Vitals", perLaTab) { _ in
+            let p = DatiOrganismo.calcola(oggi: oggi, storia: storia, diario: dati).prontezza
+            MiniSezioni.chiedi?(p.map { "Jarvis, perché la mia prontezza oggi è al \($0)%? Dimmi cosa la tiene giù." }
+                                ?? "Jarvis, come sto ultimamente? Guarda i miei Vitals degli ultimi \(giorni) giorni.")
+            return "Chiesto a JARVIS: risponde a voce"
+        }
+    }
+
+    private var perLaTab: MiniSezioni.Dati {
+        let p = DatiOrganismo.calcola(oggi: oggi, storia: storia, diario: dati).prontezza
+        return MiniSezioni.Dati(tasti: [MiniSezioni.Tasto(id: "perche", testo: p.map { "PERCHÉ \($0)%?" } ?? "COME STO?")])
     }
 
     /// 12.0 (10): «7», «una settimana», «trenta giorni», «un mese», «tre mesi», «90» → 7, 30 o 90 (nil: non è un periodo).

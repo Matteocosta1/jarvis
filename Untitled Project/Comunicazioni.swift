@@ -287,6 +287,24 @@ struct VistaMessaggi: View {
         // 12 nov (CampoInAlto): toccato il campo, la pagina lo porta in cima: la rubrica (o Invia) resta sopra la tastiera
         .onChange(of: scrivendo) { _, su in if su { CampoInAlto.porta(scelto == nil ? "messaggiCerca" : "messaggiTesto") } }
         .regia("Messaggi", stato: testoSchermo, azioni: azioniRegia)     // 12.0 (10): la regia
+        // 14.0 (33): la scheda nella 3V (come la pagina di prova): gli ultimi ricevuti; un tocco e risponde a voce (JARVIS chiede cosa
+        // scrivere, poi «lo mando?» come sempre)
+        .schedaTab("Messaggi", perLaTab) { id in
+            guard let v = ricevuti.first(where: { $0.id.uuidString == id }) else { return nil }
+            MiniSezioni.chiedi?("Jarvis, voglio rispondere a \(v.nome): chiedimi cosa scrivere, poi mandalo.")
+            return "Mi detti la risposta per \(v.nome)…"
+        }
+    }
+
+    private var perLaTab: MiniSezioni.Dati {
+        let n = ricevuti.count
+        let grande: String = n == 0 ? "Nessun messaggio" : (n == 1 ? "1 messaggio" : "\(n) messaggi")
+        let piccole: [String] = n == 0 ? [] : ["Un tocco e risponde a voce"]
+        let voci: [MiniSezioni.Voce] = ricevuti.prefix(3).map { v in
+            let quando: String = v.quando.formatted(.relative(presentation: .numeric, unitsStyle: .abbreviated))
+            return MiniSezioni.Voce(id: v.id.uuidString, testo: "\(v.nome): \(v.testo ?? "")", coda: quando)
+        }
+        return MiniSezioni.Dati(grande: grande, piccole: piccole, voci: voci)
     }
 
     // MARK: 12.0 (10) · La regia
@@ -593,6 +611,19 @@ struct VistaTelefono: View {
             Button("Annulla", role: .cancel) {}
         }
         .regia("Telefono", stato: testoSchermo, azioni: azioniRegia)     // 12.0 (10): la regia
+        // 14.0 (33): la scheda nella 3V (come la pagina di prova): gli ultimi chiamati, un tocco e chiama (iOS chiede la conferma)
+        .schedaTab("Telefono", perLaTab) { id in
+            guard let v = registro.first(where: { Rubrica.pulisci($0.numero) == id }) else { return nil }
+            chiama(nome: v.nome, numero: v.numero)
+            return "Chiamo \(v.nome)…"
+        }
+    }
+
+    private var perLaTab: MiniSezioni.Dati {
+        var visti = Set<String>()
+        let ultimi = registro.filter { visti.insert(Rubrica.pulisci($0.numero)).inserted }.prefix(4)
+        let voci: [MiniSezioni.Voce] = ultimi.map { MiniSezioni.Voce(id: Rubrica.pulisci($0.numero), testo: $0.nome, coda: $0.numero) }
+        return MiniSezioni.Dati(grande: "Recenti", piccole: [ultimi.isEmpty ? "Nessuna chiamata" : "Un tocco e chiama"], voci: voci)
     }
 
     // MARK: 12.0 (10) · La regia

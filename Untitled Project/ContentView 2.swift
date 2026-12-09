@@ -262,6 +262,7 @@ struct ContentView: View {
                 MotoreGuida.condiviso.parla = { [jarvis] frase in jarvis.annuncia(frase) }   // build 23: la GUIDA di SATELLITE parla
                 Regia.condivisa.pila = pila                                                 // 12.0 (10): la regia vede le sezioni aperte
                 Regia.condivisa.vai = { strada in regiaVai(strada) }                        // e le muove
+                MiniSezioni.chiedi = { frase in chiedi(frase) }                              // 14.0 (33): le domande dai tasti della 3V
                 // 14 nov (il signore: «avvio l'Apple Watch e l'iPhone appoggiato, con JARVIS chiuso, fa il suono di avvio; a volte
                 // anche mentre ascolto le canzoni»): l'orologio, parlando con l'iPhone (parola d'ordine, MUSICA), sveglia l'app in
                 // sottofondo e iOS ne costruisce la schermata: partiva la sequenza d'avvio con la sua musica. Dietro, l'avvio aspetta:
@@ -2815,6 +2816,20 @@ struct ImpostazioniView: View {
         // 4 nov (il signore: «ciano come il resto, mai il blu di iOS»): interruttori, «Fatto», il ritorno da «La mia voce» e il
         // cursore in ciano, come nel mockup
         .tint(Color.ciano)
+        // 14.0 (33): la scheda nella 3V (come la pagina di prova): voce e ascolto, un tocco accende o spegne come l'interruttore di qui
+        .schedaTab("Impostazioni", MiniSezioni.Dati(grande: "Voce e ascolto", piccole: [voceCloud ? "Voce cloud: predefinita" : "Voce dell'iPhone"],
+                                                    voci: [MiniSezioni.Voce(id: "voceCloud", testo: "Voce di JARVIS (cloud)", coda: voceCloud ? "ACCESO" : "SPENTO"),
+                                                           MiniSezioni.Voce(id: "muto", testo: "Silenzioso (solo testo)", coda: muto ? "ACCESO" : "SPENTO"),
+                                                           MiniSezioni.Voce(id: "ascoltaApertura", testo: "In ascolto appena si apre", coda: ascoltaApertura ? "ACCESO" : "SPENTO")])) { id in
+            Suoni.tocco()
+            switch id {
+            case "voceCloud": voceCloud.toggle()
+            case "muto": muto.toggle()
+            case "ascoltaApertura": ascoltaApertura.toggle()
+            default: break
+            }
+            return nil
+        }
     }
 
     private func caricaVociCloud() async {

@@ -97,6 +97,12 @@ struct VistaRicordi: View {
         .preferredColorScheme(.dark)
         .aperturaHUD("Ricordi", icona: "brain.head.profile")
         .regia("Ricordi", stato: testoSchermo, azioni: azioniRegia)      // 12.0 (10): la regia
+        // 14.0 (33): la scheda nella 3V (come la pagina di prova): PORTAMI LÌ porta Ricordi davanti con la guida accesa (fotocamera e
+        // frecce verso il luogo salvato più recente), come «Jarvis, guidami»
+        .schedaTab("Ricordi", MiniSezioni.Dati(tasti: [MiniSezioni.Tasto(id: "guida", testo: "PORTAMI LÌ")])) { _ in
+            await MiniSezioni.apriEFai("Ricordi", "guida")
+            return nil
+        }
     }
 
     // MARK: 12.0 (10) · La regia

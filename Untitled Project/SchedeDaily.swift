@@ -584,6 +584,22 @@ struct VistaPosta: View {
         }
         .chiudiFoglioDietro { aperta = nil }                 // MARK XI: la mail aperta non resta sopra la sezione che va dietro
         .regia("Email", stato: testoSchermo, azioni: azioniRegia)          // 12.0 (10): la regia
+        // 14.0 (33): la scheda nella 3V (come la pagina di prova): le non lette e le ultime mail; un tocco porta la Posta davanti con
+        // quella mail aperta nel lettore (come «apri la mail di…»)
+        .schedaTab("Email", perLaTab) { id in
+            guard let i = posta?.firstIndex(where: { $0.id.uuidString == id }) else { return nil }
+            await MiniSezioni.apriEFai("Email", "apri", valori: ["quale": "\(i + 1)"])
+            return nil
+        }
+    }
+
+    private var perLaTab: MiniSezioni.Dati {
+        guard let posta else { return MiniSezioni.Dati() }
+        let non = posta.filter { !$0.letta }.count
+        let grande: String = posta.isEmpty ? "Nessuna mail" : (non == 1 ? "1 non letta" : "\(non) non lette")
+        let piccola: String = (inArrivo ? "Ultime \(ore) ore" : nomeCartella) + " · un tocco la apre"
+        let voci: [MiniSezioni.Voce] = posta.prefix(3).map { MiniSezioni.Voce(id: $0.id.uuidString, testo: "\($0.nome): \($0.oggetto)", coda: $0.data) }
+        return MiniSezioni.Dati(grande: grande, piccole: [piccola], voci: voci)
     }
 
     // MARK: 12.0 (10) · La regia

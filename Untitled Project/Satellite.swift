@@ -218,6 +218,20 @@ struct VistaSatellite: View {
             Task { await eseguiVoce(sulPosto: true) }
         }
         .regia("Satellite", stato: testoSchermo, azioni: azioniRegia)    // 12.0 (10): la regia
+        // 14.0 (33): la scheda nella 3V (come la pagina di prova): il luogo scelto e la distanza, i luoghi salvati più vicini; un tocco
+        // porta SATELLITE davanti con la mappa sopra quel luogo (come «Jarvis, portami su…»)
+        .schedaTab("Satellite", perLaTab) { id in
+            guard let l = tutti.first(where: { $0.chiave == id }) else { return nil }
+            await MiniSezioni.apriEFai("Satellite", "scegli", valori: ["luogo": l.nome])
+            return nil
+        }
+    }
+
+    private var perLaTab: MiniSezioni.Dati {
+        guard let l = scelto else { return MiniSezioni.Dati() }
+        let voci: [MiniSezioni.Voce] = tutti.filter { $0.chiave != l.chiave }.prefix(3).map { MiniSezioni.Voce(id: $0.chiave, testo: $0.nome, coda: distanza($0)) }
+        let piccole: [String]? = l.via.isEmpty ? nil : [l.via]
+        return MiniSezioni.Dati(grande: "\(l.nome) · \(distanza(l))", piccole: piccole, voci: voci)
     }
 
     // MARK: 12.0 (10) · La regia

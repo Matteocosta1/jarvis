@@ -1,5 +1,6 @@
 #if os(iOS)
 import SwiftUI
+import UIKit
 import UserNotifications
 import MapKit
 import PhotosUI
@@ -28,6 +29,7 @@ struct VistaBea: View {
     @State private var pensiero: String?          // «Ti penso»: il messaggio pronto, da ritoccare e mandare
     @State private var scrivePensiero = false
     @State private var errorePensiero: String?    // 5 nov: «Ti penso» non riuscito, detto a schermo (prima non succedeva niente)
+    @State private var pensieroTab: String?       // 14.0 (33): il «Ti penso» scritto dalla scheda nella 3V
     @State private var chiama112 = false
     @State private var chiama112AVoce = false     // «Jarvis, emergenza»: la stessa domanda, aperta a voce (il «sì» resta col dito)
     @State private var fotoOlo: UIImage?          // 11.0 (4): Bea in ologramma (preparata e salvata solo sul telefono)
@@ -141,6 +143,51 @@ struct VistaBea: View {
         .chiudiFoglioDietro { sceltaContatto = false; pensiero = nil }   // 4 nov: i fogli (iOS) non restano sopra la sezione che sale
         .preferredColorScheme(.dark)
         .regia("Bea", stato: testoSchermo, azioni: azioniRegia)         // 12.0 (10): la regia
+        .schedaTab("Bea", perLaTab) { await toccoTab($0) }              // 14.0 (33): la scheda nella 3V
+    }
+
+    // MARK: 14.0 (33) · la scheda nella 3V (come la pagina di prova): TI PENSO scrive le due righe (lo stesso cervello del tasto
+    // qui), WHATSAPP le apre nella chat di Bea già scritte: le manda sempre lui
+
+    private var perLaTab: MiniSezioni.Dati {
+        var d = MiniSezioni.Dati()
+        guard !numero.isEmpty else {
+            d.nota = "Manca il numero di Bea: si sceglie nella sezione"
+            return d
+        }
+        d.tasti = [MiniSezioni.Tasto(id: "tipenso", testo: pensieroTab == nil ? "TI PENSO" : "UN ALTRO")]
+        if pensieroTab != nil { d.tasti.append(MiniSezioni.Tasto(id: "whatsapp", testo: "WHATSAPP")) }
+        return d
+    }
+
+    private func toccoTab(_ id: String) async -> String? {
+        switch id {
+        case "tipenso":
+            let ultimi = UserDefaults.standard.stringArray(forKey: "pensieriBea") ?? []
+            let o = await VistaVitals.chiama(["bea_pensiero": true, "evita": ultimi])
+            guard let t = o?["testo"] as? String, !t.isEmpty else {
+                pensieroTab = nil
+                return VistaBea.spiega(o)
+            }
+            pensieroTab = t
+            return "«\(t)»"
+        case "whatsapp":
+            guard let t = pensieroTab, !numero.isEmpty else { return nil }
+            var mandati = UserDefaults.standard.stringArray(forKey: "pensieriBea") ?? []
+            mandati.insert(t, at: 0)
+            UserDefaults.standard.set(Array(mandati.prefix(12)), forKey: "pensieriBea")
+            let n = numero
+            Task { await RegistroMessaggi.mandato(a: n, testo: t, whatsapp: true) }
+            let ammessi = CharacterSet.urlQueryAllowed.subtracting(CharacterSet(charactersIn: "&+=?#"))
+            if let c = t.addingPercentEncoding(withAllowedCharacters: ammessi),
+               let u = URL(string: "https://wa.me/\(Rubrica.internazionale(numero))?text=\(c)") {
+                UIApplication.shared.open(u)
+            }
+            pensieroTab = nil
+            return "«Ti penso» scritto in WhatsApp: lo manda lei"
+        default:
+            return nil
+        }
     }
 
     /// 8 nov notte: cosa vede JARVIS di Bea (quello che sta scrivendo nella scheda, il «Ti penso» pronto a schermo). 12.0 (10): anche

@@ -475,7 +475,19 @@ struct VistaSentinella: View {
     @State private var orecchio = OrecchioComandi()
     @State private var oscurato = false
     @State private var registro = false
+    @State private var registroTab = false             // 14.0 (33): il registro aperto nella scheda della 3V
     @Environment(\.sezioneDietro) private var dietro    // 4 nov: dietro (MARK XI) il lampeggio si ferma
+
+    private var perLaTab: MiniSezioni.Dati {
+        let n = s.eventi.count
+        let grande: String = s.attiva ? "Armata" : (dietro ? "In pausa" : "Ferma")
+        let piccola: String = n == 0 ? "Nessun movimento" : (n == 1 ? "1 movimento" : "\(n) movimenti")
+        let voci: [MiniSezioni.Voce] = registroTab
+            ? s.eventi.prefix(3).map { MiniSezioni.Voce(id: $0.id.uuidString, testo: $0.cosa, coda: DatiTravel.ora($0.quando)) }   // i più recenti in cima
+            : []
+        return MiniSezioni.Dati(grande: grande, piccole: [piccola], voci: voci,
+                                tasti: [MiniSezioni.Tasto(id: "registro", testo: "REGISTRO", acceso: registroTab)])
+    }
 
     private var colore: Color { s.violato ? .red : (s.notte ? Color(red: 0.35, green: 1, blue: 0.45) : .ciano) }
 
@@ -590,6 +602,13 @@ struct VistaSentinella: View {
         .aperturaHUD("Sentinella", icona: "dot.radiowaves.left.and.right", conX: true, fotocamera: true)
         // 4 nov: il Registro come nel mockup (il foglio che sale dal basso, la ✕ nel cerchio), non più la lista di iOS
         .fullScreenCover(isPresented: $registro) { RegistroSentinella() }
+        // 14.0 (33): la scheda nella 3V (come la pagina di prova): com'è la Sentinella (dietro è in pausa: la fotocamera è sua solo
+        // davanti) e REGISTRO, gli ultimi movimenti scritti nella scheda
+        .schedaTab("Sentinella", perLaTab) { id in
+            guard id == "registro" else { return nil }
+            registroTab.toggle()
+            return nil
+        }
     }
 
     /// Il mirino che insegue: un riquadro ad angoli su ogni persona o animale, con la sua etichetta.

@@ -94,6 +94,12 @@ struct VistaGitHub: View {
                 return .fatto("elenco dei repository", battuta: { Battute.lampo() })
             },
         ])
+        // 14.0 (33): la scheda nella 3V (come la pagina di prova): NUOVA ISSUE A VOCE, JARVIS chiede dove e cosa e la apre (come la
+        // issue scritta qui, la apre il cervello)
+        .schedaTab("GitHub", MiniSezioni.Dati(tasti: [MiniSezioni.Tasto(id: "issue", testo: "NUOVA ISSUE A VOCE")])) { _ in
+            MiniSezioni.chiedi?("Jarvis, voglio aprire una issue su GitHub: chiedimi in quale repository e cosa scrivere, poi aprila.")
+            return "Detti l'issue a JARVIS…"
+        }
     }
 
     /// 8 nov notte: cosa vede JARVIS di GitHub (il repository aperto e il suo dettaglio, la issue che sta scrivendo).
@@ -420,6 +426,11 @@ struct VistaSupabase: View {
                 return .fatto("aggiornato: \(errori) errori nelle ultime \(periodo) ore", battuta: { Battute.salaMacchine(errori: errori, ore: periodo) })
             },
         ])
+        // 14.0 (33): la scheda nella 3V (come la pagina di prova): COME STA? è il «Come sta?» di qui (una risposta del cervello)
+        .schedaTab("Supabase", MiniSezioni.Dati(tasti: [MiniSezioni.Tasto(id: "comesta", testo: "COME STA?")])) { _ in
+            MiniSezioni.chiedi?("Come sta il cervello su Supabase? Stato, spazio, errori recenti: in poche frasi, prima ciò che non va.")
+            return "Chiesto a JARVIS: risponde a voce"
+        }
     }
 
     /// 12.0 (10): gli errori del periodo scelto (richieste e console), come nell'ologramma.
@@ -889,6 +900,7 @@ struct VistaCosti: View {
 
     @State private var dati: Voce?
     @State private var errore: String?
+    @State private var periodoTab = 0          // 14.0 (33): il periodo scelto nella scheda della 3V (oggi, ieri, 7 giorni, mese)
 
     var body: some View {
         CorniceScheda(titolo: "Costi", sottotitolo: dati.map { "mese \($0.s("mese")) · stima dai token" } ?? "conto la spesa",
@@ -936,6 +948,25 @@ struct VistaCosti: View {
                 return .fatto("costi aggiornati", battuta: { Battute.costiRifatti() })
             },
         ])
+        // 14.0 (33): la scheda nella 3V (come la pagina di prova): la spesa del periodo scelto, i numeri scritti; un tocco cambia periodo
+        .schedaTab("Costi", perLaTab) { id in
+            guard let i = Int(id) else { return nil }
+            periodoTab = i
+            return nil
+        }
+    }
+
+    private var perLaTab: MiniSezioni.Dati {
+        guard let c = dati else { return MiniSezioni.Dati() }
+        let periodi: [(nome: String, dollari: String, risposte: String?)] = [
+            ("Oggi", c.s("dollari_oggi"), "\(c.n("chiamate_oggi")) risposte"),
+            ("Ieri", c.s("dollari_ieri"), nil),
+            ("7 giorni", c.s("dollari_7_giorni"), nil),
+            ("Questo mese", c.s("dollari_mese"), "\(c.n("chiamate_mese")) risposte"),
+        ]
+        let p = periodi[min(max(periodoTab, 0), periodi.count - 1)]
+        return MiniSezioni.Dati(grande: "\(Self.soldi(p.dollari)) $", piccole: [[p.nome, p.risposte].compactMap { $0 }.joined(separator: " · ")],
+                                tasti: periodi.enumerated().map { MiniSezioni.Tasto(id: "\($0.offset)", testo: $0.element.nome.uppercased(), acceso: $0.offset == periodoTab) })
     }
 
     /// 12.0 (10): i costi per JARVIS, come a schermo (stima dai token).

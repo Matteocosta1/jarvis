@@ -646,6 +646,8 @@ struct SchedaTabVista: View {
                 miniSpesa(lista)
             } else if s.voce != nil, k == "briefing", let agenda = mini.agenda {
                 miniAgenda(agenda)
+            } else if s.voce != nil, let d = mini.schede[k] {
+                miniGenerica(d, k)
             } else {
                 TimelineView(.periodic(from: .now, by: 1)) { _ in
                     let vivi = s.voce == nil ? nil : SchedaTab.testi(Regia.condivisa.statoPerTab(s.sezione))
@@ -694,6 +696,23 @@ struct SchedaTabVista: View {
     /// Quante voci si vedono nella scheda (le altre restano nella sezione).
     private static let voci = 8
 
+    /// I tasti in file che entrano nella scheda (le lingue dell'Interprete vanno a capo, come la pagina di prova): la larghezza di
+    /// ogni tasto stimata dalle lettere (scritta a spaziatura fissa).
+    private static func righe(_ tasti: [MiniSezioni.Tasto]) -> [[MiniSezioni.Tasto]] {
+        var file: [[MiniSezioni.Tasto]] = [[]]
+        var usato: CGFloat = 0
+        for t in tasti {
+            let largo = CGFloat(t.testo.count) * 6.6 + 24
+            if !(file.last ?? []).isEmpty, usato + largo > 190 {
+                file.append([])
+                usato = 0
+            }
+            file[file.count - 1].append(t)
+            usato += largo
+        }
+        return file
+    }
+
     /// 14.0 (32) · SPESA nella 3V (come la pagina di prova): quante restano e quante sono prese; un tocco su una voce la spunta o la
     /// rimette in lista, come nella sezione.
     @ViewBuilder private func miniSpesa(_ lista: [MiniSezioni.VoceSpesa]) -> some View {
@@ -708,6 +727,44 @@ struct SchedaTabVista: View {
                 if lista.count > SchedaTabVista.voci { CodaScheda(testo: "Altre \(lista.count - SchedaTabVista.voci) nella Spesa") }
             }
         }
+    }
+
+    /// 14.0 (33) · le altre sezioni nella 3V, tutte con la stessa forma (come la pagina di prova): la testata (quella della sezione o il
+    /// testo vivo di sempre), l'elenco che si tocca, i tasti, la risposta dell'ultimo tocco sotto quello che si è toccato.
+    @ViewBuilder private func miniGenerica(_ d: MiniSezioni.Dati, _ k: String) -> some View {
+        if d.grande != nil || d.piccole != nil {
+            riga(grande: d.grande ?? s.grande, piccole: d.piccole ?? s.piccole)
+        } else {
+            TimelineView(.periodic(from: .now, by: 1)) { _ in
+                let vivi = SchedaTab.testi(Regia.condivisa.statoPerTab(s.sezione))
+                riga(grande: vivi?.grande ?? s.grande, piccole: vivi?.piccole ?? s.piccole)
+            }
+        }
+        let esito = mini.esiti[k]
+        let occupata = mini.inCorso.contains(k)
+        if !d.voci.isEmpty {
+            VStack(alignment: .leading, spacing: 0) {
+                ForEach(d.voci.prefix(SchedaTabVista.voci)) { v in
+                    VoceScheda(testo: v.testo, coda: v.coda, spunta: v.spunta) { mini.tocca(s.sezione, v.id) }
+                    if let esito, esito.id == v.id { EsitoScheda(testo: esito.testo) }
+                }
+                if d.voci.count > SchedaTabVista.voci { CodaScheda(testo: "Altre \(d.voci.count - SchedaTabVista.voci) nella sezione") }
+            }
+        }
+        if !d.tasti.isEmpty {
+            VStack(alignment: .leading, spacing: 6) {
+                ForEach(Array(SchedaTabVista.righe(d.tasti).enumerated()), id: \.offset) { _, fila in
+                    HStack(spacing: 6) {
+                        ForEach(fila) { t in
+                            TastoScheda(testo: t.testo, acceso: t.acceso, rosso: t.rosso) { mini.tocca(s.sezione, t.id) }
+                        }
+                    }
+                }
+            }
+            .opacity(occupata ? 0.5 : 1)
+        }
+        if let esito, !d.voci.contains(where: { $0.id == esito.id }) { EsitoScheda(testo: esito.testo) }
+        if let n = d.nota { EsitoScheda(testo: n) }
     }
 
     /// 14.0 (32) · AGENDA nella 3V (la scheda del Briefing, come la pagina di prova): gli impegni di oggi; un tocco su uno dice quando
@@ -782,6 +839,77 @@ final class MiniSezioni: ObservableObject {
         uscite = [:]
     }
 
+    // MARK: 14.0 (33) · le altre sezioni: una forma sola (testata, elenco, tasti, risposta), come la pagina di prova
+
+    /// Quello che una sezione aperta mette nella sua scheda della 3V. `grande`/`piccole` nil: il testo vivo di sempre (la regia).
+    struct Dati: Equatable {
+        var grande: String?
+        var piccole: [String]?
+        var voci: [Voce] = []
+        var tasti: [Tasto] = []
+        /// Un dato che resta scritto sotto (la risposta dell'ultimo tocco la mette `tocca`).
+        var nota: String?
+    }
+    struct Voce: Identifiable, Equatable {
+        let id: String
+        let testo: String
+        var coda: String?
+        var spunta: Bool?
+    }
+    struct Tasto: Identifiable, Equatable {
+        let id: String
+        let testo: String
+        var acceso = false
+        var rosso = false
+    }
+    /// Il tocco su una voce o un tasto (l'id): fa quello che fa la sezione e dice com'è andata (nil: niente da scrivere).
+    typealias Tocco = @MainActor (String) async -> String?
+
+    /// Una domanda a JARVIS da un tasto della 3V, come i tasti «Chieda a JARVIS» delle sezioni (una risposta del cervello: la mette
+    /// ContentView; senza toccare le sezioni aperte).
+    static var chiedi: ((String) -> Void)?
+
+    @Published private(set) var schede: [String: Dati] = [:]
+    /// La risposta dell'ultimo tocco, per scheda: sotto la voce toccata o sotto i tasti.
+    @Published private(set) var esiti: [String: (id: String, testo: String)] = [:]
+    @Published private(set) var inCorso: Set<String> = []
+    private var tocchi: [String: Tocco] = [:]
+
+    /// Le cose che si fanno con la sezione davanti (la fotocamera, la mappa): la sezione viene davanti (la sua scheda lascia la 3V,
+    /// come col tocco sull'ologramma) e fa l'azione del suo tasto, senza cervello.
+    static func apriEFai(_ sezione: String, _ azione: String, valori: [String: String] = [:]) async {
+        Suoni.tocco()
+        let passi: [[String: Any]] = [["sezione": sezione, "azione": "apri"], ["sezione": sezione, "azione": azione, "valori": valori]]
+        _ = await Regia.condivisa.esegui(["passi": passi])
+    }
+
+    /// La sezione mette (o aggiorna) la sua scheda.
+    func pubblica(_ sezione: String, _ d: Dati, tocco: @escaping Tocco) {
+        let k = Regia.chiave(sezione)
+        if schede[k] != d { schede[k] = d }
+        tocchi[k] = tocco
+    }
+
+    /// La sezione si è chiusa: la sua scheda torna al testo di sempre.
+    func lascia(_ sezione: String) {
+        let k = Regia.chiave(sezione)
+        schede[k] = nil
+        tocchi[k] = nil
+        esiti[k] = nil
+    }
+
+    /// Un tocco nella scheda: una volta sola finché non ha finito.
+    func tocca(_ sezione: String, _ id: String) {
+        let k = Regia.chiave(sezione)
+        guard let t = tocchi[k], !inCorso.contains(k) else { return }
+        inCorso.insert(k)
+        Task {
+            let r = await t(id)
+            if let r { esiti[k] = (id, r) } else { esiti[k] = nil }
+            inCorso.remove(k)
+        }
+    }
+
     /// Un tocco su un impegno: quando uscire per arrivare in tempo (a piedi fino a 20 minuti, se no coi mezzi, come TRAVEL) e
     /// l'avviso di TRAVEL 5 minuti prima (notifica e Dynamic Island).
     func quandoUscire(_ e: Impegno) {
@@ -827,6 +955,15 @@ final class MiniSezioni: ObservableObject {
     }
 }
 
+extension View {
+    /// 14.0 (33) · la sezione dà alla sua scheda della 3V quello che mostra (`d`) e cosa fa un tocco lì; chiusa, la scheda torna al
+    /// testo di sempre.
+    func schedaTab(_ sezione: String, _ d: MiniSezioni.Dati, tocco: @escaping MiniSezioni.Tocco) -> some View {
+        onChange(of: d, initial: true) { MiniSezioni.condivise.pubblica(sezione, d, tocco: tocco) }
+            .onDisappear { MiniSezioni.condivise.lascia(sezione) }
+    }
+}
+
 /// 14.0 (32) · METEO nella 3V: «AVVISAMI QUANDO PIOVE» è l'avviso del RADAR della sezione (con la posizione «Sempre» il cervello
 /// manda la notifica quando sta per piovere dove si trova lui); acceso, il tasto lo dice. Si spegne da Impostazioni, come nel Meteo.
 private struct TastoPioggia: View {
@@ -853,7 +990,9 @@ private struct TastoPioggia: View {
 private struct TastoScheda: View {
     let testo: String
     var acceso = false
+    var rosso = false
     let fai: () -> Void
+    private static let rossoChiaro = Color(red: 1, green: 107 / 255, blue: 122 / 255)
 
     var body: some View {
         Button {
@@ -863,11 +1002,12 @@ private struct TastoScheda: View {
             Text(testo)
                 .font(.system(size: 8.5, weight: .bold, design: .monospaced))
                 .tracking(1.4)
-                .foregroundStyle(acceso ? TintaTab.chiaro : Olo.ciano)
+                .foregroundStyle(rosso ? TastoScheda.rossoChiaro : (acceso ? TintaTab.chiaro : Olo.ciano))
                 .padding(.horizontal, 9)
                 .padding(.vertical, 6)
-                .overlay(RoundedRectangle(cornerRadius: 6).stroke(acceso ? TintaTab.chiaro : Olo.azzurro.opacity(0.65), lineWidth: 1))
-                .shadow(color: acceso ? Olo.azzurro.opacity(0.45) : .clear, radius: 4)
+                .overlay(RoundedRectangle(cornerRadius: 6)
+                    .stroke(rosso ? TastoScheda.rossoChiaro.opacity(acceso ? 1 : 0.75) : (acceso ? TintaTab.chiaro : Olo.azzurro.opacity(0.65)), lineWidth: 1))
+                .shadow(color: acceso ? (rosso ? TastoScheda.rossoChiaro.opacity(0.45) : Olo.azzurro.opacity(0.45)) : .clear, radius: 4)
                 .contentShape(Rectangle())
         }
         .buttonStyle(.plain)

@@ -91,6 +91,27 @@ struct VistaShazam: View {
         // 9 nov notte: chiusa la sezione col player aperto, l'assaggio si ferma come con «Chiudi» del player
         .onDisappear { if aperta != nil { ascolto.chiudi() } }
         .regia("Shazam", stato: testoSchermo, azioni: azioniRegia)       // 12.0 (10): la regia
+        // 14.0 (33): la scheda nella 3V (come la pagina di prova): ASCOLTA come il tocco sul logo; le ultime riconosciute, un tocco la
+        // rimette (il player di Shazam)
+        .schedaTab("Shazam", perLaTab) { id in
+            if id == "ascolta" {
+                await ascolta()
+                if case .niente(let motivo) = stato { return motivo }
+                return nil
+            }
+            guard let t = storico.first(where: { $0.id.uuidString == id }) else { return nil }
+            await suona(t)
+            return "Suona «\(t.titolo)»"
+        }
+    }
+
+    private var perLaTab: MiniSezioni.Dati {
+        let prima = storico.first
+        let grande: String = stato == .ascolto ? "In ascolto…" : (stato == .trovata ? (prima?.titolo ?? "Trovata") : "Pronto")
+        let piccola: String = stato == .trovata ? "\(prima?.artista ?? "") · un tocco: la suona" : (storico.isEmpty ? "Tocchi ASCOLTA" : "Un tocco: la suona")
+        let voci: [MiniSezioni.Voce] = storico.prefix(3).map { MiniSezioni.Voce(id: $0.id.uuidString, testo: "\($0.titolo) – \($0.artista)") }
+        return MiniSezioni.Dati(grande: grande, piccole: [piccola], voci: voci,
+                                tasti: [MiniSezioni.Tasto(id: "ascolta", testo: "ASCOLTA", acceso: stato == .ascolto)])
     }
 
     // MARK: 12.0 (10) · La regia
@@ -847,6 +868,25 @@ struct VistaSerata: View {
                 return .fatto("serata \(s.nome) del \(s.data): i conti arrivano", battuta: { Battute.una("serata.scegli", ["Ecco \(s.nome), Sir.", "I conti di \(s.nome).", "\(s.nome): vediamo i numeri."]) })
             },
         ])
+        // 14.0 (33): la scheda nella 3V (come la pagina di prova): i conti della serata scelta (il testo vivo), le ultime serate (un
+        // tocco la sceglie, come qui), CONFRONTA chiede a JARVIS il confronto con la serata prima (una risposta del cervello)
+        .schedaTab("Serata", perLaTab) { id in
+            if id == "confronta" {
+                guard let s = scelta else { return nil }
+                MiniSezioni.chiedi?("Jarvis, confronta la serata \(s.nome) del \(s.data) con quella prima: incassi, spese e utile, in percentuale.")
+                return "Chiesto a JARVIS: risponde a voce"
+            }
+            guard let s = serate.first(where: { $0.id == id }) else { return nil }
+            Suoni.tocco()
+            scelta = s
+            return nil
+        }
+    }
+
+    private var perLaTab: MiniSezioni.Dati {
+        let voci: [MiniSezioni.Voce] = serate.prefix(3).map { MiniSezioni.Voce(id: $0.id, testo: $0.nome, coda: String($0.data.prefix(10))) }
+        let tasti: [MiniSezioni.Tasto] = scelta == nil ? [] : [MiniSezioni.Tasto(id: "confronta", testo: "CONFRONTA")]
+        return MiniSezioni.Dati(voci: voci, tasti: tasti)
     }
 
     /// 8 nov notte: cosa vede JARVIS della Serata (la serata scelta e i suoi conti come sono a schermo).

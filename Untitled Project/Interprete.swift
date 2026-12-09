@@ -108,6 +108,21 @@ struct Interprete: View {
         .onDisappear { chiuso = true; orecchio.ferma(); motore.ferma() }
         .pausaDietro(ferma: { orecchio.ferma(); motore.ferma() },          // MARK XI: dietro in pausa
                      riprendi: { if !chiuso, lin != nil, motore.fase == .attesa { orecchio.avvia() } })
+        // 14.0 (33): la scheda nella 3V (come la pagina di prova): le lingue; un tocco porta l'Interprete davanti con quella lingua
+        // (si traduce con la sezione davanti: dietro è in pausa)
+        .schedaTab("Interprete", perLaTab) { id in
+            guard let l = Lingua.tutte.first(where: { $0.codice == id }) else { return nil }
+            _ = await Regia.condivisa.esegui(["sezione": "Interprete", "azione": "apri"])
+            scegli(l)
+            return nil
+        }
+    }
+
+    private var perLaTab: MiniSezioni.Dati {
+        let scelta: String? = lin?.codice
+        let tasti: [MiniSezioni.Tasto] = Lingua.tutte.prefix(6).map { MiniSezioni.Tasto(id: $0.codice, testo: $0.nome.uppercased(), acceso: scelta == $0.codice) }
+        let grande: String = lin.map { "Italiano ⇄ \($0.nome)" } ?? "Interprete"
+        return MiniSezioni.Dati(grande: grande, piccole: [lin == nil ? "Scelga la lingua" : "Un tocco: cambia lingua"], tasti: tasti)
     }
 
     /// La scelta della lingua, come il mockup: il pannello LINGUA con i tasti delle lingue su due colonne.

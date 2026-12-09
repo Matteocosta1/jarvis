@@ -142,6 +142,11 @@ struct VistaEdith: View {
             },
         ])
         .onChange(of: campoAttivo) { _, c in if let c { CampoInAlto.porta("edith-" + c) } }   // 12 nov: il campo toccato sale in cima
+        // 14.0 (33): la scheda nella 3V (come la pagina di prova): CONTROLLA è il «Controllo completo» di qui (una risposta del cervello)
+        .schedaTab("EDITH", MiniSezioni.Dati(tasti: [MiniSezioni.Tasto(id: "controlla", testo: "CONTROLLA")])) { _ in
+            MiniSezioni.chiedi?("EDITH, controllo completo: guarda cosa si vede da internet della mia rete di adesso e dimmi in poche frasi se c'è qualcosa da sistemare.")
+            return "Controllo… risponde JARVIS a voce"
+        }
     }
 
     /// 8 nov notte: cosa vede JARVIS di EDITH (i campi scritti e i risultati già mostrati). La password non esce mai dal telefono:

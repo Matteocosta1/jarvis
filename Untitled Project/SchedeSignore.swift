@@ -883,6 +883,11 @@ struct VistaDiario: View {
                 return .fatto("la pagina di oggi parte a voce appena hai finito la frase", battuta: { "" })
             },
         ])
+        // 14.0 (33): la scheda nella 3V (come la pagina di prova): il tasto fa partire la pagina di oggi, come qui
+        .schedaTab("Diario", MiniSezioni.Dati(tasti: [MiniSezioni.Tasto(id: "scrivi", testo: paginaDiOggi == nil ? "SCRIVI LA PAGINA DI OGGI" : "AGGIUNGI A OGGI")])) { _ in
+            scrivi()
+            return "«Mi racconti com'è andata oggi» · la ascolto"
+        }
     }
 
     /// 12.0 (10): il diario a schermo, per JARVIS: quante pagine, se oggi c'è, le ultime sere (umore, punteggio, energia, temi).

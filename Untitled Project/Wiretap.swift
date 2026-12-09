@@ -528,6 +528,12 @@ struct VistaWiretap: View {
             }
         }
         .onDisappear { chiusa = true; w.ferma(); IsolaJarvis.fineRec(); IsolaJarvis.rec = nil; WiretapAperto.lascia(ObjectIdentifier(w)) }
+        // 14.0 (33): la scheda nella 3V (come la pagina di prova): REC/STOP come il tasto di qui, le ultime frasi trascritte
+        .schedaTab("Wiretap", perLaTab) { id in
+            guard id == "rec" else { return nil }
+            if w.attivo { w.ferma() } else { await w.avvia() }
+            return nil
+        }
         .onChange(of: dietro, initial: true) { _, d in w.dietro = d }
         // 26 ott sera: REC nella Dynamic Island. Fuori dall'app la registrazione continua e l'isola mostra il tempo, Pausa e Stop;
         // tornando in JARVIS l'isola si spegne (qui si vede tutto)
@@ -540,6 +546,16 @@ struct VistaWiretap: View {
 
 extension VistaWiretap {
     /// «Chiudi» (il tasto o «Jarvis, chiudi»): senza testo chiude; con del testo chiede se salvarlo (sale «SALVARE LA REGISTRAZIONE?»).
+    private var perLaTab: MiniSezioni.Dati {
+        let s = w.secondi()
+        let tempo = String(format: "%d:%02d", s / 60, s % 60)
+        let righe: [String] = Array((w.confermato + (w.parziale.isEmpty ? [] : [w.parziale])).suffix(4))
+        return MiniSezioni.Dati(grande: w.attivo ? (w.inPausa ? "IN PAUSA \(tempo)" : "REC \(tempo)") : (w.confermato.isEmpty ? "Pronto" : "Fermo \(tempo)"),
+                                piccole: ["Trascrive la stanza · l'audio non si salva"],
+                                voci: righe.enumerated().map { MiniSezioni.Voce(id: "riga\($0.offset)", testo: $0.element) },
+                                tasti: [MiniSezioni.Tasto(id: "rec", testo: w.attivo ? "STOP" : "REC", acceso: w.attivo, rosso: true)])
+    }
+
     fileprivate func chiediChiusura() {
         guard !salvando else { return }
         w.ferma()
