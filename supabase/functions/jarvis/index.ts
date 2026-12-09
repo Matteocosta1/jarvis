@@ -3982,7 +3982,11 @@ async function riscaldaCache(forza = false) {
   if (!forza && fermo?.valore?.giorno === oggi) return { fatto: false, motivo: "fermo per oggi (due riscaldi di fila hanno riscritto)" };
   if (!forza && ultima && Date.now() - Date.parse(String(ultima.creato)) < RISCALDO_DOPO_MS) return { fatto: false, motivo: "ancora calda" };
   if (!Array.isArray(st?.valore?.nomi)) return { fatto: false, motivo: "strumenti dell'iPhone non ancora ricevuti" };
-  const { tools } = strumentiPer(st.valore.nomi.map(String), Array.isArray(st.valore.descritti) ? st.valore.descritti : []);
+  // 318 (9 dic, il signore: «pubblica con massima competenza»): gli strumenti descritti dall'app tornano dal database con le chiavi
+  // rimescolate (jsonb le riordina: «type, required, properties» invece di «properties, required, type»), quindi il riscaldo teneva
+  // calda una copia che nessuna chiamata vera usava (impronta 88316044 contro 9de16550 dal 6 dic) e la prima frase dopo una pausa
+  // riscriveva tutto (≈77.000 token). Ripassati da strumentiDescritti, come nelle chiamate vere, sono identici.
+  const { tools } = strumentiPer(st.valore.nomi.map(String), strumentiDescritti(st.valore.descritti));
   const sf = sforzo(modello);
   const partita = new Date();   // 285
   const r = await fetch("https://api.anthropic.com/v1/messages", {
@@ -7695,7 +7699,9 @@ Deno.serve(async (req) => {
   const segnaEsito = (esito: unknown) => { if (richiestaValida) db.from("jarvis_richieste").update({ esito }).eq("id", numeroRichiesta).then(() => {}, () => {}); };
   const { tools, client } = strumentiPer(Array.isArray(corpo.strumenti_client) ? corpo.strumenti_client.map(String) : [], strumentiDescritti(corpo.strumenti_client_def));
   // 271: gli strumenti dell'iPhone (nomi e descrizioni mandate dall'app) restano da parte per il riscaldo della cache
-  if (dispositivo === "iphone" && !provaGenerale && Array.isArray(corpo.strumenti_client)) ricordaStrumentiIphone(corpo.strumenti_client.map(String), strumentiDescritti(corpo.strumenti_client_def));
+  // 318: non il briefing (porta meno strumenti, 63 invece di 92: alle 9 il riscaldo passava alla sua copia e la prima frase vera
+  // riscriveva tutto)
+  if (dispositivo === "iphone" && !provaGenerale && corpo.briefing !== true && Array.isArray(corpo.strumenti_client)) ricordaStrumentiIphone(corpo.strumenti_client.map(String), strumentiDescritti(corpo.strumenti_client_def));
   // 13 nov: la Salute letta dal dispositivo mentre il signore parlava (se è arrivata ed è fresca)
   const saluteQui = salutePronta(corpo.salute_pronta);
   /// Uno strumento di Salute a cui si risponde da qui, con i dati arrivati: il dispositivo li ha appena letti (nil: va chiesto a lui).
