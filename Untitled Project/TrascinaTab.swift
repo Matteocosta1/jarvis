@@ -4,6 +4,9 @@ import CoreGraphics
 import SwiftUI
 import UIKit
 import Combine
+import Photos
+import WebKit
+import MusicKit
 
 // MARK: - 14.0 (29) · IL TRASCINAMENTO DALLA TAB BASSA ALLA 3V (8 dic, il signore: «tengo premuto sulle sezioni della tab bassa e le
 // trascino nella tab alta… la solita cosa olografica»; «rimane della stessa dimensione… quando è zoomata è della dimensione della tab
@@ -17,14 +20,20 @@ import Combine
 /// La scheda di una sezione nella 3V: il piccolo ologramma (ritaglio della sua miniatura) e i dati che la sezione dice a JARVIS.
 struct SchedaTab: Equatable {
     let sezione: String
+    /// 14.0 (31): la sezione aperta di cui è la scheda (resta aperta dietro: si riapre, torna carta, si chiude da qui).
+    var voce: UUID? = nil
     let immagine: UIImage?
+    /// La pagina intera della sezione (la sua miniatura): l'ologramma del ritorno nella tab bassa.
+    var pagina: UIImage? = nil
     let grande: String
     let piccole: [String]
+    /// 14.0 (31) · FOTO: le ultime foto e gli ultimi video del rullino (un tocco: il visore; i video si guardano lì).
+    var media: [MediaFilo] = []
+    /// 14.0 (31) · BROWSER: il video di YouTube che stava guardando, da dove era arrivato.
+    var youtube: VideoTab? = nil
 
-    /// Dalla riga che la sezione manda alla regia («Sezione Meteo. luogo: Milano · adesso 14°…»): il primo pezzo grande, i
-    /// successivi sotto. Le sezioni che non la mandano ancora mostrano il loro ologramma (i dati arrivano con le schede vere).
-    static func di(sezione: String, immagine: UIImage?, stato: String?) -> SchedaTab {
-        let mini: UIImage? = immagine.map { ritaglio($0, sezione: sezione) }
+    /// I testi della scheda dalla riga che la sezione manda alla regia: il primo grande, fino a tre sotto. Nil: non ne manda.
+    static func testi(_ stato: String?) -> (grande: String, piccole: [String])? {
         var t = (stato ?? "").trimmingCharacters(in: .whitespacesAndNewlines)
         if t.hasPrefix("Sezione ") {
             if let punto = t.range(of: ". ") { t = String(t[punto.upperBound...]) } else { t = "" }
@@ -33,11 +42,34 @@ struct SchedaTab: Equatable {
             .map { $0.trimmingCharacters(in: .whitespaces) }
             .filter { !$0.isEmpty && !$0.lowercased().hasPrefix("scheda ") }
             .map { (p: String) -> String in p.prefix(1).uppercased() + p.dropFirst() }
-        guard let primo = pezzi.first else {
-            return SchedaTab(sezione: sezione, immagine: mini, grande: sezione, piccole: ["I dati arrivano con le prossime build"])
+        guard let primo = pezzi.first else { return nil }
+        return (String(primo.prefix(90)), pezzi.dropFirst().prefix(3).map { String($0.prefix(140)) })
+    }
+
+    /// Dalla riga che la sezione manda alla regia («Sezione Meteo. luogo: Milano · adesso 14°…»): il primo pezzo grande, i
+    /// successivi sotto. Le sezioni che non la mandano ancora mostrano il loro ologramma (i dati arrivano con le schede vere).
+    static func di(sezione: String, voce: UUID?, immagine: UIImage?, stato: String?) -> SchedaTab {
+        let mini: UIImage? = immagine.map { ritaglio($0, sezione: sezione) }
+        guard let t = testi(stato) else {
+            return SchedaTab(sezione: sezione, voce: voce, immagine: mini, pagina: immagine, grande: sezione,
+                             piccole: ["I dati arrivano con le prossime build"])
         }
-        return SchedaTab(sezione: sezione, immagine: mini, grande: String(primo.prefix(90)),
-                         piccole: pezzi.dropFirst().prefix(3).map { String($0.prefix(140)) })
+        return SchedaTab(sezione: sezione, voce: voce, immagine: mini, pagina: immagine, grande: t.grande, piccole: t.piccole)
+    }
+
+    /// 14.0 (31) · FOTO: le ultime `n` del rullino (foto e video, dalla più recente). Vuoto senza il permesso delle foto.
+    static func ultimeDelRullino(_ n: Int) -> [MediaFilo] {
+        let stato = PHPhotoLibrary.authorizationStatus(for: .readWrite)
+        guard stato == .authorized || stato == .limited else { return [] }
+        let o = PHFetchOptions()
+        o.sortDescriptors = [NSSortDescriptor(key: "creationDate", ascending: false)]
+        o.fetchLimit = n
+        o.predicate = NSPredicate(format: "mediaType == %d || mediaType == %d", PHAssetMediaType.image.rawValue, PHAssetMediaType.video.rawValue)
+        var out: [MediaFilo] = []
+        PHAsset.fetchAssets(with: o).enumerateObjects { a, _, _ in
+            out.append(MediaFilo(id: a.localIdentifier, secondi: a.mediaType == .video ? a.duration : nil))
+        }
+        return out
     }
 
     /// Dove sta l'ologramma dentro la miniatura (240 × 519) di ogni sezione: gli stessi ritagli della pagina di prova.
@@ -55,12 +87,42 @@ struct SchedaTab: Equatable {
         "messaggi": CGRect(x: 118, y: 128, width: 114, height: 80),
     ]
 
+    /// La chiave della sua riga nella 3V (Filo.mostraScheda).
+    var chiave: String { "scheda:" + Regia.chiave(sezione) }
+
     static func ritaglio(_ img: UIImage, sezione: String) -> UIImage {
         guard let cg = img.cgImage else { return img }
         let r: CGRect = ritagli[sezione.lowercased()] ?? CGRect(x: 16, y: 86, width: 208, height: 130)
         let k = CGFloat(cg.width) / 240
         guard let c = cg.cropping(to: CGRect(x: r.minX * k, y: r.minY * k, width: r.width * k, height: r.height * k)) else { return img }
         return UIImage(cgImage: c, scale: img.scale, orientation: img.imageOrientation)
+    }
+}
+
+/// 14.0 (31) · BROWSER: il video di YouTube che stava guardando (e da che secondo riprende nella 3V).
+struct VideoTab: Equatable {
+    let id: String
+    let titolo: String
+    let da: Double
+}
+
+/// 14.0 (31) · il video di YouTube aperto adesso nel Browser (il suo lettore): quando il Browser va nella 3V, il video riparte lì da
+/// dove era (il signore, 8 dic: «mi riparte dal video di YouTube e io lo posso cliccare e andare avanti»).
+@MainActor
+final class VideoInCorso {
+    static let condiviso = VideoInCorso()
+    private(set) var id: String?
+    private(set) var titolo = ""
+    private weak var web: WKWebView?
+
+    func segna(id: String, titolo: String, web: WKWebView) { self.id = id; self.titolo = titolo; self.web = web }
+
+    /// Il video e il secondo a cui è arrivato; il lettore del Browser si ferma (riparte nella 3V).
+    func prendi() async -> VideoTab? {
+        guard let id, let web else { return nil }
+        let t = (try? await web.evaluateJavaScript("(player && player.getCurrentTime) ? player.getCurrentTime() : 0")) as? Double ?? 0
+        _ = try? await web.evaluateJavaScript("cmd('pausa')")
+        return VideoTab(id: id, titolo: titolo, da: max(0, t))
     }
 }
 
@@ -81,6 +143,14 @@ final class Trascina: ObservableObject {
     private var aloni: [String: UIImage] = [:]
     static let margineAlone: CGFloat = 26
 
+    /// 14.0 (31): su (dalla tab bassa alla 3V) o giù (il ritorno: dalla 3V alla tab bassa, la scheda torna carta).
+    enum Verso { case su, giu }
+    private(set) var verso: Verso = .su
+    /// Le sezioni che stanno nella 3V e la chiave della loro riga (per toglierle quando si aprono, si chiudono o tornano giù).
+    private(set) var in3V: [UUID: String] = [:]
+    /// Dove stanno le loro schede nella 3V (le misura la 3V): da lì parte il ritorno a voce («giù il meteo»).
+    var rettSchede: [UUID: CGRect] = [:]
+
     private var nome = ""
     private var voce: UUID?
     private var indice = 0
@@ -94,6 +164,9 @@ final class Trascina: ObservableObject {
     private var mosso = false
     private var sopra = false
     private var eraAperta = false
+    /// 14.0 (31): il ritorno col dito parte senza sapere dov'è il dito (la pressione lunga non lo dice): al primo movimento
+    /// l'ologramma si aggancia al dito lì dove si trova, senza saltare.
+    private var agganciaAlDito = false
 
     private enum Fase {
         case dito
@@ -130,6 +203,8 @@ final class Trascina: ObservableObject {
         mosso = false
         sopra = false
         fase = .dito
+        verso = .su
+        agganciaAlDito = false
         let filo = Filo.condiviso
         eraAperta = filo.aperta
         if !eraAperta { withAnimation(.timingCurve(0.2, 0.8, 0.2, 1, duration: 0.26)) { _ = filo.richiama(muto: true) } }
@@ -139,16 +214,55 @@ final class Trascina: ObservableObject {
         Aptica.presaTab()
     }
 
-    /// Il dito si muove: l'ologramma lo segue uno a uno; sopra la 3V lei si accende di più (e un tocco leggero).
+    /// 14.0 (31) · IL RITORNO (il signore, 8 dic 17:27: «le tieni premute, le prendi e le lanci nella tab bassa e ritornano
+    /// miniature»): la scheda `s` della 3V tenuta ferma 0,35 s diventa l'ologramma della sua pagina, grande quanto una carta della
+    /// tab bassa (anche pizzicata), sotto il dito; la tab bassa si apre (se non c'era) e si accende.
+    func prendiGiu(_ s: SchedaTab, centro: CGPoint, dito d: CGPoint?) {
+        guard !attiva, let v = s.voce else { return }
+        let p = Pagine.condivisa
+        verso = .giu
+        voce = v
+        nome = s.sezione
+        immagine = s.pagina ?? s.immagine
+        misura = p.misuraCarta
+        alone = aloneDi(misura)
+        dito = d ?? centro
+        inizio = dito
+        scarto = .zero
+        agganciaAlDito = d == nil
+        casa = centro
+        nata = Date()
+        mosso = false
+        sopra = false
+        fase = .dito
+        eraAperta = p.su
+        if !eraAperta { Task { _ = await Regia.condivisa.esegui(["azione": "pagineapri"]) } }
+        p.bersaglio = 1
+        fantasma = v
+        attiva = true
+        Aptica.presaTab()
+    }
+
+    /// Il dito si muove: l'ologramma lo segue uno a uno; sopra la tab d'arrivo lei si accende di più (e un tocco leggero).
     func segui(_ p: CGPoint) {
         guard attiva, case .dito = fase else { return }
+        if agganciaAlDito {                                                // resta dov'è: da qui in poi segue il dito
+            agganciaAlDito = false
+            scarto = CGSize(width: dito.x + scarto.width - p.x, height: dito.y + scarto.height - p.y)
+            inizio = p
+        }
         dito = p
         if hypot(p.x - inizio.x, p.y - inizio.y) > 10 { mosso = true }
-        let s = sopra3V(p)
+        let s = sopraArrivo(p)
         guard s != sopra else { return }
         sopra = s
-        Filo.condiviso.bersaglio = s ? 2 : 1
+        accendi(s ? 2 : 1)
         if s { Aptica.sopraTab() }
+    }
+
+    /// La tab d'arrivo: si accende (1), di più (2), il lampo dell'arrivo (3), spenta (0).
+    private func accendi(_ n: Int) {
+        if verso == .su { Filo.condiviso.bersaglio = n } else { Pagine.condivisa.bersaglio = n }
     }
 
     /// Il dito si alza (`velocita` in punti al secondo, nella finestra).
@@ -157,8 +271,8 @@ final class Trascina: ObservableObject {
         dito = p
         let pos = CGPoint(x: p.x + scarto.width, y: p.y + scarto.height)
         let sp = Double(hypot(v.width, v.height)) / 1000                     // punti al millisecondo
-        let dentro = sopra3V(p)
-        if !mosso && !dentro { torna(da: pos, fissa: true); return }        // tenuta ferma: fissa la tab bassa, come prima
+        let dentro = sopraArrivo(p)
+        if !mosso && !dentro { torna(da: pos, fissa: verso == .su); return }   // tenuta ferma: fissa la tab bassa, come prima
         if sp > 0.4 { Aptica.lancioTab(); lancia(da: pos, v: v, sp: sp, dentro: dentro); return }
         if dentro { sciogli(da: pos) } else { torna(da: pos, fissa: false) }
     }
@@ -205,7 +319,93 @@ final class Trascina: ObservableObject {
         }
     }
 
+    // MARK: le sezioni nella 3V (14.0 (31): restano aperte; una sezione sta in un posto solo)
+
+    /// Tocco sull'ologramma della scheda: la sezione si apre davanti e la scheda lascia la 3V.
+    func apriDalla3V(_ s: SchedaTab) {
+        guard let v = s.voce else { return }
+        Suoni.tocco()                                                      // come il tocco su una riga della 3V
+        lascia3V(v)
+        Pagine.condivisa.apriPagina?(v)
+    }
+
+    /// Swipe a sinistra sulla scheda (il signore, 9 dic 03:57): via dalla 3V e la sezione si chiude. La carta non torna nella tab
+    /// bassa (la sezione esce dall'elenco e basta).
+    func chiudiDalla3V(_ v: UUID) {
+        let k = in3V[v]
+        siChiudono([v])
+        if let k { withAnimation(.timingCurve(0.2, 0.8, 0.2, 1, duration: 0.26)) { _ = Filo.condiviso.togli(k) } }
+        Pagine.condivisa.chiudiPagina?(v)
+    }
+
+    /// Le sezioni `voci` si chiudono con la loro scheda (lo swipe sull'argomento): la 3V le lascia, ma non tornano carte.
+    func siChiudono(_ voci: [UUID]) {
+        for v in voci { in3V[v] = nil; rettSchede[v] = nil }
+    }
+
+    /// La scheda della sezione `v` lascia la 3V (la carta torna nella tab bassa, se la sezione è ancora aperta).
+    func lascia3V(_ v: UUID) {
+        if let k = in3V[v] { withAnimation(.timingCurve(0.2, 0.8, 0.2, 1, duration: 0.26)) { _ = Filo.condiviso.togli(k) } }
+        dimentica(v)
+    }
+
+    /// Le schede ancora nella 3V sono `qui` (lo dice la 3V a ogni cambio): le altre sono state tolte (a voce, svuotata, mandata
+    /// via) e le loro sezioni tornano carte.
+    func restano(_ qui: Set<UUID>) {
+        for v in Array(in3V.keys) where !qui.contains(v) { dimentica(v) }
+    }
+
+    private func dimentica(_ v: UUID) {
+        guard in3V[v] != nil else { return }
+        in3V[v] = nil
+        rettSchede[v] = nil
+        Pagine.condivisa.in3V.remove(v)
+    }
+
+    /// Tutte le sezioni della 3V la lasciano: tornano carte (la 3V va via o si svuota) o si chiudono («chiudi la tab»).
+    func liberaTutte(chiudendo: Bool) {
+        for v in Array(in3V.keys) { if chiudendo { chiudiDalla3V(v) } else { lascia3V(v) } }
+    }
+
+    /// Le sezioni aperte e quella davanti sono cambiate (aperta a voce, chiusa altrove): chi non è più aperta, o è venuta davanti,
+    /// lascia la 3V. Così «apri il meteo» e «chiudi il meteo» valgono anche quando il Meteo è nella 3V.
+    func allinea(aperte: Set<UUID>, davanti: UUID?) {
+        for v in Array(in3V.keys) where !aperte.contains(v) || davanti == v { lascia3V(v) }
+        let p = Pagine.condivisa
+        if !p.in3V.isSubset(of: aperte) { p.in3V.formIntersection(aperte) }   // le chiuse dalla 3V: via anche da qui
+    }
+
+    /// 14.0 (31) · «giù il meteo» (o «rimandalo giù»: l'ultima arrivata): la scheda parte dalla 3V e vola nella tab bassa.
+    func giuAVoce(_ nome: String) -> Bool {
+        guard !attiva else { return false }
+        let filo = Filo.condiviso
+        let schede: [SchedaTab] = filo.argomenti.filter { !$0.nascosto }.flatMap(\.righe).compactMap(\.scheda).filter { $0.voce != nil }
+        let k = Regia.chiave(nome)
+        guard let s = k.isEmpty ? schede.first : schede.first(where: { Regia.chiave($0.sezione) == k }), let v = s.voce,
+              let r = rettSchede[v] else { return false }
+        prendiGiu(s, centro: CGPoint(x: r.midX, y: r.midY), dito: CGPoint(x: r.midX, y: r.midY))
+        Task { @MainActor in
+            try? await Task.sleep(for: .milliseconds(Pagine.condivisa.rett.width > 20 ? 200 : 460))
+            guard self.attiva, case .dito = self.fase else { return }
+            let t = Pagine.condivisa.rett
+            guard Pagine.condivisa.su, t.width > 20 else { self.torna(da: CGPoint(x: r.midX, y: r.midY), fissa: false); return }
+            let da = CGPoint(x: r.midX, y: r.midY), dir = CGPoint(x: t.midX - da.x, y: t.midY - da.y)
+            let n = max(1, hypot(dir.x, dir.y))
+            Aptica.lancioTab()
+            self.lancia(da: da, v: CGSize(width: dir.x / n * 2400, height: dir.y / n * 2400), sp: 2.4, dentro: false)
+        }
+        return true
+    }
+
     // MARK: dentro
+
+    /// Il dito è sopra la tab d'arrivo (la 3V all'andata, la tab bassa al ritorno).
+    private func sopraArrivo(_ p: CGPoint) -> Bool {
+        guard verso == .giu else { return sopra3V(p) }
+        let pg = Pagine.condivisa, r = pg.rett
+        guard pg.su, r.width > 20 else { return false }
+        return r.insetBy(dx: -18, dy: -18).contains(p)
+    }
 
     private func sopra3V(_ p: CGPoint) -> Bool {
         let filo = Filo.condiviso, r = filo.rettScheda
@@ -219,12 +419,13 @@ final class Trascina: ObservableObject {
         let n = max(0.001, hypot(v.width, v.height))
         let dir = CGPoint(x: v.width / n, y: v.height / n)
         let filo = Filo.condiviso
-        let r = filo.rettScheda.insetBy(dx: 18, dy: 18)
+        let r = (verso == .su ? filo.rettScheda : Pagine.condivisa.rett).insetBy(dx: 18, dy: 18)
+        let aperta = verso == .su ? filo.aperta : Pagine.condivisa.su
         var arrivo: CGPoint?
         if dentro {
             let k = CGFloat(min(30, sp * 40))
             arrivo = CGPoint(x: da.x + dir.x * k, y: da.y + dir.y * k)
-        } else if filo.aperta, !r.isNull, r.width > 0, r.height > 0 {
+        } else if aperta, !r.isNull, r.width > 0, r.height > 0 {
             var k: CGFloat = 0
             while k <= 760 {
                 let q = CGPoint(x: da.x + dir.x * k, y: da.y + dir.y * k)
@@ -233,7 +434,7 @@ final class Trascina: ObservableObject {
             }
         }
         let entra = arrivo != nil
-        if entra { filo.bersaglio = 2 }
+        if entra { accendi(2) }
         let schermo: CGRect = FasciaAlta.finestra?.bounds ?? CGRect(x: 0, y: 0, width: 390, height: 844)
         let libera = CGFloat(min(520, sp * 300))
         let a: CGPoint = arrivo ?? CGPoint(x: max(20, min(schermo.width - 20, da.x + dir.x * libera)),
@@ -253,26 +454,57 @@ final class Trascina: ObservableObject {
         fase = .scioglie(da: da, t0: Date())
         Task { @MainActor in
             try? await Task.sleep(for: .milliseconds(190))
-            self.arrivata()
+            if self.verso == .giu { self.arrivataGiu() } else { self.arrivata() }
         }
     }
 
-    /// Dentro: la scheda della sezione nella 3V (fissata), la sezione si chiude, le carte chiudono il buco.
+    /// Dentro: la scheda della sezione nella 3V (fissata); la sezione resta aperta e la sua carta lascia la tab bassa (14.0 (31)).
     private func arrivata() {
         guard attiva, let id = voce else { return }
-        let scheda = SchedaTab.di(sezione: nome, immagine: immagine, stato: Regia.condivisa.statoPerTab(nome))
+        var nuova = SchedaTab.di(sezione: nome, voce: id, immagine: immagine, stato: Regia.condivisa.statoPerTab(nome))
+        let k = Regia.chiave(nome)
+        if k == "foto" { nuova.media = SchedaTab.ultimeDelRullino(4) }
         let filo = Filo.condiviso
-        withAnimation(.timingCurve(0.2, 0.8, 0.2, 1, duration: 0.26)) { filo.mostraScheda(scheda) }
+        withAnimation(.timingCurve(0.2, 0.8, 0.2, 1, duration: 0.26)) { filo.mostraScheda(nuova) }
+        in3V[id] = nuova.chiave
+        // il Browser col video di YouTube aperto: il video riparte nella 3V da dove era
+        if k == "browser" {
+            let base = nuova
+            Task { @MainActor in
+                guard let video = await VideoInCorso.condiviso.prendi(), self.in3V[id] != nil else { return }
+                var conVideo = base
+                conVideo.youtube = video
+                filo.mostraScheda(conVideo)
+            }
+        }
         filo.bersaglio = 3                                                 // il lampo dell'arrivo nella cornice
         Aptica.arrivoTab()
         Task { @MainActor in
             try? await Task.sleep(for: .milliseconds(520))
             if filo.bersaglio == 3 { filo.bersaglio = 0 }
         }
-        let chiudi = chiudiSezione, i = indice, n = totale
+        let i = indice, n = totale
         fine()
-        chiudi?(id)
+        Pagine.condivisa.in3V.insert(id)
         Pagine.condivisa.vaiA(min(i, max(0, n - 2)), totale: max(1, n - 1))
+    }
+
+    /// Il ritorno, dentro la tab bassa: la scheda lascia la 3V e la sezione torna carta, al centro (la 3V resta, anche vuota).
+    private func arrivataGiu() {
+        guard attiva, let v = voce else { return }
+        let p = Pagine.condivisa
+        p.bersaglio = 3                                                    // il lampo dell'arrivo nella cornice della tab bassa
+        Aptica.arrivoTab()
+        fine()
+        lascia3V(v)
+        Filo.condiviso.restaAccesaVuota()
+        Task { @MainActor in
+            await Task.yield()
+            try? await Task.sleep(for: .milliseconds(60))                  // la carta è tornata tra le pagine: va al centro
+            if let i = p.ordine.firstIndex(of: v) { p.vaiA(i, totale: p.ordine.count) }
+            try? await Task.sleep(for: .milliseconds(460))
+            if p.bersaglio == 3 { p.bersaglio = 0 }
+        }
     }
 
     /// Altrove: torna alla sua carta (tenuta ferma: in più fissa la tab bassa). La 3V, se non c'era, se ne va di nuovo.
@@ -282,6 +514,12 @@ final class Trascina: ObservableObject {
             try? await Task.sleep(for: .milliseconds(260))
             guard self.attiva else { return }
             let filo = Filo.condiviso
+            if self.verso == .giu {
+                Pagine.condivisa.bersaglio = 0
+                if !self.eraAperta { Pagine.condivisa.chiudi(muto: true) }
+                self.fine()
+                return
+            }
             filo.bersaglio = 0
             if !self.eraAperta { withAnimation(.timingCurve(0.4, 0, 0.8, 0.4, duration: 0.24)) { filo.rimandaVia() } }
             self.fine()
@@ -290,11 +528,13 @@ final class Trascina: ObservableObject {
     }
 
     private func fine() {
+        agganciaAlDito = false
         attiva = false
         fantasma = nil
         fase = .dito
         voce = nil
         chiudiSezione = nil
+        verso = .su
     }
 
     /// Il bordo di luce e il bagliore della pagina presa, grande `m`, fotografati (uno per misura, poi si riusano).
@@ -387,32 +627,51 @@ private struct OlografiaPresa: View {
 }
 
 /// La scheda nella 3V: il piccolo ologramma della sezione e i suoi dati (il primo grande, gli altri sotto). Come la pagina di prova.
+/// 14.0 (31): i dati sono vivi (la sezione è rimasta aperta: si rileggono ogni secondo); un tocco sull'ologramma apre la sezione;
+/// in mano (il ritorno) resta un'ombra. Le mini sezioni: Musica col suo lettore, Foto con le ultime del rullino, Browser col video.
 struct SchedaTabVista: View {
     let s: SchedaTab
+    @ObservedObject private var trascina = Trascina.condiviso
     private static let testo = Color(red: 230 / 255, green: 244 / 255, blue: 248 / 255)
 
     var body: some View {
-        HStack(alignment: .top, spacing: 8) {
-            Group {
-                if let im = s.immagine {
-                    Image(uiImage: im).resizable().scaledToFill()
-                } else {
-                    Color.clear
+        let k = Regia.chiave(s.sezione)
+        VStack(alignment: .leading, spacing: 6) {
+            if k == "musica" {
+                MiniMusica(apri: apri)
+            } else {
+                TimelineView(.periodic(from: .now, by: 1)) { _ in
+                    let vivi = s.voce == nil ? nil : SchedaTab.testi(Regia.condivisa.statoPerTab(s.sezione))
+                    riga(grande: vivi?.grande ?? s.grande, piccole: vivi?.piccole ?? s.piccole)
                 }
             }
-            .frame(width: 66, height: 46)
-            .brightness(0.12)
-            .contrast(1.15)
-            .background(Color(red: 2 / 255, green: 9 / 255, blue: 11 / 255))
-            .clipShape(RoundedRectangle(cornerRadius: 3))
-            .overlay(RoundedRectangle(cornerRadius: 3).strokeBorder(Olo.azzurro.opacity(0.38), lineWidth: 1))
-            .shadow(color: Olo.azzurro.opacity(0.18), radius: 4)
+            if !s.media.isEmpty {
+                BloccoMediaFilo(media: s.media, totale: s.media.count, nato: .distantPast, suoi: true)
+            }
+            if let v = s.youtube {
+                MiniVideo(video: v)
+            }
+        }
+        .padding(.top, 5)
+        .padding(.bottom, 2)
+        .opacity(s.voce != nil && trascina.fantasma == s.voce ? 0.16 : 1)
+    }
+
+    private func apri() { Trascina.condiviso.apriDalla3V(s) }
+
+    private func riga(grande: String, piccole: [String]) -> some View {
+        HStack(alignment: .top, spacing: 8) {
+            OloScheda(immagine: s.immagine)
+                .contentShape(Rectangle())
+                .onTapGesture { apri() }
+                .accessibilityAddTraits(.isButton)
+                .accessibilityLabel("Apri \(s.sezione)")
             VStack(alignment: .leading, spacing: 1) {
-                Text(s.grande)
+                Text(grande)
                     .font(.system(size: 13, weight: .semibold))
                     .foregroundStyle(SchedaTabVista.testo)
                     .lineLimit(2)
-                ForEach(Array(s.piccole.enumerated()), id: \.offset) { voce in
+                ForEach(Array(piccole.enumerated()), id: \.offset) { voce in
                     Text(voce.element)
                         .font(.system(size: 10))
                         .foregroundStyle(SchedaTabVista.testo.opacity(0.72))
@@ -420,10 +679,197 @@ struct SchedaTabVista: View {
                 }
             }
             .frame(maxWidth: .infinity, alignment: .leading)
+            .accessibilityElement(children: .combine)
         }
-        .padding(.top, 5)
-        .padding(.bottom, 2)
-        .accessibilityElement(children: .combine)
+    }
+}
+
+/// 14.0 (31) · IL RITORNO col dito (il signore, 8 dic 17:27: «le tieni premute, le prendi e le lanci nella tab bassa»): la scheda di
+/// una sezione tenuta ferma 0,35 s diventa l'ologramma della sua pagina e segue il dito; lasciata sulla tab bassa (o lanciata verso
+/// di lei) torna carta; altrove torna al suo posto. Misura anche dove sta (per «giù il meteo»).
+struct PresaScheda: ViewModifier {
+    let s: SchedaTab
+    @State private var rett: CGRect = .zero
+    @State private var presa = false
+    /// Il dito è giù: se il gesto viene interrotto (lo prende altro) l'ologramma torna al suo posto.
+    @GestureState private var tenuta = false
+
+    func body(content: Content) -> some View {
+        content
+            .onGeometryChange(for: CGRect.self) { $0.frame(in: .global) } action: { r in
+                rett = r
+                if let v = s.voce { Trascina.condiviso.rettSchede[v] = r }
+            }
+            .gesture(
+                LongPressGesture(minimumDuration: 0.35, maximumDistance: 10)
+                    .sequenced(before: DragGesture(minimumDistance: 0, coordinateSpace: .global))
+                    .updating($tenuta) { _, stato, _ in stato = true }
+                    .onChanged { v in
+                        guard case .second(true, let d) = v else { return }
+                        if !presa {
+                            guard !ZoomTab.tocchiFermi, !Trascina.condiviso.attiva else { return }
+                            presa = true
+                            Trascina.condiviso.prendiGiu(s, centro: CGPoint(x: rett.midX, y: rett.midY), dito: nil)
+                        }
+                        if let d { Trascina.condiviso.segui(d.location) }
+                    }
+                    .onEnded { v in
+                        guard presa else { return }
+                        presa = false
+                        if case .second(true, let d?) = v {
+                            Trascina.condiviso.lascia(dito: d.location, velocita: d.velocity)
+                        } else {
+                            Trascina.condiviso.annulla()
+                        }
+                    }
+            )
+            .onChange(of: tenuta) { _, giu in
+                if !giu, presa { presa = false; Trascina.condiviso.annulla() }
+            }
+    }
+}
+
+/// Il piccolo ologramma di una scheda (il ritaglio della pagina della sezione), 66 × 46.
+private struct OloScheda: View {
+    let immagine: UIImage?
+
+    var body: some View {
+        Group {
+            if let immagine {
+                Image(uiImage: immagine).resizable().scaledToFill()
+            } else {
+                Color.clear
+            }
+        }
+        .frame(width: 66, height: 46)
+        .brightness(0.12)
+        .contrast(1.15)
+        .background(Color(red: 2 / 255, green: 9 / 255, blue: 11 / 255))
+        .clipShape(RoundedRectangle(cornerRadius: 3))
+        .overlay(RoundedRectangle(cornerRadius: 3).strokeBorder(Olo.azzurro.opacity(0.38), lineWidth: 1))
+        .shadow(color: Olo.azzurro.opacity(0.18), radius: 4)
+    }
+}
+/// 14.0 (31) · MUSICA nella 3V: il suo lettore in piccolo. La copertina è l'ologramma (un tocco apre Musica), titolo e artista, la
+/// barra del tempo (un tocco ci salta), i tre tasti col bordo (indietro, play/pausa, avanti). Tutto vivo: la barra si rilegge quattro
+/// volte al secondo mentre suona (ferma in pausa).
+private struct MiniMusica: View {
+    let apri: () -> Void
+    @ObservedObject private var lettore = LettoreMusica.condiviso
+    private static let testo = Color(red: 230 / 255, green: 244 / 255, blue: 248 / 255)
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 6) {
+            HStack(alignment: .top, spacing: 8) {
+                CopertinaMusica(artwork: lettore.copertina, lato: 46, raggio: 3, nome: lettore.voce == nil ? "Musica" : lettore.titolo)
+                    .overlay(RoundedRectangle(cornerRadius: 3).strokeBorder(Olo.azzurro.opacity(0.38), lineWidth: 1))
+                    .shadow(color: Olo.azzurro.opacity(0.18), radius: 4)
+                    .contentShape(Rectangle())
+                    .onTapGesture { apri() }
+                    .accessibilityAddTraits(.isButton)
+                    .accessibilityLabel("Apri Musica")
+                VStack(alignment: .leading, spacing: 1) {
+                    Text(lettore.voce == nil ? "Niente in riproduzione" : lettore.titolo)
+                        .font(.system(size: 13, weight: .semibold))
+                        .foregroundStyle(MiniMusica.testo)
+                        .lineLimit(1)
+                    Text(lettore.voce == nil ? "Play riparte dagli ascolti recenti" : lettore.artista)
+                        .font(.system(size: 10))
+                        .foregroundStyle(MiniMusica.testo.opacity(0.72))
+                        .lineLimit(1)
+                    if lettore.voce != nil {
+                        Text(lettore.suona ? "IN RIPRODUZIONE" : "IN PAUSA")
+                            .font(.system(size: 10))
+                            .foregroundStyle(MiniMusica.testo.opacity(0.72))
+                    }
+                }
+                .frame(maxWidth: .infinity, alignment: .leading)
+            }
+            if lettore.voce != nil { barra }
+            // come la pagina di prova: tre tondi col bordo, quello in mezzo più grande e più chiaro
+            HStack(spacing: 12) {
+                tasto("backward.end.fill", "Indietro", forte: false) { Task { await LettoreMusica.condiviso.indietro() } }
+                tasto(lettore.suona ? "pause.fill" : "play.fill", lettore.suona ? "Pausa" : "Play", forte: true) { Task { await LettoreMusica.condiviso.playPausa() } }
+                tasto("forward.end.fill", "Avanti", forte: false) { Task { await LettoreMusica.condiviso.avanti() } }
+            }
+            .frame(maxWidth: .infinity)
+        }
+    }
+
+    /// La barra del tempo con i minuti ai lati (scritti a schermo); un tocco ci salta.
+    private var barra: some View {
+        TimelineView(.animation(minimumInterval: 0.25, paused: !lettore.suona)) { _ in
+            let d = lettore.durata ?? 0, t = min(lettore.tempo, d)
+            let f = d > 0 ? t / d : 0
+            HStack(spacing: 6) {
+                Text(MiniMusica.minuti(t))
+                GeometryReader { g in
+                    ZStack(alignment: .leading) {
+                        Rectangle().fill(Olo.azzurro.opacity(0.2))
+                        Rectangle().fill(Olo.ciano).frame(width: max(2, g.size.width * f)).shadow(color: Olo.ciano, radius: 2)
+                    }
+                    .frame(height: 2)
+                    .frame(maxHeight: .infinity)
+                    .contentShape(Rectangle())
+                    .onTapGesture { p in
+                        guard g.size.width > 0 else { return }
+                        Suoni.tocco()
+                        LettoreMusica.condiviso.vaiA(Double(p.x / g.size.width))
+                    }
+                }
+                .frame(height: 14)
+                Text(MiniMusica.minuti(d))
+            }
+            .font(.system(size: 8, weight: .semibold, design: .monospaced))
+            .foregroundStyle(Olo.ciano.opacity(0.75))
+        }
+    }
+
+    private static let chiaro = Color(red: 191 / 255, green: 246 / 255, blue: 1)     // #bff6ff
+
+    private func tasto(_ icona: String, _ nome: String, forte: Bool, _ fai: @escaping () -> Void) -> some View {
+        let lato: CGFloat = forte ? 32 : 26
+        return Button {
+            Suoni.tocco()
+            fai()
+        } label: {
+            Image(systemName: icona)
+                .font(.system(size: 10, weight: .semibold))
+                .foregroundStyle(MiniMusica.chiaro)
+                .frame(width: lato, height: lato)
+                .overlay(Circle().stroke(forte ? MiniMusica.chiaro : Olo.azzurro.opacity(0.7), lineWidth: 1))
+                .shadow(color: forte ? Olo.azzurro.opacity(0.35) : .clear, radius: 4)
+                .contentShape(Circle())
+        }
+        .buttonStyle(.plain)
+        .accessibilityLabel(nome)
+    }
+
+    private static func minuti(_ s: Double) -> String {
+        let n = max(0, Int(s.rounded(.down)))
+        return String(format: "%d:%02d", n / 60, n % 60)
+    }
+}
+
+/// 14.0 (31) · BROWSER nella 3V: il video di YouTube che stava guardando riparte da dove era; si tocca e si usa come sempre.
+private struct MiniVideo: View {
+    let video: VideoTab
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 4) {
+            LettoreYouTube(id: video.id, inizio: video.da)
+                .frame(width: BloccoMediaFilo.largo, height: (BloccoMediaFilo.largo * 9 / 16).rounded())
+                .clipShape(RoundedRectangle(cornerRadius: 8))
+                .overlay(RoundedRectangle(cornerRadius: 8).stroke(Olo.ciano.opacity(0.38), lineWidth: 1))
+                .id(video.id)
+            if !video.titolo.isEmpty {
+                Text(video.titolo)
+                    .font(.system(size: 10))
+                    .foregroundStyle(TintaTab.chiaro.opacity(0.8))
+                    .lineLimit(2)
+            }
+        }
+        .padding(.top, 2)
     }
 }
 #endif

@@ -95,6 +95,8 @@ struct BloccoMediaFilo: View {
     let media: [MediaFilo]
     let totale: Int
     let nato: Date
+    /// 14.0 (31): le foto di una scheda (FOTO nella 3V): il tocco apre il visore con queste, non con quelle cercate.
+    var suoi = false
     @State private var fermo = false
 
     /// La larghezza dentro la tab (212 meno i margini, 12 a sinistra e 10 a destra).
@@ -300,7 +302,12 @@ struct BloccoMediaFilo: View {
     private func apri(_ i: Int) {
         guard !ZoomTab.tocchiFermi else { return }                    // il dito che si alza dal pizzico non apre il visore
         UIImpactFeedbackGenerator(style: .light).impactOccurred(intensity: 0.6)
-        _ = Filo.condiviso.apriMedia(i)
+        if suoi {
+            guard media.indices.contains(i) else { return }
+            Filo.condiviso.visore = VisoreFilo(lista: media, da: i)
+        } else {
+            _ = Filo.condiviso.apriMedia(i)
+        }
     }
 
     private func etichetta(_ m: MediaFilo) -> String {
@@ -526,6 +533,7 @@ nonisolated enum ComandoTab: Equatable {
     case chiudi(QualeTab)             // «chiudi la tab»: chiude, con le sezioni dentro
     case richiama(QualeTab)           // «richiama la tab», «riapri la tab», «apri la tab bassa», «mostrami le pagine»
     case lancia(QualeTab)             // «lanciala nella tab (alta)»: la pagina al centro della tab bassa vola nella 3V (verso la bassa: con la base)
+    case sposta(String, su: Bool)     // 14.0 (31): «su il meteo» (dalla bassa alla 3V) / «giù il meteo», «rimandalo giù» (dalla 3V alla bassa)
     case foto                         // «mettila nella tab», «riapri la tab con i graffiti»: le foto dell'ultima ricerca
     case vedi(Int, esplicito: Bool)   // «aprila», «a tutto schermo» (0), «la seconda» (1)…, «l'ultima» (-1); esplicito: dice «foto»/«video»
     case pagina(Int)                  // «pagina dopo» (+1) / «pagina prima» (-1): la carta al centro del Cover Flow
@@ -588,7 +596,32 @@ nonisolated enum ComandoTab: Equatable {
         "sgancia la": .sgancia, "nascondi la": .nascondi, "richiama la": .richiama,
     ]
 
+    /// 14.0 (31) · la sezione detta per nome vola da una tab all'altra: «su il meteo», «manda su la musica» (dalla tab bassa alla
+    /// 3V); «giù il meteo», «rimanda giù le foto», «rimandalo giù» (dalla 3V alla tab bassa: senza nome l'ultima arrivata).
+    /// «Mandala su» è il lancio della pagina al centro. Prima di `pulisci`, che toglie «su» davanti come parola di contorno. Mai
+    /// «metti su…» (è mettere la musica). Se il nome non è di una sezione aperta la frase va avanti (al cervello).
+    private static func spostaDetta(_ frase: String) -> ComandoTab? {
+        let t = frase.lowercased().folding(options: .diacriticInsensitive, locale: Locale(identifier: "it_IT"))
+            .replacingOccurrences(of: #"[^a-z ]"#, with: " ", options: .regularExpression)
+            .split(separator: " ").joined(separator: " ")
+            .replacingOccurrences(of: #"^((jarvis|ok|okay|allora|dai|ehi|sir) )+"#, with: "", options: .regularExpression)
+            .replacingOccurrences(of: #"( (per favore|grazie|sir|jarvis))+$"#, with: "", options: .regularExpression)
+        if t.range(of: #"^(ri)?(manda|butta|porta|lancia)(lo|la|mel[oa]) giu$"#, options: .regularExpression) != nil { return .sposta("", su: false) }
+        if t.range(of: #"^(ri)?(manda|butta|porta|lancia)(lo|la|mel[oa]) su$"#, options: .regularExpression) != nil { return .lancia(.alta) }
+        guard let r = t.range(of: #"^((ri)?(manda|sposta|butta|porta|lancia) )?(su|giu) (il |la |lo |l |i |le |gli )?"#, options: .regularExpression)
+        else { return nil }
+        let nome = String(t[r.upperBound...])
+        guard (1...3).contains(nome.split(separator: " ").count) else { return nil }
+        return .sposta(nome, su: String(t[r]).range(of: #"\bsu\b"#, options: .regularExpression) != nil)
+    }
+
+    /// La mappa delle tab; poi (14.0 (31)) la sezione detta per nome, su o giù. In quest'ordine: «su, ingrandisci la tab» resta
+    /// lo zoom (lì «su» è una parola di contorno).
     static func riconosci(_ frase: String) -> ComandoTab? {
+        mappa(frase) ?? spostaDetta(frase)
+    }
+
+    private static func mappa(_ frase: String) -> ComandoTab? {
         let t = pulisci(frase)
         func e(_ r: String) -> Bool { t.range(of: "^(" + r + ")$", options: .regularExpression) != nil }
         // le misure dette con l'aggettivo
@@ -712,6 +745,7 @@ nonisolated enum ComandoTab: Equatable {
         case .foto: return Filo.condiviso.haFoto
         case .pagina, .paginaApri, .paginaChiudi: return bassa
         case .lancia: return alta || bassa
+        case .sposta(let n, let su): return (su ? bassa : alta) && (n.isEmpty || Filo.condiviso.sezioneAperta(n) != nil)
         case .richiama: return false
         case .gradino(_, let q), .misura(_, let q), .fissa(_, let q), .nascondi(let q), .chiudi(let q): return vale(q)
         }

@@ -414,6 +414,7 @@ struct ContentView: View {
                              icone: Dictionary(tutteLeIcone.map { ($0.nome, $0.icona) }, uniquingKeysWith: { a, _ in a }),
                              ultima: ultimaDavanti,
                              sezioneDavanti: pila.davanti != nil,
+                             davanti: pila.davanti,
                              tastiera: tastiera,
                              tendina: tendinaAperta || tendinaTrascina != 0,
                              apri: { id in portaDavanti(id) },
@@ -1642,7 +1643,7 @@ struct ContentView: View {
             let p = Pagine.condivisa
             if !si { p.chiudi(muto: false) }
             else if p.su { p.stringi(false) }                       // già lì, piccola: si apre grande
-            else { p.apri(davanti: pila.voci.firstIndex { $0.id == ultimaDavanti } ?? max(0, pila.voci.count - 1)) }
+            else { p.apri(davanti: p.ordine.firstIndex { $0 == ultimaDavanti } ?? max(0, p.ordine.count - 1)) }   // 14.0 (31): le carte (senza quelle nella 3V)
         }
     }
 

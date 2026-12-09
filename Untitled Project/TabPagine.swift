@@ -116,6 +116,12 @@ final class Pagine: ObservableObject {
     var indiceUltima = 0
     var apriPagina: ((UUID) -> Void)?
     var chiudiPagina: ((UUID) -> Void)?
+    /// 14.0 (31) · le sezioni che stanno nella 3V: restano aperte, ma la loro carta non è qui (una sezione sta in un posto solo).
+    @Published var in3V: Set<UUID> = []
+    /// La misura di una carta nella finestra (anche con la tab pizzicata): l'ologramma del ritorno è grande così.
+    var misuraCarta = CGSize(width: 52, height: 70)
+    /// 14.0 (31) · il ritorno dalla 3V: la tab bassa si accende (1 la presa, 2 l'ologramma sopra, 3 il lampo dell'arrivo, 0 spenta).
+    @Published var bersaglio = 0
     /// La carta al centro adesso.
     private var alCentro: Int? {
         guard su, avvio == nil, !ordine.isEmpty else { return nil }
@@ -139,6 +145,25 @@ final class Pagine: ObservableObject {
     func lancia() -> Bool {
         guard su, avvio == nil, !piccola, alCentro != nil, !Trascina.condiviso.attiva else { return false }
         lancioVoce += 1
+        return true
+    }
+
+    /// 14.0 (31) · «su il meteo»: la carta della sezione va al centro (lo scatto della ruota; piccola, la tab si riapre) e appena
+    /// arrivata vola nella 3V. Falso: la sezione non è tra le carte.
+    func lancia(id: UUID) -> Bool {
+        guard su, avvio == nil, let i = ordine.firstIndex(of: id), !Trascina.condiviso.attiva else { return false }
+        var attesa = 0.0
+        if piccola { stringi(false); attesa = 0.35 }
+        let ora = offAdesso(Date())
+        if abs(ora - Double(i)) > 0.01 {
+            vaiA(i, totale: ordine.count)
+            attesa = max(attesa, min(0.52, 0.22 + 0.09 * abs(Double(i) - ora)))
+        }
+        guard attesa > 0 else { return lancia() }
+        Task { @MainActor in
+            try? await Task.sleep(for: .seconds(attesa + 0.05))
+            if !self.lancia() { Suoni.errore() }
+        }
         return true
     }
 
@@ -548,6 +573,8 @@ struct StratoPagine: View {
     let ultima: UUID?
     /// Una sezione è davanti: la tab non c'è (si richiude da sola) e la fascia è spenta.
     let sezioneDavanti: Bool
+    /// 14.0 (31): quale sezione è davanti (venuta davanti, la sua scheda lascia la 3V).
+    let davanti: UUID?
     /// La tendina aperta: la fascia è spenta. La tastiera (13.9 (19), issue 24): la tab aperta si richiude, poi si richiama sopra la chat.
     let tastiera: Bool
     let tendina: Bool
@@ -563,7 +590,7 @@ struct StratoPagine: View {
                     Color.clear
                     if p.su {
                         let misura = zoomPossibile ? (viva ?? p.scala) : 1
-                        TabPagineVista(p: p, voci: voci, icone: icone, apri: apri, chiudi: chiudi)
+                        TabPagineVista(p: p, voci: visibili, icone: icone, apri: apri, chiudi: chiudi)
                             .frame(width: q.width, height: q.height)
                             .onGeometryChange(for: CGRect.self) { $0.frame(in: .global) } action: { p.rett = $0 }
                             // 5 dic: lo zoom a due dita, dall'angolo in alto a sinistra (come la tab alta dal suo)
@@ -580,7 +607,7 @@ struct StratoPagine: View {
                             .zIndex(1)
                     } else if !sezioneDavanti && !tendina && p.avvio == nil {          // 13.9 (19) · issue 24: anche con la tastiera
                         let f = p.fascia(p.zona())
-                        FasciaPagine(totale: voci.count, ultima: voci.firstIndex { $0.id == ultima } ?? max(0, voci.count - 1))
+                        FasciaPagine(totale: visibili.count, ultima: visibili.firstIndex { $0.id == ultima } ?? max(0, visibili.count - 1))
                             .frame(width: f.width, height: f.height)
                             .offset(x: f.minX - o.x, y: f.minY - o.y)
                     }
@@ -596,9 +623,12 @@ struct StratoPagine: View {
             p.tastiera = si
             if prima != si { p.cambiaTastiera() }
         }
-        .onChange(of: Set(voci.map(\.id))) { _, ids in p.tieni(ids) }
+        .onChange(of: Set(visibili.map(\.id))) { _, ids in p.tieni(ids) }
+        // 14.0 (31): una sezione chiusa (anche a voce, «chiudi il meteo») o venuta davanti («apri il meteo») lascia la 3V
+        .onChange(of: Set(voci.map(\.id))) { _, ids in Trascina.condiviso.allinea(aperte: ids, davanti: davanti) }
+        .onChange(of: davanti) { _, d in Trascina.condiviso.allinea(aperte: Set(voci.map(\.id)), davanti: d) }
         // 5 dic: quello che serve alla voce (l'ordine delle carte, l'ultima davanti, aprire e chiudere)
-        .onChange(of: voci.map(\.id), initial: true) { _, ids in
+        .onChange(of: visibili.map(\.id), initial: true) { _, ids in
             p.ordine = ids
             p.indiceUltima = ids.firstIndex { $0 == ultima } ?? max(0, ids.count - 1)
         }
@@ -616,7 +646,10 @@ struct StratoPagine: View {
 
     /// Le dita: la misura nuova (ferma ai limiti); arrivata a un limite, il colpo e un lampo (come la tab alta).
     /// 07:42 (il signore): si ingrandisce solo aperta con le miniature del Cover Flow; piccola o senza pagine resta com'è.
-    private var zoomPossibile: Bool { p.su && !p.piccola && p.avvio == nil && !voci.isEmpty }
+    private var zoomPossibile: Bool { p.su && !p.piccola && p.avvio == nil && !visibili.isEmpty }
+
+    /// 14.0 (31): le carte della tab bassa, cioè le sezioni aperte che non stanno nella 3V.
+    private var visibili: [PilaSezioni.Voce] { p.in3V.isEmpty ? voci : voci.filter { !p.in3V.contains($0.id) } }
 
     private func seguiZoom(_ mag: CGFloat) {
         let massimo = p.zoomMassimo
@@ -687,6 +720,11 @@ private struct TabPagineVista: View {
     @ObservedObject private var calore = CaloreVetro.condiviso          // 13.9 (18) · issue 22
     /// 13.9 (22): dove stanno le carte nella tab (lì lo swipe lo decidono le carte: lento scorre, deciso chiude)
     @State private var rettLibro: CGRect = .zero
+    /// 14.0 (31) · il ritorno: la luce della cornice (da, a, quando, quanto dura), come la 3V all'andata.
+    @State private var luceBersaglio: (da: Double, a: Double, t0: Date, dura: Double) = (da: 0, a: 0, t0: .distantPast, dura: 0.18)
+    private static func luce(_ l: (da: Double, a: Double, t0: Date, dura: Double), _ ora: Date) -> Double {
+        l.da + (l.a - l.da) * Olo.liscia(min(1, max(0, ora.timeIntervalSince(l.t0) / l.dura)))
+    }
 
     var body: some View {
         let piccola = p.piccola
@@ -703,10 +741,11 @@ private struct TabPagineVista: View {
                 .padding(EdgeInsets(top: 24, leading: 4, bottom: 3, trailing: 4))
             TimelineView(.animation) { tl in
                 let t = tl.date.timeIntervalSince(p.nataDa)
+                let bersaglio = Self.luce(luceBersaglio, tl.date)
                 // 23 nov: la tela sporge 12 punti per lato (il bagliore del punto di luce non si taglia), come FILO
                 Canvas(rendersAsynchronously: false) { gc, size in
                     gc.translateBy(x: CorniceFilo.sporge, y: CorniceFilo.sporge)
-                    CorniceFilo.disegna(&gc, CorniceFilo.dentro(size), t: t, fondo: 0, specchio: true)
+                    CorniceFilo.disegna(&gc, CorniceFilo.dentro(size), t: t, fondo: 0, specchio: true, bersaglio: bersaglio)
                 }
                 .padding(-CorniceFilo.sporge)
             }
@@ -741,6 +780,11 @@ private struct TabPagineVista: View {
             withAnimation(.timingCurve(0.2, 0.8, 0.2, 1, duration: 0.22)) { p.fissaOSgancia() }
         })
         .allowsHitTesting(p.avvio == nil && p.chiusura == nil)
+        .onChange(of: p.bersaglio, initial: true) { _, n in
+            let ora = Date()
+            luceBersaglio = n == 3 ? (da: 1.6, a: 0, t0: ora, dura: 0.5)
+                                   : (da: Self.luce(luceBersaglio, ora), a: n == 2 ? 1 : (n == 1 ? 0.45 : 0), t0: ora, dura: 0.18)
+        }
         .modifier(NascitaPagine(fase: nascita))
         .modifier(ChiusuraPagine(p: p.chiusura == nil ? 0 : 1, muto: p.chiusura == .muto))
         .onAppear {
@@ -1012,7 +1056,11 @@ private struct LibroPagine: View {
                     .onChanged { v in segue(v, W: W, CW: CW, CH: CH) }
                     .onEnded { v in fine(v, W: W, CW: CW, CH: CH) }
             )
-            .onGeometryChange(for: CGRect.self) { $0.frame(in: .global) } action: { rettGlobale = $0 }
+            .onGeometryChange(for: CGRect.self) { $0.frame(in: .global) } action: { r in
+                rettGlobale = r
+                let k = Double(r.width) / max(1, W)                       // 14.0 (31): la carta com'è adesso (anche pizzicata)
+                p.misuraCarta = CGSize(width: CW * k, height: CH * k)
+            }
             .onChange(of: p.lancioVoce) { _, _ in lanciaAlCentro(W: W, CW: CW, CH: CH) }
         }
         .frame(minHeight: 30)

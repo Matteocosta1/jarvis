@@ -98,10 +98,15 @@ final class Wiretap: ObservableObject {
             problema = "Il riconoscimento vocale non è disponibile in questo momento."
             return
         }
+        // 14.0 (31): il microfono lo prende adesso che registra (aperto e fermo era di JARVIS): JARVIS glielo lascia, un attimo e parte
+        WiretapAperto.microfono(true)
+        try? await Task.sleep(for: .milliseconds(250))
+        guard !attivo, WiretapAperto.registra else { return }           // intanto chiuso (o già partito): niente
         do {
             try accendiMicrofono(categoria: true)
         } catch {
             problema = "Il microfono non parte: \(error.localizedDescription)"
+            WiretapAperto.microfono(false)
             return
         }
         problema = nil
@@ -298,6 +303,7 @@ final class Wiretap: ObservableObject {
         parziale = ""
         livello = 0
         UIApplication.shared.isIdleTimerDisabled = false
+        WiretapAperto.microfono(false)                        // 14.0 (31): fermato, il microfono torna a JARVIS
         try? AVAudioSession.sharedInstance().setActive(false, options: .notifyOthersOnDeactivation)
     }
 

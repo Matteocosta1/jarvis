@@ -139,7 +139,8 @@ struct VisoreVideo: View {
     private func lettore(_ i: Int) -> some View {
         let v = video[i]
         return VStack(spacing: 12) {
-            LettoreYouTube(id: v.id)
+            // 14.0 (31): il video che sta guardando (se il Browser va nella 3V, riparte lì da dove era)
+            LettoreYouTube(id: v.id, pronto: { VideoInCorso.condiviso.segna(id: v.id, titolo: v.titolo, web: $0) })
                 .aspectRatio(16 / 9, contentMode: .fit)
                 .clipShape(RoundedRectangle(cornerRadius: 10))
                 .overlay(RoundedRectangle(cornerRadius: 10).stroke(accento.opacity(0.5), lineWidth: 1))
@@ -204,6 +205,8 @@ struct LettoreYouTube: UIViewRepresentable {
     var pronto: ((WKWebView) -> Void)? = nil
     /// 9 nov · Shazam: il video non si può guardare qui (codice di YouTube: 2, 5, 100, 101, 150, 152, 153…).
     var errore: ((Int) -> Void)? = nil
+    /// 14.0 (31): da che secondo parte (il video del Browser che riprende nella 3V).
+    var inizio: Double = 0
 
     /// L'indirizzo con cui la pagina si presenta a YouTube (l'identificativo dell'app, come chiede YouTube ai lettori nelle app).
     static let origine = "https://it.discosizer.jarvis"
@@ -221,7 +224,7 @@ struct LettoreYouTube: UIViewRepresentable {
         w.backgroundColor = .black
         w.scrollView.isScrollEnabled = false
         let sicuro = id.filter { $0.isLetter || $0.isNumber || $0 == "-" || $0 == "_" }
-        w.loadHTMLString(Self.pagina(sicuro), baseURL: URL(string: Self.origine))
+        w.loadHTMLString(Self.pagina(sicuro, inizio: inizio), baseURL: URL(string: Self.origine))
         pronto?(w)
         return w
     }
@@ -244,8 +247,9 @@ struct LettoreYouTube: UIViewRepresentable {
         }
     }
 
-    static func pagina(_ id: String) -> String {
-        """
+    static func pagina(_ id: String, inizio: Double = 0) -> String {
+        let da = String(format: "%.1f", locale: Locale(identifier: "en_US_POSIX"), max(0, inizio))
+        return """
         <!doctype html><html><head><meta name="viewport" content="width=device-width,initial-scale=1">
         <meta name="referrer" content="strict-origin-when-cross-origin">
         <style>html,body{margin:0;height:100%;background:#000}#p{position:absolute;left:0;top:0;width:100%;height:100%}</style>
@@ -255,8 +259,8 @@ struct LettoreYouTube: UIViewRepresentable {
         var player;
         function onYouTubeIframeAPIReady(){
           player=new YT.Player('p',{width:'100%',height:'100%',videoId:'\(id)',
-            playerVars:{playsinline:1,autoplay:1,rel:0,modestbranding:1,origin:'\(origine)',widget_referrer:'\(origine)'},
-            events:{onReady:function(e){e.target.playVideo();},
+            playerVars:{playsinline:1,autoplay:1,rel:0,modestbranding:1,start:Math.floor(\(da)),origin:'\(origine)',widget_referrer:'\(origine)'},
+            events:{onReady:function(e){if(\(da)>0)e.target.seekTo(\(da),true);e.target.playVideo();},
                     onError:function(e){try{window.webkit.messageHandlers.yt.postMessage({errore:e.data});}catch(x){}}}});
         }
         function cmd(c){ if(!player||!player.playVideo)return 0; if(c=='play')player.playVideo(); else if(c=='pausa')player.pauseVideo(); return 1; }

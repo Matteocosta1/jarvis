@@ -99,7 +99,15 @@ final class Filo: ObservableObject {
 
     private var cose: [CosaFilo] = []
     /// Gli argomenti di FILO, il più recente per primo (anche quelli spariti, da richiamare).
-    @Published private(set) var argomenti: [ArgomentoFilo] = []
+    @Published private(set) var argomenti: [ArgomentoFilo] = [] { didSet { schedeCambiate() } }
+
+    /// 14.0 (31): una scheda di sezione che non è più nella 3V (tolta a voce, la 3V svuotata o mandata via): la sezione, aperta,
+    /// torna carta nella tab bassa (una sezione sta in un posto solo).
+    private func schedeCambiate() {
+        let t = Trascina.condiviso
+        guard !t.in3V.isEmpty else { return }
+        t.restano(Set(argomenti.filter { !$0.nascosto }.flatMap(\.righe).compactMap { $0.scheda?.voce }))
+    }
     /// Richiamato con lo swipe dal bordo destro: resta finché lui non lo rimanda via.
     @Published private(set) var richiamato = false
     /// 13.8 · richiamata col dito senza niente da riportare: la tab si apre lo stesso, vuota, con «NESSUNA NOTIFICA» (il
@@ -371,7 +379,8 @@ final class Filo: ObservableObject {
             argomenti[k].nascostoAlle = nil
         }
         argomenti.insert(a, at: 0)
-        if argomenti.count > 6 { argomenti.removeLast(argomenti.count - 6) }
+        // 14.0 (31): oltre 6 escono le più vecchie già mandate via (da richiamare), mai una che si vede
+        while argomenti.count > 6, let i = argomenti.lastIndex(where: { $0.nascosto }) { argomenti.remove(at: i) }
         // 14 nov (il signore: «le cose non spariscono dopo 2,8 secondi»): richiamato dal bordo restava fermo per sempre, anche coi
         // dati nuovi; un dato nuovo riporta le regole di sempre (notifica 2,8 s, fissato resta)
         richiamato = false
@@ -599,6 +608,15 @@ final class Filo: ObservableObject {
     /// 14.0 (27): la tab alta è sullo schermo anche aperta vuota («NESSUNA NOTIFICA», magari fissata): i comandi valgono anche lì.
     var aperta: Bool { !visti.isEmpty || vuota }
 
+    /// 14.0 (31): la sezione aperta che lui ha nominato («il meteo», «la musica», «il tempo»): il suo nome o una delle sue chiavi.
+    func sezioneAperta(_ detto: String) -> PilaSezioni.Voce? {
+        let k = Regia.chiave(detto)
+        guard !k.isEmpty, let voci = Regia.condivisa.pila?.voci else { return nil }
+        if let v = voci.first(where: { Regia.chiave($0.sezione.nome) == k }) { return v }
+        guard let d = Regia.destinazioni.first(where: { $0.chiavi.contains { Regia.chiave($0) == k } }) else { return nil }
+        return voci.first { Regia.chiave($0.sezione.nome) == Regia.chiave(d.nome) }
+    }
+
     func comando(_ c: ComandoTab) -> Bool {
         let curva = Animation.timingCurve(0.2, 0.8, 0.2, 1, duration: 0.26)
         let p = Pagine.condivisa
@@ -688,12 +706,15 @@ final class Filo: ObservableObject {
             tutteE(q, alta: {
                 guard aperta else { return false }
                 Suoni.filoVia()
+                Trascina.condiviso.liberaTutte(chiudendo: true)                 // 14.0 (31): con le sue sezioni (le schede)
                 withAnimation(.timingCurve(0.4, 0, 0.8, 0.4, duration: 0.24)) { _ = togliTutti() }
                 return true
             }, bassa: {
                 guard p.su else { return false }
                 p.chiudi(muto: dueAperte && quale(q) == .tutte)
-                Task { _ = await Regia.condivisa.esegui(["azione": "chiuditutto"]) }
+                // 14.0 (31): le sue carte; le sezioni nella 3V sono dell'alta e restano
+                if p.in3V.isEmpty { Task { _ = await Regia.condivisa.esegui(["azione": "chiuditutto"]) } }
+                else { for id in p.ordine { p.chiudiPagina?(id) } }
                 return true
             })
         case .richiama(let q):
@@ -705,10 +726,34 @@ final class Filo: ObservableObject {
             // come la regia (13.9 (34)): con una sezione davanti prima va da parte, poi la tab bassa si apre (già lì e piccola: grande)
             if r == .bassa || r == .tutte { Task { _ = await Regia.condivisa.esegui(["azione": "pagineapri"]) } }
         case .lancia(let q):
-            // nella tab alta: la pagina al centro della bassa ci vola dentro. Nella bassa (dalla 3V): arriva con la base, per ora no.
-            // Detto senza quale con una sola tab aperta: la bassa aperta lancia nell'alta, l'alta da sola non ha da dove lanciare
+            // nella tab alta: la pagina al centro della bassa ci vola dentro. Nella bassa (14.0 (31)): l'ultima scheda arrivata nella 3V
+            // torna carta. Detto senza quale con una sola tab aperta: va verso l'altra
             let verso: QualeTab = q == .vista ? (p.su ? .alta : .bassa) : q
+            if verso == .bassa { if !Trascina.condiviso.giuAVoce("") { Suoni.errore() }; break }
             guard verso == .alta, p.su, p.lancia() else { Suoni.errore(); break }
+        case .sposta(let detto, let su):
+            // 14.0 (31) · «su il meteo» / «giù il meteo»: il nome deve essere di una sezione aperta, se no la frase è per il cervello
+            var voce: UUID?
+            if !detto.isEmpty {
+                guard let v = sezioneAperta(detto) else { return false }
+                voce = v.id
+            }
+            if su {
+                guard let id = voce, !p.in3V.contains(id) else { Suoni.errore(); break }      // già nella 3V
+                if p.su {
+                    if !p.lancia(id: id) { Suoni.errore() }
+                } else {
+                    // la tab bassa non c'è: si apre (con la sezione davanti, prima va dietro), poi la carta vola su
+                    Task {
+                        _ = await Regia.condivisa.esegui(["azione": "pagineapri"])
+                        try? await Task.sleep(for: .milliseconds(380))
+                        if !Pagine.condivisa.lancia(id: id) { Suoni.errore() }
+                    }
+                }
+            } else {
+                let nome = voce.flatMap { id in Regia.condivisa.pila?.voci.first { $0.id == id }?.sezione.nome } ?? ""
+                if !Trascina.condiviso.giuAVoce(nome) { Suoni.errore() }
+            }
         // «pagina dopo», «apri questa pagina», «chiudi questa pagina»: solo con la tab bassa aperta; se no la frase è per altro
         // (la pagina web del Browser, il diario) e va avanti
         case .pagina(let passo):
@@ -739,7 +784,8 @@ final class Filo: ObservableObject {
         // 14 nov (il signore: «non voglio né che saltelli né che si accenda, solo che si spunti»): un passo fatto cambia solo il suo
         // segno (e il tocco di Aptica); niente lampo. Si accende solo il piano appena arrivato (ArgomentoFilo nuovo: aggiornato adesso)
         argomenti.insert(a, at: 0)
-        if argomenti.count > 6 { argomenti.removeLast(argomenti.count - 6) }
+        // 14.0 (31): oltre 6 escono le più vecchie già mandate via (da richiamare), mai una che si vede
+        while argomenti.count > 6, let i = argomenti.lastIndex(where: { $0.nascosto }) { argomenti.remove(at: i) }
         richiamato = false
         vuota = false
         programma()
@@ -816,6 +862,7 @@ final class Filo: ObservableObject {
     /// se FILO è via l'ultimo mostrato). Vero se c'era.
     @discardableResult
     func togli(_ chiave: String? = nil) -> Bool {
+        let eraAperta = aperta
         if let chiave {
             guard let i = argomenti.firstIndex(where: { $0.righe.contains { $0.id == chiave } }) else { return false }
             if argomenti[i].righe.contains(where: { $0.id == chiave && !$0.media.isEmpty }) { chiudiVisore() }   // 14.0 (24)
@@ -824,7 +871,7 @@ final class Filo: ObservableObject {
             else if !argomenti[i].fisso, !Filo.restaDaSolo(argomenti[i]), argomenti[i].scade == nil {
                 argomenti[i].scade = Date().addingTimeInterval(Filo.durata(argomenti[i]))   // non aspetta più niente: torna una notifica
             }
-            fineSeVuoto()
+            fineSeVuoto(eraAperta)
             return true
         }
         let delDiscorso = questo.map { Filo.argomento(sezione: $0.sezione, titolo: $0.titolo) }
@@ -855,9 +902,10 @@ final class Filo: ObservableObject {
     @discardableResult
     func togliArgomento(_ nome: String) -> Bool {
         guard let i = argomenti.firstIndex(where: { $0.nome == nome }) else { return false }
+        let eraAperta = aperta
         if argomenti[i].righe.contains(where: { !$0.media.isEmpty }) { chiudiVisore() }    // 14.0 (24): via le foto, via la foto grande
         argomenti.remove(at: i)
-        fineSeVuoto()
+        fineSeVuoto(eraAperta)
         return true
     }
 
@@ -908,6 +956,11 @@ final class Filo: ObservableObject {
     /// Lo swipe a destra su FILO: tutto via (resta da richiamare con lo swipe dal bordo; per cancellare c'è la X).
     func rimandaVia() {
         chiudiVisore()                                                                   // 14.0 (24)
+        // 14.0 (31): le sezioni nella 3V tornano carte nella tab bassa (aperte); le loro schede non restano da richiamare
+        if argomenti.contains(where: { $0.righe.contains { $0.scheda?.voce != nil } }) {
+            for k in argomenti.indices { argomenti[k].righe.removeAll { $0.scheda?.voce != nil } }
+            argomenti.removeAll { $0.righe.isEmpty }
+        }
         let ora = Date()
         for k in argomenti.indices where !argomenti[k].nascosto {
             argomenti[k].nascosto = true
@@ -1064,9 +1117,10 @@ final class Filo: ObservableObject {
         if fonti.contains("appoggiato") { toccato(false, da: "appoggiato") }
     }
 
-    private func fineSeVuoto() {
+    private func fineSeVuoto(_ eraAperta: Bool) {
         if visti.isEmpty { richiamato = false }
         restaVuotaSeFissa()
+        if eraAperta { restaAccesaVuota() }                     // 14.0 (31): svuotata non va via da sola («NESSUNA NOTIFICA»)
         programma()
         programmaPulizia()
     }
@@ -1118,25 +1172,11 @@ final class Filo: ObservableObject {
         svegli()
     }
 
+    /// 14.0 (31) (il signore, 9 dic 04:25: «rimane lì, punto, lo tolgo io se lo voglio togliere, non deve togliere nulla in automatico
+    /// questa tab»): niente nella 3V sparisce più da solo (prima le notifiche scadevano dopo qualche secondo e la tab, vuota, se ne
+    /// andava). Restano finché lui non le toglie (swipe a sinistra, «togli il meteo») o non manda via la tab.
     private func programma() {
         controllo?.cancel()
-        guard !tocco, !richiamato, !voce else { return }
-        let prossima = visti.filter { !$0.fisso }.compactMap(\.scade).min()
-        guard let prossima else { return }
-        controllo = Task { @MainActor [weak self] in
-            try? await Task.sleep(for: .seconds(max(0.05, prossima.timeIntervalSinceNow)))
-            guard let self, !Task.isCancelled, !self.tocco, !self.richiamato else { return }
-            let ora = Date().addingTimeInterval(0.03)
-            for k in self.argomenti.indices where !self.argomenti[k].fisso && !self.argomenti[k].nascosto {
-                if let s = self.argomenti[k].scade, s <= ora {
-                    self.argomenti[k].nascosto = true
-                    self.argomenti[k].nascostoAlle = Date()
-                }
-            }
-            self.restaVuotaSeFissa()
-            self.programma()
-            self.programmaPulizia()
-        }
     }
 
     /// 21 nov (scelta del signore: «le ultime cose mostrate»): gli argomenti spariti non escono più da FILO dopo mezz'ora; lo swipe

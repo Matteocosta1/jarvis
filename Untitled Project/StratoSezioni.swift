@@ -37,16 +37,26 @@ enum ComandiSezioni {
 enum WiretapAperto {
     private(set) static var chiudi: (() -> Void)?
     private static var padrone: ObjectIdentifier?
-    static func registra(_ id: ObjectIdentifier, chiudi c: @escaping () -> Void) { padrone = id; chiudi = c; quandoSiApre?() }
+    static func registra(_ id: ObjectIdentifier, chiudi c: @escaping () -> Void) { padrone = id; chiudi = c }
     static func lascia(_ id: ObjectIdentifier) {
         guard padrone == id else { return }
         padrone = nil
         chiudi = nil
-        quandoSiChiude?()
+        microfono(false)
     }
-    /// 13.9 (3): JARVIS lascia il microfono al Wiretap appena si apre, e lo riprende quando si chiude (li mette Jarvis).
+    /// 13.9 (3): JARVIS lascia il microfono al Wiretap, e lo riprende quando il Wiretap lo lascia (li mette Jarvis).
+    /// 14.0 (31) (il signore, 9 dic 04:20: «Jarvis deve essere sempre avanti a tutti»): non più appena il Wiretap si apre, ma solo
+    /// quando registra (REC, anche in pausa: il suo audio resta acceso). Aperto e fermo, il microfono è di JARVIS.
     static var quandoSiApre: (() -> Void)?
     static var quandoSiChiude: (() -> Void)?
+    /// Il Wiretap sta registrando: il microfono è suo.
+    private(set) static var registra = false
+    /// Il Wiretap prende (`si`) o lascia il microfono: lo dice a JARVIS.
+    static func microfono(_ si: Bool) {
+        guard si != registra else { return }
+        registra = si
+        if si { quandoSiApre?() } else { quandoSiChiude?() }
+    }
     /// 13.9 (3) (il signore, 24 nov: «Wiretap funziona malissimo: registra alcune parole, dopo una pausa perde il resto, il verbale
     /// risulta vuoto»): il Wiretap è aperto (davanti o dietro) e il microfono è suo. Finché è vero JARVIS non ascolta (né il «Jarvis»
     /// in attesa, né l'ascolto dopo una risposta, né l'orecchio mentre parla) e non cambia né spegne l'audio dell'iPhone: prima lo
@@ -68,7 +78,7 @@ enum MicrofonoSezioni {
     static func entra(_ o: AnyObject) { orecchi[ObjectIdentifier(o)] = Debole(o) }
     static func esce(_ o: AnyObject) { orecchi[ObjectIdentifier(o)] = nil }
     static var occupato: Bool {
-        if WiretapAperto.aperto { return true }
+        if WiretapAperto.registra { return true }                        // 14.0 (31): solo mentre registra
         orecchi = orecchi.filter { $0.value.oggetto != nil }
         return !orecchi.isEmpty
     }

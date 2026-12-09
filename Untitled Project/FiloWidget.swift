@@ -224,6 +224,8 @@ private struct SchedaFilo: View {
     /// Debug 13.8 (8), punto 7: FILO nascosto (menu SISTEMI o tendina aperti): la cornice non si ridisegna (120 volte al secondo).
     var fermo = false
     @ObservedObject private var filo = Filo.condiviso
+    /// 14.0 (31): con una scheda in mano (il ritorno verso la tab bassa) la lista non scorre e la tab non va via col dito.
+    @ObservedObject private var trascina = Trascina.condiviso
     /// Il fondo scuro: da quanto a quanto sta andando, e da quando (lo legge la cornice a ogni fotogramma, 120 Hz).
     @State private var scuro: (da: Double, a: Double, t0: Date) = (da: 0.93, a: 0.93, t0: .distantPast)
     /// 14.0 (29): la cornice si accende mentre una pagina della tab bassa è in mano (0,45), di più quando è sopra (1), e all'arrivo un
@@ -333,6 +335,7 @@ private struct SchedaFilo: View {
             }
             .scrollIndicators(.hidden)
             .scrollBounceBehavior(.basedOnSize)
+            .scrollDisabled(trascina.attiva)
             .frame(height: altezza)
             .animation(.timingCurve(0.2, 0.8, 0.2, 1, duration: 0.26), value: altezza)   // si stringe e si riapre col contenuto
             .mask { Sfuma(sopra: sopra, sotto: sotto) }
@@ -399,12 +402,12 @@ private struct SchedaFilo: View {
             DragGesture(minimumDistance: 20)
                 .updating($trascina) { _, stato, _ in stato = true }
                 .onChanged { v in
-                    if ZoomTab.tocchiFermi { dx = 0; return }                   // 5 dic: col pizzico la tab non scivola
+                    if ZoomTab.tocchiFermi || Trascina.condiviso.attiva { dx = 0; return }   // 5 dic: col pizzico la tab non scivola
                     if v.translation.width > 0, v.translation.width > abs(v.translation.height) * 2.5 { dx = v.translation.width }
                 }
                 .onEnded { v in
                     // 5 dic: un dito del pizzico che va a destra non la manda via
-                    if ZoomTab.tocchiFermi { withAnimation(.easeOut(duration: 0.2)) { dx = 0 }; return }
+                    if ZoomTab.tocchiFermi || Trascina.condiviso.attiva { withAnimation(.easeOut(duration: 0.2)) { dx = 0 }; return }
                     // 14 nov: basta anche un colpo veloce verso destra (corto ma lanciato), come le notifiche di iOS
                     let lanciata = v.translation.width > 30 && v.predictedEndTranslation.width > 170
                     if v.translation.width > 80 || lanciata, v.translation.width > abs(v.translation.height) * 2.5 {
@@ -564,7 +567,8 @@ private struct ArgomentoVista: View {
                     VStack(alignment: .leading, spacing: 1) {
                         ForEach(tutte) { r in
                             if let sc = r.scheda {
-                                SchedaTabVista(s: sc)                          // 14.0 (29): la sezione trascinata dalla tab bassa
+                                // 14.0 (29): la sezione trascinata dalla tab bassa; 14.0 (31): tenuta ferma torna giù col dito
+                                if sc.voce != nil { SchedaTabVista(s: sc).modifier(PresaScheda(s: sc)) } else { SchedaTabVista(s: sc) }
                             } else {
                                 riga(r, detta: r.id == detta)
                                 if !r.media.isEmpty { BloccoMediaFilo(media: r.media, totale: r.totale, nato: r.nato) }   // 5 dic
@@ -583,6 +587,7 @@ private struct ArgomentoVista: View {
             LongPressGesture(minimumDuration: 0.45)
                 .onEnded { _ in
                     guard !ZoomTab.tocchiFermi else { return }                  // 5 dic: due dita ferme prima del pizzico non fissano
+                    guard !Trascina.condiviso.attiva else { return }            // 14.0 (31): la scheda è stata presa (il ritorno)
                     Aptica.tabFissa(!a.fisso)                                   // 14 nov: fissata un colpo pieno, sganciata la selezione
                     withAnimation(.timingCurve(0.2, 0.8, 0.2, 1, duration: 0.22)) { Filo.condiviso.fissaArgomento(a.nome) }
                 }
@@ -596,6 +601,7 @@ private struct ArgomentoVista: View {
                     let svelto = -v.predictedEndTranslation.width > 170                 // circa 0,35 punti al millisecondo
                     guard dx < -40, -dx > dy * 2, -dx > 70 || svelto else { return }
                     guard !ZoomTab.tocchiFermi else { return }                  // 5 dic: un dito del pizzico che va a sinistra non chiude
+                    guard !Trascina.condiviso.attiva else { return }            // 14.0 (31): la scheda in mano va verso la tab bassa
                     chiudiASinistra()
                 }
         )
@@ -673,14 +679,18 @@ private struct ArgomentoVista: View {
     /// 13.7 · chiuso con lo swipe a sinistra: esce verso sinistra (0,26 s, la curva del mockup), poi il posto si chiude.
     private func chiudiASinistra() {
         let nome = a.nome
+        // 14.0 (31) (il signore, 9 dic 03:57): le schede delle sezioni vanno via e le sezioni si chiudono; le notifiche si cancellano
+        let sezioni: [UUID] = a.righe.compactMap { $0.scheda?.voce }
         Suoni.filoVia()                                                // suono e tocco insieme (Aptica.tabVia)
         Filo.condiviso.esceASinistra = nome
         Task { @MainActor in
             await Task.yield()                                         // la sua uscita (a sinistra) è già quella nuova
+            Trascina.condiviso.siChiudono(sezioni)
             withAnimation(.timingCurve(0.4, 0, 0.2, 1, duration: 0.26)) {
                 _ = Filo.condiviso.togliArgomento(nome)
                 Filo.condiviso.restaAccesaVuota()                      // 14.0 (30): l'ultima via, la tab resta («NESSUNA NOTIFICA»)
             }
+            for v in sezioni { Pagine.condivisa.chiudiPagina?(v) }
             try? await Task.sleep(for: .milliseconds(320))
             if Filo.condiviso.esceASinistra == nome { Filo.condiviso.esceASinistra = nil }
         }
