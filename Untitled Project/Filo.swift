@@ -731,13 +731,15 @@ final class Filo: ObservableObject {
             let verso: QualeTab = q == .vista ? (p.su ? .alta : .bassa) : q
             if verso == .bassa { if !Trascina.condiviso.giuAVoce("") { Suoni.errore() }; break }
             guard verso == .alta, p.su, p.lancia() else { Suoni.errore(); break }
-        case .sposta(let detto, let su):
+        case .sposta(let detto, let verso):
             // 14.0 (31) · «su il meteo» / «giù il meteo»: il nome deve essere di una sezione aperta, se no la frase è per il cervello
             var voce: UUID?
             if !detto.isEmpty {
                 guard let v = sezioneAperta(detto) else { return false }
                 voce = v.id
             }
+            // 14.0 (32) · «manda Occhi nella tab» senza dire quale: nell'altra tab (nella 3V va giù, nella tab bassa va su)
+            let su = verso ?? !(voce.map { p.in3V.contains($0) } ?? false)
             if su {
                 guard let id = voce, !p.in3V.contains(id) else { Suoni.errore(); break }      // già nella 3V
                 if p.su {

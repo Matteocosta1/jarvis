@@ -533,7 +533,8 @@ nonisolated enum ComandoTab: Equatable {
     case chiudi(QualeTab)             // «chiudi la tab»: chiude, con le sezioni dentro
     case richiama(QualeTab)           // «richiama la tab», «riapri la tab», «apri la tab bassa», «mostrami le pagine»
     case lancia(QualeTab)             // «lanciala nella tab (alta)»: la pagina al centro della tab bassa vola nella 3V (verso la bassa: con la base)
-    case sposta(String, su: Bool)     // 14.0 (31): «su il meteo» (dalla bassa alla 3V) / «giù il meteo», «rimandalo giù» (dalla 3V alla bassa)
+    case sposta(String, su: Bool?)    // 14.0 (31): «su il meteo» (dalla bassa alla 3V) / «giù il meteo», «rimandalo giù» (dalla 3V alla bassa);
+                                      // 14.0 (32): «lancia Bea nella tab alta» / «… nella tab bassa»; «nella tab» senza quale (nil): nell'altra
     case foto                         // «mettila nella tab», «riapri la tab con i graffiti»: le foto dell'ultima ricerca
     case vedi(Int, esplicito: Bool)   // «aprila», «a tutto schermo» (0), «la seconda» (1)…, «l'ultima» (-1); esplicito: dice «foto»/«video»
     case pagina(Int)                  // «pagina dopo» (+1) / «pagina prima» (-1): la carta al centro del Cover Flow
@@ -608,6 +609,19 @@ nonisolated enum ComandoTab: Equatable {
             .replacingOccurrences(of: #"( (per favore|grazie|sir|jarvis))+$"#, with: "", options: .regularExpression)
         if t.range(of: #"^(ri)?(manda|butta|porta|lancia)(lo|la|mel[oa]) giu$"#, options: .regularExpression) != nil { return .sposta("", su: false) }
         if t.range(of: #"^(ri)?(manda|butta|porta|lancia)(lo|la|mel[oa]) su$"#, options: .regularExpression) != nil { return .lancia(.alta) }
+        // 14.0 (32) (il signore, 12:24–12:29: «lancia Bea nella tab alta», «manda Occhi nella tab»): la sezione aperta detta per nome
+        // vola nella tab detta; «la sezione» davanti al nome si può dire o no; «nella tab» senza dire quale: nell'altra (una sezione
+        // sta in un posto solo, si decide in Filo)
+        if let v = t.range(of: #"^(ri)?(manda|sposta|butta|porta|lancia) (la sezione |sezione )?(il |la |lo |l |i |le |gli )?"#, options: .regularExpression),
+           let f = t.range(of: #" (nella|sulla|in|dentro( la| alla)?) tab( alta| di sopra| in alto| bassa| di sotto| in basso| delle pagine)?$"#, options: .regularExpression),
+           v.upperBound < f.lowerBound {
+            let nome = String(t[v.upperBound..<f.lowerBound])
+            guard (1...3).contains(nome.split(separator: " ").count) else { return nil }
+            let dove = String(t[f])
+            if dove.range(of: #"alta|sopra|in alto"#, options: .regularExpression) != nil { return .sposta(nome, su: true) }
+            if dove.range(of: #"bassa|sotto|in basso|pagine"#, options: .regularExpression) != nil { return .sposta(nome, su: false) }
+            return .sposta(nome, su: nil)
+        }
         guard let r = t.range(of: #"^((ri)?(manda|sposta|butta|porta|lancia) )?(su|giu) (il |la |lo |l |i |le |gli )?"#, options: .regularExpression)
         else { return nil }
         let nome = String(t[r.upperBound...])
@@ -632,7 +646,7 @@ nonisolated enum ComandoTab: Equatable {
         if e("pagine normali|(la )?tab bassa normale") { return .misura(.normale, .bassa) }
         if e("(le )?tab normali|tab tutte normali") { return .misura(.normale, .tutte) }
         // il lancio: la pagina al centro della tab bassa nella 3V
-        if e("(lancia|lanciala|lancialo|lanciami|butta|buttala|buttalo|manda|mandala|mandalo)( la pagina| questa pagina| la sezione)? (nella|sulla|in) tab( alta| di sopra| grande| bassa| di sotto| piccola)?") {
+        if e("(lancia|lanciala|lancialo|lanciami|butta|buttala|buttalo|manda|mandala|mandalo)( la pagina| questa pagina| la sezione)? (nella|sulla|in|dentro( la| alla)?) tab( alta| di sopra| grande| bassa| di sotto| piccola)?") {
             if t.hasSuffix(" bassa") || t.hasSuffix(" di sotto") || t.hasSuffix(" piccola") { return .lancia(.bassa) }
             if t.hasSuffix(" alta") || t.hasSuffix(" di sopra") || t.hasSuffix(" grande") { return .lancia(.alta) }
             return .lancia(.vista)
@@ -745,7 +759,11 @@ nonisolated enum ComandoTab: Equatable {
         case .foto: return Filo.condiviso.haFoto
         case .pagina, .paginaApri, .paginaChiudi: return bassa
         case .lancia: return alta || bassa
-        case .sposta(let n, let su): return (su ? bassa : alta) && (n.isEmpty || Filo.condiviso.sezioneAperta(n) != nil)
+        case .sposta(let n, let su):
+            let v = n.isEmpty ? nil : Filo.condiviso.sezioneAperta(n)
+            guard n.isEmpty || v != nil else { return false }
+            let sale = su ?? !(v.map { Pagine.condivisa.in3V.contains($0.id) } ?? false)    // senza quale: dove non sta
+            return sale ? bassa : alta
         case .richiama: return false
         case .gradino(_, let q), .misura(_, let q), .fissa(_, let q), .nascondi(let q), .chiudi(let q): return vale(q)
         }

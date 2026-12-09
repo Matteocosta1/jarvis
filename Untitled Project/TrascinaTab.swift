@@ -7,6 +7,8 @@ import Combine
 import Photos
 import WebKit
 import MusicKit
+import CoreLocation
+import MapKit
 
 // MARK: - 14.0 (29) · IL TRASCINAMENTO DALLA TAB BASSA ALLA 3V (8 dic, il signore: «tengo premuto sulle sezioni della tab bassa e le
 // trascino nella tab alta… la solita cosa olografica»; «rimane della stessa dimensione… quando è zoomata è della dimensione della tab
@@ -632,6 +634,7 @@ private struct OlografiaPresa: View {
 struct SchedaTabVista: View {
     let s: SchedaTab
     @ObservedObject private var trascina = Trascina.condiviso
+    @ObservedObject private var mini = MiniSezioni.condivise
     private static let testo = Color(red: 230 / 255, green: 244 / 255, blue: 248 / 255)
 
     var body: some View {
@@ -639,12 +642,17 @@ struct SchedaTabVista: View {
         VStack(alignment: .leading, spacing: 6) {
             if k == "musica" {
                 MiniMusica(apri: apri)
+            } else if s.voce != nil, k == "spesa", let lista = mini.spesa {
+                miniSpesa(lista)
+            } else if s.voce != nil, k == "briefing", let agenda = mini.agenda {
+                miniAgenda(agenda)
             } else {
                 TimelineView(.periodic(from: .now, by: 1)) { _ in
                     let vivi = s.voce == nil ? nil : SchedaTab.testi(Regia.condivisa.statoPerTab(s.sezione))
                     riga(grande: vivi?.grande ?? s.grande, piccole: vivi?.piccole ?? s.piccole)
                 }
             }
+            if s.voce != nil, k == "meteo" { TastoPioggia() }
             if !s.media.isEmpty {
                 BloccoMediaFilo(media: s.media, totale: s.media.count, nato: .distantPast, suoi: true)
             }
@@ -681,6 +689,254 @@ struct SchedaTabVista: View {
             .frame(maxWidth: .infinity, alignment: .leading)
             .accessibilityElement(children: .combine)
         }
+    }
+
+    /// Quante voci si vedono nella scheda (le altre restano nella sezione).
+    private static let voci = 8
+
+    /// 14.0 (32) · SPESA nella 3V (come la pagina di prova): quante restano e quante sono prese; un tocco su una voce la spunta o la
+    /// rimette in lista, come nella sezione.
+    @ViewBuilder private func miniSpesa(_ lista: [MiniSezioni.VoceSpesa]) -> some View {
+        let prese = lista.filter(\.presa).count
+        riga(grande: lista.isEmpty ? "Lista vuota" : "\(lista.count - prese) da comprare",
+             piccole: lista.isEmpty ? [] : ["Prese \(prese) su \(lista.count)"])
+        if !lista.isEmpty {
+            VStack(alignment: .leading, spacing: 0) {
+                ForEach(lista.prefix(SchedaTabVista.voci)) { v in
+                    VoceScheda(testo: v.testo, coda: nil, spunta: v.presa) { mini.toccaSpesa?(v.id) }
+                }
+                if lista.count > SchedaTabVista.voci { CodaScheda(testo: "Altre \(lista.count - SchedaTabVista.voci) nella Spesa") }
+            }
+        }
+    }
+
+    /// 14.0 (32) · AGENDA nella 3V (la scheda del Briefing, come la pagina di prova): gli impegni di oggi; un tocco su uno dice quando
+    /// uscire e mette l'avviso.
+    @ViewBuilder private func miniAgenda(_ a: MiniSezioni.Agenda) -> some View {
+        if a.negato {
+            riga(grande: "Agenda", piccole: ["Serve il calendario: Impostazioni › JARVIS › Calendari"])
+        } else if a.impegni.isEmpty {
+            riga(grande: "Nessun impegno oggi", piccole: [])
+        } else {
+            riga(grande: a.impegni.count == 1 ? "1 impegno oggi" : "\(a.impegni.count) impegni oggi", piccole: ["Un tocco: quando uscire"])
+            VStack(alignment: .leading, spacing: 0) {
+                ForEach(a.impegni.prefix(SchedaTabVista.voci)) { e in
+                    VoceScheda(testo: e.titolo, coda: e.tuttoIlGiorno ? "GIORNO" : DatiTravel.ora(e.inizio), spunta: nil) { mini.quandoUscire(e) }
+                    if mini.inCalcolo == e.id {
+                        EsitoScheda(testo: "Calcolo il percorso…")
+                    } else if let u = mini.uscite[e.id] {
+                        EsitoScheda(testo: u)
+                    }
+                }
+                if a.impegni.count > SchedaTabVista.voci { CodaScheda(testo: "Altri \(a.impegni.count - SchedaTabVista.voci) nel Briefing") }
+            }
+        }
+    }
+}
+
+// MARK: - 14.0 (32) · LE MINI SEZIONI, GRUPPO 2 (il signore, 9 dic 12:30: «la tab alta è un visualizzatore… anche interattivo»: ogni
+// scheda ha il comando più tipico della sua sezione). Quello che le sezioni aperte danno alla loro scheda nella 3V lo mettono loro
+// stesse, e un tocco nella scheda fa quello che fa il tocco nella sezione.
+
+@MainActor
+final class MiniSezioni: ObservableObject {
+    static let condivise = MiniSezioni()
+
+    struct VoceSpesa: Identifiable, Equatable {
+        let id: Int
+        let testo: String
+        let presa: Bool
+    }
+    /// SPESA: le cose da comprare, poi quelle spuntate (nil: la sezione non c'è o si sta caricando).
+    @Published var spesa: [VoceSpesa]?
+    /// Un tocco su una voce (la mette la Spesa: spunta o rimette, come il tocco nella lista).
+    var toccaSpesa: ((Int) -> Void)?
+
+    struct Impegno: Identifiable, Equatable {
+        let id: String
+        let titolo: String
+        let inizio: Date
+        let tuttoIlGiorno: Bool
+        let luogo: String
+        let lat: Double?
+        let lon: Double?
+    }
+    struct Agenda: Equatable {
+        let negato: Bool
+        let impegni: [Impegno]
+    }
+    /// BRIEFING: l'agenda di oggi (nil: la sezione non c'è o si sta caricando).
+    @Published var agenda: Agenda?
+    /// «Quando uscire»: la risposta del tocco, per impegno, e quello che si sta calcolando.
+    @Published private(set) var uscite: [String: String] = [:]
+    @Published private(set) var inCalcolo: String?
+
+    /// La sezione si è chiusa: la sua scheda torna al testo di sempre.
+    func lasciaSpesa() {
+        spesa = nil
+        toccaSpesa = nil
+    }
+
+    func lasciaAgenda() {
+        agenda = nil
+        uscite = [:]
+    }
+
+    /// Un tocco su un impegno: quando uscire per arrivare in tempo (a piedi fino a 20 minuti, se no coi mezzi, come TRAVEL) e
+    /// l'avviso di TRAVEL 5 minuti prima (notifica e Dynamic Island).
+    func quandoUscire(_ e: Impegno) {
+        guard inCalcolo == nil else { return }
+        Suoni.tocco()
+        if e.tuttoIlGiorno { uscite[e.id] = "Tutto il giorno: nessun orario da rispettare"; return }
+        if e.inizio <= Date() { uscite[e.id] = "È iniziato alle \(DatiTravel.ora(e.inizio))"; return }
+        inCalcolo = e.id
+        Task {
+            let t = await MiniSezioni.uscita(e)
+            uscite[e.id] = t
+            inCalcolo = nil
+        }
+    }
+
+    private static func uscita(_ e: Impegno) async -> String {
+        guard let meta = await dove(e) else { return e.luogo.isEmpty ? "Nell'impegno manca il luogo" : "Non trovo «\(e.luogo)» sulla mappa" }
+        guard let p = await Posizione.attuale(), let la = p["lat"] as? Double, let lo = p["lon"] as? Double else { return "Mi serve la sua posizione, Sir" }
+        let lei = CLLocationCoordinate2D(latitude: la, longitude: lo)
+        var trovato: PercorsoTravel?
+        if let piedi = await DatiTravel.aPiedi(da: lei, a: meta), piedi.secondi <= 1200 {
+            trovato = PercorsoTravel(esci: e.inizio.addingTimeInterval(-piedi.secondi), arrivo: e.inizio, cambi: 0, tratte: [],
+                                     primaLinea: nil, primaFermata: nil, lineaIsola: nil, tempoVero: false)
+        } else {
+            trovato = await DatiTravel.percorso(da: lei, a: meta, meta: e.titolo, arrivoEntro: e.inizio)
+        }
+        guard let percorso = trovato else { return "Nessun percorso con i mezzi trovato adesso" }
+        let minuti = max(1, Int((percorso.arrivo.timeIntervalSince(percorso.esci) / 60).rounded()))
+        let come = "\(percorso.primaLinea ?? "a piedi"), \(minuti) min"
+        guard percorso.esci > Date() else { return "Doveva uscire alle \(DatiTravel.ora(percorso.esci)) · \(come)" }
+        AvvisoTravel.accendi(percorso, meta: e.titolo)
+        return "Esci alle \(DatiTravel.ora(percorso.esci)) · \(come) · avviso messo"
+    }
+
+    /// Dove va l'impegno: le coordinate del calendario se ci sono, se no l'indirizzo cercato in Apple Mappe (come l'Iniziativa).
+    private static func dove(_ e: Impegno) async -> CLLocationCoordinate2D? {
+        if let la = e.lat, let lo = e.lon { return CLLocationCoordinate2D(latitude: la, longitude: lo) }
+        let testo = e.luogo.trimmingCharacters(in: .whitespacesAndNewlines)
+        guard testo.count >= 4 else { return nil }
+        let q = MKLocalSearch.Request()
+        q.naturalLanguageQuery = testo
+        return try? await MKLocalSearch(request: q).start().mapItems.first?.placemark.coordinate
+    }
+}
+
+/// 14.0 (32) · METEO nella 3V: «AVVISAMI QUANDO PIOVE» è l'avviso del RADAR della sezione (con la posizione «Sempre» il cervello
+/// manda la notifica quando sta per piovere dove si trova lui); acceso, il tasto lo dice. Si spegne da Impostazioni, come nel Meteo.
+private struct TastoPioggia: View {
+    @ObservedObject private var posizione = PosizioneSfondo.condiviso
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 0) {
+            TastoScheda(testo: posizione.sempre ? "AVVISO PIOGGIA ACCESO" : "AVVISAMI QUANDO PIOVE", acceso: posizione.sempre) {
+                guard !posizione.sempre else { return }
+                if posizione.negato, let u = URL(string: UIApplication.openSettingsURLString) {
+                    UIApplication.shared.open(u)
+                } else {
+                    posizione.chiediSempre()
+                }
+            }
+            if posizione.negato && !posizione.sempre {
+                EsitoScheda(testo: "iOS non ha dato la posizione «Sempre»: un tocco e la attiva in Impostazioni")
+            }
+        }
+    }
+}
+
+/// Il tasto della scheda (come la pagina di prova): solo bordo e scritta, acceso più chiaro e con la luce.
+private struct TastoScheda: View {
+    let testo: String
+    var acceso = false
+    let fai: () -> Void
+
+    var body: some View {
+        Button {
+            Suoni.tocco()
+            fai()
+        } label: {
+            Text(testo)
+                .font(.system(size: 8.5, weight: .bold, design: .monospaced))
+                .tracking(1.4)
+                .foregroundStyle(acceso ? TintaTab.chiaro : Olo.ciano)
+                .padding(.horizontal, 9)
+                .padding(.vertical, 6)
+                .overlay(RoundedRectangle(cornerRadius: 6).stroke(acceso ? TintaTab.chiaro : Olo.azzurro.opacity(0.65), lineWidth: 1))
+                .shadow(color: acceso ? Olo.azzurro.opacity(0.45) : .clear, radius: 4)
+                .contentShape(Rectangle())
+        }
+        .buttonStyle(.plain)
+        .padding(.top, 1)
+    }
+}
+
+/// Una voce dell'elenco della scheda: il quadratino da spuntare (Spesa), il testo e il dato a destra (l'ora); un tocco la usa.
+private struct VoceScheda: View {
+    let testo: String
+    let coda: String?
+    let spunta: Bool?
+    let fai: () -> Void
+    private static let colore = Color(red: 230 / 255, green: 244 / 255, blue: 248 / 255)
+
+    var body: some View {
+        Button(action: fai) {
+            HStack(spacing: 7) {
+                if let spunta {
+                    Text(spunta ? "✓" : "")
+                        .font(.system(size: 8, weight: .bold, design: .monospaced))
+                        .foregroundStyle(TintaTab.chiaro)
+                        .frame(width: 11, height: 11)
+                        .overlay(RoundedRectangle(cornerRadius: 3).stroke(Olo.azzurro.opacity(0.7), lineWidth: 1))
+                }
+                Text(testo)
+                    .font(.system(size: 10.5))
+                    .foregroundStyle(VoceScheda.colore)
+                    .strikethrough(spunta == true)
+                    .opacity(spunta == true ? 0.45 : 1)
+                    .lineLimit(1)
+                Spacer(minLength: 6)
+                if let coda {
+                    Text(coda)
+                        .font(.system(size: 9, weight: .semibold, design: .monospaced))
+                        .foregroundStyle(Olo.ciano.opacity(0.85))
+                }
+            }
+            .frame(minHeight: 21)
+            .contentShape(Rectangle())
+        }
+        .buttonStyle(.plain)
+        .accessibilityAddTraits(spunta == true ? .isSelected : [])
+    }
+}
+
+/// La risposta di un tocco nella scheda (come la pagina di prova).
+private struct EsitoScheda: View {
+    let testo: String
+
+    var body: some View {
+        Text(testo)
+            .font(.system(size: 10))
+            .foregroundStyle(Olo.ciano)
+            .lineSpacing(2)
+            .fixedSize(horizontal: false, vertical: true)
+            .padding(.bottom, 4)
+    }
+}
+
+/// Quante altre voci restano nella sezione.
+private struct CodaScheda: View {
+    let testo: String
+
+    var body: some View {
+        Text(testo)
+            .font(.system(size: 9, weight: .semibold, design: .monospaced))
+            .foregroundStyle(Olo.ciano.opacity(0.6))
+            .padding(.top, 2)
     }
 }
 

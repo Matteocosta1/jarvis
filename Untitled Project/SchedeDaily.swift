@@ -303,6 +303,23 @@ struct VistaBriefing: View {
         }
         .task { await carica() }
         .regia("Briefing", stato: testoSchermo, azioni: [])                // 12.0 (10): la giornata, per JARVIS
+        // 14.0 (32): la sua scheda nella 3V mostra l'agenda di oggi (un tocco: quando uscire)
+        .onChange(of: caricato, initial: true) { perLaTab() }
+        .onChange(of: eventi.map { $0.eventIdentifier ?? "" }) { perLaTab() }
+        .onDisappear { MiniSezioni.condivise.lasciaAgenda() }
+    }
+
+    /// 14.0 (32) · l'agenda per la scheda della 3V, come quella qui sotto.
+    private func perLaTab() {
+        guard caricato else { return }
+        let impegni: [MiniSezioni.Impegno] = eventi.map { e in
+            let titolo = (e.title ?? "").trimmingCharacters(in: .whitespacesAndNewlines)
+            let g = e.structuredLocation?.geoLocation?.coordinate
+            return MiniSezioni.Impegno(id: (e.eventIdentifier ?? titolo) + "@\(Int(e.startDate.timeIntervalSince1970))",
+                                       titolo: titolo.isEmpty ? "Impegno" : titolo, inizio: e.startDate, tuttoIlGiorno: e.isAllDay,
+                                       luogo: e.location ?? "", lat: g?.latitude, lon: g?.longitude)
+        }
+        MiniSezioni.condivise.agenda = MiniSezioni.Agenda(negato: calendarioNegato, impegni: impegni)
     }
 
     /// 12.0 (10): la giornata come la vede il signore (meteo, agenda, posta, spesa, promesse, salute): JARVIS ne parla con lui.
@@ -1019,6 +1036,26 @@ struct VistaSpesa: View {
         }
         .preferredColorScheme(.dark)
         .regia("Spesa", stato: testoSchermo, azioni: azioniRegia)      // 12.0 (10): JARVIS vede la lista e la muove
+        // 14.0 (32): la sua scheda nella 3V vede la lista e la spunta come qui
+        .onChange(of: daComprare, initial: true) { perLaTab() }
+        .onChange(of: nelCarrello) { perLaTab() }
+        .onChange(of: caricata) { perLaTab() }
+        .onDisappear { MiniSezioni.condivise.lasciaSpesa() }
+    }
+
+    /// 14.0 (32) · la lista per la scheda della 3V (prima da comprare, poi le spuntate); un tocco lì è un tocco qui.
+    private func perLaTab() {
+        guard caricata else { return }
+        let m = MiniSezioni.condivise
+        m.spesa = daComprare.map { MiniSezioni.VoceSpesa(id: $0.id, testo: $0.testo, presa: false) }
+            + nelCarrello.map { MiniSezioni.VoceSpesa(id: $0.id, testo: $0.testo, presa: true) }
+        m.toccaSpesa = { id in
+            if let v = daComprare.first(where: { $0.id == id }) {
+                Task { await spunta(v) }
+            } else if let v = nelCarrello.first(where: { $0.id == id }) {
+                Task { await rimetti(v) }
+            }
+        }
     }
 
     // MARK: 12.0 (10) · La regia
