@@ -80,6 +80,8 @@ nonisolated enum PilaOlo {
     static let y: CGFloat = -0.0105
     /// Gli angoli dello schermo (rimpiccioliti con la pagina, come iOS).
     static let raggio: CGFloat = 55
+    /// 14.0 (39): quanto si stringe l'interno della pagina dentro il suo vetro quando è un ologramma (10%).
+    static let margine: CGFloat = 0.1
     /// Il dito di lato: una pagina ogni 0,8 larghezze di pagina.
     static let passo: CGFloat = 0.8
     /// Dove sta una pagina (in punti) rispetto a quella davanti, a `o` pagine di distanza; `cw` è la larghezza della pagina.
@@ -135,6 +137,11 @@ struct PosaPagina: ViewModifier {
     var web = false
     func body(content: Content) -> some View {
         content
+            // 14.0 (39) (il signore, 10 dic 08:23, foto: «il cerchietto in alto a sinistra è tagliato e Chiudi va proprio a bordo…
+            // devi riproporzionare l'interno della scheda, lasciare un po' di spazio»): da ologramma (PILA, bordi) l'interno della
+            // pagina si stringe del 10% dentro il suo vetro, così testata, icona e «Chiudi» stanno lontani dagli angoli tondi e dal
+            // bordo; a tutto schermo (tinta 0) torna intero
+            .scaleEffect(1 - PilaOlo.margine * min(1, max(0, posa.tinta)))
             .environment(\.tintaOlo, TiroPagina.passoOlo(posa.tinta))
             .allowsHitTesting(posa.tocchi)
             .overlay { if posa.tinta > 0.001 { VeloOlo(forza: posa.tinta, web: web, raggio: posa.vetro == nil ? 28 : posa.raggio, pila: posa.vetro != nil) } }
@@ -171,6 +178,7 @@ struct SegueTiro: ViewModifier {
     func body(content: Content) -> some View {
         let v = tiro.pagina == id ? tiro.viva : TiroPagina.Viva()
         content
+            .scaleEffect(1 - PilaOlo.margine * min(1, max(0, v.tinta)))   // 14.0 (39): come PosaPagina, l'interno dentro il vetro
             .environment(\.tintaOlo, max(tintaPosa, TiroPagina.passoOlo(v.tinta)))
             .overlay { if v.tinta > 0.001 { VeloOlo(forza: v.tinta, web: web, raggio: v.raggio, pila: true) } }
             .clipShape(Ritaglio(raggio: v.raggio))

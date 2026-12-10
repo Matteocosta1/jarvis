@@ -3329,3 +3329,7 @@ Un pezzo alla volta, ognuno: pagina di prova → cervello e app → test preciso
 2. **PAGINE HTML**: «fammi una pagina / una locandina / un preventivo»: il cervello scrive l'HTML, l'app lo mostra in un ologramma, lo salva in Archivio › Pagine, lo condivide o lo fa PDF.
 3. **CODICE**: script e codice (anche Swift) scritti dal cervello, mostrati con copia e condividi, salvati in Archivio › Codice (sull'iPhone il codice non si esegue: limite di Apple).
 4. **INIZIATIVE** «alla Tony»: il sistema dinamico (issue 19, «una entra, una esce» per importanza) con tipi nuovi.
+
+## 10 dic, 08:30 · 14.0 (39) · L'INTERNO DELLE PAGINE OLOGRAFICHE CON IL SUO MARGINE (il signore 08:22–08:23, foto della PILA con Sentinella e Wiretap: «il cerchietto in alto a sinistra è tagliato e la scritta Chiudi va proprio a bordo… riproporzionare l'interno della scheda, lasciare un po' di spazio»)
+- `PosaPagina` e `SegueTiro` (NavigaSezioni.swift): quando la pagina è un ologramma (PILA, bordi, pagina in mano) il suo interno si stringe del 10% (`PilaOlo.margine`) dentro il vetro, che resta della misura di prima: l'icona della testata non tocca più l'angolo tondo e «Chiudi» non tocca il bordo. A tutto schermo torna intero (va con la tinta, quindi anche mentre si materializza).
+- Da fare: lo stesso margine nella PILA del mockup principale (Mark XIV).
