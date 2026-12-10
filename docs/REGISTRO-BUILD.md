@@ -3321,4 +3321,4 @@ Regola: il tocco sull'ologramma apre la sezione (e la toglie dalla tab alta); tu
 
 ## 10 dic, 07:05 · 14.0 (38) · TRAINER SENZA OMINO (il signore 07:02: «b», la sagoma olografica come la persona di Vitals)
 - La miniatura del Trainer (`Miniatura-trainer`, la carta della tab bassa e, ritagliata, l'ologramma della scheda nella tab alta): via l'omino a bastoncini; al suo posto la sagoma olografica del corpo (vetro ciano più chiaro sui bordi, sezioni orizzontali come una scansione, contorno di luce, riga di scansione sul petto, due anelli di base ai piedi). Stessa immagine nella pagina di prova (`mini/trainer.jpg`, `olo/trainer.jpg`, versione 1796882614-8989).
-- Nient'altro: codice uguale alla 37.
+- Nient'altro: codice uguale alla 37. Commit d6280e5, Compila run 48484310907 VERDE: 0 errori, 0 warning (gratis).
