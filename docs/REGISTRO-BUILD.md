@@ -58,14 +58,23 @@ Punto fermo: la conversazione era perfetta prima della modifica del volume (403c
 Dopo la 8.0 (5), se il dialogo va, si rimettono uno alla volta: volume all'avvio, comandi LiDAR/Sentinella/Wiretap,
 comandi Allenatore/Interprete/rapidi — una build per pezzo, provata ogni volta.
 
-## ⭐ CERVELLO DI RIFERIMENTO — 9 dic 2026, 13:15 (Alessandro, 12:20: «appena sappiamo che il riscaldamento funziona il 318 diventa il migliore»; prima: «è meglio il 317», «questo cervello è davvero il migliore che abbiamo creato»)
+## ⭐ CERVELLO DI RIFERIMENTO — 10 dic 2026, 01:35 (Alessandro, 01:26: «facciamo il test del 319, così capiamo se è il cervello di riferimento. Per me sì»)
+
+- **jarvis versione 319**, sha256 `8816d272fe4ad3acce5254f2fe35099d4b59eaf7d6105174554ba9eae9839d82`
+- **jarvis-briefing versione 59** (la stessa), sha256 `b5fe653e541df4752893372b407bf8f10c2c280f6c489e49a5c1a10b98a09509`
+- Fissati nel commit del cervello **`310f7662f5bbd8367a7f4e6c2f8428d0da80641d`** e in copia in `supabase/riferimento/cervello-migliore-10dic/` (stesse impronte).
+- Rispetto al 318: solo codice, niente Opus per quello che il signore racconta di aver detto a un altro («gli dicevo scrivi una mail a Meta»); istruzioni identiche (impronta 9408b156). **Test:** la scelta del modello è codice fisso: il file online è identico byte per byte (impronta 8816d272, versione 319 ACTIVE ricontrollata alle 01:30) a quello provato contro il 318 sulle 505 frasi vere dal 6 dic (cambia solo la frase delle 16:16) e su 11 frasi scritte apposta. Nessuna chiamata a pagamento per provarlo (una prova a mano costava ≈0,15–0,25 $ contro ≈0,03 $ della frase detta dal signore). In 8 ore: 9 riscaldi in lettura (70.902, 0 scritti) più la riscrittura di mezzanotte del nucleo della memoria (00:40, come ogni notte), una risposta normale, nessun errore.
+- **Per tornarci** (sempre con il via del signore): jarvis-deploy `?funzione=jarvis&da=github&ref=310f7662f5bbd8367a7f4e6c2f8428d0da80641d&sha=8816d272fe4ad3acce5254f2fe35099d4b59eaf7d6105174554ba9eae9839d82&salta_prova=1` (il briefing è già il 59).
+- Il riferimento del 9 dic (318, sotto) resta come seconda via di ritorno.
+
+## Riferimento precedente — 9 dic 2026, 13:15 (Alessandro, 12:20: «appena sappiamo che il riscaldamento funziona il 318 diventa il migliore»; prima: «è meglio il 317», «questo cervello è davvero il migliore che abbiamo creato»)
 
 - **jarvis versione 318**, sha256 `07dad7bc4a7811d00aae40a207759db5b2424e53d83a608ca77cbff0c8121335`
 - **jarvis-briefing versione 59** (la stessa del 7 dic), sha256 `b5fe653e541df4752893372b407bf8f10c2c280f6c489e49a5c1a10b98a09509`
 - Fissati nel commit **`28b1c4cd1f45c15f39c7dc4e49f68e40ffa82c45`** e in copia in `supabase/riferimento/cervello-migliore-9dic/` (stesse impronte).
 - Rispetto al 307: le istruzioni del 317 (il 307 migliorato) e il riscaldo che scalda la memoria delle chiamate vere (318). **Verificato alle 12:50:02**, dopo 48 minuti di silenzio: esito «riscaldo», impronta 9de16550 come le frasi vere, 70.902 token letti dalla memoria, 0 scritti (≈0,007 $). Prima del 318 ogni prima frase dopo una pausa riscriveva ~77.000 token (≈0,31 $).
 - **Per tornarci** (sempre con il via del signore): jarvis-deploy `?funzione=jarvis&da=github&ref=28b1c4cd1f45c15f39c7dc4e49f68e40ffa82c45&sha=07dad7bc4a7811d00aae40a207759db5b2424e53d83a608ca77cbff0c8121335` (il briefing è già il 59).
-- Il riferimento del 7 dic (307, sotto) resta come seconda via di ritorno.
+- Il riferimento del 7 dic (307, sotto) resta come terza via di ritorno.
 
 ## Riferimento precedente — 7 dic 2026, 06:05 (Alessandro, 03:54: «questo forse è davvero il miglior cervello»; fissato dopo il test del 307 sul pronome, come promesso)
 
