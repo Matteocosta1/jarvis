@@ -102,8 +102,16 @@ final class Wiretap: ObservableObject {
         WiretapAperto.microfono(true)
         try? await Task.sleep(for: .milliseconds(250))
         guard !attivo, WiretapAperto.inRegistrazione else { return }           // intanto chiuso (o già partito): niente
+        // 14.0 (36) (il video delle 04:28: REC dalla scheda fermava lo schermo 1,1 s): la sessione audio si cambia fuori dal thread
+        // dello schermo (setCategory e setActive possono aspettare l'hardware); qui resta solo l'accensione del motore
+        try? await Task.detached(priority: .userInitiated) {
+            let s = AVAudioSession.sharedInstance()
+            try s.setCategory(.playAndRecord, mode: .measurement, options: [.defaultToSpeaker, .duckOthers])
+            try s.setActive(true)
+        }.value
+        guard !attivo, WiretapAperto.inRegistrazione else { return }
         do {
-            try accendiMicrofono(categoria: true)
+            try accendiMicrofono(categoria: AVAudioSession.sharedInstance().category != .playAndRecord)
         } catch {
             problema = "Il microfono non parte: \(error.localizedDescription)"
             WiretapAperto.microfono(false)

@@ -101,7 +101,7 @@ struct StratoFilo: View {
             // 280 punti e copriva l'anello delle icone a destra e la sua rotazione.
             // 13.8: la fascia c'è sempre, anche senza niente da riportare (la tab si apre vuota, con «NESSUNA NOTIFICA»)
             if visti.isEmpty && !filo.vuota {
-                FasciaFilo()
+                FasciaFilo(cima: alto - FasciaFilo.sopra)
                     .padding(.top, alto - FasciaFilo.sopra)
             }
         }
@@ -125,29 +125,61 @@ struct StratoFilo: View {
 /// sinistra che parte da lì lo riporta. 24×64 punti: non arriva mai all'anello delle icone (che col suo margine finisce più in
 /// basso anche sugli iPhone da 375 punti), come prima faceva la striscia di 280 punti.
 private struct FasciaFilo: View {
-    static let largo: CGFloat = 24
+    static let largo: CGFloat = 18
     static let alto: CGFloat = 64
     /// Quanto la fascia sale sopra la cima di FILO.
     static let sopra: CGFloat = 4
+    /// Dove comincia (in punti sullo schermo): la cima di FILO meno `sopra`.
+    let cima: CGFloat
+    /// Lo swipe di adesso ha già richiamato FILO (si richiama una volta sola per gesto).
+    @State private var fatto = false
+
+    /// 14.0 (36) (il signore, 10 dic: «lo swipe dal bordo destro che richiama la 3V… si confonde, non riesco a prenderla, la chiamo male
+    /// col dito»): la fascia era 24 × 64 punti, tutta in alto. Ora scende lungo il bordo fino al centro del reattore, dove arriva il
+    /// pollice, e si ferma sopra la prima icona dell'anello che potrebbe arrivare al bordo (anche con la ruota girata): così non tocca
+    /// mai le icone né la loro rotazione. È larga 18 punti (il dito parte dalla cornice del telefono). Con una sezione davanti, sotto
+    /// la fascia il bordo destro resta quello che fa girare le sezioni: in alto la 3V, in basso le sezioni, senza confondersi.
+    static func fondo(cima: CGFloat) -> CGFloat {
+        let schermo = FasciaAlta.finestra?.bounds.width ?? 390
+        guard let a = Pagine.condivisa.anello, a.lato > 0, a.rett.height > 0 else { return cima + alto }
+        let s = a.rett.height / a.lato, mezzo = 19 * s, raggio = s * a.raggio
+        var giu = a.rett.midY                                              // al massimo fino al centro del reattore
+        let bordo = schermo - largo - 2                                    // le icone non devono arrivare qui
+        if raggio > 0, a.rett.midX + raggio + mezzo > bordo {
+            // il punto dell'anello più in alto in cui un'icona tocca la fascia: cos θ = (bordo − mezzo − centro) / raggio
+            let c = max(-1, min(1, (bordo - mezzo - a.rett.midX) / raggio))
+            let y = a.rett.midY - raggio * sqrt(max(0, 1 - c * c)) - mezzo - 4
+            giu = min(giu, y)
+        }
+        return max(cima + alto, giu)
+    }
 
     var body: some View {
         Color.clear
-            .frame(width: FasciaFilo.largo, height: FasciaFilo.alto)
+            .frame(width: FasciaFilo.largo, height: FasciaFilo.fondo(cima: cima) - cima)
             .contentShape(Rectangle())
             .onGeometryChange(for: CGRect.self) { $0.frame(in: .global) } action: { Filo.condiviso.rettFascia = $0 }
             .onDisappear { Filo.condiviso.rettFascia = .zero }
             .gesture(
-                DragGesture(minimumDistance: 10)
-                    .onEnded { v in
-                        guard v.translation.width < -30, abs(v.translation.height) < 40 else { return }
+                DragGesture(minimumDistance: 6)
+                    .onChanged { v in
+                        // parte appena il dito va a sinistra di 22 punti, anche un po' in diagonale (prima solo a dito alzato, dopo 30)
+                        guard !fatto, v.translation.width < -22, -v.translation.width > abs(v.translation.height) else { return }
+                        fatto = true
                         // la vibrazione la dà il suono della tab (Suoni.filo → Aptica.tabArriva), nello stesso istante
-                        withAnimation(.timingCurve(0.2, 0.8, 0.2, 1, duration: 0.26)) { _ = Filo.condiviso.richiama() }
+                        withAnimation(.timingCurve(0.2, 0.8, 0.2, 1, duration: TempiTab.nascita)) { _ = Filo.condiviso.richiama() }
+                    }
+                    .onEnded { v in
+                        defer { fatto = false }
+                        // un colpo svelto più corto vale lo stesso
+                        guard !fatto, v.predictedEndTranslation.width < -70, -v.translation.width > abs(v.translation.height) else { return }
+                        withAnimation(.timingCurve(0.2, 0.8, 0.2, 1, duration: TempiTab.nascita)) { _ = Filo.condiviso.richiama() }
                     }
             )
             // 14 nov (come il mockup): sul Mac e con il trackpad dell'iPad, due dita verso sinistra sulla fascia la richiamano
             .modifier(DueDitaFilo { dx in
                 guard dx < -40 else { return }
-                withAnimation(.timingCurve(0.2, 0.8, 0.2, 1, duration: 0.26)) { _ = Filo.condiviso.richiama() }
+                withAnimation(.timingCurve(0.2, 0.8, 0.2, 1, duration: TempiTab.nascita)) { _ = Filo.condiviso.richiama() }
             })
             .accessibilityElement()
             .accessibilityLabel("FILO")
@@ -289,7 +321,7 @@ private struct SchedaFilo: View {
                 Spacer(minLength: 0)
                 TastiTab(chiudi: {
                     Suoni.filoVia()                                                // suono e tocco insieme (Aptica.tabVia)
-                    withAnimation(.timingCurve(0.4, 0, 0.8, 0.4, duration: 0.24)) { Filo.condiviso.rimandaVia() }
+                    withAnimation(.timingCurve(0.4, 0, 0.8, 0.4, duration: TempiTab.via)) { Filo.condiviso.rimandaVia() }
                 }, riduci: {
                     withAnimation(.timingCurve(0.2, 0.8, 0.2, 1, duration: 0.26)) { Filo.condiviso.riduci() }
                 }, apri: {
@@ -392,7 +424,7 @@ private struct SchedaFilo: View {
             scuro = (da: scuro.t0 == .distantPast ? nuovo : ora, a: nuovo, t0: Date())
         }
         .task {
-            try? await Task.sleep(for: .milliseconds(450))
+            try? await Task.sleep(for: .milliseconds(260))                 // 14.0 (36): più svelta (era 450)
             vetroPronto = true
         }
         .offset(x: dx)
@@ -402,17 +434,18 @@ private struct SchedaFilo: View {
             DragGesture(minimumDistance: 20)
                 .updating($trascina) { _, stato, _ in stato = true }
                 .onChanged { v in
-                    if ZoomTab.tocchiFermi || Trascina.condiviso.attiva { dx = 0; return }   // 5 dic: col pizzico la tab non scivola
+                    // 5 dic: col pizzico la tab non scivola; 14.0 (36): nemmeno mentre il dito gira la stanza di LiDAR
+                    if ZoomTab.tocchiFermi || Trascina.condiviso.attiva || GiraModello.attivo { dx = 0; return }
                     if v.translation.width > 0, v.translation.width > abs(v.translation.height) * 2.5 { dx = v.translation.width }
                 }
                 .onEnded { v in
                     // 5 dic: un dito del pizzico che va a destra non la manda via
-                    if ZoomTab.tocchiFermi || Trascina.condiviso.attiva { withAnimation(.easeOut(duration: 0.2)) { dx = 0 }; return }
+                    if ZoomTab.tocchiFermi || Trascina.condiviso.attiva || GiraModello.attivo { withAnimation(.easeOut(duration: 0.2)) { dx = 0 }; return }
                     // 14 nov: basta anche un colpo veloce verso destra (corto ma lanciato), come le notifiche di iOS
                     let lanciata = v.translation.width > 30 && v.predictedEndTranslation.width > 170
                     if v.translation.width > 80 || lanciata, v.translation.width > abs(v.translation.height) * 2.5 {
                         Suoni.filoVia()                                            // suono e tocco insieme (Aptica.tabVia)
-                        withAnimation(.timingCurve(0.4, 0, 0.8, 0.4, duration: 0.24)) { Filo.condiviso.rimandaVia() }
+                        withAnimation(.timingCurve(0.4, 0, 0.8, 0.4, duration: TempiTab.via)) { Filo.condiviso.rimandaVia() }
                         dx = 0
                         return
                     }
@@ -423,7 +456,7 @@ private struct SchedaFilo: View {
         .modifier(DueDitaFilo { dx in
             guard dx > 60 else { return }
             Suoni.filoVia()
-            withAnimation(.timingCurve(0.4, 0, 0.8, 0.4, duration: 0.24)) { Filo.condiviso.rimandaVia() }
+            withAnimation(.timingCurve(0.4, 0, 0.8, 0.4, duration: TempiTab.via)) { Filo.condiviso.rimandaVia() }
         })
         .onChange(of: trascina) { _, v in
             Filo.condiviso.toccato(v, da: "trascina")                     // finito (o interrotto): altri 2,8 secondi
@@ -457,7 +490,7 @@ private struct SchedaFilo: View {
             }
         }
         .modifier(NascitaFilo(fase: fase))
-        .onAppear { withAnimation(.timingCurve(0.2, 0.8, 0.2, 1, duration: 0.3)) { fase = 1 } }
+        .onAppear { withAnimation(.timingCurve(0.2, 0.8, 0.2, 1, duration: TempiTab.nascita)) { fase = 1 } }
         .accessibilityElement(children: .contain)
         .accessibilityLabel("FILO")
         .accessibilityAction(named: "Nascondi") { Filo.condiviso.rimandaVia() }
@@ -602,6 +635,7 @@ private struct ArgomentoVista: View {
                     guard dx < -40, -dx > dy * 2, -dx > 70 || svelto else { return }
                     guard !ZoomTab.tocchiFermi else { return }                  // 5 dic: un dito del pizzico che va a sinistra non chiude
                     guard !Trascina.condiviso.attiva else { return }            // 14.0 (31): la scheda in mano va verso la tab bassa
+                    guard !GiraModello.attivo else { return }                  // 14.0 (36): il dito girava la stanza di LiDAR
                     chiudiASinistra()
                 }
         )

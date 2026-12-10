@@ -197,6 +197,11 @@ struct ContentView: View {
             .onChange(of: mostraWiretap) { _, aperto in if !aperto { jarvis.riunioneSubito = false } }
             // MARK XI: lo stato di ogni sezione acceso = davanti nel contenitore; spento = dietro (se ci sta andando) o chiusa
             .onChange(of: sezioniAccese) { prima, adesso in sincronizzaSezioni(prima: prima, adesso: adesso) }
+            // 14.0 (36): niente più tetto di 10 sezioni vive; se iOS chiede memoria (come fa con le app dietro nell'App Switcher)
+            // si chiudono le 3 più vecchie che stanno dietro, mai quella davanti, il Wiretap o quelle nella tab alta
+            .onReceive(NotificationCenter.default.publisher(for: UIApplication.didReceiveMemoryWarningNotification)) { _ in
+                liberaMemoria()
+            }
             .onReceive(NotificationCenter.default.publisher(for: .jarvisChiudiSezione)) { n in
                 guard let id = n.userInfo?["id"] as? UUID, let v = pila.voci.first(where: { $0.id == id }) else { return }
                 spegniStato(v.sezione)
@@ -263,6 +268,7 @@ struct ContentView: View {
                 Regia.condivisa.pila = pila                                                 // 12.0 (10): la regia vede le sezioni aperte
                 Regia.condivisa.vai = { strada in regiaVai(strada) }                        // e le muove
                 MiniSezioni.chiedi = { frase in chiedi(frase) }                              // 14.0 (33): le domande dai tasti della 3V
+                MiniSezioni.chiediDiario = { domanda in jarvis.chiediDiario(domanda) }       // 14.0 (36): il Diario dalla 3V, senza chiuderlo
                 // 14 nov (il signore: «avvio l'Apple Watch e l'iPhone appoggiato, con JARVIS chiuso, fa il suono di avvio; a volte
                 // anche mentre ascolto le canzoni»): l'orologio, parlando con l'iPhone (parola d'ordine, MUSICA), sveglia l'app in
                 // sottofondo e iOS ne costruisce la schermata: partiva la sequenza d'avvio con la sua musica. Dietro, l'avvio aspetta:
@@ -420,7 +426,8 @@ struct ContentView: View {
                              tendina: tendinaAperta || tendinaTrascina != 0,
                              apri: { id in portaDavanti(id) },
                              chiudi: { id in chiudiDietro(id) })
-                    .zIndex(9)
+                    // 14.0 (36): con una sezione davanti la tab bassa resta e sta sopra di lei (sotto la 3V), come la 3V sta sopra le sezioni
+                    .zIndex(pila.davanti != nil ? 25.5 : 9)
                 // 26 ott sera (video del signore 21:58: alla chiusura di Studio e Social quasi un secondo di nero): STUDIO e SOCIAL
                 // non sono più una schermata di iOS ma uno strato qui sopra JARVIS (StratoPagina, in PaginaPiena.swift): salgono e
                 // scendono come le altre schede e JARVIS sotto resta sempre disegnato. Sopra tutto, anche la tendina (19-20).
@@ -1498,7 +1505,7 @@ struct ContentView: View {
             let pagina: AperturaPagina? = aperturaPagina.flatMap { s == .pagina($0.sezione) ? $0 : nil }
             withAnimation(StratoPagina.salita) {
                 if let vecchia = pila.accesa(s, ricordi: s == .ricordi ? mostraRicordi : nil, occhiata: occhiata, lingua: lingua, pagina: pagina) {
-                    pila.togli(vecchia)                               // più di 10: la più vecchia si chiude
+                    pila.togli(vecchia)                               // oltre PilaSezioni.massimo: la più vecchia si chiude
                     sezioneChiusa(vecchia)
                 }
             }
@@ -1615,6 +1622,21 @@ struct ContentView: View {
         let dietro = pila.davanti != v.id
         if let comeIlSuoChiudi = WiretapAperto.chiudi { comeIlSuoChiudi() } else if !dietro { mostraWiretap = false }
         if dietro { pila.togli(.wiretap) }
+    }
+
+    /// 14.0 (36) · iOS chiede memoria: le 3 sezioni più vecchie dietro si chiudono (in ordine d'apertura), dopo il gesto in corso.
+    private func liberaMemoria() {
+        let restano = Pagine.condivisa.in3V
+        let vecchie = pila.voci.filter { $0.id != pila.davanti && $0.sezione != .wiretap && !restano.contains($0.id) }.prefix(3)
+        guard !vecchie.isEmpty else { return }
+        let sezioni: [Sezione] = vecchie.map(\.sezione)
+        Task { @MainActor in
+            try? await Task.sleep(for: .milliseconds(400))
+            for s in sezioni where pila.voce(s) != nil && pila.voceDavanti?.sezione != s {
+                pila.togli(s)
+                sezioneChiusa(s)
+            }
+        }
     }
 
     /// «Jarvis, chiudi tutto» (4 nov, il signore): si chiudono tutte le sezioni aperte, anche quelle dietro, e quello che sta

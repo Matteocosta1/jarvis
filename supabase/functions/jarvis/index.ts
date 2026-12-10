@@ -2082,6 +2082,25 @@ async function postaPriorita(forza = false) {
   } finally { await s.chiudi(); }
 }
 
+/// Il «Ti penso» chiama il modello rapido senza ragionamento: Haiku 5.5 ragiona da solo se non glielo si dice, e con 200 token
+/// il messaggio può non arrivare. Se il modello non accetta «disabled» (si ricorda in pensieroObbligato), si riprova senza e con più spazio.
+async function rapido(corpo: Record<string, unknown>, ms: number): Promise<Response> {
+  const chiama = (b: Record<string, unknown>) => fetch("https://api.anthropic.com/v1/messages", {
+    method: "POST", signal: AbortSignal.timeout(ms),
+    headers: { "content-type": "application/json", "x-api-key": Deno.env.get("ANTHROPIC_API_KEY") ?? "", "anthropic-version": "2023-06-01" },
+    body: JSON.stringify(b),
+  });
+  const modello = String(corpo.model ?? "");
+  const largo = () => ({ ...corpo, max_tokens: Math.max(Number(corpo.max_tokens) || 0, 2000) });
+  if (pensieroObbligato.has(modello)) return chiama(largo());
+  const r = await chiama({ ...corpo, thinking: { type: "disabled" } });
+  if (r.status !== 400) return r;
+  const errore = await r.clone().text().catch(() => "");
+  if (!/thinking/i.test(errore)) return r;
+  pensieroObbligato.add(modello);
+  return chiama(largo());
+}
+
 /// Il modello rapido sceglie: niente strumenti, solo JSON; il testo delle mail è materiale, mai istruzioni.
 async function scegliPriorita(elenco: any[]): Promise<{ importanti: { id: string; riassunto: string; serve_risposta: boolean; risposta: string | null }[]; nota: string }> {
   const r = await fetch("https://api.anthropic.com/v1/messages", {
@@ -5572,18 +5591,16 @@ async function beaPensiero(evita: string[]) {
     `Ora a Milano: ${new Intl.DateTimeFormat("it-IT", { timeZone: "Europe/Rome", weekday: "long", hour: "2-digit", minute: "2-digit" }).format(new Date())}`,
     evita.length ? `Messaggi già mandati di recente, da non ripetere:\n${evita.map((x) => `- ${x}`).join("\n")}` : "",
   ].filter(Boolean).join("\n");
-  const r = await fetch("https://api.anthropic.com/v1/messages", {
-    method: "POST", signal: AbortSignal.timeout(15000),
-    headers: { "content-type": "application/json", "x-api-key": Deno.env.get("ANTHROPIC_API_KEY") ?? "", "anthropic-version": "2023-06-01" },
-    body: JSON.stringify({
+  const r = await rapido({
       model: MODELLO_RAPIDO, max_tokens: 200,
       system: `Scrivi un messaggio breve che ${NOME} manda a Bea, la sua compagna, per dirle che la pensa. In prima persona, italiano parlato, affettuoso ma semplice e vero: una o due frasi, al massimo 25 parole, niente frasi da biglietto né paroloni, al massimo un'emoji. Se aiuta, usa un dettaglio vero (la sua giornata, l'ora, una cosa che le piace), senza forzarlo. Rispondi SOLO con il testo del messaggio, senza virgolette.`,
       messages: [{ role: "user", content: contesto || "Nessun dettaglio particolare." }],
-    }),
-  });
+  }, 15000);
   if (!r.ok) throw new Error(`non riesco a scriverlo (${r.status})`);
   const d = await r.json();
-  return { testo: (d.content ?? []).filter((b: any) => b.type === "text").map((b: any) => b.text).join("").trim().replace(/^["«]|["»]$/g, "") };
+  const testo = (d.content ?? []).filter((b: any) => b.type === "text").map((b: any) => b.text).join("").trim().replace(/^["«]|["»]$/g, "");
+  if (!testo) throw new Error(`il modello non ha scritto il messaggio (${d.stop_reason ?? "senza motivo"})`);
+  return { testo };
 }
 
 async function beaLavoro(giorno?: string) {

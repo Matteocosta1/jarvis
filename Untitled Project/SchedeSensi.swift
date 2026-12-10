@@ -94,9 +94,15 @@ struct VistaShazam: View {
         // 14.0 (33): la scheda nella 3V (come la pagina di prova): ASCOLTA come il tocco sul logo; le ultime riconosciute, un tocco la
         // rimette (il player di Shazam)
         .schedaTab("Shazam", perLaTab) { id in
+            if id == "ferma" {                                          // 14.0 (36): mentre ascolta il tasto è FERMA
+                Musica.ferma()
+                return "Fermato"
+            }
             if id == "ascolta" {
                 await ascolta()
-                if case .niente(let motivo) = stato { return motivo }
+                if Musica.fermata { return "Fermato" }
+                // nella scheda il logo non c'è: si riprova col tasto
+                if case .niente(let motivo) = stato { return motivo.replacingOccurrences(of: "Ritocchi il logo.", with: "Riprovi con ASCOLTA.") }
                 return nil
             }
             guard let t = storico.first(where: { $0.id.uuidString == id }) else { return nil }
@@ -111,8 +117,10 @@ struct VistaShazam: View {
         let piccola: String = stato == .trovata ? "\(prima?.artista ?? "") · un tocco: la suona" : (storico.isEmpty ? "Tocchi ASCOLTA" : "Un tocco: la suona")
         let voci: [MiniSezioni.Voce] = storico.prefix(3).map { MiniSezioni.Voce(id: $0.id.uuidString, testo: "\($0.titolo) – \($0.artista)") }
         return MiniSezioni.Dati(grande: grande, piccole: [piccola], voci: voci,
-                                tasti: [MiniSezioni.Tasto(id: "ascolta", testo: "ASCOLTA", acceso: stato == .ascolto,
-                                                          frasi: ["che canzone e", "che canzone e questa", "riconosci la canzone", "ascolta la canzone"])])
+                                tasti: [stato == .ascolto
+                                        ? MiniSezioni.Tasto(id: "ferma", testo: "FERMA", rosso: true, frasi: ["smetti di ascoltare", "basta ascoltare"])
+                                        : MiniSezioni.Tasto(id: "ascolta", testo: "ASCOLTA",
+                                                            frasi: ["che canzone e", "che canzone e questa", "riconosci la canzone", "ascolta la canzone"])])
     }
 
     // MARK: 12.0 (10) · La regia
@@ -485,6 +493,7 @@ struct VistaShazam: View {
         withAnimation { stato = .ascolto }
         let esito = await Musica.riconosci(secondi: 12)
         AscoltoShazam.chiudiMicrofono()        // 9 nov notte: il microfono si chiude, la canzone suona a volume pieno
+        if Musica.fermata { withAnimation { stato = .fermo }; return }    // 14.0 (36): FERMA dalla scheda
         switch esito {
         case .trovato(let b):
             let t = Trovata(titolo: b.titolo, artista: b.artista, album: b.album, copertina: b.copertina, link: b.appleMusic ?? b.web,

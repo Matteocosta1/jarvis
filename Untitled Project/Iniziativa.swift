@@ -299,6 +299,7 @@ final class Iniziativa {
         guard d.isBatteryMonitoringEnabled, d.batteryLevel >= 0 else { return }
         if d.batteryState == .charging || d.batteryState == .full {
             dette["batteria20"] = nil; dette["batteria10"] = nil
+            _ = Filo.condiviso.togli("iniz:batteria")      // 14.0 (36): in carica, l'avviso esce dalla 3V (dalla 31 non scade da solo)
             // 14.0 (16): messo in carica entro un quarto d'ora dal consiglio (batteria o batteria prima di uscire): +1, una volta
             if let c = caricaDopo, Date().timeIntervalSince(c.quando) <= 900 { segna(c.consiglio, 1, "fatto") }
             caricaDopo = nil

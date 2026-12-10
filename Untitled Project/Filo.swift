@@ -106,7 +106,9 @@ final class Filo: ObservableObject {
     private func schedeCambiate() {
         let t = Trascina.condiviso
         guard !t.in3V.isEmpty else { return }
-        t.restano(Set(argomenti.filter { !$0.nascosto }.flatMap(\.righe).compactMap { $0.scheda?.voce }))
+        // 14.0 (36) (il signore, 10 dic, scelta B): la 3V mandata via tiene le sue schede (nascoste con lei, tornano quando la richiama):
+        // contano anche quelle degli argomenti nascosti. Tornano carte solo se le trascina giù, le toglie o svuota la 3V
+        t.restano(Set(argomenti.flatMap(\.righe).compactMap { $0.scheda?.voce }))
     }
     /// Richiamato con lo swipe dal bordo destro: resta finché lui non lo rimanda via.
     @Published private(set) var richiamato = false
@@ -177,6 +179,9 @@ final class Filo: ObservableObject {
 
     // MARK: Il filo
 
+    /// Quante cose ricorda il filo: tutte le schede delle sezioni (35) più le altre del discorso.
+    static let coseMassime = 60
+
     /// Il filo vale mezz'ora dall'ultima volta che se n'è parlato.
     private var vive: [CosaFilo] { cose.filter { Date().timeIntervalSince($0.quando) < 1800 } }
 
@@ -187,7 +192,7 @@ final class Filo: ObservableObject {
         c.quando = Date()
         cose.removeAll { $0.chiave == c.chiave }
         cose.insert(c, at: 0)
-        if cose.count > 20 { cose.removeLast(cose.count - 20) }
+        if cose.count > Filo.coseMassime { cose.removeLast(cose.count - Filo.coseMassime) }   // 14.0 (36): tutte le sezioni nella 3V (prima 20)
         return c
     }
 
@@ -203,7 +208,7 @@ final class Filo: ObservableObject {
         }
         var nuova = c
         nuova.quando = Date()
-        if cose.count >= 20 { cose.removeLast() }                    // in fondo ci sono le più vecchie
+        if cose.count >= Filo.coseMassime { cose.removeLast() }     // in fondo ci sono le più vecchie
         cose.append(nuova)
     }
 
@@ -693,7 +698,7 @@ final class Filo: ObservableObject {
             tutteE(q, alta: {
                 guard aperta else { return false }
                 Suoni.filoVia()
-                withAnimation(.timingCurve(0.4, 0, 0.8, 0.4, duration: 0.24)) { rimandaVia() }
+                withAnimation(.timingCurve(0.4, 0, 0.8, 0.4, duration: TempiTab.via)) { rimandaVia() }
                 return true
             }, bassa: {
                 guard p.su else { return false }
@@ -958,11 +963,8 @@ final class Filo: ObservableObject {
     /// Lo swipe a destra su FILO: tutto via (resta da richiamare con lo swipe dal bordo; per cancellare c'è la X).
     func rimandaVia() {
         chiudiVisore()                                                                   // 14.0 (24)
-        // 14.0 (31): le sezioni nella 3V tornano carte nella tab bassa (aperte); le loro schede non restano da richiamare
-        if argomenti.contains(where: { $0.righe.contains { $0.scheda?.voce != nil } }) {
-            for k in argomenti.indices { argomenti[k].righe.removeAll { $0.scheda?.voce != nil } }
-            argomenti.removeAll { $0.righe.isEmpty }
-        }
+        // 14.0 (36) (scelta B del signore, 10 dic): le schede delle sezioni restano nella 3V, nascoste con lei, e tornano quando la
+        // richiama (prima tornavano carte nella tab bassa e sembravano lanciate due volte)
         let ora = Date()
         for k in argomenti.indices where !argomenti[k].nascosto {
             argomenti[k].nascosto = true

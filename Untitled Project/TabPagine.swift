@@ -377,9 +377,9 @@ final class Pagine: ObservableObject {
         giro += 1
         let mio = giro, gm = giroMini
         if !muto { Suoni.filoVia() }
-        withAnimation(.timingCurve(0.4, 0, 0.8, 0.4, duration: 0.24)) { chiusura = muto ? .muto : .via }
+        withAnimation(.timingCurve(0.4, 0, 0.8, 0.4, duration: TempiTab.via)) { chiusura = muto ? .muto : .via }
         Task { @MainActor in
-            try? await Task.sleep(for: .milliseconds(250))
+            try? await Task.sleep(for: .milliseconds(Int(TempiTab.via * 1000) + 10))
             guard mio == self.giro else { return }
             var t = Transaction()
             t.disablesAnimations = true
@@ -531,8 +531,7 @@ final class Pagine: ObservableObject {
 
     /// La miniatura di una sezione aperta: la sua (gli Occhi aperti per la cucina hanno quella di Cucina).
     static func miniatura(_ v: PilaSezioni.Voce) -> UIImage? {
-        let nome = v.sezione == .occhi && v.occhiata?.cucina == true ? "Cucina" : v.sezione.nome
-        return UIImage(named: nomeMiniatura(nome))
+        UIImage(named: nomeMiniatura(v.nomeVisto))
     }
 
     /// Le miniature delle carte dell'avvio, lette e decodificate fuori dal thread principale. Restituisce il suo giro.
@@ -593,7 +592,7 @@ struct StratoPagine: View {
     let icone: [String: String]
     /// L'ultima sezione stata davanti (quella al centro quando la tab si apre).
     let ultima: UUID?
-    /// Una sezione è davanti: la tab non c'è (si richiude da sola) e la fascia è spenta.
+    /// Una sezione è davanti: la fascia è spenta (14.0 (36): la tab bassa, se c'è, resta sopra la sezione).
     let sezioneDavanti: Bool
     /// 14.0 (31): quale sezione è davanti (venuta davanti, la sua scheda lascia la 3V).
     let davanti: UUID?
@@ -603,9 +602,15 @@ struct StratoPagine: View {
     let apri: (UUID) -> Void
     let chiudi: (UUID) -> Void
 
+    /// 14.0 (36) (il video delle 04:28: con la tab bassa aperta uno scatto di ~50 ms ogni secondo): il posto si ricontrolla ancora ogni
+    /// secondo (come il mockup), ma la tab si ridisegna solo se è cambiato. Prima tutta la tab (carte, miniature, cornice) si
+    /// ricostruiva ogni secondo anche ferma.
+    @State private var ultimoPosto: CGRect = .zero
+    @State private var giroPosto = 0
+
     var body: some View {
-        TimelineView(.periodic(from: .now, by: 1)) { _ in                // il posto si ricontrolla ogni secondo (come il mockup)
             GeometryReader { geo in
+                let _ = giroPosto                                       // il ricontrollo del posto ridisegna solo quando serve
                 let o = geo.frame(in: .global).origin
                 let q = p.posto()
                 ZStack(alignment: .topLeading) {
@@ -635,9 +640,16 @@ struct StratoPagine: View {
                     }
                 }
             }
-        }
         .ignoresSafeArea()
-        .onChange(of: sezioneDavanti) { _, si in if si { p.chiudi(muto: true) } }
+        .task {
+            while !Task.isCancelled {
+                try? await Task.sleep(for: .seconds(1))
+                let q = p.posto()
+                if q != ultimoPosto { ultimoPosto = q; giroPosto &+= 1 }
+            }
+        }
+        // 14.0 (36) (il signore, 10 dic: «quando apro una sezione e torno indietro la tab bassa sparisce… le tab devono sempre rimanere,
+        // sono io che gestisco le tab»): con una sezione davanti la tab bassa non si chiude più da sola (sta sopra la sezione, come la 3V)
         .onChange(of: tastiera, initial: true) { prima, si in
             // 13.9 (23) (il signore, 08:48: «apro entrambe le tab, passo alla tastiera: quella piccola viene chiusa, voglio che rimanga
             // aperta»): la tab aperta resta aperta, grande o piccola com'era, e scivola al suo posto con la tastiera (sul fondo della
@@ -647,7 +659,10 @@ struct StratoPagine: View {
         }
         .onChange(of: Set(visibili.map(\.id))) { _, ids in p.tieni(ids) }
         // 14.0 (31): una sezione chiusa (anche a voce, «chiudi il meteo») o venuta davanti («apri il meteo») lascia la 3V
-        .onChange(of: Set(voci.map(\.id))) { _, ids in Trascina.condiviso.allinea(aperte: ids, davanti: davanti) }
+        .onChange(of: Set(voci.map(\.id))) { _, ids in
+            Trascina.condiviso.allinea(aperte: ids, davanti: davanti)
+            MiniSezioni.condivise.tieniSolo(Set(voci.map { Regia.chiave($0.nomeVisto) }))   // 14.0 (36): via le schede delle chiuse
+        }
         .onChange(of: davanti) { _, d in Trascina.condiviso.allinea(aperte: Set(voci.map(\.id)), davanti: d) }
         // 5 dic: quello che serve alla voce (l'ordine delle carte, l'ultima davanti, aprire e chiudere)
         .onChange(of: visibili.map(\.id), initial: true) { _, ids in
@@ -726,6 +741,19 @@ private struct FasciaPagine: View {
             .accessibilityAddTraits(.isButton)
             .accessibilityAction { Pagine.condivisa.apri(davanti: min(ultima, max(0, totale - 1))) }
     }
+}
+
+/// 14.0 (36) (il signore, 10 dic: «le tab devono essere un po' più veloci nell'apparire e nello scomparire… così sono lente»): i tempi
+/// delle due tab, uguali per tutte e due (erano 0,30 s la nascita e 0,24 s l'uscita). I suoni restano quelli.
+enum TempiTab {
+    static let nascita: Double = 0.2
+    static let via: Double = 0.16
+}
+
+extension PilaSezioni.Voce {
+    /// 14.0 (36): il nome che si vede (carta, scheda nella 3V, comandi a voce). Gli Occhi aperti per la cucina sono «Cucina»: prima la
+    /// carta diceva OCCHI, la sezione dava i dati come «Cucina» e la scheda nella 3V restava vuota (il video delle 04:35).
+    var nomeVisto: String { sezione == .occhi && occhiata?.cucina == true ? "Cucina" : sezione.nome }
 }
 
 /// La tab: la cornice di FILO specchiata, la riga di stato, le pagine a dischi (piccola: le loro icone), il piede col nome.
@@ -811,8 +839,8 @@ private struct TabPagineVista: View {
         .modifier(ChiusuraPagine(p: p.chiusura == nil ? 0 : 1, muto: p.chiusura == .muto))
         .onAppear {
             ReteTab.condivisa.avvia()
-            withAnimation(.timingCurve(0.2, 0.8, 0.2, 1, duration: 0.3)) { nascita = 1 }
-            withAnimation(.linear(duration: 0.36).delay(0.17)) { tremolio = 1 }   // le carte si accendono tremolando
+            withAnimation(.timingCurve(0.2, 0.8, 0.2, 1, duration: TempiTab.nascita)) { nascita = 1 }
+            withAnimation(.linear(duration: 0.26).delay(0.1)) { tremolio = 1 }   // le carte si accendono tremolando (14.0 (36): più svelte)
         }
         .accessibilityElement(children: .contain)
         .accessibilityLabel("PAGINE")
@@ -938,7 +966,7 @@ private struct TabPagineVista: View {
                 if p.piccola {
                     HStack(spacing: 6) {
                         ForEach(Array(voci.enumerated()), id: \.element.id) { i, v in
-                            GlifoSezione(icona: icone[v.sezione.nome] ?? v.sezione.iconaDiRiserva, lato: 12)
+                            GlifoSezione(icona: icone[v.nomeVisto] ?? v.sezione.iconaDiRiserva, lato: 12)
                                 .foregroundStyle(i == k ? TintaTab.chiaro : Olo.ciano)
                                 .shadow(color: Olo.azzurro.opacity(0.95), radius: 2)
                                 .frame(width: 14, height: 14)
@@ -954,7 +982,7 @@ private struct TabPagineVista: View {
                 } else {
                     let pronte = p.avvio?.pronte == true
                     let nome: String = pronte ? "" : (p.avvio.map { a in a.nomi.indices.contains(k) ? a.nomi[k] : "" }
-                                                        ?? (voci.indices.contains(k) ? voci[k].sezione.nome : "NESSUNA"))
+                                                        ?? (voci.indices.contains(k) ? voci[k].nomeVisto : "NESSUNA"))
                     HStack(spacing: 6) {
                         Text(pronte ? "PRONTE" : (n > 0 ? "\(k + 1)/\(n)" : "0"))
                             .foregroundStyle(Olo.ciano.opacity(0.62))
@@ -1067,7 +1095,7 @@ private struct LibroPagine: View {
                             }
                             return voci.indices.contains(i) ? Pagine.miniatura(voci[i]) : nil
                         }()
-                        let icona: String = avvio.map { $0.icone[i] } ?? (icone[voci[i].sezione.nome] ?? voci[i].sezione.iconaDiRiserva)
+                        let icona: String = avvio.map { $0.icone[i] } ?? (icone[voci[i].nomeVisto] ?? voci[i].sezione.iconaDiRiserva)
                         let inMano: Bool = avvio == nil && voci.indices.contains(i) && trascina.fantasma == voci[i].id   // 14.0 (29)
                         CartaPagina(foto: foto, icona: icona, cur: ad < 0.5, lum: 1.15 - 0.45 * min(1, ad))
                             .frame(width: CW, height: CH)
@@ -1121,7 +1149,7 @@ private struct LibroPagine: View {
         let centro = CGPoint(x: Double(rettGlobale.minX) + (W / 2 + px * k) * s, y: Double(rettGlobale.minY) + (3 + CH / 2) * s)
         let v = voci[i]
         presaID = v.id
-        Trascina.condiviso.prendi(voce: v.id, nome: v.sezione.nome, immagine: Pagine.miniatura(v), centro: centro,
+        Trascina.condiviso.prendi(voce: v.id, nome: v.nomeVisto, immagine: Pagine.miniatura(v), centro: centro,
                                   misura: CGSize(width: CW * s, height: CH * s), dito: globale(dito, W: W), indice: i, totale: voci.count,
                                   chiudi: chiudi)
     }
@@ -1271,12 +1299,9 @@ private struct LibroPagine: View {
             guard Date().timeIntervalSince(p.fissataAlle) > 0.8 else { return }   // la pressione lunga ha appena fissato
             guard let i = cartaSotto(Double(v.startLocation.x), W: W, CW: CW), voci.indices.contains(i) else { return }
             if i != Int(p.offAdesso(Date()).rounded()) { p.vaiA(i, totale: n); return }
-            let id = voci[i].id
-            p.chiudi(muto: true)
-            Task { @MainActor in
-                try? await Task.sleep(for: .milliseconds(120))
-                apri(id)
-            }
+            // 14.0 (36) (il signore: «quando apro le schede dalla tab, la tab piccola si chiude sempre, e invece deve rimanere aperta
+            // come quella grande»): la sezione si apre e la tab bassa resta dov'è
+            apri(voci[i].id)
         }
     }
 }

@@ -19,6 +19,16 @@ nonisolated enum Musica {
 
     nonisolated enum Esito: Sendable { case trovato(Brano), nessuno, errore(String) }
 
+    /// 14.0 (36) (il signore, 10 dic: «ci ascolta ma non c'è il tasto per smettere di ascoltare»): l'ascolto in corso e FERMA.
+    nonisolated(unsafe) private static var corrente: SHManagedSession?
+    nonisolated(unsafe) private(set) static var fermata = false
+    /// Ferma l'ascolto in corso (se c'è): `riconosci` restituisce subito, come senza risultato.
+    static func ferma() {
+        guard let s = corrente else { return }
+        fermata = true
+        s.cancel()
+    }
+
     static func riconosci(secondi: Double) async -> Esito {
         guard await AVAudioApplication.requestRecordPermission() else { return .errore("manca il permesso del microfono") }
         // musica di altre app: la lasciamo suonare (mixWithOthers), così Shazam la sente
@@ -31,6 +41,9 @@ nonisolated enum Musica {
         try? s.setActive(true)
 
         let sessione = SHManagedSession()
+        corrente = sessione                                             // 14.0 (36): FERMA la può interrompere
+        fermata = false
+        defer { corrente = nil }
         let durata = min(max(secondi, 5), 20)
         let inizio = Date()
         // Rete di sicurezza: qualunque cosa succeda (Shazam che non risponde, prepare bloccato), entro durata+8 s si esce.
@@ -52,6 +65,7 @@ nonisolated enum Musica {
             }
         }
         sessione.cancel()
+        if fermata { return .nessuno }                                  // 14.0 (36): fermato da lui, niente errore da dire
         guard let r else { return .errore("Shazam non ha risposto in tempo: forse il servizio ShazamKit non è ancora attivo per questa app") }
 
         switch r {

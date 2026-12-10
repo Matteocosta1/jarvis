@@ -84,7 +84,9 @@ nonisolated enum PilaOlo {
     static let passo: CGFloat = 0.8
     /// Dove sta una pagina (in punti) rispetto a quella davanti, a `o` pagine di distanza; `cw` è la larghezza della pagina.
     static func x(_ o: Double, _ cw: CGFloat) -> CGFloat {
-        o >= 0 ? CGFloat(o) * cw * 1.06 : -cw * 0.297 * CGFloat(1 - exp(1.1 * o))
+        // 14.0 (36) (il signore, 10 dic: «vanno rimpaginate… sono tagliate»): a sinistra un po' più larghe (0,36 invece di 0,297 della
+        // larghezza): la prima a sinistra lascia vedere 68 punti invece di 53, così la sua testata (icona e nome) non resta coperta
+        o >= 0 ? CGFloat(o) * cw * 1.06 : -cw * 0.36 * CGFloat(1 - exp(1.1 * o))
     }
 }
 
@@ -114,6 +116,17 @@ struct Ritaglio: Shape {
     func path(in r: CGRect) -> Path {
         raggio <= 0.01 ? Path(r.insetBy(dx: -3000, dy: -3000)) : Path(roundedRect: r, cornerRadius: raggio, style: .continuous)
     }
+}
+
+/// 14.0 (36) · il contenuto di una pagina (la sezione): con le pagine in movimento (`fermo`) resta quello di prima e SwiftUI non lo
+/// ricalcola (si muovono solo posa, vetro e luce, fuori di qui); i suoi stati e il suo ambiente lo aggiornano lo stesso. Fermo il
+/// movimento, si ricalcola come sempre.
+struct ContenutoPagina<Contenuto: View>: View, Equatable {
+    let chiave: UUID
+    let fermo: Bool
+    let contenuto: Contenuto
+    var body: some View { contenuto }
+    nonisolated static func == (a: ContenutoPagina, b: ContenutoPagina) -> Bool { a.fermo && b.fermo && a.chiave == b.chiave }
 }
 
 struct PosaPagina: ViewModifier {
@@ -307,6 +320,25 @@ struct StratoSezioniVista<Vista: View>: View {
         }
         .gesture(gestoSfoglio, including: naviga.modo == .sfoglio ? .all : .subviews)
         .onAppear { preparaTrackpad(); preparaBasso() }
+        // 14.0 (36) (il video delle 04:28, a 2:07: dopo lo swipe su una pagina olografica è rimasta a metà sul lato sinistro, anche
+        // dopo il cambio app): lo swipe su dal basso non resta mai a metà senza dito. Se dopo un secondo il dito non c'è più e la
+        // tirata è ancora aperta, si chiude come «poco e lasciato» (le pagine intraviste se ne vanno)
+        .task {
+            var ferma = 0
+            while !Task.isCancelled {
+                try? await Task.sleep(for: .milliseconds(500))
+                // (la tirata a voce e la molla del ritorno passano da .tira col tiro occupato: quelle non si toccano)
+                if naviga.modo == .tira, !basso.attivo, !tiro.occupato { ferma += 1 } else { ferma = 0 }
+                guard ferma >= 3 else { continue }
+                ferma = 0
+                var senza = Transaction(); senza.disablesAnimations = true
+                withTransaction(senza) {
+                    naviga.modo = .normale
+                    naviga.rivela = 0
+                    tiro.rilascia(fondo: 0)
+                }
+            }
+        }
         .onChange(of: pila.davanti, initial: true) { _, d in                // PILA: l'ordine d'uso
             guard let d else { return }
             usate.removeAll { $0 == d }
@@ -404,14 +436,20 @@ struct StratoSezioniVista<Vista: View>: View {
     @ViewBuilder private func pagina(_ v: PilaSezioni.Voce) -> some View {
         let p = posa(v)
         let web = v.sezione.paginaWeb
-        vista(v)
+        // 14.0 (36): mentre le pagine si muovono (PILA, tirata, bordi, aggancio) il contenuto delle sezioni non si ricalcola a ogni
+        // fotogramma: si muovono le pagine, non si rifà quello che c'è dentro (con tutte le sezioni aperte era il peso della PILA)
+        ContenutoPagina(chiave: v.id, fermo: naviga.modo != .normale, contenuto: vista(v))
+                .equatable()
                 // 8 nov notte (il signore, video 21:57: «stacco e discrepanza sui colori… deve sembrare un'unica scheda»): niente più
                 // «cappello» sopra la pagina (uno sfondo in più, con i quadretti sfasati e il chiarore che ripartiva sotto l'ora). Lo
                 // sfondo del foglio è uno solo, dal bordo alto dello schermo, e lo disegna la sezione stessa (SfondoAncorato, in
                 // PaginaPiena e in SfondoSezione): sale, si ferma e scende con lei.
                 .environment(\.foglioPagina, true)
                 .environment(\.sezioneAperta, v.id)
-                .environment(\.sezioneDietro, pila.davanti != v.id)        // dietro: fotocamera e microfono in pausa
+                // dietro: fotocamera e microfono in pausa. 14.0 (36) (il video delle 04:55: nella PILA 25-35 fotogrammi al secondo e il
+                // telefono che scalda): con le pagine olografiche ferme anche quella che era davanti si mette in pausa (fotocamera,
+                // scena 3D, animazioni), come le app nell'App Switcher di iOS; scelta, riparte
+                .environment(\.sezioneDietro, pila.davanti != v.id || naviga.modo == .sfoglio)
                 .environment(\.jarvisCoperto, false)
                 .environment(\.materiaOlo, naviga.materia == v.id)        // le pagine web si materializzano anche dentro (OloWeb)
                 .overlay { if naviga.materia == v.id { MaterializzaOlo(web: web) { if naviga.materia == v.id { naviga.materia = nil } } } }
@@ -770,6 +808,15 @@ struct StratoSezioniVista<Vista: View>: View {
                     let passo = Double(larghezza * PilaOlo.scala * PilaOlo.passo), vx = Double(v.velocity.width) / 1000
                     let meta = max(0, min(Double(carte.count - 1), (naviga.P - vx * 180 / passo).rounded()))
                     withAnimation(.timingCurve(0.33, 1, 0.68, 1, duration: 0.26)) { naviga.P = meta }
+                    // 14.0 (36) (il signore, 10 dic: «si è perso il suono… quando giravamo»): il tono dell'ologramma e il colpo quando la
+                    // pagina nuova si posa al centro, come lo sfoglio di prima (tolto per sbaglio con la PILA, 11.0 (6))
+                    if meta != P0.rounded() {
+                        Task { @MainActor in
+                            try? await Task.sleep(for: .milliseconds(260))
+                            Suoni.tonoOlo()
+                            Aptica.sfoglia()
+                        }
+                    }
                 } else if assePagina == 2, let id = naviga.alzataId {
                     if naviga.alzata < -altezza * 0.16 || v.velocity.height < -600 { chiudiCarta(id) }   // come nel mockup
                     else { withAnimation(.timingCurve(0.33, 1, 0.68, 1, duration: 0.2)) { naviga.alzata = 0 } }
@@ -936,7 +983,7 @@ struct StratoSezioniVista<Vista: View>: View {
                     // debug 13.8 (8), punto 3: lo sfoglio parte solo in orizzontale. Prima anche scorrendo su e giù vicino al bordo
                     // la pagina diventava ologramma per un attimo (lo sfarfallio) e non scorreva
                     guard abs(v.translation.width) > abs(v.translation.height) else { bordoScartato = true; return }
-                    guard let r = pila.vicina(di: pila.davanti, passo: lato) else { return }
+                    guard let r = pila.vicina(di: pila.davanti, passo: lato, salta: Pagine.condivisa.in3V) else { return }
                     naviga.verso = r
                     naviga.modo = .bordo
                     Suoni.zittisciOlo()
@@ -955,10 +1002,15 @@ struct StratoSezioniVista<Vista: View>: View {
                     withAnimation(.easeOut(duration: 0.22)) { naviga.bordo = lato > 0 ? -1 : 1 }
                     Task { @MainActor in
                         try? await Task.sleep(for: .milliseconds(230))
+                        // 14.0 (36) (il signore, 10 dic: «fa quel saltino, come se si rinquadrasse 2 volte»): la pagina arriva già intera
+                        // dal giro, e la materializzazione sopra (il velo ciano che si scioglie e le staffe) la faceva ricomparire una
+                        // seconda volta. Dal bordo niente materializzazione: il tono dell'ologramma e il colpo quando si posa
+                        Suoni.tonoOlo()
+                        Aptica.sfoglia()
                         var t = Transaction(); t.disablesAnimations = true
                         withTransaction(t) { portaDavanti(r) }
                         await Task.yield()
-                        withTransaction(t) { naviga.modo = .normale; naviga.bordo = 0; naviga.verso = nil; naviga.materia = r }
+                        withTransaction(t) { naviga.modo = .normale; naviga.bordo = 0; naviga.verso = nil }
                     }
                 } else {
                     withAnimation(.spring(response: 0.3, dampingFraction: 0.85)) { naviga.bordo = 0 }
@@ -971,7 +1023,7 @@ struct StratoSezioniVista<Vista: View>: View {
     private func preparaTrackpad() {
         trackpad.inizia = { lato in
             guard naviga.modo == .normale, pila.voceDavanti != nil,
-                  let r = pila.vicina(di: pila.davanti, passo: Int(lato)) else { return false }
+                  let r = pila.vicina(di: pila.davanti, passo: Int(lato), salta: Pagine.condivisa.in3V) else { return false }
             naviga.verso = r
             naviga.modo = .bordo
             return true
@@ -984,9 +1036,11 @@ struct StratoSezioniVista<Vista: View>: View {
                 Task { @MainActor in
                     try? await Task.sleep(for: .milliseconds(230))
                     var t = Transaction(); t.disablesAnimations = true
+                    Suoni.tonoOlo()                                       // 14.0 (36): come dal bordo, senza materializzazione
+                    Aptica.sfoglia()
                     withTransaction(t) { portaDavanti(r) }
                     await Task.yield()
-                    withTransaction(t) { naviga.modo = .normale; naviga.bordo = 0; naviga.verso = nil; naviga.materia = r }
+                    withTransaction(t) { naviga.modo = .normale; naviga.bordo = 0; naviga.verso = nil }
                 }
             } else {
                 withAnimation(.spring(response: 0.3, dampingFraction: 0.85)) { naviga.bordo = 0 }
@@ -1916,6 +1970,9 @@ struct EtichettePila: View {
                 let lxs = dopo.map { $0.sx + larghezza * $0.s * 0.114 } ?? .infinity
                 let vista = Double(max(0, min(1, (sxs - max(-12, p.sx)) / 30)))
                 let corto = lxs - lx < 34 + EtichettePila.larghezzaNome(d.nome) + 8
+                // 14.0 (36) (il signore, 10 dic: «ogni icona in alto è tagliata»): l'icona si vede solo se c'è il suo posto prima
+                // dell'icona della pagina dopo (26 punti più 8), altrimenti sfuma: prima le icone delle pagine a sinistra si accavallavano
+                let posto = Double(max(0, min(1, (lxs - lx - 30) / 10)))
                 HStack(spacing: 8) {
                     IconaPila(icona: d.icona)
                     Text(d.nome)
@@ -1927,7 +1984,7 @@ struct EtichettePila: View {
                         .animation(.easeOut(duration: 0.15), value: corto)
                 }
                 .offset(x: lx, y: p.cima - 34)
-                .opacity(max(0, min(1, p.a * vista)))
+                .opacity(max(0, min(1, p.a * vista * posto)))
                 .zIndex(Double(i))
             }
         }
@@ -2201,8 +2258,12 @@ final class GestoBassoSezioni: NSObject, UIGestureRecognizerDelegate {
         finestra = w
     }
 
+    /// 14.0 (36): il dito è giù su questo swipe (per la rete di sicurezza della tirata rimasta a metà).
+    private(set) var attivo = false
+
     @objc private func scorre(_ r: UIPanGestureRecognizer) {
         let t = r.translation(in: finestra), v = r.velocity(in: finestra)
+        attivo = r.state == .began || r.state == .changed
         switch r.state {
         case .began:
             let p = r.location(in: finestra)

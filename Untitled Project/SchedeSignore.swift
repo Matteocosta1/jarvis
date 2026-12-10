@@ -887,7 +887,8 @@ struct VistaDiario: View {
         // 14.0 (33): la scheda nella 3V (come la pagina di prova): il tasto fa partire la pagina di oggi, come qui
         .schedaTab("Diario", MiniSezioni.Dati(tasti: [MiniSezioni.Tasto(id: "scrivi", testo: paginaDiOggi == nil ? "SCRIVI LA PAGINA DI OGGI" : "AGGIUNGI A OGGI",
                                                                          frasi: ["scrivi la pagina di oggi", "scrivi il diario", "scriviamo il diario", "aggiungi a oggi"])])) { _ in
-            scrivi()
+            // 14.0 (36): dalla 3V la domanda parte senza chiudere il Diario (il tasto di qui lo chiude: la scheda lasciava la 3V)
+            if let c = MiniSezioni.chiediDiario { c("Diario, Sir. Mi racconti com'è andata oggi: la ascolto.") } else { scrivi() }
             return "«Mi racconti com'è andata oggi» · la ascolto"
         }
     }
@@ -1245,10 +1246,23 @@ enum MisuraDalPolso {
         let s = store
         return await withCheckedContinuation { (k: CheckedContinuation<String?, Never>) in
             let fine: @Sendable (Bool, (any Error)?) -> Void = { ok, errore in
-                k.resume(returning: ok ? nil : "Non riesco ad avviare l'orologio" + (errore.map { ": \($0.localizedDescription)" } ?? ""))
+                k.resume(returning: ok ? nil : MisuraDalPolso.spiega(errore))
             }
             s.startWatchApp(with: c, completion: fine)
         }
+    }
+
+    /// 14.0 (36) (il signore, 10 dic: l'errore usciva in inglese, «Unable to open URLs while locked or passcode compliance is pending»):
+    /// il motivo in parole semplici. iOS non dà un codice per l'orologio bloccato: si riconosce dal testo, in inglese o in italiano.
+    nonisolated static func spiega(_ errore: (any Error)?) -> String {
+        let t = (errore.map { "\($0)" + " " + $0.localizedDescription } ?? "").lowercased()
+        if t.contains("locked") || t.contains("passcode") || t.contains("bloccat") || t.contains("codice") {
+            return "L'orologio è bloccato: lo sblocchi (o lo rimetta al polso) e riprovi"
+        }
+        if t.contains("not paired") || t.contains("no paired") || t.contains("abbinat") || t.contains("not reachable") || t.contains("raggiungibile") {
+            return "Non trovo l'orologio: lo tenga vicino al telefono, acceso, e riprovi"
+        }
+        return "Non riesco ad avviare l'orologio: lo tenga al polso, sbloccato, e riprovi"
     }
 }
 
@@ -1379,8 +1393,14 @@ struct VistaCuoreTelefono: View {
     /// 12.0 (10): il cuore a schermo, per JARVIS.
     private var testoSchermo: String {
         guard caricato else { return Schermo.unisci("Cuore", ["i battiti si stanno caricando"]) }
-        let adesso: String? = ultimo.map { "adesso \(Int($0.1)) bpm (alle \($0.0.formatted(date: .omitted, time: .shortened)))" }
-        let minmax: String? = battiti.isEmpty ? nil : "oggi da \(Int(battiti.map(\.1).min() ?? 0)) a \(Int(battiti.map(\.1).max() ?? 0)) bpm"
+        // 14.0 (36) (il signore, 10 dic: «Adesso 59 bpm (alle 0:40)» alle 4:35, e «oggi da 59 a 59»): l'ultimo battito con la sua ora;
+        // adesso solo se è di questi minuti. Minimo e massimo solo se sono diversi
+        let adesso: String? = ultimo.map { u in
+            let ora = u.0.formatted(date: .omitted, time: .shortened)
+            return Date().timeIntervalSince(u.0) < 600 ? "adesso \(Int(u.1)) bpm" : "ultimo \(Int(u.1)) bpm alle \(ora)"
+        }
+        let minimo = Int(battiti.map(\.1).min() ?? 0), massimo = Int(battiti.map(\.1).max() ?? 0)
+        let minmax: String? = battiti.isEmpty ? nil : (minimo == massimo ? "oggi \(minimo) bpm" : "oggi da \(minimo) a \(massimo) bpm")
         return Schermo.unisci("Cuore", [adesso ?? "nessun battito di oggi", oggi?.battito.map { "a riposo \($0) bpm" },
                                         oggi?.battitoMedia.map { "media a riposo 7 giorni \($0)" }, hrv.last.map { "HRV \(Int($0.1)) ms" }, minmax])
     }

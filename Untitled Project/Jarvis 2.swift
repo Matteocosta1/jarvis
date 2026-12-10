@@ -530,6 +530,11 @@ final class Jarvis: NSObject, ObservableObject {
         UIDevice.current.isBatteryMonitoringEnabled = true
         NotificationCenter.default.addObserver(forName: UIDevice.batteryStateDidChangeNotification, object: nil, queue: .main) { _ in
             SopraLaVoce.condivisa.ignora(per: 1.2)
+            // 14.0 (36) (il signore, 10 dic: «quando lo metto in carica la notifica se ne va dalla tab»): subito, non al controllo del minuto
+            Task { @MainActor in
+                let s = UIDevice.current.batteryState
+                if s == .charging || s == .full { _ = Filo.condiviso.togli("iniz:batteria") }
+            }
         }
         cloud.finita = { [weak self] chiave in self?.fraseFinita(chiave, detta: true) }   // il cloud avvisa solo le frasi suonate fino in fondo
         // 13.9 (3): il Wiretap prende il microfono, JARVIS glielo lascia subito; lasciato, il «Jarvis» in attesa torna (se può).
@@ -2203,9 +2208,12 @@ final class Jarvis: NSObject, ObservableObject {
     private func leggiAdesso(_ testo: String) {
         let t = testo.trimmingCharacters(in: .whitespacesAndNewlines)
         guard !t.isEmpty else { return }
+        let mostrato = TagVoce.togli(t).trimmingCharacters(in: .whitespacesAndNewlines)   // i toni della voce non si vedono
+        // 14.0 (36) (la foto delle 04:35: «Diario, Sir. Mi racconti…» due volte in chat): la stessa lettura chiesta due volte di fila
+        // (tasto e voce insieme) si dice e si scrive una volta sola; la prima continua
+        if let u = messaggi.last, u.ruolo == "assistant", u.testo == mostrato, Date().timeIntervalSince(u.data) < 8 { return }
         idTurno = nil                            // una lettura (notifiche, briefing) non è la risposta a una domanda
         interrompi()
-        let mostrato = TagVoce.togli(t).trimmingCharacters(in: .whitespacesAndNewlines)   // i toni della voce non si vedono
         if !mostrato.isEmpty { messaggi.append(Messaggio(ruolo: "assistant", testo: mostrato)) }
         salva()
         flussoFinito = true

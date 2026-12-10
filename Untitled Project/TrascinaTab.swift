@@ -49,12 +49,13 @@ struct SchedaTab: Equatable {
     }
 
     /// Dalla riga che la sezione manda alla regia («Sezione Meteo. luogo: Milano · adesso 14°…»): il primo pezzo grande, i
-    /// successivi sotto. Le sezioni che non la mandano ancora mostrano il loro ologramma (i dati arrivano con le schede vere).
+    /// successivi sotto. Le sezioni che non la mandano mostrano il loro ologramma e il nome.
     static func di(sezione: String, voce: UUID?, immagine: UIImage?, stato: String?) -> SchedaTab {
         let mini: UIImage? = immagine.map { ritaglio($0, sezione: sezione) }
         guard let t = testi(stato) else {
-            return SchedaTab(sezione: sezione, voce: voce, immagine: mini, pagina: immagine, grande: sezione,
-                             piccole: ["I dati arrivano con le prossime build"])
+            // 14.0 (36) (il signore, 10 dic: «non capisco perché ci sia scritto sta roba»): era un testo provvisorio; senza dati la
+            // scheda ha il suo nome e basta
+            return SchedaTab(sezione: sezione, voce: voce, immagine: mini, pagina: immagine, grande: sezione, piccole: [])
         }
         return SchedaTab(sezione: sezione, voce: voce, immagine: mini, pagina: immagine, grande: t.grande, piccole: t.piccole)
     }
@@ -209,7 +210,7 @@ final class Trascina: ObservableObject {
         agganciaAlDito = false
         let filo = Filo.condiviso
         eraAperta = filo.aperta
-        if !eraAperta { withAnimation(.timingCurve(0.2, 0.8, 0.2, 1, duration: 0.26)) { _ = filo.richiama(muto: true) } }
+        if !eraAperta { withAnimation(.timingCurve(0.2, 0.8, 0.2, 1, duration: TempiTab.nascita)) { _ = filo.richiama(muto: true) } }
         filo.bersaglio = 1
         fantasma = v
         attiva = true
@@ -523,7 +524,7 @@ final class Trascina: ObservableObject {
                 return
             }
             filo.bersaglio = 0
-            if !self.eraAperta { withAnimation(.timingCurve(0.4, 0, 0.8, 0.4, duration: 0.24)) { filo.rimandaVia() } }
+            if !self.eraAperta { withAnimation(.timingCurve(0.4, 0, 0.8, 0.4, duration: TempiTab.via)) { filo.rimandaVia() } }
             self.fine()
             if fissa { withAnimation(.timingCurve(0.2, 0.8, 0.2, 1, duration: 0.22)) { Pagine.condivisa.fissaOSgancia() } }
         }
@@ -651,14 +652,11 @@ struct SchedaTabVista: View {
             } else if s.voce != nil, let d = mini.schede[k] {
                 miniGenerica(d, k)
             } else {
-                TimelineView(.periodic(from: .now, by: 1)) { _ in
-                    let vivi = s.voce == nil ? nil : SchedaTab.testi(Regia.condivisa.statoPerTab(s.sezione))
-                    riga(grande: vivi?.grande ?? s.grande, piccole: vivi?.piccole ?? s.piccole)
-                }
+                TestiVivi(s: s, vivi: s.voce != nil) { g, p in riga(grande: g, piccole: p) }
             }
             if s.voce != nil, k == "meteo" { TastoPioggia() }
             if !s.media.isEmpty {
-                BloccoMediaFilo(media: s.media, totale: s.media.count, nato: .distantPast, suoi: true)
+                FotoScheda(media: s.media)                              // 14.0 (36): senza l'animazione di nascita
             }
             if let v = s.youtube {
                 MiniVideo(video: v)
@@ -737,10 +735,7 @@ struct SchedaTabVista: View {
         if d.grande != nil || d.piccole != nil {
             riga(grande: d.grande ?? s.grande, piccole: d.piccole ?? s.piccole)
         } else {
-            TimelineView(.periodic(from: .now, by: 1)) { _ in
-                let vivi = SchedaTab.testi(Regia.condivisa.statoPerTab(s.sezione))
-                riga(grande: vivi?.grande ?? s.grande, piccole: vivi?.piccole ?? s.piccole)
-            }
+            TestiVivi(s: s, vivi: true) { g, p in riga(grande: g, piccole: p) }
         }
         let esito = mini.esiti[k]
         let occupata = mini.inCorso.contains(k)
@@ -872,12 +867,19 @@ final class MiniSezioni: ObservableObject {
     /// Una domanda a JARVIS da un tasto della 3V, come i tasti «Chieda a JARVIS» delle sezioni (una risposta del cervello: la mette
     /// ContentView; senza toccare le sezioni aperte).
     static var chiedi: ((String) -> Void)?
+    /// 14.0 (36): JARVIS chiede com'è andata la giornata e poi ascolta (la pagina del Diario), dalla 3V senza chiudere il Diario.
+    static var chiediDiario: ((String) -> Void)?
 
     @Published private(set) var schede: [String: Dati] = [:]
     /// La risposta dell'ultimo tocco, per scheda: sotto la voce toccata o sotto i tasti.
     @Published private(set) var esiti: [String: (id: String, testo: String)] = [:]
     @Published private(set) var inCorso: Set<String> = []
     private var tocchi: [String: Tocco] = [:]
+    /// 14.0 (36): quando è stata toccata l'ultima volta ogni scheda (una domanda a JARVIS partita da lì non sposta la sezione).
+    private var toccataAlle: [String: Date] = [:]
+    func appenaToccata(_ sezione: String) -> Bool {
+        Date().timeIntervalSince(toccataAlle[Regia.chiave(sezione)] ?? .distantPast) < 120
+    }
 
     /// Le cose che si fanno con la sezione davanti (la fotocamera, la mappa): la sezione viene davanti (la sua scheda lascia la 3V,
     /// come col tocco sull'ologramma) e fa l'azione del suo tasto, senza cervello.
@@ -902,6 +904,23 @@ final class MiniSezioni: ObservableObject {
         esiti[k] = nil
     }
 
+    /// 14.0 (36): la vista della sezione non si vede più. Se la sezione è ancora aperta (dietro: quelle con la fotocamera, spente, non
+    /// si disegnano) la scheda tiene dati e tasti, che prima sparivano (Occhi vuoto nel video delle 04:35); chiusa, torna al testo di sempre.
+    func forseLascia(_ sezione: String) {
+        let k = Regia.chiave(sezione)
+        if Regia.condivisa.pila?.voci.contains(where: { Regia.chiave($0.nomeVisto) == k }) == true { return }
+        lascia(sezione)
+    }
+
+    /// 14.0 (36): le sezioni aperte sono cambiate: le schede di quelle chiuse (anche mentre non si disegnavano) tornano al testo di sempre.
+    func tieniSolo(_ aperte: Set<String>) {
+        for k in Array(schede.keys) where !aperte.contains(k) {
+            schede[k] = nil
+            tocchi[k] = nil
+            esiti[k] = nil
+        }
+    }
+
     // MARK: 14.0 (34) · A VOCE (il signore, 13:51: «comandi vocali compresi, valuta conflitti»)
     // La frase di un tasto vale solo con la sua scheda nella 3V sullo schermo, e detta intera (niente pezzi dentro altre frasi): così
     // fuori dalla 3V le stesse parole restano quelle di prima (il cervello, gli altri comandi). Si prova dopo i comandi delle tab.
@@ -918,12 +937,13 @@ final class MiniSezioni: ObservableObject {
         let t = ComandoTab.pulisci(frase)
         guard !t.isEmpty else { return nil }
         for v in nella3V {
-            let k = Regia.chiave(v.sezione.nome)
-            if k == "spesa", let id = spuntaDetta(t) { return (v.sezione.nome, "spesa:\(id)") }
+            let nome = v.nomeVisto                                     // 14.0 (36): gli Occhi della cucina sono «Cucina»
+            let k = Regia.chiave(nome)
+            if k == "spesa", let id = spuntaDetta(t) { return (nome, "spesa:\(id)") }
             if k == "meteo", ["avvisami quando piove", "avvisami se piove", "avviso pioggia", "accendi l avviso pioggia"].contains(t),
-               !PosizioneSfondo.condiviso.sempre { return (v.sezione.nome, "pioggia") }
+               !PosizioneSfondo.condiviso.sempre { return (nome, "pioggia") }
             guard let d = schede[k] else { continue }
-            if let tasto = d.tasti.first(where: { $0.frasi.contains { ComandoTab.pulisci($0) == t } }) { return (v.sezione.nome, tasto.id) }
+            if let tasto = d.tasti.first(where: { $0.frasi.contains { ComandoTab.pulisci($0) == t } }) { return (nome, tasto.id) }
         }
         return nil
     }
@@ -957,7 +977,14 @@ final class MiniSezioni: ObservableObject {
     /// Un tocco nella scheda: una volta sola finché non ha finito.
     func tocca(_ sezione: String, _ id: String) {
         let k = Regia.chiave(sezione)
+        // 14.0 (36): FERMA vale anche mentre il tocco di prima è in corso (Shazam che ascolta)
+        if id == "ferma", let t = tocchi[k] {
+            toccataAlle[k] = Date()
+            Task { if let r = await t(id) { esiti[k] = (id, r) } }
+            return
+        }
         guard let t = tocchi[k], !inCorso.contains(k) else { return }
+        toccataAlle[k] = Date()
         inCorso.insert(k)
         Task {
             let r = await t(id)
@@ -1016,7 +1043,7 @@ extension View {
     /// testo di sempre.
     func schedaTab(_ sezione: String, _ d: MiniSezioni.Dati, tocco: @escaping MiniSezioni.Tocco) -> some View {
         onChange(of: d, initial: true) { MiniSezioni.condivise.pubblica(sezione, d, tocco: tocco) }
-            .onDisappear { MiniSezioni.condivise.lascia(sezione) }
+            .onDisappear { MiniSezioni.condivise.forseLascia(sezione) }      // 14.0 (36): dietro la scheda resta piena
     }
 }
 
@@ -1152,7 +1179,11 @@ struct PresaScheda: ViewModifier {
                 rett = r
                 if let v = s.voce { Trascina.condiviso.rettSchede[v] = r }
             }
-            .gesture(
+            // 14.0 (36) (il signore, 10 dic: «lo scorrimento è tremendo nella tab alta… solo in pochi punti lo prende»): la presa era un
+            // gesto esclusivo, e dentro la lista che scorre tratteneva il dito: sopra una scheda la 3V non scorreva (solo nei margini).
+            // Ora lavora insieme allo scorrimento, come la pressione sull'argomento (20 nov): il dito che si muove entro 0,35 s scorre
+            // (la pressione si annulla oltre 10 punti), quello fermo prende la scheda e da lì la lista si ferma (scrollDisabled).
+            .simultaneousGesture(
                 LongPressGesture(minimumDuration: 0.35, maximumDistance: 10)
                     .sequenced(before: DragGesture(minimumDistance: 0, coordinateSpace: .global))
                     .updating($tenuta) { _, stato, _ in stato = true }
@@ -1178,6 +1209,69 @@ struct PresaScheda: ViewModifier {
             .onChange(of: tenuta) { _, giu in
                 if !giu, presa { presa = false; Trascina.condiviso.annulla() }
             }
+    }
+}
+
+/// 14.0 (36) (il video delle 04:28: con le schede nella 3V uno scatto ogni secondo): i testi vivi di una scheda si rileggono ogni
+/// secondo come prima, ma la scheda si ridisegna solo quando cambiano (prima si ricostruiva ogni secondo anche coi testi uguali).
+private struct TestiVivi<Contenuto: View>: View {
+    let s: SchedaTab
+    let vivi: Bool
+    @ViewBuilder let contenuto: (String, [String]) -> Contenuto
+    @State private var grande: String?
+    @State private var piccole: [String]?
+
+    var body: some View {
+        contenuto(grande ?? s.grande, piccole ?? s.piccole)
+            .task(id: s.sezione) {
+                guard vivi else { return }
+                while !Task.isCancelled {
+                    if let t = SchedaTab.testi(Regia.condivisa.statoPerTab(s.sezione)) {
+                        if t.grande != grande { grande = t.grande }
+                        if t.piccole != piccole { piccole = t.piccole }
+                    }
+                    try? await Task.sleep(for: .seconds(1))
+                }
+            }
+    }
+}
+
+/// 14.0 (36) · FOTO nella 3V (il signore, 10 dic: «le foto non vengono visualizzate, però se tocco sotto si vedono»): le ultime del
+/// rullino ferme, senza la nascita delle notifiche (che nella scheda partiva da una data finta e le lasciava trasparenti): la prima
+/// grande, le altre sotto. Un tocco apre il visore su quella, come prima.
+private struct FotoScheda: View {
+    let media: [MediaFilo]
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 5) {
+            if let p = media.first {
+                cella(p, 0, largo: BloccoMediaFilo.largo, alto: BloccoMediaFilo.altoEroe, raggio: 8)
+            }
+            if media.count > 1 {
+                HStack(spacing: 4) {
+                    ForEach(Array(media.dropFirst().prefix(4).enumerated()), id: \.offset) { k, m in
+                        cella(m, k + 1, largo: BloccoMediaFilo.lato, alto: BloccoMediaFilo.lato, raggio: 6)
+                    }
+                }
+            }
+        }
+        .padding(.top, 5)
+    }
+
+    private func cella(_ m: MediaFilo, _ i: Int, largo: CGFloat, alto: CGFloat, raggio: CGFloat) -> some View {
+        Miniatura(immagine: m.immagine, lato: largo > 100 ? 420 : 160)
+            .frame(width: largo, height: alto)
+            .clipShape(RoundedRectangle(cornerRadius: raggio))
+            .overlay(RoundedRectangle(cornerRadius: raggio).stroke(Olo.ciano.opacity(0.38), lineWidth: 1))
+            .contentShape(Rectangle())
+            .onTapGesture {
+                guard !ZoomTab.tocchiFermi else { return }
+                UIImpactFeedbackGenerator(style: .light).impactOccurred(intensity: 0.6)
+                Filo.condiviso.visore = VisoreFilo(lista: media, da: i)
+            }
+            .accessibilityElement()
+            .accessibilityLabel(m.secondi == nil ? "Foto" : "Video")
+            .accessibilityAddTraits(.isButton)
     }
 }
 
@@ -1303,6 +1397,14 @@ private struct MiniMusica: View {
     }
 }
 
+/// 14.0 (36) · il dito sta girando il modellino di LiDAR nella 3V: per un attimo dopo l'ultimo movimento lo swipe che chiude l'argomento
+/// e quello che manda via la tab non valgono (le loro fini possono arrivare prima o dopo quella del giro: per questo un tempo, non un sì/no).
+enum GiraModello {
+    private static var ultimo = Date.distantPast
+    static func segna() { ultimo = Date() }
+    static var attivo: Bool { Date().timeIntervalSince(ultimo) < 0.35 }
+}
+
 /// 14.0 (34) · LIDAR nella 3V (come la pagina di prova): l'ultima stanza scansionata in fil di ferro olografico (pareti, porte,
 /// finestre), girata col dito di lato; un tocco senza girarla apre LiDAR.
 private struct MiniLidar: View {
@@ -1313,7 +1415,33 @@ private struct MiniLidar: View {
     private static let testo = Color(red: 230 / 255, green: 244 / 255, blue: 248 / 255)
 
     var body: some View {
-        VStack(alignment: .leading, spacing: 6) {
+        // 14.0 (36) (il signore, 10 dic: «il modellino è veramente troppo grande… fallo più piccolo che lo possiamo girare, ma non va a
+        // dare noia ad altre cose e non rischia di far chiudere la sezione con un movimento sbagliato»): come le altre schede, la stanza
+        // al posto dell'ologramma (66 × 46) e i dati accanto. Si gira col dito di lato; in su e in giù la lista scorre; mentre gira, lo
+        // swipe che chiude l'argomento e quello che manda via la tab non valgono (GiraModello); un tocco apre LiDAR.
+        HStack(alignment: .top, spacing: 8) {
+            Canvas { ctx, size in MiniLidar.disegna(stanza, angolo: giro + gira, in: &ctx, size: size) }
+                .frame(width: 66, height: 46)
+                .background(Color(red: 2 / 255, green: 9 / 255, blue: 11 / 255))
+                .clipShape(RoundedRectangle(cornerRadius: 3))
+                .overlay(RoundedRectangle(cornerRadius: 3).strokeBorder(Olo.azzurro.opacity(0.38), lineWidth: 1))
+                .shadow(color: Olo.azzurro.opacity(0.18), radius: 4)
+                .contentShape(Rectangle())
+                .simultaneousGesture(
+                    DragGesture(minimumDistance: 4)
+                        .updating($gira) { v, stato, _ in
+                            guard abs(v.translation.width) > abs(v.translation.height) else { return }
+                            stato = Double(v.translation.width) * MiniLidar.passo
+                        }
+                        .onChanged { v in if abs(v.translation.width) > abs(v.translation.height) { GiraModello.segna() } }
+                        .onEnded { v in
+                            guard abs(v.translation.width) > abs(v.translation.height) else { return }
+                            GiraModello.segna()
+                            giro += Double(v.translation.width) * MiniLidar.passo
+                        }
+                )
+                .onTapGesture { apri() }
+                .accessibilityLabel("La stanza \(stanza.nome) in 3D: un tocco apre LiDAR")
             VStack(alignment: .leading, spacing: 1) {
                 Text("\(stanza.nome) · \(LidarFormato.m2(stanza.area))")
                     .font(.system(size: 13, weight: .semibold))
@@ -1322,22 +1450,17 @@ private struct MiniLidar: View {
                 Text("Altezza \(LidarFormato.m(stanza.altezza, 2)) · \(MiniLidar.conta(stanza.porte.count, "porta", "porte")), \(MiniLidar.conta(stanza.finestre.count, "finestra", "finestre"))")
                     .font(.system(size: 10))
                     .foregroundStyle(MiniLidar.testo.opacity(0.72))
-                Text("Lo giri col dito")
+                    .lineLimit(2)
+                Text("La giri col dito di lato")
                     .font(.system(size: 10))
                     .foregroundStyle(MiniLidar.testo.opacity(0.72))
             }
-            Canvas { ctx, size in MiniLidar.disegna(stanza, angolo: giro + gira, in: &ctx, size: size) }
-                .frame(height: 118)
-                .contentShape(Rectangle())
-                .highPriorityGesture(
-                    DragGesture(minimumDistance: 6)
-                        .updating($gira) { v, stato, _ in stato = Double(v.translation.width) * 0.02 }
-                        .onEnded { v in giro += Double(v.translation.width) * 0.02 }
-                )
-                .onTapGesture { apri() }
-                .accessibilityLabel("La stanza \(stanza.nome) in 3D: un tocco apre LiDAR")
+            .frame(maxWidth: .infinity, alignment: .leading)
         }
     }
+
+    /// Quanto gira per punto di dito (radianti): nel riquadro piccolo un passaggio da un lato all'altro è circa mezzo giro.
+    private static let passo: Double = 0.045
 
     private static func conta(_ n: Int, _ una: String, _ tante: String) -> String { n == 1 ? "1 \(una)" : "\(n) \(tante)" }
 

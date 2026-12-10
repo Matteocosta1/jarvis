@@ -169,7 +169,10 @@ final class Strumenti {
             case "telefono_batteria": return (batteria(), false)
             case "telefono_comando": return (try comandoTelefono(i), false)
             case "mac_comando": return (try comandoMac(i), false)
-            case "regia": return await Regia.condivisa.esegui(i)        // 12.0 (10): la regia dell'app (Regia.swift)
+            case "regia":                                              // 12.0 (10): la regia dell'app (Regia.swift)
+                Regia.condivisa.cervelloAttivo += 1                    // 14.0 (36): le sezioni nella 3V non si spostano
+                defer { Regia.condivisa.cervelloAttivo -= 1 }
+                return await Regia.condivisa.esegui(i)
             case "piano": return Piano.condiviso.esegui(i)              // 14 nov: più passi senza guida (Piano.swift)
             case "mano": return await ManiJarvis.esegui(i)              // 14 nov: le mani su tutto JARVIS (ManiJarvis.swift)
             case "schermo": return (Regia.condivisa.catalogo(rigaVecchia: Regia.condivisa.rigaVecchia?()), false)

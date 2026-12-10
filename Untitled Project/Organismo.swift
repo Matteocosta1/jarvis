@@ -198,6 +198,21 @@ final class OlogrammaOrganismo: ObservableObject {
     private static let distanza: Float = R / sin(Float(16) * Float.pi / 180) * 1.05
     private static let metriPerPunto: CGFloat = 0.0074    // etichette alte come nel mockup (10 pt) sull'iPhone
 
+    /// 14.0 (36) (il signore, 10 dic, video delle 05:09: il riquadro ORGANISMO tutto rosa, il colore che iOS mette quando la scena 3D
+    /// non si riesce a disegnare): senza i programmi della luce olografica (fresnel e righe), lo stesso colore additivo e pieno.
+    /// Si usa solo se la prova dopo l'apertura trova la vista rosa (VistaOlogramma).
+    private(set) var semplice = false
+    func semplifica() {
+        guard !semplice else { return }
+        semplice = true
+        scena.rootNode.enumerateHierarchy { nodo, _ in
+            for m in nodo.geometry?.materials ?? [] where m.shaderModifiers != nil {
+                m.shaderModifiers = nil
+                m.transparency = 0.35
+            }
+        }
+    }
+
     /// L'angolo dato col dito o con la corona (si somma al giro da solo).
     var yaw: Float = 0.65 { didSet { manuale.simdEulerAngles = SIMD3(0, yaw, 0) } }
 
@@ -577,7 +592,37 @@ struct VistaOlogramma: UIViewRepresentable {
         let pan = UIPanGestureRecognizer(target: context.coordinator, action: #selector(Coordinatore.trascina(_:)))
         pan.delegate = context.coordinator
         v.addGestureRecognizer(pan)
+        // 14.0 (36): un secondo dopo, sullo schermo, una prova sola: se la scena esce tutta rosa si toglie la luce olografica
+        // (OlogrammaOrganismo.semplifica) e si ridisegna da capo
+        let o = ologramma
+        Task { @MainActor [weak v] in
+            try? await Task.sleep(for: .milliseconds(1200))
+            guard let v, v.window != nil, v.isPlaying, !o.semplice, VistaOlogramma.rosa(v.snapshot()) else { return }
+            o.semplifica()
+            v.antialiasingMode = .none
+            v.scene = nil
+            v.scene = o.scena
+            v.pointOfView = o.camera
+        }
         return v
+    }
+
+    /// Più di metà dei punti (su una griglia 12×12) sono rosa pieno: la scena non è stata disegnata.
+    static func rosa(_ img: UIImage) -> Bool {
+        guard let cg = img.cgImage else { return false }
+        let lato = 12
+        var px = [UInt8](repeating: 0, count: lato * lato * 4)
+        let fatto: Bool = px.withUnsafeMutableBytes { b in
+            guard let c = CGContext(data: b.baseAddress, width: lato, height: lato, bitsPerComponent: 8, bytesPerRow: lato * 4,
+                                    space: CGColorSpaceCreateDeviceRGB(), bitmapInfo: CGImageAlphaInfo.premultipliedLast.rawValue) else { return false }
+            c.interpolationQuality = .none
+            c.draw(cg, in: CGRect(x: 0, y: 0, width: lato, height: lato))
+            return true
+        }
+        guard fatto else { return false }
+        var rosa = 0
+        for i in 0..<(lato * lato) where px[i * 4] > 200 && px[i * 4 + 1] < 70 && px[i * 4 + 2] > 200 { rosa += 1 }
+        return rosa * 2 > lato * lato
     }
 
     func updateUIView(_ v: SCNView, context: Context) {
@@ -625,6 +670,11 @@ struct PannelloOrganismo: View {
     let diario: DatiVitals?
     @StateObject private var ologramma = OlogrammaOrganismo(leggero: false)
     @State private var storia: [Date: SaluteStorica.Valori] = [:]
+    /// 14.0 (36): la vista 3D si rifà da capo (la scena resta) quando Vitals torna davanti o l'app torna attiva: il disegno ripreso
+    /// da dov'era rimasto poteva restare rosa
+    @State private var rinnovo = 0
+    @Environment(\.sezioneDietro) private var dietro
+    @Environment(\.scenePhase) private var fase
     private let chiaro = Color(red: 207 / 255, green: 226 / 255, blue: 232 / 255)   // #cfe2e8
 
     private var dati: DatiOrganismo { DatiOrganismo.calcola(oggi: oggi, storia: storia, diario: diario) }
@@ -633,6 +683,9 @@ struct PannelloOrganismo: View {
         let d = dati
         Pannello(titolo: "ORGANISMO", tinta: .ciano) {
             VistaOlogramma(ologramma: ologramma)
+                .id(rinnovo)
+                .onChange(of: dietro) { _, d in if !d { rinnovo += 1 } }
+                .onChange(of: fase) { _, f in if f == .active, !dietro { rinnovo += 1 } }
                 .aspectRatio(720.0 / 640.0, contentMode: .fit)
                 .overlay(alignment: .bottomTrailing) {
                     Text("360°").font(.system(size: 9, weight: .semibold, design: .monospaced)).tracking(1.5)

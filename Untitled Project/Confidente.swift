@@ -250,15 +250,51 @@ struct VistaConfidente: View {
         .toolbarColorScheme(.dark, for: .navigationBar)
         .preferredColorScheme(.dark)
         .aperturaHUD("Confidente", icona: "person.2.wave.2")
-        // 14.0 (33): la scheda nella 3V (come la pagina di prova): INCOLLA come il tasto di qui (la conversazione copiata); poi si
-        // chiede a voce («Jarvis, cosa ne pensi?»), come sempre
-        .schedaTab("Confidente", MiniSezioni.Dati(tasti: [MiniSezioni.Tasto(id: "incolla", testo: "INCOLLA LA CONVERSAZIONE", frasi: ["incolla", "incollala", "incolla la conversazione", "incolla la chat"])])) { _ in
-            guard let c = UIPasteboard.general.string, !c.isEmpty else { return "Niente da incollare: copi prima la conversazione" }
-            testo = testo.isEmpty ? c : testo + "\n" + c
-            Suoni.tocco()
-            let righe = testo.split(separator: "\n").count
-            return "Incollata · \(righe) \(righe == 1 ? "riga" : "righe") · mi dica cosa vuole sapere"
+        // 14.0 (33): la scheda nella 3V. 14.0 (36) (il signore, 10 dic: «non è chiaro, è fatto male, rifallo in modo che funzioni»):
+        // in alto cosa c'è (niente, la conversazione incollata, la chat importata), sotto cosa fare; INCOLLA spiega perché non incolla
+        // (niente di copiato, o iOS che non ha dato il permesso); con la conversazione dentro, COSA NE PENSI? chiede a JARVIS come il
+        // tasto «Chieda a JARVIS» di qui. Due tocchi, senza aprire la sezione
+        .schedaTab("Confidente", perLaTab) { id in
+            switch id {
+            case "incolla":
+                guard UIPasteboard.general.hasStrings else {
+                    return "Non c'è niente di copiato: in WhatsApp tenga premuto il messaggio › Copia, poi di nuovo INCOLLA"
+                }
+                guard let c = UIPasteboard.general.string, !c.isEmpty else {
+                    return "iOS non ha dato il permesso di incollare: tocchi «Consenti» (o Impostazioni › JARVIS › Incolla da altre app)"
+                }
+                testo = testo.isEmpty ? c : testo + "\n" + c
+                Suoni.tocco()
+                let righe = testo.split(separator: "\n").count
+                return "Incollata · \(righe) \(righe == 1 ? "riga" : "righe")"
+            case "pensi":
+                guard puoChiedere else { return "Prima incolli la conversazione" }
+                Suoni.tocco()
+                let t = conChat ? "" : testo.trimmingCharacters(in: .whitespacesAndNewlines)
+                if conChat { domanda = "" } else { svuota() }           // mandata: la bozza non serve più
+                // dalla 3V senza chiudere la sezione (l'invio di qui la chiude: va bene solo dalla pagina)
+                MiniSezioni.chiedi?("Modalità confidente. Cosa ne pensi? Dimmi la verità.\(t.isEmpty ? "" : "\n\n\(t)")")
+                return "Chiesto a JARVIS: le risponde a voce"
+            default:
+                return nil
+            }
         }
+    }
+
+    /// 14.0 (36): la scheda nella 3V di Confidente.
+    private var perLaTab: MiniSezioni.Dati {
+        let incollato = testo.trimmingCharacters(in: .whitespacesAndNewlines)
+        let righe = incollato.split(separator: "\n").count
+        let grande: String = conChat ? (jarvis.filePronto?.titolo ?? "Chat in lettura…")
+            : (incollato.isEmpty ? "Nessuna conversazione" : "Incollata · \(righe) \(righe == 1 ? "riga" : "righe")")
+        let piccola: String = puoChiedere ? "COSA NE PENSI? e JARVIS le dice la sua"
+            : "Copi la chat (in WhatsApp: tenga premuto › Copia), poi INCOLLA"
+        var tasti: [MiniSezioni.Tasto] = [MiniSezioni.Tasto(id: "incolla", testo: "INCOLLA LA CONVERSAZIONE",
+                                                            frasi: ["incolla", "incollala", "incolla la conversazione", "incolla la chat"])]
+        if puoChiedere {
+            tasti.append(MiniSezioni.Tasto(id: "pensi", testo: "COSA NE PENSI?", frasi: ["cosa ne pensi", "dimmi cosa ne pensi"]))
+        }
+        return MiniSezioni.Dati(grande: grande, piccole: [piccola], tasti: tasti)
     }
 
     /// 14.0 (18): c'è una chat esportata (in lettura o pronta) al posto del testo incollato.

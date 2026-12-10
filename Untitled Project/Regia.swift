@@ -69,6 +69,8 @@ final class Regia {
     var vai: ((Strada) -> Void)?
     /// Le sezioni aperte (ContentView): la davanti e quelle dietro, coi nomi.
     weak var pila: PilaSezioni?
+    /// 14.0 (36): quante chiamate «regia» del cervello sono in corso (le mette Strumenti): per non spostare le sezioni della 3V.
+    var cervelloAttivo = 0
     /// L'ultima frase del signore e quando l'ha detta (Jarvis): serve per il sì delle conferme.
     var ultimaFrase: (() -> (testo: String, quando: Date)?)?
     /// 14 nov: quello che mostra la sezione davanti se non è ancora nella regia (la riga di `Schermo`, da Jarvis): serve agli strumenti
@@ -593,6 +595,13 @@ final class Regia {
     private func apri(_ nome: String) async -> EsitoRegia {
         guard let d = Regia.destinazione(nome) else { return .no("sezione «\(nome)» sconosciuta") }
         if nomeDavanti == d.nome { return .fatto("\(d.nome) è già davanti" + (statoDi(d.nome).map { ": " + Regia.taglia($0, 600) } ?? "")) }
+        // 14.0 (36) (il signore, 10 dic: «chiesto serata, JARVIS ha iniziato a parlare e ha riaperto… serata nella tab bassa»): la domanda
+        // partita da un tasto della sua scheda nella 3V non porta la sezione davanti (lascerebbe la 3V e tornerebbe carta): resta lì
+        if cervelloAttivo > 0, let v = pila?.voci.first(where: { Regia.chiave($0.nomeVisto) == Regia.chiave(d.nome) }),
+           Pagine.condivisa.in3V.contains(v.id), MiniSezioni.condivise.appenaToccata(d.nome) {
+            return .fatto("\(d.nome) è nella tab alta e il signore la sta usando da lì: resta lì, rispondi a voce"
+                          + (statoDi(d.nome).map { ": " + Regia.taglia($0, 600) } ?? ""))
+        }
         apertaAlle = Date()
         let eraDietro = pila?.voci.contains { $0.sezione.nome == d.nome } == true
         if d.dopoLaVoce, let dopo = dopoLaVoce {

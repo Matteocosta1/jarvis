@@ -165,7 +165,10 @@ final class PilaSezioni: ObservableObject {
     /// Le sezioni che stanno andando dietro: il loro stato si spegne, ma non sono chiuse.
     private(set) var vannoDietro: Set<Sezione> = []
 
-    static let massimo = 10
+    /// 14.0 (36) (il signore, 10 dic 05:15: «la tab alta deve gestire tutte le sezioni aperte, se c'è un limite togliamolo»): tutte
+    /// le sezioni restano vive (prima 10: all'undicesima si chiudeva la più vecchia mentre l'altra si apriva, ed era il blocco di mezzo
+    /// secondo all'apertura del Diario nel video delle 05:09). Se iOS chiede memoria si chiudono le più vecchie dietro (ContentView).
+    static let massimo = 64
 
     var voceDavanti: Voce? { voci.first { $0.id == davanti } }
     func voce(_ s: Sezione) -> Voce? { voci.first { $0.sezione == s } }
@@ -232,9 +235,12 @@ final class PilaSezioni: ObservableObject {
 
     /// La sezione vicina nel cerchio delle aperte (per lo swipe dai bordi): `passo` +1 la prossima, −1 la precedente.
     /// Il cerchio comprende JARVIS (nil) fra l'ultima e la prima.
-    func vicina(di id: UUID?, passo: Int) -> UUID?? {
-        guard !voci.isEmpty else { return nil }
-        let giro: [UUID?] = voci.map { Optional($0.id) } + [nil]
+    /// 14.0 (36) (il signore, 10 dic: «quando roteo… mi spariscono dalla tab alta, come fossero tutte aperte»): `salta` sono le sezioni
+    /// nella 3V, fuori dal cerchio (passandoci sopra venivano davanti e lasciavano la 3V, una alla volta).
+    func vicina(di id: UUID?, passo: Int, salta: Set<UUID> = []) -> UUID?? {
+        let qui = voci.filter { !salta.contains($0.id) }
+        guard !qui.isEmpty else { return nil }
+        let giro: [UUID?] = qui.map { Optional($0.id) } + [nil]
         guard let i = giro.firstIndex(where: { $0 == id }) else { return nil }
         let n = giro.count
         return .some(giro[((i + passo) % n + n) % n])
