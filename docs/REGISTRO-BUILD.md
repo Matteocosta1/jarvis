@@ -3374,3 +3374,19 @@ Un pezzo alla volta, ognuno: pagina di prova → cervello e app → test preciso
 - Wiretap (il signore 10:49): «il Wiretap che si riapre col dito verso l'alto: lascia perdere»; conta che nella tab alta si fermi, chieda se salvare e salvi nell'Archivio (37 + 42).
 
 ## 10 dic, 11:00 · 14.0 (44) · CONSEGNA: cover flow, Scanner/Occhi/Cucina/Profiler dalla tab alta, fasce delle tab più larghe e attive sopra le sezioni (tutto sopra)
+- **Controllo:** Compila verde, 0 errori · 0 warning (run 48518593863, commit 9210eff). Repository pubblico: 0 minuti. Crediti API: 0 $.
+- **Pagina di prova** (JARVIS · Trascina) aggiornata uguale alla 44: SCANSIONA, GUARDA, COSA CUCINO?, CHI È?, le frasi nuove, fascia di sinistra a 30 punti.
+- **Da verificare sul telefono:** cover flow veloce, sezioni con la fotocamera dalla tab alta (tornano nella tab dopo lo scatto, il Profiler si chiude dopo PROFILA), fasce delle tab a 30 punti sopra le sezioni, saltino dei bordi.
+
+## 10 dic, 11:15 · LANCIO NEL REATTORE: le tre versioni da provare (pagina «JARVIS · Lancio», copia del Mark XIV)
+- ATTUALE: nel reattore a 0,44 s dal suono, tutto spento a 1,10 s (TempiAggancio di oggi).
+- A: nel reattore a 0,30 s, spento a 0,96 s. Stesso suono «sparisce» fatto partire 0,14 s più avanti (salita iniziale più corta, colpi identici); il volo fino all'aggancio stretto di 0,30/0,44, dopo tutto uguale.
+- B: nel reattore a 0,26 s, spento a 0,65 s. Tutto 1,7 volte più veloce, il suono accelerato a parità di nota (atempo 1,7).
+- Nell'app un gesto nuovo parte solo a fine animazione (modo .normale): oggi 1,10 s, con A 0,96 s, con B 0,65 s.
+- Il Mark XIV lanciava ancora col vecchio AGGANCIO («mix»), non con ORIGINE · AGGANCIO II dell'app: da sistemare con la 45.
+- In attesa della scelta del signore (ATTUALE, A o B): va nella 45, app e Mark XIV uguali.
+
+## 10 dic, 11:20 · CONTROLLO: fluidità e conflitti (proposte, niente toccato)
+- Fluidità: ogni pagina aperta porta sempre la maschera del laser (anche quando non taglia niente) e un ritaglio: con le pagine in movimento sono passaggi di disegno in più a ogni fotogramma. Senza misure vere non si tocca: proposta di misurare prima (fotogrammi di PILA, bordi, tirata e aggancio nel database) e poi correggere un pezzo alla volta.
+- Conflitti: le fasce delle tab a 30 punti sopra le sezioni (44) prendono anche i tocchi e gli scorrimenti: a destra nella metà alta di ogni sezione, a sinistra nella tasca in basso. Proposta: come il bordo di iOS, la fascia riconosce solo lo swipe e il tocco passa alla sezione.
+- Wiretap: «sì» a voce dopo «La salvo nell'Archivio, Sir?» oggi non salva (servono «salvala» / «salva nell'archivio»): proposto «sì / sì Sir / certo» = SALVA, «no» non cancella.
