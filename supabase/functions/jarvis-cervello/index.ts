@@ -39,6 +39,13 @@ const db = createClient(Deno.env.get("SUPABASE_URL")!, Deno.env.get("SUPABASE_SE
 // Prove: «solo_banco» dà il banco senza chiamare il modello (gratis; «banco_regole»: "9.2" per confrontare con le regole vecchie);
 // «prova_quando» (ms) fa rispondere all'ora vera della frase.
 const CLONE = "jarvis-cervello";
+// 10 dic (pezzo 3 della memoria del clone, il signore: «sì»): il clone legge la SUA memoria, la copia di quella di JARVIS nelle
+// tabelle clone_… (aggiornata ogni notte alle 4:30 da clone_aggiorna). Le stesse letture di prima, sulla copia: i nomi delle sei
+// tabelle cambiano qui sotto, nel database del codice (db.from), nella ricerca per significato (rpc), nel banco (SQL diretto) e
+// nello strumento supabase_query. Note, diario, foto e il resto restano quelli di JARVIS, sempre e solo in lettura.
+const MEMORIA_COPIA = new Set(["jarvis_memoria", "jarvis_memoria_storia", "jarvis_memoria_uso", "jarvis_ricordi", "jarvis_episodi", "jarvis_giornata"]);
+const versoCopia = (tabella: string) => MEMORIA_COPIA.has(tabella) ? tabella.replace(/^jarvis_/, "clone_") : tabella;
+const sqlVersoCopia = (q: string) => q.replace(/\bjarvis_(memoria_storia|memoria_uso|memoria|ricordi|episodi|giornata)\b/g, "clone_$1");
 function segnaClone(righe: any) {
   // 8 dic (il signore: «sì»): anche il nome del modello porta «(clone)». Il riscaldo della cache di JARVIS guarda l'ultima chiamata
   // Sonnet nei costi: con il nome uguale scambiava le chiamate del clone (cache diversa) per le sue e saltava il riscaldo. Nei Costi
@@ -55,7 +62,7 @@ function segnaClone(righe: any) {
   };
   const fromVero = db.from.bind(db);
   (db as any).from = (tabella: string) => {
-    const q: any = fromVero(tabella);
+    const q: any = fromVero(versoCopia(tabella));   // pezzo 3: le sei tabelle della memoria si leggono dalla copia
     return new Proxy(q, { get(o: any, k: string | symbol) {
       if (k === "insert" && tabella === "jarvis_consumi") return (righe: any, ...resto: any[]) => o.insert(segnaClone(righe), ...resto);
       if (k === "insert" || k === "update" || k === "upsert" || k === "delete") return () => finto();
@@ -64,7 +71,13 @@ function segnaClone(righe: any) {
     } });
   };
   const rpcVero = db.rpc.bind(db);
-  (db as any).rpc = (nome: string, ...resto: any[]) => nome === "jarvis_memoria_usata" ? finto() : rpcVero(nome, ...resto);
+  (db as any).rpc = (nome: string, argomenti?: any, ...resto: any[]) => {
+    if (nome === "jarvis_memoria_usata") return finto();
+    // pezzo 3: la ricerca per significato sulla copia (clone_significato: stessa funzione di JARVIS, che resta com'è)
+    if ((nome === "jarvis_significato" || nome === "jarvis_significato_g") && argomenti && typeof argomenti === "object")
+      return rpcVero(nome.replace(/^jarvis_/, "clone_"), { ...argomenti, tabella: versoCopia(String(argomenti.tabella ?? "")) }, ...resto);
+    return rpcVero(nome, argomenti, ...resto);
+  };
   const storageVero: any = db.storage;
   Object.defineProperty(db, "storage", { value: new Proxy(storageVero, { get(o: any, k: string | symbol) {
     if (k !== "from") { const v = o[k]; return typeof v === "function" ? v.bind(o) : v; }
@@ -256,14 +269,17 @@ function bancoPrima(scelti: { m: any }[]): BancoPrima | null {
 type BancoCand = { tipo: string; id: number; testo: string; categoria: string | null; data: Date; sem: number; lex: number; tempo: boolean;
   usi: number; att: number; via: string; pesoParole?: number };
 
-async function bancoDelTurno(frase: string, prima: BancoPrima | null, quando: Date = new Date(), diagnosi = false, regole = "9.3"): Promise<BancoTurno> {
+async function bancoDelTurno(frase: string, prima: BancoPrima | null, quando: Date = new Date(), diagnosi = false, regole = "9.3",
+  fonte: "copia" | "jarvis" = "copia"): Promise<BancoTurno> {
+  // pezzo 3: il banco legge la copia; «jarvis» solo nella prova gratuita che confronta le due memorie sulle stesse frasi
+  const T = (nome: "memoria" | "episodi" | "ricordi" | "memoria_uso") => bancoSql(`${fonte === "jarvis" ? "jarvis" : "clone"}_${nome}`);
   const nuove = regole !== "9.2";   // le prove gratis confrontano le regole vecchie e nuove sulle stesse frasi
   const t0 = Date.now();
   const oggi = new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Rome" }).format(quando);   // AAAA-MM-GG
   const mezzanotte = bancoMezzanotte(quando);
   const q = quando.toISOString();
   // il nucleo di JARVIS (stessa regola di memoriaNucleo): quei fatti sono già in testa, qui non si ripetono
-  const nucleoP = bancoSql`select id from public.jarvis_memoria
+  const nucleoP = bancoSql`select id from ${T("memoria")}
     where categoria in ${bancoSql(BANCO_CATEGORIE_NUCLEO)} and scade is null and creata < ${mezzanotte.toISOString()}`;
   const conPrima = !!prima && prima.distanza < BANCO_CONTESTO_MIN * 60_000 && !!(prima.signore || prima.jarvis);
   const indizi = conPrima ? [frase, `${frase}\n(prima: ${bancoTaglia(prima!.signore, 200)} / ${bancoTaglia(prima!.jarvis, 200)})`] : [frase];
@@ -273,9 +289,9 @@ async function bancoDelTurno(frase: string, prima: BancoPrima | null, quando: Da
   // fase 1, tutto insieme: il nucleo, i vettori degli indizi e quanto sono rare le parole nella memoria
   let msVettori = 0;
   const [nucleo, vettoriTutti, df] = await Promise.all([nucleoP, bancoVettori(indizi).then((v) => { msVettori = Date.now() - t0; return v; }),
-    parole.length ? bancoSql`select w, (select count(*) from public.jarvis_memoria m
+    parole.length ? bancoSql`select w, (select count(*) from ${T("memoria")} m
       where to_tsvector('italian', m.fatto) @@ to_tsquery('italian', w))::int as df,
-      (select count(*) from public.jarvis_memoria)::int as n from unnest(${parole}::text[]) as w` : Promise.resolve([] as any[])]);
+      (select count(*) from ${T("memoria")})::int as n from unnest(${parole}::text[]) as w` : Promise.resolve([] as any[])]);
   const t1 = Date.now();
   const idNucleo = new Set<number>(nucleo.map((r: any) => Number(r.id)));
   const vettori = vettoriTutti.filter((v): v is string => !!v);
@@ -285,17 +301,17 @@ async function bancoDelTurno(frase: string, prima: BancoPrima | null, quando: Da
   // ATTIVAZIONE · 1) significato
   const perSignificato = (v: string) => bancoSql`
     (select 'fatto' as tipo, m.id, m.fatto as testo, m.categoria, m.creata as data, 1 - (m.vettore_g <=> ${v}::extensions.vector) as sem
-       from public.jarvis_memoria m
+       from ${T("memoria")} m
       where m.vettore_g is not null and m.creata < ${q} and (m.scade is null or m.scade >= ${oggi}::date)
       order by m.vettore_g <=> ${v}::extensions.vector limit 25)
     union all
     (select 'episodio', e.id, e.riassunto, null, e.fine, 1 - (e.vettore_g <=> ${v}::extensions.vector)
-       from public.jarvis_episodi e
+       from ${T("episodi")} e
       where e.vettore_g is not null and e.riservato is null and coalesce(e.banale, false) = false and e.fine < ${q}
       order by e.vettore_g <=> ${v}::extensions.vector limit 15)
     union all
     (select 'ricordo', r.id, r.testo, r.tipo, coalesce(r.quando, r.creato), 1 - (r.vettore_g <=> ${v}::extensions.vector)
-       from public.jarvis_ricordi r
+       from ${T("ricordi")} r
       where r.vettore_g is not null and r.creato < ${q}
       order by r.vettore_g <=> ${v}::extensions.vector limit 15)`;
   // 2) parole e nomi (ricerca per parole, italiano): solo le parole rare nella memoria, come fa l'IDF della ricerca classica
@@ -312,37 +328,37 @@ async function bancoDelTurno(frase: string, prima: BancoPrima | null, quando: Da
     with p as (select to_tsquery('italian', ${tsq}) as tq)
     (select 'fatto' as tipo, m.id, m.fatto as testo, m.categoria, m.creata as data, ${simDi(bancoSql`m.vettore_g`)} as sem,
             ts_rank(to_tsvector('italian', m.fatto), p.tq) as lex, ${quali(bancoSql`m.fatto`)} as quali
-       from public.jarvis_memoria m, p
+       from ${T("memoria")} m, p
       where to_tsvector('italian', m.fatto) @@ p.tq and m.creata < ${q} and (m.scade is null or m.scade >= ${oggi}::date)
       order by lex desc limit 15)
     union all
     (select 'episodio', e.id, e.riassunto, null, e.fine, ${simDi(bancoSql`e.vettore_g`)}, ts_rank(to_tsvector('italian', e.riassunto), p.tq),
             ${quali(bancoSql`e.riassunto`)}
-       from public.jarvis_episodi e, p
+       from ${T("episodi")} e, p
       where to_tsvector('italian', e.riassunto) @@ p.tq and e.riservato is null and coalesce(e.banale, false) = false and e.fine < ${q}
       order by 7 desc limit 8)
     union all
     (select 'ricordo', r.id, r.testo, r.tipo, coalesce(r.quando, r.creato), ${simDi(bancoSql`r.vettore_g`)}, ts_rank(to_tsvector('italian', r.testo), p.tq),
             ${quali(bancoSql`r.testo`)}
-       from public.jarvis_ricordi r, p
+       from ${T("ricordi")} r, p
       where to_tsvector('italian', r.testo) @@ p.tq and r.creato < ${q}
       order by 7 desc limit 8)` : Promise.resolve([] as any[]);
   // 3) recenza: i fatti degli ultimi due giorni (come la memoria recente di JARVIS) e 4) il tempo nominato dalla frase
   const perRecenza = bancoSql`
     select 'fatto' as tipo, m.id, m.fatto as testo, m.categoria, m.creata as data, ${simDi(bancoSql`m.vettore_g`)} as sem
-      from public.jarvis_memoria m
+      from ${T("memoria")} m
      where m.creata < ${q} and m.creata > ${new Date(quando.getTime() - BANCO_ORE_RECENTI * 3_600_000).toISOString()}
        and m.categoria <> 'jarvis' and (m.scade is null or m.scade >= ${oggi}::date)
      order by m.creata desc limit 60`;
   const perTempo = finestra ? bancoSql`
     (select 'episodio' as tipo, e.id, e.riassunto as testo, null as categoria, e.fine as data, ${simDi(bancoSql`e.vettore_g`)} as sem
-       from public.jarvis_episodi e
+       from ${T("episodi")} e
       where e.fine >= ${finestra.da.toISOString()} and e.inizio < ${finestra.a.toISOString()} and e.fine < ${q}
         and e.riservato is null and coalesce(e.banale, false) = false
       order by e.fine desc limit 4)
     union all
     (select 'fatto', m.id, m.fatto, m.categoria, m.creata, ${simDi(bancoSql`m.vettore_g`)}
-       from public.jarvis_memoria m
+       from ${T("memoria")} m
       where m.creata >= ${finestra.da.toISOString()} and m.creata < ${finestra.a.toISOString()} and m.creata < ${q}
         and m.categoria <> 'jarvis' and (m.scade is null or m.scade >= ${oggi}::date)
       order by m.creata desc limit 10)` : Promise.resolve([] as any[]);
@@ -370,7 +386,7 @@ async function bancoDelTurno(frase: string, prima: BancoPrima | null, quando: Da
   // l'uso (quante volte sono serviti) per la parte «base» dell'attivazione
   const idFatti = [...cand.values()].filter((c) => c.tipo === "fatto").map((c) => c.id);
   if (idFatti.length) {
-    const usi = await bancoSql`select id_fatto, coalesce(usi_lui, 0) * 2 + coalesce(usi_jarvis, 0) as usi from public.jarvis_memoria_uso where id_fatto = any(${idFatti}::bigint[])`;
+    const usi = await bancoSql`select id_fatto, coalesce(usi_lui, 0) * 2 + coalesce(usi_jarvis, 0) as usi from ${T("memoria_uso")} where id_fatto = any(${idFatti}::bigint[])`;
     for (const u of usi) { const c = cand.get(`fatto:${u.id_fatto}`); if (c) c.usi = Number(u.usi) || 0; }
   }
   const t3 = Date.now();
@@ -439,7 +455,7 @@ async function bancoDelTurno(frase: string, prima: BancoPrima | null, quando: Da
   if (ancore.length) {
     const vicini = await bancoSql`
       select m2.id, m2.fatto as testo, m2.categoria, m2.creata as data, a.id as ancora, 1 - (m2.vettore_g <=> a.vettore_g) as sem
-        from public.jarvis_memoria a join public.jarvis_memoria m2
+        from ${T("memoria")} a join ${T("memoria")} m2
           on m2.id <> a.id and abs(extract(epoch from (m2.creata - a.creata))) <= 180
        where a.id = any(${ancore.map((c) => c.id)}::bigint[]) and m2.creata < ${q} and (m2.scade is null or m2.scade >= ${oggi}::date)
          and m2.vettore_g is not null and a.vettore_g is not null and 1 - (m2.vettore_g <=> a.vettore_g) >= 0.72
@@ -3955,7 +3971,8 @@ async function supabaseQuery(i: Record<string, any>) {
   const q = String(i.sql ?? "").trim();
   if (!/^(select|with|explain)\b/i.test(q) || /;\s*\S/.test(q)) return { errore: "ammesse solo interrogazioni SELECT, una per volta" };
   if (/\b(insert|update|delete|drop|alter|truncate|grant|create)\b/i.test(q)) return { errore: "solo lettura: niente modifiche dal cervello" };
-  const d = await sbSql(q.endsWith(";") ? q.slice(0, -1) + " limit 200" : q + " limit 200").catch((e) => ({ errore: e.message }));
+  const qc = sqlVersoCopia(q);   // CLONE pezzo 3: la memoria è la copia
+  const d = await sbSql(qc.endsWith(";") ? qc.slice(0, -1) + " limit 200" : qc + " limit 200").catch((e) => ({ errore: e.message }));
   return Array.isArray(d) ? { righe: d.length, dati: d.slice(0, 200) } : d;
 }
 
@@ -7849,7 +7866,8 @@ Deno.serve(async (req) => {
       const msgs: any[] = Array.isArray(corpo.messaggi) ? corpo.messaggi : [];
       const frase = String([...msgs].reverse().find((m) => m?.role === "user")?.content ?? "").trim();
       const quandoP = Number.isFinite(Number(corpo.prova_quando)) && Number(corpo.prova_quando) > 0 ? new Date(Number(corpo.prova_quando)) : new Date();
-      return json(await bancoDelTurno(frase, bancoPrima(msgs.map((m) => ({ m }))), quandoP, true, corpo.banco_regole === "9.2" ? "9.2" : "9.3"));
+      return json(await bancoDelTurno(frase, bancoPrima(msgs.map((m) => ({ m }))), quandoP, true, corpo.banco_regole === "9.2" ? "9.2" : "9.3",
+        corpo.fonte_memoria === "jarvis" ? "jarvis" : "copia"));
     } catch (e) { return json({ errore: (e as Error).message }, 500); }
   }
   if (typeof corpo?.voce === "string") return await voceTts(corpo.voce, corpo.id_voce, corpo.flusso === true, corpo.prima);   // una frase da dire con la voce di JARVIS
