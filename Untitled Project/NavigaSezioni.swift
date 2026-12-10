@@ -139,7 +139,9 @@ struct PosaPagina: ViewModifier {
             // devi riproporzionare l'interno della scheda, lasciare un po' di spazio»): da ologramma (PILA, bordi) l'interno della
             // pagina si stringe del 10% dentro il suo vetro, così testata, icona e «Chiudi» stanno lontani dagli angoli tondi e dal
             // bordo; a tutto schermo (tinta 0) torna intero
-            .scaleEffect(1 - PilaOlo.margine * min(1, max(0, posa.tinta)))
+            // 15.0 (2): solo le pagine della PILA (col vetro): nello swipe dai bordi l'interno non si stringe e riallarga mentre la
+            // pagina gira (dalla 39 lo faceva: un secondo zoom dentro il giro)
+            .scaleEffect(1 - (posa.vetro == nil ? 0 : PilaOlo.margine * min(1, max(0, posa.tinta))))
             .environment(\.tintaOlo, TiroPagina.passoOlo(posa.tinta))
             .allowsHitTesting(posa.tocchi)
             .overlay { if posa.tinta > 0.001 { VeloOlo(forza: posa.tinta, web: web, raggio: posa.vetro == nil ? 28 : posa.raggio, pila: posa.vetro != nil) } }
@@ -264,6 +266,7 @@ struct StratoSezioniVista<Vista: View>: View {
     @State private var telai: [UUID: CGRect] = [:]   // dove sta ogni pagina a riposo (coordinate globali)
     @State private var usate: [UUID] = []            // PILA: le sezioni in ordine d'uso (l'ultima è la più recente)
     @State private var cartaDito: UUID?              // PILA: la pagina sotto il dito quando è partito
+    @State private var scatti = ScattiPila()         // 15.0 (2): lo scatto della tab bassa quando una pagina passa al centro
     /// Debug 13.8 (8), punto 3: il dito partito dal bordo è andato su o giù: quel gesto non sfoglia (come il mockup).
     @State private var bordoScartato = false
 
@@ -433,6 +436,7 @@ struct StratoSezioniVista<Vista: View>: View {
             guard carte.contains(where: { $0.id == id }) else { return }
             let o = scarto(id)
             if abs(o) < 0.01 { scegli(id); return }
+            scatti.corsa(da: naviga.P, a: Double(rango(id)), durata: 0.3, totale: carte.count)
             withAnimation(.timingCurve(0.33, 1, 0.68, 1, duration: 0.3)) { naviga.P = Double(rango(id)) }
             Task { @MainActor in
                 try? await Task.sleep(for: .milliseconds(300))
@@ -455,7 +459,10 @@ struct StratoSezioniVista<Vista: View>: View {
         let web = v.sezione.paginaWeb
         // 14.0 (36): mentre le pagine si muovono (PILA, tirata, bordi, aggancio) il contenuto delle sezioni non si ricalcola a ogni
         // fotogramma: si muovono le pagine, non si rifà quello che c'è dentro (con tutte le sezioni aperte era il peso della PILA)
-        ContenutoPagina(chiave: v.id, fermo: naviga.modo != .normale && naviga.modo != .bordo, contenuto: vista(v))
+        // 15.0 (2) (il signore, 12:51: «bordi sbagliatissimi», misura dei fotogrammi: dai bordi il 44% perso, buchi fino a 428 ms): anche
+        // nello swipe dai bordi il contenuto non si ricalcola a ogni fotogramma (nella 41 i bordi erano stati esclusi). La pagina che
+        // entra resta viva lo stesso: sezioneDietro qui sotto è ambiente e arriva alla sezione anche con il contenuto fermo
+        ContenutoPagina(chiave: v.id, fermo: naviga.modo != .normale, contenuto: vista(v))
                 .equatable()
                 // 8 nov notte (il signore, video 21:57: «stacco e discrepanza sui colori… deve sembrare un'unica scheda»): niente più
                 // «cappello» sopra la pagina (uno sfondo in più, con i quadretti sfasati e il chiarore che ripartiva sotto l'ora). Lo
@@ -495,7 +502,10 @@ struct StratoSezioniVista<Vista: View>: View {
             let vado = naviga.verso.flatMap { $0 } == v.id
             guard davanti || vado else { p.opacita = 0; return p }
             let b = Double(naviga.bordo)
-            let q = davanti ? b : (b < 0 ? 1 + b : b - 1)          // la pagina che entra arriva dal lato opposto
+            // 15.0 (2) (video delle 12:51: arrivata la pagina, per un attimo spariva e si vedeva JARVIS, poi tornava: «si carica 2 volte»):
+            // la pagina che entra resta quella che entra anche quando diventa la sezione davanti, un attimo prima della fine del giro
+            // (prima prendeva la posa di quella che esce: girata via e trasparente)
+            let q = vado ? (b < 0 ? 1 + b : b - 1) : b             // la pagina che entra arriva dal lato opposto
             p.scala = CGFloat(1 - min(1, abs(q)) * 0.18)
             p.rotY = q * 55
             p.x = CGFloat(q) * larghezza * 0.85
@@ -802,7 +812,7 @@ struct StratoSezioniVista<Vista: View>: View {
                 // nella fascia in basso il gesto può partire un attimo dopo il tocco (aspetta lo swipe su): la pagina di partenza
                 // si prende finché l'asse non è deciso, non solo al primo istante
                 if v.translation == .zero { assePagina = 0 }
-                if assePagina == 0 { P0 = naviga.P; cartaDito = cartaSotto(v.startLocation) }
+                if assePagina == 0 { P0 = naviga.P; cartaDito = cartaSotto(v.startLocation); scatti.parti(naviga.P) }
                 if v.translation == .zero { return }
                 if assePagina == 0, hypot(v.translation.width, v.translation.height) > 8 {
                     // in su solo da una pagina (si chiude); altrimenti si scorre
@@ -813,6 +823,7 @@ struct StratoSezioniVista<Vista: View>: View {
                 if assePagina == 1 {
                     let passo = Double(larghezza * PilaOlo.scala * PilaOlo.passo)
                     naviga.P = max(-0.35, min(Double(carte.count) - 0.65, P0 - Double(v.translation.width) / passo))
+                    scatti.dito(naviga.P, totale: carte.count)
                 } else if assePagina == 2 {
                     naviga.alzata = min(0, v.translation.height)
                 }
@@ -827,6 +838,7 @@ struct StratoSezioniVista<Vista: View>: View {
                     // come il mockup: si ferma sulla pagina più vicina con lo slancio del dito (0,26 s)
                     let passo = Double(larghezza * PilaOlo.scala * PilaOlo.passo), vx = Double(v.velocity.width) / 1000
                     let meta = max(0, min(Double(carte.count - 1), (naviga.P - vx * 180 / passo).rounded()))
+                    scatti.corsa(da: naviga.P, a: meta, durata: 0.26, totale: carte.count)
                     withAnimation(.timingCurve(0.33, 1, 0.68, 1, duration: 0.26)) { naviga.P = meta }
                 } else if assePagina == 2, let id = naviga.alzataId {
                     if naviga.alzata < -altezza * 0.16 || v.velocity.height < -600 { chiudiCarta(id) }   // come nel mockup
@@ -894,7 +906,10 @@ struct StratoSezioniVista<Vista: View>: View {
         guard carte.contains(where: { $0.id == id }) else { return }
         let r = rango(id), P0 = naviga.P.rounded()
         Suoni.zittisciOlo()
-        Aptica.chiusaPagina()
+        // 15.0 (2) (il signore, 10 dic 13:00: «deve fare lo stesso suono che fa nella tab bassa», continuità): lo swipe in su chiude
+        // la pagina col suono e la vibrazione della tab bassa (Suoni.filoVia → Aptica.tabVia, nello stesso istante); prima solo
+        // Aptica.chiusaPagina, senza suono
+        Suoni.filoVia()
         naviga.alzataId = id
         withAnimation(.easeIn(duration: 0.22)) { naviga.alzata = -altezza * 0.9 }
         Task { @MainActor in
@@ -1060,6 +1075,61 @@ struct StratoSezioniVista<Vista: View>: View {
             }
         }
         trackpad.installa()
+    }
+}
+
+/// 15.0 (2) (il signore, 10 dic 13:00: «nella pila… i clic clic clic dello scorrimento», continuità con la tab bassa): lo scatto
+/// della click wheel della tab bassa (Suoni.scattoRuota, stesso file e stesso volume) ogni volta che una pagina passa al centro della
+/// PILA: col dito, nella corsa che la ferma sulla più vicina e quando gira a voce. La corsa è un'animazione di SwiftUI (il valore
+/// arriva subito alla meta): gli scatti si mettono in fila agli istanti in cui la curva passa a metà fra due pagine, come se
+/// seguissero la pila fotogramma per fotogramma.
+final class ScattiPila {
+    private var ultimo = -1
+    private var giro = 0
+
+    /// Il dito si appoggia: da qui conta la pagina al centro, senza suonare; gli scatti in fila di una corsa si fermano.
+    func parti(_ P: Double) {
+        giro &+= 1
+        ultimo = Int(P.rounded())
+    }
+
+    /// Il dito sposta la pila: scatta se la pagina al centro è cambiata.
+    func dito(_ P: Double, totale n: Int) { scatta(Int(P.rounded()), n) }
+
+    /// La pila corre da `da` ad `a` in `durata` secondi con la curva (0,33, 1, 0,68, 1): uno scatto per ogni pagina che passa al centro.
+    func corsa(da: Double, a: Double, durata: Double, totale n: Int) {
+        giro &+= 1
+        ultimo = Int(da.rounded())
+        let g = giro, basso = min(da, a), alto = max(da, a), avanti = a > da
+        guard alto - basso > 0.001 else { return }
+        var meta = (basso - 0.5).rounded(.down) + 0.5                   // le metà fra due pagine, dentro la corsa
+        while meta < alto {
+            if meta > basso {
+                let k = Int((avanti ? meta + 0.5 : meta - 0.5).rounded())
+                let t = Self.tempo((meta - da) / (a - da)) * durata
+                Task { @MainActor [weak self] in
+                    try? await Task.sleep(for: .seconds(t))
+                    guard let self, self.giro == g else { return }
+                    self.scatta(k, n)
+                }
+            }
+            meta += 1
+        }
+    }
+
+    /// Come la tab bassa: una pagina nuova al centro, dentro la pila, scatta una volta.
+    private func scatta(_ k: Int, _ n: Int) {
+        guard k != ultimo else { return }
+        ultimo = k
+        guard k >= 0, k < n else { return }
+        Suoni.scattoRuota()
+    }
+
+    /// In che frazione della durata la curva (0,33, 1, 0,68, 1) arriva alla frazione `f` della strada. Con i due punti di
+    /// controllo a 1 la strada è y(s) = 1 − (1 − s)³: s si ricava esatto, il tempo è x(s).
+    nonisolated private static func tempo(_ f: Double) -> Double {
+        let s = 1 - pow(1 - min(1, max(0, f)), 1.0 / 3), u = 1 - s
+        return 3 * u * u * s * 0.33 + 3 * u * s * s * 0.68 + s * s * s
     }
 }
 

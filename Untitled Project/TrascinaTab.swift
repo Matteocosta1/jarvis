@@ -328,6 +328,7 @@ final class Trascina: ObservableObject {
     func apriDalla3V(_ s: SchedaTab) {
         guard let v = s.voce else { return }
         Suoni.tocco()                                                      // come il tocco su una riga della 3V
+        if let voce = Regia.condivisa.pila?.voci.first(where: { $0.id == v }) { MiniSezioni.partitaDallaTabAlta(voce) }   // 15.0 (2)
         lascia3V(v)
         Pagine.condivisa.apriPagina?(v)
     }
@@ -335,6 +336,9 @@ final class Trascina: ObservableObject {
     /// Swipe a sinistra sulla scheda (il signore, 9 dic 03:57): via dalla 3V e la sezione si chiude. La carta non torna nella tab
     /// bassa (la sezione esce dall'elenco e basta).
     func chiudiDalla3V(_ v: UUID) {
+        if let voce = Regia.condivisa.pila?.voci.first(where: { $0.id == v }) {
+            MiniSezioni.condivise.dallaTabAlta.remove(Regia.chiave(voce.nomeVisto))   // 15.0 (2): chiusa davvero, non torna
+        }
         let k = in3V[v]
         siChiudono([v])
         if let k { withAnimation(.timingCurve(0.2, 0.8, 0.2, 1, duration: 0.26)) { _ = Filo.condiviso.togli(k) } }
@@ -373,6 +377,10 @@ final class Trascina: ObservableObject {
     /// Le sezioni aperte e quella davanti sono cambiate (aperta a voce, chiusa altrove): chi non è più aperta, o è venuta davanti,
     /// lascia la 3V. Così «apri il meteo» e «chiudi il meteo» valgono anche quando il Meteo è nella 3V.
     func allinea(aperte: Set<UUID>, davanti: UUID?) {
+        // 15.0 (2): venuta davanti dalla 3V (un tasto della scheda, «apri»): con la fotocamera, quando la si lascia ci torna
+        if let d = davanti, in3V[d] != nil, let voce = Regia.condivisa.pila?.voci.first(where: { $0.id == d }) {
+            MiniSezioni.partitaDallaTabAlta(voce)
+        }
         for v in Array(in3V.keys) where !aperte.contains(v) || davanti == v { lascia3V(v) }
         let p = Pagine.condivisa
         if !p.in3V.isSubset(of: aperte) { p.in3V.formIntersection(aperte) }   // le chiuse dalla 3V: via anche da qui
@@ -987,20 +995,56 @@ final class MiniSezioni: ObservableObject {
 
     /// 14.0 (44) (il signore, 10 dic 10:19: «conferma e crea»): le sezioni con la fotocamera lavorano a tutto schermo. Il tasto della
     /// scheda (SCANSIONA, GUARDA…) le porta davanti; col risultato tornano da sole nella tab alta, come «su lo Scanner» a voce.
-    var tornaDopo: Set<String> = []
+    /// 15.0 (2) (il signore, 10 dic 13:10, scelta «tornano nella tab alta»: «sparisce dalla tab… ma non torna neanche nell'altra»):
+    /// una sezione con la fotocamera partita dalla tab alta (il tasto della scheda, il tocco sull'ologramma, «apri» con la scheda lì)
+    /// ci torna comunque la si lasci: la X, «chiudi», dopo lo scatto, verso JARVIS o un'altra sezione. Prima la X la chiudeva del
+    /// tutto e spariva da tutte e due le tab. Si chiude davvero con lo swipe a sinistra sulla sua scheda nella tab alta, buttando via
+    /// la sua carta (tab bassa o PILA), con «chiudi tutto» e col Profiler dopo PROFILA (approvato il 10 dic 10:49). Il nome che si
+    /// vede (Occhi e Cucina sono la stessa sezione), come le schede della 3V.
+    var dallaTabAlta: Set<String> = []
+    /// Manda dietro la sezione davanti (ContentView: come «mettila da parte», senza il volo nel reattore).
+    static var mandaDietro: (() -> Void)?
+
+    /// La sezione partita dalla tab alta ci torna: davanti, prima va dietro (scende come alla chiusura e da lì ci pensa ContentView,
+    /// `rientra`); già dietro, la sua carta vola nella 3V.
     static func tornaNellaTab(_ nome: String) {
         guard let pila = Regia.condivisa.pila,
               let v = pila.voci.first(where: { Regia.chiave($0.nomeVisto) == Regia.chiave(nome) }) else { return }
-        let p = Pagine.condivisa
-        guard !p.in3V.contains(v.id) else { return }
-        if p.su {
-            if !p.lancia(id: v.id) { Suoni.errore() }
+        if pila.davanti == v.id {
+            condivise.dallaTabAlta.insert(Regia.chiave(v.nomeVisto))
+            mandaDietro?()
             return
         }
-        Task {
+        rientra(v.id)
+    }
+
+    /// Una sezione con la fotocamera è uscita dalla 3V per venire davanti: quando la si lascia, ci torna.
+    static func partitaDallaTabAlta(_ v: PilaSezioni.Voce) {
+        guard v.sezione.conFotocamera else { return }
+        condivise.dallaTabAlta.insert(Regia.chiave(v.nomeVisto))
+    }
+
+    /// La sezione `s` sta lasciando il posto davanti (la X, «chiudi», verso JARVIS…): se era partita dalla tab alta, il segno si
+    /// consuma e torna la sua voce (va dietro invece di chiudersi, poi `rientra`). Nil: niente da fare, la sezione fa come sempre.
+    func torna(_ s: Sezione, pila: PilaSezioni) -> UUID? {
+        guard s.conFotocamera, let v = pila.voce(s), dallaTabAlta.remove(Regia.chiave(v.nomeVisto)) != nil else { return nil }
+        return v.id
+    }
+
+    /// La sezione `id` (aperta, dietro) torna nella 3V: la sua carta va al centro della tab bassa e vola su (aperta per l'occasione
+    /// se era chiusa), dopo `attesa` secondi (la discesa della sezione). La strada di «su lo Scanner».
+    static func rientra(_ id: UUID, attesa: Double = 0) {
+        Task { @MainActor in
+            if attesa > 0 { try? await Task.sleep(for: .seconds(attesa)) }
+            let p = Pagine.condivisa
+            guard Regia.condivisa.pila?.voci.contains(where: { $0.id == id }) == true, !p.in3V.contains(id) else { return }
+            if p.su {
+                if !p.lancia(id: id) { Suoni.errore() }
+                return
+            }
             _ = await Regia.condivisa.esegui(["azione": "pagineapri"])
             try? await Task.sleep(for: .milliseconds(380))
-            if !Pagine.condivisa.lancia(id: v.id) { Suoni.errore() }
+            if !Pagine.condivisa.lancia(id: id) { Suoni.errore() }
         }
     }
 

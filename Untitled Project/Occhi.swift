@@ -495,7 +495,7 @@ struct Occhi: View {
             case "guarda":
                 // 14.0 (44) (il signore, 10 dic 10:19: «conferma e crea»): GUARDA (Occhi) e COSA CUCINO? (Cucina) portano la fotocamera
                 // a tutto schermo; dopo lo scatto la foto va a JARVIS e la sezione torna da sola nella tab alta
-                MiniSezioni.condivise.tornaDopo.insert(Regia.chiave(cucina ? "Cucina" : "Occhi"))
+                MiniSezioni.condivise.dallaTabAlta.insert(Regia.chiave(cucina ? "Cucina" : "Occhi"))
                 _ = await Regia.condivisa.esegui(["sezione": "Occhi", "azione": "apri"])
                 return nil
             case "spesa":
@@ -1123,7 +1123,7 @@ struct Occhi: View {
                     stato = "INQUADRI E SCATTI"
                     // 14.0 (44): partiti dal tasto della tab alta (GUARDA, COSA CUCINO?): scattata la foto, tornano nella tab alta
                     let nome = cucina ? "Cucina" : "Occhi"
-                    if MiniSezioni.condivise.tornaDopo.remove(Regia.chiave(nome)) != nil {
+                    if MiniSezioni.condivise.dallaTabAlta.contains(Regia.chiave(nome)) {
                         Task { @MainActor in
                             try? await Task.sleep(for: .milliseconds(900))
                             MiniSezioni.tornaNellaTab(nome)

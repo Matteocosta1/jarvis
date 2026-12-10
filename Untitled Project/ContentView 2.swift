@@ -270,6 +270,7 @@ struct ContentView: View {
                 MiniSezioni.chiedi = { frase in chiedi(frase) }                              // 14.0 (33): le domande dai tasti della 3V
                 MiniSezioni.chiediDiario = { domanda in jarvis.chiediDiario(domanda) }       // 14.0 (36): il Diario dalla 3V, senza chiuderlo
                 MiniSezioni.annuncia = { [jarvis] frase, seguito in seguito ? jarvis.annunciaConSeguito(frase) : jarvis.annuncia(frase) }   // 14.0 (37): frasi fisse dei tasti della 3V
+                MiniSezioni.mandaDietro = { mandaDietroDavanti() }                           // 15.0 (2): dopo lo scatto torna nella tab alta
                 // 14 nov (il signore: «avvio l'Apple Watch e l'iPhone appoggiato, con JARVIS chiuso, fa il suono di avvio; a volte
                 // anche mentre ascolto le canzoni»): l'orologio, parlando con l'iPhone (parola d'ordine, MUSICA), sveglia l'app in
                 // sottofondo e iOS ne costruisce la schermata: partiva la sequenza d'avvio con la sua musica. Dietro, l'avvio aspetta:
@@ -426,7 +427,7 @@ struct ContentView: View {
                              tastiera: tastiera,
                              tendina: tendinaAperta || tendinaTrascina != 0,
                              apri: { id in portaDavanti(id) },
-                             chiudi: { id in chiudiDietro(id) })
+                             chiudi: { id in chiudiDietro(id, davvero: true) })   // 15.0 (2): la carta buttata via chiude davvero
                     // 14.0 (36): con una sezione davanti la tab bassa resta e sta sopra di lei (sotto la 3V), come la 3V sta sopra le sezioni
                     .zIndex(pila.davanti != nil ? 25.5 : 9)
                 // 26 ott sera (video del signore 21:58: alla chiusura di Studio e Social quasi un secondo di nero): STUDIO e SOCIAL
@@ -483,7 +484,14 @@ struct ContentView: View {
                 if let p = Protocolli.condiviso.prendiRichiesto() { Protocolli.condiviso.avvia(p) }
             }
         }
-        .fullScreenCover(item: $jarvis.pagina) { p in BrowserInterno(url: p.url).ignoresSafeArea().aperturaHUD("Browser", icona: "globe").paginaPiena() }
+        .fullScreenCover(item: $jarvis.pagina) { p in
+            // 15.0 (2): una pagina HTML dell'Archivio si disegna (PaginaHTML); il resto nel browser interno, come sempre
+            if PaginaHTML.dellArchivio(p.url) {
+                PaginaHTML(url: p.url).aperturaHUD("Archivio", icona: "externaldrive.badge.icloud").paginaPiena()
+            } else {
+                BrowserInterno(url: p.url).ignoresSafeArea().aperturaHUD("Browser", icona: "globe").paginaPiena()
+            }
+        }
         // 26 nov · DOCUMENTI: l'anteprima del PDF a pagina piena (MODIFICA · INVIA), come tutte le sezioni
         .fullScreenCover(item: $jarvis.documento) { d in
             VistaDocumento(doc: d,
@@ -1489,9 +1497,14 @@ struct ContentView: View {
             // 4 nov: lo stesso per Studio e Social (anche la pagina ha uno stato solo): Social aperto sopra Studio (o il
             // contrario) e quello di prima resta vivo dietro, con il suo lavoro («tutte restano vive dietro, anche Studio e Social»)
             if unaPagina(s), adesso.contains(where: unaPagina) { pila.vaDietro(s) }
+            // 15.0 (2) (il signore, 10 dic 13:10: «tornano nella tab alta»): una sezione con la fotocamera partita dalla tab alta non si
+            // chiude (la X, «chiudi», dopo lo scatto) e non resta carta (verso JARVIS, un'altra sezione): scende dietro, come sempre, e
+            // finita la discesa la sua carta vola nella 3V
+            let torna = MiniSezioni.condivise.torna(s, pila: pila)
+            if torna != nil { pila.vaDietro(s) }
             var chiusa = false
             withAnimation(StratoPagina.discesa()) { chiusa = pila.spenta(s) }
-            if chiusa { sezioneChiusa(s) }
+            if chiusa { sezioneChiusa(s) } else if let id = torna { MiniSezioni.rientra(id, attesa: 0.35) }
         }
         for s in adesso where !prima.contains(s) {
             // quella che era davanti ed è ancora accesa va dietro (come nel mockup: la sezione di prima resta viva)
@@ -1604,13 +1617,15 @@ struct ContentView: View {
                            diametroReattore: rettCorona.height * 290 / ContentView.latoCorona,
                            vista: { v in vistaSezione(v) },
                            portaDavanti: { id in portaDavanti(id) },
-                           chiudiDietro: { id in chiudiDietro(id) },
+                           chiudiDietro: { id in chiudiDietro(id, davvero: true) },   // 15.0 (2): la pagina buttata via chiude davvero
                            icone: Dictionary(tutteLeIcone.map { ($0.nome, $0.icona) }, uniquingKeysWith: { a, _ in a }))
     }
 
     /// Dalle pagine olografiche (o a voce, «chiudi il meteo»): la sezione si chiude, davanti o dietro che sia.
-    private func chiudiDietro(_ id: UUID) {
+    /// `davvero` (15.0 (2)): la sua carta buttata via (tab bassa, PILA) la chiude anche se è partita dalla tab alta; a voce ci torna.
+    private func chiudiDietro(_ id: UUID, davvero: Bool = false) {
         guard let v = pila.voci.first(where: { $0.id == id }) else { return }
+        if davvero { MiniSezioni.condivise.dallaTabAlta.remove(Regia.chiave(v.nomeVisto)) }
         if v.sezione == .wiretap { chiudiWiretap(); return }       // 9 nov: con del testo si salva da solo nell'Archivio
         if pila.davanti == id { spegniStato(v.sezione); return }
         pila.togli(v.sezione)
@@ -1644,6 +1659,7 @@ struct ContentView: View {
     /// «Jarvis, chiudi tutto» (4 nov, il signore): si chiudono tutte le sezioni aperte, anche quelle dietro, e quello che sta
     /// sopra (come «Jarvis, chiudi»). Il Wiretap con del testo lo salva nell'Archivio (9 nov).
     private func chiudiTutteLeSezioni() {
+        MiniSezioni.condivise.dallaTabAlta.removeAll()                // 15.0 (2): chiude davvero, niente torna nella tab alta
         if tendinaAperta || tendinaTrascina != 0 { chiudiTendina() }
         for v in pila.voci where v.id != pila.davanti && v.sezione != .wiretap {
             pila.togli(v.sezione)

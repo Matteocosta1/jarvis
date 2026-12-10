@@ -1,8 +1,11 @@
+import Foundation
 import SwiftUI
+import UIKit
 import Photos
 import SafariServices
 import AVKit
 import AVFoundation
+import WebKit
 
 /// Un'immagine da mostrare: dal web (Brave, Discogs, Shazam) oppure dalla galleria del signore (`locale`).
 nonisolated struct Immagine: Codable, Hashable, Sendable, Identifiable {
@@ -226,6 +229,83 @@ struct VideoRullino: View {
         }
         .onChange(of: attivo) { _, si in if si { lettore?.play() } else { lettore?.pause() } }
         .onDisappear { lettore?.pause() }
+    }
+}
+
+/// 15.0 (2) (il signore, 10 dic 12:54: «va creata con massima competenza»): una pagina HTML dell'Archivio (quelle che scrive JARVIS
+/// nella cartella codice, cervello 334) si vede disegnata, non come testo. Il disco nel cloud la manda come testo semplice (provato
+/// il 10 dic: text/plain) e Safari mostrava il codice: qui l'app la scarica e la disegna con WebKit. Gli altri file (PDF, foto, il
+/// codice degli altri linguaggi) e le pagine del web vanno nel browser interno come sempre. Sopra c'è la riga dell'Archivio (la sua
+/// icona, il nome del file sotto, «Chiudi»: niente fotocamera) col caricamento di sempre, come nel mockup.
+struct PaginaHTML: View {
+    let url: URL
+    @Environment(\.chiudiOVia) private var chiudi
+    @State private var html: String?
+    @State private var errore: String?
+
+    /// Un file .html (o .htm) del disco di JARVIS: il link firmato che dà l'Archivio (a voce o dalla sezione).
+    static func dellArchivio(_ url: URL) -> Bool {
+        guard url.host?.hasSuffix(".supabase.co") == true, url.path.contains("/storage/v1/object/") else { return false }
+        return ["html", "htm"].contains(url.pathExtension.lowercased())
+    }
+
+    private var nome: String { url.lastPathComponent.removingPercentEncoding ?? url.lastPathComponent }
+
+    var body: some View {
+        ZStack {
+            if let html {
+                VistaHTML(html: html, base: url)
+            } else if let errore {
+                Text(errore).font(.footnote).foregroundStyle(.orange).multilineTextAlignment(.center).padding(24)
+            }
+        }
+        .frame(maxWidth: .infinity, maxHeight: .infinity)
+        .modifier(ConBarraChiudi(tinta: Color.ciano, testata: DatiTestata(titolo: "Archivio", sottotitolo: nome,
+                                                                          icona: "externaldrive.badge.icloud")) { chiudi() })
+        .background(SfondoSezione())
+        .task { await carica() }
+    }
+
+    private func carica() async {
+        do {
+            let (dati, risposta) = try await URLSession.shared.data(from: url)
+            if let r = risposta as? HTTPURLResponse, !(200..<300).contains(r.statusCode) {
+                errore = "Il file non si apre, Sir (risposta \(r.statusCode))."
+                return
+            }
+            html = String(data: dati, encoding: .utf8) ?? String(data: dati, encoding: .isoLatin1) ?? ""
+        } catch {
+            errore = "Non raggiungo l'Archivio, Sir: riprovi tra poco."
+        }
+    }
+}
+
+/// La pagina disegnata da WebKit, come in Safari: JavaScript acceso (le pagine di JARVIS possono essere interattive), video dentro la
+/// pagina, indietro e avanti col dito dal bordo; un link che apre una finestra nuova si apre qui.
+private struct VistaHTML: UIViewRepresentable {
+    let html: String
+    let base: URL
+
+    func makeCoordinator() -> Coordinatore { Coordinatore() }
+
+    func makeUIView(context: Context) -> WKWebView {
+        let c = WKWebViewConfiguration()
+        c.allowsInlineMediaPlayback = true
+        let w = WKWebView(frame: .zero, configuration: c)
+        w.allowsBackForwardNavigationGestures = true
+        w.uiDelegate = context.coordinator
+        w.loadHTMLString(html, baseURL: base)
+        return w
+    }
+
+    func updateUIView(_ w: WKWebView, context: Context) {}
+
+    final class Coordinatore: NSObject, WKUIDelegate {
+        func webView(_ webView: WKWebView, createWebViewWith configuration: WKWebViewConfiguration,
+                     for navigationAction: WKNavigationAction, windowFeatures: WKWindowFeatures) -> WKWebView? {
+            if navigationAction.targetFrame == nil { webView.load(navigationAction.request) }
+            return nil
+        }
     }
 }
 

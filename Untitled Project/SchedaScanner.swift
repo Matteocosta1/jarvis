@@ -121,7 +121,7 @@ struct VistaScanner: View {
         .schedaTab("Scanner", perLaTab) { id in
             if id == "scansiona" {                                     // 14.0 (44): a tutto schermo, poi torna nella tab alta da solo
                 withAnimation { prodotto = nil; errore = nil; leggo = true }
-                MiniSezioni.condivise.tornaDopo.insert("scanner")
+                MiniSezioni.condivise.dallaTabAlta.insert("scanner")
                 _ = await Regia.condivisa.esegui(["sezione": "Scanner", "azione": "apri"])
                 return nil
             }
@@ -400,7 +400,7 @@ struct VistaScanner: View {
             }
             Suoni.pronto()                                   // prodotto trovato: la conferma, come le altre
             withAnimation(.spring(duration: 0.4)) { prodotto = v }
-            if MiniSezioni.condivise.tornaDopo.remove("scanner") != nil {   // 14.0 (44): partito dalla tab alta: ci torna col risultato
+            if MiniSezioni.condivise.dallaTabAlta.contains("scanner") {   // 14.0 (44): partito dalla tab alta: ci torna col risultato
                 Task { @MainActor in
                     try? await Task.sleep(for: .milliseconds(1400))
                     MiniSezioni.tornaNellaTab("Scanner")

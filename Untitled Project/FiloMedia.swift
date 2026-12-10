@@ -330,9 +330,24 @@ private struct MediaTab: View {
     let gira: Bool
     @State private var lettore = LettoreFilo()
 
+    private var senzaDurata: Immagine {
+        var i = media.immagine
+        i.secondi = nil
+        return i
+    }
+
     var body: some View {
         ZStack(alignment: .bottomTrailing) {
-            Miniatura(immagine: media.immagine, lato: grande ? 420 : 160)
+            // 15.0 (2) (il signore, 10 dic 12:59: «la foto grande non si vede, quelle piccole sì»): la miniatura riempie il posto che
+            // le danno e non oltre. Prima una foto verticale (quasi tutte quelle del telefono: 9:19,5 contro il 16:10 del grande)
+            // diventava alta 411 punti in un posto di 119: la maschera della rivelazione, allineata in cima alla foto, scopriva solo
+            // il pezzo sopra la cornice e la cornice lo tagliava, così il grande restava vuoto. Le piccole, quadrate e senza maschera,
+            // si vedevano. Con il posto fissato la foto si centra e si taglia come le piccole, la durata del video sta nell'angolo.
+            // La durata la scrive questa vista (sotto, come la pagina di prova): alla miniatura arriva l'immagine senza i secondi,
+            // altrimenti nell'angolo ne comparivano due, una sopra l'altra (quella della miniatura a 11 punti e questa).
+            Color.clear
+                .overlay { Miniatura(immagine: senzaDurata, lato: grande ? 420 : 160) }
+                .clipped()
             if media.secondi != nil {
                 VideoMutoFilo(id: media.id, lettore: lettore, gira: gira)
                     .allowsHitTesting(false)

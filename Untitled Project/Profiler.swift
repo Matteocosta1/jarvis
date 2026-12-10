@@ -302,6 +302,7 @@ struct VistaProfiler: View {
         let c = chi.trimmingCharacters(in: .whitespaces)
         let completo = n.isEmpty ? "" : (c.isEmpty ? n : "\(n) (\(c))")
         Suoni.tocco()
+        MiniSezioni.condivise.dallaTabAlta.remove("profiler")   // 15.0 (2): dopo PROFILA si chiude davvero (10 dic 10:49), non torna
         chiudi([foto], completo)
     }
 
