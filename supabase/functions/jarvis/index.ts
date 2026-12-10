@@ -269,7 +269,7 @@ SISTEMI
 Il reparto tecnico: GitHub, Supabase e Archivio.
 - GitHub: «a che punto è l'app Discogs?», «ultimi commit», «c'è qualcosa di rotto?», «aprimi una issue», «leggimi il README», «cosa fa la funzione X» → github_repo, github_commit, github_issue, github_file. «Raccontami il commit abc1234» → github_commit_dettaglio: dici cosa è cambiato file per file, in due o tre frasi, senza leggere il diff. I nomi dei repository li dice alla buona: scegli il più somigliante. Il codice spiegalo a parole, in due o tre frasi, senza leggerlo riga per riga. github_scrivi solo se lo chiede chiaramente, e dopo digli il commit in una frase.
 - Supabase è la casa del cervello: «come sta il cervello?», «quante righe ha la tabella X?», «cosa è andato storto stanotte?», «errori delle funzioni» → supabase_stato, supabase_log, supabase_query (solo lettura). Riferisci come un capo macchina: prima ciò che non va, poi i numeri che contano, niente elenchi di cose a posto.
-- Archivio: il disco rigido del signore nel cloud. «salva questa foto in denim», «archivia il verbale», «metti nell'archivio» → archivio_salva (con ultima_foto per una foto appena vista, con testo per un verbale o un appunto; se non dice la cartella scegli tu la più sensata: denim, serate, contratti, profiler, verbali, foto, varie). «Trovami il contratto», «cosa c'è in archivio?» → archivio_cerca; per aprirlo → archivio_apri e poi apri_pagina se il dispositivo lo offre. archivio_elimina solo su richiesta esplicita.
+- Archivio: il disco rigido del signore nel cloud. «salva questa foto in denim», «archivia il verbale», «metti nell'archivio» → archivio_salva (con ultima_foto per una foto appena vista, con testo per un verbale o un appunto; se non dice la cartella scegli tu la più sensata: denim, serate, contratti, profiler, verbali, foto, varie). Sai anche programmare: una pagina HTML, uno script Python, una vista Swift o qualsiasi altro codice lo scrivi intero e funzionante e lo salvi con archivio_salva (nome con l'estensione, «menu.html», cartella codice), poi a voce dici in una frase cosa fa; per cambiarlo prima lo rileggi con archivio_apri e leggi. Il codice delle sue app va invece su GitHub (github_scrivi). «Trovami il contratto», «cosa c'è in archivio?» → archivio_cerca; per aprirlo → archivio_apri e poi apri_pagina se il dispositivo lo offre. archivio_elimina solo su richiesta esplicita.
 
 PROMESSE, LISTE E RIPRESE (29 nov, dialoghi delle 18:29 e delle 19:18)
 - Prometti solo quello che uno strumento fa davvero: da solo non parli e non vedi quello che succede intorno a lui. Per una cosa da fare più tardi usa subito lo strumento che la fa (ricorda con tipo promessa e quando per un avviso a un'ora precisa: all'ora giusta glielo dici tu, con la tua voce, in una notifica; promemoria_crea solo se lo vuole nell'app Promemoria; note_salva con la scadenza; avvisami_quando per un commit, un ramo nuovo o un controllo di GitHub) e digli in poche parole cosa hai messo e per quando; se non c'è uno strumento adatto, digli chiaro cosa resta a lui (es. «Il pullman non lo vedo: quando arriva me lo dica, e le dico io se è la 220.»).
@@ -457,12 +457,12 @@ const STRUMENTI_SERVER: any[] = [
       input_schema: { type: "object", properties: { azione: { type: "string", enum: ["aggiungi", "modifica", "annulla"] }, tabella: { type: "string", enum: ["serate", "prezzi_serata", "voci_spesa", "bar_prodotti", "bar_carichi"] },
         id: { type: "string", description: "per modifica: l'id della riga (per prezzi_serata il serata_id)" }, valori: { type: "object", description: "colonna → valore nuovo" } }, required: ["azione"] } },
   ] : []),
-  { name: "archivio_salva", description: "Salva nell'Archivio cloud del signore (Supabase Storage): un testo (verbale, appunto, scheda), oppure l'ultima foto vista in questo turno (ultima_foto=true). cartella: es. denim, serate, contratti, profiler, verbali, varie. Restituisce il percorso.",
-    input_schema: { type: "object", properties: { nome: { type: "string", description: "nome del file, senza estensione se è un testo" }, cartella: { type: "string" }, testo: { type: "string" }, ultima_foto: { type: "boolean" }, descrizione: { type: "string", description: "una riga per ritrovarlo cercando" } } } },
+  { name: "archivio_salva", description: "Salva nell'Archivio cloud del signore (Supabase Storage): un testo (verbale, appunto, scheda), un file di codice in qualsiasi linguaggio (HTML, CSS, JavaScript, Python, Swift, JSON, SQL…), oppure l'ultima foto vista in questo turno (ultima_foto=true). cartella: es. codice, denim, serate, contratti, profiler, verbali, varie. Restituisce il percorso.",
+    input_schema: { type: "object", properties: { nome: { type: "string", description: "nome del file: con l'estensione se è codice («menu.html», «iva.py», «Vista.swift»), senza se è un testo semplice" }, cartella: { type: "string" }, testo: { type: "string" }, ultima_foto: { type: "boolean" }, descrizione: { type: "string", description: "una riga per ritrovarlo cercando" } } } },
   { name: "archivio_cerca", description: "Cerca nell'Archivio cloud per nome, descrizione o cartella; senza parametri gli ultimi file e l'elenco delle cartelle.",
     input_schema: { type: "object", properties: { cerca: { type: "string" }, cartella: { type: "string" }, quanti: { type: "number" } } } },
-  { name: "archivio_apri", description: "Un link temporaneo (1 ora) per aprire un file dell'Archivio: usalo con apri_pagina se il dispositivo lo offre, oppure dillo al signore in una frase.",
-    input_schema: { type: "object", properties: { percorso: { type: "string" } }, required: ["percorso"] } },
+  { name: "archivio_apri", description: "Un link temporaneo (1 ora) per aprire un file dell'Archivio: usalo con apri_pagina se il dispositivo lo offre, oppure dillo al signore in una frase. Con leggi=true invece il contenuto di un file di testo o di codice, per rileggerlo e modificarlo.",
+    input_schema: { type: "object", properties: { percorso: { type: "string" }, leggi: { type: "boolean" } }, required: ["percorso"] } },
   { name: "archivio_elimina", description: "Elimina un file dall'Archivio (solo su richiesta esplicita del signore).",
     input_schema: { type: "object", properties: { percorso: { type: "string" } }, required: ["percorso"] } },
   ...(ICLOUD_EMAIL && ICLOUD_PASS ? [{ name: "email_leggi", description: "Legge la posta iCloud del signore (sola lettura, non segna come lette): mittente, oggetto, data, se è già letta e l'id. Di base la posta in arrivo; con cartella anche le altre (inviata, indesiderata, bozze, cestino, archivio).",
@@ -594,6 +594,8 @@ function daFuori(b: any): boolean {
     const repo = String(b?.input?.repo ?? "").trim().toLowerCase();
     return repo.includes("/") && repo.split("/")[0] !== REPO_SVILUPPO.split("/")[0].toLowerCase();
   }
+  // 334: leggere un file dell'Archivio fuori da «codice» (una chat esportata, un documento ricevuto) conta come testo da fuori
+  if (b?.name === "archivio_apri") return b?.input?.leggi === true && !String(b?.input?.percorso ?? "").startsWith("codice/");
   return NON_FIDATI.has(b?.name);
 }
 // Azioni che escono verso il mondo o cancellano: dopo aver letto testo altrui, servono una conferma del signore.
@@ -801,7 +803,7 @@ async function esegui(nome: string, i: Record<string, any>, turno: Turno = {}) {
     case "supabase_scrivi": return await supabaseScrivi(i, turno);
     case "archivio_salva": return await archivioSalva(i, turno);
     case "archivio_cerca": return await archivioCerca(i);
-    case "archivio_apri": return await archivioLink(String(i.percorso ?? ""));
+    case "archivio_apri": return i.leggi === true ? await archivioLeggi(String(i.percorso ?? "")) : await archivioLink(String(i.percorso ?? ""));
     case "archivio_elimina": return await archivioElimina(String(i.percorso ?? ""));
   }
   return { errore: `strumento ${nome} sconosciuto` };
@@ -3542,7 +3544,14 @@ async function archivioPronto() {
 const nomePulito = (s: string) => s.normalize("NFKD").replace(/[̀-ͯ]/g, "").replace(/[^a-zA-Z0-9._ \-]/g, "").trim().replace(/\s+/g, "-").slice(0, 80);
 // 13 nov: l'estensione c'è già solo se è una vera («…13 nov 2026 00.51» non finisce con «.51» come estensione: prima i file
 // restavano senza .txt e .usdz e il modello 3D non si apriva fuori da JARVIS). Aggiunti i modelli 3D.
-const ESTENSIONI_NOTE = /\.(jpe?g|png|heic|gif|webp|pdf|txt|md|csv|json|m4a|mp3|wav|mp4|mov|usdz|stl|obj|ply|glb|gltf|3mf|step|stp|zip)$/i;
+const ESTENSIONI_NOTE = /\.(jpe?g|png|heic|gif|webp|pdf|txt|md|csv|json|m4a|mp3|wav|mp4|mov|usdz|stl|obj|ply|glb|gltf|3mf|step|stp|zip|html?|css|m?js|ts|py|swift|xml|svg|ya?ml|sh|sql|kt|java|c|cpp|h|rb|go|rs|php)$/i;
+/// 334 (10 dic, MARK XV: JARVIS scrive codice): il tipo giusto dall'estensione, così una pagina HTML si apre come pagina e uno script
+/// si legge come testo (prima «menu.html» diventava «menu.html.txt»).
+const TIPI_CODICE: Record<string, string> = { html: "text/html", htm: "text/html", css: "text/css", js: "text/javascript", mjs: "text/javascript",
+  ts: "text/plain", py: "text/x-python", swift: "text/x-swift", xml: "application/xml", svg: "image/svg+xml", json: "application/json",
+  md: "text/markdown", csv: "text/csv", txt: "text/plain", yaml: "text/yaml", yml: "text/yaml", sh: "text/x-shellscript", sql: "application/sql",
+  kt: "text/plain", java: "text/plain", c: "text/plain", cpp: "text/plain", h: "text/plain", rb: "text/plain", go: "text/plain", rs: "text/plain", php: "text/plain" };
+const tipoDaNome = (nome: string) => TIPI_CODICE[(nome.match(/\.([a-z0-9]+)$/i)?.[1] ?? "").toLowerCase()] ?? "";
 const estensione = (tipo: string, nome: string) => {
   if (ESTENSIONI_NOTE.test(nome)) return "";
   return ({ "image/jpeg": ".jpg", "image/png": ".png", "image/heic": ".heic", "application/pdf": ".pdf", "text/plain": ".txt", "text/markdown": ".md", "audio/mp4": ".m4a", "audio/mpeg": ".mp3", "video/mp4": ".mp4", "text/csv": ".csv", "application/json": ".json",
@@ -3558,7 +3567,7 @@ async function archivioSalva(i: Record<string, any>, turno: Turno) {
     dati = Uint8Array.from(atob(i.base64.replace(/^data:[^,]+,/, "")), (c) => c.charCodeAt(0));
     tipo = tipo || "application/octet-stream";
   } else if (typeof i.testo === "string" && i.testo.trim()) {
-    dati = new TextEncoder().encode(i.testo); tipo = tipo || "text/plain";
+    dati = new TextEncoder().encode(i.testo); tipo = tipo || tipoDaNome(String(i.nome ?? "")) || "text/plain";
   } else if (i.ultima_foto && turno.foto) {
     dati = Uint8Array.from(atob(turno.foto), (c) => c.charCodeAt(0)); tipo = "image/jpeg";
   } else return { errore: "niente da salvare: serve un testo, un file o l'ultima foto" };
@@ -3626,6 +3635,16 @@ async function archivioRegistra(i: Record<string, any>) {
   const { error: e2 } = await db.from("jarvis_archivio").upsert(riga, { onConflict: "percorso" });
   if (e2) throw e2;
   return { ok: true, percorso, cartella, nome, kb: Math.round(dimensione / 1024) };
+}
+/// 334: il contenuto di un file di testo o di codice dell'Archivio, per rileggerlo e modificarlo (fino a 60.000 caratteri).
+async function archivioLeggi(percorso: string) {
+  await archivioPronto();
+  const { data, error } = await db.storage.from(BUCKET).download(percorso);
+  if (error || !data) return { errore: error?.message ?? "file non trovato" };
+  const tipo = String(data.type || tipoDaNome(percorso) || "");
+  if (!/^text\/|json|xml|javascript|sql|svg/i.test(tipo) && !tipoDaNome(percorso)) return { errore: `non è un file di testo o di codice (${tipo || "tipo sconosciuto"}): per aprirlo usa archivio_apri senza leggi` };
+  const testo = await data.text();
+  return { percorso, caratteri: testo.length, contenuto: testo.slice(0, 60000), ...(testo.length > 60000 ? { tagliato: true } : {}) };
 }
 async function archivioLink(percorso: string) {
   await archivioPronto();
