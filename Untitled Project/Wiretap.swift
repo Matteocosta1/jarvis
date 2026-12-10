@@ -562,7 +562,6 @@ struct VistaWiretap: View {
                 if let errore = await VistaWiretap.salvaInArchivio(testo, nome: nome) { return "Non salvata: \(errore)" }
                 chiedeArchivio = false
                 w.cancella()
-                Suoni.schedaPronta()
                 return "Salvata nell'Archivio › Wiretap"
             case "riassumi":
                 let testo = w.testo.trimmingCharacters(in: .whitespacesAndNewlines)

@@ -3344,3 +3344,9 @@ Un pezzo alla volta, ognuno: pagina di prova → cervello e app → test preciso
 - Wiretap (scheda della tab alta): REC non tiene più occupata la scheda (prima il tocco restava «in corso» per tutta la registrazione e STOP veniva ignorato).
 - Swipe dai bordi tra le sezioni: la pagina che entra è viva già durante lo swipe (prima era «dietro» fino all'arrivo e lì ripartivano fotocamera, animazioni e caricamento: il secondo caricamento); nello swipe il contenuto non è più tenuto fermo.
 - Da fare dopo questa: PILA che esce più veloce e il lancio nel reattore con la stessa svelta delle tab; il cover flow della tab bassa (il giro veloce letto come lancio).
+- 14.0 (41): controllo annullato mentre era in coda (non partito, nessun minuto): tutto passa nella 42.
+
+## 10 dic, 09:10 · 14.0 (42) · I SUONI COME SONO SEMPRE STATI (il signore 08:57: «lato grafico, suoni, interfacce tu non aggiungi niente di tua spontanea volontà… PILA e swipe hanno i suoni, devono essere come sono sempre stati»)
+- Contiene la 41 (Wiretap fermabile dalla tab alta, swipe dai bordi senza doppio caricamento).
+- Tolti tutti i suoni e le vibrazioni aggiunti da Claude dalla 36 in poi: il tono e la vibrazione nello swipe dai bordi e col trackpad (36), il suono di «pronta» al salvataggio del Wiretap, la vibrazione e il suono d'errore di SALVA QUI in Ricordi, il click del «Chiudi» del lettore della posta (37). Rispetto alla 35 non resta nessun suono o vibrazione in più (controllato sul codice).
+- Regola nel CLAUDE.md: il resoconto di tutte le richieste a ogni consegna.

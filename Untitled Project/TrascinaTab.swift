@@ -879,10 +879,9 @@ final class MiniSezioni: ObservableObject {
             for _ in 0..<40 where bussola.lat == nil { try? await Task.sleep(for: .milliseconds(200)) }
             guard let la = bussola.lat, let lo = bussola.lon else { esitoRicordi = "Non ho la sua posizione, Sir: riprovi"; return }
             guard let o = await VistaVitals.chiama(["luogo_salva": ["lat": la, "lon": lo] as [String: Any]], attesa: 15),
-                  let riga = o["luogo"] as? [String: Any] else { Suoni.errore(); esitoRicordi = "Il luogo non si è salvato: riprovi"; return }
+                  let riga = o["luogo"] as? [String: Any] else { esitoRicordi = "Il luogo non si è salvato: riprovi"; return }
             let via = (riga["luogo"] as? String) ?? (riga["testo"] as? String) ?? "Posizione salvata"
             posto = PostoTab(nome: via, quando: "adesso", lat: la, lon: lo)
-            Suoni.pronto()
             esitoRicordi = "Salvato qui: \(via)"
         }
     }
@@ -1246,7 +1245,6 @@ struct LettorePosta: View {
     }
 
     private func chiudi() {
-        Suoni.tocco()
         mini.lettura = nil
     }
 }

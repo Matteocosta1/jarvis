@@ -1005,8 +1005,6 @@ struct StratoSezioniVista<Vista: View>: View {
                         // 14.0 (36) (il signore, 10 dic: «fa quel saltino, come se si rinquadrasse 2 volte»): la pagina arriva già intera
                         // dal giro, e la materializzazione sopra (il velo ciano che si scioglie e le staffe) la faceva ricomparire una
                         // seconda volta. Dal bordo niente materializzazione: il tono dell'ologramma e il colpo quando si posa
-                        Suoni.tonoOlo()
-                        Aptica.sfoglia()
                         var t = Transaction(); t.disablesAnimations = true
                         withTransaction(t) { portaDavanti(r) }
                         await Task.yield()
@@ -1036,8 +1034,6 @@ struct StratoSezioniVista<Vista: View>: View {
                 Task { @MainActor in
                     try? await Task.sleep(for: .milliseconds(230))
                     var t = Transaction(); t.disablesAnimations = true
-                    Suoni.tonoOlo()                                       // 14.0 (36): come dal bordo, senza materializzazione
-                    Aptica.sfoglia()
                     withTransaction(t) { portaDavanti(r) }
                     await Task.yield()
                     withTransaction(t) { naviga.modo = .normale; naviga.bordo = 0; naviga.verso = nil }
