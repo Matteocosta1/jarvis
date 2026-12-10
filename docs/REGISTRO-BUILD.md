@@ -3309,7 +3309,7 @@ Sul telefono (23:25): «nuova build bellissima». Volume d'avvio sembrato più b
 - Pagina di prova «JARVIS · Trascina» allineata (tab più svelte, LiDAR piccolo, Shazam FERMA, Confidente).
 - Non in questa build: i comandi nuovi delle mini sezioni (Email, Interprete, Messaggi, Spesa, Wiretap › Archivio, Ricordi) → prima nella pagina di prova, poi la 37; il Trainer senza omino.
 
-## 10 dic, 06:45 · 14.0 (37) · I COMANDI DELLE MINI SEZIONI (il signore 05:33: «fai la 36 e poi fai la 37»; 06:34: «procedi nel sistemare tutto il resto»; pagina di prova «JARVIS · Trascina» versione 1796881260-8cc2, uguale)
+## 10 dic, 06:45 · 14.0 (37) · I COMANDI DELLE MINI SEZIONI (il signore 05:33: «fai la 36 e poi fai la 37»; 06:34: «procedi nel sistemare tutto il resto»; pagina di prova «JARVIS · Trascina» versione 1796881260-8cc2, uguale; commit b4e3a54, Compila run 48481448768 VERDE: 0 errori, 0 warning; repository pubblico: gratis)
 Regola: il tocco sull'ologramma apre la sezione (e la toglie dalla tab alta); tutto il resto lavora nella tab alta.
 - **Email**: un tocco su una mail la apre in un lettore sopra la tab alta (`LettorePosta`, testo da `posta_testo`, senza cervello): LEGGI (JARVIS la legge), RISPONDI (la risposta dettata a JARVIS, «la mando?» come sempre), «Chiudi». IMPORTANTI: le dice JARVIS (cervello, priorità della posta).
 - **Messaggi**: un tocco su un messaggio → LEGGI (JARVIS lo legge, senza cervello) · RISPONDI (come prima, dettata a JARVIS); con la bozza pronta INVIA · ANNULLA nella scheda (iMessage col Comando di sempre; WhatsApp si apre col testo: Invia lo tocca lui, limite di iOS).
