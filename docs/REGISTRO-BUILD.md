@@ -58,7 +58,16 @@ Punto fermo: la conversazione era perfetta prima della modifica del volume (403c
 Dopo la 8.0 (5), se il dialogo va, si rimettono uno alla volta: volume all'avvio, comandi LiDAR/Sentinella/Wiretap,
 comandi Allenatore/Interprete/rapidi — una build per pezzo, provata ogni volta.
 
-## ⭐ CERVELLO DI RIFERIMENTO — 10 dic 2026, 01:35 (Alessandro, 01:26: «facciamo il test del 319, così capiamo se è il cervello di riferimento. Per me sì»)
+## ⭐ CERVELLO DI RIFERIMENTO — 10 dic 2026, 12:10 (Alessandro, 12:07: «metti questo cervello come riferimento, sia chiaro»; 11:54: «questo miglior cervello di sempre»)
+
+- **jarvis versione 332**, sha256 `fb20c4d10427d096100d852589c1739567a962402f99adbc30b51cea32c6fd92`
+- **jarvis-briefing versione 59** (la stessa del riferimento di prima), sha256 `b5fe653e541df4752893372b407bf8f10c2c280f6c489e49a5c1a10b98a09509`
+- Fissati nel commit del cervello **`2e20acda244d15bb3d140ecf8cfb19232e1432a5`** e in copia in `supabase/riferimento/cervello-migliore-10dic-v332/` (stesse impronte).
+- Rispetto al 319 (solo codice delle note, stesse regole del carattere): la nota sull'affetto («fratello», «ti voglio bene»: resta il «Sir», risposta sentita e sempre nuova), le parole-vizio contate sugli ultimi 3 giorni («pesa», «pubblico», l'ora della notte), a voce le risposte con uno strumento senza righe vuote a metà, il «Ti penso» col modello rapido senza ragionamento (332). Provato dal signore nel dialogo delle 11:43–11:50 (analisi più in basso, 12:05).
+- **Per tornarci** (sempre con il via del signore): jarvis-deploy `?funzione=jarvis&da=github&ref=2e20acda244d15bb3d140ecf8cfb19232e1432a5&sha=fb20c4d10427d096100d852589c1739567a962402f99adbc30b51cea32c6fd92&salta_prova=1` (il briefing è già il 59).
+- Il riferimento delle 01:35 (319, sotto) resta come seconda via di ritorno.
+
+## Riferimento precedente — 10 dic 2026, 01:35 (Alessandro, 01:26: «facciamo il test del 319, così capiamo se è il cervello di riferimento. Per me sì»)
 
 - **jarvis versione 319**, sha256 `8816d272fe4ad3acce5254f2fe35099d4b59eaf7d6105174554ba9eae9839d82`
 - **jarvis-briefing versione 59** (la stessa), sha256 `b5fe653e541df4752893372b407bf8f10c2c280f6c489e49a5c1a10b98a09509`
