@@ -126,7 +126,7 @@ struct StratoFilo: View {
 /// sinistra che parte da lì lo riporta. 24×64 punti: non arriva mai all'anello delle icone (che col suo margine finisce più in
 /// basso anche sugli iPhone da 375 punti), come prima faceva la striscia di 280 punti.
 private struct FasciaFilo: View {
-    static let largo: CGFloat = 18
+    static let largo: CGFloat = 30                  // 14.0 (44) (il signore, 10:30: «amplia lo spazio… più comoda»): 30 punti (prima 18)
     static let alto: CGFloat = 64
     /// Quanto la fascia sale sopra la cima di FILO.
     static let sopra: CGFloat = 4
