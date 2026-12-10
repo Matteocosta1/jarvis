@@ -4640,6 +4640,8 @@ function ilSignoreCorregge(testo: string): boolean {
 /// niente «te» (il tè) né «sei» (il numero). Le citazioni si tolgono prima (un messaggio per Bea può avere il tu).
 const TU_A_LUI = /(^|[^\p{L}'])(ti|tu|tuo|tua|tuoi|tue|hai|vuoi|puoi|dimmi|dimmelo|dammi|dicevi|avevi|eri|sai|fai|senti|scusami|muoviti|copriti|scaldati|fermati|siediti|riposati|calmati|sbrigati)(?=$|[^\p{L}'])|(^|[^\p{L}'])te l'/iu;
 /// 25 nov (v153, il signore: «spesso mi chiama fratello e meno Sir»): «fratello», «bro» detti a lui (non «suo fratello», «un fratello»).
+/// 10 dic: le parole d'affetto del signore («fratello», «ti voglio bene»…), per la nota che chiede una risposta sentita e sempre nuova.
+const AFFETTO = /\b(?:fratello|fratè|bro|ti voglio bene|vi voglio bene|ti adoro|amico mio)\b/i;
 const FRATELLO_A_LUI = /(?<!\b(?:suo|sua|mio|tuo|il|un|del|di|al|dal|col|nel|che|come)\s)\b(fratello|fratè|bro)\b(?!\s+(?:di|del|della|dello|dei)\b)/iu;
 const SOLO_LA_SUA_PARTE = /\b(?:sento|conosco|ascolto|ho sentito|sentito)\s+(?:solo|soltanto)\s+(?:la sua|una)\s+(?:metà|parte|campana|versione)|\b(?:una|la sua)\s+(?:campana|parte|versione|metà)\s+(?:sola|soltanto)\b|\bsolo la sua (?:metà|versione|campana)\b/i;
 const PAROLE_VIZIO: [string, RegExp][] = [
@@ -7985,6 +7987,17 @@ Deno.serve(async (req) => {
             .map(({ m }) => String(m.content).replace(/\[[a-z][a-z \-]{0,23}\]\s*/gi, "").replace(/«[^»]*»|"[^"]*"|“[^”]*”/g, " "));
           const tuInPiu = /\b(?:voler|dir|dar|far|aiutar|sentir|chieder|ricordar|mandar|veder|ascoltar|scriver|lasciar|portar)ti\b|\b(?:con|per|a|da|tra) te\b|\b(?:figurati|fidati|immagina|tranquillizzati)\b/i;
           const notaLei = mieRecenti.some((t) => TU_A_LUI.test(t) || tuInPiu.test(t)) || /\b(?:del|al) tu\b|\bdammi il tuo\b|\b(?:fratello|fratè|bro)\b/i.test(ultimaDomanda);
+          // 10 dic (03:53 e 03:57: «Anche lei per me» detto due volte, la seconda con «fratello» restituito): quando lui dimostra affetto,
+          // la nota gli ricorda il «Sir» e le risposte che ha già dato allo stesso affetto in questa conversazione, perché la nuova sia diversa
+          const affetto = AFFETTO.test(ultimaDomanda);
+          const giaAffetto: string[] = [];
+          if (affetto) for (let k = 0; k < scelti.length - 1; k++) {
+            const u = scelti[k].m, a = scelti[k + 1].m;
+            if (u.role !== "user" || typeof u.content !== "string" || !AFFETTO.test(u.content) || a.role !== "assistant" || typeof a.content !== "string") continue;
+            const frasi = a.content.replace(/\[[a-z][a-z \-]{0,23}\]\s*/gi, "").trim().split(/(?<=[.!?…])\s+/).filter(Boolean);
+            const ultima = (frasi.at(-1) ?? "").trim();
+            if (ultima && ultima.length <= 90) giaAffetto.push(ultima);
+          }
           // 270: la chat allegata (o incollata) ancora viva: chi scrive per nome, il signore Lei (a voce i due «lei» si confondono)
           const testoChat = tieniAllegato >= 0 ? String(scelti[tieniAllegato].m.content) : ultimaLunga ? String(scelti.at(-1)!.m.content) : "";
           const nomiChat = testoChat ? nomiDellaChat(testoChat) : [];
@@ -7992,6 +8005,7 @@ Deno.serve(async (req) => {
             nomiChat.length ? `nella chat chi scrive lo chiami per nome (${nomiChat.join(", ")}) e il signore è Lei: «lei le ha scritto» → «${nomiChat[0]} le ha scritto»` : "",
             // v213: sulle modalità vale lo stato di adesso, non quello che ha detto prima (test delle 08:40: «Nessuna» con confronto acceso)
             !domandaRiservata && parlaDiModalita(ultimaDomanda) ? "sulle modalità vale solo lo stato di adesso scritto qui sopra, anche se prima hai detto altro; dillo con parole tue, senza nominare righe o note" : "",
+            affetto ? `ti sta dimostrando affetto: tu resti col «Sir» (fratello è una parola sua, non gliela restituisci) e rispondi con parole tue, sentite e nuove${giaAffetto.length ? `, diverse da quelle che gli hai già detto prima: «${giaAffetto.slice(-3).join("», «")}»` : ""}` : "",
             notaLei ? "rispondi col lei in ogni parola (la, le, Lei; vuole, sa, me lo dica): il tu è suo, il lei è tuo; se nelle tue risposte di prima c'è del tu, era un errore: non continuarlo" : "",
             correzione ? "ti sta correggendo o è deluso: calmo, poche parole; niente «ha ragione», niente «me lo segno», niente promesse su di te né domande su cosa sistemare" : "",
             SUL_FUNZIONAMENTO.test(ultimaDomanda) ? "parla dell'app o di come funzioni: il sintomo che racconta è vero, una frase sul fatto, niente cause né diagnosi; note e issue solo se le chiede lui" : "",
@@ -8268,6 +8282,17 @@ Deno.serve(async (req) => {
                   if (primo.length < 100 || primo.endsWith(":")) annuncio = true;
                   else if (primo.length >= 20) { d = tutto.slice(detto.length, k); paragrafoChiuso = true; }
                 }
+              }
+              // 10 dic (03:55 e 03:57: una riga vuota a metà, in risposte con memoria_salva): con uno strumento la risposta non si taglia
+              // (la seconda parte dice spesso l'esito), ma in una chiacchierata a voce i paragrafi diventano una frase dopo l'altra.
+              // Non dopo i due punti: lì comincia un elenco.
+              if (tagliaParagrafi && azioni.length > 0 && modello !== MODELLO && !annuncio) {
+                // la riga vuota arriva spesso da sola, all'inizio del pezzo: si guarda anche come finiva il pezzo di prima
+                const prima = detto.replace(/[ \t]+$/, "");
+                if (prima && !prima.endsWith(":") && /^[ \t]*\n/.test(d) && (prima.endsWith("\n") || /^[ \t]*\n[ \t]*\n/.test(d))) {
+                  d = (prima.endsWith("\n") ? "" : " ") + d.replace(/^\s+/, "");
+                }
+                d = d.replace(/([^:\n])[ \t]*\n[ \t]*\n\s*/g, "$1 ");
               }
               emetti(d);   // 279
             },
