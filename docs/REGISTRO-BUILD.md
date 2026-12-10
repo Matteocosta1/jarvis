@@ -3406,3 +3406,10 @@ Dentro (tutto sopra la 44, sullo stesso ramo `claude/build-23`):
 - **Wiretap**: dopo «La salvo nell'Archivio, Sir?» bastano «sì», «sì sì», «certo», «salva» (frasi di SALVA, valgono solo mentre c'è la domanda); «no» non cancella niente.
 - **MARK XV**: scritta sotto il titolo su iPhone e orologio; Version 15.0 build 1 su iPhone, orologio, complicazione, isola e voce.
 - Mockup: Mark XV (ex Mark XIV, versione 1796899094-e262) con lancio B e scritte MARK XV; pagina di prova (1796899079-2140) con MARK XV, fascia solo swipe (provata: il tocco non apre, lo swipe sì) e «sì» del Wiretap solo dopo la domanda.
+- **Controllo:** Compila verde, 0 errori · 0 warning (run 48527225042, commit 6d2fb1b). Repository pubblico: 0 minuti. Crediti API: 0 $.
+- **Da verificare sul telefono:** fasce (tocchi che passano, swipe che apre), Wiretap «sì», lancio B, MARK XV su iPhone e orologio; poi il test dei fotogrammi e «analizza il test».
+
+## 10 dic, 12:05 · ANALISI DEL DIALOGO 11:43–11:50 (e mattina 09:03–09:24), cervello v332 (Sonnet 5.5, sforzo low)
+- Bene: il «lei» tenuto anche quando il signore passa al tu («purché il lei me lo lasci: è la mia piccola armatura»); continuità della mattina (nebbia, colazione, Mark 15); errore ammesso una volta («Mezzo punto…»); consiglio «misuri prima di toccare» uguale al metodo scelto; foto descritte con precisione.
+- Da correggere (proposte, cervello non toccato): «Ti voglio bene» → «Anche a me, Sir» (giusto: «Anch'io, Sir»); alle 11:43 ha dato per sicure nella Mark 15 cose del piano 15.0 non ancora fatte (PDF, fatture, siti, Swift); 09:18 «di nebbia così ne vedo poca» si legge al contrario; 11:45 non ha raccolto il «clone del cervello» né guardato la tab.
+- Costo: nel blocco 19 chiamate per circa 10 frasi, 6 interrotte dall'anticipo (frasi lunghe con pause). Chiamate interrotte per giorno: 4–12% dal 4 all'8 dic, 18% il 9, 22% oggi, 32% in questo blocco.
