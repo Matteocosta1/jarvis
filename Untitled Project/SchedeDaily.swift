@@ -586,9 +586,15 @@ struct VistaPosta: View {
         .regia("Email", stato: testoSchermo, azioni: azioniRegia)          // 12.0 (10): la regia
         // 14.0 (33): la scheda nella 3V (come la pagina di prova): le non lette e le ultime mail; un tocco porta la Posta davanti con
         // quella mail aperta nel lettore (come «apri la mail di…»)
+        // 14.0 (37) (il signore, 10 dic: «selezionare l'email e ti apre quell'ologramma che legge la mail, senza chiudere la mini
+        // sezione»): un tocco la apre nel lettore sopra la tab alta (LettorePosta); IMPORTANTI le fa dire a JARVIS
         .schedaTab("Email", perLaTab) { id in
-            guard let i = posta?.firstIndex(where: { $0.id.uuidString == id }) else { return nil }
-            await MiniSezioni.apriEFai("Email", "apri", valori: ["quale": "\(i + 1)"])
+            if id == "importanti" {
+                MiniSezioni.chiedi?("Jarvis, quali mail sono importanti?")
+                return "JARVIS gliele dice a voce"
+            }
+            guard let m = posta?.first(where: { $0.id.uuidString == id }) else { return nil }
+            MiniSezioni.condivise.leggiMail(chiave: m.chiave, nome: m.nome, oggetto: m.oggetto, data: m.data)
             return nil
         }
     }
@@ -597,9 +603,11 @@ struct VistaPosta: View {
         guard let posta else { return MiniSezioni.Dati() }
         let non = posta.filter { !$0.letta }.count
         let grande: String = posta.isEmpty ? "Nessuna mail" : (non == 1 ? "1 non letta" : "\(non) non lette")
-        let piccola: String = (inArrivo ? "Ultime \(ore) ore" : nomeCartella) + " · un tocco la apre"
+        let piccola: String = (inArrivo ? "Ultime \(ore) ore" : nomeCartella) + " · un tocco la legge qui"
         let voci: [MiniSezioni.Voce] = posta.prefix(3).map { MiniSezioni.Voce(id: $0.id.uuidString, testo: "\($0.nome): \($0.oggetto)", coda: $0.data) }
-        return MiniSezioni.Dati(grande: grande, piccole: [piccola], voci: voci)
+        return MiniSezioni.Dati(grande: grande, piccole: [piccola], voci: voci,
+                                tasti: posta.isEmpty ? [] : [MiniSezioni.Tasto(id: "importanti", testo: "IMPORTANTI",
+                                                                               frasi: ["le importanti", "quali sono importanti", "cosa c e di importante"])])
     }
 
     // MARK: 12.0 (10) · La regia
@@ -1072,6 +1080,24 @@ struct VistaSpesa: View {
                 Task { await rimetti(v) }
             }
         }
+        // 14.0 (37): i tasti della scheda (AGGIUNGI, PULISCI, A BEA), come le frasi a voce della Spesa
+        m.aggiungiSpesa = { testo in _ = regiaAggiungi(testo) }
+        m.pulisciSpesa = { Task { await togliPrese() } }
+        m.spesaABea = {
+            let numero = UserDefaults.standard.string(forKey: "numeroBea") ?? ""
+            let a = numero.isEmpty ? "" : Rubrica.internazionale(numero)
+            guard let t = testoDaCondividere.addingPercentEncoding(withAllowedCharacters: CharacterSet.urlQueryAllowed.subtracting(CharacterSet(charactersIn: "&+=?#"))),
+                  let u = URL(string: "https://wa.me/\(a)?text=\(t)") else { return }
+            apriLink(u)
+        }
+    }
+
+    /// 14.0 (37) · PULISCI: le cose già prese escono dalla lista (anche dalla lista vera).
+    private func togliPrese() async {
+        let prese = nelCarrello
+        guard !prese.isEmpty else { return }
+        withAnimation { nelCarrello.removeAll() }
+        for v in prese { _ = await VistaVitals.chiama(["ricordo_elimina": v.id]) }
     }
 
     // MARK: 12.0 (10) · La regia

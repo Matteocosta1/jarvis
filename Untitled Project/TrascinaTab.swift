@@ -645,6 +645,8 @@ struct SchedaTabVista: View {
                 MiniMusica(apri: apri)
             } else if s.voce != nil, k == "lidar", let stanza = ArchivioLidar.condiviso.scansioni.first {
                 MiniLidar(stanza: stanza, apri: apri)
+            } else if s.voce != nil, k == "ricordi" {
+                MiniRicordi(mini: mini, bussola: mini.bussola)
             } else if s.voce != nil, k == "spesa", let lista = mini.spesa {
                 miniSpesa(lista)
             } else if s.voce != nil, k == "briefing", let agenda = mini.agenda {
@@ -727,6 +729,13 @@ struct SchedaTabVista: View {
                 if lista.count > SchedaTabVista.voci { CodaScheda(testo: "Altre \(lista.count - SchedaTabVista.voci) nella Spesa") }
             }
         }
+        // 14.0 (37): AGGIUNGI (a voce), PULISCI (via le prese), A BEA (la lista su WhatsApp, l'invio lo tocca lui: limite di iOS)
+        HStack(spacing: 6) {
+            TastoScheda(testo: "AGGIUNGI") { mini.chiediSpesa() }
+            if prese > 0 { TastoScheda(testo: "PULISCI") { _ = mini.aVoce("pulisci la lista") } }
+            if !lista.isEmpty { TastoScheda(testo: "A BEA") { _ = mini.aVoce("mandala a bea") } }
+        }
+        if let e = mini.esitoSpesa { EsitoScheda(testo: e) }
     }
 
     /// 14.0 (33) · le altre sezioni nella 3V, tutte con la stessa forma (come la pagina di prova): la testata (quella della sezione o il
@@ -805,6 +814,87 @@ final class MiniSezioni: ObservableObject {
     @Published var spesa: [VoceSpesa]?
     /// Un tocco su una voce (la mette la Spesa: spunta o rimette, come il tocco nella lista).
     var toccaSpesa: ((Int) -> Void)?
+    /// 14.0 (37) · i tasti della Spesa nella 3V (li mette la Spesa): metti in lista, togli le prese, la lista a Bea su WhatsApp.
+    var aggiungiSpesa: ((String) -> Void)?
+    var pulisciSpesa: (() -> Void)?
+    var spesaABea: (() -> Void)?
+    /// AGGIUNGI: JARVIS chiede «Cosa aggiungo?» e la frase che arriva subito dopo (entro 12 s) va in lista, senza il cervello.
+    private var spesaInAscolto: Date?
+    @Published var esitoSpesa: String?
+
+    // MARK: 14.0 (37) · EMAIL nella 3V: la mail si legge in un ologramma sopra la tab alta (la scheda resta dov'è)
+
+    struct LetturaMail: Equatable {
+        let chiave: String
+        let nome: String
+        let oggetto: String
+        let data: String
+        var testo: String?
+        var errore: String?
+        var esito: String?
+    }
+    @Published var lettura: LetturaMail?
+
+    func leggiMail(chiave: String, nome: String, oggetto: String, data: String) {
+        Suoni.tocco()
+        lettura = LetturaMail(chiave: chiave, nome: nome, oggetto: oggetto, data: data)
+        guard !chiave.isEmpty else { lettura?.errore = "Questa mail non ha il suo testo qui"; return }
+        Task {
+            let o = await VistaVitals.chiama(["posta_testo": chiave], attesa: 30)
+            guard lettura?.chiave == chiave else { return }
+            if let e = o?["errore"] as? String { lettura?.errore = e; return }
+            guard let o else { lettura?.errore = "Non raggiungo la posta, Sir"; return }
+            lettura?.testo = (o["testo"] as? String ?? "").trimmingCharacters(in: .whitespacesAndNewlines)
+        }
+    }
+
+    // MARK: 14.0 (37) · RICORDI nella 3V: il luogo salvato più recente, la freccia e i metri qui (PORTAMI LÌ), SALVA QUI
+
+    struct PostoTab: Equatable {
+        let nome: String
+        let quando: String
+        let lat: Double
+        let lon: Double
+    }
+    /// Lo mette Ricordi quando carica i suoi luoghi; SALVA QUI lo cambia.
+    @Published var posto: PostoTab?
+    @Published private(set) var guidaRicordi = false
+    @Published var esitoRicordi: String?
+    let bussola = Bussola()
+    private var salvaInCorso = false
+
+    func guidaTab() {
+        Suoni.tocco()
+        guard posto != nil else { esitoRicordi = "Nessun luogo salvato: prima SALVA QUI"; return }
+        guidaRicordi.toggle()
+        esitoRicordi = nil
+        if guidaRicordi { bussola.accendi() } else { bussola.spegni() }
+    }
+
+    func salvaQui() {
+        guard !salvaInCorso else { return }
+        Suoni.tocco()
+        salvaInCorso = true
+        esitoRicordi = "Prendo la posizione…"
+        bussola.accendi()
+        Task {
+            defer { salvaInCorso = false; if !guidaRicordi { bussola.spegni() } }
+            for _ in 0..<40 where bussola.lat == nil { try? await Task.sleep(for: .milliseconds(200)) }
+            guard let la = bussola.lat, let lo = bussola.lon else { esitoRicordi = "Non ho la sua posizione, Sir: riprovi"; return }
+            guard let o = await VistaVitals.chiama(["luogo_salva": ["lat": la, "lon": lo] as [String: Any]], attesa: 15),
+                  let riga = o["luogo"] as? [String: Any] else { Suoni.errore(); esitoRicordi = "Il luogo non si è salvato: riprovi"; return }
+            let via = (riga["luogo"] as? String) ?? (riga["testo"] as? String) ?? "Posizione salvata"
+            posto = PostoTab(nome: via, quando: "adesso", lat: la, lon: lo)
+            Suoni.pronto()
+            esitoRicordi = "Salvato qui: \(via)"
+        }
+    }
+    func chiediSpesa() {
+        Suoni.tocco()
+        spesaInAscolto = Date()
+        esitoSpesa = "Mi dica cosa aggiungo…"
+        MiniSezioni.annuncia?("Cosa aggiungo, Sir?", true)
+    }
 
     struct Impegno: Identifiable, Equatable {
         let id: String
@@ -829,6 +919,11 @@ final class MiniSezioni: ObservableObject {
     func lasciaSpesa() {
         spesa = nil
         toccaSpesa = nil
+        aggiungiSpesa = nil
+        pulisciSpesa = nil
+        spesaABea = nil
+        spesaInAscolto = nil
+        esitoSpesa = nil
     }
 
     func lasciaAgenda() {
@@ -869,6 +964,8 @@ final class MiniSezioni: ObservableObject {
     static var chiedi: ((String) -> Void)?
     /// 14.0 (36): JARVIS chiede com'è andata la giornata e poi ascolta (la pagina del Diario), dalla 3V senza chiudere il Diario.
     static var chiediDiario: ((String) -> Void)?
+    /// 14.0 (37): una frase fissa di JARVIS da un tasto della 3V (niente cervello: «La salvo nell'Archivio?»).
+    static var annuncia: ((String, _ seguito: Bool) -> Void)?
 
     @Published private(set) var schede: [String: Dati] = [:]
     /// La risposta dell'ultimo tocco, per scheda: sotto la voce toccata o sotto i tasti.
@@ -914,6 +1011,12 @@ final class MiniSezioni: ObservableObject {
 
     /// 14.0 (36): le sezioni aperte sono cambiate: le schede di quelle chiuse (anche mentre non si disegnavano) tornano al testo di sempre.
     func tieniSolo(_ aperte: Set<String>) {
+        if !aperte.contains("ricordi"), posto != nil || guidaRicordi {         // 14.0 (37): Ricordi chiuso, la guida si spegne
+            guidaRicordi = false
+            bussola.spegni()
+            posto = nil
+            esitoRicordi = nil
+        }
         for k in Array(schede.keys) where !aperte.contains(k) {
             schede[k] = nil
             tocchi[k] = nil
@@ -940,6 +1043,11 @@ final class MiniSezioni: ObservableObject {
             let nome = v.nomeVisto                                     // 14.0 (36): gli Occhi della cucina sono «Cucina»
             let k = Regia.chiave(nome)
             if k == "spesa", let id = spuntaDetta(t) { return (nome, "spesa:\(id)") }
+            if k == "ricordi", ["portami li", "guidami", "accendi la guida", "portami al luogo", "ferma la guida", "spegni la guida"].contains(t) { return (nome, "ricordi-guida") }
+            if k == "ricordi", ["salva questo posto", "ricordati questo posto", "salva qui", "ricorda questo luogo"].contains(t) { return (nome, "ricordi-salva") }
+            if k == "spesa", let d = spesaInAscolto, Date().timeIntervalSince(d) < 12 { return (nome, "spesa+" + frase) }   // 14.0 (37)
+            if k == "spesa", ["togli le prese", "pulisci la lista"].contains(t) { return (nome, "spesa-pulisci") }
+            if k == "spesa", ["mandala a bea", "manda la spesa a bea"].contains(t) { return (nome, "spesa-bea") }
             if k == "meteo", ["avvisami quando piove", "avvisami se piove", "avviso pioggia", "accendi l avviso pioggia"].contains(t),
                !PosizioneSfondo.condiviso.sempre { return (nome, "pioggia") }
             guard let d = schede[k] else { continue }
@@ -969,6 +1077,17 @@ final class MiniSezioni: ObservableObject {
         guard let p = perFrase(frase) else { return false }
         if p.id == "pioggia" { Suoni.tocco(); PosizioneSfondo.condiviso.chiediSempre(); return true }
         if p.id.hasPrefix("spesa:"), let n = Int(p.id.dropFirst(6)) { toccaSpesa?(n); return true }
+        if p.id.hasPrefix("spesa+") {
+            spesaInAscolto = nil
+            let cosa = String(p.id.dropFirst(6))
+            aggiungiSpesa?(cosa)
+            esitoSpesa = "Aggiunte: \(cosa)"
+            return true
+        }
+        if p.id == "ricordi-guida" { guidaTab(); return true }
+        if p.id == "ricordi-salva" { salvaQui(); return true }
+        if p.id == "spesa-pulisci" { Suoni.tocco(); pulisciSpesa?(); esitoSpesa = "Tolte le prese"; return true }
+        if p.id == "spesa-bea" { Suoni.tocco(); spesaABea?(); esitoSpesa = "La lista per Bea è su WhatsApp: tocchi Invia"; return true }
         Suoni.tocco()
         tocca(p.sezione, p.id)
         return true
@@ -1070,7 +1189,126 @@ private struct TastoPioggia: View {
 }
 
 /// Il tasto della scheda (come la pagina di prova): solo bordo e scritta, acceso più chiaro e con la luce.
-private struct TastoScheda: View {
+/// 14.0 (37) · il lettore della posta della 3V (come la pagina di prova): un ologramma sopra la tab alta con chi, quando, oggetto e
+/// testo; LEGGI (JARVIS la legge, senza cervello), RISPONDI (la risposta dettata a JARVIS, «la mando?» come sempre), «Chiudi».
+struct LettorePosta: View {
+    @ObservedObject private var mini = MiniSezioni.condivise
+    private static let chiaro = Color(red: 230 / 255, green: 244 / 255, blue: 248 / 255)
+
+    var body: some View {
+        ZStack {
+            if let l = mini.lettura {
+                Color.black.opacity(0.35)
+                    .ignoresSafeArea()
+                    .onTapGesture { chiudi() }
+                    .transition(.opacity)
+                VStack(alignment: .leading, spacing: 0) {
+                    HStack(alignment: .top) {
+                        Text("\(l.nome) · \(l.data)".uppercased())
+                            .font(.system(size: 9, weight: .semibold, design: .monospaced)).tracking(1.6)
+                            .foregroundStyle(Olo.azzurro.opacity(0.85)).lineLimit(1)
+                        Spacer(minLength: 8)
+                        Button("Chiudi") { chiudi() }
+                            .font(.system(size: 13, weight: .semibold)).foregroundStyle(Olo.azzurro)
+                    }
+                    Text(l.oggetto)
+                        .font(.system(size: 15, weight: .semibold)).foregroundStyle(LettorePosta.chiaro)
+                        .padding(.top, 4).padding(.bottom, 8)
+                    ScrollView(.vertical) {
+                        Group {
+                            if let e = l.errore { Text(e) } else if let testo = l.testo { Text(testo.isEmpty ? "(mail senza testo)" : testo) } else { Text("Apro la mail…") }
+                        }
+                        .font(.system(size: 12)).foregroundStyle(LettorePosta.chiaro.opacity(0.86))
+                        .lineSpacing(3)
+                        .frame(maxWidth: .infinity, alignment: .leading)
+                        .textSelection(.enabled)
+                    }
+                    .frame(maxHeight: 260)
+                    .scrollBounceBehavior(.basedOnSize)
+                    HStack(spacing: 6) {
+                        TastoScheda(testo: "LEGGI") {
+                            Suoni.tocco()
+                            MiniSezioni.annuncia?("\(l.nome) scrive: \(l.oggetto). \(String((l.testo ?? "").prefix(700)))", false)
+                        }
+                        TastoScheda(testo: "RISPONDI") {
+                            MiniSezioni.chiedi?("Jarvis, voglio rispondere alla mail di \(l.nome) («\(l.oggetto)»): chiedimi cosa scrivere, poi mandala.")
+                            mini.lettura?.esito = "Mi detti la risposta…"
+                        }
+                    }
+                    .padding(.top, 12)
+                    if let e = l.esito { EsitoScheda(testo: e).padding(.top, 6) }
+                }
+                .padding(EdgeInsets(top: 12, leading: 14, bottom: 14, trailing: 14))
+                .frame(maxWidth: 360)
+                .background(RoundedRectangle(cornerRadius: 10).fill(Color(red: 3 / 255, green: 12 / 255, blue: 16 / 255).opacity(0.92)))
+                .overlay(RoundedRectangle(cornerRadius: 10).strokeBorder(Olo.azzurro.opacity(0.55), lineWidth: 1))
+                .shadow(color: Olo.azzurro.opacity(0.2), radius: 13)
+                .padding(.horizontal, 18)
+                .transition(.opacity.combined(with: .scale(scale: 0.94)))
+            }
+        }
+        .animation(.timingCurve(0.2, 0.8, 0.2, 1, duration: TempiTab.nascita), value: mini.lettura?.chiave)
+    }
+
+    private func chiudi() {
+        Suoni.tocco()
+        mini.lettura = nil
+    }
+}
+
+/// 14.0 (37) · RICORDI nella 3V (come la pagina di prova): il luogo più recente; con PORTAMI LÌ la freccia verso il luogo e i metri
+/// che scendono, qui, senza aprire Ricordi (FERMA spegne la guida e la bussola); SALVA QUI salva il posto dove si trova.
+private struct MiniRicordi: View {
+    @ObservedObject var mini: MiniSezioni
+    @ObservedObject var bussola: Bussola
+    private static let chiaro = Color(red: 230 / 255, green: 244 / 255, blue: 248 / 255)
+
+    var body: some View {
+        let p = mini.posto
+        let rotta = p.flatMap { bussola.verso(lat: $0.lat, lon: $0.lon) }
+        VStack(alignment: .leading, spacing: 6) {
+            VStack(alignment: .leading, spacing: 1) {
+                Text(p?.nome ?? "Nessun luogo")
+                    .font(.system(size: 13, weight: .semibold)).foregroundStyle(MiniRicordi.chiaro).lineLimit(1)
+                HStack(spacing: 4) {
+                    if mini.guidaRicordi, let r = rotta {
+                        Image(systemName: "location.north.fill")
+                            .font(.system(size: 10, weight: .bold))
+                            .foregroundStyle(Olo.azzurro)
+                            .rotationEffect(.degrees(Rotta.relativa(rilevamento: r.rilevamento, direzione: bussola.direzione ?? 0)))
+                            .animation(.easeOut(duration: 0.2), value: bussola.direzione)
+                    }
+                    Text(riga(p, rotta))
+                        .font(.system(size: 10)).foregroundStyle(MiniRicordi.chiaro.opacity(0.72)).lineLimit(1)
+                }
+            }
+            HStack(spacing: 6) {
+                TastoScheda(testo: "SALVA QUI") { mini.salvaQui() }
+                TastoScheda(testo: mini.guidaRicordi ? "FERMA" : "PORTAMI LÌ", rosso: mini.guidaRicordi) { mini.guidaTab() }
+            }
+            if let e = mini.esitoRicordi { EsitoScheda(testo: e) }
+        }
+    }
+
+    private func riga(_ p: MiniSezioni.PostoTab?, _ r: (rilevamento: Double, metri: Double)?) -> String {
+        guard let p else { return "SALVA QUI ricorda il posto dove si trova" }
+        if mini.guidaRicordi {
+            guard let r else { return "Cerco la posizione…" }
+            return r.metri < 15 ? "Arrivato" : "\(MiniRicordi.metri(r.metri)) · \(MiniRicordi.verso(r.rilevamento))"
+        }
+        return "Salvato \(p.quando)" + (r.map { " · \(MiniRicordi.metri($0.metri))" } ?? "")
+    }
+
+    static func verso(_ g: Double) -> String {
+        let nomi = ["a nord", "a nord-est", "a est", "a sud-est", "a sud", "a sud-ovest", "a ovest", "a nord-ovest"]
+        let k = Int(((g.truncatingRemainder(dividingBy: 360) + 360 + 22.5) / 45).rounded(.down)) % 8
+        return nomi[k]
+    }
+
+    static func metri(_ m: Double) -> String { m < 1000 ? "\(Int(m.rounded())) m" : String(format: "%.1f km", m / 1000).replacingOccurrences(of: ".", with: ",") }
+}
+
+struct TastoScheda: View {
     let testo: String
     var acceso = false
     var rosso = false

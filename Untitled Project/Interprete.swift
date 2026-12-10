@@ -46,6 +46,10 @@ struct Interprete: View {
     var scelta: (Lingua) -> Void = { _ in }
     let chiudi: () -> Void
     @StateObject private var motore = MotoreInterprete()
+    /// 14.0 (37): la lingua scelta nella 3V (la sezione la prende tornando davanti) e la traduzione partita da lì.
+    @State private var linguaTab: Lingua?
+    @State private var traduceTab = false
+    @Environment(\.sezioneDietro) private var dietroTab
     @AppStorage("interpreteAuto") private var automatico = true
     @State private var cambiata: Lingua?                // la lingua scelta qui dentro (nel pannello o a voce: «passa al francese»)
     @State private var scegliendo = false               // «Jarvis, cambia lingua»: il pannello LINGUA torna al posto della conversazione
@@ -108,24 +112,55 @@ struct Interprete: View {
         .onDisappear { chiuso = true; orecchio.ferma(); motore.ferma() }
         .pausaDietro(ferma: { orecchio.ferma(); motore.ferma() },          // MARK XI: dietro in pausa
                      riprendi: { if !chiuso, lin != nil, motore.fase == .attesa { orecchio.avvia() } })
-        // 14.0 (33): la scheda nella 3V (come la pagina di prova): le lingue; un tocco porta l'Interprete davanti con quella lingua
-        // (si traduce con la sezione davanti: dietro è in pausa)
+        // 14.0 (37) (il signore, 10 dic: «scelgo la lingua e parlo e la gestisce JARVIS, senza aprire la sezione»): nella 3V la lingua
+        // si sceglie lì (la sezione la prende quando torna davanti); PARLO traduce lui, ASCOLTA l'altra persona, una frase per volta
+        // (niente cambio di lato automatico), col microfono preso come fa l'Interprete davanti (MicrofonoSezioni) e poi lasciato a JARVIS
         .schedaTab("Interprete", perLaTab) { id in
+            if id == "parlo" || id == "ascolta" {
+                guard let l = linguaTab ?? lin else { return "Scelga prima la lingua" }
+                guard motore.fase == .attesa, !traduceTab else { return nil }
+                Suoni.tocco()
+                motore.automatico = false
+                traduceTab = true
+                MicrofonoSezioni.entra(motore)
+                motore.ascolta(id == "parlo" ? .io : .altro, lingua: l)
+                return nil
+            }
             guard let l = Lingua.tutte.first(where: { $0.codice == id }) else { return nil }
-            _ = await Regia.condivisa.esegui(["sezione": "Interprete", "azione": "apri"])
-            scegli(l)
+            Suoni.tocco()
+            linguaTab = l
             return nil
+        }
+        .onChange(of: motore.fase) { _, f in
+            guard traduceTab, f == .attesa else { return }
+            traduceTab = false
+            MicrofonoSezioni.esce(motore)
+            motore.automatico = automatico
+        }
+        .onChange(of: dietroTab) { _, d in
+            guard !d, let l = linguaTab else { return }                    // tornata davanti: la lingua scelta nella 3V
+            linguaTab = nil
+            if l.codice != lin?.codice { scegli(l) }
         }
     }
 
     private var perLaTab: MiniSezioni.Dati {
-        let scelta: String? = lin?.codice
-        let tasti: [MiniSezioni.Tasto] = Lingua.tutte.prefix(6).map { l in
-            let n = l.nome.lowercased()
-            return MiniSezioni.Tasto(id: l.codice, testo: l.nome.uppercased(), acceso: scelta == l.codice, frasi: [n, "in " + n, "traduci in " + n, "parla " + n])
+        let l = linguaTab ?? lin
+        var tasti: [MiniSezioni.Tasto] = Lingua.tutte.prefix(6).map { x in
+            let n = x.nome.lowercased()
+            return MiniSezioni.Tasto(id: x.codice, testo: x.nome.uppercased(), acceso: l?.codice == x.codice, frasi: [n, "in " + n, "traduci in " + n, "parla " + n])
         }
-        let grande: String = lin.map { "Italiano ⇄ \($0.nome)" } ?? "Interprete"
-        return MiniSezioni.Dati(grande: grande, piccole: [lin == nil ? "Scelga la lingua" : "Un tocco: cambia lingua"], tasti: tasti)
+        let ascolta = traduceTab && motore.fase == .ascolto
+        tasti.append(MiniSezioni.Tasto(id: "parlo", testo: "PARLO", acceso: ascolta && motore.lato == .io, frasi: ["traduci quello che dico", "parlo io"]))
+        tasti.append(MiniSezioni.Tasto(id: "ascolta", testo: "ASCOLTA", acceso: ascolta && motore.lato == .altro,
+                                       frasi: ["traduci quello che dice", "ascoltalo", "ascoltala"]))
+        let piccola: String
+        if l == nil { piccola = "Scelga la lingua" }
+        else if traduceTab, motore.fase == .ascolto { piccola = motore.lato == .io ? "La ascolto: parli in italiano…" : "Ascolto il \(l?.nome.lowercased() ?? "")…" }
+        else if traduceTab { piccola = "Traduco…" }
+        else { piccola = "PARLO: lei · ASCOLTA: l'altra persona" }
+        let ultimo = traduceTab ? nil : motore.scambi.last.map { "\($0.originale)\n\($0.tradotto)" }
+        return MiniSezioni.Dati(grande: l.map { "Italiano ⇄ \($0.nome)" } ?? "Interprete", piccole: [piccola], tasti: tasti, nota: ultimo)
     }
 
     /// La scelta della lingua, come il mockup: il pannello LINGUA con i tasti delle lingue su due colonne.

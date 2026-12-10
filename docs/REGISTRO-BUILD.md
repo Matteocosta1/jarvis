@@ -3308,3 +3308,13 @@ Sul telefono (23:25): «nuova build bellissima». Volume d'avvio sembrato più b
 - **Vitals rosa**: la vista 3D si rifà da capo quando Vitals torna davanti o l'app torna attiva; un secondo dopo una prova sola: se è ancora tutta rosa si tolgono i programmi della luce olografica (stesso colore, pieno) e si ridisegna. Causa vera da confermare sul telefono.
 - Pagina di prova «JARVIS · Trascina» allineata (tab più svelte, LiDAR piccolo, Shazam FERMA, Confidente).
 - Non in questa build: i comandi nuovi delle mini sezioni (Email, Interprete, Messaggi, Spesa, Wiretap › Archivio, Ricordi) → prima nella pagina di prova, poi la 37; il Trainer senza omino.
+
+## 10 dic, 06:45 · 14.0 (37) · I COMANDI DELLE MINI SEZIONI (il signore 05:33: «fai la 36 e poi fai la 37»; 06:34: «procedi nel sistemare tutto il resto»; pagina di prova «JARVIS · Trascina» versione 1796881260-8cc2, uguale)
+Regola: il tocco sull'ologramma apre la sezione (e la toglie dalla tab alta); tutto il resto lavora nella tab alta.
+- **Email**: un tocco su una mail la apre in un lettore sopra la tab alta (`LettorePosta`, testo da `posta_testo`, senza cervello): LEGGI (JARVIS la legge), RISPONDI (la risposta dettata a JARVIS, «la mando?» come sempre), «Chiudi». IMPORTANTI: le dice JARVIS (cervello, priorità della posta).
+- **Messaggi**: un tocco su un messaggio → LEGGI (JARVIS lo legge, senza cervello) · RISPONDI (come prima, dettata a JARVIS); con la bozza pronta INVIA · ANNULLA nella scheda (iMessage col Comando di sempre; WhatsApp si apre col testo: Invia lo tocca lui, limite di iOS).
+- **Spesa**: AGGIUNGI (JARVIS chiede «Cosa aggiungo?» e la frase dopo, entro 12 s, va in lista senza cervello) · PULISCI (via le prese) · A BEA (WhatsApp col numero di Bea e la lista: Invia lo tocca lui).
+- **Wiretap**: STOP con del testo → JARVIS chiede «La salvo nell'Archivio, Sir?» e la scheda mostra SALVA (Archivio › Wiretap) · RIASSUMI (cervello, a voce) · SCARTA; anche a voce («salvala», «riassumi», «scartala»).
+- **Interprete**: la lingua si sceglie nella scheda (la sezione la prende tornando davanti); PARLO traduce lui, ASCOLTA l'altra persona, una frase per volta, col microfono preso come l'Interprete davanti (`MicrofonoSezioni`) e poi lasciato a JARVIS; l'ultima traduzione resta scritta. **Da provare bene: il microfono di JARVIS dopo una traduzione dalla tab alta.**
+- **Ricordi**: `MiniRicordi`: il luogo più recente con i metri; PORTAMI LÌ accende freccia e metri nella scheda (bussola accesa solo con la guida; FERMA la spegne); SALVA QUI salva il posto dove si trova (`luogo_salva`, col nome della via).
+- Non in questa build: il Trainer senza omino (aspetta la scelta del signore tra due grafiche).

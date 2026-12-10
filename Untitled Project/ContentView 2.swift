@@ -269,6 +269,7 @@ struct ContentView: View {
                 Regia.condivisa.vai = { strada in regiaVai(strada) }                        // e le muove
                 MiniSezioni.chiedi = { frase in chiedi(frase) }                              // 14.0 (33): le domande dai tasti della 3V
                 MiniSezioni.chiediDiario = { domanda in jarvis.chiediDiario(domanda) }       // 14.0 (36): il Diario dalla 3V, senza chiuderlo
+                MiniSezioni.annuncia = { [jarvis] frase, seguito in seguito ? jarvis.annunciaConSeguito(frase) : jarvis.annuncia(frase) }   // 14.0 (37): frasi fisse dei tasti della 3V
                 // 14 nov (il signore: «avvio l'Apple Watch e l'iPhone appoggiato, con JARVIS chiuso, fa il suono di avvio; a volte
                 // anche mentre ascolto le canzoni»): l'orologio, parlando con l'iPhone (parola d'ordine, MUSICA), sveglia l'app in
                 // sottofondo e iOS ne costruisce la schermata: partiva la sequenza d'avvio con la sua musica. Dietro, l'avvio aspetta:

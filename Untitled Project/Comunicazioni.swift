@@ -232,6 +232,7 @@ struct VistaMessaggi: View {
     @State private var esito: String?
     @State private var caricato = false
     @State private var giroBozza = 0
+    @State private var apertoTab: String?             // 14.0 (37): il messaggio toccato nella 3V (LEGGI · RISPONDI)
     @FocusState private var scrivendo: Bool
 
     var body: some View {
@@ -289,22 +290,55 @@ struct VistaMessaggi: View {
         .regia("Messaggi", stato: testoSchermo, azioni: azioniRegia)     // 12.0 (10): la regia
         // 14.0 (33): la scheda nella 3V (come la pagina di prova): gli ultimi ricevuti; un tocco e risponde a voce (JARVIS chiede cosa
         // scrivere, poi «lo mando?» come sempre)
+        // 14.0 (37) (il signore, 10 dic: «dargli una logica, fargli fare qualcosa»): un tocco su un messaggio mostra LEGGI (JARVIS lo
+        // legge, senza cervello) e RISPONDI (la risposta dettata a JARVIS); con la bozza pronta INVIA · ANNULLA qui, senza aprire Messaggi
         .schedaTab("Messaggi", perLaTab) { id in
-            guard let v = ricevuti.first(where: { $0.id.uuidString == id }) else { return nil }
-            MiniSezioni.chiedi?("Jarvis, voglio rispondere a \(v.nome): chiedimi cosa scrivere, poi mandalo.")
-            return "Mi detti la risposta per \(v.nome)…"
+            switch id {
+            case "leggi":
+                guard let v = ricevuti.first(where: { $0.id.uuidString == apertoTab }) else { return nil }
+                Suoni.tocco()
+                MiniSezioni.annuncia?("\(v.nome) scrive: \(v.testo ?? "")", false)
+                return nil
+            case "rispondi":
+                guard let v = ricevuti.first(where: { $0.id.uuidString == apertoTab }) else { return nil }
+                MiniSezioni.chiedi?("Jarvis, voglio rispondere a \(v.nome): chiedimi cosa scrivere, poi mandalo.")
+                return "Mi detti la risposta per \(v.nome)…"
+            case "invia":
+                guard let s = scelto, numeroScelto != nil, !testo.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty else { return nil }
+                let c = canale
+                invia()
+                apertoTab = nil
+                return c == .imessage ? "Inviato a \(s.nome)" : "WhatsApp è aperto col messaggio per \(s.nome): tocchi Invia"
+            case "annulla":
+                testo = ""
+                return "Annullato"
+            default:
+                guard ricevuti.contains(where: { $0.id.uuidString == id }) else { return nil }
+                Suoni.tocco()
+                apertoTab = apertoTab == id ? nil : id
+                return nil
+            }
         }
     }
 
     private var perLaTab: MiniSezioni.Dati {
         let n = ricevuti.count
         let grande: String = n == 0 ? "Nessun messaggio" : (n == 1 ? "1 messaggio" : "\(n) messaggi")
-        let piccole: [String] = n == 0 ? [] : ["Un tocco e risponde a voce"]
+        let piccole: [String] = n == 0 ? [] : ["Un tocco: LEGGI o RISPONDI qui"]
         let voci: [MiniSezioni.Voce] = ricevuti.prefix(3).map { v in
             let quando: String = v.quando.formatted(.relative(presentation: .numeric, unitsStyle: .abbreviated))
             return MiniSezioni.Voce(id: v.id.uuidString, testo: "\(v.nome): \(v.testo ?? "")", coda: quando)
         }
-        return MiniSezioni.Dati(grande: grande, piccole: piccole, voci: voci)
+        let bozza = testo.trimmingCharacters(in: .whitespacesAndNewlines)
+        if let s = scelto, numeroScelto != nil, !bozza.isEmpty {
+            return MiniSezioni.Dati(grande: grande, piccole: piccole, voci: voci,
+                                    tasti: [MiniSezioni.Tasto(id: "invia", testo: "INVIA", frasi: ["invia", "mandalo"]),
+                                            MiniSezioni.Tasto(id: "annulla", testo: "ANNULLA", frasi: ["annulla il messaggio"])],
+                                    nota: "Per \(s.nome): «\(bozza)»")
+        }
+        let tasti: [MiniSezioni.Tasto] = apertoTab == nil ? [] : [MiniSezioni.Tasto(id: "leggi", testo: "LEGGI", frasi: ["leggimelo", "leggi il messaggio"]),
+                                                                   MiniSezioni.Tasto(id: "rispondi", testo: "RISPONDI", frasi: ["rispondi", "rispondigli", "rispondile"])]
+        return MiniSezioni.Dati(grande: grande, piccole: piccole, voci: voci, tasti: tasti)
     }
 
     // MARK: 12.0 (10) · La regia

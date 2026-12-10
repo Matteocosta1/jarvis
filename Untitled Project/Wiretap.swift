@@ -383,6 +383,8 @@ struct VistaWiretap: View {
     @State private var chiediSalva = false
     @State private var nomeSalva = ""
     @State private var salvando = false
+    /// 14.0 (37): fermata dalla 3V con del testo: la scheda chiede se salvarla nell'Archivio.
+    @State private var chiedeArchivio = false
 
     @StateObject private var w = Wiretap()
     @State private var copiato = false
@@ -537,10 +539,41 @@ struct VistaWiretap: View {
         }
         .onDisappear { chiusa = true; w.ferma(); IsolaJarvis.fineRec(); IsolaJarvis.rec = nil; WiretapAperto.lascia(ObjectIdentifier(w)) }
         // 14.0 (33): la scheda nella 3V (come la pagina di prova): REC/STOP come il tasto di qui, le ultime frasi trascritte
+        // 14.0 (37) (il signore, 10 dic: «registra ma non salva niente… JARVIS ti dice: vuoi salvare nell'archivio?»): fermata con del
+        // testo, JARVIS chiede e la scheda mostra SALVA · RIASSUMI · SCARTA
         .schedaTab("Wiretap", perLaTab) { id in
-            guard id == "rec" else { return nil }
-            if w.attivo { w.ferma() } else { await w.avvia() }
-            return nil
+            switch id {
+            case "rec":
+                if w.attivo {
+                    w.ferma()
+                    if !w.testo.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty {
+                        chiedeArchivio = true
+                        MiniSezioni.annuncia?("La salvo nell'Archivio, Sir?", true)
+                    }
+                } else {
+                    chiedeArchivio = false
+                    await w.avvia()
+                }
+                return nil
+            case "salva":
+                let testo = VistaWiretap.documento(w), nome = VistaWiretap.nomePredefinito(w)
+                if let errore = await VistaWiretap.salvaInArchivio(testo, nome: nome) { return "Non salvata: \(errore)" }
+                chiedeArchivio = false
+                w.cancella()
+                Suoni.schedaPronta()
+                return "Salvata nell'Archivio › Wiretap"
+            case "riassumi":
+                let testo = w.testo.trimmingCharacters(in: .whitespacesAndNewlines)
+                guard !testo.isEmpty else { return nil }
+                MiniSezioni.chiedi?("Riassumimi in poche righe questa registrazione del Wiretap (chi ha detto cosa, cosa c'è da fare):\n\n\(testo.prefix(6000))")
+                return "JARVIS la riassume a voce"
+            case "scarta":
+                chiedeArchivio = false
+                w.cancella()
+                return "Scartata"
+            default:
+                return nil
+            }
         }
         .onChange(of: dietro, initial: true) { _, d in w.dietro = d }
         // 26 ott sera: REC nella Dynamic Island. Fuori dall'app la registrazione continua e l'isola mostra il tempo, Pausa e Stop;
@@ -561,8 +594,13 @@ extension VistaWiretap {
         return MiniSezioni.Dati(grande: w.attivo ? (w.inPausa ? "IN PAUSA \(tempo)" : "REC \(tempo)") : (w.confermato.isEmpty ? "Pronto" : "Fermo \(tempo)"),
                                 piccole: ["Trascrive la stanza · l'audio non si salva"],
                                 voci: righe.enumerated().map { MiniSezioni.Voce(id: "riga\($0.offset)", testo: $0.element) },
-                                tasti: [MiniSezioni.Tasto(id: "rec", testo: w.attivo ? "STOP" : "REC", acceso: w.attivo, rosso: true,
-                                                          frasi: w.attivo ? [] : ["registra", "rec", "avvia la registrazione", "inizia a registrare", "registra la stanza"])])
+                                tasti: chiedeArchivio && !w.attivo && !w.testo.isEmpty
+                                    ? [MiniSezioni.Tasto(id: "salva", testo: "SALVA", frasi: ["salvala", "salva nell archivio", "si salvala"]),
+                                       MiniSezioni.Tasto(id: "riassumi", testo: "RIASSUMI", frasi: ["riassumi", "fammi il riassunto"]),
+                                       MiniSezioni.Tasto(id: "scarta", testo: "SCARTA", frasi: ["scartala", "buttala"])]
+                                    : [MiniSezioni.Tasto(id: "rec", testo: w.attivo ? "STOP" : "REC", acceso: w.attivo, rosso: true,
+                                                         frasi: w.attivo ? [] : ["registra", "rec", "avvia la registrazione", "inizia a registrare", "registra la stanza"])],
+                                nota: chiedeArchivio && !w.attivo && !w.testo.isEmpty ? "JARVIS: «La salvo nell'Archivio?»" : nil)
     }
 
     fileprivate func chiediChiusura() {

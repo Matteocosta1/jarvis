@@ -117,6 +117,7 @@ struct StratoFilo: View {
         .fullScreenCover(item: $filo.visore) { v in
             VistaImmagini(immagini: v.lista.map(\.immagine), iniziale: v.da)      // 14.0 (23): anche le immagini del web
         }
+        .overlay { LettorePosta() }                                      // 14.0 (37): la mail della 3V, sopra la tab alta
     }
 }
 
