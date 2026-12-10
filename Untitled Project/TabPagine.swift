@@ -1266,7 +1266,10 @@ private struct LibroPagine: View {
             let ms = max(1, Date().timeIntervalSince(partito ?? Date()) * 1000)
             // 13.9 (22) (il signore, 06:40: «ovunque, anche sulle carte»): basta uno swipe normale e deciso verso sinistra (40 punti,
             // 0,35 punti al millisecondo dall'appoggio, o lasciato andare a 500 punti al secondo); il dito lento le fa scorrere
-            if dx < -40, -dx > dy * 1.8, -dx / ms > 0.35 || v.velocity.width < -500 {
+            // 14.0 (44) (il signore, 10 dic 10:19, «concordo»: girando veloce il cover flow la tab si chiudeva): come Apple, sulle carte
+            // il colpo veloce fa girare le carte; chiude la tab solo se le carte erano già finite da quel lato (l'ultima al centro)
+            let allaFine = off0 >= Double(n - 1) - 0.01
+            if allaFine, dx < -40, -dx > dy * 1.8, -dx / ms > 0.35 || v.velocity.width < -500 {
                 p.chiudi(muto: false)
                 return
             }
