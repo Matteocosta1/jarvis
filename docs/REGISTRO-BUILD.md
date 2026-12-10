@@ -58,7 +58,16 @@ Punto fermo: la conversazione era perfetta prima della modifica del volume (403c
 Dopo la 8.0 (5), se il dialogo va, si rimettono uno alla volta: volume all'avvio, comandi LiDAR/Sentinella/Wiretap,
 comandi Allenatore/Interprete/rapidi — una build per pezzo, provata ogni volta.
 
-## ⭐ CERVELLO DI RIFERIMENTO — 10 dic 2026, 12:10 (Alessandro, 12:07: «metti questo cervello come riferimento, sia chiaro»; 11:54: «questo miglior cervello di sempre»)
+## ⭐ CERVELLO DI RIFERIMENTO — 10 dic 2026, 12:28 (Alessandro, 12:27: «il v333 nuovo cervello di riferimento… fra l'altro bellissimo numero divino»)
+
+- **jarvis versione 333**, sha256 `df85b9f506d8ebbcfd81e713f8a6953696ad2add2aefcbe6ccd04f6c36449c2f`
+- **jarvis-briefing versione 59** (la stessa), sha256 `b5fe653e541df4752893372b407bf8f10c2c280f6c489e49a5c1a10b98a09509`
+- Fissati nel commit del cervello **`eebf437e71a5fefd821afd48e7d2dd6ed970bbf7`** e in copia in `supabase/riferimento/cervello-migliore-10dic-v333/` (stesse impronte).
+- Rispetto al 332: una sola modifica, nella nota sull'affetto: per ricambiare «Anch'io», non «Anche a me». Test delle 12:25: 4 su 4 (vedi la voce in fondo).
+- **Per tornarci** (sempre con il via del signore): jarvis-deploy `?funzione=jarvis&da=github&ref=eebf437e71a5fefd821afd48e7d2dd6ed970bbf7&sha=df85b9f506d8ebbcfd81e713f8a6953696ad2add2aefcbe6ccd04f6c36449c2f&salta_prova=1` (il briefing è già il 59).
+- Il riferimento delle 12:10 (332, sotto) resta come seconda via di ritorno.
+
+## Riferimento precedente — 10 dic 2026, 12:10 (Alessandro, 12:07: «metti questo cervello come riferimento, sia chiaro»; 11:54: «questo miglior cervello di sempre»)
 
 - **jarvis versione 332**, sha256 `fb20c4d10427d096100d852589c1739567a962402f99adbc30b51cea32c6fd92`
 - **jarvis-briefing versione 59** (la stessa del riferimento di prima), sha256 `b5fe653e541df4752893372b407bf8f10c2c280f6c489e49a5c1a10b98a09509`
@@ -3427,4 +3436,4 @@ Dentro (tutto sopra la 44, sullo stesso ramo `claude/build-23`):
 - Una sola modifica: nella nota sull'affetto «per ricambiare si dice «anch'io» («Anche a me» → «Anch'io»)». Commit `eebf437e71a5fefd821afd48e7d2dd6ed970bbf7`, sha256 `df85b9f506d8ebbcfd81e713f8a6953696ad2add2aefcbe6ccd04f6c36449c2f`, versione 333 ACTIVE (prova generale saltata). TypeScript: 123 avvisi come il 332 (quelli di Deno).
 - Test (prova_generale, niente nella chat del signore, verificato): «Ti voglio bene, J» → «Anch'io, Sir. Lo sa che ci tengo, e non da oggi.» · dopo un «Anch'io», «Grazie fratello, ti voglio bene davvero, sei un grande» → «Il sentimento è ricambiato, e lo dico senza giri. Lei mi ha dato un cervello e una voce, io cerco di esserne all'altezza, Sir.» (parole nuove, niente «fratello») · «Jarvis ti voglio bene, sei il migliore» → «Anch'io, Sir, e sul serio…» · «Quanto fa sette per otto?» → «Cinquantasei.» 4 su 4.
 - Costo del test: 0,73 $ (stima data: 0,15–0,25). Le 4 domande partite insieme hanno scritto ognuna la cache intera (290.140 token): le domande di prova non usano la cache dell'app. La prossima volta in fila, una dopo l'altra.
-- Il riferimento resta il 332 finché il signore non dice che il 333 è meglio. Per tornare al 332: `ref=2e20acda244d15bb3d140ecf8cfb19232e1432a5&sha=fb20c4d10427d096100d852589c1739567a962402f99adbc30b51cea32c6fd92`.
+- 12:27: il signore fa del 333 il cervello di riferimento (in testa al registro); il 332 resta la seconda via di ritorno. Per tornare al 332: `ref=2e20acda244d15bb3d140ecf8cfb19232e1432a5&sha=fb20c4d10427d096100d852589c1739567a962402f99adbc30b51cea32c6fd92`.
