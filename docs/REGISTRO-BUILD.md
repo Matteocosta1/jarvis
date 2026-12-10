@@ -3322,3 +3322,10 @@ Regola: il tocco sull'ologramma apre la sezione (e la toglie dalla tab alta); tu
 ## 10 dic, 07:05 · 14.0 (38) · TRAINER SENZA OMINO (il signore 07:02: «b», la sagoma olografica come la persona di Vitals)
 - La miniatura del Trainer (`Miniatura-trainer`, la carta della tab bassa e, ritagliata, l'ologramma della scheda nella tab alta): via l'omino a bastoncini; al suo posto la sagoma olografica del corpo (vetro ciano più chiaro sui bordi, sezioni orizzontali come una scansione, contorno di luce, riga di scansione sul petto, due anelli di base ai piedi). Stessa immagine nella pagina di prova (`mini/trainer.jpg`, `olo/trainer.jpg`, versione 1796882614-8989).
 - Nient'altro: codice uguale alla 37. Commit d6280e5, Compila run 48484310907 VERDE: 0 errori, 0 warning (gratis).
+
+## 10 dic, 08:25 · 15.0 · IL PIANO (il signore 05:33 e 08:19: «la 15 compila HTML, fatture, documenti, PDF, codice Swift, tutto creativo, e più iniziative»; trasparenze: «lascia stare», restano come sono)
+Un pezzo alla volta, ognuno: pagina di prova → cervello e app → test preciso → analisi → pezzo dopo. Costi detti prima di ogni prova a pagamento.
+1. **DOCUMENTI** (mockup già approvato il 1 dic: https://claude.ai/artifact/13aQWbKeC83CofJEZuyN8U): ritenuta d'acconto, prestazione occasionale, fattura (copia di cortesia: la fattura valida è l'XML dello SdI). Dati chiesti volta per volta, mai salvati. Il cervello riconosce e raccoglie i dati (modello economico) e manda l'azione «documento»; i conti li fa l'app; PDF fatto sul telefono; anteprima a pagina piena (Modifica · Invia); menu di iOS; salvataggio in Archivio › Documenti.
+2. **PAGINE HTML**: «fammi una pagina / una locandina / un preventivo»: il cervello scrive l'HTML, l'app lo mostra in un ologramma, lo salva in Archivio › Pagine, lo condivide o lo fa PDF.
+3. **CODICE**: script e codice (anche Swift) scritti dal cervello, mostrati con copia e condividi, salvati in Archivio › Codice (sull'iPhone il codice non si esegue: limite di Apple).
+4. **INIZIATIVE** «alla Tony»: il sistema dinamico (issue 19, «una entra, una esce» per importanza) con tipi nuovi.
