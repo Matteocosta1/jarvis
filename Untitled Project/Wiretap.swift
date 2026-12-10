@@ -552,7 +552,9 @@ struct VistaWiretap: View {
                     }
                 } else {
                     chiedeArchivio = false
-                    await w.avvia()
+                    // 14.0 (41) (il signore, 08:44: «4 minuti che registravo» e STOP non fermava): l'avvio non tiene occupata la
+                    // scheda (prima il tocco restava «in corso» e STOP veniva ignorato)
+                    Task { await w.avvia() }
                 }
                 return nil
             case "salva":

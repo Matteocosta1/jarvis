@@ -444,7 +444,7 @@ struct StratoSezioniVista<Vista: View>: View {
         let web = v.sezione.paginaWeb
         // 14.0 (36): mentre le pagine si muovono (PILA, tirata, bordi, aggancio) il contenuto delle sezioni non si ricalcola a ogni
         // fotogramma: si muovono le pagine, non si rifà quello che c'è dentro (con tutte le sezioni aperte era il peso della PILA)
-        ContenutoPagina(chiave: v.id, fermo: naviga.modo != .normale, contenuto: vista(v))
+        ContenutoPagina(chiave: v.id, fermo: naviga.modo != .normale && naviga.modo != .bordo, contenuto: vista(v))
                 .equatable()
                 // 8 nov notte (il signore, video 21:57: «stacco e discrepanza sui colori… deve sembrare un'unica scheda»): niente più
                 // «cappello» sopra la pagina (uno sfondo in più, con i quadretti sfasati e il chiarore che ripartiva sotto l'ora). Lo
@@ -455,7 +455,10 @@ struct StratoSezioniVista<Vista: View>: View {
                 // dietro: fotocamera e microfono in pausa. 14.0 (36) (il video delle 04:55: nella PILA 25-35 fotogrammi al secondo e il
                 // telefono che scalda): con le pagine olografiche ferme anche quella che era davanti si mette in pausa (fotocamera,
                 // scena 3D, animazioni), come le app nell'App Switcher di iOS; scelta, riparte
-                .environment(\.sezioneDietro, pila.davanti != v.id || naviga.modo == .sfoglio)
+                // 14.0 (41) (il signore, 08:42: «la rotazione fa il saltino, si carica 2 volte»): nello swipe dai bordi la pagina che
+                // entra è già viva (prima ripartiva solo all'arrivo: la fotocamera, le animazioni e il caricamento ripartivano lì)
+                .environment(\.sezioneDietro, (pila.davanti != v.id && !(naviga.modo == .bordo && naviga.verso.flatMap { $0 } == v.id))
+                                               || naviga.modo == .sfoglio)
                 .environment(\.jarvisCoperto, false)
                 .environment(\.materiaOlo, naviga.materia == v.id)        // le pagine web si materializzano anche dentro (OloWeb)
                 .overlay { if naviga.materia == v.id { MaterializzaOlo(web: web) { if naviga.materia == v.id { naviga.materia = nil } } } }
