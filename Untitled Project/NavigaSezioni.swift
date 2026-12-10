@@ -941,7 +941,9 @@ struct StratoSezioniVista<Vista: View>: View {
         let centro = misurato == .zero ? CGPoint(x: larghezza / 2, y: altezza * 0.485) : misurato   // non ancora misurato: il suo posto
         let verso = CGPoint(x: centro.x - r.midX, y: centro.y - r.midY)
         let scalaReattore = max(0.08, min(0.25, naviga.diametroReattore * 0.5 / r.height))
-        let volo = Volo.crea(da: base, velocita: velocita, scala: scala, verso: verso, scalaFinale: scalaReattore, ritardo: fra)
+        // 14.0 (45) · LANCIO B: il ritardo del suono sull'orologio dell'animazione (1,7 volte più veloce)
+        let volo = Volo.crea(da: base, velocita: velocita, scala: scala, verso: verso, scalaFinale: scalaReattore,
+                             ritardo: fra * TempiAggancio.velocita)
         var subito = Transaction(); subito.disablesAnimations = true
         withTransaction(subito) {
             naviga.volo = volo
@@ -953,14 +955,16 @@ struct StratoSezioniVista<Vista: View>: View {
         }
         tiro.lancia(volo, olo: olo)
         Task { @MainActor in
-            try? await Task.sleep(for: .milliseconds(Int((fra + TempiAggancio.fase) * 1000)))
+            try? await Task.sleep(for: .milliseconds(Int((fra + TempiAggancio.fase / TempiAggancio.velocita) * 1000)))
             var senza = Transaction(); senza.disablesAnimations = true
             withTransaction(senza) {
                 portaDavanti(nil)                                         // la sezione va dietro (viva), davanti JARVIS
                 naviga.dopoAggancio = true
             }
-            // la luce si spegne a 1,1 s dal dito alzato (TempiAggancio.fine); 20 ms dopo si torna al modo normale
-            try? await Task.sleep(for: .milliseconds(Int((TempiAggancio.fine - TempiAggancio.fase - fra) * 1000) + 20))
+            // la luce si spegne a 0,65 s dal dito alzato (TempiAggancio.fine sull'orologio 1,7 volte più veloce); 20 ms dopo si torna
+            // al modo normale
+            let resto = (TempiAggancio.fine - TempiAggancio.fase) / TempiAggancio.velocita - fra
+            try? await Task.sleep(for: .milliseconds(Int(resto * 1000) + 20))
             guard naviga.modo == .aggancio, naviga.agganciata == id else { return }
             withTransaction(senza) {
                 naviga.modo = .normale
@@ -1052,6 +1056,11 @@ struct StratoSezioniVista<Vista: View>: View {
 /// e 1,002 s). Due orologi, come nel mockup: dal dito alzato (`tau`, quello dei fotogrammi) e dal suono (`t = tau − ritardo`: aggancio,
 /// lampo, battiti). L'animazione anticipa i colpi di 10–20 ms: l'occhio la sente insieme al suono. Solo calcoli: senza attore.
 nonisolated enum TempiAggancio {
+    /// 14.0 (45) · LANCIO B (il signore, 10 dic 11:27, dalla pagina «JARVIS · Lancio»: «scelgo il B»): tutto 1,7 volte più veloce,
+    /// il suono compreso («sparisce-lampo», stessa nota). I tempi qui sotto sono quelli dell'animazione (l'orologio del mockup);
+    /// quelli veri sono divisi per `velocita`: nel reattore a 0,26 s dal suono, tutto spento a 0,65 s dal dito alzato (prima 0,44 e
+    /// 1,10). L'orologio del volo e della luce (TiroPagina, `tau`) corre già 1,7 volte più veloce.
+    static let velocita: Double = 1.7
     /// A 0,44 s dal suono la pagina arriva nel reattore, le staffe agganciano e il mirino scatta.
     static let fase: Double = 0.44
     /// Il lampo nel reattore: da 0,43, pieno a 0,45, spento a 0,60 (orologio del suono).
@@ -1130,12 +1139,14 @@ struct Volo {
     static func crea(da base: TiroPagina.Viva, velocita v: CGVector, scala vs: CGFloat, verso p1: CGPoint, scalaFinale s1: CGFloat,
                      ritardo: Double) -> Volo {
         let durata = TempiAggancio.fase + ritardo
+        // 14.0 (45) · LANCIO B: la pagina parte con la velocità del dito anche col volo più corto (le tangenti col tempo vero)
+        let vera = durata / TempiAggancio.velocita
         func tangente(_ d: CGFloat, _ m: CGFloat, _ piccolo: CGFloat) -> CGFloat {
             abs(d) < piccolo ? max(-piccolo * 3, min(piccolo * 3, m)) : d * max(-0.5, min(2.5, m / d))
         }
         return Volo(p0: CGPoint(x: base.x, y: base.y),
-                    m0: CGVector(dx: tangente(p1.x - base.x, v.dx * durata, 50), dy: tangente(p1.y - base.y, v.dy * durata, 50)),
-                    p1: p1, s0: base.scala, ms0: tangente(s1 - base.scala, vs * durata, 0.05), s1: s1,
+                    m0: CGVector(dx: tangente(p1.x - base.x, v.dx * vera, 50), dy: tangente(p1.y - base.y, v.dy * vera, 50)),
+                    p1: p1, s0: base.scala, ms0: tangente(s1 - base.scala, vs * vera, 0.05), s1: s1,
                     durata: durata, ritardo: ritardo)
     }
 
@@ -1415,12 +1426,13 @@ final class TiroPagina: NSObject, ObservableObject {
             // ORIGINE · AGGANCIO II: la pagina continua il lancio, si inclina (38° → 19° → 42°) e il laser la scioglie dal basso; il
             // tempo è quello in cui il fotogramma si vedrà, lo stesso per la pagina e per la luce
             guard let v = volo else { fase = .ferma; return }
-            let tau = max(0, l.targetTimestamp - t0Volo)
+            // 14.0 (45) · LANCIO B: l'orologio dell'animazione corre 1,7 volte più veloce del tempo vero
+            let vero = max(0, l.targetTimestamp - t0Volo), tau = vero * TempiAggancio.velocita
             if !voloPosato {
                 let k = min(tau, v.durata), st = v.stato(k)
                 var b = baseVolo
                 if voloOlo {                                           // a voce: diventa ologramma (curva che si posa piano)
-                    let q = 1 - pow(1 - min(1, tau / TiroPagina.entrataOlo), 3)
+                    let q = 1 - pow(1 - min(1, vero / TiroPagina.entrataOlo), 3)   // 0,15 s veri, come il mockup
                     b.raggio += (28 - b.raggio) * CGFloat(q)
                     b.tinta += (1 - b.tinta) * q
                     b.ombra += (0.45 - b.ombra) * q

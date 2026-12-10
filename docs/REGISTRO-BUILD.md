@@ -3390,3 +3390,10 @@ Un pezzo alla volta, ognuno: pagina di prova → cervello e app → test preciso
 - Fluidità: ogni pagina aperta porta sempre la maschera del laser (anche quando non taglia niente) e un ritaglio: con le pagine in movimento sono passaggi di disegno in più a ogni fotogramma. Senza misure vere non si tocca: proposta di misurare prima (fotogrammi di PILA, bordi, tirata e aggancio nel database) e poi correggere un pezzo alla volta.
 - Conflitti: le fasce delle tab a 30 punti sopra le sezioni (44) prendono anche i tocchi e gli scorrimenti: a destra nella metà alta di ogni sezione, a sinistra nella tasca in basso. Proposta: come il bordo di iOS, la fascia riconosce solo lo swipe e il tocco passa alla sezione.
 - Wiretap: «sì» a voce dopo «La salvo nell'Archivio, Sir?» oggi non salva (servono «salvala» / «salva nell'archivio»): proposto «sì / sì Sir / certo» = SALVA, «no» non cancella.
+
+## 10 dic, 11:30 · verso la 45: LANCIO B (il signore, 11:27: «chiaramente il B… è molto tecnologico, spacca, scelgo il B»)
+- App: `TempiAggancio.velocita = 1.7`. L'orologio del volo e della luce (TiroPagina, `tau`) corre 1,7 volte più veloce; i tempi dell'animazione restano quelli del mockup. Nel reattore a 0,26 s dal suono, tutto spento a 0,65 s (prima 0,44 e 1,10).
+- Il ritardo del suono passa sull'orologio dell'animazione (×1,7). Le attese del contenitore sono divise per 1,7. Le tangenti del volo usano il tempo vero, così la pagina parte con la velocità del dito. L'ologramma a voce entra sempre in 0,15 s veri.
+- Suono: `sparisce-lampo.m4a`, lo stesso «sparisce» 1,7 volte più veloce alla stessa nota (colpi a 0,274 e 0,589 s); «sparisce.m4a» resta nel progetto. Per tornare indietro: `velocita = 1` e il suono «sparisce».
+- Mark XIV (versione 1796898589-022a): lancio ORIGINE · AGGANCIO II come l'app (prima era il vecchio AGGANCIO «mix») e B con lo stesso suono. Provato qui: la luce si spegne a 0,63 s, nessun errore.
+- Non ancora una build: aspetta le altre risposte (Wiretap «sì», misura della fluidità, fasce delle tab).

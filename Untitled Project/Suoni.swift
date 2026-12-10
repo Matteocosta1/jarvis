@@ -181,7 +181,7 @@ enum Suoni {
     /// Prepara i lettori (all'apertura del contenitore delle sezioni), così il primo gesto non aspetta.
     static func preparaPagine() {
         // 8 nov notte: anche i suoni dell'apertura delle sezioni (vedi schedaApre)
-        for n in ["sparisce", "caricaolo", "scelta", "scheda", "schedapronta", "apertura", "aperturacamera", "filo", "filovia"] { _ = pronti(n) }
+        for n in ["sparisce-lampo", "caricaolo", "scelta", "scheda", "schedapronta", "apertura", "aperturacamera", "filo", "filovia"] { _ = pronti(n) }
     }
 
     /// Le pagine olografiche delle sezioni aperte compaiono. File: «caricaolo» (vadim «holographic interface menu opening»).
@@ -198,9 +198,11 @@ enum Suoni {
     private static var lettoreOlo: AVAudioPlayer?
 
     /// AGGANCIO: la sezione vola nel reattore. File: «sparisce» (vadim «hologram menu appear»; colpi a 0,466 e 1,002 s).
-    /// Restituisce fra quanti secondi si sente (l'aggancio cade 0,44 s dopo).
+    /// 14.0 (45) (il signore, 10 dic 11:27: «chiaramente il B… è molto tecnologico, spacca»): «sparisce-lampo», lo stesso suono 1,7
+    /// volte più veloce alla stessa nota (TempiAggancio.velocita; colpi a 0,274 e 0,589 s). «sparisce» resta nel progetto.
+    /// Restituisce fra quanti secondi si sente (l'aggancio cade 0,26 s dopo).
     @discardableResult static func sparisce() -> TimeInterval {
-        suonaPronto("sparisce", volume: 1.0).0
+        suonaPronto("sparisce-lampo", volume: 1.0).0
     }
 
     /// Scelta una pagina dalle pagine olografiche (solo le sezioni senza fotocamera: quelle con la fotocamera hanno il loro suono).
