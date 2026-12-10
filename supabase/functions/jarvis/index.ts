@@ -4546,9 +4546,16 @@ async function filoAperto(): Promise<string> {
 /// v159: una lettura sola per turno (prima erano due, una in fila prima di Claude), che porta anche i fatti su di lui già citati
 /// oggi in qualunque conversazione (dialogo delle 10:55: «la notte in bianco» ridetta in una conversazione nuova).
 /// Nella prova generale niente giornata vera: le prove devono dare sempre lo stesso risultato.
-type UltimeRisposte = { registri: string[]; risata: boolean; fattiOggi: string[] };
+type UltimeRisposte = { registri: string[]; risata: boolean; fattiOggi: string[]; vizio: number[] };
 async function ultimeRisposte(prova = false): Promise<UltimeRisposte> {
-  if (prova) return { registri: [], risata: false, fattiOggi: [] };
+  if (prova) return { registri: [], risata: false, fattiOggi: [], vizio: [] };
+  // 331: le parole-vizio negli ultimi 3 giorni, in tutte le conversazioni (in parallelo, e se non risponde resta il conto della chat)
+  const vizio = (async () => {
+    const { data } = await db.from("jarvis_giornata").select("jarvis").neq("dispositivo", "mac")
+      .gte("creato", new Date(Date.now() - 3 * 86400_000).toISOString()).order("creato", { ascending: false }).limit(400);
+    const testi: string[] = (data ?? []).map((r: any) => String(r.jarvis ?? "").replace(/\[[a-z][a-z \-]{0,23}\]\s*/gi, ""));
+    return PAROLE_VIZIO.map((v) => testi.filter((t) => v.re.test(t)).length);
+  })().catch(() => [] as number[]);
   try {
     const venti = Date.now() - 20 * 60_000;
     const da = Math.min(venti, mezzanotteRoma().getTime());
@@ -4558,8 +4565,8 @@ async function ultimeRisposte(prova = false): Promise<UltimeRisposte> {
     const righe = tutte.filter((r) => Date.parse(r.creato) >= venti).slice(0, 3).reverse().map((r) => String(r.jarvis ?? ""));
     const giaRicordati = await impegniGiaRicordati().catch(() => [] as string[]);   // v223
     const fattiOggi = [...giaRicordati, ...new Set(tutte.flatMap((r) => [...String(r.jarvis ?? "").matchAll(FATTI_SU_DI_LUI)].map((m) => citato(m[0]))))].slice(0, 6);
-    return { registri: righe.map((t) => registroDi(t) ?? "base"), risata: RISATA.test(righe.at(-1) ?? ""), fattiOggi };
-  } catch { return { registri: [], risata: false, fattiOggi: [] }; }
+    return { registri: righe.map((t) => registroDi(t) ?? "base"), risata: RISATA.test(righe.at(-1) ?? ""), fattiOggi, vizio: await vizio };
+  } catch { return { registri: [], risata: false, fattiOggi: [], vizio: await vizio }; }
 }
 const RISATA = /\[(laughs|chuckles|laughs softly)\]/i;
 /// v223 (2 dic, test delle 10:25: «Vado a fare due passi» → «Se passa vicino a Dolly Noire, la consegna è nel pomeriggio», dopo
@@ -4644,8 +4651,16 @@ const TU_A_LUI = /(^|[^\p{L}'])(ti|tu|tuo|tua|tuoi|tue|hai|vuoi|puoi|dimmi|dimme
 const AFFETTO = /\b(?:fratello|fratè|bro|ti voglio bene|vi voglio bene|ti adoro|amico mio)\b/i;
 const FRATELLO_A_LUI = /(?<!\b(?:suo|sua|mio|tuo|il|un|del|di|al|dal|col|nel|che|come)\s)\b(fratello|fratè|bro)\b(?!\s+(?:di|del|della|dello|dei)\b)/iu;
 const SOLO_LA_SUA_PARTE = /\b(?:sento|conosco|ascolto|ho sentito|sentito)\s+(?:solo|soltanto)\s+(?:la sua|una)\s+(?:metà|parte|campana|versione)|\b(?:una|la sua)\s+(?:campana|parte|versione|metà)\s+(?:sola|soltanto)\b|\bsolo la sua (?:metà|versione|campana)\b/i;
-const PAROLE_VIZIO: [string, RegExp][] = [
-  ["pesa", /(?<![\p{L}])(?:pes(?:a|ano|are|i|o|ante|anti|ato|ava|avano|erà|eranno))(?![\p{L}])/iu],
+/// 331 (10 dic, il signore: «togliere o mettere veramente di rado»): le parole-vizio si contano anche negli ultimi 3 giorni di
+/// giornata, in tutte le conversazioni, così dopo «svuota la chat» o il giorno dopo la nota resta. Ognuna con la sua nota.
+const volteRisposte = (n: number) => n === 1 ? "una risposta" : `${n} risposte`;
+const PAROLE_VIZIO: { re: RegExp; nota: (n: number) => string }[] = [
+  { re: /(?<![\p{L}])(?:pes(?:a|ano|are|i|o|ante|anti|ato|ava|avano|erà|eranno))(?![\p{L}])/iu,
+    nota: (n) => `«pesa» (e le parole della sua famiglia) l'hai già usato in ${volteRisposte(n)} di recente: per dire che una cosa è difficile o fa soffrire trova ogni volta parole tue, semplici e diverse` },
+  { re: /(?<!(?<![\p{L}])(?:lo|la|li|le|ne|io|glielo|gliela)\s)(?<![\p{L}])pubblico(?![\p{L}])/iu,
+    nota: (n) => `«pubblico» l'hai già usato in ${volteRisposte(n)} di recente: quando scherzi, scherza su di te, con un'immagine sempre nuova` },
+  { re: /(?<![\p{L}])(?:a quest['’]ora|(?:l['’]una|le (?:due|tre|quattro|cinque|sei|[2-6])|alle (?:una|due|tre|quattro|cinque|sei|[1-6]))(?: e (?:mezza|un quarto|tre quarti|\p{L}+))? (?:di notte|del mattino)|notte fonda|ore piccole|è (?:molto |già |davvero |parecchio )?tardi)(?![\p{L}])/iu,
+    nota: (n) => `l'ora della notte l'hai già nominata in ${volteRisposte(n)} di recente: l'ora la dici solo quando cambia qualcosa di concreto, come un impegno o una sveglia` },
 ];
 async function giaDetto(storia: any[], letteGia: Promise<UltimeRisposte>): Promise<string> {
   const tutte = storia.filter((m) => m.role === "assistant" && typeof m.content === "string").map((m) => String(m.content));
@@ -4686,7 +4701,7 @@ async function giaDetto(storia: any[], letteGia: Promise<UltimeRisposte>): Promi
   // 283 (6 dic, il signore: «anche quando dice spesso "pesa" cerchiamo di cambiarlo»): «pesa» e la sua famiglia in 11 risposte su 145
   // oggi (i giorni prima 1–6), quasi sempre per dire che una cosa è difficile. Le parole-immagine che diventano un vizio stanno qui:
   // se ne entra una nuova, si aggiunge a questa lista.
-  const paroleVizio = PAROLE_VIZIO.map(([parola, re]) => [parola, tutte.slice(-16).filter((t) => re.test(senzaToni(t))).length] as [string, number])
+  const paroleVizio = PAROLE_VIZIO.map((v, k) => [v, Math.max(tutte.slice(-16).filter((t) => v.re.test(senzaToni(t))).length, lette.vizio[k] ?? 0)] as const)
     .filter(([, n]) => n > 0);
   // 277: la nota della correzione come nel 264 (il conto della «metà» del 271 tolto)
   const ultimaSua = [...storia].reverse().find((m) => m.role === "user");
@@ -4718,7 +4733,7 @@ async function giaDetto(storia: any[], letteGia: Promise<UltimeRisposte>): Promi
     battute.length ? `battute già fatte di recente, da non rifare in nessuna forma (nemmeno variate o in chiusura): ${battute.join(" · ")}` : "",
     consigli.length ? `consigli già dati oggi, da non ridare in nessuna forma (nemmeno in chiusura) se non te lo chiede lui: ${consigli.join(" · ")}` : "",
     corregge ? "adesso ti sta correggendo o è seccato con te: rispondi calmo e naturale, con poche parole, come una persona che ha capito; niente battute né risate, niente «ha ragione» né «me lo segno», niente regole nuove promesse su di te, niente spiegazioni del perché hai sbagliato, e non chiedergli di dirti l'errore o da dove ripartire" : "",
-    ...paroleVizio.map(([parola, n]) => `«${parola}» (e le parole della sua famiglia) l'hai già usato in ${n === 1 ? "una risposta" : `${n} risposte`} di recente: per dire che una cosa è difficile o fa soffrire trova ogni volta parole tue, semplici e diverse`),
+    ...paroleVizio.map(([v, n]) => v.nota(n)),
     haRagione ? `«ha ragione» l'hai già detto ${haRagione === 1 ? "una volta" : `${haRagione} volte`} di recente: non dirlo più` : "",
     toniUsati.length ? `registro delle ultime risposte: ${toniUsati.join(" → ")} (vale solo se il suo umore è ancora quello: se è cambiato, se ti corregge o è seccato, segui il suo tono di adesso, senza strascichi)` : "",
     conFratello ? "nelle ultime risposte l'hai chiamato «fratello»: lui si chiama «Sir», la parola fratello resta sua" : "",
