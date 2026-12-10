@@ -330,19 +330,19 @@ async function bancoDelTurno(frase: string, prima: BancoPrima | null, quando: Da
             ts_rank(to_tsvector('italian', m.fatto), p.tq) as lex, ${quali(bancoSql`m.fatto`)} as quali
        from ${T("memoria")} m, p
       where to_tsvector('italian', m.fatto) @@ p.tq and m.creata < ${q} and (m.scade is null or m.scade >= ${oggi}::date)
-      order by lex desc, sem desc, m.id desc limit 15)
+      order by lex desc limit 15)
     union all
     (select 'episodio', e.id, e.riassunto, null, e.fine, ${simDi(bancoSql`e.vettore_g`)}, ts_rank(to_tsvector('italian', e.riassunto), p.tq),
             ${quali(bancoSql`e.riassunto`)}
        from ${T("episodi")} e, p
       where to_tsvector('italian', e.riassunto) @@ p.tq and e.riservato is null and coalesce(e.banale, false) = false and e.fine < ${q}
-      order by 7 desc, 6 desc, e.id desc limit 8)
+      order by 7 desc limit 8)
     union all
     (select 'ricordo', r.id, r.testo, r.tipo, coalesce(r.quando, r.creato), ${simDi(bancoSql`r.vettore_g`)}, ts_rank(to_tsvector('italian', r.testo), p.tq),
             ${quali(bancoSql`r.testo`)}
        from ${T("ricordi")} r, p
       where to_tsvector('italian', r.testo) @@ p.tq and r.creato < ${q}
-      order by 7 desc, 6 desc, r.id desc limit 8)` : Promise.resolve([] as any[]);
+      order by 7 desc limit 8)` : Promise.resolve([] as any[]);
   // 3) recenza: i fatti degli ultimi due giorni (come la memoria recente di JARVIS) e 4) il tempo nominato dalla frase
   const perRecenza = bancoSql`
     select 'fatto' as tipo, m.id, m.fatto as testo, m.categoria, m.creata as data, ${simDi(bancoSql`m.vettore_g`)} as sem
@@ -407,11 +407,7 @@ async function bancoDelTurno(frase: string, prima: BancoPrima | null, quando: Da
   }
 
   // SELEZIONE a capacità limitata
-  // 10 dic: niente più pareggi decisi dal caso (prima decideva l'ordine in cui il database restituiva le righe: la stessa frase
-  // poteva dare ricordi diversi su JARVIS e sulla copia). Nella ricerca per parole, a pari parole vince il significato più vicino
-  // (è lei che dà la spinta delle parole: prima la prendeva a caso uno fra tanti pari); qui, a pari attivazione, il più recente.
-  const piuForte = (a: BancoCand, b: BancoCand) => b.att - a.att || b.data.getTime() - a.data.getTime() || b.id - a.id;
-  const tutti = [...cand.values()].filter((c) => !(c.tipo === "fatto" && idNucleo.has(c.id))).sort(piuForte);
+  const tutti = [...cand.values()].filter((c) => !(c.tipo === "fatto" && idNucleo.has(c.id))).sort((a, b) => b.att - a.att);
   const dentro = new Set<string>();
   const fatti: BancoCand[] = [], episodi: BancoCand[] = [];
   let carFatti = 0, carEpisodi = 0;
@@ -454,7 +450,7 @@ async function bancoDelTurno(frase: string, prima: BancoPrima | null, quando: Da
     entra(c);
   }
   // CONTIGUITÀ: i fatti nati insieme a un ricordo forte (stessi 3 minuti, stesso argomento) tornano con lui
-  const ancore = fatti.filter((c) => c.tipo === "fatto" && c.categoria !== "jarvis" && c.att >= BANCO_FORTE).sort(piuForte).slice(0, 3);
+  const ancore = fatti.filter((c) => c.tipo === "fatto" && c.categoria !== "jarvis" && c.att >= BANCO_FORTE).sort((a, b) => b.att - a.att).slice(0, 3);
   let legati = 0;
   if (ancore.length) {
     const vicini = await bancoSql`
@@ -463,7 +459,7 @@ async function bancoDelTurno(frase: string, prima: BancoPrima | null, quando: Da
           on m2.id <> a.id and abs(extract(epoch from (m2.creata - a.creata))) <= 180
        where a.id = any(${ancore.map((c) => c.id)}::bigint[]) and m2.creata < ${q} and (m2.scade is null or m2.scade >= ${oggi}::date)
          and m2.vettore_g is not null and a.vettore_g is not null and 1 - (m2.vettore_g <=> a.vettore_g) >= 0.72
-       order by sem desc, m2.creata desc, m2.id desc limit 6`;
+       limit 6`;
     for (const v of vicini) {
       if (idNucleo.has(Number(v.id)) || dentro.has(`fatto:${v.id}`)) continue;
       const anc = ancore.find((a) => a.id === Number(v.ancora));
