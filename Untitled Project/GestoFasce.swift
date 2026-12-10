@@ -1,0 +1,244 @@
+import Foundation
+import SwiftUI
+import UIKit
+import QuartzCore
+
+// MARK: - Le fasce delle tab
+
+/// 15.0 (1) · MARK XV (il signore, 10 dic 11:30: sì alla correzione delle fasce). Le due fasce invisibili che richiamano le tab (la 3V
+/// sul bordo destro, PAGINE sul bordo sinistro) restano dove sono e larghe 30 punti, sopra le sezioni come ha scelto il signore; ma
+/// ora, come il bordo di iOS, prendono solo lo swipe. Un tocco, lo scorrere in su e in giù e i tasti della sezione sotto passano come
+/// se la fascia non ci fosse. Nella 44 la fascia era una vista sopra la sezione e si prendeva anche i tocchi: l'ultimo centimetro a
+/// destra di una riga in alto, le iniziali dei contatti in basso a sinistra.
+/// Il riconoscitore sta sulla finestra, come quello di «su dal basso» (GestoBassoSezioni), e sente solo i tocchi che partono nella
+/// fascia. Sul Mac e con il trackpad dell'iPad, due dita sulla fascia fanno come prima.
+final class GestoFascia: NSObject, UIGestureRecognizerDelegate {
+    /// La 3V (bordo destro, swipe verso sinistra) e PAGINE (bordo sinistro, swipe verso destra).
+    static let filo = GestoFascia(verso: -1)
+    static let pagine = GestoFascia(verso: 1)
+
+    /// Dove sta la fascia (coordinate della finestra); vuota = non c'è.
+    var rett: CGRect = .zero
+    /// La fascia c'è ma è spenta (FILO da parte: menu SISTEMI o tendina PROTOCOLLI aperti).
+    var spenta = false
+    /// PAGINE: apre la tab bassa sulla pagina giusta (la mette la fascia, che sa quante pagine ci sono e qual è l'ultima).
+    var apri: (() -> Void)?
+
+    /// -1 verso sinistra, 1 verso destra.
+    let verso: CGFloat
+    private weak var finestra: UIWindow?
+    private var dito: UIPanGestureRecognizer?
+    private var trackpad: UIPanGestureRecognizer?
+    /// La 3V: lo swipe di adesso l'ha già richiamata (una volta sola per gesto).
+    private var fatto = false
+
+    init(verso: CGFloat) {
+        self.verso = verso
+    }
+
+    /// Sta aspettando la finestra (all'avvio può non esserci ancora): riprova fra mezzo secondo.
+    private var aspetta = false
+
+    func installa() {
+        guard dito == nil else { return }
+        guard let w = FasciaAlta.finestra else {
+            guard !aspetta else { return }
+            aspetta = true
+            Task { @MainActor [weak self] in
+                try? await Task.sleep(for: .milliseconds(500))
+                self?.aspetta = false
+                self?.installa()
+            }
+            return
+        }
+        let r = UIPanGestureRecognizer(target: self, action: #selector(scorre(_:)))
+        r.maximumNumberOfTouches = 1
+        r.delegate = self
+        w.addGestureRecognizer(r)
+        dito = r
+        if verso < 0 {                                                // il trackpad solo per la 3V, com'era
+            let t = UIPanGestureRecognizer(target: self, action: #selector(scorreTrackpad(_:)))
+            t.allowedScrollTypesMask = .continuous
+            t.allowedTouchTypes = []
+            t.delegate = self
+            w.addGestureRecognizer(t)
+            trackpad = t
+        }
+        finestra = w
+    }
+
+    private var accesa: Bool {
+        guard let w = finestra, w.rootViewController?.presentedViewController == nil else { return false }
+        return !spenta && rett.width > 0 && rett.height > 0
+    }
+
+    @objc private func scorre(_ r: UIPanGestureRecognizer) {
+        let t = r.translation(in: finestra), v = r.velocity(in: finestra)
+        switch r.state {
+        case .began, .changed:
+            if verso < 0 { seguiFilo(t) }
+        case .ended:
+            if verso < 0 { fineFilo(t, v) } else { finePagine(t, v) }
+        case .cancelled, .failed:
+            fatto = false
+        default:
+            break
+        }
+    }
+
+    /// La 3V: parte appena il dito va a sinistra di 22 punti, anche un po' in diagonale (come la fascia di prima).
+    private func seguiFilo(_ t: CGPoint) {
+        guard !fatto, t.x < -22, -t.x > abs(t.y) else { return }
+        fatto = true
+        // la vibrazione la dà il suono della tab (Suoni.filo → Aptica.tabArriva), nello stesso istante
+        withAnimation(.timingCurve(0.2, 0.8, 0.2, 1, duration: TempiTab.nascita)) { _ = Filo.condiviso.richiama() }
+    }
+
+    /// La 3V: un colpo svelto più corto vale lo stesso (dove arriverebbe il dito lanciato: oltre 70 punti).
+    private func fineFilo(_ t: CGPoint, _ v: CGPoint) {
+        defer { fatto = false }
+        guard !fatto, t.x + v.x * 0.2 < -70, -t.x > abs(t.y) else { return }
+        withAnimation(.timingCurve(0.2, 0.8, 0.2, 1, duration: TempiTab.nascita)) { _ = Filo.condiviso.richiama() }
+    }
+
+    /// PAGINE: verso destra, deciso (come la fascia di prima: 50 punti, o 24 svelti).
+    private func finePagine(_ t: CGPoint, _ v: CGPoint) {
+        let dx = t.x, dy = abs(t.y)
+        let deciso = abs(dx) > dy * 1.8 && (abs(dx) > 50 || (abs(dx) > 24 && abs(v.x) > 400))
+        if dx > 0, deciso { apri?() }
+    }
+
+    /// Due dita sul trackpad (Mac, iPad con la tastiera), verso sinistra: la 3V, come prima.
+    @objc private func scorreTrackpad(_ r: UIPanGestureRecognizer) {
+        guard r.state == .ended else { return }
+        let t = r.translation(in: finestra)
+        guard abs(t.x) > abs(t.y) * 1.5, t.x < -40 else { return }
+        withAnimation(.timingCurve(0.2, 0.8, 0.2, 1, duration: TempiTab.nascita)) { _ = Filo.condiviso.richiama() }
+    }
+
+    /// Solo i tocchi che partono nella fascia, con la fascia accesa e nessuna schermata di iOS sopra.
+    func gestureRecognizer(_ g: UIGestureRecognizer, shouldReceive tocco: UITouch) -> Bool {
+        guard g === dito, accesa, let w = finestra else { return false }
+        return rett.contains(tocco.location(in: w))
+    }
+
+    /// Il dito: solo verso la tab (più di lato che in su o in giù). Il trackpad: solo con il puntatore sulla fascia.
+    func gestureRecognizerShouldBegin(_ g: UIGestureRecognizer) -> Bool {
+        guard let p = g as? UIPanGestureRecognizer, let w = finestra else { return false }
+        if p === trackpad { return accesa && rett.contains(p.location(in: w)) }
+        let t = p.translation(in: w)
+        return t.x * verso > 0 && abs(t.x) > abs(t.y)
+    }
+
+    /// Nella fascia lo scorrimento e i gesti della sezione aspettano: se lo swipe va verso la tab è della tab, altrimenti partono
+    /// subito. I tocchi no: un tasto nella fascia si preme come sempre.
+    func gestureRecognizer(_ g: UIGestureRecognizer, shouldBeRequiredToFailBy altro: UIGestureRecognizer) -> Bool {
+        g === dito && !(altro is UITapGestureRecognizer) && !(altro is UILongPressGestureRecognizer)
+    }
+
+    /// Il trackpad lavora insieme agli altri gesti (com'era).
+    func gestureRecognizer(_ g: UIGestureRecognizer, shouldRecognizeSimultaneouslyWith altro: UIGestureRecognizer) -> Bool {
+        g === trackpad
+    }
+}
+
+// MARK: - La misura dei fotogrammi
+
+/// 15.0 (1) · MARK XV (il signore, 10 dic 11:30: sì al pezzo 1 della fluidità): prima di toccare la grafica si misura. A ogni
+/// movimento delle pagine (su dal basso, PILA, bordi, aggancio nel reattore) un orologio a 120 Hz conta i fotogrammi che arrivano
+/// e quelli persi, e il buco più lungo; finito il movimento, una riga nel database (tabella jarvis_fotogrammi, funzione
+/// jarvis-fotogrammi). Misura il lavoro dell'app (quello che fa aspettare lo schermo); niente crediti API.
+/// Esempio: una PILA di 1,2 s a 120 Hz sono 144 fotogrammi; se ne arrivano 130, 14 sono persi.
+final class Fotogrammi: NSObject {
+    static let condiviso = Fotogrammi()
+
+    private var orologio: CADisplayLink?
+    private var nome: String?
+    private var sezioni = 0
+    private var inizio: CFTimeInterval = 0
+    private var ultimo: CFTimeInterval = 0
+    private var visti = 0
+    private var persi = 0
+    private var buco: CFTimeInterval = 0
+    private var passo: CFTimeInterval = 1.0 / 120
+    private var righe: [[String: Any]] = []
+    private var invio: Task<Void, Never>?
+
+    /// Il movimento delle pagine è cambiato (nil = fermo).
+    func movimento(_ m: String?, sezioni n: Int) {
+        guard m != nome else { return }
+        chiudi()
+        guard let m else { return }
+        nome = m
+        sezioni = n
+        inizio = 0
+        ultimo = 0
+        visti = 0
+        persi = 0
+        buco = 0
+        let l = CADisplayLink(target: self, selector: #selector(scatta(_:)))
+        l.preferredFrameRateRange = CAFrameRateRange(minimum: 80, maximum: 120, preferred: 120)
+        l.add(to: .main, forMode: .common)
+        orologio = l
+    }
+
+    @objc private func scatta(_ l: CADisplayLink) {
+        let atteso = max(1.0 / 125, l.targetTimestamp - l.timestamp)   // quanto dura un fotogramma adesso (120 Hz: 8,3 ms)
+        if ultimo > 0 {
+            let dt = l.timestamp - ultimo
+            let mancati = Int((dt / atteso).rounded()) - 1
+            if mancati > 0 { persi += mancati }
+            buco = max(buco, dt)
+        } else {
+            inizio = l.timestamp
+        }
+        ultimo = l.timestamp
+        passo = atteso
+        visti += 1
+    }
+
+    private func chiudi() {
+        orologio?.invalidate()
+        orologio = nil
+        guard let m = nome else { return }
+        nome = nil
+        guard visti > 2 else { return }
+        righe.append(["movimento": m,
+                      "durata_ms": Int(((ultimo - inizio) * 1000).rounded()),
+                      "fotogrammi": visti,
+                      "persi": persi,
+                      "buco_max_ms": Int((buco * 1000).rounded()),
+                      "hz": Int((1 / passo).rounded()),
+                      "sezioni": sezioni])
+        if righe.count > 200 { righe.removeFirst(righe.count - 200) }
+        programma()
+    }
+
+    /// Le righe partono insieme, 4 secondi dopo l'ultimo movimento (mai durante un gesto).
+    private func programma() {
+        invio?.cancel()
+        invio = Task { @MainActor [weak self] in
+            try? await Task.sleep(for: .seconds(4))
+            guard !Task.isCancelled, let self, self.nome == nil, !self.righe.isEmpty else { return }
+            let pacco = self.righe
+            self.righe = []
+            let arrivate = await Fotogrammi.manda(pacco)
+            if !arrivate { self.righe = pacco + self.righe }               // non arrivate: ripartono la prossima volta
+        }
+    }
+
+    private static func manda(_ righe: [[String: Any]]) async -> Bool {
+        let base = Impostazioni.indirizzo.replacingOccurrences(of: "/functions/v1/jarvis", with: "/functions/v1/jarvis-fotogrammi")
+        guard let url = URL(string: base) else { return false }
+        let info = Bundle.main.infoDictionary
+        let build = "\(info?["CFBundleShortVersionString"] as? String ?? "?") (\(info?["CFBundleVersion"] as? String ?? "?"))"
+        let dispositivo = ProcessInfo.processInfo.isiOSAppOnMac ? "mac" : "iphone"
+        var req = URLRequest(url: url, timeoutInterval: 20)
+        req.httpMethod = "POST"
+        req.setValue("application/json", forHTTPHeaderField: "Content-Type")
+        req.setValue(Portachiavi.leggi(), forHTTPHeaderField: "x-jarvis-token")
+        req.httpBody = try? JSONSerialization.data(withJSONObject: ["build": build, "dispositivo": dispositivo, "righe": righe])
+        guard let r = try? await URLSession.shared.data(for: req) else { return false }
+        return (r.1 as? HTTPURLResponse)?.statusCode == 200
+    }
+}

@@ -108,6 +108,7 @@ struct StratoFilo: View {
         .ignoresSafeArea()
         .opacity(daParte ? 0 : 1)
         .allowsHitTesting(!daParte)
+        .onChange(of: daParte, initial: true) { GestoFascia.filo.spenta = daParte }   // 15.0 (1): la fascia della finestra, spenta con lui
         .animation(.easeOut(duration: 0.2), value: daParte)
         .animation(.timingCurve(0.2, 0.8, 0.2, 1, duration: 0.3), value: visti.isEmpty)
         .animation(.timingCurve(0.2, 0.8, 0.2, 1, duration: 0.3), value: filo.vuota)
@@ -132,8 +133,6 @@ private struct FasciaFilo: View {
     static let sopra: CGFloat = 4
     /// Dove comincia (in punti sullo schermo): la cima di FILO meno `sopra`.
     let cima: CGFloat
-    /// Lo swipe di adesso ha già richiamato FILO (si richiama una volta sola per gesto).
-    @State private var fatto = false
 
     /// 14.0 (36) (il signore, 10 dic: «lo swipe dal bordo destro che richiama la 3V… si confonde, non riesco a prenderla, la chiamo male
     /// col dito»): la fascia era 24 × 64 punti, tutta in alto. Ora scende lungo il bordo fino al centro del reattore, dove arriva il
@@ -156,32 +155,18 @@ private struct FasciaFilo: View {
     }
 
     var body: some View {
+        // 15.0 (1) · MARK XV (il signore, 11:30: sì alla correzione delle fasce): la fascia qui misura e basta (non prende più i
+        // tocchi della sezione sotto); lo swipe verso sinistra e le due dita del trackpad li prende la finestra (GestoFascia.filo),
+        // solo se partono qui dentro, come il bordo di iOS
         Color.clear
             .frame(width: FasciaFilo.largo, height: FasciaFilo.fondo(cima: cima) - cima)
-            .contentShape(Rectangle())
-            .onGeometryChange(for: CGRect.self) { $0.frame(in: .global) } action: { Filo.condiviso.rettFascia = $0 }
-            .onDisappear { Filo.condiviso.rettFascia = .zero }
-            .gesture(
-                DragGesture(minimumDistance: 6)
-                    .onChanged { v in
-                        // parte appena il dito va a sinistra di 22 punti, anche un po' in diagonale (prima solo a dito alzato, dopo 30)
-                        guard !fatto, v.translation.width < -22, -v.translation.width > abs(v.translation.height) else { return }
-                        fatto = true
-                        // la vibrazione la dà il suono della tab (Suoni.filo → Aptica.tabArriva), nello stesso istante
-                        withAnimation(.timingCurve(0.2, 0.8, 0.2, 1, duration: TempiTab.nascita)) { _ = Filo.condiviso.richiama() }
-                    }
-                    .onEnded { v in
-                        defer { fatto = false }
-                        // un colpo svelto più corto vale lo stesso
-                        guard !fatto, v.predictedEndTranslation.width < -70, -v.translation.width > abs(v.translation.height) else { return }
-                        withAnimation(.timingCurve(0.2, 0.8, 0.2, 1, duration: TempiTab.nascita)) { _ = Filo.condiviso.richiama() }
-                    }
-            )
-            // 14 nov (come il mockup): sul Mac e con il trackpad dell'iPad, due dita verso sinistra sulla fascia la richiamano
-            .modifier(DueDitaFilo { dx in
-                guard dx < -40 else { return }
-                withAnimation(.timingCurve(0.2, 0.8, 0.2, 1, duration: TempiTab.nascita)) { _ = Filo.condiviso.richiama() }
-            })
+            .allowsHitTesting(false)
+            .onGeometryChange(for: CGRect.self) { $0.frame(in: .global) } action: {
+                Filo.condiviso.rettFascia = $0
+                GestoFascia.filo.rett = $0
+                GestoFascia.filo.installa()
+            }
+            .onDisappear { Filo.condiviso.rettFascia = .zero; GestoFascia.filo.rett = .zero }
             .accessibilityElement()
             .accessibilityLabel("FILO")
             .accessibilityHint("Riporta quello che è sparito")

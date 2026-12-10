@@ -636,7 +636,7 @@ struct StratoPagine: View {
                     // sopra tutto»): la fascia c'è anche sopra una sezione (lì il bordo sinistro non gira la sezione: gira nel resto del bordo)
                     } else if !tendina && p.avvio == nil {                              // 13.9 (19) · issue 24: anche con la tastiera
                         let f = p.fascia(p.zona())
-                        FasciaPagine(totale: visibili.count, ultima: visibili.firstIndex { $0.id == ultima } ?? max(0, visibili.count - 1))
+                        FasciaPagine(totale: visibili.count, ultima: visibili.firstIndex { $0.id == ultima } ?? max(0, visibili.count - 1), rett: f)
                             .frame(width: f.width, height: f.height)
                             .offset(x: f.minX - o.x, y: f.minY - o.y)
                     }
@@ -726,17 +726,22 @@ struct StratoPagine: View {
 private struct FasciaPagine: View {
     let totale: Int
     let ultima: Int
+    /// Dove sta (coordinate dello schermo).
+    let rett: CGRect
     var body: some View {
+        // 15.0 (1) · MARK XV (il signore, 11:30: sì alla correzione delle fasce): la fascia non prende più i tocchi della sezione
+        // sotto; lo swipe verso destra lo prende la finestra (GestoFascia.pagine), solo se parte qui dentro, come il bordo di iOS
         Color.clear
-            .contentShape(Rectangle())
-            .gesture(
-                DragGesture(minimumDistance: 10)
-                    .onEnded { v in
-                        let dx = v.translation.width, dy = abs(v.translation.height)
-                        let deciso = abs(dx) > dy * 1.8 && (abs(dx) > 50 || (abs(dx) > 24 && abs(v.velocity.width) > 400))
-                        if dx > 0, deciso { Pagine.condivisa.apri(davanti: min(ultima, max(0, totale - 1))) }
-                    }
-            )
+            .allowsHitTesting(false)
+            .onChange(of: rett, initial: true) {
+                GestoFascia.pagine.rett = rett
+                GestoFascia.pagine.installa()
+            }
+            .onChange(of: totale * 10_000 + ultima, initial: true) {
+                let (n, u) = (totale, ultima)
+                GestoFascia.pagine.apri = { Pagine.condivisa.apri(davanti: min(u, max(0, n - 1))) }
+            }
+            .onDisappear { GestoFascia.pagine.rett = .zero }
             .accessibilityElement()
             .accessibilityLabel("PAGINE")
             .accessibilityHint("Mostra le pagine aperte")

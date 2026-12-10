@@ -852,7 +852,8 @@ struct ContentView: View {
     /// Da 390 punti in su (15 Pro compreso) resta tutto com'era.
     static let larghezzaStretta: CGFloat = 385
     /// MARK X (26 ott): il nome della versione sotto il titolo.
-    static let marca = "MARK XIV"                        // 3 dic: MARK XIV, Version 14.0 build 1 (il signore: «penso che sia il momento della 14, nuovo cervello»)
+    static let marca = "MARK XV"                         // 10 dic: MARK XV, Version 15.0 build 1 (il signore, 11:30: «questa build sarà incredibile, sarà la Mark 15»)
+    // prima: "MARK XIV"                        // 3 dic: MARK XIV, Version 14.0 build 1 (il signore: «penso che sia il momento della 14, nuovo cervello»)
     /// MARK X: il posto di ogni icona in alto nell'arrivo da destra (da sinistra a destra). Studio e Social arrivano con le tappe 2 e 3.
     enum postoTesta { static let social = 0, musica = 1, studio = 2, sistemi = 3, cestino = 4, impostazioni = 5, totale = 6 }
     /// 5 nov (il signore: «vanno distanziate un minimo»): il margine per lato di ogni icona in alto, 3,5 punti (era 2): fra due

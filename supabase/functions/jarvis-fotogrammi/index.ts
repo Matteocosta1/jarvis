@@ -1,0 +1,42 @@
+// JARVIS — LA MISURA DEI FOTOGRAMMI (10 dic, 15.0 (1) · MARK XV; il signore: «sì al pezzo 1» della fluidità a 120 Hz).
+// L'app, finito un movimento delle pagine (su dal basso, PILA, bordi, aggancio nel reattore), manda quanti fotogrammi sono arrivati,
+// quanti persi, il buco più lungo e a che frequenza andava lo schermo. Qui si salvano e basta: niente crediti API.
+// POST, header x-jarvis-token (l'app) o x-chiave-interna (le prove dal database).
+//   { build: "15.0 (1)", dispositivo: "iphone"|"mac", righe: [{ movimento, durata_ms, fotogrammi, persi, buco_max_ms, hz, sezioni }] } → { ok, salvate }
+// Tabella jarvis_fotogrammi (RLS senza regole: solo il service role). Il cervello non cambia.
+import "jsr:@supabase/functions-js/edge-runtime.d.ts";
+import { createClient } from "npm:@supabase/supabase-js@2";
+
+const json = (o: unknown, status = 200) => new Response(JSON.stringify(o), { status, headers: { "content-type": "application/json" } });
+function uguali(a: string, b: string) {
+  if (!a || a.length !== b.length) return false;
+  let x = 0; for (let k = 0; k < a.length; k++) x |= a.charCodeAt(k) ^ b.charCodeAt(k);
+  return x === 0;
+}
+const db = createClient(Deno.env.get("SUPABASE_URL")!, Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!, { auth: { persistSession: false } });
+const MOVIMENTI = new Set(["tira", "pila", "bordo", "aggancio"]);
+const intero = (v: unknown, max: number) => { const n = Math.round(Number(v)); return Number.isFinite(n) ? Math.max(0, Math.min(max, n)) : null; };
+
+Deno.serve(async (req) => {
+  if (req.method !== "POST") return json({ errore: "solo POST" }, 405);
+  const segreto = Deno.env.get("JARVIS_TOKEN") ?? "";
+  let ammesso = !!segreto && uguali(req.headers.get("x-jarvis-token") ?? "", segreto);
+  if (!ammesso) {
+    const interna = req.headers.get("x-chiave-interna") ?? "";
+    const { data } = interna ? await db.rpc("verifica_chiave_interna", { p: interna }) : { data: false };
+    ammesso = data === true;
+  }
+  if (!ammesso) return json({ errore: "parola d'ordine errata" }, 401);
+  const corpo = await req.json().catch(() => null);
+  const righe = Array.isArray(corpo?.righe) ? corpo.righe.slice(0, 200) : [];
+  const build = String(corpo?.build ?? "").slice(0, 40), dispositivo = corpo?.dispositivo === "mac" ? "mac" : "iphone";
+  const buone = righe.filter((r: Record<string, unknown>) => MOVIMENTI.has(String(r?.movimento))).map((r: Record<string, unknown>) => ({
+    build, dispositivo, movimento: String(r.movimento),
+    durata_ms: intero(r.durata_ms, 600_000), fotogrammi: intero(r.fotogrammi, 1_000_000), persi: intero(r.persi, 1_000_000),
+    buco_max_ms: intero(r.buco_max_ms, 600_000), hz: intero(r.hz, 240), sezioni: intero(r.sezioni, 200),
+  }));
+  if (!buone.length) return json({ ok: true, salvate: 0 });
+  const { error } = await db.from("jarvis_fotogrammi").insert(buone);
+  if (error) return json({ errore: error.message }, 500);
+  return json({ ok: true, salvate: buone.length });
+});

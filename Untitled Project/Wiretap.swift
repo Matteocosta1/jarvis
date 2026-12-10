@@ -596,7 +596,9 @@ extension VistaWiretap {
                                 piccole: ["Trascrive la stanza · l'audio non si salva"],
                                 voci: righe.enumerated().map { MiniSezioni.Voce(id: "riga\($0.offset)", testo: $0.element) },
                                 tasti: chiedeArchivio && !w.attivo && !w.testo.isEmpty
-                                    ? [MiniSezioni.Tasto(id: "salva", testo: "SALVA", frasi: ["salvala", "salva nell archivio", "si salvala"]),
+                                    ? [MiniSezioni.Tasto(id: "salva", testo: "SALVA", frasi: ["salvala", "salva nell archivio", "si salvala",
+                                                                                         // 15.0 (1) (il signore, 11:30: sì): la risposta alla domanda
+                                                                                         "si", "si si", "certo", "salva"]),
                                        MiniSezioni.Tasto(id: "riassumi", testo: "RIASSUMI", frasi: ["riassumi", "fammi il riassunto"]),
                                        MiniSezioni.Tasto(id: "scarta", testo: "SCARTA", frasi: ["scartala", "buttala"])]
                                     : [MiniSezioni.Tasto(id: "rec", testo: w.attivo ? "STOP" : "REC", acceso: w.attivo, rosso: true,

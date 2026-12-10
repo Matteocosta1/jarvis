@@ -326,6 +326,17 @@ struct StratoSezioniVista<Vista: View>: View {
         }
         .gesture(gestoSfoglio, including: naviga.modo == .sfoglio ? .all : .subviews)
         .onAppear { preparaTrackpad(); preparaBasso() }
+        // 15.0 (1) · MARK XV (il signore, 11:30: sì al pezzo 1 della fluidità): ogni movimento delle pagine si misura (Fotogrammi)
+        .onChange(of: naviga.modo) { _, m in
+            let nome: String? = switch m {
+            case .normale: nil
+            case .tira: "tira"
+            case .sfoglio: "pila"
+            case .bordo: "bordo"
+            case .aggancio: "aggancio"
+            }
+            Fotogrammi.condiviso.movimento(nome, sezioni: pila.voci.count)
+        }
         // 14.0 (36) (il video delle 04:28, a 2:07: dopo lo swipe su una pagina olografica è rimasta a metà sul lato sinistro, anche
         // dopo il cambio app): lo swipe su dal basso non resta mai a metà senza dito. Se dopo un secondo il dito non c'è più e la
         // tirata è ancora aperta, si chiude come «poco e lasciato» (le pagine intraviste se ne vanno)
