@@ -3364,3 +3364,5 @@ Un pezzo alla volta, ognuno: pagina di prova → cervello e app → test preciso
 - Lancio nel reattore: due versioni più veloci (tempi e suono accorciati) in una pagina di prova realistica col suono, da scegliere.
 - Da controllare e ottimizzare: PILA (uscita), saltino dei bordi, Wiretap STOP; da trovare nel video 04:28: il Wiretap che col dito verso l'alto si riapre.
 - Analisi da consegnare (proposte, niente codice senza il sì): mappa dei punti di touch e dei gesti che si scontrano; conflitti dei comandi vocali di tab e navigazione; incongruenze grafiche.
+- Scanner (fatto nel codice, non compilato): SCANSIONA nella scheda (anche a voce: «scansiona») porta lo Scanner davanti con la lettura pronta; letto il prodotto, dopo 1,4 s torna da solo nella tab alta (`MiniSezioni.tornaDopo` / `tornaNellaTab`, la stessa strada di «su lo Scanner»); la scheda mostra prodotto, voto, SCANSIONA e «È NELLA SPESA: SPUNTA».
+- Restano per la 44: Occhi (GUARDA), Cucina (COSA CUCINO?), Profiler (CHI È?) con lo stesso giro; la pagina di prova; le due versioni del lancio nel reattore; le analisi (touch, voce, grafica); il Wiretap che si riapre (video 04:28).

@@ -985,6 +985,25 @@ final class MiniSezioni: ObservableObject {
         _ = await Regia.condivisa.esegui(["passi": passi])
     }
 
+    /// 14.0 (44) (il signore, 10 dic 10:19: «conferma e crea»): le sezioni con la fotocamera lavorano a tutto schermo. Il tasto della
+    /// scheda (SCANSIONA, GUARDA…) le porta davanti; col risultato tornano da sole nella tab alta, come «su lo Scanner» a voce.
+    var tornaDopo: Set<String> = []
+    static func tornaNellaTab(_ nome: String) {
+        guard let pila = Regia.condivisa.pila,
+              let v = pila.voci.first(where: { Regia.chiave($0.nomeVisto) == Regia.chiave(nome) }) else { return }
+        let p = Pagine.condivisa
+        guard !p.in3V.contains(v.id) else { return }
+        if p.su {
+            if !p.lancia(id: v.id) { Suoni.errore() }
+            return
+        }
+        Task {
+            _ = await Regia.condivisa.esegui(["azione": "pagineapri"])
+            try? await Task.sleep(for: .milliseconds(380))
+            if !Pagine.condivisa.lancia(id: v.id) { Suoni.errore() }
+        }
+    }
+
     /// La sezione mette (o aggiorna) la sua scheda.
     func pubblica(_ sezione: String, _ d: Dati, tocco: @escaping Tocco) {
         let k = Regia.chiave(sezione)

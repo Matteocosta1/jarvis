@@ -38,10 +38,11 @@ struct VistaScanner: View {
     @State private var nellaSpesa: (id: Int, testo: String)?   // 14.0 (34): il prodotto scansionato è da comprare nella Spesa
 
     private var perLaTab: MiniSezioni.Dati {
-        guard let p = prodotto else { return MiniSezioni.Dati(grande: "Pronto", piccole: ["Inquadri un codice a barre"]) }
+        let scansiona = MiniSezioni.Tasto(id: "scansiona", testo: "SCANSIONA", frasi: ["scansiona", "scansiona un codice", "leggi il codice"])
+        guard let p = prodotto else { return MiniSezioni.Dati(grande: "Pronto", piccole: ["SCANSIONA apre la fotocamera"], tasti: [scansiona]) }
         let sotto: String = ["Voto \(p.n("voto"))/100", p.s("marca")].filter { !$0.isEmpty }.joined(separator: " · ")
-        let tasti: [MiniSezioni.Tasto] = nellaSpesa == nil ? []
-            : [MiniSezioni.Tasto(id: "spunta", testo: "È NELLA SPESA: SPUNTA", frasi: ["spuntalo", "spuntalo dalla spesa", "spuntala", "e nella spesa"])]
+        let tasti: [MiniSezioni.Tasto] = [scansiona] + (nellaSpesa == nil ? []
+            : [MiniSezioni.Tasto(id: "spunta", testo: "È NELLA SPESA: SPUNTA", frasi: ["spuntalo", "spuntalo dalla spesa", "spuntala", "e nella spesa"])])
         return MiniSezioni.Dati(grande: p.s("nome"), piccole: [sotto], tasti: tasti)
     }
 
@@ -118,6 +119,12 @@ struct VistaScanner: View {
         // 14.0 (34): la scheda nella 3V (come la pagina di prova): l'ultimo prodotto e il voto; se è nella Spesa, SPUNTA lo spunta lì
         .onChange(of: prodotto?.s("codice")) { Task { await cercaNellaSpesa() } }
         .schedaTab("Scanner", perLaTab) { id in
+            if id == "scansiona" {                                     // 14.0 (44): a tutto schermo, poi torna nella tab alta da solo
+                withAnimation { prodotto = nil; errore = nil; leggo = true }
+                MiniSezioni.condivise.tornaDopo.insert("scanner")
+                _ = await Regia.condivisa.esegui(["sezione": "Scanner", "azione": "apri"])
+                return nil
+            }
             guard id == "spunta", let v = nellaSpesa else { return nil }
             if MiniSezioni.condivise.spesa?.contains(where: { $0.id == v.id && !$0.presa }) == true {
                 MiniSezioni.condivise.toccaSpesa?(v.id)                                  // la Spesa è aperta: si spunta anche lì
@@ -393,6 +400,12 @@ struct VistaScanner: View {
             }
             Suoni.pronto()                                   // prodotto trovato: la conferma, come le altre
             withAnimation(.spring(duration: 0.4)) { prodotto = v }
+            if MiniSezioni.condivise.tornaDopo.remove("scanner") != nil {   // 14.0 (44): partito dalla tab alta: ci torna col risultato
+                Task { @MainActor in
+                    try? await Task.sleep(for: .milliseconds(1400))
+                    MiniSezioni.tornaNellaTab("Scanner")
+                }
+            }
             let nuovo = Passato(codice: v.s("codice"), nome: v.s("nome"), marca: v.s("marca"), voto: v.n("voto"), immagine: v.s("immagine"))
             let giaVisto = storico.contains { $0.codice == nuovo.codice }
             storico = [nuovo] + storico.filter { $0.codice != nuovo.codice }.prefix(29)
