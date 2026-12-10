@@ -39,6 +39,8 @@ Novembre: ~2.130 minuti di controlli su questo repo (226 Compila: 162 verdi, 24 
 
 ## Come si lavora con Alessandro (valido per ogni sessione)
 
+**Il resoconto (10 dic 2026, il signore: «datti la regola… se no non se ne esce»)**: a ogni consegna si rielencano TUTTE le cose che ha chiesto, una per riga, con lo stato: fatta (in quale build), non fatta (perché), da verificare sul telefono, non capita (con la domanda precisa).
+
 **Prima di fare**
 - Prima di modificare il codice: spiegare in parole semplici cosa si vuole fare e aspettare il suo sì. Per una correzione semplice si fa solo quella, senza aggiungere altro.
 - Ogni scelta tecnica o di struttura (come dividere sezioni, schermate, file) va chiesta e approvata prima. L'app vera deve essere identica al mockup approvato.
