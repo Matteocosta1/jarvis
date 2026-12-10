@@ -182,7 +182,10 @@ struct IconaAccensione<V: View>: View {
         let r = Accensione.rivela(ferma ? T : 1e9)
         icona()
             .foregroundStyle(Accensione.chiaro)
-            .frame(width: lato, height: lato)
+            // 14.0 (35) (il signore, 10 dic 01:36: «l'icona di Confidente è tagliata»): i simboli più larghi che alti (le onde di
+            // Confidente) uscivano dal quadrato e la maschera li tagliava a destra; il riquadro è largo una volta e mezzo, centrato
+            // come prima (l'icona non si sposta). In altezza resta il quadrato: è la misura della rivelazione dall'alto.
+            .frame(width: lato * 1.5, height: lato)
             .mask {
                 VStack(spacing: 0) {
                     Color.black.frame(height: lato * r.scoperta)

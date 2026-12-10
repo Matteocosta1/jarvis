@@ -278,9 +278,10 @@ final class Pagine: ObservableObject {
     /// 13.8 (4): la tab non è mai più stretta della sua riga di stato (misurata dalla tab: cresce soltanto, così non si muove).
     @Published private(set) var rigaMin: CGFloat = 0
 
-    /// La riga di stato alla sua misura naturale `w`: la tab le lascia sempre posto (10 a sinistra e 8 a destra, la riga ne esce 3 per lato).
+    /// La riga di stato alla sua misura naturale `w`: la tab le lascia sempre posto (10 a sinistra e 8 a destra; la riga ne esce 3 a
+    /// sinistra e 1 a destra, così i tasti stanno a 7 punti dal bordo come l'ora, 14.0 (35)).
     func misuraRiga(_ w: CGFloat) {
-        let serve = (w - 6 + 18 + 1).rounded(.up)
+        let serve = (w - 4 + 18 + 1).rounded(.up)
         if serve > rigaMin { rigaMin = serve }
     }
     /// Metà della riga di telemetria più lunga (21 lettere × 6,8 punti).
@@ -834,7 +835,8 @@ private struct TabPagineVista: View {
         }
         .frame(height: 20)
         .padding(.top, 1)
-        .padding(.horizontal, -3)
+        // 14.0 (35) (il signore, 10 dic 01:33: «la freccina va a toccare il bordo»): i tasti a 7 punti dal bordo destro, come l'ora dal sinistro
+        .padding(EdgeInsets(top: 0, leading: -3, bottom: 0, trailing: -1))
         .contentShape(Rectangle())
         // lo swipe verso sinistra dalla testata la manda via (sulle pagine il dito scorre e chiude le pagine, mai la tab)
         .simultaneousGesture(DragGesture(minimumDistance: 10).onEnded { v in fineTesta(v) })
@@ -846,28 +848,29 @@ private struct TabPagineVista: View {
         // 13.8 (4): fra un pezzo e l'altro almeno 1 punto (prima 1,5): sull'iPhone grande gli spazi sono più larghi e non cambia niente
         HStack(spacing: 0) {
             Text(TabPagineVista.formatoOra.string(from: adesso))
-                .font(.system(size: 6.5, weight: .bold, design: .monospaced)).tracking(0.2)
+                .font(Self.carattereRiga(.bold)).tracking(0.3)
                 .monospacedDigit()
                 .foregroundStyle(Olo.ciano)
                 .shadow(color: Olo.azzurro.opacity(0.95), radius: 3)
             // 14.0 (30): la tab fissata non sta più qui (spingeva la riga: il «saltino» del video delle 17:12), ma accanto al nome in basso
             Spacer(minLength: 1)
-            HStack(spacing: 0.5) {
-                GlifoTab(disegno: .telefono).frame(width: 5.5 * 8 / 14, height: 5.5)
+            // 14.0 (35) (il signore: «l'iPhone dovrebbe essere uguale all'Apple Watch»): l'orologio staccato non si spegne più a metà,
+            // lo dice il «—» al posto del numero; icona e numero a 1,5 punti, come per l'iPhone
+            HStack(spacing: 1.5) {
+                GlifoTab(disegno: .telefono).frame(width: Self.altezzaGlifo * 8 / 14, height: Self.altezzaGlifo)
                 batteria(TabPagineVista.batteriaTelefono, carica: TabPagineVista.telefonoInCarica)
             }
             Spacer(minLength: 1)
-            HStack(spacing: 0.5) {
-                GlifoTab(disegno: .orologio).frame(width: 5.5 * 10 / 14, height: 5.5)
+            HStack(spacing: 1.5) {
+                GlifoTab(disegno: .orologio).frame(width: Self.altezzaGlifo * 10 / 14, height: Self.altezzaGlifo)
                 if polso.collegato, let b = polso.batteria { batteria(b, carica: polso.carica) } else { testoStato("—") }
             }
-            .opacity(polso.collegato ? 1 : 0.4)
             Spacer(minLength: 1)
             Group {
                 switch rete.tipo {
-                case .wifi: GlifoTab(disegno: .onde).frame(width: 5.5 * 14 / 10, height: 5.5)
-                case .dati(let t): Text(t).font(.system(size: 6.5, weight: .bold, design: .monospaced)).tracking(0.4)
-                case .nessuna: Text("OFFLINE").font(.system(size: 6.5, weight: .bold, design: .monospaced)).tracking(0.4)
+                case .wifi: GlifoTab(disegno: .onde).frame(width: Self.altezzaGlifo * 14 / 10, height: Self.altezzaGlifo)
+                case .dati(let t): Text(t).font(Self.carattereRiga(.bold)).tracking(0.3)
+                case .nessuna: Text("OFFLINE").font(Self.carattereRiga(.bold)).tracking(0.3)
                 }
             }
             .foregroundStyle(Olo.ciano)
@@ -885,19 +888,29 @@ private struct TabPagineVista: View {
     }
 
     private func batteria(_ b: Int, carica: Bool) -> some View {
-        HStack(spacing: 0.5) {
-            // 13.8 (il signore: «le icone di carica devono essere ciano»): il simbolo, non l'emoji (iOS la fa sempre gialla)
-            if carica { Image(systemName: "bolt.fill").font(.system(size: 5, weight: .semibold)).foregroundStyle(TintaTab.chiaro) }
+        HStack(spacing: 1) {
+            // 13.8 (il signore: «le icone di carica devono essere ciano»): il simbolo, non l'emoji (iOS la fa sempre gialla).
+            // 14.0 (35) (il signore: «equilibrato all'altezza degli altri caratteri»): alto quanto le icone, al centro della riga
+            if carica {
+                Image(systemName: "bolt.fill").resizable().scaledToFit()
+                    .frame(width: Self.altezzaGlifo * 0.62, height: Self.altezzaGlifo)
+                    .foregroundStyle(TintaTab.chiaro)
+            }
             testoStato("\(b)%")
         }
     }
 
     private func testoStato(_ s: String) -> some View {
         Text(s)
-            .font(.system(size: 6, weight: .semibold, design: .monospaced)).tracking(0.3)
+            .font(Self.carattereRiga(.semibold)).tracking(0.3)
             .monospacedDigit()
             .foregroundStyle(Olo.ciano)
     }
+
+    /// 14.0 (35) (il signore, 10 dic 01:33: «tutti i caratteri della stessa famiglia e della stessa dimensione»): tutta la riga in
+    /// SF Mono 6,5; in grassetto l'ora e la rete, i numeri semibold. Le icone (iPhone, orologio, rete, carica) alte 5,5.
+    private static func carattereRiga(_ peso: Font.Weight) -> Font { .system(size: 6.5, weight: peso, design: .monospaced) }
+    private static let altezzaGlifo: CGFloat = 5.5
 
     private static var batteriaTelefono: Int {
         let l = UIDevice.current.batteryLevel
