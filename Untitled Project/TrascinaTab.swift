@@ -636,6 +636,9 @@ struct SchedaTabVista: View {
     let s: SchedaTab
     @ObservedObject private var trascina = Trascina.condiviso
     @ObservedObject private var mini = MiniSezioni.condivise
+    /// 14.0 (43) (il signore, 10 dic: «voglio che si vedano le foto e che ci sia l'animazione»): l'ora vera in cui le foto sono
+    /// arrivate nella scheda, per la nascita di sempre (prima una data finta le lasciava trasparenti)
+    @State private var natoFoto = Date()
     private static let testo = Color(red: 230 / 255, green: 244 / 255, blue: 248 / 255)
 
     var body: some View {
@@ -658,7 +661,8 @@ struct SchedaTabVista: View {
             }
             if s.voce != nil, k == "meteo" { TastoPioggia() }
             if !s.media.isEmpty {
-                FotoScheda(media: s.media)                              // 14.0 (36): senza l'animazione di nascita
+                BloccoMediaFilo(media: s.media, totale: s.media.count, nato: natoFoto, suoi: true)
+                    .onChange(of: s.media.map(\.id)) { natoFoto = Date() }
             }
             if let v = s.youtube {
                 MiniVideo(video: v)
@@ -1467,44 +1471,6 @@ private struct TestiVivi<Contenuto: View>: View {
     }
 }
 
-/// 14.0 (36) · FOTO nella 3V (il signore, 10 dic: «le foto non vengono visualizzate, però se tocco sotto si vedono»): le ultime del
-/// rullino ferme, senza la nascita delle notifiche (che nella scheda partiva da una data finta e le lasciava trasparenti): la prima
-/// grande, le altre sotto. Un tocco apre il visore su quella, come prima.
-private struct FotoScheda: View {
-    let media: [MediaFilo]
-
-    var body: some View {
-        VStack(alignment: .leading, spacing: 5) {
-            if let p = media.first {
-                cella(p, 0, largo: BloccoMediaFilo.largo, alto: BloccoMediaFilo.altoEroe, raggio: 8)
-            }
-            if media.count > 1 {
-                HStack(spacing: 4) {
-                    ForEach(Array(media.dropFirst().prefix(4).enumerated()), id: \.offset) { k, m in
-                        cella(m, k + 1, largo: BloccoMediaFilo.lato, alto: BloccoMediaFilo.lato, raggio: 6)
-                    }
-                }
-            }
-        }
-        .padding(.top, 5)
-    }
-
-    private func cella(_ m: MediaFilo, _ i: Int, largo: CGFloat, alto: CGFloat, raggio: CGFloat) -> some View {
-        Miniatura(immagine: m.immagine, lato: largo > 100 ? 420 : 160)
-            .frame(width: largo, height: alto)
-            .clipShape(RoundedRectangle(cornerRadius: raggio))
-            .overlay(RoundedRectangle(cornerRadius: raggio).stroke(Olo.ciano.opacity(0.38), lineWidth: 1))
-            .contentShape(Rectangle())
-            .onTapGesture {
-                guard !ZoomTab.tocchiFermi else { return }
-                UIImpactFeedbackGenerator(style: .light).impactOccurred(intensity: 0.6)
-                Filo.condiviso.visore = VisoreFilo(lista: media, da: i)
-            }
-            .accessibilityElement()
-            .accessibilityLabel(m.secondi == nil ? "Foto" : "Video")
-            .accessibilityAddTraits(.isButton)
-    }
-}
 
 /// Il piccolo ologramma di una scheda (il ritaglio della pagina della sezione), 66 × 46.
 private struct OloScheda: View {

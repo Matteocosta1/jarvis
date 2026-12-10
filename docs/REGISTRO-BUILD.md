@@ -3350,3 +3350,9 @@ Un pezzo alla volta, ognuno: pagina di prova → cervello e app → test preciso
 - Contiene la 41 (Wiretap fermabile dalla tab alta, swipe dai bordi senza doppio caricamento).
 - Tolti tutti i suoni e le vibrazioni aggiunti da Claude dalla 36 in poi: il tono e la vibrazione nello swipe dai bordi e col trackpad (36), il suono di «pronta» al salvataggio del Wiretap, la vibrazione e il suono d'errore di SALVA QUI in Ricordi, il click del «Chiudi» del lettore della posta (37). Rispetto alla 35 non resta nessun suono o vibrazione in più (controllato sul codice).
 - Regola nel CLAUDE.md: il resoconto di tutte le richieste a ogni consegna.
+- 14.0 (42): commit 2fc2c6c, Compila run 48500289217 VERDE (0 errori, 0 warning, gratis).
+
+## 10 dic, 09:45 · 14.0 (43) · VITALS SENZA ROSA, FOTO CON LA NASCITA, PILA PIÙ SVELTA (il signore 09:00–09:27: «Vitals voglio semplicemente che non diventi rosa… non devi creare niente di nuovo»; «voglio che si vedano le foto e che ci sia l'animazione»; «in pila devi farlo che esce veloce»; «procediamo»)
+- Vitals (Organismo.swift): tolto il ripiego della 36 (prova del rosa e scena senza luce olografica). La vista 3D (`SceneKitConMisura`) prende la scena e parte solo quando ha larghezza, altezza e finestra vere: creata da SwiftUI con misura zero, se partiva subito la prima tela era vuota e la scena restava rosa (succedeva a volte, durante l'apertura). Resta la vista rifatta quando Vitals torna davanti (36).
+- Foto nella scheda della tab alta: di nuovo il blocco di sempre con la nascita (`BloccoMediaFilo`), con l'ora vera di arrivo delle foto (prima una data finta le lasciava trasparenti); via la griglia ferma della 36.
+- PILA: tocco fuori (si torna a JARVIS) 0,2 s invece di 0,3; la pagina scelta si apre in 0,24 s invece di 0,32. Il lancio nel reattore non cambia: i suoi tempi sono quelli del suono scelto (arrivo a 0,44 s, fine a 1,1 s).

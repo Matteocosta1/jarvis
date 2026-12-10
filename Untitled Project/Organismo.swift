@@ -198,21 +198,6 @@ final class OlogrammaOrganismo: ObservableObject {
     private static let distanza: Float = R / sin(Float(16) * Float.pi / 180) * 1.05
     private static let metriPerPunto: CGFloat = 0.0074    // etichette alte come nel mockup (10 pt) sull'iPhone
 
-    /// 14.0 (36) (il signore, 10 dic, video delle 05:09: il riquadro ORGANISMO tutto rosa, il colore che iOS mette quando la scena 3D
-    /// non si riesce a disegnare): senza i programmi della luce olografica (fresnel e righe), lo stesso colore additivo e pieno.
-    /// Si usa solo se la prova dopo l'apertura trova la vista rosa (VistaOlogramma).
-    private(set) var semplice = false
-    func semplifica() {
-        guard !semplice else { return }
-        semplice = true
-        scena.rootNode.enumerateHierarchy { nodo, _ in
-            for m in nodo.geometry?.materials ?? [] where m.shaderModifiers != nil {
-                m.shaderModifiers = nil
-                m.transparency = 0.35
-            }
-        }
-    }
-
     /// L'angolo dato col dito o con la corona (si somma al giro da solo).
     var yaw: Float = 0.65 { didSet { manuale.simdEulerAngles = SIMD3(0, yaw, 0) } }
 
@@ -574,6 +559,34 @@ final class OlogrammaOrganismo: ObservableObject {
 
 // MARK: - iPhone: la vista 3D e il pannello ORGANISMO
 
+/// 14.0 (43) (il signore, 10 dic: «Vitals voglio che non diventi rosa»): la vista 3D si disegna solo quando ha una misura vera.
+/// Il rosa è il colore di iOS per una scena che non si riesce a disegnare: SwiftUI crea la vista con misura zero e, se la scena
+/// partiva subito (a volte succedeva, durante l'apertura), la prima tela era vuota e la scena restava rotta. Ora parte (e riparte
+/// davanti) solo con larghezza e altezza vere.
+final class SceneKitConMisura: SCNView {
+    var vuoleGirare = true { didSet { aggiorna() } }
+    /// La scena e la camera da mettere appena la vista ha la sua misura (prima nessuna tela).
+    var scenaDaMettere: SCNScene?
+    var cameraDaMettere: SCNNode?
+    override func layoutSubviews() {
+        super.layoutSubviews()
+        aggiorna()
+    }
+    private func aggiorna() {
+        let misura = bounds.width > 1 && bounds.height > 1 && window != nil
+        if misura, scene == nil, let s = scenaDaMettere {
+            scene = s
+            pointOfView = cameraDaMettere
+        }
+        let si = vuoleGirare && misura && scene != nil
+        if isPlaying != si { isPlaying = si }
+    }
+    override func didMoveToWindow() {
+        super.didMoveToWindow()
+        aggiorna()
+    }
+}
+
 /// La scena in una SCNView trasparente: il dito in orizzontale gira il modello, in verticale scorre la pagina (pan-y del mockup).
 struct VistaOlogramma: UIViewRepresentable {
     let ologramma: OlogrammaOrganismo
@@ -581,54 +594,24 @@ struct VistaOlogramma: UIViewRepresentable {
     func makeCoordinator() -> Coordinatore { Coordinatore(ologramma) }
 
     func makeUIView(context: Context) -> SCNView {
-        let v = SCNView(frame: .zero, options: nil)
-        v.scene = ologramma.scena
-        v.pointOfView = ologramma.camera
+        let v = SceneKitConMisura(frame: .zero, options: nil)
+        v.scenaDaMettere = ologramma.scena                                          // 14.0 (43): la scena arriva con la misura vera
+        v.cameraDaMettere = ologramma.camera
         v.backgroundColor = .clear
         v.antialiasingMode = .multisampling2X
         v.preferredFramesPerSecond = 120                                            // 4 nov: a 120 Hz come tutta l'app (prima 30)
         v.allowsCameraControl = false
-        v.isPlaying = true
+        v.isPlaying = false                                                         // 14.0 (43): parte in layoutSubviews, con la misura vera
         let pan = UIPanGestureRecognizer(target: context.coordinator, action: #selector(Coordinatore.trascina(_:)))
         pan.delegate = context.coordinator
         v.addGestureRecognizer(pan)
-        // 14.0 (36): un secondo dopo, sullo schermo, una prova sola: se la scena esce tutta rosa si toglie la luce olografica
-        // (OlogrammaOrganismo.semplifica) e si ridisegna da capo
-        let o = ologramma
-        Task { @MainActor [weak v] in
-            try? await Task.sleep(for: .milliseconds(1200))
-            guard let v, v.window != nil, v.isPlaying, !o.semplice, VistaOlogramma.rosa(v.snapshot()) else { return }
-            o.semplifica()
-            v.antialiasingMode = .none
-            v.scene = nil
-            v.scene = o.scena
-            v.pointOfView = o.camera
-        }
         return v
-    }
-
-    /// Più di metà dei punti (su una griglia 12×12) sono rosa pieno: la scena non è stata disegnata.
-    static func rosa(_ img: UIImage) -> Bool {
-        guard let cg = img.cgImage else { return false }
-        let lato = 12
-        var px = [UInt8](repeating: 0, count: lato * lato * 4)
-        let fatto: Bool = px.withUnsafeMutableBytes { b in
-            guard let c = CGContext(data: b.baseAddress, width: lato, height: lato, bitsPerComponent: 8, bytesPerRow: lato * 4,
-                                    space: CGColorSpaceCreateDeviceRGB(), bitmapInfo: CGImageAlphaInfo.premultipliedLast.rawValue) else { return false }
-            c.interpolationQuality = .none
-            c.draw(cg, in: CGRect(x: 0, y: 0, width: lato, height: lato))
-            return true
-        }
-        guard fatto else { return false }
-        var rosa = 0
-        for i in 0..<(lato * lato) where px[i * 4] > 200 && px[i * 4 + 1] < 70 && px[i * 4 + 2] > 200 { rosa += 1 }
-        return rosa * 2 > lato * lato
     }
 
     func updateUIView(_ v: SCNView, context: Context) {
         // 4 nov · MARK XI: Vitals dietro (un'altra sezione davanti): la scena 3D non si ridisegna più; davanti riparte
         let dietro = context.environment.sezioneDietro
-        if v.isPlaying == dietro { v.isPlaying = !dietro }
+        (v as? SceneKitConMisura)?.vuoleGirare = !dietro
     }
 
     static func dismantleUIView(_ v: SCNView, coordinator: Coordinatore) {

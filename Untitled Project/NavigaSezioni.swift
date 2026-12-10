@@ -828,12 +828,13 @@ struct StratoSezioniVista<Vista: View>: View {
     /// le pagine rimpiccioliscono e spariscono (0,3 s), JARVIS torna nitido e davanti.
     private func pilaACasa() {
         Suoni.zittisciOlo()
-        withAnimation(.timingCurve(0.33, 1, 0.68, 1, duration: 0.3)) {
+        // 14.0 (43) (il signore, 08:42: «in pila devi farlo che esce veloce», come le tab): 0,2 s invece di 0,3
+        withAnimation(.timingCurve(0.33, 1, 0.68, 1, duration: 0.2)) {
             naviga.via = true
             tiro.fondo = 0
         }
         Task { @MainActor in
-            try? await Task.sleep(for: .milliseconds(300))
+            try? await Task.sleep(for: .milliseconds(200))
             var t = Transaction(); t.disablesAnimations = true
             withTransaction(t) { portaDavanti(nil) }
             await Task.yield()
@@ -855,12 +856,12 @@ struct StratoSezioniVista<Vista: View>: View {
         Suoni.zittisciOlo()
         if !v.sezione.conFotocamera { Suoni.sceltaPagina(fra: 0.32) }
         Aptica.sceltaPagina()                                         // 5 nov: più forte (era «leggero»)
-        withAnimation(.timingCurve(0.33, 1, 0.68, 1, duration: 0.32)) {
+        withAnimation(.timingCurve(0.33, 1, 0.68, 1, duration: 0.24)) {   // 14.0 (43): più svelta (era 0,32)
             naviga.scelta = v.id
             tiro.fondo = 0.7
         }
         Task { @MainActor in
-            try? await Task.sleep(for: .milliseconds(320))
+            try? await Task.sleep(for: .milliseconds(240))
             var t = Transaction(); t.disablesAnimations = true
             withTransaction(t) { portaDavanti(v.id) }
             await Task.yield()                                        // la sezione è davanti: ora le pagine se ne vanno
