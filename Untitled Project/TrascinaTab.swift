@@ -836,7 +836,6 @@ final class MiniSezioni: ObservableObject {
     @Published var lettura: LetturaMail?
 
     func leggiMail(chiave: String, nome: String, oggetto: String, data: String) {
-        Suoni.tocco()
         lettura = LetturaMail(chiave: chiave, nome: nome, oggetto: oggetto, data: data)
         guard !chiave.isEmpty else { lettura?.errore = "Questa mail non ha il suo testo qui"; return }
         Task {
@@ -864,7 +863,6 @@ final class MiniSezioni: ObservableObject {
     private var salvaInCorso = false
 
     func guidaTab() {
-        Suoni.tocco()
         guard posto != nil else { esitoRicordi = "Nessun luogo salvato: prima SALVA QUI"; return }
         guidaRicordi.toggle()
         esitoRicordi = nil
@@ -873,7 +871,6 @@ final class MiniSezioni: ObservableObject {
 
     func salvaQui() {
         guard !salvaInCorso else { return }
-        Suoni.tocco()
         salvaInCorso = true
         esitoRicordi = "Prendo la posizione…"
         bussola.accendi()
@@ -890,7 +887,6 @@ final class MiniSezioni: ObservableObject {
         }
     }
     func chiediSpesa() {
-        Suoni.tocco()
         spesaInAscolto = Date()
         esitoSpesa = "Mi dica cosa aggiungo…"
         MiniSezioni.annuncia?("Cosa aggiungo, Sir?", true)
@@ -1086,8 +1082,8 @@ final class MiniSezioni: ObservableObject {
         }
         if p.id == "ricordi-guida" { guidaTab(); return true }
         if p.id == "ricordi-salva" { salvaQui(); return true }
-        if p.id == "spesa-pulisci" { Suoni.tocco(); pulisciSpesa?(); esitoSpesa = "Tolte le prese"; return true }
-        if p.id == "spesa-bea" { Suoni.tocco(); spesaABea?(); esitoSpesa = "La lista per Bea è su WhatsApp: tocchi Invia"; return true }
+        if p.id == "spesa-pulisci" { pulisciSpesa?(); esitoSpesa = "Tolte le prese"; return true }
+        if p.id == "spesa-bea" { spesaABea?(); esitoSpesa = "La lista per Bea è su WhatsApp: tocchi Invia"; return true }
         Suoni.tocco()
         tocca(p.sezione, p.id)
         return true
@@ -1227,7 +1223,6 @@ struct LettorePosta: View {
                     .scrollBounceBehavior(.basedOnSize)
                     HStack(spacing: 6) {
                         TastoScheda(testo: "LEGGI") {
-                            Suoni.tocco()
                             MiniSezioni.annuncia?("\(l.nome) scrive: \(l.oggetto). \(String((l.testo ?? "").prefix(700)))", false)
                         }
                         TastoScheda(testo: "RISPONDI") {

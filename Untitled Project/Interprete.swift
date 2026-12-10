@@ -119,7 +119,6 @@ struct Interprete: View {
             if id == "parlo" || id == "ascolta" {
                 guard let l = linguaTab ?? lin else { return "Scelga prima la lingua" }
                 guard motore.fase == .attesa, !traduceTab else { return nil }
-                Suoni.tocco()
                 motore.automatico = false
                 traduceTab = true
                 MicrofonoSezioni.entra(motore)
@@ -127,7 +126,6 @@ struct Interprete: View {
                 return nil
             }
             guard let l = Lingua.tutte.first(where: { $0.codice == id }) else { return nil }
-            Suoni.tocco()
             linguaTab = l
             return nil
         }

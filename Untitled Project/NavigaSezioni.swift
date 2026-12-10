@@ -86,9 +86,7 @@ nonisolated enum PilaOlo {
     static let passo: CGFloat = 0.8
     /// Dove sta una pagina (in punti) rispetto a quella davanti, a `o` pagine di distanza; `cw` è la larghezza della pagina.
     static func x(_ o: Double, _ cw: CGFloat) -> CGFloat {
-        // 14.0 (36) (il signore, 10 dic: «vanno rimpaginate… sono tagliate»): a sinistra un po' più larghe (0,36 invece di 0,297 della
-        // larghezza): la prima a sinistra lascia vedere 68 punti invece di 53, così la sua testata (icona e nome) non resta coperta
-        o >= 0 ? CGFloat(o) * cw * 1.06 : -cw * 0.36 * CGFloat(1 - exp(1.1 * o))
+        o >= 0 ? CGFloat(o) * cw * 1.06 : -cw * 0.297 * CGFloat(1 - exp(1.1 * o))
     }
 }
 
@@ -816,15 +814,6 @@ struct StratoSezioniVista<Vista: View>: View {
                     let passo = Double(larghezza * PilaOlo.scala * PilaOlo.passo), vx = Double(v.velocity.width) / 1000
                     let meta = max(0, min(Double(carte.count - 1), (naviga.P - vx * 180 / passo).rounded()))
                     withAnimation(.timingCurve(0.33, 1, 0.68, 1, duration: 0.26)) { naviga.P = meta }
-                    // 14.0 (36) (il signore, 10 dic: «si è perso il suono… quando giravamo»): il tono dell'ologramma e il colpo quando la
-                    // pagina nuova si posa al centro, come lo sfoglio di prima (tolto per sbaglio con la PILA, 11.0 (6))
-                    if meta != P0.rounded() {
-                        Task { @MainActor in
-                            try? await Task.sleep(for: .milliseconds(260))
-                            Suoni.tonoOlo()
-                            Aptica.sfoglia()
-                        }
-                    }
                 } else if assePagina == 2, let id = naviga.alzataId {
                     if naviga.alzata < -altezza * 0.16 || v.velocity.height < -600 { chiudiCarta(id) }   // come nel mockup
                     else { withAnimation(.timingCurve(0.33, 1, 0.68, 1, duration: 0.2)) { naviga.alzata = 0 } }
@@ -1978,9 +1967,6 @@ struct EtichettePila: View {
                 let lxs = dopo.map { $0.sx + larghezza * $0.s * 0.114 } ?? .infinity
                 let vista = Double(max(0, min(1, (sxs - max(-12, p.sx)) / 30)))
                 let corto = lxs - lx < 34 + EtichettePila.larghezzaNome(d.nome) + 8
-                // 14.0 (36) (il signore, 10 dic: «ogni icona in alto è tagliata»): l'icona si vede solo se c'è il suo posto prima
-                // dell'icona della pagina dopo (26 punti più 8), altrimenti sfuma: prima le icone delle pagine a sinistra si accavallavano
-                let posto = Double(max(0, min(1, (lxs - lx - 30) / 10)))
                 HStack(spacing: 8) {
                     IconaPila(icona: d.icona)
                     Text(d.nome)
@@ -1992,7 +1978,7 @@ struct EtichettePila: View {
                         .animation(.easeOut(duration: 0.15), value: corto)
                 }
                 .offset(x: lx, y: p.cima - 34)
-                .opacity(max(0, min(1, p.a * vista * posto)))
+                .opacity(max(0, min(1, p.a * vista)))
                 .zIndex(Double(i))
             }
         }

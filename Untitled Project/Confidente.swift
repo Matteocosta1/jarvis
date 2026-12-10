@@ -264,12 +264,10 @@ struct VistaConfidente: View {
                     return "iOS non ha dato il permesso di incollare: tocchi «Consenti» (o Impostazioni › JARVIS › Incolla da altre app)"
                 }
                 testo = testo.isEmpty ? c : testo + "\n" + c
-                Suoni.tocco()
                 let righe = testo.split(separator: "\n").count
                 return "Incollata · \(righe) \(righe == 1 ? "riga" : "righe")"
             case "pensi":
                 guard puoChiedere else { return "Prima incolli la conversazione" }
-                Suoni.tocco()
                 let t = conChat ? "" : testo.trimmingCharacters(in: .whitespacesAndNewlines)
                 if conChat { domanda = "" } else { svuota() }           // mandata: la bozza non serve più
                 // dalla 3V senza chiudere la sezione (l'invio di qui la chiude: va bene solo dalla pagina)

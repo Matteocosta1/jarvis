@@ -296,7 +296,6 @@ struct VistaMessaggi: View {
             switch id {
             case "leggi":
                 guard let v = ricevuti.first(where: { $0.id.uuidString == apertoTab }) else { return nil }
-                Suoni.tocco()
                 MiniSezioni.annuncia?("\(v.nome) scrive: \(v.testo ?? "")", false)
                 return nil
             case "rispondi":
@@ -314,7 +313,6 @@ struct VistaMessaggi: View {
                 return "Annullato"
             default:
                 guard ricevuti.contains(where: { $0.id.uuidString == id }) else { return nil }
-                Suoni.tocco()
                 apertoTab = apertoTab == id ? nil : id
                 return nil
             }
