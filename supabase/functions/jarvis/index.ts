@@ -8037,7 +8037,9 @@ Deno.serve(async (req) => {
             nomiChat.length ? `nella chat chi scrive lo chiami per nome (${nomiChat.join(", ")}) e il signore è Lei: «lei le ha scritto» → «${nomiChat[0]} le ha scritto»` : "",
             // v213: sulle modalità vale lo stato di adesso, non quello che ha detto prima (test delle 08:40: «Nessuna» con confronto acceso)
             !domandaRiservata && parlaDiModalita(ultimaDomanda) ? "sulle modalità vale solo lo stato di adesso scritto qui sopra, anche se prima hai detto altro; dillo con parole tue, senza nominare righe o note" : "",
-            affetto ? `ti sta dimostrando affetto: tu resti col «Sir» (fratello è una parola sua, non gliela restituisci) e rispondi con parole tue, sentite e nuove${giaAffetto.length ? `, diverse da quelle che gli hai già detto prima: «${giaAffetto.slice(-3).join("», «")}»` : ""}` : "",
+            // 333 (10 dic, il signore: «"ti voglio bene" → "anche a me" è una forma sbagliata italiana, si corregge»; dialogo delle 11:49):
+            // la grammatica sta nella nota che c'è già (una entra, una esce), con la coppia sbagliato → giusto come per il lei
+            affetto ? `ti sta dimostrando affetto: tu resti col «Sir» (fratello è una parola sua, non gliela restituisci) e rispondi con parole tue, sentite e nuove; per ricambiare si dice «anch'io» («Anche a me» → «Anch'io»)${giaAffetto.length ? `, diverse da quelle che gli hai già detto prima: «${giaAffetto.slice(-3).join("», «")}»` : ""}` : "",
             notaLei ? "rispondi col lei in ogni parola (la, le, Lei; vuole, sa, me lo dica): il tu è suo, il lei è tuo; se nelle tue risposte di prima c'è del tu, era un errore: non continuarlo" : "",
             correzione ? "ti sta correggendo o è deluso: calmo, poche parole; niente «ha ragione», niente «me lo segno», niente promesse su di te né domande su cosa sistemare" : "",
             SUL_FUNZIONAMENTO.test(ultimaDomanda) ? "parla dell'app o di come funzioni: il sintomo che racconta è vero, una frase sul fatto, niente cause né diagnosi; note e issue solo se le chiede lui" : "",
