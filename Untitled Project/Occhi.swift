@@ -492,6 +492,12 @@ struct Occhi: View {
         // il tasto riporta gli Occhi davanti e le accende
         .schedaTab(cucina ? "Cucina" : "Occhi", perLaTab) { id in
             switch id {
+            case "guarda":
+                // 14.0 (44) (il signore, 10 dic 10:19: «conferma e crea»): GUARDA (Occhi) e COSA CUCINO? (Cucina) portano la fotocamera
+                // a tutto schermo; dopo lo scatto la foto va a JARVIS e la sezione torna da sola nella tab alta
+                MiniSezioni.condivise.tornaDopo.insert(Regia.chiave(cucina ? "Cucina" : "Occhi"))
+                _ = await Regia.condivisa.esegui(["sezione": "Occhi", "azione": "apri"])
+                return nil
             case "spesa":
                 MiniSezioni.chiedi?("Jarvis, aggiungi alla spesa quello che manca per la ricetta che mi hai appena proposto.")
                 return "Chiesto a JARVIS: mette nella Spesa quello che manca"
@@ -509,11 +515,13 @@ struct Occhi: View {
     private var perLaTab: MiniSezioni.Dati {
         if cucina {
             return MiniSezioni.Dati(grande: "Cucina", piccole: ["Quello che manca va nella Spesa"],
-                                    tasti: [MiniSezioni.Tasto(id: "spesa", testo: "AGGIUNGI ALLA SPESA",
+                                    tasti: [MiniSezioni.Tasto(id: "guarda", testo: "COSA CUCINO?", frasi: ["cosa cucino", "cosa posso cucinare"]),
+                                            MiniSezioni.Tasto(id: "spesa", testo: "AGGIUNGI ALLA SPESA",
                                                               frasi: ["aggiungi alla spesa", "aggiungilo alla spesa", "aggiungi quello che manca", "metti in lista quello che manca"])])
         }
-        return MiniSezioni.Dati(grande: "Occhi", piccole: ["Un tocco: tornano davanti"],
-                                tasti: [MiniSezioni.Tasto(id: "etichette", testo: "ETICHETTE", frasi: ["mostra le etichette", "accendi le etichette"]),
+        return MiniSezioni.Dati(grande: "Occhi", piccole: ["GUARDA: scatta e JARVIS le dice cosa vede"],
+                                tasti: [MiniSezioni.Tasto(id: "guarda", testo: "GUARDA", frasi: ["guarda", "scatta e dimmi"]),
+                                        MiniSezioni.Tasto(id: "etichette", testo: "ETICHETTE", frasi: ["mostra le etichette", "accendi le etichette"]),
                                         MiniSezioni.Tasto(id: "cerca", testo: "CERCA", frasi: ["cerca questo sul web", "cercalo sul web"])])
     }
 
@@ -1113,6 +1121,14 @@ struct Occhi: View {
                     consegna([jpeg])
                     scattando = false
                     stato = "INQUADRI E SCATTI"
+                    // 14.0 (44): partiti dal tasto della tab alta (GUARDA, COSA CUCINO?): scattata la foto, tornano nella tab alta
+                    let nome = cucina ? "Cucina" : "Occhi"
+                    if MiniSezioni.condivise.tornaDopo.remove(Regia.chiave(nome)) != nil {
+                        Task { @MainActor in
+                            try? await Task.sleep(for: .milliseconds(900))
+                            MiniSezioni.tornaNellaTab(nome)
+                        }
+                    }
                     return
                 }
                 chiudi(jpeg.map { [$0] } ?? [])
