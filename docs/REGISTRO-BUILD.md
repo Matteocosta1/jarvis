@@ -3318,3 +3318,7 @@ Regola: il tocco sull'ologramma apre la sezione (e la toglie dalla tab alta); tu
 - **Interprete**: la lingua si sceglie nella scheda (la sezione la prende tornando davanti); PARLO traduce lui, ASCOLTA l'altra persona, una frase per volta, col microfono preso come l'Interprete davanti (`MicrofonoSezioni`) e poi lasciato a JARVIS; l'ultima traduzione resta scritta. **Da provare bene: il microfono di JARVIS dopo una traduzione dalla tab alta.**
 - **Ricordi**: `MiniRicordi`: il luogo più recente con i metri; PORTAMI LÌ accende freccia e metri nella scheda (bussola accesa solo con la guida; FERMA la spegne); SALVA QUI salva il posto dove si trova (`luogo_salva`, col nome della via).
 - Non in questa build: il Trainer senza omino (aspetta la scelta del signore tra due grafiche).
+
+## 10 dic, 07:05 · 14.0 (38) · TRAINER SENZA OMINO (il signore 07:02: «b», la sagoma olografica come la persona di Vitals)
+- La miniatura del Trainer (`Miniatura-trainer`, la carta della tab bassa e, ritagliata, l'ologramma della scheda nella tab alta): via l'omino a bastoncini; al suo posto la sagoma olografica del corpo (vetro ciano più chiaro sui bordi, sezioni orizzontali come una scansione, contorno di luce, riga di scansione sul petto, due anelli di base ai piedi). Stessa immagine nella pagina di prova (`mini/trainer.jpg`, `olo/trainer.jpg`, versione 1796882614-8989).
+- Nient'altro: codice uguale alla 37.
