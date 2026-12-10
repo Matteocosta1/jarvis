@@ -436,7 +436,7 @@ final class Pagine: ObservableObject {
     }
 
     /// La fascia invisibile sul bordo sinistro, alta quanto la tab: lo swipe verso destra la richiama.
-    func fascia(_ z: CGRect) -> CGRect { CGRect(x: 0, y: z.minY, width: 24, height: z.height) }
+    func fascia(_ z: CGRect) -> CGRect { CGRect(x: 0, y: z.minY, width: 30, height: z.height) }   // 14.0 (44): 30 punti (prima 24)
 
     // MARK: le carte
 
@@ -632,7 +632,9 @@ struct StratoPagine: View {
                             .offset(x: q.minX - o.x, y: q.minY - o.y)
                             .animation(.timingCurve(0.2, 0.8, 0.2, 1, duration: 0.25), value: q)
                             .zIndex(1)
-                    } else if !sezioneDavanti && !tendina && p.avvio == nil {          // 13.9 (19) · issue 24: anche con la tastiera
+                    // 14.0 (44) (il signore, 10:47: «con una sezione aperta quello spazio è dedicato alla tab e la apra… le tab vanno sempre
+                    // sopra tutto»): la fascia c'è anche sopra una sezione (lì il bordo sinistro non gira la sezione: gira nel resto del bordo)
+                    } else if !tendina && p.avvio == nil {                              // 13.9 (19) · issue 24: anche con la tastiera
                         let f = p.fascia(p.zona())
                         FasciaPagine(totale: visibili.count, ultima: visibili.firstIndex { $0.id == ultima } ?? max(0, visibili.count - 1))
                             .frame(width: f.width, height: f.height)
@@ -720,7 +722,7 @@ struct StratoPagine: View {
     }
 }
 
-/// La fascia invisibile sul bordo sinistro (24 punti, alta quanto la tab): lo swipe verso destra la richiama (un tocco solo no).
+/// La fascia invisibile sul bordo sinistro (30 punti, alta quanto la tab): lo swipe verso destra la richiama (un tocco solo no).
 private struct FasciaPagine: View {
     let totale: Int
     let ultima: Int
