@@ -234,15 +234,15 @@ final class PilaSezioni: ObservableObject {
     }
 
     /// La sezione vicina nel cerchio delle aperte (per lo swipe dai bordi): `passo` +1 la prossima, −1 la precedente.
-    /// Il cerchio comprende JARVIS (nil) fra l'ultima e la prima.
     /// 14.0 (36) (il signore, 10 dic: «quando roteo… mi spariscono dalla tab alta, come fossero tutte aperte»): `salta` sono le sezioni
     /// nella 3V, fuori dal cerchio (passandoci sopra venivano davanti e lasciavano la 3V, una alla volta).
-    func vicina(di id: UUID?, passo: Int, salta: Set<UUID> = []) -> UUID?? {
-        let qui = voci.filter { !salta.contains($0.id) }
-        guard !qui.isEmpty else { return nil }
-        let giro: [UUID?] = qui.map { Optional($0.id) } + [nil]
-        guard let i = giro.firstIndex(where: { $0 == id }) else { return nil }
+    /// 15.0 (3) (il signore, 11 dic 02:28, scelta «giro solo tra le sezioni»: «vado avanti, vado avanti… e poi non posso più tornare
+    /// indietro, a che serve?»): JARVIS non è più nel cerchio. Prima dopo l'ultima sezione arrivava JARVIS e lì il giro finiva (da
+    /// JARVIS i bordi aprono le tab). Ora Meteo → Musica → Foto → Meteo, avanti e indietro; con una sezione sola non gira.
+    func vicina(di id: UUID?, passo: Int, salta: Set<UUID> = []) -> UUID? {
+        let giro = voci.filter { !salta.contains($0.id) }.map(\.id)
+        guard giro.count > 1, let id, let i = giro.firstIndex(of: id) else { return nil }
         let n = giro.count
-        return .some(giro[((i + passo) % n + n) % n])
+        return giro[((i + passo) % n + n) % n]
     }
 }

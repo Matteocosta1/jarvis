@@ -2348,6 +2348,24 @@ final class GestoBassoSezioni: NSObject, UIGestureRecognizerDelegate {
     /// 14.0 (36): il dito è giù su questo swipe (per la rete di sicurezza della tirata rimasta a metà).
     private(set) var attivo = false
 
+    /// 15.0 (3) (il signore, 11 dic 02:43, Confidente: «tenendo premuto per incollare la sezione si trasforma in miniatura… non è
+    /// logico»): il dito che parte su un campo di testo e resta fermo prima di muoversi sta incollando o selezionando (lente, menu
+    /// «Incolla» di iOS), non sta facendo lo swipe. Esempio: premuto 0,5 s sul riquadro della conversazione e poi scivolato di un
+    /// dito in su: la sezione resta ferma e compare «Incolla». Lo swipe svelto che parte sul campo invece funziona come sempre.
+    private static let tenutaTesto: TimeInterval = 0.3
+    private var sulTesto = false
+    private var giuAlle: TimeInterval = 0
+
+    /// Il tocco parte su un campo di testo (TextField, TextEditor: dentro sono UITextField e UITextView di iOS).
+    private static func campoDiTesto(_ v: UIView?) -> Bool {
+        var v = v
+        while let q = v, !(q is UIWindow) {
+            if q is UITextView || q is UITextField { return true }
+            v = q.superview
+        }
+        return false
+    }
+
     @objc private func scorre(_ r: UIPanGestureRecognizer) {
         let t = r.translation(in: finestra), v = r.velocity(in: finestra)
         attivo = r.state == .began || r.state == .changed
@@ -2372,12 +2390,17 @@ final class GestoBassoSezioni: NSObject, UIGestureRecognizerDelegate {
         guard let w = finestra, w.rootViewController?.presentedViewController == nil, puo() else { return false }
         let fondo = w.bounds.height - w.safeAreaInsets.bottom
         let y = tocco.location(in: w).y
-        return y <= fondo && y >= fondo - GestoBassoSezioni.alta
+        guard y <= fondo && y >= fondo - GestoBassoSezioni.alta else { return false }
+        sulTesto = GestoBassoSezioni.campoDiTesto(tocco.view)
+        giuAlle = tocco.timestamp
+        return true
     }
 
     /// Solo verso l'alto (più in su che di lato).
     func gestureRecognizerShouldBegin(_ g: UIGestureRecognizer) -> Bool {
         guard let p = g as? UIPanGestureRecognizer else { return false }
+        // 15.0 (3): sul campo di testo, il dito tenuto fermo è di iOS (incolla, seleziona)
+        if sulTesto, ProcessInfo.processInfo.systemUptime - giuAlle > GestoBassoSezioni.tenutaTesto { return false }
         let t = p.translation(in: finestra)
         return t.y < 0 && -t.y > abs(t.x)
     }

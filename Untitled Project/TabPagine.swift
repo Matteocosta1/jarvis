@@ -632,9 +632,10 @@ struct StratoPagine: View {
                             .offset(x: q.minX - o.x, y: q.minY - o.y)
                             .animation(.timingCurve(0.2, 0.8, 0.2, 1, duration: 0.25), value: q)
                             .zIndex(1)
-                    // 14.0 (44) (il signore, 10:47: «con una sezione aperta quello spazio è dedicato alla tab e la apra… le tab vanno sempre
-                    // sopra tutto»): la fascia c'è anche sopra una sezione (lì il bordo sinistro non gira la sezione: gira nel resto del bordo)
-                    } else if !tendina && p.avvio == nil {                              // 13.9 (19) · issue 24: anche con la tastiera
+                    // 15.0 (3) (il signore, 11 dic 02:28: «quando faccio lo swipe da sinistra verso destra mi si apre la tab bassa… si prende
+                    // male Bordi», scelta «giro solo tra le sezioni»): con una sezione davanti la fascia è spenta e tutto il bordo sinistro
+                    // torna indietro nel giro delle sezioni (dal 10 dic 10:47 lì apriva la tab bassa). Da JARVIS la fascia c'è come sempre
+                    } else if !tendina && p.avvio == nil && !sezioneDavanti {          // 13.9 (19) · issue 24: anche con la tastiera
                         let f = p.fascia(p.zona())
                         FasciaPagine(totale: visibili.count, ultima: visibili.firstIndex { $0.id == ultima } ?? max(0, visibili.count - 1), rett: f)
                             .frame(width: f.width, height: f.height)
@@ -777,6 +778,9 @@ private struct TabPagineVista: View {
     @ObservedObject private var calore = CaloreVetro.condiviso          // 13.9 (18) · issue 22
     /// 13.9 (22): dove stanno le carte nella tab (lì lo swipe lo decidono le carte: lento scorre, deciso chiude)
     @State private var rettLibro: CGRect = .zero
+    /// 15.0 (3) (il signore, 11 dic 02:27–02:28: «lo swipe per chiudere la tab bassa mi sfugge… quella alta è già buona, quella bassa
+    /// è lenta»): come la tab alta, la tab segue il dito verso sinistra e sfuma; lasciata oltre la soglia finisce di andare via da lì.
+    @State private var viaDito: CGFloat = 0
     /// 14.0 (31) · il ritorno: la luce della cornice (da, a, quando, quanto dura), come la 3V all'andata.
     @State private var luceBersaglio: (da: Double, a: Double, t0: Date, dura: Double) = (da: 0, a: 0, t0: .distantPast, dura: 0.18)
     private static func luce(_ l: (da: Double, a: Double, t0: Date, dura: Double), _ ora: Date) -> Double {
@@ -823,13 +827,20 @@ private struct TabPagineVista: View {
         .contentShape(Rectangle())
         .coordinateSpace(.named("tabPagine"))
         // piccola: il dito non apre subito; se corre verso sinistra la chiude, se si alza fermo la apre (i tasti restano tasti)
-        .gesture(DragGesture(minimumDistance: 0).onEnded { v in finePiccola(v) }, including: piccola ? .all : .subviews)
+        .gesture(DragGesture(minimumDistance: 0)
+                    .onChanged { v in if p.piccola { segui(v) } }
+                    .onEnded { v in finePiccola(v) }, including: piccola ? .all : .subviews)
         // 13.9 (22) (il signore, 06:40: «ovunque»): aperta, lo swipe deciso verso sinistra la manda via da tutta la tab (anche dai
         // margini e dalla cornice); sulle carte decidono le carte (lento scorre, deciso chiude)
-        .simultaneousGesture(DragGesture(minimumDistance: 10, coordinateSpace: .named("tabPagine")).onEnded { v in
-            guard !p.piccola, !rettLibro.contains(v.startLocation) else { return }
-            fineTesta(v)
-        })
+        .simultaneousGesture(DragGesture(minimumDistance: 10, coordinateSpace: .named("tabPagine"))
+            .onChanged { v in
+                guard !p.piccola, !rettLibro.contains(v.startLocation) else { return }
+                segui(v)
+            }
+            .onEnded { v in
+                guard !p.piccola, !rettLibro.contains(v.startLocation) else { return }
+                fineTesta(v)
+            })
         // tenuta premuta (0,45 s, il dito fermo): si fissa ◆ / si sgancia
         .simultaneousGesture(LongPressGesture(minimumDuration: 0.45, maximumDistance: 10).onEnded { _ in
             guard !ZoomTab.tocchiFermi else { return }                    // 5 dic: due dita ferme prima del pizzico non fissano
@@ -842,8 +853,11 @@ private struct TabPagineVista: View {
             luceBersaglio = n == 3 ? (da: 1.6, a: 0, t0: ora, dura: 0.5)
                                    : (da: Self.luce(luceBersaglio, ora), a: n == 2 ? 1 : (n == 1 ? 0.45 : 0), t0: ora, dura: 0.18)
         }
+        .offset(x: viaDito)                                               // 15.0 (3): segue il dito che la manda via
+        .opacity(1 - min(0.8, Double(-viaDito) / 200))
         .modifier(NascitaPagine(fase: nascita))
         .modifier(ChiusuraPagine(p: p.chiusura == nil ? 0 : 1, muto: p.chiusura == .muto))
+        .onChange(of: p.chiusura == nil) { _, aperta in if aperta, viaDito != 0 { viaDito = 0 } }   // 15.0 (3): riaperta mentre andava via
         .onAppear {
             ReteTab.condivisa.avvia()
             withAnimation(.timingCurve(0.2, 0.8, 0.2, 1, duration: TempiTab.nascita)) { nascita = 1 }
@@ -873,8 +887,7 @@ private struct TabPagineVista: View {
         // 14.0 (35) (il signore, 10 dic 01:33: «la freccina va a toccare il bordo»): i tasti a 7 punti dal bordo destro, come l'ora dal sinistro
         .padding(EdgeInsets(top: 0, leading: -3, bottom: 0, trailing: -1))
         .contentShape(Rectangle())
-        // lo swipe verso sinistra dalla testata la manda via (sulle pagine il dito scorre e chiude le pagine, mai la tab)
-        .simultaneousGesture(DragGesture(minimumDistance: 10).onEnded { v in fineTesta(v) })
+        // lo swipe verso sinistra dalla testata la manda via: lo prende la tab intera (fuori dalle carte), che segue il dito (15.0 (3))
     }
 
     /// La riga: l'ora, la batteria dell'iPhone, l'orologio con la sua batteria, la rete, i tre tasti. `misura`: la copia invisibile
@@ -1010,7 +1023,7 @@ private struct TabPagineVista: View {
         .padding(.top, 1)
         .padding(.trailing, -3)
         .contentShape(Rectangle())
-        .simultaneousGesture(DragGesture(minimumDistance: 10).onEnded { v in fineTesta(v) })
+        // lo swipe verso sinistra dal piede la manda via: lo prende la tab intera (fuori dalle carte), che segue il dito (15.0 (3))
     }
 
     // MARK: i gesti della tab
@@ -1021,17 +1034,35 @@ private struct TabPagineVista: View {
         return dx > dy * 1.8 && (dx > 50 || (dx > 24 && abs(v.velocity.width) > 400))
     }
 
+    /// 15.0 (3): il dito verso sinistra, chiaramente orizzontale, si porta dietro la tab (col pizzico no).
+    private func segui(_ v: DragGesture.Value) {
+        let dx = v.translation.width, dy = abs(v.translation.height)
+        guard !ZoomTab.tocchiFermi, p.chiusura == nil, dx < 0, -dx > dy * 1.8 else { if viaDito != 0 { viaDito = 0 }; return }
+        viaDito = dx
+    }
+
+    /// Lasciata: via se il dito è andato deciso a sinistra (50 punti, o 24 svelti, o lanciata), altrimenti torna al suo posto.
+    private func lascia(_ v: DragGesture.Value) -> Bool {
+        let dx = v.translation.width, dy = abs(v.translation.height)
+        let lanciata = dx < -24 && v.predictedEndTranslation.width < -170
+        if dx < 0, -dx > dy * 1.8, TabPagineVista.deciso(v) || lanciata, !ZoomTab.tocchiFermi {
+            p.chiudi(muto: false)                                         // la chiusura parte da dove l'ha lasciata il dito
+            return true
+        }
+        if viaDito != 0 { withAnimation(.timingCurve(0.2, 0.8, 0.2, 1, duration: 0.2)) { viaDito = 0 } }
+        return false
+    }
+
     private func fineTesta(_ v: DragGesture.Value) {
-        guard !p.piccola, v.translation.width < 0, TabPagineVista.deciso(v) else { return }
+        guard !p.piccola else { return }
         // 5 dic (video delle 08:32: pizzicando la tab grande, il dito che va a sinistra la mandava via): col pizzico non chiude
-        guard !ZoomTab.tocchiFermi else { return }
-        p.chiudi(muto: false)
+        _ = lascia(v)
     }
 
     private func finePiccola(_ v: DragGesture.Value) {
-        guard Date().timeIntervalSince(p.fissataAlle) > 0.8 else { return }   // la pressione lunga ha appena fissato
-        guard !ZoomTab.tocchiFermi else { return }                           // 5 dic: il dito che si alza dal pizzico non fa niente
-        if v.translation.width < 0, TabPagineVista.deciso(v) { p.chiudi(muto: false); return }
+        guard Date().timeIntervalSince(p.fissataAlle) > 0.8 else { viaDito = 0; return }   // la pressione lunga ha appena fissato
+        guard !ZoomTab.tocchiFermi else { viaDito = 0; return }              // 5 dic: il dito che si alza dal pizzico non fa niente
+        if lascia(v) { return }
         if abs(v.translation.width) < 10, abs(v.translation.height) < 10 { p.stringi(false) }
     }
 }

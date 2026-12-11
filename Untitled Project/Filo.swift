@@ -402,7 +402,44 @@ final class Filo: ObservableObject {
         let riassunto: String = ([s.grande] + s.piccole.prefix(1)).joined(separator: " · ")
         metti(CosaFilo(chiave: chiave, tipo: "sezione", nomi: [s.sezione.lowercased()], titolo: s.sezione, riga: riassunto, detto: s.sezione,
                        sezione: s.sezione))
-        mostra(chiave, titolo: s.sezione, riga: riassunto, sezione: s.sezione, fisso: true, scheda: s)
+        // 15.0 (3) (il signore, 11 dic 02:26–02:33: «che cazzo ci fa fissata se non gliel'ho detto… tieni la tab aperta 10 secondi e
+        // poi, se ci sono più sezioni da vedere, gli dico io fissala»): la mini sezione arriva non fissata (niente puntina); la tab
+        // resta 10 secondi dall'ultima cosa e si nasconde da sola, con tutto dentro (si richiama col bordo destro)
+        mostra(chiave, titolo: s.sezione, riga: riassunto, sezione: s.sezione, scheda: s)
+        programmaNascondi()
+    }
+
+    // MARK: 15.0 (3) · la tab con le mini sezioni si nasconde da sola
+
+    /// Quanto resta la tab alta non fissata con dentro mini sezioni, dall'ultima cosa (arrivo, richiamo, dito, JARVIS che finisce).
+    static let restaMiniSezioni: TimeInterval = 10
+    private var nascondi: Task<Void, Never>?
+    /// Nella tab che si vede c'è almeno una mini sezione.
+    private var conMiniSezioni: Bool { visti.contains { $0.righe.contains { $0.scheda != nil } } }
+    /// La tab che si nasconde da sola: aperta, con mini sezioni, niente di fissato. Le sole notifiche restano (9 dic: «lo tolgo io»).
+    private var siNasconde: Bool { aperta && !vuota && conMiniSezioni && !visti.contains(where: \.fisso) }
+
+    /// Riparte il tempo (o si ferma, se la tab è fissata o non ha mini sezioni).
+    func programmaNascondi() {
+        nascondi?.cancel()
+        nascondi = nil
+        guard siNasconde else { return }
+        nascondi = Task { @MainActor [weak self] in
+            try? await Task.sleep(for: .seconds(Filo.restaMiniSezioni))
+            guard !Task.isCancelled, let self else { return }
+            self.nascondiDaSola()
+        }
+    }
+
+    /// Scaduto il tempo: via come con lo swipe (in silenzio), le mini sezioni restano dentro. Il dito sopra, JARVIS che parla, una
+    /// carta in mano, il visore aperto o il Wiretap che registra: aspetta altri 10 secondi.
+    private func nascondiDaSola() {
+        guard siNasconde else { return }
+        if tocco || voce || Trascina.condiviso.attiva || visore != nil || WiretapAperto.inRegistrazione {
+            programmaNascondi()
+            return
+        }
+        withAnimation(.timingCurve(0.4, 0, 0.8, 0.4, duration: TempiTab.via)) { rimandaVia(daLui: false) }
     }
 
     /// 5 dic · FOTO nella tab (il signore, 04:13–05:06): le foto e i video che JARVIS ha trovato o guardato nel rullino. L'argomento
@@ -711,6 +748,7 @@ final class Filo: ObservableObject {
             tutteE(q, alta: {
                 guard aperta else { return false }
                 Suoni.filoVia()
+                MiniSezioni.condivise.dallaTabAlta.removeAll()                  // 15.0 (3): chiusa da lui, le sezioni aperte da lì non tornano
                 Trascina.condiviso.liberaTutte(chiudendo: true)                 // 14.0 (31): con le sue sezioni (le schede)
                 withAnimation(.timingCurve(0.4, 0, 0.8, 0.4, duration: 0.24)) { _ = togliTutti() }
                 return true
@@ -957,11 +995,18 @@ final class Filo: ObservableObject {
         controllo?.cancel()
         svegli()
         if !muto { Suoni.filo() }
+        programmaNascondi()                                              // 15.0 (3)
         return true
     }
 
     /// Lo swipe a destra su FILO: tutto via (resta da richiamare con lo swipe dal bordo; per cancellare c'è la X).
-    func rimandaVia() {
+    /// `daLui` (15.0 (3), il signore, 11 dic 02:39–02:40: «se io la tab la nascondo o la chiudo… quando chiudo la sezione non ci
+    /// torna»): mandata via da lui (swipe, X, due dita, a voce), le sezioni aperte da lì non sono più legate alla tab alta e con
+    /// «Chiudi» si chiudono davvero. Nascosta da sola (i 10 secondi, la carta che non è entrata) restano legate e ci tornano.
+    func rimandaVia(daLui: Bool = true) {
+        nascondi?.cancel()                                                               // 15.0 (3)
+        nascondi = nil
+        if daLui { MiniSezioni.condivise.dallaTabAlta.removeAll() }
         chiudiVisore()                                                                   // 14.0 (24)
         // 14.0 (36) (scelta B del signore, 10 dic): le schede delle sezioni restano nella 3V, nascoste con lei, e tornano quando la
         // richiama (prima tornavano carte nella tab bassa e sembravano lanciate due volte)
@@ -988,6 +1033,7 @@ final class Filo: ObservableObject {
         let ora = !fonti.isEmpty
         guard ora != tocco else { return }
         tocco = ora
+        if !ora { programmaNascondi() }                                  // 15.0 (3): 10 secondi dall'ultimo tocco
         if ora {
             controllo?.cancel()
             riposa?.cancel()
@@ -1142,6 +1188,7 @@ final class Filo: ObservableObject {
                 if let s = argomenti[k].scade, s < fine { argomenti[k].scade = fine }
             }
             voceOra = nil                                                // ha finito: nessuna riga accesa
+            programmaNascondi()                                          // 15.0 (3): 10 secondi dalla sua ultima parola
             if fuoco, !visti.isEmpty { svegli() }                        // 14 nov: compatta 2,8 s dopo la sua ultima parola
         }
         programma()
@@ -1173,6 +1220,7 @@ final class Filo: ObservableObject {
         argomenti[i].scade = argomenti[i].fisso || Filo.restaDaSolo(argomenti[i]) ? nil : Date().addingTimeInterval(Filo.durata(argomenti[i]))
         argomenti[i].giro += 1
         programma()
+        programmaNascondi()                                              // 15.0 (3): fissata resta, sganciata riparte il tempo
         svegli()
     }
 

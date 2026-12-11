@@ -632,6 +632,8 @@ struct VistaArchivio: View {
     @State private var daEliminare: Voce?
     @State private var scatta = false
     @State private var daCondividere: URL?
+    /// 15.0 (3): gli ultimi 3 file entrati (senza filtri), per la scheda nella tab alta.
+    @State private var ultimi: [Voce] = []
 
     var body: some View {
         CorniceScheda(titolo: "Archivio", sottotitolo: file.map { "\($0.count) file · \(cartelle.count) cartelle" } ?? "apro il disco nel cloud",
@@ -712,6 +714,13 @@ struct VistaArchivio: View {
         .task { await carica() }
         .onChange(of: cartella) { Task { await carica() } }
         .onChange(of: fotoScelta) { Task { await caricaFoto() } }
+        // 15.0 (3) (il signore, 11 dic 02:54: «Archivio… non saprei che mettere»; scelta «Ultimi file»): la scheda nella tab alta, gli
+        // ultimi 3 file entrati (nome, cartella, quando); un tocco sul file lo apre davanti
+        .schedaTab("Archivio", perLaTab) { id in
+            guard id.hasPrefix("f:"), let f = ultimi.first(where: { "f:" + $0.s("percorso") == id }) else { return nil }
+            await apriFile(f)
+            return nil
+        }
         .fileImporter(isPresented: $scegliFile, allowedContentTypes: [.item]) { esito in
             if case .success(let url) = esito { Task { await caricaFile(url) } }
         }
@@ -834,11 +843,23 @@ struct VistaArchivio: View {
         var corpo: [String: Any] = ["archivio": true]
         if let cartella { corpo["cartella"] = cartella }
         if !cerca.trimmingCharacters(in: .whitespaces).isEmpty { corpo["cerca"] = cerca }
+        let senzaFiltri = cartella == nil && cerca.trimmingCharacters(in: .whitespaces).isEmpty   // 15.0 (3)
         guard let o = await VistaVitals.chiama(corpo) else { errore = "Non raggiungo il cervello, Sir."; return }
         if let e = o["errore"] as? String { errore = e; return }
         let v = Voce(o)
         file = v.lista("file")
         cartelle = v.lista("cartelle")
+        if senzaFiltri { ultimi = Array(v.lista("file").prefix(3)) }      // 15.0 (3): l'elenco arriva dal più recente
+    }
+
+    /// 15.0 (3): la scheda nella tab alta. Prima che l'elenco arrivi resta quella di sempre.
+    private var perLaTab: MiniSezioni.Dati {
+        guard file != nil else { return MiniSezioni.Dati() }
+        guard !ultimi.isEmpty else { return MiniSezioni.Dati(grande: "Archivio vuoto", piccole: []) }
+        return MiniSezioni.Dati(grande: "Ultimi file", piccole: [], voci: ultimi.map { f in
+            let cartella = f.s("cartella"), quando = f.s("quando")
+            return MiniSezioni.Voce(id: "f:" + f.s("percorso"), testo: f.s("nome"), coda: cartella.isEmpty ? quando : "\(cartella) · \(quando)")
+        })
     }
 
     private func apriFile(_ f: Voce) async {

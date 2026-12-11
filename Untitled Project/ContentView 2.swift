@@ -1497,14 +1497,15 @@ struct ContentView: View {
             // 4 nov: lo stesso per Studio e Social (anche la pagina ha uno stato solo): Social aperto sopra Studio (o il
             // contrario) e quello di prima resta vivo dietro, con il suo lavoro («tutte restano vive dietro, anche Studio e Social»)
             if unaPagina(s), adesso.contains(where: unaPagina) { pila.vaDietro(s) }
-            // 15.0 (2) (il signore, 10 dic 13:10: «tornano nella tab alta»): una sezione con la fotocamera partita dalla tab alta non si
-            // chiude (la X, «chiudi», dopo lo scatto) e non resta carta (verso JARVIS, un'altra sezione): scende dietro, come sempre, e
-            // finita la discesa la sua carta vola nella 3V
+            // 15.0 (2) (il signore, 10 dic 13:10: «tornano nella tab alta»): una sezione partita dalla tab alta (15.0 (3): tutte, non
+            // solo quelle con la fotocamera) non si chiude (la X, «Chiudi», «chiudi», dopo lo scatto) e non resta carta (verso JARVIS,
+            // un'altra sezione): scende dietro, come sempre, e finita la discesa la sua carta vola nella 3V
             let torna = MiniSezioni.condivise.torna(s, pila: pila)
             if torna != nil { pila.vaDietro(s) }
             var chiusa = false
             withAnimation(StratoPagina.discesa()) { chiusa = pila.spenta(s) }
-            if chiusa { sezioneChiusa(s) } else if let id = torna { MiniSezioni.rientra(id, attesa: 0.35) }
+            // 15.0 (3): la carta parte mentre la pagina scende (prima 0,35 s: aspettava la discesa per aprire la tab bassa)
+            if chiusa { sezioneChiusa(s) } else if let id = torna { MiniSezioni.rientra(id, attesa: 0.1) }
         }
         for s in adesso where !prima.contains(s) {
             // quella che era davanti ed è ancora accesa va dietro (come nel mockup: la sezione di prima resta viva)

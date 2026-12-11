@@ -19,6 +19,28 @@ final class GestoFascia: NSObject, UIGestureRecognizerDelegate {
 
     /// Dove sta la fascia (coordinate della finestra); vuota = non c'è.
     var rett: CGRect = .zero
+    /// 15.0 (3) (il signore, 11 dic 02:28: «se puoi ingrandire un po' la zona… anche giù… senza che dai noia agli altri touch»): la 3V,
+    /// sotto la fascia, una striscia più stretta lungo il bordo (dove parte il pollice dalla cornice del telefono), solo da JARVIS:
+    /// con una sezione davanti lì il bordo destro gira le sezioni. Si calcola al tocco (l'anello può misurarsi dopo la fascia).
+    private var sotto: CGRect { verso < 0 ? GestoFascia.sotto(rett) : .zero }
+
+    /// La striscia: 14 punti lungo il bordo, fino in fondo all'anello delle icone, o fin sopra la prima icona che la toccherebbe
+    /// (anche con la ruota girata). Esempio, iPhone 15 Pro: l'anello arriva a 375,5 punti, la striscia comincia a 379: scende per
+    /// circa 250 punti in più. La prende solo lo swipe verso sinistra; i tocchi passano.
+    private static let stretta: CGFloat = 14
+    private static func sotto(_ fascia: CGRect) -> CGRect {
+        guard fascia.height > 0, let a = Pagine.condivisa.anello, a.lato > 0, a.rett.height > 0 else { return .zero }
+        let schermo = FasciaAlta.finestra?.bounds.width ?? 390
+        let s = a.rett.height / a.lato, mezzo = 19 * s, raggio = s * a.raggio
+        let bordo = schermo - stretta - 2                                  // le icone non devono arrivare qui
+        var giu = a.rett.midY + raggio                                     // al massimo fino in fondo all'anello
+        if raggio > 0, a.rett.midX + raggio + mezzo > bordo {
+            let c = max(-1, min(1, (bordo - mezzo - a.rett.midX) / raggio))
+            giu = a.rett.midY - raggio * sqrt(max(0, 1 - c * c)) - mezzo - 4
+        }
+        guard giu > fascia.maxY + 8 else { return .zero }
+        return CGRect(x: schermo - stretta, y: fascia.maxY, width: stretta, height: giu - fascia.maxY)
+    }
     /// La fascia c'è ma è spenta (FILO da parte: menu SISTEMI o tendina PROTOCOLLI aperti).
     var spenta = false
     /// PAGINE: apre la tab bassa sulla pagina giusta (la mette la fascia, che sa quante pagine ci sono e qual è l'ultima).
@@ -119,13 +141,18 @@ final class GestoFascia: NSObject, UIGestureRecognizerDelegate {
     /// Solo i tocchi che partono nella fascia, con la fascia accesa e nessuna schermata di iOS sopra.
     func gestureRecognizer(_ g: UIGestureRecognizer, shouldReceive tocco: UITouch) -> Bool {
         guard g === dito, accesa, let w = finestra else { return false }
-        return rett.contains(tocco.location(in: w))
+        return dentro(tocco.location(in: w))
+    }
+
+    /// Nella fascia, o nella striscia sotto (solo con JARVIS davanti, nessuna sezione).
+    private func dentro(_ q: CGPoint) -> Bool {
+        rett.contains(q) || (sotto.contains(q) && Regia.condivisa.pila?.davanti == nil)
     }
 
     /// Il dito: solo verso la tab (più di lato che in su o in giù). Il trackpad: solo con il puntatore sulla fascia.
     func gestureRecognizerShouldBegin(_ g: UIGestureRecognizer) -> Bool {
         guard let p = g as? UIPanGestureRecognizer, let w = finestra else { return false }
-        if p === trackpad { return accesa && rett.contains(p.location(in: w)) }
+        if p === trackpad { return accesa && dentro(p.location(in: w)) }
         let t = p.translation(in: w)
         return t.x * verso > 0 && abs(t.x) > abs(t.y)
     }

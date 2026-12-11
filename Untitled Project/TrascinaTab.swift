@@ -118,14 +118,97 @@ final class VideoInCorso {
     private(set) var titolo = ""
     private weak var web: WKWebView?
 
-    func segna(id: String, titolo: String, web: WKWebView) { self.id = id; self.titolo = titolo; self.web = web }
+    func segna(id: String, titolo: String, web: WKWebView) {
+        self.id = id; self.titolo = titolo; self.web = web
+        VideoInCorso.ricorda(VideoTab(id: id, titolo: titolo, da: 0))           // 15.0 (3): l'ultimo guardato
+    }
 
     /// Il video e il secondo a cui è arrivato; il lettore del Browser si ferma (riparte nella 3V).
     func prendi() async -> VideoTab? {
         guard let id, let web else { return nil }
         let t = (try? await web.evaluateJavaScript("(player && player.getCurrentTime) ? player.getCurrentTime() : 0")) as? Double ?? 0
         _ = try? await web.evaluateJavaScript("cmd('pausa')")
-        return VideoTab(id: id, titolo: titolo, da: max(0, t))
+        let v = VideoTab(id: id, titolo: titolo, da: max(0, t))
+        VideoInCorso.ricorda(v)                                                 // 15.0 (3): RIPRENDI riparte da qui
+        return v
+    }
+
+    /// 15.0 (3) (il signore, 11 dic 02:49: «il browser è vuoto… metterei di guardare qualcosa su YouTube»; scelta «YouTube»): l'ultimo
+    /// video guardato nel Browser, per la sua scheda nella tab alta (titolo, quando, RIPRENDI). Sta sul telefono: nessuna chiamata.
+    /// Il secondo da cui riprende si segna quando il video passa nella tab alta; aperto e chiuso nel Browser, riparte dall'inizio.
+    struct Ultimo {
+        let video: VideoTab
+        let quando: Date
+    }
+    private static let chiaveUltimo = "browserUltimoVideo"
+    static func ricorda(_ v: VideoTab) {
+        UserDefaults.standard.set(["id": v.id, "titolo": v.titolo, "da": v.da, "quando": Date().timeIntervalSince1970], forKey: chiaveUltimo)
+    }
+    static var ultimo: Ultimo? {
+        guard let d = UserDefaults.standard.dictionary(forKey: chiaveUltimo), let id = d["id"] as? String, !id.isEmpty else { return nil }
+        let video = VideoTab(id: id, titolo: (d["titolo"] as? String) ?? "", da: (d["da"] as? Double) ?? 0)
+        return Ultimo(video: video, quando: Date(timeIntervalSince1970: (d["quando"] as? Double) ?? 0))
+    }
+}
+
+/// 15.0 (3) (il signore, 11 dic 02:52: «Studio e Social… non ci possiamo inventare niente, neanche dei dati?»; scelte «Progetti» e
+/// «Numeri»): le righe delle loro schede nella tab alta, lette dai file che le due pagine salvano già sull'iPhone. Nessuna chiamata,
+/// nessun costo. Esempio: Studio «Portachiavi KR» · «4 progetti · ultimo ieri 22:40»; Social «12,4K follower» · «@kingrusto · +38 in
+/// 7 giorni» · «Ultimo post · ♥ 1.240 · 86 commenti». I numeri sono quelli dell'ultima apertura di Social.
+nonisolated enum SchedeLocali {
+    struct Riga: Equatable, Sendable {
+        let grande: String
+        let piccole: [String]
+    }
+
+    private static func file(_ nome: String) -> URL? {
+        FileManager.default.urls(for: .applicationSupportDirectory, in: .userDomainMask).first?.appendingPathComponent(nome)
+    }
+
+    /// Studio: il progetto salvato per ultimo e quanti sono (l'archivio dello Studio, studio-archivio.json).
+    static func studio() -> Riga {
+        guard let u = file("studio-archivio.json"), let d = try? Data(contentsOf: u),
+              let archivio = try? JSONDecoder().decode([String: String].self, from: d),
+              let j = archivio["jarvisStudioArchivio1"]?.data(using: .utf8),
+              let o = (try? JSONSerialization.jsonObject(with: j)) as? [String: Any],
+              let progetti = o["progetti"] as? [[String: Any]], !progetti.isEmpty else { return Riga(grande: "Nessun progetto", piccole: []) }
+        let data = { (p: [String: Any]) -> Double in (p["data"] as? NSNumber)?.doubleValue ?? 0 }
+        let ultimo = progetti.max { data($0) < data($1) } ?? progetti[0]
+        let nome = (ultimo["nome"] as? String).flatMap { $0.isEmpty ? nil : $0 } ?? "Progetto"
+        var riga = progetti.count == 1 ? "1 progetto" : "\(progetti.count) progetti"
+        let t = data(ultimo)
+        if t > 0 { riga += " · ultimo " + quando(Date(timeIntervalSince1970: t > 1e11 ? t / 1000 : t)) }   // la pagina li data in millisecondi
+        return Riga(grande: nome, piccole: [riga])
+    }
+
+    /// Social: i follower, i nuovi in 7 giorni e l'ultimo post, dall'ultimo stato buono di Instagram (social-stato.json).
+    static func social() -> Riga {
+        guard let u = file("social-stato.json"), let d = try? Data(contentsOf: u),
+              let o = (try? JSONSerialization.jsonObject(with: d)) as? [String: Any],
+              let p = o["profilo"] as? [String: Any] else { return Riga(grande: "Instagram", piccole: ["I numeri arrivano aprendo Social"]) }
+        var prima = (p["username"] as? String).map { "@" + $0 } ?? ""
+        if let numeri = (o["report"] as? [String: Any])?["numeri"] as? [[Any]], let f = numeri.first, f.count > 2,
+           let nuovi = f[2] as? String, nuovi.hasSuffix("in 7 giorni") {
+            prima += prima.isEmpty ? nuovi : " · " + nuovi
+        }
+        var piccole: [String] = prima.isEmpty ? [] : [prima]
+        if let m = (o["media"] as? [[String: Any]])?.first {                   // il più recente (Instagram li dà dal più nuovo)
+            let like = (m["like"] as? NSNumber)?.intValue ?? 0, comm = (m["comm"] as? NSNumber)?.intValue ?? 0
+            piccole.append("Ultimo post · ♥ \(numero(like)) · \(numero(comm)) \(comm == 1 ? "commento" : "commenti")")
+        }
+        return Riga(grande: "\((p["followerTesto"] as? String) ?? "—") follower", piccole: piccole)
+    }
+
+    /// «oggi 14:20», «ieri 22:40», «10 dic».
+    static func quando(_ d: Date) -> String {
+        let c = Calendar.current, f = DateFormatter()
+        f.locale = Locale(identifier: "it_IT")
+        f.dateFormat = c.isDateInToday(d) || c.isDateInYesterday(d) ? "HH:mm" : "d MMM"
+        return (c.isDateInToday(d) ? "oggi " : c.isDateInYesterday(d) ? "ieri " : "") + f.string(from: d)
+    }
+
+    private static func numero(_ n: Int) -> String {
+        n.formatted(.number.locale(Locale(identifier: "it_IT")))
     }
 }
 
@@ -532,7 +615,7 @@ final class Trascina: ObservableObject {
                 return
             }
             filo.bersaglio = 0
-            if !self.eraAperta { withAnimation(.timingCurve(0.4, 0, 0.8, 0.4, duration: TempiTab.via)) { filo.rimandaVia() } }
+            if !self.eraAperta { withAnimation(.timingCurve(0.4, 0, 0.8, 0.4, duration: TempiTab.via)) { filo.rimandaVia(daLui: false) } }
             self.fine()
             if fissa { withAnimation(.timingCurve(0.2, 0.8, 0.2, 1, duration: 0.22)) { Pagine.condivisa.fissaOSgancia() } }
         }
@@ -662,6 +745,10 @@ struct SchedaTabVista: View {
                 miniSpesa(lista)
             } else if s.voce != nil, k == "briefing", let agenda = mini.agenda {
                 miniAgenda(agenda)
+            } else if s.voce != nil, k == "browser" {
+                miniBrowser()
+            } else if s.voce != nil, k == "studio" || k == "social" {
+                RigaLocale(k: k) { r in riga(grande: r?.grande ?? "", piccole: r?.piccole ?? []) }
             } else if s.voce != nil, let d = mini.schede[k] {
                 miniGenerica(d, k)
             } else {
@@ -783,6 +870,27 @@ struct SchedaTabVista: View {
         }
         if let esito, !d.voci.contains(where: { $0.id == esito.id }) { EsitoScheda(testo: esito.testo) }
         if let n = d.nota { EsitoScheda(testo: n) }
+    }
+
+    /// 15.0 (3) (il signore, 11 dic 02:49; scelta «YouTube»): l'ultimo video guardato nel Browser; RIPRENDI lo fa ripartire qui nella
+    /// scheda (il lettore di sempre, MiniVideo), dal secondo in cui era passato nella tab alta.
+    @ViewBuilder private func miniBrowser() -> some View {
+        if let u = VideoInCorso.ultimo {
+            riga(grande: u.video.titolo.isEmpty ? "YouTube" : u.video.titolo, piccole: ["YouTube · \(SchedeLocali.quando(u.quando))"])
+            if s.youtube == nil {
+                HStack(spacing: 6) {
+                    TastoScheda(testo: "RIPRENDI") { riprendi(u.video) }
+                }
+            }
+        } else {
+            riga(grande: "YouTube", piccole: ["Nessun video guardato"])
+        }
+    }
+
+    private func riprendi(_ v: VideoTab) {                                   // il suono del tocco lo dà il tasto
+        var c = s
+        c.youtube = v
+        Filo.condiviso.mostraScheda(c)
     }
 
     /// 14.0 (32) · AGENDA nella 3V (la scheda del Briefing, come la pagina di prova): gli impegni di oggi; un tocco su uno dice quando
@@ -997,10 +1105,12 @@ final class MiniSezioni: ObservableObject {
     /// scheda (SCANSIONA, GUARDA…) le porta davanti; col risultato tornano da sole nella tab alta, come «su lo Scanner» a voce.
     /// 15.0 (2) (il signore, 10 dic 13:10, scelta «tornano nella tab alta»: «sparisce dalla tab… ma non torna neanche nell'altra»):
     /// una sezione con la fotocamera partita dalla tab alta (il tasto della scheda, il tocco sull'ologramma, «apri» con la scheda lì)
-    /// ci torna comunque la si lasci: la X, «chiudi», dopo lo scatto, verso JARVIS o un'altra sezione. Prima la X la chiudeva del
+    /// ci torna comunque la si lasci (15.0 (3): tutte le sezioni, non solo quelle con la fotocamera): la X, «chiudi», dopo lo scatto, verso JARVIS o un'altra sezione. Prima la X la chiudeva del
     /// tutto e spariva da tutte e due le tab. Si chiude davvero con lo swipe a sinistra sulla sua scheda nella tab alta, buttando via
     /// la sua carta (tab bassa o PILA), con «chiudi tutto» e col Profiler dopo PROFILA (approvato il 10 dic 10:49). Il nome che si
     /// vede (Occhi e Cucina sono la stessa sezione), come le schede della 3V.
+    /// 15.0 (3) (il signore, 11 dic 02:40: «esatto, penso sia il più logico»): se la tab alta la manda via lui (swipe, X, «chiudi la
+    /// tab», «nascondila») il legame si scioglie e la sezione con «Chiudi» si chiude davvero; nascosta da sola (10 secondi) resta.
     var dallaTabAlta: Set<String> = []
     /// Manda dietro la sezione davanti (ContentView: come «mettila da parte», senza il volo nel reattore).
     static var mandaDietro: (() -> Void)?
@@ -1018,33 +1128,44 @@ final class MiniSezioni: ObservableObject {
         rientra(v.id)
     }
 
-    /// Una sezione con la fotocamera è uscita dalla 3V per venire davanti: quando la si lascia, ci torna.
+    /// Una sezione è uscita dalla 3V per venire davanti: quando la si lascia, ci torna.
+    /// 15.0 (3) (il signore, 11 dic 02:35, scelta «tornano tutte su»: «tutte le altre che fanno? Chiudi, si chiude e la tab alta rimane
+    /// vuota?»): tutte, con o senza fotocamera (nella 15.0 (2) solo quelle con la fotocamera; il Meteo con «Chiudi» si chiudeva del tutto).
     static func partitaDallaTabAlta(_ v: PilaSezioni.Voce) {
-        guard v.sezione.conFotocamera else { return }
         condivise.dallaTabAlta.insert(Regia.chiave(v.nomeVisto))
     }
 
     /// La sezione `s` sta lasciando il posto davanti (la X, «chiudi», verso JARVIS…): se era partita dalla tab alta, il segno si
     /// consuma e torna la sua voce (va dietro invece di chiudersi, poi `rientra`). Nil: niente da fare, la sezione fa come sempre.
     func torna(_ s: Sezione, pila: PilaSezioni) -> UUID? {
-        guard s.conFotocamera, let v = pila.voce(s), dallaTabAlta.remove(Regia.chiave(v.nomeVisto)) != nil else { return nil }
+        guard let v = pila.voce(s), dallaTabAlta.remove(Regia.chiave(v.nomeVisto)) != nil else { return nil }
         return v.id
     }
 
-    /// La sezione `id` (aperta, dietro) torna nella 3V: la sua carta va al centro della tab bassa e vola su (aperta per l'occasione
-    /// se era chiusa), dopo `attesa` secondi (la discesa della sezione). La strada di «su lo Scanner».
+    /// La sezione `id` (aperta, dietro) torna nella 3V, dopo `attesa` secondi. Con la tab bassa già su, la sua carta va al centro e
+    /// vola su da lì.
+    /// 15.0 (3) (il signore, 11 dic 02:47, lo Scanner con la X: «fa il saltino che torna nella tab bassa e poi il saltino in quella
+    /// alta… la logica è sbagliata, adattiamoci alle logiche di ora»): la tab bassa non si apre più apposta. La carta della sezione
+    /// nasce al centro dello schermo, mentre la pagina se ne va, e vola dritta nella 3V, come «lanciala nella tab». Esempio: Scanner
+    /// aperto dalla tab alta, X: la pagina scende e la sua carta sale nella tab alta, un solo volo.
     static func rientra(_ id: UUID, attesa: Double = 0) {
         Task { @MainActor in
             if attesa > 0 { try? await Task.sleep(for: .seconds(attesa)) }
             let p = Pagine.condivisa
-            guard Regia.condivisa.pila?.voci.contains(where: { $0.id == id }) == true, !p.in3V.contains(id) else { return }
+            guard let v = Regia.condivisa.pila?.voci.first(where: { $0.id == id }), !p.in3V.contains(id) else { return }
+            // 15.0 (3): la tab alta si era nascosta da sola (i 10 secondi): torna com'era, con tutto dentro, e accoglie la sezione
+            if !Filo.condiviso.aperta { _ = Filo.condiviso.richiama(muto: true) }
             if p.su {
                 if !p.lancia(id: id) { Suoni.errore() }
                 return
             }
-            _ = await Regia.condivisa.esegui(["azione": "pagineapri"])
-            try? await Task.sleep(for: .milliseconds(380))
-            if !Pagine.condivisa.lancia(id: id) { Suoni.errore() }
+            let t = Trascina.condiviso
+            guard !t.attiva else { Suoni.errore(); return }
+            let schermo = FasciaAlta.finestra?.bounds ?? CGRect(x: 0, y: 0, width: 390, height: 844)
+            let centro = CGPoint(x: schermo.midX, y: schermo.midY)
+            t.prendi(voce: id, nome: v.nomeVisto, immagine: Pagine.miniatura(v), centro: centro, misura: p.misuraCarta, dito: centro,
+                     indice: p.ordine.firstIndex(of: id) ?? 0, totale: max(1, p.ordine.count), chiudi: { _ in })
+            t.lanciaVerso3V()
         }
     }
 
@@ -1091,10 +1212,17 @@ final class MiniSezioni: ObservableObject {
     // fuori dalla 3V le stesse parole restano quelle di prima (il cervello, gli altri comandi). Si prova dopo i comandi delle tab.
 
     /// Le sezioni con la scheda nella 3V che si vede adesso.
+    /// 15.0 (3) (scelta del signore, 11 dic: «chiede di salvare»): più il Wiretap davanti quando, fermato, chiede «La salvo
+    /// nell'Archivio?»: lì «sì» salva come il tasto SALVA. Solo in quel momento: gli altri suoi tasti a voce restano della 3V.
     private var nella3V: [PilaSezioni.Voce] {
-        guard Filo.condiviso.aperta, let pila = Regia.condivisa.pila else { return [] }
+        guard let pila = Regia.condivisa.pila else { return [] }
+        var davanti: [PilaSezioni.Voce] = []
+        if let d = pila.voceDavanti, d.sezione == .wiretap, schede["wiretap"]?.tasti.contains(where: { $0.id == "salva" }) == true {
+            davanti = [d]
+        }
+        guard Filo.condiviso.aperta else { return davanti }
         let in3V = Pagine.condivisa.in3V
-        return pila.voci.filter { in3V.contains($0.id) }
+        return pila.voci.filter { in3V.contains($0.id) && $0.id != davanti.first?.id } + davanti
     }
 
     /// Cosa farebbe la frase (senza farlo): la sezione e il tasto.
@@ -1506,6 +1634,22 @@ struct PresaScheda: ViewModifier {
             )
             .onChange(of: tenuta) { _, giu in
                 if !giu, presa { presa = false; Trascina.condiviso.annulla() }
+            }
+    }
+}
+
+/// 15.0 (3): la riga di Studio o Social, letta fuori dal thread dello schermo quando la scheda arriva (il file dello Studio contiene
+/// anche le anteprime dei progetti: letto a ogni disegno fermerebbe le animazioni).
+private struct RigaLocale<Contenuto: View>: View {
+    let k: String
+    @ViewBuilder let contenuto: (SchedeLocali.Riga?) -> Contenuto
+    @State private var r: SchedeLocali.Riga?
+
+    var body: some View {
+        contenuto(r)
+            .task(id: k) {
+                let chiave = k
+                r = await Task.detached(priority: .utility) { chiave == "studio" ? SchedeLocali.studio() : SchedeLocali.social() }.value
             }
     }
 }

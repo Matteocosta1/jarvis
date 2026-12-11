@@ -385,6 +385,8 @@ struct VistaWiretap: View {
     @State private var salvando = false
     /// 14.0 (37): fermata dalla 3V con del testo: la scheda chiede se salvarla nell'Archivio.
     @State private var chiedeArchivio = false
+    /// 15.0 (3): il foglio «SALVARE LA REGISTRAZIONE?» è salito con lo STOP (salvata o scartata, il Wiretap resta aperto), non con «Chiudi».
+    @State private var foglioDaStop = false
 
     @StateObject private var w = Wiretap()
     @State private var copiato = false
@@ -432,7 +434,7 @@ struct VistaWiretap: View {
                     Button {
                         Suoni.tocco()
                         UIImpactFeedbackGenerator(style: .rigid).impactOccurred()
-                        if w.attivo { w.ferma() } else { Task { await w.avvia() } }
+                        if w.attivo { w.ferma(); dopoLoStop() } else { Task { await w.avvia() } }
                     } label: {
                         ZStack {
                             Circle().stroke(Color.red.opacity(0.9), lineWidth: 3).frame(width: 78, height: 78)
@@ -546,10 +548,7 @@ struct VistaWiretap: View {
             case "rec":
                 if w.attivo {
                     w.ferma()
-                    if !w.testo.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty {
-                        chiedeArchivio = true
-                        MiniSezioni.annuncia?("La salvo nell'Archivio, Sir?", true)
-                    }
+                    dopoLoStop()
                 } else {
                     chiedeArchivio = false
                     // 14.0 (41) (il signore, 08:44: «4 minuti che registravo» e STOP non fermava): l'avvio non tiene occupata la
@@ -558,9 +557,11 @@ struct VistaWiretap: View {
                 }
                 return nil
             case "salva":
-                let testo = VistaWiretap.documento(w), nome = VistaWiretap.nomePredefinito(w)
+                // 15.0 (3): «sì» col foglio su (Wiretap davanti) salva col nome del foglio, e il foglio scende
+                let testo = VistaWiretap.documento(w), nome = chiediSalva && !nomeSalva.isEmpty ? nomeSalva : VistaWiretap.nomePredefinito(w)
                 if let errore = await VistaWiretap.salvaInArchivio(testo, nome: nome) { return "Non salvata: \(errore)" }
                 chiedeArchivio = false
+                if chiediSalva, foglioDaStop { withAnimation(.salitaFoglio) { chiediSalva = false }; foglioDaStop = false }
                 w.cancella()
                 return "Salvata nell'Archivio › Wiretap"
             case "riassumi":
@@ -570,6 +571,7 @@ struct VistaWiretap: View {
                 return "JARVIS la riassume a voce"
             case "scarta":
                 chiedeArchivio = false
+                if chiediSalva, foglioDaStop { withAnimation(.salitaFoglio) { chiediSalva = false }; foglioDaStop = false }
                 w.cancella()
                 return "Scartata"
             default:
@@ -606,8 +608,30 @@ extension VistaWiretap {
                                 nota: chiedeArchivio && !w.attivo && !w.testo.isEmpty ? "JARVIS: «La salvo nell'Archivio?»" : nil)
     }
 
+    /// 15.0 (3) (il signore, 11 dic 02:26: «premi REC, lasci registrare, dici la voce, poi stoppi, non succede niente, non va a Jarvis,
+    /// non salva»; scelta «chiede di salvare»): fermata col suo tasto, qui o nella tab alta, JARVIS risponde sempre. Con del testo
+    /// chiede «La salvo nell'Archivio, Sir?» e «sì» la salva; senza parole trascritte lo dice. Davanti sale anche il foglio con la
+    /// domanda (SALVA · NON SALVARE · ANNULLA), scritta a schermo; dalla tab alta la scheda mostra SALVA · RIASSUMI · SCARTA.
+    /// Esempio: REC, «domani consegna a Rozzano», STOP: «La salvo nell'Archivio, Sir?», «sì»: Archivio › Wiretap. Il Wiretap resta
+    /// aperto, pronto per un'altra.
+    fileprivate func dopoLoStop() {
+        guard !w.testo.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty else {
+            chiedeArchivio = false
+            MiniSezioni.annuncia?("Non ho sentito parole, Sir.", false)
+            return
+        }
+        chiedeArchivio = true
+        MiniSezioni.annuncia?("La salvo nell'Archivio, Sir?", true)
+        guard !dietro, !chiediSalva else { return }
+        nomeSalva = VistaWiretap.nomePredefinito(w)
+        foglioDaStop = true
+        Suoni.schedaApre()
+        withAnimation(.salitaFoglio) { chiediSalva = true }
+    }
+
     fileprivate func chiediChiusura() {
         guard !salvando else { return }
+        foglioDaStop = false
         w.ferma()
         guard !w.testo.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty else { w.cancella(); chiudi(); return }
         nomeSalva = VistaWiretap.nomePredefinito(w)
@@ -620,17 +644,24 @@ extension VistaWiretap {
         ZStack(alignment: .bottom) {
             Color.black.opacity(0.001).ignoresSafeArea()               // sotto il foglio non si tocca niente
             FoglioSalva(titolo: "SALVARE LA REGISTRAZIONE?",
-                        sotto: salvando ? "Salvo nell'Archivio…" : "Chiudo il Wiretap · \(w.minuti) min, non salvata",
+                        sotto: salvando ? "Salvo nell'Archivio…"
+                            : (foglioDaStop ? "Fermata · \(w.minuti) min, non salvata" : "Chiudo il Wiretap · \(w.minuti) min, non salvata"),
                         nome: $nomeSalva,
                         nota: "SALVA la mette nell'Archivio, cartella Wiretap. NON SALVARE butta il testo.",
                         salva: { salva() },
                         nonSalvare: {
                             guard !salvando else { return }
                             withAnimation(.salitaFoglio) { chiediSalva = false }
+                            chiedeArchivio = false
                             w.cancella()
-                            chiudi()
+                            if foglioDaStop { foglioDaStop = false } else { chiudi() }   // 15.0 (3): dallo STOP resta aperto
                         },
-                        annulla: { guard !salvando else { return }; withAnimation(.salitaFoglio) { chiediSalva = false } })
+                        annulla: {
+                            guard !salvando else { return }
+                            withAnimation(.salitaFoglio) { chiediSalva = false }
+                            chiedeArchivio = false
+                            foglioDaStop = false
+                        })
         }
         .ignoresSafeArea(.container, edges: .bottom)
         .transition(.move(edge: .bottom))
@@ -650,8 +681,9 @@ extension VistaWiretap {
                 w.problema = "Non salvata: \(errore)"
             } else {
                 Suoni.schedaPronta()
+                chiedeArchivio = false
                 w.cancella()
-                chiudi()
+                if foglioDaStop { foglioDaStop = false } else { chiudi() }   // 15.0 (3): dallo STOP resta aperto, pronto per un'altra
             }
         }
     }
