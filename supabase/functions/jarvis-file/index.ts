@@ -373,7 +373,7 @@ const numero = (t: string) => /^[\s€$£+\-]*[\d.,']+\s*(€|%|\$|£|EUR)?\s*$/
 class Foglio {
   private doc: PDFDocument; private r: PDFFont; private b: PDFFont;
   private pagina!: PDFPage; y = 0;
-  readonly m = cqw(7); readonly largo = FOGLIO.w - 2 * cqw(7); private readonly fondo = FOGLIO.h - cqw(7) - cqw(4);
+  readonly m = cqw(7); readonly largo = FOGLIO.w - 2 * cqw(7); private readonly fondo = FOGLIO.h - cqw(7) - cqw(1.2);   // il testo scende fino a sopra «pagina 1 di N»
   constructor(doc: PDFDocument, r: PDFFont, b: PDFFont) { this.doc = doc; this.r = r; this.b = b; this.nuova(); }
   nuova() { this.pagina = this.doc.addPage([FOGLIO.w, FOGLIO.h]); this.y = this.m; }
   spazio(h: number) { this.y += h; }
