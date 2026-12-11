@@ -81,7 +81,7 @@ struct StratoFilo: View {
     @ObservedObject private var filo = Filo.condiviso
     /// 15.0 (5) (il signore, 12:32: «fa che non succeda… più è fluida e leggera, meno succede»): la scheda, costruita la prima volta,
     /// resta pronta in memoria, nascosta e ferma; uscire è solo mostrarla e farla nascere (prima ogni uscita la costruiva da capo:
-    /// una volta mezzo secondo fermo nella 15.0 (4)); rientrare è la nascita al contrario, senza smontarla.
+    /// una volta mezzo secondo fermo nella 15.0 (4)); rientrare (15.0 (8)) è scivolare dritta oltre il bordo, senza smontarla.
     @State private var pronta = false
     /// 13.1: il menu SISTEMI o la tendina PROTOCOLLI sono aperti (stanno nello stesso angolo): FILO si fa da parte finché si chiudono.
     var daParte = false
@@ -101,11 +101,11 @@ struct StratoFilo: View {
                     .padding(.trailing, 10)
                     .allowsHitTesting(mostra)
                     .accessibilityHidden(!mostra)
-                    // 15.0 (5) (il signore, 12:10: «devono rientrare come escono»): il rientro è la nascita al contrario, dallo stesso
-                    // angolo, da dove l'ha lasciata il dito; 15.0 (7): la nascita esattamente all'indietro (TempiTab.curvaVia, 0,2 s)
+                    // 15.0 (8) (il signore, 11 dic 16:55: «la fai rientrare dritta»): se mai la scheda venisse tolta, scivola dritta
+                    // oltre il bordo destro come il rientro (di solito resta pronta e rientra da sé, SchedaFilo.nascosta)
                     .transition(.asymmetric(insertion: .identity,
-                                            removal: AnyTransition.modifier(active: NascitaFilo(fase: 0), identity: NascitaFilo(fase: 1))
-                                                .animation(TempiTab.curvaVia)))   // la nascita la fa la scheda; 15.0 (7): il rientro è la nascita all'indietro
+                                            removal: AnyTransition.offset(x: SchedaFilo.fuori * SchedaFilo.zoomMassimo)
+                                                .animation(TempiTab.curvaVia)))   // la nascita la fa la scheda
             }
             // 13.1 (il signore, 14 nov: «per richiamarlo il modo migliore per non dare noia alle icone dell'anello»; 02:40: niente
             // punto di luce, «swipe invisibile in alto»): con FILO via e qualcosa da richiamare, lo swipe verso sinistra dal bordo
@@ -254,7 +254,8 @@ private struct SchedaFilo: View {
     let vetro: Bool
     /// Debug 13.8 (8), punto 7: FILO nascosto (menu SISTEMI o tendina aperti): la cornice non si ridisegna (120 volte al secondo).
     var fermo = false
-    /// 15.0 (5): pronta in memoria ma nascosta (via o nascosta da sola): rientra con la nascita al contrario e resta lì, ferma.
+    /// 15.0 (5): pronta in memoria ma nascosta (via o nascosta da sola): rientra (15.0 (8): scivola dritta oltre il bordo destro) e
+    /// resta lì, ferma.
     var nascosta = false
     @ObservedObject private var filo = Filo.condiviso
     /// 14.0 (31): con una scheda in mano (il ritorno verso la tab bassa) la lista non scorre e la tab non va via col dito.
@@ -286,6 +287,8 @@ private struct SchedaFilo: View {
     @State private var lampoZoom: Double = 0
 
     static let larghezza: CGFloat = 212
+    /// 15.0 (8): quanto scivola a destra per uscire tutta dallo schermo (dentro lo zoom: ingrandita va più in là da sé).
+    static let fuori: CGFloat = larghezza + TempiTab.oltre
     static let altezzaMassima: CGFloat = 200
     /// 5 dic: con le foto la lista è più alta (il grande e la fila sotto si vedono interi, come il mockup).
     static let altezzaConFoto: CGFloat = 268
@@ -467,7 +470,8 @@ private struct SchedaFilo: View {
         })
         .onChange(of: trascina) { _, v in
             Filo.condiviso.toccato(v, da: "trascina")                     // finito (o interrotto): altri 2,8 secondi
-            if !v, dx != 0 { withAnimation(.easeOut(duration: 0.2)) { dx = 0 } }
+            // 15.0 (8): andata via, il dito che si alza non la riporta indietro (sta scivolando fuori dallo schermo)
+            if !v, dx != 0, !nascosta { withAnimation(.easeOut(duration: 0.2)) { dx = 0 } }
         }
         // 5 dic · ZOOM A DUE DITA (il signore, 05:10–05:16: «sempre in modo olografico, sempre cool», «super fluido in stile Apple»;
         // 06:20: «a una certa si fermi», il colpo al massimo e alla misura di nascita): la tab e quello che c'è dentro crescono
@@ -498,11 +502,12 @@ private struct SchedaFilo: View {
         }
         .modifier(NascitaFilo(fase: fase))
         .onAppear { if !nascosta { withAnimation(.timingCurve(0.2, 0.8, 0.2, 1, duration: TempiTab.nascita)) { fase = 1 } } }
-        // 15.0 (5) (il signore, 12:10: «devono rientrare come escono»): via è la nascita al contrario, da dove l'ha lasciata il dito,
-        // 0,2 s (15.0 (7): la curva della nascita rovesciata); richiamata riparte da zero (il dito, la cornice che si accende) e nasce come la prima volta
+        // 15.0 (8) (il signore, 11 dic 16:53–18:41: «la fai rientrare dritta… super fluida, super velocissima»): via non si chiude
+        // più; intera e piena scivola dritta oltre il bordo destro, da dove l'ha lasciata il dito, in 0,16 s (TempiTab.curvaVia);
+        // richiamata riparte da zero (il dito, la cornice che si accende) e nasce come la prima volta
         .onChange(of: nascosta) { _, n in
             if n {
-                withAnimation(TempiTab.curvaVia) { fase = 0 }                             // 15.0 (7): la nascita all'indietro
+                withAnimation(TempiTab.curvaVia) { dx = Self.fuori }
             } else {
                 var t = Transaction()
                 t.disablesAnimations = true

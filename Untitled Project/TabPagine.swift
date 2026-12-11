@@ -233,7 +233,7 @@ final class Pagine: ObservableObject {
     /// ferma e lasciata, la tab si fissa all'alzarsi del dito (Trascina).
     var ditoSuCarta = false
     @Published private(set) var nataDa = Date()
-    /// Si sta chiudendo: verso il bordo sinistro (lui) o richiudendosi in una riga (da sola).
+    /// Si sta chiudendo: chiusa da lui o da sola (15.0 (8): tutte e due scivolano dritte oltre il bordo sinistro).
     enum Chiusura: Equatable { case via, muto }
     @Published private(set) var chiusura: Chiusura?
     /// L'avvio: le icone di tutte le sezioni che scorrono come dischi, da «interface» a «operational».
@@ -380,8 +380,8 @@ final class Pagine: ObservableObject {
         Filo.condiviso.adattaZoom()                                       // 5 dic: la alta ingrandita non la copre
     }
 
-    /// Chiusa da lui (swipe, tasto): scivola verso il bordo sinistro; da sola (una sezione davanti, l'avvio finito): si richiude in
-    /// una riga di luce. 0,24 s, poi non c'è più.
+    /// Chiusa da lui (swipe, tasto, a voce) o da sola (una sezione davanti, l'avvio finito): 15.0 (8) intera e piena scivola dritta
+    /// oltre il bordo sinistro (ChiusuraPagine), 0,16 s, poi non c'è più.
     func chiudi(muto: Bool) {
         guard su, chiusura == nil else { return }
         annullaNascondi()
@@ -389,8 +389,8 @@ final class Pagine: ObservableObject {
         giro += 1
         let mio = giro, gm = giroMini
         if !muto { Suoni.tabVia() }                                       // 15.0 (4): il suono della tab che va via
-        // 15.0 (7): la nascita esattamente all'indietro (TempiTab.curvaVia, 0,2 s): la riga schiacciata dura un lampo, come all'uscita
-        withAnimation(TempiTab.curvaVia) { chiusura = muto ? .muto : .via }          // 15.0 (7): la nascita all'indietro
+        // 15.0 (8): scivola dritta fuori dallo schermo, intera (TempiTab.curvaVia, 0,16 s)
+        withAnimation(TempiTab.curvaVia) { chiusura = muto ? .muto : .via }
         Task { @MainActor in
             try? await Task.sleep(for: .milliseconds(Int(TempiTab.via * 1000) + 10))
             guard mio == self.giro else { return }
@@ -451,7 +451,7 @@ final class Pagine: ObservableObject {
 
     // MARK: 15.0 (4) · i 10 secondi (il signore, 11 dic 10:30: «anche la tab bassa può sparire dopo 10 secondi come l'altra, se non
     // la fisso io»). Come la tab alta: 10 secondi dall'ultima cosa (aperta, il dito che si alza dalla tab, una carta che arriva o
-    // ci passa sopra), poi si richiude da sola in una riga di luce. Aspetta finché il dito è sopra, una carta è in mano o si pizzica;
+    // ci passa sopra), poi rientra da sola (15.0 (8): scivola dritta oltre il bordo). Aspetta finché il dito è sopra, una carta è in mano o si pizzica;
     // fissata (la puntina) resta. Si richiama col bordo sinistro, come sempre.
     // Esempio: aperta alle 10:00:00, toccata fino alle 10:00:04: alle 10:00:14 se ne va; fissata alle 10:00:06 resta.
 
@@ -537,7 +537,7 @@ final class Pagine: ObservableObject {
 
     /// ALL'AVVIO, insieme alle icone di SISTEMI, sui tempi veri della voce (VOCE_AVVIO): su «interface» la tab si forma; mentre le
     /// 6 icone si posano in alto (11,74 → 14,31) dentro scorrono velocissime come dischi tutte le icone delle sezioni; su
-    /// «operational» si ferma su PRONTE, alla fine della frase si richiude nella riga di luce. Nessun suono in più (c'è la traccia).
+    /// «operational» si ferma su PRONTE, alla fine della frase rientra (15.0 (8): scivola dritta oltre il bordo). Nessun suono in più (c'è la traccia).
     /// `vivo`: l'avvio olografico c'è ancora (se la voce è stata interrotta, la tab non si forma o si richiude).
     func avvio(zero: Date, nomi: [String], icone: [String], vivo: @escaping () -> Bool) {
         guard !nomi.isEmpty else { return }
@@ -826,13 +826,14 @@ private struct FasciaPagine: View {
 /// delle due tab, uguali per tutte e due (erano 0,30 s la nascita e 0,24 s l'uscita). I suoni restano quelli.
 enum TempiTab {
     static let nascita: Double = 0.2
-    /// 15.0 (7) (il signore, issue 41, 11 dic 15:22: «durante l'animazione di rientro c'è uno sfarfallio, nel lato alto della tab»): il
-    /// rientro è la nascita esattamente all'indietro, stessa durata e stessa curva rovesciata. Prima (0,16 s con la curva della nascita)
-    /// la tab diventava una riga schiacciata già al 15 % del tempo e restava riga per l'85 % (136 ms): tutto il contenuto pressato in
-    /// pochi punti in alto, che sfarfallava. All'uscita la riga dura un lampo (12 %, 23 ms): ora anche al rientro.
-    static let via: Double = 0.2
-    /// La curva della nascita (0.2, 0.8, 0.2, 1) rovesciata nel tempo: il rientro è l'uscita vista all'indietro.
-    static let curvaVia: Animation = .timingCurve(0.8, 0, 0.8, 0.2, duration: via)
+    /// 15.0 (8) (il signore, 11 dic 16:53–18:41: «la fai rientrare dritta… come esce, entra… super fluida, super velocissima»,
+    /// scelta DRITTA sul mockup): il rientro non si chiude più (la nascita all'indietro della 15.0 (5)–(7) schiacciava la tab in una
+    /// riga: «sembra che vada a sbattere e poi torni su»). Intera e piena, scivola dritta fuori dal suo bordo (la alta a destra, la
+    /// bassa a sinistra), da dove l'ha lasciata il dito, in 0,16 s con la curva della nascita: parte subito, finisce morbida.
+    static let via: Double = 0.16
+    static let curvaVia: Animation = .timingCurve(0.2, 0.8, 0.2, 1, duration: via)
+    /// 15.0 (8): oltre la sua larghezza, quanto scivola ancora per uscire tutta: il margine dal bordo e il bagliore della cornice.
+    static let oltre: CGFloat = 34                                       // 10 di margine, 12 del bagliore (CorniceFilo.sporge), 12 di scorta
 }
 
 extension PilaSezioni.Voce {
@@ -941,7 +942,7 @@ private struct TabPagineVista: View {
         .offset(x: p.chiusura == nil ? viaDito : viaChiusa)               // 15.0 (3): segue il dito; 15.0 (5): rientra da dove l'ha lasciata
         // 15.0 (6) (il signore, 13:49: «sembra che si sdoppi»): segue il dito piena, come quando esce (prima sfumava col dito)
         .modifier(NascitaPagine(fase: nascita))
-        .modifier(ChiusuraPagine(p: p.chiusura == nil ? 0 : 1))
+        .modifier(ChiusuraPagine(p: p.chiusura == nil ? 0 : 1, fuori: fuoriPagine))   // 15.0 (8): rientra dritta, intera
         .onChange(of: p.chiusura == nil) { _, aperta in if aperta { viaDito = 0; viaChiusa = 0 } }   // 15.0 (3): riaperta mentre andava via
         .onAppear {
             ReteTab.condivisa.avvia()
@@ -962,6 +963,10 @@ private struct TabPagineVista: View {
         .accessibilityElement(children: .contain)
         .accessibilityLabel("PAGINE")
     }
+
+    /// 15.0 (8): quanto scivola a sinistra per uscire tutta dallo schermo: fin oltre il bordo il suo lato destro (`p.rett`, dove sta
+    /// adesso, zoom compreso), più il bagliore della cornice. Mai misurata ancora: abbastanza per qualsiasi schermo.
+    private var fuoriPagine: CGFloat { p.rett.maxX > 0 ? p.rett.maxX + TempiTab.oltre : 480 }
 
     // MARK: la riga di stato: l'ora, la batteria dell'iPhone, l'orologio con la sua batteria, la rete, i tre tasti
 
@@ -1141,7 +1146,7 @@ private struct TabPagineVista: View {
         if -dx > 50, !(p.piccola && Date().timeIntervalSince(p.fissataAlle) <= 0.8) { rientra() }
     }
 
-    /// 15.0 (5): il rientro chiesto dal dito: la posizione si congela e la tab rientra da lì, come la nascita al contrario.
+    /// 15.0 (5): il rientro chiesto dal dito: la posizione si congela e la tab rientra da lì (15.0 (8): scivolando dritta).
     private func rientra() {
         guard p.chiusura == nil else { return }
         viaChiusa = viaDito
@@ -1635,23 +1640,19 @@ private struct TremolioLibro: ViewModifier, Animatable {
     }
 }
 
-/// 15.0 (5) (il signore, 12:10–12:12: «devono rientrare come escono… quando rientra non è fluida come quando la tiri fuori»): il
-/// rientro è la nascita al contrario, dallo stesso angolo: prima si richiude in altezza fino alla riga di luce, poi si stringe in
-/// largo e sparisce. Uguale per tutte le chiusure (col dito, la X, a voce, da sola). Prima: scivolava a sinistra sfumando (col
-/// dito) o si stringeva al centro (da sola). `p` va da 0 a 1 nei 0,2 s del rientro (15.0 (7): la curva della nascita rovesciata).
+/// 15.0 (8) (il signore, 11 dic 16:55: «la fai rientrare dritta… non la fai chiudere»): il rientro scivola dritto a sinistra, intero
+/// e pieno, fino a uscire tutto dallo schermo (`fuori` punti), da dove l'ha lasciata il dito. Uguale per tutte le chiusure (col
+/// dito, la X, a voce, da sola). Prima (15.0 (5)–(7)): la nascita al contrario, che la schiacciava in una riga di luce. `p` va da 0
+/// a 1 nei 0,16 s del rientro (TempiTab.curvaVia).
 private struct ChiusuraPagine: ViewModifier, Animatable {
     var p: Double
+    let fuori: CGFloat
     nonisolated var animatableData: Double {
         get { p }
         set { p = newValue }
     }
     func body(content: Content) -> some View {
-        let f = 1 - min(1, max(0, p))                                     // la fase della nascita, all'indietro
-        let sx = f < 0.45 ? 0.2 + 0.8 * f / 0.45 : 1
-        let sy = f < 0.45 ? 0.04 : 0.04 + 0.96 * (f - 0.45) / 0.55
-        return content
-            .scaleEffect(x: sx, y: sy, anchor: .topLeading)
-            .opacity(f < 0.45 ? f / 0.45 : 1)
+        content.offset(x: -fuori * CGFloat(min(1, max(0, p))))
     }
 }
 
