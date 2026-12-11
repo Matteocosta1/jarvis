@@ -126,7 +126,7 @@ final class GestoFascia: NSObject, UIGestureRecognizerDelegate {
     /// PAGINE (15.0 (4), il signore, 11 dic 10:23–10:31: «la bassa si aggancia ancora malissimo… l'aggancio sia immediato
     /// nell'uscita»): parte appena il dito va a destra di 22 punti, come la 3V. Prima si apriva solo col dito alzato.
     private func seguiPagine(_ t: CGPoint) {
-        guard !fatto, t.x > 22, t.x > abs(t.y) else { return }
+        guard !fatto, t.x > 22, t.x > abs(t.y) * 0.7 else { return }      // 15.0 (5): anche un po' storto (il pollice)
         fatto = true
         apri?()
     }
@@ -164,7 +164,9 @@ final class GestoFascia: NSObject, UIGestureRecognizerDelegate {
         guard let p = g as? UIPanGestureRecognizer, let w = finestra else { return false }
         if p === trackpad { return accesa && dentro(p.location(in: w)) }
         let t = p.translation(in: w)
-        return t.x * verso > 0 && abs(t.x) > abs(t.y)
+        // 15.0 (5) (il signore, 12:10: «non l'aggancio mai al primo colpo»): il pollice fa l'arco, lo swipe parte un po' storto:
+        // basta che vada più di lato che in su o giù per 0,7 (circa 55°; prima 45°)
+        return t.x * verso > 0 && abs(t.x) > abs(t.y) * 0.7
     }
 
     /// Nella fascia lo scorrimento e i gesti della sezione aspettano: se lo swipe va verso la tab è della tab, altrimenti partono

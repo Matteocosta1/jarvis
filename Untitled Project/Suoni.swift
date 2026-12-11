@@ -181,7 +181,7 @@ enum Suoni {
     /// Prepara i lettori (all'apertura del contenitore delle sezioni), così il primo gesto non aspetta.
     static func preparaPagine() {
         // 8 nov notte: anche i suoni dell'apertura delle sezioni (vedi schedaApre)
-        for n in ["sparisce-lampo", "caricaolo", "scelta", "scheda", "schedapronta", "apertura", "aperturacamera", "filo", "filovia"] { _ = pronti(n) }
+        for n in ["sparisce-lampo", "caricaolo", "scelta", "scheda", "schedapronta", "apertura", "aperturacamera", "filo", "filovia", "tabvia"] { _ = pronti(n) }   // 15.0 (5): «tabvia» pronto (la prima volta si fermava lo schermo)
     }
 
     /// Le pagine olografiche delle sezioni aperte compaiono. File: «caricaolo» (vadim «holographic interface menu opening»).

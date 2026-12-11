@@ -93,7 +93,11 @@ struct StratoFilo: View {
                 SchedaFilo(argomenti: visti, vetro: suSezione, fermo: daParte)
                     .padding(.top, alto)
                     .padding(.trailing, 10)
-                    .transition(.asymmetric(insertion: .identity, removal: .offset(x: 240).combined(with: .opacity)))   // la nascita la fa la scheda
+                    // 15.0 (5) (il signore, 12:10: «devono rientrare come escono»): il rientro è la nascita al contrario, dallo stesso
+                    // angolo, da dove l'ha lasciata il dito; parte subito e finisce morbido, 0,16 s (prima: scivolava a destra sfumando)
+                    .transition(.asymmetric(insertion: .identity,
+                                            removal: AnyTransition.modifier(active: NascitaFilo(fase: 0), identity: NascitaFilo(fase: 1))
+                                                .animation(.timingCurve(0.2, 0.8, 0.2, 1, duration: TempiTab.via))))   // la nascita la fa la scheda
             }
             // 13.1 (il signore, 14 nov: «per richiamarlo il modo migliore per non dare noia alle icone dell'anello»; 02:40: niente
             // punto di luce, «swipe invisibile in alto»): con FILO via e qualcosa da richiamare, lo swipe verso sinistra dal bordo
@@ -426,7 +430,7 @@ private struct SchedaFilo: View {
                         andata = true
                         Suoni.tabVia()                                             // 15.0 (4): il suono della tab che va via
                         withAnimation(.timingCurve(0.4, 0, 0.8, 0.4, duration: TempiTab.via)) { Filo.condiviso.rimandaVia() }
-                        dx = 0
+                        // 15.0 (5): il dito resta dov'è (prima tornava a 0 mentre andava via: un saltino); la scheda se ne va
                     }
                 }
                 .onEnded { v in
@@ -438,8 +442,7 @@ private struct SchedaFilo: View {
                     if v.translation.width > 80 || lanciata, v.translation.width > abs(v.translation.height) * 2.5 {
                         Suoni.tabVia()                                             // 15.0 (4): il suono della tab che va via
                         withAnimation(.timingCurve(0.4, 0, 0.8, 0.4, duration: TempiTab.via)) { Filo.condiviso.rimandaVia() }
-                        dx = 0
-                        return
+                        return                                                     // 15.0 (5): rientra da dove l'ha lasciata il dito
                     }
                     withAnimation(.easeOut(duration: 0.2)) { dx = 0 }
                 }

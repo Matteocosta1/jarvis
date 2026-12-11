@@ -389,7 +389,8 @@ final class Pagine: ObservableObject {
         giro += 1
         let mio = giro, gm = giroMini
         if !muto { Suoni.tabVia() }                                       // 15.0 (4): il suono della tab che va via
-        withAnimation(.timingCurve(0.4, 0, 0.8, 0.4, duration: TempiTab.via)) { chiusura = muto ? .muto : .via }
+        // 15.0 (5): parte subito e finisce morbida (come la nascita), 0,16 s; prima partiva lenta e accelerava
+        withAnimation(.timingCurve(0.2, 0.8, 0.2, 1, duration: TempiTab.via)) { chiusura = muto ? .muto : .via }
         Task { @MainActor in
             try? await Task.sleep(for: .milliseconds(Int(TempiTab.via * 1000) + 10))
             guard mio == self.giro else { return }
@@ -493,9 +494,10 @@ final class Pagine: ObservableObject {
     }
 
     /// La fascia invisibile sul bordo sinistro, alta quanto la tab: lo swipe verso destra la richiama.
-    /// 15.0 (4) (il signore, 11 dic 10:31: «ampliare ancora di qualche punto, così sono sicuro di prenderle sempre»): 38 punti
-    /// (prima 30) e 12 in più sopra e sotto la tab. Prende solo lo swipe verso destra: i tocchi passano.
-    func fascia(_ z: CGRect) -> CGRect { CGRect(x: 0, y: z.minY - 12, width: 38, height: z.height + 24) }
+    /// 15.0 (4) (il signore, 11 dic 10:31: «ampliare ancora di qualche punto»): 38 punti e 12 in più sopra e sotto. 15.0 (5)
+    /// (12:12: «devi allargare la zona di aggancio da dove la posso far nascere… allargala»): 64 punti dal bordo e 40 in più sopra e
+    /// sotto la tab. Prende solo lo swipe verso destra: i tocchi (le icone dell'anello, la chat) passano come sempre.
+    func fascia(_ z: CGRect) -> CGRect { CGRect(x: 0, y: z.minY - 40, width: 64, height: z.height + 80) }
 
     // MARK: le carte
 
@@ -840,6 +842,9 @@ private struct TabPagineVista: View {
     /// 15.0 (3) (il signore, 11 dic 02:27–02:28: «lo swipe per chiudere la tab bassa mi sfugge… quella alta è già buona, quella bassa
     /// è lenta»): come la tab alta, la tab segue il dito verso sinistra e sfuma; lasciata oltre la soglia finisce di andare via da lì.
     @State private var viaDito: CGFloat = 0
+    /// 15.0 (5) (il video delle 12:09: chiusa col dito, la tab tornava un attimo al suo posto e poi andava via: un saltino): dove
+    /// l'ha lasciata il dito quando parte il rientro. Il rientro parte da lì e non dipende più dal dito.
+    @State private var viaChiusa: CGFloat = 0
     /// 14.0 (31) · il ritorno: la luce della cornice (da, a, quando, quanto dura), come la 3V all'andata.
     @State private var luceBersaglio: (da: Double, a: Double, t0: Date, dura: Double) = (da: 0, a: 0, t0: .distantPast, dura: 0.18)
     private static func luce(_ l: (da: Double, a: Double, t0: Date, dura: Double), _ ora: Date) -> Double {
@@ -873,7 +878,8 @@ private struct TabPagineVista: View {
             VStack(spacing: 0) {
                 rigaStato
                 if !piccola {
-                    LibroPagine(p: p, voci: voci, icone: icone, apri: apri, chiudi: chiudi)
+                    LibroPagine(p: p, voci: voci, icone: icone, apri: apri, chiudi: chiudi,
+                                trascinaTab: { dx in trascinaDaCarte(dx) }, lasciaTab: { dx, vx in lasciaDaCarte(dx, vx) })
                         .padding(.top, 2)
                         .padding(.horizontal, -4)
                         .onGeometryChange(for: CGRect.self) { $0.frame(in: .named("tabPagine")) } action: { rettLibro = $0 }
@@ -893,11 +899,13 @@ private struct TabPagineVista: View {
         // margini e dalla cornice); sulle carte decidono le carte (lento scorre, deciso chiude)
         .simultaneousGesture(DragGesture(minimumDistance: 10, coordinateSpace: .named("tabPagine"))
             .onChanged { v in
-                guard !p.piccola, !rettLibro.contains(v.startLocation) else { return }
+                // 15.0 (5) (il signore, 12:10: «agganciarla subito in tutti i punti della tab bassa»): senza pagine il centro è vuoto e
+                // la tab si prende anche da lì (prima solo dai bordi, dalla riga in alto e dal piede)
+                guard !p.piccola, voci.isEmpty || !rettLibro.contains(v.startLocation) else { return }
                 segui(v)
             }
             .onEnded { v in
-                guard !p.piccola, !rettLibro.contains(v.startLocation) else { return }
+                guard !p.piccola, voci.isEmpty || !rettLibro.contains(v.startLocation) else { return }
                 fineTesta(v)
             })
         // tenuta premuta (0,45 s, il dito fermo): si fissa ◆ / si sgancia
@@ -912,11 +920,11 @@ private struct TabPagineVista: View {
             luceBersaglio = n == 3 ? (da: 1.6, a: 0, t0: ora, dura: 0.5)
                                    : (da: Self.luce(luceBersaglio, ora), a: n == 2 ? 1 : (n == 1 ? 0.45 : 0), t0: ora, dura: 0.18)
         }
-        .offset(x: viaDito)                                               // 15.0 (3): segue il dito che la manda via
-        .opacity(1 - min(0.8, Double(-viaDito) / 200))
+        .offset(x: p.chiusura == nil ? viaDito : viaChiusa)               // 15.0 (3): segue il dito; 15.0 (5): rientra da dove l'ha lasciata
+        .opacity(1 - min(0.8, Double(-(p.chiusura == nil ? viaDito : viaChiusa)) / 200))
         .modifier(NascitaPagine(fase: nascita))
-        .modifier(ChiusuraPagine(p: p.chiusura == nil ? 0 : 1, muto: p.chiusura == .muto))
-        .onChange(of: p.chiusura == nil) { _, aperta in if aperta, viaDito != 0 { viaDito = 0 } }   // 15.0 (3): riaperta mentre andava via
+        .modifier(ChiusuraPagine(p: p.chiusura == nil ? 0 : 1))
+        .onChange(of: p.chiusura == nil) { _, aperta in if aperta { viaDito = 0; viaChiusa = 0 } }   // 15.0 (3): riaperta mentre andava via
         .onAppear {
             ReteTab.condivisa.avvia()
             withAnimation(.timingCurve(0.2, 0.8, 0.2, 1, duration: TempiTab.nascita)) { nascita = 1 }
@@ -1091,7 +1099,7 @@ private struct TabPagineVista: View {
     /// Deciso: orizzontale (1,8 volte il verticale), lungo (50) o corto e svelto (24, 400 punti al secondo).
     private static func deciso(_ v: DragGesture.Value) -> Bool {
         let dx = abs(v.translation.width), dy = abs(v.translation.height)
-        return dx > dy * 1.8 && (dx > 50 || (dx > 24 && abs(v.velocity.width) > 400))
+        return dx > dy * 1.2 && (dx > 50 || (dx > 24 && abs(v.velocity.width) > 400))      // 15.0 (5): 1,2 (era 1,8): il pollice fa l'arco
     }
 
     /// 15.0 (3): il dito verso sinistra, chiaramente orizzontale, si porta dietro la tab (col pizzico no).
@@ -1100,9 +1108,31 @@ private struct TabPagineVista: View {
     private func segui(_ v: DragGesture.Value) {
         let dx = v.translation.width, dy = abs(v.translation.height)
         guard p.chiusura == nil else { return }                                // 15.0 (4): va già via da dove l'ha lasciata il dito
-        guard !ZoomTab.tocchiFermi, dx < 0, -dx > dy * 1.8 else { if viaDito != 0 { viaDito = 0 }; return }
+        guard !ZoomTab.tocchiFermi, dx < 0, -dx > dy * 1.2 else { if viaDito != 0 { viaDito = 0 }; return }   // 15.0 (5): 1,2 (era 1,8)
         viaDito = dx
-        if -dx > 50, !(p.piccola && Date().timeIntervalSince(p.fissataAlle) <= 0.8) { p.chiudi(muto: false) }
+        if -dx > 50, !(p.piccola && Date().timeIntervalSince(p.fissataAlle) <= 0.8) { rientra() }
+    }
+
+    /// 15.0 (5): il rientro chiesto dal dito: la posizione si congela e la tab rientra da lì, come la nascita al contrario.
+    private func rientra() {
+        guard p.chiusura == nil else { return }
+        viaChiusa = viaDito
+        p.chiudi(muto: false)
+    }
+
+    /// 15.0 (5) (il signore, 12:10: «in tutti i punti»): dalle carte, quando sono già finite da quel lato (l'ultima al centro, o una
+    /// sola), il dito che va a sinistra si porta dietro la tab come dai bordi: deciso (50 punti) rientra subito.
+    private func trascinaDaCarte(_ dx: CGFloat) {
+        guard p.chiusura == nil else { return }
+        viaDito = min(0, dx)
+        if -dx > 50 { rientra() }
+    }
+
+    /// Il dito si alza dalle carte con la tab in mano: il colpo veloce la manda via, altrimenti torna al suo posto.
+    private func lasciaDaCarte(_ dx: CGFloat, _ vx: CGFloat) {
+        guard p.chiusura == nil else { return }
+        if dx < -24 && vx < -400 { rientra(); return }
+        if viaDito != 0 { withAnimation(.timingCurve(0.2, 0.8, 0.2, 1, duration: 0.2)) { viaDito = 0 } }
     }
 
     /// Lasciata: via se il dito è andato deciso a sinistra (50 punti, o 24 svelti, o lanciata), altrimenti torna al suo posto.
@@ -1110,8 +1140,8 @@ private struct TabPagineVista: View {
         if p.chiusura != nil { return true }                                    // 15.0 (4): è già andata mentre il dito si muoveva
         let dx = v.translation.width, dy = abs(v.translation.height)
         let lanciata = dx < -24 && v.predictedEndTranslation.width < -170
-        if dx < 0, -dx > dy * 1.8, TabPagineVista.deciso(v) || lanciata, !ZoomTab.tocchiFermi {
-            p.chiudi(muto: false)                                         // la chiusura parte da dove l'ha lasciata il dito
+        if dx < 0, -dx > dy * 1.2, TabPagineVista.deciso(v) || lanciata, !ZoomTab.tocchiFermi {
+            rientra()                                                     // la chiusura parte da dove l'ha lasciata il dito
             return true
         }
         if viaDito != 0 { withAnimation(.timingCurve(0.2, 0.8, 0.2, 1, duration: 0.2)) { viaDito = 0 } }
@@ -1143,8 +1173,13 @@ private struct LibroPagine: View {
     let icone: [String: String]
     let apri: (UUID) -> Void
     let chiudi: (UUID) -> Void
+    /// 15.0 (5): il dito che va a sinistra quando le carte sono già finite porta la tab (e quando si alza la lascia).
+    var trascinaTab: (CGFloat) -> Void = { _ in }
+    var lasciaTab: (CGFloat, CGFloat) -> Void = { _, _ in }
 
     private enum Asse { case nessuno, lato, su, giu }
+    /// 15.0 (5): questo trascinamento ha preso la tab (le carte restano ferme).
+    @State private var tabInMano = false
     @State private var asse: Asse = .nessuno
     @State private var off0: Double = 0
     @State private var cartaSu: Int?
@@ -1329,7 +1364,16 @@ private struct LibroPagine: View {
         }
         switch asse {
         case .lato:
-            let n = Double(voci.count - 1), o = off0 - dx / 18
+            let n = Double(voci.count - 1)
+            // 15.0 (5) (il signore, 12:10: «agganciarla subito in tutti i punti della tab bassa»): le carte già finite da quel lato
+            // (l'ultima al centro, o una sola) e il dito va a sinistra: niente elastico, il dito si porta dietro la tab
+            if off0 >= n - 0.01, dx < 0, -dx > abs(dy) * 1.2 {
+                if !tabInMano { tabInMano = true; p.off = off0 }
+                trascinaTab(CGFloat(dx))
+                return
+            }
+            if tabInMano { tabInMano = false; trascinaTab(0) }
+            let o = off0 - dx / 18
             p.off = o < 0 ? o * 0.35 : (o > n ? n + (o - n) * 0.35 : o)
         case .su:
             alzata = CGFloat(min(0, dy))
@@ -1341,10 +1385,14 @@ private struct LibroPagine: View {
     private func fine(_ v: DragGesture.Value, W: Double, CW: Double, CH: Double) {
         let partito = appoggio
         let eraPizzico = pizzicato || ZoomTab.tocchiFermi
-        defer { asse = .nessuno; appoggio = nil; pizzicato = false }
+        defer { asse = .nessuno; appoggio = nil; pizzicato = false; tabInMano = false }
         presaTask?.cancel()
         presaTask = nil
         p.ditoSuCarta = false
+        if tabInMano, presaID == nil {                                    // 15.0 (5): il dito aveva la tab: decide la tab
+            lasciaTab(v.translation.width, v.velocity.width)
+            return
+        }
         if presaID != nil {                                               // 14.0 (29): la carta in mano
             presaID = nil
             let k = rettGlobale.width / max(1, CGFloat(W))
@@ -1559,25 +1607,23 @@ private struct TremolioLibro: ViewModifier, Animatable {
     }
 }
 
-/// Chiusa da lui: scivola verso il bordo sinistro (−115 %) e sfuma; da sola: si stringe in una riga di luce (al 60 %) e poi
-/// sparisce stringendosi anche in largo, come il mockup. `p` va da 0 a 1 nei 0,24 s della chiusura.
+/// 15.0 (5) (il signore, 12:10–12:12: «devono rientrare come escono… quando rientra non è fluida come quando la tiri fuori»): il
+/// rientro è la nascita al contrario, dallo stesso angolo: prima si richiude in altezza fino alla riga di luce, poi si stringe in
+/// largo e sparisce. Uguale per tutte le chiusure (col dito, la X, a voce, da sola). Prima: scivolava a sinistra sfumando (col
+/// dito) o si stringeva al centro (da sola). `p` va da 0 a 1 nei 0,16 s del rientro.
 private struct ChiusuraPagine: ViewModifier, Animatable {
     var p: Double
-    let muto: Bool
     nonisolated var animatableData: Double {
         get { p }
         set { p = newValue }
     }
     func body(content: Content) -> some View {
-        let q = min(1, max(0, p))
-        let sy = muto ? (q < 0.6 ? 1 - 0.97 * q / 0.6 : 0.03) : 1
-        let sx = muto ? (q < 0.6 ? 1 : 1 - 0.7 * (q - 0.6) / 0.4) : 1
-        let o = muto ? (q < 0.6 ? 1 - 0.1 * q / 0.6 : 0.9 * (1 - (q - 0.6) / 0.4)) : 1 - q
-        let via = muto ? 0 : q
+        let f = 1 - min(1, max(0, p))                                     // la fase della nascita, all'indietro
+        let sx = f < 0.45 ? 0.2 + 0.8 * f / 0.45 : 1
+        let sy = f < 0.45 ? 0.04 : 0.04 + 0.96 * (f - 0.45) / 0.55
         return content
-            .scaleEffect(x: sx, y: sy, anchor: .center)
-            .visualEffect { c, g in c.offset(x: -g.size.width * 1.15 * via) }
-            .opacity(o)
+            .scaleEffect(x: sx, y: sy, anchor: .topLeading)
+            .opacity(f < 0.45 ? f / 0.45 : 1)
     }
 }
 
