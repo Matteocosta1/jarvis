@@ -424,8 +424,9 @@ private struct SchedaFilo: View {
             let ora = scuro.da + (scuro.a - scuro.da) * Olo.liscia(p)
             scuro = (da: scuro.t0 == .distantPast ? nuovo : ora, a: nuovo, t0: Date())
         }
+        // 15.0 (6) (il signore, 13:49: «sembra che si sdoppi… non esce come rientra»): segue il dito piena, come quando esce (prima
+        // sfumava col dito: a 80 punti era al 60 % e attraverso il vetro si vedevano le icone sotto, col filo sopra sembrava doppia)
         .offset(x: dx)
-        .opacity(1 - min(0.8, Double(dx) / 200))
         // via con lo swipe a destra: solo un gesto chiaramente orizzontale (su e giù è per scorrere)
         .simultaneousGesture(
             DragGesture(minimumDistance: 20)

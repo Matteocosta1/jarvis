@@ -933,7 +933,7 @@ private struct TabPagineVista: View {
                                    : (da: Self.luce(luceBersaglio, ora), a: n == 2 ? 1 : (n == 1 ? 0.45 : 0), t0: ora, dura: 0.18)
         }
         .offset(x: p.chiusura == nil ? viaDito : viaChiusa)               // 15.0 (3): segue il dito; 15.0 (5): rientra da dove l'ha lasciata
-        .opacity(1 - min(0.8, Double(-(p.chiusura == nil ? viaDito : viaChiusa)) / 200))
+        // 15.0 (6) (il signore, 13:49: «sembra che si sdoppi»): segue il dito piena, come quando esce (prima sfumava col dito)
         .modifier(NascitaPagine(fase: nascita))
         .modifier(ChiusuraPagine(p: p.chiusura == nil ? 0 : 1))
         .onChange(of: p.chiusura == nil) { _, aperta in if aperta { viaDito = 0; viaChiusa = 0 } }   // 15.0 (3): riaperta mentre andava via

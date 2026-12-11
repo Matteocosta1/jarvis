@@ -1,5 +1,6 @@
 #if os(iOS)
 import AVFoundation
+import CoreHaptics
 import QuartzCore
 import UIKit
 
@@ -181,7 +182,11 @@ enum Suoni {
     /// Prepara i lettori (all'apertura del contenitore delle sezioni), così il primo gesto non aspetta.
     static func preparaPagine() {
         // 8 nov notte: anche i suoni dell'apertura delle sezioni (vedi schedaApre)
-        for n in ["sparisce-lampo", "caricaolo", "scelta", "scheda", "schedapronta", "apertura", "aperturacamera", "filo", "filovia", "tabvia"] { _ = pronti(n) }   // 15.0 (5): «tabvia» pronto (la prima volta si fermava lo schermo)
+        for n in ["sparisce-lampo", "caricaolo", "scelta", "scheda", "schedapronta", "apertura", "aperturacamera"] { _ = pronti(n) }
+        // 15.0 (6): i suoni delle tab hanno i loro lettori e il loro motore della vibrazione, fuori dallo schermo (SuoniTab)
+        var tab: [String: URL] = [:]
+        for n in ["filo", "filovia", "tabvia"] { if let u = file(n) { tab[n] = u } }
+        SuoniTab.condivisi.prepara(tab)
     }
 
     /// Le pagine olografiche delle sezioni aperte compaiono. File: «caricaolo» (vadim «holographic interface menu opening»).
@@ -213,15 +218,13 @@ enum Suoni {
 
     /// 12.0 (16): compare un widget di FILO («mostrami…», «fissalo»). File: «filo» (il signore, «chisper ui pop-up open»).
     static func filo() {
-        Aptica.tabArriva()                                             // 14 nov: la tab suona e vibra nello stesso istante
-        _ = suonaPronto("filo", volume: 1.0)
+        suonaTab("filo", volume: 1.0, intensita: 0.7, nitidezza: 0.4)   // 14 nov: la tab suona e vibra nello stesso istante
     }
 
     /// 13.1: FILO va via (lo swipe a destra, la X di un argomento, «toglilo», «togli tutto»). File: «filovia» (il signore, 13 nov
     /// 23:24, rescopicsound «modern interface swoosh whoosh small 02»).
     static func filoVia() {
-        Aptica.tabVia()                                                // 14 nov: la tab suona e vibra nello stesso istante
-        _ = suonaPronto("filovia", volume: 1.0)
+        suonaTab("filovia", volume: 1.0, intensita: 0.5, nitidezza: 0.2)   // 14 nov: la tab suona e vibra nello stesso istante
     }
 
     /// 15.0 (4) (il signore, 11 dic 10:39: «il suono nuovo… quando la tab va, quando la nascondo, o entrambe le tab le nascondo,
@@ -230,8 +233,13 @@ enum Suoni {
     /// (argomenti, pagine, sezioni, «togli tutto»). Nascoste da sole (i 10 secondi) restano mute come prima. File: «tabvia»
     /// (soundreality «interface 11»): 12 dB più forte dei suoni delle tab, suona a 0,45 (circa −7 dB), forte come «filovia».
     static func tabVia() {
-        Aptica.tabVia()                                                // suono e vibrazione nello stesso istante
-        _ = suonaPronto("tabvia", volume: 0.45)
+        suonaTab("tabvia", volume: 0.45, intensita: 0.5, nitidezza: 0.2)  // suono e vibrazione nello stesso istante
+    }
+
+    /// 15.0 (6): suono e vibrazione delle tab partono dalla loro coda (SuoniTab): lo schermo non aspetta. La vibrazione c'è anche coi
+    /// suoni spenti, come prima (Aptica.tabArriva / tabVia, stessa forza).
+    private static func suonaTab(_ nome: String, volume: Float, intensita: Float, nitidezza: Float) {
+        SuoniTab.condivisi.suona(nome, file: attivi ? file(nome) : nil, volume: volume, colpo: (intensita, nitidezza))
     }
 
     private static var lettoriPronti: [String: [AVAudioPlayer]] = [:]
@@ -490,6 +498,102 @@ enum Suoni {
         d.append(contentsOf: Array("data".utf8)); u32(byteDati)
         for v in pcm { u16(UInt16(bitPattern: Int16(max(-1, min(1, v)) * 32767))) }
         return d
+    }
+}
+
+// MARK: - 15.0 (6) · I suoni delle tab, senza fermare lo schermo
+/// Il signore, 11 dic 13:49 (video delle 13:48): «quando rientra… sembra che sfarfalli, sembra che si sdoppi». Misurato fotogramma per
+/// fotogramma: ogni uscita e ogni rientro delle tab si fermava 3 fotogrammi (~50 ms) proprio quando partiva, poi saltava avanti (in
+/// jarvis_fotogrammi buchi da 23 a 97 ms in tutti i 32 movimenti, una volta 205). Nello stesso istante partivano suono e vibrazione,
+/// sul thread dello schermo: il lettore veniva fermato e ripreparato a ogni colpo (stop e prepareToPlay rifanno la coda audio) e il
+/// motore della vibrazione, spento dal microfono, si riaccendeva aspettando. Ora suono e vibrazione delle tab partono da una coda
+/// tutta loro: sullo schermo non aspetta niente. Si sentono uguali, nello stesso istante. Lettori e motore si toccano solo dalla coda.
+nonisolated final class SuoniTab: @unchecked Sendable {
+    static let condivisi = SuoniTab()
+    /// Il telefono vibra (il Mac no): si chiede una volta sola.
+    static let vibraQui = CHHapticEngine.capabilitiesForHardware().supportsHaptics && !ProcessInfo.processInfo.isiOSAppOnMac
+    private let coda = DispatchQueue(label: "jarvis.suoni.tab", qos: .userInteractive)
+    private var lettori: [String: [AVAudioPlayer]] = [:]
+    private var turno: [String: Int] = [:]
+    private var motore: CHHapticEngine?
+    private var acceso = false
+    private var ultimoColpo: CFTimeInterval = 0
+
+    /// All'avvio: i lettori pronti (due per suono) e il motore della vibrazione acceso, sulla coda.
+    func prepara(_ file: [String: URL]) {
+        coda.async { [self] in
+            for (nome, url) in file where lettori[nome] == nil { lettori[nome] = lettoriPer(url) }
+            _ = accendi()
+        }
+    }
+
+    /// Suono (se c'è il file: coi suoni spenti no) e vibrazione nello stesso istante, dalla coda.
+    func suona(_ nome: String, file: URL?, volume: Float, colpo: (intensita: Float, nitidezza: Float)) {
+        coda.async { [self] in
+            vibra(colpo.intensita, colpo.nitidezza)
+            guard let file else { return }
+            if lettori[nome] == nil { lettori[nome] = lettoriPer(file) }
+            guard let l = lettori[nome], !l.isEmpty else { return }
+            let k = (turno[nome] ?? 0) % l.count                          // due a turno: uno riparte mentre l'altro finisce
+            turno[nome] = k + 1
+            let p = l[k]
+            if p.isPlaying { p.pause() }                                   // pause, non stop: stop disfa la coda audio pronta
+            p.currentTime = 0
+            p.volume = volume
+            p.play()
+            BattitoMani.ignora(per: p.duration + 0.3)                      // un suono dell'app non è un battito di mani
+        }
+    }
+
+    private func lettoriPer(_ url: URL) -> [AVAudioPlayer] {
+        let l = (0..<2).compactMap { _ in try? AVAudioPlayer(contentsOf: url) }
+        l.forEach { $0.prepareToPlay() }
+        return l
+    }
+
+    /// Il colpo della tab (come Aptica.tabArriva / tabVia): non più di uno ogni 100 ms.
+    private func vibra(_ intensita: Float, _ nitidezza: Float) {
+        guard SuoniTab.vibraQui else { return }
+        let ora = CACurrentMediaTime()
+        guard ora - ultimoColpo > 0.1 else { return }
+        ultimoColpo = ora
+        BattitoMani.ignora(per: 0.5)                                       // la vibrazione arriva al microfono come un battito
+        // con il microfono aperto iOS spegne le vibrazioni dell'app se il permesso non c'è più: si rimette, solo se serve
+        let s = AVAudioSession.sharedInstance()
+        if !s.allowHapticsAndSystemSoundsDuringRecording { try? s.setAllowHapticsAndSystemSoundsDuringRecording(true) }
+        guard let m = accendi() else { return }
+        let evento = CHHapticEvent(eventType: .hapticTransient,
+                                   parameters: [CHHapticEventParameter(parameterID: .hapticIntensity, value: intensita),
+                                                CHHapticEventParameter(parameterID: .hapticSharpness, value: nitidezza)],
+                                   relativeTime: 0)
+        if let disegno = try? CHHapticPattern(events: [evento], parameters: []), let p = try? m.makePlayer(with: disegno) {
+            try? p.start(atTime: CHHapticTimeImmediate)
+        }
+    }
+
+    /// Il motore acceso (spento dal sistema o dal microfono, si riaccende qui sulla coda: lo schermo non aspetta).
+    private func accendi() -> CHHapticEngine? {
+        guard SuoniTab.vibraQui else { return nil }
+        if let motore, acceso { return motore }
+        do {
+            let m = try motore ?? CHHapticEngine()
+            m.playsHapticsOnly = true
+            m.resetHandler = { [weak self] in
+                guard let self else { return }
+                self.coda.async { self.acceso = false }
+            }
+            m.stoppedHandler = { [weak self] _ in
+                guard let self else { return }
+                self.coda.async { self.acceso = false }
+            }
+            try m.start()
+            motore = m
+            acceso = true
+            return m
+        } catch {
+            acceso = false
+            return nil
+        }
     }
 }
 #endif
