@@ -116,7 +116,13 @@ final class Pagine: ObservableObject {
     static let condivisa = Pagine()
 
     // la tab
-    @Published private(set) var su = false
+    @Published private(set) var su = false {
+        // 15.0 (4): aperta, parte il conto dei 10 secondi (e la misura della tab che esce); chiusa, il conto si ferma
+        didSet {
+            guard su != oldValue else { return }
+            if su { programmaNascondi(); if avvio == nil { Fotogrammi.condiviso.tab("bassa") } } else { annullaNascondi() }
+        }
+    }
     @Published private(set) var piccola = false
     /// 5 dic · ZOOM A DUE DITA (il signore, 05:14: «anche su quella bassa ha senso, così scelgo meglio le pagine da chiudere, e il
     /// Cover Flow è più visibile e cool»; 06:20: «si ingrandisce un po', il giusto»): la misura della tab (1 la sua, fino a 1,5); resta
@@ -142,7 +148,9 @@ final class Pagine: ObservableObject {
     /// La misura di una carta nella finestra (anche con la tab pizzicata): l'ologramma del ritorno è grande così.
     var misuraCarta = CGSize(width: 52, height: 70)
     /// 14.0 (31) · il ritorno dalla 3V: la tab bassa si accende (1 la presa, 2 l'ologramma sopra, 3 il lampo dell'arrivo, 0 spenta).
-    @Published var bersaglio = 0
+    @Published var bersaglio = 0 {
+        didSet { if bersaglio != oldValue, bersaglio != 0 { programmaNascondi() } }   // 15.0 (4): una carta che arriva conta
+    }
     /// La carta al centro adesso.
     private var alCentro: Int? {
         guard su, avvio == nil, !ordine.isEmpty else { return nil }
@@ -218,7 +226,9 @@ final class Pagine: ObservableObject {
         withAnimation(ZoomTab.molla) { scala = m }
         ZoomTab.tocca(false)
     }
-    @Published private(set) var fissa = false
+    @Published private(set) var fissa = false {
+        didSet { if fissa != oldValue { if fissa { annullaNascondi() } else { programmaNascondi() } } }   // 15.0 (4)
+    }
     /// 14.0 (29): il dito è appoggiato su una carta: lì la pressione lunga aggancia la carta (ologramma) e non fissa la tab; tenuta
     /// ferma e lasciata, la tab si fissa all'alzarsi del dito (Trascina).
     var ditoSuCarta = false
@@ -374,9 +384,11 @@ final class Pagine: ObservableObject {
     /// una riga di luce. 0,24 s, poi non c'è più.
     func chiudi(muto: Bool) {
         guard su, chiusura == nil else { return }
+        annullaNascondi()
+        if avvio == nil { Fotogrammi.condiviso.tab("bassa-via") }              // la fine dell'avvio non è una tab che rientra
         giro += 1
         let mio = giro, gm = giroMini
-        if !muto { Suoni.filoVia() }
+        if !muto { Suoni.tabVia() }                                       // 15.0 (4): il suono della tab che va via
         withAnimation(.timingCurve(0.4, 0, 0.8, 0.4, duration: TempiTab.via)) { chiusura = muto ? .muto : .via }
         Task { @MainActor in
             try? await Task.sleep(for: .milliseconds(Int(TempiTab.via * 1000) + 10))
@@ -433,10 +445,57 @@ final class Pagine: ObservableObject {
     /// più; piccola solo col tasto «riduci».
     func toccoSchermo(_ p: CGPoint) {
         suTasti = rettTasti.width > 0 && rettTasti.insetBy(dx: -2, dy: -7.5).contains(p)
+        if su, rett.contains(p) { ditoSopra = true; annullaNascondi() }        // 15.0 (4): col dito sopra non si nasconde
+    }
+
+    // MARK: 15.0 (4) · i 10 secondi (il signore, 11 dic 10:30: «anche la tab bassa può sparire dopo 10 secondi come l'altra, se non
+    // la fisso io»). Come la tab alta: 10 secondi dall'ultima cosa (aperta, il dito che si alza dalla tab, una carta che arriva o
+    // ci passa sopra), poi si richiude da sola in una riga di luce. Aspetta finché il dito è sopra, una carta è in mano o si pizzica;
+    // fissata (la puntina) resta. Si richiama col bordo sinistro, come sempre.
+    // Esempio: aperta alle 10:00:00, toccata fino alle 10:00:04: alle 10:00:14 se ne va; fissata alle 10:00:06 resta.
+
+    static let resta: Double = 10
+    private var nascondi: Task<Void, Never>?
+    /// Il dito è appoggiato sulla tab (TocchiSchermo).
+    private var ditoSopra = false
+
+    /// Il dito si alza dallo schermo: se era sulla tab, ricominciano i 10 secondi.
+    func ditoAlzato() {
+        guard ditoSopra else { return }
+        ditoSopra = false
+        programmaNascondi()
+    }
+
+    private func programmaNascondi() {
+        nascondi?.cancel()
+        nascondi = nil
+        guard su, !fissa else { return }
+        nascondi = Task { @MainActor [weak self] in
+            try? await Task.sleep(for: .seconds(Pagine.resta))
+            guard !Task.isCancelled else { return }
+            self?.nascondiDaSola()
+        }
+    }
+
+    private func annullaNascondi() {
+        nascondi?.cancel()
+        nascondi = nil
+    }
+
+    private func nascondiDaSola() {
+        nascondi = nil
+        guard su, !fissa, chiusura == nil else { return }
+        if ditoSopra || avvio != nil || bersaglio != 0 || Trascina.condiviso.attiva || ZoomTab.tocchiFermi {
+            programmaNascondi()
+            return
+        }
+        chiudi(muto: true)
     }
 
     /// La fascia invisibile sul bordo sinistro, alta quanto la tab: lo swipe verso destra la richiama.
-    func fascia(_ z: CGRect) -> CGRect { CGRect(x: 0, y: z.minY, width: 30, height: z.height) }   // 14.0 (44): 30 punti (prima 24)
+    /// 15.0 (4) (il signore, 11 dic 10:31: «ampliare ancora di qualche punto, così sono sicuro di prenderle sempre»): 38 punti
+    /// (prima 30) e 12 in più sopra e sotto la tab. Prende solo lo swipe verso destra: i tocchi passano.
+    func fascia(_ z: CGRect) -> CGRect { CGRect(x: 0, y: z.minY - 12, width: 38, height: z.height + 24) }
 
     // MARK: le carte
 
@@ -774,7 +833,7 @@ private struct TabPagineVista: View {
     let apri: (UUID) -> Void
     let chiudi: (UUID) -> Void
     @State private var nascita: Double = 0
-    @State private var tremolio: Double = 0
+    @State private var tremolio: Double = 1                               // 15.0 (4): accese subito (prima tremolavano 0,36 s)
     @ObservedObject private var calore = CaloreVetro.condiviso          // 13.9 (18) · issue 22
     /// 13.9 (22): dove stanno le carte nella tab (lì lo swipe lo decidono le carte: lento scorre, deciso chiude)
     @State private var rettLibro: CGRect = .zero
@@ -861,7 +920,8 @@ private struct TabPagineVista: View {
         .onAppear {
             ReteTab.condivisa.avvia()
             withAnimation(.timingCurve(0.2, 0.8, 0.2, 1, duration: TempiTab.nascita)) { nascita = 1 }
-            withAnimation(.linear(duration: 0.26).delay(0.1)) { tremolio = 1 }   // le carte si accendono tremolando (14.0 (36): più svelte)
+            // 15.0 (4) (il signore, 11 dic 10:32–10:33: «non troppi sfarfallii, non troppi salterelli… pam, pam, veloci, rapidi,
+            // retroilluminati»): le carte arrivano accese insieme alla tab, senza tremolio
         }
         .accessibilityElement(children: .contain)
         .accessibilityLabel("PAGINE")
@@ -1035,14 +1095,19 @@ private struct TabPagineVista: View {
     }
 
     /// 15.0 (3): il dito verso sinistra, chiaramente orizzontale, si porta dietro la tab (col pizzico no).
+    /// 15.0 (4) (il signore, 11 dic 10:31: «l'aggancio sia immediato nell'uscita e nell'entrata»): appena il dito è andato deciso
+    /// (50 punti, orizzontale) la tab va via subito, senza aspettare che si alzi; il colpo veloce col dito alzato resta com'era.
     private func segui(_ v: DragGesture.Value) {
         let dx = v.translation.width, dy = abs(v.translation.height)
-        guard !ZoomTab.tocchiFermi, p.chiusura == nil, dx < 0, -dx > dy * 1.8 else { if viaDito != 0 { viaDito = 0 }; return }
+        guard p.chiusura == nil else { return }                                // 15.0 (4): va già via da dove l'ha lasciata il dito
+        guard !ZoomTab.tocchiFermi, dx < 0, -dx > dy * 1.8 else { if viaDito != 0 { viaDito = 0 }; return }
         viaDito = dx
+        if -dx > 50, !(p.piccola && Date().timeIntervalSince(p.fissataAlle) <= 0.8) { p.chiudi(muto: false) }
     }
 
     /// Lasciata: via se il dito è andato deciso a sinistra (50 punti, o 24 svelti, o lanciata), altrimenti torna al suo posto.
     private func lascia(_ v: DragGesture.Value) -> Bool {
+        if p.chiusura != nil { return true }                                    // 15.0 (4): è già andata mentre il dito si muoveva
         let dx = v.translation.width, dy = abs(v.translation.height)
         let lanciata = dx < -24 && v.predictedEndTranslation.width < -170
         if dx < 0, -dx > dy * 1.8, TabPagineVista.deciso(v) || lanciata, !ZoomTab.tocchiFermi {

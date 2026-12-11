@@ -738,7 +738,7 @@ final class Filo: ObservableObject {
             // va via e si richiama; le sezioni restano aperte
             tutteE(q, alta: {
                 guard aperta else { return false }
-                Suoni.filoVia()
+                Suoni.tabVia()                                                  // 15.0 (4): il suono della tab che va via
                 withAnimation(.timingCurve(0.4, 0, 0.8, 0.4, duration: TempiTab.via)) { rimandaVia() }
                 return true
             }, bassa: {
@@ -751,7 +751,7 @@ final class Filo: ObservableObject {
             // via e si chiudono tutte le sezioni aperte
             tutteE(q, alta: {
                 guard aperta else { return false }
-                Suoni.filoVia()
+                Suoni.tabVia()                                                  // 15.0 (4)
                 MiniSezioni.condivise.dallaTabAlta.removeAll()                  // 15.0 (3): chiusa da lui, le sezioni aperte da lì non tornano
                 Trascina.condiviso.liberaTutte(chiudendo: true)                 // 14.0 (31): con le sue sezioni (le schede)
                 withAnimation(.timingCurve(0.4, 0, 0.8, 0.4, duration: 0.24)) { _ = togliTutti() }
@@ -979,6 +979,7 @@ final class Filo: ObservableObject {
     /// 14.0 (29): `muto` quando la richiama la pagina presa dalla tab bassa (suona all'arrivo, non alla presa).
     @discardableResult
     func richiama(muto: Bool = false) -> Bool {
+        if visti.isEmpty && !vuota { Fotogrammi.condiviso.tab("alta") }  // 15.0 (4): la misura della tab che esce
         guard !argomenti.isEmpty else {
             let eraVia = !vuota
             vuota = true
@@ -1008,6 +1009,7 @@ final class Filo: ObservableObject {
     /// torna»): mandata via da lui (swipe, X, due dita, a voce), le sezioni aperte da lì non sono più legate alla tab alta e con
     /// «Chiudi» si chiudono davvero. Nascosta da sola (i 10 secondi, la carta che non è entrata) restano legate e ci tornano.
     func rimandaVia(daLui: Bool = true) {
+        if !visti.isEmpty || vuota { Fotogrammi.condiviso.tab("alta-via") }             // 15.0 (4): la misura della tab che rientra
         nascondi?.cancel()                                                               // 15.0 (3)
         nascondi = nil
         if daLui { MiniSezioni.condivise.dallaTabAlta.removeAll() }

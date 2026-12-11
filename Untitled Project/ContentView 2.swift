@@ -1823,7 +1823,8 @@ struct ContentView: View {
                 mostraWiretap = false
                 if dietro { pila.togli(.wiretap) }
                 jarvis.verbaleWiretap(testo, minuti: minuti)
-            }, chiudi: { mostraWiretap = false }, comando: comandoDaReparto, aJarvis: comandoDalWiretap, avviaSubito: jarvis.riunioneSubito)
+            }, chiudi: { mostraWiretap = false }, comando: comandoDaReparto, aJarvis: comandoDalWiretap, avviaSubito: jarvis.riunioneSubito,
+                         consumaAvvio: { jarvis.riunioneSubito = false })
         case .profiler:
             VistaProfiler { dati, nome in
                 mostraProfiler = false

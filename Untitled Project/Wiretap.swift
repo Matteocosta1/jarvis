@@ -38,6 +38,12 @@ final class Wiretap: ObservableObject {
     private let presa = PresaRichiesta()
     private var compito: SFSpeechRecognitionTask?
     private var turno = 0
+    /// 15.0 (4) (il signore, 11 dic 10:23: scartata la registrazione, il REC era ripartito da solo e la Dynamic Island segnava 2:44):
+    /// ogni partenza ha il suo numero. Uno STOP, SCARTA o la chiusura mentre il microfono si sta ancora accendendo la annullano:
+    /// prima la partenza in corso andava avanti lo stesso e registrava di nascosto.
+    private var partenza = 0
+    /// Il numero dell'ultima partenza annullata da uno STOP (se intanto ne è cominciata un'altra, il microfono resta a lei).
+    private var fermataAlla = -1
     /// 13.9 (3) (il signore, 24 nov: «registra alcune parole, se faccio una pausa riprende perdendo il resto»): il microfono si
     /// riprende da solo. iOS lo ferma quando qualcun altro cambia o spegne l'audio dell'iPhone (un suono, la voce di JARVIS, una
     /// chiamata, le cuffie): prima il Wiretap restava acceso ma sordo. Ora se ne accorge (gli avvisi di iOS e un controllo ogni
@@ -85,8 +91,12 @@ final class Wiretap: ObservableObject {
         nuovaFrase()
     }
 
-    func avvia() async {
+    /// `origine` (15.0 (4)): da dove parte (tasto, scheda, nuova, voce), segnato nei dati (jarvis_fotogrammi, «rec-…»): se un REC
+    /// partisse ancora da solo, si vede da dove.
+    func avvia(da origine: String = "tasto") async {
         guard !attivo else { return }
+        partenza += 1
+        let mia = partenza
         let parlato = await withCheckedContinuation { (c: CheckedContinuation<Bool, Never>) in
             SFSpeechRecognizer.requestAuthorization { @Sendable s in c.resume(returning: s == .authorized) }
         }
@@ -98,9 +108,11 @@ final class Wiretap: ObservableObject {
             problema = "Il riconoscimento vocale non è disponibile in questo momento."
             return
         }
+        guard mia == partenza else { return }                                 // 15.0 (4): fermata mentre chiedeva i permessi
         // 14.0 (31): il microfono lo prende adesso che registra (aperto e fermo era di JARVIS): JARVIS glielo lascia, un attimo e parte
         WiretapAperto.microfono(true)
         try? await Task.sleep(for: .milliseconds(250))
+        guard mia == partenza else { if !attivo && fermataAlla == partenza { WiretapAperto.microfono(false) }; return }   // 15.0 (4): fermata mentre partiva
         guard !attivo, WiretapAperto.inRegistrazione else { return }           // intanto chiuso (o già partito): niente
         // 14.0 (36) (il video delle 04:28: REC dalla scheda fermava lo schermo 1,1 s): la sessione audio si cambia fuori dal thread
         // dello schermo (setCategory e setActive possono aspettare l'hardware); qui resta solo l'accensione del motore
@@ -109,6 +121,13 @@ final class Wiretap: ObservableObject {
             try s.setCategory(.playAndRecord, mode: .measurement, options: [.defaultToSpeaker, .duckOthers])
             try s.setActive(true)
         }.value
+        guard mia == partenza else {                                           // 15.0 (4): fermata mentre la sessione audio partiva
+            if !attivo && fermataAlla == partenza {
+                WiretapAperto.microfono(false)
+                try? AVAudioSession.sharedInstance().setActive(false, options: .notifyOthersOnDeactivation)
+            }
+            return
+        }
         guard !attivo, WiretapAperto.inRegistrazione else { return }
         do {
             try accendiMicrofono(categoria: AVAudioSession.sharedInstance().category != .playAndRecord)
@@ -130,6 +149,7 @@ final class Wiretap: ObservableObject {
         UIApplication.shared.isIdleTimerDisabled = true      // una riunione lunga: lo schermo resta acceso
         sorveglia()
         nuovaFrase()
+        Fotogrammi.condiviso.segna("rec-\(origine)")
     }
 
     /// L'audio e il microfono. 13.9 (3): l'audio «suona e registra» (prima «solo registra»): così un suono dell'app o la voce di
@@ -285,7 +305,7 @@ final class Wiretap: ObservableObject {
     }
 
     func ferma() {
-        guard attivo else { return }
+        guard attivo else { partenza += 1; fermataAlla = partenza; return }  // 15.0 (4): annulla anche una partenza in corso
         smettiDiSorvegliare()
         if let p = pausaDa { pause += Date().timeIntervalSince(p) }
         pausaDa = nil
@@ -376,6 +396,9 @@ struct VistaWiretap: View {
     var aJarvis: (ComandoVocale) -> Void = { _ in }
     /// «Registra la riunione»: parte già registrando, come toccare REC (dopo il suono d'apertura).
     var avviaSubito = false
+    /// 15.0 (4): la richiesta «registra la riunione» è stata usata (la schermata principale la spegne: non riparte più da sola).
+    var consumaAvvio: () -> Void = {}
+    @State private var partitoDaSolo = false
     @State private var chiusa = false              // chiusa prima che partisse: non registra più
     /// 9 nov notte (il signore: «quando chiudo chiede di salvare… niente testo automatico, se ho chiuso ci sarà stato un motivo»):
     /// «Chiudi» con del testo non manda più il verbale a JARVIS: chiede se salvare la registrazione nell'Archivio (cartella Wiretap),
@@ -434,7 +457,7 @@ struct VistaWiretap: View {
                     Button {
                         Suoni.tocco()
                         UIImpactFeedbackGenerator(style: .rigid).impactOccurred()
-                        if w.attivo { w.ferma(); dopoLoStop() } else { Task { await w.avvia() } }
+                        if w.attivo { w.ferma(); dopoLoStop() } else { Task { await w.avvia(da: "tasto") } }
                     } label: {
                         ZStack {
                             Circle().stroke(Color.red.opacity(0.9), lineWidth: 3).frame(width: 78, height: 78)
@@ -472,7 +495,7 @@ struct VistaWiretap: View {
                             Label(copiato ? "Copiato" : "Copia il testo", systemImage: copiato ? "checkmark" : "doc.on.doc")
                                 .frame(maxWidth: .infinity).frame(height: 42)
                         }
-                        Button { Task { await w.avvia() } } label: {
+                        Button { Task { await w.avvia(da: "nuova") } } label: {
                             Label("Nuova", systemImage: "record.circle").frame(maxWidth: .infinity).frame(height: 42)
                         }
                     }
@@ -532,10 +555,15 @@ struct VistaWiretap: View {
                 w.ferma()
                 comando(c)
             }
-            if avviaSubito {
+            // 15.0 (4) (il signore, 11 dic 10:23: dopo SCARTA il REC era ripartito da solo): «registra la riunione» fa partire il
+            // Wiretap da solo una volta sola, all'apertura. Usata, la richiesta si consuma: se la schermata ricompare (dietro, nella
+            // tab alta, di nuovo davanti) non riparte più, nemmeno vuota dopo SCARTA o SALVA
+            if avviaSubito && !partitoDaSolo {
+                partitoDaSolo = true
+                consumaAvvio()
                 Task {
                     try? await Task.sleep(for: .seconds(Apertura.orecchio))
-                    if !chiusa && !w.attivo && w.confermato.isEmpty { await w.avvia() }
+                    if !chiusa && !w.attivo && w.confermato.isEmpty { await w.avvia(da: "voce") }
                 }
             }
         }
@@ -553,7 +581,7 @@ struct VistaWiretap: View {
                     chiedeArchivio = false
                     // 14.0 (41) (il signore, 08:44: «4 minuti che registravo» e STOP non fermava): l'avvio non tiene occupata la
                     // scheda (prima il tocco restava «in corso» e STOP veniva ignorato)
-                    Task { await w.avvia() }
+                    Task { await w.avvia(da: "scheda") }
                 }
                 return nil
             case "salva":

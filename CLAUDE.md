@@ -66,6 +66,7 @@ Novembre: ~2.130 minuti di controlli su questo repo (226 Compila: 162 verdi, 24 
 
 **Nell'app**
 - Animazioni a 120 Hz (ProMotion), fatte bene ma funzionali: zero animazioni inutili.
+- **Il concept (11 dic 2026, il signore):** «un'app super fluida, che sfrutti tutto l'hardware e il software, scritta perfetta, che sfrutti 120 Hz; alleggerire dove possiamo, mantenendo la grafica di buon livello». Gli ologrammi sono immediati: «pam, pam, pam», veloci, retroilluminati, niente sfarfallii né saltini (come mail, protocolli e bordi). Ogni movimento si misura (jarvis_fotogrammi) e l'obiettivo è zero fotogrammi persi.
 - Continuità: tutte le sezioni si aprono, si presentano e si chiudono allo stesso modo.
 - Titoli di sezioni, schede ed etichette di una sola parola chiara. Diciture leggibili, senza ripetere le stesse parole ovunque. I numeri e i conti stanno scritti a schermo.
 - Mockup sempre realistici (funzionamento e animazioni provabili nel mockup) e ottimizzati per ogni dispositivo.

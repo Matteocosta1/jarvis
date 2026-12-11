@@ -24,10 +24,10 @@ final class GestoFascia: NSObject, UIGestureRecognizerDelegate {
     /// con una sezione davanti lì il bordo destro gira le sezioni. Si calcola al tocco (l'anello può misurarsi dopo la fascia).
     private var sotto: CGRect { verso < 0 ? GestoFascia.sotto(rett) : .zero }
 
-    /// La striscia: 14 punti lungo il bordo, fino in fondo all'anello delle icone, o fin sopra la prima icona che la toccherebbe
+    /// La striscia: 20 punti lungo il bordo (15.0 (4), prima 14), fino in fondo all'anello delle icone, o fin sopra la prima icona che la toccherebbe
     /// (anche con la ruota girata). Esempio, iPhone 15 Pro: l'anello arriva a 375,5 punti, la striscia comincia a 379: scende per
     /// circa 250 punti in più. La prende solo lo swipe verso sinistra; i tocchi passano.
-    private static let stretta: CGFloat = 14
+    private static let stretta: CGFloat = 20                           // 15.0 (4) (il signore, 10:31: «ampliare di qualche punto»): era 14
     private static func sotto(_ fascia: CGRect) -> CGRect {
         guard fascia.height > 0, let a = Pagine.condivisa.anello, a.lato > 0, a.rett.height > 0 else { return .zero }
         let schermo = FasciaAlta.finestra?.bounds.width ?? 390
@@ -51,7 +51,7 @@ final class GestoFascia: NSObject, UIGestureRecognizerDelegate {
     private weak var finestra: UIWindow?
     private var dito: UIPanGestureRecognizer?
     private var trackpad: UIPanGestureRecognizer?
-    /// La 3V: lo swipe di adesso l'ha già richiamata (una volta sola per gesto).
+    /// Lo swipe di adesso ha già richiamato la sua tab (una volta sola per gesto; 15.0 (4): anche PAGINE).
     private var fatto = false
 
     init(verso: CGFloat) {
@@ -98,7 +98,7 @@ final class GestoFascia: NSObject, UIGestureRecognizerDelegate {
         let t = r.translation(in: finestra), v = r.velocity(in: finestra)
         switch r.state {
         case .began, .changed:
-            if verso < 0 { seguiFilo(t) }
+            if verso < 0 { seguiFilo(t) } else { seguiPagine(t) }
         case .ended:
             if verso < 0 { fineFilo(t, v) } else { finePagine(t, v) }
         case .cancelled, .failed:
@@ -123,8 +123,18 @@ final class GestoFascia: NSObject, UIGestureRecognizerDelegate {
         withAnimation(.timingCurve(0.2, 0.8, 0.2, 1, duration: TempiTab.nascita)) { _ = Filo.condiviso.richiama() }
     }
 
-    /// PAGINE: verso destra, deciso (come la fascia di prima: 50 punti, o 24 svelti).
+    /// PAGINE (15.0 (4), il signore, 11 dic 10:23–10:31: «la bassa si aggancia ancora malissimo… l'aggancio sia immediato
+    /// nell'uscita»): parte appena il dito va a destra di 22 punti, come la 3V. Prima si apriva solo col dito alzato.
+    private func seguiPagine(_ t: CGPoint) {
+        guard !fatto, t.x > 22, t.x > abs(t.y) else { return }
+        fatto = true
+        apri?()
+    }
+
+    /// PAGINE: col dito alzato, se non è già uscita mentre si muoveva: verso destra, deciso (50 punti, o 24 svelti).
     private func finePagine(_ t: CGPoint, _ v: CGPoint) {
+        defer { fatto = false }
+        guard !fatto else { return }
         let dx = t.x, dy = abs(t.y)
         let deciso = abs(dx) > dy * 1.8 && (abs(dx) > 50 || (abs(dx) > 24 && abs(v.x) > 400))
         if dx > 0, deciso { apri?() }
@@ -237,6 +247,27 @@ final class Fotogrammi: NSObject {
                       "buco_max_ms": Int((buco * 1000).rounded()),
                       "hz": Int((1 / passo).rounded()),
                       "sezioni": sezioni])
+        if righe.count > 200 { righe.removeFirst(righe.count - 200) }
+        programma()
+    }
+
+    /// 15.0 (4) (il signore, 11 dic 10:23: «le tab non sono fluide»): una tab che esce o rientra («alta», «alta-via», «bassa»,
+    /// «bassa-via») si misura per `durata` secondi, quanto la sua animazione con un margine. Un movimento delle pagine in corso ha
+    /// la precedenza (la tab non lo interrompe). Esempio: la tab bassa che esce in 0,2 s a 120 Hz sono circa 42 fotogrammi in 0,35 s.
+    func tab(_ m: String, per durata: Double = 0.35) {
+        if let n = nome, !n.hasPrefix("alta"), !n.hasPrefix("bassa") { return }
+        movimento(m, sezioni: 0)
+        Task { @MainActor [weak self] in
+            try? await Task.sleep(for: .seconds(durata))
+            guard let self, self.nome == m else { return }
+            self.movimento(nil, sezioni: 0)
+        }
+    }
+
+    /// 15.0 (4) (il signore, 11 dic 10:23: il Wiretap era ripartito da solo dopo SCARTA): un fatto senza fotogrammi, una riga col solo
+    /// nome nella stessa spedizione. Oggi: da dove parte ogni REC del Wiretap («rec-tasto», «rec-scheda», «rec-nuova», «rec-voce»).
+    func segna(_ evento: String) {
+        righe.append(["movimento": evento, "durata_ms": 0, "fotogrammi": 0, "persi": 0, "buco_max_ms": 0, "hz": 0, "sezioni": 0])
         if righe.count > 200 { righe.removeFirst(righe.count - 200) }
         programma()
     }

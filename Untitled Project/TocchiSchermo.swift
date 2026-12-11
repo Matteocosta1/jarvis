@@ -125,6 +125,7 @@ private final class OsservaTocchi: UIGestureRecognizer, UIGestureRecognizerDeleg
         TocchiSchermo.ultimoTocco = Date()
         if numberOfTouches <= touches.count {
             Filo.condiviso.ditoAlzato()
+            Pagine.condivisa.ditoAlzato()                          // 15.0 (4): i 10 secondi della tab bassa
             state = .failed
         }
     }
@@ -132,6 +133,7 @@ private final class OsservaTocchi: UIGestureRecognizer, UIGestureRecognizerDeleg
     override func touchesCancelled(_ touches: Set<UITouch>, with event: UIEvent) {
         BattitoMani.ignora(per: Self.silenzio)
         Filo.condiviso.ditoAlzato()
+        Pagine.condivisa.ditoAlzato()
         state = .failed
     }
 

@@ -224,6 +224,16 @@ enum Suoni {
         _ = suonaPronto("filovia", volume: 1.0)
     }
 
+    /// 15.0 (4) (il signore, 11 dic 10:39: «il suono nuovo… quando la tab va, quando la nascondo, o entrambe le tab le nascondo,
+    /// perché quando le tab le nascondo hanno lo stesso suono di quando cancello le sezioni dalla tab»): la tab che va via (alta o
+    /// bassa, nascosta o chiusa da lui: swipe, X, due dita, a voce) ha il suo suono; «filovia» resta per quello che si cancella
+    /// (argomenti, pagine, sezioni, «togli tutto»). Nascoste da sole (i 10 secondi) restano mute come prima. File: «tabvia»
+    /// (soundreality «interface 11»): 12 dB più forte dei suoni delle tab, suona a 0,45 (circa −7 dB), forte come «filovia».
+    static func tabVia() {
+        Aptica.tabVia()                                                // suono e vibrazione nello stesso istante
+        _ = suonaPronto("tabvia", volume: 0.45)
+    }
+
     private static var lettoriPronti: [String: [AVAudioPlayer]] = [:]
     private static var turnoPronti: [String: Int] = [:]
 

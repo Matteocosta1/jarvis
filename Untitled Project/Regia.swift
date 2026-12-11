@@ -539,7 +539,7 @@ final class Regia {
             return .fatto("tab ridotta di un gradino (grande → normale → compatta)")
         case "tabnascondi":
             guard !Filo.condiviso.visti.isEmpty || Filo.condiviso.vuota else { return .fatto("la tab non si vede già") }
-            Suoni.filoVia()
+            Suoni.tabVia()                                                      // 15.0 (4)
             Filo.condiviso.rimandaVia()
             return .fatto("tab nascosta (si richiama)")
         case "tabrichiama":

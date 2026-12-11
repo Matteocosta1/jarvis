@@ -127,7 +127,7 @@ struct StratoFilo: View {
 /// sinistra che parte da lì lo riporta. 24×64 punti: non arriva mai all'anello delle icone (che col suo margine finisce più in
 /// basso anche sugli iPhone da 375 punti), come prima faceva la striscia di 280 punti.
 private struct FasciaFilo: View {
-    static let largo: CGFloat = 30                  // 14.0 (44) (il signore, 10:30: «amplia lo spazio… più comoda»): 30 punti (prima 18)
+    static let largo: CGFloat = 38                  // 15.0 (4) (il signore, 11 dic 10:31: «ampliare ancora di qualche punto»): 38 (prima 30, prima ancora 18)
     static let alto: CGFloat = 64
     /// Quanto la fascia sale sopra la cima di FILO.
     static let sopra: CGFloat = 4
@@ -252,8 +252,8 @@ private struct SchedaFilo: View {
     private static func luce(_ l: (da: Double, a: Double, t0: Date, dura: Double), _ ora: Date) -> Double {
         l.da + (l.a - l.da) * Olo.liscia(min(1, max(0, ora.timeIntervalSince(l.t0) / l.dura)))
     }
-    /// Il vetro (sfocatura) entra a nascita finita, come il fondo che si apre.
-    @State private var vetroPronto = false
+    /// 15.0 (4): mandata via mentre il dito si muove (il dito che si alza dopo non la manda via una seconda volta).
+    @State private var andata = false
     @State private var nata = Date()
     @State private var contenuto: CGFloat = 0
     @State private var sopra = false        // c'è altro sopra (scorso giù)
@@ -306,7 +306,7 @@ private struct SchedaFilo: View {
                 if filo.tabFissata { Puntina(lato: 9).padding(.leading, 1).transition(.opacity) }
                 Spacer(minLength: 0)
                 TastiTab(chiudi: {
-                    Suoni.filoVia()                                                // suono e tocco insieme (Aptica.tabVia)
+                    Suoni.tabVia()                                                 // 15.0 (4): il suono della tab che va via
                     withAnimation(.timingCurve(0.4, 0, 0.8, 0.4, duration: TempiTab.via)) { Filo.condiviso.rimandaVia() }
                 }, riduci: {
                     withAnimation(.timingCurve(0.2, 0.8, 0.2, 1, duration: 0.26)) { Filo.condiviso.riduci() }
@@ -389,9 +389,9 @@ private struct SchedaFilo: View {
                     .padding(-CorniceFilo.sporge)
                 }
                 // 13.8 (4): sopra il fondo, la luce delle pagine olografiche (come nello swipe delle sezioni)
+                // 15.0 (4) (il signore, 11 dic 10:32: «niente saltini»): la luce del vetro arriva con la tab (prima 0,26 s dopo)
                 LuceOlografica()
                     .padding(EdgeInsets(top: 24, leading: 4, bottom: 3, trailing: 4))
-                    .opacity(vetroPronto ? 1 : 0)
             }
             .animation(.easeInOut(duration: 0.35), value: vetro)
             .allowsHitTesting(false)
@@ -409,10 +409,6 @@ private struct SchedaFilo: View {
             let ora = scuro.da + (scuro.a - scuro.da) * Olo.liscia(p)
             scuro = (da: scuro.t0 == .distantPast ? nuovo : ora, a: nuovo, t0: Date())
         }
-        .task {
-            try? await Task.sleep(for: .milliseconds(260))                 // 14.0 (36): più svelta (era 450)
-            vetroPronto = true
-        }
         .offset(x: dx)
         .opacity(1 - min(0.8, Double(dx) / 200))
         // via con lo swipe a destra: solo un gesto chiaramente orizzontale (su e giù è per scorrere)
@@ -420,17 +416,27 @@ private struct SchedaFilo: View {
             DragGesture(minimumDistance: 20)
                 .updating($trascina) { _, stato, _ in stato = true }
                 .onChanged { v in
+                    guard !andata else { return }
                     // 5 dic: col pizzico la tab non scivola; 14.0 (36): nemmeno mentre il dito gira la stanza di LiDAR
                     if ZoomTab.tocchiFermi || Trascina.condiviso.attiva || GiraModello.attivo { dx = 0; return }
                     if v.translation.width > 0, v.translation.width > abs(v.translation.height) * 2.5 { dx = v.translation.width }
+                    // 15.0 (4) (il signore, 11 dic 10:31: «l'aggancio sia immediato nell'uscita e nell'entrata»): appena il dito è
+                    // andato deciso (80 punti, orizzontale) va via subito, senza aspettare che si alzi
+                    if v.translation.width > 80, v.translation.width > abs(v.translation.height) * 2.5 {
+                        andata = true
+                        Suoni.tabVia()                                             // 15.0 (4): il suono della tab che va via
+                        withAnimation(.timingCurve(0.4, 0, 0.8, 0.4, duration: TempiTab.via)) { Filo.condiviso.rimandaVia() }
+                        dx = 0
+                    }
                 }
                 .onEnded { v in
+                    if andata { andata = false; return }                        // 15.0 (4): è già andata col dito che si muoveva
                     // 5 dic: un dito del pizzico che va a destra non la manda via
                     if ZoomTab.tocchiFermi || Trascina.condiviso.attiva || GiraModello.attivo { withAnimation(.easeOut(duration: 0.2)) { dx = 0 }; return }
                     // 14 nov: basta anche un colpo veloce verso destra (corto ma lanciato), come le notifiche di iOS
                     let lanciata = v.translation.width > 30 && v.predictedEndTranslation.width > 170
                     if v.translation.width > 80 || lanciata, v.translation.width > abs(v.translation.height) * 2.5 {
-                        Suoni.filoVia()                                            // suono e tocco insieme (Aptica.tabVia)
+                        Suoni.tabVia()                                             // 15.0 (4): il suono della tab che va via
                         withAnimation(.timingCurve(0.4, 0, 0.8, 0.4, duration: TempiTab.via)) { Filo.condiviso.rimandaVia() }
                         dx = 0
                         return
@@ -441,7 +447,7 @@ private struct SchedaFilo: View {
         // 14 nov (come il mockup): sul Mac e con il trackpad dell'iPad, due dita verso destra sulla tab la mandano via
         .modifier(DueDitaFilo { dx in
             guard dx > 60 else { return }
-            Suoni.filoVia()
+            Suoni.tabVia()                                                 // 15.0 (4)
             withAnimation(.timingCurve(0.4, 0, 0.8, 0.4, duration: TempiTab.via)) { Filo.condiviso.rimandaVia() }
         })
         .onChange(of: trascina) { _, v in
@@ -891,9 +897,11 @@ enum CorniceFilo {
     static func disegna(_ gc: inout GraphicsContext, _ size: CGSize, t: Double, fondo: Double = 0.93, specchio: Bool = false, caldo: Double = 0,
                         bersaglio: Double = 0) {
         let W = Double(size.width), H = Double(size.height)
-        let u0 = min(1, t / 0.5)
-        gc.opacity = u0 < 1 ? (sin(u0 * 40) > -0.2 ? u0 : u0 * 0.3) : 1          // si accende sfarfallando
-        let ax = specchio ? 6 : W - 6, ay = 6.0, u = Olo.liscia(t / 0.45), ly = 24.0, bx = 4.0, by = ly, bw = W - 8, bh = H - by - 3
+        // 15.0 (4) (il signore, 11 dic 10:32: «la retroilluminazione del vetro nero… velocissima, che non traballi, niente saltini»):
+        // la stessa accensione (il vetro che si apre, il filo, gli angoli) in 0,1 s, in un colpo solo, senza sfarfallio (era 0,5 s)
+        let u0 = min(1, t / 0.1)
+        gc.opacity = u0
+        let ax = specchio ? 6 : W - 6, ay = 6.0, u = Olo.liscia(min(1, t / 0.1)), ly = 24.0, bx = 4.0, by = ly, bw = W - 8, bh = H - by - 3
         // il fondo (meno trasparente: la corona dietro si intuisce appena); 13.1: sopra una sezione segue il fuoco (vetro della PILA)
         // 13.9 (18) · issue 22: il fondo è vetro, si scalda con lo sfondo quando JARVIS pensa e parla (CaloreVetro)
         gc.fill(Path(CGRect(x: bx, y: by, width: bw * u, height: bh)), with: .color(CaloreVetro.fondo(caldo).opacity(fondo)))
