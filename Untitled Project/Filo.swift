@@ -117,6 +117,10 @@ final class Filo: ObservableObject {
     @Published private(set) var vuota = false
     /// Il dito è su FILO (scorre, tocca): le notifiche aspettano.
     private var tocco = false
+    /// 15.0 (3): si scrive nel box di ricerca della scheda del Browser: la tab non si nasconde da sola; finito, ripartono i 10 secondi.
+    var scrive = false {
+        didSet { if oldValue, !scrive { programmaNascondi() } }
+    }
     private var fonti: Set<String> = []
     private var controllo: Task<Void, Never>?
     /// Il menu SISTEMI o la tendina PROTOCOLLI sono aperti (FILO si è fatto da parte): i tocchi lì non sono per FILO.
@@ -435,7 +439,7 @@ final class Filo: ObservableObject {
     /// carta in mano, il visore aperto o il Wiretap che registra: aspetta altri 10 secondi.
     private func nascondiDaSola() {
         guard siNasconde else { return }
-        if tocco || voce || Trascina.condiviso.attiva || visore != nil || WiretapAperto.inRegistrazione {
+        if tocco || voce || scrive || Trascina.condiviso.attiva || visore != nil || WiretapAperto.inRegistrazione {
             programmaNascondi()
             return
         }

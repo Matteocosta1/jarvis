@@ -199,6 +199,15 @@ nonisolated enum SchedeLocali {
         return Riga(grande: "\((p["followerTesto"] as? String) ?? "—") follower", piccole: piccole)
     }
 
+    /// Social, COM'È ANDATA (scelta del signore, 11 dic 03:21): il riassunto dei 7 giorni dell'ultimo stato salvato (lo scrive la
+    /// funzione «social» del cervello: copertura, follower, interazioni, il post più visto). Nessuna chiamata.
+    static func riassuntoSocial() -> String? {
+        guard let u = file("social-stato.json"), let d = try? Data(contentsOf: u),
+              let o = (try? JSONSerialization.jsonObject(with: d)) as? [String: Any],
+              let r = (o["report"] as? [String: Any])?["riassunto"] as? String, !r.isEmpty else { return nil }
+        return r
+    }
+
     /// «oggi 14:20», «ieri 22:40», «10 dic».
     static func quando(_ d: Date) -> String {
         let c = Calendar.current, f = DateFormatter()
@@ -749,6 +758,13 @@ struct SchedaTabVista: View {
                 miniBrowser()
             } else if s.voce != nil, k == "studio" || k == "social" {
                 RigaLocale(k: k) { r in riga(grande: r?.grande ?? "", piccole: r?.piccole ?? []) }
+                HStack(spacing: 6) {
+                    if k == "studio" {
+                        TastoScheda(testo: "CREA") { creaNelloStudio() }
+                    } else {
+                        TastoScheda(testo: "COM'È ANDATA") { comEAndata() }
+                    }
+                }
             } else if s.voce != nil, let d = mini.schede[k] {
                 miniGenerica(d, k)
             } else {
@@ -874,7 +890,10 @@ struct SchedaTabVista: View {
 
     /// 15.0 (3) (il signore, 11 dic 02:49; scelta «YouTube»): l'ultimo video guardato nel Browser; RIPRENDI lo fa ripartire qui nella
     /// scheda (il lettore di sempre, MiniVideo), dal secondo in cui era passato nella tab alta.
+    /// 15.0 (3) (03:19–03:21, scelta «scrive nella scheda»; «la ricerca YouTube non metterla»): sopra, sempre, il box di ricerca:
+    /// scrive lì, Invio, e il Browser viene davanti coi risultati di Google (come «Jarvis, cerca su Google …»).
     @ViewBuilder private func miniBrowser() -> some View {
+        BoxCercaWeb { q in cercaWeb(q) }
         if let u = VideoInCorso.ultimo {
             riga(grande: u.video.titolo.isEmpty ? "YouTube" : u.video.titolo, piccole: ["YouTube · \(SchedeLocali.quando(u.quando))"])
             if s.youtube == nil {
@@ -882,8 +901,31 @@ struct SchedaTabVista: View {
                     TastoScheda(testo: "RIPRENDI") { riprendi(u.video) }
                 }
             }
-        } else {
-            riga(grande: "YouTube", piccole: ["Nessun video guardato"])
+        }
+    }
+
+    /// La ricerca va al Browser (vivo dietro: cerca subito; chiuso col Face ID: la prende lo sblocco, entro 8 secondi) e il Browser
+    /// viene davanti, come col tocco sull'ologramma (con «Chiudi» torna nella tab alta).
+    private func cercaWeb(_ q: String) {
+        let t = q.trimmingCharacters(in: .whitespacesAndNewlines)
+        guard !t.isEmpty else { return }
+        CercaWeb.richiesta = (t, Date())
+        NotificationCenter.default.post(name: .jarvisRichiestaSezione, object: nil,
+                                        userInfo: ["reparto": Reparto.browser.rawValue, "guida": false, "salva": false])
+        Trascina.condiviso.apriDalla3V(s)
+    }
+
+    /// Studio, CREA a voce (scelta del signore, 03:21): JARVIS chiede cosa creare e lo mette sul banco, come «Jarvis, crea …».
+    /// Usa il cervello: qualche risposta a pezzo creato (crediti API).
+    private func creaNelloStudio() {
+        MiniSezioni.chiedi?("Voglio creare un pezzo nuovo sul banco dello Studio: chiedimi cosa e poi crealo.")
+    }
+
+    /// Social, COM'È ANDATA (03:21): JARVIS dice il riassunto della settimana dall'ultimo stato salvato, senza cervello.
+    private func comEAndata() {
+        Task {
+            let r = await Task.detached(priority: .userInitiated) { SchedeLocali.riassuntoSocial() }.value
+            MiniSezioni.annuncia?(r ?? "Non ho ancora i numeri della settimana, Sir: li prendo alla prossima apertura di Social.", false)
         }
     }
 
@@ -1616,7 +1658,8 @@ struct PresaScheda: ViewModifier {
                     .onChanged { v in
                         guard case .second(true, let d) = v else { return }
                         if !presa {
-                            guard !ZoomTab.tocchiFermi, !Trascina.condiviso.attiva else { return }
+                            // 15.0 (3): mentre si scrive nel box del Browser la pressione è di iOS (incolla), non prende la scheda
+                            guard !ZoomTab.tocchiFermi, !Trascina.condiviso.attiva, !Filo.condiviso.scrive else { return }
                             presa = true
                             Trascina.condiviso.prendiGiu(s, centro: CGPoint(x: rett.midX, y: rett.midY), dito: nil)
                         }
@@ -1635,6 +1678,41 @@ struct PresaScheda: ViewModifier {
             .onChange(of: tenuta) { _, giu in
                 if !giu, presa { presa = false; Trascina.condiviso.annulla() }
             }
+    }
+}
+
+/// 15.0 (3) · il box di ricerca della scheda del Browser: scritto e Invio, cerca su Google. Finché si scrive la tab non si nasconde.
+private struct BoxCercaWeb: View {
+    let cerca: (String) -> Void
+    @State private var testo = ""
+    @FocusState private var attivo: Bool
+
+    var body: some View {
+        HStack(spacing: 6) {
+            Image(systemName: "magnifyingglass")
+                .font(.system(size: 9, weight: .semibold))
+                .foregroundStyle(Olo.ciano.opacity(0.75))
+            TextField("", text: $testo, prompt: Text("Cerca su Google").foregroundStyle(Olo.ciano.opacity(0.45)))
+                .font(.system(size: 11))
+                .foregroundStyle(Color(red: 230 / 255, green: 244 / 255, blue: 248 / 255))
+                .tint(Olo.ciano)
+                .focused($attivo)
+                .submitLabel(.search)
+                .autocorrectionDisabled()
+                .textInputAutocapitalization(.never)
+                .accessibilityLabel("Cerca su Google")
+                .onSubmit {
+                    let q = testo
+                    testo = ""
+                    attivo = false
+                    cerca(q)
+                }
+        }
+        .padding(.horizontal, 8)
+        .frame(height: 26)
+        .overlay(RoundedRectangle(cornerRadius: 6).stroke(Olo.azzurro.opacity(0.65), lineWidth: 1))
+        .onChange(of: attivo) { _, su in Filo.condiviso.scrive = su }
+        .onDisappear { if Filo.condiviso.scrive { Filo.condiviso.scrive = false } }
     }
 }
 

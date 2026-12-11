@@ -632,8 +632,9 @@ struct VistaArchivio: View {
     @State private var daEliminare: Voce?
     @State private var scatta = false
     @State private var daCondividere: URL?
-    /// 15.0 (3): gli ultimi 3 file entrati (senza filtri), per la scheda nella tab alta.
-    @State private var ultimi: [Voce] = []
+    /// 15.0 (3): la scheda nella tab alta. La cartella aperta lì (nil: le cartelle) e i suoi file, indipendenti dalla sezione.
+    @State private var cartellaTab: String?
+    @State private var fileTab: [Voce]?
 
     var body: some View {
         CorniceScheda(titolo: "Archivio", sottotitolo: file.map { "\($0.count) file · \(cartelle.count) cartelle" } ?? "apro il disco nel cloud",
@@ -714,10 +715,23 @@ struct VistaArchivio: View {
         .task { await carica() }
         .onChange(of: cartella) { Task { await carica() } }
         .onChange(of: fotoScelta) { Task { await caricaFoto() } }
-        // 15.0 (3) (il signore, 11 dic 02:54: «Archivio… non saprei che mettere»; scelta «Ultimi file»): la scheda nella tab alta, gli
-        // ultimi 3 file entrati (nome, cartella, quando); un tocco sul file lo apre davanti
+        // 15.0 (3) (il signore, 11 dic 02:54–03:19: «si deve poter navigare tra i file»; scelta «Cartelle › file»): nella scheda della
+        // tab alta le cartelle con quanti file; un tocco apre la cartella (i suoi file, dal più nuovo), CARTELLE torna indietro, un
+        // tocco sul file lo apre davanti. I file della cartella arrivano dal cervello (l'elenco dell'Archivio, senza modello: gratis)
         .schedaTab("Archivio", perLaTab) { id in
-            guard id.hasPrefix("f:"), let f = ultimi.first(where: { "f:" + $0.s("percorso") == id }) else { return nil }
+            if id == "su" { cartellaTab = nil; fileTab = nil; return nil }
+            if id.hasPrefix("c:") {
+                let nome = String(id.dropFirst(2))
+                cartellaTab = nome
+                fileTab = nil
+                guard let o = await VistaVitals.chiama(["archivio": true, "cartella": nome]), o["errore"] == nil else {
+                    fileTab = []
+                    return "Non raggiungo l'archivio, Sir."
+                }
+                if cartellaTab == nome { fileTab = Voce(o).lista("file") }
+                return nil
+            }
+            guard id.hasPrefix("f:"), let f = fileTab?.first(where: { "f:" + $0.s("percorso") == id }) else { return nil }
             await apriFile(f)
             return nil
         }
@@ -843,22 +857,30 @@ struct VistaArchivio: View {
         var corpo: [String: Any] = ["archivio": true]
         if let cartella { corpo["cartella"] = cartella }
         if !cerca.trimmingCharacters(in: .whitespaces).isEmpty { corpo["cerca"] = cerca }
-        let senzaFiltri = cartella == nil && cerca.trimmingCharacters(in: .whitespaces).isEmpty   // 15.0 (3)
         guard let o = await VistaVitals.chiama(corpo) else { errore = "Non raggiungo il cervello, Sir."; return }
         if let e = o["errore"] as? String { errore = e; return }
         let v = Voce(o)
         file = v.lista("file")
         cartelle = v.lista("cartelle")
-        if senzaFiltri { ultimi = Array(v.lista("file").prefix(3)) }      // 15.0 (3): l'elenco arriva dal più recente
     }
 
-    /// 15.0 (3): la scheda nella tab alta. Prima che l'elenco arrivi resta quella di sempre.
+    /// 15.0 (3): la scheda nella tab alta. Prima che l'elenco arrivi resta quella di sempre. Esempio: «Cartelle» · Foto 12 ·
+    /// Wiretap 4 · Studio 7; tocco su Wiretap: «Wiretap» · i suoi file con quando · CARTELLE.
     private var perLaTab: MiniSezioni.Dati {
         guard file != nil else { return MiniSezioni.Dati() }
-        guard !ultimi.isEmpty else { return MiniSezioni.Dati(grande: "Archivio vuoto", piccole: []) }
-        return MiniSezioni.Dati(grande: "Ultimi file", piccole: [], voci: ultimi.map { f in
-            let cartella = f.s("cartella"), quando = f.s("quando")
-            return MiniSezioni.Voce(id: "f:" + f.s("percorso"), testo: f.s("nome"), coda: cartella.isEmpty ? quando : "\(cartella) · \(quando)")
+        if let c = cartellaTab {
+            let nome = c.prefix(1).uppercased() + c.dropFirst()
+            guard let f = fileTab else {
+                return MiniSezioni.Dati(grande: nome, piccole: ["Apro la cartella…"], tasti: [MiniSezioni.Tasto(id: "su", testo: "‹ CARTELLE")])
+            }
+            return MiniSezioni.Dati(grande: nome, piccole: f.isEmpty ? ["Vuota"] : [],
+                                    voci: f.map { MiniSezioni.Voce(id: "f:" + $0.s("percorso"), testo: $0.s("nome"), coda: $0.s("quando")) },
+                                    tasti: [MiniSezioni.Tasto(id: "su", testo: "‹ CARTELLE")])
+        }
+        guard !cartelle.isEmpty else { return MiniSezioni.Dati(grande: "Archivio vuoto", piccole: []) }
+        return MiniSezioni.Dati(grande: "Cartelle", piccole: [], voci: cartelle.map { c in
+            let n = c.s("nome")
+            return MiniSezioni.Voce(id: "c:" + n, testo: n.prefix(1).uppercased() + n.dropFirst(), coda: "\(c.n("file"))")
         })
     }
 
