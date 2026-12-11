@@ -510,7 +510,7 @@ async function salvaNellArchivio(cartella: string, base: string, est: string, ti
 
 async function creaPdf(i: Record<string, any>): Promise<Esito> {
   let testo = typeof i.testo === "string" ? i.testo : "";
-  const titolo = String(i.titolo ?? "").trim().slice(0, 200);
+  const titolo = String(i.titolo || i.nome || "").replace(/\.pdf$/i, "").trim().slice(0, 200);   // senza titolo a parte, il nome del documento
   if (!testo.trim() && typeof i.da_file === "string" && i.da_file.trim()) {   // dal testo di un file dell'Archivio: il modello non lo riscrive
     const p = i.da_file.trim().replace(/^\/+/, "");
     if (p.includes("..")) return { errore: "percorso non valido" };
