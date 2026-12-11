@@ -79,6 +79,10 @@ struct StileOlo {
 /// Lo strato di FILO sopra la schermata e le sezioni (ContentView), con la fascia invisibile del bordo destro che lo richiama quando è via.
 struct StratoFilo: View {
     @ObservedObject private var filo = Filo.condiviso
+    /// 15.0 (5) (il signore, 12:32: «fa che non succeda… più è fluida e leggera, meno succede»): la scheda, costruita la prima volta,
+    /// resta pronta in memoria, nascosta e ferma; uscire è solo mostrarla e farla nascere (prima ogni uscita la costruiva da capo:
+    /// una volta mezzo secondo fermo nella 15.0 (4)); rientrare è la nascita al contrario, senza smontarla.
+    @State private var pronta = false
     /// 13.1: il menu SISTEMI o la tendina PROTOCOLLI sono aperti (stanno nello stesso angolo): FILO si fa da parte finché si chiudono.
     var daParte = false
     /// 13.1: una sezione è davanti: sopra di lei FILO è vetro olografico con la trasparenza dinamica della PILA.
@@ -89,10 +93,14 @@ struct StratoFilo: View {
         let alto = filo.sottoIcone > 0 ? filo.sottoIcone + 6 : (FasciaAlta.finestra?.safeAreaInsets.top ?? 59) + 58
         ZStack(alignment: .topTrailing) {
             Color.clear
-            if !visti.isEmpty || filo.vuota {
-                SchedaFilo(argomenti: visti, vetro: suSezione, fermo: daParte)
+            if !visti.isEmpty || filo.vuota || pronta {
+                let mostra = !visti.isEmpty || filo.vuota
+                // nascosta tiene le schede che tornano col richiamo (le stesse, nascoste): mostrata non si ricostruisce niente
+                SchedaFilo(argomenti: mostra ? visti : filo.argomenti, vetro: suSezione, fermo: daParte || !mostra, nascosta: !mostra)
                     .padding(.top, alto)
                     .padding(.trailing, 10)
+                    .allowsHitTesting(mostra)
+                    .accessibilityHidden(!mostra)
                     // 15.0 (5) (il signore, 12:10: «devono rientrare come escono»): il rientro è la nascita al contrario, dallo stesso
                     // angolo, da dove l'ha lasciata il dito; parte subito e finisce morbido, 0,16 s (prima: scivolava a destra sfumando)
                     .transition(.asymmetric(insertion: .identity,
@@ -117,6 +125,7 @@ struct StratoFilo: View {
         .animation(.timingCurve(0.2, 0.8, 0.2, 1, duration: 0.3), value: visti.isEmpty)
         .animation(.timingCurve(0.2, 0.8, 0.2, 1, duration: 0.3), value: filo.vuota)
         .onChange(of: daParte, initial: true) { _, v in filo.daParte = v }
+        .onChange(of: !visti.isEmpty || filo.vuota, initial: true) { _, m in if m { pronta = true } }   // 15.0 (5): poi resta pronta
         // 5 dic: il visore delle foto e dei video della tab (un tocco, «aprila», «la seconda»): qui, così resta aperto anche se la
         // tab intanto sparisce
         .fullScreenCover(item: $filo.visore) { v in
@@ -245,6 +254,8 @@ private struct SchedaFilo: View {
     let vetro: Bool
     /// Debug 13.8 (8), punto 7: FILO nascosto (menu SISTEMI o tendina aperti): la cornice non si ridisegna (120 volte al secondo).
     var fermo = false
+    /// 15.0 (5): pronta in memoria ma nascosta (via o nascosta da sola): rientra con la nascita al contrario e resta lì, ferma.
+    var nascosta = false
     @ObservedObject private var filo = Filo.condiviso
     /// 14.0 (31): con una scheda in mano (il ritorno verso la tab bassa) la lista non scorre e la tab non va via col dito.
     @ObservedObject private var ologramma = Trascina.condiviso
@@ -485,7 +496,19 @@ private struct SchedaFilo: View {
             }
         }
         .modifier(NascitaFilo(fase: fase))
-        .onAppear { withAnimation(.timingCurve(0.2, 0.8, 0.2, 1, duration: TempiTab.nascita)) { fase = 1 } }
+        .onAppear { if !nascosta { withAnimation(.timingCurve(0.2, 0.8, 0.2, 1, duration: TempiTab.nascita)) { fase = 1 } } }
+        // 15.0 (5) (il signore, 12:10: «devono rientrare come escono»): via è la nascita al contrario, da dove l'ha lasciata il dito,
+        // 0,16 s; richiamata riparte da zero (il dito, la cornice che si accende) e nasce come la prima volta
+        .onChange(of: nascosta) { _, n in
+            if n {
+                withAnimation(.timingCurve(0.2, 0.8, 0.2, 1, duration: TempiTab.via)) { fase = 0 }
+            } else {
+                var t = Transaction()
+                t.disablesAnimations = true
+                withTransaction(t) { fase = 0; dx = 0; andata = false; nata = Date() }
+                withAnimation(.timingCurve(0.2, 0.8, 0.2, 1, duration: TempiTab.nascita)) { fase = 1 }
+            }
+        }
         .accessibilityElement(children: .contain)
         .accessibilityLabel("FILO")
         .accessibilityAction(named: "Nascondi") { Filo.condiviso.rimandaVia() }

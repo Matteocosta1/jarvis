@@ -668,6 +668,11 @@ struct StratoPagine: View {
     /// ricostruiva ogni secondo anche ferma.
     @State private var ultimoPosto: CGRect = .zero
     @State private var giroPosto = 0
+    /// 15.0 (5) (il signore, 12:32: «fa che non succeda… più è fluida e leggera e adatta all'hardware e al software, e meno succede»):
+    /// la tab, costruita la prima volta (all'avvio), resta pronta in memoria, nascosta e ferma (la cornice non si ridisegna). Uscire è
+    /// solo mostrarla e farla nascere: prima ogni uscita la costruiva da capo (cornice, carte, miniature) e il primo istante si
+    /// fermava (3–9 fotogrammi persi, buchi fino a 65 ms nella 15.0 (4)); ogni rientro la smontava.
+    @State private var pronta = false
 
     var body: some View {
             GeometryReader { geo in
@@ -676,9 +681,9 @@ struct StratoPagine: View {
                 let q = p.posto()
                 ZStack(alignment: .topLeading) {
                     Color.clear
-                    if p.su {
+                    if p.su || pronta {
                         let misura = zoomPossibile ? (viva ?? p.scala) : 1
-                        TabPagineVista(p: p, voci: visibili, icone: icone, apri: apri, chiudi: chiudi)
+                        TabPagineVista(p: p, voci: visibili, icone: icone, apri: apri, chiudi: chiudi, nascosta: !p.su)
                             .frame(width: q.width, height: q.height)
                             .onGeometryChange(for: CGRect.self) { $0.frame(in: .global) } action: { p.rett = $0 }
                             // 5 dic: lo zoom a due dita, dall'angolo in alto a sinistra (come la tab alta dal suo)
@@ -692,11 +697,15 @@ struct StratoPagine: View {
                             )
                             .offset(x: q.minX - o.x, y: q.minY - o.y)
                             .animation(.timingCurve(0.2, 0.8, 0.2, 1, duration: 0.25), value: q)
+                            .opacity(p.su ? 1 : 0)                                   // 15.0 (5): pronta e nascosta
+                            .allowsHitTesting(p.su)
+                            .accessibilityHidden(!p.su)
                             .zIndex(1)
+                    }
                     // 15.0 (3) (il signore, 11 dic 02:28: «quando faccio lo swipe da sinistra verso destra mi si apre la tab bassa… si prende
                     // male Bordi», scelta «giro solo tra le sezioni»): con una sezione davanti la fascia è spenta e tutto il bordo sinistro
                     // torna indietro nel giro delle sezioni (dal 10 dic 10:47 lì apriva la tab bassa). Da JARVIS la fascia c'è come sempre
-                    } else if !tendina && p.avvio == nil && !sezioneDavanti {          // 13.9 (19) · issue 24: anche con la tastiera
+                    if !p.su && !tendina && p.avvio == nil && !sezioneDavanti {          // 13.9 (19) · issue 24: anche con la tastiera
                         let f = p.fascia(p.zona())
                         FasciaPagine(totale: visibili.count, ultima: visibili.firstIndex { $0.id == ultima } ?? max(0, visibili.count - 1), rett: f)
                             .frame(width: f.width, height: f.height)
@@ -738,6 +747,7 @@ struct StratoPagine: View {
             p.apriPagina = apri
             p.chiudiPagina = chiudi
         }
+        .onChange(of: p.su, initial: true) { _, su in if su { pronta = true } }   // 15.0 (5): costruita una volta, poi resta pronta
         .onChange(of: pizzica) { _, si in
             ZoomTab.pizzico(si)                                           // intanto i tocchi non aprono e non chiudono pagine
             if si { if zoomPossibile { ZoomTab.tocca(true) } }
@@ -834,6 +844,8 @@ private struct TabPagineVista: View {
     let icone: [String: String]
     let apri: (UUID) -> Void
     let chiudi: (UUID) -> Void
+    /// 15.0 (5): pronta in memoria ma nascosta: ferma (la cornice non si ridisegna) e pronta a nascere.
+    var nascosta = false
     @State private var nascita: Double = 0
     @State private var tremolio: Double = 1                               // 15.0 (4): accese subito (prima tremolavano 0,36 s)
     @ObservedObject private var calore = CaloreVetro.condiviso          // 13.9 (18) · issue 22
@@ -864,7 +876,7 @@ private struct TabPagineVista: View {
                 .animation(.easeInOut(duration: 0.9), value: calore.caldo)       // 13.9 (18) · issue 22: si scalda con lo sfondo
             LuceOlografica()
                 .padding(EdgeInsets(top: 24, leading: 4, bottom: 3, trailing: 4))
-            TimelineView(.animation) { tl in
+            TimelineView(.animation(minimumInterval: nil, paused: nascosta)) { tl in   // 15.0 (5): nascosta, ferma
                 let t = tl.date.timeIntervalSince(p.nataDa)
                 let bersaglio = Self.luce(luceBersaglio, tl.date)
                 // 23 nov: la tela sporge 12 punti per lato (il bagliore del punto di luce non si taglia), come FILO
@@ -927,9 +939,19 @@ private struct TabPagineVista: View {
         .onChange(of: p.chiusura == nil) { _, aperta in if aperta { viaDito = 0; viaChiusa = 0 } }   // 15.0 (3): riaperta mentre andava via
         .onAppear {
             ReteTab.condivisa.avvia()
-            withAnimation(.timingCurve(0.2, 0.8, 0.2, 1, duration: TempiTab.nascita)) { nascita = 1 }
+            if !nascosta { withAnimation(.timingCurve(0.2, 0.8, 0.2, 1, duration: TempiTab.nascita)) { nascita = 1 } }
             // 15.0 (4) (il signore, 11 dic 10:32–10:33: «non troppi sfarfallii, non troppi salterelli… pam, pam, veloci, rapidi,
             // retroilluminati»): le carte arrivano accese insieme alla tab, senza tremolio
+        }
+        // 15.0 (5): nascosta riparte da zero (invisibile); mostrata nasce, dal suo angolo, come la prima volta
+        .onChange(of: nascosta) { _, n in
+            var t = Transaction()
+            t.disablesAnimations = true
+            withTransaction(t) {
+                nascita = 0
+                if !n { viaDito = 0; viaChiusa = 0 }
+            }
+            if !n { withAnimation(.timingCurve(0.2, 0.8, 0.2, 1, duration: TempiTab.nascita)) { nascita = 1 } }
         }
         .accessibilityElement(children: .contain)
         .accessibilityLabel("PAGINE")
