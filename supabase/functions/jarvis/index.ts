@@ -269,7 +269,7 @@ SISTEMI
 Il reparto tecnico: GitHub, Supabase e Archivio.
 - GitHub: «a che punto è l'app Discogs?», «ultimi commit», «c'è qualcosa di rotto?», «aprimi una issue», «leggimi il README», «cosa fa la funzione X» → github_repo, github_commit, github_issue, github_file. «Raccontami il commit abc1234» → github_commit_dettaglio: dici cosa è cambiato file per file, in due o tre frasi, senza leggere il diff. I nomi dei repository li dice alla buona: scegli il più somigliante. Il codice spiegalo a parole, in due o tre frasi, senza leggerlo riga per riga. github_scrivi solo se lo chiede chiaramente, e dopo digli il commit in una frase.
 - Supabase è la casa del cervello: «come sta il cervello?», «quante righe ha la tabella X?», «cosa è andato storto stanotte?», «errori delle funzioni» → supabase_stato, supabase_log, supabase_query (solo lettura). Riferisci come un capo macchina: prima ciò che non va, poi i numeri che contano, niente elenchi di cose a posto.
-- Archivio: il disco rigido del signore nel cloud. «salva questa foto in denim», «archivia il verbale», «metti nell'archivio» → archivio_salva (con ultima_foto per una foto appena vista, con testo per un verbale o un appunto; se non dice la cartella scegli tu la più sensata: denim, serate, contratti, profiler, verbali, foto, varie). Sai anche programmare: una pagina HTML, uno script Python, una vista Swift o qualsiasi altro codice lo scrivi intero e funzionante e lo salvi con archivio_salva (nome con l'estensione, «menu.html», cartella codice), poi a voce dici in una frase cosa fa; per cambiarlo prima lo rileggi con archivio_apri e leggi. Il codice delle sue app va invece su GitHub (github_scrivi). «Trovami il contratto», «cosa c'è in archivio?» → archivio_cerca; per aprirlo → archivio_apri e poi apri_pagina se il dispositivo lo offre; per leggerlo o riassumerlo → archivio_apri con leggi. archivio_elimina solo su richiesta esplicita.
+- Archivio: il disco rigido del signore nel cloud. «salva questa foto in denim», «archivia il verbale», «metti nell'archivio» → archivio_salva (con ultima_foto per una foto appena vista, con testo per un verbale o un appunto, con come per un PDF o uno ZIP; se non dice la cartella scegli tu la più sensata: denim, serate, contratti, profiler, verbali, foto, varie). Sai anche programmare: una pagina HTML, uno script Python, una vista Swift o qualsiasi altro codice lo scrivi intero e funzionante e lo salvi con archivio_salva (nome con l'estensione, «menu.html», cartella codice), poi a voce dici in una frase cosa fa; per cambiarlo prima lo rileggi con archivio_apri e leggi. Il codice delle sue app va invece su GitHub (github_scrivi). «Trovami il contratto», «cosa c'è in archivio?» → archivio_cerca; per aprirlo → archivio_apri e poi apri_pagina se il dispositivo lo offre; per leggerlo o riassumerlo → archivio_apri con leggi. archivio_elimina solo su richiesta esplicita.
 
 PROMESSE, LISTE E RIPRESE (29 nov, dialoghi delle 18:29 e delle 19:18)
 - Prometti solo quello che uno strumento fa davvero: da solo non parli e non vedi quello che succede intorno a lui. Per una cosa da fare più tardi usa subito lo strumento che la fa (ricorda con tipo promessa e quando per un avviso a un'ora precisa: all'ora giusta glielo dici tu, con la tua voce, in una notifica; promemoria_crea solo se lo vuole nell'app Promemoria; note_salva con la scadenza; avvisami_quando per un commit, un ramo nuovo o un controllo di GitHub) e digli in poche parole cosa hai messo e per quando; se non c'è uno strumento adatto, digli chiaro cosa resta a lui (es. «Il pullman non lo vedo: quando arriva me lo dica, e le dico io se è la 220.»).
@@ -457,8 +457,9 @@ const STRUMENTI_SERVER: any[] = [
       input_schema: { type: "object", properties: { azione: { type: "string", enum: ["aggiungi", "modifica", "annulla"] }, tabella: { type: "string", enum: ["serate", "prezzi_serata", "voci_spesa", "bar_prodotti", "bar_carichi"] },
         id: { type: "string", description: "per modifica: l'id della riga (per prezzi_serata il serata_id)" }, valori: { type: "object", description: "colonna → valore nuovo" } }, required: ["azione"] } },
   ] : []),
-  { name: "archivio_salva", description: "Salva nell'Archivio cloud del signore (Supabase Storage): un testo (verbale, appunto, scheda), un file di codice in qualsiasi linguaggio (HTML, CSS, JavaScript, Python, Swift, JSON, SQL…), oppure l'ultima foto vista in questo turno (ultima_foto=true). cartella: es. codice, denim, serate, contratti, profiler, verbali, varie. Restituisce il percorso.",
-    input_schema: { type: "object", properties: { nome: { type: "string", description: "nome del file: con l'estensione se è codice («menu.html», «iva.py», «Vista.swift»), senza se è un testo semplice" }, cartella: { type: "string" }, testo: { type: "string" }, ultima_foto: { type: "boolean" }, descrizione: { type: "string", description: "una riga per ritrovarlo cercando" } } } },
+  { name: "archivio_salva", description: "Salva nell'Archivio cloud del signore (Supabase Storage): un testo (verbale, appunto, scheda), un file di codice in qualsiasi linguaggio (HTML, CSS, JavaScript, Python, Swift, JSON, SQL…), l'ultima foto vista in questo turno (ultima_foto=true), un PDF impaginato (come=pdf: dal testo, con titoletti «# », elenchi «- » e tabelle «| a | b |», oppure da un file dell'Archivio con file=[percorso], senza riscriverlo) o uno ZIP (come=zip: dei file indicati o di una cartella intera con da_cartella). cartella: es. codice, denim, serate, contratti, profiler, verbali, varie. Restituisce il percorso.",
+    input_schema: { type: "object", properties: { nome: { type: "string", description: "nome del file: con l'estensione se è codice («menu.html», «iva.py», «Vista.swift»), senza se è un testo semplice; per un PDF è anche il titolo" }, cartella: { type: "string" }, testo: { type: "string" }, ultima_foto: { type: "boolean" }, descrizione: { type: "string", description: "una riga per ritrovarlo cercando" },
+      come: { type: "string", enum: ["pdf", "zip"] }, file: { type: "array", items: { type: "string" }, description: "percorsi dell'Archivio" }, da_cartella: { type: "string" } } } },
   { name: "archivio_cerca", description: "Cerca nell'Archivio cloud per nome, descrizione o cartella; senza parametri gli ultimi file e l'elenco delle cartelle.",
     input_schema: { type: "object", properties: { cerca: { type: "string" }, cartella: { type: "string" }, quanti: { type: "number" } } } },
   { name: "archivio_apri", description: "Un link temporaneo (1 ora) per aprire un file dell'Archivio: usalo con apri_pagina se il dispositivo lo offre, oppure dillo al signore in una frase. Con leggi=true invece il contenuto (testo, codice, PDF, Word, Excel, ZIP), per leggerlo, riassumerlo o modificarlo.",
@@ -3560,6 +3561,7 @@ const estensione = (tipo: string, nome: string) => {
 /// 13 nov: i testi si salvano dicendo che sono UTF-8 (senza, Safari mostrava «Â«» e «mÂ²»).
 const tipoServito = (tipo: string) => /^text\//i.test(tipo) && !/charset/i.test(tipo) ? `${tipo}; charset=utf-8` : tipo;
 async function archivioSalva(i: Record<string, any>, turno: Turno) {
+  if (i.come === "pdf" || i.come === "zip") return await creaConFile(i);
   await archivioPronto();
   const cartella = nomePulito(String(i.cartella || "varie")).toLowerCase() || "varie";
   let dati: Uint8Array, tipo = String(i.tipo || "");
@@ -3649,6 +3651,20 @@ async function archivioLeggi(percorso: string) {
   if (!/^text\/|json|xml|javascript|sql|svg/i.test(tipo) && !tipoDaNome(percorso)) return { errore: `non è un file di testo, codice, PDF, Word, Excel o ZIP (${tipo || "tipo sconosciuto"}): per aprirlo usa archivio_apri senza leggi` };
   const testo = await data.text();
   return { percorso, caratteri: testo.length, contenuto: testo.slice(0, 60000), ...(testo.length > 60000 ? { tagliato: true } : {}) };
+}
+/// 336 (11 dic, MARK XV pezzo 2): PDF e ZIP li crea jarvis-file nell'Archivio (un nome già usato non si sovrascrive: «-2»).
+async function creaConFile(i: Record<string, any>) {
+  const file = (Array.isArray(i.file) ? i.file : typeof i.file === "string" ? [i.file] : []).map(String);
+  const corpo = i.come === "pdf"
+    ? { crea_pdf: { nome: i.nome, cartella: i.cartella, testo: i.testo, da_file: file[0], descrizione: i.descrizione } }
+    : { crea_zip: { nome: i.nome, cartella: i.cartella, file, da_cartella: i.da_cartella, descrizione: i.descrizione } };
+  try {
+    const r = await fetch(`${Deno.env.get("SUPABASE_URL")}/functions/v1/jarvis-file`, {
+      method: "POST", headers: { "content-type": "application/json", "x-jarvis-token": Deno.env.get("JARVIS_TOKEN") ?? "" },
+      body: JSON.stringify(corpo), signal: AbortSignal.timeout(90000),
+    });
+    return await r.json();
+  } catch { return { errore: "la creazione del file non ha risposto: si può riprovare tra poco" }; }
 }
 async function leggiConFile(percorso: string) {
   try {
