@@ -389,8 +389,8 @@ final class Pagine: ObservableObject {
         giro += 1
         let mio = giro, gm = giroMini
         if !muto { Suoni.tabVia() }                                       // 15.0 (4): il suono della tab che va via
-        // 15.0 (5): parte subito e finisce morbida (come la nascita), 0,16 s; prima partiva lenta e accelerava
-        withAnimation(.timingCurve(0.2, 0.8, 0.2, 1, duration: TempiTab.via)) { chiusura = muto ? .muto : .via }
+        // 15.0 (7): la nascita esattamente all'indietro (TempiTab.curvaVia, 0,2 s): la riga schiacciata dura un lampo, come all'uscita
+        withAnimation(TempiTab.curvaVia) { chiusura = muto ? .muto : .via }          // 15.0 (7): la nascita all'indietro
         Task { @MainActor in
             try? await Task.sleep(for: .milliseconds(Int(TempiTab.via * 1000) + 10))
             guard mio == self.giro else { return }
@@ -826,7 +826,13 @@ private struct FasciaPagine: View {
 /// delle due tab, uguali per tutte e due (erano 0,30 s la nascita e 0,24 s l'uscita). I suoni restano quelli.
 enum TempiTab {
     static let nascita: Double = 0.2
-    static let via: Double = 0.16
+    /// 15.0 (7) (il signore, issue 41, 11 dic 15:22: «durante l'animazione di rientro c'è uno sfarfallio, nel lato alto della tab»): il
+    /// rientro è la nascita esattamente all'indietro, stessa durata e stessa curva rovesciata. Prima (0,16 s con la curva della nascita)
+    /// la tab diventava una riga schiacciata già al 15 % del tempo e restava riga per l'85 % (136 ms): tutto il contenuto pressato in
+    /// pochi punti in alto, che sfarfallava. All'uscita la riga dura un lampo (12 %, 23 ms): ora anche al rientro.
+    static let via: Double = 0.2
+    /// La curva della nascita (0.2, 0.8, 0.2, 1) rovesciata nel tempo: il rientro è l'uscita vista all'indietro.
+    static let curvaVia: Animation = .timingCurve(0.8, 0, 0.8, 0.2, duration: via)
 }
 
 extension PilaSezioni.Voce {
@@ -1632,7 +1638,7 @@ private struct TremolioLibro: ViewModifier, Animatable {
 /// 15.0 (5) (il signore, 12:10–12:12: «devono rientrare come escono… quando rientra non è fluida come quando la tiri fuori»): il
 /// rientro è la nascita al contrario, dallo stesso angolo: prima si richiude in altezza fino alla riga di luce, poi si stringe in
 /// largo e sparisce. Uguale per tutte le chiusure (col dito, la X, a voce, da sola). Prima: scivolava a sinistra sfumando (col
-/// dito) o si stringeva al centro (da sola). `p` va da 0 a 1 nei 0,16 s del rientro.
+/// dito) o si stringeva al centro (da sola). `p` va da 0 a 1 nei 0,2 s del rientro (15.0 (7): la curva della nascita rovesciata).
 private struct ChiusuraPagine: ViewModifier, Animatable {
     var p: Double
     nonisolated var animatableData: Double {

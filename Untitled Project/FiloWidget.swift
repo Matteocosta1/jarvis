@@ -102,10 +102,10 @@ struct StratoFilo: View {
                     .allowsHitTesting(mostra)
                     .accessibilityHidden(!mostra)
                     // 15.0 (5) (il signore, 12:10: «devono rientrare come escono»): il rientro è la nascita al contrario, dallo stesso
-                    // angolo, da dove l'ha lasciata il dito; parte subito e finisce morbido, 0,16 s (prima: scivolava a destra sfumando)
+                    // angolo, da dove l'ha lasciata il dito; 15.0 (7): la nascita esattamente all'indietro (TempiTab.curvaVia, 0,2 s)
                     .transition(.asymmetric(insertion: .identity,
                                             removal: AnyTransition.modifier(active: NascitaFilo(fase: 0), identity: NascitaFilo(fase: 1))
-                                                .animation(.timingCurve(0.2, 0.8, 0.2, 1, duration: TempiTab.via))))   // la nascita la fa la scheda
+                                                .animation(TempiTab.curvaVia)))   // la nascita la fa la scheda; 15.0 (7): il rientro è la nascita all'indietro
             }
             // 13.1 (il signore, 14 nov: «per richiamarlo il modo migliore per non dare noia alle icone dell'anello»; 02:40: niente
             // punto di luce, «swipe invisibile in alto»): con FILO via e qualcosa da richiamare, lo swipe verso sinistra dal bordo
@@ -499,10 +499,10 @@ private struct SchedaFilo: View {
         .modifier(NascitaFilo(fase: fase))
         .onAppear { if !nascosta { withAnimation(.timingCurve(0.2, 0.8, 0.2, 1, duration: TempiTab.nascita)) { fase = 1 } } }
         // 15.0 (5) (il signore, 12:10: «devono rientrare come escono»): via è la nascita al contrario, da dove l'ha lasciata il dito,
-        // 0,16 s; richiamata riparte da zero (il dito, la cornice che si accende) e nasce come la prima volta
+        // 0,2 s (15.0 (7): la curva della nascita rovesciata); richiamata riparte da zero (il dito, la cornice che si accende) e nasce come la prima volta
         .onChange(of: nascosta) { _, n in
             if n {
-                withAnimation(.timingCurve(0.2, 0.8, 0.2, 1, duration: TempiTab.via)) { fase = 0 }
+                withAnimation(TempiTab.curvaVia) { fase = 0 }                             // 15.0 (7): la nascita all'indietro
             } else {
                 var t = Transaction()
                 t.disablesAnimations = true
