@@ -105,7 +105,7 @@ async function leggiPdf(dati: Uint8Array, m: Misura): Promise<Esito> {
       t = pulisci(t);
       if (t) { conTesto++; m.aggiungi(parti, pagine > 1 ? `— pagina ${n} —\n${t}` : t); }
     }
-  } finally { await pdf.destroy().catch(() => {}); }
+  } finally { try { await (pdf.destroy?.() ?? pdf.loadingTask?.destroy?.()); } catch { /* il testo c'è già */ } }
   if (!conTesto) {
     return lette === pagine
       ? { errore: `il PDF è una scansione (${pagine === 1 ? "1 pagina" : `${pagine} pagine`} di sole immagini): non c'è testo da leggere` }
