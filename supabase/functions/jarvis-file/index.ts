@@ -63,9 +63,9 @@ function testoDa(b: Uint8Array) {
 /// Che file è: prima dai byte (un PDF comincia con «%PDF», uno ZIP con «PK»), poi dal nome.
 function formato(nome: string, d: Uint8Array): string {
   const est = estensione(nome);
-  const inizio = new TextDecoder("latin1").decode(d.subarray(0, 1024));
-  if (inizio.includes("%PDF-")) return "pdf";
-  const zip = d[0] === 0x50 && d[1] === 0x4b;
+  // prima lo ZIP: uno ZIP con dentro un PDF salvato così com'è ha «%PDF» già nei primi byte (si confondeva con un PDF)
+  const zip = d[0] === 0x50 && d[1] === 0x4b && (d[2] === 0x03 || d[2] === 0x05 || d[2] === 0x07);
+  if (!zip && new TextDecoder("latin1").decode(d.subarray(0, 1024)).includes("%PDF-")) return "pdf";
   const ole = d[0] === 0xd0 && d[1] === 0xcf && d[2] === 0x11 && d[3] === 0xe0;   // i vecchi file di Office (.doc, .xls)
   if (FOGLI.has(est)) return "foglio";
   if (ALTRI_FOGLI.has(est)) return "foglio-altro";
