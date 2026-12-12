@@ -55,7 +55,7 @@ Mark I (Mac/Chrome) → II/III (cervello su Supabase, app Swift) → IV (HUD, in
 - **Scarico (iPhone, 20 ott sera)**: STRUMENTI e INTELLIGENCE (10 icone) distribuite su tutto lo scarico della musica (2,885→3,724 s), Bea sull'ultimo colpo (`Avvio.colpi`).
 - **SINCRO**: da **Ricordi** (prima: Interprete) in poi (Watch: dalla 2ª icona di STRUMENTI) l'icona parte **110 ms prima** del colpo con la stessa molla più svelta (0,12 s), così arriva sul beep. Valore scelto da Alessandro sul mock.
 - Watch: traccia propria `avvioorologio.m4a` con 19 pulsazioni. **Dal 20 ott sera le icone si accendono al contrario** (da Archivio a Briefing) e la barra scorre all'indietro con loro (la prossima icona sul bordo sinistro), finendo sulle prime, dove resta a riposo; raffica finale = GIORNATA a 120 ms. Parte dopo l'animazione d'apertura del Watch (0,6 s). Sfondo con la griglia dell'iPhone (passo 14). Aptica a fine gruppo. **Partitura sulla musica** (`AvvioOrologio.colpi`, misurata): prime 11 da 0 al colpo forte 2,499 s; pausa 2,6–2,8; ultime 8 su tutto lo **scarico** della musica (2,885→3,724 s, ogni 120 ms), Briefing sull'ultimo colpo. Molle 0,32 / 0,14 ÷ velocità; ogni icona parte prima del colpo del 44,5% della sua molla (lì è al 90%), così l'arrivo cade sul beep;  la musica parte al campione con play(atTime:).
-- **Dal 13 nov (12.0 (14)) l'avvio è JARVIS II, versione SFUMATA** (file creato da Alessandro): iPhone/Mac `avvio.m4a` (16,6 s: click di caricamento sulle 27 icone, poi la voce; le 6 icone in alto sui suoni di caricamento del finale, `Avvio.testaVoce`); Watch `avvioorologio.m4a` ad hoc (24 click dentro la traccia sui colpi del polso, poi la stessa voce). Il microfono aspetta la fine della voce; tocco sul reattore, tasto Azione, complicazione, notifiche, icone = la voce sfuma (0,5 s) a icone finite e JARVIS fa quello che è stato chiesto (`Suoni.apriAvvio/sfumaAvvio/attendiFineAvvio`, `SuoniOrologio` uguali).
+- **Dal 13 nov (12.0 (14)) l'avvio è JARVIS II, versione SFUMATA** (file creato da Alessandro): iPhone/Mac `avvio.m4a` (16,6 s: click di caricamento sulle 27 icone, poi la voce; le 6 icone in alto sui suoni di caricamento del finale, `Avvio.testaVoce`); Watch `avvioorologio.m4a` ad hoc (24 click dentro la traccia sui colpi del polso, poi la stessa voce; dalla 15.0 (14) 25: anche App). Il microfono aspetta la fine della voce; tocco sul reattore, tasto Azione, complicazione, notifiche, icone = la voce sfuma (0,5 s) a icone finite e JARVIS fa quello che è stato chiesto (`Suoni.apriAvvio/sfumaAvvio/attendiFineAvvio`, `SuoniOrologio` uguali).
 - I «plim» sintetici e il suono «inlinea» restano **spenti** di default (`suonoAvvio` = off).
 - **Aptica** all'avvio (Core Haptics, `Aptica.swift`): **5 tocchi**, uno sull'ultima icona di ogni gruppo, in crescendo, l'ultimo (Wiretap) più pieno. Idea di Alessandro. Niente tocco per icona (sarebbe ronzio).
 
@@ -165,6 +165,8 @@ MARK XV (sezione App) e la pagina «JARVIS App» (`/home/claude/app-mock`, pagin
 - **Pezzi:** 1 tabelle e funzione (12 dic) · 2 la sezione in Swift, 15.0 (10) · 3 l'app aperta a schermo pieno, 15.0 (11) (VOCE · MODIFICA ·
   VERSIONI · PUBBLICA · CODICE, voce dentro le app col modello veloce: scelta B; pubblicazione su GitHub Pages, repository
   `matteocosta1.github.io`, scelta del signore 12 dic) · 5 orologio e tab, 15.0 (12) · 6 automazioni e AVVIA, 15.0 (13).
+- **PUBBLICA va solo per siti e portfolio** (15.0 (14), il signore: «SI»): le APP coi dati restano in JARVIS (online si aprirebbero
+  vuote e non salverebbero niente), i negozi andranno su Shopify, i programmi girano su GitHub: JARVIS dice il motivo; la funzione risponde 409.
 - **Orologio e tab (15.0 (12)):** si crea a voce anche dal polso (icona App prima di Social, `AppOrologio.swift`: dettatura dell'orologio,
   gratis) e dalla scheda della 3V (CREA A VOCE, la stessa forma delle altre schede). Il tipo, il nome e il lavoro lungo li capisce la funzione
   (`crea` con `auto: true`, la stessa logica del CREA dell'iPhone); le automazioni rispondono 409 finché non arriva il loro pezzo.
@@ -175,7 +177,8 @@ MARK XV (sezione App) e la pagina «JARVIS App» (`/home/claude/app-mock`, pagin
   `programma` (avvia un suo programma), `avvisa` (la notifica). Un passo con «se» falso ferma il giro: niente notifiche a vuoto. Quello che i
   passi non sanno fare diventa un programma (l'officina lo scrive, ~0,01–0,05 $). Quello che JARVIS non vede (la posta) lo dice col motivo.
   Il giro: pg_cron `jarvis-app-auto` ogni minuto guarda nel database e chiama la funzione solo se una deve partire. Nell'app: la riga con
-  l'orario e la prossima volta, la leva; toccata, l'ultimo giro.
+  l'orario e la prossima volta, la leva; toccata, l'ultimo giro e sotto ELIMINA › CONFERMA (3 s, come Studio, Satellite e Lidar;
+  15.0 (14), azione `auto_elimina`: gli avvii già fatti restano nei costi).
 - **AVVIA (scelta del signore: repository privato):** il programma gira su GitHub nel repository privato `Matteocosta1/jarvis-programmi`
   (workflow «Avvia», Linux leggero `ubuntu-slim`, 0,002 $ al minuto dei gratis del piano; `.jarvis/esegui.py`). JARVIS scrive
   `richieste/<avvio>.json` (l'avvio e una chiave usa e getta, niente codice né file); il runner chiede il codice e i link firmati dei file

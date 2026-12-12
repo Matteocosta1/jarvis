@@ -3677,3 +3677,20 @@ Dentro (tutto sopra la 44, sullo stesso ramo `claude/build-23`):
 - **15.0 (8): commit 82fd1d3, Compila run 48840006177 VERDE (0 errori, 0 warning), 14 minuti. Minuti GitHub: gratis (repository pubblico). Crediti API: 0 $.**
 - **Provata dal signore (12 dic, 06:47): «la prova della 15.8 è andata bene, le tab vanno bene».** È la build buona del rientro dritto. Il test dei pezzi 1 e 2 (PDF e ZIP a voce) non l'ha ancora fatto.
 - **Da verificare sul telefono:** l'uscita identica a prima; il rientro delle due tab dritto e intero, senza schiacciarsi (col dito, la X, a voce, da sola dopo 10 secondi, alla fine dell'avvio); i numeri in jarvis_fotogrammi (alta-via, bassa-via) a 0 fotogrammi persi e buchi di 8 ms.
+
+## 12 dic, 18:39–19:10 · 15.0 (14) · LE TRE DECISIONI DEL SIGNORE (18:39: «App online vuota: SI · Cancellare un'automazione: SI»; il 25° clic: «Nel riquadro», «Rifaccio la musica»)
+- **Prove cancellate** (il signore, 14:28: «sì»; Supabase l'ha chiesto, fatto alle 18:40): 4 automazioni e i programmi «Prova motore» e «Conta occhi»
+  (con i loro avvii). Restano 2 file nell'Archivio › programmi/prova-motore/prova (ciao.txt, ciano.png): lo Storage non si svuota dal database.
+- **PUBBLICA rifiuta le APP coi dati** (iPhone, funzione, mockup): «Un'app coi dati resta in JARVIS, Sir: online si aprirebbe vuota e non
+  salverebbe niente. La usa da qui, anche a voce.» Come i negozi e i programmi; la funzione risponde 409 (`pubblica`).
+- **ELIMINA un'automazione** (scelta: nel riquadro): toccata la riga, sotto la frase di JARVIS c'è ELIMINA; primo tocco CONFERMA in rosso per
+  3 s (come Studio, Satellite e Lidar), secondo tocco: «X» eliminata, Sir. Se l'officina non risponde: «Non raggiungo l'officina, Sir: «X» resta.»
+  Funzione: azione `auto_elimina` (404 se non c'è); gli avvii già fatti restano (automazione vuota), i costi restano nei costi.
+- **Il 25° clic del polso dentro la traccia** (scelta: «rifaccio la musica»): `avvioorologio.m4a` con il clic del 24° copiato 91,3 ms dopo
+  (105 ms del polso ÷ 1,15), al campione: correlazione col 24° 0,999, distanza 91,31 ms; fuori dal clic nuovo solo la ricodifica (−55 dB);
+  −15,8 LUFS e −0,9 dBTP come prima, 16,661 s, mono 48 kHz, AAC ~203 kbps. `AvvioOrologio.colpiTraccia` = 25: il «tick» dell'app non suona più.
+  Il mockup MARK XV usa la stessa traccia (`avvio/polso.wav`): prima al polso il 25° clic mancava del tutto, ora è identico all'app.
+- **Funzione `jarvis-app` v13** (commit `f08a223`, prova generale superata). Prove gratis: `auto_elimina` su un id che non c'è → 404;
+  un'automazione di prova spenta, creata a mano e cancellata con `auto_elimina` → 200 `{ok}`, sparita dal database.
+- **Mockup:** ELIMINA › CONFERMA e PUBBLICA delle APP provati in Chromium (telefono 393 e computer 1280, nessun errore); nel MARK XV il tasto
+  prendeva l'evento dal documento (errore «contains»): ora prende il tasto per nome, uguale nei due mockup.
