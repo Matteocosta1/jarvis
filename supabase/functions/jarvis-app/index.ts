@@ -98,7 +98,7 @@ const VUOTE_C = new Set(("un una uno il lo la i gli le l di da del della dello d
   + "nei mi me ti mio mia miei mie suo sua dell dall nell sull all coi col tutti tutte nuovo nuova nuovi nuove app applicazione sito negozio portfolio "
   + "programma script automazione jarvis python javascript codice mattina sera pomeriggio notte giorno giorni settimana mese ora ore oggi domani").split(" "));
 const DOPPI_C = /^(rinomina|riduce|riduci|converte|converti|scarica|carica|sposta|ordina|conta|calcola|pulisce|pulisci|unisce|unisci|comprime|traduce|traduci|copia|backup|riassunto|elenco|lista|controllo|registro)$/;
-const COMANDI_C = /\b(fammi|fai|crea|creami|costruisci|costruiscimi|voglio|vorrei|serve|servirebbe|mandami|manda|inviami|controlla|controllami|segna|segnami|tieni|tenere|fare|avvisami|ricordami|dimmi)\b/gi;
+const COMANDI_C = /\b(fammi|fai|crea|creami|costruisci|costruiscimi|voglio|vorrei|serve|servirebbe|mandami|manda|inviami|controlla|controllami|segna|segnami|tieni|tenere|fare|avvisami|ricordami|dimmi|riassumi|riassumimi|avvisa|scrivimi|guarda|verifica|aggiornami)\b/gi;
 const maiuscola = (x: string) => x.charAt(0).toUpperCase() + x.slice(1);
 function capisci(desc: string): { tipo: Tipo | "AUTOMAZIONE"; nome: string } {
   const t = desc.toLowerCase();
@@ -867,7 +867,8 @@ Deno.serve(async (req) => {
     const auto = corpo?.auto === true ? capisci(descrizione) : null;
     if (corpo?.tipo === "AUTOMAZIONE" || auto?.tipo === "AUTOMAZIONE") {
       const r = await creaAutomazione(descrizione, auto ? null : (typeof corpo?.nome === "string" ? corpo.nome : null));
-      if ("errore" in r) return json({ errore: r.errore, costo: r.costo }, r.stato);
+      // 422: la frase di JARVIS col motivo («Non vedo la sua posta da qui, Sir…»), da mostrare così com'è
+      if ("errore" in r) return json({ errore: r.errore, ...(r.stato === 422 ? { frase: r.errore } : {}), costo: r.costo }, r.stato);
       return json(r);
     }
     if (auto) {
