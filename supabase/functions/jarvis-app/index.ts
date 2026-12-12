@@ -13,6 +13,13 @@
 //     (modello veloce, circa 0,001 $; la seconda volta nello stesso giorno sono quelle salvate, gratis)
 //   «elenco» porta anche «mese»: quanto è costata la sezione App questo mese, per il riquadro COSTI.
 // Pronta: la notifica sul telefono («Pronta: … La apro, Sir?»), toccata apre la sezione App.
+// Pezzo 3 (12 dic, l'app aperta a schermo pieno):
+//   { azione: "salva_dati", id, dati } → { ok }               i dati dell'app (dalla pagina, con le dita); gratis
+//   { azione: "voce", id, frase } → { risposta, dati, costo } JARVIS scrive o legge i dati a voce (modello veloce, ~0,001 $)
+//   { azione: "modifica", id, richiesta } → { versione, fatto, costo }   Sonnet cambia solo i pezzi che servono (~0,02–0,05 $)
+//   { azione: "versioni", id } → { versioni }   { azione: "torna", id, numero } → { versione }   gratis
+//   { azione: "pubblica", id, prova? } → { online }          su GitHub Pages (matteocosta1.github.io/<id>), gratis;
+//     «prova»: controlla solo che la chiave veda il repository, senza scrivere niente
 // Costo: una chiamata al modello per app creata (circa 0,05–0,15 $), scritta in jarvis_consumi (servizio «app») e nel progetto.
 import "jsr:@supabase/functions-js/edge-runtime.d.ts";
 import { createClient } from "npm:@supabase/supabase-js@2";
@@ -33,6 +40,10 @@ const MODELLO = (Deno.env.get("MODELLO_RISERVA") || "claude-sonnet-5-5").split("
 const PREZZI: Record<string, [number, number, number]> = { opus: [4, 0.2, 20], sonnet: [2, 0.1, 10], haiku: [0.1, 0.01, 0.5] };
 const MAX_DESCRIZIONE = 2000;
 const MODELLO_RAPIDO = Deno.env.get("MODELLO_RAPIDO") || "claude-haiku-5-5";
+const GITHUB = Deno.env.get("GITHUB_TOKEN") || "";
+const GH_H = { authorization: `Bearer ${GITHUB}`, accept: "application/vnd.github+json", "x-github-api-version": "2022-11-28", "user-agent": "JARVIS" };
+const PAGINE = "Matteocosta1/matteocosta1.github.io";   // il repository di GitHub Pages (scelta del signore, 12 dic: «la terza strada»)
+const MAX_DATI = 512_000;                                 // i dati di un'app (JSON): oltre, non si salva
 const prezzoDi = (m: string) => PREZZI[m.includes("opus") ? "opus" : m.includes("haiku") ? "haiku" : "sonnet"];
 const giornoRoma = (d = new Date()) => new Intl.DateTimeFormat("sv-SE", { timeZone: "Europe/Rome" }).format(d);   // AAAA-MM-GG
 const oraRoma = () => Number(new Intl.DateTimeFormat("it-IT", { timeZone: "Europe/Rome", hour: "2-digit", hour12: false }).format(new Date()));
@@ -106,16 +117,15 @@ async function idLibero(base: string): Promise<string> {
   return `${base}-${Date.now() % 100000}`;
 }
 
-// ── le istruzioni per costruire: un file solo, pronto da aprire nell'app ──
-function istruzioni(tipo: Tipo): string {
-  const comune = `Sei l'officina di JARVIS, l'assistente di Alessandro. Costruisci quello che chiede, in italiano, con testi brevi e chiari.
+const COMUNE_COSTRUISCI = `Sei l'officina di JARVIS, l'assistente di Alessandro. Costruisci quello che chiede, in italiano, con testi brevi e chiari.
 Rispondi SOLO con il codice del file, completo, senza spiegazioni e senza blocchi di markdown.`;
-  if (tipo === "PROGRAMMA") return `${comune}
-Scrivi UN programma Python 3 in un file solo: funzione main(), solo la libreria standard, commenti in italiano, messaggi chiari a schermo.
+
+/// Le regole di ogni tipo (le stesse per costruire e per modificare).
+function regole(tipo: Tipo): string {
+  if (tipo === "PROGRAMMA") return `Scrivi UN programma Python 3 in un file solo: funzione main(), solo la libreria standard, commenti in italiano, messaggi chiari a schermo.
 Se lavora su file o cartelle, chiede o riceve il percorso e non cancella mai niente senza conferma.`;
   const strumento = tipo === "APP";
-  return `${comune}
-Scrivi UNA pagina HTML completa in un file solo (CSS e JavaScript dentro, nessuna libreria esterna, nessun font esterno).
+  return `Scrivi UNA pagina HTML completa in un file solo (CSS e JavaScript dentro, nessuna libreria esterna, nessun font esterno).
 Si apre dentro l'app di JARVIS sull'iPhone: prima di tutto per il telefono (anche 375 px), poi tablet e computer; niente esce dai bordi.
 ${strumento
     ? `È uno strumento di JARVIS: colori di JARVIS (fondo #03080c, testo #e6f4f8, ciano #4fe3ff, linee rgba(79,227,255,.25)); tasti vuoti, solo bordo e scritta; titoli ed etichette di una parola.`
@@ -125,6 +135,11 @@ ${tipo === "APP" || tipo === "NEGOZIO"
 con parent.postMessage({ app: window.JARVIS_APP, dati }, "*"). Non usare localStorage né altri salvataggi.${tipo === "NEGOZIO" ? `
 Niente pagamenti veri: carrello e ordini restano nei dati; il pagamento si collega dopo.` : ""}`
     : `Niente dati da salvare: è una pagina da leggere.`}`;
+}
+
+// ── le istruzioni per costruire: un file solo, pronto da aprire nell'app ──
+function istruzioni(tipo: Tipo): string {
+  return `${COMUNE_COSTRUISCI}\n${regole(tipo)}`;
 }
 
 function costoDi(u: any, modello = MODELLO): number {
@@ -250,6 +265,166 @@ async function avvia(a: any) {
   EdgeRuntime.waitUntil(costruisci(a.id, a.nome, a.tipo, a.descrizione));
 }
 
+// ── PEZZO 3: l'app aperta ──
+async function progetto(id: string) {
+  const { data: a } = await db.from("jarvis_app").select("*").eq("id", id).maybeSingle();
+  if (!a) return null;
+  const [v, d] = await Promise.all([
+    a.versione > 0 ? db.from("jarvis_app_versioni").select("codice").eq("app", id).eq("numero", a.versione).maybeSingle() : Promise.resolve({ data: null }),
+    db.from("jarvis_app_dati").select("dati").eq("app", id).maybeSingle(),
+  ]);
+  return { a, codice: String((v as any).data?.codice ?? ""), dati: (d.data?.dati ?? {}) as Record<string, unknown> };
+}
+
+/// Il testo in base64 (UTF-8), a blocchi (un file grande non sfora gli argomenti di una chiamata).
+function base64(testo: string): string {
+  const b = new TextEncoder().encode(testo);
+  let s = "";
+  for (let i = 0; i < b.length; i += 0x8000) s += String.fromCharCode(...b.subarray(i, i + 0x8000));
+  return btoa(s);
+}
+
+/// Il JSON dentro una risposta del modello (dal primo «{» all'ultimo «}»).
+function jsonDa(testo: string): any {
+  const i = testo.indexOf("{"), j = testo.lastIndexOf("}");
+  if (i < 0 || j <= i) return null;
+  try { return JSON.parse(testo.slice(i, j + 1)); } catch { return null; }
+}
+
+async function chiamaModello(corpo: Record<string, unknown>, ms: number) {
+  const manda = (b: Record<string, unknown>) => fetch("https://api.anthropic.com/v1/messages", {
+    method: "POST", signal: AbortSignal.timeout(ms),
+    headers: { "content-type": "application/json", "x-api-key": Deno.env.get("ANTHROPIC_API_KEY") ?? "", "anthropic-version": "2023-06-01" },
+    body: JSON.stringify(b),
+  });
+  let r = await manda(corpo);
+  // come il cervello: se il modello non accetta lo sforzo («effort»), si richiede senza
+  if (r.status === 400 && corpo.output_config) {
+    const t = await r.clone().text().catch(() => "");
+    if (/effort|output_config/i.test(t)) { const { output_config: _, ...senza } = corpo; r = await manda(senza); }
+  }
+  if (!r.ok) throw new Error(`il modello non risponde (${r.status}): ${(await r.text()).slice(0, 160)}`);
+  const d = await r.json();
+  return { d, testo: ((d.content ?? []) as any[]).filter((b) => b.type === "text").map((b) => b.text).join("") };
+}
+
+async function segnaConsumo(modello: string, esito: string, u: any, inizio: number, app: Record<string, unknown>) {
+  await db.from("jarvis_consumi").insert({ servizio: "app", modello, esito, token_in: Number(u?.input_tokens) || 0, token_cache: Number(u?.cache_read_input_tokens) || 0,
+    token_cache_scrittura: Number(u?.cache_creation_input_tokens) || 0, token_out: Number(u?.output_tokens) || 0, ms_totale: Date.now() - inizio, app });
+}
+
+/// VOCE (scelta B del signore, 11:48): il modello veloce legge il codice (per la forma dei dati) e i dati, e risponde col JSON nuovo.
+async function voce(id: string, frase: string) {
+  const p = await progetto(id);
+  if (!p) return { errore: "progetto non trovato", stato: 404 };
+  if (p.a.tipo !== "APP" && p.a.tipo !== "NEGOZIO") return { risposta: "Questa è una pagina da leggere, Sir: non ha dati da segnare.", dati: null, costo: 0 };
+  const datiTesto = JSON.stringify(p.dati ?? {});
+  const sistema = [
+    { type: "text", text: `Sei JARVIS dentro l'app «${p.a.nome}» di Alessandro (${p.a.descrizione}). I dati dell'app sono un oggetto JSON: è quello che l'app legge in window.JARVIS_DATI; la forma (nomi dei campi, tipi, liste) la vedi nel codice qui sotto.
+Il signore ti dice a voce cosa segnare, cambiare, togliere o sapere. Mantieni esattamente la forma che l'app si aspetta e non inventare niente che lui non abbia detto.
+Rispondi SOLO con JSON: {"dati": l'oggetto intero aggiornato (null se non cambia niente), "risposta": "una o due frasi brevi col Lei, coi numeri: cosa hai fatto o la risposta"}.
+
+Il codice dell'app:
+${p.codice}` , cache_control: { type: "ephemeral" } },
+  ];
+  const inizio = Date.now();
+  const { d, testo } = await chiamaModello({ model: MODELLO_RAPIDO, max_tokens: Math.min(8000, 400 + Math.ceil(datiTesto.length / 2.5)), thinking: { type: "disabled" },
+    system: sistema, messages: [{ role: "user", content: `Dati attuali: ${datiTesto}\nIl signore: «${frase}»` }] }, 45_000);
+  await segnaConsumo(MODELLO_RAPIDO, "app_voce", d.usage, inizio, { app: id });
+  const costo = costoDi(d.usage, MODELLO_RAPIDO);
+  const r = jsonDa(testo);
+  if (!r || typeof r.risposta !== "string") return { risposta: "Non ho capito bene, Sir: me lo ripete?", dati: null, costo };
+  let dati: Record<string, unknown> | null = null;
+  if (r.dati && typeof r.dati === "object" && !Array.isArray(r.dati) && d.stop_reason !== "max_tokens") {
+    const t = JSON.stringify(r.dati);
+    if (t.length <= MAX_DATI && t !== datiTesto) {
+      dati = r.dati;
+      await db.from("jarvis_app_dati").upsert({ app: id, dati, aggiornata: new Date().toISOString() });
+    }
+  }
+  await db.from("jarvis_app").update({ aggiornata: new Date().toISOString(), costo: Number(p.a.costo || 0) + costo }).eq("id", id);
+  return { risposta: r.risposta.slice(0, 400), dati, costo };
+}
+
+/// Le modifiche a pezzi: ogni «trova» una volta sola nel file. Restituisce il file nuovo o l'elenco di quelle che non si trovano.
+function applica(codice: string, modifiche: any[]): { codice: string; mancano: string[] } {
+  let c = codice;
+  const mancano: string[] = [];
+  for (const m of modifiche) {
+    const trova = String(m?.trova ?? ""), nuovo = String(m?.sostituisci ?? "");
+    if (!trova) continue;
+    const i = c.indexOf(trova);
+    if (i < 0 || c.indexOf(trova, i + 1) >= 0) { mancano.push(trova.slice(0, 120)); continue; }
+    c = c.slice(0, i) + nuovo + c.slice(i + trova.length);
+  }
+  return { codice: c, mancano };
+}
+
+/// MODIFICA: Sonnet cambia solo i pezzi che servono (le stesse regole della costruzione); ogni modifica è una versione nuova.
+async function modifica(id: string, richiesta: string) {
+  const p = await progetto(id);
+  if (!p) return { errore: "progetto non trovato", stato: 404 };
+  if (!p.codice) return { errore: "l'app non ha ancora una versione", stato: 409 };
+  const tipo = p.a.tipo as Tipo;
+  const sistema = `Sei l'officina di JARVIS, l'assistente di Alessandro. MODIFICHI un file che esiste già: cambia solo quello che chiede, il resto resta identico.
+Le regole del file restano queste:
+${regole(tipo)}
+Rispondi SOLO con JSON: {"fatto": "in poche parole cosa hai cambiato (es. fondo chiaro, tasti rossi)", "modifiche": [{"trova": "testo esatto del file", "sostituisci": "testo nuovo"}]}.
+Ogni «trova» è copiato carattere per carattere dal file e compare una sola volta: prendi abbastanza righe intere per renderlo unico.`;
+  const inizio = Date.now();
+  let costo = 0, fatto = "";
+  let messaggi: any[] = [{ role: "user", content: `Il file attuale (${tipo}, «${p.a.nome}»):\n${p.codice}\n\nCosa cambiare: «${richiesta}»` }];
+  let nuovo = "";
+  for (let giro = 0; giro < 2 && !nuovo; giro++) {
+    const { d, testo } = await chiamaModello({ model: MODELLO, max_tokens: 12000, output_config: { effort: "low" }, system: sistema, messages: messaggi }, 110_000);
+    await segnaConsumo(MODELLO, "app_modifica", d.usage, inizio, { app: id });
+    costo += costoDi(d.usage);
+    const r = jsonDa(testo);
+    if (!r || !Array.isArray(r.modifiche) || !r.modifiche.length) {
+      if (giro === 0 && d.stop_reason !== "max_tokens") { messaggi = [...messaggi, { role: "assistant", content: testo || "(vuoto)" }, { role: "user", content: "Rispondi solo col JSON delle modifiche, come detto." }]; continue; }
+      break;
+    }
+    fatto = String(r.fatto ?? "").slice(0, 200);
+    const a = applica(p.codice, r.modifiche);
+    if (!a.mancano.length) { nuovo = a.codice; break; }
+    // un secondo giro solo per quelle che non si trovano (copiate male o non uniche)
+    messaggi = [...messaggi, { role: "assistant", content: testo }, { role: "user", content: `Questi «trova» non sono nel file o compaiono più volte: ${JSON.stringify(a.mancano)}. Rimanda TUTTE le modifiche, con «trova» copiati esatti e unici.` }];
+  }
+  if (!nuovo) return { errore: "non sono riuscito a modificarla: il file resta com'era", costo, stato: 422 };
+  const intero = tipo === "PROGRAMMA" ? /def\s+main\s*\(/.test(nuovo) : /<\/html>\s*$/i.test(nuovo);
+  if (!intero) return { errore: "la modifica rompeva il file: resta com'era", costo, stato: 422 };
+  const { data: ult } = await db.from("jarvis_app_versioni").select("numero").eq("app", id).order("numero", { ascending: false }).limit(1);
+  const numero = Number(ult?.[0]?.numero ?? 0) + 1;
+  const { error } = await db.from("jarvis_app_versioni").insert({ app: id, numero, codice: nuovo, nota: richiesta.slice(0, 200), costo });
+  if (error) return { errore: error.message, costo, stato: 500 };
+  await db.from("jarvis_app").update({ versione: numero, aggiornata: new Date().toISOString(), costo: Number(p.a.costo || 0) + costo }).eq("id", id);
+  return { versione: numero, fatto: fatto || "fatto", costo };
+}
+
+/// PUBBLICA: il file della versione in uso in <id>/index.html del repository di GitHub Pages.
+async function pubblica(id: string, prova: boolean) {
+  if (!GITHUB) return { errore: "manca la chiave di GitHub", stato: 500 };
+  const r0 = await fetch(`https://api.github.com/repos/${PAGINE}`, { headers: GH_H });
+  if (!r0.ok) return { errore: r0.status === 404 ? "la chiave di GitHub non vede il repository matteocosta1.github.io: va aggiunto ai repository della chiave" : `GitHub risponde ${r0.status}`, stato: 502 };
+  if (prova) { const g = await r0.json(); return { ok: true, repository: g.full_name, ramo: g.default_branch, pagine: g.has_pages === true }; }
+  const p = await progetto(id);
+  if (!p) return { errore: "progetto non trovato", stato: 404 };
+  if (p.a.tipo === "PROGRAMMA" || p.a.tipo === "NEGOZIO") return { errore: "questo tipo non va su GitHub Pages", stato: 409 };
+  if (!p.codice) return { errore: "l'app non ha ancora una versione", stato: 409 };
+  const percorso = `${id}/index.html`;
+  const g = await fetch(`https://api.github.com/repos/${PAGINE}/contents/${percorso}`, { headers: GH_H });
+  const sha = g.ok ? (await g.json()).sha : undefined;
+  const contenuto = base64(p.codice);
+  const w = await fetch(`https://api.github.com/repos/${PAGINE}/contents/${percorso}`, {
+    method: "PUT", headers: { ...GH_H, "content-type": "application/json" },
+    body: JSON.stringify({ message: `JARVIS: pubblica ${p.a.nome} v${p.a.versione}`, content: contenuto, ...(sha ? { sha } : {}) }),
+  });
+  if (!w.ok) return { errore: w.status === 403 || w.status === 404 ? "la chiave di GitHub non può scrivere in matteocosta1.github.io (serve Contents: lettura e scrittura)" : `GitHub risponde ${w.status}`, stato: 502 };
+  const online = `matteocosta1.github.io/${id}`;
+  await db.from("jarvis_app").update({ online, pubblicata: p.a.versione, aggiornata: new Date().toISOString() }).eq("id", id);
+  return { online, versione: p.a.versione };
+}
+
 Deno.serve(async (req) => {
   if (req.method !== "POST") return json({ errore: "solo POST" }, 405);
   const segreto = Deno.env.get("JARVIS_TOKEN") ?? "";
@@ -265,7 +440,7 @@ Deno.serve(async (req) => {
 
   if (azione === "elenco") {
     const [a, b] = await Promise.all([
-      db.from("jarvis_app").select("id, nome, tipo, descrizione, stato, pct, passo, versione, online, dove, lingua, costo, creata, aggiornata").order("aggiornata", { ascending: false }).limit(200),
+      db.from("jarvis_app").select("id, nome, tipo, descrizione, stato, pct, passo, versione, pubblicata, online, dove, lingua, costo, creata, aggiornata").order("aggiornata", { ascending: false }).limit(200),
       db.from("jarvis_automazioni").select("id, nome, frase, orario, accesa, prossima, ultima, esito").order("creata", { ascending: false }).limit(100),
     ]);
     if (a.error || b.error) return json({ errore: (a.error ?? b.error)!.message }, 500);
@@ -317,6 +492,52 @@ Deno.serve(async (req) => {
 
   if (azione === "idee") {
     try { return json(await idee(corpo?.nuove === true)); }
+    catch (e) { return json({ errore: (e as Error).message }, 502); }
+  }
+
+  if (azione === "salva_dati") {
+    const id = String(corpo?.id ?? ""), dati = corpo?.dati;
+    if (!dati || typeof dati !== "object" || Array.isArray(dati)) return json({ errore: "dati non validi" }, 400);
+    if (JSON.stringify(dati).length > MAX_DATI) return json({ errore: "dati troppo grandi" }, 413);
+    const { data: a } = await db.from("jarvis_app").select("id").eq("id", id).maybeSingle();
+    if (!a) return json({ errore: "progetto non trovato" }, 404);
+    const ora = new Date().toISOString();
+    const { error } = await db.from("jarvis_app_dati").upsert({ app: id, dati, aggiornata: ora });
+    if (error) return json({ errore: error.message }, 500);
+    await db.from("jarvis_app").update({ aggiornata: ora }).eq("id", id);
+    return json({ ok: true });
+  }
+
+  if (azione === "voce") {
+    const frase = String(corpo?.frase ?? "").trim().slice(0, 600);
+    if (!frase) return json({ errore: "manca la frase" }, 400);
+    try { const r: any = await voce(String(corpo?.id ?? ""), frase); return json(r, r.stato ?? 200); }
+    catch (e) { return json({ errore: (e as Error).message }, 502); }
+  }
+
+  if (azione === "modifica") {
+    const richiesta = String(corpo?.richiesta ?? "").trim().slice(0, MAX_DESCRIZIONE);
+    if (!richiesta) return json({ errore: "manca la richiesta" }, 400);
+    try { const r: any = await modifica(String(corpo?.id ?? ""), richiesta); return json(r, r.stato ?? 200); }
+    catch (e) { return json({ errore: (e as Error).message }, 502); }
+  }
+
+  if (azione === "versioni") {
+    const { data, error } = await db.from("jarvis_app_versioni").select("numero, nota, costo, creata").eq("app", String(corpo?.id ?? "")).order("numero", { ascending: false }).limit(100);
+    if (error) return json({ errore: error.message }, 500);
+    return json({ versioni: data ?? [] });
+  }
+
+  if (azione === "torna") {
+    const id = String(corpo?.id ?? ""), numero = Number(corpo?.numero);
+    const { data: v } = await db.from("jarvis_app_versioni").select("numero").eq("app", id).eq("numero", numero).maybeSingle();
+    if (!v) return json({ errore: "versione non trovata" }, 404);
+    await db.from("jarvis_app").update({ versione: numero, aggiornata: new Date().toISOString() }).eq("id", id);
+    return json({ versione: numero });
+  }
+
+  if (azione === "pubblica") {
+    try { const r: any = await pubblica(String(corpo?.id ?? ""), corpo?.prova === true); return json(r, r.stato ?? 200); }
     catch (e) { return json({ errore: (e as Error).message }, 502); }
   }
 

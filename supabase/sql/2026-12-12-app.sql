@@ -75,3 +75,7 @@ begin
 end; $$;
 revoke all on function public.sveglia_jarvis_app_notte() from public, anon, authenticated;
 select cron.schedule('jarvis-app-notte', '0 1,2 * * *', 'select public.sveglia_jarvis_app_notte()');
+
+-- ── Pezzo 3 (12 dic): l'app aperta · quale versione è online (migrazione jarvis_app_pezzo3_pubblicata) ──
+alter table public.jarvis_app add column if not exists pubblicata integer;
+comment on column public.jarvis_app.pubblicata is 'La versione messa online su GitHub Pages (null: mai pubblicata)';
