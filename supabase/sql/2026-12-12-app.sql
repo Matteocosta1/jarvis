@@ -61,3 +61,17 @@ as $function$
          coalesce(sum(token_cache_scrittura),0)::bigint, coalesce(sum(token_out),0)::bigint
   from public.jarvis_consumi where servizio in ('claude', 'app') and creato >= p_da and creato < p_a group by 1;
 $function$;
+
+-- ── Pezzo 2 (12 dic): il giro delle 3 per le app «Stanotte» ──
+-- pg_cron alle 1 e alle 2 UTC; jarvis-app lavora solo quando a Roma sono le 3 (d'inverno 2 UTC, d'estate 1 UTC).
+create or replace function public.sveglia_jarvis_app_notte() returns bigint
+language plpgsql security definer set search_path to 'public', 'extensions' as $$
+begin
+  return net.http_post(
+    url := 'https://axalouhijcsizqgnneco.supabase.co/functions/v1/jarvis-app',
+    headers := public.intestazioni_interne(),
+    body := '{"azione": "notte"}'::jsonb,
+    timeout_milliseconds := 60000);
+end; $$;
+revoke all on function public.sveglia_jarvis_app_notte() from public, anon, authenticated;
+select cron.schedule('jarvis-app-notte', '0 1,2 * * *', 'select public.sveglia_jarvis_app_notte()');
