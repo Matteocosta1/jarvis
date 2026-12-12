@@ -84,6 +84,29 @@ async function avvisa(testo: string, id: string) {
   return inviate;
 }
 
+// ── «auto» (pezzo 5: dal polso e dalla tab, dove si detta e basta): tipo, nome e lavoro lungo come il CREA dell'iPhone
+//    (`capisci` del mockup, riportato uguale; lo stesso di CapisciApp in SezioneApp.swift) ──
+const VUOTE_C = new Set(("un una uno il lo la i gli le l di da del della dello dei degli delle per con su che e ed a al alla allo ai agli alle in nel nella "
+  + "nei mi me ti mio mia miei mie suo sua dell dall nell sull all coi col tutti tutte nuovo nuova nuovi nuove app applicazione sito negozio portfolio "
+  + "programma script automazione jarvis python javascript codice mattina sera pomeriggio notte giorno giorni settimana mese ora ore oggi domani").split(" "));
+const DOPPI_C = /^(rinomina|riduce|riduci|converte|converti|scarica|carica|sposta|ordina|conta|calcola|pulisce|pulisci|unisce|unisci|comprime|traduce|traduci|copia|backup|riassunto|elenco|lista|controllo|registro)$/;
+const COMANDI_C = /\b(fammi|fai|crea|creami|costruisci|costruiscimi|voglio|vorrei|serve|servirebbe|mandami|manda|inviami|controlla|controllami|segna|segnami|tieni|tenere|fare|avvisami|ricordami|dimmi)\b/gi;
+const maiuscola = (x: string) => x.charAt(0).toUpperCase() + x.slice(1);
+function capisci(desc: string): { tipo: Tipo | "AUTOMAZIONE"; nome: string } {
+  const t = desc.toLowerCase();
+  const ti = /ogni (giorno|mattina|sera|ora|settimana|mese|luned|marted|mercoled|gioved|venerd|sabato|domenica)/.test(t) ? "AUTOMAZIONE"
+    : /negozi|e-?commerce|vend[eo]r|shop/.test(t) ? "NEGOZIO" : /portfoli|i miei lavori|galleria/.test(t) ? "PORTFOLIO"
+    : /python|script|programm/.test(t) ? "PROGRAMMA" : /\bapp\b|lista|tracker|gestional|tenere il conto|segnare|scorte|lotti|spese/.test(t) ? "APP" : "SITO";
+  const m = desc.match(/[«"“]([^»"”]{2,30})[»"”]/) || desc.match(/(?:chiamat[oa]|si chiama)\s+([A-Za-zÀ-ÿ0-9][\wÀ-ÿ' ]{1,24})/i);
+  if (m) return { tipo: ti, nome: maiuscola(m[1].trim()) };
+  const q = desc.match(/\bper\s+(?:[a-zà-ù]{2,}(?:are|ere|ire)\s+)?(?:(?:il|la|lo|i|le|gli|un|una|mio|mia|miei|mie)\s+|l['’])*([A-Za-zÀ-ÿ][\wÀ-ÿ]{2,20})/i);
+  if (q && !VUOTE_C.has(q[1].toLowerCase())) return { tipo: ti, nome: maiuscola(q[1]) };
+  const x = t.replace(/ogni\s+\S+/g, " ").replace(/\balle?\s+\d{1,2}(?:[:.]\d{2})?/g, " ").replace(COMANDI_C, " ");
+  const p = x.split(/[^a-zà-ÿ0-9]+/).filter((w) => w.length > 2 && !VUOTE_C.has(w));
+  return { tipo: ti, nome: p.length ? maiuscola(DOPPI_C.test(p[0]) && p[1] ? `${p[0]} ${p[1]}` : p[0]) : "App nuova" };
+}
+const lungoC = (d: string) => /complet|gestional|tante pagine|molte pagine|con (?:login|accesso|pagamenti)/i.test(d) || d.length > 180;
+
 // ── il tipo e il nome, se l'app non li manda (le stesse idee del mockup: «capisci») ──
 function tipoDi(d: string): Tipo {
   const t = d.toLowerCase();
@@ -461,10 +484,22 @@ Deno.serve(async (req) => {
   if (azione === "crea") {
     const descrizione = String(corpo?.descrizione ?? "").trim().slice(0, MAX_DESCRIZIONE);
     if (!descrizione) return json({ errore: "manca la descrizione" }, 400);
-    const tipo: Tipo = TIPI.includes(corpo?.tipo) ? corpo.tipo : tipoDi(descrizione);
-    const nome = (typeof corpo?.nome === "string" && corpo.nome.trim() ? corpo.nome.trim() : nomeDi(descrizione)).slice(0, 60);
+    let tipo: Tipo, nome: string, stanotte = corpo?.stanotte === true;
+    if (corpo?.auto === true) {
+      // dal polso e dalla tab: come il CREA dell'iPhone (tipo, nome mai doppio, il lavoro lungo va stanotte)
+      const c = capisci(descrizione);
+      if (c.tipo === "AUTOMAZIONE") return json({ errore: "le automazioni arrivano col loro pezzo", automazione: true }, 409);
+      tipo = c.tipo;
+      const { data: gia } = await db.from("jarvis_app").select("nome");
+      const usati = new Set(((gia ?? []) as any[]).map((x) => String(x.nome).toLowerCase()));
+      nome = usati.has(c.nome.toLowerCase()) ? maiuscola(`${tipo.toLowerCase()} ${c.nome.toLowerCase()}`) : c.nome;
+      stanotte = stanotte || lungoC(descrizione);
+    } else {
+      tipo = TIPI.includes(corpo?.tipo) ? corpo.tipo : tipoDi(descrizione);
+      nome = typeof corpo?.nome === "string" && corpo.nome.trim() ? corpo.nome.trim() : nomeDi(descrizione);
+    }
+    nome = nome.slice(0, 60);
     const id = await idLibero(idDi(nome));
-    const stanotte = corpo?.stanotte === true;
     const riga = { id, nome, tipo, descrizione, stato: stanotte ? "notte" : "costruzione", pct: 0, passo: stanotte ? "Stanotte" : "Capisco",
       dove: tipo === "PROGRAMMA" ? "Archivio" : tipo === "APP" || tipo === "NEGOZIO" ? "Supabase" : "GitHub", lingua: tipo === "PROGRAMMA" ? "Python" : "HTML · JS" };
     const { data, error } = await db.from("jarvis_app").insert(riga).select("*").single();
