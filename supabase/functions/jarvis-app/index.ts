@@ -219,7 +219,7 @@ Rispondi SOLO con il JSON, senza nessuna frase prima o dopo: [{"nome":"una parol
   const lista: any[] = [];
   for (const m of testo.matchAll(/\{[^{}]*\}/g)) { try { lista.push(JSON.parse(m[0])); } catch { /* quella si salta */ } }
   const pulite = lista.filter((x) => x && typeof x.nome === "string" && typeof x.frase === "string").slice(0, 3).map((x) => ({
-    nome: x.nome.trim().split(/\s+/)[0].slice(0, 20), frase: x.frase.trim().replace(/[.!]+$/, "").replace(/^un'app per\s+/i, "").slice(0, 140),
+    nome: x.nome.trim().split(/\s+/)[0].slice(0, 20), frase: x.frase.trim().replace(/[.!]+$/, "").replace(/^(un'app\s+)?per\s+/i, "").slice(0, 140),
     tipo: TIPI.includes(x.tipo) ? x.tipo : "APP" }));
   if (pulite.length) await db.from("jarvis_cache").upsert({ chiave: "app_idee", valore: { giorno: oggi, idee: pulite, costo }, aggiornato: new Date().toISOString() });
   else console.error("idee non leggibili", d.stop_reason, testo.slice(0, 300));
