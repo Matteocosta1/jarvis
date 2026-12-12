@@ -3694,3 +3694,5 @@ Dentro (tutto sopra la 44, sullo stesso ramo `claude/build-23`):
   un'automazione di prova spenta, creata a mano e cancellata con `auto_elimina` → 200 `{ok}`, sparita dal database.
 - **Mockup:** ELIMINA › CONFERMA e PUBBLICA delle APP provati in Chromium (telefono 393 e computer 1280, nessun errore); nel MARK XV il tasto
   prendeva l'evento dal documento (errore «contains»): ora prende il tasto per nome, uguale nei due mockup.
+- **Mockup:** MARK XV v 1797097898-7499 (anche `avvio/polso.wav` col 25° clic), «JARVIS App» v 1797097900-a5a9.
+- **15.0 (14): commit ceedd31, Compila run 49006432744 VERDE (0 errori, 0 warning), 8 minuti, gratis (repository pubblico). Crediti API: 0 $ (solo prove gratis). Questa è la 15.0 (14) da caricare: Pull, Archive, TestFlight.**
