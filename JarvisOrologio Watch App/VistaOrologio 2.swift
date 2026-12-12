@@ -41,7 +41,7 @@ enum SuoniOrologio {
     static func scatto() { suona(file("ruota"), volume: 0.86) }
     static func tonoOlo() { suona(file("olo"), volume: 0.86) }
     /// Avvio del polso («avvioorologio»; se manca, quello dell'iPhone). 13 nov: JARVIS II ad hoc, un click di caricamento per
-    /// ognuna delle 24 icone del polso, al passo del polso (`AvvioOrologio.colpi` ÷ 1,15), poi la voce e la coda che sfuma.
+    /// ognuna delle 25 icone del polso (15.0 (14): anche App), al passo del polso (`AvvioOrologio.colpi` ÷ 1,15), poi la voce e la coda che sfuma.
     /// `fra`: la musica parte fra tanti secondi, al campione esatto (play(atTime:) sull'orologio dell'audio).
     static func avvio(fra: TimeInterval = 0) {                           // 100%
         if let p = lettoreAvvio {
@@ -1483,12 +1483,14 @@ enum AvvioOrologio {
     static let colpi: [Double] = [0, 0.25, 0.50, 0.75, 1.00, 1.25, 1.499, 1.749, 1.999, 2.249, 2.499, 2.749, 2.999, 3.249,
                                   3.635, 3.740, 3.845, 3.950, 4.054, 4.159, 4.264, 4.369, 4.474,
                                   4.579,   // MARK X: SOCIAL è la 24ª icona: un colpo in più, 105 ms dopo l'ultimo della traccia (stesso passo)
-                                  4.684]   // 15.0 (12): APP è la 25ª: un colpo in più, 105 ms dopo (il clic lo suona l'app, come MARK X)
+                                  4.684]   // 15.0 (12): APP è la 25ª: un colpo in più, 105 ms dopo (dalla 15.0 (14) il clic è nella traccia)
     /// I colpi che la traccia «avvioorologio» ha già dentro: dopo questi il clic lo suona l'app, sullo stesso orologio.
     /// 13 nov · JARVIS II al polso, versione ad hoc: tutti e 24 i click di caricamento sono nella traccia, ognuno sul colpo della sua
     /// icona al campione (anche l'ultima ad accendersi, col click finale che sull'iPhone ha Bea); prima il 24° era il «tick» suonato
     /// dall'app, con un suono diverso e a tempo di Task, non al campione.
-    static let colpiTraccia = 24
+    /// 15.0 (14) · APP è la 25ª: il suo clic è nella traccia (copia del 24°, 91,3 ms dopo = 105 ms del polso ÷ 1,15; correlazione 0,999),
+    /// non più il «tick» dell'app (il signore: «rifaccio la musica»).
+    static let colpiTraccia = 25
     /// L'ordine d'accensione al polso: dall'ultima icona alla prima (la barra finisce dov'è a riposo).
     static func ordine(_ n: Int) -> [Int] { Array((0..<n).reversed()) }
 

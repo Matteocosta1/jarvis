@@ -490,6 +490,8 @@ struct AppAperta: View {
         case "pubblica":
             if app.tipo == "PROGRAMMA" { testoFoglio = "Un programma non va online, Sir: gira su GitHub e lo avvia da qui." }
             else if app.tipo == "NEGOZIO" { testoFoglio = "Un negozio non può andare su GitHub Pages, Sir: le regole di GitHub non lo permettono. Va su Shopify, il pezzo che faremo più avanti." }
+            // 15.0 (14) (il signore: «SI»): un'app coi dati non va online: i dati vivono in JARVIS, online si aprirebbe vuota
+            else if app.kit { testoFoglio = "Un'app coi dati resta in JARVIS, Sir: online si aprirebbe vuota e non salverebbe niente. La usa da qui, anche a voce." }
             else if app.online != nil, app.pubblicataVersione == app.versione { testoFoglio = "" }
             else {
                 chiedePubblica = true

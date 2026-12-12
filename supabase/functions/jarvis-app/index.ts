@@ -24,6 +24,7 @@
 //   { azione: "crea", descrizione, tipo: "AUTOMAZIONE" (o capita con auto) } → { automazione, detta, prima, costo, programma? }
 //     o 422 { errore } col motivo detto da JARVIS («Non posso leggere la sua posta da qui…»)
 //   { azione: "auto_accendi", id, accesa } → { automazione }     la leva della riga
+//   { azione: "auto_elimina", id } → { ok }                       ELIMINA › CONFERMA nel riquadro (15.0 (14))
 //   { azione: "avvia", id } → { avvio }                          un programma su GitHub (jarvis-programmi, privato)
 //   { azione: "avvio", id } → { avvio }                          l'ultimo avvio del programma (stato, registro, minuti)
 //   { azione: "giro" } → { fatte, fermi }                        pg_cron «jarvis-app-auto», ogni minuto solo se serve
@@ -451,7 +452,8 @@ async function pubblica(id: string, prova: boolean) {
   if (prova) { const g = await r0.json(); return { ok: true, repository: g.full_name, ramo: g.default_branch, pagine: g.has_pages === true }; }
   const p = await progetto(id);
   if (!p) return { errore: "progetto non trovato", stato: 404 };
-  if (p.a.tipo === "PROGRAMMA" || p.a.tipo === "NEGOZIO") return { errore: "questo tipo non va su GitHub Pages", stato: 409 };
+  // 15.0 (14) (il signore: «SI»): nemmeno le APP coi dati: i dati vivono qui, online si aprirebbero vuote
+  if (p.a.tipo === "PROGRAMMA" || p.a.tipo === "NEGOZIO" || p.a.tipo === "APP") return { errore: "questo tipo non va su GitHub Pages", stato: 409 };
   if (!p.codice) return { errore: "l'app non ha ancora una versione", stato: 409 };
   const percorso = `${id}/index.html`;
   const g = await fetch(`https://api.github.com/repos/${PAGINE}/contents/${percorso}`, { headers: GH_H });
@@ -974,6 +976,13 @@ Deno.serve(async (req) => {
       .eq("id", id).select("id, nome, frase, orario, regola, accesa, prossima, ultima, esito, giri, costo").single();
     if (error) return json({ errore: error.message }, 500);
     return json({ automazione: data });
+  }
+  if (azione === "auto_elimina") {
+    // 15.0 (14): ELIMINA › CONFERMA nel riquadro (gli avvii già fatti restano, senza automazione)
+    const { data, error } = await db.from("jarvis_automazioni").delete().eq("id", Number(corpo?.id)).select("id");
+    if (error) return json({ errore: error.message }, 500);
+    if (!data?.length) return json({ errore: "automazione non trovata" }, 404);
+    return json({ ok: true });
   }
   if (azione === "avvia") {
     const r = await avviaProgramma(String(corpo?.id ?? ""), null);

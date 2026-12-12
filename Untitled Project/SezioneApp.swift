@@ -175,6 +175,13 @@ final class OfficinaApp: ObservableObject {
         return (a, o["detta"] as? String ?? a.orario, o["prima"] as? String ?? a.quando(), costo, programma, nil)
     }
 
+    /// 15.0 (14) · ELIMINA › CONFERMA nel riquadro: l'automazione via per sempre (gli avvii già fatti restano nei costi). Gratis.
+    func eliminaAutomazione(_ a: AutomazioneApp) async -> Bool {
+        guard let o = await chiamaApp(["azione": "auto_elimina", "id": Int(a.id) ?? 0]), o["ok"] as? Bool == true else { return false }
+        automazioni.removeAll { $0.id == a.id }
+        return true
+    }
+
     /// La leva di un'automazione: accesa riparte dalla prossima volta da adesso. Gratis.
     func accendi(_ a: AutomazioneApp, _ accesa: Bool) async -> Bool {
         if let i = automazioni.firstIndex(where: { $0.id == a.id }) { automazioni[i].accesa = accesa }   // subito sullo schermo
@@ -361,6 +368,10 @@ struct VistaApp: View {
     @State private var daTab = false
     @State private var tabTesto = VistaApp.tabInizio
     @State private var tabApp: String?
+    // 15.0 (14): l'automazione di cui parla il riquadro (il tasto ELIMINA) e la conferma di 3 secondi, come Studio, Satellite e Lidar
+    @State private var autoRiquadro: String?
+    @State private var eliminaSicuro = false
+    @State private var giroElimina = 0
     @FocusState private var scrive: Bool
     @Environment(\.sezioneDietro) private var dietro
     @Environment(\.accessibilityReduceMotion) private var riduci
@@ -565,6 +576,8 @@ struct VistaApp: View {
 
     private func dice(_ t: String, costo: String = "", idee nuove: [IdeaApp] = [], tieniHUD: Bool = false) {
         if !tieniHUD { hudScelto = "" }
+        autoRiquadro = nil                                    // 15.0 (14): una frase nuova toglie il tasto ELIMINA
+        eliminaSicuro = false
         esito = t
         esitoCosto = costo
         idee = nuove
@@ -590,6 +603,42 @@ struct VistaApp: View {
                     }
                 }
             }
+            // 15.0 (14): toccata la riga di un'automazione, sotto la frase ELIMINA › CONFERMA (3 secondi), come Studio, Satellite e Lidar
+            if let id = autoRiquadro, let a = officina.automazioni.first(where: { $0.id == id }) {
+                let rosso = Color(red: 1, green: 107 / 255, blue: 107 / 255)                                    // #ff6b6b
+                Button { Task { await elimina(a) } } label: {
+                    Text(eliminaSicuro ? "CONFERMA" : "ELIMINA")
+                        .font(.system(size: 9, weight: .semibold, design: .monospaced)).tracking(1)
+                        .foregroundStyle(eliminaSicuro ? rosso : Color.ciano)
+                        .padding(.vertical, 6).padding(.horizontal, 10).frame(minHeight: 30)
+                        .overlay(RoundedRectangle(cornerRadius: 8).stroke(eliminaSicuro ? rosso.opacity(0.6) : Color.ciano.opacity(0.3), lineWidth: 1))
+                        .contentShape(RoundedRectangle(cornerRadius: 8))
+                }
+                .buttonStyle(StileStark())
+                .padding(.top, 2)
+                .accessibilityLabel(eliminaSicuro ? "Conferma: elimina \(a.nome)" : "Elimina \(a.nome)")
+            }
+        }
+    }
+
+    /// Il primo tocco chiede CONFERMA per 3 secondi, il secondo elimina (come l'archivio del Lidar).
+    private func elimina(_ a: AutomazioneApp) async {
+        guard eliminaSicuro else {
+            Suoni.tocco()
+            eliminaSicuro = true
+            giroElimina += 1
+            let mio = giroElimina
+            try? await Task.sleep(for: .seconds(3))
+            if giroElimina == mio { eliminaSicuro = false }
+            return
+        }
+        giroElimina += 1
+        if await officina.eliminaAutomazione(a) {
+            Suoni.pronto()
+            dice("«\(a.nome)» eliminata, Sir.")
+        } else {
+            Suoni.errore()
+            dice("Non raggiungo l'officina, Sir: «\(a.nome)» resta.")
         }
     }
 
@@ -942,12 +991,13 @@ struct VistaApp: View {
 
     /// L'ultimo giro di un'automazione, scritto nel riquadro di JARVIS.
     private func diceAutomazione(_ a: AutomazioneApp) {
-        guard let u = a.ultima else {
+        if let u = a.ultima {
+            let esito = a.esito.isEmpty ? "fatto" : a.esito
+            dice("\(a.nome), ultimo giro \(AutomazioneApp.giorno(u, orologio)): \(esito)." + (a.accesa ? " La prossima \(a.quando(orologio))." : " Ora è spenta."))
+        } else {
             dice(a.accesa ? "\(a.nome) non è ancora partita, Sir: la prima volta \(a.quando(orologio))." : "\(a.nome) è spenta, Sir: la riaccende con la leva.")
-            return
         }
-        let esito = a.esito.isEmpty ? "fatto" : a.esito
-        dice("\(a.nome), ultimo giro \(AutomazioneApp.giorno(u, orologio)): \(esito)." + (a.accesa ? " La prossima \(a.quando(orologio))." : " Ora è spenta."))
+        autoRiquadro = a.id                                   // 15.0 (14): sotto, il tasto ELIMINA
     }
 
     /// La leva: accesa o spenta subito sullo schermo; se la funzione non risponde torna com'era e JARVIS lo dice.
