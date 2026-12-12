@@ -2674,6 +2674,16 @@ const RICHIESTA_BRIEFING = /^\W*(?:(?:ehi|ok|buongiorno|ciao)\W+)?(?:jarvis\W+)?
 /// anche dentro una frase lunga, se non parla di un briefing da fare o da cambiare
 const RICHIESTA_BRIEFING_DENTRO = /\b(?:leggimi|rileggimi|ripetimi|fammi|dammi|mi (?:fai|dai|leggi|rileggi|ripeti)|sentire|ascoltare)\b(?:\s+\S+){0,2}?\s+(?:il |un |lo )?brie?f+ing\b/i;
 const BRIEFING_DA_FARE = /\b(?:nuov[oa]|build|mark|domani|domattina|stasera|modific|cambi|miglior|idea|version|più|meno|cort[oa]|lung[oa]|troppo|perch[eé]|come mai)\b/i;
+/// 12 dic (10:15, «buongiorno briefing per favore, non l'app»: la coda «non l'app» faceva cadere la richiesta, e la risposta è venuta
+/// a memoria, senza i dati del briefing): la richiesta intera seguita da una coda corta (fino a 4 parole) che non chiede altro è il briefing
+const RICHIESTA_BRIEFING_TESTA = /^\W*(?:(?:ehi|ok|buongiorno|ciao)\W+)?(?:jarvis\W+)?(?:(?:buongiorno|ciao)\W+)?(?:(?:fammi|dammi|leggimi|mi fai|mi dai|facciamo)\W+)?(?:il |un |lo )?brie?f+ing\b(?:\W+(?:per favore|grazie|di oggi|del mattino|di stamattina|completo))*/i;
+const CODA_ALTRO = /\b(?:poi|anche|apri|aprimi|manda|mandami|chiama|scrivi|cerca|dimmi|ricordami|segna|ieri|settimana)\b/i;
+function briefingConCoda(frase: string): boolean {
+  const f = frase.trim(), m = RICHIESTA_BRIEFING_TESTA.exec(f);
+  if (!m) return false;
+  const coda = f.slice(m[0].length).replace(/[^\p{L}\p{N}'\s]+/gu, " ").trim();
+  return !coda || (coda.split(/\s+/).length <= 4 && !BRIEFING_DA_FARE.test(coda) && !CODA_ALTRO.test(coda));
+}
 const oraBreve = (iso: string) => new Intl.DateTimeFormat("it-IT", { timeZone: "Europe/Rome", hour: "2-digit", minute: "2-digit" }).format(new Date(iso));
 
 /// Una promessa con un tetto di tempo: allo scadere vale `riserva` (la promessa continua per conto suo).
@@ -4412,7 +4422,14 @@ const NOMI_JARVIS = /(jarvi|giarvi|giàrvi|jervis|charvis|jarves|jarbis)/i;
 /// nome (una frase così non è mai «[silenzio]»); in mezzo restano nomi veri: «ho visto Gianni» non è un richiamo.
 const NOMI_JARVIS_INIZIO = /^\W*(?:(?:ehi|ehm|ok|hey|ei)\W+)?(?:gianni|avis|davis|travis|gervis)\b/i;
 const fmtEpisodio = new Intl.DateTimeFormat("it-IT", { timeZone: "Europe/Rome", weekday: "short", day: "numeric", month: "short", hour: "2-digit", minute: "2-digit", hourCycle: "h23" });
-const etichettaEpisodio = (e: any) => `${fmtEpisodio.format(new Date(e.inizio)).replace(",", "")}${e.umore ? `, umore ${e.umore}` : ""}`;
+// 12 dic (10:15: «Alle 14:30 c'è la chiamata al Dottor Simonetti, che ieri mi ha chiesto di ricordarle»: il promemoria era per ieri
+// alle 14:30, l'etichetta diceva solo «ven 11 dic»): il giorno arriva già detto rispetto a oggi, «ieri, ven 11 dic 10:02»
+const giornoDiRoma = (t: number) => new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Rome" }).format(new Date(t));
+const etichettaEpisodio = (e: any) => {
+  const t = new Date(e.inizio).getTime(), g = Math.round((Date.parse(`${giornoDiRoma(Date.now())}T00:00:00Z`) - Date.parse(`${giornoDiRoma(t)}T00:00:00Z`)) / 86_400_000);
+  const rel = Number.isNaN(g) ? "" : g === 0 ? "oggi, " : g === 1 ? "ieri, " : g > 1 ? `${g} giorni fa, ` : "";
+  return `${rel}${fmtEpisodio.format(new Date(e.inizio)).replace(",", "")}${e.umore ? `, umore ${e.umore}` : ""}`;
+};
 
 /// Le conversazioni finite (45 minuti senza frasi) diventano ricordi. 12 nov (revisione del dialogo): le fa il lavoro programmato ogni
 /// 10 minuti (jarvis-briefing → episodi_chiudi), non più i turni; solo iPhone e orologio (il Mac lo usa anche Matteo). Le frasi vengono
@@ -8103,7 +8120,7 @@ Deno.serve(async (req) => {
           // 13 nov (il signore: «A»): il briefing già pronto. La richiesta arriva segnata dal telefono (con calendario e salute) o si
           // riconosce dalla frase (a voce dal Mac o dall'orologio); i dati partono subito, insieme al resto del contesto
           const briefingBreve = corpo.briefing === true || RICHIESTA_BRIEFING.test(ultimaDomanda.trim());
-          const briefingDentro = !briefingBreve && RICHIESTA_BRIEFING_DENTRO.test(ultimaDomanda) && !BRIEFING_DA_FARE.test(ultimaDomanda);   // v238
+          const briefingDentro = !briefingBreve && ((RICHIESTA_BRIEFING_DENTRO.test(ultimaDomanda) && !BRIEFING_DA_FARE.test(ultimaDomanda)) || briefingConCoda(ultimaDomanda));   // v238, 338
           const briefingModo = briefingBreve || briefingDentro;
           tagliaParagrafi = !briefingModo && !RICHIESTA_LUNGA.test(ultimaDomanda);   // v157
           const telefonoBriefing = briefingModo && corpo.briefing_telefono && typeof corpo.briefing_telefono === "object" ? corpo.briefing_telefono : null;
