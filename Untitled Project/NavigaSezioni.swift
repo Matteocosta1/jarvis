@@ -2094,6 +2094,7 @@ extension Sezione {
         case .scheda(let a):
             switch a {
             case .musica: return "vinile"
+            case .app: return "bacchetta"
             case .github: return "logo:github-logo"
             case .supabase: return "logo:supabase-logo"
             case .archivio: return "archivio"
@@ -2118,6 +2119,7 @@ struct IconaPila: View {
             case "social": IconaSocial()
             case "studio": IconaStudio(pieno: true).frame(width: 15, height: 15)
             case "vinile": IconaVinile().frame(width: 15, height: 15)
+            case "bacchetta": IconaBacchetta().frame(width: 15, height: 15)
             case "archivio": IconaArchivio().frame(width: 22, height: 22).scaleEffect(0.68)
             case "costi":
                 if UIImage(named: "langfuse-logo") != nil {

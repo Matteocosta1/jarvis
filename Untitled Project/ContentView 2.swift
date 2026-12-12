@@ -21,6 +21,7 @@ enum SchedaApp: String, Identifiable {
     case scanner
     case satellite                                  // build 23: INTELLIGENCE › SATELLITE
     case musica                 // build 23: MUSICA, dall'icona in alto prima di SISTEMI
+    case app                    // 15.0 (10): APP, la prima icona in alto (la bacchetta): crea app, siti, negozi, portfolio, programmi
     var id: String { rawValue }
 }
 
@@ -804,6 +805,8 @@ struct ContentView: View {
             jarvis.leggi(prova ? "Prova del Tocco d'aiuto di Bea, Sir: funziona." : "Sir, Bea ha chiesto aiuto. La chiami subito.")
         case .radar:
             apriReparto(.meteo)                      // la notifica della pioggia: il Meteo con RADAR in testa
+        case .app:
+            apriReparto(.app)                        // 15.0 (10): «Pronta: … La apro, Sir?», toccata: la sezione App
         }
     }
 
@@ -863,7 +866,8 @@ struct ContentView: View {
     static let marca = "MARK XV"                         // 10 dic: MARK XV, Version 15.0 build 1 (il signore, 11:30: «questa build sarà incredibile, sarà la Mark 15»)
     // prima: "MARK XIV"                        // 3 dic: MARK XIV, Version 14.0 build 1 (il signore: «penso che sia il momento della 14, nuovo cervello»)
     /// MARK X: il posto di ogni icona in alto nell'arrivo da destra (da sinistra a destra). Studio e Social arrivano con le tappe 2 e 3.
-    enum postoTesta { static let social = 0, musica = 1, studio = 2, sistemi = 3, cestino = 4, impostazioni = 5, totale = 6 }
+    /// 15.0 (10) (12 dic, il signore: «App per prima»): sette icone, App prima di Social, come il mockup MARK XV.
+    enum postoTesta { static let app = 0, social = 1, musica = 2, studio = 3, sistemi = 4, cestino = 5, impostazioni = 6, totale = 7 }
     /// 5 nov (il signore: «vanno distanziate un minimo»): il margine per lato di ogni icona in alto, 3,5 punti (era 2): fra due
     /// icone 3 punti in più, e un tocco più largo. Con la tastiera aperta resta 1 (lì c'è il reattore piccolo).
     static let margineDock: CGFloat = 3.5
@@ -929,7 +933,20 @@ struct ContentView: View {
                 .alignmentGuide(.rigaMark) { d in d[VerticalAlignment.center] }
                 .accessibilityHidden(true)                          // per VoiceOver c'è il reattore stesso («Chiudi la tastiera»)
             }
-            // MARK X: SOCIAL, la prima in alto (Instagram di @kingrusto, il glifo ufficiale in ciano)
+            // 15.0 (10): APP, la prima in alto (la bacchetta del mockup, stesso tratto delle altre)
+            Button { toccaDock(ContentView.postoTesta.app) } label: {
+                IconaBacchetta()
+                    .frame(width: 18, height: 18)
+                    .foregroundStyle(Color.ciano)
+                    .padding(.vertical, 8).padding(.horizontal, mini ? 1 : ContentView.margineDock)
+                    .contentShape(Rectangle())
+            }
+            .alignmentGuide(.rigaMark) { d in d[VerticalAlignment.center] }
+            .anchorPreference(key: PostiTesta.self, value: .bounds) { [ContentView.postoTesta.app: $0] }
+            .arrivoTesta(ContentView.postoTesta.app, arrivate: testaArrivate, olo: oloStile)
+            .modifier(PostoDock(dock: dock, indice: ContentView.postoTesta.app))
+            .accessibilityLabel("App")
+            // MARK X: SOCIAL (Instagram di @kingrusto, il glifo ufficiale in ciano); dalla 15.0 (10) dopo APP
             Button { toccaDock(ContentView.postoTesta.social) } label: {
                 IconaSocial()
                     .foregroundStyle(Color.ciano)
@@ -1408,6 +1425,8 @@ struct ContentView: View {
         // sezione la copriva: l'icona restava ingrandita (anche dopo lo swipe veloce); ora le icone tornano sempre allineate.
         if dock.x != nil { dock.lascia() }
         switch i {
+        case ContentView.postoTesta.app:
+            Suoni.tocco(); if telefono { tastiera = false }; scheda = .app
         case ContentView.postoTesta.social:
             Suoni.tocco(); if telefono { tastiera = false }; jarvis.interrompi(); alzaPagina(AperturaPagina(sezione: "Social"))
         case ContentView.postoTesta.musica:
@@ -1891,6 +1910,7 @@ struct ContentView: View {
         case .bea: VistaBea(chiedi: daScheda)
         case .satellite: VistaSatellite(parla: { [jarvis] frase in jarvis.annuncia(frase) })
         case .musica: VistaMusica()
+        case .app: VistaApp(chiedi: daScheda)
         }
     }
 
@@ -2047,6 +2067,7 @@ struct ContentView: View {
         case .costi: return .scheda(.costi)
         case .edith: return .scheda(.edith)
         case .musica: return .scheda(.musica)
+        case .app: return .scheda(.app)
         }
     }
 
@@ -2140,6 +2161,7 @@ struct ContentView: View {
             case .impostazioni: mostraImpostazioni = true
             case .pulisci: svuotaChat()
             case .musica: scheda = .musica
+            case .app: scheda = .app
             }
             // 4 nov (il signore, strada B): era dietro: prima torna davanti (la salita), poi fa la richiesta, come nel mockup
             if sulPosto {

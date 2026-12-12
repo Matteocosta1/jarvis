@@ -24,9 +24,12 @@ nonisolated struct PostiTesta: PreferenceKey {
 enum AvvioOlo {
     static let importing = 10.02          // «Importing»: si accendono il campo, l'anello e la percentuale
     static let preferences = 10.64        // «preferences»: nasce il primo ologramma
-    static let operational = 14.44        // «operational»: OPERATIVI e il lampo dell'anello
-    static let spegni = 14.78             // si spegne tremolando…
-    static let fine = 15.12               // …ed è sparito
+    /// 15.0 (10): con la settima icona (Impostazioni a 14,791 s) OPERATIVI e lo spegnimento aspettano l'ultima, come il mockup
+    /// (avvio-singolo.js: OPERATIVI a max(14,44, ultima), lo spegnimento a max(15,08 − 0,3, ultima + 0,2), lungo 0,34 s).
+    static let parolaOperational = 14.44                                           // la parola «operational» nella voce (la tab PAGINE)
+    static var operational: Double { max(parolaOperational, Avvio.testaVoce.last ?? parolaOperational) }   // OPERATIVI e il lampo dell'anello
+    static var spegni: Double { max(14.78, (Avvio.testaVoce.last ?? 0) + 0.2) }      // si spegne tremolando…
+    static var fine: Double { spegni + 0.34 }                                       // …ed è sparito
     static let accensione = 0.34          // l'ologramma si accende
     static let accensioneAnello = 0.42    // anello e scritte si accendono
     static let volo = 0.28                // l'ologramma si stringe e vola al suo posto
@@ -220,6 +223,8 @@ struct AvvioOlografico: View {
     @ViewBuilder
     static func glifo(_ j: Int, m: CGFloat) -> some View {
         switch j {
+        case ContentView.postoTesta.app:
+            IconaBacchetta().frame(width: 18 * m, height: 18 * m)
         case ContentView.postoTesta.social:
             Image("GlifoInstagram").renderingMode(.template).resizable().interpolation(.high)
                 .frame(width: 15 * m, height: 15 * m).padding(1.5 * m)

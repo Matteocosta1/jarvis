@@ -195,6 +195,7 @@ enum Battute {
         case .impostazioni: v = ["Impostazioni, Sir.", "Il pannello di controllo, Sir. Mi tratti bene.", "Impostazioni, Sir: ogni mia vite è qui."]
         case .pulisci: return nil                     // parla il cestino: carta appallottolata
         case .musica: v = ["La musica, Sir.", "La musica, Sir. Cosa mettiamo?", "Impianto pronto, Sir.", "La sala d'ascolto, Sir."]
+        case .app: v = ["L'officina, Sir.", "L'officina, Sir. Cosa costruiamo?", "Banco di lavoro pronto, Sir.", "Le sue app, Sir."]
         }
         if diFretta { return una("apertura.breve", ["Eccola.", "Ecco, Sir.", "Pronta.", "Aperta."]) }
         return una("apertura." + r.rawValue, v)

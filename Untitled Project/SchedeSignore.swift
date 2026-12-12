@@ -174,6 +174,8 @@ struct TestataScheda: View {
                     IconaSatellite(lato: 17).font(.system(size: 16, weight: .medium)).foregroundStyle(tinta)
                 } else if icona == "vinile" {               // build 23, MUSICA: il vinile olografico del mockup (non è un simbolo di sistema)
                     IconaVinile().frame(width: 17, height: 17).foregroundStyle(tinta)
+                } else if icona == "bacchetta" {            // 15.0 (10), APP: la bacchetta del mockup
+                    IconaBacchetta().frame(width: 17, height: 17).foregroundStyle(tinta)
                 } else if icona == "studio" {               // 7 nov: il caricamento di Studio e Social con le loro icone del dock
                     IconaStudio(pieno: true).frame(width: 17, height: 17).foregroundStyle(tinta)
                 } else if icona == "social" {
@@ -1634,6 +1636,7 @@ enum TestiCaricamento {
         "occhi": "sistemi ottici in linea", "cucina": "analisi ingredienti", "lidar": "proiezione griglia laser",
         "sentinella": "armamento perimetro", "profiler": "riconoscimento soggetto", "browser": "connessione cifrata",
         "studio": "laboratorio 3d in linea", "social": "social network",
+        "app": "assemblaggio officina",                 // 15.0 (10): come il mockup (TESTI_CAR.app)
     ]
     static func di(_ sezione: String) -> String { testi[sezione.lowercased()] ?? "acquisizione dati" }
     /// È una scritta del caricamento (anche in maiuscolo, come la mostra TestoCodice)?

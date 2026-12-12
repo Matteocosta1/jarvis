@@ -52,7 +52,9 @@ enum Avvio {
     /// ma coi suoni di caricamento del finale, una alla volta da Social a Impostazioni, ognuna su un suono. Secondi dall'inizio del file
     /// (il file non è accelerato: niente ÷ velocità), misurati sull'attacco: click d'inizio · tick · bip · bip · bip · bip (passo ~0,5 s,
     /// mezzo ciclo dei bip). Il bagliore del titolo arriva con l'ultima. Stessi tempi del mockup (`TESTA_VOCE`).
-    static let testaVoce: [Double] = [11.738, 12.287, 12.821, 13.334, 13.821, 14.306]
+    /// 15.0 (10) (12 dic, il signore: «App per prima»): sette icone, App sul primo click (11,738 s) e le altre a seguire; Impostazioni
+    /// sul passo dopo l'ultimo bip (14,306 + 0,485 = 14,791 s: lì la traccia non ha un suono suo, è il ritmo dei bip), come il mockup.
+    static let testaVoce: [Double] = [11.738, 12.287, 12.821, 13.334, 13.821, 14.306, 14.791]
 }
 
 enum TempiChat {

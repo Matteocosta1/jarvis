@@ -148,6 +148,8 @@ enum Reparto: String, Identifiable, Equatable {
     case sistemi, impostazioni, pulisci
     // build 23: MUSICA, l'icona in alto prima di SISTEMI
     case musica
+    // 15.0 (10): APP, la prima icona in alto (sull'orologio arriva col suo pezzo: per ora «vive sull'iPhone»)
+    case app
     var id: String { rawValue }
 
     /// La frase di JARVIS quando apre il reparto (il Wiretap tace: registrerebbe sé stesso; le schede parlano da sole).

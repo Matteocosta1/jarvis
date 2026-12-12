@@ -1,0 +1,1020 @@
+import Foundation
+import SwiftUI
+import Combine
+
+// MARK: - APP (15.0 (10), 12 dic 2026, pezzo 2) — la sezione App, identica al mockup MARK XV («JARVIS App», modello2.html)
+// Il signore (11-12 dic): «siti web… e-commerce, mini siti, portfoli, siti personali… mini app, dove gli descrivi l'app e lui te la
+// crea». La prima icona in alto (la bacchetta). Come tutte le sezioni: anello, «Chiudi», i 3 ologrammi ORBITA · FUCINA · ESPLOSO
+// (OlogrammiApp.swift); poi STATO · IDEE · COSTI coi numeri a schermo, CREA (il tipo lo capisce JARVIS mentre scrive o detta),
+// l'elenco diviso per tipo. Le app le costruisce la funzione jarvis-app su Supabase (a parte dal cervello); «Pronta» arriva come
+// notifica e, toccata, apre questa sezione. Pezzi dopo: l'app aperta a schermo pieno (VOCE · MODIFICA · VERSIONI · PUBBLICA ·
+// CODICE), orologio e tab, le automazioni, la pubblicazione su GitHub Pages.
+
+// MARK: - I dati
+
+/// Un progetto della sezione App (una riga di jarvis_app).
+nonisolated struct ProgettoApp: Identifiable, Equatable {
+    let id: String
+    var nome: String
+    var tipo: String            // APP, SITO, NEGOZIO, PORTFOLIO, PROGRAMMA
+    var descrizione: String
+    var stato: String           // costruzione, notte, pronta, errore
+    var pct: Int
+    var passo: String
+    var versione: Int
+    var online: String?
+    var dove: String
+    var lingua: String
+    var costo: Double
+    var creata: Date?
+    var aggiornata: Date?
+
+    init(_ d: [String: Any]) {
+        id = d["id"] as? String ?? ""
+        nome = d["nome"] as? String ?? ""
+        tipo = (d["tipo"] as? String ?? "APP").uppercased()
+        descrizione = d["descrizione"] as? String ?? ""
+        stato = d["stato"] as? String ?? "pronta"
+        pct = (d["pct"] as? NSNumber)?.intValue ?? 0
+        passo = d["passo"] as? String ?? ""
+        versione = (d["versione"] as? NSNumber)?.intValue ?? 0
+        let o = (d["online"] as? String ?? "").trimmingCharacters(in: .whitespaces)
+        online = o.isEmpty ? nil : o
+        dove = d["dove"] as? String ?? ""
+        lingua = d["lingua"] as? String ?? ""
+        costo = (d["costo"] as? NSNumber)?.doubleValue ?? 0
+        creata = OfficinaApp.data(d["creata"] as? String)
+        aggiornata = OfficinaApp.data(d["aggiornata"] as? String)
+    }
+
+    var inCostruzione: Bool { stato == "costruzione" }
+    var inAttesa: Bool { stato == "notte" }
+    var inErrore: Bool { stato == "errore" }
+    var pronta: Bool { stato == "pronta" }
+    /// Lo strumento col kit di JARVIS (i colori di JARVIS, i dati salvati da JARVIS).
+    var kit: Bool { tipo == "APP" }
+
+    /// La percentuale a schermo: quella del server; durante «Codice» (la chiamata al modello, circa un minuto, senza passi intermedi)
+    /// sale col tempo da 30 a 88, poi «Prova» 90 e «Pronta» 100.
+    func pctOra(_ ora: Date = Date()) -> Int {
+        guard inCostruzione else { return pronta ? 100 : 0 }
+        guard passo == "Codice", let da = aggiornata else { return pct }
+        let f = min(1, max(0, ora.timeIntervalSince(da) / 60))
+        return max(pct, 30 + Int((58 * f).rounded()))
+    }
+
+    /// Quando è stata toccata l'ultima volta: «oggi», «ieri», «mar», «5 dic».
+    var quando: String {
+        guard let d = aggiornata ?? creata else { return "" }
+        let cal = Calendar.current
+        if cal.isDateInToday(d) { return "oggi" }
+        if cal.isDateInYesterday(d) { return "ieri" }
+        if let giorni = cal.dateComponents([.day], from: cal.startOfDay(for: d), to: cal.startOfDay(for: Date())).day, giorni < 7 {
+            return ["dom", "lun", "mar", "mer", "gio", "ven", "sab"][max(0, min(6, cal.component(.weekday, from: d) - 1))]
+        }
+        let mesi = ["gen", "feb", "mar", "apr", "mag", "giu", "lug", "ago", "set", "ott", "nov", "dic"]
+        return "\(cal.component(.day, from: d)) \(mesi[max(0, min(11, cal.component(.month, from: d) - 1))])"
+    }
+
+    /// Dove stanno codice e dati («Supabase · mostra», «GitHub», «Archivio»).
+    var doveScritto: String { kit || tipo == "NEGOZIO" ? "\(dove) · \(id)" : dove }
+}
+
+/// Un'automazione (jarvis_automazioni): l'elenco le mostra; si creano e si accendono col loro pezzo.
+nonisolated struct AutomazioneApp: Identifiable, Equatable {
+    let id: String
+    var nome: String
+    var frase: String
+    var accesa: Bool
+
+    init(_ d: [String: Any]) {
+        id = (d["id"] as? NSNumber)?.stringValue ?? (d["id"] as? String ?? UUID().uuidString)
+        nome = d["nome"] as? String ?? ""
+        frase = d["frase"] as? String ?? ""
+        accesa = d["accesa"] as? Bool ?? false
+    }
+}
+
+/// Quanto è costata la sezione App questo mese (dalla funzione: jarvis_consumi, servizio «app»).
+nonisolated struct CostiMeseApp: Equatable {
+    var totale: Double = 0
+    var create = 0
+    var costoCreate: Double = 0
+    var altro = 0
+    var costoAltro: Double = 0
+    var cara: (nome: String, costo: Double)?
+
+    init() {}
+    init(_ d: [String: Any]) {
+        totale = (d["totale"] as? NSNumber)?.doubleValue ?? 0
+        let c = d["create"] as? [String: Any] ?? [:], a = d["altro"] as? [String: Any] ?? [:]
+        create = (c["n"] as? NSNumber)?.intValue ?? 0
+        costoCreate = (c["costo"] as? NSNumber)?.doubleValue ?? 0
+        altro = (a["n"] as? NSNumber)?.intValue ?? 0
+        costoAltro = (a["costo"] as? NSNumber)?.doubleValue ?? 0
+        if let k = d["cara"] as? [String: Any], let n = k["nome"] as? String { cara = (n, (k["costo"] as? NSNumber)?.doubleValue ?? 0) }
+    }
+
+    static func == (a: CostiMeseApp, b: CostiMeseApp) -> Bool {
+        a.totale == b.totale && a.create == b.create && a.altro == b.altro && a.cara?.nome == b.cara?.nome
+    }
+}
+
+/// Un'idea di JARVIS: il nome (una parola), la frase che continua «Un'app per …», il tipo.
+nonisolated struct IdeaApp: Identifiable, Equatable {
+    var id: String { nome + frase }
+    let nome: String
+    let frase: String
+    let tipo: String
+}
+
+/// L'officina: parla con la funzione jarvis-app e tiene l'elenco (uno solo per tutta l'app: sezione, e poi tab e orologio).
+@MainActor
+final class OfficinaApp: ObservableObject {
+    static let condivisa = OfficinaApp()
+
+    @Published private(set) var progetti: [ProgettoApp] = []
+    @Published private(set) var automazioni: [AutomazioneApp] = []
+    @Published private(set) var mese = CostiMeseApp()
+    @Published private(set) var caricato = false
+    @Published private(set) var errore: String?
+
+    private static var indirizzo: URL? {
+        URL(string: Impostazioni.indirizzo.replacingOccurrences(of: "/functions/v1/jarvis", with: "/functions/v1/jarvis-app"))
+    }
+
+    /// Una chiamata alla funzione (POST, x-jarvis-token). Nil: non risponde.
+    private func chiama(_ corpo: [String: Any], attesa: TimeInterval = 20) async -> [String: Any]? {
+        guard let url = Self.indirizzo, let dati = try? JSONSerialization.data(withJSONObject: corpo) else { return nil }
+        var req = URLRequest(url: url)
+        req.httpMethod = "POST"
+        req.timeoutInterval = attesa
+        req.setValue("application/json", forHTTPHeaderField: "Content-Type")
+        req.setValue(Portachiavi.leggi(), forHTTPHeaderField: "x-jarvis-token")
+        req.httpBody = dati
+        guard let (d, _) = try? await URLSession.shared.data(for: req) else { return nil }
+        return (try? JSONSerialization.jsonObject(with: d)) as? [String: Any]
+    }
+
+    /// L'elenco da capo (progetti, automazioni, costi del mese).
+    func aggiorna() async {
+        guard let o = await chiama(["azione": "elenco"]) else {
+            if !caricato { errore = "Non raggiungo l'officina, Sir." }
+            caricato = true
+            return
+        }
+        if let e = o["errore"] as? String { errore = e; caricato = true; return }
+        let nuovi = (o["app"] as? [[String: Any]] ?? []).map { ProgettoApp($0) }.filter { !$0.id.isEmpty }
+        if nuovi != progetti { progetti = nuovi }
+        let auto = (o["automazioni"] as? [[String: Any]] ?? []).map { AutomazioneApp($0) }
+        if auto != automazioni { automazioni = auto }
+        if let m = o["mese"] as? [String: Any] { mese = CostiMeseApp(m) }
+        errore = nil
+        caricato = true
+    }
+
+    /// Crea un progetto: la riga arriva subito, la costruzione continua sul server (o stanotte alle 3).
+    func crea(descrizione: String, tipo: String, nome: String, stanotte: Bool) async -> ProgettoApp? {
+        guard let o = await chiama(["azione": "crea", "descrizione": descrizione, "tipo": tipo, "nome": nome, "stanotte": stanotte]),
+              let a = o["app"] as? [String: Any] else { return nil }
+        let p = ProgettoApp(a)
+        progetti.removeAll { $0.id == p.id }
+        progetti.insert(p, at: 0)
+        return p
+    }
+
+    /// «Ora»: un progetto di stanotte (o finito in errore) costruito subito.
+    func ora(_ id: String) async -> Bool {
+        guard let o = await chiama(["azione": "ora", "id": id]), o["app"] != nil else { return false }
+        if let i = progetti.firstIndex(where: { $0.id == id }) {
+            progetti[i].stato = "costruzione"; progetti[i].pct = 0; progetti[i].passo = "Capisco"; progetti[i].aggiornata = Date()
+        }
+        return true
+    }
+
+    /// Le tre idee del giorno (la prima volta del giorno costa circa 0,001 $; poi sono quelle salvate, gratis).
+    func idee() async -> (idee: [IdeaApp], costo: Double)? {
+        guard let o = await chiama(["azione": "idee"], attesa: 40), o["errore"] == nil else { return nil }
+        let lista = (o["idee"] as? [[String: Any]] ?? []).compactMap { d -> IdeaApp? in
+            guard let n = d["nome"] as? String, let f = d["frase"] as? String else { return nil }
+            return IdeaApp(nome: n, frase: f, tipo: d["tipo"] as? String ?? "APP")
+        }
+        let costo = (o["costo"] as? NSNumber)?.doubleValue ?? 0
+        if costo > 0 { mese.totale += costo; mese.altro += 1; mese.costoAltro += costo }
+        return (lista, costo)
+    }
+
+    /// Le date della funzione («2026-12-12T11:10:13.243054+00:00»): i decimali dei secondi via, poi ISO 8601.
+    nonisolated static func data(_ s: String?) -> Date? {
+        guard let s, !s.isEmpty else { return nil }
+        let senza = s.replacingOccurrences(of: #"\.\d+"#, with: "", options: .regularExpression)
+        return ISO8601DateFormatter().date(from: senza)
+    }
+}
+
+// MARK: - CAPISCI: il tipo e il nome dalla descrizione (come `capisci` del mockup)
+
+enum CapisciApp {
+    static let vuote: Set<String> = Set(("un una uno il lo la i gli le l di da del della dello dei degli delle per con su che e ed a al alla allo ai agli alle in nel nella "
+        + "nei mi me ti mio mia miei mie suo sua dell dall nell sull all coi col tutti tutte nuovo nuova nuovi nuove app applicazione sito negozio portfolio "
+        + "programma script automazione jarvis python javascript codice mattina sera pomeriggio notte giorno giorni settimana mese ora ore oggi domani")
+        .split(separator: " ").map(String.init))
+    private static let doppi = #"^(rinomina|riduce|riduci|converte|converti|scarica|carica|sposta|ordina|conta|calcola|pulisce|pulisci|unisce|unisci|comprime|traduce|traduci|copia|backup|riassunto|elenco|lista|controllo|registro)$"#
+    private static let comandi = #"\b(fammi|fai|crea|creami|costruisci|costruiscimi|voglio|vorrei|serve|servirebbe|mandami|manda|inviami|controlla|controllami|segna|segnami|tieni|tenere|fare|avvisami|ricordami|dimmi)\b"#
+
+    private static func trova(_ schema: String, _ testo: String, gruppo: Int = 1) -> String? {
+        guard let r = try? NSRegularExpression(pattern: schema, options: [.caseInsensitive]),
+              let m = r.firstMatch(in: testo, range: NSRange(testo.startIndex..., in: testo)),
+              m.numberOfRanges > gruppo, let g = Range(m.range(at: gruppo), in: testo) else { return nil }
+        return String(testo[g])
+    }
+    private static func c(_ schema: String, _ testo: String) -> Bool { trova(schema, testo, gruppo: 0) != nil }
+    private static func maiuscola(_ s: String) -> String { s.prefix(1).uppercased() + s.dropFirst() }
+
+    /// Il tipo (o quello scelto col dito) e il nome.
+    static func capisci(_ desc: String, scelto: String = "") -> (tipo: String, nome: String) {
+        let t = desc.lowercased()
+        let ti: String = !scelto.isEmpty ? scelto
+            : c(#"ogni (giorno|mattina|sera|ora|settimana|mese|luned|marted|mercoled|gioved|venerd|sabato|domenica)"#, t) ? "AUTOMAZIONE"
+            : c(#"negozi|e-?commerce|vend[eo]r|shop"#, t) ? "NEGOZIO"
+            : c(#"portfoli|i miei lavori|galleria"#, t) ? "PORTFOLIO"
+            : c(#"python|script|programm"#, t) ? "PROGRAMMA"
+            : c(#"\bapp\b|lista|tracker|gestional|tenere il conto|segnare|scorte|lotti|spese"#, t) ? "APP" : "SITO"
+        // 1. il nome detto: «…» o «si chiama …»
+        if let m = trova(#"[«"“]([^»"”]{2,30})[»"”]"#, desc) ?? trova(#"(?:chiamat[oa]|si chiama)\s+([A-Za-zÀ-ÿ0-9][\wÀ-ÿ' ]{1,24})"#, desc) {
+            return (ti, maiuscola(m.trimmingCharacters(in: .whitespaces)))
+        }
+        // 2. la cosa dopo «per» (saltando un verbo all'infinito e gli articoli): «un'app per segnare le spese…» → Spese
+        if let q = trova(#"\bper\s+(?:[a-zà-ù]{2,}(?:are|ere|ire)\s+)?(?:(?:il|la|lo|i|le|gli|un|una|mio|mia|miei|mie)\s+|l['’])*([A-Za-zÀ-ÿ][A-Za-zÀ-ÿ0-9_]{2,20})"#, desc),
+           !vuote.contains(q.lowercased()) {
+            return (ti, maiuscola(q))
+        }
+        // 3. senza «per»: tolti orari, comandi e tipo, la prima parola che conta (con la seguente se è un verbo da solo)
+        var s = t.replacingOccurrences(of: #"ogni\s+\S+"#, with: " ", options: .regularExpression)
+        s = s.replacingOccurrences(of: #"\balle?\s+\d{1,2}(?:[:.]\d{2})?"#, with: " ", options: .regularExpression)
+        s = s.replacingOccurrences(of: comandi, with: " ", options: .regularExpression)
+        let parole = s.components(separatedBy: CharacterSet.letters.union(.decimalDigits).inverted).filter { $0.count > 2 && !vuote.contains($0) }
+        guard let p0 = parole.first else { return (ti, "App nuova") }
+        if parole.count > 1, c(doppi, p0) { return (ti, maiuscola("\(p0) \(parole[1])")) }
+        return (ti, maiuscola(p0))
+    }
+
+    /// La stima a creazione (col kit di JARVIS), come il mockup.
+    static let costo: [String: Double] = ["SITO": 0.10, "NEGOZIO": 0.15, "PORTFOLIO": 0.09, "APP": 0.08, "PROGRAMMA": 0.05, "AUTOMAZIONE": 0.03]
+
+    /// Un lavoro lungo (lo fa stanotte): «completo», «gestionale», tante pagine, login, pagamenti, o una descrizione lunga.
+    static func lungo(_ d: String) -> Bool {
+        c(#"complet|gestional|tante pagine|molte pagine|con (?:login|accesso|pagamenti)"#, d.lowercased()) || d.count > 180
+    }
+}
+
+/// I dollari all'italiana come il mockup (toLocaleString «it-IT», da 2 a 3 decimali): «0,10 $», «0,098 $», «0,001 $».
+func dollariApp(_ v: Double) -> String {
+    let f = NumberFormatter()
+    f.locale = Locale(identifier: "it_IT")
+    f.numberStyle = .decimal
+    f.minimumFractionDigits = 2
+    f.maximumFractionDigits = 3
+    return (f.string(from: NSNumber(value: v)) ?? String(format: "%.2f", v)) + " $"
+}
+
+// MARK: - Le icone: la bacchetta (testata) e i segni dei tipi (righe, CREA, ologrammi)
+
+/// La bacchetta del mockup (SVG 24×24, tratto 1,6, punte tonde), stesso tratto delle altre icone in alto.
+struct IconaBacchetta: View {
+    var body: some View {
+        Canvas { gc, size in
+            let k = min(size.width, size.height) / 24
+            let dx = (size.width - 24 * k) / 2, dy = (size.height - 24 * k) / 2
+            func p(_ x: CGFloat, _ y: CGFloat) -> CGPoint { CGPoint(x: dx + x * k, y: dy + y * k) }
+            func poligono(_ v: [(CGFloat, CGFloat)]) -> Path {
+                var q = Path()
+                q.move(to: p(v[0].0, v[0].1))
+                for (x, y) in v.dropFirst() { q.addLine(to: p(x, y)) }
+                q.closeSubpath()
+                return q
+            }
+            var d = Path()
+            d.move(to: p(5, 19.5)); d.addLine(to: p(14.5, 10))
+            d.addPath(poligono([(13, 7.5), (14.5, 9), (16, 7.5), (14.5, 6)]))
+            d.addPath(poligono([(15.5, 3.6), (16.2, 5.2), (17.8, 5.9), (16.2, 6.6), (15.5, 8.2), (14.8, 6.6), (13.2, 5.9), (14.8, 5.2)]))
+            d.addPath(poligono([(19, 10.2), (19.5, 11.3), (20.6, 11.8), (19.5, 12.3), (19, 13.4), (18.5, 12.3), (17.4, 11.8), (18.5, 11.3)]))
+            gc.stroke(d, with: .foreground, style: StrokeStyle(lineWidth: 1.6 * k, lineCap: .round, lineJoin: .round))
+        }
+        .accessibilityHidden(true)
+    }
+}
+
+/// Il segno di un tipo (APP, SITO, NEGOZIO, PORTFOLIO, PROGRAMMA, AUTOMAZIONE), come `SEGNO` del mockup.
+struct SegnoApp: View {
+    let tipo: String
+    var body: some View {
+        Canvas { gc, size in
+            let k = min(size.width, size.height) / 24
+            gc.stroke(SegnoApp.percorso(tipo, k: k, dx: (size.width - 24 * k) / 2, dy: (size.height - 24 * k) / 2), with: .foreground,
+                      style: StrokeStyle(lineWidth: 1.6 * k, lineCap: .round, lineJoin: .round))
+        }
+        .accessibilityHidden(true)
+    }
+
+    static func percorso(_ tipo: String, k: CGFloat, dx: CGFloat = 0, dy: CGFloat = 0) -> Path {
+        func p(_ x: CGFloat, _ y: CGFloat) -> CGPoint { CGPoint(x: dx + x * k, y: dy + y * k) }
+        func spezzata(_ v: [(CGFloat, CGFloat)], chiusa: Bool = false) -> Path {
+            var q = Path()
+            q.move(to: p(v[0].0, v[0].1))
+            for (x, y) in v.dropFirst() { q.addLine(to: p(x, y)) }
+            if chiusa { q.closeSubpath() }
+            return q
+        }
+        var d = Path()
+        switch tipo {
+        case "SITO":
+            d.addEllipse(in: CGRect(x: dx + 3.5 * k, y: dy + 3.5 * k, width: 17 * k, height: 17 * k))
+            d.move(to: p(3.5, 12)); d.addLine(to: p(20.5, 12))
+            d.move(to: p(12, 3.5)); d.addCurve(to: p(12, 20.5), control1: p(14.6, 6.1), control2: p(14.6, 17.9))
+            d.move(to: p(12, 3.5)); d.addCurve(to: p(12, 20.5), control1: p(9.4, 6.1), control2: p(9.4, 17.9))
+        case "NEGOZIO":
+            d.addPath(spezzata([(5, 8), (19, 8), (17.8, 20), (6.2, 20)], chiusa: true))
+            d.move(to: p(9, 8))
+            d.addArc(center: p(12, 8), radius: 3 * k, startAngle: .radians(.pi), endAngle: .radians(2 * .pi), clockwise: false)
+        case "PORTFOLIO":
+            d.addRoundedRect(in: CGRect(x: dx + 3.5 * k, y: dy + 5 * k, width: 17 * k, height: 14 * k), cornerSize: CGSize(width: 1.5 * k, height: 1.5 * k))
+            d.addPath(spezzata([(6, 16), (10, 11), (13, 14), (15, 12), (18, 16)]))
+        case "PROGRAMMA":
+            d.addPath(spezzata([(9, 8), (5, 12), (9, 16)]))
+            d.addPath(spezzata([(15, 8), (19, 12), (15, 16)]))
+        case "AUTOMAZIONE":
+            d.addPath(spezzata([(13, 3), (5, 13.5), (11, 13.5), (10, 21), (18, 10.5), (12, 10.5)], chiusa: true))
+        default:   // APP: quattro quadrati
+            for (x, y) in [(4.5, 4.5), (13.5, 4.5), (4.5, 13.5), (13.5, 13.5)] as [(CGFloat, CGFloat)] {
+                d.addRect(CGRect(x: dx + x * k, y: dy + y * k, width: 6 * k, height: 6 * k))
+            }
+        }
+        return d
+    }
+}
+
+// MARK: - La sezione
+
+struct VistaApp: View {
+    let chiedi: (String) -> Void
+    private let tinta = Color.ciano
+    private static let bordo = Color.ciano.opacity(0.22)
+
+    @ObservedObject private var officina = OfficinaApp.condivisa
+    @StateObject private var dettatura = Wiretap()
+    @State private var prove = ProveApp()
+    @State private var desc = ""
+    @State private var baseDettatura = ""
+    @State private var tipo = ""                 // il tipo acceso nel CREA
+    @State private var tipoMano = false          // scelto col dito (non capito da JARVIS)
+    @State private var esito = ""                // quello che dice JARVIS nel riquadro
+    @State private var esitoCosto = ""
+    @State private var idee: [IdeaApp] = []
+    @State private var hudScelto = ""
+    @State private var lampi: [String: Int] = [:]
+    @State private var scelta: String?           // l'app scelta (ORBITA, ESPLOSO)
+    @State private var orologio = Date()         // le percentuali che salgono durante «Codice»
+    @State private var lavoro = false            // una chiamata in corso (CREA, ORA, IDEE)
+    @FocusState private var scrive: Bool
+    @Environment(\.sezioneDietro) private var dietro
+    @Environment(\.accessibilityReduceMotion) private var riduci
+
+    private var progetti: [ProgettoApp] { officina.progetti }
+    private var inCostruzione: Bool { progetti.contains { $0.inCostruzione } }
+
+    var body: some View {
+        CorniceScheda(titolo: "App", sottotitolo: sottotitolo, icona: "bacchetta", tinta: tinta, pronto: officina.caricato) {
+            ProveOloVista(sezione: .app, altezza: 260, crea: { prove.crea($0) }) { k, gc, W, H, t, M in
+                prove.disegna(k, &gc, W, H, t, M, datiOlo, piccolo: false)
+            }
+            .corniceOlo(tinta)
+            hud
+            if !esito.isEmpty { riquadroJarvis }
+            crea
+            if let e = officina.errore {
+                Pannello(tinta: tinta) { Text(e).font(.footnote).foregroundStyle(.orange) }
+            }
+            elenco
+        }
+        .task { await officina.aggiorna() }
+        // mentre una costruisce: l'elenco ogni 2 secondi (la percentuale, il passo, Pronta); fermo dietro o senza lavori
+        .task(id: inCostruzione && !dietro) {
+            guard inCostruzione, !dietro else { return }
+            while !Task.isCancelled {
+                try? await Task.sleep(for: .seconds(2))
+                guard !Task.isCancelled else { return }
+                orologio = Date()
+                await officina.aggiorna()
+                if !officina.progetti.contains(where: { $0.inCostruzione }) { return }
+            }
+        }
+        .onDisappear { dettatura.ferma() }
+        .onChange(of: dettatura.testo) { _, nuovo in
+            guard dettatura.attivo else { return }
+            desc = (baseDettatura + " " + nuovo).trimmingCharacters(in: .whitespaces)
+        }
+        .onChange(of: desc) { _, _ in leggiTipo() }
+        .regia("App", stato: testoSchermo, azioni: azioniRegia)
+    }
+
+    private var sottotitolo: String {
+        let on = progetti.filter { $0.online != nil }.count
+        return "\(progetti.count) progetti · \(on) online"
+    }
+
+    // MARK: STATO · IDEE · COSTI
+
+    private var hud: some View {
+        let c = progetti.first(where: { $0.inCostruzione })
+        let n = progetti.first(where: { $0.inAttesa })
+        let pct: Int = c.map({ $0.pctOra(orologio) }) ?? (n != nil ? 0 : 100)
+        let statoGrande: String = c.map({ "\($0.pctOra(orologio))%" }) ?? (n != nil ? "7:00" : "100%")
+        let statoSotto: String = c.map({ "\($0.nome) · \($0.passo)" }) ?? n.map({ "\($0.nome) · stanotte" }) ?? "tutto pronto"
+        return HStack(spacing: 10) {
+            tessera("stato", "STATO", grande: statoGrande, sotto: statoSotto) { IconaStatoHUD(pct: pct, lavora: c != nil, ferma: dietro || riduci) }
+            tessera("idee", "IDEE", grande: "3", sotto: "nuove") { IconaIdeeHUD(ferma: dietro || riduci) }
+            tessera("costi", "COSTI", grande: dollariApp(officina.mese.totale), sotto: meseOggi) { IconaCostiHUD() }
+        }
+    }
+
+    private var meseOggi: String {
+        ["gennaio", "febbraio", "marzo", "aprile", "maggio", "giugno", "luglio", "agosto", "settembre", "ottobre", "novembre", "dicembre"][
+            max(0, min(11, Calendar.current.component(.month, from: Date()) - 1))]
+    }
+
+    private func tessera<Icona: View>(_ k: String, _ titolo: String, grande: String, sotto: String, @ViewBuilder icona: () -> Icona) -> some View {
+        let scelto = hudScelto == k
+        let disegno = icona()
+        return Button { toccaHUD(k) } label: {
+            VStack(alignment: .leading, spacing: 6) {
+                HStack {
+                    Text(titolo).font(.system(size: 9.5, weight: .bold, design: .monospaced)).tracking(2.2).foregroundStyle(tinta)
+                    Spacer(minLength: 4)
+                    disegno.frame(width: 22, height: 22).foregroundStyle(tinta)
+                }
+                Spacer(minLength: 0)
+                Text(grande)
+                    .font(.system(size: 21, weight: .bold, design: .monospaced)).tracking(-0.5)
+                    .foregroundStyle(ColoriHUD.chiaro).shadow(color: tinta.opacity(0.35), radius: 6)
+                    .lineLimit(1).minimumScaleFactor(0.6)
+                Text(sotto.uppercased())
+                    .font(.system(size: 9.5, weight: .medium, design: .monospaced)).tracking(0.6)
+                    .foregroundStyle(OP.c(0.6)).lineLimit(1).truncationMode(.tail)
+            }
+            .padding(.top, 11).padding(.horizontal, 14).padding(.bottom, 12)
+            .frame(maxWidth: .infinity, minHeight: 92, alignment: .leading)
+            .background(LinearGradient(colors: [tinta.opacity(0.08), tinta.opacity(0.012)], startPoint: .top, endPoint: .bottom))
+            .overlay { StaffeHUD(tinta: tinta) }
+            .overlay { ScansioneHUD(colpo: lampi[k] ?? 0, tinta: tinta) }
+            .clipShape(RoundedRectangle(cornerRadius: 14))
+            .overlay(RoundedRectangle(cornerRadius: 14).stroke(scelto ? tinta.opacity(0.7) : Self.bordo, lineWidth: 1))
+            .shadow(color: scelto ? tinta.opacity(0.18) : .clear, radius: 8)
+            .contentShape(RoundedRectangle(cornerRadius: 14))
+        }
+        .buttonStyle(StileStark())
+        .accessibilityLabel("\(titolo): \(grande), \(sotto)")
+        .accessibilityAddTraits(scelto ? .isSelected : [])
+    }
+
+    private func toccaHUD(_ k: String) {
+        Suoni.tocco()
+        lampi[k, default: 0] += 1
+        if hudScelto == k { hudScelto = ""; dice(""); return }
+        hudScelto = k
+        switch k {
+        case "stato": statoJ()
+        case "idee": Task { await ideeJ() }
+        default: costiJ()
+        }
+    }
+
+    /// STATO: cosa si sta costruendo, cosa stanotte, cosa è online (scritto dal codice: gratis).
+    private func statoJ() {
+        let c = progetti.filter({ $0.inCostruzione })
+        let n = progetti.filter({ $0.inAttesa })
+        let on = progetti.filter({ $0.online != nil })
+        let parti = c.map { "\($0.nome) è al \($0.pctOra(orologio))%, pronta fra poco" } + n.map { "\($0.nome) la faccio stanotte, alle 7 è pronta" }
+        let accese = officina.automazioni.filter { $0.accesa }.count
+        dice((parti.isEmpty ? "Niente in costruzione, Sir. " : parti.joined(separator: "; ") + ". ")
+             + "Online: \(on.isEmpty ? "nessuna" : on.map(\.nome).joined(separator: ", ")). Le automazioni accese sono \(accese).", tieniHUD: true)
+    }
+
+    /// IDEE: tre app prese dalle sue giornate (la funzione: modello veloce, una volta al giorno).
+    private func ideeJ() async {
+        dice("Ci penso, Sir…", tieniHUD: true)
+        guard let r = await officina.idee(), !r.idee.isEmpty else {
+            if hudScelto == "idee" { dice("Oggi non mi viene niente di buono, Sir. Riprovi più tardi.", tieniHUD: true) }
+            return
+        }
+        guard hudScelto == "idee" else { return }
+        dice("Tre idee dalle sue giornate, Sir. Ne tocchi una e la scrivo qui sotto.", costo: r.costo > 0 ? dollariApp(r.costo) : "", idee: r.idee, tieniHUD: true)
+    }
+
+    /// COSTI: il conto del mese della sezione.
+    private func costiJ() {
+        let m = officina.mese
+        let nomeMese: String = meseOggi.prefix(1).uppercased() + String(meseOggi.dropFirst())
+        var t = "\(nomeMese): \(dollariApp(m.totale)), Sir. "
+        t += m.create == 0 ? "Nessuna app creata questo mese" : "\(m.create) app create (\(dollariApp(m.costoCreate)))"
+        if m.altro > 0 { t += ", \(m.altro) tra modifiche, voce e domande (\(dollariApp(m.costoAltro)))" }
+        t += "."
+        if let c = m.cara { t += " La più cara: \(c.nome), \(dollariApp(c.costo))." }
+        dice(t, tieniHUD: true)
+    }
+
+    private func dice(_ t: String, costo: String = "", idee nuove: [IdeaApp] = [], tieniHUD: Bool = false) {
+        if !tieniHUD { hudScelto = "" }
+        esito = t
+        esitoCosto = costo
+        idee = nuove
+    }
+
+    // MARK: il riquadro di JARVIS
+
+    private var riquadroJarvis: some View {
+        Pannello(titolo: "JARVIS", tinta: tinta) {
+            (Text(esito).font(.system(size: 14)).foregroundStyle(ColoriHUD.chiaro)
+             + Text(esitoCosto.isEmpty ? "" : " · \(esitoCosto)").font(.system(size: 11, design: .monospaced)).foregroundStyle(Color.tenue))
+                .fixedSize(horizontal: false, vertical: true)
+            if !idee.isEmpty {
+                VStack(spacing: 6) {
+                    ForEach(idee) { i in
+                        Button {
+                            Suoni.tocco()
+                            tipoMano = false
+                            desc = "Un'app per " + i.frase
+                            scrive = true
+                        } label: { rigaIdea(i) }
+                        .buttonStyle(StileStark())
+                    }
+                }
+            }
+        }
+    }
+
+    private func rigaIdea(_ i: IdeaApp) -> some View {
+        HStack(spacing: 10) {
+            SegnoApp(tipo: i.tipo).frame(width: 16, height: 16).foregroundStyle(tinta)
+            VStack(alignment: .leading, spacing: 2) {
+                Text(i.nome).font(.system(size: 14, weight: .semibold)).foregroundStyle(ColoriHUD.chiaro)
+                Text(i.frase.prefix(1).uppercased() + String(i.frase.dropFirst())).font(.system(size: 12)).foregroundStyle(ColoriHUD.chiaro.opacity(0.6))
+                    .multilineTextAlignment(.leading).fixedSize(horizontal: false, vertical: true)
+            }
+            Spacer(minLength: 0)
+        }
+        .padding(.vertical, 9).padding(.horizontal, 12)
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .background(tinta.opacity(0.04))
+        .overlay(alignment: .leading) { Rectangle().fill(tinta).frame(width: 2) }
+        .clipShape(RoundedRectangle(cornerRadius: 10))
+        .overlay(RoundedRectangle(cornerRadius: 10).stroke(Self.bordo, lineWidth: 1))
+        .contentShape(Rectangle())
+    }
+
+    // MARK: CREA
+
+    private static let tipi: [(String, String)] = [("APP", "app"), ("SITO", "sito"), ("NEGOZIO", "negozio"), ("PORTFOLIO", "portfolio"),
+                                                   ("PROGRAMMA", "programma"), ("AUTOMAZIONE", "automazione")]
+
+    private var crea: some View {
+        Pannello(tinta: tinta) {
+            HStack(alignment: .firstTextBaseline) {
+                Text("CREA").font(.system(size: 10, weight: .bold, design: .monospaced)).tracking(2).foregroundStyle(tinta)
+                Spacer()
+                if !tipo.isEmpty {
+                    (Text(tipoMano ? "SCELTO " : "CAPITO ").foregroundStyle(Color.tenue) + Text(tipo).foregroundStyle(ColoriHUD.chiaro))
+                        .font(.system(size: 10, weight: .bold, design: .monospaced)).tracking(2.4)
+                        .shadow(color: tinta.opacity(0.6), radius: 5)
+                }
+            }
+            TextField("Descriva l'app (es. spese di casa con il totale del mese)", text: $desc, axis: .vertical)
+                .lineLimit(2...6)
+                .focused($scrive)
+                .campoRegia("descrizione", testo: $desc)
+                .textFieldStyle(.plain).font(.system(size: 16)).foregroundStyle(.white)
+                .padding(10)
+                .frame(minHeight: 66, alignment: .topLeading)
+                .background(Color.white.opacity(0.06)).clipShape(RoundedRectangle(cornerRadius: 10))
+                .accessibilityLabel("Descrizione della nuova app")
+            HStack(spacing: 7) {
+                ForEach(Self.tipi.indices, id: \.self) { i in
+                    let k = Self.tipi[i].0, nome = Self.tipi[i].1
+                    let acceso = tipo == k
+                    Button { toccaTipo(k) } label: {
+                        SegnoApp(tipo: k).frame(width: 19, height: 19)
+                            .foregroundStyle(acceso ? tinta : tinta.opacity(0.45))
+                            .shadow(color: acceso ? tinta.opacity(0.8) : .clear, radius: 3)
+                            .frame(maxWidth: .infinity).frame(height: 44)
+                            .background(tinta.opacity(acceso ? 0.09 : 0.03))
+                            .clipShape(RoundedRectangle(cornerRadius: 11))
+                            .overlay(RoundedRectangle(cornerRadius: 11).stroke(acceso ? tinta : Self.bordo, lineWidth: 1))
+                            .shadow(color: acceso ? tinta.opacity(0.32) : .clear, radius: 8)
+                            .contentShape(Rectangle())
+                    }
+                    .buttonStyle(StileStark())
+                    .accessibilityLabel(nome)
+                    .accessibilityAddTraits(acceso ? .isSelected : [])
+                }
+            }
+            HStack(spacing: 8) {
+                TastoComando(testo: "Crea", attivo: !lavoro) { Suoni.tocco(); Task { await creaApp(stanotte: false) } }
+                TastoComando(testo: "Detta") { detta() }
+                    .overlay(RoundedRectangle(cornerRadius: 10).stroke(tinta, lineWidth: dettatura.attivo ? 1 : 0))
+                    .shadow(color: dettatura.attivo ? tinta.opacity(0.45) : .clear, radius: 8)
+                    .accessibilityValue(dettatura.attivo ? "in ascolto" : "")
+                TastoComando(testo: "Stanotte", attivo: !lavoro) { Suoni.tocco(); Task { await creaApp(stanotte: true) } }
+            }
+        }
+    }
+
+    private func leggiTipo() {
+        guard !tipoMano else { return }
+        let d = desc.trimmingCharacters(in: .whitespacesAndNewlines)
+        let nuovo = d.count > 3 ? CapisciApp.capisci(d).tipo : ""
+        if nuovo != tipo { withAnimation(.easeOut(duration: 0.15)) { tipo = nuovo } }
+    }
+
+    private func toccaTipo(_ k: String) {
+        Suoni.tocco()
+        if tipoMano && tipo == k { tipoMano = false; tipo = ""; leggiTipo(); return }
+        tipoMano = true
+        withAnimation(.easeOut(duration: 0.15)) { tipo = k }
+    }
+
+    private func detta() {
+        Suoni.tocco()
+        if dettatura.attivo { dettatura.ferma(); Suoni.pronto(); return }
+        baseDettatura = desc
+        tipoMano = false
+        Suoni.ascolto()
+        Task { await dettatura.avvia() }
+    }
+
+    /// CREA e STANOTTE: il tipo, il nome (mai uno già usato), la stima; il lavoro lungo va stanotte.
+    private func creaApp(stanotte: Bool, detta: String? = nil) async {
+        if dettatura.attivo { dettatura.ferma() }
+        let d = (detta ?? desc).trimmingCharacters(in: .whitespacesAndNewlines)
+        guard !d.isEmpty else { scrive = true; dice("Cosa le costruisco, Sir? Me lo descriva qui sopra o lo detti."); return }
+        let c = CapisciApp.capisci(d, scelto: tipoMano ? tipo : "")
+        let ti = c.tipo, costo = "stima \(dollariApp(CapisciApp.costo[ti] ?? 0.08))"
+        guard ti != "AUTOMAZIONE" else {
+            dice("Le automazioni arrivano col loro pezzo, Sir: questa per ora non la posso accendere. La descrizione resta qui.")
+            return
+        }
+        // un nome già usato non si ripete: «Lavori» c'è già → «Sito lavori»
+        let usati = Set(progetti.map { $0.nome.lowercased() } + officina.automazioni.map { $0.nome.lowercased() })
+        var nome = c.nome
+        if usati.contains(nome.lowercased()) {
+            let doppio: String = ti.lowercased() + " " + nome.lowercased()
+            nome = doppio.prefix(1).uppercased() + String(doppio.dropFirst())
+        }
+        let lungo = stanotte || CapisciApp.lungo(d)
+        lavoro = true
+        defer { lavoro = false }
+        guard let p = await officina.crea(descrizione: d, tipo: ti, nome: nome, stanotte: lungo) else {
+            dice("Non raggiungo l'officina, Sir: la descrizione resta qui, riprovi fra poco.")
+            return
+        }
+        desc = ""; tipo = ""; tipoMano = false; scrive = false
+        scelta = p.id
+        if lungo {
+            dice(stanotte ? "Va bene, Sir: ci lavoro stanotte e alle 7 la trova pronta."
+                 : "È un lavoro lungo, Sir: ci lavoro stanotte e alle 7 la trova pronta. Se la vuole subito, tocchi Ora.", costo: costo)
+        } else {
+            orologio = Date()
+            dice("Ci lavoro, Sir: di solito un paio di minuti. Può fare altro, Le dico io quando è pronta.", costo: costo)
+        }
+    }
+
+    // MARK: l'elenco, diviso per tipo
+
+    private static let gruppi: [(String, String)] = [("APP", "APP"), ("SITO", "SITI"), ("NEGOZIO", "NEGOZI"), ("PORTFOLIO", "PORTFOLIO"), ("PROGRAMMA", "PROGRAMMI")]
+
+    private var elenco: some View {
+        VStack(alignment: .leading, spacing: 10) {
+            ForEach(Self.gruppi.indices, id: \.self) { i in
+                let v = progetti.filter { $0.tipo == Self.gruppi[i].0 }
+                if !v.isEmpty {
+                    testaGruppo(Self.gruppi[i].1, v.count)
+                    ForEach(v) { a in riga(a) }
+                }
+            }
+            if !officina.automazioni.isEmpty {
+                testaGruppo("AUTOMAZIONI", officina.automazioni.count)
+                ForEach(officina.automazioni) { a in rigaAutomazione(a) }
+            }
+        }
+    }
+
+    private func testaGruppo(_ nome: String, _ n: Int) -> some View {
+        HStack(spacing: 10) {
+            Text(nome).font(.system(size: 10, weight: .bold, design: .monospaced)).tracking(2.8).foregroundStyle(tinta)
+            LinearGradient(colors: [tinta.opacity(0.5), tinta.opacity(0.04)], startPoint: .leading, endPoint: .trailing).frame(height: 1)
+            Text("\(n)").font(.system(size: 10, weight: .bold, design: .monospaced)).foregroundStyle(OP.c(0.55))
+        }
+        .padding(.top, 8).padding(.horizontal, 2)
+        .accessibilityElement(children: .combine)
+    }
+
+    private func sottoDi(_ a: ProgettoApp) -> String {
+        if a.inAttesa { return "pronta alle 7:00" }
+        if a.inCostruzione { return a.passo }
+        if a.inErrore { return a.passo.isEmpty ? "non finita" : a.passo }
+        if let o = a.online { return o.replacingOccurrences(of: "matteocosta1.github.io/", with: "online · /") }
+        return a.doveScritto
+    }
+
+    private func riga(_ a: ProgettoApp) -> some View {
+        let cantiere = !a.pronta, pct = a.pctOra(orologio)
+        return HStack(spacing: 12) {
+            SegnoApp(tipo: a.tipo).frame(width: 20, height: 20).foregroundStyle(tinta).shadow(color: tinta.opacity(0.6), radius: 3)
+                .frame(width: 42, height: 42)
+                .background(RadialGradient(colors: [tinta.opacity(0.16), tinta.opacity(0.02)], center: UnitPoint(x: 0.5, y: 0.4), startRadius: 0, endRadius: 30))
+                .clipShape(RoundedRectangle(cornerRadius: 11))
+                .overlay(RoundedRectangle(cornerRadius: 11).stroke(tinta.opacity(0.38), style: StrokeStyle(lineWidth: 1, dash: cantiere ? [3, 3] : [])))
+            VStack(alignment: .leading, spacing: 3) {
+                Text(a.nome).font(.system(size: 15, weight: .semibold)).foregroundStyle(.white).lineLimit(1)
+                Text(sottoDi(a).uppercased()).font(.system(size: 10, weight: .medium, design: .monospaced)).tracking(0.8)
+                    .foregroundStyle(Color.tenue).lineLimit(1).truncationMode(.tail)
+            }
+            .frame(maxWidth: .infinity, alignment: .leading)
+            destra(a, pct: pct)
+        }
+        .padding(.vertical, 11).padding(.horizontal, 12)
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .background(LinearGradient(colors: [tinta.opacity(0.06), tinta.opacity(0.015)], startPoint: .leading, endPoint: .trailing))
+        .overlay(alignment: .leading) {
+            if a.online != nil { Capsule().fill(tinta).frame(width: 2).padding(.vertical, 10).shadow(color: tinta, radius: 5) }
+        }
+        .overlay(alignment: .bottom) {
+            if a.inCostruzione {
+                GeometryReader { g in
+                    ZStack(alignment: .leading) {
+                        Rectangle().fill(tinta.opacity(0.12))
+                        Rectangle().fill(tinta).frame(width: g.size.width * CGFloat(pct) / 100).shadow(color: tinta, radius: 5)
+                            .animation(.timingCurve(0.2, 0.7, 0.2, 1, duration: 0.4), value: pct)
+                    }
+                }
+                .frame(height: 2)
+            }
+        }
+        .clipShape(RoundedRectangle(cornerRadius: 14))
+        .overlay(RoundedRectangle(cornerRadius: 14).stroke(a.online != nil ? tinta.opacity(0.42) : Self.bordo, lineWidth: 1))
+        .contentShape(RoundedRectangle(cornerRadius: 14))
+        .onTapGesture { toccaRiga(a) }
+        .accessibilityElement(children: .contain)
+        .accessibilityAddTraits(.isButton)
+        .accessibilityLabel("\(a.nome), \(sottoDi(a))")
+    }
+
+    @ViewBuilder private func destra(_ a: ProgettoApp, pct: Int) -> some View {
+        let etichetta = Font.system(size: 10, weight: .bold, design: .monospaced)
+        if a.inCostruzione {
+            Text("\(pct)%").font(.system(size: 15, weight: .bold, design: .monospaced)).foregroundStyle(ColoriHUD.chiaro)
+                .contentTransition(.numericText(value: Double(pct)))
+        } else if a.inAttesa || a.inErrore {
+            Button { Suoni.tocco(); Task { await oraApp(a) } } label: {
+                Text("ORA").font(etichetta).tracking(1.4).foregroundStyle(tinta)
+                    .padding(.vertical, 5).padding(.horizontal, 12)
+                    .overlay(Capsule().stroke(tinta, lineWidth: 1))
+                    .contentShape(Capsule())
+            }
+            .buttonStyle(StileStark())
+            .disabled(lavoro)
+            .accessibilityLabel("Costruisci ora \(a.nome)")
+        } else if a.online != nil {
+            HStack(spacing: 6) {
+                PuntoVivo(tinta: tinta, fermo: dietro || riduci)
+                Text("ONLINE").font(etichetta).tracking(1.4).foregroundStyle(OP.c(0.7))
+            }
+        } else {
+            Text(a.quando.uppercased()).font(etichetta).tracking(1.4).foregroundStyle(OP.c(0.7))
+        }
+    }
+
+    private func rigaAutomazione(_ a: AutomazioneApp) -> some View {
+        HStack(spacing: 12) {
+            SegnoApp(tipo: "AUTOMAZIONE").frame(width: 20, height: 20).foregroundStyle(tinta)
+                .frame(width: 42, height: 42)
+                .clipShape(RoundedRectangle(cornerRadius: 11))
+                .overlay(RoundedRectangle(cornerRadius: 11).stroke(tinta.opacity(0.38), lineWidth: 1))
+            VStack(alignment: .leading, spacing: 3) {
+                Text(a.nome).font(.system(size: 15, weight: .semibold)).foregroundStyle(.white).lineLimit(1)
+                Text((a.frase + (a.accesa ? "" : " · spenta")).uppercased()).font(.system(size: 10, weight: .medium, design: .monospaced)).tracking(0.8)
+                    .foregroundStyle(Color.tenue).lineLimit(1)
+            }
+            .frame(maxWidth: .infinity, alignment: .leading)
+        }
+        .padding(.vertical, 11).padding(.horizontal, 12)
+        .background(LinearGradient(colors: [tinta.opacity(0.06), tinta.opacity(0.015)], startPoint: .leading, endPoint: .trailing))
+        .clipShape(RoundedRectangle(cornerRadius: 14))
+        .overlay(RoundedRectangle(cornerRadius: 14).stroke(Self.bordo, lineWidth: 1))
+    }
+
+    private func toccaRiga(_ a: ProgettoApp) {
+        Suoni.tocco()
+        scelta = a.id
+        if a.inCostruzione { dice("La sto costruendo, Sir: è al \(a.pctOra(orologio))%. Le dico io quando è pronta."); return }
+        if a.inAttesa { dice("Ci lavoro stanotte, Sir: alle 7 la trova pronta. Se la vuole subito, tocchi Ora."); return }
+        if a.inErrore { dice("Non sono riuscito a finirla, Sir: \(a.passo.isEmpty ? "il file non era completo" : a.passo). Tocchi Ora per riprovare."); return }
+        apri(a)
+    }
+
+    /// L'app pronta, a schermo pieno: arriva col prossimo pezzo (VOCE · MODIFICA · VERSIONI · PUBBLICA · CODICE).
+    private func apri(_ a: ProgettoApp) {
+        dice("\(a.nome) è pronta, Sir. L'app aperta a schermo pieno arriva col prossimo pezzo.")
+    }
+
+    private func oraApp(_ a: ProgettoApp) async {
+        lavoro = true
+        defer { lavoro = false }
+        scelta = a.id
+        if await officina.ora(a.id) {
+            orologio = Date()
+            dice("Allora ci lavoro adesso, Sir. Le dico io quando è pronta.")
+        } else {
+            dice("Non raggiungo l'officina, Sir. Riprovi fra poco.")
+        }
+    }
+
+    // MARK: gli ologrammi
+
+    private var datiOlo: DatiAppOlo {
+        DatiAppOlo(app: progetti, scelta: scelta, ora: orologio,
+                   scegli: { id in scelta = id },
+                   apri: { id in if let a = progetti.first(where: { $0.id == id }), a.pronta { apri(a) } },
+                   costruisciOra: { id in if let a = progetti.first(where: { $0.id == id }) { Task { await oraApp(a) } } })
+    }
+
+    // MARK: la regia (JARVIS vede la pagina e la usa a voce)
+
+    private var testoSchermo: String {
+        let righe = progetti.prefix(15).map { a in
+            "\(a.nome) (\(a.tipo.lowercased()), \(a.inCostruzione ? "in costruzione \(a.pctOra(orologio))%" : a.inAttesa ? "stanotte" : a.inErrore ? "non finita" : a.online != nil ? "online" : "pronta"))"
+        }
+        return Schermo.unisci("App", [righe.isEmpty ? "nessun progetto" : "progetti: " + righe.joined(separator: "; "),
+                                      Schermo.campo("descrizione nel campo CREA (non ancora creata)", desc),
+                                      tipo.isEmpty ? nil : "tipo acceso: \(tipo.lowercased())",
+                                      esito.isEmpty ? nil : "JARVIS a schermo: \(esito)",
+                                      "costi del mese: \(dollariApp(officina.mese.totale))"])
+    }
+
+    private var azioniRegia: [AzioneRegia] {
+        [
+            AzioneRegia("crea", "crea un'app, un sito, un negozio, un portfolio o un programma dalla descrizione", valore: "cosa",
+                        frasi: ["crea *", "creami *", "costruisci *", "costruiscimi *"]) { v in
+                let d = (v["cosa"] ?? "").trimmingCharacters(in: .whitespaces)
+                guard !d.isEmpty else { return .no("manca la descrizione") }
+                tipoMano = false
+                await creaApp(stanotte: false, detta: d)
+                return .fatto(esito, battuta: { esito })
+            },
+            AzioneRegia("stanotte", "crea un progetto lungo da costruire stanotte (pronto alle 7)", valore: "cosa", frasi: ["stanotte *", "fallo stanotte *"]) { v in
+                let d = (v["cosa"] ?? "").trimmingCharacters(in: .whitespaces)
+                guard !d.isEmpty else { return .no("manca la descrizione") }
+                tipoMano = false
+                await creaApp(stanotte: true, detta: d)
+                return .fatto(esito, battuta: { esito })
+            },
+            AzioneRegia("idee", "tre idee di app prese dalle sue giornate", frasi: ["dammi delle idee", "che idee hai", "idee"]) { _ in
+                hudScelto = "idee"
+                await ideeJ()
+                return .fatto(esito + " " + idee.map { "\($0.nome): \($0.frase)" }.joined(separator: "; "))
+            },
+            AzioneRegia("ora", "costruisce subito un progetto di stanotte (o non finito)", valore: "nome", frasi: ["costruisci ora *", "fallo ora *"]) { v in
+                guard let a = Regia.scegli(v["nome"] ?? "", fra: progetti.filter { $0.inAttesa || $0.inErrore }, testo: { $0.nome }) else {
+                    return .no("nessun progetto in attesa con quel nome")
+                }
+                await oraApp(a)
+                return .fatto(esito, battuta: { esito })
+            },
+        ]
+    }
+}
+
+// MARK: - I pezzi dell'HUD
+
+/// Le staffe agli angoli dei riquadri STATO · IDEE · COSTI (in alto a destra e in basso a sinistra, come il mockup).
+private struct StaffeHUD: View {
+    let tinta: Color
+    var body: some View {
+        Canvas { gc, size in
+            var p = Path()
+            let w = size.width, h = size.height, l: CGFloat = 8
+            p.move(to: CGPoint(x: w - 5 - l, y: 4.75)); p.addLine(to: CGPoint(x: w - 4.75, y: 4.75)); p.addLine(to: CGPoint(x: w - 4.75, y: 5 + l))
+            p.move(to: CGPoint(x: 5 + l, y: h - 4.75)); p.addLine(to: CGPoint(x: 4.75, y: h - 4.75)); p.addLine(to: CGPoint(x: 4.75, y: h - 5 - l))
+            gc.stroke(p, with: .color(tinta.opacity(0.85)), lineWidth: 1.5)
+        }
+        .allowsHitTesting(false)
+        .accessibilityHidden(true)
+    }
+}
+
+/// Il lampo del tocco: una banda di luce scende nel riquadro (0,32 s), come `.hud3 button.lampo::after`.
+private struct ScansioneHUD: View {
+    let colpo: Int
+    let tinta: Color
+    @State private var y: CGFloat = -1.1
+    var body: some View {
+        GeometryReader { g in
+            LinearGradient(colors: [.clear, tinta.opacity(0.22), .clear], startPoint: .top, endPoint: .bottom)
+                .frame(height: g.size.height * 0.4)
+                .offset(y: g.size.height * 0.4 * y)
+        }
+        .allowsHitTesting(false)
+        .onChange(of: colpo) { _, _ in
+            var senza = Transaction()
+            senza.disablesAnimations = true
+            withTransaction(senza) { y = -1.1 }
+            withAnimation(.timingCurve(0.2, 0.8, 0.2, 1, duration: 0.32)) { y = 2.6 }
+        }
+        .accessibilityHidden(true)
+    }
+}
+
+/// STATO: l'anello della percentuale e, mentre costruisce, la tacca che gira.
+private struct IconaStatoHUD: View {
+    let pct: Int
+    let lavora: Bool
+    let ferma: Bool
+    var body: some View {
+        ZStack {
+            Circle().stroke(Color.ciano.opacity(0.2), lineWidth: 2).padding(3)
+            Circle().trim(from: 0, to: CGFloat(pct) / 100).stroke(Color.ciano, style: StrokeStyle(lineWidth: 2, lineCap: .round))
+                .rotationEffect(.degrees(-90)).padding(3)
+                .animation(.timingCurve(0.2, 0.8, 0.2, 1, duration: 0.45), value: pct)
+            if lavora {
+                TimelineView(.animation(minimumInterval: nil, paused: ferma)) { t in
+                    Canvas { gc, size in
+                        let k = size.width / 24
+                        var p = Path()
+                        p.move(to: CGPoint(x: 12 * k, y: 1.6 * k)); p.addLine(to: CGPoint(x: 12 * k, y: 4.2 * k))
+                        gc.stroke(p, with: .color(Color.ciano), style: StrokeStyle(lineWidth: 1.6 * k, lineCap: .round))
+                    }
+                    .rotationEffect(.degrees(t.date.timeIntervalSinceReferenceDate.truncatingRemainder(dividingBy: 1.4) / 1.4 * 360))
+                }
+                .transition(.opacity)
+            }
+        }
+        .animation(.easeOut(duration: 0.2), value: lavora)
+    }
+}
+
+/// IDEE: la scintilla che respira (2,4 s) e la piccola accanto.
+private struct IconaIdeeHUD: View {
+    let ferma: Bool
+    var body: some View {
+        TimelineView(.animation(minimumInterval: nil, paused: ferma)) { t in
+            let f = (1 - cos(t.date.timeIntervalSinceReferenceDate.truncatingRemainder(dividingBy: 2.4) / 2.4 * 2 * .pi)) / 2
+            Canvas { gc, size in
+                let k = size.width / 24
+                func p(_ x: CGFloat, _ y: CGFloat) -> CGPoint { CGPoint(x: x * k, y: y * k) }
+                func stella(_ v: [(CGFloat, CGFloat)]) -> Path {
+                    var q = Path(); q.move(to: p(v[0].0, v[0].1)); for (x, y) in v.dropFirst() { q.addLine(to: p(x, y)) }; q.closeSubpath(); return q
+                }
+                let stile = StrokeStyle(lineWidth: 1.6 * k, lineCap: .round, lineJoin: .round)
+                let s = 0.9 + 0.16 * f
+                var g = gc
+                g.translateBy(x: 12 * k, y: 12 * k); g.scaleBy(x: s, y: s); g.translateBy(x: -12 * k, y: -12 * k)
+                g.opacity = 0.55 + 0.45 * f
+                g.stroke(stella([(12, 3.5), (13.9, 8.6), (19, 10.5), (13.9, 12.4), (12, 17.5), (10.1, 12.4), (5, 10.5), (10.1, 8.6)]), with: .foreground, style: stile)
+                var piccola = gc
+                piccola.opacity = 0.7
+                piccola.stroke(stella([(18.5, 16.5), (19.2, 18.3), (21, 19), (19.2, 19.7), (18.5, 21.5), (17.8, 19.7), (16, 19), (17.8, 18.3)]), with: .foreground, style: stile)
+            }
+        }
+    }
+}
+
+/// COSTI: la base e quattro barre.
+private struct IconaCostiHUD: View {
+    var body: some View {
+        Canvas { gc, size in
+            let k = size.width / 24
+            let stile = StrokeStyle(lineWidth: 1.6 * k, lineCap: .round)
+            var base = Path(); base.move(to: CGPoint(x: 4 * k, y: 19.5 * k)); base.addLine(to: CGPoint(x: 20 * k, y: 19.5 * k))
+            var tenue = gc
+            tenue.opacity = 0.35
+            tenue.stroke(base, with: .foreground, style: stile)
+            var barre = Path()
+            for (x, h) in [(7.0, 5.0), (11, 8), (15, 3), (19, 10)] as [(CGFloat, CGFloat)] {
+                barre.move(to: CGPoint(x: x * k, y: 19.5 * k)); barre.addLine(to: CGPoint(x: x * k, y: (19.5 - h) * k))
+            }
+            gc.stroke(barre, with: .foreground, style: stile)
+        }
+    }
+}
+
+/// Il punto che respira delle app online (1,6 s).
+private struct PuntoVivo: View {
+    let tinta: Color
+    let fermo: Bool
+    var body: some View {
+        TimelineView(.animation(minimumInterval: nil, paused: fermo)) { t in
+            let f = (1 + cos(t.date.timeIntervalSinceReferenceDate.truncatingRemainder(dividingBy: 1.6) / 1.6 * 2 * .pi)) / 2
+            Circle().fill(tinta).frame(width: 6, height: 6).shadow(color: tinta, radius: 4).opacity(0.35 + 0.65 * f)
+        }
+        .frame(width: 6, height: 6)
+    }
+}
