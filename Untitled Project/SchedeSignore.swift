@@ -176,6 +176,8 @@ struct TestataScheda: View {
                     IconaVinile().frame(width: 17, height: 17).foregroundStyle(tinta)
                 } else if icona == "bacchetta" {            // 15.0 (10), APP: la bacchetta del mockup
                     IconaBacchetta().frame(width: 17, height: 17).foregroundStyle(tinta)
+                } else if icona.hasPrefix("segno:") {       // 15.0 (11), l'app aperta: il segno del suo tipo
+                    SegnoApp(tipo: String(icona.dropFirst(6))).frame(width: 17, height: 17).foregroundStyle(tinta)
                 } else if icona == "studio" {               // 7 nov: il caricamento di Studio e Social con le loro icone del dock
                     IconaStudio(pieno: true).frame(width: 17, height: 17).foregroundStyle(tinta)
                 } else if icona == "social" {

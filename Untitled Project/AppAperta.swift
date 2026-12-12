@@ -1,0 +1,633 @@
+import Foundation
+import SwiftUI
+import UIKit
+import WebKit
+
+// MARK: - APP · L'APP APERTA (15.0 (11), 12 dic 2026, pezzo 3) — `#appF` del mockup MARK XV / «JARVIS App»
+// A schermo pieno sopra la sezione: la riga in alto come tutte le sezioni (anello col segno del tipo, nome, «tipo · vN · kit jarvis»,
+// «Chiudi»), la pagina vera che si usa con le dita (i dati li salva JARVIS: jarvis_app_dati), in basso i cinque tasti VOCE · MODIFICA ·
+// VERSIONI · PUBBLICA · CODICE; ognuno apre il foglio dal basso col velo (`.giu`, `.velo-a`).
+// La pagina gira in una WKWebView chiusa: niente rete (Content-Security-Policy, solo immagini), niente salvataggi del browser; i dati
+// entrano come window.JARVIS_DATI e tornano con parent.postMessage({ app, dati }) → il ponte «jarvisApp» → la funzione jarvis-app.
+
+/// Una versione di un progetto (jarvis_app_versioni).
+nonisolated struct VersioneApp: Identifiable, Equatable {
+    var id: Int { numero }
+    let numero: Int
+    let nota: String
+}
+
+extension OfficinaApp {
+    /// La versione in uso e i dati (gratis).
+    func leggi(_ id: String) async -> (progetto: ProgettoApp, codice: String, dati: String)? {
+        guard let o = await chiamaApp(["azione": "leggi", "id": id]), let a = o["app"] as? [String: Any] else { return nil }
+        let dati = o["dati"].flatMap { try? JSONSerialization.data(withJSONObject: $0) }.flatMap { String(data: $0, encoding: .utf8) } ?? "{}"
+        return (ProgettoApp(a), o["codice"] as? String ?? "", dati)
+    }
+
+    /// I dati toccati con le dita (gratis).
+    func salvaDati(_ id: String, json: String) async -> Bool {
+        guard let d = json.data(using: .utf8), let dati = try? JSONSerialization.jsonObject(with: d) as? [String: Any] else { return false }
+        return await chiamaApp(["azione": "salva_dati", "id": id, "dati": dati])?["ok"] as? Bool ?? false
+    }
+
+    /// VOCE: la frase detta → la risposta di JARVIS e, se sono cambiati, i dati nuovi (JSON).
+    func voce(_ id: String, frase: String) async -> (risposta: String, dati: String?, costo: Double)? {
+        guard let o = await chiamaApp(["azione": "voce", "id": id, "frase": frase], attesa: 60) else { return nil }
+        if let e = o["errore"] as? String { return ("Non ci sono riuscito, Sir: \(e).", nil, 0) }
+        let dati = (o["dati"] as? [String: Any]).flatMap { try? JSONSerialization.data(withJSONObject: $0) }.flatMap { String(data: $0, encoding: .utf8) }
+        let costo = (o["costo"] as? NSNumber)?.doubleValue ?? 0
+        segnaSpesa(costo)
+        return (o["risposta"] as? String ?? "Fatto, Sir.", dati, costo)
+    }
+
+    /// MODIFICA: la versione nuova (o l'errore, col costo comunque speso).
+    func modifica(_ id: String, richiesta: String) async -> (versione: Int?, testo: String, costo: Double)? {
+        guard let o = await chiamaApp(["azione": "modifica", "id": id, "richiesta": richiesta], attesa: 170) else { return nil }
+        let costo = (o["costo"] as? NSNumber)?.doubleValue ?? 0
+        segnaSpesa(costo)
+        if let e = o["errore"] as? String { return (nil, e, costo) }
+        return ((o["versione"] as? NSNumber)?.intValue, o["fatto"] as? String ?? "fatto", costo)
+    }
+
+    func versioni(_ id: String) async -> [VersioneApp] {
+        let lista = await chiamaApp(["azione": "versioni", "id": id])?["versioni"] as? [[String: Any]] ?? []
+        return lista.compactMap { d in (d["numero"] as? NSNumber).map { VersioneApp(numero: $0.intValue, nota: d["nota"] as? String ?? "") } }
+    }
+
+    func torna(_ id: String, numero: Int) async -> Bool {
+        (await chiamaApp(["azione": "torna", "id": id, "numero": numero])?["versione"] as? NSNumber) != nil
+    }
+
+    /// PUBBLICA: l'indirizzo online o l'errore.
+    func pubblica(_ id: String) async -> (online: String?, errore: String?) {
+        guard let o = await chiamaApp(["azione": "pubblica", "id": id], attesa: 60) else { return (nil, "non raggiungo l'officina") }
+        if let on = o["online"] as? String { return (on, nil) }
+        return (nil, o["errore"] as? String ?? "non è andata")
+    }
+}
+
+// MARK: - La pagina (WKWebView chiusa, col ponte dei dati)
+
+struct PaginaApp: UIViewRepresentable {
+    let html: String
+    /// Cambia: la pagina si ricarica (dati nuovi dalla voce, versione nuova).
+    let giro: Int
+    let suDati: (String) -> Void
+
+    func makeCoordinator() -> Coordinatore { Coordinatore(suDati: suDati) }
+
+    func makeUIView(context: Context) -> WKWebView {
+        let conf = WKWebViewConfiguration()
+        conf.websiteDataStore = .nonPersistent()                     // niente localStorage né cookie che restano
+        conf.userContentController.add(PonteApp(context.coordinator), name: "jarvisApp")
+        let w = WKWebView(frame: .zero, configuration: conf)
+        w.isOpaque = false
+        w.backgroundColor = UIColor(red: 3 / 255, green: 8 / 255, blue: 12 / 255, alpha: 1)
+        w.scrollView.backgroundColor = w.backgroundColor
+        w.navigationDelegate = context.coordinator
+        context.coordinator.giro = giro
+        w.loadHTMLString(html, baseURL: nil)
+        return w
+    }
+
+    func updateUIView(_ w: WKWebView, context: Context) {
+        context.coordinator.suDati = suDati
+        guard context.coordinator.giro != giro else { return }
+        context.coordinator.giro = giro
+        w.loadHTMLString(html, baseURL: nil)
+    }
+
+    static func dismantleUIView(_ w: WKWebView, coordinator: Coordinatore) {
+        w.configuration.userContentController.removeScriptMessageHandler(forName: "jarvisApp")
+        w.navigationDelegate = nil
+    }
+
+    final class Coordinatore: NSObject, WKNavigationDelegate {
+        var suDati: (String) -> Void
+        var giro = -1
+        init(suDati: @escaping (String) -> Void) { self.suDati = suDati }
+
+        func ricevi(_ m: WKScriptMessage) {
+            guard let s = m.body as? String, s.count <= 512_000 else { return }
+            suDati(s)
+        }
+
+        /// Dentro la pagina tutto (le ancore, i suoi tasti); un link verso fuori si apre in Safari e la pagina resta.
+        func webView(_ webView: WKWebView, decidePolicyFor navigationAction: WKNavigationAction) async -> WKNavigationActionPolicy {
+            guard navigationAction.navigationType == .linkActivated, let url = navigationAction.request.url,
+                  let schema = url.scheme?.lowercased(), ["http", "https", "mailto", "tel"].contains(schema) else { return .allow }
+            _ = await UIApplication.shared.open(url)
+            return .cancel
+        }
+    }
+
+    /// La pagina pronta: il permesso di sicurezza (niente rete), l'app e i dati, il ponte; poi il file dell'app com'è.
+    static func prepara(_ codice: String, id: String, dati: String) -> String {
+        func js(_ s: String) -> String {
+            let d = (try? JSONSerialization.data(withJSONObject: [s], options: [.fragmentsAllowed])).flatMap { String(data: $0, encoding: .utf8) } ?? "[\"\"]"
+            return String(d.dropFirst().dropLast()).replacingOccurrences(of: "</", with: "<\\/")
+        }
+        let testa = """
+        <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data: blob: https:; media-src data: blob: https:; font-src data:; connect-src 'none'; form-action 'none'">
+        <script>window.JARVIS_APP=\(js(id));window.JARVIS_DATI=\(dati.replacingOccurrences(of: "</", with: "<\\/"));
+        window.addEventListener("message",function(e){var m=e.data;if(m&&typeof m==="object"&&m.app===window.JARVIS_APP&&m.dati&&typeof m.dati==="object"){try{window.webkit.messageHandlers.jarvisApp.postMessage(JSON.stringify(m.dati))}catch(x){}}});</script>
+        """
+        if let r = codice.range(of: "<head>", options: .caseInsensitive) {
+            var c = codice
+            c.insert(contentsOf: testa, at: r.upperBound)
+            return c
+        }
+        if let r = codice.range(of: #"<html[^>]*>"#, options: [.regularExpression, .caseInsensitive]) {
+            var c = codice
+            c.insert(contentsOf: "<head>" + testa + "</head>", at: r.upperBound)
+            return c
+        }
+        return testa + codice
+    }
+
+    /// Un programma (Python): il codice in una pagina coi colori di JARVIS, come il mockup; AVVIA arriva col suo pezzo.
+    static func programma(_ codice: String, nome: String) -> String {
+        func esc(_ s: String) -> String { s.replacingOccurrences(of: "&", with: "&amp;").replacingOccurrences(of: "<", with: "&lt;").replacingOccurrences(of: ">", with: "&gt;") }
+        return """
+        <!doctype html><html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+        <style>*{box-sizing:border-box}body{margin:0;background:#03080c;color:#e6f4f8;font:15px/1.45 -apple-system,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+        header{display:flex;justify-content:space-between;align-items:baseline;padding:14px 16px 10px}header b{font:700 1.05em ui-monospace,Menlo,monospace;letter-spacing:3px;color:#4fe3ff}
+        header span{font:.8em ui-monospace,Menlo,monospace;color:rgba(143,240,255,.62)}main{padding:0 16px 20px;display:grid;gap:10px}
+        pre{margin:0;font:12px/1.55 ui-monospace,Menlo,monospace;white-space:pre-wrap;word-break:break-word;color:#e6f4f8}
+        button{font:700 .74em ui-monospace,Menlo,monospace;letter-spacing:1.3px;color:#4fe3ff;background:none;border:1px solid #4fe3ff;border-radius:10px;padding:10px 12px;min-height:40px;opacity:.45}
+        .log{border:1px solid rgba(79,227,255,.25);border-radius:12px;padding:12px;min-height:120px;font:12px/1.7 ui-monospace,Menlo,monospace;color:#4fe3ff;white-space:pre-wrap}</style></head>
+        <body><header><b>\(esc(nome.uppercased()))</b><span>Python</span></header><main><pre>\(esc(codice))</pre><button disabled>AVVIA</button>
+        <div class="log">AVVIA arriva col suo pezzo: il programma girerà su GitHub e si avvierà da qui.</div></main></body></html>
+        """
+    }
+}
+
+/// Il ponte non trattiene il coordinatore (niente cicli: la pagina si chiude davvero).
+private final class PonteApp: NSObject, WKScriptMessageHandler {
+    weak var c: PaginaApp.Coordinatore?
+    init(_ c: PaginaApp.Coordinatore) { self.c = c }
+    func userContentController(_ u: WKUserContentController, didReceive m: WKScriptMessage) { c?.ricevi(m) }
+}
+
+// MARK: - L'app aperta
+
+struct AppAperta: View {
+    let chiudi: () -> Void
+    private let tinta = Color.ciano
+    private static let bordo = Color.ciano.opacity(0.22)
+
+    @ObservedObject private var officina = OfficinaApp.condivisa
+    @StateObject private var dettatura = Wiretap()
+    @State private var app: ProgettoApp
+    @State private var html: String?
+    @State private var codice = ""
+    @State private var datiJSON = "{}"
+    @State private var giro = 0
+    @State private var errore: String?
+    @State private var daSalvare: String?
+    // il foglio dal basso
+    @State private var foglio: String?               // voce, modifica, versioni, pubblica, codice
+    @State private var lavora = false
+    @State private var testoFoglio = ""              // la frase di JARVIS nel foglio
+    @State private var costoFoglio = ""
+    @State private var richiesta = ""
+    @State private var versioni: [VersioneApp] = []
+    @State private var chiedePubblica = false
+    @State private var sente = false                 // VOCE: in ascolto
+    @State private var detto = ""
+    @FocusState private var scrive: Bool
+    @Environment(\.accessibilityReduceMotion) private var riduci
+
+    init(progetto: ProgettoApp, chiudi: @escaping () -> Void) {
+        self.chiudi = chiudi
+        _app = State(initialValue: progetto)
+    }
+
+    var body: some View {
+        ZStack(alignment: .bottom) {
+            SfondoSezione(tinta: tinta)
+            VStack(spacing: 0) {
+                BarraSezione(testata: DatiTestata(titolo: app.nome, sottotitolo: sottotitolo, icona: "segno:\(app.tipo)", tinta: tinta),
+                             tinta: tinta, chiudi: { Suoni.tocco(); dettatura.ferma(); chiudi() })
+                pagina
+                    .padding(.horizontal, 12)
+                    .padding(.top, 8)
+                dock
+            }
+            if foglio != nil {
+                Color.black.opacity(0.35).ignoresSafeArea()
+                    .onTapGesture { if !lavora { chiudiFoglio() } }
+                    .transition(.opacity)
+                vistaFoglio
+                    .transition(.move(edge: .bottom))
+            }
+        }
+        .animation(.timingCurve(0.2, 0.8, 0.2, 1, duration: 0.3), value: foglio)
+        .task { await carica() }
+        // i dati toccati con le dita: si salvano 0,8 s dopo l'ultimo tocco (uno solo, il più recente)
+        .task(id: daSalvare) {
+            guard let json = daSalvare else { return }
+            try? await Task.sleep(for: .milliseconds(800))
+            guard !Task.isCancelled, json == daSalvare else { return }
+            datiJSON = json
+            _ = await officina.salvaDati(app.id, json: json)
+        }
+        // VOCE: la frase finisce quando lui si ferma (1,4 s senza parole nuove), o al tocco sull'onda
+        .task(id: sente ? detto : "") {
+            guard sente, !detto.isEmpty else { return }
+            try? await Task.sleep(for: .milliseconds(1400))
+            guard !Task.isCancelled, sente else { return }
+            // a parte: mandaVoce spegne l'ascolto, che cambia l'id di questo compito e lo cancellerebbe a metà chiamata
+            Task { await mandaVoce() }
+        }
+        .onChange(of: dettatura.testo) { _, nuovo in if sente { detto = nuovo } }
+        .onDisappear { dettatura.ferma() }
+    }
+
+    private var sottotitolo: String { "\(app.tipo.lowercased()) · v\(max(1, app.versione))\(app.kit ? " · kit jarvis" : "")" }
+
+    @ViewBuilder private var pagina: some View {
+        Group {
+            if let html {
+                PaginaApp(html: html, giro: giro) { json in daSalvare = json }
+            } else if let errore {
+                VStack {
+                    Text(errore).font(.footnote).foregroundStyle(.orange).padding(16)
+                    Spacer()
+                }
+            } else {
+                CaricamentoHUD(titolo: app.nome, tinta: tinta).padding(.top, 80).frame(maxHeight: .infinity, alignment: .top)
+            }
+        }
+        .frame(maxWidth: .infinity, maxHeight: .infinity)
+        .background(Color(red: 3 / 255, green: 8 / 255, blue: 12 / 255))
+        .clipShape(RoundedRectangle(cornerRadius: 16))
+        .overlay(RoundedRectangle(cornerRadius: 16).stroke(Self.bordo, lineWidth: 1))
+    }
+
+    private func carica() async {
+        guard let l = await officina.leggi(app.id) else { errore = "Non raggiungo l'officina, Sir."; return }
+        app = l.progetto
+        codice = l.codice
+        datiJSON = l.dati
+        prepara()
+    }
+
+    private func prepara() {
+        guard !codice.isEmpty else { errore = "L'app non ha ancora una versione, Sir."; return }
+        html = app.tipo == "PROGRAMMA" ? PaginaApp.programma(codice, nome: app.nome) : PaginaApp.prepara(codice, id: app.id, dati: datiJSON)
+        giro += 1
+    }
+
+    // MARK: il dock
+
+    private var dock: some View {
+        HStack(spacing: 6) {
+            tastoDock("voce", "VOCE") { IconaDock.mic() }
+            tastoDock("modifica", "MODIFICA") { IconaDock.matita() }
+            tastoDock("versioni", "VERSIONI") { IconaDock.ore() }
+            tastoDock("pubblica", "PUBBLICA") { IconaDock.globo() }
+            tastoDock("codice", "CODICE") { IconaDock.codice() }
+        }
+        .padding(.top, 10).padding(.horizontal, 12).padding(.bottom, 10)
+    }
+
+    private func tastoDock(_ k: String, _ testo: String, disegno: () -> Path) -> some View {
+        let forma = disegno()
+        return Button { toccaDock(k) } label: {
+            VStack(spacing: 4) {
+                Canvas { gc, size in
+                    let s = min(size.width, size.height) / 24
+                    gc.scaleBy(x: s, y: s)
+                    gc.stroke(forma, with: .color(tinta), style: StrokeStyle(lineWidth: 1.6, lineCap: .round, lineJoin: .round))
+                }
+                .frame(width: 20, height: 20)
+                Text(testo).font(.system(size: 8.5, weight: .semibold, design: .monospaced)).tracking(1).foregroundStyle(tinta).lineLimit(1).minimumScaleFactor(0.7)
+            }
+            .frame(maxWidth: .infinity, minHeight: 52)
+            .background(tinta.opacity(0.05))
+            .clipShape(RoundedRectangle(cornerRadius: 12))
+            .overlay(RoundedRectangle(cornerRadius: 12).stroke(Self.bordo, lineWidth: 1))
+            .contentShape(RoundedRectangle(cornerRadius: 12))
+        }
+        .buttonStyle(StileStark())
+        .accessibilityLabel(testo.capitalized)
+        .disabled(html == nil)
+    }
+
+    private func toccaDock(_ k: String) {
+        Suoni.tocco()
+        guard !lavora else { return }
+        testoFoglio = ""; costoFoglio = ""; chiedePubblica = false
+        switch k {
+        case "voce":
+            guard app.kit || app.tipo == "NEGOZIO" else {
+                testoFoglio = "Questa è una pagina da leggere, Sir: non ha dati da segnare."
+                foglio = k
+                return
+            }
+            foglio = k
+            detto = ""
+            sente = true
+            Suoni.ascolto()
+            Task { await dettatura.avvia() }
+        case "modifica":
+            richiesta = ""
+            foglio = k
+            scrive = true
+        case "versioni":
+            versioni = []
+            foglio = k
+            Task { versioni = await officina.versioni(app.id) }
+        case "pubblica":
+            if app.tipo == "PROGRAMMA" { testoFoglio = "Un programma non va online, Sir: gira su GitHub e lo avvia da qui." }
+            else if app.tipo == "NEGOZIO" { testoFoglio = "Un negozio non può andare su GitHub Pages, Sir: le regole di GitHub non lo permettono. Va su Shopify, il pezzo che faremo più avanti." }
+            else if app.online != nil, app.pubblicataVersione == app.versione { testoFoglio = "" }
+            else {
+                chiedePubblica = true
+                testoFoglio = app.online == nil ? "La metto online su GitHub Pages, gratis: la vedrà chiunque abbia il link. Procedo?"
+                    : "Online c'è la versione \(app.pubblicataVersione ?? 1), qui è la \(max(1, app.versione)). Aggiorno quella online?"
+            }
+            foglio = k
+        default:
+            foglio = k
+        }
+    }
+
+    private func chiudiFoglio() {
+        if sente { sente = false; dettatura.ferma() }
+        scrive = false
+        foglio = nil
+    }
+
+    // MARK: il foglio dal basso
+
+    private var vistaFoglio: some View {
+        VStack(alignment: .leading, spacing: 12) {
+            switch foglio ?? "" {
+            case "voce": foglioVoce
+            case "modifica": foglioModifica
+            case "versioni": foglioVersioni
+            case "pubblica": foglioPubblica
+            default: foglioCodice
+            }
+        }
+        .padding(.top, 16).padding(.horizontal, 18).padding(.bottom, 20)
+        .frame(maxWidth: .infinity, alignment: .leading)
+        // il foglio arriva fino al bordo dello schermo (sotto la barra di iOS), il contenuto resta sopra
+        .background {
+            UnevenRoundedRectangle(topLeadingRadius: 22, topTrailingRadius: 22)
+                .fill(Color(red: 6 / 255, green: 14 / 255, blue: 18 / 255).opacity(0.98))
+                .overlay(alignment: .top) { Rectangle().fill(tinta.opacity(0.35)).frame(height: 1).padding(.horizontal, 22) }
+                .shadow(color: .black.opacity(0.5), radius: 20, y: -10)
+                .ignoresSafeArea(edges: .bottom)
+        }
+    }
+
+    private func titoloFoglio(_ t: String) -> some View {
+        Text(t).font(.system(size: 11, weight: .bold, design: .monospaced)).tracking(2.4).foregroundStyle(tinta)
+    }
+
+    private func fraseJarvis(_ t: String, costo: String = "") -> some View {
+        (Text("JARVIS: «\(t)»").font(.system(size: 14)).foregroundStyle(ColoriHUD.chiaro)
+         + Text(costo.isEmpty ? "" : " · \(costo)").font(.system(size: 11, design: .monospaced)).foregroundStyle(Color.tenue))
+            .fixedSize(horizontal: false, vertical: true)
+    }
+
+    private var etichettaVoce: String {
+        if sente { return "LA ASCOLTO" }
+        if lavora { return "CI PENSO" }
+        return costoFoglio.isEmpty ? "JARVIS" : "JARVIS · " + costoFoglio
+    }
+
+    // VOCE: l'onda che ascolta, la frase, poi la risposta di JARVIS
+    @ViewBuilder private var foglioVoce: some View {
+        if !testoFoglio.isEmpty && !sente && !lavora && costoFoglio.isEmpty && detto.isEmpty {
+            titoloFoglio("VOCE")
+            Text(testoFoglio).font(.system(size: 14)).foregroundStyle(ColoriHUD.chiaro)
+        } else {
+            VStack(spacing: 10) {
+                Button { if sente, !detto.isEmpty { Task { await mandaVoce() } } } label: {
+                    IconaDock.vista(IconaDock.mic(), tinta: tinta, lato: 24)
+                        .frame(width: 62, height: 62)
+                        .overlay(Circle().stroke(tinta, lineWidth: 1.5))
+                        .modifier(PulsaAscolto(acceso: sente && !riduci, tinta: tinta))
+                }
+                .buttonStyle(StileStark())
+                .accessibilityLabel(sente ? "Manda la frase" : "Ascolto finito")
+                Text(etichettaVoce)
+                    .font(.system(size: 10, weight: .bold, design: .monospaced)).tracking(2.4).foregroundStyle(tinta)
+                Text(sente || lavora ? (detto.isEmpty ? "" : "«\(detto)»") : testoFoglio)
+                    .font(.system(size: 15, weight: .medium)).foregroundStyle(ColoriHUD.chiaro)
+                    .multilineTextAlignment(.center).frame(minHeight: 42).fixedSize(horizontal: false, vertical: true)
+            }
+            .frame(maxWidth: .infinity)
+            .padding(.vertical, 4)
+        }
+    }
+
+    private func mandaVoce() async {
+        guard sente else { return }
+        sente = false
+        dettatura.ferma()
+        let frase = detto.trimmingCharacters(in: .whitespacesAndNewlines)
+        guard !frase.isEmpty else { chiudiFoglio(); return }
+        lavora = true
+        let r = await officina.voce(app.id, frase: frase)
+        lavora = false
+        guard foglio == "voce" else { return }
+        guard let r else { testoFoglio = "Non raggiungo l'officina, Sir. Riprovi fra poco."; return }
+        testoFoglio = r.risposta
+        costoFoglio = dollariApp(r.costo)
+        if let nuovi = r.dati {
+            datiJSON = nuovi
+            prepara()
+        }
+        try? await Task.sleep(for: .milliseconds(2600))
+        if foglio == "voce", !sente { chiudiFoglio() }
+    }
+
+    // MODIFICA: cosa cambiare, Applica, «Fatto: … È la versione N.»
+    @ViewBuilder private var foglioModifica: some View {
+        titoloFoglio("MODIFICA")
+        if lavora || !testoFoglio.isEmpty {
+            fraseJarvis(lavora ? "Ci lavoro, Sir." : testoFoglio, costo: costoFoglio)
+        } else {
+            TextField("Es. fondo chiaro, tasti rossi, testi più grandi", text: $richiesta, axis: .vertical)
+                .lineLimit(2...5)
+                .focused($scrive)
+                .textFieldStyle(.plain).font(.system(size: 16)).foregroundStyle(.white)
+                .padding(10).frame(minHeight: 66, alignment: .topLeading)
+                .background(Color.white.opacity(0.06)).clipShape(RoundedRectangle(cornerRadius: 10))
+                .accessibilityLabel("Cosa cambio")
+            HStack(spacing: 8) {
+                TastoComando(testo: "Annulla") { Suoni.tocco(); chiudiFoglio() }
+                TastoComando(testo: "Applica") { Suoni.tocco(); Task { await applica() } }
+            }
+        }
+    }
+
+    private func applica() async {
+        let t = richiesta.trimmingCharacters(in: .whitespacesAndNewlines)
+        guard !t.isEmpty else { scrive = true; return }
+        scrive = false
+        lavora = true
+        let r = await officina.modifica(app.id, richiesta: t)
+        lavora = false
+        guard let r else { testoFoglio = "Non raggiungo l'officina, Sir: la modifica non è partita."; return }
+        costoFoglio = r.costo > 0 ? dollariApp(r.costo) : ""
+        guard let v = r.versione else { testoFoglio = "Non ci sono riuscito, Sir: \(r.testo)."; return }
+        testoFoglio = "Fatto: \(r.testo). È la versione \(v)."
+        await carica()
+        await officina.aggiorna()
+        try? await Task.sleep(for: .milliseconds(1800))
+        if foglio == "modifica" { chiudiFoglio() }
+    }
+
+    // VERSIONI: dalla più nuova; QUESTA o TORNA
+    @ViewBuilder private var foglioVersioni: some View {
+        titoloFoglio("VERSIONI")
+        if versioni.isEmpty {
+            Text("…").font(.system(size: 13, design: .monospaced)).foregroundStyle(Color.tenue)
+        } else {
+            ScrollView {
+                VStack(spacing: 0) {
+                    ForEach(versioni) { v in
+                        HStack(spacing: 10) {
+                            Text("v\(v.numero)").font(.system(size: 13, weight: .medium, design: .monospaced)).foregroundStyle(ColoriHUD.chiaro)
+                            Text(v.nota).font(.system(size: 11)).foregroundStyle(Color.tenue).lineLimit(1)
+                            Spacer(minLength: 6)
+                            if v.numero == app.versione {
+                                Text("QUESTA").font(.system(size: 10, weight: .bold, design: .monospaced)).tracking(1.4).foregroundStyle(tinta)
+                            } else {
+                                Button { Suoni.tocco(); Task { await torna(v.numero) } } label: {
+                                    Text("TORNA").font(.system(size: 10, weight: .bold, design: .monospaced)).tracking(1.4).foregroundStyle(tinta)
+                                        .frame(minWidth: 52, minHeight: 30).padding(.horizontal, 12)
+                                        .overlay(Capsule().stroke(tinta, lineWidth: 1)).contentShape(Capsule())
+                                }
+                                .buttonStyle(StileStark())
+                                .disabled(lavora)
+                            }
+                        }
+                        .padding(.vertical, 8)
+                        .overlay(alignment: .bottom) { Rectangle().fill(tinta.opacity(0.1)).frame(height: 1) }
+                    }
+                }
+            }
+            .frame(maxHeight: 300)
+        }
+    }
+
+    private func torna(_ numero: Int) async {
+        lavora = true
+        let ok = await officina.torna(app.id, numero: numero)
+        lavora = false
+        guard ok else { return }
+        await carica()
+        await officina.aggiorna()
+        chiudiFoglio()
+    }
+
+    // PUBBLICA: GitHub Pages (gratis), col sì
+    @ViewBuilder private var foglioPubblica: some View {
+        titoloFoglio("PUBBLICA")
+        if let on = app.online, !chiedePubblica, !lavora, testoFoglio.isEmpty {
+            (Text("Online: ").font(.system(size: 14)).foregroundStyle(ColoriHUD.chiaro) + Text(on).font(.system(size: 14)).foregroundStyle(tinta))
+                .textSelection(.enabled)
+            if let url = URL(string: "https://\(on)/") {
+                TastoComando(testo: "Apri") { Suoni.tocco(); UIApplication.shared.open(url) }
+            }
+        } else {
+            fraseJarvis(lavora ? "La pubblico, Sir." : testoFoglio)
+            if chiedePubblica && !lavora {
+                HStack(spacing: 8) {
+                    TastoComando(testo: "No") { Suoni.tocco(); chiudiFoglio() }
+                    TastoComando(testo: "Sì") { Suoni.tocco(); Task { await pubblica() } }
+                }
+            }
+        }
+    }
+
+    private func pubblica() async {
+        chiedePubblica = false
+        lavora = true
+        let r = await officina.pubblica(app.id)
+        lavora = false
+        if let on = r.online {
+            app.online = on
+            app.pubblicataVersione = app.versione
+            testoFoglio = ""
+            await officina.aggiorna()
+        } else {
+            testoFoglio = "Non l'ho pubblicata, Sir: \(r.errore ?? "non è andata")."
+        }
+    }
+
+    // CODICE: i primi 1.600 caratteri, come il mockup
+    @ViewBuilder private var foglioCodice: some View {
+        titoloFoglio("CODICE · \(app.lingua.uppercased())")
+        ScrollView {
+            Text(codice.count > 1600 ? String(codice.prefix(1600)) + "\n…" : codice)
+                .font(.system(size: 10.5, design: .monospaced)).foregroundStyle(ColoriHUD.chiaro.opacity(0.85))
+                .lineSpacing(3)
+                .frame(maxWidth: .infinity, alignment: .leading)
+                .textSelection(.enabled)
+        }
+        .frame(maxHeight: 300)
+    }
+}
+
+/// L'onda di VOCE che pulsa mentre ascolta (1 s), come `.ascolto.sente .onda`.
+private struct PulsaAscolto: ViewModifier {
+    let acceso: Bool
+    let tinta: Color
+    func body(content: Content) -> some View {
+        TimelineView(.animation(minimumInterval: nil, paused: !acceso)) { t in
+            let f = acceso ? (1 - cos(t.date.timeIntervalSinceReferenceDate.truncatingRemainder(dividingBy: 1) * 2 * .pi)) / 2 : 0
+            content
+                .background(Circle().stroke(tinta.opacity(0.08), lineWidth: 10 * f).padding(-5 * f))
+                .shadow(color: tinta.opacity(0.35 + 0.15 * f), radius: 12 + 3 * f)
+        }
+    }
+}
+
+/// Le icone del dock (SVG 24×24 del mockup, `SV`).
+enum IconaDock {
+    static func mic() -> Path {
+        var p = Path()
+        p.addRoundedRect(in: CGRect(x: 9, y: 3, width: 6, height: 11), cornerSize: CGSize(width: 3, height: 3))
+        p.move(to: CGPoint(x: 5.5, y: 11))
+        p.addArc(center: CGPoint(x: 12, y: 11), radius: 6.5, startAngle: .radians(.pi), endAngle: .radians(0), clockwise: true)
+        p.move(to: CGPoint(x: 12, y: 17.5)); p.addLine(to: CGPoint(x: 12, y: 21))
+        return p
+    }
+    static func matita() -> Path {
+        var p = Path()
+        p.move(to: CGPoint(x: 4, y: 20)); p.addLine(to: CGPoint(x: 5, y: 16)); p.addLine(to: CGPoint(x: 16, y: 5))
+        p.addLine(to: CGPoint(x: 19, y: 8)); p.addLine(to: CGPoint(x: 8, y: 19)); p.closeSubpath()
+        p.move(to: CGPoint(x: 14, y: 7)); p.addLine(to: CGPoint(x: 17, y: 10))
+        return p
+    }
+    static func ore() -> Path {
+        var p = Path()
+        p.addEllipse(in: CGRect(x: 3.5, y: 3.5, width: 17, height: 17))
+        p.move(to: CGPoint(x: 12, y: 7.5)); p.addLine(to: CGPoint(x: 12, y: 12)); p.addLine(to: CGPoint(x: 15, y: 14))
+        p.move(to: CGPoint(x: 3.5, y: 7)); p.addLine(to: CGPoint(x: 2.5, y: 4.5))
+        p.move(to: CGPoint(x: 3.5, y: 7)); p.addLine(to: CGPoint(x: 6, y: 6))
+        return p
+    }
+    static func globo() -> Path { SegnoApp.percorso("SITO", k: 1) }
+    static func codice() -> Path { SegnoApp.percorso("PROGRAMMA", k: 1) }
+
+    /// Un'icona del dock disegnata a misura `lato`.
+    static func vista(_ forma: Path, tinta: Color, lato: CGFloat) -> some View {
+        Canvas { gc, size in
+            let s = min(size.width, size.height) / 24
+            gc.translateBy(x: (size.width - 24 * s) / 2, y: (size.height - 24 * s) / 2)
+            gc.scaleBy(x: s, y: s)
+            gc.stroke(forma, with: .color(tinta), style: StrokeStyle(lineWidth: 1.6, lineCap: .round, lineJoin: .round))
+        }
+        .frame(width: lato, height: lato)
+    }
+}

@@ -23,6 +23,7 @@ nonisolated struct ProgettoApp: Identifiable, Equatable {
     var passo: String
     var versione: Int
     var online: String?
+    var pubblicataVersione: Int?     // la versione messa online (GitHub Pages)
     var dove: String
     var lingua: String
     var costo: Double
@@ -40,6 +41,7 @@ nonisolated struct ProgettoApp: Identifiable, Equatable {
         versione = (d["versione"] as? NSNumber)?.intValue ?? 0
         let o = (d["online"] as? String ?? "").trimmingCharacters(in: .whitespaces)
         online = o.isEmpty ? nil : o
+        pubblicataVersione = (d["pubblicata"] as? NSNumber)?.intValue
         dove = d["dove"] as? String ?? ""
         lingua = d["lingua"] as? String ?? ""
         costo = (d["costo"] as? NSNumber)?.doubleValue ?? 0
@@ -144,7 +146,7 @@ final class OfficinaApp: ObservableObject {
     }
 
     /// Una chiamata alla funzione (POST, x-jarvis-token). Nil: non risponde.
-    private func chiama(_ corpo: [String: Any], attesa: TimeInterval = 20) async -> [String: Any]? {
+    func chiamaApp(_ corpo: [String: Any], attesa: TimeInterval = 20) async -> [String: Any]? {
         guard let url = Self.indirizzo, let dati = try? JSONSerialization.data(withJSONObject: corpo) else { return nil }
         var req = URLRequest(url: url)
         req.httpMethod = "POST"
@@ -158,7 +160,7 @@ final class OfficinaApp: ObservableObject {
 
     /// L'elenco da capo (progetti, automazioni, costi del mese).
     func aggiorna() async {
-        guard let o = await chiama(["azione": "elenco"]) else {
+        guard let o = await chiamaApp(["azione": "elenco"]) else {
             if !caricato { errore = "Non raggiungo l'officina, Sir." }
             caricato = true
             return
@@ -175,7 +177,7 @@ final class OfficinaApp: ObservableObject {
 
     /// Crea un progetto: la riga arriva subito, la costruzione continua sul server (o stanotte alle 3).
     func crea(descrizione: String, tipo: String, nome: String, stanotte: Bool) async -> ProgettoApp? {
-        guard let o = await chiama(["azione": "crea", "descrizione": descrizione, "tipo": tipo, "nome": nome, "stanotte": stanotte]),
+        guard let o = await chiamaApp(["azione": "crea", "descrizione": descrizione, "tipo": tipo, "nome": nome, "stanotte": stanotte]),
               let a = o["app"] as? [String: Any] else { return nil }
         let p = ProgettoApp(a)
         progetti.removeAll { $0.id == p.id }
@@ -185,7 +187,7 @@ final class OfficinaApp: ObservableObject {
 
     /// «Ora»: un progetto di stanotte (o finito in errore) costruito subito.
     func ora(_ id: String) async -> Bool {
-        guard let o = await chiama(["azione": "ora", "id": id]), o["app"] != nil else { return false }
+        guard let o = await chiamaApp(["azione": "ora", "id": id]), o["app"] != nil else { return false }
         if let i = progetti.firstIndex(where: { $0.id == id }) {
             progetti[i].stato = "costruzione"; progetti[i].pct = 0; progetti[i].passo = "Capisco"; progetti[i].aggiornata = Date()
         }
@@ -194,14 +196,20 @@ final class OfficinaApp: ObservableObject {
 
     /// Le tre idee del giorno (la prima volta del giorno costa circa 0,001 $; poi sono quelle salvate, gratis).
     func idee() async -> (idee: [IdeaApp], costo: Double)? {
-        guard let o = await chiama(["azione": "idee"], attesa: 40), o["errore"] == nil else { return nil }
+        guard let o = await chiamaApp(["azione": "idee"], attesa: 40), o["errore"] == nil else { return nil }
         let lista = (o["idee"] as? [[String: Any]] ?? []).compactMap { d -> IdeaApp? in
             guard let n = d["nome"] as? String, let f = d["frase"] as? String else { return nil }
             return IdeaApp(nome: n, frase: f, tipo: d["tipo"] as? String ?? "APP")
         }
         let costo = (o["costo"] as? NSNumber)?.doubleValue ?? 0
-        if costo > 0 { mese.totale += costo; mese.altro += 1; mese.costoAltro += costo }
+        segnaSpesa(costo)
         return (lista, costo)
+    }
+
+    /// Una spesa della sezione fuori dalle creazioni (idee, voce, modifiche): subito nel riquadro COSTI.
+    func segnaSpesa(_ costo: Double) {
+        guard costo > 0 else { return }
+        mese.totale += costo; mese.altro += 1; mese.costoAltro += costo
     }
 
     /// Le date della funzione («2026-12-12T11:10:13.243054+00:00»): i decimali dei secondi via, poi ISO 8601.
@@ -376,6 +384,7 @@ struct VistaApp: View {
     @State private var scelta: String?           // l'app scelta (ORBITA, ESPLOSO)
     @State private var orologio = Date()         // le percentuali che salgono durante «Codice»
     @State private var lavoro = false            // una chiamata in corso (CREA, ORA, IDEE)
+    @State private var aperta: ProgettoApp?      // 15.0 (11): l'app aperta a schermo pieno (AppAperta.swift)
     @FocusState private var scrive: Bool
     @Environment(\.sezioneDietro) private var dietro
     @Environment(\.accessibilityReduceMotion) private var riduci
@@ -416,6 +425,15 @@ struct VistaApp: View {
         }
         .onChange(of: desc) { _, _ in leggiTipo() }
         .regia("App", stato: testoSchermo, azioni: azioniRegia)
+        // 15.0 (11): l'app aperta sale dal basso sopra la sezione (come `#appF` del mockup: 0,35 s, la curva dei fogli)
+        .overlay {
+            if let a = aperta {
+                AppAperta(progetto: a) { aperta = nil; Task { await officina.aggiorna() } }
+                    .id(a.id)
+                    .transition(.move(edge: .bottom))
+            }
+        }
+        .animation(.timingCurve(0.2, 0.8, 0.2, 1, duration: 0.35), value: aperta?.id)
     }
 
     private var sottotitolo: String {
@@ -821,9 +839,10 @@ struct VistaApp: View {
         apri(a)
     }
 
-    /// L'app pronta, a schermo pieno: arriva col prossimo pezzo (VOCE · MODIFICA · VERSIONI · PUBBLICA · CODICE).
+    /// L'app pronta, a schermo pieno (VOCE · MODIFICA · VERSIONI · PUBBLICA · CODICE): AppAperta.swift.
     private func apri(_ a: ProgettoApp) {
-        dice("\(a.nome) è pronta, Sir. L'app aperta a schermo pieno arriva col prossimo pezzo.")
+        dice("")
+        aperta = a
     }
 
     private func oraApp(_ a: ProgettoApp) async {
