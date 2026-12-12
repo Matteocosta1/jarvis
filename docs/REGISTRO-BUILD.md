@@ -3695,4 +3695,11 @@ Dentro (tutto sopra la 44, sullo stesso ramo `claude/build-23`):
 - **Mockup:** ELIMINA › CONFERMA e PUBBLICA delle APP provati in Chromium (telefono 393 e computer 1280, nessun errore); nel MARK XV il tasto
   prendeva l'evento dal documento (errore «contains»): ora prende il tasto per nome, uguale nei due mockup.
 - **Mockup:** MARK XV v 1797097898-7499 (anche `avvio/polso.wav` col 25° clic), «JARVIS App» v 1797097900-a5a9.
-- **15.0 (14): commit ceedd31, Compila run 49006432744 VERDE (0 errori, 0 warning), 8 minuti, gratis (repository pubblico). Crediti API: 0 $ (solo prove gratis). Questa è la 15.0 (14) da caricare: Pull, Archive, TestFlight.**
+- 15.0 (14), primo controllo: commit ceedd31, Compila run 49006432744 verde (0 errori, 0 warning), 8 minuti, gratis.
+- **Debug (il signore, 20:02: «sviluppatore esperto in debugging, controlla tutto con massima competenza»):** funzione, giri di pg_cron
+  (357 in 6 ore, tutti riusciti; chiamano la funzione solo se serve), registro della funzione (nessun errore: i 4xx sono le mie prove), traccia del
+  polso (stessa intestazione di tempo della vecchia: elst 1024, 800.768 campioni), mockup. Trovati e corretti nell'iPhone:
+  1. un doppio tocco su CONFERMA mandava due richieste: la seconda trovava l'automazione già tolta e JARVIS diceva «Non raggiungo
+     l'officina… resta» su un'automazione eliminata. Ora lo stato cambia nel tocco stesso e il tasto sparisce al secondo tocco;
+  2. un'automazione già tolta dal Mac risultava «non raggiungibile» sull'iPhone: ora «non trovata» vale come eliminata;
+  3. un numero d'automazione illeggibile partiva come 0 (e col punto 2 sarebbe sembrata eliminata): ora non parte e JARVIS lo dice.

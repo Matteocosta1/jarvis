@@ -176,10 +176,14 @@ final class OfficinaApp: ObservableObject {
     }
 
     /// 15.0 (14) · ELIMINA › CONFERMA nel riquadro: l'automazione via per sempre (gli avvii già fatti restano nei costi). Gratis.
-    func eliminaAutomazione(_ a: AutomazioneApp) async -> Bool {
-        guard let o = await chiamaApp(["azione": "auto_elimina", "id": Int(a.id) ?? 0]), o["ok"] as? Bool == true else { return false }
+    /// Nil: eliminata, anche se un altro dispositivo (il Mac) l'aveva già tolta; "" se l'officina non risponde; se no il motivo.
+    func eliminaAutomazione(_ a: AutomazioneApp) async -> String? {
+        guard let n = Int(a.id) else { return "numero dell'automazione non valido" }   // mai uno 0: il 404 vorrebbe dire «già tolta»
+        guard let o = await chiamaApp(["azione": "auto_elimina", "id": n]) else { return "" }
+        let errore = o["errore"] as? String
+        guard o["ok"] as? Bool == true || errore == "automazione non trovata" else { return errore ?? "" }
         automazioni.removeAll { $0.id == a.id }
-        return true
+        return nil
     }
 
     /// La leva di un'automazione: accesa riparte dalla prossima volta da adesso. Gratis.
@@ -606,7 +610,7 @@ struct VistaApp: View {
             // 15.0 (14): toccata la riga di un'automazione, sotto la frase ELIMINA › CONFERMA (3 secondi), come Studio, Satellite e Lidar
             if let id = autoRiquadro, let a = officina.automazioni.first(where: { $0.id == id }) {
                 let rosso = Color(red: 1, green: 107 / 255, blue: 107 / 255)                                    // #ff6b6b
-                Button { Task { await elimina(a) } } label: {
+                Button { toccaElimina(a) } label: {
                     Text(eliminaSicuro ? "CONFERMA" : "ELIMINA")
                         .font(.system(size: 9, weight: .semibold, design: .monospaced)).tracking(1)
                         .foregroundStyle(eliminaSicuro ? rosso : Color.ciano)
@@ -621,24 +625,28 @@ struct VistaApp: View {
         }
     }
 
-    /// Il primo tocco chiede CONFERMA per 3 secondi, il secondo elimina (come l'archivio del Lidar).
-    private func elimina(_ a: AutomazioneApp) async {
+    /// Il primo tocco chiede CONFERMA per 3 secondi, il secondo elimina (come l'archivio del Lidar). Lo stato cambia subito, nel
+    /// tocco stesso, e al secondo tocco il tasto sparisce: un doppio tocco su CONFERMA non manda due richieste (la seconda diceva
+    /// «Non raggiungo l'officina» su un'automazione appena eliminata).
+    private func toccaElimina(_ a: AutomazioneApp) {
+        giroElimina += 1
         guard eliminaSicuro else {
             Suoni.tocco()
             eliminaSicuro = true
-            giroElimina += 1
             let mio = giroElimina
-            try? await Task.sleep(for: .seconds(3))
-            if giroElimina == mio { eliminaSicuro = false }
+            Task { try? await Task.sleep(for: .seconds(3)); if giroElimina == mio { eliminaSicuro = false } }
             return
         }
-        giroElimina += 1
-        if await officina.eliminaAutomazione(a) {
-            Suoni.pronto()
-            dice("«\(a.nome)» eliminata, Sir.")
-        } else {
-            Suoni.errore()
-            dice("Non raggiungo l'officina, Sir: «\(a.nome)» resta.")
+        eliminaSicuro = false
+        autoRiquadro = nil
+        Task {
+            if let motivo = await officina.eliminaAutomazione(a) {
+                Suoni.errore()
+                dice(motivo.isEmpty ? "Non raggiungo l'officina, Sir: «\(a.nome)» resta." : "Non l'ho eliminata, Sir: «\(a.nome)» resta (\(motivo)).")
+            } else {
+                Suoni.pronto()
+                dice("«\(a.nome)» eliminata, Sir.")
+            }
         }
     }
 
