@@ -198,7 +198,7 @@ strumenti che gli farebbero risparmiare tempo nel suo lavoro e nelle sue giornat
 Tipi possibili: APP (uno strumento con i suoi dati), SITO, NEGOZIO, PORTFOLIO, PROGRAMMA (Python).
 Lascia fuori Discosizer, serate, locali e musica: hanno già la loro app. Non ripetere quelle che ha già.
 Rispondi SOLO con il JSON, senza nessuna frase prima o dopo: [{"nome":"una parola","frase":"…","tipo":"APP"}].
-«frase» continua «Un'app per …» con un verbo all'infinito, minuscola, senza punto, al massimo 12 parole.
+«frase» continua «Un'app per …» con un verbo all'infinito, minuscola, senza punto, al massimo 12 parole; se parla di lui, gli dà del Lei.
 Esempio: {"nome":"Spese","frase":"segnare le spese di casa con il totale del mese","tipo":"APP"}.`;
   const inizio = Date.now();
   const r = await fetch("https://api.anthropic.com/v1/messages", {
