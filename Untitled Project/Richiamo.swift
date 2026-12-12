@@ -32,6 +32,8 @@ final class Richiamo {
     private var normaChiusura = ""          // 14 nov: le parole su cui corre la pausa che chiude la frase…
     private var chiusuraArmata = Date.distantPast   // …e da quando
     private var timerTetto: Timer?
+    /// 12 dic: ha detto «ascoltami» (o «fammi finire»): il tetto della frase è di 5 minuti invece di 3
+    private var ascoltoLungo = false
     private var turno = 0
     private var voluto = false
     private var acceso = false
@@ -227,6 +229,7 @@ final class Richiamo {
 
     private func azzera() {
         sveglio = false
+        ascoltoLungo = false
         voceConfermata = false
         resto = ""
         inizioSegmento = 0
@@ -418,10 +421,10 @@ final class Richiamo {
                 prima = ""
                 corrente = dopo
                 sveglia?()
-                // da qui ha un minuto per dire tutto
-                timerTetto = Timer.scheduledTimer(withTimeInterval: 60, repeats: false) { [weak self] _ in
-                    Task { @MainActor [weak self] in self?.chiudi() }
-                }
+                // 12 dic (dialogo delle 11:12–11:20: quattro discorsi tagliati a metà parola allo scadere del minuto): come l'ascolto
+                // col tocco (27 nov), 3 minuti, 5 con «ascoltami». La frase la chiude il silenzio vero; il tetto resta solo come sicurezza
+                ascoltoLungo = Jarvis.chiedeAscoltoLungo(dopo)
+                armaTetto()
             } else {
                 ultimoParziale = adesso
                 if ripartito {
@@ -449,6 +452,7 @@ final class Richiamo {
             }
             resto = [prima, corrente].filter { !$0.isEmpty }.joined(separator: " ")
             self.testo?(resto.isEmpty ? (vocativo ?? "") : resto)
+            if !ascoltoLungo, Jarvis.chiedeAscoltoLungo(resto) { ascoltoLungo = true; armaTetto() }   // 12 dic: «ascoltami» a metà frase
             // 14 nov (tempi del 13 nov): il riconoscimento ritocca la frase anche dopo che il signore ha smesso (punteggiatura,
             // maiuscole) e ogni ritocco faceva ripartire da capo la pausa che la chiude. Con le stesse parole la pausa continua a
             // contare da quando erano arrivate; la chiusura vera la decide comunque il silenzio della sua voce (`armaChiusura`)
@@ -522,6 +526,14 @@ final class Richiamo {
         precedente = ""
         inizioSegmento = 0
         ultimeParole = 0
+    }
+
+    /// 12 dic: il tetto della frase, 3 minuti (5 con «ascoltami»), come l'ascolto col tocco. Riarmato da capo quando arriva «ascoltami».
+    private func armaTetto() {
+        timerTetto?.invalidate()
+        timerTetto = Timer.scheduledTimer(withTimeInterval: ascoltoLungo ? 300 : 180, repeats: false) { [weak self] _ in
+            Task { @MainActor [weak self] in self?.chiudi() }
+        }
     }
 
     /// La frase è finita: la consegno a JARVIS e continuo ad ascoltare con il microfono acceso, così se il signore

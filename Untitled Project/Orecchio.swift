@@ -51,7 +51,8 @@ final class Orecchio {
     private var ultimaLunghezza = 0
     private var ultimoParziale = Date.distantPast
     private var timerSilenzio: Timer?
-    private var timerTetto: Timer?      // come l'ascolto normale: al massimo un minuto di frase
+    private var timerTetto: Timer?      // come l'ascolto col tocco: al massimo 3 minuti di frase (5 con «ascoltami»)
+    private var tettoLungo = false      // 12 dic: il tetto in corso è quello lungo di «ascoltami»
     /// «Che ore sono, Jarvis?»: quello che il signore ha detto prima del nome, nello stesso fiato (senza l'eco di JARVIS).
     private var primaDelNome = ""
 
@@ -530,6 +531,7 @@ final class Orecchio {
             }
             // solo la frase del signore, senza l'eco di prima (più quanto detto prima di un'eventuale ripartenza)
             ultimoTesto = [primaPresa, segmento].filter { !$0.isEmpty }.joined(separator: " ")
+            if inPresa, !tettoLungo, Jarvis.chiedeAscoltoLungo(ultimoTesto) { avviaTetto(lungo: true) }   // 12 dic: «ascoltami» a metà frase
             // la frase è finita quando il signore tace (più a lungo se si è fermato a metà: «…e», «…perché»)
             timerSilenzio?.invalidate()
             // solo la parola d'ordine («Jarvis…»): gli lascio qualche secondo per dire cosa vuole
@@ -575,10 +577,12 @@ final class Orecchio {
         interrotto?(testo)
     }
 
-    /// Un minuto al massimo per la frase con cui il signore l'ha interrotto, come l'ascolto normale (prima nessun limite).
-    private func avviaTetto() {
+    /// Il tetto della frase con cui il signore l'ha interrotto, come l'ascolto col tocco: 3 minuti, 5 con «ascoltami».
+    /// 12 dic (dialogo delle 11:20: un discorso tagliato a metà parola allo scadere del minuto): prima era un minuto.
+    private func avviaTetto(lungo: Bool = false) {
         timerTetto?.invalidate()
-        timerTetto = Timer.scheduledTimer(withTimeInterval: 60, repeats: false) { [weak self] _ in
+        tettoLungo = lungo
+        timerTetto = Timer.scheduledTimer(withTimeInterval: lungo ? 300 : 180, repeats: false) { [weak self] _ in
             Task { @MainActor [weak self] in self?.consegna() }
         }
     }
