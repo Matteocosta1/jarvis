@@ -5,10 +5,18 @@
 //   { azione: "leggi", id } → { app, codice, dati }                                (la versione in uso e i dati salvati)
 //   { azione: "crea", descrizione, tipo?, nome?, stanotte? } → { app }            subito; la costruzione continua in sottofondo:
 //     stato «costruzione» con percentuale e passo (Capisco · Codice · Prova · Pronta), poi «pronta» con la v1.
-//     «stanotte»: resta «notte» (la costruisce il giro della notte, pezzo successivo). Le automazioni arrivano in un pezzo loro.
+//     «stanotte»: resta «notte» e la costruisce il giro delle 3 (pezzo 2). Le automazioni arrivano in un pezzo loro.
+//   { azione: "ora", id } → { app }        un'app «notte» (o finita in errore) costruita subito
+//   { azione: "notte", forza? } → { avviate }   il giro delle 3 (pg_cron «jarvis-app-notte», alle 1 e alle 2 UTC: lavora solo
+//                                              quando a Roma sono le 3, così d'inverno e d'estate è sempre alle 3)
+//   { azione: "idee", nuove? } → { idee: [{ nome, frase, tipo }], costo, gia }   tre idee dalle sue giornate, una volta al giorno
+//     (modello veloce, circa 0,001 $; la seconda volta nello stesso giorno sono quelle salvate, gratis)
+//   «elenco» porta anche «mese»: quanto è costata la sezione App questo mese, per il riquadro COSTI.
+// Pronta: la notifica sul telefono («Pronta: … La apro, Sir?»), toccata apre la sezione App.
 // Costo: una chiamata al modello per app creata (circa 0,05–0,15 $), scritta in jarvis_consumi (servizio «app») e nel progetto.
 import "jsr:@supabase/functions-js/edge-runtime.d.ts";
 import { createClient } from "npm:@supabase/supabase-js@2";
+import { SignJWT, importPKCS8 } from "npm:jose@5";
 
 const json = (o: unknown, status = 200) => new Response(JSON.stringify(o), { status, headers: { "content-type": "application/json" } });
 function uguali(a: string, b: string) {
@@ -24,6 +32,46 @@ type Tipo = typeof TIPI[number];
 const MODELLO = (Deno.env.get("MODELLO_RISERVA") || "claude-sonnet-5-5").split(",")[0].trim();
 const PREZZI: Record<string, [number, number, number]> = { opus: [4, 0.2, 20], sonnet: [2, 0.1, 10], haiku: [0.1, 0.01, 0.5] };
 const MAX_DESCRIZIONE = 2000;
+const MODELLO_RAPIDO = Deno.env.get("MODELLO_RAPIDO") || "claude-haiku-5-5";
+const prezzoDi = (m: string) => PREZZI[m.includes("opus") ? "opus" : m.includes("haiku") ? "haiku" : "sonnet"];
+const giornoRoma = (d = new Date()) => new Intl.DateTimeFormat("sv-SE", { timeZone: "Europe/Rome" }).format(d);   // AAAA-MM-GG
+const oraRoma = () => Number(new Intl.DateTimeFormat("it-IT", { timeZone: "Europe/Rome", hour: "2-digit", hour12: false }).format(new Date()));
+
+// ── la notifica sul telefono (le stesse chiavi Apple del resto di JARVIS) ──
+let cacheJwt: { token: string; creato: number } | null = null;
+async function jwtApple() {
+  const p8 = Deno.env.get("APNS_KEY_P8"), keyId = Deno.env.get("APNS_KEY_ID"), teamId = Deno.env.get("APNS_TEAM_ID");
+  if (!p8 || !keyId || !teamId) return null;
+  if (cacheJwt && Date.now() - cacheJwt.creato < 40 * 60_000) return cacheJwt.token;
+  const chiave = await importPKCS8(p8.replace(/\\n/g, "\n").trim(), "ES256");
+  const token = await new SignJWT({}).setProtectedHeader({ alg: "ES256", kid: keyId }).setIssuer(teamId).setIssuedAt().sign(chiave);
+  cacheJwt = { token, creato: Date.now() };
+  return token;
+}
+async function push(host: string, jwt: string, token: string, corpo: unknown) {
+  const r = await fetch(`${host}/3/device/${token}`, {
+    method: "POST",
+    headers: { authorization: `bearer ${jwt}`, "apns-topic": Deno.env.get("JARVIS_BUNDLE_ID") ?? "", "apns-push-type": "alert", "apns-priority": "10", "content-type": "application/json" },
+    body: JSON.stringify(corpo),
+  });
+  let motivo = "";
+  if (!r.ok) { try { motivo = (await r.json()).reason ?? ""; } catch { /* vuoto */ } }
+  return { ok: r.ok, motivo };
+}
+/// «Pronta: …»: toccata, si apre la sezione App (jarvis_azione «app»).
+async function avvisa(testo: string, id: string) {
+  const jwt = await jwtApple();
+  if (!jwt || !Deno.env.get("JARVIS_BUNDLE_ID")) return 0;
+  const { data } = await db.from("jarvis_dispositivi").select("token");
+  const corpo = { aps: { alert: { title: "JARVIS", body: testo }, sound: "default" }, jarvis_azione: "app", jarvis_app: id, jarvis_testo: testo };
+  let inviate = 0;
+  for (const t of (data ?? []).map((d: any) => String(d.token))) {
+    let e = await push("https://api.push.apple.com", jwt, t, corpo);
+    if (!e.ok && e.motivo === "BadDeviceToken") e = await push("https://api.sandbox.push.apple.com", jwt, t, corpo);
+    if (e.ok) inviate++;
+  }
+  return inviate;
+}
 
 // ── il tipo e il nome, se l'app non li manda (le stesse idee del mockup: «capisci») ──
 function tipoDi(d: string): Tipo {
@@ -79,9 +127,8 @@ Niente pagamenti veri: carrello e ordini restano nei dati; il pagamento si colle
     : `Niente dati da salvare: è una pagina da leggere.`}`;
 }
 
-function costoDi(u: any): number {
-  const k = MODELLO.includes("opus") ? "opus" : MODELLO.includes("haiku") ? "haiku" : "sonnet";
-  const [pin, pcache, pout] = PREZZI[k];
+function costoDi(u: any, modello = MODELLO): number {
+  const [pin, pcache, pout] = prezzoDi(modello);
   const n = (v: unknown) => Number(v) || 0;
   const scritti = n(u?.cache_creation_input_tokens);
   return (n(u?.input_tokens) * pin + n(u?.cache_read_input_tokens) * pcache + scritti * pin * 1.25 + n(u?.output_tokens) * pout) / 1e6;
@@ -95,6 +142,7 @@ async function costruisci(id: string, nome: string, tipo: Tipo, descrizione: str
   const inizio = Date.now();
   try {
     await passo(id, "Capisco", 10);
+    await passo(id, "Progetto", 20);
     await passo(id, "Codice", 30);
     const r = await fetch("https://api.anthropic.com/v1/messages", {
       method: "POST", signal: AbortSignal.timeout(300_000),
@@ -120,9 +168,80 @@ async function costruisci(id: string, nome: string, tipo: Tipo, descrizione: str
     const { error } = await db.from("jarvis_app_versioni").insert({ app: id, numero: 1, codice, nota: "Prima versione", costo });
     if (error) throw new Error(error.message);
     await passo(id, "Pronta", 100, { stato: "pronta", versione: 1 });
+    await avvisa(`Pronta: ${nome}. La apro, Sir?`, id).catch(() => 0);
   } catch (e) {
     await passo(id, (e as Error).message.slice(0, 200), 0, { stato: "errore" });
+    await avvisa(`Non sono riuscito a finire ${nome}, Sir. Tocchi Ora per riprovare.`, id).catch(() => 0);
   }
+}
+
+// ── IDEE: tre app da costruire, prese dalle sue giornate (le frasi a JARVIS degli ultimi 3 giorni) ──
+async function idee(nuove: boolean) {
+  const oggi = giornoRoma();
+  const { data: c } = await db.from("jarvis_cache").select("valore").eq("chiave", "app_idee").maybeSingle();
+  if (!nuove && c?.valore?.giorno === oggi && Array.isArray(c.valore.idee) && c.valore.idee.length) return { idee: c.valore.idee, costo: 0, gia: true };
+  const [g, a] = await Promise.all([
+    db.from("jarvis_giornata").select("signore, creato").gte("creato", new Date(Date.now() - 3 * 86400_000).toISOString()).not("signore", "is", null).order("creato", { ascending: false }).limit(300),
+    db.from("jarvis_app").select("nome, tipo"),
+  ]);
+  let frasi = "", n = 0;
+  for (const r of (g.data ?? []) as any[]) {
+    const f = String(r.signore ?? "").replace(/\s+/g, " ").trim();
+    if (f.length < 9) continue;
+    const riga = `${giornoRoma(new Date(r.creato))} · ${f.slice(0, 300)}\n`;
+    if (frasi.length + riga.length > 24_000) break;
+    frasi += riga; n++;
+  }
+  const gia = ((a.data ?? []) as any[]).map((x) => `${x.nome} (${x.tipo})`).join(", ") || "nessuna";
+  const sistema = `Sei JARVIS, l'assistente di Alessandro. Dalle frasi che ti ha detto negli ultimi giorni proponi TRE cose da costruirgli nella sezione App:
+strumenti che gli farebbero risparmiare tempo nel suo lavoro e nelle sue giornate, concreti e piccoli (si costruiscono in un minuto).
+Tipi possibili: APP (uno strumento con i suoi dati), SITO, NEGOZIO, PORTFOLIO, PROGRAMMA (Python).
+Lascia fuori Discosizer, serate, locali e musica: hanno già la loro app. Non ripetere quelle che ha già.
+Rispondi SOLO con JSON: [{"nome":"una parola","frase":"…","tipo":"APP"}], dove «frase» completa «Un'app per …» (minuscola, senza punto, al massimo 12 parole).`;
+  const inizio = Date.now();
+  const r = await fetch("https://api.anthropic.com/v1/messages", {
+    method: "POST", signal: AbortSignal.timeout(30_000),
+    headers: { "content-type": "application/json", "x-api-key": Deno.env.get("ANTHROPIC_API_KEY") ?? "", "anthropic-version": "2023-06-01" },
+    body: JSON.stringify({ model: MODELLO_RAPIDO, max_tokens: 400, system: sistema,
+      messages: [{ role: "user", content: `Le app che ha già: ${gia}.\nLe sue frasi (${n}), dalla più recente:\n${frasi || "(nessuna)"}` }] }),
+  });
+  if (!r.ok) throw new Error(`il modello non risponde (${r.status})`);
+  const d = await r.json();
+  const testo = ((d.content ?? []) as any[]).filter((b) => b.type === "text").map((b) => b.text).join("");
+  const costo = costoDi(d.usage, MODELLO_RAPIDO);
+  await db.from("jarvis_consumi").insert({ servizio: "app", modello: MODELLO_RAPIDO, esito: "app_idee",
+    token_in: Number(d.usage?.input_tokens) || 0, token_cache: Number(d.usage?.cache_read_input_tokens) || 0,
+    token_cache_scrittura: Number(d.usage?.cache_creation_input_tokens) || 0, token_out: Number(d.usage?.output_tokens) || 0,
+    ms_totale: Date.now() - inizio, app: { idee: true } });
+  let lista: any[] = [];
+  try { lista = JSON.parse(testo.slice(testo.indexOf("["), testo.lastIndexOf("]") + 1)); } catch { lista = []; }
+  const pulite = lista.filter((x) => x && typeof x.nome === "string" && typeof x.frase === "string").slice(0, 3).map((x) => ({
+    nome: x.nome.trim().split(/\s+/)[0].slice(0, 20), frase: x.frase.trim().replace(/[.!]+$/, "").replace(/^un'app per\s+/i, "").slice(0, 140),
+    tipo: TIPI.includes(x.tipo) ? x.tipo : "APP" }));
+  if (pulite.length) await db.from("jarvis_cache").upsert({ chiave: "app_idee", valore: { giorno: oggi, idee: pulite, costo }, aggiornato: new Date().toISOString() });
+  return { idee: pulite, costo, gia: false };
+}
+
+// ── COSTI: la sezione App questo mese (le app create e il resto: idee, modifiche, voce) ──
+async function mese() {
+  const oggi = giornoRoma(), primo = new Date(`${oggi.slice(0, 7)}-01T00:00:00Z`);
+  const { data } = await db.from("jarvis_consumi").select("creato, modello, esito, token_in, token_cache, token_cache_scrittura, token_out, app")
+    .eq("servizio", "app").gte("creato", new Date(primo.getTime() - 2 * 3600_000).toISOString()).limit(2000);
+  const righe = ((data ?? []) as any[]).filter((r) => giornoRoma(new Date(r.creato)).slice(0, 7) === oggi.slice(0, 7));   // il mese di Roma
+  const costo = (r: any) => costoDi({ input_tokens: r.token_in, cache_read_input_tokens: r.token_cache, cache_creation_input_tokens: r.token_cache_scrittura, output_tokens: r.token_out }, String(r.modello ?? ""));
+  const create = righe.filter((r) => r.esito === "app_crea" || r.esito === "app_troncata"), altro = righe.filter((r) => !create.includes(r));
+  const ids = [...new Set(create.map((r) => String(r.app?.app ?? "")).filter(Boolean))];
+  const { data: nomi } = ids.length ? await db.from("jarvis_app").select("id, nome").in("id", ids) : { data: [] };
+  const nomeDiId = new Map(((nomi ?? []) as any[]).map((x) => [String(x.id), String(x.nome)]));
+  const cara = create.map((r) => ({ nome: nomeDiId.get(String(r.app?.app ?? "")) ?? String(r.app?.app ?? "app"), costo: costo(r) })).sort((x, y) => y.costo - x.costo)[0] ?? null;
+  const somma = (v: any[]) => v.reduce((t, r) => t + costo(r), 0);
+  return { totale: somma(righe), create: { n: create.length, costo: somma(create) }, altro: { n: altro.length, costo: somma(altro) }, cara };
+}
+
+/// Un'app «notte» (o finita in errore) messa a costruire adesso.
+async function avvia(a: any) {
+  await db.from("jarvis_app").update({ stato: "costruzione", pct: 0, passo: "Capisco", aggiornata: new Date().toISOString() }).eq("id", a.id);
+  EdgeRuntime.waitUntil(costruisci(a.id, a.nome, a.tipo, a.descrizione));
 }
 
 Deno.serve(async (req) => {
@@ -144,7 +263,7 @@ Deno.serve(async (req) => {
       db.from("jarvis_automazioni").select("id, nome, frase, orario, accesa, prossima, ultima, esito").order("creata", { ascending: false }).limit(100),
     ]);
     if (a.error || b.error) return json({ errore: (a.error ?? b.error)!.message }, 500);
-    return json({ app: a.data ?? [], automazioni: b.data ?? [] });
+    return json({ app: a.data ?? [], automazioni: b.data ?? [], mese: await mese().catch(() => null) });
   }
 
   if (azione === "leggi") {
@@ -171,6 +290,28 @@ Deno.serve(async (req) => {
     if (error) return json({ errore: error.message }, 500);
     if (!stanotte) EdgeRuntime.waitUntil(costruisci(id, nome, tipo, descrizione));
     return json({ app: data });
+  }
+
+  if (azione === "ora") {
+    const id = String(corpo?.id ?? "");
+    const { data: a } = await db.from("jarvis_app").select("id, nome, tipo, descrizione, stato").eq("id", id).maybeSingle();
+    if (!a) return json({ errore: "progetto non trovato" }, 404);
+    if (a.stato !== "notte" && a.stato !== "errore") return json({ errore: "è già in costruzione o pronta" }, 409);
+    await avvia(a);
+    return json({ app: { ...a, stato: "costruzione", pct: 0, passo: "Capisco" } });
+  }
+
+  if (azione === "notte") {
+    // il giro delle 3: pg_cron chiama alle 1 e alle 2 UTC, si lavora solo quando a Roma sono le 3 (d'inverno e d'estate)
+    if (corpo?.forza !== true && oraRoma() !== 3) return json({ avviate: 0, saltato: `a Roma sono le ${oraRoma()}` });
+    const { data } = await db.from("jarvis_app").select("id, nome, tipo, descrizione").eq("stato", "notte").order("creata").limit(4);
+    for (const a of (data ?? []) as any[]) await avvia(a);
+    return json({ avviate: (data ?? []).length });
+  }
+
+  if (azione === "idee") {
+    try { return json(await idee(corpo?.nuove === true)); }
+    catch (e) { return json({ errore: (e as Error).message }, 502); }
   }
 
   return json({ errore: "azione non valida" }, 400);
