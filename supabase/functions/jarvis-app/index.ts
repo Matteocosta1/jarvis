@@ -203,8 +203,9 @@ Rispondi SOLO con il JSON, senza nessuna frase prima o dopo: [{"nome":"una parol
   const r = await fetch("https://api.anthropic.com/v1/messages", {
     method: "POST", signal: AbortSignal.timeout(30_000),
     headers: { "content-type": "application/json", "x-api-key": Deno.env.get("ANTHROPIC_API_KEY") ?? "", "anthropic-version": "2023-06-01" },
-    // si ferma alla chiusura dell'elenco (le prove del 12 dic: il modello andava avanti con altre idee fino al limite)
-    body: JSON.stringify({ model: MODELLO_RAPIDO, max_tokens: 500, stop_sequences: ["]"], system: sistema,
+    // Haiku 5.5 di suo ragiona prima di scrivere e i token finivano lì (le prove del 12 dic: testo vuoto, limite raggiunto):
+    // il ragionamento spento (come il briefing del cervello) e ci si ferma alla chiusura dell'elenco
+    body: JSON.stringify({ model: MODELLO_RAPIDO, max_tokens: 500, thinking: { type: "disabled" }, stop_sequences: ["]"], system: sistema,
       messages: [{ role: "user", content: `Le app che ha già: ${gia}.\nLe sue frasi (${n}), dalla più recente:\n${frasi || "(nessuna)"}` }] }),
   });
   if (!r.ok) throw new Error(`il modello non risponde (${r.status})`);
