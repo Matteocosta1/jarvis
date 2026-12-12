@@ -77,13 +77,17 @@ final class Notifiche: NSObject, UIApplicationDelegate, UNUserNotificationCenter
         let azione = contenuto.userInfo["jarvis_azione"] as? String
         let testo = contenuto.userInfo["jarvis_testo"] as? String ?? contenuto.body
         let sos = Notifiche.sos(contenuto.userInfo)
+        let idApp = contenuto.userInfo["jarvis_app"] as? String ?? ""
         await MainActor.run {
             if let sos { Comandi.condiviso.richiesta = .beaSOS(lat: sos.lat, lon: sos.lon, prova: sos.prova, id: sos.id); return }
             switch azione {
             case "briefing": Comandi.condiviso.richiesta = .briefing
             case "diario": Comandi.condiviso.richiesta = .diario(testo)     // la domanda della sera: JARVIS la legge e ascolta
             case "radar": Comandi.condiviso.richiesta = .radar              // arriva la pioggia: si apre il Meteo, con RADAR in testa
-            case "app": Comandi.condiviso.richiesta = .app                  // 15.0 (10): «Pronta: … La apro, Sir?»: la sezione App
+            case "app":                                                     // 15.0 (10): «Pronta: … La apro, Sir?»: la sezione App
+                // 15.0 (13) (debug): e dentro l'app pronta, come il mockup (prima si apriva solo la sezione)
+                OfficinaApp.condivisa.daAprire = idApp.isEmpty ? nil : idApp
+                Comandi.condiviso.richiesta = .app
             case "avviso": break                                            // un avviso dell'app aperta (es. «Luogo salvato»): già visto, niente da leggere
             default: Comandi.condiviso.richiesta = .leggi(testo)
             }

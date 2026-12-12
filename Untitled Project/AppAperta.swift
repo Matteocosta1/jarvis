@@ -10,6 +10,45 @@ import WebKit
 // La pagina gira in una WKWebView chiusa: niente rete (Content-Security-Policy, solo immagini), niente salvataggi del browser; i dati
 // entrano come window.JARVIS_DATI e tornano con parent.postMessage({ app, dati }) → il ponte «jarvisApp» → la funzione jarvis-app.
 
+/// 15.0 (13) · un avvio di un programma su GitHub (jarvis_avvii): coda → corsa → fatto o errore, il registro, i minuti.
+nonisolated struct AvvioApp: Equatable {
+    let id: String
+    let stato: String
+    let log: String
+    let caricati: Int
+    let minuti: Int?
+    let creato: Date?
+    let inizio: Date?
+    let fine: Date?
+
+    init(_ d: [String: Any]) {
+        id = d["id"] as? String ?? ""
+        stato = d["stato"] as? String ?? "coda"
+        log = d["log"] as? String ?? ""
+        caricati = (d["caricati"] as? NSNumber)?.intValue ?? 0
+        minuti = (d["minuti"] as? NSNumber)?.intValue
+        creato = ProgettoApp.data(d["creato"] as? String)
+        inizio = ProgettoApp.data(d["inizio"] as? String)
+        fine = ProgettoApp.data(d["fine"] as? String)
+    }
+
+    var inCorso: Bool { stato == "coda" || stato == "corsa" }
+
+    /// Quello che si legge nel riquadro del programma (come il mockup: in coda, gira coi secondi, poi il registro).
+    func testo(_ ora: Date = Date(), precedente: Bool = false) -> String {
+        switch stato {
+        case "coda": return "In coda su GitHub…"
+        case "corsa": return "Gira su GitHub · \(max(0, Int(ora.timeIntervalSince(inizio ?? ora)))) s"
+        default:
+            let registro = log.trimmingCharacters(in: .whitespacesAndNewlines)
+            var t = registro.isEmpty ? (stato == "fatto" ? "Fatto." : "") : registro
+            if stato != "fatto" && !id.isEmpty { t += (t.isEmpty ? "" : "\n") + "Non è finito, Sir." }   // id vuoto: non è nemmeno partito
+            if precedente, let quando = fine ?? creato { t = "Ultimo avvio · \(AutomazioneApp.giorno(quando, ora))\n" + t }
+            return t
+        }
+    }
+}
+
 /// Una versione di un progetto (jarvis_app_versioni).
 nonisolated struct VersioneApp: Identifiable, Equatable {
     var id: Int { numero }
@@ -59,6 +98,19 @@ extension OfficinaApp {
         (await chiamaApp(["azione": "torna", "id": id, "numero": numero])?["versione"] as? NSNumber) != nil
     }
 
+    /// 15.0 (13) · AVVIA: il programma parte su GitHub (repository privato jarvis-programmi). Gratis (minuti dentro i gratis del piano).
+    func avvia(_ id: String) async -> (avvio: AvvioApp?, errore: String?) {
+        guard let o = await chiamaApp(["azione": "avvia", "id": id], attesa: 30) else { return (nil, "non raggiungo l'officina") }
+        if let a = o["avvio"] as? [String: Any] { return (AvvioApp(a), nil) }
+        return (nil, o["errore"] as? String ?? "non è partito")
+    }
+
+    /// L'ultimo avvio di un programma (nil: mai avviato). `ok` falso: la funzione non ha risposto.
+    func avvio(_ id: String) async -> (avvio: AvvioApp?, ok: Bool) {
+        guard let o = await chiamaApp(["azione": "avvio", "id": id]) else { return (nil, false) }
+        return ((o["avvio"] as? [String: Any]).map { AvvioApp($0) }, true)
+    }
+
     /// PUBBLICA: l'indirizzo online o l'errore.
     func pubblica(_ id: String) async -> (online: String?, errore: String?) {
         guard let o = await chiamaApp(["azione": "pubblica", "id": id], attesa: 60) else { return (nil, "non raggiungo l'officina") }
@@ -73,6 +125,9 @@ struct PaginaApp: UIViewRepresentable {
     let html: String
     /// Cambia: la pagina si ricarica (dati nuovi dalla voce, versione nuova).
     let giro: Int
+    /// 15.0 (13): uno script da far girare nella pagina quando cambia `jsGiro` (il registro di AVVIA), anche a pagina appena caricata.
+    var js = ""
+    var jsGiro = 0
     let suDati: (String) -> Void
 
     func makeCoordinator() -> Coordinatore { Coordinatore(suDati: suDati) }
@@ -87,15 +142,24 @@ struct PaginaApp: UIViewRepresentable {
         w.scrollView.backgroundColor = w.backgroundColor
         w.navigationDelegate = context.coordinator
         context.coordinator.giro = giro
+        context.coordinator.js = js
+        context.coordinator.jsGiro = jsGiro
         w.loadHTMLString(html, baseURL: nil)
         return w
     }
 
     func updateUIView(_ w: WKWebView, context: Context) {
-        context.coordinator.suDati = suDati
-        guard context.coordinator.giro != giro else { return }
-        context.coordinator.giro = giro
-        w.loadHTMLString(html, baseURL: nil)
+        let c = context.coordinator
+        c.suDati = suDati
+        c.js = js
+        if c.giro != giro {
+            c.giro = giro
+            c.jsGiro = jsGiro
+            w.loadHTMLString(html, baseURL: nil)                  // lo script lo fa girare didFinish, a pagina pronta
+        } else if c.jsGiro != jsGiro {
+            c.jsGiro = jsGiro
+            if c.pronta, !js.isEmpty { w.evaluateJavaScript(js) }
+        }
     }
 
     static func dismantleUIView(_ w: WKWebView, coordinator: Coordinatore) {
@@ -106,7 +170,17 @@ struct PaginaApp: UIViewRepresentable {
     final class Coordinatore: NSObject, WKNavigationDelegate {
         var suDati: (String) -> Void
         var giro = -1
+        var js = ""
+        var jsGiro = 0
+        var pronta = false
         init(suDati: @escaping (String) -> Void) { self.suDati = suDati }
+
+        func webView(_ webView: WKWebView, didStartProvisionalNavigation navigation: WKNavigation!) { pronta = false }
+        /// La pagina pronta: lo script dell'ultimo stato (il registro di AVVIA), se c'è.
+        func webView(_ webView: WKWebView, didFinish navigation: WKNavigation!) {
+            pronta = true
+            if !js.isEmpty { webView.evaluateJavaScript(js) }
+        }
 
         func ricevi(_ m: WKScriptMessage) {
             guard let s = m.body as? String, s.count <= 512_000 else { return }
@@ -146,7 +220,8 @@ struct PaginaApp: UIViewRepresentable {
         return testa + codice
     }
 
-    /// Un programma (Python): il codice in una pagina coi colori di JARVIS, come il mockup; AVVIA arriva col suo pezzo.
+    /// Un programma (Python): il codice in una pagina coi colori di JARVIS, come il mockup. 15.0 (13): AVVIA lo fa partire su GitHub
+    /// (il messaggio «avvia» al ponte); il registro lo scrive `JARVIS_LOG(stato, testo)` chiamata dall'app.
     static func programma(_ codice: String, nome: String) -> String {
         func esc(_ s: String) -> String { s.replacingOccurrences(of: "&", with: "&amp;").replacingOccurrences(of: "<", with: "&lt;").replacingOccurrences(of: ">", with: "&gt;") }
         return """
@@ -155,10 +230,13 @@ struct PaginaApp: UIViewRepresentable {
         header{display:flex;justify-content:space-between;align-items:baseline;padding:14px 16px 10px}header b{font:700 1.05em ui-monospace,Menlo,monospace;letter-spacing:3px;color:#4fe3ff}
         header span{font:.8em ui-monospace,Menlo,monospace;color:rgba(143,240,255,.62)}main{padding:0 16px 20px;display:grid;gap:10px}
         pre{margin:0;font:12px/1.55 ui-monospace,Menlo,monospace;white-space:pre-wrap;word-break:break-word;color:#e6f4f8}
-        button{font:700 .74em ui-monospace,Menlo,monospace;letter-spacing:1.3px;color:#4fe3ff;background:none;border:1px solid #4fe3ff;border-radius:10px;padding:10px 12px;min-height:40px;opacity:.45}
-        .log{border:1px solid rgba(79,227,255,.25);border-radius:12px;padding:12px;min-height:120px;font:12px/1.7 ui-monospace,Menlo,monospace;color:#4fe3ff;white-space:pre-wrap}</style></head>
-        <body><header><b>\(esc(nome.uppercased()))</b><span>Python</span></header><main><pre>\(esc(codice))</pre><button disabled>AVVIA</button>
-        <div class="log">AVVIA arriva col suo pezzo: il programma girerà su GitHub e si avvierà da qui.</div></main></body></html>
+        button{font:700 .74em ui-monospace,Menlo,monospace;letter-spacing:1.3px;color:#4fe3ff;background:none;border:1px solid #4fe3ff;border-radius:10px;padding:10px 12px;min-height:40px;-webkit-tap-highlight-color:transparent}
+        button:disabled{opacity:.45}.log{border:1px solid rgba(79,227,255,.25);border-radius:12px;padding:12px;min-height:120px;font:12px/1.7 ui-monospace,Menlo,monospace;color:#4fe3ff;white-space:pre-wrap;word-break:break-word}
+        .log.err{color:#ff9f0a;border-color:rgba(255,159,10,.35)}</style></head>
+        <body><header><b>\(esc(nome.uppercased()))</b><span>Python</span></header><main><pre>\(esc(codice))</pre><button id="go">AVVIA</button>
+        <div class="log" id="log">pronto</div></main>
+        <script>function JARVIS_LOG(s,t){var g=document.getElementById("log"),b=document.getElementById("go");g.textContent=t;g.className="log"+(s==="errore"?" err":"");b.disabled=(s==="coda"||s==="corsa"||s==="parte");}
+        document.getElementById("go").onclick=function(){JARVIS_LOG("parte","In coda su GitHub…");try{window.webkit.messageHandlers.jarvisApp.postMessage("avvia")}catch(e){}};</script></body></html>
         """
     }
 }
@@ -196,6 +274,11 @@ struct AppAperta: View {
     @State private var chiedePubblica = false
     @State private var sente = false                 // VOCE: in ascolto
     @State private var detto = ""
+    // 15.0 (13) · AVVIA (i programmi): l'ultimo avvio, lo script del registro per la pagina
+    @State private var avvio: AvvioApp?
+    @State private var avvioPrecedente = false       // aperta la pagina: l'ultimo avvio di prima
+    @State private var registroJS = ""
+    @State private var registroGiro = 0
     @FocusState private var scrive: Bool
     @Environment(\.accessibilityReduceMotion) private var riduci
 
@@ -243,6 +326,50 @@ struct AppAperta: View {
         }
         .onChange(of: dettatura.testo) { _, nuovo in if sente { detto = nuovo } }
         .onDisappear { dettatura.ferma() }
+        // 15.0 (13) · AVVIA: mentre il programma è in coda o gira, lo stato ogni 2 secondi (solo letture del database, gratis)
+        .task(id: avvio?.inCorso == true ? avvio?.id : nil) {
+            guard avvio?.inCorso == true else { return }
+            let partito = Date()
+            while !Task.isCancelled, Date().timeIntervalSince(partito) < 25 * 60 {
+                try? await Task.sleep(for: .seconds(2))
+                guard !Task.isCancelled else { return }
+                let r = await officina.avvio(app.id)
+                guard r.ok, let nuovo = r.avvio else { scriviRegistro(); continue }      // la rete torna: si riprova
+                let finito = !nuovo.inCorso
+                avvio = nuovo
+                avvioPrecedente = false
+                scriviRegistro()
+                if finito {
+                    if nuovo.stato == "fatto" { Suoni.pronto() } else { Suoni.errore() }
+                    return
+                }
+            }
+        }
+    }
+
+    /// Il registro di AVVIA nella pagina del programma (`JARVIS_LOG` della pagina).
+    private func scriviRegistro() {
+        guard let a = avvio else { return }
+        let testo = a.testo(Date(), precedente: avvioPrecedente)
+        let js = (try? JSONSerialization.data(withJSONObject: [a.stato, testo])).flatMap { String(data: $0, encoding: .utf8) } ?? "[\"\",\"\"]"
+        registroJS = "JARVIS_LOG.apply(null,\(js))"
+        registroGiro += 1
+    }
+
+    /// AVVIA: parte su GitHub; se gira già, si segue quello.
+    private func avviaProgramma() async {
+        Suoni.tocco()
+        let r = await officina.avvia(app.id)
+        guard let a = r.avvio else {
+            avvio = AvvioApp(["id": "", "stato": "errore", "log": "Non è partito: \(r.errore ?? "non so perché").", "caricati": 0])
+            avvioPrecedente = false
+            scriviRegistro()
+            Suoni.errore()
+            return
+        }
+        avvio = a
+        avvioPrecedente = false
+        scriviRegistro()
     }
 
     private var sottotitolo: String { "\(app.tipo.lowercased()) · v\(max(1, app.versione))\(app.kit ? " · kit jarvis" : "")" }
@@ -250,7 +377,13 @@ struct AppAperta: View {
     @ViewBuilder private var pagina: some View {
         Group {
             if let html {
-                PaginaApp(html: html, giro: giro) { json in daSalvare = json }
+                PaginaApp(html: html, giro: giro, js: registroJS, jsGiro: registroGiro) { messaggio in
+                    if app.tipo == "PROGRAMMA" {
+                        if messaggio == "avvia" { Task { await avviaProgramma() } }   // il tasto AVVIA della pagina
+                    } else {
+                        daSalvare = messaggio
+                    }
+                }
             } else if let errore {
                 VStack {
                     Text(errore).font(.footnote).foregroundStyle(.orange).padding(16)
@@ -272,6 +405,12 @@ struct AppAperta: View {
         codice = l.codice
         datiJSON = l.dati
         prepara()
+        // 15.0 (13): un programma mostra l'ultimo avvio (o lo segue, se sta girando: l'ha fatto partire un'automazione)
+        if app.tipo == "PROGRAMMA", let a = await officina.avvio(app.id).avvio {
+            avvio = a
+            avvioPrecedente = !a.inCorso
+            scriviRegistro()
+        }
     }
 
     private func prepara() {
@@ -323,7 +462,8 @@ struct AppAperta: View {
         switch k {
         case "voce":
             guard app.kit || app.tipo == "NEGOZIO" else {
-                testoFoglio = "Questa è una pagina da leggere, Sir: non ha dati da segnare."
+                // 15.0 (13) (debug): un programma non è «una pagina da leggere»
+                testoFoglio = app.tipo == "PROGRAMMA" ? "È un programma, Sir: lo fa partire AVVIA, qui sopra." : "Questa è una pagina da leggere, Sir: non ha dati da segnare."
                 foglio = k
                 return
             }
@@ -331,7 +471,14 @@ struct AppAperta: View {
             detto = ""
             sente = true
             Suoni.ascolto()
-            Task { await dettatura.avvia() }
+            Task {
+                await dettatura.avvia()
+                // 15.0 (13) (debug): il microfono non parte (permessi, un'altra app): lo dice, invece di restare su «LA ASCOLTO»
+                if sente && !dettatura.attivo {
+                    sente = false
+                    testoFoglio = dettatura.problema ?? "Il microfono non parte, Sir: riprovi."
+                }
+            }
         case "modifica":
             richiesta = ""
             foglio = k
@@ -488,6 +635,7 @@ struct AppAperta: View {
     // VERSIONI: dalla più nuova; QUESTA o TORNA
     @ViewBuilder private var foglioVersioni: some View {
         titoloFoglio("VERSIONI")
+        if !testoFoglio.isEmpty { fraseJarvis(testoFoglio) }          // 15.0 (13) (debug): TORNA non riuscito lo dice
         if versioni.isEmpty {
             Text("…").font(.system(size: 13, design: .monospaced)).foregroundStyle(Color.tenue)
         } else {
@@ -523,7 +671,11 @@ struct AppAperta: View {
         lavora = true
         let ok = await officina.torna(app.id, numero: numero)
         lavora = false
-        guard ok else { return }
+        guard ok else {
+            testoFoglio = "Non raggiungo l'officina, Sir: resta la versione \(max(1, app.versione))."
+            Suoni.errore()
+            return
+        }
         await carica()
         await officina.aggiorna()
         chiudiFoglio()

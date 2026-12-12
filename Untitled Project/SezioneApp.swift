@@ -12,18 +12,49 @@ import Combine
 
 // MARK: - I dati (ProgettoApp e la bacchetta stanno in ModelloApp.swift: li usa anche l'orologio)
 
-/// Un'automazione (jarvis_automazioni): l'elenco le mostra; si creano e si accendono col loro pezzo.
+/// Un'automazione (jarvis_automazioni). 15.0 (13), pezzo 6: l'orario capito («ogni giorno 9:00»), la prossima volta, l'ultimo esito;
+/// la leva la accende e la spegne.
 nonisolated struct AutomazioneApp: Identifiable, Equatable {
     let id: String
     var nome: String
     var frase: String
+    var orario: String
+    var ogni: String             // ora, giorno, settimana, mese
     var accesa: Bool
+    var prossima: Date?
+    var ultima: Date?
+    var esito: String
 
     init(_ d: [String: Any]) {
         id = (d["id"] as? NSNumber)?.stringValue ?? (d["id"] as? String ?? UUID().uuidString)
         nome = d["nome"] as? String ?? ""
         frase = d["frase"] as? String ?? ""
+        orario = d["orario"] as? String ?? ""
+        ogni = (d["regola"] as? [String: Any])?["ogni"] as? String ?? ""
         accesa = d["accesa"] as? Bool ?? false
+        prossima = ProgettoApp.data(d["prossima"] as? String)
+        ultima = ProgettoApp.data(d["ultima"] as? String)
+        esito = d["esito"] as? String ?? ""
+    }
+
+    /// La prossima volta come nel mockup: «oggi 9:00», «domani 9:00», «lun 14 dic 9:00»; ogni ora «fra 23 min».
+    func quando(_ ora: Date = Date()) -> String {
+        guard let p = prossima else { return "" }
+        if ogni == "ora" { return "fra \(max(1, Int((p.timeIntervalSince(ora) / 60).rounded()))) min" }
+        return AutomazioneApp.giorno(p, ora)
+    }
+
+    /// «oggi 9:00», «ieri 9:00», «domani 9:00», «lun 14 dic 9:00» (l'ora di Roma).
+    static func giorno(_ d: Date, _ ora: Date = Date()) -> String {
+        var cal = Calendar(identifier: .gregorian)
+        cal.timeZone = TimeZone(identifier: "Europe/Rome") ?? .current
+        let c = cal.dateComponents([.day, .month, .weekday, .hour, .minute], from: d)
+        let orario = "\(c.hour ?? 0):" + String(format: "%02d", c.minute ?? 0)
+        if cal.isDate(d, inSameDayAs: ora) { return "oggi \(orario)" }
+        if let dom = cal.date(byAdding: .day, value: 1, to: ora), cal.isDate(d, inSameDayAs: dom) { return "domani \(orario)" }
+        if let ieri = cal.date(byAdding: .day, value: -1, to: ora), cal.isDate(d, inSameDayAs: ieri) { return "ieri \(orario)" }
+        let giorni = ["dom", "lun", "mar", "mer", "gio", "ven", "sab"], mesi = ["gen", "feb", "mar", "apr", "mag", "giu", "lug", "ago", "set", "ott", "nov", "dic"]
+        return "\(giorni[max(0, min(6, (c.weekday ?? 1) - 1))]) \(c.day ?? 1) \(mesi[max(0, min(11, (c.month ?? 1) - 1))]) \(orario)"
     }
 }
 
@@ -35,6 +66,8 @@ nonisolated struct CostiMeseApp: Equatable {
     var altro = 0
     var costoAltro: Double = 0
     var cara: (nome: String, costo: Double)?
+    var avvii = 0                  // 15.0 (13): i programmi avviati su GitHub questo mese
+    var minuti = 0
 
     init() {}
     init(_ d: [String: Any]) {
@@ -45,10 +78,13 @@ nonisolated struct CostiMeseApp: Equatable {
         altro = (a["n"] as? NSNumber)?.intValue ?? 0
         costoAltro = (a["costo"] as? NSNumber)?.doubleValue ?? 0
         if let k = d["cara"] as? [String: Any], let n = k["nome"] as? String { cara = (n, (k["costo"] as? NSNumber)?.doubleValue ?? 0) }
+        let p = d["programmi"] as? [String: Any] ?? [:]
+        avvii = (p["avvii"] as? NSNumber)?.intValue ?? 0
+        minuti = (p["minuti"] as? NSNumber)?.intValue ?? 0
     }
 
     static func == (a: CostiMeseApp, b: CostiMeseApp) -> Bool {
-        a.totale == b.totale && a.create == b.create && a.altro == b.altro && a.cara?.nome == b.cara?.nome
+        a.totale == b.totale && a.create == b.create && a.altro == b.altro && a.cara?.nome == b.cara?.nome && a.avvii == b.avvii && a.minuti == b.minuti
     }
 }
 
@@ -70,6 +106,8 @@ final class OfficinaApp: ObservableObject {
     @Published private(set) var mese = CostiMeseApp()
     @Published private(set) var caricato = false
     @Published private(set) var errore: String?
+    /// 15.0 (13): l'app da aprire appena la sezione la vede (la notifica «Pronta: … La apro, Sir?» toccata).
+    @Published var daAprire: String?
 
     private static var indirizzo: URL? {
         URL(string: Impostazioni.indirizzo.replacingOccurrences(of: "/functions/v1/jarvis", with: "/functions/v1/jarvis-app"))
@@ -115,6 +153,41 @@ final class OfficinaApp: ObservableObject {
         return p
     }
 
+    /// 15.0 (13) · un'automazione dalla frase: l'orario e i passi li capisce la funzione (modello veloce, circa 0,001 $; se serve un
+    /// programma, lo costruisce: circa 0,05 $). Nil + motivo: la frase di JARVIS quando non si può fare.
+    func creaAutomazione(_ frase: String, nome: String) async -> (automazione: AutomazioneApp?, detta: String, prima: String, costo: Double, programma: String?, motivo: String?) {
+        guard let o = await chiamaApp(["azione": "crea", "descrizione": frase, "tipo": "AUTOMAZIONE", "nome": nome], attesa: 60) else {
+            return (nil, "", "", 0, nil, nil)
+        }
+        let costo = (o["costo"] as? NSNumber)?.doubleValue ?? 0
+        segnaSpesa(costo)
+        guard let d = o["automazione"] as? [String: Any] else { return (nil, "", "", costo, nil, o["frase"] as? String) }
+        let a = AutomazioneApp(d)
+        automazioni.removeAll { $0.id == a.id }
+        automazioni.insert(a, at: 0)
+        var programma: String?
+        if let p = o["programma"] as? [String: Any] {
+            let pr = ProgettoApp(p)
+            progetti.removeAll { $0.id == pr.id }
+            progetti.insert(pr, at: 0)
+            programma = pr.nome
+        }
+        return (a, o["detta"] as? String ?? a.orario, o["prima"] as? String ?? a.quando(), costo, programma, nil)
+    }
+
+    /// La leva di un'automazione: accesa riparte dalla prossima volta da adesso. Gratis.
+    func accendi(_ a: AutomazioneApp, _ accesa: Bool) async -> Bool {
+        if let i = automazioni.firstIndex(where: { $0.id == a.id }) { automazioni[i].accesa = accesa }   // subito sullo schermo
+        guard let o = await chiamaApp(["azione": "auto_accendi", "id": Int(a.id) ?? 0, "accesa": accesa]),
+              let d = o["automazione"] as? [String: Any] else {
+            if let i = automazioni.firstIndex(where: { $0.id == a.id }) { automazioni[i].accesa = a.accesa }   // non è andata: com'era
+            return false
+        }
+        let nuova = AutomazioneApp(d)
+        if let i = automazioni.firstIndex(where: { $0.id == a.id }) { automazioni[i] = nuova }
+        return true
+    }
+
     /// «Ora»: un progetto di stanotte (o finito in errore) costruito subito.
     func ora(_ id: String) async -> Bool {
         guard let o = await chiamaApp(["azione": "ora", "id": id]), o["app"] != nil else { return false }
@@ -151,7 +224,7 @@ enum CapisciApp {
         + "programma script automazione jarvis python javascript codice mattina sera pomeriggio notte giorno giorni settimana mese ora ore oggi domani")
         .split(separator: " ").map(String.init))
     private static let doppi = #"^(rinomina|riduce|riduci|converte|converti|scarica|carica|sposta|ordina|conta|calcola|pulisce|pulisci|unisce|unisci|comprime|traduce|traduci|copia|backup|riassunto|elenco|lista|controllo|registro)$"#
-    private static let comandi = #"\b(fammi|fai|crea|creami|costruisci|costruiscimi|voglio|vorrei|serve|servirebbe|mandami|manda|inviami|controlla|controllami|segna|segnami|tieni|tenere|fare|avvisami|ricordami|dimmi)\b"#
+    private static let comandi = #"\b(fammi|fai|crea|creami|costruisci|costruiscimi|voglio|vorrei|serve|servirebbe|mandami|manda|inviami|controlla|controllami|segna|segnami|tieni|tenere|fare|avvisami|ricordami|dimmi|riassumi|riassumimi|avvisa|scrivimi|guarda|verifica|aggiornami)\b"#
 
     private static func trova(_ schema: String, _ testo: String, gruppo: Int = 1) -> String? {
         guard let r = try? NSRegularExpression(pattern: schema, options: [.caseInsensitive]),
@@ -191,7 +264,7 @@ enum CapisciApp {
     }
 
     /// La stima a creazione (col kit di JARVIS), come il mockup.
-    static let costo: [String: Double] = ["SITO": 0.10, "NEGOZIO": 0.15, "PORTFOLIO": 0.09, "APP": 0.08, "PROGRAMMA": 0.05, "AUTOMAZIONE": 0.03]
+    static let costo: [String: Double] = ["SITO": 0.10, "NEGOZIO": 0.15, "PORTFOLIO": 0.09, "APP": 0.08, "PROGRAMMA": 0.05, "AUTOMAZIONE": 0.001]   // 15.0 (13): l'automazione col modello veloce
 
     /// Un lavoro lungo (lo fa stanotte): «completo», «gestionale», tante pagine, login, pagamenti, o una descrizione lunga.
     static func lungo(_ d: String) -> Bool {
@@ -201,6 +274,7 @@ enum CapisciApp {
 
 /// I dollari all'italiana come il mockup (toLocaleString «it-IT», da 2 a 3 decimali): «0,10 $», «0,098 $», «0,001 $».
 func dollariApp(_ v: Double) -> String {
+    if v > 0 && v < 0.001 { return "< 0,001 $" }          // 15.0 (13): una spesa minuscola non è «0,00 $»
     let f = NumberFormatter()
     f.locale = Locale(identifier: "it_IT")
     f.numberStyle = .decimal
@@ -294,7 +368,28 @@ struct VistaApp: View {
     private var progetti: [ProgettoApp] { officina.progetti }
     private var inCostruzione: Bool { progetti.contains { $0.inCostruzione } }
 
+    // 15.0 (13) (debug): il corpo diviso in tre pezzi (la pagina, i lavori di sottofondo, il resto): con tutti i modificatori in una catena
+    // sola il compilatore rischiava di non finire il controllo dei tipi
     var body: some View {
+        conLavori
+            .onChange(of: desc) { _, _ in leggiTipo() }
+            // 15.0 (13): la notifica toccata apre l'app di cui parla (pronta) o dice com'è andata (errore), come il mockup
+            .onChange(of: officina.daAprire, initial: true) { _, _ in apriDaNotifica() }
+            .onChange(of: progetti) { _, _ in apriDaNotifica() }
+            .regia("App", stato: testoSchermo, azioni: azioniRegia)
+            .schedaTab("App", perLaTab) { await toccoTab($0) }              // 15.0 (12): la scheda nella 3V
+            // 15.0 (11): l'app aperta sale dal basso sopra la sezione (come `#appF` del mockup: 0,35 s, la curva dei fogli)
+            .overlay {
+                if let a = aperta {
+                    AppAperta(progetto: a) { aperta = nil; Task { await officina.aggiorna() } }
+                        .id(a.id)
+                        .transition(.move(edge: .bottom))
+                }
+            }
+            .animation(.timingCurve(0.2, 0.8, 0.2, 1, duration: 0.35), value: aperta?.id)
+    }
+
+    private var pagina: some View {
         CorniceScheda(titolo: "App", sottotitolo: sottotitolo, icona: "bacchetta", tinta: tinta, pronto: officina.caricato) {
             ProveOloVista(sezione: .app, altezza: 260, crea: { prove.crea($0) }) { k, gc, W, H, t, M in
                 prove.disegna(k, &gc, W, H, t, M, datiOlo, piccolo: false)
@@ -308,7 +403,23 @@ struct VistaApp: View {
             }
             elenco
         }
+    }
+
+    /// La pagina coi lavori di sottofondo: l'elenco che si rilegge, le automazioni, la dettatura della tab.
+    private var conLavori: some View {
+        pagina
         .task { await officina.aggiorna() }
+        // 15.0 (13): le automazioni davanti agli occhi restano vere: ogni minuto l'ora della riga («fra 23 min», «oggi» → «domani») e,
+        // passata l'ora di una accesa, l'elenco da capo (la prossima volta e l'ultimo esito); dietro, fermo
+        .task(id: dietro) {
+            guard !dietro else { return }
+            while !Task.isCancelled {
+                try? await Task.sleep(for: .seconds(60))
+                guard !Task.isCancelled, !officina.automazioni.isEmpty else { continue }
+                orologio = Date()
+                if officina.automazioni.contains(where: { $0.accesa && ($0.prossima ?? .distantFuture) < Date() }) { await officina.aggiorna() }
+            }
+        }
         // mentre una costruisce: l'elenco ogni 2 secondi (la percentuale, il passo, Pronta). 15.0 (12): dietro (anche nella 3V, dove
         // la scheda mostra le percentuali) ogni 4 secondi; senza lavori fermo. Solo letture del database: niente crediti
         .task(id: inCostruzione ? (dietro ? 2 : 1) : 0) {
@@ -344,18 +455,6 @@ struct VistaApp: View {
             if a.pronta { tabTesto = "Pronta: \(a.nome). La trova in App."; tabApp = nil }
             else if a.inErrore { tabTesto = "Non sono riuscito a finire \(a.nome), Sir: la trova in App."; tabApp = nil }
         }
-        .onChange(of: desc) { _, _ in leggiTipo() }
-        .regia("App", stato: testoSchermo, azioni: azioniRegia)
-        .schedaTab("App", perLaTab) { await toccoTab($0) }              // 15.0 (12): la scheda nella 3V
-        // 15.0 (11): l'app aperta sale dal basso sopra la sezione (come `#appF` del mockup: 0,35 s, la curva dei fogli)
-        .overlay {
-            if let a = aperta {
-                AppAperta(progetto: a) { aperta = nil; Task { await officina.aggiorna() } }
-                    .id(a.id)
-                    .transition(.move(edge: .bottom))
-            }
-        }
-        .animation(.timingCurve(0.2, 0.8, 0.2, 1, duration: 0.35), value: aperta?.id)
     }
 
     private var sottotitolo: String {
@@ -457,8 +556,9 @@ struct VistaApp: View {
         let nomeMese: String = meseOggi.prefix(1).uppercased() + String(meseOggi.dropFirst())
         var t = "\(nomeMese): \(dollariApp(m.totale)), Sir. "
         t += m.create == 0 ? "Nessuna app creata questo mese" : "\(m.create) app create (\(dollariApp(m.costoCreate)))"
-        if m.altro > 0 { t += ", \(m.altro) tra modifiche, voce e domande (\(dollariApp(m.costoAltro)))" }
+        if m.altro > 0 { t += ", \(m.altro) tra modifiche, voce, domande e automazioni (\(dollariApp(m.costoAltro)))" }
         t += "."
+        if m.avvii > 0 { t += " Programmi: \(m.avvii) \(m.avvii == 1 ? "avvio" : "avvii") su GitHub, \(m.minuti) \(m.minuti == 1 ? "minuto" : "minuti") (dentro i gratis)." }
         if let c = m.cara { t += " La più cara: \(c.nome), \(dollariApp(c.costo))." }
         dice(t, tieniHUD: true)
     }
@@ -601,16 +701,30 @@ struct VistaApp: View {
         guard !d.isEmpty else { scrive = true; dice("Cosa le costruisco, Sir? Me lo descriva qui sopra o lo detti."); return nil }
         let c = CapisciApp.capisci(d, scelto: campo && tipoMano ? tipo : "")
         let ti = c.tipo, costo = "stima \(dollariApp(CapisciApp.costo[ti] ?? 0.08))"
-        guard ti != "AUTOMAZIONE" else {
-            dice("Le automazioni arrivano col loro pezzo, Sir: questa per ora non la posso accendere. La descrizione resta qui.")
-            return nil
-        }
         // un nome già usato non si ripete: «Lavori» c'è già → «Sito lavori»
         let usati = Set(progetti.map { $0.nome.lowercased() } + officina.automazioni.map { $0.nome.lowercased() })
         var nome = c.nome
         if usati.contains(nome.lowercased()) {
             let doppio: String = ti.lowercased() + " " + nome.lowercased()
             nome = doppio.prefix(1).uppercased() + String(doppio.dropFirst())
+        }
+        // 15.0 (13) · le automazioni: l'orario e i passi li capisce la funzione; JARVIS dice quando parte (come il mockup)
+        if ti == "AUTOMAZIONE" {
+            lavoro = true
+            defer { lavoro = false }
+            let r = await officina.creaAutomazione(d, nome: nome)
+            guard r.automazione != nil else {
+                dice(r.motivo ?? "Non raggiungo l'officina, Sir: la descrizione resta qui, riprovi fra poco.", costo: r.costo > 0 ? dollariApp(r.costo) : "")
+                return nil
+            }
+            if campo { desc = ""; tipo = ""; tipoMano = false; scrive = false }
+            if let pr = r.programma {
+                dice("Fatta, Sir: per questa scrivo il programma «\(pr)» (circa 0,05 $); parte \(r.detta), la prima volta \(r.prima).",
+                     costo: dollariApp(r.costo))
+            } else {
+                dice("Fatta, Sir: parte \(r.detta), la prima volta \(r.prima).", costo: dollariApp(r.costo))
+            }
+            return nil
         }
         let lungo = stanotte || CapisciApp.lungo(d)
         lavoro = true
@@ -800,6 +914,8 @@ struct VistaApp: View {
         }
     }
 
+    /// 15.0 (13): come `rigaAuto` del mockup: l'orario e la prossima volta (o «spenta»), la leva a destra; toccata, JARVIS dice
+    /// com'è andato l'ultimo giro.
     private func rigaAutomazione(_ a: AutomazioneApp) -> some View {
         HStack(spacing: 12) {
             SegnoApp(tipo: "AUTOMAZIONE").frame(width: 20, height: 20).foregroundStyle(tinta)
@@ -808,15 +924,37 @@ struct VistaApp: View {
                 .overlay(RoundedRectangle(cornerRadius: 11).stroke(tinta.opacity(0.38), lineWidth: 1))
             VStack(alignment: .leading, spacing: 3) {
                 Text(a.nome).font(.system(size: 15, weight: .semibold)).foregroundStyle(.white).lineLimit(1)
-                Text((a.frase + (a.accesa ? "" : " · spenta")).uppercased()).font(.system(size: 10, weight: .medium, design: .monospaced)).tracking(0.8)
+                Text(((a.orario.isEmpty ? a.frase : a.orario) + (a.accesa ? (a.prossima == nil ? "" : " · " + a.quando(orologio)) : " · spenta")).uppercased())
+                    .font(.system(size: 10, weight: .medium, design: .monospaced)).tracking(0.8)
                     .foregroundStyle(Color.tenue).lineLimit(1)
             }
             .frame(maxWidth: .infinity, alignment: .leading)
+            LevaApp(accesa: a.accesa, tinta: tinta) { Task { await leva(a) } }
         }
         .padding(.vertical, 11).padding(.horizontal, 12)
         .background(LinearGradient(colors: [tinta.opacity(0.06), tinta.opacity(0.015)], startPoint: .leading, endPoint: .trailing))
         .clipShape(RoundedRectangle(cornerRadius: 14))
         .overlay(RoundedRectangle(cornerRadius: 14).stroke(Self.bordo, lineWidth: 1))
+        .contentShape(RoundedRectangle(cornerRadius: 14))
+        .onTapGesture { Suoni.tocco(); diceAutomazione(a) }
+        .accessibilityAction(named: "Ultimo giro") { diceAutomazione(a) }   // la leva resta un tasto a sé per VoiceOver
+    }
+
+    /// L'ultimo giro di un'automazione, scritto nel riquadro di JARVIS.
+    private func diceAutomazione(_ a: AutomazioneApp) {
+        guard let u = a.ultima else {
+            dice(a.accesa ? "\(a.nome) non è ancora partita, Sir: la prima volta \(a.quando(orologio))." : "\(a.nome) è spenta, Sir: la riaccende con la leva.")
+            return
+        }
+        let esito = a.esito.isEmpty ? "fatto" : a.esito
+        dice("\(a.nome), ultimo giro \(AutomazioneApp.giorno(u, orologio)): \(esito)." + (a.accesa ? " La prossima \(a.quando(orologio))." : " Ora è spenta."))
+    }
+
+    /// La leva: accesa o spenta subito sullo schermo; se la funzione non risponde torna com'era e JARVIS lo dice.
+    private func leva(_ a: AutomazioneApp) async {
+        Suoni.tocco()
+        orologio = Date()
+        if !(await officina.accendi(a, !a.accesa)) { dice("Non raggiungo l'officina, Sir: \(a.nome) resta \(a.accesa ? "accesa" : "spenta").") }
     }
 
     private func toccaRiga(_ a: ProgettoApp) {
@@ -826,6 +964,13 @@ struct VistaApp: View {
         if a.inAttesa { dice("Ci lavoro stanotte, Sir: alle 7 la trova pronta. Se la vuole subito, tocchi Ora."); return }
         if a.inErrore { dice("Non sono riuscito a finirla, Sir: \(a.passo.isEmpty ? "il file non era completo" : a.passo). Tocchi Ora per riprovare."); return }
         apri(a)
+    }
+
+    /// L'app della notifica toccata: appena è nell'elenco (si apre la sezione e intanto arriva l'elenco).
+    private func apriDaNotifica() {
+        guard let id = officina.daAprire, let a = progetti.first(where: { $0.id == id }) else { return }
+        officina.daAprire = nil
+        if a.pronta { scelta = a.id; apri(a) } else { toccaRiga(a) }
     }
 
     /// L'app pronta, a schermo pieno (VOCE · MODIFICA · VERSIONI · PUBBLICA · CODICE): AppAperta.swift.
@@ -1024,5 +1169,35 @@ private struct PuntoVivo: View {
             Circle().fill(tinta).frame(width: 6, height: 6).shadow(color: tinta, radius: 4).opacity(0.35 + 0.65 * f)
         }
         .frame(width: 6, height: 6)
+    }
+}
+
+/// 15.0 (13) · la leva delle automazioni, come `.leva` del mockup: 40 × 24, bordo ciano e pallino pieno che si accende quando è accesa.
+struct LevaApp: View {
+    let accesa: Bool
+    let tinta: Color
+    let tocca: () -> Void
+
+    var body: some View {
+        Button(action: tocca) {
+            ZStack(alignment: .leading) {
+                Capsule().fill(tinta.opacity(0.03))
+                Capsule().stroke(accesa ? tinta : Color.ciano.opacity(0.22), lineWidth: 1)
+                Circle()
+                    .fill(accesa ? tinta : Color.clear)
+                    .overlay(Circle().stroke(accesa ? tinta : Color.tenue, lineWidth: 1.5))
+                    .frame(width: 14, height: 14)
+                    .shadow(color: accesa ? tinta : .clear, radius: 5)
+                    .offset(x: accesa ? 21 : 5)
+            }
+            .frame(width: 40, height: 24)
+            .shadow(color: accesa ? tinta.opacity(0.25) : .clear, radius: 6)
+            .animation(.timingCurve(0.2, 0.8, 0.2, 1, duration: 0.2), value: accesa)
+            .frame(width: 44, height: 44)                                  // il tocco largo come vuole Apple, la leva resta 40 × 24
+            .contentShape(Rectangle())
+        }
+        .buttonStyle(.plain)
+        .accessibilityLabel(accesa ? "Accesa" : "Spenta")
+        .accessibilityAddTraits(accesa ? .isSelected : [])
     }
 }

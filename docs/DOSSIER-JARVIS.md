@@ -164,11 +164,24 @@ MARK XV (sezione App) e la pagina «JARVIS App» (`/home/claude/app-mock`, pagin
 - **Colori:** gli strumenti (APP, programmi) coi colori di JARVIS; quello che va fuori (siti, negozi, portfolio) coi colori suoi.
 - **Pezzi:** 1 tabelle e funzione (12 dic) · 2 la sezione in Swift, 15.0 (10) · 3 l'app aperta a schermo pieno, 15.0 (11) (VOCE · MODIFICA ·
   VERSIONI · PUBBLICA · CODICE, voce dentro le app col modello veloce: scelta B; pubblicazione su GitHub Pages, repository
-  `matteocosta1.github.io`, scelta del signore 12 dic) · 5 orologio e tab, 15.0 (12) · poi le automazioni e AVVIA dei programmi.
+  `matteocosta1.github.io`, scelta del signore 12 dic) · 5 orologio e tab, 15.0 (12) · 6 automazioni e AVVIA, 15.0 (13).
 - **Orologio e tab (15.0 (12)):** si crea a voce anche dal polso (icona App prima di Social, `AppOrologio.swift`: dettatura dell'orologio,
   gratis) e dalla scheda della 3V (CREA A VOCE, la stessa forma delle altre schede). Il tipo, il nome e il lavoro lungo li capisce la funzione
   (`crea` con `auto: true`, la stessa logica del CREA dell'iPhone); le automazioni rispondono 409 finché non arriva il loro pezzo.
   Il modello del progetto e la bacchetta stanno in `ModelloApp.swift`, condiviso con l'orologio insieme a `OlogrammiApp.swift`.
+- **Automazioni (15.0 (13), scelta del signore 14:01: passi fissi + programmi):** la frase («ogni giorno alle 9 controlla gli ordini di
+  Denim e avvisami») diventa un orario (capito dal codice, ora di Roma) e dei passi fissi scritti una volta dal modello veloce (~0,0002 $):
+  `sito` (risponde? è cambiato?), `dati` (una sua app: elementi nuovi?), `chiedi` (il modello veloce coi dati letti, ~0,0002 $ a giro),
+  `programma` (avvia un suo programma), `avvisa` (la notifica). Un passo con «se» falso ferma il giro: niente notifiche a vuoto. Quello che i
+  passi non sanno fare diventa un programma (l'officina lo scrive, ~0,01–0,05 $). Quello che JARVIS non vede (la posta) lo dice col motivo.
+  Il giro: pg_cron `jarvis-app-auto` ogni minuto guarda nel database e chiama la funzione solo se una deve partire. Nell'app: la riga con
+  l'orario e la prossima volta, la leva; toccata, l'ultimo giro.
+- **AVVIA (scelta del signore: repository privato):** il programma gira su GitHub nel repository privato `Matteocosta1/jarvis-programmi`
+  (workflow «Avvia», Linux leggero `ubuntu-slim`, 0,002 $ al minuto dei gratis del piano; `.jarvis/esegui.py`). JARVIS scrive
+  `richieste/<avvio>.json` (l'avvio e una chiave usa e getta, niente codice né file); il runner chiede il codice e i link firmati dei file
+  della cartella dell'Archivio (prima riga del programma `# CARTELLA: …`, se no `programmi/<id>`), lo fa girare in `archivio/`, rimette i
+  file nuovi o cambiati e manda il registro; poi la richiesta si cancella (`[skip ci]`). Tabella `jarvis_avvii`. Provato: ~30 s di attesa
+  su GitHub, poi il programma; 1 minuto a avvio.
 
 ## 12. Lavori in sospeso
 

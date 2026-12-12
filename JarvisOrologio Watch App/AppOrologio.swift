@@ -144,17 +144,22 @@ struct VistaAppOrologio: View {
         defer { invio = false }
         WKInterfaceDevice.current().play(.click)
         testo = "«\(d)»"
-        guard let o = await Self.chiama(["azione": "crea", "descrizione": d, "auto": true], attesa: 20) else {
+        guard let o = await Self.chiama(["azione": "crea", "descrizione": d, "auto": true], attesa: 60) else {
             testo = "Non raggiungo l'officina, Sir: riprovi fra poco."
             WKInterfaceDevice.current().play(.failure)
             return
         }
-        if o["automazione"] as? Bool == true {
-            testo = "Le automazioni arrivano col loro pezzo, Sir: questa per ora non la posso accendere."
+        // 15.0 (13): un'automazione («ogni giorno alle 9 …»): la funzione capisce orario e passi; JARVIS dice quando parte
+        if let a = o["automazione"] as? [String: Any] {
+            let detta = o["detta"] as? String ?? (a["orario"] as? String ?? "")
+            let prima = o["prima"] as? String ?? ""
+            testo = "Fatta, Sir: parte \(detta)" + (prima.isEmpty ? "." : ", la prima volta \(prima).")
+            WKInterfaceDevice.current().play(.success)
             return
         }
         guard let r = o["app"] as? [String: Any] else {
-            testo = "Non è partita, Sir: " + (o["errore"] as? String ?? "l'officina non risponde") + "."
+            // la frase di JARVIS col motivo, se c'è (es. una cosa che da qui non vede), se no l'errore
+            testo = o["frase"] as? String ?? ("Non è partita, Sir: " + (o["errore"] as? String ?? "l'officina non risponde") + ".")
             WKInterfaceDevice.current().play(.failure)
             return
         }

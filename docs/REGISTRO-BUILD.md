@@ -3521,6 +3521,40 @@ Dentro (tutto sopra la 44, sullo stesso ramo `claude/build-23`):
 - **Cervello 336 (il signore, 14:26: «pubblica»):** `archivio_salva` con `come: "pdf" | "zip"`, `file`, `da_cartella` → `jarvis-file` (nessuno strumento nuovo; una frase della regola dell'Archivio ampliata: «con come per un PDF o uno ZIP»). Commit `51b8ad1`, sha256 `7ad1d9e3…3123`, versione 336 ACTIVE, prova generale superata. **Costo: 0,83 $** (17 chiamate della prova generale; alle 14:25 il riscaldo ordinario della cache, 0,29 $, non c'entra con la pubblicazione).
 - jarvis-file v6 pubblicata (`cbf25e5`, sha256 `2a5b6768…10cb6`).
 
+## 12 dic, 14:01–15:10 · 15.0 (13) · SEZIONE APP, PEZZO 6: AUTOMAZIONI E AVVIA + IL DEBUG DI TUTTA LA SEZIONE (il signore, 14:01: «falle insieme con massima competenza»; 14:08: «debuggare… tutti i passaggi di queste nuove build che riguardano app… ricompilare»)
+- **Scelte del signore (14:05):** programmi su un repository privato nuovo (`jarvis-programmi`, creato da lui alle 14:07); automazioni a passi fissi + programmi.
+- **Database** (migrazione `jarvis_app_pezzo6_automazioni`): `jarvis_automazioni` + regola, passi, memoria, giri, costo; tabella `jarvis_avvii`;
+  `sveglia_jarvis_auto()` e pg_cron `jarvis-app-auto` (ogni minuto, chiama la funzione solo se serve).
+- **Funzione `jarvis-app` v12** (commit `3068206`): automazioni (orario in ora di Roma, provato d'estate e al cambio dell'ora; passi validati;
+  nome dato dal modello; frasi col Lei e «Sir»), `auto_accendi`, `avvia`, `avvio`, `giro`, e le tre chiamate del runner con la chiave del
+  suo avvio. Le regole dei programmi: girano da soli su GitHub nella copia della cartella dell'Archivio, una riga a schermo per passo.
+- **Repository `jarvis-programmi`:** workflow «Avvia» (ubuntu-slim, Python 3.12, Pillow) e `.jarvis/esegui.py`.
+- **Prove vere (col suo via, 14:23: «sì, tutte»):**
+  - AVVIA di «Prova motore» (scritto da me): 2 file nell'Archivio, il secondo avvio li ritrova e non li ricarica; ~30 s di attesa, 1 minuto.
+  - «Conta occhi» scritto dall'officina (0,008 $): `# CARTELLA: occhi`, 21 file scaricati, «19 foto, 3,1 MB», 20 s.
+  - automazioni: «ogni ora controlla il sito mostra» (sito/giu + avvisa: notifica vera, il sito non è pubblicato → 404, giusto);
+    «ogni mattina leggimi la posta» → «Da qui non vedo la sua posta, Sir…»; «ogni domenica alle 3 avvia il programma conta occhi» →
+    giro forzato, programma partito, notifica «Conta occhi: fatto · …», prossima domenica 3:00. Tutte spente dopo la prova.
+  - Costo delle prove: ~0,01 $ (6 automazioni ~0,0008 $, il programma 0,008 $); GitHub: 3 minuti dei gratis.
+- **iPhone, 15.0 (13):** CREA crea le automazioni («Fatta, Sir: parte ogni giorno alle 9:00, la prima volta domani 9:00»); la riga con
+  orario · prossima volta e la **leva** (come `.leva` del mockup); toccata, JARVIS dice l'ultimo giro; ogni minuto la riga resta vera.
+  AVVIA vivo nella pagina del programma: «In coda su GitHub…», «Gira su GitHub · N s», poi il registro (in arancio se non è finito);
+  aperto, mostra l'ultimo avvio. COSTI: «Programmi: N avvii su GitHub, M minuti (dentro i gratis)». Orologio e tab creano anche le automazioni.
+- **Il debug (trovato e corretto):**
+  1. la notifica «Pronta: … La apro, Sir?» apriva solo la sezione: ora apre l'app (come il mockup); se è finita in errore, JARVIS lo dice;
+  2. «ogni sera alle 8» diventava le 8:00 (anche nel mockup): ora 20:00;
+  3. il nome delle automazioni preso dall'indirizzo («Matteocosta1»): ora lo dà il modello («Controllo sito Mostra»); più parole di comando
+     (riassumi, avvisa, verifica…) per il nome di tutte le app, uguale nell'app, nella funzione e nel mockup;
+  4. le frasi delle automazioni dicevano «Signore»: ora il Lei e «Sir»;
+  5. VOCE col microfono che non parte restava su «LA ASCOLTO»: ora lo dice; su un programma diceva «pagina da leggere»: ora «lo fa partire AVVIA»;
+  6. TORNA a una versione non riuscito non diceva niente: ora lo dice;
+  7. una spesa minuscola si leggeva «0,00 $»: ora «< 0,001 $»;
+  8. la stima dell'automazione era 0,03 $ (mockup): con il modello veloce è 0,001 $ (app e mockup);
+  9. nel mockup la spesa di un'automazione finiva tra le «app create»: ora tra «modifiche, voce, domande e automazioni», come nell'app.
+- **Mockup allineati:** riga dell'automazione toccata (l'ultimo giro), AVVIA come l'app, i COSTI coi programmi.
+- **Da decidere (proposte, non applicate):** (a) un'APP col kit messa online su GitHub Pages si apre vuota e non salva i dati (i dati vivono
+  in JARVIS): meglio che PUBBLICA lo dica come per i negozi?; (b) le automazioni non si cancellano dall'app (nel mockup c'è solo la leva).
+
 ## 12 dic, 13:25–14:10 · 15.0 (12) · SEZIONE APP, PEZZO 5: OROLOGIO E TAB (il signore, 12:58: «andiamo avanti col resto con massima competenza»)
 - **Funzione `jarvis-app` v9** (commit `c6b1c59`, sha256 `3f1dfb52…242b`): `crea` con `auto: true` (dal polso e dalla tab, dove si detta e basta)
   capisce tipo, nome (mai uno già usato: «Mostra» c'è → «Sito mostra») e lavoro lungo (va stanotte) con la stessa logica del CREA dell'iPhone
