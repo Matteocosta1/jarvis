@@ -3540,6 +3540,8 @@ Dentro (tutto sopra la 44, sullo stesso ramo `claude/build-23`):
   lo suona l'app (la traccia ne ha 24). La molla svelta parte sempre dalla 16ª, così le prime 24 restano identiche a prima.
 - **Mockup allineati:** la scheda della tab con la stessa forma dell'app (APP, le app in costruzione, CREA A VOCE, la frase; «qui sopra»);
   al polso la carta creata da lì col punto; **corretto un errore del mockup**: nella barra del polso l'icona App era la scritta «undefined».
+- **Mockup:** MARK XV v 1797079241-cbe1, «JARVIS App» v 1797079243-9bd8.
+- **15.0 (12): commit a7436dd, Compila run 48975361832 VERDE (0 errori, 0 warning), 12 minuti. Minuti GitHub: gratis (repository pubblico). Crediti API del pezzo 5: 0 $ (solo prove gratis).**
 - **Da decidere:** il 25° clic dell'avvio del polso nella traccia (come il 13 nov per Social) invece del clic dell'app.
 
 ## 12 dic, 12:58–13:25 · 15.0 (11) · SEZIONE APP, PEZZO 3: L'APP APERTA A SCHERMO PIENO (il signore, 12:58: «andiamo avanti col resto con massima competenza»)
