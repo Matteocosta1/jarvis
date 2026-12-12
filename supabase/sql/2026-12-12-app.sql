@@ -1,0 +1,63 @@
+-- 12 dic 2026 · Sezione App, pezzo 1 (il signore, 12:02: «sì»): i progetti, le loro versioni, i dati delle app, le automazioni.
+-- Tabelle con RLS senza regole: le legge e le scrive solo la funzione jarvis-app (service role), come le altre di JARVIS.
+
+create table if not exists public.jarvis_app (
+  id          text primary key,                       -- il nome in minuscolo, senza spazi: «mostra», «inventario-pc»
+  nome        text not null,
+  tipo        text not null check (tipo in ('APP', 'SITO', 'NEGOZIO', 'PORTFOLIO', 'PROGRAMMA')),
+  descrizione text not null default '',               -- quello che ha chiesto il signore, con le sue parole
+  stato       text not null default 'costruzione' check (stato in ('costruzione', 'notte', 'pronta', 'errore')),
+  pct         int  not null default 0,                -- avanzamento della costruzione, 0–100
+  passo       text,                                   -- Capisco · Progetto · Codice · Prova · Pronta (o il motivo dell'errore)
+  versione    int  not null default 0,                -- la versione in uso (0 = non ancora costruita)
+  online      text,                                   -- l'indirizzo pubblico, se è online
+  dove        text,                                   -- GitHub · Supabase · Archivio
+  lingua      text,                                   -- HTML · JS, Python
+  costo       numeric(10, 4) not null default 0,      -- dollari spesi in tutto per questo progetto
+  creata      timestamptz not null default now(),
+  aggiornata  timestamptz not null default now()
+);
+
+create table if not exists public.jarvis_app_versioni (
+  id      bigint generated always as identity primary key,
+  app     text not null references public.jarvis_app (id) on delete cascade,
+  numero  int  not null,
+  codice  text not null,
+  nota    text,                                       -- cosa è cambiato in questa versione
+  costo   numeric(10, 4) not null default 0,
+  creata  timestamptz not null default now(),
+  unique (app, numero)
+);
+
+create table if not exists public.jarvis_app_dati (
+  app        text primary key references public.jarvis_app (id) on delete cascade,
+  dati       jsonb not null default '{}'::jsonb,      -- tutti i dati di un'app in un oggetto solo (es. gli ordini di Denim)
+  aggiornata timestamptz not null default now()
+);
+
+create table if not exists public.jarvis_automazioni (
+  id       bigint generated always as identity primary key,
+  nome     text not null,
+  frase    text not null,                             -- «ogni lunedì alle 9 mandami il riepilogo delle vendite»
+  orario   text,                                      -- l'orario capito (es. espressione cron)
+  accesa   boolean not null default true,
+  prossima timestamptz,
+  ultima   timestamptz,
+  esito    text,
+  creata   timestamptz not null default now()
+);
+
+alter table public.jarvis_app enable row level security;
+alter table public.jarvis_app_versioni enable row level security;
+alter table public.jarvis_app_dati enable row level security;
+alter table public.jarvis_automazioni enable row level security;
+
+-- I costi della sezione Costi: anche quelli delle app (servizio «app»), che non passano dal cervello
+create or replace function public.jarvis_costi(p_da timestamp with time zone, p_a timestamp with time zone default now())
+  returns table(modello text, chiamate bigint, token_in bigint, token_cache bigint, token_scrittura bigint, token_out bigint)
+  language sql stable set search_path to 'public'
+as $function$
+  select coalesce(modello, '?'), count(*), coalesce(sum(token_in),0)::bigint, coalesce(sum(token_cache),0)::bigint,
+         coalesce(sum(token_cache_scrittura),0)::bigint, coalesce(sum(token_out),0)::bigint
+  from public.jarvis_consumi where servizio in ('claude', 'app') and creato >= p_da and creato < p_a group by 1;
+$function$;
