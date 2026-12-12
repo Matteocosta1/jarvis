@@ -197,12 +197,13 @@ async function idee(nuove: boolean) {
 strumenti che gli farebbero risparmiare tempo nel suo lavoro e nelle sue giornate, concreti e piccoli (si costruiscono in un minuto).
 Tipi possibili: APP (uno strumento con i suoi dati), SITO, NEGOZIO, PORTFOLIO, PROGRAMMA (Python).
 Lascia fuori Discosizer, serate, locali e musica: hanno già la loro app. Non ripetere quelle che ha già.
-Rispondi SOLO con JSON: [{"nome":"una parola","frase":"…","tipo":"APP"}], dove «frase» completa «Un'app per …» (minuscola, senza punto, al massimo 12 parole).`;
+Rispondi SOLO con il JSON, senza nessuna frase prima o dopo: [{"nome":"una parola","frase":"…","tipo":"APP"}], dove «frase» completa
+«Un'app per …» (minuscola, senza punto, al massimo 12 parole).`;
   const inizio = Date.now();
   const r = await fetch("https://api.anthropic.com/v1/messages", {
     method: "POST", signal: AbortSignal.timeout(30_000),
     headers: { "content-type": "application/json", "x-api-key": Deno.env.get("ANTHROPIC_API_KEY") ?? "", "anthropic-version": "2023-06-01" },
-    body: JSON.stringify({ model: MODELLO_RAPIDO, max_tokens: 400, system: sistema,
+    body: JSON.stringify({ model: MODELLO_RAPIDO, max_tokens: 1200, system: sistema,
       messages: [{ role: "user", content: `Le app che ha già: ${gia}.\nLe sue frasi (${n}), dalla più recente:\n${frasi || "(nessuna)"}` }] }),
   });
   if (!r.ok) throw new Error(`il modello non risponde (${r.status})`);
@@ -219,6 +220,7 @@ Rispondi SOLO con JSON: [{"nome":"una parola","frase":"…","tipo":"APP"}], dove
     nome: x.nome.trim().split(/\s+/)[0].slice(0, 20), frase: x.frase.trim().replace(/[.!]+$/, "").replace(/^un'app per\s+/i, "").slice(0, 140),
     tipo: TIPI.includes(x.tipo) ? x.tipo : "APP" }));
   if (pulite.length) await db.from("jarvis_cache").upsert({ chiave: "app_idee", valore: { giorno: oggi, idee: pulite, costo }, aggiornato: new Date().toISOString() });
+  else console.error("idee non leggibili", d.stop_reason, testo.slice(0, 300));
   return { idee: pulite, costo, gia: false };
 }
 
