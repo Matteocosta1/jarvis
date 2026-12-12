@@ -3521,6 +3521,27 @@ Dentro (tutto sopra la 44, sullo stesso ramo `claude/build-23`):
 - **Cervello 336 (il signore, 14:26: «pubblica»):** `archivio_salva` con `come: "pdf" | "zip"`, `file`, `da_cartella` → `jarvis-file` (nessuno strumento nuovo; una frase della regola dell'Archivio ampliata: «con come per un PDF o uno ZIP»). Commit `51b8ad1`, sha256 `7ad1d9e3…3123`, versione 336 ACTIVE, prova generale superata. **Costo: 0,83 $** (17 chiamate della prova generale; alle 14:25 il riscaldo ordinario della cache, 0,29 $, non c'entra con la pubblicazione).
 - jarvis-file v6 pubblicata (`cbf25e5`, sha256 `2a5b6768…10cb6`).
 
+## 12 dic, 13:25–14:10 · 15.0 (12) · SEZIONE APP, PEZZO 5: OROLOGIO E TAB (il signore, 12:58: «andiamo avanti col resto con massima competenza»)
+- **Funzione `jarvis-app` v9** (commit `c6b1c59`, sha256 `3f1dfb52…242b`): `crea` con `auto: true` (dal polso e dalla tab, dove si detta e basta)
+  capisce tipo, nome (mai uno già usato: «Mostra» c'è → «Sito mostra») e lavoro lungo (va stanotte) con la stessa logica del CREA dell'iPhone
+  (`capisci` del mockup, provata su 7 frasi); le automazioni: 409 «arrivano col loro pezzo». Prove gratis: automazione 409, descrizione vuota 400,
+  elenco 200.
+- **iPhone, la scheda della 3V** (`SezioneApp.swift`): la forma di tutte le schede (le voci, i tasti col bordo, la risposta): le app in
+  costruzione con la percentuale (o «stanotte»; toccata, dice il passo), **CREA A VOCE** (anche a voce: «crea a voce», «nuova app»): ascolta
+  col Wiretap, scrive la frase nella scheda, dopo 1,4 s di silenzio (o di nuovo il tasto) la crea; poi «Ci lavoro, Sir: la vede qui sopra.» e,
+  finita, «Pronta: X. La trova in App.». Il campo CREA della sezione non si tocca. Dietro (anche nella 3V) l'elenco si rilegge ogni 4 secondi
+  mentre una costruisce (prima fermo): solo letture del database, niente crediti.
+- **Orologio** (`AppOrologio.swift`, nuova): l'icona **App** (la bacchetta) prima di Social, come nel mockup; la sezione come le altre del polso:
+  l'ologramma piccolo (ORBITA · FUCINA · ESPLOSO, la scelta dell'iPhone) con PROGETTI e «N online», **Crea a voce** (la dettatura
+  dell'orologio: voce, scarabocchio o tastiera, gratis), la frase di JARVIS, fino a 6 app (prima quelle in costruzione, quella creata da qui
+  col punto), stato vivo ogni 4 s mentre una costruisce, «Pronta: X. La trova sull'iPhone.». A voce: «apri le app» anche al polso (regia).
+  `ModelloApp.swift` (il progetto e la bacchetta, spostati da SezioneApp) e `OlogrammiApp.swift` ora sono anche dell'orologio.
+- **L'avvio del polso:** con App le icone sono 25: un colpo in più alla fine (4,684 s, 105 ms dopo, come per Social in MARK X); il clic del 25°
+  lo suona l'app (la traccia ne ha 24). La molla svelta parte sempre dalla 16ª, così le prime 24 restano identiche a prima.
+- **Mockup allineati:** la scheda della tab con la stessa forma dell'app (APP, le app in costruzione, CREA A VOCE, la frase; «qui sopra»);
+  al polso la carta creata da lì col punto; **corretto un errore del mockup**: nella barra del polso l'icona App era la scritta «undefined».
+- **Da decidere:** il 25° clic dell'avvio del polso nella traccia (come il 13 nov per Social) invece del clic dell'app.
+
 ## 12 dic, 12:58–13:25 · 15.0 (11) · SEZIONE APP, PEZZO 3: L'APP APERTA A SCHERMO PIENO (il signore, 12:58: «andiamo avanti col resto con massima competenza»)
 - **Funzione `jarvis-app` v8** (commit `6ca7b97`, sha256 `367bae16…6c71`; migrazione `jarvis_app_pezzo3_pubblicata`: colonna `pubblicata`):
   - `salva_dati` (i dati toccati con le dita, massimo 512 KB, gratis); `versioni` e `torna` (gratis);

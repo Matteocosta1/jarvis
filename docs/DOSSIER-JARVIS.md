@@ -162,9 +162,13 @@ MARK XV (sezione App) e la pagina «JARVIS App» (`/home/claude/app-mock`, pagin
 - **Costruire:** Sonnet scrive un file solo (HTML per app, siti, negozi, portfolio; Python per i programmi), circa 0,05–0,15 $ e un minuto;
   «Stanotte» (o un lavoro lungo) lo costruisce il giro delle 3 (pg_cron `jarvis-app-notte`). A fine lavoro la notifica «Pronta».
 - **Colori:** gli strumenti (APP, programmi) coi colori di JARVIS; quello che va fuori (siti, negozi, portfolio) coi colori suoi.
-- **Pezzi:** 1 tabelle e funzione (12 dic) · 2 la sezione in Swift, 15.0 (10) · poi l'app aperta a schermo pieno (VOCE · MODIFICA · VERSIONI ·
-  PUBBLICA · CODICE, voce dentro le app col modello veloce: scelta B), orologio e tab, automazioni, pubblicazione su GitHub Pages
-  (repository `matteocosta1.github.io`, scelta del signore 12 dic).
+- **Pezzi:** 1 tabelle e funzione (12 dic) · 2 la sezione in Swift, 15.0 (10) · 3 l'app aperta a schermo pieno, 15.0 (11) (VOCE · MODIFICA ·
+  VERSIONI · PUBBLICA · CODICE, voce dentro le app col modello veloce: scelta B; pubblicazione su GitHub Pages, repository
+  `matteocosta1.github.io`, scelta del signore 12 dic) · 5 orologio e tab, 15.0 (12) · poi le automazioni e AVVIA dei programmi.
+- **Orologio e tab (15.0 (12)):** si crea a voce anche dal polso (icona App prima di Social, `AppOrologio.swift`: dettatura dell'orologio,
+  gratis) e dalla scheda della 3V (CREA A VOCE, la stessa forma delle altre schede). Il tipo, il nome e il lavoro lungo li capisce la funzione
+  (`crea` con `auto: true`, la stessa logica del CREA dell'iPhone); le automazioni rispondono 409 finché non arriva il loro pezzo.
+  Il modello del progetto e la bacchetta stanno in `ModelloApp.swift`, condiviso con l'orologio insieme a `OlogrammiApp.swift`.
 
 ## 12. Lavori in sospeso
 

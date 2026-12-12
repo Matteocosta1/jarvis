@@ -1,0 +1,169 @@
+import Foundation
+import SwiftUI
+import WatchKit
+
+// MARK: - APP AL POLSO (15.0 (12), 12 dic 2026, pezzo 5) — come «APP_POLSO» del mockup MARK XV
+// Il signore (12 dic): «sul watch dico quello che voglio creare e inizio a crearlo di là sull'iPhone». Come le altre sezioni del
+// polso: in testa l'ologramma (ORBITA, FUCINA o ESPLOSO, quello scelto sull'iPhone) con PROGETTI e quante sono online; «Crea a voce»
+// (la dettatura dell'orologio, gratis); la frase di JARVIS; fino a 6 app con lo stato vivo, prima quelle in costruzione.
+// L'app la costruisce la funzione jarvis-app su Supabase: tipo, nome e lavoro lungo li capisce lei («auto», come il CREA dell'iPhone).
+// Le app si aprono e si usano sull'iPhone; qui si creano e si guardano.
+
+struct VistaAppOrologio: View {
+    @State private var progetti: [ProgettoApp] = []
+    @State private var caricato = false
+    @State private var errore: String?
+    @State private var testo = VistaAppOrologio.inizio
+    @State private var mia: String?                  // l'app creata da qui: lì arriva «Pronta»
+    @State private var invio = false
+    @State private var ora = Date()                  // le percentuali che salgono durante «Codice»
+    @State private var prove = ProveApp()
+    private let ciano = TintaOrologio.ciano
+    private static let inizio = "Dica cosa le serve"
+
+    private var inCostruzione: Bool { progetti.contains { $0.inCostruzione || $0.inAttesa } }
+    private var online: Int { progetti.filter { $0.online != nil }.count }
+
+    /// Le carte: prima quelle in costruzione (e di stanotte), poi le altre; sei al massimo.
+    private var carte: [ProgettoApp] {
+        let vive = progetti.filter { $0.inCostruzione || $0.inAttesa }
+        return Array((vive + progetti.filter { !($0.inCostruzione || $0.inAttesa) }).prefix(6))
+    }
+
+    var body: some View {
+        CorniceOrologio(titolo: "App", pronto: caricato) {
+            HStack(spacing: 8) {
+                ProvaOloPiccola(sezione: .app) { k, gc, W, H, t, M in prove.disegna(k, &gc, W, H, t, M, datiOlo, piccolo: true) }
+                    .frame(width: 46, height: 46)
+                VStack(alignment: .leading, spacing: 1) {
+                    Text("PROGETTI").font(.system(size: 8, weight: .semibold, design: .monospaced)).foregroundStyle(ciano)
+                    Text("\(progetti.count)").font(.system(size: 16, weight: .semibold, design: .rounded))
+                    Text("\(online) online").font(.system(size: 8, weight: .semibold, design: .monospaced)).foregroundStyle(.secondary)
+                }
+            }
+            // la dettatura dell'orologio (voce, scarabocchio o tastiera): detta la frase, la crea
+            TextFieldLink(prompt: Text(Self.inizio)) {
+                Label("Crea a voce", systemImage: "waveform").font(.footnote)
+            } onSubmit: { detto in
+                Task { await crea(detto) }
+            }
+            .tint(ciano)
+            .disabled(invio)
+            Text(testo).font(.footnote).foregroundStyle(.secondary).fixedSize(horizontal: false, vertical: true)
+            if let errore {
+                Text(errore).font(.footnote).foregroundStyle(.orange)
+            }
+            ForEach(carte) { a in carta(a) }
+        }
+        .task { await carica() }
+        // mentre una costruisce: l'elenco ogni 4 secondi (la percentuale, il passo, Pronta); senza lavori fermo
+        .task(id: inCostruzione) {
+            guard inCostruzione else { return }
+            while !Task.isCancelled {
+                try? await Task.sleep(for: .seconds(4))
+                guard !Task.isCancelled else { return }
+                await carica()
+                if !inCostruzione { return }
+            }
+        }
+    }
+
+    /// Una carta: il nome e lo stato a destra, sotto il passo o il tipo (come `cartePolso` del mockup).
+    private func carta(_ a: ProgettoApp) -> some View {
+        let stato = a.inAttesa ? "stanotte" : a.inCostruzione ? "\(a.pctOra(ora))%" : a.inErrore ? "errore" : a.online != nil ? "online" : "pronta"
+        let riga = a.inCostruzione ? "In costruzione · \(a.passo)" : a.inAttesa ? "Pronta alle 7:00" : "\(a.tipo.lowercased()) · \(a.quando)"
+        return VStack(alignment: .leading, spacing: 1) {
+            HStack(spacing: 6) {
+                HStack(spacing: 4) {
+                    if a.id == mia { Circle().fill(ciano).frame(width: 5, height: 5) }     // quella creata da qui
+                    Text(a.nome).font(.system(size: 11, weight: .bold)).lineLimit(1)
+                }
+                Spacer(minLength: 4)
+                Text(stato).font(.system(size: 8, design: .monospaced)).foregroundStyle(a.inErrore ? Color.orange : Color.secondary)
+            }
+            Text(riga).font(.system(size: 10)).foregroundStyle(.secondary).lineLimit(2)
+        }
+        .padding(6).background(Color.white.opacity(a.id == mia ? 0.08 : 0.05)).clipShape(RoundedRectangle(cornerRadius: 8))
+    }
+
+    /// Quello che l'ologramma legge (sul polso non si tocca: le app si aprono sull'iPhone).
+    private var datiOlo: DatiAppOlo {
+        DatiAppOlo(app: progetti, scelta: mia, ora: ora, scegli: { _ in }, apri: { _ in }, costruisciOra: { _ in })
+    }
+
+    // MARK: la funzione jarvis-app (come l'iPhone, con la parola d'ordine dell'orologio)
+
+    private static var indirizzo: URL? {
+        let base = ImpostazioniOrologio.indirizzo
+        return URL(string: base.hasSuffix("/jarvis") ? String(base.dropLast(7)) + "/jarvis-app" : base.replacingOccurrences(of: "/jarvis", with: "/jarvis-app"))
+    }
+
+    private static func chiama(_ corpo: [String: Any], attesa: TimeInterval) async -> [String: Any]? {
+        let token = PortachiaviOrologio.leggi()
+        guard !token.isEmpty, let url = indirizzo else { return nil }
+        var req = URLRequest(url: url)
+        req.httpMethod = "POST"
+        req.timeoutInterval = attesa
+        req.setValue("application/json", forHTTPHeaderField: "Content-Type")
+        req.setValue(token, forHTTPHeaderField: "x-jarvis-token")
+        req.httpBody = try? JSONSerialization.data(withJSONObject: corpo)
+        guard let (d, _) = try? await URLSession.shared.data(for: req) else { return nil }
+        return (try? JSONSerialization.jsonObject(with: d)) as? [String: Any]
+    }
+
+    private func carica() async {
+        defer { caricato = true }
+        guard !PortachiaviOrologio.leggi().isEmpty else { errore = "Manca la parola d'ordine, Sir: apra JARVIS sull'iPhone."; return }
+        guard let o = await Self.chiama(["azione": "elenco"], attesa: 20) else {
+            if progetti.isEmpty { errore = "Non raggiungo l'officina, Sir." }
+            return
+        }
+        if let e = o["errore"] as? String { errore = e; return }
+        let nuovi = (o["app"] as? [[String: Any]] ?? []).map { ProgettoApp($0) }.filter { !$0.id.isEmpty }
+        if nuovi != progetti { progetti = nuovi }
+        ora = Date()
+        errore = nil
+        // l'app creata da qui: «Pronta» (o l'errore) arriva anche sul polso
+        if let id = mia, let a = progetti.first(where: { $0.id == id }), !a.inCostruzione, !a.inAttesa {
+            if a.pronta {
+                testo = "Pronta: \(a.nome). La trova sull'iPhone."
+                WKInterfaceDevice.current().play(.success)
+            } else if a.inErrore {
+                testo = "Non sono riuscito a finire \(a.nome), Sir: la trova sull'iPhone."
+                WKInterfaceDevice.current().play(.failure)
+            }
+            mia = nil
+        }
+    }
+
+    /// La frase detta: la funzione capisce tipo e nome (mai uno già usato) e la costruisce; il lavoro lungo va stanotte.
+    private func crea(_ detto: String) async {
+        let d = detto.trimmingCharacters(in: .whitespacesAndNewlines)
+        guard !d.isEmpty, !invio else { return }
+        invio = true
+        defer { invio = false }
+        WKInterfaceDevice.current().play(.click)
+        testo = "«\(d)»"
+        guard let o = await Self.chiama(["azione": "crea", "descrizione": d, "auto": true], attesa: 20) else {
+            testo = "Non raggiungo l'officina, Sir: riprovi fra poco."
+            WKInterfaceDevice.current().play(.failure)
+            return
+        }
+        if o["automazione"] as? Bool == true {
+            testo = "Le automazioni arrivano col loro pezzo, Sir: questa per ora non la posso accendere."
+            return
+        }
+        guard let r = o["app"] as? [String: Any] else {
+            testo = "Non è partita, Sir: " + (o["errore"] as? String ?? "l'officina non risponde") + "."
+            WKInterfaceDevice.current().play(.failure)
+            return
+        }
+        let p = ProgettoApp(r)
+        progetti.removeAll { $0.id == p.id }
+        progetti.insert(p, at: 0)
+        mia = p.id
+        ora = Date()
+        testo = p.inAttesa ? "È un lavoro lungo, Sir: alle 7 la trova pronta." : "Ci lavoro sull'iPhone, Sir. Glielo dico quando è pronta."
+        WKInterfaceDevice.current().play(.success)
+    }
+}

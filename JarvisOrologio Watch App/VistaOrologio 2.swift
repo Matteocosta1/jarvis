@@ -279,7 +279,8 @@ struct VistaOrologio: View {
             case .interprete: jarvis.chiedi("Fammi da interprete: ti dirò una frase e la lingua, tu traducila e dimmela ad alta voce.")
             case .diario, .sonno, .cuore, .briefing, .meteo, .email, .spesa, .shazam, .serata, .ricordi, .github, .supabase, .archivio, .bea,
                  .musica,                                    // build 23: MUSICA, la musica dell'iPhone comandata dal polso
-                 .sistemi, .impostazioni, .costi: scheda = r  // build 30: SISTEMI, IMPOSTAZIONI e COSTI anche al polso
+                 .sistemi, .impostazioni, .costi,             // build 30: SISTEMI, IMPOSTAZIONI e COSTI anche al polso
+                 .app: scheda = r                             // 15.0 (12): APP, si crea a voce dal polso
             case .pulisci: svuotaChat()                        // «Jarvis, pulisci»: come il cestino
             case .satellite: polso = .satellite(nil)             // build 23: SATELLITE, i luoghi con la distanza
             default: jarvis.stato = "\(JarvisOrologio.nomeIPhone(r)): questa sezione vive sull'iPhone, Sir."   // 13.1: «LiDAR», «EDITH», «Trainer»
@@ -332,6 +333,7 @@ struct VistaOrologio: View {
         case .sistemi: VistaSistemiOrologio()
         case .impostazioni: VistaImpostazioniOrologio()
         case .costi: VistaCostiOrologio()
+        case .app: VistaAppOrologio()
         default: EmptyView()
         }
     }
@@ -647,6 +649,7 @@ struct VistaOrologio: View {
             ("SYSTEMS", "logo:github-logo", "#github"),
             ("SYSTEMS", "archivio", "#archivio"),                // la cartella con la nuvola
             ("SYSTEMS", "trash", nil),                           // pulisce la conversazione
+            ("SYSTEMS", "bacchetta", "#app"),                    // 15.0 (12): APP, la bacchetta dell'iPhone, prima di SOCIAL come nel mockup
             ("SYSTEMS", "logo:GlifoInstagram", "@social"),       // MARK X: SOCIAL, il glifo Instagram dell'iPhone, prima di MUSICA come lì
             ("SYSTEMS", "vinile", "#musica"),                    // MUSICA: il vinile olografico dell'iPhone
             ("SYSTEMS", "gearshape", "#impostazioni"),
@@ -678,7 +681,7 @@ struct VistaOrologio: View {
     /// L'icona nell'ologramma: i simboli a 34 punti, i disegni e i loghi (fatti per 15) ingranditi alla stessa misura.
     /// L'icona dell'ologramma grande `lato` punti (le proporzioni di prima, fatte per 64: 34 punti, i loghi × 2,4).
     @ViewBuilder private func iconaOlogramma(_ icona: String, lato: Double = 64) -> some View {
-        if icona.hasPrefix("logo:") || ["archivio", "satellite", "vinile"].contains(icona) {
+        if icona.hasPrefix("logo:") || ["archivio", "satellite", "vinile", "bacchetta"].contains(icona) {
             iconaScorciatoia(icona).scaleEffect(2.4 * lato / 64)
         } else {
             iconaScorciatoia(icona).font(.system(size: 34 * lato / 64))
@@ -735,6 +738,8 @@ struct VistaOrologio: View {
             IconaSatellite(lato: 15)                                    // build 23: disegnata come nel mockup
         } else if icona == "vinile" {
             IconaVinileOrologio().frame(width: 16, height: 16)          // build 30: lo stesso disegno della MUSICA dell'iPhone
+        } else if icona == "bacchetta" {
+            IconaBacchetta().frame(width: 15, height: 15)               // 15.0 (12): lo stesso disegno della APP dell'iPhone
         } else {
             Image(systemName: icona)
         }
@@ -1462,7 +1467,8 @@ enum AvvioOrologio {
     static let attesaApertura = 0.6
     /// La molla di ogni icona, per posto d'accensione: più svelta verso la fine, dove i colpi si avvicinano.
     /// Le prime 11 0,32 s come sull'iPhone; le ultime 9 (sullo scarico della musica; build 23: con SATELLITE, prima 8) 0,14.
-    static func molla(_ posto: Int, _ n: Int) -> Double { (posto >= n - 9 ? 0.14 : 0.32) / velocita }   // ÷ velocità, come tutto
+    /// 15.0 (12): con APP (25 icone) le prime 15 restano a 0,32 come con 24, la svelta parte sempre dalla 16ª (prima `n - 9`).
+    static func molla(_ posto: Int, _ n: Int) -> Double { (posto >= min(n - 9, 15) ? 0.14 : 0.32) / velocita }   // ÷ velocità, come tutto
     /// Una molla con rimbalzo 0,25 raggiunge il 90% della sua misura al 44,5% della durata: lì l'occhio la vede arrivata.
     /// L'icona parte con questo anticipo sul suo colpo, così l'arrivo cade sul beep.
     static func anticipo(_ posto: Int, _ n: Int) -> Double { 0.445 * molla(posto, n) }
@@ -1476,7 +1482,8 @@ enum AvvioOrologio {
     /// poi lo scarico come prima, spostato di 0,75 s (3,635 → 4,474 s). Verificato sulla traccia: 22 colpi su 22 entro 30 ms.
     static let colpi: [Double] = [0, 0.25, 0.50, 0.75, 1.00, 1.25, 1.499, 1.749, 1.999, 2.249, 2.499, 2.749, 2.999, 3.249,
                                   3.635, 3.740, 3.845, 3.950, 4.054, 4.159, 4.264, 4.369, 4.474,
-                                  4.579]   // MARK X: SOCIAL è la 24ª icona: un colpo in più, 105 ms dopo l'ultimo della traccia (stesso passo)
+                                  4.579,   // MARK X: SOCIAL è la 24ª icona: un colpo in più, 105 ms dopo l'ultimo della traccia (stesso passo)
+                                  4.684]   // 15.0 (12): APP è la 25ª: un colpo in più, 105 ms dopo (il clic lo suona l'app, come MARK X)
     /// I colpi che la traccia «avvioorologio» ha già dentro: dopo questi il clic lo suona l'app, sullo stesso orologio.
     /// 13 nov · JARVIS II al polso, versione ad hoc: tutti e 24 i click di caricamento sono nella traccia, ognuno sul colpo della sua
     /// icona al campione (anche l'ultima ad accendersi, col click finale che sull'iPhone ha Bea); prima il 24° era il «tick» suonato

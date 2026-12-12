@@ -10,77 +10,7 @@ import Combine
 // notifica e, toccata, apre questa sezione. Pezzi dopo: l'app aperta a schermo pieno (VOCE · MODIFICA · VERSIONI · PUBBLICA ·
 // CODICE), orologio e tab, le automazioni, la pubblicazione su GitHub Pages.
 
-// MARK: - I dati
-
-/// Un progetto della sezione App (una riga di jarvis_app).
-nonisolated struct ProgettoApp: Identifiable, Equatable {
-    let id: String
-    var nome: String
-    var tipo: String            // APP, SITO, NEGOZIO, PORTFOLIO, PROGRAMMA
-    var descrizione: String
-    var stato: String           // costruzione, notte, pronta, errore
-    var pct: Int
-    var passo: String
-    var versione: Int
-    var online: String?
-    var pubblicataVersione: Int?     // la versione messa online (GitHub Pages)
-    var dove: String
-    var lingua: String
-    var costo: Double
-    var creata: Date?
-    var aggiornata: Date?
-
-    init(_ d: [String: Any]) {
-        id = d["id"] as? String ?? ""
-        nome = d["nome"] as? String ?? ""
-        tipo = (d["tipo"] as? String ?? "APP").uppercased()
-        descrizione = d["descrizione"] as? String ?? ""
-        stato = d["stato"] as? String ?? "pronta"
-        pct = (d["pct"] as? NSNumber)?.intValue ?? 0
-        passo = d["passo"] as? String ?? ""
-        versione = (d["versione"] as? NSNumber)?.intValue ?? 0
-        let o = (d["online"] as? String ?? "").trimmingCharacters(in: .whitespaces)
-        online = o.isEmpty ? nil : o
-        pubblicataVersione = (d["pubblicata"] as? NSNumber)?.intValue
-        dove = d["dove"] as? String ?? ""
-        lingua = d["lingua"] as? String ?? ""
-        costo = (d["costo"] as? NSNumber)?.doubleValue ?? 0
-        creata = OfficinaApp.data(d["creata"] as? String)
-        aggiornata = OfficinaApp.data(d["aggiornata"] as? String)
-    }
-
-    var inCostruzione: Bool { stato == "costruzione" }
-    var inAttesa: Bool { stato == "notte" }
-    var inErrore: Bool { stato == "errore" }
-    var pronta: Bool { stato == "pronta" }
-    /// Lo strumento col kit di JARVIS (i colori di JARVIS, i dati salvati da JARVIS).
-    var kit: Bool { tipo == "APP" }
-
-    /// La percentuale a schermo: quella del server; durante «Codice» (la chiamata al modello, circa un minuto, senza passi intermedi)
-    /// sale col tempo da 30 a 88, poi «Prova» 90 e «Pronta» 100.
-    func pctOra(_ ora: Date = Date()) -> Int {
-        guard inCostruzione else { return pronta ? 100 : 0 }
-        guard passo == "Codice", let da = aggiornata else { return pct }
-        let f = min(1, max(0, ora.timeIntervalSince(da) / 60))
-        return max(pct, 30 + Int((58 * f).rounded()))
-    }
-
-    /// Quando è stata toccata l'ultima volta: «oggi», «ieri», «mar», «5 dic».
-    var quando: String {
-        guard let d = aggiornata ?? creata else { return "" }
-        let cal = Calendar.current
-        if cal.isDateInToday(d) { return "oggi" }
-        if cal.isDateInYesterday(d) { return "ieri" }
-        if let giorni = cal.dateComponents([.day], from: cal.startOfDay(for: d), to: cal.startOfDay(for: Date())).day, giorni < 7 {
-            return ["dom", "lun", "mar", "mer", "gio", "ven", "sab"][max(0, min(6, cal.component(.weekday, from: d) - 1))]
-        }
-        let mesi = ["gen", "feb", "mar", "apr", "mag", "giu", "lug", "ago", "set", "ott", "nov", "dic"]
-        return "\(cal.component(.day, from: d)) \(mesi[max(0, min(11, cal.component(.month, from: d) - 1))])"
-    }
-
-    /// Dove stanno codice e dati («Supabase · mostra», «GitHub», «Archivio»).
-    var doveScritto: String { kit || tipo == "NEGOZIO" ? "\(dove) · \(id)" : dove }
-}
+// MARK: - I dati (ProgettoApp e la bacchetta stanno in ModelloApp.swift: li usa anche l'orologio)
 
 /// Un'automazione (jarvis_automazioni): l'elenco le mostra; si creano e si accendono col loro pezzo.
 nonisolated struct AutomazioneApp: Identifiable, Equatable {
@@ -211,13 +141,6 @@ final class OfficinaApp: ObservableObject {
         guard costo > 0 else { return }
         mese.totale += costo; mese.altro += 1; mese.costoAltro += costo
     }
-
-    /// Le date della funzione («2026-12-12T11:10:13.243054+00:00»): i decimali dei secondi via, poi ISO 8601.
-    nonisolated static func data(_ s: String?) -> Date? {
-        guard let s, !s.isEmpty else { return nil }
-        let senza = s.replacingOccurrences(of: #"\.\d+"#, with: "", options: .regularExpression)
-        return ISO8601DateFormatter().date(from: senza)
-    }
 }
 
 // MARK: - CAPISCI: il tipo e il nome dalla descrizione (come `capisci` del mockup)
@@ -286,32 +209,7 @@ func dollariApp(_ v: Double) -> String {
     return (f.string(from: NSNumber(value: v)) ?? String(format: "%.2f", v)) + " $"
 }
 
-// MARK: - Le icone: la bacchetta (testata) e i segni dei tipi (righe, CREA, ologrammi)
-
-/// La bacchetta del mockup (SVG 24×24, tratto 1,6, punte tonde), stesso tratto delle altre icone in alto.
-struct IconaBacchetta: View {
-    var body: some View {
-        Canvas { gc, size in
-            let k = min(size.width, size.height) / 24
-            let dx = (size.width - 24 * k) / 2, dy = (size.height - 24 * k) / 2
-            func p(_ x: CGFloat, _ y: CGFloat) -> CGPoint { CGPoint(x: dx + x * k, y: dy + y * k) }
-            func poligono(_ v: [(CGFloat, CGFloat)]) -> Path {
-                var q = Path()
-                q.move(to: p(v[0].0, v[0].1))
-                for (x, y) in v.dropFirst() { q.addLine(to: p(x, y)) }
-                q.closeSubpath()
-                return q
-            }
-            var d = Path()
-            d.move(to: p(5, 19.5)); d.addLine(to: p(14.5, 10))
-            d.addPath(poligono([(13, 7.5), (14.5, 9), (16, 7.5), (14.5, 6)]))
-            d.addPath(poligono([(15.5, 3.6), (16.2, 5.2), (17.8, 5.9), (16.2, 6.6), (15.5, 8.2), (14.8, 6.6), (13.2, 5.9), (14.8, 5.2)]))
-            d.addPath(poligono([(19, 10.2), (19.5, 11.3), (20.6, 11.8), (19.5, 12.3), (19, 13.4), (18.5, 12.3), (17.4, 11.8), (18.5, 11.3)]))
-            gc.stroke(d, with: .foreground, style: StrokeStyle(lineWidth: 1.6 * k, lineCap: .round, lineJoin: .round))
-        }
-        .accessibilityHidden(true)
-    }
-}
+// MARK: - Le icone: i segni dei tipi (righe, CREA, ologrammi); la bacchetta in ModelloApp.swift
 
 /// Il segno di un tipo (APP, SITO, NEGOZIO, PORTFOLIO, PROGRAMMA, AUTOMAZIONE), come `SEGNO` del mockup.
 struct SegnoApp: View {
@@ -385,6 +283,10 @@ struct VistaApp: View {
     @State private var orologio = Date()         // le percentuali che salgono durante «Codice»
     @State private var lavoro = false            // una chiamata in corso (CREA, ORA, IDEE)
     @State private var aperta: ProgettoApp?      // 15.0 (11): l'app aperta a schermo pieno (AppAperta.swift)
+    // 15.0 (12): la scheda nella 3V (CREA A VOCE, come «TAB» del mockup): la dettatura partita da lì, la frase, l'app creata da lì
+    @State private var daTab = false
+    @State private var tabTesto = VistaApp.tabInizio
+    @State private var tabApp: String?
     @FocusState private var scrive: Bool
     @Environment(\.sezioneDietro) private var dietro
     @Environment(\.accessibilityReduceMotion) private var riduci
@@ -407,24 +309,44 @@ struct VistaApp: View {
             elenco
         }
         .task { await officina.aggiorna() }
-        // mentre una costruisce: l'elenco ogni 2 secondi (la percentuale, il passo, Pronta); fermo dietro o senza lavori
-        .task(id: inCostruzione && !dietro) {
-            guard inCostruzione, !dietro else { return }
+        // mentre una costruisce: l'elenco ogni 2 secondi (la percentuale, il passo, Pronta). 15.0 (12): dietro (anche nella 3V, dove
+        // la scheda mostra le percentuali) ogni 4 secondi; senza lavori fermo. Solo letture del database: niente crediti
+        .task(id: inCostruzione ? (dietro ? 2 : 1) : 0) {
+            guard inCostruzione else { return }
             while !Task.isCancelled {
-                try? await Task.sleep(for: .seconds(2))
+                try? await Task.sleep(for: .seconds(dietro ? 4 : 2))
                 guard !Task.isCancelled else { return }
                 orologio = Date()
                 await officina.aggiorna()
                 if !officina.progetti.contains(where: { $0.inCostruzione }) { return }
             }
         }
-        .onDisappear { dettatura.ferma() }
+        .onDisappear { daTab = false; dettatura.ferma() }
         .onChange(of: dettatura.testo) { _, nuovo in
-            guard dettatura.attivo else { return }
+            guard dettatura.attivo, !daTab else { return }          // dalla tab la frase non va nel campo CREA di qui
             desc = (baseDettatura + " " + nuovo).trimmingCharacters(in: .whitespaces)
+        }
+        // 15.0 (12) · CREA A VOCE dalla tab: la frase finisce quando lui si ferma (1,4 s senza parole nuove, come VOCE nell'app aperta)
+        .task(id: daTab && dettatura.attivo ? dettatura.testo : "") {
+            guard daTab, dettatura.attivo, !dettatura.testo.isEmpty else { return }
+            try? await Task.sleep(for: .milliseconds(1400))
+            guard !Task.isCancelled, daTab, dettatura.attivo else { return }
+            // a parte: creaDaTab spegne l'ascolto, che cambia l'id di questo compito e lo cancellerebbe a metà
+            Task { await creaDaTab() }
+        }
+        // l'ascolto finito da solo (iOS, un'altra sezione col microfono): quello che ha detto si crea lo stesso
+        .onChange(of: dettatura.attivo) { _, acceso in
+            if !acceso && daTab { Task { await creaDaTab() } }
+        }
+        // l'app creata dalla tab: «Pronta» (o l'errore) arriva anche lì
+        .onChange(of: statoTabApp) { _, _ in
+            guard let id = tabApp, let a = progetti.first(where: { $0.id == id }) else { return }
+            if a.pronta { tabTesto = "Pronta: \(a.nome). La trova in App."; tabApp = nil }
+            else if a.inErrore { tabTesto = "Non sono riuscito a finire \(a.nome), Sir: la trova in App."; tabApp = nil }
         }
         .onChange(of: desc) { _, _ in leggiTipo() }
         .regia("App", stato: testoSchermo, azioni: azioniRegia)
+        .schedaTab("App", perLaTab) { await toccoTab($0) }              // 15.0 (12): la scheda nella 3V
         // 15.0 (11): l'app aperta sale dal basso sopra la sezione (come `#appF` del mockup: 0,35 s, la curva dei fogli)
         .overlay {
             if let a = aperta {
@@ -662,6 +584,7 @@ struct VistaApp: View {
 
     private func detta() {
         Suoni.tocco()
+        if daTab { daTab = false; tabTesto = VistaApp.tabInizio }      // la dettatura della tab finisce qui, senza creare
         if dettatura.attivo { dettatura.ferma(); Suoni.pronto(); return }
         baseDettatura = desc
         tipoMano = false
@@ -670,15 +593,17 @@ struct VistaApp: View {
     }
 
     /// CREA e STANOTTE: il tipo, il nome (mai uno già usato), la stima; il lavoro lungo va stanotte.
-    private func creaApp(stanotte: Bool, detta: String? = nil) async {
+    /// 15.0 (12): `campo` false dalla tab (la frase detta lì): il campo CREA di qui e il tipo scelto col dito restano come sono.
+    @discardableResult
+    private func creaApp(stanotte: Bool, detta: String? = nil, campo: Bool = true) async -> ProgettoApp? {
         if dettatura.attivo { dettatura.ferma() }
         let d = (detta ?? desc).trimmingCharacters(in: .whitespacesAndNewlines)
-        guard !d.isEmpty else { scrive = true; dice("Cosa le costruisco, Sir? Me lo descriva qui sopra o lo detti."); return }
-        let c = CapisciApp.capisci(d, scelto: tipoMano ? tipo : "")
+        guard !d.isEmpty else { scrive = true; dice("Cosa le costruisco, Sir? Me lo descriva qui sopra o lo detti."); return nil }
+        let c = CapisciApp.capisci(d, scelto: campo && tipoMano ? tipo : "")
         let ti = c.tipo, costo = "stima \(dollariApp(CapisciApp.costo[ti] ?? 0.08))"
         guard ti != "AUTOMAZIONE" else {
             dice("Le automazioni arrivano col loro pezzo, Sir: questa per ora non la posso accendere. La descrizione resta qui.")
-            return
+            return nil
         }
         // un nome già usato non si ripete: «Lavori» c'è già → «Sito lavori»
         let usati = Set(progetti.map { $0.nome.lowercased() } + officina.automazioni.map { $0.nome.lowercased() })
@@ -692,9 +617,9 @@ struct VistaApp: View {
         defer { lavoro = false }
         guard let p = await officina.crea(descrizione: d, tipo: ti, nome: nome, stanotte: lungo) else {
             dice("Non raggiungo l'officina, Sir: la descrizione resta qui, riprovi fra poco.")
-            return
+            return nil
         }
-        desc = ""; tipo = ""; tipoMano = false; scrive = false
+        if campo { desc = ""; tipo = ""; tipoMano = false; scrive = false }
         scelta = p.id
         if lungo {
             dice(stanotte ? "Va bene, Sir: ci lavoro stanotte e alle 7 la trova pronta."
@@ -702,6 +627,70 @@ struct VistaApp: View {
         } else {
             orologio = Date()
             dice("Ci lavoro, Sir: di solito un paio di minuti. Può fare altro, Le dico io quando è pronta.", costo: costo)
+        }
+        return p
+    }
+
+    // MARK: 15.0 (12) · la scheda nella 3V (come «TAB» del mockup): CREA A VOCE e le app in costruzione con la percentuale
+
+    static let tabInizio = "Tocchi e dica cosa le serve"
+
+    /// Lo stato dell'app creata dalla tab (nil: nessuna).
+    private var statoTabApp: String? { tabApp.flatMap { id in progetti.first { $0.id == id }?.stato } }
+
+    private var perLaTab: MiniSezioni.Dati {
+        var d = MiniSezioni.Dati()
+        d.voci = progetti.filter { $0.inCostruzione || $0.inAttesa }.map {
+            MiniSezioni.Voce(id: $0.id, testo: $0.nome, coda: $0.inAttesa ? "stanotte" : "\($0.pctOra(orologio))%")
+        }
+        let sente = daTab && dettatura.attivo
+        d.tasti = [MiniSezioni.Tasto(id: "crea", testo: "CREA A VOCE", acceso: sente, frasi: ["crea a voce", "crea un'app", "crea una nuova app", "nuova app"])]
+        if sente {
+            let t = dettatura.testo.trimmingCharacters(in: .whitespacesAndNewlines)
+            d.nota = "«\(t.isEmpty ? "…" : t)»"
+        } else {
+            d.nota = tabTesto
+        }
+        return d
+    }
+
+    private func toccoTab(_ id: String) async -> String? {
+        guard id == "crea" else {
+            // una app in costruzione: dove è arrivata
+            guard let a = progetti.first(where: { $0.id == id }) else { return nil }
+            return a.inAttesa ? "Stanotte: alle 7 la trova pronta." : "In costruzione · \(a.passo)"
+        }
+        // di nuovo il tasto mentre ascolta: la frase è finita
+        if daTab && dettatura.attivo { Task { await creaDaTab() }; return nil }
+        guard !lavoro else { return "Un momento, Sir: sto già creando l'altra." }
+        if dettatura.attivo { dettatura.ferma() }          // la dettatura del CREA di qui
+        daTab = true
+        Suoni.ascolto()
+        // l'avvio non tiene occupata la scheda (come REC del Wiretap): il tasto resta libero per finire la frase
+        Task {
+            await dettatura.avvia(da: "scheda")
+            if daTab && !dettatura.attivo {
+                daTab = false
+                tabTesto = dettatura.problema ?? "Il microfono non parte, Sir: riprovi."
+            }
+        }
+        return nil
+    }
+
+    /// CREA A VOCE dalla tab: finita la frase, la crea come il CREA di qui (il tipo e il nome li capisce JARVIS).
+    private func creaDaTab() async {
+        guard daTab else { return }
+        daTab = false
+        let d = dettatura.testo.trimmingCharacters(in: .whitespacesAndNewlines)
+        if dettatura.attivo { dettatura.ferma() }
+        guard !d.isEmpty else { tabTesto = "Non ho sentito niente, Sir: tocchi e ripeta."; return }
+        Suoni.pronto()
+        tabTesto = "«\(d)»"
+        if let p = await creaApp(stanotte: false, detta: d, campo: false) {
+            tabApp = p.id
+            tabTesto = p.inAttesa ? "È un lavoro lungo, Sir: alle 7 la trova pronta." : "Ci lavoro, Sir: la vede qui sopra."
+        } else {
+            tabTesto = esito.isEmpty ? "Non raggiungo l'officina, Sir: riprovi fra poco." : esito
         }
     }
 

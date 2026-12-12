@@ -43,6 +43,7 @@ import WatchKit
         Meta(nome: "Traccia", chiavi: ["traccia"], reparto: nil, polso: .traccia),
         Meta(nome: "Priorità", chiavi: ["priorita"], reparto: nil, polso: .priorita),
         Meta(nome: "Protocolli", chiavi: ["protocolli", "protocollo"], reparto: nil, polso: .protocolli(nil)),
+        Meta(nome: "App", chiavi: ["app", "applicazioni", "officina", "lemieapp"], reparto: .app, polso: nil),   // 15.0 (12)
         Meta(nome: "Social", chiavi: ["social", "instagram"], reparto: nil, polso: .social(nil)),
         Meta(nome: "Sistemi", chiavi: ["sistemi"], reparto: .sistemi, polso: nil),
         Meta(nome: "GitHub", chiavi: ["github", "cantiere", "repository"], reparto: .github, polso: nil),
