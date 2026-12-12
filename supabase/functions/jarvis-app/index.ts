@@ -203,7 +203,8 @@ Rispondi SOLO con il JSON, senza nessuna frase prima o dopo: [{"nome":"una parol
   const r = await fetch("https://api.anthropic.com/v1/messages", {
     method: "POST", signal: AbortSignal.timeout(30_000),
     headers: { "content-type": "application/json", "x-api-key": Deno.env.get("ANTHROPIC_API_KEY") ?? "", "anthropic-version": "2023-06-01" },
-    body: JSON.stringify({ model: MODELLO_RAPIDO, max_tokens: 1200, system: sistema,
+    // si ferma alla chiusura dell'elenco (le prove del 12 dic: il modello andava avanti con altre idee fino al limite)
+    body: JSON.stringify({ model: MODELLO_RAPIDO, max_tokens: 500, stop_sequences: ["]"], system: sistema,
       messages: [{ role: "user", content: `Le app che ha già: ${gia}.\nLe sue frasi (${n}), dalla più recente:\n${frasi || "(nessuna)"}` }] }),
   });
   if (!r.ok) throw new Error(`il modello non risponde (${r.status})`);
@@ -214,8 +215,9 @@ Rispondi SOLO con il JSON, senza nessuna frase prima o dopo: [{"nome":"una parol
     token_in: Number(d.usage?.input_tokens) || 0, token_cache: Number(d.usage?.cache_read_input_tokens) || 0,
     token_cache_scrittura: Number(d.usage?.cache_creation_input_tokens) || 0, token_out: Number(d.usage?.output_tokens) || 0,
     ms_totale: Date.now() - inizio, app: { idee: true } });
-  let lista: any[] = [];
-  try { lista = JSON.parse(testo.slice(testo.indexOf("["), testo.lastIndexOf("]") + 1)); } catch { lista = []; }
+  // le idee una per una (ogni {…} intero), così un elenco chiuso male non le perde tutte
+  const lista: any[] = [];
+  for (const m of testo.matchAll(/\{[^{}]*\}/g)) { try { lista.push(JSON.parse(m[0])); } catch { /* quella si salta */ } }
   const pulite = lista.filter((x) => x && typeof x.nome === "string" && typeof x.frase === "string").slice(0, 3).map((x) => ({
     nome: x.nome.trim().split(/\s+/)[0].slice(0, 20), frase: x.frase.trim().replace(/[.!]+$/, "").replace(/^un'app per\s+/i, "").slice(0, 140),
     tipo: TIPI.includes(x.tipo) ? x.tipo : "APP" }));
