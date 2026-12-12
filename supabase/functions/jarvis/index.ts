@@ -2674,7 +2674,7 @@ const RICHIESTA_BRIEFING = /^\W*(?:(?:ehi|ok|buongiorno|ciao)\W+)?(?:jarvis\W+)?
 /// v238 (3 dic 12:45: «…mi sono svegliato adesso… magari leggimi il briefing, che non l'ho ascoltato» → 23 s prima della prima
 /// parola: la frase lunga non era riconosciuta, niente dati pronti, e il cervello ha smistato la posta da capo, 13 s): la richiesta
 /// anche dentro una frase lunga, se non parla di un briefing da fare o da cambiare
-const RICHIESTA_BRIEFING_DENTRO = /\b(?:leggimi|rileggimi|ripetimi|fammi|dammi|mi (?:fai|dai|leggi|rileggi|ripeti)|sentire|ascoltare)\b(?:\s+\S+){0,2}?\s+(?:il |un |lo )?brie?f+ing\b/i;
+const RICHIESTA_BRIEFING_DENTRO = /\b(?:leggimi|rileggimi|ripetimi|fammi|dammi|rifammi|ridammi|mi (?:fai|dai|leggi|rileggi|ripeti|rifai|ridai)|sentire|ascoltare)\b(?:\s+\S+){0,2}?\s+(?:il |un |lo )?brie?f+ing\b/i;
 const BRIEFING_DA_FARE = /\b(?:nuov[oa]|build|mark|domani|domattina|stasera|modific|cambi|miglior|idea|version|più|meno|cort[oa]|lung[oa]|troppo|perch[eé]|come mai)\b/i;
 /// 12 dic (10:15, «buongiorno briefing per favore, non l'app»: la coda «non l'app» faceva cadere la richiesta, e la risposta è venuta
 /// a memoria, senza i dati del briefing): la richiesta intera seguita da una coda corta (fino a 4 parole) che non chiede altro è il briefing
@@ -2682,13 +2682,16 @@ const RICHIESTA_BRIEFING_TESTA = /^\W*(?:(?:ehi|ok|buongiorno|ciao)\W+)?(?:jarvi
 /// 12 dic (10:24, «mi leggi il briefing nuovo completo»: «nuovo» lo faceva prendere per un briefing da costruire): con un verbo
 /// di ascolto «il briefing nuovo» è quello di adesso, e «nuovo» non conta tra le parole di un briefing da fare
 const BRIEFING_NUOVO_DA_SENTIRE = /\b(?:leggimi|rileggimi|ripetimi|mi (?:leggi|rileggi|ripeti)|sentire|ascoltare)\b(?:\s+\S+){0,2}?\s+(?:il |un |lo )?brie?f+ing\s+nuov[oa]\b/i;
-const senzaNuovo = (q: string) => BRIEFING_NUOVO_DA_SENTIRE.test(q) ? q.replace(/(brie?f+ing)\s+nuov[oa]\b/i, "$1") : q;
+// 12 dic (10:42, «buongiorno di nuovo. Mi leggi il briefing nuovo completo»: il «nuovo» di «di nuovo» lo escludeva ancora): «di nuovo»,
+// «da capo», «un'altra volta», «ancora» vogliono dire rifarlo, non cambiarlo
+const senzaNuovo = (q: string) => (BRIEFING_NUOVO_DA_SENTIRE.test(q) ? q.replace(/(brie?f+ing)\s+nuov[oa]\b/i, "$1") : q)
+  .replace(/\b(?:di nuovo|da capo|un'altra volta|ancora)\b/gi, " ");
 const CODA_ALTRO = /\b(?:poi|anche|apri|aprimi|manda|mandami|chiama|scrivi|cerca|dimmi|ricordami|segna|ieri|settimana)\b/i;
 function briefingConCoda(frase: string): boolean {
   const f = frase.trim(), m = RICHIESTA_BRIEFING_TESTA.exec(f);
   if (!m) return false;
   const coda = f.slice(m[0].length).replace(/[^\p{L}\p{N}'\s]+/gu, " ").trim();
-  return !coda || (coda.split(/\s+/).length <= 4 && !BRIEFING_DA_FARE.test(coda) && !CODA_ALTRO.test(coda));
+  return !coda || (coda.split(/\s+/).length <= 4 && !BRIEFING_DA_FARE.test(senzaNuovo(coda)) && !CODA_ALTRO.test(coda));
 }
 const oraBreve = (iso: string) => new Intl.DateTimeFormat("it-IT", { timeZone: "Europe/Rome", hour: "2-digit", minute: "2-digit" }).format(new Date(iso));
 
