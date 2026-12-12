@@ -152,6 +152,20 @@ L'idea è di JARVIS stesso (4 dic, 01:57): «pieni poteri no, per gradi e sempre
 - **2B (cervello v251, `github_controllo`):** «com'è andato il controllo?» → verde, rosso, in corso o annullato, da quanto; se è rosso gli errori e i warning con file e riga. Il controllo Compila li scrive come annotazioni (al massimo 10 + 10, più la riga «Risultato: N errori, M warning»). Repository pubblico: si leggono senza permessi; privato: il token di JARVIS deve avere Actions e Checks in lettura.
 - **2C (cervello v251, `github_porta`):** porta un ramo `jarvis/…` sul ramo di Xcode, in due tempi come il grado 1 (anteprima → sì entro 5 minuti). Solo se: il controllo dell'ultimo commit del ramo è verde, il ramo contiene già tutto il ramo di Xcode, non tocca file protetti, sul ramo di Xcode non c'è un controllo in corso (un push lo annullerebbe), Version e Build sono uguali su tutti i target. Fa un commit sopra il ramo con la build +1 su tutti i target e sposta il ramo di Xcode in avanti veloce (mai forzato); poi il signore fa Pull + Archive come sempre. Il Pull in Xcode resta suo.
 
+## 11f. Sezione APP (MARK XV, 12 dic 2026) — l'officina
+
+Il signore (11-12 dic): «siti web, e-commerce, mini siti, portfoli… mini app dove gli descrivi l'app e lui te la crea». Mockup approvato:
+MARK XV (sezione App) e la pagina «JARVIS App» (`/home/claude/app-mock`, pagina costruita da `costruisci.py`, portata in MARK XV da `porta-main.py`).
+- **Dove sta:** la prima icona in alto (la bacchetta). Funzione `jarvis-app` su Supabase, **a parte dal cervello** (che non cambia): tabelle
+  `jarvis_app` (i progetti), `jarvis_app_versioni` (il codice di ogni versione), `jarvis_app_dati` (i dati delle app, che usano anche JARVIS a voce),
+  `jarvis_automazioni`. Costi in `jarvis_consumi` col servizio «app» (anche nella sezione Costi).
+- **Costruire:** Sonnet scrive un file solo (HTML per app, siti, negozi, portfolio; Python per i programmi), circa 0,05–0,15 $ e un minuto;
+  «Stanotte» (o un lavoro lungo) lo costruisce il giro delle 3 (pg_cron `jarvis-app-notte`). A fine lavoro la notifica «Pronta».
+- **Colori:** gli strumenti (APP, programmi) coi colori di JARVIS; quello che va fuori (siti, negozi, portfolio) coi colori suoi.
+- **Pezzi:** 1 tabelle e funzione (12 dic) · 2 la sezione in Swift, 15.0 (10) · poi l'app aperta a schermo pieno (VOCE · MODIFICA · VERSIONI ·
+  PUBBLICA · CODICE, voce dentro le app col modello veloce: scelta B), orologio e tab, automazioni, pubblicazione su GitHub Pages
+  (repository `matteocosta1.github.io`, scelta del signore 12 dic).
+
 ## 12. Lavori in sospeso
 
 1. **Build 16**: in upload il 20 ott mattina. Avviso Xcode «CFBundleVersion 15 vs 16»: i tre target risultano a 16, probabilmente avviso vecchio; se l'upload fallisce, Clean Build Folder e ricontrollare Build Settings › Current Project Version.
