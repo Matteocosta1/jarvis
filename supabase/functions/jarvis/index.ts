@@ -2117,7 +2117,8 @@ Se una mail ha "gia_risposto": true, il signore le ha già risposto: "serve_risp
 Per ciascuna importante: "riassunto" in una frase italiana chiara (chi vuole cosa, entro quando); "serve_risposta" true solo se una persona aspetta una risposta da lui; "risposta" se serve: il testo breve che ${NOME} manderebbe, in prima persona, nella lingua della mail, cortese e concreto, senza firma e senza inventare fatti, date o cifre che non sono nella mail (se manca un'informazione, la risposta chiede o rimanda); se non serve risposta, "risposta" è una nota brevissima per lui (es. «Solo da leggere: è una conferma.»).
 "nota": una frase su tutte le altre (es. «3 newsletter e 2 notifiche di spedizione.»), vuota se non ce ne sono.
 Rispondi SOLO con JSON: {"importanti":[{"id":"…","riassunto":"…","serve_risposta":true,"risposta":"…"}],"nota":"…"}`,
-      messages: [{ role: "user", content: `MAIL (JSON, dalla più recente):\n${JSON.stringify(elenco)}` }],
+      // 12 dic («scade domani (ven 11 dic)» in una mail di ven 11 dic: scadeva sab 12): adesso, e le date relative dal giorno della mail
+      messages: [{ role: "user", content: `ADESSO: ${fmtPosta.format(new Date())}. Una scadenza detta nella mail («domani», «fra 3 giorni») conta dal giorno della mail ("quando"): nel riassunto va con il giorno vero (es. mail di ven 11 dic «scade domani» → «scade sab 12 dic»).\nMAIL (JSON, dalla più recente):\n${JSON.stringify(elenco)}` }],
     }),
   });
   if (!r.ok) throw new Error(`il modello rapido non risponde (${r.status})`);
@@ -2665,7 +2666,8 @@ async function meteoPunto(lat: number, lon: number, nome: string, giorni: number
 // e toccando la notifica finiva su Opus. Ora: alle 9 il cervello raccoglie tutto insieme (posta importante, note, serata, Bea, meteo)
 // e lo tiene pronto per un'ora; il telefono manda calendario e salute con la richiesta; Haiku risponde in un passaggio solo.
 const BRIEFING_VALIDO_MS = 60 * 60_000;       // dati più vecchi di un'ora: si raccolgono di nuovo
-const BRIEFING_ATTESA_POSTA_MS = 4000;        // con il signore in attesa la posta nuova si aspetta al massimo 4 s (poi quella di prima)
+const BRIEFING_ATTESA_POSTA_MS = 4000;
+const BRIEFING_ATTESA_POSTA_VECCHIA_MS = 10_000;   // 12 dic: smistata da più di 2 ore → la nuova si aspetta fino a 10 s (alle 10:15 ne ha messi 7)        // con il signore in attesa la posta nuova si aspetta al massimo 4 s (poi quella di prima)
 /// Solo la richiesta del briefing, intera («Buongiorno Jarvis, il briefing per favore.», «Jarvis, fammi il briefing»): una frase
 /// che parla del briefing ma chiede altro («ricordami il briefing di domani») resta una domanda normale.
 const RICHIESTA_BRIEFING = /^\W*(?:(?:ehi|ok|buongiorno|ciao)\W+)?(?:jarvis\W+)?(?:(?:buongiorno|ciao)\W+)?(?:(?:fammi|dammi|leggimi|mi fai|mi dai|facciamo)\W+)?(?:il |un |lo )?brie?f+ing\b(?:\W+(?:per favore|grazie|di oggi|del mattino|di stamattina|completo))*\W*$/i;
@@ -2677,6 +2679,10 @@ const BRIEFING_DA_FARE = /\b(?:nuov[oa]|build|mark|domani|domattina|stasera|modi
 /// 12 dic (10:15, «buongiorno briefing per favore, non l'app»: la coda «non l'app» faceva cadere la richiesta, e la risposta è venuta
 /// a memoria, senza i dati del briefing): la richiesta intera seguita da una coda corta (fino a 4 parole) che non chiede altro è il briefing
 const RICHIESTA_BRIEFING_TESTA = /^\W*(?:(?:ehi|ok|buongiorno|ciao)\W+)?(?:jarvis\W+)?(?:(?:buongiorno|ciao)\W+)?(?:(?:fammi|dammi|leggimi|mi fai|mi dai|facciamo)\W+)?(?:il |un |lo )?brie?f+ing\b(?:\W+(?:per favore|grazie|di oggi|del mattino|di stamattina|completo))*/i;
+/// 12 dic (10:24, «mi leggi il briefing nuovo completo»: «nuovo» lo faceva prendere per un briefing da costruire): con un verbo
+/// di ascolto «il briefing nuovo» è quello di adesso, e «nuovo» non conta tra le parole di un briefing da fare
+const BRIEFING_NUOVO_DA_SENTIRE = /\b(?:leggimi|rileggimi|ripetimi|mi (?:leggi|rileggi|ripeti)|sentire|ascoltare)\b(?:\s+\S+){0,2}?\s+(?:il |un |lo )?brie?f+ing\s+nuov[oa]\b/i;
+const senzaNuovo = (q: string) => BRIEFING_NUOVO_DA_SENTIRE.test(q) ? q.replace(/(brie?f+ing)\s+nuov[oa]\b/i, "$1") : q;
 const CODA_ALTRO = /\b(?:poi|anche|apri|aprimi|manda|mandami|chiama|scrivi|cerca|dimmi|ricordami|segna|ieri|settimana)\b/i;
 function briefingConCoda(frase: string): boolean {
   const f = frase.trim(), m = RICHIESTA_BRIEFING_TESTA.exec(f);
@@ -2706,8 +2712,11 @@ async function briefingRaccogli(o: { attendi: boolean; prova: boolean }) {
     if (o.prova) return await postaDallaCache();
     const fresca = postaPriorita(false).then((r: any) => ({ ...r, aggiornata: new Date().toISOString() }));
     if (!o.attendi) return await fresca.catch(() => postaDallaCache());          // alle 9 nessuno aspetta: la posta vera
-    inSottofondo(fresca.catch(() => {}));
-    return (await entro(fresca.catch(() => null), BRIEFING_ATTESA_POSTA_MS, null)) ?? await postaDallaCache();
+    inSottofondo(fresca.catch((e) => console.log(`briefing, posta nuova: ${(e as Error).message}`)));
+    // 12 dic (9:52 e 10:15: «solo una fattura di Meta», smistata ieri alle 2:23; mancavano Anthropic e Opera)
+    const salvata = await postaDallaCache().catch(() => null);
+    const vecchia = !salvata?.aggiornata || Date.now() - Date.parse(salvata.aggiornata) > 2 * 3600_000;
+    return (await entro(fresca.catch(() => null), vecchia ? BRIEFING_ATTESA_POSTA_VECCHIA_MS : BRIEFING_ATTESA_POSTA_MS, null)) ?? await postaDallaCache();
   };
   const note = async () => {
     const { data, error } = await db.from("jarvis_note").select("testo, progetto, scadenza, creata").eq("fatta", false)
@@ -2765,12 +2774,20 @@ async function briefingRaccogli(o: { attendi: boolean; prova: boolean }) {
     if (error) throw error;
     return (data ?? []).map((r: any) => String(r.testo).slice(0, 700));
   };
-  const [p, n, s, b, m, nv, ig, om] = await Promise.all([salvo(posta(), "posta"), salvo(note(), "note"), salvo(serata(), "serata"), salvo(bea(), "bea"),
-    salvo(meteo("Milano", 1), "meteo"), salvo(novita(), "novità"), salvo(instagram(), "instagram"), salvo(oggiInMemoria(), "date")]);
+  // 12 dic (10:15 e 10:24: «alle 14:30 c'è la chiamata al Dottor Simonetti», promemoria di ieri alle 14:30): i promemoria di ieri e
+  // di oggi non ancora segnati fatti, con l'ora vera; il giorno lo dice briefingBlocco al momento di parlare
+  const promesse = async () => {
+    const { data, error } = await db.from("jarvis_ricordi").select("testo, persona, quando, avvisato").eq("tipo", "promessa").eq("fatto", false)
+      .gte("quando", mezzanotteRoma(1).toISOString()).lt("quando", mezzanotteRoma(-1).toISOString()).order("quando").limit(5);
+    if (error) throw error;
+    return data ?? [];
+  };
+  const [p, n, s, b, m, nv, ig, om, pr] = await Promise.all([salvo(posta(), "posta"), salvo(note(), "note"), salvo(serata(), "serata"), salvo(bea(), "bea"),
+    salvo(meteo("Milano", 1), "meteo"), salvo(novita(), "novità"), salvo(instagram(), "instagram"), salvo(oggiInMemoria(), "date"), salvo(promesse(), "promemoria")]);
   const prossima = (s as any)?.prossima?.data ? String((s as any).prossima.data).slice(0, 10) : "";
   const fraGiorni = prossima ? Math.round((Date.parse(`${prossima}T00:00:00Z`) - Date.parse(`${oggiRoma()}T00:00:00Z`)) / 86_400_000) : -1;
   const ck = fraGiorni === 0 || fraGiorni === 1 ? await salvo(checklist(), "checklist") : null;
-  return { posta: p, note: n, serata: s, bea: b, meteo: m && !(m as any).errore ? m : null, novita: nv, instagram: ig, oggi_in_memoria: om,
+  return { posta: p, note: n, serata: s, bea: b, meteo: m && !(m as any).errore ? m : null, novita: nv, instagram: ig, oggi_in_memoria: om, promesse: pr ?? [],
     checklist: Array.isArray(ck) && ck.length ? { serata_fra_giorni: fraGiorni, note: ck } : null };
 }
 
@@ -2783,7 +2800,9 @@ async function briefingDati(o: { attendi: boolean; prova: boolean; lat?: number;
   const { data: c } = await db.from("jarvis_cache").select("valore, aggiornato").eq("chiave", "briefing_dati").maybeSingle();
   const eta = c?.aggiornato ? Date.now() - Date.parse(c.aggiornato) : Infinity;
   let dati: any, pronto: string;
-  if (o.attendi && c?.valore && eta < BRIEFING_VALIDO_MS) { dati = c.valore; pronto = c.aggiornato; }
+  // 12 dic: i dati già pronti valgono se hanno i promemoria (raccolti da questa versione) e la posta non è vecchia di ore
+  const postaVecchia = (v: any) => !!v?.posta && (!v.posta.aggiornata || Date.now() - Date.parse(v.posta.aggiornata) > 2 * 3600_000);
+  if (o.attendi && c?.valore && eta < BRIEFING_VALIDO_MS && Array.isArray(c.valore.promesse) && !postaVecchia(c.valore)) { dati = c.valore; pronto = c.aggiornato; }
   else {
     dati = await briefingRaccogli(o);
     pronto = new Date().toISOString();
@@ -2807,7 +2826,13 @@ function briefingBlocco(d: any, telefono: any, chiediTelefono = false): { testo:
   if (typeof tel?.calendario === "string" && tel.calendario.trim()) r.push(`[Briefing · calendario di oggi] ${riga(tel.calendario, 3000)}`);
   if (typeof tel?.salute === "string" && tel.salute.trim()) r.push(`[Briefing · salute (sonno, battito, passi)] ${riga(tel.salute, 3000)}`);
   const posta = d.posta ? { importanti: (d.posta.importanti ?? []).map((x: any) => ({ mittente: x.mittente, oggetto: x.oggetto, quando: x.quando, riassunto: x.riassunto, serve_risposta: x.serve_risposta })), altre: d.posta.altre } : null;
-  if (posta) r.push(`[Briefing · posta importante, smistata alle ${oraBreve(d.posta.aggiornata ?? d.pronto)}] ${riga(posta, 4000)}`);
+  // 12 dic: «smistata alle 02:23» (di ieri) sembrava di oggi: il giorno arriva detto, e se è vecchia lo dice la riga stessa
+  const smistata = String(d.posta?.aggiornata ?? d.pronto ?? "");
+  const giornoPosta = /^\d{4}-/.test(smistata) ? new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Rome" }).format(new Date(smistata)) : oggiRoma();
+  const diffPosta = Math.round((Date.parse(`${oggiRoma()}T00:00:00Z`) - Date.parse(`${giornoPosta}T00:00:00Z`)) / 86_400_000);
+  const quandoPosta = `${diffPosta === 0 ? "oggi" : diffPosta === 1 ? "ieri" : `${diffPosta} giorni fa`} alle ${oraBreve(smistata || new Date().toISOString())}`;
+  const vecchiaPosta = !smistata || Date.now() - Date.parse(smistata) > 2 * 3600_000;
+  if (posta) r.push(`[Briefing · posta importante, smistata ${quandoPosta}${vecchiaPosta ? "; le mail arrivate dopo non sono ancora smistate: la posta si dice come quella di quell'ora" : ""}] ${riga(posta, 4000)}`);
   // 12 dic (briefing delle 9:52: «il piano Discogs… tutti per il 10 novembre», scaduto il 15 ottobre; note scadute da un mese dette come
   // da fare): i giorni li conta il codice, non il modello. Ogni scadenza arriva già con «scaduta da 58 giorni», «scade oggi», «fra 3 giorni»
   if (Array.isArray(d.note) && d.note.length) {
@@ -2819,6 +2844,16 @@ function briefingBlocco(d: any, telefono: any, chiediTelefono = false): { testo:
   }
   // 13 nov (prova dei tre punti): la serata è la prossima in calendario o quella appena passata (fino a 3 giorni fa), con la sua
   // etichetta; mai più una vecchia data da chiamare «prossima». I dati raccolti prima di questa versione non hanno né l'una né l'altra
+  if (Array.isArray(d.promesse) && d.promesse.length) {
+    const oggi = Date.parse(`${oggiRoma()}T00:00:00Z`);
+    const righe = d.promesse.map((x: any) => {
+      const t = Date.parse(String(x.quando)), g = new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Rome" }).format(new Date(t));
+      const n = Math.round((oggi - Date.parse(`${g}T00:00:00Z`)) / 86_400_000), ora = oraBreve(String(x.quando));
+      const quando = n === 0 ? (t > Date.now() ? `oggi alle ${ora}` : `oggi alle ${ora}, ora già passata`) : n === 1 ? `ieri alle ${ora}, già passato` : `alle ${ora}`;
+      return `${String(x.testo).slice(0, 200)}${x.persona ? ` (${x.persona})` : ""}: ${quando}${x.avvisato ? ", avviso già mandato" : ""}, non segnato fatto`;
+    });
+    r.push(`[Briefing · promemoria di ieri e di oggi] ${righe.join(" | ")}`);
+  }
   if (d.serata?.prossima) r.push(`[Briefing · prossima serata in calendario] ${riga(d.serata.prossima, 300)}`);
   else if (d.serata?.passata) r.push(`[Briefing · serata appena passata (${d.serata.giorni_fa === 1 ? "ieri" : `${d.serata.giorni_fa} giorni fa`}): com'è andata] ${riga({ serata: d.serata.passata, totali: d.serata.totali }, 1500)}`);
   if (d.bea && (d.bea.date?.length || d.bea.promesse?.length)) r.push(`[Briefing · Bea: date entro 7 giorni e promesse in scadenza] ${riga(d.bea, 1500)}`);
@@ -8120,7 +8155,7 @@ Deno.serve(async (req) => {
           // 13 nov (il signore: «A»): il briefing già pronto. La richiesta arriva segnata dal telefono (con calendario e salute) o si
           // riconosce dalla frase (a voce dal Mac o dall'orologio); i dati partono subito, insieme al resto del contesto
           const briefingBreve = corpo.briefing === true || RICHIESTA_BRIEFING.test(ultimaDomanda.trim());
-          const briefingDentro = !briefingBreve && ((RICHIESTA_BRIEFING_DENTRO.test(ultimaDomanda) && !BRIEFING_DA_FARE.test(ultimaDomanda)) || briefingConCoda(ultimaDomanda));   // v238, 338
+          const briefingDentro = !briefingBreve && ((RICHIESTA_BRIEFING_DENTRO.test(ultimaDomanda) && !BRIEFING_DA_FARE.test(senzaNuovo(ultimaDomanda))) || briefingConCoda(ultimaDomanda));   // v238, 338
           const briefingModo = briefingBreve || briefingDentro;
           tagliaParagrafi = !briefingModo && !RICHIESTA_LUNGA.test(ultimaDomanda);   // v157
           const telefonoBriefing = briefingModo && corpo.briefing_telefono && typeof corpo.briefing_telefono === "object" ? corpo.briefing_telefono : null;
