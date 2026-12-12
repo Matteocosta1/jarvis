@@ -79,3 +79,48 @@ select cron.schedule('jarvis-app-notte', '0 1,2 * * *', 'select public.sveglia_j
 -- ── Pezzo 3 (12 dic): l'app aperta · quale versione è online (migrazione jarvis_app_pezzo3_pubblicata) ──
 alter table public.jarvis_app add column if not exists pubblicata integer;
 comment on column public.jarvis_app.pubblicata is 'La versione messa online su GitHub Pages (null: mai pubblicata)';
+
+-- ── Pezzo 6 (12 dic, il signore 14:01: «falle insieme», scelte: repository privato + passi fissi): automazioni e AVVIA ──
+-- (migrazione jarvis_app_pezzo6_automazioni)
+-- Un'automazione: l'orario capito dalla frase (regola: ogni ora/giorno/settimana/mese, ora e minuto, giorno della settimana) e
+-- i passi fissi scritti da JARVIS (avvisa · sito · dati · chiedi · programma); memoria: quello che serve per «nuovi» e «cambiato».
+alter table public.jarvis_automazioni add column if not exists regola  jsonb;
+alter table public.jarvis_automazioni add column if not exists passi   jsonb not null default '[]'::jsonb;
+alter table public.jarvis_automazioni add column if not exists memoria jsonb not null default '{}'::jsonb;
+alter table public.jarvis_automazioni add column if not exists giri    integer not null default 0;
+alter table public.jarvis_automazioni add column if not exists costo   numeric not null default 0;   -- creazione e giri, in $
+
+-- Gli avvii dei programmi (GitHub, repository privato jarvis-programmi): il registro, l'esito, i minuti
+create table if not exists public.jarvis_avvii (
+  id          uuid primary key default gen_random_uuid(),
+  app         text not null references public.jarvis_app (id) on delete cascade,
+  automazione bigint references public.jarvis_automazioni (id) on delete set null,
+  stato       text not null default 'coda',     -- coda, corsa, fatto, errore
+  token       text not null,                    -- la chiave di un avvio solo (per il runner di GitHub)
+  log         text not null default '',
+  caricati    integer not null default 0,       -- i file rimessi nell'Archivio
+  minuti      integer,
+  creato      timestamptz not null default now(),
+  inizio      timestamptz,
+  fine        timestamptz
+);
+create index if not exists jarvis_avvii_app on public.jarvis_avvii (app, creato desc);
+alter table public.jarvis_avvii enable row level security;
+
+-- Il giro delle automazioni: ogni minuto il database guarda se qualcuna deve partire (o se un avvio è fermo da 20 minuti);
+-- solo allora chiama la funzione (niente chiamate a vuoto)
+create or replace function public.sveglia_jarvis_auto() returns bigint
+language plpgsql security definer set search_path to 'public', 'extensions' as $$
+begin
+  if exists (select 1 from public.jarvis_automazioni where accesa and prossima <= now())
+     or exists (select 1 from public.jarvis_avvii where stato in ('coda', 'corsa') and creato < now() - interval '20 minutes') then
+    return net.http_post(
+      url := 'https://axalouhijcsizqgnneco.supabase.co/functions/v1/jarvis-app',
+      headers := public.intestazioni_interne(),
+      body := '{"azione": "giro"}'::jsonb,
+      timeout_milliseconds := 120000);
+  end if;
+  return 0;
+end; $$;
+revoke all on function public.sveglia_jarvis_auto() from public, anon, authenticated;
+select cron.schedule('jarvis-app-auto', '* * * * *', 'select public.sveglia_jarvis_auto()');

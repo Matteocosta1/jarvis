@@ -20,6 +20,14 @@
 //   { azione: "versioni", id } → { versioni }   { azione: "torna", id, numero } → { versione }   gratis
 //   { azione: "pubblica", id, prova? } → { online }          su GitHub Pages (matteocosta1.github.io/<id>), gratis;
 //     «prova»: controlla solo che la chiave veda il repository, senza scrivere niente
+// Pezzo 6 (12 dic, automazioni e AVVIA; la spiegazione sta sopra a `regolaDi`):
+//   { azione: "crea", descrizione, tipo: "AUTOMAZIONE" (o capita con auto) } → { automazione, detta, prima, costo, programma? }
+//     o 422 { errore } col motivo detto da JARVIS («Non posso leggere la sua posta da qui…»)
+//   { azione: "auto_accendi", id, accesa } → { automazione }     la leva della riga
+//   { azione: "avvia", id } → { avvio }                          un programma su GitHub (jarvis-programmi, privato)
+//   { azione: "avvio", id } → { avvio }                          l'ultimo avvio del programma (stato, registro, minuti)
+//   { azione: "giro" } → { fatte, fermi }                        pg_cron «jarvis-app-auto», ogni minuto solo se serve
+//   avvio_inizio · avvio_carica · avvio_fine: il runner di GitHub, con la chiave del suo avvio
 // Costo: una chiamata al modello per app creata (circa 0,05–0,15 $), scritta in jarvis_consumi (servizio «app») e nel progetto.
 import "jsr:@supabase/functions-js/edge-runtime.d.ts";
 import { createClient } from "npm:@supabase/supabase-js@2";
@@ -144,9 +152,14 @@ const COMUNE_COSTRUISCI = `Sei l'officina di JARVIS, l'assistente di Alessandro.
 Rispondi SOLO con il codice del file, completo, senza spiegazioni e senza blocchi di markdown.`;
 
 /// Le regole di ogni tipo (le stesse per costruire e per modificare).
-function regole(tipo: Tipo): string {
-  if (tipo === "PROGRAMMA") return `Scrivi UN programma Python 3 in un file solo: funzione main(), solo la libreria standard, commenti in italiano, messaggi chiari a schermo.
-Se lavora su file o cartelle, chiede o riceve il percorso e non cancella mai niente senza conferma.`;
+function regole(tipo: Tipo, cartelle: string[] = []): string {
+  // pezzo 6 (AVVIA): il programma gira su GitHub da solo, nella copia di una cartella dell'Archivio di JARVIS
+  if (tipo === "PROGRAMMA") return `Scrivi UN programma Python 3 in un file solo: funzione main() chiamata in fondo, commenti in italiano.
+Gira su GitHub (Linux, Python 3.12) da solo, quando il signore tocca AVVIA o all'ora di un'automazione: lavora senza input() e senza finestre.
+La prima riga del file è «# CARTELLA: <nome>»: la cartella dell'Archivio di JARVIS su cui lavora (quelle che ci sono: ${cartelle.length ? cartelle.join(", ") : "nessuna"}; una nuova se serve; «programmi» se non lavora su file).
+I file: Path("archivio") qui accanto è la copia di quella cartella; quello che il programma crea o cambia lì dentro torna nell'Archivio. I risultati in una sottocartella nuova (es. archivio/ridotte); i file del signore restano tutti.
+Librerie: la libreria standard; per le immagini Pillow (from PIL import Image); per il web urllib.request.
+A schermo (print) una riga breve per ogni passo, in italiano, coi numeri (es. «47 foto trovate», «38 MB → 9 MB»): è il registro che il signore legge nell'app.`;
   const strumento = tipo === "APP";
   return `Scrivi UNA pagina HTML completa in un file solo (CSS e JavaScript dentro, nessuna libreria esterna, nessun font esterno).
 Si apre dentro l'app di JARVIS sull'iPhone: prima di tutto per il telefono (anche 375 px), poi tablet e computer; niente esce dai bordi.
@@ -161,8 +174,8 @@ Niente pagamenti veri: carrello e ordini restano nei dati; il pagamento si colle
 }
 
 // ── le istruzioni per costruire: un file solo, pronto da aprire nell'app ──
-function istruzioni(tipo: Tipo): string {
-  return `${COMUNE_COSTRUISCI}\n${regole(tipo)}`;
+function istruzioni(tipo: Tipo, cartelle: string[] = []): string {
+  return `${COMUNE_COSTRUISCI}\n${regole(tipo, cartelle)}`;
 }
 
 function costoDi(u: any, modello = MODELLO): number {
@@ -179,6 +192,7 @@ const passo = (id: string, p: string, pct: number, altro: Record<string, unknown
 async function costruisci(id: string, nome: string, tipo: Tipo, descrizione: string) {
   const inizio = Date.now();
   try {
+    const cartelle = tipo === "PROGRAMMA" ? await cartelleArchivio() : [];
     await passo(id, "Capisco", 10);
     await passo(id, "Progetto", 20);
     await passo(id, "Codice", 30);
@@ -186,7 +200,7 @@ async function costruisci(id: string, nome: string, tipo: Tipo, descrizione: str
       method: "POST", signal: AbortSignal.timeout(300_000),
       headers: { "content-type": "application/json", "x-api-key": Deno.env.get("ANTHROPIC_API_KEY") ?? "", "anthropic-version": "2023-06-01" },
       body: JSON.stringify({
-        model: MODELLO, max_tokens: 16000, system: istruzioni(tipo),
+        model: MODELLO, max_tokens: 16000, system: istruzioni(tipo, cartelle),
         messages: [{ role: "user", content: `Tipo: ${tipo}. Nome: ${nome}. Id: ${id}.\nRichiesta di Alessandro: «${descrizione}»` }],
       }),
     });
@@ -279,7 +293,11 @@ async function mese() {
   const nomeDiId = new Map(((nomi ?? []) as any[]).map((x) => [String(x.id), String(x.nome)]));
   const cara = create.map((r) => ({ nome: nomeDiId.get(String(r.app?.app ?? "")) ?? String(r.app?.app ?? "app"), costo: costo(r) })).sort((x, y) => y.costo - x.costo)[0] ?? null;
   const somma = (v: any[]) => v.reduce((t, r) => t + costo(r), 0);
-  return { totale: somma(righe), create: { n: create.length, costo: somma(create) }, altro: { n: altro.length, costo: somma(altro) }, cara };
+  // pezzo 6: i programmi avviati su GitHub questo mese (minuti del repository privato, dentro i gratis del piano)
+  const { data: av } = await db.from("jarvis_avvii").select("minuti, creato").gte("creato", new Date(primo.getTime() - 2 * 3600_000).toISOString()).limit(5000);
+  const avvii = ((av ?? []) as any[]).filter((r) => giornoRoma(new Date(r.creato)).slice(0, 7) === oggi.slice(0, 7));
+  return { totale: somma(righe), create: { n: create.length, costo: somma(create) }, altro: { n: altro.length, costo: somma(altro) }, cara,
+    programmi: { avvii: avvii.length, minuti: avvii.reduce((t, r) => t + (Number(r.minuti) || 0), 0) } };
 }
 
 /// Un'app «notte» (o finita in errore) messa a costruire adesso.
@@ -389,9 +407,10 @@ async function modifica(id: string, richiesta: string) {
   if (!p) return { errore: "progetto non trovato", stato: 404 };
   if (!p.codice) return { errore: "l'app non ha ancora una versione", stato: 409 };
   const tipo = p.a.tipo as Tipo;
+  const cartelle = tipo === "PROGRAMMA" ? await cartelleArchivio() : [];
   const sistema = `Sei l'officina di JARVIS, l'assistente di Alessandro. MODIFICHI un file che esiste già: cambia solo quello che chiede, il resto resta identico.
 Le regole del file restano queste:
-${regole(tipo)}
+${regole(tipo, cartelle)}
 Rispondi SOLO con JSON: {"fatto": "in poche parole cosa hai cambiato (es. fondo chiaro, tasti rossi)", "modifiche": [{"trova": "testo esatto del file", "sostituisci": "testo nuovo"}]}.
 Ogni «trova» è copiato carattere per carattere dal file e compare una sola volta: prendi abbastanza righe intere per renderlo unico.`;
   const inizio = Date.now();
@@ -448,8 +467,369 @@ async function pubblica(id: string, prova: boolean) {
   return { online, versione: p.a.versione };
 }
 
+// ── PEZZO 6 (12 dic, il signore 14:01: «falle insieme»; scelte: repository privato, passi fissi + programmi) ──
+// AUTOMAZIONI: l'orario capito dalla frase (come `orarioDi` del mockup) e i passi fissi scritti dal modello veloce una volta sola:
+//   sito (risponde? è cambiato?) · dati (una sua app: ci sono elementi nuovi?) · chiedi (il modello veloce, coi dati letti prima) ·
+//   programma (avvia un suo programma) · avvisa (la notifica). Un passo con «se» falso ferma il giro: niente notifiche a vuoto.
+//   Il giro: pg_cron ogni minuto guarda nel database se qualcuna deve partire e solo allora chiama «giro» (sveglia_jarvis_auto).
+// AVVIA: il programma gira su GitHub nel repository privato jarvis-programmi (Linux leggero). JARVIS scrive richieste/<avvio>.json
+//   (l'avvio e la sua chiave, niente codice né file): il push fa partire il workflow «Avvia», che chiede qui il codice e i link dei
+//   file (avvio_inizio), lo fa girare nella copia della cartella dell'Archivio, rimette i file nuovi o cambiati (avvio_carica) e
+//   manda il registro (avvio_fine). La chiave vale per quell'avvio solo; finito, la richiesta si cancella ([skip ci]).
+const PROGRAMMI = "Matteocosta1/jarvis-programmi";
+const QUI = `${Deno.env.get("SUPABASE_URL")}/functions/v1/jarvis-app`;
+const GIORNI_B = ["dom", "lun", "mar", "mer", "gio", "ven", "sab"], MESI_B = ["gen", "feb", "mar", "apr", "mag", "giu", "lug", "ago", "set", "ott", "nov", "dic"];
+const GIORNI_L = ["domenica", "lunedì", "martedì", "mercoledì", "giovedì", "venerdì", "sabato"];
+const due = (n: number) => String(n).padStart(2, "0");
+type Regola = { ogni: "ora" | "giorno" | "settimana" | "mese"; h: number; m: number; dow?: number };
+
+/// L'orario dalla frase («ogni domenica alle 3», «ogni ora», «ogni mattina»): la regola, come si scrive nella riga e come lo dice JARVIS.
+function regolaDi(frase: string): { regola: Regola; orario: string; detta: string } {
+  const t = frase.toLowerCase(), h = t.match(/\balle?\s+(\d{1,2})(?:[:.](\d{2}))?/);
+  const mm = h && h[2] ? Math.min(59, Number(h[2])) : 0;
+  if (/ogni\s+ora/.test(t)) {
+    const o = mm ? `ogni ora ai :${due(mm)}` : "ogni ora";
+    return { regola: { ogni: "ora", h: 0, m: mm }, orario: o, detta: o };
+  }
+  let hh = h ? Number(h[1]) : /mattin/.test(t) ? 8 : /sera/.test(t) ? 20 : 9;
+  if (h && hh < 12 && /pomeriggio|sera/.test(t)) hh += 12;   // «ogni sera alle 8» = 20:00 (il mockup diceva 8:00: corretto anche lì)
+  hh = Math.min(23, hh);
+  const ora = `${hh}:${due(mm)}`;
+  const g = /ogni\s+(luned[iì]|marted[iì]|mercoled[iì]|gioved[iì]|venerd[iì]|sabato|domenica)/.exec(t);
+  const dow = g ? GIORNI_B.indexOf(g[1].slice(0, 3)) : /ogni\s+settimana/.test(t) ? 1 : -1;
+  if (dow >= 0) return { regola: { ogni: "settimana", h: hh, m: mm, dow }, orario: `ogni ${GIORNI_B[dow]} ${ora}`, detta: `ogni ${GIORNI_L[dow]} alle ${ora}` };
+  if (/ogni\s+mese/.test(t)) return { regola: { ogni: "mese", h: hh, m: mm }, orario: `ogni 1° del mese ${ora}`, detta: `il primo del mese alle ${ora}` };
+  return { regola: { ogni: "giorno", h: hh, m: mm }, orario: `ogni giorno ${ora}`, detta: `ogni giorno alle ${ora}` };
+}
+
+/// Le parti dell'ora di Roma di un istante.
+function partiRoma(d: Date) {
+  const p = Object.fromEntries(new Intl.DateTimeFormat("en-GB", { timeZone: "Europe/Rome", year: "numeric", month: "2-digit", day: "2-digit",
+    hour: "2-digit", minute: "2-digit", weekday: "short", hourCycle: "h23" }).formatToParts(d).map((x) => [x.type, x.value]));
+  return { y: Number(p.year), mo: Number(p.month), d: Number(p.day), h: Number(p.hour), mi: Number(p.minute),
+    dow: ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"].indexOf(String(p.weekday)) };
+}
+/// L'istante di un'ora di Roma (d'inverno +1, d'estate +2: lo dice Intl, niente tabelle).
+function istanteRoma(y: number, mo: number, d: number, h: number, mi: number): Date {
+  const voluto = Date.UTC(y, mo - 1, d, h, mi);
+  let t = voluto;
+  for (let k = 0; k < 2; k++) { const q = partiRoma(new Date(t)); t -= Date.UTC(q.y, q.mo - 1, q.d, q.h, q.mi) - voluto; }
+  return new Date(t);
+}
+/// La prossima volta dopo `dopo`.
+function prossimaDa(r: Regola, dopo = new Date()): Date {
+  const a = partiRoma(dopo);
+  if (r.ogni === "ora") {
+    const n = istanteRoma(a.y, a.mo, a.d, a.h, r.m);
+    return n > dopo ? n : new Date(n.getTime() + 3600_000);
+  }
+  for (let k = 0; k < 40; k++) {
+    const g = new Date(Date.UTC(a.y, a.mo - 1, a.d + k));
+    if (r.ogni === "settimana" && g.getUTCDay() !== r.dow) continue;
+    if (r.ogni === "mese" && g.getUTCDate() !== 1) continue;
+    const n = istanteRoma(g.getUTCFullYear(), g.getUTCMonth() + 1, g.getUTCDate(), r.h, r.m);
+    if (n > dopo) return n;
+  }
+  return new Date(dopo.getTime() + 86400_000);
+}
+/// «oggi 9:00», «domani 9:00», «lun 14 dic 9:00», «fra 23 min» (come `prossima` del mockup).
+function quandoRoma(n: Date, r: Regola, adesso = new Date()): string {
+  if (r.ogni === "ora") return `fra ${Math.max(1, Math.round((n.getTime() - adesso.getTime()) / 60000))} min`;
+  const p = partiRoma(n), g = giornoRoma(n), ora = `${p.h}:${due(p.mi)}`;
+  if (g === giornoRoma(adesso)) return `oggi ${ora}`;
+  if (g === giornoRoma(new Date(adesso.getTime() + 86400_000))) return `domani ${ora}`;
+  return `${GIORNI_B[p.dow]} ${p.d} ${MESI_B[p.mo - 1]} ${ora}`;
+}
+
+const PASSI = new Set(["sito", "dati", "chiedi", "programma", "avvisa"]);
+/// I passi fissi: tipi noti, app e programmi che esistono, testi corti. Quelli fuori posto si scartano.
+function passiValidi(v: unknown, ids: Map<string, string>): any[] {
+  if (!Array.isArray(v)) return [];
+  const fuori: any[] = [];
+  for (const x of v.slice(0, 6) as any[]) {
+    if (!x || typeof x !== "object" || !PASSI.has(x.fai)) continue;
+    if (x.fai === "sito" && /^https?:\/\/[^\s]+$/i.test(String(x.url ?? ""))) fuori.push({ fai: "sito", url: String(x.url).slice(0, 300), ...(x.se === "giu" || x.se === "cambiato" ? { se: x.se } : {}) });
+    if (x.fai === "dati" && ids.get(String(x.app)) && ids.get(String(x.app)) !== "PROGRAMMA") fuori.push({ fai: "dati", app: String(x.app), ...(x.se === "nuovi" || x.se === "cambiati" ? { se: x.se } : {}) });
+    if (x.fai === "chiedi" && String(x.domanda ?? "").trim()) fuori.push({ fai: "chiedi", domanda: String(x.domanda).trim().slice(0, 400) });
+    if (x.fai === "programma" && ids.get(String(x.app)) === "PROGRAMMA") fuori.push({ fai: "programma", app: String(x.app) });
+    if (x.fai === "avvisa") fuori.push({ fai: "avvisa", testo: String(x.testo ?? "").trim().slice(0, 300) });
+  }
+  return fuori;
+}
+
+/// Una frase in un'automazione: l'orario dal codice, i passi dal modello veloce (circa 0,001 $). Se serve un programma, lo costruisce.
+async function creaAutomazione(frase: string, nomeDato: string | null) {
+  const o = regolaDi(frase);
+  const { data: app } = await db.from("jarvis_app").select("id, nome, tipo, descrizione").order("aggiornata", { ascending: false }).limit(60);
+  const { data: auto } = await db.from("jarvis_automazioni").select("nome");
+  const ids = new Map(((app ?? []) as any[]).map((a) => [String(a.id), String(a.tipo)]));
+  const usati = new Set([...((app ?? []) as any[]), ...((auto ?? []) as any[])].map((x) => String(x.nome).toLowerCase()));
+  let nome = (nomeDato ?? "").trim() || capisci(frase).nome;
+  if (usati.has(nome.toLowerCase())) nome = maiuscola(`automazione ${nome.toLowerCase()}`);
+  nome = nome.slice(0, 60);
+  const elenco = ((app ?? []) as any[]).map((a) => `- ${a.id} (${a.tipo}, «${a.nome}»): ${String(a.descrizione).slice(0, 120)}`).join("\n") || "- nessuna";
+  const sistema = `Trasformi la frase di un'automazione di Alessandro in passi fissi. L'orario lo gestisce il sistema: tu scrivi solo cosa fare a ogni giro.
+I passi (JSON), in ordine:
+- {"fai":"sito","url":"https://…","se":"giu"|"cambiato"}: apre un sito. Con "giu" il giro va avanti solo se il sito non risponde; con "cambiato" solo se la pagina è cambiata dall'ultimo giro; senza "se" va sempre avanti.
+- {"fai":"dati","app":"<id>","se":"nuovi"|"cambiati"}: legge i dati di una sua app (elenco sotto). Con "nuovi" va avanti solo se ci sono elementi nuovi dall'ultimo giro.
+- {"fai":"chiedi","domanda":"…"}: il modello veloce risponde in due frasi, vedendo i dati e i siti letti prima (riassunti, conti, consigli).
+- {"fai":"programma","app":"<id>"}: avvia un suo programma Python (tipo PROGRAMMA nell'elenco); a fine lavoro il signore riceve l'esito.
+- {"fai":"avvisa","testo":"…"}: la notifica sul telefono. Nel testo {dettaglio} è quello che hanno trovato i passi prima, {risposta} la risposta di chiedi.
+Rispondi SOLO con JSON, uno di questi:
+{"passi":[…]} quando i passi bastano;
+{"programma":"cosa deve fare il programma Python, in una frase"} quando serve lavorare sui file dell'Archivio o fare calcoli che i passi non fanno (il programma lo scrive l'officina e l'automazione lo avvia);
+{"no":"il motivo in una frase col Lei"} quando serve qualcosa che JARVIS da qui non vede (es. la sua posta, il conto in banca).
+Esempio: «ogni giorno alle 9 controlla gli ordini di Denim e avvisami» → {"passi":[{"fai":"dati","app":"denim","se":"nuovi"},{"fai":"avvisa","testo":"Ordini nuovi su Denim: {dettaglio}"}]}
+Le sue app:
+${elenco}`;
+  const inizio = Date.now();
+  const { d, testo } = await chiamaModello({ model: MODELLO_RAPIDO, max_tokens: 700, thinking: { type: "disabled" }, system: sistema,
+    messages: [{ role: "user", content: `«${frase}»` }] }, 45_000);
+  await segnaConsumo(MODELLO_RAPIDO, "app_automazione", d.usage, inizio, { automazione: nome });
+  const costo = costoDi(d.usage, MODELLO_RAPIDO);
+  const r = jsonDa(testo);
+  if (!r) return { errore: "Non ho capito cosa fare a ogni giro, Sir: me lo descriva con altre parole.", stato: 422, costo };
+  if (typeof r.no === "string" && r.no.trim()) return { errore: r.no.trim().slice(0, 300), stato: 422, costo };
+  let passi = passiValidi(r.passi, ids), programma: any = null;
+  if (typeof r.programma === "string" && r.programma.trim() && !passi.length) {
+    // serve un programma: lo costruisce l'officina (come CREA, circa 0,05 $) e l'automazione lo avvia
+    const pnome = maiuscola(`programma ${nome.toLowerCase()}`).slice(0, 60), pid = await idLibero(idDi(pnome));
+    const desc = `${r.programma.trim().slice(0, 600)} (lo avvia l'automazione «${nome}»: ${o.detta})`;
+    const { data: p, error } = await db.from("jarvis_app").insert({ id: pid, nome: pnome, tipo: "PROGRAMMA", descrizione: desc, stato: "costruzione",
+      pct: 0, passo: "Capisco", dove: "Archivio", lingua: "Python" }).select("*").single();
+    if (error) return { errore: error.message, stato: 500, costo };
+    EdgeRuntime.waitUntil(costruisci(pid, pnome, "PROGRAMMA", desc));
+    programma = p;
+    passi = [{ fai: "programma", app: pid }];
+  }
+  if (!passi.length) return { errore: "Non ho capito cosa fare a ogni giro, Sir: me lo descriva con altre parole.", stato: 422, costo };
+  if (!passi.some((x) => x.fai === "avvisa" || x.fai === "programma")) passi.push({ fai: "avvisa", testo: "" });   // un giro senza esito non serve
+  const prossima = prossimaDa(o.regola);
+  const { data: a, error } = await db.from("jarvis_automazioni").insert({ nome, frase, orario: o.orario, regola: o.regola, passi, accesa: true,
+    prossima: prossima.toISOString(), costo }).select("*").single();
+  if (error) return { errore: error.message, stato: 500, costo };
+  return { automazione: a, detta: o.detta, prima: quandoRoma(prossima, o.regola), costo, programma };
+}
+
+const impronta = async (t: string) => Array.from(new Uint8Array(await crypto.subtle.digest("SHA-256", new TextEncoder().encode(t))))
+  .slice(0, 8).map((b) => b.toString(16).padStart(2, "0")).join("");
+/// Gli elementi delle liste di un'app (le liste in cima e dentro gli oggetti in cima), uno per riga.
+function elementi(dati: unknown): unknown[] {
+  const fuori: unknown[] = [];
+  const guarda = (v: unknown, prof: number) => {
+    if (Array.isArray(v)) { for (const x of v) fuori.push(x); return; }
+    if (v && typeof v === "object" && prof < 2) for (const x of Object.values(v as Record<string, unknown>)) guarda(x, prof + 1);
+  };
+  guarda(dati, 0);
+  return fuori.slice(0, 2000);
+}
+/// Un elemento in una riga da leggere («Luca · Giacca dipinta · 180»).
+function riga(x: unknown): string {
+  if (Array.isArray(x)) return x.filter((v) => v !== null && v !== "" && typeof v !== "boolean").map(String).join(" · ").slice(0, 120);
+  if (x && typeof x === "object") return Object.values(x as Record<string, unknown>).filter((v) => v !== null && v !== "" && typeof v !== "object" && typeof v !== "boolean").map(String).join(" · ").slice(0, 120);
+  return String(x).slice(0, 120);
+}
+
+/// Un giro di un'automazione: i passi in fila; un «se» falso ferma il giro. Restituisce l'esito da scrivere nella riga.
+async function eseguiAutomazione(a: any): Promise<{ esito: string; memoria: Record<string, unknown>; costo: number }> {
+  const memoria: Record<string, any> = { ...(a.memoria ?? {}) };
+  let dettaglio = "", risposta = "", costo = 0, contesto = "";
+  for (const [k, p] of ((a.passi ?? []) as any[]).entries()) {
+    const chiave = `p${k}`;
+    if (p.fai === "sito") {
+      let ok = false, testo = "", motivo = "";
+      try {
+        const r = await fetch(p.url, { signal: AbortSignal.timeout(15_000), redirect: "follow", headers: { "user-agent": "JARVIS" } });
+        ok = r.ok; motivo = String(r.status);
+        testo = (await r.text()).replace(/<script[\s\S]*?<\/script>|<style[\s\S]*?<\/style>/gi, " ").replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim();
+      } catch (e) { motivo = e instanceof Error && e.name === "TimeoutError" ? "non risponde in 15 s" : "non raggiungibile"; }
+      const host = (() => { try { return new URL(p.url).host; } catch { return p.url; } })();
+      contesto += `\nIl sito ${host}: ${ok ? testo.slice(0, 3000) : "non risponde"}`;
+      if (p.se === "giu") { if (ok) return { esito: `${host} risponde`, memoria, costo }; dettaglio = `${host} non risponde (${motivo})`; }
+      else if (p.se === "cambiato") {
+        const imp = await impronta(testo), prima = memoria[chiave];
+        memoria[chiave] = imp;
+        if (!ok) return { esito: `${host} non risponde (${motivo})`, memoria, costo };
+        if (!prima || prima === imp) return { esito: prima ? `${host} uguale` : `${host} letto la prima volta`, memoria, costo };
+        dettaglio = `${host} è cambiato`;
+      } else dettaglio = ok ? `${host} risponde` : `${host} non risponde (${motivo})`;
+    } else if (p.fai === "dati") {
+      const { data } = await db.from("jarvis_app_dati").select("dati").eq("app", p.app).maybeSingle();
+      const dati = (data?.dati ?? {}) as Record<string, unknown>;
+      contesto += `\nI dati dell'app ${p.app}: ${JSON.stringify(dati).slice(0, 6000)}`;
+      if (p.se === "nuovi") {
+        const tutti = elementi(dati), imp = await Promise.all(tutti.map((x) => impronta(JSON.stringify(x))));
+        const prima = Array.isArray(memoria[chiave]) ? new Set(memoria[chiave] as string[]) : null;
+        memoria[chiave] = imp.slice(-1000);
+        const nuovi = prima ? tutti.filter((_, i) => !prima.has(imp[i])) : [];
+        if (!nuovi.length) return { esito: prima ? "niente di nuovo" : `${tutti.length} elementi letti la prima volta`, memoria, costo };
+        dettaglio = `${nuovi.length} ${nuovi.length === 1 ? "nuovo" : "nuovi"}: ${nuovi.slice(0, 3).map(riga).join("; ")}`;
+      } else if (p.se === "cambiati") {
+        const imp = await impronta(JSON.stringify(dati)), prima = memoria[chiave];
+        memoria[chiave] = imp;
+        if (!prima || prima === imp) return { esito: prima ? "niente di cambiato" : "dati letti la prima volta", memoria, costo };
+        dettaglio = "i dati sono cambiati";
+      } else dettaglio = `${elementi(dati).length} elementi`;
+    } else if (p.fai === "chiedi") {
+      const inizio = Date.now();
+      const { d, testo } = await chiamaModello({ model: MODELLO_RAPIDO, max_tokens: 300, thinking: { type: "disabled" },
+        system: "Sei JARVIS, l'assistente di Alessandro. Rispondi col Lei, in una o due frasi brevi, coi numeri, solo con quello che vedi qui.",
+        messages: [{ role: "user", content: `${p.domanda}\n${contesto ? `\nQuello che ho letto:${contesto}` : ""}` }] }, 45_000);
+      await segnaConsumo(MODELLO_RAPIDO, "app_automazione_giro", d.usage, inizio, { automazione: a.id });
+      costo += costoDi(d.usage, MODELLO_RAPIDO);
+      risposta = testo.trim().slice(0, 400);
+    } else if (p.fai === "programma") {
+      const r = await avviaProgramma(p.app, Number(a.id));
+      if ("errore" in r) return { esito: `il programma non parte: ${r.errore}`, memoria, costo };
+      return { esito: "programma avviato", memoria, costo };   // l'esito lo manda il programma a fine lavoro (avvio_fine)
+    } else if (p.fai === "avvisa") {
+      const t = (p.testo || `${a.nome}: {dettaglio}`).replaceAll("{dettaglio}", dettaglio || "fatto").replaceAll("{risposta}", risposta || dettaglio || "fatto").replaceAll("{nome}", a.nome);
+      await avvisa(t.slice(0, 300), "");
+      return { esito: `avvisato: ${t.slice(0, 200)}`, memoria, costo };
+    }
+  }
+  return { esito: risposta || dettaglio || "fatto", memoria, costo };
+}
+
+/// Il giro (ogni minuto, solo se serve): le automazioni arrivate all'ora e gli avvii fermi da 20 minuti.
+async function giro() {
+  const adesso = new Date();
+  const { data } = await db.from("jarvis_automazioni").select("*").eq("accesa", true).lte("prossima", adesso.toISOString()).order("prossima").limit(20);
+  let fatte = 0;
+  for (const a of (data ?? []) as any[]) {
+    // prima la prossima volta: un errore non la fa ripartire a ogni minuto
+    const r: Regola = a.regola ?? regolaDi(a.frase).regola;
+    await db.from("jarvis_automazioni").update({ prossima: prossimaDa(r, adesso).toISOString(), ultima: adesso.toISOString(), giri: Number(a.giri || 0) + 1 }).eq("id", a.id);
+    let e: { esito: string; memoria: Record<string, unknown>; costo: number };
+    try { e = await eseguiAutomazione(a); } catch (x) { e = { esito: `errore: ${x instanceof Error ? x.message : String(x)}`.slice(0, 300), memoria: a.memoria ?? {}, costo: 0 }; }
+    await db.from("jarvis_automazioni").update({ esito: e.esito.slice(0, 300), memoria: e.memoria, costo: Number(a.costo || 0) + e.costo }).eq("id", a.id);
+    fatte++;
+  }
+  const limite = new Date(adesso.getTime() - 20 * 60_000).toISOString();
+  const { data: fermi } = await db.from("jarvis_avvii").select("id, log").in("stato", ["coda", "corsa"]).lt("creato", limite);
+  for (const v of (fermi ?? []) as any[]) await chiudiAvvio(v.id, "errore", `${v.log ? v.log + "\n" : ""}GitHub non ha finito in 20 minuti: fermato.`, null);
+  return { fatte, fermi: (fermi ?? []).length };
+}
+
+// ── AVVIA ──
+const nuovaChiave = () => Array.from(crypto.getRandomValues(new Uint8Array(24))).map((b) => b.toString(16).padStart(2, "0")).join("");
+/// La cartella dell'Archivio di un programma: la prima riga «# CARTELLA: …», se no programmi/<id>.
+function cartellaDi(codice: string, id: string): string {
+  const m = codice.match(/^#\s*CARTELLA:\s*([^\n]+)/m);
+  const c = (m?.[1] ?? "").trim().replace(/\\/g, "/").replace(/^\/+|\/+$/g, "");
+  if (!c || /(^|\/)\.\.?(\/|$)/.test(c) || !/^[\wÀ-ÿ .\-/]+$/.test(c) || c.toLowerCase() === "programmi") return `programmi/${id}`;
+  return c.slice(0, 120);
+}
+async function cartelleArchivio(): Promise<string[]> {
+  const { data } = await db.storage.from("archivio").list("", { limit: 100 });
+  return ((data ?? []) as any[]).filter((x) => x.id === null && x.name !== "programmi").map((x) => String(x.name));
+}
+/// I file di una cartella dell'Archivio (fino a 3 livelli, 300 file, 300 MB).
+async function fileArchivio(cartella: string): Promise<{ percorso: string; byte: number }[]> {
+  const fuori: { percorso: string; byte: number }[] = [];
+  let totale = 0;
+  const giu = async (dentro: string, prof: number) => {
+    const { data } = await db.storage.from("archivio").list(`${cartella}${dentro ? "/" + dentro : ""}`, { limit: 1000 });
+    for (const x of (data ?? []) as any[]) {
+      if (fuori.length >= 300 || totale > 300_000_000) return;
+      const rel = dentro ? `${dentro}/${x.name}` : String(x.name);
+      if (x.id === null) { if (prof < 3) await giu(rel, prof + 1); }
+      else if (x.name !== ".emptyFolderPlaceholder") { const b = Number(x.metadata?.size) || 0; totale += b; fuori.push({ percorso: rel, byte: b }); }
+    }
+  };
+  await giu("", 0);
+  return fuori;
+}
+
+async function avviaProgramma(id: string, automazione: number | null): Promise<{ avvio: any } | { errore: string; stato: number }> {
+  if (!GITHUB) return { errore: "manca la chiave di GitHub", stato: 500 };
+  const p = await progetto(id);
+  if (!p) return { errore: "programma non trovato", stato: 404 };
+  if (p.a.tipo !== "PROGRAMMA") return { errore: "solo i programmi si avviano", stato: 409 };
+  if (!p.codice) return { errore: "il programma non ha ancora una versione", stato: 409 };
+  const { data: gia } = await db.from("jarvis_avvii").select("*").eq("app", id).in("stato", ["coda", "corsa"]).order("creato", { ascending: false }).limit(1);
+  if (gia?.length) return { avvio: gia[0] };                       // già in corsa: niente doppioni
+  const token = nuovaChiave();
+  const { data: v, error } = await db.from("jarvis_avvii").insert({ app: id, automazione, token }).select("id, app, stato, log, creato").single();
+  if (error) return { errore: error.message, stato: 500 };
+  const corpo = { avvio: v.id, token, indirizzo: QUI };
+  const w = await fetch(`https://api.github.com/repos/${PROGRAMMI}/contents/richieste/${v.id}.json`, {
+    method: "PUT", headers: { ...GH_H, "content-type": "application/json" },
+    body: JSON.stringify({ message: `JARVIS: avvia ${p.a.nome}`, content: base64(JSON.stringify(corpo)) }),
+  });
+  if (!w.ok) {
+    const motivo = w.status === 404 || w.status === 403 ? "la chiave di GitHub non vede il repository jarvis-programmi" : `GitHub risponde ${w.status}`;
+    await chiudiAvvio(v.id, "errore", `Non partito: ${motivo}.`, null);
+    return { errore: motivo, stato: 502 };
+  }
+  return { avvio: v };
+}
+
+/// Fine di un avvio: stato, registro, minuti; la richiesta via da GitHub; se l'ha avviato un'automazione, la notifica con l'esito.
+async function chiudiAvvio(avvio: string, stato: "fatto" | "errore", log: string, caricati: number | null) {
+  const { data: v } = await db.from("jarvis_avvii").select("id, app, automazione, inizio, creato, stato").eq("id", avvio).maybeSingle();
+  if (!v || (v.stato !== "coda" && v.stato !== "corsa")) return;
+  const fine = new Date(), da = new Date(v.inizio ?? v.creato);
+  const minuti = v.inizio ? Math.max(1, Math.ceil((fine.getTime() - da.getTime()) / 60000 + 0.5)) : null;   // GitHub arrotonda al minuto (più la preparazione)
+  await db.from("jarvis_avvii").update({ stato, log: log.slice(-20000), fine: fine.toISOString(), minuti, ...(caricati !== null ? { caricati } : {}) }).eq("id", avvio);
+  // la richiesta (con la chiave) si toglie dal repository; [skip ci]: questo commit non fa partire un altro giro
+  try {
+    const g = await fetch(`https://api.github.com/repos/${PROGRAMMI}/contents/richieste/${avvio}.json`, { headers: GH_H });
+    if (g.ok) {
+      const sha = (await g.json()).sha;
+      await fetch(`https://api.github.com/repos/${PROGRAMMI}/contents/richieste/${avvio}.json`, { method: "DELETE",
+        headers: { ...GH_H, "content-type": "application/json" }, body: JSON.stringify({ message: "JARVIS: avvio finito [skip ci]", sha }) });
+    }
+  } catch { /* resta: il prossimo avvio la salta (avvio_inizio risponde 409) */ }
+  const { data: a } = await db.from("jarvis_app").select("nome").eq("id", v.app).maybeSingle();
+  const ultima = log.split("\n").map((r) => r.trim()).filter(Boolean).pop() ?? "";
+  if (v.automazione) {
+    const testo = stato === "fatto" ? `${a?.nome ?? "Programma"}: fatto${ultima ? ` · ${ultima}` : ""}` : `${a?.nome ?? "Programma"}: non è finito, Sir${ultima ? ` · ${ultima}` : ""}`;
+    await db.from("jarvis_automazioni").update({ esito: testo.slice(0, 300) }).eq("id", v.automazione);
+    await avvisa(testo.slice(0, 300), "");
+  }
+}
+
+/// Le chiamate del runner di GitHub: con la chiave del suo avvio (niente parola d'ordine di JARVIS).
+async function runner(azione: string, corpo: any) {
+  const id = String(corpo?.avvio ?? "");
+  if (!/^[0-9a-f-]{36}$/.test(id)) return json({ errore: "avvio non valido" }, 400);
+  const { data: v } = await db.from("jarvis_avvii").select("id, app, stato, token, caricati").eq("id", id).maybeSingle();
+  if (!v || !uguali(String(corpo?.token ?? ""), String(v.token))) return json({ errore: "chiave errata" }, 401);
+  if (azione === "avvio_inizio") {
+    if (v.stato !== "coda") return json({ errore: "già avviato" }, 409);
+    const p = await progetto(v.app);
+    if (!p?.codice) { await chiudiAvvio(id, "errore", "Il programma non c'è più.", 0); return json({ errore: "programma non trovato" }, 404); }
+    const cartella = cartellaDi(p.codice, v.app);
+    const file = await fileArchivio(cartella);
+    const firmati = file.length ? (await db.storage.from("archivio").createSignedUrls(file.map((f) => `${cartella}/${f.percorso}`), 3600)).data ?? [] : [];
+    await db.from("jarvis_avvii").update({ stato: "corsa", inizio: new Date().toISOString() }).eq("id", id);
+    return json({ codice: p.codice, nome: p.a.nome, cartella, file: file.map((f, i) => ({ percorso: f.percorso, url: (firmati[i] as any)?.signedUrl ?? null })).filter((f) => f.url) });
+  }
+  if (v.stato !== "corsa") return json({ errore: "avvio chiuso" }, 409);
+  if (azione === "avvio_carica") {
+    const rel = String(corpo?.percorso ?? "").replace(/\\/g, "/").replace(/^\/+/, "");
+    if (!rel || rel.length > 300 || /(^|\/)\.\.?(\/|$)/.test(rel)) return json({ errore: "percorso non valido" }, 400);
+    const p = await progetto(v.app);
+    const cartella = cartellaDi(p?.codice ?? "", v.app);
+    const { data, error } = await db.storage.from("archivio").createSignedUploadUrl(`${cartella}/${rel}`, { upsert: true });
+    if (error || !data) return json({ errore: error?.message ?? "Archivio non raggiungibile" }, 502);
+    await db.from("jarvis_avvii").update({ caricati: Number(v.caricati || 0) + 1 }).eq("id", id);
+    return json({ url: data.signedUrl });
+  }
+  if (azione === "avvio_fine") {
+    await chiudiAvvio(id, corpo?.esito === "fatto" ? "fatto" : "errore", String(corpo?.log ?? ""), Number.isFinite(Number(corpo?.caricati)) ? Number(corpo.caricati) : null);
+    return json({ ok: true });
+  }
+  return json({ errore: "azione sconosciuta" }, 400);
+}
+
 Deno.serve(async (req) => {
   if (req.method !== "POST") return json({ errore: "solo POST" }, 405);
+  // pezzo 6: il runner di GitHub entra con la chiave del suo avvio (solo queste tre azioni)
+  const corpo = await req.json().catch(() => null);
+  const azione = String(corpo?.azione ?? "");
+  if (azione === "avvio_inizio" || azione === "avvio_carica" || azione === "avvio_fine") return await runner(azione, corpo);
   const segreto = Deno.env.get("JARVIS_TOKEN") ?? "";
   let ammesso = !!segreto && uguali(req.headers.get("x-jarvis-token") ?? "", segreto);
   if (!ammesso) {
@@ -458,13 +838,11 @@ Deno.serve(async (req) => {
     ammesso = data === true;
   }
   if (!ammesso) return json({ errore: "parola d'ordine errata" }, 401);
-  const corpo = await req.json().catch(() => null);
-  const azione = String(corpo?.azione ?? "");
 
   if (azione === "elenco") {
     const [a, b] = await Promise.all([
       db.from("jarvis_app").select("id, nome, tipo, descrizione, stato, pct, passo, versione, pubblicata, online, dove, lingua, costo, creata, aggiornata").order("aggiornata", { ascending: false }).limit(200),
-      db.from("jarvis_automazioni").select("id, nome, frase, orario, accesa, prossima, ultima, esito").order("creata", { ascending: false }).limit(100),
+      db.from("jarvis_automazioni").select("id, nome, frase, orario, regola, accesa, prossima, ultima, esito, giri, costo").order("creata", { ascending: false }).limit(100),
     ]);
     if (a.error || b.error) return json({ errore: (a.error ?? b.error)!.message }, 500);
     return json({ app: a.data ?? [], automazioni: b.data ?? [], mese: await mese().catch(() => null) });
@@ -485,13 +863,19 @@ Deno.serve(async (req) => {
     const descrizione = String(corpo?.descrizione ?? "").trim().slice(0, MAX_DESCRIZIONE);
     if (!descrizione) return json({ errore: "manca la descrizione" }, 400);
     let tipo: Tipo, nome: string, stanotte = corpo?.stanotte === true;
-    if (corpo?.auto === true) {
-      // dal polso e dalla tab: come il CREA dell'iPhone (tipo, nome mai doppio, il lavoro lungo va stanotte)
-      const c = capisci(descrizione);
-      if (c.tipo === "AUTOMAZIONE") return json({ errore: "le automazioni arrivano col loro pezzo", automazione: true }, 409);
+    // pezzo 6: le automazioni (dall'iPhone col tipo scelto o capito; dal polso e dalla tab capite qui)
+    const auto = corpo?.auto === true ? capisci(descrizione) : null;
+    if (corpo?.tipo === "AUTOMAZIONE" || auto?.tipo === "AUTOMAZIONE") {
+      const r = await creaAutomazione(descrizione, auto ? null : (typeof corpo?.nome === "string" ? corpo.nome : null));
+      if ("errore" in r) return json({ errore: r.errore, costo: r.costo }, r.stato);
+      return json(r);
+    }
+    if (auto) {
+      // dal polso e dalla tab: come il CREA dell'iPhone (tipo, nome mai doppio, nemmeno con le automazioni; il lavoro lungo va stanotte)
+      const c = { tipo: auto.tipo as Tipo, nome: auto.nome };
       tipo = c.tipo;
-      const { data: gia } = await db.from("jarvis_app").select("nome");
-      const usati = new Set(((gia ?? []) as any[]).map((x) => String(x.nome).toLowerCase()));
+      const [{ data: gia }, { data: gia2 }] = await Promise.all([db.from("jarvis_app").select("nome"), db.from("jarvis_automazioni").select("nome")]);
+      const usati = new Set([...((gia ?? []) as any[]), ...((gia2 ?? []) as any[])].map((x) => String(x.nome).toLowerCase()));
       nome = usati.has(c.nome.toLowerCase()) ? maiuscola(`${tipo.toLowerCase()} ${c.nome.toLowerCase()}`) : c.nome;
       stanotte = stanotte || lungoC(descrizione);
     } else {
@@ -575,6 +959,30 @@ Deno.serve(async (req) => {
     try { const r: any = await pubblica(String(corpo?.id ?? ""), corpo?.prova === true); return json(r, r.stato ?? 200); }
     catch (e) { return json({ errore: (e as Error).message }, 502); }
   }
+
+  // ── pezzo 6 ──
+  if (azione === "auto_accendi") {
+    // la leva della riga: accesa riparte dalla prossima volta da adesso; spenta resta ferma
+    const id = Number(corpo?.id), accesa = corpo?.accesa === true;
+    const { data: a } = await db.from("jarvis_automazioni").select("id, frase, regola").eq("id", id).maybeSingle();
+    if (!a) return json({ errore: "automazione non trovata" }, 404);
+    const r: Regola = (a as any).regola ?? regolaDi(String((a as any).frase)).regola;
+    const { data, error } = await db.from("jarvis_automazioni").update({ accesa, ...(accesa ? { prossima: prossimaDa(r).toISOString() } : {}) })
+      .eq("id", id).select("id, nome, frase, orario, regola, accesa, prossima, ultima, esito, giri, costo").single();
+    if (error) return json({ errore: error.message }, 500);
+    return json({ automazione: data });
+  }
+  if (azione === "avvia") {
+    const r = await avviaProgramma(String(corpo?.id ?? ""), null);
+    return "errore" in r ? json({ errore: r.errore }, r.stato) : json(r);
+  }
+  if (azione === "avvio") {
+    // l'ultimo avvio di un programma (l'app lo rilegge ogni 2 secondi mentre gira): gratis
+    const { data } = await db.from("jarvis_avvii").select("id, stato, log, caricati, minuti, creato, inizio, fine").eq("app", String(corpo?.id ?? ""))
+      .order("creato", { ascending: false }).limit(1);
+    return json({ avvio: data?.[0] ?? null });
+  }
+  if (azione === "giro") return json(await giro());
 
   return json({ errore: "azione non valida" }, 400);
 });
