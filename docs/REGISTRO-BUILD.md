@@ -3703,3 +3703,4 @@ Dentro (tutto sopra la 44, sullo stesso ramo `claude/build-23`):
      l'officina… resta» su un'automazione eliminata. Ora lo stato cambia nel tocco stesso e il tasto sparisce al secondo tocco;
   2. un'automazione già tolta dal Mac risultava «non raggiungibile» sull'iPhone: ora «non trovata» vale come eliminata;
   3. un numero d'automazione illeggibile partiva come 0 (e col punto 2 sarebbe sembrata eliminata): ora non parte e JARVIS lo dice.
+- **15.0 (14) definitiva: commit b332b60, Compila run 49013921598 VERDE (0 errori, 0 warning), 16 minuti (Mac di GitHub lento), gratis (repository pubblico). Crediti API del debug: 0 $. Questa è la 15.0 (14) da caricare: Pull, Archive, TestFlight. Mockup invariati (il mockup elimina in un colpo, il doppio tocco non c'è).**
