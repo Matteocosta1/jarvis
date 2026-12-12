@@ -3552,6 +3552,9 @@ Dentro (tutto sopra la 44, sullo stesso ramo `claude/build-23`):
   8. la stima dell'automazione era 0,03 $ (mockup): con il modello veloce è 0,001 $ (app e mockup);
   9. nel mockup la spesa di un'automazione finiva tra le «app create»: ora tra «modifiche, voce, domande e automazioni», come nell'app.
 - **Mockup allineati:** riga dell'automazione toccata (l'ultimo giro), AVVIA come l'app, i COSTI coi programmi.
+- **Mockup:** MARK XV v 1797082423-d04c, «JARVIS App» v 1797082425-987c.
+- **15.0 (13): commit c303cad, Compila run 48980362436 VERDE (0 errori, 0 warning), 10 minuti. Minuti GitHub: gratis (repository pubblico); jarvis-programmi: 3 minuti dei gratis. Crediti API delle prove: ~0,01 $.**
+- **Da fare col signore:** cancellare le prove (programmi «Prova motore» e «Conta occhi», 4 automazioni spente, 2 file in Archivio › programmi/prova-motore): Supabase chiede la sua conferma, non c'era.
 - **Da decidere (proposte, non applicate):** (a) un'APP col kit messa online su GitHub Pages si apre vuota e non salva i dati (i dati vivono
   in JARVIS): meglio che PUBBLICA lo dica come per i negozi?; (b) le automazioni non si cancellano dall'app (nel mockup c'è solo la leva).
 
