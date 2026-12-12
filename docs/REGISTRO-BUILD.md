@@ -3535,7 +3535,7 @@ Dentro (tutto sopra la 44, sullo stesso ramo `claude/build-23`):
   - automazioni: «ogni ora controlla il sito mostra» (sito/giu + avvisa: notifica vera, il sito non è pubblicato → 404, giusto);
     «ogni mattina leggimi la posta» → «Da qui non vedo la sua posta, Sir…»; «ogni domenica alle 3 avvia il programma conta occhi» →
     giro forzato, programma partito, notifica «Conta occhi: fatto · …», prossima domenica 3:00. Tutte spente dopo la prova.
-  - Costo delle prove: ~0,01 $ (6 automazioni ~0,0008 $, il programma 0,008 $); GitHub: 3 minuti dei gratis.
+  - Costo delle prove: ~0,01 $ (6 automazioni ~0,0008 $, il programma 0,008 $); GitHub: 4 minuti dei gratis (4 avvii).
 - **iPhone, 15.0 (13):** CREA crea le automazioni («Fatta, Sir: parte ogni giorno alle 9:00, la prima volta domani 9:00»); la riga con
   orario · prossima volta e la **leva** (come `.leva` del mockup); toccata, JARVIS dice l'ultimo giro; ogni minuto la riga resta vera.
   AVVIA vivo nella pagina del programma: «In coda su GitHub…», «Gira su GitHub · N s», poi il registro (in arancio se non è finito);
@@ -3553,7 +3553,7 @@ Dentro (tutto sopra la 44, sullo stesso ramo `claude/build-23`):
   9. nel mockup la spesa di un'automazione finiva tra le «app create»: ora tra «modifiche, voce, domande e automazioni», come nell'app.
 - **Mockup allineati:** riga dell'automazione toccata (l'ultimo giro), AVVIA come l'app, i COSTI coi programmi.
 - **Mockup:** MARK XV v 1797082423-d04c, «JARVIS App» v 1797082425-987c.
-- **15.0 (13): commit c303cad, Compila run 48980362436 VERDE (0 errori, 0 warning), 10 minuti. Minuti GitHub: gratis (repository pubblico); jarvis-programmi: 3 minuti dei gratis. Crediti API delle prove: ~0,01 $.**
+- **15.0 (13): commit c303cad, Compila run 48980362436 VERDE (0 errori, 0 warning), 10 minuti. Minuti GitHub: gratis (repository pubblico); jarvis-programmi: 4 avvii, 4 minuti dei gratis. Crediti API delle prove: ~0,01 $.**
 - **Da fare col signore:** cancellare le prove (programmi «Prova motore» e «Conta occhi», 4 automazioni spente, 2 file in Archivio › programmi/prova-motore): Supabase chiede la sua conferma, non c'era.
 - **Da decidere (proposte, non applicate):** (a) un'APP col kit messa online su GitHub Pages si apre vuota e non salva i dati (i dati vivono
   in JARVIS): meglio che PUBBLICA lo dica come per i negozi?; (b) le automazioni non si cancellano dall'app (nel mockup c'è solo la leva).
