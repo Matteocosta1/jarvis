@@ -564,9 +564,6 @@ async function creaAutomazione(frase: string, nomeDato: string | null) {
   const { data: auto } = await db.from("jarvis_automazioni").select("nome");
   const ids = new Map(((app ?? []) as any[]).map((a) => [String(a.id), String(a.tipo)]));
   const usati = new Set([...((app ?? []) as any[]), ...((auto ?? []) as any[])].map((x) => String(x.nome).toLowerCase()));
-  let nome = (nomeDato ?? "").trim() || capisci(frase).nome;
-  if (usati.has(nome.toLowerCase())) nome = maiuscola(`automazione ${nome.toLowerCase()}`);
-  nome = nome.slice(0, 60);
   const elenco = ((app ?? []) as any[]).map((a) => `- ${a.id} (${a.tipo}, «${a.nome}»): ${String(a.descrizione).slice(0, 120)}`).join("\n") || "- nessuna";
   const sistema = `Trasformi la frase di un'automazione di Alessandro in passi fissi. L'orario lo gestisce il sistema: tu scrivi solo cosa fare a ogni giro.
 I passi (JSON), in ordine:
@@ -574,20 +571,25 @@ I passi (JSON), in ordine:
 - {"fai":"dati","app":"<id>","se":"nuovi"|"cambiati"}: legge i dati di una sua app (elenco sotto). Con "nuovi" va avanti solo se ci sono elementi nuovi dall'ultimo giro.
 - {"fai":"chiedi","domanda":"…"}: il modello veloce risponde in due frasi, vedendo i dati e i siti letti prima (riassunti, conti, consigli).
 - {"fai":"programma","app":"<id>"}: avvia un suo programma Python (tipo PROGRAMMA nell'elenco); a fine lavoro il signore riceve l'esito.
-- {"fai":"avvisa","testo":"…"}: la notifica sul telefono. Nel testo {dettaglio} è quello che hanno trovato i passi prima, {risposta} la risposta di chiedi.
+- {"fai":"avvisa","testo":"…"}: la notifica sul telefono, una frase breve col Lei che finisce con «Sir» (es. «È ora di un bicchiere d'acqua, Sir.»). Nel testo {dettaglio} è quello che hanno trovato i passi prima, {risposta} la risposta di chiedi.
 Rispondi SOLO con JSON, uno di questi:
-{"passi":[…]} quando i passi bastano;
-{"programma":"cosa deve fare il programma Python, in una frase"} quando serve lavorare sui file dell'Archivio o fare calcoli che i passi non fanno (il programma lo scrive l'officina e l'automazione lo avvia);
-{"no":"il motivo in una frase col Lei"} quando serve qualcosa che JARVIS da qui non vede (es. la sua posta, il conto in banca).
-Esempio: «ogni giorno alle 9 controlla gli ordini di Denim e avvisami» → {"passi":[{"fai":"dati","app":"denim","se":"nuovi"},{"fai":"avvisa","testo":"Ordini nuovi su Denim: {dettaglio}"}]}
+{"nome":"una o due parole chiare sul soggetto","passi":[…]} quando i passi bastano;
+{"nome":"…","programma":"cosa deve fare il programma Python, in una frase"} quando serve lavorare sui file dell'Archivio o fare calcoli che i passi non fanno (il programma lo scrive l'officina e l'automazione lo avvia);
+{"no":"il motivo in una frase breve col Lei, con «Sir»"} quando serve qualcosa che JARVIS da qui non vede (es. «Da qui non vedo la sua posta, Sir: questa non la posso fare.»).
+Esempio: «ogni giorno alle 9 controlla gli ordini di Denim e avvisami» → {"nome":"Ordini Denim","passi":[{"fai":"dati","app":"denim","se":"nuovi"},{"fai":"avvisa","testo":"Ordini nuovi su Denim: {dettaglio}, Sir."}]}
 Le sue app:
 ${elenco}`;
   const inizio = Date.now();
   const { d, testo } = await chiamaModello({ model: MODELLO_RAPIDO, max_tokens: 700, thinking: { type: "disabled" }, system: sistema,
     messages: [{ role: "user", content: `«${frase}»` }] }, 45_000);
-  await segnaConsumo(MODELLO_RAPIDO, "app_automazione", d.usage, inizio, { automazione: nome });
   const costo = costoDi(d.usage, MODELLO_RAPIDO);
   const r = jsonDa(testo);
+  // il nome: quello del modello (capisce il soggetto: «Sito mostra», non «Matteocosta1»), se no quello dato o capito; mai doppio
+  const suo = typeof r?.nome === "string" ? r.nome.trim().replace(/[«»"]/g, "") : "";
+  let nome = suo && suo.length <= 30 && suo.split(/\s+/).length <= 3 ? maiuscola(suo) : (nomeDato ?? "").trim() || capisci(frase).nome;
+  if (usati.has(nome.toLowerCase())) nome = maiuscola(`automazione ${nome.toLowerCase()}`);
+  nome = nome.slice(0, 60);
+  await segnaConsumo(MODELLO_RAPIDO, "app_automazione", d.usage, inizio, { automazione: nome });
   if (!r) return { errore: "Non ho capito cosa fare a ogni giro, Sir: me lo descriva con altre parole.", stato: 422, costo };
   if (typeof r.no === "string" && r.no.trim()) return { errore: r.no.trim().slice(0, 300), stato: 422, costo };
   let passi = passiValidi(r.passi, ids), programma: any = null;
@@ -673,7 +675,7 @@ async function eseguiAutomazione(a: any): Promise<{ esito: string; memoria: Reco
     } else if (p.fai === "chiedi") {
       const inizio = Date.now();
       const { d, testo } = await chiamaModello({ model: MODELLO_RAPIDO, max_tokens: 300, thinking: { type: "disabled" },
-        system: "Sei JARVIS, l'assistente di Alessandro. Rispondi col Lei, in una o due frasi brevi, coi numeri, solo con quello che vedi qui.",
+        system: "Sei JARVIS, l'assistente di Alessandro. Rispondi col Lei e chiamalo Sir, in una o due frasi brevi, coi numeri, solo con quello che vedi qui.",
         messages: [{ role: "user", content: `${p.domanda}\n${contesto ? `\nQuello che ho letto:${contesto}` : ""}` }] }, 45_000);
       await segnaConsumo(MODELLO_RAPIDO, "app_automazione_giro", d.usage, inizio, { automazione: a.id });
       costo += costoDi(d.usage, MODELLO_RAPIDO);
