@@ -264,6 +264,7 @@ struct AppAperta: View {
     @State private var giro = 0
     @State private var errore: String?
     @State private var daSalvare: String?
+    @State private var salvato = "{}"               // 13 dic (debug): l'ultimo JSON salvato davvero sul server
     // il foglio dal basso
     @State private var foglio: String?               // voce, modifica, versioni, pubblica, codice
     @State private var lavora = false
@@ -308,13 +309,18 @@ struct AppAperta: View {
         }
         .animation(.timingCurve(0.2, 0.8, 0.2, 1, duration: 0.3), value: foglio)
         .task { await carica() }
-        // i dati toccati con le dita: si salvano 0,8 s dopo l'ultimo tocco (uno solo, il più recente)
+        // i dati toccati con le dita: si salvano 0,8 s dopo l'ultimo tocco (uno solo, il più recente). 13 dic (debug): se la rete non
+        // risponde si riprova dopo 3 e dopo 8 secondi, invece di perdere la modifica in silenzio
         .task(id: daSalvare) {
             guard let json = daSalvare else { return }
             try? await Task.sleep(for: .milliseconds(800))
             guard !Task.isCancelled, json == daSalvare else { return }
             datiJSON = json
-            _ = await officina.salvaDati(app.id, json: json)
+            for attesa in [0, 3, 8] {
+                if attesa > 0 { try? await Task.sleep(for: .seconds(attesa)) }
+                guard !Task.isCancelled else { return }
+                if await officina.salvaDati(app.id, json: json) { salvato = json; return }
+            }
         }
         // VOCE: la frase finisce quando lui si ferma (1,4 s senza parole nuove), o al tocco sull'onda
         .task(id: sente ? detto : "") {
@@ -325,7 +331,15 @@ struct AppAperta: View {
             Task { await mandaVoce() }
         }
         .onChange(of: dettatura.testo) { _, nuovo in if sente { detto = nuovo } }
-        .onDisappear { dettatura.ferma() }
+        .onDisappear {
+            dettatura.ferma()
+            // 13 dic (debug): chiusa (o cambiata sezione) entro 0,8 s dall'ultimo tocco, l'ultima modifica si perdeva: si salva qui,
+            // in un compito che non muore con la pagina
+            if let j = daSalvare, j != salvato {
+                let id = app.id
+                Task { _ = await OfficinaApp.condivisa.salvaDati(id, json: j) }
+            }
+        }
         // 15.0 (13) · AVVIA: mentre il programma è in coda o gira, lo stato ogni 2 secondi (solo letture del database, gratis)
         .task(id: avvio?.inCorso == true ? avvio?.id : nil) {
             guard avvio?.inCorso == true else { return }
@@ -404,6 +418,7 @@ struct AppAperta: View {
         app = l.progetto
         codice = l.codice
         datiJSON = l.dati
+        salvato = l.dati
         prepara()
         // 15.0 (13): un programma mostra l'ultimo avvio (o lo segue, se sta girando: l'ha fatto partire un'automazione)
         if app.tipo == "PROGRAMMA", let a = await officina.avvio(app.id).avvio {
@@ -583,6 +598,13 @@ struct AppAperta: View {
         let frase = detto.trimmingCharacters(in: .whitespacesAndNewlines)
         guard !frase.isEmpty else { chiudiFoglio(); return }
         lavora = true
+        // 13 dic (debug): una modifica col dito ancora da salvare va prima sul server: se no la voce lavora sui dati vecchi e,
+        // finito, il salvataggio rimasto indietro le cancellava
+        if let j = daSalvare, j != salvato {
+            daSalvare = nil
+            datiJSON = j
+            if await officina.salvaDati(app.id, json: j) { salvato = j }
+        }
         let r = await officina.voce(app.id, frase: frase)
         lavora = false
         guard foglio == "voce" else { return }
@@ -591,6 +613,7 @@ struct AppAperta: View {
         costoFoglio = dollariApp(r.costo)
         if let nuovi = r.dati {
             datiJSON = nuovi
+            salvato = nuovi                          // la voce li ha già scritti sul server
             prepara()
         }
         try? await Task.sleep(for: .milliseconds(2600))
@@ -618,6 +641,7 @@ struct AppAperta: View {
     }
 
     private func applica() async {
+        guard !lavora else { return }                 // 13 dic (debug): un doppio tocco su Applica non manda due modifiche (due spese)
         let t = richiesta.trimmingCharacters(in: .whitespacesAndNewlines)
         guard !t.isEmpty else { scrive = true; return }
         scrive = false
@@ -670,6 +694,7 @@ struct AppAperta: View {
     }
 
     private func torna(_ numero: Int) async {
+        guard !lavora else { return }
         lavora = true
         let ok = await officina.torna(app.id, numero: numero)
         lavora = false
@@ -704,6 +729,7 @@ struct AppAperta: View {
     }
 
     private func pubblica() async {
+        guard !lavora else { return }                 // 13 dic (debug): un doppio tocco su Sì non pubblica due volte
         chiedePubblica = false
         lavora = true
         let r = await officina.pubblica(app.id)

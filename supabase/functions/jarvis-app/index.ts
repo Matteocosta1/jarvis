@@ -53,6 +53,7 @@ const GITHUB = Deno.env.get("GITHUB_TOKEN") || "";
 const GH_H = { authorization: `Bearer ${GITHUB}`, accept: "application/vnd.github+json", "x-github-api-version": "2022-11-28", "user-agent": "JARVIS" };
 const PAGINE = "Matteocosta1/matteocosta1.github.io";   // il repository di GitHub Pages (scelta del signore, 12 dic: «la terza strada»)
 const MAX_DATI = 512_000;                                 // i dati di un'app (JSON): oltre, non si salva
+const MAX_VOCE = 250_000;                                 // dati + codice per VOCE: sotto i 100.000 token (Haiku non passa a ×5)
 const prezzoDi = (m: string) => PREZZI[m.includes("opus") ? "opus" : m.includes("haiku") ? "haiku" : "sonnet"];
 const giornoRoma = (d = new Date()) => new Intl.DateTimeFormat("sv-SE", { timeZone: "Europe/Rome" }).format(d);   // AAAA-MM-GG
 const oraRoma = () => Number(new Intl.DateTimeFormat("it-IT", { timeZone: "Europe/Rome", hour: "2-digit", hour12: false }).format(new Date()));
@@ -101,9 +102,12 @@ const VUOTE_C = new Set(("un una uno il lo la i gli le l di da del della dello d
 const DOPPI_C = /^(rinomina|riduce|riduci|converte|converti|scarica|carica|sposta|ordina|conta|calcola|pulisce|pulisci|unisce|unisci|comprime|traduce|traduci|copia|backup|riassunto|elenco|lista|controllo|registro)$/;
 const COMANDI_C = /\b(fammi|fai|crea|creami|costruisci|costruiscimi|voglio|vorrei|serve|servirebbe|mandami|manda|inviami|controlla|controllami|segna|segnami|tieni|tenere|fare|avvisami|ricordami|dimmi|riassumi|riassumimi|avvisa|scrivimi|guarda|verifica|aggiornami)\b/gi;
 const maiuscola = (x: string) => x.charAt(0).toUpperCase() + x.slice(1);
+// 13 dic (debug): anche «tutti i giorni», «ogni pomeriggio», «ogni notte», «ogni 2 ore» (quest'ultima per dire che non si può, invece
+// di costruire un'app a pagamento); «ogni servizio», «ogni ordine» no
+const AUTO_C = /(ogni|tutti i|tutte le)\s+(\d+\s+(minut|or[ae]|giorn|settiman|mes)|giorn[oi]\b|mattin[ae]\b|ser[ae]\b|pomerigg|nott[ei]\b|or[ae]\b|settiman[ae]\b|mes[ei]\b|luned|marted|mercoled|gioved|venerd|sabat[oi]\b|domenic)/;
 function capisci(desc: string): { tipo: Tipo | "AUTOMAZIONE"; nome: string } {
   const t = desc.toLowerCase();
-  const ti = /ogni (giorno|mattina|sera|ora|settimana|mese|luned|marted|mercoled|gioved|venerd|sabato|domenica)/.test(t) ? "AUTOMAZIONE"
+  const ti = AUTO_C.test(t) ? "AUTOMAZIONE"
     : /negozi|e-?commerce|vend[eo]r|shop/.test(t) ? "NEGOZIO" : /portfoli|i miei lavori|galleria/.test(t) ? "PORTFOLIO"
     : /python|script|programm/.test(t) ? "PROGRAMMA" : /\bapp\b|lista|tracker|gestional|tenere il conto|segnare|scorte|lotti|spese/.test(t) ? "APP" : "SITO";
   const m = desc.match(/[«"“]([^»"”]{2,30})[»"”]/) || desc.match(/(?:chiamat[oa]|si chiama)\s+([A-Za-zÀ-ÿ0-9][\wÀ-ÿ' ]{1,24})/i);
@@ -183,7 +187,9 @@ function costoDi(u: any, modello = MODELLO): number {
   const [pin, pcache, pout] = prezzoDi(modello);
   const n = (v: unknown) => Number(v) || 0;
   const scritti = n(u?.cache_creation_input_tokens);
-  return (n(u?.input_tokens) * pin + n(u?.cache_read_input_tokens) * pcache + scritti * pin * 1.25 + n(u?.output_tokens) * pout) / 1e6;
+  // 13 dic (debug): Haiku 5.5 con una domanda sopra i 100.000 token (cache compresa) paga tutto ×5 (listino Anthropic)
+  const k = modello.includes("haiku") && n(u?.input_tokens) + n(u?.cache_read_input_tokens) + scritti > 100_000 ? 5 : 1;
+  return k * (n(u?.input_tokens) * pin + n(u?.cache_read_input_tokens) * pcache + scritti * pin * 1.25 + n(u?.output_tokens) * pout) / 1e6;
 }
 
 const passo = (id: string, p: string, pct: number, altro: Record<string, unknown> = {}) =>
@@ -361,6 +367,8 @@ async function voce(id: string, frase: string) {
   if (!p) return { errore: "progetto non trovato", stato: 404 };
   if (p.a.tipo !== "APP" && p.a.tipo !== "NEGOZIO") return { risposta: "Questa è una pagina da leggere, Sir: non ha dati da segnare.", dati: null, costo: 0 };
   const datiTesto = JSON.stringify(p.dati ?? {});
+  // 13 dic (debug): oltre questa misura la domanda supera i 100.000 token e Haiku costa ×5: la voce non parte (gratis)
+  if (datiTesto.length + p.codice.length > MAX_VOCE) return { risposta: "I dati di questa app sono troppi per la voce, Sir: la usi dalla pagina.", dati: null, costo: 0 };
   const sistema = [
     { type: "text", text: `Sei JARVIS dentro l'app «${p.a.nome}» di Alessandro (${p.a.descrizione}). I dati dell'app sono un oggetto JSON: è quello che l'app legge in window.JARVIS_DATI; la forma (nomi dei campi, tipi, liste) la vedi nel codice qui sotto.
 Il signore ti dice a voce cosa segnare, cambiare, togliere o sapere. Mantieni esattamente la forma che l'app si aspetta e non inventare niente che lui non abbia detto.
@@ -374,6 +382,8 @@ ${p.codice}` , cache_control: { type: "ephemeral" } },
     system: sistema, messages: [{ role: "user", content: `Dati attuali: ${datiTesto}\nIl signore: «${frase}»` }] }, 45_000);
   await segnaConsumo(MODELLO_RAPIDO, "app_voce", d.usage, inizio, { app: id });
   const costo = costoDi(d.usage, MODELLO_RAPIDO);
+  // 13 dic (debug): la risposta tagliata (i dati da riscrivere erano troppi) non è «non ho capito»
+  if (d.stop_reason === "max_tokens") return { risposta: "Sono troppi dati da riscrivere a voce, Sir: questa la segni dalla pagina.", dati: null, costo };
   const r = jsonDa(testo);
   if (!r || typeof r.risposta !== "string") return { risposta: "Non ho capito bene, Sir: me lo ripete?", dati: null, costo };
   let dati: Record<string, unknown> | null = null;
@@ -485,16 +495,33 @@ const GIORNI_L = ["domenica", "lunedì", "martedì", "mercoledì", "giovedì", "
 const due = (n: number) => String(n).padStart(2, "0");
 type Regola = { ogni: "ora" | "giorno" | "settimana" | "mese"; h: number; m: number; dow?: number };
 
+/// «tutti i giorni» = «ogni giorno», «tutte le sere» = «ogni sera»… (13 dic, debug: prima «tutti i lunedì» diventava ogni giorno).
+const COME_OGNI: [RegExp, string][] = [[/tutti i giorni/g, "ogni giorno"], [/tutte le mattine/g, "ogni mattina"], [/tutte le sere/g, "ogni sera"],
+  [/tutti i pomeriggi/g, "ogni pomeriggio"], [/tutte le notti/g, "ogni notte"], [/tutte le ore/g, "ogni ora"], [/tutte le settimane/g, "ogni settimana"],
+  [/tutti i mesi/g, "ogni mese"], [/tutti i (luned|marted|mercoled|gioved|venerd)[iì]/g, "ogni $1ì"], [/tutti i sabati/g, "ogni sabato"],
+  [/tutte le domeniche/g, "ogni domenica"]];
+const comeOgni = (t: string) => COME_OGNI.reduce((x, [r, v]) => x.replace(r, v), t);
+/// Un ritmo che le regole non hanno («ogni 2 ore», «ogni 3 giorni»): la frase di JARVIS, detta prima di spendere (null: si può).
+function nonSo(frase: string): string | null {
+  const m = frase.toLowerCase().match(/ogni\s+(\d+|due|tre|quattro|cinque|sei|sette|otto|dieci|dodici|quindici|venti|trenta)\s+(minut\w*|or[ae]|giorn\w*|settiman\w*|mes[ei])/);
+  return m ? `«${m[0]}» non lo so ancora fare, Sir: posso ogni ora, ogni giorno, ogni settimana o ogni mese.` : null;
+}
+
 /// L'orario dalla frase («ogni domenica alle 3», «ogni ora», «ogni mattina»): la regola, come si scrive nella riga e come lo dice JARVIS.
 function regolaDi(frase: string): { regola: Regola; orario: string; detta: string } {
-  const t = frase.toLowerCase(), h = t.match(/\balle?\s+(\d{1,2})(?:[:.](\d{2}))?/);
-  const mm = h && h[2] ? Math.min(59, Number(h[2])) : 0;
+  const t = comeOgni(frase.toLowerCase()), h = t.match(/\balle?\s+(\d{1,2})(?:[:.](\d{2})|\s+e\s+(mezza|mezzo|un quarto|tre quarti))?/);
+  // 13 dic (debug): «alle 9 e mezza» = 9:30 (prima 9:00)
+  const mm = h && h[2] ? Math.min(59, Number(h[2])) : h && h[3] ? (h[3].startsWith("mezz") ? 30 : h[3] === "un quarto" ? 15 : 45) : 0;
   if (/ogni\s+ora/.test(t)) {
     const o = mm ? `ogni ora ai :${due(mm)}` : "ogni ora";
     return { regola: { ogni: "ora", h: 0, m: mm }, orario: o, detta: o };
   }
-  let hh = h ? Number(h[1]) : /mattin/.test(t) ? 8 : /sera/.test(t) ? 20 : 9;
+  // senza «alle»: mezzogiorno 12, mezzanotte 0, mattina 8, pomeriggio 15, sera 20, notte 3 (come il giro delle app), se no 9
+  // (13 dic, debug: «a mezzogiorno», «ogni pomeriggio» e «ogni notte» partivano alle 9)
+  let hh = h ? Number(h[1]) : /mezzogiorno/.test(t) ? 12 : /mezzanotte/.test(t) ? 0 : /mattin/.test(t) ? 8 : /pomerigg/.test(t) ? 15
+    : /sera/.test(t) ? 20 : /nott/.test(t) ? 3 : 9;
   if (h && hh < 12 && /pomeriggio|sera/.test(t)) hh += 12;   // «ogni sera alle 8» = 20:00 (il mockup diceva 8:00: corretto anche lì)
+  if (h && hh >= 7 && hh < 12 && /nott/.test(t)) hh += 12;   // «alle 11 di notte» = 23:00; «alle 3 di notte» resta 3:00
   hh = Math.min(23, hh);
   const ora = `${hh}:${due(mm)}`;
   const g = /ogni\s+(luned[iì]|marted[iì]|mercoled[iì]|gioved[iì]|venerd[iì]|sabato|domenica)/.exec(t);
@@ -561,6 +588,8 @@ function passiValidi(v: unknown, ids: Map<string, string>): any[] {
 
 /// Una frase in un'automazione: l'orario dal codice, i passi dal modello veloce (circa 0,001 $). Se serve un programma, lo costruisce.
 async function creaAutomazione(frase: string, nomeDato: string | null) {
+  const no = nonSo(frase);
+  if (no) return { errore: no, stato: 422, costo: 0 };
   const o = regolaDi(frase);
   const { data: app } = await db.from("jarvis_app").select("id, nome, tipo, descrizione").order("aggiornata", { ascending: false }).limit(60);
   const { data: auto } = await db.from("jarvis_automazioni").select("nome");
@@ -625,7 +654,7 @@ function elementi(dati: unknown): unknown[] {
     if (v && typeof v === "object" && prof < 2) for (const x of Object.values(v as Record<string, unknown>)) guarda(x, prof + 1);
   };
   guarda(dati, 0);
-  return fuori.slice(0, 2000);
+  return fuori.slice(-2000);                 // gli ultimi: quelli nuovi di solito arrivano in fondo
 }
 /// Un elemento in una riga da leggere («Luca · Giacca dipinta · 180»).
 function riga(x: unknown): string {
@@ -664,7 +693,7 @@ async function eseguiAutomazione(a: any): Promise<{ esito: string; memoria: Reco
       if (p.se === "nuovi") {
         const tutti = elementi(dati), imp = await Promise.all(tutti.map((x) => impronta(JSON.stringify(x))));
         const prima = Array.isArray(memoria[chiave]) ? new Set(memoria[chiave] as string[]) : null;
-        memoria[chiave] = imp.slice(-1000);
+        memoria[chiave] = imp;                     // 13 dic (debug): tutte (prima 1000: oltre, gli altri tornavano «nuovi» a ogni giro)
         const nuovi = prima ? tutti.filter((_, i) => !prima.has(imp[i])) : [];
         if (!nuovi.length) return { esito: prima ? "niente di nuovo" : `${tutti.length} elementi letti la prima volta`, memoria, costo };
         dettaglio = `${nuovi.length} ${nuovi.length === 1 ? "nuovo" : "nuovi"}: ${nuovi.slice(0, 3).map(riga).join("; ")}`;
@@ -703,7 +732,10 @@ async function giro() {
   for (const a of (data ?? []) as any[]) {
     // prima la prossima volta: un errore non la fa ripartire a ogni minuto
     const r: Regola = a.regola ?? regolaDi(a.frase).regola;
-    await db.from("jarvis_automazioni").update({ prossima: prossimaDa(r, adesso).toISOString(), ultima: adesso.toISOString(), giri: Number(a.giri || 0) + 1 }).eq("id", a.id);
+    // 13 dic (debug): la prende solo chi trova ancora la sua «prossima» (un giro lungo e quello del minuto dopo non la fanno due volte)
+    const { data: presa } = await db.from("jarvis_automazioni").update({ prossima: prossimaDa(r, adesso).toISOString(), ultima: adesso.toISOString(),
+      giri: Number(a.giri || 0) + 1 }).eq("id", a.id).eq("prossima", a.prossima).select("id");
+    if (!presa?.length) continue;
     let e: { esito: string; memoria: Record<string, unknown>; costo: number };
     try { e = await eseguiAutomazione(a); } catch (x) { e = { esito: `errore: ${x instanceof Error ? x.message : String(x)}`.slice(0, 300), memoria: a.memoria ?? {}, costo: 0 }; }
     await db.from("jarvis_automazioni").update({ esito: e.esito.slice(0, 300), memoria: e.memoria, costo: Number(a.costo || 0) + e.costo }).eq("id", a.id);

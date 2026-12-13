@@ -235,6 +235,9 @@ enum CapisciApp {
         + "programma script automazione jarvis python javascript codice mattina sera pomeriggio notte giorno giorni settimana mese ora ore oggi domani")
         .split(separator: " ").map(String.init))
     private static let doppi = #"^(rinomina|riduce|riduci|converte|converti|scarica|carica|sposta|ordina|conta|calcola|pulisce|pulisci|unisce|unisci|comprime|traduce|traduci|copia|backup|riassunto|elenco|lista|controllo|registro)$"#
+    // 13 dic (debug): anche «tutti i giorni», «ogni pomeriggio», «ogni notte», «ogni 2 ore» (la funzione dice che non si può, invece
+    // di costruire un'app a pagamento); «ogni servizio», «ogni ordine» no. Uguale ad AUTO_C della funzione e del mockup
+    static let auto = #"(ogni|tutti i|tutte le)\s+(\d+\s+(minut|or[ae]|giorn|settiman|mes)|giorn[oi]\b|mattin[ae]\b|ser[ae]\b|pomerigg|nott[ei]\b|or[ae]\b|settiman[ae]\b|mes[ei]\b|luned|marted|mercoled|gioved|venerd|sabat[oi]\b|domenic)"#
     private static let comandi = #"\b(fammi|fai|crea|creami|costruisci|costruiscimi|voglio|vorrei|serve|servirebbe|mandami|manda|inviami|controlla|controllami|segna|segnami|tieni|tenere|fare|avvisami|ricordami|dimmi|riassumi|riassumimi|avvisa|scrivimi|guarda|verifica|aggiornami)\b"#
 
     private static func trova(_ schema: String, _ testo: String, gruppo: Int = 1) -> String? {
@@ -250,7 +253,7 @@ enum CapisciApp {
     static func capisci(_ desc: String, scelto: String = "") -> (tipo: String, nome: String) {
         let t = desc.lowercased()
         let ti: String = !scelto.isEmpty ? scelto
-            : c(#"ogni (giorno|mattina|sera|ora|settimana|mese|luned|marted|mercoled|gioved|venerd|sabato|domenica)"#, t) ? "AUTOMAZIONE"
+            : c(auto, t) ? "AUTOMAZIONE"
             : c(#"negozi|e-?commerce|vend[eo]r|shop"#, t) ? "NEGOZIO"
             : c(#"portfoli|i miei lavori|galleria"#, t) ? "PORTFOLIO"
             : c(#"python|script|programm"#, t) ? "PROGRAMMA"
@@ -753,6 +756,8 @@ struct VistaApp: View {
     /// 15.0 (12): `campo` false dalla tab (la frase detta lì): il campo CREA di qui e il tipo scelto col dito restano come sono.
     @discardableResult
     private func creaApp(stanotte: Bool, detta: String? = nil, campo: Bool = true) async -> ProgettoApp? {
+        // 13 dic (debug): un secondo Crea mentre parte il primo non ne costruisce due (due spese)
+        guard !lavoro else { dice("Un momento, Sir: sto già creando l'altra."); return nil }
         if dettatura.attivo { dettatura.ferma() }
         let d = (detta ?? desc).trimmingCharacters(in: .whitespacesAndNewlines)
         guard !d.isEmpty else { scrive = true; dice("Cosa le costruisco, Sir? Me lo descriva qui sopra o lo detti."); return nil }
