@@ -32,7 +32,7 @@ final class ProveApp {
     private static let idOra = 900
     private static let passi: [(String, String)] = [("CAPISCO", "LA RICHIESTA, IN PAROLE SUE"), ("PROGETTO", "SCHERMATE E DATI"),
                                                     ("CODICE", "KIT JARVIS · HTML · JS"), ("PROVA", "JARVIS LA APRE E LA CONTROLLA"),
-                                                    ("PRONTA", "NELLA SEZIONE APP")]
+                                                    ("PRONTA", "NEL WORKSHOP")]          // 15.0 (16): la sezione si chiama Workshop
 
     func crea(_ k: Int) {}
 
@@ -342,9 +342,10 @@ final class ProveApp {
             let v = 0.38 - Double(r) * 0.34
             F.metti(gg(1, 3), Qs(-0.85, v), Qs(0.45, v)); F.metti(gg(1, 2), Qs(0.6, v), Qs(0.85, v))
         }
-        // DATI: il cilindro
-        let Rd = 0.26, n = 0
+        // DATI: il cilindro, un anello per voce (fino a 5), come il mockup. 15.0 (16) (debug): prima le voci erano sempre 0
+        let Rd = 0.26, n = a.voci
         Tav.cerchio(&F, s, Rd, zD + 0.09, gg(2, 3), n: 40); Tav.cerchio(&F, s, Rd, zD - 0.09, gg(2, 2), n: 40)
+        for k in 0..<min(5, n) { Tav.cerchio(&F, s, Rd * 0.98, zD - 0.07 + Double(k) * 0.035, gg(2, 1), n: 32) }
         for k in 0..<8 {
             let an = Double(k) / 8 * OP.due
             F.metti(gg(2, 2), s.P(cos(an) * Rd, sin(an) * Rd, zD - 0.09), s.P(cos(an) * Rd, sin(an) * Rd, zD + 0.09))

@@ -22,6 +22,8 @@ nonisolated struct ProgettoApp: Identifiable, Equatable {
     var costo: Double
     var creata: Date?
     var aggiornata: Date?
+    /// 15.0 (16) (debug): quante voci hanno i suoi dati (gli elementi delle liste: funzione voci() di Postgres), per l'ESPLOSO.
+    var voci: Int
 
     init(_ d: [String: Any]) {
         id = d["id"] as? String ?? ""
@@ -40,6 +42,7 @@ nonisolated struct ProgettoApp: Identifiable, Equatable {
         costo = (d["costo"] as? NSNumber)?.doubleValue ?? 0
         creata = ProgettoApp.data(d["creata"] as? String)
         aggiornata = ProgettoApp.data(d["aggiornata"] as? String)
+        voci = (d["voci"] as? NSNumber)?.intValue ?? 0
     }
 
     var inCostruzione: Bool { stato == "costruzione" }

@@ -897,8 +897,15 @@ async function servi(req: Request): Promise<Response> {
   if (azione === "elenco") {
     // 15.0 (16) (debug, fluidità): il conto del mese insieme alle due letture, non dopo (l'iPhone legge l'elenco ogni 2 secondi
     // mentre costruisce, e all'apertura della sezione)
+    // 15.0 (16) (debug): «voci», quante ne hanno i dati (funzione voci() in Postgres, senza portare i dati): l'ESPLOSO diceva «DATI · 0».
+    // Se la funzione non si legge (la cache del database non l'ha ancora vista), l'elenco arriva lo stesso, senza le voci
+    const colonne = "id, nome, tipo, descrizione, stato, pct, passo, versione, pubblicata, online, dove, lingua, costo, creata, aggiornata";
+    const leggiApp = async () => {
+      const r = await db.from("jarvis_app").select(colonne + ", voci").order("aggiornata", { ascending: false }).limit(200);
+      return r.error ? await db.from("jarvis_app").select(colonne).order("aggiornata", { ascending: false }).limit(200) : r;
+    };
     const [a, b, m] = await Promise.all([
-      db.from("jarvis_app").select("id, nome, tipo, descrizione, stato, pct, passo, versione, pubblicata, online, dove, lingua, costo, creata, aggiornata").order("aggiornata", { ascending: false }).limit(200),
+      leggiApp(),
       db.from("jarvis_automazioni").select("id, nome, frase, orario, regola, accesa, prossima, ultima, esito, giri, costo").order("creata", { ascending: false }).limit(100),
       mese().catch(() => null),
     ]);

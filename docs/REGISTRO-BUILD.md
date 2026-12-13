@@ -3835,3 +3835,16 @@ Dentro (tutto sopra la 44, sullo stesso ramo `claude/build-23`):
   aperto nella tab PAGINE non aveva né simbolo (GlifoSezione non conosceva «bacchetta») né miniatura: ora li ha. Il mockup MARK XV non
   simula le carte dell'avvio: lì niente da cambiare.
 
+## 13 dic, 21:52–22:50 · TERZO DEBUG, A TAPPETO (il signore: «trovali tutti adesso… prenditi il tuo tempo»)
+- Riletto tutto quello che è cambiato dalla 15.0 (9) (l'ultima installata sul telefono): 29 file, circa 3.500 righe. Workshop (SezioneApp,
+  AppAperta, OlogrammiApp, ModelloApp, PonteApp), l'avvio (ContentView, AvvioOlografico, Jarvis), l'orologio (AppOrologio, JarvisOrologio,
+  Cuore, VistaOrologio, RegiaPolso), la mini sezione della 3V (perLaTab, CREA A VOCE), la tab PAGINE (carte dell'avvio, carte aperte),
+  le notifiche (Notifiche, Iniziativa, jarvis-briefing), la regia e il ripensamento.
+- Corretto: 1) ESPLOSO: «DATI · 0» per tutte le app (le voci non arrivavano mai) e mancavano gli anelli delle voci del mockup: ora la
+  funzione voci() di Postgres le conta senza portare i dati, l'elenco le manda, il cilindro ha un anello per voce (fino a 5), come il
+  mockup. Se il database non la legge, l'elenco arriva lo stesso. 2) FUCINA: l'ultimo strato diceva «NELLA SEZIONE APP»: ora «NEL
+  WORKSHOP», app e mockup. 3) (con la carta dell'avvio) la carta del Workshop aperto nella tab PAGINE era senza simbolo e senza miniatura.
+- Ricontrollato e giusto: i tempi dell'avvio con la settima icona (Workshop sul primo clic 11,738 s, Impostazioni 14,791 s, OPERATIVI e lo
+  spegnimento dopo l'ultima, la tab PAGINE sulla parola «operational»), le 25 icone dell'orologio sui clic della traccia, le 37 carte
+  (indici sempre controllati), la dettatura della mini sezione che prende il microfono come il REC, la notifica toccata al polso.
+
