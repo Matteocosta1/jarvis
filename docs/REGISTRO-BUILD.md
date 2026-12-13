@@ -3704,3 +3704,30 @@ Dentro (tutto sopra la 44, sullo stesso ramo `claude/build-23`):
   2. un'automazione già tolta dal Mac risultava «non raggiungibile» sull'iPhone: ora «non trovata» vale come eliminata;
   3. un numero d'automazione illeggibile partiva come 0 (e col punto 2 sarebbe sembrata eliminata): ora non parte e JARVIS lo dice.
 - **15.0 (14) definitiva: commit b332b60, Compila run 49013921598 VERDE (0 errori, 0 warning), 16 minuti (Mac di GitHub lento), gratis (repository pubblico). Crediti API del debug: 0 $. Questa è la 15.0 (14) da caricare: Pull, Archive, TestFlight. Mockup invariati (il mockup elimina in un colpo, il doppio tocco non c'è).**
+
+## 13 dic, 07:24–08:20 · 15.0 (14) · DEBUG COMPLETO DELLA SEZIONE APP (il signore: «sviluppatore esperto in debugging, controlla tutta la nuova sezione APP con massima competenza»)
+- Riletti tutti i file: funzione `jarvis-app` (1.000 righe), SezioneApp, AppAperta, ModelloApp, OlogrammiApp, Notifiche, AppOrologio, il motore
+  di GitHub (`esegui.py`, workflow «Avvia»), i due mockup. Stato della notte: nessuna app, automazione o avvio nuovi; i due giri delle 3
+  (pg_cron alle 1 e alle 2 UTC) puliti. Dalle misure dei fotogrammi l'ultima build usata sul telefono è la 15.0 (7): la sezione App sul
+  telefono non è ancora stata provata.
+- **Trovati e corretti (funzione v14 su Supabase, commit 1643bd6; iPhone; mockup):**
+  1. orari capiti male: «a mezzogiorno», «ogni pomeriggio», «ogni notte» partivano alle 9; «alle 9 e mezza» alle 9:00 (ora 12, 15, 3, 9:30);
+  2. «tutti i giorni…», «tutti i lunedì…» non erano automazioni: costruivano un'app o un sito a pagamento (0,05–0,15 $); ora sono automazioni;
+  3. «ogni 2 ore», «ogni 3 giorni»: prima un'app a pagamento o un'automazione alle 9 di ogni giorno; ora JARVIS dice subito che non lo sa
+     ancora fare, gratis (prima del modello), e la frase resta nel campo;
+  4. due giri sovrapposti (uno lento e quello del minuto dopo) potevano far partire due volte la stessa automazione (due notifiche): ora la
+     prende solo chi trova ancora la sua «prossima» (provato con due giri insieme: uno la fa, l'altro no; giri = 1);
+  5. «nuovi» con più di 1.000 elementi: la memoria ne teneva 1.000 e gli altri tornavano «nuovi» a ogni giro (notifiche false); ora tutti,
+     e si guardano gli ultimi 2.000 (prima i primi: quelli nuovi in fondo non si vedevano);
+  6. i dati toccati col dito si perdevano chiudendo l'app entro 0,8 s (o cambiando sezione), e in silenzio se la rete non rispondeva: ora si
+     salvano anche alla chiusura e si riprova dopo 3 e 8 secondi;
+  7. una modifica col dito non ancora salvata e subito dopo una frase a VOCE: il salvataggio rimasto indietro cancellava quello fatto a voce;
+     ora va prima sul server;
+  8. VOCE con tanti dati: la risposta tagliata diceva «Non ho capito bene»; ora dice che sono troppi dati da riscrivere a voce. Oltre
+     250.000 caratteri (sopra i 100.000 token Haiku costa ×5) la voce non parte e lo dice;
+  9. il costo di Haiku sopra i 100.000 token di domanda era contato ×1 (listino: ×5);
+  10. doppi tocchi su Crea, Applica, Sì (PUBBLICA) e TORNA: ora uno solo parte.
+- Decisi io, da confermare col signore: senza ora, «pomeriggio» = 15:00 e «notte» = 3:00.
+- Prove gratis sul server vero: «ogni 2 ore…» dall'iPhone e «ogni 3 giorni…» dal polso → 422 con la frase, costo 0; giro → 0; elenco ok;
+  due giri insieme su un'automazione di prova (spenta la notifica, nessuna spesa, poi cancellata) → fatta una volta sola.
+  Mockup: 5 frasi in «JARVIS App» e nel MARK XV (telefono 393 e computer 1280), nessun errore.

@@ -179,6 +179,13 @@ MARK XV (sezione App) e la pagina «JARVIS App» (`/home/claude/app-mock`, pagin
   Il giro: pg_cron `jarvis-app-auto` ogni minuto guarda nel database e chiama la funzione solo se una deve partire. Nell'app: la riga con
   l'orario e la prossima volta, la leva; toccata, l'ultimo giro e sotto ELIMINA › CONFERMA (3 s, come Studio, Satellite e Lidar;
   15.0 (14), azione `auto_elimina`: gli avvii già fatti restano nei costi).
+  Gli orari capiti (13 dic, uguali in funzione, iPhone e mockup): ogni ora / giorno / settimana / mese, anche «tutti i giorni», «tutte le
+  sere», «tutti i lunedì»; «alle 9 e mezza» 9:30; senza ora mezzogiorno 12, mezzanotte 0, mattina 8, pomeriggio 15, sera 20, notte 3,
+  se no 9. «Ogni 2 ore», «ogni 3 giorni»: JARVIS dice subito che non lo sa ancora fare (gratis, prima del modello). Un'automazione la
+  prende un giro solo (anche se due si sovrappongono); «nuovi» guarda gli ultimi 2.000 elementi dell'app.
+- **VOCE dentro un'app (limiti, 13 dic):** dati + codice oltre 250.000 caratteri: la voce non parte (sopra i 100.000 token Haiku costa ×5);
+  una risposta tagliata (troppi dati da riscrivere) lo dice. I dati toccati col dito si salvano anche chiudendo subito, con due nuovi
+  tentativi se la rete non risponde, e prima di una frase a voce.
 - **AVVIA (scelta del signore: repository privato):** il programma gira su GitHub nel repository privato `Matteocosta1/jarvis-programmi`
   (workflow «Avvia», Linux leggero `ubuntu-slim`, 0,002 $ al minuto dei gratis del piano; `.jarvis/esegui.py`). JARVIS scrive
   `richieste/<avvio>.json` (l'avvio e una chiave usa e getta, niente codice né file); il runner chiede il codice e i link firmati dei file
