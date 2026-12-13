@@ -243,6 +243,9 @@ struct BarraSezione<Tasti: View>: View {
     var conX = false
     /// Quello che dice VoiceOver sulla X (Sentinella: «Disattiva la sentinella»).
     var etichettaX = "Chiudi"
+    /// 15.0 (16) (il signore, 13 dic): una pagina dentro una sezione (un progetto del Workshop) non si chiude, torna indietro:
+    /// «‹ Workshop» nello stesso posto e con la stessa scritta di «Chiudi»; «Chiudi» resta solo sulla pagina principale.
+    var indietro = false
     let chiudi: (() -> Void)?
     @ViewBuilder let tasti: () -> Tasti
     @Environment(\.sezioneDietro) private var dietro
@@ -269,6 +272,18 @@ struct BarraSezione<Tasti: View>: View {
                 } else {
                     TondoX(tinta: tinta)
                 }
+            } else if let chiudi, indietro {
+                Button { chiudi() } label: {
+                    HStack(spacing: 3) {
+                        Image(systemName: "chevron.left").font(.system(size: 12, weight: .semibold))
+                        Text(testo)
+                    }
+                }
+                .font(.system(size: 13, weight: .semibold))
+                .tint(tinta)
+                .frame(minWidth: 44, minHeight: 44)
+                .contentShape(Rectangle())
+                .accessibilityLabel("Torna al \(testo)")
             } else if let chiudi {
                 Button(testo) { chiudi() }
                     .font(.system(size: 13, weight: .semibold))       // 7 nov: «le scritte Chiudi ancora più piccole» (prima 17, poi 15)
@@ -295,8 +310,9 @@ struct BarraSezione<Tasti: View>: View {
 }
 
 extension BarraSezione where Tasti == EmptyView {
-    init(testata: DatiTestata?, tinta: Color, testo: String = "Chiudi", conX: Bool = false, etichettaX: String = "Chiudi", chiudi: (() -> Void)?) {
-        self.init(testata: testata, tinta: tinta, testo: testo, conX: conX, etichettaX: etichettaX, chiudi: chiudi) { EmptyView() }
+    init(testata: DatiTestata?, tinta: Color, testo: String = "Chiudi", conX: Bool = false, etichettaX: String = "Chiudi", indietro: Bool = false,
+         chiudi: (() -> Void)?) {
+        self.init(testata: testata, tinta: tinta, testo: testo, conX: conX, etichettaX: etichettaX, indietro: indietro, chiudi: chiudi) { EmptyView() }
     }
 }
 

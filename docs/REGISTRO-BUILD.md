@@ -3785,12 +3785,18 @@ Dentro (tutto sopra la 44, sullo stesso ramo `claude/build-23`):
   strumento `memoria_cerca` (la memoria per argomento); la regola delle domande riscritta (una entra, una esce): chiedi solo quello che non
   sai, prima guardi la memoria, varia l'argomento quando ti chiede domande, se ti insegna resti su quello. Nota: per il riavvio della
   sessione alle 17:45 era stata pubblicata anche la 341 (commit 861d5b8, senza l'ultima frase), due minuti prima: due prove generali.
-- **15.0 (16)**: 1) il ripensamento «niente da fare» (risposta «Come non detto», «Lasciamo stare»…) solo se dopo «anzi / no aspetta…»
-  c'è proprio un «lascia stare / niente / non importa» e prima c'era un comando o niente; se non c'è un comando né prima né dopo il
-  ripensamento è un discorso e la frase va intera al cervello (provate 15 frasi sul mockup, tutte giuste: «apri la posta, anzi lascia
-  stare» annulla; «metti Sfera, anzi i Daft Punk» corregge; «perfetto, la faremo, cioè no, non è che…» e «ti volevo dire una cosa, anzi
-  niente» vanno intere a JARVIS). Il primo carico (cbcd0b1) aveva ancora un caso sbagliato: Compila annullato in coda, zero minuti. Le frasi «Come non detto»
+- **15.0 (16)**: 1) il ripensamento «niente da fare» (risposta «Come non detto», «Lasciamo stare»…) solo se dopo «anzi / no aspetta /
+  cioè no…» c'è proprio e soltanto un «lascia stare / niente / lascia perdere / non importa» («apri la posta, anzi lascia stare»,
+  «che tempo fa, anzi niente»); se dopo il ripensamento c'è altro e prima non c'era un comando è un discorso e la frase va intera al
+  cervello («perfetto, la faremo, cioè no, non è che…», «ok allora anzi non lo so, dimmi tu»). 21 frasi provate (le 11 delle Prove del
+  dialogo più 10 nuove, aggiunte anche lì). Primo Compila (0d6d6e9) rosso alle Prove del dialogo: la versione di prima chiedeva un verbo
+  di comando prima del ripensamento e «che tempo fa, anzi niente» non si annullava più; corretta, 33 secondi di Mac, gratis. Le frasi «Come non detto»
   restano (il signore). 2) issue 42: ogni notifica in cui JARVIS dice qualcosa (maggiordomo, iniziative, promemoria, build, GitHub),
   toccata, si scrive in chat, si dice e poi il microfono si apre da solo (come il diario); il cervello la vede come sua battuta. Anche al
   polso: la notifica toccata sull'orologio la dice e ascolta (se l'app parte da chiusa, a fine avvio). Restano mute solo gli avvisi già
   visti dentro l'app («Luogo salvato»). `jarvis-briefing`: maggiordomo, build e prova voce mandati come «leggi» (prima «avviso»).
+  3) WORKSHOP (il signore, 13 dic 18:00–18:30): in un progetto aperto (Lavori, Portfolio King Rusto, Rinomina foto…) «Chiudi» confondeva:
+  ora al suo posto, stessa scritta e stesso punto, c'è «‹ Workshop» che torna all'elenco; «Chiudi» resta solo sulla pagina Workshop
+  (BarraSezione `indietro: true`, VoiceOver «Torna al Workshop»). 4) L'icona del Workshop ridisegnata (scelta fra 10 proposte, 5
+  bacchette e 5 cassette): bastone pieno con la fascia in punta, stella a quattro punte, scintilla e punto; una sola IconaBacchetta per
+  dock, testata, navigazione e orologio, e la stessa nel mockup.

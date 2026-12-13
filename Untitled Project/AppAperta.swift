@@ -336,8 +336,9 @@ struct AppAperta: View {
         ZStack(alignment: .bottom) {
             SfondoSezione(tinta: tinta)
             VStack(spacing: 0) {
+                // 15.0 (16): dal progetto si torna al Workshop («‹ Workshop» al posto di «Chiudi», che resta solo sulla pagina Workshop)
                 BarraSezione(testata: DatiTestata(titolo: app.nome, sottotitolo: sottotitolo, icona: "segno:\(app.tipo)", tinta: tinta),
-                             tinta: tinta, chiudi: { Suoni.tocco(); dettatura.ferma(); chiudi() })
+                             tinta: tinta, testo: "Workshop", indietro: true, chiudi: { Suoni.tocco(); dettatura.ferma(); chiudi() })
                 pagina
                     .padding(.horizontal, 12)
                     .padding(.top, 8)

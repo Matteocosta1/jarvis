@@ -455,9 +455,9 @@ nonisolated enum FineFrase {
         // «…anzi» in fondo («non è male, anzi»): non è un ripensamento
         if r.isEmpty { return testo }
         // «lascia stare», «niente», «lascia perdere», «non importa»: non fa niente. 15.0 (16) (13 dic, il signore alle 16:29 si è
-        // sentito dire «Come non detto» in mezzo a un discorso): solo se il ripensamento è proprio un «lascia stare» (non «anzi non
-        // lo so, dimmi tu») e prima c'era un comando («apri la posta, anzi lascia stare») o niente («no no, lascia stare»); un
-        // discorso («ti volevo dire… anzi no, lascia perdere») va intero al cervello
+        // sentito dire «Come non detto» in mezzo a un discorso, «cioè no, non è che…»): solo se dopo il ripensamento c'è proprio e
+        // soltanto un «lascia stare» («apri la posta, anzi lascia stare», «che tempo fa, anzi niente»); il resto di un discorso
+        // («anzi non lo so, dimmi tu») non è un annullo
         let comandiBrevi: Set<String> = ["play", "pausa", "chiudi", "apri"]
         let riempitivi: Set<String> = ["jarvis", "ok", "okay", "allora", "eh", "ehi", "senti", "si", "no", "aspetta", "scusa", "cioe",
                                        "dai", "ma", "e", "beh", "vabbe", "anzi"]
@@ -467,7 +467,7 @@ nonisolated enum FineFrase {
         var nudo = r[...]
         while let w = nudo.first, contorno.contains(w) { nudo = nudo.dropFirst() }
         while let w = nudo.last, contorno.contains(w) { nudo = nudo.dropLast() }
-        if annulli.contains(nudo.joined(separator: " ")) { return primoPrima == nil || comandoPrima ? "" : testo }
+        if annulli.contains(nudo.joined(separator: " ")) { return "" }
         if verbiComposti.contains(r[0]) || comandiBrevi.contains(r[0]) { return resto.map { $0.detta }.joined(separator: " ") }
         // nessun comando né prima né dopo il ripensamento («perfetto, la faremo, cioè no, non è che…»): è un discorso, intero al cervello
         if !comandoPrima { return testo }

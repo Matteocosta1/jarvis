@@ -82,25 +82,29 @@ nonisolated struct ProgettoApp: Identifiable, Equatable {
     }
 }
 
-/// La bacchetta del mockup (SVG 24×24, tratto 1,6, punte tonde), stesso tratto delle altre icone in alto.
+/// La bacchetta del mockup (SVG 24×24, tratto 1,6, punte tonde), stesso tratto delle altre icone in alto. 15.0 (16) (il signore, 13 dic:
+/// «la bacchetta ci stava, ma falla più bella»): il bastone pieno con la fascia in punta, la stella a quattro punte, una scintilla e un punto.
 struct IconaBacchetta: View {
     var body: some View {
         Canvas { gc, size in
             let k = min(size.width, size.height) / 24
             let dx = (size.width - 24 * k) / 2, dy = (size.height - 24 * k) / 2
             func p(_ x: CGFloat, _ y: CGFloat) -> CGPoint { CGPoint(x: dx + x * k, y: dy + y * k) }
-            func poligono(_ v: [(CGFloat, CGFloat)]) -> Path {
-                var q = Path()
-                q.move(to: p(v[0].0, v[0].1))
-                for (x, y) in v.dropFirst() { q.addLine(to: p(x, y)) }
-                q.closeSubpath()
-                return q
-            }
             var d = Path()
-            d.move(to: p(5, 19.5)); d.addLine(to: p(14.5, 10))
-            d.addPath(poligono([(13, 7.5), (14.5, 9), (16, 7.5), (14.5, 6)]))
-            d.addPath(poligono([(15.5, 3.6), (16.2, 5.2), (17.8, 5.9), (16.2, 6.6), (15.5, 8.2), (14.8, 6.6), (13.2, 5.9), (14.8, 5.2)]))
-            d.addPath(poligono([(19, 10.2), (19.5, 11.3), (20.6, 11.8), (19.5, 12.3), (19, 13.4), (18.5, 12.3), (17.4, 11.8), (18.5, 11.3)]))
+            // il bastone (M3.4 18.9 12.8 9.5l1.7 1.7-9.4 9.4z) e la fascia in punta
+            d.move(to: p(3.4, 18.9)); d.addLine(to: p(12.8, 9.5)); d.addLine(to: p(14.5, 11.2)); d.addLine(to: p(5.1, 20.6)); d.closeSubpath()
+            d.move(to: p(11, 11.3)); d.addLine(to: p(12.7, 13))
+            // la stella a quattro punte, lati curvi
+            d.move(to: p(17, 3.4))
+            d.addCurve(to: p(20.6, 7), control1: p(17.4, 5.5), control2: p(18.5, 6.6))
+            d.addCurve(to: p(17, 10.6), control1: p(18.5, 7.4), control2: p(17.4, 8.5))
+            d.addCurve(to: p(13.4, 7), control1: p(16.6, 8.5), control2: p(15.5, 7.4))
+            d.addCurve(to: p(17, 3.4), control1: p(15.5, 6.6), control2: p(16.6, 5.5))
+            d.closeSubpath()
+            // la scintilla e il punto
+            d.move(to: p(20.6, 12.2)); d.addLine(to: p(20.6, 14.8))
+            d.move(to: p(19.3, 13.5)); d.addLine(to: p(21.9, 13.5))
+            d.addEllipse(in: CGRect(x: dx + 10.1 * k, y: dy + 4.1 * k, width: 1 * k, height: 1 * k))
             gc.stroke(d, with: .foreground, style: StrokeStyle(lineWidth: 1.6 * k, lineCap: .round, lineJoin: .round))
         }
         .accessibilityHidden(true)

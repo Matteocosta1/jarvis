@@ -221,6 +221,11 @@ struct ProvaDialogo {
             ("apri il meteo, no aspetta, apri la spesa", "apri la spesa"), ("metti Sfera, no, metti Drake", "metti Drake"),
             ("metti Sfera Ebbasta", "metti Sfera Ebbasta"), ("non ci sono novità", "non ci sono novità"), ("no", "no"),
             ("che tempo fa, anzi niente", ""), ("non è male, anzi", "non è male, anzi"),
+            // 15.0 (16): un discorso non si annulla e va intero al cervello (16:29 del 13 dic: «Come non detto» a metà discorso)
+            ("chiama Matteo, anzi non importa", ""), ("no aspetta, lascia perdere, Jarvis", ""),
+            ("Perfetto, la faremo cioè no, non è che ho detto qualcosa di male", "Perfetto, la faremo cioè no, non è che ho detto qualcosa di male"),
+            ("ok allora anzi non lo so, dimmi tu", "ok allora anzi non lo so, dimmi tu"),
+            ("Mi piace, anzi mi piace molto", "Mi piace, anzi mi piace molto"),
         ]
         for (frase, atteso) in casi {
             let r = FineFrase.ultimaIntenzione(frase)
