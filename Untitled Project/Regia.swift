@@ -29,6 +29,9 @@ struct AzioneRegia {
     var conferma = false
     /// Le frasi brevi con cui il signore la chiede, per farla subito senza il cervello: «*» in fondo è il valore (una o più parole).
     var frasi: [String] = []
+    /// 15.0 (16): per un'azione col valore libero (il nome di un progetto: «apri Rinomina foto»): il valore detto è suo? Con questo
+    /// il valore può avere anche parole d'altro (foto, musica, meteo…) e la frase è dell'azione solo se il nome c'è davvero.
+    var suo: (@MainActor (String) -> Bool)?
     let esegui: @MainActor (_ valori: [String: String]) async -> EsitoRegia
 
     init(_ nome: String, _ aiuto: String, valore: String? = nil, conferma: Bool = false, frasi: [String] = [],
@@ -39,6 +42,22 @@ struct AzioneRegia {
         self.conferma = conferma
         self.frasi = frasi
         self.esegui = esegui
+    }
+
+    /// 15.0 (16): la stessa azione, sua solo quando il valore detto passa la prova (vedi `suo`).
+    func solo(se prova: @escaping @MainActor (String) -> Bool) -> AzioneRegia {
+        var a = self
+        a.suo = prova
+        return a
+    }
+
+    /// Lo schema combacia con le parole dette, per questa azione: col valore libero (`suo`) senza il filtro delle parole d'altro,
+    /// ma solo se il valore passa la prova.
+    @MainActor
+    func combacia(_ parole: [String], _ schema: String) -> (valore: String, da: Int, a: Int)? {
+        guard let suo else { return Regia.combaciaDove(parole, schema) }
+        guard let m = Regia.combaciaDove(parole, schema, altro: []), suo(m.valore) else { return nil }
+        return m
     }
 }
 
@@ -165,6 +184,7 @@ final class Regia {
         "Costi": "aggiorna",
         "EDITH": "controlla(tipo, dato)",
         "Vitals": "periodo(giorni)",
+        "Workshop": "crea(cosa), stanotte(cosa), idee, ora(nome), apri(nome)",   // 15.0 (16): anche prima di averlo mai aperto
     ]
 
     func togli(_ chiave: UUID) { scene[chiave] = nil }
@@ -623,7 +643,7 @@ final class Regia {
         guard let d = nomeDavanti else { return false }
         let parole = Regia.paroleComando(frase)
         guard !parole.isEmpty else { return false }
-        return azioni(di: d).contains { a in !a.conferma && a.frasi.contains { Regia.combaciaDove(parole, $0) != nil } }
+        return azioni(di: d).contains { a in !a.conferma && a.frasi.contains { a.combacia(parole, $0) != nil } }
     }
 
     /// 12.0 (16): un tocco su un widget FILO apre (o riporta davanti) la sua sezione.
@@ -711,7 +731,7 @@ final class Regia {
         let davanti = nomeDavanti.map { azioni(di: $0) } ?? []
         for a in davanti + globali where !a.conferma {
             for schema in a.frasi {
-                guard let m = Regia.combaciaDove(parole, schema) else { continue }
+                guard let m = a.combacia(parole, schema) else { continue }
                 let valore = m.valore
                 // «apri la spesa» con la Posta davanti è la sezione Spesa, non una mail che parla di spesa
                 if a.nome == "apri", !valore.isEmpty, Regia.destinazione(valore) != nil { continue }
@@ -1483,7 +1503,9 @@ final class Regia {
 
     /// Le sezioni che si presentano alla regia (stato e azioni): per le altre JARVIS vede la riga di `Schermo` e non aspetta che
     /// si presentino. Si aggiorna quando una sezione entra nella regia.
-    static let conLaRegia: Set<String> = ["Social", "Spesa", "Email", "Meteo", "Briefing", "Musica", "Messaggi", "Telefono", "Bea", "Diario", "Sonno", "Cuore", "Shazam", "Foto", "Serata", "Ricordi", "Satellite", "GitHub", "Supabase", "Archivio", "Costi", "EDITH", "Vitals"]
+    /// 15.0 (16): anche il Workshop (dalla 15.0 (10) si presenta con le sue azioni): senza, la regia non aspettava che si presentasse
+    /// e il primo passo del cervello su un Workshop chiuso tornava «Workshop non ha azioni».
+    static let conLaRegia: Set<String> = ["Social", "Spesa", "Email", "Meteo", "Briefing", "Musica", "Messaggi", "Telefono", "Bea", "Diario", "Sonno", "Cuore", "Shazam", "Foto", "Serata", "Ricordi", "Satellite", "GitHub", "Supabase", "Archivio", "Costi", "EDITH", "Vitals", "Workshop"]
 
     static func destinazione(_ nome: String) -> Destinazione? {
         let k = chiave(nome)

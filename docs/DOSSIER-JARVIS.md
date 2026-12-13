@@ -199,6 +199,10 @@ MARK XV (sezione App) e la pagina «JARVIS App» (`/home/claude/app-mock`, pagin
   su GitHub, poi il programma; 1 minuto a avvio.
 - **Strumenti nelle app (15.0 (15), 13 dic, il signore: «prepara»):** window.JARVIS (`PonteApp.swift`): scansiona, excel, web, promemoria,
   gratis; le regole dell'officina li insegnano alle APP nuove (non a siti e portfolio). Dettagli nel registro.
+- **A voce (15.0 (16)):** «apri / vai al / chiudi il workshop» senza cervello, anche al polso. Dentro: «crea …» (anche «crea stanotte …»),
+  «stanotte creami …» (col verbo), «dammi delle idee» (le dice), «costruisci ora / fallo ora <progetto>», «apri <progetto>» (nome intero,
+  posizione «la seconda», parole del nome; con più progetti chiede quale; il nome di una sezione resta la sezione). Dentro un progetto
+  «‹ Workshop» o «Jarvis, torna» tornano all'elenco.
 - **Da fare (13 dic, il signore: «lo faremo, per ora basta così»):** (a) ~~strada 1~~ fatta nella 15.0 (15); mockup in MARK XV e «JARVIS Workshop»
   (13 dic): `window.JARVIS` nelle app con `scansiona()` (scanner a schermo pieno con la X nel cerchio, solo iPhone), `excel(nome, colonne, righe)`
   (file .xlsx vero, € col punto delle migliaia e riga Totale; nell'iPhone «Condividi» di iOS), `web(url)` (lettura tramite `jarvis-app`),

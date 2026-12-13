@@ -227,6 +227,7 @@ enum ComandoVocale: Equatable {
         case "satellite": return "Satellite"
         case "studio": return "Studio"
         case "social", "instagram", "insta": return "Social"      // «apri Instagram» apre Social: «chiudi Instagram» lo chiude
+        case "workshop": return "Workshop"                          // 15.0 (16): «chiudi il workshop»
         default: return nil
         }
     }
@@ -489,7 +490,7 @@ enum ComandoVocale: Equatable {
                                         "email", "mail", "spesa", "foto", "galleria", "serata", "messaggi", "telefono", "rubrica", "bea", "ricordi",
                                         "confidente", "github", "supabase", "archivio", "scanner", "profiler",
                                         "shazam", "wiretap", "sentinella", "interprete", "traduttore", "allenatore", "allenamento", "trainer", "treiner", "personal",
-                                        "satellite", "studio", "social", "instagram", "insta"]
+                                        "satellite", "studio", "social", "instagram", "insta", "workshop"]
             if !resto.isEmpty, resto.allSatisfy({ generiche.contains($0) || sezioni.contains($0) }) {
                 // MARK XI (4 nov, il signore): con il nome si chiude quella sezione, anche se è dietro («chiudi il meteo»);
                 // senza («chiudi la scheda», «chiudi qui», «chiudi la fotocamera») quella davanti, come sempre
@@ -770,6 +771,8 @@ enum ComandoVocale: Equatable {
             (.github, [" github ", " git hub ", " ghitab ", " repository ", " cantiere "]), (.supabase, [" supabase ", " supa base ", " sala macchine ", " database "]),
             (.archivio, [" archivio ", " cloud ", " disco rigido "]),
             (.satellite, [" satellite "]),                        // build 23
+            // 15.0 (16): il Workshop come le altre sezioni, senza cervello («apri il workshop», «vai al workshop»), anche al polso
+            (.app, [" workshop ", " work shop "]),
         ]
         // le sezioni nuove solo con un verbo: «apri i costi», «mostrami EDITH», «vai alle impostazioni» («che costi?» resta a JARVIS)
         let nuove: [(Reparto, [String])] = [

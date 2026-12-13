@@ -1701,6 +1701,9 @@ final class Jarvis: NSObject, ObservableObject {
         }
         // build 23: gli Occhi alla Stark («mostra le etichette», «scansione olografica», «cerca questo sul web»…), a frase esatta
         if !lidarAperto, let o = ComandoOcchi.riconosci(frase) { eseguiOcchi(o); return true }   // dentro LiDAR no: lì la fotocamera è sua
+        // 15.0 (16): col Workshop davanti «apri» + il nome intero di un progetto è quel progetto (lo apre la regia, Workshop › apri),
+        // anche se il nome contiene una sezione: «apri Rinomina foto» non apre la Foto. Gli altri «apri…» restano quelli di sempre
+        if Regia.condivisa.davantiNome == "Workshop", OfficinaApp.condivisa.nomeDetto(frase) { return false }
         // le storpiature già imparate (Storpiature.swift): «backup daddy» è il rito, «apri il diavolo» è il diario…
         if let imparato = Storpiature.cerca(frase) {
             if imparato == "rito" { fraseDiTony(); return true }

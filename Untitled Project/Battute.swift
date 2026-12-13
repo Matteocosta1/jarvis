@@ -299,6 +299,12 @@ enum Battute {
                                   "\(nome), Sir. Vediamo cosa vuole.", "«\(oggetto)», da \(nome)."])
     }
 
+    /// 15.0 (16): un progetto del Workshop aperto a voce («Jarvis, apri Lavori»).
+    static func appAperta(_ nome: String) -> String {
+        if diFretta { return lampo() }
+        return una("app.apri", ["Ecco \(nome), Sir.", "\(nome), Sir.", "Ecco qui \(nome)."])
+    }
+
     static func postaCartella(_ nome: String, quante: Int?) -> String {
         if nome == "Indesiderata" {
             return una("posta.spam", ["Indesiderata, Sir. Entriamo coi guanti.", "La posta che nessuno ha chiesto, Sir.", "Lo scantinato della casella, Sir."])

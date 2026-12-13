@@ -3848,3 +3848,31 @@ Dentro (tutto sopra la 44, sullo stesso ramo `claude/build-23`):
   spegnimento dopo l'ultima, la tab PAGINE sulla parola «operational»), le 25 icone dell'orologio sui clic della traccia, le 37 carte
   (indici sempre controllati), la dettatura della mini sezione che prende il microfono come il REC, la notifica toccata al polso.
 
+## 13 dic, 22:21–23:10 · 15.0 (16): I PROGETTI A VOCE NEL WORKSHOP E QUARTO CONTROLLO (il signore: «SI… e se c'è altro da correggere fallo con "massima competenza"»)
+- **Nuovo (il suo sì alle 22:21):** col Workshop davanti «Jarvis, apri Lavori» apre il progetto come col dito (non pronto: JARVIS dice a che
+  punto è). Vale il nome intero (anche «il progetto …», «l'app …», «il sito …»), la posizione sullo schermo («la seconda», «l'ultima»), le
+  parole del nome («apri rinomina» → Rinomina foto, «apri il sito di Bea» → Sito Bea, «apri il portfolio»). Con più progetti JARVIS chiede
+  («Quale apro, Sir: Sito Bea o Mostra?»). Il nome intero vince sulle parole delle sezioni («apri Rinomina foto» non apre la Foto); il nome
+  di una sezione resta la sezione («apri il meteo»). Workshop dietro o nella tab alta: torna davanti. Lo sa fare anche il cervello (regia
+  Workshop › apri). Solo iPhone e Mac: al polso le app si creano e si guardano, non si aprono. Senza cervello: gratis.
+  Codice: `AzioneRegia.solo(se:)` (Regia.swift: un'azione col valore libero, sua solo se il nome c'è davvero), `OfficinaApp.detti` e
+  `nomeDetto` (SezioneApp.swift), la precedenza in `eseguiComandoLocale` (Jarvis 2.swift), `Battute.appAperta`.
+- **Corretto:**
+  1. La regia non aspettava il Workshop (mancava fra le sezioni «con la regia»): il primo passo del cervello su un Workshop chiuso tornava
+     «Workshop non ha azioni» (una chiamata in più). Ora aspetta che si presenti; il catalogo del cervello conosce le sue azioni anche prima
+     che sia mai stato aperto.
+  2. «Apri il workshop», «vai al workshop», «chiudi il workshop» andavano al cervello (a pagamento, più lente) e al polso non aprivano niente:
+     ora come le altre sezioni, sul telefono e al polso (ComandoVocale).
+  3. «Costruisci ora Lavori» creava un progetto nuovo chiamato «ora Lavori» (a pagamento): ora è «Ora» di Lavori. «Crea ora un sito…» resta
+     una creazione, «crea stanotte…» va a stanotte, «crea la prima» non crea niente (decide il cervello).
+  4. «Stanotte …» bastava da solo («stanotte cosa fai?» diventava un progetto da costruire alle 3, a pagamento): ora serve il verbo
+     («stanotte creami…», «stanotte fammi…», «fallo stanotte…»).
+  5. «Fallo ora …» con più progetti in attesa ne prendeva uno (a pagamento): ora JARVIS chiede quale; «la seconda» è la seconda sullo schermo;
+     anche i nomi con «foto», «musica», «meteo» (prima andavano al cervello).
+  6. «Dammi delle idee» a voce: JARVIS le scriveva e taceva. Ora le dice («Tre idee dalle sue giornate, Sir: Tab, Brioche e Promemoria…»).
+  7. «Crea …» a voce cancellava quello che era scritto nel campo CREA e il tipo scelto col dito: ora restano (come dalla tab).
+  8. Il cervello vedeva i progetti in un altro ordine dallo schermo: ora lo stesso (per tipo, come l'elenco).
+- **Provato** (porting in Python delle regole, `/home/claude/prove-voce`): 28 frasi «apri…» col Workshop davanti, 10 da fuori, 26 frasi delle
+  azioni (crea, stanotte, ora, idee, apri): tutte come previsto.
+- Mockup invariato: le frasi a voce del Workshop il mockup non le simula. Crediti API: 0 $.
+

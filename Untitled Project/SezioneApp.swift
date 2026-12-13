@@ -236,6 +236,70 @@ final class OfficinaApp: ObservableObject {
     }
 }
 
+// MARK: - 15.0 (16) · i progetti detti a voce («apri Lavori», «fallo ora la seconda»)
+
+extension OfficinaApp {
+    /// «Apri Lavori», «aprimi il progetto Rinomina foto»: dopo «apri» c'è il nome intero di un progetto? Nel Workshop la frase è
+    /// allora sua anche se il nome contiene una sezione («apri Rinomina foto» non apre la Foto).
+    func nomeDetto(_ frase: String) -> Bool {
+        var p = Regia.paroleComando(frase)
+        guard p.count >= 2, ["apri", "aprimi"].contains(p[0]) else { return false }
+        p.removeFirst()
+        // il nome di una sezione resta la sezione («apri il meteo» apre il Meteo anche se c'è un progetto chiamato Meteo), come nella regia
+        let senzaArticoli = Array(p.drop { OfficinaApp.articoli.contains($0) })
+        guard Regia.destinazione(senzaArticoli.joined(separator: " ")) == nil else { return false }
+        return !OfficinaApp.interi(p, fra: progetti).isEmpty
+    }
+
+    /// I progetti detti a voce, fra quelli della `lista` (nell'ordine dello schermo): prima il nome intero («Lavori», «il progetto
+    /// Lavori», «l'app Lavori»), poi la posizione («la seconda», «l'ultima»), poi le parole del nome («rinomina» → «Rinomina foto»,
+    /// «il sito di Bea» → «Sito Bea»): tutte quelle dette devono stare nel nome, al singolare o al plurale; «sito», «negozio»,
+    /// «portfolio», «programma», «app» valgono anche come tipo («apri il portfolio»). Più di uno: JARVIS chiede quale.
+    static func detti(_ detto: String, fra lista: [ProgettoApp]) -> [ProgettoApp] {
+        let p = FineFrase.paroleNude(detto)
+        guard !p.isEmpty else { return [] }
+        let esatti = interi(p, fra: lista)
+        if !esatti.isEmpty { return esatti }
+        if let n = Regia.ordinale(detto) {
+            let i = n > 0 ? n - 1 : lista.count + n
+            return lista.indices.contains(i) ? [lista[i]] : []
+        }
+        let vuote = articoli.union(["progetto", "progetti", "di", "da", "del", "dello", "della", "dei", "degli", "delle", "per", "con", "e", "a", "al", "alla"])
+        let dette = p.filter { !vuote.contains($0) }
+        guard !dette.isEmpty else { return [] }
+        return lista.filter { a in
+            let nome = FineFrase.paroleNude(a.nome)
+            return dette.allSatisfy { d in nome.contains { stessaParola(d, $0) } || tipi[d] == a.tipo }
+        }
+    }
+
+    private static let articoli: Set<String> = ["il", "lo", "la", "l", "i", "gli", "le", "un", "uno", "una"]
+    /// Le parole del genere davanti al nome («il progetto Lavori», «l'app Lavori», «il sito Mostra»).
+    private static let generi: Set<String> = ["progetto", "app", "applicazione", "sito", "negozio", "portfolio", "programma"]
+    /// Il tipo detto a voce («il sito», «i programmi»).
+    private static let tipi: [String: String] = ["app": "APP", "applicazione": "APP", "applicazioni": "APP", "sito": "SITO", "siti": "SITO",
+                                                 "negozio": "NEGOZIO", "negozi": "NEGOZIO", "portfolio": "PORTFOLIO",
+                                                 "programma": "PROGRAMMA", "programmi": "PROGRAMMA"]
+
+    /// I progetti col nome intero detto, senza gli articoli davanti (e anche senza «progetto», «app», «sito»… davanti).
+    private static func interi(_ p: [String], fra lista: [ProgettoApp]) -> [ProgettoApp] {
+        func nudo(_ p: [String], genere: Bool) -> String {
+            var p = p
+            while p.count > 1, let f = p.first, articoli.contains(f) || (genere && generi.contains(f)) { p.removeFirst() }
+            return p.joined()
+        }
+        let chiavi = Set([nudo(p, genere: false), nudo(p, genere: true)])
+        return lista.filter { chiavi.contains(nudo(FineFrase.paroleNude($0.nome), genere: false)) }
+    }
+
+    /// «Lavoro» e «lavori», «sito» e «siti»: la stessa parola (al più l'ultima lettera diversa; le parole corte uguali).
+    private static func stessaParola(_ a: String, _ b: String) -> Bool {
+        if a == b { return true }
+        let comune = zip(a, b).prefix(while: { $0.0 == $0.1 }).count
+        return comune >= max(3, min(a.count, b.count) - 1)
+    }
+}
+
 // MARK: - CAPISCI: il tipo e il nome dalla descrizione (come `capisci` del mockup)
 
 enum CapisciApp {
@@ -1049,10 +1113,25 @@ struct VistaApp: View {
     private func toccaRiga(_ a: ProgettoApp) {
         Suoni.tocco()
         scelta = a.id
-        if a.inCostruzione { dice("La sto costruendo, Sir: è al \(a.pctOra(orologio))%. Le dico io quando è pronta."); return }
-        if a.inAttesa { dice("Ci lavoro stanotte, Sir: alle 7 la trova pronta. Se la vuole subito, tocchi Ora."); return }
-        if a.inErrore { dice("Non sono riuscito a finirla, Sir: \(a.passo.isEmpty ? "il file non era completo" : a.passo). Tocchi Ora per riprovare."); return }
+        if let s = nonPronta(a) { dice(s); return }
         apri(a)
+    }
+
+    /// Com'è un progetto che non si apre ancora (in costruzione, di stanotte, non finito), come lo dice JARVIS; nil: si apre.
+    private func nonPronta(_ a: ProgettoApp) -> String? {
+        if a.inCostruzione { return "La sto costruendo, Sir: è al \(a.pctOra(orologio))%. Le dico io quando è pronta." }
+        if a.inAttesa { return "Ci lavoro stanotte, Sir: alle 7 la trova pronta. Se la vuole subito, tocchi Ora." }
+        if a.inErrore { return "Non sono riuscito a finirla, Sir: \(a.passo.isEmpty ? "il file non era completo" : a.passo). Tocchi Ora per riprovare." }
+        return nil
+    }
+
+    /// 15.0 (16): i progetti nell'ordine dello schermo (divisi per tipo, come l'elenco): «la seconda» detta a voce è la seconda che vede.
+    private var visibili: [ProgettoApp] { Self.gruppi.flatMap { g in progetti.filter { $0.tipo == g.0 } } }
+
+    /// 15.0 (16): «Quale apro, Sir: Sito Bea o Regali Bea?» (al massimo tre nomi).
+    private static func quale(_ verbo: String, _ lista: [ProgettoApp]) -> String {
+        let nomi = lista.prefix(3).map(\.nome)
+        return "Quale \(verbo), Sir: \(nomi.dropLast().joined(separator: ", ")) o \(nomi.last ?? "")?"
     }
 
     /// L'app della notifica toccata: appena è nell'elenco (si apre la sezione e intanto arriva l'elenco).
@@ -1092,7 +1171,7 @@ struct VistaApp: View {
     // MARK: la regia (JARVIS vede la pagina e la usa a voce)
 
     private var testoSchermo: String {
-        let righe = progetti.prefix(15).map { a in
+        let righe = visibili.prefix(15).map { a in                        // 15.0 (16): nell'ordine dello schermo
             "\(a.nome) (\(a.tipo.lowercased()), \(a.inCostruzione ? "in costruzione \(a.pctOra(orologio))%" : a.inAttesa ? "stanotte" : a.inErrore ? "non finita" : a.online != nil ? "online" : "pronta"))"
         }
         return Schermo.unisci("Workshop", [righe.isEmpty ? "nessun progetto" : "progetti: " + righe.joined(separator: "; "),
@@ -1104,35 +1183,125 @@ struct VistaApp: View {
 
     private var azioniRegia: [AzioneRegia] {
         [
-            AzioneRegia("crea", "crea un'app, un sito, un negozio, un portfolio o un programma dalla descrizione", valore: "cosa",
-                        frasi: ["crea *", "creami *", "costruisci *", "costruiscimi *"]) { v in
+            azioneCrea,
+            // 15.0 (16): solo col verbo («stanotte creami…», «fallo stanotte…»): prima bastava cominciare con «stanotte» e «stanotte ho
+            // dormito poco» diventava un progetto da costruire alle 3
+            AzioneRegia("stanotte", "crea un progetto lungo da costruire stanotte (pronto alle 7)", valore: "cosa",
+                        frasi: ["stanotte crea *", "stanotte creami *", "stanotte costruisci *", "stanotte costruiscimi *", "stanotte fammi *",
+                                "fallo stanotte *"]) { v in
                 let d = (v["cosa"] ?? "").trimmingCharacters(in: .whitespaces)
                 guard !d.isEmpty else { return .no("manca la descrizione") }
-                tipoMano = false
-                await creaApp(stanotte: false, detta: d)
+                await creaApp(stanotte: true, detta: d, campo: false)
                 return .fatto(esito, battuta: { esito })
             },
-            AzioneRegia("stanotte", "crea un progetto lungo da costruire stanotte (pronto alle 7)", valore: "cosa", frasi: ["stanotte *", "fallo stanotte *"]) { v in
-                let d = (v["cosa"] ?? "").trimmingCharacters(in: .whitespaces)
-                guard !d.isEmpty else { return .no("manca la descrizione") }
-                tipoMano = false
-                await creaApp(stanotte: true, detta: d)
-                return .fatto(esito, battuta: { esito })
-            },
+            // 15.0 (16): a voce JARVIS le dice anche (prima le scriveva soltanto e taceva)
             AzioneRegia("idee", "tre idee di app prese dalle sue giornate", frasi: ["dammi delle idee", "che idee hai", "idee"]) { _ in
                 hudScelto = "idee"
                 await ideeJ()
-                return .fatto(esito + " " + idee.map { "\($0.nome): \($0.frase)" }.joined(separator: "; "))
+                let dette = idee.isEmpty ? esito : "Tre idee dalle sue giornate, Sir: \(Battute.elenco(idee.map(\.nome))). Ne tocchi una e la scrivo qui sotto."
+                return .fatto(esito + " " + idee.map { "\($0.nome): \($0.frase)" }.joined(separator: "; "), battuta: { dette })
             },
-            AzioneRegia("ora", "costruisce subito un progetto di stanotte (o non finito)", valore: "nome", frasi: ["costruisci ora *", "fallo ora *"]) { v in
-                guard let a = Regia.scegli(v["nome"] ?? "", fra: progetti.filter { $0.inAttesa || $0.inErrore }, testo: { $0.nome }) else {
-                    return .no("nessun progetto in attesa con quel nome")
-                }
-                await oraApp(a)
-                return .fatto(esito, battuta: { esito })
-            },
+            azioneOra,
+            azioneApri,
         ]
     }
+
+    /// 15.0 (16): detta a voce, come dalla tab (`campo` falso): quello che c'è scritto nel campo CREA e il tipo scelto col dito
+    /// restano. «Crea stanotte …» va a stanotte; «costruisci ora Lavori» è «Ora» (qui sotto), non un progetto nuovo chiamato «ora
+    /// Lavori»; «crea ora un sito …» resta una creazione (una costruzione costa: mai per una frase capita male)
+    private var azioneCrea: AzioneRegia {
+        AzioneRegia("crea", "crea un'app, un sito, un negozio, un portfolio o un programma dalla descrizione", valore: "cosa",
+                    frasi: ["crea *", "creami *", "costruisci *", "costruiscimi *"]) { v in
+            let detta = v["cosa"] ?? ""
+            // «costruisci ora la prima», «costruisci ora il negozio» con un negozio in attesa: è «Ora» (qui sotto)
+            if let primo = detta.split(separator: " ").first?.lowercased(), ["ora", "adesso", "subito"].contains(primo),
+               !OfficinaApp.detti(String(detta.drop { $0 != " " }), fra: daCostruire).isEmpty {
+                return .no("è «Ora» per un progetto che c'è già")
+            }
+            guard let r = Self.descrizione(detta) else {
+                return .no("manca la descrizione, o non è una creazione («costruisci ora …» è per un progetto che c'è già)")
+            }
+            await creaApp(stanotte: r.notte, detta: r.testo, campo: false)
+            return .fatto(esito, battuta: { esito })
+        }
+    }
+
+    /// 15.0 (16): «costruisci ora …», «fallo ora …»: il progetto si sceglie come in «apri» (nome intero, posizione sullo schermo, parole
+    /// del nome); con più progetti JARVIS chiede quale: una costruzione costa, mai quella sbagliata.
+    private var azioneOra: AzioneRegia {
+        AzioneRegia("ora", "costruisce subito un progetto di stanotte (o non finito)", valore: "nome", frasi: ["costruisci ora *", "fallo ora *"]) { v in
+            await attendiElenco()
+            let trovati = OfficinaApp.detti(v["nome"] ?? "", fra: daCostruire)
+            guard let a = trovati.first else { return .no("nessun progetto in attesa con quel nome") }
+            if trovati.count > 1 {
+                let domanda = Self.quale("costruisco", trovati)
+                dice(domanda)
+                return .no("più progetti in attesa con quelle parole: \(trovati.map(\.nome).joined(separator: ", ")); chiedigli quale", battuta: { domanda })
+            }
+            await oraApp(a)
+            return .fatto(esito, battuta: { esito })
+        }
+        .solo { !OfficinaApp.detti($0, fra: daCostruire).isEmpty }
+    }
+
+    /// 15.0 (16) (il signore, 13 dic: «SI»): «apri Lavori», «aprimi il progetto Rinomina foto», «apri la seconda»: il progetto si apre
+    /// come col dito (non pronto: JARVIS dice a che punto è). È sua solo col nome o la posizione di un progetto: «apri il meteo» resta
+    /// la sezione Meteo.
+    private var azioneApri: AzioneRegia {
+        AzioneRegia("apri", "apre un progetto a schermo pieno (non pronto: dice a che punto è)", valore: "nome", frasi: ["apri *", "aprimi *"]) { v in
+            await attendiElenco()
+            let trovati = OfficinaApp.detti(v["nome"] ?? "", fra: visibili)
+            guard let a = trovati.first else { return .no("nessun progetto con quel nome") }
+            if trovati.count > 1 {
+                let domanda = Self.quale("apro", trovati)
+                dice(domanda)
+                return .no("più progetti con quelle parole: \(trovati.map(\.nome).joined(separator: ", ")); chiedigli quale", battuta: { domanda })
+            }
+            scelta = a.id
+            if let s = nonPronta(a) {
+                dice(s)
+                return .fatto("\(a.nome): \(s)", battuta: { s })
+            }
+            if Regia.condivisa.davantiNome != "Workshop" { Regia.condivisa.porta("Workshop") }   // dietro o nella tab: prima davanti
+            apri(a)
+            return .fatto("\(a.nome) aperta a schermo pieno", battuta: { Battute.appAperta(a.nome) })
+        }
+        .solo { !OfficinaApp.detti($0, fra: visibili).isEmpty }
+    }
+
+    /// 15.0 (16): la descrizione detta dopo «crea» e se va stanotte («crea stanotte un sito…»). Nil: vuota, o non è una creazione
+    /// («costruisci ora Lavori» è «Ora» di un progetto che c'è già; «crea ora un sito…» sì).
+    private static func descrizione(_ detta: String) -> (testo: String, notte: Bool)? {
+        var p = detta.split(separator: " ").map(String.init)
+        guard let primo = p.first?.lowercased() else { return nil }
+        let articoli: Set<String> = ["un", "una", "uno", "il", "lo", "la", "l", "i", "gli", "le", "dei", "degli", "delle"]
+        var notte = false
+        if primo == "stanotte" {
+            notte = true
+            p.removeFirst()
+        } else if ["ora", "adesso", "subito"].contains(primo) {
+            guard p.count > 1, articoli.contains(p[1].lowercased()) else { return nil }
+            p.removeFirst()
+        }
+        // «la prima», «l'ultima»: una posizione, non una descrizione (magari una delle idee: decide il cervello)
+        if Regia.ordinale(p.joined(separator: " ")) != nil { return nil }
+        while let f = p.first, articoli.contains(f.lowercased()) { p.removeFirst() }
+        let d = p.joined(separator: " ").trimmingCharacters(in: .whitespaces)
+        guard !d.isEmpty else { return nil }
+        return (testo: d, notte: notte)
+    }
+
+    /// Il Workshop appena aperto dal cervello (o dopo l'avvio) può non avere ancora l'elenco: lo si aspetta (al massimo 3 secondi).
+    private func attendiElenco() async {
+        var giri = 0
+        while !officina.caricato, giri < 30 {
+            try? await Task.sleep(for: .milliseconds(100))
+            giri += 1
+        }
+    }
+
+    /// I progetti che «Ora» può costruire (di stanotte o non finiti), nell'ordine dello schermo.
+    private var daCostruire: [ProgettoApp] { visibili.filter { $0.inAttesa || $0.inErrore } }
 }
 
 // MARK: - I pezzi dell'HUD
