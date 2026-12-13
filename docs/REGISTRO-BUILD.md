@@ -3830,6 +3830,8 @@ Dentro (tutto sopra la 44, sullo stesso ramo `claude/build-23`):
   «Interrotta a metà: tocchi Ora per riprovare». 4) Workshop senza rete: l'elenco non ridisegna più la sezione a ogni tentativo.
 - Visto e giusto: i salvataggi dei dati con 3 tentativi, l'ultima modifica salvata alla chiusura, Applica/Sì/TORNA senza doppi tocchi,
   AVVIA seguito ogni 2 s per al massimo 25 minuti, «‹ Workshop» e «torna» a voce, la notifica «Pronta» che apre l'app.
-- Da decidere (il signore): il Workshop non è tra le 36 carte che scorrono all'avvio nella tab PAGINE (scelte il 23 nov, prima del
-  Workshop).
+- Il Workshop tra le carte dell'avvio (il signore, 21:46: «sì certo»): 37 carte, il Workshop prima di Studio, col suo simbolo (CODICE)
+  e la sua miniatura (Miniatura-workshop, presa dal mockup MARK XV come le altre, 240×519). Trovato insieme: la carta del Workshop
+  aperto nella tab PAGINE non aveva né simbolo (GlifoSezione non conosceva «bacchetta») né miniatura: ora li ha. Il mockup MARK XV non
+  simula le carte dell'avvio: lì niente da cambiare.
 

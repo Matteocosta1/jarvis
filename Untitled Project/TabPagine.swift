@@ -575,16 +575,18 @@ final class Pagine: ObservableObject {
 
     /// 23 nov (il signore: «36»): le carte che scorrono all'avvio, le stesse del mockup e nello stesso ordine (ICONE del mockup):
     /// le sezioni della corona e di INTELLIGENCE più Musica, quelle di SISTEMI, Studio, Travel e Social. All'avvio le carte si guardano
-    /// soltanto (non si toccano): Travel ha la sua carta anche se nell'app si apre da Satellite.
+    /// soltanto (non si toccano): Travel ha la sua carta anche se nell'app si apre da Satellite. 15.0 (16) (il signore, 13 dic: «sì
+    /// certo»): 37, col Workshop (nato il 12 dic) prima di Studio, con la sua miniatura.
     static let carteAvvio: [String] = [
         "Musica", "Diario", "Confidente", "Vitals", "Sonno", "Cuore", "Trainer", "Briefing", "Meteo", "Email", "Messaggi", "Spesa",
         "Occhi", "Cucina", "Scanner", "Shazam", "Foto", "Ricordi", "Interprete", "Browser", "Serata", "Telefono", "Bea", "Sentinella",
-        "Profiler", "LiDAR", "Wiretap", "Satellite", "GitHub", "Supabase", "Archivio", "Costi", "EDITH", "Studio", "Travel", "Social",
+        "Profiler", "LiDAR", "Wiretap", "Satellite", "GitHub", "Supabase", "Archivio", "Costi", "EDITH", "Workshop", "Studio", "Travel",
+        "Social",
     ]
     /// I simboli delle carte dell'avvio che non sono sulla corona (gli stessi delle pagine aperte, `iconaDiRiserva`).
     static let iconeAvvio: [String: String] = [
         "Musica": "vinile", "GitHub": "logo:github-logo", "Supabase": "logo:supabase-logo", "Archivio": "archivio", "Costi": "costi",
-        "EDITH": "eyeglasses", "Studio": "studio", "Travel": "safari", "Social": "social",
+        "EDITH": "eyeglasses", "Studio": "studio", "Travel": "safari", "Social": "social", "Workshop": "bacchetta",
     ]
 
     /// Il nome della miniatura fissa di una sezione nelle Assets: «Miniatura-email», «Miniatura-lidar»…
@@ -1668,6 +1670,7 @@ private struct GlifoSezione: View {
             case "social": IconaSocial().scaleEffect(lato / 15)
             case "studio": IconaStudio(pieno: true).frame(width: lato, height: lato)
             case "vinile": IconaVinile().frame(width: lato, height: lato)
+            case "bacchetta": IconaBacchetta().frame(width: lato, height: lato)      // 15.0 (16) (debug): il Workshop (prima: nessun simbolo)
             case "archivio": IconaArchivio().frame(width: 22, height: 22).scaleEffect(lato / 22)
             case "costi":
                 if UIImage(named: "langfuse-logo") != nil {
