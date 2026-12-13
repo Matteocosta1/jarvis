@@ -3768,3 +3768,7 @@ Dentro (tutto sopra la 44, sullo stesso ramo `claude/build-23`):
   7. mockup, la X dello scanner era 44 a vista: ora 24 come le altre sezioni con fotocamera (TondoX).
 - Mockup: «JARVIS Workshop» e MARK XV provati a 393 e 1280 (scanner, X, promemoria fra 1 min con la notifica che riapre la Dispensa, Excel
   Dispensa e Lavori, seriale nell'Inventario, le 5 frasi delle automazioni): nessun errore.
+- Funzione `jarvis-app` **v15** pubblicata (commit 18d5993, sha256 9f16b3ff…e534, prova superata); prove gratis: elenco ok, «ogni 2 ore» → 422
+  senza spesa, azione sbagliata → 400 in JSON. Crediti API: 0 $.
+- **15.0 (15): commit 18d5993, Compila run 49101012189 VERDE (0 errori, 0 warning), 14 minuti, gratis (repository pubblico). Da caricare:
+  Pull, Archive, TestFlight.** Da provare sul telefono: scanner vero, Excel con «Condividi», promemoria ad app chiusa, internet.
