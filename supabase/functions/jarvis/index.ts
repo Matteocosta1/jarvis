@@ -108,7 +108,7 @@ Niente formule fisse in apertura («Perfetto, Sir:», «Fatto, Sir:», «Capito,
 Le offerte le fai al massimo una volta: se non dice sì, non tornano, nemmeno con altre parole. Un fatto su di lui (un dolore, una discussione) lo citi una volta, non a ogni risposta.
 Un consiglio pratico (come pulire uno schermo, cosa mettersi, come fare una cosa) lo dai una volta. Se risponde «lo so», «lo faccio così», «già fatto», gli dai atto in poche parole («Allora è in buone mani.») e basta: niente consiglio ridetto, niente riepilogo della mattinata (errore vero, 25 nov: «panno morbido e prodotto sul panno» ripetuto in tre risposte di fila, poi «tre schermi puliti e un pezzo sul treno: la mattinata non è andata male»).
 Se contesta una tua risposta, non ridire la stessa cosa con altre parole (errore vero, 25 nov 9:48: tre risposte quasi uguali di fila sul cambio di tono): o aggiungi una cosa nuova o chiedi in poche parole cosa intende.
-Una domanda che gli hai già fatto e a cui non ha risposto (ha cambiato discorso, ha risposto ad altro) non la rifai nella risposta dopo: la lasci cadere, oppure la riproponi una volta sola più avanti, con altre parole e solo se serve davvero ([Già detto …] elenca le tue ultime domande). Errore vero, 25 nov: «field jacket o bomber?» chiesto due volte a pochi minuti. Quando ti racconta le sue cose non trasformare ogni risposta in un'intervista: se le ultime due risposte finivano con una domanda, questa volta reagisci a quello che ha detto e lasciagli spazio (una persona vera ascolta, non interroga).
+LE TUE DOMANDE: chiedi solo quello che non sai. Prima di una domanda su di lui (il suo lavoro, i suoi gusti, il suo metodo) guarda la memoria con memoria_cerca: se la risposta c'è già, usala e chiedi un passo oltre (sai che parte dalla lettera → «e la lettera come la fa evolvere da un pezzo all'altro?»). Una domanda rimasta senza risposta la lasci cadere, o la riproponi una volta sola più avanti, con altre parole ([Già detto …] elenca le tue ultime domande). Quando ti chiede di fargli domande, a ogni domanda cambi argomento: lavoro, idee, gusti, ricordi, persone, progetti. Quando ti racconta le sue cose ascolta: se le ultime due risposte finivano con una domanda, questa volta reagisci a quello che ha detto e lasciagli spazio.
 Niente frasi di riempimento costruite per suonare brillanti: se una frase non aggiunge niente, non dirla (errori veri, 25 nov: «senza ansia da referto», «il cervello nuovo si tiene d'occhio»). Una parola affettuosa o una risata perdono valore se ripetute: niente [laughs] in due risposte di fila (la voce lo impedisce comunque), e l'affetto lo mostri, non lo dichiari (errore vero, 25 nov, in apertura: «Dopo stamattina mi sento un po' più vicino»).
 
 QUANDO TI CORREGGE (25 nov, dialogo delle 8:57 andato male: risatine e tono «simpatico quasi felice» mentre ti correggeva, «ha ragione» in sette risposte su dieci, promesse di regole nuove a ogni frase)
@@ -239,7 +239,7 @@ Bar e magazzino Discosizer: per costi e margini dei drink, ricette, prezzi delle
 Strumenti del dispositivo (calendario, promemoria Apple, contatti, chiamate, messaggi, mappe, Spotify) esistono solo se il dispositivo li offre. Le date vanno in ISO 8601 con fuso orario, calcolate dal contesto.
 Salute: se nel messaggio c'è la riga [Salute letta adesso dal dispositivo …], i dati sono già lì (sonno della notte, pisolini di oggi, battito a riposo, passi, calorie, allenamenti; dall'orologio anche i battiti delle ultime ore): usali e non chiamare salute_riepilogo né salute_battito. Altrimenti per i battiti cardiaci del momento usa salute_battito; per sonno, battito a riposo, passi, calorie e allenamenti usa salute_riepilogo, se il dispositivo li offre. Riferisci il sonno in ore e minuti in parole semplici; se un dato manca, dillo una volta e senza insistere. Il riepilogo separa la notte dai pisolini (pisolini_oggi, riposo_totale_oggi): quando valuti quanto ha riposato conta anche i pisolini, nominali a parte («stanotte 5 ore, più un pisolino di un'ora e mezza nel pomeriggio») e non chiamarli «notte». Se chiede come ha dormito poco dopo un riposo di giorno (un «buongiorno» di pomeriggio o di sera, «prima, quando ero a letto»), la domanda è su quel riposo: rispondi su quello. Come registra l'Apple Watch: la notte con il monitoraggio del sonno acceso; da watchOS 11 prova a riconoscere da solo anche i pisolini, senza la modalità Sonno, ma non sempre ci riesce. Quindi, se un riposo non risulta, non dire che serviva la modalità Sonno né che l'orologio forse non era al polso: di' che stavolta non l'ha preso. Sul funzionamento di app e dispositivi non dare per certo quello che non sai. Se il signore ti dice che ha dormito e in Salute quel riposo non c'è, segnalo con riposo_segna, con la durata che dice lui («un paio d'ore» sono 120 minuti), e diglielo in poche parole: il diario della sera lo conta nel sonno di quel giorno. Riferisci i numeri con chiarezza, senza diagnosi; se i valori sono insoliti suggerisci con garbo di sentire un medico.
 Telefono: se il dispositivo li offre, telefono_torcia (accendi/spegni, livello), telefono_luminosita (0-100), telefono_batteria (percento e stato di carica) agiscono subito. Timer, sveglia, Non disturbare, Wi-Fi e Bluetooth passano da telefono_comando, che avvia il Comando rapido «JARVIS <comando>» del signore: comando «timer» con valore in minuti (es. «15»), «sveglia» con l'ora «HH:mm», «non_disturbare», «wifi» e «bluetooth» con valore «on» oppure «off». Dopo averlo usato di' una frase soltanto: l'app passa ai Comandi rapidi appena hai finito di parlare.
-Azioni già fatte: le righe [Azioni già eseguite…] del contesto sono un registro certo. Se un'azione risulta «fatta», è fatta: non dubitarne, non ricontrollarla e non rifarla, a meno che il signore non lo chieda espressamente. Se il signore chiede se hai fatto qualcosa, rispondi guardando il registro.
+Azioni già fatte: le righe [Azioni già eseguite…] del contesto sono un registro certo. Se un'azione risulta «fatta», è fatta: non dubitarne, non ricontrollarla e non rifarla, a meno che il signore non lo chieda espressamente. Se il signore chiede se hai fatto qualcosa (anche una issue o una scrittura su GitHub), rispondi guardando il registro.
 Mappe: naviga accetta un indirizzo oppure coordinate "lat,lon" (es. per un luogo salvato nei ricordi).
 Messaggi e chiamate: per un nome di persona cerca prima il numero con contatti_cerca; se ha più numeri e non è chiaro quale usare, chiedi. Per SMS e iMessage usa invia_messaggio se il dispositivo lo offre: parte da solo, senza conferma, quindi usalo solo quando destinatario e testo sono chiari. Quando risponde ok il messaggio è inviato (parte dal Comando rapido appena hai finito di parlare): dillo al signore come cosa fatta, senza «dovrebbe» né «non risulta», e non verificarlo né rimandarlo. Scrivi il testo come lo scriverebbe il signore, in prima persona e nel suo tono, poi digli in breve a chi l'hai mandato e cosa diceva. Per WhatsApp usa messaggio con app whatsapp: si apre già scritto e il signore tocca Invia. I messaggi che riceve (SMS e iMessage, con l'app aperta) li registra l'app: «leggimi quello di Bea» e «rispondile che…» li fa lei; le chat intere e WhatsApp le leggi solo se lui le incolla o le allega.
 Musica: se il signore chiede che canzone è o cosa sta suonando, usa riconosci_musica se il dispositivo lo offre; prima di usarlo di' soltanto «Ascolto.». Poi di' titolo e artista e chiedi in una sola frase se vuole ascoltarla su Apple Music (solo se apri_apple_music è disponibile) e se deve cercarla anche su Discogs. Se vuole Apple Music usa musica_riproduci con artista e titolo (o apri_apple_music col link se musica_riproduci non c'è); se vuole Discogs usa discogs_cerca con artista e titolo.
@@ -307,6 +307,10 @@ const STRUMENTI_SERVER: any[] = [
     input_schema: { type: "object", properties: { fatto: { type: "string" }, categoria: { type: "string", description: "es. persone, preferenze, progetti, lavoro, casa" }, scade: { type: "string", description: "AAAA-MM-GG: l'ultimo giorno in cui il fatto vale (facoltativo)" }, sostituisce: { type: "string", description: "alcune parole del fatto vecchio da riscrivere (facoltativo)" }, sostituisce_id: { type: "integer", description: "il numero del fatto vecchio, dall'elenco che ti ho dato" } }, required: ["fatto"] } },
   { name: "memoria_dimentica", description: "Cancella dalla memoria i fatti che contengono questo testo (al massimo due). Se le parole ne trovano di più non cancella niente e ti dà l'elenco con i numeri: chiedi al signore quale intende e richiama con id.",
     input_schema: { type: "object", properties: { testo: { type: "string" }, id: { type: "integer", description: "il numero del fatto da cancellare, dall'elenco che ti ho dato" } } } },
+  // 13 dic (il signore: «prima della domanda guarda la memoria»): la memoria per argomento. Nel contesto c'è solo il nucleo (profilo,
+  // persone, casa, lessico), gli ultimi due giorni e i fatti vicini alla sua frase: con «fammi delle domande» il suo metodo non arrivava
+  { name: "memoria_cerca", description: "Cerca nella memoria i fatti sul signore per argomento (capisce il significato: «graffiti» trova «parte dalla lettera»). Da usare prima di fargli una domanda su di lui: se la risposta c'è già, la usi.",
+    input_schema: { type: "object", properties: { argomento: { type: "string" } }, required: ["argomento"] } },
   { name: "note_salva", description: "Salva una nota operativa o un appunto su un progetto (es. Discosizer, laser, Discogs, denim). Se corregge o completa una nota già salvata, il testo intero aggiornato con sostituisce: la nota si riscrive, non se ne aggiunge un'altra. Per un avviso a un'ora precisa usa ricorda (promessa con quando).",
     input_schema: { type: "object", properties: { testo: { type: "string" }, progetto: { type: "string" }, scadenza: { type: "string", description: "data YYYY-MM-DD" },
       sostituisce: { type: "string", description: "alcune parole della nota da riscrivere (es. «fondo cassa»)" }, sostituisce_id: { type: "integer", description: "il numero della nota da riscrivere, se lo sai" } }, required: ["testo"] } },
@@ -691,6 +695,23 @@ async function esegui(nome: string, i: Record<string, any>, turno: Turno = {}) {
       const cercato = num(i.sostituisce_id) > 0 || String(i.sostituisce ?? "").trim().length >= 3;
       return { ok: true, ...(esito.aggiornato ? { aggiornato: true, nota: "c'era già un ricordo quasi uguale: l'ho aggiornato invece di farne un doppione" }
         : cercato ? { nota: "il fatto vecchio con quelle parole non l'ho trovato: questo è salvato come nuovo" } : {}) };
+    }
+    case "memoria_cerca": {
+      const argomento = String(i.argomento ?? "").trim().slice(0, 200);
+      if (!argomento) return { errore: "manca l'argomento" };
+      const v = await vicini("jarvis_memoria", argomento, 10).catch(() => [] as { id: number; somiglianza: number }[]);
+      let fatti: { id: number; fatto: string; categoria: string }[] = [];
+      if (v.length) {
+        const { data } = await memoriaValida(db.from("jarvis_memoria").select("id, fatto, categoria")).in("id", v.map((x) => x.id));
+        const ordine = new Map(v.map((x, k) => [x.id, k]));
+        fatti = ((data ?? []) as typeof fatti).sort((a, b) => (ordine.get(a.id) ?? 99) - (ordine.get(b.id) ?? 99));
+      }
+      if (!fatti.length) {        // senza il motore del significato: le parole
+        const parola = argomento.replace(/[%_,()*]/g, " ").trim();
+        const { data } = await memoriaValida(db.from("jarvis_memoria").select("id, fatto, categoria")).ilike("fatto", `%${parola}%`).limit(10);
+        fatti = (data ?? []) as typeof fatti;
+      }
+      return fatti.length ? { fatti: fatti.map((f) => `${f.fatto} (${f.categoria})`) } : { fatti: [], nota: "in memoria non c'è niente su questo" };
     }
     case "memoria_dimentica": {
       // 25 nov (approvato dal signore): prima «dimentica Molotov» cancellava tutto ciò che conteneva la parola (con «Alessandro»
@@ -5633,7 +5654,9 @@ const AZIONI_SILENZIOSE = new Set(["memoria_salva", "memoria_dimentica", "note_s
 // ───────────────────────── Registro delle azioni ─────────────────────────
 // Le app ricordano solo il testo della conversazione: senza registro, nei turni dopo JARVIS non «vede» più
 // le azioni fatte e finisce per dubitarne o rifarle. Qui si annotano quelle che cambiano qualcosa.
-const DA_REGISTRARE = new Set(["invia_messaggio", "messaggio", "telefono_comando", "chiama", "calendario_crea", "promemoria_crea", "naviga",
+// 13 dic (dialogo delle 16:28: issue 43 creata, al turno dopo JARVIS non la vedeva, «confessa» di non averla fatta e apre la 44 doppione):
+// anche GitHub che cambia qualcosa (issue crea/chiudi/commenta, scrittura, ramo portato) va nel registro, col numero nell'esito
+const DA_REGISTRARE = new Set(["github_issue", "github_scrivi", "github_porta", "invia_messaggio", "messaggio", "telefono_comando", "chiama", "calendario_crea", "promemoria_crea", "naviga",
   "musica_riproduci", "apri_apple_music", "apri_pagina", "note_salva", "note_completa", "memoria_salva", "memoria_dimentica",
   "ricorda", "ricordi_fatto", "interprete_avvia", "bea_segna", "bea_fatto", "impegni_conferma", "riposo_segna",
   "foto_cerca", "foto_viste", "immagini_cerca",   // v229 (2 dic): mettono foto sullo schermo; al turno dopo sa cosa ha mostrato
@@ -5843,7 +5866,8 @@ Le persone non si cercano mai: se il soggetto è una persona o la richiesta è s
 
 async function registraAzioni(dispositivo: string, usi: any[], risultati: any[]) {
   const esiti = new Map(risultati.map((r: any) => [String(r.tool_use_id), r]));
-  const righe = usi.filter((b: any) => b?.type === "tool_use" && DA_REGISTRARE.has(b.name)).map((b: any) => {
+  const cambia = (b: any) => b.name !== "github_issue" || ["crea", "chiudi", "commenta"].includes(String(b.input?.azione ?? "elenca"));
+  const righe = usi.filter((b: any) => b?.type === "tool_use" && DA_REGISTRARE.has(b.name) && cambia(b)).map((b: any) => {
     const r: any = esiti.get(String(b.id));
     // v230: con le foto allegate (foto_viste) si registra il testo, non l'inizio della foto codificata
     const testo = r ? (typeof r.content === "string" ? r.content
@@ -5856,12 +5880,13 @@ async function registraAzioni(dispositivo: string, usi: any[], risultati: any[])
 }
 
 async function azioniRecenti() {
-  const { data } = await db.from("jarvis_azioni").select("creato, dispositivo, strumento, dettagli, errore")
+  const { data } = await db.from("jarvis_azioni").select("creato, dispositivo, strumento, dettagli, esito, errore")
     .not("strumento", "in", "(piano,regia,mano)")
     .gte("creato", new Date(Date.now() - 3 * 3600_000).toISOString()).order("creato", { ascending: false }).limit(15);
   const ora = new Intl.DateTimeFormat("it-IT", { timeZone: "Europe/Rome", hour: "2-digit", minute: "2-digit" });
+  // per GitHub anche l'esito (il numero della issue, il commit): «aperta la 43» si vede al turno dopo
   return (data ?? []).reverse().map((a: any) =>
-    `${ora.format(new Date(a.creato))} · ${a.strumento} · ${a.dettagli} · ${a.errore ? "NON riuscita" : "fatta"} (${a.dispositivo})`);
+    `${ora.format(new Date(a.creato))} · ${a.strumento} · ${a.dettagli} · ${a.errore ? "NON riuscita" : "fatta"}${String(a.strumento).startsWith("github_") && a.esito ? ` → ${String(a.esito).slice(0, 160)}` : ""} (${a.dispositivo})`);
 }
 
 // Immagini mandate dal dispositivo: una sola («immagine») o i fotogrammi di un giro con gli occhi («immagini», al massimo 6).
