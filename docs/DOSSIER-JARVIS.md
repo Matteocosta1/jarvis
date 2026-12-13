@@ -197,6 +197,15 @@ MARK XV (sezione App) e la pagina «JARVIS App» (`/home/claude/app-mock`, pagin
   della cartella dell'Archivio (prima riga del programma `# CARTELLA: …`, se no `programmi/<id>`), lo fa girare in `archivio/`, rimette i
   file nuovi o cambiati e manda il registro; poi la richiesta si cancella (`[skip ci]`). Tabella `jarvis_avvii`. Provato: ~30 s di attesa
   su GitHub, poi il programma; 1 minuto a avvio.
+- **Da fare (13 dic, il signore: «lo faremo, per ora basta così»):** (a) **strada 1**, mockup pronto in MARK XV e «JARVIS Workshop»
+  (13 dic): `window.JARVIS` nelle app con `scansiona()` (scanner a schermo pieno con la X nel cerchio, solo iPhone), `excel(nome, colonne, righe)`
+  (file .xlsx vero, € col punto delle migliaia e riga Totale; nell'iPhone «Condividi» di iOS), `web(url)` (lettura tramite `jarvis-app`),
+  `promemoria(testo, quando)` (notifica di iOS anche ad app chiusa). App d'esempio: Dispensa, Lavori (EXCEL), Inventario PC (seriali).
+  Orari predefiniti confermati: pomeriggio 15:00, notte 3:00. (b) **Potenziamenti proposti** (13 dic, da scegliere): 1 contatti e visite dei
+  siti · 2 dominio suo · 3 negozio che incassa (Stripe a vendita o Shopify) · 4 file dal telefono ai programmi · 5 più orari (ogni 2 ore,
+  ogni 15 min, lun–ven, 1° del mese) · 6 automazioni che preparano file · 7 app condivise (Bea, Matteo) · 8 intelligenza dentro le app ·
+  9 scanner che legge il testo · 10 app sul polso · 11 DUPLICA. Priorità proposte: 5, 7, 8, 1. Ordine di lavoro: lui sceglie → mockup →
+  suo sì → una build sola con la strada 1 → test un pezzo alla volta.
 
 ## 12. Lavori in sospeso
 
