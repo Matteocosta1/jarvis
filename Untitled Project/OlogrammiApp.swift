@@ -209,7 +209,7 @@ final class ProveApp {
         }
         let on = A.filter({ $0.online != nil }).count
         let cantieri = A.filter({ $0.inCostruzione || $0.inAttesa }).count
-        Tav.testate(&gc, W, "ORBITA · APP", "\(A.count) PROGETTI", "\(on) ONLINE\(cantieri > 0 ? " · \(cantieri) IN COSTRUZIONE" : "")")
+        Tav.testate(&gc, W, "ORBITA · WORKSHOP", "\(A.count) PROGETTI", "\(on) ONLINE\(cantieri > 0 ? " · \(cantieri) IN COSTRUZIONE" : "")")
         if let i = Tav.scelta(M, 1000), i < tess.count {
             OP.riquadro(&gc, W, H, tess[i].p.x, tess[i].p.y, Self.righe(tess[i].a, D.ora), t - M.sceltaT, codice: "APP \(i + 1)/\(A.count)")
         }

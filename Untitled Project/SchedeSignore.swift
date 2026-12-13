@@ -1638,7 +1638,7 @@ enum TestiCaricamento {
         "occhi": "sistemi ottici in linea", "cucina": "analisi ingredienti", "lidar": "proiezione griglia laser",
         "sentinella": "armamento perimetro", "profiler": "riconoscimento soggetto", "browser": "connessione cifrata",
         "studio": "laboratorio 3d in linea", "social": "social network",
-        "app": "assemblaggio officina",                 // 15.0 (10): come il mockup (TESTI_CAR.app)
+        "workshop": "workshop in linea",               // 15.0 (14): la sezione App ora è Workshop (prima «assemblaggio officina»)
     ]
     static func di(_ sezione: String) -> String { testi[sezione.lowercased()] ?? "acquisizione dati" }
     /// È una scritta del caricamento (anche in maiuscolo, come la mostra TestoCodice)?

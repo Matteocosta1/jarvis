@@ -1093,7 +1093,7 @@ final class Regia {
         case "archivio": return .archivio
         case "costi": return .costi
         case "musica": return .musica
-        case "app": return .app
+        case "app", "workshop": return .app
         default: return nil
         }
     }
@@ -1122,7 +1122,7 @@ final class Regia {
         case .archivio: return "Archivio"
         case .costi: return "Costi"
         case .musica: return "Musica"
-        case .app: return "App"
+        case .app: return "Workshop"                 // 13 dic: il signore, «forse sarebbe meglio si chiamasse workshop»
         }
     }
 
@@ -1447,7 +1447,7 @@ final class Regia {
         Destinazione(nome: "Messaggi", chiavi: ["messaggi", "messaggio", "sms", "whatsapp"], strada: .apri(.messaggi)),
         Destinazione(nome: "Telefono", chiavi: ["telefono", "chiamate", "rubrica"], strada: .apri(.telefono)),
         Destinazione(nome: "Musica", chiavi: ["musica", "canzoni", "brani", "lettore"], strada: .apri(.musica)),
-        Destinazione(nome: "App", chiavi: ["app", "applicazioni", "officina", "lemieapp"], strada: .apri(.app)),   // 15.0 (10)
+        Destinazione(nome: "Workshop", chiavi: ["workshop", "app", "applicazioni", "officina", "lemieapp"], strada: .apri(.app)),   // 15.0 (10)
         Destinazione(nome: "Foto", chiavi: ["foto", "fotografie", "galleria", "rullino"], strada: .apri(.foto)),
         Destinazione(nome: "Diario", chiavi: ["diario"], strada: .apri(.diario)),
         Destinazione(nome: "Sonno", chiavi: ["sonno", "dormito"], strada: .apri(.sonno)),

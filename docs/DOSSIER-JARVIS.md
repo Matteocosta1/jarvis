@@ -152,7 +152,12 @@ L'idea è di JARVIS stesso (4 dic, 01:57): «pieni poteri no, per gradi e sempre
 - **2B (cervello v251, `github_controllo`):** «com'è andato il controllo?» → verde, rosso, in corso o annullato, da quanto; se è rosso gli errori e i warning con file e riga. Il controllo Compila li scrive come annotazioni (al massimo 10 + 10, più la riga «Risultato: N errori, M warning»). Repository pubblico: si leggono senza permessi; privato: il token di JARVIS deve avere Actions e Checks in lettura.
 - **2C (cervello v251, `github_porta`):** porta un ramo `jarvis/…` sul ramo di Xcode, in due tempi come il grado 1 (anteprima → sì entro 5 minuti). Solo se: il controllo dell'ultimo commit del ramo è verde, il ramo contiene già tutto il ramo di Xcode, non tocca file protetti, sul ramo di Xcode non c'è un controllo in corso (un push lo annullerebbe), Version e Build sono uguali su tutti i target. Fa un commit sopra il ramo con la build +1 su tutti i target e sposta il ramo di Xcode in avanti veloce (mai forzato); poi il signore fa Pull + Archive come sempre. Il Pull in Xcode resta suo.
 
-## 11f. Sezione APP (MARK XV, 12 dic 2026) — l'officina
+## 11f. Sezione WORKSHOP (prima «App»; MARK XV, 12 dic 2026)
+
+**13 dic, il signore: «la sezione app forse sarebbe meglio si chiamasse workshop»** (15.0 (14)): il nome che si vede è Workshop ovunque
+(iPhone, Mac, orologio, scheda della 3V, ologramma «ORBITA · WORKSHOP», caricamento «workshop in linea», «Non raggiungo il workshop»,
+«La trova nel Workshop»), a voce «apri il workshop» (anche «apri app»). Restano uguali il tipo APP dentro la sezione e i nomi interni
+(funzione `jarvis-app`, tabelle `jarvis_app…`, file `SezioneApp.swift`, `.app`). Mockup: «JARVIS Workshop» e MARK XV.
 
 Il signore (11-12 dic): «siti web, e-commerce, mini siti, portfoli… mini app dove gli descrivi l'app e lui te la crea». Mockup approvato:
 MARK XV (sezione App) e la pagina «JARVIS App» (`/home/claude/app-mock`, pagina costruita da `costruisci.py`, portata in MARK XV da `porta-main.py`).

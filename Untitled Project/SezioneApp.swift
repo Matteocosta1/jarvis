@@ -129,7 +129,7 @@ final class OfficinaApp: ObservableObject {
     /// L'elenco da capo (progetti, automazioni, costi del mese).
     func aggiorna() async {
         guard let o = await chiamaApp(["azione": "elenco"]) else {
-            if !caricato { errore = "Non raggiungo l'officina, Sir." }
+            if !caricato { errore = "Non raggiungo il workshop, Sir." }
             caricato = true
             return
         }
@@ -394,8 +394,8 @@ struct VistaApp: View {
             // 15.0 (13): la notifica toccata apre l'app di cui parla (pronta) o dice com'è andata (errore), come il mockup
             .onChange(of: officina.daAprire, initial: true) { _, _ in apriDaNotifica() }
             .onChange(of: progetti) { _, _ in apriDaNotifica() }
-            .regia("App", stato: testoSchermo, azioni: azioniRegia)
-            .schedaTab("App", perLaTab) { await toccoTab($0) }              // 15.0 (12): la scheda nella 3V
+            .regia("Workshop", stato: testoSchermo, azioni: azioniRegia)
+            .schedaTab("Workshop", perLaTab) { await toccoTab($0) }              // 15.0 (12): la scheda nella 3V
             // 15.0 (11): l'app aperta sale dal basso sopra la sezione (come `#appF` del mockup: 0,35 s, la curva dei fogli)
             .overlay {
                 if let a = aperta {
@@ -408,7 +408,7 @@ struct VistaApp: View {
     }
 
     private var pagina: some View {
-        CorniceScheda(titolo: "App", sottotitolo: sottotitolo, icona: "bacchetta", tinta: tinta, pronto: officina.caricato) {
+        CorniceScheda(titolo: "Workshop", sottotitolo: sottotitolo, icona: "bacchetta", tinta: tinta, pronto: officina.caricato) {
             ProveOloVista(sezione: .app, altezza: 260, crea: { prove.crea($0) }) { k, gc, W, H, t, M in
                 prove.disegna(k, &gc, W, H, t, M, datiOlo, piccolo: false)
             }
@@ -470,8 +470,8 @@ struct VistaApp: View {
         // l'app creata dalla tab: «Pronta» (o l'errore) arriva anche lì
         .onChange(of: statoTabApp) { _, _ in
             guard let id = tabApp, let a = progetti.first(where: { $0.id == id }) else { return }
-            if a.pronta { tabTesto = "Pronta: \(a.nome). La trova in App."; tabApp = nil }
-            else if a.inErrore { tabTesto = "Non sono riuscito a finire \(a.nome), Sir: la trova in App."; tabApp = nil }
+            if a.pronta { tabTesto = "Pronta: \(a.nome). La trova nel Workshop."; tabApp = nil }
+            else if a.inErrore { tabTesto = "Non sono riuscito a finire \(a.nome), Sir: la trova nel Workshop."; tabApp = nil }
         }
     }
 
@@ -630,7 +630,7 @@ struct VistaApp: View {
 
     /// Il primo tocco chiede CONFERMA per 3 secondi, il secondo elimina (come l'archivio del Lidar). Lo stato cambia subito, nel
     /// tocco stesso, e al secondo tocco il tasto sparisce: un doppio tocco su CONFERMA non manda due richieste (la seconda diceva
-    /// «Non raggiungo l'officina» su un'automazione appena eliminata).
+    /// «Non raggiungo il workshop» su un'automazione appena eliminata).
     private func toccaElimina(_ a: AutomazioneApp) {
         giroElimina += 1
         guard eliminaSicuro else {
@@ -645,7 +645,7 @@ struct VistaApp: View {
         Task {
             if let motivo = await officina.eliminaAutomazione(a) {
                 Suoni.errore()
-                dice(motivo.isEmpty ? "Non raggiungo l'officina, Sir: «\(a.nome)» resta." : "Non l'ho eliminata, Sir: «\(a.nome)» resta (\(motivo)).")
+                dice(motivo.isEmpty ? "Non raggiungo il workshop, Sir: «\(a.nome)» resta." : "Non l'ho eliminata, Sir: «\(a.nome)» resta (\(motivo)).")
             } else {
                 Suoni.pronto()
                 dice("«\(a.nome)» eliminata, Sir.")
@@ -776,7 +776,7 @@ struct VistaApp: View {
             defer { lavoro = false }
             let r = await officina.creaAutomazione(d, nome: nome)
             guard r.automazione != nil else {
-                dice(r.motivo ?? "Non raggiungo l'officina, Sir: la descrizione resta qui, riprovi fra poco.", costo: r.costo > 0 ? dollariApp(r.costo) : "")
+                dice(r.motivo ?? "Non raggiungo il workshop, Sir: la descrizione resta qui, riprovi fra poco.", costo: r.costo > 0 ? dollariApp(r.costo) : "")
                 return nil
             }
             if campo { desc = ""; tipo = ""; tipoMano = false; scrive = false }
@@ -792,7 +792,7 @@ struct VistaApp: View {
         lavoro = true
         defer { lavoro = false }
         guard let p = await officina.crea(descrizione: d, tipo: ti, nome: nome, stanotte: lungo) else {
-            dice("Non raggiungo l'officina, Sir: la descrizione resta qui, riprovi fra poco.")
+            dice("Non raggiungo il workshop, Sir: la descrizione resta qui, riprovi fra poco.")
             return nil
         }
         if campo { desc = ""; tipo = ""; tipoMano = false; scrive = false }
@@ -866,7 +866,7 @@ struct VistaApp: View {
             tabApp = p.id
             tabTesto = p.inAttesa ? "È un lavoro lungo, Sir: alle 7 la trova pronta." : "Ci lavoro, Sir: la vede qui sopra."
         } else {
-            tabTesto = esito.isEmpty ? "Non raggiungo l'officina, Sir: riprovi fra poco." : esito
+            tabTesto = esito.isEmpty ? "Non raggiungo il workshop, Sir: riprovi fra poco." : esito
         }
     }
 
@@ -1017,7 +1017,7 @@ struct VistaApp: View {
     private func leva(_ a: AutomazioneApp) async {
         Suoni.tocco()
         orologio = Date()
-        if !(await officina.accendi(a, !a.accesa)) { dice("Non raggiungo l'officina, Sir: \(a.nome) resta \(a.accesa ? "accesa" : "spenta").") }
+        if !(await officina.accendi(a, !a.accesa)) { dice("Non raggiungo il workshop, Sir: \(a.nome) resta \(a.accesa ? "accesa" : "spenta").") }
     }
 
     private func toccaRiga(_ a: ProgettoApp) {
@@ -1050,7 +1050,7 @@ struct VistaApp: View {
             orologio = Date()
             dice("Allora ci lavoro adesso, Sir. Le dico io quando è pronta.")
         } else {
-            dice("Non raggiungo l'officina, Sir. Riprovi fra poco.")
+            dice("Non raggiungo il workshop, Sir. Riprovi fra poco.")
         }
     }
 
@@ -1069,7 +1069,7 @@ struct VistaApp: View {
         let righe = progetti.prefix(15).map { a in
             "\(a.nome) (\(a.tipo.lowercased()), \(a.inCostruzione ? "in costruzione \(a.pctOra(orologio))%" : a.inAttesa ? "stanotte" : a.inErrore ? "non finita" : a.online != nil ? "online" : "pronta"))"
         }
-        return Schermo.unisci("App", [righe.isEmpty ? "nessun progetto" : "progetti: " + righe.joined(separator: "; "),
+        return Schermo.unisci("Workshop", [righe.isEmpty ? "nessun progetto" : "progetti: " + righe.joined(separator: "; "),
                                       Schermo.campo("descrizione nel campo CREA (non ancora creata)", desc),
                                       tipo.isEmpty ? nil : "tipo acceso: \(tipo.lowercased())",
                                       esito.isEmpty ? nil : "JARVIS a schermo: \(esito)",

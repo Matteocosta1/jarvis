@@ -3731,3 +3731,13 @@ Dentro (tutto sopra la 44, sullo stesso ramo `claude/build-23`):
 - Prove gratis sul server vero: «ogni 2 ore…» dall'iPhone e «ogni 3 giorni…» dal polso → 422 con la frase, costo 0; giro → 0; elenco ok;
   due giri insieme su un'automazione di prova (spenta la notifica, nessuna spesa, poi cancellata) → fatta una volta sola.
   Mockup: 5 frasi in «JARVIS App» e nel MARK XV (telefono 393 e computer 1280), nessun errore.
+- **15.0 (14) dopo il debug: commit e44a85f, Compila run 49077352093 VERDE (0 errori, 0 warning), 13 minuti, gratis.**
+
+## 13 dic, 07:50 · 15.0 (14) · LA SEZIONE APP SI CHIAMA WORKSHOP (il signore, 07:47: «la sezione app forse sarebbe meglio si chiamasse workshop»; 07:50 «sì procedi»)
+- Il nome che si vede: titolo della sezione su iPhone, Mac e orologio, icona in alto (VoiceOver), scheda della 3V, ologramma «ORBITA · WORKSHOP»,
+  caricamento «workshop in linea» (prima «assemblaggio officina»), saluti «Il workshop, Sir.», «Non raggiungo il workshop», «La trova nel
+  Workshop». A voce: «apri il workshop» (anche «apri app», «officina» come prima). Il cervello non cambia (nessun costo).
+- Uguali: il tipo APP dentro la sezione, i nomi interni (funzione, tabelle, file Swift, `.app`).
+- Il dialogo del mattino (06:05–06:17): analizzato; il signore, 07:50: «il dialogo a me piace così, è umano» → il cervello non si tocca.
+- Mockup: «JARVIS Workshop» (prima «JARVIS App») e MARK XV (anche la riga dell'icona: WORKSHOP; nel MARK XV la testata cercava ICONE.Workshop:
+  aggiunta, se no scriveva «undefined»). Provati in Chromium a 393 e 1280 (e la riga a 375): nessun errore, niente fuori dai bordi.

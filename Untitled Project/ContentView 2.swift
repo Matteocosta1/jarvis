@@ -945,7 +945,7 @@ struct ContentView: View {
             .anchorPreference(key: PostiTesta.self, value: .bounds) { [ContentView.postoTesta.app: $0] }
             .arrivoTesta(ContentView.postoTesta.app, arrivate: testaArrivate, olo: oloStile)
             .modifier(PostoDock(dock: dock, indice: ContentView.postoTesta.app))
-            .accessibilityLabel("App")
+            .accessibilityLabel("Workshop")
             // MARK X: SOCIAL (Instagram di @kingrusto, il glifo ufficiale in ciano); dalla 15.0 (10) dopo APP
             Button { toccaDock(ContentView.postoTesta.social) } label: {
                 IconaSocial()

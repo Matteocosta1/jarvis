@@ -100,7 +100,7 @@ extension OfficinaApp {
 
     /// 15.0 (13) · AVVIA: il programma parte su GitHub (repository privato jarvis-programmi). Gratis (minuti dentro i gratis del piano).
     func avvia(_ id: String) async -> (avvio: AvvioApp?, errore: String?) {
-        guard let o = await chiamaApp(["azione": "avvia", "id": id], attesa: 30) else { return (nil, "non raggiungo l'officina") }
+        guard let o = await chiamaApp(["azione": "avvia", "id": id], attesa: 30) else { return (nil, "non raggiungo il workshop") }
         if let a = o["avvio"] as? [String: Any] { return (AvvioApp(a), nil) }
         return (nil, o["errore"] as? String ?? "non è partito")
     }
@@ -113,7 +113,7 @@ extension OfficinaApp {
 
     /// PUBBLICA: l'indirizzo online o l'errore.
     func pubblica(_ id: String) async -> (online: String?, errore: String?) {
-        guard let o = await chiamaApp(["azione": "pubblica", "id": id], attesa: 60) else { return (nil, "non raggiungo l'officina") }
+        guard let o = await chiamaApp(["azione": "pubblica", "id": id], attesa: 60) else { return (nil, "non raggiungo il workshop") }
         if let on = o["online"] as? String { return (on, nil) }
         return (nil, o["errore"] as? String ?? "non è andata")
     }
@@ -414,7 +414,7 @@ struct AppAperta: View {
     }
 
     private func carica() async {
-        guard let l = await officina.leggi(app.id) else { errore = "Non raggiungo l'officina, Sir."; return }
+        guard let l = await officina.leggi(app.id) else { errore = "Non raggiungo il workshop, Sir."; return }
         app = l.progetto
         codice = l.codice
         datiJSON = l.dati
@@ -608,7 +608,7 @@ struct AppAperta: View {
         let r = await officina.voce(app.id, frase: frase)
         lavora = false
         guard foglio == "voce" else { return }
-        guard let r else { testoFoglio = "Non raggiungo l'officina, Sir. Riprovi fra poco."; return }
+        guard let r else { testoFoglio = "Non raggiungo il workshop, Sir. Riprovi fra poco."; return }
         testoFoglio = r.risposta
         costoFoglio = dollariApp(r.costo)
         if let nuovi = r.dati {
@@ -648,7 +648,7 @@ struct AppAperta: View {
         lavora = true
         let r = await officina.modifica(app.id, richiesta: t)
         lavora = false
-        guard let r else { testoFoglio = "Non raggiungo l'officina, Sir: la modifica non è partita."; return }
+        guard let r else { testoFoglio = "Non raggiungo il workshop, Sir: la modifica non è partita."; return }
         costoFoglio = r.costo > 0 ? dollariApp(r.costo) : ""
         guard let v = r.versione else { testoFoglio = "Non ci sono riuscito, Sir: \(r.testo)."; return }
         testoFoglio = "Fatto: \(r.testo). È la versione \(v)."
@@ -699,7 +699,7 @@ struct AppAperta: View {
         let ok = await officina.torna(app.id, numero: numero)
         lavora = false
         guard ok else {
-            testoFoglio = "Non raggiungo l'officina, Sir: resta la versione \(max(1, app.versione))."
+            testoFoglio = "Non raggiungo il workshop, Sir: resta la versione \(max(1, app.versione))."
             Suoni.errore()
             return
         }

@@ -31,7 +31,7 @@ struct VistaAppOrologio: View {
     }
 
     var body: some View {
-        CorniceOrologio(titolo: "App", pronto: caricato) {
+        CorniceOrologio(titolo: "Workshop", pronto: caricato) {
             HStack(spacing: 8) {
                 ProvaOloPiccola(sezione: .app) { k, gc, W, H, t, M in prove.disegna(k, &gc, W, H, t, M, datiOlo, piccolo: true) }
                     .frame(width: 46, height: 46)
@@ -115,7 +115,7 @@ struct VistaAppOrologio: View {
         defer { caricato = true }
         guard !PortachiaviOrologio.leggi().isEmpty else { errore = "Manca la parola d'ordine, Sir: apra JARVIS sull'iPhone."; return }
         guard let o = await Self.chiama(["azione": "elenco"], attesa: 20) else {
-            if progetti.isEmpty { errore = "Non raggiungo l'officina, Sir." }
+            if progetti.isEmpty { errore = "Non raggiungo il workshop, Sir." }
             return
         }
         if let e = o["errore"] as? String { errore = e; return }
@@ -145,7 +145,7 @@ struct VistaAppOrologio: View {
         WKInterfaceDevice.current().play(.click)
         testo = "«\(d)»"
         guard let o = await Self.chiama(["azione": "crea", "descrizione": d, "auto": true], attesa: 60) else {
-            testo = "Non raggiungo l'officina, Sir: riprovi fra poco."
+            testo = "Non raggiungo il workshop, Sir: riprovi fra poco."
             WKInterfaceDevice.current().play(.failure)
             return
         }
@@ -159,7 +159,7 @@ struct VistaAppOrologio: View {
         }
         guard let r = o["app"] as? [String: Any] else {
             // la frase di JARVIS col motivo, se c'è (es. una cosa che da qui non vede), se no l'errore
-            testo = o["frase"] as? String ?? ("Non è partita, Sir: " + (o["errore"] as? String ?? "l'officina non risponde") + ".")
+            testo = o["frase"] as? String ?? ("Non è partita, Sir: " + (o["errore"] as? String ?? "il workshop non risponde") + ".")
             WKInterfaceDevice.current().play(.failure)
             return
         }
