@@ -3741,3 +3741,4 @@ Dentro (tutto sopra la 44, sullo stesso ramo `claude/build-23`):
 - Il dialogo del mattino (06:05–06:17): analizzato; il signore, 07:50: «il dialogo a me piace così, è umano» → il cervello non si tocca.
 - Mockup: «JARVIS Workshop» (prima «JARVIS App») e MARK XV (anche la riga dell'icona: WORKSHOP; nel MARK XV la testata cercava ICONE.Workshop:
   aggiunta, se no scriveva «undefined»). Provati in Chromium a 393 e 1280 (e la riga a 375): nessun errore, niente fuori dai bordi.
+- **15.0 (14) definitiva (debug + Workshop): commit 54e8419, Compila run 49079244642 VERDE (0 errori, 0 warning), 10 minuti, gratis. Crediti API oggi: 0 $. Questa è la 15.0 (14) da caricare: Pull, Archive, TestFlight.**
