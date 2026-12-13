@@ -130,11 +130,14 @@ final class OfficinaApp: ObservableObject {
     /// L'elenco da capo (progetti, automazioni, costi del mese).
     func aggiorna() async {
         guard let o = await chiamaApp(["azione": "elenco"]) else {
-            if !caricato { errore = "Non raggiungo il workshop, Sir." }
-            caricato = true
+            if !caricato { errore = "Non raggiungo il workshop, Sir."; caricato = true }
             return
         }
-        if let e = o["errore"] as? String { errore = e; caricato = true; return }
+        if let e = o["errore"] as? String {
+            if errore != e { errore = e }
+            if !caricato { caricato = true }
+            return
+        }
         let nuovi = (o["app"] as? [[String: Any]] ?? []).map { ProgettoApp($0) }.filter { !$0.id.isEmpty }
         if nuovi != progetti { progetti = nuovi }
         let auto = (o["automazioni"] as? [[String: Any]] ?? []).map { AutomazioneApp($0) }

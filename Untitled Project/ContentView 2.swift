@@ -790,8 +790,12 @@ struct ContentView: View {
         case .briefing:
             Task { await jarvis.invia("Buongiorno Jarvis, il briefing per favore.") }
         case .leggi(let testo):
+            // 15.0 (16) (debug dell'avvio): aperta toccando la notifica, l'ascolto lo apre la lettura quando finisce di parlare;
+            // l'ascolto «di fine avvio» (300 ms dopo) poteva arrivare prima che la voce partisse e aprire il microfono sopra di lei
+            ascoltaDopoAvvio = false
             jarvis.leggiEAscolta(testo)          // 15.0 (16) · issue 42: la ripete e ascolta la risposta
         case .diario(let domanda):
+            ascoltaDopoAvvio = false             // 15.0 (16): come sopra, ascolta la lettura del diario
             jarvis.chiediDiario(domanda)
         case .guarda:
             jarvis.interrompi()

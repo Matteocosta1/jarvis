@@ -903,7 +903,16 @@ async function servi(req: Request): Promise<Response> {
       mese().catch(() => null),
     ]);
     if (a.error || b.error) return json({ errore: (a.error ?? b.error)!.message }, 500);
-    return json({ app: a.data ?? [], automazioni: b.data ?? [], mese: m });
+    // 15.0 (16) (debug): una costruzione ferma da oltre 12 minuti (la funzione fermata a metà: una pubblicazione, un limite di tempo)
+    // restava «in costruzione» per sempre e l'iPhone rileggeva ogni 2 secondi: si segna interrotta, col tasto Ora per riprovare
+    const app = (a.data ?? []) as any[];
+    const ferme = app.filter((x) => x.stato === "costruzione" && Date.now() - Date.parse(x.aggiornata) > 12 * 60_000);
+    if (ferme.length) {
+      const passo = "Interrotta a metà: tocchi Ora per riprovare";
+      await db.from("jarvis_app").update({ stato: "errore", passo, pct: 0 }).in("id", ferme.map((x) => x.id));
+      for (const x of ferme) Object.assign(x, { stato: "errore", passo, pct: 0 });
+    }
+    return json({ app, automazioni: b.data ?? [], mese: m });
   }
 
   if (azione === "leggi") {

@@ -3817,3 +3817,19 @@ Dentro (tutto sopra la 44, sullo stesso ramo `claude/build-23`):
   elenchi di strumenti, il registro GitHub conta solo crea/chiudi/commenta); da guardare nel test: memoria_cerca prima di una domanda
   aggiunge un giro (un paio di secondi e circa 0,01 $), se rallenta troppo si stringe la regola.
 
+## 13 dic, 21:20–22:10 · SECONDO DEBUG: WORKSHOP, AVVIO DI IPHONE E OROLOGIO, TEMPI (il signore: «massima competenza»)
+- Riletti a fondo: AppAperta (pagina, ponte, VOCE, MODIFICA, VERSIONI, PUBBLICA, AVVIA), l'elenco del Workshop, jarvis-app
+  (costruzione, elenco), la sequenza d'avvio dell'iPhone (ContentView `accendi`, Jarvis `leggi`/`ascoltaSubito`) e dell'orologio
+  (VistaOrologio `accendi`, JarvisOrologio `ascoltaDopoAvvio`), il tocco sulle notifiche durante l'avvio.
+- Corretto: 1) iPhone aperto toccando una notifica: a fine avvio partivano due ascolti, quello della lettura (dopo la voce) e quello
+  «di fine avvio» 300 ms dopo, che poteva aprire il microfono prima che la voce partisse: ora la notifica (e il diario) toglie quello di
+  fine avvio. 2) Orologio aperto toccando una notifica: aspettava tutta la voce dell'avvio prima di dirla; ora, come sull'iPhone, la
+  voce dell'avvio sfuma a icone finite e la notifica arriva subito (la complicazione resta con la voce intera, come deciso il 14 nov).
+  3) jarvis-app: una costruzione fermata a metà (la funzione chiusa da una pubblicazione o da un limite di tempo) restava «in
+  costruzione» per sempre, con l'iPhone che rileggeva ogni 2 secondi e l'orologio ogni 4: dopo 12 minuti fermi l'elenco la segna
+  «Interrotta a metà: tocchi Ora per riprovare». 4) Workshop senza rete: l'elenco non ridisegna più la sezione a ogni tentativo.
+- Visto e giusto: i salvataggi dei dati con 3 tentativi, l'ultima modifica salvata alla chiusura, Applica/Sì/TORNA senza doppi tocchi,
+  AVVIA seguito ogni 2 s per al massimo 25 minuti, «‹ Workshop» e «torna» a voce, la notifica «Pronta» che apre l'app.
+- Da decidere (il signore): il Workshop non è tra le 36 carte che scorrono all'avvio nella tab PAGINE (scelte il 23 nov, prima del
+  Workshop).
+

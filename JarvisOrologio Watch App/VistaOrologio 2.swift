@@ -452,6 +452,9 @@ struct VistaOrologio: View {
             Task { @MainActor in
                 try? await Task.sleep(for: .seconds((ricarica ? 1.4 : 0.4) / v))   // la coda della musica (o il suono della chat) finisce prima
                 if jarvis.toccoDuranteAvvio { SuoniOrologio.sfumaAvvio() }  // il tocco sul reattore durante le icone vale adesso (la complicazione no: voce intera)
+                // 15.0 (16) (debug dell'avvio): aperta toccando una notifica, come sull'iPhone la voce dell'avvio sfuma a icone finite e
+                // JARVIS dice subito la notifica (prima si aspettava tutta la voce dell'avvio)
+                if JarvisOrologio.notificaDaDire != nil { SuoniOrologio.sfumaAvvio() }
                 await SuoniOrologio.attendiFineAvvio()                  // 12.0 (14): la voce di JARVIS II finisce (o sfuma) prima del microfono
                 jarvis.ascoltaDopoAvvio()
             }
