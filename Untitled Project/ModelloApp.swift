@@ -82,8 +82,9 @@ nonisolated struct ProgettoApp: Identifiable, Equatable {
     }
 }
 
-/// La bacchetta del mockup (SVG 24×24, tratto 1,6, punte tonde), stesso tratto delle altre icone in alto. 15.0 (16) (il signore, 13 dic:
-/// «la bacchetta ci stava, ma falla più bella»): il bastone pieno con la fascia in punta, la stella a quattro punte, una scintilla e un punto.
+/// L'icona del Workshop (SVG 24×24, tratto 1,6, punte tonde), stesso tratto delle altre icone in alto. 15.0 (16) (il signore, 13 dic,
+/// scelta fra 30 proposte: «crei app, crei siti, crei automazioni»): CODICE, le graffe { } con la stella a quattro punte in mezzo.
+/// Il nome resta IconaBacchetta (e la chiave "bacchetta"): la usano dock, avvio, testata, pila e orologio.
 struct IconaBacchetta: View {
     var body: some View {
         Canvas { gc, size in
@@ -91,20 +92,29 @@ struct IconaBacchetta: View {
             let dx = (size.width - 24 * k) / 2, dy = (size.height - 24 * k) / 2
             func p(_ x: CGFloat, _ y: CGFloat) -> CGPoint { CGPoint(x: dx + x * k, y: dy + y * k) }
             var d = Path()
-            // il bastone (M3.4 18.9 12.8 9.5l1.7 1.7-9.4 9.4z) e la fascia in punta
-            d.move(to: p(3.4, 18.9)); d.addLine(to: p(12.8, 9.5)); d.addLine(to: p(14.5, 11.2)); d.addLine(to: p(5.1, 20.6)); d.closeSubpath()
-            d.move(to: p(11, 11.3)); d.addLine(to: p(12.7, 13))
+            // la graffa sinistra
+            d.move(to: p(7.6, 3.8))
+            d.addCurve(to: p(5.1, 6.2), control1: p(5.7, 3.8), control2: p(5.1, 4.7))
+            d.addLine(to: p(5.1, 9.1))
+            d.addCurve(to: p(3, 12), control1: p(5.1, 10.3), control2: p(4.3, 11.3))
+            d.addCurve(to: p(5.1, 14.9), control1: p(4.3, 12.7), control2: p(5.1, 13.7))
+            d.addLine(to: p(5.1, 17.8))
+            d.addCurve(to: p(7.6, 20.2), control1: p(5.1, 19.3), control2: p(5.7, 20.2))
+            // la graffa destra (la stessa, specchiata)
+            d.move(to: p(16.4, 3.8))
+            d.addCurve(to: p(18.9, 6.2), control1: p(18.3, 3.8), control2: p(18.9, 4.7))
+            d.addLine(to: p(18.9, 9.1))
+            d.addCurve(to: p(21, 12), control1: p(18.9, 10.3), control2: p(19.7, 11.3))
+            d.addCurve(to: p(18.9, 14.9), control1: p(19.7, 12.7), control2: p(18.9, 13.7))
+            d.addLine(to: p(18.9, 17.8))
+            d.addCurve(to: p(16.4, 20.2), control1: p(18.9, 19.3), control2: p(18.3, 20.2))
             // la stella a quattro punte, lati curvi
-            d.move(to: p(17, 3.4))
-            d.addCurve(to: p(20.6, 7), control1: p(17.4, 5.5), control2: p(18.5, 6.6))
-            d.addCurve(to: p(17, 10.6), control1: p(18.5, 7.4), control2: p(17.4, 8.5))
-            d.addCurve(to: p(13.4, 7), control1: p(16.6, 8.5), control2: p(15.5, 7.4))
-            d.addCurve(to: p(17, 3.4), control1: p(15.5, 6.6), control2: p(16.6, 5.5))
+            d.move(to: p(12, 8.4))
+            d.addCurve(to: p(15.6, 12), control1: p(12.43, 10.49), control2: p(13.51, 11.57))
+            d.addCurve(to: p(12, 15.6), control1: p(13.51, 12.43), control2: p(12.43, 13.51))
+            d.addCurve(to: p(8.4, 12), control1: p(11.57, 13.51), control2: p(10.49, 12.43))
+            d.addCurve(to: p(12, 8.4), control1: p(10.49, 11.57), control2: p(11.57, 10.49))
             d.closeSubpath()
-            // la scintilla e il punto
-            d.move(to: p(20.6, 12.2)); d.addLine(to: p(20.6, 14.8))
-            d.move(to: p(19.3, 13.5)); d.addLine(to: p(21.9, 13.5))
-            d.addEllipse(in: CGRect(x: dx + 10.1 * k, y: dy + 4.1 * k, width: 1 * k, height: 1 * k))
             gc.stroke(d, with: .foreground, style: StrokeStyle(lineWidth: 1.6 * k, lineCap: .round, lineJoin: .round))
         }
         .accessibilityHidden(true)

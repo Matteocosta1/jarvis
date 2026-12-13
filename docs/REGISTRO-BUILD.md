@@ -3797,6 +3797,23 @@ Dentro (tutto sopra la 44, sullo stesso ramo `claude/build-23`):
   visti dentro l'app («Luogo salvato»). `jarvis-briefing`: maggiordomo, build e prova voce mandati come «leggi» (prima «avviso»).
   3) WORKSHOP (il signore, 13 dic 18:00–18:30): in un progetto aperto (Lavori, Portfolio King Rusto, Rinomina foto…) «Chiudi» confondeva:
   ora al suo posto, stessa scritta e stesso punto, c'è «‹ Workshop» che torna all'elenco; «Chiudi» resta solo sulla pagina Workshop
-  (BarraSezione `indietro: true`, VoiceOver «Torna al Workshop»). 4) L'icona del Workshop ridisegnata (scelta fra 10 proposte, 5
-  bacchette e 5 cassette): bastone pieno con la fascia in punta, stella a quattro punte, scintilla e punto; una sola IconaBacchetta per
-  dock, testata, navigazione e orologio, e la stessa nel mockup.
+  (BarraSezione `indietro: true`, VoiceOver «Torna al Workshop»). 4) L'icona del Workshop: CODICE, le graffe { } con la stella a quattro punte in mezzo (il signore, 18:59, dopo 30 proposte:
+  bacchette, cassette e attrezzi bocciati, «crei app, crei siti, crei automazioni»); una sola IconaBacchetta (il nome è rimasto) per
+  dock, avvio, testata, mini sezione (pila) e orologio, e la stessa nel mockup.
+
+## 13 dic, 19:00–19:40 · DEBUG DEL WORKSHOP E DELLE MODIFICHE DI OGGI (il signore: «Sustaining Engineer… conflitti e incongruenze… fluidità»)
+- Riletti: SezioneApp, AppAperta, ModelloApp, PonteApp, l'orologio (AppOrologio), jarvis-app (elenco e conto del mese), i tocchi sulle
+  notifiche (Notifiche, ContentView, Jarvis, l'orologio), il cervello 342 (registro GitHub, memoria_cerca, la regola delle domande).
+- Corretto nella 15.0 (16): 1) «Jarvis, torna / indietro / chiudi» con un progetto aperto tornava alla home chiudendo tutto il Workshop,
+  mentre il tasto ora dice «‹ Workshop»: ora torna al Workshop (AppAperta.torna, solo col Workshop davanti); «torna alla home» chiude
+  come sempre. 2) Fluidità: l'elenco letto ogni 2 secondi mentre un'app si costruisce ridisegnava tutta la sezione anche quando non
+  cambiava niente (mese, errore, caricato riscritti a ogni giro): ora si scrive solo ciò che cambia. 3) Fluidità: il CREA rifaceva una
+  decina di espressioni regolari a ogni lettera scritta o dettata: ora compilate una volta. 4) Il formato dei dollari creato una volta
+  (prima a ogni riquadro). 5) Orologio: con un'app «stanotte» l'elenco si rileggeva ogni 4 secondi per ore (batteria e chiamate):
+  ora ogni 4 secondi solo mentre costruisce, ogni minuto con le app di stanotte. 6) jarvis-app: nell'elenco il conto del mese si legge
+  insieme alle app e alle automazioni (prima dopo), e dentro il conto consumi e avvii insieme: la sezione si apre e si aggiorna prima.
+- Visto e lasciato com'è: la notifica di un'app del Workshop (promemoria, «Pronta: … La apro, Sir?») toccata apre l'app (non la legge):
+  è il suo scopo. Il briefing toccato passa dal cervello come sempre. Il cervello 342 non ha conflitti (memoria_cerca è in tutti gli
+  elenchi di strumenti, il registro GitHub conta solo crea/chiudi/commenta); da guardare nel test: memoria_cerca prima di una domanda
+  aggiunge un giro (un paio di secondi e circa 0,01 $), se rallenta troppo si stringe la regola.
+

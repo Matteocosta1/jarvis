@@ -299,8 +299,12 @@ Esempio: {"nome":"Spese","frase":"segnare le spese di casa con il totale del mes
 // ── COSTI: la sezione App questo mese (le app create e il resto: idee, modifiche, voce) ──
 async function mese() {
   const oggi = giornoRoma(), primo = new Date(`${oggi.slice(0, 7)}-01T00:00:00Z`);
-  const { data } = await db.from("jarvis_consumi").select("creato, modello, esito, token_in, token_cache, token_cache_scrittura, token_out, app")
-    .eq("servizio", "app").gte("creato", new Date(primo.getTime() - 2 * 3600_000).toISOString()).limit(2000);
+  // 15.0 (16) (debug, fluidità): i consumi e gli avvii del mese letti insieme (prima uno dopo l'altro)
+  const [{ data }, { data: av }] = await Promise.all([
+    db.from("jarvis_consumi").select("creato, modello, esito, token_in, token_cache, token_cache_scrittura, token_out, app")
+      .eq("servizio", "app").gte("creato", new Date(primo.getTime() - 2 * 3600_000).toISOString()).limit(2000),
+    db.from("jarvis_avvii").select("minuti, creato").gte("creato", new Date(primo.getTime() - 2 * 3600_000).toISOString()).limit(5000),
+  ]);
   const righe = ((data ?? []) as any[]).filter((r) => giornoRoma(new Date(r.creato)).slice(0, 7) === oggi.slice(0, 7));   // il mese di Roma
   const costo = (r: any) => costoDi({ input_tokens: r.token_in, cache_read_input_tokens: r.token_cache, cache_creation_input_tokens: r.token_cache_scrittura, output_tokens: r.token_out }, String(r.modello ?? ""));
   const create = righe.filter((r) => r.esito === "app_crea" || r.esito === "app_troncata"), altro = righe.filter((r) => !create.includes(r));
@@ -310,7 +314,6 @@ async function mese() {
   const cara = create.map((r) => ({ nome: nomeDiId.get(String(r.app?.app ?? "")) ?? String(r.app?.app ?? "app"), costo: costo(r) })).sort((x, y) => y.costo - x.costo)[0] ?? null;
   const somma = (v: any[]) => v.reduce((t, r) => t + costo(r), 0);
   // pezzo 6: i programmi avviati su GitHub questo mese (minuti del repository privato, dentro i gratis del piano)
-  const { data: av } = await db.from("jarvis_avvii").select("minuti, creato").gte("creato", new Date(primo.getTime() - 2 * 3600_000).toISOString()).limit(5000);
   const avvii = ((av ?? []) as any[]).filter((r) => giornoRoma(new Date(r.creato)).slice(0, 7) === oggi.slice(0, 7));
   return { totale: somma(righe), create: { n: create.length, costo: somma(create) }, altro: { n: altro.length, costo: somma(altro) }, cara,
     programmi: { avvii: avvii.length, minuti: avvii.reduce((t, r) => t + (Number(r.minuti) || 0), 0) } };
@@ -892,12 +895,15 @@ async function servi(req: Request): Promise<Response> {
   if (!ammesso) return json({ errore: "parola d'ordine errata" }, 401);
 
   if (azione === "elenco") {
-    const [a, b] = await Promise.all([
+    // 15.0 (16) (debug, fluidità): il conto del mese insieme alle due letture, non dopo (l'iPhone legge l'elenco ogni 2 secondi
+    // mentre costruisce, e all'apertura della sezione)
+    const [a, b, m] = await Promise.all([
       db.from("jarvis_app").select("id, nome, tipo, descrizione, stato, pct, passo, versione, pubblicata, online, dove, lingua, costo, creata, aggiornata").order("aggiornata", { ascending: false }).limit(200),
       db.from("jarvis_automazioni").select("id, nome, frase, orario, regola, accesa, prossima, ultima, esito, giri, costo").order("creata", { ascending: false }).limit(100),
+      mese().catch(() => null),
     ]);
     if (a.error || b.error) return json({ errore: (a.error ?? b.error)!.message }, 500);
-    return json({ app: a.data ?? [], automazioni: b.data ?? [], mese: await mese().catch(() => null) });
+    return json({ app: a.data ?? [], automazioni: b.data ?? [], mese: m });
   }
 
   if (azione === "leggi") {

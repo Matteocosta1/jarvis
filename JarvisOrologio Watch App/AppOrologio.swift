@@ -21,7 +21,9 @@ struct VistaAppOrologio: View {
     private let ciano = TintaOrologio.ciano
     private static let inizio = "Dica cosa le serve"
 
-    private var inCostruzione: Bool { progetti.contains { $0.inCostruzione || $0.inAttesa } }
+    /// 15.0 (16) (debug, batteria): ogni 4 secondi solo mentre un'app si costruisce; con un'app di stanotte ogni minuto (se dall'iPhone
+    /// tocca Ora, qui lo vede); senza lavori fermo. Prima l'attesa di stanotte teneva la lettura ogni 4 secondi per ore.
+    private var passoLettura: Int { progetti.contains { $0.inCostruzione } ? 4 : progetti.contains { $0.inAttesa } ? 60 : 0 }
     private var online: Int { progetti.filter { $0.online != nil }.count }
 
     /// Le carte: prima quelle in costruzione (e di stanotte), poi le altre; sei al massimo.
@@ -56,14 +58,14 @@ struct VistaAppOrologio: View {
             ForEach(carte) { a in carta(a) }
         }
         .task { await carica() }
-        // mentre una costruisce: l'elenco ogni 4 secondi (la percentuale, il passo, Pronta); senza lavori fermo
-        .task(id: inCostruzione) {
-            guard inCostruzione else { return }
+        // mentre una costruisce: l'elenco ogni 4 secondi (la percentuale, il passo, Pronta); cambiato il passo, il compito riparte
+        .task(id: passoLettura) {
+            let passo = passoLettura
+            guard passo > 0 else { return }
             while !Task.isCancelled {
-                try? await Task.sleep(for: .seconds(4))
+                try? await Task.sleep(for: .seconds(passo))
                 guard !Task.isCancelled else { return }
                 await carica()
-                if !inCostruzione { return }
             }
         }
     }

@@ -1724,6 +1724,13 @@ final class Jarvis: NSObject, ObservableObject {
             if Jarvis.eSoloSilenzio(frase) { return false }          // «basta», «stop»: restano un ordine di silenzio
             // 5 dic: col visore a tutto schermo davanti, «chiudi» chiude il visore (non la sezione sotto)
             if let v = VistaImmagini.aVoce, v(.ferma) { return true }
+            // 15.0 (16): con un progetto del Workshop aperto si torna al Workshop (come «‹ Workshop»); «torna alla home» chiude tutto
+            let tutto = ["home", "schermata", "inizio", "tutto"].contains { frase.lowercased().contains($0) }
+            if !tutto, let t = AppAperta.torna {
+                t()
+                UIImpactFeedbackGenerator(style: .medium).impactOccurred()
+                return true
+            }
             chiudiInterruzione()
             UIImpactFeedbackGenerator(style: .medium).impactOccurred()
             chiudiChiesto = true

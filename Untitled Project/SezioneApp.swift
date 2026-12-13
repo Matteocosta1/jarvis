@@ -84,7 +84,8 @@ nonisolated struct CostiMeseApp: Equatable {
     }
 
     static func == (a: CostiMeseApp, b: CostiMeseApp) -> Bool {
-        a.totale == b.totale && a.create == b.create && a.altro == b.altro && a.cara?.nome == b.cara?.nome && a.avvii == b.avvii && a.minuti == b.minuti
+        a.totale == b.totale && a.create == b.create && a.costoCreate == b.costoCreate && a.altro == b.altro && a.costoAltro == b.costoAltro
+            && a.cara?.nome == b.cara?.nome && a.cara?.costo == b.cara?.costo && a.avvii == b.avvii && a.minuti == b.minuti
     }
 }
 
@@ -138,9 +139,11 @@ final class OfficinaApp: ObservableObject {
         if nuovi != progetti { progetti = nuovi }
         let auto = (o["automazioni"] as? [[String: Any]] ?? []).map { AutomazioneApp($0) }
         if auto != automazioni { automazioni = auto }
-        if let m = o["mese"] as? [String: Any] { mese = CostiMeseApp(m) }
-        errore = nil
-        caricato = true
+        // 15.0 (16) (debug, fluidità): si scrive solo quello che è cambiato. Ogni scrittura di un @Published ridisegna tutta la
+        // sezione (e la scheda della 3V): con un'app in costruzione l'elenco arriva ogni 2 secondi, quasi sempre uguale
+        if let m = o["mese"] as? [String: Any] { let nuovo = CostiMeseApp(m); if nuovo != mese { mese = nuovo } }
+        if errore != nil { errore = nil }
+        if !caricato { caricato = true }
     }
 
     /// Crea un progetto: la riga arriva subito, la costruzione continua sul server (o stanotte alle 3).
@@ -243,8 +246,18 @@ enum CapisciApp {
     static let auto = #"(ogni|tutti i|tutte le)\s+(\d+\s+(minut|or[ae]|giorn|settiman|mes)|giorn[oi]\b|mattin[ae]\b|ser[ae]\b|pomerigg|nott[ei]\b|or[ae]\b|settiman[ae]\b|mes[ei]\b|luned|marted|mercoled|gioved|venerd|sabat[oi]\b|domenic)"#
     private static let comandi = #"\b(fammi|fai|crea|creami|costruisci|costruiscimi|voglio|vorrei|serve|servirebbe|mandami|manda|inviami|controlla|controllami|segna|segnami|tieni|tenere|fare|avvisami|ricordami|dimmi|riassumi|riassumimi|avvisa|scrivimi|guarda|verifica|aggiornami)\b"#
 
+    /// 15.0 (16) (debug, fluidità): ogni lettera scritta o dettata nel CREA rifà `capisci` (il tipo che si accende): prima ogni
+    /// volta si ricompilavano una decina di espressioni regolari; ora una volta sola, poi si riusano.
+    private static var compilate: [String: NSRegularExpression] = [:]
+    private static func espressione(_ schema: String) -> NSRegularExpression? {
+        if let r = compilate[schema] { return r }
+        guard let r = try? NSRegularExpression(pattern: schema, options: [.caseInsensitive]) else { return nil }
+        compilate[schema] = r
+        return r
+    }
+
     private static func trova(_ schema: String, _ testo: String, gruppo: Int = 1) -> String? {
-        guard let r = try? NSRegularExpression(pattern: schema, options: [.caseInsensitive]),
+        guard let r = espressione(schema),
               let m = r.firstMatch(in: testo, range: NSRange(testo.startIndex..., in: testo)),
               m.numberOfRanges > gruppo, let g = Range(m.range(at: gruppo), in: testo) else { return nil }
         return String(testo[g])
@@ -292,12 +305,19 @@ enum CapisciApp {
 /// I dollari all'italiana come il mockup (toLocaleString «it-IT», da 2 a 3 decimali): «0,10 $», «0,098 $», «0,001 $».
 func dollariApp(_ v: Double) -> String {
     if v > 0 && v < 0.001 { return "< 0,001 $" }          // 15.0 (13): una spesa minuscola non è «0,00 $»
-    let f = NumberFormatter()
-    f.locale = Locale(identifier: "it_IT")
-    f.numberStyle = .decimal
-    f.minimumFractionDigits = 2
-    f.maximumFractionDigits = 3
-    return (f.string(from: NSNumber(value: v)) ?? String(format: "%.2f", v)) + " $"
+    return (FormatoDollariApp.f.string(from: NSNumber(value: v)) ?? String(format: "%.2f", v)) + " $"
+}
+
+/// 15.0 (16) (debug, fluidità): il formato creato una volta sola (prima uno nuovo a ogni riquadro ridisegnato).
+private enum FormatoDollariApp {
+    static let f: NumberFormatter = {
+        let f = NumberFormatter()
+        f.locale = Locale(identifier: "it_IT")
+        f.numberStyle = .decimal
+        f.minimumFractionDigits = 2
+        f.maximumFractionDigits = 3
+        return f
+    }()
 }
 
 // MARK: - Le icone: i segni dei tipi (righe, CREA, ologrammi); la bacchetta in ModelloApp.swift

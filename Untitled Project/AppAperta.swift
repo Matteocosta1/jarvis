@@ -326,6 +326,11 @@ struct AppAperta: View {
     @State private var avvisatoRete = false           // 13 dic (debug): «non è salvata» una volta sola, finché un salvataggio riesce
     @FocusState private var scrive: Bool
     @Environment(\.accessibilityReduceMotion) private var riduci
+    @Environment(\.sezioneDietro) private var dietro
+
+    /// 15.0 (16) (debug): «Jarvis, torna», «indietro», «chiudi» con un progetto aperto tornano al Workshop, come il tasto
+    /// «‹ Workshop» (prima chiudevano tutta la sezione). Vale solo col Workshop davanti; «torna alla home» chiude come sempre.
+    static var torna: (() -> Void)?
 
     init(progetto: ProgettoApp, chiudi: @escaping () -> Void) {
         self.chiudi = chiudi
@@ -387,7 +392,10 @@ struct AppAperta: View {
             Task { await mandaVoce() }
         }
         .onChange(of: dettatura.testo) { _, nuovo in if sente { detto = nuovo } }
+        .onAppear { registraTorna() }
+        .onChange(of: dietro) { registraTorna() }
         .onDisappear {
+            AppAperta.torna = nil
             dettatura.ferma()
             // 13 dic (debug): chiusa (o cambiata sezione) entro 0,8 s dall'ultimo tocco, l'ultima modifica si perdeva: si salva qui,
             // in un compito che non muore con la pagina
@@ -415,6 +423,10 @@ struct AppAperta: View {
                 }
             }
         }
+    }
+
+    private func registraTorna() {
+        AppAperta.torna = dietro ? nil : { Suoni.tocco(); dettatura.ferma(); chiudi() }
     }
 
     /// Il registro di AVVIA nella pagina del programma (`JARVIS_LOG` della pagina).
