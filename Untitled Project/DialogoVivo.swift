@@ -458,17 +458,19 @@ nonisolated enum FineFrase {
         // sentito dire «Come non detto» in mezzo a un discorso): solo se il ripensamento è proprio un «lascia stare» (non «anzi non
         // lo so, dimmi tu») e prima c'era un comando («apri la posta, anzi lascia stare») o niente («no no, lascia stare»); un
         // discorso («ti volevo dire… anzi no, lascia perdere») va intero al cervello
+        let comandiBrevi: Set<String> = ["play", "pausa", "chiudi", "apri"]
+        let riempitivi: Set<String> = ["jarvis", "ok", "okay", "allora", "eh", "ehi", "senti", "si", "no", "aspetta", "scusa", "cioe",
+                                       "dai", "ma", "e", "beh", "vabbe", "anzi"]
+        let primoPrima = p[..<inizio].first(where: { !riempitivi.contains($0) })
+        let comandoPrima = primoPrima.map { verbiComposti.contains($0) || comandiBrevi.contains($0) } ?? false
         let contorno: Set<String> = ["no", "jarvis", "sir", "dai", "ok", "okay", "grazie", "allora", "e"]
         var nudo = r[...]
         while let w = nudo.first, contorno.contains(w) { nudo = nudo.dropFirst() }
         while let w = nudo.last, contorno.contains(w) { nudo = nudo.dropLast() }
-        if annulli.contains(nudo.joined(separator: " ")) {
-            let riempitivi: Set<String> = ["jarvis", "ok", "okay", "allora", "eh", "ehi", "senti", "si", "no", "aspetta", "scusa", "cioe",
-                                           "dai", "ma", "e", "beh", "vabbe", "anzi"]
-            guard let primo = p[..<inizio].first(where: { !riempitivi.contains($0) }) else { return "" }
-            return verbiComposti.contains(primo) || ["play", "pausa"].contains(primo) ? "" : testo
-        }
-        if verbiComposti.contains(r[0]) || ["play", "pausa", "chiudi", "apri"].contains(r[0]) { return resto.map { $0.detta }.joined(separator: " ") }
+        if annulli.contains(nudo.joined(separator: " ")) { return primoPrima == nil || comandoPrima ? "" : testo }
+        if verbiComposti.contains(r[0]) || comandiBrevi.contains(r[0]) { return resto.map { $0.detta }.joined(separator: " ") }
+        // nessun comando né prima né dopo il ripensamento («perfetto, la faremo, cioè no, non è che…»): è un discorso, intero al cervello
+        if !comandoPrima { return testo }
         // il valore nuovo col verbo di prima: «metti Sfera, anzi i Daft Punk» → «metti i Daft Punk»
         guard let primo = p.first, verbiComposti.contains(primo) else { return resto.map { $0.detta }.joined(separator: " ") }
         // il verbo con le parole fisse che lo seguono («metti in lista», «aggiungi alla spesa» restano col valore nuovo)

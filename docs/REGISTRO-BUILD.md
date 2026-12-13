@@ -3786,8 +3786,10 @@ Dentro (tutto sopra la 44, sullo stesso ramo `claude/build-23`):
   sai, prima guardi la memoria, varia l'argomento quando ti chiede domande, se ti insegna resti su quello. Nota: per il riavvio della
   sessione alle 17:45 era stata pubblicata anche la 341 (commit 861d5b8, senza l'ultima frase), due minuti prima: due prove generali.
 - **15.0 (16)**: 1) il ripensamento «niente da fare» (risposta «Come non detto», «Lasciamo stare»…) solo se dopo «anzi / no aspetta…»
-  c'è proprio un «lascia stare / niente / non importa» e prima c'era un comando o niente; ogni discorso va al cervello (provate 10 frasi
-  sul mockup: «apri la posta, anzi lascia stare» annulla; «ti volevo dire una cosa, anzi niente» va a JARVIS). Le frasi «Come non detto»
+  c'è proprio un «lascia stare / niente / non importa» e prima c'era un comando o niente; se non c'è un comando né prima né dopo il
+  ripensamento è un discorso e la frase va intera al cervello (provate 15 frasi sul mockup, tutte giuste: «apri la posta, anzi lascia
+  stare» annulla; «metti Sfera, anzi i Daft Punk» corregge; «perfetto, la faremo, cioè no, non è che…» e «ti volevo dire una cosa, anzi
+  niente» vanno intere a JARVIS). Il primo carico (cbcd0b1) aveva ancora un caso sbagliato: Compila annullato in coda, zero minuti. Le frasi «Come non detto»
   restano (il signore). 2) issue 42: ogni notifica in cui JARVIS dice qualcosa (maggiordomo, iniziative, promemoria, build, GitHub),
   toccata, si scrive in chat, si dice e poi il microfono si apre da solo (come il diario); il cervello la vede come sua battuta. Anche al
   polso: la notifica toccata sull'orologio la dice e ascolta (se l'app parte da chiusa, a fine avvio). Restano mute solo gli avvisi già
