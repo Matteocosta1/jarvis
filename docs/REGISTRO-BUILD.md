@@ -3875,4 +3875,8 @@ Dentro (tutto sopra la 44, sullo stesso ramo `claude/build-23`):
 - **Provato** (porting in Python delle regole, `/home/claude/prove-voce`): 28 frasi «apri…» col Workshop davanti, 10 da fuori, 26 frasi delle
   azioni (crea, stanotte, ora, idee, apri): tutte come previsto.
 - Mockup invariato: le frasi a voce del Workshop il mockup non le simula. Crediti API: 0 $.
+- **15.0 (16): commit eb65379, Compila run 49168104247 VERDE (0 errori, 0 warning), 30 minuti (gratis: repository pubblico, `billable {}`).**
+- Da provare sul telefono: col Workshop aperto «Jarvis, apri Mostra» (si apre, «Ecco Mostra, Sir»), «Jarvis, apri il sito» (con un sito
+  solo lo apre), «Jarvis, torna» (all'elenco), «Jarvis, apri il meteo» (il Meteo, non un progetto); da fuori «Jarvis, apri il workshop» e
+  «Jarvis, chiudi il workshop» (subito, senza attesa del cervello); al polso «apri il workshop».
 
