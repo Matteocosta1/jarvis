@@ -285,8 +285,18 @@ final class Cuore: NSObject, ObservableObject {
 extension Cuore: UNUserNotificationCenterDelegate {
     nonisolated func userNotificationCenter(_ center: UNUserNotificationCenter, didReceive response: UNNotificationResponse) async {
         let azione = response.actionIdentifier
-        let categoria = response.notification.request.content.categoryIdentifier
-        guard categoria == "ALLARME_CUORE", azione == "ANNULLA" || azione == UNNotificationDefaultActionIdentifier else { return }
+        let contenuto = response.notification.request.content
+        let categoria = contenuto.categoryIdentifier
+        guard categoria == "ALLARME_CUORE" else {
+            // 15.0 (16) · issue 42: una notifica di JARVIS (dall'iPhone) toccata al polso: JARVIS la dice e ascolta la risposta.
+            // Gli altri tipi restano all'iPhone: l'app pronta, la pioggia, il briefing, gli avvisi già visti, Bea
+            let tipo = contenuto.userInfo["jarvis_azione"] as? String
+            guard azione == UNNotificationDefaultActionIdentifier, tipo == nil || tipo == "leggi" || tipo == "diario" else { return }
+            let testo = contenuto.userInfo["jarvis_testo"] as? String ?? contenuto.body
+            await MainActor.run { JarvisOrologio.notificaToccata(testo) }
+            return
+        }
+        guard azione == "ANNULLA" || azione == UNNotificationDefaultActionIdentifier else { return }
         await MainActor.run {
             // toccare la notifica apre JARVIS sul conto alla rovescia; il tasto ANNULLA annulla subito
             if azione == "ANNULLA" { Cuore.condiviso.annulla() }

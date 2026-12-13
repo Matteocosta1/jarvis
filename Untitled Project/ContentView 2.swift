@@ -790,7 +790,7 @@ struct ContentView: View {
         case .briefing:
             Task { await jarvis.invia("Buongiorno Jarvis, il briefing per favore.") }
         case .leggi(let testo):
-            jarvis.leggi(testo)
+            jarvis.leggiEAscolta(testo)          // 15.0 (16) · issue 42: la ripete e ascolta la risposta
         case .diario(let domanda):
             jarvis.chiediDiario(domanda)
         case .guarda:

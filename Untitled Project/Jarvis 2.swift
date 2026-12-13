@@ -2188,6 +2188,14 @@ final class Jarvis: NSObject, ObservableObject {
         leggi(domanda)
     }
 
+    /// 15.0 (16) · issue 42 (il signore, 13 dic: «clicco sulla notifica, si apre l'applicazione, lui a voce mi ripete la notifica e
+    /// interagiamo»): la notifica toccata si scrive in chat e si dice, poi il microfono si apre da solo, come la domanda del diario.
+    /// La risposta va al cervello, che la notifica la vede come sua battuta di prima.
+    func leggiEAscolta(_ testo: String) {
+        ascoltaDopo = true
+        leggi(testo)
+    }
+
     /// Una notifica di JARVIS (briefing, avviso) da mettere in chat e dire ad alta voce, senza passare dal cervello.
     func leggi(_ testo: String) {
         // 13 nov (prova dei tre punti): una notifica toccata ad app chiusa arriva mentre suona la sequenza d'avvio. Come la risposta del

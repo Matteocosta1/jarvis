@@ -89,6 +89,8 @@ final class Notifiche: NSObject, UIApplicationDelegate, UNUserNotificationCenter
                 OfficinaApp.condivisa.daAprire = idApp.isEmpty ? nil : idApp
                 Comandi.condiviso.richiesta = .app
             case "avviso": break                                            // un avviso dell'app aperta (es. «Luogo salvato»): già visto, niente da leggere
+            // 15.0 (16) · issue 42: tutto quello che JARVIS dice in una notifica (il maggiordomo, le iniziative, promemoria, build…):
+            // toccata, la ripete a voce e ascolta la risposta
             default: Comandi.condiviso.richiesta = .leggi(testo)
             }
         }

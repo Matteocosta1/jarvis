@@ -590,7 +590,7 @@ async function buildFinita(prova = false) {
   const n = String(c.head_commit?.message ?? "").match(/\b\d+\.\d+ \((\d+)\)/)?.[1];
   const verde = c.conclusion === "success";
   const testo = `Sir, il controllo ${n ? `della ${n}` : "di compilazione"} è ${verde ? "verde: può fare Archive" : "rosso"}.`;
-  const e = await mandaATutti("JARVIS · Build", testo, "avviso");
+  const e = await mandaATutti("JARVIS · Build", testo, "leggi");
   // chi aveva chiesto «avvisami quando finisce il controllo» è già servito: una notifica sola, e il cervello lo trova nel contesto
   if (!prova) await db.from("jarvis_attese").update({ avvisato: new Date().toISOString(), esito: `il controllo di jarvis su ${RAMO_XCODE_JARVIS} è ${verde ? "verde" : "rosso"}` })
     .eq("tipo", "controllo").is("avvisato", null).ilike("repo", REPO_JARVIS).eq("ramo", RAMO_XCODE_JARVIS);
@@ -661,7 +661,7 @@ Deno.serve(async (req) => {
   if (corpo.prova_voce === true) {                                                   // 7 dic, pezzo A1: la notifica di prova con la voce (solo a mano)
     const testo = "Sir, prova della voce: mi sente?";
     const voce = await voceNotifica(testo);
-    return json({ ...(await mandaATutti("JARVIS", testo, "avviso", voce ?? "")), voce: !!voce });
+    return json({ ...(await mandaATutti("JARVIS", testo, "leggi", voce ?? "")), voce: !!voce });
   }
   if (corpo.maggiordomo === true) {                                                  // 7 dic, B pezzo 3: il giro del maggiordomo (10, 15, 19 di Roma)
     if (daCron && !corpo.forza && ![10, 15, 19].includes(oraRoma())) return json({ saltato: true, ora_roma: oraRoma() });
@@ -673,7 +673,8 @@ Deno.serve(async (req) => {
       });
       const d: any = await r.json().catch(() => ({}));
       if (!d.manda || typeof d.testo !== "string") return json({ inviata: false, motivo: d.motivo ?? d.errore ?? `cervello ${r.status}` });
-      return json({ ...(await mandaATutti("JARVIS", d.testo, "avviso")), testo: d.testo });
+      // 13 dic · issue 42: «leggi», non «avviso»: toccata, JARVIS la ripete e ascolta la risposta (alle 15 si apriva e basta)
+      return json({ ...(await mandaATutti("JARVIS", d.testo, "leggi")), testo: d.testo });
     } catch (e) { return json({ inviata: false, errore: (e as Error).message }); }
   }
   if (corpo.build === true) {                                                        // 7 dic, B pezzo 2: la build finita, detta da solo

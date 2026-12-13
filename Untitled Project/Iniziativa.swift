@@ -671,7 +671,8 @@ final class Iniziativa {
             // già pronta da prima); dopo, quella dell'iPhone
             c.sound = await AvvisiVoce.suono(per: a.testo, rete: Date().timeIntervalSince(inizio) < 12)
             c.interruptionLevel = a.urgente ? .timeSensitive : .active
-            c.userInfo = ["jarvis_azione": "avviso"]                    // toccata: si apre JARVIS, che non la ripete
+            // 15.0 (16) · issue 42: toccata, JARVIS la ripete a voce e ascolta la risposta (prima «avviso»: si apriva e basta)
+            c.userInfo = ["jarvis_azione": "leggi"]
             let scatto = UNTimeIntervalNotificationTrigger(timeInterval: max(a.quando.timeIntervalSinceNow, 1), repeats: false)
             guard (try? await centro.add(UNNotificationRequest(identifier: a.id, content: c, trigger: scatto))) != nil else { continue }
             AvvisiVoce.segna(a.id, a.quando)

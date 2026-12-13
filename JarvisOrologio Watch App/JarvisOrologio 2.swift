@@ -92,6 +92,7 @@ final class JarvisOrologio: NSObject, ObservableObject {
     private var inizioAscolto = Date()
     private var automatico = false                    // ascolto partito da solo (fine avvio, dopo una risposta): se tace, si chiude in silenzio
     private var riascolta = false                     // detta la risposta, riascolta da solo
+    private var ascoltaDopoNotifica = false           // 15.0 (16) · issue 42: detta la notifica toccata, ascolta la risposta
     /// La domanda che il signore ha interrotto (toccando o parlando mentre JARVIS pensava o parlava, anche solo per «muto»):
     /// la prossima frase detta a voce la completa, come sull'iPhone (22 ott, chiesto dal signore).
     private var daUnire: String?
@@ -270,6 +271,7 @@ final class JarvisOrologio: NSObject, ObservableObject {
         if let ultima = storia.last, ultima["role"] == "assistant" { risposta = ultima["content"] ?? "" }
         if storia.count >= 2, let d = storia[storia.count - 2]["content"], storia[storia.count - 2]["role"] == "user" { domanda = d }
         SuoniOrologio.jarvis = self                  // decisione 37: i suoni del polso sanno quando l'audio è di JARVIS
+        JarvisOrologio.corrente = self               // 15.0 (16) · issue 42: la notifica toccata lo trova qui
         // Decisione 38b (24 ott), come sull'iPhone (Jarvis 2.swift, `audioInterrotto`): una telefonata, Siri, un allarme si
         // prendono l'audio. Prima al polso nessuno lo sentiva: il lettore si fermava senza dire «finito» e JARVIS restava
         // «parlo» per sempre (fino a un tocco), oppure l'ascolto restava aperto su un microfono muto.
@@ -665,6 +667,13 @@ final class JarvisOrologio: NSObject, ObservableObject {
     func ascoltaDopoAvvio() {
         avvioFinito = true
         toccoDuranteAvvio = false
+        // 15.0 (16) · issue 42: aperta toccando una notifica di JARVIS: finito l'avvio la dice e ascolta la risposta
+        if let n = JarvisOrologio.notificaDaDire {
+            JarvisOrologio.notificaDaDire = nil
+            ascoltoDaAvvio = false
+            diciNotifica(n)
+            return
+        }
         if ascoltoDaAvvio {                                 // 13 nov: toccato durante l'avvio (reattore o complicazione): ascolta adesso
             ascoltoDaAvvio = false
             Task { await self.ascolta() }
@@ -674,6 +683,35 @@ final class JarvisOrologio: NSObject, ObservableObject {
     }
     /// 13 nov: il signore ha toccato il reattore (o la complicazione) durante la sequenza d'avvio: a sequenza finita ascolta.
     private(set) var ascoltoDaAvvio = false
+
+    // MARK: 15.0 (16) · issue 42: la notifica di JARVIS toccata al polso
+    // Il signore (13 dic): «quando mi fa una notifica e mi dice qualcosa, io devo poter cliccare sulla notifica e lui si apre
+    // l'applicazione e a voce mi ripete la notifica e interagiamo». Come sull'iPhone: il maggiordomo, le iniziative, il diario.
+
+    /// Il JARVIS dell'orologio (uno solo). Se la notifica arriva prima che l'app l'abbia creato o durante l'avvio, aspetta in
+    /// `notificaDaDire` e si dice a fine avvio.
+    static weak var corrente: JarvisOrologio?
+    static var notificaDaDire: String?
+
+    static func notificaToccata(_ testo: String) {
+        let t = testo.trimmingCharacters(in: .whitespacesAndNewlines)
+        guard !t.isEmpty else { return }
+        if let j = corrente, j.avvioFinito { j.diciNotifica(t) } else { notificaDaDire = t }
+    }
+
+    /// Nella cronologia come sua battuta (il cervello capisce a cosa risponde, come col congedo), detta, poi l'ascolto.
+    private func diciNotifica(_ testo: String) {
+        if fase != .attesa { ferma() }                // stava ascoltando, pensando o parlando: il tocco sulla notifica vince
+        let pulito = TagVoce.togli(testo).trimmingCharacters(in: .whitespacesAndNewlines)
+        if let ultima = storia.last, ultima["role"] == "assistant", let prima = ultima["content"] {
+            storia[storia.count - 1] = JarvisOrologio.battuta("assistant", prima + " " + pulito)
+        } else {
+            storia.append(JarvisOrologio.battuta("assistant", pulito))
+        }
+        risposta = pulito
+        parla(testo)
+        ascoltaDopoNotifica = true                    // dopo `parla`, che zittisce (e azzera il segno)
+    }
     /// 14 nov: il reattore toccato durante l'avvio (lui ha fretta): la voce dell'avvio sfuma. La complicazione no.
     private(set) var toccoDuranteAvvio = false
 
@@ -2154,6 +2192,7 @@ final class JarvisOrologio: NSObject, ObservableObject {
     }
 
     private func zittisci() {
+        ascoltaDopoNotifica = false                  // 15.0 (16): un'altra voce o un'interruzione: niente ascolto da solo
         turnoVoce += 1
         lettoreCoda?.cancel()
         lettoreCoda = nil
@@ -2186,6 +2225,14 @@ final class JarvisOrologio: NSObject, ObservableObject {
             Task {
                 try? await Task.sleep(for: .milliseconds(250))     // la coda della voce non entra nel microfono
                 if fase == .attesa { await ascolta(limiteInizio: Dialogo.silenzioDopoAspetta, aspetta: .miDica) }
+            }
+            return
+        }
+        if ascoltaDopoNotifica {                       // 15.0 (16) · issue 42: detta la notifica, ascolta la risposta
+            ascoltaDopoNotifica = false
+            Task {
+                try? await Task.sleep(for: .milliseconds(250))     // la coda della voce non entra nel microfono
+                if fase == .attesa { await ascolta() }
             }
             return
         }

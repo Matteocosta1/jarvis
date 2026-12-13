@@ -3772,3 +3772,23 @@ Dentro (tutto sopra la 44, sullo stesso ramo `claude/build-23`):
   senza spesa, azione sbagliata → 400 in JSON. Crediti API: 0 $.
 - **15.0 (15): commit 18d5993, Compila run 49101012189 VERDE (0 errori, 0 warning), 14 minuti, gratis (repository pubblico). Da caricare:
   Pull, Archive, TestFlight.** Da provare sul telefono: scanner vero, Excel con «Condividi», promemoria ad app chiusa, internet.
+
+## 13 dic, 17:12–18:10 · ANALISI DEL DIALOGO 15:01–16:36 e 15.0 (16) · cervello 342 · jarvis-briefing (il signore: «massima competenza»)
+- Analisi (52 scambi, ~4,2 $ di Sonnet: 3,05 risposte + 1,16 risposte anticipate buttate): dialogo buono, 4 errori. 1) issue 43 creata
+  davvero alle 16:28, al turno dopo JARVIS «confessa» di non averla fatta e apre la 44 doppione (le azioni GitHub non erano nel registro);
+  2) «Come non detto» alle 16:29 in mezzo a un discorso (regola dell'app sul ripensamento); 3) domanda già in memoria (parte dalla lettera,
+  dal 1° dic) e 3 domande su 6 sui graffiti dopo «non solo graffiti»; 4) lezione «senza accenderla» (da tenere d'occhio). Issue 42: la
+  notifica delle 15:00 era il giro del maggiordomo, mandata come «avviso»: toccata, l'app si apriva e basta. Issue 44: il signore la lascia,
+  ci pensa lui insegnandogli.
+- **Cervello 342** (commit c9357b9, sha256 6637eba5…3d8e, prova generale superata; da tornare indietro: **340**, commit 6718de6):
+  azioni GitHub che cambiano qualcosa (issue crea/chiudi/commenta, scrivi, porta) nel registro, col numero/esito visibile al turno dopo;
+  strumento `memoria_cerca` (la memoria per argomento); la regola delle domande riscritta (una entra, una esce): chiedi solo quello che non
+  sai, prima guardi la memoria, varia l'argomento quando ti chiede domande, se ti insegna resti su quello. Nota: per il riavvio della
+  sessione alle 17:45 era stata pubblicata anche la 341 (commit 861d5b8, senza l'ultima frase), due minuti prima: due prove generali.
+- **15.0 (16)**: 1) il ripensamento «niente da fare» (risposta «Come non detto», «Lasciamo stare»…) solo se dopo «anzi / no aspetta…»
+  c'è proprio un «lascia stare / niente / non importa» e prima c'era un comando o niente; ogni discorso va al cervello (provate 10 frasi
+  sul mockup: «apri la posta, anzi lascia stare» annulla; «ti volevo dire una cosa, anzi niente» va a JARVIS). Le frasi «Come non detto»
+  restano (il signore). 2) issue 42: ogni notifica in cui JARVIS dice qualcosa (maggiordomo, iniziative, promemoria, build, GitHub),
+  toccata, si scrive in chat, si dice e poi il microfono si apre da solo (come il diario); il cervello la vede come sua battuta. Anche al
+  polso: la notifica toccata sull'orologio la dice e ascolta (se l'app parte da chiusa, a fine avvio). Restano mute solo gli avvisi già
+  visti dentro l'app («Luogo salvato»). `jarvis-briefing`: maggiordomo, build e prova voce mandati come «leggi» (prima «avviso»).

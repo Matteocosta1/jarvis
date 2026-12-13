@@ -424,6 +424,10 @@ nonisolated enum FineFrase {
     /// 12.0 (12) · B3, cambiare idea mentre parla: vale l'ultima intenzione. «Metti Sfera… no anzi, metti i Daft Punk» →
     /// «metti i Daft Punk»; «aggiungi il latte, anzi la panna» → «aggiungi la panna»; «apri la posta, anzi lascia stare» → ""
     /// (niente da fare). Senza ripensamenti, la frase com'è. Serve ai comandi che l'app fa da sola: al cervello va la frase intera.
+    /// 15.0 (16): i ripensamenti che vogliono dire «niente da fare» (dopo «anzi», «no aspetta»…).
+    static let annulli: Set<String> = ["lascia stare", "lascia perdere", "lasciamo stare", "lasciamo perdere", "lascia", "lasciamo",
+                                       "niente", "nulla", "non importa", "non fa niente", "niente niente", "lascia stare niente"]
+
     static func ultimaIntenzione(_ testo: String) -> String {
         // le parole com'erano dette (per tenere maiuscole e accenti dei valori) e piegate per i confronti
         var parole: [(detta: String, piegata: String)] = []
@@ -436,12 +440,13 @@ nonisolated enum FineFrase {
         let p = parole.map { $0.piegata }
         // l'ultimo ripensamento: «anzi», «no anzi», «o meglio», «no aspetta», «cioè no», «scusa no», «ripensandoci», «no»+comando
         var taglio: Int?
+        var inizio = 0                       // dove comincia l'ultimo ripensamento (quello che c'è prima decide se era un comando)
         var i = 0
         while i < p.count {
             let due = i + 1 < p.count ? p[i] + " " + p[i + 1] : ""
-            if ["no anzi", "o meglio", "no aspetta", "cioe no", "scusa no", "no scusa", "no no"].contains(due) { taglio = i + 2; i += 2; continue }
-            if p[i] == "anzi" || p[i] == "ripensandoci" { taglio = i + 1 }
-            else if p[i] == "no", i > 0, i + 1 < p.count, verbiComposti.contains(p[i + 1]) { taglio = i + 1 }
+            if ["no anzi", "o meglio", "no aspetta", "cioe no", "scusa no", "no scusa", "no no"].contains(due) { taglio = i + 2; inizio = i; i += 2; continue }
+            if p[i] == "anzi" || p[i] == "ripensandoci" { taglio = i + 1; inizio = i }
+            else if p[i] == "no", i > 0, i + 1 < p.count, verbiComposti.contains(p[i + 1]) { taglio = i + 1; inizio = i }
             i += 1
         }
         guard let t = taglio, t > 0 else { return testo }
@@ -449,8 +454,20 @@ nonisolated enum FineFrase {
         let r = resto.map { $0.piegata }
         // «…anzi» in fondo («non è male, anzi»): non è un ripensamento
         if r.isEmpty { return testo }
-        // «lascia stare», «niente», «lascia perdere», «non importa»: non fa niente
-        if ["niente", "nulla", "lascia", "lasciamo", "non"].contains(r[0]) { return "" }
+        // «lascia stare», «niente», «lascia perdere», «non importa»: non fa niente. 15.0 (16) (13 dic, il signore alle 16:29 si è
+        // sentito dire «Come non detto» in mezzo a un discorso): solo se il ripensamento è proprio un «lascia stare» (non «anzi non
+        // lo so, dimmi tu») e prima c'era un comando («apri la posta, anzi lascia stare») o niente («no no, lascia stare»); un
+        // discorso («ti volevo dire… anzi no, lascia perdere») va intero al cervello
+        let contorno: Set<String> = ["no", "jarvis", "sir", "dai", "ok", "okay", "grazie", "allora", "e"]
+        var nudo = r[...]
+        while let w = nudo.first, contorno.contains(w) { nudo = nudo.dropFirst() }
+        while let w = nudo.last, contorno.contains(w) { nudo = nudo.dropLast() }
+        if annulli.contains(nudo.joined(separator: " ")) {
+            let riempitivi: Set<String> = ["jarvis", "ok", "okay", "allora", "eh", "ehi", "senti", "si", "no", "aspetta", "scusa", "cioe",
+                                           "dai", "ma", "e", "beh", "vabbe", "anzi"]
+            guard let primo = p[..<inizio].first(where: { !riempitivi.contains($0) }) else { return "" }
+            return verbiComposti.contains(primo) || ["play", "pausa"].contains(primo) ? "" : testo
+        }
         if verbiComposti.contains(r[0]) || ["play", "pausa", "chiudi", "apri"].contains(r[0]) { return resto.map { $0.detta }.joined(separator: " ") }
         // il valore nuovo col verbo di prima: «metti Sfera, anzi i Daft Punk» → «metti i Daft Punk»
         guard let primo = p.first, verbiComposti.contains(primo) else { return resto.map { $0.detta }.joined(separator: " ") }
