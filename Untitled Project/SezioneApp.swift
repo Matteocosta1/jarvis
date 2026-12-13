@@ -161,7 +161,10 @@ final class OfficinaApp: ObservableObject {
         }
         let costo = (o["costo"] as? NSNumber)?.doubleValue ?? 0
         segnaSpesa(costo)
-        guard let d = o["automazione"] as? [String: Any] else { return (nil, "", "", costo, nil, o["frase"] as? String) }
+        // 13 dic (debug): un errore della funzione (il modello che non risponde) si dice col motivo, non «Non raggiungo il workshop»
+        guard let d = o["automazione"] as? [String: Any] else {
+            return (nil, "", "", costo, nil, o["frase"] as? String ?? (o["errore"] as? String).map { "Non ci sono riuscito, Sir: \($0)." })
+        }
         let a = AutomazioneApp(d)
         automazioni.removeAll { $0.id == a.id }
         automazioni.insert(a, at: 0)

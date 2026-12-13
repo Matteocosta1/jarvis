@@ -197,7 +197,9 @@ MARK XV (sezione App) e la pagina «JARVIS App» (`/home/claude/app-mock`, pagin
   della cartella dell'Archivio (prima riga del programma `# CARTELLA: …`, se no `programmi/<id>`), lo fa girare in `archivio/`, rimette i
   file nuovi o cambiati e manda il registro; poi la richiesta si cancella (`[skip ci]`). Tabella `jarvis_avvii`. Provato: ~30 s di attesa
   su GitHub, poi il programma; 1 minuto a avvio.
-- **Da fare (13 dic, il signore: «lo faremo, per ora basta così»):** (a) **strada 1**, mockup pronto in MARK XV e «JARVIS Workshop»
+- **Strumenti nelle app (15.0 (15), 13 dic, il signore: «prepara»):** window.JARVIS (`PonteApp.swift`): scansiona, excel, web, promemoria,
+  gratis; le regole dell'officina li insegnano alle APP nuove (non a siti e portfolio). Dettagli nel registro.
+- **Da fare (13 dic, il signore: «lo faremo, per ora basta così»):** (a) ~~strada 1~~ fatta nella 15.0 (15); mockup in MARK XV e «JARVIS Workshop»
   (13 dic): `window.JARVIS` nelle app con `scansiona()` (scanner a schermo pieno con la X nel cerchio, solo iPhone), `excel(nome, colonne, righe)`
   (file .xlsx vero, € col punto delle migliaia e riga Totale; nell'iPhone «Condividi» di iOS), `web(url)` (lettura tramite `jarvis-app`),
   `promemoria(testo, quando)` (notifica di iOS anche ad app chiusa). App d'esempio: Dispensa, Lavori (EXCEL), Inventario PC (seriali).

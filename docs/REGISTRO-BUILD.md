@@ -3742,3 +3742,29 @@ Dentro (tutto sopra la 44, sullo stesso ramo `claude/build-23`):
 - Mockup: «JARVIS Workshop» (prima «JARVIS App») e MARK XV (anche la riga dell'icona: WORKSHOP; nel MARK XV la testata cercava ICONE.Workshop:
   aggiunta, se no scriveva «undefined»). Provati in Chromium a 393 e 1280 (e la riga a 375): nessun errore, niente fuori dai bordi.
 - **15.0 (14) definitiva (debug + Workshop): commit 54e8419, Compila run 49079244642 VERDE (0 errori, 0 warning), 10 minuti, gratis. Crediti API oggi: 0 $. Questa è la 15.0 (14) da caricare: Pull, Archive, TestFlight.**
+
+## 13 dic, 11:43 · 15.0 (15) · WORKSHOP: GLI STRUMENTI DI JARVIS NELLE APP (strada 1) + SECONDO DEBUG (il signore: «prepara e fai di nuovo un debug di tutto workshop… massima competenza»)
+- **Strada 1** (mockup approvato a voce, 11:43 «prepara»), uguale al mockup MARK XV / «JARVIS Workshop». Le app chiamano window.JARVIS (messo
+  da JARVIS in testa a ogni pagina; `PonteApp.swift`, ponte «jarvisPonte»), gratis tutti e quattro (niente Claude, niente server):
+  - `scansiona()` → lo scanner a schermo pieno (titolo SCANSIONA, X nel cerchio, mirino ad angoli, «INQUADRI IL CODICE» → «LETTO · …», poi
+    0,65 s e torna all'app col codice); legge codici a barre e QR, anche i seriali (Code 39/93, ITF, Data Matrix, PDF417). Solo iPhone: sul
+    Mac lo dice nel riquadro. Se la sezione va dietro, la fotocamera si ferma;
+  - `excel(nome, colonne, righe)` → un .xlsx vero (intestazione in grassetto, € col punto delle migliaia, riga Totale con SOMMA) e «Condividi»
+    di iOS (Salva in File, Mail, WhatsApp…);
+  - `web(url)` → il testo della pagina letto dall'iPhone (15 s, 2 MB); la pagina da sola resta senza rete;
+  - `promemoria(testo, quando)` → la notifica di JARVIS all'ora data, anche ad app chiusa; toccata riapre l'app (come «Pronta»). Lo stesso
+    promemoria non si doppia; al massimo 30 in attesa (iOS ne tiene 64 in tutto).
+  - Officina (`jarvis-app`, regole delle APP): le app nuove e le modifiche conoscono gli strumenti (circa 250 token in più a costruzione o
+    modifica, ~0,0005 $ con Sonnet). Siti e portfolio no: vanno online, dove JARVIS non c'è.
+- **Secondo debug, trovati e corretti** (iPhone, funzione, mockup):
+  1. dati di un'app oltre 512.000 caratteri: la modifica si perdeva in silenzio; ora JARVIS lo dice (una volta) e la modifica resta nella pagina;
+  2. tre salvataggi andati a vuoto (rete giù): in silenzio; ora «Non raggiungo il workshop, Sir: l'ultima modifica non è ancora salvata»;
+  3. la misura dei dati contata diversamente da app e funzione (caratteri contro unità JSON): ora la stessa;
+  4. un errore non previsto della funzione (modello o GitHub che non rispondono) tornava non-JSON e l'app diceva «Non raggiungo il
+     workshop» anche col workshop acceso: ora torna il motivo, e la creazione di un'automazione lo dice;
+  5. un messaggio della pagina che non è l'oggetto dei dati provava a salvarsi (e con il punto 2 avrebbe dato un avviso falso): ora no;
+  6. mockup, Excel: dopo la colonna Z le colonne venivano «[», «\»; i sì/no scritti «true/false»; un carattere di controllo rendeva il file
+     illeggibile; ora come l'app (provato con 30 colonne: AD, «sì», Totale =SUM);
+  7. mockup, la X dello scanner era 44 a vista: ora 24 come le altre sezioni con fotocamera (TondoX).
+- Mockup: «JARVIS Workshop» e MARK XV provati a 393 e 1280 (scanner, X, promemoria fra 1 min con la notifica che riapre la Dispensa, Excel
+  Dispensa e Lavori, seriale nell'Inventario, le 5 frasi delle automazioni): nessun errore.

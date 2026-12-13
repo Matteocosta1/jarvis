@@ -434,11 +434,17 @@ struct VistaScanner: View {
 /// La fotocamera che legge i codici a barre (VisionKit): al primo codice riconosciuto chiama `trovato`.
 struct LettoreCodici: UIViewControllerRepresentable {
     let attivo: Bool
+    /// I codici che legge: quelli dei prodotti (Scanner, come sempre); 15.0 (15) lo SCANSIONA delle app del Workshop anche i seriali
+    /// (Code 39, Code 93, ITF, Data Matrix, PDF417).
+    var simbologie: [VNBarcodeSymbology] = LettoreCodici.prodotti
     let trovato: (String) -> Void
+
+    static let prodotti: [VNBarcodeSymbology] = [.ean13, .ean8, .upce, .code128, .qr]
+    static let tutte: [VNBarcodeSymbology] = prodotti + [.code39, .code93, .itf14, .i2of5, .dataMatrix, .pdf417]
 
     func makeUIViewController(context: Context) -> DataScannerViewController {
         let vc = DataScannerViewController(
-            recognizedDataTypes: [.barcode(symbologies: [.ean13, .ean8, .upce, .code128, .qr])],
+            recognizedDataTypes: [.barcode(symbologies: simbologie)],
             qualityLevel: .balanced, recognizesMultipleItems: false,
             isHighFrameRateTrackingEnabled: false, isPinchToZoomEnabled: true, isGuidanceEnabled: false, isHighlightingEnabled: true)
         vc.delegate = context.coordinator

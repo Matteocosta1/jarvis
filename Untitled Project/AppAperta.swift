@@ -9,6 +9,7 @@ import WebKit
 // VERSIONI · PUBBLICA · CODICE; ognuno apre il foglio dal basso col velo (`.giu`, `.velo-a`).
 // La pagina gira in una WKWebView chiusa: niente rete (Content-Security-Policy, solo immagini), niente salvataggi del browser; i dati
 // entrano come window.JARVIS_DATI e tornano con parent.postMessage({ app, dati }) → il ponte «jarvisApp» → la funzione jarvis-app.
+// 15.0 (15) (strada 1): window.JARVIS (scansiona, excel, web, promemoria) → il ponte «jarvisPonte» → PonteApp.swift.
 
 /// 15.0 (13) · un avvio di un programma su GitHub (jarvis_avvii): coda → corsa → fatto o errore, il registro, i minuti.
 nonisolated struct AvvioApp: Equatable {
@@ -128,6 +129,9 @@ struct PaginaApp: UIViewRepresentable {
     /// 15.0 (13): uno script da far girare nella pagina quando cambia `jsGiro` (il registro di AVVIA), anche a pagina appena caricata.
     var js = ""
     var jsGiro = 0
+    /// 15.0 (15): l'app (i promemoria riaprono questa) e lo scanner a schermo pieno, che apre AppAperta.
+    var idApp = ""
+    var suScanner: (@escaping (String?) -> Void) -> Void = { $0(nil) }
     let suDati: (String) -> Void
 
     func makeCoordinator() -> Coordinatore { Coordinatore(suDati: suDati) }
@@ -136,6 +140,7 @@ struct PaginaApp: UIViewRepresentable {
         let conf = WKWebViewConfiguration()
         conf.websiteDataStore = .nonPersistent()                     // niente localStorage né cookie che restano
         conf.userContentController.add(PonteApp(context.coordinator), name: "jarvisApp")
+        conf.userContentController.add(PonteApp(context.coordinator, strumenti: true), name: "jarvisPonte")
         let w = WKWebView(frame: .zero, configuration: conf)
         w.isOpaque = false
         w.backgroundColor = UIColor(red: 3 / 255, green: 8 / 255, blue: 12 / 255, alpha: 1)
@@ -144,6 +149,8 @@ struct PaginaApp: UIViewRepresentable {
         context.coordinator.giro = giro
         context.coordinator.js = js
         context.coordinator.jsGiro = jsGiro
+        context.coordinator.idApp = idApp
+        context.coordinator.suScanner = suScanner
         w.loadHTMLString(html, baseURL: nil)
         return w
     }
@@ -151,6 +158,8 @@ struct PaginaApp: UIViewRepresentable {
     func updateUIView(_ w: WKWebView, context: Context) {
         let c = context.coordinator
         c.suDati = suDati
+        c.suScanner = suScanner
+        c.idApp = idApp
         c.js = js
         if c.giro != giro {
             c.giro = giro
@@ -164,6 +173,7 @@ struct PaginaApp: UIViewRepresentable {
 
     static func dismantleUIView(_ w: WKWebView, coordinator: Coordinatore) {
         w.configuration.userContentController.removeScriptMessageHandler(forName: "jarvisApp")
+        w.configuration.userContentController.removeScriptMessageHandler(forName: "jarvisPonte")
         w.navigationDelegate = nil
     }
 
@@ -173,6 +183,9 @@ struct PaginaApp: UIViewRepresentable {
         var js = ""
         var jsGiro = 0
         var pronta = false
+        var idApp = ""
+        var suScanner: (@escaping (String?) -> Void) -> Void = { $0(nil) }
+        private var avvisatoGrandi = false
         init(suDati: @escaping (String) -> Void) { self.suDati = suDati }
 
         func webView(_ webView: WKWebView, didStartProvisionalNavigation navigation: WKNavigation!) { pronta = false }
@@ -183,8 +196,32 @@ struct PaginaApp: UIViewRepresentable {
         }
 
         func ricevi(_ m: WKScriptMessage) {
-            guard let s = m.body as? String, s.count <= 512_000 else { return }
+            guard let s = m.body as? String else { return }
+            // 13 dic (debug): la misura come la conta la funzione (512.000 unità JSON); oltre, prima si perdeva in silenzio: ora lo dice
+            // (una volta per apertura) e la modifica resta solo nella pagina
+            guard s.utf16.count <= 512_000 else {
+                if !avvisatoGrandi { avvisatoGrandi = true; PonteJarvis.avviso("I dati di questa app sono troppi da salvare, Sir: l'ultima modifica resta solo qui.") }
+                return
+            }
             suDati(s)
+        }
+
+        /// 15.0 (15) · window.JARVIS: scansiona (lo scanner di AppAperta), excel, web, promemoria (PonteApp.swift). Gratis tutti e quattro.
+        func chiede(_ m: WKScriptMessage) {
+            guard let s = m.body as? String, s.utf16.count <= 4_000_000, let d = s.data(using: .utf8),
+                  let o = (try? JSONSerialization.jsonObject(with: d)) as? [String: Any],
+                  let n = (o["n"] as? NSNumber)?.intValue, let cosa = o["chiede"] as? String else { return }
+            let w = m.webView
+            let rispondi: (Any?) -> Void = { [weak w] r in PonteJarvis.rispondi(w, n, r) }
+            switch cosa {
+            case "scansiona": suScanner { codice in rispondi(codice) }
+            case "excel": PonteJarvis.excel(o, da: w, rispondi)
+            case "web": Task { rispondi(await PonteJarvis.web(o["url"] as? String ?? "")) }
+            case "promemoria":
+                let id = idApp
+                Task { rispondi(await PonteJarvis.promemoria(o, app: id)) }
+            default: rispondi(nil)
+            }
         }
 
         /// Dentro la pagina tutto (le ancore, i suoi tasti); un link verso fuori si apre in Safari e la pagina resta.
@@ -204,7 +241,7 @@ struct PaginaApp: UIViewRepresentable {
         }
         let testa = """
         <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data: blob: https:; media-src data: blob: https:; font-src data:; connect-src 'none'; form-action 'none'">
-        <script>window.JARVIS_APP=\(js(id));window.JARVIS_DATI=\(dati.replacingOccurrences(of: "</", with: "<\\/"));
+        <script>window.JARVIS_APP=\(js(id));window.JARVIS_DATI=\(dati.replacingOccurrences(of: "</", with: "<\\/"));\(PonteJarvis.script)
         window.addEventListener("message",function(e){var m=e.data;if(m&&typeof m==="object"&&m.app===window.JARVIS_APP&&m.dati&&typeof m.dati==="object"){try{window.webkit.messageHandlers.jarvisApp.postMessage(JSON.stringify(m.dati))}catch(x){}}});</script>
         """
         if let r = codice.range(of: "<head>", options: .caseInsensitive) {
@@ -241,11 +278,14 @@ struct PaginaApp: UIViewRepresentable {
     }
 }
 
-/// Il ponte non trattiene il coordinatore (niente cicli: la pagina si chiude davvero).
+/// Il ponte non trattiene il coordinatore (niente cicli: la pagina si chiude davvero). `strumenti`: window.JARVIS (15.0 (15)).
 private final class PonteApp: NSObject, WKScriptMessageHandler {
     weak var c: PaginaApp.Coordinatore?
-    init(_ c: PaginaApp.Coordinatore) { self.c = c }
-    func userContentController(_ u: WKUserContentController, didReceive m: WKScriptMessage) { c?.ricevi(m) }
+    let strumenti: Bool
+    init(_ c: PaginaApp.Coordinatore, strumenti: Bool = false) { self.c = c; self.strumenti = strumenti }
+    func userContentController(_ u: WKUserContentController, didReceive m: WKScriptMessage) {
+        if strumenti { c?.chiede(m) } else { c?.ricevi(m) }
+    }
 }
 
 // MARK: - L'app aperta
@@ -280,6 +320,10 @@ struct AppAperta: View {
     @State private var avvioPrecedente = false       // aperta la pagina: l'ultimo avvio di prima
     @State private var registroJS = ""
     @State private var registroGiro = 0
+    // 15.0 (15) · SCANSIONA (window.JARVIS.scansiona): lo scanner a schermo pieno e la risposta che aspetta la pagina
+    @State private var scanner: ((String?) -> Void)?
+    @State private var scannerGiro = 0
+    @State private var avvisatoRete = false           // 13 dic (debug): «non è salvata» una volta sola, finché un salvataggio riesce
     @FocusState private var scrive: Bool
     @Environment(\.accessibilityReduceMotion) private var riduci
 
@@ -306,6 +350,13 @@ struct AppAperta: View {
                 vistaFoglio
                     .transition(.move(edge: .bottom))
             }
+            // 15.0 (15): lo scanner sopra tutta l'app (come `#camJ` del mockup), finché legge o si tocca la X
+            if let fine = scanner {
+                ScannerApp { r in scanner = nil; fine(r) }
+                    .id(scannerGiro)
+                    .frame(maxWidth: .infinity, maxHeight: .infinity)
+                    .zIndex(3)
+            }
         }
         .animation(.timingCurve(0.2, 0.8, 0.2, 1, duration: 0.3), value: foglio)
         .task { await carica() }
@@ -319,8 +370,12 @@ struct AppAperta: View {
             for attesa in [0, 3, 8] {
                 if attesa > 0 { try? await Task.sleep(for: .seconds(attesa)) }
                 guard !Task.isCancelled else { return }
-                if await officina.salvaDati(app.id, json: json) { salvato = json; return }
+                if await officina.salvaDati(app.id, json: json) { salvato = json; avvisatoRete = false; return }
             }
+            // 13 dic (debug): tre tentativi andati a vuoto: lo dice (prima in silenzio). La modifica dopo manda di nuovo tutti i dati
+            guard !Task.isCancelled, !avvisatoRete else { return }
+            avvisatoRete = true
+            PonteJarvis.avviso("Non raggiungo il workshop, Sir: l'ultima modifica non è ancora salvata.")
         }
         // VOCE: la frase finisce quando lui si ferma (1,4 s senza parole nuove), o al tocco sull'onda
         .task(id: sente ? detto : "") {
@@ -388,13 +443,21 @@ struct AppAperta: View {
 
     private var sottotitolo: String { "\(app.tipo.lowercased()) · v\(max(1, app.versione))\(app.kit ? " · kit jarvis" : "")" }
 
+    /// 15.0 (15) · JARVIS.scansiona(): lo scanner a schermo pieno (solo uno alla volta: una seconda chiamata riceve null).
+    private func apriScanner(_ fine: @escaping (String?) -> Void) {
+        guard scanner == nil else { fine(nil); return }
+        if foglio != nil, !lavora { chiudiFoglio() }
+        scannerGiro += 1
+        scanner = fine
+    }
+
     @ViewBuilder private var pagina: some View {
         Group {
             if let html {
-                PaginaApp(html: html, giro: giro, js: registroJS, jsGiro: registroGiro) { messaggio in
+                PaginaApp(html: html, giro: giro, js: registroJS, jsGiro: registroGiro, idApp: app.id, suScanner: { apriScanner($0) }) { messaggio in
                     if app.tipo == "PROGRAMMA" {
                         if messaggio == "avvia" { Task { await avviaProgramma() } }   // il tasto AVVIA della pagina
-                    } else {
+                    } else if messaggio.hasPrefix("{") {                          // solo l'oggetto dei dati
                         daSalvare = messaggio
                     }
                 }

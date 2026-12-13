@@ -175,8 +175,17 @@ ${tipo === "APP" || tipo === "NEGOZIO"
     ? `I dati li salva JARVIS: all'avvio leggi window.JARVIS_DATI (se non c'è, parti da un oggetto vuoto) e, a ogni modifica, manda tutto l'oggetto
 con parent.postMessage({ app: window.JARVIS_APP, dati }, "*"). Non usare localStorage né altri salvataggi.${tipo === "NEGOZIO" ? `
 Niente pagamenti veri: carrello e ordini restano nei dati; il pagamento si collega dopo.` : ""}`
-    : `Niente dati da salvare: è una pagina da leggere.`}`;
+    : `Niente dati da salvare: è una pagina da leggere.`}${strumento ? `
+${STRUMENTI}` : ""}`;
 }
+
+// 15.0 (15) (13 dic, strada 1): gli strumenti di JARVIS dentro le app (window.JARVIS, il ponte dell'iPhone; gratis). Solo per le APP:
+// siti e portfolio vanno online, dove JARVIS non c'è. Circa 250 token in più a costruzione o modifica (~0,0005 $ con Sonnet).
+const STRUMENTI = `Strumenti di JARVIS (usali solo se servono all'app; window.JARVIS c'è solo dentro JARVIS: se manca, i loro tasti non si mostrano):
+- await JARVIS.scansiona() → il codice letto (a barre o QR) o null se chiuso: prodotti, seriali, inventari.
+- await JARVIS.excel(nome, colonne, righe) → {ok}: un file Excel vero da salvare o mandare; colonne ["Prodotto", {nome:"Prezzo", euro:true}], righe = liste di valori (i numeri come numeri); le colonne euro hanno € e il totale.
+- await JARVIS.web(url) → il testo della pagina o del JSON (JSON.parse), null se non risponde. È l'unica strada per internet: la pagina da sola non va in rete. Prodotti dal codice a barre: https://world.openfoodfacts.org/api/v2/product/<codice>.json (product.product_name).
+- await JARVIS.promemoria(testo, quando) → {ok, detto}: la notifica di JARVIS all'ora data (Date o testo ISO), anche ad app chiusa; toccata riapre l'app. Testo breve; a schermo «Promemoria: » + detto.`;
 
 // ── le istruzioni per costruire: un file solo, pronto da aprire nell'app ──
 function istruzioni(tipo: Tipo, cartelle: string[] = []): string {
@@ -861,6 +870,13 @@ async function runner(azione: string, corpo: any) {
 }
 
 Deno.serve(async (req) => {
+  // 13 dic (debug): un errore non previsto (il modello o GitHub che non rispondono) torna come JSON con il motivo: prima la risposta
+  // non era JSON e l'app diceva «Non raggiungo il workshop» anche quando il workshop rispondeva
+  try { return await servi(req); }
+  catch (e) { console.error("jarvis-app", e); return json({ errore: e instanceof Error ? e.message.slice(0, 300) : String(e) }, 502); }
+});
+
+async function servi(req: Request): Promise<Response> {
   if (req.method !== "POST") return json({ errore: "solo POST" }, 405);
   // pezzo 6: il runner di GitHub entra con la chiave del suo avvio (solo queste tre azioni)
   const corpo = await req.json().catch(() => null);
@@ -1029,4 +1045,4 @@ Deno.serve(async (req) => {
   if (azione === "giro") return json(await giro());
 
   return json({ errore: "azione non valida" }, 400);
-});
+}
