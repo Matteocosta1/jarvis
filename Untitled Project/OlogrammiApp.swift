@@ -410,11 +410,15 @@ final class ProveApp {
         let ver = "V\(max(1, a.versione))"
         Tav.testate(&gc, W, "ESPLOSO · \(OP.taglia(a.nome.uppercased(), 16))", ver, a.kit ? "KIT JARVIS" : a.tipo)
         guard let scelto = M.scelta, (1...6).contains(scelto) else { return }
+        // 14 dic (debug): da privata, la terza riga dice cosa succede davvero col tipo (un'app coi dati, un programma, un negozio
+        // non vanno su GitHub Pages: prima diceva a tutti «PUBBLICA: UN TOCCO NELL'APP»)
+        let privata: String = a.kit ? "I DATI RESTANO IN JARVIS" : a.tipo == "PROGRAMMA" ? "GIRA SU GITHUB · LO AVVIA QUI"
+            : a.tipo == "NEGOZIO" ? "VA SU SHOPIFY · PIÙ AVANTI" : "PUBBLICA: UN TOCCO NELL'APP"
         let info: [Int: [String]] = [
             1: [a.nome.uppercased(), "\(a.tipo) · \(ver)", a.pronta ? "TOCCA ANCORA: SI APRE" : "IN COSTRUZIONE"],
             2: ["DATI", a.doveScritto.uppercased(), "\(n) \(a.kit ? "VOCI" : "ELEMENTI") · LI USA ANCHE JARVIS"],
             3: ["CODICE", "\(a.lingua.uppercased()) · \(ver)", "SUPABASE · LE SUE VERSIONI"],
-            4: [on ? "ONLINE" : "PRIVATA", on ? (a.online ?? "").uppercased() : "SOLO DENTRO JARVIS", on ? "GITHUB PAGES · GRATIS" : "PUBBLICA: UN TOCCO NELL'APP"],
+            4: [on ? "ONLINE" : "PRIVATA", on ? (a.online ?? "").uppercased() : "SOLO DENTRO JARVIS", on ? "GITHUB PAGES · GRATIS" : privata],
             5: ["JARVIS", "SEGNA E LEGGE A VOCE", "GLI STESSI DATI CHE TOCCA LEI"],
             6: ["LEI", "TOCCA E SCRIVE CON LE DITA", "JARVIS LO SA SUBITO"],
         ]

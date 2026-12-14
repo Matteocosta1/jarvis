@@ -3880,3 +3880,32 @@ Dentro (tutto sopra la 44, sullo stesso ramo `claude/build-23`):
   solo lo apre), «Jarvis, torna» (all'elenco), «Jarvis, apri il meteo» (il Meteo, non un progetto); da fuori «Jarvis, apri il workshop» e
   «Jarvis, chiudi il workshop» (subito, senza attesa del cervello); al polso «apri il workshop».
 
+
+## 14 dic, 01:40–02:20 · 15.0 (16): QUINTO CONTROLLO, SOLO ERRORI (il signore: «che mi trovi tutti gli errori e basta»)
+Niente di nuovo: solo correzioni, nella stessa 15.0 (16) (sul telefono c'è ancora la 15.0 (9): le build 10–16 non sono state installate).
+- **Corretto:**
+  1. Le notifiche delle automazioni e dei programmi (senza progetto) aprivano il Workshop in silenzio: toccate, ora JARVIS le ripete a voce e
+     ascolta (issue 42), come tutte le altre. «Pronta: …» apre ancora il progetto. (jarvis-app: `jarvis_azione` «leggi» senza progetto)
+  2. Gli errori del Workshop arrivavano a schermo e a voce come li scriveva il sistema: in inglese («signal timed out»), col JSON del modello,
+     coi messaggi del database. Ora in italiano e brevi («Non ci sono riuscito, Sir: il modello è occupato.», «…: il modello non ha risposto
+     in tempo.», «…: il database non l'ha salvata.»); il motivo tecnico resta nei registri della funzione. (jarvis-app: `umano()`)
+  3. Da un progetto aperto a un altro («apri Lavori», una notifica) «Jarvis, torna» smetteva di funzionare: la pagina vecchia, uscendo dopo
+     la nuova, la cancellava. (AppAperta: chi ha registrato `torna`)
+  4. MODIFICA: «Fatto: tasti rossi.. È la versione 2.» (due punti, se il modello chiudeva la frase col punto). Ora uno.
+  5. MODIFICA non riuscita: «Non ci sono riuscito, Sir: non sono riuscito a modificarla: il file resta com'era.» Ora «Non ci sono riuscito,
+     Sir: il file resta com'era.»
+  6. Una costruzione ferma diceva «Non sono riuscito a finirla, Sir: Interrotta a metà: tocchi Ora per riprovare. Tocchi Ora per riprovare.»
+     Ora «Non sono riuscito a finirla, Sir: si è interrotta a metà. Tocchi Ora per riprovare.»
+  7. ESPLOSO, strato PRIVATA: a tutti diceva «PUBBLICA: UN TOCCO NELL'APP», anche alle app coi dati, ai programmi e ai negozi, che online
+     non vanno. Ora: app coi dati «I DATI RESTANO IN JARVIS», programma «GIRA SU GITHUB · LO AVVIA QUI», negozio «VA SU SHOPIFY · PIÙ
+     AVANTI»; siti e portfolio come prima. (app e mockup)
+  8. Mockup: VOCE chiusa e un altro foglio aperto (MODIFICA, VERSIONI) → dopo due secondi il foglio nuovo si chiudeva da solo, e la voce
+     chiusa mentre ascoltava segnava lo stesso. Ora come l'app: chiusa mentre ascolta non parte niente, «CI PENSO» mentre lavora (velo e
+     dock fermi), poi chiude solo il suo foglio. Lo stesso per MODIFICA e PUBBLICA.
+  9. Mockup: VOCE su un portfolio o un programma diceva «Dica a JARVIS cosa segnare…». Ora come l'app: «Questa è una pagina da leggere, Sir:
+     non ha dati da segnare.» / «È un programma, Sir: lo fa partire AVVIA, qui sopra.»
+  10. Mockup: IDEE costava 0,001 $ a ogni tocco. Ora come la funzione: la prima volta del giorno, poi gratis (quelle salvate).
+- **Controllati e giusti:** pg_cron (notte alle 3 di Roma d'inverno e d'estate, giro ogni minuto solo se serve, niente giri infiniti sugli
+  avvii fermi), tabelle e colonne, cancellazioni a cascata, RLS, notifiche toccate su iPhone e orologio, PonteApp e scanner, AccentColor
+  ciano (nessun blu di iOS), etichette di una parola, Workshop dell'orologio, ologrammi ORBITA/FUCINA/ESPLOSO, il mockup su telefono 375,
+  iPad 820 e computer 1200 (niente fuori dai bordi), tutti i fogli del dock e le tessere STATO/IDEE/COSTI provati col dito nel mockup.

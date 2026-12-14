@@ -35,6 +35,23 @@ import { createClient } from "npm:@supabase/supabase-js@2";
 import { SignJWT, importPKCS8 } from "npm:jose@5";
 
 const json = (o: unknown, status = 200) => new Response(JSON.stringify(o), { status, headers: { "content-type": "application/json" } });
+/// 14 dic (debug): gli errori imprevisti detti come li direbbe JARVIS, in italiano, senza testo tecnico né punto finale (l'app li mette
+/// in una frase: «Non ci sono riuscito, Sir: …»). Prima arrivavano a schermo e a voce così com'erano: «signal timed out», il JSON del
+/// modello, i messaggi del database in inglese. Il motivo tecnico resta nei registri della funzione (console.error).
+class Detto extends Error {}            // un errore già scritto come lo dice JARVIS
+function umano(e: unknown, chi = "il modello", altrimenti = "qualcosa non è andato"): string {
+  if (e instanceof Detto) return e.message;
+  const nome = e instanceof Error ? e.name : "";
+  const m = String(e instanceof Error ? e.message : (e as { message?: unknown } | null)?.message ?? e ?? "");
+  const st = Number(/il modello non risponde \((\d{3})\)/.exec(m)?.[1] ?? 0);
+  if (st) return st === 429 ? "il modello ha troppe richieste in questo momento" : st === 401 || st === 403 ? "la chiave del modello non va"
+    : st >= 500 ? "il modello è occupato" : "il modello non ha accettato la richiesta";
+  if (nome === "TimeoutError" || nome === "AbortError" || /timed out|timeout|aborted/i.test(m)) return `${chi} non ha risposto in tempo`;
+  if (/duplicate key|already exists/i.test(m)) return "c'è già";
+  if (nome === "SyntaxError" || /\bJSON\b|Unexpected (token|end)/i.test(m)) return "la risposta non era leggibile";
+  if (/error sending request|fetch failed|failed to fetch|connection|dns error|tcp connect/i.test(m)) return `${chi} non è raggiungibile`;
+  return altrimenti;
+}
 function uguali(a: string, b: string) {
   if (!a || a.length !== b.length) return false;
   let x = 0; for (let k = 0; k < a.length; k++) x |= a.charCodeAt(k) ^ b.charCodeAt(k);
@@ -79,12 +96,13 @@ async function push(host: string, jwt: string, token: string, corpo: unknown) {
   if (!r.ok) { try { motivo = (await r.json()).reason ?? ""; } catch { /* vuoto */ } }
   return { ok: r.ok, motivo };
 }
-/// «Pronta: …»: toccata, si apre la sezione App (jarvis_azione «app»).
+/// «Pronta: …»: toccata, si apre il progetto (jarvis_azione «app»). 14 dic (debug): senza progetto (l'esito di un'automazione o di un
+/// programma) «leggi»: toccata, JARVIS la ripete a voce e ascolta (issue 42), come le altre notifiche; prima si apriva il Workshop in silenzio.
 async function avvisa(testo: string, id: string) {
   const jwt = await jwtApple();
   if (!jwt || !Deno.env.get("JARVIS_BUNDLE_ID")) return 0;
   const { data } = await db.from("jarvis_dispositivi").select("token");
-  const corpo = { aps: { alert: { title: "JARVIS", body: testo }, sound: "default" }, jarvis_azione: "app", jarvis_app: id, jarvis_testo: testo };
+  const corpo = { aps: { alert: { title: "JARVIS", body: testo }, sound: "default" }, jarvis_azione: id ? "app" : "leggi", jarvis_app: id, jarvis_testo: testo };
   let inviate = 0;
   for (const t of (data ?? []).map((d: any) => String(d.token))) {
     let e = await push("https://api.push.apple.com", jwt, t, corpo);
@@ -232,13 +250,14 @@ async function costruisci(id: string, nome: string, tipo: Tipo, descrizione: str
     await passo(id, "Prova", 90, { costo });
     // la prova: il file è intero (una pagina chiusa, o un programma con main) e non è stato tagliato a metà
     const intero = tipo === "PROGRAMMA" ? /def\s+main\s*\(/.test(codice) : /<\/html>\s*$/i.test(codice);
-    if (!codice || !intero || d.stop_reason === "max_tokens") throw new Error(d.stop_reason === "max_tokens" ? "il file era troppo lungo ed è stato tagliato" : "il file non è completo");
+    if (!codice || !intero || d.stop_reason === "max_tokens") throw new Detto(d.stop_reason === "max_tokens" ? "il file era troppo lungo ed è stato tagliato" : "il file non è completo");
     const { error } = await db.from("jarvis_app_versioni").insert({ app: id, numero: 1, codice, nota: "Prima versione", costo });
-    if (error) throw new Error(error.message);
+    if (error) { console.error("jarvis-app costruisci", id, error.message); throw new Detto("il database non ha salvato il file"); }
     await passo(id, "Pronta", 100, { stato: "pronta", versione: 1 });
     await avvisa(`Pronta: ${nome}. La apro, Sir?`, id).catch(() => 0);
   } catch (e) {
-    await passo(id, (e as Error).message.slice(0, 200), 0, { stato: "errore" });
+    if (!(e instanceof Detto)) console.error("jarvis-app costruisci", id, e);
+    await passo(id, umano(e).slice(0, 200), 0, { stato: "errore" });
     await avvisa(`Non sono riuscito a finire ${nome}, Sir. Tocchi Ora per riprovare.`, id).catch(() => 0);
   }
 }
@@ -449,19 +468,19 @@ Ogni «trova» è copiato carattere per carattere dal file e compare una sola vo
       if (giro === 0 && d.stop_reason !== "max_tokens") { messaggi = [...messaggi, { role: "assistant", content: testo || "(vuoto)" }, { role: "user", content: "Rispondi solo col JSON delle modifiche, come detto." }]; continue; }
       break;
     }
-    fatto = String(r.fatto ?? "").slice(0, 200);
+    fatto = String(r.fatto ?? "").trim().replace(/[.!…\s]+$/u, "").slice(0, 200);
     const a = applica(p.codice, r.modifiche);
     if (!a.mancano.length) { nuovo = a.codice; break; }
     // un secondo giro solo per quelle che non si trovano (copiate male o non uniche)
     messaggi = [...messaggi, { role: "assistant", content: testo }, { role: "user", content: `Questi «trova» non sono nel file o compaiono più volte: ${JSON.stringify(a.mancano)}. Rimanda TUTTE le modifiche, con «trova» copiati esatti e unici.` }];
   }
-  if (!nuovo) return { errore: "non sono riuscito a modificarla: il file resta com'era", costo, stato: 422 };
+  if (!nuovo) return { errore: "il file resta com'era", costo, stato: 422 };
   const intero = tipo === "PROGRAMMA" ? /def\s+main\s*\(/.test(nuovo) : /<\/html>\s*$/i.test(nuovo);
-  if (!intero) return { errore: "la modifica rompeva il file: resta com'era", costo, stato: 422 };
+  if (!intero) return { errore: "la modifica rompeva il file, che resta com'era", costo, stato: 422 };
   const { data: ult } = await db.from("jarvis_app_versioni").select("numero").eq("app", id).order("numero", { ascending: false }).limit(1);
   const numero = Number(ult?.[0]?.numero ?? 0) + 1;
   const { error } = await db.from("jarvis_app_versioni").insert({ app: id, numero, codice: nuovo, nota: richiesta.slice(0, 200), costo });
-  if (error) return { errore: error.message, costo, stato: 500 };
+  if (error) { console.error("jarvis-app modifica", id, error.message); return { errore: "il database non ha salvato la versione nuova", costo, stato: 500 }; }
   await db.from("jarvis_app").update({ versione: numero, aggiornata: new Date().toISOString(), costo: Number(p.a.costo || 0) + costo }).eq("id", id);
   return { versione: numero, fatto: fatto || "fatto", costo };
 }
@@ -642,7 +661,7 @@ ${elenco}`;
     const desc = `${r.programma.trim().slice(0, 600)} (lo avvia l'automazione «${nome}»: ${o.detta})`;
     const { data: p, error } = await db.from("jarvis_app").insert({ id: pid, nome: pnome, tipo: "PROGRAMMA", descrizione: desc, stato: "costruzione",
       pct: 0, passo: "Capisco", dove: "Archivio", lingua: "Python" }).select("*").single();
-    if (error) return { errore: error.message, stato: 500, costo };
+    if (error) { console.error("jarvis-app programma", error.message); return { errore: "il database non ha salvato il programma", stato: 500, costo }; }
     EdgeRuntime.waitUntil(costruisci(pid, pnome, "PROGRAMMA", desc));
     programma = p;
     passi = [{ fai: "programma", app: pid }];
@@ -652,7 +671,7 @@ ${elenco}`;
   const prossima = prossimaDa(o.regola);
   const { data: a, error } = await db.from("jarvis_automazioni").insert({ nome, frase, orario: o.orario, regola: o.regola, passi, accesa: true,
     prossima: prossima.toISOString(), costo }).select("*").single();
-  if (error) return { errore: error.message, stato: 500, costo };
+  if (error) { console.error("jarvis-app automazione", error.message); return { errore: "il database non ha salvato l'automazione", stato: 500, costo }; }
   return { automazione: a, detta: o.detta, prima: quandoRoma(prossima, o.regola), costo, programma };
 }
 
@@ -749,7 +768,11 @@ async function giro() {
       giri: Number(a.giri || 0) + 1 }).eq("id", a.id).eq("prossima", a.prossima).select("id");
     if (!presa?.length) continue;
     let e: { esito: string; memoria: Record<string, unknown>; costo: number };
-    try { e = await eseguiAutomazione(a); } catch (x) { e = { esito: `errore: ${x instanceof Error ? x.message : String(x)}`.slice(0, 300), memoria: a.memoria ?? {}, costo: 0 }; }
+    try { e = await eseguiAutomazione(a); } catch (x) {
+      console.error("jarvis-app giro", a.id, x);
+      const u = umano(x, "il modello", "");
+      e = { esito: u ? `non è andato: ${u}` : "non è andato", memoria: a.memoria ?? {}, costo: 0 };
+    }
     await db.from("jarvis_automazioni").update({ esito: e.esito.slice(0, 300), memoria: e.memoria, costo: Number(a.costo || 0) + e.costo }).eq("id", a.id);
     fatte++;
   }
@@ -799,7 +822,7 @@ async function avviaProgramma(id: string, automazione: number | null): Promise<{
   if (gia?.length) return { avvio: gia[0] };                       // già in corsa: niente doppioni
   const token = nuovaChiave();
   const { data: v, error } = await db.from("jarvis_avvii").insert({ app: id, automazione, token }).select("id, app, stato, log, creato").single();
-  if (error) return { errore: error.message, stato: 500 };
+  if (error) { console.error("jarvis-app avvia", id, error.message); return { errore: "il database non ha segnato l'avvio", stato: 500 }; }
   const corpo = { avvio: v.id, token, indirizzo: QUI };
   const w = await fetch(`https://api.github.com/repos/${PROGRAMMI}/contents/richieste/${v.id}.json`, {
     method: "PUT", headers: { ...GH_H, "content-type": "application/json" },
@@ -876,7 +899,7 @@ Deno.serve(async (req) => {
   // 13 dic (debug): un errore non previsto (il modello o GitHub che non rispondono) torna come JSON con il motivo: prima la risposta
   // non era JSON e l'app diceva «Non raggiungo il workshop» anche quando il workshop rispondeva
   try { return await servi(req); }
-  catch (e) { console.error("jarvis-app", e); return json({ errore: e instanceof Error ? e.message.slice(0, 300) : String(e) }, 502); }
+  catch (e) { console.error("jarvis-app", e); return json({ errore: umano(e, "il servizio") }, 502); }
 });
 
 async function servi(req: Request): Promise<Response> {
@@ -909,13 +932,13 @@ async function servi(req: Request): Promise<Response> {
       db.from("jarvis_automazioni").select("id, nome, frase, orario, regola, accesa, prossima, ultima, esito, giri, costo").order("creata", { ascending: false }).limit(100),
       mese().catch(() => null),
     ]);
-    if (a.error || b.error) return json({ errore: (a.error ?? b.error)!.message }, 500);
+    if (a.error || b.error) { console.error("jarvis-app elenco", (a.error ?? b.error)!.message); return json({ errore: "Non riesco a leggere l'elenco, Sir: il database non risponde." }, 500); }
     // 15.0 (16) (debug): una costruzione ferma da oltre 12 minuti (la funzione fermata a metà: una pubblicazione, un limite di tempo)
     // restava «in costruzione» per sempre e l'iPhone rileggeva ogni 2 secondi: si segna interrotta, col tasto Ora per riprovare
     const app = (a.data ?? []) as any[];
     const ferme = app.filter((x) => x.stato === "costruzione" && Date.now() - Date.parse(x.aggiornata) > 12 * 60_000);
     if (ferme.length) {
-      const passo = "Interrotta a metà: tocchi Ora per riprovare";
+      const passo = "si è interrotta a metà";
       await db.from("jarvis_app").update({ stato: "errore", passo, pct: 0 }).in("id", ferme.map((x) => x.id));
       for (const x of ferme) Object.assign(x, { stato: "errore", passo, pct: 0 });
     }
@@ -962,7 +985,7 @@ async function servi(req: Request): Promise<Response> {
     const riga = { id, nome, tipo, descrizione, stato: stanotte ? "notte" : "costruzione", pct: 0, passo: stanotte ? "Stanotte" : "Capisco",
       dove: tipo === "PROGRAMMA" ? "Archivio" : tipo === "APP" || tipo === "NEGOZIO" ? "Supabase" : "GitHub", lingua: tipo === "PROGRAMMA" ? "Python" : "HTML · JS" };
     const { data, error } = await db.from("jarvis_app").insert(riga).select("*").single();
-    if (error) return json({ errore: error.message }, 500);
+    if (error) { console.error("jarvis-app crea", error.message); return json({ errore: umano(error, "il database", "il database non l'ha salvata") }, 500); }
     if (!stanotte) EdgeRuntime.waitUntil(costruisci(id, nome, tipo, descrizione));
     return json({ app: data });
   }
@@ -986,7 +1009,7 @@ async function servi(req: Request): Promise<Response> {
 
   if (azione === "idee") {
     try { return json(await idee(corpo?.nuove === true)); }
-    catch (e) { return json({ errore: (e as Error).message }, 502); }
+    catch (e) { console.error("jarvis-app idee", e); return json({ errore: umano(e) }, 502); }
   }
 
   if (azione === "salva_dati") {
@@ -997,7 +1020,7 @@ async function servi(req: Request): Promise<Response> {
     if (!a) return json({ errore: "progetto non trovato" }, 404);
     const ora = new Date().toISOString();
     const { error } = await db.from("jarvis_app_dati").upsert({ app: id, dati, aggiornata: ora });
-    if (error) return json({ errore: error.message }, 500);
+    if (error) { console.error("jarvis-app salva_dati", id, error.message); return json({ errore: "il database non li ha salvati" }, 500); }
     await db.from("jarvis_app").update({ aggiornata: ora }).eq("id", id);
     return json({ ok: true });
   }
@@ -1006,19 +1029,19 @@ async function servi(req: Request): Promise<Response> {
     const frase = String(corpo?.frase ?? "").trim().slice(0, 600);
     if (!frase) return json({ errore: "manca la frase" }, 400);
     try { const r: any = await voce(String(corpo?.id ?? ""), frase); return json(r, r.stato ?? 200); }
-    catch (e) { return json({ errore: (e as Error).message }, 502); }
+    catch (e) { console.error("jarvis-app voce", e); return json({ errore: umano(e) }, 502); }
   }
 
   if (azione === "modifica") {
     const richiesta = String(corpo?.richiesta ?? "").trim().slice(0, MAX_DESCRIZIONE);
     if (!richiesta) return json({ errore: "manca la richiesta" }, 400);
     try { const r: any = await modifica(String(corpo?.id ?? ""), richiesta); return json(r, r.stato ?? 200); }
-    catch (e) { return json({ errore: (e as Error).message }, 502); }
+    catch (e) { console.error("jarvis-app modifica", e); return json({ errore: umano(e) }, 502); }
   }
 
   if (azione === "versioni") {
     const { data, error } = await db.from("jarvis_app_versioni").select("numero, nota, costo, creata").eq("app", String(corpo?.id ?? "")).order("numero", { ascending: false }).limit(100);
-    if (error) return json({ errore: error.message }, 500);
+    if (error) { console.error("jarvis-app versioni", error.message); return json({ errore: "non riesco a leggere le versioni" }, 500); }
     return json({ versioni: data ?? [] });
   }
 
@@ -1032,7 +1055,7 @@ async function servi(req: Request): Promise<Response> {
 
   if (azione === "pubblica") {
     try { const r: any = await pubblica(String(corpo?.id ?? ""), corpo?.prova === true); return json(r, r.stato ?? 200); }
-    catch (e) { return json({ errore: (e as Error).message }, 502); }
+    catch (e) { console.error("jarvis-app pubblica", e); return json({ errore: umano(e, "GitHub") }, 502); }
   }
 
   // ── pezzo 6 ──
@@ -1044,13 +1067,13 @@ async function servi(req: Request): Promise<Response> {
     const r: Regola = (a as any).regola ?? regolaDi(String((a as any).frase)).regola;
     const { data, error } = await db.from("jarvis_automazioni").update({ accesa, ...(accesa ? { prossima: prossimaDa(r).toISOString() } : {}) })
       .eq("id", id).select("id, nome, frase, orario, regola, accesa, prossima, ultima, esito, giri, costo").single();
-    if (error) return json({ errore: error.message }, 500);
+    if (error) { console.error("jarvis-app auto_accendi", id, error.message); return json({ errore: "il database non l'ha cambiata" }, 500); }
     return json({ automazione: data });
   }
   if (azione === "auto_elimina") {
     // 15.0 (14): ELIMINA › CONFERMA nel riquadro (gli avvii già fatti restano, senza automazione)
     const { data, error } = await db.from("jarvis_automazioni").delete().eq("id", Number(corpo?.id)).select("id");
-    if (error) return json({ errore: error.message }, 500);
+    if (error) { console.error("jarvis-app auto_elimina", error.message); return json({ errore: "il database non l'ha eliminata" }, 500); }
     if (!data?.length) return json({ errore: "automazione non trovata" }, 404);
     return json({ ok: true });
   }

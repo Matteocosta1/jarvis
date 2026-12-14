@@ -331,6 +331,10 @@ struct AppAperta: View {
     /// 15.0 (16) (debug): «Jarvis, torna», «indietro», «chiudi» con un progetto aperto tornano al Workshop, come il tasto
     /// «‹ Workshop» (prima chiudevano tutta la sezione). Vale solo col Workshop davanti; «torna alla home» chiude come sempre.
     static var torna: (() -> Void)?
+    /// 14 dic (debug): la pagina che ha registrato `torna`. Da un progetto aperto a un altro («apri Lavori», una notifica) la pagina
+    /// vecchia esce dopo che la nuova si è registrata: senza questo segno la cancellava e «Jarvis, torna» non andava più.
+    private static var tornaDi: UUID?
+    @State private var mio = UUID()
 
     init(progetto: ProgettoApp, chiudi: @escaping () -> Void) {
         self.chiudi = chiudi
@@ -395,7 +399,7 @@ struct AppAperta: View {
         .onAppear { registraTorna() }
         .onChange(of: dietro) { registraTorna() }
         .onDisappear {
-            AppAperta.torna = nil
+            if AppAperta.tornaDi == mio { AppAperta.torna = nil; AppAperta.tornaDi = nil }
             dettatura.ferma()
             // 13 dic (debug): chiusa (o cambiata sezione) entro 0,8 s dall'ultimo tocco, l'ultima modifica si perdeva: si salva qui,
             // in un compito che non muore con la pagina
@@ -427,6 +431,7 @@ struct AppAperta: View {
 
     private func registraTorna() {
         AppAperta.torna = dietro ? nil : { Suoni.tocco(); dettatura.ferma(); chiudi() }
+        AppAperta.tornaDi = mio
     }
 
     /// Il registro di AVVIA nella pagina del programma (`JARVIS_LOG` della pagina).
