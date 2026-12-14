@@ -4102,3 +4102,4 @@ le correzioni), così il carico su TestFlight non si scontra se la 17 era già p
 - Ricontrollando «ogni errore» trovati altri due, aggiunti alla 20: il lettore della mail nella tab (TrascinaTab: l'errore era testo
   normale al posto della mail) e il radar senza risposta («Il radar non risponde, Sir.» era testo normale nel pannello: ora il
   riquadro arancione nel posto dell'avviso, nel pannello resta «Controllo il radar…» solo mentre aspetta).
+- Controllo verde (run 49305433187, commit 5852adc; il primo giro era rimasto 15 minuti in coda senza Mac e GitHub l'ha annullato, rilanciato uguale): prove del dialogo e della voce, 0 errori, 0 warning; gratis. **15.0 (20) pronta.**
