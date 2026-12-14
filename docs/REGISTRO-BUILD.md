@@ -4060,3 +4060,14 @@ le correzioni), così il carico su TestFlight non si scontra se la 17 era già p
   su JARVIS, quindi la schermata principale si ricalcola 2,5 volte al secondo mentre aspetta: andrebbe in un oggetto suo, guardato
   solo da quella riga.
 - Secondo controllo verde (run 49274213747, commit ad7ccbf): prove del dialogo e della voce, 0 errori, 0 warning; gratis. **15.0 (19) pronta.**
+
+## 14 dic, 14:27 · 15.0 (20) IN PREPARAZIONE: GLI ERRORI NEL RIQUADRO JARVIS (il signore: «con un messaggio nostro», «magari con la nostra grafica», «procedi»)
+- Mockup (versione 1797255297-beb6): PROVA LE NOVITÀ › «15.0 (20) · GLI ERRORI NEL RIQUADRO JARVIS · A O B»: il Meteo quando Apple
+  Meteo non risponde, col riquadro «JARVIS · AVVISO» del Radar in ciano (A) o in arancione (B). Prova nuova in tools/prova_mockup.py
+  (6 controlli): 131/131 verdi. Si aspetta la scelta A o B, poi l'app (33 righe arancioni in 22 file da riguardare una per una).
+- Verificato nella documentazione Apple: i codici d'errore di ARKit (sensore non disponibile, guasto, tracciamento perso, pochi
+  dettagli, fotocamera senza permesso) per il LiDAR. Apple Music usa MusicKit, i cui errori non sono quelli di MPError: lì niente
+  motivi, la frase che l'app ha già («Apple Music non risponde, Sir: riprovi tra poco.»). Corretto un mio errore: «senza abbonamento»
+  non è un codice di Apple Music (cloudServiceCapabilityMissing vuol dire servizi iCloud non attivi).
+- Da ricordare: il 12 nov il signore ha tolto dalla pagina della Musica gli errori arancioni («mi infastidisce»); restano detti a voce
+  da JARVIS, ed è lì che oggi arriva il testo di iOS (MusicaJarvis `.no(e, battuta: { e })`).

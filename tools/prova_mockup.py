@@ -9,7 +9,9 @@ Controlla:
      MODIFICA finite chiudono solo il loro foglio; mentre JARVIS lavora il velo non chiude;
   4. la tab: «CREA A VOCE» crea il progetto e poi dice «Pronta»;
   5. ELIMINA con lo swipe (14 dic): corto non fa niente; oltre la soglia JARVIS chiede (CONFERMA 3 secondi, poi ELIMINA), il
-     progetto non si apre, CONFERMA lo toglie; tolti tutti, gli ologrammi restano interi.
+     progetto non si apre, CONFERMA lo toglie; tolti tutti, gli ologrammi restano interi;
+  6. gli errori nel riquadro JARVIS (15.0 (20), A o B): il Meteo che non risponde mostra il riquadro ciano (A) o arancione (B) al
+     posto dei pannelli, il Radar resta in testa, niente esce dai bordi; riaperto normale il Meteo torna com'è.
 Esce con 1 se una prova non passa. Gli errori delle risorse da internet (font di Google) e dei file audio aperti da disco non
 contano: nell'artifact vero ci sono."""
 import asyncio
@@ -246,9 +248,30 @@ async def elimina(pw):
     await b.close()
 
 
+async def errori_jarvis(pw):
+    b, pg, errori = await pagina(pw, 375, 667)
+    stato = """(() => { const r = document.getElementById('radarBox'); if (!r || !r.isConnected) return null; const d = r.parentElement;
+      const a = d.querySelector('[data-prova-errore]'); const vis = [...d.children].filter((x) => !x.hidden && x !== r && x !== a).length;
+      return { c: a ? a.className : '', t: a ? a.textContent : '', altri: vis, radarPrima: a ? r.nextElementSibling === a : false }; })()"""
+    for k, classe in [("a", "avviso-m"), ("b", "avviso-m errore")]:
+        await pg.evaluate(f"""document.querySelector('[data-n20="{k}"]').click()""")
+        await pg.wait_for_timeout(2200)
+        s = await pg.evaluate(stato)
+        ok = bool(s) and s["c"] == classe and s["t"] == "JARVIS · AVVISOApple Meteo non risponde, Sir: riprovi tra poco." and s["altri"] == 0 and s["radarPrima"]
+        prova(ok, f"errore {k.upper()}: Meteo col riquadro «{classe}», il Radar in testa, niente altri pannelli {s}")
+        fuori = await pg.evaluate(FUORI)
+        prova(not fuori, f"errore {k.upper()}: niente esce dai bordi {fuori[:2]}")
+    await pg.evaluate("(async () => { APERTE.chiudiAttiva(); sezione.classList.remove('su'); await attesa(500); apriSezione('Meteo'); })()")
+    await pg.wait_for_timeout(1800)
+    s = await pg.evaluate(stato)
+    prova(bool(s) and s["c"] == "" and s["altri"] > 0, f"Meteo riaperto normale: niente riquadro d'errore, i pannelli ci sono {s}")
+    prova(not errori, f"errori nel riquadro: nessun errore della pagina {errori[:2]}")
+    await b.close()
+
+
 async def main():
     async with async_playwright() as pw:
-        await asyncio.gather(sezioni(pw), workshop(pw), tab(pw), elimina(pw))
+        await asyncio.gather(sezioni(pw), workshop(pw), tab(pw), elimina(pw), errori_jarvis(pw))
     sbagliate = esiti.count(False)
     print(f"\n{len(esiti) - sbagliate} prove su {len(esiti)} superate." if sbagliate else f"\nTutte le {len(esiti)} prove del mockup superate.")
     sys.exit(1 if sbagliate else 0)
