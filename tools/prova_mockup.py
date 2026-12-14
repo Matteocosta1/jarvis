@@ -12,7 +12,9 @@ Controlla:
      progetto non si apre, CONFERMA lo toglie; tolti tutti, gli ologrammi restano interi;
   6. gli errori nel riquadro JARVIS (15.0 (20), arancione): il Meteo che non risponde mostra il riquadro al posto dei pannelli, il
      Radar resta in testa; il radar in errore mette il riquadro dove va l'avviso e nel pannello RADAR niente righe; niente esce dai
-     bordi; riaperto normale il Meteo torna com'è.
+     bordi; riaperto normale il Meteo torna com'è;
+  7. l'avvio olografico (15.0 (21), il signore: «la prima icona… la voglio come le altre»): ogni ologramma resta in alto lo stesso
+     tempo (il primo non più 1,1 s contro 0,6) e la percentuale fa il primo tratto alla stessa velocità degli altri.
 Esce con 1 se una prova non passa. Gli errori delle risorse da internet (font di Google) e dei file audio aperti da disco non
 contano: nell'artifact vero ci sono."""
 import asyncio
@@ -277,9 +279,43 @@ async def errori_jarvis(pw):
     prova(not errori, f"errori nel riquadro: nessun errore della pagina {errori[:2]}")
     await b.close()
 
+AVVIO_OLO = """(async () => {
+  const ico = [...document.querySelectorAll('#cornice .telefono header .icona.testa')];
+  const t0 = performance.now() / 1000, ora = () => performance.now() / 1000 - t0 + 9.9;   // la traccia parte da 9,9 s
+  const nati = {}, posati = {}; let primoNonZero = null;
+  const os = new MutationObserver((ms) => { const a = ora();
+    for (const m of ms) {
+      m.addedNodes.forEach((n) => { if (n.classList?.contains('olo4-ico')) nati[n.dataset.j] = a; });
+      m.removedNodes.forEach((n) => { if (n.classList?.contains('olo4-ico')) posati[n.dataset.j] = a; });
+      if (primoNonZero === null && m.target.closest?.('.olo4-sotto') && !/^0%/.test(m.target.closest('.olo4-sotto').textContent)) primoNonZero = a;
+    } });
+  os.observe(document.querySelector('#cornice .telefono'), { childList: true, subtree: true, characterData: true });
+  const id = ++gen;
+  const fatto = olo3Avvia(id, ico, 0, ora, TESTA_VOCE, () => {});
+  await new Promise((r) => setTimeout(r, 6200));
+  os.disconnect(); gen++;
+  return { fatto, n: ico.length, resta: ico.map((_, j) => posati[j] != null && nati[j] != null ? +(posati[j] - nati[j]).toFixed(3) : null),
+           primoTratto: primoNonZero != null && posati[0] != null ? +(posati[0] - primoNonZero).toFixed(3) : null,
+           altroTratto: +(TESTA_VOCE[2] - TESTA_VOCE[1]).toFixed(3) };
+})()"""
+
+
+async def avvio_olo(pw):
+    b, pg, errori = await pagina(pw, 375, 667)
+    r = await pg.evaluate(AVVIO_OLO)
+    resta = [x for x in r["resta"] if x is not None]
+    prova(r["fatto"] and len(resta) == r["n"] == 7 and max(resta) - min(resta) < 0.15,
+          f"avvio: ogni ologramma resta in alto lo stesso tempo (secondi {r['resta']})")
+    prova(r["primoTratto"] is not None and abs(r["primoTratto"] - r["altroTratto"]) < 0.15,
+          f"avvio: il primo tratto della percentuale come gli altri ({r['primoTratto']} s contro {r['altroTratto']} s)")
+    prova(not errori, f"avvio: nessun errore della pagina {errori[:2]}")
+    await b.close()
+
+
 async def main():
     async with async_playwright() as pw:
         await asyncio.gather(sezioni(pw), workshop(pw), tab(pw), elimina(pw), errori_jarvis(pw))
+        await avvio_olo(pw)                 # da sola: misura tempi veri, con gli altri browser insieme sballano (2 processori)
     sbagliate = esiti.count(False)
     print(f"\n{len(esiti) - sbagliate} prove su {len(esiti)} superate." if sbagliate else f"\nTutte le {len(esiti)} prove del mockup superate.")
     sys.exit(1 if sbagliate else 0)

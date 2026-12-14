@@ -5,7 +5,7 @@ import SwiftUI
 
 // MARK: - 20 nov · AVVIO «SINGOLO» (scelto dal signore sul mockup v33: «Singolo è veramente bello»)
 // Le 6 icone in alto non arrivano più da destra: nascono una alla volta come ologramma GRANDE dove nasce la tab (in alto a destra),
-// dentro un anello sottile che si riempie con la percentuale; ognuna si accende tremolando, resta un attimo e sul suo suono di
+// dentro un anello sottile che si riempie con la percentuale; ognuna si accende tremolando, resta un attimo (lo stesso per tutte) e sul suo suono di
 // caricamento si stringe e vola al suo posto, dove diventa l'icona vera con un lampo. Sotto l'anello la percentuale grande e
 // PREFERENZE; su «operational» OPERATIVI, poi tutto si spegne tremolando.
 // I tempi sono le parole vere della voce d'avvio (avvio.m4a, trascritta parola per parola, identici al mockup `VOCE_AVVIO`):
@@ -23,7 +23,14 @@ nonisolated struct PostiTesta: PreferenceKey {
 /// La partitura dell'avvio olografico (secondi dall'inizio della voce d'avvio, come `Avvio.testaVoce`).
 enum AvvioOlo {
     static let importing = 10.02          // «Importing»: si accendono il campo, l'anello e la percentuale
-    static let preferences = 10.64        // «preferences»: nasce il primo ologramma
+    static let preferences = 10.64        // «preferences» nella voce (fino al 14 dic qui nasceva il primo ologramma)
+    /// 15.0 (21) (14 dic, il signore: «la prima icona carica più lenta delle altre… la voglio come le altre»): il primo ologramma nasceva
+    /// su «preferences» e restava 1,1 s, gli altri 0,6 s; il primo tratto della percentuale durava 1,7 s, gli altri 0,5. Ora il primo
+    /// tratto parte un passo prima del primo suono, alla stessa distanza che c'è fra il primo e il secondo: tutti i tratti uguali.
+    static var inizioPrimo: Double {
+        let t = Avvio.testaVoce
+        return t.count > 1 ? 2 * t[0] - t[1] : preferences
+    }
     /// 15.0 (10): con la settima icona (Impostazioni a 14,791 s) OPERATIVI e lo spegnimento aspettano l'ultima, come il mockup
     /// (avvio-singolo.js: OPERATIVI a max(14,44, ultima), lo spegnimento a max(15,08 − 0,3, ultima + 0,2), lungo 0,34 s).
     static let parolaOperational = 14.44                                           // la parola «operational» nella voce (la tab PAGINE)
@@ -36,20 +43,20 @@ enum AvvioOlo {
     static let lato: CGFloat = 74         // l'ologramma grande (punti)
     static let raggio: CGFloat = 58       // l'anello
 
-    /// La percentuale: 0 su «Importing», +1/6 a ogni suono di caricamento, 100 sull'ultimo (sale continua tra un suono e l'altro).
+    /// La percentuale: 0 fino a `inizioPrimo`, +1/7 a ogni suono di caricamento, 100 sull'ultimo (sale continua tra un suono e l'altro).
     static func percento(_ t: Double) -> Double {
         let tempi = Avvio.testaVoce
-        guard t > importing, !tempi.isEmpty else { return 0 }
+        guard t > inizioPrimo, !tempi.isEmpty else { return 0 }
         let n = Double(tempi.count)
         for j in tempi.indices {
-            let a = j == 0 ? importing : tempi[j - 1], b = tempi[j]
+            let a = j == 0 ? inizioPrimo : tempi[j - 1], b = tempi[j]
             if t <= b { return (Double(j) + (t - a) / (b - a)) / n * 100 }
         }
         return 100
     }
 
-    /// Quando nasce l'ologramma `j`: il primo su «preferences», gli altri appena prima che il precedente parta in volo.
-    static func nascita(_ j: Int) -> Double { j == 0 ? preferences : Avvio.testaVoce[j - 1] - 0.06 }
+    /// Quando nasce l'ologramma `j`: 0,06 s prima che si posi il precedente (il primo, 0,06 s prima di `inizioPrimo`): restano tutti uguali.
+    static func nascita(_ j: Int) -> Double { (j == 0 ? inizioPrimo : Avvio.testaVoce[j - 1]) - 0.06 }
 
     /// L'accensione di un ologramma (come il mockup): trema (opacità 0 · ,8 · ,2 · ,95 · ,5 · 1), si rivela dall'alto, il lampo si spegne.
     static func accendi(_ u: Double) -> (opacita: Double, rivela: Double, luce: Double) {
