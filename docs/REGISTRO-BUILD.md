@@ -4144,3 +4144,7 @@ Sul telefono alle 15:49 c'era la 15.0 (18) (l'estensione JarvisVoce si presenta 
   app con l'audio al bar, niente build di diagnosi («non voglio altro codice tirato a caso»).
 - Crediti API (stima dai token di jarvis_consumi coi prezzi del cervello): dicembre ~259,5 $; dopo il saldo del 2 dic (229,55 $) ~204,5 $,
   quindi ne resterebbero ~25 $ fino al rinnovo del 30 dic. Da verificare nella Console.
+- **18:25 · il signore: «21».** Build alzata a **15.0 (21)** su tutti i blocchi (app, orologio, complicazione, JarvisIsola, JarvisVoce:
+  10 righe del progetto, solo il numero). Il codice è quello del controllo verde 49339378159 (commit 9f292e2): niente secondo controllo
+  per il solo numero. **15.0 (21) pronta** = la 19 (debug dell'orologio, `musicaSuona` scritto solo quando cambia) + la 20 (errori nel
+  riquadro JARVIS arancione, frasi nostre) + l'icona Workshop all'avvio. Sul telefono alle 15:49 c'era la 18.
