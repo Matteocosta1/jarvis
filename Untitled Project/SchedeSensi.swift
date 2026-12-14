@@ -50,7 +50,7 @@ struct VistaShazam: View {
         CorniceScheda(titolo: "Shazam", sottotitolo: sottotitolo, icona: "shazam.logo", tinta: tinta) {
             logoOlografico
             if case .niente(let motivo) = stato {
-                Text(motivo).font(.footnote).foregroundStyle(.orange).frame(maxWidth: .infinity).multilineTextAlignment(.center)
+                AvvisoJarvis(testo: motivo, errore: true)   // 15.0 (20)
             }
             if !storico.isEmpty {
                 Pannello(titolo: "RICONOSCIUTE · \(storico.count)", tinta: tinta) {
@@ -319,7 +319,7 @@ struct VistaShazam: View {
                 ChipOlo(testo: "MUSICA", acceso: false) { Suoni.tocco(); chiudiPlayer(tieniMusica: true); apriMusica() }
             }
             if let e = ascolto.errore ?? (ascolto.fonte == .intero ? lettore.errore : nil) {
-                Text(e).font(.footnote).foregroundStyle(.orange).multilineTextAlignment(.center)
+                AvvisoJarvis(testo: e, errore: true)   // 15.0 (20)
             }
         }
         .buttonStyle(StileStark())
@@ -510,7 +510,11 @@ struct VistaShazam: View {
         case .nessuno:
             withAnimation { stato = .niente("Non la riconosco, Sir: forse la musica è troppo bassa o c'è troppo rumore. Ritocchi il logo.") }
         case .errore(let e):
-            withAnimation { stato = .niente("Shazam non risponde: \(e).") }
+            // 15.0 (20): a schermo la frase nostra; il testo di iOS con dominio e codice resta solo per il cervello (Musica 2)
+            let detto = e.contains("permesso") ? "Shazam non sente, Sir: manca il permesso del microfono."
+                : e.hasPrefix("Shazam non ha risposto in tempo") ? "Shazam non ha risposto in tempo, Sir: riprovi tra un momento."
+                : "Shazam non risponde, Sir: riprovi tra un momento."
+            withAnimation { stato = .niente(detto) }
         }
     }
 
@@ -534,7 +538,7 @@ struct VistaShazam: View {
             inLibreria.insert(s.id.rawValue)
             UINotificationFeedbackGenerator().notificationOccurred(.success)
         } catch {
-            ascolto.errore = "Non riesco ad aggiungerla alla libreria: \(error.localizedDescription)"
+            ascolto.errore = "Non riesco ad aggiungerla alla libreria, Sir: riprovi tra un momento."   // 15.0 (20)
         }
     }
 
@@ -864,7 +868,7 @@ struct VistaSerata: View {
                 }
             }
             if let c = conti { riepilogo(c) }
-            else if let errore { Text(errore).font(.footnote).foregroundStyle(.orange) }
+            else if let errore { AvvisoJarvis(testo: errore, errore: true) }   // 15.0 (20)
             else { AttesaAnello(tinta: tinta).frame(maxWidth: .infinity).padding(.top, 40) }   // 8 nov: l'anello del mockup (.attesa-l)
         }
         .task { await caricaElenco() }

@@ -209,7 +209,7 @@ final class Cuore: NSObject, ObservableObject {
             let elenco = Array(Set(canali)).sorted().joined(separator: ", ")
             return prova ? "Prova inviata: \(elenco)." : "Contatto di emergenza avvisato: \(elenco). Resti dov'è, Sir."
         }
-        return "Allarme non riuscito: \(json?["errore"] as? String ?? "codice \(codice)")."
+        return "Allarme non riuscito: \(json?["errore"] as? String ?? "il server non risponde")."   // 15.0 (20): senza il codice
     }
 
     // MARK: Lettura dei battiti (anche per «Jarvis, come sta il mio cuore?»)

@@ -88,23 +88,28 @@ struct TastoComando: View {
 }
 
 /// L'avviso di JARVIS in testa a un pannello («JARVIS · AVVISO»).
+/// 15.0 (20) (il signore: «va bene arancione»): `errore` è lo stesso riquadro in arancione, per ogni errore dell'app (prima una riga
+/// piccola arancione, diversa in ogni sezione). Come il mockup (.avviso-m.errore).
 struct AvvisoJarvis: View {
     var etichetta = "JARVIS · AVVISO"
     let testo: String
+    var errore = false
+
+    private var tinta: Color { errore ? .orange : .ciano }
 
     var body: some View {
         VStack(alignment: .leading, spacing: 3) {
-            Text(etichetta).font(.system(size: 10, weight: .bold, design: .monospaced)).tracking(2).foregroundStyle(Color.ciano)
+            Text(etichetta).font(.system(size: 10, weight: .bold, design: .monospaced)).tracking(2).foregroundStyle(tinta)
             Text(testo).font(.system(size: 14)).foregroundStyle(ColoriHUD.chiaro).fixedSize(horizontal: false, vertical: true)
         }
         .padding(.vertical, 10)
         .padding(.horizontal, 12)
         .frame(maxWidth: .infinity, alignment: .leading)
-        .background(Color.ciano.opacity(0.08))
+        .background(tinta.opacity(0.08))
         .clipShape(RoundedRectangle(cornerRadius: 12))
         .overlay(
-            RoundedRectangle(cornerRadius: 12).stroke(Color.ciano.opacity(0.45), lineWidth: 1)
-                .shadow(color: Color.ciano.opacity(0.2), radius: 8)                     // il bagliore solo sul bordo
+            RoundedRectangle(cornerRadius: 12).stroke(tinta.opacity(errore ? 0.5 : 0.45), lineWidth: 1)
+                .shadow(color: tinta.opacity(errore ? 0.18 : 0.2), radius: 8)            // il bagliore solo sul bordo
         )
     }
 }

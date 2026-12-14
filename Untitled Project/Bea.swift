@@ -307,7 +307,7 @@ struct VistaBea: View {
                     .accessibilityLabel("Scegli la foto di Bea per l'ologramma")
                 }
             if let e = erroreFoto {
-                Text(e).font(.footnote).foregroundStyle(.orange).multilineTextAlignment(.center).frame(maxWidth: .infinity)
+                AvvisoJarvis(testo: e, errore: true)                             // 15.0 (20)
             }
         }
     }
@@ -368,7 +368,7 @@ struct VistaBea: View {
             .buttonStyle(StileStark())
             .disabled(scrivePensiero)
             if let e = errorePensiero {
-                Text(e).font(.footnote).foregroundStyle(.orange).multilineTextAlignment(.center).frame(maxWidth: .infinity)
+                AvvisoJarvis(testo: e, errore: true)                             // 15.0 (20)
                     .transition(.opacity)
             }
             Button { sceltaContatto = true } label: {
@@ -539,7 +539,7 @@ struct VistaBea: View {
                 Text("Il gestionale del pilates non è ancora collegato a JARVIS. Quando lo collega, qui vede le lezioni di Bea di oggi.")
                     .font(.footnote).foregroundStyle(Color.tenue)
             } else if let e = d.lavoro.errore {
-                Text("Non riesco a leggere il gestionale: \(e)").font(.footnote).foregroundStyle(.orange)
+                AvvisoJarvis(testo: "Non riesco a leggere il gestionale: \(e)", errore: true)   // 15.0 (20)
             } else {
                 if d.lavoro.lezioni.isEmpty {
                     Text("Oggi nessuna lezione in agenda.").font(.footnote).foregroundStyle(Color.tenue)

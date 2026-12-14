@@ -520,7 +520,7 @@ struct VistaApp: View {
             if !esito.isEmpty { riquadroJarvis }
             crea
             if let e = officina.errore {
-                Pannello(tinta: tinta) { Text(e).font(.footnote).foregroundStyle(.orange) }
+                AvvisoJarvis(testo: e, errore: true)                        // 15.0 (20): l'errore nel riquadro JARVIS
             }
             elenco
         }

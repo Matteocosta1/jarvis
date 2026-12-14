@@ -4071,3 +4071,30 @@ le correzioni), così il carico su TestFlight non si scontra se la 17 era già p
   non è un codice di Apple Music (cloudServiceCapabilityMissing vuol dire servizi iCloud non attivi).
 - Da ricordare: il 12 nov il signore ha tolto dalla pagina della Musica gli errori arancioni («mi infastidisce»); restano detti a voce
   da JARVIS, ed è lì che oggi arriva il testo di iOS (MusicaJarvis `.no(e, battuta: { e })`).
+
+## 14 dic, 14:41–15:40 · 15.0 (20): OGNI ERRORE NEL RIQUADRO JARVIS ARANCIONE, CON LA FRASE NOSTRA (il signore: «va bene arancione… cerca come sempre ogni possibile errore e correggi… consegna solo quando sei sicuro»)
+- `AvvisoJarvis(testo:errore:)` (Pannelli): con `errore: true` lo stesso riquadro «JARVIS · AVVISO» in arancione (bordo 0,5, fondo
+  0,08, bagliore 0,18), come il mockup (.avviso-m.errore). Il riquadro ciano di prima resta uguale.
+- Le righe arancioni d'errore diventano il riquadro (27): Diario, Posta, lettore mail, Meteo, Spesa, Serata (SchedeSignore/
+  SchedeDaily/SchedeSensi), Workshop (VistaApp), pagina dell'app aperta (AppAperta), Vitals, Wiretap e il suo archivio, Bea (foto,
+  pensiero, gestionale), Galleria (PaginaHTML), Video (VisoreVideo), Musica (l'avviso di permesso e abbonamento), Ricordi, Satellite,
+  EDITH, Shazam (2), Sentinella (sopra la telecamera, sul fondo nero di prima), Priorità (2), Scanner (2), Scanner dei codici
+  (PonteApp), Radar (il riquadro dove va l'avviso di pioggia; nel pannello RADAR restano la nota e «Attiva»).
+- Restano arancioni, perché non sono errori: i dati dei rapporti EDITH (porte a rischio, furti, simili, nota), gli allergeni dello
+  Scanner, i due avvisi con il tasto per le Impostazioni (Foto «accesso limitato», Radar «posizione Sempre»), la riga sotto il
+  reattore della schermata principale (non toccata: è la schermata principale, da chiedere), il banco delle prove degli ologrammi.
+- Testo di iOS e codici tolti, con la frase nostra: Apple Music (4: la frase che l'app ha già, «Apple Music non risponde, Sir:
+  riprovi tra poco.», detta a voce da JARVIS), Wiretap, Meteo, libreria musicale, Salute, Shazam a schermo (permesso, tempo, «non
+  risponde»; il dettaglio tecnico resta solo per il cervello), LiDAR (5: `motivoScansione`, i codici di ARKit verificati nella
+  documentazione di Apple — fotocamera senza permesso, sensore non disponibile, sensore che non risponde, tracciamento perso, pochi
+  dettagli — ogni altro errore «RIPROVI»), il cervello con il codice HTTP (iPhone e orologio: «Il mio cervello ha avuto un intoppo,
+  Sir. Riprovi tra un momento.»), la trascrizione dell'orologio, lo Studio (Instagram), l'allarme del cuore (iPhone e orologio:
+  «il server non risponde» al posto di «codice 500»).
+- Restano col testo tecnico, di proposito: i risultati degli strumenti che vanno al cervello (Musica, Meteo, Salute, Strumenti), che
+  li dice con parole sue; la riga del microfono del Mac (da chiedere).
+- Orologio: le sue righe arancioni d'errore (Workshop al polso, «L'iPhone non risponde» della musica…) NON toccate: il riquadro al polso
+  è un disegno nuovo su uno schermo piccolo, da chiedere.
+- Mockup (versione dopo 1797255297-beb6): resta solo l'arancione; PROVA LE NOVITÀ › «METEO · ERRORE» e «RADAR · ERRORE» (il radar
+  come Radar.swift). Prove del mockup 131/131. File toccati: nessuno compilato anche nell'orologio (controllato sulle eccezioni del
+  progetto). estrai.py delle prove della voce gira (12 pezzi).
+- Build 20.

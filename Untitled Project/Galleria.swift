@@ -256,7 +256,7 @@ struct PaginaHTML: View {
             if let html {
                 VistaHTML(html: html, base: url)
             } else if let errore {
-                Text(errore).font(.footnote).foregroundStyle(.orange).multilineTextAlignment(.center).padding(24)
+                AvvisoJarvis(testo: errore, errore: true).padding(24)   // 15.0 (20)
             }
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity)

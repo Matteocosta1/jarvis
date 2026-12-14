@@ -685,9 +685,9 @@ final class RegiaStudio: NSObject, WKURLSchemeHandler, WKScriptMessageHandler, W
         req.setValue("application/json", forHTTPHeaderField: "Content-Type")
         req.setValue(Portachiavi.leggi(), forHTTPHeaderField: "x-jarvis-token")
         req.httpBody = try? JSONSerialization.data(withJSONObject: corpo)
-        guard let (d, r) = try? await URLSession.shared.data(for: req) else { return errore("Instagram non risponde: controlli la connessione") }
+        guard let (d, _) = try? await URLSession.shared.data(for: req) else { return errore("Instagram non risponde: controlli la connessione") }
         guard (try? JSONSerialization.jsonObject(with: d)) is [String: Any], let s = String(data: d, encoding: .utf8) else {
-            return errore("il cervello ha risposto male (codice \((r as? HTTPURLResponse)?.statusCode ?? 0))")
+            return errore("il cervello ha risposto male: riprovi tra un momento")   // 15.0 (20): senza il codice
         }
         return s
     }

@@ -284,7 +284,7 @@ struct VistaEdith: View {
     }
 
     @ViewBuilder private func errore(_ e: Voce) -> some View {
-        if !e.s("errore").isEmpty { Text(e.s("errore")).font(.footnote).foregroundStyle(.orange) }
+        if !e.s("errore").isEmpty { AvvisoJarvis(testo: e.s("errore"), errore: true) }   // 15.0 (20)
     }
 
     @ViewBuilder private func risultatoPorte(_ e: Voce) -> some View {

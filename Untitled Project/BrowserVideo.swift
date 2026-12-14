@@ -114,7 +114,7 @@ struct VisoreVideo: View {
 
     private var griglia: some View {
         ScrollView {
-            if let e = errore { Text(e).font(.footnote).foregroundStyle(.orange).padding(.top, 30).multilineTextAlignment(.center) }
+            if let e = errore { AvvisoJarvis(testo: e, errore: true).padding(.top, 30) }   // 15.0 (20)
             LazyVGrid(columns: [GridItem(.adaptive(minimum: 150), spacing: 10)], spacing: 12) {
                 ForEach(Array(video.enumerated()), id: \.element.id) { i, v in
                     Button { withAnimation(.spring(duration: 0.35)) { aperto = i } } label: {

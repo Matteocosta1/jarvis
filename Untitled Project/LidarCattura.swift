@@ -16,6 +16,21 @@ import AVFoundation         // Texture: il permesso della fotocamera (AVCaptureD
 // (ARBodyTrackingConfiguration); Texture (gemello digitale): Object Capture di Apple (ObjectCaptureSession + PhotogrammetrySession).
 // Sopra la fotocamera: la maglia ciano mentre si forma, i piani misurati, lo scheletro. I numeri vanno nell'HUD del mockup.
 
+/// 15.0 (20): perché una scansione si è fermata, in parole nostre e in maiuscolo come l'HUD, mai il testo di iOS. I codici sono quelli
+/// di ARKit, verificati nella documentazione di Apple (ARError.Code); ogni altro errore (RoomPlan, Object Capture, la ricostruzione
+/// del modello) dice «RIPROVI».
+nonisolated func motivoScansione(_ errore: Error) -> String {
+    guard let a = errore as? ARError else { return "RIPROVI" }
+    switch a.code {
+    case .cameraUnauthorized: return "LA FOTOCAMERA NON HA IL PERMESSO"
+    case .sensorUnavailable: return "SENSORE NON DISPONIBILE"
+    case .sensorFailed: return "IL SENSORE NON RISPONDE"
+    case .worldTrackingFailed: return "TRACCIAMENTO PERSO"
+    case .insufficientFeatures: return "POCHI DETTAGLI DA SEGUIRE"
+    default: return "RIPROVI"
+    }
+}
+
 /// Quello che la cattura manda alla schermata mentre lavora: i tre numeri dell'HUD e se si può già toccare «Fine».
 nonisolated struct StatoScansione: Equatable, Sendable {
     var hud: [String] = ["—", "—", "—"]
@@ -318,7 +333,7 @@ final class RegistaAR: NSObject, ARSessionDelegate {
         MainActor.assumeIsolated { for a in anchors { self.nodiMaglia.removeValue(forKey: a.identifier)?.removeFromParentNode() } }
     }
     nonisolated func session(_ session: ARSession, didFailWithError error: Error) {
-        let testo = error.localizedDescription.uppercased()
+        let testo = motivoScansione(error)                       // 15.0 (20): il motivo nostro, non il testo di iOS
         MainActor.assumeIsolated { if !self.annullata { self.errore("SCANSIONE INTERROTTA · \(testo)") } }
     }
 
@@ -1119,7 +1134,7 @@ struct CatturaStatua: View {
         c.checkpointDirectory = punti
         s.start(imagesDirectory: immagini, configuration: c)
         if case .failed(let e) = s.state {
-            errore("SCANSIONE INTERROTTA · \(e.localizedDescription.uppercased())")
+            errore("SCANSIONE INTERROTTA · \(motivoScansione(e))")   // 15.0 (20)
             return false
         }
         sessione = s
@@ -1173,7 +1188,7 @@ struct CatturaStatua: View {
                 return true
             case .failed(let e):
                 if Task.isCancelled { return false }        // chiusa da lei (cancel): non è un errore da mostrare
-                fallita("SCANSIONE INTERROTTA · \(e.localizedDescription.uppercased())")
+                fallita("SCANSIONE INTERROTTA · \(motivoScansione(e))")   // 15.0 (20)
                 return false
             default:
                 break                                   // .finishing dopo «Fine»: la riga dice «ELABORAZIONE…»
@@ -1238,7 +1253,7 @@ struct CatturaStatua: View {
                     finita(RisultatoModo.statua(file: uscita, foto: foto, minuti: minuti, nome: nome))
                     return
                 case .requestError(_, let e):
-                    errore("NON RIESCO A COSTRUIRE IL MODELLO · \(e.localizedDescription.uppercased())"); return
+                    errore("NON RIESCO A COSTRUIRE IL MODELLO · \(motivoScansione(e))"); return   // 15.0 (20)
                 case .processingCancelled: return
                 default: break
                 }

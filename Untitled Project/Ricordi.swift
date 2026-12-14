@@ -57,7 +57,7 @@ struct VistaRicordi: View {
                     .scrollContentBackground(.hidden)
                     .scrollDismissesKeyboard(.interactively)
                 } else if errore {
-                    Text("Non raggiungo la memoria, Sir.").foregroundStyle(.orange).padding(.top, 40)
+                    AvvisoJarvis(testo: "Non raggiungo la memoria, Sir.", errore: true).padding(.top, 40)   // 15.0 (20)
                     Spacer()
                 } else {
                     AttesaAnello().padding(.top, 60)   // 8 nov: l'anello del mockup (.attesa-l)

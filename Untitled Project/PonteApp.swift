@@ -291,8 +291,8 @@ struct ScannerApp: View {
             if pronto && puoLeggere {
                 LettoreCodici(attivo: letto == nil && !chiuso && !dietro, simbologie: LettoreCodici.tutte) { codice in leggi(codice) }
             } else if pronto {
-                Text("La fotocamera non può leggere i codici qui, Sir: permesso negato o dispositivo senza fotocamera.")
-                    .font(.footnote).foregroundStyle(.orange).multilineTextAlignment(.center).padding(24)
+                AvvisoJarvis(testo: "La fotocamera non può leggere i codici qui, Sir: permesso negato o dispositivo senza fotocamera.", errore: true)
+                    .padding(24)                                                     // 15.0 (20)
             }
             GeometryReader { g in
                 AngoliScanner()

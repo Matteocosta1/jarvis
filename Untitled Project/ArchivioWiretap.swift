@@ -16,7 +16,7 @@ struct ArchivioWiretap: View {
     var body: some View {
         Pannello(titolo: "ARCHIVIO", tinta: .ciano) {
             if let errore {
-                Text(errore).font(.footnote).foregroundStyle(.orange)
+                AvvisoJarvis(testo: errore, errore: true)   // 15.0 (20)
             } else if let file {
                 if file.isEmpty {
                     Text("Nessuna registrazione salvata. Chiudendo il Wiretap con del testo, JARVIS chiede se salvarla qui.")

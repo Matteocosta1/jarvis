@@ -875,7 +875,7 @@ struct VistaDiario: View {
                     .tint(.red).padding(.top, 8)
                 }
             } else if let errore {
-                Text(errore).font(.footnote).foregroundStyle(.orange)
+                AvvisoJarvis(testo: errore, errore: true)                         // 15.0 (20): l'errore nel riquadro JARVIS
             } else {
                 AttesaAnello(tinta: tinta).frame(maxWidth: .infinity).padding(.top, 40)   // 8 nov: l'anello del mockup (.attesa-l)
             }
@@ -1471,7 +1471,7 @@ struct VistaCuoreTelefono: View {
                         let canali = (json?["canali"] as? [String] ?? []).map { $0 == "whatsapp" ? "WhatsApp" : $0 == "sms" ? "SMS" : $0 == "chiamata" ? "telefonata" : $0 }
                         esito = "Contatto di emergenza avvisato: \(Array(Set(canali)).sorted().joined(separator: ", ")). Resti dov'è, Sir."
                     }
-                } else { esito = "Allarme non riuscito: \(json?["errore"] as? String ?? "codice \(codice)")." }
+                } else { esito = "Allarme non riuscito: \(json?["errore"] as? String ?? "il server non risponde")." }   // 15.0 (20): senza il codice
             }
         }
         inviando = false

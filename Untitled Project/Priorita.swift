@@ -21,7 +21,7 @@ struct PannelloPriorita: View {
                         MailPriorita(mail: m, prima: k == 0)
                     }
                 } else if let errore {
-                    Text(errore).font(.system(size: 13)).foregroundStyle(.orange)
+                    AvvisoJarvis(testo: errore, errore: true)   // 15.0 (20)
                 } else {
                     Text("JARVIS legge la posta…").font(.system(size: 14)).foregroundStyle(ColoriHUD.testo)
                 }
@@ -105,7 +105,7 @@ private struct MailPriorita: View {
                         }
                     }
                     if case .errore(let e) = stato {
-                        Text(e).font(.system(size: 12)).foregroundStyle(.orange)
+                        AvvisoJarvis(testo: e, errore: true)   // 15.0 (20)
                     }
                 }
             }

@@ -113,11 +113,12 @@ struct PannelloRadar: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: 16) {
-            if let r = radar, r.piove { AvvisoJarvis(testo: r.avviso) }
+            if let r = radar, let e = r.errore { AvvisoJarvis(testo: e, errore: true) }       // 15.0 (20): l'errore dove va l'avviso
+            else if let r = radar, r.piove { AvvisoJarvis(testo: r.avviso) }
             Pannello(titolo: "RADAR", tinta: tinta) {
                 if let r = radar {
-                    if let e = r.errore {
-                        Text(e).font(.system(size: 14)).foregroundStyle(.orange)
+                    if r.errore != nil {
+                        EmptyView()                                                      // 15.0 (20): l'errore è nel riquadro sopra
                     } else if r.piove {
                         RigaHUD("Inizia", r.inizia)
                         RigaHUD("Quanta", "\(r.millimetri) mm in mezz'ora")

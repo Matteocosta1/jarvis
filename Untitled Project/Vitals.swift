@@ -54,7 +54,7 @@ struct VistaVitals: View {
                         .buttonStyle(StileStark())
                         diario(d)
                     } else if let errore {
-                        Text(errore).foregroundStyle(.orange).font(.footnote)
+                        AvvisoJarvis(testo: errore, errore: true)   // 15.0 (20)
                     } else {
                         AttesaAnello().frame(maxWidth: .infinity).padding(.top, 60)   // 8 nov: l'anello del mockup (.attesa-l)
                     }

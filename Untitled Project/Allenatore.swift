@@ -677,7 +677,7 @@ struct SerieAllenatore: Equatable {
             _ = try await b.finishWorkout()
             return nil
         } catch {
-            return "Salute non l'ha salvata: \(error.localizedDescription)"
+            return "Salute non l'ha salvata, Sir: riprovi tra un momento."   // 15.0 (20): niente testo di iOS
         }
     }
 }

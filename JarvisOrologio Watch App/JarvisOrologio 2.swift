@@ -1621,7 +1621,7 @@ final class JarvisOrologio: NSObject, ObservableObject {
         if dettaglio.contains(" 401") || dettaglio.contains(" 403") {
             return (nil, "La chiave ElevenLabs non ha il permesso Speech to Text, Sir.")
         }
-        return (nil, "Non sono riuscito a trascrivere, Sir (\(dettaglio)).")
+        return (nil, "Non sono riuscito a trascrivere, Sir: riprovi tra un momento.")   // 15.0 (20): niente dettaglio tecnico
     }
 
     // MARK: Dialogo con il cervello
@@ -1960,7 +1960,7 @@ final class JarvisOrologio: NSObject, ObservableObject {
         if codice == 401 { return .nonAutorizzato }
         guard codice == 200 else {
             if let canale, canale.esito == nil { canale.presa.chiudi(); return .ripiega }   // idea D: la strada di prima
-            return .errore("Il cervello ha risposto con un errore (codice \(codice)).")
+            return .errore("Il mio cervello ha avuto un intoppo, Sir. Riprovi tra un momento.")   // 15.0 (20): senza il codice, come l'iPhone
         }
 
         for try await riga in righe.lines {

@@ -132,7 +132,7 @@ final class Wiretap: ObservableObject {
         do {
             try accendiMicrofono(categoria: AVAudioSession.sharedInstance().category != .playAndRecord)
         } catch {
-            problema = "Il microfono non parte: \(error.localizedDescription)"
+            problema = "Il microfono non parte, Sir: riprovi tra un momento."   // 15.0 (20): niente testo di iOS
             WiretapAperto.microfono(false)
             return
         }
@@ -451,7 +451,7 @@ struct VistaWiretap: View {
                     .onChange(of: w.testo) { withAnimation { proxy.scrollTo("fine", anchor: .bottom) } }
                 }
 
-                if let p = w.problema { Text(p).font(.footnote).foregroundStyle(.orange) }
+                if let p = w.problema { AvvisoJarvis(testo: p, errore: true) }   // 15.0 (20)
 
                 if w.attivo || w.confermato.isEmpty {
                     Button {

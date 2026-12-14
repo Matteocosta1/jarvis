@@ -995,7 +995,8 @@ struct CatturaStanza: UIViewRepresentable {
         nonisolated func captureView(shouldPresent roomDataForProcessing: CapturedRoomData, error: Error?) -> Bool {
             if annullata { return false }
             if let error {
-                Task { @MainActor in self.errore("SCANSIONE INTERROTTA · \(error.localizedDescription.uppercased())") }
+                let motivo = motivoScansione(error)                                  // 15.0 (20): il motivo nostro, non il testo di iOS
+                Task { @MainActor in self.errore("SCANSIONE INTERROTTA · \(motivo)") }
                 return false
             }
             Task {

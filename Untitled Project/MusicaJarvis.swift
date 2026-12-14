@@ -121,7 +121,7 @@ final class LettoreMusica: ObservableObject {
         do {
             for _ in 0...k { try await lettore.skipToNextEntry() }
         } catch {
-            errore = "Apple Music: \(error.localizedDescription)"
+            errore = CatalogoMusica.nonRisponde
         }
         await play()
     }
@@ -235,7 +235,7 @@ final class LettoreMusica: ObservableObject {
             try await lettore.play()
             errore = nil
         } catch {
-            errore = "Apple Music: \(error.localizedDescription)"
+            errore = CatalogoMusica.nonRisponde
         }
         aggiorna()
     }
@@ -246,14 +246,14 @@ final class LettoreMusica: ObservableObject {
     func pausa() { fermataDaJarvis = false; lettore.pause(); aggiorna() }
 
     func avanti() async {
-        do { try await lettore.skipToNextEntry() } catch { errore = "Apple Music: \(error.localizedDescription)" }
+        do { try await lettore.skipToNextEntry() } catch { errore = CatalogoMusica.nonRisponde }
         aggiorna()
     }
 
     /// Come nel mockup: dopo 3 secondi torna all'inizio del brano, prima va al brano precedente.
     func indietro() async {
         if lettore.playbackTime > 3 { lettore.restartCurrentEntry() } else {
-            do { try await lettore.skipToPreviousEntry() } catch { errore = "Apple Music: \(error.localizedDescription)" }
+            do { try await lettore.skipToPreviousEntry() } catch { errore = CatalogoMusica.nonRisponde }
         }
         aggiorna()
     }
@@ -345,6 +345,7 @@ final class LettoreMusica: ObservableObject {
 nonisolated enum CatalogoMusica {
     static let senzaPermesso = "Per la musica serve il permesso ad Apple Music: Impostazioni › Jarvis › Contenuti multimediali e Apple Music."
     /// Decisione 34: Apple Music non ha dato niente (senza rete, o MusicKit non attivo per l'app): OGGI non resta vuoto in silenzio.
+    /// 15.0 (20): anche quando play, avanti, indietro o la coda non vanno (prima JARVIS diceva a voce il testo di iOS).
     static let nonRisponde = "Apple Music non risponde, Sir: riprovi tra poco."
 
     static func autorizzato() async -> Bool {
@@ -541,7 +542,7 @@ struct VistaMusica: View {
             // non si scrivono più nella pagina (come il mockup, che non li ha). Resta solo l'avviso quando manca il permesso o
             // l'abbonamento ad Apple Music, senza il quale la sezione non può funzionare
             if let avviso {
-                Pannello(tinta: .ciano) { Text(avviso).font(.footnote).foregroundStyle(.orange) }
+                AvvisoJarvis(testo: avviso, errore: true)                        // 15.0 (20): l'errore nel riquadro JARVIS
             }
             schede
             VStack(alignment: .leading, spacing: 14) { pagina }

@@ -2799,7 +2799,7 @@ final class Jarvis: NSObject, ObservableObject {
         let codice = (resp as? HTTPURLResponse)?.statusCode ?? 0
         if let unico, !unico.gestito, codice != 200 { unico.presa.chiudi(); return .ripiega }   // idea D: la strada di prima
         if codice == 401 { return .errore("La parola d'ordine non coincide, Sir. La controlli nelle impostazioni.") }
-        guard codice == 200 else { return .errore("Il mio cervello ha risposto con un errore (codice \(codice)).") }
+        guard codice == 200 else { return .errore("Il mio cervello ha avuto un intoppo, Sir. Riprovi tra un momento.") }   // 15.0 (20): senza il codice
 
         for try await riga in righe.lines {
             try Task.checkCancellation()        // interrotto: le righe già arrivate non vanno più lette né dette

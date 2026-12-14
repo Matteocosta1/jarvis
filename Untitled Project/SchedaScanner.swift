@@ -88,7 +88,7 @@ struct VistaScanner: View {
                 .frame(maxWidth: .infinity)
             }
             if let errore {
-                Pannello(tinta: .orange) { Text(errore).font(.footnote).foregroundStyle(.orange) }
+                AvvisoJarvis(testo: errore, errore: true)   // 15.0 (20)
             }
             if let p = prodotto { scheda(p) }
             if !storico.isEmpty {
@@ -185,10 +185,8 @@ struct VistaScanner: View {
             .clipShape(RoundedRectangle(cornerRadius: 18))
             .overlay(RoundedRectangle(cornerRadius: 18).stroke(tinta.opacity(0.3), lineWidth: 1))
         } else {
-            Pannello(tinta: .orange) {
-                Text("La fotocamera non può leggere i codici in questo momento (permesso negato o dispositivo non compatibile). Può scrivere il numero qui sotto.")
-                    .font(.footnote).foregroundStyle(.orange)
-            }
+            AvvisoJarvis(testo: "La fotocamera non può leggere i codici in questo momento (permesso negato o dispositivo non compatibile). Può scrivere il numero qui sotto.",
+                         errore: true)                                                   // 15.0 (20)
         }
         HStack(spacing: 8) {
             TextField("oppure scriva il numero del codice", text: $codiceAMano)

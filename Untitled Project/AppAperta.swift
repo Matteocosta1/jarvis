@@ -481,7 +481,7 @@ struct AppAperta: View {
                 }
             } else if let errore {
                 VStack {
-                    Text(errore).font(.footnote).foregroundStyle(.orange).padding(16)
+                    AvvisoJarvis(testo: errore, errore: true).padding(16)   // 15.0 (20)
                     Spacer()
                 }
             } else {

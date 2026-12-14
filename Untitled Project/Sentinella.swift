@@ -592,8 +592,8 @@ struct VistaSentinella: View {
         }
         .overlay(alignment: .center) {
             if let p = s.problema {
-                Text(p).font(.footnote).foregroundStyle(.orange).padding().background(Color.black.opacity(0.8))
-                    .clipShape(RoundedRectangle(cornerRadius: 12)).padding()
+                AvvisoJarvis(testo: p, errore: true)                             // 15.0 (20): sopra la telecamera, sul fondo nero di prima
+                    .background(Color.black.opacity(0.8), in: RoundedRectangle(cornerRadius: 12)).padding()
             }
         }
         .onChange(of: oscurato) { _, nero in s.mostraImmagine(!nero) }      // 13.9 (4): con lo schermo nero l'immagine non si prepara

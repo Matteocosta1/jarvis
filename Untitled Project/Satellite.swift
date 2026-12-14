@@ -333,7 +333,7 @@ struct VistaSatellite: View {
             if let avviso { AvvisoJarvis(testo: avviso) }
             VStack(spacing: 8) {
                 if errore {
-                    Text("Non raggiungo la memoria, Sir.").font(.system(size: 14)).foregroundStyle(.orange)
+                    AvvisoJarvis(testo: "Non raggiungo la memoria, Sir.", errore: true)   // 15.0 (20)
                 } else if tutti.isEmpty {
                     Text("Nessun luogo salvato, Sir: dica «Jarvis, ricorda questo luogo» dove si trova.")
                         .font(.system(size: 13)).foregroundStyle(Color.tenue).frame(maxWidth: .infinity).padding(.vertical, 20)

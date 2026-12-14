@@ -38,7 +38,7 @@ struct VistaMeteo: View {
                 }
                 attribuzione
             } else if let errore {
-                Text(errore).font(.footnote).foregroundStyle(.orange)
+                AvvisoJarvis(testo: errore, errore: true)   // 15.0 (20): l'errore nel riquadro JARVIS
             } else {
                 AttesaAnello(tinta: tinta).frame(maxWidth: .infinity).padding(.top, 50)   // 8 nov: l'anello del mockup (.attesa-l)
             }
@@ -210,7 +210,7 @@ struct VistaMeteo: View {
                 legale = a.legalPageURL
             }
         } catch {
-            errore = "Apple Meteo non risponde, Sir (\(error.localizedDescription))."
+            errore = "Apple Meteo non risponde, Sir: riprovi tra poco."   // 15.0 (20): niente testo di iOS
         }
     }
 }
@@ -549,7 +549,7 @@ struct VistaPosta: View {
                     Divider().overlay(tinta.opacity(0.15))
                 }
             } else if let errore {
-                Text(errore).font(.footnote).foregroundStyle(.orange)
+                AvvisoJarvis(testo: errore, errore: true)   // 15.0 (20): l'errore nel riquadro JARVIS
             } else {
                 AttesaAnello(tinta: tinta).frame(maxWidth: .infinity).padding(.top, 40)   // 8 nov: l'anello del mockup (.attesa-l), come nell'elenco del mockup
             }
@@ -786,7 +786,7 @@ struct LettoreMail: View {
                             .textSelection(.enabled)
                             .frame(maxWidth: .infinity, alignment: .leading)
                     } else if let errore {
-                        Text(errore).font(.footnote).foregroundStyle(.orange)
+                        AvvisoJarvis(testo: errore, errore: true)   // 15.0 (20): l'errore nel riquadro JARVIS
                     } else {
                         AttesaAnello(tinta: tinta).frame(maxWidth: .infinity).padding(.top, 40)
                     }
@@ -1029,7 +1029,7 @@ struct VistaSpesa: View {
                     .opacity(mostrato ? 0 : 1)    // sfuma in 0,25 s mentre la pagina si stampa, come nel mockup
             }
             if errore && !caricata && mostrato {
-                Text("Non raggiungo la lista, Sir.").foregroundStyle(.orange)
+                AvvisoJarvis(testo: "Non raggiungo la lista, Sir.", errore: true)   // 15.0 (20)
             }
         }
         .toolbarColorScheme(.dark, for: .navigationBar)
