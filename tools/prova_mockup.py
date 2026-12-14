@@ -223,10 +223,19 @@ async def elimina(pw):
     prova(await tasto() == "CONFERMA", "ELIMINA toccato: CONFERMA")
     await pg.click("#axEsitoEl"); await pg.wait_for_timeout(500)
     prova("«Dispensa» eliminata, Sir." in await esito() and "dispensa" not in await righe(), "CONFERMA: Dispensa eliminata, via dall'elenco")
+    # un progetto in costruzione non si elimina: JARVIS lo dice, senza CONFERMA
+    await pg.fill("#axDesc", "un sito per la mostra di marzo"); await pg.click("#axCrea"); await pg.wait_for_timeout(800)
+    nuova = await pg.evaluate("document.querySelector('#axLista [data-apri] .cant')?.closest('[data-apri]').dataset.apri || ''")
+    if nuova:
+        await swipe(nuova, 130)
+        prova("La sto costruendo, Sir: la elimino quando ha finito." in await esito() and await tasto() == "", "in costruzione: «La sto costruendo», niente CONFERMA")
+    else:
+        prova(False, "CREA non ha messo un progetto in costruzione")
     await swipe("king-rusto", 130)
     prova("La tolgo anche da internet." in await esito(), "online (King Rusto): «La tolgo anche da internet.»")
     await pg.click("#axEsitoEl"); await pg.wait_for_timeout(400)
-    for id in await righe():                                # tutti via, poi gli ologrammi
+    await pg.wait_for_timeout(15000)                        # la nuova finisce di costruirsi, poi tutti via e gli ologrammi
+    for id in await righe():
         await swipe(id, 130)
         await pg.click("#axEsitoEl"); await pg.wait_for_timeout(400)
     prova(not await righe(), "tolti tutti i progetti")

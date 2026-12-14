@@ -203,6 +203,7 @@ final class OfficinaApp: ObservableObject {
         let errore = o["errore"] as? String
         guard o["ok"] as? Bool == true || errore == "progetto non trovato" else { return errore ?? "" }
         progetti.removeAll { $0.id == a.id }
+        if daAprire == a.id { daAprire = nil }       // una notifica di questo progetto toccata prima: non aspetta più di aprirlo
         return nil
     }
 
@@ -1529,23 +1530,29 @@ struct LevaApp: View {
 private struct ScorriElimina: ViewModifier {
     let attivo: Bool
     let chiedi: () -> Void
-    @State private var dx: CGFloat = 0
-    @State private var oltre = false
-    @State private var orizzontale: Bool?
-    private static let soglia: CGFloat = 76
+    /// 14 dic (debug): il trascinamento in uno stato di gesto, non in @State: se lo scorrimento della pagina prende il dito a metà,
+    /// iOS annulla il gesto senza chiamare `onEnded` e la riga restava spostata con ELIMINA scoperto. Così torna da sola al suo posto.
+    @GestureState(resetTransaction: Transaction(animation: .timingCurve(0.2, 0.8, 0.2, 1, duration: 0.3))) private var tiro = Tiro()
+    fileprivate static let soglia: CGFloat = 76
     private static let rosso = Color(red: 1, green: 107 / 255, blue: 107 / 255)          // #ff6b6b
+
+    fileprivate struct Tiro {
+        var dx: CGFloat = 0
+        var orizzontale: Bool?
+        var oltre: Bool { -dx >= ScorriElimina.soglia }
+    }
 
     func body(content: Content) -> some View {
         content
-            .offset(x: dx)
+            .offset(x: tiro.dx)
             .background(alignment: .trailing) {
-                if dx < -1 { zona }
+                if tiro.dx < -1 { zona }
             }
             .simultaneousGesture(trascina, including: attivo ? .all : .subviews)
     }
 
     private var zona: some View {
-        let largo = max(0, -dx - 6)
+        let largo = max(0, -tiro.dx - 6), oltre = tiro.oltre
         return ZStack {
             RoundedRectangle(cornerRadius: 14).fill(Self.rosso.opacity(oltre ? 0.12 : 0.05))
             RoundedRectangle(cornerRadius: 14).stroke(Self.rosso.opacity(oltre ? 0.75 : 0.35), lineWidth: 1)
@@ -1563,20 +1570,17 @@ private struct ScorriElimina: ViewModifier {
 
     private var trascina: some Gesture {
         DragGesture(minimumDistance: 18)
-            .onChanged { v in
+            .updating($tiro) { v, s, _ in
                 let x = v.translation.width, y = v.translation.height
-                if orizzontale == nil { orizzontale = x < 0 && abs(x) > abs(y) * 2 }
-                guard orizzontale == true else { return }
+                if s.orizzontale == nil { s.orizzontale = x < 0 && abs(x) > abs(y) * 2 }
+                guard s.orizzontale == true else { return }
                 let t = min(0, x)
-                dx = t < -Self.soglia ? -Self.soglia - (-t - Self.soglia) * 0.25 : t      // oltre la soglia, elastico
-                oltre = -t >= Self.soglia
+                s.dx = t < -Self.soglia ? -Self.soglia - (-t - Self.soglia) * 0.25 : t      // oltre la soglia, elastico
             }
-            .onEnded { _ in
-                let chiede = orizzontale == true && oltre
-                orizzontale = nil
-                oltre = false
-                withAnimation(.timingCurve(0.2, 0.8, 0.2, 1, duration: 0.3)) { dx = 0 }
-                if chiede { chiedi() }
+            .onEnded { v in
+                // lasciato oltre la soglia, ancora di lato: chiede (la riga torna da sola al suo posto)
+                let x = v.translation.width, y = v.translation.height
+                if x <= -Self.soglia, abs(x) > abs(y) { chiedi() }
             }
     }
 }

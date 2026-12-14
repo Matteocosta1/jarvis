@@ -3952,3 +3952,18 @@ chiede se dobbiamo eliminare il progetto», come nel resto dell'app.
 - **15.0 (17): commit e278d23, Compila run 49219661112 VERDE** (prove del dialogo e della voce verdi, 0 errori, 0 warning; gratis,
   repository pubblico). jarvis-app v20 pubblicata (stessa impronta del commit, prova d'accensione superata, gratis). Mockup
   1797226171-9537. Crediti API: 0 $. Da provare: Workshop › swipe a sinistra su Mostra › CONFERMA.
+
+## 14 dic, 07:09–07:45 · 15.0 (18): DEBUG DELLO SWIPE (il signore: «debug»)
+La lista fissa sulla 15.0 (17). La 17 non risulta installata (nessuna misura dal telefono): la 18 la sostituisce (stesso contenuto più
+le correzioni), così il carico su TestFlight non si scontra se la 17 era già partita.
+- **Corretto (iPhone):** se lo scorrimento della pagina prendeva il dito a metà dello swipe, iOS annullava il gesto senza chiamare la
+  fine e la riga restava spostata con ELIMINA scoperto. Ora il trascinamento sta in uno stato di gesto (`@GestureState`): annullato,
+  torna da solo al suo posto. Chiede solo se il dito si alza oltre la soglia, ancora di lato.
+- **Corretto (iPhone):** una notifica di un progetto toccata e poi il progetto eliminato: l'app continuava ad aspettare di aprirlo e
+  l'avrebbe aperto se un progetto nuovo avesse preso lo stesso nome. Ora l'attesa si cancella con lui.
+- **Corretto (mockup):** uno swipe annullato dal browser (pointercancel) oltre la soglia chiedeva lo stesso: ora torna e basta, come l'app.
+- **Prova nuova del mockup:** un progetto in costruzione non si elimina («La sto costruendo», niente CONFERMA). 125 su 125.
+- **Controllati e giusti:** le frasi intere (domanda, fatta, non fatta coi motivi del server), i nomi degli stati sul server (`coda`,
+  `corsa`, `costruzione`), le automazioni che usano il progetto (`passi` con `app`), il riquadro che sale in cima, CONFERMA › ELIMINA
+  dopo 3 secondi, swipe di un altro progetto o tocco di un'automazione mentre una domanda è aperta (la domanda nuova prende il posto),
+  la tab 3V (swipe spento), l'orologio (rilegge l'elenco).
