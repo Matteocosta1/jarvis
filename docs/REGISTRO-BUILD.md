@@ -4174,4 +4174,4 @@ Sul telefono alle 15:49 c'era la 15.0 (18) (l'estensione JarvisVoce si presenta 
   20:30); per 16:56 e 20:30 i tempi escludono che le abbia ridette lui (26 parole in ~4 s, 19 in ~2 s): il riconoscimento riscrive la
   frase da capo e `pezzoNuovo` la prende per un pezzo nuovo. **Visto, non corretto** (rara, senza danni; la correzione toccherebbe il
   cuore dell'ascolto). Si ricontrolla a ogni analisi con `signore ~* '((\w+[ ,.]+){6}).*\1'` su jarvis_giornata. Regola del signore:
-  una correzione si propone solo se si è sicuri che è giusta e che migliora davvero (vedi CLAUDE.md, «Come si lavora»).
+  una correzione si propone solo se si è sicuri che sia giusta e che migliori davvero (vedi CLAUDE.md, «Come si lavora»).

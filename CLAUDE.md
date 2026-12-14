@@ -43,7 +43,7 @@ Novembre: ~2.130 minuti di controlli su questo repo (226 Compila: 162 verdi, 24 
 
 **Prima di fare**
 - **Si parla solo quando si è sicuri (15 dic 2026, il signore: «se sei sicuro, parli; se no, non dici niente»).** Una correzione o un
-  miglioramento (build, app, velocità, fluidità quotidiana) si propone solo se si è sicuri che è giusto e che migliora davvero,
+  miglioramento (build, app, velocità, fluidità quotidiana) si propone solo se si è sicuri che sia giusto e che migliori davvero,
   già pesato con quante volte succede e quanto rischia. Se non si è sicuri, non si propone: niente tempo né soldi buttati.
 - Prima di modificare il codice: spiegare in parole semplici cosa si vuole fare e aspettare il suo sì. Per una correzione semplice si fa solo quella, senza aggiungere altro.
 - Ogni scelta tecnica o di struttura (come dividere sezioni, schermate, file) va chiesta e approvata prima. L'app vera deve essere identica al mockup approvato.
