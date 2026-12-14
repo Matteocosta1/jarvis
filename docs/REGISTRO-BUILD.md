@@ -3998,3 +3998,25 @@ le correzioni), così il carico su TestFlight non si scontra se la 17 era già p
   - dati vecchi: al posto di «resta vero… ripeti quello» → «Quello che c'è in una sezione lo dici solo da quello che hai visto (sullo schermo, con uno strumento), mai a memoria; se non è di adesso, di' quando l'hai visto.»;
   - prezzi: «italiani in euro, o del paese che dice lui».
   Istruzioni 101.035 caratteri (+61 sul 342). TypeScript 0 errori, prova di «valuta» 11/11.
+
+## 14 dic, 11:22–12:10 · CERVELLO 343 RIFATTO: ISTRUZIONI DEL 342 PAROLA PER PAROLA, CORREZIONI SOLO NEL CODICE (il signore: «non voglio che sposti qualcos'altro. Quindi evita questo»)
+- Le riscritture delle istruzioni qui sopra (commit bb5f2a2 e 9e73216) sono **scartate**: il file riparte dal 342 (c9357b9, sha256 6637eba5…)
+  e le istruzioni e gli strumenti sono identici byte per byte (verificato). Ogni turno che non tocca i casi sotto è uguale al 342, e la
+  cache delle istruzioni non si riscrive.
+- Le correzioni sono righe del turno, come il meteo del v220: compaiono SOLO nella frase che ne parla.
+  1. **Workshop** (errore delle 06:12): se nomina il Workshop (`PARLA_DEL_WORKSHOP`) e la sezione non è sullo schermo, entra la riga
+     «[Workshop adesso (la sezione non è aperta; i costi li mostra la sezione): progetti: Mostra (sito, pronta)]», letta da jarvis_app
+     (circa 50 ms, tetto 0,8 s, stati scritti come nell'app, costruzione ferma da 12 minuti = non finita). Il conto del mese no: lo calcola
+     solo jarvis-app, e un numero diverso da quello a schermo è peggio di nessuno. La funzione jarvis-app non si chiama: fredda ci mette
+     1,5–4 s (mediana 1,5 s nei registri del 13–14 dic).
+  2. **Prezzi** (errore delle 09:28): nei turni che parlano di prezzi, vendere, valutare (`PARLA_DI_PREZZI`, non «Matteo Costa») la nota
+     «un prezzo che dici è del mercato italiano, in euro, se il signore non indica un altro paese; il prezzo di un altro paese non conferma
+     quello italiano: se trovi solo quello, dillo».
+  3. **Dettagli salvati** (errore delle 09:31): nei turni che chiedono di ricordare, segnare, annotare (`CHIEDE_DI_SALVARE`, non «ti ricordi»)
+     la nota «se salvi qualcosa (ricordo, nota, promemoria), dentro ci vanno tutti i dettagli detti dal signore, numeri e nomi compresi».
+  4. **Opus** (0,48 $ delle 09:28): «valuta» con un pronome davanti non manda più su Opus (11 frasi provate).
+- Non corretti, perché si correggono solo nelle istruzioni (e lì sposterebbero altro): «[Schermo]» detto a voce, «la apro? Aperta»,
+  «lo verifico prima dei test». Uno su 187 risposte ciascuno.
+- Prove: inneschi con le frasi vere del dialogo e quelle dove non deve scattare (20/20), riga del Workshop con tutti gli stati, database
+  giù → niente riga (4/4), TypeScript 6 errori come il 342 (quelli dello shim), nessuno nuovo.
+- Da pubblicare solo col suo via (prova generale circa 1–1,5 $). Da tornare indietro: 342 (c9357b9).
