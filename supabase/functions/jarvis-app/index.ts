@@ -25,6 +25,9 @@
 //     o 422 { errore } col motivo detto da JARVIS («Non posso leggere la sua posta da qui…»)
 //   { azione: "auto_accendi", id, accesa } → { automazione }     la leva della riga
 //   { azione: "auto_elimina", id } → { ok }                       ELIMINA › CONFERMA nel riquadro (15.0 (14))
+//   { azione: "elimina", id } → { ok }      14 dic: un progetto via per sempre (lo swipe sulla riga, poi CONFERMA nel riquadro);
+//     se è online la pagina esce anche da GitHub Pages. No (409) se si sta costruendo, se un programma sta girando o se
+//     un'automazione lo usa. Gratis
 //   { azione: "avvia", id } → { avvio }                          un programma su GitHub (jarvis-programmi, privato)
 //   { azione: "avvio", id } → { avvio }                          l'ultimo avvio del programma (stato, registro, minuti)
 //   { azione: "giro" } → { fatte, fermi }                        pg_cron «jarvis-app-auto», ogni minuto solo se serve
@@ -330,7 +333,8 @@ async function mese() {
   const ids = [...new Set(create.map((r) => String(r.app?.app ?? "")).filter(Boolean))];
   const { data: nomi } = ids.length ? await db.from("jarvis_app").select("id, nome").in("id", ids) : { data: [] };
   const nomeDiId = new Map(((nomi ?? []) as any[]).map((x) => [String(x.id), String(x.nome)]));
-  const cara = create.map((r) => ({ nome: nomeDiId.get(String(r.app?.app ?? "")) ?? String(r.app?.app ?? "app"), costo: costo(r) })).sort((x, y) => y.costo - x.costo)[0] ?? null;
+  // 14 dic: un progetto eliminato tiene il suo nome nella riga della creazione (lo scrive `elimina`), così il conto resta vero
+  const cara = create.map((r) => ({ nome: nomeDiId.get(String(r.app?.app ?? "")) ?? String(r.app?.nome ?? "un'app eliminata"), costo: costo(r) })).sort((x, y) => y.costo - x.costo)[0] ?? null;
   const somma = (v: any[]) => v.reduce((t, r) => t + costo(r), 0);
   // pezzo 6: i programmi avviati su GitHub questo mese (minuti del repository privato, dentro i gratis del piano)
   const avvii = ((av ?? []) as any[]).filter((r) => giornoRoma(new Date(r.creato)).slice(0, 7) === oggi.slice(0, 7));
@@ -1075,6 +1079,36 @@ async function servi(req: Request): Promise<Response> {
     const { data, error } = await db.from("jarvis_automazioni").delete().eq("id", Number(corpo?.id)).select("id");
     if (error) { console.error("jarvis-app auto_elimina", error.message); return json({ errore: "il database non l'ha eliminata" }, 500); }
     if (!data?.length) return json({ errore: "automazione non trovata" }, 404);
+    return json({ ok: true });
+  }
+  if (azione === "elimina") {
+    // 14 dic (il signore: «si fa uno swipe e ci chiede se dobbiamo eliminare il progetto»): versioni, dati e avvii se ne vanno
+    // con lui (ON DELETE CASCADE); la pagina online esce prima da GitHub Pages, così niente resta in giro
+    const id = String(corpo?.id ?? "");
+    const { data: a } = await db.from("jarvis_app").select("id, nome, stato, online").eq("id", id).maybeSingle();
+    if (!a) return json({ errore: "progetto non trovato" }, 404);
+    if ((a as any).stato === "costruzione") return json({ errore: "la sto ancora costruendo" }, 409);
+    const { data: usi } = await db.from("jarvis_automazioni").select("nome").contains("passi", [{ app: id }]).limit(3);
+    if (usi?.length) return json({ errore: `la usa l'automazione «${(usi[0] as any).nome}»: elimini prima quella` }, 409);
+    const { data: gira } = await db.from("jarvis_avvii").select("id").eq("app", id).in("stato", ["coda", "corsa"]).limit(1);
+    if (gira?.length) return json({ errore: "sta girando adesso" }, 409);
+    if ((a as any).online) {
+      if (!GITHUB) return json({ errore: "manca la chiave di GitHub per toglierla da internet" }, 500);
+      const percorso = `https://api.github.com/repos/${PAGINE}/contents/${id}/index.html`;
+      const g = await fetch(percorso, { headers: GH_H });
+      if (g.ok) {
+        const sha = (await g.json()).sha;
+        const d = await fetch(percorso, { method: "DELETE", headers: { ...GH_H, "content-type": "application/json" },
+          body: JSON.stringify({ message: `JARVIS: elimina ${(a as any).nome}`, sha }) });
+        if (!d.ok) { console.error("jarvis-app elimina GitHub", id, d.status); return json({ errore: "non riesco a toglierla da internet: resta online" }, 502); }
+      } else if (g.status !== 404) { console.error("jarvis-app elimina GitHub", id, g.status); return json({ errore: "GitHub non risponde: resta online" }, 502); }
+    }
+    // i costi restano veri: la riga della creazione si tiene il nome (il conto del mese dice ancora «La più cara: Mostra»)
+    const { data: spese } = await db.from("jarvis_consumi").select("id, app").eq("servizio", "app").eq("app->>app", id).in("esito", ["app_crea", "app_troncata"]).limit(20);
+    await Promise.all(((spese ?? []) as any[]).map((r) => db.from("jarvis_consumi").update({ app: { ...(r.app ?? {}), nome: (a as any).nome } }).eq("id", r.id)));
+    const { data, error } = await db.from("jarvis_app").delete().eq("id", id).select("id");
+    if (error) { console.error("jarvis-app elimina", id, error.message); return json({ errore: "il database non l'ha eliminata" }, 500); }
+    if (!data?.length) return json({ errore: "progetto non trovato" }, 404);
     return json({ ok: true });
   }
   if (azione === "avvia") {

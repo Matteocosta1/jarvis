@@ -203,6 +203,7 @@ MARK XV (sezione App) e la pagina «JARVIS App» (`/home/claude/app-mock`, pagin
   «stanotte creami …» (col verbo), «dammi delle idee» (le dice), «costruisci ora / fallo ora <progetto>», «apri <progetto>» (nome intero,
   posizione «la seconda», parole del nome; con più progetti chiede quale; il nome di una sezione resta la sezione). Dentro un progetto
   «‹ Workshop» o «Jarvis, torna» tornano all'elenco.
+- **Elimina (15.0 (17)):** lo swipe a sinistra sulla riga di un progetto, poi CONFERMA nel riquadro (3 secondi, poi ELIMINA); online esce anche da GitHub Pages; no se si costruisce, se gira o se un'automazione lo usa. Solo iPhone (sul polso le carte non si toccano).
 - **Da fare (13 dic, il signore: «lo faremo, per ora basta così»):** (a) ~~strada 1~~ fatta nella 15.0 (15); mockup in MARK XV e «JARVIS Workshop»
   (13 dic): `window.JARVIS` nelle app con `scansiona()` (scanner a schermo pieno con la X nel cerchio, solo iPhone), `excel(nome, colonne, righe)`
   (file .xlsx vero, € col punto delle migliaia e riga Totale; nell'iPhone «Condividi» di iOS), `web(url)` (lettura tramite `jarvis-app`),

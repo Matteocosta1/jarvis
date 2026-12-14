@@ -195,6 +195,17 @@ final class OfficinaApp: ObservableObject {
         return nil
     }
 
+    /// 14 dic · lo swipe sulla riga, poi CONFERMA nel riquadro: il progetto via per sempre (versioni, dati e avvii con lui; se è
+    /// online, anche da GitHub Pages). Gratis. Nil: eliminato, anche se un altro dispositivo l'aveva già tolto; "" se l'officina non
+    /// risponde; se no il motivo («la usa l'automazione «Backup»: elimini prima quella»).
+    func eliminaProgetto(_ a: ProgettoApp) async -> String? {
+        guard let o = await chiamaApp(["azione": "elimina", "id": a.id]) else { return "" }
+        let errore = o["errore"] as? String
+        guard o["ok"] as? Bool == true || errore == "progetto non trovato" else { return errore ?? "" }
+        progetti.removeAll { $0.id == a.id }
+        return nil
+    }
+
     /// La leva di un'automazione: accesa riparte dalla prossima volta da adesso. Gratis.
     func accendi(_ a: AutomazioneApp, _ accesa: Bool) async -> Bool {
         if let i = automazioni.firstIndex(where: { $0.id == a.id }) { automazioni[i].accesa = accesa }   // subito sullo schermo
@@ -467,6 +478,7 @@ struct VistaApp: View {
     @State private var tabApp: String?
     // 15.0 (14): l'automazione di cui parla il riquadro (il tasto ELIMINA) e la conferma di 3 secondi, come Studio, Satellite e Lidar
     @State private var autoRiquadro: String?
+    @State private var appRiquadro: String?          // 14 dic: il progetto di cui chiede (lo swipe sulla riga), il tasto CONFERMA
     @State private var eliminaSicuro = false
     @State private var giroElimina = 0
     @FocusState private var scrive: Bool
@@ -674,6 +686,7 @@ struct VistaApp: View {
     private func dice(_ t: String, costo: String = "", idee nuove: [IdeaApp] = [], tieniHUD: Bool = false) {
         if !tieniHUD { hudScelto = "" }
         autoRiquadro = nil                                    // 15.0 (14): una frase nuova toglie il tasto ELIMINA
+        appRiquadro = nil
         eliminaSicuro = false
         esito = t
         esitoCosto = costo
@@ -700,22 +713,30 @@ struct VistaApp: View {
                     }
                 }
             }
-            // 15.0 (14): toccata la riga di un'automazione, sotto la frase ELIMINA › CONFERMA (3 secondi), come Studio, Satellite e Lidar
+            // 15.0 (14): toccata la riga di un'automazione, sotto la frase ELIMINA › CONFERMA (3 secondi), come Studio, Satellite e Lidar.
+            // 14 dic: lo stesso tasto per un progetto, dopo lo swipe sulla sua riga (parte già da CONFERMA: lo swipe è il primo tocco)
             if let id = autoRiquadro, let a = officina.automazioni.first(where: { $0.id == id }) {
-                let rosso = Color(red: 1, green: 107 / 255, blue: 107 / 255)                                    // #ff6b6b
-                Button { toccaElimina(a) } label: {
-                    Text(eliminaSicuro ? "CONFERMA" : "ELIMINA")
-                        .font(.system(size: 9, weight: .semibold, design: .monospaced)).tracking(1)
-                        .foregroundStyle(eliminaSicuro ? rosso : Color.ciano)
-                        .padding(.vertical, 6).padding(.horizontal, 10).frame(minHeight: 30)
-                        .overlay(RoundedRectangle(cornerRadius: 8).stroke(eliminaSicuro ? rosso.opacity(0.6) : Color.ciano.opacity(0.3), lineWidth: 1))
-                        .contentShape(RoundedRectangle(cornerRadius: 8))
-                }
-                .buttonStyle(StileStark())
-                .padding(.top, 2)
-                .accessibilityLabel(eliminaSicuro ? "Conferma: elimina \(a.nome)" : "Elimina \(a.nome)")
+                tastoElimina(a.nome) { toccaElimina(a) }
+            } else if let id = appRiquadro, let p = officina.progetti.first(where: { $0.id == id }) {
+                tastoElimina(p.nome) { toccaEliminaProgetto(p) }
             }
         }
+        .id("riquadroWorkshop")
+    }
+
+    private func tastoElimina(_ nome: String, _ azione: @escaping () -> Void) -> some View {
+        let rosso = Color(red: 1, green: 107 / 255, blue: 107 / 255)                                            // #ff6b6b
+        return Button(action: azione) {
+            Text(eliminaSicuro ? "CONFERMA" : "ELIMINA")
+                .font(.system(size: 9, weight: .semibold, design: .monospaced)).tracking(1)
+                .foregroundStyle(eliminaSicuro ? rosso : Color.ciano)
+                .padding(.vertical, 6).padding(.horizontal, 10).frame(minHeight: 30)
+                .overlay(RoundedRectangle(cornerRadius: 8).stroke(eliminaSicuro ? rosso.opacity(0.6) : Color.ciano.opacity(0.3), lineWidth: 1))
+                .contentShape(RoundedRectangle(cornerRadius: 8))
+        }
+        .buttonStyle(StileStark())
+        .padding(.top, 2)
+        .accessibilityLabel(eliminaSicuro ? "Conferma: elimina \(nome)" : "Elimina \(nome)")
     }
 
     /// Il primo tocco chiede CONFERMA per 3 secondi, il secondo elimina (come l'archivio del Lidar). Lo stato cambia subito, nel
@@ -1036,9 +1057,11 @@ struct VistaApp: View {
         .overlay(RoundedRectangle(cornerRadius: 14).stroke(a.online != nil ? tinta.opacity(0.42) : Self.bordo, lineWidth: 1))
         .contentShape(RoundedRectangle(cornerRadius: 14))
         .onTapGesture { toccaRiga(a) }
+        .modifier(ScorriElimina(attivo: !dietro) { chiediElimina(a) })         // 14 dic: lo swipe chiede se eliminarla
         .accessibilityElement(children: .contain)
         .accessibilityAddTraits(.isButton)
         .accessibilityLabel("\(a.nome), \(sottoDi(a))")
+        .accessibilityAction(named: "Elimina") { chiediElimina(a) }
     }
 
     @ViewBuilder private func destra(_ a: ProgettoApp, pct: Int) -> some View {
@@ -1093,6 +1116,45 @@ struct VistaApp: View {
     }
 
     /// L'ultimo giro di un'automazione, scritto nel riquadro di JARVIS.
+    /// 14 dic (il signore: «si fa uno swipe e ci chiede se dobbiamo eliminare il progetto»): JARVIS chiede nel riquadro, e il riquadro
+    /// sale in cima alla pagina (la riga può essere più giù, fuori dalla vista). CONFERMA per 3 secondi, poi ELIMINA, come le automazioni.
+    private func chiediElimina(_ a: ProgettoApp) {
+        Suoni.tocco()
+        if a.inCostruzione { dice("La sto costruendo, Sir: la elimino quando ha finito."); CampoInAlto.porta("riquadroWorkshop"); return }
+        let perso = a.kit || a.tipo == "NEGOZIO" ? "Codice, versioni e dati vanno persi per sempre." : "Codice e versioni vanno persi per sempre."
+        dice("Elimino «\(a.nome)», Sir? \(perso)" + (a.online != nil ? " La tolgo anche da internet." : ""))
+        appRiquadro = a.id
+        giroElimina += 1
+        eliminaSicuro = true
+        let mio = giroElimina
+        Task { try? await Task.sleep(for: .seconds(3)); if giroElimina == mio { eliminaSicuro = false } }
+        CampoInAlto.porta("riquadroWorkshop")
+    }
+
+    /// Come `toccaElimina`: ELIMINA chiede CONFERMA per 3 secondi, CONFERMA elimina (il tasto sparisce subito: niente doppie richieste).
+    private func toccaEliminaProgetto(_ p: ProgettoApp) {
+        giroElimina += 1
+        guard eliminaSicuro else {
+            Suoni.tocco()
+            eliminaSicuro = true
+            let mio = giroElimina
+            Task { try? await Task.sleep(for: .seconds(3)); if giroElimina == mio { eliminaSicuro = false } }
+            return
+        }
+        eliminaSicuro = false
+        appRiquadro = nil
+        Task {
+            if let motivo = await officina.eliminaProgetto(p) {
+                Suoni.errore()
+                dice(motivo.isEmpty ? "Non raggiungo il workshop, Sir: «\(p.nome)» resta." : "Non l'ho eliminata, Sir: «\(p.nome)» resta (\(motivo)).")
+            } else {
+                Suoni.pronto()
+                if scelta == p.id { scelta = nil }
+                dice("«\(p.nome)» eliminata, Sir.")
+            }
+        }
+    }
+
     private func diceAutomazione(_ a: AutomazioneApp) {
         if let u = a.ultima {
             let esito = a.esito.isEmpty ? "fatto" : a.esito
@@ -1457,5 +1519,64 @@ struct LevaApp: View {
         .buttonStyle(.plain)
         .accessibilityLabel(accesa ? "Accesa" : "Spenta")
         .accessibilityAddTraits(accesa ? .isSelected : [])
+    }
+}
+
+// MARK: - 14 dic · ELIMINA un progetto con lo swipe (il signore: «si fa uno swipe e ci chiede se dobbiamo eliminare il progetto»)
+
+/// La riga trascinata verso sinistra scopre ELIMINA (bordo rosso e cestino, come CONFERMA); lasciata oltre la soglia torna al suo
+/// posto e JARVIS chiede nel riquadro. Conta solo il trascinamento orizzontale: in verticale la pagina scorre come sempre.
+private struct ScorriElimina: ViewModifier {
+    let attivo: Bool
+    let chiedi: () -> Void
+    @State private var dx: CGFloat = 0
+    @State private var oltre = false
+    @State private var orizzontale: Bool?
+    private static let soglia: CGFloat = 76
+    private static let rosso = Color(red: 1, green: 107 / 255, blue: 107 / 255)          // #ff6b6b
+
+    func body(content: Content) -> some View {
+        content
+            .offset(x: dx)
+            .background(alignment: .trailing) {
+                if dx < -1 { zona }
+            }
+            .simultaneousGesture(trascina, including: attivo ? .all : .subviews)
+    }
+
+    private var zona: some View {
+        let largo = max(0, -dx - 6)
+        return ZStack {
+            RoundedRectangle(cornerRadius: 14).fill(Self.rosso.opacity(oltre ? 0.12 : 0.05))
+            RoundedRectangle(cornerRadius: 14).stroke(Self.rosso.opacity(oltre ? 0.75 : 0.35), lineWidth: 1)
+            VStack(spacing: 3) {
+                Image(systemName: "trash").font(.system(size: 14, weight: .semibold))
+                Text("ELIMINA").font(.system(size: 8, weight: .bold, design: .monospaced)).tracking(1.2)
+            }
+            .foregroundStyle(Self.rosso.opacity(oltre ? 1 : 0.6))
+            .fixedSize()
+            .opacity(largo > 46 ? 1 : 0)
+        }
+        .frame(width: largo)
+        .accessibilityHidden(true)
+    }
+
+    private var trascina: some Gesture {
+        DragGesture(minimumDistance: 18)
+            .onChanged { v in
+                let x = v.translation.width, y = v.translation.height
+                if orizzontale == nil { orizzontale = x < 0 && abs(x) > abs(y) * 2 }
+                guard orizzontale == true else { return }
+                let t = min(0, x)
+                dx = t < -Self.soglia ? -Self.soglia - (-t - Self.soglia) * 0.25 : t      // oltre la soglia, elastico
+                oltre = -t >= Self.soglia
+            }
+            .onEnded { _ in
+                let chiede = orizzontale == true && oltre
+                orizzontale = nil
+                oltre = false
+                withAnimation(.timingCurve(0.2, 0.8, 0.2, 1, duration: 0.3)) { dx = 0 }
+                if chiede { chiedi() }
+            }
     }
 }

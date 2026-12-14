@@ -7,7 +7,9 @@ Controlla:
      cinque fogli del dock, «‹ Workshop», VOCE su una pagina da leggere e su un programma (le frasi dell'app);
   3. i fogli e i tempi (come AppAperta): VOCE chiusa mentre ascolta non fa niente e non chiude il foglio aperto dopo; VOCE e
      MODIFICA finite chiudono solo il loro foglio; mentre JARVIS lavora il velo non chiude;
-  4. la tab: «CREA A VOCE» crea il progetto e poi dice «Pronta».
+  4. la tab: «CREA A VOCE» crea il progetto e poi dice «Pronta»;
+  5. ELIMINA con lo swipe (14 dic): corto non fa niente; oltre la soglia JARVIS chiede (CONFERMA 3 secondi, poi ELIMINA), il
+     progetto non si apre, CONFERMA lo toglie; tolti tutti, gli ologrammi restano interi.
 Esce con 1 se una prova non passa. Gli errori delle risorse da internet (font di Google) e dei file audio aperti da disco non
 contano: nell'artifact vero ci sono."""
 import asyncio
@@ -108,7 +110,7 @@ async def workshop(pw):
     progetti = await pg.evaluate("""(() => { let g = ''; const r = [];
       for (const e of document.getElementById('axLista').children) {
         if (e.classList.contains('ax-gr')) g = e.querySelector('b').textContent.trim();
-        else if (e.dataset.apri) r.push([e.querySelector('b').textContent.trim(), g]); }
+        else { const b = e.dataset.apri ? e : e.querySelector('[data-apri]'); if (b) r.push([b.querySelector('b').textContent.trim(), g]); } }
       return r; })()""")
     prova(len(progetti) > 0, f"Workshop: {len(progetti)} progetti nell'elenco")
     for nome, gruppo in progetti:
@@ -178,16 +180,66 @@ async def tab(pw):
     await pg.wait_for_timeout(1500)
     testo = lambda: pg.evaluate("document.getElementById('axTab3v').innerText.replace(/\\s+/g, ' ')")
     await pg.evaluate("document.querySelector('#axTab3v [data-v3=\"voce\"]').click()")
-    await pg.wait_for_timeout(6000)
-    prova("Ci lavoro, Sir: la vede qui sopra." in await testo(), "tab: CREA A VOCE crea il progetto")
-    await pg.wait_for_timeout(130000)
-    prova("Pronta:" in await testo() and not errori, f"tab: poi dice «Pronta» {errori[:2]}")
+
+    async def attendi(cosa, secondi):                       # la frase si scrive una parola alla volta: niente tempi fissi
+        for _ in range(secondi * 4):
+            if cosa in await testo():
+                return True
+            await pg.wait_for_timeout(250)
+        return False
+    prova(await attendi("Ci lavoro, Sir: la vede qui sopra.", 20), "tab: CREA A VOCE crea il progetto")
+    prova(await attendi("Pronta:", 180) and not errori, f"tab: poi dice «Pronta» {errori[:2]}")
+    await b.close()
+
+
+async def elimina(pw):
+    b, pg, errori = await pagina(pw, 1200, 1000)
+    await pg.evaluate("apriSezione('Workshop')")
+    await pg.wait_for_timeout(2000)
+    esito = lambda: pg.evaluate("(() => { const e = document.getElementById('axEsito'); return e && !e.hidden ? e.innerText.replace(/\\s+/g, ' ') : ''; })()")
+    tasto = lambda: pg.evaluate("(() => { const e = document.getElementById('axEsitoEl'); return e.hidden ? '' : e.textContent.trim(); })()")
+    aperta = lambda: pg.evaluate("document.getElementById('axF').classList.contains('su')")
+    righe = lambda: pg.evaluate("[...document.querySelectorAll('#axLista [data-apri]')].map((e) => e.dataset.apri)")
+
+    async def swipe(id, quanto):
+        el = await pg.query_selector(f'#axLista [data-apri="{id}"]')
+        await el.scroll_into_view_if_needed()
+        r = await el.bounding_box()
+        x, y = r["x"] + r["width"] * 0.6, r["y"] + r["height"] / 2
+        await pg.mouse.move(x, y); await pg.mouse.down()
+        await pg.mouse.move(x - quanto, y + 4, steps=10)
+        await pg.mouse.up()
+        await pg.wait_for_timeout(500)
+
+    await swipe("dispensa", 40)
+    prova("Elimino" not in await esito() and not await aperta(), "swipe corto: niente domanda, il progetto non si apre")
+    await swipe("dispensa", 130)
+    t = await esito()
+    prova("Elimino «Dispensa», Sir? Codice, versioni e dati vanno persi per sempre." in t and await tasto() == "CONFERMA" and not await aperta(),
+          f"swipe lungo: JARVIS chiede ({t[7:80]}…), tasto CONFERMA, il progetto non si apre")
+    await pg.wait_for_timeout(3200)
+    prova(await tasto() == "ELIMINA", "dopo 3 secondi CONFERMA torna ELIMINA")
+    await pg.click("#axEsitoEl"); await pg.wait_for_timeout(200)
+    prova(await tasto() == "CONFERMA", "ELIMINA toccato: CONFERMA")
+    await pg.click("#axEsitoEl"); await pg.wait_for_timeout(500)
+    prova("«Dispensa» eliminata, Sir." in await esito() and "dispensa" not in await righe(), "CONFERMA: Dispensa eliminata, via dall'elenco")
+    await swipe("king-rusto", 130)
+    prova("La tolgo anche da internet." in await esito(), "online (King Rusto): «La tolgo anche da internet.»")
+    await pg.click("#axEsitoEl"); await pg.wait_for_timeout(400)
+    for id in await righe():                                # tutti via, poi gli ologrammi
+        await swipe(id, 130)
+        await pg.click("#axEsitoEl"); await pg.wait_for_timeout(400)
+    prova(not await righe(), "tolti tutti i progetti")
+    for k in ["FUCINA", "ESPLOSO", "ORBITA"]:
+        await pg.evaluate(f"[...window.sezione.querySelectorAll('button')].find((x) => x.textContent.trim() === {k!r}).click()")
+        await pg.wait_for_timeout(900)
+    prova(not errori, f"senza progetti: ORBITA, FUCINA, ESPLOSO senza errori {errori[:2]}")
     await b.close()
 
 
 async def main():
     async with async_playwright() as pw:
-        await asyncio.gather(sezioni(pw), workshop(pw), tab(pw))
+        await asyncio.gather(sezioni(pw), workshop(pw), tab(pw), elimina(pw))
     sbagliate = esiti.count(False)
     print(f"\n{len(esiti) - sbagliate} prove su {len(esiti)} superate." if sbagliate else f"\nTutte le {len(esiti)} prove del mockup superate.")
     sys.exit(1 if sbagliate else 0)
