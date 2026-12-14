@@ -3053,7 +3053,7 @@ async function ghRepo(nome?: unknown) {
   return vicino;
 }
 const repoBreve = (r: any) => ({ nome: r.name, completo: r.full_name, descrizione: r.description ?? "", privato: !!r.private, linguaggio: r.language ?? "",
-  ultimo_push: quando(r.pushed_at), da: faDa(r.pushed_at), issue_aperte: num(r.open_issues_count), ramo: r.default_branch, url: r.html_url });
+  ultimo_push: quando(r.pushed_at), da: faDa(r.pushed_at), issue_aperte: num(r.open_issues_count), ramo: ramoDi(r), url: r.html_url });
 
 async function githubRepo(i: Record<string, any>) {
   const elenco: any[] = (await gh("/user/repos?sort=pushed&per_page=30&affiliation=owner,collaborator")) ?? [];
@@ -3061,7 +3061,7 @@ async function githubRepo(i: Record<string, any>) {
 }
 async function githubCommit(i: Record<string, any>) {
   const r = await ghRepo(i.repo);
-  const c: any[] = (await gh(`/repos/${r.full_name}/commits?per_page=${Math.min(num(i.quanti) || 10, 50)}`)) ?? [];
+  const c: any[] = (await gh(`/repos/${r.full_name}/commits?sha=${encodeURIComponent(ramoDi(r))}&per_page=${Math.min(num(i.quanti) || 10, 50)}`)) ?? [];
   return { repository: r.name, commit: c.map((x) => ({ sha: String(x.sha).slice(0, 7), messaggio: String(x.commit?.message ?? "").split("\n")[0].slice(0, 160),
     autore: x.commit?.author?.name ?? x.author?.login ?? "", quando: quando(x.commit?.author?.date), da: faDa(x.commit?.author?.date) })) };
 }
@@ -3112,6 +3112,9 @@ async function githubFile(i: Record<string, any>) {
 }
 /// v250: il ramo di Xcode di ogni repository (dove il signore fa Pull); per gli altri il ramo principale del repository.
 const RAMO_XCODE: Record<string, string> = { "matteocosta1/jarvis": "claude/build-23" };
+/// 344 (14 dic, dialogo delle 16:53: «l'ultimo commit è del 21 novembre» mentre sul ramo di Xcode c'erano quelli del giorno): commit,
+/// attività e ramo di un repository si leggono sul ramo di Xcode; prima commit e attività leggevano il ramo principale (main).
+const ramoDi = (r: any): string => RAMO_XCODE[String(r?.full_name ?? "").toLowerCase()] ?? String(r?.default_branch ?? "main");
 const ramoPerUrl = (x: string) => x.split("/").map(encodeURIComponent).join("/");
 /// v250: il ramo «jarvis/…» c'è già, oppure si crea adesso dal ramo di Xcode. Restituisce il ramo di partenza se l'ha creato.
 async function ramoJarvis(r: any, ramo: string): Promise<{ errore?: string; base?: string }> {
@@ -3413,9 +3416,9 @@ async function githubCommitDettaglio(i: Record<string, any>) {
     file: file.slice(0, 8).map((f) => ({ nome: f.filename, stato: f.status, aggiunte: f.additions, rimosse: f.deletions, diff: String(f.patch ?? "").slice(0, 1200) })) };
 }
 /// I commit degli ultimi 30 giorni, contati per giorno: il grafico dell'attività nella scheda.
-async function githubAttivita(fullName: string) {
+async function githubAttivita(fullName: string, ramo: string) {
   const da = new Date(Date.now() - 30 * 86400_000);
-  const c: any[] = (await gh(`/repos/${fullName}/commits?since=${da.toISOString()}&per_page=100`).catch(() => [])) ?? [];
+  const c: any[] = (await gh(`/repos/${fullName}/commits?sha=${encodeURIComponent(ramo)}&since=${da.toISOString()}&per_page=100`).catch(() => [])) ?? [];
   const perGiorno: Record<string, number> = {};
   for (let k = 29; k >= 0; k--) perGiorno[new Date(Date.now() - k * 86400_000).toISOString().slice(0, 10)] = 0;
   for (const x of c) { const g = String(x.commit?.author?.date ?? "").slice(0, 10); if (g in perGiorno) perGiorno[g]++; }
@@ -3428,7 +3431,7 @@ async function paginaGithub(nomeRepo?: unknown) {
   const utente = await ghLogin();
   if (nomeRepo) {
     const r = await ghRepo(nomeRepo);
-    const [c, iss, attivita] = await Promise.all([githubCommit({ repo: nomeRepo, quanti: 15 }), githubIssue({ repo: nomeRepo, quanti: 20 }), githubAttivita(r.full_name)]);
+    const [c, iss, attivita] = await Promise.all([githubCommit({ repo: nomeRepo, quanti: 15 }), githubIssue({ repo: nomeRepo, quanti: 20 }), githubAttivita(r.full_name, ramoDi(r))]);
     let readme = "";
     try { const d = await gh(`/repos/${r.full_name}/readme`); if (d?.content) readme = new TextDecoder().decode(Uint8Array.from(atob(String(d.content).replace(/\n/g, "")), (ch) => ch.charCodeAt(0))).slice(0, 1500); } catch { /* senza README */ }
     return { utente, repository: repoBreve(r), commit: c.commit, issue: iss.issue, pull_request: iss.pull_request, readme, attivita };
@@ -3436,7 +3439,7 @@ async function paginaGithub(nomeRepo?: unknown) {
   const elenco: any[] = (await gh("/user/repos?sort=pushed&per_page=20&affiliation=owner,collaborator")) ?? [];
   const repository = await Promise.all(elenco.map(async (r) => {
     let ultimo: any = null;
-    try { const c: any[] = (await gh(`/repos/${r.full_name}/commits?per_page=1`)) ?? []; ultimo = c[0] ? { messaggio: String(c[0].commit?.message ?? "").split("\n")[0].slice(0, 120), autore: c[0].commit?.author?.name ?? "", da: faDa(c[0].commit?.author?.date) } : null; } catch { /* repo vuoto */ }
+    try { const c: any[] = (await gh(`/repos/${r.full_name}/commits?sha=${encodeURIComponent(ramoDi(r))}&per_page=1`)) ?? []; ultimo = c[0] ? { messaggio: String(c[0].commit?.message ?? "").split("\n")[0].slice(0, 120), autore: c[0].commit?.author?.name ?? "", da: faDa(c[0].commit?.author?.date) } : null; } catch { /* repo vuoto */ }
     return { ...repoBreve(r), ultimo_commit: ultimo };
   }));
   return { utente, repository };
