@@ -4059,3 +4059,4 @@ le correzioni), così il carico su TestFlight non si scontra se la 17 era già p
 - Trovato e NON toccato (da chiedere, cambia la struttura): sul Mac la riga del microfono in attesa (`diagnosiMac`, ogni 0,4 s) sta
   su JARVIS, quindi la schermata principale si ricalcola 2,5 volte al secondo mentre aspetta: andrebbe in un oggetto suo, guardato
   solo da quella riga.
+- Secondo controllo verde (run 49274213747, commit ad7ccbf): prove del dialogo e della voce, 0 errori, 0 warning; gratis. **15.0 (19) pronta.**
