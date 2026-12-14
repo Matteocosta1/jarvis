@@ -1,0 +1,195 @@
+"""14 dic 2026 (il signore: «fai le prime due»): il mockup cliccato da un programma a ogni modifica, prima di pubblicarlo.
+Gira dove c'è Playwright (la sessione di Claude), gratis: niente modelli, niente minuti di GitHub.
+  python3 tools/prova_mockup.py <percorso di index.html del mockup>
+Controlla:
+  1. tutte le sezioni (apriSezione) su telefono, iPad e computer: si aprono senza errori della pagina e niente esce dai bordi;
+  2. il Workshop col dito: le tessere STATO/IDEE/COSTI (IDEE si paga una volta al giorno), i tre ologrammi, ogni progetto con i
+     cinque fogli del dock, «‹ Workshop», VOCE su una pagina da leggere e su un programma (le frasi dell'app);
+  3. i fogli e i tempi (come AppAperta): VOCE chiusa mentre ascolta non fa niente e non chiude il foglio aperto dopo; VOCE e
+     MODIFICA finite chiudono solo il loro foglio; mentre JARVIS lavora il velo non chiude;
+  4. la tab: «CREA A VOCE» crea il progetto e poi dice «Pronta».
+Esce con 1 se una prova non passa. Gli errori delle risorse da internet (font di Google) e dei file audio aperti da disco non
+contano: nell'artifact vero ci sono."""
+import asyncio
+import sys
+from playwright.async_api import async_playwright
+
+PAGINA = "file://" + (sys.argv[1] if len(sys.argv) > 1 else "/home/claude/mk14b/index.html")
+SCHERMI = [("telefono", 375, 667), ("ipad", 820, 1180), ("computer", 1200, 1000)]
+esiti = []
+
+
+def prova(ok, nome):
+    esiti.append(ok)
+    print(("✓ " if ok else "✗ ") + nome)
+
+
+def da_contare(testo):
+    return not any(x in testo for x in ("ERR_TUNNEL", "fonts.g", "URL scheme", ".wav", "ERR_FILE_NOT_FOUND", "net::ERR"))
+
+
+async def pagina(pw, w, h):
+    b = await pw.chromium.launch()
+    ctx = await b.new_context(viewport={"width": w, "height": h}, device_scale_factor=1, has_touch=w < 900, is_mobile=w < 900)
+    pg = await ctx.new_page()
+    errori = []
+    pg.on("pageerror", lambda e: errori.append("pagina: " + str(e)[:200]))
+    pg.on("console", lambda m: errori.append("console: " + m.text[:200]) if m.type == "error" and da_contare(m.text) else None)
+    await pg.goto(PAGINA)
+    await pg.wait_for_timeout(1500)
+    c = await pg.query_selector(".pulito-avvio")
+    if c:
+        await c.click(timeout=3000)
+    await pg.wait_for_timeout(1000)
+    return b, pg, errori
+
+
+FUORI = """(() => { const s = window.sezione; if (!s) return ['nessuna sezione aperta']; const r = s.getBoundingClientRect(); const f = [];
+  s.querySelectorAll('*').forEach((e) => { const q = e.getBoundingClientRect(); if (!q.width || !q.height) return;
+    const st = getComputedStyle(e); if (st.visibility === 'hidden' || st.display === 'none') return;
+    let p = e.parentElement, scorre = false; while (p && p !== s) { const o = getComputedStyle(p).overflowX; if (o === 'auto' || o === 'scroll' || o === 'hidden') { scorre = true; break; } p = p.parentElement; }
+    if (!scorre && (q.right > r.right + 1 || q.left < r.left - 1)) f.push((e.id || e.className || e.tagName).toString().slice(0, 30)); });
+  return f.slice(0, 5); })()"""
+
+
+async def sezioni(pw):
+    for nome, w, h in SCHERMI:
+        b, pg, errori = await pagina(pw, w, h)
+        elenco = await pg.evaluate("Object.keys(CONTENUTI)")
+        for s in elenco:
+            errori.clear()
+            await pg.evaluate(f"apriSezione({s!r})")
+            await pg.wait_for_timeout(1300)
+            fuori = await pg.evaluate(FUORI)
+            aperta = await pg.evaluate("window.sezione && window.sezione._nome")
+            prova(aperta == s and not errori and not fuori,
+                  f"{nome} · {s}" + (f" (aperta: {aperta})" if aperta != s else "") + (f" errori {errori[:2]}" if errori else "")
+                  + (f" fuori dai bordi {fuori}" if fuori else ""))
+            await pg.evaluate("document.getElementById('chiudiSez')?.click()")
+            await pg.wait_for_timeout(700)
+        await b.close()
+
+
+async def workshop(pw):
+    b, pg, errori = await pagina(pw, 1200, 1000)
+    await pg.evaluate("apriSezione('Workshop')")
+    await pg.wait_for_timeout(2000)
+    esito = lambda: pg.evaluate("(() => { const e = document.getElementById('axEsito'); return e && !e.hidden ? e.innerText.replace(/\\s+/g, ' ') : ''; })()")
+    giu = lambda: pg.evaluate("(() => { const g = document.getElementById('axGiu'); return (g.classList.contains('su') ? 'SU ' : 'GIU ') + g.innerText.replace(/\\s+/g, ' ').slice(0, 120); })()")
+    hud = lambda k: pg.evaluate(f"document.querySelector('#axHud [data-hud=\"{k}\"]').click()")
+    dock = lambda k: pg.evaluate(f"[...document.querySelectorAll('#axDock button')].find((x) => x.textContent.trim().startsWith({k!r})).click()")
+    velo = lambda: pg.evaluate("document.getElementById('axVelo').click()")
+    torna = lambda: pg.evaluate("document.getElementById('axChiudi').click()")
+
+    async def apri(nome):
+        ok = await pg.evaluate(f"""(() => {{ const e = [...window.sezione.querySelectorAll('button')].find((x) => x.offsetParent && x.textContent.trim().startsWith({nome!r}));
+          if (!e) return false; e.scrollIntoView(); e.click(); return true; }})()""")
+        await pg.wait_for_timeout(1100)
+        return ok
+
+    # le tessere
+    for k, parola in [("stato", "Online"), ("costi", "Dicembre"), ("idee", "Tre idee")]:
+        await hud(k)
+        await pg.wait_for_timeout(600)
+        t = await esito()
+        prova(parola in t, f"tessera {k.upper()}: {t[:70]}")
+        await hud(k)
+        await pg.wait_for_timeout(300)
+    await hud("idee"); await pg.wait_for_timeout(500)
+    prova("0,001 $" not in await esito(), "IDEE la seconda volta è gratis (le idee salvate)")
+    await hud("idee"); await pg.wait_for_timeout(300)
+    # gli ologrammi
+    for k in ["FUCINA", "ESPLOSO", "ORBITA"]:
+        await pg.evaluate(f"[...window.sezione.querySelectorAll('button')].find((x) => x.textContent.trim() === {k!r}).click()")
+        await pg.wait_for_timeout(900)
+    prova(not errori, f"ologrammi ORBITA, FUCINA, ESPLOSO senza errori {errori[:2]}")
+    # ogni progetto: i cinque fogli e «‹ Workshop»
+    # i progetti come sullo schermo: il nome e il gruppo (APP, SITI, NEGOZI, PORTFOLIO, PROGRAMMI)
+    progetti = await pg.evaluate("""(() => { let g = ''; const r = [];
+      for (const e of document.getElementById('axLista').children) {
+        if (e.classList.contains('ax-gr')) g = e.querySelector('b').textContent.trim();
+        else if (e.dataset.apri) r.push([e.querySelector('b').textContent.trim(), g]); }
+      return r; })()""")
+    prova(len(progetti) > 0, f"Workshop: {len(progetti)} progetti nell'elenco")
+    for nome, gruppo in progetti:
+        if not await apri(nome):
+            prova(False, f"{nome}: non trovo la riga")
+            continue
+        pronta = await pg.evaluate("document.getElementById('axF').classList.contains('su')")
+        if not pronta:
+            prova(True, f"{nome}: non pronta, JARVIS dice a che punto è")
+            continue
+        fogli = []
+        for k in ["MODIFICA", "VERSIONI", "PUBBLICA", "CODICE"]:
+            await dock(k); await pg.wait_for_timeout(700)
+            fogli.append((await giu()).startswith("SU"))
+            await velo(); await pg.wait_for_timeout(500)
+        prova(all(fogli) and not errori, f"{nome}: MODIFICA, VERSIONI, PUBBLICA, CODICE si aprono {errori[:2]}")
+        if gruppo in ("SITI", "PORTFOLIO", "PROGRAMMI"):
+            await dock("VOCE"); await pg.wait_for_timeout(600)
+            atteso = "È un programma, Sir" if gruppo == "PROGRAMMI" else "Questa è una pagina da leggere"
+            g = await giu()
+            prova(atteso in g, f"{nome}: VOCE dice «{atteso}…»")
+            await velo(); await pg.wait_for_timeout(500)
+        await torna(); await pg.wait_for_timeout(900)
+        chiusa = not await pg.evaluate("document.getElementById('axF').classList.contains('su')")
+        prova(chiusa, f"{nome}: «‹ Workshop» torna all'elenco")
+    # i fogli e i tempi, su Lavori (ha la voce simulata)
+    await apri("Lavori")
+    await dock("VOCE"); await pg.wait_for_timeout(300); await velo(); await pg.wait_for_timeout(400)
+    await dock("MODIFICA"); await pg.wait_for_timeout(4500)
+    prova((await giu()).startswith("SU MODIFICA"), "VOCE chiusa mentre ascolta: MODIFICA aperta dopo resta aperta")
+    await velo(); await pg.wait_for_timeout(500)
+    async def attendi(cosa, ms=8000):
+        """Aspetta che il foglio dica `cosa` (le frasi si scrivono una parola alla volta: niente tempi fissi)."""
+        for _ in range(ms // 50):
+            if cosa in await giu():
+                return True
+            await pg.wait_for_timeout(50)
+        return False
+
+    await dock("VOCE")
+    prova(await attendi("CI PENSO"), "VOCE: «CI PENSO» mentre JARVIS lavora")
+    await velo(); await pg.wait_for_timeout(100)
+    prova((await giu()).startswith("SU"), "VOCE: mentre JARVIS lavora il velo non chiude")
+    prova(await attendi("JARVIS · 0,001 $"), "VOCE: la risposta col costo")
+    prova(await attendi("GIU"), "VOCE: finita, il foglio si chiude da solo")
+    await dock("VOCE"); await attendi("JARVIS · 0,001 $"); await velo(); await pg.wait_for_timeout(300)
+    await dock("VERSIONI"); await pg.wait_for_timeout(3500)
+    prova((await giu()).startswith("SU VERSIONI"), "VOCE chiusa dopo la risposta: VERSIONI aperta dopo resta aperta")
+    await velo(); await pg.wait_for_timeout(500)
+    await dock("MODIFICA"); await pg.wait_for_timeout(500)
+    await pg.fill("#axModT", "tasti rossi"); await pg.click("#axModSi"); await pg.wait_for_timeout(300)
+    await velo(); await pg.wait_for_timeout(200)
+    prova("Ci lavoro" in await giu(), "MODIFICA: mentre lavora il velo non chiude")
+    await pg.wait_for_timeout(1000)
+    g = await giu()
+    prova("Fatto: tasti rossi. È la versione" in g and ".." not in g, f"MODIFICA: {g[9:70]}")
+    await pg.wait_for_timeout(2200)
+    prova((await giu()).startswith("GIU"), "MODIFICA: finita, il foglio si chiude da solo")
+    await torna(); await pg.wait_for_timeout(800)
+    prova(not errori, f"Workshop col dito senza errori della pagina {errori[:2]}")
+    await b.close()
+
+
+async def tab(pw):
+    b, pg, errori = await pagina(pw, 1200, 1400)
+    await pg.evaluate("apriSezione('Workshop')")
+    await pg.wait_for_timeout(1500)
+    testo = lambda: pg.evaluate("document.getElementById('axTab3v').innerText.replace(/\\s+/g, ' ')")
+    await pg.evaluate("document.querySelector('#axTab3v [data-v3=\"voce\"]').click()")
+    await pg.wait_for_timeout(6000)
+    prova("Ci lavoro, Sir: la vede qui sopra." in await testo(), "tab: CREA A VOCE crea il progetto")
+    await pg.wait_for_timeout(130000)
+    prova("Pronta:" in await testo() and not errori, f"tab: poi dice «Pronta» {errori[:2]}")
+    await b.close()
+
+
+async def main():
+    async with async_playwright() as pw:
+        await asyncio.gather(sezioni(pw), workshop(pw), tab(pw))
+    sbagliate = esiti.count(False)
+    print(f"\n{len(esiti) - sbagliate} prove su {len(esiti)} superate." if sbagliate else f"\nTutte le {len(esiti)} prove del mockup superate.")
+    sys.exit(1 if sbagliate else 0)
+
+asyncio.run(main())

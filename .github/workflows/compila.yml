@@ -37,6 +37,19 @@ jobs:
           { echo "## Prove del dialogo"; echo '```'; tail -80 prove.log; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
           exit $esito
 
+      - name: Prove della voce
+        # 14 dic (il signore: «fai le prime due»): le frasi a voce del Workshop sul codice VERO dell'app. estrai.py prende i pezzi puri
+        # da Regia.swift, ModelloApp.swift e SezioneApp.swift (senza toccarli); ProvaVoce.swift dice cosa deve succedere per ogni frase
+        if: always()
+        run: |
+          set -o pipefail
+          esito=0
+          python3 .github/prove/estrai.py . estratti-voce.swift 2>&1 | tee prove-voce.log || esito=1
+          if [ "$esito" = "0" ]; then xcrun swiftc -O -parse-as-library "Untitled Project/DialogoVivo.swift" estratti-voce.swift .github/prove/ProvaVoce.swift -o prova-voce 2>&1 | tee -a prove-voce.log || esito=1; fi
+          if [ "$esito" = "0" ]; then ./prova-voce 2>&1 | tee -a prove-voce.log || esito=1; fi
+          { echo "## Prove della voce"; echo '```'; tail -120 prove-voce.log; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+          exit $esito
+
       - name: Compila
         if: always()
         run: |

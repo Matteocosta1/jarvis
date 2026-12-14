@@ -3914,3 +3914,18 @@ Niente di nuovo: solo correzioni, nella stessa 15.0 (16) (sul telefono c'è anco
   ripubblicato (1797210257-2b63). Crediti API: 0 $.
 - Da provare sul telefono: Workshop › Mostra › «Jarvis, torna» (all'elenco); ESPLOSO di Mostra (sito: «PUBBLICA: UN TOCCO NELL'APP»
   resta). Le notifiche delle automazioni e gli errori a voce si vedono solo quando capitano (oggi non ci sono automazioni).
+
+## 14 dic, 02:40–03:30 · LA LISTA FISSA E LE PROVE AUTOMATICHE (il signore: «fai le prime due», poi «continua con la build e i controlli degli errori»)
+Il perché (il signore: «ma perché ogni volta trovi errori nuovi»): ogni controllo guardava da un lato diverso, una parte degli errori
+nasceva dalle correzioni stesse, le frasi unite fra server e app non si leggevano mai intere, una regola cambiata in un punto restava
+vecchia negli altri. L'app non cambia: la 15.0 (16) è la stessa del commit 54a1e24.
+- **La lista fissa** in CLAUDE.md («✅ LISTA FISSA PRIMA DI OGNI CONSEGNA»): codice, frasi intere, regole cercate ovunque, passaggi fra
+  schermate, tempi, notifiche, iPhone/orologio/mockup uguali, prove automatiche, resoconto. Sempre tutta, per ogni modello.
+- **Prove della voce** nel Compila (nuovo passo, gratis col repository pubblico): `.github/prove/estrai.py` prende dal codice vero
+  (senza toccarlo) le parole dei comandi, gli schemi, la posizione, i nomi dei progetti, le sezioni, la descrizione di CREA e le frasi
+  delle azioni del Workshop; `.github/prove/ProvaVoce.swift` prova 28 frasi «apri…» (anche nomeDetto) e 25 frasi delle azioni (crea,
+  stanotte, idee, ora) più la posizione detta. Prima le provavo a mano, una volta sola, su una copia in Python.
+- **Prove del mockup** (`tools/prova_mockup.py`, gira nella sessione di Claude, gratis): tutte le 28 sezioni su telefono, iPad e computer
+  (si aprono, nessun errore, niente fuori dai bordi), il Workshop col dito (tessere, IDEE gratis la seconda volta, ologrammi, ogni progetto
+  coi fogli del dock e «‹ Workshop», VOCE su sito e programma), i fogli e i tempi (VOCE/MODIFICA come AppAperta), la tab (crea e
+  «Pronta»). Prima prova sul mockup del 14 dic (1797210257-2b63): **116 su 116**.

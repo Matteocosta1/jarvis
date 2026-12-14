@@ -1,0 +1,124 @@
+// 14 dic 2026 (il signore: «fai le prime due»): le frasi a voce del Workshop provate a ogni controllo di compilazione, sul codice
+// vero dell'app. I pezzi (le parole dei comandi, gli schemi, la posizione, i nomi dei progetti, le sezioni, la descrizione di CREA e
+// le frasi delle azioni) li prende .github/prove/estrai.py da Regia.swift, ModelloApp.swift e SezioneApp.swift; qui c'è solo l'ordine
+// in cui li usa la regia (Regia.subitoUno) e cosa deve succedere. Prima queste frasi le provavo a mano, una volta sola.
+import Foundation
+
+@main
+struct ProvaVoce {
+    nonisolated(unsafe) static var errori = 0
+    nonisolated(unsafe) static var prove = 0
+
+    static func controlla(_ frase: String, _ atteso: String, _ avuto: String) {
+        prove += 1
+        if atteso == avuto { print("✓ «\(frase)» → \(avuto)") } else { print("✗ «\(frase)» → \(avuto) (doveva: \(atteso))"); errori += 1 }
+    }
+
+    static func p(_ nome: String, _ tipo: String, _ stato: String = "pronta") -> ProgettoApp {
+        ProgettoApp(["id": nome.lowercased().replacingOccurrences(of: " ", with: "-"), "nome": nome, "tipo": tipo, "stato": stato])
+    }
+
+    /// I progetti di prova (gli stessi delle prove a mano del 13 dic), messi in ordine come sullo schermo (`gruppi`).
+    static let progetti: [ProgettoApp] = {
+        let tutti = [p("Rinomina foto", "PROGRAMMA", "notte"), p("Lavori", "APP", "errore"), p("Meteo barca", "APP"), p("Meteo", "APP"),
+                     p("Sito Bea", "SITO"), p("Mostra", "SITO"), p("Regali Bea", "NEGOZIO", "notte"), p("Portfolio King Rusto", "PORTFOLIO")]
+        return VistaAppProva.gruppi.flatMap { g in tutti.filter { $0.tipo == g.0 } }
+    }()
+    static var daCostruire: [ProgettoApp] { progetti.filter { $0.inAttesa || $0.inErrore } }
+
+    static func uno(_ trovati: [ProgettoApp], _ verbo: String) -> String {
+        trovati.count == 1 ? "\(verbo) \(trovati[0].nome)" : "\(verbo): chiede quale (\(trovati.map(\.nome).joined(separator: ", ")))"
+    }
+
+    /// Quello che fa la regia col Workshop davanti (Regia.subitoUno): le azioni nell'ordine, per ognuna le sue frasi.
+    static func workshop(_ frase: String) -> String {
+        let parole = Regia.paroleComando(frase)
+        guard !parole.isEmpty else { return "cervello" }
+        for (nome, frasi) in frasiWorkshop {
+            for schema in frasi {
+                // «ora» e «apri» hanno il valore libero (`solo(se:)`): sono loro solo se il nome detto c'è davvero
+                let libero = nome == "ora" || nome == "apri"
+                guard let m = Regia.combaciaDove(parole, schema, altro: libero ? [] : nil) else { continue }
+                let v = m.valore
+                switch nome {
+                case "crea":
+                    // AzioneRegia «crea»: «costruisci ora Lavori» è «Ora» di un progetto che c'è già (la prossima azione)
+                    if let primo = v.split(separator: " ").first.map({ String($0) }), ["ora", "adesso", "subito"].contains(primo),
+                       !OfficinaApp.detti(String(v.drop { $0 != " " }), fra: daCostruire).isEmpty { continue }
+                    guard let r = VistaAppProva.descrizione(v) else { continue }
+                    return "CREA \(r.notte ? "stanotte" : "adesso"): \(r.testo)"
+                case "stanotte":
+                    return "CREA stanotte: \(v)"
+                case "idee":
+                    return "IDEE"
+                case "ora":
+                    let t = OfficinaApp.detti(v, fra: daCostruire)
+                    guard !t.isEmpty else { continue }
+                    return uno(t, "ORA")
+                case "apri":
+                    let t = OfficinaApp.detti(v, fra: progetti)
+                    guard !t.isEmpty else { continue }
+                    if Regia.destinazione(v) != nil { continue }      // «apri la spesa»: la sezione, non un progetto
+                    return uno(t, "APRE")
+                default:
+                    continue
+                }
+            }
+        }
+        return "cervello"
+    }
+
+    static func main() {
+        let officina = OfficinaApp()
+        officina.progetti = progetti
+
+        print("== «apri …» col Workshop davanti: nomeDetto (prima delle storpiature) e la regia ==")
+        let apri: [(String, Bool, String)] = [
+            ("Jarvis, apri Lavori", true, "APRE Lavori"), ("apri lavori", true, "APRE Lavori"),
+            ("aprimi il progetto Rinomina foto", true, "APRE Rinomina foto"), ("apri Rinomina foto", true, "APRE Rinomina foto"),
+            ("apri rinomina", false, "APRE Rinomina foto"), ("apri il portfolio", false, "APRE Portfolio King Rusto"),
+            ("apri king rusto", false, "APRE Portfolio King Rusto"), ("apri Bea", false, "cervello"),
+            ("apri il sito di Bea", false, "APRE Sito Bea"), ("apri la seconda", false, "APRE Meteo barca"),
+            ("apri l'ultima", false, "APRE Rinomina foto"), ("apri il meteo", false, "cervello"), ("apri la spesa", false, "cervello"),
+            ("apri l'app", false, "cervello"), ("apri un messaggio per Bea", false, "cervello"), ("apri Spotify", false, "cervello"),
+            ("apri mostra", true, "APRE Mostra"), ("apri Meteo barca", true, "APRE Meteo barca"), ("apri il workshop", false, "cervello"),
+            ("apri lavoro", false, "APRE Lavori"), ("apri le foto", false, "cervello"), ("apri meteo", false, "cervello"),
+            ("apri il sito", false, "APRE: chiede quale (Sito Bea, Mostra)"), ("apri i siti", false, "APRE: chiede quale (Sito Bea, Mostra)"),
+            ("apri il programma", false, "APRE Rinomina foto"), ("apri il negozio di Bea", false, "APRE Regali Bea"),
+            ("apri il progetto", false, "cervello"), ("aprimi l'app Lavori", true, "APRE Lavori"),
+        ]
+        for (frase, nome, atteso) in apri {
+            controlla(frase + " (nomeDetto)", String(nome), String(officina.nomeDetto(frase)))
+            controlla(frase, atteso, workshop(frase))
+        }
+
+        print("\n== le altre azioni del Workshop (crea, stanotte, idee, ora) ==")
+        let azioni: [(String, String)] = [
+            ("crea un sito per la mostra di marzo", "CREA adesso: sito per la mostra di marzo"),
+            ("costruisci ora Lavori", "ORA Lavori"), ("costruisci ora Rinomina foto", "ORA Rinomina foto"),
+            ("crea ora un sito per la mostra", "CREA adesso: sito per la mostra"),
+            ("crea stanotte un negozio per le magliette", "CREA stanotte: negozio per le magliette"),
+            ("stanotte creami un portfolio delle sculture", "CREA stanotte: portfolio delle sculture"),
+            ("stanotte ho dormito poco", "cervello"), ("stanotte ha piovuto?", "cervello"),
+            ("fallo stanotte un gestionale completo", "CREA stanotte: gestionale completo"), ("fallo ora Lavori", "ORA Lavori"),
+            // in attesa, nell'ordine dello schermo: Lavori (app), Regali Bea (negozio), Rinomina foto (programma)
+            ("fallo ora la seconda", "ORA Regali Bea"), ("costruisci ora la prima", "ORA Lavori"),
+            ("costruisci ora Mostra", "cervello"), ("crea", "cervello"), ("costruiscimi adesso", "cervello"),
+            ("crea una nota per domani", "CREA adesso: nota per domani"),
+            ("creami un'app per le spese di casa", "CREA adesso: app per le spese di casa"),
+            ("aprimi il programma", "APRE Rinomina foto"), ("dammi delle idee", "IDEE"), ("costruisci ora", "cervello"),
+            ("crea la prima", "cervello"), ("costruisci ora il negozio", "ORA Regali Bea"), ("crea l'ultima", "cervello"),
+            ("crea un sito di 2 pagine", "CREA adesso: sito di 2 pagine"),
+            ("costruisci adesso un gestionale per il magazzino", "CREA adesso: gestionale per il magazzino"),
+        ]
+        for (frase, atteso) in azioni { controlla(frase, atteso, workshop(frase)) }
+
+        print("\n== la posizione detta (Regia.ordinale) ==")
+        for (detto, atteso) in [("la prima", "1"), ("seconda", "2"), ("3", "3"), ("l'ultima", "-1"), ("la penultima", "-2"), ("lavori", "nil")] {
+            controlla(detto, atteso, Regia.ordinale(detto).map { String($0) } ?? "nil")
+        }
+
+        print(errori == 0 ? "\nTutte le \(prove) prove della voce superate." : "\n\(errori) prove della voce su \(prove) NON superate.")
+        exit(errori == 0 ? 0 : 1)
+    }
+}

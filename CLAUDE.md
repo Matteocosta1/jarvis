@@ -64,6 +64,32 @@ Novembre: ~2.130 minuti di controlli su questo repo (226 Compila: 162 verdi, 24 
 3. Lanciare il controllo di compilazione su GitHub: fare il push con **`[compila]`** nel messaggio del commit, poi leggere il risultato del workflow **Compila** (scheda Actions del repo). Consegnare solo se è verde. Ogni controllo consuma minuti Mac di GitHub (circa 200 al mese gratis): usarlo solo quando una build è davvero da consegnare.
 4. Mai dire "risolto" se il risultato non è esattamente quello che vuole lui: dire chiaro cosa è fatto, cosa no e cosa va verificato sul telefono.
 
+## ✅ LISTA FISSA PRIMA DI OGNI CONSEGNA (14 dic 2026, il signore: «ma perché ogni volta trovi errori nuovi»)
+Ogni controllo guardava da un lato diverso e una parte degli errori nasceva dalle correzioni stesse. Da qui in poi, a ogni consegna,
+**tutta** questa lista, sempre la stessa, per ogni modello. Un punto non fatto si scrive nel resoconto.
+1. **Il codice:** i punti 1-2 qui sopra (import, nomi ambigui, main actor, tipi, zero warning) su ogni file toccato.
+2. **Le frasi intere:** ogni frase che arriva a schermo o a voce si legge come la sente lui, coi pezzi messi dall'altra parte
+   (il server manda «il file resta com'era», l'app ci mette davanti «Non ci sono riuscito, Sir: »). Niente frasi dette due volte,
+   niente doppio punto, niente inglese né testo tecnico, sempre Lei e «Sir». Gli errori del server: in italiano, senza punto finale
+   (`umano()` in jarvis-app), il motivo tecnico nei registri.
+3. **Una regola cambiata si cerca ovunque:** app, orologio, mockup, server, ologrammi, frasi del cervello. Esempio: dalla 15.0 (14) le
+   app coi dati non vanno online, ma l'ESPLOSO diceva ancora «PUBBLICA: UN TOCCO NELL'APP».
+4. **I passaggi:** da una schermata a un'altra senza passare dalla chiusura (un progetto aperto → un altro, una notifica con una
+   pagina aperta, una sezione davanti → un'altra). Quello che una pagina registra (es. `AppAperta.torna`) lo cancella solo lei.
+5. **I tempi:** ogni attesa (sleep, setTimeout) alla fine ricontrolla che lo schermo sia ancora quello (il suo foglio, la sua
+   sezione); se no non fa niente. Mentre JARVIS lavora il foglio non si chiude e il dock non risponde (come AppAperta).
+6. **Le notifiche:** toccate, JARVIS le ripete a voce e ascolta (issue 42); quelle di un progetto lo aprono.
+7. **iPhone, orologio e mockup uguali:** ogni modifica in tutti e tre, o nel resoconto il perché no.
+8. **Le prove automatiche, tutte verdi:**
+   - a ogni `[compila]`: «Prove del dialogo» e «Prove della voce» (le frasi a voce del Workshop sul codice vero:
+     `.github/prove/estrai.py` prende i pezzi da Regia, ModelloApp e SezioneApp, `.github/prove/ProvaVoce.swift` dice cosa deve
+     succedere). Una frase a voce nuova o cambiata → si aggiunge a ProvaVoce. Se estrai.py si ferma, un pezzo ha cambiato nome:
+     si aggiorna la prova insieme al codice;
+   - prima di ogni pubblicazione del mockup: `python3 tools/prova_mockup.py <index.html del mockup>` (tutte le sezioni su
+     telefono, iPad e computer, il Workshop col dito, i fogli e i tempi, la tab). Gira nella sessione di Claude, gratis.
+     Una funzione nuova nel mockup → la sua prova si aggiunge lì.
+9. **Il resoconto** (sotto): ogni cosa chiesta, una per riga, con lo stato.
+
 **Nell'app**
 - Animazioni a 120 Hz (ProMotion), fatte bene ma funzionali: zero animazioni inutili.
 - **Il concept (11 dic 2026, il signore):** «un'app super fluida, che sfrutti tutto l'hardware e il software, scritta perfetta, che sfrutti 120 Hz; alleggerire dove possiamo, mantenendo la grafica di buon livello». Gli ologrammi sono immediati: «pam, pam, pam», veloci, retroilluminati, niente sfarfallii né saltini (come mail, protocolli e bordi). Ogni movimento si misura (jarvis_fotogrammi) e l'obiettivo è zero fotogrammi persi.

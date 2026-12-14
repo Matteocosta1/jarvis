@@ -1,0 +1,113 @@
+"""14 dic 2026 (il signore: «fai le prime due»): le prove a voce del Workshop sul codice VERO dell'app, senza toccarlo.
+Prende da Regia.swift, ModelloApp.swift e SezioneApp.swift i pezzi puri (solo testo e numeri) con cui JARVIS capisce una frase
+rapida e li scrive in un file da compilare insieme a DialogoVivo.swift e ProvaVoce.swift. Se un pezzo cambia nome o sparisce,
+questo script si ferma e lo dice: la prova va aggiornata insieme al codice.
+Uso: python3 .github/prove/estrai.py <cartella del repository> <file da scrivere>"""
+import pathlib
+import re
+import sys
+
+RADICE = pathlib.Path(sys.argv[1])
+FUORI = pathlib.Path(sys.argv[2])
+APP = RADICE / "Untitled Project"
+
+
+def leggi(nome):
+    return (APP / nome).read_text(encoding="utf-8")
+
+
+def fine_dichiarazione(t, i):
+    """Dalla dichiarazione in `i` fino alla sua fine: parentesi chiuse e a capo. Salta stringhe e commenti."""
+    prof, aperta, n = 0, False, len(t)
+    while i < n:
+        c = t[i]
+        if t.startswith("//", i):
+            j = t.find("\n", i)
+            i = n if j < 0 else j
+            continue
+        if t.startswith("/*", i):
+            i = t.index("*/", i) + 2
+            continue
+        if t.startswith('"""', i):
+            i = t.index('"""', i + 3) + 3
+            continue
+        if t.startswith('#"', i):
+            i = t.index('"#', i + 2) + 2
+            continue
+        if c == '"':
+            i += 1
+            while t[i] != '"':
+                i += 2 if t[i] == "\\" else 1
+            i += 1
+            continue
+        if c in "([{":
+            prof += 1
+            aperta = True
+        elif c in ")]}":
+            prof -= 1
+        elif c == "\n" and aperta and prof == 0:
+            return i
+        i += 1
+    return n
+
+
+def prendi(t, schema, dove):
+    m = re.search(schema, t, re.M)
+    if not m:
+        sys.exit(f"estrai.py: non trovo «{schema}» in {dove}: la prova va aggiornata insieme al codice")
+    return t[m.start():fine_dichiarazione(t, m.start())].strip()
+
+
+regia = leggi("Regia.swift")
+modello = leggi("ModelloApp.swift")
+sezione = leggi("SezioneApp.swift")
+
+pezzi_regia = [prendi(regia, r"^\s*(?:private\s+)?static\s+" + s, "Regia.swift") for s in [
+    r"func paroleComando\(", r"func combacia\(_ parole", r"func combaciaDove\(", r"let altroMondo\b", r"func ordinale\(",
+    r"let destinazioni\b", r"func destinazione\(", r"func chiave\("]]
+destinazione = prendi(regia, r"^\s*struct Destinazione\b", "Regia.swift")
+reparti = sorted(set(re.findall(r"\.apri\(\.(\w+)\)", pezzi_regia[5])))
+progetto = prendi(modello, r"^nonisolated struct ProgettoApp\b", "ModelloApp.swift")
+
+# l'estensione di OfficinaApp con i nomi detti a voce (nomeDetto, detti e i loro aiuti)
+estensioni = [m.start() for m in re.finditer(r"^extension OfficinaApp \{", sezione, re.M)]
+officina = next((sezione[i:fine_dichiarazione(sezione, i)] for i in estensioni
+                 if "func nomeDetto(" in sezione[i:fine_dichiarazione(sezione, i)]), None)
+if not officina:
+    sys.exit("estrai.py: non trovo l'estensione di OfficinaApp con nomeDetto in SezioneApp.swift")
+
+descrizione = prendi(sezione, r"^\s*private static func descrizione\(", "SezioneApp.swift").replace("private static", "static", 1)
+gruppi = prendi(sezione, r"^\s*private static let gruppi\b", "SezioneApp.swift").replace("private static", "static", 1)
+
+# le frasi rapide delle azioni del Workshop, nell'ordine in cui le prova la regia (l'elenco di `azioniRegia`)
+inizio = sezione.index("private var azioniRegia")
+elenco = sezione[inizio:fine_dichiarazione(sezione, inizio)]
+
+
+def frasi_di(testo):
+    m = re.search(r'AzioneRegia\("(\w+)"[^\n]*?(?:\n[^\n]*?)*?frasi: \[([^\]]*)\]', testo)
+    if not m:
+        sys.exit("estrai.py: un'azione del Workshop senza frasi")
+    return m.group(1), re.findall(r'"([^"]*)"', m.group(2))
+
+
+azioni = []
+for m in re.finditer(r'(azione[A-Z]\w*)|AzioneRegia\("(\w+)"', elenco):
+    if m.group(1):
+        i = sezione.index(f"private var {m.group(1)}: AzioneRegia")
+        azioni.append(frasi_di(sezione[i:fine_dichiarazione(sezione, i)]))
+    else:
+        azioni.append(frasi_di(elenco[m.start():]))
+if [a for a, _ in azioni] != ["crea", "stanotte", "idee", "ora", "apri"]:
+    sys.exit(f"estrai.py: le azioni del Workshop sono cambiate ({[a for a, _ in azioni]}): la prova va aggiornata")
+
+righe = ["// GENERATO da .github/prove/estrai.py a ogni controllo: non si scrive a mano.", "import Foundation", "",
+         f"enum Reparto {{ case {', '.join(reparti)} }}", "", "enum Regia {",
+         "    enum Strada { case apri(Reparto), pagina(String) }", destinazione, *pezzi_regia, "}", "", progetto, "",
+         "final class OfficinaApp { var progetti: [ProgettoApp] = [] }", "", officina, "",
+         "enum VistaAppProva {", gruppi, descrizione, "}", "",
+         "let frasiWorkshop: [(nome: String, frasi: [String])] = ["]
+righe += [f'    ("{n}", [{", ".join(chr(34) + f + chr(34) for f in fr)}]),' for n, fr in azioni]
+righe += ["]", ""]
+FUORI.write_text("\n".join(righe), encoding="utf-8")
+print(f"estrai.py: {len(pezzi_regia) + 4} pezzi presi dal codice, {len(azioni)} azioni del Workshop, {len(reparti)} sezioni")
