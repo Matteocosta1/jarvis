@@ -3949,3 +3949,6 @@ chiede se dobbiamo eliminare il progetto», come nel resto dell'app.
   Prove del mockup: 124 su 124 (in più: swipe corto, swipe lungo, CONFERMA › ELIMINA dopo 3 s, online, tutti tolti e ologrammi interi).
 - **Orologio:** no, apposta: sul polso le carte dei progetti non si toccano (si aprono sull'iPhone); eliminare da lì sarebbe la prima
   azione sulle carte. Da chiedere al signore se la vuole.
+- **15.0 (17): commit e278d23, Compila run 49219661112 VERDE** (prove del dialogo e della voce verdi, 0 errori, 0 warning; gratis,
+  repository pubblico). jarvis-app v20 pubblicata (stessa impronta del commit, prova d'accensione superata, gratis). Mockup
+  1797226171-9537. Crediti API: 0 $. Da provare: Workshop › swipe a sinistra su Mostra › CONFERMA.
