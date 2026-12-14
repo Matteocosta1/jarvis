@@ -4169,3 +4169,4 @@ Sul telefono alle 15:49 c'era la 15.0 (18) (l'estensione JarvisVoce si presenta 
   codice Swift è identico a quello del controllo verde 49355372221) e la build sale a **15.0 (22)** su tutti i blocchi (app, orologio,
   complicazione, JarvisIsola, JarvisVoce). **15.0 (22) pronta** = la 21 + le posizioni in una scatola (chat, schede della 3V, righe
   con la corona al polso). Il ramo di prova `claude/verifica-22` resta su GitHub (da qui il proxy non lascia cancellare rami): non serve più.
+- **15 dic, 00:23 · il signore, provata: «dialogo eccellente, build eccellente».** La 15.0 (22) è quella che funziona (cervello 343).
