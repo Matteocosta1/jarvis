@@ -92,10 +92,17 @@ enum Glifi {
     }
 }
 
+/// 15.0 (22) (debug della fluidità): dove sta una riga della chat. Una scatola, non uno stato (come PosizioniRighe della posta):
+/// scorrendo la chat la posizione di ogni riga cambia a ogni fotogramma e, da stato, ridisegnava tutte le righe (fino a 60) a ogni
+/// fotogramma. La leggono solo la stampa e lo svuotamento, che si ridisegnano da soli a ogni fotogramma (TimelineView).
+private final class CorniceRiga {
+    var rett: CGRect = .zero
+}
+
 /// Avvolge una riga della chat: decide quanto è «rimescolata» e, nello svuotamento, quanto si è ritirata verso sinistra.
 struct RigaAnimata<Contenuto: View>: View {
     @Environment(\.regiaChat) private var regia
-    @State private var cornice: CGRect = .zero
+    @State private var cornice = CorniceRiga()
     let contenuto: (Double) -> Contenuto          // riceve quanto rimescolare il testo (0…1)
 
     var body: some View {
@@ -107,13 +114,13 @@ struct RigaAnimata<Contenuto: View>: View {
                 contenuto(1)
             case .stampa(let t0):
                 TimelineView(.animation) { ctx in
-                    let passa = TempiChat.passaggioStampa(alto: cornice.minY, altezza: regia.altezza)
+                    let passa = TempiChat.passaggioStampa(alto: cornice.rett.minY, altezza: regia.altezza)
                     let t = ctx.date.timeIntervalSince(t0) - passa
                     contenuto(t < 0 ? 1 : max(0, 1 - t / TempiChat.decodifica))
                 }
             case .svuota(let t0):
                 TimelineView(.animation) { ctx in
-                    let parte = TempiChat.avvioSvuota(fondo: cornice.maxY, altezza: regia.altezza)
+                    let parte = TempiChat.avvioSvuota(fondo: cornice.rett.maxY, altezza: regia.altezza)
                     let p = min(1, max(0, (ctx.date.timeIntervalSince(t0) - parte) / TempiChat.svuotaRiga))
                     let e = TempiChat.morbido(p)
                     contenuto(min(1, p * 2.2))
@@ -131,7 +138,7 @@ struct RigaAnimata<Contenuto: View>: View {
                 }
             }
         }
-        .onGeometryChange(for: CGRect.self) { $0.frame(in: .named("chat")) } action: { cornice = $0 }
+        .onGeometryChange(for: CGRect.self) { $0.frame(in: .named("chat")) } action: { cornice.rett = $0 }
     }
 }
 

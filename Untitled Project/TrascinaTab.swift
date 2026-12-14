@@ -1632,12 +1632,19 @@ private struct CodaScheda: View {
     }
 }
 
+/// 15.0 (22): la scatola col riquadro di una scheda della 3V (PresaScheda).
+private final class RettScheda {
+    var r: CGRect = .zero
+}
+
 /// 14.0 (31) · IL RITORNO col dito (il signore, 8 dic 17:27: «le tieni premute, le prendi e le lanci nella tab bassa»): la scheda di
 /// una sezione tenuta ferma 0,35 s diventa l'ologramma della sua pagina e segue il dito; lasciata sulla tab bassa (o lanciata verso
 /// di lei) torna carta; altrove torna al suo posto. Misura anche dove sta (per «giù il meteo»).
 struct PresaScheda: ViewModifier {
     let s: SchedaTab
-    @State private var rett: CGRect = .zero
+    /// 15.0 (22) (debug della fluidità): dove sta la scheda, in una scatola e non in uno stato: scorrendo la 3V (e mentre la tab entra
+    /// ed esce) cambia a ogni fotogramma e, da stato, ridisegnava ogni scheda a ogni fotogramma. Serve solo quando il dito la prende.
+    @State private var rett = RettScheda()
     @State private var presa = false
     /// Il dito è giù: se il gesto viene interrotto (lo prende altro) l'ologramma torna al suo posto.
     @GestureState private var tenuta = false
@@ -1645,7 +1652,7 @@ struct PresaScheda: ViewModifier {
     func body(content: Content) -> some View {
         content
             .onGeometryChange(for: CGRect.self) { $0.frame(in: .global) } action: { r in
-                rett = r
+                rett.r = r
                 if let v = s.voce { Trascina.condiviso.rettSchede[v] = r }
             }
             // 14.0 (36) (il signore, 10 dic: «lo scorrimento è tremendo nella tab alta… solo in pochi punti lo prende»): la presa era un
@@ -1662,7 +1669,7 @@ struct PresaScheda: ViewModifier {
                             // 15.0 (3): mentre si scrive nel box del Browser la pressione è di iOS (incolla), non prende la scheda
                             guard !ZoomTab.tocchiFermi, !Trascina.condiviso.attiva, !Filo.condiviso.scrive else { return }
                             presa = true
-                            Trascina.condiviso.prendiGiu(s, centro: CGPoint(x: rett.midX, y: rett.midY), dito: nil)
+                            Trascina.condiviso.prendiGiu(s, centro: CGPoint(x: rett.r.midX, y: rett.r.midY), dito: nil)
                         }
                         if let d { Trascina.condiviso.segui(d.location) }
                     }

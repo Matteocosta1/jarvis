@@ -4164,3 +4164,8 @@ Sul telefono alle 15:49 c'era la 15.0 (18) (l'estensione JarvisVoce si presenta 
 - **Non toccato:** `musicaSuona` (issue 46, niente codice per scelta del signore); `BarraSezione.fondo` (stato riscritto a ogni
   fotogramma solo se le trasformazioni della pagina spostano la testata: probabile, non certo); i tempi del server prima del modello
   (1–2 s in alcuni turni con «blocco» di 20 ms: attese del database o della rete, da studiare a parte).
+- **19:44 · il signore: «lascia così e procedi con la 22».** Le due regole del cervello (issue aperta da sola, esempio «build di
+  prima») restano come sono: niente pubblicato. Le correzioni della fluidità passano sul ramo di Xcode (commit fdfc8fe preso uguale, il
+  codice Swift è identico a quello del controllo verde 49355372221) e la build sale a **15.0 (22)** su tutti i blocchi (app, orologio,
+  complicazione, JarvisIsola, JarvisVoce). **15.0 (22) pronta** = la 21 + le posizioni in una scatola (chat, schede della 3V, righe
+  con la corona al polso). Il ramo di prova `claude/verifica-22` è tolto.

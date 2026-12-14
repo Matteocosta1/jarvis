@@ -2,6 +2,12 @@ import Foundation
 import SwiftUI
 import Combine
 
+/// 15.0 (22) (debug della fluidità): il riquadro della riga, in una scatola e non in uno stato: scorrendo la pagina cambia a ogni
+/// fotogramma e, da stato, ridisegnava tutta la riga (le ore del Meteo, le foto) a ogni fotogramma. Serve solo per il tocco fuori.
+private final class RiquadroRiga {
+    var r: CGRect = .zero
+}
+
 /// MARK XI · al polso (deciso dal signore il 3 nov): le righe che scorrono di lato (le ore del Meteo, le foto nella chat) vanno col
 /// dito come sempre e, toccate, con la corona: il contorno ciano dice che la corona ora è loro, un elemento per scatto (con lo
 /// scatto della corona). Toccato un altro punto della pagina, il contorno si spegne e la corona torna alla pagina.
@@ -12,7 +18,7 @@ struct RigaCorona<Contenuto: View>: View {
 
     @FocusState private var fuoco: Bool
     @State private var valore = 0.0
-    @State private var riquadro: CGRect = .zero
+    @State private var riquadro = RiquadroRiga()
 
     /// La pagina avvisa di ogni tocco (coordinate globali): fuori dalla riga, la corona torna alla pagina.
     static var toccoPagina: Notification.Name { Notification.Name("JarvisPolsoToccoPagina") }
@@ -30,7 +36,7 @@ struct RigaCorona<Contenuto: View>: View {
                         .padding(-4)
                 }
                 .animation(.easeOut(duration: 0.2), value: fuoco)
-                .onGeometryChange(for: CGRect.self) { $0.frame(in: .global) } action: { riquadro = $0 }
+                .onGeometryChange(for: CGRect.self) { $0.frame(in: .global) } action: { riquadro.r = $0 }
                 .focusable()
                 .focused($fuoco)
                 .focusEffectDisabled()
@@ -42,7 +48,7 @@ struct RigaCorona<Contenuto: View>: View {
                 }
                 .onTapGesture { fuoco = true }
                 .onReceive(NotificationCenter.default.publisher(for: RigaCorona<Contenuto>.toccoPagina)) { n in
-                    guard fuoco, let p = n.userInfo?["p"] as? CGPoint, !riquadro.contains(p) else { return }
+                    guard fuoco, let p = n.userInfo?["p"] as? CGPoint, !riquadro.r.contains(p) else { return }
                     fuoco = false
                     NotificationCenter.default.post(name: RigaCorona<Contenuto>.lascia, object: nil)
                 }
