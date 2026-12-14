@@ -18,6 +18,9 @@ struct VistaAppOrologio: View {
     @State private var invio = false
     @State private var ora = Date()                  // le percentuali che salgono durante «Codice»
     @State private var prove = ProveApp()
+    /// 15.0 (19): quando è stata creata l'ultima app da qui. Un elenco chiesto prima è vecchio: non la conosce ancora, e senza questo
+    /// la carta appena creata spariva fino alla lettura dopo.
+    @State private var creataAlle = Date.distantPast
     private let ciano = TintaOrologio.ciano
     private static let inizio = "Dica cosa le serve"
 
@@ -73,7 +76,9 @@ struct VistaAppOrologio: View {
     /// Una carta: il nome e lo stato a destra, sotto il passo o il tipo (come `cartePolso` del mockup).
     private func carta(_ a: ProgettoApp) -> some View {
         let stato = a.inAttesa ? "stanotte" : a.inCostruzione ? "\(a.pctOra(ora))%" : a.inErrore ? "errore" : a.online != nil ? "online" : "pronta"
-        let riga = a.inCostruzione ? "In costruzione · \(a.passo)" : a.inAttesa ? "Pronta alle 7:00" : "\(a.tipo.lowercased()) · \(a.quando)"
+        // 15.0 (19): un progetto non finito dice il motivo, come sull'iPhone («si è interrotta a metà»), non il tipo
+        let riga = a.inCostruzione ? "In costruzione · \(a.passo)" : a.inAttesa ? "Pronta alle 7:00"
+            : a.inErrore ? (a.passo.isEmpty ? "non finita" : a.passo) : "\(a.tipo.lowercased()) · \(a.quando)"
         return VStack(alignment: .leading, spacing: 1) {
             HStack(spacing: 6) {
                 HStack(spacing: 4) {
@@ -116,15 +121,22 @@ struct VistaAppOrologio: View {
     private func carica() async {
         defer { caricato = true }
         guard !PortachiaviOrologio.leggi().isEmpty else { errore = "Manca la parola d'ordine, Sir: apra JARVIS sull'iPhone."; return }
+        let chiesto = Date()
         guard let o = await Self.chiama(["azione": "elenco"], attesa: 20) else {
             if progetti.isEmpty { errore = "Non raggiungo il workshop, Sir." }
             return
         }
         if let e = o["errore"] as? String { errore = e; return }
+        guard chiesto > creataAlle else { return }              // 15.0 (19): chiesto prima della creazione da qui: è vecchio
         let nuovi = (o["app"] as? [[String: Any]] ?? []).map { ProgettoApp($0) }.filter { !$0.id.isEmpty }
         if nuovi != progetti { progetti = nuovi }
         ora = Date()
         errore = nil
+        // 15.0 (19): creata da qui e poi eliminata dall'iPhone (prima la frase «alle 7 la trova pronta» restava per sempre)
+        if let id = mia, !progetti.contains(where: { $0.id == id }) {
+            mia = nil
+            testo = Self.inizio
+        }
         // l'app creata da qui: «Pronta» (o l'errore) arriva anche sul polso
         if let id = mia, let a = progetti.first(where: { $0.id == id }), !a.inCostruzione, !a.inAttesa {
             if a.pronta {
@@ -166,6 +178,7 @@ struct VistaAppOrologio: View {
             return
         }
         let p = ProgettoApp(r)
+        creataAlle = Date()
         progetti.removeAll { $0.id == p.id }
         progetti.insert(p, at: 0)
         mia = p.id

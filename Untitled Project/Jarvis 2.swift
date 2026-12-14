@@ -2727,13 +2727,13 @@ final class Jarvis: NSObject, ObservableObject {
 
     /// Al posto del messaggio inglese di iOS, una frase in italiano.
     nonisolated private static func spiegaErroreRete(_ e: Error) -> String {
-        guard let u = e as? URLError else { return "Non riesco a raggiungere il mio cervello, Sir. \(e.localizedDescription)" }
+        guard let u = e as? URLError else { return "Non riesco a raggiungere il mio cervello, Sir. Riprovi tra un momento." }   // 15.0 (19): niente testo di sistema
         switch u.code {
         case .networkConnectionLost: return "Il server è irraggiungibile, Sir: ho insistito quattro volte, la linea non ha collaborato. Mi conceda un momento e me lo richieda."
         case .timedOut: return "Il mio cervello non ha risposto in tempo, Sir, nemmeno al quarto tentativo. La linea è lenta: riprovi tra poco."
         case .notConnectedToInternet: return "Siamo senza rete, Sir. Appena torna il campo sono di nuovo operativo."
         case .cannotConnectToHost, .cannotFindHost, .dnsLookupFailed: return "Non raggiungo il mio cervello, Sir: la rete c'è ma non mi fa passare. Riprovi tra un momento."
-        default: return "Un intoppo di rete, Sir (\(u.code.rawValue)). Riprovi tra un momento."
+        default: return "Un intoppo di rete, Sir. Riprovi tra un momento."   // 15.0 (19): senza il codice numerico
         }
     }
 
@@ -3603,7 +3603,7 @@ final class Jarvis: NSObject, ObservableObject {
             fermaAscolto(invia: false)
             if await riprovaAscolto(bip: bip, tentativo: tentativo) { return }
             aggiornaRichiamo()                  // il «Jarvis» in attesa torna acceso
-            avviso = "Microfono non disponibile: \(error.localizedDescription)"
+            avviso = "Il microfono non è disponibile, Sir: riprovi tra un momento."   // 15.0 (19): niente testo di sistema a schermo
         }
     }
 
@@ -3741,7 +3741,7 @@ final class Jarvis: NSObject, ObservableObject {
         } catch {
             fermaAscolto(invia: false)
             aggiornaRichiamo()
-            avviso = "Microfono non disponibile: \(error.localizedDescription)"
+            avviso = "Il microfono non è disponibile, Sir: riprovi tra un momento."   // 15.0 (19): niente testo di sistema a schermo
         }
     }
 

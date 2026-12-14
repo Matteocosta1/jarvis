@@ -4022,3 +4022,27 @@ le correzioni), così il carico su TestFlight non si scontra se la 17 era già p
 - Da pubblicare solo col suo via (prova generale circa 1–1,5 $). Da tornare indietro: 342 (c9357b9).
 - 11:36, il signore: «rimaniamo così». Resta il **342** (pubblicato). Il 343 NON si pubblica: il file del cervello qui torna uguale al 342
   (sha256 6637eba5…), così il prossimo lavoro sul cervello parte da quello vero. Il 343 resta nel commit efc156a, se un giorno serve.
+
+## 14 dic, 11:38–12:30 · 15.0 (19): DEBUG DELL'OROLOGIO (il signore: «correggi con "massima competenza" e solo se sei sicuro»)
+- Letti: AppOrologio, VistaOrologio (aperture e regia), RegiaPolso, MisuraPolso, Cuore (allarme: 5 s + posizione in parallelo + invio
+  15 s, dentro i 25 s), Sentinella (sessione lunga, modalità in sottofondo presenti), Posizione, Ologramma, complicazione (fissa,
+  niente batteria), permessi, versioni dei tre target, i messaggi del cervello (l'orologio gestisce tutti quelli che riceve).
+- Corretti:
+  1. **Aperture al polso** (VistaOrologio): ogni apertura o chiusura ha il suo numero (`apertura`); la sezione si mostra dopo 0,35 s
+     solo se nel frattempo non è arrivato altro. Prima «apri il meteo» e subito «chiudi» (anche dalla regia in un colpo solo) lasciava
+     aprire il Meteo, e due aperture di fila ne mostravano due. `inApertura`: in quei 0,35 s per la regia la sezione è già davanti
+     (prima il cervello riceveva «davanti: JARVIS» subito dopo «Meteo aperta», e un «chiudi» nello stesso giro non trovava niente).
+  2. **Sezione solo iPhone** chiesta al polso («apri LiDAR»): non chiude più quella aperta (`strada(r)` nil → solo la frase).
+  3. **Misura del battito** (MisuraPolso): senza battito vibra «errore», non più «riuscita».
+  4. **Progetto non finito** al polso: sotto il nome il motivo come sull'iPhone («si è interrotta a metà», o «non finita»), non il tipo.
+     Mockup: il polso diceva «pronta» per un progetto in errore; ora «errore» in arancione e il motivo, come l'app (nel mockup non ci
+     sono progetti in errore: provata la carta a parte, quattro stati giusti).
+  5. **Testo tecnico** via da: «Microfono non disponibile: <errore di sistema>» (orologio 1, iPhone 2) → «Il microfono non è
+     disponibile, Sir: riprovi tra un momento.»; «…il mio cervello, Sir. <errore di sistema>» e «Un intoppo di rete, Sir (-1009)»
+     (orologio e iPhone) → senza testo di sistema né codice.
+  6. **Workshop al polso**: un elenco chiesto prima dell'ultima creazione da qui non vale più (la carta appena creata spariva fino
+     alla lettura dopo); il progetto creato da qui ed eliminato dall'iPhone non lascia più «alle 7 la trova pronta» per sempre.
+- Trovati e NON toccati (iPhone, fuori dal debug dell'orologio, da chiedere): testo di sistema a schermo anche in Apple Music
+  (MusicaJarvis ×4), Wiretap («Il microfono non parte: …»), Meteo (SchedeDaily), LiDAR («SCANSIONE INTERROTTA · …» ×4), libreria
+  (SchedeSensi), Salute (Allenatore).
+- Build 19 (la 18 non era ancora caricata: il numero sale lo stesso, così non si scontra con un caricamento).

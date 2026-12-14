@@ -51,12 +51,13 @@ final class MisuraPolso: NSObject {
         sessione = nil
         builder = nil
         let ultimi = battiti.suffix(5)
-        if errore == nil, !ultimi.isEmpty {
+        let letto = errore == nil && !ultimi.isEmpty
+        if letto {
             manda(["polso_battito": ultimi.reduce(0, +) / Double(ultimi.count)])
         } else {
             manda(["polso_battito_errore": errore ?? "L'orologio non ha letto il battito: lo stringa un po' al polso e riprovi"])
         }
-        WKInterfaceDevice.current().play(.success)
+        WKInterfaceDevice.current().play(letto ? .success : .failure)   // 15.0 (19): prima vibrava «riuscita» anche senza battito
     }
 
     private func manda(_ dati: [String: Any]) {

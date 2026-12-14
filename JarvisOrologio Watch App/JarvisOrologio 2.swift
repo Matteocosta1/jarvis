@@ -837,7 +837,7 @@ final class JarvisOrologio: NSObject, ObservableObject {
                 Task { @MainActor [weak self] in self?.controllaSilenzio() }
             }
         } catch {
-            stato = "Microfono non disponibile: \(error.localizedDescription)"
+            stato = "Il microfono non è disponibile, Sir: riprovi tra un momento."   // 15.0 (19): niente testo di sistema a schermo
         }
     }
 
@@ -1923,13 +1923,13 @@ final class JarvisOrologio: NSObject, ObservableObject {
     }
 
     nonisolated private static func spiegaErroreRete(_ e: Error) -> String {
-        guard let u = e as? URLError else { return "Non raggiungo il mio cervello, Sir. \(e.localizedDescription)" }
+        guard let u = e as? URLError else { return "Non raggiungo il mio cervello, Sir. Riprovi tra un momento." }   // 15.0 (19): niente testo di sistema
         switch u.code {
         case .networkConnectionLost: return "Il server è irraggiungibile, Sir: ho insistito quattro volte, la linea non ha collaborato. Mi conceda un momento e me lo richieda."
         case .timedOut: return "Il mio cervello non ha risposto in tempo, Sir, nemmeno al quarto tentativo. Riprovi tra poco."
         case .notConnectedToInternet: return "Siamo senza rete, Sir. Appena torna il campo sono di nuovo operativo."
         case .cannotConnectToHost, .cannotFindHost, .dnsLookupFailed: return "Non raggiungo il mio cervello, Sir: la rete c'è ma non mi fa passare. Riprovi tra un momento."
-        default: return "Un intoppo di rete, Sir (\(u.code.rawValue)). Riprovi tra un momento."
+        default: return "Un intoppo di rete, Sir. Riprovi tra un momento."   // 15.0 (19): senza il codice numerico
         }
     }
 

@@ -150,6 +150,12 @@ struct VistaOrologio: View {
     @State private var dettato = ""
     @State private var chiediPulizia = false
     @State private var mostraVitals = false
+    /// 15.0 (19) (debug del polso, 14 dic): ogni apertura o chiusura ha il suo numero; la sezione si mostra 0,35 s dopo (il tempo che
+    /// la precedente si chiuda) solo se nel frattempo non ne è arrivata un'altra. Prima «apri il meteo» e subito «chiudi» lasciava
+    /// aprire il Meteo lo stesso, e due aperture di fila ne mostravano due.
+    @State private var apertura = 0
+    /// La sezione che si sta aprendo (quei 0,35 s): per la regia è già davanti, così un «chiudi» la trova e il cervello sa cosa c'è.
+    @State private var inApertura: String?
     @State private var accese = 0                        // quante icone si sono già accese all'avvio
     @State private var acceso = false                    // sequenza di avvio: reattore e icone si accendono in fila
     @State private var zeroAvvio: Date?                  // 13.7: l'inizio della traccia d'avvio (sul suono che si sente): la testa si scrive a tempo
@@ -221,7 +227,11 @@ struct VistaOrologio: View {
             let regia = RegiaPolso.condivisa
             regia.apri = { r in apri(r) }
             regia.apriPolso = { s in apriPolso(s) }
-            regia.chiudi = { mostraVitals = false; mostraSentinella = false; scheda = nil; polso = nil }
+            regia.chiudi = {
+                apertura += 1; inApertura = nil                        // 15.0 (19): un'apertura in arrivo non riapre dopo il «chiudi»
+                mostraVitals = false; mostraSentinella = false; scheda = nil; polso = nil
+                aggiornaRegia()
+            }
         }
         // 12.0 (10): la regia al polso sa quale sezione è aperta (anche chiusa col dito)
         .onChange(of: scheda) { _, _ in aggiornaRegia() }
@@ -257,6 +267,7 @@ struct VistaOrologio: View {
 
     /// 12.0 (10): la sezione aperta sul polso, per la regia (nil: la schermata principale).
     private func aggiornaRegia() {
+        if let inApertura { RegiaPolso.condivisa.davanti = inApertura; return }   // 15.0 (19): si sta aprendo, è già lei davanti
         if mostraVitals { RegiaPolso.condivisa.davanti = "Vitals" }
         else if mostraSentinella { RegiaPolso.condivisa.davanti = "Sentinella" }
         else if let scheda { RegiaPolso.condivisa.davanti = RegiaPolso.nome(scheda) }
@@ -266,37 +277,63 @@ struct VistaOrologio: View {
 
     /// Apre una sezione dal tocco o dalla voce; se ce n'è una aperta, prima torna indietro.
     private func apri(_ r: Reparto) {
+        // 15.0 (19): una sezione che vive solo sull'iPhone non chiude quella aperta al polso (prima la chiudeva e poi non apriva niente)
+        guard let via = strada(r) else {
+            jarvis.stato = "\(JarvisOrologio.nomeIPhone(r)): questa sezione vive sull'iPhone, Sir."   // 13.1: «LiDAR», «EDITH», «Trainer»
+            return
+        }
+        apertura += 1
+        let mia = apertura
+        inApertura = via.nome
         mostraVitals = false
         mostraSentinella = false
         scheda = nil
         polso = nil
+        aggiornaRegia()
         Task { @MainActor in
             try? await Task.sleep(for: .milliseconds(350))
-            switch r {
-            case .vitals: mostraVitals = true
-            case .sentinella: mostraSentinella = true
-            case .confidente: jarvis.chiedi("Modalità confidente. Ho bisogno di parlarti di una cosa.")
-            case .interprete: jarvis.chiedi("Fammi da interprete: ti dirò una frase e la lingua, tu traducila e dimmela ad alta voce.")
-            case .diario, .sonno, .cuore, .briefing, .meteo, .email, .spesa, .shazam, .serata, .ricordi, .github, .supabase, .archivio, .bea,
-                 .musica,                                    // build 23: MUSICA, la musica dell'iPhone comandata dal polso
-                 .sistemi, .impostazioni, .costi,             // build 30: SISTEMI, IMPOSTAZIONI e COSTI anche al polso
-                 .app: scheda = r                             // 15.0 (12): APP, si crea a voce dal polso
-            case .pulisci: svuotaChat()                        // «Jarvis, pulisci»: come il cestino
-            case .satellite: polso = .satellite(nil)             // build 23: SATELLITE, i luoghi con la distanza
-            default: jarvis.stato = "\(JarvisOrologio.nomeIPhone(r)): questa sezione vive sull'iPhone, Sir."   // 13.1: «LiDAR», «EDITH», «Trainer»
-            }
+            guard apertura == mia else { return }                    // nel frattempo un'altra apertura o un «chiudi»
+            inApertura = nil
+            strada(r)?.mostra()
+            aggiornaRegia()
+        }
+    }
+
+    /// Cosa apre ogni sezione del polso e il suo nome per la regia (nil: non è una schermata, come Confidente o Pulisci);
+    /// nil del tutto: la sezione vive sull'iPhone.
+    private func strada(_ r: Reparto) -> (nome: String?, mostra: () -> Void)? {
+        switch r {
+        case .vitals: return ("Vitals", { mostraVitals = true })
+        case .sentinella: return ("Sentinella", { mostraSentinella = true })
+        case .confidente: return (nil, { jarvis.chiedi("Modalità confidente. Ho bisogno di parlarti di una cosa.") })
+        case .interprete: return (nil, { jarvis.chiedi("Fammi da interprete: ti dirò una frase e la lingua, tu traducila e dimmela ad alta voce.") })
+        case .diario, .sonno, .cuore, .briefing, .meteo, .email, .spesa, .shazam, .serata, .ricordi, .github, .supabase, .archivio, .bea,
+             .musica,                                    // build 23: MUSICA, la musica dell'iPhone comandata dal polso
+             .sistemi, .impostazioni, .costi,             // build 30: SISTEMI, IMPOSTAZIONI e COSTI anche al polso
+             .app:                                        // 15.0 (12): APP, si crea a voce dal polso
+            return (RegiaPolso.nome(r), { scheda = r })
+        case .pulisci: return (nil, { svuotaChat() })                        // «Jarvis, pulisci»: come il cestino
+        case .satellite: return ("Satellite", { polso = .satellite(nil) })   // build 23: SATELLITE, i luoghi con la distanza
+        default: return nil
         }
     }
 
     /// Apre una schermata nuova della build 22; se ce n'è una aperta, prima torna indietro.
     private func apriPolso(_ s: SchermataPolso) {
+        apertura += 1                                                // 15.0 (19): come apri
+        let mia = apertura
+        inApertura = RegiaPolso.nome(s)
         mostraVitals = false
         mostraSentinella = false
         scheda = nil
         polso = nil
+        aggiornaRegia()
         Task { @MainActor in
             try? await Task.sleep(for: .milliseconds(350))
+            guard apertura == mia else { return }
+            inApertura = nil
             polso = s
+            aggiornaRegia()
         }
     }
 
