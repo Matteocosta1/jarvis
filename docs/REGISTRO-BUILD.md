@@ -3909,3 +3909,8 @@ Niente di nuovo: solo correzioni, nella stessa 15.0 (16) (sul telefono c'è anco
   avvii fermi), tabelle e colonne, cancellazioni a cascata, RLS, notifiche toccate su iPhone e orologio, PonteApp e scanner, AccentColor
   ciano (nessun blu di iOS), etichette di una parola, Workshop dell'orologio, ologrammi ORBITA/FUCINA/ESPLOSO, il mockup su telefono 375,
   iPad 820 e computer 1200 (niente fuori dai bordi), tutti i fogli del dock e le tessere STATO/IDEE/COSTI provati col dito nel mockup.
+- **15.0 (16): commit 54a1e24, Compila run 49188982078 VERDE (0 errori, 0 warning), 15 minuti (gratis: repository pubblico, `billable {}`).**
+  jarvis-app v19 pubblicata (stessa impronta del commit, prova d'accensione superata, gratis); il cervello non è cambiato. Mockup
+  ripubblicato (1797210257-2b63). Crediti API: 0 $.
+- Da provare sul telefono: Workshop › Mostra › «Jarvis, torna» (all'elenco); ESPLOSO di Mostra (sito: «PUBBLICA: UN TOCCO NELL'APP»
+  resta). Le notifiche delle automazioni e gli errori a voce si vedono solo quando capitano (oggi non ci sono automazioni).
