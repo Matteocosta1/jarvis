@@ -4103,3 +4103,17 @@ le correzioni), così il carico su TestFlight non si scontra se la 17 era già p
   normale al posto della mail) e il radar senza risposta («Il radar non risponde, Sir.» era testo normale nel pannello: ora il
   riquadro arancione nel posto dell'avviso, nel pannello resta «Controllo il radar…» solo mentre aspetta).
 - Controllo verde (run 49305433187, commit 5852adc; il primo giro era rimasto 15 minuti in coda senza Mac e GitHub l'ha annullato, rilanciato uguale): prove del dialogo e della voce, 0 errori, 0 warning; gratis. **15.0 (20) pronta.**
+
+## 14 dic, 16:58–17:30 · ANALISI DEL DIALOGO 09:26–16:57 e DELL'ASCOLTO (il signore: «analizziamo subito il dialogo… li trovi»)
+Sul telefono alle 15:49 c'era la 15.0 (18) (l'estensione JarvisVoce si presenta come «JarvisVoce/18»); la 19 e la 20 non risultano installate.
+- **Ascolto (issue 46).** Alle 16:53 l'ascolto si è chiuso per «musica» (`turno_app`, `chiusura: musica`): con `musicaSuona` vero l'ascolto
+  dura al massimo 10 s, l'interruzione a voce è spenta e sotto il reattore c'è RISERVATO; il tocco non lo toglie (mette in pausa e
+  ascolta). Regole del 9 nov, non toccate dalle build 17–20. Nessuna musica partita da JARVIS il 14 dic: quale delle cinque letture
+  abbia detto «suona» non è registrato. Proposta: scriverlo nelle misure del turno, poi la correzione vera.
+- **Icona Workshop (issue 45, commento).** Il primo ologramma resta ~1,1 s (nasce su «preferences»), gli altri ~0,6 s; la percentuale
+  fa il primo tratto in 1,7 s, gli altri in ~0,5 s. Uguale dalla nascita dell'avvio SINGOLO (prima era Social). Proposta da approvare.
+- **Cervello 342 (dialogo).** `githubCommit` legge `main` (ultimo commit 21 nov) invece di `claude/build-23` (manca `RAMO_XCODE`,
+  che le altre funzioni usano); «da qui non vedo» tornato (16:53); «torniamo alla build di prima» capito come «torno a parlare della
+  build»; minima «un grado e mezzo» contro il briefing (minima 0); prezzi CeX del Portogallo; «guardarli» per le novità; «se vuole
+  apro la issue» due volte senza aprirla; «annotate… Fatto.» doppia conferma; nota del 26 con «telefoni» (detto: otto) e
+  «aggiornamento di Discosizer fatto». Niente pubblicato: si corregge solo col via del signore.
