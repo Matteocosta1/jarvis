@@ -3969,3 +3969,25 @@ le correzioni), così il carico su TestFlight non si scontra se la 17 era già p
   la tab 3V (swipe spento), l'orologio (rilegge l'elenco).
 - **15.0 (18): commit aa0b9bb, Compila run 49225489929 VERDE** (prove del dialogo e della voce verdi, 0 errori, 0 warning; gratis).
   Mockup 1797228895-5180. jarvis-app invariata (v20). Crediti API: 0 $.
+
+## 14 dic, 10:23–11:10 · CERVELLO 343 PREPARATO (NON PUBBLICATO): GLI ERRORI DEL DIALOGO DI STAMATTINA (il signore: «ottimizzarlo… senza perdere la fluidità e l'intelligenza… divenire il cervello di riferimento»)
+- Errori veri del dialogo (jarvis_giornata, jarvis_azioni del 14 dic):
+  1. 06:11:10 «Vedo un progetto, Mostra…», 06:12:54 «Per ora è vuoto, nessun progetto e costi a zero»: si è contraddetto da solo (l'elenco era arrivato alle 06:11:06, uno solo; l'officina è unica, non si svuota). Descritto a memoria.
+  2. 06:11:10 «Workshop nella riga [Schermo] c'è»: un nome del funzionamento detto a voce.
+  3. 06:11:10 «la apro? Aperta, Sir.»: ha chiesto e fatto nella stessa risposta.
+  4. 09:28 (interrotta) prezzi di CeX del Portogallo (399 € / 465 € di buono) per il 15 Pro.
+  5. 09:29:53 «non ricordo con certezza se l'ultimo sia il 26 o già il 27: lo verifico prima dei test»: rimandato invece di cercare subito.
+  6. 09:31:41 «gli otto telefoni» diventati «telefoni» nella nota e nel promemoria del 25 dic.
+  7. Costo: la risposta di 09:28 è andata su Opus (0,48 $) per «me lo valuta sui 400 €»: «valuta» in terza persona preso per un ordine.
+- Cosa cambia (una entra, una esce: riscritte le regole che c'erano, nessuna regola nuova):
+  - riga dei nomi del funzionamento: «restano dietro le quinte: parli con le parole sue («nel menu c'è il Workshop»)» (err. 2);
+  - SCHERMO: «Quello che hai visto (sullo schermo, con uno strumento) resta vero finché non vedi altro: ripeti quello, non descriverlo a memoria.» (err. 1);
+  - guardare da solo: «(anche una sezione da aprire per guardarci dentro)» (err. 3);
+  - «Distingui ciò che sai…»: «Un fatto che cambia nel tempo (l'ultima versione di iOS, un prezzo, un orario) lo verifichi subito con web_search e rispondi col risultato; se non lo trovi, dillo.» (err. 5);
+  - prezzi: «i prezzi sono quelli italiani, in euro (per CeX e le altre catene, il loro sito italiano); se trovi solo prezzi di un altro paese o niente, dillo invece di stimare.» (err. 4);
+  - «Prometti solo…»: «con tutti i dettagli detti (numeri, nomi: «gli otto telefoni»)» (err. 6);
+  - codice (scegliModello): «valuta» con un pronome davanti (me lo, la, gliela, ci…) non manda più su Opus; «valuta», «valutalo», «valutami» sì (11 frasi provate) (err. 7);
+  - storia tolta dalle istruzioni (regola 4): IWC del 30 nov, iOS 26 del 30 nov, spiegazioni su Bea del 25 nov, quattro foto del 27 nov, tiara del 27 nov (restano qui nel registro).
+- Istruzioni: 100.974 → 101.032 caratteri (+58, circa 15 token). TypeScript: 0 errori di sintassi.
+- Da pubblicare SOLO col via del signore (prova generale circa 1–1,5 $; la prima frase dopo riscrive la cache, circa 0,35 $ con Sonnet). Da tornare indietro: 342 (commit c9357b9).
+- Trovato e NON toccato (proposta per la prossima build): nel Workshop, prima che arrivi l'elenco, la riga per JARVIS dice «nessun progetto» e «costi del mese: 0,00 $» (testoSchermo con officina.caricato ancora falso): andrebbe «elenco in arrivo».
