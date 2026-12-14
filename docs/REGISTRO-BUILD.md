@@ -4117,3 +4117,30 @@ Sul telefono alle 15:49 c'era la 15.0 (18) (l'estensione JarvisVoce si presenta 
   build»; minima «un grado e mezzo» contro il briefing (minima 0); prezzi CeX del Portogallo; «guardarli» per le novità; «se vuole
   apro la issue» due volte senza aprirla; «annotate… Fatto.» doppia conferma; nota del 26 con «telefoni» (detto: otto) e
   «aggiornamento di Discosizer fatto». Niente pubblicato: si corregge solo col via del signore.
+
+## 14 dic, 17:34–18:12 · CERVELLO 343 (IL RAMO DI XCODE) e ICONA WORKSHOP ALL'AVVIO (il signore: «correggiamolo. Che stiamo aspettando?», «L'icona sì, fallo»)
+- **Cervello pubblicato: versione 343 su Supabase = commit c69b176** (impronta fe8c104e…, prova generale superata, ~0,83 $ stimati dai
+  token). Nel commit e nel commento del codice si chiama «344» perché «343» era il nome della versione mai pubblicata (efc156a): quella
+  vera in produzione è la 343. Cambia solo il codice: `github_commit`, l'attività della scheda GitHub e l'ultimo commit dell'elenco
+  leggono il ramo di Xcode (`ramoDi`: per jarvis `claude/build-23`, per gli altri repository il ramo principale come prima); `github_repo`
+  dice come ramo `claude/build-23`. Istruzioni e strumenti identici: la cache resta quella.
+- **Icona Workshop (issue 45):** `AvvioOlo.inizioPrimo` = 2·(primo suono) − (secondo suono); da lì nasce il primo ologramma (−0,06 s,
+  come gli altri) e parte la percentuale. Mockup uguale (`olo3Avvia`: `T0` e `nasce`), versione 1797266891-fa53. Misurato nel mockup:
+  prima il primo restava 1,113 s contro 0,55–0,61 degli altri, ora 0,53–0,62 tutti; il primo tratto della percentuale da 1,635 a 0,547 s
+  (gli altri 0,534). Prova nuova `avvio_olo` in tools/prova_mockup.py, che gira da sola dopo le altre (in parallelo i tempi sballano):
+  134/134. L'orologio non ha l'avvio olografico.
+- **Compila 49339378159 VERDE** (commit 9f292e2): prove del dialogo e della voce, 0 errori, 0 warning; gratis (`billable {}`), 9 minuti
+  in coda per un Mac. Numero di build da chiedere al signore (nel progetto c'è ancora 20).
+- **Perché (dialogo delle 16:53–16:56).** 1) «tornare alla build di prima»: «Bill» l'ha capito come build («Torno alla build»), ma «di
+  prima» l'ha letto come «torniamo a parlare della build», la risposta alla sua domanda appena fatta («Vuole che guardi quello?»); la
+  regola «se una frase si può capire in due modi, chiedi» non l'ha applicata; al turno dopo, con «precedente» e «fa schifo», ha capito.
+  2) La contraddizione: ha detto «guardo il ramo di Xcode» prima dello strumento; lo strumento, senza ramo, ha letto main; il nome del ramo
+  di Xcode nelle istruzioni non c'è, quindi «da qui non vedo quale sia» (corretto nel codice, sopra). 3) La issue: le istruzioni del 342
+  dicono di non proporre issue sul suo sviluppo e di farle quando le chiede lui; lui ha detto «va risolto subito», non «aprila», e JARVIS
+  non l'ha aperta, ma l'ha proposta tre volte (contro «non li proponi» e «un'offerta non accolta non si rifà»). Proposte di regola al
+  signore, niente pubblicato.
+- Precisazione all'analisi delle 16:58: la misura con «chiusura: musica» arrivata alle 16:53:28 è della frase delle 16:52:57 (le misure di
+  un turno partono con la richiesta dopo); quella della frase delle 16:53:34 non è arrivata. Issue 46 aggiornata; il signore: nessun'altra
+  app con l'audio al bar, niente build di diagnosi («non voglio altro codice tirato a caso»).
+- Crediti API (stima dai token di jarvis_consumi coi prezzi del cervello): dicembre ~259,5 $; dopo il saldo del 2 dic (229,55 $) ~204,5 $,
+  quindi ne resterebbero ~25 $ fino al rinnovo del 30 dic. Da verificare nella Console.
