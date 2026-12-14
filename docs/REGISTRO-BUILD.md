@@ -4098,3 +4098,7 @@ le correzioni), così il carico su TestFlight non si scontra se la 17 era già p
   come Radar.swift). Prove del mockup 131/131. File toccati: nessuno compilato anche nell'orologio (controllato sulle eccezioni del
   progetto). estrai.py delle prove della voce gira (12 pezzi).
 - Build 20.
+- Controllo verde (run 49301856099, commit 98af9e3): prove del dialogo e della voce, 0 errori, 0 warning; gratis.
+- Ricontrollando «ogni errore» trovati altri due, aggiunti alla 20: il lettore della mail nella tab (TrascinaTab: l'errore era testo
+  normale al posto della mail) e il radar senza risposta («Il radar non risponde, Sir.» era testo normale nel pannello: ora il
+  riquadro arancione nel posto dell'avviso, nel pannello resta «Controllo il radar…» solo mentre aspetta).

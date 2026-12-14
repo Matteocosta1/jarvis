@@ -114,6 +114,7 @@ struct PannelloRadar: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 16) {
             if let r = radar, let e = r.errore { AvvisoJarvis(testo: e, errore: true) }       // 15.0 (20): l'errore dove va l'avviso
+            else if radar == nil, finito { AvvisoJarvis(testo: "Il radar non risponde, Sir.", errore: true) }   // 15.0 (20): anche senza risposta
             else if let r = radar, r.piove { AvvisoJarvis(testo: r.avviso) }
             Pannello(titolo: "RADAR", tinta: tinta) {
                 if let r = radar {
@@ -126,9 +127,9 @@ struct PannelloRadar: View {
                     } else {
                         Text("Nessuna pioggia in arrivo").font(.system(size: 14)).foregroundStyle(ColoriHUD.testo)
                     }
-                } else {
-                    Text(finito ? "Il radar non risponde, Sir." : "Controllo il radar…").font(.system(size: 14)).foregroundStyle(ColoriHUD.testo)
-                }
+                } else if !finito {
+                    Text("Controllo il radar…").font(.system(size: 14)).foregroundStyle(ColoriHUD.testo)
+                }                                                                        // 15.0 (20): «non risponde» è nel riquadro sopra
                 Text("JARVIS avvisa una volta sola, solo quando sta per piovere dove si trova lei.")
                     .font(.system(size: 11)).foregroundStyle(Color.tenue)
                 if !posizione.sempre {

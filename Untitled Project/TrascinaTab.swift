@@ -1448,7 +1448,8 @@ struct LettorePosta: View {
                         .padding(.top, 4).padding(.bottom, 8)
                     ScrollView(.vertical) {
                         Group {
-                            if let e = l.errore { Text(e) } else if let testo = l.testo { Text(testo.isEmpty ? "(mail senza testo)" : testo) } else { Text("Apro la mail…") }
+                            if let e = l.errore { AvvisoJarvis(testo: e, errore: true) }   // 15.0 (20): l'errore nel riquadro JARVIS
+                            else if let testo = l.testo { Text(testo.isEmpty ? "(mail senza testo)" : testo) } else { Text("Apro la mail…") }
                         }
                         .font(.system(size: 12)).foregroundStyle(LettorePosta.chiaro.opacity(0.86))
                         .lineSpacing(3)
