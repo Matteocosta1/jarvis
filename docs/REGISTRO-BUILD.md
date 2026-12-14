@@ -3929,3 +3929,6 @@ vecchia negli altri. L'app non cambia: la 15.0 (16) è la stessa del commit 54a1
   (si aprono, nessun errore, niente fuori dai bordi), il Workshop col dito (tessere, IDEE gratis la seconda volta, ologrammi, ogni progetto
   coi fogli del dock e «‹ Workshop», VOCE su sito e programma), i fogli e i tempi (VOCE/MODIFICA come AppAperta), la tab (crea e
   «Pronta»). Prima prova sul mockup del 14 dic (1797210257-2b63): **116 su 116**.
+- **Commit 028f429, Compila run 49194676520 VERDE**: Prove del dialogo verdi, **Prove della voce 87 su 87** (estrai.py: 12 pezzi presi
+  dal codice, 5 azioni del Workshop, 36 sezioni), app 0 errori e 0 warning; 12 minuti, gratis (repository pubblico, `billable {}`).
+  Crediti API: 0 $. Con la lista fissa ripassati frasi, passaggi, tempi e notifiche del Workshop: nessun errore nuovo.
