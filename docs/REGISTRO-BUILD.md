@@ -3991,3 +3991,10 @@ le correzioni), così il carico su TestFlight non si scontra se la 17 era già p
 - Istruzioni: 100.974 → 101.032 caratteri (+58, circa 15 token). TypeScript: 0 errori di sintassi.
 - Da pubblicare SOLO col via del signore (prova generale circa 1–1,5 $; la prima frase dopo riscrive la cache, circa 0,35 $ con Sonnet). Da tornare indietro: 342 (commit c9357b9).
 - Trovato e NON toccato (proposta per la prossima build): nel Workshop, prima che arrivi l'elenco, la riga per JARVIS dice «nessun progetto» e «costi del mese: 0,00 $» (testoSchermo con officina.caricato ancora falso): andrebbe «elenco in arrivo».
+
+- 11:07, il signore: «consegnamelo senza quei problemi». Tre regole ristrette perché non allarghino quello che JARVIS fa:
+  - ricerche: torna la frase del 342 tale e quale, con in più solo «prima di rispondere, non dopo» (cerca quando cercava già, non di più);
+  - sezioni: tolto «anche una sezione da aprire per guardarci dentro» (non apre sezioni da solo); il «la apro? Aperta» si corregge nella regola delle domande: «quello che chiedi lo fai solo dopo il suo sì»;
+  - dati vecchi: al posto di «resta vero… ripeti quello» → «Quello che c'è in una sezione lo dici solo da quello che hai visto (sullo schermo, con uno strumento), mai a memoria; se non è di adesso, di' quando l'hai visto.»;
+  - prezzi: «italiani in euro, o del paese che dice lui».
+  Istruzioni 101.035 caratteri (+61 sul 342). TypeScript 0 errori, prova di «valuta» 11/11.
