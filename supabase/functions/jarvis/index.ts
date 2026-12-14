@@ -4774,29 +4774,6 @@ const CORREZIONE = /(me l'ha(i|) (già )?dett|l'hai (già )?dett|hai detto|mi ha
 /// guardare): quando la frase parla del tempo, il meteo di dove si trova il signore entra nel turno (dal 6 dic Apple Meteo), e JARVIS
 /// risponde coi numeri invece che a sensazione, senza un giro in più per lo strumento.
 const PARLA_DEL_TEMPO = /\bgel(?:a|o|ata|ate|ano|erà|eranno|ido|ida)(?![\wàèéìòù])|\bghiacci|\bpiov|\bpioggi|\bnevic|\bneve\b|\bgrandin|\btemporal|\bombrell|\bmeteo\b|che tempo|\btemperatur|\bgradi\b|\b(?:freddo|caldo)\b|\bcongel|\bnebbia\b|\bvento\b/i;
-/// 343 (14 dic): le istruzioni restano quelle del 342 parola per parola (il signore: «non voglio che sposti qualcos'altro»). Gli errori
-/// del dialogo del mattino si correggono come il meteo del v220: una riga in più SOLO nel turno che ne parla, gli altri turni identici.
-/// Il Workshop (06:11 «Vedo un progetto, Mostra», 06:12 «è vuoto, nessun progetto e costi a zero»): nominato e non sullo schermo,
-/// entra nel turno quello che c'è davvero.
-const PARLA_DEL_WORKSHOP = /\bwork\s?shop\b/i;
-/// I prezzi (09:28: CeX del Portogallo presa come conferma del prezzo italiano). «Costa» di Matteo Costa non è un prezzo.
-const PARLA_DI_PREZZI = /\b(?:prezz[oi]|quotazion[ei]|valutazion[ei]|valut(?:a|ano|ato|ata|ati|ate)|(?<!matteo )cost(?:a|ano|ava|avano|erebbe|eranno)|vend(?:o|ere|erlo|erla|erli|erle|ita|uto|uta)|quanto (?:vale|valgono)|usat[oaie]|euro)\b|€/i;
-/// Una cosa da salvare (09:31: «gli otto telefoni» diventati «telefoni» nella nota e nel promemoria).
-const CHIEDE_DI_SALVARE = /\b(?:ricord(?:a|ami|amelo|amela|alo|ala)|segn(?:a|ami|alo|ala|ali|ale|amelo|amela|atelo|ati)|annot(?:a|ami|alo|ala)|appunt(?:a|ami|alo|ala)|promemoria|non farmi dimenticare)\b/i;
-const NOTA_PREZZI = "\n[Nota dell'app: un prezzo che dici è del mercato italiano, in euro, se il signore non indica un altro paese; il prezzo di un altro paese non conferma quello italiano: se trovi solo quello, dillo.]";
-const NOTA_SALVA = "\n[Nota dell'app: se salvi qualcosa (ricordo, nota, promemoria), dentro ci vanno tutti i dettagli detti dal signore, numeri e nomi compresi.]";
-/// Il Workshop di adesso per il turno, letto dal database (circa 50 ms: la funzione dell'app, fredda, ci mette 1,5–4 s), con gli stati
-/// scritti come nell'app. Il conto del mese no: si calcola solo nella funzione dell'app, e un numero diverso da quello a schermo
-/// sarebbe peggio di nessuno. Niente riga se il database non risponde.
-async function rigaWorkshop(): Promise<string> {
-  const { data, error } = await db.from("jarvis_app").select("nome, tipo, stato, online, aggiornata").order("aggiornata", { ascending: false }).limit(15);
-  if (error || !Array.isArray(data)) return "";
-  // come l'elenco di jarvis-app: una costruzione ferma da oltre 12 minuti è interrotta
-  const stato = (a: any) => a.stato === "costruzione" ? (Date.now() - Date.parse(String(a.aggiornata)) > 12 * 60_000 ? "non finita" : "in costruzione")
-    : a.stato === "notte" ? "stanotte" : a.stato === "errore" ? "non finita" : a.online ? "online" : "pronta";
-  const righe = (data as any[]).map((a) => `${String(a.nome ?? "")} (${String(a.tipo ?? "").toLowerCase()}, ${stato(a)})`);
-  return `\n[Workshop adesso (la sezione non è aperta; i costi li mostra la sezione): ${righe.length ? "progetti: " + righe.join("; ") : "nessun progetto"}]`;
-}
 /// 271 (6 dic 06:53–06:56, «meno quattro» contro il «meno uno» di Apple, poi le due fonti scambiate): sull'iPhone il tempo di adesso
 /// lo dice Apple Meteo (meteo_qui, gli stessi numeri del suo telefono), quindi qui niente numeri, solo dove leggerlo;
 /// sugli altri dispositivi i numeri di Apple Meteo letti dal cervello.
@@ -6119,9 +6096,7 @@ const OPUS_SU_RICHIESTA = new RegExp([
   // «i video da analizzare», «torna da valutare» finivano su Opus (6 frasi su 10 in 4 giorni, 0,4–1,3 $ l'una)
   "\\b(pensaci bene|pensa bene|ragionaci|ragiona bene|ragioniamo(?:ci)?|nel dettaglio|nei dettagli|spiegami bene|spiegamelo bene)",
   "\\banalizz(?:a(?:mi|lo|la|li|le|melo|mela|meli)?|iamo(?:lo|la|li|le)?)\\b|\\b(?:puoi|potresti|riesci a|devi)\\s+(?:me\\s+)?(?:lo\\s+|la\\s+|li\\s+|le\\s+)?analizzar\\w*|\\b(?:voglio|vorrei) che\\s+(?:tu\\s+)?(?:me\\s+)?(?:lo\\s+|la\\s+|li\\s+|le\\s+)?analizz\\w*",
-  // 14 dic: con un pronome davanti «valuta» è lui che parla di un altro («me lo valuta sui 400 €», «la valuta poco»), non un
-  // ordine a JARVIS (che sarebbe «valutalo»): finiva su Opus, 0,48 $ per una risposta
-  "(?<!\\b(?:la|lo|li|le|mi|ti|ci|vi|si|ne|me|te|ce|ve|se|gli|glie\\w*)\\s)\\bvaluta(?:mi|lo|la|li|le)?\\b|\\bvalutiamo\\w*|\\bapprofond(?:isci|iamo)\\w*",
+  "(?<!la )\\bvaluta(?:mi|lo|la|li|le)?\\b|\\bvalutiamo\\w*|\\bapprofond(?:isci|iamo)\\w*",
   "\\b(?:fa(?:mmi|i|ccia|cciamo)|fare|serve|voglio|vorrei|prepara(?:mi)?)\\s+(?:un['’ ]\\s*|una |l['’ ]\\s*)?(?:analisi|confronto)\\b",
   "\\bconfronto (?:tra|fra)\\b",
   "\\bconfront(?:a|ami|are|ate|iamo|iamoci|ando)\\b",
@@ -8248,8 +8223,6 @@ Deno.serve(async (req) => {
               String([...scelti].reverse().find(({ m }) => m.role === "assistant")?.m?.content ?? ""), domandaRiservata)),   // 286
             cronometra("meteo", !provaGenerale && PARLA_DEL_TEMPO.test(ultimaDomanda) ? rigaMeteo(turno, client.has("meteo_qui")) : Promise.resolve("")),   // v220: il meteo vero; 271: sull'iPhone Apple
             cronometra("notte", conRicordi && !provaGenerale ? rigaNotte() : Promise.resolve("")),                                  // v224: la notte sveglio
-            cronometra("workshop", !provaGenerale && PARLA_DEL_WORKSHOP.test(ultimaDomanda) && !/\bSezione Workshop\./.test(String(turno.schermo ?? ""))
-              ? conTetto(rigaWorkshop().catch(() => ""), 800, "") : Promise.resolve("")),                                                      // 343
           ]);
           // 270: la memoria ferma della conversazione e la ricerca per significato partono subito, insieme alle altre letture (prima la
           // ricerca aspettava la fine di tutte: un giro in più da Gemini e uno dal database prima di chiamare il modello)
@@ -8314,10 +8287,7 @@ Deno.serve(async (req) => {
             || (storia.at(-2)?.role === "assistant" && (/^\s*Diario(?: della sera)?, Sir\b/.test(primaDiLuiTesto) || (DOMANDA_SALUTE.test(primaDiLuiTesto) && ultimaDomanda.length <= 120))));
           const notaSalute = sullaSalute ? rigaSalute(saluteQui!, dispositivo) : "";
           if (sullaSalute) saluteUso.add("contesto");
-          const [episodiCr, altriCr, apertoCr0, giaCr, oggiCr0, modalitaCr, meteoCr, notteCr, workshopCr] = await extra;
-          // 343: le due note solo nei turni che parlano di prezzi o chiedono di salvare qualcosa
-          const notaPrezzi = !provaGenerale && PARLA_DI_PREZZI.test(ultimaDomanda) ? NOTA_PREZZI : "";
-          const notaSalva = !provaGenerale && CHIEDE_DI_SALVARE.test(ultimaDomanda) ? NOTA_SALVA : "";
+          const [episodiCr, altriCr, apertoCr0, giaCr, oggiCr0, modalitaCr, meteoCr, notteCr] = await extra;
           const oggiCr = briefingModo ? "" : oggiCr0;            // nel briefing le date ci sono già
           const apertoCr = apertoCr0 + oggiCr + modalitaCr;
           const senzaFoto = !corpo.immagine && !(Array.isArray(corpo.immagini) && corpo.immagini.length);
@@ -8360,10 +8330,9 @@ Deno.serve(async (req) => {
           pezziTurno = { contesto: contestoCr.length, memoria: memOrdinata.map(rigaMemoria).join("\n").length, episodi: episodiCr.length,
             filo: testoFilo.length, altri: altriCr.length, aperto: apertoCr.length, gia_detto: giaCr.length, avvisi: avvisoCr.length,
             impegni: impegniCr.length, salute: notaSalute.length, meteo: meteoCr.length, notte: notteCr.length,
-            note: (notaAccettata + notaAspetto + notaBriefing + notaPrezzi + notaSalva).length + (notaAdesso ? notaAdesso.length + 10 : 0), misura: briefingModo ? 0 : misura.length,
-            workshop: workshopCr.length,
+            note: (notaAccettata + notaAspetto + notaBriefing).length + (notaAdesso ? notaAdesso.length + 10 : 0), misura: briefingModo ? 0 : misura.length,
             frase: typeof ultimo === "string" ? ultimo.length : 0 };   // 281
-          const testoUtente = `${contestoCr}${episodiCr}${testoFilo}${altriCr}${apertoCr}${giaCr}${avvisoCr}${impegniCr}${notaAccettata}${notaSalute}${notaAspetto}${notaBriefing}${notaPrezzi}${notaSalva}${meteoCr}${notteCr}${workshopCr}${briefingModo ? "" : `\n${misura}`}${notaAdesso ? `\n[Adesso: ${notaAdesso}]` : ""}\n\n${ultimo}`;
+          const testoUtente = `${contestoCr}${episodiCr}${testoFilo}${altriCr}${apertoCr}${giaCr}${avvisoCr}${impegniCr}${notaAccettata}${notaSalute}${notaAspetto}${notaBriefing}${meteoCr}${notteCr}${briefingModo ? "" : `\n${misura}`}${notaAdesso ? `\n[Adesso: ${notaAdesso}]` : ""}\n\n${ultimo}`;
           if (imgs.length) { turno.foto = imgs[0]; turno.fotoTutte = imgs; }
           // 27 nov · FOTO INSIEME: dall'app 13.9 (12) più foto scelte dalla libreria arrivano con foto_insieme: sono foto diverse, non un giro
           const nota = fotoChatN ? `\n[${fotoChatN === 1 ? "La foto più recente" : `Le ${fotoChatN} foto più recenti`} della chat allegata: nel testo ${fotoChatN === 1 ? "è «<foto 1>»" : `sono «<foto 1>»…«<foto ${fotoChatN}>»`}. Guardale quando servono a capire la conversazione e dillo con parole tue; descrivile una per una solo se te lo chiede]`

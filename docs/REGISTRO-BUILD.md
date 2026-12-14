@@ -4020,3 +4020,5 @@ le correzioni), così il carico su TestFlight non si scontra se la 17 era già p
 - Prove: inneschi con le frasi vere del dialogo e quelle dove non deve scattare (20/20), riga del Workshop con tutti gli stati, database
   giù → niente riga (4/4), TypeScript 6 errori come il 342 (quelli dello shim), nessuno nuovo.
 - Da pubblicare solo col suo via (prova generale circa 1–1,5 $). Da tornare indietro: 342 (c9357b9).
+- 11:36, il signore: «rimaniamo così». Resta il **342** (pubblicato). Il 343 NON si pubblica: il file del cervello qui torna uguale al 342
+  (sha256 6637eba5…), così il prossimo lavoro sul cervello parte da quello vero. Il 343 resta nel commit efc156a, se un giorno serve.
