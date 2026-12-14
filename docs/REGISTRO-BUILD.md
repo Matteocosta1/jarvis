@@ -4046,3 +4046,16 @@ le correzioni), così il carico su TestFlight non si scontra se la 17 era già p
   (MusicaJarvis ×4), Wiretap («Il microfono non parte: …»), Meteo (SchedeDaily), LiDAR («SCANSIONE INTERROTTA · …» ×4), libreria
   (SchedeSensi), Salute (Allenatore).
 - Build 19 (la 18 non era ancora caricata: il numero sale lo stesso, così non si scontra con un caricamento).
+- Controllo verde (run 49271389594: prove del dialogo e della voce, 0 errori, 0 warning; repository pubblico: gratis).
+- 12:09, il signore: «ottimizzare, trovare errori e conflitti nell'app (iPhone e watch)… reali e sicure correzioni… efficienza e
+  fluidità». Aggiunto alla 19, sicuro:
+  7. **iPhone, la schermata principale si ricalcolava una volta al secondo, sempre** (Jarvis `leggiMusica`): `musicaSuona` si
+     riscriveva ogni secondo col valore uguale (true con la musica, false senza); un @Published avvisa tutte le schermate che guardano
+     JARVIS anche se il valore non cambia (il didSet fermava solo gli effetti). Ora si scrive solo quando cambia.
+- Guardati e a posto (niente da correggere): i giri ripetuti dell'iPhone (Workshop, tab, NavigaSezioni, Iniziativa, FuoriApp,
+  Sentinella, musica a sezione aperta, Shazam) scrivono solo quando cambia o girano solo a sezione aperta; gli oggetti dell'ascolto
+  sempre acceso (Richiamo, Orecchio, Volume, AmbienteSonoro) non avvisano lo schermo; le animazioni del polso che finiscono si fermano
+  (chat, pulizia, testa d'avvio, ruota).
+- Trovato e NON toccato (da chiedere, cambia la struttura): sul Mac la riga del microfono in attesa (`diagnosiMac`, ogni 0,4 s) sta
+  su JARVIS, quindi la schermata principale si ricalcola 2,5 volte al secondo mentre aspetta: andrebbe in un oggetto suo, guardato
+  solo da quella riga.

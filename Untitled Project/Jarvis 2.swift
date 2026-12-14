@@ -225,9 +225,12 @@ final class Jarvis: NSObject, ObservableObject {
         lettore.aggiorna()
         let suona: Bool = altre || lettore.suona || lettore.fermataDaJarvis || AscoltoShazam.condiviso.suonaOra
         riprendiSeDimenticata(lettore)
-        if suona { silenzioMusica = 0; musicaSuona = true; return }
+        // 15.0 (19) (debug della fluidità): si scrive solo quando cambia. Ogni scrittura di un @Published avvisa tutte le schermate che
+        // guardano JARVIS, anche col valore uguale (il didSet fermava solo gli effetti): la schermata principale si ricalcolava
+        // una volta al secondo, sempre, con la musica e senza
+        if suona { silenzioMusica = 0; if !musicaSuona { musicaSuona = true }; return }
         silenzioMusica += 1
-        if silenzioMusica >= 2 { musicaSuona = false }
+        if silenzioMusica >= 2, musicaSuona { musicaSuona = false }
     }
 
     /// 26 nov (il signore: «gli dicevo metti un po' di musica, lui andava in riservato e la musica si bloccava»): la musica messa
