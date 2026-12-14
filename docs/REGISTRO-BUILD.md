@@ -3967,3 +3967,5 @@ le correzioni), così il carico su TestFlight non si scontra se la 17 era già p
   `corsa`, `costruzione`), le automazioni che usano il progetto (`passi` con `app`), il riquadro che sale in cima, CONFERMA › ELIMINA
   dopo 3 secondi, swipe di un altro progetto o tocco di un'automazione mentre una domanda è aperta (la domanda nuova prende il posto),
   la tab 3V (swipe spento), l'orologio (rilegge l'elenco).
+- **15.0 (18): commit aa0b9bb, Compila run 49225489929 VERDE** (prove del dialogo e della voce verdi, 0 errori, 0 warning; gratis).
+  Mockup 1797228895-5180. jarvis-app invariata (v20). Crediti API: 0 $.
