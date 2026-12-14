@@ -4148,3 +4148,19 @@ Sul telefono alle 15:49 c'era la 15.0 (18) (l'estensione JarvisVoce si presenta 
   10 righe del progetto, solo il numero). Il codice è quello del controllo verde 49339378159 (commit 9f292e2): niente secondo controllo
   per il solo numero. **15.0 (21) pronta** = la 19 (debug dell'orologio, `musicaSuona` scritto solo quando cambia) + la 20 (errori nel
   riquadro JARVIS arancione, frasi nostre) + l'icona Workshop all'avvio. Sul telefono alle 15:49 c'era la 18.
+
+## 14 dic, 18:51–19:31 · DEBUG DI iPHONE E OROLOGIO: FLUIDITÀ (il signore: «cercare possibili bug… risolverli con correzioni di cui sei totalmente certo», «massima competenza»)
+- **Corretto (ramo `claude/verifica-22`, commit fdfc8fe, in attesa del sì per la 15.0 (22): la 21 sul ramo di Xcode non si tocca):**
+  posizioni in una scatola e non in uno stato, come `PosizioniRighe` della Posta, in tre punti dove la posizione cambia a ogni
+  fotogramma scorrendo e, da stato, ridisegnava tutto a ogni fotogramma: le righe della chat (`RigaAnimata`, fino a 60 righe, tutte
+  disegnate), le schede della 3V (`PresaScheda`, anche mentre la tab entra ed esce), le righe con la corona al polso (`RigaCorona`).
+  Le posizioni servono solo alla stampa e allo svuotamento della chat (che si ridisegnano da soli), alla presa col dito e al tocco fuori.
+- **Compila 49355372221 VERDE** (secondo giro: il primo è rimasto 15 minuti senza Mac e GitHub l'ha annullato): prove del dialogo e
+  della voce, 0 errori, 0 warning; gratis. Partito a mano (workflow_dispatch): il push che crea un ramo non fa partire il controllo.
+- **Controllato e a posto:** timer dell'orologio (si fermano in ogni uscita), cicli delle sezioni (fermi dietro o legati alla vista),
+  animazioni a 120 Hz (in pausa dietro o coperte, tranne reattore e griglia del polso, scelti così), osservatori (registrati una volta),
+  microfono fra le sezioni (riferimenti deboli: una sezione chiusa lo libera da sola), nessun `.id(UUID())`, nessuna attesa con
+  `asyncAfter`, gli altri `onGeometryChange` scrivono valori semplici o cambiano solo coi layout.
+- **Non toccato:** `musicaSuona` (issue 46, niente codice per scelta del signore); `BarraSezione.fondo` (stato riscritto a ogni
+  fotogramma solo se le trasformazioni della pagina spostano la testata: probabile, non certo); i tempi del server prima del modello
+  (1–2 s in alcuni turni con «blocco» di 20 ms: attese del database o della rete, da studiare a parte).
