@@ -4175,3 +4175,26 @@ Sul telefono alle 15:49 c'era la 15.0 (18) (l'estensione JarvisVoce si presenta 
   frase da capo e `pezzoNuovo` la prende per un pezzo nuovo. **Visto, non corretto** (rara, senza danni; la correzione toccherebbe il
   cuore dell'ascolto). Si ricontrolla a ogni analisi con `signore ~* '((\w+[ ,.]+){6}).*\1'` su jarvis_giornata. Regola del signore:
   una correzione si propone solo se si è sicuri che sia giusta e che migliori davvero (vedi CLAUDE.md, «Come si lavora»).
+
+## 15 dic, 00:40–01:05 · ANALISI DI TUTTO LO SCHEMA DEL DIALOGO (il signore: «ottimizzare il dialogo… conflitti… analizza tutto lo schema di dialogo, non solo quel lasso di tempo»)
+- **Dati letti (solo letture, 0 $):** 10.726 chiamate al modello dal 14 ott, 5.673 turni del server dal 24 ott, 1.110 turni a voce
+  coi tempi dell'app dal 12 nov, 177 episodi dall'8 nov, 431 ricordi. Il testo parola per parola c'è solo per gli ultimi 3 giorni
+  (jarvis-briefing cancella `jarvis_giornata` dopo 3 giorni, quando l'episodio è riassunto). Nella colonna `jarvis` restano solo i
+  primi 400 caratteri: le 16 risposte «senza punto finale» sono questo, non frasi tagliate (le altre 2 sono [silenzio] e [aspetto]).
+- **A posto:** errori del server 55 fino al 22 nov, 0 dopo; promesse vuote 18 → 3 → 1 a settimana; Lei e «Sir» 0 errori su 238
+  (i «tu» trovati erano citazioni); parole storpiate capite dal contesto (14 dic 16:54 «la Bill precedente» = la build precedente);
+  ascolto chiuso per pausa vera nel 98%, per «musica» 3 volte in tutto (2 il 14 dic: issue 46).
+- **Misure:** turni con la risposta preparata e buttata («interrotto») 1.179 su 5.673 (21%); le chiamate tagliate valgono ≈ 51 $ su
+  465 $ di tutto lo storico (11%; 12,5% la settimana del 7 dic). Tempo dalla fine della sua voce alla risposta: mediana ~4,2 s dal
+  23 nov, 3,7 s il 14 dic; 1 su 10 oltre 7,4–9,4 s. Dal 7 dic la voce di spesa più grossa sono le riscritture intere della cache
+  (~72.000 token, ~0,29 $ l'una): 76, ≈ 23 $ su 61 $ (38%). Sonnet (71): 22 dopo istruzioni cambiate (comprese pubblicazioni del
+  cervello e nucleo di mezzanotte, attese), 19 dopo strumenti cambiati (due famiglie: 92–93 e 63–64 strumenti; una da 63 ha riscritto
+  15 volte su 46 chiamate), 19 dopo più di un'ora senza chiamate vere, 11 senza differenze visibili. Le modifiche della memoria non
+  c'entrano (0 su 71).
+- **Memoria:** sempre presenti (nucleo) profilo, persone, casa, lessico; preferenze e «jarvis» entrano solo se delle ultime 48 ore o
+  vicine per significato. Parole per il microfono (`paroleDaRiconoscere`): tetto 80, oggi 117 nomi trovati e 54 fuori; «Discosizer»,
+  sempre in lista, è uscito sbagliato 4 volte su 4 in 1.161 frasi. Conflitti: «in fretta e in poche parole» (101, 490) contro
+  «aspetta anche pause di qualche secondo» (14, 322); «poche parole» contro «si esponga di più» (336, 554). Doppioni nel nucleo:
+  147/148, 480/481, 180/181, 308/522. Risposte di 400 caratteri o più (~25 s di voce): 33 su 238 (14%).
+- **Nessuna proposta** (regola del 15 dic): nessuna correzione di cui si sia sicuri che migliori. Resta aperto, solo se lo chiede: a
+  quale dispositivo o modo corrisponde la famiglia da 63 strumenti (lettura gratuita dei registri).
