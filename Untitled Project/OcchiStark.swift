@@ -803,7 +803,7 @@ struct RigheOcchi: View {
 // MARK: - Le tre icone sopra lo zoom: ETICHETTE, OLOGRAMMA, CERCA (disegnate come nel mockup)
 
 nonisolated enum IconaOcchi {
-    nonisolated enum Tipo: Sendable { case etichette, ologramma, cerca, aereo, flash }
+    nonisolated enum Tipo: Sendable { case etichette, ologramma, cerca, aereo, flash, raggiX }
 
     /// Il disegno dell'icona (viewBox 24×24 del mockup) in un quadrato di `lato` punti.
     static func percorso(_ tipo: Tipo, lato: CGFloat) -> Path {
@@ -840,6 +840,20 @@ nonisolated enum IconaOcchi {
         case .flash:              // 4 dic · VIDEO: il fulmine del FLASH (M13 2 4 14h6l-1 8 9-12h-6z, pagina «JARVIS · Video»)
             path.move(to: p(13, 2)); path.addLine(to: p(4, 14)); path.addLine(to: p(10, 14)); path.addLine(to: p(9, 22))
             path.addLine(to: p(18, 10)); path.addLine(to: p(12, 10)); path.closeSubpath()
+        case .raggiX:             // 15.0 (23) · X-RAY, il teschio del mockup: M12 3c-4.4 0-7.5 3-7.5 7.2 0 2.4 1 4 2.4 5V18c0 .9.7 1.5
+                                  // 1.6 1.5h7c.9 0 1.6-.6 1.6-1.5v-2.8c1.4-1 2.4-2.6 2.4-5C19.5 6 16.4 3 12 3z, gli occhi, il naso, i denti
+            path.move(to: p(12, 3)); path.addCurve(to: p(4.5, 10.2), control1: p(7.6, 3), control2: p(4.5, 6))
+            path.addCurve(to: p(6.9, 15.2), control1: p(4.5, 12.6), control2: p(5.5, 14.2))
+            path.addLine(to: p(6.9, 18)); path.addCurve(to: p(8.5, 19.5), control1: p(6.9, 18.9), control2: p(7.6, 19.5))
+            path.addLine(to: p(15.5, 19.5)); path.addCurve(to: p(17.1, 18), control1: p(16.4, 19.5), control2: p(17.1, 18.9))
+            path.addLine(to: p(17.1, 15.2)); path.addCurve(to: p(19.5, 10.2), control1: p(18.5, 14.2), control2: p(19.5, 12.6))
+            path.addCurve(to: p(12, 3), control1: p(19.5, 6), control2: p(16.4, 3))
+            path.closeSubpath()
+            path.addEllipse(in: CGRect(x: r.minX + 7.3 * s, y: r.minY + 9.3 * s, width: 3.4 * s, height: 3.4 * s))
+            path.addEllipse(in: CGRect(x: r.minX + 13.3 * s, y: r.minY + 9.3 * s, width: 3.4 * s, height: 3.4 * s))
+            path.move(to: p(12, 13.5)); path.addLine(to: p(11.1, 15.3)); path.addLine(to: p(12.9, 15.3)); path.closeSubpath()
+            path.move(to: p(10, 19.5)); path.addLine(to: p(10, 17.5))
+            path.move(to: p(14, 19.5)); path.addLine(to: p(14, 17.5))
         }
         return path
     }
@@ -857,7 +871,7 @@ struct TastoOcchi: View {
             VStack(spacing: 4) {
                 // 8 nov (il signore: «ridurre la dimensione delle icone»): cerchio 34 (era 40), simbolo 15 (era 18), larghezza 46
                 IconaOcchi.percorso(tipo, lato: 15)
-                    .stroke(style: StrokeStyle(lineWidth: tipo == .aereo ? 1.5 : 1.6, lineCap: tipo == .cerca ? .round : .butt, lineJoin: .round))
+                    .stroke(style: StrokeStyle(lineWidth: tipo == .aereo ? 1.5 : 1.6, lineCap: tipo == .cerca || tipo == .raggiX ? .round : .butt, lineJoin: .round))
                     .frame(width: 15, height: 15)
                     .foregroundStyle(acceso ? Color.fondo : Color.ciano.opacity(0.7))
                     .frame(width: 34, height: 34)
@@ -981,6 +995,8 @@ nonisolated enum ComandoOcchi: Equatable, Sendable {
     /// MARK X · AEREO (mockup build 32): `p` è AEREO, AEREO_DA, AEREO_DOVE, AEREO_QUOTA, AEREO_COMP, AEREO_ALTRO o AEREO_OFF;
     /// `frase` è la domanda detta (va in cima al foglio del volo).
     case aereo(String, frase: String)
+    /// 15.0 (23) · X-RAY (mockup approvato il 15 dic): "SELFIE" («Jarvis, X-ray»), "CORPO" («X-ray del corpo»), "OFF" («spegni i raggi X»).
+    case raggiX(String)
 
     /// Un aereo è agganciato negli Occhi aperti: allora valgono anche le domande corte («dove va?», «a che quota è?»).
     /// Lo tengono aggiornato gli Occhi.
@@ -1005,6 +1021,9 @@ nonisolated enum ComandoOcchi: Equatable, Sendable {
         case .ologramma(false): return "Ologramma disattivato, Sir."
         case .aggancia: return "Bersaglio agganciato, Sir."
         case .aereo("AEREO", _): return "Cerco l'aereo, Sir."
+        case .raggiX("CORPO"): return "Il corpo ai raggi X, Sir."
+        case .raggiX("OFF"): return "Raggi X spenti, Sir."
+        case .raggiX: return "Raggi X, Sir."
         case .cerca, .studio, .social, .aereo: return nil
         }
     }
@@ -1037,6 +1056,30 @@ nonisolated enum ComandoOcchi: Equatable, Sendable {
         return nil
     }
 
+    /// 15.0 (23) · X-RAY: il riconoscimento italiano scrive «X-ray» in tanti modi («x ray», «xray», «ics rei», «raggi x»…).
+    /// Un comando è corto e attorno al nome ha solo parole d'ordine: «spegni i raggi X», «X-ray del corpo», «fammi i raggi X»
+    /// valgono; «ho fatto i raggi X al ginocchio» o «i raggi X fanno male?» vanno a JARVIS come tutte le altre frasi.
+    private static func fraseRaggiX(_ t: [String]) -> String? {
+        guard !t.isEmpty, t.count <= 8 else { return nil }
+        let nomi = ["raggi x", "raggi ics", "raggi ex", "x ray", "x rei", "x rai", "ics rei", "ics ray", "ics rai", "ex ray", "ex rei", "xray", "xrei", "raggix"]
+        var f = " \(t.joined(separator: " ")) "
+        var trovato = false
+        for n in nomi where f.contains(" \(n) ") {
+            if let r = f.range(of: " \(n) ") { f.replaceSubrange(r, with: " ") }
+            trovato = true
+        }
+        guard trovato else { return nil }
+        let ordini: Set<String> = ["attiva", "attivami", "accendi", "accendimi", "metti", "mettimi", "apri", "aprimi", "fammi", "fai", "mostrami",
+                                   "mostra", "vediamo", "modalita", "modo", "vista", "visione", "guardami", "guarda", "la", "il", "lo", "i", "gli",
+                                   "le", "l", "ai", "a", "al", "alla", "in", "del", "della", "sul", "sulla", "col", "con", "per", "me", "mi", "ci",
+                                   "un", "una", "corpo", "intero", "tutto", "completo", "testa", "selfie", "viso", "faccia", "spegni", "togli",
+                                   "basta", "chiudi", "disattiva", "ferma", "stop", "off", "on", "ora", "adesso", "subito", "sir", "favore", "grazie"]
+        let resto = f.split(separator: " ").map(String.init)
+        guard resto.allSatisfy({ ordini.contains($0) }) else { return nil }
+        if resto.contains(where: { ["spegni", "togli", "basta", "chiudi", "disattiva", "ferma", "stop", "off"].contains($0) }) { return "OFF" }
+        return resto.contains("corpo") || resto.contains("intero") ? "CORPO" : "SELFIE"
+    }
+
     static func riconosci(_ frase: String) -> ComandoOcchi? {
         var t = frase.folding(options: [.diacriticInsensitive, .caseInsensitive], locale: Locale(identifier: "it_IT"))
             .lowercased()
@@ -1047,6 +1090,7 @@ nonisolated enum ComandoOcchi: Equatable, Sendable {
             .replacingOccurrences(of: "^(?i)(ehi |ok |hey )?(jarvis|giarvis|jervis)[,. ]*", with: "", options: .regularExpression)
             .trimmingCharacters(in: CharacterSet(charactersIn: " ,."))
         if let p = fraseAereo(t.joined(separator: " ")) { return .aereo(p, frase: detta.prefix(1).lowercased() + detta.dropFirst()) }
+        if let p = fraseRaggiX(t) { return .raggiX(p) }
         switch t.joined(separator: " ") {
         case "mostra le etichette": return .etichette(true)
         case "togli le etichette": return .etichette(false)

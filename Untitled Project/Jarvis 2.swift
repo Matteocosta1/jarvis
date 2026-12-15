@@ -1832,6 +1832,11 @@ final class Jarvis: NSObject, ObservableObject {
     private func eseguiOcchi(_ c: ComandoOcchi) {
         chiudiInterruzione()
         UIImpactFeedbackGenerator(style: .medium).impactOccurred()
+        if case .raggiX(let p) = c {                               // 15.0 (23) · X-RAY: la frase la sceglie chi li accende
+            if occhi != nil, let f = OcchiAperti.raggiX, let frase = f(p) { annuncia(frase); return }
+            if p == "OFF" { annuncia("I raggi X sono già spenti, Sir."); return }
+            if !SupportoRaggiX.almenoUno { annuncia("Su questo dispositivo i raggi X non ci sono, Sir."); return }
+        }
         if occhi != nil, let f = OcchiAperti.stark, f(c) {
             if let r = c.risposta { annuncia(r) }
             return
@@ -1986,6 +1991,7 @@ final class Jarvis: NSObject, ObservableObject {
             case .studio?: o.manda = "studio"          // MARK X: a fuoco e parte da sola verso lo Studio
             case .social?: o.manda = "social"
             case .aereo(let p, let f)?: o.aereo = (p: p, frase: f)     // MARK X · AEREO: aperti, cercano e agganciano
+            case .raggiX(let p)?: o.raggiX = p == "CORPO" ? .corpo : .selfie   // 15.0 (23) · X-RAY: aperti coi raggi X già accesi
             default: break
             }
             occhi = o

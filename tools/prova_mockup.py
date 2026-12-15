@@ -432,6 +432,23 @@ async def xray(pw):
     detti = (await pg.evaluate("window.__detti"))[n:]
     prova(bool(s) and not s["xr"] and not s["tela"] and not s["pannello"] and s["modo"] == "MANUALE" and detti == ["Raggi X spenti, Sir."],
           f"X-RAY: «spegni i raggi X» li spegne, gli Occhi restano {s and {k: v for k, v in s.items() if k != 'info'}} {detti}")
+    # 15.0 (23), come l'app: dall'icona si riaccendono sul SELFIE; «guardami» (il giro) passa al CORPO; un'altra icona (ETICHETTE)
+    # usa la fotocamera degli Occhi: prima spegne i raggi X, poi si accende
+    await pg.evaluate("document.querySelector('[data-oc=\"xray\"]').click()")
+    await pg.wait_for_timeout(2500)
+    s = await pg.evaluate(stato); modo = await pg.evaluate("document.querySelector('[data-modo] b')?.textContent")
+    n = len(await pg.evaluate("window.__detti"))
+    await pg.evaluate("voce22('Jarvis, guardami', 'Occhi', 'SELFIE')")
+    await pg.wait_for_timeout(1500)
+    s2 = await pg.evaluate(stato); modo2 = await pg.evaluate("document.querySelector('[data-modo] b')?.textContent")
+    await pg.evaluate("document.querySelector('[data-oc=\"eti\"]').click()")
+    await pg.wait_for_timeout(800)
+    s3 = await pg.evaluate(stato); eti = await pg.evaluate("document.querySelector('[data-oc=\"eti\"]').getAttribute('aria-pressed')")
+    prova(bool(s) and s["xr"] and modo == "Selfie" and bool(s2) and s2["xr"] and modo2 == "Corpo" and bool(s3) and not s3["xr"] and not s3["pannello"]
+          and s3["modo"] == "MANUALE" and eti == "true",
+          f"X-RAY: l'icona li accende sul selfie, «guardami» passa al corpo, ETICHETTE prima li spegne {modo} {modo2} {s3 and s3['xr']} {eti}")
+    await pg.evaluate("document.querySelector('[data-oc=\"eti\"]').click()")
+    await pg.wait_for_timeout(400)
     await pg.evaluate("document.getElementById('chiudiSez')?.click()")
     await pg.wait_for_timeout(1200)
     await pg.evaluate("voce22('Jarvis, spegni i raggi X', 'Occhi', 'XRAY_OFF')")

@@ -4259,3 +4259,30 @@ Il signore: «procedi con X ray» («vorrei farla uguale a quella di questo raga
   gira e muove le braccia (soggetto con maglia e pantaloncini). Strati nuovi: Scheletro, Organi, Vasi; scorciatoie Ossa (era
   Cranio: ora prende anche lo scheletro), Cervello, Muscoli, Organi, Tutto. Modello del corpo 138.000 vertici, 1,7 MB compresso
   (`xray/corpo.txt`, `tools/xray/corpo.py`). Prove del mockup: 147 su 147. Costi: 0 $.
+
+## 15 dic 2026 · 15.0 (23) · X-RAY nell'app (selfie e corpo), insieme al selfie
+Il signore: «queste 2 modifiche fatte a Occhi, sia il selfie sia X-ray, sono bellissime… realizzale con massima competenza… dammi
+la build funzionante»; numero: «tutto nella 23»; cervello: «sì, pubblica il cervello» (dopo il verde).
+- **RaggiX.swift (nuovo, solo iPhone):** ARKit + SceneKit sopra la fotocamera degli Occhi (che si ferma: la fotocamera la usa ARKit).
+  SELFIE: `ARFaceTrackingConfiguration`, il modello sugli occhi veri (distanza = misura della persona), `jawOpen` → mandibola
+  (0,45 rad), il velo VOLTO sul viso vero (`ARSCNFaceGeometry`), il busto davanti alla fotocamera girato di un quarto con la testa,
+  la mano da Vision (`VNDetectHumanHandPoseRequest`, un fotogramma sì e uno no, `.leftMirrored`, poi `displayTransform` di ARKit
+  e `unprojectPoint` alla distanza data dalla misura polso → nocca del medio): un nodo per osso. CORPO: `ARBodyTrackingConfiguration`
+  (fotocamera dietro), nove segmenti rigidi (busto, braccia, avambracci, cosce, gambe) sulle giunture di ARKit, la testa dal
+  collo agli occhi. Shader Metal (modificatori di SceneKit): raggi additivi col bordo (i numeri del mockup), solido, ovale della
+  testa sfumato, lente, metà col piano; nomi in due colonne (al massimo 18) disegnati sopra. Pannello identico al mockup (SELFIE/
+  CORPO, STRATI, ASPETTO, REALTÀ, MISURE); le scelte restano salvate. Modelli `xray-testa.bin` e `xray-corpo.bin` (1,7 + 1,7 MB,
+  `tools/xray/app.py`), letti una volta fuori dal thread principale e divisi per segmento/osso (ogni pezzo coi suoi vertici).
+- **Occhi:** settima icona X-RAY (dall'icona sul SELFIE; le icone si stringono a 5 punti come il mockup, meno se lo schermo è
+  stretto), sottotitolo RAGGI X, righe TESTA AGGANCIATA / MANDIBOLA APERTA / MANO AGGANCIATA / CORPO AGGANCIATO, zoom e tasti
+  nascosti, pannello sopra le icone. Le altre icone e i comandi che usano la fotocamera (FLASH, ETICHETTE, OLOGRAMMA, CERCA,
+  STUDIO, AEREO, scatto e giro a voce) **prima spengono i raggi X** (la fotocamera torna), poi fanno la loro cosa; «girati» passa
+  da SELFIE a CORPO. Dietro un'altra sezione la sessione AR si ferma e riprende da sé. Spenti, gli Occhi restano sul lato
+  dell'ultimo modo (come il mockup).
+- **A voce (ComandoOcchi):** «Jarvis, X-ray», «X-ray del corpo», «spegni i raggi X» (e «raggi x», «ics rei», «fammi i raggi x»…,
+  solo frasi corte di comando: «ho fatto i raggi X al ginocchio» va al cervello). Risposte del mockup; da Occhi chiusi si aprono
+  coi raggi X mezzo secondo dopo; «spegni» da chiusi: «I raggi X sono già spenti, Sir.».
+- **Mockup** allineato: le altre icone prima spengono i raggi X, il giro passa da SELFIE a CORPO (prova 9 ampliata).
+- **Prove della voce:** `estrai.py` prende anche ComandoOcchi da OcchiStark.swift; ProvaVoce prova 22 frasi degli Occhi e le tre
+  risposte.
+- **Orologio:** niente (non ha la fotocamera). **Cervello:** niente per gli X-RAY (tutto sul telefono, 0 $).

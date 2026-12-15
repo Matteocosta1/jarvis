@@ -113,6 +113,35 @@ struct ProvaVoce {
         ]
         for (frase, atteso) in azioni { controlla(frase, atteso, workshop(frase)) }
 
+        print("\n== i comandi degli Occhi (ComandoOcchi.riconosci): X-RAY (15.0 (23)) e gli altri ==")
+        func occhi(_ c: ComandoOcchi?) -> String {
+            switch c {
+            case .raggiX(let p)?: return "X-RAY \(p)"
+            case .etichette(let v)?: return "ETICHETTE \(v)"
+            case .ologramma(let v)?: return "OLOGRAMMA \(v)"
+            case .aggancia?: return "AGGANCIA"
+            case .cerca?: return "CERCA"
+            case .studio?: return "STUDIO"
+            case .social?: return "SOCIAL"
+            case .aereo(let p, _)?: return p
+            case nil: return "cervello"
+            }
+        }
+        let comandiOcchi: [(String, String)] = [
+            ("Jarvis, X-ray", "X-RAY SELFIE"), ("X-ray", "X-RAY SELFIE"), ("Jarvis, X-ray del corpo", "X-RAY CORPO"),
+            ("Jarvis, spegni i raggi X", "X-RAY OFF"), ("raggi x", "X-RAY SELFIE"), ("fammi i raggi x", "X-RAY SELFIE"),
+            ("ics rei", "X-RAY SELFIE"), ("xray corpo intero", "X-RAY CORPO"), ("togli i raggi x", "X-RAY OFF"), ("basta x ray", "X-RAY OFF"),
+            ("Jarvis, accendi i raggi X sul corpo", "X-RAY CORPO"), ("guardami ai raggi x", "X-RAY SELFIE"), ("x ray off", "X-RAY OFF"),
+            ("ho fatto i raggi x al ginocchio", "cervello"), ("i raggi x fanno male?", "cervello"), ("cosa sono i raggi x", "cervello"),
+            ("mostra le etichette", "ETICHETTE true"), ("togli le etichette", "ETICHETTE false"), ("scansione olografica", "OLOGRAMMA true"),
+            ("che aereo è quello?", "AEREO"), ("Jarvis, cerca questo sul web", "CERCA"), ("ciao come stai", "cervello"),
+        ]
+        for (frase, atteso) in comandiOcchi { controlla(frase, atteso, occhi(ComandoOcchi.riconosci(frase))) }
+        for (c, atteso) in [(ComandoOcchi.raggiX("SELFIE"), "Raggi X, Sir."), (ComandoOcchi.raggiX("CORPO"), "Il corpo ai raggi X, Sir."),
+                            (ComandoOcchi.raggiX("OFF"), "Raggi X spenti, Sir.")] {
+            controlla("risposta \(occhi(c))", atteso, c.risposta ?? "nil")
+        }
+
         print("\n== la posizione detta (Regia.ordinale) ==")
         for (detto, atteso) in [("la prima", "1"), ("seconda", "2"), ("3", "3"), ("l'ultima", "-1"), ("la penultima", "-2"), ("lavori", "nil")] {
             controlla(detto, atteso, Regia.ordinale(detto).map { String($0) } ?? "nil")

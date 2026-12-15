@@ -1,6 +1,7 @@
 """14 dic 2026 (il signore: «fai le prime due»): le prove a voce del Workshop sul codice VERO dell'app, senza toccarlo.
 Prende da Regia.swift, ModelloApp.swift e SezioneApp.swift i pezzi puri (solo testo e numeri) con cui JARVIS capisce una frase
-rapida e li scrive in un file da compilare insieme a DialogoVivo.swift e ProvaVoce.swift. Se un pezzo cambia nome o sparisce,
+rapida e li scrive in un file da compilare insieme a DialogoVivo.swift e ProvaVoce.swift. Dal 15 dic anche i comandi a voce
+degli Occhi (ComandoOcchi in OcchiStark.swift: X-RAY, etichette, ologramma, aereo…). Se un pezzo cambia nome o sparisce,
 questo script si ferma e lo dice: la prova va aggiornata insieme al codice.
 Uso: python3 .github/prove/estrai.py <cartella del repository> <file da scrivere>"""
 import pathlib
@@ -68,6 +69,8 @@ pezzi_regia = [prendi(regia, r"^\s*(?:private\s+)?static\s+" + s, "Regia.swift")
 destinazione = prendi(regia, r"^\s*struct Destinazione\b", "Regia.swift")
 reparti = sorted(set(re.findall(r"\.apri\(\.(\w+)\)", pezzi_regia[5])))
 progetto = prendi(modello, r"^nonisolated struct ProgettoApp\b", "ModelloApp.swift")
+# 15 dic: i comandi a voce degli Occhi (solo testo: Foundation)
+comandi_occhi = prendi(leggi("OcchiStark.swift"), r"^nonisolated enum ComandoOcchi\b", "OcchiStark.swift")
 
 # l'estensione di OfficinaApp con i nomi detti a voce (nomeDetto, detti e i loro aiuti)
 estensioni = [m.start() for m in re.finditer(r"^extension OfficinaApp \{", sezione, re.M)]
@@ -105,9 +108,9 @@ righe = ["// GENERATO da .github/prove/estrai.py a ogni controllo: non si scrive
          f"enum Reparto {{ case {', '.join(reparti)} }}", "", "enum Regia {",
          "    enum Strada { case apri(Reparto), pagina(String) }", destinazione, *pezzi_regia, "}", "", progetto, "",
          "final class OfficinaApp { var progetti: [ProgettoApp] = [] }", "", officina, "",
-         "enum VistaAppProva {", gruppi, descrizione, "}", "",
+         "enum VistaAppProva {", gruppi, descrizione, "}", "", comandi_occhi, "",
          "let frasiWorkshop: [(nome: String, frasi: [String])] = ["]
 righe += [f'    ("{n}", [{", ".join(chr(34) + f + chr(34) for f in fr)}]),' for n, fr in azioni]
 righe += ["]", ""]
 FUORI.write_text("\n".join(righe), encoding="utf-8")
-print(f"estrai.py: {len(pezzi_regia) + 4} pezzi presi dal codice, {len(azioni)} azioni del Workshop, {len(reparti)} sezioni")
+print(f"estrai.py: {len(pezzi_regia) + 5} pezzi presi dal codice, {len(azioni)} azioni del Workshop, {len(reparti)} sezioni")

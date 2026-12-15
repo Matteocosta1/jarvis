@@ -36,6 +36,9 @@ enum OcchiAperti {
     static var flashSubito = false
     /// «Fammi vedere le foto» con gli Occhi aperti: si apre FOTO.
     static var apriFoto: (() -> Bool)?
+    /// 15.0 (23) · X-RAY: «Jarvis, X-ray», «X-ray del corpo», «spegni i raggi X» con gli Occhi manuali aperti ("SELFIE", "CORPO",
+    /// "OFF"). Torna la frase che dice JARVIS; nil se gli Occhi non sono pronti (allora si riaprono, come gli altri comandi).
+    static var raggiX: ((String) -> String?)?
     /// 26 ott: aperti dallo Studio (tasto OCCHI): STUDIO già acceso, inquadra e scatta e la foto torna nello Studio.
     static var studioAcceso = false
     /// 26 ott sera: aperti da Social (riquadro OCCHI di PUBBLICA): lo scatto torna a Social, pronto da pubblicare.
@@ -68,6 +71,8 @@ struct Occhiata: Identifiable {
     /// 15.0 (23), 15 dic (il signore: «quando gli dico guardami o fai un selfie… apre la telecamera frontale», issue 47): aperti da
     /// JARVIS già sulla fotocamera frontale.
     var frontale = false
+    /// 15.0 (23) · X-RAY (mockup approvato il 15 dic): aperti a voce coi raggi X già accesi (SELFIE o CORPO).
+    var raggiX: ModoRaggiX? = nil
 }
 
 struct Occhi: View {
@@ -89,6 +94,8 @@ struct Occhi: View {
     var aereoIniziale: (p: String, frase: String)? = nil
     /// 14.0 (18): il video da 10 secondi chiesto da JARVIS (si apre, registra, si ferma e si chiude da solo).
     var recSecondi: Double? = nil
+    /// 15.0 (23) · X-RAY: aperti a voce coi raggi X («Jarvis, X-ray», «X-ray del corpo»), mezzo secondo dopo l'apertura (come il mockup).
+    var raggiXIniziale: ModoRaggiX? = nil
     /// Le foto scattate: una, oppure i fotogrammi del giro. Vuoto = chiuso senza scattare.
     let fine: ([Data]) -> Void
 
@@ -160,8 +167,17 @@ struct Occhi: View {
     @State private var modoSocial = false
     /// 13.9 (22): FOTO, il cover flow degli scatti da scegliere (su: archivio, giù: scarta), aperto dalla miniatura sopra CERCA.
     @State private var fotoAperte = false
+    /// 15.0 (23) · X-RAY (RaggiX.swift): accesi, la fotocamera degli Occhi si ferma e la usa ARKit (viso, mano, scheletro);
+    /// sotto c'è il pannello del mockup al posto di zoom e tasti. `raggiXVista`: la vista AR, montata quando la fotocamera è libera.
+    @StateObject private var raggi = StatoRaggiX()
+    @State private var raggiX = false
+    @State private var raggiXVista = false
+    @State private var genRaggiX = 0
+    @State private var pannelloRaggiX: CGRect = .zero
     /// Gli Occhi manuali (non la Cucina, non l'automatico, non il giro): qui c'è il riconoscimento del mockup 23.
     private var manualeStark: Bool { !automatico && !video && !cucina }
+    /// X-RAY c'è dove ARKit segue il viso o il corpo (non sul Mac): solo negli Occhi manuali.
+    private var raggiDisponibili: Bool { manualeStark && SupportoRaggiX.almenoUno }
     private var occupato: Bool { scattando || registrando }
 
     var body: some View {
@@ -186,9 +202,15 @@ struct Occhi: View {
                 .onGeometryChange(for: CGSize.self) { $0.size } action: { stark.schermo = $0 }
                 .opacity(agganciato && !cambiando ? 1 : 0)
                 .animation(.easeOut(duration: 0.4), value: agganciato && !cambiando)
+            if raggiXVista {
+                // 15.0 (23) · X-RAY: la ripresa di ARKit coi raggi X; i nomi stanno fra la testata e il pannello
+                VistaRaggiX(stato: raggi, dati: raggi.pannello, cima: (riservati["testa"]?.maxY ?? 90) + 6,
+                            fondo: (pannelloRaggiX.height > 0 ? pannelloRaggiX.minY : stark.schermo.height * 0.9) - 6)
+                    .ignoresSafeArea()
+            }
             if !cucina {
                 // build 23: il riconoscimento (Occhi manuali) e la freccia della GUIDA di SATELLITE, se è in corso
-                RiconoscimentoHUD(stato: stark, manuale: manualeStark && agganciato && !cambiando, riservati: Array(riservati.values), guida: guida.stato)
+                RiconoscimentoHUD(stato: stark, manuale: manualeStark && agganciato && !cambiando && !raggiX, riservati: Array(riservati.values), guida: guida.stato)
                     .ignoresSafeArea()
                     .allowsHitTesting(false)
             }
@@ -272,7 +294,7 @@ struct Occhi: View {
                             Text(" ").hidden()
                             if agganciato {
                                 TestoCodice(testo: modoVisto ? (cucina ? (video ? "GIRO DEL FRIGO" : Occhi.richiesteCucina[min(modoCucina, 2)])
-                                                                       : (recSecondi != nil ? "VIDEO" : video ? "GIRO" : automatico ? "AUTOMATICO" : "MANUALE"))
+                                                                       : (recSecondi != nil ? "VIDEO" : video ? "GIRO" : automatico ? "AUTOMATICO" : raggiX ? "RAGGI X" : "MANUALE"))
                                                              : TestiCaricamento.di(cucina ? "Cucina" : "Occhi").uppercased())
                             }
                         }
@@ -337,45 +359,67 @@ struct Occhi: View {
                     MiniaturaFoto { Suoni.tocco(); withAnimation(.easeOut(duration: 0.22)) { fotoAperte = true } }
                         .onGeometryChange(for: CGRect.self) { $0.frame(in: .global) } action: { riservati["foto"] = $0.width > 0 ? $0 : nil }
                 }
+                if manualeStark && raggiX {
+                    // 15.0 (23) · X-RAY: il pannello del mockup sopra le icone (SELFIE/CORPO, STRATI, ASPETTO, REALTÀ, MISURE)
+                    PannelloRaggiX(stato: raggi, dati: raggi.pannello) { m in cambiaModoRaggiX(m) }
+                        .onGeometryChange(for: CGRect.self) { $0.frame(in: .global) } action: { pannelloRaggiX = $0; riservati["raggi"] = $0 }
+                        .onDisappear { pannelloRaggiX = .zero; riservati["raggi"] = nil }
+                        .transition(AnyTransition.opacity.combined(with: AnyTransition.offset(y: 8)))
+                }
                 if manualeStark {
                     // le tre icone sopra lo zoom: ETICHETTE, OLOGRAMMA (si accendono e si spengono), CERCA (il solo bersaglio)
                     // 8 nov (il signore): cinque icone più piccole, 14 fra l'una e l'altra; AEREO sempre, l'ultima a destra
-                    HStack(alignment: .top, spacing: 14) {
+                    // 15.0 (23) · X-RAY, la settima: come il mockup le icone si stringono (5 punti fra l'una e l'altra; meno se non ci stanno).
+                    // Le altre icone usano la fotocamera degli Occhi: con i raggi X accesi prima li spengono, poi fanno la loro cosa
+                    HStack(alignment: .top, spacing: raggiDisponibili ? max(2, min(5, (stark.schermo.width - 40 - 7 * 46) / 6)) : 14) {
                         // 4 dic · VIDEO (pagina «JARVIS · Video» v3): FLASH, la prima a sinistra: foto col flash, giro e video con la torcia
                         TastoOcchi(tipo: .flash, titolo: "FLASH", acceso: flash) {
-                            Suoni.tocco(); impostaFlash(!flash)
+                            Suoni.tocco(); conCamera { impostaFlash(!flash) }
                         }
                         TastoOcchi(tipo: .etichette, titolo: "ETICHETTE", acceso: stark.eti) {
                             guard !occupato else { return }
-                            Suoni.tocco(); mettiEtichette(!stark.eti)
+                            Suoni.tocco(); conCamera { mettiEtichette(!stark.eti) }
                         }
                         TastoOcchi(tipo: .ologramma, titolo: "OLOGRAMMA", acceso: stark.olo) {
                             guard !occupato else { return }
-                            Suoni.tocco(); mettiOlogramma(!stark.olo)
+                            Suoni.tocco(); conCamera { mettiOlogramma(!stark.olo) }
                         }
                         TastoOcchi(tipo: .cerca, titolo: "CERCA", acceso: false) {
                             guard !occupato else { return }
-                            Suoni.tocco(); cerca()
+                            Suoni.tocco(); conCamera { cerca() }
                         }
                         TastoOcchiStudio(acceso: modoStudio) {   // MARK X: STUDIO si accende; poi lo scatto va sul banco dello Studio
                             guard !occupato else { return }
-                            Suoni.tocco(); modoStudio.toggle(); modoSocial = false
-                            if modoStudio { avvisa("SCATTI: LA FOTO VA ALLO STUDIO") }
+                            Suoni.tocco()
+                            conCamera {
+                                modoStudio.toggle(); modoSocial = false
+                                if modoStudio { avvisa("SCATTI: LA FOTO VA ALLO STUDIO") }
+                            }
                         }
                         // MARK X · AEREO: si accende e si spegne; 8 nov (il signore) sempre presente, dopo STUDIO (prima solo chiesto a voce)
                         TastoOcchi(tipo: .aereo, titolo: "AEREO", acceso: cielo.acceso) {
                             guard !occupato else { return }
                             Suoni.tocco()
-                            if cielo.acceso { spegniAereo() } else { Task { _ = await accendiAereo("che aereo è quello?") } }
+                            conCamera {
+                                if cielo.acceso { spegniAereo() } else { Task { _ = await accendiAereo("che aereo è quello?") } }
+                            }
+                        }
+                        if raggiDisponibili {
+                            // 15.0 (23) · X-RAY: dall'icona si accendono sul SELFIE (come il mockup); il pannello passa al CORPO
+                            TastoOcchi(tipo: .raggiX, titolo: "X-RAY", acceso: raggiX) {
+                                guard !occupato, !filmando, !cambiando else { return }
+                                Suoni.tocco()
+                                if raggiX { Task { await spegniRaggiX() } } else { _ = accendiRaggiX(.selfie) }
+                            }
                         }
                     }
                     .onGeometryChange(for: CGRect.self) { $0.frame(in: .global) } action: { riservati["icone"] = $0 }
                 }
-                if !video && !davanti && agganciato && (preselezioni.count > 1 || zoomMassimo > 1.05) {
+                if !video && !davanti && agganciato && !raggiX && (preselezioni.count > 1 || zoomMassimo > 1.05) {
                     selettoreZoom
                         .onGeometryChange(for: CGRect.self) { $0.frame(in: .global) } action: { riservati["zoom"] = $0 }
                 }
-                if !automatico && !video {
+                if !automatico && !video && !raggiX {
                     HStack(spacing: 34) {
                         // selfie: si vede lei e chi c'è dietro
                         Button { Task { await giraFotocamera() } } label: {
@@ -484,10 +528,23 @@ struct Occhi: View {
         .onChange(of: zoom) { aggiornaCampo() }
         // MARK XI: dietro la fotocamera si ferma (l'ultima immagine resta), davanti riparte col suo suono
         .pausaDietro(ferma: { motore.ferma(); fonte = nil },                    // 4 nov: anche la pagina della fonte (iOS) si chiude
-                     riprendi: { motore.avvia(posizione: davanti ? .front : .back) { _ in }; Suoni.aperturaCamera() })
+                     riprendi: {
+                         // 15.0 (23): con i raggi X la fotocamera è di ARKit (la sua sessione riprende da sé, VistaRaggiX)
+                         if !raggiX { motore.avvia(posizione: davanti ? .front : .back) { _ in } }
+                         Suoni.aperturaCamera()
+                     })
+        .onChange(of: raggi.guasto) { _, g in
+            // l'anatomia non si è caricata: come il mockup, JARVIS lo dice e i raggi X si spengono
+            guard g else { return }
+            raggi.guasto = false
+            Suoni.errore()
+            OcchiAperti.parla?("Non riesco ad accendere i raggi X, Sir.")
+            Task { await spegniRaggiX() }
+        }
         .onDisappear {
             cielo.spegni(); ComandoOcchi.aereoAgganciato = false
             OcchiAperti.scatta = nil; OcchiAperti.giro = nil; OcchiAperti.comando = nil; OcchiAperti.stark = nil; OcchiAperti.apriFoto = nil
+            OcchiAperti.raggiX = nil
             attesaREC?.cancel(); attesaREC = nil
             stark.visore.imposta(attivo: false, olo: false, bersaglio: nil)
             motore.ferma()
@@ -534,6 +591,7 @@ struct Occhi: View {
 
     /// Le righe sotto OCCHI · MANUALE: l'aggancio, lo scatto, un avviso di CERCA, i conti; se no «INQUADRI E SCATTI».
     private var righeInfo: [(chiave: String, testo: String)] {
+        if raggiX { return raggi.righe }                        // 15.0 (23) · X-RAY: testa, mandibola, mano, corpo
         if !agganciato || occupato { return [("s", stato)] }
         if let avviso { return [("s", avviso)] }
         if cielo.acceso { return cielo.righe() }
@@ -604,6 +662,82 @@ struct Occhi: View {
             }
             OcchiAperti.parla?(cielo.risposta(p))
         }
+    }
+
+    // MARK: 15.0 (23) · X-RAY
+
+    /// Accende i raggi X: chiude AEREO e il foglio di CERCA, ferma la fotocamera degli Occhi e, appena è libera, monta la vista
+    /// di ARKit (che la usa per il viso, la mano e lo scheletro). Dall'icona sul SELFIE, a voce anche sul CORPO.
+    @discardableResult
+    private func accendiRaggiX(_ chiesto: ModoRaggiX) -> Bool {
+        guard raggiDisponibili, agganciato, !chiuso, !occupato, !filmando, !cambiando else { return false }
+        let m: ModoRaggiX = chiesto == .corpo ? (SupportoRaggiX.corpo ? .corpo : .selfie) : (SupportoRaggiX.selfie ? .selfie : .corpo)
+        if raggiX { cambiaModoRaggiX(m); return true }
+        genRaggiX += 1
+        let mio = genRaggiX
+        if cielo.acceso { spegniAereo() }
+        if web != nil || cielo.foglio != nil {
+            withAnimation(.easeOut(duration: 0.25)) { web = nil; cielo.foglio = nil }
+            riservati["web"] = nil
+        }
+        raggi.modo = m
+        raggi.mostra([("xr", "RAGGI X · CARICO L'ANATOMIA")])
+        davanti = m == .selfie
+        withAnimation(.easeOut(duration: 0.28)) { raggiX = true }
+        let mo = motore
+        Task {
+            await withCheckedContinuation { (c: CheckedContinuation<Void, Never>) in mo.fermaPoi { c.resume() } }
+            guard raggiX, genRaggiX == mio, !chiuso else { return }
+            raggiXVista = true
+        }
+        return true
+    }
+
+    /// SELFIE (fotocamera davanti) o CORPO (dietro): la vista AR cambia sessione da sé; dopo, gli Occhi restano su quel lato.
+    private func cambiaModoRaggiX(_ m: ModoRaggiX) {
+        let possibile = m == .corpo ? SupportoRaggiX.corpo : SupportoRaggiX.selfie
+        guard raggiX, raggi.modo != m, possibile else { return }
+        raggi.modo = m
+        davanti = m == .selfie
+    }
+
+    /// Spegne i raggi X e riaccende la fotocamera degli Occhi appena ARKit l'ha lasciata (fino a tre tentativi).
+    /// Torna true quando la fotocamera è di nuovo pronta.
+    @discardableResult
+    private func spegniRaggiX() async -> Bool {
+        guard raggiX else { return true }
+        genRaggiX += 1
+        let mio = genRaggiX
+        cambiando = true
+        raggiXVista = false
+        withAnimation(.easeOut(duration: 0.22)) { raggiX = false }
+        let mo = motore
+        let posizione: AVCaptureDevice.Position = davanti ? .front : .back
+        var ok = false
+        for attesa in [250, 400, 700] {
+            try? await Task.sleep(for: .milliseconds(attesa))
+            guard genRaggiX == mio, !chiuso else { return false }
+            ok = await withCheckedContinuation { (c: CheckedContinuation<Bool, Never>) in mo.avvia(posizione: posizione) { c.resume(returning: $0) } }
+            if ok { break }
+        }
+        guard genRaggiX == mio, !chiuso else { return false }
+        if ok {
+            leggiZoom()
+            stato = davanti ? "SELFIE · LEI E CHI LE STA DIETRO" : "INQUADRI E SCATTI"
+            try? await Task.sleep(for: .milliseconds(200))          // l'esposizione si assesta, poi la ripresa torna
+        } else {
+            Suoni.errore()
+            avvisa("FOTOCAMERA NON DISPONIBILE")
+        }
+        if genRaggiX == mio { cambiando = false }
+        return ok
+    }
+
+    /// Le icone e i comandi che usano la fotocamera degli Occhi: coi raggi X accesi prima li spegne (la fotocamera torna),
+    /// poi fa la cosa chiesta; senza raggi X la fa subito.
+    private func conCamera(_ azione: @escaping @MainActor () -> Void) {
+        guard raggiX else { azione(); return }
+        Task { if await spegniRaggiX() { azione() } }
     }
 
     private func mettiOlogramma(_ v: Bool) {
@@ -938,11 +1072,25 @@ struct Occhi: View {
             stato = cucina ? "INQUADRI FRIGO, DISPENSA O PIATTO" : (davanti ? "SELFIE · LEI E CHI LE STA DIETRO" : "INQUADRI E SCATTI")
             OcchiAperti.scatta = {                     // a voce: «Jarvis, guarda là in fondo»
                 guard agganciato, !scattando, !chiuso, !cambiando else { return false }
-                scatta()
+                conCamera { scatta() }                 // 15.0 (23): coi raggi X accesi prima li spegne, poi scatta
                 return true
             }
             OcchiAperti.comando = { a in               // a voce: i tasti della fotocamera
                 guard agganciato, !scattando, !registrando, !chiuso, !cambiando else { return false }
+                if raggiX {
+                    // 15.0 (23) · X-RAY: «girati» passa da SELFIE a CORPO e ritorno; il resto vuole la fotocamera degli Occhi
+                    switch a {
+                    case .occhiGira:
+                        cambiaModoRaggiX(raggi.modo == .corpo ? .selfie : .corpo)
+                        Suoni.tocco()
+                        return true
+                    case .occhiStop:
+                        return false
+                    default:
+                        conCamera { _ = OcchiAperti.comando?(a) }
+                        return true
+                    }
+                }
                 switch a {
                 case .occhiGira: Task { await giraFotocamera() }
                 case .occhiZoomAvanti:
@@ -973,7 +1121,7 @@ struct Occhi: View {
             }
             OcchiAperti.giro = {                       // a voce: «Jarvis, fai un giro»
                 guard agganciato, !scattando, !registrando, !chiuso, !cambiando else { return false }
-                Task { await giro() }
+                conCamera { Task { await giro() } }
                 return true
             }
             OcchiAperti.apriFoto = {                   // 4 dic: «fammi vedere le foto»
@@ -1010,6 +1158,11 @@ struct Occhi: View {
                 OcchiAperti.socialDida = nil
                 OcchiAperti.stark = { c in                 // a voce: «mostra le etichette», «scansione olografica»…
                     guard agganciato, !chiuso else { return false }
+                    if case .raggiX = c { return false }    // i raggi X hanno il loro (OcchiAperti.raggiX)
+                    if raggiX {                             // 15.0 (23): prima si spengono i raggi X, poi il comando
+                        conCamera { _ = OcchiAperti.stark?(c) }
+                        return true
+                    }
                     switch c {
                     case .etichette(let v): mettiEtichette(v)
                     case .ologramma(let v): mettiOlogramma(v); if v { stark.aggancia() }
@@ -1018,8 +1171,30 @@ struct Occhi: View {
                     case .studio: manda("studio")
                     case .social: manda("social")
                     case .aereo(let p, let f): comandoAereo(p, f)
+                    case .raggiX: break
                     }
                     return true
+                }
+                OcchiAperti.raggiX = { p in                // 15.0 (23) · X-RAY: «Jarvis, X-ray», «X-ray del corpo», «spegni i raggi X»
+                    guard agganciato, !chiuso, raggiDisponibili else { return nil }
+                    if p == "OFF" {
+                        Task { await spegniRaggiX() }
+                        return "Raggi X spenti, Sir."
+                    }
+                    let m: ModoRaggiX = p == "CORPO" ? .corpo : .selfie
+                    guard (m == .corpo ? SupportoRaggiX.corpo : SupportoRaggiX.selfie) else {
+                        return m == .corpo ? "Su questo iPhone i raggi X del corpo non ci sono, Sir." : "Su questo iPhone il selfie ai raggi X non c'è, Sir."
+                    }
+                    if occupato || filmando { return "Prima finisco la ripresa, Sir." }
+                    Task {                                  // un giro di fotocamera in corso: aspetta che finisca
+                        while cambiando && !chiuso { try? await Task.sleep(for: .milliseconds(100)) }
+                        if !chiuso { _ = accendiRaggiX(m) }
+                    }
+                    return m == .corpo ? "Il corpo ai raggi X, Sir." : "Raggi X, Sir."
+                }
+                if let m = raggiXIniziale {                  // 15.0 (23) · X-RAY: come il mockup, mezzo secondo dopo l'apertura
+                    try? await Task.sleep(for: .milliseconds(500))
+                    if !chiuso { _ = accendiRaggiX(m) }
                 }
                 if let a = aereoIniziale {                   // MARK X · AEREO: come il mockup, 0,7 s dopo l'apertura
                     try? await Task.sleep(for: .milliseconds(700))
@@ -1196,6 +1371,7 @@ struct Occhi: View {
         OcchiAperti.giro = nil
         OcchiAperti.comando = nil
         OcchiAperti.stark = nil
+        OcchiAperti.raggiX = nil
         stark.visore.imposta(attivo: false, olo: false, bersaglio: nil)
         motore.ferma()
         fine(dati)
@@ -1425,6 +1601,14 @@ nonisolated final class MotoreOcchi: NSObject, AVCapturePhotoCaptureDelegate, AV
 
     func ferma() {
         coda.async { if self.sessione.isRunning { self.sessione.stopRunning() } }
+    }
+
+    /// 15.0 (23) · X-RAY: ferma la sessione e poi avvisa (la fotocamera passa ad ARKit solo quando è libera).
+    func fermaPoi(_ fatto: @escaping @Sendable () -> Void) {
+        coda.async {
+            if self.sessione.isRunning { self.sessione.stopRunning() }
+            fatto()
+        }
     }
 
     // MARK: 26 ott sera · il video per Social (Occhi aperti da Social, tasto REC)

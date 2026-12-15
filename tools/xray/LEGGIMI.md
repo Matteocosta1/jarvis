@@ -5,6 +5,11 @@ Strati: cranio con mandibola, denti e vertebre del collo; cervello; occhi; musco
 labbra, sclere e iridi (il soggetto); le ossa della mano destra. Ogni vertice ha il suo peso della mandibola (la bocca si apre).
 `corpo.py` prepara il corpo sotto il collo (`xray/corpo.txt`): pelle, scheletro, organi, muscoli, vasi, col peso delle braccia
 (oscillano). `stl.py` porta i pezzi del 3.0 (STL) nel sistema del 4.0, con la registrazione di OMF Atlas (verificata: 0,3 mm).
+`app.py` (15.0 (23)) scrive i modelli per l'app, `Untitled Project/xray-testa.bin` e `xray-corpo.bin` (DEFLATE grezzo, letti con
+`NSData.decompressed(using: .zlib)` in `RaggiX.swift`): 'XRA1', la lunghezza e l'intestazione JSON, poi i blocchi allineati a 4
+(posizioni int16 nel riquadro, il peso della mandibola uint8, gli indici uint16). Nella testa la mano ha un pezzo per osso coi
+capi (`base`, `punta`) e le giunture di Vision da seguire (`catena`); nel corpo i triangoli sono ordinati per segmento (busto,
+braccia, avambracci, cosce, gambe) con le giunture a riposo, così ogni segmento segue lo scheletro di ARKit.
 `semplifica.c` riduce i triangoli (quadriche, collasso degli spigoli): `gcc -O3 -o semplifica semplifica.c -lm`.
 
 Fonti (da clonare a parte, in `/home/claude/xray/fonti/`):
