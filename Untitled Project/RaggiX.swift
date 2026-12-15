@@ -1,4 +1,5 @@
 #if os(iOS)
+import Foundation
 import SwiftUI
 import UIKit
 import ARKit
@@ -8,6 +9,8 @@ import Combine
 import CoreVideo
 import ImageIO
 import Metal
+import QuartzCore
+import CoreGraphics
 import simd
 
 // MARK: - X-RAY (15.0 (23)) — il mockup approvato dal signore il 15 dic («è bellissimo… realizzale con la massima competenza»)
@@ -210,11 +213,16 @@ nonisolated final class StratoProntoX: @unchecked Sendable {
             var fp: [Float] = [], fn: [Float] = [], fw: [Float] = [], fi: [UInt16] = []
             var usati: [Int] = []
             fi.reserveCapacity(n * 3)
+            let stima = min(nv, n * 3)
+            fp.reserveCapacity(stima * 3); fn.reserveCapacity(stima * 3); fw.reserveCapacity(stima * 4); usati.reserveCapacity(stima)
             for x in (t0 * 3)..<((t0 + n) * 3) {
                 let v = Int(ind[x])
                 if mappa[v] < 0 {
                     mappa[v] = Int32(usati.count); usati.append(v)
-                    fp += [pos[v].x, pos[v].y, pos[v].z]; fn += [nor[v].x, nor[v].y, nor[v].z]; fw += [peso[v], 0, 0, 1]
+                    let q = pos[v], m = nor[v]
+                    fp.append(q.x); fp.append(q.y); fp.append(q.z)
+                    fn.append(m.x); fn.append(m.y); fn.append(m.z)
+                    fw.append(peso[v]); fw.append(0); fw.append(0); fw.append(1)
                 }
                 fi.append(UInt16(mappa[v]))
             }
@@ -331,9 +339,11 @@ enum MaterialiRaggiX {
     xrCol = pow(saturate(xrCol), float3(2.2f));
     _output.color = float4(xrCol, 1.0f);
     """
-    /// Il solido: luce di chiave e di riempimento, un filo di riflesso, solo dentro l'ovale e la lente.
+    /// Il solido: luce di chiave e di riempimento, un filo di riflesso, solo dentro l'ovale e la lente. Pieno (alfa 1) ma disegnato
+    /// coi trasparenti, così viene dopo il velo del VOLTO (renderingOrder 10 → 20) e il velo non lo scurisce.
     static let solido = """
     \(argomenti)
+    #pragma transparent
     #pragma body
     \(maschera)
     if (xrM < 0.5f) {
@@ -387,7 +397,7 @@ enum MaterialiRaggiX {
             m.readsFromDepthBuffer = false
             mod[.fragment] = velo
         default:
-            m.blendMode = .replace
+            m.blendMode = .alpha
             m.writesToDepthBuffer = true
             m.readsFromDepthBuffer = true
             mod[.fragment] = solido
@@ -410,41 +420,78 @@ enum MaterialiRaggiX {
 
 // MARK: - I nomi sopra la ripresa
 
-/// I nomi anatomici in due colonne ai lati, con la riga fino al punto (come il mockup); e l'anello della lente.
+/// I nomi anatomici in due colonne ai lati, con la riga fino al punto (come il mockup), e l'anello della lente. Sono livelli (testo,
+/// fondino, riga, punto) che a ogni fotogramma si spostano soltanto: niente ridisegno dello schermo intero 60 volte al secondo.
 final class TelaRaggiX: UIView {
-    struct Voce { let testo: String; let colore: UIColor; let punto: CGPoint }
-    var voci: [Voce] = []
-    var lente: (centro: CGPoint, raggio: CGFloat)?
+    struct Voce { let testo: String; let colore: UInt32; let punto: CGPoint }
     var cima: CGFloat = 100
     var fondo: CGFloat = 600
-    private var vuota = true
+
+    private final class Etichetta {
+        let testo = CATextLayer(), fondino = CALayer(), riga = CAShapeLayer(), punto = CALayer()
+        var scritto = "", colore: UInt32 = 0
+        var livelli: [CALayer] { [riga, punto, fondino, testo] }
+    }
+    private var etichette: [Etichetta] = []
+    private let anello = CAShapeLayer()
     private let carattere = UIFont.monospacedSystemFont(ofSize: 8.5, weight: .semibold)
+    private var larghezze: [String: CGFloat] = [:]
 
     override init(frame: CGRect) {
         super.init(frame: frame)
-        isOpaque = false; backgroundColor = .clear; isUserInteractionEnabled = false; contentMode = .redraw
-        layer.drawsAsynchronously = true
+        isOpaque = false; backgroundColor = .clear; isUserInteractionEnabled = false
+        anello.fillColor = nil
+        anello.strokeColor = UIColor(red: 0.31, green: 0.89, blue: 1, alpha: 0.75).cgColor
+        anello.lineWidth = 1
+        anello.isHidden = true
+        layer.addSublayer(anello)
     }
     required init?(coder: NSCoder) { fatalError("init(coder:) non usato") }
 
-    /// Ridisegna solo se c'è qualcosa (o se c'era): senza nomi né lente la tela resta ferma.
-    func ridisegna() {
-        let ora = voci.isEmpty && lente == nil
-        if ora && vuota { return }
-        vuota = ora
-        setNeedsDisplay()
+    static func colore(_ c: UInt32, alfa: CGFloat = 1) -> UIColor {
+        UIColor(red: CGFloat((c >> 16) & 255) / 255, green: CGFloat((c >> 8) & 255) / 255, blue: CGFloat(c & 255) / 255, alpha: alfa)
     }
 
-    override func draw(_ rect: CGRect) {
-        guard let g = UIGraphicsGetCurrentContext() else { return }
-        if let l = lente {
-            g.setStrokeColor(UIColor(red: 0.31, green: 0.89, blue: 1, alpha: 0.75).cgColor); g.setLineWidth(1)
-            g.strokeEllipse(in: CGRect(x: l.centro.x - l.raggio, y: l.centro.y - l.raggio, width: l.raggio * 2, height: l.raggio * 2))
+    private func larghezza(_ t: String) -> CGFloat {
+        if let w = larghezze[t] { return w }
+        let w = ceil((t as NSString).size(withAttributes: [.font: carattere]).width)
+        larghezze[t] = w
+        return w
+    }
+
+    private func etichetta(_ i: Int) -> Etichetta {
+        while etichette.count <= i {
+            let e = Etichetta()
+            e.riga.fillColor = nil
+            e.riga.lineWidth = 0.7
+            e.punto.cornerRadius = 1.8
+            e.fondino.backgroundColor = UIColor.black.withAlphaComponent(0.45).cgColor
+            e.testo.font = carattere
+            e.testo.fontSize = carattere.pointSize
+            e.testo.alignmentMode = .left
+            e.testo.contentsScale = max(1, traitCollection.displayScale)
+            for l in e.livelli { layer.addSublayer(l) }
+            etichette.append(e)
         }
-        guard !voci.isEmpty else { return }
+        return etichette[i]
+    }
+
+    /// Le colonne come il mockup: metà dei nomi a sinistra e metà a destra (per x), in ordine di altezza, a 14 punti l'uno
+    /// dall'altro, fra la testata (`cima`) e il pannello (`fondo`).
+    func mostra(_ voci: [Voce], lente: (centro: CGPoint, raggio: CGFloat)?) {
+        CATransaction.begin()
+        CATransaction.setDisableActions(true)
+        defer { CATransaction.commit() }
+        if let l = lente {
+            anello.path = UIBezierPath(ovalIn: CGRect(x: l.centro.x - l.raggio, y: l.centro.y - l.raggio, width: l.raggio * 2, height: l.raggio * 2)).cgPath
+            anello.isHidden = false
+        } else {
+            anello.isHidden = true
+        }
         let W = bounds.width
         let ordinate = voci.sorted { $0.punto.x < $1.punto.x }
         let meta = (voci.count + 1) / 2
+        var usate = 0
         for sinistra in [true, false] {
             let colonna = (sinistra ? Array(ordinate.prefix(meta)) : Array(ordinate.dropFirst(meta))).sorted { $0.punto.y < $1.punto.y }
             guard !colonna.isEmpty else { continue }
@@ -454,19 +501,31 @@ final class TelaRaggiX: UIView {
             var sotto = fondo + 8
             for i in ys.indices.reversed() { ys[i] = min(ys[i], sotto - 14); sotto = ys[i] }
             for (i, v) in colonna.enumerated() {
-                let testo = v.testo.uppercased() as NSString
-                let att: [NSAttributedString.Key: Any] = [.font: carattere, .foregroundColor: v.colore]
-                let tw = testo.size(withAttributes: att).width
+                let e = etichetta(usate)
+                usate += 1
+                let testo = v.testo.uppercased()
+                let tw = larghezza(testo)
+                if e.scritto != testo { e.testo.string = testo; e.scritto = testo }
+                if e.colore != v.colore || e.riga.strokeColor == nil {
+                    e.colore = v.colore
+                    e.testo.foregroundColor = Self.colore(v.colore).cgColor
+                    e.punto.backgroundColor = Self.colore(v.colore).cgColor
+                    e.riga.strokeColor = Self.colore(v.colore, alfa: 0.6).cgColor
+                }
                 let bx: CGFloat = sinistra ? 10 : W - 10
                 let ex = sinistra ? bx + tw + 6 : bx - tw - 6
-                g.setStrokeColor(v.colore.withAlphaComponent(0.6).cgColor); g.setLineWidth(0.7)
-                g.move(to: v.punto); g.addLine(to: CGPoint(x: ex + (sinistra ? 10 : -10), y: ys[i])); g.addLine(to: CGPoint(x: ex, y: ys[i])); g.strokePath()
-                g.setFillColor(v.colore.cgColor); g.fillEllipse(in: CGRect(x: v.punto.x - 1.8, y: v.punto.y - 1.8, width: 3.6, height: 3.6))
-                g.setFillColor(UIColor.black.withAlphaComponent(0.45).cgColor)
-                g.fill(CGRect(x: sinistra ? bx - 3 : bx - tw - 3, y: ys[i] - 6, width: tw + 6, height: 12))
-                testo.draw(at: CGPoint(x: sinistra ? bx : bx - tw, y: ys[i] + 0.5 - carattere.lineHeight / 2), withAttributes: att)
+                let percorso = CGMutablePath()
+                percorso.move(to: v.punto)
+                percorso.addLine(to: CGPoint(x: ex + (sinistra ? 10 : -10), y: ys[i]))
+                percorso.addLine(to: CGPoint(x: ex, y: ys[i]))
+                e.riga.path = percorso
+                e.punto.frame = CGRect(x: v.punto.x - 1.8, y: v.punto.y - 1.8, width: 3.6, height: 3.6)
+                e.fondino.frame = CGRect(x: sinistra ? bx - 3 : bx - tw - 3, y: ys[i] - 6, width: tw + 6, height: 12)
+                e.testo.frame = CGRect(x: sinistra ? bx : bx - tw, y: ys[i] + 0.5 - carattere.lineHeight / 2, width: tw + 1, height: ceil(carattere.lineHeight))
+                for l in e.livelli where l.isHidden { l.isHidden = false }
             }
         }
+        for k in usate..<etichette.count { for l in etichette[k].livelli where !l.isHidden { l.isHidden = true } }
     }
 }
 
@@ -490,7 +549,7 @@ struct VistaRaggiX: UIViewRepresentable {
         v.rendersContinuously = true
         v.rendersCameraGrain = false
         v.rendersMotionBlur = false
-        v.antialiasingMode = .multisampling4X
+        v.antialiasingMode = .multisampling2X                 // come l'Organismo: i raggi sono tanti strati trasparenti
         v.preferredFramesPerSecond = 60
         v.scene = SCNScene()
         v.translatesAutoresizingMaskIntoConstraints = false
@@ -644,7 +703,14 @@ final class RegistaRaggiX: NSObject, ARSessionDelegate {
     func pausa(_ dietro: Bool) {
         inPausa = dietro
         guard let v = vista, !fermato else { return }
-        if dietro { v.session.pause() } else if let c = v.session.configuration { v.session.run(c, options: []) } else if let m = modo { avviaSessione(v, m) }
+        if dietro { v.session.pause(); return }
+        guard let m = modo else { return }
+        // davanti di nuovo: la stessa sessione se il modo è quello; se nel frattempo è cambiato (a voce), quella del modo nuovo
+        if let c = v.session.configuration, (m == .selfie ? c is ARFaceTrackingConfiguration : c is ARBodyTrackingConfiguration) {
+            v.session.run(c, options: [])
+        } else {
+            avviaSessione(v, m)
+        }
     }
 
     func ferma() {
@@ -1097,7 +1163,6 @@ final class RegistaRaggiX: NSObject, ARSessionDelegate {
 
     private func nomi(_ v: ARSCNView, schermo: (SIMD3<Float>) -> SIMD3<Float>, piano: SIMD4<Float>?, lente: (centro: CGPoint, raggio: CGFloat)?, visibile: Bool) {
         guard let tela else { return }
-        tela.lente = visibile ? lente : nil
         var voci: [TelaRaggiX.Voce] = []
         if visibile && scelte.etichette, let tm = testaM, let cm = corpoM {
             let W = v.bounds.width
@@ -1107,10 +1172,7 @@ final class RegistaRaggiX: NSObject, ARSessionDelegate {
                 guard q.z <= 1, CGFloat(q.y) >= tela.cima + 6, CGFloat(q.y) <= tela.fondo - 6, q.x >= 0, CGFloat(q.x) <= W else { return }
                 if let l = lente, hypot(CGFloat(q.x) - l.centro.x, CGFloat(q.y) - l.centro.y) > l.raggio { return }
                 if taglio, let pl = piano, simd_dot(SIMD3(pl.x, pl.y, pl.z), w) + pl.w < 0 { return }     // la metà spenta: niente nomi
-                let c = s.colore
-                voci.append(TelaRaggiX.Voce(testo: e.t, colore: UIColor(red: CGFloat((c >> 16) & 255) / 255, green: CGFloat((c >> 8) & 255) / 255,
-                                                                         blue: CGFloat(c & 255) / 255, alpha: 1),
-                                             punto: CGPoint(x: CGFloat(q.x), y: CGFloat(q.y))))
+                voci.append(TelaRaggiX.Voce(testo: e.t, colore: s.colore, punto: CGPoint(x: CGFloat(q.x), y: CGFloat(q.y))))
             }
             if modo == .selfie {                      // nel SELFIE i nomi della testa (e della mano) e del busto; nel CORPO solo del corpo
                 let perno = vec(tm.intest.perno)
@@ -1133,8 +1195,7 @@ final class RegistaRaggiX: NSObject, ARSessionDelegate {
                 aggiungi(e, segmenti[g].simdConvertPosition(vec(e.p), to: nil), taglio: true)
             }
         }
-        tela.voci = voci
-        tela.ridisegna()
+        tela.mostra(voci, lente: visibile ? lente : nil)
     }
 
     // MARK: Le righe sotto OCCHI · RAGGI X

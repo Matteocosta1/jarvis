@@ -39,6 +39,22 @@ enum OcchiAperti {
     /// 15.0 (23) · X-RAY: «Jarvis, X-ray», «X-ray del corpo», «spegni i raggi X» con gli Occhi manuali aperti ("SELFIE", "CORPO",
     /// "OFF"). Torna la frase che dice JARVIS; nil se gli Occhi non sono pronti (allora si riaprono, come gli altri comandi).
     static var raggiX: ((String) -> String?)?
+    /// 15.0 (23): il lato chiesto a voce con il comando di giro (`.occhiGira`), che Jarvis mette qui solo mentre lo esegue:
+    /// true davanti («guardami», «fai un selfie», «fotocamera davanti»), false dietro («fotocamera dietro»), nil gira e basta.
+    static var versoGiro: Bool?
+
+    /// Il lato detto nella frase del giro. «Fai un selfie» con la fotocamera già davanti non la gira più dietro (prima sì),
+    /// e coi raggi X accesi vuol dire SELFIE, non «cambia».
+    static func verso(_ frase: String) -> Bool? {
+        let f = " " + frase.folding(options: [.diacriticInsensitive, .caseInsensitive], locale: Locale(identifier: "it_IT")).lowercased()
+            .replacingOccurrences(of: "[^a-z0-9 ]", with: " ", options: .regularExpression)
+            .split(separator: " ").joined(separator: " ") + " "
+        if [" selfie ", " davanti ", " anteriore ", " frontale ", " guardami ", " guarda me ", " inquadrami ", " inquadra me "].contains(where: { f.contains($0) }) {
+            return true
+        }
+        if [" dietro ", " posteriore "].contains(where: { f.contains($0) }) { return false }
+        return nil
+    }
     /// 26 ott: aperti dallo Studio (tasto OCCHI): STUDIO già acceso, inquadra e scatta e la foto torna nello Studio.
     static var studioAcceso = false
     /// 26 ott sera: aperti da Social (riquadro OCCHI di PUBBLICA): lo scatto torna a Social, pronto da pubblicare.
@@ -1078,10 +1094,12 @@ struct Occhi: View {
             OcchiAperti.comando = { a in               // a voce: i tasti della fotocamera
                 guard agganciato, !scattando, !registrando, !chiuso, !cambiando else { return false }
                 if raggiX {
-                    // 15.0 (23) · X-RAY: «girati» passa da SELFIE a CORPO e ritorno; il resto vuole la fotocamera degli Occhi
+                    // 15.0 (23) · X-RAY: «girati» passa da SELFIE a CORPO e ritorno, «guardami» al SELFIE, «fotocamera dietro» al
+                    // CORPO; il resto vuole la fotocamera degli Occhi
                     switch a {
                     case .occhiGira:
-                        cambiaModoRaggiX(raggi.modo == .corpo ? .selfie : .corpo)
+                        let verso = OcchiAperti.versoGiro
+                        cambiaModoRaggiX(verso.map { $0 ? ModoRaggiX.selfie : ModoRaggiX.corpo } ?? (raggi.modo == .corpo ? .selfie : .corpo))
                         Suoni.tocco()
                         return true
                     case .occhiStop:
@@ -1092,7 +1110,10 @@ struct Occhi: View {
                     }
                 }
                 switch a {
-                case .occhiGira: Task { await giraFotocamera() }
+                case .occhiGira:
+                    // 15.0 (23): «guardami», «fai un selfie» con la fotocamera già davanti la lasciano lì (prima la giravano dietro)
+                    if let verso = OcchiAperti.versoGiro, verso == davanti { break }
+                    Task { await giraFotocamera() }
                 case .occhiZoomAvanti:
                     let dopo = preselezioni.first(where: { $0 > zoom + 0.05 }) ?? min(zoom * 2, zoomMassimo)
                     imposta(dopo, animato: true)

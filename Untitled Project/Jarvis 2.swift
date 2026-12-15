@@ -1776,6 +1776,9 @@ final class Jarvis: NSObject, ObservableObject {
                 if let giro = OcchiAperti.giro, giro() { return true }
                 return false                              // il giro non può partire: la frase resta allo scatto di sempre
             case .occhiGira, .occhiZoomAvanti, .occhiZoomIndietro, .occhiZoomNormale:
+                // 15.0 (23): col giro anche il lato detto («guardami» = davanti, «fotocamera dietro» = dietro), solo per questo comando
+                OcchiAperti.versoGiro = azione == .occhiGira ? OcchiAperti.verso(frase) : nil
+                defer { OcchiAperti.versoGiro = nil }
                 if let c = OcchiAperti.comando, c(azione) { return true }
                 return true                               // fotocamera occupata un attimo: niente scatto per sbaglio
             case .occhiVideo, .occhiStop, .occhiFlashSi, .occhiFlashNo, .occhiVideoFlash:   // 4 dic · VIDEO: se non vale (niente da fermare…) la frase va avanti

@@ -4298,3 +4298,22 @@ la build funzionante»; numero: «tutto nella 23»; cervello: «sì, pubblica il
   se non ci sono state ricariche.
 - **Per tornare al 343** (sempre col suo via): jarvis-deploy `?funzione=jarvis&da=github&ref=370cad838499944c031655dde4a12f1813492fbc&sha=fe8c104ec10a56a94d30480922942f1642ade5ce0603fab37f3ab1b2d5c40322`
   (l'index.ts subito prima del selfie); il 344 aggiunge solo `frontale` a `guarda`.
+
+## 15 dic 2026 · 15.0 (23) · giro di debug su selfie e X-RAY (il signore, 16:42: «cerca conflitti, rallentamenti, errori… correggili con sicurezza»)
+Rilette tutte le aggiunte (Strumenti/Jarvis/Occhi per il selfie, RaggiX/Occhi/OcchiStark per gli X-RAY). Corretto solo quello che
+era sicuro:
+- **«Guardami», «fai un selfie» con gli Occhi già aperti:** prima giravano sempre la fotocamera (detti due volte tornavano dietro; coi
+  raggi X accesi passavano al CORPO). Ora Jarvis passa agli Occhi il lato detto (`OcchiAperti.verso`, solo mentre esegue il giro):
+  davanti resta davanti, coi raggi X vuol dire SELFIE; «fotocamera dietro» porta dietro (o al CORPO); «girati», «cambia
+  fotocamera» girano come prima. Mockup allineato (prova 8 cambiata: detto due volte resta davanti; prova 9: dal CORPO «guardami»
+  torna al SELFIE). ProvaVoce: 10 frasi nuove (`estrai.py` prende anche `OcchiAperti.verso`).
+- **SOLIDO + VOLTO:** l'anatomia solida poteva essere disegnata prima del velo del viso, che allora la scuriva. Ora il solido è
+  pieno (alfa 1) ma passa coi trasparenti, dopo il velo (renderingOrder 10 → 20).
+- **I nomi anatomici:** prima ridisegnavano tutto lo schermo 60 volte al secondo (Core Graphics sul thread principale); ora sono
+  livelli (testo, fondino, riga, punto) che si spostano soltanto, il testo si scrive solo quando cambia.
+- **Antialiasing 2× invece di 4×** (come l'Organismo): metà del lavoro della scheda grafica sui tanti strati trasparenti.
+- **Caricamento dei modelli più veloce:** niente array temporanei per ogni vertice (circa 900.000 in meno), memoria riservata prima.
+- **Ripresa dopo MARK XI:** se il modo cambia mentre gli Occhi sono dietro (a voce), tornando davanti parte la sessione giusta (prima
+  ripartiva quella vecchia).
+- Shader riprovati con clang sul finto ambiente Metal: puliti. **Non toccato** (non sicuro): spegnere i raggi X a voce mentre gli
+  Occhi sono dietro riaccende la fotocamera dietro le quinte finché non tornano davanti (caso raro).

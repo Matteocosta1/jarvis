@@ -71,6 +71,8 @@ reparti = sorted(set(re.findall(r"\.apri\(\.(\w+)\)", pezzi_regia[5])))
 progetto = prendi(modello, r"^nonisolated struct ProgettoApp\b", "ModelloApp.swift")
 # 15 dic: i comandi a voce degli Occhi (solo testo: Foundation)
 comandi_occhi = prendi(leggi("OcchiStark.swift"), r"^nonisolated enum ComandoOcchi\b", "OcchiStark.swift")
+# 15 dic (giro di debug): il lato detto col giro della fotocamera («guardami» davanti, «fotocamera dietro» dietro)
+verso_occhi = prendi(leggi("Occhi.swift"), r"^\s*static func verso\(_ frase: String\)", "Occhi.swift")
 
 # l'estensione di OfficinaApp con i nomi detti a voce (nomeDetto, detti e i loro aiuti)
 estensioni = [m.start() for m in re.finditer(r"^extension OfficinaApp \{", sezione, re.M)]
@@ -108,9 +110,9 @@ righe = ["// GENERATO da .github/prove/estrai.py a ogni controllo: non si scrive
          f"enum Reparto {{ case {', '.join(reparti)} }}", "", "enum Regia {",
          "    enum Strada { case apri(Reparto), pagina(String) }", destinazione, *pezzi_regia, "}", "", progetto, "",
          "final class OfficinaApp { var progetti: [ProgettoApp] = [] }", "", officina, "",
-         "enum VistaAppProva {", gruppi, descrizione, "}", "", comandi_occhi, "",
+         "enum VistaAppProva {", gruppi, descrizione, "}", "", comandi_occhi, "", "enum OcchiAperti {", verso_occhi, "}", "",
          "let frasiWorkshop: [(nome: String, frasi: [String])] = ["]
 righe += [f'    ("{n}", [{", ".join(chr(34) + f + chr(34) for f in fr)}]),' for n, fr in azioni]
 righe += ["]", ""]
 FUORI.write_text("\n".join(righe), encoding="utf-8")
-print(f"estrai.py: {len(pezzi_regia) + 5} pezzi presi dal codice, {len(azioni)} azioni del Workshop, {len(reparti)} sezioni")
+print(f"estrai.py: {len(pezzi_regia) + 6} pezzi presi dal codice, {len(azioni)} azioni del Workshop, {len(reparti)} sezioni")

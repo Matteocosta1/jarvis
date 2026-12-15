@@ -142,6 +142,17 @@ struct ProvaVoce {
             controlla("risposta \(occhi(c))", atteso, c.risposta ?? "nil")
         }
 
+        print("\n== il lato detto col giro della fotocamera (OcchiAperti.verso): davanti, dietro, o gira e basta ==")
+        let lati: [(String, String)] = [
+            ("Jarvis, fai un selfie", "davanti"), ("guardami", "davanti"), ("fotocamera davanti", "davanti"), ("inquadrami", "davanti"),
+            ("selfie", "davanti"), ("fotocamera dietro", "dietro"), ("camera dietro", "dietro"), ("girati", "gira"),
+            ("gira la fotocamera", "gira"), ("cambia fotocamera", "gira"),
+        ]
+        for (frase, atteso) in lati {
+            let v = OcchiAperti.verso(frase)
+            controlla(frase, atteso, v == true ? "davanti" : v == false ? "dietro" : "gira")
+        }
+
         print("\n== la posizione detta (Regia.ordinale) ==")
         for (detto, atteso) in [("la prima", "1"), ("seconda", "2"), ("3", "3"), ("l'ultima", "-1"), ("la penultima", "-2"), ("lavori", "nil")] {
             controlla(detto, atteso, Regia.ordinale(detto).map { String($0) } ?? "nil")
