@@ -4372,3 +4372,5 @@ Sul ramo di prova `claude/xray-2-3`: `claude/build-23` resta sulla 15.0 (24) (pe
   Prove del mockup: 152, tre nuove (pannello chiuso, scheda che lo apre, SELFIE vicino/lontano).
 - Testi del pannello e del tasto SELFIE/CORPO aggiornati nell'app e nel mockup («da vicino testa e spalle, da lontano la
   persona intera»).
+- **Controllo:** commit 31e41f8 sul ramo `claude/xray-2-3`, Compila verde (run 49653004307, avviato a mano), 0 errori e 0 warning,
+  122 prove della voce. Minuti: 0 (repository pubblico). Da portare su `claude/build-23` (come 15.0 (25)) quando il signore lo dice.
