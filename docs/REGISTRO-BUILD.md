@@ -4339,3 +4339,5 @@ era sicuro:
   bocca a metà la riga si accendeva e spegneva, e ogni volta si ridisegnavano gli Occhi).
 - **«Spegni i raggi X» con gli Occhi aperti e i raggi X già spenti** diceva «Raggi X spenti, Sir.»: ora «I raggi X sono già spenti,
   Sir.», come a Occhi chiusi. Anche nel mockup, con la sua prova.
+- **Controllo:** commit a98a658, Compila verde (run 49600329219, 20 min), 0 errori e 0 warning, 122 prove della voce. Minuti: 0
+  (repository pubblico). Mockup ripubblicato (versione 1797355028-5950). Cervello non toccato (resta v344).
