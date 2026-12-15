@@ -106,6 +106,11 @@ async function pubblica(slug: string, files: Record<string, string>, token: stri
 }
 
 const BASE = Deno.env.get("SUPABASE_URL") ?? "";
+/// 15 dic (il signore: «procedi»): una sola lista di strumenti per tutte le domande della prova. Con due liste (quasi tutte le
+/// domande senza strumenti del telefono, quella del sonno con «salute_riepilogo») Anthropic riscriveva istruzioni e strumenti due
+/// volte a ogni prova (≈74.000 token, ≈0,30 $ l'una; cervello 343: 17:36 con 64 strumenti e subito dopo con 65). Con la stessa
+/// lista la prima domanda scrive e le altre rileggono. Il telefono vero offre sempre «salute_riepilogo»; il briefing tiene la sua.
+const STRUMENTI_PROVA = ["salute_riepilogo"];
 
 /// La funzione appena pubblicata si accende e respinge chi non ha la chiave (401/405): non è andata in crash.
 async function provaAccensione(slug: string) {
@@ -137,7 +142,7 @@ async function provaCervello(slug: string) {
       const r = await fetch(`${BASE}/functions/v1/${slug}`, {
         method: "POST", signal: AbortSignal.timeout(70_000),
         headers: { "content-type": "application/json", "x-jarvis-token": Deno.env.get("JARVIS_TOKEN") ?? "" },
-        body: JSON.stringify({ messaggi: [{ role: "user", content: q }], dispositivo: "iphone", prova_generale: true }),
+        body: JSON.stringify({ messaggi: [{ role: "user", content: q }], dispositivo: "iphone", prova_generale: true, strumenti_client: STRUMENTI_PROVA }),
       });
       if (!r.ok) return { ok: false, d: `${q.slice(16, 50)}… → HTTP ${r.status}` };
       const righe = (await r.text()).split("\n").filter(Boolean).map((l) => { try { return JSON.parse(l); } catch { return null; } });
@@ -167,7 +172,7 @@ async function chiedi(slug: string, corpo: Record<string, unknown>): Promise<any
   const r = await fetch(`${BASE}/functions/v1/${slug}`, {
     method: "POST", signal: AbortSignal.timeout(70_000),
     headers: { "content-type": "application/json", "x-jarvis-token": Deno.env.get("JARVIS_TOKEN") ?? "" },
-    body: JSON.stringify({ dispositivo: "iphone", prova_generale: true, ...corpo }),
+    body: JSON.stringify({ dispositivo: "iphone", prova_generale: true, strumenti_client: STRUMENTI_PROVA, ...corpo }),
   });
   if (!r.ok) throw new Error(`HTTP ${r.status}`);
   return (await r.text()).split("\n").filter(Boolean).map((l) => { try { return JSON.parse(l); } catch { return null; } });
