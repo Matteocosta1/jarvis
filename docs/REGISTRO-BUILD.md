@@ -4208,3 +4208,11 @@ Sul telefono alle 15:49 c'era la 15.0 (18) (l'estensione JarvisVoce si presenta 
   e Mac (93, `mac_comando`) hanno cache separate. Una pubblicazione costa ~1 $; la prima frase dopo più di un'ora ~0,29 $ in più
   (rilettura 0,007 $). **Non proposto:** dare alla prova la stessa lista del telefono (toglierebbe ~2 riscritture su 3 a
   pubblicazione) perché cambierebbe gli strumenti visti nelle prove e non è sicuro che diano gli stessi esiti.
+- **08:04 · il signore: «procedi» → jarvis-deploy versione 38** (commit 725f5a5, impronta 71bb8def…, prova di accensione superata,
+  0 $: nessuna chiamata ad Anthropic). Tutte le domande della prova generale mandano la stessa lista, `STRUMENTI_PROVA =
+  ["salute_riepilogo"]` (in `una` e come base in `chiedi`; il briefing tiene la sua): una riscrittura intera a prova invece di
+  due (≈0,30 $ in meno, da ~0,80 a ~0,50 $). Dati del 9–14 dic: 14 prove, 29 riscritture intere, 11,14 $; 9 prove su 14 non
+  sono andate in uso (≈4,60 $). Il cervello 343 non è toccato. **Da verificare alla prossima pubblicazione:** nei consumi la
+  prova deve avere una sola riscrittura ≥40.000 token. Se una domanda di prova usasse lo strumento del sonno, la prova si ferma
+  e il cervello resta quello di prima: si torna alla lista di prima. Regola «niente prove generali a tentativi» in CLAUDE.md:
+  proposta, in attesa del suo sì.
