@@ -452,6 +452,14 @@ async def xray(pw):
     prova(bool(s) and s["xr"] and modo == "Selfie" and corpo == "Corpo" and bool(s2) and s2["xr"] and modo2 == "Selfie" and bool(s3)
           and not s3["xr"] and not s3["pannello"] and s3["modo"] == "MANUALE" and eti == "true",
           f"X-RAY: l'icona li accende sul selfie, dal corpo «guardami» (due volte) torna e resta sul selfie, ETICHETTE prima li spegne {modo} {corpo} {modo2} {s3 and s3['xr']} {eti}")
+    # 15.0 (23), secondo giro: Occhi aperti e raggi X già spenti, «spegni i raggi X» dice «già spenti» (come a Occhi chiusi)
+    n = len(await pg.evaluate("window.__detti"))
+    await pg.evaluate("voce22('Jarvis, spegni i raggi X', 'Occhi', 'XRAY_OFF')")
+    await pg.wait_for_timeout(1500)
+    s = await pg.evaluate(stato)
+    detti = (await pg.evaluate("window.__detti"))[n:]
+    prova(bool(s) and not s["xr"] and s["modo"] == "MANUALE" and detti == ["I raggi X sono già spenti, Sir."],
+          f"X-RAY: Occhi aperti e raggi X spenti, «spegni» dice «già spenti» e gli Occhi restano {s and s['modo']} {detti}")
     await pg.evaluate("document.querySelector('[data-oc=\"eti\"]').click()")
     await pg.wait_for_timeout(400)
     await pg.evaluate("document.getElementById('chiudiSez')?.click()")

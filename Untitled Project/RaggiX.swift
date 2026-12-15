@@ -531,9 +531,44 @@ final class TelaRaggiX: UIView {
 
 // MARK: - La vista: ARKit + SceneKit (sopra la fotocamera degli Occhi, che intanto è spenta: la fotocamera la usa ARKit)
 
+/// 15.0 (23): come `SceneKitConMisura` di Vitals (14.0 (43)): la scena si mette e la sessione AR parte solo quando la vista ha
+/// larghezza, altezza e finestra vere (SwiftUI la crea con misura zero; una scena partita subito poteva restare rosa). Dietro
+/// (MARK XI) non si ridisegna più: la sessione è ferma e l'ultima immagine resta, senza lavoro per la scheda grafica.
+final class ARSCNViewConMisura: ARSCNView {
+    var scenaDaMettere: SCNScene?
+    /// Chiamata una volta sola, appena la vista ha la sua misura e la sua scena: lì parte la sessione AR.
+    var pronta: (() -> Void)?
+    var vuoleGirare = true { didSet { if vuoleGirare != oldValue { aggiorna() } } }
+    private var messa = false
+    private var suonava = false
+
+    override func layoutSubviews() {
+        super.layoutSubviews()
+        aggiorna()
+    }
+    override func didMoveToWindow() {
+        super.didMoveToWindow()
+        aggiorna()
+    }
+    private func aggiorna() {
+        if !messa, bounds.width > 1, bounds.height > 1, window != nil, let s = scenaDaMettere {
+            scene = s
+            messa = true
+            let p = pronta
+            pronta = nil
+            p?()
+        }
+        let si = messa && vuoleGirare
+        if rendersContinuously != si { rendersContinuously = si }
+        if !si, messa, isPlaying { suonava = true; isPlaying = false } else if si, suonava { suonava = false; isPlaying = true }
+    }
+}
+
 struct VistaRaggiX: UIViewRepresentable {
-    /// Il modo cambia dagli Occhi (che osservano lo stato e ridisegnano questa vista); le scelte del pannello si osservano qui.
+    /// Lo stato (le righe) e il modo, passato come valore: un modo nuovo arriva sempre qui (updateUIView), non solo se gli Occhi
+    /// ridisegnano la vista. Le scelte del pannello si osservano qui.
     let stato: StatoRaggiX
+    let modo: ModoRaggiX
     @ObservedObject var dati: DatiPannelloRaggiX
     /// La fascia libera per i nomi (in coordinate dello schermo): sotto la testata, sopra il pannello.
     var cima: CGFloat
@@ -544,14 +579,12 @@ struct VistaRaggiX: UIViewRepresentable {
     func makeUIView(context: Context) -> UIView {
         let c = UIView(frame: .zero)
         c.backgroundColor = .black
-        let v = ARSCNView(frame: .zero)
+        let v = ARSCNViewConMisura(frame: .zero)
         v.automaticallyUpdatesLighting = false
-        v.rendersContinuously = true
         v.rendersCameraGrain = false
         v.rendersMotionBlur = false
-        v.antialiasingMode = .multisampling2X                 // come l'Organismo: i raggi sono tanti strati trasparenti
-        v.preferredFramesPerSecond = 60
-        v.scene = SCNScene()
+        v.antialiasingMode = .multisampling4X                 // i bordi più lisci (il signore, 15 dic: «più lisci possibili»)
+        v.preferredFramesPerSecond = 60                       // la fotocamera di ARKit dà 60 immagini al secondo
         v.translatesAutoresizingMaskIntoConstraints = false
         let t = TelaRaggiX(frame: .zero)
         t.translatesAutoresizingMaskIntoConstraints = false
@@ -563,9 +596,12 @@ struct VistaRaggiX: UIViewRepresentable {
         let r = context.coordinator
         r.vista = v; r.tela = t
         r.inPausa = context.environment.sezioneDietro
+        v.vuoleGirare = !r.inPausa
         v.session.delegate = r
         v.addGestureRecognizer(UIPanGestureRecognizer(target: r, action: #selector(RegistaRaggiX.trascina(_:))))
         r.avvia()
+        v.scenaDaMettere = r.scena
+        v.pronta = { [weak r] in r?.vistaPronta() }
         return c
     }
 
@@ -574,7 +610,7 @@ struct VistaRaggiX: UIViewRepresentable {
         r.tela?.cima = cima
         r.tela?.fondo = fondo
         r.aggiornaScelte(dati.scelte)
-        r.cambiaModo(stato.modo)
+        r.cambiaModo(modo)
         let dietro = context.environment.sezioneDietro                   // MARK XI: dietro la sessione AR si ferma, davanti riprende
         if dietro != r.inPausa { r.pausa(dietro) }
     }
@@ -615,9 +651,12 @@ nonisolated enum VisioneRaggiX {
 /// Il regista degli X-RAY: la sessione AR (viso o corpo), la scena, le maschere, la mano, i nomi.
 final class RegistaRaggiX: NSObject, ARSessionDelegate {
     let stato: StatoRaggiX
-    weak var vista: ARSCNView?
+    weak var vista: ARSCNViewConMisura?
     weak var tela: TelaRaggiX?
     var inPausa = false
+    /// La scena: la vista la prende quando ha la sua misura (ARSCNViewConMisura).
+    let scena = SCNScene()
+    private var vistaMisurata = false
     private var fermato = false
     private var modo: ModoRaggiX?
     private var scelte = ScelteRaggiX()
@@ -644,6 +683,7 @@ final class RegistaRaggiX: NSObject, ARSessionDelegate {
     // il viso, la mano, il corpo
     private var scala: Float = 1                         // la persona rispetto al modello (dagli occhi)
     private var bocca: Float = 0
+    private var boccaAperta = false                      // «MANDIBOLA APERTA» da 0,12 rad, via sotto 0,08: la riga non lampeggia
     private var visoVisto: TimeInterval = 0
     private var corpoVisto: TimeInterval = 0
     private var giunture: [String: SIMD3<Float>] = [:]
@@ -660,8 +700,7 @@ final class RegistaRaggiX: NSObject, ARSessionDelegate {
     // MARK: Avvio, modo, pausa
 
     func avvia() {
-        guard let v = vista else { return }
-        v.scene.rootNode.addChildNode(radice)
+        scena.rootNode.addChildNode(radice)
         radice.addChildNode(testa); testa.addChildNode(misure); radice.addChildNode(mano)
         radice.isHidden = true
         stato.mostra([("xr", "RAGGI X · CARICO L'ANATOMIA")])
@@ -679,7 +718,14 @@ final class RegistaRaggiX: NSObject, ARSessionDelegate {
     func cambiaModo(_ m: ModoRaggiX) {
         guard m != modo, let v = vista, !fermato else { return }
         modo = m
-        if !inPausa { avviaSessione(v, m) }
+        if !inPausa, vistaMisurata { avviaSessione(v, m) }
+    }
+
+    /// La vista ha la sua misura e la sua scena: parte la sessione del modo scelto (se gli Occhi sono davanti).
+    func vistaPronta() {
+        vistaMisurata = true
+        guard let v = vista, let m = modo, !inPausa, !fermato else { return }
+        avviaSessione(v, m)
     }
 
     private func avviaSessione(_ v: ARSCNView, _ m: ModoRaggiX) {
@@ -703,8 +749,9 @@ final class RegistaRaggiX: NSObject, ARSessionDelegate {
     func pausa(_ dietro: Bool) {
         inPausa = dietro
         guard let v = vista, !fermato else { return }
+        v.vuoleGirare = !dietro
         if dietro { v.session.pause(); return }
-        guard let m = modo else { return }
+        guard vistaMisurata, let m = modo else { return }
         // davanti di nuovo: la stessa sessione se il modo è quello; se nel frattempo è cambiato (a voce), quella del modo nuovo
         if let c = v.session.configuration, (m == .selfie ? c is ARFaceTrackingConfiguration : c is ARBodyTrackingConfiguration) {
             v.session.run(c, options: [])
@@ -1205,7 +1252,8 @@ final class RegistaRaggiX: NSObject, ARSessionDelegate {
         case .selfie?:
             guard visoVisto > 0, t - visoVisto < 0.4 else { stato.mostra([("xr", "RAGGI X · CERCO IL VISO")]); return }
             var r: [(chiave: String, testo: String)] = [("xr", "RAGGI X · TESTA AGGANCIATA")]
-            if bocca > 0.12 { r.append(("b", "MANDIBOLA APERTA")) }
+            if bocca > 0.12 { boccaAperta = true } else if bocca < 0.08 { boccaAperta = false }
+            if boccaAperta { r.append(("b", "MANDIBOLA APERTA")) }
             if !mano.isHidden { r.append(("m", "MANO AGGANCIATA")) }
             stato.mostra(r)
         case .corpo?:

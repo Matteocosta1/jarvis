@@ -4320,3 +4320,22 @@ era sicuro:
 - **Controllo:** commit 03c6b43, Compila verde al secondo tentativo (run 49582953346: al primo GitHub non ha trovato un Mac libero,
   nessun codice compilato), 0 errori e 0 warning, 122 prove della voce, 148 prove del mockup. Minuti: 0 (repository pubblico).
   Mockup ripubblicato (versione 1797350278-90c3). Cervello non toccato (resta v344).
+
+## 15 dic 2026, sera · 15.0 (23) · secondo giro di debug su X-RAY e selfie (il signore, 18:01–18:07: «fai un altro giro di debug… correggi
+## fino a che non sei sicuro»; «vorrei i bordi più lisci possibili»; «non si può mettere a 120?»)
+- **Antialiasing di nuovo 4×** (era 4× nella prima consegna, portato a 2× nel primo giro senza misurarlo): il signore vuole i bordi più
+  lisci possibili. Se sul telefono gli X-RAY perdono fotogrammi, il primo sospetto è questo.
+- **120 Hz: no, e il perché.** Gli X-RAY seguono la fotocamera di ARKit, che dà al massimo 60 immagini al secondo: a 120 ogni immagine
+  si disegnerebbe due volte (nessuna fluidità in più, il doppio di lavoro). Il resto dell'app resta a 120.
+- **Il modo arriva sempre alla vista AR:** `VistaRaggiX` riceve il modo come valore (`modo:`), non lo legge più dallo stato. Prima
+  SELFIE ↔ CORPO dipendeva da SwiftUI che rifacesse la vista anche senza nessun valore cambiato: non garantito.
+- **La vista AR parte solo con la misura vera** (`ARSCNViewConMisura`, come `SceneKitConMisura` di Vitals, 14.0 (43)): la scena si
+  mette e la sessione parte quando la vista ha larghezza, altezza e finestra (SwiftUI la crea con misura zero: a Vitals così restava
+  rosa). **Dietro (MARK XI) non si ridisegna più** (prima `rendersContinuously` la teneva a 60 al secondo anche a sessione ferma).
+- **«Spegni i raggi X» con gli Occhi dietro un'altra sezione:** la fotocamera degli Occhi non si riaccende più dietro le quinte;
+  si riaccende quando gli Occhi tornano davanti (`dietroOra`), subito (senza i 250 ms dati ad ARKit per lasciarla).
+- Prove del mockup: 149 (una nuova: «già spenti» con gli Occhi aperti), tutte verdi.
+- **«MANDIBOLA APERTA» non lampeggia più:** compare oltre 0,12 rad di mandibola e sparisce sotto 0,08 (prima un solo valore: con la
+  bocca a metà la riga si accendeva e spegneva, e ogni volta si ridisegnavano gli Occhi).
+- **«Spegni i raggi X» con gli Occhi aperti e i raggi X già spenti** diceva «Raggi X spenti, Sir.»: ora «I raggi X sono già spenti,
+  Sir.», come a Occhi chiusi. Anche nel mockup, con la sua prova.

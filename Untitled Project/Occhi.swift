@@ -190,6 +190,9 @@ struct Occhi: View {
     @State private var raggiXVista = false
     @State private var genRaggiX = 0
     @State private var pannelloRaggiX: CGRect = .zero
+    /// MARK XI: gli Occhi sono dietro un'altra sezione (la fotocamera è ferma). Spenti lì i raggi X, la fotocamera si riaccende
+    /// solo quando tornano davanti.
+    @State private var dietroOra = false
     /// Gli Occhi manuali (non la Cucina, non l'automatico, non il giro): qui c'è il riconoscimento del mockup 23.
     private var manualeStark: Bool { !automatico && !video && !cucina }
     /// X-RAY c'è dove ARKit segue il viso o il corpo (non sul Mac): solo negli Occhi manuali.
@@ -220,7 +223,7 @@ struct Occhi: View {
                 .animation(.easeOut(duration: 0.4), value: agganciato && !cambiando)
             if raggiXVista {
                 // 15.0 (23) · X-RAY: la ripresa di ARKit coi raggi X; i nomi stanno fra la testata e il pannello
-                VistaRaggiX(stato: raggi, dati: raggi.pannello, cima: (riservati["testa"]?.maxY ?? 90) + 6,
+                VistaRaggiX(stato: raggi, modo: raggi.modo, dati: raggi.pannello, cima: (riservati["testa"]?.maxY ?? 90) + 6,
                             fondo: (pannelloRaggiX.height > 0 ? pannelloRaggiX.minY : stark.schermo.height * 0.9) - 6)
                     .ignoresSafeArea()
             }
@@ -543,8 +546,9 @@ struct Occhi: View {
         .animation(.easeOut(duration: 0.3), value: cielo.foglio)
         .onChange(of: zoom) { aggiornaCampo() }
         // MARK XI: dietro la fotocamera si ferma (l'ultima immagine resta), davanti riparte col suo suono
-        .pausaDietro(ferma: { motore.ferma(); fonte = nil },                    // 4 nov: anche la pagina della fonte (iOS) si chiude
+        .pausaDietro(ferma: { dietroOra = true; motore.ferma(); fonte = nil },  // 4 nov: anche la pagina della fonte (iOS) si chiude
                      riprendi: {
+                         dietroOra = false
                          // 15.0 (23): con i raggi X la fotocamera è di ARKit (la sua sessione riprende da sé, VistaRaggiX)
                          if !raggiX { motore.avvia(posizione: davanti ? .front : .back) { _ in } }
                          Suoni.aperturaCamera()
@@ -727,10 +731,18 @@ struct Occhi: View {
         cambiando = true
         raggiXVista = false
         withAnimation(.easeOut(duration: 0.22)) { raggiX = false }
+        // MARK XI: spenti con gli Occhi dietro (a voce), la fotocamera non si riaccende dietro le quinte: aspetta che tornino davanti
+        var aspettato = false
+        while dietroOra {
+            aspettato = true
+            try? await Task.sleep(for: .milliseconds(200))
+            guard genRaggiX == mio, !chiuso else { return false }
+        }
         let mo = motore
         let posizione: AVCaptureDevice.Position = davanti ? .front : .back
         var ok = false
-        for attesa in [250, 400, 700] {
+        // ARKit lascia la fotocamera in un attimo; tornati da dietro l'ha lasciata da tempo: si riaccende subito
+        for attesa in [aspettato ? 0 : 250, 400, 700] {
             try? await Task.sleep(for: .milliseconds(attesa))
             guard genRaggiX == mio, !chiuso else { return false }
             ok = await withCheckedContinuation { (c: CheckedContinuation<Bool, Never>) in mo.avvia(posizione: posizione) { c.resume(returning: $0) } }
@@ -1199,6 +1211,7 @@ struct Occhi: View {
                 OcchiAperti.raggiX = { p in                // 15.0 (23) · X-RAY: «Jarvis, X-ray», «X-ray del corpo», «spegni i raggi X»
                     guard agganciato, !chiuso, raggiDisponibili else { return nil }
                     if p == "OFF" {
+                        guard raggiX else { return "I raggi X sono già spenti, Sir." }     // come a Occhi chiusi (e il mockup)
                         Task { await spegniRaggiX() }
                         return "Raggi X spenti, Sir."
                     }
