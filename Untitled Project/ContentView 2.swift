@@ -1825,7 +1825,7 @@ struct ContentView: View {
             BrowserPrivato()
         case .occhi:
             if let o = v.occhiata {
-                Occhi(automatico: o.automatico, video: o.video, cucina: o.cucina, zoomIniziale: o.zoom,
+                Occhi(automatico: o.automatico, video: o.video, cucina: o.cucina, zoomIniziale: o.zoom, frontaleIniziale: o.frontale,
                       oloIniziale: o.olo, etiIniziale: o.eti, agganciaIniziale: o.aggancia, mandaIniziale: o.manda, aereoIniziale: o.aereo,
                       recSecondi: o.rec) { dati in jarvis.occhiChiusi(dati) }
                     .aperturaHUD(o.cucina ? "Cucina" : "Occhi", icona: o.cucina ? "fork.knife" : "eye", conX: true, soloSfuma: true)      // 26 ott notte: il caricamento come le altre schede

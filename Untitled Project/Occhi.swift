@@ -65,6 +65,9 @@ struct Occhiata: Identifiable {
     /// 14.0 (18), 6 dic (il signore: «guarda che film sto guardando, fai un video così capisci… il rec da 10 secondi con comando
     /// vocale»): gli Occhi registrano un video vero di questi secondi, con l'audio, e si fermano da soli («stop» lo ferma prima).
     var rec: Double? = nil
+    /// 15.0 (23), 15 dic (il signore: «quando gli dico guardami o fai un selfie… apre la telecamera frontale», issue 47): aperti da
+    /// JARVIS già sulla fotocamera frontale.
+    var frontale = false
 }
 
 struct Occhi: View {
@@ -74,6 +77,8 @@ struct Occhi: View {
     var cucina = false
     /// Lo zoom di partenza (lo sceglie JARVIS dalla richiesta a voce).
     var zoomIniziale: CGFloat = 1
+    /// 15.0 (23) (issue 47): si aprono già sulla fotocamera frontale (selfie), come dopo il tasto «Selfie».
+    var frontaleIniziale = false
     /// Build 23: aperti a voce con «scansione olografica», «mostra le etichette», «aggancia il bersaglio».
     var oloIniziale = false
     var etiIniziale = false
@@ -886,8 +891,11 @@ struct Occhi: View {
             let visore = stark.visore
             motore.fotogramma = { px, frontale, fuoco in visore.analizza(px, frontale: frontale, fuoco: fuoco) }
         }
+        // 15.0 (23) (issue 47): «guardami», «fai un selfie»: si parte dalla frontale, come dopo il tasto «Selfie» (senza zoom)
+        if frontaleIniziale { davanti = true }
+        let posizione: AVCaptureDevice.Position = frontaleIniziale ? .front : .back
         let pronto = await withCheckedContinuation { (c: CheckedContinuation<Bool, Never>) in
-            motore.avvia { ok in c.resume(returning: ok) }
+            motore.avvia(posizione: posizione) { ok in c.resume(returning: ok) }
         }
         guard pronto else {
             stato = "FOTOCAMERA NON DISPONIBILE"
@@ -927,7 +935,7 @@ struct Occhi: View {
             }
             scatta()
         } else {
-            stato = cucina ? "INQUADRI FRIGO, DISPENSA O PIATTO" : "INQUADRI E SCATTI"
+            stato = cucina ? "INQUADRI FRIGO, DISPENSA O PIATTO" : (davanti ? "SELFIE · LEI E CHI LE STA DIETRO" : "INQUADRI E SCATTI")
             OcchiAperti.scatta = {                     // a voce: «Jarvis, guarda là in fondo»
                 guard agganciato, !scattando, !chiuso, !cambiando else { return false }
                 scatta()

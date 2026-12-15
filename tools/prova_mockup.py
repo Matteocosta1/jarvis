@@ -15,6 +15,9 @@ Controlla:
      bordi; riaperto normale il Meteo torna com'è;
   7. l'avvio olografico (15.0 (21), il signore: «la prima icona… la voglio come le altre»): ogni ologramma resta in alto lo stesso
      tempo (il primo non più 1,1 s contro 0,6) e la percentuale fa il primo tratto alla stessa velocità degli altri.
+  8. il selfie (15.0 (23), issue 47): «Jarvis, guardami» con gli Occhi chiusi dice «Guardo.», li apre sulla frontale (AUTOMATICO,
+     niente zoom), scatta da solo e la foto va in chat come «📷 Guardami» con la risposta; con gli Occhi aperti «fai un selfie» è il
+     tasto Selfie, come l'app (gira la fotocamera, in silenzio).
 Esce con 1 se una prova non passa. Gli errori delle risorse da internet (font di Google) e dei file audio aperti da disco non
 contano: nell'artifact vero ci sono."""
 import asyncio
@@ -300,6 +303,53 @@ AVVIO_OLO = """(async () => {
 })()"""
 
 
+OCCHI_ORA = """(() => { const A = document.querySelector('.allen.occhi'); if (!A || !A.isConnected) return null;
+  return { nome: window.sezione && window.sezione._nome, gira: A.querySelector('[data-oc="gira"]').getAttribute('aria-label'),
+           zoom: getComputedStyle(A.querySelector('.oc-zoom')).visibility, modo: A.querySelector('.se-testa small')?.textContent || '' }; })()"""
+
+
+async def selfie(pw):
+    b, pg, errori = await pagina(pw, 375, 667)
+    await pg.evaluate("window.__detti = []; { const o = parlaMock; parlaMock = (t, ms) => { window.__detti.push(t); return o(t, ms); }; } 0")       # 0: se l'ultimo valore è una funzione, Playwright la chiama
+    await pg.evaluate("voce22('Jarvis, guardami', 'Occhi', 'SELFIE')")
+    try:
+        await pg.wait_for_function("document.querySelector('.allen.occhi .se-testa small')?.textContent === 'AUTOMATICO'", timeout=8000)
+    except Exception:
+        pass
+    s = await pg.evaluate(OCCHI_ORA)
+    detti = await pg.evaluate("window.__detti")
+    prova(bool(s) and s["nome"] == "Occhi" and s["gira"] == "Fotocamera posteriore" and s["zoom"] == "hidden" and s["modo"] == "AUTOMATICO"
+          and detti == ["Guardo."], f"selfie: «guardami» dice «Guardo.» e apre gli Occhi sulla frontale, AUTOMATICO, senza zoom {s} {detti}")
+    ultimi = """(() => { const m = [...scorri.children].slice(-2).map((d) => [d.className, d.querySelector('.txt')?.textContent || '']);
+      return m; })()"""
+    try:
+        await pg.wait_for_function("""(() => { const m = [...scorri.children].slice(-2);
+          return m.length === 2 && m[0].querySelector('.txt')?.textContent === '📷 Guardami' && m[1].classList.contains('jarvis'); })()""", timeout=45000)
+    except Exception:
+        pass
+    m = await pg.evaluate(ultimi)
+    chiusi = await pg.evaluate(OCCHI_ORA)
+    prova(len(m) == 2 and m[0][1] == "📷 Guardami" and "jarvis" in m[1][0] and chiusi is None,
+          f"selfie: scatta da solo, gli Occhi si chiudono, in chat «📷 Guardami» e la risposta {m}")
+    await pg.wait_for_timeout(3500)
+    await pg.evaluate("apriSezione('Occhi')")
+    await pg.wait_for_timeout(1800)
+    prima = (await pg.evaluate(OCCHI_ORA) or {}).get("gira")
+    n = len(await pg.evaluate("window.__detti"))
+    await pg.evaluate("voce22('Jarvis, fai un selfie', 'Occhi', 'SELFIE')")
+    await pg.wait_for_timeout(2500)
+    dopo = await pg.evaluate(OCCHI_ORA)
+    await pg.evaluate("voce22('Jarvis, fai un selfie', 'Occhi', 'SELFIE')")
+    await pg.wait_for_timeout(2500)
+    ancora = await pg.evaluate(OCCHI_ORA)
+    detti = (await pg.evaluate("window.__detti"))[n:]
+    prova(prima == "Selfie" and bool(dopo) and dopo["gira"] == "Fotocamera posteriore" and dopo["zoom"] == "hidden" and dopo["modo"] == "MANUALE"
+          and bool(ancora) and ancora["gira"] == "Selfie" and not detti,
+          f"selfie: con gli Occhi aperti «fai un selfie» gira la fotocamera in silenzio, come il tasto ({prima} → {dopo and dopo['gira']} → {ancora and ancora['gira']}, detto {detti})")
+    prova(not errori, f"selfie: nessun errore della pagina {errori[:2]}")
+    await b.close()
+
+
 async def avvio_olo(pw):
     b, pg, errori = await pagina(pw, 375, 667)
     r = await pg.evaluate(AVVIO_OLO)
@@ -314,7 +364,7 @@ async def avvio_olo(pw):
 
 async def main():
     async with async_playwright() as pw:
-        await asyncio.gather(sezioni(pw), workshop(pw), tab(pw), elimina(pw), errori_jarvis(pw))
+        await asyncio.gather(sezioni(pw), workshop(pw), tab(pw), elimina(pw), errori_jarvis(pw), selfie(pw))
         await avvio_olo(pw)                 # da sola: misura tempi veri, con gli altri browser insieme sballano (2 processori)
     sbagliate = esiti.count(False)
     print(f"\n{len(esiti) - sbagliate} prove su {len(esiti)} superate." if sbagliate else f"\nTutte le {len(esiti)} prove del mockup superate.")

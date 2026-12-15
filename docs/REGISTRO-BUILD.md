@@ -4216,3 +4216,21 @@ Sul telefono alle 15:49 c'era la 15.0 (18) (l'estensione JarvisVoce si presenta 
   prova deve avere una sola riscrittura ≥40.000 token. Se una domanda di prova usasse lo strumento del sonno, la prova si ferma
   e il cervello resta quello di prima: si torna alla lista di prima. Regola «niente prove generali a tentativi» in CLAUDE.md:
   proposta, in attesa del suo sì.
+
+## 15 dic 2026 · 15.0 (23) · il selfie (issue 47)
+Il signore: «si possa fare la foto frontale e lui apre la telecamera frontale quando gli dico: "Guardami" o "Fai un selfie"»; poi
+«partiamo dal selfie». Solo il selfie: la correzione della misura dopo il background non è approvata e non c'è.
+- **App:** lo strumento `guarda` ha `frontale`. Strumenti 2: `guarda(frontale:)`, `apriOcchi` con quattro valori,
+  `apriOcchiManuali(Bool)`. Jarvis 2: `apriOcchi(…, frontale:)`, `guardaManuale(…, frontale:)`. Occhi: `Occhiata.frontale`,
+  `Occhi.frontaleIniziale`; `prepara()` parte con `.front` e `davanti = true` (zoom nascosto come dopo il tasto Selfie); aperti a
+  mano la scritta è «SELFIE · LEI E CHI LE STA DIETRO». Con la frontale niente giro né video da 10 s (restano della fotocamera
+  dietro); la nota al cervello dice che la foto è della frontale.
+- **Con gli Occhi già aperti** «guardami», «fai un selfie» restano come prima: il tasto Selfie a voce (`.occhiGira`, gira la
+  fotocamera). **Orologio:** niente, non ha la fotocamera.
+- **Cervello (index.ts, NON pubblicato):** `guarda` dice «posteriore (con frontale: true quella davanti, il selfie)» e ha la
+  proprietà `frontale` («guardami», «guardami in faccia», «fai un selfie», «fammi un selfie»; «guardami il meteo», «guardami se ha
+  risposto» = «controlla per me»). Senza la pubblicazione la 23 apre la fotocamera dietro come la 22. Pubblicazione solo col suo
+  via: stima ~0,80 $ (prova generale ~0,50 + prima frase dal telefono ~0,29; +0,29 se usa anche il Mac).
+- **Mockup:** «Jarvis, guardami», «Jarvis, fai un selfie». Occhi chiusi: «Guardo.», frontale, AUTOMATICO, scatto da solo, in chat
+  «📷 Guardami» con la risposta. Occhi aperti: il tasto Selfie, in silenzio. Prova 8 in `tools/prova_mockup.py`: 138 su 138.
+- **Build 23** su app, orologio, complicazione, JarvisIsola, JarvisVoce (10 righe).

@@ -67,13 +67,15 @@ final class Strumenti {
     /// «Jarvis, cancella la conversazione»: la chat si pulisce appena JARVIS ha finito di rispondere.
     var pulireChat = false
     /// Gli occhi di JARVIS: apre la fotocamera (automatica o manuale; foto o giro) e restituisce le foto, vuoto se chiusa.
-    var apriOcchi: ((Bool, Bool, Double) async -> [Data])?
+    /// 15.0 (23) (issue 47): l'ultimo è `frontale` (selfie).
+    var apriOcchi: ((Bool, Bool, Double, Bool) async -> [Data])?
     /// 14.0 (18): il video vero di 10 secondi per «guarda» con registra (la imposta Jarvis): fotogrammi e parlato, nil se non c'è.
     var registraOcchi: ((Double) async -> VideoBreve.Letto?)?
     /// La frase che il signore ha detto mentre la fotocamera era aperta (lo scatto è partito a voce).
     var domandaOcchi: (() -> String?)?
     /// 13.9 (20) · issue 23: «apri gli occhi» senza una domanda: gli Occhi si aprono a mano e aspettano «scatta» (la imposta Jarvis).
-    var apriOcchiManuali: (() -> Void)?
+    /// 15.0 (23) (issue 47): con `true` si aprono sulla fotocamera frontale.
+    var apriOcchiManuali: ((Bool) -> Void)?
     /// Le foto scattate da «guarda» (una, o i fotogrammi del giro): Jarvis le allega al risultato, così il cervello le vede.
     private var fotoOcchi: [Data] = []
     /// «Jarvis, traduci in spagnolo»: la lingua dell'interprete da aprire appena JARVIS ha finito di parlare.
@@ -155,7 +157,7 @@ final class Strumenti {
                 pulireChat = true
                 return (json(["ok": true, "nota": "la chat sullo schermo si pulisce appena hai finito di rispondere; memoria e note restano"]), false)
             case "guarda": return await guarda(video: (i["video"] as? Bool) ?? false, zoom: (i["zoom"] as? NSNumber)?.doubleValue ?? 1,
-                                               registra: (i["registra"] as? Bool) ?? false)
+                                               registra: (i["registra"] as? Bool) ?? false, frontale: (i["frontale"] as? Bool) ?? false)
             case "interprete_avvia":
                 guard let l = Lingua.trova(i["lingua"] as? String ?? "") else {
                     return (json(["errore": "lingua non disponibile; scegli tra: \(Lingua.tutte.map(\.codice).joined(separator: ", "))"]), true)
@@ -478,10 +480,13 @@ final class Strumenti {
 
     // MARK: Occhi (fotocamera)
 
-    private func guarda(video: Bool, zoom: Double = 1, registra: Bool = false) async -> (String, Bool) {
+    private func guarda(video: Bool, zoom: Double = 1, registra: Bool = false, frontale: Bool = false) async -> (String, Bool) {
         guard let apri = apriOcchi else { return (json(["errore": "fotocamera non disponibile"]), true) }
+        // 15.0 (23), 15 dic (issue 47, il signore: «guardami», «fai un selfie»): il selfie è una foto della fotocamera frontale;
+        // il giro e il video da 10 secondi restano della fotocamera dietro
+        let video = video && !frontale
         // 14.0 (18), 6 dic (il signore: «guarda che film sto guardando, fai un video così capisci»): il video vero di 10 secondi
-        if registra, let rec = registraOcchi {
+        if registra, !frontale, let rec = registraOcchi {
             guard let letto = await rec(min(max(zoom, 0.5), 15)) else {
                 return (json(["visto": false, "nota": "nessun video: il signore ha chiuso gli Occhi o la registrazione non è riuscita"]), false)
             }
@@ -494,11 +499,11 @@ final class Strumenti {
         // foto parte quando dice «scatta». «Cosa sto guardando?», «guarda là» e il giro scattano da soli come sempre.
         if !video, let apriMano = apriOcchiManuali, let f = Regia.condivisa.ultimaFrase?(), Date().timeIntervalSince(f.quando) < 60,
            Strumenti.soloApriOcchi(f.testo) {
-            apriMano()
+            apriMano(frontale)
             return (json(["aperto": true, "visto": false,
                           "nota": "gli Occhi sono aperti e aspettano la foto. Adesso non c'è nessuna foto. Rispondi esattamente «Sistemi ottici attivi.» e nient'altro: niente spiegazioni su come si scatta, niente domande"]), false)
         }
-        let foto = await apri(true, video, min(max(zoom, 0.5), 15))
+        let foto = await apri(true, video, min(max(zoom, 0.5), 15), frontale)
         guard !foto.isEmpty else {
             return (json(["visto": false, "nota": "il signore ha chiuso la fotocamera o non ha dato il permesso: nessuna foto"]), false)
         }
@@ -510,6 +515,10 @@ final class Strumenti {
         if foto.count > 1 {
             return (json(["visto": true, "fotogrammi": foto.count,
                           "nota": "qui sono allegati \(foto.count) fotogrammi in ordine di tempo, presi durante un giro di 5 secondi mentre il signore muoveva il telefono: è una sola scena, mettili insieme e rispondi"]), false)
+        }
+        if frontale {
+            return (json(["visto": true, "frontale": true,
+                          "nota": "la foto appena scattata dalla fotocamera frontale (selfie) è allegata qui: c'è il signore, e chi gli sta dietro. Guardala e rispondi al signore"]), false)
         }
         return (json(["visto": true, "nota": "la foto appena scattata dalla fotocamera posteriore è allegata qui: guardala e rispondi al signore"]), false)
     }

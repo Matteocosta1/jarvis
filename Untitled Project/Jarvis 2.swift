@@ -570,9 +570,9 @@ final class Jarvis: NSObject, ObservableObject {
         IsolaJarvis.fineDialogo = { [weak self] in self?.fineDialogoFuori() }   // 12 nov: «Fine» sull'isola VOCE
         IsolaJarvis.attesaScaduta = { [weak self] forza in self?.attesaScadutaIsola(forza: forza) ?? true }   // 13.9 (22): 30 s in attesa, l'isola va via
         richiamo.inRisposta = { [weak self] in self?.fase == .elaboro && self?.idTurno != nil }   // idea C: una risposta in preparazione
-        strumenti.apriOcchi = { [weak self] automatico, video, zoom in
+        strumenti.apriOcchi = { [weak self] automatico, video, zoom, frontale in
             guard let self else { return [] }
-            return await self.apriOcchi(automatico: automatico, video: video, zoom: CGFloat(zoom))
+            return await self.apriOcchi(automatico: automatico, video: video, zoom: CGFloat(zoom), frontale: frontale)
         }
         strumenti.registraOcchi = { [weak self] zoom in                                       // 14.0 (18): «guarda» con registra
             guard let self else { return nil }
@@ -580,7 +580,7 @@ final class Jarvis: NSObject, ObservableObject {
         }
         strumenti.apriPagina = { [weak self] url in self?.pagina = PaginaWeb(url: url) }
         strumenti.domandaOcchi = { [weak self] in self?.prendiDomandaOcchi() }
-        strumenti.apriOcchiManuali = { [weak self] in self?.guardaManuale(aVoce: true) }   // 13.9 (20–22): «apri gli occhi» → a mano, le foto si scelgono
+        strumenti.apriOcchiManuali = { [weak self] frontale in self?.guardaManuale(aVoce: true, frontale: frontale) }   // 13.9 (20–22): «apri gli occhi» → a mano, le foto si scelgono
         // 13.9 (22) (il signore, 28 nov 06:54: «faccio tre foto, ne scelgo due, una la scarto: le due vanno a JARVIS e lui me le legge»):
         // negli Occhi manuali (che restano aperti) ogni scatto diventa una FOTO da scegliere, e a JARVIS non va subito. Le foto non
         // scartate partono tutte insieme, in un solo messaggio (in chat la loro pila): quando in FOTO sono state scelte tutte, quando gli
@@ -1964,7 +1964,9 @@ final class Jarvis: NSObject, ObservableObject {
     // MARK: Occhi
 
     /// Apre la fotocamera e aspetta le foto: una, o i 4 fotogrammi del giro (vuoto se il signore chiude).
-    func apriOcchi(automatico: Bool, video: Bool = false, cucina: Bool = false, zoom: CGFloat = 1, iniziale: ComandoOcchi? = nil, aVoce: Bool = false) async -> [Data] {
+    /// `frontale` (15.0 (23), issue 47): si aprono già sulla fotocamera frontale («guardami», «fai un selfie»).
+    func apriOcchi(automatico: Bool, video: Bool = false, cucina: Bool = false, zoom: CGFloat = 1, iniziale: ComandoOcchi? = nil, aVoce: Bool = false,
+                   frontale: Bool = false) async -> [Data] {
         // LiDAR sta scansionando: la foto viene dalla sua fotocamera, senza aprire Occhi né fermare la scansione
         if let scatta = OcchiLidar.scatta { return scatta().map { [$0] } ?? [] }   // niente fotogramma: nessuna foto, ma la scansione resta
         if soccorsoAperto { return [] }               // il Tocco d'aiuto di Bea è aperto: non si copre mai
@@ -1976,6 +1978,7 @@ final class Jarvis: NSObject, ObservableObject {
             attesaOcchi = c
             var o = Occhiata(automatico: automatico, video: video, cucina: cucina, zoom: zoom)
             o.aVoce = aVoce                    // 13.9 (22): aperti a voce, le foto si scelgono e partono insieme
+            o.frontale = frontale              // 15.0 (23) (issue 47): già sul selfie
             switch iniziale {                  // build 23: aperti a voce, acceso solo quello che chiede
             case .etichette(true)?: o.eti = true
             case .ologramma(true)?: o.olo = true
@@ -2120,9 +2123,9 @@ final class Jarvis: NSObject, ObservableObject {
 
     /// Icona 👁️: mirino con il tasto, poi JARVIS guarda la foto (comodo per le copertine).
     /// `iniziale`: aperti a voce con un comando degli Occhi (build 23).
-    func guardaManuale(iniziale: ComandoOcchi? = nil, aVoce: Bool = false) {
+    func guardaManuale(iniziale: ComandoOcchi? = nil, aVoce: Bool = false, frontale: Bool = false) {
         Task {
-            let dati = await apriOcchi(automatico: false, iniziale: iniziale, aVoce: aVoce)
+            let dati = await apriOcchi(automatico: false, iniziale: iniziale, aVoce: aVoce, frontale: frontale)
             let detta = prendiDomandaOcchi()
             // 13.9 (22): gli Occhi si sono chiusi: le FOTO non scartate e non ancora mandate partono adesso, tutte insieme, e quelle non
             // scartate vanno nell'Archivio (con la frase di JARVIS, appena ha risposto)
