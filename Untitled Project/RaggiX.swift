@@ -767,6 +767,7 @@ final class RegistaRaggiX: NSObject, ARSessionDelegate {
     private var giuntureSelfie: [String: SIMD3<Float>] = [:]
     private var corpoSelfieVisto: TimeInterval = 0
     private var corpoInteroSelfie = false
+    private var scambiaSelfie = false                     // i lati di Vision scambiati (si cambia solo con le spalle ben separate)
     private var ultimaFaccia: SIMD3<Float>?
     private var conta = 0
     private var vistaImmagine = CGAffineTransform.identity   // dall'immagine grezza (normalizzata) allo schermo (normalizzato)
@@ -809,7 +810,7 @@ final class RegistaRaggiX: NSObject, ARSessionDelegate {
     private func avviaSessione(_ v: ARSCNView, _ m: ModoRaggiX) {
         visoVisto = 0; corpoVisto = 0; giunture = [:]; puntiMano = [:]; lente = nil; manoVista = 0
         misuraDa = 0; misureFatte = 0
-        bersagliSelfie = [:]; giuntureSelfie = [:]; corpoSelfieVisto = 0; corpoInteroSelfie = false; ultimaFaccia = nil
+        bersagliSelfie = [:]; giuntureSelfie = [:]; corpoSelfieVisto = 0; corpoInteroSelfie = false; scambiaSelfie = false; ultimaFaccia = nil
         radice.isHidden = true
         switch m {
         case .selfie:
@@ -1176,7 +1177,11 @@ final class RegistaRaggiX: NSObject, ARSessionDelegate {
         let rLat = (r("anca_sx") - r("anca_dx")) + (r("spalla_sx") - r("spalla_dx"))
         guard let rB = cornice(r("bacino"), r("collo"), laterale: rLat, verso: 1),
               let vB = cornice(bac, Pc, laterale: nil, avanti: camera - bac, verso: 1) else { return false }
-        let scambia = simd_dot(sS - sD, vB.x) < 0
+        // di profilo le spalle quasi si sovrappongono: lì il segno balla e braccia e gambe salterebbero di lato; si decide solo
+        // quando sono separate almeno 4 cm (di fronte sono circa 35)
+        let lati = simd_dot(sS - sD, vB.x)
+        if abs(lati) > 0.04 { scambiaSelfie = lati < 0 }
+        let scambia = scambiaSelfie
         func g(_ k: String) -> SIMD3<Float>? {
             guard scambia else { return seguiti[k] }
             if k.hasSuffix("_sx") { return seguiti[String(k.dropLast(3)) + "_dx"] }
@@ -1483,7 +1488,11 @@ struct PannelloRaggiX: View {
                 .accessibilityLabel(stato.modo == .corpo ? "Passa al selfie: la fotocamera davanti" : "Passa alla fotocamera posteriore: il corpo intero")
                 HStack(spacing: 4) {
                     ForEach(SchedaRaggiX.allCases, id: \.self) { k in
-                        Button { Suoni.tocco(); dati.scheda = k; dati.aperto = true } label: {
+                        Button {
+                            Suoni.tocco()
+                            dati.scheda = k
+                            if !dati.aperto { withAnimation(.easeOut(duration: 0.22)) { dati.aperto = true } }   // come ▴
+                        } label: {
                             Text(titolo(k)).font(.system(size: 8.5, weight: .bold, design: .monospaced)).tracking(0.8)
                                 .lineLimit(1).minimumScaleFactor(0.8)
                                 .foregroundStyle(dati.scheda == k ? Color.fondo : Color.ciano.opacity(0.75))
