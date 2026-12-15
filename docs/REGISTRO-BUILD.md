@@ -4357,3 +4357,18 @@ era sicuro:
 - **Controllo:** commit b21674e, Compila verde (run 49643004932), 0 errori e 0 warning, 122 prove della voce. Minuti: 0 (repository
   pubblico). jarvis-fotogrammi v3 pubblicata (prova di accensione superata) e provata dal database: una riga
   `xray-selfie-disegno` con build «prova di Claude» salvata (200). Cervello non toccato (resta v344).
+
+## 15 dic 2026, notte · X-RAY pezzi 2 e 3, preparati (il signore, 22:20: «prepara tutto con la massima competenza»)
+Sul ramo di prova `claude/xray-2-3`: `claude/build-23` resta sulla 15.0 (24) (pezzo 1) finché il signore non l'ha caricata e provata.
+- **Pezzo 2 · si vede tutto:** il pannello degli X-RAY parte chiuso a ogni accensione (resta la riga SELFIE/CORPO e le schede);
+  una scheda toccata lo apre (l'app lo faceva già, il mockup ora uguale).
+- **Pezzo 3 · la persona intera anche col SELFIE:** da vicino come prima (testa e spalle, la mano); da lontano (telefono
+  appoggiato, il viso entro 3 metri) Vision trova il corpo (`VNDetectHumanBodyPoseRequest`, 14 punti) e busto, braccia e gambe
+  vanno sui suoi punti, portati alla distanza del viso (con la frontale ARKit non segue il corpo: limite di Apple). Il busto va
+  dal bacino al collo della testa (attaccati) ed è rivolto alla fotocamera; i lati si decidono dal busto (l'immagine del selfie è
+  a specchio). Vision: il corpo 15 volte al secondo quando la persona intera è agganciata, 7,5 quando no; la mano solo da
+  vicino. Riga «CORPO AGGANCIATO» sotto «TESTA AGGANCIATA»; da lontano i nomi del corpo.
+- Mockup (versione 1797370443-afc8): pannello chiuso; nel SELFIE il soggetto d'esempio ogni 24 s si allontana e si vede intero.
+  Prove del mockup: 152, tre nuove (pannello chiuso, scheda che lo apre, SELFIE vicino/lontano).
+- Testi del pannello e del tasto SELFIE/CORPO aggiornati nell'app e nel mockup («da vicino testa e spalle, da lontano la
+  persona intera»).

@@ -20,7 +20,8 @@ Controlla:
      tasto Selfie, come l'app (gira la fotocamera, in silenzio).
   9. gli X-RAY (proposta del 15 dic): «Jarvis, X-ray» apre gli Occhi sulla frontale coi raggi X e il pannello (STRATI, ASPETTO,
      REALTÀ, MISURE), disegna testa e nomi, niente esce dai bordi; il tasto SELFIE/CORPO e «X-ray del corpo» passano al corpo intero
-     con la fotocamera dietro; «spegni i raggi X» li spegne; da chiusi lo dice e non apre niente.
+     con la fotocamera dietro; «spegni i raggi X» li spegne; da chiusi lo dice e non apre niente. Il pannello parte chiuso (una
+     scheda lo apre); il SELFIE da vicino è testa e spalle, da lontano la persona intera (CORPO AGGANCIATO).
      Questa prova usa un piccolo server (il modello 3D si legge con fetch) e three.js dal file del repository.
 Esce con 1 se una prova non passa. Gli errori delle risorse da internet (font di Google) e dei file audio aperti da disco non
 contano: nell'artifact vero ci sono."""
@@ -395,6 +396,23 @@ async def xray(pw):
           f"X-RAY: «Jarvis, X-ray» apre gli Occhi sulla frontale coi raggi X, il pannello e i nomi {s and {k: v for k, v in s.items() if k != 'info'}} {detti}")
     fuori = await pg.evaluate(FUORI)
     prova(not fuori, f"X-RAY: niente esce dai bordi (pannello, sei icone) {fuori[:2]}")
+    # 15 dic sera (il signore: «parte chiuso»; «agganci la persona e la mostri tutta, con entrambe le fotocamere»): il pannello parte
+    # chiuso e una scheda toccata lo apre; il SELFIE da vicino è testa e spalle, da lontano (dagli 11 ai 22,5 s) la persona intera
+    chiuso = await pg.evaluate("""(() => { const P = document.querySelector('.xr-pannello'); return [P.querySelector('.xr-corpo')?.hidden,
+      P.querySelector('[data-apri]')?.getAttribute('aria-expanded')]; })()""")
+    await pg.evaluate("window.XR_ORA = 6"); await pg.wait_for_timeout(700)
+    vicino = await pg.evaluate(stato)
+    await pg.evaluate("window.XR_ORA = 16"); await pg.wait_for_timeout(700)
+    lontano = await pg.evaluate(stato)
+    fuori = await pg.evaluate(FUORI)
+    await pg.evaluate("delete window.XR_ORA"); await pg.wait_for_timeout(300)
+    prova(chiuso == [True, "false"], f"X-RAY: il pannello parte chiuso (si vede la persona) {chiuso}")
+    prova(bool(vicino) and "TESTA AGGANCIATA" in vicino["info"] and "CORPO AGGANCIATO" not in vicino["info"] and bool(lontano)
+          and "TESTA AGGANCIATA" in lontano["info"] and "CORPO AGGANCIATO" in lontano["info"] and lontano["nomi"] > 50 and not fuori,
+          f"X-RAY SELFIE: da vicino testa e spalle, da lontano la persona intera (CORPO AGGANCIATO, i nomi del corpo) «{vicino and vicino['info']}» «{lontano and lontano['info']}» {fuori[:1]}")
+    aperto = await pg.evaluate("""(async () => { document.querySelector('[data-scheda="strati"]').click(); await new Promise((f) => setTimeout(f, 200));
+      const P = document.querySelector('.xr-pannello'); return [P.querySelector('.xr-corpo')?.hidden, P.querySelector('[data-apri]')?.getAttribute('aria-expanded')]; })()""")
+    prova(aperto == [False, "true"], f"X-RAY: una scheda toccata apre il pannello {aperto}")
     schede = await pg.evaluate("""(async () => { const q = (x) => document.querySelector(x), r = {};
       for (const k of ['strati', 'aspetto', 'realta', 'misure']) { q(`[data-scheda="${k}"]`).click(); await new Promise((f) => setTimeout(f, 150));
         r[k] = [q('[data-preset]') ? 'preset' : '', document.querySelectorAll('.xr-strato').length, document.querySelectorAll('[data-aspetto]').length,

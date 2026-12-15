@@ -702,6 +702,7 @@ struct Occhi: View {
         }
         raggi.modo = m
         raggi.mostra([("xr", "RAGGI X · CARICO L'ANATOMIA")])
+        raggi.pannello.aperto = false              // 15 dic (il signore: «parte chiuso»): si vede la persona intera; una scheda lo apre
         davanti = m == .selfie
         withAnimation(.easeOut(duration: 0.28)) { raggiX = true }
         let mo = motore
