@@ -551,6 +551,12 @@ final class ARSCNViewConMisura: ARSCNView {
         aggiorna()
     }
     private func aggiorna() {
+        // 15.0 (24) (il signore, 15 dic 21:40: «sì», pezzo 1 della fluidità): la vista 3D si disegna a 2× invece che a 3× (il 56% di
+        // pixel in meno da colorare: gli strati trasparenti sono circa 500.000 triangoli); i nomi sono livelli a parte, nitidi.
+        if window != nil {
+            let voluta = min(2, max(1, traitCollection.displayScale))
+            if contentScaleFactor != voluta { contentScaleFactor = voluta }
+        }
         if !messa, bounds.width > 1, bounds.height > 1, window != nil, let s = scenaDaMettere {
             scene = s
             messa = true
@@ -561,6 +567,35 @@ final class ARSCNViewConMisura: ARSCNView {
         let si = messa && vuoleGirare
         if rendersContinuously != si { rendersContinuously = si }
         if !si, messa, isPlaying { suonava = true; isPlaying = false } else if si, suonava { suonava = false; isPlaying = true }
+    }
+}
+
+/// 15.0 (24) · pezzo 1 della fluidità degli X-RAY (il signore, 15 dic 21:40: «sì, 1 → 2 → 3»): prima si misura. Le immagini che la
+/// vista 3D disegna davvero (le conta il filo di SceneKit, non l'app): quante, e il buco più lungo tra due. 60 al secondo = nessuna persa.
+nonisolated final class DisegniRaggiX: NSObject, ARSCNViewDelegate, @unchecked Sendable {
+    private let chiave = NSLock()
+    private var quante = 0
+    private var ultimo: CFTimeInterval = 0
+    private var buco: CFTimeInterval = 0
+
+    func renderer(_ renderer: any SCNSceneRenderer, didRenderScene scene: SCNScene, atTime time: TimeInterval) {
+        let ora = CACurrentMediaTime()
+        chiave.lock()
+        if ultimo > 0 { buco = max(buco, ora - ultimo) }
+        ultimo = ora
+        quante += 1
+        chiave.unlock()
+    }
+
+    /// Quante dall'ultima lettura e il buco più lungo; poi da capo. `daCapo`: anche il buco a cavallo non conta (finestra nuova).
+    func leggi(daCapo: Bool = false) -> (quante: Int, buco: CFTimeInterval) {
+        chiave.lock()
+        defer { chiave.unlock() }
+        let r = (quante: quante, buco: buco)
+        quante = 0
+        buco = 0
+        if daCapo { ultimo = 0 }
+        return r
     }
 }
 
@@ -598,6 +633,7 @@ struct VistaRaggiX: UIViewRepresentable {
         r.inPausa = context.environment.sezioneDietro
         v.vuoleGirare = !r.inPausa
         v.session.delegate = r
+        v.delegate = r.disegni                                // pezzo 1: le immagini disegnate (la misura)
         v.addGestureRecognizer(UIPanGestureRecognizer(target: r, action: #selector(RegistaRaggiX.trascina(_:))))
         r.avvia()
         v.scenaDaMettere = r.scena
@@ -683,6 +719,19 @@ final class RegistaRaggiX: NSObject, ARSessionDelegate {
     // il viso, la mano, il corpo
     private var scala: Float = 1                         // la persona rispetto al modello (dagli occhi)
     private var bocca: Float = 0
+    // 15.0 (24) · la misura (pezzo 1 della fluidità). Ogni 10 s di raggi X davanti, quattro righe in jarvis_fotogrammi, al massimo 6
+    // finestre (un minuto) per ogni sessione: «xray-selfie-…» o «xray-corpo-…»
+    //   -disegno: immagini disegnate dalla vista 3D (attese 60 al secondo), perse, buco più lungo;
+    //   -camera: immagini della fotocamera arrivate all'app (ARKit), perse, buco più lungo;
+    //   -lavoro: il lavoro dell'app per immagine: fotogrammi = lavorate, persi = quelle sopra 8 ms, buco = la più lunga;
+    //   -nomi: la parte del lavoro per ovale, lente, metà e nomi (le proiezioni sullo schermo): persi = sopra 4 ms, buco = la più lunga.
+    // Esempio: 10 s a 60 Hz sono 600 immagini; se la vista ne disegna 540, 60 sono perse.
+    let disegni = DisegniRaggiX()
+    private var misuraDa: CFTimeInterval = 0
+    private var misureFatte = 0
+    private var camN = 0, camPersi = 0, camBuco: TimeInterval = 0, camUltimo: TimeInterval = 0
+    private var lavN = 0, lavLenti = 0, lavMax: CFTimeInterval = 0
+    private var nomN = 0, nomLenti = 0, nomMax: CFTimeInterval = 0
     private var boccaAperta = false                      // «MANDIBOLA APERTA» da 0,12 rad, via sotto 0,08: la riga non lampeggia
     private var visoVisto: TimeInterval = 0
     private var corpoVisto: TimeInterval = 0
@@ -730,6 +779,7 @@ final class RegistaRaggiX: NSObject, ARSessionDelegate {
 
     private func avviaSessione(_ v: ARSCNView, _ m: ModoRaggiX) {
         visoVisto = 0; corpoVisto = 0; giunture = [:]; puntiMano = [:]; lente = nil; manoVista = 0
+        misuraDa = 0; misureFatte = 0
         radice.isHidden = true
         switch m {
         case .selfie:
@@ -750,6 +800,7 @@ final class RegistaRaggiX: NSObject, ARSessionDelegate {
         inPausa = dietro
         guard let v = vista, !fermato else { return }
         v.vuoleGirare = !dietro
+        misuraDa = 0                                          // una finestra a metà non conta
         if dietro { v.session.pause(); return }
         guard vistaMisurata, let m = modo else { return }
         // davanti di nuovo: la stessa sessione se il modo è quello; se nel frattempo è cambiato (a voce), quella del modo nuovo
@@ -923,6 +974,7 @@ final class RegistaRaggiX: NSObject, ARSessionDelegate {
 
     private func fotogramma(_ f: ARFrame) {
         guard pronto, !fermato, let v = vista, let m = modo else { return }
+        let inizio = CACurrentMediaTime()
         let t = f.timestamp
         let visibile: Bool
         switch m {
@@ -930,9 +982,48 @@ final class RegistaRaggiX: NSObject, ARSessionDelegate {
         case .corpo: visibile = corpo(f, t)
         }
         radice.isHidden = !visibile
+        let n0 = CACurrentMediaTime()
         maschere(v, visibile: visibile)
+        let n1 = CACurrentMediaTime()
         scriviRighe(t)
         if m == .selfie, visibile { mandaAVision(f, v) }
+        misura(t, m, lavoro: CACurrentMediaTime() - inizio, nomi: n1 - n0)
+    }
+
+    private func misura(_ t: TimeInterval, _ m: ModoRaggiX, lavoro: CFTimeInterval, nomi: CFTimeInterval) {
+        guard misureFatte < 6, !inPausa else { return }
+        let ora = CACurrentMediaTime()
+        if misuraDa == 0 {                                    // una finestra nuova, tutto da zero
+            misuraDa = ora
+            camN = 0; camPersi = 0; camBuco = 0; camUltimo = 0
+            lavN = 0; lavLenti = 0; lavMax = 0; nomN = 0; nomLenti = 0; nomMax = 0
+            _ = disegni.leggi(daCapo: true)
+        }
+        if camUltimo > 0 {
+            let dt = t - camUltimo
+            let mancati = Int((dt * 60).rounded()) - 1
+            if mancati > 0 { camPersi += mancati }
+            camBuco = max(camBuco, dt)
+        }
+        camUltimo = t
+        camN += 1
+        lavN += 1
+        if lavoro > 0.008 { lavLenti += 1 }
+        lavMax = max(lavMax, lavoro)
+        nomN += 1
+        if nomi > 0.004 { nomLenti += 1 }
+        nomMax = max(nomMax, nomi)
+        let durata = ora - misuraDa
+        guard durata >= 10 else { return }
+        let d = disegni.leggi()
+        let nome = m == .selfie ? "xray-selfie" : "xray-corpo"
+        let f = Fotogrammi.condiviso
+        f.riga(nome + "-disegno", durata: durata, fotogrammi: d.quante, persi: max(0, Int((durata * 60).rounded()) - d.quante), buco: d.buco, hz: 60)
+        f.riga(nome + "-camera", durata: durata, fotogrammi: camN, persi: camPersi, buco: camBuco, hz: 60)
+        f.riga(nome + "-lavoro", durata: durata, fotogrammi: lavN, persi: lavLenti, buco: lavMax, hz: 60)
+        f.riga(nome + "-nomi", durata: durata, fotogrammi: nomN, persi: nomLenti, buco: nomMax, hz: 60)
+        misureFatte += 1
+        misuraDa = 0
     }
 
     // MARK: SELFIE: il viso, la mandibola, il busto, la mano

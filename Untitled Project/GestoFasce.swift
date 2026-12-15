@@ -274,6 +274,15 @@ final class Fotogrammi: NSObject {
         programma()
     }
 
+    /// 15.0 (24) (il signore, 15 dic 21:40: pezzo 1 della fluidità degli X-RAY): una riga già misurata altrove, nella stessa
+    /// spedizione. Gli X-RAY contano da sé, a 60 Hz (la loro vista 3D e la fotocamera di ARKit, non lo schermo a 120).
+    func riga(_ movimento: String, durata: Double, fotogrammi: Int, persi: Int, buco: Double, hz: Int) {
+        righe.append(["movimento": movimento, "durata_ms": Int((durata * 1000).rounded()), "fotogrammi": fotogrammi, "persi": persi,
+                      "buco_max_ms": Int((buco * 1000).rounded()), "hz": hz, "sezioni": 0])
+        if righe.count > 200 { righe.removeFirst(righe.count - 200) }
+        programma()
+    }
+
     /// Le righe partono insieme, 4 secondi dopo l'ultimo movimento (mai durante un gesto).
     private func programma() {
         invio?.cancel()

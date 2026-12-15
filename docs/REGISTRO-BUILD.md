@@ -4341,3 +4341,16 @@ era sicuro:
   Sir.», come a Occhi chiusi. Anche nel mockup, con la sua prova.
 - **Controllo:** commit a98a658, Compila verde (run 49600329219, 20 min), 0 errori e 0 warning, 122 prove della voce. Minuti: 0
   (repository pubblico). Mockup ripubblicato (versione 1797355028-5950). Cervello non toccato (resta v344).
+
+## 15 dic 2026, sera · 15.0 (24) · X-RAY, pezzo 1 della fluidità (il signore, 21:25: «vorrei che X-ray fosse più fluido»; provata la 23
+## sul telefono; 21:40 «Sì, 1 → 2 → 3»: 1 fluidità, 2 si vede tutto col pannello che parte chiuso, 3 frontale con la persona intera)
+- Limite di Apple (verificato sui forum e la documentazione Apple): il corpo ARKit lo segue solo con la posteriore; con la frontale la
+  strada è Vision (pezzo 3). Il viso ARKit lo trova entro 3 metri.
+- **La misura:** ogni 10 s di raggi X davanti (al massimo un minuto per sessione) quattro righe in jarvis_fotogrammi:
+  `xray-selfie-…`/`xray-corpo-…` `disegno` (immagini disegnate dalla vista 3D, contate dal filo di SceneKit; 600 attese in 10 s),
+  `camera` (immagini di ARKit arrivate all'app), `lavoro` (il lavoro dell'app per immagine: persi = sopra 8 ms, buco = il più lungo),
+  `nomi` (la parte per ovale, lente, metà e nomi: persi = sopra 4 ms). La funzione jarvis-fotogrammi le accetta (v3, gratis).
+  Così si vede se manca la scheda grafica (disegno), la fotocamera o il lavoro dell'app.
+- **La vista 3D a 2× invece di 3×** (`ARSCNViewConMisura`): il 56% di pixel in meno da colorare (circa 500.000 triangoli trasparenti);
+  i nomi restano nitidi (livelli a parte), il video della fotocamera quasi uguale (è già meno definito dello schermo); antialiasing 4×.
+- Build 15.0 (24) su iPhone, Watch e complicazione (il signore: «15.0 (24)»). Mockup: niente da cambiare (è la resa sul telefono).
