@@ -4354,3 +4354,6 @@ era sicuro:
 - **La vista 3D a 2× invece di 3×** (`ARSCNViewConMisura`): il 56% di pixel in meno da colorare (circa 500.000 triangoli trasparenti);
   i nomi restano nitidi (livelli a parte), il video della fotocamera quasi uguale (è già meno definito dello schermo); antialiasing 4×.
 - Build 15.0 (24) su iPhone, Watch e complicazione (il signore: «15.0 (24)»). Mockup: niente da cambiare (è la resa sul telefono).
+- **Controllo:** commit b21674e, Compila verde (run 49643004932), 0 errori e 0 warning, 122 prove della voce. Minuti: 0 (repository
+  pubblico). jarvis-fotogrammi v3 pubblicata (prova di accensione superata) e provata dal database: una riga
+  `xray-selfie-disegno` con build «prova di Claude» salvata (200). Cervello non toccato (resta v344).
