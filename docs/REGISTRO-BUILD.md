@@ -4378,3 +4378,8 @@ Sul ramo di prova `claude/xray-2-3`: `claude/build-23` resta sulla 15.0 (24) (pe
   Vision quasi si sovrappongono e il lato poteva cambiare a ogni immagine (braccia e gambe che saltano di lato): ora il lato si
   decide solo con le spalle separate almeno 4 cm e resta fino al prossimo deciso. Una scheda toccata col pannello chiuso lo apre
   con la stessa animazione di ▴ (0,22 s).
+- **Controllo del debug:** commit 09e1c1e, Compila verde (run 49672549223), 0 errori e 0 warning, 122 prove della voce. Minuti: 0.
+
+## 16 dic 2026 · 15.0 (25) · X-RAY pezzi 2 e 3 (il signore, 00:20: «ho visto il mock-up ed è bellissimo. Producilo… portami la build»)
+- `claude/xray-2-3` portato su `claude/build-23` (avanti veloce, stesso codice compilato verde in 09e1c1e) e build a 25 su iPhone,
+  Watch e complicazione. Contiene i pezzi 1 (24), 2 e 3. Mockup approvato: versione 1797370443-afc8.
