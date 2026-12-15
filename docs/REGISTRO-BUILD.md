@@ -4383,3 +4383,7 @@ Sul ramo di prova `claude/xray-2-3`: `claude/build-23` resta sulla 15.0 (24) (pe
 ## 16 dic 2026 · 15.0 (25) · X-RAY pezzi 2 e 3 (il signore, 00:20: «ho visto il mock-up ed è bellissimo. Producilo… portami la build»)
 - `claude/xray-2-3` portato su `claude/build-23` (avanti veloce, stesso codice compilato verde in 09e1c1e) e build a 25 su iPhone,
   Watch e complicazione. Contiene i pezzi 1 (24), 2 e 3. Mockup approvato: versione 1797370443-afc8.
+- **Debug finale della 25** (il signore, 00:38: «sei sicuro? hai fatto il debug fatto bene?»): riletti selfie(), Vision, posa del
+  corpo, misura e vista a 2×; nessun errore nuovo. In più la prova `tools/xray/prova_selfie_intero.py` (gratis, numpy, stesse
+  formule dell'app): una persona finta girata verso la fotocamera in 4 posizioni × 3 misure, con le etichette di Vision giuste o
+  scambiate, torna giunto per giunto con errore 0,01 cm, i lati sempre giusti e il busto rivolto alla fotocamera.
