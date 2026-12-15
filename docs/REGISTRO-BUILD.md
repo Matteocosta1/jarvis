@@ -4234,3 +4234,6 @@ Il signore: «si possa fare la foto frontale e lui apre la telecamera frontale q
 - **Mockup:** «Jarvis, guardami», «Jarvis, fai un selfie». Occhi chiusi: «Guardo.», frontale, AUTOMATICO, scatto da solo, in chat
   «📷 Guardami» con la risposta. Occhi aperti: il tasto Selfie, in silenzio. Prova 8 in `tools/prova_mockup.py`: 138 su 138.
 - **Build 23** su app, orologio, complicazione, JarvisIsola, JarvisVoce (10 righe).
+- **11:23 · Compila verde** (run 49525884979, commit 68e05ac, ~16 min, gratis: repository pubblico, `billable {}`): Prove del
+  dialogo, Prove della voce, Compila, zero warning. Mockup pubblicato (versione 1797333151-52d1). **15.0 (23) pronta** sul ramo
+  `claude/build-23`; il cervello resta il 343 finché il signore non dà il via.
