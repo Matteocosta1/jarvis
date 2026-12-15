@@ -4198,3 +4198,13 @@ Sul telefono alle 15:49 c'era la 15.0 (18) (l'estensione JarvisVoce si presenta 
   147/148, 480/481, 180/181, 308/522. Risposte di 400 caratteri o più (~25 s di voce): 33 su 238 (14%).
 - **Nessuna proposta** (regola del 15 dic): nessuna correzione di cui si sia sicuri che migliori. Resta aperto, solo se lo chiede: a
   quale dispositivo o modo corrisponde la famiglia da 63 strumenti (lettura gratuita dei registri).
+- **02:27 · saldo vero dalla Console: 13,81 $** (segnato in `jarvis_credito`, id 8). Il signore ricarica circa 50 e limita l'uso:
+  per arrivare al rinnovo del 30 servono circa 4 $ al giorno (oggi ~7).
+- **02:30–02:45 · perché la cache si riscrive (il signore: «come lo capiamo»).** La famiglia da 63–66 strumenti è la **prova generale**
+  (jarvis-deploy manda nessuno, 1 o 3 strumenti del dispositivo): dal 7 dic 15 prove, 223 chiamate, 31 riscritture intere, 11,64 $
+  (~0,78 $ a prova). Esempio, cervello 343 (14 dic): 17:36 prova con 64 strumenti → riscrive 74.038; 17:36 prova con 65 → riscrive
+  73.966; 18:25 prima frase vera dal Mac (93) → riscrive 71.746. Le prime frasi dopo un cervello nuovo: 18 (5,50 $; 12 versioni del
+  7–10 dic senza una prova nei registri). Il resto: 11 dopo più di un'ora, 6 due chiamate insieme, 12 senza spiegazione. iPhone (92)
+  e Mac (93, `mac_comando`) hanno cache separate. Una pubblicazione costa ~1 $; la prima frase dopo più di un'ora ~0,29 $ in più
+  (rilettura 0,007 $). **Non proposto:** dare alla prova la stessa lista del telefono (toglierebbe ~2 riscritture su 3 a
+  pubblicazione) perché cambierebbe gli strumenti visti nelle prove e non è sicuro che diano gli stessi esiti.
