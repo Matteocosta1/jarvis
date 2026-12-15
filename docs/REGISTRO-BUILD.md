@@ -4286,3 +4286,15 @@ la build funzionante»; numero: «tutto nella 23»; cervello: «sì, pubblica il
 - **Prove della voce:** `estrai.py` prende anche ComandoOcchi da OcchiStark.swift; ProvaVoce prova 22 frasi degli Occhi e le tre
   risposte.
 - **Orologio:** niente (non ha la fotocamera). **Cervello:** niente per gli X-RAY (tutto sul telefono, 0 $).
+- **16:12 · Compila verde** (run 49568161631, commit bc132b1, ~16 min, gratis: repository pubblico, `billable {}`): Prove del
+  dialogo, Prove della voce (anche le 22 frasi degli Occhi), Compila, **0 errori, 0 warning**. Mockup pubblicato (versione
+  1797346264-eca7, 148 prove su 148). Gli shader degli X-RAY (modificatori di SceneKit) Xcode non li compila: si compilano sul
+  telefono all'accensione. Provati qui con clang su un finto ambiente Metal (sintassi, tipi, numeri tutti `float`): puliti.
+  **15.0 (23) pronta** sul ramo `claude/build-23`.
+- **16:13 · cervello v344** (il signore: «sì, pubblica il cervello»): jarvis-deploy da GitHub, commit bc132b1, impronta 53166a46…,
+  **prova generale superata**. Contiene solo `guarda` con `frontale` (il selfie). Costo della prova: **0,57 $** (18 chiamate,
+  una sola riscrittura intera da 74.594 token, come previsto dalla v38 di jarvis-deploy) + 53 caratteri di voce. La prima frase
+  vera dal telefono riscrive la cache: ~0,29 $ in più. Saldo stimato dai token: 13,81 − 4,48 (oggi dalle 02:27) ≈ **9,3 $**,
+  se non ci sono state ricariche.
+- **Per tornarci** (sempre col suo via): jarvis-deploy `?funzione=jarvis&da=github&ref=725f5a5…` non serve: il 343 è il commit
+  dell'impronta 627ed09e… (prima del selfie); il 344 aggiunge solo `frontale`.
