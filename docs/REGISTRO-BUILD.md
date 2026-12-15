@@ -4296,5 +4296,5 @@ la build funzionante»; numero: «tutto nella 23»; cervello: «sì, pubblica il
   una sola riscrittura intera da 74.594 token, come previsto dalla v38 di jarvis-deploy) + 53 caratteri di voce. La prima frase
   vera dal telefono riscrive la cache: ~0,29 $ in più. Saldo stimato dai token: 13,81 − 4,48 (oggi dalle 02:27) ≈ **9,3 $**,
   se non ci sono state ricariche.
-- **Per tornarci** (sempre col suo via): jarvis-deploy `?funzione=jarvis&da=github&ref=725f5a5…` non serve: il 343 è il commit
-  dell'impronta 627ed09e… (prima del selfie); il 344 aggiunge solo `frontale`.
+- **Per tornare al 343** (sempre col suo via): jarvis-deploy `?funzione=jarvis&da=github&ref=370cad838499944c031655dde4a12f1813492fbc&sha=fe8c104ec10a56a94d30480922942f1642ade5ce0603fab37f3ab1b2d5c40322`
+  (l'index.ts subito prima del selfie); il 344 aggiunge solo `frontale` a `guarda`.
