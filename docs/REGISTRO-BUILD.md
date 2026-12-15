@@ -4317,3 +4317,6 @@ era sicuro:
   ripartiva quella vecchia).
 - Shader riprovati con clang sul finto ambiente Metal: puliti. **Non toccato** (non sicuro): spegnere i raggi X a voce mentre gli
   Occhi sono dietro riaccende la fotocamera dietro le quinte finché non tornano davanti (caso raro).
+- **Controllo:** commit 03c6b43, Compila verde al secondo tentativo (run 49582953346: al primo GitHub non ha trovato un Mac libero,
+  nessun codice compilato), 0 errori e 0 warning, 122 prove della voce, 148 prove del mockup. Minuti: 0 (repository pubblico).
+  Mockup ripubblicato (versione 1797350278-90c3). Cervello non toccato (resta v344).
