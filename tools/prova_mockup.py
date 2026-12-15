@@ -18,6 +18,9 @@ Controlla:
   8. il selfie (15.0 (23), issue 47): «Jarvis, guardami» con gli Occhi chiusi dice «Guardo.», li apre sulla frontale (AUTOMATICO,
      niente zoom), scatta da solo e la foto va in chat come «📷 Guardami» con la risposta; con gli Occhi aperti «fai un selfie» è il
      tasto Selfie, come l'app (gira la fotocamera, in silenzio).
+  9. gli X-RAY (proposta del 15 dic): «Jarvis, X-ray» apre gli Occhi sulla frontale coi raggi X e il pannello (STRATI, ASPETTO,
+     REALTÀ, MISURE), disegna testa e nomi, niente esce dai bordi; «spegni i raggi X» li spegne; da chiusi lo dice e non apre niente.
+     Questa prova usa un piccolo server (il modello 3D si legge con fetch) e three.js dal file del repository.
 Esce con 1 se una prova non passa. Gli errori delle risorse da internet (font di Google) e dei file audio aperti da disco non
 contano: nell'artifact vero ci sono."""
 import asyncio
@@ -350,6 +353,73 @@ async def selfie(pw):
     await b.close()
 
 
+async def xray(pw):
+    import functools, http.server, os, threading
+    cartella = os.path.dirname(PAGINA.replace("file://", ""))
+    class Zitto(http.server.SimpleHTTPRequestHandler):
+        def log_message(self, *a): pass
+    srv = http.server.ThreadingHTTPServer(("127.0.0.1", 0), functools.partial(Zitto, directory=cartella))
+    threading.Thread(target=srv.serve_forever, daemon=True).start()
+    tre = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "Untitled Project", "Studio3D", "three.module.min.js")
+    b = await pw.chromium.launch(args=["--use-gl=angle", "--use-angle=swiftshader", "--enable-unsafe-swiftshader", "--ignore-gpu-blocklist"])
+    ctx = await b.new_context(viewport={"width": 375, "height": 667}, device_scale_factor=1, has_touch=True, is_mobile=True)
+    pg = await ctx.new_page()
+    errori = []
+    pg.on("pageerror", lambda e: errori.append("pagina: " + str(e)[:200]))
+    pg.on("console", lambda m: errori.append("console: " + m.text[:200]) if m.type == "error" and da_contare(m.text) and "404" not in m.text else None)
+    await pg.route("https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.min.js",
+                   lambda r: r.fulfill(path=tre, content_type="text/javascript", headers={"Access-Control-Allow-Origin": "*"}))
+    await pg.goto(f"http://127.0.0.1:{srv.server_address[1]}/" + os.path.basename(PAGINA))
+    await pg.wait_for_timeout(1500)
+    c = await pg.query_selector(".pulito-avvio")
+    if c: await c.click(timeout=3000)
+    await pg.wait_for_timeout(1000)
+    await pg.evaluate("window.__detti = []; { const o = parlaMock; parlaMock = (t, ms) => { window.__detti.push(t); return o(t, ms); }; } 0")
+    stato = """(() => { const A = document.querySelector('.allen.occhi'); if (!A || !A.isConnected) return null; const e = A.querySelector('.xr-etichette');
+      let nomi = 0; if (e && e.width) { const d = e.getContext('2d').getImageData(0, 0, e.width, e.height).data; for (let i = 3; i < d.length; i += 16) if (d[i]) nomi++; }
+      return { xr: A.classList.contains('xr-on'), tela: !!A.querySelector('.xr-tela'), pannello: !!A.querySelector('.xr-pannello:not([hidden])'),
+        gira: A.querySelector('[data-oc="gira"]').getAttribute('aria-label'), modo: A.querySelector('.se-testa small')?.textContent || '',
+        info: document.getElementById('ocInfo')?.textContent || '', nomi }; })()"""
+    await pg.evaluate("voce22('Jarvis, X-ray', 'Occhi', 'XRAY_ON')")
+    try:
+        await pg.wait_for_function("(document.getElementById('ocInfo')?.textContent || '').includes('TESTA AGGANCIATA')", timeout=20000)
+    except Exception:
+        pass
+    await pg.wait_for_timeout(1200)
+    s = await pg.evaluate(stato)
+    detti = await pg.evaluate("window.__detti")
+    prova(bool(s) and s["xr"] and s["tela"] and s["pannello"] and s["gira"] == "Fotocamera posteriore" and s["modo"] == "RAGGI X"
+          and "TESTA AGGANCIATA" in s["info"] and s["nomi"] > 50 and detti == ["Raggi X, Sir."],
+          f"X-RAY: «Jarvis, X-ray» apre gli Occhi sulla frontale coi raggi X, il pannello e i nomi {s and {k: v for k, v in s.items() if k != 'info'}} {detti}")
+    fuori = await pg.evaluate(FUORI)
+    prova(not fuori, f"X-RAY: niente esce dai bordi (pannello, sei icone) {fuori[:2]}")
+    schede = await pg.evaluate("""(async () => { const q = (x) => document.querySelector(x), r = {};
+      for (const k of ['strati', 'aspetto', 'realta', 'misure']) { q(`[data-scheda="${k}"]`).click(); await new Promise((f) => setTimeout(f, 150));
+        r[k] = [q('[data-preset]') ? 'preset' : '', document.querySelectorAll('.xr-strato').length, document.querySelectorAll('[data-aspetto]').length,
+                document.querySelectorAll('[data-vista]').length, document.querySelectorAll('.xr-cur').length, q('[data-azzera]') ? 'azzera' : ''].join(' '); }
+      q('[data-scheda="aspetto"]').click(); await new Promise((f) => setTimeout(f, 100)); q('[data-aspetto="solido"]').click();
+      await new Promise((f) => setTimeout(f, 400)); r.solido = q('[data-aspetto="solido"]').getAttribute('aria-pressed');
+      q('[data-scheda="realta"]').click(); await new Promise((f) => setTimeout(f, 100)); q('[data-vista="lente"]').click();
+      await new Promise((f) => setTimeout(f, 400)); r.lente = q('[data-vista="lente"]').getAttribute('aria-pressed'); return r; })()""")
+    prova(schede == {"strati": "preset 7 0 0 0 ", "aspetto": " 0 2 0 1 ", "realta": " 0 0 4 2 ", "misure": " 0 0 0 7 azzera", "solido": "true", "lente": "true"},
+          f"X-RAY: le schede STRATI (7), ASPETTO (X-RAY, SOLIDO, Luce), REALTÀ (Volto, Sfumatura, 4 viste), MISURE (7 e AZZERA) {schede}")
+    n = len(await pg.evaluate("window.__detti"))
+    await pg.evaluate("voce22('Jarvis, spegni i raggi X', 'Occhi', 'XRAY_OFF')")
+    await pg.wait_for_timeout(2500)
+    s = await pg.evaluate(stato)
+    detti = (await pg.evaluate("window.__detti"))[n:]
+    prova(bool(s) and not s["xr"] and not s["tela"] and not s["pannello"] and s["modo"] == "MANUALE" and detti == ["Raggi X spenti, Sir."],
+          f"X-RAY: «spegni i raggi X» li spegne, gli Occhi restano {s and {k: v for k, v in s.items() if k != 'info'}} {detti}")
+    await pg.evaluate("document.getElementById('chiudiSez')?.click()")
+    await pg.wait_for_timeout(1200)
+    await pg.evaluate("voce22('Jarvis, spegni i raggi X', 'Occhi', 'XRAY_OFF')")
+    await pg.wait_for_timeout(2200)
+    detti = (await pg.evaluate("window.__detti"))[-1:]
+    prova(await pg.evaluate(stato) is None and detti == ["I raggi X sono già spenti, Sir."], f"X-RAY: da chiusi «spegni» lo dice e non apre gli Occhi {detti}")
+    prova(not errori, f"X-RAY: nessun errore della pagina {errori[:2]}")
+    await b.close(); srv.shutdown()
+
+
 async def avvio_olo(pw):
     b, pg, errori = await pagina(pw, 375, 667)
     r = await pg.evaluate(AVVIO_OLO)
@@ -365,6 +435,7 @@ async def avvio_olo(pw):
 async def main():
     async with async_playwright() as pw:
         await asyncio.gather(sezioni(pw), workshop(pw), tab(pw), elimina(pw), errori_jarvis(pw), selfie(pw))
+        await xray(pw)                      # da sola: WebGL e il modello 3D pesano
         await avvio_olo(pw)                 # da sola: misura tempi veri, con gli altri browser insieme sballano (2 processori)
     sbagliate = esiti.count(False)
     print(f"\n{len(esiti) - sbagliate} prove su {len(esiti)} superate." if sbagliate else f"\nTutte le {len(esiti)} prove del mockup superate.")

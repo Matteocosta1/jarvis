@@ -4237,3 +4237,18 @@ Il signore: «si possa fare la foto frontale e lui apre la telecamera frontale q
 - **11:23 · Compila verde** (run 49525884979, commit 68e05ac, ~16 min, gratis: repository pubblico, `billable {}`): Prove del
   dialogo, Prove della voce, Compila, zero warning. Mockup pubblicato (versione 1797333151-52d1). **15.0 (23) pronta** sul ramo
   `claude/build-23`; il cervello resta il 343 finché il signore non dà il via.
+
+## 15 dic 2026 · X-RAY nel mockup (proposta da approvare, l'app non è toccata)
+Il signore: «procedi con X ray» («vorrei farla uguale a quella di questo ragazzo», X-Ray Mirror di hashem.alghaili).
+- **Mockup** (versione 1797338146-4c51): in OCCHI la sesta icona **X-RAY** e «Jarvis, X-ray» / «Jarvis, spegni i raggi X».
+  Accesi: fotocamera frontale, la scritta RAGGI X, il pannello come il suo in quattro schede: STRATI (Cranio, Cervello, Muscoli,
+  Tutto; Cranio, Cervello, Muscoli, Occhi, Contorno, Mano, Etichette), ASPETTO (X-RAY o Solido, Luce), REALTÀ (Volto, Sfumatura,
+  vista Intera, Sinistra, Destra, Lente), MISURE (Grandezza, Larghezza, Altezza, Profondità, Orizzontale, Verticale, Avanti, Azzera).
+  Nomi anatomici ai lati con le righe. La bocca apre la mandibola (anche pelle e muscoli sotto la bocca).
+- **Soggetto d'esempio:** l'artifact non può usare la fotocamera (regola delle pagine Claude), quindi una testa 3D che gira, apre la
+  bocca e alza la mano ogni 16 s; col dito si gira la testa (in Lente si sposta la lente).
+- **Modello:** BodyParts3D (4.0 CC BY 4.0; muscoli del viso e mano 3.0 CC BY-SA 2.1 JP) da OMF Atlas e OrganUI, ridotto a
+  155.000 vertici (`tools/xray/`), 1,8 MB compresso (`xray/testa.txt`, base64: l'artifact non serve i .bin).
+- **Prova 9** in `tools/prova_mockup.py` (server locale, three.js del repository): 144 su 144.
+- **Nell'app (da fare dopo il suo sì al mockup):** ARKit con la fotocamera frontale col sensore 3D (posizione della testa e
+  apertura della bocca), Vision per la mano, il modello nell'app. 0 $ di API. Non verificato: la fluidità a 120 Hz sul telefono.
