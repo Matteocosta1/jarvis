@@ -19,7 +19,8 @@ Controlla:
      niente zoom), scatta da solo e la foto va in chat come «📷 Guardami» con la risposta; con gli Occhi aperti «fai un selfie» è il
      tasto Selfie, come l'app (gira la fotocamera, in silenzio).
   9. gli X-RAY (proposta del 15 dic): «Jarvis, X-ray» apre gli Occhi sulla frontale coi raggi X e il pannello (STRATI, ASPETTO,
-     REALTÀ, MISURE), disegna testa e nomi, niente esce dai bordi; «spegni i raggi X» li spegne; da chiusi lo dice e non apre niente.
+     REALTÀ, MISURE), disegna testa e nomi, niente esce dai bordi; il tasto SELFIE/CORPO e «X-ray del corpo» passano al corpo intero
+     con la fotocamera dietro; «spegni i raggi X» li spegne; da chiusi lo dice e non apre niente.
      Questa prova usa un piccolo server (il modello 3D si legge con fetch) e three.js dal file del repository.
 Esce con 1 se una prova non passa. Gli errori delle risorse da internet (font di Google) e dei file audio aperti da disco non
 contano: nell'artifact vero ci sono."""
@@ -401,8 +402,29 @@ async def xray(pw):
       await new Promise((f) => setTimeout(f, 400)); r.solido = q('[data-aspetto="solido"]').getAttribute('aria-pressed');
       q('[data-scheda="realta"]').click(); await new Promise((f) => setTimeout(f, 100)); q('[data-vista="lente"]').click();
       await new Promise((f) => setTimeout(f, 400)); r.lente = q('[data-vista="lente"]').getAttribute('aria-pressed'); return r; })()""")
-    prova(schede == {"strati": "preset 7 0 0 0 ", "aspetto": " 0 2 0 1 ", "realta": " 0 0 4 2 ", "misure": " 0 0 0 7 azzera", "solido": "true", "lente": "true"},
-          f"X-RAY: le schede STRATI (7), ASPETTO (X-RAY, SOLIDO, Luce), REALTÀ (Volto, Sfumatura, 4 viste), MISURE (7 e AZZERA) {schede}")
+    prova(schede == {"strati": "preset 10 0 0 0 ", "aspetto": " 0 2 0 1 ", "realta": " 0 0 4 2 ", "misure": " 0 0 0 7 azzera", "solido": "true", "lente": "true"},
+          f"X-RAY: le schede STRATI (10), ASPETTO (X-RAY, SOLIDO, Luce), REALTÀ (Volto, Sfumatura, 4 viste), MISURE (7 e AZZERA) {schede}")
+    await pg.evaluate("document.querySelector('[data-modo]').click()")
+    try:
+        await pg.wait_for_function("(document.getElementById('ocInfo')?.textContent || '').includes('CORPO AGGANCIATO')", timeout=8000)
+    except Exception:
+        pass
+    s = await pg.evaluate(stato)
+    modo = await pg.evaluate("document.querySelector('[data-modo] b')?.textContent")
+    prova(bool(s) and s["xr"] and s["gira"] == "Selfie" and modo == "Corpo" and "CORPO AGGANCIATO" in s["info"] and s["nomi"] > 50,
+          f"X-RAY: il tasto CORPO passa al corpo intero con la fotocamera dietro {modo} {s and s['gira']} «{s and s['info']}»")
+    fuori = await pg.evaluate(FUORI)
+    prova(not fuori, f"X-RAY CORPO: niente esce dai bordi {fuori[:2]}")
+    n = len(await pg.evaluate("window.__detti"))
+    await pg.evaluate("voce22('Jarvis, X-ray', 'Occhi', 'XRAY_ON')")
+    await pg.wait_for_timeout(2500)
+    s = await pg.evaluate(stato); modo = await pg.evaluate("document.querySelector('[data-modo] b')?.textContent")
+    await pg.evaluate("voce22('Jarvis, X-ray del corpo', 'Occhi', 'XRAY_CORPO')")
+    await pg.wait_for_timeout(2500)
+    s2 = await pg.evaluate(stato); modo2 = await pg.evaluate("document.querySelector('[data-modo] b')?.textContent")
+    detti = (await pg.evaluate("window.__detti"))[n:]
+    prova(bool(s) and s["gira"] == "Fotocamera posteriore" and modo == "Selfie" and bool(s2) and s2["gira"] == "Selfie" and modo2 == "Corpo"
+          and detti == ["Raggi X, Sir.", "Il corpo ai raggi X, Sir."], f"X-RAY: a voce «X-ray» torna al selfie, «X-ray del corpo» al corpo {modo} {modo2} {detti}")
     n = len(await pg.evaluate("window.__detti"))
     await pg.evaluate("voce22('Jarvis, spegni i raggi X', 'Occhi', 'XRAY_OFF')")
     await pg.wait_for_timeout(2500)

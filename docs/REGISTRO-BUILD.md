@@ -4252,3 +4252,10 @@ Il signore: «procedi con X ray» («vorrei farla uguale a quella di questo raga
 - **Prova 9** in `tools/prova_mockup.py` (server locale, three.js del repository): 144 su 144.
 - **Nell'app (da fare dopo il suo sì al mockup):** ARKit con la fotocamera frontale col sensore 3D (posizione della testa e
   apertura della bocca), Vision per la mano, il modello nell'app. 0 $ di API. Non verificato: la fluidità a 120 Hz sul telefono.
+- **13:00 · il signore: «perfetto, si può fare anche il resto del corpo?»** → scelti: **tutte e due le fotocamere** e **tutti gli
+  strati** (scheletro, organi, muscoli del corpo, vasi). Verificato su Apple: il corpo intero di ARKit funziona solo con la
+  fotocamera dietro; con quella davanti c'è Vision (17 punti in 3D). Mockup (versione 1797339629-f26d): nel pannello il tasto
+  **SELFIE / CORPO** (cambia anche la fotocamera) e «Jarvis, X-ray del corpo»; SELFIE testa e spalle, CORPO il corpo intero che si
+  gira e muove le braccia (soggetto con maglia e pantaloncini). Strati nuovi: Scheletro, Organi, Vasi; scorciatoie Ossa (era
+  Cranio: ora prende anche lo scheletro), Cervello, Muscoli, Organi, Tutto. Modello del corpo 138.000 vertici, 1,7 MB compresso
+  (`xray/corpo.txt`, `tools/xray/corpo.py`). Prove del mockup: 147 su 147. Costi: 0 $.
