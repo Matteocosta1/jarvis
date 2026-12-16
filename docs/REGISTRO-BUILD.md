@@ -4535,3 +4535,14 @@ Contiene la 27 (non ancora provata sul telefono: nessuna riga della 27 in jarvis
 - **15.0 (30)** (il signore: «15.0 (30)»): **Compila verde al primo colpo** (a4f385c, run 49925160235): zero errori, zero warning,
   132 prove della voce, prove del dialogo. Minuti GitHub: 0 (repository pubblico). Crediti API: 0. Contiene la 29 e tutto quello qui
   sopra; build 30 su iPhone, Watch e complicazione.
+
+## 17 dic 2026 · dopo la 30: altro giro di correzioni (il signore, 00:10: «correggi ancora quello che c'è da correggere»)
+Nessuna riga nuova in jarvis_fotogrammi (la 30 non è ancora provata). Riletto di nuovo tutto il percorso dei raggi X:
+1. **Errore della 30, corretto:** nel CORPO, con la persona tenuta da Vision, un'analisi senza nessuna persona la toglieva subito
+   (doveva restare 0,6 s come prima): lampeggiava a ogni analisi persa. Ora si riparte solo se si sceglie davvero un'altra persona.
+2. **Lampeggi quando Vision perde un punto per un'analisi** (succedeva anche prima): il braccio o la gamba saltava sul busto e
+   tornava, il dito sul padre, la gamba nascosta appariva e spariva. Ora la giuntura resta 0,3 s (persone e mani) e le gambe del
+   CORPO contano come viste per 0,5 s. Prova (sezione 8): un punto visto 2 analisi su 3 faceva 46 cambi in 7 s, ora 0–2.
+3. **Provata e scartata:** il filtro One Euro sulle giunture di ARKit del CORPO (60 al secondo): da fermi il tremolio cala 2–4
+   volte, ma in movimento gli scatti crescono del 9–10%. Non è un miglioramento in tutti i casi: resta come prima.
+- `tools/xray/prova_mani.py`: 39/39.

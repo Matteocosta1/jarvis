@@ -866,9 +866,11 @@ nonisolated struct TracciaX: Sendable {
     /// La prossima immagine parte dalla meta, senza scie (dopo un tratto senza persona).
     mutating func riparti() { molle = [:]; ultimo = 0 }
 
-    /// Un'analisi nuova: i punti nel mondo e l'ora della foto. Le giunture che non ci sono più escono.
+    /// Un'analisi nuova: i punti nel mondo e l'ora della foto. 15.0 (31): una giuntura che manca resta 0,3 s (Vision a volte la perde
+    /// per un'analisi sola: prima il braccio o la gamba saltava sul busto e tornava, un lampeggio); poi esce.
     mutating func aggiorna(_ punti: [String: SIMD3<Float>], quando t: TimeInterval) {
         var nuovi: [String: (x: SIMD3<Float>, dx: SIMD3<Float>, vista: TimeInterval)] = [:]
+        for (k, f) in filtri where punti[k] == nil && t - f.vista < 0.3 { nuovi[k] = f }
         for (k, p) in punti {
             if let f = filtri[k], t > f.vista, t - f.vista < 0.6 {
                 let dt = Float(max(0.004, t - f.vista))
@@ -1026,15 +1028,19 @@ final class ManoRaggiX {
     /// ammorbidisce molto (taglio 1,2 Hz, niente tremolio); più si muove, più il taglio sale (12 Hz ogni metro al secondo), così non
     /// resta indietro. Prima: sempre il 55% verso il punto nuovo, cioè un ritardo fisso anche quando la mano corre.
     func filtra(_ L: [String: SIMD3<Float>], quando t: TimeInterval) {
-        if vista == 0 || t - vista > 0.35 { filtro = [:] }
+        if vista == 0 || t - vista > 0.35 { filtro = [:]; vistoA = [:] }
         let dt = Float(max(0.004, t - vista))
         func alfa(_ taglio: Float) -> Float { 1 / (1 + 1 / (2 * Float.pi * taglio * dt)) }
         var nuovo: [String: (x: SIMD3<Float>, dx: SIMD3<Float>)] = [:]
+        // 15.0 (31): una giuntura che manca in un'analisi resta 0,3 s (prima il dito saltava sul padre e tornava: un lampeggio)
+        for (k, f) in filtro where L[k] == nil { if let v = vistoA[k], t - v < 0.3 { nuovo[k] = f } }
         for (k, x) in L {
+            vistoA[k] = t
             guard let f = filtro[k] else { nuovo[k] = (x: x, dx: SIMD3<Float>(0, 0, 0)); continue }
             let dx = f.dx + ((x - f.x) / dt - f.dx) * alfa(1)
             nuovo[k] = (x: f.x + (x - f.x) * alfa(1.2 + 12 * simd_length(dx)), dx: dx)
         }
+        vistoA = vistoA.filter { nuovo[$0.key] != nil }
         filtro = nuovo
         punti = nuovo.mapValues { $0.x }
         velocita = nuovo.mapValues { $0.dx }
@@ -1061,6 +1067,7 @@ final class ManoRaggiX {
     /// Prima la mano scattava a ogni analisi (prova_mani.py, sezione 7: scatti 3,5 volte meno, con 7 mm in più di ritardo a 1 m/s).
     /// Dopo 0,2 s senza disegno si riparte dalla meta.
     private var molle: [String: MollaX] = [:]
+    private var vistoA: [String: TimeInterval] = [:]          // 15.0 (31): quando Vision ha visto ogni giuntura l'ultima volta
     private var ultimoDisegno: TimeInterval = 0
     private var disegnatoA: TimeInterval = -1
     private var disegnati: [String: SIMD3<Float>] = [:]
@@ -1345,7 +1352,8 @@ final class RegistaRaggiX: NSObject, ARSessionDelegate {
     private var correzioniDisegnate: [String: MollaX] = [:]   // 15.0 (30): ogni correzione arriva con la molla (niente scatti a 15 Hz)
     private var ultimoCorpo: TimeInterval = 0
     private var giuntureCorrette: [String: SIMD3<Float>] = [:]
-    private var gambeViste: (quando: TimeInterval, punti: Set<String>)?
+    private var gambeViste: [String: TimeInterval] = [:]     // 15.0 (31): quando Vision ha visto per l'ultima volta ogni giuntura
+    private var ultimaVisione: TimeInterval = 0              // delle gambe, e l'ultima analisi della persona
     private lazy var principaleVision = AltraPersonaX(principale)
     private var principaleDaVision = false
     // 15.0 (29): la misura di Vision e dell'aggancio. -persone: le analisi delle persone, quelle senza nessuno, il ritardo più lungo;
@@ -1426,7 +1434,7 @@ final class RegistaRaggiX: NSObject, ARSessionDelegate {
         giuntureSelfie = [:]; tracciaSelfie.azzera(); corpoSelfieVisto = 0; corpoInteroSelfie = false; scambiaSelfie = false; ultimaFaccia = nil
         bustoSelfie = nil; scambiaParziale = false; maniViste = []; maniRelative = [:]; altreViste = 0
         taratura = 0; proiezioneSicura = false; proiezioniPrima = []; tarataUnaVolta = false; taratureFallite = 0
-        correzioni = [:]; correzioniDisegnate = [:]; ultimoCorpo = 0; giuntureCorrette = [:]; gambeViste = nil; principaleDaVision = false
+        correzioni = [:]; correzioniDisegnate = [:]; ultimoCorpo = 0; giuntureCorrette = [:]; gambeViste = [:]; ultimaVisione = 0; principaleDaVision = false
         principaleVision.vista = 0; principaleVision.bersagli = [:]; principaleVision.giunture = [:]
         principale.nascondi([])
         for mano in principale.mani { mano.vista = 0; mano.punti = [:]; mano.velocita = [:]; mano.ripartiDisegno() }
@@ -1994,10 +2002,10 @@ final class RegistaRaggiX: NSObject, ARSessionDelegate {
                    hypot(s.c.collo.x - pv.schermo.x, s.c.collo.y - pv.schermo.y) < quadro.width * 0.2 {
                     scelto = s
                 }
-                if scelto == nil {
-                    scelto = tutti.max { $0.c.grandezza < $1.c.grandezza }
+                if scelto == nil, let piuGrande = tutti.max(by: { $0.c.grandezza < $1.c.grandezza }) {
+                    scelto = piuGrande
                     pv.vista = 0                              // 15.0 (30): un'altra persona: si riparte da lei, senza scivolare da quella di prima
-                }
+                }                                             // 15.0 (31): nessuna persona in questa analisi → resta quella di prima (0,6 s)
                 if let s = scelto {
                     principaleI = s.i
                     assegna(s.c, a: pv, quando: quando, schermo: schermo, v: v, allora: allora)
@@ -2275,7 +2283,8 @@ final class RegistaRaggiX: NSObject, ARSessionDelegate {
                 correzioni[ka] = (o: spostamento, quando: quando)
             }
         }
-        gambeViste = (quando: quando, punti: gambe)
+        for k in gambe { gambeViste[k] = quando }
+        ultimaVisione = quando
     }
 
     /// 15.0 (29) · CORPO: ARKit ha perso la persona, Vision la vede: la persona principale (il modello intero) in posa coi punti di
@@ -2494,8 +2503,9 @@ final class RegistaRaggiX: NSObject, ARSessionDelegate {
         principale.maniSuiPolsi(tranne: maniViste)
         // 15.0 (29) (il signore: «nascoste»): le gambe che Vision non vede (seduto, sotto il tavolo, fuori dall'inquadratura) non si
         // mostrano. Se Vision non ha visto la persona da poco, come prima: tutto quello che dice ARKit
-        if let gv = gambeViste, t - gv.quando < 0.6 {
-            principale.nascondi(Self.gambeNascoste(gv.punti))
+        // 15.0 (31): una giuntura vista negli ultimi 0,5 s conta come vista (un'analisi che la perde non fa lampeggiare la gamba)
+        if ultimaVisione > 0, t - ultimaVisione < 0.6 {
+            principale.nascondi(Self.gambeNascoste(Set(gambeViste.filter { t - $0.value < 0.5 }.keys)))
         } else {
             principale.nascondi([])
         }

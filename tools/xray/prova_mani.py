@@ -14,6 +14,7 @@
    ARKit, destra e sinistra scelte bene, le gambe nascoste quando non si vedono.
 7. 15.0 (30): la fluidità: i corpi da Vision (TracciaX: One Euro + previsione 100 ms + molla 35) e la mano del SELFIE (molla 80,
    previsione 80 ms) scattano meno di prima senza perdere precisione oltre la tolleranza scritta; la taratura col telefono che gira.
+8. 15.0 (31): una giuntura che Vision perde per un'analisi resta (0,3 s; le gambe del CORPO 0,5 s): niente lampeggi.
 Uso: python3 tools/xray/prova_mani.py (legge Untitled Project/xray-corpo.bin). Esce con 1 se una prova non passa."""
 import zlib, json, struct, sys, os, numpy as np
 
@@ -540,6 +541,27 @@ for velocita in [0.2, 0.5, 1.0, 2.0]:
         prova(ora_ok == 200 and prima_ok < 200, f'taratura col telefono che gira a 1 rad/s: torna {prima_ok}/200 (prima) → {ora_ok}/200 (30)')
     else:
         print(f'    a {velocita} rad/s: torna {prima_ok}/200 (prima) → {ora_ok}/200 (30)')
+
+print('\n== 8. 15.0 (31): niente lampeggi quando Vision perde un punto per un\'analisi ==')
+# un ginocchio visto 2 analisi su 3 (al limite della fiducia 0,3), 15 analisi al secondo, lo schermo a 60 Hz
+r8 = np.random.default_rng(8)
+analisi = [(k / 15, r8.random() > 0.33) for k in range(1, 120)]
+def cambi(tenuta):
+    visto_a = None; prima = None; n = 0; i = 0
+    for j in range(60, 60 * 8):
+        t = j / 60
+        while i < len(analisi) and analisi[i][0] <= t:
+            if analisi[i][1]: visto_a = analisi[i][0]
+            elif tenuta == 0: visto_a = None
+            i += 1
+        ora = visto_a is not None and t - visto_a < max(tenuta, 1 / 15 + 1e-9)
+        if prima is not None and ora != prima: n += 1
+        prima = ora
+    return n
+prima_n, ora_n = cambi(0), cambi(0.3)
+prova(ora_n <= 2 and prima_n > 20, f'giuntura vista 2 analisi su 3: il pezzo appare e sparisce {prima_n} volte in 7 s (prima) → {ora_n} (31, tenuta 0,3 s)')
+prima_g, ora_g = cambi(0), cambi(0.5)
+prova(ora_g <= 2, f'le gambe nel CORPO (tenuta 0,5 s): {prima_g} → {ora_g} cambi in 7 s')
 
 n = sum(esiti)
 print(f'\n{n}/{len(esiti)} prove passate')
