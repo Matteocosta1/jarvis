@@ -48,6 +48,7 @@ final class Strumenti {
         case "documento": return "preparo il documento"
         case "mac_comando": return "comando il Mac"
         case "regia": return "all'opera"                            // 12.0 (10)
+        case "raggi_x": return "raggi X"                            // 16 dic
         case "piano": return "seguo il piano"                       // 14 nov
         case "mano": return "all'opera"
         case "schermo": return "controllo"
@@ -82,6 +83,8 @@ final class Strumenti {
     var interpreteDaAprire: Lingua?
     /// Un comando dell'app capito dal cervello in una frase storpiata («rito» o un reparto): parte appena JARVIS ha finito di parlare.
     var comandoDaEseguire: String?
+    /// 16 dic: gli X-RAY degli Occhi chiesti al cervello (strumento «raggi_x»): SELFIE, CORPO o OFF, appena JARVIS ha finito di parlare.
+    var raggiXDaEseguire: String?
     /// 26 nov · DOCUMENTI: il documento preparato dal cervello; l'anteprima si apre appena JARVIS ha finito di parlare.
     var documentoDaAprire: DocumentoJarvis?
     /// 5 dic: la frase del signore che ha fatto partire la richiesta in corso (per sapere se vuole le foto nella tab).
@@ -116,7 +119,7 @@ final class Strumenti {
         }
     }
 
-    func annullaInSospeso() { daAprire.removeAll(); comandoDaEseguire = nil; documentoDaAprire = nil }
+    func annullaInSospeso() { daAprire.removeAll(); comandoDaEseguire = nil; raggiXDaEseguire = nil; documentoDaAprire = nil }
 
     // MARK: Permessi
     // Versioni a callback con chiusura @Sendable: i callback arrivano su un thread qualsiasi e non devono
@@ -182,6 +185,13 @@ final class Strumenti {
                 let (esito, errore, d) = Documenti.prepara(i)
                 if let d { documentoDaAprire = d }
                 return (esito, errore)
+            case "raggi_x":                                            // 16 dic: gli X-RAY degli Occhi (Regia.definizioneRaggiX)
+                let m = (i["modo"] as? String ?? "").lowercased()
+                guard let p = ["selfie": "SELFIE", "corpo": "CORPO", "spegni": "OFF"][m] else { return (json(["errore": "modo: selfie, corpo o spegni"]), true) }
+                if p != "OFF", !SupportoRaggiX.almenoUno { return (json(["errore": "su questo iPhone i raggi X non ci sono"]), true) }
+                raggiXDaEseguire = p
+                return (json(["ok": true, "nota": p == "OFF" ? "si spengono appena hai finito di parlare: una frase brevissima"
+                    : "gli Occhi si aprono coi raggi X appena hai finito di parlare: rispondi con una frase brevissima"]), false)
             case "comando_app":
                 let c = i["comando"] as? String ?? ""
                 guard c == "rito" || Reparto(rawValue: c) != nil else { return (json(["errore": "comando sconosciuto"]), true) }

@@ -96,7 +96,19 @@ final class Regia {
     /// «schermo» e «mano» per dire al cervello com'è lo schermo dopo un passo.
     var rigaVecchia: (() -> String?)?
     /// 14 nov: gli strumenti che l'app descrive al cervello da sé (senza ripubblicarlo): la regia, il piano, le mani, lo schermo.
-    static var definizioni: [[String: Any]] { [definizione, Piano.definizione, ManiJarvis.definizione, ManiJarvis.definizioneSchermo] }
+    static var definizioni: [[String: Any]] { [definizione, Piano.definizione, ManiJarvis.definizione, ManiJarvis.definizioneSchermo, definizioneRaggiX] }
+    /// 16 dic: gli X-RAY degli Occhi per il cervello (strumento descritto dall'app, senza ripubblicare il cervello). Prima il cervello
+    /// conosceva solo la vista RAGGI X di Studio e per «apri visione raggi X» apriva Studio.
+    static let definizioneRaggiX: [String: Any] = [
+        "name": "raggi_x",
+        "description": "Gli X-RAY degli Occhi: l'anatomia (scheletro, organi, muscoli, vasi, cervello) sopra la persona vera inquadrata. È questo quando il signore dice «raggi X», «x-ray», «apri la visione raggi X», «fammi i raggi X», «spegni i raggi X» (anche in mezzo a una frase lunga). modo: selfie = la fotocamera davanti (il signore stesso), corpo = quella dietro (la persona intera), spegni = li spegne. Gli Occhi si aprono da soli appena hai finito di parlare: rispondi con una frase brevissima. La vista RAGGI X di Studio (regia Studio, raggi_x) è solo il pezzo sul banco 3D, con Studio davanti.",
+        "input_schema": [
+            "type": "object",
+            "properties": ["modo": ["type": "string", "enum": ["selfie", "corpo", "spegni"]] as [String: Any]] as [String: Any],
+            "required": ["modo"],
+        ] as [String: Any],
+    ]
+
     /// Un lavoro da fare quando JARVIS ha finito di parlare (Jarvis): le sezioni col microfono o la fotocamera si aprono dopo la
     /// voce, come sempre (Shazam, l'Interprete, la Sentinella non devono sentire JARVIS).
     var dopoLaVoce: ((@escaping @MainActor () -> Void) -> Void)?

@@ -1704,6 +1704,9 @@ final class Jarvis: NSObject, ObservableObject {
         }
         // build 23: gli Occhi alla Stark («mostra le etichette», «scansione olografica», «cerca questo sul web»…), a frase esatta
         if !lidarAperto, let o = ComandoOcchi.riconosci(frase) { eseguiOcchi(o); return true }   // dentro LiDAR no: lì la fotocamera è sua
+        // 16 dic: la frase lunga che finisce con l'ordine dei raggi X («… ok, apri visione raggi X»); con Studio davanti no: lì «raggi X»
+        // può essere la vista del banco e decide il cervello
+        if !lidarAperto, Regia.condivisa.davantiNome != "Studio", let o = ComandoOcchi.raggiXInFondo(frase) { eseguiOcchi(o); return true }
         // 15.0 (16): col Workshop davanti «apri» + il nome intero di un progetto è quel progetto (lo apre la regia, Workshop › apri),
         // anche se il nome contiene una sezione: «apri Rinomina foto» non apre la Foto. Gli altri «apri…» restano quelli di sempre
         if Regia.condivisa.davantiNome == "Workshop", OfficinaApp.condivisa.nomeDetto(frase) { return false }
@@ -1832,13 +1835,15 @@ final class Jarvis: NSObject, ObservableObject {
     }
 
     /// Build 23: un comando degli Occhi. Aperti (manuali) agisce lì e JARVIS dice la sua frase; chiusi, si aprono già così.
-    private func eseguiOcchi(_ c: ComandoOcchi) {
+    /// `parla`: false quando il comando arriva dal cervello (strumento «raggi_x»), che ha già risposto: niente seconda frase.
+    private func eseguiOcchi(_ c: ComandoOcchi, parla: Bool = true) {
         chiudiInterruzione()
         UIImpactFeedbackGenerator(style: .medium).impactOccurred()
         if case .raggiX(let p) = c {                               // 15.0 (23) · X-RAY: la frase la sceglie chi li accende
-            if occhi != nil, let f = OcchiAperti.raggiX, let frase = f(p) { annuncia(frase); return }
-            if p == "OFF" { annuncia("I raggi X sono già spenti, Sir."); return }
-            if !SupportoRaggiX.almenoUno { annuncia("Su questo dispositivo i raggi X non ci sono, Sir."); return }
+            if occhi != nil, let f = OcchiAperti.raggiX, let frase = f(p) { if parla { annuncia(frase) }; return }
+            if p == "OFF" { if parla { annuncia("I raggi X sono già spenti, Sir.") }; return }
+            if !SupportoRaggiX.almenoUno { if parla { annuncia("Su questo dispositivo i raggi X non ci sono, Sir.") }; return }
+            if !parla { guardaManuale(iniziale: c, aVoce: true); return }
         }
         if occhi != nil, let f = OcchiAperti.stark, f(c) {
             if let r = c.risposta { annuncia(r) }
@@ -3361,6 +3366,10 @@ final class Jarvis: NSObject, ObservableObject {
         if strumenti.pulireChat {    // «cancella la conversazione»: dopo aver risposto, schermo pulito
             strumenti.pulireChat = false
             nuovaConversazione()
+        }
+        if let p = strumenti.raggiXDaEseguire {    // 16 dic: gli X-RAY chiesti al cervello (strumento «raggi_x»): lui ha già risposto
+            strumenti.raggiXDaEseguire = nil
+            if !lidarAperto { eseguiOcchi(.raggiX(p), parla: false) }
         }
         if let c = strumenti.comandoDaEseguire {   // il cervello ha capito un comando storpiato: lo eseguo e lo imparo
             strumenti.comandoDaEseguire = nil

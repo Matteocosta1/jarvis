@@ -137,6 +137,18 @@ struct ProvaVoce {
             ("che aereo è quello?", "AEREO"), ("Jarvis, cerca questo sul web", "CERCA"), ("ciao come stai", "cervello"),
         ]
         for (frase, atteso) in comandiOcchi { controlla(frase, atteso, occhi(ComandoOcchi.riconosci(frase))) }
+        // 16 dic (il signore: «gli ho detto apri raggi X e m'ha aperto Studio»): una frase lunga che FINISCE con l'ordine dei raggi X
+        // vale per gli Occhi (Jarvis 2: riconosci, poi raggiXInFondo); senza un verbo d'ordine resta al cervello
+        let frasiLunghe: [(String, String)] = [
+            ("ho messo il nuovo fratellino nella build e funziona gli x ray ok Apri visione raggi X", "X-RAY SELFIE"),
+            ("perfetto, adesso spegni i raggi x", "X-RAY OFF"), ("dopo ti spiego, intanto apri i raggi x sul corpo", "X-RAY CORPO"),
+            ("fammi vedere i raggi x", "X-RAY SELFIE"), ("mi hanno fatto i raggi x", "cervello"),
+            ("come si fa ad attivare i raggi x", "cervello"), ("non aprire i raggi x", "cervello"),
+            ("ho fatto i raggi x al ginocchio", "cervello"), ("i raggi x fanno male?", "cervello"), ("cosa sono i raggi x", "cervello"),
+        ]
+        for (frase, atteso) in frasiLunghe {
+            controlla(frase, atteso, occhi(ComandoOcchi.riconosci(frase) ?? ComandoOcchi.raggiXInFondo(frase)))
+        }
         for (c, atteso) in [(ComandoOcchi.raggiX("SELFIE"), "Raggi X, Sir."), (ComandoOcchi.raggiX("CORPO"), "Il corpo ai raggi X, Sir."),
                             (ComandoOcchi.raggiX("OFF"), "Raggi X spenti, Sir.")] {
             controlla("risposta \(occhi(c))", atteso, c.risposta ?? "nil")

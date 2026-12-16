@@ -75,13 +75,6 @@ nonisolated struct ScelteRaggiX: Codable, Equatable, Sendable {
     var parte: ParteRaggiX = .intera
     var misure = MisureRaggiX()
 
-    static let chiave = "raggiX.scelte"
-    static func caricate() -> ScelteRaggiX {
-        guard let d = UserDefaults.standard.data(forKey: chiave), let s = try? JSONDecoder().decode(ScelteRaggiX.self, from: d) else { return ScelteRaggiX() }
-        return s
-    }
-    func salva() { if let d = try? JSONEncoder().encode(self) { UserDefaults.standard.set(d, forKey: Self.chiave) } }
-
     /// Le scorciatoie del mockup: Ossa, Cervello, Muscoli, Organi, Tutto.
     static var scorciatoie: [(id: String, titolo: String, strati: Set<StratoRaggiX>)] {
         let ossa: Set<StratoRaggiX> = [.cranio, .scheletro, .mano, .contorno], cervello: Set<StratoRaggiX> = [.cranio, .cervello, .contorno]
@@ -107,9 +100,11 @@ final class StatoRaggiX: ObservableObject {
     }
 }
 
-/// Le scelte del pannello (salvate) e la scheda aperta.
+/// Le scelte del pannello e la scheda aperta. 16 dic (il signore: «se chiudo l'app e la riapro lascia le impostazioni di prima:
+/// vorrei che si resettasse e lo potessi settare io ogni volta»): non si salvano più, a ogni apertura degli Occhi si riparte da quelle
+/// di base (restano finché gli Occhi sono aperti, anche spegnendo e riaccendendo i raggi X).
 final class DatiPannelloRaggiX: ObservableObject {
-    @Published var scelte = ScelteRaggiX.caricate() { didSet { if scelte != oldValue { scelte.salva() } } }
+    @Published var scelte = ScelteRaggiX()
     @Published var scheda: SchedaRaggiX = .strati
     @Published var aperto = false                 // 15 dic: parte chiuso (si vede la persona); una scheda lo apre
 }

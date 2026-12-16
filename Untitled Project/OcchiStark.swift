@@ -1073,11 +1073,33 @@ nonisolated enum ComandoOcchi: Equatable, Sendable {
                                    "mostra", "vediamo", "modalita", "modo", "vista", "visione", "guardami", "guarda", "la", "il", "lo", "i", "gli",
                                    "le", "l", "ai", "a", "al", "alla", "in", "del", "della", "sul", "sulla", "col", "con", "per", "me", "mi", "ci",
                                    "un", "una", "corpo", "intero", "tutto", "completo", "testa", "selfie", "viso", "faccia", "spegni", "togli",
-                                   "basta", "chiudi", "disattiva", "ferma", "stop", "off", "on", "ora", "adesso", "subito", "sir", "favore", "grazie"]
+                                   "basta", "chiudi", "disattiva", "ferma", "stop", "off", "on", "ora", "adesso", "subito", "sir", "favore", "grazie",
+                                   "vedere", "visualizza", "visualizzami", "avvia", "avviami"]   // 16 dic: «fammi vedere i raggi X»
         let resto = f.split(separator: " ").map(String.init)
         guard resto.allSatisfy({ ordini.contains($0) }) else { return nil }
         if resto.contains(where: { ["spegni", "togli", "basta", "chiudi", "disattiva", "ferma", "stop", "off"].contains($0) }) { return "OFF" }
         return resto.contains("corpo") || resto.contains("intero") ? "CORPO" : "SELFIE"
+    }
+
+    /// 16 dic (il signore: «gli ho detto… apri raggi X, e m'ha aperto Studio»): una frase lunga che FINISCE con l'ordine dei raggi X
+    /// («ho messo il fratellino nella build e funziona… ok, apri visione raggi X»): vale l'ordine in fondo (le ultime 2–8 parole).
+    /// Ci vuole un verbo d'ordine (apri, accendi, attiva, metti, mostra, fammi, spegni…): «mi hanno fatto i raggi x», «come si fa
+    /// ad attivare i raggi x» restano al cervello. Da chiamare dopo `riconosci`; con Studio davanti no (lì decide il cervello).
+    static func raggiXInFondo(_ frase: String) -> ComandoOcchi? {
+        let t = frase.folding(options: [.diacriticInsensitive, .caseInsensitive], locale: Locale(identifier: "it_IT"))
+            .lowercased()
+            .replacingOccurrences(of: "[^a-z0-9 ]", with: " ", options: .regularExpression)
+            .split(separator: " ").map(String.init)
+        let verbi: Set<String> = ["attiva", "attivami", "accendi", "accendimi", "metti", "mettimi", "apri", "aprimi", "fammi", "mostra",
+                                  "mostrami", "vediamo", "visualizza", "visualizzami", "avvia", "avviami", "guardami", "spegni", "togli",
+                                  "chiudi", "disattiva"]
+        guard t.count > 1 else { return nil }
+        for k in stride(from: min(8, t.count), through: 2, by: -1) {
+            let coda = Array(t.suffix(k))
+            guard coda.contains(where: { verbi.contains($0) }), let p = fraseRaggiX(coda) else { continue }
+            return .raggiX(p)
+        }
+        return nil
     }
 
     static func riconosci(_ frase: String) -> ComandoOcchi? {

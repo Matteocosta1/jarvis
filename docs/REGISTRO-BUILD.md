@@ -4387,3 +4387,20 @@ Sul ramo di prova `claude/xray-2-3`: `claude/build-23` resta sulla 15.0 (24) (pe
   corpo, misura e vista a 2×; nessun errore nuovo. In più la prova `tools/xray/prova_selfie_intero.py` (gratis, numpy, stesse
   formule dell'app): una persona finta girata verso la fotocamera in 4 posizioni × 3 misure, con le etichette di Vision giuste o
   scambiate, torna giunto per giunto con errore 0,01 cm, i lati sempre giusti e il busto rivolto alla fotocamera.
+
+## 16 dic 2026 · 15.0 (26) · raggi X: il conflitto con Studio e le scelte che ripartono (il signore, 02:53 e 03:00)
+- **Il conflitto** (02:53: «gli ho detto… apri raggi X, e m'ha aperto Studio»). La frase vera (jarvis_giornata 3406): «ho messo il
+  nuovo fratellino nella build e funziona gli x ray ok Apri visione raggi X», 17 parole: oltre le 8 dell'ordine diretto, quindi al
+  cervello, che conosceva solo la vista RAGGI X di Studio («sa fare anche da chiuse») e ha aperto Studio. Corretto in due punti
+  (il signore: «Tutte e due»):
+  1. nell'app, `ComandoOcchi.raggiXInFondo`: una frase lunga che FINISCE con l'ordine dei raggi X (un verbo d'ordine nelle ultime
+     2–8 parole: apri, accendi, metti, fammi, spegni…) vale per gli Occhi; con Studio davanti no. «mi hanno fatto i raggi x»,
+     «come si fa ad attivare i raggi x», «non aprire i raggi x» restano al cervello. «fammi vedere i raggi X» ora è un ordine diretto;
+  2. il cervello ha lo strumento `raggi_x` (selfie, corpo, spegni), descritto dall'app (Regia.definizioneRaggiX): nessuna
+     ripubblicazione del cervello. Gli Occhi si aprono dopo che JARVIS ha parlato (come i comandi dell'app).
+- **Le scelte dei raggi X ripartono da capo** (il signore: «vorrei che si resettasse e lo potessi io settare come voglio ogni
+  volta»): non sono più salvate; restano finché gli Occhi sono aperti. Uguale nel mockup (prova nuova in tools/prova_mockup.py).
+- Prove della voce: 10 frasi lunghe nuove. Costi: minuti GitHub 0 (repository pubblico); crediti API ~0 (lo strumento descritto
+  aggiunge circa 200 token in cache per chiamata, una riscrittura della cache al primo uso).
+- Le persone in un video, più persone insieme, il corpo intero nel SELFIE e le mani complete: nella 27 (il signore, 03:03:
+  «non fare tante build… fai la 27 comprendente anche le persone di un video, anche le altre persone»).

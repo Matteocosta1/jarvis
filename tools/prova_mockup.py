@@ -486,6 +486,26 @@ async def xray(pw):
     await pg.wait_for_timeout(2200)
     detti = (await pg.evaluate("window.__detti"))[-1:]
     prova(await pg.evaluate(stato) is None and detti == ["I raggi X sono già spenti, Sir."], f"X-RAY: da chiusi «spegni» lo dice e non apre gli Occhi {detti}")
+    # 16 dic (il signore: «vorrei che si resettasse e lo potessi settare io ogni volta»): una scelta cambiata (CERVELLO spento,
+    # ASPETTO solido) non resta: chiusi e riaperti gli Occhi, i raggi X ripartono da quelle di base
+    async def scelte():
+        return await pg.evaluate("""(async () => { const P = document.querySelector('.xr-pannello'); if (!P) return null;
+          P.querySelector('[data-scheda="strati"]')?.click(); await new Promise((f) => setTimeout(f, 150));
+          return P.querySelector('[data-strato="cervello"]')?.getAttribute('aria-pressed'); })()""")
+    await pg.evaluate("voce22('Jarvis, X-ray', 'Occhi', 'XRAY_ON')")
+    await pg.wait_for_timeout(4000)
+    prima = await scelte()
+    await pg.evaluate("document.querySelector('.xr-pannello [data-strato=\"cervello\"]')?.click()")
+    await pg.wait_for_timeout(300)
+    cambiata = await scelte()
+    await pg.evaluate("document.getElementById('chiudiSez')?.click()")
+    await pg.wait_for_timeout(1500)
+    await pg.evaluate("voce22('Jarvis, X-ray', 'Occhi', 'XRAY_ON')")
+    await pg.wait_for_timeout(4000)
+    dopo = await scelte()
+    prova(prima == "true" and cambiata == "false" and dopo == "true", f"X-RAY: le scelte ripartono da quelle di base a ogni apertura degli Occhi {prima} {cambiata} {dopo}")
+    await pg.evaluate("document.getElementById('chiudiSez')?.click()")
+    await pg.wait_for_timeout(1200)
     prova(not errori, f"X-RAY: nessun errore della pagina {errori[:2]}")
     await b.close(); srv.shutdown()
 
