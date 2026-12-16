@@ -4511,3 +4511,5 @@ Contiene la 27 (non ancora provata sul telefono: nessuna riga della 27 in jarvis
 - Prova gratis `tools/xray/prova_mani.py`: 30/30 (5 nuove, sezione 6).
 - Il SELFIE non cambia. Le mani nel CORPO si cercano ancora solo con ARKit (con la persona tenuta da Vision restano sugli avambracci).
 - Mockup: nessun cambio (la persona del mockup è simulata e sempre intera). Orologio: niente raggi X.
+- **Compila verde al primo colpo** (5ad943d, run 49899868699): zero errori, zero warning, 132 prove della voce, prove del dialogo.
+  Minuti GitHub: 0 (repository pubblico). Crediti API: 0.
