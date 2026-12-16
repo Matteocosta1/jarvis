@@ -4532,3 +4532,6 @@ Contiene la 27 (non ancora provata sul telefono: nessuna riga della 27 in jarvis
      niente scatti a 15 Hz;
   4. nel CORPO, quando la persona principale tenuta da Vision cambia, si riparte da quella nuova (senza scivolare da quella di prima).
 - **Debug della 29 riletto tutto:** correzioni, testa sugli occhi, persona da Vision, gambe nascoste, misure, cambi di modo e pausa.
+- **15.0 (30)** (il signore: «15.0 (30)»): **Compila verde al primo colpo** (a4f385c, run 49925160235): zero errori, zero warning,
+  132 prove della voce, prove del dialogo. Minuti GitHub: 0 (repository pubblico). Crediti API: 0. Contiene la 29 e tutto quello qui
+  sopra; build 30 su iPhone, Watch e complicazione.
