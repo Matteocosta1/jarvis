@@ -4460,3 +4460,5 @@ Sul ramo di prova `claude/xray-2-3`: `claude/build-23` resta sulla 15.0 (24) (pe
   allo specchio) scarto 3e-12; la mano che si muove a ~1 m/s: 59 mm dal vero (26) → 33 mm (27); ferma, tremolio 2,1 → 1,35 mm.
 - Mockup: nessun cambio (sono calcoli interni dell'app). Orologio: niente raggi X (serve la fotocamera).
 - Da verificare sul telefono: la fluidità vera (righe `-lavoro`, `-nomi`, `-camera`, `-mani` in jarvis_fotogrammi).
+- **Compila verde al primo colpo** (c1f83ce, run 49735353129, 16 min): zero errori, zero warning, 132 prove della voce, prove del
+  dialogo. Minuti GitHub: 0 (repository pubblico). Crediti API: 0. Build 27 (il signore: «15.0 (27)») su iPhone, Watch e complicazione.
