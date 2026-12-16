@@ -4402,5 +4402,27 @@ Sul ramo di prova `claude/xray-2-3`: `claude/build-23` resta sulla 15.0 (24) (pe
   volta»): non sono più salvate; restano finché gli Occhi sono aperti. Uguale nel mockup (prova nuova in tools/prova_mockup.py).
 - Prove della voce: 10 frasi lunghe nuove. Costi: minuti GitHub 0 (repository pubblico); crediti API ~0 (lo strumento descritto
   aggiunge circa 200 token in cache per chiamata, una riscrittura della cache al primo uso).
-- Le persone in un video, più persone insieme, il corpo intero nel SELFIE e le mani complete: nella 27 (il signore, 03:03:
-  «non fare tante build… fai la 27 comprendente anche le persone di un video, anche le altre persone»).
+- **Tutto nella 26** (il signore, 03:06: «fai tutto nella 26»; prima: «la mano fa vedere solo le ossa… il braccio non si capisce…
+  vorrei un raggi X completo… anche le persone di un video, anche le altre persone, voglio che faccia tutto»):
+  1. **la mano completa**: ossa, muscoli, vasi e pelle (Human Atlas, BodyParts3D 4.0, `tools/xray/mano.py`), piegata dalle sue 17
+     ossa con SCNSkinner; destra e sinistra (allo specchio); su tutte le persone, in tutti e due i modi. Col SELFIE le dita seguono
+     Vision (fino a due mani) e hanno la loro lunghezza vera: il palmo alla sua distanza, ogni osso sul raggio del suo punto, piegato
+     verso il palmo. Nel CORPO le dita viste da Vision si agganciano al polso di ARKit; se no la mano sta sull'avambraccio. Gli strati
+     della mano seguono quelli del pannello (Mano = le ossa della mano; Muscoli, Vasi, Contorno); la scorciatoia Organi ora ha anche
+     la Mano (le ossa, come lo scheletro). Il corpo non ha più le mani dentro (prima: pelle e ossa senza muscoli né vasi);
+  2. **il braccio del SELFIE segue la mano**: dalla spalla del busto al polso della mano vista, col gomito in giù e in fuori (o dove
+     Vision vede il gomito); senza la mano, al polso del corpo visto da Vision (bastano le spalle, non servono più le anche); se no
+     giù come prima. Se la mano sembra più lontana del braccio, si avvicina sul suo raggio (resta sul punto giusto dello schermo);
+  3. **le altre persone e quelle di un video** (fotocamera dietro e davanti): Vision vede tutte le persone (il 3D di Vision ne vede
+     una sola: verificato), fino a 3 oltre la principale, col modello leggero (circa un quarto dei triangoli, letto solo quando
+     serve). Ognuna alla distanza data dal suo busto (in un video sembra lontana quanto dice la sua grandezza e cade giusta sullo
+     schermo), dalla vita in su se le anche non si vedono, di spalle se i lati lo dicono; testa dagli occhi o dalle orecchie. ARKit da
+     solo non vede le persone in TV (perché, Apple non lo scrive): ora le prende Vision. Righe: «MANO/MANI AGGANCIATE», «UN'ALTRA
+     PERSONA» / «ALTRE n PERSONE» (SELFIE), «RAGGI X · n PERSONE AGGANCIATE» (CORPO);
+  4. Vision: 15 volte al secondo le persone in tutti e due i modi (prima 7,5 da vicino col SELFIE e niente nel CORPO), le mani 30
+     col SELFIE e 15 nel CORPO. Il polso del corpo a riposo è ora il centro del polso (dove lo vedono ARKit e Vision).
+  - Prova gratis `tools/xray/prova_mani.py` (numpy, le stesse formule): 20/20. La mano sullo schermo resta a 1–5,5 px da quella
+    vera (il metodo di prima, dita piatte e accorciate: 11–24 px), ossa della lunghezza giusta, il bordo del polso fermo sul braccio
+    (0,000 mm), il gomito giusto, le altre persone coi punti del modello sui punti di Vision (0,00 px) di fronte, di spalle, in un
+    video e col selfie a specchio. Da verificare sul telefono: tutto quello che vede la fotocamera vera (la prova usa punti finti).
+  - Dati: `xray-corpo.bin` 1,8 MB (con le mani), `xray-testa.bin` 1,6 MB (senza la vecchia mano), leggeri 0,36 + 0,56 MB.

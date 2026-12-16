@@ -7,6 +7,7 @@ import sys, json, gzip, re, struct, subprocess, base64, math, numpy as np
 sys.path.insert(0, '/home/claude/xray/strumenti')
 from leggi import semplifica
 from stl import leggi_stl, REG
+from mano import taglia_mani, osso_della_mano
 
 HA = '/home/claude/xray/fonti/human-atlas/'
 J = json.load(open(HA + 'public/models/atlas.json')); PARTI = J['parts']
@@ -15,7 +16,8 @@ COLLO = 1.445                                    # sotto questa quota c'è il co
 cy = lambda p: (p['bounds'][0][1] + p['bounds'][1][1]) / 2
 nome = lambda p: p['name'].lower()
 
-SCHELETRO = lambda p: p['system'] == 'skeletal' and cy(p) < 1.43 and 'tooth' not in nome(p) and 'hyoid' not in nome(p)
+SCHELETRO = lambda p: p['system'] == 'skeletal' and cy(p) < 1.43 and 'tooth' not in nome(p) and 'hyoid' not in nome(p) and not osso_della_mano(p['name'])
+# 16 dic: le mani (ossa, muscoli, vasi, pelle) sono a parte, in mano.py: si piegano con le dita
 ORGANI_N = ['wall of ventricle', 'wall of right atrium', 'wall of left atrium', 'stomach', 'duodenum', 'ascending colon', 'descending colon',
             'transverse colon', 'sigmoid colon', 'rectum', 'gallbladder', 'pancreas', 'esophagus', 'left kidney', 'right kidney', 'urinary bladder',
             'spleen', 'trachea', 'main bronchus', 'segmental bronchial tree', 'ureter']
@@ -63,7 +65,13 @@ for k, lista in scelte.items():
         pos, idx = mesh(p)
         if k == 'pelle':                          # la pelle del corpo si ferma al collo: sopra c'è quella della testa
             idx = idx[pos[idx].mean(1)[:, 1] < COLLO]
+        if k == 'pelle':                          # 16 dic: la pelle delle mani, piena (le dita si piegano), va a mano.py
+            PELLE_MANO = (pos - CENTRO, taglia_mani(pos - CENTRO, idx)[1])
         pos, idx = semplifica(pos, idx, QUOTE[k])
+        if k == 'pelle':                          # e il corpo senza le mani (lo stesso piano del polso)
+            idx, _ = taglia_mani(pos - CENTRO, idx)
+            usati = np.unique(idx); mappa = -np.ones(len(pos), np.int64); mappa[usati] = np.arange(len(usati))
+            pos, idx = pos[usati], mappa[idx]
         pezzi.append((p['name'], pos, idx))
     strati[k] = pezzi
 for fma, n in [('FMA7197', 'Liver'), ('FMA7333', 'Upper lobe of right lung'), ('FMA7337', 'Lower lobe of right lung'), ('FMA7383', 'Middle lobe of right lung'),

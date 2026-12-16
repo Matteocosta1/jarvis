@@ -21,3 +21,16 @@ Fonti (da clonare a parte, in `/home/claude/xray/fonti/`):
 - OrganUI skeleton-3d (github.com/organui/skeleton-3d): `public/models/skeleton.glb` (BodyParts3D 3.0, CC BY-SA 2.1 JP), la mano.
 
 Attribuzione obbligatoria (mockup e app): «BodyParts3D, © The Database Center for Life Science» con le due licenze.
+
+## 16 dic 2026 · 15.0 (26): la mano completa e le altre persone
+`mano.py` prepara la mano completa dalla mano destra di Human Atlas (BodyParts3D 4.0), nel sistema del corpo: ossa (carpo,
+metacarpi, falangi), muscoli (lombricali, interossei, tenar, ipotenar), vasi (arcate palmari, arterie e vene digitali) e pelle (la
+pelle oltre il polso, piena). Ogni vertice ha fino a 4 delle 17 ossa (palmo, 3 del pollice, 3 per dito, avambraccio) col suo peso:
+vicino alle giunture sfuma verso l'osso accanto; il bordo del polso è tutto sull'avambraccio (resta attaccato al braccio). La
+sinistra è la destra allo specchio più lo spostamento `sx`. `corpo.py` toglie dal corpo le ossa e la pelle delle mani (stesso piano
+del polso). `app.py` le scrive in `xray-corpo.bin` (strati `mano_*`, blocco `o`: 4 ossa e 4 pesi per vertice; intestazione `mano`),
+più i modelli leggeri per le altre persone (`xray-testa-leggera.bin`, `xray-corpo-leggero.bin`, circa un quarto dei triangoli) e
+`xray/mano.txt` per il mockup. La testa non ha più la vecchia mano (solo ossa, dal 3.0).
+`prova_mani.py` (gratis, numpy) rifà i conti dell'app: dalle dita di Vision alle ossa e alla pelle (destra e sinistra, palmo e dorso,
+dita dritte, piegate, pugno), il gomito tra spalla e polso, un'altra persona vista da Vision (di fronte, di spalle, in un video, col
+selfie a specchio): `python3 tools/xray/prova_mani.py`.

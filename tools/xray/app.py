@@ -4,7 +4,9 @@ Per ogni strato: posizioni int16 nel riquadro dell'intestazione (v×3), peso uin
 Testa: cranio, cervello, muscoli, occhi, pelle (il contorno) e mano (un pezzo per osso, con i capi per seguire le dita).
 Corpo: scheletro, organi, muscoli, vasi, pelle; i triangoli ordinati per segmento (busto, braccia, avambracci, cosce, gambe) per
 muovere ogni segmento con lo scheletro di ARKit (fotocamera dietro). Le giunture a riposo sono quelle del modello."""
-import runpy, json, struct, zlib, math, numpy as np
+import runpy, json, struct, zlib, math, gzip, base64, sys, numpy as np
+sys.path.insert(0, '/home/claude/xray/strumenti')
+from leggi import semplifica
 
 T = runpy.run_path('/home/claude/xray/strumenti/costruisci.py')
 C = runpy.run_path('/home/claude/xray/strumenti/corpo.py')
@@ -23,7 +25,10 @@ def scrivi(percorso, intest, strati):
         q = np.round((s['pos'] - lo) / (hi - lo) * 65535).astype('<u2')
         big = len(s['pos']) > 65535
         voce = {'nome': s['nome'], 'v': int(len(s['pos'])), 't': int(len(s['idx'])), 'p': agg(q.tobytes()),
-                'j': agg(np.asarray(s['peso'], np.uint8).tobytes()), 'i': agg(s['idx'].astype('<u4' if big else '<u2').tobytes()), 'i32': big}
+                'j': agg(np.asarray(s.get('peso', np.zeros(len(s['pos']))), np.uint8).tobytes()),
+                'i': agg(s['idx'].astype('<u4' if big else '<u2').tobytes()), 'i32': big}
+        if 'ossa' in s:                           # 16 dic, la mano: per vertice 4 ossa (uint8) e 4 pesi (uint8, somma 255)
+            voce['o'] = agg(np.hstack([s['ossa'], s['pesi']]).astype(np.uint8).tobytes())
         voce.update(s.get('extra', {}))
         intest['strati'].append(voce)
     h = json.dumps(intest, separators=(',', ':'), ensure_ascii=False).encode(); h += b' ' * (-len(h) % 4)
@@ -60,13 +65,12 @@ manoP = np.vstack(pos)
 carpo = np.vstack([p for n, p, _ in ossa if not any(k in n for k in ['metacarpal', 'phalanx'])])
 mcp = {k: next(x['base'] for x in pezzi if f'{k}-finger-proximal-phalanx' in x['n']) for k in ['index', 'middle', 'little']}
 polso = [float(carpo[:, 0].mean()), float(carpo[:, 1].min() + .004), float(carpo[:, 2].mean())]
-testa_strati.append({'nome': 'mano', 'pos': manoP, 'idx': np.vstack(idx), 'peso': np.zeros(len(manoP)),
-                     'extra': {'pezzi': pezzi, 'polso': r4(polso), 'mcp': {k: v for k, v in mcp.items()}}})
+# 16 dic: la mano della testa (solo le ossa, dal 3.0) non va più nell'app: la mano completa è nel corpo (mano.py)
 occhi = {n: p for n, p, _ in T['occhi']}
 eye = {'sx': r4(occhi['Left sclera'].mean(0)), 'dx': r4(occhi['Right sclera'].mean(0))}
 c7 = next(p for n, p, _ in T['cranio'] if n == 'Seventh cervical vertebra')
 intest_t = {'perno': r4(T['PERNO']), 'occhi': eye, 'collo': r4([0, c7[:, 1].mean(), c7[:, 2].mean()]),
-            'etichette': [e for e in T['etichette']], 'fonte': T['testa_j']['fonte'] if 'testa_j' in T else 'BodyParts3D, © DBCLS'}
+            'etichette': [e for e in T['etichette'] if e['s'] != 'mano'], 'fonte': T['testa_j']['fonte'] if 'testa_j' in T else 'BodyParts3D, © DBCLS'}
 print('occhi del modello', eye, 'distanza', round(float(np.linalg.norm(np.array(eye['sx']) - np.array(eye['dx']))) * 1000, 1), 'mm')
 scrivi('/home/claude/jarvis/Untitled Project/xray-testa.bin', intest_t, testa_strati)
 
@@ -144,5 +148,54 @@ for e in C['etichette']:
     eti_c.append({'s': e['s'], 't': e['t'], 'p': e['p'], 'g': segmento_nome(nome) if nome else 0})
 intest_c = {'giunture': {k: r4(v) for k, v in G.items()}, 'segmenti': SEG, 'etichette': eti_c,
             'fonte': 'BodyParts3D, © The Database Center for Life Science: 4.0 CC BY 4.0; 3.0 CC BY-SA 2.1 JP'}
-scrivi('/home/claude/jarvis/Untitled Project/xray-corpo.bin', intest_c, corpo_strati)
+# ── 16 dic: le mani (ossa, muscoli, vasi, pelle) con le ossa per vertice ──
+M = runpy.run_path('/home/claude/xray/strumenti/mano.py')
+mani = M['costruisci'](C['PELLE_MANO'])
+intest_c['mano'] = M['intestazione']()
+for m in mani: print(f"  {m['nome']:13s} {len(m['pos']):6d} vertici {len(m['idx']):6d} triangoli")
+scrivi('/home/claude/jarvis/Untitled Project/xray-corpo.bin', intest_c, corpo_strati + mani)
 print('etichette del corpo', [(e['t'], SEG[e['g']]) for e in eti_c])
+
+
+# ── 16 dic: le versioni leggere per le altre persone (persone vicine, lontane, in un video): circa un quarto dei triangoli ──
+def compatta(P, I):
+    u = np.unique(I); m = -np.ones(len(P), np.int64); m[u] = np.arange(len(u)); return P[u], m[I]
+
+
+def leggero(st, quota):
+    out = []
+    for s in st:
+        P, I = s['pos'], s['idx']
+        gruppi = s.get('extra', {}).get('segmenti')
+        if not gruppi:
+            p, i = semplifica(*compatta(P, I), quota)
+            out.append({'nome': s['nome'], 'pos': p, 'idx': i, 'peso': np.zeros(len(p))}); continue
+        pp, ii, gg, base, t0 = [], [], [], 0, 0
+        for k, a, n in gruppi:
+            p, i = semplifica(*compatta(P, I[a:a + n]), quota)
+            pp.append(p); ii.append(i + base); base += len(p); gg.append([k, t0, int(len(i))]); t0 += len(i)
+        out.append({'nome': s['nome'], 'pos': np.vstack(pp), 'idx': np.vstack(ii), 'peso': np.zeros(base), 'extra': {'segmenti': gg}})
+    return out
+
+
+tl = leggero(testa_strati, .22)
+scrivi('/home/claude/jarvis/Untitled Project/xray-testa-leggera.bin', dict(intest_t), tl)
+cl = leggero(corpo_strati, .3) + M['costruisci'](C['PELLE_MANO'], .45)
+scrivi('/home/claude/jarvis/Untitled Project/xray-corpo-leggero.bin', dict(intest_c), cl)
+print('leggeri: testa', sum(len(s['idx']) for s in tl), 'triangoli, corpo', sum(len(s['idx']) for s in cl))
+
+# ── la mano per il mockup (xray/mano.txt, come corpo.txt: 'XRAY', l'intestazione, i blocchi; in gzip e base64) ──
+lo = np.min([m['pos'].min(0) for m in mani], 0) - .001; hi = np.max([m['pos'].max(0) for m in mani], 0) + .001
+mj = dict(intest_c['mano']); mj['riquadro'] = [lo.round(5).tolist(), hi.round(5).tolist()]; mj['strati'] = []
+bl, off = [], 0
+def agg_m(b):
+    global off
+    b = b + b'\0' * (-len(b) % 4); bl.append(b); o = off; off += len(b); return o
+for m in mani:
+    q = np.round((m['pos'] - lo) / (hi - lo) * 65535).astype('<u2')
+    mj['strati'].append({'nome': m['nome'], 'v': int(len(m['pos'])), 't': int(len(m['idx'])), 'p': agg_m(q.tobytes()),
+                         'i': agg_m(m['idx'].astype('<u2').tobytes()), 'o': agg_m(np.hstack([m['ossa'], m['pesi']]).astype(np.uint8).tobytes())})
+h = json.dumps(mj, separators=(',', ':'), ensure_ascii=False).encode(); h += b' ' * (-len(h) % 4)
+z = gzip.compress(b'XRAY' + struct.pack('<I', len(h)) + h + b''.join(bl), 9, mtime=0)
+open('/home/claude/xray/mano.txt', 'w').write(base64.b64encode(z).decode())
+print('mano.txt', len(z) // 1024, 'KB')

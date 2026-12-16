@@ -1,0 +1,304 @@
+"""Prova gratis (numpy) delle formule nuove degli X-RAY (16 dic 2026), le stesse di RaggiX.swift:
+1. la mano: le dita viste da Vision (2D) → le giunture in 3D (palmo piatto alla sua distanza, ogni osso sul raggio del suo punto,
+   lungo quanto a riposo, piegato verso il palmo) → le 17 ossa (cornici) → la pelle piegata (SCNSkinner: somma pesata delle matrici).
+   Mani destre e sinistre (allo specchio), palmo verso la fotocamera e di dorso, dita dritte, piegate, pugno.
+2. il gomito (due ossa) tra spalla e polso, dalla parte del polo.
+3. un'altra persona vista da Vision (anche in un video): la distanza dalla misura del busto, i punti sul piano, i segmenti in posa:
+   i punti del modello in posa devono cadere sui punti di Vision; di fronte e di spalle (fotocamera dietro).
+Uso: python3 tools/xray/prova_mani.py (legge Untitled Project/xray-corpo.bin). Esce con 1 se una prova non passa."""
+import zlib, json, struct, sys, os, numpy as np
+
+QUI = os.path.dirname(os.path.abspath(__file__))
+BIN = os.path.join(QUI, '..', '..', 'Untitled Project', 'xray-corpo.bin')
+rng = np.random.default_rng(16122026)
+esiti = []
+
+
+def prova(ok, testo):
+    esiti.append(bool(ok)); print(('✓ ' if ok else '✗ ') + testo)
+
+
+def leggi(percorso):
+    d = zlib.decompress(open(percorso, 'rb').read(), -15)
+    L = struct.unpack('<I', d[4:8])[0]; h = json.loads(d[8:8 + L]); base = 8 + L
+    lo, hi = np.array(h['riquadro'][0]), np.array(h['riquadro'][1]); S = {}
+    for s in h['strati']:
+        q = np.frombuffer(d, '<u2', s['v'] * 3, base + s['p']).reshape(-1, 3).astype(float)
+        I = np.frombuffer(d, '<u4' if s['i32'] else '<u2', s['t'] * 3, base + s['i']).reshape(-1, 3).astype(int)
+        o = None
+        if 'o' in s:
+            b = np.frombuffer(d, np.uint8, s['v'] * 8, base + s['o']).reshape(-1, 8); o = (b[:, :4].astype(int), b[:, 4:].astype(float) / 255)
+        S[s['nome']] = (lo + q / 65535 * (hi - lo), I, o)
+    return h, S
+
+
+# ── le formule dell'app (PoseRaggiX, ManoRaggiX) ──
+def cornice(a, b, lat=None, avanti=None, verso=-1.0):
+    d = (b - a) * verso
+    if np.linalg.norm(d) <= 1e-3: return None
+    y = d / np.linalg.norm(d)
+    if lat is not None: x = lat - y * (lat @ y)
+    else:
+        x = np.cross(y, avanti if avanti is not None else np.array([0, 0, 1.0]))
+        if np.linalg.norm(x) < .05: x = np.cross(y, np.array([0, 1.0, 0]))
+    if np.linalg.norm(x) <= 1e-4: return None
+    x = x / np.linalg.norm(x); return (a, x, y, np.cross(x, y))
+
+
+def matrice(c, s=1.0):
+    o, x, y, z = c; M = np.eye(4); M[:3, 0] = x * s; M[:3, 1] = y * s; M[:3, 2] = z * s; M[:3, 3] = o; return M
+
+
+def punto(M, p): return (M @ np.append(p, 1))[:3]
+
+
+def gomito(S, W, lu, lf, polo):
+    d = W - S; D0 = np.linalg.norm(d); u = d / D0 if D0 > 1e-5 else np.array([0, -1.0, 0])
+    D = min(max(D0, abs(lu - lf) + .001), lu + lf - .001)
+    a = (lu * lu - lf * lf + D * D) / (2 * D); h = np.sqrt(max(0, lu * lu - a * a))
+    p = polo - u * (polo @ u)
+    if np.linalg.norm(p) < 1e-4: p = np.cross(u, [1, 0, 0])
+    return S + u * a + p / np.linalg.norm(p) * h
+
+
+def sul_raggio(C, u, P, L, vicino):
+    oc = P - C; b = u @ oc; disc = b * b - (oc @ oc - L * L)
+    t = b if disc < 0 else (b - np.sqrt(disc) if vicino else b + np.sqrt(disc))
+    return C + u * max(.01, t)
+
+
+class Mano:
+    def __init__(self, info, destra):
+        self.info = info; self.destra = destra
+        sp = np.array(info['sx'])
+        self.specchio = np.eye(4) if destra else (np.block([[np.eye(3), sp[:, None]], [np.zeros((1, 3)), np.ones((1, 1))]]) @ np.diag([-1, 1, 1, 1.0]))
+        self.riposo = {k: (np.array(v) if destra else np.array(v) * [-1, 1, 1] + sp) for k, v in info['giunture'].items()}
+        lat = self.riposo['indexMCP'] - self.riposo['littleMCP']
+        self.cornici = [cornice(self.riposo[o['da']], self.riposo[o['a']], lat, verso=1) for o in info['ossa']]
+
+    def posa(self, L, A=None):
+        r = self.riposo; W, MM, MI, ML = L['wrist'], L['middleMCP'], L['indexMCP'], L['littleMCP']
+        lat = MI - ML; v0 = cornice(W, MM, lat, verso=1)
+        sP = min(1.8, max(.5, np.linalg.norm(MM - W) / max(.001, np.linalg.norm(r['middleMCP'] - r['wrist']))))
+        M = [np.eye(4)] * len(self.info['ossa'])
+        M[0] = matrice(v0, sP) @ np.linalg.inv(matrice(self.cornici[0])) @ self.specchio
+        for i, o in enumerate(self.info['ossa']):
+            if i == 0: continue
+            if o['padre'] < 0: M[i] = (A @ self.specchio) if A is not None else M[0]; continue
+            v = cornice(L[o['da']], L[o['a']], lat, verso=1) if o['da'] in L and o['a'] in L else None
+            if v is not None and self.cornici[i] is not None:
+                a, b = L[o['da']], L[o['a']]
+                s = min(1.8, max(.5, np.linalg.norm(b - a) / max(.001, np.linalg.norm(r[o['a']] - r[o['da']]))))
+                M[i] = matrice(v, s) @ np.linalg.inv(matrice(self.cornici[i])) @ self.specchio
+            else:
+                M[i] = M[o['padre']] if o['padre'] < i else M[0]
+        return np.array(M)
+
+
+def skin(P, o, M):
+    idx, w = o; Ph = np.hstack([P, np.ones((len(P), 1))]); out = np.zeros((len(P), 3))
+    for k in range(4): out += w[:, k, None] * np.einsum('nij,nj->ni', M[idx[:, k]], Ph)[:, :3]
+    return out
+
+
+# ── la fotocamera: in 0, guarda verso −z (come SceneKit); 1920×1440, fx 1450 px ──
+F, LARGO, ALTO = 1450.0, 1440.0, 1920.0
+
+
+def proietta(P): return np.array([LARGO / 2 + F * P[0] / -P[2], ALTO / 2 - F * P[1] / -P[2]])
+
+
+def nel_mondo(s, d): return np.array([(s[0] - LARGO / 2) / F * d, -(s[1] - ALTO / 2) / F * d, -d])
+
+
+def rot(asse, ang):
+    a = np.asarray(asse, float); a /= np.linalg.norm(a)
+    K = np.array([[0, -a[2], a[1]], [a[2], 0, -a[0]], [-a[1], a[0], 0]]); return np.eye(3) + np.sin(ang) * K + (1 - np.cos(ang)) * K @ K
+
+
+h, S = leggi(BIN)
+info = h['mano']
+CATENE = [['thumbCMC', 'thumbMP', 'thumbIP', 'thumbTip']] + [[f'{d}MCP', f'{d}PIP', f'{d}DIP', f'{d}Tip'] for d in ['index', 'middle', 'ring', 'little']]
+
+
+def mano_vera(mano, curl, R, T):
+    """le giunture vere: a riposo, dita piegate di `curl` verso il palmo a ogni giuntura, poi girate (R) e spostate (T)"""
+    r = mano.riposo; L = {k: v.copy() for k, v in r.items()}
+    lat = r['indexMCP'] - r['littleMCP']; dita = r['middleMCP'] - r['wrist']
+    palmo = np.cross(lat, dita) * (1 if mano.destra else -1); palmo /= np.linalg.norm(palmo)
+    asse = np.cross(dita, palmo); asse /= np.linalg.norm(asse)          # ruotare di +curl porta le dita verso il palmo
+    for cat in CATENE:
+        for i in range(len(cat) - 1):
+            Q = rot(asse, curl if 'thumb' not in cat[0] else curl * .6)
+            for j in cat[i + 1:]: L[j] = L[cat[i]] + Q @ (L[j] - L[cat[i]])
+    c = r['wrist']
+    return {k: R @ (v - c) + T for k, v in L.items() if k != 'avambraccio'}, palmo
+
+
+def piatta(mano, punti2d, k=1.0):
+    """il metodo di prima (15.0 (25)): tutte le giunture sul piano del palmo, ogni osso accorciato quanto sullo schermo"""
+    r = mano.riposo
+    d = F * np.linalg.norm(r['wrist'] - r['middleMCP']) * k / np.linalg.norm(punti2d['wrist'] - punti2d['middleMCP'])
+    return {q: nel_mondo(p, d) for q, p in punti2d.items()}
+
+
+def ricostruisci(mano, punti2d, k=1.0):
+    """come l'app: la distanza dalla misura del palmo, il palmo piatto, ogni osso sul raggio del suo punto"""
+    r = mano.riposo
+    pixel = np.linalg.norm(punti2d['wrist'] - punti2d['middleMCP'])
+    d = F * np.linalg.norm(r['wrist'] - r['middleMCP']) * k / pixel
+    C = np.zeros(3)
+    piano = {q: nel_mondo(p, d) for q, p in punti2d.items()}
+    raggio = {q: nel_mondo(p, 1) / np.linalg.norm(nel_mondo(p, 1)) for q, p in punti2d.items()}
+    L = {q: piano[q] for q in ['wrist', 'thumbCMC', 'indexMCP', 'middleMCP', 'ringMCP', 'littleMCP']}
+    np_ = np.cross(piano['indexMCP'] - piano['littleMCP'], piano['middleMCP'] - piano['wrist'])
+    if not mano.destra: np_ = -np_
+    verso = np_ @ (C - piano['wrist']) > 0
+    for cat in CATENE:
+        for i in range(1, len(cat)):
+            L[cat[i]] = sul_raggio(C, raggio[cat[i]], L[cat[i - 1]], np.linalg.norm(r[cat[i]] - r[cat[i - 1]]) * k, verso)
+    return L
+
+
+print('\n== 1. la mano: dalle dita di Vision alle ossa e alla pelle ==')
+for destra in (True, False):
+    mano = Mano(info, destra)
+    nome = 'destra' if destra else 'sinistra'
+    pelle_o = S['mano_pelle']
+    for curl, titolo in [(0.0, 'dita dritte'), (.45, 'dita piegate (26°)'), (1.1, 'pugno (63°)')]:
+        for verso_palmo, ang in [('palmo verso la fotocamera', 0.0), ('dorso verso la fotocamera', np.pi)]:
+            # la mano davanti al viso a 40 cm, dita in su, girata come richiesto
+            r = mano.riposo; dita = r['middleMCP'] - r['wrist']; lat = r['indexMCP'] - r['littleMCP']
+            palmo = np.cross(lat, dita) * (1 if destra else -1)
+            # R0 porta le dita in su (+y) e il palmo verso la fotocamera (+z)
+            y0 = dita / np.linalg.norm(dita); z0 = palmo - y0 * (palmo @ y0); z0 /= np.linalg.norm(z0); x0 = np.cross(y0, z0)
+            R0 = np.vstack([x0, y0, z0])
+            R = rot([0, 1, 0], ang) @ rot([1, 0, 0], .15) @ R0
+            vere, _ = mano_vera(mano, curl, R, np.array([.03, -.05, -.40]))
+            p2 = {q: proietta(p) + rng.normal(0, .6, 2) for q, p in vere.items()}
+            L = ricostruisci(mano, p2)
+            e3 = np.mean([np.linalg.norm(L[q] - vere[q]) for q in vere]) * 1000
+            e2 = np.max([np.linalg.norm(proietta(L[q]) - p2[q]) for q in vere])
+            # la pelle: con le ossa ricostruite e con quelle vere
+            Mv = mano.posa(vere); Mr = mano.posa(L); Mp = mano.posa(piatta(mano, p2))
+            Pv = skin(pelle_o[0], pelle_o[2], Mv); Pr = skin(pelle_o[0], pelle_o[2], Mr); Pp = skin(pelle_o[0], pelle_o[2], Mp)
+            e2p = np.median([np.linalg.norm(proietta(a) - proietta(b)) for a, b in zip(Pv[::7], Pr[::7])])
+            e2v = np.median([np.linalg.norm(proietta(a) - proietta(b)) for a, b in zip(Pv[::7], Pp[::7])])
+            # lunghezze delle ossa ricostruite (devono restare quelle vere)
+            lun = max(abs(np.linalg.norm(L[c[i]] - L[c[i - 1]]) - np.linalg.norm(r[c[i]] - r[c[i - 1]])) for c in CATENE for i in range(1, 4)) * 1000
+            # quello che si vede: le giunture sui punti di Vision, la pelle sullo schermo vicina a quella vera (meglio del metodo
+            # di prima, o uguale a dita dritte), le ossa lunghe quanto sono; la profondità (3D) si riporta soltanto
+            ok = e2 < 2.5 and e2p < 7 and lun < 2 and (e2p <= e2v + .3)
+            prova(ok, f'{nome}, {titolo}, {verso_palmo}: giunture sui punti di Vision (max {e2:.1f} px), pelle sullo schermo '
+                      f'{e2p:.1f} px (prima {e2v:.1f}), ossa lunghe giuste (±{lun:.1f} mm), profondità media {e3:.0f} mm')
+
+# la pelle resta attaccata al braccio: col polso piegato il bordo del polso (pesato sull'avambraccio) non si muove
+mano = Mano(info, True)
+P, I, o = S['mano_pelle']
+idx, w = o
+bordo = (w[:, 0] == 1) & (idx[:, 0] == 16)
+vere, _ = mano_vera(mano, .6, rot([1, 0, 0], .5), np.zeros(3))
+A = np.eye(4)
+M = mano.posa(vere, A)
+spost = np.linalg.norm(skin(P, o, M)[bordo] - P[bordo], axis=1).max() * 1000
+prova(bordo.sum() > 20 and spost < .01, f'il bordo del polso ({bordo.sum()} vertici) resta sul braccio col polso e le dita piegati (spostamento {spost:.3f} mm)')
+# pesi: somma 1, ossa valide
+tutti_ok = all(abs(S[n][2][1].sum(1) - 1).max() < .01 and S[n][2][0].max() < len(info['ossa']) for n in ['mano_ossa', 'mano_muscoli', 'mano_vasi', 'mano_pelle'])
+prova(tutti_ok, 'i pesi di ogni vertice sommano 1 e le ossa sono tra le 17')
+# la sinistra: allo specchio, attaccata al polso sinistro del corpo (a riposo la matrice dell'avambraccio è l'identità)
+G = {k: np.array(v) for k, v in h['giunture'].items()}
+ms = Mano(info, False)
+off = np.linalg.norm(ms.riposo['wrist'] - (G['polso_sx'] if 'polso_sx' in G else ms.riposo['wrist']))
+Ps = skin(P, o, np.array([ms.specchio] * 17))
+prova(Ps[:, 0].mean() > 0 and np.linalg.norm(Ps.mean(0)[[1, 2]] - P.mean(0)[[1, 2]]) < .005,
+      f'la mano sinistra (specchio) sta dal lato sinistro del corpo (x medio {Ps[:, 0].mean():+.3f} m), alla stessa altezza della destra')
+
+print('\n== 2. il gomito tra spalla e polso ==')
+peggio = 0; lato_ok = True
+for _ in range(400):
+    S_ = rng.normal(0, .3, 3); lu, lf = rng.uniform(.25, .33), rng.uniform(.22, .3)
+    W_ = S_ + rng.normal(0, 1, 3) * rng.uniform(.05, lu + lf - .02) / np.sqrt(3)
+    polo = rng.normal(0, 1, 3)
+    E = gomito(S_, W_, lu, lf, polo)
+    D = np.linalg.norm(W_ - S_)
+    if abs(lu - lf) + .002 < D < lu + lf - .002:
+        peggio = max(peggio, abs(np.linalg.norm(E - S_) - lu), abs(np.linalg.norm(W_ - E) - lf))
+        u = (W_ - S_) / D; p = polo - u * (polo @ u)
+        if np.linalg.norm(p) > .05 and (E - S_ - u * ((E - S_) @ u)) @ p < 0: lato_ok = False
+prova(peggio < 1e-5 and lato_ok, f'braccio e avambraccio lunghi giusti (scarto {peggio * 1000:.4f} mm), il gomito dalla parte del polo')
+
+print('\n== 3. un\'altra persona (accanto o in un video): dai punti di Vision alla posa ==')
+r = lambda k: G[k]
+busto_r, spalle_r = np.linalg.norm(r('collo') - r('bacino')), np.linalg.norm(r('spalla_sx') - r('spalla_dx'))
+ARTI = [('braccio_dx', 'spalla_dx', 'gomito_dx'), ('avambraccio_dx', 'gomito_dx', 'polso_dx'), ('braccio_sx', 'spalla_sx', 'gomito_sx'),
+        ('avambraccio_sx', 'gomito_sx', 'polso_sx'), ('coscia_dx', 'anca_dx', 'ginocchio_dx'), ('gamba_dx', 'ginocchio_dx', 'caviglia_dx'),
+        ('coscia_sx', 'anca_sx', 'ginocchio_sx'), ('gamba_sx', 'ginocchio_sx', 'caviglia_sx')]
+
+
+def persona_vista(R, T, dimezzata=False):
+    """i punti di Vision di una persona vera (il modello a riposo girato e spostato): collo = tra le spalle, bacino = tra le anche"""
+    nomi = ['spalla_sx', 'spalla_dx', 'gomito_sx', 'gomito_dx', 'polso_sx', 'polso_dx', 'anca_sx', 'anca_dx', 'ginocchio_sx', 'ginocchio_dx', 'caviglia_sx', 'caviglia_dx']
+    V = {k: R @ r(k) + T for k in nomi}
+    V['collo'] = (V['spalla_sx'] + V['spalla_dx']) / 2; V['bacino'] = (V['anca_sx'] + V['anca_dx']) / 2
+    if dimezzata:
+        for k in ['anca_sx', 'anca_dx', 'ginocchio_sx', 'ginocchio_dx', 'caviglia_sx', 'caviglia_dx', 'bacino']: V.pop(k)
+    return V
+
+
+def posa_altra(P, camera, selfie):
+    """come posaAltra nell'app: torna (busto, segmenti, scambia, dietro)"""
+    col, sS, sD = P['collo'], P['spalla_sx'], P['spalla_dx']
+    rLat = (r('anca_sx') - r('anca_dx')) + (r('spalla_sx') - r('spalla_dx'))
+    sc_sp = np.linalg.norm(sS - sD) / spalle_r
+    if 'bacino' in P: bac = P['bacino']; visto = True
+    else:
+        giu = np.cross(sS - sD, col - camera); giu /= np.linalg.norm(giu)
+        if giu[1] > 0: giu = -giu
+        bac = col + giu * busto_r * min(1.3, max(.75, sc_sp)); visto = False
+    rB = cornice(r('bacino'), r('collo'), rLat, verso=1); vB = cornice(bac, col, None, camera - bac, verso=1)
+    lati = (sS - sD) @ vB[1]
+    scambia = selfie and lati < -.04; dietro = (not selfie) and lati < -.04
+    if dietro: vB = cornice(bac, col, None, bac - camera, verso=1)
+    g = lambda k: P.get(k[:-3] + ('_dx' if k.endswith('_sx') else '_sx')) if scambia and k[-3:] in ('_sx', '_dx') else P.get(k)
+    sB = min(1.3, max(.75, np.linalg.norm(bac - col) / busto_r)) if visto else min(1.3, max(.75, sc_sp))
+    busto = matrice(vB, sB) @ np.linalg.inv(matrice(rB))
+    seg = {'busto': busto}
+    padri = {'avambraccio_dx': 'braccio_dx', 'avambraccio_sx': 'braccio_sx', 'gamba_dx': 'coscia_dx', 'gamba_sx': 'coscia_sx'}
+    for nome, x, z in ARTI:
+        va, vz = g(x), g(z)
+        if va is None or vz is None: seg[nome] = seg.get(padri.get(nome, ''), busto); continue
+        cr = cornice(r(x), r(z), None, rB[3]); cv = cornice(va, vz, None, vB[3])
+        s = min(1.3, max(.75, np.linalg.norm(vz - va) / np.linalg.norm(r(z) - r(x))))
+        seg[nome] = matrice(cv, s) @ np.linalg.inv(matrice(cr))
+    return seg, scambia, dietro
+
+
+for titolo, R, T, dimezzata, selfie in [
+        ('di fronte a 3 m (fotocamera dietro)', rot([0, 1, 0], .2), np.array([.3, -.2, -3.0]), False, False),
+        ('di spalle a 4 m (fotocamera dietro)', rot([0, 1, 0], np.pi + .1), np.array([-.4, 0, -4.0]), False, False),
+        ('in un video: dalla vita in su, grande come in TV a 2,5 m', rot([0, 1, 0], -.15) * .18, np.array([0, .05, -2.5]), True, False),
+        ('accanto al selfie (immagine a specchio: lati di Vision scambiati)', rot([0, 1, 0], .1), np.array([.5, -.3, -1.8]), False, True)]:
+    V = persona_vista(R[:3, :3] if R.shape == (3, 3) else R, T, dimezzata)
+    if selfie:   # col selfie Vision guarda l'immagine a specchio: la sua «sinistra» è la destra della persona
+        V = {(k[:-3] + ('_dx' if k.endswith('_sx') else '_sx')) if k[-3:] in ('_sx', '_dx') else k: v for k, v in V.items()}
+    p2 = {k: proietta(v) for k, v in V.items()}
+    # la distanza dalla misura (come l'app): la più piccola tra quella delle spalle e quella del busto
+    d = F * spalle_r / np.linalg.norm(p2['spalla_sx'] - p2['spalla_dx'])
+    if 'bacino' in p2: d = min(d, F * busto_r / np.linalg.norm(p2['collo'] - p2['bacino']))
+    P = {k: nel_mondo(v, d) for k, v in p2.items()}
+    seg, scambia, dietro = posa_altra(P, np.zeros(3), selfie)
+    # i punti del modello in posa (le giunture di ogni segmento) devono cadere sui punti di Vision
+    err = []
+    gs = (lambda k: (k[:-3] + ('_dx' if k.endswith('_sx') else '_sx')) if k[-3:] in ('_sx', '_dx') else k) if scambia else (lambda k: k)
+    for nome, x, z in ARTI:
+        if gs(x) in p2 and gs(z) in p2:
+            err.append(np.linalg.norm(proietta(punto(seg[nome], r(z))) - p2[gs(z)]))
+            err.append(np.linalg.norm(proietta(punto(seg[nome], r(x))) - p2[gs(x)]))
+    e = max(err)
+    atteso_dietro = 'spalle' in titolo
+    prova(e < 1.5 and dietro == atteso_dietro and scambia == selfie,
+          f'{titolo}: le giunture del modello sui punti di Vision (max {e:.2f} px), di spalle {dietro}, lati scambiati {scambia}, a {d:.1f} m')
+
+n = sum(esiti)
+print(f'\n{n}/{len(esiti)} prove passate')
+sys.exit(0 if n == len(esiti) else 1)

@@ -19,11 +19,13 @@ import simd
 // la testa e Vision la mano; da lontano (15 dic, il signore: «agganci la persona e la mostri tutta, con entrambe le fotocamere»)
 // Vision segue il corpo intero, portato alla distanza del viso (con la frontale ARKit non segue il corpo). CORPO (fotocamera dietro): ARKit segue lo scheletro (solo la fotocamera dietro lo fa) e ogni segmento
 // del corpo (busto, braccia, avambracci, cosce, gambe) si muove col suo. Gli strati, l'aspetto, la realtà e le misure sono
-// quelli del pannello del mockup. Anatomia: BodyParts3D, © The Database Center for Life Science (4.0 CC BY 4.0; muscoli del viso,
+// quelli del pannello del mockup. 16 dic (il signore: «un raggi X completo… anche le persone di un video, anche le altre persone»):
+// le mani complete (ossa, muscoli, vasi, pelle) piegate dalle dita viste da Vision, il braccio del SELFIE che segue la mano, e fino
+// a 3 altre persone (vicine, lontane, in un video) viste da Vision, col modello leggero. Anatomia: BodyParts3D, © The Database Center for Life Science (4.0 CC BY 4.0; muscoli del viso,
 // mano, polmoni, fegato, intestino tenue, retto dell'addome e gran dorsale 3.0 CC BY-SA 2.1 JP), in xray-testa.bin e
 // xray-corpo.bin (tools/xray/app.py). Tutto sul telefono: niente cervello, 0 $.
 
-// MARK: Le scelte del pannello (restano salvate, come il mockup chiedeva per l'app)
+// MARK: Le scelte del pannello (16 dic: ripartono da quelle di base a ogni apertura degli Occhi)
 
 nonisolated enum ModoRaggiX: String, Codable, Sendable { case selfie, corpo }
 nonisolated enum ParteRaggiX: String, Codable, Sendable, CaseIterable { case intera, sinistra, destra, lente }
@@ -78,7 +80,7 @@ nonisolated struct ScelteRaggiX: Codable, Equatable, Sendable {
     /// Le scorciatoie del mockup: Ossa, Cervello, Muscoli, Organi, Tutto.
     static var scorciatoie: [(id: String, titolo: String, strati: Set<StratoRaggiX>)] {
         let ossa: Set<StratoRaggiX> = [.cranio, .scheletro, .mano, .contorno], cervello: Set<StratoRaggiX> = [.cranio, .cervello, .contorno]
-        let muscoli: Set<StratoRaggiX> = [.muscoli, .occhi, .contorno], organi: Set<StratoRaggiX> = [.organi, .vasi, .scheletro, .contorno]
+        let muscoli: Set<StratoRaggiX> = [.muscoli, .occhi, .contorno], organi: Set<StratoRaggiX> = [.organi, .vasi, .scheletro, .mano, .contorno]
         return [(id: "ossa", titolo: "Ossa", strati: ossa), (id: "cervello", titolo: "Cervello", strati: cervello),
                 (id: "muscoli", titolo: "Muscoli", strati: muscoli), (id: "organi", titolo: "Organi", strati: organi),
                 (id: "tutto", titolo: "Tutto", strati: Set(StratoRaggiX.allCases))]
@@ -118,20 +120,31 @@ enum SupportoRaggiX {
 
 // MARK: - Il modello (letto una volta, fuori dal thread principale)
 
-nonisolated struct PezzoManoX: Decodable, Sendable {
-    let n: String
-    let v0: Int, nv: Int, t0: Int, nt: Int
-    let base: [Float], punta: [Float]
-    let catena: [String]?
-}
 nonisolated struct StratoIntestX: Decodable, Sendable {
     let nome: String
     let v: Int, t: Int, p: Int, j: Int, i: Int
     let i32: Bool
-    let pezzi: [PezzoManoX]?
-    let polso: [Float]?
-    let mcp: [String: [Float]]?
     let segmenti: [[Int]]?
+    /// 16 dic, la mano: per ogni vertice 4 ossa e 4 pesi (byte, i pesi sommano 255)
+    let o: Int?
+}
+/// 16 dic: un osso della mano (17: palmo, 3 del pollice, 3 per dito, avambraccio), dalle giunture `da` → `a` (i nomi di Vision).
+nonisolated struct OssoManoIntestX: Decodable, Sendable {
+    let n: String
+    let da: String, a: String
+    let padre: Int
+}
+nonisolated struct EtichettaManoX: Decodable, Sendable {
+    let s: String, t: String
+    let p: [Float]
+    let o: Int
+}
+/// 16 dic: la mano completa (destra; la sinistra è allo specchio più `sx`), con le giunture a riposo nel sistema del corpo.
+nonisolated struct ManoIntestX: Decodable, Sendable {
+    let ossa: [OssoManoIntestX]
+    let giunture: [String: [Float]]
+    let sx: [Float]
+    let etichette: [EtichettaManoX]
 }
 nonisolated struct EtichettaIntestX: Decodable, Sendable {
     let s: String, t: String
@@ -147,6 +160,7 @@ nonisolated struct IntestRaggiX: Decodable, Sendable {
     let collo: [Float]?
     let giunture: [String: [Float]]?
     let segmenti: [String]?
+    let mano: ManoIntestX?
 }
 
 /// Un pezzo di strato pronto per SceneKit (uno strato intero, un segmento del corpo o un osso della mano): solo i suoi vertici,
@@ -156,19 +170,23 @@ nonisolated struct ParteX: Sendable {
     let nv: Int
     let posizioni: Data, normali: Data, pesi: Data
     let indici: [UInt16]
+    /// 16 dic, la mano: 4 ossa per vertice (UInt16) e i loro pesi (Float), per SCNSkinner
+    var ossa: Data? = nil
+    var pesiOssa: Data? = nil
 }
 
 /// Uno strato letto dal file: le normali morbide su tutto lo strato, poi diviso nei suoi pezzi (segmenti o ossa), ognuno coi
 /// suoi vertici soli (così la memoria della scheda grafica non si moltiplica per nove).
 nonisolated final class StratoProntoX: @unchecked Sendable {
     let info: StratoIntestX
-    /// Nell'ordine di `info.segmenti` (corpo), di `info.pezzi` (mano), se no uno solo (lo strato intero).
+    /// Nell'ordine di `info.segmenti` (corpo), se no uno solo (lo strato intero).
     let parti: [ParteX]
 
     init?(_ s: StratoIntestX, _ dati: Data, base: Int, lo: [Float], hi: [Float]) {
         let nv = s.v, nt = s.t
         guard !s.i32, nv > 0, nv <= 65536, nt > 0, lo.count == 3, hi.count == 3, base + s.p + nv * 6 <= dati.count,
-              base + s.j + nv <= dati.count, base + s.i + nt * 6 <= dati.count else { return nil }
+              base + s.j + nv <= dati.count, base + s.i + nt * 6 <= dati.count, base + (s.o ?? 0) + (s.o == nil ? 0 : nv * 8) <= dati.count
+        else { return nil }
         var pos = [SIMD3<Float>](repeating: .zero, count: nv)
         var peso = [Float](repeating: 0, count: nv)
         var ind = [UInt16](repeating: 0, count: nt * 3)
@@ -185,6 +203,20 @@ nonisolated final class StratoProntoX: @unchecked Sendable {
             }
             for x in 0..<(nt * 3) { ind[x] = b.loadUnaligned(fromByteOffset: base + s.i + x * 2, as: UInt16.self).littleEndian }
         }
+        // 16 dic, la mano: le 4 ossa e i 4 pesi di ogni vertice
+        var ossaV = [UInt16](), pesiV = [Float]()
+        if let o = s.o {
+            ossaV = [UInt16](repeating: 0, count: nv * 4); pesiV = [Float](repeating: 0, count: nv * 4)
+            dati.withUnsafeBytes { (b: UnsafeRawBufferPointer) in
+                for v in 0..<nv {
+                    for h in 0..<4 {
+                        ossaV[v * 4 + h] = UInt16(b[base + o + v * 8 + h])
+                        pesiV[v * 4 + h] = Float(b[base + o + v * 8 + 4 + h]) / 255
+                    }
+                }
+            }
+        }
+        let conOssa = !ossaV.isEmpty
         var nor = [SIMD3<Float>](repeating: .zero, count: nv)
         for t in 0..<nt {
             let a = Int(ind[t * 3]), c = Int(ind[t * 3 + 1]), d = Int(ind[t * 3 + 2])
@@ -197,8 +229,6 @@ nonisolated final class StratoProntoX: @unchecked Sendable {
         let tagli: [(Int, Int)]
         if let g = s.segmenti {
             tagli = g.map { $0.count == 3 ? ($0[1], $0[2]) : (0, 0) }
-        } else if let m = s.pezzi {
-            tagli = m.map { ($0.t0, $0.nt) }
         } else {
             tagli = [(0, nt)]
         }
@@ -206,7 +236,7 @@ nonisolated final class StratoProntoX: @unchecked Sendable {
         var mappa = [Int32](repeating: -1, count: nv)
         for (t0, n) in tagli {
             guard t0 >= 0, n >= 0, t0 + n <= nt else { return nil }
-            var fp: [Float] = [], fn: [Float] = [], fw: [Float] = [], fi: [UInt16] = []
+            var fp: [Float] = [], fn: [Float] = [], fw: [Float] = [], fi: [UInt16] = [], fo: [UInt16] = [], fx: [Float] = []
             var usati: [Int] = []
             fi.reserveCapacity(n * 3)
             let stima = min(nv, n * 3)
@@ -219,12 +249,14 @@ nonisolated final class StratoProntoX: @unchecked Sendable {
                     fp.append(q.x); fp.append(q.y); fp.append(q.z)
                     fn.append(m.x); fn.append(m.y); fn.append(m.z)
                     fw.append(peso[v]); fw.append(0); fw.append(0); fw.append(1)
+                    if conOssa { for h in 0..<4 { fo.append(ossaV[v * 4 + h]); fx.append(pesiV[v * 4 + h]) } }
                 }
                 fi.append(UInt16(mappa[v]))
             }
             for v in usati { mappa[v] = -1 }
             parti.append(ParteX(nv: usati.count, posizioni: fp.withUnsafeBytes { Data($0) }, normali: fn.withUnsafeBytes { Data($0) },
-                                pesi: fw.withUnsafeBytes { Data($0) }, indici: fi))
+                                pesi: fw.withUnsafeBytes { Data($0) }, indici: fi,
+                                ossa: conOssa ? fo.withUnsafeBytes { Data($0) } : nil, pesiOssa: conOssa ? fx.withUnsafeBytes { Data($0) } : nil))
         }
         info = s
         self.parti = parti
@@ -256,10 +288,26 @@ nonisolated final class ModelloRaggiX: @unchecked Sendable {
     }
 }
 
-/// I due modelli, letti la prima volta che si accendono i raggi X e poi tenuti (3,4 MB compressi).
+/// I due modelli, letti la prima volta che si accendono i raggi X e poi tenuti (3,4 MB compressi). 16 dic: e i due leggeri (circa un
+/// quarto dei triangoli, 0,9 MB) per le altre persone, letti solo quando ne compare una.
 enum ArchivioRaggiX {
     private static var pronti: (testa: ModelloRaggiX, corpo: ModelloRaggiX)?
     private static var inCorso: Task<(testa: ModelloRaggiX, corpo: ModelloRaggiX)?, Never>?
+    private static var leggeriPronti: (testa: ModelloRaggiX, corpo: ModelloRaggiX)?
+    private static var leggeriInCorso: Task<(testa: ModelloRaggiX, corpo: ModelloRaggiX)?, Never>?
+
+    static func leggeri() async -> (testa: ModelloRaggiX, corpo: ModelloRaggiX)? {
+        if let leggeriPronti { return leggeriPronti }
+        if let leggeriInCorso { return await leggeriInCorso.value }
+        let t = Task.detached(priority: .utility) { () -> (testa: ModelloRaggiX, corpo: ModelloRaggiX)? in
+            guard let a = ModelloRaggiX.carica("xray-testa-leggera"), let b = ModelloRaggiX.carica("xray-corpo-leggero") else { return nil }
+            return (a, b)
+        }
+        leggeriInCorso = t
+        let r = await t.value
+        leggeriPronti = r; leggeriInCorso = nil
+        return r
+    }
 
     static func modelli() async -> (testa: ModelloRaggiX, corpo: ModelloRaggiX)? {
         if let pronti { return pronti }
@@ -650,11 +698,11 @@ struct VistaRaggiX: UIViewRepresentable {
     static func dismantleUIView(_ c: UIView, coordinator: RegistaRaggiX) { coordinator.ferma() }
 }
 
-/// La mano vista da Vision (21 punti) nell'immagine grezza della fotocamera, normalizzata (0…1, origine in alto a sinistra).
-nonisolated struct EsitoManoX: Sendable {
-    var punti: [String: SIMD2<Float>] = [:]
-    /// 15 dic: il corpo intero col SELFIE (i 14 punti che servono ai segmenti), stesse coordinate della mano.
-    var corpo: [String: SIMD2<Float>] = [:]
+/// 16 dic: quello che Vision vede in un'immagine, nelle coordinate dell'immagine grezza della fotocamera, normalizzate (0…1, origine
+/// in alto a sinistra): fino a due mani (21 punti) e tutte le persone (i punti del corpo e della testa), una per persona.
+nonisolated struct EsitoVisioneX: Sendable {
+    var mani: [[String: SIMD2<Float>]] = []
+    var persone: [[String: SIMD2<Float>]] = []
 }
 
 nonisolated enum VisioneRaggiX {
@@ -666,44 +714,320 @@ nonisolated enum VisioneRaggiX {
          (.littleMCP, "littleMCP"), (.littlePIP, "littlePIP"), (.littleDIP, "littleDIP"), (.littleTip, "littleTip")]
     }
 
-    /// I punti del corpo che muovono i segmenti (gli stessi nomi delle giunture del CORPO).
+    /// I punti del corpo che muovono i segmenti (gli stessi nomi delle giunture del CORPO) e, 16 dic, quelli della testa (le altre persone).
     static var nomiCorpo: [(VNHumanBodyPoseObservation.JointName, String)] {
         [(.root, "bacino"), (.neck, "collo"), (.leftShoulder, "spalla_sx"), (.rightShoulder, "spalla_dx"),
          (.leftElbow, "gomito_sx"), (.rightElbow, "gomito_dx"), (.leftWrist, "polso_sx"), (.rightWrist, "polso_dx"),
          (.leftHip, "anca_sx"), (.rightHip, "anca_dx"), (.leftKnee, "ginocchio_sx"), (.rightKnee, "ginocchio_dx"),
-         (.leftAnkle, "caviglia_sx"), (.rightAnkle, "caviglia_dx")]
+         (.leftAnkle, "caviglia_sx"), (.rightAnkle, "caviglia_dx"),
+         (.nose, "naso"), (.leftEye, "occhio_sx"), (.rightEye, "occhio_dx"), (.leftEar, "orecchio_sx"), (.rightEar, "orecchio_dx")]
     }
 
-    /// Vision guarda l'immagine raddrizzata con `.leftMirrored` (EXIF 5, la trasposta: la riga 0 diventa la colonna 0), la sua
-    /// origine è in basso a sinistra. Si torna all'immagine grezza esatta: x = 1 − y, y = x. La mano e il corpo (15 dic) nella
-    /// stessa immagine, solo quelli chiesti.
-    static func analizza(_ immagine: CVPixelBuffer, mano conMano: Bool, corpo conCorpo: Bool) -> EsitoManoX {
+    /// `davanti`: la fotocamera del selfie. Vision guarda l'immagine raddrizzata: col selfie `.leftMirrored` (EXIF 5, la trasposta),
+    /// dietro `.right` (EXIF 6, girata di un quarto in senso orario); la sua origine è in basso a sinistra. Si torna all'immagine grezza
+    /// esatta: davanti x = 1 − y, y = x; dietro x = 1 − y, y = 1 − x. Solo quello che si chiede: fino a `mani` mani e le persone.
+    static func analizza(_ immagine: CVPixelBuffer, davanti: Bool, mani quante: Int, corpo conCorpo: Bool) -> EsitoVisioneX {
         let mano = VNDetectHumanHandPoseRequest()
-        mano.maximumHandCount = 1
+        mano.maximumHandCount = max(1, quante)
         let corpo = VNDetectHumanBodyPoseRequest()
         var richieste: [VNRequest] = []
-        if conMano { richieste.append(mano) }
+        if quante > 0 { richieste.append(mano) }
         if conCorpo { richieste.append(corpo) }
-        var esito = EsitoManoX()
+        var esito = EsitoVisioneX()
         guard !richieste.isEmpty else { return esito }
-        let h = VNImageRequestHandler(cvPixelBuffer: immagine, orientation: .leftMirrored, options: [:])
+        let h = VNImageRequestHandler(cvPixelBuffer: immagine, orientation: davanti ? .leftMirrored : .right, options: [:])
         do { try h.perform(richieste) } catch { return esito }
-        if conMano, let o = mano.results?.first, let pp = try? o.recognizedPoints(.all) {
-            for (k, n) in nomi {
-                if let q = pp[k], q.confidence > 0.3 { esito.punti[n] = SIMD2(Float(1 - q.location.y), Float(q.location.x)) }
+        func grezzo(_ p: CGPoint) -> SIMD2<Float> {
+            davanti ? SIMD2<Float>(Float(1 - p.y), Float(p.x)) : SIMD2<Float>(Float(1 - p.y), Float(1 - p.x))
+        }
+        if quante > 0 {
+            for o in (mano.results ?? []).prefix(quante) {
+                guard let pp = try? o.recognizedPoints(.all) else { continue }
+                var punti: [String: SIMD2<Float>] = [:]
+                for (k, n) in nomi { if let q = pp[k], q.confidence > 0.3 { punti[n] = grezzo(q.location) } }
+                if punti.count >= 6 { esito.mani.append(punti) }
             }
         }
-        if conCorpo, let o = corpo.results?.first, let pp = try? o.recognizedPoints(.all) {
-            for (k, n) in nomiCorpo {
-                if let q = pp[k], q.confidence > 0.3 { esito.corpo[n] = SIMD2(Float(1 - q.location.y), Float(q.location.x)) }
+        if conCorpo {
+            for o in corpo.results ?? [] {
+                guard let pp = try? o.recognizedPoints(.all) else { continue }
+                var punti: [String: SIMD2<Float>] = [:]
+                for (k, n) in nomiCorpo { if let q = pp[k], q.confidence > 0.3 { punti[n] = grezzo(q.location) } }
+                if punti.count >= 3 { esito.persone.append(punti) }
             }
         }
         return esito
     }
 }
 
-/// Il regista degli X-RAY: la sessione AR (viso o corpo), la scena, le maschere, la mano, i nomi.
+// MARK: - Le cornici e le pose (calcoli puri, provati in tools/xray/prova_mani.py)
+
+/// Una cornice: origine e tre assi, per portare il modello sulla persona.
+nonisolated struct CorniceX {
+    let o: SIMD3<Float>, x: SIMD3<Float>, y: SIMD3<Float>, z: SIMD3<Float>
+    func matrice(scala s: Float) -> simd_float4x4 {
+        simd_float4x4(columns: (SIMD4(x * s, 0), SIMD4(y * s, 0), SIMD4(z * s, 0), SIMD4(o, 1)))
+    }
+}
+
+nonisolated enum PoseRaggiX {
+    /// Una cornice da due punti (l'asse lungo) e un riferimento: `laterale` (verso la sinistra della persona) o `avanti`.
+    /// `verso` = 1: l'asse y va dal primo punto al secondo (busto, testa, mano); −1 (gli arti): dal secondo al primo, così col
+    /// braccio giù y punta in su, come nel modello.
+    static func cornice(_ a: SIMD3<Float>, _ b: SIMD3<Float>, laterale: SIMD3<Float>?, avanti: SIMD3<Float>? = nil, verso: Float = -1) -> CorniceX? {
+        let d = (b - a) * verso
+        guard simd_length(d) > 0.001 else { return nil }
+        let y = simd_normalize(d)
+        var x: SIMD3<Float>
+        if let l = laterale {
+            x = l - y * simd_dot(l, y)
+        } else {
+            x = simd_cross(y, avanti ?? SIMD3<Float>(0, 0, 1))
+            if simd_length(x) < 0.05 { x = simd_cross(y, SIMD3<Float>(0, 1, 0)) }
+        }
+        guard simd_length(x) > 0.0001 else { return nil }
+        x = simd_normalize(x)
+        return CorniceX(o: a, x: x, y: y, z: simd_cross(x, y))
+    }
+
+    static func punto(_ M: simd_float4x4, _ p: SIMD3<Float>) -> SIMD3<Float> {
+        let q = M * SIMD4<Float>(p.x, p.y, p.z, 1)
+        return SIMD3<Float>(q.x, q.y, q.z)
+    }
+
+    /// L'asse `i` (0 x, 1 y, 2 z) di una matrice, lungo 1.
+    static func asse(_ M: simd_float4x4, _ i: Int) -> SIMD3<Float> {
+        let c = i == 0 ? M.columns.0 : (i == 1 ? M.columns.1 : M.columns.2)
+        let v = SIMD3<Float>(c.x, c.y, c.z)
+        let l = simd_length(v)
+        return l > 0.000001 ? v / l : v
+    }
+
+    static func traslazione(_ v: SIMD3<Float>) -> simd_float4x4 {
+        var m = matrix_identity_float4x4
+        m.columns.3 = SIMD4<Float>(v.x, v.y, v.z, 1)
+        return m
+    }
+
+    /// Il gomito tra la spalla e il polso, con le due ossa lunghe `lu` (braccio) e `lf` (avambraccio), piegato dalla parte di `polo`.
+    /// Se il polso è troppo lontano il braccio è teso; se è troppo vicino, piegato del tutto.
+    static func gomito(spalla S: SIMD3<Float>, polso W: SIMD3<Float>, lu: Float, lf: Float, polo: SIMD3<Float>) -> SIMD3<Float> {
+        let d = W - S
+        let D0 = simd_length(d)
+        let u = D0 > 0.00001 ? d / D0 : SIMD3<Float>(0, -1, 0)
+        let D = min(max(D0, abs(lu - lf) + 0.001), lu + lf - 0.001)
+        let a = (lu * lu - lf * lf + D * D) / (2 * D)
+        let h = max(0, lu * lu - a * a).squareRoot()
+        var p = polo - u * simd_dot(polo, u)
+        if simd_length(p) < 0.0001 { p = simd_cross(u, SIMD3<Float>(1, 0, 0)) }
+        if simd_length(p) < 0.0001 { p = simd_cross(u, SIMD3<Float>(0, 0, 1)) }
+        return S + u * a + simd_normalize(p) * h
+    }
+
+    /// Sul raggio della fotocamera (da `C`, direzione `u` lunga 1) il punto a distanza `L` da `P`: dei due, quello verso la fotocamera
+    /// se `vicino`, se no l'altro; se il raggio non ci arriva, il punto del raggio più vicino a `P`.
+    static func sulRaggio(_ C: SIMD3<Float>, _ u: SIMD3<Float>, da P: SIMD3<Float>, lungo L: Float, vicino: Bool) -> SIMD3<Float> {
+        let oc = P - C
+        let b = simd_dot(u, oc)
+        let disc = b * b - (simd_length_squared(oc) - L * L)
+        let t = disc < 0 ? b : (vicino ? b - disc.squareRoot() : b + disc.squareRoot())
+        return C + u * max(0.01, t)
+    }
+}
+
+/// La geometria di SceneKit di un pezzo di strato.
+enum ForgiaRaggiX {
+    static func geometria(_ p: ParteX) -> SCNGeometry? {
+        guard p.nv > 0, !p.indici.isEmpty else { return nil }
+        let fonti = [SCNGeometrySource(data: p.posizioni, semantic: .vertex, vectorCount: p.nv, usesFloatComponents: true, componentsPerVector: 3,
+                                       bytesPerComponent: 4, dataOffset: 0, dataStride: 12),
+                     SCNGeometrySource(data: p.normali, semantic: .normal, vectorCount: p.nv, usesFloatComponents: true, componentsPerVector: 3,
+                                       bytesPerComponent: 4, dataOffset: 0, dataStride: 12),
+                     SCNGeometrySource(data: p.pesi, semantic: .color, vectorCount: p.nv, usesFloatComponents: true, componentsPerVector: 4,
+                                       bytesPerComponent: 4, dataOffset: 0, dataStride: 16)]
+        return SCNGeometry(sources: fonti, elements: [SCNGeometryElement(indices: p.indici, primitiveType: .triangles)])
+    }
+}
+
+// MARK: - La mano completa (16 dic)
+
+/// 16 dic (il signore: «la mano fa vedere solo le ossa… vorrei un raggi X completo»): una mano con ossa, muscoli, vasi e pelle, piegata
+/// dalle sue 17 ossa (palmo, 3 del pollice, 3 per dito, avambraccio) con SCNSkinner. Tutto sta nello spazio della persona: la radice e
+/// gli strati restano fermi (identità) e ogni osso ha la matrice che porta il modello (la mano destra del corpo) sulla persona, così il
+/// conto è lo stesso qualunque sia la convenzione di SceneKit. Il riquadro degli strati è largo: SceneKit non scarta la mano quando le
+/// ossa la portano lontano dal suo posto a riposo. La sinistra è la destra allo specchio (`specchio`).
+final class ManoRaggiX {
+    let destra: Bool
+    let radice = SCNNode()
+    var ossa: [SCNNode] = []
+    var nodi: [(strato: StratoRaggiX, nodo: SCNNode)] = []
+    let info: ManoIntestX
+    /// Le giunture a riposo di questa mano (la sinistra allo specchio) e la matrice dalla mano destra del modello a questa.
+    var riposo: [String: SIMD3<Float>] = [:]
+    let specchio: simd_float4x4
+    private var corniciRiposo: [CorniceX?] = []
+    /// Le giunture vive (nel mondo) e quando Vision l'ha vista l'ultima volta.
+    var punti: [String: SIMD3<Float>] = [:]
+    var vista: TimeInterval = 0
+
+    init?(modello: ModelloRaggiX, destra: Bool) {
+        guard let info = modello.intest.mano, info.ossa.count >= 2 else { return nil }
+        self.destra = destra
+        self.info = info
+        let sp = info.sx.count == 3 ? SIMD3<Float>(info.sx[0], info.sx[1], info.sx[2]) : SIMD3<Float>(0, 0, 0)
+        specchio = destra ? matrix_identity_float4x4 : PoseRaggiX.traslazione(sp) * simd_float4x4(diagonal: SIMD4<Float>(-1, 1, 1, 1))
+        for (k, v) in info.giunture where v.count == 3 {
+            let p = SIMD3<Float>(v[0], v[1], v[2])
+            riposo[k] = destra ? p : SIMD3<Float>(-p.x, p.y, p.z) + sp
+        }
+        let lat = (riposo["indexMCP"] ?? SIMD3<Float>(0, 0, 0)) - (riposo["littleMCP"] ?? SIMD3<Float>(0, 0, 0))
+        let r = riposo
+        corniciRiposo = info.ossa.map { o -> CorniceX? in
+            guard let a = r[o.da], let b = r[o.a] else { return nil }
+            return PoseRaggiX.cornice(a, b, laterale: lat, verso: 1)
+        }
+        let base = radice
+        ossa = info.ossa.map { _ -> SCNNode in let n = SCNNode(); base.addChildNode(n); return n }
+        let identita = info.ossa.map { _ in NSValue(scnMatrix4: SCNMatrix4Identity) }
+        let strati: [(String, StratoRaggiX)] = [("mano_ossa", .mano), ("mano_muscoli", .muscoli), ("mano_vasi", .vasi), ("mano_pelle", .contorno)]
+        for (nome, s) in strati {
+            guard let st = modello.strati[nome], let parte = st.parti.first, let oi = parte.ossa, let ow = parte.pesiOssa,
+                  let geo = ForgiaRaggiX.geometria(parte) else { continue }
+            let fi = SCNGeometrySource(data: oi, semantic: .boneIndices, vectorCount: parte.nv, usesFloatComponents: false,
+                                       componentsPerVector: 4, bytesPerComponent: 2, dataOffset: 0, dataStride: 8)
+            let fw = SCNGeometrySource(data: ow, semantic: .boneWeights, vectorCount: parte.nv, usesFloatComponents: true,
+                                       componentsPerVector: 4, bytesPerComponent: 4, dataOffset: 0, dataStride: 16)
+            let pelle = SCNSkinner(baseGeometry: geo, bones: ossa, boneInverseBindTransforms: identita, boneWeights: fw, boneIndices: fi)
+            pelle.skeleton = radice
+            geo.boundingBox = (min: SCNVector3(-50, -50, -50), max: SCNVector3(50, 50, 50))
+            let n = SCNNode(geometry: geo)
+            n.skinner = pelle
+            n.renderingOrder = s == .contorno ? 30 : 20
+            radice.addChildNode(n)
+            nodi.append((strato: s, nodo: n))
+        }
+        if nodi.isEmpty { return nil }
+    }
+
+    /// Tutta la mano sull'avambraccio, le dita a riposo: `M` porta il modello del corpo sulla persona (la matrice dell'avambraccio).
+    func rigida(_ M: simd_float4x4) {
+        let T = M * specchio
+        for o in ossa { o.simdTransform = T }
+    }
+
+    /// Le dita viste: dalle giunture vive (nel mondo) le matrici delle 17 ossa. `avambraccio`: la matrice del segmento (il bordo del
+    /// polso resta attaccato al braccio); senza, segue il palmo. Un osso senza i suoi due punti segue suo padre.
+    func posa(_ L: [String: SIMD3<Float>], avambraccio A: simd_float4x4?) -> Bool {
+        guard ossa.count == info.ossa.count, corniciRiposo.count == info.ossa.count, let W = L["wrist"], let MM = L["middleMCP"],
+              let MI = L["indexMCP"], let ML = L["littleMCP"], let rW = riposo["wrist"], let rM = riposo["middleMCP"],
+              let r0 = corniciRiposo[0], let v0 = PoseRaggiX.cornice(W, MM, laterale: MI - ML, verso: 1) else { return false }
+        let lat = MI - ML
+        let sP = min(1.8, max(0.5, simd_distance(W, MM) / max(0.001, simd_distance(rW, rM))))
+        var M = [simd_float4x4](repeating: matrix_identity_float4x4, count: ossa.count)
+        M[0] = v0.matrice(scala: sP) * r0.matrice(scala: 1).inverse * specchio
+        for (i, o) in info.ossa.enumerated() where i > 0 {
+            if o.padre < 0 {                                                   // l'avambraccio
+                M[i] = A.map { $0 * specchio } ?? M[0]
+                continue
+            }
+            if let a = L[o.da], let b = L[o.a], let ra = riposo[o.da], let rb = riposo[o.a], let r = corniciRiposo[i],
+               let v = PoseRaggiX.cornice(a, b, laterale: lat, verso: 1) {
+                let s = min(1.8, max(0.5, simd_distance(a, b) / max(0.001, simd_distance(ra, rb))))
+                M[i] = v.matrice(scala: s) * r.matrice(scala: 1).inverse * specchio
+            } else {
+                M[i] = o.padre < i ? M[o.padre] : M[0]
+            }
+        }
+        for (i, n) in ossa.enumerated() { n.simdTransform = M[i] }
+        return true
+    }
+}
+
+// MARK: - Una persona ai raggi X (16 dic)
+
+/// Una persona: la testa (strati), i nove segmenti del corpo (strati), le due mani. La principale (slot 0) è quella di sempre (il viso
+/// col SELFIE, lo scheletro di ARKit nel CORPO); le altre (slot 1…3) le vede Vision e hanno il modello leggero.
+final class PersonaRaggiX {
+    let slot: Int
+    let radice = SCNNode()
+    let testa = SCNNode()
+    let misure = SCNNode()
+    var nodiTesta: [StratoRaggiX: SCNNode] = [:]
+    var segmenti: [SCNNode] = []
+    var indiceSegmento: [String: Int] = [:]
+    var nodiCorpo: [StratoRaggiX: [SCNNode]] = [:]
+    /// La destra e la sinistra.
+    var mani: [ManoRaggiX] = []
+
+    init(slot: Int) {
+        self.slot = slot
+        radice.addChildNode(testa)
+        testa.addChildNode(misure)
+    }
+
+    func costruisci(testa t: ModelloRaggiX, corpo c: ModelloRaggiX) {
+        // la testa: cranio, cervello, muscoli, occhi e il contorno (la pelle)
+        let stratiTesta: [(StratoRaggiX, String)] = [(.cranio, "cranio"), (.cervello, "cervello"), (.muscoli, "muscoli"), (.occhi, "occhi"), (.contorno, "pelle")]
+        for (s, nome) in stratiTesta {
+            guard let st = t.strati[nome], let parte = st.parti.first, let g = ForgiaRaggiX.geometria(parte) else { continue }
+            let n = SCNNode(geometry: g)
+            n.renderingOrder = s == .contorno ? 30 : 20
+            misure.addChildNode(n); nodiTesta[s] = n
+        }
+        // il corpo: un nodo per segmento (nell'ordine dell'intestazione), dentro uno per strato (i triangoli del segmento)
+        let nomi = c.intest.segmenti ?? []
+        let base = radice
+        segmenti = nomi.map { _ -> SCNNode in let n = SCNNode(); base.addChildNode(n); return n }
+        for (i, n) in nomi.enumerated() { indiceSegmento[n] = i }
+        let stratiCorpo: [(StratoRaggiX, String)] = [(.scheletro, "scheletro"), (.organi, "organi"), (.muscoli, "muscoli"), (.vasi, "vasi"), (.contorno, "pelle")]
+        for (s, nome) in stratiCorpo {
+            guard let st = c.strati[nome], let tagli = st.info.segmenti, tagli.count == st.parti.count else { continue }
+            var nodi: [SCNNode] = []
+            for (g, parte) in zip(tagli, st.parti) where g.count == 3 && g[0] >= 0 && g[0] < segmenti.count {
+                guard let geo = ForgiaRaggiX.geometria(parte) else { continue }
+                let n = SCNNode(geometry: geo)
+                n.renderingOrder = s == .contorno ? 30 : 20
+                segmenti[g[0]].addChildNode(n); nodi.append(n)
+            }
+            nodiCorpo[s] = nodi
+        }
+        // le mani (16 dic): complete, la destra e la sinistra
+        mani = [true, false].compactMap { ManoRaggiX(modello: c, destra: $0) }
+        for m in mani { radice.addChildNode(m.radice) }
+    }
+
+    func segmento(_ nome: String) -> SCNNode? {
+        guard let i = indiceSegmento[nome], i < segmenti.count else { return nil }
+        return segmenti[i]
+    }
+
+    func mano(destra: Bool) -> ManoRaggiX? { mani.first { $0.destra == destra } }
+
+    /// Le mani sugli avambracci (le dita a riposo), tranne quelle già messe in posa con le dita viste (`tranne`).
+    func maniSuiPolsi(tranne viste: Set<Bool> = []) {
+        for m in mani where !viste.contains(m.destra) {
+            if let a = segmento(m.destra ? "avambraccio_dx" : "avambraccio_sx") { m.rigida(a.simdTransform) }
+        }
+    }
+}
+
+/// 16 dic: un'altra persona vista da Vision (accanto, dietro, in un video): i suoi punti nel mondo, seguiti a ogni immagine.
+final class AltraPersonaX {
+    let persona: PersonaRaggiX
+    var bersagli: [String: SIMD3<Float>] = [:]
+    var giunture: [String: SIMD3<Float>] = [:]
+    var vista: TimeInterval = 0
+    /// Il collo sullo schermo, per riconoscerla al giro dopo.
+    var schermo = CGPoint.zero
+    var scambia = false
+    var dietro = false
+
+    init(_ p: PersonaRaggiX) { persona = p }
+}
+
+/// Il regista degli X-RAY: la sessione AR (viso o corpo), la scena, le maschere, le mani, le altre persone, i nomi.
 final class RegistaRaggiX: NSObject, ARSessionDelegate {
+    typealias Cornice = CorniceX
     let stato: StatoRaggiX
     weak var vista: ARSCNViewConMisura?
     weak var tela: TelaRaggiX?
@@ -718,24 +1042,22 @@ final class RegistaRaggiX: NSObject, ARSessionDelegate {
     private var testaM: ModelloRaggiX?
     private var corpoM: ModelloRaggiX?
 
-    // la scena: radice → testa (modello → persona) → misure (il pannello MISURE) → gli strati della testa;
-    // radice → i nove segmenti del corpo → gli strati; radice → la mano (un nodo per osso); radice → il velo sul viso
-    private let radice = SCNNode()
-    private let testa = SCNNode()
-    private let misure = SCNNode()
-    private var nodiTesta: [StratoRaggiX: SCNNode] = [:]
-    private var segmenti: [SCNNode] = []
-    private var indiceSegmento: [String: Int] = [:]
-    private var nodiCorpo: [StratoRaggiX: [SCNNode]] = [:]
-    private let mano = SCNNode()
-    private var ossaMano: [(pezzo: PezzoManoX, nodo: SCNNode)] = []
-    private var ossoEtichetta: [Int: Int] = [:]          // nome della mano → l'osso più vicino
+    // la scena: radice (la persona principale) → testa (modello → persona) → misure (il pannello MISURE) → gli strati della testa;
+    // → i nove segmenti del corpo → gli strati; → le due mani (16 dic); → il velo sul viso. Le altre persone (16 dic) accanto alla radice.
+    private let principale = PersonaRaggiX(slot: 0)
+    private var radice: SCNNode { principale.radice }
+    private var testa: SCNNode { principale.testa }
+    private var misure: SCNNode { principale.misure }
+    private var segmenti: [SCNNode] { principale.segmenti }
+    private var indiceSegmento: [String: Int] { principale.indiceSegmento }
     private var velo: SCNNode?
-    private var materiali: [String: SCNMaterial] = [:]   // "raggi.cranio.t", "solido.organi.c"…
-    private var materialiTesta: [SCNMaterial] = []       // quelli con la mandibola
+    private var materiali: [String: SCNMaterial] = [:]   // "raggi.cranio.t.0", "solido.organi.c.2"… (in fondo la persona)
+    private var materialiPersona: [Int: [SCNMaterial]] = [:]
+    private var materialiTesta: [SCNMaterial] = []       // quelli con la mandibola (la persona principale)
 
     // il viso, la mano, il corpo
     private var scala: Float = 1                         // la persona rispetto al modello (dagli occhi)
+    private var scalaCorpo: Float = 1                    // 16 dic: nel CORPO, dal busto (per le dita)
     private var bocca: Float = 0
     // 15.0 (24) · la misura (pezzo 1 della fluidità). Ogni 10 s di raggi X davanti, quattro righe in jarvis_fotogrammi, al massimo 6
     // finestre (un minuto) per ogni sessione: «xray-selfie-…» o «xray-corpo-…»
@@ -754,8 +1076,6 @@ final class RegistaRaggiX: NSObject, ARSessionDelegate {
     private var visoVisto: TimeInterval = 0
     private var corpoVisto: TimeInterval = 0
     private var giunture: [String: SIMD3<Float>] = [:]
-    private var puntiMano: [String: SIMD3<Float>] = [:]
-    private var manoVista: TimeInterval = 0
     private var visioneOccupata = false
     // il corpo intero col SELFIE (Vision): i punti nel mondo dell'ultima analisi, quelli seguiti a ogni immagine, quando l'ha visto
     private var bersagliSelfie: [String: SIMD3<Float>] = [:]
@@ -764,6 +1084,16 @@ final class RegistaRaggiX: NSObject, ARSessionDelegate {
     private var corpoInteroSelfie = false
     private var scambiaSelfie = false                     // i lati di Vision scambiati (si cambia solo con le spalle ben separate)
     private var ultimaFaccia: SIMD3<Float>?
+    // 16 dic: il busto del SELFIE da vicino (le braccia, il lato della mano), i lati di Vision da vicino, le mani viste in questa
+    // immagine, quelle del CORPO rispetto al polso di ARKit (Vision le vede 15 volte al secondo, il polso si muove 60)
+    private var bustoSelfie: simd_float4x4?
+    private var scambiaParziale = false
+    private var maniViste = Set<Bool>()
+    private var maniRelative: [Bool: [String: SIMD3<Float>]] = [:]
+    // 16 dic: le altre persone (fino a 3), col modello leggero letto la prima volta che ne compare una
+    private var altre: [AltraPersonaX] = []
+    private var leggeriInArrivo = false
+    private var altreViste = 0
     private var conta = 0
     private var vistaImmagine = CGAffineTransform.identity   // dall'immagine grezza (normalizzata) allo schermo (normalizzato)
     private let codaVisione = DispatchQueue(label: "it.discosizer.jarvis.raggix", qos: .userInitiated)
@@ -775,7 +1105,6 @@ final class RegistaRaggiX: NSObject, ARSessionDelegate {
 
     func avvia() {
         scena.rootNode.addChildNode(radice)
-        radice.addChildNode(testa); testa.addChildNode(misure); radice.addChildNode(mano)
         radice.isHidden = true
         stato.mostra([("xr", "RAGGI X · CARICO L'ANATOMIA")])
         Task { @MainActor [weak self] in
@@ -803,9 +1132,12 @@ final class RegistaRaggiX: NSObject, ARSessionDelegate {
     }
 
     private func avviaSessione(_ v: ARSCNView, _ m: ModoRaggiX) {
-        visoVisto = 0; corpoVisto = 0; giunture = [:]; puntiMano = [:]; lente = nil; manoVista = 0
+        visoVisto = 0; corpoVisto = 0; giunture = [:]; lente = nil
         misuraDa = 0; misureFatte = 0
         bersagliSelfie = [:]; giuntureSelfie = [:]; corpoSelfieVisto = 0; corpoInteroSelfie = false; scambiaSelfie = false; ultimaFaccia = nil
+        bustoSelfie = nil; scambiaParziale = false; maniViste = []; maniRelative = [:]; altreViste = 0
+        for mano in principale.mani { mano.vista = 0; mano.punti = [:] }
+        for a in altre { a.vista = 0; a.bersagli = [:]; a.giunture = [:]; a.persona.radice.isHidden = true }
         radice.isHidden = true
         switch m {
         case .selfie:
@@ -850,73 +1182,32 @@ final class RegistaRaggiX: NSObject, ARSessionDelegate {
 
     // MARK: La scena
 
-    private func materiale(_ tipo: String, _ s: StratoRaggiX, testa suTesta: Bool) -> SCNMaterial {
-        let k = "\(tipo).\(s.rawValue).\(suTesta ? "t" : "c")"
+    private func materiale(_ tipo: String, _ s: StratoRaggiX, testa suTesta: Bool, persona slot: Int) -> SCNMaterial {
+        let k = "\(tipo).\(s.rawValue).\(suTesta ? "t" : "c").\(slot)"
         if let m = materiali[k] { return m }
         let m = MaterialiRaggiX.nuovo(tipo, conMandibola: suTesta)
         materiali[k] = m
-        if suTesta { materialiTesta.append(m) }
+        materialiPersona[slot, default: []].append(m)
+        if suTesta && slot == 0 { materialiTesta.append(m) }
         return m
-    }
-
-    /// Un pezzo di strato come geometria di SceneKit (nil se è vuoto).
-    private func geometria(_ p: ParteX) -> SCNGeometry? {
-        guard p.nv > 0, !p.indici.isEmpty else { return nil }
-        let fonti = [SCNGeometrySource(data: p.posizioni, semantic: .vertex, vectorCount: p.nv, usesFloatComponents: true, componentsPerVector: 3,
-                                       bytesPerComponent: 4, dataOffset: 0, dataStride: 12),
-                     SCNGeometrySource(data: p.normali, semantic: .normal, vectorCount: p.nv, usesFloatComponents: true, componentsPerVector: 3,
-                                       bytesPerComponent: 4, dataOffset: 0, dataStride: 12),
-                     SCNGeometrySource(data: p.pesi, semantic: .color, vectorCount: p.nv, usesFloatComponents: true, componentsPerVector: 4,
-                                       bytesPerComponent: 4, dataOffset: 0, dataStride: 16)]
-        return SCNGeometry(sources: fonti, elements: [SCNGeometryElement(indices: p.indici, primitiveType: .triangles)])
     }
 
     private func vec(_ a: [Float]?) -> SIMD3<Float> { guard let a, a.count == 3 else { return .zero }; return SIMD3(a[0], a[1], a[2]) }
 
+    /// Le giunture a riposo del corpo. 16 dic: il polso è il centro del polso della mano (tra radio e ulna), dove lo vedono ARKit e
+    /// Vision, così la mano si attacca giusta all'avambraccio.
+    private func riposoGiuntura(_ k: String, _ G: [String: [Float]]) -> SIMD3<Float> {
+        if k == "polso_dx" || k == "polso_sx", let m = principale.mano(destra: k == "polso_dx"), let w = m.riposo["wrist"] { return w }
+        return vec(G[k])
+    }
+
     private func costruisci() {
         guard let t = testaM, let c = corpoM else { return }
-        // la testa: cranio, cervello, muscoli, occhi e il contorno (la pelle)
-        for (s, nome) in [(StratoRaggiX.cranio, "cranio"), (.cervello, "cervello"), (.muscoli, "muscoli"), (.occhi, "occhi"), (.contorno, "pelle")] {
-            guard let st = t.strati[nome], let parte = st.parti.first, let g = geometria(parte) else { continue }
-            let n = SCNNode(geometry: g)
-            n.renderingOrder = s == .contorno ? 30 : 20
-            misure.addChildNode(n); nodiTesta[s] = n
-        }
-        // il corpo: un nodo per segmento (nell'ordine dell'intestazione), dentro uno per strato (i triangoli del segmento)
-        let nomi = c.intest.segmenti ?? []
-        segmenti = nomi.map { _ in let n = SCNNode(); radice.addChildNode(n); return n }
-        for (i, n) in nomi.enumerated() { indiceSegmento[n] = i }
-        for (s, nome) in [(StratoRaggiX.scheletro, "scheletro"), (.organi, "organi"), (.muscoli, "muscoli"), (.vasi, "vasi"), (.contorno, "pelle")] {
-            guard let st = c.strati[nome], let tagli = st.info.segmenti, tagli.count == st.parti.count else { continue }
-            var nodi: [SCNNode] = []
-            for (g, parte) in zip(tagli, st.parti) where g.count == 3 && g[0] >= 0 && g[0] < segmenti.count {
-                guard let geo = geometria(parte) else { continue }
-                let n = SCNNode(geometry: geo)
-                n.renderingOrder = s == .contorno ? 30 : 20
-                segmenti[g[0]].addChildNode(n); nodi.append(n)
-            }
-            nodiCorpo[s] = nodi
-        }
-        // la mano: un nodo per osso
-        if let st = t.strati["mano"], let pezzi = st.info.pezzi, pezzi.count == st.parti.count {
-            for (p, parte) in zip(pezzi, st.parti) {
-                guard let geo = geometria(parte) else { continue }
-                let n = SCNNode(geometry: geo)
-                n.renderingOrder = 20
-                mano.addChildNode(n); ossaMano.append((pezzo: p, nodo: n))
-            }
-        }
-        // i nomi della mano: ognuno segue l'osso più vicino
-        for (i, e) in t.intest.etichette.enumerated() where e.s == "mano" {
-            let p = vec(e.p)
-            let migliore = ossaMano.indices.min { a, b in
-                simd_distance((vec(ossaMano[a].pezzo.base) + vec(ossaMano[a].pezzo.punta)) / 2, p)
-                    < simd_distance((vec(ossaMano[b].pezzo.base) + vec(ossaMano[b].pezzo.punta)) / 2, p)
-            }
-            if let migliore { ossoEtichetta[i] = migliore }
-        }
-        mano.isHidden = true
+        principale.costruisci(testa: t, corpo: c)
     }
+
+    /// Tutte le persone: la principale e le altre.
+    private var persone: [PersonaRaggiX] { [principale] + altre.map(\.persona) }
 
     // MARK: Le scelte del pannello
 
@@ -930,13 +1221,15 @@ final class RegistaRaggiX: NSObject, ARSessionDelegate {
     private func applicaScelte() {
         guard pronto else { return }
         let tipo = scelte.solido ? "solido" : "raggi"
-        func veste(_ n: SCNNode, _ s: StratoRaggiX, testa suTesta: Bool) {
+        func veste(_ n: SCNNode, _ s: StratoRaggiX, testa suTesta: Bool, persona slot: Int) {
             n.isHidden = !scelte.accesi.contains(s) || (s == .contorno && scelte.solido)
-            n.geometry?.materials = [materiale(s == .contorno ? "raggi" : tipo, s, testa: suTesta)]
+            n.geometry?.materials = [materiale(s == .contorno ? "raggi" : tipo, s, testa: suTesta, persona: slot)]
         }
-        for (s, n) in nodiTesta { veste(n, s, testa: true) }
-        for (s, nodi) in nodiCorpo { for n in nodi { veste(n, s, testa: false) } }
-        for (_, n) in ossaMano { veste(n, .mano, testa: false) }
+        for p in persone {
+            for (s, n) in p.nodiTesta { veste(n, s, testa: true, persona: p.slot) }
+            for (s, nodi) in p.nodiCorpo { for n in nodi { veste(n, s, testa: false, persona: p.slot) } }
+            for m in p.mani { for (s, n) in m.nodi { veste(n, s, testa: false, persona: p.slot) } }   // 16 dic: la mano, strato per strato
+        }
         // i colori e le forme dei raggi (base, bordo, potenza) e i colori del solido: i numeri del mockup; la luce
         let luce = Float(0.25 + scelte.luce / 100 * 1.5), luceSolido = Float(0.55 + scelte.luce / 100 * 0.9)
         func forma(_ s: StratoRaggiX, testa suTesta: Bool) -> SIMD3<Float> {
@@ -966,7 +1259,7 @@ final class RegistaRaggiX: NSObject, ARSessionDelegate {
         }
         for (k, m) in materiali {
             let parti = k.split(separator: ".")
-            guard parti.count == 3, let s = StratoRaggiX(rawValue: String(parti[1])) else { continue }
+            guard parti.count == 4, let s = StratoRaggiX(rawValue: String(parti[1])) else { continue }
             // l'ovale della testa vale solo per gli strati della testa (non per la mano né per il corpo)
             let ovale: Float = parti[2] == "t" ? 1 : 0
             if parti[0] == "raggi" {
@@ -988,6 +1281,11 @@ final class RegistaRaggiX: NSObject, ARSessionDelegate {
         misure.simdPosition = SIMD3(Float(scelte.misure.x / 100), Float(scelte.misure.y / 100), Float(scelte.misure.z / 100))
     }
 
+    /// Qualche strato della mano acceso (le ossa, i muscoli, i vasi o il contorno): se no le mani non si cercano.
+    private var manoAccesa: Bool {
+        !scelte.accesi.isDisjoint(with: [.mano, .muscoli, .vasi]) || (scelte.accesi.contains(.contorno) && !scelte.solido)
+    }
+
     // MARK: ARSessionDelegate (ARKit consegna sul main: niente delegateQueue)
 
     nonisolated func session(_ session: ARSession, didUpdate frame: ARFrame) {
@@ -1003,16 +1301,18 @@ final class RegistaRaggiX: NSObject, ARSessionDelegate {
         let inizio = CACurrentMediaTime()
         let t = f.timestamp
         let visibile: Bool
+        maniViste = []
         switch m {
         case .selfie: visibile = selfie(f, v, t)
         case .corpo: visibile = corpo(f, t)
         }
         radice.isHidden = !visibile
+        seguiAltre(t, v)                                      // 16 dic: le altre persone
         let n0 = CACurrentMediaTime()
         maschere(v, visibile: visibile)
         let n1 = CACurrentMediaTime()
         scriviRighe(t)
-        if m == .selfie, visibile { mandaAVision(f, v) }
+        mandaAVision(f, v, m, visibile: visibile)
         misura(t, m, lavoro: CACurrentMediaTime() - inizio, nomi: n1 - n0)
     }
 
@@ -1052,11 +1352,10 @@ final class RegistaRaggiX: NSObject, ARSessionDelegate {
         misuraDa = 0
     }
 
-    // MARK: SELFIE: il viso, la mandibola, il busto, la mano
+    // MARK: SELFIE: il viso, la mandibola, il busto, le braccia, le mani
 
     private func selfie(_ f: ARFrame, _ v: ARSCNView, _ t: TimeInterval) -> Bool {
         guard let viso = f.anchors.lazy.compactMap({ $0 as? ARFaceAnchor }).first, viso.isTracked, let tm = testaM else {
-            mano.isHidden = true
             return visoVisto > 0 && t - visoVisto < 0.4
         }
         visoVisto = t
@@ -1099,6 +1398,7 @@ final class RegistaRaggiX: NSObject, ARSessionDelegate {
         let dritto = simd_quatf(simd_float3x3(columns: (x, SIMD3<Float>(0, 1, 0), z)))
         let q = simd_slerp(dritto, simd_quatf(viso.transform), 0.25)
         let B = traslazione(Pc) * simd_float4x4(q) * scalatura(scala) * traslazione(-collo)
+        bustoSelfie = B
         // 15 dic: la persona intera (lontana, telefono appoggiato): busto, braccia e gambe sui punti di Vision; da vicino come prima
         if corpoSelfieVisto > 0, t - corpoSelfieVisto < 0.5, posaCorpoSelfie(collo: Pc, camera: SIMD3<Float>(cam4.x, cam4.y, cam4.z)) {
             corpoInteroSelfie = true
@@ -1106,21 +1406,82 @@ final class RegistaRaggiX: NSObject, ARSessionDelegate {
             corpoInteroSelfie = false
             giuntureSelfie = [:]
             for s in segmenti { s.simdTransform = B }
+            bracciaSelfie(B, t)                               // 16 dic: le braccia seguono la mano (o il braccio visto da Vision)
         }
-        // la mano (Vision, un fotogramma sì e uno no, solo da vicino): dove l'ha vista l'ultima volta, se è da poco
-        mano.isHidden = corpoInteroSelfie || !(scelte.accesi.contains(.mano) && manoVista > 0 && t - manoVista < 0.35 && !puntiMano.isEmpty)
+        // 16 dic: le mani. Quella vista da Vision (solo da vicino) piegata dita per dita; le altre sull'avambraccio
+        if !corpoInteroSelfie {
+            for mano in principale.mani where mano.vista > 0 && t - mano.vista < 0.35 && !mano.punti.isEmpty {
+                let a = principale.segmento(mano.destra ? "avambraccio_dx" : "avambraccio_sx")?.simdTransform
+                if mano.posa(mano.punti, avambraccio: a) { maniViste.insert(mano.destra) }
+            }
+        }
+        principale.maniSuiPolsi(tranne: maniViste)
         return true
     }
 
-    /// Vision su un'immagine sì e una no (30 al secondo): la mano da vicino ogni volta; il corpo 15 volte al secondo quando la persona
-    /// intera è agganciata, 7,5 quando no (solo per accorgersi che si è allontanata). Con la persona intera la mano non si cerca.
-    private func mandaAVision(_ f: ARFrame, _ v: ARSCNView) {
+    /// 16 dic (il signore: «la mano… il braccio non si capisce, vorrei che seguisse»): da vicino col SELFIE ogni braccio va dalla spalla
+    /// del busto alla mano vista da Vision, col gomito dove sta di solito (in giù e in fuori) o dove Vision vede il gomito; senza la mano,
+    /// al polso del corpo visto da Vision (anche senza le anche); se no resta giù, come prima.
+    private func bracciaSelfie(_ B: simd_float4x4, _ t: TimeInterval) {
+        guard let cm = corpoM, let G = cm.intest.giunture else { return }
+        func r(_ k: String) -> SIMD3<Float> { riposoGiuntura(k, G) }
+        let bx = PoseRaggiX.asse(B, 0), by = PoseRaggiX.asse(B, 1), bz = PoseRaggiX.asse(B, 2)
+        let parziale = corpoSelfieVisto > 0 && t - corpoSelfieVisto < 0.5
+        if parziale, let sS = bersagliSelfie["spalla_sx"], let sD = bersagliSelfie["spalla_dx"] {
+            let lati = simd_dot(sS - sD, bx)                  // +x del busto = la sinistra della persona
+            if abs(lati) > 0.04 { scambiaParziale = lati < 0 }
+        }
+        let scambia = scambiaParziale
+        let punti = bersagliSelfie
+        func visto(_ k: String) -> SIMD3<Float>? {
+            guard parziale else { return nil }
+            guard scambia else { return punti[k] }
+            if k.hasSuffix("_sx") { return punti[String(k.dropLast(3)) + "_dx"] }
+            if k.hasSuffix("_dx") { return punti[String(k.dropLast(3)) + "_sx"] }
+            return punti[k]
+        }
+        let avantiR = SIMD3<Float>(0, 0, 1)                   // il modello guarda verso +z
+        for lato in ["dx", "sx"] {
+            guard let iB = indiceSegmento["braccio_\(lato)"], let iA = indiceSegmento["avambraccio_\(lato)"] else { continue }
+            let rS = r("spalla_\(lato)"), rE = r("gomito_\(lato)"), rW = r("polso_\(lato)")
+            let S = PoseRaggiX.punto(B, rS), Er = PoseRaggiX.punto(B, rE), Wr = PoseRaggiX.punto(B, rW)
+            var bersaglio: SIMD3<Float>?
+            if let m = principale.mano(destra: lato == "dx"), m.vista > 0, t - m.vista < 0.35, let w = m.punti["wrist"] {
+                bersaglio = w
+            } else {
+                bersaglio = visto("polso_\(lato)")
+            }
+            guard let W = bersaglio else { continue }
+            let fuori: Float = lato == "sx" ? 1 : -1
+            let polo = visto("gomito_\(lato)").map { $0 - S } ?? (bx * (0.6 * fuori) - by - bz * 0.3)
+            let E = PoseRaggiX.gomito(spalla: S, polso: W, lu: simd_distance(S, Er), lf: simd_distance(Er, Wr), polo: polo)
+            if let cr = cornice(rS, rE, laterale: nil, avanti: avantiR), let cv = cornice(S, E, laterale: nil, avanti: bz) {
+                let s = min(1.4, max(0.6, simd_distance(S, E) / max(0.001, simd_distance(rS, rE))))
+                segmenti[iB].simdTransform = cv.matrice(scala: s) * cr.matrice(scala: 1).inverse
+            }
+            if let cr = cornice(rE, rW, laterale: nil, avanti: avantiR), let cv = cornice(E, W, laterale: nil, avanti: bz) {
+                let s = min(1.4, max(0.6, simd_distance(E, W) / max(0.001, simd_distance(rE, rW))))
+                segmenti[iA].simdTransform = cv.matrice(scala: s) * cr.matrice(scala: 1).inverse
+            }
+        }
+    }
+
+    /// Vision su un'immagine sì e una no (30 al secondo). SELFIE: le mani da vicino ogni volta (fino a due); le persone 15 volte al
+    /// secondo (la persona intera da lontano, le braccia da vicino, le altre persone). CORPO (16 dic): 15 volte al secondo le persone
+    /// (le altre, anche quelle in un video) e le mani di quella che segue ARKit. Con la persona intera col SELFIE le mani non si cercano.
+    private func mandaAVision(_ f: ARFrame, _ v: ARSCNView, _ m: ModoRaggiX, visibile: Bool) {
         guard !visioneOccupata else { return }
         conta += 1
         guard conta % 2 == 0 else { return }
-        let conCorpo = conta % (corpoInteroSelfie ? 4 : 8) == 0
-        let conMano = scelte.accesi.contains(.mano) && !corpoInteroSelfie
-        guard conMano || conCorpo else { return }
+        let davanti = m == .selfie
+        let conCorpo = conta % 4 == 0
+        let quanteMani: Int
+        if davanti {
+            quanteMani = visibile && manoAccesa && !corpoInteroSelfie ? 2 : 0
+        } else {
+            quanteMani = conCorpo && manoAccesa && corpoVisto > 0 && f.timestamp - corpoVisto < 0.4 ? 2 : 0
+        }
+        guard quanteMani > 0 || conCorpo else { return }
         visioneOccupata = true
         vistaImmagine = f.displayTransform(for: .portrait, viewportSize: v.bounds.size)      // l'app è solo in verticale
         // nonisolated(unsafe): l'immagine passa alla coda di Vision e qui non si tocca più (come LiDAR)
@@ -1129,23 +1490,60 @@ final class RegistaRaggiX: NSObject, ARSessionDelegate {
         let fx = f.camera.intrinsics[0][0]
         let lato = SIMD2<Float>(Float(f.camera.imageResolution.width), Float(f.camera.imageResolution.height))
         codaVisione.async {
-            let e = VisioneRaggiX.analizza(immagine, mano: conMano, corpo: conCorpo)
-            Task { @MainActor in self.riceviVisione(e, mano: conMano, corpo: conCorpo, quando: quando, fx: fx, lato: lato) }
+            let e = VisioneRaggiX.analizza(immagine, davanti: davanti, mani: quanteMani, corpo: conCorpo)
+            Task { @MainActor in self.riceviVisione(e, mani: quanteMani > 0, corpo: conCorpo, quando: quando, fx: fx, lato: lato) }
         }
     }
 
-    private func riceviVisione(_ e: EsitoManoX, mano conMano: Bool, corpo conCorpo: Bool, quando: TimeInterval, fx: Float, lato: SIMD2<Float>) {
-        visioneOccupata = false
-        if conCorpo { riceviCorpoSelfie(e.corpo, quando: quando) }
-        if conMano { riceviMano(e, quando: quando, fx: fx, lato: lato) }
+    /// Un punto dello schermo alla distanza `d` davanti alla fotocamera (sul piano perpendicolare a dove guarda).
+    private func nelMondo(_ p: CGPoint, distanza d: Float, _ v: ARSCNView) -> SIMD3<Float>? {
+        guard let pov = v.pointOfView else { return nil }
+        let rif = pov.simdWorldPosition + pov.simdWorldFront * d
+        let z = v.projectPoint(SCNVector3(rif.x, rif.y, rif.z)).z
+        let u = v.unprojectPoint(SCNVector3(Float(p.x), Float(p.y), z))
+        return SIMD3<Float>(u.x, u.y, u.z)
     }
 
-    /// Il corpo intero col SELFIE (15 dic, il signore: «agganci la persona e la mostri tutta, con entrambe le fotocamere»): con la
-    /// frontale ARKit non segue il corpo (limite di Apple), Vision sì, sull'immagine. I punti tornano nella scena alla distanza del viso
-    /// (la persona in piedi davanti al telefono). Servono spalle e anche; gomiti, polsi, ginocchia e caviglie se ci sono.
+    private func riceviVisione(_ e: EsitoVisioneX, mani conMani: Bool, corpo conCorpo: Bool, quando: TimeInterval, fx: Float, lato: SIMD2<Float>) {
+        visioneOccupata = false
+        guard !fermato, let m = modo, let v = vista else { return }
+        let quadro = v.bounds.size
+        let trasforma = vistaImmagine
+        let schermo: (SIMD2<Float>) -> CGPoint = { q in
+            let n = CGPoint(x: CGFloat(q.x), y: CGFloat(q.y)).applying(trasforma)
+            return CGPoint(x: n.x * quadro.width, y: n.y * quadro.height)
+        }
+        if conCorpo {
+            // la persona principale: col SELFIE quella col viso agganciato, nel CORPO quella che segue ARKit; le altre a parte
+            var rif: CGPoint?
+            if m == .selfie, let faccia = ultimaFaccia, visoVisto > 0, quando - visoVisto < 0.5 {
+                let p = v.projectPoint(SCNVector3(faccia.x, faccia.y, faccia.z)); rif = CGPoint(x: CGFloat(p.x), y: CGFloat(p.y))
+            } else if m == .corpo, corpoVisto > 0, quando - corpoVisto < 0.5, let c = giunture["collo"] {
+                let p = v.projectPoint(SCNVector3(c.x, c.y, c.z)); rif = CGPoint(x: CGFloat(p.x), y: CGFloat(p.y))
+            }
+            var principaleI: Int?
+            if let rif {
+                var migliore = CGFloat.greatestFiniteMagnitude
+                for (i, pp) in e.persone.enumerated() {
+                    guard let q = m == .selfie ? (pp["naso"] ?? pp["collo"]) : (pp["collo"] ?? pp["naso"]) else { continue }
+                    let s = schermo(q)
+                    let d = hypot(s.x - rif.x, s.y - rif.y)
+                    if d < migliore { migliore = d; principaleI = i }
+                }
+                if migliore > quadro.width * (m == .selfie ? 0.3 : 0.18) { principaleI = nil }
+            }
+            if m == .selfie, let i = principaleI { riceviCorpoSelfie(e.persone[i], quando: quando) }
+            let altrePunti = e.persone.enumerated().filter { $0.offset != principaleI }.map { $0.element }
+            riceviAltre(altrePunti, quando: quando, fx: fx, lato: lato, schermo: schermo)
+        }
+        if conMani { riceviMani(e.mani, quando: quando, fx: fx, lato: lato, schermo: schermo) }
+    }
+
+    /// Il corpo col SELFIE (15 dic, il signore: «agganci la persona e la mostri tutta, con entrambe le fotocamere»): con la frontale ARKit
+    /// non segue il corpo (limite di Apple), Vision sì, sull'immagine. I punti tornano nella scena alla distanza del viso (la persona in
+    /// piedi davanti al telefono). Servono le spalle; 16 dic: senza le anche (da vicino) servono alle braccia.
     private func riceviCorpoSelfie(_ punti: [String: SIMD2<Float>], quando: TimeInterval) {
-        guard !fermato, modo == .selfie, let v = vista, let faccia = ultimaFaccia, punti["spalla_sx"] != nil, punti["spalla_dx"] != nil,
-              punti["anca_sx"] != nil, punti["anca_dx"] != nil else { return }
+        guard !fermato, modo == .selfie, let v = vista, let faccia = ultimaFaccia, punti["spalla_sx"] != nil, punti["spalla_dx"] != nil else { return }
         let profondita = v.projectPoint(SCNVector3(faccia.x, faccia.y, faccia.z)).z
         let schermo = v.bounds.size
         var nuovi: [String: SIMD3<Float>] = [:]
@@ -1166,7 +1564,7 @@ final class RegistaRaggiX: NSObject, ARSessionDelegate {
         var seguiti: [String: SIMD3<Float>] = [:]
         for (k, b) in bersagliSelfie { seguiti[k] = giuntureSelfie[k].map { $0 + (b - $0) * 0.35 } ?? b }
         giuntureSelfie = seguiti
-        func r(_ k: String) -> SIMD3<Float> { vec(G[k]) }
+        func r(_ k: String) -> SIMD3<Float> { riposoGiuntura(k, G) }
         guard let aS = seguiti["anca_sx"], let aD = seguiti["anca_dx"], let sS = seguiti["spalla_sx"], let sD = seguiti["spalla_dx"] else { return false }
         let bac = (aS + aD) / 2
         let rLat = (r("anca_sx") - r("anca_dx")) + (r("spalla_sx") - r("spalla_dx"))
@@ -1188,59 +1586,278 @@ final class RegistaRaggiX: NSObject, ARSessionDelegate {
         for (nome, a, z) in Self.arti {
             guard let i = indiceSegmento[nome] else { continue }
             guard let va = g(a), let vz = g(z), let cr = cornice(r(a), r(z), laterale: nil, avanti: rB.z),
-                  let cv = cornice(va, vz, laterale: nil, avanti: vB.z) else { segmenti[i].simdTransform = segmenti[iBusto].simdTransform; continue }
+                  let cv = cornice(va, vz, laterale: nil, avanti: vB.z) else {
+                // 16 dic: l'avambraccio (o la gamba) che non si vede segue il braccio (o la coscia), non il busto
+                segmenti[i].simdTransform = (Self.padri[nome].flatMap { indiceSegmento[$0] }.map { segmenti[$0].simdTransform }) ?? segmenti[iBusto].simdTransform
+                continue
+            }
             let s = min(1.3, max(0.75, simd_distance(va, vz) / max(0.001, simd_distance(r(a), r(z)))))
             segmenti[i].simdTransform = cv.matrice(scala: s) * cr.matrice(scala: 1).inverse
         }
         return true
     }
 
-    /// I punti di Vision nel mondo: dall'immagine grezza allo schermo (la trasformazione di ARKit, che sa dello specchio del selfie),
-    /// poi indietro nella scena alla distanza della mano (dalla sua misura: polso → nocca del medio).
-    private func riceviMano(_ e: EsitoManoX, quando: TimeInterval, fx: Float, lato: SIMD2<Float>) {
-        guard !fermato, modo == .selfie, let v = vista, let pov = v.pointOfView, let w = e.punti["wrist"], let mm = e.punti["middleMCP"],
-              let tm = testaM, let st = tm.strati["mano"], let polso = st.info.polso, let mcp = st.info.mcp else { return }
-        let lunga = simd_distance(vec(polso), vec(mcp["middle"])) * scala
-        let pixel = simd_length((w - mm) * lato)
-        guard pixel > 4, lunga > 0 else { return }
-        let d = min(1.0, max(0.15, fx * lunga / pixel))
-        let riferimento = pov.simdWorldPosition + pov.simdWorldFront * d
-        let profondita = v.projectPoint(SCNVector3(riferimento.x, riferimento.y, riferimento.z)).z
-        let schermo = v.bounds.size
-        var nuovi: [String: SIMD3<Float>] = [:]
-        for (k, q) in e.punti {
-            let n = CGPoint(x: CGFloat(q.x), y: CGFloat(q.y)).applying(vistaImmagine)
-            let u = v.unprojectPoint(SCNVector3(Float(n.x * schermo.width), Float(n.y * schermo.height), profondita))
-            let p = SIMD3<Float>(u.x, u.y, u.z)
-            if let vecchio = puntiMano[k], manoVista > 0, quando - manoVista < 0.35 { nuovi[k] = vecchio + (p - vecchio) * 0.55 } else { nuovi[k] = p }
-        }
-        puntiMano = nuovi
-        manoVista = quando
-        posaMano()
-    }
-
-    /// Le ossa della mano sui punti di Vision: il palmo (carpo e metacarpi) sul polso e le nocche, ogni falange sui suoi due punti.
-    private func posaMano() {
-        guard let tm = testaM, let st = tm.strati["mano"], let polsoR = st.info.polso, let mcpR = st.info.mcp,
-              let W = puntiMano["wrist"], let MM = puntiMano["middleMCP"], let MI = puntiMano["indexMCP"], let ML = puntiMano["littleMCP"] else { return }
-        let rP = vec(polsoR), rM = vec(mcpR["middle"]), rI = vec(mcpR["index"]), rL = vec(mcpR["little"])
-        guard let riposo = cornice(rP, rM, laterale: rI - rL, verso: 1), let vivo = cornice(W, MM, laterale: MI - ML, verso: 1) else { return }
-        let sP = min(1.8, max(0.5, simd_distance(W, MM) / max(0.001, simd_distance(rP, rM))))
-        let palmo = vivo.matrice(scala: sP) * riposo.matrice(scala: 1).inverse
-        for (p, n) in ossaMano {
-            if let c = p.catena, c.count == 2, let a = puntiMano[c[0]], let b = puntiMano[c[1]] {
-                let rb = vec(p.base), rt = vec(p.punta)
-                if let r = cornice(rb, rt, laterale: rI - rL, verso: 1), let l = cornice(a, b, laterale: MI - ML, verso: 1) {
-                    let s = min(1.8, max(0.5, simd_distance(a, b) / max(0.001, simd_distance(rb, rt))))
-                    n.simdTransform = l.matrice(scala: s) * r.matrice(scala: 1).inverse
-                    continue
+    /// 16 dic: le mani viste da Vision → le giunture nel mondo. SELFIE: alla distanza data dalla misura del palmo (avvicinata se il braccio
+    /// non ci arriva), destra o sinistra dal lato del busto. CORPO: alla distanza del polso di ARKit più vicino sullo schermo.
+    private func riceviMani(_ mani: [[String: SIMD2<Float>]], quando: TimeInterval, fx: Float, lato: SIMD2<Float>, schermo: (SIMD2<Float>) -> CGPoint) {
+        guard !fermato, let m = modo, let v = vista, let pov = v.pointOfView, let cm = corpoM, let G = cm.intest.giunture,
+              let mano0 = principale.mani.first, let rW = mano0.riposo["wrist"], let rM = mano0.riposo["middleMCP"] else { return }
+        let C = pov.simdWorldPosition, avanti = pov.simdWorldFront
+        func r(_ k: String) -> SIMD3<Float> { riposoGiuntura(k, G) }
+        var prese = Set<Bool>()
+        for punti in mani {
+            guard let w2 = punti["wrist"], let m2 = punti["middleMCP"] else { continue }
+            let pw = schermo(w2)
+            let destra: Bool
+            var d: Float
+            let k: Float
+            if m == .selfie {
+                guard let B = bustoSelfie, let tm = testaM else { continue }
+                let pixel = simd_length((w2 - m2) * lato)
+                guard pixel > 4 else { continue }
+                d = min(1.0, max(0.15, fx * simd_distance(rW, rM) * scala / pixel))
+                guard let Pw = nelMondo(pw, distanza: d, v), let P1 = nelMondo(pw, distanza: 1, v) else { continue }
+                // il lato: rispetto al collo, sull'asse x del busto (+x = la sinistra della persona)
+                destra = simd_dot(Pw - PoseRaggiX.punto(B, vec(tm.intest.collo)), PoseRaggiX.asse(B, 0)) < 0
+                // il braccio ci deve arrivare: se la mano è più lontana dalla spalla di quanto è lungo il braccio, si avvicina sul suo raggio
+                let ls = destra ? "dx" : "sx"
+                let S = PoseRaggiX.punto(B, r("spalla_\(ls)")), E = PoseRaggiX.punto(B, r("gomito_\(ls)")), Wr = PoseRaggiX.punto(B, r("polso_\(ls)"))
+                let braccio = (simd_distance(S, E) + simd_distance(E, Wr)) * 0.97
+                if simd_distance(Pw, S) > braccio, simd_length(P1 - C) > 0.000001 {
+                    let u = simd_normalize(P1 - C)
+                    let vicino = PoseRaggiX.sulRaggio(C, u, da: S, lungo: braccio, vicino: true)
+                    let lontano = PoseRaggiX.sulRaggio(C, u, da: S, lungo: braccio, vicino: false)
+                    let nuovo = simd_distance(vicino, Pw) < simd_distance(lontano, Pw) ? vicino : lontano
+                    d = min(1.2, max(0.12, simd_dot(nuovo - C, avanti)))
                 }
+                k = scala
+            } else {
+                // CORPO: il polso di ARKit più vicino sullo schermo
+                var migliore: (destra: Bool, distanza: CGFloat, polso: SIMD3<Float>)?
+                for dx in [true, false] {
+                    guard let g = giunture[dx ? "polso_dx" : "polso_sx"] else { continue }
+                    let p = v.projectPoint(SCNVector3(g.x, g.y, g.z))
+                    let dd = hypot(CGFloat(p.x) - pw.x, CGFloat(p.y) - pw.y)
+                    if dd < (migliore?.distanza ?? CGFloat.greatestFiniteMagnitude) { migliore = (destra: dx, distanza: dd, polso: g) }
+                }
+                guard let mg = migliore, mg.distanza < v.bounds.width * 0.12 else { continue }
+                destra = mg.destra
+                d = max(0.1, simd_dot(mg.polso - C, avanti))
+                k = scalaCorpo
             }
-            n.simdTransform = palmo
+            guard !prese.contains(destra), let mano = principale.mano(destra: destra),
+                  let L = giuntureMano(punti, mano: mano, distanza: d, scala: k, v, schermo: schermo) else { continue }
+            prese.insert(destra)
+            var nuovi = L
+            if mano.vista > 0, quando - mano.vista < 0.35 {
+                for (q, p) in L { if let vecchio = mano.punti[q] { nuovi[q] = vecchio + (p - vecchio) * 0.55 } }
+            }
+            mano.punti = nuovi
+            mano.vista = quando
+            if m == .corpo, let g = giunture[destra ? "polso_dx" : "polso_sx"] {
+                var rel: [String: SIMD3<Float>] = [:]
+                for (q, p) in nuovi { rel[q] = p - g }
+                maniRelative[destra] = rel
+            }
         }
     }
 
-    // MARK: CORPO: lo scheletro di ARKit muove i segmenti e la testa
+    /// Le 21 giunture della mano nel mondo (16 dic): il palmo piatto alla distanza `distanza`, poi ogni dito osso per osso sul raggio
+    /// del suo punto, lungo quanto l'osso a riposo (×`scala`): se sullo schermo è più corto, il dito si piega verso il palmo (verso la
+    /// fotocamera se il palmo la guarda). Così le dita restano sui punti di Vision e hanno la loro lunghezza vera.
+    private func giuntureMano(_ punti: [String: SIMD2<Float>], mano: ManoRaggiX, distanza d: Float, scala k: Float, _ v: ARSCNView,
+                              schermo: (SIMD2<Float>) -> CGPoint) -> [String: SIMD3<Float>]? {
+        guard let pov = v.pointOfView else { return nil }
+        let C = pov.simdWorldPosition
+        var piano: [String: SIMD3<Float>] = [:], raggio: [String: SIMD3<Float>] = [:]
+        for (q, p) in punti {
+            let s = schermo(p)
+            guard let a = nelMondo(s, distanza: d, v), let b = nelMondo(s, distanza: 1, v), simd_length(b - C) > 0.000001 else { continue }
+            piano[q] = a
+            raggio[q] = simd_normalize(b - C)
+        }
+        guard let W = piano["wrist"], let MM = piano["middleMCP"], let MI = piano["indexMCP"], let ML = piano["littleMCP"] else { return nil }
+        var L: [String: SIMD3<Float>] = [:]
+        for q in ["wrist", "thumbCMC", "indexMCP", "middleMCP", "ringMCP", "littleMCP"] { if let p = piano[q] { L[q] = p } }
+        // la normale del palmo: per la destra (lato dell'indice) × (verso le dita); per la sinistra al contrario
+        var np = simd_cross(MI - ML, MM - W)
+        if !mano.destra { np = -np }
+        let versoCamera = simd_dot(np, C - W) > 0
+        let catene: [[String]] = [["thumbCMC", "thumbMP", "thumbIP", "thumbTip"], ["indexMCP", "indexPIP", "indexDIP", "indexTip"],
+                                  ["middleMCP", "middlePIP", "middleDIP", "middleTip"], ["ringMCP", "ringPIP", "ringDIP", "ringTip"],
+                                  ["littleMCP", "littlePIP", "littleDIP", "littleTip"]]
+        for catena in catene {
+            for i in 1..<catena.count {
+                guard let prima = L[catena[i - 1]], let u = raggio[catena[i]], let ra = mano.riposo[catena[i - 1]], let rb = mano.riposo[catena[i]] else { break }
+                L[catena[i]] = PoseRaggiX.sulRaggio(C, u, da: prima, lungo: simd_distance(ra, rb) * k, vicino: versoCamera)
+            }
+        }
+        return L
+    }
+
+    // MARK: Le altre persone (16 dic)
+
+    /// 16 dic (il signore: «anche le persone di un video, anche le altre persone… voglio che faccia tutto»): le persone che Vision vede
+    /// oltre a quella principale, fino a 3 (le più grandi). Ognuna alla sua distanza, dalla misura del busto o delle spalle (in un video
+    /// la persona sembra lontana quanto dice la sua grandezza, e sullo schermo cade giusta), piatta e rivolta alla fotocamera.
+    private func riceviAltre(_ trovate: [[String: SIMD2<Float>]], quando: TimeInterval, fx: Float, lato: SIMD2<Float>, schermo: (SIMD2<Float>) -> CGPoint) {
+        guard let v = vista, let cm = corpoM, let G = cm.intest.giunture else { return }
+        func r(_ k: String) -> SIMD3<Float> { riposoGiuntura(k, G) }
+        let busto = simd_distance(r("collo"), r("bacino")), spalle = simd_distance(r("spalla_sx"), r("spalla_dx"))
+        var candidate: [(punti: [String: SIMD2<Float>], distanza: Float, collo: CGPoint, grandezza: Float)] = []
+        for p in trovate {
+            guard let sS = p["spalla_sx"], let sD = p["spalla_dx"] else { continue }
+            let collo2 = p["collo"] ?? (sS + sD) / 2
+            let pxS = simd_length((sS - sD) * lato)
+            var d = pxS > 6 ? fx * spalle / pxS : Float.greatestFiniteMagnitude
+            var grandezza = pxS
+            if let b = p["bacino"] {
+                let pxB = simd_length((collo2 - b) * lato)
+                if pxB > 6 { d = min(d, fx * busto / pxB); grandezza = max(grandezza, pxB) }
+            }
+            guard d < 1000 else { continue }
+            candidate.append((punti: p, distanza: min(40, max(0.3, d)), collo: schermo(collo2), grandezza: grandezza))
+        }
+        guard !candidate.isEmpty else { return }
+        preparaAltre()
+        guard !altre.isEmpty else { return }
+        candidate.sort { $0.grandezza > $1.grandezza }
+        var libere = Array(altre.indices)
+        let vicino = v.bounds.width * 0.2
+        for c in candidate.prefix(3) {
+            guard !libere.isEmpty else { break }
+            // la stessa persona di prima (il collo più vicino, entro un quinto dello schermo), se no il posto libero da più tempo
+            let seguita = libere.filter { altre[$0].vista > 0 && quando - altre[$0].vista < 0.6 }
+                .min { hypot(altre[$0].schermo.x - c.collo.x, altre[$0].schermo.y - c.collo.y) < hypot(altre[$1].schermo.x - c.collo.x, altre[$1].schermo.y - c.collo.y) }
+            let i: Int
+            if let s = seguita, hypot(altre[s].schermo.x - c.collo.x, altre[s].schermo.y - c.collo.y) < vicino {
+                i = s
+            } else if let s = libere.filter({ altre[$0].vista == 0 || quando - altre[$0].vista >= 0.6 }).min(by: { altre[$0].vista < altre[$1].vista }) {
+                i = s
+            } else {
+                continue
+            }
+            libere.removeAll { $0 == i }
+            var punti3: [String: SIMD3<Float>] = [:]
+            for (k, q) in c.punti { if let w = nelMondo(schermo(q), distanza: c.distanza, v) { punti3[k] = w } }
+            if punti3["collo"] == nil, let a = punti3["spalla_sx"], let b = punti3["spalla_dx"] { punti3["collo"] = (a + b) / 2 }
+            let a = altre[i]
+            if a.vista == 0 || quando - a.vista >= 0.6 { a.giunture = [:]; a.scambia = false; a.dietro = false }   // nuova: niente scie
+            a.bersagli = punti3
+            a.vista = quando
+            a.schermo = c.collo
+        }
+    }
+
+    /// Le altre persone si costruiscono una volta sola, col modello leggero (letto la prima volta che ne compare una).
+    private func preparaAltre() {
+        guard altre.isEmpty, !leggeriInArrivo else { return }
+        leggeriInArrivo = true
+        Task { @MainActor [weak self] in
+            let m = await ArchivioRaggiX.leggeri()
+            guard let self, !self.fermato, let m else { return }
+            for slot in 1...3 {
+                let p = PersonaRaggiX(slot: slot)
+                p.costruisci(testa: m.testa, corpo: m.corpo)
+                p.radice.isHidden = true
+                self.scena.rootNode.addChildNode(p.radice)
+                self.altre.append(AltraPersonaX(p))
+            }
+            self.applicaScelte()
+        }
+    }
+
+    /// Ogni immagine le altre persone vanno verso i loro ultimi punti (Vision li dà 15 volte al secondo) e si mettono in posa.
+    private func seguiAltre(_ t: TimeInterval, _ v: ARSCNView) {
+        var quante = 0
+        let camera = v.pointOfView?.simdWorldPosition
+        for a in altre {
+            guard let camera, a.vista > 0, t - a.vista < 0.6, !a.bersagli.isEmpty else { a.persona.radice.isHidden = true; continue }
+            var g: [String: SIMD3<Float>] = [:]
+            for (k, b) in a.bersagli { g[k] = a.giunture[k].map { $0 + (b - $0) * 0.35 } ?? b }
+            a.giunture = g
+            let ok = posaAltra(a, camera: camera)
+            a.persona.radice.isHidden = !ok
+            if ok { quante += 1 }
+        }
+        altreViste = quante
+    }
+
+    /// Un'altra persona in posa: il busto dal bacino al collo (il bacino, se non si vede, sotto il collo quanto è lungo il busto: le
+    /// persone dalla vita in su, come in un video), braccia e gambe sui loro punti, la testa dagli occhi (o dalle orecchie), le mani
+    /// sugli avambracci. Rivolta alla fotocamera; nel CORPO di spalle se i lati di Vision lo dicono (col SELFIE l'immagine è a
+    /// specchio: lì i lati si scambiano, come per la persona principale).
+    private func posaAltra(_ a: AltraPersonaX, camera: SIMD3<Float>) -> Bool {
+        guard let cm = corpoM, let tm = testaM, let G = cm.intest.giunture, let iBusto = a.persona.indiceSegmento["busto"] else { return false }
+        func r(_ k: String) -> SIMD3<Float> { riposoGiuntura(k, G) }
+        let P = a.giunture
+        guard let col = P["collo"], let sS0 = P["spalla_sx"], let sD0 = P["spalla_dx"] else { return false }
+        let rLat = (r("anca_sx") - r("anca_dx")) + (r("spalla_sx") - r("spalla_dx"))
+        let scalaSpalle = simd_distance(sS0, sD0) / max(0.001, simd_distance(r("spalla_sx"), r("spalla_dx")))
+        let bac: SIMD3<Float>
+        let bacinoVisto: Bool
+        if let b = P["bacino"] {
+            bac = b; bacinoVisto = true
+        } else if let aS = P["anca_sx"], let aD = P["anca_dx"] {
+            bac = (aS + aD) / 2; bacinoVisto = true
+        } else {
+            let f = col - camera
+            var giu = simd_cross(sS0 - sD0, f)
+            if simd_length(giu) < 0.00001 { giu = SIMD3<Float>(0, -1, 0) }
+            giu = simd_normalize(giu)
+            if giu.y > 0 { giu = -giu }
+            bac = col + giu * simd_distance(r("collo"), r("bacino")) * min(1.3, max(0.75, scalaSpalle))
+            bacinoVisto = false
+        }
+        guard let rB = cornice(r("bacino"), r("collo"), laterale: rLat, verso: 1),
+              var vB = cornice(bac, col, laterale: nil, avanti: camera - bac, verso: 1) else { return false }
+        let lati = simd_dot(sS0 - sD0, vB.x)
+        if modo == .selfie {
+            if abs(lati) > 0.04 { a.scambia = lati < 0 }
+            a.dietro = false
+        } else {
+            a.scambia = false
+            if abs(lati) > 0.04 { a.dietro = lati < 0 }
+        }
+        if a.dietro, let d = cornice(bac, col, laterale: nil, avanti: bac - camera, verso: 1) { vB = d }
+        let scambia = a.scambia
+        func g(_ k: String) -> SIMD3<Float>? {
+            guard scambia else { return P[k] }
+            if k.hasSuffix("_sx") { return P[String(k.dropLast(3)) + "_dx"] }
+            if k.hasSuffix("_dx") { return P[String(k.dropLast(3)) + "_sx"] }
+            return P[k]
+        }
+        let sB = bacinoVisto ? min(1.3, max(0.75, simd_distance(bac, col) / max(0.001, simd_distance(r("bacino"), r("collo")))))
+            : min(1.3, max(0.75, scalaSpalle))
+        let busto = vB.matrice(scala: sB) * rB.matrice(scala: 1).inverse
+        let seg = a.persona.segmenti
+        seg[iBusto].simdTransform = busto
+        for (nome, x, z) in Self.arti {
+            guard let i = a.persona.indiceSegmento[nome] else { continue }
+            guard let va = g(x), let vz = g(z), let cr = cornice(r(x), r(z), laterale: nil, avanti: rB.z),
+                  let cv = cornice(va, vz, laterale: nil, avanti: vB.z) else {
+                seg[i].simdTransform = (Self.padri[nome].flatMap { a.persona.indiceSegmento[$0] }.map { seg[$0].simdTransform }) ?? busto
+                continue
+            }
+            let s = min(1.3, max(0.75, simd_distance(va, vz) / max(0.001, simd_distance(r(x), r(z)))))
+            seg[i].simdTransform = cv.matrice(scala: s) * cr.matrice(scala: 1).inverse
+        }
+        // la testa: dal collo al centro degli occhi (o delle orecchie), il fianco dagli occhi; se no sul busto
+        let oS = vec(tm.intest.occhi?["sx"]), oD = vec(tm.intest.occhi?["dx"]), colloR = vec(tm.intest.collo)
+        var occhi: (s: SIMD3<Float>, d: SIMD3<Float>)?
+        if let eS = g("occhio_sx"), let eD = g("occhio_dx") { occhi = (s: eS, d: eD) } else if let eS = g("orecchio_sx"), let eD = g("orecchio_dx") { occhi = (s: eS, d: eD) }
+        if let o = occhi, let rT = cornice(colloR, (oS + oD) / 2, laterale: oS - oD, verso: 1),
+           let vT = cornice(col, (o.s + o.d) / 2, laterale: o.s - o.d, verso: 1) {
+            let sT = min(1.3, max(0.75, simd_distance(col, (o.s + o.d) / 2) / max(0.001, simd_distance(colloR, (oS + oD) / 2))))
+            a.persona.testa.simdTransform = vT.matrice(scala: sT) * rT.matrice(scala: 1).inverse
+        } else {
+            a.persona.testa.simdTransform = busto
+        }
+        a.persona.maniSuiPolsi()
+        return true
+    }
+
+    // MARK: CORPO: lo scheletro di ARKit muove i segmenti, la testa e le mani
 
     private static let nomiARKit: [String: String] = [
         "bacino": "hips_joint", "collo": "neck_1_joint", "occhio_sx": "left_eye_joint", "occhio_dx": "right_eye_joint",
@@ -1260,9 +1877,12 @@ final class RegistaRaggiX: NSObject, ARSessionDelegate {
         ("braccio_sx", "spalla_sx", "gomito_sx"), ("avambraccio_sx", "gomito_sx", "polso_sx"),
         ("coscia_dx", "anca_dx", "ginocchio_dx"), ("gamba_dx", "ginocchio_dx", "caviglia_dx"),
         ("coscia_sx", "anca_sx", "ginocchio_sx"), ("gamba_sx", "ginocchio_sx", "caviglia_sx")]
+    /// 16 dic: il segmento che un arto segue quando i suoi punti non si vedono (l'avambraccio il braccio, la gamba la coscia).
+    private static let padri: [String: String] = ["avambraccio_dx": "braccio_dx", "avambraccio_sx": "braccio_sx",
+                                                   "gamba_dx": "coscia_dx", "gamba_sx": "coscia_sx"]
 
     private func corpo(_ f: ARFrame, _ t: TimeInterval) -> Bool {
-        mano.isHidden = true; velo?.isHidden = true
+        velo?.isHidden = true
         guard let b = f.anchors.lazy.compactMap({ $0 as? ARBodyAnchor }).first, b.isTracked, let cm = corpoM, let tm = testaM,
               let G = cm.intest.giunture, let iBusto = indiceSegmento["busto"] else { return corpoVisto > 0 && t - corpoVisto < 0.4 }
         let mt = b.skeleton.jointModelTransforms
@@ -1271,7 +1891,7 @@ final class RegistaRaggiX: NSObject, ARSessionDelegate {
             let p = SIMD3<Float>(p4.x, p4.y, p4.z)
             if let vecchio = giunture[k], corpoVisto > 0, t - corpoVisto < 0.4 { giunture[k] = vecchio + (p - vecchio) * 0.6 } else { giunture[k] = p }
         }
-        func r(_ k: String) -> SIMD3<Float> { vec(G[k]) }
+        func r(_ k: String) -> SIMD3<Float> { riposoGiuntura(k, G) }
         guard let bac = giunture["bacino"], let col = giunture["collo"], let aS = giunture["anca_sx"], let aD = giunture["anca_dx"],
               let sS = giunture["spalla_sx"], let sD = giunture["spalla_dx"] else { return false }
         // il busto: dal bacino al collo, il fianco da anche e spalle
@@ -1279,6 +1899,7 @@ final class RegistaRaggiX: NSObject, ARSessionDelegate {
         guard let rB = cornice(r("bacino"), r("collo"), laterale: rLat, verso: 1), let vB = cornice(bac, col, laterale: vLat, verso: 1) else { return false }
         corpoVisto = t
         let sB = min(1.3, max(0.75, simd_distance(bac, col) / max(0.001, simd_distance(r("bacino"), r("collo")))))
+        scalaCorpo = sB
         segmenti[iBusto].simdTransform = vB.matrice(scala: sB) * rB.matrice(scala: 1).inverse
         for (nome, a, z) in Self.arti {
             guard let i = indiceSegmento[nome] else { continue }
@@ -1300,42 +1921,26 @@ final class RegistaRaggiX: NSObject, ARSessionDelegate {
         bocca = 0
         let perno = vec(tm.intest.perno)
         for m in materialiTesta { MaterialiRaggiX.imposta(m, "xrMandibola", SIMD4(perno.x, perno.y, perno.z, 0)) }
+        // 16 dic: le mani. Quella vista da Vision (le dita), spostata col polso di ARKit; le altre sull'avambraccio
+        for mano in principale.mani where mano.vista > 0 && t - mano.vista < 0.35 {
+            guard let rel = maniRelative[mano.destra], let w = giunture[mano.destra ? "polso_dx" : "polso_sx"] else { continue }
+            var L: [String: SIMD3<Float>] = [:]
+            for (k, p) in rel { L[k] = p + w }
+            mano.punti = L
+            let a = principale.segmento(mano.destra ? "avambraccio_dx" : "avambraccio_sx")?.simdTransform
+            if mano.posa(L, avambraccio: a) { maniViste.insert(mano.destra) }
+        }
+        principale.maniSuiPolsi(tranne: maniViste)
         return true
     }
 
     // MARK: Le cornici (origine e tre assi) per portare il modello sulla persona
 
-    struct Cornice {
-        let o: SIMD3<Float>, x: SIMD3<Float>, y: SIMD3<Float>, z: SIMD3<Float>
-        func matrice(scala s: Float) -> simd_float4x4 {
-            simd_float4x4(columns: (SIMD4(x * s, 0), SIMD4(y * s, 0), SIMD4(z * s, 0), SIMD4(o, 1)))
-        }
-    }
-
-    /// Una cornice da due punti (l'asse lungo) e un riferimento: `laterale` (verso la sinistra della persona) o `avanti`.
-    /// `verso` = 1: l'asse y va dal primo punto al secondo (busto, testa, mano); −1 (gli arti): dal secondo al primo, così col
-    /// braccio giù y punta in su, come nel modello.
     private func cornice(_ a: SIMD3<Float>, _ b: SIMD3<Float>, laterale: SIMD3<Float>?, avanti: SIMD3<Float>? = nil, verso: Float = -1) -> Cornice? {
-        let d = (b - a) * verso
-        guard simd_length(d) > 0.001 else { return nil }
-        let y = simd_normalize(d)
-        var x: SIMD3<Float>
-        if let l = laterale {
-            x = l - y * simd_dot(l, y)
-        } else {
-            x = simd_cross(y, avanti ?? SIMD3<Float>(0, 0, 1))
-            if simd_length(x) < 0.05 { x = simd_cross(y, SIMD3<Float>(0, 1, 0)) }
-        }
-        guard simd_length(x) > 0.0001 else { return nil }
-        x = simd_normalize(x)
-        return Cornice(o: a, x: x, y: y, z: simd_cross(x, y))
+        PoseRaggiX.cornice(a, b, laterale: laterale, avanti: avanti, verso: verso)
     }
 
-    private func traslazione(_ v: SIMD3<Float>) -> simd_float4x4 {
-        var m = matrix_identity_float4x4
-        m.columns.3 = SIMD4(v.x, v.y, v.z, 1)
-        return m
-    }
+    private func traslazione(_ v: SIMD3<Float>) -> simd_float4x4 { PoseRaggiX.traslazione(v) }
     private func scalatura(_ s: Float) -> simd_float4x4 { simd_float4x4(diagonal: SIMD4(s, s, s, 1)) }
 
     // MARK: Le maschere (ovale, lente, metà) e i nomi
@@ -1346,56 +1951,65 @@ final class RegistaRaggiX: NSObject, ARSessionDelegate {
         let nelCorpo = modo == .corpo
         func schermo(_ p: SIMD3<Float>) -> SIMD3<Float> { let q = v.projectPoint(SCNVector3(p.x, p.y, p.z)); return SIMD3(q.x, q.y, q.z) }
         func ndc(_ x: Float, _ y: Float) -> SIMD2<Float> { SIMD2(x / W * 2 - 1, 1 - y / H * 2) }
-        // l'ovale della testa, diritto sullo schermo: il centro dal cranio, la misura dai punti per metro a quella distanza
-        let c = misure.simdConvertPosition(SIMD3<Float>(0, -0.02, 0.01), to: nil)
-        let sc = schermo(c)
-        var lato = simd_cross(simd_normalize(c - pov.simdWorldPosition), SIMD3<Float>(0, 1, 0))
-        if simd_length(lato) < 0.1 { lato = SIMD3<Float>(1, 0, 0) }
-        let s1 = schermo(c + simd_normalize(lato) * 0.1)
-        let perMetro = max(1, simd_length(SIMD2(s1.x - sc.x, s1.y - sc.y)) / 0.1)
-        let cc = ndc(sc.x, sc.y)
-        let ovale = SIMD4<Float>(cc.x, cc.y, max(0.02, 0.118 * scala * perMetro / W * 2), max(0.02, 0.158 * scala * perMetro / H * 2))
-        // la metà: il piano della persona (la testa nel SELFIE, il busto nel CORPO), nel mondo; resta la metà scelta sullo schermo
-        var piano = SIMD4<Float>(1, 0, 0, 0), meta: Float = 0
-        let busto = indiceSegmento["busto"].flatMap { $0 < segmenti.count ? segmenti[$0] : nil }
         let bacino = vec(corpoM?.intest.giunture?["bacino"])
-        if scelte.parte == .sinistra || scelte.parte == .destra {
-            let rif = nelCorpo ? (busto ?? testa) : testa
-            let P = nelCorpo ? rif.simdConvertPosition(bacino + SIMD3<Float>(0, 0.136, 0), to: nil) : c
-            var n = rif.simdConvertVector(SIMD3<Float>(1, 0, 0), to: nil)
-            if simd_length(n) > 0.0001 {
-                n = simd_normalize(n)
-                let segno: Float = schermo(P + n * 0.05).x >= schermo(P).x ? 1 : -1       // n verso destra o sinistra sullo schermo
-                n *= scelte.parte == .sinistra ? -segno : segno                          // si tiene la metà verso cui punta n
-                piano = SIMD4(n.x, n.y, n.z, -simd_dot(n, P))
-                meta = 1
-            }
-        }
-        // la lente: segue la persona, o il dito
+        // la lente (una sola, per tutti): segue la persona principale, o il dito
+        let cPrincipale = misure.simdConvertPosition(SIMD3<Float>(0, -0.02, 0.01), to: nil)
+        let scPrincipale = schermo(cPrincipale)
         var lenteV = SIMD4<Float>(0, 0, 0, 1)
         var anello: (centro: CGPoint, raggio: CGFloat)?
         if scelte.parte == .lente {
             let centro: CGPoint
             if let l = lente {
                 centro = l
-            } else if nelCorpo, let b = busto {
+            } else if nelCorpo, let b = principale.segmento("busto") {
                 let p = schermo(b.simdConvertPosition(bacino + SIMD3<Float>(0, 0.236, 0.05), to: nil)); centro = CGPoint(x: CGFloat(p.x), y: CGFloat(p.y))
             } else {
-                centro = CGPoint(x: CGFloat(sc.x), y: CGFloat(sc.y))
+                centro = CGPoint(x: CGFloat(scPrincipale.x), y: CGFloat(scPrincipale.y))
             }
             let r = min(W, H) * 0.3
             let q = ndc(Float(centro.x), Float(centro.y))
             lenteV = SIMD4(q.x, q.y, r / W * 2, r / H * 2)
             anello = (centro: centro, raggio: CGFloat(r))
         }
-        let opzioni = SIMD4<Float>(meta, Float(max(0.02, scelte.sfuma / 100 * 0.8)), 0, 0)
-        var tutti = Array(materiali.values)
-        if let vm = velo?.geometry?.firstMaterial { tutti.append(vm) }
-        for m in tutti {
-            MaterialiRaggiX.imposta(m, "xrOvale", ovale); MaterialiRaggiX.imposta(m, "xrLente", lenteV)
-            MaterialiRaggiX.imposta(m, "xrPiano", piano); MaterialiRaggiX.imposta(m, "xrOpzioni", opzioni)
+        let opzioni = SIMD4<Float>(0, Float(max(0.02, scelte.sfuma / 100 * 0.8)), 0, 0)
+        // ogni persona: il suo ovale (dalla sua testa) e la sua metà (il piano della persona: la testa del SELFIE, il busto nel CORPO
+        // e delle altre persone), nel mondo; resta la metà scelta sullo schermo
+        var pianoPrincipale: SIMD4<Float>?
+        for p in persone where p.slot == 0 || !p.radice.isHidden {
+            let c = p.slot == 0 ? cPrincipale : p.misure.simdConvertPosition(SIMD3<Float>(0, -0.02, 0.01), to: nil)
+            let sc = p.slot == 0 ? scPrincipale : schermo(c)
+            var lato = simd_cross(simd_normalize(c - pov.simdWorldPosition), SIMD3<Float>(0, 1, 0))
+            if simd_length(lato) < 0.1 { lato = SIMD3<Float>(1, 0, 0) }
+            let s1 = schermo(c + simd_normalize(lato) * 0.1)
+            let perMetro = max(1, simd_length(SIMD2(s1.x - sc.x, s1.y - sc.y)) / 0.1)
+            let cc = ndc(sc.x, sc.y)
+            let st = p.slot == 0 ? scala : simd_length(SIMD3<Float>(p.testa.simdTransform.columns.0.x, p.testa.simdTransform.columns.0.y, p.testa.simdTransform.columns.0.z))
+            let ovale = SIMD4<Float>(cc.x, cc.y, max(0.02, 0.118 * st * perMetro / W * 2), max(0.02, 0.158 * st * perMetro / H * 2))
+            var piano = SIMD4<Float>(1, 0, 0, 0), meta: Float = 0
+            if scelte.parte == .sinistra || scelte.parte == .destra {
+                let busto = p.segmento("busto")
+                let usaBusto = (nelCorpo || p.slot != 0) && busto != nil
+                let rif = usaBusto ? (busto ?? p.testa) : p.testa
+                let P = usaBusto ? rif.simdConvertPosition(bacino + SIMD3<Float>(0, 0.136, 0), to: nil) : c
+                var n = rif.simdConvertVector(SIMD3<Float>(1, 0, 0), to: nil)
+                if simd_length(n) > 0.0001 {
+                    n = simd_normalize(n)
+                    let segno: Float = schermo(P + n * 0.05).x >= schermo(P).x ? 1 : -1       // n verso destra o sinistra sullo schermo
+                    n *= scelte.parte == .sinistra ? -segno : segno                          // si tiene la metà verso cui punta n
+                    piano = SIMD4(n.x, n.y, n.z, -simd_dot(n, P))
+                    meta = 1
+                }
+            }
+            if p.slot == 0, meta > 0 { pianoPrincipale = piano }
+            var tutti = materialiPersona[p.slot] ?? []
+            if p.slot == 0, let vm = velo?.geometry?.firstMaterial { tutti.append(vm) }
+            let op = SIMD4<Float>(meta, opzioni.y, 0, 0)
+            for m in tutti {
+                MaterialiRaggiX.imposta(m, "xrOvale", ovale); MaterialiRaggiX.imposta(m, "xrLente", lenteV)
+                MaterialiRaggiX.imposta(m, "xrPiano", piano); MaterialiRaggiX.imposta(m, "xrOpzioni", op)
+            }
         }
-        nomi(v, schermo: schermo, piano: meta > 0 ? piano : nil, lente: anello, visibile: visibile)
+        nomi(v, schermo: schermo, piano: pianoPrincipale, lente: anello, visibile: visibile)
     }
 
     private func nomi(_ v: ARSCNView, schermo: (SIMD3<Float>) -> SIMD3<Float>, piano: SIMD4<Float>?, lente: (centro: CGPoint, raggio: CGFloat)?, visibile: Bool) {
@@ -1403,33 +2017,34 @@ final class RegistaRaggiX: NSObject, ARSessionDelegate {
         var voci: [TelaRaggiX.Voce] = []
         if visibile && scelte.etichette, let tm = testaM, let cm = corpoM {
             let W = v.bounds.width
-            func aggiungi(_ e: EtichettaIntestX, _ w: SIMD3<Float>, taglio: Bool) {
-                guard voci.count < 18, let s = StratoRaggiX(rawValue: e.s), scelte.accesi.contains(s) else { return }
+            func aggiungi(_ strato: String, _ testo: String, _ w: SIMD3<Float>, taglio: Bool) {
+                guard voci.count < 18, let s = StratoRaggiX(rawValue: strato), scelte.accesi.contains(s) else { return }
                 let q = schermo(w)
                 guard q.z <= 1, CGFloat(q.y) >= tela.cima + 6, CGFloat(q.y) <= tela.fondo - 6, q.x >= 0, CGFloat(q.x) <= W else { return }
                 if let l = lente, hypot(CGFloat(q.x) - l.centro.x, CGFloat(q.y) - l.centro.y) > l.raggio { return }
                 if taglio, let pl = piano, simd_dot(SIMD3(pl.x, pl.y, pl.z), w) + pl.w < 0 { return }     // la metà spenta: niente nomi
-                voci.append(TelaRaggiX.Voce(testo: e.t, colore: s.colore, punto: CGPoint(x: CGFloat(q.x), y: CGFloat(q.y))))
+                voci.append(TelaRaggiX.Voce(testo: testo, colore: s.colore, punto: CGPoint(x: CGFloat(q.x), y: CGFloat(q.y))))
             }
-            if modo == .selfie && !corpoInteroSelfie {  // SELFIE da vicino: i nomi della testa (e della mano) e del busto; intera: del corpo
+            // 16 dic: i nomi della mano vista da Vision (la prima), sull'osso giusto
+            if let info = cm.intest.mano, let m = principale.mani.first(where: { maniViste.contains($0.destra) }) {
+                for e in info.etichette where e.o >= 0 && e.o < m.ossa.count {
+                    aggiungi(e.s, e.t, PoseRaggiX.punto(m.ossa[e.o].simdTransform, vec(e.p)), taglio: false)
+                }
+            }
+            if modo == .selfie && !corpoInteroSelfie {  // SELFIE da vicino: i nomi della testa e del busto; intera: del corpo
                 let perno = vec(tm.intest.perno)
-                for (i, e) in tm.intest.etichette.enumerated() {
+                for e in tm.intest.etichette where e.s != "mano" {
                     var p = vec(e.p)
-                    if e.s == "mano" {
-                        guard !mano.isHidden, manoVista > 0, let o = ossoEtichetta[i], o < ossaMano.count else { continue }
-                        aggiungi(e, ossaMano[o].nodo.simdConvertPosition(p, to: nil), taglio: false)
-                        continue
-                    }
                     if e.j == 1 {
                         let d = p - perno, cb = cos(bocca), sb = sin(bocca)
                         p = perno + SIMD3(d.x, d.y * cb - d.z * sb, d.y * sb + d.z * cb)
                     }
-                    aggiungi(e, misure.simdConvertPosition(p, to: nil), taglio: true)
+                    aggiungi(e.s, e.t, misure.simdConvertPosition(p, to: nil), taglio: true)
                 }
             }
             for e in cm.intest.etichette {
                 guard let g = e.g, g >= 0, g < segmenti.count else { continue }
-                aggiungi(e, segmenti[g].simdConvertPosition(vec(e.p), to: nil), taglio: true)
+                aggiungi(e.s, e.t, segmenti[g].simdConvertPosition(vec(e.p), to: nil), taglio: true)
             }
         }
         tela.mostra(voci, lente: visibile ? lente : nil)
@@ -1438,18 +2053,27 @@ final class RegistaRaggiX: NSObject, ARSessionDelegate {
     // MARK: Le righe sotto OCCHI · RAGGI X
 
     private func scriviRighe(_ t: TimeInterval) {
+        let rigaMani: [(chiave: String, testo: String)] = maniViste.isEmpty ? [] : [("m", maniViste.count == 2 ? "MANI AGGANCIATE" : "MANO AGGANCIATA")]
+        let rigaAltre: [(chiave: String, testo: String)] = altreViste == 0 ? [] : [("p", altreViste == 1 ? "UN'ALTRA PERSONA" : "ALTRE \(altreViste) PERSONE")]
         switch modo {
         case .selfie?:
-            guard visoVisto > 0, t - visoVisto < 0.4 else { stato.mostra([("xr", "RAGGI X · CERCO IL VISO")]); return }
+            guard visoVisto > 0, t - visoVisto < 0.4 else {
+                let cerca: [(chiave: String, testo: String)] = [("xr", "RAGGI X · CERCO IL VISO")]
+                stato.mostra(cerca + rigaAltre)
+                return
+            }
             var r: [(chiave: String, testo: String)] = [("xr", "RAGGI X · TESTA AGGANCIATA")]
             if corpoInteroSelfie { r.append(("c", "CORPO AGGANCIATO")) }
             if bocca > 0.12 { boccaAperta = true } else if bocca < 0.08 { boccaAperta = false }
             if boccaAperta { r.append(("b", "MANDIBOLA APERTA")) }
-            if !mano.isHidden { r.append(("m", "MANO AGGANCIATA")) }
-            stato.mostra(r)
+            stato.mostra(r + rigaMani + rigaAltre)
         case .corpo?:
-            guard corpoVisto > 0, t - corpoVisto < 0.4 else { stato.mostra([("xr", "RAGGI X · CERCO IL CORPO"), ("c", "INQUADRI LA PERSONA DALLA TESTA AI PIEDI")]); return }
-            stato.mostra([("xr", "RAGGI X · CORPO AGGANCIATO")])
+            // 16 dic: le persone agganciate, anche quelle che ARKit non segue (le altre, quelle in un video)
+            let principaleVisto = corpoVisto > 0 && t - corpoVisto < 0.4
+            let n = (principaleVisto ? 1 : 0) + altreViste
+            guard n > 0 else { stato.mostra([("xr", "RAGGI X · CERCO IL CORPO"), ("c", "INQUADRI LA PERSONA DALLA TESTA AI PIEDI")]); return }
+            let r: [(chiave: String, testo: String)] = [("xr", n == 1 ? "RAGGI X · CORPO AGGANCIATO" : "RAGGI X · \(n) PERSONE AGGANCIATE")]
+            stato.mostra(r + (principaleVisto ? rigaMani : []))
         case nil:
             break
         }
@@ -1534,7 +2158,7 @@ struct PannelloRaggiX: View {
             case .realta: realta
             case .misure: misure
             }
-            Text("Un modello 3D vero di un adulto, agganciato alla persona: dove stanno le strutture di solito, non una lastra né uno strumento medico. Tutto resta sul telefono. SELFIE, la fotocamera davanti: da vicino testa e spalle, da lontano (telefono appoggiato, fino a 3 metri) la persona intera. CORPO, quella dietro: la persona intera, seguita in 3D. Anatomia: BodyParts3D, © DBCLS (CC BY 4.0 e CC BY-SA 2.1 JP).")
+            Text("Un modello 3D vero di un adulto, agganciato alla persona: dove stanno le strutture di solito, non una lastra né uno strumento medico. Tutto resta sul telefono. SELFIE, la fotocamera davanti: da vicino testa e spalle, col braccio che segue la mano, da lontano (telefono appoggiato, fino a 3 metri) la persona intera. CORPO, quella dietro: la persona intera, seguita in 3D. Le mani con ossa, muscoli, vasi e pelle, le dita come le vede la fotocamera. Anche fino a 3 altre persone, pure quelle in un video. Anatomia: BodyParts3D, © DBCLS (CC BY 4.0 e CC BY-SA 2.1 JP).")
                 .font(.system(size: 8, weight: .medium, design: .monospaced)).lineSpacing(2)
                 .foregroundStyle(Color.white.opacity(0.4))
                 .fixedSize(horizontal: false, vertical: true)
