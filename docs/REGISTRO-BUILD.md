@@ -4546,3 +4546,6 @@ Nessuna riga nuova in jarvis_fotogrammi (la 30 non è ancora provata). Riletto d
 3. **Provata e scartata:** il filtro One Euro sulle giunture di ARKit del CORPO (60 al secondo): da fermi il tremolio cala 2–4
    volte, ma in movimento gli scatti crescono del 9–10%. Non è un miglioramento in tutti i casi: resta come prima.
 - `tools/xray/prova_mani.py`: 39/39.
+- **Resta 15.0 (30)** (il signore: «Resta 15.0 (30)»: la 30 non era ancora caricata). **Compila verde al primo colpo** (40f130f,
+  run 49929051664): zero errori, zero warning, 132 prove della voce, prove del dialogo. Minuti GitHub: 0. Crediti API: 0. La 30 da
+  installare è questa (contiene tutto quello sopra).
