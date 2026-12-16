@@ -4513,3 +4513,22 @@ Contiene la 27 (non ancora provata sul telefono: nessuna riga della 27 in jarvis
 - Mockup: nessun cambio (la persona del mockup è simulata e sempre intera). Orologio: niente raggi X.
 - **Compila verde al primo colpo** (5ad943d, run 49899868699): zero errori, zero warning, 132 prove della voce, prove del dialogo.
   Minuti GitHub: 0 (repository pubblico). Crediti API: 0.
+
+## 16 dic 2026 · dopo la 29: debug completo e FLUIDITÀ (il signore, 23:43: «debug completo di tutta la correzione… insistere sulla fluidità… taglia ancora dei frame, ammorbidisci ancora… quando sei realmente sicuro… consegnami la build precisa»)
+- **Dalle misure della 28 (21:26–21:28, l'ultima provata; della 29 nessuna riga):** lavoro e nomi con punte di 52–145 ms solo mentre
+  il telefono si muove (fermo: 2–7 ms); ogni analisi delle mani arriva dopo più di 50 ms (404–538 su 10 s, tutte «perse»).
+- **Causa delle punte, trovata e provata:** la taratura della proiezione (27) confrontava i conti di questa immagine con SceneKit, che
+  col telefono in movimento ha ancora la fotocamera dell'immagine prima: da 0,5 rad/s in su non tornava mai (prova: 0/200) e si
+  passava alle domande a SceneKit, quelle lente della 26. Ora si confronta anche con le due immagini prima (200/200 fino a 2 rad/s) e,
+  se è già tornata, 8 tarature storte di fila non bastano a lasciare i conti.
+- **Ammorbidito (tutto provato in `tools/xray/prova_mani.py`, sezione 7, 37/37):**
+  1. le persone viste da Vision (le altre, quella tenuta da Vision nel CORPO, il corpo intero e le braccia del SELFIE): `TracciaX`,
+     filtro One Euro a ogni analisi + previsione fino a 100 ms + molla critica a ogni immagine. Prima il 35% verso l'ultimo punto:
+     uno scatto e fermo, 15 volte al secondo. Scatti 2,4–4 volte meno; scarto dal vero 116 → 73 mm camminando, 148 → 153 nei gesti,
+     10 → 8 da fermo;
+  2. la mano del SELFIE: molla 80 sul disegno e previsione fino a 80 ms (prima 50: le misure dicono che arrivano tutte dopo 50 ms).
+     Scatti 3 volte meno, scarto +5% al massimo;
+  3. le dita nel CORPO (rispetto al polso) con la molla 40; le correzioni di Vision del CORPO (29) con la molla 25, da zero a zero:
+     niente scatti a 15 Hz;
+  4. nel CORPO, quando la persona principale tenuta da Vision cambia, si riparte da quella nuova (senza scivolare da quella di prima).
+- **Debug della 29 riletto tutto:** correzioni, testa sugli occhi, persona da Vision, gambe nascoste, misure, cambi di modo e pausa.

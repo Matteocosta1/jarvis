@@ -12,6 +12,8 @@
    attacca al polso della stessa foto (persona che cammina).
 6. 15.0 (29): il CORPO coi punti di Vision: la testa ferma sugli occhi, la giuntura corretta sul punto di Vision alla distanza di
    ARKit, destra e sinistra scelte bene, le gambe nascoste quando non si vedono.
+7. 15.0 (30): la fluidità: i corpi da Vision (TracciaX: One Euro + previsione 100 ms + molla 35) e la mano del SELFIE (molla 80,
+   previsione 80 ms) scattano meno di prima senza perdere precisione oltre la tolleranza scritta; la taratura col telefono che gira.
 Uso: python3 tools/xray/prova_mani.py (legge Untitled Project/xray-corpo.bin). Esce con 1 se una prova non passa."""
 import zlib, json, struct, sys, os, numpy as np
 
@@ -470,6 +472,74 @@ casi = [(set(), {'coscia_sx', 'gamba_sx', 'coscia_dx', 'gamba_dx'}),
         ({'ginocchio_sx', 'caviglia_sx', 'ginocchio_dx', 'caviglia_dx'}, set()),
         ({'ginocchio_dx'}, {'coscia_sx', 'gamba_sx', 'gamba_dx'})]
 prova(all(gambe_nascoste(v) == atteso for v, atteso in casi), 'le gambe: seduto o tagliato nascoste, in piedi intere, a metà solo la coscia')
+
+print('\n== 7. 15.0 (30): la fluidità (molla + One Euro + previsione) e la taratura col telefono che si muove ==')
+def molla(g, gv, meta, w, h):                                           # MollaX.verso: la molla critica, passo esatto
+    e = g - meta; ex = np.exp(-w * h)
+    return meta + (e + (gv + w * e) * h) * ex, (gv - (gv + w * e) * w * h) * ex
+def euro(f, x, q, beta=12.0, vista_max=0.6):                            # il filtro One Euro (TracciaX.aggiorna, ManoRaggiX.filtra)
+    if f is None or not (q > f[2] and q - f[2] < vista_max): return (x.copy(), np.zeros(3), q)
+    dt = max(0.004, q - f[2]); al = lambda c: 1 / (1 + 1 / (2 * np.pi * c * dt))
+    dx = f[1] + ((x - f[0]) / dt - f[1]) * al(1.0)
+    return (f[0] + (x - f[0]) * al(1.2 + beta * np.linalg.norm(dx)), dx, q)
+def meta_di(f, t, cap):
+    a = min(cap, max(0, t - f[2])); quanto = min(1, max(0, (np.linalg.norm(f[1]) - 0.05) / 0.10)); return f[0] + f[1] * a * quanto
+def scorri(vera, passo, lat, rumore, metodo, seme):
+    r = np.random.default_rng(seme); arrivi = []; q = 0.5
+    while q < 8:
+        q += passo(r) / 60; arrivi.append((q + r.uniform(*lat), q, vera(q) + r.normal(scale=rumore, size=3)))
+    arrivi.sort(); i = 0; f = None; ultimo = None; g = None; gv = np.zeros(3); D = []; E = []
+    for j in range(120, 420):
+        t = j / 60
+        while i < len(arrivi) and arrivi[i][0] <= t:
+            _, q, x = arrivi[i]; i += 1; ultimo = x; f = euro(f, x, q, vista_max=metodo[3])
+        if f is None: continue
+        nome, cap, w = metodo[:3]
+        if nome == 'vecchio_35': g = ultimo.copy() if g is None else g + (ultimo - g) * 0.35
+        elif nome == 'vecchio_mano': g = meta_di(f, t, 0.05)
+        else:
+            mt = meta_di(f, t, cap)
+            if g is None: g = mt.copy()
+            else: g, gv = molla(g, gv, mt, w, 1 / 60)
+        D.append(g.copy()); E.append(np.linalg.norm(g - vera(t)))
+    D = np.array(D); return np.sqrt(np.mean(np.square(E))) * 1000, np.sqrt(np.mean(np.linalg.norm(np.diff(D, n=2, axis=0), axis=1) ** 2)) * 1000
+def media(vera, passo, lat, rumore, metodo):
+    return np.array([scorri(vera, passo, lat, rumore, metodo, s) for s in range(10)]).mean(axis=0)
+cammina = lambda t: np.array([0.6 * t, 0.03 * np.sin(2 * np.pi * 1.8 * t), 0.0])
+gesti = lambda t: np.array([0.25 * np.sin(2 * np.pi * 0.7 * t), 0.15 * np.sin(2 * np.pi * 0.45 * t + 1), 0.0])
+fermo = lambda t: np.array([0.1, 0.2, 0.0])
+corpo = dict(passo=lambda r: 4 + r.integers(0, 2), lat=(0.09, 0.14), rumore=0.008)
+for nome, vera in [('cammina', cammina), ('gesti', gesti), ('fermo', fermo)]:
+    pv = media(vera, metodo=('vecchio_35', 0, 0, 0.6), **corpo); nv = media(vera, metodo=('traccia', 0.1, 35, 0.6), **corpo)
+    prova(nv[1] < pv[1] / 2 and nv[0] < pv[0] * 1.06,
+          f'corpo da Vision, {nome}: scatti {pv[1]:.2f} → {nv[1]:.2f}, scarto dal vero {pv[0]:.0f} → {nv[0]:.0f} mm (TracciaX)')
+mano = dict(passo=lambda r: 1 + r.integers(0, 2), lat=(0.06, 0.11), rumore=0.002)
+muove = lambda t: np.array([0.25 * np.sin(2 * np.pi * 0.6 * t), 0.08 * np.cos(2 * np.pi * 0.6 * t), -0.4])
+lenta = lambda t: np.array([0.05 * np.sin(2 * np.pi * 0.3 * t), 0.02 * np.cos(2 * np.pi * 0.3 * t), -0.4])
+ferma = lambda t: np.array([0.05, -0.02, -0.4])
+for nome, vera, tolleranza in [('si muove (1 m/s)', muove, 1.2), ('lenta', lenta, 1.3), ('ferma', ferma, 1.0)]:
+    pv = media(vera, metodo=('vecchio_mano', 0, 0, 0.35), **mano); nv = media(vera, metodo=('molla', 0.08, 80, 0.35), **mano)
+    prova(nv[1] < pv[1] / 2.5 and nv[0] < pv[0] * tolleranza,
+          f'mano col SELFIE, {nome}: scatti {pv[1]:.2f} → {nv[1]:.2f}, scarto {pv[0]:.1f} → {nv[0]:.1f} mm (molla 80, previsione 80 ms)')
+
+# la taratura: il telefono gira, SceneKit ha la fotocamera di un'immagine prima. Prima: solo i conti di questa immagine (le tarature
+# non tornano e si chiede a SceneKit); ora anche quelli delle due prima
+W, H = 390.0, 844.0
+P = proiezione_arkit(W, H, 731.0, 731.0, 0.0, 0.0)
+for velocita in [0.2, 0.5, 1.0, 2.0]:
+    prima_ok = ora_ok = 0
+    for n in range(200):
+        a1 = n / 60 * velocita; a0 = (n - 1) / 60 * velocita
+        V1, Vi1 = vista_cam(a1); V0, _ = vista_cam(a0)
+        prova_p = Vi1[:3, 3] + (-Vi1[:3, 2]) * 0.5 + Vi1[:3, 0] * 0.12 + Vi1[:3, 1] * 0.07
+        scena = px_schermo(P, V0, W, H, prova_p)[:2]                     # SceneKit: la fotocamera di prima
+        qui = px_schermo(P, V1, W, H, prova_p)[:2]
+        prima_ok += np.linalg.norm(qui - scena) < 3
+        ora_ok += np.linalg.norm(qui - scena) < 3 or np.linalg.norm(px_schermo(P, V0, W, H, prova_p)[:2] - scena) < 3
+    if velocita == 1.0:
+        prova(ora_ok == 200 and prima_ok < 200, f'taratura col telefono che gira a 1 rad/s: torna {prima_ok}/200 (prima) → {ora_ok}/200 (30)')
+    else:
+        print(f'    a {velocita} rad/s: torna {prima_ok}/200 (prima) → {ora_ok}/200 (30)')
 
 n = sum(esiti)
 print(f'\n{n}/{len(esiti)} prove passate')
