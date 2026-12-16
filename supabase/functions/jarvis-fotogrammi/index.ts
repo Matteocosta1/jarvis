@@ -17,8 +17,9 @@ const db = createClient(Deno.env.get("SUPABASE_URL")!, Deno.env.get("SUPABASE_SE
 // 15.0 (4): anche le due tab che escono e rientrano, e da dove parte ogni REC del Wiretap (una riga senza fotogrammi)
 const MOVIMENTI = new Set(["tira", "pila", "bordo", "aggancio", "alta", "alta-via", "bassa", "bassa-via"]);
 // 15.0 (24) (15 dic, pezzo 1 della fluidità degli X-RAY): ogni 10 s di raggi X, quattro righe misurate dall'app a 60 Hz;
-// 15.0 (27) (16 dic): la quinta, «-mani» (le analisi delle mani di Vision: quante, quante oltre 50 ms dalla foto, la più lenta)
-const ammessa = (m: string) => MOVIMENTI.has(m) || /^rec-[a-z]{1,12}$/.test(m) || /^xray-(selfie|corpo)-(disegno|camera|lavoro|nomi|mani)$/.test(m);
+// 15.0 (27) (16 dic): la quinta, «-mani» (le analisi delle mani di Vision: quante, quante oltre 50 ms dalla foto, la più lenta);
+// 15.0 (29) (16 dic): «-persone» (le analisi delle persone di Vision) e «-aggancio» (immagini con ARKit, senza persona, tratto più lungo senza)
+const ammessa = (m: string) => MOVIMENTI.has(m) || /^rec-[a-z]{1,12}$/.test(m) || /^xray-(selfie|corpo)-(disegno|camera|lavoro|nomi|mani|persone|aggancio)$/.test(m);
 const intero = (v: unknown, max: number) => { const n = Math.round(Number(v)); return Number.isFinite(n) ? Math.max(0, Math.min(max, n)) : null; };
 
 Deno.serve(async (req) => {

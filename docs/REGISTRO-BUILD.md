@@ -4489,3 +4489,25 @@ Contiene la 27 (non ancora provata sul telefono: nessuna riga della 27 in jarvis
   taratura, i filtri, le maschere, i nomi, la misura. Nessun errore nuovo e nessuna correzione sicura in più: niente build 29. La 28
   resta quella da provare. Le idee non sicure (meno analisi della mano per il calore, raggruppare le scritture a SceneKit, le righe
   sotto OCCHI) aspettano le righe della 28 in jarvis_fotogrammi.
+
+## 16 dic 2026 · 15.0 (29) · CORPO: la ripresa corretta coi punti di Vision (il signore, 21:29: «correggi questo bug subito, la ripresa corpo è pessima»; 21:34: «massima competenza»)
+- **Dal video (15 s, 21:27) e da jarvis_fotogrammi 612–659 (la 28):** (1) persona seduta al tavolo → scheletro in piedi, gambe tese
+  sotto il tavolo (ARKit «inventa» la posa in piedi); (2) la testa bassa e piccola: le orbite sulla bocca; (3) lunghi tratti di
+  «CERCO IL CORPO» con la persona seduta e vicina. Il SELFIE della 28 (08:57): lavoro 3–7 ms per immagine, disegno 600/600.
+- **Scelte del signore:** «Sì, tutto»; le gambe che non si vedono «Nascoste»; build 15.0 (29).
+- **Cosa cambia (solo il CORPO):**
+  1. i punti che Vision vede (occhi, spalle, gomiti, polsi, anche, ginocchia, caviglie) correggono le giunture di ARKit della stessa
+     foto: il punto torna nel mondo alla distanza della giuntura di ARKit, lo spostamento si tiene e si aggiunge a ogni immagine
+     (pieno 0,3 s, poi sfuma fino a 0,8 s); il collo segue le spalle, il bacino le anche; destra e sinistra scelte dal verso più vicino;
+     oltre 70 cm non si usa. Le mani del CORPO si attaccano ai polsi corretti;
+  2. la testa ferma con gli occhi del modello sugli occhi (anche per le altre persone): prima, col collo più basso del limite di
+     grandezza, gli occhi restavano sotto (prova: 115 mm → 0);
+  3. quando ARKit perde la persona e Vision la vede, resta agganciata con Vision (il modello intero, come le altre persone): quella
+     già seguita o la più grande;
+  4. le gambe che Vision non vede non si mostrano (la coscia col ginocchio o la caviglia, la gamba con la caviglia), niente nomi
+     sopra; senza Vision recente, come prima;
+  5. le misure nuove `xray-*-persone` (analisi di Vision, quelle senza nessuno, il ritardo più lungo) e `xray-*-aggancio` (immagini
+     con ARKit, quelle senza persona, il tratto più lungo senza). `jarvis-fotogrammi` v5 (le accetta; senza crediti API).
+- Prova gratis `tools/xray/prova_mani.py`: 30/30 (5 nuove, sezione 6).
+- Il SELFIE non cambia. Le mani nel CORPO si cercano ancora solo con ARKit (con la persona tenuta da Vision restano sugli avambracci).
+- Mockup: nessun cambio (la persona del mockup è simulata e sempre intera). Orologio: niente raggi X.

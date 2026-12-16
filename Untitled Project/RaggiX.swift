@@ -1051,6 +1051,14 @@ final class PersonaRaggiX {
         mSegmenti[i] = M; segmenti[i].simdTransform = M
     }
     func poniTutti(_ M: simd_float4x4) { for i in segmenti.indices { poni(i, M) } }
+    /// 15.0 (29): i segmenti nascosti (nel CORPO le gambe che la fotocamera non vede). A SceneKit solo quando cambia.
+    private(set) var nascosti = Set<Int>()
+    func nascondi(_ nomi: Set<String>) {
+        let nuovi = Set(nomi.compactMap { indiceSegmento[$0] })
+        guard nuovi != nascosti else { return }
+        for i in nascosti.symmetricDifference(nuovi) where i < segmenti.count { segmenti[i].isHidden = nuovi.contains(i) }
+        nascosti = nuovi
+    }
     func matrice(_ nome: String) -> simd_float4x4? {
         guard let i = indiceSegmento[nome], i < mSegmenti.count else { return nil }
         return mSegmenti[i]
@@ -1213,7 +1221,8 @@ final class RegistaRaggiX: NSObject, ARSessionDelegate {
     private struct ScattoX {
         let giro: Int
         let proiezione: ProiezioneX?
-        let giunture: [String: SIMD3<Float>]
+        let giunture: [String: SIMD3<Float>]               // CORPO: lo scheletro di ARKit così com'è
+        let corrette: [String: SIMD3<Float>]               // 15.0 (29): e corretto coi punti di Vision (quello disegnato)
         let faccia: SIMD3<Float>?
     }
     private var giro = 0
@@ -1222,6 +1231,20 @@ final class RegistaRaggiX: NSObject, ARSessionDelegate {
     // 15.0 (28): l'anatomia costruita (le scelte si possono vestire) e le altre persone già caricate sulla scheda grafica
     private var costruito = false
     private var altrePronte = false
+    // 15.0 (29) · CORPO (il signore, 16 dic: «la ripresa corpo è pessima»). ARKit da vicino o con la persona seduta sbaglia: la mette in
+    // piedi, la testa bassa. I punti che Vision vede nell'immagine correggono quelli di ARKit (ARKit dà solo la distanza): `correzioni`
+    // (lo spostamento di ogni giuntura, con quando); `giuntureCorrette` quelle disegnate. `gambeViste`: le giunture delle gambe che
+    // Vision vede (quelle non viste si nascondono). Quando ARKit perde la persona e Vision la vede, la persona resta con Vision
+    // (`principaleVision`, come le altre persone ma col modello intero).
+    private var correzioni: [String: (o: SIMD3<Float>, quando: TimeInterval)] = [:]
+    private var giuntureCorrette: [String: SIMD3<Float>] = [:]
+    private var gambeViste: (quando: TimeInterval, punti: Set<String>)?
+    private lazy var principaleVision = AltraPersonaX(principale)
+    private var principaleDaVision = false
+    // 15.0 (29): la misura di Vision e dell'aggancio. -persone: le analisi delle persone, quelle senza nessuno, il ritardo più lungo;
+    // -aggancio: le immagini con la persona da ARKit, quelle senza nessuna persona principale, il tratto più lungo senza
+    private var perN = 0, perVuote = 0, perMax: TimeInterval = 0
+    private var agArkit = 0, agNessuno = 0, agBuco: TimeInterval = 0, agDa: TimeInterval = 0
     private let codaMani = DispatchQueue(label: "it.discosizer.jarvis.raggix.mani", qos: .userInitiated)
     private let codaPersone = DispatchQueue(label: "it.discosizer.jarvis.raggix.persone", qos: .userInitiated)
     private var lente: CGPoint?                           // spostata col dito (in punti); nil: segue la persona
@@ -1296,6 +1319,9 @@ final class RegistaRaggiX: NSObject, ARSessionDelegate {
         bersagliSelfie = [:]; giuntureSelfie = [:]; corpoSelfieVisto = 0; corpoInteroSelfie = false; scambiaSelfie = false; ultimaFaccia = nil
         bustoSelfie = nil; scambiaParziale = false; maniViste = []; maniRelative = [:]; altreViste = 0
         taratura = 0; proiezioneSicura = false
+        correzioni = [:]; giuntureCorrette = [:]; gambeViste = nil; principaleDaVision = false
+        principaleVision.vista = 0; principaleVision.bersagli = [:]; principaleVision.giunture = [:]
+        principale.nascondi([])
         for mano in principale.mani { mano.vista = 0; mano.punti = [:]; mano.velocita = [:] }
         for a in altre { a.vista = 0; a.bersagli = [:]; a.giunture = [:]; a.persona.mostra(false) }
         principale.mostra(false)
@@ -1469,10 +1495,17 @@ final class RegistaRaggiX: NSObject, ARSessionDelegate {
         let visibile: Bool
         maniViste = []
         switch m {
-        case .selfie: visibile = selfie(f, v, t)
-        case .corpo: visibile = corpo(f, t)
+        case .selfie:
+            visibile = selfie(f, v, t)
+            if visibile { agArkit += 1 }
+        case .corpo:
+            let daARKit = corpo(f, t)
+            principaleDaVision = !daARKit && seguiPrincipaleVision(t, v)
+            visibile = daARKit || principaleDaVision
+            if daARKit { agArkit += 1 }
         }
         principale.mostra(visibile)
+        contaAggancio(t, visibile)
         seguiAltre(t, v)                                      // 16 dic: le altre persone
         let n0 = CACurrentMediaTime()
         maschere(v, visibile: visibile)
@@ -1543,6 +1576,8 @@ final class RegistaRaggiX: NSObject, ARSessionDelegate {
             camN = 0; camPersi = 0; camBuco = 0; camUltimo = 0
             lavN = 0; lavLenti = 0; lavMax = 0; nomN = 0; nomLenti = 0; nomMax = 0
             manN = 0; manLente = 0; manMax = 0
+            perN = 0; perVuote = 0; perMax = 0
+            agArkit = 0; agNessuno = 0; agBuco = 0; agDa = 0
             _ = disegni.leggi(daCapo: true)
         }
         if camUltimo > 0 {
@@ -1571,8 +1606,25 @@ final class RegistaRaggiX: NSObject, ARSessionDelegate {
         // 15.0 (27): -mani: le analisi delle mani arrivate (fotogrammi), quelle arrivate più di 50 ms dopo la foto (persi), il ritardo
         // più lungo (buco). Esempio: 10 s con la mano alzata, 450 analisi = 45 al secondo
         if manN > 0 { f.riga(nome + "-mani", durata: durata, fotogrammi: manN, persi: manLente, buco: manMax, hz: 60) }
+        // 15.0 (29): -persone (le analisi di Vision delle persone: quante, quante senza nessuno, il ritardo più lungo) e -aggancio
+        // (le immagini con la persona da ARKit, quelle senza persona principale, il tratto più lungo senza). Esempio CORPO: 600
+        // immagini, 400 da ARKit, 50 senza nessuno: le altre 150 tenute con Vision
+        if perN > 0 { f.riga(nome + "-persone", durata: durata, fotogrammi: perN, persi: perVuote, buco: perMax, hz: 60) }
+        if agDa > 0 { agBuco = max(agBuco, t - agDa) }
+        f.riga(nome + "-aggancio", durata: durata, fotogrammi: agArkit, persi: agNessuno, buco: agBuco, hz: 60)
         misureFatte += 1
         misuraDa = 0
+    }
+
+    /// 15.0 (29): il conto dell'aggancio per la misura (le immagini senza persona principale e il tratto più lungo senza).
+    private func contaAggancio(_ t: TimeInterval, _ visibile: Bool) {
+        guard misuraDa > 0 else { return }
+        if visibile {
+            if agDa > 0 { agBuco = max(agBuco, t - agDa); agDa = 0 }
+        } else {
+            agNessuno += 1
+            if agDa == 0 { agDa = t }
+        }
     }
 
     // MARK: SELFIE: il viso, la mandibola, il busto, le braccia, le mani
@@ -1708,7 +1760,8 @@ final class RegistaRaggiX: NSObject, ARSessionDelegate {
         let quando = f.timestamp
         let fx = f.camera.intrinsics[0][0]
         let lato = SIMD2<Float>(Float(f.camera.imageResolution.width), Float(f.camera.imageResolution.height))
-        let scatto = ScattoX(giro: giro, proiezione: proiezioneSicura ? proiezione : nil, giunture: giunture, faccia: ultimaFaccia)
+        let scatto = ScattoX(giro: giro, proiezione: proiezioneSicura ? proiezione : nil, giunture: giunture,
+                             corrette: giuntureCorrette.isEmpty ? giunture : giuntureCorrette, faccia: ultimaFaccia)
         if cercaMani {
             maniOccupate = true
             scattoMani = scatto
@@ -1767,6 +1820,11 @@ final class RegistaRaggiX: NSObject, ARSessionDelegate {
         personeOccupate = false
         let preso = scattoPersone
         scattoPersone = nil
+        if misuraDa > 0 {                                     // 15.0 (29): la misura di Vision (-persone)
+            perN += 1
+            if trovate.isEmpty { perVuote += 1 }
+            perMax = max(perMax, CACurrentMediaTime() - quando)
+        }
         guard let scatto = preso, scatto.giro == giro, !fermato, let m = modo, let v = vista else { return }
         let allora = scatto.proiezione
         let quadro = v.bounds.size
@@ -1774,7 +1832,7 @@ final class RegistaRaggiX: NSObject, ARSessionDelegate {
         var rif: CGPoint?
         if m == .selfie, let faccia = scatto.faccia, visoVisto > 0, quando - visoVisto < 0.5 {
             let p = aSchermo(faccia, v, allora); rif = CGPoint(x: CGFloat(p.x), y: CGFloat(p.y))
-        } else if m == .corpo, corpoVisto > 0, quando - corpoVisto < 0.5, let c = scatto.giunture["collo"] {
+        } else if m == .corpo, corpoVisto > 0, quando - corpoVisto < 0.5, let c = scatto.corrette["collo"] {
             let p = aSchermo(c, v, allora); rif = CGPoint(x: CGFloat(p.x), y: CGFloat(p.y))
         }
         var principaleI: Int?
@@ -1790,6 +1848,30 @@ final class RegistaRaggiX: NSObject, ARSessionDelegate {
         }
         if m == .selfie, let i = principaleI, let faccia = scatto.faccia {
             riceviCorpoSelfie(trovate[i], quando: quando, schermo: schermo, faccia: faccia, allora: allora)
+        }
+        // 15.0 (29) · CORPO: con ARKit, Vision lo corregge (e tiene pronta la persona da Vision); senza ARKit, la persona principale è
+        // quella che Vision seguiva già (il collo vicino, entro un quinto dello schermo) o, se no, la più grande
+        if m == .corpo {
+            if let i = principaleI {
+                correggiDaVision(trovate[i], scatto: scatto, quando: quando, schermo: schermo, v: v)
+                if let c = candidato(trovate[i], fx: fx, lato: lato, schermo: schermo) {
+                    assegna(c, a: principaleVision, quando: quando, schermo: schermo, v: v, allora: allora)
+                }
+            } else if rif == nil {
+                let tutti = trovate.indices.compactMap { i in candidato(trovate[i], fx: fx, lato: lato, schermo: schermo).map { (i: i, c: $0) } }
+                let pv = principaleVision
+                var scelto: (i: Int, c: CandidatoX)?
+                if pv.vista > 0, quando - pv.vista < 0.6,
+                   let s = tutti.min(by: { hypot($0.c.collo.x - pv.schermo.x, $0.c.collo.y - pv.schermo.y) < hypot($1.c.collo.x - pv.schermo.x, $1.c.collo.y - pv.schermo.y) }),
+                   hypot(s.c.collo.x - pv.schermo.x, s.c.collo.y - pv.schermo.y) < quadro.width * 0.2 {
+                    scelto = s
+                }
+                if scelto == nil { scelto = tutti.max { $0.c.grandezza < $1.c.grandezza } }
+                if let s = scelto {
+                    principaleI = s.i
+                    assegna(s.c, a: pv, quando: quando, schermo: schermo, v: v, allora: allora)
+                }
+            }
         }
         let altrePunti = trovate.enumerated().filter { $0.offset != principaleI }.map { $0.element }
         riceviAltre(altrePunti, quando: quando, fx: fx, lato: lato, schermo: schermo, allora: allora)
@@ -1903,7 +1985,7 @@ final class RegistaRaggiX: NSObject, ARSessionDelegate {
                 // CORPO: il polso di ARKit più vicino sullo schermo
                 var migliore: (destra: Bool, distanza: CGFloat, polso: SIMD3<Float>)?
                 for dx in [true, false] {
-                    guard let g = scatto.giunture[dx ? "polso_dx" : "polso_sx"] else { continue }
+                    guard let g = scatto.corrette[dx ? "polso_dx" : "polso_sx"] else { continue }   // 15.0 (29): quelli disegnati
                     let p = aSchermo(g, v, allora)
                     let dd = hypot(CGFloat(p.x) - pw.x, CGFloat(p.y) - pw.y)
                     if dd < (migliore?.distanza ?? CGFloat.greatestFiniteMagnitude) { migliore = (destra: dx, distanza: dd, polso: g) }
@@ -1970,23 +2052,8 @@ final class RegistaRaggiX: NSObject, ARSessionDelegate {
     /// la persona sembra lontana quanto dice la sua grandezza, e sullo schermo cade giusta), piatta e rivolta alla fotocamera.
     private func riceviAltre(_ trovate: [[String: SIMD2<Float>]], quando: TimeInterval, fx: Float, lato: SIMD2<Float>, schermo: (SIMD2<Float>) -> CGPoint,
                              allora: ProiezioneX?) {
-        guard let v = vista, let cm = corpoM, let G = cm.intest.giunture else { return }
-        func r(_ k: String) -> SIMD3<Float> { riposoGiuntura(k, G) }
-        let busto = simd_distance(r("collo"), r("bacino")), spalle = simd_distance(r("spalla_sx"), r("spalla_dx"))
-        var candidate: [(punti: [String: SIMD2<Float>], distanza: Float, collo: CGPoint, grandezza: Float)] = []
-        for p in trovate {
-            guard let sS = p["spalla_sx"], let sD = p["spalla_dx"] else { continue }
-            let collo2 = p["collo"] ?? (sS + sD) / 2
-            let pxS = simd_length((sS - sD) * lato)
-            var d = pxS > 6 ? fx * spalle / pxS : Float.greatestFiniteMagnitude
-            var grandezza = pxS
-            if let b = p["bacino"] {
-                let pxB = simd_length((collo2 - b) * lato)
-                if pxB > 6 { d = min(d, fx * busto / pxB); grandezza = max(grandezza, pxB) }
-            }
-            guard d < 1000 else { continue }
-            candidate.append((punti: p, distanza: min(40, max(0.3, d)), collo: schermo(collo2), grandezza: grandezza))
-        }
+        guard let v = vista else { return }
+        var candidate = trovate.compactMap { candidato($0, fx: fx, lato: lato, schermo: schermo) }
         guard !candidate.isEmpty else { return }
         preparaAltre()
         guard altrePronte else { return }
@@ -2007,15 +2074,98 @@ final class RegistaRaggiX: NSObject, ARSessionDelegate {
                 continue
             }
             libere.removeAll { $0 == i }
-            var punti3: [String: SIMD3<Float>] = [:]
-            for (k, q) in c.punti { if let w = nelMondo(schermo(q), distanza: c.distanza, v, allora) { punti3[k] = w } }
-            if punti3["collo"] == nil, let a = punti3["spalla_sx"], let b = punti3["spalla_dx"] { punti3["collo"] = (a + b) / 2 }
-            let a = altre[i]
-            if a.vista == 0 || quando - a.vista >= 0.6 { a.giunture = [:]; a.scambia = false; a.dietro = false }   // nuova: niente scie
-            a.bersagli = punti3
-            a.vista = quando
-            a.schermo = c.collo
+            assegna(c, a: altre[i], quando: quando, schermo: schermo, v: v, allora: allora)
         }
+    }
+
+    /// Una persona di Vision: i suoi punti, la distanza (dalla grandezza delle spalle e del busto), il collo sullo schermo, la grandezza
+    /// (in pixel). Servono le spalle.
+    private typealias CandidatoX = (punti: [String: SIMD2<Float>], distanza: Float, collo: CGPoint, grandezza: Float)
+    private func candidato(_ p: [String: SIMD2<Float>], fx: Float, lato: SIMD2<Float>, schermo: (SIMD2<Float>) -> CGPoint) -> CandidatoX? {
+        guard let cm = corpoM, let G = cm.intest.giunture, let sS = p["spalla_sx"], let sD = p["spalla_dx"] else { return nil }
+        func r(_ k: String) -> SIMD3<Float> { riposoGiuntura(k, G) }
+        let busto = simd_distance(r("collo"), r("bacino")), spalle = simd_distance(r("spalla_sx"), r("spalla_dx"))
+        let collo2 = p["collo"] ?? (sS + sD) / 2
+        let pxS = simd_length((sS - sD) * lato)
+        var d = pxS > 6 ? fx * spalle / pxS : Float.greatestFiniteMagnitude
+        var grandezza = pxS
+        if let b = p["bacino"] {
+            let pxB = simd_length((collo2 - b) * lato)
+            if pxB > 6 { d = min(d, fx * busto / pxB); grandezza = max(grandezza, pxB) }
+        }
+        guard d < 1000 else { return nil }
+        return (punti: p, distanza: min(40, max(0.3, d)), collo: schermo(collo2), grandezza: grandezza)
+    }
+
+    /// I punti di una persona di Vision nel mondo (alla sua distanza, piatta e rivolta alla fotocamera), per la persona `a`.
+    private func assegna(_ c: CandidatoX, a: AltraPersonaX, quando: TimeInterval, schermo: (SIMD2<Float>) -> CGPoint, v: ARSCNView, allora: ProiezioneX?) {
+        var punti3: [String: SIMD3<Float>] = [:]
+        for (k, q) in c.punti { if let w = nelMondo(schermo(q), distanza: c.distanza, v, allora) { punti3[k] = w } }
+        if punti3["collo"] == nil, let s1 = punti3["spalla_sx"], let s2 = punti3["spalla_dx"] { punti3["collo"] = (s1 + s2) / 2 }
+        if a.vista == 0 || quando - a.vista >= 0.6 { a.giunture = [:]; a.scambia = false; a.dietro = false }   // nuova: niente scie
+        a.bersagli = punti3
+        a.vista = quando
+        a.schermo = c.collo
+    }
+
+    /// 15.0 (29) · CORPO: le giunture che Vision vede nell'immagine correggono quelle di ARKit della stessa foto. Ogni punto di Vision
+    /// torna nel mondo alla distanza della giuntura di ARKit (ARKit sa quanto è lontana, Vision dove sta sullo schermo); lo
+    /// spostamento si tiene (`correzioni`) e si aggiunge alle giunture di ARKit a ogni immagine (vedi `corrette`). Destra e sinistra:
+    /// si sceglie il verso che mette i punti di Vision più vicini a quelli di ARKit (Vision a volte le scambia). Uno spostamento oltre
+    /// 70 cm non è la stessa giuntura: non si usa.
+    private static let correggibili: Set<String> = ["occhio_sx", "occhio_dx", "spalla_sx", "spalla_dx", "gomito_sx", "gomito_dx",
+                                                    "polso_sx", "polso_dx", "anca_sx", "anca_dx", "ginocchio_sx", "ginocchio_dx",
+                                                    "caviglia_sx", "caviglia_dx"]
+    private func correggiDaVision(_ punti: [String: SIMD2<Float>], scatto: ScattoX, quando: TimeInterval, schermo: (SIMD2<Float>) -> CGPoint, v: ARSCNView) {
+        let allora = scatto.proiezione
+        let A = scatto.giunture
+        guard let o = occhio(v, allora) else { return }
+        func sulloSchermo(_ p: SIMD3<Float>) -> CGPoint { let q = aSchermo(p, v, allora); return CGPoint(x: CGFloat(q.x), y: CGFloat(q.y)) }
+        func distanza(_ a: CGPoint, _ b: CGPoint) -> CGFloat { hypot(a.x - b.x, a.y - b.y) }
+        var diretto: CGFloat = 0, scambiato: CGFloat = 0
+        for base in ["spalla", "gomito", "polso", "anca", "ginocchio", "caviglia", "occhio"] {
+            guard let vs = punti[base + "_sx"], let vd = punti[base + "_dx"], let aS = A[base + "_sx"], let aD = A[base + "_dx"] else { continue }
+            let ps = schermo(vs), pd = schermo(vd), qs = sulloSchermo(aS), qd = sulloSchermo(aD)
+            diretto += distanza(ps, qs) + distanza(pd, qd)
+            scambiato += distanza(ps, qd) + distanza(pd, qs)
+        }
+        let scambia = scambiato < diretto * 0.7
+        var gambe = Set<String>()
+        for (k, q) in punti {
+            let ka = Self.lato(k, scambia)
+            guard Self.correggibili.contains(ka), let a = A[ka] else { continue }
+            if ka.hasPrefix("ginocchio") || ka.hasPrefix("caviglia") { gambe.insert(ka) }
+            let d = max(0.1, simd_dot(a - o.posto, o.avanti))
+            guard let w = nelMondo(schermo(q), distanza: d, v, allora) else { continue }
+            let spostamento = w - a
+            guard simd_length(spostamento) < 0.7 else { continue }
+            if let c = correzioni[ka], quando - c.quando < 0.5 {
+                correzioni[ka] = (o: c.o + (spostamento - c.o) * 0.6, quando: quando)
+            } else {
+                correzioni[ka] = (o: spostamento, quando: quando)
+            }
+        }
+        gambeViste = (quando: quando, punti: gambe)
+    }
+
+    /// 15.0 (29) · CORPO: ARKit ha perso la persona, Vision la vede: la persona principale (il modello intero) in posa coi punti di
+    /// Vision, come le altre persone. La bocca chiusa, come col corpo di ARKit.
+    private func seguiPrincipaleVision(_ t: TimeInterval, _ v: ARSCNView) -> Bool {
+        let a = principaleVision
+        guard a.vista > 0, t - a.vista < 0.6, !a.bersagli.isEmpty, let camera = occhio(v)?.posto else { return false }
+        if !principaleDaVision { a.giunture = [:] }           // appena passata da ARKit a Vision: si parte dai punti nuovi, niente scie
+        var g: [String: SIMD3<Float>] = [:]
+        for (k, b) in a.bersagli { g[k] = a.giunture[k].map { $0 + (b - $0) * 0.35 } ?? b }
+        a.giunture = g
+        guard posaAltra(a, camera: camera) else { return false }
+        let c0 = principale.mTesta.columns.0
+        scala = simd_length(SIMD3<Float>(c0.x, c0.y, c0.z))
+        bocca = 0
+        if let tm = testaM {
+            let perno = vec(tm.intest.perno)
+            for m in materialiTesta { uniforme(m, "xrMandibola", SIMD4(perno.x, perno.y, perno.z, 0)) }
+        }
+        return true
     }
 
     /// Le altre persone si costruiscono una volta sola, col modello leggero (letto la prima volta che ne compare una).
@@ -2116,19 +2266,30 @@ final class RegistaRaggiX: NSObject, ARSessionDelegate {
             let s = min(1.3, max(0.75, simd_distance(va, vz) / max(0.001, simd_distance(r(x), r(z)))))
             persona.poni(i, cv.matrice(scala: s) * cr.matrice(scala: 1).inverse)
         }
-        // la testa: dal collo al centro degli occhi (o delle orecchie), il fianco dagli occhi; se no sul busto
+        // la testa: dal collo al centro degli occhi, il fianco dagli occhi; 15.0 (29) ferma sugli occhi (`testaSugliOcchi`).
+        // Senza gli occhi, dalle orecchie (come prima: dal collo); se no sul busto
         let oS = vec(tm.intest.occhi?["sx"]), oD = vec(tm.intest.occhi?["dx"]), colloR = vec(tm.intest.collo)
-        var occhi: (s: SIMD3<Float>, d: SIMD3<Float>)?
-        if let eS = g("occhio_sx"), let eD = g("occhio_dx") { occhi = (s: eS, d: eD) } else if let eS = g("orecchio_sx"), let eD = g("orecchio_dx") { occhi = (s: eS, d: eD) }
-        if let o = occhi, let rT = cornice(colloR, (oS + oD) / 2, laterale: oS - oD, verso: 1),
-           let vT = cornice(col, (o.s + o.d) / 2, laterale: o.s - o.d, verso: 1) {
-            let sT = min(1.3, max(0.75, simd_distance(col, (o.s + o.d) / 2) / max(0.001, simd_distance(colloR, (oS + oD) / 2))))
+        if let eS = g("occhio_sx"), let eD = g("occhio_dx"), let tst = testaSugliOcchi(collo: col, sx: eS, dx: eD) {
+            persona.poniTesta(tst.matrice)
+        } else if let eS = g("orecchio_sx"), let eD = g("orecchio_dx"), let rT = cornice(colloR, (oS + oD) / 2, laterale: oS - oD, verso: 1),
+                  let vT = cornice(col, (eS + eD) / 2, laterale: eS - eD, verso: 1) {
+            let sT = min(1.3, max(0.75, simd_distance(col, (eS + eD) / 2) / max(0.001, simd_distance(colloR, (oS + oD) / 2))))
             persona.poniTesta(vT.matrice(scala: sT) * rT.matrice(scala: 1).inverse)
         } else {
             persona.poniTesta(busto)
         }
         a.persona.maniSuiPolsi()
+        // 15.0 (29) (il signore: «nascoste»): nel CORPO le gambe che Vision non vede non si mostrano
+        a.persona.nascondi(modo == .corpo ? Self.gambeNascoste(Set(P.keys.map { g2 in Self.lato(g2, scambia) })) : [])
         return true
+    }
+
+    /// Il nome dall'altro lato se `scambia` (sx ↔ dx), se no lo stesso.
+    nonisolated static func lato(_ k: String, _ scambia: Bool) -> String {
+        guard scambia else { return k }
+        if k.hasSuffix("_sx") { return String(k.dropLast(3)) + "_dx" }
+        if k.hasSuffix("_dx") { return String(k.dropLast(3)) + "_sx" }
+        return k
     }
 
     // MARK: CORPO: lo scheletro di ARKit muove i segmenti, la testa e le mani
@@ -2165,9 +2326,12 @@ final class RegistaRaggiX: NSObject, ARSessionDelegate {
             let p = SIMD3<Float>(p4.x, p4.y, p4.z)
             if let vecchio = giunture[k], corpoVisto > 0, t - corpoVisto < 0.4 { giunture[k] = vecchio + (p - vecchio) * 0.6 } else { giunture[k] = p }
         }
+        // 15.0 (29): le giunture corrette coi punti di Vision (vedi `correzioni`); il collo con le spalle, il bacino con le anche
+        let P = corrette(t)
+        giuntureCorrette = P
         func r(_ k: String) -> SIMD3<Float> { riposoGiuntura(k, G) }
-        guard let bac = giunture["bacino"], let col = giunture["collo"], let aS = giunture["anca_sx"], let aD = giunture["anca_dx"],
-              let sS = giunture["spalla_sx"], let sD = giunture["spalla_dx"] else { return false }
+        guard let bac = P["bacino"], let col = P["collo"], let aS = P["anca_sx"], let aD = P["anca_dx"],
+              let sS = P["spalla_sx"], let sD = P["spalla_dx"] else { return false }
         // il busto: dal bacino al collo, il fianco da anche e spalle
         let rLat = (r("anca_sx") - r("anca_dx")) + (r("spalla_sx") - r("spalla_dx")), vLat = (aS - aD) + (sS - sD)
         guard let rB = cornice(r("bacino"), r("collo"), laterale: rLat, verso: 1), let vB = cornice(bac, col, laterale: vLat, verso: 1) else { return false }
@@ -2178,18 +2342,15 @@ final class RegistaRaggiX: NSObject, ARSessionDelegate {
         principale.poni(iBusto, busto)
         for (nome, a, z) in Self.arti {
             guard let i = indiceSegmento[nome] else { continue }
-            guard let va = giunture[a], let vz = giunture[z], let cr = cornice(r(a), r(z), laterale: nil, avanti: rB.z),
+            guard let va = P[a], let vz = P[z], let cr = cornice(r(a), r(z), laterale: nil, avanti: rB.z),
                   let cv = cornice(va, vz, laterale: nil, avanti: vB.z) else { principale.poni(i, busto); continue }
             let s = min(1.3, max(0.75, simd_distance(va, vz) / max(0.001, simd_distance(r(a), r(z)))))
             principale.poni(i, cv.matrice(scala: s) * cr.matrice(scala: 1).inverse)
         }
-        // la testa: dal collo al centro degli occhi, il fianco dagli occhi
-        let oS = vec(tm.intest.occhi?["sx"]), oD = vec(tm.intest.occhi?["dx"]), colloR = vec(tm.intest.collo)
-        if let eS = giunture["occhio_sx"], let eD = giunture["occhio_dx"],
-           let rT = cornice(colloR, (oS + oD) / 2, laterale: oS - oD, verso: 1), let vT = cornice(col, (eS + eD) / 2, laterale: eS - eD, verso: 1) {
-            let sT = min(1.3, max(0.75, simd_distance(col, (eS + eD) / 2) / max(0.001, simd_distance(colloR, (oS + oD) / 2))))
-            principale.poniTesta(vT.matrice(scala: sT) * rT.matrice(scala: 1).inverse)
-            scala = sT
+        // la testa: dal collo al centro degli occhi, il fianco dagli occhi; 15.0 (29) ferma sugli occhi (vedi `testaSugliOcchi`)
+        if let eS = P["occhio_sx"], let eD = P["occhio_dx"], let tst = testaSugliOcchi(collo: col, sx: eS, dx: eD) {
+            principale.poniTesta(tst.matrice)
+            scala = tst.scala
         } else {
             principale.poniTesta(busto)
         }
@@ -2198,14 +2359,69 @@ final class RegistaRaggiX: NSObject, ARSessionDelegate {
         for m in materialiTesta { uniforme(m, "xrMandibola", SIMD4(perno.x, perno.y, perno.z, 0)) }
         // 16 dic: le mani. Quella vista da Vision (le dita), spostata col polso di ARKit; le altre sull'avambraccio
         for mano in principale.mani where mano.vista > 0 && t - mano.vista < 0.35 {
-            guard let rel = maniRelative[mano.destra], let w = giunture[mano.destra ? "polso_dx" : "polso_sx"] else { continue }
+            guard let rel = maniRelative[mano.destra], let w = P[mano.destra ? "polso_dx" : "polso_sx"] else { continue }
             var L: [String: SIMD3<Float>] = [:]
             for (k, p) in rel { L[k] = p + w }
             let a = principale.matrice(mano.destra ? "avambraccio_dx" : "avambraccio_sx")
             if mano.posa(L, avambraccio: a) { maniViste.insert(mano.destra) }
         }
         principale.maniSuiPolsi(tranne: maniViste)
+        // 15.0 (29) (il signore: «nascoste»): le gambe che Vision non vede (seduto, sotto il tavolo, fuori dall'inquadratura) non si
+        // mostrano. Se Vision non ha visto la persona da poco, come prima: tutto quello che dice ARKit
+        if let gv = gambeViste, t - gv.quando < 0.6 {
+            principale.nascondi(Self.gambeNascoste(gv.punti))
+        } else {
+            principale.nascondi([])
+        }
         return true
+    }
+
+    /// 15.0 (29): le gambe da nascondere, dalle giunture viste: la coscia si vede col ginocchio (o la caviglia), la gamba con la caviglia.
+    nonisolated static func gambeNascoste(_ viste: Set<String>) -> Set<String> {
+        var via = Set<String>()
+        for l in ["sx", "dx"] {
+            let ginocchio = viste.contains("ginocchio_" + l), caviglia = viste.contains("caviglia_" + l)
+            if !ginocchio && !caviglia { via.insert("coscia_" + l) }
+            if !caviglia { via.insert("gamba_" + l) }
+        }
+        return via
+    }
+
+    /// 15.0 (29): le giunture di ARKit spostate dove Vision le vede. Ogni correzione pesa piena per 0,3 s dall'analisi, poi sfuma fino
+    /// a 0,8 s (se Vision perde un punto, si torna piano ad ARKit). Il collo si sposta con la media delle spalle, il bacino con quella
+    /// delle anche: Vision e ARKit li mettono in punti un po' diversi, le spalle e le anche invece sono le stesse.
+    private func corrette(_ t: TimeInterval) -> [String: SIMD3<Float>] {
+        var P = giunture
+        var spostamento: [String: SIMD3<Float>] = [:]
+        for (k, c) in correzioni {
+            let peso = Float(min(1, max(0, (0.8 - (t - c.quando)) / 0.5)))
+            guard peso > 0, let p = P[k] else { continue }
+            spostamento[k] = c.o * peso
+            P[k] = p + c.o * peso
+        }
+        func media(_ a: String, _ b: String) -> SIMD3<Float>? {
+            switch (spostamento[a], spostamento[b]) {
+            case let (x?, y?): return (x + y) / 2
+            case let (x?, nil): return x
+            case let (nil, y?): return y
+            default: return nil
+            }
+        }
+        if let m = media("spalla_sx", "spalla_dx"), let c = P["collo"] { P["collo"] = c + m }
+        if let m = media("anca_sx", "anca_dx"), let b = P["bacino"] { P["bacino"] = b + m }
+        return P
+    }
+
+    /// 15.0 (29): la testa dal collo agli occhi, ferma con gli occhi del modello sugli occhi della persona. Prima si fermava sul collo:
+    /// se la grandezza toccava il limite (0,75–1,3) gli occhi restavano più in basso (nel video del 16 dic le orbite sulla bocca).
+    private func testaSugliOcchi(collo col: SIMD3<Float>, sx eS: SIMD3<Float>, dx eD: SIMD3<Float>) -> (matrice: simd_float4x4, scala: Float)? {
+        guard let tm = testaM else { return nil }
+        let oS = vec(tm.intest.occhi?["sx"]), oD = vec(tm.intest.occhi?["dx"]), colloR = vec(tm.intest.collo)
+        let occhiR = (oS + oD) / 2, occhiP = (eS + eD) / 2
+        guard let rT = cornice(colloR, occhiR, laterale: oS - oD, verso: 1), let vT = cornice(col, occhiP, laterale: eS - eD, verso: 1) else { return nil }
+        let sT = min(1.3, max(0.75, simd_distance(col, occhiP) / max(0.001, simd_distance(colloR, occhiR))))
+        let r = CorniceX(o: occhiR, x: rT.x, y: rT.y, z: rT.z), v = CorniceX(o: occhiP, x: vT.x, y: vT.y, z: vT.z)
+        return (matrice: v.matrice(scala: sT) * r.matrice(scala: 1).inverse, scala: sT)
     }
 
     // MARK: Le cornici (origine e tre assi) per portare il modello sulla persona
@@ -2324,7 +2540,7 @@ final class RegistaRaggiX: NSObject, ARSessionDelegate {
             }
             let seg = principale.mSegmenti
             for e in cm.intest.etichette {
-                guard let g = e.g, g >= 0, g < seg.count else { continue }
+                guard let g = e.g, g >= 0, g < seg.count, !principale.nascosti.contains(g) else { continue }
                 aggiungi(e.s, e.t, PoseRaggiX.punto(seg[g], vec(e.p)), taglio: true)
             }
         }
@@ -2350,7 +2566,7 @@ final class RegistaRaggiX: NSObject, ARSessionDelegate {
             stato.mostra(r + rigaMani + rigaAltre)
         case .corpo?:
             // 16 dic: le persone agganciate, anche quelle che ARKit non segue (le altre, quelle in un video)
-            let principaleVisto = corpoVisto > 0 && t - corpoVisto < 0.4
+            let principaleVisto = (corpoVisto > 0 && t - corpoVisto < 0.4) || principaleDaVision   // 15.0 (29): anche con Vision
             let n = (principaleVisto ? 1 : 0) + altreViste
             guard n > 0 else { stato.mostra([("xr", "RAGGI X · CERCO IL CORPO"), ("c", "INQUADRI LA PERSONA DALLA TESTA AI PIEDI")]); return }
             let r: [(chiave: String, testo: String)] = [("xr", n == 1 ? "RAGGI X · CORPO AGGANCIATO" : "RAGGI X · \(n) PERSONE AGGANCIATE")]

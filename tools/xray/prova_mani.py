@@ -10,6 +10,8 @@
    vicina al vero (almeno il 40% in meno di scarto), quella ferma non trema di più.
 5. 15.0 (28): i punti di Vision tornano nel mondo con la fotocamera della foto (SELFIE col telefono che gira) e la mano del CORPO si
    attacca al polso della stessa foto (persona che cammina).
+6. 15.0 (29): il CORPO coi punti di Vision: la testa ferma sugli occhi, la giuntura corretta sul punto di Vision alla distanza di
+   ARKit, destra e sinistra scelte bene, le gambe nascoste quando non si vedono.
 Uso: python3 tools/xray/prova_mani.py (legge Untitled Project/xray-corpo.bin). Esce con 1 se una prova non passa."""
 import zlib, json, struct, sys, os, numpy as np
 
@@ -398,6 +400,76 @@ rel_prima = (polso(t0) + r_mano) - polso(t1)
 rel_ora = (polso(t0) + r_mano) - polso(t0)
 e_prima = np.linalg.norm((polso(t2) + rel_prima) - (polso(t2) + r_mano)); e_ora = np.linalg.norm((polso(t2) + rel_ora) - (polso(t2) + r_mano))
 prova(e_ora < 1e-9 and e_prima > 0.05, f'CORPO, persona a 1 m/s: la mano staccata dal polso di {e_prima * 1000:.0f} mm (prima) → {e_ora * 1000:.0f} mm (28)')
+
+print('\n== 6. 15.0 (29): il CORPO corretto coi punti di Vision ==')
+# la testa ferma sugli occhi (testaSugliOcchi) contro quella ferma sul collo: i numeri veri del modello (xray-testa.bin)
+oS = np.array([0.0298, -0.0287, 0.0519]); oD = np.array([-0.0299, -0.0288, 0.0519]); colloR = np.array([0.0, -0.1685, -0.0356])
+def cornice_o(c, o): return (np.array(o, dtype=float), c[1], c[2], c[3])   # la stessa cornice con un'altra origine
+def testa_collo(col, eS, eD):
+    rT = cornice(colloR, (oS + oD) / 2, lat=oS - oD, verso=1.0); vT = cornice(col, (eS + eD) / 2, lat=eS - eD, verso=1.0)
+    sT = min(1.3, max(0.75, np.linalg.norm(col - (eS + eD) / 2) / np.linalg.norm(colloR - (oS + oD) / 2)))
+    return matrice(vT, sT) @ np.linalg.inv(matrice(rT, 1.0))
+def testa_occhi(col, eS, eD):
+    occhiR = (oS + oD) / 2; occhiP = (eS + eD) / 2
+    rT = cornice(colloR, occhiR, lat=oS - oD, verso=1.0); vT = cornice(col, occhiP, lat=eS - eD, verso=1.0)
+    sT = min(1.3, max(0.75, np.linalg.norm(col - occhiP) / np.linalg.norm(colloR - occhiR)))
+    return matrice(cornice_o(vT, occhiP), sT) @ np.linalg.inv(matrice(cornice_o(rT, occhiR), 1.0))
+peggio_c = peggio_o = 0.0; uguale = 0.0
+for k in range(100):
+    R = rot(rng.normal(size=3), rng.uniform(0, 0.6)); T = rng.normal(size=3)
+    allunga = rng.uniform(1.5, 2.0)                                     # il collo di ARKit/Vision più basso: fuori dal limite 1,3
+    col = R @ colloR + T; occhi = R @ ((oS + oD) / 2 - colloR) * allunga + col
+    lat = R @ (oS - oD); eS = occhi + lat / 2; eD = occhi - lat / 2
+    occhiR = (oS + oD) / 2
+    peggio_c = max(peggio_c, np.linalg.norm(punto(testa_collo(col, eS, eD), occhiR) - occhi))
+    peggio_o = max(peggio_o, np.linalg.norm(punto(testa_occhi(col, eS, eD), occhiR) - occhi))
+    # dentro il limite le due danno la stessa testa
+    occhi2 = R @ ((oS + oD) / 2 - colloR) * 1.1 + col
+    uguale = max(uguale, np.abs(testa_collo(col, occhi2 + lat / 2, occhi2 - lat / 2) - testa_occhi(col, occhi2 + lat / 2, occhi2 - lat / 2)).max())
+prova(peggio_o < 1e-9 and peggio_c > 0.02,
+      f'la testa sugli occhi: occhi del modello lontani da quelli veri {peggio_c * 1000:.0f} mm (prima, collo basso) → {peggio_o * 1000:.4f} mm (29)')
+prova(uguale < 1e-9, f'dentro il limite di grandezza la testa non cambia (scarto {uguale:.1e})')
+
+# la correzione: il punto di Vision alla distanza della giuntura di ARKit cade sul punto di Vision e resta alla distanza di ARKit
+W, H = 390.0, 844.0
+peggio_s = peggio_d = 0.0
+for k in range(200):
+    P = proiezione_arkit(W, H, rng.uniform(300, 900), rng.uniform(300, 900), 0.0, 0.0)
+    Rv = rot(rng.normal(size=3), rng.uniform(0, np.pi)); Vinv = np.eye(4); Vinv[:3, :3] = Rv; Vinv[:3, 3] = rng.normal(size=3)
+    V = np.linalg.inv(Vinv); C = Vinv[:3, 3]; avanti = -Vinv[:3, 2]
+    a = C + avanti * rng.uniform(0.5, 4) + Rv[:, 0] * rng.uniform(-0.5, 0.5)     # la giuntura di ARKit
+    s = px_schermo(P, V, W, H, a)[:2] + rng.uniform(-80, 80, size=2)              # dove la vede Vision
+    d = float(np.dot(a - C, avanti))
+    w = px_nel_mondo(P, Vinv, W, H, s, d)
+    peggio_s = max(peggio_s, np.linalg.norm(px_schermo(P, V, W, H, w)[:2] - s)); peggio_d = max(peggio_d, abs(np.dot(w - C, avanti) - d))
+prova(peggio_s < 1e-6 and peggio_d < 1e-9, f'la giuntura corretta cade sul punto di Vision ({peggio_s:.1e} punti) alla distanza di ARKit ({peggio_d:.1e} m)')
+
+# destra e sinistra: Vision le scambia → si sceglie il verso più vicino ad ARKit (soglia 0,7 come nell'app)
+def sceglie_scambio(vis, ark):
+    diretto = scambiato = 0.0
+    for b in ['spalla', 'gomito', 'polso']:
+        diretto += np.linalg.norm(vis[b + '_sx'] - ark[b + '_sx']) + np.linalg.norm(vis[b + '_dx'] - ark[b + '_dx'])
+        scambiato += np.linalg.norm(vis[b + '_sx'] - ark[b + '_dx']) + np.linalg.norm(vis[b + '_dx'] - ark[b + '_sx'])
+    return scambiato < diretto * 0.7
+ark = {'spalla_sx': np.array([230.0, 300]), 'spalla_dx': np.array([160.0, 300]), 'gomito_sx': np.array([250.0, 380]),
+       'gomito_dx': np.array([140.0, 380]), 'polso_sx': np.array([255.0, 450]), 'polso_dx': np.array([135.0, 450])}
+giusti = {k: v + rng.normal(scale=6, size=2) for k, v in ark.items()}
+scambiati = {k[:-3] + ('_dx' if k.endswith('_sx') else '_sx'): v for k, v in giusti.items()}
+prova(not sceglie_scambio(giusti, ark) and sceglie_scambio(scambiati, ark), 'destra e sinistra: tenute quando sono giuste, girate quando Vision le scambia')
+
+# le gambe nascoste (gambeNascoste): la coscia col ginocchio (o la caviglia), la gamba con la caviglia
+def gambe_nascoste(viste):
+    via = set()
+    for l in ['sx', 'dx']:
+        g, c = ('ginocchio_' + l) in viste, ('caviglia_' + l) in viste
+        if not g and not c: via.add('coscia_' + l)
+        if not c: via.add('gamba_' + l)
+    return via
+casi = [(set(), {'coscia_sx', 'gamba_sx', 'coscia_dx', 'gamba_dx'}),
+        ({'ginocchio_sx', 'ginocchio_dx'}, {'gamba_sx', 'gamba_dx'}),
+        ({'ginocchio_sx', 'caviglia_sx', 'ginocchio_dx', 'caviglia_dx'}, set()),
+        ({'ginocchio_dx'}, {'coscia_sx', 'gamba_sx', 'gamba_dx'})]
+prova(all(gambe_nascoste(v) == atteso for v, atteso in casi), 'le gambe: seduto o tagliato nascoste, in piedi intere, a metà solo la coscia')
 
 n = sum(esiti)
 print(f'\n{n}/{len(esiti)} prove passate')
