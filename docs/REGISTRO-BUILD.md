@@ -4484,3 +4484,8 @@ Contiene la 27 (non ancora provata sul telefono: nessuna riga della 27 in jarvis
 - Mockup: nessun cambio (calcoli interni). Orologio: niente raggi X.
 - **Compila verde al primo colpo** (f6ab671, run 49740340539, 13 min): zero errori, zero warning, 132 prove della voce, prove del
   dialogo. Minuti GitHub: 0 (repository pubblico). Crediti API: 0. Build 28 su iPhone, Watch e complicazione.
+- **Nuovo debug, 08:25** (il signore: «consegna solo se sei sicuro, quindi fai un nuovo debug e cerca migliorie sicure»): riletti
+  avvio, caricamento sulla scheda grafica, cambio SELFIE ↔ CORPO, pausa, chiusura, Vision (mani e persone), la proiezione e la sua
+  taratura, i filtri, le maschere, i nomi, la misura. Nessun errore nuovo e nessuna correzione sicura in più: niente build 29. La 28
+  resta quella da provare. Le idee non sicure (meno analisi della mano per il calore, raggruppare le scritture a SceneKit, le righe
+  sotto OCCHI) aspettano le righe della 28 in jarvis_fotogrammi.
