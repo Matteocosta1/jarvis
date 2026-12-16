@@ -8,6 +8,8 @@
 4. 15.0 (27): la proiezione coi conti di ARKit (ProiezioneX: dallo schermo al mondo e ritorno, anche allo specchio) e il filtro della
    mano (One Euro più la previsione di al massimo 50 ms, solo se si muove) contro il vecchio 55%: la mano che si muove resta più
    vicina al vero (almeno il 40% in meno di scarto), quella ferma non trema di più.
+5. 15.0 (28): i punti di Vision tornano nel mondo con la fotocamera della foto (SELFIE col telefono che gira) e la mano del CORPO si
+   attacca al polso della stessa foto (persona che cammina).
 Uso: python3 tools/xray/prova_mani.py (legge Untitled Project/xray-corpo.bin). Esce con 1 se una prova non passa."""
 import zlib, json, struct, sys, os, numpy as np
 
@@ -367,6 +369,35 @@ mv_v, mv_n = simula(muove, 0.002, False), simula(muove, 0.002, True)
 fe_v, fe_n = simula(ferma, 0.002, False), simula(ferma, 0.002, True)
 prova(mv_n < mv_v * 0.6, f'la mano che si muove: scarto dal vero {mv_v * 1000:.1f} mm (prima) → {mv_n * 1000:.1f} mm (27)')
 prova(fe_n <= fe_v, f'la mano ferma (tremolio di Vision 2 mm): {fe_v * 1000:.2f} mm (prima) → {fe_n * 1000:.2f} mm (27)')
+
+print('\n== 5. 15.0 (28): i punti di Vision con la fotocamera e il corpo della stessa foto ==')
+# SELFIE col telefono in mano che gira (0,5 rad/s): la mano ferma nel mondo, la foto arriva 50 ms dopo. Prima tornava nel mondo con la
+# fotocamera di adesso (spostata), ora con quella della foto (ProiezioneX salvata con lo scatto).
+W, H = 390.0, 844.0
+P = proiezione_arkit(W, H, 731.0, 731.0, 0.0, 0.0)
+def vista_cam(ang):
+    Vinv = np.eye(4); Vinv[:3, :3] = rot(np.array([0.0, 1.0, 0.0]), ang); return np.linalg.inv(Vinv), Vinv
+mano_mondo = np.array([0.08, -0.05, -0.40])
+peggio_prima = peggio_ora = 0.0
+for k in range(50):
+    a0 = rng.uniform(-0.3, 0.3); a1 = a0 + 0.5 * 0.050                 # 50 ms dopo
+    V0, Vi0 = vista_cam(a0); V1, Vi1 = vista_cam(a1)
+    s = px_schermo(P, V0, W, H, mano_mondo)[:2]                         # dove Vision la vede nella foto
+    d0 = -(V0 @ np.append(mano_mondo, 1))[2]
+    prima = px_nel_mondo(P, Vi1, W, H, s, d0)                           # fotocamera di adesso
+    ora = px_nel_mondo(P, Vi0, W, H, s, d0)                             # fotocamera della foto
+    peggio_prima = max(peggio_prima, np.linalg.norm(prima - mano_mondo)); peggio_ora = max(peggio_ora, np.linalg.norm(ora - mano_mondo))
+prova(peggio_ora < 1e-9 and peggio_prima > 0.005,
+      f'SELFIE, telefono che gira a 0,5 rad/s: la mano nel mondo sbaglia di {peggio_prima * 1000:.1f} mm (prima) → {peggio_ora * 1000:.4f} mm (28)')
+# CORPO: la persona cammina a 1 m/s, la mano ferma rispetto al polso; la foto arriva 60 ms dopo. Prima la mano si attaccava al polso
+# di adesso con lo scarto di quel che la persona aveva fatto nel frattempo; ora al polso della stessa foto.
+vel = np.array([1.0, 0.0, 0.0]); polso0 = np.array([0.2, 1.0, -2.0]); r_mano = np.array([0.0, -0.08, 0.02])
+polso = lambda t: polso0 + vel * t
+t0, t1, t2 = 1.0, 1.06, 1.08                                            # foto, arrivo, disegno
+rel_prima = (polso(t0) + r_mano) - polso(t1)
+rel_ora = (polso(t0) + r_mano) - polso(t0)
+e_prima = np.linalg.norm((polso(t2) + rel_prima) - (polso(t2) + r_mano)); e_ora = np.linalg.norm((polso(t2) + rel_ora) - (polso(t2) + r_mano))
+prova(e_ora < 1e-9 and e_prima > 0.05, f'CORPO, persona a 1 m/s: la mano staccata dal polso di {e_prima * 1000:.0f} mm (prima) → {e_ora * 1000:.0f} mm (28)')
 
 n = sum(esiti)
 print(f'\n{n}/{len(esiti)} prove passate')

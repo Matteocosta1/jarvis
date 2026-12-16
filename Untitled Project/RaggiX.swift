@@ -1207,6 +1207,21 @@ final class RegistaRaggiX: NSObject, ARSessionDelegate {
     private var altreViste = 0
     private var conta = 0
     private var vistaImmagine = CGAffineTransform.identity   // dall'immagine grezza (normalizzata) allo schermo (normalizzato)
+    // 15.0 (28): la foto mandata a Vision si porta dietro la fotocamera (la proiezione, se tarata) e quello che ARKit vedeva in quel
+    // momento: i punti di Vision tornano nel mondo con la fotocamera e il corpo di quando la foto è stata scattata, non di adesso.
+    // `giro`: la sessione (sale a ogni SELFIE ↔ CORPO e a ogni pausa): un risultato di un giro vecchio non vale più.
+    private struct ScattoX {
+        let giro: Int
+        let proiezione: ProiezioneX?
+        let giunture: [String: SIMD3<Float>]
+        let faccia: SIMD3<Float>?
+    }
+    private var giro = 0
+    private var scattoMani: ScattoX?
+    private var scattoPersone: ScattoX?
+    // 15.0 (28): l'anatomia costruita (le scelte si possono vestire) e le altre persone già caricate sulla scheda grafica
+    private var costruito = false
+    private var altrePronte = false
     private let codaMani = DispatchQueue(label: "it.discosizer.jarvis.raggix.mani", qos: .userInitiated)
     private let codaPersone = DispatchQueue(label: "it.discosizer.jarvis.raggix.persone", qos: .userInitiated)
     private var lente: CGPoint?                           // spostata col dito (in punti); nil: segue la persona
@@ -1225,9 +1240,40 @@ final class RegistaRaggiX: NSObject, ARSessionDelegate {
             guard let m else { self.stato.mostra([("xr", "RAGGI X NON DISPONIBILI")]); self.stato.guasto = true; return }
             self.testaM = m.testa; self.corpoM = m.corpo
             self.costruisci()
-            self.pronto = true
+            self.creaVelo()
+            self.costruito = true
             self.applicaScelte()
+            self.precaricaAnatomia()
         }
+    }
+
+    /// 15.0 (28): l'anatomia sulla scheda grafica prima di mostrarla (SCNSceneRenderer.prepare, su un filo a parte). Prima SceneKit
+    /// caricava i vertici e preparava i materiali al primo disegno: nella 26 il primo disegno si è fermato 204 ms (jarvis_fotogrammi
+    /// 563, «-disegno», buco). Nel frattempo resta «CARICO L'ANATOMIA» e la fotocamera scorre. Se SceneKit non risponde entro 3 s si
+    /// parte lo stesso, come prima.
+    private func precaricaAnatomia() {
+        guard let v = vista, v.scene === scena else { anatomiaPronta(); return }   // la vista ha già la nostra scena
+        v.prepare([radice], completionHandler: { @Sendable _ in Task { @MainActor in self.anatomiaPronta() } })
+        Task { @MainActor [weak self] in
+            try? await Task.sleep(for: .seconds(3))
+            self?.anatomiaPronta()
+        }
+    }
+
+    private func anatomiaPronta() {
+        guard !pronto, !fermato else { return }
+        pronto = true
+    }
+
+    /// Il velo sul viso vero (VOLTO), nascosto finché il SELFIE non vede il viso. 15.0 (28): si crea col resto, così si prepara insieme.
+    private func creaVelo() {
+        guard velo == nil, let dev = vista?.device, let g = ARSCNFaceGeometry(device: dev) else { return }
+        g.firstMaterial = MaterialiRaggiX.nuovo("velo", conMandibola: false)
+        veloMateriale = g.firstMaterial
+        let n = SCNNode(geometry: g)
+        n.renderingOrder = 10
+        n.isHidden = true
+        radice.addChildNode(n); velo = n
     }
 
     func cambiaModo(_ m: ModoRaggiX) {
@@ -1244,6 +1290,7 @@ final class RegistaRaggiX: NSObject, ARSessionDelegate {
     }
 
     private func avviaSessione(_ v: ARSCNView, _ m: ModoRaggiX) {
+        giro += 1                                             // 15.0 (28): quello che Vision stava guardando prima non vale più
         visoVisto = 0; corpoVisto = 0; giunture = [:]; lente = nil
         misuraDa = 0; misureFatte = 0
         bersagliSelfie = [:]; giuntureSelfie = [:]; corpoSelfieVisto = 0; corpoInteroSelfie = false; scambiaSelfie = false; ultimaFaccia = nil
@@ -1272,6 +1319,7 @@ final class RegistaRaggiX: NSObject, ARSessionDelegate {
         guard let v = vista, !fermato else { return }
         v.vuoleGirare = !dietro
         misuraDa = 0                                          // una finestra a metà non conta
+        giro += 1                                             // 15.0 (28): le analisi di prima della pausa non valgono più
         if dietro { v.session.pause(); return }
         guard vistaMisurata, let m = modo else { return }
         // davanti di nuovo: la stessa sessione se il modo è quello; se nel frattempo è cambiato (a voce), quella del modo nuovo
@@ -1333,7 +1381,7 @@ final class RegistaRaggiX: NSObject, ARSessionDelegate {
     }
 
     private func applicaScelte() {
-        guard pronto else { return }
+        guard costruito else { return }
         let tipo = scelte.solido ? "solido" : "raggi"
         func veste(_ n: SCNNode, _ s: StratoRaggiX, testa suTesta: Bool, persona slot: Int) {
             n.isHidden = !scelte.accesi.contains(s) || (s == .contorno && scelte.solido)
@@ -1548,14 +1596,10 @@ final class RegistaRaggiX: NSObject, ARSessionDelegate {
         bocca += (min(1, max(0, aperta)) * 0.45 - bocca) * 0.5
         let perno = vec(tm.intest.perno)
         for m in materialiTesta { uniforme(m, "xrMandibola", SIMD4(perno.x, perno.y, perno.z, bocca)) }
-        // il velo sul viso vero (VOLTO)
-        if velo == nil, let dev = v.device, let g = ARSCNFaceGeometry(device: dev) {
-            g.firstMaterial = MaterialiRaggiX.nuovo("velo", conMandibola: false)
-            veloMateriale = g.firstMaterial
-            let n = SCNNode(geometry: g)
-            n.renderingOrder = 10
-            radice.addChildNode(n); velo = n
-            applicaScelte()
+        // il velo sul viso vero (VOLTO): di solito già creato col resto (15.0 (28)); se no qui, come prima
+        if velo == nil {
+            creaVelo()
+            if velo != nil { applicaScelte() }
         }
         if let n = velo, let g = n.geometry as? ARSCNFaceGeometry {
             g.update(from: viso.geometry)
@@ -1664,8 +1708,10 @@ final class RegistaRaggiX: NSObject, ARSessionDelegate {
         let quando = f.timestamp
         let fx = f.camera.intrinsics[0][0]
         let lato = SIMD2<Float>(Float(f.camera.imageResolution.width), Float(f.camera.imageResolution.height))
+        let scatto = ScattoX(giro: giro, proiezione: proiezioneSicura ? proiezione : nil, giunture: giunture, faccia: ultimaFaccia)
         if cercaMani {
             maniOccupate = true
+            scattoMani = scatto
             codaMani.async {
                 let e = VisioneRaggiX.mani(immagine, davanti: davanti, quante: quanteMani)
                 Task { @MainActor in self.riceviMani(e, quando: quando, fx: fx, lato: lato) }
@@ -1673,6 +1719,7 @@ final class RegistaRaggiX: NSObject, ARSessionDelegate {
         }
         if cercaPersone {
             personeOccupate = true
+            scattoPersone = scatto
             codaPersone.async {
                 let e = VisioneRaggiX.persone(immagine, davanti: davanti)
                 Task { @MainActor in self.ricevePersone(e, quando: quando, fx: fx, lato: lato) }
@@ -1691,6 +1738,20 @@ final class RegistaRaggiX: NSObject, ARSessionDelegate {
         return SIMD3<Float>(u.x, u.y, u.z)
     }
 
+    /// 15.0 (28): con la fotocamera della foto (`allora`, se tarata); se no come prima, con quella di adesso.
+    private func nelMondo(_ p: CGPoint, distanza d: Float, _ v: ARSCNView, _ allora: ProiezioneX?) -> SIMD3<Float>? {
+        if let pr = allora { return pr.nelMondo(p, distanza: d) }
+        return nelMondo(p, distanza: d, v)
+    }
+    private func aSchermo(_ p: SIMD3<Float>, _ v: ARSCNView, _ allora: ProiezioneX?) -> SIMD3<Float> {
+        if let pr = allora { return pr.schermo(p) }
+        return aSchermo(p, v)
+    }
+    private func occhio(_ v: ARSCNView, _ allora: ProiezioneX?) -> (posto: SIMD3<Float>, avanti: SIMD3<Float>)? {
+        if let pr = allora { return (posto: pr.camera, avanti: pr.avanti) }
+        return occhio(v)
+    }
+
     /// Dall'immagine grezza della fotocamera (normalizzata) allo schermo (in punti).
     private func convertitore(_ v: ARSCNView) -> (SIMD2<Float>) -> CGPoint {
         let quadro = v.bounds.size
@@ -1704,14 +1765,17 @@ final class RegistaRaggiX: NSObject, ARSessionDelegate {
     /// Le persone viste da Vision: la principale (col SELFIE quella col viso agganciato, nel CORPO quella che segue ARKit) e le altre.
     private func ricevePersone(_ trovate: [[String: SIMD2<Float>]], quando: TimeInterval, fx: Float, lato: SIMD2<Float>) {
         personeOccupate = false
-        guard !fermato, let m = modo, let v = vista else { return }
+        let preso = scattoPersone
+        scattoPersone = nil
+        guard let scatto = preso, scatto.giro == giro, !fermato, let m = modo, let v = vista else { return }
+        let allora = scatto.proiezione
         let quadro = v.bounds.size
         let schermo = convertitore(v)
         var rif: CGPoint?
-        if m == .selfie, let faccia = ultimaFaccia, visoVisto > 0, quando - visoVisto < 0.5 {
-            let p = aSchermo(faccia, v); rif = CGPoint(x: CGFloat(p.x), y: CGFloat(p.y))
-        } else if m == .corpo, corpoVisto > 0, quando - corpoVisto < 0.5, let c = giunture["collo"] {
-            let p = aSchermo(c, v); rif = CGPoint(x: CGFloat(p.x), y: CGFloat(p.y))
+        if m == .selfie, let faccia = scatto.faccia, visoVisto > 0, quando - visoVisto < 0.5 {
+            let p = aSchermo(faccia, v, allora); rif = CGPoint(x: CGFloat(p.x), y: CGFloat(p.y))
+        } else if m == .corpo, corpoVisto > 0, quando - corpoVisto < 0.5, let c = scatto.giunture["collo"] {
+            let p = aSchermo(c, v, allora); rif = CGPoint(x: CGFloat(p.x), y: CGFloat(p.y))
         }
         var principaleI: Int?
         if let rif {
@@ -1724,20 +1788,23 @@ final class RegistaRaggiX: NSObject, ARSessionDelegate {
             }
             if migliore > quadro.width * (m == .selfie ? 0.3 : 0.18) { principaleI = nil }
         }
-        if m == .selfie, let i = principaleI { riceviCorpoSelfie(trovate[i], quando: quando, schermo: schermo) }
+        if m == .selfie, let i = principaleI, let faccia = scatto.faccia {
+            riceviCorpoSelfie(trovate[i], quando: quando, schermo: schermo, faccia: faccia, allora: allora)
+        }
         let altrePunti = trovate.enumerated().filter { $0.offset != principaleI }.map { $0.element }
-        riceviAltre(altrePunti, quando: quando, fx: fx, lato: lato, schermo: schermo)
+        riceviAltre(altrePunti, quando: quando, fx: fx, lato: lato, schermo: schermo, allora: allora)
     }
 
     /// Il corpo col SELFIE (15 dic, il signore: «agganci la persona e la mostri tutta, con entrambe le fotocamere»): con la frontale ARKit
     /// non segue il corpo (limite di Apple), Vision sì, sull'immagine. I punti tornano nella scena alla distanza del viso (la persona in
     /// piedi davanti al telefono). Servono le spalle; 16 dic: senza le anche (da vicino) servono alle braccia.
-    private func riceviCorpoSelfie(_ punti: [String: SIMD2<Float>], quando: TimeInterval, schermo: (SIMD2<Float>) -> CGPoint) {
-        guard !fermato, modo == .selfie, let v = vista, let faccia = ultimaFaccia, let o = occhio(v),
+    private func riceviCorpoSelfie(_ punti: [String: SIMD2<Float>], quando: TimeInterval, schermo: (SIMD2<Float>) -> CGPoint,
+                                   faccia: SIMD3<Float>, allora: ProiezioneX?) {
+        guard !fermato, modo == .selfie, let v = vista, let o = occhio(v, allora),
               punti["spalla_sx"] != nil, punti["spalla_dx"] != nil else { return }
         let d = max(0.1, simd_dot(faccia - o.posto, o.avanti))
         var nuovi: [String: SIMD3<Float>] = [:]
-        for (k, q) in punti { if let w = nelMondo(schermo(q), distanza: d, v) { nuovi[k] = w } }
+        for (k, q) in punti { if let w = nelMondo(schermo(q), distanza: d, v, allora) { nuovi[k] = w } }
         bersagliSelfie = nuovi
         corpoSelfieVisto = quando
     }
@@ -1788,6 +1855,8 @@ final class RegistaRaggiX: NSObject, ARSessionDelegate {
     /// non ci arriva), destra o sinistra dal lato del busto. CORPO: alla distanza del polso di ARKit più vicino sullo schermo.
     private func riceviMani(_ mani: [[String: SIMD2<Float>]], quando: TimeInterval, fx: Float, lato: SIMD2<Float>) {
         maniOccupate = false
+        let preso = scattoMani
+        scattoMani = nil
         // la misura: quante analisi arrivano e con che ritardo dalla foto (la fotocamera e Vision contano dallo stesso orologio)
         if misuraDa > 0 {
             let ritardo = CACurrentMediaTime() - quando
@@ -1795,7 +1864,9 @@ final class RegistaRaggiX: NSObject, ARSessionDelegate {
             if ritardo > 0.05 { manLente += 1 }
             manMax = max(manMax, ritardo)
         }
-        guard !fermato, let m = modo, let v = vista, let o = occhio(v), let cm = corpoM, let G = cm.intest.giunture,
+        guard let scatto = preso, scatto.giro == giro, !fermato, let m = modo, let v = vista else { return }
+        let allora = scatto.proiezione
+        guard let o = occhio(v, allora), let cm = corpoM, let G = cm.intest.giunture,
               let mano0 = principale.mani.first, let rW = mano0.riposo["wrist"], let rM = mano0.riposo["middleMCP"] else { return }
         let C = o.posto, avanti = o.avanti
         let schermo = convertitore(v)
@@ -1807,12 +1878,13 @@ final class RegistaRaggiX: NSObject, ARSessionDelegate {
             let destra: Bool
             var d: Float
             let k: Float
+            var polsoAllora: SIMD3<Float>?                     // CORPO: il polso di ARKit nella stessa foto
             if m == .selfie {
                 guard let B = bustoSelfie, let tm = testaM else { continue }
                 let pixel = simd_length((w2 - m2) * lato)
                 guard pixel > 4 else { continue }
                 d = min(1.0, max(0.15, fx * simd_distance(rW, rM) * scala / pixel))
-                guard let Pw = nelMondo(pw, distanza: d, v), let P1 = nelMondo(pw, distanza: 1, v) else { continue }
+                guard let Pw = nelMondo(pw, distanza: d, v, allora), let P1 = nelMondo(pw, distanza: 1, v, allora) else { continue }
                 // il lato: rispetto al collo, sull'asse x del busto (+x = la sinistra della persona)
                 destra = simd_dot(Pw - PoseRaggiX.punto(B, vec(tm.intest.collo)), PoseRaggiX.asse(B, 0)) < 0
                 // il braccio ci deve arrivare: se la mano è più lontana dalla spalla di quanto è lungo il braccio, si avvicina sul suo raggio
@@ -1831,8 +1903,8 @@ final class RegistaRaggiX: NSObject, ARSessionDelegate {
                 // CORPO: il polso di ARKit più vicino sullo schermo
                 var migliore: (destra: Bool, distanza: CGFloat, polso: SIMD3<Float>)?
                 for dx in [true, false] {
-                    guard let g = giunture[dx ? "polso_dx" : "polso_sx"] else { continue }
-                    let p = aSchermo(g, v)
+                    guard let g = scatto.giunture[dx ? "polso_dx" : "polso_sx"] else { continue }
+                    let p = aSchermo(g, v, allora)
                     let dd = hypot(CGFloat(p.x) - pw.x, CGFloat(p.y) - pw.y)
                     if dd < (migliore?.distanza ?? CGFloat.greatestFiniteMagnitude) { migliore = (destra: dx, distanza: dd, polso: g) }
                 }
@@ -1840,15 +1912,20 @@ final class RegistaRaggiX: NSObject, ARSessionDelegate {
                 destra = mg.destra
                 d = max(0.1, simd_dot(mg.polso - C, avanti))
                 k = scalaCorpo
+                polsoAllora = mg.polso
             }
             guard !prese.contains(destra), let mano = principale.mano(destra: destra),
-                  let L = giuntureMano(punti, mano: mano, distanza: d, scala: k, v, schermo: schermo) else { continue }
+                  let L = giuntureMano(punti, mano: mano, distanza: d, scala: k, v, schermo: schermo, allora: allora) else { continue }
             prese.insert(destra)
-            mano.filtra(L, quando: quando)                    // 15.0 (27): One Euro (prima: sempre il 55% verso il nuovo)
-            if m == .corpo, let g = giunture[destra ? "polso_dx" : "polso_sx"] {
+            if let w = polsoAllora {
+                // 15.0 (28): nel CORPO la mano rispetto al polso della stessa foto (prima: rispetto al polso di adesso, e la mano
+                // restava indietro quanto la persona si era mossa nel frattempo); il filtro lavora sulle dita, il corpo lo segue ARKit
                 var rel: [String: SIMD3<Float>] = [:]
-                for (q, p) in mano.punti { rel[q] = p - g }
-                maniRelative[destra] = rel
+                for (q, p) in L { rel[q] = p - w }
+                mano.filtra(rel, quando: quando)
+                maniRelative[destra] = mano.punti
+            } else {
+                mano.filtra(L, quando: quando)                // 15.0 (27): One Euro (prima: sempre il 55% verso il nuovo)
             }
         }
     }
@@ -1857,13 +1934,13 @@ final class RegistaRaggiX: NSObject, ARSessionDelegate {
     /// del suo punto, lungo quanto l'osso a riposo (×`scala`): se sullo schermo è più corto, il dito si piega verso il palmo (verso la
     /// fotocamera se il palmo la guarda). Così le dita restano sui punti di Vision e hanno la loro lunghezza vera.
     private func giuntureMano(_ punti: [String: SIMD2<Float>], mano: ManoRaggiX, distanza d: Float, scala k: Float, _ v: ARSCNView,
-                              schermo: (SIMD2<Float>) -> CGPoint) -> [String: SIMD3<Float>]? {
-        guard let o = occhio(v) else { return nil }
+                              schermo: (SIMD2<Float>) -> CGPoint, allora: ProiezioneX?) -> [String: SIMD3<Float>]? {
+        guard let o = occhio(v, allora) else { return nil }
         let C = o.posto
         var piano: [String: SIMD3<Float>] = [:], raggio: [String: SIMD3<Float>] = [:]
         for (q, p) in punti {
             let s = schermo(p)
-            guard let a = nelMondo(s, distanza: d, v), let b = nelMondo(s, distanza: 1, v), simd_length(b - C) > 0.000001 else { continue }
+            guard let a = nelMondo(s, distanza: d, v, allora), let b = nelMondo(s, distanza: 1, v, allora), simd_length(b - C) > 0.000001 else { continue }
             piano[q] = a
             raggio[q] = simd_normalize(b - C)
         }
@@ -1891,7 +1968,8 @@ final class RegistaRaggiX: NSObject, ARSessionDelegate {
     /// 16 dic (il signore: «anche le persone di un video, anche le altre persone… voglio che faccia tutto»): le persone che Vision vede
     /// oltre a quella principale, fino a 3 (le più grandi). Ognuna alla sua distanza, dalla misura del busto o delle spalle (in un video
     /// la persona sembra lontana quanto dice la sua grandezza, e sullo schermo cade giusta), piatta e rivolta alla fotocamera.
-    private func riceviAltre(_ trovate: [[String: SIMD2<Float>]], quando: TimeInterval, fx: Float, lato: SIMD2<Float>, schermo: (SIMD2<Float>) -> CGPoint) {
+    private func riceviAltre(_ trovate: [[String: SIMD2<Float>]], quando: TimeInterval, fx: Float, lato: SIMD2<Float>, schermo: (SIMD2<Float>) -> CGPoint,
+                             allora: ProiezioneX?) {
         guard let v = vista, let cm = corpoM, let G = cm.intest.giunture else { return }
         func r(_ k: String) -> SIMD3<Float> { riposoGiuntura(k, G) }
         let busto = simd_distance(r("collo"), r("bacino")), spalle = simd_distance(r("spalla_sx"), r("spalla_dx"))
@@ -1911,7 +1989,7 @@ final class RegistaRaggiX: NSObject, ARSessionDelegate {
         }
         guard !candidate.isEmpty else { return }
         preparaAltre()
-        guard !altre.isEmpty else { return }
+        guard altrePronte else { return }
         candidate.sort { $0.grandezza > $1.grandezza }
         var libere = Array(altre.indices)
         let vicino = v.bounds.width * 0.2
@@ -1930,7 +2008,7 @@ final class RegistaRaggiX: NSObject, ARSessionDelegate {
             }
             libere.removeAll { $0 == i }
             var punti3: [String: SIMD3<Float>] = [:]
-            for (k, q) in c.punti { if let w = nelMondo(schermo(q), distanza: c.distanza, v) { punti3[k] = w } }
+            for (k, q) in c.punti { if let w = nelMondo(schermo(q), distanza: c.distanza, v, allora) { punti3[k] = w } }
             if punti3["collo"] == nil, let a = punti3["spalla_sx"], let b = punti3["spalla_dx"] { punti3["collo"] = (a + b) / 2 }
             let a = altre[i]
             if a.vista == 0 || quando - a.vista >= 0.6 { a.giunture = [:]; a.scambia = false; a.dietro = false }   // nuova: niente scie
@@ -1955,6 +2033,11 @@ final class RegistaRaggiX: NSObject, ARSessionDelegate {
                 self.altre.append(AltraPersonaX(p))
             }
             self.applicaScelte()
+            // 15.0 (28): sulla scheda grafica prima di mostrarle (come l'anatomia): la prima persona in più non ferma il disegno
+            guard let v = self.vista else { self.altrePronte = true; return }
+            v.prepare(self.altre.map(\.persona.radice), completionHandler: { @Sendable _ in Task { @MainActor in self.altrePronte = true } })
+            try? await Task.sleep(for: .seconds(3))
+            self.altrePronte = true
         }
     }
 

@@ -4462,3 +4462,23 @@ Sul ramo di prova `claude/xray-2-3`: `claude/build-23` resta sulla 15.0 (24) (pe
 - Da verificare sul telefono: la fluidità vera (righe `-lavoro`, `-nomi`, `-camera`, `-mani` in jarvis_fotogrammi).
 - **Compila verde al primo colpo** (c1f83ce, run 49735353129, 16 min): zero errori, zero warning, 132 prove della voce, prove del
   dialogo. Minuti GitHub: 0 (repository pubblico). Crediti API: 0. Build 27 (il signore: «15.0 (27)») su iPhone, Watch e complicazione.
+
+## 16 dic 2026 · 15.0 (28) · raggi X: secondo giro di correzioni (il signore, 07:54: «cerca ulteriori errori… correzioni migliori e reali… consegnamela solo quando sei sicuro che ogni correzione porta a miglioramento»)
+Contiene la 27 (non ancora provata sul telefono: nessuna riga della 27 in jarvis_fotogrammi alle 07:55). Solo correzioni dimostrabili:
+1. **I punti di Vision con la fotocamera e il corpo della stessa foto.** Vision risponde 40–70 ms dopo la foto; prima i suoi punti
+   tornavano nel mondo con la fotocamera di adesso e, nel CORPO, la mano si attaccava al polso di adesso. Col telefono in mano che
+   gira (SELFIE) la mano finiva spostata di quanto era girato il telefono (prova: 10 mm a 0,5 rad/s); nel CORPO, con la persona che
+   cammina, la mano restava staccata dal polso di quanto la persona si era mossa (prova: 60 mm a 1 m/s). Ora lo scatto si porta dietro
+   la proiezione di quell'immagine e lo scheletro di ARKit di quel momento: 0 mm in tutte e due le prove. Vale per le mani, la persona
+   intera col SELFIE e le altre persone. Nel CORPO il filtro della mano lavora sulle dita rispetto al polso (il corpo lo segue ARKit).
+   Senza taratura (proiezione non sicura) resta tutto come prima.
+2. **Niente risposte vecchie dopo SELFIE ↔ CORPO o una pausa** (`giro`): un'analisi partita prima del cambio veniva letta con la
+   fotocamera nuova, e per un attimo (fino a 0,35 s una mano, 0,6 s un'altra persona) poteva comparire nel posto sbagliato.
+3. **L'anatomia sulla scheda grafica prima di mostrarla** (SCNSceneRenderer.prepare, il metodo di Apple per questo): nella 26 il primo
+   disegno si è fermato 204 ms (riga 563, «-disegno»). Ora il caricamento sulla scheda grafica avviene su un filo a parte mentre resta
+   «CARICO L'ANATOMIA» (la fotocamera scorre); il velo del VOLTO si crea col resto. Lo stesso per le altre persone, la prima volta che
+   ne compare una. Se SceneKit non risponde entro 3 s si parte lo stesso.
+- Prova gratis `tools/xray/prova_mani.py`: 25/25 (2 nuove, sezione 5).
+- Scartate perché non sicure senza i dati della 27 sul telefono: meno analisi delle mani al secondo (calore), raggruppare le scritture
+  a SceneKit, le righe sotto OCCHI che ridisegnano gli Occhi. Si decidono dalle righe `-lavoro`, `-nomi`, `-camera`, `-mani`.
+- Mockup: nessun cambio (calcoli interni). Orologio: niente raggi X.
