@@ -127,11 +127,49 @@ def segmento_punti(P):
     return out
 
 
+def segmento_pelle(P, I):
+    """16 dic: la pelle per segmento seguendo la superficie, non solo la posizione. Prima (segmento_punti) la pelle del fianco e
+    dell'anca vicina al braccio finiva nel braccio: col braccio alzato (il braccio del SELFIE che segue la mano, le braccia nel CORPO)
+    si staccava dal corpo come un mantello. Ora: dai semi sicuri (il centro del busto; la metà esterna di braccio e avambraccio;
+    cosce e gambe) ogni vertice va al seme più vicino camminando sulla pelle (la pelle del fianco è vicina al braccio nello spazio
+    ma lontana lungo la pelle); poi braccio e avambraccio si dividono al piano del gomito, coscia e gamba a quello del ginocchio."""
+    import scipy.sparse as sp, scipy.sparse.csgraph as cg
+    e = np.vstack([I[:, [0, 1]], I[:, [1, 2]], I[:, [2, 0]]])
+    w = np.linalg.norm(P[e[:, 0]] - P[e[:, 1]], axis=1) + 1e-6
+    A = sp.coo_matrix((np.r_[w, w], (np.r_[e[:, 0], e[:, 1]], np.r_[e[:, 1], e[:, 0]])), shape=(len(P), len(P))).tocsr()
+    def vicino(a, b, r, t0, t1, fuori=None):
+        d = b - a; t = np.clip((P - a) @ d / (d @ d), 0, 1); q = a + t[:, None] * d
+        m = (np.linalg.norm(P - q, axis=1) < r) & (t >= t0) & (t <= t1)
+        if fuori is not None: m &= (P[:, 0] - q[:, 0]) * fuori > -.01          # la metà esterna (lontana dal busto)
+        return m
+    eti = np.full(len(P), -1)
+    busto = (np.abs(P[:, 0]) < .07) & (P[:, 1] > G['bacino'][1] - .05) & (P[:, 1] < G['collo'][1] - .03)
+    eti[busto] = 0
+    for s in ('sx', 'dx'):
+        fx = np.sign(G[f'spalla_{s}'][0])
+        eti[vicino(G[f'spalla_{s}'], G[f'gomito_{s}'], .065, .35, 1, fx) | vicino(G[f'gomito_{s}'], G[f'polso_{s}'], .06, 0, .95, fx)] = 1 if s == 'dx' else 3
+        eti[vicino(G[f'anca_{s}'], G[f'ginocchio_{s}'], .1, .35, 1) | vicino(G[f'ginocchio_{s}'], G[f'caviglia_{s}'], .08, 0, 1)] = 5 if s == 'dx' else 7
+    semi = np.where(eti >= 0)[0]
+    _, _, sorgente = cg.dijkstra(A, indices=semi, min_only=True, return_predecessors=True)
+    reg = np.where(sorgente >= 0, eti[np.maximum(sorgente, 0)], -1)
+    # i vertici staccati (pezzi a parte): al seme più vicino nello spazio
+    for v in np.where(reg < 0)[0]: reg[v] = eti[semi[np.argmin(np.linalg.norm(P[semi] - P[v], axis=1))]]
+    out = np.zeros(len(P), np.int64)
+    for s, braccio, coscia in (('dx', 1, 5), ('sx', 3, 7)):
+        n = G[f'polso_{s}'] - G[f'spalla_{s}']; n /= np.linalg.norm(n)
+        b = reg == braccio
+        out[b & ((P - G[f'gomito_{s}']) @ n <= 0)] = SEG.index(f'braccio_{s}'); out[b & ((P - G[f'gomito_{s}']) @ n > 0)] = SEG.index(f'avambraccio_{s}')
+        n = G[f'caviglia_{s}'] - G[f'anca_{s}']; n /= np.linalg.norm(n)
+        c = reg == coscia
+        out[c & ((P - G[f'ginocchio_{s}']) @ n <= 0)] = SEG.index(f'coscia_{s}'); out[c & ((P - G[f'ginocchio_{s}']) @ n > 0)] = SEG.index(f'gamba_{s}')
+    return out
+
+
 corpo_strati = []
 for L in C['LISTA']:
     nome = L['nome']; P = L['pos']; I = L['idx']
     if nome == 'pelle':
-        segv = segmento_punti(P)
+        segv = segmento_pelle(P, I)
     else:
         segv = np.zeros(len(P), np.int64); b = 0
         for n, p, _ in C['strati'][nome]:
@@ -199,3 +237,18 @@ h = json.dumps(mj, separators=(',', ':'), ensure_ascii=False).encode(); h += b' 
 z = gzip.compress(b'XRAY' + struct.pack('<I', len(h)) + h + b''.join(bl), 9, mtime=0)
 open('/home/claude/xray/mano.txt', 'w').write(base64.b64encode(z).decode())
 print('mano.txt', len(z) // 1024, 'KB')
+
+# ── 16 dic: il corpo del mockup come quello dell'app (a segmenti, senza le mani: sono in mano.txt), xray/corpo.txt ──
+lo = np.min([s['pos'].min(0) for s in corpo_strati], 0) - .001; hi = np.max([s['pos'].max(0) for s in corpo_strati], 0) + .001
+cj = {'riquadro': [lo.round(5).tolist(), hi.round(5).tolist()], 'giunture': intest_c['giunture'], 'segmenti': SEG, 'etichette': eti_c,
+      'spalle': {s: (v - CENTRO).round(4).tolist() for s, v in C['SPALLA'].items()}, 'strati': [], 'fonte': intest_c['fonte']}
+bl, off = [], 0
+for s in corpo_strati:
+    q = np.round((s['pos'] - lo) / (hi - lo) * 65535).astype('<u2'); big = len(s['pos']) > 65535
+    cj['strati'].append({'nome': s['nome'], 'v': int(len(s['pos'])), 't': int(len(s['idx'])), 'p': agg_m(q.tobytes()),
+                         'j': agg_m(np.zeros(len(s['pos']), np.uint8).tobytes()), 'i': agg_m(s['idx'].astype('<u4' if big else '<u2').tobytes()),
+                         'i32': big, 'segmenti': s['extra']['segmenti']})
+h = json.dumps(cj, separators=(',', ':'), ensure_ascii=False).encode(); h += b' ' * (-len(h) % 4)
+z = gzip.compress(b'XRAY' + struct.pack('<I', len(h)) + h + b''.join(bl), 9, mtime=0)
+open('/home/claude/xray/corpo.txt', 'w').write(base64.b64encode(z).decode())
+print('corpo.txt (mockup, a segmenti)', len(z) // 1024, 'KB')

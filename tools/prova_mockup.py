@@ -410,6 +410,9 @@ async def xray(pw):
     prova(bool(vicino) and "TESTA AGGANCIATA" in vicino["info"] and "CORPO AGGANCIATO" not in vicino["info"] and bool(lontano)
           and "TESTA AGGANCIATA" in lontano["info"] and "CORPO AGGANCIATO" in lontano["info"] and lontano["nomi"] > 50 and not fuori,
           f"X-RAY SELFIE: da vicino testa e spalle, da lontano la persona intera (CORPO AGGANCIATO, i nomi del corpo) «{vicino and vicino['info']}» «{lontano and lontano['info']}» {fuori[:1]}")
+    # 16 dic (15.0 (26)): da vicino la mano alzata, completa, col braccio che la segue (nell'app la vede Vision)
+    prova(bool(vicino) and "MANO AGGANCIATA" in vicino["info"] and "PERSONE" not in vicino["info"],
+          f"X-RAY SELFIE: la mano alzata accanto al viso, col braccio (MANO AGGANCIATA) «{vicino and vicino['info']}»")
     aperto = await pg.evaluate("""(async () => { document.querySelector('[data-scheda="strati"]').click(); await new Promise((f) => setTimeout(f, 200));
       const P = document.querySelector('.xr-pannello'); return [P.querySelector('.xr-corpo')?.hidden, P.querySelector('[data-apri]')?.getAttribute('aria-expanded')]; })()""")
     prova(aperto == [False, "true"], f"X-RAY: una scheda toccata apre il pannello {aperto}")
@@ -425,13 +428,20 @@ async def xray(pw):
           f"X-RAY: le schede STRATI (10), ASPETTO (X-RAY, SOLIDO, Luce), REALTÀ (Volto, Sfumatura, 4 viste), MISURE (7 e AZZERA) {schede}")
     await pg.evaluate("document.querySelector('[data-modo]').click()")
     try:
-        await pg.wait_for_function("(document.getElementById('ocInfo')?.textContent || '').includes('CORPO AGGANCIATO')", timeout=8000)
+        await pg.wait_for_function("(document.getElementById('ocInfo')?.textContent || '').includes('PERSONE AGGANCIATE')", timeout=8000)
     except Exception:
         pass
     s = await pg.evaluate(stato)
     modo = await pg.evaluate("document.querySelector('[data-modo] b')?.textContent")
-    prova(bool(s) and s["xr"] and s["gira"] == "Selfie" and modo == "Corpo" and "CORPO AGGANCIATO" in s["info"] and s["nomi"] > 50,
-          f"X-RAY: il tasto CORPO passa al corpo intero con la fotocamera dietro {modo} {s and s['gira']} «{s and s['info']}»")
+    # 16 dic (15.0 (26), il signore: «anche le altre persone»): nel CORPO c'è anche un'altra persona, la riga le conta
+    prova(bool(s) and s["xr"] and s["gira"] == "Selfie" and modo == "Corpo" and "RAGGI X · 2 PERSONE AGGANCIATE" in s["info"] and s["nomi"] > 50,
+          f"X-RAY: il tasto CORPO passa al corpo intero con la fotocamera dietro, con l'altra persona {modo} {s and s['gira']} «{s and s['info']}»")
+    # 16 dic: le mani complete (la scorciatoia Organi ha anche la Mano); i nomi della mano alzata nel SELFIE si provano sotto
+    organi = await pg.evaluate("""(async () => { const P = document.querySelector('.xr-pannello'); P.querySelector('[data-scheda="strati"]').click();
+      await new Promise((f) => setTimeout(f, 120)); P.querySelector('[data-preset="organi"]').click(); await new Promise((f) => setTimeout(f, 150));
+      const r = ['organi', 'vasi', 'scheletro', 'mano', 'contorno', 'muscoli'].map((k) => P.querySelector(`[data-strato="${k}"]`)?.getAttribute('aria-pressed'));
+      P.querySelector('[data-preset="tutto"]').click(); await new Promise((f) => setTimeout(f, 120)); return r.join(' '); })()""")
+    prova(organi == "true true true true true false", f"X-RAY: la scorciatoia Organi accende anche la Mano (le sue ossa, come lo scheletro) «{organi}»")
     fuori = await pg.evaluate(FUORI)
     prova(not fuori, f"X-RAY CORPO: niente esce dai bordi {fuori[:2]}")
     n = len(await pg.evaluate("window.__detti"))

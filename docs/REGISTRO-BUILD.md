@@ -4426,3 +4426,13 @@ Sul ramo di prova `claude/xray-2-3`: `claude/build-23` resta sulla 15.0 (24) (pe
     (0,000 mm), il gomito giusto, le altre persone coi punti del modello sui punti di Vision (0,00 px) di fronte, di spalle, in un
     video e col selfie a specchio. Da verificare sul telefono: tutto quello che vede la fotocamera vera (la prova usa punti finti).
   - Dati: `xray-corpo.bin` 1,8 MB (con le mani), `xray-testa.bin` 1,6 MB (senza la vecchia mano), leggeri 0,36 + 0,56 MB.
+  - **Compila verde al primo colpo** (c18bb2f, run 49703545482, 16 min): zero errori, zero warning, 132 prove della voce (10 nuove),
+    prove del dialogo. Minuti GitHub: 0 (repository pubblico). Crediti API: 0 (il cervello non è stato ripubblicato).
+  - **Difetto che c'era già, trovato col mockup e corretto (solo dati, nessun codice):** la pelle del corpo era divisa nei segmenti
+    per posizione e la pelle del fianco e dell'anca vicina al braccio finiva nel braccio e nell'avambraccio: col braccio lontano dal
+    corpo (nel CORPO, e ora col braccio del SELFIE alzato) si staccava come un mantello o una punta. Ora `segmento_pelle` in
+    `tools/xray/app.py`: dai semi sicuri (centro del busto, metà esterna delle braccia, gambe) ogni vertice va al seme più vicino
+    camminando sulla pelle, poi il taglio al gomito e al ginocchio. Stesso formato del file: il codice compilato non cambia.
+  - Mockup (stesse formule dell'app): corpo a segmenti come l'app, mano completa piegata dalle dita, braccio del SELFIE che la segue,
+    nel CORPO una seconda persona («RAGGI X · 2 PERSONE AGGANCIATE»), la scorciatoia Organi con la Mano, nel CORPO la bocca non si
+    segue (come l'app). Prove X-RAY del mockup: 21/21 (3 nuove).
