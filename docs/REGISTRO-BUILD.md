@@ -4437,3 +4437,26 @@ Sul ramo di prova `claude/xray-2-3`: `claude/build-23` resta sulla 15.0 (24) (pe
     nel CORPO una seconda persona («RAGGI X · 2 PERSONE AGGANCIATE»), la scorciatoia Organi con la Mano, nel CORPO la bocca non si
     segue (come l'app). Prove X-RAY del mockup: 21/21 (3 nuove); tutte le prove del mockup 155/155. Mockup pubblicato:
     versione 1797390178-1bb9.
+
+## 16 dic 2026 · 15.0 (27) · raggi X più fluidi (il signore, 06:17: «aggancia tutto… soltanto che lagga un bel po'… bisogna renderlo molto molto più fluido»)
+- **La causa, dai dati** (jarvis_fotogrammi della 26, 06:02–06:03, e il video di 169 s): la fotocamera arrivava all'app 369 e 318
+  volte su 600 in 10 s, il lavoro di un'immagine arrivava a 174–220 ms e quasi tutto era `-nomi` (ovale, lente, metà, nomi): ogni
+  domanda a SceneKit (projectPoint, unprojectPoint, simdConvertPosition, i valori ai materiali) aspettava la fine del disegno. Il
+  disegno era a 591–600/600 (la scheda grafica non c'entra). La mano a raggi X stava 150–200 ms dietro quella vera. La luce: non
+  verificato. Il buco da 4720 ms era l'avvio della registrazione dello schermo.
+- **I 4 interventi** (il signore: «Tutti e 4»):
+  1. niente più domande a SceneKit a ogni immagine: lo schermo e il mondo coi numeri della fotocamera di ARKit (`ProiezioneX`),
+     le matrici di testa, misure, segmenti e ossa tenute nelle persone (`mTesta`, `mMisure`, `mSegmenti`, `matrici`). Una taratura
+     ogni 60 immagini con SceneKit dice se i conti tornano (e se il selfie è allo specchio); se no si chiede a SceneKit come prima e
+     si riprova all'immagine dopo. Ai materiali solo i valori cambiati (l'ovale solo alla testa); persone e velo nascosti o mostrati
+     solo quando cambia;
+  2. Vision in due code: le mani da sole (col SELFIE a ogni immagine appena finita quella prima, nel CORPO una sì e una no), le
+     persone 15 volte al secondo a parte: le mani non aspettano più il corpo;
+  3. la mano col filtro One Euro (ferma 1,2 Hz, più si muove più segue: +12 Hz ogni m/s) e la previsione di al massimo 50 ms, solo
+     quando si muove (da 5 cm/s, tutta da 15): disegnata dov'è, non dov'era;
+  4. la misura nuova `xray-(selfie|corpo)-mani`: fotogrammi = analisi delle mani arrivate, persi = arrivate oltre 50 ms dalla foto,
+     buco = il ritardo più lungo. Pubblicata `jarvis-fotogrammi` v4 (accetta «-mani»; senza crediti API).
+- Prova gratis `tools/xray/prova_mani.py`: 23/23 (3 nuove): dallo schermo al mondo e ritorno coi conti (200 fotocamere a caso, metà
+  allo specchio) scarto 3e-12; la mano che si muove a ~1 m/s: 59 mm dal vero (26) → 33 mm (27); ferma, tremolio 2,1 → 1,35 mm.
+- Mockup: nessun cambio (sono calcoli interni dell'app). Orologio: niente raggi X (serve la fotocamera).
+- Da verificare sul telefono: la fluidità vera (righe `-lavoro`, `-nomi`, `-camera`, `-mani` in jarvis_fotogrammi).

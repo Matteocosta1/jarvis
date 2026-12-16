@@ -5,6 +5,9 @@
 2. il gomito (due ossa) tra spalla e polso, dalla parte del polo.
 3. un'altra persona vista da Vision (anche in un video): la distanza dalla misura del busto, i punti sul piano, i segmenti in posa:
    i punti del modello in posa devono cadere sui punti di Vision; di fronte e di spalle (fotocamera dietro).
+4. 15.0 (27): la proiezione coi conti di ARKit (ProiezioneX: dallo schermo al mondo e ritorno, anche allo specchio) e il filtro della
+   mano (One Euro più la previsione di al massimo 50 ms, solo se si muove) contro il vecchio 55%: la mano che si muove resta più
+   vicina al vero (almeno il 40% in meno di scarto), quella ferma non trema di più.
 Uso: python3 tools/xray/prova_mani.py (legge Untitled Project/xray-corpo.bin). Esce con 1 se una prova non passa."""
 import zlib, json, struct, sys, os, numpy as np
 
@@ -298,6 +301,72 @@ for titolo, R, T, dimezzata, selfie in [
     atteso_dietro = 'spalle' in titolo
     prova(e < 1.5 and dietro == atteso_dietro and scambia == selfie,
           f'{titolo}: le giunture del modello sui punti di Vision (max {e:.2f} px), di spalle {dietro}, lati scambiati {scambia}, a {d:.1f} m')
+
+print('\n== 4. 15.0 (27): la proiezione coi conti di ARKit e il filtro della mano ==')
+# ProiezioneX: la proiezione di ARKit (in colonne, come simd: P[:, 2] è columns.2) e la vista; schermo() e nel_mondo() come in RaggiX.swift
+def proiezione_arkit(W, H, fx, fy, ox, oy, n=0.001, f=1000.0):
+    P = np.zeros((4, 4)); P[0, 0] = 2 * fx / W; P[1, 1] = 2 * fy / H; P[0, 2] = ox; P[1, 2] = oy
+    P[2, 2] = -(f + n) / (f - n); P[3, 2] = -1; P[2, 3] = -2 * f * n / (f - n); return P
+def px_schermo(P, V, W, H, p, specchio=False):
+    c = P @ (V @ np.append(p, 1))
+    if c[3] <= 1e-6: return np.array([0, 0, 2.0])
+    x = (c[0] / c[3] + 1) / 2 * W
+    return np.array([W - x if specchio else x, (1 - c[1] / c[3]) / 2 * H, 0.5])
+def px_nel_mondo(P, Vinv, W, H, s, d, specchio=False):
+    x = W - s[0] if specchio else s[0]
+    nx, ny = x / W * 2 - 1, 1 - s[1] / H * 2
+    xc, yc = (nx + P[0, 2]) / P[0, 0], (ny + P[1, 2]) / P[1, 1]
+    return (Vinv @ np.array([xc * d, yc * d, -d, 1]))[:3]
+peggio = 0.0
+for prova_n in range(200):
+    W, H = 390.0, 844.0
+    P = proiezione_arkit(W, H, rng.uniform(300, 900), rng.uniform(300, 900), rng.uniform(-0.05, 0.05), rng.uniform(-0.05, 0.05))
+    R = rot(rng.normal(size=3), rng.uniform(0, np.pi)); T = rng.normal(size=3)
+    Vinv = np.eye(4); Vinv[:3, :3] = R; Vinv[:3, 3] = T; V = np.linalg.inv(Vinv)
+    sp = bool(prova_n % 2)
+    s = np.array([rng.uniform(0, W), rng.uniform(0, H)]); d = rng.uniform(0.1, 5)
+    w = px_nel_mondo(P, Vinv, W, H, s, d, sp)
+    back = px_schermo(P, V, W, H, w, sp)
+    zc = (V @ np.append(w, 1))[2]
+    peggio = max(peggio, np.linalg.norm(back[:2] - s), abs(zc + d))
+prova(peggio < 1e-6, f'dallo schermo al mondo e ritorno (200 fotocamere a caso, metà allo specchio): scarto massimo {peggio:.1e}')
+
+# il filtro One Euro e la previsione (ManoRaggiX.filtra e .adesso), contro il vecchio 55% verso il punto nuovo
+class Mano:
+    def __init__(s): s.f = {}; s.punti = None; s.vel = None; s.vista = 0.0
+    def filtra(s, x, t):
+        if s.vista == 0 or t - s.vista > 0.35: s.f = {}
+        dt = max(0.004, t - s.vista)
+        alfa = lambda taglio: 1 / (1 + 1 / (2 * np.pi * taglio * dt))
+        if 'x' not in s.f: s.f = {'x': x.copy(), 'dx': np.zeros(3)}
+        else:
+            dx = s.f['dx'] + ((x - s.f['x']) / dt - s.f['dx']) * alfa(1)
+            s.f = {'x': s.f['x'] + (x - s.f['x']) * alfa(1.2 + 12 * np.linalg.norm(dx)), 'dx': dx}
+        s.punti, s.vel, s.vista = s.f['x'], s.f['dx'], t
+    def adesso(s, t):
+        a = min(0.05, max(0, t - s.vista)); quanto = min(1, max(0, (np.linalg.norm(s.vel) - 0.05) / 0.10))
+        return s.punti + s.vel * (a * quanto)
+def simula(vera, rumore, nuovo):
+    m = Mano(); vecchio = None; vista_v = 0.0; err = []; arrivi = []
+    for k in range(1, 240):                       # Vision: una foto ogni 1/30 s, il risultato 40 ms dopo
+        q = k / 30; arrivi.append((q + 0.040, q, vera(q) + rng.normal(scale=rumore, size=3)))
+    i = 0
+    for j in range(60 * 2, 60 * 7):               # lo schermo a 60 Hz, dal secondo 2 al 7
+        t = j / 60
+        while i < len(arrivi) and arrivi[i][0] <= t:
+            _, q, x = arrivi[i]; i += 1
+            if nuovo: m.filtra(x, q)
+            else:
+                vecchio = x if vecchio is None or q - vista_v >= 0.35 else vecchio + (x - vecchio) * 0.55; vista_v = q
+        disegno = m.adesso(t) if nuovo else vecchio
+        err.append(np.linalg.norm(disegno - vera(t)))
+    return np.sqrt(np.mean(np.square(err)))
+muove = lambda t: np.array([0.25 * np.sin(2 * np.pi * 0.6 * t), 0.08 * np.cos(2 * np.pi * 0.6 * t), -0.4])   # ~0,95 m/s al massimo
+ferma = lambda t: np.array([0.05, -0.02, -0.4])
+mv_v, mv_n = simula(muove, 0.002, False), simula(muove, 0.002, True)
+fe_v, fe_n = simula(ferma, 0.002, False), simula(ferma, 0.002, True)
+prova(mv_n < mv_v * 0.6, f'la mano che si muove: scarto dal vero {mv_v * 1000:.1f} mm (prima) → {mv_n * 1000:.1f} mm (27)')
+prova(fe_n <= fe_v, f'la mano ferma (tremolio di Vision 2 mm): {fe_v * 1000:.2f} mm (prima) → {fe_n * 1000:.2f} mm (27)')
 
 n = sum(esiti)
 print(f'\n{n}/{len(esiti)} prove passate')
