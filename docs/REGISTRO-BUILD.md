@@ -4482,3 +4482,5 @@ Contiene la 27 (non ancora provata sul telefono: nessuna riga della 27 in jarvis
 - Scartate perché non sicure senza i dati della 27 sul telefono: meno analisi delle mani al secondo (calore), raggruppare le scritture
   a SceneKit, le righe sotto OCCHI che ridisegnano gli Occhi. Si decidono dalle righe `-lavoro`, `-nomi`, `-camera`, `-mani`.
 - Mockup: nessun cambio (calcoli interni). Orologio: niente raggi X.
+- **Compila verde al primo colpo** (f6ab671, run 49740340539, 13 min): zero errori, zero warning, 132 prove della voce, prove del
+  dialogo. Minuti GitHub: 0 (repository pubblico). Crediti API: 0. Build 28 su iPhone, Watch e complicazione.
