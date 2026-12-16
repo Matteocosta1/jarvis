@@ -4435,4 +4435,5 @@ Sul ramo di prova `claude/xray-2-3`: `claude/build-23` resta sulla 15.0 (24) (pe
     camminando sulla pelle, poi il taglio al gomito e al ginocchio. Stesso formato del file: il codice compilato non cambia.
   - Mockup (stesse formule dell'app): corpo a segmenti come l'app, mano completa piegata dalle dita, braccio del SELFIE che la segue,
     nel CORPO una seconda persona («RAGGI X · 2 PERSONE AGGANCIATE»), la scorciatoia Organi con la Mano, nel CORPO la bocca non si
-    segue (come l'app). Prove X-RAY del mockup: 21/21 (3 nuove).
+    segue (come l'app). Prove X-RAY del mockup: 21/21 (3 nuove); tutte le prove del mockup 155/155. Mockup pubblicato:
+    versione 1797390178-1bb9.
