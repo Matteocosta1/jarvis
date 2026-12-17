@@ -20,6 +20,9 @@
 9. 15.0 (30): la grafica sopra la figura: il busto dal centro delle anche a quello delle spalle (le spalle del modello su quelle vere),
    braccia e gambe sui raggi dei punti visti e lunghe come il modello (SollevaX: anche puntate verso il telefono), senza salti
    avanti-indietro, la testa attaccata al collo del busto, sugli occhi veri e grande come il corpo.
+11. 15.0 (32), 17 dic: solo quello che si vede (arti senza i loro punti nascosti, il busto senza le anche tagliato poco sotto la
+    giuntura vista più in basso; la persona intera come prima), il velo da un lato (la pelle è un guscio chiuso: metà delle passate,
+    lo stesso scuro), Vision per le persone 15 volte al secondo col tempo, la persona di ARKit solo col suo 2D.
 Uso: python3 tools/xray/prova_mani.py (legge Untitled Project/xray-corpo.bin). Esce con 1 se una prova non passa."""
 import zlib, json, struct, sys, os, numpy as np
 
@@ -468,19 +471,22 @@ giusti = {k: v + rng.normal(scale=6, size=2) for k, v in ark.items()}
 scambiati = {k[:-3] + ('_dx' if k.endswith('_sx') else '_sx'): v for k, v in giusti.items()}
 prova(not sceglie_scambio(giusti, ark) and sceglie_scambio(scambiati, ark), 'destra e sinistra: tenute quando sono giuste, girate quando Vision le scambia')
 
-# le gambe nascoste (gambeNascoste): la coscia col ginocchio (o la caviglia), la gamba con la caviglia
-def gambe_nascoste(viste):
+# le gambe nascoste: la coscia col ginocchio (o la caviglia), la gamba con la caviglia. 15.0 (32): artiNascosti, anche le braccia
+# (il braccio col gomito o il polso, l'avambraccio col polso)
+def arti_nascosti(viste):
     via = set()
     for l in ['sx', 'dx']:
-        g, c = ('ginocchio_' + l) in viste, ('caviglia_' + l) in viste
-        if not g and not c: via.add('coscia_' + l)
-        if not c: via.add('gamba_' + l)
+        for sopra, sotto, medio, fondo in [('coscia_', 'gamba_', 'ginocchio_', 'caviglia_'), ('braccio_', 'avambraccio_', 'gomito_', 'polso_')]:
+            m_, f_ = (medio + l) in viste, (fondo + l) in viste
+            if not m_ and not f_: via.add(sopra + l)
+            if not f_: via.add(sotto + l)
     return via
-casi = [(set(), {'coscia_sx', 'gamba_sx', 'coscia_dx', 'gamba_dx'}),
-        ({'ginocchio_sx', 'ginocchio_dx'}, {'gamba_sx', 'gamba_dx'}),
-        ({'ginocchio_sx', 'caviglia_sx', 'ginocchio_dx', 'caviglia_dx'}, set()),
-        ({'ginocchio_dx'}, {'coscia_sx', 'gamba_sx', 'gamba_dx'})]
-prova(all(gambe_nascoste(v) == atteso for v, atteso in casi), 'le gambe: seduto o tagliato nascoste, in piedi intere, a metà solo la coscia')
+BRACCIA = {'gomito_sx', 'polso_sx', 'gomito_dx', 'polso_dx'}
+casi = [(set() | BRACCIA, {'coscia_sx', 'gamba_sx', 'coscia_dx', 'gamba_dx'}),
+        ({'ginocchio_sx', 'ginocchio_dx'} | BRACCIA, {'gamba_sx', 'gamba_dx'}),
+        ({'ginocchio_sx', 'caviglia_sx', 'ginocchio_dx', 'caviglia_dx'} | BRACCIA, set()),
+        ({'ginocchio_dx'} | BRACCIA, {'coscia_sx', 'gamba_sx', 'gamba_dx'})]
+prova(all(arti_nascosti(v) == atteso for v, atteso in casi), 'le gambe: seduto o tagliato nascoste, in piedi intere, a metà solo la coscia')
 
 print('\n== 7. 15.0 (30): la fluidità (molla + One Euro + previsione) e la taratura col telefono che si muove ==')
 def molla(g, gv, meta, w, h):                                           # MollaX.verso: la molla critica, passo esatto
@@ -801,6 +807,162 @@ for k in range(100):
         for o_, e_ in ((oS, pS), (oD, pD)): peggio_o = max(peggio_o, np.linalg.norm(proietta(punto(M_, o_)) - proietta(e_)))
         if (M_[:3, 2] @ verso) <= 0: verso_ok = False
 prova(peggio_o < 1.0 and verso_ok, f'la sola testa: gli occhi del modello sugli occhi veri (scarto {peggio_o:.2f} px), la faccia sempre verso la fotocamera, anche coi lati di Vision scambiati')
+
+print('\n== 11. 15.0 (32), 17 dic (video delle 16:38): solo quello che si vede, il busto tagliato, il velo da un lato, Vision 15 al secondo ==')
+# le formule dell'app (RaggiX.swift): taglioBusto, il taglio nel shader (maschera: xrTaglio), PersonaRaggiX.tagliato
+def taglio_busto(spalle, su, viste, L):
+    if L <= .01 or abs(np.linalg.norm(su) - 1) >= .01: return np.zeros(4)
+    if 'anca_sx' in viste or 'anca_dx' in viste or 'bacino' in viste: return np.zeros(4)
+    giu = 0.0
+    for k_, p_ in viste.items(): giu = max(giu, (spalle - p_) @ su + (.2 * L if k_.startswith('polso') else 0))
+    if giu >= L: return np.zeros(4)
+    o_ = spalle - su * (giu + .35 * L)
+    return np.append(su, -(su @ o_))
+def m_taglio(t_, P_):                                                   # il shader: saturate((dot(mondo, n) + w) · 12,5)
+    if t_[:3] @ t_[:3] <= .5: return np.ones(len(P_))
+    return np.clip((P_ @ t_[:3] + t_[3]) * 12.5, 0, 1)
+def tagliato(t_, p_): return t_[:3] @ t_[:3] > .5 and p_ @ t_[:3] + t_[3] < .04
+h11, S11 = leggi(BIN)                                                   # l'intestazione (h qui sopra è stato riusato)
+SEGN = h11['segmenti']; PELLE = next(x for x in h11['strati'] if x['nome'] == 'pelle')
+VP, IP, _ = S11['pelle']
+VSEG = {}
+for g_, a_, n_ in PELLE['segmenti']: VSEG[SEGN[g_]] = VP[np.unique(IP[a_:a_ + n_])]
+def posa32(P, camera, selfie, corpo=True):
+    """posaAltra della 32: la posa di prima (posa_altra), poi gli arti senza i loro punti nascosti e, senza le anche, il busto tagliato"""
+    seg, scambia, dietro = posa_altra(P, camera, selfie)
+    g = lambda k: P.get(k[:-3] + ('_dx' if k.endswith('_sx') else '_sx')) if scambia and k[-3:] in ('_sx', '_dx') else P.get(k)
+    nascosti = {nome for nome, x, z in ARTI if g(x) is None or g(z) is None}
+    sS, sD = P['spalla_sx'], P['spalla_dx']; col = (sS + sD) / 2
+    rAn, rSp = (r('anca_sx') + r('anca_dx')) / 2, (r('spalla_sx') + r('spalla_dx')) / 2; Lr = np.linalg.norm(rSp - rAn)
+    visto = ('anca_sx' in P and 'anca_dx' in P) or 'bacino' in P
+    if visto: bac = (P['anca_sx'] + P['anca_dx']) / 2 if 'anca_sx' in P and 'anca_dx' in P else P['bacino']
+    else:
+        giu = np.cross(sS - sD, col - camera); giu /= np.linalg.norm(giu)
+        if giu[1] > 0: giu = -giu
+        bac = col + giu * Lr * min(1.3, max(.75, np.linalg.norm(sS - sD) / spalle_r))
+    su = (col - bac) / np.linalg.norm(col - bac)
+    sB = min(1.3, max(.75, np.linalg.norm(bac - col) / Lr)) if visto else min(1.3, max(.75, np.linalg.norm(sS - sD) / spalle_r))
+    t_ = np.zeros(4) if visto else taglio_busto(col, su, P, Lr * sB)
+    vecchi = {'coscia_sx', 'gamba_sx', 'coscia_dx', 'gamba_dx'} & arti_nascosti(set(P)) if corpo else set()   # la 31: solo le gambe
+    return seg, nascosti, t_, col, su, Lr * sB, vecchi
+def sotto_spalle(seg, nascosti, t_, col, su, soglia=.02):
+    """quanto scende sotto le spalle (lungo il busto) la pelle che si vede ancora (sfumatura oltre il 2%)"""
+    peggio = 0.0
+    for nome, V_ in VSEG.items():
+        if nome in nascosti: continue
+        W_ = (seg[nome] @ np.hstack([V_, np.ones((len(V_), 1))]).T).T[:, :3]
+        vis = m_taglio(t_, W_) > soglia
+        if vis.any(): peggio = max(peggio, ((col - W_[vis]) @ su).max())
+    return peggio
+def foto(kk, R, T, nomi):
+    """una persona in foto (grande kk, girata R, spostata T): i suoi punti di Vision, solo quelli in `nomi`, rimessi nel mondo come l'app
+    (alla distanza data dalle spalle: grande come un adulto, sopra la foto)"""
+    V_ = {k_: R @ (r(k_) * kk) + T for k_ in ['spalla_sx', 'spalla_dx', 'gomito_sx', 'gomito_dx', 'polso_sx', 'polso_dx', 'anca_sx', 'anca_dx',
+                                             'ginocchio_sx', 'ginocchio_dx', 'caviglia_sx', 'caviglia_dx']}
+    V_['occhio_sx'] = R @ (r('collo') * kk + np.array([.03, .17, .08]) * kk) + T; V_['occhio_dx'] = R @ (r('collo') * kk + np.array([-.03, .17, .08]) * kk) + T
+    p2 = {k_: proietta(v_) for k_, v_ in V_.items() if k_ in nomi}
+    d_ = F * spalle_r / np.linalg.norm(p2['spalla_sx'] - p2['spalla_dx'])
+    return {k_: nel_mondo(v_, d_) for k_, v_ in p2.items()}, p2
+TESTA = {'occhio_sx', 'occhio_dx', 'spalla_sx', 'spalla_dx'}
+# 1) un primo piano con le spalle (foto sullo schermo del Mac, come a 22 s del video): prima braccia a riposo e busto fino alle anche
+#    stimate, giù sulla foto sotto; ora il busto finisce poco sotto le spalle e le braccia non ci sono
+r11 = np.random.default_rng(171226); prima_ = []; ora_ = []; Lmax = 0.0; ok_n = True
+for k_ in range(40):
+    R = rot([0, 1, 0], r11.uniform(-.35, .35)) @ rot([0, 0, 1], r11.uniform(-.12, .12))
+    P, p2 = foto(r11.uniform(.08, .12), R, np.array([r11.uniform(-.06, .06), r11.uniform(-.05, .05), -r11.uniform(.45, .6)]), TESTA)
+    seg, nascosti, t_, col, su, L_, vecchi = posa32(P, np.zeros(3), False)
+    sw = np.linalg.norm(P['spalla_sx'] - P['spalla_dx'])                 # in larghezze di spalle (come si vede sullo schermo)
+    prima_.append(sotto_spalle(seg, vecchi, np.zeros(4), col, su) / sw); ora_.append(sotto_spalle(seg, nascosti, t_, col, su) / sw)
+    ok_n &= nascosti >= {'braccio_sx', 'avambraccio_sx', 'braccio_dx', 'avambraccio_dx', 'coscia_sx', 'gamba_sx', 'coscia_dx', 'gamba_dx'}
+    Lmax = max(Lmax, sotto_spalle(seg, nascosti, t_, col, su) / L_)
+prova(ok_n and max(ora_) < .6 and min(prima_) > 1.7 and Lmax <= .35 + 1e-3,
+      f'primo piano con le spalle (foto sul Mac): il disegno scendeva fino a {min(prima_):.1f}–{max(prima_):.1f} larghezze di spalle sotto le spalle (braccia appese, busto intero) → {min(ora_):.2f}–{max(ora_):.2f} (32: niente braccia, busto tagliato a un terzo, buio da lì)')
+# 2) a mezzo busto coi gomiti e i polsi (dalla vita in su, come la persona col caffè a 62 s): braccia viste intere, busto fino alla
+#    mano più bassa e poco oltre, le gambe no; senza i polsi: il braccio sì, l'avambraccio no
+MEZZO = TESTA | {'gomito_sx', 'gomito_dx', 'polso_sx', 'polso_dx'}
+oki = True; ora2 = []
+for k_ in range(40):
+    R = rot([0, 1, 0], r11.uniform(-.35, .35))
+    P, p2 = foto(r11.uniform(.08, .12), R, np.array([r11.uniform(-.06, .06), r11.uniform(-.05, .05), -r11.uniform(.45, .6)]), MEZZO)
+    seg, nascosti, t_, col, su, L_, _ = posa32(P, np.zeros(3), False)
+    oki &= nascosti == {'coscia_sx', 'gamba_sx', 'coscia_dx', 'gamba_dx'}
+    giu_p = max((col - P[k2]) @ su for k2 in ('polso_sx', 'polso_dx'))
+    W_ = {n: (seg[n] @ np.hstack([V_, np.ones((len(V_), 1))]).T).T[:, :3] for n, V_ in VSEG.items() if n.startswith(('braccio', 'avambraccio'))}
+    oki &= all((m_taglio(t_, W2) > .99).mean() > .97 for W2 in W_.values())     # le braccia viste restano piene
+    ora2.append((sotto_spalle(seg, nascosti, t_, col, su) - giu_p) / L_)
+    P2 = {k2: v2 for k2, v2 in P.items() if not k2.startswith('polso')}
+    _, nas2, _, _, _, _, _ = posa32(P2, np.zeros(3), False)
+    oki &= nas2 == {'coscia_sx', 'gamba_sx', 'coscia_dx', 'gamba_dx', 'avambraccio_sx', 'avambraccio_dx'}
+prova(oki and max(ora2) <= .2 + .35 + 1e-3,
+      f'mezzo busto coi polsi: braccia intere e piene, gambe no, il busto finisce al massimo {max(ora2):.2f} busti sotto il polso più basso (la mano e un terzo); senza i polsi solo gli avambracci nascosti')
+# 3) la persona intera (in piedi, di fronte o di spalle, anche col selfie): niente di nascosto, niente taglio, disegno identico a prima
+uguale = True
+for k_ in range(30):
+    R = rot([0, 1, 0], r11.uniform(-.6, .6) + (np.pi if k_ % 3 == 0 else 0))
+    T = np.array([r11.uniform(-.5, .5), r11.uniform(-.4, .1), -r11.uniform(2, 4)])
+    P = {k2: R @ r(k2) + T for k2 in NOMI31}
+    seg, nascosti, t_, col, su, L_, vecchi = posa32(P, np.zeros(3), k_ % 4 == 1)
+    uguale &= not nascosti and not vecchi and not t_.any()
+prova(uguale, 'la persona intera (di fronte, di spalle, col selfie): niente nascosto e niente taglio, come prima')
+# 4) il taglio segue il busto anche piegato o di traverso (persona sdraiata nella foto): il piano è perpendicolare al busto, non all'orizzonte
+ok4 = True
+for ang in (.0, .5, 1.2, np.pi / 2):
+    R = rot([0, 0, 1], ang)
+    P, _ = foto(.1, R, np.array([0, 0, -.5]), TESTA)
+    seg, nascosti, t_, col, su, L_, _ = posa32(P, np.zeros(3), False)
+    ok4 &= abs(np.linalg.norm(t_[:3]) - 1) < 1e-6 and abs(t_[:3] @ su - 1) < 1e-6
+    ok4 &= abs(m_taglio(t_, np.array([col - su * (.35 * L_ - .08)]))[0] - 1) < 1e-6 and m_taglio(t_, np.array([col - su * .35 * L_]))[0] < 1e-6
+prova(ok4, 'il taglio è lungo il busto (anche di traverso o sdraiato): pieno fino a 8 cm sopra, buio dal piano in giù')
+# 5) i nomi: sotto il taglio (dalla metà della sfumatura in giù) non si scrivono; sopra sì; senza taglio sempre
+t_ = taglio_busto(np.zeros(3), np.array([0, 1.0, 0]), {'spalla_sx': np.array([.18, 0, 0]), 'spalla_dx': np.array([-.18, 0, 0])}, .48)
+prova(not tagliato(t_, np.array([0, -.10, 0])) and tagliato(t_, np.array([0, -.13, 0])) and not tagliato(np.zeros(4), np.array([0, -5.0, 0])),
+      'i nomi: la clavicola (10 cm sotto le spalle) sì, il fegato (13 cm e più giù, sotto la metà della sfumatura) no; senza taglio tutti')
+# 6) il velo da un lato: la pelle è un guscio chiuso (esterno e interno a 2 mm), coi triangoli girati tutti allo stesso modo; dai due lati
+#    ogni raggio ne attraversa 4, da un lato solo 2 (il lavoro della scheda grafica dimezza) e a·(2 − a) dà lo stesso scuro
+key_ = np.round(VP / 1e-5).astype(np.int64); _, inv_ = np.unique(key_, axis=0, return_inverse=True); J_ = inv_.reshape(-1)[IP]
+lati_ = set(); doppi_ = 0
+for a_, b_, c_ in J_:
+    for x_, y_ in ((a_, b_), (b_, c_), (c_, a_)):
+        if (x_, y_) in lati_: doppi_ += 1
+        lati_.add((x_, y_))
+coerenti_ = sum((y_, x_) in lati_ for x_, y_ in lati_) / len(lati_)
+B0 = VSEG['busto']; g_, a_, n_ = PELLE['segmenti'][0]; TT = IP[a_:a_ + n_]
+A_, B_, C_ = VP[TT[:, 0]], VP[TT[:, 1]], VP[TT[:, 2]]; Nn = np.cross(B_ - A_, C_ - A_); Nn /= np.linalg.norm(Nn, axis=1)[:, None]
+occhio_ = np.array([0, B0[:, 1].mean(), 2.0]); conta4 = []; conta2 = []; dT = []
+for a0 in (.35, .6, .85):
+    for k_ in range(120):
+        q_ = np.array([r11.uniform(-.12, .12), r11.uniform(B0[:, 1].min() + .1, B0[:, 1].max() - .1), 0]) - occhio_
+        dir_ = q_ / np.linalg.norm(q_)
+        e1, e2 = B_ - A_, C_ - A_; pv = np.cross(dir_, e2); det = np.einsum('ij,ij->i', e1, pv)
+        ok_ = np.abs(det) > 1e-12; inv_d = np.where(ok_, 1 / np.where(ok_, det, 1), 0); tv = occhio_ - A_
+        u_ = np.einsum('ij,ij->i', tv, pv) * inv_d; qv = np.cross(tv, e1); v_ = (qv @ dir_) * inv_d; tt = np.einsum('ij,ij->i', e2, qv) * inv_d
+        hit = ok_ & (u_ >= 0) & (v_ >= 0) & (u_ + v_ <= 1) & (tt > 0)
+        if hit.sum() == 0: continue
+        nv = np.abs(Nn[hit] @ dir_); x_ = np.clip((nv - .04) / (.42 - .04), 0, 1); al = a0 * x_ * x_ * (3 - 2 * x_)   # smoothstep come il shader
+        davanti_ = (Nn[hit] @ dir_) < 0
+        conta4.append(hit.sum()); conta2.append(davanti_.sum())
+        T2 = np.prod(1 - al); T1 = np.prod(1 - (al * (2 - al))[davanti_])
+        if hit.sum() == 2 * davanti_.sum(): dT.append(abs(T2 - T1))       # i raggi con una pelle persa sul bordo tra due triangoli (i conti
+                                                                          # del raggio, non il disegno: la scheda grafica non ne perde) no
+c4 = np.bincount(conta4); c2 = np.bincount(conta2)
+prova(doppi_ == 0 and coerenti_ > .99 and np.mean(np.array(conta4) == 2 * np.array(conta2)) > .97 and max(dT) < .03,
+      f'il velo da un lato: guscio chiuso e girato bene ({coerenti_ * 100:.1f}% dei lati col loro opposto, {doppi_} storti); raggi attraverso il busto: {np.mean(conta4):.2f} pelli dai due lati → {np.mean(conta2):.2f} da un lato (la metà nel {np.mean(np.array(conta4) == 2 * np.array(conta2)) * 100:.0f}% dei raggi); lo scuro uguale entro {max(dT) * 100:.1f}%')
+# 7) Vision per le persone 15 volte al secondo col tempo della foto, a 60 e a 30 immagini al secondo (prima: una su due nel CORPO)
+def richieste(fps, secondi=10, occupato=0.0):
+    ultima = 0.0; n_ = 0; libero = 0.0
+    for i in range(int(fps * secondi)):
+        t2 = i / fps
+        if t2 - ultima >= 1 / 15 - .004 and t2 >= libero: ultima = t2; n_ += 1; libero = t2 + occupato
+    return n_ / secondi
+vecchie = {60: 30.0, 30: 15.0}
+prova(all(abs(richieste(f2) - 15) < .2 for f2 in (60, 30)) and abs(richieste(60, occupato=.09) - 60 / 6) < .2,
+      f'le persone: {richieste(60):.1f} analisi al secondo a 60 immagini (prima {vecchie[60]:.0f}), {richieste(30):.1f} a 30; con Vision lento (90 ms) {richieste(60, occupato=.09):.1f}')
+# 8) la persona di ARKit senza il 2D: si disegna al massimo 0,3 s dopo l'ultimo 2D (prima, col 3D da solo, finché ARKit la teneva)
+def disegnata(t2, ultimo2d, nuova=True):
+    return (t2 - ultimo2d < .3) if nuova else True                        # prima: il 3D corretto da Vision, senza limite
+tempi = np.arange(0, 2, 1 / 60); ultimo = 1.0                            # il 2D sparisce a 1 s (la foto esce, la pagina scorre)
+dopo_n = max(t2 for t2 in tempi if t2 >= ultimo and disegnata(t2, ultimo)) - ultimo
+prova(dopo_n < .3, f'la persona di ARKit senza il 2D: sparisce entro {dopo_n:.2f} s (prima restava finché ARKit la seguiva: sulla tastiera e sopra il testo)')
 
 n = sum(esiti)
 print(f'\n{n}/{len(esiti)} prove passate')

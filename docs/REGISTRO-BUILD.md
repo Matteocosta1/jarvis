@@ -4607,3 +4607,41 @@ volte al secondo; il gigante sulla foto; i raggi X quasi invisibili sulle foto c
   cappotto giallo deve avere lo scheletro sopra di sé, grande come lei, niente gigante; 2) le foto tessera (solo testa): la testa ai
   raggi X sul viso, niente corpo; 3) una persona vera a mezzo busto (dietro una scrivania): busto e braccia, gambe nascoste;
   4) sulla pagina bianca le persone devono vedersi scure sotto i raggi X (cursore Volto in REALTÀ per regolare).
+
+## 17 dic 2026 · 15.0 (32): il video delle 16:38 (il signore: «correggi e consegna quando funziona, basta errori e risultati come questo»)
+Dal video (157 s, build 31) e dalle misure (righe 797–880):
+1. **Le persone delle foto a mezzo busto col corpo intero** (22, 30, 40–42, 62–75, 119–121, 152–154 s): braccia a riposo appese
+   fuori dalla foto (sulle foto sotto, sul dock, sulla tastiera) e il busto fino alle anche stimate. Ora solo quello che si vede: un
+   arto senza i suoi punti non si mostra (le altre persone con tutte e due le fotocamere; nel CORPO anche la persona di ARKit: le
+   braccia come già le gambe, viste negli ultimi 0,5 s dal suo 2D o da Vision), e la mano dell'avambraccio nascosto con lui (se Vision
+   non la vede); senza le anche il busto sfuma nel buio poco sotto la giuntura vista più in basso (`taglioBusto`, `xrTaglio` nel
+   shader: un terzo del busto più giù, pieno fino a 8 cm prima); sotto il taglio niente nomi. La persona intera: identica a prima.
+   Prove: primo piano con le spalle 2,1 → 0,53 larghezze di spalle sotto le spalle; mezzo busto coi polsi: braccia piene, busto fino
+   alla mano più bassa e poco oltre, gambe no; persona intera (di fronte, di spalle, col selfie): niente nascosto, niente taglio.
+2. **Persone sparite ancora disegnate** (44 s «CORPO AGGANCIATO» sulla tastiera, 48 s due persone sopra il testo di una pagina appena
+   scorsa): senza il 2D la persona di ARKit si disegnava col solo 3D, che ARKit tiene anche quando la persona non c'è più. Ora senza il
+   2D da 0,3 s non si disegna (prima 0,5 s, poi il 3D); se Vision la vede ancora, la tiene Vision. Tolte le correzioni del 3D coi punti
+   di Vision (non servivano più: le posizioni le dà il 2D): Vision dice solo quali giunture si vedono.
+3. **SELFIE meno fluido della 30** (disegno 417–475 immagini su 600, la 30 538–591): il velo della 31 era dai due lati e la pelle del
+   modello è un guscio chiuso (fuori e dentro a 2 mm, girato bene: provato sui file del modello), così ogni punto passava 4 volte. Ora
+   da un lato solo: 2 passate, metà del lavoro, lo stesso scuro (a·(2 − a); prova sui raggi della pelle vera: 4,03 → 2,01 passate,
+   scuro uguale entro lo 0,8%). Il velo del viso vero del SELFIE resta com'era.
+4. **Vision delle persone a 30 al secondo nel CORPO, non 15** (la 31 contava le immagini e il CORPO alle 16:25 andava a 60): ora col
+   tempo della foto, 15 al secondo a 60 o a 30 immagini. Nel registro della 31 «15 volte al secondo» valeva solo a 30 immagini.
+5. **La testa del SELFIE di lato al viso vero per circa un secondo** (104–105 s, dopo un movimento veloce del telefono, con la scritta
+   TESTA AGGANCIATA): la testa la mette il viso di ARKit (nessun filtro nostro), che in quel momento lo dava agganciato nel posto
+   sbagliato. Non corretto: senza misure sarebbe una correzione alla cieca. Due misure nuove in jarvis_fotogrammi: `-viso` (immagini
+   col viso agganciato, quelle col viso identico all'immagine prima, il tratto fermo più lungo) e `-ritardo` (immagini lavorate, quelle
+   lavorate oltre 50 ms dopo la foto, il ritardo più lungo): alla prossima prova dicono se è ARKit fermo o l'app in ritardo.
+- **Non toccato:** la mano disegnata sul viso a 102,6–103 s (Vision vede una mano dove non c'è: senza la profondità non c'è una
+  correzione sicura); la mano del selfie dietro la testa (come nella 31).
+- **Numero di build:** 15.0 (32) (il signore: «15.0 (32)»), iPhone, Watch e complicazione.
+- Prove: `tools/xray/prova_mani.py` 61/61 (nuova sezione 11). Mockup: niente da cambiare (il velo ha lo stesso aspetto; le persone
+  viste dalla fotocamera il mockup col soggetto d'esempio non le ha). Orologio: niente fotocamera.
+- **Il test** (dopo Pull + Archive + TestFlight della 15.0 (32)): 1) X-RAY nel CORPO sulla stessa pagina di foto del video: le persone
+  in primo piano (testa e spalle) con la testa e la parte alta del busto (clavicole, prime costole) che sfuma nel buio poco sotto le
+  spalle, niente braccia appese, niente sulle foto sotto né sul dock; 2) le persone dalla vita in su con le braccia (quella col caffè):
+  braccia sulle braccia vere, busto fino alle mani e poco oltre, niente gambe; 3) le persone intere (il David, il cappotto giallo):
+  tutte, come nella 31; 4) scorrere la pagina o passare sulla tastiera: entro un terzo di secondo niente figure né «CORPO AGGANCIATO»
+  (le altre persone di Vision possono restare fino a 0,6 s, come prima); 5) SELFIE con le mani alzate e TUTTO acceso: fluido come la
+  30 (lo dicono le misure del video); 6) SELFIE con movimenti veloci: se la testa resta di lato, le misure nuove dicono perché.
