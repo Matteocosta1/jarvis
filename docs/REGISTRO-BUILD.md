@@ -4572,3 +4572,6 @@ Nessuna riga nuova in jarvis_fotogrammi (la 30 non è ancora provata). Riletto d
   rallenta ARKit; si decide con le righe `-persone` della prossima prova.
 - Prove: `tools/xray/prova_mani.py` 47/47 (nuova sezione 9); mockup `tools/prova_mockup.py` 156/156 (le prove X-RAY ora partono dal
   CORPO); ProvaVoce aggiornata (X-ray → CORPO, X-ray selfie → SELFIE).
+- **Resta 15.0 (30)** (il signore, 01:37: «Resta 15.0 (30)»). **Compila verde al primo colpo** (271dfd1, run 49943269818, 13,5
+  minuti): 0 errori, 0 warning, 137 prove della voce, prove del dialogo. Minuti GitHub: 0 (repository pubblico). Crediti API: 0.
+  Mockup aggiornato (versione 1797470103-ceec). La 30 da installare è questa (contiene tutto quello sopra).
