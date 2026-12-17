@@ -4638,6 +4638,9 @@ Dal video (157 s, build 31) e dalle misure (righe 797–880):
 - **Numero di build:** 15.0 (32) (il signore: «15.0 (32)»), iPhone, Watch e complicazione.
 - Prove: `tools/xray/prova_mani.py` 61/61 (nuova sezione 11). Mockup: niente da cambiare (il velo ha lo stesso aspetto; le persone
   viste dalla fotocamera il mockup col soggetto d'esempio non le ha). Orologio: niente fotocamera.
+- **Compila verde** (87908ea, run 50115668850, secondo tentativo: il primo l'ha annullato GitHub dopo 15 minuti senza un Mac libero,
+  «job not acquired by runner», senza partire): 0 errori, 0 warning, 137 prove della voce, prove del dialogo, 17 minuti. Minuti
+  GitHub: 0 (repository pubblico, `billable {}`). Crediti API: 0. Da verificare sul telefono (vedi il test qui sotto).
 - **Il test** (dopo Pull + Archive + TestFlight della 15.0 (32)): 1) X-RAY nel CORPO sulla stessa pagina di foto del video: le persone
   in primo piano (testa e spalle) con la testa e la parte alta del busto (clavicole, prime costole) che sfuma nel buio poco sotto le
   spalle, niente braccia appese, niente sulle foto sotto né sul dock; 2) le persone dalla vita in su con le braccia (quella col caffè):
