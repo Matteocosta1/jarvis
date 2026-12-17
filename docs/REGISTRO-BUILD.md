@@ -4575,3 +4575,29 @@ Nessuna riga nuova in jarvis_fotogrammi (la 30 non è ancora provata). Riletto d
 - **Resta 15.0 (30)** (il signore, 01:37: «Resta 15.0 (30)»). **Compila verde al primo colpo** (271dfd1, run 49943269818, 13,5
   minuti): 0 errori, 0 warning, 137 prove della voce, prove del dialogo. Minuti GitHub: 0 (repository pubblico). Crediti API: 0.
   Mockup aggiornato (versione 1797470103-ceec). La 30 da installare è questa (contiene tutto quello sopra).
+
+## 17 dic 2026 · 15.0 (31): il video delle 06:42 (il signore, 06:49: «analizzare il video… maggiore precisione e una logica migliore… ogni tipo di persona a seconda se sia solo testa o mezzo busto o in piedi… continua visione a raggi X su soggetti umani, qualunque posizione… fluidità e risposta… sfruttare sia il software che l'hardware»)
+Dal video e dalle misure (righe 681–727): nel CORPO la fotocamera va a 30 immagini al secondo; Vision analizzava le persone 7,5
+volte al secondo; il gigante sulla foto; i raggi X quasi invisibili sulle foto chiare.
+1. **Il gigante sulla foto** (la persona in foto sullo schermo del Mac: lo scheletro grande come tutto il telefono). Lo scheletro 3D
+   di ARKit prende la distanza dal LiDAR (lo schermo a mezzo metro) e suppone un adulto: in foto viene 10 volte più grande. Ora la
+   persona principale del CORPO si mette dove la vede lo **scheletro 2D di ARKit** (`detectedBody`, a ogni immagine, gratis: lo
+   calcola già ARKit): ogni giuntura sul suo punto, alla distanza del 3D con le sporgenze in scala; quelle che il 2D non vede
+   seguono il 3D portato sull'immagine (similitudine; se il 3D non combacia, «piatto» intorno al bacino); poi la persona si porta
+   lungo i raggi alla distanza in cui è grande come un adulto (`Scheletro2DX.normalizza`). Prove: 2452 px → 0 px sulla foto; persona
+   vera 101 px (il solo 3D) → 0 px a ogni immagine, senza aspettare Vision. Filtro One Euro sullo schermo (tremolio 2,5 → 1,1 punti,
+   a 400 punti al secondo 2,9 punti di ritardo). Le gambe fuori dall'inquadratura si nascondono dal 2D a ogni immagine.
+2. **Senza il 3D (mezzo busto, seduti) ma col 2D:** la persona principale la dà il 2D a ogni immagine (prima Vision, 7,5 al secondo).
+   Vision la riconosce e non la disegna due volte.
+3. **La sola testa** (primo piano, foto tessera, un volto in TV): senza le spalle, la testa sugli occhi (l'alto dal naso, la faccia
+   sempre verso la fotocamera), il corpo e le mani nascosti, i nomi della testa, «TESTA AGGANCIATA». Prova: occhi esatti (0,14 px).
+4. **Le persone di Vision 15 volte al secondo anche nel CORPO** (una immagine sì e una no: la dispari; le mani sulla pari), come
+   già col SELFIE. Prima 7,5.
+5. **Il velo sotto ogni persona** (il signore: «Velo sotto ogni persona»): la pelle del modello, scura dentro e chiara ai
+   bordi, prima dei raggi X, per corpo, testa e mani di tutte le persone; col cursore Volto (60% di base) come il viso del SELFIE.
+   Col SELFIE la testa principale tiene il velo del viso vero. Come il mockup (`veloC`, già lì).
+- **Non toccato:** la mano del selfie dietro la testa disegnata sul viso (45–46 s del video): Vision mette i punti della mano sul
+  viso quando la mano è dietro la testa e se ne vede il dorso; senza misure non ho una correzione sicura.
+- **Numero di build:** 15.0 (31) (il signore: «15.0 (31)»), iPhone, Watch e complicazione.
+- Prove: `tools/xray/prova_mani.py` 53/53 (nuova sezione 10). Mockup: niente da cambiare (il velo c'è già; il resto è l'aggancio
+  alla fotocamera, che il mockup col soggetto d'esempio non ha). Orologio: niente fotocamera.

@@ -15,6 +15,8 @@
 7. 15.0 (30): la fluidità: i corpi da Vision (TracciaX: One Euro + previsione 100 ms + molla 35) e la mano del SELFIE (molla 80,
    previsione 80 ms) scattano meno di prima senza perdere precisione oltre la tolleranza scritta; la taratura col telefono che gira.
 8. 15.0 (30): una giuntura che Vision perde per un'analisi resta (0,3 s; le gambe del CORPO 0,5 s): niente lampeggi.
+10. 15.0 (31), 17 dic: il CORPO dallo scheletro 2D di ARKit (la persona in foto non viene più gigante), la similitudine dal 3D
+    al 2D, il filtro sullo schermo, la sola testa.
 9. 15.0 (30): la grafica sopra la figura: il busto dal centro delle anche a quello delle spalle (le spalle del modello su quelle vere),
    braccia e gambe sui raggi dei punti visti e lunghe come il modello (SollevaX: anche puntate verso il telefono), senza salti
    avanti-indietro, la testa attaccata al collo del busto, sugli occhi veri e grande come il corpo.
@@ -692,6 +694,113 @@ for k in range(100):
     peggio_sv = max(peggio_sv, abs(np.linalg.norm(Mv[:3, 0]) / kk - 1))
 prova(peggio_g < 1e-6 and peggio_o2 < 1e-6, f'la testa attaccata al collo del busto ({peggio_g * 1000:.4f} mm) e sugli occhi veri ({peggio_o2 * 1000:.4f} mm)')
 prova(peggio_sn < 1e-6 and peggio_sv > .2, f'la testa grande come la persona: fuori misura fino al {peggio_sv * 100:.0f}% (prima, dal collo di Vision) → {peggio_sn * 100:.4f}% (30)')
+
+print('\n== 10. 15.0 (31), 17 dic: il CORPO dallo scheletro 2D di ARKit (niente gigante sulle foto), la sola testa, il filtro sullo schermo ==')
+def simile2d(da, a):                                                    # Scheletro2DX.simile
+    da, a = np.array(da), np.array(a); cDa, cA = da.mean(0), a.mean(0); S, D = da - cDa, a - cA
+    re = (S * D).sum(); im = (S[:, 0] * D[:, 1] - S[:, 1] * D[:, 0]).sum(); den = (S * S).sum()
+    return None if den <= 1 else (cDa, cA, np.array([re / den, im / den]))
+def applica2d(t, p):
+    cDa, cA, k = t; s_ = p - cDa; return cA + np.array([k[0] * s_[0] - k[1] * s_[1], k[1] * s_[0] + k[0] * s_[1]])
+def normalizza2d(P, C, busto):                                          # Scheletro2DX.normalizza
+    k = np.linalg.norm((P['anca_sx'] + P['anca_dx']) / 2 - (P['spalla_sx'] + P['spalla_dx']) / 2) / busto
+    if .85 <= k <= 1.2: return P
+    f = min(1.2, max(.85, k)) / k; return {n: C + (v - C) * f for n, v in P.items()}
+def sui_punti_2d(J3, visti):                                            # suiPunti2D (senza il filtro): J3 il 3D di ARKit, visti il 2D (px)
+    pr = {k: proietta(v) for k, v in J3.items()}
+    ks = [k for k in visti if k in pr]; sim = simile2d([pr[k] for k in ks], [visti[k] for k in ks])
+    rad = (J3['anca_sx'] + J3['anca_dx']) / 2; z0 = -rad[2]
+    if not (.8 <= np.linalg.norm(sim[2]) <= 1.25):                       # il 3D non combacia (la foto): proiezione «piatta» intorno al bacino
+        q0 = proietta(rad)
+        pr = {k: q0 + np.array([F * (v - rad)[0] / z0, -F * (v - rad)[1] / z0]) for k, v in J3.items()}
+        sim = simile2d([pr[k] for k in ks], [visti[k] for k in ks])
+    sc = np.linalg.norm(sim[2]); out = {}
+    for k, v in J3.items():                                             # la profondità: le differenze in scala con la misura vera
+        s2 = visti[k] if k in visti else applica2d(sim, pr[k]); out[k] = nel_mondo(s2, z0 + (-v[2] - z0) * sc)
+    return out
+rA10 = (G['anca_sx'] + G['anca_dx']) / 2; rS10 = (G['spalla_sx'] + G['spalla_dx']) / 2; L10 = np.linalg.norm(rS10 - rA10)
+# 1) una persona in foto nello schermo del Mac a 55 cm: è alta 16 cm; ARKit mette lo scheletro di un adulto (1,71 m) alla distanza
+#    del LiDAR (lo schermo): il 3D da solo viene gigante
+peggio_v = peggio_n = peggio_f = ang10 = 0.0; sB_n = []
+for k in range(80):
+    R = rot([0, 1, 0], rng.uniform(-.4, .4)); kk = rng.uniform(.09, .11)               # la persona in foto: un decimo di un adulto
+    T = np.array([rng.uniform(-.05, .05), rng.uniform(-.06, .03), -rng.uniform(.45, .65)])
+    vera = figura(kk, R, T)                                             # dove sta davvero (16 cm, a mezzo metro)
+    visti = {n: proietta(v) for n, v in vera.items() if n not in ('caviglia_sx', 'caviglia_dx')}   # i piedi fuori dall'inquadratura
+    radice = (vera['anca_sx'] + vera['anca_dx']) / 2
+    J3 = {n: radice + (v - radice) / kk for n, v in vera.items()}       # ARKit: la stessa posa, grande come un adulto, sulla radice
+    old = max(np.linalg.norm(proietta(J3[n]) - proietta(vera[n])) for n in vera)
+    D = normalizza2d(sui_punti_2d(J3, visti), np.zeros(3), L10)
+    new = max(np.linalg.norm(proietta(D[n]) - proietta(vera[n])) for n in visti)
+    piedi = max(np.linalg.norm(proietta(D[n]) - proietta(vera[n])) for n in vera if n not in visti) * 390 / LARGO   # in punti di schermo
+    peggio_v, peggio_n, peggio_f = max(peggio_v, old), max(peggio_n, new), max(peggio_f, piedi)
+    asse = lambda Q: ((Q['spalla_sx'] + Q['spalla_dx']) / 2 - (Q['anca_sx'] + Q['anca_dx']) / 2)
+    a1, a2 = asse(D), asse(vera); ang10 = max(ang10, np.degrees(np.arccos(np.clip(a1 @ a2 / np.linalg.norm(a1) / np.linalg.norm(a2), -1, 1))))
+    sB_n.append(np.linalg.norm((D['anca_sx'] + D['anca_dx']) / 2 - (D['spalla_sx'] + D['spalla_dx']) / 2) / L10)
+prova(peggio_n < .5 and peggio_f < 3 and peggio_v > 500 and .85 - 1e-6 <= min(sB_n) and max(sB_n) <= 1.2 + 1e-6 and ang10 < 8,
+      f'persona in foto sullo schermo del Mac: lo scheletro lontano dalla figura fino a {peggio_v:.0f} px (prima, il gigante del video) → {peggio_n:.2f} px (31); i piedi fuori inquadratura entro {peggio_f:.1f} punti di schermo; grande come un adulto ({min(sB_n):.2f}–{max(sB_n):.2f}), il busto inclinato come quello vero (entro {ang10:.1f}°)')
+# 2) una persona vera a 2–4 m: ARKit 3D sbaglia di poco (misura +8%, qualche centimetro); il 2D è dove la vede la fotocamera
+peggio_v = peggio_n = peggio_p = peggio_p3 = 0.0
+for k in range(80):
+    R = rot([0, 1, 0], rng.uniform(-.6, .6)); kk = rng.uniform(.92, 1.08)
+    T = np.array([rng.uniform(-.4, .4), rng.uniform(-.5, .1), -rng.uniform(2, 4)])
+    vera = figura(kk, R, T); visti = {n: proietta(v) for n, v in vera.items()}
+    radice = (vera['anca_sx'] + vera['anca_dx']) / 2
+    J3 = {n: radice + (v - radice) * 1.08 + rng.normal(0, .03, 3) for n, v in vera.items()}
+    old = max(np.linalg.norm(proietta(J3[n]) - visti[n]) for n in vera)
+    D = normalizza2d(sui_punti_2d(J3, visti), np.zeros(3), L10)
+    new = max(np.linalg.norm(proietta(D[n]) - visti[n]) for n in vera)
+    peggio_v, peggio_n = max(peggio_v, old), max(peggio_n, new)
+    senza = {n: q for n, q in visti.items() if not n.startswith('caviglia')}      # i piedi fuori dall'inquadratura
+    D2 = normalizza2d(sui_punti_2d(J3, senza), np.zeros(3), L10)
+    ped = max(np.linalg.norm(proietta(D2[n]) - visti[n]) for n in ('caviglia_sx', 'caviglia_dx')) * 390 / LARGO
+    vs = max(np.linalg.norm(proietta(J3[n]) - visti[n]) for n in ('caviglia_sx', 'caviglia_dx')) * 390 / LARGO
+    peggio_p = max(peggio_p, ped); peggio_p3 = max(peggio_p3, vs)
+prova(peggio_n < .5 and peggio_v > 25, f'persona vera: le giunture lontane da dove le vede la fotocamera fino a {peggio_v:.0f} px (solo 3D) → {peggio_n:.2f} px (31, a ogni immagine, senza aspettare Vision)')
+prova(peggio_p <= peggio_p3, f'persona vera coi piedi fuori inquadratura: seguono il 3D portato sull\'immagine (scarto {peggio_p:.1f} punti; il 3D da solo {peggio_p3:.1f})')
+# 3) la similitudine dal 3D al 2D si ritrova esatta (misura, rotazione, spostamento)
+ang, sc, sp = .3, .37, np.array([120.0, -80.0]); Rm = np.array([[np.cos(ang), -np.sin(ang)], [np.sin(ang), np.cos(ang)]])
+pts = [rng.uniform(0, 1000, 2) for _ in range(9)]; dst = [sc * Rm @ p_ + sp for p_ in pts]
+t_ = simile2d(pts, dst); err = max(np.linalg.norm(applica2d(t_, p_) - q_) for p_, q_ in zip(pts, dst))
+prova(err < 1e-6, f'la similitudine dal 3D al 2D: ritrovata esatta (scarto {err:.1e} px)')
+# 4) il filtro sullo schermo (One Euro, 30 immagini al secondo): fermo toglie il tremolio, in movimento quasi niente ritardo
+def euro2d(f, p_, dt):
+    if f is None: return (p_.copy(), np.zeros(2))
+    al = lambda c: 1 / (1 + 1 / (2 * np.pi * c * dt)); dx = f[1] + ((p_ - f[0]) / dt - f[1]) * al(1)
+    return (f[0] + (p_ - f[0]) * al(1.5 + .04 * np.linalg.norm(dx)), dx)
+r10 = np.random.default_rng(1712); dt = 1 / 30
+f_ = None; err_f = []; err_r = []
+for i in range(300):                                                    # fermo, tremolio di 2 punti
+    vero = np.array([200.0, 400.0]); misura_ = vero + r10.normal(0, 2, 2); f_ = euro2d(f_, misura_, dt)
+    if i > 30: err_f.append(np.linalg.norm(f_[0] - vero)); err_r.append(np.linalg.norm(misura_ - vero))
+f_ = None; rit = []
+for i in range(300):                                                    # in movimento a 400 punti al secondo
+    vero = np.array([200.0 + 400 * dt * i, 400.0]); f_ = euro2d(f_, vero + r10.normal(0, 2, 2), dt)
+    if i > 30: rit.append(abs(f_[0][0] - vero[0]))
+prova(np.mean(err_f) < .55 * np.mean(err_r) and np.mean(rit) < 6,
+      f'il filtro sullo schermo: fermo il tremolio {np.mean(err_r):.1f} → {np.mean(err_f):.1f} punti; a 400 punti al secondo indietro di {np.mean(rit):.1f} punti')
+# 5) la sola testa (primo piano, foto tessera): gli occhi del modello sugli occhi veri, la faccia verso la fotocamera, anche coi lati scambiati
+peggio_o = 0.0; verso_ok = True
+for k in range(100):
+    kk = rng.uniform(.9, 1.1); R = rot([0, 1, 0], rng.uniform(-.25, .25)) @ rot([0, 0, 1], rng.uniform(-.3, .3))
+    T = np.array([rng.uniform(-.3, .3), rng.uniform(-.3, .3), -rng.uniform(.6, 3)])
+    eS = R @ (oS * kk) + T; eD = R @ (oD * kk) + T; naso = R @ (np.array([0, -.07, .09]) * kk) + T
+    d_ = -((eS + eD) / 2)[2]                                            # piatti alla distanza degli occhi (come da Vision)
+    pS, pD, pN = (nel_mondo(proietta(x_), d_) for x_ in (eS, eD, naso))
+    for scambia in (False, True):
+        a_, b_ = (pD, pS) if scambia else (pS, pD)
+        m_ = (a_ + b_) / 2; verso = -m_ / np.linalg.norm(m_)
+        su = m_ - pN; su = su - verso * (su @ verso); su /= np.linalg.norm(su)
+        lat = a_ - b_
+        if np.cross(lat, su) @ verso < 0: lat = -lat
+        ln = lat / np.linalg.norm(lat); su = su - ln * (su @ ln); su /= np.linalg.norm(su)
+        oR = (oS + oD) / 2
+        rT = cornice(oR, oR + np.array([0, .1, 0]), oS - oD, verso=1); vT = cornice(m_, m_ + su * .1, lat, verso=1)
+        sT = min(1.3, max(.75, np.linalg.norm(a_ - b_) / np.linalg.norm(oS - oD)))
+        M_ = matrice(vT, sT) @ np.linalg.inv(matrice(rT))
+        for o_, e_ in ((oS, pS), (oD, pD)): peggio_o = max(peggio_o, np.linalg.norm(proietta(punto(M_, o_)) - proietta(e_)))
+        if (M_[:3, 2] @ verso) <= 0: verso_ok = False
+prova(peggio_o < 1.0 and verso_ok, f'la sola testa: gli occhi del modello sugli occhi veri (scarto {peggio_o:.2f} px), la faccia sempre verso la fotocamera, anche coi lati di Vision scambiati')
 
 n = sum(esiti)
 print(f'\n{n}/{len(esiti)} prove passate')
