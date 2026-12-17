@@ -4601,3 +4601,9 @@ volte al secondo; il gigante sulla foto; i raggi X quasi invisibili sulle foto c
 - **Numero di build:** 15.0 (31) (il signore: «15.0 (31)»), iPhone, Watch e complicazione.
 - Prove: `tools/xray/prova_mani.py` 53/53 (nuova sezione 10). Mockup: niente da cambiare (il velo c'è già; il resto è l'aggancio
   alla fotocamera, che il mockup col soggetto d'esempio non ha). Orologio: niente fotocamera.
+- **Compila verde al primo colpo** (bcc4e78, run 49997755468, 15 minuti): 0 errori, 0 warning, 137 prove della voce, prove del
+  dialogo. Minuti GitHub: 0 (repository pubblico). Crediti API: 0. Da verificare sul telefono (vedi il test qui sotto).
+- **Il test** (dopo Pull + Archive + TestFlight della 15.0 (31)): 1) X-RAY sulla stessa pagina di foto del video: la persona col
+  cappotto giallo deve avere lo scheletro sopra di sé, grande come lei, niente gigante; 2) le foto tessera (solo testa): la testa ai
+  raggi X sul viso, niente corpo; 3) una persona vera a mezzo busto (dietro una scrivania): busto e braccia, gambe nascoste;
+  4) sulla pagina bianca le persone devono vedersi scure sotto i raggi X (cursore Volto in REALTÀ per regolare).
