@@ -995,7 +995,9 @@ nonisolated enum ComandoOcchi: Equatable, Sendable {
     /// MARK X · AEREO (mockup build 32): `p` è AEREO, AEREO_DA, AEREO_DOVE, AEREO_QUOTA, AEREO_COMP, AEREO_ALTRO o AEREO_OFF;
     /// `frase` è la domanda detta (va in cima al foglio del volo).
     case aereo(String, frase: String)
-    /// 15.0 (23) · X-RAY (mockup approvato il 15 dic): "SELFIE" («Jarvis, X-ray»), "CORPO" («X-ray del corpo»), "OFF" («spegni i raggi X»).
+    /// 15.0 (23) · X-RAY (mockup approvato il 15 dic): "CORPO" («Jarvis, X-ray», «X-ray del corpo»: 15.0 (30), il signore: «la prima
+    /// fotocamera in uso deve essere quella posteriore, sia come comando fisico che vocale»), "SELFIE" («X-ray selfie», «guardami ai
+    /// raggi X»), "OFF" («spegni i raggi X»).
     case raggiX(String)
 
     /// Un aereo è agganciato negli Occhi aperti: allora valgono anche le domande corte («dove va?», «a che quota è?»).
@@ -1021,7 +1023,7 @@ nonisolated enum ComandoOcchi: Equatable, Sendable {
         case .ologramma(false): return "Ologramma disattivato, Sir."
         case .aggancia: return "Bersaglio agganciato, Sir."
         case .aereo("AEREO", _): return "Cerco l'aereo, Sir."
-        case .raggiX("CORPO"): return "Il corpo ai raggi X, Sir."
+        case .raggiX("SELFIE"): return "Raggi X sul selfie, Sir."
         case .raggiX("OFF"): return "Raggi X spenti, Sir."
         case .raggiX: return "Raggi X, Sir."
         case .cerca, .studio, .social, .aereo: return nil
@@ -1078,7 +1080,8 @@ nonisolated enum ComandoOcchi: Equatable, Sendable {
         let resto = f.split(separator: " ").map(String.init)
         guard resto.allSatisfy({ ordini.contains($0) }) else { return nil }
         if resto.contains(where: { ["spegni", "togli", "basta", "chiudi", "disattiva", "ferma", "stop", "off"].contains($0) }) { return "OFF" }
-        return resto.contains("corpo") || resto.contains("intero") ? "CORPO" : "SELFIE"
+        // 15.0 (30): di base il CORPO (la fotocamera dietro); il SELFIE solo se chiesto (selfie, viso, faccia, testa, guardami)
+        return resto.contains(where: { ["selfie", "viso", "faccia", "testa", "guardami"].contains($0) }) ? "SELFIE" : "CORPO"
     }
 
     /// 16 dic (il signore: «gli ho detto… apri raggi X, e m'ha aperto Studio»): una frase lunga che FINISCE con l'ordine dei raggi X

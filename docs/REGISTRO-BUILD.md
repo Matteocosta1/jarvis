@@ -4549,3 +4549,26 @@ Nessuna riga nuova in jarvis_fotogrammi (la 30 non è ancora provata). Riletto d
 - **Resta 15.0 (30)** (il signore: «Resta 15.0 (30)»: la 30 non era ancora caricata). **Compila verde al primo colpo** (40f130f,
   run 49929051664): zero errori, zero warning, 132 prove della voce, prove del dialogo. Minuti GitHub: 0. Crediti API: 0. La 30 da
   installare è questa (contiene tutto quello sopra).
+
+## 17 dic 2026 · ancora la 30: X-RAY dal CORPO e la grafica sopra la figura (il signore, 00:43: «correggere nel migliore dei modi l'aggancio del corpo intero con fotocamera posteriore… ottimizzare la fotocamera frontale… clicco x ray e la prima fotocamera in uso deve essere quella posteriore, sia come comando fisico che vocale… la grafica va esattamente sopra la figura umana, come un livello sopra perfettamente allineato»)
+1. **X-RAY parte dal CORPO** (fotocamera dietro), dall'icona e a voce: «Jarvis, X-ray», «raggi X», «fammi vedere i raggi X» →
+   CORPO («Raggi X, Sir.»); il SELFIE solo se chiesto: «X-ray selfie», «raggi X sul viso/della faccia/della testa», «guardami ai
+   raggi X» («Raggi X sul selfie, Sir.»). Poi il tasto del pannello (o «guardami») passa al SELFIE. Anche lo strumento `raggi_x`
+   del cervello (Regia.swift, nell'app): il CORPO è quello di base (+~30 token nella descrizione dello strumento). Mockup uguale.
+2. **Il busto sui punti giusti.** Il collo di Vision è il centro delle spalle, quello del modello 6,5 cm più su; ARKit ha il suo.
+   Il busto andava dal bacino al «collo»: si accorciava dell'11% e le spalle del modello cadevano fino a 7 cm sotto quelle vere.
+   Ora va dal centro delle anche al centro delle spalle (gli stessi punti per tutti): spalle e anche esattamente sopra (prova: 70 → 0 mm).
+   Nel CORPO, nelle altre persone e nella persona tenuta da Vision; la distanza delle persone di Vision si misura sugli stessi punti
+   (prima il 13% più lontana).
+3. **Braccia, gambe e occhi sui loro raggi (`SollevaX`).** Ogni giuntura resta esattamente dov'è sullo schermo e va avanti o
+   indietro finché l'osso è lungo come il modello: un braccio o una gamba puntati verso il telefono non escono più oltre la mano o il
+   piede (persone in TV, foto, altre persone, corpo intero del SELFIE: 39–88 px → 0 px). Delle due posizioni possibili si resta su
+   quella dell'immagine prima; nel CORPO si passa all'altra solo se ARKit la indica chiaramente (oltre 4 cm) per 0,1 s di fila
+   (ARKit che trema a metà: 221 salti in 7 s → 0).
+4. **La testa attaccata al collo del busto** disegnato, sugli occhi veri e grande come il corpo (prima, dal collo di Vision, fino al
+   31% più grande).
+5. Nel CORPO la persona principale si riconosce dal centro delle spalle (dov'è il collo di Vision), non dal collo di ARKit.
+- **Non fatto:** le persone di Vision nel CORPO 30 volte al secondo invece di 15: senza misure sul telefono non so se scalda o
+  rallenta ARKit; si decide con le righe `-persone` della prossima prova.
+- Prove: `tools/xray/prova_mani.py` 47/47 (nuova sezione 9); mockup `tools/prova_mockup.py` 156/156 (le prove X-RAY ora partono dal
+  CORPO); ProvaVoce aggiornata (X-ray → CORPO, X-ray selfie → SELFIE).

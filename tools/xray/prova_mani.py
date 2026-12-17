@@ -14,7 +14,10 @@
    ARKit, destra e sinistra scelte bene, le gambe nascoste quando non si vedono.
 7. 15.0 (30): la fluidità: i corpi da Vision (TracciaX: One Euro + previsione 100 ms + molla 35) e la mano del SELFIE (molla 80,
    previsione 80 ms) scattano meno di prima senza perdere precisione oltre la tolleranza scritta; la taratura col telefono che gira.
-8. 15.0 (31): una giuntura che Vision perde per un'analisi resta (0,3 s; le gambe del CORPO 0,5 s): niente lampeggi.
+8. 15.0 (30): una giuntura che Vision perde per un'analisi resta (0,3 s; le gambe del CORPO 0,5 s): niente lampeggi.
+9. 15.0 (30): la grafica sopra la figura: il busto dal centro delle anche a quello delle spalle (le spalle del modello su quelle vere),
+   braccia e gambe sui raggi dei punti visti e lunghe come il modello (SollevaX: anche puntate verso il telefono), senza salti
+   avanti-indietro, la testa attaccata al collo del busto, sugli occhi veri e grande come il corpo.
 Uso: python3 tools/xray/prova_mani.py (legge Untitled Project/xray-corpo.bin). Esce con 1 se una prova non passa."""
 import zlib, json, struct, sys, os, numpy as np
 
@@ -256,21 +259,23 @@ def persona_vista(R, T, dimezzata=False):
 
 
 def posa_altra(P, camera, selfie):
-    """come posaAltra nell'app: torna (busto, segmenti, scambia, dietro)"""
-    col, sS, sD = P['collo'], P['spalla_sx'], P['spalla_dx']
+    """come posaAltra nell'app (15.0 (30): il busto dal centro delle anche a quello delle spalle): torna (busto, segmenti, scambia, dietro)"""
+    sS, sD = P['spalla_sx'], P['spalla_dx']; col = (sS + sD) / 2
+    rAn, rSp = (r('anca_sx') + r('anca_dx')) / 2, (r('spalla_sx') + r('spalla_dx')) / 2; busto31_r = np.linalg.norm(rSp - rAn)
     rLat = (r('anca_sx') - r('anca_dx')) + (r('spalla_sx') - r('spalla_dx'))
     sc_sp = np.linalg.norm(sS - sD) / spalle_r
-    if 'bacino' in P: bac = P['bacino']; visto = True
+    if 'anca_sx' in P and 'anca_dx' in P: bac = (P['anca_sx'] + P['anca_dx']) / 2; visto = True
+    elif 'bacino' in P: bac = P['bacino']; visto = True
     else:
         giu = np.cross(sS - sD, col - camera); giu /= np.linalg.norm(giu)
         if giu[1] > 0: giu = -giu
-        bac = col + giu * busto_r * min(1.3, max(.75, sc_sp)); visto = False
-    rB = cornice(r('bacino'), r('collo'), rLat, verso=1); vB = cornice(bac, col, None, camera - bac, verso=1)
+        bac = col + giu * busto31_r * min(1.3, max(.75, sc_sp)); visto = False
+    rB = cornice(rAn, rSp, rLat, verso=1); vB = cornice(bac, col, None, camera - bac, verso=1)
     lati = (sS - sD) @ vB[1]
     scambia = selfie and lati < -.04; dietro = (not selfie) and lati < -.04
     if dietro: vB = cornice(bac, col, None, bac - camera, verso=1)
     g = lambda k: P.get(k[:-3] + ('_dx' if k.endswith('_sx') else '_sx')) if scambia and k[-3:] in ('_sx', '_dx') else P.get(k)
-    sB = min(1.3, max(.75, np.linalg.norm(bac - col) / busto_r)) if visto else min(1.3, max(.75, sc_sp))
+    sB = min(1.3, max(.75, np.linalg.norm(bac - col) / busto31_r)) if visto else min(1.3, max(.75, sc_sp))
     busto = matrice(vB, sB) @ np.linalg.inv(matrice(rB))
     seg = {'busto': busto}
     padri = {'avambraccio_dx': 'braccio_dx', 'avambraccio_sx': 'braccio_sx', 'gamba_dx': 'coscia_dx', 'gamba_sx': 'coscia_sx'}
@@ -294,7 +299,8 @@ for titolo, R, T, dimezzata, selfie in [
     p2 = {k: proietta(v) for k, v in V.items()}
     # la distanza dalla misura (come l'app): la più piccola tra quella delle spalle e quella del busto
     d = F * spalle_r / np.linalg.norm(p2['spalla_sx'] - p2['spalla_dx'])
-    if 'bacino' in p2: d = min(d, F * busto_r / np.linalg.norm(p2['collo'] - p2['bacino']))
+    busto31_r = np.linalg.norm((r('spalla_sx') + r('spalla_dx')) / 2 - (r('anca_sx') + r('anca_dx')) / 2)   # 15.0 (30): come candidato()
+    if 'bacino' in p2: d = min(d, F * busto31_r / np.linalg.norm(p2['collo'] - p2['bacino']))
     P = {k: nel_mondo(v, d) for k, v in p2.items()}
     seg, scambia, dietro = posa_altra(P, np.zeros(3), selfie)
     # i punti del modello in posa (le giunture di ogni segmento) devono cadere sui punti di Vision
@@ -542,7 +548,7 @@ for velocita in [0.2, 0.5, 1.0, 2.0]:
     else:
         print(f'    a {velocita} rad/s: torna {prima_ok}/200 (prima) → {ora_ok}/200 (30)')
 
-print('\n== 8. 15.0 (31): niente lampeggi quando Vision perde un punto per un\'analisi ==')
+print('\n== 8. 15.0 (30): niente lampeggi quando Vision perde un punto per un\'analisi ==')
 # un ginocchio visto 2 analisi su 3 (al limite della fiducia 0,3), 15 analisi al secondo, lo schermo a 60 Hz
 r8 = np.random.default_rng(8)
 analisi = [(k / 15, r8.random() > 0.33) for k in range(1, 120)]
@@ -559,9 +565,133 @@ def cambi(tenuta):
         prima = ora
     return n
 prima_n, ora_n = cambi(0), cambi(0.3)
-prova(ora_n <= 2 and prima_n > 20, f'giuntura vista 2 analisi su 3: il pezzo appare e sparisce {prima_n} volte in 7 s (prima) → {ora_n} (31, tenuta 0,3 s)')
+prova(ora_n <= 2 and prima_n > 20, f'giuntura vista 2 analisi su 3: il pezzo appare e sparisce {prima_n} volte in 7 s (prima) → {ora_n} (30, tenuta 0,3 s)')
 prima_g, ora_g = cambi(0), cambi(0.5)
 prova(ora_g <= 2, f'le gambe nel CORPO (tenuta 0,5 s): {prima_g} → {ora_g} cambi in 7 s')
+
+print('\n== 9. 15.0 (30): la grafica sopra la figura (busto dalle spalle, braccia e gambe sui raggi, testa sul collo del busto) ==')
+OSSA31 = [('spalla_sx', 'gomito_sx'), ('gomito_sx', 'polso_sx'), ('spalla_dx', 'gomito_dx'), ('gomito_dx', 'polso_dx'),
+          ('anca_sx', 'ginocchio_sx'), ('ginocchio_sx', 'caviglia_sx'), ('anca_dx', 'ginocchio_dx'), ('ginocchio_dx', 'caviglia_dx')]
+CAMBIO_DOPO = 6
+def sr31(C, u, A, L, vicino, prima, davanti, contro):                  # SollevaX.sulRaggio: torna (t, contro)
+    w = A - C; b = u @ w; disc = b * b - (w @ w - L * L)
+    if disc <= 0: return b, 0
+    rr = np.sqrt(disc); t1, t2 = b - rr, b + rr
+    if t1 <= .05: return t2, 0
+    p1, p2 = C + u * t1, C + u * t2
+    if prima is None:
+        if vicino is not None: return (t1 if np.linalg.norm(p1 - vicino) <= np.linalg.norm(p2 - vicino) else t2), 0
+        return (t1 if davanti else t2), 0
+    tieni = t1 if np.linalg.norm(p1 - prima) <= np.linalg.norm(p2 - prima) else t2
+    altra = t2 if tieni == t1 else t1
+    if vicino is None: return tieni, 0
+    contro = contro + 1 if np.linalg.norm(C + u * altra - vicino) + .04 < np.linalg.norm(C + u * tieni - vicino) else 0
+    if contro < CAMBIO_DOPO: return tieni, contro
+    return altra, 0
+def solleva31(P, C, sB, vicino, prima, davanti, contro=None):          # SollevaX.solleva
+    Q = dict(P); contro = {} if contro is None else contro
+    for da, a in OSSA31:
+        if da not in Q or a not in P: continue
+        L = np.linalg.norm(G[a] - G[da]) * sB; v = P[a] - C; lu = np.linalg.norm(v); u = v / lu
+        t, contro[a] = sr31(C, u, Q[da], L, vicino.get(a), prima.get(a), davanti, contro.get(a, 0))
+        if t > .05: Q[a] = C + u * t
+    return Q
+def proietta_da(C, p):                                                  # la fotocamera in C, guarda verso −z
+    return proietta(p - C)
+rA = (G['anca_sx'] + G['anca_dx']) / 2; rS = (G['spalla_sx'] + G['spalla_dx']) / 2
+rLat31 = (G['anca_sx'] - G['anca_dx']) + (G['spalla_sx'] - G['spalla_dx'])
+NOMI31 = ['spalla_sx', 'spalla_dx', 'gomito_sx', 'gomito_dx', 'polso_sx', 'polso_dx', 'anca_sx', 'anca_dx', 'ginocchio_sx', 'ginocchio_dx', 'caviglia_sx', 'caviglia_dx']
+def figura(k, R, T, avambraccio=None, coscia=None):
+    """una persona vera: il modello grande k, girato e spostato; l'avambraccio destro (o la coscia) puntato dove si dice"""
+    J = {n: G[n].copy() for n in NOMI31}
+    if avambraccio is not None:
+        d = np.array(avambraccio, float); d /= np.linalg.norm(d)
+        J['polso_dx'] = J['gomito_dx'] + d * np.linalg.norm(G['polso_dx'] - G['gomito_dx'])
+    if coscia is not None:
+        d = np.array(coscia, float); d /= np.linalg.norm(d); Lc = np.linalg.norm(G['ginocchio_sx'] - G['anca_sx']); Lg = np.linalg.norm(G['caviglia_sx'] - G['ginocchio_sx'])
+        J['ginocchio_sx'] = J['anca_sx'] + d * Lc; J['caviglia_sx'] = J['ginocchio_sx'] + np.array([0, -1.0, 0]) * Lg
+    return {n: R @ (J[n] * k) + T for n in J}
+def busto31(P, nuovo):
+    """il busto: nuovo = dal centro delle anche al centro delle spalle (30); vecchio = dal bacino al «collo» di Vision (= tra le spalle)"""
+    an, sp = (P['anca_sx'] + P['anca_dx']) / 2, (P['spalla_sx'] + P['spalla_dx']) / 2
+    vLat = (P['anca_sx'] - P['anca_dx']) + (P['spalla_sx'] - P['spalla_dx'])
+    a0, b0 = (rA, rS) if nuovo else (G['bacino'], G['collo'])
+    rB = cornice(a0, b0, rLat31, verso=1); vB = cornice(an, sp, vLat, verso=1)
+    sB = min(1.3, max(.75, np.linalg.norm(sp - an) / np.linalg.norm(b0 - a0)))
+    return matrice(vB, sB) @ np.linalg.inv(matrice(rB)), sB, rB, vB
+# 1) il busto: le spalle del modello sulle spalle vere
+peggio_v = peggio_n = 0.0
+for k in range(100):
+    kk = rng.uniform(.85, 1.15); R = rot([0, 1, 0], rng.uniform(-.6, .6))
+    P = figura(kk, R, np.array([rng.uniform(-.5, .5), rng.uniform(-.4, .2), -rng.uniform(2, 4)]))
+    for nuovo in (False, True):
+        M, sB, _, _ = busto31(P, nuovo)
+        e = max(np.linalg.norm(punto(M, G[n]) - P[n]) for n in ('spalla_sx', 'spalla_dx', 'anca_sx', 'anca_dx'))
+        if nuovo: peggio_n = max(peggio_n, e)
+        else: peggio_v = max(peggio_v, e)
+prova(peggio_n < 1e-6 and peggio_v > .03, f'il busto: spalle e anche del modello lontane da quelle vere fino a {peggio_v * 1000:.0f} mm (prima) → {peggio_n * 1000:.4f} mm (30)')
+# 2) braccia e gambe puntate verso la fotocamera (una persona in TV, una foto, un'altra persona: Vision dà solo lo schermo)
+for titolo, kw in [('l\'avambraccio puntato verso il telefono', dict(avambraccio=[.1, -.25, 1])),
+                   ('l\'avambraccio alzato in avanti', dict(avambraccio=[0, .5, 1])),
+                   ('la coscia alzata verso il telefono (seduto, un passo)', dict(coscia=[0, -.3, 1]))]:
+    peggio_vecchio = peggio_nuovo = lung = 0.0
+    for k in range(60):
+        kk = rng.uniform(.9, 1.1); R = rot([0, 1, 0], rng.uniform(-.3, .3))
+        Pv = figura(kk, R, np.array([rng.uniform(-.4, .4), rng.uniform(-.3, .1), -rng.uniform(2, 3.5)]), **kw)
+        p2 = {n: proietta(v) for n, v in Pv.items()}
+        d = F * np.linalg.norm(rS - rA) / np.linalg.norm((p2['spalla_sx'] + p2['spalla_dx']) / 2 - (p2['anca_sx'] + p2['anca_dx']) / 2)
+        Pp = {n: nel_mondo(v, d) for n, v in p2.items()}                 # tutti alla stessa distanza (come arrivano da Vision)
+        M, sB, rB, vB = busto31(Pp, True)
+        for nuovo in (False, True):
+            Q = solleva31(Pp, np.zeros(3), sB, {}, {}, True) if nuovo else Pp
+            e = 0.0
+            for da, a in OSSA31:
+                cr = cornice(G[da], G[a], None, rB[3]); cv = cornice(Q[da], Q[a], None, vB[3])
+                s_ = min(1.3, max(.75, np.linalg.norm(Q[a] - Q[da]) / np.linalg.norm(G[a] - G[da])))
+                Mseg = matrice(cv, s_) @ np.linalg.inv(matrice(cr))
+                e = max(e, np.linalg.norm(proietta(punto(Mseg, G[a])) - p2[a]), np.linalg.norm(proietta(punto(Mseg, G[da])) - p2[da]))
+                if nuovo: lung = max(lung, abs(np.linalg.norm(Q[a] - Q[da]) / (np.linalg.norm(G[a] - G[da]) * sB) - 1))
+            if nuovo: peggio_nuovo = max(peggio_nuovo, e)
+            else: peggio_vecchio = max(peggio_vecchio, e)
+    prova(peggio_nuovo < 1.0 and peggio_vecchio > 15 and lung < .01,
+          f'{titolo}: la fine dell\'osso disegnato lontana dal punto vero fino a {peggio_vecchio:.0f} px (prima) → {peggio_nuovo:.2f} px (30), ossa lunghe come il modello (entro {lung * 100:.1f}%)')
+# 3) niente salti avanti-indietro: la distanza di ARKit che trema a metà tra le due posizioni possibili
+r9 = np.random.default_rng(31)
+C0 = np.zeros(3); A0 = np.array([.2, 0, -2.5]); L0 = .26; Bv = A0 + np.array([.05, -.25, .02])
+u0 = Bv / np.linalg.norm(Bv); w0 = A0 - C0; b0 = u0 @ w0; disc0 = b0 * b0 - (w0 @ w0 - L0 * L0)
+t1, t2 = b0 - np.sqrt(disc0), b0 + np.sqrt(disc0); meta = C0 + u0 * (t1 + t2) / 2
+salti_v = salti_n = 0; prima_v = prima_n = None; tn = None; cn = 0
+for j in range(420):                                                    # 7 s a 60 Hz, il tremolio di ARKit 2 cm (peggio del vero)
+    h = meta + u0 * r9.normal(0, .02)
+    tv, _ = sr31(C0, u0, A0, L0, h, None, True, 0)                     # solo ARKit, immagine per immagine
+    pn = None if tn is None else C0 + u0 * tn
+    tn, cn = sr31(C0, u0, A0, L0, h, pn, True, cn)
+    if prima_v is not None and abs(tv - prima_v) > .01: salti_v += 1
+    if prima_n is not None and abs(tn - prima_n) > .01: salti_n += 1
+    prima_v, prima_n = tv, tn
+prova(salti_n == 0 and salti_v > 20, f'la distanza di ARKit che trema a metà: il gomito salta avanti e indietro {salti_v} volte in 7 s (solo ARKit) → {salti_n} (30)')
+tt, cc, quando = t1, 0, None                                            # parte davanti, ARKit dice chiaro «dietro»
+for j in range(30):
+    tt, cc = sr31(C0, u0, A0, L0, C0 + u0 * t2, C0 + u0 * tt, True, cc)
+    if quando is None and abs(tt - t2) < 1e-9: quando = j + 1
+prova(quando == CAMBIO_DOPO, f'quando ARKit dice chiaro da che parte (oltre 4 cm), si passa lì dopo {quando} immagini ({(quando or 0) / 60 * 1000:.0f} ms)')
+# 4) la testa: attaccata al collo del busto, sugli occhi veri, grande come il corpo
+occhiR31 = (oS + oD) / 2
+peggio_g = peggio_o2 = peggio_sv = peggio_sn = 0.0
+for k in range(100):
+    kk = rng.uniform(.88, 1.12); R = rot([0, 1, 0], rng.uniform(-.5, .5))
+    T = np.array([rng.uniform(-.4, .4), rng.uniform(-.3, .2), -rng.uniform(1.5, 3.5)])
+    Pv = figura(kk, R, T); eS = R @ (oS * kk) + T; eD = R @ (oD * kk) + T
+    M, sB, _, _ = busto31(Pv, True)
+    colloB = punto(M, G['collo'])
+    Mt = testa_occhi(colloB, eS, eD)                                    # testaSugliOcchi(collo: colloBusto, …)
+    peggio_g = max(peggio_g, np.linalg.norm(punto(Mt, colloR) - colloB))
+    peggio_o2 = max(peggio_o2, np.linalg.norm(punto(Mt, occhiR31) - (eS + eD) / 2))
+    peggio_sn = max(peggio_sn, abs(np.linalg.norm(Mt[:3, 0]) / kk - 1))
+    Mv = testa_occhi((Pv['spalla_sx'] + Pv['spalla_dx']) / 2, eS, eD)   # prima: dal «collo» di Vision (tra le spalle)
+    peggio_sv = max(peggio_sv, abs(np.linalg.norm(Mv[:3, 0]) / kk - 1))
+prova(peggio_g < 1e-6 and peggio_o2 < 1e-6, f'la testa attaccata al collo del busto ({peggio_g * 1000:.4f} mm) e sugli occhi veri ({peggio_o2 * 1000:.4f} mm)')
+prova(peggio_sn < 1e-6 and peggio_sv > .2, f'la testa grande come la persona: fuori misura fino al {peggio_sv * 100:.0f}% (prima, dal collo di Vision) → {peggio_sn * 100:.4f}% (30)')
 
 n = sum(esiti)
 print(f'\n{n}/{len(esiti)} prove passate')

@@ -89,7 +89,7 @@ nonisolated struct ScelteRaggiX: Codable, Equatable, Sendable {
 
 /// Lo stato che gli Occhi vedono: il modo (SELFIE o CORPO), le righe sotto OCCHI · RAGGI X, il guasto.
 final class StatoRaggiX: ObservableObject {
-    @Published var modo: ModoRaggiX = .selfie
+    @Published var modo: ModoRaggiX = .corpo              // 15.0 (30): di base il CORPO (la fotocamera dietro)
     @Published private(set) var righe: [(chiave: String, testo: String)] = [("xr", "RAGGI X · CARICO L'ANATOMIA")]
     /// L'anatomia non si è caricata: gli Occhi lo dicono e spengono i raggi X (come il mockup).
     @Published var guasto = false
@@ -866,7 +866,7 @@ nonisolated struct TracciaX: Sendable {
     /// La prossima immagine parte dalla meta, senza scie (dopo un tratto senza persona).
     mutating func riparti() { molle = [:]; ultimo = 0 }
 
-    /// Un'analisi nuova: i punti nel mondo e l'ora della foto. 15.0 (31): una giuntura che manca resta 0,3 s (Vision a volte la perde
+    /// Un'analisi nuova: i punti nel mondo e l'ora della foto. 15.0 (30): una giuntura che manca resta 0,3 s (Vision a volte la perde
     /// per un'analisi sola: prima il braccio o la gamba saltava sul busto e tornava, un lampeggio); poi esce.
     mutating func aggiorna(_ punti: [String: SIMD3<Float>], quando t: TimeInterval) {
         var nuovi: [String: (x: SIMD3<Float>, dx: SIMD3<Float>, vista: TimeInterval)] = [:]
@@ -902,6 +902,91 @@ nonisolated struct TracciaX: Sendable {
             g[k] = m.posto
         }
         return g
+    }
+}
+
+/// 15.0 (30) · «la grafica esattamente sopra la figura umana, come un livello sopra perfettamente allineato» (il signore, 17 dic).
+/// Un punto visto sullo schermo sta su un raggio che parte dalla fotocamera: dove sia lungo il raggio (più vicino o più lontano) lo
+/// schermo non lo dice. Prima braccia e gambe stavano tutte alla stessa distanza (o a quella di ARKit) e, se l'osso così veniva
+/// troppo corto o troppo lungo, il segmento si allungava o si accorciava fino al limite (0,75–1,3) e oltre il limite usciva dal punto
+/// vero (un braccio che punta verso la fotocamera sporgeva oltre la mano). Ora ogni figlio (gomito, polso, ginocchio, caviglia, occhi)
+/// resta esattamente sul suo raggio, cioè dov'è sullo schermo, e va avanti o indietro finché l'osso è lungo come quello del modello:
+/// sullo schermo combacia, in 3D ha le proporzioni giuste. Delle due posizioni possibili si tiene quella dell'immagine prima (niente
+/// salti avanti e indietro); si passa all'altra solo se ARKit (la distanza vera, nel CORPO) la indica chiaramente per 0,1 s di fila;
+/// la prima volta, quella di ARKit, se no verso la fotocamera (o lontano, se la persona è di spalle).
+nonisolated enum SollevaX {
+    /// Le immagini di fila in cui ARKit deve indicare l'altra posizione (oltre 4 cm più vicina) prima di passarci: 0,1 s a 60 Hz.
+    static let cambioDopo = 6
+
+    static let ossa: [(da: String, a: String)] = [("spalla_sx", "gomito_sx"), ("gomito_sx", "polso_sx"), ("spalla_dx", "gomito_dx"),
+                                                  ("gomito_dx", "polso_dx"), ("anca_sx", "ginocchio_sx"), ("ginocchio_sx", "caviglia_sx"),
+                                                  ("anca_dx", "ginocchio_dx"), ("ginocchio_dx", "caviglia_dx")]
+
+    /// Quanto avanzare lungo il raggio C + u·t perché il punto stia a distanza L da A. Se il raggio passa più lontano di L (l'osso
+    /// visto è più lungo di quello del modello) il punto del raggio più vicino ad A. Delle due posizioni: quella più vicina
+    /// all'immagine prima (`prima`); se `vicino` (ARKit) indica l'altra, più vicina di oltre 4 cm, per `cambioDopo` immagini di fila
+    /// (`contro` le conta), l'altra. Senza l'immagine prima: quella di ARKit, se no verso la fotocamera (`davanti`) o lontano.
+    static func sulRaggio(C: SIMD3<Float>, u: SIMD3<Float>, A: SIMD3<Float>, L: Float, vicino: SIMD3<Float>?, prima: SIMD3<Float>?,
+                          davanti: Bool, contro: inout Int) -> Float {
+        let w = A - C, b = simd_dot(u, w)
+        let disc = b * b - (simd_dot(w, w) - L * L)
+        guard disc > 0 else { contro = 0; return b }
+        let r = disc.squareRoot()
+        let t1 = b - r, t2 = b + r
+        guard t1 > 0.05 else { contro = 0; return t2 }        // la prima sarebbe dietro la fotocamera
+        let p1 = C + u * t1, p2 = C + u * t2
+        guard let q = prima else {
+            contro = 0
+            if let h = vicino { return simd_distance(p1, h) <= simd_distance(p2, h) ? t1 : t2 }
+            return davanti ? t1 : t2
+        }
+        let tieni = simd_distance(p1, q) <= simd_distance(p2, q) ? t1 : t2
+        let altra = tieni == t1 ? t2 : t1
+        guard let h = vicino else { contro = 0; return tieni }
+        if simd_distance(C + u * altra, h) + 0.04 < simd_distance(C + u * tieni, h) { contro += 1 } else { contro = 0 }
+        guard contro >= cambioDopo else { return tieni }
+        contro = 0
+        return altra
+    }
+
+    /// Le giunture con braccia e gambe lunghe come il modello (`lunghezza`), ognuna nello stesso posto sullo schermo.
+    static func solleva(_ P: [String: SIMD3<Float>], camera C: SIMD3<Float>, lunghezza: (String, String) -> Float,
+                        vicino: [String: SIMD3<Float>], prima: [String: SIMD3<Float>], davanti: Bool,
+                        contro: inout [String: Int]) -> [String: SIMD3<Float>] {
+        var Q = P
+        for o in ossa {
+            guard let A = Q[o.da], let B = P[o.a] else { continue }
+            let L = lunghezza(o.da, o.a)
+            let v = B - C, lu = simd_length(v)
+            guard L > 0.01, lu > 0.0001 else { continue }
+            let u = v / lu
+            var n = contro[o.a] ?? 0
+            let t = sulRaggio(C: C, u: u, A: A, L: L, vicino: vicino[o.a], prima: prima[o.a], davanti: davanti, contro: &n)
+            contro[o.a] = n
+            if t > 0.05 { Q[o.a] = C + u * t }
+        }
+        return Q
+    }
+
+    /// Gli occhi: il loro centro a distanza L da A (il collo del busto), ognuno sul suo raggio (si avvicinano o allontanano insieme).
+    static func occhi(_ P: inout [String: SIMD3<Float>], camera C: SIMD3<Float>, da A: SIMD3<Float>, L: Float,
+                      vicino: SIMD3<Float>?, prima: SIMD3<Float>?, davanti: Bool, contro: inout [String: Int]) {
+        guard let eS = P["occhio_sx"], let eD = P["occhio_dx"] else { return }
+        let m = (eS + eD) / 2, lu = simd_length(m - C)
+        guard L > 0.01, lu > 0.0001 else { return }
+        var n = contro["occhi"] ?? 0
+        let t = sulRaggio(C: C, u: (m - C) / lu, A: A, L: L, vicino: vicino, prima: prima, davanti: davanti, contro: &n)
+        contro["occhi"] = n
+        guard t > 0.05 else { return }
+        let k = t / lu
+        P["occhio_sx"] = C + (eS - C) * k
+        P["occhio_dx"] = C + (eD - C) * k
+    }
+
+    /// Il centro di due punti, se ci sono tutti e due.
+    static func centro(_ P: [String: SIMD3<Float>], _ a: String, _ b: String) -> SIMD3<Float>? {
+        guard let x = P[a], let y = P[b] else { return nil }
+        return (x + y) / 2
     }
 }
 
@@ -1032,7 +1117,7 @@ final class ManoRaggiX {
         let dt = Float(max(0.004, t - vista))
         func alfa(_ taglio: Float) -> Float { 1 / (1 + 1 / (2 * Float.pi * taglio * dt)) }
         var nuovo: [String: (x: SIMD3<Float>, dx: SIMD3<Float>)] = [:]
-        // 15.0 (31): una giuntura che manca in un'analisi resta 0,3 s (prima il dito saltava sul padre e tornava: un lampeggio)
+        // 15.0 (30): una giuntura che manca in un'analisi resta 0,3 s (prima il dito saltava sul padre e tornava: un lampeggio)
         for (k, f) in filtro where L[k] == nil { if let v = vistoA[k], t - v < 0.3 { nuovo[k] = f } }
         for (k, x) in L {
             vistoA[k] = t
@@ -1067,7 +1152,7 @@ final class ManoRaggiX {
     /// Prima la mano scattava a ogni analisi (prova_mani.py, sezione 7: scatti 3,5 volte meno, con 7 mm in più di ritardo a 1 m/s).
     /// Dopo 0,2 s senza disegno si riparte dalla meta.
     private var molle: [String: MollaX] = [:]
-    private var vistoA: [String: TimeInterval] = [:]          // 15.0 (31): quando Vision ha visto ogni giuntura l'ultima volta
+    private var vistoA: [String: TimeInterval] = [:]          // 15.0 (30): quando Vision ha visto ogni giuntura l'ultima volta
     private var ultimoDisegno: TimeInterval = 0
     private var disegnatoA: TimeInterval = -1
     private var disegnati: [String: SIMD3<Float>] = [:]
@@ -1227,6 +1312,7 @@ final class PersonaRaggiX {
 final class AltraPersonaX {
     let persona: PersonaRaggiX
     var traccia = TracciaX()                                  // 15.0 (30): One Euro + molla (vedi TracciaX)
+    var sollevate: [String: SIMD3<Float>] = [:]               // 15.0 (30): l'immagine prima (SollevaX), per restare dalla stessa parte
     var bersagli: [String: SIMD3<Float>] = [:]
     var giunture: [String: SIMD3<Float>] = [:]
     var vista: TimeInterval = 0
@@ -1352,7 +1438,10 @@ final class RegistaRaggiX: NSObject, ARSessionDelegate {
     private var correzioniDisegnate: [String: MollaX] = [:]   // 15.0 (30): ogni correzione arriva con la molla (niente scatti a 15 Hz)
     private var ultimoCorpo: TimeInterval = 0
     private var giuntureCorrette: [String: SIMD3<Float>] = [:]
-    private var gambeViste: [String: TimeInterval] = [:]     // 15.0 (31): quando Vision ha visto per l'ultima volta ogni giuntura
+    private var sollevateCorpo: [String: SIMD3<Float>] = [:]   // 15.0 (30): le giunture disegnate dell'immagine prima (SollevaX)
+    private var controCorpo: [String: Int] = [:]               // 15.0 (30): da quante immagini ARKit indica l'altra posizione
+    private var sollevateSelfie: [String: SIMD3<Float>] = [:]  // 15.0 (30): lo stesso, col SELFIE (la persona intera)
+    private var gambeViste: [String: TimeInterval] = [:]     // 15.0 (30): quando Vision ha visto per l'ultima volta ogni giuntura
     private var ultimaVisione: TimeInterval = 0              // delle gambe, e l'ultima analisi della persona
     private lazy var principaleVision = AltraPersonaX(principale)
     private var principaleDaVision = false
@@ -1435,6 +1524,7 @@ final class RegistaRaggiX: NSObject, ARSessionDelegate {
         bustoSelfie = nil; scambiaParziale = false; maniViste = []; maniRelative = [:]; altreViste = 0
         taratura = 0; proiezioneSicura = false; proiezioniPrima = []; tarataUnaVolta = false; taratureFallite = 0
         correzioni = [:]; correzioniDisegnate = [:]; ultimoCorpo = 0; giuntureCorrette = [:]; gambeViste = [:]; ultimaVisione = 0; principaleDaVision = false
+        sollevateCorpo = [:]; sollevateSelfie = [:]; controCorpo = [:]
         principaleVision.vista = 0; principaleVision.bersagli = [:]; principaleVision.giunture = [:]
         principale.nascondi([])
         for mano in principale.mani { mano.vista = 0; mano.punti = [:]; mano.velocita = [:]; mano.ripartiDisegno() }
@@ -1813,6 +1903,7 @@ final class RegistaRaggiX: NSObject, ARSessionDelegate {
             corpoInteroSelfie = true
         } else {
             corpoInteroSelfie = false
+            sollevateSelfie = [:]
             principale.poniTutti(B)
             bracciaSelfie(B, t)                               // 16 dic: le braccia seguono la mano (o il braccio visto da Vision)
         }
@@ -1968,7 +2059,9 @@ final class RegistaRaggiX: NSObject, ARSessionDelegate {
         var rif: CGPoint?
         if m == .selfie, let faccia = scatto.faccia, visoVisto > 0, quando - visoVisto < 0.5 {
             let p = aSchermo(faccia, v, allora); rif = CGPoint(x: CGFloat(p.x), y: CGFloat(p.y))
-        } else if m == .corpo, corpoVisto > 0, quando - corpoVisto < 0.5, let c = scatto.corrette["collo"] {
+        } else if m == .corpo, corpoVisto > 0, quando - corpoVisto < 0.5,
+                  let c = SollevaX.centro(scatto.corrette, "spalla_sx", "spalla_dx") ?? scatto.corrette["collo"] {
+            // 15.0 (30): il centro delle spalle (il «collo» di Vision è lì; quello di ARKit qualche centimetro più su)
             let p = aSchermo(c, v, allora); rif = CGPoint(x: CGFloat(p.x), y: CGFloat(p.y))
         }
         var principaleI: Int?
@@ -2005,7 +2098,7 @@ final class RegistaRaggiX: NSObject, ARSessionDelegate {
                 if scelto == nil, let piuGrande = tutti.max(by: { $0.c.grandezza < $1.c.grandezza }) {
                     scelto = piuGrande
                     pv.vista = 0                              // 15.0 (30): un'altra persona: si riparte da lei, senza scivolare da quella di prima
-                }                                             // 15.0 (31): nessuna persona in questa analisi → resta quella di prima (0,6 s)
+                }                                             // 15.0 (30): nessuna persona in questa analisi → resta quella di prima (0,6 s)
                 if let s = scelto {
                     principaleI = s.i
                     assegna(s.c, a: pv, quando: quando, schermo: schermo, v: v, allora: allora)
@@ -2047,13 +2140,19 @@ final class RegistaRaggiX: NSObject, ARSessionDelegate {
         let lati = simd_dot(sS - sD, vB.x)
         if abs(lati) > 0.04 { scambiaSelfie = lati < 0 }
         let scambia = scambiaSelfie
-        func g(_ k: String) -> SIMD3<Float>? {
-            guard scambia else { return seguiti[k] }
-            if k.hasSuffix("_sx") { return seguiti[String(k.dropLast(3)) + "_dx"] }
-            if k.hasSuffix("_dx") { return seguiti[String(k.dropLast(3)) + "_sx"] }
-            return seguiti[k]
-        }
         let sB = min(1.3, max(0.75, simd_distance(bac, Pc) / max(0.001, simd_distance(r("bacino"), r("collo")))))
+        // 15.0 (30): braccia e gambe lunghe come il modello, ognuna esattamente dov'è sullo schermo (SollevaX); prima stavano tutte
+        // alla distanza del viso e, puntate verso il telefono, uscivano oltre la mano vera
+        var nessuno: [String: Int] = [:]                      // senza ARKit non si conta niente (si resta dalla parte di prima)
+        let sollevate = SollevaX.solleva(seguiti, camera: camera, lunghezza: { simd_distance(r($0), r($1)) * sB }, vicino: [:],
+                                         prima: sollevateSelfie, davanti: true, contro: &nessuno)
+        sollevateSelfie = sollevate
+        func g(_ k: String) -> SIMD3<Float>? {
+            guard scambia else { return sollevate[k] }
+            if k.hasSuffix("_sx") { return sollevate[String(k.dropLast(3)) + "_dx"] }
+            if k.hasSuffix("_dx") { return sollevate[String(k.dropLast(3)) + "_sx"] }
+            return sollevate[k]
+        }
         let busto = vB.matrice(scala: sB) * rB.matrice(scala: 1).inverse
         principale.poni(iBusto, busto)
         for (nome, a, z) in Self.arti {
@@ -2221,7 +2320,10 @@ final class RegistaRaggiX: NSObject, ARSessionDelegate {
     private func candidato(_ p: [String: SIMD2<Float>], fx: Float, lato: SIMD2<Float>, schermo: (SIMD2<Float>) -> CGPoint) -> CandidatoX? {
         guard let cm = corpoM, let G = cm.intest.giunture, let sS = p["spalla_sx"], let sD = p["spalla_dx"] else { return nil }
         func r(_ k: String) -> SIMD3<Float> { riposoGiuntura(k, G) }
-        let busto = simd_distance(r("collo"), r("bacino")), spalle = simd_distance(r("spalla_sx"), r("spalla_dx"))
+        // 15.0 (30): il collo e il bacino di Vision sono il centro delle spalle e quello delle anche: il busto del modello si misura
+        // tra gli stessi punti (prima dal suo collo, 6,5 cm più su: la distanza veniva il 13% più lunga)
+        let busto = simd_distance((r("spalla_sx") + r("spalla_dx")) / 2, (r("anca_sx") + r("anca_dx")) / 2)
+        let spalle = simd_distance(r("spalla_sx"), r("spalla_dx"))
         let collo2 = p["collo"] ?? (sS + sD) / 2
         let pxS = simd_length((sS - sD) * lato)
         var d = pxS > 6 ? fx * spalle / pxS : Float.greatestFiniteMagnitude
@@ -2239,7 +2341,7 @@ final class RegistaRaggiX: NSObject, ARSessionDelegate {
         var punti3: [String: SIMD3<Float>] = [:]
         for (k, q) in c.punti { if let w = nelMondo(schermo(q), distanza: c.distanza, v, allora) { punti3[k] = w } }
         if punti3["collo"] == nil, let s1 = punti3["spalla_sx"], let s2 = punti3["spalla_dx"] { punti3["collo"] = (s1 + s2) / 2 }
-        if a.vista == 0 || quando - a.vista >= 0.6 { a.giunture = [:]; a.scambia = false; a.dietro = false; a.traccia.azzera() }   // nuova: niente scie
+        if a.vista == 0 || quando - a.vista >= 0.6 { a.giunture = [:]; a.scambia = false; a.dietro = false; a.traccia.azzera(); a.sollevate = [:] }   // nuova: niente scie
         a.traccia.aggiorna(punti3, quando: quando)
         a.bersagli = punti3
         a.vista = quando
@@ -2292,7 +2394,10 @@ final class RegistaRaggiX: NSObject, ARSessionDelegate {
     private func seguiPrincipaleVision(_ t: TimeInterval, _ v: ARSCNView) -> Bool {
         let a = principaleVision
         guard a.vista > 0, t - a.vista < 0.6, !a.bersagli.isEmpty, let camera = occhio(v)?.posto else { return false }
-        if !principaleDaVision { a.traccia.riparti() }        // appena passata da ARKit a Vision: si parte dai punti nuovi, niente scie
+        if !principaleDaVision {                              // appena passata da ARKit a Vision: si parte dai punti nuovi, niente scie
+            a.traccia.riparti()
+            a.sollevate = corpoVisto > 0 && t - corpoVisto < 1 ? sollevateCorpo : [:]   // 15.0 (30): dalla stessa parte di com'erano con ARKit
+        }
         a.giunture = a.traccia.giunture(t)
         guard posaAltra(a, camera: camera) else { return false }
         let c0 = principale.mTesta.columns.0
@@ -2349,26 +2454,31 @@ final class RegistaRaggiX: NSObject, ARSessionDelegate {
     private func posaAltra(_ a: AltraPersonaX, camera: SIMD3<Float>) -> Bool {
         guard let cm = corpoM, let tm = testaM, let G = cm.intest.giunture, let iBusto = a.persona.indiceSegmento["busto"] else { return false }
         func r(_ k: String) -> SIMD3<Float> { riposoGiuntura(k, G) }
-        let P = a.giunture
-        guard let col = P["collo"], let sS0 = P["spalla_sx"], let sD0 = P["spalla_dx"] else { return false }
+        let P0 = a.giunture
+        guard let sS0 = P0["spalla_sx"], let sD0 = P0["spalla_dx"] else { return false }
+        // 15.0 (30): il busto dal centro delle anche al centro delle spalle (gli stessi punti per il modello e per Vision; prima dal
+        // bacino al «collo»: quello di Vision sta sulle spalle, quello del modello 6,5 cm più su, e le spalle del modello cadevano
+        // sotto quelle vere)
+        let col = (sS0 + sD0) / 2
+        let rAnche = (r("anca_sx") + r("anca_dx")) / 2, rSpalle = (r("spalla_sx") + r("spalla_dx")) / 2
         let rLat = (r("anca_sx") - r("anca_dx")) + (r("spalla_sx") - r("spalla_dx"))
         let scalaSpalle = simd_distance(sS0, sD0) / max(0.001, simd_distance(r("spalla_sx"), r("spalla_dx")))
         let bac: SIMD3<Float>
         let bacinoVisto: Bool
-        if let b = P["bacino"] {
-            bac = b; bacinoVisto = true
-        } else if let aS = P["anca_sx"], let aD = P["anca_dx"] {
+        if let aS = P0["anca_sx"], let aD = P0["anca_dx"] {
             bac = (aS + aD) / 2; bacinoVisto = true
+        } else if let b = P0["bacino"] {
+            bac = b; bacinoVisto = true
         } else {
             let f = col - camera
             var giu = simd_cross(sS0 - sD0, f)
             if simd_length(giu) < 0.00001 { giu = SIMD3<Float>(0, -1, 0) }
             giu = simd_normalize(giu)
             if giu.y > 0 { giu = -giu }
-            bac = col + giu * simd_distance(r("collo"), r("bacino")) * min(1.3, max(0.75, scalaSpalle))
+            bac = col + giu * simd_distance(rSpalle, rAnche) * min(1.3, max(0.75, scalaSpalle))
             bacinoVisto = false
         }
-        guard let rB = cornice(r("bacino"), r("collo"), laterale: rLat, verso: 1),
+        guard let rB = cornice(rAnche, rSpalle, laterale: rLat, verso: 1),
               var vB = cornice(bac, col, laterale: nil, avanti: camera - bac, verso: 1) else { return false }
         let lati = simd_dot(sS0 - sD0, vB.x)
         if modo == .selfie {
@@ -2380,15 +2490,26 @@ final class RegistaRaggiX: NSObject, ARSessionDelegate {
         }
         if a.dietro, let d = cornice(bac, col, laterale: nil, avanti: bac - camera, verso: 1) { vB = d }
         let scambia = a.scambia
+        let sB = bacinoVisto ? min(1.3, max(0.75, simd_distance(bac, col) / max(0.001, simd_distance(rAnche, rSpalle))))
+            : min(1.3, max(0.75, scalaSpalle))
+        let busto = vB.matrice(scala: sB) * rB.matrice(scala: 1).inverse
+        // 15.0 (30): braccia, gambe e occhi lunghi come il modello, ognuno esattamente dov'è sullo schermo (SollevaX): delle due
+        // posizioni quella dell'immagine prima, se no verso la fotocamera (lontano se la persona è di spalle). La testa si attacca
+        // al collo del busto disegnato
+        let colloBusto = PoseRaggiX.punto(busto, r("collo"))
+        let occhiR = (vec(tm.intest.occhi?["sx"]) + vec(tm.intest.occhi?["dx"])) / 2
+        var nessuno: [String: Int] = [:]                      // senza ARKit non si conta niente (si resta dalla parte di prima)
+        var P = SollevaX.solleva(P0, camera: camera, lunghezza: { simd_distance(r($0), r($1)) * sB }, vicino: [:], prima: a.sollevate,
+                                 davanti: !a.dietro, contro: &nessuno)
+        SollevaX.occhi(&P, camera: camera, da: colloBusto, L: simd_distance(vec(tm.intest.collo), occhiR) * sB,
+                       vicino: nil, prima: SollevaX.centro(a.sollevate, "occhio_sx", "occhio_dx"), davanti: !a.dietro, contro: &nessuno)
+        a.sollevate = P
         func g(_ k: String) -> SIMD3<Float>? {
             guard scambia else { return P[k] }
             if k.hasSuffix("_sx") { return P[String(k.dropLast(3)) + "_dx"] }
             if k.hasSuffix("_dx") { return P[String(k.dropLast(3)) + "_sx"] }
             return P[k]
         }
-        let sB = bacinoVisto ? min(1.3, max(0.75, simd_distance(bac, col) / max(0.001, simd_distance(r("bacino"), r("collo")))))
-            : min(1.3, max(0.75, scalaSpalle))
-        let busto = vB.matrice(scala: sB) * rB.matrice(scala: 1).inverse
         let persona = a.persona
         persona.poni(iBusto, busto)
         for (nome, x, z) in Self.arti {
@@ -2401,14 +2522,14 @@ final class RegistaRaggiX: NSObject, ARSessionDelegate {
             let s = min(1.3, max(0.75, simd_distance(va, vz) / max(0.001, simd_distance(r(x), r(z)))))
             persona.poni(i, cv.matrice(scala: s) * cr.matrice(scala: 1).inverse)
         }
-        // la testa: dal collo al centro degli occhi, il fianco dagli occhi; 15.0 (29) ferma sugli occhi (`testaSugliOcchi`).
-        // Senza gli occhi, dalle orecchie (come prima: dal collo); se no sul busto
+        // la testa: dal collo del busto al centro degli occhi, il fianco dagli occhi; ferma sugli occhi (`testaSugliOcchi`).
+        // Senza gli occhi, dalle orecchie (15.0 (30): anche qui dal collo del busto); se no sul busto
         let oS = vec(tm.intest.occhi?["sx"]), oD = vec(tm.intest.occhi?["dx"]), colloR = vec(tm.intest.collo)
-        if let eS = g("occhio_sx"), let eD = g("occhio_dx"), let tst = testaSugliOcchi(collo: col, sx: eS, dx: eD) {
+        if let eS = g("occhio_sx"), let eD = g("occhio_dx"), let tst = testaSugliOcchi(collo: colloBusto, sx: eS, dx: eD) {
             persona.poniTesta(tst.matrice)
         } else if let eS = g("orecchio_sx"), let eD = g("orecchio_dx"), let rT = cornice(colloR, (oS + oD) / 2, laterale: oS - oD, verso: 1),
-                  let vT = cornice(col, (eS + eD) / 2, laterale: eS - eD, verso: 1) {
-            let sT = min(1.3, max(0.75, simd_distance(col, (eS + eD) / 2) / max(0.001, simd_distance(colloR, (oS + oD) / 2))))
+                  let vT = cornice(colloBusto, (eS + eD) / 2, laterale: eS - eD, verso: 1) {
+            let sT = min(1.3, max(0.75, simd_distance(colloBusto, (eS + eD) / 2) / max(0.001, simd_distance(colloR, (oS + oD) / 2))))
             persona.poniTesta(vT.matrice(scala: sT) * rT.matrice(scala: 1).inverse)
         } else {
             persona.poniTesta(busto)
@@ -2456,34 +2577,52 @@ final class RegistaRaggiX: NSObject, ARSessionDelegate {
         guard let b = f.anchors.lazy.compactMap({ $0 as? ARBodyAnchor }).first, b.isTracked, let cm = corpoM, let tm = testaM,
               let G = cm.intest.giunture, let iBusto = indiceSegmento["busto"] else { return corpoVisto > 0 && t - corpoVisto < 0.4 }
         let mt = b.skeleton.jointModelTransforms
+        let continuo = corpoVisto > 0 && t - corpoVisto < 0.4
         for (k, i) in Self.indiciARKit where i < mt.count {
             let p4 = b.transform * mt[i].columns.3
             let p = SIMD3<Float>(p4.x, p4.y, p4.z)
-            if let vecchio = giunture[k], corpoVisto > 0, t - corpoVisto < 0.4 { giunture[k] = vecchio + (p - vecchio) * 0.6 } else { giunture[k] = p }
+            if let vecchio = giunture[k], continuo { giunture[k] = vecchio + (p - vecchio) * 0.6 } else { giunture[k] = p }
         }
         // 15.0 (29): le giunture corrette coi punti di Vision (vedi `correzioni`); il collo con le spalle, il bacino con le anche
         let P = corrette(t)
         giuntureCorrette = P
         func r(_ k: String) -> SIMD3<Float> { riposoGiuntura(k, G) }
-        guard let bac = P["bacino"], let col = P["collo"], let aS = P["anca_sx"], let aD = P["anca_dx"],
-              let sS = P["spalla_sx"], let sD = P["spalla_dx"] else { return false }
-        // il busto: dal bacino al collo, il fianco da anche e spalle
+        guard let aS = P["anca_sx"], let aD = P["anca_dx"], let sS = P["spalla_sx"], let sD = P["spalla_dx"] else { return false }
+        // il busto: 15.0 (30) dal centro delle anche al centro delle spalle (gli stessi punti per il modello, Vision e ARKit; prima
+        // dal bacino al «collo», che ognuno mette in un posto suo: il busto si accorciava e le spalle cadevano sotto quelle vere),
+        // il fianco da anche e spalle
+        let anche = (aS + aD) / 2, spalle = (sS + sD) / 2
+        let rAnche = (r("anca_sx") + r("anca_dx")) / 2, rSpalle = (r("spalla_sx") + r("spalla_dx")) / 2
         let rLat = (r("anca_sx") - r("anca_dx")) + (r("spalla_sx") - r("spalla_dx")), vLat = (aS - aD) + (sS - sD)
-        guard let rB = cornice(r("bacino"), r("collo"), laterale: rLat, verso: 1), let vB = cornice(bac, col, laterale: vLat, verso: 1) else { return false }
+        guard let rB = cornice(rAnche, rSpalle, laterale: rLat, verso: 1), let vB = cornice(anche, spalle, laterale: vLat, verso: 1) else { return false }
         corpoVisto = t
-        let sB = min(1.3, max(0.75, simd_distance(bac, col) / max(0.001, simd_distance(r("bacino"), r("collo")))))
+        let sB = min(1.3, max(0.75, simd_distance(anche, spalle) / max(0.001, simd_distance(rAnche, rSpalle))))
         scalaCorpo = sB
         let busto = vB.matrice(scala: sB) * rB.matrice(scala: 1).inverse
         principale.poni(iBusto, busto)
+        // 15.0 (30): braccia, gambe e occhi lunghi come il modello, ognuno esattamente dov'è sullo schermo (SollevaX); delle due
+        // posizioni possibili quella più vicina alla distanza di ARKit (se sono quasi pari, quella dell'immagine prima)
+        let c4 = f.camera.transform.columns.3, camera = SIMD3<Float>(c4.x, c4.y, c4.z)
+        let prima = continuo ? sollevateCorpo : [:]
+        if !continuo { controCorpo = [:] }
+        var Q = SollevaX.solleva(P, camera: camera, lunghezza: { simd_distance(r($0), r($1)) * sB }, vicino: P, prima: prima, davanti: true,
+                                 contro: &controCorpo)
+        let colloBusto = PoseRaggiX.punto(busto, r("collo"))  // la testa si attacca qui (vedi `testaSugliOcchi`)
+        let occhiR = (vec(tm.intest.occhi?["sx"]) + vec(tm.intest.occhi?["dx"])) / 2
+        SollevaX.occhi(&Q, camera: camera, da: colloBusto, L: simd_distance(vec(tm.intest.collo), occhiR) * sB,
+                       vicino: SollevaX.centro(P, "occhio_sx", "occhio_dx"), prima: SollevaX.centro(prima, "occhio_sx", "occhio_dx"), davanti: true,
+                       contro: &controCorpo)
+        sollevateCorpo = Q
+        giuntureCorrette = Q                                  // quelle disegnate (le mani si attaccano a questi polsi)
         for (nome, a, z) in Self.arti {
             guard let i = indiceSegmento[nome] else { continue }
-            guard let va = P[a], let vz = P[z], let cr = cornice(r(a), r(z), laterale: nil, avanti: rB.z),
+            guard let va = Q[a], let vz = Q[z], let cr = cornice(r(a), r(z), laterale: nil, avanti: rB.z),
                   let cv = cornice(va, vz, laterale: nil, avanti: vB.z) else { principale.poni(i, busto); continue }
             let s = min(1.3, max(0.75, simd_distance(va, vz) / max(0.001, simd_distance(r(a), r(z)))))
             principale.poni(i, cv.matrice(scala: s) * cr.matrice(scala: 1).inverse)
         }
-        // la testa: dal collo al centro degli occhi, il fianco dagli occhi; 15.0 (29) ferma sugli occhi (vedi `testaSugliOcchi`)
-        if let eS = P["occhio_sx"], let eD = P["occhio_dx"], let tst = testaSugliOcchi(collo: col, sx: eS, dx: eD) {
+        // la testa: dal collo del busto al centro degli occhi, il fianco dagli occhi; ferma sugli occhi (vedi `testaSugliOcchi`)
+        if let eS = Q["occhio_sx"], let eD = Q["occhio_dx"], let tst = testaSugliOcchi(collo: colloBusto, sx: eS, dx: eD) {
             principale.poniTesta(tst.matrice)
             scala = tst.scala
         } else {
@@ -2494,7 +2633,7 @@ final class RegistaRaggiX: NSObject, ARSessionDelegate {
         for m in materialiTesta { uniforme(m, "xrMandibola", SIMD4(perno.x, perno.y, perno.z, 0)) }
         // 16 dic: le mani. Quella vista da Vision (le dita), spostata col polso di ARKit; le altre sull'avambraccio
         for mano in principale.mani where mano.vista > 0 && t - mano.vista < 0.35 {
-            guard let rel = maniRelative[mano.destra], let w = P[mano.destra ? "polso_dx" : "polso_sx"] else { continue }
+            guard let rel = maniRelative[mano.destra], let w = Q[mano.destra ? "polso_dx" : "polso_sx"] else { continue }
             var L: [String: SIMD3<Float>] = [:]
             for (k, p) in mano.liscia(rel, t, w: 40) { L[k] = p + w }   // 15.0 (30): le dita continue (le analisi sono 15–30 al secondo)
             let a = principale.matrice(mano.destra ? "avambraccio_dx" : "avambraccio_sx")
@@ -2503,7 +2642,7 @@ final class RegistaRaggiX: NSObject, ARSessionDelegate {
         principale.maniSuiPolsi(tranne: maniViste)
         // 15.0 (29) (il signore: «nascoste»): le gambe che Vision non vede (seduto, sotto il tavolo, fuori dall'inquadratura) non si
         // mostrano. Se Vision non ha visto la persona da poco, come prima: tutto quello che dice ARKit
-        // 15.0 (31): una giuntura vista negli ultimi 0,5 s conta come vista (un'analisi che la perde non fa lampeggiare la gamba)
+        // 15.0 (30): una giuntura vista negli ultimi 0,5 s conta come vista (un'analisi che la perde non fa lampeggiare la gamba)
         if ultimaVisione > 0, t - ultimaVisione < 0.6 {
             principale.nascondi(Self.gambeNascoste(Set(gambeViste.filter { t - $0.value < 0.5 }.keys)))
         } else {
@@ -2563,6 +2702,8 @@ final class RegistaRaggiX: NSObject, ARSessionDelegate {
 
     /// 15.0 (29): la testa dal collo agli occhi, ferma con gli occhi del modello sugli occhi della persona. Prima si fermava sul collo:
     /// se la grandezza toccava il limite (0,75–1,3) gli occhi restavano più in basso (nel video del 16 dic le orbite sulla bocca).
+    /// 15.0 (30): il collo è quello del busto disegnato (non quello di ARKit o di Vision, che ognuno mette in un posto suo: Vision
+    /// sulle spalle, 6,5 cm sotto quello del modello): la testa attaccata al collo del busto, senza vuoti, e grande quanto il corpo.
     private func testaSugliOcchi(collo col: SIMD3<Float>, sx eS: SIMD3<Float>, dx eD: SIMD3<Float>) -> (matrice: simd_float4x4, scala: Float)? {
         guard let tm = testaM else { return nil }
         let oS = vec(tm.intest.occhi?["sx"]), oD = vec(tm.intest.occhi?["dx"]), colloR = vec(tm.intest.collo)

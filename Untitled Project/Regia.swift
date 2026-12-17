@@ -101,7 +101,7 @@ final class Regia {
     /// conosceva solo la vista RAGGI X di Studio e per «apri visione raggi X» apriva Studio.
     static let definizioneRaggiX: [String: Any] = [
         "name": "raggi_x",
-        "description": "Gli X-RAY degli Occhi: l'anatomia (scheletro, organi, muscoli, vasi, cervello) sopra la persona vera inquadrata. È questo quando il signore dice «raggi X», «x-ray», «apri la visione raggi X», «fammi i raggi X», «spegni i raggi X» (anche in mezzo a una frase lunga). modo: selfie = la fotocamera davanti (il signore stesso), corpo = quella dietro (la persona intera), spegni = li spegne. Gli Occhi si aprono da soli appena hai finito di parlare: rispondi con una frase brevissima. La vista RAGGI X di Studio (regia Studio, raggi_x) è solo il pezzo sul banco 3D, con Studio davanti.",
+        "description": "Gli X-RAY degli Occhi: l'anatomia (scheletro, organi, muscoli, vasi, cervello) sopra la persona vera inquadrata. È questo quando il signore dice «raggi X», «x-ray», «apri la visione raggi X», «fammi i raggi X», «spegni i raggi X» (anche in mezzo a una frase lunga). modo: corpo = la fotocamera dietro (la persona intera): è quello di base, anche per «raggi X» e «x-ray» da soli; selfie = la fotocamera davanti (il signore stesso), solo se dice selfie, viso, faccia o guardami; spegni = li spegne. Gli Occhi si aprono da soli appena hai finito di parlare: rispondi con una frase brevissima. La vista RAGGI X di Studio (regia Studio, raggi_x) è solo il pezzo sul banco 3D, con Studio davanti.",
         "input_schema": [
             "type": "object",
             "properties": ["modo": ["type": "string", "enum": ["selfie", "corpo", "spegni"]] as [String: Any]] as [String: Any],

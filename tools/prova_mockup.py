@@ -383,23 +383,31 @@ async def xray(pw):
       return { xr: A.classList.contains('xr-on'), tela: !!A.querySelector('.xr-tela'), pannello: !!A.querySelector('.xr-pannello:not([hidden])'),
         gira: A.querySelector('[data-oc="gira"]').getAttribute('aria-label'), modo: A.querySelector('.se-testa small')?.textContent || '',
         info: document.getElementById('ocInfo')?.textContent || '', nomi }; })()"""
+    # 15.0 (30) (il signore, 17 dic: «clicco x ray e la prima fotocamera in uso deve essere quella posteriore, sia come comando fisico
+    # che vocale. quando attivi x ray prima passa a corpo poi se vuoi puoi selezionare selfie»)
     await pg.evaluate("voce22('Jarvis, X-ray', 'Occhi', 'XRAY_ON')")
     try:
-        await pg.wait_for_function("(document.getElementById('ocInfo')?.textContent || '').includes('TESTA AGGANCIATA')", timeout=20000)
+        await pg.wait_for_function("(document.getElementById('ocInfo')?.textContent || '').includes('PERSONE AGGANCIATE')", timeout=20000)
     except Exception:
         pass
     await pg.wait_for_timeout(1200)
     s = await pg.evaluate(stato)
+    modo = await pg.evaluate("document.querySelector('[data-modo] b')?.textContent")
     detti = await pg.evaluate("window.__detti")
-    prova(bool(s) and s["xr"] and s["tela"] and s["pannello"] and s["gira"] == "Fotocamera posteriore" and s["modo"] == "RAGGI X"
-          and "TESTA AGGANCIATA" in s["info"] and s["nomi"] > 50 and detti == ["Raggi X, Sir."],
-          f"X-RAY: «Jarvis, X-ray» apre gli Occhi sulla frontale coi raggi X, il pannello e i nomi {s and {k: v for k, v in s.items() if k != 'info'}} {detti}")
+    prova(bool(s) and s["xr"] and s["tela"] and s["pannello"] and s["gira"] == "Selfie" and modo == "Corpo" and s["modo"] == "RAGGI X"
+          and "PERSONE AGGANCIATE" in s["info"] and s["nomi"] > 50 and detti == ["Raggi X, Sir."],
+          f"X-RAY: «Jarvis, X-ray» apre gli Occhi sul CORPO (fotocamera dietro) coi raggi X, il pannello e i nomi {modo} {s and {k: v for k, v in s.items() if k != 'info'}} {detti}")
     fuori = await pg.evaluate(FUORI)
     prova(not fuori, f"X-RAY: niente esce dai bordi (pannello, sei icone) {fuori[:2]}")
     # 15 dic sera (il signore: «parte chiuso»; «agganci la persona e la mostri tutta, con entrambe le fotocamere»): il pannello parte
     # chiuso e una scheda toccata lo apre; il SELFIE da vicino è testa e spalle, da lontano (dagli 11 ai 22,5 s) la persona intera
     chiuso = await pg.evaluate("""(() => { const P = document.querySelector('.xr-pannello'); return [P.querySelector('.xr-corpo')?.hidden,
       P.querySelector('[data-apri]')?.getAttribute('aria-expanded')]; })()""")
+    await pg.evaluate("document.querySelector('[data-modo]').click()")   # 15.0 (30): dal CORPO al SELFIE col tasto del pannello
+    await pg.wait_for_timeout(1500)
+    sf = await pg.evaluate(stato); modo_sf = await pg.evaluate("document.querySelector('[data-modo] b')?.textContent")
+    prova(bool(sf) and sf["xr"] and sf["gira"] == "Fotocamera posteriore" and modo_sf == "Selfie",
+          f"X-RAY: dal CORPO il tasto del pannello passa al SELFIE (fotocamera davanti) {modo_sf} {sf and sf['gira']}")
     await pg.evaluate("window.XR_ORA = 6"); await pg.wait_for_timeout(700)
     vicino = await pg.evaluate(stato)
     await pg.evaluate("window.XR_ORA = 16"); await pg.wait_for_timeout(700)
@@ -445,15 +453,19 @@ async def xray(pw):
     fuori = await pg.evaluate(FUORI)
     prova(not fuori, f"X-RAY CORPO: niente esce dai bordi {fuori[:2]}")
     n = len(await pg.evaluate("window.__detti"))
-    await pg.evaluate("voce22('Jarvis, X-ray', 'Occhi', 'XRAY_ON')")
+    await pg.evaluate("voce22('Jarvis, X-ray selfie', 'Occhi', 'XRAY_SELFIE')")
     await pg.wait_for_timeout(2500)
     s = await pg.evaluate(stato); modo = await pg.evaluate("document.querySelector('[data-modo] b')?.textContent")
-    await pg.evaluate("voce22('Jarvis, X-ray del corpo', 'Occhi', 'XRAY_CORPO')")
+    await pg.evaluate("voce22('Jarvis, X-ray', 'Occhi', 'XRAY_ON')")
     await pg.wait_for_timeout(2500)
     s2 = await pg.evaluate(stato); modo2 = await pg.evaluate("document.querySelector('[data-modo] b')?.textContent")
+    await pg.evaluate("voce22('Jarvis, X-ray del corpo', 'Occhi', 'XRAY_CORPO')")
+    await pg.wait_for_timeout(1500)
+    s3 = await pg.evaluate(stato); modo3 = await pg.evaluate("document.querySelector('[data-modo] b')?.textContent")
     detti = (await pg.evaluate("window.__detti"))[n:]
     prova(bool(s) and s["gira"] == "Fotocamera posteriore" and modo == "Selfie" and bool(s2) and s2["gira"] == "Selfie" and modo2 == "Corpo"
-          and detti == ["Raggi X, Sir.", "Il corpo ai raggi X, Sir."], f"X-RAY: a voce «X-ray» torna al selfie, «X-ray del corpo» al corpo {modo} {modo2} {detti}")
+          and bool(s3) and modo3 == "Corpo" and detti == ["Raggi X sul selfie, Sir.", "Raggi X, Sir.", "Raggi X, Sir."],
+          f"X-RAY: a voce «X-ray selfie» va al selfie, «X-ray» e «X-ray del corpo» al corpo {modo} {modo2} {modo3} {detti}")
     n = len(await pg.evaluate("window.__detti"))
     await pg.evaluate("voce22('Jarvis, spegni i raggi X', 'Occhi', 'XRAY_OFF')")
     await pg.wait_for_timeout(2500)
@@ -461,11 +473,14 @@ async def xray(pw):
     detti = (await pg.evaluate("window.__detti"))[n:]
     prova(bool(s) and not s["xr"] and not s["tela"] and not s["pannello"] and s["modo"] == "MANUALE" and detti == ["Raggi X spenti, Sir."],
           f"X-RAY: «spegni i raggi X» li spegne, gli Occhi restano {s and {k: v for k, v in s.items() if k != 'info'}} {detti}")
-    # 15.0 (23), come l'app: dall'icona si riaccendono sul SELFIE; il pannello passa al CORPO e «guardami» torna al SELFIE (non
-    # gira a caso); un'altra icona (ETICHETTE) usa la fotocamera degli Occhi: prima spegne i raggi X, poi si accende
+    # 15.0 (30), come l'app: dall'icona si riaccendono sul CORPO (fotocamera dietro); il pannello passa al SELFIE, torna al CORPO e
+    # «guardami» va al SELFIE (non gira a caso); un'altra icona (ETICHETTE) usa la fotocamera degli Occhi: prima spegne i raggi X
     await pg.evaluate("document.querySelector('[data-oc=\"xray\"]').click()")
     await pg.wait_for_timeout(2500)
     s = await pg.evaluate(stato); modo = await pg.evaluate("document.querySelector('[data-modo] b')?.textContent")
+    await pg.evaluate("document.querySelector('[data-modo]').click()")
+    await pg.wait_for_timeout(1200)
+    selfie = await pg.evaluate("document.querySelector('[data-modo] b')?.textContent")
     await pg.evaluate("document.querySelector('[data-modo]').click()")
     await pg.wait_for_timeout(1200)
     corpo = await pg.evaluate("document.querySelector('[data-modo] b')?.textContent")
@@ -477,9 +492,9 @@ async def xray(pw):
     await pg.evaluate("document.querySelector('[data-oc=\"eti\"]').click()")
     await pg.wait_for_timeout(800)
     s3 = await pg.evaluate(stato); eti = await pg.evaluate("document.querySelector('[data-oc=\"eti\"]').getAttribute('aria-pressed')")
-    prova(bool(s) and s["xr"] and modo == "Selfie" and corpo == "Corpo" and bool(s2) and s2["xr"] and modo2 == "Selfie" and bool(s3)
-          and not s3["xr"] and not s3["pannello"] and s3["modo"] == "MANUALE" and eti == "true",
-          f"X-RAY: l'icona li accende sul selfie, dal corpo «guardami» (due volte) torna e resta sul selfie, ETICHETTE prima li spegne {modo} {corpo} {modo2} {s3 and s3['xr']} {eti}")
+    prova(bool(s) and s["xr"] and s["gira"] == "Selfie" and modo == "Corpo" and selfie == "Selfie" and corpo == "Corpo" and bool(s2) and s2["xr"]
+          and modo2 == "Selfie" and bool(s3) and not s3["xr"] and not s3["pannello"] and s3["modo"] == "MANUALE" and eti == "true",
+          f"X-RAY: l'icona li accende sul CORPO (dietro), il pannello va al selfie e torna, dal corpo «guardami» (due volte) va e resta sul selfie, ETICHETTE prima li spegne {modo} {selfie} {corpo} {modo2} {s3 and s3['xr']} {eti}")
     # 15.0 (23), secondo giro: Occhi aperti e raggi X già spenti, «spegni i raggi X» dice «già spenti» (come a Occhi chiusi)
     n = len(await pg.evaluate("window.__detti"))
     await pg.evaluate("voce22('Jarvis, spegni i raggi X', 'Occhi', 'XRAY_OFF')")

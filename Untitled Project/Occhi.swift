@@ -36,8 +36,8 @@ enum OcchiAperti {
     static var flashSubito = false
     /// «Fammi vedere le foto» con gli Occhi aperti: si apre FOTO.
     static var apriFoto: (() -> Bool)?
-    /// 15.0 (23) · X-RAY: «Jarvis, X-ray», «X-ray del corpo», «spegni i raggi X» con gli Occhi manuali aperti ("SELFIE", "CORPO",
-    /// "OFF"). Torna la frase che dice JARVIS; nil se gli Occhi non sono pronti (allora si riaprono, come gli altri comandi).
+    /// 15.0 (23) · X-RAY: «Jarvis, X-ray» e «X-ray del corpo» (15.0 (30): il CORPO), «X-ray selfie», «spegni i raggi X» con gli Occhi
+    /// manuali aperti ("CORPO", "SELFIE", "OFF"). Torna la frase che dice JARVIS; nil se gli Occhi non sono pronti (allora si riaprono, come gli altri comandi).
     static var raggiX: ((String) -> String?)?
     /// 15.0 (23): il lato chiesto a voce con il comando di giro (`.occhiGira`), che Jarvis mette qui solo mentre lo esegue:
     /// true davanti («guardami», «fai un selfie», «fotocamera davanti»), false dietro («fotocamera dietro»), nil gira e basta.
@@ -424,11 +424,13 @@ struct Occhi: View {
                             }
                         }
                         if raggiDisponibili {
-                            // 15.0 (23) · X-RAY: dall'icona si accendono sul SELFIE (come il mockup); il pannello passa al CORPO
+                            // 15.0 (30) · X-RAY (il signore, 17 dic: «clicco x ray e la prima fotocamera… quella posteriore… prima passa a
+                            // corpo poi se vuoi puoi selezionare selfie»): dall'icona si accendono sul CORPO (come il mockup); il pannello
+                            // (o «guardami») passa al SELFIE
                             TastoOcchi(tipo: .raggiX, titolo: "X-RAY", acceso: raggiX) {
                                 guard !occupato, !filmando, !cambiando else { return }
                                 Suoni.tocco()
-                                if raggiX { Task { await spegniRaggiX() } } else { _ = accendiRaggiX(.selfie) }
+                                if raggiX { Task { await spegniRaggiX() } } else { _ = accendiRaggiX(.corpo) }
                             }
                         }
                     }
@@ -687,7 +689,8 @@ struct Occhi: View {
     // MARK: 15.0 (23) · X-RAY
 
     /// Accende i raggi X: chiude AEREO e il foglio di CERCA, ferma la fotocamera degli Occhi e, appena è libera, monta la vista
-    /// di ARKit (che la usa per il viso, la mano e lo scheletro). Dall'icona sul SELFIE, a voce anche sul CORPO.
+    /// di ARKit (che la usa per il viso, la mano e lo scheletro). 15.0 (30): dall'icona e a voce sul CORPO; a voce sul SELFIE solo se
+    /// chiesto («X-ray selfie», «guardami ai raggi X»).
     @discardableResult
     private func accendiRaggiX(_ chiesto: ModoRaggiX) -> Bool {
         guard raggiDisponibili, agganciato, !chiuso, !occupato, !filmando, !cambiando else { return false }
@@ -1216,7 +1219,7 @@ struct Occhi: View {
                         Task { await spegniRaggiX() }
                         return "Raggi X spenti, Sir."
                     }
-                    let m: ModoRaggiX = p == "CORPO" ? .corpo : .selfie
+                    let m: ModoRaggiX = p == "SELFIE" ? .selfie : .corpo       // 15.0 (30): di base il CORPO
                     guard (m == .corpo ? SupportoRaggiX.corpo : SupportoRaggiX.selfie) else {
                         return m == .corpo ? "Su questo iPhone i raggi X del corpo non ci sono, Sir." : "Su questo iPhone il selfie ai raggi X non c'è, Sir."
                     }
@@ -1225,7 +1228,7 @@ struct Occhi: View {
                         while cambiando && !chiuso { try? await Task.sleep(for: .milliseconds(100)) }
                         if !chiuso { _ = accendiRaggiX(m) }
                     }
-                    return m == .corpo ? "Il corpo ai raggi X, Sir." : "Raggi X, Sir."
+                    return m == .corpo ? "Raggi X, Sir." : "Raggi X sul selfie, Sir."
                 }
                 if let m = raggiXIniziale {                  // 15.0 (23) · X-RAY: come il mockup, mezzo secondo dopo l'apertura
                     try? await Task.sleep(for: .milliseconds(500))

@@ -1999,7 +1999,7 @@ final class Jarvis: NSObject, ObservableObject {
             case .studio?: o.manda = "studio"          // MARK X: a fuoco e parte da sola verso lo Studio
             case .social?: o.manda = "social"
             case .aereo(let p, let f)?: o.aereo = (p: p, frase: f)     // MARK X · AEREO: aperti, cercano e agganciano
-            case .raggiX(let p)?: o.raggiX = p == "CORPO" ? .corpo : .selfie   // 15.0 (23) · X-RAY: aperti coi raggi X già accesi
+            case .raggiX(let p)?: o.raggiX = p == "SELFIE" ? .selfie : .corpo   // 15.0 (23) · X-RAY: aperti coi raggi X già accesi (30: di base CORPO)
             default: break
             }
             occhi = o

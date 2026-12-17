@@ -128,10 +128,14 @@ struct ProvaVoce {
             }
         }
         let comandiOcchi: [(String, String)] = [
-            ("Jarvis, X-ray", "X-RAY SELFIE"), ("X-ray", "X-RAY SELFIE"), ("Jarvis, X-ray del corpo", "X-RAY CORPO"),
-            ("Jarvis, spegni i raggi X", "X-RAY OFF"), ("raggi x", "X-RAY SELFIE"), ("fammi i raggi x", "X-RAY SELFIE"),
-            ("ics rei", "X-RAY SELFIE"), ("xray corpo intero", "X-RAY CORPO"), ("togli i raggi x", "X-RAY OFF"), ("basta x ray", "X-RAY OFF"),
+            // 15.0 (30) (il signore, 17 dic: «la prima fotocamera in uso deve essere quella posteriore, sia come comando fisico che
+            // vocale»): di base il CORPO; il SELFIE solo se chiesto
+            ("Jarvis, X-ray", "X-RAY CORPO"), ("X-ray", "X-RAY CORPO"), ("Jarvis, X-ray del corpo", "X-RAY CORPO"),
+            ("Jarvis, spegni i raggi X", "X-RAY OFF"), ("raggi x", "X-RAY CORPO"), ("fammi i raggi x", "X-RAY CORPO"),
+            ("ics rei", "X-RAY CORPO"), ("xray corpo intero", "X-RAY CORPO"), ("togli i raggi x", "X-RAY OFF"), ("basta x ray", "X-RAY OFF"),
             ("Jarvis, accendi i raggi X sul corpo", "X-RAY CORPO"), ("guardami ai raggi x", "X-RAY SELFIE"), ("x ray off", "X-RAY OFF"),
+            ("Jarvis, X-ray selfie", "X-RAY SELFIE"), ("raggi x sul viso", "X-RAY SELFIE"), ("fammi i raggi x della faccia", "X-RAY SELFIE"),
+            ("raggi x della testa", "X-RAY SELFIE"),
             ("ho fatto i raggi x al ginocchio", "cervello"), ("i raggi x fanno male?", "cervello"), ("cosa sono i raggi x", "cervello"),
             ("mostra le etichette", "ETICHETTE true"), ("togli le etichette", "ETICHETTE false"), ("scansione olografica", "OLOGRAMMA true"),
             ("che aereo è quello?", "AEREO"), ("Jarvis, cerca questo sul web", "CERCA"), ("ciao come stai", "cervello"),
@@ -140,16 +144,17 @@ struct ProvaVoce {
         // 16 dic (il signore: «gli ho detto apri raggi X e m'ha aperto Studio»): una frase lunga che FINISCE con l'ordine dei raggi X
         // vale per gli Occhi (Jarvis 2: riconosci, poi raggiXInFondo); senza un verbo d'ordine resta al cervello
         let frasiLunghe: [(String, String)] = [
-            ("ho messo il nuovo fratellino nella build e funziona gli x ray ok Apri visione raggi X", "X-RAY SELFIE"),
+            ("ho messo il nuovo fratellino nella build e funziona gli x ray ok Apri visione raggi X", "X-RAY CORPO"),
             ("perfetto, adesso spegni i raggi x", "X-RAY OFF"), ("dopo ti spiego, intanto apri i raggi x sul corpo", "X-RAY CORPO"),
-            ("fammi vedere i raggi x", "X-RAY SELFIE"), ("mi hanno fatto i raggi x", "cervello"),
+            ("fammi vedere i raggi x", "X-RAY CORPO"), ("mi hanno fatto i raggi x", "cervello"),
+            ("ok adesso fammi vedere i raggi x sul selfie", "X-RAY SELFIE"),
             ("come si fa ad attivare i raggi x", "cervello"), ("non aprire i raggi x", "cervello"),
             ("ho fatto i raggi x al ginocchio", "cervello"), ("i raggi x fanno male?", "cervello"), ("cosa sono i raggi x", "cervello"),
         ]
         for (frase, atteso) in frasiLunghe {
             controlla(frase, atteso, occhi(ComandoOcchi.riconosci(frase) ?? ComandoOcchi.raggiXInFondo(frase)))
         }
-        for (c, atteso) in [(ComandoOcchi.raggiX("SELFIE"), "Raggi X, Sir."), (ComandoOcchi.raggiX("CORPO"), "Il corpo ai raggi X, Sir."),
+        for (c, atteso) in [(ComandoOcchi.raggiX("SELFIE"), "Raggi X sul selfie, Sir."), (ComandoOcchi.raggiX("CORPO"), "Raggi X, Sir."),
                             (ComandoOcchi.raggiX("OFF"), "Raggi X spenti, Sir.")] {
             controlla("risposta \(occhi(c))", atteso, c.risposta ?? "nil")
         }
