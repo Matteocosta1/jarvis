@@ -23,6 +23,9 @@
 11. 15.0 (32), 17 dic: solo quello che si vede (arti senza i loro punti nascosti, il busto senza le anche tagliato poco sotto la
     giuntura vista più in basso; la persona intera come prima), il velo da un lato (la pelle è un guscio chiuso: metà delle passate,
     lo stesso scuro), Vision per le persone 15 volte al secondo col tempo, la persona di ARKit solo col suo 2D.
+12. 15.0 (33), 18 dic: la profondità vera del selfie (TrueDepth, con profondita.py: scena finta di testa, naso, collo, spalle, muro,
+    mani): la taratura della mappa, la testa nascosta solo quando ARKit la mette fuori posto, la mano sul viso che non c'è o sta
+    dietro la testa scartata (quella vera no), le persone che spariscono col telefono fermo, Vision a vuoto, le immagini accodate.
 Uso: python3 tools/xray/prova_mani.py (legge Untitled Project/xray-corpo.bin). Esce con 1 se una prova non passa."""
 import zlib, json, struct, sys, os, numpy as np
 
@@ -963,6 +966,149 @@ def disegnata(t2, ultimo2d, nuova=True):
 tempi = np.arange(0, 2, 1 / 60); ultimo = 1.0                            # il 2D sparisce a 1 s (la foto esce, la pagina scorre)
 dopo_n = max(t2 for t2 in tempi if t2 >= ultimo and disegnata(t2, ultimo)) - ultimo
 prova(dopo_n < .3, f'la persona di ARKit senza il 2D: sparisce entro {dopo_n:.2f} s (prima restava finché ARKit la seguiva: sulla tastiera e sopra il testo)')
+
+print('\n== 12. 15.0 (33), 18 dic: la profondità vera del selfie (TrueDepth), le mani sul viso, le persone che restano, Vision a vuoto ==')
+import profondita as PR
+# 1) il mezzo float letto a bit (ProfonditaX.mezzo) come numpy
+def mezzo(b):
+    segno = (b & 0x8000) << 16; e = (b >> 10) & 0x1f; m = b & 0x3ff
+    if e == 0: v = m * 5.9604645e-8; return -v if segno else v
+    if e == 31: return (-np.inf if segno else np.inf) if m == 0 else np.nan
+    return float(np.array([segno | ((e + 112) << 23) | (m << 13)], np.uint32).view(np.float32)[0])
+campioni = np.array([.05, .25, .4, .5517, 1.0, 2.75, 4.99, 6e-5, -.3, 65504], np.float16)
+prova(all(abs(mezzo(int(b)) - float(f)) <= 1e-7 * max(1, abs(float(f))) for b, f in zip(campioni.view(np.uint16), campioni)),
+      'il mezzo float del sensore letto a bit = numpy (anche i sottonormali e i negativi)')
+# 2) la taratura: la lettura giusta dopo 6 mappe, mai una sbagliata, anche col viso quasi al centro
+rng12 = np.random.default_rng(18122026)
+def cammino12(n, base, yaw0=0.):
+    P = []; c = np.array(base, float); a = yaw0
+    for _ in range(n):
+        c = c + rng12.normal(0, .004, 3) * np.array([1, 1, .5]); a = a + rng12.normal(0, .03)
+        P.append((c.copy(), PR.rot_y(a) @ PR.rot_x(rng12.normal(0, .03))))
+    return P
+def tara12(pose, **k):
+    T = PR.Taratura(); quando = None
+    for i, (C, R) in enumerate(pose):
+        M = PR.piccola(PR.mappa_vera(C, R, seme=i, **k)); q, z, r = PR.punti_viso(PR.viso_arkit(C, R))
+        T.esamina(q, z, r, M)
+        if T.lettura is not None and quando is None: quando = i + 1
+    return T, quando
+casi12 = [('di lato', (.03, -.02, .495), {}, (False, False)), ('quasi al centro', (.005, .003, .495), {}, (False, False)),
+          ('sensore specchiato in orizzontale', (.03, -.02, .495), dict(specchioU=True), (True, False)),
+          ('sensore specchiato in verticale', (.03, -.02, .495), dict(specchioV=True), (False, True)),
+          ('distanza in linea retta', (.03, -.02, .495), dict(radiale=True), (False, False)),
+          ('occhiali', (.03, -.02, .495), dict(occhiali=True), (False, False)), ('a 70 cm', (.04, -.03, .795), {}, (False, False))]
+tarature = [(nome, *tara12(cammino12(10, b), **k), atteso) for nome, b, k, atteso in casi12]
+prova(all(T.lettura is not None and (T.lettura.su, T.lettura.sv) == att and q_ <= 6 for _, T, q_, att in tarature),
+      'la taratura sceglie la lettura giusta in 6 mappe (mezzo secondo): ' + ', '.join(f'{n} {T.lettura}' for n, T, _, _ in tarature))
+# 2b) se l'immagine fosse 16:9 (la mappa resta 4:3, l'immagine ne è il centro): la lettura ritagliata, e l'esame funziona uguale
+def mappa169(C, R, seme):
+    rng_ = np.random.default_rng(seme)
+    U, V = np.meshgrid((np.arange(PR.DW) + .5) / PR.DW, (np.arange(PR.DH) + .5) / PR.DH)
+    D = PR.raggi(U, .5 + (V - .5) / .75)
+    best = np.full(U.shape, 1.6); valido = np.ones(U.shape, bool)
+    for (Ce, Re, re, _n) in PR.ellissoidi(C, R):
+        t_, cs = PR.colpo_ellissoide(D, Ce, Re, re); m_ = t_ < best; best[m_] = t_[m_]; valido[m_] = cs[m_] > .2
+    Z = best + rng_.normal(0, .002, best.shape); Z[~valido] = 0
+    return PR.piccola(Z)
+IW0, IH0 = PR.IW, PR.IH
+PR.IW, PR.IH = 1440, 810
+T169 = PR.Taratura(); T169.cand = PR.candidate((1440, 810), (160, 120)); T169.punt = np.zeros(len(T169.cand)); st169 = []
+for i, (C, R) in enumerate(cammino12(10, (.03, -.02, .495))):
+    q, z, r = PR.punti_viso(PR.viso_arkit(C, R)); T169.esamina(q, z, r, mappa169(C, R, i))
+for i in range(4):
+    q, z, r = PR.punti_viso(PR.viso_arkit(C + np.array([.22 * .13, 0, 0]), R)); T169.mappe = 101; st169.append(T169.esamina(q, z, r, mappa169(C, R, 50 + i)))
+PR.IW, PR.IH = IW0, IH0
+prova(T169.lettura is not None and T169.lettura.ky < 1 and not T169.lettura.su and not T169.lettura.sv and st169[1:] == [True] * 3,
+      f'immagine 16:9: la lettura ritagliata ({T169.lettura}, alto ×{T169.lettura.ky:.2f}) e la testa spostata di 0,22 visi nascosta')
+# 3) l'esame del viso, tarato: mai nascosta al suo posto; nascosta dalla seconda mappa se ARKit la mette di lato di 0,16 visi e oltre
+L12 = PR.Lettura(False, False)
+def serie12(pose, err, mano_fn=None, **k):
+    T = PR.Taratura(); T.lettura = L12; T.cand = PR.candidate(); T.punt = np.zeros(len(T.cand)); st = []
+    for i, (C, R) in enumerate(pose):
+        M = PR.piccola(PR.mappa_vera(C, R, mano=mano_fn(C) if mano_fn else None, seme=100 + i, **k))
+        q, z, r = PR.punti_viso(PR.viso_arkit(C + err, R)); T.mappe = 101
+        st.append(T.esamina(q, z, r, M))
+    return st
+base12 = (.03, -.02, .495); P12 = cammino12(16, base12)
+def mano_mezza(C): return (C + np.array([-.02, .01, -.175]), np.eye(3), np.array([.045, .05, .0125]))
+def mano_tutta(C): return (C + np.array([0, 0, -.175]), np.eye(3), np.array([.07, .1, .0125]))
+falsi = {'al suo posto': serie12(P12, np.zeros(3)), 'occhiali': serie12(P12, np.zeros(3), occhiali=True),
+         'sole': serie12(P12, np.zeros(3), sole=True), 'muro 10 cm dietro': serie12(P12, np.zeros(3), muro=.6),
+         'girato di 35°': serie12(cammino12(16, base12, .61), np.zeros(3)), 'a 70 cm': serie12(cammino12(16, (.04, -.03, .795)), np.zeros(3)),
+         'mano davanti a mezzo viso': serie12(P12, np.zeros(3), mano_mezza), 'mano davanti a tutto il viso': serie12(P12, np.zeros(3), mano_tutta)}
+prova(not any(any(v) for v in falsi.values()), 'col viso al suo posto la testa non si nasconde mai: ' + ', '.join(falsi))
+spostati = {k_: serie12(P12[:6], np.array([k_ * .13, 0, 0])) for k_ in (.08, .12, .16, .22, .33, .5, 1.0)}
+spostati.update({f'su {k_}': serie12(P12[:6], np.array([0, -k_ * .185, 0])) for k_ in (.12, .22)})
+dietro12 = serie12([(C + np.array([0, 0, .15]), R) for C, R in P12[:6]], np.array([0, 0, -.15]))
+ok12 = all(not any(spostati[k_]) for k_ in (.08, .12, 'su 0.12')) and all(v[1:] == [True] * 5 and not v[0] for k_, v in spostati.items() if k_ not in (.08, .12, 'su 0.12')) and dietro12[1:] == [True] * 5
+prova(ok12, 'ARKit fuori posto: di lato 0,16–1 visi e in alto 0,22 nascosta dalla seconda mappa (circa 0,13 s); 0,08–0,12 (la mano che '
+            'corre) no; la persona andata indietro di 15 cm sì (il video del 17 dic: circa 0,22 visi)')
+prova(not any(serie12(P12[:6], np.array([.33 * .13, 0, 0]), sole=True)), 'al sole (il sensore non misura) niente si nasconde')
+# 4) la mano sul viso: scartata se il sensore lì vede il viso (non c'è, o è dietro la testa); tenuta se c'è davvero, anche appoggiata
+C12 = np.array([.03, -.02, .495]); R12 = PR.rot_y(.05); vq12, vz12, vr12 = PR.punti_viso(PR.viso_arkit(C12, R12))
+PALMO12 = np.array([[0, .05], [.035, .03], [-.03, -.04], [-.01, -.04], [.01, -.04], [.03, -.04]])
+def mano12(Cm, nella_mappa=True, **k):
+    M = PR.piccola(PR.mappa_vera(C12, R12, mano=(Cm, np.eye(3), np.array([.045, .05, .0125])) if nella_mappa else None, seme=3, **k))
+    sc = PR.esame(vq12, vz12, vr12, PR.piccola(PR.mappa_vera(C12, R12, seme=4, **k)), L12, .1, 6)['scarto']
+    pq, _, _ = PR.punti_viso(Cm + np.c_[PALMO12, np.full(6, -.0125)])
+    return PR.scartata(*PR.mano_sul_viso(pq, vq12, vz12, M, L12, sc))
+d12 = np.array([0, 0, -.095])
+mani12 = [('vera 8 cm davanti', mano12(C12 + d12 + [-.01, .01, -.0925]), False), ('vera 4 cm davanti', mano12(C12 + d12 + [-.01, .02, -.0525]), False),
+          ('appoggiata alla guancia', mano12(C12 + [.05, .03, -.0875]), False), ('sotto il mento', mano12(C12 + [0, .19, -.15]), False),
+          ('di lato al viso', mano12(C12 + [.14, 0, -.06]), False), ('vera davanti, occhiali', mano12(C12 + d12 + [-.01, .01, -.0725], occhiali=True), False),
+          ('finta sul viso', mano12(C12 + d12 + [-.01, .01, -.05], False), True), ('finta, occhiali', mano12(C12 + d12 + [-.01, .01, -.05], False, occhiali=True), True),
+          ('dietro la testa', mano12(C12 + [0, 0, .15]), True), ('dietro la testa di lato', mano12(C12 + [.06, 0, .15]), True),
+          ('finta al sole (niente misure: si tiene)', mano12(C12 + d12 + [-.01, .01, -.05], False, sole=True), False)]
+prova(all(s_ == a_ for _, s_, a_ in mani12), 'la mano: ' + ', '.join(f"{n} {'scartata' if s_ else 'tenuta'}" for n, s_, _ in mani12))
+# 5) le persone che restano: telefono fermo → via dopo 2 analisi senza (prima 0,6 s); telefono che si muove → mai via per le analisi perse
+def persone12(trovata, fermo, tenuta=.6):
+    vista = 0.; mancate = 0; persa = False; via = None
+    for i, (t_, tr, fe) in enumerate(zip(np.arange(len(trovata)) / 15, trovata, fermo)):
+        if tr: vista = t_; mancate = 0; persa = False
+        elif vista > 0 and t_ - vista < tenuta and not persa:
+            if fe:
+                mancate += 1
+                if mancate >= 2: persa = True
+            else: mancate = 0
+        if (persa or t_ - vista >= tenuta) and via is None and not tr and vista > 0: via = t_ - vista
+    return via
+sparita = persone12([True] * 15 + [False] * 15, [True] * 30)
+mossa = rng12.random(300) > .3; mossa[:3] = True
+lampeggi = sum(1 for k_ in range(1, 300) if not mossa[k_] and persone12(list(mossa[:k_ + 1]) + [True], [False] * (k_ + 2)) is not None) 
+singole = [True, True, False, True, True, False, True, False, True, True] * 3
+prova(sparita is not None and sparita <= .14 and lampeggi == 0 and persone12(singole, [True] * 30) is None,
+      f'la persona sparita col telefono fermo va via dopo {sparita:.2f} s di analisi (prima 0,6 s); col telefono che si muove e il 30% di '
+      f'analisi perse non lampeggia mai; un\'analisi persa da sola (fermo) non la toglie')
+# 6) Vision a vuoto col selfie: mani 10 al secondo dopo 10 analisi vuote, persone 5 dopo 8; caldo: 15 e 5; appena trova, come prima
+def analisi12(passo_fn, secondi=10, fps=60, lavoro=.022, da=1.):
+    ultima = -1.; libero = 0.; n_ = 0; vuote = 0                     # contate dopo il primo secondo (le prime analisi a vuoto vanno piene)
+    for i in range(int(fps * secondi)):
+        t_ = i / fps
+        if t_ >= libero and t_ - ultima >= passo_fn(vuote) - .004:
+            ultima = t_; libero = t_ + lavoro; vuote += 1
+            if t_ >= da: n_ += 1
+    return n_ / (secondi - da)
+mani_prima = analisi12(lambda v: 0.); mani_dopo = analisi12(lambda v: .1 if v >= 10 else 0.)
+pers_prima = analisi12(lambda v: 1 / 15, lavoro=.06); pers_dopo = analisi12(lambda v: .2 if v >= 8 else 1 / 15, lavoro=.06)
+prova(mani_dopo <= 10.2 and pers_dopo <= 5.2 and mani_prima >= 29,
+      f'senza mani e senza persone davanti: mani {mani_prima:.0f} → {mani_dopo:.0f} analisi al secondo, persone {pers_prima:.0f} → {pers_dopo:.0f} '
+      f'(il processore neurale che serve anche al viso di ARKit: {mani_prima + pers_prima:.0f} → {mani_dopo + pers_dopo:.0f})')
+# 7) l'ultima immagine arrivata: il main fermo 200 ms (le immagini si accodano), poi 5 ms per immagine
+def coda12(salta):
+    arrivi = np.arange(60) / 60; libero = .2; fatte = []; ultima = -1.
+    for t_ in arrivi:
+        inizio = max(t_, libero)
+        f_ = t_
+        if salta:
+            f_ = max(a_ for a_ in arrivi if a_ <= inizio)            # currentFrame: l'ultima arrivata
+            if f_ <= ultima: libero = inizio + .0002; continue          # già lavorata: si salta
+        ultima = f_; libero = inizio + .005; fatte.append(inizio - f_)
+    return np.array(fatte)
+prima12, dopo12 = coda12(False), coda12(True)
+prova(dopo12.max() < .21 and (dopo12 > .05).sum() < (prima12 > .05).sum() / 3,
+      f'dopo un blocco di 200 ms: immagini lavorate in ritardo oltre 50 ms {int((prima12 > .05).sum())} → {int((dopo12 > .05).sum())}, '
+      f'ritardo medio {prima12.mean() * 1000:.0f} → {dopo12.mean() * 1000:.0f} ms')
 
 n = sum(esiti)
 print(f'\n{n}/{len(esiti)} prove passate')

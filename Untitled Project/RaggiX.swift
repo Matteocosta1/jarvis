@@ -2,6 +2,7 @@
 import Foundation
 import SwiftUI
 import UIKit
+import AVFoundation
 import ARKit
 import SceneKit
 import Vision
@@ -1109,6 +1110,277 @@ nonisolated struct ProiezioneX {
     }
 }
 
+// MARK: - 15.0 (33): la profondità vera del selfie (il sensore TrueDepth)
+
+/// 15.0 (33) (il signore, 18 dic: «correggi questi con massima competenza… non devi andare a tentativi»): la profondità che il
+/// sensore del selfie misura davvero (640×480, circa 15 volte al secondo), copiata piccola (un punto ogni 4: 160×120) e in metri
+/// (0 = nessuna misura), su una coda a parte. Dice dove sta davvero il viso (la testa che ARKit mette di lato: 104 s del video del
+/// 17 dic) e se davanti al viso c'è davvero una mano (102,6–103 s; la mano dietro la testa delle 06:42).
+/// Provato in tools/xray/prova_mani.py (sezione 12) con una scena finta: testa, naso, collo, spalle, muro, mani, occhiali, sole.
+nonisolated struct ProfonditaX: Sendable {
+    let w: Int, h: Int
+    let metri: [Float]
+
+    init(w: Int, h: Int, metri: [Float]) { self.w = w; self.h = h; self.metri = metri }
+
+    /// Dalla mappa del sensore (profondità o disparità, a 16 o 32 bit). Il mezzo float si legge a bit (niente Float16, come Ologramma).
+    init?(_ px: CVPixelBuffer, passo: Int = 4) {
+        let tipo = CVPixelBufferGetPixelFormatType(px)
+        let disparita: Bool, mezzi: Bool
+        switch tipo {
+        case kCVPixelFormatType_DepthFloat32: disparita = false; mezzi = false
+        case kCVPixelFormatType_DepthFloat16: disparita = false; mezzi = true
+        case kCVPixelFormatType_DisparityFloat32: disparita = true; mezzi = false
+        case kCVPixelFormatType_DisparityFloat16: disparita = true; mezzi = true
+        default: return nil
+        }
+        let W = CVPixelBufferGetWidth(px), H = CVPixelBufferGetHeight(px)
+        guard passo >= 1, W >= passo * 16, H >= passo * 16 else { return nil }
+        CVPixelBufferLockBaseAddress(px, .readOnly)
+        defer { CVPixelBufferUnlockBaseAddress(px, .readOnly) }
+        guard let base = CVPixelBufferGetBaseAddress(px) else { return nil }
+        let riga = CVPixelBufferGetBytesPerRow(px)
+        let w = W / passo, h = H / passo
+        var dati = [Float](repeating: 0, count: w * h)
+        for y in 0..<h {
+            let r = base.advanced(by: (y * passo + passo / 2) * riga)
+            for x in 0..<w {
+                let i = x * passo + passo / 2
+                let v = mezzi ? Self.mezzo(r.assumingMemoryBound(to: UInt16.self)[i]) : r.assumingMemoryBound(to: Float.self)[i]
+                let z: Float = disparita ? (v > 0 ? 1 / v : 0) : v
+                dati[y * w + x] = z.isFinite && z > 0.05 && z < 5 ? z : 0
+            }
+        }
+        self.w = w; self.h = h; metri = dati
+    }
+
+    /// Un mezzo float (IEEE 754, 16 bit) in Float.
+    static func mezzo(_ b: UInt16) -> Float {
+        let segno = UInt32(b & 0x8000) << 16
+        let e = UInt32((b >> 10) & 0x1f), m = UInt32(b & 0x3ff)
+        if e == 0 {
+            let v = Float(m) * 5.9604645e-8                   // sottonormale: m · 2⁻²⁴ (0 se m = 0)
+            return segno != 0 ? -v : v
+        }
+        if e == 31 { return m == 0 ? (segno != 0 ? -Float.infinity : Float.infinity) : Float.nan }
+        return Float(bitPattern: segno | ((e + 112) << 23) | (m << 13))
+    }
+
+    /// I metri nel punto `q` della mappa (0…1): la mediana dei valori buoni in un 3×3; nil con meno di 3 (nessuna superficie misurata).
+    func distanza(_ q: SIMD2<Float>) -> Float? {
+        guard q.x >= 0, q.x <= 1, q.y >= 0, q.y <= 1, w > 2, h > 2 else { return nil }
+        let cx = min(w - 1, Int(q.x * Float(w))), cy = min(h - 1, Int(q.y * Float(h)))
+        var b = SIMD16<Float>(repeating: 0)
+        var n = 0
+        for y in max(0, cy - 1)...min(h - 1, cy + 1) {
+            for x in max(0, cx - 1)...min(w - 1, cx + 1) {
+                let z = metri[y * w + x]
+                if z > 0 { b[n] = z; n += 1 }
+            }
+        }
+        guard n >= 3 else { return nil }
+        for i in 1..<n {                                      // al massimo 9 valori: in ordine senza allocare niente
+            let v = b[i]
+            var j = i - 1
+            while j >= 0, b[j] > v { b[j + 1] = b[j]; j -= 1 }
+            b[j + 1] = v
+        }
+        return b[n / 2]
+    }
+}
+
+/// 15.0 (33): come un punto dell'immagine della fotocamera (0…1, nel verso del sensore) cade sulla mappa della profondità: girata o
+/// specchiata, ritagliata se le due hanno proporzioni diverse (la mappa 4:3, l'immagine 16:9), e la distanza lungo l'asse della
+/// fotocamera o in linea retta dal suo centro. Non si indovina: la sceglie la taratura (`TaraturaProfonditaX`).
+nonisolated struct LetturaProfonditaX: Equatable, Sendable {
+    let specchioU: Bool, specchioV: Bool
+    let kx: Float, ky: Float
+    let radiale: Bool
+
+    func punto(_ p: SIMD2<Float>) -> SIMD2<Float> {
+        let u = specchioU ? 1 - p.x : p.x, v = specchioV ? 1 - p.y : p.y
+        return SIMD2<Float>(0.5 + (u - 0.5) * kx, 0.5 + (v - 0.5) * ky)
+    }
+
+    /// Legge la mappa nello stesso modo (le due distanze dello stesso verso non sono letture diverse).
+    func stessaMappa(_ o: LetturaProfonditaX) -> Bool { specchioU == o.specchioU && specchioV == o.specchioV && kx == o.kx && ky == o.ky }
+
+    /// Il numero della lettura per la misura (-profondita): 1 dritta, 2 specchiata in orizzontale, 3 in verticale, 4 girata;
+    /// +4 in linea retta, +8 ritagliata.
+    var numero: Int { 1 + (specchioU ? 1 : 0) + (specchioV ? 2 : 0) + (radiale ? 4 : 0) + (kx < 1 || ky < 1 ? 8 : 0) }
+
+    /// Tutte le letture da provare: le quattro girate, ritagliate se le proporzioni non sono le stesse, con le due distanze.
+    static func candidate(immagine: SIMD2<Float>, mappa: SIMD2<Float>) -> [LetturaProfonditaX] {
+        let ri = immagine.y / max(1, immagine.x), rm = mappa.y / max(1, mappa.x)         // alto su largo
+        var ritagli: [SIMD2<Float>] = [SIMD2<Float>(1, 1)]
+        if abs(ri - rm) > 0.01 * rm { ritagli.append(ri < rm ? SIMD2<Float>(1, ri / rm) : SIMD2<Float>(rm / ri, 1)) }
+        var tutte: [LetturaProfonditaX] = []
+        for k in ritagli {
+            for su in [false, true] {
+                for sv in [false, true] {
+                    for r in [false, true] { tutte.append(LetturaProfonditaX(specchioU: su, specchioV: sv, kx: k.x, ky: k.y, radiale: r)) }
+                }
+            }
+        }
+        return tutte
+    }
+}
+
+/// 15.0 (33): un punto del viso di ARKit in un'immagine: dove cade sull'immagine grezza (0…1, come i punti di Vision) e a che
+/// distanza sta (lungo l'asse della fotocamera e in linea retta).
+nonisolated struct PuntoVisoX: Sendable {
+    let q: SIMD2<Float>
+    let z: Float, r: Float
+}
+
+/// 15.0 (33): l'esame di una mappa: quanti punti del viso di ARKit stanno sulla superficie che il sensore vede (entro 1,5 cm,
+/// tolta la differenza di tutto il viso), al loro posto (`accordo`) e spostati su una griglia di decimi della larghezza del viso:
+/// lo spostamento con l'accordo `migliore` dice dove sta davvero il viso. `lontani`: i punti dove il sensore vede qualcosa almeno
+/// 10 cm dietro il viso di ARKit (il fondo); `validi`: quelli con una misura.
+nonisolated struct EsameVisoX: Sendable {
+    let punti: Int
+    let accordo: Float, migliore: Float, spostamento: Float
+    let lontani: Float, validi: Float
+    let scarto: Float
+
+    /// Il viso di ARKit non è dove il sensore vede il viso: il viso vero sta almeno 0,15 larghezze più in là e ci combacia molto
+    /// meglio, o il viso di ARKit galleggia davanti al fondo (provato: spostato di 0,16 larghezze e oltre sì, fino a 0,12 no).
+    var fuori: Bool {
+        (migliore >= 0.6 && migliore - accordo >= 0.25 && spostamento >= 0.15) || (validi >= 0.5 && lontani >= 0.5)
+    }
+    var bene: Bool { accordo >= 0.5 && !fuori }
+
+    static func esame(_ punti: [PuntoVisoX], mappa: ProfonditaX, lettura L: LetturaProfonditaX, passo: Float, ampiezza: Int) -> EsameVisoX? {
+        let dentro = punti.filter { $0.q.x >= 0 && $0.q.x <= 1 && $0.q.y >= 0 && $0.q.y <= 1 }
+        let n0 = dentro.count
+        guard n0 >= 15 else { return nil }
+        var lo = dentro[0].q, hi = dentro[0].q
+        for p in dentro { lo = simd_min(lo, p.q); hi = simd_max(hi, p.q) }
+        let larga = hi - lo
+        guard larga.x > 0.01, larga.y > 0.01 else { return nil }
+        var diff: [Float] = []
+        diff.reserveCapacity(n0)
+        func prova(_ s: SIMD2<Float>) -> (accordo: Float, scarto: Float, validi: Int, lontani: Int) {
+            diff.removeAll(keepingCapacity: true)
+            var lontani = 0
+            for p in dentro {
+                let q = p.q + s
+                guard q.x >= 0, q.x <= 1, q.y >= 0, q.y <= 1, let d = mappa.distanza(L.punto(q)) else { continue }
+                let x = d - (L.radiale ? p.r : p.z)
+                diff.append(x)
+                if x > 0.10 { lontani += 1 }
+            }
+            guard diff.count >= 3 else { return (0, 0, diff.count, lontani) }
+            diff.sort()
+            let scarto = min(0.10, max(-0.10, diff[diff.count / 2]))
+            var buoni = 0
+            for x in diff where abs(x - scarto) < 0.015 { buoni += 1 }
+            return (Float(buoni) / Float(n0), scarto, diff.count, lontani)
+        }
+        let zero = prova(SIMD2<Float>(0, 0))
+        var migliore = zero.accordo, spostamento: Float = 0
+        if ampiezza > 0 {
+            for i in -ampiezza...ampiezza {
+                for j in -ampiezza...ampiezza where i != 0 || j != 0 {
+                    let a = prova(SIMD2<Float>(Float(i) * passo * larga.x, Float(j) * passo * larga.y)).accordo
+                    if a > migliore { migliore = a; spostamento = Float(i * i + j * j).squareRoot() * passo }
+                }
+            }
+        }
+        return EsameVisoX(punti: n0, accordo: zero.accordo, migliore: migliore, spostamento: spostamento,
+                          lontani: Float(zero.lontani) / Float(n0), validi: Float(zero.validi) / Float(n0), scarto: zero.scarto)
+    }
+}
+
+/// 15.0 (33): la taratura della profondità e l'esame del viso, a ogni mappa nuova (circa 15 al secondo), su una coda a parte.
+/// - Taratura: la lettura con cui il viso di ARKit combacia con la mappa al suo posto (e non spostato), dopo 6 mappe (mezzo
+///   secondo), con un punteggio di almeno 0,6 e 0,2 sopra ogni lettura diversa. Poi si ricontrolla una mappa su 4 e si cambia solo
+///   se un'altra è nettamente meglio. Finché non c'è, niente cambia (provato: si tara dopo 6 mappe anche col viso quasi al centro).
+/// - Il viso fuori posto per due mappe di fila (un ottavo di secondo): la testa si nasconde; torna alla prima mappa buona.
+nonisolated struct TaraturaProfonditaX: Sendable {
+    private(set) var lettura: LetturaProfonditaX?
+    private(set) var candidate: [LetturaProfonditaX] = []
+    private(set) var punteggi: [Float] = []
+    private(set) var mappe = 0
+    private(set) var storto = false
+    private(set) var ultimo: EsameVisoX?
+    private var diFila = 0
+
+    private static func punteggio(_ e: EsameVisoX?) -> Float {
+        guard let e else { return 0 }
+        return e.accordo - 2 * max(0, e.migliore - e.accordo - 0.05)
+    }
+
+    /// Torna se la testa va nascosta (il viso di ARKit non sta dove il sensore vede il viso).
+    mutating func esamina(_ punti: [PuntoVisoX], mappa: ProfonditaX, immagine: SIMD2<Float>) -> Bool {
+        if candidate.isEmpty {
+            candidate = LetturaProfonditaX.candidate(immagine: immagine, mappa: SIMD2<Float>(Float(mappa.w), Float(mappa.h)))
+            punteggi = [Float](repeating: 0, count: candidate.count)
+        }
+        mappe += 1
+        if lettura == nil || mappe % 4 == 0 {
+            for (i, c) in candidate.enumerated() {
+                let p = Self.punteggio(EsameVisoX.esame(punti, mappa: mappa, lettura: c, passo: 0.15, ampiezza: 2))
+                punteggi[i] = mappe == 1 ? p : punteggi[i] * 0.7 + p * 0.3
+            }
+            if let b = punteggi.indices.max(by: { punteggi[$0] < punteggi[$1] }) {
+                let cb = candidate[b]
+                if let l = lettura {
+                    if !cb.stessaMappa(l) {
+                        let ora = candidate.indices.filter { candidate[$0].stessaMappa(l) }.map { punteggi[$0] }.max() ?? 0
+                        if punteggi[b] >= 0.6, punteggi[b] - ora >= 0.3 { lettura = cb }
+                    }
+                } else if mappe >= 6 {
+                    let seconda = candidate.indices.filter { !candidate[$0].stessaMappa(cb) }.map { punteggi[$0] }.max() ?? 0
+                    if punteggi[b] >= 0.6, punteggi[b] - seconda >= 0.2 { lettura = cb }
+                }
+            }
+        }
+        guard let l = lettura else { ultimo = nil; return false }
+        ultimo = EsameVisoX.esame(punti, mappa: mappa, lettura: l, passo: 0.1, ampiezza: 6)
+        guard let e = ultimo else { diFila = 0; return storto }
+        if e.fuori {
+            diFila += 1
+            if diFila >= 2 { storto = true }
+        } else {
+            diFila = 0
+            if e.bene { storto = false }
+        }
+        return storto
+    }
+
+    /// 15.0 (33) · la mano del selfie: i punti del palmo (polso, base del pollice, nocche) sopra il viso, dove il sensore vede la
+    /// superficie del viso (o più lontano) e non una mano davanti: la mano non c'è (Vision la immagina sul viso, 102,6 s del video) o
+    /// sta dietro la testa (il palmo nascosto, le dita di lato). Il viso lì: la media dei tre punti del viso più vicini (entro 0,15
+    /// larghezze del viso), più lo scarto di tutto il viso. Torna quanti punti hanno la misura e quanti sono «dietro»; la mano si
+    /// scarta con almeno 3 dietro e almeno il 60% (provato: la mano vera davanti, anche appoggiata alla guancia, resta).
+    static func manoSulViso(_ palmo: [SIMD2<Float>], viso: [PuntoVisoX], mappa: ProfonditaX, lettura L: LetturaProfonditaX,
+                            scarto: Float, lato: SIMD2<Float>) -> (misurati: Int, dietro: Int) {
+        guard viso.count >= 15 else { return (0, 0) }
+        var minX = Float.greatestFiniteMagnitude, maxX = -Float.greatestFiniteMagnitude
+        for p in viso { let x = p.q.x * lato.x; minX = min(minX, x); maxX = max(maxX, x) }
+        let raggio = 0.15 * (maxX - minX)
+        guard raggio > 1.5 else { return (0, 0) }
+        var misurati = 0, dietro = 0
+        for q in palmo {
+            let pq = q * lato
+            var vicini: [(d: Float, e: Float)] = []
+            for p in viso {
+                let d = simd_distance(p.q * lato, pq)
+                guard d <= raggio else { continue }
+                let e = L.radiale ? p.r : p.z
+                if vicini.count < 3 { vicini.append((d: d, e: e)); vicini.sort { $0.d < $1.d } } else if d < vicini[2].d { vicini[2] = (d: d, e: e); vicini.sort { $0.d < $1.d } }
+            }
+            guard !vicini.isEmpty, let d = mappa.distanza(L.punto(q)) else { continue }
+            var somma: Float = 0, pesi: Float = 0
+            for v in vicini { let w = 1 / max(v.d, 1); somma += v.e * w; pesi += w }
+            misurati += 1
+            if d >= somma / pesi + scarto - 0.015 { dietro += 1 }
+        }
+        return (misurati, dietro)
+    }
+}
+
 /// La geometria di SceneKit di un pezzo di strato.
 enum ForgiaRaggiX {
     static func geometria(_ p: ParteX) -> SCNGeometry? {
@@ -1456,6 +1728,10 @@ final class AltraPersonaX {
     var schermo = CGPoint.zero
     var scambia = false
     var dietro = false
+    /// 15.0 (33) (il signore, 18 dic: le persone restavano fino a 0,6 s dopo che la pagina scorre): le analisi di fila che non la
+    /// trovano col telefono fermo e se per questo è sparita (resta pronta: se torna vicino entro 0,6 s riparte da dov'era).
+    var mancate = 0
+    var persa = false
 
     init(_ p: PersonaRaggiX) { persona = p }
 }
@@ -1558,6 +1834,7 @@ final class RegistaRaggiX: NSObject, ARSessionDelegate {
         let giunture: [String: SIMD3<Float>]               // CORPO: lo scheletro di ARKit così com'è
         let corrette: [String: SIMD3<Float>]               // 15.0 (29): e corretto coi punti di Vision (quello disegnato)
         let faccia: SIMD3<Float>?
+        let fermo: Bool                                    // 15.0 (33): il telefono era fermo (vedi telefonoFermo)
     }
     private var giro = 0
     private var scattoMani: ScattoX?
@@ -1602,6 +1879,29 @@ final class RegistaRaggiX: NSObject, ARSessionDelegate {
     private let codaMani = DispatchQueue(label: "it.discosizer.jarvis.raggix.mani", qos: .userInitiated)
     private let codaPersone = DispatchQueue(label: "it.discosizer.jarvis.raggix.persone", qos: .userInitiated)
     private var lente: CGPoint?                           // spostata col dito (in punti); nil: segue la persona
+    // 15.0 (33) · la profondità del selfie (vedi ProfonditaX): la taratura e l'esame (su una coda a parte, una mappa alla volta),
+    // le ultime tre mappe col viso di quel momento (per la mano), l'ultimo esame, da quando la testa è nascosta e la misura:
+    // -profondita (le mappe, quelle col viso fuori posto, la testa nascosta più a lungo, la lettura scelta) e -scartate (le mani
+    // controllate sul viso, quelle scartate)
+    private var taraturaProfondita = TaraturaProfonditaX()
+    private var profonditaOccupata = false
+    private var ultimeMappe: [(mappa: ProfonditaX, viso: [PuntoVisoX], lettura: LetturaProfonditaX, scarto: Float, quando: TimeInterval)] = []
+    private var verdettoA: TimeInterval = 0
+    private var nascostaDa: TimeInterval = 0
+    private var visoPrimaA: TimeInterval = 0
+    private var proN = 0, proFuori = 0, proBuco: TimeInterval = 0
+    private var scaN = 0, scaVia = 0
+    private let codaProfondita = DispatchQueue(label: "it.discosizer.jarvis.raggix.profondita", qos: .userInitiated)
+    // 15.0 (33) · l'ultima immagine lavorata (si lavora sempre l'ultima arrivata), il telefono fermo (le persone che spariscono),
+    // Vision che rallenta col selfie quando non trova niente, il calore del telefono (e la sua misura, -calore)
+    private var ultimaLavorata: TimeInterval = 0
+    private var camPrima: (t: TimeInterval, M: simd_float4x4)?
+    private var fermoDa: TimeInterval = 0
+    private var personeVuote = 0, maniVuote = 0
+    private var ultimeMani: TimeInterval = 0
+    private var calore = ProcessInfo.ThermalState.nominal
+    private var caloreLetto: TimeInterval = 0
+    private var calN = 0, calAlto = 0, calMax = 0
 
     init(stato: StatoRaggiX) { self.stato = stato; super.init() }
 
@@ -1675,12 +1975,15 @@ final class RegistaRaggiX: NSObject, ARSessionDelegate {
         taratura = 0; proiezioneSicura = false; proiezioniPrima = []; tarataUnaVolta = false; taratureFallite = 0
         giuntureCorrette = [:]; giuntureViste = [:]; principaleDaVision = false
         ultimePersone = 0; visoPrima = nil; visFermoDa = 0; principale.taglio = SIMD4<Float>(repeating: 0)   // 15.0 (32)
+        taraturaProfondita = TaraturaProfonditaX(); profonditaOccupata = false; ultimeMappe = []; verdettoA = 0; nascostaDa = 0   // 15.0 (33)
+        ultimaLavorata = 0; camPrima = nil; fermoDa = 0; personeVuote = 0; maniVuote = 0; ultimeMani = 0
         sollevateCorpo = [:]; sollevateSelfie = [:]; controCorpo = [:]
         filtri2D = [:]; filtro2DA = 0; simile2D = nil; simile2DA = 0; simile2DPiatta = false; principaleDa2D = 0
         principaleVision.vista = 0; principaleVision.bersagli = [:]; principaleVision.giunture = [:]
+        principaleVision.persa = false; principaleVision.mancate = 0
         principale.nascondi([])
         for mano in principale.mani { mano.vista = 0; mano.punti = [:]; mano.velocita = [:]; mano.ripartiDisegno() }
-        for a in altre { a.vista = 0; a.bersagli = [:]; a.giunture = [:]; a.persona.mostra(false) }
+        for a in altre { a.vista = 0; a.bersagli = [:]; a.giunture = [:]; a.persa = false; a.mancate = 0; a.persona.mostra(false) }
         principale.mostra(false)
         principale.veloTesta?.isHidden = m == .selfie         // 15.0 (31): col SELFIE il viso ha il suo velo
         switch m {
@@ -1849,11 +2152,23 @@ final class RegistaRaggiX: NSObject, ARSessionDelegate {
     // MARK: ARSessionDelegate (ARKit consegna sul main: niente delegateQueue)
 
     nonisolated func session(_ session: ARSession, didUpdate frame: ARFrame) {
-        MainActor.assumeIsolated { self.fotogramma(frame) }
+        MainActor.assumeIsolated { self.arriva(frame) }
     }
     nonisolated func session(_ session: ARSession, didFailWithError error: Error) {
         let testo = motivoScansione(error)
         MainActor.assumeIsolated { if !self.fermato { self.stato.mostra([("xr", "RAGGI X · \(testo)")]) } }
+    }
+
+    /// 15.0 (33): ARKit consegna ogni immagine sul main. Se il main è rimasto indietro le immagini si accodano (e ARKit ne trattiene
+    /// le foto): si lavora subito l'ultima arrivata (`currentFrame`) e quelle più vecchie si saltano. La grafica sta sulla foto che lo
+    /// schermo mostra, non su una di prima. La misura -camera conta lo stesso tutte le immagini arrivate.
+    private func arriva(_ frame: ARFrame) {
+        contaCamera(frame.timestamp)
+        var f = frame
+        if let ultima = vista?.session.currentFrame, ultima.timestamp > f.timestamp { f = ultima }
+        guard f.timestamp > ultimaLavorata else { return }
+        ultimaLavorata = f.timestamp
+        fotogramma(f)
     }
 
     private func fotogramma(_ f: ARFrame) {
@@ -1861,6 +2176,8 @@ final class RegistaRaggiX: NSObject, ARSessionDelegate {
         let inizio = CACurrentMediaTime()
         let t = f.timestamp
         let ritardo = inizio - t                              // 15.0 (32): dalla foto a qui (stesso orologio di Vision, vedi -mani)
+        aggiornaFermo(f)                                      // 15.0 (33)
+        if t - caloreLetto >= 1 { calore = ProcessInfo.processInfo.thermalState; caloreLetto = t }
         aggiornaProiezione(f, v)
         let visibile: Bool
         maniViste = []
@@ -1920,12 +2237,16 @@ final class RegistaRaggiX: NSObject, ARSessionDelegate {
                 proiezioneSicura = true
                 tarataUnaVolta = true
                 taratureFallite = 0
+            } else if tarataUnaVolta {
+                // 15.0 (33): già tornata in questa sessione, i conti restano: sono quelli di ARKit per questa immagine e lo specchio non
+                // cambia; una taratura storta è solo SceneKit che ha ancora un'altra immagine (il telefono che si muove). Prima, oltre 8
+                // storte di fila, ogni nome e ogni maschera chiedeva a SceneKit (che aspetta il disegno): le punte di «-nomi» (50 ms
+                // nella 31) proprio mentre ci si muoveva. Si riprova alla taratura dopo.
+                taratureFallite += 1
             } else {
                 taratura = 1                                  // si riprova all'immagine dopo
                 taratureFallite += 1
-                // già tornata in questa sessione: qualche taratura storta di fila è il telefono che si muove, i conti restano;
-                // oltre 8 di fila (circa 0,13 s) si torna a SceneKit come prima
-                if !tarataUnaVolta || taratureFallite > 8 { proiezioneSicura = false }
+                proiezioneSicura = false
             }
         }
         proiezioniPrima = Array(([p] + proiezioniPrima).prefix(2))
@@ -1954,22 +2275,9 @@ final class RegistaRaggiX: NSObject, ARSessionDelegate {
         MaterialiRaggiX.imposta(m, k, v)
     }
 
-    private func misura(_ t: TimeInterval, _ m: ModoRaggiX, lavoro: CFTimeInterval, nomi: CFTimeInterval, ritardo: CFTimeInterval) {
-        guard misureFatte < 6, !inPausa else { return }
-        let ora = CACurrentMediaTime()
-        if misuraDa == 0 {                                    // una finestra nuova, tutto da zero
-            misuraDa = ora
-            camN = 0; camPersi = 0; camBuco = 0; camUltimo = 0
-            lavN = 0; lavLenti = 0; lavMax = 0; nomN = 0; nomLenti = 0; nomMax = 0
-            manN = 0; manLente = 0; manMax = 0
-            perN = 0; perVuote = 0; perMax = 0
-            agArkit = 0; agNessuno = 0; agBuco = 0; agDa = 0
-            visN = 0; visFermi = 0; visBuco = 0; visFermoDa = 0; ritN = 0; ritLenti = 0; ritMax = 0   // 15.0 (32)
-            _ = disegni.leggi(daCapo: true)
-        }
-        ritN += 1
-        if ritardo > 0.05 { ritLenti += 1 }
-        ritMax = max(ritMax, ritardo)
+    /// -camera: le immagini che ARKit consegna (15.0 (33): anche quelle saltate perché ne era già arrivata una più nuova).
+    private func contaCamera(_ t: TimeInterval) {
+        guard misuraDa > 0 else { return }
         if camUltimo > 0 {
             let dt = t - camUltimo
             let mancati = Int((dt * 60).rounded()) - 1
@@ -1978,6 +2286,29 @@ final class RegistaRaggiX: NSObject, ARSessionDelegate {
         }
         camUltimo = t
         camN += 1
+    }
+
+    private func misura(_ t: TimeInterval, _ m: ModoRaggiX, lavoro: CFTimeInterval, nomi: CFTimeInterval, ritardo: CFTimeInterval) {
+        guard misureFatte < 6, !inPausa else { return }
+        let ora = CACurrentMediaTime()
+        if misuraDa == 0 {                                    // una finestra nuova, tutto da zero
+            misuraDa = ora
+            camN = 1; camPersi = 0; camBuco = 0; camUltimo = t        // 15.0 (33): questa immagine è la prima (contaCamera)
+            lavN = 0; lavLenti = 0; lavMax = 0; nomN = 0; nomLenti = 0; nomMax = 0
+            manN = 0; manLente = 0; manMax = 0
+            perN = 0; perVuote = 0; perMax = 0
+            agArkit = 0; agNessuno = 0; agBuco = 0; agDa = 0
+            visN = 0; visFermi = 0; visBuco = 0; visFermoDa = 0; ritN = 0; ritLenti = 0; ritMax = 0   // 15.0 (32)
+            proN = 0; proFuori = 0; proBuco = 0; scaN = 0; scaVia = 0; calN = 0; calAlto = 0; calMax = 0   // 15.0 (33)
+            _ = disegni.leggi(daCapo: true)
+        }
+        ritN += 1
+        if ritardo > 0.05 { ritLenti += 1 }
+        ritMax = max(ritMax, ritardo)
+        calN += 1                                             // 15.0 (33): il calore (0 normale, 1 tiepido, 2 caldo, 3 critico)
+        let livello = calore == .critical ? 3 : calore == .serious ? 2 : calore == .fair ? 1 : 0
+        if livello >= 2 { calAlto += 1 }
+        calMax = max(calMax, livello)
         lavN += 1
         if lavoro > 0.008 { lavLenti += 1 }
         lavMax = max(lavMax, lavoro)
@@ -2007,9 +2338,39 @@ final class RegistaRaggiX: NSObject, ARSessionDelegate {
         // col viso identico all'immagine prima, il tratto fermo più lungo). Esempio: 600 agganciate, 0 ferme: ARKit lo segue sempre
         f.riga(nome + "-ritardo", durata: durata, fotogrammi: ritN, persi: ritLenti, buco: ritMax, hz: 60)
         if m == .selfie { f.riga(nome + "-viso", durata: durata, fotogrammi: visN, persi: visFermi, buco: visBuco, hz: 60) }
+        // 15.0 (33): -profondita (le mappe del sensore arrivate, quelle col viso di ARKit fuori posto, la testa nascosta più a lungo;
+        // sezioni = la lettura scelta, 0 finché non è tarata: vedi LetturaProfonditaX.numero), -scartate (le mani del selfie
+        // controllate sul viso, quelle scartate perché lì il sensore vede il viso e non una mano) e -calore (le immagini, quelle col
+        // telefono caldo o critico; sezioni = il calore più alto: 0 normale, 1 tiepido, 2 caldo, 3 critico)
+        if m == .selfie, proN > 0 {
+            f.riga(nome + "-profondita", durata: durata, fotogrammi: proN, persi: proFuori, buco: proBuco, hz: 15,
+                   sezioni: taraturaProfondita.lettura?.numero ?? 0)
+        }
+        if m == .selfie, scaN > 0 { f.riga(nome + "-scartate", durata: durata, fotogrammi: scaN, persi: scaVia, buco: 0, hz: 60) }
+        f.riga(nome + "-calore", durata: durata, fotogrammi: calN, persi: calAlto, buco: 0, hz: 60, sezioni: calMax)
         misureFatte += 1
         misuraDa = 0
     }
+
+    /// 15.0 (33): il telefono fermo, dalla fotocamera di ARKit tra un'immagine e l'altra: gira meno di 0,35 radianti al secondo (20°)
+    /// e si sposta meno di 15 cm al secondo, da almeno 0,15 s. Col selfie ARKit dà solo come gira (lo spostamento resta zero).
+    private func aggiornaFermo(_ f: ARFrame) {
+        let M = f.camera.transform, t = f.timestamp
+        defer { camPrima = (t: t, M: M) }
+        guard let p = camPrima, t > p.t, t - p.t < 0.2 else { fermoDa = 0; return }
+        let dt = Float(t - p.t)
+        let dq = simd_quatf(M) * simd_quatf(p.M).inverse
+        let angolo = 2 * acos(min(1, abs(dq.real)))
+        let spostamento = simd_distance(SIMD3<Float>(M.columns.3.x, M.columns.3.y, M.columns.3.z),
+                                        SIMD3<Float>(p.M.columns.3.x, p.M.columns.3.y, p.M.columns.3.z))
+        if angolo / dt < 0.35, spostamento / dt < 0.15 {
+            if fermoDa == 0 { fermoDa = t }
+        } else {
+            fermoDa = 0
+        }
+    }
+
+    private func telefonoFermo(_ t: TimeInterval) -> Bool { fermoDa > 0 && t - fermoDa >= 0.15 }
 
     /// 15.0 (29): il conto dell'aggancio per la misura (le immagini senza persona principale e il tratto più lungo senza).
     private func contaAggancio(_ t: TimeInterval, _ visibile: Bool) {
@@ -2034,13 +2395,23 @@ final class RegistaRaggiX: NSObject, ARSessionDelegate {
             visN += 1
             if let prima = visoPrima, simd_equal(prima, viso.transform) {
                 visFermi += 1
-                if visFermoDa == 0 { visFermoDa = visoVisto }
+                if visFermoDa == 0 { visFermoDa = visoPrimaA }
                 visBuco = max(visBuco, t - visFermoDa)
             } else {
                 visFermoDa = 0
             }
         }
         visoPrima = viso.transform
+        visoPrimaA = t
+        // 15.0 (33) (104 s del video del 17 dic: la testa di lato al viso con TESTA AGGANCIATA): il sensore TrueDepth dice dov'è
+        // davvero il viso. Se ARKit lo mette fuori posto, la testa si nasconde e la riga torna a CERCO IL VISO finché ARKit non torna
+        // sul viso (si vede dalla mappa dopo)
+        mandaProfondita(f, v, viso, t)
+        if testaFuoriPosto(t) {
+            visoVisto = 0
+            ultimaFaccia = nil
+            return false
+        }
         visoVisto = t
         principale.mostraSoloTesta(false)                     // 15.0 (31): col SELFIE la persona principale ha sempre il busto
         ultimaFaccia = SIMD3<Float>(viso.transform.columns.3.x, viso.transform.columns.3.y, viso.transform.columns.3.z)
@@ -2154,23 +2525,103 @@ final class RegistaRaggiX: NSObject, ARSessionDelegate {
         }
     }
 
+    // MARK: 15.0 (33) · SELFIE: la profondità vera (TrueDepth)
+
+    /// A ogni mappa del sensore (circa 15 al secondo, insieme alla foto) il viso di ARKit in 111 punti (uno ogni 11 vertici: dove cade
+    /// sull'immagine grezza, come i punti di Vision, e a che distanza) e la mappa vanno alla coda della profondità: copia piccola,
+    /// taratura, esame (circa 1 ms, fuori dal main). Una mappa alla volta; il risultato torna in `riceviProfondita`.
+    private func mandaProfondita(_ f: ARFrame, _ v: ARSCNView, _ viso: ARFaceAnchor, _ t: TimeInterval) {
+        guard !profonditaOccupata, proiezioneSicura, let pr = proiezione, let dati = f.capturedDepthData,
+              abs(f.capturedDepthDataTimestamp - t) < 0.034 else { return }
+        let quadro = v.bounds.size
+        guard quadro.width > 1, quadro.height > 1 else { return }
+        let inversa = f.displayTransform(for: .portrait, viewportSize: quadro).inverted()   // dallo schermo all'immagine grezza
+        let vertici = viso.geometry.vertices
+        let M = viso.transform
+        let C = pr.camera, avanti = pr.avanti
+        var punti: [PuntoVisoX] = []
+        punti.reserveCapacity(vertici.count / 11 + 1)
+        for i in stride(from: 0, to: vertici.count, by: 11) {
+            let w4 = M * SIMD4<Float>(vertici[i], 1)
+            let w = SIMD3<Float>(w4.x, w4.y, w4.z)
+            let z = simd_dot(w - C, avanti)
+            guard z > 0.05 else { continue }
+            let s = pr.schermo(w)
+            let n = CGPoint(x: CGFloat(s.x / pr.W), y: CGFloat(s.y / pr.H)).applying(inversa)
+            punti.append(PuntoVisoX(q: SIMD2<Float>(Float(n.x), Float(n.y)), z: z, r: simd_distance(w, C)))
+        }
+        guard punti.count >= 15 else { return }
+        let faccia = punti
+        // nonisolated(unsafe): la mappa passa alla coda della profondità e qui non si tocca più (come la foto per Vision)
+        nonisolated(unsafe) let mappa = dati.depthDataMap
+        let lato = SIMD2<Float>(Float(f.camera.imageResolution.width), Float(f.camera.imageResolution.height))
+        let prima = taraturaProfondita
+        let g = giro
+        profonditaOccupata = true
+        codaProfondita.async {
+            var tar = prima
+            let piccola = ProfonditaX(mappa)
+            if let piccola { _ = tar.esamina(faccia, mappa: piccola, immagine: lato) }
+            let esito = tar
+            Task { @MainActor in self.riceviProfondita(esito, mappa: piccola, viso: faccia, quando: t, giro: g) }
+        }
+    }
+
+    private func riceviProfondita(_ tar: TaraturaProfonditaX, mappa: ProfonditaX?, viso: [PuntoVisoX], quando: TimeInterval, giro g: Int) {
+        profonditaOccupata = false
+        guard g == giro, !fermato, modo == .selfie else { return }
+        taraturaProfondita = tar
+        if misuraDa > 0 { proN += 1 }
+        guard let mappa, let l = tar.lettura, let e = tar.ultimo else { return }
+        verdettoA = quando
+        if misuraDa > 0, e.fuori { proFuori += 1 }
+        ultimeMappe.append((mappa: mappa, viso: viso, lettura: l, scarto: e.scarto, quando: quando))
+        if ultimeMappe.count > 3 { ultimeMappe.removeFirst(ultimeMappe.count - 3) }
+    }
+
+    /// La testa va nascosta: l'ultimo esame (di al massimo 0,25 s fa) dice che il viso di ARKit non è sul viso vero.
+    private func testaFuoriPosto(_ t: TimeInterval) -> Bool {
+        let fuori = taraturaProfondita.storto && verdettoA > 0 && t - verdettoA < 0.25
+        if fuori {
+            if nascostaDa == 0 { nascostaDa = t }
+            if misuraDa > 0 { proBuco = max(proBuco, t - nascostaDa) }
+        } else {
+            nascostaDa = 0
+        }
+        return fuori
+    }
+
+    /// La mappa (col viso di quel momento) più vicina alla foto delle mani, entro 0,1 s.
+    private func mappaVicina(_ quando: TimeInterval) -> (mappa: ProfonditaX, viso: [PuntoVisoX], lettura: LetturaProfonditaX, scarto: Float, quando: TimeInterval)? {
+        guard let m = ultimeMappe.min(by: { abs($0.quando - quando) < abs($1.quando - quando) }), abs(m.quando - quando) <= 0.1 else { return nil }
+        return m
+    }
+
     /// Vision (15.0 (27): due code, così le mani non aspettano il corpo). Le mani: col SELFIE a ogni immagine (appena l'analisi di
     /// prima è finita), fino a due; nel CORPO un'immagine sì e una no, quelle della persona che segue ARKit. Le persone: 15 volte al
     /// secondo in tutti e due i modi (la persona intera e le braccia col SELFIE, le altre persone, anche quelle in un video). Con la
     /// persona intera col SELFIE le mani non si cercano.
+    /// 15.0 (33): col SELFIE Vision rallenta quando non trova niente: dopo 10 analisi senza mani, 10 al secondo (prima a ogni immagine,
+    /// circa 40 al secondo anche a vuoto: la 31 ne faceva 38 al secondo, quasi tutte oltre 50 ms); dopo 8 analisi senza persone, 5 al
+    /// secondo (nella finestra delle 104 s 121 su 121 erano vuote). Appena trova qualcosa torna come prima. Col telefono caldo
+    /// (ProcessInfo: serio o critico) meno analisi: mani 15 al secondo (CORPO una immagine su 4), persone 5 (CORPO 8). Vision e il
+    /// viso di ARKit lavorano sullo stesso processore neurale: meno analisi a vuoto, più spazio al viso.
     private func mandaAVision(_ f: ARFrame, _ v: ARSCNView, _ m: ModoRaggiX, visibile: Bool) {
         conta += 1
         let davanti = m == .selfie
+        let caldo = calore == .serious || calore == .critical
         let quanteMani: Int
         if davanti {
-            quanteMani = visibile && manoAccesa && !corpoInteroSelfie ? 2 : 0
+            let passo: TimeInterval = caldo ? 1.0 / 15 : (maniVuote >= 10 ? 1.0 / 10 : 0)
+            quanteMani = visibile && manoAccesa && !corpoInteroSelfie && f.timestamp - ultimeMani >= passo - 0.004 ? 2 : 0
         } else {
-            quanteMani = conta % 2 == 0 && manoAccesa && corpoVisto > 0 && f.timestamp - corpoVisto < 0.4 ? 2 : 0
+            quanteMani = conta % (caldo ? 4 : 2) == 0 && manoAccesa && corpoVisto > 0 && f.timestamp - corpoVisto < 0.4 ? 2 : 0
         }
         let cercaMani = quanteMani > 0 && !maniOccupate
         // 15.0 (31): le persone 15 volte al secondo in tutti e due i modi. 15.0 (32): contate col tempo della foto, non con le immagini:
         // il CORPO va a 60 o a 30 immagini al secondo (il 17 dic alle 16:25 a 60: con «una sì e una no» erano 30 analisi al secondo)
-        let cercaPersone = f.timestamp - ultimePersone >= 1.0 / 15 - 0.004 && !personeOccupate
+        let passoPersone: TimeInterval = davanti ? (caldo || personeVuote >= 8 ? 1.0 / 5 : 1.0 / 15) : (caldo ? 1.0 / 8 : 1.0 / 15)
+        let cercaPersone = f.timestamp - ultimePersone >= passoPersone - 0.004 && !personeOccupate
         guard cercaMani || cercaPersone else { return }
         vistaImmagine = f.displayTransform(for: .portrait, viewportSize: v.bounds.size)      // l'app è solo in verticale
         // nonisolated(unsafe): l'immagine passa alle code di Vision e qui non si tocca più (come LiDAR)
@@ -2179,9 +2630,11 @@ final class RegistaRaggiX: NSObject, ARSessionDelegate {
         let fx = f.camera.intrinsics[0][0]
         let lato = SIMD2<Float>(Float(f.camera.imageResolution.width), Float(f.camera.imageResolution.height))
         let scatto = ScattoX(giro: giro, proiezione: proiezioneSicura ? proiezione : nil, giunture: giunture,
-                             corrette: giuntureCorrette.isEmpty ? giunture : giuntureCorrette, faccia: ultimaFaccia)
+                             corrette: giuntureCorrette.isEmpty ? giunture : giuntureCorrette, faccia: ultimaFaccia,
+                             fermo: telefonoFermo(f.timestamp))
         if cercaMani {
             maniOccupate = true
+            ultimeMani = quando
             scattoMani = scatto
             codaMani.async {
                 let e = VisioneRaggiX.mani(immagine, davanti: davanti, quante: quanteMani)
@@ -2245,6 +2698,7 @@ final class RegistaRaggiX: NSObject, ARSessionDelegate {
             perMax = max(perMax, CACurrentMediaTime() - quando)
         }
         guard let scatto = preso, scatto.giro == giro, !fermato, let m = modo, let v = vista else { return }
+        if m == .selfie { personeVuote = trovate.isEmpty ? personeVuote + 1 : 0 }   // 15.0 (33): Vision rallenta a vuoto
         let allora = scatto.proiezione
         let quadro = v.bounds.size
         let schermo = convertitore(v)
@@ -2299,11 +2753,23 @@ final class RegistaRaggiX: NSObject, ARSessionDelegate {
                 if let s = scelto {
                     principaleI = s.i
                     assegna(s.c, a: pv, quando: quando, schermo: schermo, v: v, allora: allora)
+                } else if pv.vista > 0, quando - pv.vista < 0.6 {
+                    manca(pv, fermo: scatto.fermo)            // 15.0 (33): col telefono fermo sparisce dopo due analisi senza
                 }
             }
         }
         let altrePunti = trovate.enumerated().filter { $0.offset != principaleI }.map { $0.element }
-        riceviAltre(altrePunti, quando: quando, fx: fx, lato: lato, schermo: schermo, allora: allora)
+        riceviAltre(altrePunti, quando: quando, fx: fx, lato: lato, schermo: schermo, allora: allora, fermo: scatto.fermo)
+    }
+
+    /// 15.0 (33) (il signore, 18 dic: «altre persone che restano fino a 0,6 secondi dopo che la pagina scorre»): una persona che
+    /// un'analisi non trova. Col telefono fermo Vision vede bene: due analisi di fila senza (circa 0,13 s) e sparisce (resta pronta:
+    /// se torna vicino entro 0,6 s riparte da dov'era, senza salti). Col telefono che si muove le analisi senza non si contano (la
+    /// foto mossa: lì restano 0,6 s, niente lampeggi).
+    private func manca(_ a: AltraPersonaX, fermo: Bool) {
+        guard fermo else { a.mancate = 0; return }
+        a.mancate += 1
+        if a.mancate >= 2 { a.persa = true }
     }
 
     /// Il corpo col SELFIE (15 dic, il signore: «agganci la persona e la mostri tutta, con entrambe le fotocamere»): con la frontale ARKit
@@ -2380,6 +2846,7 @@ final class RegistaRaggiX: NSObject, ARSessionDelegate {
             manMax = max(manMax, ritardo)
         }
         guard let scatto = preso, scatto.giro == giro, !fermato, let m = modo, let v = vista else { return }
+        if m == .selfie { maniVuote = mani.isEmpty ? maniVuote + 1 : 0 }   // 15.0 (33): Vision rallenta a vuoto
         let allora = scatto.proiezione
         guard let o = occhio(v, allora), let cm = corpoM, let G = cm.intest.giunture,
               let mano0 = principale.mani.first, let rW = mano0.riposo["wrist"], let rM = mano0.riposo["middleMCP"] else { return }
@@ -2387,6 +2854,7 @@ final class RegistaRaggiX: NSObject, ARSessionDelegate {
         let schermo = convertitore(v)
         func r(_ k: String) -> SIMD3<Float> { riposoGiuntura(k, G) }
         var prese = Set<Bool>()
+        let profonda = m == .selfie ? mappaVicina(quando) : nil   // 15.0 (33): la mappa del sensore della stessa foto (o la più vicina)
         for punti in mani {
             guard let w2 = punti["wrist"], let m2 = punti["middleMCP"] else { continue }
             let pw = schermo(w2)
@@ -2428,6 +2896,23 @@ final class RegistaRaggiX: NSObject, ARSessionDelegate {
                 d = max(0.1, simd_dot(mg.polso - C, avanti))
                 k = scalaCorpo
                 polsoAllora = mg.polso
+            }
+            // 15.0 (33) (il signore, 18 dic: la mano disegnata sul viso quando la mano non c'è, 102,6–103 s; la mano dietro la testa
+            // disegnata sul viso, aperto dalla 31): il palmo sopra il viso, dove il sensore vede il viso (o più lontano) e non una mano
+            // davanti → la mano non c'è o sta dietro la testa: non si disegna (e se c'era, sparisce subito invece di restare 0,35 s)
+            if let p = profonda {
+                let palmo = ["wrist", "thumbCMC", "indexMCP", "middleMCP", "ringMCP", "littleMCP"].compactMap { punti[$0] }
+                let c = TaraturaProfonditaX.manoSulViso(palmo, viso: p.viso, mappa: p.mappa, lettura: p.lettura, scarto: p.scarto, lato: lato)
+                if c.misurati > 0, misuraDa > 0 { scaN += 1 }
+                if c.dietro >= 3, Float(c.dietro) >= 0.6 * Float(c.misurati) {
+                    if misuraDa > 0 { scaVia += 1 }
+                    // la mano di quel lato vista lì vicino (entro un quarto dello schermo) è andata dietro la testa: via subito
+                    if !prese.contains(destra), let mano = principale.mano(destra: destra), mano.vista > 0, let w = mano.punti["wrist"] {
+                        let q = aSchermo(w, v, allora)
+                        if hypot(CGFloat(q.x) - pw.x, CGFloat(q.y) - pw.y) < v.bounds.width * 0.25 { mano.vista = 0 }
+                    }
+                    continue
+                }
             }
             guard !prese.contains(destra), let mano = principale.mano(destra: destra),
                   let L = giuntureMano(punti, mano: mano, distanza: d, scala: k, v, schermo: schermo, allora: allora) else { continue }
@@ -2484,31 +2969,37 @@ final class RegistaRaggiX: NSObject, ARSessionDelegate {
     /// oltre a quella principale, fino a 3 (le più grandi). Ognuna alla sua distanza, dalla misura del busto o delle spalle (in un video
     /// la persona sembra lontana quanto dice la sua grandezza, e sullo schermo cade giusta), piatta e rivolta alla fotocamera.
     private func riceviAltre(_ trovate: [[String: SIMD2<Float>]], quando: TimeInterval, fx: Float, lato: SIMD2<Float>, schermo: (SIMD2<Float>) -> CGPoint,
-                             allora: ProiezioneX?) {
+                             allora: ProiezioneX?, fermo: Bool) {
         guard let v = vista else { return }
         var candidate = trovate.compactMap { candidato($0, fx: fx, lato: lato, schermo: schermo) }
-        guard !candidate.isEmpty else { return }
-        preparaAltre()
-        guard altrePronte else { return }
-        candidate.sort { $0.grandezza > $1.grandezza }
         var libere = Array(altre.indices)
-        let vicino = v.bounds.width * 0.2
-        for c in candidate.prefix(3) {
-            guard !libere.isEmpty else { break }
-            // la stessa persona di prima (il collo più vicino, entro un quinto dello schermo), se no il posto libero da più tempo
-            let seguita = libere.filter { altre[$0].vista > 0 && quando - altre[$0].vista < 0.6 }
-                .min { hypot(altre[$0].schermo.x - c.collo.x, altre[$0].schermo.y - c.collo.y) < hypot(altre[$1].schermo.x - c.collo.x, altre[$1].schermo.y - c.collo.y) }
-            let i: Int
-            if let s = seguita, hypot(altre[s].schermo.x - c.collo.x, altre[s].schermo.y - c.collo.y) < vicino {
-                i = s
-            } else if let s = libere.filter({ altre[$0].vista == 0 || quando - altre[$0].vista >= 0.6 }).min(by: { altre[$0].vista < altre[$1].vista }) {
-                i = s
-            } else {
-                continue
+        if !candidate.isEmpty { preparaAltre() }
+        if !candidate.isEmpty, altrePronte {
+            candidate.sort { $0.grandezza > $1.grandezza }
+            let vicino = v.bounds.width * 0.2
+            for c in candidate.prefix(3) {
+                guard !libere.isEmpty else { break }
+                // la stessa persona di prima (il collo più vicino, entro un quinto dello schermo), se no il posto libero da più tempo
+                // (15.0 (33): anche quello di una persona sparita, ma da capo: niente scia da dov'era)
+                let seguita = libere.filter { altre[$0].vista > 0 && quando - altre[$0].vista < 0.6 }
+                    .min { hypot(altre[$0].schermo.x - c.collo.x, altre[$0].schermo.y - c.collo.y) < hypot(altre[$1].schermo.x - c.collo.x, altre[$1].schermo.y - c.collo.y) }
+                let i: Int
+                var nuova = false
+                if let s = seguita, hypot(altre[s].schermo.x - c.collo.x, altre[s].schermo.y - c.collo.y) < vicino {
+                    i = s
+                } else if let s = libere.filter({ altre[$0].vista == 0 || quando - altre[$0].vista >= 0.6 || altre[$0].persa })
+                            .min(by: { altre[$0].vista < altre[$1].vista }) {
+                    i = s
+                    nuova = true
+                } else {
+                    continue
+                }
+                libere.removeAll { $0 == i }
+                assegna(c, a: altre[i], quando: quando, schermo: schermo, v: v, allora: allora, nuova: nuova)
             }
-            libere.removeAll { $0 == i }
-            assegna(c, a: altre[i], quando: quando, schermo: schermo, v: v, allora: allora)
         }
+        // 15.0 (33): quelle che questa analisi non ha trovato (anche quando non ha trovato nessuno)
+        for i in libere where altre[i].vista > 0 && quando - altre[i].vista < 0.6 && !altre[i].persa { manca(altre[i], fermo: fermo) }
     }
 
     /// Una persona di Vision: i suoi punti, la distanza (dalla grandezza delle spalle e del busto), il collo sullo schermo, la grandezza
@@ -2542,11 +3033,13 @@ final class RegistaRaggiX: NSObject, ARSessionDelegate {
     }
 
     /// I punti di una persona di Vision nel mondo (alla sua distanza, piatta e rivolta alla fotocamera), per la persona `a`.
-    private func assegna(_ c: CandidatoX, a: AltraPersonaX, quando: TimeInterval, schermo: (SIMD2<Float>) -> CGPoint, v: ARSCNView, allora: ProiezioneX?) {
+    private func assegna(_ c: CandidatoX, a: AltraPersonaX, quando: TimeInterval, schermo: (SIMD2<Float>) -> CGPoint, v: ARSCNView, allora: ProiezioneX?,
+                         nuova: Bool = false) {
         var punti3: [String: SIMD3<Float>] = [:]
         for (k, q) in c.punti { if let w = nelMondo(schermo(q), distanza: c.distanza, v, allora) { punti3[k] = w } }
         if punti3["collo"] == nil, let s1 = punti3["spalla_sx"], let s2 = punti3["spalla_dx"] { punti3["collo"] = (s1 + s2) / 2 }
-        if a.vista == 0 || quando - a.vista >= 0.6 { a.giunture = [:]; a.scambia = false; a.dietro = false; a.traccia.azzera(); a.sollevate = [:] }   // nuova: niente scie
+        if nuova || a.vista == 0 || quando - a.vista >= 0.6 { a.giunture = [:]; a.scambia = false; a.dietro = false; a.traccia.azzera(); a.sollevate = [:] }   // nuova: niente scie
+        a.persa = false; a.mancate = 0                        // 15.0 (33): ritrovata
         a.traccia.aggiorna(punti3, quando: quando)
         a.bersagli = punti3
         a.vista = quando
@@ -2583,7 +3076,7 @@ final class RegistaRaggiX: NSObject, ARSessionDelegate {
     /// Vision, come le altre persone. La bocca chiusa, come col corpo di ARKit.
     private func seguiPrincipaleVision(_ t: TimeInterval, _ v: ARSCNView) -> Bool {
         let a = principaleVision
-        guard a.vista > 0, t - a.vista < 0.6, !a.bersagli.isEmpty, let camera = occhio(v)?.posto else { return false }
+        guard a.vista > 0, t - a.vista < 0.6, !a.persa, !a.bersagli.isEmpty, let camera = occhio(v)?.posto else { return false }
         if !principaleDaVision {                              // appena passata da ARKit a Vision: si parte dai punti nuovi, niente scie
             a.traccia.riparti()
             a.sollevate = corpoVisto > 0 && t - corpoVisto < 1 ? sollevateCorpo : [:]   // 15.0 (30): dalla stessa parte di com'erano con ARKit
@@ -2628,7 +3121,7 @@ final class RegistaRaggiX: NSObject, ARSessionDelegate {
         var quante = 0
         let camera = occhio(v)?.posto
         for a in altre {
-            guard let camera, a.vista > 0, t - a.vista < 0.6, !a.bersagli.isEmpty else { a.persona.mostra(false); continue }
+            guard let camera, a.vista > 0, t - a.vista < 0.6, !a.persa, !a.bersagli.isEmpty else { a.persona.mostra(false); continue }
             a.giunture = a.traccia.giunture(t)                // 15.0 (30): continua a ogni immagine (prima: il 35% verso l'ultimo punto)
             let ok = posaAltra(a, camera: camera)
             a.persona.mostra(ok)

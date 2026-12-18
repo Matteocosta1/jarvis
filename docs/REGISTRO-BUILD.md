@@ -4648,3 +4648,57 @@ Dal video (157 s, build 31) e dalle misure (righe 797–880):
   tutte, come nella 31; 4) scorrere la pagina o passare sulla tastiera: entro un terzo di secondo niente figure né «CORPO AGGANCIATO»
   (le altre persone di Vision possono restare fino a 0,6 s, come prima); 5) SELFIE con le mani alzate e TUTTO acceso: fluido come la
   30 (lo dicono le misure del video); 6) SELFIE con movimenti veloci: se la testa resta di lato, le misure nuove dicono perché.
+
+## 18 dic 2026 · 15.0 (33): i quattro bug aperti degli X-RAY e quello che li rallenta (il signore, 01:58: «trovarli tutti e correggerli con la "massima competenza"… non devi andare a tentativi ma portare risultati e correzioni tangibili»)
+Dalle misure (jarvis_fotogrammi, build 29–31) e dal video delle 16:38 rivisto immagine per immagine (103,4–105,6 s):
+1. **La testa del SELFIE di lato al viso (104–105 s).** La testa e i nomi si muovono (l'app lavora), ma stanno 0,22 larghezze del viso
+   più a destra e in alto per 0,85 s dopo un movimento veloce del telefono, poi tornano sul viso in un'immagine sola: è il viso di
+   ARKit nel posto sbagliato, mentre nella stessa finestra Vision rispondeva dopo un secondo (mani 1053 ms, persone 1005 ms): il
+   processore neurale, che ARKit usa per il viso, era intasato. Due correzioni:
+   - **la profondità vera** (il sensore TrueDepth, 15 mappe al secondo, su una coda a parte, circa 1 ms ognuna): il viso di ARKit
+     (111 punti) confrontato con la superficie che il sensore vede, al suo posto e spostato su una griglia di decimi della larghezza
+     del viso (fino a 0,6). Se il viso vero sta almeno 0,15 larghezze più in là e ci combacia molto meglio (o il viso di ARKit
+     galleggia davanti al fondo) per due mappe di fila, la testa si nasconde (riga «CERCO IL VISO») e torna alla prima mappa buona.
+     Come leggere la mappa (girata, specchiata, ritagliata; distanza lungo l'asse o in linea retta) non si indovina: si tara da sola
+     nelle prime 6 mappe (mezzo secondo) e si ricontrolla una mappa su 4. Finché non è tarata non cambia niente.
+   - **meno lavoro a vuoto sul processore neurale**: col SELFIE Vision cercava le mani a ogni immagine (38 al secondo nella 31, quasi
+     tutte oltre 50 ms dalla foto) e le persone 15 al secondo anche senza nessuno (121 su 121 vuote nella finestra delle 104 s). Ora
+     dopo 10 analisi senza mani 10 al secondo, dopo 8 senza persone 5 al secondo; appena trova qualcosa torna come prima. Col telefono
+     caldo (stato termico serio o critico): mani 15 e persone 5 al secondo (CORPO: mani una immagine su 4, persone 8).
+2. **La mano disegnata sul viso quando non c'è (102,6–103 s)** e **3. la mano dietro la testa disegnata sul viso (dalla 31)**: se il
+   palmo (polso, base del pollice, nocche) sta sopra il viso e lì il sensore vede il viso, o qualcosa più lontano, e non una mano
+   davanti (almeno 3 punti e il 60%), la mano non si disegna; se era la mano di prima andata dietro la testa, sparisce subito (prima
+   restava 0,35 s). La mano vera davanti al viso, anche appoggiata alla guancia, resta. Al sole (il sensore non misura) come prima.
+4. **Le altre persone che restavano fino a 0,6 s dopo lo scorrere della pagina**: col telefono fermo (gira meno di 20° al secondo e
+   si sposta meno di 15 cm al secondo da 0,15 s) una persona che due analisi di fila non trovano sparisce (circa 0,13 s); col telefono
+   che si muove restano 0,6 s come prima (niente lampeggi). Se torna vicino entro 0,6 s riparte da dov'era. Vale anche per la persona
+   principale tenuta da Vision nel CORPO.
+5. **Rallentamenti trovati e tolti:**
+   - **le immagini accodate**: se il main resta indietro, ARKit accoda le immagini e ne trattiene le foto; ora si lavora sempre
+     l'ultima arrivata (`currentFrame`) e quelle vecchie si saltano (prova: dopo un blocco di 200 ms, 13 → 0 immagini lavorate oltre
+     50 ms dalla foto). La misura -camera conta lo stesso tutte le immagini arrivate;
+   - **le punte di «-nomi»** (fino a 50 ms nella 31): dopo 8 tarature storte di fila (il telefono che si muove) ogni nome e ogni
+     maschera chiedeva la posizione a SceneKit, che aspetta il disegno. Ora, tarata una volta nella sessione, la proiezione resta sui
+     conti di ARKit (sono quelli di quell'immagine; lo specchio non cambia).
+6. **Le misure della 32 non sarebbero arrivate**: il server delle misure (`jarvis-fotogrammi`) accettava solo i nomi fino a
+   «-aggancio» e scartava «-viso» e «-ritardo» senza errore. Pubblicato col suo via (18 dic, 02:55, versione 6; gratis, non è il
+   cervello) con anche le nuove: **-profondita** (le mappe, quelle col viso fuori posto, la testa nascosta più a lungo; `sezioni` = la
+   lettura scelta: 1 dritta, 2 specchiata in orizzontale, 3 in verticale, 4 girata, +4 in linea retta, +8 ritagliata, 0 non tarata),
+   **-scartate** (le mani controllate sul viso, quelle scartate) e **-calore** (le immagini, quelle col telefono caldo; `sezioni` = il
+   calore più alto: 0 normale, 1 tiepido, 2 caldo, 3 critico).
+- **Numero di build:** 15.0 (33) (il signore: «15.0 (33)»), iPhone, Watch e complicazione. La 32 non è mai stata installata.
+- Prove: `tools/xray/prova_mani.py` 71/71 (sezione 12 nuova, con `tools/xray/profondita.py`, il gemello in numpy del codice della
+  profondità, e una scena finta: testa, naso, collo, spalle, muro, mani, occhiali, sole). La taratura trova la lettura giusta in 6
+  mappe (dritta, specchiata, in linea retta, ritagliata se l'immagine fosse 16:9, viso quasi al centro, occhiali, 70 cm); col viso al
+  suo posto la testa non si nasconde mai (8 casi: occhiali, sole, muro dietro, girato di 35°, 70 cm, mano davanti a metà o a tutto
+  il viso); nascosta dalla seconda mappa da 0,16 larghezze di viso in su, non fino a 0,12; 11 casi di mani; le persone; Vision a
+  vuoto (mani 30 → 10, persone 15 → 5 al secondo); le immagini accodate.
+- **Da verificare sul telefono** (non provato qui): come ARKit dà davvero la mappa (lo dice `-profondita`: la lettura scelta e se si
+  tara), quanto spesso il telefono è caldo (`-calore`), se ARKit dà il viso identico mentre sbaglia posto (`-viso`) e i ritardi
+  (`-ritardo`). Mockup: niente da cambiare (nessuna grafica nuova). Orologio: niente fotocamera.
+- **Il test** (dopo Pull + Archive + TestFlight della 15.0 (33)): 1) SELFIE, TUTTO acceso: muovere il telefono veloce su e giù 3–4
+  volte, poi tenerlo fermo: la testa resta sul viso o sparisce un attimo («CERCO IL VISO»), mai di lato; 2) SELFIE: la mano davanti
+  al viso (anche appoggiata alla guancia): disegnata; la mano dietro la testa con le dita che spuntano: niente mano sul viso;
+  3) SELFIE senza mani per 10 s, poi alzare la mano: compare subito (entro un decimo di secondo); 4) CORPO sulla pagina di foto del
+  video: scorrere col telefono fermo: le figure spariscono entro un quarto di secondo; muovendo il telefono restano senza lampeggiare;
+  5) poi «analizza il test»: si leggono -profondita, -scartate, -calore, -viso e -ritardo.

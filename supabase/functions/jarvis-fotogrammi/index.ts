@@ -19,7 +19,12 @@ const MOVIMENTI = new Set(["tira", "pila", "bordo", "aggancio", "alta", "alta-vi
 // 15.0 (24) (15 dic, pezzo 1 della fluidità degli X-RAY): ogni 10 s di raggi X, quattro righe misurate dall'app a 60 Hz;
 // 15.0 (27) (16 dic): la quinta, «-mani» (le analisi delle mani di Vision: quante, quante oltre 50 ms dalla foto, la più lenta);
 // 15.0 (29) (16 dic): «-persone» (le analisi delle persone di Vision) e «-aggancio» (immagini con ARKit, senza persona, tratto più lungo senza)
-const ammessa = (m: string) => MOVIMENTI.has(m) || /^rec-[a-z]{1,12}$/.test(m) || /^xray-(selfie|corpo)-(disegno|camera|lavoro|nomi|mani|persone|aggancio)$/.test(m);
+// 15.0 (32) (17 dic): «-viso» (il viso del selfie identico all'immagine prima) e «-ritardo» (le immagini arrivate oltre 50 ms dopo la foto);
+// prima non erano in questa lista e il server le scartava senza dirlo. 15.0 (33) (18 dic): «-profondita» (le mappe del sensore TrueDepth,
+// quelle col viso di ARKit fuori posto, la testa nascosta più a lungo; sezioni = la lettura scelta), «-scartate» (le mani del selfie
+// controllate sul viso, quelle scartate) e «-calore» (le immagini, quelle col telefono caldo; sezioni = il calore più alto, 0–3)
+const ammessa = (m: string) => MOVIMENTI.has(m) || /^rec-[a-z]{1,12}$/.test(m) ||
+  /^xray-(selfie|corpo)-(disegno|camera|lavoro|nomi|mani|persone|aggancio|viso|ritardo|profondita|scartate|calore)$/.test(m);
 const intero = (v: unknown, max: number) => { const n = Math.round(Number(v)); return Number.isFinite(n) ? Math.max(0, Math.min(max, n)) : null; };
 
 Deno.serve(async (req) => {
