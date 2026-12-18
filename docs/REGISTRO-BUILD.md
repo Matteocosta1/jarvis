@@ -4693,6 +4693,8 @@ Dalle misure (jarvis_fotogrammi, build 29–31) e dal video delle 16:38 rivisto 
   suo posto la testa non si nasconde mai (8 casi: occhiali, sole, muro dietro, girato di 35°, 70 cm, mano davanti a metà o a tutto
   il viso); nascosta dalla seconda mappa da 0,16 larghezze di viso in su, non fino a 0,12; 11 casi di mani; le persone; Vision a
   vuoto (mani 30 → 10, persone 15 → 5 al secondo); le immagini accodate.
+- **Compila verde** (9dcbb78, run 50205094390): 0 errori, 0 warning, 137 prove della voce, prove del dialogo, 11 minuti. Minuti
+  GitHub: 0 (repository pubblico, `billable {}`). Crediti API: 0 (anche la funzione delle misure: niente modello).
 - **Da verificare sul telefono** (non provato qui): come ARKit dà davvero la mappa (lo dice `-profondita`: la lettura scelta e se si
   tara), quanto spesso il telefono è caldo (`-calore`), se ARKit dà il viso identico mentre sbaglia posto (`-viso`) e i ritardi
   (`-ritardo`). Mockup: niente da cambiare (nessuna grafica nuova). Orologio: niente fotocamera.
