@@ -132,6 +132,27 @@ enum Seguito {
     }
 }
 
+/// MARK X · BROWSER VIDEO a voce: «fammi vedere dei video di Daft Punk dal vivo», «cercami i video del Milan».
+/// 15.0 (34) (il signore, 19 dic: «non dovevi aprire il browser, dovevi rispondere»): è un ordine solo se la frase comincia
+/// con la richiesta (il verbo fra le prime tre parole, «video» poco dopo); un discorso che più avanti contiene «voglio» e «video»
+/// va a JARVIS. Le parole arrivano già come in `riconosci` (minuscole, senza accenti né «Jarvis» davanti).
+nonisolated enum RicercaVideoAVoce {
+    static let verbi: Set<String> = ["fammi", "cercami", "cerca", "mostrami", "trovami", "metti", "voglio"]
+
+    /// Cosa cercare su YouTube; nil se la frase non è una richiesta di video.
+    static func cosa(_ t: [String]) -> String? {
+        guard let k = t.firstIndex(where: { $0 == "video" || $0 == "filmati" }), k + 1 < t.count,
+              let v = t[..<k].firstIndex(where: { verbi.contains($0) }), v <= 2, k - v <= 5 else { return nil }
+        var resto = Array(t[(k + 1)...])
+        if let p = resto.first, ["di", "del", "della", "dello", "dei", "degli", "delle", "su", "sul", "sulla", "con"].contains(p) { resto.removeFirst() }
+        if resto.last == "youtube" { resto.removeLast(); if resto.last == "su" { resto.removeLast() } }
+        // 5 dic: «fammi un video col flash» è un video da registrare (Occhi), non una ricerca su YouTube
+        let soloFlash = resto.allSatisfy { ["col", "con", "il", "la", "flash", "torcia", "luce", "acceso", "accesa"].contains($0) }
+        guard !resto.isEmpty, !resto.contains("jarvis"), !soloFlash else { return nil }
+        return resto.joined(separator: " ")
+    }
+}
+
 /// I reparti che si aprono a voce.
 enum Reparto: String, Identifiable, Equatable {
     // INTELLIGENCE e sensi
@@ -451,18 +472,10 @@ enum ComandoVocale: Equatable {
         if let p = paginaMarkX(t) { return p }
         #endif
         #if os(iOS)
-        // MARK X · BROWSER VIDEO: «fammi vedere dei video di Daft Punk dal vivo», «cercami i video del Milan» (anche frasi lunghe)
-        if let k = t.firstIndex(where: { $0 == "video" || $0 == "filmati" }), k + 1 < t.count, t[..<k].contains(where: { ["fammi", "cercami", "cerca", "mostrami", "trovami", "metti", "voglio"].contains($0) }) {
-            var resto = Array(t[(k + 1)...])
-            if let p = resto.first, ["di", "del", "della", "dello", "dei", "degli", "delle", "su", "sul", "sulla", "con"].contains(p) { resto.removeFirst() }
-            if resto.last == "youtube" { resto.removeLast(); if resto.last == "su" { resto.removeLast() } }
-            // 5 dic: «fammi un video col flash» è un video da registrare (Occhi), non una ricerca su YouTube
-            let soloFlash = resto.allSatisfy { ["col", "con", "il", "la", "flash", "torcia", "luce", "acceso", "accesa"].contains($0) }
-            if !resto.isEmpty, !resto.contains("jarvis"), !soloFlash {
-                let q = resto.joined(separator: " ")
-                CercaVideo.richiesta = (q, Date())              // il Browser la prende appena si apre (entro 8 s)
-                return .apri(.browser)
-            }
+        // MARK X · BROWSER VIDEO: «fammi vedere dei video di Daft Punk dal vivo», «cercami i video del Milan» (RicercaVideoAVoce)
+        if let q = RicercaVideoAVoce.cosa(t) {
+            CercaVideo.richiesta = (q, Date())                  // il Browser la prende appena si apre (entro 8 s)
+            return .apri(.browser)
         }
         #endif                                                  // (il Browser è solo dell'iPhone: l'orologio non conosce CercaVideo)
         guard !t.isEmpty, t.count <= 8 else { return nil }

@@ -172,7 +172,7 @@ struct VistaImmagini: View {
                             .tint(Color.ciano)                     // 4 nov (il signore): ciano come il resto, mai il blu di iOS
                     }
                 }
-                ToolbarItem(placement: .confirmationAction) { Button("Chiudi") { chiudi() }.tint(Color.ciano) }
+                ToolbarItem(placement: .confirmationAction) { Button("Chiudi") { Suoni.tocco(); chiudi() }.tint(Color.ciano) }
             }
             .toolbarBackground(.black, for: .navigationBar)
             .sheet(item: $pagina) { p in BrowserInterno(url: p.url).ignoresSafeArea() }

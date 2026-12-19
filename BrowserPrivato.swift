@@ -288,7 +288,7 @@ struct BrowserPrivato: View {
                             .padding(.horizontal, 22).padding(.vertical, 10)
                             .overlay(Capsule().stroke(Color.ciano))
                     }
-                    Button("Chiudi") { chiudi() }.foregroundStyle(Color.tenue)
+                    Button("Chiudi") { Suoni.tocco(); chiudi() }.foregroundStyle(Color.tenue)
                 }
             }
             .foregroundStyle(Color.ciano)
@@ -547,7 +547,7 @@ struct PaginaBrowser: View {
                         .lineLimit(1)
                         .foregroundStyle(.white)
                     Spacer()
-                    Button { nav.chiudiPopup() } label: {
+                    Button { Suoni.tocco(); nav.chiudiPopup() } label: {
                         Image(systemName: "xmark.circle.fill").font(.system(size: 26))
                     }
                     .accessibilityLabel("Chiudi il pop-up")
@@ -673,7 +673,7 @@ struct VistaCronologiaBrowser: View {
             .navigationBarTitleDisplayMode(.inline)
             .toolbarColorScheme(.dark, for: .navigationBar)
             .toolbar {
-                ToolbarItem(placement: .confirmationAction) { Button("Chiudi") { chiudi() }.tint(accento) }
+                ToolbarItem(placement: .confirmationAction) { Button("Chiudi") { Suoni.tocco(); chiudi() }.tint(accento) }
                 ToolbarItem(placement: .bottomBar) {
                     Button(role: .destructive) { chiediCancella = true } label: { Label("Cancella…", systemImage: "trash") }
                         .tint(.red)

@@ -4704,3 +4704,31 @@ Dalle misure (jarvis_fotogrammi, build 29–31) e dal video delle 16:38 rivisto 
   3) SELFIE senza mani per 10 s, poi alzare la mano: compare subito (entro un decimo di secondo); 4) CORPO sulla pagina di foto del
   video: scorrere col telefono fermo: le figure spariscono entro un quarto di secondo; muovendo il telefono restano senza lampeggiare;
   5) poi «analizza il test»: si leggono -profondita, -scartate, -calore, -viso e -ritardo.
+
+## 19 dic 2026 · 15.0 (34): il tocco nuovo, «Chiudi» che suona come la X, la ricerca video a voce solo come ordine (il signore, 06:41: «metti il suono UI button 04… come nel mockup, uguale. E la correzione per il video… massima competenza»)
+1. **Il tocco nuovo.** Il suono di `Suoni.tocco()` (icone, X, tasti: `tick.m4a`, lo stesso per l'orologio, `SuoniOrologio.tick()`) è
+   «mini UI button 04», scelto dal signore fra tre provati nelle copie del mockup (tocco 1, 2, 3). Il file è lo stesso suono della
+   copia «tocco 1» (48 kHz stereo), in AAC 256 kbps: 0,323 s, parte senza ritardo (controllato decodificandolo: 0 campioni di
+   scarto, errore 3%). Volume come prima (100%).
+2. **«Chiudi» suona come la X.** Prima il «Chiudi» in alto nelle sezioni (BarraSezione, quindi anche Vitals, Confidente, Ricordi,
+   Bea, Spesa, Wiretap, Archivio, Impostazioni, Studio/Social) era muto, mentre la X suonava il tocco. Ora tutti i «Chiudi» e le X
+   che chiudono suonano il tocco: BarraSezione, il Browser privato (blocco, pop-up, foglio), l'aiuto di Bea, i video del Browser,
+   la Galleria, RICORDI nella 3V e, sull'orologio, il «Chiudi» della Sentinella. Dove il tasto suonava già (Occhi, Profiler,
+   Satellite, Sentinella, Trainer, «‹ Workshop»…) non cambia niente (niente doppio). Le X che non chiudono (cancella la ricerca,
+   togli la foto dalla chat) restano mute come prima.
+3. **La ricerca video a voce solo come ordine.** Il 19 dic alle 02:21 un discorso lungo (circa un minuto) che conteneva «voglio» e
+   più avanti «video» è stato preso per «fammi vedere dei video di…»: l'app ha aperto il Browser con la ricerca (browser-video alle
+   02:21:57) e la frase non è mai arrivata al cervello (che dopo ha detto, giustamente, di non averla sentita). La regola valeva
+   per tutta la frase. Ora (`RicercaVideoAVoce.cosa`, in ComandiVocali.swift) è un ordine solo se la frase comincia con la
+   richiesta: il verbo (fammi, cercami, cerca, mostrami, trovami, metti, voglio) fra le prime tre parole e «video» al massimo cinque
+   parole dopo. «Fammi vedere dei video di Daft Punk dal vivo», «cercami i video del Milan», «Jarvis, per favore fammi vedere i
+   video del concerto» funzionano come prima; un discorso va a JARVIS. Il cervello non si tocca.
+- **Mockup:** il tocco è lo stesso suono e ogni «Chiudi» e X di chiusura lo suona (`aTick`), come nell'app; `tools/prova_mockup.py`
+  prima di aggiornarlo. Le tre copie di prova (tocco 1, 2, 3) restano come erano.
+- **Prove:** «Prove della voce» con 10 frasi nuove (`RicercaVideoAVoce`, presa dal codice vero da `.github/prove/estrai.py`).
+- **Numero di build:** 15.0 (34) (il signore: «metti il suono… e la correzione per il video»), iPhone, Watch e complicazione.
+- **Il test** (dopo Pull + Archive + TestFlight): 1) toccare un'icona della corona e la X degli Occhi: il suono nuovo; 2) aprire il
+  Meteo e toccare «Chiudi»: lo stesso suono; 3) sull'orologio, Sentinella › «Chiudi»: lo stesso suono; 4) dire «Jarvis, fammi vedere
+  dei video dei Daft Punk»: si apre il Browser coi video; 5) parlare a JARVIS con una frase lunga che a metà dice «voglio» e più
+  avanti «video» (per esempio «secondo me è diventato un gioco dove io voglio che lo ammetta, e poi ho visto un video su questa
+  cosa»): JARVIS risponde, il Browser non si apre.

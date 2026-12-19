@@ -886,7 +886,7 @@ struct VistaAiutoBea: View {
                     Button("Chiama il 112", role: .destructive) { if let u = URL(string: "tel:112") { apriURL(u) } }
                     Button("Annulla", role: .cancel) {}
                 } message: { Text(indirizzo.map { "Bea è qui: \($0)" } ?? "Il numero unico di emergenza.") }
-                Button("Chiudi") { chiudi() }.font(.system(size: 14, design: .monospaced)).foregroundStyle(Color.tenue).padding(.top, 6)
+                Button("Chiudi") { Suoni.tocco(); chiudi() }.font(.system(size: 14, design: .monospaced)).foregroundStyle(Color.tenue).padding(.top, 6)
             }
             .padding(24)
         }

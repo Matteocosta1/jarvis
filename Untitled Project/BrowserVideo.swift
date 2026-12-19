@@ -91,7 +91,7 @@ struct VisoreVideo: View {
                         Text("«\(cerca)»").font(.system(size: 12)).foregroundStyle(.white.opacity(0.8)).lineLimit(1)
                     }
                     Spacer()
-                    Button("Chiudi") { if aperto != nil { withAnimation { aperto = nil } } else { chiudi() } }
+                    Button("Chiudi") { Suoni.tocco(); if aperto != nil { withAnimation { aperto = nil } } else { chiudi() } }
                         .font(.system(size: 13, weight: .semibold))
                 }
                 .padding(.horizontal, 16).padding(.top, 8)

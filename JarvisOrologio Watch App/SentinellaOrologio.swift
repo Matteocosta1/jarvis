@@ -258,7 +258,7 @@ struct VistaAllarmeOrologio: View {
                 Button(role: .destructive) { Task { await s.disattiva(); chiudi() } } label: {
                     Label("Disattiva", systemImage: "shield.slash")
                 }
-                Button("Chiudi") { s.smettiDiGuardare(); chiudi() }
+                Button("Chiudi") { SuoniOrologio.tick(); s.smettiDiGuardare(); chiudi() }
             }
         }
         .onAppear { lampo = true }

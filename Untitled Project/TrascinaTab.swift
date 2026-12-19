@@ -1440,7 +1440,7 @@ struct LettorePosta: View {
                             .font(.system(size: 9, weight: .semibold, design: .monospaced)).tracking(1.6)
                             .foregroundStyle(Olo.azzurro.opacity(0.85)).lineLimit(1)
                         Spacer(minLength: 8)
-                        Button("Chiudi") { chiudi() }
+                        Button("Chiudi") { Suoni.tocco(); chiudi() }
                             .font(.system(size: 13, weight: .semibold)).foregroundStyle(Olo.azzurro)
                     }
                     Text(l.oggetto)

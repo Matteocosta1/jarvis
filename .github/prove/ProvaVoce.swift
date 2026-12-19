@@ -170,6 +170,28 @@ struct ProvaVoce {
             controlla(frase, atteso, v == true ? "davanti" : v == false ? "dietro" : "gira")
         }
 
+        // 15.0 (34) (il signore, 19 dic: «non dovevi aprire il browser, dovevi rispondere»): la ricerca video è un ordine solo se la
+        // frase comincia con la richiesta; un discorso che più avanti contiene «voglio» e «video» va a JARVIS
+        print("\n== la ricerca video a voce (RicercaVideoAVoce): l'ordine all'inizio apre il Browser, il discorso va a JARVIS ==")
+        func parole(_ frase: String) -> [String] {                   // come in ComandoVocale.riconosci: minuscole, senza accenti né «Jarvis»
+            var t = frase.folding(options: [.diacriticInsensitive, .caseInsensitive], locale: Locale(identifier: "it_IT")).lowercased()
+                .replacingOccurrences(of: "[^a-z0-9 ]", with: " ", options: .regularExpression)
+                .split(separator: " ").map(String.init)
+            while let p = t.first, ["ehi", "ok", "hey", "jarvis", "giarvis", "jervis"].contains(p) { t.removeFirst() }
+            return t
+        }
+        let video: [(String, String)] = [
+            ("Jarvis, fammi vedere dei video di Daft Punk dal vivo", "VIDEO daft punk dal vivo"), ("cercami i video del Milan", "VIDEO milan"),
+            ("mostrami qualche video di gatti su YouTube", "VIDEO gatti"), ("metti un video dei Daft Punk", "VIDEO daft punk"),
+            ("voglio vedere dei video di cucina giapponese", "VIDEO cucina giapponese"),
+            ("Jarvis, per favore fammi vedere i video del concerto", "VIDEO concerto"), ("fammi un video col flash", "cervello"),
+            ("boh, secondo me è diventato un gioco dove io voglio che lo ammetta, e poi ho visto un video su questa cosa", "cervello"),
+            ("voglio dirti una cosa, ieri sera ho visto un video bellissimo", "cervello"), ("ho visto un video di gatti", "cervello"),
+        ]
+        for (frase, atteso) in video {
+            controlla(frase, atteso, RicercaVideoAVoce.cosa(parole(frase)).map { "VIDEO \($0)" } ?? "cervello")
+        }
+
         print("\n== la posizione detta (Regia.ordinale) ==")
         for (detto, atteso) in [("la prima", "1"), ("seconda", "2"), ("3", "3"), ("l'ultima", "-1"), ("la penultima", "-2"), ("lavori", "nil")] {
             controlla(detto, atteso, Regia.ordinale(detto).map { String($0) } ?? "nil")
