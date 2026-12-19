@@ -17,7 +17,36 @@ function uguali(a: string, b: string) {
 }
 
 // ───────── I controlli ─────────
-type Esito = { nome: string; ok: boolean; dettaglio?: string };
+// 19 dic (il signore: «quali erano i sistemi che non funzionavano?»): il dettaglio è in italiano e si legge dopo il nome del
+// sistema («il Briefing del mattino non ha risposto entro 20 secondi»); il motivo tecnico resta nello storico (campo tecnico).
+type Esito = { nome: string; ok: boolean; dettaglio?: string; tecnico?: string };
+
+/// Il sistema con l'articolo, per le frasi delle notifiche.
+const CON_ARTICOLO: Record<string, string> = {
+  "Chiave Anthropic": "la chiave Anthropic", "Langfuse": "Langfuse", "Cervello": "il cervello", "Cervello (database)": "il cervello col database",
+  "Tocco d'aiuto di Bea": "il tocco d'aiuto di Bea", "Allarme battito": "l'allarme battito", "Briefing del mattino": "il Briefing del mattino", "Ascolto": "l'ascolto",
+};
+const conArticolo = (nome: string) => CON_ARTICOLO[nome] ?? nome;
+
+/// Una chiamata che non è tornata: tempo scaduto o niente collegamento, detto in italiano.
+function nonTornata(e: unknown, secondi: number): { dettaglio: string; tecnico: string } {
+  const err = e as Error;
+  const tempo = err?.name === "TimeoutError" || /timed out|timeout/i.test(err?.message ?? "");
+  return { dettaglio: tempo ? `non ha risposto entro ${secondi} secondi` : "non è raggiungibile", tecnico: String(err?.message ?? e).slice(0, 120) };
+}
+
+/// La notifica di un guasto: «Controllo dei sistemi delle 11:07: il Briefing del mattino non ha risposto entro 20 secondi, Sir.»
+function fraseGuasti(guasti: Esito[], ora: string): string {
+  return `Controllo dei sistemi delle ${ora}: ${guasti.map((g) => `${conArticolo(g.nome)} ${g.dettaglio ?? "non risponde"}`).join("; ")}, Sir.`;
+}
+
+/// La notifica del ritorno, coi sistemi che prima non andavano: «… delle 12:07: il Briefing del mattino risponde di nuovo, Sir.»
+function fraseRitorno(primaGuasti: string[], ora: string): string {
+  if (!primaGuasti.length) return `Controllo dei sistemi delle ${ora}: i sistemi che non andavano rispondono di nuovo, Sir.`;
+  const nomi = primaGuasti.map(conArticolo);
+  const elenco = nomi.length === 1 ? nomi[0] : `${nomi.slice(0, -1).join(", ")} e ${nomi[nomi.length - 1]}`;
+  return `Controllo dei sistemi delle ${ora}: ${elenco} ${nomi.length === 1 ? "risponde" : "rispondono"} di nuovo, Sir.`;
+}
 
 /// Una funzione è viva se risponde «non autorizzato» a chi bussa senza chiave (401): vuol dire che è accesa e si difende.
 async function bussa(nome: string, slug: string, metodo = "POST"): Promise<Esito> {
@@ -28,9 +57,9 @@ async function bussa(nome: string, slug: string, metodo = "POST"): Promise<Esito
     });
     const corpo = await r.text().catch(() => "");
     // 401 con il nostro messaggio d'errore: la funzione è accesa e si difende (non il cancello di Supabase davanti)
-    return r.status === 401 && /"errore"/.test(corpo) ? { nome, ok: true } : { nome, ok: false, dettaglio: `risponde ${r.status}` };
+    return r.status === 401 && /"errore"/.test(corpo) ? { nome, ok: true } : { nome, ok: false, dettaglio: "risponde con un errore", tecnico: `HTTP ${r.status}` };
   } catch (e) {
-    return { nome, ok: false, dettaglio: `non risponde (${(e as Error).message.slice(0, 80)})` };
+    return { nome, ok: false, ...nonTornata(e, 20) };
   }
 }
 
@@ -44,9 +73,9 @@ async function cervelloVero(): Promise<Esito> {
       body: JSON.stringify({ bea: true }),
     });
     const d = await r.json().catch(() => null);
-    return r.ok && d && !d.errore ? { nome, ok: true } : { nome, ok: false, dettaglio: `risponde ${r.status}${d?.errore ? `: ${String(d.errore).slice(0, 80)}` : ""}` };
+    return r.ok && d && !d.errore ? { nome, ok: true } : { nome, ok: false, dettaglio: "risponde con un errore", tecnico: `HTTP ${r.status}${d?.errore ? `: ${String(d.errore).slice(0, 80)}` : ""}` };
   } catch (e) {
-    return { nome, ok: false, dettaglio: `non risponde (${(e as Error).message.slice(0, 80)})` };
+    return { nome, ok: false, ...nonTornata(e, 25) };
   }
 }
 
@@ -60,12 +89,13 @@ async function chiaveAnthropic(): Promise<Esito> {
   try {
     const r = await fetch("https://api.anthropic.com/v1/models?limit=1", { headers: { "x-api-key": k, "anthropic-version": "2023-06-01" }, signal: AbortSignal.timeout(15_000) });
     if (r.ok) return { nome, ok: true };
-    if (r.status === 401) return { nome, ok: false, dettaglio: "non valida: va rifatta nella Console e messa nei segreti di Supabase" };
-    if (r.status === 403) return { nome, ok: false, dettaglio: "rifiutata per i permessi: va controllata nella Console" };
+    if (r.status === 401) return { nome, ok: false, dettaglio: "non è valida: va rifatta nella Console e messa nei segreti di Supabase" };
+    if (r.status === 403) return { nome, ok: false, dettaglio: "è rifiutata per i permessi: va controllata nella Console" };
     // 429/5xx: Anthropic occupato o giù, non la chiave
-    return { nome, ok: false, dettaglio: `Anthropic risponde ${r.status}` };
+    return { nome, ok: false, dettaglio: "non si può provare: Anthropic risponde con un errore", tecnico: `HTTP ${r.status}` };
   } catch (e) {
-    return { nome, ok: false, dettaglio: `Anthropic non risponde (${(e as Error).message.slice(0, 80)})` };
+    const t = nonTornata(e, 15);
+    return { nome, ok: false, dettaglio: `non si può provare: Anthropic ${t.dettaglio}`, tecnico: t.tecnico };
   }
 }
 async function langfuse(): Promise<Esito | null> {
@@ -81,10 +111,10 @@ async function langfuse(): Promise<Esito | null> {
     });
     if (r.ok) return { nome, ok: true };
     if (r.status === 401 || r.status === 403) return { nome, ok: false, dettaglio: "rifiuta le chiavi: vanno ricontrollate nei segreti di Supabase" };
-    if (r.status === 404 || r.status === 410) return { nome, ok: false, dettaglio: `l'indirizzo delle tracce non esiste più (${r.status}): il tracciamento è perso` };
-    return { nome, ok: false, dettaglio: `risponde ${r.status}` };
+    if (r.status === 404 || r.status === 410) return { nome, ok: false, dettaglio: "ha perso l'indirizzo delle tracce: il tracciamento è perso", tecnico: `HTTP ${r.status}` };
+    return { nome, ok: false, dettaglio: "risponde con un errore", tecnico: `HTTP ${r.status}` };
   } catch (e) {
-    return { nome, ok: false, dettaglio: `non risponde (${(e as Error).message.slice(0, 80)})` };
+    return { nome, ok: false, ...nonTornata(e, 15) };
   }
 }
 
@@ -137,6 +167,7 @@ async function avvisa(titolo: string, testo: string, urgente: boolean) {
   return inviate;
 }
 
+const oraMinutiRoma = () => new Intl.DateTimeFormat("it-IT", { timeZone: "Europe/Rome", hour: "2-digit", minute: "2-digit", hour12: false }).format(new Date());   // «11:07»
 const oraRoma = () => Number(new Intl.DateTimeFormat("it-IT", { timeZone: "Europe/Rome", hour: "2-digit", hour12: false }).format(new Date()));
 const giornoRoma = (d = new Date()) => new Intl.DateTimeFormat("sv-SE", { timeZone: "Europe/Rome" }).format(d);   // AAAA-MM-GG
 
@@ -157,7 +188,7 @@ Deno.serve(async (req) => {
   const guasti = esiti.filter((e) => !e.ok);
   // { verifica: true }: solo i controlli, senza notifiche e senza scrivere nello storico (per provarlo a mano)
   if (corpo?.verifica === true) return json({ ok: guasti.length === 0, esiti, verifica: true });
-  const { data: ultimi } = await db.from("jarvis_systems").select("ok, avvisato, creato").order("creato", { ascending: false }).limit(1);
+  const { data: ultimi } = await db.from("jarvis_systems").select("ok, esiti, avvisato, creato").is("riepilogo", null).order("creato", { ascending: false }).limit(1);
   const prima = ultimi?.[0];
   let avvisato = false;
 
@@ -166,11 +197,11 @@ Deno.serve(async (req) => {
     const ultimoAvviso = (await db.from("jarvis_systems").select("creato").eq("avvisato", true).is("riepilogo", null).order("creato", { ascending: false }).limit(1)).data?.[0]?.creato;
     const daRipetere = !ultimoAvviso || Date.now() - new Date(ultimoAvviso).getTime() > 6 * 3600_000;
     if (!prima || prima.ok || daRipetere) {
-      const testo = guasti.map((g) => `${g.nome}: ${g.dettaglio}`).join(" · ");
-      avvisato = (await avvisa("⚠️ JARVIS · Systems Check", testo, true).catch(() => 0)) > 0;
+      avvisato = (await avvisa("⚠️ JARVIS · Systems Check", fraseGuasti(guasti, oraMinutiRoma()), true).catch(() => 0)) > 0;
     }
   } else if (prima && !prima.ok) {
-    avvisato = (await avvisa("JARVIS · Systems Check", "I sistemi che non andavano sono tornati a funzionare, Sir.", false).catch(() => 0)) > 0;
+    const primaGuasti = ((prima.esiti ?? []) as Esito[]).filter((e) => !e.ok).map((e) => e.nome);
+    avvisato = (await avvisa("JARVIS · Systems Check", fraseRitorno(primaGuasti, oraMinutiRoma()), false).catch(() => 0)) > 0;
   }
 
   await db.from("jarvis_systems").insert({ ok: guasti.length === 0, esiti, avvisato });

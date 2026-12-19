@@ -4735,3 +4735,18 @@ Dalle misure (jarvis_fotogrammi, build 29–31) e dal video delle 16:38 rivisto 
   dei video dei Daft Punk»: si apre il Browser coi video; 5) parlare a JARVIS con una frase lunga che a metà dice «voglio» e più
   avanti «video» (per esempio «secondo me è diventato un gioco dove io voglio che lo ammetta, e poi ho visto un video su questa
   cosa»): JARVIS risponde, il Browser non si apre.
+
+## 19 dic 2026 · server: le notifiche del controllo dei sistemi dicono cosa, quando e perché (jarvis-systems v19, il signore: «ok»)
+- **Il dialogo delle 12:07–12:11:** alle 11:07 il controllo orario non ha avuto risposta dal Briefing del mattino entro 20 secondi
+  (notifica «Briefing del mattino: non risponde (Signal timed out.)»); alle 12:07 tutto a posto (notifica «I sistemi che non andavano
+  sono tornati a funzionare, Sir.»). JARVIS ha letto le notifiche a voce, ma senza sapere da dove venissero: alla domanda «quali
+  sistemi?» ha detto che la frase «non aveva fondamento» (falso) e poi ha preso per buona l'ipotesi del briefing chiuso col
+  telefono (smentita dall'orario). Perché il Briefing quella volta non abbia risposto non risulta dai registri; un'ora dopo andava.
+- **La correzione (solo la funzione, niente cervello, costo 0):** le notifiche dicono l'ora, il sistema e il motivo in italiano:
+  «Controllo dei sistemi delle 11:07: il Briefing del mattino non ha risposto entro 20 secondi, Sir.» e «Controllo dei sistemi delle
+  12:07: il Briefing del mattino risponde di nuovo, Sir.» (più sistemi: «… e l'ascolto rispondono di nuovo»). Il motivo tecnico
+  («Signal timed out.», «HTTP 503») resta nello storico, nel campo `tecnico` di `jarvis_systems.esiti`. Il «prima» del ritorno
+  è l'ultimo controllo vero (non il riepilogo delle 21).
+- **Verificato:** v19 identica al repository; il controllo a mano (`verifica`, senza notifiche) risponde 8 sistemi su 8; le frasi
+  provate in locale su guasto, irraggiungibile, due guasti, ritorno di uno, due e tre sistemi. La notifica vera si vede solo al
+  prossimo guasto.
