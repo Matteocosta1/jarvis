@@ -4727,6 +4727,9 @@ Dalle misure (jarvis_fotogrammi, build 29–31) e dal video delle 16:38 rivisto 
   prima di aggiornarlo. Le tre copie di prova (tocco 1, 2, 3) restano come erano.
 - **Prove:** «Prove della voce» con 10 frasi nuove (`RicercaVideoAVoce`, presa dal codice vero da `.github/prove/estrai.py`).
 - **Numero di build:** 15.0 (34) (il signore: «metti il suono… e la correzione per il video»), iPhone, Watch e complicazione.
+- **Compila verde** (804cd60, run 50451349277): 0 errori, 0 warning, 147 prove della voce (137 + 10 nuove della ricerca video),
+  prove del dialogo, `tools/prova_mockup.py` 156/156 sul mockup nuovo, 13 minuti. Minuti GitHub: 0 (repository pubblico,
+  `billable {}`). Crediti API: 0 (il cervello non si tocca).
 - **Il test** (dopo Pull + Archive + TestFlight): 1) toccare un'icona della corona e la X degli Occhi: il suono nuovo; 2) aprire il
   Meteo e toccare «Chiudi»: lo stesso suono; 3) sull'orologio, Sentinella › «Chiudi»: lo stesso suono; 4) dire «Jarvis, fammi vedere
   dei video dei Daft Punk»: si apre il Browser coi video; 5) parlare a JARVIS con una frase lunga che a metà dice «voglio» e più
