@@ -4794,3 +4794,43 @@ Dalle misure (jarvis_fotogrammi, build 29–31) e dal video delle 16:38 rivisto 
   apre la pagina dell'obiettivo e JARVIS la ripete e ascolta. «Jarvis, torna» con la pagina aperta torna agli Obiettivi.
 - **Prove della voce:** estrai.py prende anche ModelloObiettivi (VoceObiettivi) e le frasi della regia; ProvaVoce: 17 frasi della
   regia Obiettivi e 12 di VOCE (cambio o domanda), simulate prima in Python: tutte come atteso.
+
+## 21 dic 2026 · 16.0 (35) · MARK XVI: JARVIS CHE CHIAMA AL TELEFONO (il signore, 16:43: «prepariamo la mark XVI ed aggiungiamo Jarvis che chiama al telefono / mettiamo tutto nella nuova build 35»; 17:38 sul mockup: «ok confermo»)
+- **Numero:** 16.0 (35) (scelto dal signore), iPhone, Watch e complicazione; scritta **MARK XVI** su iPhone e polso. Dentro c'è anche
+  tutto Obiettivi (passo 3, sopra: era «da numerare»).
+- **Scelte del signore:** chiamata dall'app (modo A, PushKit + CallKit), quando glielo chiede, al posto del briefing del mattino e per
+  le urgenti: Tocco d'aiuto di Bea, buone nuove degli Obiettivi, pioggia prima di uscire. Non risponde: la notifica di sempre. Al
+  polso solo la notifica. Proposte approvate col mockup: Bea chiamata **e** notifica insieme; 15 secondi di silenzio → «A dopo, Sir.»
+  e JARVIS chiude. Mockup «JARVIS Mark XVI» (4700dbf4…, versione 1797869887-80bf) con la prova sotto il telefono.
+- **Server (gratis, niente modelli):** migrazione `jarvis_chiamata_mark_xvi` (supabase/sql/2026-12-21-chiamata.sql): jarvis_voip (i
+  gettoni VoIP), jarvis_chiamate_voci (le 4 voci, accese), jarvis_chiamate (in programma e registro), sveglia_jarvis_auto anche per le
+  chiamate in programma. **jarvis-app v22** (azioni ch_*: registra, voci, voce, programma, annulla, prova, chiama, stato; il giro
+  di ogni minuto fa partire le chiamate in programma; la buona nuova degli Obiettivi chiama), **jarvis-briefing v61** (briefing e
+  pioggia chiamano; il gelo resta notifica), **jarvis-bea-sos v32** (chiamata in parallelo alla notifica, che parte sempre; la copia
+  nel repository era indietro: mancava la chiave di FRIDAY del 20 nov, ripresa da quella online prima di cambiarla). Pubblicati con
+  jarvis-deploy da GitHub (commit 1e715bf, impronte 70e475bb…, 1d3d5771…, f326da80…), prova d'accensione superata.
+  Finché nessun iPhone ha la 35 (jarvis_voip vuota) tutto va come prima: `ch_chiama` risponde «nessun iPhone con la 16.0 (35)» e
+  parte la notifica di sempre. Prove (0 $): ch_voci, ch_chiama a vuoto, ch_programma + ch_annulla (riga 1, annullata).
+- **Come chiama:** spinta VoIP (topic `<bundle>.voip`, scade in 20 s) → l'iPhone dice «squilla» a jarvis-app; se non lo dice entro
+  25 s (spento, senza rete) jarvis-app manda la notifica di sempre (Bea no: la sua è già partita).
+- **App (iPhone):** ChiamataJarvis.swift (PushKit e CallKit; sul Mac no): segnalata subito a iOS, «JARVIS» come nome; bloccato →
+  subito la notifica (così arriva al polso); 30 s o Rifiuta → la notifica di sempre (stesso testo e tocco); risposto → audio della
+  telefonata (voce in cornetta, `voiceChat`), JARVIS dice il messaggio (Bea con la via, dal telefono, al massimo 2,5 s), poi ascolta
+  dopo ogni frase; «grazie, Jarvis, a dopo» (ComandoChiamata.congedo) o 15 s zitto → «A dopo, Sir.» e chiude. Finita: pioggia → Meteo,
+  buona nuova → pagina dell'obiettivo (senza ripeterla), Bea arrivata con l'app aperta → l'allarme a chiamata finita.
+  Durante la telefonata JARVIS non cambia né spegne l'audio (dici, ascolto, fine frase, rilasciaMusica, spegniMicFuori, Suoni
+  d'avvio), niente «Jarvis» in attesa, orecchio, iniziativa, congedo, dialogo fuori dall'app. Jarvis.unico(): con JARVIS chiuso la
+  chiamata crea l'istanza e la schermata poi trova la stessa. Info.plist: modo `voip`.
+- **Impostazioni › CHIAMATE** (prima di Cervello, come il mockup): le 4 voci, le chiamate in programma con «Annulla», «Prova la
+  chiamata» (squilla fra 5 secondi), la riga sotto del mockup.
+- **A voce (iPhone e polso):** «Jarvis, chiamami tra un minuto / alle 8 per la riunione / domani alle 7 e un quarto», «annulla la
+  chiamata delle 8», «non chiamarmi più» (ComandoChiamata.swift, anche nel target dell'orologio); frasi del mockup: «La chiamo alle
+  16:55, Sir.», «La chiamo domani alle 8:00, Sir.», «Chiamata delle 8:00 annullata, Sir.», «Non ho una chiamata alle 8, Sir.».
+  All'ora: «Sir, sono le 8:00: mi aveva chiesto di chiamarla per la riunione.»; persa: «Mi aveva chiesto di chiamarla alle 8:00 per
+  la riunione, Sir.»
+- **Prove della voce:** estrai.py prende ComandoChiamata; ProvaVoce: 34 frasi (chiamami, annulla, quello che va al cervello), 15
+  congedi al telefono, 5 frasi d'annullo, la data di jarvis-app. Simulate prima in Python (specchio dello stesso codice): tutte come atteso.
+- **Mockup:** tools/prova_mockup.py con la prova CHIAMATA (16 controlli, tutti verdi); suite intera 176/184: le 8 rosse sono gli
+  X-RAY, rosse uguali sul Mark XV in questa sessione (qui mancano i file d'esempio xray/*.txt, che stanno solo nel mockup online).
+- **Da provare sul telefono:** lo squillo da bloccato e in mano, la voce in cornetta, il dialogo al telefono, il congedo, la notifica
+  al polso, «Prova la chiamata», «chiamami tra un minuto». Mai provato su un iPhone vero da qui (Xcode non c'è).
