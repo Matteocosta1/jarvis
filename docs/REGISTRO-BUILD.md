@@ -4763,3 +4763,12 @@ Dalle misure (jarvis_fotogrammi, build 29–31) e dal video delle 16:38 rivisto 
 - Da fare col via del signore: pubblicare tabella e jarvis-app (gratis), poi un giro vero di prova (circa 0,05 $).
 - Il mockup (stessa sera): testata come il codice Swift (margineDock 3,5 → 1,9375 con Obiettivi: le 8 icone nel posto delle 7),
   i 3 ologrammi RADAR · FILTRO · GIRI, l'ologramma al polso. Mockup 1797812669-4586.
+
+## 21 dic, 05:16 · OBIETTIVI · passo 1 pubblicato: tabella + jarvis-app v21 (il signore, 05:10: «Sì, pubblica»)
+- Prima di pubblicare: la jarvis-app online (v20) era identica al repository prima di 4606025 (cambia solo una riga vuota in fondo),
+  quindi la v21 porta solo le azioni `obi_*` e la sveglia degli obiettivi. La nuova `sveglia_jarvis_auto()` aggiunge solo la
+  riga degli obiettivi alle due di prima (automazioni, avvii fermi): confrontata con quella del database.
+- Pubblicato: migrazione `obiettivi_2026_12_21` (tabella jarvis_obiettivi con RLS, indice, sveglia), poi jarvis-app **v21**
+  (verify_jwt false come prima). Riletta dopo la pubblicazione: identica al repository.
+- Prove (0 $): `obi_elenco` → 200 `{"obiettivi":[],"mese":0}`; la sveglia di ogni minuto (pg_cron) riuscita alle 05:14, 05:15, 05:16.
+- Prossimo, col via del signore: il passo 2, un giro vero su «Lotti Mac» (circa 0,05 $; il signore ha ricaricato il credito).
