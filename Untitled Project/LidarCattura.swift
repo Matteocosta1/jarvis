@@ -100,7 +100,7 @@ final class GuidaLuce {
     func segui(_ fonte: @escaping () -> ARFrame?) {
         self.fonte = fonte
         timer?.invalidate()
-        timer = Timer.scheduledTimer(withTimeInterval: 0.25, repeats: true) { [weak self] _ in
+        timer = Timer.vivo(withTimeInterval: 0.25, repeats: true) { [weak self] _ in
             Task { @MainActor [weak self] in if let f = self?.fonte?() { self?.esamina(f) } }
         }
     }

@@ -9,6 +9,17 @@ import AVFoundation
 // 12 nov (revisione del dialogo, build 12.0 (9)): qui stanno anche le regole di fine frase (FineFrase) e l'intonazione (Intonazione),
 // così il controllo di compilazione le prova da sole a ogni build (.github/prove/ProvaDialogo.swift).
 
+/// 22 dic (debug): i conti alla rovescia del dialogo (fine frase, tetto, risposta anticipata, riavvio del microfono). `scheduledTimer`
+/// li mette nel giro normale dell'app, che iOS ferma finché il dito scorre una pagina (e finché la pagina si assesta): parlando
+/// mentre scorreva, la frase non si chiudeva finché non lasciava. Così vanno anche col dito sullo schermo.
+nonisolated extension Timer {
+    static func vivo(withTimeInterval secondi: TimeInterval, repeats: Bool, block: @escaping @Sendable (Timer) -> Void) -> Timer {
+        let t = Timer(timeInterval: secondi, repeats: repeats, block: block)
+        RunLoop.main.add(t, forMode: .common)
+        return t
+    }
+}
+
 /// La voce nel microfono, ascoltata dal suono: ogni pezzo di audio (circa 20-40 ms) si misura e si confronta con il rumore di
 /// fondo, che si adatta da solo alla stanza (scende subito nel silenzio, sale piano col rumore costante: frigo, strada, TV bassa).
 /// Scritto dal thread del microfono, letto dal thread principale.

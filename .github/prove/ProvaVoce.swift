@@ -250,6 +250,7 @@ struct ProvaVoce {
             case .annulla(let ora, let minuti)?:
                 return "ANNULLA " + (ora.map { "\($0)" + (minuti.map { ":" + String(format: "%02d", $0) } ?? "") } ?? "tutte")
             case .annullaTutte?: return "ANNULLA TUTTE"
+            case .elenco?: return "ELENCO"
             case nil: return "cervello"
             }
         }
@@ -260,7 +261,7 @@ struct ProvaVoce {
             ("chiamami tra 10 minuti", "La chiamo alle 17:04, Sir."), ("chiamami fra mezz'ora", "La chiamo alle 17:24, Sir."),
             ("chiamami tra un'ora e mezza", "La chiamo alle 18:24, Sir."), ("telefonami tra un quarto d'ora", "La chiamo alle 17:09, Sir."),
             ("chiamami alle 18:30", "La chiamo oggi alle 18:30, Sir."), ("chiamami alle 8 e mezza di sera", "La chiamo oggi alle 20:30, Sir."),
-            ("chiamami stasera alle 9 per Bea", "La chiamo oggi alle 21:00, Sir. · per bea"),
+            ("chiamami stasera alle 9 per Bea", "La chiamo oggi alle 21:00, Sir. · per Bea"),
             ("chiamami domani alle 7 e un quarto", "La chiamo domani alle 7:15, Sir."), ("chiamami dopodomani alle 9", "La chiamo mercoledì alle 9:00, Sir."),
             ("mi chiami alle otto meno un quarto?", "La chiamo domani alle 7:45, Sir."), ("chiamami all'una", "La chiamo domani alle 1:00, Sir."),
             ("chiamami a mezzogiorno per il pranzo", "La chiamo domani alle 12:00, Sir. · per il pranzo"),
@@ -289,6 +290,8 @@ struct ProvaVoce {
             ("chiamami di nuovo alle 18", "La chiamo oggi alle 18:00, Sir."),
             ("chiamami al telefono alle 18", "La chiamo oggi alle 18:00, Sir."),
             ("cancella tutte le chiamate", "ANNULLA TUTTE"),
+            ("Jarvis, quando mi chiami?", "ELENCO"), ("quali chiamate ho in programma, Sir?", "ELENCO"), ("quando mi chiama Bea?", "cervello"),
+            ("che chiamate ho perso?", "cervello"),
         ]
         for (frase, atteso) in frasiChiamata { controlla(frase, atteso, chiamata(frase)) }
         let congedi: [(String, Bool)] = [
@@ -311,7 +314,42 @@ struct ProvaVoce {
              "Ne ho due in programma, Sir: alle 8:00 e alle 20:00. Mi dica l'ora di quella da annullare."),
         ]
         for (avuto, atteso) in annulli { controlla("ANNULLA (la frase)", atteso, avuto) }
+        controlla("ELENCO vuoto", "Non ho chiamate in programma, Sir.", ComandoChiamata.fraseElenco([], adesso: adesso, fuso: roma))
+        controlla("ELENCO una", "La chiamo domani alle 8:00, Sir, per la riunione.",
+                  ComandoChiamata.fraseElenco([(quando: ottoDomani, motivo: "la riunione")], adesso: adesso, fuso: roma))
+        controlla("ELENCO due", "Ne ho due in programma, Sir: domani alle 8:00 e domani alle 20:00.",
+                  ComandoChiamata.fraseElenco([(quando: ottoDomani, motivo: ""), (quando: ventiDomani, motivo: "")], adesso: adesso, fuso: roma))
         controlla("la data di jarvis-app", "8:00", ComandoChiamata.data("2026-12-22T07:00:00+00:00").map { ComandoChiamata.oraDetta($0, fuso: roma) } ?? "nil")
+
+        // 22 dic (debug): i comandi generali, le frasi che aprivano la sezione sbagliata e quelle vicine che devono restare uguali
+        print("\n== i comandi generali (ComandoDedicato, ComandoOcchi, ComandoVocale): chi prende la frase ==")
+        func generale(_ frase: String, _ dentro: Reparto? = nil) -> String {
+            if let d = ComandoDedicato.riconosci(frase) { return "\(d)" }
+            if let o = ComandoOcchi.riconosci(frase) { return "occhi \(o)" }
+            return ComandoVocale.riconosci(frase, dentro: dentro).map { "\($0)" } ?? "cervello"
+        }
+        let generali: [(String, Reparto?, String)] = [
+            ("non aprire il meteo", nil, "cervello"), ("apri il meteo", nil, "meteo"), ("puoi aprire il meteo?", nil, "meteo"),
+            ("metti la musica in cucina", nil, "cervello"), ("accendi la luce in cucina", nil, "cervello"), ("apri la cucina", nil, "cucina"),
+            ("modalità cucina", nil, "cucina"), ("vai in cucina", nil, "cucina"), ("cucina", nil, "cucina"),
+            ("traduci ciao in inglese", nil, "cervello"), ("traduci questa frase in inglese", nil, "cervello"), ("traduci in inglese", nil, "interprete"),
+            ("traduci tutto in inglese", nil, "interprete"), ("interprete spagnolo", nil, "interprete"),
+            ("cerca un volo per Ibiza", nil, "cervello"), ("che volo prendo per Ibiza?", nil, "cervello"), ("che aereo è quello?", nil, "occhi aereo"),
+            ("guarda l'aereo, per favore", nil, "occhi aereo"), ("trova un volo da Milano a Ibiza", nil, "cervello"),
+            ("come ci arrivo coi mezzi", nil, "travel(\"\", \"mezzi\")"), ("come arrivo con i mezzi in Duomo", nil, "travel(\"Duomo\", \"mezzi\")"),
+            ("come arrivo in centro", nil, "travel(\"Centro\", \"mezzi\")"), ("guidami lì", nil, "cervello"), ("guidami allo studio", nil, "guida(\"Studio\")"),
+            ("apri la mail", .email, "apriMail"), ("apri la mail di Marco", .briefing, "Reparto.email"),
+        ]
+        for (frase, dentro, atteso) in generali {
+            let a = generale(frase, dentro)
+            controlla(frase + (dentro.map { " [\($0)]" } ?? ""), atteso, a.contains(atteso) ? atteso : a)
+        }
+
+        print("\n== il sì (Regia.eAssenso) ==")
+        for (detto, atteso) in [("sì", true), ("va bene", true), ("sì, va bene", true), ("va bene, Jarvis", true), ("va bene così", false), ("bene", false), ("no", false),
+                                ("sì, mandalo", true), ("aspetta", false), ("sì ma cambia l'ora", false)] {
+            controlla(detto, atteso ? "SÌ" : "no", Regia.eAssenso(detto) ? "SÌ" : "no")
+        }
 
         print("\n== la posizione detta (Regia.ordinale) ==")
         for (detto, atteso) in [("la prima", "1"), ("seconda", "2"), ("3", "3"), ("l'ultima", "-1"), ("la penultima", "-2"), ("lavori", "nil")] {

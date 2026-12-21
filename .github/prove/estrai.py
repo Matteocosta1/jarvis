@@ -68,7 +68,7 @@ sezione = leggi("SezioneApp.swift")
 
 pezzi_regia = [prendi(regia, r"^\s*(?:private\s+)?static\s+" + s, "Regia.swift") for s in [
     r"func paroleComando\(", r"func combacia\(_ parole", r"func combaciaDove\(", r"let altroMondo\b", r"func ordinale\(",
-    r"let destinazioni\b", r"func destinazione\(", r"func chiave\("]]
+    r"let destinazioni\b", r"func destinazione\(", r"func chiave\(", r"func eAssenso\("]]
 destinazione = prendi(regia, r"^\s*struct Destinazione\b", "Regia.swift")
 reparti = sorted(set(re.findall(r"\.apri\(\.(\w+)\)", pezzi_regia[5])))
 progetto = prendi(modello, r"^nonisolated struct ProgettoApp\b", "ModelloApp.swift")
@@ -129,11 +129,23 @@ for k in range(len(inizi_obi) - 1):
 if [a for a, _, _ in azioni_obi] != ["novita", "apri", "crea", "cerca"]:
     sys.exit(f"estrai.py: le azioni degli Obiettivi sono cambiate ({[a for a, _, _ in azioni_obi]}): la prova va aggiornata")
 
+# 22 dic (debug): i comandi generali a voce (ComandoVocale, ComandoDedicato) come li vede l'iPhone, per provare i conflitti fra frasi
+voci_app = leggi("ComandiVocali.swift").replace("#if os(iOS)", "#if true")
+b22 = leggi("Build22.swift")
+comandi_app = [prendi(voci_app, s, "ComandiVocali.swift") for s in [r"^enum Pronunce\b", r"^enum Reparto\b", r"^enum ComandoVocale\b"]]
+comandi_app += [prendi(b22, r"^nonisolated enum ComandoDedicato\b", "Build22.swift"), prendi(leggi("Build22.swift"), r"^(?:nonisolated )?enum Protocollo\b", "Build22.swift"),
+                prendi(leggi("Satellite23.swift"), r"^nonisolated enum AzioneSatellite\b", "Satellite23.swift"),
+                "enum DatiTravel {\n" + prendi(leggi("TravelDati.swift"), r"^\s*static func numeroVolo\(", "TravelDati.swift") + "\n}",
+                "// quello che i comandi toccano nell'app: qui vuoto",
+                "enum Battute { static func apertura(_ r: Reparto) -> String? { nil } }",
+                "final class Filo { static let condiviso = Filo(); var argomenti: [String] = [] }",
+                "enum CercaWeb { static var richiesta: (String, Date)? }", "enum CercaVideo { static var richiesta: (String, Date)? }"]
+
 # 21 dic, 16.0 (35) · MARK XVI: JARVIS che chiama (solo testo e date: Foundation)
 chiamata = prendi(leggi("ComandoChiamata.swift"), r"^nonisolated enum ComandoChiamata\b", "ComandoChiamata.swift")
 
 righe = ["// GENERATO da .github/prove/estrai.py a ogni controllo: non si scrive a mano.", "import Foundation", "",
-         f"enum Reparto {{ case {', '.join(reparti)} }}", "", "enum Regia {",
+         *comandi_app, "", "enum Regia {",
          "    enum Strada { case apri(Reparto), pagina(String) }", destinazione, *pezzi_regia, "}", "", progetto, "",
          "final class OfficinaApp { var progetti: [ProgettoApp] = [] }", "", officina, "",
          "enum VistaAppProva {", gruppi, descrizione, "}", "", comandi_occhi, "", "enum OcchiAperti {", verso_occhi, "}", "", ricerca_video, "",
@@ -144,5 +156,5 @@ righe += ["]", "", *pezzi_obi, "", "let frasiObiettivi: [(nome: String, frasi: [
 righe += [f'    ("{n}", [{", ".join(chr(34) + f + chr(34) for f in fr)}], {"true" if s else "false"}),' for n, fr, s in azioni_obi]
 righe += ["]", ""]
 FUORI.write_text("\n".join(righe), encoding="utf-8")
-print(f"estrai.py: {len(pezzi_regia) + 8 + len(pezzi_obi)} pezzi presi dal codice, {len(azioni)} azioni del Workshop, "
+print(f"estrai.py: {len(pezzi_regia) + 8 + len(pezzi_obi) + 7} pezzi presi dal codice, {len(azioni)} azioni del Workshop, "
       f"{len(azioni_obi)} degli Obiettivi, {len(reparti)} sezioni")

@@ -602,7 +602,7 @@ enum ComandoVocale: Equatable {
                                  " buongiorno ", " partiamo ", " vai "]) {
                 return .domanda("Buongiorno Jarvis, il briefing per favore.")
             }
-            if uno([" apri mail ", " apri la mail ", " apri l app mail ", " apri posta ", " vai su mail "]) { return .scheda(.apriMail) }
+            if uno([" apri mail ", " apri la mail ", " apri l app mail ", " apri posta ", " vai su mail "]), !uno([" mail di ", " mail da ", " mail del ", " mail dal "]) { return .scheda(.apriMail) }
         case .ricordi?:
             if uno([" ricorda dove sono ", " ricordati questo posto ", " segna questo posto ", " salva questo posto ", " ricorda questo posto ", " segnati dove sono "]) {
                 return .domanda("Ricordati questo posto: dove sono adesso.")
@@ -621,7 +621,7 @@ enum ComandoVocale: Equatable {
                 if uno([" scrivile ", " mandale un messaggio ", " mandale un sms ", " scrivi a bea "]) { return .scheda(.beaMessaggio) }
             }
         case .email?:
-            if uno([" apri mail ", " apri la mail ", " apri l app mail ", " apri l app della posta ", " apri posta ", " apri la posta ", " vai su mail "]) { return .scheda(.apriMail) }
+            if uno([" apri mail ", " apri la mail ", " apri l app mail ", " apri l app della posta ", " apri posta ", " apri la posta ", " vai su mail "]), !uno([" mail di ", " mail da ", " mail del ", " mail dal "]) { return .scheda(.apriMail) }
             if solo(generiche) || uno([" riassumi ", " riassumimi ", " riassunto ", " cosa conta ", " qualcosa di importante ",
                     " qualcosa di urgente ", " mail importanti ", " leggimele ", " cosa mi e arrivato ", " chi mi ha scritto ", " cosa devo leggere "]) || solo([" cosa c e ", " novita "]) {
                 return .scheda(.postaRiassumi)
@@ -698,7 +698,14 @@ enum ComandoVocale: Equatable {
 
         // Interprete già sulla lingua: «traduci in inglese», «interprete spagnolo», «fammi da interprete in francese».
         // Solo frasi corte: «traduci in inglese buongiorno a tutti» resta una domanda per il cervello.
-        if t.count <= 5, c(" traduci ") || c(" traduttore ") || c(" interprete "), let l = linguaFinale(t) { return .interprete(l) }
+        // 22 dic (debug): anche «traduci ciao in inglese», «traduci questa frase in inglese»: c'è già cosa tradurre, risponde il cervello
+        if t.count <= 5, c(" traduci ") || c(" traduttore ") || c(" interprete "), let l = linguaFinale(t) {
+            let neutre: Set<String> = ["mi", "ci", "tutto", "per", "favore", "pure", "adesso", "ora", "subito", "in", "dall", "dal", "italiano", "quello",
+                                       "che", "dice", "dicono", "dico", "lui", "lei"]
+            let da = t.firstIndex(of: "traduci")
+            if let da, t[(da + 1)..<(t.count - 1)].contains(where: { !neutre.contains($0) }) { return nil }
+            return .interprete(l)
+        }
 
         // i comandi rapidi, solo dalla schermata principale: la sezione si apre e fa già il suo lavoro
         if dentro == nil, t.count <= 6 {
@@ -746,6 +753,9 @@ enum ComandoVocale: Equatable {
             if verbo, t.allSatisfy({ verbiMusica.contains($0) || paroleMusica.contains($0) || $0 == "fammi" || $0 == "vedere" }) { return .apri(.musica) }
         }
 
+        // 22 dic (debug): «non aprire il meteo» lo apriva: con «non» davanti non è un ordine di aprire
+        if t.first == "non" { return nil }
+
         let verbi = ["attiva", "apri", "aprimi", "avvia", "accendi", "lancia", "metti", "vai", "passa", "fammi", "fai", "inizia", "modalita", "parti", "entra",
                      "mostra", "mostrami", "portami", "vediamo"]
         let comanda = t.contains(where: { verbi.contains($0) }) || t.count <= 2
@@ -757,7 +767,14 @@ enum ComandoVocale: Equatable {
             return .apri(.giro)
         }
         if c(" occhi ") && comanda { return .apri(.occhi) }
-        if c(" cucina ") && comanda { return .apri(.cucina) }
+        // 22 dic (debug): «metti la musica in cucina», «accendi la luce in cucina» aprivano la fotocamera: CUCINA si apre solo col verbo
+        // suo («apri la cucina», «modalità cucina», «vai in cucina») o da sola
+        if c(" cucina "), let k = t.firstIndex(of: "cucina") {
+            let ponte: Set<String> = ["la", "in", "alla", "nella", "su", "con", "reparto", "scheda", "sezione"]
+            var j = k - 1
+            while j >= 0, ponte.contains(t[j]) { j -= 1 }
+            if t.count <= 2 || (j >= 0 && verbi.contains(t[j])) { return .apri(.cucina) }
+        }
         // LiDAR: «scansiona la stanza», «misura la stanza», «planimetria»: prima dello Scanner, che prende «scansiona»
         let verboStanza = c(" scansiona ") || c(" misura ") || c(" scansione ")
         #if os(iOS)
@@ -1008,7 +1025,7 @@ final class OrecchioComandi {
             ultimoTesto = testo
             // la frase è finita dopo un secondo di silenzio
             silenzio?.invalidate()
-            silenzio = Timer.scheduledTimer(withTimeInterval: 1.0, repeats: false) { [weak self] _ in
+            silenzio = Timer.vivo(withTimeInterval: 1.0, repeats: false) { [weak self] _ in
                 let io = self
                 Task { @MainActor in io?.valuta(turno: mio) }
             }

@@ -156,7 +156,7 @@ final class Orecchio {
         primaPresa = sue
         ultimoTesto = sue
         timerSilenzio?.invalidate()
-        timerSilenzio = Timer.scheduledTimer(withTimeInterval: Jarvis.pausaFineFrase(sue), repeats: false) { [weak self] _ in
+        timerSilenzio = Timer.vivo(withTimeInterval: Jarvis.pausaFineFrase(sue), repeats: false) { [weak self] _ in
             Task { @MainActor [weak self] in self?.consegna() }
         }
     }
@@ -273,7 +273,7 @@ final class Orecchio {
             }
             // Apple chiude ogni ascolto dopo circa un minuto: si riparte prima, senza che si noti.
             timerRiavvio?.invalidate()
-            timerRiavvio = Timer.scheduledTimer(withTimeInterval: 50, repeats: false) { [weak self] _ in
+            timerRiavvio = Timer.vivo(withTimeInterval: 50, repeats: false) { [weak self] _ in
                 Task { @MainActor [weak self] in
                     guard let self, !self.inPresa else { return }   // il signore sta parlando: non gli taglio la frase
                     self.riavvia()
@@ -545,7 +545,7 @@ final class Orecchio {
             if pulito.isEmpty, !chiede, !primaDelNome.isEmpty { attesa = Jarvis.pausaFineFrase(primaDelNome + " " + ultimoTesto) }
             else if pulito.isEmpty { attesa = chiede ? Dialogo.silenzioDopoAspetta : (chiama ? 4.0 : 1.2) }
             else { attesa = Jarvis.pausaFineFrase(ultimoTesto) }
-            timerSilenzio = Timer.scheduledTimer(withTimeInterval: attesa, repeats: false) { [weak self] _ in
+            timerSilenzio = Timer.vivo(withTimeInterval: attesa, repeats: false) { [weak self] _ in
                 Task { @MainActor [weak self] in self?.consegna() }
             }
             if fine { riprendiPresa() }
@@ -582,7 +582,7 @@ final class Orecchio {
     private func avviaTetto(lungo: Bool = false) {
         timerTetto?.invalidate()
         tettoLungo = lungo
-        timerTetto = Timer.scheduledTimer(withTimeInterval: lungo ? 300 : 180, repeats: false) { [weak self] _ in
+        timerTetto = Timer.vivo(withTimeInterval: lungo ? 300 : 180, repeats: false) { [weak self] _ in
             Task { @MainActor [weak self] in self?.consegna() }
         }
     }

@@ -1052,6 +1052,11 @@ nonisolated enum ComandoOcchi: Equatable, Sendable {
         // «cos'è quell'aereo?», oppure la frase che comincia con l'ordine («guarda l'aereo», «target aereo», «cerca l'aereo»)
         let domandaAereo = ["che aereo", "quale aereo", "che volo", "quale volo", "che aerei", "quali aerei", "cos e quell aereo",
                             "cosa e quell aereo", "cos e quello aereo", "cos e quel volo"].contains { f.contains(" \($0) ") }
+        // 22 dic (debug): «cerca un volo per Ibiza», «che volo prendo?»: è un viaggio, non l'aereo in cielo (apriva la fotocamera)
+        let g = f.replacingOccurrences(of: " per favore ", with: " ")
+        let viaggio = [" per ", " prendo ", " prendere ", " prenota ", " prenotare ", " prenotami ", " costa ", " costano ", " conviene ", " biglietto ",
+                       " biglietti ", " domani ", " andata "].contains { g.contains($0) } || (g.contains(" da ") && g.contains(" a "))
+        if viaggio { return nil }
         let primo = t.split(separator: " ").first.map(String.init) ?? ""
         let ordine = ["cerca", "trova", "guarda", "target", "punta", "inquadra", "aggancia"].contains(primo)
         if aereo && (domandaAereo || ordine) { return "AEREO" }

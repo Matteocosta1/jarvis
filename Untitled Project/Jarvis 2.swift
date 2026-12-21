@@ -833,6 +833,17 @@ final class Jarvis: NSObject, ObservableObject {
         annuncia(Dialogo.miDica)
     }
 
+    /// 22 dic (debug; il signore: «tutto deve funzionare in modo omogeneo sia con comandi vocali che testuali»): i comandi dell'app
+    /// («apri il meteo», «chiamami alle 8», «fissa la tab») valgono anche scritti, come detti. Prima andavano al cervello: più lenti,
+    /// a pagamento, e «chiamami alle 8» lui non lo sa fare. Con una foto o un file da mandare è un messaggio. Vero: fatto.
+    func comandoScritto(_ testo: String) -> Bool {
+        let scritta = testo.trimmingCharacters(in: .whitespacesAndNewlines)
+        guard !scritta.isEmpty, fase == .attesa, foto == nil, fotoInsieme.isEmpty, fotoGiro.isEmpty, allegato == nil, filePronto == nil,
+              fileInLettura == nil, eseguiComando(scritta) else { return false }
+        Congedo.condiviso.zitto()
+        return true
+    }
+
     /// Un messaggio scritto (Invia): se JARVIS stava pensando o rispondendo, vale come un'interruzione a voce (23 ott, chiesto dal signore):
     /// il cervello vede la domanda interrotta e decide se è il seguito o una domanda nuova, come nel dialogo a voce.
     func inviaScritto(_ testo: String) async {
@@ -1734,6 +1745,10 @@ final class Jarvis: NSObject, ObservableObject {
             eseguiDedicato(d)
             return true
         }
+        // 22 dic (debug): la frase che la sezione davanti ha scritta uguale è sua. Prima la prendevano i comandi generali: «raggi X» nello
+        // Studio apriva gli Occhi, «su WhatsApp» nei Messaggi li riapriva, «apri la mail di Marco» nella Posta apriva l'app Mail di Apple,
+        // «che tempo fa?» nel Meteo lo chiudeva e chiedeva al cervello, «indietro» con la musica in coda chiudeva la Musica
+        if occhi == nil, !lidarAperto, Regia.condivisa.davantiHaSua(detta, musica: musicaSuona) { return false }
         // build 23: gli Occhi alla Stark («mostra le etichette», «scansione olografica», «cerca questo sul web»…), a frase esatta
         if !lidarAperto, let o = ComandoOcchi.riconosci(frase) { eseguiOcchi(o); return true }   // dentro LiDAR no: lì la fotocamera è sua
         // 16 dic: la frase lunga che finisce con l'ordine dei raggi X («… ok, apri visione raggi X»); con Studio davanti no: lì «raggi X»
@@ -3116,6 +3131,9 @@ final class Jarvis: NSObject, ObservableObject {
         // test delle 17:05, tre chiamate), e così la risposta a «Sir, quale tab?»
         let detta = Jarvis.togliRichiamo(frase).0
         if ComandoTab.riconosci(detta) != nil { return true }
+        // 22 dic (debug): le chiamate («chiamami alle 8») le fa l'app senza cervello, e non erano qui: a ogni «chiamami…» partiva
+        // comunque la risposta anticipata del cervello, pagata e buttata
+        if ComandoChiamata.capisci(FineFrase.ultimaIntenzione(frase)) != nil || (ChiamataJarvis.attiva && ComandoChiamata.congedo(frase)) { return true }
         if MiniSezioni.condivise.riconosce(detta) { return true }                 // 14.0 (34): i tasti delle schede nella 3V
         if let fino = Filo.condiviso.chiedeQualeFino, Date() < fino, ComandoTab.rispostaQuale(detta) != nil { return true }
         let ripensata = FineFrase.ultimaIntenzione(frase)
@@ -3982,7 +4000,7 @@ final class Jarvis: NSObject, ObservableObject {
             // vero, il tetto resta solo come sicurezza se il microfono restasse aperto per sbaglio
             if timerTetto == nil {                     // il signore ha iniziato a parlare: può andare avanti fino a 3 minuti (5 con «ascoltami»)
                 let mio = turnoAscolto
-                timerTetto = Timer.scheduledTimer(withTimeInterval: ascoltoLungo ? 300 : 180, repeats: false) { [weak self] _ in
+                timerTetto = Timer.vivo(withTimeInterval: ascoltoLungo ? 300 : 180, repeats: false) { [weak self] _ in
                     Task { @MainActor [weak self] in
                         guard let self, self.turnoAscolto == mio else { return }
                         self.motivoChiusura = "tetto"
@@ -4061,7 +4079,7 @@ final class Jarvis: NSObject, ObservableObject {
     private func armaSilenzio(secondi: Double, giaPassati: Double = 0) {
         timerSilenzio?.invalidate()
         let mio = turnoAscolto
-        timerSilenzio = Timer.scheduledTimer(withTimeInterval: max(0.25, secondi - giaPassati), repeats: false) { [weak self] _ in
+        timerSilenzio = Timer.vivo(withTimeInterval: max(0.25, secondi - giaPassati), repeats: false) { [weak self] _ in
             Task { @MainActor [weak self] in
                 guard let self, self.turnoAscolto == mio, self.fase == .ascolto else { return }
                 // 11 nov (analisi del dialogo): il silenzio si decideva solo dalle parole trascritte. In una sessione lunga il
@@ -5300,7 +5318,7 @@ extension Jarvis {
         // che» non era mai uguale a «gli ho detto che» e la risposta anticipata si buttava a ogni parola, anche quella di riserva
         if let a = anticipo, !a.adottato, Jarvis.normaAnticipo(a.messaggio.testo) != norma { scartaAnticipo() }
         let t = testo
-        timerAnticipo = Timer.scheduledTimer(withTimeInterval: 0.35, repeats: false) { [weak self] _ in
+        timerAnticipo = Timer.vivo(withTimeInterval: 0.35, repeats: false) { [weak self] _ in
             Task { @MainActor [weak self] in self?.provaAnticipo(t) }
         }
     }
@@ -5309,7 +5327,7 @@ extension Jarvis {
         guard fase == .ascolto, anticipo == nil, anticipiTurno < 3, Jarvis.normaAnticipo(parziale) == Jarvis.normaAnticipo(t) else { return }
         // la voce si sente ancora (le parole trascritte arrivano in ritardo): si riprova fra un attimo
         if VoceAttiva.condivisa.silenzioPerFineFrase < 0.3 {     // 13 nov: la voce viva (col rumore l'anticipo non partiva mai)
-            timerAnticipo = Timer.scheduledTimer(withTimeInterval: 0.2, repeats: false) { [weak self] _ in
+            timerAnticipo = Timer.vivo(withTimeInterval: 0.2, repeats: false) { [weak self] _ in
                 Task { @MainActor [weak self] in self?.provaAnticipo(t) }
             }
             return

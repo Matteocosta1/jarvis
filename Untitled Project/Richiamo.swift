@@ -219,7 +219,7 @@ final class Richiamo {
     private func programmaRiavvio() {
         // Apple chiude ogni ascolto dopo circa un minuto: si riparte prima (ma non mentre il signore sta parlando)
         timerRiavvio?.invalidate()
-        timerRiavvio = Timer.scheduledTimer(withTimeInterval: 50, repeats: false) { [weak self] _ in
+        timerRiavvio = Timer.vivo(withTimeInterval: 50, repeats: false) { [weak self] _ in
             Task { @MainActor [weak self] in
                 guard let self, !self.sveglio else { return }
                 self.riavvia(recentiDa: Date().addingTimeInterval(-0.8))
@@ -531,7 +531,7 @@ final class Richiamo {
     /// 12 dic: il tetto della frase, 3 minuti (5 con «ascoltami»), come l'ascolto col tocco. Riarmato da capo quando arriva «ascoltami».
     private func armaTetto() {
         timerTetto?.invalidate()
-        timerTetto = Timer.scheduledTimer(withTimeInterval: ascoltoLungo ? 300 : 180, repeats: false) { [weak self] _ in
+        timerTetto = Timer.vivo(withTimeInterval: ascoltoLungo ? 300 : 180, repeats: false) { [weak self] _ in
             Task { @MainActor [weak self] in self?.chiudi() }
         }
     }
@@ -543,7 +543,7 @@ final class Richiamo {
     /// `giaPassati`: il silenzio già trascorso (la pausa conta dall'ultima voce sentita).
     private func armaChiusura(_ secondi: Double, giaPassati: Double = 0) {
         timerSilenzio?.invalidate()
-        timerSilenzio = Timer.scheduledTimer(withTimeInterval: max(0.25, secondi - giaPassati), repeats: false) { [weak self] _ in
+        timerSilenzio = Timer.vivo(withTimeInterval: max(0.25, secondi - giaPassati), repeats: false) { [weak self] _ in
             Task { @MainActor [weak self] in
                 guard let self, self.sveglio else { return }
                 // 13 nov (punto 3, il signore: «dopo Jarvis aspetta 6–7 secondi»): la voce che tiene aperta la frase è quella viva

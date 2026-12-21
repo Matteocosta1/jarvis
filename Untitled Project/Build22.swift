@@ -423,7 +423,18 @@ nonisolated enum ComandoDedicato: Equatable, Sendable {
 
     /// Build 23, SATELLITE: le frasi con un luogo o un indirizzo dentro. `t` sono le parole senza accenti, `o` le stesse
     /// come sono state dette (per il nome). Solo frasi che cominciano così: il resto della frase è il luogo.
-    private static func satellite(_ t: [String], originale o: [String]) -> ComandoDedicato? {
+    private static func satellite(_ dette: [String], originale: [String]) -> ComandoDedicato? {
+        var t = dette, o = originale
+        // 22 dic (debug): «come ci arrivo coi mezzi», «come arrivo con i mezzi in Duomo»: i mezzi non sono il nome del posto
+        // (cercava un luogo chiamato «Coi Mezzi»)
+        if t.first == "come", let k = t.firstIndex(of: "mezzi"), k >= 2 {
+            let da = t[k - 1] == "coi" ? k - 1 : (k >= 3 && t[k - 2] == "con" && t[k - 1] == "i" ? k - 2 : k)
+            let fino = k + 1 < t.count && t[k + 1] == "pubblici" ? k + 1 : k
+            if da < k { t.removeSubrange(da...fino); o.removeSubrange(da...fino) }
+            if ["come arrivo", "come ci arrivo", "come vado", "come ci vado"].contains(t.joined(separator: " ")), da < k { return .satellite(.travel("", "mezzi")) }
+        }
+        // «guidami lì» è il posto scelto nel Satellite, non un luogo chiamato «Lì»: lo fa la sua sezione (o il cervello)
+        if t.count == 2, t[0] == "guidami", ["li", "la", "laggiu", "qui", "qua"].contains(t[1]) { return nil }
         let frase = t.joined(separator: " ")
         if ["ferma la guida", "ferma guida", "fine guida", "fine della guida", "stop guida", "termina la guida", "interrompi la guida"].contains(frase) {
             return .fermaGuida

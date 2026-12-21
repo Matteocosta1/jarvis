@@ -512,7 +512,7 @@ final class MotoreInterprete: NSObject, ObservableObject {
     private func arma(_ secondi: Double) {
         timer?.invalidate()
         let mio = turno
-        timer = Timer.scheduledTimer(withTimeInterval: secondi, repeats: false) { [weak self] _ in
+        timer = Timer.vivo(withTimeInterval: secondi, repeats: false) { [weak self] _ in
             Task { @MainActor [weak self] in
                 guard let self, self.turno == mio else { return }
                 self.concludiAscolto()

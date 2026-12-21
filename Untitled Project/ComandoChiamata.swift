@@ -15,7 +15,17 @@ nonisolated enum ComandoChiamata {
         case annulla(ora: Int?, minuti: Int?)
         /// «Annulla tutte le chiamate»: tutte quelle in programma.
         case annullaTutte
+        /// 22 dic (debug): «quando mi chiami?», «quali chiamate ho in programma?»: le dice l'app (il cervello non le conosce).
+        case elenco
     }
+
+    static let frasiElenco: Set<String> = [
+        "quando mi chiami", "a che ora mi chiami", "quando mi chiamerai", "a che ora mi chiamerai", "chiamate in programma",
+        "le chiamate in programma", "quali chiamate ho in programma", "che chiamate ho in programma", "quali chiamate hai in programma",
+        "che chiamate hai in programma", "quali chiamate ci sono in programma", "che chiamate ci sono in programma",
+        "quali chiamate sono in programma", "ho chiamate in programma", "hai chiamate in programma", "ci sono chiamate in programma",
+        "quali chiamate devi farmi", "che chiamate devi farmi", "quali chiamate mi devi fare", "che chiamate mi devi fare",
+    ]
 
     static let verbi: Set<String> = ["chiamami", "telefonami", "richiamami", "chiamarmi", "telefonarmi", "richiamarmi"]
     static let verbiConMi: Set<String> = ["chiami", "chiamerai", "telefoni", "telefonerai", "richiami"]
@@ -87,6 +97,7 @@ nonisolated enum ComandoChiamata {
     static func capisci(_ frase: String, adesso: Date = Date(), fuso: TimeZone = .current) -> Richiesta? {
         let t = parole(frase)
         guard !t.isEmpty else { return nil }
+        if frasiElenco.contains(t.filter { !["sir", "jarvis", "grazie", "senti", "scusa", "ma", "e"].contains($0) }.joined(separator: " ")) { return .elenco }
         var cal = Calendar(identifier: .gregorian)
         cal.timeZone = fuso
         // «annulla la chiamata delle 8», «cancella le chiamate», «non chiamarmi alle 8»
@@ -161,17 +172,16 @@ nonisolated enum ComandoChiamata {
 
     /// «… per la riunione» → «la riunione» (con gli accenti com'erano). Non «per le 8» né «per favore».
     static func motivo(_ frase: String) -> String {
-        let f = frase.lowercased()
-        guard let r = f.range(of: #"(^|[\s,])per\s+(?!le\s+\d)(?!l'una)"#, options: .regularExpression) else { return "" }
-        var resto = String(f[r.upperBound...])
+        guard let r = frase.range(of: #"(^|[\s,])per\s+(?!le\s+\d)(?!l'una)"#, options: [.regularExpression, .caseInsensitive]) else { return "" }
+        var resto = String(frase[r.upperBound...])                     // 22 dic: com'era detta («per Bea», prima «per bea»)
         for fine in [" alle ", " all'", " tra ", " fra ", " domani", " dopodomani", " stasera", " oggi", " verso ", " per le ", ","] {
-            if let x = resto.range(of: fine) { resto = String(resto[..<x.lowerBound]) }
+            if let x = resto.range(of: fine, options: .caseInsensitive) { resto = String(resto[..<x.lowerBound]) }
         }
         resto = resto.trimmingCharacters(in: CharacterSet(charactersIn: " .!?;:«»\"")).replacingOccurrences(of: "  ", with: " ")
         // «per la riunione venerdì alle 9»: il venerdì è della chiamata; «la riunione di venerdì» resta intera
         resto = resto.replacingOccurrences(of: #"(?<! di)(?<! del) (lunedì|martedì|mercoledì|giovedì|venerdì|sabato|domenica)( mattina| sera| pomeriggio)?$"#,
-                                           with: "", options: .regularExpression)
-        if ["favore", "piacere", "cortesia"].contains(where: { resto.hasPrefix($0) }) { return "" }
+                                           with: "", options: [.regularExpression, .caseInsensitive])
+        if ["favore", "piacere", "cortesia"].contains(where: { resto.lowercased().hasPrefix($0) }) { return "" }
         return String(resto.prefix(80))
     }
 
@@ -194,6 +204,22 @@ nonisolated enum ComandoChiamata {
         let nomi = ["domenica", "lunedì", "martedì", "mercoledì", "giovedì", "venerdì", "sabato"]
         let giorno = giorni == 0 ? "oggi" : giorni == 1 ? "domani" : nomi[(cal.component(.weekday, from: q) + 6) % 7]
         return "La chiamo \(giorno) alle \(ora), Sir."
+    }
+
+    /// Le chiamate in programma: «La chiamo domani alle 8:00, Sir, per la riunione.», «Ne ho due in programma, Sir: oggi alle 16:55 e
+    /// domani alle 8:00.»
+    static func fraseElenco(_ c: [(quando: Date, motivo: String)], adesso: Date = Date(), fuso: TimeZone = .current) -> String {
+        guard let prima = c.first else { return "Non ho chiamate in programma, Sir." }
+        if c.count == 1 {
+            let detta = frasePresa(prima.quando, traMinuti: false, adesso: adesso, fuso: fuso)
+            return prima.motivo.isEmpty ? detta : detta.dropLast() + ", per \(prima.motivo)."
+        }
+        let quante = [2: "due", 3: "tre", 4: "quattro", 5: "cinque"][c.count] ?? String(c.count)
+        let ore = c.map { x -> String in
+            let f = frasePresa(x.quando, traMinuti: false, adesso: adesso, fuso: fuso)
+            return String(f.dropFirst("La chiamo ".count).dropLast(", Sir.".count))
+        }
+        return "Ne ho \(quante) in programma, Sir: \(ore.dropLast().joined(separator: ", ")) e \(ore.last ?? "")."
     }
 
     /// Annullate (le ore), quelle che restano, cosa aveva chiesto.
@@ -266,6 +292,12 @@ enum ChiamateAVoce {
             guard let o = await chiama(["azione": "ch_annulla", "tutte": true]), o["annullate"] != nil else { return ComandoChiamata.nonRiesco }
             let via = (o["annullate"] as? [[String: Any]] ?? []).compactMap { ComandoChiamata.data($0["quando"]) }
             return ComandoChiamata.fraseAnnulla(ora: nil, minuti: nil, annullate: via, restano: [])
+        case .elenco:
+            guard let o = await chiama(["azione": "ch_voci"]), let p = o["programmate"] as? [[String: Any]] else { return ComandoChiamata.nonRiesco }
+            let tutte = p.compactMap { r -> (quando: Date, motivo: String)? in
+                ComandoChiamata.data(r["quando"]).map { (quando: $0, motivo: r["motivo"] as? String ?? "") }
+            }
+            return ComandoChiamata.fraseElenco(tutte.sorted { $0.quando < $1.quando })
         }
     }
 }

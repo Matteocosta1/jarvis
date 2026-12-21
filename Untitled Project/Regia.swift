@@ -659,6 +659,26 @@ final class Regia {
         return azioni(di: d).contains { a in !a.conferma && a.frasi.contains { a.combacia(parole, $0) != nil } }
     }
 
+    /// 22 dic (debug): la frase è, parola per parola, una di quelle della sezione davanti («raggi X» nello Studio, «su WhatsApp» nei
+    /// Messaggi), «apri la mail di…» con la Posta davanti, o un tasto della musica con la Musica davanti (o niente davanti e la canzone
+    /// che suona): la fa `subito`, prima dei comandi generali. «Torna indietro» resta quello che chiude.
+    func davantiHaSua(_ frase: String, musica: Bool) -> Bool {
+        let parole = Regia.paroleComando(frase)
+        guard !parole.isEmpty, parole != ["torna", "indietro"] else { return false }
+        let l = LettoreMusica.condiviso
+        if Regia.eTastoMusica(frase) {
+            guard l.voce != nil else { return false }
+            return nomeDavanti == "Musica" || (nomeDavanti == nil && (musica || l.fermataDaJarvis))
+        }
+        guard let d = nomeDavanti else { return false }
+        return azioni(di: d).contains { a in
+            !a.conferma && a.frasi.contains { schema in
+                guard let m = a.combacia(parole, schema) else { return false }
+                return m.valore.isEmpty || (d == "Email" && a.nome == "apri" && Regia.destinazione(m.valore) == nil)
+            }
+        }
+    }
+
     /// 12.0 (16): un tocco su un widget FILO apre (o riporta davanti) la sua sezione.
     func porta(_ nome: String) {
         Task { _ = await apri(nome) }
@@ -751,6 +771,9 @@ final class Regia {
                 var valori: [String: String] = [:]
                 // i campi di testo vogliono le parole come sono state dette (maiuscole e accenti), non piegate
                 if let v = a.valore, !valore.isEmpty { valori[v] = a.nome == "scrivi_campo" ? Regia.originale(frase, da: m.da, a: m.a) : valore }
+                // 22 dic (debug): la frase fissa di un'azione con un valore («su WhatsApp», «ultimi 3 giorni») lo dice lei: prima arrivava
+                // vuoto, e «su WhatsApp» metteva iMessage, «ultimi 3 giorni» le ultime 24 ore
+                if let v = a.valore, valore.isEmpty { valori[v] = parole.joined(separator: " ") }
                 let e = await a.esegui(valori)
                 if !e.ok && e.battuta == nil { continue }         // non era per questa azione: si prova la prossima (o il cervello)
                 if e.ok { evento("\(d): \(Regia.taglia(e.dato, 80))") }
@@ -1459,6 +1482,8 @@ final class Regia {
         let contro: Set<String> = ["no", "non", "aspetta", "aspetti", "ferma", "fermo", "fermati", "annulla", "lascia", "stop", "niente",
                                    "nulla", "dopo", "ma", "cambia", "prima", "invece"]
         guard !p.contains(where: { contro.contains($0) }) else { return false }
+        // 22 dic (debug): «va bene» è un sì, come per il cervello (prima la conferma si rifaceva); «va bene così» no
+        if p.filter({ !["jarvis", "sir", "grazie", "dai", "allora"].contains($0) }) == ["va", "bene"] { return true }
         let pieni: Set<String> = si.subtracting(["jarvis", "per", "favore", "prego", "va", "bene", "dai", "pure", "sir", "grazie", "lo", "la", "e",
                                                  "cosi", "adesso", "ora", "subito", "tutto"])   // 13.8 (4): anche «Jarvis, sì», «sì, per favore»
         return p.contains(where: { pieni.contains($0) }) && p.allSatisfy { si.contains($0) }

@@ -2557,6 +2557,7 @@ struct ContentView: View {
                 let t = testo
                 testo = ""
                 scrive = false                      // la tastiera resta aperta: di nuovo in attesa, risponde e si può interrompere
+                if jarvis.comandoScritto(t) { tastiera = false; return }   // 22 dic: un comando («apri il meteo») fa come a voce
                 if telefono { Task { await jarvis.inviaScritto(t) } } else { Task { await jarvis.invia(t) } }   // iPhone: scritto mentre risponde vale come interromperlo a voce
             } label: {
                 Image(systemName: "arrow.up")

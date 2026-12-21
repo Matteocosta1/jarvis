@@ -317,7 +317,7 @@ final class JarvisOrologio: NSObject, ObservableObject {
             timerUso?.invalidate()
             timerUso = nil
         } else if timerUso == nil {
-            timerUso = Timer.scheduledTimer(withTimeInterval: 4, repeats: true) { _ in
+            timerUso = Timer.vivo(withTimeInterval: 4, repeats: true) { _ in
                 Task { @MainActor in PonteOrologio.condiviso.segnalaUso() }
             }
         }
@@ -833,7 +833,7 @@ final class JarvisOrologio: NSObject, ObservableObject {
             stato = "La ascolto, Sir…"
             fase = .ascolto
             WKInterfaceDevice.current().play(.start)
-            timerAscolto = Timer.scheduledTimer(withTimeInterval: 0.2, repeats: true) { [weak self] _ in
+            timerAscolto = Timer.vivo(withTimeInterval: 0.2, repeats: true) { [weak self] _ in
                 Task { @MainActor [weak self] in self?.controllaSilenzio() }
             }
         } catch {
@@ -973,7 +973,7 @@ final class JarvisOrologio: NSObject, ObservableObject {
         colpiAggiunta = 0
         livelloAggiunta = nil
         fondoAggiunta = stanza ?? -60
-        timerAggiunta = Timer.scheduledTimer(withTimeInterval: 0.2, repeats: true) { [weak self] _ in
+        timerAggiunta = Timer.vivo(withTimeInterval: 0.2, repeats: true) { [weak self] _ in
             Task { @MainActor [weak self] in self?.controllaAggiunta() }
         }
     }
@@ -1112,7 +1112,7 @@ final class JarvisOrologio: NSObject, ObservableObject {
         domanda = ""
         stato = "La ascolto, Sir…"
         fase = .ascolto
-        timerAscolto = Timer.scheduledTimer(withTimeInterval: 0.2, repeats: true) { [weak self] _ in
+        timerAscolto = Timer.vivo(withTimeInterval: 0.2, repeats: true) { [weak self] _ in
             Task { @MainActor [weak self] in self?.controllaSilenzio() }
         }
     }
@@ -1192,7 +1192,7 @@ final class JarvisOrologio: NSObject, ObservableObject {
         livelloAttesa = nil
         fondoAttesa = fondo
         colpiAttesa = 0
-        timerAttesa = Timer.scheduledTimer(withTimeInterval: 0.2, repeats: true) { [weak self] _ in
+        timerAttesa = Timer.vivo(withTimeInterval: 0.2, repeats: true) { [weak self] _ in
             Task { @MainActor [weak self] in self?.controllaAttesa() }
         }
     }
@@ -2434,7 +2434,7 @@ final class JarvisOrologio: NSObject, ObservableObject {
         fondoPolso = 0
         colpiVoce = 0
         dimenticaPausaVoce()
-        timerMonitor = Timer.scheduledTimer(withTimeInterval: 0.2, repeats: true) { [weak self] _ in
+        timerMonitor = Timer.vivo(withTimeInterval: 0.2, repeats: true) { [weak self] _ in
             Task { @MainActor [weak self] in self?.controllaInterruzione() }
         }
     }
