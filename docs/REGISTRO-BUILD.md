@@ -4834,3 +4834,6 @@ Dalle misure (jarvis_fotogrammi, build 29–31) e dal video delle 16:38 rivisto 
   X-RAY, rosse uguali sul Mark XV in questa sessione (qui mancano i file d'esempio xray/*.txt, che stanno solo nel mockup online).
 - **Da provare sul telefono:** lo squillo da bloccato e in mano, la voce in cornetta, il dialogo al telefono, il congedo, la notifica
   al polso, «Prova la chiamata», «chiamami tra un minuto». Mai provato su un iPhone vero da qui (Xcode non c'è).
+- **Controllo di compilazione:** commit 80b57ba, run 50854341887 **verde** al primo colpo: 0 errori, 0 warning, prove del dialogo e
+  **229 prove della voce** superate (le nuove delle chiamate comprese), circa 13 minuti, gratis (repository pubblico). Pronta per Pull +
+  Archive + TestFlight.
