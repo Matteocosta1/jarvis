@@ -18,6 +18,7 @@ enum Suoni {
     /// All'apertura l'audio dell'iPhone va preso SUBITO, prima della musica d'avvio: l'avvio ha la precedenza.
     /// «playback»: suona anche col silenzioso, la musica di altre app si abbassa, i tasti del volume regolano JARVIS.
     static func preparaAudio() {
+        guard !ChiamataJarvis.attiva else { return }      // 16.0 (35): aperta durante la telefonata di JARVIS: l'audio è della chiamata
         let s = AVAudioSession.sharedInstance()
         try? s.setCategory(.playback, mode: .default, options: [.duckOthers])
         try? s.setActive(true)
@@ -27,6 +28,7 @@ enum Suoni {
     static func fineAvvioAudio() async {
         // prima finiscono i suoni ancora in corso («in linea», la coda della musica): spegnere l'audio li taglierebbe
         for _ in 0..<30 where lettori.contains(where: { $0.isPlaying }) { try? await Task.sleep(for: .milliseconds(100)) }
+        guard !ChiamataJarvis.attiva else { return }      // 16.0 (35): l'audio è della telefonata di JARVIS
         let s = AVAudioSession.sharedInstance()
         try? s.setActive(false, options: .notifyOthersOnDeactivation)
         try? s.setCategory(.ambient, mode: .default, options: [])

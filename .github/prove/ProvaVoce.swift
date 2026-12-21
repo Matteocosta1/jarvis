@@ -236,6 +236,64 @@ struct ProvaVoce {
         }
         controlla("Obiettivi (sezione)", "Obiettivi", Regia.destinazione("obiettivi")?.nome ?? "nil")
 
+        // 16.0 (35) · MARK XVI (21 dic, il signore: «aggiungiamo Jarvis che chiama al telefono»): le frasi del mockup e i casi vicini,
+        // con l'ora ferma (21 dic 2026, 16:54:20 a Roma) e la frase che JARVIS dice; quello che non è suo va al cervello
+        print("\n== le chiamate a voce (ComandoChiamata): chiamami, annulla, il congedo al telefono ==")
+        let roma = TimeZone(identifier: "Europe/Rome")!
+        var calRoma = Calendar(identifier: .gregorian)
+        calRoma.timeZone = roma
+        let adesso = calRoma.date(from: DateComponents(year: 2026, month: 12, day: 21, hour: 16, minute: 54, second: 20))!
+        func chiamata(_ frase: String) -> String {
+            switch ComandoChiamata.capisci(frase, adesso: adesso, fuso: roma) {
+            case .chiama(let q, let motivo, let tra)?:
+                return ComandoChiamata.frasePresa(q, traMinuti: tra, adesso: adesso, fuso: roma) + (motivo.isEmpty ? "" : " · per \(motivo)")
+            case .annulla(let ora, let minuti)?:
+                return "ANNULLA " + (ora.map { "\($0)" + (minuti.map { ":" + String(format: "%02d", $0) } ?? "") } ?? "tutte")
+            case nil: return "cervello"
+            }
+        }
+        let frasiChiamata: [(String, String)] = [
+            ("Jarvis, chiamami tra un minuto", "La chiamo alle 16:55, Sir."),
+            ("Jarvis, chiamami alle 8 per la riunione", "La chiamo domani alle 8:00, Sir. · per la riunione"),
+            ("Jarvis, annulla la chiamata delle 8", "ANNULLA 8"),
+            ("chiamami tra 10 minuti", "La chiamo alle 17:04, Sir."), ("chiamami fra mezz'ora", "La chiamo alle 17:24, Sir."),
+            ("chiamami tra un'ora e mezza", "La chiamo alle 18:24, Sir."), ("telefonami tra un quarto d'ora", "La chiamo alle 17:09, Sir."),
+            ("chiamami alle 18:30", "La chiamo oggi alle 18:30, Sir."), ("chiamami alle 8 e mezza di sera", "La chiamo oggi alle 20:30, Sir."),
+            ("chiamami stasera alle 9 per Bea", "La chiamo oggi alle 21:00, Sir. · per bea"),
+            ("chiamami domani alle 7 e un quarto", "La chiamo domani alle 7:15, Sir."), ("chiamami dopodomani alle 9", "La chiamo mercoledì alle 9:00, Sir."),
+            ("mi chiami alle otto meno un quarto?", "La chiamo domani alle 7:45, Sir."), ("chiamami all'una", "La chiamo domani alle 1:00, Sir."),
+            ("chiamami a mezzogiorno per il pranzo", "La chiamo domani alle 12:00, Sir. · per il pranzo"),
+            ("chiamami alle 8 per favore", "La chiamo domani alle 8:00, Sir."),
+            ("chiamami alle 17 per la consegna del lotto, grazie", "La chiamo oggi alle 17:00, Sir. · per la consegna del lotto"),
+            ("chiamami per la riunione alle 8", "La chiamo domani alle 8:00, Sir. · per la riunione"),
+            ("chiamami", "cervello"), ("chiama Bea", "cervello"), ("ricordami di chiamare la mamma alle 8", "cervello"),
+            ("chiamami un taxi", "cervello"), ("che ore sono?", "cervello"), ("tra un minuto arrivo", "cervello"),
+            ("annulla la chiamata", "ANNULLA tutte"), ("cancella la chiamata delle 8 e mezza", "ANNULLA 8:30"),
+            ("non chiamarmi alle 8", "ANNULLA 8"), ("annulla il promemoria delle 8", "cervello"), ("annulla la chiamata a Bea", "cervello"),
+            ("non chiamarmi più", "ANNULLA tutte"), ("Jarvis, annulla tutte le chiamate", "ANNULLA tutte"),
+        ]
+        for (frase, atteso) in frasiChiamata { controlla(frase, atteso, chiamata(frase)) }
+        let congedi: [(String, Bool)] = [
+            ("grazie, Jarvis, a dopo", true), ("ciao", true), ("a dopo", true), ("basta così", true), ("è tutto", true), ("niente, grazie", true),
+            ("ok grazie", true), ("perfetto, a dopo", true), ("metti giù", true), ("sì", false), ("no", false), ("tutto bene", false),
+            ("va bene", false), ("grazie, e domani che tempo fa?", false), ("a che ora è la riunione?", false),
+        ]
+        for (frase, atteso) in congedi {
+            controlla("AL TELEFONO «\(frase)»", atteso ? "SALUTA" : "ASCOLTA", ComandoChiamata.congedo(frase) ? "SALUTA" : "ASCOLTA")
+        }
+        let ottoDomani = calRoma.date(from: DateComponents(year: 2026, month: 12, day: 22, hour: 8))!
+        let ventiDomani = calRoma.date(from: DateComponents(year: 2026, month: 12, day: 22, hour: 20))!
+        let annulli: [(String, String)] = [
+            (ComandoChiamata.fraseAnnulla(ora: 8, minuti: nil, annullate: [ottoDomani], restano: [], fuso: roma), "Chiamata delle 8:00 annullata, Sir."),
+            (ComandoChiamata.fraseAnnulla(ora: 8, minuti: nil, annullate: [], restano: [], fuso: roma), "Non ho una chiamata alle 8, Sir."),
+            (ComandoChiamata.fraseAnnulla(ora: 8, minuti: nil, annullate: [ottoDomani, ventiDomani], restano: [], fuso: roma), "Chiamate delle 8:00 e delle 20:00 annullate, Sir."),
+            (ComandoChiamata.fraseAnnulla(ora: nil, minuti: nil, annullate: [], restano: [], fuso: roma), "Non ho chiamate in programma, Sir."),
+            (ComandoChiamata.fraseAnnulla(ora: nil, minuti: nil, annullate: [], restano: [ottoDomani, ventiDomani], fuso: roma),
+             "Ne ho due in programma, Sir: alle 8:00 e alle 20:00. Mi dica l'ora di quella da annullare."),
+        ]
+        for (avuto, atteso) in annulli { controlla("ANNULLA (la frase)", atteso, avuto) }
+        controlla("la data di jarvis-app", "8:00", ComandoChiamata.data("2026-12-22T07:00:00+00:00").map { ComandoChiamata.oraDetta($0, fuso: roma) } ?? "nil")
+
         print("\n== la posizione detta (Regia.ordinale) ==")
         for (detto, atteso) in [("la prima", "1"), ("seconda", "2"), ("3", "3"), ("l'ultima", "-1"), ("la penultima", "-2"), ("lavori", "nil")] {
             controlla(detto, atteso, Regia.ordinale(detto).map { String($0) } ?? "nil")

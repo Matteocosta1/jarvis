@@ -1,0 +1,226 @@
+import Foundation
+
+// MARK: - 16.0 (35) · MARK XVI: «JARVIS, CHIAMAMI ALLE 8»
+//
+// Il signore, 21 dic: «aggiungiamo Jarvis che chiama al telefono»; mockup MARK XVI approvato («ok confermo»). Le frasi a voce
+// della chiamata, uguali sull'iPhone e al polso: «chiamami tra un minuto», «chiamami alle 8 per la riunione», «annulla la chiamata
+// delle 8». Qui solo testo e date (le prove della voce le provano sul codice vero); la chiamata la programma jarvis-app
+// (ch_programma) e all'ora la fa squillare sull'iPhone. Gratis: niente cervello, niente modelli.
+
+nonisolated enum ComandoChiamata {
+    enum Richiesta: Equatable {
+        /// `traMinuti`: detto «tra N minuti» (la frase dice solo l'ora); se no dice anche il giorno («domani alle 8:00»).
+        case chiama(Date, motivo: String, traMinuti: Bool)
+        /// L'ora detta (nil: «annulla la chiamata», vale se ce n'è una sola); i minuti solo se detti («delle 8 e mezza»).
+        case annulla(ora: Int?, minuti: Int?)
+    }
+
+    static let verbi: Set<String> = ["chiamami", "telefonami", "richiamami", "chiamarmi", "telefonarmi", "richiamarmi"]
+    static let verbiConMi: Set<String> = ["chiami", "chiamerai", "telefoni", "telefonerai", "richiami"]
+    static let toglie: Set<String> = ["annulla", "cancella", "elimina", "togli", "disdici", "annullami", "cancellami"]
+    static let numeri: [String: Int] = [
+        "un": 1, "uno": 1, "una": 1, "due": 2, "tre": 3, "quattro": 4, "cinque": 5, "sei": 6, "sette": 7, "otto": 8, "nove": 9,
+        "dieci": 10, "undici": 11, "dodici": 12, "tredici": 13, "quattordici": 14, "quindici": 15, "sedici": 16, "diciassette": 17,
+        "diciotto": 18, "diciannove": 19, "venti": 20, "ventuno": 21, "ventidue": 22, "ventitre": 23, "venticinque": 25,
+        "trenta": 30, "trentacinque": 35, "quaranta": 40, "quarantacinque": 45, "cinquanta": 50, "cinquantacinque": 55,
+    ]
+
+    /// Le parole della frase: minuscole, senza accenti né punteggiatura (i due punti di «8:30» restano), senza «Jarvis» davanti.
+    static func parole(_ frase: String) -> [String] {
+        var t = frase.folding(options: [.diacriticInsensitive, .caseInsensitive], locale: Locale(identifier: "it_IT")).lowercased()
+            .replacingOccurrences(of: "[^a-z0-9:]+", with: " ", options: .regularExpression)
+            .split(separator: " ").map(String.init)
+        while let p = t.first, ["ehi", "ok", "hey", "jarvis", "giarvis", "jervis"].contains(p) { t.removeFirst() }
+        return t
+    }
+
+    static func numero(_ p: String) -> Int? {
+        if let n = Int(p) { return n }
+        return numeri[p]
+    }
+
+    /// L'ora detta a partire da `i`: «8», «8:30», «otto», «20», «8 e mezza», «8 e un quarto», «8 meno un quarto», «8 e 30»,
+    /// «mezzogiorno», «mezzanotte». `minuti` è nil se non li ha detti. `fine`: la parola dopo l'ora.
+    static func ora(_ t: [String], da i: Int) -> (ora: Int, minuti: Int?, fine: Int)? {
+        guard i < t.count else { return nil }
+        let p = t[i]
+        var h: Int, m: Int? = nil
+        if p == "mezzogiorno" { h = 12 } else if p == "mezzanotte" { h = 0 }
+        else if p.contains(":") {
+            let x = p.split(separator: ":").map(String.init)
+            guard x.count == 2, let a = Int(x[0]), let b = Int(x[1]), (0...59).contains(b) else { return nil }
+            h = a; m = b
+        } else if let n = numero(p), p != "un" { h = n } else { return nil }
+        guard (0...23).contains(h) else { return nil }
+        var j = i + 1
+        if m == nil, j < t.count {
+            let a = t[j], b = j + 1 < t.count ? t[j + 1] : "", c = j + 2 < t.count ? t[j + 2] : ""
+            if a == "e", b == "mezza" || b == "mezzo" { m = 30; j += 2 }
+            else if a == "e", b == "un" || b == "1", c == "quarto" { m = 15; j += 3 }
+            else if a == "e", b == "tre", c == "quarti" { m = 45; j += 3 }
+            else if a == "e", let n = numero(b), b != "un", (0...59).contains(n) { m = n; j += 2 }
+            else if a == "meno", b == "un" || b == "1", c == "quarto" { h = (h + 23) % 24; m = 45; j += 3 }
+            else if a.count == 2, let n = Int(a), (0...59).contains(n) { m = n; j += 1 }      // «alle 8 30»
+        }
+        return (h, m, j)
+    }
+
+    /// «tra un minuto», «fra 10 minuti», «tra mezz'ora», «tra un quarto d'ora», «tra un'ora e mezza», «tra 2 ore»: i minuti.
+    static func traQuanto(_ t: [String], da i: Int) -> Int? {
+        guard i < t.count else { return nil }
+        let p = t[i], dopo = i + 1 < t.count ? t[i + 1] : ""
+        if p == "mezzora" || (p == "mezz" && dopo == "ora") || (p == "mezza" && dopo == "ora") { return 30 }
+        if (p == "un" || p == "1") && dopo == "quarto" { return 15 }
+        guard let n = numero(p), n > 0, i + 1 < t.count else { return nil }
+        switch dopo {
+        case "minuto", "minuti", "min": return n
+        case "ora", "ore":
+            let mezza = i + 3 < t.count && t[i + 2] == "e" && (t[i + 3] == "mezza" || t[i + 3] == "mezzo")
+            return n * 60 + (mezza ? 30 : 0)
+        default: return nil
+        }
+    }
+
+    /// La frase è una delle sue? Nil: va a JARVIS come sempre (anche «chiamami» senza un'ora).
+    static func capisci(_ frase: String, adesso: Date = Date(), fuso: TimeZone = .current) -> Richiesta? {
+        let t = parole(frase)
+        guard !t.isEmpty else { return nil }
+        var cal = Calendar(identifier: .gregorian)
+        cal.timeZone = fuso
+        // «annulla la chiamata delle 8», «cancella le chiamate», «non chiamarmi alle 8»
+        let nega = t.first == "non" && t.contains(where: { verbi.contains($0) || verbiConMi.contains($0) || $0 == "chiamare" || $0 == "telefonare" })
+        if nega || (t.contains(where: { toglie.contains($0) }) && t.contains(where: { $0 == "chiamata" || $0 == "chiamate" })) {
+            for (k, p) in t.enumerated() where ["delle", "dell", "alle", "all", "le"].contains(p) {
+                if let o = ora(t, da: k + 1) { return .annulla(ora: o.ora, minuti: o.minuti) }
+            }
+            // senza l'ora solo la frase nuda («annulla la chiamata», «non chiamarmi più»): «annulla la chiamata a Bea» va a JARVIS
+            let nude: Set<String> = ["la", "le", "mia", "chiamata", "chiamate", "programmata", "programmate", "tutte", "per", "favore", "quella",
+                                     "non", "mi", "piu", "chiamare", "telefonare", "pure", "allora"]
+            guard t.allSatisfy({ nude.contains($0) || toglie.contains($0) || verbi.contains($0) || verbiConMi.contains($0) }) else { return nil }
+            return .annulla(ora: nil, minuti: nil)
+        }
+        // il verbo: «chiamami», «telefonami», «mi chiami…»
+        let verbo = t.indices.contains(where: { verbi.contains(t[$0]) || (t[$0] == "mi" && $0 + 1 < t.count && verbiConMi.contains(t[$0 + 1])) })
+        guard verbo else { return nil }
+        let motivo = ComandoChiamata.motivo(frase)
+        for (k, p) in t.enumerated() where p == "tra" || p == "fra" {
+            if let n = traQuanto(t, da: k + 1), n <= 7 * 24 * 60 {
+                // al minuto pieno più vicino (la sveglia del server parte al minuto): «tra un minuto» squilla fra 30 e 90 secondi
+                let q = adesso.timeIntervalSinceReferenceDate + Double(n) * 60 + 30
+                return .chiama(Date(timeIntervalSinceReferenceDate: (q / 60).rounded(.down) * 60), motivo: motivo, traMinuti: true)
+            }
+        }
+        for (k, p) in t.enumerated() where ["alle", "all", "le", "a", "ad", "verso"].contains(p) {
+            guard let o = ora(t, da: k + 1) else { continue }
+            var h = o.ora
+            let sera = t.contains(where: { ["sera", "stasera", "pomeriggio"].contains($0) })
+            if sera, h < 12, h != 0 { h += 12 }
+            var giorno = cal.startOfDay(for: adesso)
+            if t.contains("dopodomani") { giorno = cal.date(byAdding: .day, value: 2, to: giorno) ?? giorno }
+            else if t.contains("domani") || t.contains("domattina") { giorno = cal.date(byAdding: .day, value: 1, to: giorno) ?? giorno }
+            guard var q = cal.date(bySettingHour: h, minute: o.minuti ?? 0, second: 0, of: giorno) else { return nil }
+            if q <= adesso { q = cal.date(byAdding: .day, value: 1, to: q) ?? q }   // passata oggi: domani (come il mockup)
+            return .chiama(q, motivo: motivo, traMinuti: false)
+        }
+        return nil
+    }
+
+    /// «… per la riunione» → «la riunione» (con gli accenti com'erano). Non «per le 8» né «per favore».
+    static func motivo(_ frase: String) -> String {
+        let f = frase.lowercased()
+        guard let r = f.range(of: #"(^|[\s,])per\s+(?!le\s+\d)(?!l'una)"#, options: .regularExpression) else { return "" }
+        var resto = String(f[r.upperBound...])
+        for fine in [" alle ", " all'", " tra ", " fra ", " domani", " dopodomani", " stasera", " oggi", " verso ", " per le ", ","] {
+            if let x = resto.range(of: fine) { resto = String(resto[..<x.lowerBound]) }
+        }
+        resto = resto.trimmingCharacters(in: CharacterSet(charactersIn: " .!?;:«»\"")).replacingOccurrences(of: "  ", with: " ")
+        if ["favore", "piacere", "cortesia"].contains(where: { resto.hasPrefix($0) }) { return "" }
+        return String(resto.prefix(80))
+    }
+
+    // MARK: le frasi di JARVIS (quelle del mockup)
+
+    static func oraDetta(_ d: Date, fuso: TimeZone = .current) -> String {
+        var cal = Calendar(identifier: .gregorian)
+        cal.timeZone = fuso
+        let c = cal.dateComponents([.hour, .minute], from: d)
+        return "\(c.hour ?? 0):" + String(format: "%02d", c.minute ?? 0)
+    }
+
+    /// «La chiamo alle 16:55, Sir.» (tra N minuti), «La chiamo domani alle 8:00, Sir.», «La chiamo lunedì alle 9:30, Sir.»
+    static func frasePresa(_ q: Date, traMinuti: Bool, adesso: Date = Date(), fuso: TimeZone = .current) -> String {
+        let ora = oraDetta(q, fuso: fuso)
+        if traMinuti { return "La chiamo alle \(ora), Sir." }
+        var cal = Calendar(identifier: .gregorian)
+        cal.timeZone = fuso
+        let giorni = cal.dateComponents([.day], from: cal.startOfDay(for: adesso), to: cal.startOfDay(for: q)).day ?? 0
+        let nomi = ["domenica", "lunedì", "martedì", "mercoledì", "giovedì", "venerdì", "sabato"]
+        let giorno = giorni == 0 ? "oggi" : giorni == 1 ? "domani" : nomi[(cal.component(.weekday, from: q) + 6) % 7]
+        return "La chiamo \(giorno) alle \(ora), Sir."
+    }
+
+    /// Annullate (le ore), quelle che restano, cosa aveva chiesto.
+    static func fraseAnnulla(ora: Int?, minuti: Int?, annullate: [Date], restano: [Date], fuso: TimeZone = .current) -> String {
+        let ore = annullate.map { oraDetta($0, fuso: fuso) }
+        if ore.count == 1 { return "Chiamata delle \(ore[0]) annullata, Sir." }
+        if ore.count > 1 { return "Chiamate delle \(ore.dropLast().joined(separator: ", delle ")) e delle \(ore.last ?? "") annullate, Sir." }
+        if let ora { return "Non ho una chiamata alle \(ora)\(minuti.map { ":" + String(format: "%02d", $0) } ?? ""), Sir." }
+        if restano.isEmpty { return "Non ho chiamate in programma, Sir." }
+        let elenco = restano.map { "alle " + oraDetta($0, fuso: fuso) }
+        let quante = [2: "due", 3: "tre", 4: "quattro", 5: "cinque"][restano.count] ?? String(restano.count)
+        return "Ne ho \(quante) in programma, Sir: \(elenco.dropLast().joined(separator: ", ")) e \(elenco.last ?? ""). Mi dica l'ora di quella da annullare."
+    }
+
+    static let nonRiesco = "Non ci sono riuscito, Sir: non raggiungo il server."
+
+    /// La data che arriva da jarvis-app («2026-12-22T07:00:00+00:00», a volte coi decimali).
+    static func data(_ x: Any?) -> Date? {
+        guard let s = x as? String else { return nil }
+        let f = ISO8601DateFormatter()
+        if let d = f.date(from: s) { return d }
+        f.formatOptions = [.withInternetDateTime, .withFractionalSeconds]
+        return f.date(from: s)
+    }
+
+    // MARK: al telefono: il congedo
+
+    /// Al telefono con JARVIS: «grazie, Jarvis, a dopo», «ciao», «a dopo», «basta così», «è tutto», «niente, grazie». Solo parole di
+    /// saluto (una domanda dopo il «grazie» va a JARVIS); «sì» o «no» da soli no.
+    static func congedo(_ frase: String) -> Bool {
+        let t = parole(frase)
+        guard !t.isEmpty else { return false }
+        let saluto: Set<String> = ["grazie", "mille", "a", "dopo", "ciao", "ok", "okay", "va", "bene", "perfetto", "ottimo", "benissimo", "basta", "cosi",
+                                   "e", "tutto", "niente", "nient", "altro", "no", "piu", "tardi", "ci", "sentiamo", "chiudi", "pure", "riattacca",
+                                   "metti", "giu", "buona", "buon", "giornata", "serata", "notte", "buonanotte", "sir", "allora", "si", "d", "accordo",
+                                   "daccordo", "arrivederci", "jarvis", "giarvis", "jervis", "posto", "a posto", "apposto", "sono", "ho", "capito", "fatto"]
+        guard t.allSatisfy({ saluto.contains($0) }) else { return false }
+        let chiave: Set<String> = ["grazie", "ciao", "dopo", "basta", "niente", "riattacca", "giu", "giornata", "serata", "buonanotte", "sentiamo", "tardi",
+                                   "arrivederci", "chiudi"]
+        if t.contains(where: { chiave.contains($0) }) { return true }
+        let tutto = t.firstIndex(of: "tutto")
+        return tutto.map { $0 > 0 && t[$0 - 1] == "e" } ?? false      // «è tutto», non «tutto bene»
+    }
+}
+
+/// La richiesta capita, fatta con jarvis-app: restituisce la frase di JARVIS. `chiama`: la strada verso jarvis-app (iPhone o polso).
+@MainActor
+enum ChiamateAVoce {
+    static func esegui(_ r: ComandoChiamata.Richiesta, chiama: ([String: Any]) async -> [String: Any]?) async -> String {
+        switch r {
+        case .chiama(let quando, let motivo, let traMinuti):
+            let iso = ISO8601DateFormatter().string(from: quando)
+            guard let o = await chiama(["azione": "ch_programma", "quando": iso, "motivo": motivo]), o["chiamata"] is [String: Any] else {
+                return ComandoChiamata.nonRiesco
+            }
+            return ComandoChiamata.frasePresa(quando, traMinuti: traMinuti)
+        case .annulla(let ora, let minuti):
+            var corpo: [String: Any] = ["azione": "ch_annulla"]
+            if let ora { corpo["ora"] = ora }
+            if let minuti { corpo["minuti"] = minuti }
+            guard let o = await chiama(corpo), o["annullate"] != nil else { return ComandoChiamata.nonRiesco }
+            let via = (o["annullate"] as? [[String: Any]] ?? []).compactMap { ComandoChiamata.data($0["quando"]) }
+            let restano = (o["programmate"] as? [[String: Any]] ?? []).compactMap { ComandoChiamata.data($0["quando"]) }
+            return ComandoChiamata.fraseAnnulla(ora: ora, minuti: minuti, annullate: via, restano: restano)
+        }
+    }
+}

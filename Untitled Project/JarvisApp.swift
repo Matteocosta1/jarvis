@@ -3,7 +3,7 @@ import SwiftUI
 @main
 struct JarvisApp: App {
     @UIApplicationDelegateAdaptor(Notifiche.self) private var notifiche   // push: briefing del mattino e avvisi
-    @StateObject private var jarvis = Jarvis()
+    @StateObject private var jarvis = Jarvis.unico()       // 16.0 (35): la stessa istanza che crea una chiamata con JARVIS chiuso
     @Environment(\.scenePhase) private var fase
 
     init() {

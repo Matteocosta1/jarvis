@@ -807,7 +807,8 @@ struct ContentView: View {
             aiutoBea = AiutoBea(lat: lat, lon: lon, prova: prova)
             // visto: il cervello segna che l'avviso è stato aperto
             if id > 0 { Task { _ = await VistaVitals.chiama(["bea_sos_visto": id]) } }
-            jarvis.leggi(prova ? "Prova del Tocco d'aiuto di Bea, Sir: funziona." : "Sir, Bea ha chiesto aiuto. La chiami subito.")
+            // 16.0 (35): dopo la chiamata risposta l'ha già detto al telefono: l'allarme si apre e basta
+            if !ChiamataJarvis.prendiBeaDetta() { jarvis.leggi(prova ? "Prova del Tocco d'aiuto di Bea, Sir: funziona." : "Sir, Bea ha chiesto aiuto. La chiami subito.") }
         case .radar:
             apriReparto(.meteo)                      // la notifica della pioggia: il Meteo con RADAR in testa
         case .app:
@@ -817,7 +818,7 @@ struct ContentView: View {
             // ha già l'id) e JARVIS la ripete a voce e ascolta, come ogni notifica (issue 42)
             ascoltaDopoAvvio = false
             apriReparto(.obiettivi)
-            jarvis.leggiEAscolta(testo)
+            if !testo.isEmpty { jarvis.leggiEAscolta(testo) }   // 16.0 (35): vuoto dopo la chiamata (l'ha già sentita): la pagina e basta
         }
     }
 
@@ -874,7 +875,8 @@ struct ContentView: View {
     /// Da 390 punti in su (15 Pro compreso) resta tutto com'era.
     static let larghezzaStretta: CGFloat = 385
     /// MARK X (26 ott): il nome della versione sotto il titolo.
-    static let marca = "MARK XV"                         // 10 dic: MARK XV, Version 15.0 build 1 (il signore, 11:30: «questa build sarà incredibile, sarà la Mark 15»)
+    static let marca = "MARK XVI"                        // 21 dic: MARK XVI, Version 16.0 build 35 (il signore: «prepariamo la mark XVI… nella nuova build 35»)
+    // prima: "MARK XV"                         // 10 dic: MARK XV, Version 15.0 build 1 (il signore, 11:30: «questa build sarà incredibile, sarà la Mark 15»)
     // prima: "MARK XIV"                        // 3 dic: MARK XIV, Version 14.0 build 1 (il signore: «penso che sia il momento della 14, nuovo cervello»)
     /// MARK X: il posto di ogni icona in alto nell'arrivo da destra (da sinistra a destra). Studio e Social arrivano con le tappe 2 e 3.
     /// 15.0 (10) (12 dic, il signore: «App per prima»): sette icone, App prima di Social, come il mockup MARK XV.
@@ -2860,6 +2862,8 @@ struct ImpostazioniView: View {
                 } header: { Text("Alla Stark") } footer: {
                     Text("Con l'interruzione a voce, mentre JARVIS parla basta dire «Jarvis», «basta» o «aspetta» per zittirlo e prendere la parola. L'iPhone tiene acceso il microfono mentre lui parla; se la voce le sembra meno piena, la spenga. Con il richiamo, quando JARVIS è in attesa e l'app è aperta basta dire «Jarvis, …»: le altre voci vengono ignorate. Il microfono resta acceso, quindi consuma un po' più di batteria.")
                 }
+
+                SezioneChiamate()          // 16.0 (35) · MARK XVI: JARVIS che chiama (ChiamataJarvis.swift), come il mockup
 
                 Section {
                     TextField("Indirizzo", text: $indirizzo)

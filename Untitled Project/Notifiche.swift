@@ -11,6 +11,7 @@ final class Notifiche: NSObject, UIApplicationDelegate, UNUserNotificationCenter
         UNUserNotificationCenter.current().delegate = self
         Task { await Notifiche.chiediPermesso(application) }
         PosizioneSfondo.condiviso.avvia()       // RADAR: gli spostamenti grandi (anche quando iOS riapre l'app in sottofondo per questo)
+        ChiamataJarvis.condivisa.avvia()        // 16.0 (35): JARVIS che chiama (PushKit e CallKit; anche quando iOS apre l'app per una chiamata)
         return true
     }
 
@@ -51,6 +52,8 @@ final class Notifiche: NSObject, UIApplicationDelegate, UNUserNotificationCenter
     func userNotificationCenter(_ centro: UNUserNotificationCenter, willPresent n: UNNotification) async -> UNNotificationPresentationOptions {
         // il Tocco d'aiuto di Bea con l'app aperta: la schermata d'allarme parte subito, senza dover toccare la notifica
         if let s = Notifiche.sos(n.request.content.userInfo) {
+            // 16.0 (35): mentre squilla (o è in corso) la chiamata per Bea, l'allarme si apre a chiamata finita, non sopra la chiamata
+            if await MainActor.run(body: { ChiamataJarvis.condivisa.rimandaBea(lat: s.lat, lon: s.lon, prova: s.prova, id: s.id) }) { return [.list] }
             await MainActor.run { Comandi.condiviso.richiesta = .beaSOS(lat: s.lat, lon: s.lon, prova: s.prova, id: s.id) }
         }
         return [.banner, .sound]

@@ -1370,6 +1370,14 @@ final class JarvisOrologio: NSObject, ObservableObject {
             // build 22: i comandi a frase esatta («protocollo notte», «radar pioggia»…), prima di tutto il resto
             // «ricorda questo luogo» sul polso va al cervello: lo salva lui con la posizione dell'orologio
             if let d = ComandoDedicato.riconosci(testo), d != .salvaLuogo { dedicato(d); return }
+            // 16.0 (35) · MARK XVI: «Jarvis, chiamami alle 8», «annulla la chiamata delle 8» anche dal polso (squilla l'iPhone), gratis
+            if let c = ComandoChiamata.capisci(testo) {
+                compito = nil
+                daUnire = nil
+                inCorso = nil
+                parla(await ChiamateAVoce.esegui(c) { await VistaObiettiviOrologio.chiama($0, attesa: 15) })
+                return
+            }
             // build 23: le frasi esatte degli Occhi alla Stark e dei modi di LiDAR vivono sull'iPhone (fotocamera, LiDAR):
             // al polso la schermata scrive «… vive sull'iPhone, Sir.», come per «apri gli occhi»; prima andavano al cervello
             if let r = JarvisOrologio.fraseDellIPhone(testo) {

@@ -91,7 +91,7 @@ struct VistaObiettiviOrologio: View {
         return URL(string: base.hasSuffix("/jarvis") ? String(base.dropLast(7)) + "/jarvis-app" : base.replacingOccurrences(of: "/jarvis", with: "/jarvis-app"))
     }
 
-    private static func chiama(_ corpo: [String: Any], attesa: TimeInterval) async -> [String: Any]? {
+    static func chiama(_ corpo: [String: Any], attesa: TimeInterval) async -> [String: Any]? {   // 16.0 (35): anche le chiamate a voce dal polso
         let token = PortachiaviOrologio.leggi()
         guard !token.isEmpty, let url = indirizzo else { return nil }
         var req = URLRequest(url: url)

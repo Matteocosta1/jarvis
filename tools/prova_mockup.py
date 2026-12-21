@@ -579,10 +579,69 @@ async def obiettivi(pw):
     prova(not errori, f"OBIETTIVI: nessun errore della pagina {errori[:2]}")
     await b.close()
 
+
+async def chiamata(pw):
+    """21 dic, MARK XVI: JARVIS che chiama al telefono (schermata di iOS imitata, notifica se non risponde, Bea chiamata + notifica)."""
+    b, pg, errori = await pagina(pw, 393, 852)
+    await pg.wait_for_timeout(9000)
+    CL = "document.getElementById('chiamata').className"
+    NOT = "[document.getElementById('notifica').classList.contains('su'), document.getElementById('notificaT').textContent]"
+    clic = lambda sel: pg.evaluate(f"document.querySelector({sel!r}).click()")
+    n = await pg.evaluate("document.querySelectorAll('.ch-pan button').length")
+    prova(n == 10, f"CHIAMATA: la prova sotto il telefono, visibile ({n} tasti)")
+    await clic('[data-ch-arriva="pioggia"]'); await pg.wait_for_timeout(800)
+    prova(await pg.evaluate(CL) == "chiamata piena", "CHIAMATA: iPhone bloccato, squilla a tutto schermo")
+    await clic('#chiamata [data-ch="accetta"]'); await pg.wait_for_timeout(1600)
+    v = await pg.evaluate("[document.getElementById('chiamata').className, !document.getElementById('chVoce').hidden, document.getElementById('chVoce').textContent]")
+    prova(v[0] == "chiamata parla" and v[1] and "pioggia" in v[2], f"CHIAMATA: risposto, JARVIS dice il messaggio {v[2][:40]!r}")
+    await pg.wait_for_timeout(6000)
+    await clic('[data-ch-dico="1"]'); await pg.wait_for_timeout(3600)
+    prova(await pg.evaluate(CL) == "chiamata", "CHIAMATA: «Grazie, Jarvis, a dopo» → «A dopo, Sir.» e chiude")
+    await clic('[data-ch-blocca="0"]'); await clic('[data-ch-arriva="briefing"]'); await pg.wait_for_timeout(800)
+    prova(await pg.evaluate(CL) == "chiamata banner", "CHIAMATA: iPhone in mano, il riquadro in alto")
+    await clic('#chiamata [data-ch="rifiuta"]'); await pg.wait_for_timeout(600)
+    k = await pg.evaluate(NOT)
+    prova(k[0] and k[1].startswith("Buongiorno, Sir"), f"CHIAMATA: Rifiuta → la notifica di sempre {k[1][:30]!r}")
+    await pg.evaluate("document.getElementById('notifica').classList.remove('su')"); await pg.wait_for_timeout(400)
+    await clic('[data-ch-arriva="bea"]'); await pg.wait_for_timeout(800)
+    k = await pg.evaluate(NOT)
+    prova(await pg.evaluate(CL) == "chiamata banner" and not k[0], "CHIAMATA: Bea, squilla e la notifica non copre il riquadro")
+    await clic('#chiamata [data-ch="rifiuta"]'); await pg.wait_for_timeout(600)
+    k = await pg.evaluate(NOT)
+    prova(k[0] and "Bea ha bisogno di lei" in k[1], "CHIAMATA: Bea, finita la chiamata c'è la notifica")
+    await pg.evaluate("document.getElementById('notifica').classList.remove('su')")
+    await clic('[data-ch-arriva="obiettivi"]'); await pg.wait_for_timeout(5200)
+    prova(await pg.evaluate(CL) == "chiamata banner", "CHIAMATA: Lotti Mac trova una buona nuova, squilla")
+    await clic('#chiamata [data-ch="accetta"]'); await pg.wait_for_timeout(700)
+    prova(await pg.evaluate(CL) == "chiamata pillola", "CHIAMATA: risposto dal riquadro, la pillola verde in alto")
+    await clic('#chiamata'); await pg.wait_for_timeout(500); await clic('#chiamata [data-ch="fine"]'); await pg.wait_for_timeout(2500)
+    o = await pg.evaluate("[document.getElementById('chiamata').className, !!document.getElementById('obF') && document.getElementById('obF').classList.contains('su')]")
+    prova(o == ["chiamata", True], f"CHIAMATA: chiusa, si apre la pagina dell'obiettivo {o}")
+    await clic('[data-ch-voce="1"]'); await pg.wait_for_timeout(4000)
+    l = await pg.evaluate("document.getElementById('chLista').textContent")
+    prova("8:00" in l and "riunione" in l, f"CHIAMATA: «chiamami alle 8 per la riunione» in programma {l[:40]!r}")
+    await clic('[data-ch-voce="2"]'); await pg.wait_for_timeout(4000)
+    l = await pg.evaluate("document.getElementById('chLista').textContent")
+    prova("8:00" not in l, f"CHIAMATA: «annulla la chiamata delle 8» {l[:40]!r}")
+    await pg.evaluate("document.querySelector('[data-ch=\"pioggia\"]').click()")
+    await clic('[data-ch-arriva="pioggia"]'); await pg.wait_for_timeout(800)
+    k = await pg.evaluate(NOT)
+    prova(await pg.evaluate(CL) == "chiamata" and k[0] and "pioggia" in k[1], "CHIAMATA: pioggia spenta in Impostazioni → solo la notifica")
+    await pg.evaluate("document.querySelector('[data-ch=\"pioggia\"]').click()")
+    await pg.evaluate("document.getElementById('obF')?.classList.remove('su')")
+    await pg.evaluate("document.getElementById('rotella').click()"); await pg.wait_for_timeout(1800)
+    s = await pg.evaluate("""(() => { const h = [...document.querySelectorAll('h5.testa-i')].find((x) => x.textContent === 'CHIAMATE'), s = document.querySelector('#impostazioni > .impo');
+      s.scrollTop += h.getBoundingClientRect().top - s.getBoundingClientRect().top - 80; const T = document.querySelector('#cornice .telefono').getBoundingClientRect(), r = h.getBoundingClientRect();
+      return [r.top > T.top && r.bottom < T.bottom, document.querySelectorAll('#impostazioni [data-ch]').length]; })()""")
+    prova(s == [True, 4], f"CHIAMATA: Impostazioni scorre fino a CHIAMATE, 4 voci {s}")
+    prova(not errori, f"CHIAMATA: nessun errore della pagina {errori[:2]}")
+    await b.close()
+
 async def main():
     async with async_playwright() as pw:
         await asyncio.gather(sezioni(pw), workshop(pw), tab(pw), elimina(pw), errori_jarvis(pw), selfie(pw))
         await obiettivi(pw)                 # 21 dic
+        await chiamata(pw)                  # 21 dic, MARK XVI
         await xray(pw)                      # da sola: WebGL e il modello 3D pesano
         await avvio_olo(pw)                 # da sola: misura tempi veri, con gli altri browser insieme sballano (2 processori)
     sbagliate = esiti.count(False)

@@ -762,6 +762,7 @@ async function eseguiAutomazione(a: any): Promise<{ esito: string; memoria: Reco
 /// Il giro (ogni minuto, solo se serve): le automazioni arrivate all'ora e gli avvii fermi da 20 minuti.
 async function giro() {
   const adesso = new Date();
+  const chiamate = await chiamateInProgramma(adesso);   // 16.0 (35): prima di tutto le chiamate chieste a voce (puntuali al minuto)
   const { data } = await db.from("jarvis_automazioni").select("*").eq("accesa", true).lte("prossima", adesso.toISOString()).order("prossima").limit(20);
   let fatte = 0;
   for (const a of (data ?? []) as any[]) {
@@ -784,7 +785,7 @@ async function giro() {
   const limite = new Date(adesso.getTime() - 20 * 60_000).toISOString();
   const { data: fermi } = await db.from("jarvis_avvii").select("id, log").in("stato", ["coda", "corsa"]).lt("creato", limite);
   for (const v of (fermi ?? []) as any[]) await chiudiAvvio(v.id, "errore", `${v.log ? v.log + "\n" : ""}GitHub non ha finito in 20 minuti: fermato.`, null);
-  return { fatte, obiettivi, fermi: (fermi ?? []).length };
+  return { fatte, obiettivi, chiamate, fermi: (fermi ?? []).length };
 }
 
 // ── AVVIA ──
@@ -1123,6 +1124,7 @@ async function servi(req: Request): Promise<Response> {
     return json({ avvio: data?.[0] ?? null });
   }
   if (azione.startsWith("obi_")) { const r = await serviObiettivi(azione, corpo); if (r) return r; }   // 21 dic: OBIETTIVI
+  if (azione.startsWith("ch_")) { const r = await serviChiamate(azione, corpo); if (r) return r; }    // 16.0 (35): JARVIS che chiama
   if (azione === "giro") return json(await giro());
 
   return json({ errore: "azione non valida" }, 400);
@@ -1195,6 +1197,11 @@ async function capisciObi(descrizione: string): Promise<{ proposta: any; detta: 
 
 /// La notifica di una buona nuova: toccata, JARVIS la legge (le build nuove aprono anche la pagina dell'obiettivo: jarvis_obiettivo).
 async function avvisaObi(testo: string, id: number) {
+  // 16.0 (35): con «Buone nuove degli Obiettivi» accesa in Impostazioni › CHIAMATE, JARVIS chiama («Sir, Lotti Mac: …»); se non parte, la
+  // notifica di sempre (qui sotto). Se squilla e non risponde, la notifica la mette l'iPhone (la stessa, con la pagina dell'obiettivo)
+  const c = await chiamaCh("obiettivi", `Sir, ${testo.replace(/,?\s*Sir\.\s*$/, "")}.`,
+    { titolo: "JARVIS", testo, azione: "leggi", extra: { jarvis_obiettivo: id } }).catch((e) => { console.error("jarvis-app chiamata obiettivo", e); return { chiamate: 0 }; });
+  if (c.chiamate > 0) return c.chiamate;
   const jwt = await jwtApple();
   if (!jwt || !Deno.env.get("JARVIS_BUNDLE_ID")) return 0;
   const { data } = await db.from("jarvis_dispositivi").select("token");
@@ -1383,6 +1390,200 @@ async function serviObiettivi(azione: string, corpo: any): Promise<Response | nu
     const { data, error } = await db.from("jarvis_obiettivi").update(nuovo).eq("id", x.id).select(COLONNE_OBI).single();
     if (error) { console.error("jarvis-app obi_modifica", error.message); return json({ errore: "il database non l'ha cambiato" }, 500); }
     return json({ obiettivo: perIPhoneObi(data), fatto, costo });
+  }
+  return null;
+}
+
+
+// ── 21 dic 2026 · 16.0 (35) MARK XVI: JARVIS CHE CHIAMA AL TELEFONO (il signore: «aggiungiamo Jarvis che chiama al telefono»; mockup
+//    MARK XVI approvato: «ok confermo»). Tabelle jarvis_voip, jarvis_chiamate_voci, jarvis_chiamate (supabase/sql/2026-12-21-chiamata.sql).
+//   { azione: "ch_registra", token, dispositivo } → { ok }        il gettone VoIP dell'iPhone (PushKit), dalla 35 in su
+//   { azione: "ch_voci" } → { voci, programmate }                 Impostazioni › CHIAMATE: le quattro voci e le chiamate in programma
+//   { azione: "ch_voce", voce, accesa } → { voci }                un interruttore delle voci
+//   { azione: "ch_programma", quando, motivo } → { chiamata, programmate }   «Jarvis, chiamami alle 8 per la riunione»
+//   { azione: "ch_annulla", id } | { azione: "ch_annulla", ora, minuti? } → { annullate, programmate }   «Annulla» o a voce
+//   { azione: "ch_prova" } → { chiamate }                         «Prova la chiamata»: squilla fra 5 secondi
+//   { azione: "ch_chiama", tipo, detto, notifica: { titolo, testo, azione, jarvis_testo?, extra? }, notifica_gia? } → { chiamate, id }
+//     da jarvis-briefing (briefing, pioggia) e jarvis-bea-sos. 0 = non è partita (voce spenta, nessun iPhone con la 35, Apple non
+//     l'ha presa): chi chiama manda la notifica di sempre, come prima. Partita ma l'iPhone non dice «squilla» entro 25 secondi
+//     (spento, senza rete): la notifica di sempre parte da qui (per Bea no: la sua è già partita).
+//   { azione: "ch_stato", id, stato: "squilla" | "risposta" | "persa" } → { ok }   l'iPhone, durante la chiamata
+// Le chiamate in programma partono col giro di ogni minuto (sveglia_jarvis_auto). Tutto gratis: niente modelli, Apple non fa pagare.
+const VOCI_CH = ["briefing", "bea", "obiettivi", "pioggia"];
+const oraCh = (d: Date) => { const p = partiRoma(d); return `${p.h}:${String(p.mi).padStart(2, "0")}`; };
+
+async function vociCh(): Promise<Record<string, boolean>> {
+  const v: Record<string, boolean> = Object.fromEntries(VOCI_CH.map((k) => [k, true]));
+  const { data } = await db.from("jarvis_chiamate_voci").select("voce, accesa");
+  for (const r of (data ?? []) as any[]) if (VOCI_CH.includes(r.voce)) v[r.voce] = !!r.accesa;
+  return v;
+}
+async function programmateCh() {
+  const { data } = await db.from("jarvis_chiamate").select("id, quando, motivo").eq("stato", "attesa").order("quando").limit(20);
+  return ((data ?? []) as any[]).map((c) => ({ id: Number(c.id), quando: c.quando, motivo: String(c.motivo ?? "") }));
+}
+
+/// La spinta VoIP: l'iPhone la riceve anche con JARVIS chiuso e la fa squillare (CallKit). Scade dopo 20 secondi: una chiamata
+/// arrivata tardi non serve (a 25 secondi parte la notifica).
+async function pushVoip(host: string, jwt: string, token: string, corpo: unknown) {
+  const r = await fetch(`${host}/3/device/${token}`, {
+    method: "POST",
+    headers: { authorization: `bearer ${jwt}`, "apns-topic": `${Deno.env.get("JARVIS_BUNDLE_ID") ?? ""}.voip`, "apns-push-type": "voip",
+      "apns-priority": "10", "apns-expiration": String(Math.floor(Date.now() / 1000) + 20), "content-type": "application/json" },
+    body: JSON.stringify(corpo),
+  });
+  let motivo = "";
+  if (!r.ok) { try { motivo = (await r.json()).reason ?? ""; } catch { /* vuoto */ } }
+  return { ok: r.ok, stato: r.status, motivo };
+}
+
+/// La notifica di sempre, quando la chiamata non squilla: titolo, testo, l'azione del tocco (leggi, briefing, radar…) e il resto.
+async function notificaCh(n: any) {
+  const jwt = await jwtApple();
+  if (!jwt || !Deno.env.get("JARVIS_BUNDLE_ID")) return 0;
+  const { data } = await db.from("jarvis_dispositivi").select("token");
+  const testo = String(n?.testo ?? "").slice(0, 1500);
+  const corpo = { aps: { alert: { title: String(n?.titolo || "JARVIS").slice(0, 120), body: testo }, sound: "default", "interruption-level": "active" },
+    ...(n?.extra && typeof n.extra === "object" ? n.extra : {}),
+    jarvis_azione: String(n?.azione || "leggi"), jarvis_testo: String(n?.jarvis_testo || testo).slice(0, 3000) };
+  let inviate = 0;
+  for (const t of (data ?? []).map((d: any) => String(d.token))) {
+    let e = await push("https://api.push.apple.com", jwt, t, corpo);
+    if (!e.ok && e.motivo === "BadDeviceToken") e = await push("https://api.sandbox.push.apple.com", jwt, t, corpo);
+    if (e.ok) inviate++;
+  }
+  return inviate;
+}
+
+/// Fa squillare gli iPhone. `riga`: la chiamata in programma già presa dal giro (se no se ne scrive una nuova, per il registro).
+/// `ripiego`: se non parte, la notifica la manda questa funzione (chiamate chieste a voce e la prova; gli altri la mandano da sé).
+async function chiamaCh(tipo: string, detto: string, notifica: any, o: { notificaGia?: boolean; riga?: number; ripiego?: boolean; motivo?: string } = {}) {
+  const ripiega = async (motivo: string, id?: number) => {
+    if (id) await db.from("jarvis_chiamate").update({ stato: "notifica", esito: motivo.slice(0, 200) }).eq("id", id);
+    const inviate = o.ripiego && !o.notificaGia ? await notificaCh(notifica) : 0;
+    return { chiamate: 0, motivo, ...(o.ripiego ? { notifiche: inviate } : {}) };
+  };
+  if (VOCI_CH.includes(tipo) && !(await vociCh())[tipo]) return await ripiega("voce spenta in Impostazioni", o.riga);
+  const { data: tk } = await db.from("jarvis_voip").select("token");
+  const tokens = ((tk ?? []) as any[]).map((d) => String(d.token));
+  if (!tokens.length) return await ripiega("nessun iPhone con la 16.0 (35)", o.riga);
+  const jwt = await jwtApple();
+  if (!jwt || !Deno.env.get("JARVIS_BUNDLE_ID")) return await ripiega("chiavi Apple mancanti", o.riga);
+  let id = o.riga ?? 0;
+  if (id) await db.from("jarvis_chiamate").update({ stato: "partita", detto: detto.slice(0, 3000) }).eq("id", id);
+  else {
+    const { data: r, error } = await db.from("jarvis_chiamate").insert({ tipo, detto: detto.slice(0, 3000), motivo: (o.motivo ?? "").slice(0, 200), stato: "partita" })
+      .select("id").single();
+    if (error || !r) return await ripiega("il database non l'ha scritta");
+    id = Number((r as any).id);
+  }
+  // la spinta VoIP sta sotto i 5 KB: la frase e il testo della notifica si accorciano se serve
+  const extra = notifica?.extra && typeof notifica.extra === "object" ? notifica.extra : {};
+  let d = detto, t = String(notifica?.testo ?? "");
+  const corpo = () => ({ jarvis_chiamata: { id, tipo, detto: d, titolo: String(notifica?.titolo || "JARVIS").slice(0, 120), testo: t,
+    azione: String(notifica?.azione || "leggi"), notifica_gia: !!o.notificaGia, extra } });
+  while (new TextEncoder().encode(JSON.stringify(corpo())).length > 4600 && (d.length > 200 || t.length > 200)) {
+    d = d.slice(0, Math.floor(d.length * 0.8)); t = t.slice(0, Math.floor(t.length * 0.8));
+  }
+  let inviate = 0; const errori: string[] = [];
+  for (const k of tokens) {
+    let e = await pushVoip("https://api.push.apple.com", jwt, k, corpo());
+    if (!e.ok && e.motivo === "BadDeviceToken") e = await pushVoip("https://api.sandbox.push.apple.com", jwt, k, corpo());   // build da Xcode
+    if (!e.ok && (e.stato === 410 || e.motivo === "BadDeviceToken" || e.motivo === "Unregistered")) await db.from("jarvis_voip").delete().eq("token", k);
+    if (e.ok) inviate++; else errori.push(`${e.stato} ${e.motivo}`.trim());
+  }
+  if (!inviate) return await ripiega(`Apple: ${errori.join(", ") || "nessuna risposta"}`, id);
+  // l'iPhone dice «squilla» appena la riceve: se entro 25 secondi non lo dice (spento, senza rete), la notifica di sempre
+  EdgeRuntime.waitUntil((async () => {
+    await new Promise((r) => setTimeout(r, 25_000));
+    const { data: c } = await db.from("jarvis_chiamate").select("stato").eq("id", id).maybeSingle();
+    if ((c as any)?.stato !== "partita") return;
+    const n = o.notificaGia ? 0 : await notificaCh(notifica);
+    await db.from("jarvis_chiamate").update({ stato: "notifica", esito: o.notificaGia ? "non squillata" : `non squillata: notifica (${n})` }).eq("id", id);
+  })());
+  return { chiamate: inviate, id, ...(errori.length ? { errori } : {}) };
+}
+
+/// Il giro di ogni minuto: le chiamate chieste a voce arrivate all'ora (quelle rimaste indietro più di 10 minuti diventano notifica).
+async function chiamateInProgramma(adesso: Date) {
+  const { data } = await db.from("jarvis_chiamate").select("id, quando, motivo").eq("stato", "attesa")
+    .lte("quando", new Date(adesso.getTime() + 5000).toISOString()).order("quando").limit(5);
+  let fatte = 0;
+  for (const c of (data ?? []) as any[]) {
+    const { data: presa } = await db.from("jarvis_chiamate").update({ stato: "partita" }).eq("id", c.id).eq("stato", "attesa").select("id");
+    if (!presa?.length) continue;                  // un altro giro l'ha già presa
+    const q = new Date(c.quando), per = c.motivo ? ` per ${c.motivo}` : "", ora = oraCh(q);
+    const notifica = { titolo: "JARVIS", testo: `Mi aveva chiesto di chiamarla alle ${ora}${per}, Sir.`, azione: "leggi" };
+    if (adesso.getTime() - q.getTime() > 10 * 60_000) {
+      const n = await notificaCh(notifica);
+      await db.from("jarvis_chiamate").update({ stato: "notifica", esito: `in ritardo: notifica (${n})` }).eq("id", c.id);
+    } else {
+      await chiamaCh("richiesta", `Sir, sono le ${ora}: mi aveva chiesto di chiamarla${per}.`, notifica, { riga: Number(c.id), ripiego: true });
+    }
+    fatte++;
+  }
+  return fatte;
+}
+
+async function serviChiamate(azione: string, corpo: any): Promise<Response | null> {
+  if (azione === "ch_registra") {
+    const t = String(corpo?.token ?? "").replace(/[^0-9a-f]/gi, "").slice(0, 400);
+    if (t.length < 32) return json({ errore: "gettone vuoto" }, 400);
+    await db.from("jarvis_voip").upsert({ token: t, dispositivo: String(corpo?.dispositivo ?? "").slice(0, 80), aggiornato: new Date().toISOString() });
+    return json({ ok: true });
+  }
+  if (azione === "ch_voci") return json({ voci: await vociCh(), programmate: await programmateCh() });
+  if (azione === "ch_voce") {
+    const v = String(corpo?.voce ?? "");
+    if (!VOCI_CH.includes(v)) return json({ errore: "voce sconosciuta" }, 400);
+    await db.from("jarvis_chiamate_voci").upsert({ voce: v, accesa: corpo?.accesa === true, aggiornato: new Date().toISOString() });
+    return json({ voci: await vociCh() });
+  }
+  if (azione === "ch_programma") {
+    const q = new Date(String(corpo?.quando ?? "")), adesso = Date.now();
+    if (Number.isNaN(q.getTime()) || q.getTime() < adesso - 60_000 || q.getTime() > adesso + 8 * 86_400_000) return json({ errore: "orario non valido" }, 400);
+    const motivo = String(corpo?.motivo ?? "").replace(/\s+/g, " ").trim().slice(0, 120);
+    const { data, error } = await db.from("jarvis_chiamate").insert({ tipo: "richiesta", quando: q.toISOString(), motivo, stato: "attesa" })
+      .select("id, quando, motivo").single();
+    if (error) { console.error("jarvis-app ch_programma", error.message); return json({ errore: "il database non l'ha scritta" }, 500); }
+    return json({ chiamata: data, programmate: await programmateCh() });
+  }
+  if (azione === "ch_annulla") {
+    const tutte = await programmateCh();
+    let via: typeof tutte = [];
+    if (corpo?.id != null) via = tutte.filter((c) => c.id === Number(corpo.id));
+    else if (corpo?.ora != null) {
+      const h = Number(corpo.ora), m = corpo?.minuti == null ? null : Number(corpo.minuti);
+      via = tutte.filter((c) => { const p = partiRoma(new Date(c.quando)); return (p.h === h || p.h === h + 12) && (m === null || p.mi === m); });
+    } else if (tutte.length === 1) via = tutte;
+    if (via.length) await db.from("jarvis_chiamate").update({ stato: "annullata" }).in("id", via.map((c) => c.id)).eq("stato", "attesa");
+    return json({ annullate: via, programmate: await programmateCh() });
+  }
+  if (azione === "ch_prova") {
+    // l'app chiede e basta: la chiamata parte fra 5 secondi, il tempo di bloccare l'iPhone
+    EdgeRuntime.waitUntil((async () => {
+      await new Promise((r) => setTimeout(r, 5000));
+      await chiamaCh("prova", "Sir, è una prova: la chiamata funziona.",
+        { titolo: "JARVIS", testo: "Prova della chiamata: non ha risposto, Sir.", azione: "leggi" }, { ripiego: true });
+    })());
+    const { data: tk } = await db.from("jarvis_voip").select("token");
+    return json({ ok: true, iphone: (tk ?? []).length });
+  }
+  if (azione === "ch_chiama") {
+    const tipo = String(corpo?.tipo ?? "");
+    if (!VOCI_CH.includes(tipo)) return json({ errore: "tipo sconosciuto" }, 400);
+    const detto = String(corpo?.detto ?? "").trim();
+    if (!detto) return json({ errore: "manca cosa dire" }, 400);
+    return json(await chiamaCh(tipo, detto, corpo?.notifica ?? {}, { notificaGia: corpo?.notifica_gia === true }));
+  }
+  if (azione === "ch_stato") {
+    const s = String(corpo?.stato ?? "");
+    if (!["squilla", "risposta", "persa"].includes(s)) return json({ errore: "stato sconosciuto" }, 400);
+    // «squilla» solo da partita (la notifica dei 25 secondi non parte più); risposta e persa dopo
+    let q = db.from("jarvis_chiamate").update({ stato: s }).eq("id", Number(corpo?.id));
+    q = s === "squilla" ? q.eq("stato", "partita") : q.in("stato", ["partita", "squilla", "notifica"]);
+    await q;
+    return json({ ok: true });
   }
   return null;
 }

@@ -530,6 +530,22 @@ async function mandaATutti(titolo: string, testo: string, azione: string, voce: 
   return { inviate, dispositivi: tokens.length, ...(esiti.length ? { errori: esiti } : {}) };
 }
 
+// ───────── 21 dic · 16.0 (35) MARK XVI: JARVIS CHE CHIAMA AL TELEFONO (il signore: «ok confermo» sul mockup) ─────────
+// Il briefing del mattino e la pioggia: con la voce accesa in Impostazioni › CHIAMATE (jarvis_chiamate_voci) JARVIS chiama invece
+// della notifica (jarvis-app, ch_chiama). Se la chiamata non parte (voce spenta, nessun iPhone con la 35, Apple non la prende,
+// jarvis-app non risponde) la notifica di sempre, uguale a prima. Partita ma non squillata entro 25 s: la notifica la manda jarvis-app.
+async function chiamaInvece(tipo: string, detto: string, titolo: string, azione: string): Promise<number> {
+  try {
+    const r = await fetch(`${Deno.env.get("SUPABASE_URL")}/functions/v1/jarvis-app`, {
+      method: "POST", signal: AbortSignal.timeout(10_000),
+      headers: { "content-type": "application/json", "x-jarvis-token": Deno.env.get("JARVIS_TOKEN") ?? "" },
+      body: JSON.stringify({ azione: "ch_chiama", tipo, detto, notifica: { titolo, testo: senzaToni(detto).slice(0, 1500), jarvis_testo: detto, azione } }),
+    });
+    const d: any = await r.json().catch(() => ({}));
+    return Number(d?.chiamate ?? 0) || 0;
+  } catch (e) { console.error("jarvis-briefing chiamata", (e as Error).message); return 0; }
+}
+
 // ───────── 7 dic · 14.0 (21) · PEZZO A1: LA VOCE DI JARVIS NELLE NOTIFICHE, AD APP CHIUSA (il signore, 6 dic 22:06 e 22:15; 7 dic 02:08) ─────────
 // La frase la dice il cervello con la voce di sempre (stessa voce, stesso modello, stessi consumi: la richiesta «voce» con «flusso»,
 // PCM 16 bit mono), qui diventa un wav (iOS suona come notifica solo aiff, wav o caf, sotto i 30 secondi), va in un secchio privato
@@ -785,7 +801,9 @@ Deno.serve(async (req) => {
       const d: any = await r.json().catch(() => ({}));
       if (!d.manda || typeof d.testo !== "string") return json({ inviata: false, motivo: d.motivo ?? d.errore ?? `cervello ${r.status}` });
       const titolo = String(d.titolo || "Radar");
-      const esito = await mandaATutti(titolo, d.testo, "radar");
+      // 16.0 (35): la pioggia chiama (voce accesa); il gelo resta solo notifica
+      const ch = d.tipo === "gelo" ? 0 : await chiamaInvece("pioggia", d.testo, titolo, "radar");
+      const esito = ch > 0 ? { chiamata: ch } : await mandaATutti(titolo, d.testo, "radar");
       // 2 dic (v208): il gelo è solo una notifica; l'isola resta della pioggia
       const isola = d.tipo === "gelo" ? { isola: "gelo: solo notifica" } : await isolaPioggia(titolo, d.testo, d).catch((e) => ({ isola: (e as Error).message }));   // 26 ott sera
       return json({ ...esito, ...isola, testo: d.testo });
@@ -848,10 +866,13 @@ Deno.serve(async (req) => {
       "Non hai calendario né dati di salute in questo momento: non nominarli. Non nominare gli impegni da confermare: li aggiungo io in fondo." + conNovita + conIg);
     if (novita.length) await db.from("jarvis_novita").update({ detta: true }).in("id", novita.map((n) => n.id)).then(() => {}, () => {});
     const testo = testoCervello + await domandaImpegni().catch(() => "");   // la notte di JARVIS: gli impegni trovati, da confermare
-    const esito = await mandaATutti("Buongiorno, Sir", testo, "briefing");   // decisione 13 (24 ott): «Sir», come le altre frasi fisse
+    // 16.0 (35): il briefing chiama (voce accesa): JARVIS lo dice al telefono; se non parte, la notifica di sempre
+    const ch = await chiamaInvece("briefing", testo, "Buongiorno, Sir", "briefing");
+    const esito = ch > 0 ? { chiamata: ch } : await mandaATutti("Buongiorno, Sir", testo, "briefing");   // decisione 13 (24 ott): «Sir», come le altre frasi fisse
     await db.from("jarvis_azioni").insert({ dispositivo: "cervello", strumento: "briefing_push", dettagli: JSON.stringify({ ora: oraRoma() }), esito: JSON.stringify(esito).slice(0, 200), errore: !!(esito as any).errore }).then(() => {}, () => {});
     return json({ ...esito, testo });
   } catch (e) {
     return json({ errore: (e as Error).message }, 500);
   }
 });
+

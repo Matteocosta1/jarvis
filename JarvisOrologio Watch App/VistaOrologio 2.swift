@@ -1426,7 +1426,7 @@ private struct TestaPolso: View {
     /// La testa è scritta (finita la voce, o toccato il reattore durante l'avvio).
     let finita: Bool
 
-    private static let testa = "J.A.R.V.I.S.", marca = "MARK XV", avvio = "AVVIO SISTEMI", linea = "SISTEMI IN LINEA"   // 3 dic: MARK XIV
+    private static let testa = "J.A.R.V.I.S.", marca = "MARK XVI", avvio = "AVVIO SISTEMI", linea = "SISTEMI IN LINEA"   // 3 dic: MARK XIV; 21 dic: MARK XVI
     private static let glifi = Array("ABCDEFGHJKLMNPQRSTUVWXYZ0123456789#%&*+=<>/\\|▪▫░▒")
 
     var body: some View {
@@ -1471,7 +1471,7 @@ private struct TestaPolso: View {
         }
         .padding(.horizontal, 13)                          // 17 punti dal bordo, come il mockup (la vista ne ha già 4)
         .accessibilityElement(children: .ignore)
-        .accessibilityLabel("J.A.R.V.I.S. MARK XV, sistemi in linea")
+        .accessibilityLabel("J.A.R.V.I.S. MARK XVI, sistemi in linea")
     }
 
     /// La scritta che si decodifica: le lettere scoperte, tre glifi che cambiano davanti, il resto vuoto (spazi e punti restano).

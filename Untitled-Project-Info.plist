@@ -55,6 +55,7 @@
 	<array>
 		<string>location</string>
 		<string>audio</string>
+		<string>voip</string>
 	</array>
 	<key>CADisableMinimumFrameDurationOnPhone</key>
 	<true/>

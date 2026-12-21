@@ -1,8 +1,11 @@
 // JARVIS — il «Tocco d'aiuto» di Bea. Sul suo iPhone un Comando rapido (triplo tocco sul retro) chiama qui con la sua posizione:
 // a tutti gli iPhone di JARVIS (e quindi all'Apple Watch) arriva subito una notifica «Bea ha bisogno di lei», con Chiama e Portami da lei.
 // POST, header x-bea-chiave = segreto BEA_SOS_CHIAVE (una chiave sola per questo: non apre nient'altro di JARVIS).
+// 20 nov: accetta anche BEA_SOS_FRIDAY, la chiave dell'SOS dell'app FRIDAY (cervello di FRIDAY), separata da quella del Comando di Bea.
 // Corpo (JSON): { lat?: number, lon?: number, prova?: boolean }
-// Segreti: BEA_SOS_CHIAVE, JARVIS_BUNDLE_ID, APNS_KEY_P8, APNS_KEY_ID, APNS_TEAM_ID.
+// Segreti: BEA_SOS_CHIAVE, BEA_SOS_FRIDAY, JARVIS_BUNDLE_ID, APNS_KEY_P8, APNS_KEY_ID, APNS_TEAM_ID (e JARVIS_TOKEN per la chiamata).
+// 21 dic, 16.0 (35) MARK XVI: con «Tocco d'aiuto di Bea» acceso in Impostazioni › CHIAMATE, JARVIS anche chiama (jarvis-app,
+// ch_chiama): chiamata e notifica insieme (il signore, «ok confermo»). La notifica parte sempre, come prima, qualunque cosa succeda alla chiamata.
 import "jsr:@supabase/functions-js/edge-runtime.d.ts";
 import { createClient } from "npm:@supabase/supabase-js@2";
 import { SignJWT, importPKCS8 } from "npm:jose@5";
@@ -40,8 +43,9 @@ async function push(host: string, jwt: string, token: string, corpo: Record<stri
 
 Deno.serve(async (req) => {
   if (req.method !== "POST") return json({ errore: "metodo non ammesso" }, 405);
-  const segreto = Deno.env.get("BEA_SOS_CHIAVE") ?? "";
-  if (!segreto || !uguali(req.headers.get("x-bea-chiave") ?? "", segreto)) return json({ errore: "non autorizzato" }, 401);
+  const ricevuta = req.headers.get("x-bea-chiave") ?? "";
+  const chiavi = [Deno.env.get("BEA_SOS_CHIAVE") ?? "", Deno.env.get("BEA_SOS_FRIDAY") ?? ""].filter((k) => k.length > 0);
+  if (!chiavi.some((k) => uguali(ricevuta, k))) return json({ errore: "non autorizzato" }, 401);
 
   let grezzo: any = {};
   try { grezzo = await req.json(); } catch { /* corpo vuoto: l'aiuto parte lo stesso, senza posizione */ }
@@ -80,6 +84,14 @@ Deno.serve(async (req) => {
     aps: { alert: { title: titolo, body: testo }, sound: "default", "interruption-level": "time-sensitive", "relevance-score": 1 },
     jarvis_azione: "bea_sos", jarvis_testo: testo, ...(lat && lon ? { lat, lon } : {}), prova, sos_id: sosId,
   };
+  // 16.0 (35): la chiamata parte insieme (in parallelo: la notifica non la aspetta). La frase con la via la fa l'iPhone dalla posizione
+  const chiamata = fetch(`${Deno.env.get("SUPABASE_URL")}/functions/v1/jarvis-app`, {
+    method: "POST", signal: AbortSignal.timeout(8000),
+    headers: { "content-type": "application/json", "x-jarvis-token": Deno.env.get("JARVIS_TOKEN") ?? "" },
+    body: JSON.stringify({ azione: "ch_chiama", tipo: "bea", notifica_gia: true,
+      detto: prova ? "Sir, prova del Tocco d'aiuto di Bea: funziona." : "Sir, Bea ha chiesto aiuto adesso. La chiami subito.",
+      notifica: { titolo, testo, azione: "bea_sos", extra: { ...(lat && lon ? { lat, lon } : {}), prova, sos_id: sosId } } }),
+  }).then((r) => r.json()).catch((e) => ({ chiamate: 0, errore: (e as Error).message }));
   let inviate = 0;
   for (const t of tokens) {
     let e = await push("https://api.push.apple.com", jwt, t, payload);
@@ -87,5 +99,7 @@ Deno.serve(async (req) => {
     if (e.ok) inviate++;
   }
   if (sosId) await db.from("jarvis_bea_sos").update({ inviate }).eq("id", sosId);
-  return json({ ok: inviate > 0, inviate });
+  const ch: any = await chiamata;
+  return json({ ok: inviate > 0, inviate, chiamate: Number(ch?.chiamate ?? 0) });
 });
+

@@ -3,7 +3,8 @@ Dal 21 dic (15.0 (35)) anche gli Obiettivi (ModelloObiettivi.swift e le frasi ra
 Prende da Regia.swift, ModelloApp.swift e SezioneApp.swift i pezzi puri (solo testo e numeri) con cui JARVIS capisce una frase
 rapida e li scrive in un file da compilare insieme a DialogoVivo.swift e ProvaVoce.swift. Dal 15 dic anche i comandi a voce
 degli Occhi (ComandoOcchi in OcchiStark.swift: X-RAY, etichette, ologramma, aereo…), dal 19 dic la ricerca video a voce
-(RicercaVideoAVoce in ComandiVocali.swift). Se un pezzo cambia nome o sparisce,
+(RicercaVideoAVoce in ComandiVocali.swift), dal 21 dic (16.0 (35), MARK XVI) le chiamate a voce (ComandoChiamata in
+ComandoChiamata.swift: «chiamami alle 8», «annulla la chiamata delle 8», il congedo al telefono). Se un pezzo cambia nome o sparisce,
 questo script si ferma e lo dice: la prova va aggiornata insieme al codice.
 Uso: python3 .github/prove/estrai.py <cartella del repository> <file da scrivere>"""
 import pathlib
@@ -128,16 +129,20 @@ for k in range(len(inizi_obi) - 1):
 if [a for a, _, _ in azioni_obi] != ["novita", "apri", "crea", "cerca"]:
     sys.exit(f"estrai.py: le azioni degli Obiettivi sono cambiate ({[a for a, _, _ in azioni_obi]}): la prova va aggiornata")
 
+# 21 dic, 16.0 (35) · MARK XVI: JARVIS che chiama (solo testo e date: Foundation)
+chiamata = prendi(leggi("ComandoChiamata.swift"), r"^nonisolated enum ComandoChiamata\b", "ComandoChiamata.swift")
+
 righe = ["// GENERATO da .github/prove/estrai.py a ogni controllo: non si scrive a mano.", "import Foundation", "",
          f"enum Reparto {{ case {', '.join(reparti)} }}", "", "enum Regia {",
          "    enum Strada { case apri(Reparto), pagina(String) }", destinazione, *pezzi_regia, "}", "", progetto, "",
          "final class OfficinaApp { var progetti: [ProgettoApp] = [] }", "", officina, "",
          "enum VistaAppProva {", gruppi, descrizione, "}", "", comandi_occhi, "", "enum OcchiAperti {", verso_occhi, "}", "", ricerca_video, "",
+         chiamata, "",
          "let frasiWorkshop: [(nome: String, frasi: [String])] = ["]
 righe += [f'    ("{n}", [{", ".join(chr(34) + f + chr(34) for f in fr)}]),' for n, fr in azioni]
 righe += ["]", "", *pezzi_obi, "", "let frasiObiettivi: [(nome: String, frasi: [String], solo: Bool)] = ["]
 righe += [f'    ("{n}", [{", ".join(chr(34) + f + chr(34) for f in fr)}], {"true" if s else "false"}),' for n, fr, s in azioni_obi]
 righe += ["]", ""]
 FUORI.write_text("\n".join(righe), encoding="utf-8")
-print(f"estrai.py: {len(pezzi_regia) + 7 + len(pezzi_obi)} pezzi presi dal codice, {len(azioni)} azioni del Workshop, "
+print(f"estrai.py: {len(pezzi_regia) + 8 + len(pezzi_obi)} pezzi presi dal codice, {len(azioni)} azioni del Workshop, "
       f"{len(azioni_obi)} degli Obiettivi, {len(reparti)} sezioni")
