@@ -4750,3 +4750,16 @@ Dalle misure (jarvis_fotogrammi, build 29–31) e dal video delle 16:38 rivisto 
 - **Verificato:** v19 identica al repository; il controllo a mano (`verifica`, senza notifiche) risponde 8 sistemi su 8; le frasi
   provate in locale su guasto, irraggiungibile, due guasti, ritorno di uno, due e tre sistemi. La notifica vera si vede solo al
   prossimo guasto.
+
+## 21 dic, 01:30 · OBIETTIVI · pezzo 1: il cervello (nessuna build, nulla pubblicato)
+- Il signore (00:59): «mi piace come sezione, producila». Pezzo 1 = la parte del server: tabella `jarvis_obiettivi`
+  (supabase/sql/2026-12-21-obiettivi.sql) e azioni `obi_*` in jarvis-app (obi_elenco, obi_capisci, obi_crea + primo giro,
+  obi_cerca, obi_accendi, obi_modifica, obi_voce, obi_elimina). Il giro: modello veloce con al massimo 4 ricerche web, lista
+  di quello che trova, confronto coi giri prima (link, se no nome e valore), la regola, la notifica SOLO per una buona nuova
+  (jarvis_azione «leggi» + jarvis_obiettivo per le build nuove). Stessa sveglia delle automazioni (giro, ogni minuto solo se
+  serve), al massimo 2 obiettivi al minuto, in sottofondo; un giro fermo da 10 minuti si sblocca da solo.
+- Controllato: tipi (deno check) e tutte le azioni a vuoto con database e modello finti (capisci, crea + primo giro, cerca,
+  confronto delle nuove, modifica, scarta, spegni, sveglia, elimina, «ogni 3 ore» rifiutato gratis). Crediti API: 0 $.
+- Da fare col via del signore: pubblicare tabella e jarvis-app (gratis), poi un giro vero di prova (circa 0,05 $).
+- Il mockup (stessa sera): testata come il codice Swift (margineDock 3,5 → 1,9375 con Obiettivi: le 8 icone nel posto delle 7),
+  i 3 ologrammi RADAR · FILTRO · GIRI, l'ologramma al polso. Mockup 1797812669-4586.

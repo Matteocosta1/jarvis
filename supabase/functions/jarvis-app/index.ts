@@ -780,10 +780,11 @@ async function giro() {
     await db.from("jarvis_automazioni").update({ esito: e.esito.slice(0, 300), memoria: e.memoria, costo: Number(a.costo || 0) + e.costo }).eq("id", a.id);
     fatte++;
   }
+  const obiettivi = await giroObiettivi(adesso);   // 21 dic: OBIETTIVI, con la stessa sveglia
   const limite = new Date(adesso.getTime() - 20 * 60_000).toISOString();
   const { data: fermi } = await db.from("jarvis_avvii").select("id, log").in("stato", ["coda", "corsa"]).lt("creato", limite);
   for (const v of (fermi ?? []) as any[]) await chiudiAvvio(v.id, "errore", `${v.log ? v.log + "\n" : ""}GitHub non ha finito in 20 minuti: fermato.`, null);
-  return { fatte, fermi: (fermi ?? []).length };
+  return { fatte, obiettivi, fermi: (fermi ?? []).length };
 }
 
 // ── AVVIA ──
@@ -1121,7 +1122,267 @@ async function servi(req: Request): Promise<Response> {
       .order("creato", { ascending: false }).limit(1);
     return json({ avvio: data?.[0] ?? null });
   }
+  if (azione.startsWith("obi_")) { const r = await serviObiettivi(azione, corpo); if (r) return r; }   // 21 dic: OBIETTIVI
   if (azione === "giro") return json(await giro());
 
   return json({ errore: "azione non valida" }, 400);
+}
+
+// ── OBIETTIVI (21 dic, il signore: «mi piace come sezione, producila»; mockup MARK XV, sezione Obiettivi con l'icona in alto) ──
+// Le ricerche che JARVIS porta avanti da solo nel tempo. Un obiettivo: cosa cercare, la regola (un numero sotto o sopra, in euro o
+// in giorni, più le condizioni in parole) e l'orario (regolaDi, come le automazioni). Il giro: il modello veloce cerca sul web (al
+// massimo 4 ricerche) e risponde con la lista di quello che ha trovato; qui si confronta coi giri prima (il link, se no nome e
+// valore), si applica la regola e si avvisa SOLO se c'è una buona nuova. Circa 0,05 $ a giro. Tabella jarvis_obiettivi
+// (supabase/sql/2026-12-21-obiettivi.sql); la sveglia è quella delle automazioni (giro).
+//   { azione: "obi_elenco" } → { obiettivi, mese }                                        gratis
+//   { azione: "obi_capisci", descrizione } → { proposta, detta, giro, mese, costo }       ~0,001 $ (il modello veloce capisce la frase)
+//   { azione: "obi_crea", proposta } → { obiettivo }   e il primo giro subito, in sottofondo (~0,05 $)
+//   { azione: "obi_cerca", id } → { obiettivo }        un giro adesso, in sottofondo (~0,05 $)
+//   { azione: "obi_accendi", id, accesa } · { azione: "obi_elimina", id } · { azione: "obi_voce", id, indice, via?, vista? }   gratis
+//   { azione: "obi_modifica", id, testo } → { obiettivo, fatto, costo }                   ~0,001 $
+const GIRO_OBI = 0.05, RICERCHE_OBI = 4, PREZZO_RICERCA = 0.01, MAX_VOCI_OBI = 30, MAX_LOG_OBI = 30;
+const euroObi = (v: number) => `${Math.round(v).toLocaleString("it-IT")} €`;
+const numObi = (o: any, v: number) => o.unita === "€" ? euroObi(v) : o.unita === "giorni" ? `${v} ${v === 1 ? "giorno" : "giorni"}` : String(v);
+const dentroSoglia = (o: any, v: any) => o.soglia == null || v.v == null || (o.meglio === "sopra" ? v.v >= Number(o.soglia) : v.v <= Number(o.soglia));
+const buonaObi = (o: any, v: any) => !v.no && !v.via && dentroSoglia(o, v);
+const lottiObi = (o: any) => /\blott/i.test(String(o.cerca));
+const alMeseObi = (r: Regola) => Math.round(GIRO_OBI * (r.ogni === "ora" ? 720 : r.ogni === "mese" ? 1 : r.ogni === "settimana" ? 4.3 : 30) * 100) / 100;
+const dollariObi = (v: number) => `${v.toLocaleString("it-IT", { minimumFractionDigits: 2, maximumFractionDigits: 2 })} $`;
+/// La condizione detta da JARVIS («il prezzo è sotto 250 €», «mancano almeno 10 giorni»).
+function condizioneObi(o: any): string {
+  const altre = ((o.regole ?? []) as string[]).map((r) => r.toLowerCase());
+  const s = o.soglia == null ? "" : o.unita === "€" ? `il prezzo è ${o.meglio === "sopra" ? "sopra" : "sotto"} ${euroObi(Number(o.soglia))}${lottiObi(o) ? " l'uno" : ""}`
+    : o.unita === "giorni" ? `mancano almeno ${numObi(o, Number(o.soglia))}` : `il valore è ${o.meglio} ${o.soglia}`;
+  const tutte = [s, ...altre].filter(Boolean);
+  return tutte.length ? tutte.join(", ") : "trovo qualcosa di nuovo";
+}
+/// I campi di un obiettivo puliti (quello che arriva dal modello o dall'iPhone non si prende così com'è).
+function puliziaObi(x: any) {
+  const unita = x?.unita === "€" || x?.unita === "giorni" ? x.unita : "";
+  const soglia = x?.soglia === null || x?.soglia === undefined || x?.soglia === "" || !Number.isFinite(Number(x?.soglia)) ? null : Math.abs(Number(x.soglia));
+  return {
+    nome: maiuscola(String(x?.nome ?? "").replace(/\s+/g, " ").trim().slice(0, 40)),
+    cerca: String(x?.cerca ?? "").replace(/\s+/g, " ").trim().slice(0, 200),
+    soglia: unita ? soglia : null,
+    meglio: x?.meglio === "sopra" ? "sopra" : unita === "giorni" ? "sopra" : "sotto",
+    unita,
+    regole: (Array.isArray(x?.regole) ? x.regole : []).map((r: unknown) => maiuscola(String(r).trim().slice(0, 60))).filter(Boolean).slice(0, 5),
+  };
+}
+const SISTEMA_CAPISCI_OBI = `Trasformi la frase di Alessandro in un obiettivo: una ricerca sul web che JARVIS ripete da solo nel tempo e che lo avvisa solo quando trova qualcosa di buono.
+Rispondi SOLO con JSON: {"nome":"una o due parole chiare sul soggetto","cerca":"cosa cercare sul web, poche parole precise","soglia":numero o null,"meglio":"sotto" o "sopra","unita":"€" o "giorni" o "","regole":["altre condizioni brevi che ha detto, es. Da 5 pezzi"]}.
+Un prezzo va con unita "€" (meglio "sotto" se vuole spendere meno di quella cifra, "sopra" se vuole vendere sopra); per i lotti il prezzo è al pezzo. I giorni prima di una scadenza vanno con unita "giorni" e meglio "sopra" (almeno N giorni). Senza un numero: soglia null e unita "".
+Non mettere l'orario (lo legge il sistema) e non inventare condizioni che non ha detto.`;
+
+async function capisciObi(descrizione: string): Promise<{ proposta: any; detta: string; giro: number; mese: number; costo: number } | { errore: string; stato: number; costo?: number }> {
+  const no = nonSo(descrizione);
+  if (no) return { errore: no, stato: 422 };
+  const inizio = Date.now();
+  const { d, testo } = await chiamaModello({ model: MODELLO_RAPIDO, max_tokens: 400, thinking: { type: "disabled" }, system: SISTEMA_CAPISCI_OBI,
+    messages: [{ role: "user", content: descrizione }] }, 45_000);
+  await segnaConsumo(MODELLO_RAPIDO, "obiettivo_capisci", d.usage, inizio, { descrizione: descrizione.slice(0, 200) });
+  const costo = costoDi(d.usage, MODELLO_RAPIDO);
+  let r: any = null;
+  try { const a = testo.indexOf("{"), b = testo.lastIndexOf("}"); r = JSON.parse(testo.slice(a, b + 1)); } catch { /* sotto */ }
+  const p = puliziaObi(r);
+  if (!p.cerca) return { errore: "Non ho capito cosa cercare, Sir: me lo descriva con altre parole.", stato: 422, costo };
+  if (!p.nome) p.nome = maiuscola(p.cerca.split(" ").slice(0, 2).join(" "));
+  const o = regolaDi(descrizione), giro = GIRO_OBI, mese = alMeseObi(o.regola);
+  const proposta = { ...p, descrizione: descrizione.slice(0, MAX_DESCRIZIONE), frase: o.detta, orario: o.orario, regola: o.regola };
+  const detta = `Capito, Sir: ${o.detta} cerco ${p.cerca} e La avviso solo se ${condizioneObi(proposta)}. Circa ${dollariObi(giro)} a giro, ${dollariObi(mese)} al mese.`;
+  return { proposta, detta, giro, mese, costo };
+}
+
+/// La notifica di una buona nuova: toccata, JARVIS la legge (le build nuove aprono anche la pagina dell'obiettivo: jarvis_obiettivo).
+async function avvisaObi(testo: string, id: number) {
+  const jwt = await jwtApple();
+  if (!jwt || !Deno.env.get("JARVIS_BUNDLE_ID")) return 0;
+  const { data } = await db.from("jarvis_dispositivi").select("token");
+  const corpo = { aps: { alert: { title: "JARVIS", body: testo }, sound: "default" }, jarvis_azione: "leggi", jarvis_testo: testo, jarvis_obiettivo: id };
+  let inviate = 0;
+  for (const t of (data ?? []).map((d: any) => String(d.token))) {
+    let e = await push("https://api.push.apple.com", jwt, t, corpo);
+    if (!e.ok && e.motivo === "BadDeviceToken") e = await push("https://api.sandbox.push.apple.com", jwt, t, corpo);
+    if (e.ok) inviate++;
+  }
+  return inviate;
+}
+/// Una voce trovata, pulita: n, v (numero o null), no (perché non va, o null), r (righe), url.
+function vocePulita(x: any, o: any) {
+  const v = x?.v === null || x?.v === undefined || x?.v === "" || !Number.isFinite(Number(x?.v)) ? null : Number(x.v);
+  const r = (Array.isArray(x?.r) ? x.r : []).filter((q: unknown) => Array.isArray(q) && q.length >= 2).slice(0, 6)
+    .map((q: unknown[]) => [String(q[0]).slice(0, 20), String(q[1]).slice(0, 60)]);
+  const url = typeof x?.url === "string" && /^https?:\/\//.test(x.url) ? x.url.slice(0, 400) : "";
+  const host = (() => { try { return url ? new URL(url).host.replace(/^www\./, "") : ""; } catch { return ""; } })();
+  if (host && !r.some((q: string[]) => q[0] === "Fonte")) r.push(["Fonte", host]);
+  return { n: String(x?.n ?? "").replace(/\s+/g, " ").trim().slice(0, 80), v: o.unita ? v : null, no: x?.no ? String(x.no).trim().slice(0, 60) : null, r, url };
+}
+const chiaveVoce = (v: any) => v.url ? v.url.replace(/[?#].*$/, "").replace(/\/+$/, "").toLowerCase() : `${String(v.n).toLowerCase()}|${v.v ?? ""}`;
+
+/// Un giro di un obiettivo: la ricerca, il confronto, la regola, l'avviso. Scrive voci, registro, esito e costo nella riga.
+async function giroObi(o: any): Promise<{ esito: string; costo: number }> {
+  const inizio = Date.now(), adesso = new Date();
+  const p = partiRoma(adesso), oggi = `${GIORNI_L[p.dow]} ${p.d} ${MESI_B[p.mo - 1]} ${p.y}`;
+  const valore = o.unita === "€" ? `"v": il prezzo in euro, solo il numero${lottiObi(o) ? " (al pezzo: il totale diviso i pezzi)" : ""}`
+    : o.unita === "giorni" ? `"v": i giorni che mancano alla scadenza (oggi è ${oggi}), solo il numero` : `"v": null`;
+  const sistema = `Sei JARVIS e cerchi sul web per Alessandro. Obiettivo «${o.nome}»: ${o.cerca}. Le sue condizioni: ${condizioneObi(o)}. Oggi è ${oggi}.
+Fai al massimo ${RICERCHE_OBI} ricerche mirate (in italiano e, se serve, in inglese) su siti che vendono o pubblicano davvero: aste, annunci, bandi, negozi.
+Rispondi SOLO con un array JSON (al massimo 8 voci), una per ogni cosa trovata che corrisponde a «${o.cerca}», anche se non rispetta le condizioni:
+[{"n":"nome breve con la quantità se c'è (es. 12 MacBook Air M2)",${valore},"no":"perché non va per le condizioni in parole (es. Intel, non chip M), se no null","r":[["Offerta","2.904 €"],["Scade","ven 26 dic"]],"url":"il link della pagina"}]
+Solo cose viste nei risultati, coi numeri dei risultati: niente inventato. Se non trovi niente: [].`;
+  const messaggi: any[] = [{ role: "user", content: `Cerca adesso: ${o.cerca}` }];
+  const uso = { input_tokens: 0, cache_read_input_tokens: 0, cache_creation_input_tokens: 0, output_tokens: 0 };
+  let ricerche = 0, finale: any = null;
+  for (let k = 0; k < 3; k++) {                        // «pause_turn»: le ricerche lunghe si riprendono (come il giro delle novità)
+    const { d } = await chiamaModello({ model: MODELLO_RAPIDO, max_tokens: 3000, system: sistema, messages: messaggi,
+      tools: [{ type: "web_search_20250305", name: "web_search", max_uses: RICERCHE_OBI,
+        user_location: { type: "approximate", city: "Milano", country: "IT", timezone: "Europe/Rome" } }] }, 110_000);
+    const u = d.usage ?? {};
+    uso.input_tokens += u.input_tokens ?? 0; uso.cache_read_input_tokens += u.cache_read_input_tokens ?? 0;
+    uso.cache_creation_input_tokens += u.cache_creation_input_tokens ?? 0; uso.output_tokens += u.output_tokens ?? 0;
+    ricerche += u.server_tool_use?.web_search_requests ?? 0; finale = d;
+    if (d.stop_reason !== "pause_turn" || ricerche >= RICERCHE_OBI) break;
+    messaggi.push({ role: "assistant", content: d.content });
+  }
+  const costo = costoDi(uso, MODELLO_RAPIDO) + ricerche * PREZZO_RICERCA;
+  await segnaConsumo(MODELLO_RAPIDO, "obiettivo_giro", uso, inizio, { obiettivo: o.id, nome: o.nome, ricerche });
+  const out = ((finale?.content ?? []) as any[]).filter((b) => b.type === "text").map((b) => b.text).join("").trim();
+  let trovate: any[] = [];
+  const a = out.indexOf("["), b = out.lastIndexOf("]");
+  if (a >= 0 && b > a) { try { const x = JSON.parse(out.slice(a, b + 1)); if (Array.isArray(x)) trovate = x; } catch { /* risposta non leggibile: niente */ } }
+  trovate = trovate.slice(0, 8).map((x) => vocePulita(x, o)).filter((v) => v.n);
+  // il confronto coi giri prima: «nuova» vale fino al giro dopo
+  const prima = ((o.voci ?? []) as any[]).map((v) => ({ ...v, nuova: false }));
+  const viste = new Set(prima.map(chiaveVoce)), q = adesso.toISOString();
+  const nuove = trovate.filter((v) => !viste.has(chiaveVoce(v))).map((v) => ({ ...v, nuova: true, quando: q }));
+  const voci = [...nuove, ...prima].slice(0, MAX_VOCI_OBI), buone = nuove.filter((v) => buonaObi(o, v));
+  const log = [{ q, b: buone.length, t: trovate.length, c: Math.round(costo * 10000) / 10000 }, ...((o.log ?? []) as any[])].slice(0, MAX_LOG_OBI);
+  const esito = buone.length ? `${buone.length} ${buone.length === 1 ? "buona nuova" : "buone nuove"}` : trovate.length ? "niente di buono" : "niente trovato";
+  await db.from("jarvis_obiettivi").update({ voci, log, esito, gira: false, costo: Number(o.costo || 0) + costo }).eq("id", o.id);
+  if (buone.length) {
+    const x = buone[0], altre = buone.length - 1;
+    await avvisaObi(`${o.nome}: ${x.n}${x.v != null && o.soglia != null ? `, ${numObi(o, x.v)}${lottiObi(o) ? " l'uno" : ""}` : ""}${altre ? ` (e ${altre} ${altre === 1 ? "altra" : "altre"})` : ""}, Sir.`, Number(o.id));
+  }
+  return { esito, costo };
+}
+/// Un giro in sottofondo (CERCA, il primo giro dopo AVVIA, la sveglia): «gira» acceso durante, spento anche se qualcosa va storto.
+async function giroObiSicuro(o: any) {
+  try { return await giroObi(o); } catch (x) {
+    console.error("jarvis-app obiettivo", o.id, x);
+    const u = umano(x, "la ricerca", "");
+    await db.from("jarvis_obiettivi").update({ gira: false, esito: u ? `non è andato: ${u}` : "non è andato" }).eq("id", o.id);
+    return { esito: "errore", costo: 0 };
+  }
+}
+/// La sveglia: gli obiettivi arrivati all'ora (al massimo 2 per minuto, ognuno in sottofondo) e quelli fermi da 10 minuti.
+async function giroObiettivi(adesso: Date) {
+  await db.from("jarvis_obiettivi").update({ gira: false }).eq("gira", true).lt("ultima", new Date(adesso.getTime() - 10 * 60_000).toISOString());
+  const { data } = await db.from("jarvis_obiettivi").select("*").eq("accesa", true).eq("gira", false).lte("prossima", adesso.toISOString()).order("prossima").limit(2);
+  let fatti = 0;
+  for (const o of (data ?? []) as any[]) {
+    const r: Regola = o.regola ?? regolaDi(o.frase).regola;
+    const { data: presa } = await db.from("jarvis_obiettivi").update({ prossima: prossimaDa(r, adesso).toISOString(), ultima: adesso.toISOString(),
+      giri: Number(o.giri || 0) + 1, gira: true }).eq("id", o.id).eq("prossima", o.prossima).select("id");
+    if (!presa?.length) continue;
+    EdgeRuntime.waitUntil(giroObiSicuro(o)); fatti++;   // in sottofondo: la sveglia non aspetta la ricerca
+  }
+  return fatti;
+}
+const COLONNE_OBI = "id, nome, descrizione, cerca, soglia, meglio, unita, regole, frase, orario, regola, accesa, gira, prossima, ultima, giri, costo, voci, log, esito, creata";
+/// L'obiettivo per l'iPhone: la riga con «quando» (la prossima detta) e «mese» (la stima al mese).
+const perIPhoneObi = (o: any) => o && ({ ...o, quando: o.accesa && o.prossima ? quandoRoma(new Date(o.prossima), o.regola ?? regolaDi(o.frase).regola) : "",
+  mese: alMeseObi(o.regola ?? regolaDi(o.frase).regola) });
+
+async function serviObiettivi(azione: string, corpo: any): Promise<Response | null> {
+  if (azione === "obi_elenco") {
+    const { data, error } = await db.from("jarvis_obiettivi").select(COLONNE_OBI).order("creata", { ascending: false }).limit(100);
+    if (error) { console.error("jarvis-app obi_elenco", error.message); return json({ errore: "il database non risponde" }, 500); }
+    const mese = giornoRoma().slice(0, 7);
+    const spesa = ((data ?? []) as any[]).reduce((s, o) => s + ((o.log ?? []) as any[]).filter((g) => giornoRoma(new Date(g.q)).slice(0, 7) === mese).reduce((t, g) => t + Number(g.c || 0), 0), 0);
+    return json({ obiettivi: ((data ?? []) as any[]).map(perIPhoneObi), mese: Math.round(spesa * 100) / 100 });
+  }
+  if (azione === "obi_capisci") {
+    const descrizione = String(corpo?.descrizione ?? "").trim().slice(0, MAX_DESCRIZIONE);
+    if (!descrizione) return json({ errore: "manca la descrizione" }, 400);
+    const r = await capisciObi(descrizione);
+    if ("errore" in r) return json({ errore: r.errore, frase: r.errore, costo: r.costo ?? 0 }, r.stato);
+    return json(r);
+  }
+  if (azione === "obi_crea") {
+    const p = puliziaObi(corpo?.proposta), frase = String(corpo?.proposta?.frase ?? "ogni giorno alle 9").slice(0, 200);
+    if (!p.cerca) return json({ errore: "manca cosa cercare" }, 400);
+    const o = regolaDi(frase), adesso = new Date();
+    const { data, error } = await db.from("jarvis_obiettivi").insert({ ...p, nome: p.nome || maiuscola(p.cerca.split(" ").slice(0, 2).join(" ")),
+      descrizione: String(corpo?.proposta?.descrizione ?? "").slice(0, MAX_DESCRIZIONE), frase: o.detta, orario: o.orario, regola: o.regola,
+      accesa: true, gira: true, prossima: prossimaDa(o.regola, adesso).toISOString(), ultima: adesso.toISOString(), giri: 1 }).select(COLONNE_OBI).single();
+    if (error) { console.error("jarvis-app obi_crea", error.message); return json({ errore: "il database non ha salvato l'obiettivo" }, 500); }
+    EdgeRuntime.waitUntil(giroObiSicuro(data));        // il primo giro subito (come il mockup: «Parto, Sir: il primo giro lo faccio adesso»)
+    return json({ obiettivo: perIPhoneObi(data) });
+  }
+  if (azione === "obi_cerca") {
+    const { data: o } = await db.from("jarvis_obiettivi").select(COLONNE_OBI).eq("id", Number(corpo?.id)).maybeSingle();
+    if (!o) return json({ errore: "obiettivo non trovato" }, 404);
+    if ((o as any).gira) return json({ obiettivo: perIPhoneObi(o) });   // già in giro: niente doppio costo
+    const { data } = await db.from("jarvis_obiettivi").update({ gira: true, ultima: new Date().toISOString(), giri: Number((o as any).giri || 0) + 1 })
+      .eq("id", (o as any).id).eq("gira", false).select(COLONNE_OBI).single();
+    if (data) EdgeRuntime.waitUntil(giroObiSicuro(data));
+    return json({ obiettivo: perIPhoneObi(data ?? o) });
+  }
+  if (azione === "obi_accendi") {
+    const id = Number(corpo?.id), accesa = corpo?.accesa === true;
+    const { data: o } = await db.from("jarvis_obiettivi").select("id, frase, regola").eq("id", id).maybeSingle();
+    if (!o) return json({ errore: "obiettivo non trovato" }, 404);
+    const r: Regola = (o as any).regola ?? regolaDi(String((o as any).frase)).regola;
+    const { data, error } = await db.from("jarvis_obiettivi").update({ accesa, ...(accesa ? { prossima: prossimaDa(r).toISOString() } : {}) }).eq("id", id).select(COLONNE_OBI).single();
+    if (error) { console.error("jarvis-app obi_accendi", error.message); return json({ errore: "il database non l'ha cambiato" }, 500); }
+    return json({ obiettivo: perIPhoneObi(data) });
+  }
+  if (azione === "obi_elimina") {
+    const { data, error } = await db.from("jarvis_obiettivi").delete().eq("id", Number(corpo?.id)).select("id");
+    if (error) { console.error("jarvis-app obi_elimina", error.message); return json({ errore: "il database non l'ha eliminato" }, 500); }
+    if (!data?.length) return json({ errore: "obiettivo non trovato" }, 404);
+    return json({ ok: true });
+  }
+  if (azione === "obi_voce") {
+    // TIENI / SCARTA di una voce (via), e le nuove già viste all'uscita dalla pagina (vista): gratis
+    const { data: o } = await db.from("jarvis_obiettivi").select("id, voci").eq("id", Number(corpo?.id)).maybeSingle();
+    if (!o) return json({ errore: "obiettivo non trovato" }, 404);
+    const voci = ((o as any).voci ?? []) as any[], k = Number(corpo?.indice);
+    if (corpo?.tutte_viste === true) voci.forEach((v) => { if (v.nuova) v.vista = true; });
+    else if (Number.isInteger(k) && voci[k]) { if (typeof corpo?.via === "boolean") { voci[k].via = corpo.via; if (corpo.via) voci[k].nuova = false; } if (corpo?.vista === true) voci[k].vista = true; }
+    else return json({ errore: "voce non trovata" }, 404);
+    const { data, error } = await db.from("jarvis_obiettivi").update({ voci }).eq("id", (o as any).id).select(COLONNE_OBI).single();
+    if (error) return json({ errore: "il database non l'ha cambiata" }, 500);
+    return json({ obiettivo: perIPhoneObi(data) });
+  }
+  if (azione === "obi_modifica") {
+    // MODIFICA: il modello veloce cambia solo quello che il signore dice (regola, cosa cercare, condizioni); l'orario dal codice
+    const testo = String(corpo?.testo ?? "").trim().slice(0, 500);
+    const { data: o } = await db.from("jarvis_obiettivi").select(COLONNE_OBI).eq("id", Number(corpo?.id)).maybeSingle();
+    if (!o || !testo) return json({ errore: o ? "manca cosa cambiare" : "obiettivo non trovato" }, o ? 400 : 404);
+    const no = nonSo(testo);
+    if (no) return json({ errore: no, frase: no, costo: 0 }, 422);
+    const x = o as any, inizio = Date.now();
+    const ora = { nome: x.nome, cerca: x.cerca, soglia: x.soglia, meglio: x.meglio, unita: x.unita, regole: x.regole };
+    const { d, testo: t } = await chiamaModello({ model: MODELLO_RAPIDO, max_tokens: 400, thinking: { type: "disabled" }, system: SISTEMA_CAPISCI_OBI
+      + `\nQui l'obiettivo c'è già: cambi SOLO quello che il signore dice e rimandi l'oggetto intero.`,
+      messages: [{ role: "user", content: `L'obiettivo adesso: ${JSON.stringify(ora)}\nCosa cambiare: ${testo}` }] }, 45_000);
+    await segnaConsumo(MODELLO_RAPIDO, "obiettivo_modifica", d.usage, inizio, { obiettivo: x.id });
+    const costo = costoDi(d.usage, MODELLO_RAPIDO);
+    let r: any = null;
+    try { const a = t.indexOf("{"), b = t.lastIndexOf("}"); r = JSON.parse(t.slice(a, b + 1)); } catch { /* sotto */ }
+    const p = r ? puliziaObi({ ...ora, ...r }) : null, fatto: string[] = [], nuovo: Record<string, unknown> = {};
+    if (p && p.cerca) {
+      if (p.cerca !== x.cerca) { nuovo.cerca = p.cerca; fatto.push(`cerco ${p.cerca}`); }
+      if (p.soglia !== (x.soglia == null ? null : Number(x.soglia)) || p.unita !== x.unita || p.meglio !== x.meglio) { Object.assign(nuovo, { soglia: p.soglia, unita: p.unita, meglio: p.meglio }); fatto.push(condizioneObi({ ...x, ...p, regole: [] })); }
+      if (JSON.stringify(p.regole) !== JSON.stringify(x.regole ?? [])) { nuovo.regole = p.regole; if (p.regole.length) fatto.push(p.regole.join(", ").toLowerCase()); else fatto.push("tolte le altre condizioni"); }
+      if (p.nome && p.nome !== x.nome) nuovo.nome = p.nome;
+    }
+    if (/\b(ogni|tutt[ie])\b/i.test(testo)) { const o2 = regolaDi(testo); Object.assign(nuovo, { frase: o2.detta, orario: o2.orario, regola: o2.regola, ...(x.accesa ? { prossima: prossimaDa(o2.regola).toISOString() } : {}) }); fatto.push(o2.detta); }
+    nuovo.costo = Number(x.costo || 0) + costo;
+    const { data, error } = await db.from("jarvis_obiettivi").update(nuovo).eq("id", x.id).select(COLONNE_OBI).single();
+    if (error) { console.error("jarvis-app obi_modifica", error.message); return json({ errore: "il database non l'ha cambiato" }, 500); }
+    return json({ obiettivo: perIPhoneObi(data), fatto, costo });
+  }
+  return null;
 }
