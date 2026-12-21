@@ -17,6 +17,9 @@ nonisolated enum ComandoChiamata {
         case annullaTutte
         /// 22 dic (debug): «quando mi chiami?», «quali chiamate ho in programma?»: le dice l'app (il cervello non le conosce).
         case elenco
+        /// 22 dic (debug): «chiamami», «chiamami stasera», «chiamami domani per la riunione»: manca l'ora, JARVIS la chiede. Prima andava
+        /// al cervello, che le chiamate non le sa programmare (poteva dire di sì e non chiamare mai). Porta la frase, per completarla.
+        case mancaOra(String)
     }
 
     static let frasiElenco: Set<String> = [
@@ -124,7 +127,7 @@ nonisolated enum ComandoChiamata {
                                     "stamattina", "stanotte", "pure", "piu", "jarvis", "giarvis", "jervis", "sir", "poi", "ancora", "esattamente",
                                     "circa", "intorno", "mezzogiorno", "mezzanotte", "questa", "questo", "nel", "di", "al", "solo", "gentilmente",
                                     "lunedi", "martedi", "mercoledi", "giovedi", "venerdi", "sabato", "domenica"]
-        guard dopo >= t.count || ammessi.contains(t[dopo]) else { return nil }
+        guard dopo >= t.count || ammessi.contains(t[dopo]) || Array(t[dopo...]) == ["dopo"] else { return nil }
         let motivo = ComandoChiamata.motivo(frase)
         for (k, p) in t.enumerated() where p == "tra" || p == "fra" {
             if let n = traQuanto(t, da: k + 1), n <= 7 * 24 * 60 {
@@ -151,7 +154,29 @@ nonisolated enum ComandoChiamata {
             if q <= adesso { q = cal.date(byAdding: .day, value: salto, to: q) ?? q }
             return .chiama(q, motivo: motivo, traMinuti: false)
         }
-        return nil
+        // nessuna ora: se la frase dice solo quando (o il perché), manca l'ora; se no («chiamami quando arrivi») va a JARVIS
+        let cortesie: Set<String> = ["favore", "piacere", "cortesia"]
+        let perche = t.indices.first(where: { $0 >= dopo && t[$0] == "per" && !($0 + 1 < t.count && cortesie.contains(t[$0 + 1])) }) ?? t.count
+        let davanti: Set<String> = ["puoi", "potresti", "devi", "mi", "allora", "senti", "ok", "poi", "e", "si", "giarvis", "jarvis"]
+        guard verbi.contains(t[v]), t[..<v].allSatisfy({ davanti.contains($0) }),
+              dopo > perche || t[dopo..<perche].allSatisfy({ soloQuando.contains($0) || giorni.contains($0) || cortesie.contains($0) }) else { return nil }
+        return .mancaOra(frase)
+    }
+
+    static let soloQuando: Set<String> = ["domani", "dopodomani", "domattina", "stasera", "oggi", "stamattina", "stanotte", "mattina", "sera", "pomeriggio",
+                                          "nel", "di", "al", "questa", "questo", "pure", "piu", "tardi", "dopo", "poi", "ancora", "per", "jarvis", "giarvis",
+                                          "grazie"]
+
+    /// La risposta a «A che ora, Sir?»: «alle 8», «otto e mezza», «tra un'ora», «alle 9 di sera». Nil: ha detto altro.
+    static func completa(_ sospesa: String, con risposta: String, adesso: Date = Date(), fuso: TimeZone = .current) -> Richiesta? {
+        let t = parole(risposta)
+        guard let prima = t.first, t.count <= 10 else { return nil }
+        let inizi: Set<String> = ["alle", "all", "a", "ad", "tra", "fra", "verso", "per", "domani", "dopodomani", "stasera", "stamattina", "oggi", "facciamo", "diciamo"]
+        guard inizi.contains(prima) || ora(t, da: 0) != nil else { return nil }
+        let detta = ora(t, da: 0) != nil && prima != "a" ? "alle " + risposta : risposta
+        guard case .chiama(let q, let motivo, let tra)? = capisci(sospesa.trimmingCharacters(in: CharacterSet(charactersIn: " .!?,")) + " " + detta,
+                                                                  adesso: adesso, fuso: fuso) else { return nil }
+        return .chiama(q, motivo: motivo, traMinuti: tra)
     }
 
     static let giorni = ["domenica", "lunedi", "martedi", "mercoledi", "giovedi", "venerdi", "sabato"]
@@ -272,6 +297,19 @@ nonisolated enum ComandoChiamata {
 /// La richiesta capita, fatta con jarvis-app: restituisce la frase di JARVIS. `chiama`: la strada verso jarvis-app (iPhone o polso).
 @MainActor
 enum ChiamateAVoce {
+    /// La chiamata a cui manca l'ora, dopo «A che ora, Sir?» (vale un minuto).
+    private static var sospesa: (frase: String, quando: Date)?
+
+    /// La frase è una chiamata (o l'ora di quella rimasta in sospeso)? `consuma`: la si sta facendo adesso: quella in sospeso finisce qui,
+    /// anche se ha detto altro. Senza `consuma` si guarda soltanto (mentre il signore sta ancora parlando).
+    static func capisci(_ frase: String, consuma: Bool) -> ComandoChiamata.Richiesta? {
+        if let s = sospesa {
+            if consuma { sospesa = nil }
+            if Date().timeIntervalSince(s.quando) < 60, let c = ComandoChiamata.completa(s.frase, con: frase) { return c }
+        }
+        return ComandoChiamata.capisci(frase)
+    }
+
     static func esegui(_ r: ComandoChiamata.Richiesta, chiama: ([String: Any]) async -> [String: Any]?) async -> String {
         switch r {
         case .chiama(let quando, let motivo, let traMinuti):
@@ -292,6 +330,9 @@ enum ChiamateAVoce {
             guard let o = await chiama(["azione": "ch_annulla", "tutte": true]), o["annullate"] != nil else { return ComandoChiamata.nonRiesco }
             let via = (o["annullate"] as? [[String: Any]] ?? []).compactMap { ComandoChiamata.data($0["quando"]) }
             return ComandoChiamata.fraseAnnulla(ora: nil, minuti: nil, annullate: via, restano: [])
+        case .mancaOra(let frase):
+            sospesa = (frase, Date())
+            return "A che ora, Sir?"
         case .elenco:
             guard let o = await chiama(["azione": "ch_voci"]), let p = o["programmate"] as? [[String: Any]] else { return ComandoChiamata.nonRiesco }
             let tutte = p.compactMap { r -> (quando: Date, motivo: String)? in

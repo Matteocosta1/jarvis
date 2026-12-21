@@ -251,6 +251,7 @@ struct ProvaVoce {
                 return "ANNULLA " + (ora.map { "\($0)" + (minuti.map { ":" + String(format: "%02d", $0) } ?? "") } ?? "tutte")
             case .annullaTutte?: return "ANNULLA TUTTE"
             case .elenco?: return "ELENCO"
+            case .mancaOra?: return "A CHE ORA"
             case nil: return "cervello"
             }
         }
@@ -268,7 +269,10 @@ struct ProvaVoce {
             ("chiamami alle 8 per favore", "La chiamo domani alle 8:00, Sir."),
             ("chiamami alle 17 per la consegna del lotto, grazie", "La chiamo oggi alle 17:00, Sir. · per la consegna del lotto"),
             ("chiamami per la riunione alle 8", "La chiamo domani alle 8:00, Sir. · per la riunione"),
-            ("chiamami", "cervello"), ("chiama Bea", "cervello"), ("ricordami di chiamare la mamma alle 8", "cervello"),
+            ("chiamami", "A CHE ORA"), ("chiamami stasera", "A CHE ORA"), ("chiamami domani per la riunione", "A CHE ORA"), ("chiamami più tardi", "A CHE ORA"),
+            ("chiamami dopo", "A CHE ORA"), ("puoi chiamarmi venerdì mattina?", "A CHE ORA"), ("chiamami per favore", "A CHE ORA"),
+            ("chiamami quando arrivi", "cervello"), ("chiamami Sir", "cervello"), ("chiamami Alessandro", "cervello"), ("non hai chiamato", "cervello"),
+            ("ti ho detto di chiamarmi domani", "cervello"), ("chiama Bea", "cervello"), ("ricordami di chiamare la mamma alle 8", "cervello"),
             ("chiamami un taxi", "cervello"), ("che ore sono?", "cervello"), ("tra un minuto arrivo", "cervello"),
             ("annulla la chiamata", "ANNULLA tutte"), ("cancella la chiamata delle 8 e mezza", "ANNULLA 8:30"),
             ("non chiamarmi alle 8", "ANNULLA 8"), ("annulla il promemoria delle 8", "cervello"), ("annulla la chiamata a Bea", "cervello"),
@@ -294,6 +298,16 @@ struct ProvaVoce {
             ("che chiamate ho perso?", "cervello"),
         ]
         for (frase, atteso) in frasiChiamata { controlla(frase, atteso, chiamata(frase)) }
+        // «A che ora, Sir?»: la risposta completa la chiamata; se dice altro, la frase è una frase qualsiasi
+        for (sospesa, risposta, atteso) in [("chiamami stasera", "alle 9", "La chiamo oggi alle 21:00, Sir."), ("chiamami domani per la riunione", "otto e mezza", "La chiamo domani alle 8:30, Sir. · per la riunione"),
+                                            ("chiamami", "tra un'ora", "La chiamo alle 17:54, Sir."), ("chiamami", "domani alle 7", "La chiamo domani alle 7:00, Sir."),
+                                            ("chiamami", "che tempo fa?", "nil"), ("chiamami", "apri il meteo", "nil"), ("chiamami.", "a mezzogiorno", "La chiamo domani alle 12:00, Sir.")] {
+            var avuto = "nil"
+            if case .chiama(let q, let motivo, let tra)? = ComandoChiamata.completa(sospesa, con: risposta, adesso: adesso, fuso: roma) {
+                avuto = ComandoChiamata.frasePresa(q, traMinuti: tra, adesso: adesso, fuso: roma) + (motivo.isEmpty ? "" : " · per \(motivo)")
+            }
+            controlla("\(sospesa) → \(risposta)", atteso, avuto)
+        }
         let congedi: [(String, Bool)] = [
             ("grazie, Jarvis, a dopo", true), ("ciao", true), ("a dopo", true), ("basta così", true), ("è tutto", true), ("niente, grazie", true),
             ("ok grazie", true), ("perfetto, a dopo", true), ("metti giù", true), ("sì", false), ("no", false), ("tutto bene", false),

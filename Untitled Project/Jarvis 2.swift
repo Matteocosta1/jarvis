@@ -1692,7 +1692,7 @@ final class Jarvis: NSObject, ObservableObject {
         if ChiamataJarvis.attiva, ComandoChiamata.congedo(frase) { ChiamataJarvis.condivisa.saluta(); return true }
         // «annulla la chiamata» senza l'ora mentre JARVIS aspetta un sì (una telefonata da fare, un passo del piano) è per quello: va avanti
         let aspettaSi: Bool = Insieme.condiviso.aspettaIlSi || Regia.condivisa.aspettaIlSi || ManiJarvis.aspettaIlSi || Piano.condiviso.passoInAttesa != nil
-        if let c = ComandoChiamata.capisci(frase), !(aspettaSi && c == .annulla(ora: nil, minuti: nil)) {
+        if let c = ChiamateAVoce.capisci(frase, consuma: true), !(aspettaSi && c == .annulla(ora: nil, minuti: nil)) {
             UIImpactFeedbackGenerator(style: .medium).impactOccurred()
             Task { @MainActor [weak self] in
                 let detta = await ChiamateAVoce.esegui(c) { await OfficinaApp.condivisa.chiamaApp($0, attesa: 15) }
@@ -3133,7 +3133,7 @@ final class Jarvis: NSObject, ObservableObject {
         if ComandoTab.riconosci(detta) != nil { return true }
         // 22 dic (debug): le chiamate («chiamami alle 8») le fa l'app senza cervello, e non erano qui: a ogni «chiamami…» partiva
         // comunque la risposta anticipata del cervello, pagata e buttata
-        if ComandoChiamata.capisci(FineFrase.ultimaIntenzione(frase)) != nil || (ChiamataJarvis.attiva && ComandoChiamata.congedo(frase)) { return true }
+        if ChiamateAVoce.capisci(FineFrase.ultimaIntenzione(frase), consuma: false) != nil || (ChiamataJarvis.attiva && ComandoChiamata.congedo(frase)) { return true }
         if MiniSezioni.condivise.riconosce(detta) { return true }                 // 14.0 (34): i tasti delle schede nella 3V
         if let fino = Filo.condiviso.chiedeQualeFino, Date() < fino, ComandoTab.rispostaQuale(detta) != nil { return true }
         let ripensata = FineFrase.ultimaIntenzione(frase)
