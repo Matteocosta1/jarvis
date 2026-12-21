@@ -1749,6 +1749,9 @@ final class Jarvis: NSObject, ObservableObject {
         // Studio apriva gli Occhi, «su WhatsApp» nei Messaggi li riapriva, «apri la mail di Marco» nella Posta apriva l'app Mail di Apple,
         // «che tempo fa?» nel Meteo lo chiudeva e chiedeva al cervello, «indietro» con la musica in coda chiudeva la Musica
         if occhi == nil, !lidarAperto, Regia.condivisa.davantiHaSua(detta, musica: musicaSuona) { return false }
+        // nel lavoro insieme (un post) «torna indietro» è la versione di prima: chiudeva la sezione davanti e la versione restava
+        if Sessione.condivisa.aperta, [nil, "Social"].contains(Regia.condivisa.davantiNome),
+           ["torna indietro", "indietro"].contains(Regia.paroleComando(detta).joined(separator: " ")) { return false }
         // build 23: gli Occhi alla Stark («mostra le etichette», «scansione olografica», «cerca questo sul web»…), a frase esatta
         if !lidarAperto, let o = ComandoOcchi.riconosci(frase) { eseguiOcchi(o); return true }   // dentro LiDAR no: lì la fotocamera è sua
         // 16 dic: la frase lunga che finisce con l'ordine dei raggi X («… ok, apri visione raggi X»); con Studio davanti no: lì «raggi X»
@@ -1978,6 +1981,16 @@ final class Jarvis: NSObject, ObservableObject {
     func annunciaConSeguito(_ frase: String) {
         seguitoDopoAnnuncio = true
         annuncia(frase)
+        // 22 dic (debug): in Silenzioso (solo testo) le frasi dell'app non si dicevano e non si vedevano da nessuna parte («La chiamo
+        // domani alle 8:00, Sir.»): si leggono sotto il reattore, dove c'è lo stato, il tempo di leggerle
+        guard Impostazioni.muto, !ChiamataJarvis.attiva, !tacePerPolso else { return }
+        let scritta = TagVoce.togli(frase).trimmingCharacters(in: CharacterSet(charactersIn: " .\n"))
+        guard !scritta.isEmpty else { return }
+        stato = scritta
+        Task { @MainActor [weak self] in
+            try? await Task.sleep(for: .seconds(max(4, Double(scritta.count) * 0.07)))
+            if let self, self.stato == scritta { self.stato = nil }
+        }
     }
     private var seguitoDopoAnnuncio = false
 
