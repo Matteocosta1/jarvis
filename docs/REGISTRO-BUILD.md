@@ -4902,3 +4902,7 @@ Stessa build 16.0 (35), non ancora caricata. Costo API 0 $.
   Recenti del telefono, notifiche di APNs su produzione (TestFlight) con ripiego su sandbox, diritto `aps-environment` presente.
 - **Mockup MARK XVI** aggiornato (1797889388-90fa): «1 attivo» e `avvio/polso.wav` col 26° clic. Prova del mockup 176/184, le 8
   rosse sono le X-RAY di sempre (qui mancano i file d'esempio).
+- **Server:** jarvis-app **v23** da GitHub (commit 13a592f, impronta 337b3520…), prova d'accensione superata. Prova gratis: `ch_prova`
+  senza iPhone registrato → `{"ok":false,"iphone":0}`, niente notifica, niente riga.
+- **Controllo di compilazione:** commit 13a592f, run 50906236665 **verde**: 0 errori, 0 warning, prove del dialogo e 243 prove della
+  voce superate, circa 19 minuti, gratis (repository pubblico). Pronta per Pull + Archive + TestFlight.
