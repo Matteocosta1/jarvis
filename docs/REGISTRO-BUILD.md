@@ -4772,3 +4772,7 @@ Dalle misure (jarvis_fotogrammi, build 29–31) e dal video delle 16:38 rivisto 
   (verify_jwt false come prima). Riletta dopo la pubblicazione: identica al repository.
 - Prove (0 $): `obi_elenco` → 200 `{"obiettivi":[],"mese":0}`; la sveglia di ogni minuto (pg_cron) riuscita alle 05:14, 05:15, 05:16.
 - Prossimo, col via del signore: il passo 2, un giro vero su «Lotti Mac» (circa 0,05 $; il signore ha ricaricato il credito).
+- 05:21 · passo 2 (il signore: «Vai, poi lo spegni»): `obi_capisci` su «Lotti Mac» → 502 «il modello non ha accettato la richiesta»;
+  nei registri: Anthropic 400 «Your credit balance is too low». Nessun obiettivo creato, 0 $. L'ultima chiamata riuscita: le novità
+  delle 05:00. Il cervello usa la stessa chiave (ANTHROPIC_API_KEY): finché il credito non arriva, anche JARVIS non risponde.
+  Il passo 2 si rifà appena il credito c'è (poi l'obiettivo si spegne, come deciso).
