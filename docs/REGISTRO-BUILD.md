@@ -4874,3 +4874,5 @@ Stessa build 16.0 (35) (il numero non sale: non è ancora stata caricata). Nessu
   l'altro smette dopo 30 s e lascia la notifica.
 - **Da provare sul telefono:** come sopra (squillo, voce in cornetta, dialogo, congedo, notifica al polso, «Prova la chiamata»,
   «chiamami tra un minuto»), più: musica che riparte dopo, AirPods, il «Jarvis» in attesa dopo una telefonata con l'app aperta.
+- **Controllo di compilazione:** commit 36c8674, run 50863467207 **verde** al primo colpo: 0 errori, 0 warning, prove del dialogo e
+  **243 prove della voce** superate, circa 13 minuti, gratis (repository pubblico). Pronta per Pull + Archive + TestFlight.
