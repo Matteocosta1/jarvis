@@ -1158,6 +1158,9 @@ function condizioneObi(o: any): string {
   const tutte = [s, ...altre].filter(Boolean);
   return tutte.length ? tutte.join(", ") : "trovo qualcosa di nuovo";
 }
+/// MODIFICA: la frase cambia l'orario solo se dopo «ogni», «tutti i», «tutte le» c'è un tempo (22 dic, debug: «cerca tutte le aste» e
+/// «sotto 300 € ogni pezzo» lo riportavano a ogni giorno alle 9).
+const cambiaOrarioObi = (t: string) => /\b(ogni|tutti\s+i|tutte\s+le)\s+(or[ae]\b|giorn|mattin|pomerigg|ser[ae]\b|nott|settiman|mes[ei]\b|luned|marted|mercoled|gioved|venerd|sabat|domenic)/i.test(t);
 /// I campi di un obiettivo puliti (quello che arriva dal modello o dall'iPhone non si prende così com'è).
 function puliziaObi(x: any) {
   const unita = x?.unita === "€" || x?.unita === "giorni" ? x.unita : "";
@@ -1258,6 +1261,11 @@ Solo cose viste nei risultati, coi numeri dei risultati: niente inventato. Se no
   const a = out.indexOf("["), b = out.lastIndexOf("]");
   if (a >= 0 && b > a) { try { const x = JSON.parse(out.slice(a, b + 1)); if (Array.isArray(x)) trovate = x; } catch { /* risposta non leggibile: niente */ } }
   trovate = trovate.slice(0, 8).map((x) => vocePulita(x, o)).filter((v) => v.n);
+  // 22 dic (debug): il giro dura circa un minuto: la riga si rilegge adesso, così quello che lui ha scartato, visto o cambiato intanto
+  // resta, e un obiettivo eliminato durante il giro non lo avvisa
+  const { data: fresca, error: nonLetta } = await db.from("jarvis_obiettivi").select(COLONNE_OBI).eq("id", o.id).maybeSingle();
+  if (!fresca && !nonLetta) return { esito: "eliminato", costo };
+  if (fresca) o = fresca;
   // il confronto coi giri prima: «nuova» vale fino al giro dopo
   const prima = ((o.voci ?? []) as any[]).map((v) => ({ ...v, nuova: false }));
   const viste = new Set(prima.map(chiaveVoce)), q = adesso.toISOString();
@@ -1354,7 +1362,10 @@ async function serviObiettivi(azione: string, corpo: any): Promise<Response | nu
     // TIENI / SCARTA di una voce (via), e le nuove già viste all'uscita dalla pagina (vista): gratis
     const { data: o } = await db.from("jarvis_obiettivi").select("id, voci").eq("id", Number(corpo?.id)).maybeSingle();
     if (!o) return json({ errore: "obiettivo non trovato" }, 404);
-    const voci = ((o as any).voci ?? []) as any[], k = Number(corpo?.indice);
+    const voci = ((o as any).voci ?? []) as any[];
+    let k = Number(corpo?.indice);
+    // 22 dic (debug): col nome della voce: se intanto un giro ne ha messe altre in cima, il posto è cambiato e si ritrova dal nome
+    if (typeof corpo?.n === "string" && String(voci[k]?.n ?? "") !== corpo.n) k = voci.findIndex((v) => String(v.n) === corpo.n);
     if (corpo?.tutte_viste === true) voci.forEach((v) => { if (v.nuova) v.vista = true; });
     else if (Number.isInteger(k) && voci[k]) { if (typeof corpo?.via === "boolean") { voci[k].via = corpo.via; if (corpo.via) voci[k].nuova = false; } if (corpo?.vista === true) voci[k].vista = true; }
     else return json({ errore: "voce non trovata" }, 404);
@@ -1385,7 +1396,7 @@ async function serviObiettivi(azione: string, corpo: any): Promise<Response | nu
       if (JSON.stringify(p.regole) !== JSON.stringify(x.regole ?? [])) { nuovo.regole = p.regole; if (p.regole.length) fatto.push(p.regole.join(", ").toLowerCase()); else fatto.push("tolte le altre condizioni"); }
       if (p.nome && p.nome !== x.nome) nuovo.nome = p.nome;
     }
-    if (/\b(ogni|tutt[ie])\b/i.test(testo)) { const o2 = regolaDi(testo); Object.assign(nuovo, { frase: o2.detta, orario: o2.orario, regola: o2.regola, ...(x.accesa ? { prossima: prossimaDa(o2.regola).toISOString() } : {}) }); fatto.push(o2.detta); }
+    if (cambiaOrarioObi(testo)) { const o2 = regolaDi(testo); Object.assign(nuovo, { frase: o2.detta, orario: o2.orario, regola: o2.regola, ...(x.accesa ? { prossima: prossimaDa(o2.regola).toISOString() } : {}) }); fatto.push(o2.detta); }
     nuovo.costo = Number(x.costo || 0) + costo;
     const { data, error } = await db.from("jarvis_obiettivi").update(nuovo).eq("id", x.id).select(COLONNE_OBI).single();
     if (error) { console.error("jarvis-app obi_modifica", error.message); return json({ errore: "il database non l'ha cambiato" }, 500); }
@@ -1401,7 +1412,7 @@ async function serviObiettivi(azione: string, corpo: any): Promise<Response | nu
 //   { azione: "ch_voci" } → { voci, programmate }                 Impostazioni › CHIAMATE: le quattro voci e le chiamate in programma
 //   { azione: "ch_voce", voce, accesa } → { voci }                un interruttore delle voci
 //   { azione: "ch_programma", quando, motivo } → { chiamata, programmate }   «Jarvis, chiamami alle 8 per la riunione»
-//   { azione: "ch_annulla", id } | { azione: "ch_annulla", ora, minuti? } → { annullate, programmate }   «Annulla» o a voce
+//   { azione: "ch_annulla", id } | { azione: "ch_annulla", ora, minuti? } | { azione: "ch_annulla", tutte: true } → { annullate, programmate }   «Annulla» o a voce
 //   { azione: "ch_prova" } → { ok, iphone }                       «Prova la chiamata»: squilla fra 5 secondi (iphone 0: non parte)
 //   { azione: "ch_chiama", tipo, detto, notifica: { titolo, testo, azione, jarvis_testo?, extra? }, notifica_gia? } → { chiamate, id }
 //     da jarvis-briefing (briefing, pioggia) e jarvis-bea-sos. 0 = non è partita (voce spenta, nessun iPhone con la 35, Apple non
@@ -1425,13 +1436,16 @@ async function programmateCh() {
 
 /// La spinta VoIP: l'iPhone la riceve anche con JARVIS chiuso e la fa squillare (CallKit). Scade dopo 20 secondi: una chiamata
 /// arrivata tardi non serve (a 25 secondi parte la notifica).
-async function pushVoip(host: string, jwt: string, token: string, corpo: unknown) {
-  const r = await fetch(`${host}/3/device/${token}`, {
+async function pushVoip(host: string, jwt: string, token: string, corpo: unknown): Promise<{ ok: boolean; stato: number; motivo: string }> {
+  let r: Response;
+  try { r = await fetch(`${host}/3/device/${token}`, {
     method: "POST",
     headers: { authorization: `bearer ${jwt}`, "apns-topic": `${Deno.env.get("JARVIS_BUNDLE_ID") ?? ""}.voip`, "apns-push-type": "voip",
       "apns-priority": "10", "apns-expiration": String(Math.floor(Date.now() / 1000) + 20), "content-type": "application/json" },
     body: JSON.stringify(corpo),
-  });
+  }); } catch (e) {     // Apple non raggiunta: non è partita (chi chiama manda la notifica di sempre), il giro va avanti
+    return { ok: false, stato: 0, motivo: (e as Error).message.slice(0, 80) };
+  }
   let motivo = "";
   if (!r.ok) { try { motivo = (await r.json()).reason ?? ""; } catch { /* vuoto */ } }
   return { ok: r.ok, stato: r.status, motivo };
@@ -1529,7 +1543,8 @@ async function serviChiamate(azione: string, corpo: any): Promise<Response | nul
   if (azione === "ch_registra") {
     const t = String(corpo?.token ?? "").replace(/[^0-9a-f]/gi, "").slice(0, 400);
     if (t.length < 32) return json({ errore: "gettone vuoto" }, 400);
-    await db.from("jarvis_voip").upsert({ token: t, dispositivo: String(corpo?.dispositivo ?? "").slice(0, 80), aggiornato: new Date().toISOString() });
+    const { error } = await db.from("jarvis_voip").upsert({ token: t, dispositivo: String(corpo?.dispositivo ?? "").slice(0, 80), aggiornato: new Date().toISOString() });
+    if (error) { console.error("jarvis-app ch_registra", error.message); return json({ errore: "il database non l'ha scritto" }, 500); }   // l'app riprova
     return json({ ok: true });
   }
   if (azione === "ch_voci") return json({ voci: await vociCh(), programmate: await programmateCh() });
@@ -1551,7 +1566,8 @@ async function serviChiamate(azione: string, corpo: any): Promise<Response | nul
   if (azione === "ch_annulla") {
     const tutte = await programmateCh();
     let via: typeof tutte = [];
-    if (corpo?.id != null) via = tutte.filter((c) => c.id === Number(corpo.id));
+    if (corpo?.tutte === true) via = tutte;                // «annulla tutte le chiamate»
+    else if (corpo?.id != null) via = tutte.filter((c) => c.id === Number(corpo.id));
     else if (corpo?.ora != null) {
       const h = Number(corpo.ora), m = corpo?.minuti == null ? null : Number(corpo.minuti);
       via = tutte.filter((c) => { const p = partiRoma(new Date(c.quando)); return (p.h === h || p.h === h + 12) && (m === null || p.mi === m); });

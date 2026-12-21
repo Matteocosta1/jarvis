@@ -114,12 +114,12 @@ final class ChiamataJarvis: NSObject {
         registro = r
     }
 
-    /// Il gettone VoIP a jarvis-app (una volta ogni tre giorni, o quando cambia), come il gettone delle notifiche.
     /// Il gettone VoIP di adesso (per rimandarlo se il server non ce l'ha: «Prova la chiamata»).
     func gettoneVoip() -> String? {
         registro?.pushToken(for: .voIP).map { $0.map { String(format: "%02x", $0) }.joined() }
     }
 
+    /// Il gettone VoIP a jarvis-app (una volta ogni tre giorni, o quando cambia), come il gettone delle notifiche.
     static func registra(_ token: String) async {
         let difese = UserDefaults.standard
         if difese.string(forKey: "voipToken") == token, let quando = difese.object(forKey: "voipRegistrato") as? Date,
@@ -516,7 +516,8 @@ final class VociChiamate: ObservableObject {
     }
 
     func annulla(_ id: Int) async {
-        if let o = await OfficinaApp.condivisa.chiamaApp(["azione": "ch_annulla", "id": id], attesa: 15) { leggi(o) }
+        if let o = await OfficinaApp.condivisa.chiamaApp(["azione": "ch_annulla", "id": id], attesa: 15), o["programmate"] != nil { leggi(o) }
+        else { errore = "Non ci sono riuscito, Sir: non raggiungo il server." }
     }
 
     /// «Prova la chiamata»: il server la fa partire fra 5 secondi. 16.0 (35) (debug): se il server non ha ancora il gettone di questo

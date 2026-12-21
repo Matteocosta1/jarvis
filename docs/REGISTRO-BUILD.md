@@ -4906,3 +4906,15 @@ Stessa build 16.0 (35), non ancora caricata. Costo API 0 $.
   senza iPhone registrato → `{"ok":false,"iphone":0}`, niente notifica, niente riga.
 - **Controllo di compilazione:** commit 13a592f, run 50906236665 **verde**: 0 errori, 0 warning, prove del dialogo e 243 prove della
   voce superate, circa 19 minuti, gratis (repository pubblico). Pronta per Pull + Archive + TestFlight.
+
+## 22 dic 2026 · 16.0 (35): terzo debug, rilettura da capo (il signore, 00:24: «voglio solo fare il debug con questo 5.6, e testarlo un po'»)
+Stessa build. Niente prove a pagamento, cervello non toccato.
+- **Chiamata, le frasi:** «chiamami alle 9 di venerdì» fissava domani: ora il giorno della settimana vale (il prossimo; oggi se l'ora deve
+  ancora venire); quello dentro il motivo no («per la riunione di lunedì»). «chiamami questa sera alle 9», «nel pomeriggio alle 5», «di nuovo
+  alle 18», «al telefono alle 18» andavano al cervello per la regola del 21 dic sulla parola dopo il verbo: ora sono capite. «annulla tutte le
+  chiamate» con due o più in programma chiedeva quale: ora le annulla tutte (`ch_annulla`, `tutte`). Specchio 73 su 73.
+- **Impostazioni › Chiamate:** «Annulla» senza rete non diceva niente: ora lo dice.
+- **Obiettivi:** a fine giro la riga si rilegge (prima si riscriveva com'era un minuto prima: persi scarti e viste fatti intanto, e avviso
+  anche per un obiettivo eliminato); una voce si scarta e si apre per nome, non per posto (un giro ne mette altre in cima); in MODIFICA «tutte»
+  e «ogni» cambiano l'orario solo se dopo c'è un tempo («cerca tutte le aste» lo riportava a ogni giorno alle 9).
+- **Server (jarvis-app):** Apple non raggiunta non ferma più il giro (parte la notifica); `ch_registra` dice se il gettone non si è salvato.

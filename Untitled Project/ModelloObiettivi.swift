@@ -38,6 +38,8 @@ nonisolated struct VoceObiettivo: Identifiable, Equatable {
         quando = ProgettoApp.data(d["quando"] as? String)
     }
 
+    /// La stessa voce anche quando un giro ne mette altre in cima e il posto cambia (22 dic, debug).
+    var chiave: String { n + "|" + url }
     /// Nuova e non ancora vista (aperta la sua scheda, uscendo dalla pagina non lo è più: come `fuoriObi` del mockup).
     var nuovaDaVedere: Bool { nuova && !vista }
     /// Il valore di una riga («Scade», «Fonte»).

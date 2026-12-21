@@ -249,6 +249,7 @@ struct ProvaVoce {
                 return ComandoChiamata.frasePresa(q, traMinuti: tra, adesso: adesso, fuso: roma) + (motivo.isEmpty ? "" : " · per \(motivo)")
             case .annulla(let ora, let minuti)?:
                 return "ANNULLA " + (ora.map { "\($0)" + (minuti.map { ":" + String(format: "%02d", $0) } ?? "") } ?? "tutte")
+            case .annullaTutte?: return "ANNULLA TUTTE"
             case nil: return "cervello"
             }
         }
@@ -270,11 +271,24 @@ struct ProvaVoce {
             ("chiamami un taxi", "cervello"), ("che ore sono?", "cervello"), ("tra un minuto arrivo", "cervello"),
             ("annulla la chiamata", "ANNULLA tutte"), ("cancella la chiamata delle 8 e mezza", "ANNULLA 8:30"),
             ("non chiamarmi alle 8", "ANNULLA 8"), ("annulla il promemoria delle 8", "cervello"), ("annulla la chiamata a Bea", "cervello"),
-            ("non chiamarmi più", "ANNULLA tutte"), ("Jarvis, annulla tutte le chiamate", "ANNULLA tutte"),
+            ("non chiamarmi più", "ANNULLA tutte"), ("Jarvis, annulla tutte le chiamate", "ANNULLA TUTTE"),
             ("chiamami un taxi alle 8", "cervello"), ("chiamami Bea alle 8", "cervello"),
             ("chiamami, per favore, alle 9", "La chiamo domani alle 9:00, Sir."), ("chiamami esattamente alle 18", "La chiamo oggi alle 18:00, Sir."),
             ("Jarvis chiamami pure tra 5 minuti", "La chiamo alle 16:59, Sir."), ("puoi chiamarmi alle 7?", "La chiamo domani alle 7:00, Sir."),
             ("non chiamare", "cervello"), ("non mi chiamare alle 8", "ANNULLA 8"),
+            ("chiamami alle 9 di venerdì", "La chiamo venerdì alle 9:00, Sir."),
+            ("chiamami venerdì alle 9", "La chiamo venerdì alle 9:00, Sir."),
+            ("chiamami lunedì alle 9", "La chiamo lunedì alle 9:00, Sir."),
+            ("chiamami lunedì alle 18", "La chiamo oggi alle 18:00, Sir."),
+            ("chiamami martedì sera alle 9 per la cena", "La chiamo domani alle 21:00, Sir. · per la cena"),
+            ("chiamami alle 8 per la riunione di lunedì", "La chiamo domani alle 8:00, Sir. · per la riunione di lunedì"),
+            ("chiamami per la riunione venerdì alle 9", "La chiamo venerdì alle 9:00, Sir. · per la riunione"),
+            ("chiamami per favore alle 9 di venerdì", "La chiamo venerdì alle 9:00, Sir."),
+            ("chiamami questa sera alle 9", "La chiamo oggi alle 21:00, Sir."),
+            ("chiamami nel pomeriggio alle 5", "La chiamo oggi alle 17:00, Sir."),
+            ("chiamami di nuovo alle 18", "La chiamo oggi alle 18:00, Sir."),
+            ("chiamami al telefono alle 18", "La chiamo oggi alle 18:00, Sir."),
+            ("cancella tutte le chiamate", "ANNULLA TUTTE"),
         ]
         for (frase, atteso) in frasiChiamata { controlla(frase, atteso, chiamata(frase)) }
         let congedi: [(String, Bool)] = [

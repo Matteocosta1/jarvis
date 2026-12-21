@@ -95,15 +95,15 @@ final class RegistroObiettivi: ObservableObject {
 
     /// SCARTA / RIPRENDI una voce (via). Gratis.
     func scarta(_ o: Obiettivo, _ v: VoceObiettivo, via: Bool) async -> Bool {
-        guard let r = await chiama(["azione": "obi_voce", "id": o.id, "indice": v.indice, "via": via]), let d = r["obiettivo"] as? [String: Any] else { return false }
+        guard let r = await chiama(["azione": "obi_voce", "id": o.id, "indice": v.indice, "n": v.n, "via": via]), let d = r["obiettivo"] as? [String: Any] else { return false }
         metti(Obiettivo(d))
         return true
     }
 
     /// Le voci aperte nella pagina: uscendo non sono più «nuove» (come `fuoriObi` del mockup). Gratis.
-    func viste(_ o: Obiettivo, _ indici: [Int]) async {
-        for k in indici {
-            if let r = await chiama(["azione": "obi_voce", "id": o.id, "indice": k, "vista": true]), let d = r["obiettivo"] as? [String: Any] {
+    func viste(_ o: Obiettivo, _ chiavi: Set<String>) async {
+        for v in o.voci where chiavi.contains(v.chiave) {
+            if let r = await chiama(["azione": "obi_voce", "id": o.id, "indice": v.indice, "n": v.n, "vista": true]), let d = r["obiettivo"] as? [String: Any] {
                 metti(Obiettivo(d))
             }
         }
@@ -513,8 +513,8 @@ struct PaginaObiettivo: View {
     @State private var richiesta = ""
     @State private var sente = false
     @State private var detto = ""
-    @State private var voceAperta: Int?              // l'indice della voce nel foglio
-    @State private var viste: Set<Int> = []          // le voci aperte: uscendo non sono più nuove
+    @State private var voceAperta: String?           // la voce nel foglio (la sua chiave: il posto cambia se arriva un giro)
+    @State private var viste: Set<String> = []       // le voci aperte: uscendo non sono più nuove
     @State private var eliminaSicuro = false
     @State private var giroElimina = 0
     @State private var orologio = Date()
@@ -586,8 +586,8 @@ struct PaginaObiettivo: View {
         Suoni.tocco()
         dettatura.ferma()
         if let o, !viste.isEmpty {
-            let indici = Array(viste).sorted()
-            Task { await RegistroObiettivi.condiviso.viste(o, indici) }
+            let chiavi = viste
+            Task { await RegistroObiettivi.condiviso.viste(o, chiavi) }
         }
         chiudi(detto)
     }
@@ -784,8 +784,8 @@ struct PaginaObiettivo: View {
 
     private func apriVoce(_ o: Obiettivo, _ v: VoceObiettivo) {
         guard !lavora else { return }
-        viste.insert(v.indice)
-        voceAperta = v.indice
+        viste.insert(v.chiave)
+        voceAperta = v.chiave
         testoFoglio = ""; costoFoglio = ""
         foglio = "dettaglio"
     }
@@ -846,7 +846,7 @@ struct PaginaObiettivo: View {
 
     // la voce trovata: le sue righe, perché è scartata, Scarta / Riprendi e Apri (nel Browser di JARVIS)
     @ViewBuilder private func foglioDettaglio(_ o: Obiettivo) -> some View {
-        if let k = voceAperta, let v = o.voci.first(where: { $0.indice == k }) {
+        if let k = voceAperta, let v = o.voci.first(where: { $0.chiave == k }) {
             titoloFoglio(v.n)
             VStack(spacing: 0) {
                 ForEach(v.r.indices, id: \.self) { i in rigaFoglio(v.r[i].first ?? "", v.r[i].count > 1 ? v.r[i][1] : "") }
