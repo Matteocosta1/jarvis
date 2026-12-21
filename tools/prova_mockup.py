@@ -539,7 +539,7 @@ async def avvio_olo(pw):
     b, pg, errori = await pagina(pw, 375, 667)
     r = await pg.evaluate(AVVIO_OLO)
     resta = [x for x in r["resta"] if x is not None]
-    prova(r["fatto"] and len(resta) == r["n"] == 7 and max(resta) - min(resta) < 0.15,
+    prova(r["fatto"] and len(resta) == r["n"] == 8 and max(resta) - min(resta) < 0.15,
           f"avvio: ogni ologramma resta in alto lo stesso tempo (secondi {r['resta']})")
     prova(r["primoTratto"] is not None and abs(r["primoTratto"] - r["altroTratto"]) < 0.15,
           f"avvio: il primo tratto della percentuale come gli altri ({r['primoTratto']} s contro {r['altroTratto']} s)")
@@ -547,9 +547,42 @@ async def avvio_olo(pw):
     await b.close()
 
 
+
+async def obiettivi(pw):
+    """21 dic: OBIETTIVI, la sezione con l'icona in alto (tra Workshop e Social), i 3 ologrammi e la pagina di un obiettivo."""
+    b, pg, errori = await pagina(pw, 393, 852)
+    await pg.wait_for_timeout(9000)                                   # l'avvio: le icone in alto arrivano
+    ico = await pg.evaluate("[...document.querySelectorAll('#cornice .telefono header .icona.testa')].map(e => e.getAttribute('aria-label'))")
+    prova(ico[:3] == ["Workshop", "Obiettivi", "Social"], f"OBIETTIVI: l'icona in alto tra Workshop e Social {ico}")
+    geo = await pg.evaluate("""(() => { const H = document.querySelector('#cornice .telefono header'), k = H.getBoundingClientRect().width / H.offsetWidth;
+      const m = H.querySelector('.marchio b'), R = document.createRange(); R.selectNodeContents(m); const t = R.getBoundingClientRect().right;
+      const a = H.querySelector('.icona.testa svg').getBoundingClientRect().left; return (a - t) / k; })()""")
+    prova(geo > 3, f"OBIETTIVI: il titolo non tocca la prima icona ({geo:.1f} punti)")
+    await pg.evaluate("apriSezione('Obiettivi')")
+    await pg.wait_for_timeout(2500)
+    prove = await pg.evaluate("[...document.querySelectorAll('#obProve button')].map(b => b.textContent)")
+    prova(prove == ["RADAR", "FILTRO", "GIRI"], f"OBIETTIVI: i 3 ologrammi come tutte le sezioni {prove}")
+    for i in (1, 2, 0):
+        await pg.evaluate(f"document.querySelectorAll('#obProve button')[{i}].click()")
+        await pg.wait_for_timeout(1500)
+        z = await pg.evaluate("window.__oloMano.zone.length")
+        prova(z > 0, f"OBIETTIVI: {prove[i] if i < len(prove) else i} disegnato e toccabile ({z} zone)")
+    info = await pg.evaluate("(() => { const c = document.getElementById('obOlo').getBoundingClientRect(); const z = window.__oloMano.zone.find((q) => q[3] === 'olotti-mac'); return z ? [c.x + z[0], c.y + z[1]] : null; })()")
+    if info:
+        for _ in range(2):
+            await pg.mouse.click(info[0], info[1])
+            await pg.wait_for_timeout(500)
+    aperta = await pg.evaluate("!!document.getElementById('obF') && document.getElementById('obF').classList.contains('su')")
+    prova(aperta, "OBIETTIVI: RADAR, toccato due volte un obiettivo si apre la sua pagina")
+    fuori = await pg.evaluate(FUORI)
+    prova(not fuori, f"OBIETTIVI: niente esce dai bordi {fuori[:2]}")
+    prova(not errori, f"OBIETTIVI: nessun errore della pagina {errori[:2]}")
+    await b.close()
+
 async def main():
     async with async_playwright() as pw:
         await asyncio.gather(sezioni(pw), workshop(pw), tab(pw), elimina(pw), errori_jarvis(pw), selfie(pw))
+        await obiettivi(pw)                 # 21 dic
         await xray(pw)                      # da sola: WebGL e il modello 3D pesano
         await avvio_olo(pw)                 # da sola: misura tempi veri, con gli altri browser insieme sballano (2 processori)
     sbagliate = esiti.count(False)
