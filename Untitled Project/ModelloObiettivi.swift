@@ -252,10 +252,11 @@ nonisolated enum TestiObiettivi {
         return lista.contains { $0.accesa } ? "Niente di nuovo, Sir: continuo a cercare." : "Nessun obiettivo acceso, Sir."
     }
 
-    /// «2 attivi · 1 nuova».
+    /// «2 attivi · 1 nuova», «1 attivo · 0 nuove» (16.0 (35), debug: con un obiettivo solo diceva «1 attivi»).
     static func sotto(_ lista: [Obiettivo]) -> String {
         let n = lista.reduce(0) { $0 + $1.nuoveBuone.count }
-        return "\(lista.filter { $0.accesa }.count) attivi · \(n) \(n == 1 ? "nuova" : "nuove")"
+        let a = lista.filter { $0.accesa }.count
+        return "\(a) \(a == 1 ? "attivo" : "attivi") · \(n) \(n == 1 ? "nuova" : "nuove")"
     }
 }
 

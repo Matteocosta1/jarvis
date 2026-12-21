@@ -115,6 +115,11 @@ final class ChiamataJarvis: NSObject {
     }
 
     /// Il gettone VoIP a jarvis-app (una volta ogni tre giorni, o quando cambia), come il gettone delle notifiche.
+    /// Il gettone VoIP di adesso (per rimandarlo se il server non ce l'ha: «Prova la chiamata»).
+    func gettoneVoip() -> String? {
+        registro?.pushToken(for: .voIP).map { $0.map { String(format: "%02x", $0) }.joined() }
+    }
+
     static func registra(_ token: String) async {
         let difese = UserDefaults.standard
         if difese.string(forKey: "voipToken") == token, let quando = difese.object(forKey: "voipRegistrato") as? Date,
@@ -514,9 +519,25 @@ final class VociChiamate: ObservableObject {
         if let o = await OfficinaApp.condivisa.chiamaApp(["azione": "ch_annulla", "id": id], attesa: 15) { leggi(o) }
     }
 
-    /// «Prova la chiamata»: il server la fa partire fra 5 secondi.
-    func prova() async {
-        if await OfficinaApp.condivisa.chiamaApp(["azione": "ch_prova"], attesa: 15) == nil { errore = "Non ci sono riuscito, Sir: non raggiungo il server." }
+    /// «Prova la chiamata»: il server la fa partire fra 5 secondi. 16.0 (35) (debug): se il server non ha ancora il gettone di questo
+    /// iPhone (registrazione non arrivata) la prova non parte (prima arrivava la notifica «non ha risposto»): il gettone si rimanda
+    /// subito e si riprova una volta; se ancora niente, lo dice. Vero = squilla fra 5 secondi.
+    func prova() async -> Bool {
+        for giro in 0..<2 {
+            guard let o = await OfficinaApp.condivisa.chiamaApp(["azione": "ch_prova"], attesa: 15) else {
+                errore = "Non ci sono riuscito, Sir: non raggiungo il server."
+                return false
+            }
+            if ((o["iphone"] as? NSNumber)?.intValue ?? 1) > 0 {
+                if errore != nil { errore = nil }
+                return true
+            }
+            guard giro == 0, let t = ChiamataJarvis.condivisa.gettoneVoip() else { break }
+            UserDefaults.standard.removeObject(forKey: "voipRegistrato")
+            await ChiamataJarvis.registra(t)
+        }
+        errore = "Questo iPhone non è ancora registrato per le chiamate, Sir: chiuda JARVIS, lo riapra e riprovi."
+        return false
     }
 
     /// «Oggi 16:55 · la riunione», «Domani 8:00», «Lunedì 9:30».
@@ -555,8 +576,7 @@ struct SezioneChiamate: View {
             Button(inProva ? "Squilla fra 5 secondi: blocchi pure l'iPhone" : "Prova la chiamata") {
                 inProva = true
                 Task {
-                    await voci.prova()
-                    try? await Task.sleep(for: .seconds(5))
+                    if await voci.prova() { try? await Task.sleep(for: .seconds(5)) }
                     inProva = false
                 }
             }

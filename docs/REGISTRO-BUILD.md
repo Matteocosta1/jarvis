@@ -4876,3 +4876,29 @@ Stessa build 16.0 (35) (il numero non sale: non è ancora stata caricata). Nessu
   «chiamami tra un minuto»), più: musica che riparte dopo, AirPods, il «Jarvis» in attesa dopo una telefonata con l'app aperta.
 - **Controllo di compilazione:** commit 36c8674, run 50863467207 **verde** al primo colpo: 0 errori, 0 warning, prove del dialogo e
   **243 prove della voce** superate, circa 13 minuti, gratis (repository pubblico). Pronta per Pull + Archive + TestFlight.
+
+## 21 dic 2026, notte · 16.0 (35): secondo debug profondo (il signore, 22:27: «Obiettivi, telefono e Apple Watch, la nuova icona, il nuovo avvio col timing perfetto come l'altra, Jarvis che chiama… facciamo un altro debug profondo»)
+Stessa build 16.0 (35), non ancora caricata. Costo API 0 $.
+- **Avvio iPhone, l'ottava icona:** misurati sullo spettrogramma della traccia `avvio.m4a` i tempi di `Avvio.testaVoce` (uguali al
+  mockup `TESTA_VOCE`): tutte e otto le icone si posano su un attacco vero della traccia entro 20 ms (11,738 clic; 12,287 tick;
+  12,821 · 13,821 · 14,791 i gruppi di bip a 8 e 9,5 kHz, che partono a 12,81 · 13,81 · 14,81; 13,334 e 15,276 sui suoni a 5,5 e
+  6,6 kHz, 13,338 e 15,266; 14,306 a 14,322). Nessuna modifica.
+- **Avvio al polso, il 26° clic:** con OBIETTIVI il 26° colpo (4,789 s) lo suonava l'app col «tick» (suono diverso, a tempo di
+  Task), cioè quello che il signore aveva tolto il 12 dic per il 25° («rifaccio la musica»). Ora è nella traccia come il 25°:
+  `avvioorologio.m4a` col clic del 25° copiato 91,312 ms dopo (105 ms del polso ÷ 1,15), al campione: misurato sulla traccia
+  decodificata 91,312 ms, correlazione 0,979; il resto invariato (scarto 0 campioni, differenza −58,9 dBFS, solo la ricodifica);
+  −15,8 LUFS e −0,9 dBTP come prima, 16,661 s. `AvvioOrologio.colpiTraccia` = 26: il «tick» dell'app non suona più. Il mockup
+  MARK XVI ha la stessa traccia (`avvio/polso.wav`).
+- **Testata a 8 icone:** contata icona per icona (margini, correzioni, posto del reattore piccolo con la tastiera): senza tastiera le
+  8 icone prendono esattamente il posto delle 7; con la tastiera sul 15 Pro il titolo ci sta al punto (al massimo 1-2 punti nel
+  margine di 16, non fuori dallo schermo); sul 16 Pro Max e sul Mac c'è posto. Nessuna modifica.
+- **Obiettivi:** ricontrollati frasi, regole, notifica, tab, polso. Con un obiettivo solo l'intestazione e la tab dicevano «1 attivi»:
+  ora «1 attivo · 0 nuove» (app e mockup).
+- **Prova la chiamata:** se il server non ha ancora il gettone VoIP di questo iPhone la prova non parte (prima arrivava comunque la
+  notifica «Prova della chiamata: non ha risposto, Sir.», che faceva credere a una chiamata persa): l'app rimanda subito il gettone e
+  riprova una volta; se ancora niente: «Questo iPhone non è ancora registrato per le chiamate, Sir: chiuda JARVIS, lo riapra e
+  riprovi.». Server: jarvis-app `ch_prova` risponde `{ ok: false, iphone: 0 }` senza far partire niente.
+- **Chiamata, secondo giro:** squillo sempre segnalato a iOS (anche quando viene rifiutato: regola di Apple), niente chiamate nei
+  Recenti del telefono, notifiche di APNs su produzione (TestFlight) con ripiego su sandbox, diritto `aps-environment` presente.
+- **Mockup MARK XVI** aggiornato (1797889388-90fa): «1 attivo» e `avvio/polso.wav` col 26° clic. Prova del mockup 176/184, le 8
+  rosse sono le X-RAY di sempre (qui mancano i file d'esempio).

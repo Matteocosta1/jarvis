@@ -1402,7 +1402,7 @@ async function serviObiettivi(azione: string, corpo: any): Promise<Response | nu
 //   { azione: "ch_voce", voce, accesa } → { voci }                un interruttore delle voci
 //   { azione: "ch_programma", quando, motivo } → { chiamata, programmate }   «Jarvis, chiamami alle 8 per la riunione»
 //   { azione: "ch_annulla", id } | { azione: "ch_annulla", ora, minuti? } → { annullate, programmate }   «Annulla» o a voce
-//   { azione: "ch_prova" } → { chiamate }                         «Prova la chiamata»: squilla fra 5 secondi
+//   { azione: "ch_prova" } → { ok, iphone }                       «Prova la chiamata»: squilla fra 5 secondi (iphone 0: non parte)
 //   { azione: "ch_chiama", tipo, detto, notifica: { titolo, testo, azione, jarvis_testo?, extra? }, notifica_gia? } → { chiamate, id }
 //     da jarvis-briefing (briefing, pioggia) e jarvis-bea-sos. 0 = non è partita (voce spenta, nessun iPhone con la 35, Apple non
 //     l'ha presa): chi chiama manda la notifica di sempre, come prima. Partita ma l'iPhone non dice «squilla» entro 25 secondi
@@ -1560,14 +1560,17 @@ async function serviChiamate(azione: string, corpo: any): Promise<Response | nul
     return json({ annullate: via, programmate: await programmateCh() });
   }
   if (azione === "ch_prova") {
+    // 16.0 (35) (debug): senza il gettone di un iPhone la prova non parte (sarebbe arrivata la notifica «non ha risposto»): l'app
+    // rimanda il gettone e riprova, o dice che l'iPhone non è registrato
+    const { data: gt } = await db.from("jarvis_voip").select("token");
+    if (!(gt ?? []).length) return json({ ok: false, iphone: 0 });
     // l'app chiede e basta: la chiamata parte fra 5 secondi, il tempo di bloccare l'iPhone
     EdgeRuntime.waitUntil((async () => {
       await new Promise((r) => setTimeout(r, 5000));
       await chiamaCh("prova", "Sir, è una prova: la chiamata funziona.",
         { titolo: "JARVIS", testo: "Prova della chiamata: non ha risposto, Sir.", azione: "leggi" }, { ripiego: true });
     })());
-    const { data: tk } = await db.from("jarvis_voip").select("token");
-    return json({ ok: true, iphone: (tk ?? []).length });
+    return json({ ok: true, iphone: (gt ?? []).length });
   }
   if (azione === "ch_chiama") {
     const tipo = String(corpo?.tipo ?? "");

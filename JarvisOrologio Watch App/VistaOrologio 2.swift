@@ -1529,14 +1529,16 @@ enum AvvioOrologio {
                                   3.635, 3.740, 3.845, 3.950, 4.054, 4.159, 4.264, 4.369, 4.474,
                                   4.579,   // MARK X: SOCIAL è la 24ª icona: un colpo in più, 105 ms dopo l'ultimo della traccia (stesso passo)
                                   4.684,   // 15.0 (12): APP è la 25ª: un colpo in più, 105 ms dopo (dalla 15.0 (14) il clic è nella traccia)
-                                  4.789]   // 15.0 (35): OBIETTIVI è la 26ª: un colpo in più, 105 ms dopo; il clic lo suona l'app (come SOCIAL e APP all'inizio)
+                                  4.789]   // 15.0 (35): OBIETTIVI è la 26ª icona: un colpo in più, 105 ms dopo (il clic è nella traccia, vedi sotto)
     /// I colpi che la traccia «avvioorologio» ha già dentro: dopo questi il clic lo suona l'app, sullo stesso orologio.
     /// 13 nov · JARVIS II al polso, versione ad hoc: tutti e 24 i click di caricamento sono nella traccia, ognuno sul colpo della sua
     /// icona al campione (anche l'ultima ad accendersi, col click finale che sull'iPhone ha Bea); prima il 24° era il «tick» suonato
     /// dall'app, con un suono diverso e a tempo di Task, non al campione.
     /// 15.0 (14) · APP è la 25ª: il suo clic è nella traccia (copia del 24°, 91,3 ms dopo = 105 ms del polso ÷ 1,15; correlazione 0,999),
     /// non più il «tick» dell'app (il signore: «rifaccio la musica»).
-    static let colpiTraccia = 25
+    /// 16.0 (35) (debug, il signore: «il nuovo avvio col timing perfetto come l'altra»): con OBIETTIVI il 26° clic è nella traccia come il 25°
+    /// (copia del 25°, 91,312 ms dopo, al campione; −15,8 LUFS e −0,9 dBTP come prima), non il «tick» dell'app.
+    static let colpiTraccia = 26
     /// L'ordine d'accensione al polso: dall'ultima icona alla prima (la barra finisce dov'è a riposo).
     static func ordine(_ n: Int) -> [Int] { Array((0..<n).reversed()) }
 
