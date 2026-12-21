@@ -78,8 +78,15 @@ final class Notifiche: NSObject, UIApplicationDelegate, UNUserNotificationCenter
         let testo = contenuto.userInfo["jarvis_testo"] as? String ?? contenuto.body
         let sos = Notifiche.sos(contenuto.userInfo)
         let idApp = contenuto.userInfo["jarvis_app"] as? String ?? ""
+        let idObiettivo = (contenuto.userInfo["jarvis_obiettivo"] as? NSNumber)?.intValue ?? 0
         await MainActor.run {
             if let sos { Comandi.condiviso.richiesta = .beaSOS(lat: sos.lat, lon: sos.lon, prova: sos.prova, id: sos.id); return }
+            // 15.0 (35): una buona nuova di un obiettivo («Lotti Mac: …, Sir.»): la pagina dell'obiettivo e JARVIS la ripete e ascolta
+            if idObiettivo > 0 {
+                RegistroObiettivi.condiviso.daAprire = idObiettivo
+                Comandi.condiviso.richiesta = .obiettivo(testo)
+                return
+            }
             switch azione {
             case "briefing": Comandi.condiviso.richiesta = .briefing
             case "diario": Comandi.condiviso.richiesta = .diario(testo)     // la domanda della sera: JARVIS la legge e ascolta

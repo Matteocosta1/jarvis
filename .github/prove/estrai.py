@@ -1,4 +1,5 @@
 """14 dic 2026 (il signore: «fai le prime due»): le prove a voce del Workshop sul codice VERO dell'app, senza toccarlo.
+Dal 21 dic (15.0 (35)) anche gli Obiettivi (ModelloObiettivi.swift e le frasi rapide di SezioneObiettivi.swift).
 Prende da Regia.swift, ModelloApp.swift e SezioneApp.swift i pezzi puri (solo testo e numeri) con cui JARVIS capisce una frase
 rapida e li scrive in un file da compilare insieme a DialogoVivo.swift e ProvaVoce.swift. Dal 15 dic anche i comandi a voce
 degli Occhi (ComandoOcchi in OcchiStark.swift: X-RAY, etichette, ologramma, aereo…), dal 19 dic la ricerca video a voce
@@ -109,6 +110,24 @@ for m in re.finditer(r'(azione[A-Z]\w*)|AzioneRegia\("(\w+)"', elenco):
 if [a for a, _ in azioni] != ["crea", "stanotte", "idee", "ora", "apri"]:
     sys.exit(f"estrai.py: le azioni del Workshop sono cambiate ({[a for a, _ in azioni]}): la prova va aggiornata")
 
+# 21 dic, 15.0 (35): gli Obiettivi a voce. Da ModelloObiettivi.swift il modello e VoceObiettivi (l'obiettivo detto, MODIFICA o
+# domanda); da SezioneObiettivi.swift le frasi rapide delle azioni, nell'ordine della regia, e quali hanno il valore libero (`.solo`)
+modello_obi = leggi("ModelloObiettivi.swift")
+pezzi_obi = [prendi(modello_obi, r"^nonisolated " + s, "ModelloObiettivi.swift") for s in [
+    r"struct VoceObiettivo\b", r"struct GiroObiettivo\b", r"struct Obiettivo\b", r"enum TestiObiettivi\b", r"enum VoceObiettivi\b"]]
+sez_obi = leggi("SezioneObiettivi.swift")
+i_obi = sez_obi.index("private var azioniRegia")
+elenco_obi = sez_obi[i_obi:fine_dichiarazione(sez_obi, i_obi)]
+inizi_obi = [m.start() for m in re.finditer(r'AzioneRegia\("', elenco_obi)] + [len(elenco_obi)]
+azioni_obi = []
+for k in range(len(inizi_obi) - 1):
+    pezzo = elenco_obi[inizi_obi[k]:inizi_obi[k + 1]]
+    nome = re.match(r'AzioneRegia\("(\w+)"', pezzo).group(1)
+    f = re.search(r'frasi: \[([^\]]*)\]', pezzo)
+    azioni_obi.append((nome, re.findall(r'"([^"]*)"', f.group(1)) if f else [], ".solo" in pezzo))
+if [a for a, _, _ in azioni_obi] != ["novita", "apri", "crea", "cerca"]:
+    sys.exit(f"estrai.py: le azioni degli Obiettivi sono cambiate ({[a for a, _, _ in azioni_obi]}): la prova va aggiornata")
+
 righe = ["// GENERATO da .github/prove/estrai.py a ogni controllo: non si scrive a mano.", "import Foundation", "",
          f"enum Reparto {{ case {', '.join(reparti)} }}", "", "enum Regia {",
          "    enum Strada { case apri(Reparto), pagina(String) }", destinazione, *pezzi_regia, "}", "", progetto, "",
@@ -116,6 +135,9 @@ righe = ["// GENERATO da .github/prove/estrai.py a ogni controllo: non si scrive
          "enum VistaAppProva {", gruppi, descrizione, "}", "", comandi_occhi, "", "enum OcchiAperti {", verso_occhi, "}", "", ricerca_video, "",
          "let frasiWorkshop: [(nome: String, frasi: [String])] = ["]
 righe += [f'    ("{n}", [{", ".join(chr(34) + f + chr(34) for f in fr)}]),' for n, fr in azioni]
+righe += ["]", "", *pezzi_obi, "", "let frasiObiettivi: [(nome: String, frasi: [String], solo: Bool)] = ["]
+righe += [f'    ("{n}", [{", ".join(chr(34) + f + chr(34) for f in fr)}], {"true" if s else "false"}),' for n, fr, s in azioni_obi]
 righe += ["]", ""]
 FUORI.write_text("\n".join(righe), encoding="utf-8")
-print(f"estrai.py: {len(pezzi_regia) + 7} pezzi presi dal codice, {len(azioni)} azioni del Workshop, {len(reparti)} sezioni")
+print(f"estrai.py: {len(pezzi_regia) + 7 + len(pezzi_obi)} pezzi presi dal codice, {len(azioni)} azioni del Workshop, "
+      f"{len(azioni_obi)} degli Obiettivi, {len(reparti)} sezioni")

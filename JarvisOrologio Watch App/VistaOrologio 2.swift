@@ -310,7 +310,8 @@ struct VistaOrologio: View {
         case .diario, .sonno, .cuore, .briefing, .meteo, .email, .spesa, .shazam, .serata, .ricordi, .github, .supabase, .archivio, .bea,
              .musica,                                    // build 23: MUSICA, la musica dell'iPhone comandata dal polso
              .sistemi, .impostazioni, .costi,             // build 30: SISTEMI, IMPOSTAZIONI e COSTI anche al polso
-             .app:                                        // 15.0 (12): APP, si crea a voce dal polso
+             .app,                                        // 15.0 (12): APP, si crea a voce dal polso
+             .obiettivi:                                  // 15.0 (35): OBIETTIVI, le buone nuove al polso
             return (RegiaPolso.nome(r), { scheda = r })
         case .pulisci: return (nil, { svuotaChat() })                        // «Jarvis, pulisci»: come il cestino
         case .satellite: return ("Satellite", { polso = .satellite(nil) })   // build 23: SATELLITE, i luoghi con la distanza
@@ -371,6 +372,7 @@ struct VistaOrologio: View {
         case .impostazioni: VistaImpostazioniOrologio()
         case .costi: VistaCostiOrologio()
         case .app: VistaAppOrologio()
+        case .obiettivi: VistaObiettiviOrologio()
         default: EmptyView()
         }
     }
@@ -690,6 +692,7 @@ struct VistaOrologio: View {
             ("SYSTEMS", "archivio", "#archivio"),                // la cartella con la nuvola
             ("SYSTEMS", "trash", nil),                           // pulisce la conversazione
             ("SYSTEMS", "bacchetta", "#app"),                    // 15.0 (12): APP, la bacchetta dell'iPhone, prima di SOCIAL come nel mockup
+            ("SYSTEMS", "obiettivi", "#obiettivi"),              // 15.0 (35): OBIETTIVI, il mirino dell'iPhone, fra Workshop e Social come lì
             ("SYSTEMS", "logo:GlifoInstagram", "@social"),       // MARK X: SOCIAL, il glifo Instagram dell'iPhone, prima di MUSICA come lì
             ("SYSTEMS", "vinile", "#musica"),                    // MUSICA: il vinile olografico dell'iPhone
             ("SYSTEMS", "gearshape", "#impostazioni"),
@@ -721,7 +724,7 @@ struct VistaOrologio: View {
     /// L'icona nell'ologramma: i simboli a 34 punti, i disegni e i loghi (fatti per 15) ingranditi alla stessa misura.
     /// L'icona dell'ologramma grande `lato` punti (le proporzioni di prima, fatte per 64: 34 punti, i loghi × 2,4).
     @ViewBuilder private func iconaOlogramma(_ icona: String, lato: Double = 64) -> some View {
-        if icona.hasPrefix("logo:") || ["archivio", "satellite", "vinile", "bacchetta"].contains(icona) {
+        if icona.hasPrefix("logo:") || ["archivio", "satellite", "vinile", "bacchetta", "obiettivi"].contains(icona) {
             iconaScorciatoia(icona).scaleEffect(2.4 * lato / 64)
         } else {
             iconaScorciatoia(icona).font(.system(size: 34 * lato / 64))
@@ -780,6 +783,8 @@ struct VistaOrologio: View {
             IconaVinileOrologio().frame(width: 16, height: 16)          // build 30: lo stesso disegno della MUSICA dell'iPhone
         } else if icona == "bacchetta" {
             IconaBacchetta().frame(width: 15, height: 15)               // 15.0 (12): lo stesso disegno della APP dell'iPhone
+        } else if icona == "obiettivi" {
+            IconaObiettivi().frame(width: 15, height: 15)               // 15.0 (35): lo stesso mirino di OBIETTIVI dell'iPhone
         } else {
             Image(systemName: icona)
         }
@@ -1523,7 +1528,8 @@ enum AvvioOrologio {
     static let colpi: [Double] = [0, 0.25, 0.50, 0.75, 1.00, 1.25, 1.499, 1.749, 1.999, 2.249, 2.499, 2.749, 2.999, 3.249,
                                   3.635, 3.740, 3.845, 3.950, 4.054, 4.159, 4.264, 4.369, 4.474,
                                   4.579,   // MARK X: SOCIAL è la 24ª icona: un colpo in più, 105 ms dopo l'ultimo della traccia (stesso passo)
-                                  4.684]   // 15.0 (12): APP è la 25ª: un colpo in più, 105 ms dopo (dalla 15.0 (14) il clic è nella traccia)
+                                  4.684,   // 15.0 (12): APP è la 25ª: un colpo in più, 105 ms dopo (dalla 15.0 (14) il clic è nella traccia)
+                                  4.789]   // 15.0 (35): OBIETTIVI è la 26ª: un colpo in più, 105 ms dopo; il clic lo suona l'app (come SOCIAL e APP all'inizio)
     /// I colpi che la traccia «avvioorologio» ha già dentro: dopo questi il clic lo suona l'app, sullo stesso orologio.
     /// 13 nov · JARVIS II al polso, versione ad hoc: tutti e 24 i click di caricamento sono nella traccia, ognuno sul colpo della sua
     /// icona al campione (anche l'ultima ad accendersi, col click finale che sull'iPhone ha Bea); prima il 24° era il «tick» suonato

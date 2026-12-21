@@ -131,6 +131,8 @@
 				ProveMusica.swift,
 				ModelloApp.swift,
 				OlogrammiApp.swift,
+				ModelloObiettivi.swift,
+				OlogrammiObiettivi.swift,
 				Organismo.swift,
 				pronto.m4a,
 				ComandiVocali.swift,

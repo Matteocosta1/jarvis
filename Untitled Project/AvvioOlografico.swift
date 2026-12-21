@@ -43,7 +43,7 @@ enum AvvioOlo {
     static let lato: CGFloat = 74         // l'ologramma grande (punti)
     static let raggio: CGFloat = 58       // l'anello
 
-    /// La percentuale: 0 fino a `inizioPrimo`, +1/7 a ogni suono di caricamento, 100 sull'ultimo (sale continua tra un suono e l'altro).
+    /// La percentuale: 0 fino a `inizioPrimo`, +1/8 a ogni suono di caricamento (15.0 (35): otto icone), 100 sull'ultimo (sale continua tra un suono e l'altro).
     static func percento(_ t: Double) -> Double {
         let tempi = Avvio.testaVoce
         guard t > inizioPrimo, !tempi.isEmpty else { return 0 }
@@ -232,6 +232,8 @@ struct AvvioOlografico: View {
         switch j {
         case ContentView.postoTesta.app:
             IconaBacchetta().frame(width: 18 * m, height: 18 * m)
+        case ContentView.postoTesta.obiettivi:
+            IconaObiettivi().frame(width: 18 * m, height: 18 * m)
         case ContentView.postoTesta.social:
             Image("GlifoInstagram").renderingMode(.template).resizable().interpolation(.high)
                 .frame(width: 15 * m, height: 15 * m).padding(1.5 * m)

@@ -4776,3 +4776,21 @@ Dalle misure (jarvis_fotogrammi, build 29–31) e dal video delle 16:38 rivisto 
   nei registri: Anthropic 400 «Your credit balance is too low». Nessun obiettivo creato, 0 $. L'ultima chiamata riuscita: le novità
   delle 05:00. Il cervello usa la stessa chiave (ANTHROPIC_API_KEY): finché il credito non arriva, anche JARVIS non risponde.
   Il passo 2 si rifà appena il credito c'è (poi l'obiettivo si spegne, come deciso).
+
+## 21 dic · OBIETTIVI · passo 3: l'app (iPhone e Apple Watch), identica al mockup 1797812669-4586 — build da numerare (proposta 15.0 (35))
+- Il signore (05:32): «continuiamo a creare quello che stiamo facendo». Nessuna chiamata a pagamento: solo codice.
+- **Testata:** otto icone, Obiettivi (il mirino) seconda fra Workshop e Social; `margineDock` 3,5 → 1,9375 = (14 × 3,5 − 18) / 16 con le
+  stesse correzioni per icona, con la tastiera 1 → 0,5 (`margineMini`). **Avvio:** `Avvio.testaVoce` con l'ottava a 15,276 s (niente
+  suoni aggiunti), il glifo nell'avvio olografico. **Polso:** la 26ª icona (fra Workshop e Social) con un colpo in più a 4,789 s, il
+  clic lo suona l'app (come SOCIAL e APP all'inizio).
+- **Sezione** (SezioneObiettivi.swift): anello, «Chiudi», i 3 ologrammi RADAR · FILTRO · GIRI (OlogrammiObiettivi.swift), ATTIVI ·
+  NUOVE · AL MESE, il riquadro di JARVIS (Annulla / Avvia), CREA (Crea, Detta), ATTIVI / SPENTI con la leva. **Pagina** di un
+  obiettivo dal basso: «‹ Obiettivi», JARVIS coi passi del giro, TROVATE · BUONE · SPESA, REGOLA, MIRINO, BUONE / SCARTATE,
+  ELIMINA › CONFERMA, dock VOCE · CERCA · MODIFICA · GIRI · PAUSA/RIPRENDI coi suoi fogli (CERCA chiede il sì col costo, ~0,05 $;
+  MODIFICA e VOCE-cambio ~0,001 $; una domanda a VOCE è gratis, dall'elenco). «Apri» di una voce: nel Browser di JARVIS.
+- **Tab 3V:** «N attivi · M nuove», le buone nuove (toccate aprono l'obiettivo), se no «Niente di nuovo, Sir.». **Polso:**
+  VistaObiettiviOrologio (ologramma, ATTIVI, nuove, la frase, le carte). **Voce:** «Jarvis, apri gli obiettivi» (anche al polso),
+  regia Obiettivi: novita(nome), apri(nome), crea(cosa), cerca(nome)* col sì. **Notifica** di una buona nuova (jarvis_obiettivo):
+  apre la pagina dell'obiettivo e JARVIS la ripete e ascolta. «Jarvis, torna» con la pagina aperta torna agli Obiettivi.
+- **Prove della voce:** estrai.py prende anche ModelloObiettivi (VoceObiettivi) e le frasi della regia; ProvaVoce: 17 frasi della
+  regia Obiettivi e 12 di VOCE (cambio o domanda), simulate prima in Python: tutte come atteso.

@@ -68,6 +68,22 @@ struct ProvaVoce {
         return "cervello"
     }
 
+    /// 15.0 (35): quello che fa la regia con gli Obiettivi davanti (Regia.subitoUno): le azioni nell'ordine, per ognuna le sue frasi.
+    /// «novita» e «apri» hanno il valore libero (`solo(se:)`): sono loro solo se l'obiettivo detto c'è davvero (VoceObiettivi.detto).
+    static func obiettivi(_ frase: String, _ lista: [Obiettivo]) -> String {
+        let parole = Regia.paroleComando(frase)
+        guard !parole.isEmpty else { return "cervello" }
+        for (nome, frasi, solo) in frasiObiettivi {
+            for schema in frasi {
+                guard let m = Regia.combaciaDove(parole, schema, altro: solo ? [] : nil) else { continue }
+                guard solo else { return "\(nome.uppercased()): \(m.valore)" }
+                guard let o = VoceObiettivi.detto(m.valore, fra: lista) else { continue }
+                return "\(nome.uppercased()) \(o.nome)"
+            }
+        }
+        return "cervello"
+    }
+
     static func main() {
         let officina = OfficinaApp()
         officina.progetti = progetti
@@ -191,6 +207,34 @@ struct ProvaVoce {
         for (frase, atteso) in video {
             controlla(frase, atteso, RicercaVideoAVoce.cosa(parole(frase)).map { "VIDEO \($0)" } ?? "cervello")
         }
+
+        // 15.0 (35) (21 dic, il signore: «Continuiamo OBIETTIVI»): le frasi del mockup e i casi vicini, sugli obiettivi di prova
+        print("\n== gli Obiettivi a voce (la regia con gli Obiettivi davanti, VoceObiettivi) ==")
+        let listaObi = [Obiettivo(["id": 1, "nome": "Lotti Mac", "cerca": "aste di lotti Mac con chip M", "accesa": true]),
+                        Obiettivo(["id": 2, "nome": "Bandi Lombardia", "cerca": "bandi per le imprese in Lombardia", "accesa": true]),
+                        Obiettivo(["id": 3, "nome": "ThinkPad T14", "cerca": "un ThinkPad T14 usato", "accesa": false])]
+        let frasiObi: [(String, String)] = [
+            ("Jarvis, novità sui lotti Mac?", "NOVITA Lotti Mac"), ("novità sui lotti", "NOVITA Lotti Mac"),
+            ("ci sono novità sul ThinkPad?", "NOVITA ThinkPad T14"), ("qualche novità sui bandi?", "NOVITA Bandi Lombardia"),
+            ("novità sul meteo", "cervello"), ("novità sulle aste", "cervello"), ("novità?", "cervello"),
+            ("apri lotti mac", "APRI Lotti Mac"), ("aprimi i bandi", "APRI Bandi Lombardia"), ("apri il ThinkPad", "APRI ThinkPad T14"),
+            ("apri il meteo", "cervello"), ("apri gli obiettivi", "cervello"), ("apri la spesa", "cervello"),
+            ("crea un obiettivo ogni lunedì cerca bandi in Toscana", "CREA: ogni lunedi cerca bandi in toscana"),
+            ("nuovo obiettivo cerca un iPad Pro sotto 400 euro", "CREA: cerca un ipad pro sotto 400 euro"),
+            ("crea un obiettivo", "cervello"), ("come va con i lotti?", "cervello"),
+        ]
+        for (frase, atteso) in frasiObi { controlla(frase, atteso, obiettivi(frase, listaObi)) }
+        // VOCE nella pagina: un cambio va a MODIFICA (circa 0,001 $), una domanda ha la risposta dall'elenco (gratis)
+        let voceObi: [(String, Bool)] = [
+            ("Jarvis, c'è qualcosa di buono?", false), ("Jarvis, alza a 350 euro", true), ("bastano 5 giorni", true),
+            ("ogni lunedì alle 9", true), ("tutti i lunedì alle 9", true), ("cerca anche a Torino", true), ("metti sotto 300", true),
+            ("sono tutte buone?", false), ("quanto costa il primo?", false), ("dimmi le buone", false), ("grazie", false),
+            ("e il secondo quanto costa", false),
+        ]
+        for (frase, atteso) in voceObi {
+            controlla("VOCE «\(frase)»", atteso ? "MODIFICA" : "DOMANDA", VoceObiettivi.cambia(frase) ? "MODIFICA" : "DOMANDA")
+        }
+        controlla("Obiettivi (sezione)", "Obiettivi", Regia.destinazione("obiettivi")?.nome ?? "nil")
 
         print("\n== la posizione detta (Regia.ordinale) ==")
         for (detto, atteso) in [("la prima", "1"), ("seconda", "2"), ("3", "3"), ("l'ultima", "-1"), ("la penultima", "-2"), ("lavori", "nil")] {

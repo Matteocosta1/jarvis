@@ -22,6 +22,7 @@ enum SchedaApp: String, Identifiable {
     case satellite                                  // build 23: INTELLIGENCE › SATELLITE
     case musica                 // build 23: MUSICA, dall'icona in alto prima di SISTEMI
     case app                    // 15.0 (10): APP, la prima icona in alto (la bacchetta): crea app, siti, negozi, portfolio, programmi
+    case obiettivi              // 15.0 (35): OBIETTIVI, la seconda icona in alto (il mirino): le ricerche che JARVIS porta avanti da solo
     var id: String { rawValue }
 }
 
@@ -811,6 +812,12 @@ struct ContentView: View {
             apriReparto(.meteo)                      // la notifica della pioggia: il Meteo con RADAR in testa
         case .app:
             apriReparto(.app)                        // 15.0 (10): «Pronta: … La apro, Sir?», toccata: la sezione App
+        case .obiettivo(let testo):
+            // 15.0 (35): una buona nuova di un obiettivo, toccata: la sezione Obiettivi con la pagina dell'obiettivo (RegistroObiettivi
+            // ha già l'id) e JARVIS la ripete a voce e ascolta, come ogni notifica (issue 42)
+            ascoltaDopoAvvio = false
+            apriReparto(.obiettivi)
+            jarvis.leggiEAscolta(testo)
         }
     }
 
@@ -871,10 +878,15 @@ struct ContentView: View {
     // prima: "MARK XIV"                        // 3 dic: MARK XIV, Version 14.0 build 1 (il signore: «penso che sia il momento della 14, nuovo cervello»)
     /// MARK X: il posto di ogni icona in alto nell'arrivo da destra (da sinistra a destra). Studio e Social arrivano con le tappe 2 e 3.
     /// 15.0 (10) (12 dic, il signore: «App per prima»): sette icone, App prima di Social, come il mockup MARK XV.
-    enum postoTesta { static let app = 0, social = 1, musica = 2, studio = 3, sistemi = 4, cestino = 5, impostazioni = 6, totale = 7 }
+    /// 15.0 (35) (21 dic, il signore: «una sezione sua, con l'icona in alto tra Workshop e Social»): otto icone, Obiettivi seconda.
+    enum postoTesta { static let app = 0, obiettivi = 1, social = 2, musica = 3, studio = 4, sistemi = 5, cestino = 6, impostazioni = 7, totale = 8 }
     /// 5 nov (il signore: «vanno distanziate un minimo»): il margine per lato di ogni icona in alto, 3,5 punti (era 2): fra due
     /// icone 3 punti in più, e un tocco più largo. Con la tastiera aperta resta 1 (lì c'è il reattore piccolo).
-    static let margineDock: CGFloat = 3.5
+    /// 15.0 (35) (21 dic, il signore: «testata e avvio identici all'app», con Obiettivi): 1,9375 = (14 × 3,5 − 18) / 16, con le stesse
+    /// correzioni per icona: le 8 icone occupano esattamente il posto delle 7, titolo e bordo destro restano dove sono e lo spazio a
+    /// vista fra le icone resta uguale fra tutte. Con la tastiera 0,5 (era 1), come il mockup.
+    static let margineDock: CGFloat = 1.9375
+    static let margineMini: CGFloat = 0.5
 
     /// `mini`: con la tastiera aperta (solo iPhone) qui c'è il posto del reattore piccolo, tra il titolo e i tasti: il reattore vero
     /// ci vola sopra dal centro (`reattoreVolante`). Build 23: le icone sono quattro (MUSICA, SISTEMI, cestino, Impostazioni); come nel
@@ -942,7 +954,7 @@ struct ContentView: View {
                 IconaBacchetta()
                     .frame(width: 18, height: 18)
                     .foregroundStyle(Color.ciano)
-                    .padding(.vertical, 8).padding(.horizontal, mini ? 1 : ContentView.margineDock)
+                    .padding(.vertical, 8).padding(.horizontal, mini ? ContentView.margineMini : ContentView.margineDock)
                     .contentShape(Rectangle())
             }
             .alignmentGuide(.rigaMark) { d in d[VerticalAlignment.center] }
@@ -950,11 +962,24 @@ struct ContentView: View {
             .arrivoTesta(ContentView.postoTesta.app, arrivate: testaArrivate, olo: oloStile)
             .modifier(PostoDock(dock: dock, indice: ContentView.postoTesta.app))
             .accessibilityLabel("Workshop")
+            // 15.0 (35): OBIETTIVI, la seconda in alto (il mirino del mockup, stesso tratto delle altre), fra Workshop e Social
+            Button { toccaDock(ContentView.postoTesta.obiettivi) } label: {
+                IconaObiettivi()
+                    .frame(width: 18, height: 18)
+                    .foregroundStyle(Color.ciano)
+                    .padding(.vertical, 8).padding(.horizontal, mini ? ContentView.margineMini : ContentView.margineDock)
+                    .contentShape(Rectangle())
+            }
+            .alignmentGuide(.rigaMark) { d in d[VerticalAlignment.center] }
+            .anchorPreference(key: PostiTesta.self, value: .bounds) { [ContentView.postoTesta.obiettivi: $0] }
+            .arrivoTesta(ContentView.postoTesta.obiettivi, arrivate: testaArrivate, olo: oloStile)
+            .modifier(PostoDock(dock: dock, indice: ContentView.postoTesta.obiettivi))
+            .accessibilityLabel("Obiettivi")
             // MARK X: SOCIAL (Instagram di @kingrusto, il glifo ufficiale in ciano); dalla 15.0 (10) dopo APP
             Button { toccaDock(ContentView.postoTesta.social) } label: {
                 IconaSocial()
                     .foregroundStyle(Color.ciano)
-                    .padding(.vertical, 8).padding(.horizontal, mini ? 1 : ContentView.margineDock)   // MARK X: 6 icone, 2 per lato (mockup b32); con la tastiera 1
+                    .padding(.vertical, 8).padding(.horizontal, mini ? ContentView.margineMini : ContentView.margineDock)   // MARK X: 6 icone, 2 per lato (mockup b32); con la tastiera 1
                     .contentShape(Rectangle())
             }
             .alignmentGuide(.rigaMark) { d in d[VerticalAlignment.center] }
@@ -968,7 +993,7 @@ struct ContentView: View {
                     .frame(width: 18, height: 18)
                     .foregroundStyle(Color.ciano)
                     // 27 ott notte (il signore): il disco un poco più a destra, verso Studio
-                    .padding(.vertical, 8).padding(.leading, (mini ? 1 : ContentView.margineDock) + 0.6).padding(.trailing, (mini ? 1 : ContentView.margineDock) - 0.6)
+                    .padding(.vertical, 8).padding(.leading, (mini ? ContentView.margineMini : ContentView.margineDock) + 0.6).padding(.trailing, (mini ? ContentView.margineMini : ContentView.margineDock) - 0.6)
                     .contentShape(Rectangle())
             }
             .alignmentGuide(.rigaMark) { d in d[VerticalAlignment.center] }
@@ -984,7 +1009,7 @@ struct ContentView: View {
                     // 27 ott: il riquadro è 2 punti più stretto di prima ma il disegno quasi uguale: +0,75 per lato e la distanza a vista
                     // dalle icone vicine resta quella di sempre (~7,5 punti, misurata sulla foto), uguale tra tutte e 6
                     .padding(.vertical, 8)
-                    .padding(.leading, (mini ? 1 : ContentView.margineDock) + 0.55).padding(.trailing, (mini ? 1 : ContentView.margineDock) + 0.25)   // spazi a vista uguali
+                    .padding(.leading, (mini ? ContentView.margineMini : ContentView.margineDock) + 0.55).padding(.trailing, (mini ? ContentView.margineMini : ContentView.margineDock) + 0.25)   // spazi a vista uguali
                     .contentShape(Rectangle())
             }
             .alignmentGuide(.rigaMark) { d in d[VerticalAlignment.center] }
@@ -996,7 +1021,7 @@ struct ContentView: View {
                 Image(systemName: "server.rack")
                     .font(.system(size: 11.8, weight: .semibold))   // 27 ott notte (il signore): linee spesse come Social (1,33 pt, misurate sulla foto)                      // 27 ott notte (il signore: «sembra sempre grande»): larga e piena di righe, a vista pesa di più: 13,5 × 10,5 pt
                     .foregroundStyle(Color.ciano)
-                    .padding(.vertical, 8).padding(.horizontal, mini ? 1 : ContentView.margineDock)   // MARK X: 6 icone, 2 per lato (mockup b32); con la tastiera 1
+                    .padding(.vertical, 8).padding(.horizontal, mini ? ContentView.margineMini : ContentView.margineDock)   // MARK X: 6 icone, 2 per lato (mockup b32); con la tastiera 1
                     .contentShape(Rectangle())          // 27 ott (il signore): niente alone intorno all'icona col menu aperto
             }
             .alignmentGuide(.rigaMark) { d in d[VerticalAlignment.center] }
@@ -1009,7 +1034,7 @@ struct ContentView: View {
                     .font(.system(size: 13.9, weight: .semibold))                      // 27 ott notte (misurato: 15 × 17,3 pt a 16): lato maggiore 15 pt come le altre; tratto leggero come Social e Musica (foto 02:49: il tratto pieno le faceva sembrare più grandi)
                     .foregroundStyle(Color.ciano)
                     // 27 ott (misurato sulla foto: SISTEMI-cestino 7,3 punti, gli altri 7): 0,3 in meno a sinistra
-                    .padding(.vertical, 8).padding(.leading, (mini ? 1 : ContentView.margineDock) - 0.8)   /* 27 ott notte: SISTEMI-cestino era troppo larga */.padding(.trailing, (mini ? 1 : ContentView.margineDock) + 0.35)   // foto 02:49: cestino-impostazioni 6,3 → 7
+                    .padding(.vertical, 8).padding(.leading, (mini ? ContentView.margineMini : ContentView.margineDock) - 0.8)   /* 27 ott notte: SISTEMI-cestino era troppo larga */.padding(.trailing, (mini ? ContentView.margineMini : ContentView.margineDock) + 0.35)   // foto 02:49: cestino-impostazioni 6,3 → 7
                     .contentShape(Rectangle())          // 13.1: si tocca tutto il riquadro, come le altre icone in alto (prima solo il disegno)
             }
             .alignmentGuide(.rigaMark) { d in d[VerticalAlignment.center] }
@@ -1027,7 +1052,7 @@ struct ContentView: View {
                 Image(systemName: "gearshape")
                     .font(.system(size: 14.4, weight: .regular))                      // 27 ott notte (misurata: 17,7 × 17,7 pt a 17): lato maggiore 15 pt come le altre
                     .foregroundStyle(Color.ciano)
-                    .padding(.vertical, 8).padding(.leading, (mini ? 1 : ContentView.margineDock) + 0.35).padding(.trailing, mini ? 1 : ContentView.margineDock)   // foto 02:49: spazio 7
+                    .padding(.vertical, 8).padding(.leading, (mini ? ContentView.margineMini : ContentView.margineDock) + 0.35).padding(.trailing, mini ? ContentView.margineMini : ContentView.margineDock)   // foto 02:49: spazio 7
                     // 9 nov notte (il signore: «l'icona di impostazioni mi piace che si animi all'avvio e alla chiusura… aggiungiamola»):
                     // la rotella gira di un quarto aprendo Impostazioni e torna chiudendo, ora anche nel mockup
                     .rotationEffect(.degrees(mostraImpostazioni ? 90 : 0))
@@ -1431,6 +1456,8 @@ struct ContentView: View {
         switch i {
         case ContentView.postoTesta.app:
             Suoni.tocco(); if telefono { tastiera = false }; scheda = .app
+        case ContentView.postoTesta.obiettivi:
+            Suoni.tocco(); if telefono { tastiera = false }; scheda = .obiettivi
         case ContentView.postoTesta.social:
             Suoni.tocco(); if telefono { tastiera = false }; jarvis.interrompi(); alzaPagina(AperturaPagina(sezione: "Social"))
         case ContentView.postoTesta.musica:
@@ -1915,6 +1942,7 @@ struct ContentView: View {
         case .satellite: VistaSatellite(parla: { [jarvis] frase in jarvis.annuncia(frase) })
         case .musica: VistaMusica()
         case .app: VistaApp(chiedi: daScheda)
+        case .obiettivi: VistaObiettivi(chiedi: daScheda)
         }
     }
 
@@ -2072,6 +2100,7 @@ struct ContentView: View {
         case .edith: return .scheda(.edith)
         case .musica: return .scheda(.musica)
         case .app: return .scheda(.app)
+        case .obiettivi: return .scheda(.obiettivi)
         }
     }
 
@@ -2166,6 +2195,7 @@ struct ContentView: View {
             case .pulisci: svuotaChat()
             case .musica: scheda = .musica
             case .app: scheda = .app
+            case .obiettivi: scheda = .obiettivi
             }
             // 4 nov (il signore, strada B): era dietro: prima torna davanti (la salita), poi fa la richiesta, come nel mockup
             if sulPosto {

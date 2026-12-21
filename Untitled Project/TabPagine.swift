@@ -587,6 +587,7 @@ final class Pagine: ObservableObject {
     static let iconeAvvio: [String: String] = [
         "Musica": "vinile", "GitHub": "logo:github-logo", "Supabase": "logo:supabase-logo", "Archivio": "archivio", "Costi": "costi",
         "EDITH": "eyeglasses", "Studio": "studio", "Travel": "safari", "Social": "social", "Workshop": "bacchetta",
+        "Obiettivi": "obiettivi",
     ]
 
     /// Il nome della miniatura fissa di una sezione nelle Assets: «Miniatura-email», «Miniatura-lidar»…
@@ -1671,6 +1672,7 @@ private struct GlifoSezione: View {
             case "studio": IconaStudio(pieno: true).frame(width: lato, height: lato)
             case "vinile": IconaVinile().frame(width: lato, height: lato)
             case "bacchetta": IconaBacchetta().frame(width: lato, height: lato)      // 15.0 (16) (debug): il Workshop (prima: nessun simbolo)
+            case "obiettivi": IconaObiettivi().frame(width: lato, height: lato)       // 15.0 (35): Obiettivi
             case "archivio": IconaArchivio().frame(width: 22, height: 22).scaleEffect(lato / 22)
             case "costi":
                 if UIImage(named: "langfuse-logo") != nil {

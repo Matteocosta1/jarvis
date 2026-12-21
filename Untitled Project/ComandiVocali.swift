@@ -171,6 +171,8 @@ enum Reparto: String, Identifiable, Equatable {
     case musica
     // 15.0 (10): APP, la prima icona in alto (sull'orologio arriva col suo pezzo: per ora «vive sull'iPhone»)
     case app
+    // 15.0 (35): OBIETTIVI, la seconda icona in alto (le ricerche che JARVIS porta avanti da solo)
+    case obiettivi
     var id: String { rawValue }
 
     /// La frase di JARVIS quando apre il reparto (il Wiretap tace: registrerebbe sé stesso; le schede parlano da sole).
@@ -249,6 +251,7 @@ enum ComandoVocale: Equatable {
         case "studio": return "Studio"
         case "social", "instagram", "insta": return "Social"      // «apri Instagram» apre Social: «chiudi Instagram» lo chiude
         case "workshop": return "Workshop"                          // 15.0 (16): «chiudi il workshop»
+        case "obiettivi": return "Obiettivi"                        // 15.0 (35): «chiudi gli obiettivi»
         default: return nil
         }
     }
@@ -503,7 +506,7 @@ enum ComandoVocale: Equatable {
                                         "email", "mail", "spesa", "foto", "galleria", "serata", "messaggi", "telefono", "rubrica", "bea", "ricordi",
                                         "confidente", "github", "supabase", "archivio", "scanner", "profiler",
                                         "shazam", "wiretap", "sentinella", "interprete", "traduttore", "allenatore", "allenamento", "trainer", "treiner", "personal",
-                                        "satellite", "studio", "social", "instagram", "insta", "workshop"]
+                                        "satellite", "studio", "social", "instagram", "insta", "workshop", "obiettivi"]
             if !resto.isEmpty, resto.allSatisfy({ generiche.contains($0) || sezioni.contains($0) }) {
                 // MARK XI (4 nov, il signore): con il nome si chiude quella sezione, anche se è dietro («chiudi il meteo»);
                 // senza («chiudi la scheda», «chiudi qui», «chiudi la fotocamera») quella davanti, come sempre
@@ -786,6 +789,8 @@ enum ComandoVocale: Equatable {
             (.satellite, [" satellite "]),                        // build 23
             // 15.0 (16): il Workshop come le altre sezioni, senza cervello («apri il workshop», «vai al workshop»), anche al polso
             (.app, [" workshop ", " work shop "]),
+            // 15.0 (35): gli Obiettivi come le altre sezioni («apri gli obiettivi», «vai agli obiettivi»), anche al polso
+            (.obiettivi, [" obiettivi "]),
         ]
         // le sezioni nuove solo con un verbo: «apri i costi», «mostrami EDITH», «vai alle impostazioni» («che costi?» resta a JARVIS)
         let nuove: [(Reparto, [String])] = [

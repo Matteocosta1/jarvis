@@ -197,6 +197,7 @@ final class Regia {
         "EDITH": "controlla(tipo, dato)",
         "Vitals": "periodo(giorni)",
         "Workshop": "crea(cosa), stanotte(cosa), idee, ora(nome), apri(nome)",   // 15.0 (16): anche prima di averlo mai aperto
+        "Obiettivi": "novita(nome), apri(nome), crea(cosa), cerca(nome)*",          // 15.0 (35)
     ]
 
     func togli(_ chiave: UUID) { scene[chiave] = nil }
@@ -1126,6 +1127,7 @@ final class Regia {
         case "costi": return .costi
         case "musica": return .musica
         case "app", "workshop": return .app
+        case "obiettivi": return .obiettivi
         default: return nil
         }
     }
@@ -1155,6 +1157,7 @@ final class Regia {
         case .costi: return "Costi"
         case .musica: return "Musica"
         case .app: return "Workshop"                 // 13 dic: il signore, «forse sarebbe meglio si chiamasse workshop»
+        case .obiettivi: return "Obiettivi"
         }
     }
 
@@ -1480,6 +1483,7 @@ final class Regia {
         Destinazione(nome: "Telefono", chiavi: ["telefono", "chiamate", "rubrica"], strada: .apri(.telefono)),
         Destinazione(nome: "Musica", chiavi: ["musica", "canzoni", "brani", "lettore"], strada: .apri(.musica)),
         Destinazione(nome: "Workshop", chiavi: ["workshop", "app", "applicazioni", "officina", "lemieapp"], strada: .apri(.app)),   // 15.0 (10)
+        Destinazione(nome: "Obiettivi", chiavi: ["obiettivi", "obiettivo"], strada: .apri(.obiettivi)),   // 15.0 (35)
         Destinazione(nome: "Foto", chiavi: ["foto", "fotografie", "galleria", "rullino"], strada: .apri(.foto)),
         Destinazione(nome: "Diario", chiavi: ["diario"], strada: .apri(.diario)),
         Destinazione(nome: "Sonno", chiavi: ["sonno", "dormito"], strada: .apri(.sonno)),
@@ -1517,7 +1521,7 @@ final class Regia {
     /// si presentino. Si aggiorna quando una sezione entra nella regia.
     /// 15.0 (16): anche il Workshop (dalla 15.0 (10) si presenta con le sue azioni): senza, la regia non aspettava che si presentasse
     /// e il primo passo del cervello su un Workshop chiuso tornava «Workshop non ha azioni».
-    static let conLaRegia: Set<String> = ["Social", "Spesa", "Email", "Meteo", "Briefing", "Musica", "Messaggi", "Telefono", "Bea", "Diario", "Sonno", "Cuore", "Shazam", "Foto", "Serata", "Ricordi", "Satellite", "GitHub", "Supabase", "Archivio", "Costi", "EDITH", "Vitals", "Workshop"]
+    static let conLaRegia: Set<String> = ["Social", "Spesa", "Email", "Meteo", "Briefing", "Musica", "Messaggi", "Telefono", "Bea", "Diario", "Sonno", "Cuore", "Shazam", "Foto", "Serata", "Ricordi", "Satellite", "GitHub", "Supabase", "Archivio", "Costi", "EDITH", "Vitals", "Workshop", "Obiettivi"]
 
     static func destinazione(_ nome: String) -> Destinazione? {
         let k = chiave(nome)

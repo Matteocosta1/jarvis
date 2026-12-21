@@ -20,6 +20,8 @@ nonisolated enum SezioneOlo: String, CaseIterable {
     case musica
     // 15.0 (10) (12 dic, il signore: «i 3 ologrammi come tutte le sezioni»): la sezione App
     case app
+    // 15.0 (35) (21 dic, il signore: «in obiettivi manca l'ologramma, i 3 ologrammi come tutte le sezioni»): Obiettivi
+    case obiettivi
 
     /// v270: Bea ha una chiave nuova (le prove sono cambiate: VETRO, SCUDO, RITRATTO); la scelta di prima si ritrova (SCUDO resta SCUDO).
     var chiave: String {
@@ -59,6 +61,7 @@ nonisolated enum SezioneOlo: String, CaseIterable {
         case .costi: return ["PALLADIO", "TORRI", "CLESSIDRA"]
         case .musica: return ["VINILE", "ONDA", "CODA"]
         case .app: return ["ORBITA", "FUCINA", "ESPLOSO"]
+        case .obiettivi: return ["RADAR", "FILTRO", "GIRI"]
         }
     }
 
@@ -87,6 +90,7 @@ nonisolated enum SezioneOlo: String, CaseIterable {
         case .costi: return ["↔ GIRA · TOCCA UNA BOBINA", "↔ GIRA · TOCCA UNA TORRE", "↔ GIRA · TOCCA LA CLESSIDRA"]
         case .musica: return ["↔ GIRA · TOCCA IL DISCO", "↔ GIRA · TOCCA L'ASTA PER SALTARE", "↔ GIRA · TOCCA UN BRANO"]
         case .app: return ["↔ GIRA · TOCCA UN'APP", "↔ GIRA · TOCCA UNO STRATO", "↔ GIRA · TOCCA UNO STRATO"]
+        case .obiettivi: return ["↔ GIRA · TOCCA UN OBIETTIVO", "↔ GIRA · TOCCA UNA VOCE", "↔ GIRA · TOCCA UN GIRO"]
         }
     }
 
