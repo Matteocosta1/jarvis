@@ -4918,3 +4918,27 @@ Stessa build. Niente prove a pagamento, cervello non toccato.
   anche per un obiettivo eliminato); una voce si scarta e si apre per nome, non per posto (un giro ne mette altre in cima); in MODIFICA «tutte»
   e «ogni» cambiano l'orario solo se dopo c'è un tempo («cerca tutte le aste» lo riportava a ogni giorno alle 9).
 - **Server (jarvis-app):** Apple non raggiunta non ferma più il giro (parte la notifica); `ch_registra` dice se il gettone non si è salvato.
+
+## 22 dic 2026 · 16.0 (35): quarto debug, tutta l'app sezione per sezione (il signore, 00:36: «trovare errori, conflitti fra sezioni e fra comandi, rallentamenti… tutto omogeneo sia con comandi vocali che testuali che click»)
+Stessa build. Niente prove a pagamento, cervello non toccato, grafica e suoni non toccati. Metodo nuovo: il compilatore Swift gira anche nella
+sessione di Claude (Ubuntu in `/opt/sw`, `swiftlang` 6.1.3), quindi le prove a voce si fanno sul codice vero prima del controllo di GitHub; circa
+500 frasi fatte passare da tutti i comandi nell'ordine dell'app, con ogni sezione davanti, per vedere chi se le prende.
+- **Chiamate dal polso e dal Mac:** col giro unico (trascrizione e cervello insieme) «chiamami alle 8» andava al cervello e la chiamata non si
+  programmava mai. Ora la fa l'app. Sull'iPhone partiva comunque la risposta anticipata del cervello, pagata e buttata: ora no.
+- **Chiamate, l'ora che manca:** «chiamami», «chiamami stasera», «domani per la riunione» → «A che ora, Sir?», e «alle 9» la completa (un minuto).
+  «Quando mi chiami?», «quali chiamate ho in programma?» → le dice l'app. Il motivo resta com'è detto («per Bea», non «per bea»).
+- **Scritto come a voce:** i comandi dell'app valgono anche scritti nella barra («apri il meteo», «chiamami alle 8», «fissa la tab»): prima al
+  cervello, a pagamento. Con una foto o un file da mandare il testo resta un messaggio.
+- **La frase è della sezione davanti:** «raggi X» nello Studio apriva gli Occhi; «su WhatsApp» nei Messaggi li riapriva (e, arrivata, metteva
+  iMessage); «apri la mail di Marco» nella Posta apriva l'app Mail di Apple; «che tempo fa?» nel Meteo lo chiudeva e chiedeva al cervello;
+  «indietro» con la musica in coda chiudeva la Musica; «ultimi 3 giorni» nella Posta metteva 24 ore; «torna indietro» nel lavoro insieme non
+  arrivava. Ora `Regia.davantiHaSua` prima dei comandi generali («torna indietro» nella Musica chiude come prima).
+- **Frasi prese per sbaglio:** «non aprire il meteo» lo apriva; «metti la musica in cucina» e «cerca un volo per Ibiza» aprivano la fotocamera;
+  «traduci ciao in inglese» apriva l'Interprete; «guidami lì» e «come ci arrivo coi mezzi» cercavano i luoghi «Lì» e «Coi Mezzi».
+- **Dialogo:** i conti alla rovescia (fine frase, tetto, anticipo, riavvio del microfono) si fermavano finché il dito scorreva una pagina:
+  `Timer.vivo` (iPhone e polso). «Va bene» è un sì anche per l'app. In Silenzioso le frasi dell'app si leggono sotto il reattore.
+- **Sezioni:** una sezione aperta a voce mentre un'altra vola nel reattore non finisce più dietro.
+- **Letti e a posto:** i 23 TimelineView senza pausa (viste brevi o a richiesta), i formatter, i cicli, le attese di tab e PILA; i 25 giri del
+  server (0 falliti in 7 giorni), 1.187 richieste interne in 2 giorni tutte 200; l'unico errore del cervello è il credito finito.
+- **Prove:** dialogo tutte; voce da 256 a 317 (i comandi generali e il sì ora sono nel controllo: `estrai.py` prende anche ComandoVocale e
+  ComandoDedicato).

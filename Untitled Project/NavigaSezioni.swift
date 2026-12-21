@@ -984,7 +984,9 @@ struct StratoSezioniVista<Vista: View>: View {
             try? await Task.sleep(for: .milliseconds(Int((fra + TempiAggancio.fase / TempiAggancio.velocita) * 1000)))
             var senza = Transaction(); senza.disablesAnimations = true
             withTransaction(senza) {
-                portaDavanti(nil)                                         // la sezione va dietro (viva), davanti JARVIS
+                // la sezione va dietro (viva), davanti JARVIS. 22 dic (debug): solo se è ancora lei davanti: una sezione aperta a voce
+                // durante il volo finiva dietro appena aperta
+                if pila.davanti == id { portaDavanti(nil) }
                 naviga.dopoAggancio = true
             }
             // la luce si spegne a 0,65 s dal dito alzato (TempiAggancio.fine sull'orologio 1,7 volte più veloce); 20 ms dopo si torna

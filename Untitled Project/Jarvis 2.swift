@@ -838,6 +838,8 @@ final class Jarvis: NSObject, ObservableObject {
     /// a pagamento, e «chiamami alle 8» lui non lo sa fare. Con una foto o un file da mandare è un messaggio. Vero: fatto.
     func comandoScritto(_ testo: String) -> Bool {
         let scritta = testo.trimmingCharacters(in: .whitespacesAndNewlines)
+        let volume = Dialogo.volume(scritta)
+        if volume.cambio != nil, !volume.resto.isEmpty { return false }      // «Piano di lavoro…» scritto è un testo, non «parla piano»
         guard !scritta.isEmpty, fase == .attesa, foto == nil, fotoInsieme.isEmpty, fotoGiro.isEmpty, allegato == nil, filePronto == nil,
               fileInLettura == nil, eseguiComando(scritta) else { return false }
         Congedo.condiviso.zitto()
