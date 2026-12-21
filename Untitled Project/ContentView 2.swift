@@ -574,6 +574,7 @@ struct ContentView: View {
     private func accendi() {
         guard !acceso else { return }
         Suoni.apriAvvio()                   // 13 nov: da qui il tasto Azione o una notifica (anche nel primo istante) fanno sfumare la voce
+        if ChiamataJarvis.attiva { Suoni.sfumaAvvio() }   // 16.0 (35): aperta durante la telefonata di JARVIS: la voce dell'avvio non resta sopra
         Suoni.preparaAudio()                // l'audio è dell'app prima che suoni l'avvio: i tasti del volume lo regolano (solo la prima volta)
         withAnimation(.spring(duration: 0.6 / Avvio.velocita, bounce: 0.35)) { acceso = true }   // il reattore è pieno prima della prima icona
         sottotitolo = "AVVIO SISTEMI"                                    // 13.7: si scrive lettera per lettera mentre la testata compare

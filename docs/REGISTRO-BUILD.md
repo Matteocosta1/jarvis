@@ -4837,3 +4837,40 @@ Dalle misure (jarvis_fotogrammi, build 29–31) e dal video delle 16:38 rivisto 
 - **Controllo di compilazione:** commit 80b57ba, run 50854341887 **verde** al primo colpo: 0 errori, 0 warning, prove del dialogo e
   **229 prove della voce** superate (le nuove delle chiamate comprese), circa 13 minuti, gratis (repository pubblico). Pronta per Pull +
   Archive + TestFlight.
+
+## 21 dic 2026, sera · 16.0 (35): debug profondo della build (il signore, 18:41: «voglio che questa build sia perfetta… cerchi conflitti, faccia sì che sia tutto fluido… lavorare in completa autonomia»)
+Stessa build 16.0 (35) (il numero non sale: non è ancora stata caricata). Nessuna modifica al server, al cervello né al mockup; costo 0 $.
+- **La telefonata e il resto dell'app (ChiamataJarvis, Jarvis):**
+  - JARVIS aperto da iOS per la chiamata ha la sequenza d'avvio «in sospeso» (`avvioInCorso` vero): la risposta del cervello, la
+    frase d'attesa e le letture la aspettavano fino a 20 s. Ora al telefono non la aspettano (armaPonte, attendiFineAvvio, leggi);
+    anche «la linea fa i capricci» si dice al telefono.
+  - La musica di JARVIS: si ferma quando risponde e riparte a telefonata finita (non durante: riprendiSeDimenticata e
+    restituisciMusica la saltano); una canzone chiesta al telefono parte a telefonata finita (LettoreMusica.avvia).
+  - Fine telefonata con l'app dietro: il microfono resta spento (come a fine dialogo fuori dall'app), l'isola si chiude. Con l'app
+    davanti il «Jarvis» in attesa riparte quando CallKit ha lasciato l'audio (`didDeactivate`, al massimo 2 s; prima 0,7 s fissi);
+    se era rientrato nell'app durante la telefonata, il rientro di sempre adesso (iniziativa, microfono chiuso fuori, isola), senza
+    ripresa del discorso né abitudini.
+  - Finita la telefonata l'audio torna quello dell'attesa (altoparlante): prima restava la cornetta della chiamata (`voiceChat`),
+    e la musica o la voce dopo potevano uscire dall'auricolare.
+  - Un congedo («Will that be all, Sir?») armato prima o durante la telefonata non parte dopo, dall'altoparlante.
+  - Le sezioni col microfono o la fotocamera chieste al telefono (Wiretap, Occhi, Shazam…) si aprono a telefonata finita: prima si
+    prendevano l'audio della chiamata.
+  - Microfono di una sezione occupato quando arriva la chiamata (Wiretap che registra, una dettatura, Interprete, Trainer,
+    Sentinella…): la chiamata non squilla, arriva la notifica di sempre (risponderle avrebbe tolto il microfono alla sezione).
+  - Al telefono JARVIS ascolta anche col microfono spento a mano e parla anche in Silenzioso (solo testo): ha risposto lui, la voce è
+    in cornetta. L'ultimo sì dal polso non lo zittisce più al telefono. Niente tetto di 10 s all'ascolto per la musica in pausa.
+  - Cuffie Bluetooth (AirPods) ammesse nella telefonata (`allowBluetooth`, scritto col valore: nessun avviso di nome superato).
+  - La voce che non parte: dopo 8 s si va avanti lo stesso (ascolto, poi congedo). iOS che azzera CallKit: lo stato dell'audio torna giusto.
+- **Le frasi a voce (ComandoChiamata, iPhone e polso):** dopo «chiamami» deve venire l'ora, il giorno o il motivo: «chiamami un
+  taxi alle 8», «chiamami Bea alle 8», «mi chiami Matteo alle 8?» vanno al cervello (prima diventavano una chiamata di JARVIS alle 8).
+  «non chiamare» da solo non annulla più (può essere un'altra telefonata); «non mi chiamare alle 8» sì. Al telefono «più giù»,
+  «chiudi tutto», «serata» non chiudono più la chiamata; «metti giù», «buona serata», «chiudi» sì. «annulla la chiamata» senza ora
+  mentre JARVIS aspetta un sì (una telefonata da fare, un passo del piano) va a quello. ProvaVoce: +8 frasi e +6 congedi (specchio
+  Python: 60 su 60).
+- **Obiettivi:** ricontrollati sezione, pagina, ologrammi, polso, tab, notifica. I formati di euro e dollari e il calendario di Roma
+  si creano una volta sola (gli ologrammi li usavano a ogni fotogramma), come `dollariApp` della 15.0 (16). VOCE della pagina: la
+  chiusura del foglio dopo 3,6 s non chiude più una frase nuova che sta lavorando.
+- **Da sapere:** con JARVIS 16.0 (35) installato su due iPhone (il 15 Pro e il 16 Pro Max) squillano tutti e due; risposto su uno,
+  l'altro smette dopo 30 s e lascia la notifica.
+- **Da provare sul telefono:** come sopra (squillo, voce in cornetta, dialogo, congedo, notifica al polso, «Prova la chiamata»,
+  «chiamami tra un minuto»), più: musica che riparte dopo, AirPods, il «Jarvis» in attesa dopo una telefonata con l'app aperta.

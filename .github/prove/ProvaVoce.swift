@@ -271,12 +271,17 @@ struct ProvaVoce {
             ("annulla la chiamata", "ANNULLA tutte"), ("cancella la chiamata delle 8 e mezza", "ANNULLA 8:30"),
             ("non chiamarmi alle 8", "ANNULLA 8"), ("annulla il promemoria delle 8", "cervello"), ("annulla la chiamata a Bea", "cervello"),
             ("non chiamarmi più", "ANNULLA tutte"), ("Jarvis, annulla tutte le chiamate", "ANNULLA tutte"),
+            ("chiamami un taxi alle 8", "cervello"), ("chiamami Bea alle 8", "cervello"),
+            ("chiamami, per favore, alle 9", "La chiamo domani alle 9:00, Sir."), ("chiamami esattamente alle 18", "La chiamo oggi alle 18:00, Sir."),
+            ("Jarvis chiamami pure tra 5 minuti", "La chiamo alle 16:59, Sir."), ("puoi chiamarmi alle 7?", "La chiamo domani alle 7:00, Sir."),
+            ("non chiamare", "cervello"), ("non mi chiamare alle 8", "ANNULLA 8"),
         ]
         for (frase, atteso) in frasiChiamata { controlla(frase, atteso, chiamata(frase)) }
         let congedi: [(String, Bool)] = [
             ("grazie, Jarvis, a dopo", true), ("ciao", true), ("a dopo", true), ("basta così", true), ("è tutto", true), ("niente, grazie", true),
             ("ok grazie", true), ("perfetto, a dopo", true), ("metti giù", true), ("sì", false), ("no", false), ("tutto bene", false),
             ("va bene", false), ("grazie, e domani che tempo fa?", false), ("a che ora è la riunione?", false),
+            ("più giù", false), ("chiudi tutto", false), ("buona serata", true), ("serata", false), ("chiudi", true), ("non chiamare", false),
         ]
         for (frase, atteso) in congedi {
             controlla("AL TELEFONO «\(frase)»", atteso ? "SALUTA" : "ASCOLTA", ComandoChiamata.congedo(frase) ? "SALUTA" : "ASCOLTA")

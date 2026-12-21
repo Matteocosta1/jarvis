@@ -71,6 +71,8 @@ final class ChiamataJarvis: NSObject {
     /// Vero dalla risposta alla fine della telefonata: l'audio è della chiamata (JARVIS non lo cambia né lo spegne, non accende il
     /// «Jarvis» in attesa, non prende iniziative) e dopo ogni frase ascolta.
     static var attiva: Bool { condivisa.risposto }
+    /// L'audio della telefonata è acceso (da `didActivate` a `didDeactivate` di CallKit).
+    private(set) static var audioAcceso = false
     /// Il silenzio dopo cui JARVIS saluta e chiude (proposta approvata nel mockup).
     static let silenzioMassimo: Double = 15
 
@@ -138,12 +140,17 @@ final class ChiamataJarvis: NSObject {
         u.supportsGrouping = false
         u.supportsUngrouping = false
         u.supportsDTMF = false
-        guard let d, corrente == nil else {
-            // una seconda chiamata mentre ce n'è già una (o una spinta senza dati): segnalata e chiusa subito; per lei la notifica
+        // una seconda chiamata mentre ce n'è già una, una spinta senza dati, o il microfono è di una sezione (il Wiretap che registra,
+        // l'orecchio di Interprete, Trainer, Sentinella, Profiler, Scanner: rispondere glielo toglierebbe): segnalata a iOS e chiusa
+        // subito, e al suo posto la notifica di sempre (per Bea c'è già quella del server)
+        guard let d, corrente == nil, !MicrofonoSezioni.occupato else {
             provider.reportNewIncomingCall(with: uuid, update: u) { @Sendable _ in
                 Task { @MainActor in ChiamataJarvis.condivisa.provider?.reportCall(with: uuid, endedAt: Date(), reason: .failed) }
             }
-            if let d, !d.notificaGia { ChiamataJarvis.notifica(d) }
+            if let d {
+                stato(d.id, "persa")                       // al server: la notifica di riserva dei 25 secondi non serve
+                if !d.notificaGia { ChiamataJarvis.notifica(d) }
+            }
             return
         }
         corrente = (uuid, d)
@@ -411,12 +418,17 @@ extension ChiamataJarvis: PKPushRegistryDelegate {
 
 extension ChiamataJarvis: CXProviderDelegate {
     nonisolated func providerDidReset(_ provider: CXProvider) {
-        MainActor.assumeIsolated { if let c = self.corrente { self.chiusaDaLui(c.uuid) } }
+        MainActor.assumeIsolated {
+            ChiamataJarvis.audioAcceso = false               // iOS ha chiuso tutto (e l'audio della chiamata) senza `didDeactivate`
+            if let c = self.corrente { self.chiusaDaLui(c.uuid) }
+        }
     }
 
     nonisolated func provider(_ provider: CXProvider, perform action: CXAnswerCallAction) {
-        // l'audio della telefonata: la voce in cornetta (l'altoparlante lo sceglie lui dal tasto di iOS); lo accende CallKit
-        try? AVAudioSession.sharedInstance().setCategory(.playAndRecord, mode: .voiceChat, options: [])
+        // l'audio della telefonata: la voce in cornetta (l'altoparlante lo sceglie lui dal tasto di iOS), o nelle cuffie Bluetooth
+        // (AirPods) come una telefonata vera: 0x4 è «allowBluetooth» (in iOS 26 «allowBluetoothHFP»: il valore è lo stesso, il nome
+        // cambia, così non c'è nessun avviso di nome superato). Lo accende CallKit
+        try? AVAudioSession.sharedInstance().setCategory(.playAndRecord, mode: .voiceChat, options: [AVAudioSession.CategoryOptions(rawValue: 0x4)])
         let id = action.callUUID
         MainActor.assumeIsolated { self.risponde(id) }
         action.fulfill()
@@ -435,10 +447,21 @@ extension ChiamataJarvis: CXProviderDelegate {
     }
 
     nonisolated func provider(_ provider: CXProvider, didActivate audioSession: AVAudioSession) {
-        MainActor.assumeIsolated { self.audioPronto() }
+        MainActor.assumeIsolated {
+            ChiamataJarvis.audioAcceso = true
+            self.audioPronto()
+        }
     }
 
-    nonisolated func provider(_ provider: CXProvider, didDeactivate audioSession: AVAudioSession) {}
+    nonisolated func provider(_ provider: CXProvider, didDeactivate audioSession: AVAudioSession) {
+        MainActor.assumeIsolated {
+            ChiamataJarvis.audioAcceso = false
+            // telefonata finita: l'audio torna quello dell'attesa (altoparlante, insieme alle altre app), non la cornetta della chiamata,
+            // così la musica che riparte e la voce di JARVIS non escono dall'auricolare
+            guard self.corrente == nil, !MicrofonoSezioni.occupato else { return }
+            try? AVAudioSession.sharedInstance().setCategory(.playAndRecord, mode: .default, options: [.mixWithOthers, .defaultToSpeaker, .allowBluetoothA2DP])
+        }
+    }
 }
 
 // MARK: Impostazioni › CHIAMATE (come il mockup MARK XVI)

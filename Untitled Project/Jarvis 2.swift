@@ -241,7 +241,7 @@ final class Jarvis: NSObject, ObservableObject {
     /// dopo la risposta.
     private var attesaDa = Date()
     private func riprendiSeDimenticata(_ lettore: LettoreMusica) {
-        guard lettore.fermataDaJarvis, fase == .attesa, inCoda.isEmpty, !richiamo.sveglio, !inBenvenuto else { return }
+        guard lettore.fermataDaJarvis, fase == .attesa, inCoda.isEmpty, !richiamo.sveglio, !inBenvenuto, !ChiamataJarvis.attiva else { return }   // 16.0 (35): riparte a telefonata finita
         let ora = Date()
         let da: Date = max(attesaDa, lettore.fermataDa ?? .distantPast)
         guard ora.timeIntervalSince(da) >= 2 else { return }
@@ -358,6 +358,8 @@ final class Jarvis: NSObject, ObservableObject {
     /// Pubblicati: la schermata (ContentView) li legge per tenere acceso il microfono fuori dall'app finché il dialogo continua.
     @Published private(set) var dialogoFuori = false
     private var chiusuraFuori: Task<Void, Never>?
+    /// 16.0 (35): tornato nell'app durante la telefonata (il rientro di sempre si fa a telefonata finita)
+    private var rientroInChiamata = false
     /// 13.9 (22): le FOTO di Occhi che partono adesso, da legare al messaggio che parte con loro.
     private var fotoOcchiDaLegare: [UUID]?
     /// 13.9 (22) (il signore, 07:09: «dall'icona mi parla mentre sono dentro Occhi, non me la manda in chat»): il prossimo messaggio
@@ -407,6 +409,8 @@ final class Jarvis: NSObject, ObservableObject {
     private var inizioUltimaFrase: Date?
     /// 12.0 (10): lavori della regia che aspettano la fine della voce di JARVIS (si apre una sezione col microfono o la fotocamera)
     private var lavoriDopoVoce: [@MainActor () -> Void] = []
+    /// 16.0 (35): le sezioni col microfono o la fotocamera chieste al telefono, aperte a telefonata finita
+    private var lavoriDopoChiamata: [@MainActor () -> Void] = []
     /// 13.1 (2) · FUORI DALL'APP (FuoriApp.swift): l'istanza viva, per il tasto Azione da bloccato (l'intent non vede la schermata).
     static weak var attivo: Jarvis?
     /// 16.0 (35): l'istanza unica. La crea la schermata all'avvio (JarvisApp); con JARVIS aperto da iOS per una chiamata (app chiusa,
@@ -1162,6 +1166,9 @@ final class Jarvis: NSObject, ObservableObject {
     /// 12.0 (10): un lavoro della regia che deve aspettare la fine della voce di JARVIS (Shazam, l'Interprete, la Sentinella non
     /// devono sentirla); se JARVIS non sta parlando né pensando, parte subito.
     private func dopoLaVoce(_ lavoro: @escaping @MainActor () -> Void) {
+        // 16.0 (35): al telefono una sezione col microfono o la fotocamera (Wiretap, Occhi, Shazam…) si prenderebbe l'audio della
+        // chiamata: si apre a telefonata finita, come l'allarme di Bea
+        if ChiamataJarvis.attiva { lavoriDopoChiamata.append(lavoro); return }
         if fase == .parlo || fase == .elaboro { lavoriDopoVoce.append(lavoro) } else { lavoro() }
     }
 
@@ -1417,11 +1424,11 @@ final class Jarvis: NSObject, ObservableObject {
     /// 9 nov: con la musica, tornato in attesa (anche da un ascolto senza frase) l'audio si restituisce:
     /// la musica abbassata dall'ascolto torna al suo volume. Un attimo dopo, così una domanda appena partita non la rialza.
     private func restituisciMusica() {
-        guard musicaSuona, fase == .attesa, !Jarvis.usaAscoltoCloud else { return }
+        guard musicaSuona, fase == .attesa, !Jarvis.usaAscoltoCloud, !ChiamataJarvis.attiva else { return }   // 16.0 (35): al telefono la musica resta ferma
         Task { @MainActor [weak self] in
             try? await Task.sleep(for: .milliseconds(1500))
             // 9 nov sera: la musica del lettore dentro JARVIS, messa in pausa per ascoltare, riparte da dove era
-            if let self, self.fase == .attesa, self.inCoda.isEmpty, LettoreMusica.condiviso.fermataDaJarvis {
+            if let self, self.fase == .attesa, self.inCoda.isEmpty, LettoreMusica.condiviso.fermataDaJarvis, !ChiamataJarvis.attiva {
                 await LettoreMusica.condiviso.riprendiDopoJarvis()
                 return
             }
@@ -1672,7 +1679,9 @@ final class Jarvis: NSObject, ObservableObject {
         // 16.0 (35) · MARK XVI: al telefono «grazie, Jarvis, a dopo» chiude («A dopo, Sir.»); ovunque «Jarvis, chiamami alle 8 per la
         // riunione», «chiamami tra un minuto», «annulla la chiamata delle 8»: le programma jarvis-app, gratis, senza cervello
         if ChiamataJarvis.attiva, ComandoChiamata.congedo(frase) { ChiamataJarvis.condivisa.saluta(); return true }
-        if let c = ComandoChiamata.capisci(frase) {
+        // «annulla la chiamata» senza l'ora mentre JARVIS aspetta un sì (una telefonata da fare, un passo del piano) è per quello: va avanti
+        let aspettaSi: Bool = Insieme.condiviso.aspettaIlSi || Regia.condivisa.aspettaIlSi || ManiJarvis.aspettaIlSi || Piano.condiviso.passoInAttesa != nil
+        if let c = ComandoChiamata.capisci(frase), !(aspettaSi && c == .annulla(ora: nil, minuti: nil)) {
             UIImpactFeedbackGenerator(style: .medium).impactOccurred()
             Task { @MainActor [weak self] in
                 let detta = await ChiamateAVoce.esegui(c) { await OfficinaApp.condivisa.chiamaApp($0, attesa: 15) }
@@ -2254,6 +2263,9 @@ final class Jarvis: NSObject, ObservableObject {
 
     /// Ha risposto: JARVIS tace, smette di ascoltare e spegne il «Jarvis» in attesa e l'orecchio. L'audio è della chiamata.
     func preparaChiamata() {
+        tacePerPolso = false                          // al telefono JARVIS parla (anche se l'ultimo sì era arrivato dal polso)
+        Congedo.condiviso.chiuso()                    // niente «Will that be all, Sir?» in arrivo (al telefono il congedo è «A dopo, Sir.»)
+        LettoreMusica.condiviso.fermaPerJarvis()      // la musica di JARVIS si ferma per la telefonata e riparte dopo (riprendiSeDimenticata)
         interrompi()
         if fase == .ascolto { fermaAscolto(invia: false) }
         avvioRichiamo?.cancel()
@@ -2286,10 +2298,41 @@ final class Jarvis: NSObject, ObservableObject {
     func fineChiamata() {
         interrompi()
         if fase == .ascolto { fermaAscolto(invia: false) }
+        Congedo.condiviso.chiuso()                    // un congedo armato durante la telefonata non parte dopo (a voce, dall'altoparlante)
         orecchio.ferma()
+        richiamo.seguitoFinoA = .distantPast
+        let davanti = UIApplication.shared.applicationState == .active
+        if !davanti {
+            // dietro (risposta dalla schermata bloccata): il microfono resta spento, come a fine dialogo fuori dall'app (la schermata,
+            // avvisata da `dialogoFuori`, toglie il permesso al «Jarvis» in attesa); tornando in JARVIS riparte come sempre
+            rientroInChiamata = false
+            chiusuraFuori?.cancel()
+            dialogoFuori = false
+            richiamo.ferma()
+            IsolaJarvis.fineVoce()
+        }
+        // quando CallKit ha lasciato l'audio (al massimo 2 s): le sezioni chieste al telefono; davanti il «Jarvis» in attesa riparte e,
+        // se era rientrato nell'app durante la telefonata, adesso il rientro di sempre (iniziativa, microfono chiuso fuori, isola)
+        let lavori = lavoriDopoChiamata
+        lavoriDopoChiamata.removeAll()
         Task { @MainActor [weak self] in
-            try? await Task.sleep(for: .milliseconds(700))
-            self?.aggiornaRichiamo()
+            var giri = 0
+            while ChiamataJarvis.audioAcceso, giri < 40 { try? await Task.sleep(for: .milliseconds(50)); giri += 1 }
+            try? await Task.sleep(for: .milliseconds(150))
+            guard let self, !ChiamataJarvis.attiva else { return }
+            for lavoro in lavori { lavoro() }
+            guard davanti, UIApplication.shared.applicationState == .active else { return }
+            if self.rientroInChiamata {
+                // il rientro di `tornaDavanti`, senza la ripresa del discorso né le abitudini: ha appena salutato al telefono
+                self.rientroInChiamata = false
+                self.tacePerPolso = false
+                AperturaFuori.riprendi()                    // WhatsApp, Mappe, il messaggio chiesto al telefono
+                SiPolso.condiviso.controlla()
+                IsolaJarvis.fineVoce()
+                if self.micChiusoFuori { self.micChiusoFuori = false }
+                Iniziativa.condivisa.avvia()
+            }
+            self.aggiornaRichiamo()
         }
     }
 
@@ -2299,7 +2342,7 @@ final class Jarvis: NSObject, ObservableObject {
         // briefing, la lettura parte a sequenza finita (al massimo 8 s): prima andava sopra la musica e, col «Jarvis» spento, la fine
         // dell'avvio le spegneva l'audio a metà frase. Vale per gli avvisi, la domanda del diario della sera e il Tocco d'aiuto di Bea
         // (la sua schermata d'allarme si apre subito: aspetta solo la voce)
-        guard avvioInCorso else { leggiAdesso(testo); return }
+        guard avvioInCorso, !ChiamataJarvis.attiva else { leggiAdesso(testo); return }   // 16.0 (35): al telefono subito
         Suoni.sfumaAvvio()                  // 12.0 (14): la voce dell'avvio (JARVIS II) sfuma a icone finite, poi la lettura
         Task { @MainActor [weak self] in
             // 13 nov: la richiesta vale dal primo istante (`Suoni.apriAvvio`): l'avvio finisce a icone e chat finite (~4,5 s).
@@ -2516,7 +2559,7 @@ final class Jarvis: NSObject, ObservableObject {
     private func armaPonte(id: UUID, testo: String) {
         compitoPonte?.cancel()
         inizioTurno = Date()
-        guard !Impostazioni.muto, !tacePerPolso, testo.count > 6 else { return }      // «pausa», «avanti»: rispondono già in un lampo
+        guard !Impostazioni.muto || ChiamataJarvis.attiva, !tacePerPolso, testo.count > 6 else { return }      // «pausa», «avanti»: rispondono già in un lampo (16.0 (35): al telefono parla anche in Silenzioso)
         let finestra = max(0, richiamo.liberoFinoA.timeIntervalSinceNow)
         compitoPonte = Task { @MainActor [weak self] in
             // niente «mh» o mezze parole (suonano come un balbettio): solo frasi intere, e solo se serve davvero
@@ -2525,7 +2568,8 @@ final class Jarvis: NSObject, ObservableObject {
             // sopra. A sequenza finita la risposta, se è arrivata, parte subito; la frase d'attesa solo se dopo un secondo non c'è ancora
             var dopoAvvio = false
             if self?.avvioInCorso == true { Suoni.sfumaAvvio() }   // 12.0 (14): la voce dell'avvio sfuma, la risposta non aspetta 16 s
-            while !Task.isCancelled, self?.avvioInCorso == true { dopoAvvio = true; try? await Task.sleep(for: .milliseconds(100)) }
+            // 16.0 (35): al telefono non si aspetta l'avvio (con JARVIS aperto da iOS per la chiamata l'avvio non c'è: resterebbe 20 s)
+            while !Task.isCancelled, self?.avvioInCorso == true, !ChiamataJarvis.attiva { dopoAvvio = true; try? await Task.sleep(for: .milliseconds(100)) }
             if dopoAvvio { try? await Task.sleep(for: .seconds(1)) }
             // il signore sta parlando proprio adesso (l'ascolto lo sente, anche se non è per me): non gli parlo sopra
             var giri = 0
@@ -2838,7 +2882,7 @@ final class Jarvis: NSObject, ObservableObject {
                 case 1: stato = "Connessione persa, riprovo…"
                 case 2:
                     stato = "La linea fa i capricci, insisto…"
-                    if !avvioInCorso {                // 13 nov: non sopra la sequenza d'avvio (app appena aperta): lì basta la scritta
+                    if !avvioInCorso || ChiamataJarvis.attiva {   // 13 nov: non sopra la sequenza d'avvio (app appena aperta): lì basta la scritta (16.0 (35): al telefono sì)
                         accodaVoce("Un attimo, Sir: la linea fa i capricci. Insisto.")
                         accodaVoce("", forza: true)
                     }
@@ -2852,7 +2896,7 @@ final class Jarvis: NSObject, ObservableObject {
     /// 13 nov: aspetta che finisca la sequenza d'avvio (interrompibile come il resto del turno). La voce sfuma a icone finite, quindi
     /// l'attesa è di pochi secondi; il tetto (20 s) è oltre la voce intera: la risposta non parte mai sopra la voce dell'avvio.
     private func attendiFineAvvio(id: UUID) async throws {
-        guard avvioInCorso else { return }
+        guard avvioInCorso, !ChiamataJarvis.attiva else { return }   // 16.0 (35): al telefono la risposta non aspetta l'avvio (vedi armaPonte)
         Suoni.sfumaAvvio()                  // 12.0 (14): la voce dell'avvio sfuma a icone finite
         let inizio = Date()
         while avvioInCorso, Date().timeIntervalSince(inizio) < 20 { try await Task.sleep(for: .milliseconds(30)) }
@@ -3190,7 +3234,9 @@ final class Jarvis: NSObject, ObservableObject {
     /// `di`: la risposta a cui appartiene il testo (per sapere cosa il signore ha sentito davvero se la interrompe).
     private func accodaVoce(_ pezzo: String, forza: Bool = false, di risposta: UUID? = nil) {
         bufferVoce += pezzo
-        guard !Impostazioni.muto, !tacePerPolso else { bufferVoce = ""; return }   // 13.1 (2): il sì dal polso, telefono in tasca
+        // 13.1 (2): il sì dal polso, telefono in tasca. 16.0 (35): al telefono JARVIS parla anche in Silenzioso (solo testo): ha risposto
+        // lui, e la voce è in cornetta
+        guard !Impostazioni.muto || ChiamataJarvis.attiva, !tacePerPolso else { bufferVoce = ""; return }
         if forza {
             let resto = bufferVoce.trimmingCharacters(in: .whitespacesAndNewlines)
             bufferVoce = ""
@@ -3616,7 +3662,7 @@ final class Jarvis: NSObject, ObservableObject {
     /// Nil: il solito (5 secondi sull'iPhone, 7 sul Mac, dove la frase si registra e si trascrive in cloud).
     private func avviaAscolto(bip: Bool = false, tentativo: Int = 0, dalNome: Bool = false, silenzio: Double? = nil) async {
         avviso = nil
-        guard fase == .attesa, !micSpento else { return }      // microfono spento a mano: nessun ascolto finché non ritocca
+        guard fase == .attesa, !micSpento || ChiamataJarvis.attiva else { return }   // microfono spento a mano: nessun ascolto finché non ritocca (16.0 (35): al telefono risponde e parla)
         guard !WiretapAperto.inRegistrazione else { return }          // 13.9 (3): il microfono è del Wiretap che registra (anche il seguito, il diario…)
         guard await Jarvis.chiediPermessi() else {
             avviso = "Servono microfono e riconoscimento vocale: li attivi in Impostazioni › Jarvis."
@@ -3688,7 +3734,7 @@ final class Jarvis: NSObject, ObservableObject {
             armaSilenzio(secondi: silenzio ?? 5)   // tempo per iniziare a parlare
             // 9 nov sera: con la musica (anche abbassata) il riconoscimento sente le parole della canzone e il silenzio non arriva
             // mai: la musica restava bassa a lungo. Con la musica l'ascolto dura al massimo 10 secondi, poi manda quello che ha.
-            if musicaSuona {
+            if musicaSuona, !ChiamataJarvis.attiva {   // 16.0 (35): al telefono la musica è in pausa: l'ascolto è quello di sempre
                 Task { @MainActor [weak self] in
                     try? await Task.sleep(for: .seconds(10))
                     guard let self, self.turnoAscolto == mio, self.fase == .ascolto else { return }
@@ -4186,7 +4232,7 @@ final class Jarvis: NSObject, ObservableObject {
     func tornaDavanti() {
         chiusuraFuori?.cancel()
         dialogoFuori = false
-        if ChiamataJarvis.attiva { return }   // 16.0 (35): davanti durante la telefonata: niente ripresa né iniziativa, si parla al telefono
+        if ChiamataJarvis.attiva { rientroInChiamata = true; return }   // 16.0 (35): davanti durante la telefonata: si parla al telefono; il resto a telefonata finita (fineChiamata)
         tacePerPolso = false                            // 13.1 (2): di nuovo in mano, JARVIS parla
         AperturaFuori.riprendi()                        // 13.1 (2): WhatsApp, Mappe, il messaggio rimasto allo sblocco
         SiPolso.condiviso.controlla()                   // 13.1 (2): il telefono è in mano: l'orologio non bussa più

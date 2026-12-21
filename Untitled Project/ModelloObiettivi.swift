@@ -205,14 +205,24 @@ nonisolated enum TestiObiettivi {
     static let passi = ["CERCO", "LEGGO", "CONFRONTO", "SCELGO"]
     static let giro = 0.05                       // un giro: 4 ricerche e il modello veloce (GIRO_OBI di jarvis-app)
 
-    /// Gli euro all'italiana: «2.904 €», «287,5 €».
+    /// Gli euro all'italiana: «2.904 €», «287,5 €». 16.0 (35) (debug, fluidità): il formato creato una volta sola (gli ologrammi
+    /// FILTRO e RADAR scrivono la regola a ogni fotogramma), come `dollariApp`.
     static func euro(_ v: Double) -> String {
+        (formatoEuro.string(from: NSNumber(value: v)) ?? String(format: "%.0f", v)) + " €"
+    }
+    private static let formatoEuro: NumberFormatter = {
         let f = NumberFormatter()
         f.locale = Locale(identifier: "it_IT")
         f.numberStyle = .decimal
         f.maximumFractionDigits = 2
-        return (f.string(from: NSNumber(value: v)) ?? String(format: "%.0f", v)) + " €"
-    }
+        return f
+    }()
+    /// Il calendario di Roma (una volta sola: GIRI lo usa a ogni fotogramma per ogni giro).
+    private static let calendarioRoma: Calendar = {
+        var cal = Calendar(identifier: .gregorian)
+        cal.timeZone = TimeZone(identifier: "Europe/Rome") ?? .current
+        return cal
+    }()
 
     /// «a», «a e b», «a, b e c».
     static func elenco(_ v: [String]) -> String {
@@ -222,8 +232,7 @@ nonisolated enum TestiObiettivi {
 
     /// «oggi 9:00», «ieri 9:00», «domani 9:00», «lun 14 dic 9:00» (l'ora di Roma), come giornoDi + oraDi del mockup.
     static func quando(_ d: Date, _ ora: Date = Date()) -> String {
-        var cal = Calendar(identifier: .gregorian)
-        cal.timeZone = TimeZone(identifier: "Europe/Rome") ?? .current
+        let cal = calendarioRoma
         let c = cal.dateComponents([.day, .month, .weekday, .hour, .minute], from: d)
         let orario = "\(c.hour ?? 0):" + String(format: "%02d", c.minute ?? 0)
         if cal.isDate(d, inSameDayAs: ora) { return "oggi \(orario)" }

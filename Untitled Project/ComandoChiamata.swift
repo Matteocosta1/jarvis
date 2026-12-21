@@ -88,7 +88,10 @@ nonisolated enum ComandoChiamata {
         var cal = Calendar(identifier: .gregorian)
         cal.timeZone = fuso
         // «annulla la chiamata delle 8», «cancella le chiamate», «non chiamarmi alle 8»
-        let nega = t.first == "non" && t.contains(where: { verbi.contains($0) || verbiConMi.contains($0) || $0 == "chiamare" || $0 == "telefonare" })
+        // «non chiamarmi», «non mi chiamare» (lui): «non chiamare» da solo no (può essere la telefonata a qualcun altro)
+        let suMe = t.contains(where: { verbi.contains($0) })
+            || zip(t, t.dropFirst()).contains(where: { $0.0 == "mi" && (verbiConMi.contains($0.1) || $0.1 == "chiamare" || $0.1 == "telefonare") })
+        let nega = t.first == "non" && suMe
         if nega || (t.contains(where: { toglie.contains($0) }) && t.contains(where: { $0 == "chiamata" || $0 == "chiamate" })) {
             for (k, p) in t.enumerated() where ["delle", "dell", "alle", "all", "le"].contains(p) {
                 if let o = ora(t, da: k + 1) { return .annulla(ora: o.ora, minuti: o.minuti) }
@@ -100,8 +103,14 @@ nonisolated enum ComandoChiamata {
             return .annulla(ora: nil, minuti: nil)
         }
         // il verbo: «chiamami», «telefonami», «mi chiami…»
-        let verbo = t.indices.contains(where: { verbi.contains(t[$0]) || (t[$0] == "mi" && $0 + 1 < t.count && verbiConMi.contains(t[$0 + 1])) })
-        guard verbo else { return nil }
+        guard let v = t.indices.first(where: { verbi.contains(t[$0]) || (t[$0] == "mi" && $0 + 1 < t.count && verbiConMi.contains(t[$0 + 1])) })
+        else { return nil }
+        // dopo il verbo l'ora, il giorno o il motivo: «chiamami un taxi alle 8», «chiamami Bea» non sono per lui
+        let dopo = t[v] == "mi" ? v + 2 : v + 1
+        let ammessi: Set<String> = ["tra", "fra", "alle", "all", "le", "a", "ad", "verso", "per", "domani", "dopodomani", "domattina", "stasera", "oggi",
+                                    "stamattina", "stanotte", "pure", "piu", "jarvis", "giarvis", "jervis", "sir", "poi", "ancora", "esattamente",
+                                    "circa", "intorno", "mezzogiorno", "mezzanotte"]
+        guard dopo >= t.count || ammessi.contains(t[dopo]) else { return nil }
         let motivo = ComandoChiamata.motivo(frase)
         for (k, p) in t.enumerated() where p == "tra" || p == "fra" {
             if let n = traQuanto(t, da: k + 1), n <= 7 * 24 * 60 {
@@ -194,9 +203,13 @@ nonisolated enum ComandoChiamata {
                                    "metti", "giu", "buona", "buon", "giornata", "serata", "notte", "buonanotte", "sir", "allora", "si", "d", "accordo",
                                    "daccordo", "arrivederci", "jarvis", "giarvis", "jervis", "posto", "a posto", "apposto", "sono", "ho", "capito", "fatto"]
         guard t.allSatisfy({ saluto.contains($0) }) else { return false }
-        let chiave: Set<String> = ["grazie", "ciao", "dopo", "basta", "niente", "riattacca", "giu", "giornata", "serata", "buonanotte", "sentiamo", "tardi",
-                                   "arrivederci", "chiudi"]
+        let chiave: Set<String> = ["grazie", "ciao", "dopo", "basta", "niente", "riattacca", "buonanotte", "sentiamo", "tardi", "arrivederci"]
         if t.contains(where: { chiave.contains($0) }) { return true }
+        // «metti giù» (non «più giù»), «buona serata» (non «serata»), «chiudi» (non «chiudi tutto»: sono le sezioni)
+        for (a, b) in zip(t, t.dropFirst()) where (a == "metti" && b == "giu") || (["buona", "buon"].contains(a) && ["giornata", "serata", "notte"].contains(b)) {
+            return true
+        }
+        if t.contains("chiudi"), !t.contains("tutto") { return true }
         let tutto = t.firstIndex(of: "tutto")
         return tutto.map { $0 > 0 && t[$0 - 1] == "e" } ?? false      // «è tutto», non «tutto bene»
     }

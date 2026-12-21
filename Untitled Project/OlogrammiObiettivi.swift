@@ -320,10 +320,17 @@ final class ProveObiettivi {
 /// I dollari come il mockup (toLocaleString «it-IT», due decimali): «0,05 $», «1,50 $». Anche sul polso (dollariApp sta solo
 /// sull'iPhone).
 func dollariObi(_ v: Double) -> String {
-    let f = NumberFormatter()
-    f.locale = Locale(identifier: "it_IT")
-    f.numberStyle = .decimal
-    f.minimumFractionDigits = 2
-    f.maximumFractionDigits = 3
-    return (f.string(from: NSNumber(value: v)) ?? String(format: "%.2f", v)) + " $"
+    (FormatoDollariObi.f.string(from: NSNumber(value: v)) ?? String(format: "%.2f", v)) + " $"
+}
+
+/// 16.0 (35) (debug, fluidità): il formato creato una volta sola (GIRI scrive la spesa al mese a ogni fotogramma), come `dollariApp`.
+private enum FormatoDollariObi {
+    static let f: NumberFormatter = {
+        let f = NumberFormatter()
+        f.locale = Locale(identifier: "it_IT")
+        f.numberStyle = .decimal
+        f.minimumFractionDigits = 2
+        f.maximumFractionDigits = 3
+        return f
+    }()
 }

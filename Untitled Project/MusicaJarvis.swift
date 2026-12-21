@@ -229,6 +229,14 @@ final class LettoreMusica: ObservableObject {
     /// 12.0 (11): la coda c'è (appena messa o di prima): si prepara e parte. Se Apple Music rifiuta, il motivo resta in `errore`
     /// (JARVIS lo dice: niente più consigli sbagliati come «lo avvii lei dalla Libreria»).
     private func avvia() async {
+        // 16.0 (35): durante la telefonata di JARVIS la musica non parte sopra la chiamata: la coda resta pronta e parte a telefonata
+        // finita, come dopo la pausa per «Jarvis» (Jarvis.riprendiSeDimenticata)
+        if ChiamataJarvis.attiva {
+            fermataDaJarvis = true
+            fermataDa = Date()
+            aggiorna()
+            return
+        }
         LettoreMusica.preparaAudio()
         do {
             if !lettore.isPreparedToPlay { try await lettore.prepareToPlay() }

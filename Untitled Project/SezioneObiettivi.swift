@@ -991,7 +991,7 @@ struct PaginaObiettivo: View {
             testoFoglio = o.fraseJarvis                   // «c'è qualcosa di buono?»: dall'elenco, gratis
         }
         try? await Task.sleep(for: .milliseconds(3600))
-        if foglio == "voce", !sente { chiudiFoglio() }
+        if foglio == "voce", !sente, !lavora { chiudiFoglio() }      // intanto non è ripartita un'altra frase di VOCE
     }
 
     /// «Apri» di una voce trovata: la pagina nel Browser di JARVIS (come «cerca su Google» dalla tab: vivo dietro la apre subito,
