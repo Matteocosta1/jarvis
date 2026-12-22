@@ -4982,10 +4982,23 @@ Solo in locale, **non ancora compilato** (si aspetta il via del signore per l'un
   rullo Celle, ghiera di celle che con la voce fa da equalizzatore), VETRO (fili di luce, rullo Filo), VISORE (icone che scompaiono, rullo
   Nastro, ghiera delle 24 ore con gli impegni). Precedenze uguali in tutte: rullo aperto = tab alta giù di 35 punti e ruota a riposo; ruota
   in mano o settore aperto = le due tab si ripiegano nel filo e tornano da sole.
-- **Idea del signore delle 04:22, in prova: I CINQUE SETTORI.** Cinque cerchi più grandi (50 punti) al posto delle 27 icone; due dita che si
-  aprono (o un tocco) aprono il settore seguendo le dita, sotto il 38 % torna chiuso; si chiude pizzicando, toccando fuori o da solo dopo
-  6 s. Un dito che gira sull'anello resta la ruota con tutte le 27. Tre modi: BOLLA (lente che si gonfia vicino al cerchio), CAPSULA (il
-  cerchio si allunga lungo l'anello, il reattore resta libero), NUCLEO (il settore si apre al centro, al posto del reattore, coi nomi
-  sotto le icone). Aspetta il disegno del signore.
-- **Da scegliere:** interfaccia (o i pezzi da mescolare), settori sì o no e quale. Poi l'app (iPhone e, dove si può, orologio). I 120 Hz si
-  misurano sul telefono (jarvis_fotogrammi), non sul mockup.
+- **I CINQUE CERCHI** (idea del signore delle 04:22; la prima versione con cerchi da 50 punti, Bolla/Capsula/Nucleo, bocciata alle 04:49: «devono essere
+  più grandi… come quelli quando caricano all'avvio… 5 icone nuove… ne posso pinzare anche più di una»; tenuta la logica di Bolla). Ora sono
+  l'anello di `AvvioOlografico` (raggio 58, 60 tacche, arco da ore 12): BIOMETRICS (elica), OPERATIONS (piani), PERCEPTION (diaframma), ENGINEERING
+  (circuito), INTELLIGENCE (triangolazione), icone disegnate e vive. Aprendosi l'arco fa il giro e accende le icone una alla volta. Raggi aperti
+  92 · 84 · 74 · 66 · 59 con 1…5 cerchi aperti; quelli chiusi 44 · 38 · 34 · 32. Si spingono come bolle: casa, distanza 17 punti, bordi, nucleo libero.
+  Quattro vesti, una per interfaccia: Avvio (Vetro), Arco (Armatura), Celle (Nido), Mirino (Visore).
+- **Un gesto, un significato:** due dita sul cerchio = apre o chiude (anche più cerchi insieme) · un tocco = lo stesso · un dito che gira sull'anello
+  = la ruota · tocco sul nucleo = parla · tocco nel vuoto = chiude tutti · giù dal nucleo = PROTOCOLLI.
+- **La ruota coi cinque cerchi:** l'angolo del dito dice direttamente cerchio e icona (72° a cerchio), il cerchio sotto il dito si apre e l'ologramma col
+  nome sta al centro; esagoni, numeri, scatti e i 3 s restano quelli di oggi; niente inerzia.
+- **LA REGIA (04:52, «lavorare molto bene sull'interazione»):** un posto solo decide. Ordine: 1 chat · 2 ruota e cerchi aperti · 3 rullo · 4 tab · 5 riposo.
+  Tab alta aperta = i cerchi scorrono lungo l'anello e le fanno posto; ruota o cerchio aperto = le tab si ripiegano nel filo; rullo = la tab scende di 35.
+- **CHAT APERTA** (04:50, «si crea un casino»; difetto anche dell'app di oggi): titolo e 8 icone non si spostano (oggi in `ContentView 2.swift` il reattore
+  piccolo entra fra titolo e icone e `margineMini` le stringe). Il reattore, 44 punti, si posa sotto il titolo, sul punto di luce della chat; la fase gli
+  sta accanto; a destra resta la fascia per il rullo o il filo della tab. I cerchi volano dentro il reattore. Una tab chiamata mentre si scrive fa
+  scendere la chat (146 punti la alta, 165 la bassa), non la copre.
+- **Chat e barra per scrivere: quelle di oggi in tutte le interfacce** (04:50). Le interfacce si studiano con calma col signore.
+- Prove sul mockup: quattro dita insieme, ruota, tendina, e 320 gesti a caso uno sull'altro nelle quattro interfacce: nessuna sovrapposizione, nessun errore.
+- **Da scegliere:** interfaccia (o i pezzi da mescolare) e cerchi sì o no. Poi l'app (iPhone e, dove si può, orologio). I 120 Hz si misurano sul telefono
+  (jarvis_fotogrammi), non sul mockup. Nell'app gli anelli vanno fatti a strati fermi che ruotano, non ridisegnati a ogni fotogramma.
