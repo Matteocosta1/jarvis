@@ -5042,3 +5042,17 @@ Sul mockup «JARVIS Prove» (versione 1797951823-be33). Scartate: Incastro, Fasc
 - **Trovato:** aprendo la chat con le icone fuori, i nomi dei gruppi restavano disegnati sopra le frasi. Corretto in Prove; in Mark XVI c'è ancora (non toccato, assetto tenuto).
 - **Prove:** 16 combinazioni di colore e accensione, asse del pizzico, tab, 62 gesti a caso: 0 errori. **Non provato:** 120 Hz e pizzico sull'iPhone.
 - **Da scegliere col signore:** colore, accensione, segni.
+
+## 22 dic 2026, 17:56–18:20 · MARK XVI, grafica: vetro misto, schegge come le app, freccia in vetro (niente ancora nell'app)
+- **17:56, il signore sulle proposte:** colore «una versione di scuro però con mezzo»; SCIA, TACCHE e PROIEZIONE scartate, «solo una transizione olografica semplice»; SCHEGGE piace ma
+  «uguale a quando lanciamo le app nel reattore in back»; avvio senza la luce che gira sulla ghiera e con la tab bassa; la freccia della chat in vetro, del colore di tutto il resto.
+- **«JARVIS Prove» aggiornata:** colore MISTO (tinta di MEZZO nel vetro di SCURO); accensioni SEMPLICE (una riga sottile forma l'icona, dall'alto in basso) e SCHEGGE (i conti di
+  ORIGINE · AGGANCIO II: laser dal basso, scintille con la scia a vortice nel nucleo, colpo del reattore; all'uscita al contrario; in avvio ogni icona si posa sul suo suono);
+  fotocamera, campo e freccia nello stesso vetro. Tinta misurata su 14 pezzi in MISTO: fra 182 e 188 gradi.
+- **Difetti del mockup trovati e corretti:** (1) la tab alta, ripiegata nel filo, si riapriva da sola sotto il rullo quando il cerchio si chiudeva: ora col rullo aperto resta
+  piegata e il filo si spegne; (2) mentre si apriva si vedeva la cornice vuota; (3) i 10 secondi correvano anche mentre era nel filo: tornava e spariva subito; (4) la tab
+  dell'avvio non partiva quasi mai (l'orologio dell'audio comincia un attimo sotto lo zero); (5) riavviando coi cerchi aperti i vetri restavano tutti lì vuoti; (6) «-7%» nel primo
+  fotogramma del caricamento della chat. Da portare così nell'app; (6) c'è anche in `CaricamentoChat` (ChatAnimata.swift): basta un `max(0, …)`.
+- **«JARVIS Mark XVI» non toccata** (ha ancora SCIA e questi difetti).
+- **Prove:** pizzico, tab, cerchi, colori e accensioni, 68 gesti a caso, due avvii di fila: 0 errori. **Non provato:** 120 Hz e pizzico sull'iPhone, Safari.
+- **Da scegliere col signore:** SEMPLICE o SCHEGGE; conferma di MISTO.
