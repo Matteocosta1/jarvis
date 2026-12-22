@@ -5020,3 +5020,15 @@ Sul mockup «JARVIS Prove» (versione 1797951823-be33). Scartate: Incastro, Fasc
 - **Prove sul mockup:** 23 controlli con le dita vere (multi-tocco), tutti i tasti su telefono e computer, 330 gesti a caso: nessun errore; le sole
   sovrapposizioni sono di 3 punti sui bordi sfumati mentre due cerchi si muovono. Disegno 3 ms a fotogramma. **Non provato:** i 120 Hz e il pizzico sull'iPhone.
 - **Da scegliere col signore:** quale rullo, dove sta il tasto VISTA, e se con la chat aperta le tab si ripiegano nel filo (oggi nell'app restano aperte).
+
+## 22 dic 2026, 16:11–17:08 · MARK XVI, grafica: approvata l'interfaccia, corrette nascita e ritorno delle icone (niente ancora nell'app)
+- **16:11** l'interfaccia è approvata («eccellente… debug e produciamola, Mark 16»). **16:15** la voce resta quella di oggi, ascolto e parlato. **16:16** rullo: **Intreccio**.
+  **16:20** vetro dei cerchi: **Fine**. **16:20** mockup intero con le tab vere: «JARVIS Mark XVI» (le due tab della 15.0 col trascinamento, le sezioni vere, l'avvio).
+- **16:54–16:58, provando il mockup:** l'avvio delle icone (tutte insieme, grosse, col lampo) no; «vorrei che si creassero da qualche parte»; «deve avere una logica al
+  rientro»; verde del reattore e celeste delle icone troppo diversi; nell'avvio mancava la tab; la ruota dentro un cerchio deve tornare a posto da sola; col pizzico,
+  aperto su un cerchio lo ingrandisce, chiuso rimette le icone attorno alla corona.
+- **Rifatto così (da confermare):** una luce corre sulla ghiera e dove passa sboccia un'icona (punto, vetro, disegno), all'avvio a tempo con la musica; al rientro ripassa
+  al contrario e se le riporta. Le icone **non spariscono più da sole**: un asse solo per le dita, reattore solo ‹ icone ‹ cerchi ‹ cerchio aperto. Col reattore solo, un dito
+  sull'anello le chiama e dopo 2,6 s rientrano. Ruota interna: 3 s senza toccarla e torna al suo posto, al centro torna il gruppo. Tab bassa nell'avvio come l'app
+  (11,66 s le carte, 14,44 PRONTE, 15,08 rientra). Colore da scegliere: INSIEME (reattore celeste), VERDE (icone verdi), OGGI.
+- `FisicaCerchi.swift` (il conto dei cerchi, 37 prove verdi) va ancora aggiornato al nuovo asse e al ritorno della ruota interna.
