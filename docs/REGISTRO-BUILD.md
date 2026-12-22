@@ -4947,3 +4947,7 @@ sessione di Claude (Ubuntu in `/opt/sw`, `swiftlang` 6.1.3), quindi le prove a v
 - **Riletta con le skill nuove** (callkit, swiftui-performance, swift-concurrency), senza cambiare niente: la telefonata è in regola con la lista
   della skill (`completion()` di PushKit non toccata, per scelta del signore). Proposte in attesa del suo sì: «mi puoi chiamare…», «fammi una
   chiamata alle 9»; le miniature delle foto pronte sopra il campo, decodificate da capo a ogni lettera scritta.
+- **Modelli 5.6, deciso dal signore (22 dic, 01:58):** si provano sul campo appena torna il credito (il 30 dic, o prima se ricarica), senza la prova
+  a parte da 3,60 $. Un pezzo alla volta: primo giorno Sonnet (segreto `MODELLO_RISERVA` = `claude-sonnet-5-6,claude-sonnet-5-5`, il 5.5 resta
+  di scorta), secondo giorno Opus (`MODELLO` = `claude-opus-5-6`). Niente build né pubblicazione del cervello. Confronto con `ms_prima_parola` in
+  jarvis_consumi (30 giorni: Sonnet 5.5 mediana 1,06 s, p90 2,1 s; Opus 5.5 4,0 s e 8,9 s), costo e tono. Indietro: i valori di prima.
