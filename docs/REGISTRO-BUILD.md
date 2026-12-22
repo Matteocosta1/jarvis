@@ -5032,3 +5032,13 @@ Sul mockup «JARVIS Prove» (versione 1797951823-be33). Scartate: Incastro, Fasc
   sull'anello le chiama e dopo 2,6 s rientrano. Ruota interna: 3 s senza toccarla e torna al suo posto, al centro torna il gruppo. Tab bassa nell'avvio come l'app
   (11,66 s le carte, 14,44 PRONTE, 15,08 rientra). Colore da scegliere: INSIEME (reattore celeste), VERDE (icone verdi), OGGI.
 - `FisicaCerchi.swift` (il conto dei cerchi, 37 prove verdi) va ancora aggiornato al nuovo asse e al ritorno della ruota interna.
+
+## 22 dic 2026, 17:19–17:40 · MARK XVI, grafica: colori, accensioni e segni da scegliere (niente ancora nell'app)
+- **17:19** «JARVIS Mark XVI» resta com'è (assetto tenuto, versione 1797955709-29d8). Il signore chiede: altre 3 accensioni oltre a quella di adesso; colori omogenei fra
+  reattore, ghiera, icone e vetro scuro delle tab, due proposte più una via di mezzo; segni dei cinque cerchi con meno righe, come gli ologrammi dell'avvio; testo della chat più piccolo.
+- **«JARVIS Prove»** (versione 1797957510-8f52), telefono intero con quattro file di tasti: COLORE (ORA; SCURO = tutto nel vetro scuro delle tab; LUCE = stesso vetro, la luce
+  viene solo dal reattore; MEZZO = a metà fra celeste e verde, vetro a metà), ACCENSIONE (SCIA = quella di adesso; TACCHE; PROIEZIONE; SCHEGGE), CERCHI (OLOGRAMMI; PRIMA), PROVA. Chat 14 punti invece di 16,
+  intestazioni 9 invece di 10. Con la voce il reattore resta quello di oggi in tutti e quattro i colori.
+- **Trovato:** aprendo la chat con le icone fuori, i nomi dei gruppi restavano disegnati sopra le frasi. Corretto in Prove; in Mark XVI c'è ancora (non toccato, assetto tenuto).
+- **Prove:** 16 combinazioni di colore e accensione, asse del pizzico, tab, 62 gesti a caso: 0 errori. **Non provato:** 120 Hz e pizzico sull'iPhone.
+- **Da scegliere col signore:** colore, accensione, segni.
