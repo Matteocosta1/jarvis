@@ -4942,3 +4942,8 @@ sessione di Claude (Ubuntu in `/opt/sw`, `swiftlang` 6.1.3), quindi le prove a v
   server (0 falliti in 7 giorni), 1.187 richieste interne in 2 giorni tutte 200; l'unico errore del cervello è il credito finito.
 - **Prove:** dialogo tutte; voce da 256 a 317 (i comandi generali e il sì ora sono nel controllo: `estrai.py` prende anche ComandoVocale e
   ComandoDedicato).
+- **Controllo di compilazione:** run 50930577819, commit c2aed1b, **verde**, zero avvisi, 15 minuti, gratis (repository pubblico). Compila anche
+  il terzo debug (70e94c9), che non era mai partito. Pronta per Pull + Archive + TestFlight.
+- **Riletta con le skill nuove** (callkit, swiftui-performance, swift-concurrency), senza cambiare niente: la telefonata è in regola con la lista
+  della skill (`completion()` di PushKit non toccata, per scelta del signore). Proposte in attesa del suo sì: «mi puoi chiamare…», «fammi una
+  chiamata alle 9»; le miniature delle foto pronte sopra il campo, decodificate da capo a ogni lettera scritta.
