@@ -4968,4 +4968,11 @@ Solo in locale, **non ancora compilato** (si aspetta il via del signore per l'un
 - **Rullo e tab alta** (il signore, 03:48: «quella lì che scende mi piace, perché dà dinamicità… segniamocela»): col rullo dei nomi aperto
   (icone in alto ingrandite) la tab alta (FILO) scende di 35 punti in 0,2 s e risale da sola quando le icone tornano piccole; se nasce
   mentre il rullo gira, nasce già più in basso. Nell'app: `StratoFilo`, `alto = filo.sottoIcone + 6`, più 35 con `dock.x != nil`.
-- **Da scegliere:** lo stile del rullo (Ora, Lastre, Tab, Cristallo, Luce), lo sfondo, la trama della ruota, il legame fra icone e ruota.
+- **Preferenze del signore (03:51), ancora da confermare:** sfondo **Fine** (il più bello: «un'evoluzione di quello di oggi»), poi Diagonale;
+  Tunnel resta ma semplificato (3 piani, niente raggi); Carta no. Ruota **Esagoni**, Puntini di riserva. Rullo: come Tab, ma col vetro
+  vero delle due tab, mescolato con Lastre.
+- **In prova su «JARVIS Prove»** (artifact afaa55d6…): il mockup ora è identico all'app (icone ricalcate dalla registrazione del 22 dic,
+  reattore riscritto da ReattoreHUD/Sintesi/AnelliHUD, margini e colori misurati sulla registrazione). ICONE: Vetro, Incastro, Nano,
+  Alveare, Fasce, Raggio. RIPOSO: Ferme, Rientrano (icone senza cerchio, reattore ×1,07), Scompaiono (reattore ×1,18, il primo tocco le
+  fa uscire). RULLO: Filo, Schede, Gemella, Doppia, col vetro di StileOlo SCURO (fondo 50 %, luce .12/.03/.07, bordo .45, bagliore .16).
+- **Da scegliere:** rullo, icone, riposo, conferma di sfondo e ruota. Poi l'app (iPhone e, dove si può, orologio).
