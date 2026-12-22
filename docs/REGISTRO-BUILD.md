@@ -4963,3 +4963,9 @@ Solo in locale, **non ancora compilato** (si aspetta il via del signore per l'un
 - **Mockup (proposte, sceglie il signore):** SFONDO (ORBITE, CIRCUITO, RILIEVO) al posto dei quadretti; NOMI delle icone in alto (FASCIO, LINEA, RULLO);
   la ruota com'è nell'app (ACCENSIONE) coi nomi dentro il cerchio: nome 12,5 pt (era 14), spaziatura 4,5 (5,5), centro 145 (154), gruppo 8 pt a 163 (175),
   staffe calcolate sulla corda del cerchio (raggio libero 88 su iPhone, 66 al polso), centrato senza lo spazio in coda.
+
+## 22 dic 2026, notte · MARK XVI, grafica: scelte fatte sul mockup «JARVIS Prove» (niente ancora nell'app)
+- **Rullo e tab alta** (il signore, 03:48: «quella lì che scende mi piace, perché dà dinamicità… segniamocela»): col rullo dei nomi aperto
+  (icone in alto ingrandite) la tab alta (FILO) scende di 35 punti in 0,2 s e risale da sola quando le icone tornano piccole; se nasce
+  mentre il rullo gira, nasce già più in basso. Nell'app: `StratoFilo`, `alto = filo.sottoIcone + 6`, più 35 con `dock.x != nil`.
+- **Da scegliere:** lo stile del rullo (Ora, Lastre, Tab, Cristallo, Luce), lo sfondo, la trama della ruota, il legame fra icone e ruota.
