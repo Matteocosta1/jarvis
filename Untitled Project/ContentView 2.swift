@@ -823,11 +823,14 @@ struct ContentView: View {
         }
     }
 
+    /// 22 dic (debug): i puntini di «sto facendo» solo se la frase non è già chiusa: si leggeva «La ascolto, Sir……» e «A che ora, Sir?…»
+    private func conPuntini(_ s: String) -> String { ".!?…".contains(s.last ?? " ") ? s : s + "…" }
+
     /// La riga di stato con la tastiera aperta: la fase («PARLO», «LA ASCOLTO»…) e sotto la frase che sta sentendo,
     /// quello che sta facendo («Cerco sul web…») o l'avviso. Gli stessi testi che con la tastiera chiusa stanno sotto il reattore.
     private var rigaStato: some View {
         // solo cosa sente o cosa fa: i suggerimenti («tocchi il reattore…») qui non valgono, il reattore piccolo chiude la tastiera
-        let frase: String = !jarvis.parziale.isEmpty ? jarvis.parziale : (jarvis.stato.map { "\($0)…" } ?? "")
+        let frase: String = !jarvis.parziale.isEmpty ? jarvis.parziale : (jarvis.stato.map(conPuntini) ?? "")
         return VStack(spacing: 2) {
             Text(jarvis.etichettaFase)
                 .font(.system(size: 11, weight: .semibold, design: .monospaced))
@@ -1202,7 +1205,7 @@ struct ContentView: View {
                     .padding(.top, 2)
             }
 
-            Text(!jarvis.parziale.isEmpty ? jarvis.parziale : (jarvis.stato.map { "\($0)…" } ?? suggerimento))
+            Text(!jarvis.parziale.isEmpty ? jarvis.parziale : (jarvis.stato.map(conPuntini) ?? suggerimento))
                 .font(.system(size: 15))
                 .foregroundStyle(jarvis.parziale.isEmpty ? Color.tenue : .white)
                 .multilineTextAlignment(.center)

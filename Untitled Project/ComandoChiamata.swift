@@ -49,6 +49,20 @@ nonisolated enum ComandoChiamata {
         return t
     }
 
+    /// 22 dic (debug): «mi puoi chiamare tra venti minuti», «fammi una chiamata alle 9», «svegliami con una chiamata alle 7» sono
+    /// «chiamami…» (andavano al cervello, che non le sa programmare). «Fammi una chiamata a Bea» no: è per lei.
+    static func comeChiamami(_ t: [String]) -> [String] {
+        let modi: [[String]] = ["mi puoi chiamare", "mi puoi telefonare", "mi potresti chiamare", "mi potresti telefonare", "mi devi chiamare",
+                                "fammi una chiamata", "fammi una telefonata", "puoi farmi una chiamata", "puoi farmi una telefonata", "fammi uno squillo",
+                                "svegliami con una chiamata", "svegliami con una telefonata", "svegliami al telefono"].map { $0.split(separator: " ").map(String.init) }
+        for m in modi where t.starts(with: m) {
+            let resto = Array(t.dropFirst(m.count))
+            if let p = resto.first, ["a", "ad", "al", "alla", "con"].contains(p), ora(resto, da: 1) == nil { return t }
+            return ["chiamami"] + resto
+        }
+        return t
+    }
+
     static func numero(_ p: String) -> Int? {
         if let n = Int(p) { return n }
         return numeri[p]
@@ -86,7 +100,7 @@ nonisolated enum ComandoChiamata {
         let p = t[i], dopo = i + 1 < t.count ? t[i + 1] : ""
         if p == "mezzora" || (p == "mezz" && dopo == "ora") || (p == "mezza" && dopo == "ora") { return 30 }
         if (p == "un" || p == "1") && dopo == "quarto" { return 15 }
-        guard let n = numero(p), n > 0, i + 1 < t.count else { return nil }
+        guard let n = numero(p), (1...100_000).contains(n), i + 1 < t.count else { return nil }      // 22 dic: un numero assurdo non fa traboccare il conto
         switch dopo {
         case "minuto", "minuti", "min": return n
         case "ora", "ore":
@@ -98,7 +112,7 @@ nonisolated enum ComandoChiamata {
 
     /// La frase è una delle sue? Nil: va a JARVIS come sempre (anche «chiamami» senza un'ora).
     static func capisci(_ frase: String, adesso: Date = Date(), fuso: TimeZone = .current) -> Richiesta? {
-        let t = parole(frase)
+        let t = comeChiamami(parole(frase))
         guard !t.isEmpty else { return nil }
         if frasiElenco.contains(t.filter { !["sir", "jarvis", "grazie", "senti", "scusa", "ma", "e"].contains($0) }.joined(separator: " ")) { return .elenco }
         var cal = Calendar(identifier: .gregorian)
@@ -150,6 +164,12 @@ nonisolated enum ComandoChiamata {
                 giorno = cal.date(byAdding: .day, value: (g - oggi + 7) % 7, to: giorno) ?? giorno
                 salto = 7
             }
+            // 22 dic (approvato dal signore): «chiamami alle 3» detto alle due del pomeriggio è alle 15:00, non alle 3 di notte. Solo dall'una
+            // alle 6, senza «di notte», «mattina» o un altro giorno, e se le 3 di notte sono passate e le 15:00 devono ancora venire
+            let altroMomento: Set<String> = ["notte", "stanotte", "mattina", "stamattina", "mattino", "domani", "dopodomani", "domattina"]
+            if !sera, (1...6).contains(h), !t[k + 1].hasPrefix("0"), !t.contains(where: { altroMomento.contains($0) }), giornoDetto(t) == nil,
+               let diNotte = cal.date(bySettingHour: h, minute: o.minuti ?? 0, second: 0, of: giorno), diNotte <= adesso,
+               let delPomeriggio = cal.date(bySettingHour: h + 12, minute: o.minuti ?? 0, second: 0, of: giorno), delPomeriggio > adesso { h += 12 }
             guard var q = cal.date(bySettingHour: h, minute: o.minuti ?? 0, second: 0, of: giorno) else { return nil }
             if q <= adesso { q = cal.date(byAdding: .day, value: salto, to: q) ?? q }
             return .chiama(q, motivo: motivo, traMinuti: false)
@@ -169,10 +189,12 @@ nonisolated enum ComandoChiamata {
 
     /// La risposta a «A che ora, Sir?»: «alle 8», «otto e mezza», «tra un'ora», «alle 9 di sera». Nil: ha detto altro.
     static func completa(_ sospesa: String, con risposta: String, adesso: Date = Date(), fuso: TimeZone = .current) -> Richiesta? {
+        // 22 dic: «facciamo alle 8», «va bene, alle 9»: conta quello che viene dopo
+        let risposta = risposta.replacingOccurrences(of: #"^\s*(va bene|facciamo|diciamo|direi)[\s,]+"#, with: "", options: [.regularExpression, .caseInsensitive])
         let t = parole(risposta)
         guard let prima = t.first, t.count <= 10 else { return nil }
-        let inizi: Set<String> = ["alle", "all", "a", "ad", "tra", "fra", "verso", "per", "domani", "dopodomani", "stasera", "stamattina", "oggi", "facciamo", "diciamo"]
-        guard inizi.contains(prima) || ora(t, da: 0) != nil else { return nil }
+        let inizi: Set<String> = ["alle", "all", "a", "ad", "tra", "fra", "verso", "per", "domani", "dopodomani", "domattina", "stasera", "stanotte", "stamattina", "oggi"]
+        guard inizi.contains(prima) || giorni.contains(prima) || ora(t, da: 0) != nil else { return nil }
         let detta = ora(t, da: 0) != nil && prima != "a" ? "alle " + risposta : risposta
         guard case .chiama(let q, let motivo, let tra)? = capisci(sospesa.trimmingCharacters(in: CharacterSet(charactersIn: " .!?,")) + " " + detta,
                                                                   adesso: adesso, fuso: fuso) else { return nil }

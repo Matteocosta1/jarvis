@@ -770,7 +770,7 @@ enum ComandoVocale: Equatable {
         // 22 dic (debug): «metti la musica in cucina», «accendi la luce in cucina» aprivano la fotocamera: CUCINA si apre solo col verbo
         // suo («apri la cucina», «modalità cucina», «vai in cucina») o da sola
         if c(" cucina "), let k = t.firstIndex(of: "cucina") {
-            let ponte: Set<String> = ["la", "in", "alla", "nella", "su", "con", "reparto", "scheda", "sezione"]
+            let ponte: Set<String> = ["la", "in", "a", "al", "alla", "nella", "su", "con", "reparto", "scheda", "sezione"]
             var j = k - 1
             while j >= 0, ponte.contains(t[j]) { j -= 1 }
             if t.count <= 2 || (j >= 0 && verbi.contains(t[j])) { return .apri(.cucina) }

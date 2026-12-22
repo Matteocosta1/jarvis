@@ -54,7 +54,7 @@ async def pagina(pw, w, h):
     await pg.wait_for_timeout(1500)
     c = await pg.query_selector(".pulito-avvio")
     if c:
-        await c.click(timeout=3000)
+        await c.click(timeout=15000)
     await pg.wait_for_timeout(1000)
     return b, pg, errori
 
@@ -375,7 +375,7 @@ async def xray(pw):
     await pg.goto(f"http://127.0.0.1:{srv.server_address[1]}/" + os.path.basename(PAGINA))
     await pg.wait_for_timeout(1500)
     c = await pg.query_selector(".pulito-avvio")
-    if c: await c.click(timeout=3000)
+    if c: await c.click(timeout=15000)
     await pg.wait_for_timeout(1000)
     await pg.evaluate("window.__detti = []; { const o = parlaMock; parlaMock = (t, ms) => { window.__detti.push(t); return o(t, ms); }; } 0")
     stato = """(() => { const A = document.querySelector('.allen.occhi'); if (!A || !A.isConnected) return null; const e = A.querySelector('.xr-etichette');

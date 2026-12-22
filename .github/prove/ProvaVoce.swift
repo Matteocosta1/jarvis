@@ -271,6 +271,10 @@ struct ProvaVoce {
             ("chiamami per la riunione alle 8", "La chiamo domani alle 8:00, Sir. · per la riunione"),
             ("chiamami", "A CHE ORA"), ("chiamami stasera", "A CHE ORA"), ("chiamami domani per la riunione", "A CHE ORA"), ("chiamami più tardi", "A CHE ORA"),
             ("chiamami dopo", "A CHE ORA"), ("puoi chiamarmi venerdì mattina?", "A CHE ORA"), ("chiamami per favore", "A CHE ORA"),
+            ("mi puoi chiamare tra venti minuti?", "La chiamo alle 17:14, Sir."), ("fammi una chiamata alle 9", "La chiamo domani alle 9:00, Sir."),
+            ("svegliami con una chiamata alle 7", "La chiamo domani alle 7:00, Sir."), ("fammi una telefonata domani alle 8 per la riunione", "La chiamo domani alle 8:00, Sir. · per la riunione"),
+            ("fammi una chiamata a Bea alle 9", "cervello"), ("fammi una chiamata a mezzogiorno", "La chiamo domani alle 12:00, Sir."),
+            ("fammi una chiamata", "A CHE ORA"), ("svegliami alle 7", "cervello"),
             ("chiamami quando arrivi", "cervello"), ("chiamami Sir", "cervello"), ("chiamami Alessandro", "cervello"), ("non hai chiamato", "cervello"),
             ("ti ho detto di chiamarmi domani", "cervello"), ("chiama Bea", "cervello"), ("ricordami di chiamare la mamma alle 8", "cervello"),
             ("chiamami un taxi", "cervello"), ("che ore sono?", "cervello"), ("tra un minuto arrivo", "cervello"),
@@ -298,9 +302,26 @@ struct ProvaVoce {
             ("che chiamate ho perso?", "cervello"),
         ]
         for (frase, atteso) in frasiChiamata { controlla(frase, atteso, chiamata(frase)) }
+        // 22 dic (approvato dal signore): «alle 3» di pomeriggio è alle 15:00; di notte, o quando le 15 sono passate, come prima
+        for (ore, minuti, frase, atteso) in [(14, 0, "chiamami alle 3", "La chiamo oggi alle 15:00, Sir."), (9, 0, "chiamami alle 3", "La chiamo oggi alle 15:00, Sir."),
+                                             (2, 0, "chiamami alle 3", "La chiamo oggi alle 3:00, Sir."), (17, 0, "chiamami alle 3", "La chiamo domani alle 3:00, Sir."),
+                                             (14, 0, "chiamami oggi alle 3 e mezza", "La chiamo oggi alle 15:30, Sir."), (14, 0, "chiamami alle 3 di notte", "La chiamo domani alle 3:00, Sir."),
+                                             (14, 0, "chiamami domani alle 3", "La chiamo domani alle 3:00, Sir."), (14, 0, "chiamami alle 03:00", "La chiamo domani alle 3:00, Sir."),
+                                             (12, 30, "chiamami all'una", "La chiamo oggi alle 13:00, Sir."), (14, 0, "chiamami alle 7 meno un quarto", "La chiamo oggi alle 18:45, Sir."),
+                                             (14, 0, "chiamami alle 7", "La chiamo domani alle 7:00, Sir."), (14, 0, "chiamami alle 8", "La chiamo domani alle 8:00, Sir."),
+                                             (14, 0, "mi puoi chiamare alle 5?", "La chiamo oggi alle 17:00, Sir."), (23, 0, "chiamami alle 3", "La chiamo domani alle 3:00, Sir."),
+                                             (14, 0, "chiamami a mezzanotte", "La chiamo domani alle 0:00, Sir."), (14, 0, "chiamami venerdì alle 3", "La chiamo venerdì alle 3:00, Sir.")] {
+            let ora = calRoma.date(from: DateComponents(year: 2026, month: 12, day: 21, hour: ore, minute: minuti))!
+            var avuto = "nil"
+            if case .chiama(let q, _, let tra)? = ComandoChiamata.capisci(frase, adesso: ora, fuso: roma) {
+                avuto = ComandoChiamata.frasePresa(q, traMinuti: tra, adesso: ora, fuso: roma)
+            }
+            controlla("ore \(ore): \(frase)", atteso, avuto)
+        }
         // «A che ora, Sir?»: la risposta completa la chiamata; se dice altro, la frase è una frase qualsiasi
         for (sospesa, risposta, atteso) in [("chiamami stasera", "alle 9", "La chiamo oggi alle 21:00, Sir."), ("chiamami domani per la riunione", "otto e mezza", "La chiamo domani alle 8:30, Sir. · per la riunione"),
-                                            ("chiamami", "tra un'ora", "La chiamo alle 17:54, Sir."), ("chiamami", "domani alle 7", "La chiamo domani alle 7:00, Sir."),
+                                            ("chiamami", "tra un'ora", "La chiamo alle 17:54, Sir."), ("chiamami", "facciamo alle 8", "La chiamo domani alle 8:00, Sir."),
+                                            ("chiamami", "domattina alle 7", "La chiamo domani alle 7:00, Sir."), ("chiamami", "venerdì alle 9", "La chiamo venerdì alle 9:00, Sir."), ("chiamami", "va bene, alle 9", "La chiamo domani alle 9:00, Sir."), ("chiamami", "facciamo alle 9 per l'università", "La chiamo domani alle 9:00, Sir. · per l'università"), ("chiamami", "domani alle 7", "La chiamo domani alle 7:00, Sir."),
                                             ("chiamami", "che tempo fa?", "nil"), ("chiamami", "apri il meteo", "nil"), ("chiamami.", "a mezzogiorno", "La chiamo domani alle 12:00, Sir.")] {
             var avuto = "nil"
             if case .chiama(let q, let motivo, let tra)? = ComandoChiamata.completa(sospesa, con: risposta, adesso: adesso, fuso: roma) {
@@ -345,7 +366,7 @@ struct ProvaVoce {
         let generali: [(String, Reparto?, String)] = [
             ("non aprire il meteo", nil, "cervello"), ("apri il meteo", nil, "meteo"), ("puoi aprire il meteo?", nil, "meteo"),
             ("metti la musica in cucina", nil, "cervello"), ("accendi la luce in cucina", nil, "cervello"), ("apri la cucina", nil, "cucina"),
-            ("modalità cucina", nil, "cucina"), ("vai in cucina", nil, "cucina"), ("cucina", nil, "cucina"),
+            ("modalità cucina", nil, "cucina"), ("vai in cucina", nil, "cucina"), ("vai a cucina", nil, "cucina"), ("portami alla cucina", nil, "cucina"), ("cucina", nil, "cucina"),
             ("traduci ciao in inglese", nil, "cervello"), ("traduci questa frase in inglese", nil, "cervello"), ("traduci in inglese", nil, "interprete"),
             ("traduci tutto in inglese", nil, "interprete"), ("interprete spagnolo", nil, "interprete"),
             ("cerca un volo per Ibiza", nil, "cervello"), ("che volo prendo per Ibiza?", nil, "cervello"), ("che aereo è quello?", nil, "occhi aereo"),

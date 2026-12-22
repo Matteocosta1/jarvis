@@ -1986,7 +1986,7 @@ final class Jarvis: NSObject, ObservableObject {
         // 22 dic (debug): in Silenzioso (solo testo) le frasi dell'app non si dicevano e non si vedevano da nessuna parte («La chiamo
         // domani alle 8:00, Sir.»): si leggono sotto il reattore, dove c'è lo stato, il tempo di leggerle
         guard Impostazioni.muto, !ChiamataJarvis.attiva, !tacePerPolso else { return }
-        let scritta = TagVoce.togli(frase).trimmingCharacters(in: CharacterSet(charactersIn: " .\n"))
+        let scritta = TagVoce.togli(frase).trimmingCharacters(in: .whitespacesAndNewlines)
         guard !scritta.isEmpty else { return }
         stato = scritta
         Task { @MainActor [weak self] in
@@ -3335,6 +3335,7 @@ final class Jarvis: NSObject, ObservableObject {
             && !MicrofonoSezioni.occupato       // 13.9 (3–4): il microfono è del Wiretap o di una sezione
             && !ChiamataJarvis.attiva           // 16.0 (35): al telefono niente orecchio sopra la voce
         if inCoda.isEmpty {
+            TempiVoce.segna("ms_testo")                // 22 dic: misura, la frase c'è (da qui a «ms_frase» si prepara l'audio)
             let sessione = AVAudioSession.sharedInstance()
             if ChiamataJarvis.attiva {
                 // 16.0 (35): la telefonata di JARVIS: l'audio l'ha acceso CallKit (voce in cornetta). JARVIS parla su quello, senza
@@ -3414,7 +3415,7 @@ final class Jarvis: NSObject, ObservableObject {
         orecchio.testoDetto += " " + frase          // così l'orecchio riconosce la propria eco
         if Jarvis.usaAscoltoCloud { dettoMac += " " + frase; dettoMacFino = Date().addingTimeInterval(30) }
         orecchio.soloParoleDOrdine = riservato         // 12 nov: in RISERVATO solo «Jarvis», «basta», «aspetta»… lo fermano
-        if conOrecchio, !micSpento, !orecchio.attivo { orecchio.avvia() }   // microfono spento a mano: non ascolta nemmeno mentre parla
+        let accendiOrecchio = conOrecchio && !micSpento && !orecchio.attivo   // microfono spento a mano: non ascolta nemmeno mentre parla
         if vocePerCloud {
             // solo le frasi della risposta portano il loro «prima» (le ultime due, fino a 300 caratteri); frasi ponte e annunci no
             var prima: String?
@@ -3424,9 +3425,10 @@ final class Jarvis: NSObject, ObservableObject {
                 frasiVoce.append(detta)
             }
             cloud.accoda(u, prima: prima)   // voce di JARVIS dal cloud; se fallisce, legge questa stessa frase con la voce dell'iPhone
-        } else {
-            sintesi.speak(u)
         }
+        // 22 dic: dopo la richiesta della voce (parte da sola, senza aspettarlo) e prima che suoni: la frase comincia quando si torna qui
+        if accendiOrecchio { orecchio.avvia(); TempiVoce.segna("ms_orecchio", per: chiave) }
+        if !vocePerCloud { sintesi.speak(u) }
     }
 
     /// Per «Prova la voce» nelle impostazioni.
@@ -4461,6 +4463,7 @@ final class VoceCloud: NSObject {
     private var attesa: CheckedContinuation<Bool, Never>?
     private var attuale: ObjectIdentifier?   // il suono (mp3 o frase di riserva) che sta andando adesso
     private var inDownload = 0               // frasi in scaricamento in questo momento
+    private var inFila = 0                   // 22 dic: frasi che aspettano il loro posto (chi arriva dopo non le scavalca)
 
     private var prontoDa = Date.distantPast   // prima di allora non parte nessun suono (l'audio si sta riassestando)
 
@@ -4729,6 +4732,23 @@ final class VoceCloud: NSObject {
         }
     }
 
+    /// La richiesta della voce di una frase, in streaming: la voce comincia mentre ElevenLabs sta ancora generando il resto della frase.
+    private func chiediVoce(_ testo: String, id: String, url: URL, token: String, prima: String?, per k: ObjectIdentifier) -> AudioInArrivo {
+        inDownload += 1
+        TempiVoce.segna("ms_voce_chiesta", per: k)
+        let a = VoceCloud.avviaFlusso(testo, id: id, url: url, token: token, prima: prima)
+        flussi.append(a)
+        Task { @MainActor [weak self] in
+            await a.attendiFine()
+            guard let self else { return }
+            self.inDownload -= 1
+            self.flussi.removeAll { $0 === a }
+            if let codice = a.codiceErrore, codice == 503 || codice == 401 { self.sospesaFino = Date().addingTimeInterval(300) }
+            if prima == nil, let d = a.perCache() { CacheVoce.salva(d, testo: testo, id: id) }   // la prossima volta parte dalla cache
+        }
+        return a
+    }
+
     /// `prima`: le frasi già dette della stessa risposta (punto 4). Con `prima` la frase non passa dalla cache:
     /// l'intonazione dipende da quello che la precede, quindi la cache resta per le frasi dette da sole.
     func accoda(_ u: AVSpeechUtterance, prima: String? = nil) {
@@ -4737,29 +4757,37 @@ final class VoceCloud: NSObject {
         let id = Impostazioni.idVoceCloud
         let url = URL(string: Impostazioni.indirizzo)
         let k = ObjectIdentifier(u)                                    // 13.9 (26): per i tempi della prima frase
+        // 22 dic (debug, 192 risposte misurate): la richiesta della voce partiva solo dopo l'accensione del microfono con cui JARVIS sente
+        // se lui gli parla sopra (0,4 s col thread principale fermo, a ogni risposta). Se la frase non è già pronta (in preparazione o in
+        // cache) e c'è posto, parte adesso, e la voce arriva mentre il microfono si accende
+        let inPreparazione = prima == nil && preparazioni[testo] != nil
+        let inCache: Data? = prima == nil && !inPreparazione ? CacheVoce.leggi(testo, id: id) : nil
+        var subito: AudioInArrivo?
+        if let url, !inPreparazione, inCache == nil, inDownload < 2, inFila == 0 {
+            subito = chiediVoce(testo, id: id, url: url, token: token, prima: prima, per: k)
+        }
+        let avviato = subito, inAttesa = subito == nil && inCache == nil
+        if inAttesa { inFila += 1 }
         let audio = Task { [weak self] () async -> Sorgente? in
-            guard let url, let self else { return nil }
+            guard let self else { return nil }
+            var inFilaQui = inAttesa
+            defer { if inFilaQui { self.inFila -= 1 } }
+            guard let url else { return nil }
             TempiVoce.segna("ms_voce_coda", per: k)
-            // 12 nov (E1): la prima frase della risposta anticipata si stava già preparando: si aspetta quella, non se ne chiede un'altra
-            if prima == nil, let inArrivo = self.preparazioni[testo] { await inArrivo.value; TempiVoce.segna("ms_voce_preparata", per: k) }
-            // le frasi già dette una volta sono in cache: partono subito, senza rete e senza consumare credito
-            if prima == nil, let pronta = CacheVoce.leggi(testo, id: id) { TempiVoce.segna("ms_voce_cache", per: k); return .intero(pronta) }
-            // al massimo 2 frasi scaricate insieme: ElevenLabs ne accetta poche in parallelo,
-            // e se si esagera alcune frasi tornano con la voce dell'iPhone (voce che cambia a metà)
-            while self.inDownload >= 2 && !Task.isCancelled { try? await Task.sleep(for: .milliseconds(60)) }
-            if Task.isCancelled { return nil }
-            self.inDownload += 1
-            // in streaming: la voce comincia mentre ElevenLabs sta ancora generando il resto della frase
-            TempiVoce.segna("ms_voce_chiesta", per: k)
-            let a = VoceCloud.avviaFlusso(testo, id: id, url: url, token: token, prima: prima)
-            self.flussi.append(a)
-            Task { @MainActor [weak self] in
-                await a.attendiFine()
-                guard let self else { return }
-                self.inDownload -= 1
-                self.flussi.removeAll { $0 === a }
-                if let codice = a.codiceErrore, codice == 503 || codice == 401 { self.sospesaFino = Date().addingTimeInterval(300) }
-                if prima == nil, let d = a.perCache() { CacheVoce.salva(d, testo: testo, id: id) }   // la prossima volta parte dalla cache
+            if let inCache { TempiVoce.segna("ms_voce_cache", per: k); return .intero(inCache) }
+            let a: AudioInArrivo
+            if let avviato { a = avviato } else {
+                // 12 nov (E1): la prima frase della risposta anticipata si stava già preparando: si aspetta quella, non se ne chiede un'altra
+                if prima == nil, let inArrivo = self.preparazioni[testo] { await inArrivo.value; TempiVoce.segna("ms_voce_preparata", per: k) }
+                // le frasi già dette una volta sono in cache: partono subito, senza rete e senza consumare credito
+                if prima == nil, let pronta = CacheVoce.leggi(testo, id: id) { TempiVoce.segna("ms_voce_cache", per: k); return .intero(pronta) }
+                // al massimo 2 frasi scaricate insieme: ElevenLabs ne accetta poche in parallelo,
+                // e se si esagera alcune frasi tornano con la voce dell'iPhone (voce che cambia a metà)
+                while self.inDownload >= 2 && !Task.isCancelled { try? await Task.sleep(for: .milliseconds(60)) }
+                if Task.isCancelled { return nil }
+                a = self.chiediVoce(testo, id: id, url: url, token: token, prima: prima, per: k)
+                inFilaQui = false
+                self.inFila -= 1
             }
             let inizioVoce = await a.attendiInizio()
             TempiVoce.segna("ms_voce_risposta", per: k)

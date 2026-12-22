@@ -4951,3 +4951,15 @@ sessione di Claude (Ubuntu in `/opt/sw`, `swiftlang` 6.1.3), quindi le prove a v
   a parte da 3,60 $. Un pezzo alla volta: primo giorno Sonnet (segreto `MODELLO_RISERVA` = `claude-sonnet-5-6,claude-sonnet-5-5`, il 5.5 resta
   di scorta), secondo giorno Opus (`MODELLO` = `claude-opus-5-6`). Niente build né pubblicazione del cervello. Confronto con `ms_prima_parola` in
   jarvis_consumi (30 giorni: Sonnet 5.5 mediana 1,06 s, p90 2,1 s; Opus 5.5 4,0 s e 8,9 s), costo e tono. Indietro: i valori di prima.
+
+## 22 dic 2026, notte · 16.0 (35): quinto giro (chiamate, voce più svelta) e proposte di grafica nel mockup
+Solo in locale, **non ancora compilato** (si aspetta il via del signore per l'unico `[compila]`). Costo 0 $.
+- **Chiamate (approvate, 02:02):** «mi puoi chiamare tra 20 minuti», «fammi una chiamata alle 9», «svegliami con una chiamata» = «chiamami»; «chiamami alle 3»
+  detto di pomeriggio = 15:00 (`ComandoChiamata.comeChiamami` e la regola 1–6). «A che ora, Sir?» capisce anche «facciamo alle 8», «domattina alle 7», «venerdì alle 9».
+- **Voce:** la richiesta a ElevenLabs parte prima dell'accensione del microfono (0,4 s col thread principale fermo, 192 risposte misurate), non dopo. Nuove
+  misure `ms_testo` e `ms_orecchio`. Il guadagno si legge in jarvis_consumi dopo l'installazione.
+- **Piccole:** «vai a cucina» di nuovo capito; niente puntini doppi sotto il reattore; un numero assurdo di ore non fa traboccare il conto.
+- **Prove:** 348 frasi a voce e tutte quelle del dialogo; 230.000 frasi a confronto fra prima e dopo il debug, nessun blocco.
+- **Mockup (proposte, sceglie il signore):** SFONDO (ORBITE, CIRCUITO, RILIEVO) al posto dei quadretti; NOMI delle icone in alto (FASCIO, LINEA, RULLO);
+  la ruota com'è nell'app (ACCENSIONE) coi nomi dentro il cerchio: nome 12,5 pt (era 14), spaziatura 4,5 (5,5), centro 145 (154), gruppo 8 pt a 163 (175),
+  staffe calcolate sulla corda del cerchio (raggio libero 88 su iPhone, 66 al polso), centrato senza lo spazio in coda.
