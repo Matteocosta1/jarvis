@@ -5056,3 +5056,15 @@ Sul mockup «JARVIS Prove» (versione 1797951823-be33). Scartate: Incastro, Fasc
 - **«JARVIS Mark XVI» non toccata** (ha ancora SCIA e questi difetti).
 - **Prove:** pizzico, tab, cerchi, colori e accensioni, 68 gesti a caso, due avvii di fila: 0 errori. **Non provato:** 120 Hz e pizzico sull'iPhone, Safari.
 - **Da scegliere col signore:** SEMPLICE o SCHEGGE; conferma di MISTO.
+
+## 22 dic 2026, 20:51–21:15 · MARK XVI, grafica: tutto più semplice e veloce (niente ancora nell'app)
+- **20:51, il signore:** tiene il «verde mezzo» e lo vuole su tutta l'interfaccia; click wheel e vetro vanno bene; via il flash che apre i cerchi, «qualcosa di semplice»; icone che spariscono e
+  tornano «più come quando… le buttiamo nel reattore: più veloce, più fluido, meno appariscente»; tasto della vista più piccolo; segni dei cerchi: quelli di prima, meno righine e più definiti.
+- **«JARVIS Prove» aggiornata:**
+  - cerchi: tolti la luce che faceva il giro, la riga che scendeva, i raggi e gli anelli; le icone escono dal centro crescendo, circa 3 decimi (molla 17/.9, chiusura 20/1);
+  - icone, TUFFO: l'icona intera si stringe e va nel nucleo con una curva, accelerando; all'uscita la stessa strada al contrario. Circa 3 decimi in tutto (prima 6,5). SCHEGGE resta alleggerita per il confronto;
+  - segni DEFINITI: le cinque figure di prima con molti meno tratti, senza alone largo (OLOGRAMMI e PRIMA restano per il confronto);
+  - tasto della vista: disegno da 32 a 22 punti, area del tocco sempre 44;
+  - tinta (72,226,232) su tutte le 30 sezioni, tasti pieni e anteprime comprese; restano fuori foto, icone del tempo, arancio, verde e rosso degli avvisi.
+- **Prove:** pizzico, tab, cerchi, 138 gesti a caso, due avvii di fila: 0 errori. **Non provato:** 120 Hz e pizzico sull'iPhone, Safari.
+- **Da confermare col signore:** MISTO o MEZZO (stessa tinta, cambia quanto è scuro il vetro); TUFFO; DEFINITI.
