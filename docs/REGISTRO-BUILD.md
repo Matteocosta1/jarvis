@@ -5002,3 +5002,21 @@ Solo in locale, **non ancora compilato** (si aspetta il via del signore per l'un
 - Prove sul mockup: quattro dita insieme, ruota, tendina, e 320 gesti a caso uno sull'altro nelle quattro interfacce: nessuna sovrapposizione, nessun errore.
 - **Da scegliere:** interfaccia (o i pezzi da mescolare) e cerchi sì o no. Poi l'app (iPhone e, dove si può, orologio). I 120 Hz si misurano sul telefono
   (jarvis_fotogrammi), non sul mockup. Nell'app gli anelli vanno fatti a strati fermi che ruotano, non ridisegnati a ogni fotogramma.
+
+## 22 dic 2026, pomeriggio · MARK XVI, grafica: LA SPECIFICA DEL SIGNORE (15:26, comanda su tutto quello scritto sopra; niente ancora nell'app)
+Sul mockup «JARVIS Prove» (versione 1797951823-be33). Scartate: Incastro, Fasce, Nido, Visore, i segmenti che girano e il contorno dei cerchi.
+- **Reattore:** quello di oggi, più grande (320 punti invece di 290). Non si stringe mai quando si toccano le icone.
+- **Sfondo:** Fine. **Ruota grande:** a puntini. **Chat e barra per scrivere:** quelle di oggi.
+- **Due viste.** PRIMA: le 27 icone nel vetro delle tab, che scompaiono a riposo, con la click wheel di sempre. SECONDA: i cinque gruppi a cerchio agli angoli
+  del palco, raggio 54, vetro delle tab senza contorno e coi bordi sfumati, le 5 icone animate, ognuno con la sua click wheel dentro (stessa molla e stessi suoni).
+- **Tasto VISTA** (posizione proposta, da confermare): sotto il reattore a destra, 44 punti; sparisce mentre si parla e con la chat aperta.
+- **Un gesto, tre fermate:** icone › cerchi › cerchio aperto, con due dita su una zona, continuo in apertura e in chiusura. Lo slancio non salta mai una fermata:
+  da un cerchio aperto si torna alle icone solo se le dita stringono fin lì. Più cerchi insieme si possono pinzare.
+- **Rullo:** Filo, Doppia e **Intreccio** (il terzo: il giro dietro di Doppia con le linee di luce di Filo che continuano dietro). Da scegliere.
+- **Chat con la tastiera:** testata ferma, reattore piccolo 30 punti, fase a 9 punti, e sotto la fase il testo detto a voce (una riga, la seconda si apre se serve;
+  col rullo aperto resta una riga che scorre sulle ultime parole).
+- **Precedenze:** voce = i cerchi si ritirano nel reattore (se non ce n'è uno aperto) · cerchio aperto o ruota in mano = le tab si ripiegano nel filo ·
+  rullo = la tab alta scende · tab aperte = i cerchi si spostano e si stringono · frase a voce = la tab bassa sale di 12 punti.
+- **Prove sul mockup:** 23 controlli con le dita vere (multi-tocco), tutti i tasti su telefono e computer, 330 gesti a caso: nessun errore; le sole
+  sovrapposizioni sono di 3 punti sui bordi sfumati mentre due cerchi si muovono. Disegno 3 ms a fotogramma. **Non provato:** i 120 Hz e il pizzico sull'iPhone.
+- **Da scegliere col signore:** quale rullo, dove sta il tasto VISTA, e se con la chat aperta le tab si ripiegano nel filo (oggi nell'app restano aperte).
