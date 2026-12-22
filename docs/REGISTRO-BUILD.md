@@ -4975,4 +4975,17 @@ Solo in locale, **non ancora compilato** (si aspetta il via del signore per l'un
   reattore riscritto da ReattoreHUD/Sintesi/AnelliHUD, margini e colori misurati sulla registrazione). ICONE: Vetro, Incastro, Nano,
   Alveare, Fasce, Raggio. RIPOSO: Ferme, Rientrano (icone senza cerchio, reattore ×1,07), Scompaiono (reattore ×1,18, il primo tocco le
   fa uscire). RULLO: Filo, Schede, Gemella, Doppia, col vetro di StileOlo SCURO (fondo 50 %, luce .12/.03/.07, bordo .45, bagliore .16).
-- **Da scegliere:** rullo, icone, riposo, conferma di sfondo e ruota. Poi l'app (iPhone e, dove si può, orologio).
+- **Scelte delle 04:17 (il signore):** icone **Vetro**, **Incastro**, **Fasce** restano; Alveare, Nano e Raggio no. Gli esagoni di Incastro
+  stanno fermi: le icone ci passano sopra, non li spostano mai. Sì alle icone che rientrano e a quelle che scompaiono. **Il reattore non
+  cambia mai grandezza** quando si toccano le icone (tolti ×1,07 e ×1,18).
+- **Quattro interfacce complete da provare** (mandato delle 04:09): ARMATURA (Fasce, rullo Schede, ghiera a dieci segmenti), NIDO (Incastro,
+  rullo Celle, ghiera di celle che con la voce fa da equalizzatore), VETRO (fili di luce, rullo Filo), VISORE (icone che scompaiono, rullo
+  Nastro, ghiera delle 24 ore con gli impegni). Precedenze uguali in tutte: rullo aperto = tab alta giù di 35 punti e ruota a riposo; ruota
+  in mano o settore aperto = le due tab si ripiegano nel filo e tornano da sole.
+- **Idea del signore delle 04:22, in prova: I CINQUE SETTORI.** Cinque cerchi più grandi (50 punti) al posto delle 27 icone; due dita che si
+  aprono (o un tocco) aprono il settore seguendo le dita, sotto il 38 % torna chiuso; si chiude pizzicando, toccando fuori o da solo dopo
+  6 s. Un dito che gira sull'anello resta la ruota con tutte le 27. Tre modi: BOLLA (lente che si gonfia vicino al cerchio), CAPSULA (il
+  cerchio si allunga lungo l'anello, il reattore resta libero), NUCLEO (il settore si apre al centro, al posto del reattore, coi nomi
+  sotto le icone). Aspetta il disegno del signore.
+- **Da scegliere:** interfaccia (o i pezzi da mescolare), settori sì o no e quale. Poi l'app (iPhone e, dove si può, orologio). I 120 Hz si
+  misurano sul telefono (jarvis_fotogrammi), non sul mockup.
