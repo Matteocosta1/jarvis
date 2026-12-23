@@ -5157,7 +5157,7 @@ Il numero resta 16.0 (1): la build non è ancora stata caricata. Cervello, serve
     alle tab). Stessi file, volumi e istanti. Se iOS riavvia i servizi audio i lettori si rifanno;
   - la ruota e la molla delle pagine usano l'istante in cui il fotogramma si vedrà (`targetTimestamp`): passi uguali;
   - la ruota non fa più ricalcolare l'ologramma e il velo a ogni fotogramma; il reattore velato (1,5 %) si ferma finita la dissolvenza;
-  - le sezioni aperte che stanno dietro non si ricalcolano più a ogni parola sentita e a ogni pezzo di risposta;
+  - le sezioni aperte che stanno dietro non si ricalcolano più a ogni parola sentita e a ogni pezzo di risposta (all'inizio e alla fine di ogni movimento si aggiornano una volta, come prima);
   - le lettere del rullo si preparano con le icone all'avvio, non due secondi dopo, in mezzo all'animazione.
 - **Precauzione (non provata):** app svegliata da dietro (orologio, chiamata): le figure delle icone si fanno solo con l'app davanti, se una esce vuota si rifà al ritorno.
 - **Prove (qui, sul codice vero con le schermate di iOS finte):** banco dei gesti 288 verdi (tutte le 27 icone, ruota da ogni icona, bordi, pizzichi, pagine, foto, dito perso, 60.000 passi a caso); rimessi apposta quattro errori, li trova.
@@ -5166,3 +5166,4 @@ Il numero resta 16.0 (1): la build non è ancora stata caricata. Cervello, serve
 - **Lasciato com'è:** le tab che si nascondono dopo 10 s, l'altezza delle icone in alto (34 punti), il tocco sulle icone fermo mentre JARVIS elabora.
 - **Da provare sul telefono:** i 120 Hz, i suoni e le vibrazioni, i pizzichi, le frasi a voce vera, il menu della fotocamera.
 - **La misura:** la funzione `jarvis-fotogrammi` pubblicata scarta ancora i nomi della schermata nuova: va pubblicata col via del signore (gratis, non è il cervello).
+- **Controlli di GitHub:** 1° (6a7ed81) non partito, GitHub senza Mac liberi.

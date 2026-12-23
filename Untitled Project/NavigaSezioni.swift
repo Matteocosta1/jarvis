@@ -125,9 +125,13 @@ struct Ritaglio: Shape {
 struct ContenutoPagina<Contenuto: View>: View, Equatable {
     let chiave: UUID
     let fermo: Bool
+    /// MARK XVI: le pagine sono ferme al loro posto. Quando un movimento comincia e quando finisce ogni sezione si aggiorna comunque una volta.
+    let riposo: Bool
     let contenuto: Contenuto
     var body: some View { contenuto }
-    nonisolated static func == (a: ContenutoPagina, b: ContenutoPagina) -> Bool { a.fermo && b.fermo && a.chiave == b.chiave }
+    nonisolated static func == (a: ContenutoPagina, b: ContenutoPagina) -> Bool {
+        a.fermo && b.fermo && a.riposo == b.riposo && a.chiave == b.chiave
+    }
 }
 
 struct PosaPagina: ViewModifier {
@@ -467,7 +471,7 @@ struct StratoSezioniVista<Vista: View>: View {
         // entra resta viva lo stesso: sezioneDietro qui sotto è ambiente e arriva alla sezione anche con il contenuto fermo
         // 23 dic (MARK XVI): lo stesso per le sezioni che stanno dietro. A ogni parola sentita e a ogni pezzo di risposta la schermata di JARVIS si
         // aggiorna, e con lei si ricalcolavano tutte le sezioni aperte, anche quelle che non si vedono. Tornata davanti, una si aggiorna subito
-        ContenutoPagina(chiave: v.id, fermo: naviga.modo != .normale || pila.davanti != v.id, contenuto: vista(v))
+        ContenutoPagina(chiave: v.id, fermo: naviga.modo != .normale || pila.davanti != v.id, riposo: naviga.modo == .normale, contenuto: vista(v))
                 .equatable()
                 // 8 nov notte (il signore, video 21:57: «stacco e discrepanza sui colori… deve sembrare un'unica scheda»): niente più
                 // «cappello» sopra la pagina (uno sfondo in più, con i quadretti sfasati e il chiarore che ripartiva sotto l'ora). Lo
