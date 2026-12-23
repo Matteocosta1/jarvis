@@ -212,17 +212,4 @@ final class RuotaCorona: NSObject, ObservableObject {
         creataDa = Date()
         Suoni.tonoOlo()
     }
-
-    /// L'icona `k` è in alto con l'ologramma acceso (per l'anello di selezione).
-    /// v266 (il signore: «quando ruoti devono essere tutte alla stessa bassa luminosità, diventano luminose quando le scegli»):
-    /// l'anello si accende solo quando l'ologramma è nato, non mentre gira.
-    func selezionata(_ k: Int) -> Bool { vivo && scelta == k && creataDa != nil }
-
-    /// La lente sull'icona di angolo `x`: cresce fino a 1,5 in alto (a metà fra due, 1,25 tutte e due).
-    func scala(base x: Double, passo: Double) -> CGFloat {
-        guard lente > 0.001 else { return 1 }
-        var d = abs(RuotaCorona.normale(x + giro - RuotaCorona.alto))
-        d = min(d, RuotaCorona.due - d)
-        return CGFloat(1 + 0.5 * lente * exp(-pow(d / (passo * 0.6), 2)))
-    }
 }

@@ -887,6 +887,8 @@ struct ContentView: View {
         @ObservedObject var dock: LenteDock
         let frase: String
         let voce: Bool
+        @State private var alta = 1                   // quante righe servirebbero
+        @State private var righe = 1                  // quante sono aperte
 
         var body: some View {
             let rullo = dock.x != nil
@@ -903,10 +905,22 @@ struct ContentView: View {
                     .frame(width: 176, alignment: .leading)
                 } else {
                     riga.lineLimit(2).truncationMode(.head)       // mentre parla si vede la fine della frase, quella appena detta
+                        .fixedSize(horizontal: false, vertical: true)
+                        .onGeometryChange(for: CGFloat.self) { $0.size.height } action: { h in
+                            alta = h > 24 ? 2 : 1
+                            apri(alta)
+                        }
                 }
             }
-            .frame(minHeight: 17, alignment: .topLeading)
-            .animation(.timingCurve(0.32, 0.72, 0, 1, duration: 0.2), value: frase.count > 48)
+            .frame(height: CGFloat(righe) * 17, alignment: .bottomLeading)
+            .clipped()
+            .onChange(of: rullo) { _, su in apri(su ? 1 : alta) }
+        }
+
+        /// La chat si accorcia (o si riallunga) insieme alla riga che si apre.
+        private func apri(_ n: Int) {
+            guard n != righe else { return }
+            withAnimation(.timingCurve(0.32, 0.72, 0, 1, duration: 0.2)) { righe = n }
         }
 
         private var riga: some View {

@@ -600,13 +600,6 @@ final class Filo: ObservableObject {
         return true
     }
 
-    /// 5 dic: la tab bassa si è aperta sotto la alta ingrandita: la alta scende alla misura che non la copre (con la molla).
-    func adattaZoom() {
-        let m = ZoomTab.massimoAlta
-        guard scala > m + 0.001 else { return }
-        withAnimation(ZoomTab.molla) { scala = m }
-    }
-
     /// 5 dic · lo zoom della tab a voce («ingrandisci la tab», «tab normale»): la stessa molla del pizzico; da compatta si riapre.
     func zoom(_ grande: Bool) {
         let m: CGFloat = grande ? min(ZoomTab.grande, ZoomTab.massimoAlta) : 1
