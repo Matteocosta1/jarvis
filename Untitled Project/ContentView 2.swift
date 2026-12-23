@@ -1385,6 +1385,11 @@ struct ContentView: View {
         palco.prepara(tutteLeIcone.map { (gruppo: $0.gruppo, icona: $0.icona, nome: $0.nome) }, angoli: angoli)
         palco.apri = { k in toccaIcona(k) }
         palco.pizzicoIniziato = { if tendinaTrascina != 0, !tendinaAperta { chiudiTendina() } }
+        palco.sgombra = {                                                        // un comando a voce per l'interfaccia: la sezione davanti va da parte, viva
+            let davanti = pila.voceDavanti != nil
+            liberaSopra()
+            if davanti { naviga.chiesta = .aggancio }
+        }
         palco.installa()
         Task { @MainActor in                                                      // la finestra può arrivare un attimo dopo
             for _ in 0..<20 where !palco.installato {
@@ -1852,6 +1857,7 @@ struct ContentView: View {
             fatto()
             let cerano = !pila.voci.isEmpty
             chiudiTutteLeSezioni()
+            if !cerano, palco.unPassoIndietro(tutto: true) { return }          // MARK XVI: nessuna sezione e i cerchi in scena: si torna alle icone
             if parla && cerano { jarvis.annuncia(Battute.chiusoTutto()) }      // 12.0 (10): «Fatto, Sir. Tavolo sgombro.»
         case .chiudiSezione(let nome):
             guard let v = pila.voci.first(where: { $0.sezione.nome == nome }) else { dici("La sezione \(nome) non è aperta, Sir."); return }

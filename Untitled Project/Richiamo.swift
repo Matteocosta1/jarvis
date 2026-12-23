@@ -362,6 +362,8 @@ final class Richiamo {
                 if trovato == nil, !soloNome {
                     let t = segmento.trimmingCharacters(in: CharacterSet(charactersIn: " ,.!?;:"))
                     if let c = ComandoTab.riconosci(t), c.valeSenzaNome { trovato = t; soloDopoNome = false }
+                    // MARK XVI: lo stesso per l'interfaccia, col verbo e con JARVIS davanti («apri i cerchi», «apri Perception»)
+                    else if PalcoIcone.attuale?.libero == true, ComandoPalco.capisci(t)?.esplicito == true { trovato = t; soloDopoNome = false }
                 }
                 // decisione del signore (24 ott, M8): mentre usa l'orologio, per 10 secondi l'iPhone non prende le frasi senza «Jarvis»
                 // (sentirebbe la domanda fatta al polso, o la voce dell'orologio, e risponderebbe anche lui)

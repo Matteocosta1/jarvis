@@ -46,7 +46,12 @@ final class PalcoIcone: NSObject {
     func libera(_ si: Bool) {
         libero = si
         if !si, dita > 0 { perse() }
+        if si, let c = inAttesa { inAttesa = nil; if CACurrentMediaTime() < attesaFino { esegui(c) } }
     }
+    /// Un comando a voce detto con una sezione (o la tastiera, la tendina) davanti: la schermata si libera e poi si fa.
+    var sgombra: () -> Void = {}
+    private var inAttesa: ComandoPalco?
+    private var attesaFino: Double = 0
     /// Un pizzico comincia: la tendina tirata a metà risale.
     var pizzicoIniziato: () -> Void = {}
     /// La corona sullo schermo (coordinate della finestra) e il suo lato: da lì il centro e la misura vera.
@@ -314,10 +319,45 @@ final class PalcoIcone: NSObject {
     /// Il tasto VISTA: il gradino dopo.
     func vista() {
         guard fisica.avviata else { return }
-        ruota.spegni()
-        fisica.cambiaVista(CACurrentMediaTime())
-        sveglia()
+        esegui(.vista)
     }
+    /// I comandi a voce (ComandoPalco): la stessa scala delle dita. Con una sezione davanti prima va da parte (resta aperta).
+    /// Falso: adesso non si può (l'avvio, o con una sezione davanti è una frase sua): la frase va avanti. Niente da chiudere: il suono dell'errore.
+    func comando(_ c: ComandoPalco) -> Bool {
+        guard fisica.avviata, !angoli.isEmpty else { return false }
+        if libero { if !esegui(c) { Suoni.errore() }; return true }
+        switch c {
+        case .vista, .chiudi: return false                             // con una sezione davanti queste frasi sono sue
+        default: break
+        }
+        inAttesa = c
+        attesaFino = CACurrentMediaTime() + 3
+        sgombra()
+        return true
+    }
+    @discardableResult private func esegui(_ c: ComandoPalco) -> Bool {
+        let adesso = CACurrentMediaTime(), f = fisica
+        func quale(_ nome: String) -> Int? { f.cerchi.firstIndex { $0.nome == nome } }
+        var fatto = true
+        ruota.spegni()
+        switch c {
+        case .icone: f.mostraIcone(adesso)
+        case .reattore: f.soloReattore(adesso)
+        case .cerchi: f.mostraCerchi(adesso)
+        case .vista: f.cambiaVista(adesso)
+        case .apri(let nome): if let i = quale(nome) { f.apriCerchio(i, adesso) } else { fatto = false }
+        case .chiudi(let nome):
+            if let nome { fatto = quale(nome).map { f.chiudiCerchio($0, adesso) } ?? false } else { fatto = f.chiudiCerchio(nil, adesso) }
+        }
+        sveglia()
+        return fatto
+    }
+    /// «Chiudi», «indietro» detti da soli con JARVIS davanti: un gradino indietro, se i cerchi sono in scena. `tutto`: fino alle icone.
+    func unPassoIndietro(tutto: Bool = false) -> Bool {
+        guard libero, fisica.attiva else { return false }
+        return esegui(tutto ? .icone : .chiudi(nil))
+    }
+
     /// Toccata la tab bassa ripiegata: chi arriva dopo vince, la ruota torna a posto e i cerchi aperti si chiudono.
     func lasciaIlPosto() {
         ruota.spegni()

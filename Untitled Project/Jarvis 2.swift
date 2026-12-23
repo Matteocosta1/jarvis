@@ -1754,6 +1754,11 @@ final class Jarvis: NSObject, ObservableObject {
         // nel lavoro insieme (un post) «torna indietro» è la versione di prima: chiudeva la sezione davanti e la versione restava
         if Sessione.condivisa.aperta, [nil, "Social"].contains(Regia.condivisa.davantiNome),
            ["torna indietro", "indietro"].contains(Regia.paroleComando(detta).joined(separator: " ")) { return false }
+        // MARK XVI: muoversi nell'interfaccia («apri i cerchi», «apri Perception», «solo il reattore»…): la stessa scala delle dita, senza cervello
+        if let c = ComandoPalco.riconosci(detta), PalcoIcone.attuale?.comando(c) == true {
+            UIImpactFeedbackGenerator(style: .medium).impactOccurred()
+            return true
+        }
         // build 23: gli Occhi alla Stark («mostra le etichette», «scansione olografica», «cerca questo sul web»…), a frase esatta
         if !lidarAperto, let o = ComandoOcchi.riconosci(frase) { eseguiOcchi(o); return true }   // dentro LiDAR no: lì la fotocamera è sua
         // 16 dic: la frase lunga che finisce con l'ordine dei raggi X («… ok, apri visione raggi X»); con Studio davanti no: lì «raggi X»
@@ -1790,6 +1795,11 @@ final class Jarvis: NSObject, ObservableObject {
             let tutto = ["home", "schermata", "inizio", "tutto"].contains { frase.lowercased().contains($0) }
             if !tutto, let t = AppAperta.torna ?? PaginaObiettivo.torna {
                 t()
+                UIImpactFeedbackGenerator(style: .medium).impactOccurred()
+                return true
+            }
+            // MARK XVI: niente davanti e i cerchi in scena: «chiudi», «indietro» scendono un gradino della scala («torna alla home» fino alle icone)
+            if PalcoIcone.attuale?.unPassoIndietro(tutto: tutto) == true {
                 UIImpactFeedbackGenerator(style: .medium).impactOccurred()
                 return true
             }
@@ -3146,6 +3156,7 @@ final class Jarvis: NSObject, ObservableObject {
         // test delle 17:05, tre chiamate), e così la risposta a «Sir, quale tab?»
         let detta = Jarvis.togliRichiamo(frase).0
         if ComandoTab.riconosci(detta) != nil { return true }
+        if ComandoPalco.riconosci(detta) != nil { return true }                  // MARK XVI: icone e cerchi, anche questi li fa l'app
         // 22 dic (debug): le chiamate («chiamami alle 8») le fa l'app senza cervello, e non erano qui: a ogni «chiamami…» partiva
         // comunque la risposta anticipata del cervello, pagata e buttata
         if ChiamateAVoce.capisci(FineFrase.ultimaIntenzione(frase), consuma: false) != nil || (ChiamataJarvis.attiva && ComandoChiamata.congedo(frase)) { return true }

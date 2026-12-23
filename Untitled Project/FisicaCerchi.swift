@@ -267,7 +267,62 @@ final class FisicaCerchi {
     /// Il tasto VISTA: il gradino dopo. Dal reattore solo tornano le icone, dalle icone i cerchi, dai cerchi le icone.
     func cambiaVista(_ ora: Double) {
         if !attiva, !fuori { porta(fuori: true, ora); return }
-        vai(metaVista == 1 || vista > 0.5 ? 0 : 1, ora)
+        if metaVista == 1 || vista > 0.5 { mostraIcone(ora) } else { mostraCerchi(ora) }
+    }
+
+    // A voce (ComandoPalco) e col tasto VISTA: la stessa scala, gli stessi suoni delle dita.
+
+    /// Un cerchio chiesto quando i cerchi non ci sono ancora: si apre appena sono arrivati, un gradino dopo l'altro.
+    private var daAprire = -1
+    /// «Solo il reattore» detto dai cerchi: tornate le icone, rientrano.
+    private var poiDentro = false
+    private func scorda() { daAprire = -1; poiDentro = false }
+
+    func mostraIcone(_ ora: Double) {
+        scorda()
+        guard attiva else { porta(fuori: true, ora); return }
+        guard metaVista != 0 else { return }
+        vai(0, ora)
+        suona(.cerchiVia)
+    }
+
+    func soloReattore(_ ora: Double) {
+        scorda()
+        guard attiva else { porta(fuori: false, ora); return }
+        mostraIcone(ora)
+        poiDentro = true
+    }
+
+    /// I cerchi; se ci sono già, quelli aperti si richiudono.
+    func mostraCerchi(_ ora: Double) {
+        scorda()
+        guard avviata else { return }
+        guard attiva, metaVista == 1 else { vai(1, ora); return }
+        if inMano { chiudiTutti(ora); suona(.chiude) }
+    }
+
+    func apriCerchio(_ i: Int, _ ora: Double) {
+        guard avviata, cerchi.indices.contains(i) else { return }
+        scorda()
+        if attiva, metaVista == 1, vista > 0.9 { apri(cerchi[i], true, ora); return }
+        if metaVista != 1 || !attiva { vai(1, ora) }
+        daAprire = i
+    }
+
+    /// Quel cerchio si chiude; senza dire quale, un gradino indietro. Falso: non c'era niente da chiudere.
+    func chiudiCerchio(_ i: Int?, _ ora: Double) -> Bool {
+        guard let i else { return indietro(ora) }
+        guard attiva, cerchi.indices.contains(i), cerchi[i].meta == 1 else { return false }
+        scorda()
+        apri(cerchi[i], false, ora)
+        return true
+    }
+
+    /// Un gradino indietro: dal cerchio aperto ai cerchi, dai cerchi alle icone. Dalle icone no: quelle si nascondono solo se lo dice lui.
+    func indietro(_ ora: Double) -> Bool {
+        guard attiva, metaVista != 0 else { return false }
+        if cerchi.contains(where: { $0.meta == 1 }) { scorda(); chiudiTutti(ora); suona(.chiude) } else { mostraIcone(ora) }
+        return true
     }
 
     /// Dove porta il tasto VISTA (0 i cerchi, 1 le icone): il suo disegno.
@@ -351,7 +406,8 @@ final class FisicaCerchi {
             g.nomeDa = -1
             for j in g.accensione.indices { g.accensione[j] = 0 }
         }
-        if attiva { if metaVista == 0 { esci(ora) } else { vista = 1; metaVista = 1; velVista = 0 } }
+        if attiva { if metaVista == 0 { esci(ora); if poiDentro { fuori = false } } else { vista = 1; metaVista = 1; velVista = 0 } }
+        scorda()
         if !attiva, avviata { for k in presenza.indices { presenza[k] = fuori ? 1 : 0 }; daPresenza = presenza }
         ruotaInMano = 0
         premeAlta = 0
@@ -359,7 +415,7 @@ final class FisicaCerchi {
     }
 
     /// Senza passaggio (l'app si chiude in sottofondo, la chat si ripulisce…).
-    func subito(_ ora: Double) { dita = [:]; pinze = []; pizzico = false; if attiva { esci(ora) } }
+    func subito(_ ora: Double) { dita = [:]; pinze = []; pizzico = false; scorda(); if attiva { esci(ora) } }
 
     // MARK: le icone fuori e dentro (TUFFO 2)
 
@@ -453,7 +509,16 @@ final class FisicaCerchi {
         ritiro = FisicaCerchi.piano(ritiro, parole ? 1 : 0, parole ? 0.1 : 0.14, dt)
         if intorno.chat { chiudiTutti(ora) }
         if let m = metaVista { FisicaCerchi.verso(&vista, &velVista, m, 16, 1, dt) }
-        if metaVista == 0, vista <= 0.002 { esci(ora); return true }
+        if metaVista == 0, vista <= 0.002 {
+            esci(ora)
+            if poiDentro { poiDentro = false; volgi(false, ora) }
+            return true
+        }
+        if daAprire >= 0, metaVista == 1, vista > 0.96, !intorno.chat {
+            let i = daAprire
+            daAprire = -1
+            apri(cerchi[i], true, ora)
+        }
         if vista == 1, intorno.giroRuota != 0 { arrivati() }
         for g in cerchi {
             if let m = g.meta { FisicaCerchi.verso(&g.e, &g.ve, m, m == 1 ? 17 : 20, m == 1 ? 0.9 : 1, dt) }
@@ -724,6 +789,7 @@ final class FisicaCerchi {
     /// Un dito si appoggia. Vero: è cominciato un pizzico (da qui in poi le dita sono dei cerchi).
     func dito(giu id: Int, _ x: Double, _ y: Double, _ ora: Double, mouse: Bool = false) -> Bool {
         guard avviata, !intorno.chat else { return false }
+        scorda()                                                               // le dita decidono: quello che aspettava non parte più
         if dita[id] != nil { _ = dito(su: id, ora, annullato: true) }          // un dito perso per strada: si lascia prima il suo pizzico
         let p = Dito(id: id, x: x, y: y, t: ora, cerchio: sotto(x, y, 12))
         var compagno: Dito?, dm = Double.infinity

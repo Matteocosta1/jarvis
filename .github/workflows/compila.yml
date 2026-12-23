@@ -58,6 +58,9 @@ jobs:
           esito=0
           xcrun swiftc -O -parse-as-library "Untitled Project/FisicaCerchi.swift" .github/prove/ProvaPalco.swift -o prova-palco 2>&1 | tee prove-palco.log || esito=1
           if [ "$esito" = "0" ]; then ./prova-palco 2>&1 | tee -a prove-palco.log || esito=1; fi
+          python3 .github/prove/estrai_palco.py . estratti-palco.swift 2>&1 | tee -a prove-palco.log || esito=1
+          xcrun swiftc -O -parse-as-library estratti-palco.swift "Untitled Project/ComandoPalco.swift" .github/prove/ProvaFrasiPalco.swift -o prova-frasi 2>&1 | tee -a prove-palco.log || esito=1
+          if [ "$esito" = "0" ]; then ./prova-frasi 2>&1 | tee -a prove-palco.log || esito=1; fi
           { echo "## Prove del palco"; echo '```'; tail -130 prove-palco.log; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
           exit $esito
 
