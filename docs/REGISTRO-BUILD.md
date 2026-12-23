@@ -5171,3 +5171,23 @@ Il numero resta 16.0 (1): la build non è ancora stata caricata. Cervello, serve
   Quella di prima (il cerchio pieno) è nel commit 4d4b787.
 - **Ricontrollo della sera:** una sezione messa da parte non riceveva più gli aggiornamenti di fine movimento (nato dalla correzione delle sezioni dietro): corretto prima di qualsiasi controllo.
 - **Controlli di GitHub:** dalle 19:25 sei giri mai partiti, GitHub senza Mac liberi; **il settimo (73de07f, icona compresa) VERDE alle 21:17: 0 errori, 0 warning, prove del dialogo, della voce e del palco verdi** (15 minuti e mezzo, gratis). 0 $. Pronta per l'Archive.
+
+## 23 dic 2026, 21:26 · 16.0 (1) · ULTIMI MIGLIORAMENTI SICURI (il signore: «fai tutto con "massima competenza" quello che pensi renda l'app migliore in modo sicuro»)
+Il numero resta 16.0 (1). Cervello, ascolto, telefonata, grafica, suoni e mockup: non toccati. Costo API 0 $. Provato tutto su un ramo a parte (`claude/controllo-23dic`): il ramo di Xcode si è mosso solo a controllo verde.
+- **Nell'app (iPhone):**
+  1. **chat:** a ogni parola sentita e a ogni pezzo di risposta si rifacevano tutte le righe (fino a 60, gesti compresi), perché due funzioni scritte nella schermata le facevano sembrare sempre nuove. Ora `RigaChat` riceve
+     solo il messaggio e se la chat è ferma: si rifà solo la riga che cambia. Disegno, stampa, svuotamento e swipe identici. Ricontrollate le foto e i file nei messaggi: il file è sempre scritto prima che il messaggio compaia;
+  2. **misura dei fotogrammi:** uscendo dall'app a metà di un movimento, la pausa fuori contava come migliaia di fotogrammi persi. Quella misura ora si butta, quelle già finite partono lo stesso;
+  3. **suoni:** due lettori pronti per i suoni delle sezioni (come prima della 16.0) e quattro solo per quelli in fila (tocco, scatti, tono, click). Stessi file, volumi e istanti.
+- **Sul server (già attivi, valgono anche per la 15.0 (34)):**
+  1. **`jarvis-fotogrammi` v7:** accetta i nomi della schermata nuova (`palco-icone`, `palco-cerchi`, `palco-cerchio`, `palco-ruota`, `palco-rullo`). Provata dal vivo;
+  2. **indice `jarvis_consumi (servizio, creato)`:** a ogni frase detta il cervello legge le ultime righe «silenzio_sbagliato» prima di chiamare il modello, e il database scorreva tutta la tabella: 104 ms di media, fino a 5,6 s.
+     Ora 0,08 ms, stesso risultato (`supabase/sql/2026-12-23-consumi-indice.sql`);
+  3. **`social` v16:** i motivi di Meta arrivavano in inglese a schermo e a voce, ora sono in italiano; i rivali si leggono anche col collegamento di Instagram caduto;
+  4. **`social-token` v14** (prima mancava dal repository): se la chiave in tabella è annullata e nel segreto `INSTAGRAM_TOKEN` ce n'è una nuova che funziona, prende quella.
+- **Trovato e non risolvibile da qui:** dalle 18:15 circa Meta ha chiuso il collegamento di Instagram: SOCIAL e le notifiche di Instagram sono fermi finché il signore non crea una chiave nuova.
+- **Non applicato, aspetta la sua risposta:** un secondo indice per la sezione Costi (Supabase ha chiesto conferma e non l'ha avuta).
+- **Prove (qui, sul codice vero):** banco dei gesti 289 verdi (nuova: 60.000 passi con fotogrammi irregolari, doppi e pause fino a 40 s), palco 151, frasi del palco 111, voce 348, dialogo, funzioni di Social 80.
+- **Apple Watch:** nessuna modifica: la chat a righe, la misura e i suoni delle sezioni sono dell'iPhone.
+- **Da provare sul telefono:** i 120 Hz (ora si misurano), i suoni, le vibrazioni, i pizzichi, la voce vera.
+- **Controllo di GitHub:** primo giro senza Mac liberi, **il secondo (757803d) VERDE alle 22:29: 0 errori, 0 warning, prove del dialogo, della voce e del palco verdi** (15 minuti, gratis). 0 $. Pronta per l'Archive.
