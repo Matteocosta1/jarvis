@@ -5166,4 +5166,8 @@ Il numero resta 16.0 (1): la build non è ancora stata caricata. Cervello, serve
 - **Lasciato com'è:** le tab che si nascondono dopo 10 s, l'altezza delle icone in alto (34 punti), il tocco sulle icone fermo mentre JARVIS elabora.
 - **Da provare sul telefono:** i 120 Hz, i suoni e le vibrazioni, i pizzichi, le frasi a voce vera, il menu della fotocamera.
 - **La misura:** la funzione `jarvis-fotogrammi` pubblicata scarta ancora i nomi della schermata nuova: va pubblicata col via del signore (gratis, non è il cervello).
-- **Controlli di GitHub:** 1° (6a7ed81) non partito, GitHub senza Mac liberi.
+- **Icona nuova dell'app** (il signore, 20:48: «questa dovrà essere la nuova icona», la sfera a triangoli dentro la ghiera): iPhone, Mac e orologio, nella stessa build. È la sua immagine com'è, portata da 1080 a 1024 punti
+  (la misura di Apple). Provata coi tagli dell'iPhone e dell'orologio, da 180 a 48 punti: niente del disegno viene tagliato. Le versioni «scura» e «colorata» le fa iOS da sé, come con quella di prima.
+  Quella di prima (il cerchio pieno) è nel commit 4d4b787.
+- **Ricontrollo della sera:** una sezione messa da parte non riceveva più gli aggiornamenti di fine movimento (nato dalla correzione delle sezioni dietro): corretto prima di qualsiasi controllo.
+- **Controlli di GitHub:** dalle 19:25 sei giri mai partiti, GitHub senza Mac liberi (nessun errore del codice, 0 minuti, 0 $).
