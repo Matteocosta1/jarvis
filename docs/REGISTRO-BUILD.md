@@ -5068,3 +5068,15 @@ Sul mockup «JARVIS Prove» (versione 1797951823-be33). Scartate: Incastro, Fasc
   - tinta (72,226,232) su tutte le 30 sezioni, tasti pieni e anteprime comprese; restano fuori foto, icone del tempo, arancio, verde e rosso degli avvisi.
 - **Prove:** pizzico, tab, cerchi, 138 gesti a caso, due avvii di fila: 0 errori. **Non provato:** 120 Hz e pizzico sull'iPhone, Safari.
 - **Da confermare col signore:** MISTO o MEZZO (stessa tinta, cambia quanto è scuro il vetro); TUFFO; DEFINITI.
+
+## 23 dic 2026, 03:31–04:10 · MARK XVI, grafica: le scie che creano le icone, l'icona al centro (niente ancora nell'app)
+- **03:31, il signore:** colore **MISTO confermato**. L'icona al centro del cerchio aperto non più bianca: «luminosa come quella della click wheel quando viene selezionata» oppure nel verde Misto.
+- **03:32:** «versioni di schegge veramente cool, più veloci, più fluide… creano proprio la scia e creano le icone».
+- **«JARVIS Prove» aggiornata:**
+  - ICONE, tre versioni nuove (motore `scie` in legame.js): le scintille stanno sui tratti veri del disegno e sul bordo del vetro; al rientro si sfila prima il lato vicino al nucleo, la strada è una
+    spirale vera attorno al reattore (raggio e angolo), la coda sono i punti appena passati. GALASSIA: i cinque gruppi come cinque bracci. COMETE: ogni icona si stringe in un filo di luce.
+    VORTICE: ogni scintilla per conto suo. Durata circa 3-4 decimi al rientro, 4-5 all'uscita. Restano SCHEGGE e TUFFO;
+  - CENTRO: ACCESA (vetro col bordo di luce della selezione), MISTO (solo il disegno, nel verde), BIANCA (com'era). Tolta la fila COLORE.
+- **Per l'app:** i punti dei disegni vanno calcolati prima (la prima volta costavano fino a 220 ms in un colpo); poi un fotogramma costa 0,5-0,8 ms di media, 3 al massimo (misurato nel browser).
+- **Prove:** pizzico, tab, cerchi, 10 combinazioni, 81 gesti a caso: 0 errori. **Non provato:** 120 Hz e pizzico sull'iPhone, Safari.
+- **Da scegliere col signore:** GALASSIA, COMETE o VORTICE; ACCESA o MISTO al centro.
