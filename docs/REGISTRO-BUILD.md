@@ -5080,3 +5080,20 @@ Sul mockup «JARVIS Prove» (versione 1797951823-be33). Scartate: Incastro, Fasc
 - **Per l'app:** i punti dei disegni vanno calcolati prima (la prima volta costavano fino a 220 ms in un colpo); poi un fotogramma costa 0,5-0,8 ms di media, 3 al massimo (misurato nel browser).
 - **Prove:** pizzico, tab, cerchi, 10 combinazioni, 81 gesti a caso: 0 errori. **Non provato:** 120 Hz e pizzico sull'iPhone, Safari.
 - **Da scegliere col signore:** GALASSIA, COMETE o VORTICE; ACCESA o MISTO al centro.
+
+## 23 dic 2026, 03:58–05:30 · MARK XVI, grafica: IL SETUP SCELTO DAL SIGNORE (mock «JARVIS Prove» 1798000204-511e; sorgenti in prove-sorgenti/23dic-0530)
+- **Il setup (04:53 e 05:19):** icone TUFFO 2 · cerchi IBRIDI (tinta delle fasce del reattore) · centro LUCE con le parentesi quadre · ruota **GHIERA 3** · filo **NIENTE** · colore MISTO. «Molto molto bella, complimenti».
+- **Bocciati:** COMETE, VORTICE, SCHEGGE, OLOGRAMMI, ACCESA, BIANCA; i fili TRATTI, TACCHE, ARCO e il punto con la diagonale; l'avvio con le scie («una delle cose più brutte»).
+- **LA SCALA (05:01, regola fissa):** reattore › icone › cerchi › cerchio aperto. Un pizzico = uno scalino, avanti o indietro. Si resta lì finché non decide lui: niente dito sull'anello, niente mouse,
+  niente timer, nemmeno sui cerchi aperti. All'avvio le icone si caricano attorno al reattore e lì restano. Il tasto VISTA fa lo scalino dopo.
+- **LE TAB (05:18, regola fissa):** un cerchio aperto disturba solo la tab che toccherebbe davvero. PERCEPTION: la tab alta sparisce e, chiuso, riappare dov'era. BIOMETRICS e INTELLIGENCE: la bassa diventa piccola,
+  poi torna. Icone fuori/dentro e gli altri cerchi non le muovono. La tab segue l'apertura del cerchio punto per punto, anche a metà pizzico. Chi arriva dopo vince. Mai «NESSUNA NOTIFICA».
+- **ICONE VIVE (04:14):** la scelta al centro del cerchio si anima, 27 disegni divisi nelle loro 86 parti (vive.js). Mail rifatta (05:03): la busta si apre, esce la lettera, il pallino sparisce.
+- **SUONI SUOI (Pixabay, file originali in prove-sorgenti/suoni-signore):** icone fuori (stirato a 0,455 s senza cambiare nota), dentro lo stesso **al contrario** (0,367 s); cerchio aperto 0,322 s (le icone si accendono a
+  tempo col suono: 200 ms / (n−1)), chiuso al contrario; sezione che si apre 0,34 s, a fine caricamento, su tutte le sezioni. Sempre alla stessa velocità. Il cambio icone › cerchi resta il suono di prima (05:04).
+- **AVVIO (04:45–05:12):** ogni icona si accende al suo posto sul suo click (0,17 s), niente scie. Tab bassa e ologrammi in alto nascono insieme su «Importing» (10,02 s) e si spengono insieme (ultima icona + 0,2 s, 0,34 s).
+  Sotto J.A.R.V.I.S. le lettere che girano: a ogni click ne gira una di AVVIO SISTEMI, poi SISTEMI IN LINEA, poi MARK XVI.
+- **CHAT (05:09):** il reattore piccolo torna accanto alle icone in alto; IN ATTESA e il parlato allineati a sinistra col titolo.
+- **La tab alta si ingrandisce** anche con un dito dentro e uno fuori entro 56 punti, e con la bassa aperta (la lista si accorcia).
+- **Prove:** scala, logica delle tab, 35 sezioni, 48 tasti, 154 gesti a caso: 0 errori. Non provato: 120 Hz, pizzico sull'iPhone.
+- **05:21, il signore:** «inizia a scrivere la nuova build». Il [compila] resta fermo fino al suo via.
