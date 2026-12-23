@@ -145,6 +145,24 @@ struct RigaAnimata<Contenuto: View>: View {
     }
 }
 
+/// 23 dic (MARK XVI) · una riga della chat riceve solo quello che le serve, così SwiftUI vede da sé che non è cambiata. Prima le due funzioni scritte
+/// nella schermata la facevano sembrare sempre nuova: a ogni parola sentita e a ogni pezzo di risposta si rifacevano tutte (fino a 60), gesti compresi.
+/// Adesso si rifà solo quella che cambia. Disegno, stampa, svuotamento e swipe restano identici.
+struct RigaChat: View {
+    let m: Messaggio
+    /// Solo a chat ferma il messaggio si può togliere dallo schermo.
+    let attivo: Bool
+    /// Serve solo per togliere il messaggio: qui non si osserva.
+    let jarvis: Jarvis
+
+    var body: some View {
+        RigaAnimata { q in RigaMessaggio(m: m, rimescola: q) }
+            .modifier(ScivolaVia(attivo: attivo) {                             // 13.9 (16): via dallo schermo
+                withAnimation(.timingCurve(0.2, 0.8, 0.2, 1, duration: 0.22)) { jarvis.togliDalloSchermo(m.id) }
+            })
+    }
+}
+
 /// Gli effetti sulla chat intera: nascosta all'avvio, caricamento HUD, stampa con la riga ciano, barra dello svuotamento.
 struct EffettiChat: ViewModifier {
     let regia: RegiaChat

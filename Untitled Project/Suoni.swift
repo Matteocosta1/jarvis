@@ -178,8 +178,10 @@ enum Suoni {
     static func preparaPagine() {
         // 8 nov notte: anche i suoni dell'apertura delle sezioni (vedi schedaApre)
         // 23 dic (MARK XVI): anche loro, il tocco, gli scatti, il tono e i click in alto suonano dalla coda delle tab
-        for n in ["sparisce-lampo", "caricaolo", "scelta", "scheda", "schedapronta", "sezione", "apertura", "aperturacamera",
-                  "tick", "ruota", "olo", "dock", "clicktesta", "plim"] { if let u = file(n) { SuoniTab.condivisi.pronto(u) } }
+        for n in ["sparisce-lampo", "caricaolo", "scelta", "scheda", "schedapronta", "sezione", "apertura", "aperturacamera"] {
+            if let u = file(n) { SuoniTab.condivisi.pronto(u, quanti: SuoniTab.aSezione) }
+        }
+        for n in ["tick", "ruota", "olo", "dock", "clicktesta", "plim"] { if let u = file(n) { SuoniTab.condivisi.pronto(u, quanti: SuoniTab.aRaffica) } }
         // 15.0 (6): i suoni delle tab hanno i loro lettori e il loro motore della vibrazione, fuori dallo schermo (SuoniTab)
         var tab: [String: URL] = [:]
         for n in ["filo", "filovia", "tabvia", "icone", "iconevia", "cerchio", "cerchiovia"] { if let u = file(n) { tab[n] = u } }
@@ -547,18 +549,21 @@ nonisolated final class SuoniTab: @unchecked Sendable {
         lucchetto.lock(); finoA = max(finoA, Date().addingTimeInterval(secondi)); lucchetto.unlock()
     }
 
+    /// Quanti lettori tenere pronti: due per i suoni delle sezioni (come prima), quattro per quelli brevi che arrivano in fila (tocco, scatti, click).
+    static let aSezione = 2, aRaffica = 4
+
     /// I lettori di un file; la prima volta si preparano.
-    private func fila(_ url: URL) -> [AVAudioPlayer] {
+    private func fila(_ url: URL, _ quanti: Int) -> [AVAudioPlayer] {
         let nome = url.lastPathComponent
         if let l = lettori[nome] { return l }
-        let l = lettoriPer(url, quanti: 4)
+        let l = lettoriPer(url, quanti: quanti)
         lettori[nome] = l
         return l
     }
 
     /// Quello libero, a turno; se suonano tutti, quello partito per primo ricomincia.
-    private func libero(_ url: URL) -> AVAudioPlayer? {
-        let l = fila(url), nome = url.lastPathComponent
+    private func libero(_ url: URL, _ quanti: Int) -> AVAudioPlayer? {
+        let l = fila(url, quanti), nome = url.lastPathComponent
         guard !l.isEmpty else { return nil }
         let t = turno[nome] ?? 0
         let k = (0..<l.count).map { (t + $0) % l.count }.first { !l[$0].isPlaying } ?? t % l.count
@@ -567,9 +572,9 @@ nonisolated final class SuoniTab: @unchecked Sendable {
     }
 
     /// All'avvio: i lettori di un file pronti prima che servano.
-    func pronto(_ url: URL) {
+    func pronto(_ url: URL, quanti: Int) {
         coda.async { [self] in
-            _ = fila(url)
+            _ = fila(url, quanti)
             guard osservatori.isEmpty else { return }
             leggiUscita()
             let nc = NotificationCenter.default
@@ -593,7 +598,7 @@ nonisolated final class SuoniTab: @unchecked Sendable {
     /// Un suono breve, subito (il tocco, uno scatto, un click).
     func breve(_ url: URL, volume: Float) {
         coda.async { [self] in
-            guard let p = libero(url) else { return }
+            guard let p = libero(url, SuoniTab.aRaffica) else { return }
             if p.isPlaying { p.pause() }
             p.currentTime = 0
             p.volume = volume
@@ -608,7 +613,7 @@ nonisolated final class SuoniTab: @unchecked Sendable {
         let chiesto = CACurrentMediaTime()
         BattitoMani.ignora(per: anticipo + 0.5)
         coda.async { [self] in
-            guard let p = libero(url) else { return }
+            guard let p = libero(url, SuoniTab.aSezione) else { return }
             p.stop()
             p.currentTime = 0
             p.volume = volume
@@ -624,7 +629,7 @@ nonisolated final class SuoniTab: @unchecked Sendable {
     /// Una sezione si apre: a volume pieno; l'apertura di prima si ferma.
     func apertura(_ url: URL) {
         coda.async { [self] in
-            guard let p = libero(url) else { return }
+            guard let p = libero(url, SuoniTab.aSezione) else { return }
             if let prima = aperta, prima !== p { prima.stop() }
             p.stop()
             p.currentTime = 0

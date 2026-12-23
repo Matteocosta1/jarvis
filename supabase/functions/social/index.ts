@@ -34,13 +34,32 @@ async function token(): Promise<string> {
   const { data } = await db.from("social_token").select("token").eq("id", 1).maybeSingle();
   return data?.token ?? env("INSTAGRAM_TOKEN");
 }
+// 23 dic (la sera in cui Meta ha chiuso il collegamento: password cambiata, o sessione chiusa da loro): i motivi di Meta arrivano in inglese e tecnici, e l'app li
+// leggeva così, a schermo e a voce. Qui diventano italiano, senza punto finale: l'app ci mette davanti «Instagram non risponde, Sir: » o «Non è andata,
+// Sir: ». Il testo di Meta resta nei registri, senza la chiave.
+class Motivo extends Error {}
+const senzaChiave = (t: string) => t.replace(/access_token=[^&\s)"']+/g, "access_token=…");
+function umano(e: any, stato: number): string {
+  const codice = Number(e?.code) || 0, sotto = Number(e?.error_subcode) || 0, testo = String(e?.message ?? "");
+  if (codice === 190 || /access token/i.test(testo)) {
+    return sotto === 460 || /invalidated/i.test(testo) ? "Meta ha chiuso il collegamento, va rifatto" : "il collegamento è scaduto, va rifatto";
+  }
+  if (sotto === 2534022 || /outside (of )?(the )?allowed window/i.test(testo)) return "sono passate più di 24 ore, non si può più rispondere";
+  if ([4, 17, 32, 613].includes(codice) || stato === 429) return "troppe richieste in poco tempo, riprovi tra un'ora";
+  if (codice === 3 || codice === 10 || (codice >= 200 && codice < 300)) return "manca il permesso per questa azione";
+  if (codice === 1 || codice === 2 || stato >= 500) return "un guasto temporaneo dall'altra parte, riprovi tra poco";
+  return "la richiesta non è stata accettata";
+}
 async function ig(t: string, percorso: string, params: Record<string, string> = {}, metodo = "GET", corpo?: Record<string, unknown>) {
   const u = new URL(G + percorso);
   for (const [k, v] of Object.entries(params)) u.searchParams.set(k, v);
   u.searchParams.set("access_token", t);
   const r = await fetch(u, metodo === "GET" ? {} : { method: metodo, headers: { "content-type": "application/json" }, body: JSON.stringify(corpo ?? {}) });
   const d = await r.json().catch(() => ({}));
-  if (!r.ok || d.error) throw new Error(d?.error?.message ?? `Instagram ${r.status}`);
+  if (!r.ok || d.error) {
+    console.log(`instagram ${percorso} ${r.status}: ${senzaChiave(JSON.stringify(d?.error ?? {})).slice(0, 400)}`);
+    throw new Motivo(umano(d?.error, r.status));
+  }
   return d;
 }
 const k = (n: number) => n >= 1e6 ? (n / 1e6).toFixed(1).replace(".", ",") + "M" : n >= 1e4 ? (n / 1e3).toFixed(1).replace(".", ",") + "K" : n.toLocaleString("it-IT");
@@ -85,7 +104,8 @@ async function rivali(c: any) {
   }
   if (c.op === "togli") await db.from("social_rivali").delete().eq("username", nome);
   const { data: righe } = await db.from("social_rivali").select("username,dati,letto").order("aggiunto");
-  const io = await scopri(f as any, (await ig(await token(), "/me", { fields: "username" })).username).catch(() => null);
+  // 23 dic: anche col collegamento di Instagram caduto i rivali si leggono (hanno la loro chiave): manca solo la riga del signore
+  const io = await (async () => scopri(f as any, (await ig(await token(), "/me", { fields: "username" })).username))().catch(() => null);
   const lista: any[] = [];
   for (const r of righe ?? []) {
     let d = r.dati;
@@ -264,7 +284,7 @@ async function pubblicaOra(t: string, formato: string, url: string, mime: string
   for (let i = 0; i < 40; i++) {                                         // i video si elaborano: fino a 2 minuti
     const s = await ig(t, `/${c.id}`, { fields: "status_code" });
     if (s.status_code === "FINISHED" || (!video && !s.status_code)) break;
-    if (s.status_code === "ERROR" || s.status_code === "EXPIRED") throw new Error("Instagram non ha accettato il file");
+    if (s.status_code === "ERROR" || s.status_code === "EXPIRED") throw new Motivo("Instagram non ha accettato il file");
     await new Promise((r) => setTimeout(r, 3000));
   }
   const p = await ig(t, "/me/media_publish", {}, "POST", { creation_id: c.id });
@@ -276,7 +296,7 @@ async function giro(t: string) {
   const { data: dovuti } = await db.from("social_coda").select("*").eq("stato", "programmato").lte("quando", new Date().toISOString()).limit(3);
   for (const c of dovuti ?? []) {
     try { const id = await pubblicaOra(t, c.formato, c.media_url, c.mime, c.didascalia ?? ""); await db.from("social_coda").update({ stato: "pubblicato", media_id: id }).eq("id", c.id); esiti.push("pubblicato " + c.id); }
-    catch (e) { await db.from("social_coda").update({ stato: "errore", errore: String(e) }).eq("id", c.id); esiti.push("errore " + c.id); }
+    catch (e) { await db.from("social_coda").update({ stato: "errore", errore: senzaChiave(e instanceof Error ? e.message : String(e)) }).eq("id", c.id); esiti.push("errore " + c.id); }
   }
   const { data: imp } = await db.from("social_impostazioni").select("*").eq("id", 1).maybeSingle();
   if (imp?.auto_on && imp.parola) {
@@ -288,7 +308,7 @@ async function giro(t: string) {
         const { data: gia } = await db.from("social_auto_fatti").select("comment_id").eq("comment_id", x.id).maybeSingle();
         if (gia) continue;
         try { await ig(t, "/me/messages", {}, "POST", { recipient: { comment_id: x.id }, message: { text: imp.testo } }); esiti.push("dm a " + x.username); }
-        catch (e) { esiti.push("dm non riuscito: " + String(e)); }
+        catch (e) { esiti.push("dm non riuscito: " + senzaChiave(e instanceof Error ? e.message : String(e))); }
         await db.from("social_auto_fatti").insert({ comment_id: x.id });
       }
     }
@@ -378,5 +398,9 @@ Deno.serve(async (req) => {
       return json({ ok: true });
     }
     return json({ errore: "azione sconosciuta" }, 400);
-  } catch (e) { return json({ errore: String(e instanceof Error ? e.message : e) }, 502); }
+  } catch (e) {
+    if (e instanceof Motivo) return json({ errore: e.message }, 502);
+    console.log(`social ${String(c.azione ?? "")}: ${senzaChiave(String(e instanceof Error ? e.message : e)).slice(0, 400)}`);
+    return json({ errore: "un guasto temporaneo, riprovi tra poco" }, 502);
+  }
 });

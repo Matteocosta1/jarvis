@@ -2451,10 +2451,7 @@ struct ContentView: View {
                 // I messaggi sono al massimo 60 (`salva`): si disegnano sempre tutti, e il conto non si può più sbagliare.
                 VStack(alignment: .leading, spacing: 14) {
                     ForEach(visibili) { m in
-                        RigaAnimata { q in RigaMessaggio(m: m, rimescola: q) }
-                            .modifier(ScivolaVia(attivo: regiaChat.fase == .normale) {          // 13.9 (16): via dallo schermo
-                                withAnimation(.timingCurve(0.2, 0.8, 0.2, 1, duration: 0.22)) { jarvis.togliDalloSchermo(m.id) }
-                            })
+                        RigaChat(m: m, attivo: regiaChat.fase == .normale, jarvis: jarvis)
                             .id(m.id)
                     }
                 }

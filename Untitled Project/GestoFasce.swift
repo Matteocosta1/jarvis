@@ -212,6 +212,20 @@ final class Fotogrammi: NSObject {
     private var righe: [[String: Any]] = []
     private var invio: Task<Void, Never>?
 
+    private override init() {
+        super.init()
+        NotificationCenter.default.addObserver(self, selector: #selector(uscita), name: UIApplication.willResignActiveNotification, object: nil)
+    }
+
+    /// 23 dic (MARK XVI): il signore esce dall'app a metà di un movimento (la ruota resta viva 3 secondi): quella misura si butta. Al ritorno tutta la
+    /// pausa contava come fotogrammi persi. Quelle già finite partono lo stesso.
+    @objc private func uscita() {
+        orologio?.invalidate()
+        orologio = nil
+        nome = nil
+        if !righe.isEmpty { programma() }
+    }
+
     /// Il movimento delle pagine è cambiato (nil = fermo).
     func movimento(_ m: String?, sezioni n: Int) {
         guard m != nome else { return }
