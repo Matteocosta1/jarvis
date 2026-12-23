@@ -98,6 +98,7 @@ final class GestoFascia: NSObject, UIGestureRecognizerDelegate {
         let t = r.translation(in: finestra), v = r.velocity(in: finestra)
         switch r.state {
         case .began, .changed:
+            if PalcoIcone.attuale?.alLavoroColDito == true { fatto = true; return }     // MARK XVI: è arrivato il secondo dito, è un pizzico
             if verso < 0 { seguiFilo(t) } else { seguiPagine(t) }
         case .ended:
             if verso < 0 { fineFilo(t, v) } else { finePagine(t, v) }
@@ -129,6 +130,11 @@ final class GestoFascia: NSObject, UIGestureRecognizerDelegate {
         guard !fatto, t.x > 22, t.x > abs(t.y) * 0.7 else { return }      // 15.0 (5): anche un po' storto (il pollice)
         fatto = true
         apri?()
+    }
+
+    /// MARK XVI: il dito partito in `da` (finestra) sta andando verso una tab da una delle due fasce: è uno swipe, la ruota non lo prende.
+    static func versoUnaTab(da: CGPoint, _ dx: CGFloat, _ dy: CGFloat) -> Bool {
+        [filo, pagine].contains { $0.accesa && $0.dentro(da) && dx * $0.verso > 0 && abs(dx) > abs(dy) * 0.7 }
     }
 
     /// PAGINE: col dito alzato, se non è già uscita mentre si muoveva: verso destra, deciso (50 punti, o 24 svelti).
@@ -163,6 +169,8 @@ final class GestoFascia: NSObject, UIGestureRecognizerDelegate {
     func gestureRecognizerShouldBegin(_ g: UIGestureRecognizer) -> Bool {
         guard let p = g as? UIPanGestureRecognizer, let w = finestra else { return false }
         if p === trackpad { return accesa && dentro(p.location(in: w)) }
+        // MARK XVI: le dita stanno già facendo qualcosa sul palco (un pizzico, una ruota che gira, anche dentro un cerchio al bordo): è loro
+        if PalcoIcone.attuale?.alLavoroColDito == true { return false }
         let t = p.translation(in: w)
         // 15.0 (5) (il signore, 12:10: «non l'aggancio mai al primo colpo»): il pollice fa l'arco, lo swipe parte un po' storto:
         // basta che vada più di lato che in su o giù per 0,7 (circa 55°; prima 45°)
@@ -264,6 +272,13 @@ final class Fotogrammi: NSObject {
             guard let self, self.nome == m else { return }
             self.movimento(nil, sezioni: 0)
         }
+    }
+
+    /// MARK XVI: i movimenti della schermata nuova («palco-icone», «palco-cerchi», «palco-cerchio», «palco-ruota», «palco-rullo»); nil: fermi.
+    /// Una pagina o una tab già in misura ha la precedenza.
+    func palco(_ m: String?) {
+        if let n = nome, !n.hasPrefix("palco") { return }
+        movimento(m, sezioni: 0)
     }
 
     /// 15.0 (4) (il signore, 11 dic 10:23: il Wiretap era ripartito da solo dopo SCARTA): un fatto senza fotogrammi, una riga col solo

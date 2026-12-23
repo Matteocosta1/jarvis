@@ -23,7 +23,8 @@ const MOVIMENTI = new Set(["tira", "pila", "bordo", "aggancio", "alta", "alta-vi
 // prima non erano in questa lista e il server le scartava senza dirlo. 15.0 (33) (18 dic): «-profondita» (le mappe del sensore TrueDepth,
 // quelle col viso di ARKit fuori posto, la testa nascosta più a lungo; sezioni = la lettura scelta), «-scartate» (le mani del selfie
 // controllate sul viso, quelle scartate) e «-calore» (le immagini, quelle col telefono caldo; sezioni = il calore più alto, 0–3)
-const ammessa = (m: string) => MOVIMENTI.has(m) || /^rec-[a-z]{1,12}$/.test(m) ||
+// 16.0 (35) (23 dic, MARK XVI): la schermata nuova: le icone, i cinque cerchi, un cerchio che si apre, la ruota, il rullo dei nomi
+const ammessa = (m: string) => MOVIMENTI.has(m) || /^rec-[a-z]{1,12}$/.test(m) || /^palco-(icone|cerchi|cerchio|ruota|rullo)$/.test(m) ||
   /^xray-(selfie|corpo)-(disegno|camera|lavoro|nomi|mani|persone|aggancio|viso|ritardo|profondita|scartate|calore)$/.test(m);
 const intero = (v: unknown, max: number) => { const n = Math.round(Number(v)); return Number.isFinite(n) ? Math.max(0, Math.min(max, n)) : null; };
 

@@ -137,6 +137,14 @@ import Foundation
     f.intorno.voce = true; corri(0.5); f.apriCerchio(2, ora); corri(2); ck("mentre JARVIS sente: il cerchio chiesto si vede", f.cerchi[2].e == 1 && f.ritiro == 0); f.intorno.voce = false; corri(1)
     f.intorno.chat = true; corri(1); f.apriCerchio(1, ora); corri(1); ck("con la chat niente si apre", f.cerchi.allSatisfy { $0.e == 0 }); f.intorno.chat = false; corri(2)
     f.mostraIcone(ora); corri(2); _ = S()
+    // ── la misura dei fotogrammi persi: ogni movimento col suo nome, da fermi niente ──
+    func scene(_ s: Double, _ fai: () -> Void) -> [String] { fai(); var v: [String] = []; for _ in 0..<Int(s * 120) { corri(1.0/120); let n = f.scena ?? "-"; if v.last != n { v.append(n) } }; return v }
+    ck("misura: ferme, niente", f.scena == nil)
+    ck("misura: icone", scene(1.5) { f.soloReattore(ora) }.filter { $0 != "-" } == ["palco-icone"]); ck("misura: poi niente", f.scena == nil)
+    ck("misura: cerchi, poi il cerchio", scene(2.5) { f.apriCerchio(2, ora) }.filter { $0 != "-" } == ["palco-cerchi", "palco-cerchio"]); ck("misura: aperto e fermo, niente", f.scena == nil)
+    let gg = f.cerchi[2], rr = gg.r * 0.66; _ = f.dito(giu: 77, gg.x + rr, gg.y, ora)
+    ck("misura: la ruota di dentro", scene(0.3) { for i in 1...9 { _ = f.dito(muove: 77, gg.x + rr * cos(Double(i) * 0.07), gg.y + rr * sin(Double(i) * 0.07), ora) } }.last == "palco-ruota"); _ = f.dito(su: 77, ora); corri(5)
+    f.mostraIcone(ora); corri(2.5); ck("misura: alla fine niente", f.scena == nil && f.riposa(ora))
     print(ko == 0 ? "TUTTE VERDI" : "KO \(ko)", tot)
     exit(ko == 0 ? 0 : 1)
   }

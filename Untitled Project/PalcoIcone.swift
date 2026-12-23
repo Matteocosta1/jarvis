@@ -191,7 +191,18 @@ final class PalcoIcone: NSObject {
     private func fermaOrologio() {
         orologio?.invalidate()
         orologio = nil
+        if misurata != nil { misurata = nil; Fotogrammi.condiviso.palco(nil) }
     }
+
+    /// La misura dei fotogrammi persi di ogni movimento. La ruota che scatta da un'icona all'altra è un movimento solo.
+    private func misura(_ scena: String?) {
+        if scena != nil { misuraDa = ora } else if misurata != nil, ora - misuraDa < 0.15 { return }
+        guard scena != misurata else { return }
+        misurata = scena
+        Fotogrammi.condiviso.palco(scena)
+    }
+    private var misurata: String?
+    private var misuraDa: Double = 0
 
     @objc private func scandisci(_ l: CADisplayLink) {
         ora = l.targetTimestamp
@@ -210,6 +221,7 @@ final class PalcoIcone: NSObject {
         if f.attiva { cerchi.batti() } else if eraAttiva { cerchi.batti() }          // l'ultimo fotogramma li toglie
         if mosso || eraAttiva != f.attiva { intorno.batti() }
         eraAttiva = f.attiva
+        misura(f.scena ?? (ruotaMossa && ruota.vivo && !f.attiva ? "palco-ruota" : nil))
         // fermi, i cinque segni respirano: 60 fotogrammi bastano, i 120 tornano al primo movimento
         cambiaRitmo(mosso || ruotaMossa || dita > 0)
         if !f.attiva, !ruotaMossa, !mosso, stato.alLavoro < 0, dita == 0, ora > svegliaFino, f.riposa(ora) { fermaOrologio() }
@@ -379,6 +391,8 @@ final class PalcoIcone: NSObject {
     private(set) var tiene = false
     private var tieneFino: Double = 0
     var occupato: Bool { tiene || CACurrentMediaTime() < tieneFino }
+    /// Un pizzico o una ruota che gira: gli swipe dai bordi che richiamano le tab non partono.
+    var alLavoroColDito: Bool { dita > 0 && (fisica.pizzico || fisica.gira || modo.values.contains { if case .gira = $0 { return true } else { return false } }) }
     private var modo: [Int: Modo] = [:]
     private enum Modo { case icona(Int), anello(CGPoint), gira, cerchi, altro }
 
@@ -430,9 +444,11 @@ final class PalcoIcone: NSObject {
             modo[id] = .altro
         }
         inizi[id] = p
+        iniziFinestra[id] = p0
         sveglia()
     }
     private var inizi: [Int: CGPoint] = [:]
+    private var iniziFinestra: [Int: CGPoint] = [:]
 
     func muove(_ id: Int, _ p0: CGPoint) {
         let p = punto(p0), adesso = CACurrentMediaTime(), da = inizi[id] ?? p, lungo = hypot(p.x - da.x, p.y - da.y)
@@ -441,6 +457,11 @@ final class PalcoIcone: NSObject {
         case .icona, .anello:
             // più di 7 punti: il dito gira la ruota, come sempre; meno, è ancora un tocco
             guard lungo >= 7, fisica.anelloPronto else { return }
+            if let q = iniziFinestra[id], GestoFascia.versoUnaTab(da: q, p0.x - q.x, p0.y - q.y) {     // dal bordo verso l'interno: richiama la tab
+                modo[id] = .altro
+                premi(-1)
+                return
+            }
             modo[id] = .gira
             premi(-1)
             ruota.inizia(base: angoli, angolo: atan2(da.y, da.x))
@@ -456,6 +477,7 @@ final class PalcoIcone: NSObject {
         dita = max(0, dita - 1)
         let adesso = CACurrentMediaTime(), m = modo.removeValue(forKey: id)
         inizi[id] = nil
+        iniziFinestra[id] = nil
         premi(-1)
         let esito = fisica.dito(su: id, adesso, annullato: annullato)
         if case .apri(let k) = esito {
@@ -471,6 +493,7 @@ final class PalcoIcone: NSObject {
             tiene = false
             modo = [:]
             inizi = [:]
+            iniziFinestra = [:]
         }
         sveglia()
     }
@@ -682,33 +705,35 @@ struct TastoVista: View {
                             Gradient.Stop(color: Tinta.c.opacity(0.05), location: 0.42), Gradient.Stop(color: Tinta.c.opacity(0.22), location: 0.74),
                             Gradient.Stop(color: Tinta.c.opacity(0), location: 1),
                         ]), center: c, startRadius: 0, endRadius: 15))
-                var g = gc
-                g.addFilter(.shadow(color: Tinta.c.opacity(0.7), radius: 1.5))
-                // i cinque cerchi
-                let a5 = max(0, min(1, 1 - v * 1.6)), a27 = max(0, min(1, v * 1.6 - 0.6))
-                if a5 > 0.01 {
-                    var q = g
-                    q.opacity = a5
-                    q.translateBy(x: c.x, y: c.y)
-                    q.scaleBy(x: 0.55 * (1 + v * 0.7), y: 0.55 * (1 + v * 0.7))
-                    q.rotate(by: .degrees(v * 50))
-                    for i in 0..<5 {
-                        let a = -Double.pi / 2 + Double(i) * 2 * .pi / 5
-                        q.stroke(Path(ellipseIn: CGRect(x: 7.6 * cos(a) - 3.1, y: 7.6 * sin(a) - 3.1, width: 6.2, height: 6.2)), with: .color(Tinta.l), lineWidth: 1.5)
+                var alone = gc
+                alone.addFilter(.shadow(color: Tinta.c.opacity(0.7), radius: 1.5))
+                alone.drawLayer { g in                                  // un alone solo per tutto il disegno, non uno per tratto
+                    // i cinque cerchi
+                    let a5 = max(0, min(1, 1 - v * 1.6)), a27 = max(0, min(1, v * 1.6 - 0.6))
+                    if a5 > 0.01 {
+                        var q = g
+                        q.opacity = a5
+                        q.translateBy(x: c.x, y: c.y)
+                        q.scaleBy(x: 0.55 * (1 + v * 0.7), y: 0.55 * (1 + v * 0.7))
+                        q.rotate(by: .degrees(v * 50))
+                        for i in 0..<5 {
+                            let a = -Double.pi / 2 + Double(i) * 2 * .pi / 5
+                            q.stroke(Path(ellipseIn: CGRect(x: 7.6 * cos(a) - 3.1, y: 7.6 * sin(a) - 3.1, width: 6.2, height: 6.2)), with: .color(Tinta.l), lineWidth: 1.5)
+                        }
                     }
-                }
-                // l'anello delle icone
-                if a27 > 0.01 {
-                    var q = g
-                    q.opacity = a27
-                    q.translateBy(x: c.x, y: c.y)
-                    q.scaleBy(x: 0.55 * (0.5 + v * 0.5), y: 0.55 * (0.5 + v * 0.5))
-                    q.rotate(by: .degrees((1 - v) * -50))
-                    for i in 0..<12 {
-                        let a = -Double.pi / 2 + Double(i) * 2 * .pi / 12
-                        q.fill(Path(ellipseIn: CGRect(x: 8.6 * cos(a) - 1.05, y: 8.6 * sin(a) - 1.05, width: 2.1, height: 2.1)), with: .color(Tinta.l))
+                    // l'anello delle icone
+                    if a27 > 0.01 {
+                        var q = g
+                        q.opacity = a27
+                        q.translateBy(x: c.x, y: c.y)
+                        q.scaleBy(x: 0.55 * (0.5 + v * 0.5), y: 0.55 * (0.5 + v * 0.5))
+                        q.rotate(by: .degrees((1 - v) * -50))
+                        for i in 0..<12 {
+                            let a = -Double.pi / 2 + Double(i) * 2 * .pi / 12
+                            q.fill(Path(ellipseIn: CGRect(x: 8.6 * cos(a) - 1.05, y: 8.6 * sin(a) - 1.05, width: 2.1, height: 2.1)), with: .color(Tinta.l))
+                        }
+                        q.stroke(Path(ellipseIn: CGRect(x: -3, y: -3, width: 6, height: 6)), with: .color(Tinta.l), lineWidth: 1.4)
                     }
-                    q.stroke(Path(ellipseIn: CGRect(x: -3, y: -3, width: 6, height: 6)), with: .color(Tinta.l), lineWidth: 1.4)
                 }
             }
             .frame(width: 44, height: 44)

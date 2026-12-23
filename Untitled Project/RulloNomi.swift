@@ -9,6 +9,38 @@ import UIKit
 // gira col dito, il nome si ferma sull'icona e scatta fra due; dal vetro si vede anche il giro dietro, coi nomi che tornano al contrario.
 // Numeri identici al mockup (NOMI_DOCK, intreccio). Le forme del vetro sono preparate una volta; a girare sono solo i nomi e i tagli.
 
+/// Le lettere del rullo, preparate una volta come figure: mentre gira se ne vedono una settantina, e scriverle da capo a ogni fotogramma (120 al
+/// secondo) era il lavoro più pesante di tutta la schermata. Finché non sono pronte si scrivono dal vivo: si vede lo stesso disegno.
+struct LettereRullo {
+    var davanti: [Character: Image] = [:], dietro: [Character: Image] = [:]
+    static let riquadro = CGSize(width: 14, height: 16)
+
+    static func prepara(_ nomi: [String]) -> LettereRullo {
+        let lettere = Array(Set(nomi.joined())).sorted()
+        var l = LettereRullo()
+        l.davanti = figure(lettere, Font.system(size: 9.6, weight: .heavy, design: .monospaced), Tinta.l)
+        l.dietro = figure(lettere, Font.system(size: 7, weight: .bold, design: .monospaced), Tinta.c)
+        return l
+    }
+
+    /// Una striscia sola con tutte le lettere, poi ritagliata: una figura da preparare invece di venti.
+    private static func figure(_ lettere: [Character], _ font: Font, _ tinta: Color) -> [Character: Image] {
+        let scala: CGFloat = 4.5, w = riquadro.width, h = riquadro.height
+        let striscia = HStack(spacing: 0) {
+            ForEach(lettere, id: \.self) { c in Text(String(c)).font(font).foregroundStyle(tinta).frame(width: w, height: h) }
+        }
+        let r = ImageRenderer(content: striscia)
+        r.scale = scala
+        guard let cg = r.cgImage, cg.width == Int((w * scala).rounded()) * lettere.count else { return [:] }
+        var fatte: [Character: Image] = [:]
+        for (i, c) in lettere.enumerated() {
+            let pezzo = CGRect(x: CGFloat(i) * w * scala, y: 0, width: w * scala, height: CGFloat(cg.height))
+            if let q = cg.cropping(to: pezzo) { fatte[c] = Image(decorative: q, scale: scala) }
+        }
+        return fatte
+    }
+}
+
 enum DisegnoRullo {
     static let raggio: Double = 86
     private static let altezza: Double = 17.5
@@ -52,8 +84,11 @@ enum DisegnoRullo {
         return (via: fetta(-1.52, 1.52, Double(i) / 26, Double(i + 1) / 26), luce: l + 0.136 * max(0, 1 - min(v, 1 - v) * 2))
     }
 
+    private static let casella = CGRect(x: -LettereRullo.riquadro.width / 2, y: -LettereRullo.riquadro.height / 2,
+                                        width: LettereRullo.riquadro.width, height: LettereRullo.riquadro.height)
+
     /// `u`: a che nome si è arrivati (con la virgola fra due); `al`: quanto è aperto; `xc`: il centro del rullo.
-    static func disegna(_ gc: GraphicsContext, nomi: [String], u: Double, al: Double, xc: Double) {
+    static func disegna(_ gc: GraphicsContext, nomi: [String], u: Double, al: Double, xc: Double, lettere: LettereRullo = LettereRullo()) {
         guard !nomi.isEmpty, al > 0.004 else { return }
         let m: [Double] = nomi.map { (Double($0.count) * 8 - 2.2) / 2 + 13 }
         var pos: [Double] = []
@@ -83,7 +118,12 @@ enum DisegnoRullo {
                     var l = g
                     l.translateBy(x: sin(a) * raggio, y: mezzo(c) - 1.8)
                     l.scaleBy(x: c, y: 1)
-                    l.draw(Text(String(lettera)).font(.system(size: 7, weight: .bold, design: .monospaced)).foregroundStyle(Tinta.c.opacity(0.3 * -c)), at: .zero)
+                    if let figura = lettere.dietro[lettera] {
+                        l.opacity *= 0.3 * -c
+                        l.draw(figura, in: casella)
+                    } else {
+                        l.draw(Text(String(lettera)).font(.system(size: 7, weight: .bold, design: .monospaced)).foregroundStyle(Tinta.c.opacity(0.3 * -c)), at: .zero)
+                    }
                 }
             }
             // il vetro davanti
@@ -108,7 +148,12 @@ enum DisegnoRullo {
                         l.translateBy(x: sin(a) * raggio, y: mezzo(c) + 0.3)
                         l.scaleBy(x: c, y: 0.92 + 0.08 * c)
                         let luce = (0.5 + 0.5 * w) * pow(c, 0.8) * min(1, (1.5 - abs(a)) / 0.3)
-                        l.draw(Text(String(lettera)).font(.system(size: 9.6, weight: .heavy, design: .monospaced)).foregroundStyle(Tinta.l.opacity(luce)), at: .zero)
+                        if let figura = lettere.davanti[lettera] {
+                            l.opacity *= max(0, luce)
+                            l.draw(figura, in: casella)
+                        } else {
+                            l.draw(Text(String(lettera)).font(.system(size: 9.6, weight: .heavy, design: .monospaced)).foregroundStyle(Tinta.l.opacity(luce)), at: .zero)
+                        }
                     }
                 }
             }
@@ -159,6 +204,7 @@ final class MotoreRullo: NSObject, ObservableObject {
             meta = r + (f < 0 ? -1 : 1) * pow(abs(f) * 2, 2.6) / 2
         }
         guard orologio == nil, attivo || al > 0 else { return }
+        Fotogrammi.condiviso.palco("palco-rullo")                      // dall'apertura alla chiusura, un movimento solo
         let l = CADisplayLink(target: self, selector: #selector(scandisci(_:)))
         l.preferredFrameRateRange = CAFrameRateRange(minimum: 80, maximum: 120, preferred: 120)
         l.add(to: .main, forMode: .common)
@@ -171,6 +217,7 @@ final class MotoreRullo: NSObject, ObservableObject {
         orologio = nil
         al = 0
         u = nil
+        Fotogrammi.condiviso.palco(nil)
     }
 
     @objc private func scandisci(_ l: CADisplayLink) {
@@ -198,6 +245,7 @@ final class MotoreRullo: NSObject, ObservableObject {
 struct RulloNomi: View {
     @ObservedObject var dock: LenteDock
     @StateObject private var motore = MotoreRullo()
+    @State private var lettere = LettereRullo()
     static let nomi: [String] = ["WORKSHOP", "OBIETTIVI", "SOCIAL", "MUSICA", "STUDIO", "SISTEMI", "PULIZIA", "IMPOSTAZIONI"]
 
     var body: some View {
@@ -206,7 +254,7 @@ struct RulloNomi: View {
                 let o = g.frame(in: .global).origin
                 let centro = min(g.size.width - CGFloat(DisegnoRullo.raggio) - 8, posto.midX - o.x)
                 Canvas { gc, _ in
-                    DisegnoRullo.disegna(gc, nomi: Self.nomi, u: u, al: motore.al, xc: Double(centro))
+                    DisegnoRullo.disegna(gc, nomi: Self.nomi, u: u, al: motore.al, xc: Double(centro), lettere: lettere)
                 }
                 .frame(width: g.size.width, height: 62)
                 // le icone ingrandite scendono di metà della loro altezza: il rullo comincia lì sotto
@@ -217,5 +265,10 @@ struct RulloNomi: View {
         .accessibilityHidden(true)
         .onChange(of: dock.x) { _, x in motore.segui(x, centri: dock.fila) }
         .onDisappear { motore.ferma() }
+        .task {                                                        // dopo l'avvio, con calma: la prima volta che il dito passa è già tutto pronto
+            guard lettere.davanti.isEmpty else { return }
+            try? await Task.sleep(for: .seconds(2))
+            lettere = LettereRullo.prepara(Self.nomi)
+        }
     }
 }

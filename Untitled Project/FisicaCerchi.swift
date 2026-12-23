@@ -353,6 +353,8 @@ final class FisicaCerchi {
 
     /// Un cerchio aperto (o le dita su un cerchio): le tab si ripiegano nel filo.
     var inMano: Bool { attiva && cerchi.contains { $0.meta == 1 || $0.meta == nil || $0.e > 0.3 } }
+    /// Un dito sta girando la ruota dentro un cerchio.
+    var gira: Bool { attiva && cerchi.contains { $0.dito != nil } }
     /// Le icone sono attorno al reattore: l'anello si può girare e toccare.
     var anelloPronto: Bool { !attiva && fuori && avviata && presa == nil }
 
@@ -616,6 +618,15 @@ final class FisicaCerchi {
         return ferma && cerchi.allSatisfy { $0.meta == 0 && $0.scelta < 0 && $0.accensione.allSatisfy { $0 == 0 } }
             && (rientro == 0 || rientro == 1) && (ritiro == 0 || ritiro == 1)
             && cerchi.allSatisfy { abs($0.x - $0.qx) < 0.02 && abs($0.y - $0.qy) < 0.02 }
+    }
+
+    /// Che cosa si sta muovendo, per la misura dei fotogrammi persi; nil: niente, o solo il respiro delle icone.
+    var scena: String? {
+        guard avviata else { return nil }
+        guard attiva else { return presenza.contains { $0 > 0 && $0 < 1 } ? "palco-icone" : nil }
+        if cerchi.contains(where: { $0.meta == nil || $0.meta != $0.e }) { return "palco-cerchio" }
+        if vista > 0 && vista < 1 { return "palco-cerchi" }
+        return cerchi.contains { $0.dito != nil || $0.molla != nil } ? "palco-ruota" : nil
     }
 
     /// Le molle ferme e niente dita: resta solo il respiro delle icone.
