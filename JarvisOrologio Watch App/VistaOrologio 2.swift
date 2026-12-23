@@ -661,7 +661,7 @@ struct VistaOrologio: View {
                            center: UnitPoint(x: 0.5, y: 0.3), startRadius: 0, endRadius: 160)
             // MARK XVI: la griglia FINE dell'iPhone in scala col polso (quadri da 23,56 divisi in quattro). Disegnata una volta, si sposta
             // soltanto (prima si ridisegnava 60 volte al secondo: meno batteria)
-            GrigliaPolso(caldo: caldo)
+            GrigliaFinePolso(caldo: caldo)
                 .mask(RadialGradient(colors: [.black, .clear], center: UnitPoint(x: 0.5, y: 0.35), startRadius: 20, endRadius: 150))
         }
         .ignoresSafeArea()
@@ -1578,7 +1578,7 @@ private struct DoppioTocco: ViewModifier {
 }
 
 /// La griglia FINE sul polso: scende piano, 3,7 punti al secondo.
-private struct GrigliaPolso: View {
+private struct GrigliaFinePolso: View {
     let caldo: Bool
     @State private var giu = false
     private static let quadro: CGFloat = 23.56
