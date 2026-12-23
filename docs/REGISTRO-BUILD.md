@@ -5119,3 +5119,16 @@ Mandato delle 05:21: «trova la miglior soluzione con massima competenza… poi 
 - **NON verificato:** la compilazione vera, i 120 Hz (`jarvis_fotogrammi`), il pizzico sull'iPhone, i suoni sul telefono.
 - **Al polso:** colore MISTO, reattore e sfondo FINE. I cinque cerchi no: l'orologio non sente due dita.
 - **Restano com'erano:** le tab che si chiudono da sole dopo 10 secondi, il suono della ruota che si ferma.
+
+## 23 dic 2026, 17:37–18:10 · 16.0 (35) · MARK XVI: SI PRODUCE (il via del signore: «producilo J», 17:37; il mandato lungo, 17:53)
+«Fai qualsiasi tipo di debug possibile per raggiungere la fluidità incredibile che abbiamo adesso… Se ci sono comandi vocali da aggiungere per muoversi nella nuova interfaccia, aggiungili. Cerca i conflitti, le incongruenze, le dimenticanze.»
+- **Comandi a voce per la schermata nuova** (`ComandoPalco.swift`, nel codice, 0 $ e niente rete): «mostra le icone / torna alle icone», «nascondi le icone / solo il reattore», «apri i cerchi / vista a cerchi», «cambia vista»,
+  «apri Perception, Biometrics, Operations, Engineering, Intelligence» e «chiudi …», «chiudi il cerchio / i cerchi»; «chiudi» e «indietro» da soli scendono di un gradino. Con una sezione davanti, prima va da parte (viva).
+  Dette per intero valgono anche senza «Jarvis» quando la schermata è libera. Prove: `.github/prove/ProvaFrasiPalco.swift`, 111 frasi (45 devono restare a JARVIS).
+- **Dimenticanza corretta:** col tasto VISTA dai cerchi alle icone mancava il suono del ritorno (nel mockup c'è).
+- **Contrasto corretto:** lo swipe dal bordo che richiama una tab e la ruota potevano partire insieme con lo stesso dito. Ora: dito dal bordo verso l'interno → la tab, la ruota sta ferma; ruota già in giro o pizzico → la tab non esce.
+- **Più leggero:** le lettere del rullo INTRECCIO sono figure preparate una volta (prima una settantina di testi riscritti 120 volte al secondo); il tasto VISTA ha un alone solo invece di uno per tratto.
+- **La misura:** `Fotogrammi` ora conta anche la schermata nuova: «palco-icone», «palco-cerchi», «palco-cerchio», «palco-ruota», «palco-rullo». La funzione `jarvis-fotogrammi` nel ramo le accetta; **quella pubblicata ancora no** (le scarta):
+  va pubblicata col via del signore (gratis, non è il cervello).
+- **Controlli di GitHub:** 1° (0e1f416) rosso, `GrigliaPolso` c'era già nell'orologio → `GrigliaFinePolso`; 2° (0bb5e3f) non partito, GitHub non aveva un Mac libero; 3° (05dc626) rimasto in coda, sostituito dal successivo. Costo: 0 $.
+- **Prove del motore:** 151 verdi.
