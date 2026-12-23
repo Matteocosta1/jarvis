@@ -5186,6 +5186,7 @@ Il numero resta 16.0 (1). Cervello, ascolto, telefonata, grafica, suoni e mockup
   3. **`social` v16:** i motivi di Meta arrivavano in inglese a schermo e a voce, ora sono in italiano; i rivali si leggono anche col collegamento di Instagram caduto;
   4. **`social-token` v14** (prima mancava dal repository): se la chiave in tabella è annullata e nel segreto `INSTAGRAM_TOKEN` ce n'è una nuova che funziona, prende quella.
 - **Trovato e non risolvibile da qui:** dalle 18:15 circa Meta ha chiuso il collegamento di Instagram: SOCIAL e le notifiche di Instagram sono fermi finché il signore non crea una chiave nuova.
+  **Rifatto alle 23:09** (chiave nuova creata dal signore, presa da sola da `social-token` v14): profilo, report e giro delle notifiche rispondono di nuovo. Vale fino al 21 feb 2027, si rinnova ogni lunedì. Non provata la pubblicazione.
 - **Non applicato, aspetta la sua risposta:** un secondo indice per la sezione Costi (Supabase ha chiesto conferma e non l'ha avuta).
 - **Prove (qui, sul codice vero):** banco dei gesti 289 verdi (nuova: 60.000 passi con fotogrammi irregolari, doppi e pause fino a 40 s), palco 151, frasi del palco 111, voce 348, dialogo, funzioni di Social 80.
 - **Apple Watch:** nessuna modifica: la chat a righe, la misura e i suoni delle sezioni sono dell'iPhone.
