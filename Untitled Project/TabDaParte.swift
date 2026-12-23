@@ -93,6 +93,7 @@ struct BassaDaParte: ViewModifier {
 
     private func riga(_ f: Double) -> some View {
         Button {
+            guard PalcoIcone.attuale?.occupato != true else { return }     // il dito era del cerchio che le sta accanto
             Suoni.tocco()
             PalcoIcone.attuale?.lasciaIlPosto()
         } label: {
@@ -113,7 +114,7 @@ struct BassaDaParte: ViewModifier {
                 .frame(height: 21)
                 .opacity(max(0, f * 2.5 - 1.5))
             }
-            .contentShape(Rectangle())
+            .contentShape(Rectangle().inset(by: -11))                       // la riga è alta 21 punti: il dito la prende su 43
         }
         .buttonStyle(.plain)
         .allowsHitTesting(f > 0.5)
@@ -186,7 +187,7 @@ final class PizzicoAlta: NSObject, ObservableObject, UIGestureRecognizerDelegate
     }
 
     func gestureRecognizer(_ g: UIGestureRecognizer, shouldReceive tocco: UITouch) -> Bool {
-        guard attiva, zona.width > 0, TabDaParte.condivise.alta < 0.5, finestra?.rootViewController?.presentedViewController == nil else { return false }
+        guard attiva, zona.width > 0, TabDaParte.condivise.alta < 0.5, !PalcoIcone.sottoUnFoglio, finestra?.rootViewController?.presentedViewController == nil else { return false }
         if g.numberOfTouches == 0 { dentro = false }
         let p = tocco.location(in: nil)
         if zona.contains(p) { dentro = true; return true }

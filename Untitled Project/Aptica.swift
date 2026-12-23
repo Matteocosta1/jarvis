@@ -26,7 +26,7 @@ enum Aptica {
     private static let morbido = UIImpactFeedbackGenerator(style: .soft)
     private static let forte = UIImpactFeedbackGenerator(style: .heavy)
 
-    static var disponibile: Bool { CHHapticEngine.capabilitiesForHardware().supportsHaptics && !ProcessInfo.processInfo.isiOSAppOnMac }
+    static var disponibile: Bool { SuoniTab.vibraQui }                // chiesto una volta sola
 
     /// Da chiamare all'apertura dell'app: il motore si scalda, così il primo tocco non arriva in ritardo.
     static func prepara() {
@@ -44,28 +44,13 @@ enum Aptica {
         if !s.allowHapticsAndSystemSoundsDuringRecording { try? s.setAllowHapticsAndSystemSoundsDuringRecording(true) }
     }
 
-    /// Un colpo secco, con un filo di corpo sotto (0 = solo il colpo).
-    private static func colpo(intensita: Float, nitidezza: Float, corpo: Double) -> CHHapticPattern? {
-        var eventi = [CHHapticEvent(eventType: .hapticTransient,
-                                    parameters: [CHHapticEventParameter(parameterID: .hapticIntensity, value: intensita),
-                                                 CHHapticEventParameter(parameterID: .hapticSharpness, value: nitidezza)],
-                                    relativeTime: 0)]
-        if corpo > 0 {
-            eventi.append(CHHapticEvent(eventType: .hapticContinuous,
-                                        parameters: [CHHapticEventParameter(parameterID: .hapticIntensity, value: intensita * 0.7),
-                                                     CHHapticEventParameter(parameterID: .hapticSharpness, value: nitidezza * 0.45)],
-                                        relativeTime: 0, duration: corpo))
-        }
-        return try? CHHapticPattern(events: eventi, parameters: [])
-    }
-
-    /// Suona il colpo col motore (o, se non c'è, col generatore forte di iOS).
+    /// Suona il colpo col motore (o, se non c'è, col generatore forte di iOS): secco, con un filo di corpo sotto (0 = solo il colpo).
+    /// 23 dic (MARK XVI): dalla coda delle tab. Il motore, spento dal microfono, si riaccendeva aspettando sul filo dello schermo proprio
+    /// mentre la pagina si alza o vola (la stessa causa trovata per le tab l'11 dic).
     private static func suona(intensita: Float, nitidezza: Float, corpo: Double = 0) {
         BattitoMani.ignora(per: 0.5)
-        permettiColMicrofono()
-        if let m = accendi(), let pat = colpo(intensita: intensita, nitidezza: nitidezza, corpo: corpo), let p = try? m.makePlayer(with: pat) {
-            try? p.start(atTime: CHHapticTimeImmediate)
-        } else {
+        SuoniTab.condivisi.colpi([(t: 0, intensita: intensita, nitidezza: nitidezza)],
+                                 corpo: corpo > 0 ? (intensita: intensita * 0.7, nitidezza: nitidezza * 0.45, durata: corpo) : nil) {
             forte.impactOccurred(intensity: CGFloat(intensita))
             forte.prepare()
         }
@@ -145,11 +130,7 @@ enum Aptica {
     static func fotocamera() {
         guard disponibile, libero() else { return }
         BattitoMani.ignora(per: 0.5)
-        if let m = accendi(), let p = try? m.makePlayer(with: pattern(transitori: [(0, 0.8, 0.9)])) {
-            try? p.start(atTime: CHHapticTimeImmediate)
-        } else {
-            medio.impactOccurred()
-        }
+        SuoniTab.condivisi.colpi([(t: 0, intensita: 0.8, nitidezza: 0.9)]) { medio.impactOccurred() }
     }
 
     /// Fatto: la notifica di successo di Apple.
@@ -226,10 +207,7 @@ enum Aptica {
         guard disponibile else { return }
         ultimoTransitorio = Date()
         BattitoMani.ignora(per: 0.5)
-        permettiColMicrofono()
-        if let m = accendi(), let p = try? m.makePlayer(with: pattern(transitori: [(0, 1, 0.8), (0.07, 0.75, 0.55)])) {
-            try? p.start(atTime: CHHapticTimeImmediate)
-        } else {
+        SuoniTab.condivisi.colpi([(t: 0, intensita: 1, nitidezza: 0.8), (t: 0.07, intensita: 0.75, nitidezza: 0.55)]) {
             forte.impactOccurred(intensity: 1)
             forte.prepare()
         }
@@ -246,10 +224,7 @@ enum Aptica {
         guard disponibile else { return }
         ultimoTransitorio = Date()
         BattitoMani.ignora(per: 0.5)
-        permettiColMicrofono()
-        if let m = accendi(), let p = try? m.makePlayer(with: pattern(transitori: [(0, 0.85, 0.5), (0.055, 0.55, 0.35)])) {
-            try? p.start(atTime: CHHapticTimeImmediate)
-        } else {
+        SuoniTab.condivisi.colpi([(t: 0, intensita: 0.85, nitidezza: 0.5), (t: 0.055, intensita: 0.55, nitidezza: 0.35)]) {
             medio.impactOccurred(intensity: 0.9)
             medio.prepare()
         }
@@ -285,12 +260,7 @@ enum Aptica {
     static func passoAspetta() {
         guard disponibile, libero() else { return }
         BattitoMani.ignora(per: 0.6)
-        permettiColMicrofono()
-        if let m = accendi(), let p = try? m.makePlayer(with: pattern(transitori: [(0, 0.65, 0.7), (0.13, 0.65, 0.7)])) {
-            try? p.start(atTime: CHHapticTimeImmediate)
-        } else {
-            medio.impactOccurred()
-        }
+        SuoniTab.condivisi.colpi([(t: 0, intensita: 0.65, nitidezza: 0.7), (t: 0.13, intensita: 0.65, nitidezza: 0.7)]) { medio.impactOccurred() }
     }
 
     /// Un passo non riuscito (✕): l'errore di Apple.
@@ -309,14 +279,5 @@ enum Aptica {
         suona(intensita: 0.55, nitidezza: 0.5)
     }
 
-    private static func pattern(transitori: [(Double, Float, Float)]) -> CHHapticPattern {
-        let eventi = transitori.map { (t, intensita, nitidezza) in
-            CHHapticEvent(eventType: .hapticTransient,
-                          parameters: [CHHapticEventParameter(parameterID: .hapticIntensity, value: intensita),
-                                       CHHapticEventParameter(parameterID: .hapticSharpness, value: nitidezza)],
-                          relativeTime: t)
-        }
-        return (try? CHHapticPattern(events: eventi, parameters: [])) ?? (try! CHHapticPattern(events: [], parameters: []))
-    }
 }
 #endif

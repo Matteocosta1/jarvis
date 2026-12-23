@@ -189,6 +189,8 @@ struct ContentView: View {
                 guard si else { return }
                 jarvis.chiudiChiesto = false
                 if tendinaAperta { chiudiTendina() }               // decisione 15: «Jarvis, chiudi» manda su anche la tendina PROTOCOLLI
+                if naviga.modo == .sfoglio, pila.voceDavanti == nil { naviga.chiesta = .esci; return }   // le pagine olografiche aperte da JARVIS
+                if jarvis.documento != nil { jarvis.documento = nil; return }   // 23 dic: l'anteprima del documento sta sopra a tutto: «chiudi» chiude lei
                 chiudiTutto()
             }
     }
@@ -492,6 +494,7 @@ struct ContentView: View {
             if fase != .active && !tendinaAperta { tendinaTrascina = 0 }
             if fase == .background { jarvis.vaInSottofondo() }      // 25 ott: niente risposte a frasi vecchie al ritorno
             if fase == .active { jarvis.tornaDavanti() }            // 11 nov (#16): il dialogo fuori dall'app finisce qui
+            if fase == .active { palco.disegnaSeDavanti() }         // MARK XVI: le figure delle icone, se l'app era nata dietro
             if fase == .active, avvioRimandato { avvioRimandato = false; accendi() }   // 14 nov: svegliata dietro, l'avvio parte adesso
             // 12 nov: l'app sta uscendo con un dialogo in corso: l'isola VOCE si accende adesso (iOS la permette solo da davanti)
             if fase == .inactive, jarvis.dialogoPuoContinuareFuori { jarvis.aggiornaIsolaVoce() }
@@ -1388,7 +1391,7 @@ struct ContentView: View {
         palco.sgombra = {                                                        // un comando a voce per l'interfaccia: la sezione davanti va da parte, viva
             let davanti = pila.voceDavanti != nil
             liberaSopra()
-            if davanti { naviga.chiesta = .aggancio }
+            if davanti || naviga.modo == .sfoglio { naviga.chiesta = .aggancio }     // anche dalle pagine olografiche
         }
         palco.installa()
         Task { @MainActor in                                                      // la finestra può arrivare un attimo dopo
@@ -2110,6 +2113,7 @@ struct ContentView: View {
         jarvis.allenatore = false
         mostraLidar = false
         jarvis.occhiChiusi([])
+        PalcoIcone.chiudiFogli()
         aperturaPagina = nil                              // 4 nov: anche Studio e Social («Jarvis, chiudi» non li chiudeva)
     }
 
@@ -2124,6 +2128,7 @@ struct ContentView: View {
         jarvis.pagina = nil
         sorgenteFoto = nil
         chiediPulizia = false
+        PalcoIcone.chiudiFogli()
     }
 
     /// 26 ott sera: Studio o Social salgono come strato sopra JARVIS (StratoPagina), con la salita delle altre schede. A salita

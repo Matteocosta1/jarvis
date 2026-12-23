@@ -27,7 +27,7 @@ enum Suoni {
     /// Finito l'avvio: l'audio torna come prima (la musica delle altre app risale); poi l'ascolto e la voce lo prendono come sempre.
     static func fineAvvioAudio() async {
         // prima finiscono i suoni ancora in corso («in linea», la coda della musica): spegnere l'audio li taglierebbe
-        for _ in 0..<30 where lettori.contains(where: { $0.isPlaying }) { try? await Task.sleep(for: .milliseconds(100)) }
+        for _ in 0..<30 where lettori.contains(where: { $0.isPlaying }) || SuoniTab.condivisi.suonaAncora { try? await Task.sleep(for: .milliseconds(100)) }
         guard !ChiamataJarvis.attiva else { return }      // 16.0 (35): l'audio è della telefonata di JARVIS
         let s = AVAudioSession.sharedInstance()
         try? s.setActive(false, options: .notifyOthersOnDeactivation)
@@ -61,47 +61,36 @@ enum Suoni {
     /// Una sezione si apre (parte il caricamento HUD). File: «scheda». Se manca, il suono dell'ascolto.
     static func schedaApre() {
         guard attivi else { return }
-        guard let p = pronti("scheda") else { suona(.ascolto); return }
-        suonaApertura(p)
+        guard let u = file("scheda") else { suona(.ascolto); return }
+        SuoniTab.condivisi.apertura(u)
     }
     /// La sezione ha i dati e si stampa sullo schermo. File: «schedapronta». Se manca, il suono di «pronto».
     /// Il suono del caricamento sfuma in quel momento, così i due non si accavallano.
     static func schedaPronta(soloSfuma: Bool = false) {
         guard attivi else { return }
-        if let p = lettoreScheda, p.isPlaying { p.setVolume(0, fadeDuration: 0.18) }
+        SuoniTab.condivisi.sfumaApertura(in: 0.18)
         // MARK XVI (il signore, 23 dic 04:43: «questo il suono quando si aprono le sezioni»): il suo suono, su tutte, a fine caricamento
         // (prima «schedapronta»), Bea e Spesa comprese. «schedapronta» resta di riserva se il file manca.
         if soloSfuma { return }                                      // con la fotocamera il suono lo dà `aperturaCamera`, una volta sola
-        if suonaPronto("sezione", volume: 1.0).1 == nil { _ = suonaPronto("schedapronta", volume: 1.0) }
+        if suonaPronto("sezione", volume: 1.0) == nil { _ = suonaPronto("schedapronta", volume: 1.0) }
     }
     /// Dentro una sezione, una cosa è riuscita (trovato, salvata, scansione finita). File: «schedapronta», come prima della MARK XVI: il suono
     /// del signore è solo delle sezioni che si aprono.
     static func riuscito() { _ = suonaPronto("schedapronta", volume: 1.0) }
-    private static var lettoreScheda: AVAudioPlayer?
     /// L'apertura delle sezioni dal vivo e personali: Bea, Spesa, Occhi, Allenatore, Profiler. File: «apertura»;
     /// se manca, il suono delle schede. Usa lo stesso lettore delle schede, così «schedaPronta» lo sfuma.
     static func apertura() {
         guard attivi else { return }
-        guard let p = pronti("apertura") else { schedaApre(); return }
-        suonaApertura(p)
-    }
-    /// Il suono d'apertura (schede e sezioni dal vivo) dal suo lettore già pronto, a volume pieno: quello di prima si ferma.
-    private static func suonaApertura(_ p: AVAudioPlayer) {
-        if let prima = lettoreScheda, prima !== p { prima.stop() }
-        p.stop()
-        p.currentTime = 0
-        p.volume = 1.0                                               // schede: 100%
-        lettoreScheda = p
-        p.play()
-        BattitoMani.ignora(per: max(0.5, p.duration + 0.2))          // un «tick» dell'app non è un battito di mani
+        guard let u = file("apertura") else { schedaApre(); return }
+        SuoniTab.condivisi.apertura(u)
     }
     /// L'apertura delle sezioni con fotocamera (Occhi, Cucina, Allenatore, Profiler, Scanner), quando la fotocamera è pronta.
     /// File: «aperturacamera»; finché non c'è, lo stesso suono di «apertura».
     static func aperturaCamera() {
         Aptica.fotocamera()
         guard attivi else { return }
-        if suonaPronto("sezione", volume: 1.0).1 != nil { return }        // MARK XVI: lo stesso suono di tutte le sezioni
-        if suonaPronto("aperturacamera", volume: 1.0).1 != nil { return }
+        if suonaPronto("sezione", volume: 1.0) != nil { return }          // MARK XVI: lo stesso suono di tutte le sezioni
+        if suonaPronto("aperturacamera", volume: 1.0) != nil { return }
         apertura()
     }
     private static var lettoreChat: AVAudioPlayer?
@@ -161,19 +150,8 @@ enum Suoni {
     /// Arriva a raffica (fino a uno ogni 35 ms): quattro lettori già pronti, a turno, così parte senza ritardo.
     static func scattoRuota() {
         guard attivi, let url = file("ruota") else { return }
-        if lettoriRuota.isEmpty {
-            lettoriRuota = (0..<4).compactMap { _ in try? AVAudioPlayer(contentsOf: url) }
-            lettoriRuota.forEach { $0.volume = 0.86; $0.prepareToPlay() }
-        }
-        guard !lettoriRuota.isEmpty else { return }
-        let p = lettoriRuota[turnoRuota % lettoriRuota.count]
-        turnoRuota += 1
-        p.currentTime = 0
-        p.play()
-        BattitoMani.ignora(per: 0.5)
+        riproduci(url, volume: 0.86)
     }
-    private static var lettoriRuota: [AVAudioPlayer] = []
-    private static var turnoRuota = 0
 
     /// La corona si è fermata: l'ologramma dell'icona si crea. File: «olo» (mixkit «click melodic tone»).
     static func tonoOlo() {
@@ -199,7 +177,9 @@ enum Suoni {
     /// Prepara i lettori (all'apertura del contenitore delle sezioni), così il primo gesto non aspetta.
     static func preparaPagine() {
         // 8 nov notte: anche i suoni dell'apertura delle sezioni (vedi schedaApre)
-        for n in ["sparisce-lampo", "caricaolo", "scelta", "scheda", "schedapronta", "sezione", "apertura", "aperturacamera"] { _ = pronti(n) }
+        // 23 dic (MARK XVI): anche loro, il tocco, gli scatti, il tono e i click in alto suonano dalla coda delle tab
+        for n in ["sparisce-lampo", "caricaolo", "scelta", "scheda", "schedapronta", "sezione", "apertura", "aperturacamera",
+                  "tick", "ruota", "olo", "dock", "clicktesta", "plim"] { if let u = file(n) { SuoniTab.condivisi.pronto(u) } }
         // 15.0 (6): i suoni delle tab hanno i loro lettori e il loro motore della vibrazione, fuori dallo schermo (SuoniTab)
         var tab: [String: URL] = [:]
         for n in ["filo", "filovia", "tabvia", "icone", "iconevia", "cerchio", "cerchiovia"] { if let u = file(n) { tab[n] = u } }
@@ -209,22 +189,19 @@ enum Suoni {
     /// Le pagine olografiche delle sezioni aperte compaiono. File: «caricaolo» (vadim «holographic interface menu opening»).
     /// Sfuma al primo gesto (`zittisciOlo`). Restituisce fra quanti secondi si sente.
     @discardableResult static func caricaOlo() -> TimeInterval {
-        let (fra, p) = suonaPronto("caricaolo", volume: 1.0)
-        if let p { lettoreOlo = p }
-        return fra
+        suonaPronto("caricaolo", volume: 1.0) ?? 0
     }
     /// Si sfoglia, si sceglie o si chiude una pagina: il suono delle pagine sfuma (0,25 s).
     static func zittisciOlo() {
-        if let p = lettoreOlo, p.isPlaying { p.setVolume(0, fadeDuration: 0.25) }
+        if let u = file("caricaolo") { SuoniTab.condivisi.sfuma(u, in: 0.25) }
     }
-    private static var lettoreOlo: AVAudioPlayer?
 
     /// AGGANCIO: la sezione vola nel reattore. File: «sparisce» (vadim «hologram menu appear»; colpi a 0,466 e 1,002 s).
     /// 14.0 (45) (il signore, 10 dic 11:27: «chiaramente il B… è molto tecnologico, spacca»): «sparisce-lampo», lo stesso suono 1,7
     /// volte più veloce alla stessa nota (TempiAggancio.velocita; colpi a 0,274 e 0,589 s). «sparisce» resta nel progetto.
     /// Restituisce fra quanti secondi si sente (l'aggancio cade 0,26 s dopo).
     @discardableResult static func sparisce() -> TimeInterval {
-        suonaPronto("sparisce-lampo", volume: 1.0).0
+        suonaPronto("sparisce-lampo", volume: 1.0) ?? 0
     }
 
     /// Scelta una pagina dalle pagine olografiche (solo le sezioni senza fotocamera: quelle con la fotocamera hanno il loro suono).
@@ -259,34 +236,11 @@ enum Suoni {
         SuoniTab.condivisi.suona(nome, file: attivi ? file(nome) : nil, volume: volume, colpo: (intensita, nitidezza))
     }
 
-    private static var lettoriPronti: [String: [AVAudioPlayer]] = [:]
-    private static var turnoPronti: [String: Int] = [:]
-
-    /// Un lettore già pronto per il file `nome` (due a turno: un suono può ripartire mentre l'altro finisce).
-    private static func pronti(_ nome: String) -> AVAudioPlayer? {
-        if lettoriPronti[nome] == nil, let url = file(nome) {
-            let l: [AVAudioPlayer] = (0..<2).compactMap { _ in try? AVAudioPlayer(contentsOf: url) }
-            l.forEach { $0.prepareToPlay() }
-            lettoriPronti[nome] = l
-        }
-        guard let l = lettoriPronti[nome], !l.isEmpty else { return nil }
-        let k = (turnoPronti[nome] ?? 0) % l.count
-        turnoPronti[nome] = k + 1
-        return l[k]
-    }
-
-    /// Suona `nome` in modo che si senta fra `fra` secondi (o appena possibile): restituisce fra quanto si sente davvero.
-    private static func suonaPronto(_ nome: String, volume: Float, fra: TimeInterval = 0) -> (TimeInterval, AVAudioPlayer?) {
-        guard attivi, let p = pronti(nome) else { return (0, nil) }
-        let uscita = min(0.25, max(0, AVAudioSession.sharedInstance().outputLatency))
-        let anticipo = max(0.012, fra - uscita)                     // 12 ms: il tempo all'audio di mettersi in fila, preciso
-        p.stop()
-        p.currentTime = 0
-        p.volume = volume
-        p.prepareToPlay()
-        p.play(atTime: p.deviceCurrentTime + anticipo)
-        BattitoMani.ignora(per: anticipo + p.duration + 0.2)         // un suono dell'app non è un battito di mani
-        return (anticipo + uscita, p)
+    /// Suona `nome` in modo che si senta fra `fra` secondi (o appena possibile): restituisce fra quanto si sente davvero; nil: suoni spenti, o
+    /// il file non c'è. 23 dic (MARK XVI): parte dalla coda delle tab (SuoniTab), lo schermo non aspetta.
+    private static func suonaPronto(_ nome: String, volume: Float, fra: TimeInterval = 0) -> TimeInterval? {
+        guard attivi, let u = file(nome) else { return nil }
+        return SuoniTab.condivisi.aTempo(u, volume: volume, fra: fra)
     }
 
     /// Il tick di un'icona che si accende all'avvio: un segnale digitale da HUD, non una nota.
@@ -382,13 +336,12 @@ enum Suoni {
         cacheFile[nome] = u
         return u
     }
+    /// 23 dic (MARK XVI): il tocco, gli scatti della ruota, il tono dei cerchi, i click in alto, i pim dell'avvio. Prima ogni volta si apriva il
+    /// file e partiva il lettore sul filo dello schermo, proprio nell'istante in cui comincia l'animazione (la stessa causa dello scatto delle
+    /// tab, 11 dic: buchi da 23 a 97 ms). Ora partono dalla coda delle tab: stesso suono, stesso volume, stesso istante.
     private static func riproduci(_ url: URL, volume: Float) {
-        guard let p = try? AVAudioPlayer(contentsOf: url) else { return }
-        p.volume = volume
-        lettori.removeAll { !$0.isPlaying }
-        lettori.append(p)
-        p.play()
-        BattitoMani.ignora(per: max(0.5, p.duration + 0.2))          // un «tick» dell'app non è un battito di mani
+        BattitoMani.ignora(per: 0.5)                                 // un «tick» dell'app non è un battito di mani (il resto lo dice la coda)
+        SuoniTab.condivisi.breve(url, volume: volume)
     }
 
     /// Tick da HUD: 8 ms di rumore filtrato (il «click» elettronico) + ping 2400→1500 Hz che muore in 45 ms.
@@ -562,10 +515,132 @@ nonisolated final class SuoniTab: @unchecked Sendable {
         }
     }
 
-    private func lettoriPer(_ url: URL) -> [AVAudioPlayer] {
-        let l = (0..<2).compactMap { _ in try? AVAudioPlayer(contentsOf: url) }
+    private func lettoriPer(_ url: URL, quanti: Int = 2) -> [AVAudioPlayer] {
+        let l = (0..<quanti).compactMap { _ in try? AVAudioPlayer(contentsOf: url) }
         l.forEach { $0.prepareToPlay() }
         return l
+    }
+
+    // MARK: 23 dic (MARK XVI) · tutti gli altri suoni dell'interfaccia, dalla stessa coda
+
+    /// Il lettore dell'ultima apertura di una sezione: la nuova la ferma, «pronta» la sfuma.
+    private var aperta: AVAudioPlayer?
+    private let lucchetto = NSLock()
+    private var finoA = Date.distantPast
+    private var ritardo: TimeInterval = 0
+    private var osservatori: [NSObjectProtocol] = []
+
+    /// Un suono breve sta ancora suonando (l'audio dell'avvio non si spegne finché c'è).
+    var suonaAncora: Bool { lucchetto.lock(); defer { lucchetto.unlock() }; return Date() < finoA }
+
+    /// Quanto ci mette l'uscita audio (altoparlante ~10–20 ms, cuffie Bluetooth di più). Si chiede alla sessione dalla coda, all'avvio, quando
+    /// cambia l'uscita e dopo ogni suono a tempo: chi disegna legge l'ultimo valore senza aspettare.
+    private var uscita: TimeInterval { lucchetto.lock(); defer { lucchetto.unlock() }; return ritardo }
+    private func leggiUscita() {
+        let u = min(0.25, max(0, AVAudioSession.sharedInstance().outputLatency))
+        lucchetto.lock(); ritardo = u; lucchetto.unlock()
+    }
+
+    /// Fino a quando si sente (e il battito di mani non conta).
+    private func segna(_ secondi: TimeInterval) {
+        BattitoMani.ignora(per: max(0.5, secondi + 0.2))
+        lucchetto.lock(); finoA = max(finoA, Date().addingTimeInterval(secondi)); lucchetto.unlock()
+    }
+
+    /// I lettori di un file; la prima volta si preparano.
+    private func fila(_ url: URL) -> [AVAudioPlayer] {
+        let nome = url.lastPathComponent
+        if let l = lettori[nome] { return l }
+        let l = lettoriPer(url, quanti: 4)
+        lettori[nome] = l
+        return l
+    }
+
+    /// Quello libero, a turno; se suonano tutti, quello partito per primo ricomincia.
+    private func libero(_ url: URL) -> AVAudioPlayer? {
+        let l = fila(url), nome = url.lastPathComponent
+        guard !l.isEmpty else { return nil }
+        let t = turno[nome] ?? 0
+        let k = (0..<l.count).map { (t + $0) % l.count }.first { !l[$0].isPlaying } ?? t % l.count
+        turno[nome] = k + 1
+        return l[k]
+    }
+
+    /// All'avvio: i lettori di un file pronti prima che servano.
+    func pronto(_ url: URL) {
+        coda.async { [self] in
+            _ = fila(url)
+            guard osservatori.isEmpty else { return }
+            leggiUscita()
+            let nc = NotificationCenter.default
+            osservatori.append(nc.addObserver(forName: AVAudioSession.routeChangeNotification, object: nil, queue: nil) { [weak self] _ in
+                guard let self else { return }
+                self.coda.async { self.leggiUscita() }
+            })
+            // iOS ha riavviato i suoi servizi audio (raro): i lettori di prima non suonano più, si rifanno al prossimo suono
+            osservatori.append(nc.addObserver(forName: AVAudioSession.mediaServicesWereResetNotification, object: nil, queue: nil) { [weak self] _ in
+                guard let self else { return }
+                self.coda.async {
+                    self.lettori.removeAll()
+                    self.turno.removeAll()
+                    self.aperta = nil
+                    self.acceso = false
+                }
+            })
+        }
+    }
+
+    /// Un suono breve, subito (il tocco, uno scatto, un click).
+    func breve(_ url: URL, volume: Float) {
+        coda.async { [self] in
+            guard let p = libero(url) else { return }
+            if p.isPlaying { p.pause() }
+            p.currentTime = 0
+            p.volume = volume
+            p.play()
+            segna(p.duration)
+        }
+    }
+
+    /// Un suono a tempo con un'animazione: si sente fra `fra` secondi (o appena possibile). Restituisce fra quanto si sente davvero.
+    func aTempo(_ url: URL, volume: Float, fra: TimeInterval) -> TimeInterval {
+        let esce = uscita, anticipo = max(0.012, fra - esce)               // 12 ms: il tempo all'audio di mettersi in fila, preciso
+        let chiesto = CACurrentMediaTime()
+        BattitoMani.ignora(per: anticipo + 0.5)
+        coda.async { [self] in
+            guard let p = libero(url) else { return }
+            p.stop()
+            p.currentTime = 0
+            p.volume = volume
+            p.prepareToPlay()
+            let manca = max(0.002, anticipo - (CACurrentMediaTime() - chiesto))   // la preparazione è già passata: l'istante resta quello
+            p.play(atTime: p.deviceCurrentTime + manca)
+            segna(manca + p.duration)
+            leggiUscita()
+        }
+        return anticipo + esce
+    }
+
+    /// Una sezione si apre: a volume pieno; l'apertura di prima si ferma.
+    func apertura(_ url: URL) {
+        coda.async { [self] in
+            guard let p = libero(url) else { return }
+            if let prima = aperta, prima !== p { prima.stop() }
+            p.stop()
+            p.currentTime = 0
+            p.volume = 1.0
+            aperta = p
+            p.play()
+            segna(p.duration)
+        }
+    }
+    func sfumaApertura(in secondi: TimeInterval) {
+        coda.async { [self] in if let p = aperta, p.isPlaying { p.setVolume(0, fadeDuration: secondi) } }
+    }
+
+    /// Quello che suona di questo file sfuma.
+    func sfuma(_ url: URL, in secondi: TimeInterval) {
+        coda.async { [self] in for p in lettori[url.lastPathComponent] ?? [] where p.isPlaying { p.setVolume(0, fadeDuration: secondi) } }
     }
 
     /// Il colpo della tab (come Aptica.tabArriva / tabVia): non più di uno ogni 100 ms.
@@ -585,6 +660,34 @@ nonisolated final class SuoniTab: @unchecked Sendable {
                                    relativeTime: 0)
         if let disegno = try? CHHapticPattern(events: [evento], parameters: []), let p = try? m.makePlayer(with: disegno) {
             try? p.start(atTime: CHHapticTimeImmediate)
+        }
+    }
+
+    /// 23 dic (MARK XVI): i colpi delle pagine, della fotocamera e della missione (Aptica): istante, intensità e nitidezza di ognuno, e sotto il primo
+    /// un filo di corpo. Quanto spesso, lo decide Aptica. `riserva`: il motore non c'è, vibra il generatore di iOS (sullo schermo, dove vuole lui).
+    func colpi(_ lista: [(t: Double, intensita: Float, nitidezza: Float)], corpo: (intensita: Float, nitidezza: Float, durata: Double)? = nil,
+               riserva: @escaping @MainActor @Sendable () -> Void) {
+        guard SuoniTab.vibraQui else { return }
+        coda.async { [self] in
+            let s = AVAudioSession.sharedInstance()
+            if !s.allowHapticsAndSystemSoundsDuringRecording { try? s.setAllowHapticsAndSystemSoundsDuringRecording(true) }
+            var eventi: [CHHapticEvent] = lista.map { c in
+                CHHapticEvent(eventType: .hapticTransient,
+                              parameters: [CHHapticEventParameter(parameterID: .hapticIntensity, value: c.intensita),
+                                           CHHapticEventParameter(parameterID: .hapticSharpness, value: c.nitidezza)],
+                              relativeTime: c.t)
+            }
+            if let c = corpo {
+                eventi.append(CHHapticEvent(eventType: .hapticContinuous,
+                                            parameters: [CHHapticEventParameter(parameterID: .hapticIntensity, value: c.intensita),
+                                                         CHHapticEventParameter(parameterID: .hapticSharpness, value: c.nitidezza)],
+                                            relativeTime: 0, duration: c.durata))
+            }
+            if let m = accendi(), let disegno = try? CHHapticPattern(events: eventi, parameters: []), let p = try? m.makePlayer(with: disegno) {
+                try? p.start(atTime: CHHapticTimeImmediate)
+            } else {
+                Task { @MainActor in riserva() }
+            }
         }
     }
 

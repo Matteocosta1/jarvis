@@ -55,7 +55,8 @@ final class NavigaSezioni: ObservableObject {
     var bassoFermo = false
     /// 4 nov: chiesto a voce (ContentView), lo fa il contenitore come col dito: le pagine olografiche («sezioni aperte»), l'AGGANCIO
     /// («mettila da parte»), una sezione che torna davanti («quella di prima»).
-    enum Chiesta: Equatable { case sfoglio, aggancio, porta(UUID) }
+    /// `esci`: «Jarvis, chiudi» con le pagine olografiche aperte da JARVIS: come il tocco fuori dalle pagine (prima non succedeva niente).
+    enum Chiesta: Equatable { case sfoglio, aggancio, porta(UUID), esci }
     @Published var chiesta: Chiesta?
     /// 5 nov (video del signore: «l'animazione dell'aggancio sale troppo in alto»): dov'è il reattore (coordinate globali) e
     /// quanto è grande, sempre aggiornati qui. Lo swipe su dal basso chiama l'aggancio da chiusure preparate al primo disegno
@@ -339,6 +340,7 @@ struct StratoSezioniVista<Vista: View>: View {
             case .aggancio: "aggancio"
             }
             Fotogrammi.condiviso.movimento(nome, sezioni: pila.voci.count)
+            PalcoIcone.pagineSopra = m == .sfoglio || m == .tira || m == .bordo          // MARK XVI: sotto le pagine il palco non prende il dito
         }
         // 14.0 (36) (il video delle 04:28, a 2:07: dopo lo swipe su una pagina olografica è rimasta a metà sul lato sinistro, anche
         // dopo il cambio app): lo swipe su dal basso non resta mai a metà senza dito. Se dopo un secondo il dito non c'è più e la
@@ -384,6 +386,7 @@ struct StratoSezioniVista<Vista: View>: View {
             case .sfoglio: sfoglioAVoce()
             case .aggancio: aggancioAVoce()
             case .porta(let id): portaAVoce(id)
+            case .esci: if naviga.modo == .sfoglio { pilaACasa() }
             }
         }
     }
@@ -462,7 +465,9 @@ struct StratoSezioniVista<Vista: View>: View {
         // 15.0 (2) (il signore, 12:51: «bordi sbagliatissimi», misura dei fotogrammi: dai bordi il 44% perso, buchi fino a 428 ms): anche
         // nello swipe dai bordi il contenuto non si ricalcola a ogni fotogramma (nella 41 i bordi erano stati esclusi). La pagina che
         // entra resta viva lo stesso: sezioneDietro qui sotto è ambiente e arriva alla sezione anche con il contenuto fermo
-        ContenutoPagina(chiave: v.id, fermo: naviga.modo != .normale, contenuto: vista(v))
+        // 23 dic (MARK XVI): lo stesso per le sezioni che stanno dietro. A ogni parola sentita e a ogni pezzo di risposta la schermata di JARVIS si
+        // aggiorna, e con lei si ricalcolavano tutte le sezioni aperte, anche quelle che non si vedono. Tornata davanti, una si aggiorna subito
+        ContenutoPagina(chiave: v.id, fermo: naviga.modo != .normale || pila.davanti != v.id, contenuto: vista(v))
                 .equatable()
                 // 8 nov notte (il signore, video 21:57: «stacco e discrepanza sui colori… deve sembrare un'unica scheda»): niente più
                 // «cappello» sopra la pagina (uno sfondo in più, con i quadretti sfasati e il chiarore che ripartiva sotto l'ora). Lo
@@ -1489,7 +1494,8 @@ final class TiroPagina: NSObject, ObservableObject {
             }
         case .molla:
             guard let m = molla else { fase = .ferma; return }
-            let t = ora - m.t0, p = min(1, 1 - exp(-t / (m.risposta * 0.3)))
+            // MARK XVI: il tempo in cui il fotogramma si vedrà (come il volo qui sotto): passi tutti uguali anche se il telefono sta lavorando
+            let t = max(0, l.targetTimestamp - m.t0), p = min(1, 1 - exp(-t / (m.risposta * 0.3)))
             viva = Viva(x: m.a.x + CGFloat(m.x.valore(t)), y: m.a.y + CGFloat(m.y.valore(t)), scala: m.a.scala + CGFloat(m.s.valore(t)),
                         raggio: m.da.raggio + (m.a.raggio - m.da.raggio) * CGFloat(p),
                         tinta: m.da.tinta + (m.a.tinta - m.da.tinta) * p,

@@ -14,13 +14,14 @@ import UIKit
 struct LettereRullo {
     var davanti: [Character: Image] = [:], dietro: [Character: Image] = [:]
     static let riquadro = CGSize(width: 14, height: 16)
+    /// Pronte all'avvio, insieme alle icone (PalcoIcone.disegna).
+    private(set) static var pronte = LettereRullo()
 
-    static func prepara(_ nomi: [String]) -> LettereRullo {
+    static func prepara(_ nomi: [String]) {
+        guard pronte.davanti.isEmpty || pronte.dietro.isEmpty else { return }
         let lettere = Array(Set(nomi.joined())).sorted()
-        var l = LettereRullo()
-        l.davanti = figure(lettere, Font.system(size: 9.6, weight: .heavy, design: .monospaced), Tinta.l)
-        l.dietro = figure(lettere, Font.system(size: 7, weight: .bold, design: .monospaced), Tinta.c)
-        return l
+        pronte.davanti = figure(lettere, Font.system(size: 9.6, weight: .heavy, design: .monospaced), Tinta.l)
+        pronte.dietro = figure(lettere, Font.system(size: 7, weight: .bold, design: .monospaced), Tinta.c)
     }
 
     /// Una striscia sola con tutte le lettere, poi ritagliata: una figura da preparare invece di venti.
@@ -31,7 +32,7 @@ struct LettereRullo {
         }
         let r = ImageRenderer(content: striscia)
         r.scale = scala
-        guard let cg = r.cgImage, cg.width == Int((w * scala).rounded()) * lettere.count else { return [:] }
+        guard let cg = r.cgImage, cg.width == Int((w * scala).rounded()) * lettere.count, !PalcoIcone.vuota(cg) else { return [:] }
         var fatte: [Character: Image] = [:]
         for (i, c) in lettere.enumerated() {
             let pezzo = CGRect(x: CGFloat(i) * w * scala, y: 0, width: w * scala, height: CGFloat(cg.height))
@@ -245,7 +246,6 @@ final class MotoreRullo: NSObject, ObservableObject {
 struct RulloNomi: View {
     @ObservedObject var dock: LenteDock
     @StateObject private var motore = MotoreRullo()
-    @State private var lettere = LettereRullo()
     static let nomi: [String] = ["WORKSHOP", "OBIETTIVI", "SOCIAL", "MUSICA", "STUDIO", "SISTEMI", "PULIZIA", "IMPOSTAZIONI"]
 
     var body: some View {
@@ -254,7 +254,7 @@ struct RulloNomi: View {
                 let o = g.frame(in: .global).origin
                 let centro = min(g.size.width - CGFloat(DisegnoRullo.raggio) - 8, posto.midX - o.x)
                 Canvas { gc, _ in
-                    DisegnoRullo.disegna(gc, nomi: Self.nomi, u: u, al: motore.al, xc: Double(centro), lettere: lettere)
+                    DisegnoRullo.disegna(gc, nomi: Self.nomi, u: u, al: motore.al, xc: Double(centro), lettere: LettereRullo.pronte)
                 }
                 .frame(width: g.size.width, height: 62)
                 // le icone ingrandite scendono di metà della loro altezza: il rullo comincia lì sotto
@@ -265,10 +265,5 @@ struct RulloNomi: View {
         .accessibilityHidden(true)
         .onChange(of: dock.x) { _, x in motore.segui(x, centri: dock.fila) }
         .onDisappear { motore.ferma() }
-        .task {                                                        // dopo l'avvio, con calma: la prima volta che il dito passa è già tutto pronto
-            guard lettere.davanti.isEmpty else { return }
-            try? await Task.sleep(for: .seconds(2))
-            lettere = LettereRullo.prepara(Self.nomi)
-        }
     }
 }

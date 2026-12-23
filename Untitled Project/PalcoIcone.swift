@@ -43,7 +43,26 @@ final class PalcoIcone: NSObject {
     var apri: (Int) -> Void = { _ in }
     /// Le dita sono del palco: JARVIS davanti, niente tastiera, tendina o menu sopra (lo dice la schermata).
     private(set) var libero = false
+    /// Quello che ha detto la schermata: niente sezione, tastiera, tendina o menu sopra JARVIS.
+    private var schermataLibera = false
     func libera(_ si: Bool) {
+        schermataLibera = si
+        aggiornaLibero()
+    }
+    /// Le pagine olografiche sono sopra JARVIS (lo dice il contenitore). Le dita del palco stanno sulla finestra e da sole non lo vedono: senza,
+    /// un tocco su una pagina apriva anche l'icona che c'era sotto, e scorrendole girava la ruota.
+    static var pagineSopra = false { didSet { if pagineSopra != oldValue { attuale?.aggiornaLibero() } } }
+    /// Le foto della chat o la mail della 3V aperte sopra a tutto: le dita sono loro, anche ai bordi e nel pizzico della tab alta.
+    static var sottoUnFoglio: Bool { FotoOcchi.condivise.dallaChat != nil || MiniSezioni.condivise.lettura != nil }
+    /// Stanno sopra anche alle sezioni: aperta una sezione a voce restavano davanti loro, e «Jarvis, chiudi» non le chiudeva.
+    static func chiudiFogli() {
+        if FotoOcchi.condivise.dallaChat != nil { withAnimation(.easeIn(duration: 0.16)) { FotoOcchi.condivise.dallaChat = nil } }
+        if MiniSezioni.condivise.lettura != nil { MiniSezioni.condivise.lettura = nil }
+    }
+
+    private func aggiornaLibero() {
+        let si = schermataLibera && !PalcoIcone.pagineSopra
+        guard si != libero else { return }
         libero = si
         if !si, dita > 0 { perse() }
         if si, let c = inAttesa { inAttesa = nil; if CACurrentMediaTime() < attesaFino { esegui(c) } }
@@ -94,7 +113,9 @@ final class PalcoIcone: NSObject {
 
     /// Le icone della corona, nell'ordine: gruppo, simbolo, nome; e i loro angoli.
     func prepara(_ voci: [(gruppo: String, icona: String, nome: String)], angoli a: [Double]) {
+        defer { disegnaSeDavanti() }
         guard angoli.isEmpty, voci.count == a.count, a.count > 1 else { return }
+        simboli = voci.map(\.icona)
         angoli = a
         nomi = voci.map(\.nome)
         passo = abs(a[1] - a[0])
@@ -108,24 +129,37 @@ final class PalcoIcone: NSObject {
         f.vibra = { [weak self] in self?.vibra() }
         f.arrivati = { [weak self] in self?.ruota.azzera() }
         fisica = f
-        disegna(voci.map(\.icona))
+    }
+    private var simboli: [String] = []
+    private var disegnate = false
+
+    /// Le figure si fanno solo con l'app davanti: svegliata da dietro (l'orologio, la chiamata di JARVIS) iOS può restituirle vuote, e le icone
+    /// resterebbero invisibili finché l'app non si riapre da capo. Chiamata all'avvio e a ogni ritorno davanti: fatte una volta, non fa niente.
+    func disegnaSeDavanti() {
+        guard !disegnate, !simboli.isEmpty, UIApplication.shared.applicationState != .background else { return }
+        disegnate = true
+        disegna()
     }
 
     /// Le figure ferme: i vetri subito, i 27 disegni uno alla volta (un fotogramma non aspetta mai).
-    private func disegna(_ simboli: [String]) {
-        figure.disegni = Array(repeating: nil, count: simboli.count)
+    private func disegna() {
+        LettereRullo.prepara(RulloNomi.nomi)
+        if figure.disegni.count != simboli.count { figure.disegni = Array(repeating: nil, count: simboli.count) }
         figure.disco = PalcoIcone.figura(34, 34, scala: 4.5) { g in DisegnoPalco.vetro(g, 17, 17, 15.2, 1) }
         figure.cerchio = PalcoIcone.figura(264, 264, scala: 1.5) { g in DisegnoPalco.vetroCerchio(g, 132, denso: false) }
         figure.denso = PalcoIcone.figura(264, 264, scala: 1.5) { g in DisegnoPalco.vetroCerchio(g, 132, denso: true) }
         let a = angoli
         figure.numeri = PalcoIcone.figura(240, 240, scala: 3) { g in DisegnoPalco.numeriGhiera(g, angoli: a) }
+        let tutti = simboli
         Task { @MainActor [weak self] in
-            for (k, s) in simboli.enumerated() {
+            for (k, s) in tutti.enumerated() {
                 guard let self else { return }
-                self.figure.disegni[k] = PalcoIcone.simbolo(s)
+                if self.figure.disegni[k] == nil { self.figure.disegni[k] = PalcoIcone.simbolo(s) }
                 self.anello.batti()
                 try? await Task.sleep(for: .milliseconds(12))
             }
+            // l'app è uscita proprio adesso e qualcuna manca: si rifanno al ritorno
+            if let self, self.figure.disegni.contains(where: { $0 == nil }) { self.disegnate = false }
             // le icone vive si leggono qui, a riposo: la prima scelta non aspetta
             for n in Vive.nomi {
                 _ = Vive.parti(n)
@@ -152,12 +186,12 @@ final class PalcoIcone: NSObject {
         .frame(width: 30, height: 30)
         let r = ImageRenderer(content: vista)
         r.scale = 4.5                                                  // nitida anche con la lente (×1,5 su uno schermo ×3)
-        guard let cg = r.cgImage else { return nil }
+        guard let cg = r.cgImage, !vuota(cg) else { return nil }
         return Image(decorative: cg, scale: 4.5)
     }
 
     /// Una figura uscita trasparente non si usa: si disegna dal vivo.
-    private static func vuota(_ cg: CGImage) -> Bool {
+    static func vuota(_ cg: CGImage) -> Bool {
         var punto: [UInt8] = [0, 0, 0, 0]
         punto.withUnsafeMutableBytes { b in
             guard let c = CGContext(data: b.baseAddress, width: 1, height: 1, bitsPerComponent: 8, bytesPerRow: 4, space: CGColorSpaceCreateDeviceRGB(),
@@ -270,8 +304,8 @@ final class PalcoIcone: NSObject {
     /// Le tab si guardano a ogni passo del tempo: una riga di conti, nessun avviso da mandare in giro.
     private func guardaTab() {
         let filo = Filo.condiviso, pagine = Pagine.condivisa
-        let a: CGRect? = libero && !filo.daParte && (!filo.visti.isEmpty || filo.vuota) && filo.rettScheda.height > 8 ? filo.rettScheda : nil
-        let b: CGRect? = libero && pagine.su && pagine.avvio == nil && pagine.chiusura == nil && pagine.rett.height > 8 ? pagine.rett : nil
+        let a: CGRect? = schermataLibera && !filo.daParte && (!filo.visti.isEmpty || filo.vuota) && filo.rettScheda.height > 8 ? filo.rettScheda : nil
+        let b: CGRect? = schermataLibera && pagine.su && pagine.avvio == nil && pagine.chiusura == nil && pagine.rett.height > 8 ? pagine.rett : nil
         // mentre si fa da parte il suo riquadro si sposta un poco: vale quello di quando era al suo posto
         if a == nil || tabAlta == nil || fisica.premeAlta < 0.01 { tabAlta = a }
         tabBassa = b
@@ -345,6 +379,12 @@ final class PalcoIcone: NSObject {
         inAttesa = c
         attesaFino = CACurrentMediaTime() + 3
         sgombra()
+        Task { @MainActor [weak self] in                               // non si è liberata (un allarme davanti): lo dice il suono, mai il silenzio
+            try? await Task.sleep(for: .seconds(3.2))
+            guard let self, self.inAttesa != nil, CACurrentMediaTime() >= self.attesaFino else { return }
+            self.inAttesa = nil
+            Suoni.errore()
+        }
         return true
     }
     @discardableResult private func esegui(_ c: ComandoPalco) -> Bool {
@@ -474,15 +514,14 @@ final class PalcoIcone: NSObject {
     }
 
     func su(_ id: Int, _ p0: CGPoint, annullato: Bool = false) {
+        guard inizi.removeValue(forKey: id) != nil else { return }                 // già lasciato (`perse`): non toglie il posto a un dito nuovo
         dita = max(0, dita - 1)
         let adesso = CACurrentMediaTime(), m = modo.removeValue(forKey: id)
-        inizi[id] = nil
         iniziFinestra[id] = nil
         premi(-1)
         let esito = fisica.dito(su: id, adesso, annullato: annullato)
         if case .apri(let k) = esito {
-            fisica.chiudiTutti(adesso)
-            apri(k)
+            apri(k)                                                                // aperta la sezione, i cerchi si richiudono (`sezioneAperta`)
         } else if case .gira = m {
             ruota.lascia()
         } else if case .icona(let k) = m, !annullato, esito == .niente {
@@ -500,7 +539,7 @@ final class PalcoIcone: NSObject {
 
     /// Tutte le dita perse (una notifica di iOS, l'app che esce, il pizzico della tab alta): si lascia tutto, senza aprire niente.
     func perse() {
-        for id in Array(modo.keys) { su(id, .zero, annullato: true) }
+        for id in Array(inizi.keys) { su(id, .zero, annullato: true) }
         dita = 0
         tiene = false
         premi(-1)
@@ -560,7 +599,9 @@ private final class DitaPalco: UIGestureRecognizer, UIGestureRecognizerDelegate 
     }
 
     func gestureRecognizer(_ g: UIGestureRecognizer, shouldReceive tocco: UITouch) -> Bool {
-        guard let palco, let w = view as? UIWindow, w.rootViewController?.presentedViewController == nil, palco.libero else { return false }
+        guard let palco, let w = view as? UIWindow, w.rootViewController?.presentedViewController == nil, palco.libero, !PalcoIcone.sottoUnFoglio else { return false }
+        // un menu di iOS aperto (la fotocamera) sta fuori dalla schermata: toccare fuori lo chiude e basta
+        if let mia = w.rootViewController?.view, let v = tocco.view, !v.isDescendant(of: mia) { return false }
         let p = tocco.location(in: nil)
         // sopra una tab aperta il dito è della tab
         if let r = palco.tabAlta, TabDaParte.condivise.alta < 0.5, r.contains(p) { return false }
@@ -618,6 +659,12 @@ private final class TrackpadPalco: NSObject, UIGestureRecognizerDelegate {
 }
 
 extension PalcoIcone {
+    /// Il dito parte dentro un cerchio aperto: è la sua ruota, gli swipe dai bordi non lo prendono.
+    func sulCerchioAperto(_ p: CGPoint) -> Bool {
+        guard libero, fisica.attiva else { return false }
+        let q = punto(p)
+        return fisica.cerchi.contains { $0.e > 0.5 && hypot(Double(q.x) - $0.x, Double(q.y) - $0.y) < $0.r }
+    }
     func prendeCerchio(_ p: CGPoint) -> Bool {
         let q = punto(p)
         return fisica.prende(q.x, q.y)

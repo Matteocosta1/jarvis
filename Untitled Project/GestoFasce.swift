@@ -91,7 +91,7 @@ final class GestoFascia: NSObject, UIGestureRecognizerDelegate {
 
     private var accesa: Bool {
         guard let w = finestra, w.rootViewController?.presentedViewController == nil else { return false }
-        return !spenta && rett.width > 0 && rett.height > 0
+        return !spenta && rett.width > 0 && rett.height > 0 && !PalcoIcone.sottoUnFoglio
     }
 
     @objc private func scorre(_ r: UIPanGestureRecognizer) {
@@ -157,7 +157,8 @@ final class GestoFascia: NSObject, UIGestureRecognizerDelegate {
     /// Solo i tocchi che partono nella fascia, con la fascia accesa e nessuna schermata di iOS sopra.
     func gestureRecognizer(_ g: UIGestureRecognizer, shouldReceive tocco: UITouch) -> Bool {
         guard g === dito, accesa, let w = finestra else { return false }
-        return dentro(tocco.location(in: w))
+        let p = tocco.location(in: w)
+        return dentro(p) && PalcoIcone.attuale?.sulCerchioAperto(p) != true      // MARK XVI: BIOMETRICS aperto arriva al bordo: lì il dito gira la sua ruota
     }
 
     /// Nella fascia, o nella striscia sotto (solo con JARVIS davanti, nessuna sezione).

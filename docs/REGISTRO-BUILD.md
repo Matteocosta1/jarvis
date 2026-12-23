@@ -5139,3 +5139,30 @@ Mandato delle 05:21: «trova la miglior soluzione con massima competenza… poi 
 Il 35 era la continuazione della 15.0 (34), rimasto dal 21 dic («mettiamo tutto nella nuova build 35»). Ora Build 1 su iPhone, Apple Watch, complicazione e isola, come 14.0 (1) e 15.0 (1).
 - **Dove in questo registro e nei commenti del codice c'è scritto 16.0 (35) si intende la 16.0 (1)**: è la stessa build, mai vista su nessun dispositivo col numero 35 (l'ultima in `jarvis_fotogrammi` è la 15.0 (34)).
 - Cambiato solo il numero, nessun codice: vale il controllo verde del commit 62f32f8.
+
+## 23 dic 2026, 19:02 · 16.0 (1) · MARK XVI: ANALISI DI TUTTA LA BUILD E CORREZIONI (il signore: «rendere tutta l'app stabile, veloce e fluida, senza conflitti… consegna la build quando hai certezze»)
+Il numero resta 16.0 (1): la build non è ancora stata caricata. Cervello, server, mockup, ascolto e telefonata: non toccati. Costo API 0 $.
+- **Conflitti fra tocco e schermate (le dita del palco stanno sulla finestra e da sole non vedono cosa c'è sopra):**
+  1. pagine olografiche aperte da JARVIS: toccarne una apriva anche l'icona sotto, scorrerle girava la ruota;
+  2. lo stesso con una foto della chat o la mail della 3V a tutto schermo, bordi e pizzico della tab alta compresi;
+  3. menu della fotocamera di iOS: il tocco fuori per chiuderlo poteva aprire un'icona;
+  4. swipe veloce sulla ruota di BIOMETRICS aperto, contro il bordo sinistro: usciva la tab bassa;
+  5. dopo un dito perso (notifica di iOS) il tocco dopo poteva non contare;
+  6. icona toccata mentre JARVIS elabora: il tocco è rifiutato come prima, ma il cerchio ora resta aperto;
+  7. la riga della tab bassa ristretta era alta 21 punti: il disegno è lo stesso, si prende su 43.
+- **Conflitti fra voce e schermate:** «Jarvis, chiudi» non faceva niente con le pagine olografiche aperte da JARVIS, l'anteprima di un documento, una foto della chat o la mail: ora chiude quella che è davanti.
+  Una sezione aperta a voce restava sotto la foto o la mail: ora le chiude. Un comando per l'interfaccia che non si può fare (schermata occupata per 3 s) lo dice col suono dell'errore, prima stava zitto.
+- **Fluidità:**
+  - **suoni e vibrazioni fuori dal filo dello schermo:** tocco, scatti della ruota, tono dei cerchi, click in alto, aperture delle sezioni, pagine e AGGANCIO partono dalla coda di `SuoniTab` (la cura che l'11 dic ha tolto i buchi da 23 a 205 ms
+    alle tab). Stessi file, volumi e istanti. Se iOS riavvia i servizi audio i lettori si rifanno;
+  - la ruota e la molla delle pagine usano l'istante in cui il fotogramma si vedrà (`targetTimestamp`): passi uguali;
+  - la ruota non fa più ricalcolare l'ologramma e il velo a ogni fotogramma; il reattore velato (1,5 %) si ferma finita la dissolvenza;
+  - le sezioni aperte che stanno dietro non si ricalcolano più a ogni parola sentita e a ogni pezzo di risposta;
+  - le lettere del rullo si preparano con le icone all'avvio, non due secondi dopo, in mezzo all'animazione.
+- **Precauzione (non provata):** app svegliata da dietro (orologio, chiamata): le figure delle icone si fanno solo con l'app davanti, se una esce vuota si rifà al ritorno.
+- **Prove (qui, sul codice vero con le schermate di iOS finte):** banco dei gesti 288 verdi (tutte le 27 icone, ruota da ogni icona, bordi, pizzichi, pagine, foto, dito perso, 60.000 passi a caso); rimessi apposta quattro errori, li trova.
+  Palco 151, frasi del palco 111, voce 348, dialogo: verdi. Su 11.735 frasi già note, i comandi della schermata nuova non ne rubano nessuna.
+- **Apple Watch:** nessuna modifica: palco, ruota e pagine olografiche sono solo dell'iPhone.
+- **Lasciato com'è:** le tab che si nascondono dopo 10 s, l'altezza delle icone in alto (34 punti), il tocco sulle icone fermo mentre JARVIS elabora.
+- **Da provare sul telefono:** i 120 Hz, i suoni e le vibrazioni, i pizzichi, le frasi a voce vera, il menu della fotocamera.
+- **La misura:** la funzione `jarvis-fotogrammi` pubblicata scarta ancora i nomi della schermata nuova: va pubblicata col via del signore (gratis, non è il cervello).

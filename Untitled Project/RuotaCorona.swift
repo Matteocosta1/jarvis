@@ -16,15 +16,17 @@ import UIKit
 /// (viste piccole), non tutta la schermata di JARVIS.
 final class RuotaCorona: NSObject, ObservableObject {
     /// Di quanto è girata la corona (radianti, sommati all'angolo di ogni icona).
-    @Published private(set) var giro: Double = 0
+    /// MARK XVI: non avvisa nessuno. Lo legge il palco a ogni fotogramma, col suo orologio; l'ologramma e il velo del reattore seguono solo quello che
+    /// li cambia davvero (`vivo`, `scelta`, `creataDa`): prima si ricalcolavano 120 volte al secondo per tutto il giro.
+    private(set) var giro: Double = 0
     /// L'ologramma è acceso (il reattore velato).
     @Published private(set) var vivo = false
     /// L'icona in alto (indice nell'elenco della corona), −1 se nessuna.
     @Published private(set) var scelta = -1
     /// Quando l'ologramma si è creato (ferma su un'icona); nil mentre gira.
     @Published private(set) var creataDa: Date?
-    /// La lente (0 → 1): solo mentre gira.
-    @Published private(set) var lente: Double = 0
+    /// La lente (0 → 1): solo mentre gira. La legge il palco, come il giro.
+    private(set) var lente: Double = 0
 
     static let alto = -Double.pi / 2
     static let resta: TimeInterval = 3          // 7 nov (il signore: «se non scelgo nulla deve tornare a posto in 2/3 s»; prima 5)
@@ -177,7 +179,7 @@ final class RuotaCorona: NSObject, ObservableObject {
     }
 
     @objc private func passo(_ l: CADisplayLink) {
-        let ora = CACurrentMediaTime()
+        let ora = l.targetTimestamp                                   // quando il fotogramma si vedrà: passi tutti uguali, anche se il telefono lavora
         let dt = ultimoPasso == 0 ? 1.0 / 120 : min(0.05, ora - ultimoPasso)
         ultimoPasso = ora
         if let m = molla {

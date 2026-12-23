@@ -9,10 +9,20 @@ import Combine
 /// 5 nov (il signore: «il reattore deve essere davvero in secondo piano, molto trasparente e meno luminoso: la ghiera deve
 /// prendere la scena»), come il mockup v259 (.velato: opacità 0,06, luminosità 0,5, saturazione 0,6, scala 0,86): sul fondo
 /// scuro opacità 0,06 a metà luminosità si vede come opacità 0,03, senza filtri da ricalcolare a ogni fotogramma.
+/// MARK XVI: velato non si vede (1,5 %), ma si ridisegnava 120 volte al secondo proprio mentre gira la ruota: finita la dissolvenza si ferma,
+/// e riparte nell'istante in cui si svela.
 struct VeloRuota: ViewModifier {
     @ObservedObject var ruota: RuotaCorona
+    @Environment(\.jarvisCoperto) private var coperto
+    @State private var riposa = false
     func body(content: Content) -> some View {
         content
+            .environment(\.jarvisCoperto, coperto || (riposa && ruota.vivo))
+            .task(id: ruota.vivo) {
+                guard ruota.vivo else { riposa = false; return }
+                try? await Task.sleep(for: .milliseconds(320))
+                if !Task.isCancelled { riposa = true }
+            }
             .opacity(ruota.vivo ? 0.015 : 1)              // 7 nov (il signore: «ancora più trasparente ed in secondo piano»): 0,03 → 0,015
             .scaleEffect(ruota.vivo ? 0.78 : 1)           // e più indietro: 0,86 → 0,78 (mockup v274: opacità 0,03, scala 0,78)
             .animation(.timingCurve(0.32, 0.72, 0, 1, duration: 0.3), value: ruota.vivo)
