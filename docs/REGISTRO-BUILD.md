@@ -5130,5 +5130,7 @@ Mandato delle 05:21: «trova la miglior soluzione con massima competenza… poi 
 - **Più leggero:** le lettere del rullo INTRECCIO sono figure preparate una volta (prima una settantina di testi riscritti 120 volte al secondo); il tasto VISTA ha un alone solo invece di uno per tratto.
 - **La misura:** `Fotogrammi` ora conta anche la schermata nuova: «palco-icone», «palco-cerchi», «palco-cerchio», «palco-ruota», «palco-rullo». La funzione `jarvis-fotogrammi` nel ramo le accetta; **quella pubblicata ancora no** (le scarta):
   va pubblicata col via del signore (gratis, non è il cervello).
-- **Controlli di GitHub:** 1° (0e1f416) rosso, `GrigliaPolso` c'era già nell'orologio → `GrigliaFinePolso`; 2° (0bb5e3f) non partito, GitHub non aveva un Mac libero; 3° (05dc626) rimasto in coda, sostituito dal successivo. Costo: 0 $.
+- **Controlli di GitHub:** 1° (0e1f416) rosso, `GrigliaPolso` c'era già nell'orologio → `GrigliaFinePolso`; 2° (0bb5e3f) non partito, GitHub non aveva un Mac libero; 3° (05dc626) rimasto in coda, sostituito;
+  4° (f661d0d) e 5° (55a6549) non partiti, GitHub ancora senza Mac liberi; **6° (62f32f8) VERDE alle 18:50: 0 errori, 0 warning, prove del dialogo, della voce e del palco verdi** (14 minuti e mezzo, gratis). Costo: 0 $.
+- **Da provare sul telefono:** i 120 Hz, i pizzichi, i suoni, le frasi nuove.
 - **Prove del motore:** 151 verdi.
