@@ -69,9 +69,14 @@ enum Suoni {
     static func schedaPronta(soloSfuma: Bool = false) {
         guard attivi else { return }
         if let p = lettoreScheda, p.isPlaying { p.setVolume(0, fadeDuration: 0.18) }
-        if soloSfuma { return }                                      // Bea e Spesa: il suono d'apertura sfuma, nessun altro suono
-        _ = suonaPronto("schedapronta", volume: 1.0)                 // niente bip «pronto» di riserva se il file manca
+        // MARK XVI (il signore, 23 dic 04:43: «questo il suono quando si aprono le sezioni»): il suo suono, su tutte, a fine caricamento
+        // (prima «schedapronta»), Bea e Spesa comprese. «schedapronta» resta di riserva se il file manca.
+        if soloSfuma { return }                                      // con la fotocamera il suono lo dà `aperturaCamera`, una volta sola
+        if suonaPronto("sezione", volume: 1.0).1 == nil { _ = suonaPronto("schedapronta", volume: 1.0) }
     }
+    /// Dentro una sezione, una cosa è riuscita (trovato, salvata, scansione finita). File: «schedapronta», come prima della MARK XVI: il suono
+    /// del signore è solo delle sezioni che si aprono.
+    static func riuscito() { _ = suonaPronto("schedapronta", volume: 1.0) }
     private static var lettoreScheda: AVAudioPlayer?
     /// L'apertura delle sezioni dal vivo e personali: Bea, Spesa, Occhi, Allenatore, Profiler. File: «apertura»;
     /// se manca, il suono delle schede. Usa lo stesso lettore delle schede, così «schedaPronta» lo sfuma.
@@ -95,6 +100,7 @@ enum Suoni {
     static func aperturaCamera() {
         Aptica.fotocamera()
         guard attivi else { return }
+        if suonaPronto("sezione", volume: 1.0).1 != nil { return }        // MARK XVI: lo stesso suono di tutte le sezioni
         if suonaPronto("aperturacamera", volume: 1.0).1 != nil { return }
         apertura()
     }
@@ -175,6 +181,15 @@ enum Suoni {
         riproduci(url, volume: 0.86)
     }
 
+    // MARK: MARK XVI · i suoni della SCALA, scelti dal signore (23 dic, 04:17–05:07)
+    // Un gesto, un suono, sempre uguale (stessa velocità, stessa nota), lungo quanto l'animazione; al ritorno lo stesso al contrario
+    // («quando rientrano è lo stesso suono al contrario»). Partono dalla coda delle tab: lo schermo non aspetta.
+
+    /// Le icone escono dal reattore (0,455 s) o rientrano (0,367 s, al contrario). File: «icone», «iconevia».
+    static func icone(fuori: Bool) { suonaTab(fuori ? "icone" : "iconevia", volume: 1.0, intensita: 0.45, nitidezza: 0.35) }
+    /// Un cerchio si apre (0,322 s: le icone dentro si accendono a tempo) o si chiude (al contrario). File: «cerchio», «cerchiovia».
+    static func cerchio(aperto: Bool) { suonaTab(aperto ? "cerchio" : "cerchiovia", volume: 1.0, intensita: 0.5, nitidezza: 0.45) }
+
     // MARK: MARK XI · i suoni delle pagine, a tempo con l'animazione (3 nov sera, «sincronizza alla perfezione»)
     // «sparisce», «caricaolo» e «scelta» hanno due lettori già pronti ciascuno (niente file da aprire nel momento del gesto) e
     // partono a un istante preciso dell'orologio audio (`play(atTime:)`), tenendo conto del ritardo dell'uscita (altoparlante
@@ -184,10 +199,10 @@ enum Suoni {
     /// Prepara i lettori (all'apertura del contenitore delle sezioni), così il primo gesto non aspetta.
     static func preparaPagine() {
         // 8 nov notte: anche i suoni dell'apertura delle sezioni (vedi schedaApre)
-        for n in ["sparisce-lampo", "caricaolo", "scelta", "scheda", "schedapronta", "apertura", "aperturacamera"] { _ = pronti(n) }
+        for n in ["sparisce-lampo", "caricaolo", "scelta", "scheda", "schedapronta", "sezione", "apertura", "aperturacamera"] { _ = pronti(n) }
         // 15.0 (6): i suoni delle tab hanno i loro lettori e il loro motore della vibrazione, fuori dallo schermo (SuoniTab)
         var tab: [String: URL] = [:]
-        for n in ["filo", "filovia", "tabvia"] { if let u = file(n) { tab[n] = u } }
+        for n in ["filo", "filovia", "tabvia", "icone", "iconevia", "cerchio", "cerchiovia"] { if let u = file(n) { tab[n] = u } }
         SuoniTab.condivisi.prepara(tab)
     }
 

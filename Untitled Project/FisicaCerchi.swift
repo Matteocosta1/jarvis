@@ -115,16 +115,17 @@ final class FisicaCerchi {
         }
     }
 
+    struct Riquadro: Equatable { var x0: Double, y0: Double, x1: Double, y1: Double }
+
     /// Quello che c'è intorno: chi arriva non copre, chi c'era gli fa posto.
     struct Intorno {
         /// La chat con la tastiera è aperta: i cerchi rientrano nel reattore che vola.
         var chat = false
         /// JARVIS ascolta, pensa o parla (o c'è un avviso): il posto sotto il reattore è delle parole.
         var voce = false
-        /// Le tab aperte per intero (non ripiegate): quanto (0…1) e i loro riquadri, dal centro del reattore.
-        var alta = false
-        var bassa = false
-        var riquadri: [(x0: Double, y0: Double, x1: Double, y1: Double)] = []
+        /// Le due tab aperte: il loro riquadro pieno (al loro posto e alla loro misura), dal centro del reattore; nil: chiusa.
+        var alta: Riquadro?
+        var bassa: Riquadro?
         /// La click wheel di sempre: il suo giro e se è viva.
         var giroRuota: Double = 0
         var ruotaViva = false
@@ -162,7 +163,12 @@ final class FisicaCerchi {
     /// Quanto i cerchi sono rientrati nel reattore: per la chat, per la voce; quanto spazio chiedono le tab.
     private(set) var rientro: Double = 0
     private(set) var ritiro: Double = 0
+    /// Quanto spazio chiedono le tab ai cerchi (0…1) e, al contrario, quanto le tab si fanno da parte: la alta sparisce, la bassa diventa piccola.
     private var alta: Double = 0, bassa: Double = 0
+    private var suAlta: Double = 0, suBassa: Double = 0, ruotaInMano: Double = 0
+    private var eraAlta = false
+    private(set) var premeAlta: Double = 0
+    private(set) var premeBassa: Double = 0
     /// Un pizzico è in corso (o finito da un attimo): i tocchi non aprono niente.
     private(set) var pizzico = false
     private var fermoFino: Double = 0
@@ -415,6 +421,7 @@ final class FisicaCerchi {
     /// Un passo del tempo. Vero: qualcosa si è mosso (si ridisegna).
     func passo(_ dt: Double, _ ora: Double) -> Bool {
         var muove = passoIcone(ora)
+        if passoTab(dt, ora) { muove = true }
         if pizzico, pinze.isEmpty, ora > pizzicoFino { pizzico = false }
         guard attiva else { return muove }
         let prima = impronta
@@ -422,8 +429,6 @@ final class FisicaCerchi {
         rientro = FisicaCerchi.piano(rientro, intorno.chat ? 1 : 0, intorno.chat ? 0.06 : 0.09, dt)
         let parole = intorno.voce && !inMano && dita.isEmpty && !intorno.chat
         ritiro = FisicaCerchi.piano(ritiro, parole ? 1 : 0, parole ? 0.1 : 0.14, dt)
-        alta = FisicaCerchi.piano(alta, intorno.alta && !intorno.chat ? 1 : 0, 0.06, dt)
-        bassa = FisicaCerchi.piano(bassa, intorno.bassa && !intorno.chat ? 1 : 0, 0.06, dt)
         if intorno.chat { chiudiTutti(ora) }
         if let m = metaVista { FisicaCerchi.verso(&vista, &velVista, m, 16, 1, dt) }
         if metaVista == 0, vista <= 0.002 { esci(ora); return true }
@@ -461,6 +466,39 @@ final class FisicaCerchi {
         return muove
     }
 
+    // MARK: le tab (la logica del signore, 23 dic 05:18: «dinamica, ma anche intelligente e bella»)
+    // Un cerchio aperto disturba solo la tab che toccherebbe davvero. PERCEPTION: la alta sparisce e, chiuso, riappare dov'era.
+    // BIOMETRICS e INTELLIGENCE: la bassa diventa piccola, poi torna. Tutto il resto non le muove. La tab segue l'apertura del cerchio
+    // punto per punto, anche sotto le dita. Chi arriva dopo vince.
+
+    private func toccano(_ q: Riquadro?) -> [Cerchio] {
+        guard let q, attiva, q.y1 - q.y0 > 8 else { return [] }
+        let r = FisicaCerchi.leggi(FisicaCerchi.aperti, max(1, cerchi.reduce(0) { $0 + FisicaCerchi.lim($1.e) })) - 7
+        return cerchi.filter { g in
+            guard g.e >= 0.05 else { return false }
+            let dx = max(q.x0 - g.casa.x, 0, g.casa.x - q.x1), dy = max(q.y0 - g.casa.y, 0, g.casa.y - q.y1)
+            return dx * dx + dy * dy < r * r
+        }
+    }
+    private func tocca(_ q: Riquadro?) -> Double { toccano(q).reduce(0) { max($0, FisicaCerchi.liscia(($1.e - 0.05) / 0.5)) } }
+
+    private func passoTab(_ dt: Double, _ ora: Double) -> Bool {
+        let F = FisicaCerchi.self, prima = (suAlta, suBassa, premeAlta, premeBassa), sta = !intorno.chat
+        let a = sta ? intorno.alta : nil, b = sta ? intorno.bassa : nil
+        if (a != nil) != eraAlta {
+            eraAlta = a != nil
+            if a != nil { for g in toccano(a) where g.e > 0.3 && g.meta != nil { apri(g, false, ora) } }      // chiamata con PERCEPTION aperto: si chiude lui
+        }
+        suAlta = F.piano(suAlta, a != nil ? 1 : 0, a != nil ? 0.062 : 0.045, dt)
+        suBassa = F.piano(suBassa, b != nil ? 1 : 0, b != nil ? 0.062 : 0.045, dt)
+        ruotaInMano = F.piano(ruotaInMano, intorno.ruotaViva && sta ? 1 : 0, 0.045, dt)
+        premeAlta = a != nil ? max(tocca(a), ruotaInMano) : 0
+        premeBassa = b != nil ? max(tocca(b), ruotaInMano) : 0
+        alta = suAlta * (1 - premeAlta)
+        bassa = suBassa * (1 - premeBassa)
+        return prima != (suAlta, suBassa, premeAlta, premeBassa)
+    }
+
     /// Un numero solo che cambia se si muove qualcosa.
     private var impronta: Double {
         var s = vista * 1000 + rientro * 777 + ritiro * 333
@@ -485,7 +523,8 @@ final class FisicaCerchi {
     func riposa(_ ora: Double) -> Bool {
         guard dita.isEmpty, pinze.isEmpty, !pizzico else { return false }
         guard attiva else {
-            return avviata && presa == nil && !intorno.ruotaViva && presenza.allSatisfy { $0 == (fuori ? 1 : 0) }
+            return avviata && presa == nil && !intorno.ruotaViva && ruotaInMano == 0 && presenza.allSatisfy { $0 == (fuori ? 1 : 0) }
+                && (suAlta == 0 || suAlta == 1) && (suBassa == 0 || suBassa == 1)
         }
         return ferma && cerchi.allSatisfy { $0.meta == 0 && $0.scelta < 0 && $0.accensione.allSatisfy { $0 == 0 } }
             && (rientro == 0 || rientro == 1) && (ritiro == 0 || ritiro == 1)
@@ -510,6 +549,9 @@ final class FisicaCerchi {
             g.hy = g.casa.y + (a.y - g.casa.y) * pa + (b.y - g.casa.y) * pb + g.dy
             if g.pinza == nil { let f = exp(-dt / 0.07); g.dx *= f; g.dy *= f }
         }
+        var riquadri: [Riquadro] = []
+        if let q = intorno.alta, alta > 0.4 { riquadri.append(q) }
+        if let q = intorno.bassa, bassa > 0.4 { riquadri.append(q) }
         for _ in 0..<14 {
             for g in cerchi {
                 let X = max(-B + g.r, min(B - g.r, g.hx)), Y = max(FisicaCerchi.su + g.r, min(FisicaCerchi.giu - g.r, g.hy))
@@ -534,7 +576,7 @@ final class FisicaCerchi {
             for g in cerchi {
                 let h = (g.qx * g.qx + g.qy * g.qy).squareRoot(), d = h == 0 ? 1 : h, v = g.r + FisicaCerchi.cuore - d
                 if v > 0 { g.qx += g.qx / d * v * 0.5; g.qy += g.qy / d * v * 0.5 }
-                for q in intorno.riquadri where !intorno.chat {
+                for q in riquadri where !intorno.chat {
                     let px = max(q.x0, min(q.x1, g.qx)), py = max(q.y0, min(q.y1, g.qy)), dx = g.qx - px, dy = g.qy - py
                     let dd = (dx * dx + dy * dy).squareRoot()
                     if dd < 0.01 {

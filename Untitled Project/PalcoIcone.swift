@@ -1,0 +1,675 @@
+#if os(iOS)
+import Foundation
+import SwiftUI
+import Combine
+import QuartzCore
+import UIKit
+
+// MARK: - MARK XVI · LA REGIA DEL PALCO
+// Un posto solo per il tempo, le dita e chi si sposta: le icone attorno al reattore, i cinque cerchi, la ruota grande, le due tab.
+// (il signore, 23 dic 05:19: «molto fluido, molto omogeneo… sfruttare tutto l'hardware… fai sì che non ci siano conflitti»)
+//  · un solo orologio a 120 Hz (CADisplayLink), che si ferma da solo quando non si muove niente;
+//  · un solo riconoscitore per tutte le dita, sulla finestra: decide lui se è un tocco, la ruota, un pizzico; SwiftUI non fa a gara;
+//  · la schermata di JARVIS non si ridisegna mai: si ridisegnano solo l'anello o i cerchi, e solo quando cambiano.
+
+/// Il battito di una sola vista: la fa ridisegnare, e nessun'altra.
+final class BattitoPalco: ObservableObject {
+    @Published private(set) var n = 0
+    func batti() { n &+= 1 }
+}
+
+/// Quanto le due tab si fanno da parte (0 al loro posto, 1 da parte): la alta sparisce, la bassa diventa piccola.
+final class TabDaParte: ObservableObject {
+    static let condivise = TabDaParte()
+    @Published fileprivate(set) var alta: Double = 0
+    @Published fileprivate(set) var bassa: Double = 0
+}
+
+final class PalcoIcone: NSObject {
+    let ruota = RuotaCorona()
+    private(set) var fisica = FisicaCerchi(gruppi: [], angoli: [])
+    private(set) var gruppi: [GruppoAnello] = []
+    private(set) var angoli: [Double] = []
+    private(set) var nomi: [String] = []
+    private(set) var passo: Double = 0.2
+    private(set) var figure = FigurePalco()
+    private(set) var stato = StatoAnello()
+    /// L'icona sotto il dito, dentro un cerchio aperto (−1 nessuna).
+    private(set) var premuta = -1
+    /// Adesso, con lo stesso orologio delle dita.
+    private(set) var ora: Double = CACurrentMediaTime()
+
+    let anello = BattitoPalco()
+    let cerchi = BattitoPalco()
+    /// Quello che segue i cerchi da fuori: il tasto VISTA, le scritte sotto il reattore, le coordinate della ghiera.
+    let intorno = BattitoPalco()
+
+    /// Si è toccata l'icona `k`: apre la sua sezione.
+    var apri: (Int) -> Void = { _ in }
+    /// Le dita sono del palco: JARVIS davanti, niente tastiera, tendina o menu sopra (lo dice la schermata).
+    private(set) var libero = false
+    func libera(_ si: Bool) {
+        libero = si
+        if !si, dita > 0 { perse() }
+    }
+    /// Un pizzico comincia: la tendina tirata a metà risale.
+    var pizzicoIniziato: () -> Void = {}
+    /// La corona sullo schermo (coordinate della finestra) e il suo lato: da lì il centro e la misura vera.
+    var rett: CGRect = .zero
+    var lato: CGFloat = 372
+    /// Una sezione copre JARVIS del tutto: il tempo si ferma.
+    var coperto = false { didSet { if coperto { fermaOrologio() } else if coperto != oldValue { sveglia() } } }
+    /// Si scrive: i cerchi rientrano nel reattore che vola.
+    var chat = false { didSet { if chat != oldValue { fisica.intorno.chat = chat; if chat { ruota.spegni() }; sveglia() } } }
+    /// JARVIS ascolta, pensa o parla.
+    var voce = false { didSet { if voce != oldValue { fisica.intorno.voce = voce; sveglia() } } }
+    /// Occhi o Cucina al lavoro: la loro icona resta accesa.
+    var alLavoro = -1 { didSet { if alLavoro != oldValue { stato.alLavoro = alLavoro; anello.batti(); sveglia() } } }
+
+    private var orologio: CADisplayLink?
+    private var veloce = true
+    private var prima: Double = 0
+    private var giroPrima: Double = 0
+    private var veloDa: Double = -9
+    private var ultimoSuono: [String: Double] = [:]
+    private let colpo = UIImpactFeedbackGenerator(style: .soft)
+    private(set) var installato = false
+    private var trackpadMac: AnyObject?
+
+    // MARK: si prepara una volta
+
+    /// Le icone della corona, nell'ordine: gruppo, simbolo, nome; e i loro angoli.
+    func prepara(_ voci: [(gruppo: String, icona: String, nome: String)], angoli a: [Double]) {
+        guard angoli.isEmpty, voci.count == a.count, a.count > 1 else { return }
+        angoli = a
+        nomi = voci.map(\.nome)
+        passo = abs(a[1] - a[0])
+        var g: [GruppoAnello] = []
+        for (k, v) in voci.enumerated() {
+            if let u = g.last, u.nome == v.gruppo { g[g.count - 1] = GruppoAnello(nome: u.nome, da: u.da, a: k) } else { g.append(GruppoAnello(nome: v.gruppo, da: k, a: k)) }
+        }
+        gruppi = g
+        let f = FisicaCerchi(gruppi: voci.map(\.gruppo), angoli: a)
+        f.suona = { [weak self] s in self?.suona(s) }
+        f.vibra = { [weak self] in self?.vibra() }
+        f.arrivati = { [weak self] in self?.ruota.azzera() }
+        fisica = f
+        disegna(voci.map(\.icona))
+    }
+
+    /// Le figure ferme: i vetri subito, i 27 disegni uno alla volta (un fotogramma non aspetta mai).
+    private func disegna(_ simboli: [String]) {
+        figure.disegni = Array(repeating: nil, count: simboli.count)
+        figure.disco = PalcoIcone.figura(34, 34, scala: 4.5) { g in DisegnoPalco.vetro(g, 17, 17, 15.2, 1) }
+        figure.cerchio = PalcoIcone.figura(264, 264, scala: 1.5) { g in DisegnoPalco.vetroCerchio(g, 132, denso: false) }
+        figure.denso = PalcoIcone.figura(264, 264, scala: 1.5) { g in DisegnoPalco.vetroCerchio(g, 132, denso: true) }
+        let a = angoli
+        figure.numeri = PalcoIcone.figura(240, 240, scala: 3) { g in DisegnoPalco.numeriGhiera(g, angoli: a) }
+        Task { @MainActor [weak self] in
+            for (k, s) in simboli.enumerated() {
+                guard let self else { return }
+                self.figure.disegni[k] = PalcoIcone.simbolo(s)
+                self.anello.batti()
+                try? await Task.sleep(for: .milliseconds(12))
+            }
+            // le icone vive si leggono qui, a riposo: la prima scelta non aspetta
+            for n in Vive.nomi {
+                _ = Vive.parti(n)
+                try? await Task.sleep(for: .milliseconds(12))
+            }
+        }
+    }
+
+    private static func figura(_ w: CGFloat, _ h: CGFloat, scala: CGFloat, _ disegno: @escaping (GraphicsContext) -> Void) -> Image? {
+        let r = ImageRenderer(content: Canvas { gc, _ in disegno(gc) }.frame(width: w, height: h))
+        r.scale = scala
+        guard let cg = r.cgImage, !vuota(cg) else { return nil }
+        return Image(decorative: cg, scale: scala)
+    }
+
+    /// Il simbolo di un'icona nel riquadro di 30 × 30, lo stesso disegno di sempre.
+    private static func simbolo(_ s: String) -> Image? {
+        let vista = Group {
+            if s == "profiler" { IconaProfiler() } else if s == "satellite" { IconaSatellite(lato: 18) } else { Image(systemName: s) }
+        }
+        .font(.system(size: 15))
+        .symbolRenderingMode(.monochrome)
+        .foregroundStyle(Tinta.c)
+        .frame(width: 30, height: 30)
+        let r = ImageRenderer(content: vista)
+        r.scale = 4.5                                                  // nitida anche con la lente (×1,5 su uno schermo ×3)
+        guard let cg = r.cgImage else { return nil }
+        return Image(decorative: cg, scale: 4.5)
+    }
+
+    /// Una figura uscita trasparente non si usa: si disegna dal vivo.
+    private static func vuota(_ cg: CGImage) -> Bool {
+        var punto: [UInt8] = [0, 0, 0, 0]
+        punto.withUnsafeMutableBytes { b in
+            guard let c = CGContext(data: b.baseAddress, width: 1, height: 1, bitsPerComponent: 8, bytesPerRow: 4, space: CGColorSpaceCreateDeviceRGB(),
+                                    bitmapInfo: CGImageAlphaInfo.premultipliedLast.rawValue) else { return }
+            c.interpolationQuality = .high
+            c.draw(cg, in: CGRect(x: 0, y: 0, width: 1, height: 1))
+        }
+        return punto[3] == 0
+    }
+
+    // MARK: l'orologio
+
+    /// Qualcosa si muove: il tempo riparte.
+    func sveglia() {
+        guard orologio == nil, !coperto, !angoli.isEmpty else { return }
+        let l = CADisplayLink(target: self, selector: #selector(scandisci(_:)))
+        l.preferredFrameRateRange = CAFrameRateRange(minimum: 80, maximum: 120, preferred: 120)
+        l.add(to: .main, forMode: .common)
+        orologio = l
+        veloce = true
+        prima = 0
+    }
+
+    private func fermaOrologio() {
+        orologio?.invalidate()
+        orologio = nil
+    }
+
+    @objc private func scandisci(_ l: CADisplayLink) {
+        ora = l.targetTimestamp
+        let dt = prima == 0 ? 1.0 / 120 : min(0.05, max(0.001, ora - prima))
+        prima = ora
+        let f = fisica
+        f.intorno.giroRuota = ruota.giro
+        f.intorno.ruotaViva = ruota.vivo
+        let mosso = f.passo(dt, ora), ruotaMossa = passoRuota(dt)
+        aggiornaTab()
+        if mosso || ruotaMossa || stato.alLavoro >= 0 {
+            stato.t = ora
+            anello.batti()
+        }
+        if f.attiva { cerchi.batti() } else if eraAttiva { cerchi.batti() }          // l'ultimo fotogramma li toglie
+        if mosso || eraAttiva != f.attiva { intorno.batti() }
+        eraAttiva = f.attiva
+        // fermi, i cinque segni respirano: 60 fotogrammi bastano, i 120 tornano al primo movimento
+        cambiaRitmo(mosso || ruotaMossa || dita > 0)
+        if !f.attiva, !ruotaMossa, !mosso, stato.alLavoro < 0, dita == 0, f.riposa(ora) { fermaOrologio() }
+    }
+    private var eraAttiva = false
+
+    private func cambiaRitmo(_ v: Bool) {
+        guard v != veloce, let l = orologio else { return }
+        veloce = v
+        l.preferredFrameRateRange = v ? CAFrameRateRange(minimum: 80, maximum: 120, preferred: 120) : CAFrameRateRange(minimum: 30, maximum: 60, preferred: 60)
+    }
+
+    /// La GHIERA 3 cresce e si ritira, l'onda segue il giro, il velo passa da un gruppo all'altro.
+    private func passoRuota(_ dt: Double) -> Bool {
+        let vecchio = stato, viva = ruota.vivo
+        stato.giro = ruota.giro
+        stato.lente = ruota.lente
+        stato.scelta = viva ? ruota.scelta : -1
+        stato.nata = viva && ruota.creataDa != nil
+        let v = (ruota.giro - giroPrima) / dt
+        giroPrima = ruota.giro
+        stato.velocita += (v - stato.velocita) * (1 - exp(-dt / 0.058))
+        if abs(stato.velocita) < 0.002 { stato.velocita = 0 }
+        stato.onda += stato.velocita * dt * 1.4
+        let meta: Double = viva ? 1 : 0
+        stato.ghiera = abs(stato.ghiera - meta) < 0.004 ? meta : stato.ghiera + (meta - stato.ghiera) * (1 - exp(-dt / (viva ? 0.17 : 0.09)))
+        guard stato.ghiera > 0 else { stato.onda = 0; return vecchio != stato }
+        var g = stato.gruppo, m = Double.infinity
+        for (i, q) in gruppi.enumerated() {
+            for k in q.da...q.a {
+                let d = DisegnoPalco.distanza(angoli[k] + ruota.giro, DisegnoPalco.cima)
+                if d < m { m = d; g = i }
+            }
+        }
+        if g != stato.gruppo { stato.gruppo = g; veloDa = ora }
+        stato.velo = min(1, (ora - veloDa) / 0.22)
+        return vecchio != stato                                       // ferma su un'icona non si ridisegna
+    }
+
+    // MARK: le tab
+
+    /// Dove sono le due tab aperte (coordinate della finestra), scritto da loro; nil: chiuse.
+    var tabAlta: CGRect? { didSet { if tabAlta != oldValue { fisica.intorno.alta = riquadro(tabAlta); sveglia() } } }
+    var tabBassa: CGRect? { didSet { if tabBassa != oldValue { fisica.intorno.bassa = riquadro(tabBassa); sveglia() } } }
+
+    private func riquadro(_ r: CGRect?) -> FisicaCerchi.Riquadro? {
+        guard let r, r.height > 8, rett.height > 0 else { return nil }
+        let a = punto(CGPoint(x: r.minX, y: r.minY)), b = punto(CGPoint(x: r.maxX, y: r.maxY))
+        return FisicaCerchi.Riquadro(x0: a.x, y0: a.y, x1: b.x, y1: b.y)
+    }
+
+    private func aggiornaTab() {
+        let t = TabDaParte.condivise, a = fisica.premeAlta, b = fisica.premeBassa
+        if t.alta != a { t.alta = a }
+        if t.bassa != b { t.bassa = b }
+    }
+
+    // MARK: i suoni e le vibrazioni
+
+    /// Un gesto, un suono: mai due volte lo stesso insieme (più cerchi aperti in fila: entro 180 ms ne suona uno).
+    private func suona(_ s: FisicaCerchi.Suono) {
+        if s == .scatto { Suoni.scattoRuota(); return }
+        let chi = "\(s)", adesso = CACurrentMediaTime()
+        guard adesso - (ultimoSuono[chi] ?? -9) > 0.18 else { return }
+        ultimoSuono[chi] = adesso
+        switch s {
+        case .scatto: break
+        case .tocco, .cerchiVia: Suoni.tocco()
+        case .cerchi: Suoni.tonoOlo()
+        case .iconeFuori: Suoni.icone(fuori: true)
+        case .iconeDentro: Suoni.icone(fuori: false)
+        case .apre: Suoni.cerchio(aperto: true)
+        case .chiude: Suoni.cerchio(aperto: false)
+        }
+    }
+
+    private func vibra() {
+        Aptica.permettiColMicrofono()
+        colpo.impactOccurred(intensity: 0.5)
+        colpo.prepare()
+    }
+
+    // MARK: l'avvio
+
+    func avvioInizia() { fisica.azzeraAvvio(CACurrentMediaTime()); sveglia() }
+    /// Il click dell'icona numero `n` (1…27): si accende lei (e quelle prima, se un click è saltato).
+    func avvioAccese(_ n: Int) {
+        let adesso = CACurrentMediaTime()
+        for k in 0..<min(n, angoli.count) { fisica.accendi(k, adesso) }
+        sveglia()
+    }
+    func avvioFinito() { if !fisica.avviata { fisica.avvioFinito(); anello.batti() }; sveglia() }
+
+    // MARK: i comandi
+
+    /// Il tasto VISTA: il gradino dopo.
+    func vista() {
+        guard fisica.avviata else { return }
+        ruota.spegni()
+        fisica.cambiaVista(CACurrentMediaTime())
+        sveglia()
+    }
+    /// Una sezione si apre: la ruota torna a posto, i cerchi aperti si richiudono (la vista resta dov'è).
+    func sezioneAperta() {
+        ruota.spegni()
+        fisica.chiudiTutti(CACurrentMediaTime())
+        sveglia()
+    }
+
+    // MARK: le dita
+
+    /// Quante dita sono sul palco adesso.
+    private(set) var dita = 0
+    /// Il dito giù è del palco (un'icona, l'anello, un cerchio, un pizzico): la tendina e il reattore sotto non lo prendono.
+    private(set) var tiene = false
+    private var tieneFino: Double = 0
+    var occupato: Bool { tiene || CACurrentMediaTime() < tieneFino }
+    private var modo: [Int: Modo] = [:]
+    private enum Modo { case icona(Int), anello(CGPoint), gira, cerchi, altro }
+
+    /// Un punto della finestra, dal centro del reattore, alla misura del disegno.
+    func punto(_ p: CGPoint) -> CGPoint {
+        let k = max(0.1, rett.height / max(1, lato))
+        return CGPoint(x: (p.x - rett.midX) / k, y: (p.y - rett.midY) / k)
+    }
+    /// Il palco: largo quanto lo schermo, da sopra le icone a sotto l'ultimo cerchio.
+    func dentro(_ p: CGPoint) -> Bool {
+        let q = punto(p)
+        return abs(q.x) < 215 && q.y > -205 && q.y < 250
+    }
+
+    /// L'icona dell'anello sotto un punto (`m` punti di margine attorno al vetro).
+    private func icona(_ p: CGPoint, _ m: Double = 7) -> Int? {
+        guard fisica.anelloPronto else { return nil }
+        var k0: Int?, d0 = 15.2 + m
+        for (k, a) in angoli.enumerated() {
+            let t = a + ruota.giro, d = hypot(Double(p.x) - DisegnoPalco.anello * cos(t), Double(p.y) - DisegnoPalco.anello * sin(t))
+            if d < d0 { d0 = d; k0 = k }
+        }
+        return k0
+    }
+
+    func giu(_ id: Int, _ p0: CGPoint) {
+        dita += 1
+        let p = punto(p0), adesso = CACurrentMediaTime()
+        fisica.intorno.giraAnello = modo.values.contains { if case .gira = $0 { return true } else { return false } }
+        if fisica.dito(giu: id, p.x, p.y, adesso) {                                   // il secondo dito: è un pizzico
+            tiene = true
+            premi(-1)
+            ruota.spegni()
+            for k in modo.keys { modo[k] = .cerchi }
+            modo[id] = .cerchi
+            pizzicoIniziato()
+        } else if fisica.prende(p.x, p.y) {
+            tiene = true
+            modo[id] = .cerchi
+            if dita == 1 { premi(inCerchio(p)) }
+        } else if dita == 1, let k = icona(p) {
+            tiene = true
+            modo[id] = .icona(k)
+            premi(k)
+        } else if dita == 1, fisica.anelloPronto, hypot(p.x, p.y) >= DisegnoPalco.anello - 24, hypot(p.x, p.y) <= DisegnoPalco.anello + 44 {
+            tiene = true
+            modo[id] = .anello(p)
+        } else {
+            modo[id] = .altro
+        }
+        inizi[id] = p
+        sveglia()
+    }
+    private var inizi: [Int: CGPoint] = [:]
+
+    func muove(_ id: Int, _ p0: CGPoint) {
+        let p = punto(p0), adesso = CACurrentMediaTime(), da = inizi[id] ?? p, lungo = hypot(p.x - da.x, p.y - da.y)
+        if fisica.dito(muove: id, p.x, p.y, adesso) { premi(-1); sveglia(); return }
+        switch modo[id] {
+        case .icona, .anello:
+            // più di 7 punti: il dito gira la ruota, come sempre; meno, è ancora un tocco
+            guard lungo >= 7, fisica.anelloPronto else { return }
+            modo[id] = .gira
+            premi(-1)
+            ruota.inizia(base: angoli, angolo: atan2(da.y, da.x))
+            ruota.trascina(angolo: atan2(p.y, p.x))
+        case .gira: ruota.trascina(angolo: atan2(p.y, p.x))
+        case .cerchi: if lungo >= 12 { premi(-1) }
+        default: return
+        }
+        sveglia()
+    }
+
+    func su(_ id: Int, _ p0: CGPoint, annullato: Bool = false) {
+        dita = max(0, dita - 1)
+        let adesso = CACurrentMediaTime(), m = modo.removeValue(forKey: id)
+        inizi[id] = nil
+        premi(-1)
+        let esito = fisica.dito(su: id, adesso, annullato: annullato)
+        if case .apri(let k) = esito {
+            fisica.chiudiTutti(adesso)
+            apri(k)
+        } else if case .gira = m {
+            ruota.lascia()
+        } else if case .icona(let k) = m, !annullato, esito == .niente {
+            apri(k)
+        }
+        if dita == 0 {
+            if tiene { tieneFino = adesso + 0.12 }                                    // i gesti di SwiftUI chiudono un attimo dopo
+            tiene = false
+            modo = [:]
+            inizi = [:]
+        }
+        sveglia()
+    }
+
+    /// Tutte le dita perse (una notifica di iOS, l'app che esce): si lascia tutto, senza aprire niente.
+    func perse() {
+        for id in Array(modo.keys) { su(id, .zero, annullato: true) }
+        dita = 0
+        tiene = false
+    }
+
+    private func inCerchio(_ p: CGPoint) -> Int {
+        var k0 = -1, d0 = 24.0
+        for g in fisica.cerchi where g.e > 0.6 {
+            for (j, k) in g.icone.enumerated() {
+                let q = fisica.nelCerchio(g, j), d = hypot(q.x - p.x, q.y - p.y)
+                if d < d0 { d0 = d; k0 = k }
+            }
+        }
+        return k0
+    }
+
+    private func premi(_ k: Int) {
+        guard k != stato.premuta || k != premuta else { return }
+        stato.premuta = k
+        premuta = k
+        anello.batti()
+    }
+
+    // MARK: il trackpad del Mac
+
+    func trackpad(_ p0: CGPoint, scala: Double) {
+        let p = punto(p0)
+        ruota.spegni()
+        tiene = true
+        fisica.trackpad(p.x, p.y, scala: scala, CACurrentMediaTime())
+        sveglia()
+    }
+    func trackpadFine() {
+        fisica.trackpadFine(CACurrentMediaTime())
+        tiene = false
+        tieneFino = CACurrentMediaTime() + 0.12
+        sveglia()
+    }
+}
+
+// MARK: - LE DITA SULLA FINESTRA
+
+/// Guarda tutte le dita che partono dal palco e le passa alla regia. Non riconosce mai niente e non toglie niente a nessuno (come
+/// OsservaTocchi): chi sta sotto chiede alla regia se il dito è già suo (`occupato`).
+private final class DitaPalco: UIGestureRecognizer, UIGestureRecognizerDelegate {
+    private weak var palco: PalcoIcone?
+    private var numeri: [ObjectIdentifier: Int] = [:]
+    private var prossimo = 1
+
+    init(_ palco: PalcoIcone) {
+        self.palco = palco
+        super.init(target: nil, action: nil)
+        cancelsTouchesInView = false
+        delaysTouchesBegan = false
+        delaysTouchesEnded = false
+        delegate = self
+    }
+
+    func gestureRecognizer(_ g: UIGestureRecognizer, shouldReceive tocco: UITouch) -> Bool {
+        guard let palco, let w = view as? UIWindow, w.rootViewController?.presentedViewController == nil, palco.libero else { return false }
+        let p = tocco.location(in: nil)
+        // sopra una tab aperta il dito è della tab
+        if let r = palco.tabAlta, TabDaParte.condivise.alta < 0.5, r.contains(p) { return false }
+        if let r = palco.tabBassa, r.contains(p), !(TabDaParte.condivise.bassa > 0.5 && palco.prendeCerchio(p)) { return false }
+        return palco.dentro(p)
+    }
+    func gestureRecognizer(_ g: UIGestureRecognizer, shouldRecognizeSimultaneouslyWith altro: UIGestureRecognizer) -> Bool { true }
+
+    override func touchesBegan(_ touches: Set<UITouch>, with event: UIEvent) {
+        for t in touches {
+            let n = prossimo
+            prossimo += 1
+            numeri[ObjectIdentifier(t)] = n
+            palco?.giu(n, t.location(in: nil))
+        }
+    }
+    override func touchesMoved(_ touches: Set<UITouch>, with event: UIEvent) {
+        for t in touches { if let n = numeri[ObjectIdentifier(t)] { palco?.muove(n, t.location(in: nil)) } }
+    }
+    override func touchesEnded(_ touches: Set<UITouch>, with event: UIEvent) { lascia(touches, annullate: false) }
+    override func touchesCancelled(_ touches: Set<UITouch>, with event: UIEvent) { lascia(touches, annullate: true) }
+
+    private func lascia(_ touches: Set<UITouch>, annullate: Bool) {
+        for t in touches { if let n = numeri.removeValue(forKey: ObjectIdentifier(t)) { palco?.su(n, t.location(in: nil), annullato: annullate) } }
+        if numeri.isEmpty { state = .failed }                                         // pronto per il prossimo gesto
+    }
+    override func reset() {
+        super.reset()
+        if !numeri.isEmpty { numeri = [:]; palco?.perse() }
+    }
+}
+
+/// Il pizzico del trackpad sul Mac (nessun dito sullo schermo).
+private final class TrackpadPalco: NSObject, UIGestureRecognizerDelegate {
+    private weak var palco: PalcoIcone?
+    private var mio = false
+    init(_ palco: PalcoIcone) { self.palco = palco }
+
+    @objc func pizzica(_ g: UIPinchGestureRecognizer) {
+        guard let palco else { return }
+        let p = g.location(in: nil)
+        switch g.state {
+        case .began:
+            mio = palco.libero && palco.dentro(p)
+            if mio { palco.trackpad(p, scala: Double(g.scale)) }
+        case .changed: if mio { palco.trackpad(p, scala: Double(g.scale)) }
+        case .ended, .cancelled, .failed:
+            if mio { palco.trackpadFine() }
+            mio = false
+        default: break
+        }
+    }
+    func gestureRecognizer(_ g: UIGestureRecognizer, shouldRecognizeSimultaneouslyWith altro: UIGestureRecognizer) -> Bool { true }
+}
+
+extension PalcoIcone {
+    func prendeCerchio(_ p: CGPoint) -> Bool {
+        let q = punto(p)
+        return fisica.prende(q.x, q.y)
+    }
+
+    /// Attacca il riconoscitore alla finestra (una volta sola).
+    func installa() {
+        guard !installato, let w = FasciaAlta.finestra else { return }
+        installato = true
+        w.addGestureRecognizer(DitaPalco(self))
+        guard ProcessInfo.processInfo.isiOSAppOnMac else { return }
+        let t = TrackpadPalco(self), g = UIPinchGestureRecognizer(target: t, action: #selector(TrackpadPalco.pizzica(_:)))
+        g.cancelsTouchesInView = false
+        g.allowedTouchTypes = []
+        g.delegate = t
+        w.addGestureRecognizer(g)
+        trackpadMac = t
+    }
+}
+
+// MARK: - LE VISTE DEL PALCO
+
+/// L'anello: le icone di vetro, i nomi dei gruppi, la GHIERA 3. Si ridisegna solo quando si muove.
+struct VistaAnello: View {
+    let palco: PalcoIcone
+    @ObservedObject private var battito: BattitoPalco
+    init(palco: PalcoIcone) { self.palco = palco; _battito = ObservedObject(wrappedValue: palco.anello) }
+
+    var body: some View {
+        Canvas { gc, size in
+            var g = gc
+            g.translateBy(x: size.width / 2, y: size.height / 2)
+            DisegnoPalco.disegnaAnello(g, palco.fisica, palco.stato, gruppi: palco.gruppi, angoli: palco.angoli, passo: palco.passo, figure: palco.figure)
+        }
+        .frame(width: 420, height: 420)
+        .allowsHitTesting(false)
+        .accessibilityHidden(true)
+    }
+}
+
+/// I cinque cerchi, sopra il reattore.
+struct VistaCerchi: View {
+    let palco: PalcoIcone
+    @ObservedObject private var battito: BattitoPalco
+    init(palco: PalcoIcone) { self.palco = palco; _battito = ObservedObject(wrappedValue: palco.cerchi) }
+
+    var body: some View {
+        Canvas { gc, size in
+            guard palco.fisica.attiva else { return }
+            var g = gc
+            g.translateBy(x: size.width / 2, y: size.height / 2)
+            DisegnoPalco.disegnaCerchi(g, palco.fisica, giro: palco.stato.giro, angoli: palco.angoli, nomi: palco.nomi, figure: palco.figure,
+                                       premuta: palco.premuta, ora: palco.ora)
+        }
+        .frame(width: 420, height: 520)
+        .allowsHitTesting(false)
+        .accessibilityHidden(true)
+    }
+}
+
+/// VISTA: a destra sotto il reattore, dove arriva il pollice. Mostra dove porta: i cinque cerchi, oppure l'anello di icone. Sparisce mentre
+/// si parla e se un cerchio aperto ci arriva sopra.
+struct TastoVista: View {
+    let palco: PalcoIcone
+    let nascosto: Bool
+    @ObservedObject private var battito: BattitoPalco
+    init(palco: PalcoIcone, nascosto: Bool) { self.palco = palco; self.nascosto = nascosto; _battito = ObservedObject(wrappedValue: palco.intorno) }
+
+    var body: some View {
+        let f = palco.fisica, v = f.disegnoVista
+        let coperto = f.attiva && f.cerchi.contains { hypot($0.x - 160, $0.y - 243) < $0.r + 16 }
+        let via = nascosto || coperto || !f.avviata
+        Button { palco.vista() } label: {
+            Canvas { gc, size in
+                let c = CGPoint(x: size.width / 2, y: size.height / 2)
+                gc.fill(Path(ellipseIn: CGRect(x: c.x - 15, y: c.y - 15, width: 30, height: 30)),
+                        with: .radialGradient(Gradient(stops: [
+                            Gradient.Stop(color: Tinta.buio.opacity(0.55), location: 0), Gradient.Stop(color: Tinta.buio.opacity(0.5), location: 0.62),
+                            Gradient.Stop(color: Tinta.buio.opacity(0), location: 1),
+                        ]), center: c, startRadius: 0, endRadius: 15))
+                gc.fill(Path(ellipseIn: CGRect(x: c.x - 15, y: c.y - 15, width: 30, height: 30)),
+                        with: .radialGradient(Gradient(stops: [
+                            Gradient.Stop(color: Tinta.c.opacity(0.05), location: 0.42), Gradient.Stop(color: Tinta.c.opacity(0.22), location: 0.74),
+                            Gradient.Stop(color: Tinta.c.opacity(0), location: 1),
+                        ]), center: c, startRadius: 0, endRadius: 15))
+                var g = gc
+                g.addFilter(.shadow(color: Tinta.c.opacity(0.7), radius: 1.5))
+                // i cinque cerchi
+                let a5 = max(0, min(1, 1 - v * 1.6)), a27 = max(0, min(1, v * 1.6 - 0.6))
+                if a5 > 0.01 {
+                    var q = g
+                    q.opacity = a5
+                    q.translateBy(x: c.x, y: c.y)
+                    q.scaleBy(x: 0.55 * (1 + v * 0.7), y: 0.55 * (1 + v * 0.7))
+                    q.rotate(by: .degrees(v * 50))
+                    for i in 0..<5 {
+                        let a = -Double.pi / 2 + Double(i) * 2 * .pi / 5
+                        q.stroke(Path(ellipseIn: CGRect(x: 7.6 * cos(a) - 3.1, y: 7.6 * sin(a) - 3.1, width: 6.2, height: 6.2)), with: .color(Tinta.l), lineWidth: 1.5)
+                    }
+                }
+                // l'anello delle icone
+                if a27 > 0.01 {
+                    var q = g
+                    q.opacity = a27
+                    q.translateBy(x: c.x, y: c.y)
+                    q.scaleBy(x: 0.55 * (0.5 + v * 0.5), y: 0.55 * (0.5 + v * 0.5))
+                    q.rotate(by: .degrees((1 - v) * -50))
+                    for i in 0..<12 {
+                        let a = -Double.pi / 2 + Double(i) * 2 * .pi / 12
+                        q.fill(Path(ellipseIn: CGRect(x: 8.6 * cos(a) - 1.05, y: 8.6 * sin(a) - 1.05, width: 2.1, height: 2.1)), with: .color(Tinta.l))
+                    }
+                    q.stroke(Path(ellipseIn: CGRect(x: -3, y: -3, width: 6, height: 6)), with: .color(Tinta.l), lineWidth: 1.4)
+                }
+            }
+            .frame(width: 44, height: 44)
+            .contentShape(Circle())
+        }
+        .buttonStyle(StileStark())
+        .opacity(via ? 0 : 1)
+        .animation(.easeInOut(duration: 0.18), value: via)
+        .allowsHitTesting(!via)
+        .accessibilityHidden(via)
+        .accessibilityLabel(v > 0.5 ? "Vista a icone" : "Vista a cerchi")
+    }
+}
+
+/// Le scritte sotto il reattore scendono di 42 punti quando ci sono i cerchi (sotto c'è INTELLIGENCE), e il suggerimento lascia il posto.
+struct ScritteSottoCerchi: ViewModifier {
+    let palco: PalcoIcone
+    let soloSuggerimento: Bool
+    /// Quello che dice o che sente non è un suggerimento: resta.
+    let resta: Bool
+    @ObservedObject private var battito: BattitoPalco
+    init(palco: PalcoIcone, soloSuggerimento: Bool, resta: Bool = false) { self.palco = palco; self.soloSuggerimento = soloSuggerimento; self.resta = resta; _battito = ObservedObject(wrappedValue: palco.intorno) }
+
+    func body(content: Content) -> some View {
+        let f = palco.fisica, v = (f.attiva ? FisicaCerchi.liscia(f.vista) : 0) * (1 - f.ritiro)
+        content
+            .offset(y: soloSuggerimento ? 0 : 42 * v)
+            .opacity(soloSuggerimento && !resta ? 1 - v : 1)
+    }
+}
+
+/// Una coordinata della ghiera (000 · 090 · 180 · 270): si toglie quando le passa sopra un'icona o un cerchio, niente sopra i numeri.
+struct CoordinataLibera: ViewModifier {
+    let palco: PalcoIcone
+    let x: Double
+    let y: Double
+    @ObservedObject private var battito: BattitoPalco
+    init(palco: PalcoIcone, x: Double, y: Double) { self.palco = palco; self.x = x; self.y = y; _battito = ObservedObject(wrappedValue: palco.anello) }
+
+    func body(content: Content) -> some View { content.opacity(palco.fisica.libera(x: x, y: y, giro: palco.stato.giro)) }
+}
+#endif

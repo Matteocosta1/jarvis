@@ -294,15 +294,19 @@ private struct RigheScansione: View {
 struct TestoDecodificato: View {
     let testo: String
     var durata: Double = 0.5
+    /// MARK XVI (il signore, 23 dic 05:11: le lettere che girano sotto J.A.R.V.I.S.): a ogni click dell'avvio ne gira una (e una più in là).
+    var scatto = 0
     @State private var da = ""
     @State private var inizio: Date?
+    @State private var giri: [Int: Date] = [:]
+    @State private var turno = 0
     private static let glifi = Array("ABCDEFGHJKLMNPQRSTUVWXYZ0123456789#%&*+=<>/\\|▪▫░▒")
 
     var body: some View {
         Group {
-            if let inizio {
+            if inizio != nil || !giri.isEmpty {
                 TimelineView(.animation) { tl in
-                    Text(TestoDecodificato.mescola(da, testo, min(1, tl.date.timeIntervalSince(inizio) / durata)))
+                    Text(scritta(tl.date))
                 }
             } else {
                 Text(testo)
@@ -313,11 +317,31 @@ struct TestoDecodificato: View {
             da = vecchio
             let t = Date()
             inizio = t
+            giri = [:]
             Task { @MainActor in
                 try? await Task.sleep(for: .seconds(durata + 0.05))
                 if inizio == t { inizio = nil }                          // finita: il testo fermo, niente più fotogrammi
             }
         }
+        .onChange(of: scatto) { _, k in
+            let lettere = Array(testo).indices.filter { Array(testo)[$0] != " " }
+            guard k > 0, testo == "AVVIO SISTEMI", !lettere.isEmpty else { return }
+            let adesso = Date()
+            giri[lettere[(k - 1) % lettere.count]] = adesso.addingTimeInterval(0.15)
+            giri[lettere[(k + 4) % lettere.count]] = adesso.addingTimeInterval(0.11)
+            turno += 1
+            let mio = turno
+            Task { @MainActor in
+                try? await Task.sleep(for: .milliseconds(180))
+                if mio == turno { giri = [:] }
+            }
+        }
+    }
+
+    private func scritta(_ ora: Date) -> String {
+        var q = Array(inizio.map { TestoDecodificato.mescola(da, testo, min(1, ora.timeIntervalSince($0) / durata)) } ?? testo)
+        for (i, fine) in giri where ora < fine && q.indices.contains(i) && q[i] != " " { q[i] = TestoDecodificato.glifi.randomElement() ?? q[i] }
+        return String(q)
     }
 
     /// Da `da` a `a`, a che punto `p`: le lettere scoperte di `a`, tre glifi sul fronte, poi il resto di `da`.

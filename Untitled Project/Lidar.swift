@@ -495,7 +495,7 @@ struct VistaLidar: View {
     private func mostra(_ s: ScansioneLidar) {
         apri(s)
         withAnimation(.easeOut(duration: 0.3)) { fase = .risultato }
-        Suoni.schedaPronta()
+        Suoni.riuscito()
     }
     /// 13 nov: il modello di uno scanner (ImportaScanner) diventa un OGGETTO, con le sue misure; la lettura (anche qualche secondo
     /// per un file grande) è fuori dal thread principale, con «IMPORTO IL MODELLO 3D…» nella cornice.
@@ -524,7 +524,7 @@ struct VistaLidar: View {
         guard fase == .elaboro || fase == .scansione else { return }
         risultatoModo = r
         withAnimation(.easeOut(duration: 0.3)) { fase = .risultatoModo }
-        Suoni.schedaPronta()
+        Suoni.riuscito()
     }
 
     private func salvaModo(_ r: RisultatoModo) {

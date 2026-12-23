@@ -53,7 +53,7 @@ struct ContentView: View {
     @State private var bagliore = false          // MARK X: a «SISTEMI IN LINEA» il titolo prende un leggero bagliore bianco, poi resta fermo
     @State private var iconaAttiva: Int?         // scorciatoia in corso: pulsa finché JARVIS non ha finito
     @State private var scegliLingua = false       // icona Interprete: scelta della lingua
-    @State private var accese = 0                 // quante icone si sono già accese all'avvio (plim, plim, plim…)
+    @State private var scattoLettera = 0          // MARK XVI: a ogni click dell'avvio gira una lettera di AVVIO SISTEMI
     @State private var mostraVitals = false
     @State private var mostraConfidente = false
     @State private var mostraRicordi: VistaRicordi.Scheda?
@@ -72,10 +72,12 @@ struct ContentView: View {
     @State private var tendinaTrascina: CGFloat = 0      // di quanto la sta tirando il dito (in giù da chiusa, in su da aperta)
     @State private var altezzaTendina: CGFloat = 640     // misurata appena la tendina c'è
     @ObservedObject private var protocolli = Protocolli.condiviso
-    /// MARK XI: la click wheel della corona. In @State (non osservata): la leggono solo icone, archi e ologramma, non tutta la schermata.
-    @State private var ruota = RuotaCorona()
+    /// MARK XVI: il palco (icone, cerchi, ruota, dita). In @State e non osservato: si ridisegnano solo le sue viste, mai tutta la schermata.
+    @State private var palco = PalcoIcone()
+    /// MARK XI: la click wheel della corona, dentro il palco.
+    private var ruota: RuotaCorona { palco.ruota }
     @State private var rettCorona: CGRect = .zero              // la corona sullo schermo (coordinate globali), per sapere se il dito è sull'anello
-    @State private var modoCorona: ModoCorona?                 // il dito sulla corona: gira la ruota o tira giù la tendina (deciso al primo movimento)
+    @State private var tiroCorona = false                      // il dito tira giù la tendina dalla corona (le icone, i cerchi e la ruota sono del palco)
     @State private var dock = LenteDock()
     /// MARK XI: le sezioni aperte (fino a 10), nel contenitore sopra JARVIS al posto delle schermate di iOS.
     @StateObject private var pila = PilaSezioni()
@@ -143,13 +145,12 @@ struct ContentView: View {
     var body: some View {
         // 4 nov: la catena dei collegamenti di `body` è divisa in tre pezzi (schermata, collegata e qui), che il compilatore
         // controlla uno alla volta: tutta insieme era troppo lunga («unable to type-check this expression in reasonable time»).
-        // Stesso ordine e stesse cose di prima.
-        collegata
+        // Stesso ordine e stesse cose di prima. MARK XVI: in mezzo c'è il palco (icone, cerchi, dita).
+        colPalco
             .onChange(of: comandi.richiesta) { eseguiComando() }
             .fullScreenCover(item: $aiutoBea) { a in VistaAiutoBea(aiuto: a) { aiutoBea = nil } }
             .overlay { FotoDallaChat() }                          // 13.9 (22): FOTO aperto toccando una foto di Occhi in chat
             .onChange(of: jarvis.fase) { _, nuova in if nuova == .attesa { iconaAttiva = nil } }
-            .onChange(of: tastiera) { _, aperta in if aperta { ruota.spegni() } }       // MARK XI: si scrive, l'ologramma della ruota si spegne
             .onChange(of: schermoLibero, initial: true) { _, libero in consentiRichiamo(libero) }
             .onChange(of: qualcosaAperto, initial: true) { _, aperto in jarvis.schermataAperta = aperto }
             .onChange(of: sezioneAperta, initial: true) { _, r in jarvis.sezioneAperta = r }
@@ -190,6 +191,25 @@ struct ContentView: View {
                 if tendinaAperta { chiudiTendina() }               // decisione 15: «Jarvis, chiudi» manda su anche la tendina PROTOCOLLI
                 chiudiTutto()
             }
+    }
+
+    /// MARK XVI: il palco sa cosa c'è intorno (si scrive, si parla, una sezione davanti, Occhi o Cucina al lavoro).
+    private var colPalco: some View {
+        collegata
+            .onChange(of: tastiera, initial: true) { _, aperta in
+                if aperta { ruota.spegni() }                                   // MARK XI: si scrive, l'ologramma della ruota si spegne
+                palco.chat = aperta && telefono
+            }
+            .onChange(of: jarvis.fase, initial: true) { _, f in palco.voce = f != .attesa }
+            .onChange(of: pilaCopre, initial: true) { _, c in palco.coperto = c }
+            .onChange(of: palcoLibero, initial: true) { _, si in palco.libera(si) }
+            .onChange(of: iconaAlLavoro, initial: true) { _, k in palco.alLavoro = k }
+    }
+    private var iconaAlLavoro: Int { jarvis.fase == .attesa ? -1 : (iconaAttiva ?? -1) }
+
+    /// Le dita sono del palco: JARVIS davanti, niente tastiera, tendina, menu SISTEMI o schermata sopra.
+    private var palcoLibero: Bool {
+        pila.davanti == nil && !(telefono && tastiera) && !tendinaAperta && !mostraSistemi && aiutoBea == nil && !mostraImpostazioni
     }
 
     /// La schermata con i suoi collegamenti di mezzo: le sezioni del contenitore, i reparti chiesti a voce, la fotocamera di
@@ -266,6 +286,7 @@ struct ContentView: View {
             }
             .onAppear {
                 Aptica.prepara()
+                preparaPalco()                                                              // MARK XVI: icone, cerchi, ruota e dita
                 MotoreGuida.condiviso.parla = { [jarvis] frase in jarvis.annuncia(frase) }   // build 23: la GUIDA di SATELLITE parla
                 Regia.condivisa.pila = pila                                                 // 12.0 (10): la regia vede le sezioni aperte
                 Regia.condivisa.vai = { strada in regiaVai(strada) }                        // e le muove
@@ -325,6 +346,7 @@ struct ContentView: View {
                                 .scaleEffect(scala, anchor: .top)                     // il reattore cresce con lo schermo
                                 .frame(width: g.size.width, height: (altezzaCorona + 12) * scala, alignment: .top)
                             testiHUD
+                                .modifier(ScritteSottoCerchi(palco: palco, soloSuggerimento: false))
                                 .frame(maxWidth: max(0, min(640, (g.size.width - 32) / 1.25)))
                                 .scaleEffect(mac ? 1.25 : 1, anchor: .top)
                                 .frame(height: altezzaTesti, alignment: .top)
@@ -577,6 +599,8 @@ struct ContentView: View {
         if ChiamataJarvis.attiva { Suoni.sfumaAvvio() }   // 16.0 (35): aperta durante la telefonata di JARVIS: la voce dell'avvio non resta sopra
         Suoni.preparaAudio()                // l'audio è dell'app prima che suoni l'avvio: i tasti del volume lo regolano (solo la prima volta)
         withAnimation(.spring(duration: 0.6 / Avvio.velocita, bounce: 0.35)) { acceso = true }   // il reattore è pieno prima della prima icona
+        preparaPalco()
+        palco.avvioInizia()                                              // MARK XVI: tutto spento, ogni icona aspetta il suo click
         sottotitolo = "AVVIO SISTEMI"                                    // 13.7: si scrive lettera per lettera mentre la testata compare
         let chatDaCaricare = !visibili.isEmpty && !UIAccessibility.isReduceMotionEnabled
         if chatDaCaricare { regiaChat.fase = .nascosta }      // la chat aspetta la fine delle icone
@@ -597,7 +621,6 @@ struct ContentView: View {
             let fineMusica = colpi.last ?? 0
             // l'aptica: un tocco sull'ULTIMA icona di ogni gruppo (cinque in tutto)
             let tempiAptica = (0..<elenco.count).filter { $0 == elenco.count - 1 || elenco[$0 + 1].gruppo != elenco[$0].gruppo }.map { colpi[$0] }
-            let coda = Avvio.inizioCoda(elenco.map { $0.nome })
             // un solo orologio per musica, icone e aptica: niente pause in fila che sommano i ritardi
             Suoni.plim(0)                                                  // parte la musica d'avvio
             let ritardoAudio = AVAudioSession.sharedInstance().outputLatency   // il suono arriva all'altoparlante un attimo dopo
@@ -660,14 +683,13 @@ struct ContentView: View {
             } else {
                 chatStampa = nil
             }
-            var prima = 0.0
+            // MARK XVI (il signore, 23 dic 04:45: «ci devono essere i click delle icone, devono caricare»): ogni icona si accende al suo posto,
+            // esattamente sul suo click (0,17 s), e a ogni click gira una lettera di AVVIO SISTEMI
             for k in 0..<elenco.count {                             // la corona e, in fondo, INTELLIGENCE sulla curva
-                // da Interprete in poi l'icona parte 110 ms prima del colpo (SINCRO): la molla svelta arriva sul beep
-                let quando = max(prima, colpi[k] - (k >= coda ? Avvio.anticipoCoda : 0))
-                prima = quando
-                let manca = zero + quando - CACurrentMediaTime()
+                let manca = zero + colpi[k] - CACurrentMediaTime()
                 if manca > 0 { try? await Task.sleep(for: .seconds(manca)) }
-                accese = k + 1                                       // la molla la dà ogni icona (svelta nella coda)
+                palco.avvioAccese(k + 1)
+                scattoLettera = k + 1
                 if k > 0 { Suoni.plim(k) }
             }
             let resta = inLinea - CACurrentMediaTime()
@@ -831,7 +853,7 @@ struct ContentView: View {
     private var rigaStato: some View {
         // solo cosa sente o cosa fa: i suggerimenti («tocchi il reattore…») qui non valgono, il reattore piccolo chiude la tastiera
         let frase: String = !jarvis.parziale.isEmpty ? jarvis.parziale : (jarvis.stato.map(conPuntini) ?? "")
-        return VStack(spacing: 2) {
+        return VStack(alignment: .leading, spacing: 1) {                   // MARK XVI (23 dic, 05:09): allineata a sinistra col titolo
             Text(jarvis.etichettaFase)
                 .font(.system(size: 11, weight: .semibold, design: .monospaced))
                 .tracking(3)
@@ -851,9 +873,9 @@ struct ContentView: View {
                     .truncationMode(.head)              // mentre parla si vede la fine della frase, quella appena detta
             }
         }
-        .frame(maxWidth: .infinity)
-        .padding(.horizontal, 18)
-        .padding(.top, 4)
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .padding(.horizontal, 16)
+        .padding(.top, 2)
         .padding(.bottom, 2)
     }
 
@@ -930,7 +952,7 @@ struct ContentView: View {
                 HStack(alignment: .firstTextBaseline, spacing: 0) {
                     // 13.7 (il signore, 22 nov 00:50: «le scritte che vengono prima di MARK XIII con la stessa animazione dell'Apple
                     // Watch, le lettere che girano come un computer»): ogni cambio si decodifica dalla scritta di prima (0,5 s)
-                    TestoDecodificato(testo: sottotitolo)
+                    TestoDecodificato(testo: sottotitolo, scatto: scattoLettera)
                         .font(.system(size: 10, weight: .medium, design: .monospaced))
                         .tracking(3)
                         .foregroundStyle(sottotitolo == ContentView.marca ? Color.tenue : Color.ciano)
@@ -1177,6 +1199,7 @@ struct ContentView: View {
             corona(reattoreFuori: telefono)
                 .padding(.top, 26)        // il reattore più verso il centro dello schermo
             testiHUD
+                .modifier(ScritteSottoCerchi(palco: palco, soloSuggerimento: false))         // MARK XVI: coi cerchi scendono, sotto c'è INTELLIGENCE
                 .contentShape(Rectangle())
                 .highPriorityGesture(tiraGiuTendina)
         }
@@ -1191,10 +1214,10 @@ struct ContentView: View {
                 .foregroundStyle(Color.ciano)
                 .contentTransition(.numericText())
                 .animation(.easeOut(duration: 0.3), value: jarvis.fase)
-                .onGeometryChange(for: CGRect.self) { $0.frame(in: .global) } action: { Pagine.condivisa.fase = $0 }   // 13.7: la tab PAGINE si ferma prima
+                .onGeometryChange(for: CGRect.self) { $0.frame(in: .global) } action: { if !palco.fisica.attiva { Pagine.condivisa.fase = $0 } }   // 13.7: la tab PAGINE si ferma prima
                 .padding(.top, 8)
             TelemetriaHUD(fase: jarvis.fase)
-                .onGeometryChange(for: CGRect.self) { $0.frame(in: .global) } action: { Pagine.condivisa.tele = $0 }
+                .onGeometryChange(for: CGRect.self) { $0.frame(in: .global) } action: { if !palco.fisica.attiva { Pagine.condivisa.tele = $0 } }
                 .padding(.top, 4)
                 .opacity(acceso ? 1 : 0)
             if !jarvis.diagnosiMac.isEmpty {         // solo sul Mac: cosa sente il microfono in attesa
@@ -1209,9 +1232,10 @@ struct ContentView: View {
                 .font(.system(size: 15))
                 .foregroundStyle(jarvis.parziale.isEmpty ? Color.tenue : .white)
                 .multilineTextAlignment(.center)
-                .onGeometryChange(for: CGRect.self) { $0.frame(in: .global) } action: { Pagine.condivisa.sugg = $0 }   // 13.7: la tab PAGINE finisce sopra
+                .onGeometryChange(for: CGRect.self) { $0.frame(in: .global) } action: { if !palco.fisica.attiva { Pagine.condivisa.sugg = $0 } }   // 13.7: la tab PAGINE finisce sopra
                 .padding(.horizontal, 24)
                 .frame(minHeight: 44)
+                .modifier(ScritteSottoCerchi(palco: palco, soloSuggerimento: true, resta: !jarvis.parziale.isEmpty || jarvis.stato != nil))
 
             if let avviso = jarvis.avviso {
                 Text(avviso)
@@ -1227,20 +1251,10 @@ struct ContentView: View {
     private func corona(reattoreFuori: Bool = false) -> some View {
         let elenco = tutteLeIcone
         let ang = angoli
-        let coda = Avvio.inizioCoda(elenco.map { $0.nome })
         let r = ContentView.raggioCorona
-        let passo = ang.count > 1 ? abs(ang[1] - ang[0]) : 0.2
         // il cerchio ora è intero: in basso c'è INTELLIGENCE, con il suo nome sotto le icone
         let altezza = ContentView.latoCorona / 2 + r + 40
         return ZStack {
-            // archi e nomi dei gruppi, sotto le icone (MARK XI: girano con la ruota)
-            ArchiRuota(ruota: ruota, gruppi: elenco.map(\.gruppo), angoli: ang, accese: accese, raggio: r)
-            // più alto della corona (stesso centro): il nome INTELLIGENCE, sotto le icone in basso, non viene più tagliato
-            .frame(height: ContentView.latoCorona + 80)
-            // 5 nov: la GHIERA (mockup v259), dentro le icone, solo mentre la ruota è viva
-            GhieraRuota(ruota: ruota, angoli: ang, raggio: r)
-                .frame(height: ContentView.latoCorona + 80)
-
             // il reattore al centro, della misura di sempre (sull'iPhone solo il suo posto: il reattore vola sopra)
             if reattoreFuori {
                 Color.clear
@@ -1249,68 +1263,96 @@ struct ContentView: View {
                     .allowsHitTesting(false)
                     .accessibilityHidden(true)
             } else {
-                Button { tastiera = false; jarvis.toccaReattore() } label: { reattore }
+                Button { toccaReattore(piccolo: false) } label: { reattore }
                     .buttonStyle(StileStark())
                     // 9 nov (logica approvata dal signore): pressione lunga sul reattore = microfono SPENTO (sordo); un tocco lo riaccende
-                    .simultaneousGesture(LongPressGesture(minimumDuration: 0.6).onEnded { _ in jarvis.spegniMicrofono(daDito: true) })
+                    .simultaneousGesture(LongPressGesture(minimumDuration: 0.6).onEnded { _ in if !palco.occupato { jarvis.spegniMicrofono(daDito: true) } })
                     .scaleEffect(acceso ? 1 : 0.7)
                     .opacity(acceso ? 1 : 0)
                     .accessibilityLabel("Parla con Jarvis")
                     .modifier(VeloRuota(ruota: ruota))
                 ologramma
+                scenaPalco(piccolo: false)
             }
-
-            // le icone
-            ForEach(Array(elenco.enumerated()), id: \.offset) { k, s in
-                let inCorso = iconaAttiva == k && jarvis.fase != .attesa
-                let accesa = k < accese
-                Button {
-                    ruota.spegni()                                       // MARK XI: si apre una sezione, l'ologramma si spegne
-                    Suoni.tocco()
-                    if ["Occhi", "Cucina"].contains(s.nome) { iconaAttiva = k }
-                    s.azione()
-                } label: {
-                    Group {
-                        if s.icona == "profiler" { IconaProfiler() } else if s.icona == "satellite" { IconaSatellite(lato: 18) } else { Image(systemName: s.icona) }
+            // MARK XVI: le icone le disegna il palco, tutte insieme (prima 27 tasti ricalcolati a ogni fotogramma). Qui restano per VoiceOver e
+            // per le mani di JARVIS: un tasto vero per ogni sezione, al suo posto
+            Color.clear
+                .frame(width: ContentView.latoCorona, height: ContentView.latoCorona)
+                .accessibilityChildren {
+                    ForEach(Array(elenco.enumerated()), id: \.offset) { k, s in
+                        Button(s.nome) { toccaIcona(k) }
+                            .frame(width: 38, height: 38)
+                            .position(x: ContentView.latoCorona / 2 + r * CGFloat(cos(ang[k])), y: ContentView.latoCorona / 2 + r * CGFloat(sin(ang[k])))
                     }
-                        .font(.system(size: 15))
-                        .symbolRenderingMode(.monochrome)                 // tutte dello stesso colore (Serata e Shazam compresi)
-                        .symbolEffect(.pulse, options: .repeating, isActive: inCorso)
-                        .frame(width: 38, height: 38)
-                        .background(Color.fondo.opacity(0.85))
-                        .background(Color.ciano.opacity(inCorso ? 0.25 : 0.08))
-                        .overlay(Circle().stroke(Color.ciano.opacity(inCorso ? 0.95 : 0.4), lineWidth: inCorso ? 1.3 : 0.8))
-                        .overlay(AnelloScansione(attivo: inCorso).clipShape(Circle()))
-                        .clipShape(Circle())
-                        .shadow(color: .ciano.opacity(inCorso ? 0.7 : 0), radius: 8)
-                        .foregroundStyle(Color.ciano)
                 }
-                .buttonStyle(StileStark())
-                .accessibilityLabel(s.nome)
-                .disabled(jarvis.fase == .elaboro && s.nome != "Browser" && (s.gruppo != "INTELLIGENCE" || s.nome == "Bea"))
-                .opacity(accesa ? 1 : 0)
-                .scaleEffect(accesa ? 1 : 2.4)                      // grande e trasparente, poi si restringe e si accende
-                .brightness(k == accese - 1 && accese < elenco.count ? 0.35 : 0)   // lampo solo mentre si accende: l'ultima non resta chiara
-                .animation(.spring(duration: k >= coda ? Avvio.mollaCoda : 0.32, bounce: 0.25), value: accese)   // da Interprete: la stessa molla, più svelta
-                .modifier(PostoRuota(ruota: ruota, indice: k, base: ang[k], raggio: r, passo: passo))   // MARK XI: gira con la ruota, lente in alto
-            }
         }
         .frame(maxWidth: .infinity).frame(height: ContentView.latoCorona)          // largo quanto lo schermo: i nomi non vengono tagliati
         .onGeometryChange(for: CGRect.self) { $0.frame(in: .global) } action: { q in
             rettCorona = q
+            palco.rett = q
+            palco.lato = ContentView.latoCorona
             Pagine.condivisa.anello = (rett: q, angoli: ang, raggio: r, lato: ContentView.latoCorona)   // 13.7: il posto della tab PAGINE
         }
         .contentShape(Rectangle())
-        .highPriorityGesture(gestoCorona)                                          // MARK XI: sull'anello gira la ruota, altrove la tendina
+        .highPriorityGesture(gestoCorona)                                          // MARK XI: la tendina (le icone, i cerchi e la ruota sono del palco)
         .frame(maxWidth: .infinity).frame(height: altezza, alignment: .top)       // sotto resta lo spazio per la chat
     }
 
-    /// Il reattore: la ghiera (290), il cuore (308: il 140% dal 7 nov) e le coordinate, nel quadrato di 240.
+    /// MARK XVI: quello che sta attorno al reattore e sopra di lui: le icone di vetro, i cinque cerchi, il tasto VISTA. `piccolo`: si scrive,
+    /// le icone volano via col reattore, rimpicciolendo con lui.
+    @ViewBuilder private func scenaPalco(piccolo: Bool) -> some View {
+        VistaAnello(palco: palco)
+            .scaleEffect(piccolo ? ContentView.latoMini / ContentView.latoReattore : 1)
+            .opacity(piccolo ? 0 : 1)
+        VistaCerchi(palco: palco)
+        TastoVista(palco: palco, nascosto: piccolo || !jarvis.parziale.isEmpty || jarvis.avviso != nil)
+            .offset(x: 160, y: 243)
+    }
+
+    /// Il reattore toccato: parla (o, piccolo, chiude la tastiera e basta). Se il dito era del palco (un cerchio sopra il reattore, un
+    /// pizzico) non è un tocco sul reattore.
+    private func toccaReattore(piccolo: Bool) {
+        guard !palco.occupato else { return }
+        tastiera = false                                   // piccolo: chiude la tastiera e basta
+        if !piccolo { jarvis.toccaReattore() }
+    }
+
+    /// Un'icona toccata (sull'anello, dentro un cerchio, al centro della ruota, da VoiceOver): apre la sua sezione.
+    private func toccaIcona(_ k: Int) {
+        let elenco = tutteLeIcone
+        guard elenco.indices.contains(k) else { return }
+        let s = elenco[k]
+        guard !(jarvis.fase == .elaboro && s.nome != "Browser" && (s.gruppo != "INTELLIGENCE" || s.nome == "Bea")) else { return }
+        palco.sezioneAperta()                               // l'ologramma si spegne, i cerchi aperti si richiudono
+        Suoni.tocco()
+        if ["Occhi", "Cucina"].contains(s.nome) { iconaAttiva = k }
+        s.azione()
+    }
+
+    /// Le icone, i loro angoli e le dita: una volta, quando la schermata c'è.
+    private func preparaPalco() {
+        palco.prepara(tutteLeIcone.map { (gruppo: $0.gruppo, icona: $0.icona, nome: $0.nome) }, angoli: angoli)
+        palco.apri = { k in toccaIcona(k) }
+        palco.pizzicoIniziato = { if tendinaTrascina != 0, !tendinaAperta { chiudiTendina() } }
+        palco.installa()
+        Task { @MainActor in                                                      // la finestra può arrivare un attimo dopo
+            for _ in 0..<20 where !palco.installato {
+                try? await Task.sleep(for: .milliseconds(100))
+                palco.installa()
+            }
+        }
+    }
+
+    /// Il lato della ghiera del reattore (MARK XVI: 320, prima 290).
+    static let latoReattore: CGFloat = 320
+
+    /// Il reattore: la ghiera, il cuore e le coordinate, nel quadrato di 240 (quello che si tocca).
     private var reattore: some View {
         ZStack {
-            AnelliHUD(fase: jarvis.fase).frame(width: 290, height: 290)
-            Reattore(fase: jarvis.fase).frame(width: 308, height: 308)        // 7 nov sera (il signore: «140 il cuore»): era 220
-            EtichetteGhiera(fase: jarvis.fase).frame(width: 290, height: 290)   // le coordinate sopra il cuore, niente sopra di loro
+            // MARK XVI (22 dic, 15:26): «quello di oggi, più grande»: 320 punti invece di 290, il cuore in proporzione (308 → 340)
+            AnelliHUD(fase: jarvis.fase).frame(width: ContentView.latoReattore, height: ContentView.latoReattore)
+            Reattore(fase: jarvis.fase).frame(width: 340, height: 340)        // 7 nov sera (il signore: «140 il cuore»): era 220
+            EtichetteGhiera(fase: jarvis.fase, palco: palco).frame(width: ContentView.latoReattore, height: ContentView.latoReattore)   // le coordinate sopra il cuore, niente sopra di loro
         }
         .frame(width: 240, height: 240)
         // MARK XI: si tocca il cerchio del reattore, non il quadrato degli anelli (290): l'anello delle icone resta della ruota
@@ -1328,13 +1370,10 @@ struct ContentView: View {
         GeometryReader { g in
             if telefono, let posto = posti[piccolo ? "piccolo" : "grande"] {     // iPad e Mac: il reattore resta nella corona
                 let r = g[posto]
-                Button {
-                    tastiera = false                                   // piccolo: chiude la tastiera e basta
-                    if !piccolo { jarvis.toccaReattore() }
-                } label: { reattore }
+                Button { toccaReattore(piccolo: piccolo) } label: { reattore }
                 .buttonStyle(StileStark())
-                .simultaneousGesture(LongPressGesture(minimumDuration: 0.6).onEnded { _ in if !piccolo { jarvis.spegniMicrofono(daDito: true) } })   // 9 nov: SPENTO
-                .scaleEffect(piccolo ? ContentView.latoMini / 290 : (acceso ? 1 : 0.7))
+                .simultaneousGesture(LongPressGesture(minimumDuration: 0.6).onEnded { _ in if !piccolo, !palco.occupato { jarvis.spegniMicrofono(daDito: true) } })   // 9 nov: SPENTO
+                .scaleEffect(piccolo ? ContentView.latoMini / ContentView.latoReattore : (acceso ? 1 : 0.7))
                 .shadow(color: .ciano.opacity(piccolo ? 0.85 : 0), radius: 3)       // MARK X (mockup b32): piccolo, ma luminoso
                 .opacity(acceso ? 1 : 0)
                 .position(x: r.midX, y: r.midY)
@@ -1344,6 +1383,8 @@ struct ContentView: View {
                 if !piccolo {
                     ologramma.position(x: r.midX, y: r.midY)            // MARK XI: l'ologramma dell'icona in alto, al posto del reattore
                 }
+                ZStack { scenaPalco(piccolo: piccolo) }
+                    .position(x: r.midX, y: r.midY)                     // MARK XVI: le icone e i cerchi, sopra il reattore e insieme a lui
             }
         }
     }
@@ -1581,7 +1622,7 @@ struct ContentView: View {
                     sezioneChiusa(vecchia)
                 }
             }
-            ruota.spegni()
+            palco.sezioneAperta()                                       // MARK XVI: la ruota torna a posto, i cerchi aperti si richiudono
         }
     }
 
@@ -1671,7 +1712,7 @@ struct ContentView: View {
     /// (le spente non si disegnano). Con i gesti per muoversi fra loro (NavigaSezioni.swift).
     private var strato: some View {
         StratoSezioniVista(pila: pila, naviga: naviga, reattore: CGPoint(x: rettCorona.midX, y: rettCorona.midY),
-                           diametroReattore: rettCorona.height * 290 / ContentView.latoCorona,
+                           diametroReattore: rettCorona.height * ContentView.latoReattore / ContentView.latoCorona,
                            vista: { v in vistaSezione(v) },
                            portaDavanti: { id in portaDavanti(id) },
                            chiudiDietro: { id in chiudiDietro(id, davvero: true) },   // 15.0 (2): la pagina buttata via chiude davvero
@@ -1954,52 +1995,24 @@ struct ContentView: View {
 
     // MARK: MARK XI · la click wheel
 
-    /// Il dito sulla corona. Sull'anello delle icone (finito l'avvio, tastiera chiusa) gira la ruota; altrove (il centro, il reattore)
-    /// resta la tendina PROTOCOLLI di sempre. Deciso al primo movimento (7 punti): un tocco resta un tocco.
+    /// Il dito sulla corona: giù, la tendina PROTOCOLLI di sempre. MARK XVI: se il dito è già del palco (un'icona, la ruota, un cerchio, un
+    /// pizzico) qui non succede niente: decide uno solo.
     private var gestoCorona: some Gesture {
         DragGesture(minimumDistance: 7, coordinateSpace: .global)
             .onChanged { v in
-                if modoCorona == nil {
-                    if sullAnello(v.startLocation) {
-                        modoCorona = .ruota
-                        ruota.inizia(base: angoli, angolo: angoloDito(v.startLocation))
-                    } else {
-                        modoCorona = .tendina
-                    }
-                }
-                if modoCorona == .ruota { ruota.trascina(angolo: angoloDito(v.location)) }
-                else if v.translation.height > 0 || tendinaTrascina > 0 { tendinaSegue(v.translation) }
+                guard tiroCorona || !palco.occupato else { return }
+                tiroCorona = true
+                if v.translation.height > 0 || tendinaTrascina > 0 { tendinaSegue(v.translation) }
             }
             .onEnded { v in
-                if modoCorona == .ruota { ruota.lascia() } else { tendinaLasciata(v.translation, previsto: v.predictedEndTranslation) }
-                modoCorona = nil
+                if tiroCorona { tendinaLasciata(v.translation, previsto: v.predictedEndTranslation) }
+                tiroCorona = false
             }
-    }
-
-    /// Il dito è sull'anello delle icone (fra 24 punti dentro e 44 fuori dal raggio), finito l'avvio e con la tastiera chiusa.
-    private func sullAnello(_ p: CGPoint) -> Bool {
-        guard accese >= tutteLeIcone.count, !tastiera, rettCorona.height > 0 else { return false }
-        let k = rettCorona.height / ContentView.latoCorona
-        let d = hypot(p.x - rettCorona.midX, p.y - rettCorona.midY) / k
-        return d >= ContentView.raggioCorona - 24 && d <= ContentView.raggioCorona + 44
-    }
-
-    private func angoloDito(_ p: CGPoint) -> Double {
-        Double(atan2(p.y - rettCorona.midY, p.x - rettCorona.midX))
     }
 
     /// L'ologramma dell'icona in alto, nel reattore: toccato apre la sezione, come il tocco sull'icona.
     private var ologramma: some View {
-        OlogrammaRuota(ruota: ruota, voci: tutteLeIcone.map { (nome: $0.nome, gruppo: $0.gruppo, icona: $0.icona) }, aperte: pila.nomiAperti) { k in
-            let elenco = tutteLeIcone
-            guard elenco.indices.contains(k) else { return }
-            let s = elenco[k]
-            ruota.spegni()
-            guard !(jarvis.fase == .elaboro && s.nome != "Browser" && (s.gruppo != "INTELLIGENCE" || s.nome == "Bea")) else { return }
-            Suoni.tocco()
-            if ["Occhi", "Cucina"].contains(s.nome) { iconaAttiva = k }
-            s.azione()
-        }
+        OlogrammaRuota(ruota: ruota, voci: tutteLeIcone.map { (nome: $0.nome, gruppo: $0.gruppo, icona: $0.icona) }, aperte: pila.nomiAperti) { k in toccaIcona(k) }
     }
 
     /// La tendina scende solo sulla schermata principale libera: niente tastiera aperta, niente menu SISTEMI.
@@ -2636,6 +2649,7 @@ struct AnelliHUD: View {
 /// il cuore del reattore. Ognuna nel suo riquadro scuro, così sopra i numeri non passa niente (mockup v274, ghieraEtichette).
 struct EtichetteGhiera: View {
     let fase: Fase
+    let palco: PalcoIcone
     var body: some View {
         let base = fase == .elaboro || fase == .parlo ? Color.orange : Color.ciano
         GeometryReader { g in
@@ -2649,6 +2663,7 @@ struct EtichetteGhiera: View {
                     .frame(width: 26, height: 12)
                     .background(Color(red: 0.02, green: 0.03, blue: 0.035).opacity(0.82))
                     .overlay(Rectangle().stroke(base.opacity(0.6), lineWidth: 0.8))
+                    .modifier(CoordinataLibera(palco: palco, x: R * 0.9 * cos(a), y: R * 0.9 * sin(a)))   // MARK XVI: sparisce se ci passa sopra un'icona o un cerchio
                     .position(x: c.x + R * 0.9 * cos(a), y: c.y + R * 0.9 * sin(a))
             }
         }

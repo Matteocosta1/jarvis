@@ -708,7 +708,7 @@ extension VistaWiretap {
             if let errore {
                 w.problema = "Non salvata: \(errore)"
             } else {
-                Suoni.schedaPronta()
+                Suoni.riuscito()
                 chiedeArchivio = false
                 w.cancella()
                 if foglioDaStop { foglioDaStop = false } else { chiudi() }   // 15.0 (3): dallo STOP resta aperto, pronto per un'altra

@@ -237,7 +237,7 @@ struct Occhi: View {
                 // MARK X · AEREO: il radar, il mirino sull'aereo vero, il filo e la scheda con l'ologramma
                 VistaCieloOcchi(cielo: cielo, campo: { campoAereo }) {
                     withAnimation(.easeOut(duration: 0.3)) { web = nil; cielo.foglio = "che aereo è quello?" }
-                    Suoni.schedaPronta()
+                    Suoni.riuscito()
                 }
                 .ignoresSafeArea()
             }
@@ -651,7 +651,7 @@ struct Occhi: View {
         try? await Task.sleep(for: .milliseconds(900))
         guard !chiuso, cielo.fase == .agganciato else { return false }
         cielo.foglio = chiesto
-        Suoni.schedaPronta()
+        Suoni.riuscito()
         OcchiAperti.parla?(cielo.breve())
         return true
     }
@@ -671,7 +671,7 @@ struct Occhi: View {
                 guard !chiuso, cielo.fase == .agganciato else { return }
             } else if p == "AEREO" {
                 cielo.foglio = chiesto
-                Suoni.schedaPronta()
+                Suoni.riuscito()
                 OcchiAperti.parla?(cielo.breve())
                 return
             }
@@ -825,7 +825,7 @@ struct Occhi: View {
             }
             modoStudio = false
             modoSocial = false
-            Suoni.schedaPronta()
+            Suoni.riuscito()
             OcchiAperti.parla?(k == "studio" ? "\(nome.prefix(1).uppercased() + nome.dropFirst()): lo mando allo Studio, Sir." : "La preparo per Instagram, Sir.")
             chiudi([])
             try? await Task.sleep(for: .milliseconds(650))          // il tempo che gli Occhi si chiudano
@@ -1000,7 +1000,7 @@ struct Occhi: View {
                 return
             }
             modoSocial = false
-            Suoni.schedaPronta()
+            Suoni.riuscito()
             OcchiAperti.parla?("Video di \(secondi) secondi, Sir: lo porto a Social.")
             chiudi([])
             try? await Task.sleep(for: .milliseconds(650))          // il tempo che gli Occhi si chiudano
@@ -1034,7 +1034,7 @@ struct Occhi: View {
             guard web?.id == id, !chiuso else { return }
             web?.esito = esito
             switch esito {
-            case .trovato: Suoni.schedaPronta(); OcchiAperti.parla?("Ecco cosa ho trovato, Sir.")
+            case .trovato: Suoni.riuscito(); OcchiAperti.parla?("Ecco cosa ho trovato, Sir.")
             case .persona: OcchiAperti.parla?("Le persone non le cerco sul web, Sir.")
             case .errore: Suoni.errore()
             }

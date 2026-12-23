@@ -38,7 +38,7 @@ struct GruppoAnello {
 }
 
 /// Quello che cambia sull'anello da un fotogramma all'altro.
-struct StatoAnello {
+struct StatoAnello: Equatable {
     var giro: Double = 0
     var lente: Double = 0
     /// L'icona in cima (−1 nessuna) e se il suo ologramma è nato.
