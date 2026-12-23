@@ -595,15 +595,23 @@ final class FisicaCerchi {
             return Posto(x: (R - (R - 32) * q) * cos(a + 1.9 * pow(q, 1.35)), y: (R - (R - 32) * q) * sin(a + 1.9 * pow(q, 1.35)),
                          scala: s * (1 - 0.84 * q), opaca: 1 - F.liscia((q - 0.5) / 0.42), luce: 0)
         }
-        let (c, j) = casaDi[k], g = cerchi[c]
-        var q = nelCerchio(g, j)
-        let fuori = (1 - rientro) * (1 - ritiro), n = Double(g.icone.count)
-        let d = abs(Double(j) - (n - 1) / 2) / n * 0.2, p = F.liscia((vista - 0.06 - d) / 0.6)
-        let o = max(w, F.lim(vista / 0.1)) * (1 - F.lim((vista - 0.43 - d) / 0.16))
-        if vista >= 0.999 || (o < 0.01 && q.opaca > 0) { q.opaca *= fuori; return q }
+        if let v = viaggio(k, angolo: a, lente: s) { return v }
+        let (c, j) = casaDi[k]
+        var q = nelCerchio(cerchi[c], j)
+        q.opaca *= (1 - rientro) * (1 - ritiro)
+        return q
+    }
+
+    /// Solo a metà strada fra l'anello e il suo cerchio (nil: è già di uno dei due).
+    func viaggio(_ k: Int, angolo a: Double, lente s: Double) -> Posto? {
+        guard attiva, vista < 0.999, casaDi.indices.contains(k) else { return nil }
+        let F = FisicaCerchi.self, R = F.anello, (c, j) = casaDi[k], g = cerchi[c]
+        let n = Double(g.icone.count), d = abs(Double(j) - (n - 1) / 2) / n * 0.2, p = F.liscia((vista - 0.06 - d) / 0.6)
+        let o = max(F.lim(presenza[k]), F.lim(vista / 0.1)) * (1 - F.lim((vista - 0.43 - d) / 0.16))
+        guard o >= 0.01 else { return nil }
         let X0 = R * cos(a), Y0 = R * sin(a), dx = g.x - X0, dy = g.y - Y0, h = (dx * dx + dy * dy).squareRoot(), l = h == 0 ? 1 : h
         let sw = sin(.pi * p) * 13 * (Double(j) < (n - 1) / 2 ? 1 : -1)
-        return Posto(x: X0 + dx * p - dy / l * sw, y: Y0 + dy * p + dx / l * sw, scala: F.fra(s, 0.34, p), opaca: o * fuori, luce: 0)
+        return Posto(x: X0 + dx * p - dy / l * sw, y: Y0 + dy * p + dx / l * sw, scala: F.fra(s, 0.34, p), opaca: o * (1 - rientro) * (1 - ritiro), luce: 0)
     }
 
     /// Quanto si vede una coordinata del reattore (000 · 090 · 180 · 270) quando le passa sopra un'icona o un cerchio.
