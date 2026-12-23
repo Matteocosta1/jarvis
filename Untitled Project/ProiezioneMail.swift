@@ -289,10 +289,10 @@ private struct SenzaMargini<Contenuto: View>: UIViewControllerRepresentable {
 /// Una scansione: 2 punti di luce ciano-bianca, sfumata ai lati, con l'alone (come .lmo-riga del mockup).
 private struct LineaScansione: View {
     var body: some View {
-        LinearGradient(stops: [.init(color: Color(red: 0.75, green: 0.96, blue: 1).opacity(0), location: 0),
-                               .init(color: Color(red: 0.75, green: 0.96, blue: 1).opacity(0.95), location: 0.1),
-                               .init(color: Color(red: 0.75, green: 0.96, blue: 1).opacity(0.95), location: 0.9),
-                               .init(color: Color(red: 0.75, green: 0.96, blue: 1).opacity(0), location: 1)],
+        LinearGradient(stops: [.init(color: Color(red: 0.753, green: 0.98, blue: 0.98).opacity(0), location: 0),
+                               .init(color: Color(red: 0.753, green: 0.98, blue: 0.98).opacity(0.95), location: 0.1),
+                               .init(color: Color(red: 0.753, green: 0.98, blue: 0.98).opacity(0.95), location: 0.9),
+                               .init(color: Color(red: 0.753, green: 0.98, blue: 0.98).opacity(0), location: 1)],
                        startPoint: .leading, endPoint: .trailing)
             .frame(height: 2)
             .shadow(color: Color.ciano.opacity(0.75), radius: 6)

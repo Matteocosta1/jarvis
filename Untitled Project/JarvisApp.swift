@@ -42,7 +42,7 @@ struct JarvisApp: App {
 
 extension Color {
     static let ciano = Color(red: 0.282, green: 0.886, blue: 0.91)
-    static let ciano2 = Color(red: 0.04, green: 0.65, blue: 0.79)
+    static let ciano2 = Color(red: 0.059, green: 0.647, blue: 0.671)
     static let fondo = Color(red: 0.02, green: 0.03, blue: 0.04)
     static let tenue = Color(red: 0.30, green: 0.40, blue: 0.44)
 }

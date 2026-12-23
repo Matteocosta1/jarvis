@@ -39,6 +39,13 @@ final class LenteDock: ObservableObject {
         return tutto.contains(p)
     }
 
+    /// MARK XVI: per il rullo dei nomi. I centri delle icone da sinistra a destra, e il riquadro che le contiene tutte (a riposo).
+    var fila: [CGFloat] { centri.sorted { $0.key < $1.key }.map(\.value) }
+    var posto: CGRect? {
+        guard let primo = riquadri.values.first else { return nil }
+        return riquadri.values.reduce(primo) { $0.union($1) }
+    }
+
     /// Il passo fra due icone vicine (per la larghezza della lente).
     private var passo: CGFloat {
         let c = centri.values.sorted()

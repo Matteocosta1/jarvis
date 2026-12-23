@@ -438,6 +438,9 @@ struct ContentView: View {
                     // tornato dal layout largo (iPhone girato) a tastiera chiusa: il reattore grande al suo posto
                     .onAppear { if telefono { reattoreGrande = !tastiera } }
                 }
+                // MARK XVI: INTRECCIO, il rullo coi nomi sotto le icone in alto ingrandite (sopra JARVIS, sotto SISTEMI e tendina)
+                RulloNomi(dock: dock)
+                    .zIndex(8)
                 // 26 ott notte (il signore): lo swipe giù dal bordo in alto è di iOS (Centro notifiche), senza linguetta; i PROTOCOLLI
                 // scendono con lo swipe giù da metà pagina (titolo, reattore e corona, testi). Tolta la fascia dell'ora che li apriva.
                 tendina(g)
@@ -867,18 +870,50 @@ struct ContentView: View {
                     .font(.footnote)
                     .foregroundStyle(.orange)
                     .lineLimit(1)
-            } else if !frase.isEmpty {
-                Text(frase)
-                    .font(.system(size: 13))
-                    .foregroundStyle(jarvis.parziale.isEmpty ? Color.tenue : .white)
-                    .lineLimit(1)
-                    .truncationMode(.head)              // mentre parla si vede la fine della frase, quella appena detta
+                    .frame(minHeight: 17, alignment: .leading)
+            } else {
+                DettoInChat(dock: dock, frase: frase, voce: !jarvis.parziale.isEmpty)
             }
         }
         .frame(maxWidth: .infinity, alignment: .leading)
         .padding(.horizontal, 16)
         .padding(.top, 2)
         .padding(.bottom, 2)
+    }
+
+    /// MARK XVI (il signore, 23 dic 05:09): con la chat aperta la frase detta ha una riga sempre pronta sotto la fase (la chat non salta quando
+    /// arriva), la seconda si apre se serve. Col rullo dei nomi aperto resta una riga stretta alla sua sinistra: si leggono le ultime parole.
+    private struct DettoInChat: View {
+        @ObservedObject var dock: LenteDock
+        let frase: String
+        let voce: Bool
+
+        var body: some View {
+            let rullo = dock.x != nil
+            Group {
+                if rullo {
+                    ViewThatFits(in: .horizontal) {
+                        riga.lineLimit(1).fixedSize()
+                        riga.lineLimit(1).fixedSize()
+                            .frame(width: 176, alignment: .trailing)
+                            .clipped()
+                            .mask(LinearGradient(stops: [Gradient.Stop(color: .clear, location: 0), Gradient.Stop(color: .black, location: 0.22)],
+                                                 startPoint: .leading, endPoint: .trailing))
+                    }
+                    .frame(width: 176, alignment: .leading)
+                } else {
+                    riga.lineLimit(2).truncationMode(.head)       // mentre parla si vede la fine della frase, quella appena detta
+                }
+            }
+            .frame(minHeight: 17, alignment: .topLeading)
+            .animation(.timingCurve(0.32, 0.72, 0, 1, duration: 0.2), value: frase.count > 48)
+        }
+
+        private var riga: some View {
+            Text(frase.isEmpty ? " " : frase)
+                .font(.system(size: 13))
+                .foregroundStyle(voce ? Color.white : Color.tenue)
+        }
     }
 
     private var suggerimento: String {
@@ -2534,9 +2569,10 @@ struct ContentView: View {
             } label: {
                 Image(systemName: "camera.fill")
                     .font(.system(size: 17))
-                    .foregroundStyle(Color.ciano)
+                    .foregroundStyle(Tinta.l)
+                    .shadow(color: Tinta.c.opacity(0.75), radius: 1.5)
                     .frame(width: 44, height: 44)
-                    .overlay(RoundedRectangle(cornerRadius: 12).stroke(Color(red: 0.11, green: 0.21, blue: 0.25)))
+                    .background { VetroBarra(caldo: caldoVetro) }                 // MARK XVI: fotocamera, campo e freccia, un vetro solo
             }
             .accessibilityLabel("Fotocamera")
             // 6 dic · FILE: una chat di WhatsApp esportata (zip), un PDF o un testo; letto, resta sopra il campo e si apre la tastiera
@@ -2564,12 +2600,7 @@ struct ContentView: View {
                 }
                 .padding(.horizontal, 14)
                 .padding(.vertical, 11)
-                .background {                                                         // 13.9 (18): il vetro delle tab, come la chat
-                    RoundedRectangle(cornerRadius: 12).fill(CaloreVetro.fondo(caldoVetro ? 1 : 0).opacity(TintaTab.vetroPiccola))
-                        .animation(.easeInOut(duration: 0.9), value: caldoVetro)                 // issue 22: si scalda con lo sfondo
-                    LuceOlografica(forma: RoundedRectangle(cornerRadius: 12), conBordo: false)   // il contorno resta quello di sempre
-                }
-                .overlay(RoundedRectangle(cornerRadius: 12).stroke(Color(red: 0.11, green: 0.21, blue: 0.25)))
+                .background { VetroBarra(caldo: caldoVetro, vivo: tastiera) }          // 13.9 (18): il vetro delle tab, come la chat
                 .clipShape(RoundedRectangle(cornerRadius: 12))
             Button {
                 let t = testo
@@ -2580,10 +2611,11 @@ struct ContentView: View {
             } label: {
                 Image(systemName: "arrow.up")
                     .font(.system(size: 17, weight: .bold))
-                    .foregroundStyle(Color.fondo)
+                    .foregroundStyle(Tinta.l)
+                    .shadow(color: Tinta.c.opacity(0.75), radius: 1.5)
                     .frame(width: 44, height: 44)
-                    .background(Color.ciano2)
-                    .clipShape(RoundedRectangle(cornerRadius: 12))
+                    .background { VetroBarra(caldo: caldoVetro) }                  // MARK XVI (il signore, 22 dic 17:56): non più il riquadro pieno
+                    .contentShape(RoundedRectangle(cornerRadius: 12))
             }
             .disabled((testo.trimmingCharacters(in: .whitespaces).isEmpty && jarvis.foto == nil && jarvis.fotoInsieme.isEmpty && jarvis.videoPronto == nil && jarvis.filePronto == nil) || (!telefono && jarvis.fase == .elaboro))   // iPhone: anche mentre pensa (vale come interromperlo); iPad e Mac come prima
             .accessibilityLabel("Invia")
@@ -2771,6 +2803,22 @@ struct AnelloScansione: View {
     }
 }
 
+/// MARK XVI: il vetro scuro delle tab per la fotocamera, il campo e la freccia: lo stesso per tutti e tre; con la tastiera su il bordo del
+/// campo si accende un po' di più.
+struct VetroBarra: View {
+    let caldo: Bool
+    var vivo = false
+    var body: some View {
+        let forma = RoundedRectangle(cornerRadius: 12)
+        ZStack {
+            forma.fill(CaloreVetro.fondo(caldo ? 1 : 0).opacity(0.62))
+                .animation(.easeInOut(duration: 0.9), value: caldo)                 // issue 22: si scalda con lo sfondo
+            LuceOlografica(forma: forma, conBordo: false)
+            forma.strokeBorder(Tinta.c.opacity(vivo ? 0.55 : 0.34), lineWidth: 1)
+        }
+    }
+}
+
 struct RigaMessaggio: View {
     let m: Messaggio
     var rimescola: Double = 0          // 0 = testo vero, 1 = caratteri da computer (chat che carica o si svuota)
@@ -2783,11 +2831,11 @@ struct RigaMessaggio: View {
                 .shadow(color: jarvis ? Color.ciano.opacity(0.75) : .clear, radius: jarvis ? 3 : 0)   // 13.9 (15) · chat TAB: la barra di JARVIS si illumina
             VStack(alignment: .leading, spacing: 4) {
                 Text(Glifi.rimescola("\(jarvis ? "JARVIS" : "SIGNORE") · \(m.data.formatted(date: .omitted, time: .shortened))", rimescola))
-                    .font(.system(size: 10, weight: .medium, design: .monospaced))
+                    .font(.system(size: 9, weight: .medium, design: .monospaced))      // MARK XVI (il signore, 22 dic 17:19): le scritte della chat un filo più piccole
                     .tracking(2)
                     .foregroundStyle(jarvis ? Color.ciano : Color.tenue)
                 Text(Glifi.rimescola(m.testo.isEmpty ? "…" : (m.conFoto ? (m.fotoVideo.map { "📷 \($0) · " } ?? m.video.map { "🎞 \($0) · " } ?? m.nFoto.map { "📷 \($0) foto · " } ?? "📷 ") + m.testo : m.testo), rimescola))
-                    .font(.system(size: 16))
+                    .font(.system(size: 14)).lineSpacing(2.3)          // MARK XVI: erano 16
                     .foregroundStyle(Color(red: 0.81, green: 0.91, blue: 0.95))
                     .shadow(color: jarvis ? Color.ciano.opacity(0.2) : .clear, radius: jarvis ? 5 : 0)  // 13.9 (15) · il testo di JARVIS ha la sua luce
                     .textSelection(.enabled)

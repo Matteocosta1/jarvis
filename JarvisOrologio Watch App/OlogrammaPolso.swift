@@ -18,7 +18,7 @@ struct OlogrammaPolso<Icona: View>: View {
     @State private var cambiataDa = Date.distantPast
     private static var glifi: [Character] { Array("ABCDEFGHJKLMNPQRSTUVWXYZ0123456789#%&*+=<>/\\|") }
     private let ciano = TintaOrologio.ciano
-    private let bianco = Color(red: 0.75, green: 0.96, blue: 1.0)
+    private let bianco = Color(red: 0.753, green: 0.98, blue: 0.98)
 
     var body: some View {
         let k = ruota.scelta

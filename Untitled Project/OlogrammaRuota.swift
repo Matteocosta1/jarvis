@@ -271,7 +271,7 @@ struct OlogrammaRuota: View {
     @State private var cambiataDa = Date.distantPast
 
     private static let glifi = Array("ABCDEFGHJKLMNPQRSTUVWXYZ0123456789#%&*+=<>/\\|▪▫░▒")
-    private static let bianco = Color(red: 0.75, green: 0.96, blue: 1.0)      // #bff6ff
+    private static let bianco = Color(red: 0.753, green: 0.98, blue: 0.98)
 
     var body: some View {
         let k = ruota.scelta
