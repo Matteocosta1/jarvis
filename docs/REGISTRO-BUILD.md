@@ -5097,3 +5097,25 @@ Sul mockup «JARVIS Prove» (versione 1797951823-be33). Scartate: Incastro, Fasc
 - **La tab alta si ingrandisce** anche con un dito dentro e uno fuori entro 56 punti, e con la bassa aperta (la lista si accorcia).
 - **Prove:** scala, logica delle tab, 35 sezioni, 48 tasti, 154 gesti a caso: 0 errori. Non provato: 120 Hz, pizzico sull'iPhone.
 - **05:21, il signore:** «inizia a scrivere la nuova build». Il [compila] resta fermo fino al suo via.
+
+## 23 dic 2026, 05:21–mattina · 16.0 (35) · MARK XVI: LA GRAFICA NUOVA SCRITTA NELL'APP (codice sul ramo, MAI compilato: aspetta il via del signore per il solo [compila])
+Mandato delle 05:21: «trova la miglior soluzione con massima competenza… poi inizia a costruire la build e vediamo al limite la correggiamo». Riferimento: «JARVIS Prove» 1798000204-511e. Costo: 0 $ API, 0 minuti GitHub.
+- **Come è fatta (per i 120 Hz):** prima 27 tasti SwiftUI, gli archi e la ghiera si ricalcolavano a ogni fotogramma. Ora:
+  - `FisicaCerchi.swift`: il conto di tutto (la scala, i pizzichi, i cerchi, le ruote dentro, le due tab), senza schermo;
+  - `DisegnoPalco.swift`, `IconeVive.swift`, `PartiVive.swift`: solo disegno. Vetri, simboli e numeri si preparano una volta e poi si spostano;
+  - `PalcoIcone.swift`: la regia. Un orologio solo (80–120 Hz; 60 quando respirano solo i segni; fermo quando non si muove niente), un riconoscitore solo per tutte le dita (sulla finestra), e la schermata
+    di JARVIS che non si ridisegna mai per colpa delle icone;
+  - `TabDaParte.swift`: chi si sposta fra tab, cerchi e rullo, e il pizzico della tab alta (un dito dentro e uno fuori entro 56 punti);
+  - `RulloNomi.swift`: INTRECCIO, sotto le icone in alto ingrandite; lavora solo mentre gira.
+  - Sfondo, vetro del reattore, cornici delle tab e della chat: disegnati una volta (prima lo sfondo si ridisegnava 120 volte al secondo, le cornici pulsavano sempre). Anche la griglia dell'orologio.
+- **Dentro:** reattore 320 col colore MISTO sul vetro scuro tondo (con la voce la luce torna quella di sempre) · sfondo FINE, anche nelle sezioni e al polso · TUFFO 2 · cinque cerchi IBRIDI · LUCE con le parentesi e
+  le 27 icone vive · GHIERA 3 · tasto VISTA · tab senza punto né filo · la SCALA e la logica delle tab · avvio con le icone sui click, lettere che girano, tab e ologrammi insieme · i suoni del signore (icone, cerchi, sezioni) ·
+  chat a 14 punti, IN ATTESA e parlato a sinistra (una riga pronta, la seconda si apre), fotocamera, campo e freccia nello stesso vetro.
+- **Dentro una sezione** «trovato / salvata / scansione finita» tiene il suono di prima (`Suoni.riuscito`): il suono nuovo è solo delle sezioni che si aprono.
+- **Difetti trovati scrivendo e corretti:** un pizzico largo attorno a un cerchio aperto prendeva il vicino (nel mockup c'è ancora) · «-7%» nel primo fotogramma del caricamento della chat · un nome ambiguo che non avrebbe
+  compilato (`Avvio` dentro `Pagine`).
+- **Controlli fatti senza Xcode:** 116 prove del motore verdi (ora girano anche nel controllo di GitHub: «Prove del palco», `.github/prove/ProvaPalco.swift`), 60.000 gesti a caso; palco e rullo disegnati dal codice vero e
+  confrontati a occhio col mockup; tipi controllati sui file nuovi con una copia finta di SwiftUI; sintassi su tutti i file toccati.
+- **NON verificato:** la compilazione vera, i 120 Hz (`jarvis_fotogrammi`), il pizzico sull'iPhone, i suoni sul telefono.
+- **Al polso:** colore MISTO, reattore e sfondo FINE. I cinque cerchi no: l'orologio non sente due dita.
+- **Restano com'erano:** le tab che si chiudono da sole dopo 10 secondi, il suono della ruota che si ferma.

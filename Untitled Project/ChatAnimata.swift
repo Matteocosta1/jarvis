@@ -193,7 +193,7 @@ struct CaricamentoChat: View {
     var body: some View {
         TimelineView(.animation(minimumInterval: nil)) { ctx in
             let t = ctx.date.timeIntervalSinceReferenceDate
-            let passato = ctx.date.timeIntervalSince(inizio)
+            let passato = max(0, ctx.date.timeIntervalSince(inizio))        // il primo fotogramma può essere un attimo prima: mai «-7%»
             let av = min(0.92, 1 - exp(-passato / (0.6 / Avvio.velocita)))   // in proporzione all'avvio
             let voce = min(voci.count - 1, Int(av * Double(voci.count) / 0.92))
             VStack(spacing: 14) {
@@ -235,7 +235,7 @@ struct BarraSvuota: View {
 
     var body: some View {
         TimelineView(.animation(minimumInterval: nil)) { ctx in
-            let q = min(1, ctx.date.timeIntervalSince(inizio) / (TempiChat.svuotaScala + TempiChat.svuotaRiga))
+            let q = max(0, min(1, ctx.date.timeIntervalSince(inizio) / (TempiChat.svuotaScala + TempiChat.svuotaRiga)))
             VStack(spacing: 6) {
                 HStack {
                     Text(voci[min(2, Int(q * 3))])
