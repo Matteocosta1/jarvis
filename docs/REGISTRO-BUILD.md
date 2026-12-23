@@ -5134,3 +5134,8 @@ Mandato delle 05:21: «trova la miglior soluzione con massima competenza… poi 
   4° (f661d0d) e 5° (55a6549) non partiti, GitHub ancora senza Mac liberi; **6° (62f32f8) VERDE alle 18:50: 0 errori, 0 warning, prove del dialogo, della voce e del palco verdi** (14 minuti e mezzo, gratis). Costo: 0 $.
 - **Da provare sul telefono:** i 120 Hz, i pizzichi, i suoni, le frasi nuove.
 - **Prove del motore:** 151 verdi.
+
+## 23 dic 2026, 18:55 · LA MARK XVI SI CHIAMA 16.0 (1) (deciso dal signore: «avrebbe più logica… perché partiamo dalla build 35?»)
+Il 35 era la continuazione della 15.0 (34), rimasto dal 21 dic («mettiamo tutto nella nuova build 35»). Ora Build 1 su iPhone, Apple Watch, complicazione e isola, come 14.0 (1) e 15.0 (1).
+- **Dove in questo registro e nei commenti del codice c'è scritto 16.0 (35) si intende la 16.0 (1)**: è la stessa build, mai vista su nessun dispositivo col numero 35 (l'ultima in `jarvis_fotogrammi` è la 15.0 (34)).
+- Cambiato solo il numero, nessun codice: vale il controllo verde del commit 62f32f8.
