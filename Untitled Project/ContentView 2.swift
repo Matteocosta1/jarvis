@@ -1401,6 +1401,7 @@ struct ContentView: View {
     private var reattore: some View {
         ZStack {
             // MARK XVI (22 dic, 15:26): «quello di oggi, più grande»: 320 punti invece di 290, il cuore in proporzione (308 → 340)
+            VetroReattore(caldo: caldoVetro).frame(width: ContentView.latoReattore, height: ContentView.latoReattore)
             AnelliHUD(fase: jarvis.fase).frame(width: ContentView.latoReattore, height: ContentView.latoReattore)
             Reattore(fase: jarvis.fase).frame(width: 340, height: 340)        // 7 nov sera (il signore: «140 il cuore»): era 220
             EtichetteGhiera(fase: jarvis.fase, palco: palco).frame(width: ContentView.latoReattore, height: ContentView.latoReattore)   // le coordinate sopra il cuore, niente sopra di loro
@@ -2640,6 +2641,34 @@ struct ContentView: View {
     }
 }
 
+/// MARK XVI · MISTO: sotto tutto il reattore il vetro scuro delle tab, tondo (fondo, luce dall'alto, bagliore dal bordo, filo). Sta fermo:
+/// si disegna una volta, e quando JARVIS lavora o parla passa dal ciano al caldo.
+struct VetroReattore: View {
+    let caldo: Bool
+    var body: some View {
+        ZStack {
+            vetro(CaloreVetro.fondo(0), Color.ciano).opacity(caldo ? 0 : 1)
+            vetro(CaloreVetro.fondo(1), Color.orange).opacity(caldo ? 1 : 0)
+        }
+        .animation(.easeOut(duration: 0.5), value: caldo)
+        .allowsHitTesting(false)
+        .accessibilityHidden(true)
+    }
+
+    private func vetro(_ fondo: Color, _ base: Color) -> some View {
+        Canvas { gc, size in
+            let c = CGPoint(x: size.width / 2, y: size.height / 2), R = Double(min(size.width, size.height)) / 2, r = R * 0.99
+            let bordo = Path(ellipseIn: CGRect(x: c.x - r, y: c.y - r, width: r * 2, height: r * 2))
+            let luce: [Gradient.Stop] = [Gradient.Stop(color: base.opacity(0.102), location: 0), Gradient.Stop(color: base.opacity(0.026), location: 0.4),
+                                         Gradient.Stop(color: base.opacity(0.06), location: 1)]
+            gc.fill(bordo, with: .color(fondo.opacity(0.527)))
+            gc.fill(bordo, with: .linearGradient(Gradient(stops: luce), startPoint: CGPoint(x: c.x, y: c.y - r), endPoint: CGPoint(x: c.x, y: c.y + r)))
+            gc.fill(bordo, with: .radialGradient(Gradient(colors: [base.opacity(0), base.opacity(0.145)]), center: c, startRadius: R * 0.78, endRadius: r))
+            gc.stroke(bordo, with: .color(base.opacity(0.255)), lineWidth: 1)
+        }
+    }
+}
+
 /// Le fasce attorno al reattore (dal 7 nov la GHIERA): più veloci quando JARVIS ascolta e pensa, arancioni quando lavora e parla.
 /// Puro contorno: il reattore resta il cuore.
 struct AnelliHUD: View {
@@ -2660,14 +2689,6 @@ struct AnelliHUD: View {
                 let base = caldo ? Color.orange : Color.ciano
                 func punto(_ r: Double, _ a: Double) -> CGPoint { CGPoint(x: c.x + r * cos(a), y: c.y + r * sin(a)) }
                 func cerchio(_ r: Double) -> Path { Path(ellipseIn: CGRect(x: c.x - r, y: c.y - r, width: r * 2, height: r * 2)) }
-                // MARK XVI · MISTO: sotto tutto il reattore il vetro scuro delle tab, tondo (fondo, luce dall'alto, bagliore dal bordo, filo)
-                let bordoVetro = cerchio(R * 0.99)
-                gc.fill(bordoVetro, with: .color(CaloreVetro.fondo(caldo ? 1 : 0).opacity(0.527)))
-                let luceVetro: [Gradient.Stop] = [Gradient.Stop(color: base.opacity(0.102), location: 0), Gradient.Stop(color: base.opacity(0.026), location: 0.4),
-                                                  Gradient.Stop(color: base.opacity(0.06), location: 1)]
-                gc.fill(bordoVetro, with: .linearGradient(Gradient(stops: luceVetro), startPoint: CGPoint(x: c.x, y: c.y - R), endPoint: CGPoint(x: c.x, y: c.y + R)))
-                gc.fill(bordoVetro, with: .radialGradient(Gradient(colors: [base.opacity(0), base.opacity(0.145)]), center: c, startRadius: R * 0.78, endRadius: R * 0.99))
-                gc.stroke(bordoVetro, with: .color(base.opacity(0.255)), lineWidth: 1)
                 // il bordo e le 120 tacche che scorrono piano
                 gc.stroke(cerchio(R * 0.99), with: .color(base.opacity(0.32)), lineWidth: 0.8)
                 var lunghe = Path(), medie = Path(), corte = Path()

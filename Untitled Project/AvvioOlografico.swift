@@ -34,6 +34,7 @@ enum AvvioOlo {
     /// 15.0 (10): con la settima icona (Impostazioni a 14,791 s) OPERATIVI e lo spegnimento aspettano l'ultima, come il mockup
     /// (avvio-singolo.js: OPERATIVI a max(14,44, ultima), lo spegnimento a max(15,08 − 0,3, ultima + 0,2), lungo 0,34 s).
     static let parolaOperational = 14.44                                           // la parola «operational» nella voce (la tab PAGINE)
+    static var posate: Double { Avvio.testaVoce.last ?? parolaOperational }                                    // l'ultima icona in alto al suo posto
     static var operational: Double { max(parolaOperational, Avvio.testaVoce.last ?? parolaOperational) }   // OPERATIVI e il lampo dell'anello
     static var spegni: Double { max(14.78, (Avvio.testaVoce.last ?? 0) + 0.2) }      // si spegne tremolando…
     static var fine: Double { spegni + 0.34 }                                       // …ed è sparito

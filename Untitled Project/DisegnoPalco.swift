@@ -300,8 +300,15 @@ enum DisegnoPalco {
                                 chiuso: Double, nomi: [String], figure: FigurePalco, premuta: Int, ora: Double) {
         let X = q.x, Y = q.y, r = q.r, al = q.opaca, e = lim(g.e), n = g.icone.count
         // il vetro FINE: si vede dietro, la luce solo verso l'orlo, senza bordo
-        if let c = figure.cerchio { var v = gc; v.opacity *= al; v.draw(c, in: riquadro(X, Y, 2.24 * r)) }
-        if e > 0.01, let d = figure.denso { var v = gc; v.opacity *= al * e; v.draw(d, in: riquadro(X, Y, 2.24 * r)) }
+        let vetri: [(figura: Image?, denso: Bool, forza: Double)] = [(figura: figure.cerchio, denso: false, forza: al), (figura: figure.denso, denso: true, forza: al * e)]
+        for q in vetri where q.forza > 0.004 {
+            var v = gc
+            v.opacity *= q.forza
+            if let figura = q.figura { v.draw(figura, in: riquadro(X, Y, 2.24 * r)) } else {    // la figura non è riuscita: lo stesso vetro, dal vivo
+                v.translateBy(x: X - 1.12 * r, y: Y - 1.12 * r)
+                vetroCerchio(v, 1.12 * r, denso: q.denso)
+            }
+        }
 
         // le icone del gruppo
         if e > 0.02 {

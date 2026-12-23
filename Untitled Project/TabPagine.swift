@@ -545,7 +545,7 @@ final class Pagine: ObservableObject {
         guard !nomi.isEmpty else { return }
         if su { chiudi(muto: true) }                          // (aumenta già il giro: qui non si tocca, se no la chiusura resterebbe a metà)
         let mio = giro
-        let nasce = AvvioOlo.importing, posate = Avvio.testaVoce.last ?? 15.276, operational = AvvioOlo.operational, spegni = AvvioOlo.spegni
+        let nasce = AvvioOlo.importing, posate = AvvioOlo.posate, operational = AvvioOlo.operational, spegni = AvvioOlo.spegni
         let gm = preparaMiniAvvio(nomi)                       // pronte molto prima di «Importing» (10,02 s)
         Task { @MainActor in
             try? await Task.sleep(for: .seconds(max(0, zero.timeIntervalSinceNow + nasce)))
