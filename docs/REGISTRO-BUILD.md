@@ -5170,4 +5170,4 @@ Il numero resta 16.0 (1): la build non è ancora stata caricata. Cervello, serve
   (la misura di Apple). Provata coi tagli dell'iPhone e dell'orologio, da 180 a 48 punti: niente del disegno viene tagliato. Le versioni «scura» e «colorata» le fa iOS da sé, come con quella di prima.
   Quella di prima (il cerchio pieno) è nel commit 4d4b787.
 - **Ricontrollo della sera:** una sezione messa da parte non riceveva più gli aggiornamenti di fine movimento (nato dalla correzione delle sezioni dietro): corretto prima di qualsiasi controllo.
-- **Controlli di GitHub:** dalle 19:25 sei giri mai partiti, GitHub senza Mac liberi (nessun errore del codice, 0 minuti, 0 $).
+- **Controlli di GitHub:** dalle 19:25 sei giri mai partiti, GitHub senza Mac liberi; **il settimo (73de07f, icona compresa) VERDE alle 21:17: 0 errori, 0 warning, prove del dialogo, della voce e del palco verdi** (15 minuti e mezzo, gratis). 0 $. Pronta per l'Archive.
