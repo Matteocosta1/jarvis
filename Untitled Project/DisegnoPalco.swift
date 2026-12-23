@@ -84,7 +84,7 @@ enum DisegnoPalco {
 
     // MARK: il vetro tondo di un'icona
 
-    /// Il vetro delle tab, tondo: fondo 50 %, luce .12 › .03 › .07, bagliore .16 dal bordo, filo .45; `on` lo accende.
+    /// Il vetro delle tab, tondo (MISTO): fondo 64 %, luce .12 › .03 › .07, bagliore .16 dal bordo, filo .45; `on` lo accende.
     static func vetro(_ gc: GraphicsContext, _ x: Double, _ y: Double, _ r: Double, _ al: Double, on: Double = 0, copre: Bool = false) {
         guard al > 0.004, r > 0.3 else { return }
         var g = gc
@@ -95,7 +95,7 @@ enum DisegnoPalco {
             via.fill(tondo(x, y, r + 1), with: .color(.black.opacity(lim(al * 1.6))))
         }
         g.opacity *= al
-        g.fill(forma, with: .color(Tinta.buio.opacity(0.5)))
+        g.fill(forma, with: .color(Tinta.buio.opacity(0.64)))
         let luce: [Gradient.Stop] = [
             Gradient.Stop(color: Tinta.c.opacity(0.12 + 0.1 * on), location: 0),
             Gradient.Stop(color: Tinta.c.opacity(0.03 + 0.1 * on), location: 0.4),
@@ -425,7 +425,7 @@ enum DisegnoPalco {
     static func vetroCerchio(_ gc: GraphicsContext, _ m: Double, denso: Bool) {
         let tutto = Path(CGRect(x: 0, y: 0, width: 2 * m, height: 2 * m)), c = CGPoint(x: m, y: m)
         gc.drawLayer { g in
-            g.fill(tutto, with: .color(Tinta.buio.opacity(denso ? 0.16 : 0.24)))
+            g.fill(tutto, with: .color(Tinta.buio.opacity(denso ? 0.19 : 0.39)))
             if !denso {
                 let luce: [Gradient.Stop] = [
                     Gradient.Stop(color: Tinta.c.opacity(0.09), location: 0), Gradient.Stop(color: Tinta.c.opacity(0.02), location: 0.4),

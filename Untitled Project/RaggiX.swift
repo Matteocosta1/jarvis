@@ -514,7 +514,7 @@ final class TelaRaggiX: UIView {
         super.init(frame: frame)
         isOpaque = false; backgroundColor = .clear; isUserInteractionEnabled = false
         anello.fillColor = nil
-        anello.strokeColor = UIColor(red: 0.31, green: 0.89, blue: 1, alpha: 0.75).cgColor
+        anello.strokeColor = UIColor(red: 0.282, green: 0.886, blue: 0.91, alpha: 0.75).cgColor
         anello.lineWidth = 1
         anello.isHidden = true
         layer.addSublayer(anello)
@@ -3832,7 +3832,7 @@ struct PannelloRaggiX: View {
                         if dati.scelte.accesi.contains(s) { dati.scelte.accesi.remove(s) } else { dati.scelte.accesi.insert(s) }
                     }
                 }
-                interruttore("Etichette", colore: 0x4fe3ff, acceso: dati.scelte.etichette) { dati.scelte.etichette.toggle() }
+                interruttore("Etichette", colore: 0x48e2e8, acceso: dati.scelte.etichette) { dati.scelte.etichette.toggle() }
             }
         }
     }

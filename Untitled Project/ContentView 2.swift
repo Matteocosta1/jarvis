@@ -450,6 +450,7 @@ struct ContentView: View {
                              davanti: pila.davanti,
                              tastiera: tastiera,
                              tendina: tendinaAperta || tendinaTrascina != 0,
+                             parla: !jarvis.parziale.isEmpty,
                              apri: { id in portaDavanti(id) },
                              chiudi: { id in chiudiDietro(id, davvero: true) })   // 15.0 (2): la carta buttata via chiude davvero
                     // 14.0 (36): con una sezione davanti la tab bassa resta e sta sopra di lei (sotto la 3V), come la 3V sta sopra le sezioni
@@ -462,7 +463,8 @@ struct ContentView: View {
                     .zIndex(25)
                 // 12.0 (16): i widget FILO («mostrami…», «fissalo»), in alto a destra sopra le sezioni
                 StratoFilo(daParte: mostraSistemi || tendinaAperta || tendinaTrascina != 0,   // 13.1: col menu SISTEMI e i PROTOCOLLI si fa da parte
-                           suSezione: pila.davanti != nil)                                 // 13.1: sopra una sezione, vetro con la trasparenza dinamica
+                           suSezione: pila.davanti != nil,                                 // 13.1: sopra una sezione, vetro con la trasparenza dinamica
+                           dock: dock)                                                     // MARK XVI: col rullo dei nomi scende di 35 punti
                     .zIndex(26)
                 // 14.0 (29): la pagina presa dalla tab bassa vola qui sopra, sopra le due tab (non prende mai il dito)
                 StratoTrascina()
@@ -2612,6 +2614,14 @@ struct AnelliHUD: View {
                 let base = caldo ? Color.orange : Color.ciano
                 func punto(_ r: Double, _ a: Double) -> CGPoint { CGPoint(x: c.x + r * cos(a), y: c.y + r * sin(a)) }
                 func cerchio(_ r: Double) -> Path { Path(ellipseIn: CGRect(x: c.x - r, y: c.y - r, width: r * 2, height: r * 2)) }
+                // MARK XVI · MISTO: sotto tutto il reattore il vetro scuro delle tab, tondo (fondo, luce dall'alto, bagliore dal bordo, filo)
+                let bordoVetro = cerchio(R * 0.99)
+                gc.fill(bordoVetro, with: .color(CaloreVetro.fondo(caldo ? 1 : 0).opacity(0.527)))
+                let luceVetro: [Gradient.Stop] = [Gradient.Stop(color: base.opacity(0.102), location: 0), Gradient.Stop(color: base.opacity(0.026), location: 0.4),
+                                                  Gradient.Stop(color: base.opacity(0.06), location: 1)]
+                gc.fill(bordoVetro, with: .linearGradient(Gradient(stops: luceVetro), startPoint: CGPoint(x: c.x, y: c.y - R), endPoint: CGPoint(x: c.x, y: c.y + R)))
+                gc.fill(bordoVetro, with: .radialGradient(Gradient(colors: [base.opacity(0), base.opacity(0.145)]), center: c, startRadius: R * 0.78, endRadius: R * 0.99))
+                gc.stroke(bordoVetro, with: .color(base.opacity(0.255)), lineWidth: 1)
                 // il bordo e le 120 tacche che scorrono piano
                 gc.stroke(cerchio(R * 0.99), with: .color(base.opacity(0.32)), lineWidth: 0.8)
                 var lunghe = Path(), medie = Path(), corte = Path()

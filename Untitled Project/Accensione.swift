@@ -11,8 +11,8 @@ import CoreGraphics
 enum Accensione {
     static let fine: Double = 560
     static let lato: Double = 104
-    static let ciano = Color(red: 79 / 255, green: 227 / 255, blue: 1)
-    static let chiaro = Color(red: 143 / 255, green: 240 / 255, blue: 1)
+    static let ciano = Color(red: 72 / 255, green: 226 / 255, blue: 232 / 255)
+    static let chiaro = Color(red: 138 / 255, green: 242 / 255, blue: 242 / 255)
     static let bianco = Color(red: 223 / 255, green: 250 / 255, blue: 1)
 
     /// Un pezzo dell'icona: dove si posa (x, y), da dove parte (x0, y0), la misura, quando parte e quanto dura, la sua luce.

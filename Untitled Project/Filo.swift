@@ -439,7 +439,8 @@ final class Filo: ObservableObject {
     /// carta in mano, il visore aperto o il Wiretap che registra: aspetta altri 10 secondi.
     private func nascondiDaSola() {
         guard siNasconde else { return }
-        if tocco || voce || scrive || Trascina.condiviso.attiva || visore != nil || WiretapAperto.inRegistrazione {
+        // MARK XVI: da parte (un cerchio aperto, la ruota in mano) il tempo non corre: riparte quando torna
+        if tocco || voce || scrive || TabDaParte.condivise.alta > 0.5 || Trascina.condiviso.attiva || visore != nil || WiretapAperto.inRegistrazione {
             programmaNascondi()
             return
         }

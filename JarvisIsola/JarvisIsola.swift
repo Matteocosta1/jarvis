@@ -19,7 +19,7 @@ struct IsolaJarvisBundle: WidgetBundle {
     }
 }
 
-private let ciano = Color(red: 79 / 255, green: 227 / 255, blue: 1)
+private let ciano = Color(red: 72 / 255, green: 226 / 255, blue: 232 / 255)
 private let rossoTasto = Color(red: 1, green: 138 / 255, blue: 138 / 255)
 private let rossoRec = Color(red: 1, green: 59 / 255, blue: 48 / 255)
 

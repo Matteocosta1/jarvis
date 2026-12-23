@@ -13,7 +13,7 @@ struct ControlloJarvis: ControlWidget {
             ControlWidgetButton(action: ParlaDalControllo()) {
                 Label("JARVIS", systemImage: "waveform.circle")
             }
-            .tint(Color(red: 79 / 255, green: 227 / 255, blue: 1))
+            .tint(Color(red: 72 / 255, green: 226 / 255, blue: 232 / 255))
         }
         .displayName("JARVIS")
         .description("Apre JARVIS già in ascolto.")
@@ -29,7 +29,7 @@ struct ControlloAscolto: ControlWidget {
             ControlWidgetButton(action: AscoltaDaBloccato()) {
                 Label("JARVIS", systemImage: "waveform")
             }
-            .tint(Color(red: 79 / 255, green: 227 / 255, blue: 1))
+            .tint(Color(red: 72 / 255, green: 226 / 255, blue: 232 / 255))
         }
         .displayName("JARVIS · Ascolto")
         .description("JARVIS ascolta anche col telefono bloccato.")

@@ -82,9 +82,9 @@ struct TendinaProtocolli: View {
     var suSezione = false
     let chiudi: () -> Void
     @ObservedObject private var protocolli = Protocolli.condiviso
-    private static let azzurro = Color(red: 79 / 255, green: 227 / 255, blue: 1)      // #4fe3ff
-    private static let ciano = Color(red: 143 / 255, green: 240 / 255, blue: 1)       // #8ff0ff
-    private static let chiaro = Color(red: 191 / 255, green: 246 / 255, blue: 1)      // #bff6ff
+    private static let azzurro = Color(red: 72 / 255, green: 226 / 255, blue: 232 / 255)      // #4fe3ff
+    private static let ciano = Color(red: 138 / 255, green: 242 / 255, blue: 242 / 255)       // #8ff0ff
+    private static let chiaro = Color(red: 192 / 255, green: 250 / 255, blue: 250 / 255)      // #bff6ff
     private static let luce = Color(red: 223 / 255, green: 250 / 255, blue: 1)        // #dffaff
 
     var body: some View {
@@ -238,7 +238,7 @@ private struct AngoliScheda: View {
             p.addArc(tangent1End: CGPoint(x: w + 0.25, y: h + 0.25), tangent2End: CGPoint(x: w - k, y: h + 0.25), radius: min(r, k))
             p.addLine(to: CGPoint(x: w - k, y: h + 0.25))
             var l = gc
-            l.addFilter(.shadow(color: Color(red: 79 / 255, green: 227 / 255, blue: 1).opacity(0.9), radius: 3))
+            l.addFilter(.shadow(color: Color(red: 72 / 255, green: 226 / 255, blue: 232 / 255).opacity(0.9), radius: 3))
             l.stroke(p, with: .color(Color(red: 223 / 255, green: 250 / 255, blue: 1).opacity(0.9)), style: StrokeStyle(lineWidth: 1.5, lineCap: .round))
         }
     }

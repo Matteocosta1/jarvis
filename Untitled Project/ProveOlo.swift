@@ -112,12 +112,12 @@ nonisolated enum SezioneOlo: String, CaseIterable {
 
 /// I colori e gli attrezzi del mockup: OLO_C (#8ff0ff), OLO_B (#f0fdff), OLO_S (#4fe3ff) con la loro trasparenza.
 enum OP {
-    static func c(_ a: Double) -> Color { Color(red: 143 / 255, green: 240 / 255, blue: 1).opacity(min(1, max(0, a))) }
+    static func c(_ a: Double) -> Color { Color(red: 138 / 255, green: 242 / 255, blue: 242 / 255).opacity(min(1, max(0, a))) }
     static func b(_ a: Double) -> Color { Color(red: 240 / 255, green: 253 / 255, blue: 1).opacity(min(1, max(0, a))) }
-    static func s(_ a: Double) -> Color { Color(red: 79 / 255, green: 227 / 255, blue: 1).opacity(min(1, max(0, a))) }
-    static let rgbC = Color(red: 143 / 255, green: 240 / 255, blue: 1)
+    static func s(_ a: Double) -> Color { Color(red: 72 / 255, green: 226 / 255, blue: 232 / 255).opacity(min(1, max(0, a))) }
+    static let rgbC = Color(red: 138 / 255, green: 242 / 255, blue: 242 / 255)
     static let rgbB = Color(red: 240 / 255, green: 253 / 255, blue: 1)
-    static let rgbS = Color(red: 79 / 255, green: 227 / 255, blue: 1)
+    static let rgbS = Color(red: 72 / 255, green: 226 / 255, blue: 232 / 255)
     static let due = 2 * Double.pi
 
     /// lisO del mockup (smoothstep).

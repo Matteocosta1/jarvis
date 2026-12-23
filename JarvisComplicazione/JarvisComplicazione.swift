@@ -23,15 +23,15 @@ struct ReattoreMini: View {
             let lato = min(g.size.width, g.size.height)
             ZStack {
                 Circle()
-                    .stroke(Color(red: 0.31, green: 0.89, blue: 1.0).opacity(0.45), lineWidth: lato * 0.05)
+                    .stroke(Color(red: 0.282, green: 0.886, blue: 0.91).opacity(0.45), lineWidth: lato * 0.05)
                 Circle()
                     .inset(by: lato * 0.13)
-                    .stroke(Color(red: 0.31, green: 0.89, blue: 1.0),
+                    .stroke(Color(red: 0.282, green: 0.886, blue: 0.91),
                             style: StrokeStyle(lineWidth: lato * 0.09, dash: [lato * 0.11, lato * 0.06]))
                     .widgetAccentable()
                 Circle()
                     .inset(by: lato * 0.31)
-                    .fill(RadialGradient(colors: [.white, Color(red: 0.31, green: 0.89, blue: 1.0)],
+                    .fill(RadialGradient(colors: [.white, Color(red: 0.282, green: 0.886, blue: 0.91)],
                                          center: .center, startRadius: 0, endRadius: lato * 0.2))
                     .widgetAccentable()
             }

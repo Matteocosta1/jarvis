@@ -336,6 +336,28 @@ final class FisicaCerchi {
         voltaDa = ora - 9
     }
 
+    /// Una sezione copre tutto e il tempo si ferma: ogni cosa va subito dove stava andando, i cerchi aperti chiusi.
+    func posa(_ ora: Double) {
+        for id in Array(dita.keys) { _ = dito(su: id, ora, annullato: true) }
+        presa = nil
+        for g in cerchi {
+            g.meta = 0
+            g.e = 0
+            g.ve = 0
+            g.ePrima = 0
+            g.giro = 0
+            g.molla = nil
+            g.scelta = -1
+            g.nomeDa = -1
+            for j in g.accensione.indices { g.accensione[j] = 0 }
+        }
+        if attiva { if metaVista == 0 { esci(ora) } else { vista = 1; metaVista = 1; velVista = 0 } }
+        if !attiva, avviata { for k in presenza.indices { presenza[k] = fuori ? 1 : 0 }; daPresenza = presenza }
+        ruotaInMano = 0
+        premeAlta = 0
+        premeBassa = 0
+    }
+
     /// Senza passaggio (l'app si chiude in sottofondo, la chat si ripulisce…).
     func subito(_ ora: Double) { dita = [:]; pinze = []; pizzico = false; if attiva { esci(ora) } }
 

@@ -1639,9 +1639,9 @@ struct LuceAggancio: View {
             let r = 40 * ap * (1 - 0.6 * pas), r2 = 30 * ap * (1 - 0.6 * pas)
             var p = Path()
             for i in 0..<6 { LuceAggancio.arco(&p, R, r, da: Double(i) * 1.0472 + t * 1.6, lungo: 0.7) }
-            gc.stroke(p, with: .color(LuceAggancio.colore(143, 240, 255, 0.7 * apA)), style: LuceAggancio.tratto(1.4))
+            gc.stroke(p, with: .color(LuceAggancio.colore(138,242,242, 0.7 * apA)), style: LuceAggancio.tratto(1.4))
             gc.stroke(Path(ellipseIn: CGRect(x: RX - r2, y: RY - r2, width: r2 * 2, height: r2 * 2)),
-                      with: .color(LuceAggancio.colore(79, 227, 255, 0.35 * apA)), style: LuceAggancio.tratto(1))
+                      with: .color(LuceAggancio.colore(72,226,232, 0.35 * apA)), style: LuceAggancio.tratto(1))
         }
 
         // 2) gli anelli giroscopici di ORIGINE, che nel passaggio diventano l'anello di luce inclinato di AGGANCIO II (si carica,
@@ -1653,7 +1653,7 @@ struct LuceAggancio: View {
         let rxE = 78 + (66 * kr - 78) * pas, ryE = 14 + (66 * 0.3 * kr - 14) * pas, incl = 0.14 + (-0.32 - 0.14) * pas
         let aB = (1 - pas) * 0.2 * ag + pas * 0.3 * carica, aA = (1 - pas) * ag + pas * carica
         if aA > 0.01 {
-            gc.stroke(LuceAggancio.ellisse(R, rxE, ryE, incl), with: .color(LuceAggancio.colore(79, 227, 255, aB)), style: LuceAggancio.tratto(1))
+            gc.stroke(LuceAggancio.ellisse(R, rxE, ryE, incl), with: .color(LuceAggancio.colore(72,226,232, aB)), style: LuceAggancio.tratto(1))
             for k in 0..<2 {
                 let a = fase1 + Double(k) * .pi, davanti = sin(a + 0.35) > 0
                 let al = ((1 - pas) * (davanti ? 0.85 : 0.3) + pas * 0.85) * aA
@@ -1665,12 +1665,12 @@ struct LuceAggancio: View {
         }
         let a2 = ag * (1 - pas)
         if a2 > 0.01 {
-            gc.stroke(LuceAggancio.ellisse(R, 68, 11, -0.1), with: .color(LuceAggancio.colore(79, 227, 255, 0.2 * a2)), style: LuceAggancio.tratto(1))
+            gc.stroke(LuceAggancio.ellisse(R, 68, 11, -0.1), with: .color(LuceAggancio.colore(72,226,232, 0.2 * a2)), style: LuceAggancio.tratto(1))
             for k in 0..<2 {
                 let a = fase2 + Double(k) * .pi, davanti = sin(a + 0.35) > 0
                 var p = Path()
                 LuceAggancio.arcoEllisse(&p, R, 68, 11, -0.1, da: a, lungo: 0.8)
-                gc.stroke(p, with: .color(LuceAggancio.colore(143, 240, 255, (davanti ? 0.85 : 0.3) * a2)), style: LuceAggancio.tratto(1.6))
+                gc.stroke(p, with: .color(LuceAggancio.colore(138,242,242, (davanti ? 0.85 : 0.3) * a2)), style: LuceAggancio.tratto(1.6))
             }
         }
         if pas > 0.01 { LuceAggancio.luce(&gc, .alone, R, 50 + 30 * carica, 0.5 * carica * pas) }
@@ -1685,7 +1685,7 @@ struct LuceAggancio: View {
             q.addLine(to: pr.punto(1, v1))
             q.addLine(to: pr.punto(0, v1))
             q.closeSubpath()
-            gc.fill(q, with: .color(LuceAggancio.colore(143, 240, 255, lw)))
+            gc.fill(q, with: .color(LuceAggancio.colore(138,242,242, lw)))
         }
 
         // 4) AGGANCIO II sulla pagina: la tendina di luce, i pixel che si staccano sotto il laser, il laser con i bagliori ai lati
@@ -1700,7 +1700,7 @@ struct LuceAggancio: View {
                 q.addLine(to: su)
                 q.addLine(to: so)
                 q.closeSubpath()
-                gc.fill(q, with: .linearGradient(Gradient(colors: [LuceAggancio.colore(79, 227, 255, 0.26 * al), LuceAggancio.colore(79, 227, 255, 0)]),
+                gc.fill(q, with: .linearGradient(Gradient(colors: [LuceAggancio.colore(72,226,232, 0.26 * al), LuceAggancio.colore(72,226,232, 0)]),
                                                  startPoint: CGPoint(x: (e.x + g.x) / 2, y: (e.y + g.y) / 2),
                                                  endPoint: CGPoint(x: (so.x + su.x) / 2, y: (so.y + su.y) / 2)))
             }
@@ -1717,14 +1717,14 @@ struct LuceAggancio: View {
                     if j < 2 { chiari.addRect(r) } else { scuri.addRect(r) }
                 }
             }
-            gc.fill(chiari, with: .color(LuceAggancio.colore(191, 246, 255, 0.8 * al)))
-            gc.fill(scuri, with: .color(LuceAggancio.colore(79, 227, 255, 0.45 * al)))
+            gc.fill(chiari, with: .color(LuceAggancio.colore(192,250,250, 0.8 * al)))
+            gc.fill(scuri, with: .color(LuceAggancio.colore(72,226,232, 0.45 * al)))
             let a = pr.punto(-0.04, sv), b = pr.punto(1.04, sv)
             var raggio = Path()
             raggio.move(to: a)
             raggio.addLine(to: b)
-            gc.stroke(raggio, with: .color(LuceAggancio.colore(79, 227, 255, 0.16 * al)), style: LuceAggancio.tratto(9))
-            gc.stroke(raggio, with: .color(LuceAggancio.colore(143, 240, 255, 0.4 * al)), style: LuceAggancio.tratto(3.2))
+            gc.stroke(raggio, with: .color(LuceAggancio.colore(72,226,232, 0.16 * al)), style: LuceAggancio.tratto(9))
+            gc.stroke(raggio, with: .color(LuceAggancio.colore(138,242,242, 0.4 * al)), style: LuceAggancio.tratto(3.2))
             gc.stroke(raggio, with: .color(LuceAggancio.colore(240, 253, 255, 0.95 * al)), style: LuceAggancio.tratto(1.3))
             LuceAggancio.luce(&gc, .punto, a, 10, al)
             LuceAggancio.luce(&gc, .punto, b, 10, al)
@@ -1753,10 +1753,10 @@ struct LuceAggancio: View {
             let r = p.s * 0.8, c = CGRect(x: Double(h.x) - r, y: Double(h.y) - r, width: r * 2, height: r * 2)
             if p.s > 1.25 { teste1.addEllipse(in: c) } else { teste2.addEllipse(in: c) }
         }
-        gc.stroke(scia1, with: .color(LuceAggancio.colore(79, 227, 255, 0.55)), style: LuceAggancio.tratto(1.3))
-        gc.stroke(scia2, with: .color(LuceAggancio.colore(79, 227, 255, 0.26)), style: LuceAggancio.tratto(0.95))
+        gc.stroke(scia1, with: .color(LuceAggancio.colore(72,226,232, 0.55)), style: LuceAggancio.tratto(1.3))
+        gc.stroke(scia2, with: .color(LuceAggancio.colore(72,226,232, 0.26)), style: LuceAggancio.tratto(0.95))
         gc.fill(teste1, with: .color(LuceAggancio.colore(240, 253, 255, 0.95)))
-        gc.fill(teste2, with: .color(LuceAggancio.colore(191, 246, 255, 0.72)))
+        gc.fill(teste2, with: .color(LuceAggancio.colore(192,250,250, 0.72)))
 
         // 6) AGGANCIO II: le staffe sugli angoli veri della pagina (compaiono nel passaggio); all'aggancio volano sul reattore e
         //    girando diventano un rombo
@@ -1786,7 +1786,7 @@ struct LuceAggancio: View {
                 var anello = Path()
                 let passo = 2 * Double.pi / Double(n)
                 for i in 0..<n { LuceAggancio.arco(&anello, R, r * stringe, da: giro * vel + Double(i) * passo, lungo: passo * 0.55) }
-                gc.stroke(anello, with: .color(LuceAggancio.colore(143, 240, 255, alM * a0 * 1.6)),
+                gc.stroke(anello, with: .color(LuceAggancio.colore(138,242,242, alM * a0 * 1.6)),
                           style: StrokeStyle(lineWidth: lw, lineCap: .butt, lineJoin: .round))
             }
         }
@@ -1797,7 +1797,7 @@ struct LuceAggancio: View {
                 tacche.move(to: CGPoint(x: RX + cos(a) * r1, y: RY + sin(a) * r1))
                 tacche.addLine(to: CGPoint(x: RX + cos(a) * r2, y: RY + sin(a) * r2))
             }
-            gc.stroke(tacche, with: .color(LuceAggancio.colore(191, 246, 255, alM * 0.8)), style: LuceAggancio.tratto(1.2))
+            gc.stroke(tacche, with: .color(LuceAggancio.colore(192,250,250, alM * 0.8)), style: LuceAggancio.tratto(1.2))
         }
 
         // 8) l'aggancio: il lampo sul colpo, l'onda, il primo battito; il secondo battito, sul secondo colpo, breve
@@ -1808,7 +1808,7 @@ struct LuceAggancio: View {
         if t > F && t < F + 0.3 {
             let v = (t - F) / 0.3, r = 36 + 120 * T.usc(v)
             gc.stroke(Path(ellipseIn: CGRect(x: RX - r, y: RY - r, width: r * 2, height: r * 2)),
-                      with: .color(LuceAggancio.colore(191, 246, 255, 0.7 * (1 - v))), style: LuceAggancio.tratto(2 * (1 - v) + 0.4))
+                      with: .color(LuceAggancio.colore(192,250,250, 0.7 * (1 - v))), style: LuceAggancio.tratto(2 * (1 - v) + 0.4))
         }
         for (tb, forza, dur) in T.battiti {
             let v = (t - tb) / dur
@@ -1816,7 +1816,7 @@ struct LuceAggancio: View {
             let e = 1 - pow(1 - v, 2.5), al = (1 - v) * forza * fineT, r = 28 + e * 96
             LuceAggancio.luce(&gc, .alone, R, 70 + e * 50, al)
             gc.stroke(Path(ellipseIn: CGRect(x: RX - r, y: RY - r, width: r * 2, height: r * 2)),
-                      with: .color(LuceAggancio.colore(143, 240, 255, al * 0.9)), style: LuceAggancio.tratto(2 * (1 - v) + 0.5))
+                      with: .color(LuceAggancio.colore(138,242,242, al * 0.9)), style: LuceAggancio.tratto(2 * (1 - v) + 0.5))
         }
     }
 
@@ -1876,7 +1876,7 @@ struct LuceAggancio: View {
             p.addLine(to: k)
             p.addLine(to: CGPoint(x: Double(k.x) + Double(n.x - k.x) / lq * db, y: Double(k.y) + Double(n.y - k.y) / lq * db))
         }
-        gc.stroke(p, with: .color(colore(143, 240, 255, min(1, al))), style: tratto(2))
+        gc.stroke(p, with: .color(colore(138,242,242, min(1, al))), style: tratto(2))
     }
 
     /// Le luci già pronte del mockup (punto, alone, lampo): un tondo sfumato di raggio `r`, con opacità `a`.
@@ -1886,12 +1886,12 @@ struct LuceAggancio: View {
         let stops: [Gradient.Stop]
         switch tipo {
         case .punto:
-            stops = [.init(color: colore(240, 253, 255, k), location: 0), .init(color: colore(191, 246, 255, 0.85 * k), location: 0.16),
-                     .init(color: colore(79, 227, 255, 0.25 * k), location: 0.42), .init(color: colore(79, 227, 255, 0), location: 1)]
+            stops = [.init(color: colore(240, 253, 255, k), location: 0), .init(color: colore(192,250,250, 0.85 * k), location: 0.16),
+                     .init(color: colore(72,226,232, 0.25 * k), location: 0.42), .init(color: colore(72,226,232, 0), location: 1)]
         case .alone:
-            stops = [.init(color: colore(223, 250, 255, 0.55 * k), location: 0), .init(color: colore(79, 227, 255, 0), location: 1)]
+            stops = [.init(color: colore(223, 250, 255, 0.55 * k), location: 0), .init(color: colore(72,226,232, 0), location: 1)]
         case .lampo:
-            stops = [.init(color: colore(240, 253, 255, k), location: 0), .init(color: colore(79, 227, 255, 0), location: 1)]
+            stops = [.init(color: colore(240, 253, 255, k), location: 0), .init(color: colore(72,226,232, 0), location: 1)]
         }
         gc.fill(Path(ellipseIn: CGRect(x: Double(c.x) - r, y: Double(c.y) - r, width: r * 2, height: r * 2)),
                 with: .radialGradient(Gradient(stops: stops), center: c, startRadius: 0, endRadius: r))
@@ -1910,7 +1910,7 @@ struct FondoOlo: View {
                 while x < size.width { griglia.addRect(CGRect(x: x, y: 0, width: 1, height: size.height)); x += 22 }
                 var y: CGFloat = 0
                 while y < size.height { griglia.addRect(CGRect(x: 0, y: y, width: size.width, height: 1)); y += 22 }
-                gc.fill(griglia, with: .color(Color(red: 79 / 255, green: 227 / 255, blue: 1).opacity(0.05)))
+                gc.fill(griglia, with: .color(Color(red: 72 / 255, green: 226 / 255, blue: 232 / 255).opacity(0.05)))
             }
         }
         .contentShape(Rectangle())
@@ -2195,7 +2195,7 @@ struct AloneOlo: ViewModifier {
     static let immagine: UIImage = {
         let lato = 2 * bordo + 4, forma = lato - 2 * fuori
         let vista = RoundedRectangle(cornerRadius: 28, style: .continuous)
-            .fill(Color(red: 79 / 255, green: 227 / 255, blue: 1))
+            .fill(Color(red: 72 / 255, green: 226 / 255, blue: 232 / 255))
             .frame(width: forma, height: forma)
             .blur(radius: 23)
             .frame(width: lato, height: lato)
@@ -2263,8 +2263,8 @@ struct StaffeOlo: View {
                 p.move(to: CGPoint(x: x, y: y + sy * l)); p.addLine(to: CGPoint(x: x, y: y)); p.addLine(to: CGPoint(x: x + sx * l, y: y))
             }
         }
-        .stroke(Color(red: 143 / 255, green: 240 / 255, blue: 1), style: StrokeStyle(lineWidth: 2, lineCap: .square))
-        .shadow(color: Color(red: 79 / 255, green: 227 / 255, blue: 1), radius: 3)
+        .stroke(Color(red: 138 / 255, green: 242 / 255, blue: 242 / 255), style: StrokeStyle(lineWidth: 2, lineCap: .square))
+        .shadow(color: Color(red: 72 / 255, green: 226 / 255, blue: 232 / 255), radius: 3)
         .opacity(alfa)
     }
 }

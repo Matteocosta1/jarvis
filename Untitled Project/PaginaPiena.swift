@@ -239,7 +239,7 @@ struct GrigliaSfumata: View {
             while x < size.width { g.move(to: CGPoint(x: x, y: 0)); g.addLine(to: CGPoint(x: x, y: size.height)); x += passo }
             var y: CGFloat = 0
             while y < size.height { g.move(to: CGPoint(x: 0, y: y)); g.addLine(to: CGPoint(x: size.width, y: y)); y += passo }
-            gc.stroke(g, with: .color(Color(red: 79 / 255, green: 227 / 255, blue: 1).opacity(0.03)), lineWidth: 1)
+            gc.stroke(g, with: .color(Color(red: 72 / 255, green: 226 / 255, blue: 232 / 255).opacity(0.03)), lineWidth: 1)
         }
         .mask(RadialGradient(stops: [.init(color: .black, location: 0.25), .init(color: .clear, location: 0.8)],
                              center: UnitPoint(x: 0.5, y: 0.3), startRadius: 0, endRadius: 630))
@@ -295,8 +295,7 @@ struct SfondoAncorato: View {
 /// 8 nov notte (il signore: «la perfetta corrispondenza del colore, uniforme alla perfezione… i quadrati precisi, allineati e composti
 /// bene»): lo sfondo del foglio disegnato come il .foglio.scheda del mockup approvato, misura per misura, a partire dal suo bordo alto:
 ///  · il fondo #050809 (--fondo);
-///  · la quadrettatura (.foglio::after): una riga di 1 punto ogni 22 dal bordo alto e dal bordo sinistro, ciano al 3%, orizzontali e
-///    verticali (dove si incrociano si sommano, come nel browser), sfumata da un cerchio al 50% / 30% del foglio: piena fino al 25% del
+///  · la quadrettatura (.foglio::after; MARK XVI: la griglia FINE), sfumata da un cerchio al 50% / 30% del foglio: piena fino al 25% del
 ///    raggio, sparita all'80% (il raggio arriva all'angolo più lontano, come «farthest-corner»);
 ///  · il chiarore in alto (.foglio.scheda::before): una fascia alta 380 con un'ellisse centrata in alto, ciano al 16% che sparisce al
 ///    70% (l'ellisse passa per l'angolo più lontano della fascia con le proporzioni metà larghezza × 380, come nel browser).
@@ -311,14 +310,23 @@ struct SfondoFoglio: View {
             gc.fill(Path(tutto), with: .color(Color(red: 5 / 255, green: 8 / 255, blue: 9 / 255)))
             // la quadrettatura, sfumata dal cerchio
             gc.drawLayer { strato in
-                var orizzontali = Path()
-                var y: CGFloat = 0
-                while y < size.height { orizzontali.addRect(CGRect(x: 0, y: y, width: size.width, height: 1)); y += 22 }
-                var verticali = Path()
-                var x: CGFloat = 0
-                while x < size.width { verticali.addRect(CGRect(x: x, y: 0, width: 1, height: size.height)); x += 22 }
-                strato.fill(orizzontali, with: .color(luce.opacity(0.03)))
-                strato.fill(verticali, with: .color(luce.opacity(0.03)))
+                // MARK XVI: la griglia FINE di JARVIS (quadri da 38 divisi in quattro), ferma e al 62 %
+                let quadro: CGFloat = 38, d = quadro / 4, x0 = (size.width / 2).truncatingRemainder(dividingBy: quadro) - quadro
+                var grandi = Path(), piccole = Path()
+                var i = 0
+                while CGFloat(i) * d < size.height {
+                    let y = CGFloat(i) * d
+                    if i % 4 == 0 { grandi.addRect(CGRect(x: 0, y: y, width: size.width, height: 0.67)) } else { piccole.addRect(CGRect(x: 0, y: y, width: size.width, height: 0.5)) }
+                    i += 1
+                }
+                i = 0
+                while x0 + CGFloat(i) * d < size.width {
+                    let x = x0 + CGFloat(i) * d
+                    if i % 4 == 0 { grandi.addRect(CGRect(x: x, y: 0, width: 0.67, height: size.height)) } else { piccole.addRect(CGRect(x: x, y: 0, width: 0.5, height: size.height)) }
+                    i += 1
+                }
+                strato.fill(piccole, with: .color(luce.opacity(0.02)))
+                strato.fill(grandi, with: .color(luce.opacity(0.053)))
                 let centro = CGPoint(x: size.width * 0.5, y: size.height * 0.3)
                 let dx = max(centro.x, size.width - centro.x), dy = max(centro.y, size.height - centro.y)
                 let raggio = (dx * dx + dy * dy).squareRoot()

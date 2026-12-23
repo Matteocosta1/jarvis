@@ -7,7 +7,7 @@ import CoreLocation
 // MARK: - Cornice e caricamento, versione da polso
 
 /// Il ciano di JARVIS, lo stesso dell'iPhone.
-enum TintaOrologio { static let ciano = Color(red: 0.31, green: 0.89, blue: 1.0) }
+enum TintaOrologio { static let ciano = Color(red: 0.282, green: 0.886, blue: 0.91) }
 
 /// 5 nov (il signore: «apertura delle sezioni da circa 1 s a 0,4-0,5 s, uguale ovunque»): i tempi di apertura di tutte le
 /// schede e schermate del polso, come sull'iPhone.
@@ -34,7 +34,7 @@ struct GrigliaPolso: View {
             while x < size.width { g.move(to: CGPoint(x: x, y: 0)); g.addLine(to: CGPoint(x: x, y: size.height)); x += passo }
             var y: CGFloat = 0
             while y < size.height { g.move(to: CGPoint(x: 0, y: y)); g.addLine(to: CGPoint(x: size.width, y: y)); y += passo }
-            gc.stroke(g, with: .color(Color(red: 79 / 255, green: 227 / 255, blue: 1).opacity(0.09)), lineWidth: 1)
+            gc.stroke(g, with: .color(Color(red: 72 / 255, green: 226 / 255, blue: 232 / 255).opacity(0.09)), lineWidth: 1)
         }
         .mask(RadialGradient(stops: [.init(color: .black, location: 0.25), .init(color: .clear, location: 0.8)],
                              center: UnitPoint(x: 0.5, y: 0.3), startRadius: 0, endRadius: 200))

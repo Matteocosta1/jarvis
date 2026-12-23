@@ -337,7 +337,7 @@ private struct BussolaTraccia: View {
         let giro = (direzione ?? 0) * Double.pi / 180
         let dir = ((rilevamento ?? 0) - (direzione ?? 0)) * Double.pi / 180
         func pt(_ x: Double, _ y: Double) -> CGPoint { CGPoint(x: CGFloat(x), y: CGFloat(y)) }
-        let ciano = Color(red: 0.31, green: 0.89, blue: 1.0)
+        let ciano = Color(red: 0.282, green: 0.886, blue: 0.91)
         gc.stroke(Path(ellipseIn: CGRect(x: cx - r, y: cy - r, width: r * 2, height: r * 2)), with: .color(ciano.opacity(0.35)), lineWidth: CGFloat(2 * s))
         var tacche = Path()
         for i in 0..<36 {
@@ -406,7 +406,7 @@ struct VistaAR: View {
     private func disegna(_ gc: GraphicsContext, _ size: CGSize, t: Double) {
         let W = Double(size.width), H = Double(size.height)
         let s = W / 720                                       // le misure del mockup sono su una tela larga 720
-        let ciano = Color(red: 0.31, green: 0.89, blue: 1.0)
+        let ciano = Color(red: 0.282, green: 0.886, blue: 0.91)
         let rotta = bussola.verso(lat: lat, lon: lon)
         // il luogo sullo schermo: a destra o a sinistra di quanto bisogna girarsi (oltre gli 80° resta sul bordo)
         let rel: Double = rotta.map { Rotta.relativa(rilevamento: $0.rilevamento, direzione: bussola.direzione ?? 0) } ?? 0

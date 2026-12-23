@@ -158,7 +158,7 @@ final class SchedaSi: ObservableObject {
 /// La scheda sul polso (mockup FUORI: fondo nero, la domanda in ciano, la riga bianca, Sì e No coi colori dell'isola VOCE).
 struct VistaSchedaSi: View {
     let scheda: SchedaSi.Scheda
-    private let ciano = Color(red: 0.31, green: 0.89, blue: 1.0)
+    private let ciano = Color(red: 0.282, green: 0.886, blue: 0.91)
     private let rosso = Color(red: 1, green: 138 / 255, blue: 138 / 255)
 
     var body: some View {

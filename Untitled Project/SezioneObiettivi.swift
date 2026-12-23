@@ -1150,7 +1150,7 @@ private struct MirinoObiettivo: View {
                     Button { Suoni.tocco(); tocca(v) } label: {
                         ZStack {
                             Circle().fill(si ? tinta : Color.clear)
-                                .overlay(Circle().stroke(si ? tinta : Color(red: 143 / 255, green: 240 / 255, blue: 1).opacity(0.45), lineWidth: 1.5))
+                                .overlay(Circle().stroke(si ? tinta : Color(red: 138 / 255, green: 242 / 255, blue: 242 / 255).opacity(0.45), lineWidth: 1.5))
                                 .frame(width: 11, height: 11)
                                 .scaleEffect(v.nuovaDaVedere ? 1.35 : 1)
                                 .shadow(color: si ? tinta : .clear, radius: 6)

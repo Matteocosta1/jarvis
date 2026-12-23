@@ -18,14 +18,9 @@ final class BattitoPalco: ObservableObject {
     func batti() { n &+= 1 }
 }
 
-/// Quanto le due tab si fanno da parte (0 al loro posto, 1 da parte): la alta sparisce, la bassa diventa piccola.
-final class TabDaParte: ObservableObject {
-    static let condivise = TabDaParte()
-    @Published fileprivate(set) var alta: Double = 0
-    @Published fileprivate(set) var bassa: Double = 0
-}
-
 final class PalcoIcone: NSObject {
+    /// Quello della schermata (uno solo): lo svegliano le tab quando si aprono o si spostano.
+    private(set) static weak var attuale: PalcoIcone?
     let ruota = RuotaCorona()
     private(set) var fisica = FisicaCerchi(gruppi: [], angoli: [])
     private(set) var gruppi: [GruppoAnello] = []
@@ -58,7 +53,21 @@ final class PalcoIcone: NSObject {
     var rett: CGRect = .zero
     var lato: CGFloat = 372
     /// Una sezione copre JARVIS del tutto: il tempo si ferma.
-    var coperto = false { didSet { if coperto { fermaOrologio() } else if coperto != oldValue { sveglia() } } }
+    var coperto = false {
+        didSet {
+            guard coperto != oldValue else { return }
+            if coperto {                                               // coperto, il tempo si ferma: niente resta a metà strada
+                fisica.posa(CACurrentMediaTime())
+                TabDaParte.condivise.metti(alta: 0, bassa: 0)
+                fermaOrologio()
+                anello.batti()
+                cerchi.batti()
+                intorno.batti()
+            } else {
+                sveglia(per: 0.8)
+            }
+        }
+    }
     /// Si scrive: i cerchi rientrano nel reattore che vola.
     var chat = false { didSet { if chat != oldValue { fisica.intorno.chat = chat; if chat { ruota.spegni() }; sveglia() } } }
     /// JARVIS ascolta, pensa o parla.
@@ -156,6 +165,13 @@ final class PalcoIcone: NSObject {
 
     // MARK: l'orologio
 
+    /// Qualcosa sta per muoversi (una tab che si apre: il suo posto arriva un attimo dopo): il tempo resta acceso per `quanto` secondi.
+    func sveglia(per quanto: Double) {
+        svegliaFino = max(svegliaFino, CACurrentMediaTime() + quanto)
+        sveglia()
+    }
+    private var svegliaFino: Double = 0
+
     /// Qualcosa si muove: il tempo riparte.
     func sveglia() {
         guard orologio == nil, !coperto, !angoli.isEmpty else { return }
@@ -179,6 +195,7 @@ final class PalcoIcone: NSObject {
         let f = fisica
         f.intorno.giroRuota = ruota.giro
         f.intorno.ruotaViva = ruota.vivo
+        guardaTab()
         let mosso = f.passo(dt, ora), ruotaMossa = passoRuota(dt)
         aggiornaTab()
         if mosso || ruotaMossa || stato.alLavoro >= 0 {
@@ -190,7 +207,7 @@ final class PalcoIcone: NSObject {
         eraAttiva = f.attiva
         // fermi, i cinque segni respirano: 60 fotogrammi bastano, i 120 tornano al primo movimento
         cambiaRitmo(mosso || ruotaMossa || dita > 0)
-        if !f.attiva, !ruotaMossa, !mosso, stato.alLavoro < 0, dita == 0, f.riposa(ora) { fermaOrologio() }
+        if !f.attiva, !ruotaMossa, !mosso, stato.alLavoro < 0, dita == 0, ora > svegliaFino, f.riposa(ora) { fermaOrologio() }
     }
     private var eraAttiva = false
 
@@ -229,20 +246,31 @@ final class PalcoIcone: NSObject {
 
     // MARK: le tab
 
-    /// Dove sono le due tab aperte (coordinate della finestra), scritto da loro; nil: chiuse.
-    var tabAlta: CGRect? { didSet { if tabAlta != oldValue { fisica.intorno.alta = riquadro(tabAlta); sveglia() } } }
-    var tabBassa: CGRect? { didSet { if tabBassa != oldValue { fisica.intorno.bassa = riquadro(tabBassa); sveglia() } } }
+    /// Dove sono le due tab aperte (coordinate della finestra), al loro posto e alla loro misura; nil: chiuse.
+    private(set) var tabAlta: CGRect?
+    private(set) var tabBassa: CGRect?
+
+    /// Le tab si guardano a ogni passo del tempo: una riga di conti, nessun avviso da mandare in giro.
+    private func guardaTab() {
+        let filo = Filo.condiviso, pagine = Pagine.condivisa
+        let a: CGRect? = libero && !filo.daParte && (!filo.visti.isEmpty || filo.vuota) && filo.rettScheda.height > 8 ? filo.rettScheda : nil
+        let b: CGRect? = libero && pagine.su && pagine.avvio == nil && pagine.chiusura == nil && pagine.rett.height > 8 ? pagine.rett : nil
+        // mentre si fa da parte il suo riquadro si sposta un poco: vale quello di quando era al suo posto
+        if a == nil || tabAlta == nil || fisica.premeAlta < 0.01 { tabAlta = a }
+        tabBassa = b
+        fisica.intorno.alta = riquadro(tabAlta)
+        fisica.intorno.bassa = riquadro(tabBassa)
+    }
 
     private func riquadro(_ r: CGRect?) -> FisicaCerchi.Riquadro? {
         guard let r, r.height > 8, rett.height > 0 else { return nil }
-        let a = punto(CGPoint(x: r.minX, y: r.minY)), b = punto(CGPoint(x: r.maxX, y: r.maxY))
+        let k = r.height > 100 ? 24.0 : 16.0                              // sopra il vetro ci sono 24 punti vuoti
+        let a = punto(CGPoint(x: r.minX, y: r.minY + k)), b = punto(CGPoint(x: r.maxX, y: r.maxY))
         return FisicaCerchi.Riquadro(x0: a.x, y0: a.y, x1: b.x, y1: b.y)
     }
 
     private func aggiornaTab() {
-        let t = TabDaParte.condivise, a = fisica.premeAlta, b = fisica.premeBassa
-        if t.alta != a { t.alta = a }
-        if t.bassa != b { t.bassa = b }
+        TabDaParte.condivise.metti(alta: fisica.premeAlta, bassa: fisica.premeBassa)
     }
 
     // MARK: i suoni e le vibrazioni
@@ -288,6 +316,12 @@ final class PalcoIcone: NSObject {
         guard fisica.avviata else { return }
         ruota.spegni()
         fisica.cambiaVista(CACurrentMediaTime())
+        sveglia()
+    }
+    /// Toccata la tab bassa ripiegata: chi arriva dopo vince, la ruota torna a posto e i cerchi aperti si chiudono.
+    func lasciaIlPosto() {
+        ruota.spegni()
+        if fisica.inMano { fisica.chiudiTutti(CACurrentMediaTime()); Suoni.cerchio(aperto: false) }
         sveglia()
     }
     /// Una sezione si apre: la ruota torna a posto, i cerchi aperti si richiudono (la vista resta dov'è).
@@ -401,11 +435,12 @@ final class PalcoIcone: NSObject {
         sveglia()
     }
 
-    /// Tutte le dita perse (una notifica di iOS, l'app che esce): si lascia tutto, senza aprire niente.
+    /// Tutte le dita perse (una notifica di iOS, l'app che esce, il pizzico della tab alta): si lascia tutto, senza aprire niente.
     func perse() {
         for id in Array(modo.keys) { su(id, .zero, annullato: true) }
         dita = 0
         tiene = false
+        premi(-1)
     }
 
     private func inCerchio(_ p: CGPoint) -> Int {
@@ -466,6 +501,7 @@ private final class DitaPalco: UIGestureRecognizer, UIGestureRecognizerDelegate 
         let p = tocco.location(in: nil)
         // sopra una tab aperta il dito è della tab
         if let r = palco.tabAlta, TabDaParte.condivise.alta < 0.5, r.contains(p) { return false }
+        if PizzicoAlta.condiviso.aspetta(p) { return false }                              // il secondo dito del pizzico della tab alta
         if let r = palco.tabBassa, r.contains(p), !(TabDaParte.condivise.bassa > 0.5 && palco.prendeCerchio(p)) { return false }
         return palco.dentro(p)
     }
@@ -528,6 +564,8 @@ extension PalcoIcone {
     func installa() {
         guard !installato, let w = FasciaAlta.finestra else { return }
         installato = true
+        PalcoIcone.attuale = self
+        PizzicoAlta.condiviso.installa()
         w.addGestureRecognizer(DitaPalco(self))
         guard ProcessInfo.processInfo.isiOSAppOnMac else { return }
         let t = TrackpadPalco(self), g = UIPinchGestureRecognizer(target: t, action: #selector(TrackpadPalco.pizzica(_:)))

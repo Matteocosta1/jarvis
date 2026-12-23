@@ -12,7 +12,7 @@ struct ReattoreOrologio: View {
     @State private var obiettivo: Double = 0
     @State private var inizioTransizione = Date.distantPast
 
-    nonisolated private static let azzurro = (r: 0.22, g: 0.88, b: 0.80)
+    nonisolated private static let azzurro = (r: 0.26, g: 0.885, b: 0.93)      // MARK XVI · MISTO, come sull'iPhone
     nonisolated private static let arancio = (r: 1.00, g: 0.47, b: 0.10)
 
     var body: some View {

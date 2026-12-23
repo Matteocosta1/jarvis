@@ -178,7 +178,7 @@ struct VistaOrologio: View {
     @State private var ruota = RuotaPolso()
     @AppStorage("vibrazioni") private var vibrazioni = true   // al posto dei suoni dell'iPhone: tocchi sul polso
 
-    private let ciano = Color(red: 0.31, green: 0.89, blue: 1.0)
+    private let ciano = Color(red: 0.282, green: 0.886, blue: 0.91)
 
     var body: some View {
         NavigationStack {
@@ -659,20 +659,10 @@ struct VistaOrologio: View {
         ZStack {
             RadialGradient(colors: [ReattoreOrologio.colore(caldo ? 1 : 0, 0.28, schiarisci: 0), .black],
                            center: UnitPoint(x: 0.5, y: 0.3), startRadius: 0, endRadius: 160)
-            // la griglia HUD dell'iPhone (SfondoHUD), in scala col polso: passo 14 invece di 28, scorre piano
-            TimelineView(.animation(minimumInterval: nil)) { ctx in               // 4 nov: al massimo dell'orologio, 60 Hz (prima 20)
-                let t = ctx.date.timeIntervalSinceReferenceDate
-                Canvas { gc, size in
-                    let passo: CGFloat = 14
-                    var g = Path()
-                    var x: CGFloat = 0
-                    while x < size.width { g.move(to: CGPoint(x: x, y: 0)); g.addLine(to: CGPoint(x: x, y: size.height)); x += passo }
-                    var y: CGFloat = CGFloat(t * 3).truncatingRemainder(dividingBy: passo)
-                    while y < size.height { g.move(to: CGPoint(x: 0, y: y)); g.addLine(to: CGPoint(x: size.width, y: y)); y += passo }
-                    gc.stroke(g, with: .color(ReattoreOrologio.colore(caldo ? 1 : 0, 0.07, schiarisci: 0)), lineWidth: 0.5)
-                }
+            // MARK XVI: la griglia FINE dell'iPhone in scala col polso (quadri da 23,56 divisi in quattro). Disegnata una volta, si sposta
+            // soltanto (prima si ridisegnava 60 volte al secondo: meno batteria)
+            GrigliaPolso(caldo: caldo)
                 .mask(RadialGradient(colors: [.black, .clear], center: UnitPoint(x: 0.5, y: 0.35), startRadius: 20, endRadius: 150))
-            }
         }
         .ignoresSafeArea()
         .animation(.easeInOut(duration: 0.8), value: caldo)
@@ -913,7 +903,7 @@ struct VistaCronologia: View {
                 VStack(alignment: .leading, spacing: 2) {
                     Text(m["role"] == "user" ? "Lei" : "JARVIS")
                         .font(.caption2)
-                        .foregroundStyle(m["role"] == "user" ? Color.secondary : Color(red: 0.31, green: 0.89, blue: 1.0))
+                        .foregroundStyle(m["role"] == "user" ? Color.secondary : Color(red: 0.282, green: 0.886, blue: 0.91))
                     Text(m["content"] ?? "")
                         .font(.footnote)
                 }
@@ -941,7 +931,7 @@ struct VistaVitalsOrologio: View {
     @State private var giorni = 7
     @State private var confermaTutto = false
     @State private var storia: [Date: SaluteStorica.Valori] = [:]      // 9 nov: per la prontezza dell'ologramma
-    private let ciano = Color(red: 0.31, green: 0.89, blue: 1.0)
+    private let ciano = Color(red: 0.282, green: 0.886, blue: 0.91)
 
     var body: some View {
         List {
@@ -1134,7 +1124,7 @@ struct VistaRicordiOrologio: View {
     @Environment(\.dismiss) private var chiudi
     @State private var dati: [String: Any]?
     @State private var errore = false
-    private let ciano = Color(red: 0.31, green: 0.89, blue: 1.0)
+    private let ciano = Color(red: 0.282, green: 0.886, blue: 0.91)
 
     var body: some View {
         List {
@@ -1583,6 +1573,51 @@ private struct DoppioTocco: ViewModifier {
             content.handGestureShortcut(.primaryAction)
         } else {
             content
+        }
+    }
+}
+
+/// La griglia FINE sul polso: scende piano, 3,7 punti al secondo.
+private struct GrigliaPolso: View {
+    let caldo: Bool
+    @State private var giu = false
+    private static let quadro: CGFloat = 23.56
+
+    var body: some View {
+        GeometryReader { g in
+            ZStack {
+                trama(0).opacity(caldo ? 0 : 1)
+                trama(1).opacity(caldo ? 1 : 0)
+            }
+            .frame(width: g.size.width, height: g.size.height + Self.quadro)
+            .offset(y: giu ? 0 : -Self.quadro)
+            .animation(giu ? .linear(duration: Double(Self.quadro) / 3.72).repeatForever(autoreverses: false) : nil, value: giu)
+        }
+        .clipped()
+        .allowsHitTesting(false)
+        .accessibilityHidden(true)
+        .onAppear { giu = true }
+        .onDisappear { giu = false }
+    }
+
+    private func trama(_ calore: Double) -> some View {
+        Canvas { gc, size in
+            let d = Self.quadro / 4, x0 = (size.width / 2).truncatingRemainder(dividingBy: Self.quadro) - Self.quadro
+            var grandi = Path(), piccole = Path()
+            var i = 0
+            while x0 + CGFloat(i) * d < size.width {
+                let x = x0 + CGFloat(i) * d
+                if i % 4 == 0 { grandi.addRect(CGRect(x: x, y: 0, width: 1, height: size.height)) } else { piccole.addRect(CGRect(x: x, y: 0, width: 0.5, height: size.height)) }
+                i += 1
+            }
+            i = 0
+            while CGFloat(i) * d < size.height {
+                let y = CGFloat(i) * d
+                if i % 4 == 0 { grandi.addRect(CGRect(x: 0, y: y, width: size.width, height: 1)) } else { piccole.addRect(CGRect(x: 0, y: y, width: size.width, height: 0.5)) }
+                i += 1
+            }
+            gc.fill(piccole, with: .color(ReattoreOrologio.colore(calore, 0.042, schiarisci: 0)))
+            gc.fill(grandi, with: .color(ReattoreOrologio.colore(calore, 0.11, schiarisci: 0)))
         }
     }
 }

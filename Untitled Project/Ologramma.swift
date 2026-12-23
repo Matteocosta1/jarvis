@@ -19,7 +19,7 @@ import simd
 
 nonisolated enum TintaOlo {
     /// 79,227,255: il celeste di JARVIS.
-    static let ciano = Color(red: 79 / 255, green: 227 / 255, blue: 1)
+    static let ciano = Color(red: 72 / 255, green: 226 / 255, blue: 232 / 255)
     /// 170,244,255: il secondo tono, un celeste più chiaro (mani, gomiti, gesti, le persone negli Occhi).
     static let ambra = Color(red: 170 / 255, green: 244 / 255, blue: 1)
     /// 190,248,255: il bordo che brilla.

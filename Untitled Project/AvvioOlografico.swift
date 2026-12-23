@@ -114,7 +114,7 @@ struct AvvioOlografico: View {
 
     // 20 nov, 06:06 (il signore: «deve essere quel ciano chiaro che non è bianco»): tutto nel ciano chiaro degli ologrammi di JARVIS
     // (#8FF0FF, lo stesso dell'ologramma della ruota), con gli aloni nel ciano pieno; prima era quasi bianco (#B4F7FF)
-    private static let chiaro = Color(red: 143 / 255, green: 240 / 255, blue: 1)     // #8ff0ff
+    private static let chiaro = Color(red: 138 / 255, green: 242 / 255, blue: 242 / 255)     // #8ff0ff
     private static let buio = Color(red: 2 / 255, green: 9 / 255, blue: 12 / 255)
     /// Il riquadro dell'anello (raggio 58 + le tacche), come `S` del mockup.
     private static let latoAnello: CGFloat = AvvioOlo.raggio * 2 + 8
@@ -269,7 +269,7 @@ private struct Anello: View {
             if percento > 0 {
                 var arco = Path()
                 arco.addArc(center: centro, radius: r, startAngle: .degrees(-90), endAngle: .degrees(-90 + 360 * min(100, percento) / 100), clockwise: false)
-                c.stroke(arco, with: .color(Color(red: 143 / 255, green: 240 / 255, blue: 1)), lineWidth: 2.2)
+                c.stroke(arco, with: .color(Color(red: 138 / 255, green: 242 / 255, blue: 242 / 255)), lineWidth: 2.2)
             }
         }
     }

@@ -1092,7 +1092,7 @@ final class RegiaStudio: NSObject, WKURLSchemeHandler, WKScriptMessageHandler, W
           // (stessi tasti, senza i tick), e l'app sa cosa c'è (messaggio «socStato»: scheda, formato, quando, didascalia, foto).
           // La didascalia cambiata da JARVIS si accende un attimo, come nel mockup 12.0 (16).
           var stSoc = document.createElement('style');
-          stSoc.textContent = '#scDida.q16-cambia{animation:q16cambia 1.1s ease-out}@keyframes q16cambia{0%{border-color:#fff;box-shadow:0 0 0 1px rgba(255,255,255,.85),0 0 24px rgba(79,227,255,.75)}100%{box-shadow:0 0 0 0 rgba(79,227,255,0)}}';
+          stSoc.textContent = '#scDida.q16-cambia{animation:q16cambia 1.1s ease-out}@keyframes q16cambia{0%{border-color:#fff;box-shadow:0 0 0 1px rgba(255,255,255,.85),0 0 24px rgba(72,226,232,.75)}100%{box-shadow:0 0 0 0 rgba(72,226,232,0)}}';
           document.head.appendChild(stSoc);
           var socMuto = false;
           if (typeof window.suona === 'function') { var s1 = window.suona; window.suona = function(id){ if (socMuto && id === 'aTick') return; return s1.apply(this, arguments); }; }

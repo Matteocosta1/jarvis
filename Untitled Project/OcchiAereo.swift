@@ -762,7 +762,7 @@ final class RegiaAereo3D: NSObject, WKURLSchemeHandler {
         const box = document.body, w = innerWidth || 142, h = innerHeight || 92;
         const ren = new T.WebGLRenderer({ antialias: true, alpha: true }); ren.setPixelRatio(Math.min(devicePixelRatio || 1, 2)); ren.setSize(w, h, false); box.appendChild(ren.domElement);
         const scena = new T.Scene(), cam = new T.PerspectiveCamera(30, w / h, 1, 500); cam.position.set(0, 26, 78); cam.lookAt(0, -1, 0);
-        const add = T.AdditiveBlending, facce = new T.MeshBasicMaterial({ color: 0x4fe3ff, transparent: true, opacity: .13, depthWrite: false, side: T.DoubleSide, blending: add });
+        const add = T.AdditiveBlending, facce = new T.MeshBasicMaterial({ color: 0x48e2e8, transparent: true, opacity: .13, depthWrite: false, side: T.DoubleSide, blending: add });
         const linee = new T.LineBasicMaterial({ color: 0xaaf4ff, transparent: true, opacity: .9, blending: add });
         const aereo = new T.Group(); scena.add(aereo);
         const pezzo = (g) => { aereo.add(new T.Mesh(g, facce)); aereo.add(new T.LineSegments(new T.EdgesGeometry(g, 18), linee)); };

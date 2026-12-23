@@ -243,7 +243,7 @@ final class RegistaAR: NSObject, ARSessionDelegate {
     private let materialeMaglia: SCNMaterial = {
         let m = SCNMaterial()
         m.lightingModel = .constant
-        m.diffuse.contents = UIColor(red: 0.31, green: 0.89, blue: 1, alpha: 1)
+        m.diffuse.contents = UIColor(red: 0.282, green: 0.886, blue: 0.91, alpha: 1)
         m.fillMode = .lines
         m.transparency = 0.45
         m.blendMode = .add
@@ -493,7 +493,7 @@ final class RegistaAR: NSObject, ARSessionDelegate {
             g.materials = [m]
             let n = SCNNode(geometry: g); n.renderingOrder = 50; ruota.addChildNode(n)
         }
-        let ciano = UIColor(red: 0.31, green: 0.89, blue: 1, alpha: 1), ambra = UIColor(red: 1, green: 0.71, blue: 0.35, alpha: 1)
+        let ciano = UIColor(red: 0.282, green: 0.886, blue: 0.91, alpha: 1), ambra = UIColor(red: 1, green: 0.71, blue: 0.35, alpha: 1)
         let A = SIMD3<Float>(-w / 2, 0, -h / 2), B = SIMD3<Float>(w / 2, 0, -h / 2), C = SIMD3<Float>(w / 2, 0, h / 2), D = SIMD3<Float>(-w / 2, 0, h / 2)
         linea([A, B, B, C, C, D, D, A], ciano, 0.5)
         if xVerticale { linea([SIMD3(0, 0.005, -h / 2), SIMD3(0, 0.005, h / 2)], ambra, 1) }     // la larghezza: il lato orizzontale
@@ -596,7 +596,7 @@ final class RegistaAR: NSObject, ARSessionDelegate {
         disegni.childNodes.forEach { $0.removeFromParentNode() }
         let ossa: [(String, String)] = [("testa", "collo"), ("collo", "spSx"), ("collo", "spDx"), ("spSx", "goSx"), ("spDx", "goDx"), ("goSx", "maSx"), ("goDx", "maDx"),
                                         ("collo", "bac"), ("bac", "anSx"), ("bac", "anDx"), ("anSx", "giSx"), ("anDx", "giDx"), ("giSx", "piSx"), ("giDx", "piDx")]
-        let mo = SCNMaterial(); mo.lightingModel = .constant; mo.diffuse.contents = UIColor(red: 0.31, green: 0.89, blue: 1, alpha: 1); mo.readsFromDepthBuffer = false
+        let mo = SCNMaterial(); mo.lightingModel = .constant; mo.diffuse.contents = UIColor(red: 0.282, green: 0.886, blue: 0.91, alpha: 1); mo.readsFromDepthBuffer = false
         let mg = SCNMaterial(); mg.lightingModel = .constant; mg.diffuse.contents = UIColor(red: 0.9, green: 0.96, blue: 0.97, alpha: 1); mg.readsFromDepthBuffer = false
         for (a, b) in ossa {
             guard let A = J[a], let B = J[b] else { continue }

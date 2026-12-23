@@ -470,16 +470,9 @@ enum ZoomTab {
     /// La misura grande della tab alta che resta tutta nello schermo (212 punti di tab, 10 di margine per lato).
     static var massimoAlta: CGFloat {
         let w = FasciaAlta.finestra?.bounds.width ?? 390
-        var m = min(grande, max(1, (w - 20) / 212))
-        // 5 dic (il signore, 06:23: «i conflitti coi comandi touch di entrambe»): con la tab bassa aperta la alta cresce fino a
-        // toccarla e non oltre, così le due tab non si coprono mai (sotto quella alta la bassa non si potrebbe toccare)
-        let f = Filo.condiviso.rettScheda, p = Pagine.condivisa
-        let alta = f.height / max(1, Filo.condiviso.scalaVista)          // l'altezza di nascita (rettScheda è già ingrandita)
-        if p.su, alta > 0 {
-            let q = p.posto()
-            if q.height > 0, q.minY > f.minY { m = min(m, max(1, (q.minY - 8 - f.minY) / alta)) }
-        }
-        return m
+        // 5 dic (il signore, 06:23: «i conflitti coi comandi touch di entrambe»): le due tab non si coprono mai. MARK XVI: con la bassa
+        // aperta non si ferma più la misura, si accorcia la lista della alta (SchedaFilo.listaMassima)
+        return min(grande, max(1, (w - 20) / 212))
     }
 
     /// La misura sotto le dita: mai oltre i limiti.

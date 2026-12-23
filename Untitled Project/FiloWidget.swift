@@ -14,7 +14,7 @@ import UIKit
 /// 13.7 (il signore, 21 nov 20:05: «tutto deve essere in gradazione di ciano»): niente più bianco nelle tab; il più chiaro è il
 /// ciano chiaro #bff6ff, poi #8ff0ff (Olo.ciano) e #4fe3ff (Olo.azzurro). La stessa luce nella tab bassa (PAGINE).
 enum TintaTab {
-    static let chiaro = Color(red: 191 / 255, green: 246 / 255, blue: 1)
+    static let chiaro = Color(red: 192 / 255, green: 250 / 255, blue: 250 / 255)
     /// La trasparenza dinamica delle due tab (22 nov 01:04): aperta 60 %, piccola 55 %.
     // 13.8 (4) (il signore, 22 nov 12:22, video: «la trasparenza olografica deve essere ben visibile come nello swipe», cioè come le
     // pagine che vanno dietro): il fondo delle tab è quello delle pagine olografiche (VetroOlo a riposo: 50 %), da piccola 45 %
@@ -56,7 +56,7 @@ struct StileOlo {
     /// SCURO: vetro denso con la luce ciano (il signore, 04:38: «il ciano ci deve essere»).
     static let scuro = StileOlo(fondo: 0.72, fondoPiccola: 0.62, fondoDavanti: 0.84, pila: 0.14,
                                 luceAlto: 0.12, luceMezzo: 0.03, luceBasso: 0.07,
-                                bordo: Color(red: 79 / 255, green: 227 / 255, blue: 1).opacity(0.45),
+                                bordo: Color(red: 72 / 255, green: 226 / 255, blue: 232 / 255).opacity(0.45),
                                 alone: 0.16, aloneRaggio: 18, fuori: 0, fuoriRaggio: 0)
     /// CHIARO: ologramma ciano molto trasparente e luminoso, bordo acceso e alone attorno.
     static let chiaro = StileOlo(fondo: 0.28, fondoPiccola: 0.24, fondoDavanti: 0.42, pila: -0.2,
@@ -68,7 +68,7 @@ struct StileOlo {
 
     /// La luce ciano dall'alto (forza 0…1: le pagine della PILA la fanno crescere col dito).
     func luce(_ forza: Double = 1) -> LinearGradient {
-        let ciano = Color(red: 79 / 255, green: 227 / 255, blue: 1)
+        let ciano = Color(red: 72 / 255, green: 226 / 255, blue: 232 / 255)
         return LinearGradient(stops: [.init(color: ciano.opacity(luceAlto * forza), location: 0),
                                       .init(color: ciano.opacity(luceMezzo * forza), location: 0.4),
                                       .init(color: ciano.opacity(luceBasso * forza), location: 1)],
@@ -87,6 +87,8 @@ struct StratoFilo: View {
     var daParte = false
     /// 13.1: una sezione è davanti: sopra di lei FILO è vetro olografico con la trasparenza dinamica della PILA.
     var suSezione = false
+    /// MARK XVI: il rullo dei nomi (le icone in alto ingrandite): la tab scende e gli fa posto.
+    let dock: LenteDock
 
     var body: some View {
         let visti = filo.visti
@@ -97,6 +99,7 @@ struct StratoFilo: View {
                 let mostra = !visti.isEmpty || filo.vuota
                 // nascosta tiene le schede che tornano col richiamo (le stesse, nascoste): mostrata non si ricostruisce niente
                 SchedaFilo(argomenti: mostra ? visti : filo.argomenti, vetro: suSezione, fermo: daParte || !mostra, nascosta: !mostra)
+                    .modifier(AltaDaParte(dock: dock, suSezione: suSezione))      // MARK XVI: PERCEPTION aperto o la ruota in mano, e il rullo
                     .padding(.top, alto)
                     .padding(.trailing, 10)
                     .allowsHitTesting(mostra)
@@ -125,7 +128,16 @@ struct StratoFilo: View {
         .animation(.timingCurve(0.2, 0.8, 0.2, 1, duration: 0.3), value: visti.isEmpty)
         .animation(.timingCurve(0.2, 0.8, 0.2, 1, duration: 0.3), value: filo.vuota)
         .onChange(of: daParte, initial: true) { _, v in filo.daParte = v }
-        .onChange(of: !visti.isEmpty || filo.vuota, initial: true) { _, m in if m { pronta = true } }   // 15.0 (5): poi resta pronta
+        .onChange(of: !visti.isEmpty || filo.vuota, initial: true) { _, m in
+            if m { pronta = true }                                       // 15.0 (5): poi resta pronta
+            PizzicoAlta.condiviso.installa()
+        }
+        // MARK XVI: il pizzico e il palco sanno se la tab c'è
+        .onChange(of: (!visti.isEmpty || filo.vuota) && !daParte, initial: true) { _, c in
+            PizzicoAlta.condiviso.attiva = c
+            PalcoIcone.attuale?.sveglia(per: 0.8)
+        }
+        .onChange(of: suSezione) { PalcoIcone.attuale?.sveglia(per: 0.8) }
         // 5 dic: il visore delle foto e dei video della tab (un tocco, «aprila», «la seconda»): qui, così resta aperto anche se la
         // tab intanto sparisce
         .fullScreenCover(item: $filo.visore) { v in
@@ -283,10 +295,19 @@ private struct SchedaFilo: View {
     @State private var limiteZoom = 0
     /// 07:42: questo pizzico è cominciato su una tab che non si ingrandisce (piccola o vuota): fino a dita alzate non fa niente.
     @State private var pizzicoNo = false
-    @GestureState private var pizzica = false
+    /// MARK XVI: le dita del pizzico le sente la finestra (anche un dito dentro e uno fuori, entro 56 punti).
+    @ObservedObject private var pizzico = PizzicoAlta.condiviso
+    /// MARK XVI: dove comincia la tab bassa: ingrandita, la lista di questa si ferma 8 punti sopra.
+    @ObservedObject private var bassa = PostoBassa.condiviso
+    @ObservedObject private var calore = CaloreVetro.condiviso
     @State private var lampoZoom: Double = 0
+    /// MARK XVI: niente si muove nella cornice: smette di ridisegnarsi 120 volte al secondo.
+    @State private var quieta = false
+    private struct Momento: Equatable { let nata: Date, fondo: Double, bersaglio: Int, caldo: Bool, vetro: Bool, nascosta: Bool }
 
     static let larghezza: CGFloat = 212
+    /// Quello che non è la lista: lo spazio in alto, i tasti, i margini.
+    private static let senzaLista: CGFloat = 59
     /// 15.0 (8): quanto scivola a destra per uscire tutta dallo schermo (dentro lo zoom: ingrandita va più in là da sé).
     static let fuori: CGFloat = larghezza + TempiTab.oltre
     static let altezzaMassima: CGFloat = 200
@@ -298,6 +319,13 @@ private struct SchedaFilo: View {
     private var zoomPossibile: Bool { filo.fuoco && !argomenti.isEmpty }
     /// La misura che si vede adesso: quella sotto le dita, o quella lasciata (piccola o vuota: la sua).
     private var scalaViva: CGFloat { zoomPossibile ? (viva ?? filo.scala) : 1 }
+
+    /// MARK XVI (22 dic: si ingrandisce anche con la tab bassa aperta): ingrandita, la lista si ferma 8 punti sopra la bassa e scorre.
+    private var listaMassima: CGFloat {
+        guard scalaViva > 1.001, filo.fuoco, let giu = bassa.cima else { return .infinity }
+        let libero = (giu - 8 - (filo.sottoIcone + 6)) / scalaViva - Self.senzaLista
+        return max(60, libero)
+    }
 
     /// Quanto è pieno il fondo scuro. 13.7 (il signore, 22 nov 01:04: «la trasparenza dinamica: piccola 55 %, aperta 60 %»): uguale
     /// sulla schermata di JARVIS e sopra una sezione, con il vetro sfocato dietro (prima 0,93 su JARVIS; 0,88 / 0,5 sopra una sezione).
@@ -312,7 +340,7 @@ private struct SchedaFilo: View {
     var body: some View {
         let conFoto = argomenti.contains { $0.righe.contains { !$0.media.isEmpty } }
         let massima = conFoto && filo.fuoco ? Self.altezzaConFoto : Self.altezzaMassima
-        let altezza = min(massima, max(30, contenuto))
+        let altezza = min(massima, max(30, contenuto), listaMassima)
         VStack(alignment: .leading, spacing: 0) {
             // 14 nov (il signore: «in alto FILO, ma che c'entra? mostri solo l'headline con scritto meteo»): niente testata FILO,
             // si vedono solo gli argomenti (METEO, AGENDA…) col loro nome
@@ -390,7 +418,7 @@ private struct SchedaFilo: View {
             ZStack {
                 // 13.8 (4) (il signore, 12:45): niente sfocatura di Apple; il fondo scuro (dentro la cornice) fa la trasparenza dinamica:
                 // sopra una sezione, a fuoco, 88 %; altrimenti 50 % (piccola 45 %)
-                TimelineView(.animation(minimumInterval: nil, paused: fermo)) { tl in
+                TimelineView(.animation(minimumInterval: nil, paused: fermo || quieta)) { tl in
                     let t = tl.date.timeIntervalSince(nata)
                     let p = min(1, max(0, tl.date.timeIntervalSince(scuro.t0) / 0.35))
                     let fondo = scuro.da + (scuro.a - scuro.da) * Olo.liscia(p)
@@ -415,6 +443,11 @@ private struct SchedaFilo: View {
             .allowsHitTesting(false)
         }
         .onGeometryChange(for: CGRect.self) { $0.frame(in: .global) } action: { filo.rettScheda = $0 }
+        .task(id: Momento(nata: nata, fondo: fondoVoluto, bersaglio: filo.bersaglio, caldo: calore.caldo, vetro: vetro, nascosta: nascosta)) {
+            quieta = false
+            try? await Task.sleep(for: .milliseconds(1100))
+            if !Task.isCancelled { quieta = true }
+        }
         .onChange(of: filo.bersaglio, initial: true) { _, n in
             let ora = Date()
             luceBersaglio = n == 3 ? (da: 1.6, a: 0, t0: ora, dura: 0.5)
@@ -481,13 +514,8 @@ private struct SchedaFilo: View {
         .contentShape(Rectangle())
         .brightness(lampoZoom)
         .scaleEffect(scalaViva, anchor: .topTrailing)
-        .simultaneousGesture(
-            MagnifyGesture(minimumScaleDelta: 0.01)
-                .updating($pizzica) { _, stato, _ in stato = true }
-                .onChanged { v in seguiZoom(v.magnification) }
-                .onEnded { _ in posaZoom() }
-        )
-        .onChange(of: pizzica) { _, si in
+        .onChange(of: pizzico.mag) { _, m in if let m { seguiZoom(m) } }
+        .onChange(of: pizzico.mag != nil) { _, si in
             ZoomTab.pizzico(si)                                           // intanto i tocchi non aprono niente
             if si {
                 // piccola o vuota: il pizzico non la sveglia e non la ingrandisce (07:42)
@@ -497,7 +525,7 @@ private struct SchedaFilo: View {
             } else {
                 Filo.condiviso.toccato(false, da: "pizzico")
                 pizzicoNo = false
-                if viva != nil { posaZoom() }                             // interrotto: resta dov'è
+                if viva != nil { posaZoom() }                             // lasciata (o interrotta): resta dov'è
             }
         }
         .modifier(NascitaFilo(fase: fase))
@@ -915,9 +943,8 @@ private struct Sfuma: View {
     }
 }
 
-/// La cornice olografica di FILO (corniceFilo del mockup): il punto di luce in alto a destra che pulsa, il filo che scende e
-/// corre sotto la testata, il fondo scuro, gli angoli, la riga di scansione che scende lenta.
-/// 13.7: `specchio` è la tab bassa (PAGINE): il punto di luce in alto a SINISTRA e il filo che corre verso destra, il resto uguale.
+/// La cornice olografica delle due tab: il fondo scuro e i quattro angoli chiari (MARK XVI: niente punto di luce e niente filo).
+/// 13.7: `specchio` è la tab bassa (PAGINE).
 enum CorniceFilo {
     /// 23 nov: quanto la tela della cornice esce dalla tab, così il bagliore del punto di luce non si taglia.
     static let sporge: CGFloat = 12
@@ -933,25 +960,16 @@ enum CorniceFilo {
         // la stessa accensione (il vetro che si apre, il filo, gli angoli) in 0,1 s, in un colpo solo, senza sfarfallio (era 0,5 s)
         let u0 = min(1, t / 0.1)
         gc.opacity = u0
-        let ax = specchio ? 6 : W - 6, ay = 6.0, u = Olo.liscia(min(1, t / 0.1)), ly = 24.0, bx = 4.0, by = ly, bw = W - 8, bh = H - by - 3
+        // MARK XVI (il signore, 23 dic 04:01–04:53: «quel puntino luminoso l'ho visto in troppi progetti», scelta NIENTE): via il punto di
+        // luce, il filo e il suo bagliore; resta il vetro coi suoi quattro angoli, senza niente sopra
+        _ = specchio
+        let u = Olo.liscia(min(1, t / 0.1)), bx = 4.0, by = 24.0, bw = W - 8, bh = H - by - 3
         // il fondo (meno trasparente: la corona dietro si intuisce appena); 13.1: sopra una sezione segue il fuoco (vetro della PILA)
         // 13.9 (18) · issue 22: il fondo è vetro, si scalda con lo sfondo quando JARVIS pensa e parla (CaloreVetro)
         gc.fill(Path(CGRect(x: bx, y: by, width: bw * u, height: bh)), with: .color(CaloreVetro.fondo(caldo).opacity(fondo)))
         gc.blendMode = .plusLighter
-        let pul = (t * 0.9).truncatingRemainder(dividingBy: 1)
-        gc.stroke(Olo.ellisse(ax, ay, 2 + pul * 8, 2 + pul * 8), with: .color(Olo.ciano.opacity(0.7 * (1 - pul))), lineWidth: 1)
-        Olo.alone(&gc, CGPoint(x: ax, y: ay), 10, 0.5)
-        gc.fill(Olo.ellisse(ax, ay, 2.4, 2.4), with: .color(TintaTab.chiaro))
-        var f = Path()
-        f.move(to: CGPoint(x: ax, y: ay))
-        if specchio {
-            f.addLine(to: CGPoint(x: 24, y: ly - 4)); f.addLine(to: CGPoint(x: 24 + (W - 28) * u, y: ly - 4))
-        } else {
-            f.addLine(to: CGPoint(x: W - 24, y: ly - 4)); f.addLine(to: CGPoint(x: W - 24 - (W - 28) * u, y: ly - 4))
-        }
-        gc.stroke(f, with: .color(Olo.ciano.opacity(0.85)), style: Olo.tratto(1.1))
         // 23 nov (il signore: «lo stesso stile identico»): la luce e il bordo li mette il vetro unico (LuceOlografica); la cornice
-        // tiene il punto di luce, il filo e gli angoli
+        // tiene gli angoli
         var ang = Path()
         let k = 9.0
         let angoli: [(x: Double, y: Double, sx: Double, sy: Double)] = [(x: bx, y: by, sx: 1, sy: 1), (x: bx + bw * u, y: by, sx: -1, sy: 1),
@@ -1048,7 +1066,7 @@ struct LuceOlografica<Forma: InsettableShape>: View {
 
     var body: some View {
         let s = StileOlo.scelto
-        let ciano = Color(red: 79 / 255, green: 227 / 255, blue: 1)
+        let ciano = Color(red: 72 / 255, green: 226 / 255, blue: 232 / 255)
         ZStack {
             forma.fill(s.luce(forza))
             Canvas { gc, size in

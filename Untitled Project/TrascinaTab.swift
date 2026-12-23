@@ -1861,7 +1861,7 @@ private struct MiniMusica: View {
         }
     }
 
-    private static let chiaro = Color(red: 191 / 255, green: 246 / 255, blue: 1)     // #bff6ff
+    private static let chiaro = Color(red: 192 / 255, green: 250 / 255, blue: 250 / 255)     // #bff6ff
 
     private func tasto(_ icona: String, _ nome: String, forte: Bool, _ fai: @escaping () -> Void) -> some View {
         let lato: CGFloat = forte ? 32 : 26

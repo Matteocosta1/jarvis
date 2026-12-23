@@ -264,11 +264,11 @@ struct PaginaApp: UIViewRepresentable {
         return """
         <!doctype html><html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
         <style>*{box-sizing:border-box}body{margin:0;background:#03080c;color:#e6f4f8;font:15px/1.45 -apple-system,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
-        header{display:flex;justify-content:space-between;align-items:baseline;padding:14px 16px 10px}header b{font:700 1.05em ui-monospace,Menlo,monospace;letter-spacing:3px;color:#4fe3ff}
-        header span{font:.8em ui-monospace,Menlo,monospace;color:rgba(143,240,255,.62)}main{padding:0 16px 20px;display:grid;gap:10px}
+        header{display:flex;justify-content:space-between;align-items:baseline;padding:14px 16px 10px}header b{font:700 1.05em ui-monospace,Menlo,monospace;letter-spacing:3px;color:#48e2e8}
+        header span{font:.8em ui-monospace,Menlo,monospace;color:rgba(138,242,242,.62)}main{padding:0 16px 20px;display:grid;gap:10px}
         pre{margin:0;font:12px/1.55 ui-monospace,Menlo,monospace;white-space:pre-wrap;word-break:break-word;color:#e6f4f8}
-        button{font:700 .74em ui-monospace,Menlo,monospace;letter-spacing:1.3px;color:#4fe3ff;background:none;border:1px solid #4fe3ff;border-radius:10px;padding:10px 12px;min-height:40px;-webkit-tap-highlight-color:transparent}
-        button:disabled{opacity:.45}.log{border:1px solid rgba(79,227,255,.25);border-radius:12px;padding:12px;min-height:120px;font:12px/1.7 ui-monospace,Menlo,monospace;color:#4fe3ff;white-space:pre-wrap;word-break:break-word}
+        button{font:700 .74em ui-monospace,Menlo,monospace;letter-spacing:1.3px;color:#48e2e8;background:none;border:1px solid #48e2e8;border-radius:10px;padding:10px 12px;min-height:40px;-webkit-tap-highlight-color:transparent}
+        button:disabled{opacity:.45}.log{border:1px solid rgba(72,226,232,.25);border-radius:12px;padding:12px;min-height:120px;font:12px/1.7 ui-monospace,Menlo,monospace;color:#48e2e8;white-space:pre-wrap;word-break:break-word}
         .log.err{color:#ff9f0a;border-color:rgba(255,159,10,.35)}</style></head>
         <body><header><b>\(esc(nome.uppercased()))</b><span>Python</span></header><main><pre>\(esc(codice))</pre><button id="go">AVVIA</button>
         <div class="log" id="log">pronto</div></main>

@@ -10,8 +10,12 @@ struct Reattore: View {
     @State private var calore: Double = 0          // 0 = azzurro, 1 = arancione (valore di partenza della transizione)
     @State private var obiettivo: Double = 0
     @State private var inizioTransizione = Date.distantPast
+    // MARK XVI: quanto c'è la voce (0 in attesa, 1 mentre ascolta, pensa o parla): la nebbia chiara torna con lei
+    @State private var voceDa: Double = 0
+    @State private var voceA: Double = 0
+    @State private var voceInizio = Date.distantPast
 
-    private static let azzurro = (r: 0.22, g: 0.88, b: 0.80)
+    private static let azzurro = (r: 0.26, g: 0.885, b: 0.93)          // MARK XVI · MISTO (prima 0.22 · 0.88 · 0.80, più verde)
 
     private static let arancio = (r: 1.00, g: 0.47, b: 0.10)
 
@@ -30,7 +34,7 @@ struct Reattore: View {
             let t = ctx.date.timeIntervalSinceReferenceDate
             let mix = miscela(adesso: ctx.date)
             Canvas { gc, size in
-                disegna(gc, size: size, t: t, mix: mix)
+                disegna(gc, size: size, t: t, mix: mix, nebbia: 0.38 + 0.62 * voceDolce(ctx.date))
             }
         }
         .onAppear { impostaObiettivo(animato: false) }
@@ -45,6 +49,14 @@ struct Reattore: View {
         calore = animato ? miscela(adesso: Date()) : nuovo
         obiettivo = nuovo
         inizioTransizione = animato ? Date() : .distantPast
+        let adesso = Date(), v: Double = fase == .attesa ? 0 : 1
+        voceDa = animato ? voceDolce(adesso) : v
+        voceA = v
+        voceInizio = animato ? adesso : .distantPast
+    }
+
+    private func voceDolce(_ adesso: Date) -> Double {
+        voceA + (voceDa - voceA) * exp(-max(0, adesso.timeIntervalSince(voceInizio)) / 0.35)
     }
 
     private func miscela(adesso: Date) -> Double {
@@ -64,7 +76,9 @@ struct Reattore: View {
     /// 13.7 · VELO (la scelta del signore, 22 nov 01:40): dentro la ghiera (AnelliHUD, senza gli archi coi fermi) il bagliore, le
     /// fasce di plasma e le scintille velate al 62 % e, al centro, SINTESI (Sintesi.swift) a 1,68 (il cuore era a 1,4). Tutto resta
     /// dentro il cerchio della ghiera (145 punti), come il mockup «JARVIS Approvato».
-    private func disegna(_ gc: GraphicsContext, size: CGSize, t: Double, mix: Double) {
+    /// MARK XVI · MISTO: `nebbia` è quanta luce diffusa c'è (0,38 a riposo: il reattore si posa sul vetro scuro delle tab e restano accese le
+    /// linee e il cuore; 1 con la voce, come sempre).
+    private func disegna(_ gc: GraphicsContext, size: CGSize, t: Double, mix: Double, nebbia: Double) {
         let cx = Double(size.width) / 2, cy = Double(size.height) / 2
         let c = CGPoint(x: cx, y: cy)
         let R: Double = Double(min(size.width, size.height)) / 2 * 0.80     // il raggio del cuore (88 unità del mockup a 1,4)
@@ -92,7 +106,11 @@ struct Reattore: View {
         // 1. il bagliore di fondo, alla scala di SINTESI (1,68)
         let Rb = 88 * u * 1.2
         let alone = Path(ellipseIn: CGRect(x: cx - Rb * 1.25, y: cy - Rb * 1.25, width: Rb * 2.5, height: Rb * 2.5))
-        gc.fill(alone, with: .radialGradient(Gradient(colors: [colore(mix, 0.34 + 0.12 * battito), colore(mix, 0)]),
+        let forza = 0.34 + 0.12 * battito
+        let luci: [Gradient.Stop] = [Gradient.Stop(color: colore(mix, forza * (nebbia + (1 - nebbia) * 0.35)), location: 0),
+                                     Gradient.Stop(color: colore(mix, forza * (0.66 + (0.8 * nebbia - 0.66) * min(1, (1 - nebbia) * 4))), location: 0.34),
+                                     Gradient.Stop(color: colore(mix, 0), location: 1)]
+        gc.fill(alone, with: .radialGradient(Gradient(stops: luci),
                                              center: c, startRadius: Rb * 0.2, endRadius: Rb * 1.25))
 
         // 2. le fasce di plasma, velate (VELO: 62 %)
@@ -146,33 +164,99 @@ struct Reattore: View {
     }
 }
 
-/// Sfondo animato: un bagliore che respira lentamente, del colore della fase.
+/// Lo sfondo di JARVIS: un bagliore che respira lentamente, del colore della fase, e la griglia FINE (MARK XVI, 22 dic 15:26: «il più bello:
+/// un'evoluzione di quello di oggi»): quadri da 38 divisi in quattro, che scendono di 6 punti al secondo.
+/// Più leggero di prima: il bagliore e la griglia sono disegnati una volta e si spostano soltanto (prima tutto lo schermo si ridisegnava
+/// a ogni fotogramma, 120 volte al secondo).
 struct SfondoHUD: View {
     let fase: Fase
-    @Environment(\.jarvisCoperto) private var coperto    // 26 ott sera: sotto Studio o Social si ferma sull'ultimo fotogramma
+    @Environment(\.jarvisCoperto) private var coperto    // 26 ott sera: sotto Studio o Social si ferma
     var body: some View {
-        TimelineView(.animation(minimumInterval: nil, paused: coperto)) { ctx in
-            let t = ctx.date.timeIntervalSinceReferenceDate
-            let caldo = fase == .elaboro || fase == .parlo
-            let base = caldo ? Color(red: 0.20, green: 0.08, blue: 0.02) : Color(red: 0.02, green: 0.13, blue: 0.13)
+        let caldo = fase == .elaboro || fase == .parlo
+        ZStack {
+            Color(red: 6 / 255, green: 7 / 255, blue: 11 / 255)
             ZStack {
-                Color.fondo
-                RadialGradient(colors: [base.opacity(0.9 + 0.1 * sin(t * 0.7)), .clear],
-                               center: UnitPoint(x: 0.5, y: 0.28 + 0.02 * sin(t * 0.4)), startRadius: 0, endRadius: 560)
-                // griglia HUD appena visibile
-                Canvas { gc, size in
-                    let passo: CGFloat = 28
-                    var g = Path()
-                    var x: CGFloat = 0
-                    while x < size.width { g.move(to: CGPoint(x: x, y: 0)); g.addLine(to: CGPoint(x: x, y: size.height)); x += passo }
-                    var y: CGFloat = (CGFloat(t * 6).truncatingRemainder(dividingBy: passo))
-                    while y < size.height { g.move(to: CGPoint(x: 0, y: y)); g.addLine(to: CGPoint(x: size.width, y: y)); y += passo }
-                    gc.stroke(g, with: .color((caldo ? Color.orange : Color.ciano).opacity(0.035)), lineWidth: 0.5)
-                }
+                BaglioreHUD(tinta: Color(red: 4 / 255, green: 21 / 255, blue: 26 / 255)).opacity(caldo ? 0 : 1)
+                BaglioreHUD(tinta: Color(red: 49 / 255, green: 20 / 255, blue: 5 / 255)).opacity(caldo ? 1 : 0)
             }
-            .animation(.easeInOut(duration: 0.9), value: caldo)
+            .modifier(RespiroHUD(fermo: coperto))
+            GrigliaFine(caldo: caldo, ferma: coperto)
         }
+        .animation(.easeInOut(duration: 0.9), value: caldo)
         .ignoresSafeArea()
+    }
+}
+
+private struct BaglioreHUD: View {
+    let tinta: Color
+    var body: some View {
+        RadialGradient(colors: [tinta, tinta.opacity(0)], center: UnitPoint(x: 0.5, y: 0.28), startRadius: 0, endRadius: 560)
+    }
+}
+
+/// Il respiro del bagliore: la luce fra l'80 e il 100 % in 9 secondi, e un filo su e giù. Lo muove la scheda grafica.
+private struct RespiroHUD: ViewModifier {
+    let fermo: Bool
+    @State private var su = false
+    func body(content: Content) -> some View {
+        content
+            .opacity(su ? 1 : 0.8)
+            .animation(fermo ? nil : .easeInOut(duration: 4.5).repeatForever(autoreverses: true), value: su)
+            .onChange(of: fermo, initial: true) { _, f in su = !f }
+    }
+}
+
+/// La griglia: ogni 38 punti una riga, ogni 9,5 una più sottile; la riga grande passa per il centro del reattore.
+private struct GrigliaFine: View {
+    let caldo: Bool
+    let ferma: Bool
+    @State private var giu = false
+    private static let quadro: CGFloat = 38
+
+    var body: some View {
+        GeometryReader { g in
+            ZStack {
+                TramaFine(colore: Color(red: 72 / 255, green: 226 / 255, blue: 232 / 255), quadro: Self.quadro).opacity(caldo ? 0 : 1)
+                TramaFine(colore: Color(red: 1, green: 159 / 255, blue: 40 / 255), quadro: Self.quadro).opacity(caldo ? 1 : 0)
+            }
+            .frame(width: g.size.width, height: g.size.height + Self.quadro)
+            .offset(y: giu ? 0 : -Self.quadro)
+            .animation(giu ? .linear(duration: Double(Self.quadro) / 6).repeatForever(autoreverses: false) : nil, value: giu)
+        }
+        .clipped()
+        // verso i bordi le righe si perdono: un velo fermo sopra, invece di una maschera da ricalcolare a ogni fotogramma
+        .overlay {
+            RadialGradient(colors: [Color(red: 6 / 255, green: 7 / 255, blue: 11 / 255).opacity(0), Color(red: 6 / 255, green: 7 / 255, blue: 11 / 255).opacity(0.55)],
+                           center: UnitPoint(x: 0.5, y: 0.3), startRadius: 251, endRadius: 597)
+        }
+        .allowsHitTesting(false)
+        .accessibilityHidden(true)
+        .onChange(of: ferma, initial: true) { _, f in giu = !f }
+    }
+}
+
+private struct TramaFine: View {
+    let colore: Color
+    let quadro: CGFloat
+    var body: some View {
+        Canvas { gc, size in
+            let d = quadro / 4, x0 = (size.width / 2).truncatingRemainder(dividingBy: quadro) - quadro
+            var grandi = Path(), piccole = Path()
+            var i = 0
+            while x0 + CGFloat(i) * d < size.width {
+                let x = x0 + CGFloat(i) * d
+                if i % 4 == 0 { grandi.addRect(CGRect(x: x, y: 0, width: 0.67, height: size.height)) } else { piccole.addRect(CGRect(x: x, y: 0, width: 0.5, height: size.height)) }
+                i += 1
+            }
+            i = 0
+            while CGFloat(i) * d < size.height {
+                let y = CGFloat(i) * d
+                if i % 4 == 0 { grandi.addRect(CGRect(x: 0, y: y, width: size.width, height: 0.67)) } else { piccole.addRect(CGRect(x: 0, y: y, width: size.width, height: 0.5)) }
+                i += 1
+            }
+            gc.fill(piccole, with: .color(colore.opacity(0.032)))
+            gc.fill(grandi, with: .color(colore.opacity(0.085)))
+        }
     }
 }
 #endif

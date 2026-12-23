@@ -166,7 +166,7 @@ extension SentinellaOrologio: WKExtendedRuntimeSessionDelegate {
 
 struct VistaSentinellaOrologio: View {
     @ObservedObject private var s = SentinellaOrologio.condiviso
-    private let ciano = Color(red: 0.31, green: 0.89, blue: 1.0)
+    private let ciano = Color(red: 0.282, green: 0.886, blue: 0.91)
     private var colore: Color { s.notte ? Color(red: 0.35, green: 1, blue: 0.45) : ciano }
 
     var body: some View {

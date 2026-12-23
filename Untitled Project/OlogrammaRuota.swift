@@ -123,8 +123,8 @@ struct GhieraRuota: View {
         let testo = String(format: "%02d / %d · %03d°", k + 1, n, gradi)
         return Text(testo)
             .font(.system(size: 7, weight: .bold, design: .monospaced))
-            .foregroundStyle(Color(red: 191 / 255, green: 246 / 255, blue: 1))
-            .shadow(color: Color(red: 79 / 255, green: 227 / 255, blue: 1).opacity(0.7), radius: 2)
+            .foregroundStyle(Color(red: 192 / 255, green: 250 / 255, blue: 250 / 255))
+            .shadow(color: Color(red: 72 / 255, green: 226 / 255, blue: 232 / 255).opacity(0.7), radius: 2)
             .fixedSize()
     }
 }
@@ -139,7 +139,7 @@ struct MagliaDisegno: View {
     var body: some View {
         Canvas { gc, size in
             let c = CGPoint(x: size.width / 2, y: size.height / 2)
-            let ciano = Color(red: 79 / 255, green: 227 / 255, blue: 1), chiaro = Color(red: 191 / 255, green: 246 / 255, blue: 1)
+            let ciano = Color(red: 72 / 255, green: 226 / 255, blue: 232 / 255), chiaro = Color(red: 192 / 255, green: 250 / 255, blue: 250 / 255)
             var g = gc
             g.addFilter(.shadow(color: ciano.opacity(0.6), radius: 1.5))
             var celle = Path()

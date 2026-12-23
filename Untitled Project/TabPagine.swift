@@ -377,7 +377,6 @@ final class Pagine: ObservableObject {
         nataDa = Date()
         su = true
         Suoni.filo()
-        Filo.condiviso.adattaZoom()                                       // 5 dic: la alta ingrandita non la copre
     }
 
     /// Chiusa da lui (swipe, tasto, a voce) o da sola (una sezione davanti, l'avvio finito): 15.0 (8) intera e piena scivola dritta
@@ -401,6 +400,7 @@ final class Pagine: ObservableObject {
                 self.chiusura = nil
                 if self.avvio != nil { self.liberaMiniAvvio(gm) }   // finito l'avvio (anche interrotto), le sue miniature via dalla memoria
                 self.avvio = nil
+                self.avvioSpegne = nil
                 self.piccola = false
                 self.fissa = false
                 self.corsa = nil
@@ -486,7 +486,8 @@ final class Pagine: ObservableObject {
     private func nascondiDaSola() {
         nascondi = nil
         guard su, !fissa, chiusura == nil else { return }
-        if ditoSopra || avvio != nil || bersaglio != 0 || Trascina.condiviso.attiva || ZoomTab.tocchiFermi {
+        // MARK XVI: da parte (un cerchio aperto, la ruota in mano) il tempo non corre: riparte quando torna
+        if ditoSopra || TabDaParte.condivise.bassa > 0.5 || avvio != nil || bersaglio != 0 || Trascina.condiviso.attiva || ZoomTab.tocchiFermi {
             programmaNascondi()
             return
         }
@@ -535,20 +536,22 @@ final class Pagine: ObservableObject {
 
     // MARK: l'avvio
 
-    /// ALL'AVVIO, insieme alle icone di SISTEMI, sui tempi veri della voce (VOCE_AVVIO): su «interface» la tab si forma; mentre le
-    /// 6 icone si posano in alto (11,74 → 14,31) dentro scorrono velocissime come dischi tutte le icone delle sezioni; su
-    /// «operational» si ferma su PRONTE, alla fine della frase rientra (15.0 (8): scivola dritta oltre il bordo). Nessun suono in più (c'è la traccia).
+    /// ALL'AVVIO, insieme agli ologrammi delle icone in alto, sui tempi veri della voce (VOCE_AVVIO). MARK XVI (il signore, 23 dic 05:11:
+    /// «devono uscire nello stesso istante e andarsene nello stesso istante»): su «Importing» la tab si forma con l'anello degli ologrammi,
+    /// dentro scorrono velocissime come dischi tutte le icone delle sezioni; con OPERATIVI si ferma su PRONTE; poi si spengono insieme,
+    /// tremolando uguale (0,34 s). Nessun suono in più (c'è la traccia).
     /// `vivo`: l'avvio olografico c'è ancora (se la voce è stata interrotta, la tab non si forma o si richiude).
     func avvio(zero: Date, nomi: [String], icone: [String], vivo: @escaping () -> Bool) {
         guard !nomi.isEmpty else { return }
         if su { chiudi(muto: true) }                          // (aumenta già il giro: qui non si tocca, se no la chiusura resterebbe a metà)
         let mio = giro
-        let interface = 11.66, posate = 14.31, operational = AvvioOlo.parolaOperational, fine = 15.08
-        let gm = preparaMiniAvvio(nomi)                       // pronte molto prima di «interface» (11,66 s)
+        let nasce = AvvioOlo.importing, posate = Avvio.testaVoce.last ?? 15.276, operational = AvvioOlo.operational, spegni = AvvioOlo.spegni
+        let gm = preparaMiniAvvio(nomi)                       // pronte molto prima di «Importing» (10,02 s)
         Task { @MainActor in
-            try? await Task.sleep(for: .seconds(max(0, zero.timeIntervalSinceNow + interface)))
+            try? await Task.sleep(for: .seconds(max(0, zero.timeIntervalSinceNow + nasce)))
             guard mio == self.giro, vivo(), !self.su else { self.liberaMiniAvvio(gm); return }
-            self.avvio = Avvio(nomi: nomi, icone: icone, da: Date(), durata: max(0.8, posate - interface - 0.06))
+            self.avvioSpegne = nil
+            self.avvio = Avvio(nomi: nomi, icone: icone, da: Date(), durata: max(0.8, posate - nasce - 0.1))
             self.piccola = false
             self.fissa = false
             self.chiusura = nil
@@ -559,16 +562,47 @@ final class Pagine: ObservableObject {
             try? await Task.sleep(for: .seconds(max(0, zero.timeIntervalSinceNow + operational)))
             guard suo == self.giro else { return }
             withAnimation(.linear(duration: 0.26)) { self.avvio?.pronte = true }
-            try? await Task.sleep(for: .seconds(max(0, zero.timeIntervalSinceNow + fine)))
+            try? await Task.sleep(for: .seconds(max(0, zero.timeIntervalSinceNow + spegni)))
             guard suo == self.giro else { return }
-            self.chiudi(muto: true)
+            self.avvioSpegne = zero.addingTimeInterval(spegni)
+            try? await Task.sleep(for: .seconds(max(0, zero.timeIntervalSinceNow + AvvioOlo.fine)))
+            guard suo == self.giro else { return }
+            self.spentaDopoAvvio(gm)
+        }
+    }
+
+    /// MARK XVI: da quando la tab dell'avvio si spegne tremolando, insieme agli ologrammi in alto (nil: accesa).
+    @Published private(set) var avvioSpegne: Date?
+
+    /// Spenta: via di colpo (non si vede già più), e le miniature dell'avvio fuori dalla memoria.
+    private func spentaDopoAvvio(_ gm: Int) {
+        giro += 1
+        var t = Transaction()
+        t.disablesAnimations = true
+        withTransaction(t) {
+            su = false
+            chiusura = nil
+            liberaMiniAvvio(gm)
+            avvio = nil
+            piccola = false
+            fissa = false
+            corsa = nil
+            zonaPiccola = nil
+            avvioSpegne = nil
         }
     }
 
     /// L'avvio olografico si è spento prima (la voce sfumata): la tab dell'avvio si richiude subito.
     func interrompiAvvio() {
         giro += 1
-        if avvio != nil, su { chiudi(muto: true) }
+        guard avvio != nil, su, chiusura == nil else { return }
+        let mio = giro, gm = giroMini
+        avvioSpegne = Date()                                              // MARK XVI: tremolando, come gli ologrammi in alto
+        Task { @MainActor in
+            try? await Task.sleep(for: .seconds(AvvioOlo.fine - AvvioOlo.spegni + 0.02))
+            guard mio == self.giro else { return }
+            self.spentaDopoAvvio(gm)
+        }
     }
 
     // MARK: le miniature
@@ -663,6 +697,8 @@ struct StratoPagine: View {
     /// La tendina aperta: la fascia è spenta. La tastiera (13.9 (19), issue 24): la tab aperta si richiude, poi si richiama sopra la chat.
     let tastiera: Bool
     let tendina: Bool
+    /// MARK XVI: si legge quello che sente o che dice: la tab sale di 12 punti.
+    var parla = false
     let apri: (UUID) -> Void
     let chiudi: (UUID) -> Void
 
@@ -688,6 +724,8 @@ struct StratoPagine: View {
                         let misura = zoomPossibile ? (viva ?? p.scala) : 1
                         TabPagineVista(p: p, voci: visibili, icone: icone, apri: apri, chiudi: chiudi, nascosta: !p.su)
                             .frame(width: q.width, height: q.height)
+                            // MARK XVI: BIOMETRICS o INTELLIGENCE aperti, o la ruota in mano: diventa una riga, poi torna
+                            .modifier(BassaDaParte(ferma: sezioneDavanti || tastiera || p.avvio != nil || !p.su, parla: parla, icone: iconeVicine, quante: visibili.count))
                             .onGeometryChange(for: CGRect.self) { $0.frame(in: .global) } action: { p.rett = $0 }
                             // 5 dic: lo zoom a due dita, dall'angolo in alto a sinistra (come la tab alta dal suo)
                             .brightness(lampoZoom)
@@ -721,9 +759,11 @@ struct StratoPagine: View {
             while !Task.isCancelled {
                 try? await Task.sleep(for: .seconds(1))
                 let q = p.posto()
-                if q != ultimoPosto { ultimoPosto = q; giroPosto &+= 1 }
+                if q != ultimoPosto { ultimoPosto = q; giroPosto &+= 1; diciPosto() }
             }
         }
+        // MARK XVI: il palco e la tab alta sanno dov'è
+        .onChange(of: Posto(su: p.su && p.avvio == nil && !sezioneDavanti, piccola: p.piccola, tastiera: tastiera), initial: true) { diciPosto() }
         // 14.0 (36) (il signore, 10 dic: «quando apro una sezione e torno indietro la tab bassa sparisce… le tab devono sempre rimanere,
         // sono io che gestisco le tab»): con una sezione davanti la tab bassa non si chiude più da sola (sta sopra la sezione, come la 3V)
         .onChange(of: tastiera, initial: true) { prima, si in
@@ -756,6 +796,20 @@ struct StratoPagine: View {
             if si { if zoomPossibile { ZoomTab.tocca(true) } }
             else { pizzicoNo = false; if viva != nil { posaZoom() } }    // interrotto: resta dov'è
         }
+    }
+
+    private struct Posto: Equatable { let su: Bool, piccola: Bool, tastiera: Bool }
+    private func diciPosto() {
+        PostoBassa.condiviso.metti(p.su && p.avvio == nil && !sezioneDavanti ? p.posto().minY + 24 : nil)
+        PalcoIcone.attuale?.sveglia(per: 0.8)
+    }
+
+    /// Le tre pagine attorno a quella al centro (per la riga di quando si fa da parte).
+    private var iconeVicine: [String] {
+        let v = visibili
+        guard !v.isEmpty else { return [] }
+        let k = max(0, min(v.count - 1, Int(p.offAdesso(Date()).rounded())))
+        return [k - 1, k, k + 1].filter { v.indices.contains($0) }.map { icone[v[$0].nomeVisto] ?? v[$0].sezione.iconaDiRiserva }
     }
 
     /// Le dita: la misura nuova (ferma ai limiti); arrivata a un limite, il colpo e un lampo (come la tab alta).
@@ -944,7 +998,8 @@ private struct TabPagineVista: View {
         }
         .offset(x: p.chiusura == nil ? viaDito : viaChiusa)               // 15.0 (3): segue il dito; 15.0 (5): rientra da dove l'ha lasciata
         // 15.0 (6) (il signore, 13:49: «sembra che si sdoppi»): segue il dito piena, come quando esce (prima sfumava col dito)
-        .modifier(NascitaPagine(fase: nascita))
+        .modifier(NascitaPagine(fase: p.avvio == nil ? nascita : 1))
+        .modifier(TremolioAvvio(nata: p.avvio == nil ? nil : p.nataDa, spenta: p.avvioSpegne))   // MARK XVI: all'avvio nasce e muore come gli ologrammi in alto
         .modifier(ChiusuraPagine(p: p.chiusura == nil ? 0 : 1, fuori: fuoriPagine))   // 15.0 (8): rientra dritta, intera
         .onChange(of: p.chiusura == nil) { _, aperta in if aperta { viaDito = 0; viaChiusa = 0 } }   // 15.0 (3): riaperta mentre andava via
         .onAppear {
@@ -1195,6 +1250,24 @@ private struct TabPagineVista: View {
         guard !ZoomTab.tocchiFermi else { viaDito = 0; return }              // 5 dic: il dito che si alza dal pizzico non fa niente
         if lascia(v) { return }
         if abs(v.translation.width) < 10, abs(v.translation.height) < 10 { p.stringi(false) }
+    }
+}
+
+/// MARK XVI: la tab dell'avvio si accende e si spegne con lo stesso tremolio degli ologrammi in alto (AvvioOlo), nello stesso istante.
+private struct TremolioAvvio: ViewModifier {
+    let nata: Date?
+    let spenta: Date?
+
+    func body(content: Content) -> some View {
+        TimelineView(.animation(minimumInterval: nil, paused: nata == nil || ferma)) { tl in
+            content.opacity(quanto(tl.date))
+        }
+    }
+    private var ferma: Bool { spenta == nil && Date().timeIntervalSince(nata ?? .distantPast) > 0.6 }
+    private func quanto(_ ora: Date) -> Double {
+        guard let nata else { return 1 }
+        if let spenta { return AvvioOlo.spento(AvvioOlo.spegni + ora.timeIntervalSince(spenta)) }
+        return AvvioOlo.accendi(ora.timeIntervalSince(nata) / AvvioOlo.accensioneAnello).opacita
     }
 }
 
@@ -1660,7 +1733,7 @@ private struct ChiusuraPagine: ViewModifier, Animatable {
 }
 
 /// Il simbolo di una sezione, come sulla corona (IconaPila, senza la cornice), grande `lato`.
-private struct GlifoSezione: View {
+struct GlifoSezione: View {
     let icona: String
     let lato: CGFloat
     var body: some View {

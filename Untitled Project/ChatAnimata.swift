@@ -312,28 +312,19 @@ enum CorniceChat {
     static let margine = EdgeInsets(top: 16, leading: 18, bottom: 16, trailing: 18)
     /// Quanto la tela esce dallo spazio della chat, così il punto di luce e il suo anello non si tagliano (come FILO).
     static let sporge: CGFloat = 12
-    static let luce = Color(red: 79 / 255, green: 227 / 255, blue: 1)          // #4fe3ff
-    static let chiaro = Color(red: 191 / 255, green: 246 / 255, blue: 1)       // #bff6ff
+    static let luce = Color(red: 72 / 255, green: 226 / 255, blue: 232 / 255)          // #4fe3ff
+    static let chiaro = Color(red: 192 / 255, green: 250 / 255, blue: 250 / 255)       // #bff6ff
 
     /// La curva con cui la scheda si apre da sinistra (1 − (1 − u)³).
     static func apre(_ t: Double) -> Double { let u = min(1, max(0, t / 0.45)); return 1 - pow(1 - u, 3) }
 
-    /// Punto di luce, filo e angoli (la tela del mockup). `size` è lo spazio della chat, senza la parte che sporge.
+    /// I quattro angoli del vetro (MARK XVI: niente punto di luce e niente filo). `size` è lo spazio della chat, senza la parte che sporge.
     static func disegna(_ gc: inout GraphicsContext, _ size: CGSize, t: Double) {
         let W = Double(size.width), H = Double(size.height)
         let u0 = min(1, t / 0.5)
         gc.opacity = u0 < 1 ? (sin(u0 * 40) > -0.2 ? u0 : u0 * 0.3) : 1           // si accende sfarfallando
         let u = apre(t)
-        let ax = 10.0, ay = 8.0, ly = 26.0, bx = 12.0, by = ly, bw = W - 24, bh = H - by - 6
-        let pul = (t * 0.9).truncatingRemainder(dividingBy: 1)
-        gc.stroke(Olo.ellisse(ax, ay, 2 + pul * 8, 2 + pul * 8), with: .color(luce.opacity(0.7 * (1 - pul))), lineWidth: 1)
-        Olo.alone(&gc, CGPoint(x: ax, y: ay), 10, 0.5, luce)
-        gc.fill(Olo.ellisse(ax, ay, 2.4, 2.4), with: .color(chiaro))
-        var filo = Path()
-        filo.move(to: CGPoint(x: ax, y: ay))
-        filo.addLine(to: CGPoint(x: 28, y: ly - 4))
-        filo.addLine(to: CGPoint(x: 28 + max(0, W - 40) * u, y: ly - 4))
-        gc.stroke(filo, with: .color(luce.opacity(0.85)), lineWidth: 1.1)
+        let bx = 12.0, by = 26.0, bw = W - 24, bh = H - by - 6
         var ang = Path()
         let k = 9.0
         let angoli: [(x: Double, y: Double, sx: Double, sy: Double)] = [(x: bx, y: by, sx: 1, sy: 1), (x: bx + bw * u, y: by, sx: -1, sy: 1),
@@ -350,13 +341,26 @@ enum CorniceChat {
 struct SfondoChatTab: View {
     let regia: RegiaChat
     var fermo = false
+    @ObservedObject private var calore = CaloreVetro.condiviso
+    /// MARK XVI: aperta la scheda e fermo il colore, qui non si muove più niente: la tela smette di ridisegnarsi.
+    @State private var quieta = false
+    private struct Momento: Equatable { let ferma: Bool, nata: Date?, caldo: Bool }
 
     var body: some View {
+        vetro
+            .task(id: Momento(ferma: regia.fase == .nascosta || regia.fase == .carica, nata: regia.nata, caldo: calore.caldo)) {
+                quieta = false
+                try? await Task.sleep(for: .milliseconds(1300))
+                if !Task.isCancelled { quieta = true }
+            }
+    }
+
+    @ViewBuilder private var vetro: some View {
         switch regia.fase {
         case .nascosta, .carica:
             Color.clear
         case .normale, .stampa, .svuota:
-            TimelineView(.animation(minimumInterval: nil, paused: fermo)) { tl in
+            TimelineView(.animation(minimumInterval: nil, paused: fermo || quieta)) { tl in
                 // nata all'inizio della stampa; senza stampa è già nata (il tempo grande tiene il pulsare continuo)
                 let t = regia.nata.map { tl.date.timeIntervalSince($0) } ?? tl.date.timeIntervalSinceReferenceDate
                 let u = CorniceChat.apre(t)

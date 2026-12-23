@@ -128,7 +128,7 @@ struct EtichettaOlo: View {
     let testo: String
     var stile: Stile = .normale
 
-    private static let ciano = Color(red: 79 / 255, green: 227 / 255, blue: 1)
+    private static let ciano = Color(red: 72 / 255, green: 226 / 255, blue: 232 / 255)
     private static let verde = Color(red: 120 / 255, green: 230 / 255, blue: 150 / 255)
     private static let ambra = Color(red: 1, green: 180 / 255, blue: 90 / 255)
 
@@ -391,7 +391,7 @@ final class OlogrammaOrganismo: ObservableObject {
     /// Il corpo in ologramma, più luminoso che altrove (alfa 0,62 come nel mockup: nell'Organismo il protagonista è lui).
     /// Se il file mancasse, il fantasma di capsule di prima: la pagina non resta mai vuota.
     private func persona() {
-        let m = Self.olo(0x4fe3ff, alfa: 0.62)
+        let m = Self.olo(0x48e2e8, alfa: 0.62)
         if let corpo = Self.corpo?.copy() as? SCNGeometry {
             corpo.materials = [m]
             radice.addChildNode(SCNNode(geometry: corpo))
@@ -497,9 +497,9 @@ final class OlogrammaOrganismo: ObservableObject {
         mirino.simdPosition = [0, Self.pavimento, 0]
         scena.rootNode.addChildNode(mirino)
         let giri = leggero ? 48 : 96
-        pezzo(anelli(R * 1.02, R * 1.03, archi: 1, quota: 1, segmenti: giri), Self.pieno(0x4fe3ff, 0.5), .zero, in: mirino)
-        pezzo(anelli(R * 1.08, R * 1.1, archi: 12, quota: 0.62, segmenti: leggero ? 4 : 8), Self.pieno(0x4fe3ff, 0.3), .zero, in: mirino)
-        pezzo(anelli(R * 0.55, R * 0.555, archi: 1, quota: 1, segmenti: giri), Self.pieno(0x4fe3ff, 0.18), .zero, in: mirino)
+        pezzo(anelli(R * 1.02, R * 1.03, archi: 1, quota: 1, segmenti: giri), Self.pieno(0x48e2e8, 0.5), .zero, in: mirino)
+        pezzo(anelli(R * 1.08, R * 1.1, archi: 12, quota: 0.62, segmenti: leggero ? 4 : 8), Self.pieno(0x48e2e8, 0.3), .zero, in: mirino)
+        pezzo(anelli(R * 0.55, R * 0.555, archi: 1, quota: 1, segmenti: giri), Self.pieno(0x48e2e8, 0.18), .zero, in: mirino)
         // le tacche: 72, una lunga ogni 6
         var tv: [SCNVector3] = [], ti: [UInt16] = []
         for i in 0..<72 {
@@ -509,7 +509,7 @@ final class OlogrammaOrganismo: ObservableObject {
             ti += [UInt16(2 * i), UInt16(2 * i + 1)]
         }
         let tacche = SCNGeometry(sources: [SCNGeometrySource(vertices: tv)], elements: [SCNGeometryElement(indices: ti, primitiveType: .line)])
-        pezzo(tacche, Self.pieno(0x4fe3ff, 0.4), .zero, in: mirino)
+        pezzo(tacche, Self.pieno(0x48e2e8, 0.4), .zero, in: mirino)
         mirino.runAction(.repeatForever(.rotateBy(x: 0, y: 1.2, z: 0, duration: 10)))
 
         // la polvere: punti che salgono piano e girano al contrario
@@ -525,7 +525,7 @@ final class OlogrammaOrganismo: ObservableObject {
         el.minimumPointScreenSpaceRadius = 1
         el.maximumPointScreenSpaceRadius = 2.5
         let polvere = SCNGeometry(sources: [SCNGeometrySource(vertices: pv)], elements: [el])
-        let nodo = pezzo(polvere, Self.pieno(0x8ff0ff, 0.55), [0, Self.pavimento, 0], in: scena.rootNode)
+        let nodo = pezzo(polvere, Self.pieno(0x8af2f2, 0.55), [0, Self.pavimento, 0], in: scena.rootNode)
         let sale = CGFloat(R * 0.05)
         nodo.runAction(.repeatForever(.sequence([.moveBy(x: 0, y: sale, z: 0, duration: 9), .moveBy(x: 0, y: -sale, z: 0, duration: 0)])))
         nodo.runAction(.repeatForever(.rotateBy(x: 0, y: -0.3, z: 0, duration: 10)))
