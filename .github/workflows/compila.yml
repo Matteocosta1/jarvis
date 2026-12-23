@@ -50,6 +50,17 @@ jobs:
           { echo "## Prove della voce"; echo '```'; tail -120 prove-voce.log; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
           exit $esito
 
+      - name: Prove del palco
+        # 23 dic (MARK XVI): le dita finte sul motore vero delle icone, dei cerchi e delle tab (FisicaCerchi.swift), senza schermo
+        if: always()
+        run: |
+          set -o pipefail
+          esito=0
+          xcrun swiftc -O -parse-as-library "Untitled Project/FisicaCerchi.swift" .github/prove/ProvaPalco.swift -o prova-palco 2>&1 | tee prove-palco.log || esito=1
+          if [ "$esito" = "0" ]; then ./prova-palco 2>&1 | tee -a prove-palco.log || esito=1; fi
+          { echo "## Prove del palco"; echo '```'; tail -130 prove-palco.log; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+          exit $esito
+
       - name: Compila
         if: always()
         run: |

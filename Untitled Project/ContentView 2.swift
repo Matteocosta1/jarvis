@@ -1403,7 +1403,7 @@ struct ContentView: View {
             // MARK XVI (22 dic, 15:26): «quello di oggi, più grande»: 320 punti invece di 290, il cuore in proporzione (308 → 340)
             VetroReattore(caldo: caldoVetro).frame(width: ContentView.latoReattore, height: ContentView.latoReattore)
             AnelliHUD(fase: jarvis.fase).frame(width: ContentView.latoReattore, height: ContentView.latoReattore)
-            Reattore(fase: jarvis.fase).frame(width: 340, height: 340)        // 7 nov sera (il signore: «140 il cuore»): era 220
+            Reattore(fase: jarvis.fase, piccolo: telefono && !reattoreGrande).frame(width: 340, height: 340)        // 7 nov sera (il signore: «140 il cuore»): era 220
             EtichetteGhiera(fase: jarvis.fase, palco: palco).frame(width: ContentView.latoReattore, height: ContentView.latoReattore)   // le coordinate sopra il cuore, niente sopra di loro
         }
         .frame(width: 240, height: 240)

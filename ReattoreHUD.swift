@@ -5,6 +5,8 @@ import SwiftUI
 /// Azzurro quando aspetta e ascolta; diventa un'intelligenza arancione, più agitata, quando pensa e parla.
 struct Reattore: View {
     let fase: Fase
+    /// MARK XVI: piccolo accanto alle icone (si scrive): tutta la sua luce anche in attesa, se no a 34 punti si perde.
+    var piccolo = false
     @Environment(\.jarvisCoperto) private var coperto    // 26 ott sera: sotto Studio o Social si ferma sull'ultimo fotogramma
 
     @State private var calore: Double = 0          // 0 = azzurro, 1 = arancione (valore di partenza della transizione)
@@ -39,6 +41,7 @@ struct Reattore: View {
         }
         .onAppear { impostaObiettivo(animato: false) }
         .onChange(of: fase) { impostaObiettivo(animato: true) }
+        .onChange(of: piccolo) { impostaObiettivo(animato: true) }
         .accessibilityHidden(true)
     }
 
@@ -49,7 +52,7 @@ struct Reattore: View {
         calore = animato ? miscela(adesso: Date()) : nuovo
         obiettivo = nuovo
         inizioTransizione = animato ? Date() : .distantPast
-        let adesso = Date(), v: Double = fase == .attesa ? 0 : 1
+        let adesso = Date(), v: Double = fase == .attesa && !piccolo ? 0 : 1
         voceDa = animato ? voceDolce(adesso) : v
         voceA = v
         voceInizio = animato ? adesso : .distantPast
