@@ -5203,3 +5203,4 @@ Il numero resta 16.0 (1) (nessuna misura della 16.0 arrivata dal telefono). Part
 - **Non toccati:** cervello, ascolto, telefonata, grafica, suoni, mockup. **Apple Watch:** nessuna modifica (Studio, foto della chat, Travel e Satellite a tutto schermo sono dell'iPhone). Costo API 0 $.
 - **Prove:** banco dello Studio finto 6 casi (pronto, 3 s di caricamento, chiuso, comando fallito che non si ripete, mai pronto), dialogo, voce 348, palco 151, frasi 111, gesti 289: tutte verdi.
 - **Da provare sul telefono:** «Jarvis, apri lo Studio e metti i raggi X»; una foto allegata e una domanda lunga a voce.
+- **Controllo di GitHub:** primo giro (64662d3) **VERDE alle 03:49: 0 errori, 0 warning, prove del dialogo, della voce e del palco verdi** (16 minuti, gratis). 0 $. Pronta per l'Archive.
