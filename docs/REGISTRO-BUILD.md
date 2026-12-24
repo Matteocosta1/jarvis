@@ -5192,3 +5192,12 @@ Il numero resta 16.0 (1). Cervello, ascolto, telefonata, grafica, suoni e mockup
 - **Apple Watch:** nessuna modifica: la chat a righe, la misura e i suoni delle sezioni sono dell'iPhone.
 - **Da provare sul telefono:** i 120 Hz (ora si misurano), i suoni, le vibrazioni, i pizzichi, la voce vera.
 - **Controllo di GitHub:** primo giro senza Mac liberi, **il secondo (757803d) VERDE alle 22:29: 0 errori, 0 warning, prove del dialogo, della voce e del palco verdi** (15 minuti, gratis). 0 $. Pronta per l'Archive.
+
+## 24 dic 2026, 03:19 · CERVELLO, CONFERMA DELLE AZIONI: IL PACCO SIGILLATO (il signore: «falla con "massima competenza" su un ramo separato e quando abbiamo credito si testa»)
+**Non pubblicato.** Ramo `claude/conferma-azioni`. In produzione resta la versione 345. Costo 0 $.
+- **Cosa non andava** (codice del 15 dic, uguale in produzione): dopo un fermo il sì riconosceva l'azione da pochi campi (non testo, comando, mittente, giorno, percorso); bastava un «ok» dentro una frase qualsiasi; se il turno del sì non rileggeva niente da fuori il controllo non partiva affatto (il fermo del 13 dic è ancora segnato: quel sì è passato senza controllo); si ricordava una sola azione; due «sì» uguali di fila restavano fermi.
+- **Come funziona adesso:** l'azione fermata si mette da parte intera (`conferma_attesa` in `jarvis_cache`, fino a 12, 45 minuti come una conversazione). Col sì parte solo quella, coi dati messi da parte e una volta sola. Il sì è solo un sì, e deve rispondere alla domanda su quell'azione. Dati diversi: al modello tornano quelli confermati e la rifà nello stesso turno. Un «no» chiude le attese.
+- **Il caso scoperto** (secondo commit, si toglie da solo): con un fermo in attesa, un'azione che esce o cancella, con qualunque strumento, parte solo se la chiede lui in quella frase o se ha detto lui il dato che cambia. Gli ordini suoi passano come sempre.
+- **Non toccati:** istruzioni del cervello, ascolto, telefonata, le conferme per portare un ramo e per scrivere nel database.
+- **Prova:** `node --experimental-strip-types --no-warnings supabase/prove/prova-conferma.mjs` (sul codice vero, gratis): 230 casi e 20.000 conversazioni a caso, tutto giusto. Rompendo il codice apposta in 8 punti la prova se ne accorge ogni volta. Ha trovato lei un buco della prima stesura (stesso testo, altro numero).
+- **Da fare col credito (dopo il 30), col suo via:** pubblicazione da sola, poi il test a voce.

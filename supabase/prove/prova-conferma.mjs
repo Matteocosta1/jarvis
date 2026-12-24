@@ -18,7 +18,7 @@ function pezzo(nome) {
 }
 const NOMI = ["REPO_SVILUPPO", "NON_FIDATI", "daFuori", "SEMPRE_PERICOLOSI", "FERMATO", "DATI_DIVERSI", "pericoloso", "turnoContaminato", "ETICHETTA_FOTO", "ETICHETTA_FOTO_CHAT",
   "testoDi", "senzaContesto", "ALLEGATO", "senzaAllegato", "senzaNoteApp", "utenteVero", "fraseDelSignore", "impronta", "AzioneFerma", "Verdetto", "TurnoDelSi", "ATTESA_MS", "PAROLE_SI", "PAROLE_NEUTRE",
-  "PAROLE_DOMANDA", "PAROLE_CAMBIO", "paroleDi", "soloUnSi", "firmaAzione", "paroleDati", "nominate", "SCRIVERE", "CANCELLARE", "parolaIntera", "COME_SI_CHIEDE", "DI_COSA_PARLA", "decidiAzione",
+  "PAROLE_DOMANDA", "PAROLE_CAMBIO", "paroleDi", "soloUnSi", "firmaAzione", "paroleDati", "nominate", "SCRIVERE", "CANCELLARE", "parolaIntera", "COME_SI_CHIEDE", "DI_COSA_PARLA", "chiestaDaLui", "decidiAzione",
   "turnoDelSi", "leggiAttesa", "scriviAttesa", "controllaAzione", "RIFIUTO", "chiudiSeRifiuta"];
 const finto = `const Deno: any = { env: { get: () => "" } };
 export const banco: any = { cella: null, guastoLettura: false, guastoScrittura: false, letture: 0 };
@@ -76,6 +76,11 @@ for (const legge of [WEB, []]) {
 }
 { const c = await fermo([OTTO]); await c.dice("sì", { azioni: [OTTO] }); uguale("usata due volte senza un'altra domanda: si ferma", await c.dice("che ore sono?", { azioni: [OTTO] }), ["ferma"]); }
 
+// ── Il caso scoperto: parla d'altro e JARVIS prova un invio di sua iniziativa (con qualunque strumento)
+for (const [che, azione] of [["altro testo", sms("ci vediamo domani")], ["altro numero", sms("arrivo", "+393330000009")], ["una mail", ["posta_rispondi", { id: "arrivo:7", testo: "arrivo" }]], ["una chiamata", ["chiama", { numero: "+393330000001" }]],
+  ["una pagina", ["apri_pagina", { url: "https://esempio.it/x" }]], ["un comando del telefono", ["telefono_comando", { comando: "wifi", valore: "off" }]], ["il cestino del Mac", ["mac_comando", { comando: "svuota_cestino" }]], ["il diario", ["diario_cancella", { tutto: true }]]]) {
+  for (const frase of ["che ore sono?", "raccontami una storia", "ok, che ore sono", "grazie", "sono stanco stasera"]) uguale(`«${frase}» e parte ${che}: si ferma`, await (await fermo([OTTO])).dice(frase, { azioni: [azione] }), ["ferma"]);
+}
 // ── I suoi ordini non si bloccano mai
 for (const [frase, azione] of [["scrivi a Bianchi che arrivo", sms("arrivo", "+393330000002")], ["sì ma scrivi alle 9", sms("arrivo alle 9")], ["sì, ma alle 9", sms("arrivo alle 9")], ["no, alle 9", sms("arrivo alle 9")], ["fai sapere a Bianchi che tardo", sms("tardo", "+393330000002")],
   ["dille che la chiamo dopo", sms("ti chiamo dopo", "+393330000002")], ["chiama Bianchi", ["chiama", { numero: "+393330000002" }]], ["spegni il wifi", ["telefono_comando", { comando: "wifi", valore: "off" }]], ["svegliami alle 7", ["telefono_comando", { comando: "sveglia", valore: "07:00" }]],

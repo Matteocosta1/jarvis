@@ -707,6 +707,17 @@ const DI_COSA_PARLA: Record<string, RegExp> = {
   memoria_salva: parolaIntera("salv\\p{L}*|memoria|ricord\\p{L}*|segn\\p{L}*|annot\\p{L}*"), apri_pagina: parolaIntera("pagina|sito|link"), archivio_apri: parolaIntera("file|documento|archivio"),
   telefono_comando: /$^/, mac_comando: /$^/, comando_app: /$^/,
 };
+/// Dopo un fermo: quest'azione l'ha chiesta lui adesso? O la chiede («scrivi a Bianchi che arrivo») o ha detto lui il dato che cambia
+/// («sì, ma alle 9»). Per i comandi basta che nomini il comando («spegni il wifi»).
+function chiestaDaLui(nome: string, input: Record<string, any>, frase: string, ferme: AzioneFerma[]): boolean {
+  const come = COME_SI_CHIEDE[nome];
+  if (!come || come.test(frase)) return true;
+  const parole = new Set(paroleDi(frase));
+  if (nome === "telefono_comando" || nome === "mac_comando") return [...paroleDati(input)].some((p) => parole.has(p));
+  if (frase.includes("?") || [...parole].some((p) => PAROLE_DOMANDA.has(p))) return false;
+  const gia = new Set(ferme.filter((a) => a.nome === nome).flatMap((a) => [...paroleDati(a.input)]));
+  return gia.size > 0 && [...paroleDati(input)].some((p) => !gia.has(p) && parole.has(p));
+}
 /// La decisione, senza database (la prova `supabase/prove/prova-conferma.mjs` gira su questa).
 /// Senza fermi in attesa tutto va come sempre: turno pulito, passa; turno che ha letto testo da fuori, si ferma. Con un fermo in attesa:
 /// col sì del signore parte solo l'azione messa da parte; un'altra, con qualunque strumento, solo se la chiede lui in quella frase.
@@ -730,7 +741,7 @@ function decidiAzione(nome: string, input: Record<string, any>, contaminato: boo
     const parla = nominate(input, t.domanda), suQuesta = parla > 0 || (COME_SI_CHIEDE[nome]?.test(t.domanda) ?? true);
     return suQuesta && !vive.some((a) => !a.chiusa && a.nome !== nome && nominate(a.input, t.domanda) > parla) ? { esito: "passa", input, attesa: null } : ferma();
   }
-  return !contaminato && !uguale ? { esito: "passa", input, attesa: null } : ferma();
+  return !contaminato && !uguale && chiestaDaLui(nome, input, t.frase, vive) ? { esito: "passa", input, attesa: null } : ferma();
 }
 /// Il turno si riconosce dalle ultime battute e dalla frase: la ripresa dal telefono ha le stesse, un secondo «sì» uguale al primo no.
 async function turnoDelSi(lavoro: any[]): Promise<TurnoDelSi> {
