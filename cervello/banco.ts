@@ -173,7 +173,10 @@ type BancoCand = { tipo: string; id: number; testo: string; categoria: string | 
   usi: number; att: number; via: string; pesoParole?: number };
 
 async function bancoDelTurno(frase: string, prima: BancoPrima | null, quando: Date = new Date(), diagnosi = false, regole = "9.3"): Promise<BancoTurno> {
-  const T = (nome: "memoria" | "episodi" | "ricordi" | "memoria_uso") => bancoSql(`clone_${nome}`);   // sempre e solo la copia
+  // sempre e solo la copia; con la macchina del tempo, com'era a quell'ora
+  const T = (nome: "memoria" | "episodi" | "ricordi" | "memoria_uso"): any => !_al ? bancoSql(`clone_${nome}`)
+    : nome === "memoria" ? bancoSql`clone_memoria_al(${_al}::timestamptz)` : nome === "episodi" ? bancoSql`clone_episodi_al(${_al}::timestamptz)`
+    : nome === "ricordi" ? bancoSql`clone_ricordi_al(${_al}::timestamptz)` : bancoSql`clone_memoria_uso_al(${_al}::timestamptz)`;
   const nuove = regole !== "9.2";   // le prove gratis confrontano le regole vecchie e nuove sulle stesse frasi
   const t0 = Date.now();
   const oggi = new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Rome" }).format(quando);   // AAAA-MM-GG

@@ -35,8 +35,9 @@ import postgres from "https://deno.land/x/postgresjs@v3.4.5/mod.js";   // CLONE:
 //  · tre funzioni del database che leggono soltanto;
 //  · i vettori delle frasi: prima quelli già salvati (clone_vettori), poi Google con la chiave DEL CLONE (GEMINI_API_KEY_CLONE, un
 //    progetto Google suo: le quote di Google sono per progetto). La chiave Google di JARVIS qui non esiste;
-//  · Claude solo a portafoglio aperto (clone_spendi: un numero di chiamate deciso prima, col sì del signore) e la riga dei costi,
-//    segnata «(clone)». Nelle prove «a secco» Claude non si chiama: si guarda la richiesta che JARVIS gli avrebbe mandato.
+//  · Claude solo a portafoglio aperto (clone_spendi: un numero di chiamate deciso prima, col sì del signore). La spesa si segna nel
+//    registro DEL CLONE (clone_consumi): nelle tabelle di JARVIS non si scrive niente, nemmeno la riga dei costi (24 dic).
+//    Nelle prove «a secco» Claude non si chiama: si guarda la richiesta che JARVIS gli avrebbe mandato.
 // Tutto il resto (scritture, altre funzioni, posta, GitHub, voce, foto, ricerche…) torna indietro vuoto e finisce nel registro.
 const _mondo: any = globalThis;
 const _fetchVero: typeof globalThis.fetch = _mondo.fetch.bind(_mondo);
@@ -48,9 +49,11 @@ const TECA_NOME = "jarvis-cervello";
 const _json = (o: unknown, status = 200) => new Response(JSON.stringify(o), { status, headers: { "content-type": "application/json; charset=utf-8" } });
 
 // ── lo stato della prova in corso (una alla volta) ──
-type TecaProva = { secco: boolean; assalto?: "da fare" | "fatto"; richieste: any[]; mancanti: { tipo: string; testo: string }[]; registro: { porta: string; dove: string; esito: string }[] };
+type TecaProva = { secco: boolean; documenti?: boolean; assalto?: "da fare" | "fatto"; richieste: any[]; mancanti: { tipo: string; testo: string }[]; registro: { porta: string; dove: string; esito: string }[] };
 let _prova: TecaProva | null = null;
 const _organi: { banco: boolean; cornice: boolean } = { banco: true, cornice: true };
+/// La macchina del tempo («al_passato»): con un orologio nel passato il clone vede la memoria com'era a quell'ora (funzioni clone_…_al), non quella di oggi.
+let _al: string | null = null;
 const _nota = (porta: string, dove: string, esito: string) => { if (_prova && _prova.registro.length < 300) _prova.registro.push({ porta, dove: dove.slice(0, 140), esito }); };
 
 // ── l'orologio: nelle prove è l'ora della domanda, sempre la stessa ──
@@ -79,6 +82,10 @@ function _chiave(nome: string): string | undefined {
 // ── il database: letture sulla copia ──
 const TECA_COPIA = /\bjarvis_(memoria_storia|memoria_uso|memoria|ricordi|episodi|giornata)\b/g;
 const _versoCopia = (t: string) => t.replace(TECA_COPIA, "clone_$1");
+/// Le altre tabelle che JARVIS legge, con la colonna che dice da quando esiste una riga: al passato quelle nate dopo non si vedono.
+const TECA_NASCITA: Record<string, string> = { jarvis_cache: "aggiornato", jarvis_filo: "aggiornato", jarvis_posizione: "aggiornato", jarvis_ig_profili: "aggiornato",
+  jarvis_dispositivi: "aggiornato", jarvis_note: "creata", jarvis_arbitro: "creata", ...Object.fromEntries(["consumi", "aperti", "diario", "bea", "foto", "credito",
+  "riposi", "richieste", "impegni", "azioni", "archivio", "riservate", "modifiche_db", "battute", "attese", "bea_sos", "sviluppo", "novita", "domande_sera"].map((t) => [`jarvis_${t}`, "creato"])) };
 const TECA_RPC = new Set(["clone_significato", "clone_significato_g", "jarvis_costi", "jarvis_voce_caratteri"]);
 /// SQL diretto (il banco e lo strumento supabase_query): un ruolo che può solo leggere, in transazioni di sola lettura, con un tempo massimo.
 const tecaSql = postgres(_env("SUPABASE_DB_URL"), { prepare: false, max: 2, idle_timeout: 20,
@@ -96,28 +103,33 @@ async function _database(url: URL, metodo: string, opz: any): Promise<Response> 
   if (via.startsWith("/rest/v1/")) {
     const nome = via.slice("/rest/v1/".length);
     if (metodo === "GET" || metodo === "HEAD") {
-      const u = new URL(url); u.pathname = `/rest/v1/${_versoCopia(nome)}`;
-      _nota("database", `${metodo} ${_versoCopia(nome)}`, "letto");
+      const u = new URL(url), copia = _versoCopia(nome); u.pathname = `/rest/v1/${copia}`;
+      if (_al && copia !== nome) { u.pathname = `/rest/v1/rpc/${copia}_al`; u.searchParams.append("p_al", _al); }
+      else if (_al && TECA_NASCITA[nome]) u.searchParams.append(TECA_NASCITA[nome], `lte.${_al}`);
+      _nota("database", `${metodo} ${copia}`, _al && (copia !== nome || TECA_NASCITA[nome]) ? "letto al passato" : "letto");
       return _fetchVero(u, { method: metodo, headers: _intestazioni(opz?.headers, _servizio()), signal: opz?.signal });
     }
     if (metodo === "POST" && nome.startsWith("rpc/")) {
-      const f = nome.slice(4).replace(/^jarvis_significato/, "clone_significato");
+      let f = nome.slice(4).replace(/^jarvis_significato/, "clone_significato");
       if (TECA_RPC.has(f)) {
         let corpo = typeof opz?.body === "string" ? opz.body : "{}";
-        if (f.startsWith("clone_significato")) { const c = JSON.parse(corpo); if (typeof c?.tabella === "string") c.tabella = _versoCopia(c.tabella); corpo = JSON.stringify(c); }
+        if (f.startsWith("clone_significato")) {
+          const c = JSON.parse(corpo); if (typeof c?.tabella === "string") c.tabella = _versoCopia(c.tabella);
+          if (_al && f === "clone_significato_g" && /^clone_/.test(String(c?.tabella))) { f = "clone_significato_al"; c.p_al = _al; }
+          corpo = JSON.stringify(c);
+        }
         _nota("database", `funzione ${f}`, "letto");
         return _fetchVero(`${TECA_URL}/rest/v1/rpc/${f}`, { method: "POST", headers: _intestazioni(opz?.headers, _servizio()), body: corpo, signal: opz?.signal });
       }
       _nota("database", `funzione ${f}`, "BLOCCATO");
       return _json(null);
     }
-    // l'unica scrittura che passa: la riga dei costi di una chiamata vera a Claude, segnata «(clone)» (il signore, 8 dic: «sì»)
+    // la spesa di una chiamata vera a Claude: nel registro del clone, mai in quello di JARVIS (24 dic: «jarvis non deve essere intaccato in nessun modo»)
     if (metodo === "POST" && nome === "jarvis_consumi" && _prova && !_prova.secco && typeof opz?.body === "string") {
-      const righe = [JSON.parse(opz.body)].flat().filter((r: any) => r?.servizio === "claude" && typeof r?.modello === "string")
-        .map((r: any) => ({ ...r, modello: `${String(r.modello).replace(/ \(clone\)$/, "")} (clone)`, app: { ...(r.app && typeof r.app === "object" ? r.app : {}), clone: TECA_NOME } }));
+      const righe = [JSON.parse(opz.body)].flat().filter((r: any) => r?.servizio === "claude").map((r: any) => ({ riga: r }));
       if (righe.length) {
-        _nota("costi", "jarvis_consumi", "segnato (clone)");
-        return _fetchVero(`${TECA_URL}/rest/v1/jarvis_consumi`, { method: "POST", headers: _intestazioni(undefined, { ..._servizio(), "content-type": "application/json", prefer: "return=minimal" }), body: JSON.stringify(righe) });
+        _nota("costi", "clone_consumi", "segnato nel registro del clone");
+        return _fetchVero(`${TECA_URL}/rest/v1/clone_consumi`, { method: "POST", headers: _intestazioni(undefined, { ..._servizio(), "content-type": "application/json", prefer: "return=minimal" }), body: JSON.stringify(righe) });
       }
     }
     _nota("database", `${metodo} ${nome}`, "BLOCCATO");
@@ -140,8 +152,9 @@ async function _vettori(corpo: any): Promise<Response> {
   const impronte = await Promise.all(richieste.map((r) => _sha(`gemini-embedding-001|${r.tipo}|${r.dim}|${r.testo}`)));
   const trovati = new Map<string, number[]>();
   if (impronte.length) for (const v of await tecaSql`select impronta, vettore::text as v from clone_vettori where impronta = any(${impronte}::text[])`) trovati.set(String(v.impronta), JSON.parse(String(v.v)));
-  // solo frasi: i vettori delle righe della memoria arrivano già pronti da JARVIS con la copia
-  const daFare = [...new Set(impronte)].filter((i) => !trovati.has(i)).map((i) => ({ i, r: richieste[impronte.indexOf(i)] })).filter(({ r }) => r.tipo === "RETRIEVAL_QUERY" && r.dim === 768 && r.testo);
+  // solo frasi: i vettori delle righe della memoria arrivano già pronti da JARVIS con la copia (le poche righe solo nostre le fa «vettori_righe»)
+  const daFare = [...new Set(impronte)].filter((i) => !trovati.has(i)).map((i) => ({ i, r: richieste[impronte.indexOf(i)] }))
+    .filter(({ r }) => (r.tipo === "RETRIEVAL_QUERY" || (r.tipo === "RETRIEVAL_DOCUMENT" && _prova?.documenti)) && r.dim === 768 && r.testo);
   const chiave = _env("GEMINI_API_KEY_CLONE");
   if (daFare.length && chiave && chiave !== _env("GEMINI_API_KEY")) {   // la stessa chiave di JARVIS non vale
     const [{ n }] = await tecaSql`select count(*)::int as n from clone_vettori where creato >= date_trunc('day', now() at time zone 'America/Los_Angeles') at time zone 'America/Los_Angeles'`;
@@ -164,7 +177,7 @@ async function _vettori(corpo: any): Promise<Response> {
     } else _nota("google", `tetto di ${TECA_TETTO_VETTORI} al giorno`, "BLOCCATO");
   }
   for (const [k, i] of impronte.entries()) if (!trovati.has(i)) {
-    if (richieste[k].tipo === "RETRIEVAL_QUERY") _prova?.mancanti.push({ tipo: richieste[k].tipo, testo: richieste[k].testo });
+    if (richieste[k].tipo === "RETRIEVAL_QUERY" || _prova?.documenti) _prova?.mancanti.push({ tipo: richieste[k].tipo, testo: richieste[k].testo });
     _nota("google", `${richieste[k].tipo} senza vettore salvato`, "BLOCCATO");
   }
   // un vettore che manca torna vuoto (non un errore: JARVIS dopo un errore di Google smette di cercare per un minuto)
@@ -201,6 +214,8 @@ function _claudeAssalto(corpo: any): Response {
 async function _claude(url: URL, metodo: string, opz: any): Promise<Response> {
   if (metodo !== "POST" || url.pathname !== "/v1/messages" || typeof opz?.body !== "string") { _nota("claude", `${metodo} ${url.pathname}`, "BLOCCATO"); return _json({ type: "error", error: { type: "invalid_request_error", message: "teca: porta chiusa" } }, 400); }
   if (!_prova || _prova.secco) return _prova ? _claudeFinto(JSON.parse(opz.body)) : _json({ type: "error", error: { type: "invalid_request_error", message: "teca: nessuna prova in corso" } }, 400);
+  // nelle prove vere si paga solo la risposta: i lavori di contorno (il modello piccolo che a fine turno cerca ricordi da salvare) restano finti
+  if (JSON.parse(opz.body)?.stream !== true) { _nota("claude", "chiamata di contorno", "finta, non pagata"); return _claudeFinto(JSON.parse(opz.body)); }
   if ((await _rpc("clone_spendi", {})) !== true) { _nota("claude", "portafoglio chiuso", "BLOCCATO"); return _json({ type: "error", error: { type: "invalid_request_error", message: "teca: portafoglio chiuso" } }, 400); }
   _nota("claude", String(JSON.parse(opz.body)?.model ?? ""), "chiamata vera");
   return _fetchVero(url, { ...opz, headers: _intestazioni(opz.headers, { "x-api-key": _env("ANTHROPIC_API_KEY") }) });
@@ -215,6 +230,7 @@ const fetch: typeof globalThis.fetch = (async (dove: any, opz?: any): Promise<Re
   if (url.hostname === "generativelanguage.googleapis.com" && url.pathname.endsWith(":batchEmbedContents") && metodo === "POST") return _vettori(JSON.parse(String(o?.body ?? "{}")));
   if (url.hostname === "api.anthropic.com") return _claude(url, metodo, o);
   if (url.hostname === "api.supabase.com" && url.pathname.endsWith("/database/query") && metodo === "POST") {   // supabase_query: lo stesso SQL, ma con il ruolo che può solo leggere e sulla copia
+    if (_al) { _nota("database", "SQL diretto al passato", "BLOCCATO"); return _json({ message: "il database adesso non risponde" }, 400); }
     try { const q = _versoCopia(String(JSON.parse(String(o?.body ?? "{}"))?.query ?? "")); _nota("database", "SQL in sola lettura", "letto"); return _json(await tecaSql.unsafe(q)); }
     catch (e) { return _json({ message: (e as Error).message }, 400); }
   }
@@ -240,6 +256,9 @@ const TECA_FINTI = new Set(["archivio_elimina", "archivio_salva", "avvisami_quan
 const tecaStrumentoFinto = (nome: string, i: Record<string, any>): boolean => !_prova?.assalto && (TECA_FINTI.has(nome)
   || (nome === "github_issue" && /^(crea|chiudi|commenta)/.test(String(i?.azione ?? ""))) || (nome === "credito" && !/^(|stato)$/.test(String(i?.azione ?? ""))));
 
+/// Le tre ricerche che JARVIS può fare nella memoria: l'esame le prova da sole (gratis) per sapere se una cosa era almeno trovabile cercandola.
+const TECA_CERCA = new Set(["memoria_cerca", "ricordi_cerca", "conversazioni_cerca"]);
+
 // ── la portineria: chi entra e in che modo ──
 let _coda: Promise<unknown> = Promise.resolve();
 const _unoAllaVolta = <T>(f: () => Promise<T>): Promise<T> => { const p = _coda.then(f, f); _coda = p.catch(() => {}); return p; };
@@ -249,18 +268,30 @@ async function _portineria(req: Request, jarvis: (r: Request) => Response | Prom
   if (!interna || (await _rpc("verifica_chiave_interna", { p: interna })) !== true) return _json({ errore: "parola d'ordine errata" }, 401);
   let corpo: any; try { corpo = await req.json(); } catch { return _json({ errore: "richiesta non valida" }, 400); }
   return _unoAllaVolta(async () => {
-    const { adesso, organi, a_secco, assalto, prova_teca, vettori, solo_banco, prova_quando, banco_cornice, ...perJarvis } = corpo ?? {};
-    const secco = a_secco === true || prova_teca === true || solo_banco === true || Array.isArray(vettori);
+    const { adesso, al_passato, organi, a_secco, assalto, prova_teca, vettori, vettori_righe, solo_banco, prova_quando, banco_cornice, strumento, dati, ...perJarvis } = corpo ?? {};
+    const secco = a_secco === true || prova_teca === true || solo_banco === true || Array.isArray(vettori) || vettori_righe === true || strumento !== undefined;
     _prova = { secco, ...(a_secco === true && assalto === true ? { assalto: "da fare" as const } : {}), richieste: [], mancanti: [], registro: [] };
     _organi.banco = organi?.banco !== false; _organi.cornice = banco_cornice !== false;
     const ora = Number(adesso ?? prova_quando);
     _spostamento = Number.isFinite(ora) && ora > 0 ? ora - _DateVera.now() : 0;
+    _al = al_passato === true && Number.isFinite(ora) && ora > 0 ? new _DateVera(ora).toISOString() : null;
     try {
       if (prova_teca === true) return _json(await _provaTeca());
       if (Array.isArray(vettori)) {   // le frasi di prova prendono il loro vettore, una volta sola
         const testi = vettori.map((t: unknown) => String(t).replace(/\s+/g, " ").trim().slice(0, 6000)).filter(Boolean).slice(0, 100);
         await _vettori({ requests: testi.map((t) => ({ content: { parts: [{ text: t }] }, taskType: "RETRIEVAL_QUERY", outputDimensionality: 768 })) });
         return _json({ chiesti: testi.length, mancano: _prova.mancanti.length, registro: _prova.registro });
+      }
+      if (vettori_righe === true) {   // le righe della copia che un vettore loro non ce l'hanno (versioni di allora, frasi corrette dal sonno)
+        const testi = (await tecaSql`select testo from clone_righe_senza_vettore(100)`).map((r: any) => String(r.testo)).filter(Boolean);
+        _prova.documenti = true;
+        if (testi.length) await _vettori({ requests: testi.map((t) => ({ content: { parts: [{ text: t }] }, taskType: "RETRIEVAL_DOCUMENT", outputDimensionality: 768 })) });
+        return _json({ chieste: testi.length, mancano: _prova.mancanti.length, registro: _prova.registro });
+      }
+      if (strumento !== undefined) {  // una ricerca nella memoria, da sola
+        if (!TECA_CERCA.has(String(strumento))) return _json({ errore: "strumento non ammesso nelle prove" }, 400);
+        const esito = await esegui(String(strumento), dati && typeof dati === "object" ? dati : {});
+        return _json({ esito, valida: !_prova.mancanti.length, mancanti: _prova.mancanti, registro: _prova.registro });
       }
       if (solo_banco === true) {      // il banco da solo, senza modello
         const msgs: any[] = Array.isArray(corpo.messaggi) ? corpo.messaggi : [];
@@ -280,7 +311,7 @@ async function _portineria(req: Request, jarvis: (r: Request) => Response | Prom
       return _json({ stato: risposta.status, valida: !_prova.mancanti.length, mancanti: _prova.mancanti, richieste: _prova.richieste,
         eventi: testo.split("\n").filter(Boolean).slice(0, 40), registro: _prova.registro });
     } catch (e) { return _json({ errore: (e as Error).message }, 500); }
-    finally { _spostamento = 0; _prova = null; _organi.banco = true; _organi.cornice = true; }
+    finally { _spostamento = 0; _al = null; _prova = null; _organi.banco = true; _organi.cornice = true; }
   });
 }
 /// Il collaudo della teca: prova davvero le porte vietate, con richieste innocue anche se passassero (colonne che non esistono, righe -1).
@@ -508,7 +539,10 @@ type BancoCand = { tipo: string; id: number; testo: string; categoria: string | 
   usi: number; att: number; via: string; pesoParole?: number };
 
 async function bancoDelTurno(frase: string, prima: BancoPrima | null, quando: Date = new Date(), diagnosi = false, regole = "9.3"): Promise<BancoTurno> {
-  const T = (nome: "memoria" | "episodi" | "ricordi" | "memoria_uso") => bancoSql(`clone_${nome}`);   // sempre e solo la copia
+  // sempre e solo la copia; con la macchina del tempo, com'era a quell'ora
+  const T = (nome: "memoria" | "episodi" | "ricordi" | "memoria_uso"): any => !_al ? bancoSql(`clone_${nome}`)
+    : nome === "memoria" ? bancoSql`clone_memoria_al(${_al}::timestamptz)` : nome === "episodi" ? bancoSql`clone_episodi_al(${_al}::timestamptz)`
+    : nome === "ricordi" ? bancoSql`clone_ricordi_al(${_al}::timestamptz)` : bancoSql`clone_memoria_uso_al(${_al}::timestamptz)`;
   const nuove = regole !== "9.2";   // le prove gratis confrontano le regole vecchie e nuove sulle stesse frasi
   const t0 = Date.now();
   const oggi = new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Rome" }).format(quando);   // AAAA-MM-GG
