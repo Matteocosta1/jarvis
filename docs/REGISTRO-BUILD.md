@@ -5187,7 +5187,7 @@ Il numero resta 16.0 (1). Cervello, ascolto, telefonata, grafica, suoni e mockup
   4. **`social-token` v14** (prima mancava dal repository): se la chiave in tabella è annullata e nel segreto `INSTAGRAM_TOKEN` ce n'è una nuova che funziona, prende quella.
 - **Trovato e non risolvibile da qui:** dalle 18:15 circa Meta ha chiuso il collegamento di Instagram: SOCIAL e le notifiche di Instagram sono fermi finché il signore non crea una chiave nuova.
   **Rifatto alle 23:09** (chiave nuova creata dal signore, presa da sola da `social-token` v14): profilo, report e giro delle notifiche rispondono di nuovo. Vale fino al 21 feb 2027, si rinnova ogni lunedì. Non provata la pubblicazione.
-- **Non applicato, aspetta la sua risposta:** un secondo indice per la sezione Costi (Supabase ha chiesto conferma e non l'ha avuta).
+- **Sezione Costi (24 dic, 02:26, il signore: «sì»):** indice `jarvis_consumi_conti` (`supabase/sql/2026-12-24-consumi-indice-conti.sql`): la lettura di un mese passa da 15.501 pagine a 104, stesso risultato. L'indice della sera prima è diventato un doppione: resta finché non si conferma su Supabase di toglierlo.
 - **Prove (qui, sul codice vero):** banco dei gesti 289 verdi (nuova: 60.000 passi con fotogrammi irregolari, doppi e pause fino a 40 s), palco 151, frasi del palco 111, voce 348, dialogo, funzioni di Social 80.
 - **Apple Watch:** nessuna modifica: la chat a righe, la misura e i suoni delle sezioni sono dell'iPhone.
 - **Da provare sul telefono:** i 120 Hz (ora si misurano), i suoni, le vibrazioni, i pizzichi, la voce vera.
