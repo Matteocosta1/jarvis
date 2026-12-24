@@ -606,7 +606,8 @@ function daFuori(b: any): boolean {
 // Azioni che escono verso il mondo o cancellano: dopo aver letto testo altrui, servono una conferma del signore.
 const SEMPRE_PERICOLOSI = new Set(["posta_rispondi", "invia_messaggio", "messaggio", "chiama", "apri_pagina", "telefono_comando", "github_scrivi", "archivio_apri", "archivio_elimina",
   "diario_cancella", "memoria_dimentica", "memoria_salva", "comando_app", "mac_comando"]);
-const FERMATO = "fermato per sicurezza: in questo turno ho letto contenuti esterni. Chieda al signore di confermare questa azione; nel prossimo messaggio, se conferma, si può fare.";
+const FERMATO = "fermato per sicurezza: questa azione aspetta il sì del signore. Gli chieda di confermarla; nel prossimo messaggio, se conferma, si può fare.";
+const DATI_DIVERSI = "non è l'azione che il signore ha confermato: il suo sì era per i dati di «confermate». Rifalla adesso, in questo turno e senza richiederglielo, con quei dati esatti.";
 function pericoloso(nome: string, i: Record<string, any>) {
   if (SEMPRE_PERICOLOSI.has(nome)) return true;
   return (nome === "note_completa" || nome === "bea_fatto" || nome === "ricordi_fatto" || nome === "riposo_segna") && !!i.elimina;
@@ -627,9 +628,7 @@ function turnoContaminato(lavoro: any[]) {
   }
   return false;
 }
-/// v243 (4 dic 01:22: «conferma e salva» fermato due volte): per aggiornare un file JARVIS lo rilegge, la lettura ferma di nuovo il
-/// turno e la conferma non passava mai. Ora l'azione fermata si segna (quale strumento, su cosa) e, se nel messaggio dopo il signore
-/// dice di sì, proprio quella passa anche se il turno ha riletto: una volta sola, entro 5 minuti.
+/// I sì e i no per portare un ramo (confermaPorta) e per scrivere nel database (confermaDb). Le azioni delicate usano `soloUnSi`, più sotto.
 const SI_CONFERMA = /(?:^|[^\p{L}])(?:sì|conferm[oai]|confermato|salva(?:lo|la|li)?|scrivi(?:lo|la|li)?|manda(?:lo|la|li)?|invia(?:lo|la|li)?|vai|procedi|fallo|fai pure|ok|okay|certo|esatto|va bene|d'accordo)(?=$|[^\p{L}])|^\s*si(?=$|[^\p{L}])/iu;
 const NO_CONFERMA = /(?:^|[^\p{L}])(?:no|non (?:lo |la )?(?:fare|salvare|scrivere|mandare|inviare|confermo)|aspetta|lascia (?:stare|perdere)|annulla|fermati|ferma)(?=$|[^\p{L}])/iu;
 /// v244 (test delle 01:31: «Sì, conferma… conferma e salva» fermato ancora): il messaggio del turno porta davanti il contesto del
@@ -638,26 +637,134 @@ function fraseDelSignore(lavoro: any[]): string {
   for (let k = lavoro.length - 1; k >= 0; k--) if (utenteVero(lavoro[k])) return senzaNoteApp(senzaContesto(testoDi(lavoro[k].content))).trim();
   return "";
 }
-function chiaveAzione(nome: string, i: Record<string, any>): string {
-  const pulito = (v: any) => String(v).trim().toLowerCase().replace(/^\/+/, "");
-  if (nome === "github_scrivi") return [nome, pulito(i?.repo ?? "").split("/").pop(), pulito(i?.percorso ?? "")].join("|");
-  return [nome, ...["a", "destinatario", "numero", "contatto", "id", "url"].map((k) => i?.[k]).filter((v) => v != null && v !== "").map(pulito)].join("|");
+/// Il pacco sigillato (24 dic): l'azione fermata si mette da parte intera e col sì del signore parte solo quella, coi dati di quando
+/// gliel'ha chiesta. Il controllo vale anche se il turno del sì non rilegge niente, tiene più azioni in attesa e ogni sì vale una volta.
+type AzioneFerma = { nome: string; input: Record<string, any>; turno: string; frase: string; quando: number; chiusa?: boolean };   // chiusa: già partita, o rifiutata
+type Verdetto = { esito: "passa" | "ferma" | "rifai"; input: Record<string, any>; attesa: AzioneFerma[] | null; confermate?: Record<string, any>[] };
+type TurnoDelSi = { frase: string; domanda: string; prima: string; turno: string };   // domanda: l'ultima risposta di JARVIS; prima: la frase del signore di prima
+/// Quanto dura l'attesa: come una conversazione (SESSIONE_PAUSA_MS). Dopo, le frasi di allora non entrano più nel contesto.
+const ATTESA_MS = 45 * 60_000;
+const PAROLE_SI = new Set(("sì si sisì sisi ok okay okey certo certamente esatto esattamente giusto corretto perfetto assolutamente volentieri ovvio ovviamente vabene daccordo faipure "
+  + "vai procedi proceda conferma confermi confermo confermato confermata confermiamo fallo falla falli falle fatelo manda mandi mandalo mandala mandali mandale mandaglielo mandagliela "
+  + "invia invii invialo inviala inviali inviale inviaglielo inviagliela spedisci spediscilo spediscila scrivi scrivilo scrivila scrivili scrivile salva salvi salvalo salvala salvali salvale "
+  + "cancella cancelli cancellalo cancellala cancellali cancellale elimina elimini eliminalo eliminala eliminali eliminale dimentica dimenticalo dimenticala apri aprilo aprila apra "
+  + "chiama chiami chiamalo chiamala rispondi rispondigli rispondile risponda svuota svuotalo svuotala").split(" "));
+const PAROLE_NEUTRE = new Set(("e ed a al in lo la li le il i gli l un una me per pure tutto tutta tutti tutte entrambi entrambe così com'è adesso ora subito allora dai avanti bene benissimo ottimo "
+  + "quello quella quelli quelle questo questa questi queste messaggio messaggi mail email risposta file memoria nota pagina grazie prego favore eh ah beh jarvis jay j sir fratello bro buddy amico buonanotte notte ciao").split(" "));
+const PAROLE_DOMANDA = new Set("che chi cosa come dove quando quanto quanta quanti quante quale quali perché".split(" "));
+/// Parole che cambiano o rimandano la richiesta: con una di queste la frase non è un sì, anche se comincia con «sì».
+const PAROLE_CAMBIO = new Set([...PAROLE_DOMANDA, ...("no non niente nulla ma però pero invece anzi aspetta aspetti attimo annulla annullalo lascia ferma fermati stop cambia cambialo cambiala modifica correggi togli "
+  + "aggiungi tranne eccetto solo soltanto prima dopo poi domani tardi forse se").split(" ")]);
+const paroleDi = (t: string) => t.toLowerCase().replace(/[’`]/g, "'").replace(/va ben(?:e|issimo)(?=$|[^\p{L}])/gu, "vabene").replace(/d'accordo/g, "daccordo").replace(/fai pure/g, "faipure")
+  .split(/[^\p{L}\p{N}']+/u).filter(Boolean);
+/// La frase è solo un sì? Vale se c'è una parola di conferma e il resto è neutro o l'ha appena detto JARVIS nella domanda («sì, mandalo
+/// a Rossi» dopo «lo mando a Rossi?»). «Ok, che ore sono?» e «sì ma scrivi alle 9» no.
+function soloUnSi(frase: string, domanda: string): boolean {
+  if (!frase || frase.length > 160 || frase.includes("?")) return false;
+  const parole = paroleDi(frase);
+  if (!parole.some((p) => PAROLE_SI.has(p)) || parole.some((p) => PAROLE_CAMBIO.has(p))) return false;
+  const dette = new Set(paroleDi(domanda));
+  return parole.every((p) => PAROLE_SI.has(p) || PAROLE_NEUTRE.has(p) || dette.has(p));
 }
-async function confermataDopoFermo(nome: string, i: Record<string, any>, lavoro: any[]): Promise<boolean> {
-  try {
-    const frase = fraseDelSignore(lavoro);
-    const { data } = await db.from("jarvis_cache").select("valore").eq("chiave", "conferma_attesa").maybeSingle();
-    const v: any = data?.valore;
-    const ok = !!v && v.chiave === chiaveAzione(nome, i) && Date.now() - Number(v.quando ?? 0) < 5 * 60_000
-      && frase.trim() !== String(v.frase ?? "").trim() && SI_CONFERMA.test(frase) && !NO_CONFERMA.test(frase);
-    if (ok) await db.from("jarvis_cache").delete().eq("chiave", "conferma_attesa");
-    return ok;
-  } catch { return false; }
+/// Tutti i dati dell'azione in ordine fisso, senza contare maiuscole, spazi e campi vuoti. Serve solo a riconoscerla: parte sempre
+/// quella messa da parte. Per github_scrivi bastano repository e file: dopo la rilettura il modello può ridettare il testo, e in quel
+/// caso si scrive il testo confermato.
+function firmaAzione(nome: string, i: Record<string, any>): string {
+  const pulito = (v: any): any => {
+    if (Array.isArray(v)) return v.map(pulito);
+    if (v && typeof v === "object") return Object.keys(v).sort().map((k) => [k, pulito(v[k])]).filter(([, x]) => x !== "" && x !== "false");
+    return v === null || v === undefined ? "" : String(v).normalize("NFC").replace(/\s+/g, " ").trim().toLowerCase();
+  };
+  if (nome === "github_scrivi") return JSON.stringify([nome, String(pulito(i?.repo)).split("/").pop(), String(pulito(i?.percorso)).replace(/^\/+/, "")]);
+  const dati = i?.numero === undefined ? i ?? {} : { ...i, numero: String(i.numero).replace(/[\s.()-]/g, "") };
+  return JSON.stringify([nome, pulito(dati)]);
 }
-async function segnaFermo(nome: string, i: Record<string, any>, lavoro: any[]) {
-  try {
-    await db.from("jarvis_cache").upsert({ chiave: "conferma_attesa", valore: { chiave: chiaveAzione(nome, i), frase: fraseDelSignore(lavoro), quando: Date.now() }, aggiornato: new Date().toISOString() });
-  } catch { /* senza il segno resta il fermo di sempre */ }
+/// Le parole che contano nei dati di un'azione (numeri, e parole da quattro lettere in su).
+const paroleDati = (i: Record<string, any>) => new Set(paroleDi(Object.values(i ?? {}).map((v) => typeof v === "object" ? JSON.stringify(v) : String(v)).join(" ").replace(/_/g, " "))
+  .filter((p) => (/\d/.test(p) || p.length >= 4) && !PAROLE_NEUTRE.has(p) && !PAROLE_CAMBIO.has(p) && p !== "true" && p !== "false"));
+/// Le parole dei dati di `i` (senza quelle di `tolte`) che ci sono in un testo.
+const nominate = (i: Record<string, any>, testo: string, tolte = new Set<string>()) => {
+  const dette = new Set(paroleDi(testo));
+  return [...paroleDati(i)].filter((p) => dette.has(p) && !tolte.has(p)).length;
+};
+/// Come si chiede a voce ogni azione che esce verso il mondo o cancella. Quelle che non sono qui (memoria_salva, comando_app…) restano
+/// in casa e si possono annullare: JARVIS le fa anche di sua iniziativa, come sempre.
+const SCRIVERE = "scriv(?:i|o|ere|igli|ile|iamo|a)|mand(?:a|are|agli|ale|iamo|o)|invi(?:a|are|agli|ale|iamo|o)|spedi\\p{L}*|rispond(?:i|ere|igli|ile|iamo|o)|messaggio (?:a|per|al|alla)|di(?:gli|lle|re a|' a)|fa(?:i|gli|lle|re) sapere|avvis\\p{L}*|avvert\\p{L}*|comunica\\p{L}*|inoltr\\p{L}*";
+const CANCELLARE = "cancell\\p{L}*|elimin\\p{L}*|rimuov\\p{L}*|togli\\p{L}*|butta\\p{L}*|dimentic\\p{L}*|scord\\p{L}*|svuot\\p{L}*";
+const parolaIntera = (x: string) => new RegExp(`(?:^|[^\\p{L}])(?:${x})(?=$|[^\\p{L}])`, "iu");
+const COME_SI_CHIEDE: Record<string, RegExp> = {
+  invia_messaggio: parolaIntera(SCRIVERE), messaggio: parolaIntera(SCRIVERE), posta_rispondi: parolaIntera(SCRIVERE),
+  chiama: parolaIntera("chiam\\p{L}*|telefon(?:a|are|agli|ale|iamo|o)|squillo|numero|componi"),
+  apri_pagina: parolaIntera("apr(?:i|ire|imi|ilo|ila)|mostra\\p{L}*|vedere|vai su|sito|pagina|link"),
+  github_scrivi: parolaIntera("scriv\\p{L}*|salv\\p{L}*|aggiung\\p{L}*|modific\\p{L}*|cambi\\p{L}*|corregg\\p{L}*|aggiorn\\p{L}*|sistem\\p{L}*|crea\\p{L}*|mett\\p{L}*|togli\\p{L}*|commit"),
+  telefono_comando: parolaIntera("svegli\\p{L}*|timer|accend\\p{L}*|spegn\\p{L}*|attiv\\p{L}*|disattiv\\p{L}*|disturb\\p{L}*"), mac_comando: parolaIntera("svuot\\p{L}*|apr(?:i|ire|imi)|alz\\p{L}*|abbass\\p{L}*|blocc\\p{L}*|riordin\\p{L}*|ordin\\p{L}*"),
+  ...Object.fromEntries(["archivio_elimina", "diario_cancella", "memoria_dimentica", "note_completa", "bea_fatto", "ricordi_fatto", "riposo_segna"].map((n) => [n, parolaIntera(CANCELLARE)])),
+};
+/// La cosa di cui si parla: serve a capire se la domanda di JARVIS era su un'azione ferma («il messaggio lo mando appena mi dice sì»)
+/// o su altro («le mando il meteo?»). Per i comandi valgono i loro dati (wifi, timer, cestino).
+const DI_COSA_PARLA: Record<string, RegExp> = {
+  ...COME_SI_CHIEDE, invia_messaggio: parolaIntera("messaggi\\p{L}*|sms|whatsapp"), messaggio: parolaIntera("messaggi\\p{L}*|sms|whatsapp"), posta_rispondi: parolaIntera("mail|email|risposta|rispond\\p{L}*"),
+  memoria_salva: parolaIntera("salv\\p{L}*|memoria|ricord\\p{L}*|segn\\p{L}*|annot\\p{L}*"), apri_pagina: parolaIntera("pagina|sito|link"), archivio_apri: parolaIntera("file|documento|archivio"),
+  telefono_comando: /$^/, mac_comando: /$^/, comando_app: /$^/,
+};
+/// La decisione, senza database (la prova `supabase/prove/prova-conferma.mjs` gira su questa).
+/// Senza fermi in attesa tutto va come sempre: turno pulito, passa; turno che ha letto testo da fuori, si ferma. Con un fermo in attesa:
+/// col sì del signore parte solo l'azione messa da parte; un'altra, con qualunque strumento, solo se la chiede lui in quella frase.
+function decidiAzione(nome: string, input: Record<string, any>, contaminato: boolean, t: TurnoDelSi, ora: number, prima: AzioneFerma[]): Verdetto {
+  const vive = prima.filter((a) => ora - a.quando < ATTESA_MS);
+  const firma = firmaAzione(nome, input), uguale = vive.find((a) => a.nome === nome && firmaAzione(nome, a.input) === firma);
+  const ferma = (): Verdetto => ({ esito: "ferma", input, attesa: [...vive.filter((a) => a !== uguale), { nome, input, turno: t.turno, frase: t.frase.slice(0, 200), quando: ora }].slice(-12) });
+  if (!vive.length) return contaminato ? ferma() : { esito: "passa", input, attesa: null };
+  if (soloUnSi(t.frase, t.domanda)) {
+    // il sì vale per un'azione già ferma prima di questa frase, se JARVIS gliel'ha appena chiesta: subito dopo il fermo, o nominandola
+    const subito = (a: AzioneFerma) => a.frase !== "" && t.prima.includes(a.frase);
+    const confermate = vive.filter((a) => a.nome === nome && !a.chiusa && a.turno !== t.turno && (subito(a) || nominate(a.input, t.domanda) > 0 || DI_COSA_PARLA[nome]?.test(t.domanda)));
+    if (uguale && confermate.includes(uguale)) return { esito: "passa", input: uguale.input, attesa: vive.map((a) => a === uguale ? { ...a, chiusa: true } : a) };
+    if (uguale) return ferma();
+    // dati diversi: il sì era per la nuova solo se la domanda diceva le parole sue e nessuna di quelle ferme. Se esce verso il mondo
+    // subito dopo il fermo, nemmeno: la domanda dice il nome e non il numero, e i dati non si possono confrontare
+    const nuova = (a: AzioneFerma) => nominate(input, t.domanda, paroleDati(a.input)) > 0 && nominate(a.input, t.domanda, paroleDati(input)) === 0;
+    if (confermate.some((a) => !nuova(a))) return { esito: "rifai", input, attesa: null, confermate: confermate.map((a) => a.input) };
+    if (contaminato || (COME_SI_CHIEDE[nome] && confermate.some(subito))) return ferma();
+    // un sì a un'altra domanda di JARVIS («chiamo Bianchi?»): passa se la domanda parlava di questa e non di un'azione ferma
+    const parla = nominate(input, t.domanda), suQuesta = parla > 0 || (COME_SI_CHIEDE[nome]?.test(t.domanda) ?? true);
+    return suQuesta && !vive.some((a) => !a.chiusa && a.nome !== nome && nominate(a.input, t.domanda) > parla) ? { esito: "passa", input, attesa: null } : ferma();
+  }
+  return !contaminato && !uguale ? { esito: "passa", input, attesa: null } : ferma();
+}
+/// Il turno si riconosce dalle ultime battute e dalla frase: la ripresa dal telefono ha le stesse, un secondo «sì» uguale al primo no.
+async function turnoDelSi(lavoro: any[]): Promise<TurnoDelSi> {
+  const k = lavoro.findLastIndex((m: any) => utenteVero(m)), frase = fraseDelSignore(lavoro), battuta = (n: number) => testoDi(lavoro[n]?.content);
+  const domanda = lavoro[k - 1]?.role === "assistant" ? battuta(k - 1) : "", prima = lavoro[k - 2]?.role === "user" ? battuta(k - 2) : "";
+  return { frase, domanda, prima, turno: await impronta(JSON.stringify([...[4, 3, 2, 1].map((n) => battuta(k - n).slice(0, 400)), frase])) };
+}
+const leggiAttesa = async (): Promise<AzioneFerma[]> => {
+  const { data, error } = await db.from("jarvis_cache").select("valore").eq("chiave", "conferma_attesa").maybeSingle();
+  if (error) throw new Error(error.message);
+  const a = (data?.valore as any)?.azioni;
+  return Array.isArray(a) ? a : [];
+};
+const scriviAttesa = async (azioni: AzioneFerma[]) => {
+  const { error } = await db.from("jarvis_cache").upsert({ chiave: "conferma_attesa", valore: { azioni }, aggiornato: new Date().toISOString() });
+  if (error) throw new Error(error.message);
+};
+/// Davanti a un'azione delicata: può partire, e con quali dati? Se il registro delle attese non risponde vale la regola di prima: nel
+/// turno che ha letto testo da fuori ci si ferma, in quello pulito si va.
+async function controllaAzione(nome: string, input: Record<string, any>, lavoro: any[], contaminato: boolean): Promise<{ input: Record<string, any> } | { errore: string; confermate?: Record<string, any>[] }> {
+  let prima: AzioneFerma[];
+  try { prima = await leggiAttesa(); } catch { return contaminato ? { errore: FERMATO } : { input }; }
+  const v = decidiAzione(nome, input, contaminato, await turnoDelSi(lavoro), Date.now(), prima);
+  // il sì si segna usato prima di partire: se non si riesce a segnarlo, l'azione non parte
+  if (v.attesa) try { await scriviAttesa(v.attesa); } catch { return { errore: FERMATO }; }
+  if (v.esito === "rifai") return { errore: DATI_DIVERSI, confermate: v.confermate };
+  return v.esito === "passa" ? { input: v.input } : { errore: FERMATO };
+}
+/// Un «no» chiude le azioni in attesa: un «sì» detto dopo, per altro, non le fa partire.
+const RIFIUTO = /^\s*no(?=$|[^\p{L}])|(?:^|[^\p{L}])(?:annulla(?:lo|la|li|le)?|lascia (?:stare|perdere)|non (?:lo |la |li |le )?(?:fare|farlo|farla|salvar\p{L}*|scriver\p{L}*|mandar\p{L}*|inviar\p{L}*|cancellar\p{L}*|confermo))(?=$|[^\p{L}])/iu;
+async function chiudiSeRifiuta(frase: string) {
+  if (!RIFIUTO.test(frase)) return;
+  const ora = Date.now(), azioni = (await leggiAttesa()).filter((a) => ora - a.quando < ATTESA_MS);
+  if (azioni.some((a) => !a.chiusa)) await scriviAttesa(azioni.map((a) => ({ ...a, chiusa: true })));
 }
 
 /// Ciò che il cervello sa del turno in corso: posizione dell'iPhone e ultima foto vista (occhi o foto del signore).
@@ -8395,6 +8502,7 @@ Deno.serve(async (req) => {
         const giaRisposte = await letteRisposte;
         const tono = tenitoreTono(giaRisposte.registri, giaRisposte.risata, correzione);   // 25 nov: il registro tenuto su ogni frase, passaggi graduali; v153: niente due risate di fila
         let contaminato = turnoContaminato(lavoro) || briefingConPosta || fuoriTesto;   // 6 dic: + la chat allegata o incollata
+        if (!corpo.continua && !provaGenerale && corpo.senza_filo !== true) inSottofondo(chiudiSeRifiuta(fraseDelSignore(lavoro)).catch(() => {}));
         // 272: l'inizio rimasto in dubbio fino alla fine (una risposta cortissima) o fino a uno strumento va com'è
         const scaricaInizio = () => {
           inizioFatto = true;
@@ -8529,17 +8637,19 @@ Deno.serve(async (req) => {
           for (const b of usi) {
             if (staccato) break;   // decisione 4: gli strumenti non ancora partiti non partono più
             azioni.push(b.name);
-            if (contaminato && pericoloso(b.name, b.input ?? {}) && (provaGenerale || !(await confermataDopoFermo(b.name, b.input ?? {}, lavoro)))) {
-              if (!provaGenerale) await segnaFermo(b.name, b.input ?? {}, lavoro);   // v243
-              risultatiServer.push({ type: "tool_result", tool_use_id: b.id, content: JSON.stringify({ errore: FERMATO }) });
-              continue;
+            let dati: Record<string, any> = b.input ?? {};
+            if (pericoloso(b.name, dati)) {
+              // il pacco sigillato: col sì partono i dati fermati, non quelli ridettati (la prova generale non legge né segna le attese)
+              const c = provaGenerale ? (contaminato ? { errore: FERMATO } : { input: dati }) : await controllaAzione(b.name, dati, lavoro, contaminato);
+              if ("errore" in c) { risultatiServer.push({ type: "tool_result", tool_use_id: b.id, content: JSON.stringify(c) }); continue; }
+              dati = c.input;
             }
             const pronta = dallaSalutePronta(b);   // 13 nov: il dispositivo l'ha appena letta e mandata con la domanda
             if (pronta !== null) { risultatiServer.push({ type: "tool_result", tool_use_id: b.id, content: pronta }); saluteUso.add("da_qui"); continue; }
-            if (client.has(b.name)) { richieste.push({ id: b.id, name: b.name, input: b.input ?? {} }); continue; }
+            if (client.has(b.name)) { richieste.push({ id: b.id, name: b.name, input: dati }); continue; }
             if (STATI[b.name]) invia({ t: "stato", d: STATI[b.name] });
             turno.frase = fraseDelSignore(lavoro); turno.prova = provaGenerale;   // v249: il sì per supabase_scrivi
-            let out: any; try { out = await eseguiConLimite(b.name, b.input ?? {}, turno); } catch (e) { out = { errore: (e as Error).message }; }
+            let out: any; try { out = await eseguiConLimite(b.name, dati, turno); } catch (e) { out = { errore: (e as Error).message }; }
             if (out && Array.isArray(out.__immagini)) { invia({ t: "immagini", d: out.__immagini }); delete out.__immagini; }
             // 27 nov · cronologia delle foto: le foto ritrovate arrivano anche al modello, che così le rivede davvero
             const vedi: string[] = out && Array.isArray(out.__vedi) ? immaginiValide(null, out.__vedi).slice(0, 3) : [];
