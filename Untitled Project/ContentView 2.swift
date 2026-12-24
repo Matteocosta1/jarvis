@@ -2505,9 +2505,9 @@ struct ContentView: View {
 
     private var barraTesto: some View {
         VStack(spacing: 6) {
-            if let dati = jarvis.foto, let img = UIImage(data: dati) {
+            if let dati = jarvis.foto {
                 HStack(spacing: 10) {
-                    Image(uiImage: img).resizable().scaledToFill()
+                    FotoDaDati(dati: dati)
                         .frame(width: 44, height: 44).clipShape(RoundedRectangle(cornerRadius: 8))
                     Text("Foto pronta: mi dica cosa vuole sapere, o invii così.")
                         .font(.footnote).foregroundStyle(Color.tenue)
@@ -3120,6 +3120,15 @@ func descriviAzioni(_ azioni: [String]) -> String {
     }.joined(separator: " · ")
 }
 
+/// 16.0 (1) (24 dic): una foto dai suoi dati, a riempire lo spazio che le si dà. Riceve solo i dati: finché la foto è quella non si
+/// rifà. Prima stava scritta nelle schermate e si riapriva da capo a ogni parola sentita, mentre la foto aspettava la domanda.
+struct FotoDaDati: View {
+    let dati: Data
+    var body: some View {
+        if let img = UIImage(data: dati) { Image(uiImage: img).resizable().scaledToFill() }
+    }
+}
+
 /// 4 dic · VIDEO: il video scelto, sopra il campo: il primo fotogramma con la durata in ciano in basso a destra.
 private struct MiniaturaVideo: View {
     let dati: Data?
@@ -3151,18 +3160,16 @@ private struct MiniaturaPronta: View {
     let dati: Data
     let togli: () -> Void
     var body: some View {
-        if let img = UIImage(data: dati) {
-            Image(uiImage: img).resizable().scaledToFill()
-                .frame(width: 44, height: 44).clipShape(RoundedRectangle(cornerRadius: 8))
-                .overlay(alignment: .topTrailing) {
-                    Button(action: togli) {
-                        Image(systemName: "xmark.circle.fill").font(.system(size: 16))
-                            .symbolRenderingMode(.palette).foregroundStyle(Color.tenue, Color.fondo)
-                    }
-                    .offset(x: 6, y: -6)
-                    .accessibilityLabel("Togli questa foto")
+        FotoDaDati(dati: dati)
+            .frame(width: 44, height: 44).clipShape(RoundedRectangle(cornerRadius: 8))
+            .overlay(alignment: .topTrailing) {
+                Button(action: togli) {
+                    Image(systemName: "xmark.circle.fill").font(.system(size: 16))
+                        .symbolRenderingMode(.palette).foregroundStyle(Color.tenue, Color.fondo)
                 }
-        }
+                .offset(x: 6, y: -6)
+                .accessibilityLabel("Togli questa foto")
+            }
     }
 }
 

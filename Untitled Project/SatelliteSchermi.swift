@@ -258,6 +258,7 @@ final class ContenitoreLookAround: UIViewController {
 /// NAVIGA, sopra la vista da strada: le frecce a «V» sul selciato, dritte e poi (se c'è) la svolta, che si accendono in fila
 /// verso la meta; la meta con l'asta, l'anello che pulsa e il cartellino («↱ VIA TORTONA · 80 m», all'arrivo il nome).
 struct FrecceNaviga: View {
+    @Environment(\.sezioneDietro) private var dietro          // 16.0 (1) (24 dic): dietro si ferma, come l'anello
     let svolta: GuidaCondivisa.Svolta
     let testo: String
 
@@ -265,7 +266,7 @@ struct FrecceNaviga: View {
         // a tutto schermo (chi la usa ignora la zona sicura): i bordi sicuri servono a tenere dentro il cartellino (decisione 42)
         GeometryReader { g in
             let bordi = g.safeAreaInsets
-            TimelineView(.animation(minimumInterval: nil)) { ctx in                   // 4 nov: a 120 Hz come tutta l'app (prima 30)
+            TimelineView(.animation(minimumInterval: nil, paused: dietro)) { ctx in   // 4 nov: a 120 Hz come tutta l'app (prima 30)
                 Canvas { gc, size in disegna(gc, size, t: ctx.date.timeIntervalSinceReferenceDate, bordi: bordi) }
             }
         }
@@ -326,6 +327,7 @@ struct FrecceNaviga: View {
 /// GUIDA, sopra la fotocamera: come la TRACCIA di Ricordi, le frecce a chevron dal basso verso la direzione del percorso
 /// (a destra o a sinistra di quanto bisogna girarsi), la meta con l'anello e l'asta, il cartellino della tappa.
 struct FrecceGuida: View {
+    @Environment(\.sezioneDietro) private var dietro          // 16.0 (1) (24 dic): dietro si ferma, come l'anello
     /// Di quanti gradi girarsi per avere il percorso davanti (nil: niente posizione o bussola).
     let relativa: Double?
     let testo: String
@@ -335,7 +337,7 @@ struct FrecceGuida: View {
         // a tutto schermo (chi la usa ignora la zona sicura): i bordi sicuri servono a tenere dentro il cartellino (decisione 42)
         GeometryReader { g in
             let bordi = g.safeAreaInsets
-            TimelineView(.animation(minimumInterval: nil)) { ctx in                   // 4 nov: a 120 Hz come tutta l'app (prima 30)
+            TimelineView(.animation(minimumInterval: nil, paused: dietro)) { ctx in   // 4 nov: a 120 Hz come tutta l'app (prima 30)
                 Canvas { gc, size in disegna(gc, size, t: ctx.date.timeIntervalSinceReferenceDate, bordi: bordi) }
             }
         }

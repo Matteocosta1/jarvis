@@ -2317,6 +2317,9 @@ final class RegistaRaggiX: NSObject, ARSessionDelegate {
         nomMax = max(nomMax, nomi)
         let durata = ora - misuraDa
         guard durata >= 10 else { return }
+        // 16.0 (1) (24 dic): una finestra che si chiude tardi ha dentro una pausa (l'app fuori, un foglio di iOS davanti): non sono
+        // immagini perse. Si butta e se ne apre un'altra
+        guard durata < 12 else { misuraDa = 0; return }
         let d = disegni.leggi()
         let nome = m == .selfie ? "xray-selfie" : "xray-corpo"
         let f = Fotogrammi.condiviso

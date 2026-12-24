@@ -543,8 +543,9 @@ struct SchermoTravel: View {
 
 /// Il filo tratteggiato che scorre tra una tratta e l'altra (tvScorre del mockup).
 private struct FiloTratta: View {
+    @Environment(\.sezioneDietro) private var dietro          // 16.0 (1) (24 dic): dietro si ferma, come gli altri disegni
     var body: some View {
-        TimelineView(.animation) { tl in
+        TimelineView(.animation(minimumInterval: nil, paused: dietro)) { tl in
             let f = tl.date.timeIntervalSinceReferenceDate.truncatingRemainder(dividingBy: 0.9) / 0.9 * 8
             GeometryReader { g in
                 Path { p in p.move(to: CGPoint(x: 1, y: 0)); p.addLine(to: CGPoint(x: 1, y: g.size.height)) }

@@ -755,12 +755,10 @@ struct RegistroSentinella: View {
     /// Una riga: il fotogramma, SOGGETTO e l'ora (ore, minuti e secondi, come nel mockup).
     private func riga(_ e: Sentinella.Evento) -> some View {
         HStack(spacing: 12) {
-            if let img = UIImage(data: e.foto) {
-                Image(uiImage: img).resizable().scaledToFill()
-                    .frame(width: 64, height: 48)
-                    .clipShape(RoundedRectangle(cornerRadius: 6))
-                    .overlay(RoundedRectangle(cornerRadius: 6).stroke(Color.ciano.opacity(0.3), lineWidth: 1))
-            }
+            FotoDaDati(dati: e.foto)
+                .frame(width: 64, height: 48)
+                .clipShape(RoundedRectangle(cornerRadius: 6))
+                .overlay(RoundedRectangle(cornerRadius: 6).stroke(Color.ciano.opacity(0.3), lineWidth: 1))
             VStack(alignment: .leading, spacing: 2) {
                 Text("SOGGETTO: \(e.cosa.uppercased())")
                     .font(.system(size: 12, weight: .bold, design: .monospaced)).tracking(1)

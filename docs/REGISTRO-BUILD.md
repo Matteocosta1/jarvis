@@ -5192,3 +5192,14 @@ Il numero resta 16.0 (1). Cervello, ascolto, telefonata, grafica, suoni e mockup
 - **Apple Watch:** nessuna modifica: la chat a righe, la misura e i suoni delle sezioni sono dell'iPhone.
 - **Da provare sul telefono:** i 120 Hz (ora si misurano), i suoni, le vibrazioni, i pizzichi, la voce vera.
 - **Controllo di GitHub:** primo giro senza Mac liberi, **il secondo (757803d) VERDE alle 22:29: 0 errori, 0 warning, prove del dialogo, della voce e del palco verdi** (15 minuti, gratis). 0 $. Pronta per l'Archive.
+
+## 24 dic 2026, 03:26 · 16.0 (1) · RICONTROLLO COMPLETO DAI DATI VERI (il signore: «ricontrolla, esamina, cerca conflitti, correggi, migliora, ottimizza e rendi tutto fluido, velocissimo, stabile ed efficiente nell'uso quotidiano»)
+Il numero resta 16.0 (1) (nessuna misura della 16.0 arrivata dal telefono). Partito da ciò che è successo davvero: fotogrammi persi per scena, azioni non riuscite, segnalazioni aperte, tutti gli orologi e i cicli dell'app.
+1. **«Apri lo Studio e metti i raggi X» rispondeva «Studio non è aperto»** con lo Studio davanti (registri del 16 dic, 02:52: tre volte di fila). La 26 aveva corretto dove andava il comando, non questo: la pagina si carica in 3–5 s e il comando arrivava prima. Ora `BancoStudio.bancoPronto` aspetta il banco (al massimo 8 s) e il comando parte una volta sola. Vale per tutte le azioni del banco. Con Studio chiuso risponde in 1 s.
+2. **Foto in attesa della domanda:** la miniatura (44 punti) riapriva la foto intera a ogni parola sentita. Ora `FotoDaDati` riceve solo i dati e si rifà solo se la foto cambia: sopra il campo della chat (una o più foto), Profiler, passaggi della Sentinella.
+3. **Disegni che giravano anche dietro le altre pagine:** filo delle tratte (Travel), frecce di NAVIGA e GUIDA (Satellite). Ora si fermano come tutti gli altri.
+4. **Misura degli X-RAY:** una pausa (l'app fuori) contava come migliaia di immagini perse (buchi da 10 minuti). La finestra che si chiude tardi si butta.
+- **Guardati e lasciati:** i cicli da un secondo (musica, orecchio, tab, filo) scrivono solo quando qualcosa cambia; le immagini del Dossier si aprono già fuori dal thread principale; X-RAY nel CORPO a 43 immagini al secondo era la 15.0 (32), corretto nella (33) e mai rimisurato; issue 46 (RISERVATO dopo il telefono in tasca): niente codice, per scelta del signore.
+- **Non toccati:** cervello, ascolto, telefonata, grafica, suoni, mockup. **Apple Watch:** nessuna modifica (Studio, foto della chat, Travel e Satellite a tutto schermo sono dell'iPhone). Costo API 0 $.
+- **Prove:** banco dello Studio finto 6 casi (pronto, 3 s di caricamento, chiuso, comando fallito che non si ripete, mai pronto), dialogo, voce 348, palco 151, frasi 111, gesti 289: tutte verdi.
+- **Da provare sul telefono:** «Jarvis, apri lo Studio e metti i raggi X»; una foto allegata e una domanda lunga a voce.

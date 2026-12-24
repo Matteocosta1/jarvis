@@ -151,7 +151,24 @@ final class BancoStudio: ObservableObject {
 
     /// Un comando di JARVIS al banco (`window.STUDIO_ATTIVO.jarvis`), col testo come argomento.
     private func banco(_ metodo: String, _ argomento: String = "") async -> String? {
-        await chiedi?("const J = window.STUDIO_ATTIVO && window.STUDIO_ATTIVO.jarvis; return J ? String(J.\(metodo)(\(RegiaStudio.js(argomento)))) : null;")
+        guard await bancoPronto() else { return nil }
+        return await chiedi?("const J = window.STUDIO_ATTIVO && window.STUDIO_ATTIVO.jarvis; return J ? String(J.\(metodo)(\(RegiaStudio.js(argomento)))) : null;")
+    }
+
+    /// 16.0 (1) (24 dic): «apri lo Studio e metti i raggi X» rispondeva «Studio non è aperto» (16 dic, 02:52, tre volte): la sezione era
+    /// davanti ma la pagina si carica in 3–5 secondi. Ora il comando aspetta il banco (al massimo 8 s) e poi parte, una volta sola.
+    /// Con Studio chiuso davvero la risposta arriva in un secondo.
+    private func bancoPronto() async -> Bool {
+        for giro in 0..<40 {
+            if let chiedi {
+                if await chiedi("return window.STUDIO_ATTIVO && window.STUDIO_ATTIVO.jarvis ? 'si' : 'no';") == "si" { return true }
+            } else if giro >= 5 {
+                return false
+            }
+            guard !Task.isCancelled else { return false }
+            try? await Task.sleep(for: .milliseconds(200))
+        }
+        return false
     }
 
     /// Tocca un tasto del banco; spento o assente: non succede niente e lo dice.

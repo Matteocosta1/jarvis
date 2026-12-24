@@ -31,11 +31,11 @@ struct VistaProfiler: View {
     var body: some View {
         ZStack {
             Color.black.ignoresSafeArea()
-            if let foto, let img = UIImage(data: foto) {
+            if let foto {
                 // 7 nov (il signore: «dopo l'acquisizione sborda»): la foto riempita era più larga dello schermo e allargava tutta la
                 // pagina (testata, X e scheda uscivano ai lati). Ora riempie lo spazio che c'è e il resto si taglia.
                 Color.clear
-                    .overlay { Image(uiImage: img).resizable().scaledToFill() }
+                    .overlay { FotoDaDati(dati: foto) }
                     .clipped()
                     .overlay(Color.black.opacity(0.45))
                     .ignoresSafeArea()
