@@ -27,7 +27,8 @@ enum Abitudini {
     private static let chiaveProposte = "abitudini.proposte"
     private static var eventi: [Evento] = {
         guard let d = UserDefaults.standard.data(forKey: chiaveEventi), let e = try? JSONDecoder().decode([Evento].self, from: d) else { return [] }
-        return e
+        // 24 dic: il Workshop si segnava «App»: le aperture già segnate valgono per il suo nome
+        return e.map { $0.tipo == "sezione" && $0.cosa == "App" ? Evento(tipo: $0.tipo, cosa: "Workshop", quando: $0.quando) : $0 }
     }()
 
     /// Una cosa fatta adesso (la sezione aperta davanti, la musica messa).
@@ -93,6 +94,7 @@ enum Abitudini {
             "GitHub": "GitHub", "Supabase": "Supabase", "EDITH": "EDITH", "Sentinella": "la Sentinella", "Wiretap": "il Wiretap",
             "Interprete": "l'Interprete", "Trainer": "il Trainer", "LiDAR": "il LiDAR", "Scanner": "lo Scanner", "Occhi": "gli Occhi",
             "Cucina": "la Cucina", "Profiler": "il Profiler", "Confidente": "il Confidente", "Browser": "il Browser",
+            "Workshop": "il Workshop", "Obiettivi": "gli Obiettivi", "Studio": "lo Studio", "Social": "Social",
         ]
         return nomi[sezione] ?? sezione
     }

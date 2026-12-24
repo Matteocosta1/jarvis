@@ -58,6 +58,12 @@ prova(len(detti) >= 30, f"nomi a voce letti dal codice: solo {len(detti)}")
 for n in sorted(detti):
     prova(n in tutti, f"a voce «chiudi …» cerca «{n}», nel contenitore quel nome non c'è")
 
+abitudini = leggi("Abitudini.swift")                                 # «Le apro …, come sempre a quest'ora?»: ogni sezione ha la sua forma detta
+abitudini = abitudini[abitudini.index("static func detta"):]
+forme = set(re.findall(r'"([^"]+)": "', abitudini[:abitudini.index("return nomi")]))
+for n in sorted(set(nomi.values())):
+    prova(n in forme, f"{n}: manca come si dice in una frase (Abitudini.detta)")
+
 print(f"Prova dei nomi: {provate} controlli, {len(errori)} errori")
 for e in errori:
     print("  ✗", e)

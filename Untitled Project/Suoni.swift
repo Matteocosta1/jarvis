@@ -582,9 +582,8 @@ nonisolated final class SuoniTab: @unchecked Sendable {
             let nc = NotificationCenter.default
             osservatori.append(nc.addObserver(forName: AVAudioSession.routeChangeNotification, object: nil, queue: nil) { [weak self] _ in
                 guard let self else { return }
-                self.permessoSicuro = false
-                // 24 dic: ogni cambio della sessione audio (ascolto, voce, attesa) passa di qui: il permesso di vibrare torna subito
-                self.coda.async { self.leggiUscita(); self.permetti() }
+                self.permessoSicuro = false          // 24 dic: cambiato l'audio, il prossimo colpo prima ricontrolla il permesso (qui non si tocca niente)
+                self.coda.async { self.leggiUscita() }
             })
             // iOS ha riavviato i suoi servizi audio (raro): i lettori di prima non suonano più, si rifanno al prossimo suono
             osservatori.append(nc.addObserver(forName: AVAudioSession.mediaServicesWereResetNotification, object: nil, queue: nil) { [weak self] _ in
@@ -607,6 +606,7 @@ nonisolated final class SuoniTab: @unchecked Sendable {
     }
     /// Con il microfono aperto iOS spegne le vibrazioni se il permesso non c'è più: si rimette, solo se serve. Sulla coda.
     private func permetti() {
+        guard SuoniTab.vibraQui else { return }                            // sul Mac niente vibra: l'audio non si tocca
         let s = AVAudioSession.sharedInstance()
         if !s.allowHapticsAndSystemSoundsDuringRecording { try? s.setAllowHapticsAndSystemSoundsDuringRecording(true) }
         permessoSicuro = s.allowHapticsAndSystemSoundsDuringRecording

@@ -88,6 +88,8 @@ struct SchedaTab: Equatable {
         "trainer": CGRect(x: 40, y: 165, width: 160, height: 165), "travel": CGRect(x: 10, y: 160, width: 220, height: 90),
         "wiretap": CGRect(x: 40, y: 235, width: 160, height: 80), "occhi": CGRect(x: 16, y: 380, width: 208, height: 120),
         "messaggi": CGRect(x: 118, y: 128, width: 114, height: 80),
+        // 24 dic: qui l'ologramma è più basso e sotto ha subito i suoi tre tasti: il ritaglio di riserva li prendeva dentro
+        "workshop": CGRect(x: 44, y: 77, width: 152, height: 105), "obiettivi": CGRect(x: 50, y: 86, width: 139, height: 97),
     ]
 
     /// La chiave della sua riga nella 3V (Filo.mostraScheda).

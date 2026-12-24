@@ -5211,15 +5211,19 @@ Il numero resta 16.0 (1): non è mai stata caricata. La conferma delle azioni (`
   JARVIS che chiama, comandi a voce, icona nuova): ci sono tutte. Nessun altro ramo ha lavoro dell'app rimasto fuori. Chiave di Apple per i 120 Hz presente, tutti gli orologi delle animazioni chiedono 80–120.
 1. **Il Workshop non si trovava a voce (difetto vero, dal 13 dic):** nel contenitore delle sezioni si chiamava ancora «App». «Chiudi il Workshop» rispondeva che non era aperto; «crea…», «apri <progetto>» col Workshop davanti
    non partivano subito ma passavano dal cervello; la sua scheda nella tab alta veniva tolta; la carta nella tab PAGINE era senza miniatura (il 13 dic la miniatura era stata aggiunta, ma col nome che nessuno cercava).
-   Ora il nome è uno solo. Nuova prova a ogni [compila]: `.github/prove/prova_nomi.py`, 156 controlli (contenitore, regia, voce, tab, miniature); sul codice di prima trova il difetto.
+   Ora il nome è uno solo. Nuova prova a ogni [compila]: `.github/prove/prova_nomi.py`, 193 controlli (contenitore, regia, voce, tab, miniature, come si dicono); sul codice di prima trova il difetto.
+   Conseguenze cercate ovunque prima di consegnare, e corrette: nella scheda della tab alta il piccolo ologramma di Workshop e Obiettivi avrebbe preso dentro anche i tasti sotto (ritaglio loro); le aperture già segnate come «App»
+   valgono per il Workshop (le proposte «come sempre a quest'ora»); in quelle frasi ora si dicono «il Workshop», «gli Obiettivi», «lo Studio».
+   Da sapere: col Workshop davanti «Jarvis, crea…» ora fa partire subito la costruzione, com'era stato approvato il 13 dic (una costruzione consuma credito API).
 2. **Obiettivi senza miniatura** nella sua carta della tab PAGINE: aggiunta, presa dal mockup come le altre (240×519). Le carte che scorrono all'avvio restano 37, come approvate: Obiettivi lì non c'è, lo decide il signore.
 3. **Vibrazioni:** 75 punti dell'app creavano un generatore nuovo a ogni colpo e lo facevano partire a freddo, senza guardare il permesso di vibrare col microfono aperto (iOS le spegne): «comando ricevuto» a voce poteva non sentirsi.
-   Ora passano tutte da `Aptica` (`tocca`, `esito`, `scelta`): generatori già pronti, stesso stile e stessa forza; il permesso lo tiene d'occhio la coda dei suoni e torna da solo a ogni cambio dell'audio. Il palco e la ruota non chiedono
+   Ora passano tutte da `Aptica` (`tocca`, `esito`, `scelta`; anche le icone in alto): generatori già pronti, stesso stile e stessa forza. Dopo un cambio dell'audio il primo colpo ricontrolla il permesso dalla coda dei suoni, gli altri partono subito;
+   al cambio dell'audio non si scrive niente, l'ascolto non si tocca. Il palco e la ruota non chiedono
    più niente all'audio col dito sullo schermo.
 4. **Suoni:** «parli adesso», l'errore, il caricamento della chat e la musica d'avvio aprivano il lettore sul filo dello schermo nell'istante in cui cominciava l'animazione. Ora sono pronti prima; stessi suoni, volumi e istanti.
 5. **Foto a tutto schermo (Occhi):** la foto intera si decodificava nel primo fotogramma dell'apertura; ora fuori dallo schermo, intanto si apre quella piccola.
 - **Cercato e a posto:** avvisi interni mandati e mai ascoltati (0), impostazioni con valori di partenza diversi (0), frasi rapide uguali in due sezioni (0), disegni che girano dietro (0), orologi mai fermati (0).
 - **Non toccati:** cervello, ascolto, telefonata, grafica delle schermate, mockup. **Apple Watch:** nessuna modifica (l'orologio ha già il nome «Workshop» e le sue vibrazioni sono altre). Costo API 0 $.
-- **Prove:** dialogo, voce 348, palco 151, frasi 111, gesti 289, nomi 156, tipi di Suoni e Aptica con copie finte di iOS: tutte verdi.
+- **Prove:** dialogo, voce 348, palco 151, frasi 111, gesti 289, nomi 193, vibrazioni 9 (Suoni e Aptica veri con un audio finto: permesso che sparisce, cambio dell'audio, 200 colpi in fila): tutte verdi.
 - **Da provare sul telefono:** i 120 Hz, i suoni, le vibrazioni col microfono acceso, i pizzichi; «chiudi il Workshop»; col Workshop davanti «apri» e il nome di un progetto.
-- **Controllo di GitHub:** tre giri senza Mac liberi (04:47, 05:02, 05:17), **il quarto (258191b) VERDE alle 06:03: 0 errori, 0 warning, prove del dialogo, della voce (coi nomi) e del palco verdi** (15 minuti e mezzo, gratis). 0 $. Pronta per l'Archive.
+- **Controllo di GitHub:** tre giri senza Mac liberi (04:47, 05:02, 05:17), **il quarto (258191b) VERDE alle 06:03: 0 errori, 0 warning, prove del dialogo, della voce (coi nomi) e del palco verdi** (15 minuti e mezzo, gratis). 0 $.

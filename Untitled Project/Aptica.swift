@@ -41,16 +41,16 @@ enum Aptica {
 
     // MARK: 16.0 (1), 24 dic · i colpi di iOS, da un punto solo
     // Con il microfono aperto iOS spegne le vibrazioni dell'app se il permesso non c'è più (la voce riconfigura la sessione audio). Prima
-    // 68 punti dell'app creavano un generatore nuovo e lo facevano partire a freddo, senza guardare il permesso: «comando ricevuto» a voce,
+    // 75 punti dell'app creavano un generatore nuovo e lo facevano partire a freddo, senza guardare il permesso: «comando ricevuto» a voce,
     // cioè proprio col microfono aperto, poteva non sentirsi. Ora il permesso lo tiene d'occhio la coda dei suoni (lo schermo non aspetta
     // l'audio) e il colpo, lo stesso di prima, parte da un generatore già pronto (SuoniTab.colPermesso).
 
-    /// Un tocco di iOS: lo stile e la forza sono quelli di sempre.
-    static func tocca(_ stile: UIImpactFeedbackGenerator.FeedbackStyle, _ forza: CGFloat = 1) {
+    /// Un tocco di iOS: lo stile e la forza sono quelli di sempre (senza `forza`: quella di iOS).
+    static func tocca(_ stile: UIImpactFeedbackGenerator.FeedbackStyle, _ forza: CGFloat? = nil) {
         guard disponibile else { return }
         SuoniTab.condivisi.colPermesso {
             let g = generatore(stile)
-            g.impactOccurred(intensity: forza)
+            if let forza { g.impactOccurred(intensity: forza) } else { g.impactOccurred() }
             g.prepare()
         }
     }

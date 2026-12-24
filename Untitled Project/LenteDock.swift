@@ -24,7 +24,6 @@ final class LenteDock: ObservableObject {
     private var riquadri: [Int: CGRect] = [:]
     private var ultima: Int?
     private var ultimoClick: CFTimeInterval = 0
-    private let tocco = UIImpactFeedbackGenerator(style: .light)
 
     func misura(_ indice: Int, riquadro: CGRect) {
         guard x == nil else { return }
@@ -76,7 +75,7 @@ final class LenteDock: ObservableObject {
         let ora = CACurrentMediaTime()
         guard ora - ultimoClick > 0.035 else { return }
         ultimoClick = ora
-        if mac { Suoni.clickDockSopra() } else { Suoni.clickDock(); tocco.impactOccurred(intensity: 0.5) }
+        if mac { Suoni.clickDockSopra() } else { Suoni.clickDock(); Aptica.tocca(.light, 0.5) }
     }
 
     /// Il dito si alza (o il puntatore esce): le icone tornano normali. Restituisce l'icona su cui era.
@@ -103,7 +102,7 @@ final class LenteDock: ObservableObject {
         ultima = indice
         ultimoClick = CACurrentMediaTime()
         Suoni.clickDock()
-        tocco.impactOccurred(intensity: 0.5)
+        Aptica.tocca(.light, 0.5)
         trattenuta = true
         aspetta()
     }
