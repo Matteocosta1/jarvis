@@ -1,0 +1,1 @@
+{ "imports": { "jsr:@supabase/functions-js/edge-runtime.d.ts": "./vuoto.d.ts", "npm:@supabase/supabase-js@2": "npm:@supabase/supabase-js@2", "https://deno.land/x/postgresjs@v3.4.5/mod.js": "npm:postgres@3.4.5" } }

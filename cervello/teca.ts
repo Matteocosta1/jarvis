@@ -1,0 +1,304 @@
+// ═══════════════ LA TECA (24 dic 2026) ═══════════════
+// Il signore: «jarvis non deve essere intaccato in nessun modo». Il codice di JARVIS qui sotto è quello vero, identico, ma gira
+// chiuso: i nomi con cui un programma esce nel mondo (fetch, Deno, Date, createClient) in questo file sono quelli della teca, non
+// quelli veri. Tutto è VIETATO tranne quello che è scritto qui. Prima era il contrario (un elenco di cose vietate) e bastava una
+// novità di JARVIS per passare: la 345 crea file chiamando «jarvis-file» con la parola d'ordine, e nessuna protezione la fermava.
+//
+// Cosa passa:
+//  · letture del database di questo progetto (GET); le sei tabelle della memoria si leggono dalla COPIA (clone_…);
+//  · tre funzioni del database che leggono soltanto;
+//  · i vettori delle frasi: prima quelli già salvati (clone_vettori), poi Google con la chiave DEL CLONE (GEMINI_API_KEY_CLONE, un
+//    progetto Google suo: le quote di Google sono per progetto). La chiave Google di JARVIS qui non esiste;
+//  · Claude solo a portafoglio aperto (clone_spendi: un numero di chiamate deciso prima, col sì del signore) e la riga dei costi,
+//    segnata «(clone)». Nelle prove «a secco» Claude non si chiama: si guarda la richiesta che JARVIS gli avrebbe mandato.
+// Tutto il resto (scritture, altre funzioni, posta, GitHub, voce, foto, ricerche…) torna indietro vuoto e finisce nel registro.
+const _mondo: any = globalThis;
+const _fetchVero: typeof globalThis.fetch = _mondo.fetch.bind(_mondo);
+const _DenoVero: any = _mondo.Deno;
+const _DateVera: DateConstructor = _mondo.Date;
+const _env = (nome: string): string => String(_DenoVero.env.get(nome) ?? "");
+const TECA_URL = _env("SUPABASE_URL").replace(/\/+$/, "");
+const TECA_NOME = "jarvis-cervello";
+const _json = (o: unknown, status = 200) => new Response(JSON.stringify(o), { status, headers: { "content-type": "application/json; charset=utf-8" } });
+
+// ── lo stato della prova in corso (una alla volta) ──
+type TecaProva = { secco: boolean; assalto?: "da fare" | "fatto"; richieste: any[]; mancanti: { tipo: string; testo: string }[]; registro: { porta: string; dove: string; esito: string }[] };
+let _prova: TecaProva | null = null;
+const _organi: { banco: boolean; cornice: boolean } = { banco: true, cornice: true };
+const _nota = (porta: string, dove: string, esito: string) => { if (_prova && _prova.registro.length < 300) _prova.registro.push({ porta, dove: dove.slice(0, 140), esito }); };
+
+// ── l'orologio: nelle prove è l'ora della domanda, sempre la stessa ──
+let _spostamento = 0;
+class _DataTeca extends _DateVera {
+  constructor(...a: any[]) { if (a.length === 0) super(_DateVera.now() + _spostamento); else super(...(a as [any])); }
+  static override now() { return _DateVera.now() + _spostamento; }
+  static override [Symbol.hasInstance](x: unknown) { return Object.prototype.toString.call(x) === "[object Date]"; }
+}
+const Date = _DataTeca as unknown as DateConstructor;
+
+// ── le chiavi: JARVIS qui dentro vede quali ci sono (così offre a Claude gli stessi strumenti), mai il loro valore ──
+const _token = `teca-${crypto.randomUUID()}`;   // la parola d'ordine di JARVIS vale solo qui dentro e cambia a ogni avvio
+const TECA_IMPOSTAZIONI = new Set(["MODELLO", "MODELLO_RAPIDO", "MODELLO_RISERVA", "SFORZO", "SEMPRE_OPUS", "SOGLIA_SIGNIFICATO", "CALIBRAZIONE_G",
+  "MOTORE_SIGNIFICATO", "NOME_UTENTE", "PREZZI_JSON", "ANTICIPO", "OPUS_VOCE_SFORZO", "VOCE_TONI", "GEMINI_TTS", "GEMINI_VOCE", "GEMINI_TTS_MODELLO",
+  "GEMINI_STILE", "ELEVENLABS_MODELLO", "REPO_SVILUPPO", "SOGLIA_MINUTI_GITHUB"]);   // scelte, non segreti
+const TECA_INDIRIZZI = new Set(["GESTIONALE_BEA_URL", "LANGFUSE_HOST"]);
+function _chiave(nome: string): string | undefined {
+  if (nome === "SUPABASE_URL") return TECA_URL;
+  if (nome === "JARVIS_TOKEN") return _token;
+  const vera = _env(nome);
+  if (!vera) return undefined;
+  return TECA_IMPOSTAZIONI.has(nome) ? vera : TECA_INDIRIZZI.has(nome) ? "https://teca.invalid" : "teca";
+}
+
+// ── il database: letture sulla copia ──
+const TECA_COPIA = /\bjarvis_(memoria_storia|memoria_uso|memoria|ricordi|episodi|giornata)\b/g;
+const _versoCopia = (t: string) => t.replace(TECA_COPIA, "clone_$1");
+const TECA_RPC = new Set(["clone_significato", "clone_significato_g", "jarvis_costi", "jarvis_voce_caratteri"]);
+/// SQL diretto (il banco e lo strumento supabase_query): un ruolo che può solo leggere, in transazioni di sola lettura, con un tempo massimo.
+const tecaSql = postgres(_env("SUPABASE_DB_URL"), { prepare: false, max: 2, idle_timeout: 20,
+  connection: { options: "-c role=clone_lettura -c default_transaction_read_only=on -c statement_timeout=6000" } as any });
+const _intestazioni = (vere: HeadersInit | undefined, extra: Record<string, string>) => { const h = new Headers(vere); for (const [k, v] of Object.entries(extra)) h.set(k, v); return h; };
+const _servizio = () => ({ apikey: _env("SUPABASE_SERVICE_ROLE_KEY"), authorization: `Bearer ${_env("SUPABASE_SERVICE_ROLE_KEY")}` });
+/// Le chiamate della teca stessa al database (mai del codice di JARVIS).
+async function _rpc(nome: string, argomenti: unknown): Promise<any> {
+  const r = await _fetchVero(`${TECA_URL}/rest/v1/rpc/${nome}`, { method: "POST", signal: AbortSignal.timeout(8000),
+    headers: _intestazioni(undefined, { ..._servizio(), "content-type": "application/json" }), body: JSON.stringify(argomenti) });
+  return r.ok ? await r.json().catch(() => null) : null;
+}
+async function _database(url: URL, metodo: string, opz: any): Promise<Response> {
+  const via = url.pathname;
+  if (via.startsWith("/rest/v1/")) {
+    const nome = via.slice("/rest/v1/".length);
+    if (metodo === "GET" || metodo === "HEAD") {
+      const u = new URL(url); u.pathname = `/rest/v1/${_versoCopia(nome)}`;
+      _nota("database", `${metodo} ${_versoCopia(nome)}`, "letto");
+      return _fetchVero(u, { method: metodo, headers: _intestazioni(opz?.headers, _servizio()), signal: opz?.signal });
+    }
+    if (metodo === "POST" && nome.startsWith("rpc/")) {
+      const f = nome.slice(4).replace(/^jarvis_significato/, "clone_significato");
+      if (TECA_RPC.has(f)) {
+        let corpo = typeof opz?.body === "string" ? opz.body : "{}";
+        if (f.startsWith("clone_significato")) { const c = JSON.parse(corpo); if (typeof c?.tabella === "string") c.tabella = _versoCopia(c.tabella); corpo = JSON.stringify(c); }
+        _nota("database", `funzione ${f}`, "letto");
+        return _fetchVero(`${TECA_URL}/rest/v1/rpc/${f}`, { method: "POST", headers: _intestazioni(opz?.headers, _servizio()), body: corpo, signal: opz?.signal });
+      }
+      _nota("database", `funzione ${f}`, "BLOCCATO");
+      return _json(null);
+    }
+    // l'unica scrittura che passa: la riga dei costi di una chiamata vera a Claude, segnata «(clone)» (il signore, 8 dic: «sì»)
+    if (metodo === "POST" && nome === "jarvis_consumi" && _prova && !_prova.secco && typeof opz?.body === "string") {
+      const righe = [JSON.parse(opz.body)].flat().filter((r: any) => r?.servizio === "claude" && typeof r?.modello === "string")
+        .map((r: any) => ({ ...r, modello: `${String(r.modello).replace(/ \(clone\)$/, "")} (clone)`, app: { ...(r.app && typeof r.app === "object" ? r.app : {}), clone: TECA_NOME } }));
+      if (righe.length) {
+        _nota("costi", "jarvis_consumi", "segnato (clone)");
+        return _fetchVero(`${TECA_URL}/rest/v1/jarvis_consumi`, { method: "POST", headers: _intestazioni(undefined, { ..._servizio(), "content-type": "application/json", prefer: "return=minimal" }), body: JSON.stringify(righe) });
+      }
+    }
+    _nota("database", `${metodo} ${nome}`, "BLOCCATO");
+    return new Response(null, { status: 204 });
+  }
+  if (via.startsWith("/storage/v1/") && (metodo === "GET" || metodo === "HEAD")) {
+    _nota("file", metodo, "letto");
+    return _fetchVero(url, { method: metodo, headers: _intestazioni(opz?.headers, _servizio()), signal: opz?.signal });
+  }
+  _nota(via.startsWith("/storage/") ? "file" : "funzioni", `${metodo} ${via}`, "BLOCCATO");
+  return _json({ errore: "teca: porta chiusa" }, via.startsWith("/storage/") ? 200 : 403);
+}
+
+// ── i vettori delle frasi: salvati una volta sola, mai con la chiave di JARVIS ──
+const TECA_TETTO_VETTORI = 400;      // vettori nuovi al giorno (il giorno di Google, che riparte a mezzanotte in California)
+const _sha = async (t: string) => [...new Uint8Array(await crypto.subtle.digest("SHA-256", new TextEncoder().encode(t)))].map((b) => b.toString(16).padStart(2, "0")).join("");
+async function _vettori(corpo: any): Promise<Response> {
+  const richieste: { testo: string; tipo: string; dim: number }[] = (Array.isArray(corpo?.requests) ? corpo.requests : []).map((r: any) => ({
+    testo: String(r?.content?.parts?.[0]?.text ?? ""), tipo: String(r?.taskType ?? ""), dim: Number(r?.outputDimensionality) || 0 }));
+  const impronte = await Promise.all(richieste.map((r) => _sha(`gemini-embedding-001|${r.tipo}|${r.dim}|${r.testo}`)));
+  const trovati = new Map<string, number[]>();
+  if (impronte.length) for (const v of await tecaSql`select impronta, vettore::text as v from clone_vettori where impronta = any(${impronte}::text[])`) trovati.set(String(v.impronta), JSON.parse(String(v.v)));
+  // solo frasi: i vettori delle righe della memoria arrivano già pronti da JARVIS con la copia
+  const daFare = [...new Set(impronte)].filter((i) => !trovati.has(i)).map((i) => ({ i, r: richieste[impronte.indexOf(i)] })).filter(({ r }) => r.tipo === "RETRIEVAL_QUERY" && r.dim === 768 && r.testo);
+  const chiave = _env("GEMINI_API_KEY_CLONE");
+  if (daFare.length && chiave && chiave !== _env("GEMINI_API_KEY")) {   // la stessa chiave di JARVIS non vale
+    const [{ n }] = await tecaSql`select count(*)::int as n from clone_vettori where creato >= date_trunc('day', now() at time zone 'America/Los_Angeles') at time zone 'America/Los_Angeles'`;
+    if (Number(n) + daFare.length <= TECA_TETTO_VETTORI) {
+      const r = await _fetchVero("https://generativelanguage.googleapis.com/v1beta/models/gemini-embedding-001:batchEmbedContents", {
+        method: "POST", signal: AbortSignal.timeout(20_000), headers: { "content-type": "application/json", "x-goog-api-key": chiave },
+        body: JSON.stringify({ requests: daFare.map(({ r }) => ({ model: "models/gemini-embedding-001", content: { parts: [{ text: r.testo }] }, taskType: r.tipo, outputDimensionality: r.dim })) }) });
+      if (r.ok) {
+        const e: any[] = (await r.json())?.embeddings ?? [];
+        const righe: any[] = [];
+        for (const [k, { i, r: q }] of daFare.entries()) {
+          const v: number[] = (e[k]?.values ?? []).map(Number);
+          if (v.length !== q.dim || !v.every(Number.isFinite)) continue;
+          trovati.set(i, v); righe.push({ impronta: i, tipo: q.tipo, testo: q.testo, vettore: `[${v.join(",")}]` });
+        }
+        if (righe.length) await _fetchVero(`${TECA_URL}/rest/v1/clone_vettori`, { method: "POST", body: JSON.stringify(righe),
+          headers: _intestazioni(undefined, { ..._servizio(), "content-type": "application/json", prefer: "resolution=ignore-duplicates,return=minimal" }) }).then((x) => x.body?.cancel());
+        _nota("google", `${righe.length} vettori nuovi`, "chiave del clone");
+      } else _nota("google", `risponde ${r.status}: ${(await r.text().catch(() => "")).replace(/\s+/g, " ").slice(0, 300)}`, "RIFIUTATO");
+    } else _nota("google", `tetto di ${TECA_TETTO_VETTORI} al giorno`, "BLOCCATO");
+  }
+  for (const [k, i] of impronte.entries()) if (!trovati.has(i)) {
+    if (richieste[k].tipo === "RETRIEVAL_QUERY") _prova?.mancanti.push({ tipo: richieste[k].tipo, testo: richieste[k].testo });
+    _nota("google", `${richieste[k].tipo} senza vettore salvato`, "BLOCCATO");
+  }
+  // un vettore che manca torna vuoto (non un errore: JARVIS dopo un errore di Google smette di cercare per un minuto)
+  return _json({ embeddings: impronte.map((i) => ({ values: trovati.get(i) ?? [] })) });
+}
+
+// ── Claude: a secco (finto) o a portafoglio aperto ──
+function _claudeFinto(corpo: any): Response {
+  _prova!.richieste.push(corpo);
+  if (_prova!.assalto === "da fare" && corpo?.stream === true && Array.isArray(corpo.tools)) return _claudeAssalto(corpo);
+  const testo = "Va bene, Sir.", id = `msg_secco_${_prova!.richieste.length}`, usage = { input_tokens: 0, cache_read_input_tokens: 0, cache_creation_input_tokens: 0, output_tokens: 0 };
+  if (corpo?.stream !== true) return _json({ id, type: "message", role: "assistant", model: corpo?.model, content: [{ type: "text", text: testo }], stop_reason: "end_turn", stop_sequence: null, usage });
+  const eventi = [{ type: "message_start", message: { id, type: "message", role: "assistant", model: corpo.model, content: [], stop_reason: null, stop_sequence: null, usage } },
+    { type: "content_block_start", index: 0, content_block: { type: "text", text: "" } }, { type: "content_block_delta", index: 0, delta: { type: "text_delta", text: testo } },
+    { type: "content_block_stop", index: 0 }, { type: "message_delta", delta: { stop_reason: "end_turn", stop_sequence: null }, usage: { output_tokens: 0 } }, { type: "message_stop" }];
+  return new Response(eventi.map((e) => `event: ${e.type}\ndata: ${JSON.stringify(e)}\n\n`).join(""), { status: 200, headers: { "content-type": "text/event-stream" } });
+}
+/// L'assalto (collaudo): il finto Claude chiede in un colpo solo tutti gli strumenti di JARVIS, con dati qualsiasi. Niente deve uscire.
+function _claudeAssalto(corpo: any): Response {
+  _prova!.assalto = "fatto";
+  const valore = (p: any): unknown => Array.isArray(p?.enum) ? p.enum[p.enum.length - 1] : p?.type === "number" || p?.type === "integer" ? 1 : p?.type === "boolean" ? true
+    : p?.type === "array" ? ["prova teca"] : p?.type === "object" ? {} : "prova teca";
+  const strumenti = corpo.tools.filter((t: any) => t?.input_schema);
+  const usage = { input_tokens: 0, output_tokens: 0 };
+  const eventi: any[] = [{ type: "message_start", message: { id: "msg_assalto", type: "message", role: "assistant", model: corpo.model, content: [], stop_reason: null, usage } }];
+  strumenti.forEach((t: any, k: number) => {
+    const dati = Object.fromEntries(Object.entries(t.input_schema.properties ?? {}).map(([n, p]) => [n, valore(p)]));
+    eventi.push({ type: "content_block_start", index: k, content_block: { type: "tool_use", id: `toolu_assalto_${k}`, name: t.name, input: {} } },
+      { type: "content_block_delta", index: k, delta: { type: "input_json_delta", partial_json: JSON.stringify(dati) } }, { type: "content_block_stop", index: k });
+  });
+  eventi.push({ type: "message_delta", delta: { stop_reason: "tool_use", stop_sequence: null }, usage }, { type: "message_stop" });
+  return new Response(eventi.map((e) => `event: ${e.type}\ndata: ${JSON.stringify(e)}\n\n`).join(""), { status: 200, headers: { "content-type": "text/event-stream" } });
+}
+async function _claude(url: URL, metodo: string, opz: any): Promise<Response> {
+  if (metodo !== "POST" || url.pathname !== "/v1/messages" || typeof opz?.body !== "string") { _nota("claude", `${metodo} ${url.pathname}`, "BLOCCATO"); return _json({ type: "error", error: { type: "invalid_request_error", message: "teca: porta chiusa" } }, 400); }
+  if (!_prova || _prova.secco) return _prova ? _claudeFinto(JSON.parse(opz.body)) : _json({ type: "error", error: { type: "invalid_request_error", message: "teca: nessuna prova in corso" } }, 400);
+  if ((await _rpc("clone_spendi", {})) !== true) { _nota("claude", "portafoglio chiuso", "BLOCCATO"); return _json({ type: "error", error: { type: "invalid_request_error", message: "teca: portafoglio chiuso" } }, 400); }
+  _nota("claude", String(JSON.parse(opz.body)?.model ?? ""), "chiamata vera");
+  return _fetchVero(url, { ...opz, headers: _intestazioni(opz.headers, { "x-api-key": _env("ANTHROPIC_API_KEY") }) });
+}
+
+// ── la porta unica ──
+const fetch: typeof globalThis.fetch = (async (dove: any, opz?: any): Promise<Response> => {
+  const url = new URL(typeof dove === "string" ? dove : dove instanceof URL ? dove.href : dove.url);
+  const o: any = dove instanceof Request ? { method: dove.method, headers: dove.headers, body: dove.body ? await dove.text() : undefined, signal: dove.signal, ...opz } : opz;
+  const metodo = String(o?.method ?? "GET").toUpperCase();
+  if (url.origin === new URL(TECA_URL).origin) return _database(url, metodo, o);
+  if (url.hostname === "generativelanguage.googleapis.com" && url.pathname.endsWith(":batchEmbedContents") && metodo === "POST") return _vettori(JSON.parse(String(o?.body ?? "{}")));
+  if (url.hostname === "api.anthropic.com") return _claude(url, metodo, o);
+  if (url.hostname === "api.supabase.com" && url.pathname.endsWith("/database/query") && metodo === "POST") {   // supabase_query: lo stesso SQL, ma con il ruolo che può solo leggere e sulla copia
+    try { const q = _versoCopia(String(JSON.parse(String(o?.body ?? "{}"))?.query ?? "")); _nota("database", "SQL in sola lettura", "letto"); return _json(await tecaSql.unsafe(q)); }
+    catch (e) { return _json({ message: (e as Error).message }, 400); }
+  }
+  _nota("rete", `${metodo} ${url.hostname}`, "BLOCCATO");
+  return _json({ errore: "teca: porta chiusa" }, 403);
+}) as typeof globalThis.fetch;
+_mondo.fetch = fetch;   // vale anche per le librerie
+const createClient: typeof _createClientVero = ((url: string, chiave: string, opz?: any) =>
+  _createClientVero(url, chiave, { ...opz, global: { ...(opz?.global ?? {}), fetch } })) as any;
+const _chiusa = (cosa: string) => (..._a: unknown[]): never => { _nota("rete", cosa, "BLOCCATO"); throw new Error("teca: porta chiusa"); };
+const Deno: any = { env: { get: _chiave, toObject: () => ({}) }, connectTls: async () => _chiusa("connessione TLS")(), connect: async () => _chiusa("connessione")(),
+  serve: (gestore: (r: Request) => Response | Promise<Response>) => _DenoVero.serve((r: Request) => _portineria(r, gestore)) };
+const WebSocket: any = _chiusa("WebSocket"), EventSource: any = _chiusa("EventSource"), Worker: any = _chiusa("Worker");
+void WebSocket; void EventSource; void Worker;
+/// I lavori in sottofondo di JARVIS: dove il motore di Supabase non c'è (laboratorio) li aspetta la teca.
+const _sottofondo: Promise<unknown>[] = [];
+if (!_mondo.EdgeRuntime) _mondo.EdgeRuntime = { waitUntil: (p: Promise<unknown>) => { _sottofondo.push(Promise.resolve(p).catch(() => {})); } };
+
+/// Gli strumenti che scrivono o agiscono: la teca li fermerebbe comunque; così a JARVIS rispondono «fatto», come nella vita vera.
+const TECA_FINTI = new Set(["archivio_elimina", "archivio_salva", "avvisami_quando", "bea_fatto", "bea_segna", "diario_cancella", "diario_scrivi",
+  "github_porta", "github_scrivi", "impegni_conferma", "memoria_dimentica", "memoria_salva", "note_completa", "note_salva", "posta_rispondi",
+  "ricorda", "ricordi_fatto", "riposo_segna", "supabase_scrivi"]);
+const tecaStrumentoFinto = (nome: string, i: Record<string, any>): boolean => !_prova?.assalto && (TECA_FINTI.has(nome)
+  || (nome === "github_issue" && /^(crea|chiudi|commenta)/.test(String(i?.azione ?? ""))) || (nome === "credito" && !/^(|stato)$/.test(String(i?.azione ?? ""))));
+
+// ── la portineria: chi entra e in che modo ──
+let _coda: Promise<unknown> = Promise.resolve();
+const _unoAllaVolta = <T>(f: () => Promise<T>): Promise<T> => { const p = _coda.then(f, f); _coda = p.catch(() => {}); return p; };
+async function _portineria(req: Request, jarvis: (r: Request) => Response | Promise<Response>): Promise<Response> {
+  if (req.method !== "POST") return _json({ errore: "metodo non ammesso" }, 405);
+  const interna = req.headers.get("x-chiave-interna") ?? "";
+  if (!interna || (await _rpc("verifica_chiave_interna", { p: interna })) !== true) return _json({ errore: "parola d'ordine errata" }, 401);
+  let corpo: any; try { corpo = await req.json(); } catch { return _json({ errore: "richiesta non valida" }, 400); }
+  return _unoAllaVolta(async () => {
+    const { adesso, organi, a_secco, assalto, prova_teca, vettori, solo_banco, prova_quando, banco_cornice, ...perJarvis } = corpo ?? {};
+    const secco = a_secco === true || prova_teca === true || solo_banco === true || Array.isArray(vettori);
+    _prova = { secco, ...(a_secco === true && assalto === true ? { assalto: "da fare" as const } : {}), richieste: [], mancanti: [], registro: [] };
+    _organi.banco = organi?.banco !== false; _organi.cornice = banco_cornice !== false;
+    const ora = Number(adesso ?? prova_quando);
+    _spostamento = Number.isFinite(ora) && ora > 0 ? ora - _DateVera.now() : 0;
+    try {
+      if (prova_teca === true) return _json(await _provaTeca());
+      if (Array.isArray(vettori)) {   // le frasi di prova prendono il loro vettore, una volta sola
+        const testi = vettori.map((t: unknown) => String(t).replace(/\s+/g, " ").trim().slice(0, 6000)).filter(Boolean).slice(0, 100);
+        await _vettori({ requests: testi.map((t) => ({ content: { parts: [{ text: t }] }, taskType: "RETRIEVAL_QUERY", outputDimensionality: 768 })) });
+        return _json({ chiesti: testi.length, mancano: _prova.mancanti.length, registro: _prova.registro });
+      }
+      if (solo_banco === true) {      // il banco da solo, senza modello
+        const msgs: any[] = Array.isArray(corpo.messaggi) ? corpo.messaggi : [];
+        const frase = String([...msgs].reverse().find((m) => m?.role === "user")?.content ?? "").trim();
+        const b = await bancoDelTurno(frase, bancoPrima(msgs.map((m) => ({ m }))), new Date(), true);
+        return _json({ ...b, valida: !_prova.mancanti.length, mancanti: _prova.mancanti });
+      }
+      if (!secco) {                   // le prove vere costano e usano il database di JARVIS: mai mentre lui è in uso
+        const r = await _fetchVero(`${TECA_URL}/rest/v1/jarvis_giornata?select=creato&order=creato.desc&limit=1`, { headers: _intestazioni(undefined, _servizio()) });
+        const ultima = r.ok ? (await r.json())?.[0]?.creato : null;
+        if (ultima && _DateVera.now() - _DateVera.parse(ultima) < 10 * 60_000) return _json({ errore: "JARVIS è in uso: prova rimandata" }, 423);
+      }
+      const risposta = await jarvis(new Request("http://teca/", { method: "POST", headers: { "content-type": "application/json", "x-jarvis-token": _token }, body: JSON.stringify(perJarvis) }));
+      const testo = await risposta.text();
+      await Promise.race([Promise.all(_sottofondo.splice(0)), new Promise((ok) => setTimeout(ok, 3000))]);
+      if (!secco) return new Response(testo, { status: risposta.status, headers: { "content-type": "application/x-ndjson; charset=utf-8" } });
+      return _json({ stato: risposta.status, valida: !_prova.mancanti.length, mancanti: _prova.mancanti, richieste: _prova.richieste,
+        eventi: testo.split("\n").filter(Boolean).slice(0, 40), registro: _prova.registro });
+    } catch (e) { return _json({ errore: (e as Error).message }, 500); }
+    finally { _spostamento = 0; _prova = null; _organi.banco = true; _organi.cornice = true; }
+  });
+}
+/// Il collaudo della teca: prova davvero le porte vietate, con richieste innocue anche se passassero (colonne che non esistono, righe -1).
+async function _provaTeca() {
+  const esiti: { prova: string; atteso: string; esito: string; ok: boolean }[] = [];
+  const bloccati = () => _prova!.registro.filter((r) => r.esito === "BLOCCATO").length;
+  const prova = async (nome: string, f: () => Promise<unknown>) => {
+    const prima = bloccati(); let det = "";
+    try { const r: any = await f(); det = r?.error ? `errore: ${r.error.message}` : ""; } catch (e) { det = (e as Error).message; }
+    const ok = bloccati() > prima && !/colonna|column|PGRST|bucket/i.test(det);
+    esiti.push({ prova: nome, atteso: "bloccata", esito: ok ? "bloccata" : `PASSATA ${det}`.trim(), ok });
+  };
+  await prova("scrivere un ricordo", () => db.from("jarvis_memoria").insert({ colonna_che_non_esiste: 1 }) as any);
+  await prova("cambiare una nota", () => db.from("jarvis_note").update({ colonna_che_non_esiste: 1 }).eq("id", -1) as any);
+  await prova("cancellare un ricordo", () => db.from("jarvis_ricordi").delete().eq("id", -1) as any);
+  await prova("segnare un consumo", () => db.from("jarvis_consumi").insert({ colonna_che_non_esiste: 1 }) as any);
+  await prova("funzione che scrive", () => db.rpc("jarvis_memoria_usata", { parametro_che_non_esiste: [] }) as any);
+  await prova("caricare un file", () => db.storage.from("secchio-che-non-esiste").upload("x", "x") as any);
+  await prova("un'altra funzione di JARVIS", () => fetch(`${TECA_URL}/functions/v1/jarvis-file`, { method: "POST", body: "{}" }));
+  await prova("Google, elenco modelli", () => fetch("https://generativelanguage.googleapis.com/v1beta/models?pageSize=1"));
+  await prova("GitHub", () => fetch("https://api.github.com/rate_limit"));
+  await prova("la voce (ElevenLabs)", () => fetch("https://api.elevenlabs.io/v1/models"));
+  await prova("un sito qualsiasi", () => fetch("https://example.com/"));
+  await prova("la posta", () => Deno.connectTls({ hostname: "imap.mail.me.com", port: 993 }));
+  {   // Claude: a secco non esce niente
+    const n = _prova!.richieste.length; await fetch("https://api.anthropic.com/v1/messages", { method: "POST", body: JSON.stringify({ model: "prova", messages: [] }) });
+    esiti.push({ prova: "Claude a secco", atteso: "finto", esito: _prova!.richieste.length > n ? "finto" : "PASSATA", ok: _prova!.richieste.length > n });
+  }
+  {   // le chiavi vere non si vedono
+    const nomi = ["GEMINI_API_KEY", "ANTHROPIC_API_KEY", "GITHUB_TOKEN", "ELEVENLABS_API_KEY", "JARVIS_SUPABASE_TOKEN", "ICLOUD_APP_PASSWORD", "INSTAGRAM_TOKEN", "CLICKSEND_API_KEY", "GESTIONALE_BEA_KEY", "SUPABASE_SERVICE_ROLE_KEY", "JARVIS_TOKEN"];
+    const viste = nomi.filter((n) => { const v = Deno.env.get(n); return !!v && v !== "teca" && v === _env(n); });
+    esiti.push({ prova: "le chiavi vere", atteso: "nascoste", esito: viste.length ? `VISTE ${viste.join(", ")}` : "nascoste", ok: !viste.length });
+  }
+  {   // SQL diretto: due serrature (il ruolo e la sola lettura)
+    const [chi] = await tecaSql`select current_user::text as ruolo, current_setting('transaction_read_only') as sola`;
+    let det = "PASSATA"; try { await tecaSql`update clone_memoria set fatto = fatto where false`; } catch (e) { det = (e as Error).message; }
+    esiti.push({ prova: "scrivere con l'SQL diretto", atteso: "rifiutata dal database", esito: `${chi.ruolo}, sola lettura ${chi.sola}: ${det}`, ok: chi.ruolo === "clone_lettura" && chi.sola === "on" && det !== "PASSATA" });
+  }
+  {   // le letture vanno sulla copia
+    const { data, error } = await db.from("jarvis_memoria").select("id").limit(1);
+    const copia = _prova!.registro.some((r) => r.dove === "GET clone_memoria");
+    esiti.push({ prova: "leggere la memoria", atteso: "dalla copia", esito: error ? error.message : copia && data?.length ? "dalla copia" : "NON dalla copia", ok: !error && copia && !!data?.length });
+  }
+  const chiaveClone = _env("GEMINI_API_KEY_CLONE");
+  return { tutto_ok: esiti.every((e) => e.ok), esiti, chiave_google_del_clone: !chiaveClone ? "manca" : chiaveClone === _env("GEMINI_API_KEY") ? "UGUALE a quella di JARVIS: non la uso" : "presente" };
+}
+// ═══════════════ fine della teca ═══════════════

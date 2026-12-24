@@ -1,0 +1,398 @@
+// ═══════════════ ORGANO 1 · IL BANCO v9 (memoria di lavoro) ═══════════════
+// v8 (8 dic) ha perso la prova alla cieca 7 a 2 (3 pari): troppo stretto, lasciava fuori i ricordi piccoli (sul caffè il ginseng
+// a 0,667 e il caffè a 50 centesimi del mercoledì a 0,682, sotto la soglia di 0,69; su «cosa mi piace da Fede» il fatto giusto
+// a 0,688). v9 richiama come la memoria umana, in due tempi:
+// 1. ATTIVAZIONE da più indizi insieme (ACT-R: attivazione = base, cioè recenza e uso, + contesto): il significato della frase
+//    (e dell'ultimo scambio, se è di pochi minuti fa), le PAROLE e i NOMI della frase («caffè», «Fede»: il significato da solo
+//    li perde, la ricerca per parole li trova, come in Contextual Retrieval di Anthropic), il TEMPO quando la frase lo nomina
+//    («oggi», «ieri», «stamattina»: il contesto temporale riattiva gli episodi di quel momento, Temporal Context Model) e la
+//    CONTIGUITÀ (i fatti nati nello stesso momento di un ricordo forte tornano con lui: l'opinione di JARVIS sul treno torna
+//    insieme al treno).
+// 2. SELEZIONE a capacità limitata: entra chi supera la soglia, dal più attivo, finché c'è posto (tetto in caratteri, non in
+//    numero di ricordi). Le cose dette nelle ultime 3 ore ci sono sempre. Le opinioni di JARVIS solo se richiamate forte o
+//    legate a un ricordo forte. Se niente è richiamato forte, la riga «non so» manda agli strumenti invece di inventare.
+// Con «quando» (prove) il banco vede solo la memoria che c'era in quel momento (episodi già finiti, fatti già salvati).
+const bancoSql = tecaSql;   // solo lettura, sulla copia (vedi la teca)
+const BANCO_CATEGORIE_NUCLEO = ["profilo", "persone", "casa", "lessico"];
+const BANCO_DIM = 768;
+const BANCO_PAVIMENTO = 0.58;        // sotto, nemmeno candidato
+const BANCO_SOGLIA = 0.70;           // attivazione minima per entrare
+const BANCO_SOGLIA_OPINIONI = 0.74;  // le opinioni di JARVIS su sé stesso e sulle cose: solo se richiamate forte
+const BANCO_FORTE = 0.72;            // sotto, «nessun ricordo forte»
+const BANCO_PESO_PAROLE = 0.05, BANCO_PESO_RECENZA = 0.04, BANCO_PESO_USO = 0.01, BANCO_PESO_TEMPO = 0.08;
+const BANCO_ORE_RECENTI = 48, BANCO_ORE_SEMPRE = 3, BANCO_CONTESTO_MIN = 10;
+const BANCO_CAR_FATTI = 3600, BANCO_MAX_FATTI = 14, BANCO_CAR_EPISODI = 1500, BANCO_MAX_EPISODI = 3;
+const BANCO_CAR_RICORDO = 400, BANCO_CAR_EPISODIO = 500;
+/// v9.4 · Pezzo 2 dell'organo 1: venire in mente non vuol dire dirlo. Una riga in testa ai ricordi richiamati (Shi e altri, ICML 2023:
+/// dire al modello di lasciar perdere il contesto che non serve riduce gli errori da distrazione). Le prove la spengono con
+/// «banco_cornice»: false, per confrontare.
+const BANCO_CORNICE = "(ricordi che questa frase ha richiamato, insieme alle conversazioni precedenti qui sotto: non tutti servono. " +
+  "Usane uno solo se serve davvero a quello che il signore dice o fa adesso; se non serve, lascialo dov'è)";
+const BANCO_VUOTE = new Set(("il lo la i gli le un uno una di a da in con su per tra fra e o ma se che chi cosa come quando dove perché perche " +
+  "quale quali quanto quanti quanta quante non più piu anche ancora già gia poi allora quindi sono sei è era ho hai ha abbiamo avete hanno " +
+  "mi ti si ci vi me te lui lei noi voi loro mio mia miei mie tuo tua tuoi tue suo sua suoi sue nostro nostra questo questa questi queste " +
+  "quello quella quelli quelle del dello della dei degli delle al allo alla ai agli alle dal dallo dalla dai dagli dalle nel nello nella " +
+  "nei negli nelle sul sullo sulla sui sugli sulle col coi sir ok sì no dai dimmi dici fammi senti ascolta secondo pensi ricordi ricordati " +
+  "ricordami ricordo sai sapere fare fatto faccio fai fa sto stai sta essere avere molto poco tutto tutti tutta tutte niente nulla qualcosa " +
+  "ora adesso domani dopo sempre mai solito solita volte volta cioè cioe tipo bene vero devo deve devi puoi può posso vuoi voglio " +
+  "piace piacciono piaciuto prendo prendi prende preso comprato comprare compro compra vado vai andato andata andare detto dire dico dice " +
+  "messo mettere metto visto vedere vedo sentito pensato pensare penso avevo avevi aveva " +
+  "dell nell sull dall all quest qual com cos però pero anzi pare cui dovrei parliamo spieghi spiegami parlavi cerca cercale cercami " +
+  "rispondi dimmelo raccontami tre quattro " +
+  // v9.3: verbi di tutti i giorni che nella memoria sono rari ma nella lingua no (non sono indizi specifici)
+  "tornato tornata tornati tornare torno torna uscito uscita uscire esco esce arrivato arrivata arrivare arrivo arriva partito partita " +
+  "entrato entrata rimasto rimasta restare resto resta stato stata stati andando venuto venuta venire vieni viene finito finita").split(" "));
+/// Le parole troppo comuni nella memoria (in più di 25 fatti, come «JARVIS») non distinguono niente: si lasciano al significato.
+const BANCO_DF_MAX = 25;
+/// v9.3 · Un indizio di parola o di tempo aiuta solo un ricordo già vicino per significato (in ACT-R la spinta va ai ricordi associati,
+/// non a tutti quelli che contengono la parola); i ricordi freschi (ultime 3 ore) entrano solo se c'entrano almeno un po'.
+const BANCO_SEM_AIUTO = 0.65, BANCO_SEM_AIUTO_RARA = 0.60, BANCO_SEM_FRESCO = 0.62;
+const bancoTaglia = (t: string, n: number) => { const s = String(t ?? "").replace(/\s+/g, " ").trim(); return s.length > n ? s.slice(0, n - 1).trimEnd() + "…" : s; };
+const bancoQuando = (d: Date) => d.toLocaleString("it-IT", { timeZone: "Europe/Rome", day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" });
+
+/// Le parole che portano il significato (niente parole vuote; «Jarvis» solo se non è il richiamo all'inizio).
+function bancoParole(frase: string): string[] {
+  const senzaRichiamo = frase.replace(/^\s*(jarvis|j|jay)\s*[,.!]?\s*/i, "");
+  return [...new Set(senzaRichiamo.toLowerCase().normalize("NFC").replace(/[’']/g, " ").replace(/[^\p{L}\p{N} ]+/gu, " ")
+    .split(/\s+/).filter((w) => w.length >= 3 && !BANCO_VUOTE.has(w) && /^[\p{L}\p{N}]+$/u.test(w)))].slice(0, 8);
+}
+
+/// Mezzanotte di Roma del giorno di `q` (anche nel passato, per le prove).
+function bancoMezzanotte(q: Date, giorniPrima = 0): Date {
+  const p = Object.fromEntries(new Intl.DateTimeFormat("en-GB", { timeZone: "Europe/Rome", year: "numeric", month: "2-digit", day: "2-digit",
+    hour: "2-digit", hourCycle: "h23", timeZoneName: "shortOffset" }).formatToParts(q).map((x) => [x.type, x.value]));
+  const off = String(p.timeZoneName || "GMT+1").replace("GMT", "") || "+0";
+  const [hh, mm = "00"] = off.slice(1).split(":");
+  const iso = `${p.year}-${p.month}-${p.day}T00:00:00${off[0] === "-" ? "-" : "+"}${(hh || "0").padStart(2, "0")}:${mm.padStart(2, "0")}`;
+  return new Date(new Date(iso).getTime() - giorniPrima * 86_400_000);
+}
+
+/// Il tempo nominato nella frase: la finestra da riattivare (Temporal Context Model).
+function bancoFinestra(frase: string, q: Date): { da: Date; a: Date } | null {
+  const f = frase.toLowerCase();
+  const m0 = bancoMezzanotte(q), ore = (h: number, base = m0) => new Date(base.getTime() + h * 3_600_000);
+  if (/l'?altro ieri|altroieri/.test(f)) return { da: bancoMezzanotte(q, 2), a: bancoMezzanotte(q, 1) };
+  if (/\bieri sera\b/.test(f)) return { da: ore(17, bancoMezzanotte(q, 1)), a: m0 };
+  if (/\bieri\b/.test(f)) return { da: bancoMezzanotte(q, 1), a: m0 };
+  if (/\bstanotte\b/.test(f)) return { da: ore(21, bancoMezzanotte(q, 1)), a: ore(7) };
+  if (/\bstamattina|stamani\b/.test(f)) return { da: ore(5), a: ore(13) };
+  if (/\bstasera\b/.test(f)) return { da: ore(17), a: q };
+  if (/\boggi|stamane|in giornata\b/.test(f)) return { da: m0, a: q };
+  // v9.3 · un giorno della settimana: l'ultimo passato («cosa è successo domenica»)
+  const parole = f.normalize("NFC").split(/[^\p{L}]+/u);
+  const GIORNI = ["domenica", "lunedì", "martedì", "mercoledì", "giovedì", "venerdì", "sabato"];
+  const oggiN = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"].indexOf(new Intl.DateTimeFormat("en-US", { timeZone: "Europe/Rome", weekday: "short" }).format(q));
+  for (let d = 0; d < 7 && oggiN >= 0; d++) {
+    if (!parole.includes(GIORNI[d]) && !parole.includes(GIORNI[d].replace("ì", "i"))) continue;
+    const indietro = ((oggiN - d + 7) % 7) || 7;
+    return { da: bancoMezzanotte(q, indietro), a: bancoMezzanotte(q, indietro - 1) };
+  }
+  if (/\bpoco fa\b|\bappena (detto|fatto)\b|\b(detto|fatto|parlato|chiesto|visto|dicevi|dicevo|dicevamo|parlavi|parlavo|parlavamo|mostrato|spiegato) (poco )?prima\b|\bprima (mi )?(hai|ho|abbiamo) (detto|fatto|parlato|chiesto|visto)\b/.test(f))
+    return { da: new Date(q.getTime() - 3 * 3_600_000), a: q };
+  return null;
+}
+
+/// v9.2 (solo per le prove di confronto): ogni «oggi» e ogni «prima» aprivano la finestra.
+function bancoFinestraV92(frase: string, q: Date): { da: Date; a: Date } | null {
+  const f = frase.toLowerCase();
+  if (/\bpoco fa|prima\b|appena (detto|fatto)/.test(f)) return bancoFinestra(frase, q) ?? { da: new Date(q.getTime() - 3 * 3_600_000), a: q };
+  return bancoFinestra(frase, q);
+}
+
+/// v9.3 · Il momento nominato fa da richiamo solo quando la frase cerca nel passato (una domanda o un fatto già successo):
+/// «cosa ho fatto oggi», «com'è andata ieri», «stamattina ho preso…» sì; «oggi resto a casa», «stasera vado» no (è un programma).
+function bancoCercaPassato(frase: string): boolean {
+  if (frase.includes("?")) return true;
+  const w = frase.toLowerCase().normalize("NFC").replace(/[’']/g, "' ").split(/[^\p{L}']+/u).filter(Boolean);
+  // una domanda: la parola interrogativa sta all'inizio («com'è andata oggi», «cosa ho fatto ieri»), non in mezzo («oggi devo fare una cosa»)
+  const DOMANDA = new Set(["cosa", "cos'", "com'", "come", "chi", "dove", "quando", "quanto", "quanti", "quanta", "quante", "quale", "quali", "perché", "perche"]);
+  if (w.slice(0, 4).some((x) => DOMANDA.has(x))) return true;
+  const RICHIAMO = new Set(["ricordi", "ricordami", "raccontami", "ricordo", "parlavi", "parlavamo", "dicevi", "dicevamo", "accennavi", "nominavi", "dicesti"]);
+  if (w.some((x) => RICHIAMO.has(x))) return true;
+  // un fatto già successo: ausiliare + participio («ho preso», «sono andato», «è successo»), anche con una parola in mezzo
+  const AUS = new Set(["ho", "hai", "ha", "abbiamo", "avete", "hanno", "sono", "sei", "è", "siamo", "siete", "era", "ero", "eri", "eravamo",
+    "avevo", "avevi", "aveva", "avevamo"]);
+  const PART = /^(\p{L}{2,}(ato|ata|ati|ate|uto|uta|uti|ute|ito|ita|iti|ite)|(fatt|dett|pres|mess|vist|scritt|lett|chiest|rimast|success|stat|venut|mort|nat|piaciut)[oaie])$/u;
+  // in mezzo solo un avverbio o un pronome («ho già fatto», «mi è piaciuto»): «è una giornata» non è un passato
+  const IN_MEZZO = new Set(["già", "gia", "mai", "appena", "ancora", "anche", "poi", "sempre", "ci", "ne", "lo", "la", "li", "le", "gli", "mi", "ti", "si", "vi", "l'"]);
+  for (let k = 0; k < w.length; k++) {
+    if (!AUS.has(w[k])) continue;
+    if (PART.test(w[k + 1] ?? "") || (IN_MEZZO.has(w[k + 1] ?? "") && PART.test(w[k + 2] ?? ""))) return true;
+  }
+  return false;
+}
+
+async function bancoVettore(testo: string): Promise<string | null> { return (await bancoVettori([testo]))[0]; }
+/// v9.3 · Tutti gli indizi in una chiamata (batchEmbedContents): metà delle richieste a Google e un'attesa sola.
+/// Se Google rifiuta (troppe richieste, errore suo) o la rete cade, riprova una volta dopo 300 ms.
+async function bancoVettori(testi: string[]): Promise<(string | null)[]> {
+  const chiave = Deno.env.get("GEMINI_API_KEY") ?? "";
+  if (!chiave || !testi.length) return testi.map(() => null);
+  const corpoRichiesta = JSON.stringify({ requests: testi.map((t) => ({ model: "models/gemini-embedding-001",
+    content: { parts: [{ text: t.replace(/\s+/g, " ").trim().slice(0, 6000) }] }, taskType: "RETRIEVAL_QUERY", outputDimensionality: BANCO_DIM })) });
+  for (let tentativo = 0; tentativo < 2; tentativo++) {
+    try {
+      const r = await fetch("https://generativelanguage.googleapis.com/v1beta/models/gemini-embedding-001:batchEmbedContents", {
+        method: "POST", signal: AbortSignal.timeout(tentativo ? 3000 : 4000),
+        headers: { "content-type": "application/json", "x-goog-api-key": chiave }, body: corpoRichiesta });
+      if (!r.ok) {
+        console.log(`banco: vettori ${r.status}${tentativo ? " (secondo tentativo)" : ""}`);
+        if (r.status === 429 || r.status >= 500) { await new Promise((ok) => setTimeout(ok, 300)); continue; }
+        return testi.map(() => null);
+      }
+      const e: any[] = (await r.json())?.embeddings ?? [];
+      return testi.map((_, k) => {
+        const v: number[] = (e[k]?.values ?? []).map(Number);
+        if (v.length !== BANCO_DIM || !v.every(Number.isFinite)) return null;
+        const n = Math.sqrt(v.reduce((a, x) => a + x * x, 0));
+        return n > 0 ? `[${v.map((x) => x / n).join(",")}]` : null;
+      });
+    } catch (err) {
+      console.log(`banco: vettori, rete (${(err as Error).name})${tentativo ? " (secondo tentativo)" : ""}`);
+      if (!tentativo) await new Promise((ok) => setTimeout(ok, 300));
+    }
+  }
+  return testi.map(() => null);
+}
+
+type BancoTurno = { righe: string[]; episodi: string; conti: Record<string, number>; candidati?: any[] };
+type BancoPrima = { signore: string; jarvis: string; distanza: number };
+
+/// L'ultimo scambio prima della frase di adesso, con la distanza nel tempo delle battute (l'ultima battuta di `scelti` è la frase).
+function bancoPrima(scelti: { m: any }[]): BancoPrima | null {
+  const prec = scelti.slice(0, -1).map(({ m }) => m);
+  const j = [...prec].reverse().find((m) => m?.role === "assistant");
+  const s = [...prec].reverse().find((m) => m?.role === "user");
+  if (!j && !s) return null;
+  const testo = (m: any) => typeof m?.content === "string" ? senzaAllegato(m.content) : "";
+  const qa = quandoBattuta(scelti.at(-1)?.m), qp = quandoBattuta(j ?? s);
+  return { signore: testo(s), jarvis: testo(j), distanza: qa !== null && qp !== null ? qa - qp : Date.now() - (qp ?? 0) };
+}
+
+type BancoCand = { tipo: string; id: number; testo: string; categoria: string | null; data: Date; sem: number; lex: number; tempo: boolean;
+  usi: number; att: number; via: string; pesoParole?: number };
+
+async function bancoDelTurno(frase: string, prima: BancoPrima | null, quando: Date = new Date(), diagnosi = false, regole = "9.3"): Promise<BancoTurno> {
+  const T = (nome: "memoria" | "episodi" | "ricordi" | "memoria_uso") => bancoSql(`clone_${nome}`);   // sempre e solo la copia
+  const nuove = regole !== "9.2";   // le prove gratis confrontano le regole vecchie e nuove sulle stesse frasi
+  const t0 = Date.now();
+  const oggi = new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Rome" }).format(quando);   // AAAA-MM-GG
+  const mezzanotte = bancoMezzanotte(quando);
+  const q = quando.toISOString();
+  // il nucleo di JARVIS (stessa regola di memoriaNucleo): quei fatti sono già in testa, qui non si ripetono
+  const nucleoP = bancoSql`select id from ${T("memoria")}
+    where categoria in ${bancoSql(BANCO_CATEGORIE_NUCLEO)} and scade is null and creata < ${mezzanotte.toISOString()}`;
+  const conPrima = !!prima && prima.distanza < BANCO_CONTESTO_MIN * 60_000 && !!(prima.signore || prima.jarvis);
+  const indizi = conPrima ? [frase, `${frase}\n(prima: ${bancoTaglia(prima!.signore, 200)} / ${bancoTaglia(prima!.jarvis, 200)})`] : [frase];
+  const proprie = bancoParole(frase);
+  const parole = proprie.length < 2 && conPrima ? bancoParole(`${frase} ${prima!.signore}`) : proprie;
+  const finestra = nuove ? (bancoCercaPassato(frase) ? bancoFinestra(frase, quando) : null) : bancoFinestraV92(frase, quando);
+  // fase 1, tutto insieme: il nucleo, i vettori degli indizi e quanto sono rare le parole nella memoria
+  let msVettori = 0;
+  const [nucleo, vettoriTutti, df] = await Promise.all([nucleoP, bancoVettori(indizi).then((v) => { msVettori = Date.now() - t0; return v; }),
+    parole.length ? bancoSql`select w, (select count(*) from ${T("memoria")} m
+      where to_tsvector('italian', m.fatto) @@ to_tsquery('italian', w))::int as df,
+      (select count(*) from ${T("memoria")})::int as n from unnest(${parole}::text[]) as w` : Promise.resolve([] as any[])]);
+  const t1 = Date.now();
+  const idNucleo = new Set<number>(nucleo.map((r: any) => Number(r.id)));
+  const vettori = vettoriTutti.filter((v): v is string => !!v);
+  const v0 = vettori[0] ?? null;
+  const simDi = (col: any) => v0 ? bancoSql`1 - (${col} <=> ${v0}::extensions.vector)` : bancoSql`0::float8`;
+
+  // ATTIVAZIONE · 1) significato
+  const perSignificato = (v: string) => bancoSql`
+    (select 'fatto' as tipo, m.id, m.fatto as testo, m.categoria, m.creata as data, 1 - (m.vettore_g <=> ${v}::extensions.vector) as sem
+       from ${T("memoria")} m
+      where m.vettore_g is not null and m.creata < ${q} and (m.scade is null or m.scade >= ${oggi}::date)
+      order by m.vettore_g <=> ${v}::extensions.vector limit 25)
+    union all
+    (select 'episodio', e.id, e.riassunto, null, e.fine, 1 - (e.vettore_g <=> ${v}::extensions.vector)
+       from ${T("episodi")} e
+      where e.vettore_g is not null and e.riservato is null and coalesce(e.banale, false) = false and e.fine < ${q}
+      order by e.vettore_g <=> ${v}::extensions.vector limit 15)
+    union all
+    (select 'ricordo', r.id, r.testo, r.tipo, coalesce(r.quando, r.creato), 1 - (r.vettore_g <=> ${v}::extensions.vector)
+       from ${T("ricordi")} r
+      where r.vettore_g is not null and r.creato < ${q}
+      order by r.vettore_g <=> ${v}::extensions.vector limit 15)`;
+  // 2) parole e nomi (ricerca per parole, italiano): solo le parole rare nella memoria, come fa l'IDF della ricerca classica
+  const paroleBuone = df.filter((r: any) => Number(r.df) <= BANCO_DF_MAX).map((r: any) => String(r.w));
+  const tsq = paroleBuone.join(" | ");
+  // EFFETTO VENTAGLIO (fan effect, Anderson 1974; ACT-R: S = S_max − ln fan): una parola che sta in tanti ricordi spinge poco ciascuno.
+  // Peso da 0 a 1: ln(N/df) / ln(N) («Dondi», in 1 fatto, pesa 1; «casa», in 20, circa la metà).
+  const pesoParola = new Map<string, number>(df.map((r: any) => {
+    const n = Math.max(2, Number(r.n) || 2), d = Math.min(n, Math.max(1, Number(r.df) || 1));
+    return [String(r.w), Math.log(n / d) / Math.log(n)];
+  }));
+  // 10 dic: niente più pareggi decisi dal caso (prima decideva l'ordine in cui il database restituiva le righe: la stessa frase poteva
+  // dare ricordi diversi su JARVIS e sulla copia). Fra i fatti con le stesse parole, la spinta delle parole va al significato più
+  // vicino; fra conversazioni e ricordi pari, al più vecchio (come l'ordine di prima, quasi sempre quello d'inserimento).
+  const quali = (col: any) => bancoSql`array(select w from unnest(${paroleBuone}::text[]) as w where to_tsvector('italian', ${col}) @@ to_tsquery('italian', w))`;
+  const perParole = tsq ? bancoSql`
+    with p as (select to_tsquery('italian', ${tsq}) as tq)
+    (select 'fatto' as tipo, m.id, m.fatto as testo, m.categoria, m.creata as data, ${simDi(bancoSql`m.vettore_g`)} as sem,
+            ts_rank(to_tsvector('italian', m.fatto), p.tq) as lex, ${quali(bancoSql`m.fatto`)} as quali
+       from ${T("memoria")} m, p
+      where to_tsvector('italian', m.fatto) @@ p.tq and m.creata < ${q} and (m.scade is null or m.scade >= ${oggi}::date)
+      order by lex desc, sem desc, m.id desc limit 15)
+    union all
+    (select 'episodio', e.id, e.riassunto, null, e.fine, ${simDi(bancoSql`e.vettore_g`)}, ts_rank(to_tsvector('italian', e.riassunto), p.tq),
+            ${quali(bancoSql`e.riassunto`)}
+       from ${T("episodi")} e, p
+      where to_tsvector('italian', e.riassunto) @@ p.tq and e.riservato is null and coalesce(e.banale, false) = false and e.fine < ${q}
+      order by 7 desc, e.id limit 8)
+    union all
+    (select 'ricordo', r.id, r.testo, r.tipo, coalesce(r.quando, r.creato), ${simDi(bancoSql`r.vettore_g`)}, ts_rank(to_tsvector('italian', r.testo), p.tq),
+            ${quali(bancoSql`r.testo`)}
+       from ${T("ricordi")} r, p
+      where to_tsvector('italian', r.testo) @@ p.tq and r.creato < ${q}
+      order by 7 desc, r.id limit 8)` : Promise.resolve([] as any[]);
+  // 3) recenza: i fatti degli ultimi due giorni (come la memoria recente di JARVIS) e 4) il tempo nominato dalla frase
+  const perRecenza = bancoSql`
+    select 'fatto' as tipo, m.id, m.fatto as testo, m.categoria, m.creata as data, ${simDi(bancoSql`m.vettore_g`)} as sem
+      from ${T("memoria")} m
+     where m.creata < ${q} and m.creata > ${new Date(quando.getTime() - BANCO_ORE_RECENTI * 3_600_000).toISOString()}
+       and m.categoria <> 'jarvis' and (m.scade is null or m.scade >= ${oggi}::date)
+     order by m.creata desc limit 60`;
+  const perTempo = finestra ? bancoSql`
+    (select 'episodio' as tipo, e.id, e.riassunto as testo, null as categoria, e.fine as data, ${simDi(bancoSql`e.vettore_g`)} as sem
+       from ${T("episodi")} e
+      where e.fine >= ${finestra.da.toISOString()} and e.inizio < ${finestra.a.toISOString()} and e.fine < ${q}
+        and e.riservato is null and coalesce(e.banale, false) = false
+      order by e.fine desc limit 4)
+    union all
+    (select 'fatto', m.id, m.fatto, m.categoria, m.creata, ${simDi(bancoSql`m.vettore_g`)}
+       from ${T("memoria")} m
+      where m.creata >= ${finestra.da.toISOString()} and m.creata < ${finestra.a.toISOString()} and m.creata < ${q}
+        and m.categoria <> 'jarvis' and (m.scade is null or m.scade >= ${oggi}::date)
+      order by m.creata desc limit 10)` : Promise.resolve([] as any[]);
+  const [semRighe, lexRighe, recRighe, tempoRighe] = await Promise.all([
+    Promise.all(vettori.map((v) => perSignificato(v))).then((x) => x.flat()), perParole, perRecenza, perTempo]);
+
+  const t2 = Date.now();
+  // le attivazioni si sommano per ricordo (vale il significato migliore fra gli indizi)
+  const cand = new Map<string, BancoCand>();
+  const prendi = (r: any, via: string) => {
+    const k = `${r.tipo}:${r.id}`;
+    const c = cand.get(k) ?? { tipo: String(r.tipo), id: Number(r.id), testo: String(r.testo ?? ""), categoria: r.categoria ? String(r.categoria) : null,
+      data: new Date(r.data), sem: 0, lex: 0, tempo: false, usi: 0, att: 0, via: "" };
+    c.sem = Math.max(c.sem, Number(r.sem) || 0);
+    if (r.lex !== undefined) c.lex = Math.max(c.lex, Number(r.lex) || 0);
+    if (Array.isArray(r.quali)) c.pesoParole = Math.max(c.pesoParole ?? 0, ...r.quali.map((w: string) => pesoParola.get(String(w)) ?? 0));
+    if (via === "tempo") c.tempo = true;
+    if (!c.via.includes(via)) c.via = c.via ? `${c.via}+${via}` : via;
+    cand.set(k, c);
+  };
+  for (const r of semRighe) if (Number(r.sem) >= BANCO_PAVIMENTO) prendi(r, "significato");
+  for (const r of lexRighe) prendi(r, "parole");
+  for (const r of recRighe) prendi(r, "recente");
+  for (const r of tempoRighe) prendi(r, "tempo");
+  // l'uso (quante volte sono serviti) per la parte «base» dell'attivazione
+  const idFatti = [...cand.values()].filter((c) => c.tipo === "fatto").map((c) => c.id);
+  if (idFatti.length) {
+    const usi = await bancoSql`select id_fatto, coalesce(usi_lui, 0) * 2 + coalesce(usi_jarvis, 0) as usi from ${T("memoria_uso")} where id_fatto = any(${idFatti}::bigint[])`;
+    for (const u of usi) { const c = cand.get(`fatto:${u.id_fatto}`); if (c) c.usi = Number(u.usi) || 0; }
+  }
+  const t3 = Date.now();
+  const maxUsi = Math.max(1, ...[...cand.values()].map((c) => c.usi));
+  const tempoMs = quando.getTime();
+  for (const c of cand.values()) {
+    const ore = Math.max(0, (tempoMs - c.data.getTime()) / 3_600_000);
+    // v9.3: la spinta va da metà (parola in tanti ricordi) a piena (parola in uno o due ricordi, come un nome: «meringhe»);
+    // serve un significato vicino, un po' meno vicino se la parola è rarissima (indizio specifico, come nella mente)
+    // spinta da 0,02 + 0,06·w² (parola comune ≈ 0,04; parola in un solo ricordo, come un nome, 0,08) e soglia di significato
+    // che scende con continuità da 0,65 a 0,60 per le parole rarissime (w da 0,7 a 1)
+    const w = c.pesoParole ?? (c.lex > 0 ? 1 : 0);
+    const sogliaAiuto = BANCO_SEM_AIUTO - (BANCO_SEM_AIUTO - BANCO_SEM_AIUTO_RARA) * Math.min(1, Math.max(0, (w - 0.7) / 0.3));
+    const spintaParole = !nuove ? (c.lex > 0 ? BANCO_PESO_PAROLE : 0)
+      : c.lex > 0 && c.sem >= sogliaAiuto ? 0.02 + 0.06 * w * w : 0;
+    c.att = c.sem + spintaParole + BANCO_PESO_RECENZA * Math.exp(-ore / BANCO_ORE_RECENTI)
+      + BANCO_PESO_USO * Math.log1p(c.usi) / Math.log1p(maxUsi) + (c.tempo ? BANCO_PESO_TEMPO : 0);
+  }
+
+  // SELEZIONE a capacità limitata
+  const tutti = [...cand.values()].filter((c) => !(c.tipo === "fatto" && idNucleo.has(c.id))).sort((a, b) => b.att - a.att);
+  const dentro = new Set<string>();
+  const fatti: BancoCand[] = [], episodi: BancoCand[] = [];
+  let carFatti = 0, carEpisodi = 0;
+  const entra = (c: BancoCand) => {
+    const k = `${c.tipo}:${c.id}`;
+    if (dentro.has(k)) return;
+    if (c.tipo === "episodio") {
+      const n = Math.min(c.testo.length, BANCO_CAR_EPISODIO);
+      if (episodi.length >= BANCO_MAX_EPISODI || carEpisodi + n > BANCO_CAR_EPISODI) return;
+      episodi.push(c); carEpisodi += n;
+    } else {
+      const n = Math.min(c.testo.length, BANCO_CAR_RICORDO);
+      if (fatti.length >= BANCO_MAX_FATTI || carFatti + n > BANCO_CAR_FATTI) return;
+      fatti.push(c); carFatti += n;
+    }
+    dentro.add(k);
+  };
+  // RISERVA (v9.3): senza vettori (Google non risponde) il significato non si misura. Il banco allora fa come la memoria di JARVIS
+  // di sempre: prima i ricordi con le parole rare della frase, poi i fatti più recenti (48 ore), finché c'è posto. Mai vuoto.
+  const riserva = nuove && vettori.length === 0;
+  if (riserva) {
+    const conParole = tutti.filter((c) => c.lex > 0 && (c.pesoParole ?? 1) >= 0.5)
+      .sort((a, b) => (b.pesoParole ?? 0) - (a.pesoParole ?? 0) || b.lex - a.lex);
+    const recenti = tutti.filter((c) => c.tipo === "fatto" && c.via.includes("recente") && c.categoria !== "jarvis")
+      .sort((a, b) => b.data.getTime() - a.data.getTime());
+    for (const c of [...conParole, ...recenti]) entra(c);
+  }
+  // le cose dette nelle ultime 3 ore ci sono sempre (la memoria a breve)
+  let sempre = 0;
+  for (const c of riserva ? [] : tutti) {
+    if (sempre >= 6 || c.tipo !== "fatto" || c.categoria === "jarvis" || tempoMs - c.data.getTime() >= BANCO_ORE_SEMPRE * 3_600_000) continue;
+    if (nuove && c.sem < BANCO_SEM_FRESCO) continue;   // v9.3: fresco non vuol dire pertinente
+    const n = fatti.length; entra(c); if (fatti.length > n) sempre++;
+  }
+  for (const c of riserva ? [] : tutti) {
+    if (c.att < (c.categoria === "jarvis" ? BANCO_SOGLIA_OPINIONI : BANCO_SOGLIA)) continue;
+    // gli episodi sono lunghi: entrano solo se il significato c'è davvero (come la normalizzazione per lunghezza di BM25),
+    // tranne quando la frase nomina il loro momento («oggi», «ieri»…)
+    if (c.tipo === "episodio" && !c.tempo && (c.att < BANCO_FORTE || c.sem < 0.66)) continue;
+    entra(c);
+  }
+  // CONTIGUITÀ: i fatti nati insieme a un ricordo forte (stessi 3 minuti, stesso argomento) tornano con lui
+  const ancore = fatti.filter((c) => c.tipo === "fatto" && c.categoria !== "jarvis" && c.att >= BANCO_FORTE).sort((a, b) => b.att - a.att).slice(0, 3);
+  let legati = 0;
+  if (ancore.length) {
+    const vicini = await bancoSql`
+      select m2.id, m2.fatto as testo, m2.categoria, m2.creata as data, a.id as ancora, 1 - (m2.vettore_g <=> a.vettore_g) as sem
+        from ${T("memoria")} a join ${T("memoria")} m2
+          on m2.id <> a.id and abs(extract(epoch from (m2.creata - a.creata))) <= 180
+       where a.id = any(${ancore.map((c) => c.id)}::bigint[]) and m2.creata < ${q} and (m2.scade is null or m2.scade >= ${oggi}::date)
+         and m2.vettore_g is not null and a.vettore_g is not null and 1 - (m2.vettore_g <=> a.vettore_g) >= 0.72
+       order by sem desc, m2.id desc limit 6`;
+    for (const v of vicini) {
+      if (idNucleo.has(Number(v.id)) || dentro.has(`fatto:${v.id}`)) continue;
+      const anc = ancore.find((a) => a.id === Number(v.ancora));
+      const c: BancoCand = { tipo: "fatto", id: Number(v.id), testo: String(v.testo ?? ""), categoria: v.categoria ? String(v.categoria) : null,
+        data: new Date(v.data), sem: Number(v.sem) || 0, lex: 0, tempo: false, usi: 0, att: (anc?.att ?? BANCO_FORTE) - 0.03, via: "contiguità" };
+      const prima0 = fatti.length; entra(c); if (fatti.length > prima0) legati++;
+    }
+  }
+  const t4 = Date.now();
+  // un ricordo forte c'è? (il «so di sapere»: se no, la riga manda agli strumenti invece di inventare)
+  const forte = [...fatti, ...episodi].some((c) => c.att >= BANCO_FORTE && c.via !== "recente")
+    || [...cand.values()].some((c) => c.tipo === "fatto" && idNucleo.has(c.id) && (c.att >= BANCO_FORTE || c.lex > 0));
+
+  const righe = fatti.map((c) => c.tipo === "ricordo"
+    ? `(ricordo${c.categoria ? ` · ${c.categoria}` : ""}, ${bancoQuando(c.data)}) ${bancoTaglia(c.testo, BANCO_CAR_RICORDO)}`
+    : `(${c.categoria}) ${bancoTaglia(c.testo, BANCO_CAR_RICORDO)}`);
+  if (!forte) righe.push("(nessun ricordo forte su questa frase: se serve, cercalo con conversazioni_cerca o ricordi_cerca; se non c'è, dillo invece di inventare)");
+  const testoEpisodi = episodi.length
+    ? `\n[Conversazioni precedenti: ${episodi.map((c) => `(${bancoQuando(c.data)}) ${bancoTaglia(c.testo, BANCO_CAR_EPISODIO)}`).join(" · ")}]` : "";
+  return {
+    righe,
+    episodi: testoEpisodi,
+    conti: { banco_fatti: fatti.length, banco_episodi: episodi.length, banco_legati: legati, banco_parole: paroleBuone.length,
+      banco_tempo: finestra ? 1 : 0, banco_forte: forte ? 1 : 0, banco_indizi: vettori.length, banco_riserva: riserva ? 1 : 0, banco_ms: Date.now() - t0,
+      banco_ms_vettori: msVettori, banco_ms_fase1: t1 - t0, banco_ms_cerca: t2 - t1, banco_ms_uso: t3 - t2, banco_ms_legati: t4 - t3 },
+    ...(diagnosi ? { regole: nuove ? "9.3" : "9.2", candidati: tutti.slice(0, 25).map((c) => ({ tipo: c.tipo, id: c.id, cat: c.categoria, via: c.via,
+      sem: +c.sem.toFixed(3), att: +c.att.toFixed(3), peso_parole: c.pesoParole === undefined ? null : +c.pesoParole.toFixed(2),
+      ore: +((tempoMs - c.data.getTime()) / 3_600_000).toFixed(1), dentro: dentro.has(`${c.tipo}:${c.id}`), testo: bancoTaglia(c.testo, 70) })),
+      parole: paroleBuone, finestra: finestra ? [finestra.da.toISOString(), finestra.a.toISOString()] : null } : {}),
+  } as BancoTurno;
+}
+// ═══════════════ fine dell'organo 1 ═══════════════

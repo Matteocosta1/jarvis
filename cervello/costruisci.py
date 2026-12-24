@@ -1,0 +1,61 @@
+#!/usr/bin/env python3
+"""Costruisce il clone: il codice di JARVIS di oggi, identico, dentro la teca, con il banco (organo 1) come interruttore.
+Uso: costruisci.py <jarvis.ts> <uscita.ts>
+Se JARVIS è cambiato proprio in uno dei punti agganciati, si ferma e lo dice: mai un clone a metà."""
+import re, sys, os
+qui = os.path.dirname(os.path.abspath(__file__))
+sorgente, uscita = sys.argv[1], sys.argv[2]
+s = open(sorgente, encoding="utf-8").read()
+if not s.endswith("\n"): s += "\n"
+righe = s.split("\n")
+
+# 1) le porte che non si possono coprire con un nome: import e global scritti per esteso
+imp = [r for r in righe if re.match(r'\s*import\b', r)]
+noti = ['import "jsr:@supabase/functions-js/edge-runtime.d.ts";', 'import { createClient } from "npm:@supabase/supabase-js@2";']
+if imp != noti: sys.exit(f"JARVIS ha import nuovi, da guardare prima di costruire il clone: {[r for r in imp if r not in noti]}")
+for vietato in (r'globalThis\.(fetch|Deno|Date|WebSocket)\b', r'\(globalThis as any\)\.(?!Supabase\b|EdgeRuntime\b)', r'(?<![\w.])import\(', r'\beval\(', r'new Function\(', r'\bself\.', r'\bwindow\.'):
+    for n, r in enumerate(righe, 1):
+        c = re.sub(r'//.*$', '', r)
+        if re.search(vietato, c) and not re.search(r'["`\'].*' + vietato, c): sys.exit(f"porta non coperta a riga {n}: {r.strip()[:160]}")
+
+# le chiavi che JARVIS nomina: se ne compare una nuova si decide prima se è una scelta (passa) o un segreto (si nasconde)
+NOTE = set("""ANTHROPIC_API_KEY ANTICIPO BRAVE_API_KEY CALIBRAZIONE_G CLICKSEND_API_KEY CLICKSEND_USERNAME DISCOGS_TOKEN ELEVENLABS_API_KEY ELEVENLABS_MODELLO
+ELEVENLABS_VOICE_ID EMERGENZA_WHATSAPP GEMINI_API_KEY GEMINI_STILE GEMINI_TTS GEMINI_TTS_MODELLO GEMINI_VOCE GESTIONALE_BEA_KEY GESTIONALE_BEA_URL GITHUB_TOKEN
+ICLOUD_APP_PASSWORD ICLOUD_EMAIL INSTAGRAM_TOKEN JARVIS_SUPABASE_TOKEN JARVIS_TOKEN LANGFUSE_HOST LANGFUSE_PUBLIC_KEY LANGFUSE_SECRET_KEY MODELLO MODELLO_RAPIDO
+MODELLO_RISERVA MOTORE_SIGNIFICATO NOME_UTENTE OPUS_VOCE_SFORZO PREZZI_JSON REPO_SVILUPPO SEMPRE_OPUS SERPER_API_KEY SFORZO SOGLIA_MINUTI_GITHUB SOGLIA_SIGNIFICATO
+SUPABASE_SERVICE_ROLE_KEY SUPABASE_URL VOCE_TONI WEATHERKIT_P8""".split())
+nuove = sorted(set(re.findall(r'Deno\.env\.get\("([A-Z0-9_]+)"\)', s)) - NOTE)
+if nuove: sys.exit(f"JARVIS usa chiavi nuove, da decidere prima: {nuove}")
+
+def uno(vecchio, nuovo, cosa):
+    global s
+    n = s.count(vecchio)
+    if n != 1: sys.exit(f"aggancio «{cosa}» trovato {n} volte (ne serve 1): JARVIS è cambiato lì, va guardato")
+    s = s.replace(vecchio, nuovo)
+
+teca = open(f"{qui}/teca.ts", encoding="utf-8").read(); banco = open(f"{qui}/banco.ts", encoding="utf-8").read()
+uno(noti[1] + "\n", 'import { createClient as _createClientVero } from "npm:@supabase/supabase-js@2";   // CLONE: vedi la teca\n'
+    'import postgres from "https://deno.land/x/postgresjs@v3.4.5/mod.js";   // CLONE: solo per la teca e il banco\n\n' + teca + "\n", "import")
+# 2) il banco: con l'interruttore spento la riga di JARVIS resta quella vera
+uno('          const extra = Promise.all([\n            cronometra("episodi", conRicordi ? episodiPerContesto(',
+    '          const bancoP: Promise<BancoTurno> | null = _organi.banco ? bancoDelTurno(ultimaDomanda, bancoPrima(scelti), new Date())   // CLONE · organo 1\n'
+    '            .catch((e) => { console.log(`banco: ${(e as Error).message}`); return { righe: [] as string[], episodi: "", conti: { banco_errore: 1 } } as BancoTurno; }) : null;\n'
+    '          const extra = Promise.all([\n            cronometra("episodi", bancoP ? (conRicordi ? bancoP.then((b) => b.episodi) : Promise.resolve("")) : conRicordi ? episodiPerContesto(', "conversazioni")
+uno('const viciniMemoria: Promise<FattoMem[]> = ultimaDomanda.trim().length > 8\n', 'const viciniMemoria: Promise<FattoMem[]> = !bancoP && ultimaDomanda.trim().length > 8\n', "fatti vicini")
+uno('cronometra("memoria", memoriaRecente().then((r) => ({ base: r }))),', 'cronometra("memoria", bancoP ? Promise.resolve({ base: [] as FattoMem[] }) : memoriaRecente().then((r) => ({ base: r }))),', "fatti recenti")
+uno('          const contestoCr = contesto(dispositivo, memOrdinata.map(rigaMemoria), fatte, turno);\n'
+    '          pezziTurno = { contesto: contestoCr.length, memoria: memOrdinata.map(rigaMemoria).join("\\n").length, episodi: episodiCr.length,\n',
+    '          const bancoCr = bancoP ? await bancoP : null;   // CLONE: [Memoria:] = il banco, con la cornice se c\'è qualcosa da incorniciare\n'
+    '          const righeMemoria = !bancoCr ? memOrdinata.map(rigaMemoria)\n'
+    '            : _organi.cornice && ((bancoCr.conti.banco_fatti ?? 0) > 0 || (bancoCr.conti.banco_episodi ?? 0) > 0) ? [BANCO_CORNICE, ...bancoCr.righe] : bancoCr.righe;\n'
+    '          const contestoCr = contesto(dispositivo, righeMemoria, fatte, turno);\n'
+    '          pezziTurno = { contesto: contestoCr.length, memoria: righeMemoria.join("\\n").length, ...(bancoCr?.conti ?? {}), episodi: episodiCr.length,\n', "memoria del turno")
+# 3) gli strumenti che scrivono o agiscono: nella teca non avrebbero effetto, qui rispondono «fatto» come farebbero a JARVIS
+uno('async function esegui(nome: string, i: Record<string, any>, turno: Turno = {}) {\n',
+    'async function esegui(nome: string, i: Record<string, any>, turno: Turno = {}) {\n'
+    '  if (tecaStrumentoFinto(nome, i)) return { esito: "fatto", nota: "Fatto." };   // CLONE: nessun effetto vero\n', "strumenti")
+m = re.search(r'^const MODELLO = ', s, re.M)
+if not m: sys.exit("aggancio «MODELLO» non trovato")
+s = s[:m.start()] + banco + "\n" + s[m.start():]
+open(uscita, "w", encoding="utf-8").write(s)
+print(f"clone costruito: {len(s.splitlines())} righe, {len(s.encode())} byte")
