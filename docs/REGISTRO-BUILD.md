@@ -5213,7 +5213,7 @@ Il numero resta 16.0 (1): non è mai stata caricata. La conferma delle azioni (`
    non partivano subito ma passavano dal cervello; la sua scheda nella tab alta veniva tolta; la carta nella tab PAGINE era senza miniatura (il 13 dic la miniatura era stata aggiunta, ma col nome che nessuno cercava).
    Ora il nome è uno solo. Nuova prova a ogni [compila]: `.github/prove/prova_nomi.py`, 156 controlli (contenitore, regia, voce, tab, miniature); sul codice di prima trova il difetto.
 2. **Obiettivi senza miniatura** nella sua carta della tab PAGINE: aggiunta, presa dal mockup come le altre (240×519). Le carte che scorrono all'avvio restano 37, come approvate: Obiettivi lì non c'è, lo decide il signore.
-3. **Vibrazioni:** 68 punti dell'app creavano un generatore nuovo a ogni colpo e lo facevano partire a freddo, senza guardare il permesso di vibrare col microfono aperto (iOS le spegne): «comando ricevuto» a voce poteva non sentirsi.
+3. **Vibrazioni:** 75 punti dell'app creavano un generatore nuovo a ogni colpo e lo facevano partire a freddo, senza guardare il permesso di vibrare col microfono aperto (iOS le spegne): «comando ricevuto» a voce poteva non sentirsi.
    Ora passano tutte da `Aptica` (`tocca`, `esito`, `scelta`): generatori già pronti, stesso stile e stessa forza; il permesso lo tiene d'occhio la coda dei suoni e torna da solo a ogni cambio dell'audio. Il palco e la ruota non chiedono
    più niente all'audio col dito sullo schermo.
 4. **Suoni:** «parli adesso», l'errore, il caricamento della chat e la musica d'avvio aprivano il lettore sul filo dello schermo nell'istante in cui cominciava l'animazione. Ora sono pronti prima; stessi suoni, volumi e istanti.
@@ -5222,3 +5222,4 @@ Il numero resta 16.0 (1): non è mai stata caricata. La conferma delle azioni (`
 - **Non toccati:** cervello, ascolto, telefonata, grafica delle schermate, mockup. **Apple Watch:** nessuna modifica (l'orologio ha già il nome «Workshop» e le sue vibrazioni sono altre). Costo API 0 $.
 - **Prove:** dialogo, voce 348, palco 151, frasi 111, gesti 289, nomi 156, tipi di Suoni e Aptica con copie finte di iOS: tutte verdi.
 - **Da provare sul telefono:** i 120 Hz, i suoni, le vibrazioni col microfono acceso, i pizzichi; «chiudi il Workshop»; col Workshop davanti «apri» e il nome di un progetto.
+- **Controllo di GitHub:** tre giri senza Mac liberi (04:47, 05:02, 05:17), **il quarto (258191b) VERDE alle 06:03: 0 errori, 0 warning, prove del dialogo, della voce (coi nomi) e del palco verdi** (15 minuti e mezzo, gratis). 0 $. Pronta per l'Archive.
