@@ -367,7 +367,7 @@ struct VistaScanner: View {
             return
         }
         Suoni.pronto()
-        UIImpactFeedbackGenerator(style: .rigid).impactOccurred(intensity: 0.6)
+        Aptica.tocca(.rigid, 0.6)
         daEliminare = nil
         withAnimation(.timingCurve(0.32, 0.72, 0, 1, duration: 0.28)) { storico.removeAll { $0.codice == s.codice } }
         VistaScanner.salva(storico)
@@ -384,7 +384,7 @@ struct VistaScanner: View {
         let codice = grezzo.filter(\.isNumber)
         guard codice.count >= 6, !carico else { return }
         Suoni.tocco()
-        UIImpactFeedbackGenerator(style: .medium).impactOccurred()
+        Aptica.tocca(.medium)
         withAnimation { leggo = false; carico = true; errore = nil; prodotto = nil }
         codiceAMano = ""
         Task {

@@ -172,7 +172,7 @@ enum ManiJarvis {
                 return (Regia.json(["aspetta_il_si": "«\(t.etichetta)»", "nota": "chiedi conferma al signore con una domanda breve; se dice sì richiama mano con lo stesso tasto e confermato=true"]), false)
             }
         }
-        UIImpactFeedbackGenerator(style: .light).impactOccurred()
+        Aptica.tocca(.light)
         var fatto = t.oggetto.accessibilityActivate()
         if !fatto, let c = t.oggetto as? UIControl { c.sendActions(for: .touchUpInside); fatto = true }
         guard fatto else { return (Regia.json(["errore": "il tasto «\(t.etichetta)» non si lascia premere da qui"]), true) }

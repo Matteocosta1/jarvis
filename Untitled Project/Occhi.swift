@@ -801,7 +801,7 @@ struct Occhi: View {
         let nome = o.map { stark.titolo($0) ?? $0.nome.lowercased() } ?? "inquadratura"
         let visore = stark.visore
         scattando = true
-        UIImpactFeedbackGenerator(style: .rigid).impactOccurred()
+        Aptica.tocca(.rigid)
         // 8 nov (controllo): acceso e spento nello stesso istante SwiftUI non disegnava il lampo: si spegne quando è acceso
         withAnimation(.easeOut(duration: 0.06)) { lampo = true } completion: {
             withAnimation(.easeIn(duration: 0.45)) { lampo = false }
@@ -844,7 +844,7 @@ struct Occhi: View {
     private func premeREC() {
         guard !premutoREC else { return }
         premutoREC = true
-        UIImpactFeedbackGenerator(style: .soft).impactOccurred()
+        Aptica.tocca(.soft)
         if modoSocial && manualeStark { return }                      // per Social il REC resta tocco = parte, tocco = ferma
         if filmando { fermaAlRilascio = true; return }
         fermaAlRilascio = false
@@ -872,7 +872,7 @@ struct Occhi: View {
 
     private func fermaVideoDalDito() {
         fermatoDalDito = true
-        UIImpactFeedbackGenerator(style: .medium).impactOccurred()
+        Aptica.tocca(.medium)
         Suoni.tocco()
         motore.fermaFilm()
     }
@@ -911,7 +911,7 @@ struct Occhi: View {
             Task { @MainActor in
                 if ok {
                     // 5 dic: il colpo forte e il rosso pieno nell'istante in cui il video parte davvero
-                    UIImpactFeedbackGenerator(style: .heavy).impactOccurred()
+                    Aptica.tocca(.heavy)
                     inOnda = true
                     caricaREC = 0
                     return
@@ -930,7 +930,7 @@ struct Occhi: View {
         filmando = false
         perJarvis = false
         inOnda = false
-        if !fermatoDalDito { UIImpactFeedbackGenerator(style: .medium).impactOccurred() }   // fermato dai 30 secondi o a voce
+        if !fermatoDalDito { Aptica.tocca(.medium) }   // fermato dai 30 secondi o a voce
         fermatoDalDito = false
         guard !chiuso else { if let u { try? FileManager.default.removeItem(at: u) }; return }
         // 14.0 (18): il video da 10 secondi chiesto da JARVIS va a lui (che lo guarda e risponde), e gli Occhi si chiudono
@@ -1274,7 +1274,7 @@ struct Occhi: View {
         HStack(spacing: 8) {
             ForEach(preselezioni, id: \.self) { p in
                 let attivo = attivaPreselezione == p
-                Button { Suoni.tocco(); UISelectionFeedbackGenerator().selectionChanged(); imposta(p, animato: true) } label: {
+                Button { Suoni.tocco(); Aptica.scelta(); imposta(p, animato: true) } label: {
                     Text(attivo ? Occhi.etichetta(zoom) : Occhi.etichetta(p, corta: true))
                         .font(.system(size: attivo ? 12 : 11, weight: .bold, design: .monospaced))
                         .foregroundStyle(attivo ? Color.black : tinta)
@@ -1327,7 +1327,7 @@ struct Occhi: View {
         if modoSocial && manualeStark { manda("social"); return }   // aperti da Social: lo scatto torna a Social
         scattando = true
         stato = "ACQUISIZIONE"
-        UIImpactFeedbackGenerator(style: .rigid).impactOccurred()
+        Aptica.tocca(.rigid)
         Suoni.tocco()
         // 8 nov (controllo): acceso e spento nello stesso istante SwiftUI non disegnava il lampo: si spegne quando è acceso
         withAnimation(.easeOut(duration: 0.06)) { lampo = true } completion: {
@@ -1363,7 +1363,7 @@ struct Occhi: View {
         registrando = true
         stato = "ACQUISIZIONE IN MOVIMENTO"
         if flash { motore.torcia(true) }                         // 4 dic: col FLASH acceso il giro ha la torcia
-        UIImpactFeedbackGenerator(style: .rigid).impactOccurred()
+        Aptica.tocca(.rigid)
         let inizio = Date()
         let passo = Occhi.durataGiro / Double(Occhi.fotogrammiGiro)
         var fotogrammi: [Data] = []
@@ -1382,12 +1382,12 @@ struct Occhi: View {
                 motore.scatta(veloce: true) { d in c.resume(returning: d) }
             }
             if let dati, let jpeg = Occhi.riduci(dati, lato: 1024) { fotogrammi.append(jpeg) }
-            UIImpactFeedbackGenerator(style: .light).impactOccurred()
+            Aptica.tocca(.light)
         }
         let resto = Occhi.durataGiro - Date().timeIntervalSince(inizio)
         if resto > 0 { try? await Task.sleep(for: .seconds(resto)) }
         conto.cancel()
-        UIImpactFeedbackGenerator(style: .medium).impactOccurred()    // 5 dic: il giro finisce (il tasto torna vuoto) nello stesso istante
+        Aptica.tocca(.medium)    // 5 dic: il giro finisce (il tasto torna vuoto) nello stesso istante
         if flash { motore.torcia(false) }
         guard !chiuso else { return }
         registrando = false

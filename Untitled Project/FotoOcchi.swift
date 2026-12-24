@@ -569,7 +569,7 @@ struct FlussoFoto: View {
             }
             foto.mostraGrande = { apri in                       // 4 dic: «fammelo vedere» (a tutto schermo), «fermalo» (torna)
                 guard lista.indices.contains(Int(off.rounded())), vola == nil else { return false }
-                if apri && !piena { grande = foto.immagine(lista[Int(off.rounded())]) }
+                if apri && !piena { caricaGrande(lista[Int(off.rounded())]) }
                 withAnimation(.timingCurve(0.2, 0.8, 0.2, 1, duration: 0.26)) { piena = apri }
                 return true
             }
@@ -767,7 +767,7 @@ struct FlussoFoto: View {
             Suoni.tocco()
             if i != Int(off.rounded()) { piena = false; vaiA(i) }
             else {
-                if !piena { grande = foto.immagine(s) }
+                if !piena { caricaGrande(s) }
                 withAnimation(.timingCurve(0.2, 0.8, 0.2, 1, duration: 0.26)) { piena.toggle() }
             }
         case .lato:
@@ -791,6 +791,17 @@ struct FlussoFoto: View {
         }
     }
 
+    /// 24 dic: la foto intera si decodifica fuori dallo schermo (prima nel primo fotogramma dell'apertura); intanto si apre quella piccola.
+    private func caricaGrande(_ id: UUID) {
+        grande = nil
+        Task { @MainActor in
+            let img = await foto.immagine(id)?.byPreparingForDisplay()
+            let k = Int(off.rounded())
+            guard piena, vola == nil, lista.indices.contains(k), lista[k] == id else { return }
+            grande = img
+        }
+    }
+
     /// Porta la foto `k` al centro con la curva della tab PAGINE; quando si ferma, «tac».
     private func vaiA(_ k: Int) {
         guard !lista.isEmpty else { return }
@@ -811,7 +822,7 @@ struct FlussoFoto: View {
             cartaSu = nil
             return
         }
-        UIImpactFeedbackGenerator(style: verso < 0 ? .medium : .light).impactOccurred()
+        Aptica.tocca(verso < 0 ? .medium : .light)
         // 5 dic (il signore, 03:19: «non ci viene scritto nel rullino»): la riga era lunga (col nome intero e l'anno) e si tagliava
         // proprio su «E NEL RULLINO». Ora come nel mockup: «ARCHIVIO › OCCHI · 5 DIC 03.19.10 · E NEL RULLINO»
         let nome = foto.scatto(id).map { FotoOcchi.breve($0.quando) }

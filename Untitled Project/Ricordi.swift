@@ -291,7 +291,7 @@ struct VistaRicordi: View {
 
     private func fatto(_ id: Int) async {
         Suoni.fatto()
-        UIImpactFeedbackGenerator(style: .light).impactOccurred()
+        Aptica.tocca(.light)
         _ = await VistaVitals.chiama(["ricordo_fatto": id])
         await carica()
     }

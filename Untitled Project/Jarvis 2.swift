@@ -184,7 +184,7 @@ final class Jarvis: NSObject, ObservableObject {
     func spegniMicrofono(daDito: Bool = false) {
         if daDito { rilascioDaIgnorare = Date() }
         guard !micSpento else { return }
-        UIImpactFeedbackGenerator(style: .heavy).impactOccurred()
+        Aptica.tocca(.heavy)
         Suoni.microfonoSpento()
         riservato = false
         micSpento = true
@@ -701,7 +701,7 @@ final class Jarvis: NSObject, ObservableObject {
             if Date().timeIntervalSince(r) < 3 { return }
         }
         fermaBenvenuto()
-        UIImpactFeedbackGenerator(style: .medium).impactOccurred()
+        Aptica.tocca(.medium)
         Suoni.tocco()
         // 13 nov (avvio SFUMATA): durante la sequenza d'avvio il microfono è chiuso (aperto, sentirebbe la voce di JARVIS II). Il tocco
         // vuol dire «voglio parlare»: la voce sfuma appena icone e chat sono finite (mai sopra i click) e JARVIS ascolta col bip, come
@@ -786,7 +786,7 @@ final class Jarvis: NSObject, ObservableObject {
         strumenti.annullaInSospeso()
         orecchio.testoDetto = ""
         fase = .ascolto
-        UIImpactFeedbackGenerator(style: .light).impactOccurred()
+        Aptica.tocca(.light)
     }
 
     /// Il signore ha detto «Jarvis», «basta», «aspetta»… mentre JARVIS parlava, oppure ha finito la frase con cui l'ha interrotto.
@@ -796,7 +796,7 @@ final class Jarvis: NSObject, ObservableObject {
         interrompi()
         fase = .attesa
         stato = nil
-        UIImpactFeedbackGenerator(style: .light).impactOccurred()
+        Aptica.tocca(.light)
         if Jarvis.eSoloSilenzio(resto) { aggiuntaInArrivo = false; dopoAspetta = .no; return }   // «muto», «basta», «Jarvis, zitto»: resta in attesa
         let (pulito, chiedeAggiunta) = Jarvis.togliRichiamo(resto)
         if chiedeAggiunta { aggiuntaInArrivo = true }
@@ -920,7 +920,7 @@ final class Jarvis: NSObject, ObservableObject {
         aggiuntaInArrivo = false
         dopoAspetta = .no
         ascoltaDopo = false                  // «muto»: niente microfono che si riapre da solo
-        UIImpactFeedbackGenerator(style: .light).impactOccurred()
+        Aptica.tocca(.light)
     }
 
     /// 13.9 (19) · issue 23: le parole che negli Occhi fanno partire la foto.
@@ -1000,7 +1000,7 @@ final class Jarvis: NSObject, ObservableObject {
         let f = FotoOcchi.condivise
         let delleFoto = occhi != nil || f.flusso != nil || messaggi.last(where: { $0.ruolo == "user" })?.fotoOcchi != nil
         guard delleFoto else { return false }
-        UIImpactFeedbackGenerator(style: .medium).impactOccurred()
+        Aptica.tocca(.medium)
         if f.flusso?(verso) == true {
             // 4 dic · VIDEO: «salvalo», «scartalo», «il video» al maschile
             annuncia(verso < 0 ? (maschile ? "Archiviato, Sir." : "Archiviata, Sir.") : (maschile ? "Scartato, Sir." : "Scartata, Sir."))
@@ -1199,7 +1199,7 @@ final class Jarvis: NSObject, ObservableObject {
         fraseLibera = !certo
         fraseAVoce = testo
         fineFraseVoce = Date()
-        UIImpactFeedbackGenerator(style: .soft).impactOccurred()
+        Aptica.tocca(.soft)
         Task { await invia(testo, comeSeguito: t.seguito, interrottoSu: t.interruzione, nascosto: t.nascosto, ripetuta: true) }
     }
 
@@ -1502,7 +1502,7 @@ final class Jarvis: NSObject, ObservableObject {
         stato = nil
         fase = .ascolto
         // chiamato a voce: niente bip, come una persona che si gira ad ascoltare (vibrazione leggera e reattore acceso)
-        UIImpactFeedbackGenerator(style: .soft).impactOccurred()
+        Aptica.tocca(.soft)
     }
 
     /// Il rito di Tony: due battiti di mani + «Wake up, daddy's home», in qualsiasi ordine, a meno di 8 secondi l'uno dall'altra.
@@ -1527,7 +1527,7 @@ final class Jarvis: NSObject, ObservableObject {
         guard UIApplication.shared.applicationState == .active else { return }          // 14 nov: con JARVIS dietro i battiti non contano
         if Date().timeIntervalSince(ultimaFraseTony) < Jarvis.finestraRito { benvenuto(); return }
         ultimiBattiti = Date()
-        UIImpactFeedbackGenerator(style: .medium).impactOccurred()
+        Aptica.tocca(.medium)
         Suoni.pronto()                               // «pronto»: ora la frase
         mostraRito("👏👏  Sì, Sir?")
         // 14 nov: niente più rito da solo dopo 4 secondi (una canzone lo faceva partire): i battiti aspettano la frase di Tony
@@ -1551,7 +1551,7 @@ final class Jarvis: NSObject, ObservableObject {
         let maniAccese = Impostazioni.richiamo && (UserDefaults.standard.object(forKey: "battitoMani") as? Bool ?? true)
         if !maniAccese || Date().timeIntervalSince(ultimiBattiti) < Jarvis.finestraRito { benvenuto(); return }
         ultimaFraseTony = Date()                     // aspetto i battiti…
-        UIImpactFeedbackGenerator(style: .light).impactOccurred()
+        Aptica.tocca(.light)
         Suoni.pronto()
         mostraRito("Daddy's home… 👏👏?")
         attesaBattiti?.cancel()
@@ -1570,7 +1570,7 @@ final class Jarvis: NSObject, ObservableObject {
         ultimaFraseTony = .distantPast
         inBenvenuto = true
         aggiornaRichiamo()                           // mentre suona la musica non ascolta: le parole del pezzo non sono domande
-        UIImpactFeedbackGenerator(style: .heavy).impactOccurred()
+        Aptica.tocca(.heavy)
         compitoBenvenuto = Task {
             _ = await Benvenuto.suona()
             guard !Task.isCancelled, inBenvenuto else { return }   // interrotto: ci ha già pensato fermaBenvenuto()
@@ -1656,11 +1656,11 @@ final class Jarvis: NSObject, ObservableObject {
         case .normale?:
             Jarvis.sottovoceFino = .distantPast
             stato = nil
-            UIImpactFeedbackGenerator(style: .medium).impactOccurred()
+            Aptica.tocca(.medium)
             return ""
         case .sottovoce?:
             Jarvis.sottovoceFino = Date().addingTimeInterval(600)
-            UIImpactFeedbackGenerator(style: .soft).impactOccurred()
+            Aptica.tocca(.soft)
             if resto.isEmpty { stato = "🤫 Sottovoce"; return "" }
             return resto
         case nil:
@@ -1695,7 +1695,7 @@ final class Jarvis: NSObject, ObservableObject {
         // «annulla la chiamata» senza l'ora mentre JARVIS aspetta un sì (una telefonata da fare, un passo del piano) è per quello: va avanti
         let aspettaSi: Bool = Insieme.condiviso.aspettaIlSi || Regia.condivisa.aspettaIlSi || ManiJarvis.aspettaIlSi || Piano.condiviso.passoInAttesa != nil
         if let c = ChiamateAVoce.capisci(frase, consuma: true), !(aspettaSi && c == .annulla(ora: nil, minuti: nil)) {
-            UIImpactFeedbackGenerator(style: .medium).impactOccurred()
+            Aptica.tocca(.medium)
             Task { @MainActor [weak self] in
                 let detta = await ChiamateAVoce.esegui(c) { await OfficinaApp.condivisa.chiamaApp($0, attesa: 15) }
                 self?.annunciaConSeguito(detta)
@@ -1740,7 +1740,7 @@ final class Jarvis: NSObject, ObservableObject {
             // build 23: dentro LiDAR «mostrami la stanza in 3D» è il 3D di LiDAR (come «mostrami il 3D»), non SATELLITE
             // che chiude LiDAR e va a cercare un luogo chiamato «Stanza»
             if lidarAperto, case .satellite(.mostra(_)) = d {
-                UIImpactFeedbackGenerator(style: .medium).impactOccurred()
+                Aptica.tocca(.medium)
                 azioneLidar = .tre
                 return true
             }
@@ -1756,7 +1756,7 @@ final class Jarvis: NSObject, ObservableObject {
            ["torna indietro", "indietro"].contains(Regia.paroleComando(detta).joined(separator: " ")) { return false }
         // MARK XVI: muoversi nell'interfaccia («apri i cerchi», «apri Perception», «solo il reattore»…): la stessa scala delle dita, senza cervello
         if let c = ComandoPalco.riconosci(detta), PalcoIcone.attuale?.comando(c) == true {
-            UIImpactFeedbackGenerator(style: .medium).impactOccurred()
+            Aptica.tocca(.medium)
             return true
         }
         // build 23: gli Occhi alla Stark («mostra le etichette», «scansione olografica», «cerca questo sul web»…), a frase esatta
@@ -1774,7 +1774,7 @@ final class Jarvis: NSObject, ObservableObject {
         }
         if BrowserVoce.aperto, BrowserVoce.comando(Jarvis.togliRichiamo(frase).0) { return true }   // nel Browser: «scrivi …», «invia»
         if LidarAperta.aperta, LidarAperta.eRifai(frase) {                // in LiDAR: «rifai la scansione»
-            UIImpactFeedbackGenerator(style: .medium).impactOccurred()
+            Aptica.tocca(.medium)
             NotificationCenter.default.post(name: .jarvisRifaiLidar, object: nil)
             return true
         }
@@ -1793,7 +1793,7 @@ final class Jarvis: NSObject, ObservableObject {
             // MARK XVI: le foto della chat o la mail della 3V aperte sopra a tutto: «chiudi» chiude loro
             if PalcoIcone.sottoUnFoglio {
                 PalcoIcone.chiudiFogli()
-                UIImpactFeedbackGenerator(style: .medium).impactOccurred()
+                Aptica.tocca(.medium)
                 return true
             }
             // 15.0 (16): con un progetto del Workshop aperto si torna al Workshop (come «‹ Workshop»); «torna alla home» chiude tutto
@@ -1801,20 +1801,20 @@ final class Jarvis: NSObject, ObservableObject {
             let tutto = ["home", "schermata", "inizio", "tutto"].contains { frase.lowercased().contains($0) }
             if !tutto, let t = AppAperta.torna ?? PaginaObiettivo.torna {
                 t()
-                UIImpactFeedbackGenerator(style: .medium).impactOccurred()
+                Aptica.tocca(.medium)
                 return true
             }
             // MARK XVI: niente davanti e i cerchi in scena: «chiudi», «indietro» scendono un gradino della scala («torna alla home» fino alle icone)
             if PalcoIcone.attuale?.unPassoIndietro(tutto: tutto) == true {
-                UIImpactFeedbackGenerator(style: .medium).impactOccurred()
+                Aptica.tocca(.medium)
                 return true
             }
             chiudiInterruzione()
-            UIImpactFeedbackGenerator(style: .medium).impactOccurred()
+            Aptica.tocca(.medium)
             chiudiChiesto = true
             return true
         case .lidar(let azione)?:
-            UIImpactFeedbackGenerator(style: .medium).impactOccurred()
+            Aptica.tocca(.medium)
             if case .modo(let chiave, let nome) = azione, !lidarAperto, let m = ModoLidar(rawValue: chiave) {   // LiDAR 23: «metro laser» da fuori apre LiDAR già sul modo
                 LidarAperta.richiesta = (m, nome, true)
                 // 4 nov (strada B): la frase del modo la dice LiDAR quando il modo parte (VistaLidar.avviaModo): appena aperto, o
@@ -1842,7 +1842,7 @@ final class Jarvis: NSObject, ObservableObject {
             Task { try? await Task.sleep(for: .milliseconds(350)); await invia(testo) }
             return true
         case .scheda(let azione)?:
-            UIImpactFeedbackGenerator(style: .medium).impactOccurred()
+            Aptica.tocca(.medium)
             switch azione {
             case .occhiGiro:
                 if let giro = OcchiAperti.giro, giro() { return true }
@@ -1896,7 +1896,7 @@ final class Jarvis: NSObject, ObservableObject {
             RichiestaSatellite.condivisa.azione = a
             apriReparto(.satellite)
         case .fermaGuida:                         // build 23: la GUIDA di SATELLITE si ferma, anche a Satellite chiuso
-            UIImpactFeedbackGenerator(style: .medium).impactOccurred()
+            Aptica.tocca(.medium)
             let c_era = MotoreGuida.condiviso.attiva
             MotoreGuida.condiviso.ferma()
             annuncia(c_era ? "Guida fermata, Sir." : "Non c'è nessuna guida in corso, Sir.")
@@ -1907,7 +1907,7 @@ final class Jarvis: NSObject, ObservableObject {
     /// `parla`: false quando il comando arriva dal cervello (strumento «raggi_x»), che ha già risposto: niente seconda frase.
     private func eseguiOcchi(_ c: ComandoOcchi, parla: Bool = true) {
         chiudiInterruzione()
-        UIImpactFeedbackGenerator(style: .medium).impactOccurred()
+        Aptica.tocca(.medium)
         if case .raggiX(let p) = c {                               // 15.0 (23) · X-RAY: la frase la sceglie chi li accende
             if occhi != nil, let f = OcchiAperti.raggiX, let frase = f(p) { if parla { annuncia(frase) }; return }
             if p == "OFF" { if parla { annuncia("I raggi X sono già spenti, Sir.") }; return }
@@ -1929,7 +1929,7 @@ final class Jarvis: NSObject, ObservableObject {
     /// «Traduci in inglese»: l'Interprete si apre già sulla lingua, senza passare dalla scelta.
     func apriInterprete(_ codice: String) {
         guard !lidarAperto, let l = Lingua.trova(codice) else { return }   // sopra LiDAR non si apre un'altra schermata
-        UIImpactFeedbackGenerator(style: .medium).impactOccurred()
+        Aptica.tocca(.medium)
         interrompi()
         interprete = l
     }
@@ -1948,7 +1948,7 @@ final class Jarvis: NSObject, ObservableObject {
 
     private func rapido(_ a: ComandoVocale.AzioneRapida) {
         chiudiInterruzione()
-        UIImpactFeedbackGenerator(style: .medium).impactOccurred()
+        Aptica.tocca(.medium)
         switch a {
         case .diario: chiediDiario("Diario, Sir. Mi racconti com'è andata oggi: la ascolto.")            // come «A voce» nel Diario
         case .confidente: chiediDiario("Modalità confidente. Mi racconti pure, Sir: la ascolto.")        // come «A voce» nel Confidente
@@ -2016,7 +2016,7 @@ final class Jarvis: NSObject, ObservableObject {
     /// no quando la frase arriva dal microfono del Wiretap (4 nov: la sua voce finirebbe nella registrazione).
     func apriPagina(_ sezione: String, voce: String?, scheda: String?, parla: Bool = true) {
         chiudiInterruzione()
-        UIImpactFeedbackGenerator(style: .medium).impactOccurred()
+        Aptica.tocca(.medium)
         var a = AperturaPagina(sezione: sezione, voce: voce, scheda: scheda)
         if sezione == "Studio", let v = voce, v.contains("plastico") || v.contains("nello studio") {   // la sala vera, non quella d'esempio
             let p = PaginaMarkX.plasticoDaArchivio(PaginaMarkX.tipoPlastico(v))
@@ -2035,7 +2035,7 @@ final class Jarvis: NSObject, ObservableObject {
     private func apriReparto(_ reparto: Reparto, annuncia: Bool = true) {
         chiudiInterruzione()
         if reparto == .scanner && LidarAperta.aperta { return }      // dentro LiDAR «scansione» è la stanza, mai lo Scanner
-        UIImpactFeedbackGenerator(style: .medium).impactOccurred()
+        Aptica.tocca(.medium)
         if annuncia, let a = reparto.annuncio {
             flussoFinito = true                     // una frase sola: finita quella, JARVIS torna in attesa
             accodaVoce(a, forza: true)
@@ -3275,7 +3275,7 @@ final class Jarvis: NSObject, ObservableObject {
         accodaVoce("", forza: true, di: diRisposta)
         flussoFinito = true
         compitoRete = nil
-        UINotificationFeedbackGenerator().notificationOccurred(.success)
+        Aptica.esito(.success)
         if inCoda.isEmpty { fineParlato() }
     }
 
@@ -3764,7 +3764,7 @@ final class Jarvis: NSObject, ObservableObject {
             ultimoParzialeAscolto = .distantPast
             normaSilenzio = ""                         // 14 nov: la pausa di fine frase conta da capo
             fase = .ascolto
-            if bip { Suoni.ascolto() } else { UIImpactFeedbackGenerator(style: .soft).impactOccurred() }
+            if bip { Suoni.ascolto() } else { Aptica.tocca(.soft) }
             turnoAscolto += 1
             let mio = turnoAscolto
             riavviiAscolto = 0
@@ -3932,7 +3932,7 @@ final class Jarvis: NSObject, ObservableObject {
                 try? await Task.sleep(for: .seconds(32))
                 self?.chiudiAscoltoCloud(turno: mio)
             }
-            if bip { Suoni.ascolto() } else { UIImpactFeedbackGenerator(style: .soft).impactOccurred() }
+            if bip { Suoni.ascolto() } else { Aptica.tocca(.soft) }
         } catch {
             fermaAscolto(invia: false)
             aggiornaRichiamo()

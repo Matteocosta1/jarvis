@@ -113,6 +113,8 @@ enum Sezione: Hashable {
             case .github: return "GitHub"
             case .edith: return "EDITH"
             case .email: return "Email"
+            case .app: return "Workshop"            // 24 dic: qui era rimasto «App» (il nome è cambiato il 13 dic): a voce «chiudi il Workshop» e
+                                                    // i comandi dentro non lo trovavano, e la sua carta restava senza miniatura
             default: return s.rawValue.prefix(1).uppercased() + s.rawValue.dropFirst()
             }
         }

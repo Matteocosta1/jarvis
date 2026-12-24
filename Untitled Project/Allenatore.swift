@@ -732,7 +732,7 @@ final class MotoreAllenatore: NSObject, ObservableObject {
 
     /// I comandi a voce («Jarvis, …»): gli stessi tasti, più le domande sulla serie e la pausa.
     func aVoce(_ a: ComandoVocale.AzioneAllenatore) {
-        UIImpactFeedbackGenerator(style: .medium).impactOccurred()
+        Aptica.tocca(.medium)
         switch a {
         case .fineSerie: inPausa = false; fineSerie()
         case .azzera: inPausa = false; azzera(); Task { await parla("Azzerato, Sir.") }
@@ -939,7 +939,7 @@ final class MotoreAllenatore: NSObject, ObservableObject {
 
     private func unaRipetizione() {
         ripetizioni += 1
-        UIImpactFeedbackGenerator(style: .light).impactOccurred()
+        Aptica.tocca(.light)
         Suoni.tocco()
     }
 

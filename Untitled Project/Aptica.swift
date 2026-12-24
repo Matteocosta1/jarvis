@@ -25,6 +25,8 @@ enum Aptica {
     private static let medio = UIImpactFeedbackGenerator(style: .medium)
     private static let morbido = UIImpactFeedbackGenerator(style: .soft)
     private static let forte = UIImpactFeedbackGenerator(style: .heavy)
+    private static let leggero = UIImpactFeedbackGenerator(style: .light)
+    private static let rigido = UIImpactFeedbackGenerator(style: .rigid)
 
     static var disponibile: Bool { SuoniTab.vibraQui }                // chiesto una volta sola
 
@@ -33,15 +35,44 @@ enum Aptica {
         guard disponibile else { return }
         // con il microfono aperto (ascolto all'apertura, richiamo) iOS spegne le vibrazioni dell'app: qui si lasciano passare
         try? AVAudioSession.sharedInstance().setAllowHapticsAndSystemSoundsDuringRecording(true)
-        selezione.prepare(); notifica.prepare(); medio.prepare(); morbido.prepare(); forte.prepare()
+        selezione.prepare(); notifica.prepare(); medio.prepare(); morbido.prepare(); forte.prepare(); leggero.prepare(); rigido.prepare()
         _ = accendi()
     }
 
-    /// Con il microfono aperto iOS spegne le vibrazioni dell'app se il permesso non c'è più (la voce riconfigura la sessione
-    /// audio): si rimette prima di ogni vibrazione delle pagine, solo se serve.
-    static func permettiColMicrofono() {
-        let s = AVAudioSession.sharedInstance()
-        if !s.allowHapticsAndSystemSoundsDuringRecording { try? s.setAllowHapticsAndSystemSoundsDuringRecording(true) }
+    // MARK: 16.0 (1), 24 dic · i colpi di iOS, da un punto solo
+    // Con il microfono aperto iOS spegne le vibrazioni dell'app se il permesso non c'è più (la voce riconfigura la sessione audio). Prima
+    // 68 punti dell'app creavano un generatore nuovo e lo facevano partire a freddo, senza guardare il permesso: «comando ricevuto» a voce,
+    // cioè proprio col microfono aperto, poteva non sentirsi. Ora il permesso lo tiene d'occhio la coda dei suoni (lo schermo non aspetta
+    // l'audio) e il colpo, lo stesso di prima, parte da un generatore già pronto (SuoniTab.colPermesso).
+
+    /// Un tocco di iOS: lo stile e la forza sono quelli di sempre.
+    static func tocca(_ stile: UIImpactFeedbackGenerator.FeedbackStyle, _ forza: CGFloat = 1) {
+        guard disponibile else { return }
+        SuoniTab.condivisi.colPermesso {
+            let g = generatore(stile)
+            g.impactOccurred(intensity: forza)
+            g.prepare()
+        }
+    }
+    /// Riuscito, attenzione, errore: le tre notifiche di iOS.
+    static func esito(_ tipo: UINotificationFeedbackGenerator.FeedbackType) {
+        guard disponibile else { return }
+        SuoniTab.condivisi.colPermesso { notifica.notificationOccurred(tipo); notifica.prepare() }
+    }
+    /// La selezione fine di iOS.
+    static func scelta() {
+        guard disponibile else { return }
+        SuoniTab.condivisi.colPermesso { selezione.selectionChanged(); selezione.prepare() }
+    }
+    private static func generatore(_ stile: UIImpactFeedbackGenerator.FeedbackStyle) -> UIImpactFeedbackGenerator {
+        switch stile {
+        case .light: return leggero
+        case .medium: return medio
+        case .heavy: return forte
+        case .soft: return morbido
+        case .rigid: return rigido
+        @unknown default: return medio
+        }
     }
 
     /// Suona il colpo col motore (o, se non c'è, col generatore forte di iOS): secco, con un filo di corpo sotto (0 = solo il colpo).
@@ -122,8 +153,7 @@ enum Aptica {
     static func click() {
         guard disponibile, libero() else { return }
         BattitoMani.ignora(per: 0.5)                     // la vibrazione arriva al microfono come un battito
-        selezione.selectionChanged()
-        selezione.prepare()
+        scelta()
     }
 
     /// La fotocamera è pronta: un «clack» medio e secco, insieme al suono.
@@ -137,8 +167,7 @@ enum Aptica {
     static func pronto() {
         guard disponibile, libero() else { return }
         BattitoMani.ignora(per: 0.8)
-        notifica.notificationOccurred(.success)
-        notifica.prepare()
+        esito(.success)
     }
 
     /// La chat si svuota: un tocco morbido che cala per tutta la durata, come la barra che scende da 100 a 0.
@@ -267,9 +296,7 @@ enum Aptica {
     static func passoErrore() {
         guard disponibile, libero() else { return }
         BattitoMani.ignora(per: 0.8)
-        permettiColMicrofono()
-        notifica.notificationOccurred(.error)
-        notifica.prepare()
+        esito(.error)
     }
 
     /// Un comando a voce fatto dall'app, senza il cervello: il tocco leggero di sempre, ma dal motore (col microfono aperto quello

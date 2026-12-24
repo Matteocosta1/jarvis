@@ -477,7 +477,7 @@ struct VistaShazam: View {
             return
         }
         Suoni.pronto()
-        UIImpactFeedbackGenerator(style: .rigid).impactOccurred(intensity: 0.6)
+        Aptica.tocca(.rigid, 0.6)
         daEliminare = nil
         withAnimation(.timingCurve(0.32, 0.72, 0, 1, duration: 0.28)) { storico.removeAll { $0.id == t.id } }
         VistaShazam.salva(storico)
@@ -498,7 +498,7 @@ struct VistaShazam: View {
         case .trovato(let b):
             let t = Trovata(titolo: b.titolo, artista: b.artista, album: b.album, copertina: b.copertina, link: b.appleMusic ?? b.web,
                             generi: b.generi, quando: Date(), appleMusicID: b.appleMusicID)
-            UINotificationFeedbackGenerator().notificationOccurred(.success)
+            Aptica.esito(.success)
             Suoni.pronto()
             // 8 nov (controllo): acceso e spento nello stesso istante SwiftUI non lo disegnava mai: si spegne quando è acceso
             withAnimation(.easeOut(duration: 0.15)) { stato = .trovata; lampo = true } completion: {
@@ -536,7 +536,7 @@ struct VistaShazam: View {
         do {
             try await MusicLibrary.shared.add(s)
             inLibreria.insert(s.id.rawValue)
-            UINotificationFeedbackGenerator().notificationOccurred(.success)
+            Aptica.esito(.success)
         } catch {
             ascolto.errore = "Non riesco ad aggiungerla alla libreria, Sir: riprovi tra un momento."   // 15.0 (20)
         }

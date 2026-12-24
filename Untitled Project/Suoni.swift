@@ -22,7 +22,11 @@ enum Suoni {
         let s = AVAudioSession.sharedInstance()
         try? s.setCategory(.playback, mode: .default, options: [.duckOthers])
         try? s.setActive(true)
+        // 24 dic: la musica d'avvio pronta adesso, prima che si muova qualcosa: nell'istante in cui parte (e parte l'orologio di icone e click)
+        // non si apre più nessun file
+        if attivi, avvioPronto == nil, let url = file("avvio") { avvioPronto = try? AVAudioPlayer(contentsOf: url); avvioPronto?.prepareToPlay() }
     }
+    private static var avvioPronto: AVAudioPlayer?
 
     /// Finito l'avvio: l'audio torna come prima (la musica delle altre app risale); poi l'ascolto e la voce lo prendono come sempre.
     static func fineAvvioAudio() async {
@@ -93,19 +97,15 @@ enum Suoni {
         if suonaPronto("aperturacamera", volume: 1.0) != nil { return }
         apertura()
     }
-    private static var lettoreChat: AVAudioPlayer?
     /// La chat si stampa all'avvio: i caratteri che si caricano. File: «chatcarica». Sfuma con `chatPronta()`.
     static func chatCarica() {
-        guard attivi, let url = file("chatcarica"), let p = try? AVAudioPlayer(contentsOf: url) else { return }
-        p.volume = 0.7                                               // come le schede: 70%
-        lettoreChat?.stop()
-        lettoreChat = p
-        p.play()
-        BattitoMani.ignora(per: max(0.5, p.duration + 0.2))
+        guard attivi, let url = file("chatcarica") else { return }
+        BattitoMani.ignora(per: 0.5)
+        SuoniTab.condivisi.unico(url, volume: 0.7)                   // come le schede: 70% (24 dic: dalla coda, la stampa comincia in quell'istante)
     }
     /// La chat è stampata: il suono del caricamento sfuma.
     static func chatPronta() {
-        if let p = lettoreChat, p.isPlaying { p.setVolume(0, fadeDuration: 0.25) }
+        if let url = file("chatcarica") { SuoniTab.condivisi.sfuma(url, in: 0.25) }
     }
     /// La chat si svuota (cestino › Pulisci). File: «chatsvuota».
     static func chatSvuota() {
@@ -178,7 +178,7 @@ enum Suoni {
     static func preparaPagine() {
         // 8 nov notte: anche i suoni dell'apertura delle sezioni (vedi schedaApre)
         // 23 dic (MARK XVI): anche loro, il tocco, gli scatti, il tono e i click in alto suonano dalla coda delle tab
-        for n in ["sparisce-lampo", "caricaolo", "scelta", "scheda", "schedapronta", "sezione", "apertura", "aperturacamera"] {
+        for n in ["sparisce-lampo", "caricaolo", "scelta", "scheda", "schedapronta", "sezione", "apertura", "aperturacamera", "chatcarica"] {
             if let u = file(n) { SuoniTab.condivisi.pronto(u, quanti: SuoniTab.aSezione) }
         }
         for n in ["tick", "ruota", "olo", "dock", "clicktesta", "plim"] { if let u = file(n) { SuoniTab.condivisi.pronto(u, quanti: SuoniTab.aRaffica) } }
@@ -186,6 +186,11 @@ enum Suoni {
         var tab: [String: URL] = [:]
         for n in ["filo", "filovia", "tabvia", "icone", "iconevia", "cerchio", "cerchiovia"] { if let u = file(n) { tab[n] = u } }
         SuoniTab.condivisi.prepara(tab)
+        for t in [Tipo.ascolto, .errore] {                          // 24 dic: i bip pronti prima che servano
+            let dati = cache[t] ?? genera(t)
+            cache[t] = dati
+            SuoniTab.condivisi.bip("bip-\(t)", dati, volume: 1.0, suona: false)
+        }
     }
 
     /// Le pagine olografiche delle sezioni aperte compaiono. File: «caricaolo» (vadim «holographic interface menu opening»).
@@ -250,7 +255,8 @@ enum Suoni {
     /// variazione da un'icona all'altra. Stile: «hud» (predefinito), «note» (la scala di prima) o «off».
     static func plim(_ indice: Int) {
         guard attivi else { return }
-        if indice == 0, let url = file("avvio"), let p = try? AVAudioPlayer(contentsOf: url) {   // musica d'avvio: 100%
+        if indice == 0, let url = file("avvio"), let p = avvioPronto ?? (try? AVAudioPlayer(contentsOf: url)) {   // musica d'avvio: 100%
+            avvioPronto = nil
             // 12.0 (14): l'avvio è JARVIS II (16,6 s, la voce continua dopo le icone): il lettore resta qui, così si sa quando
             // finisce e lo si può sfumare se il signore chiede qualcosa prima
             p.volume = 1.0
@@ -419,12 +425,8 @@ enum Suoni {
         if t == .tocco, let url = file("tick") ?? file("tocco") { riproduci(url, volume: 1.0); return }   // click su icone e SISTEMI: 100%
         let dati = cache[t] ?? genera(t)
         cache[t] = dati
-        guard let p = try? AVAudioPlayer(data: dati) else { return }
-        p.volume = 1.0                                               // bip generati («parli adesso», errore): Pieno+, 100%
-        lettori.removeAll { !$0.isPlaying }
-        lettori.append(p)
-        p.play()
-        BattitoMani.ignora(per: max(0.5, p.duration + 0.2))          // un «tick» dell'app non è un battito di mani
+        BattitoMani.ignora(per: 0.5)                                 // un «tick» dell'app non è un battito di mani (il resto lo dice la coda)
+        SuoniTab.condivisi.bip("bip-\(t)", dati, volume: 1.0)        // bip generati («parli adesso», errore): Pieno+, 100%
     }
 
     // MARK: Sintesi: ogni suono è una o più note con inviluppo morbido, scritte come WAV in memoria
@@ -580,7 +582,9 @@ nonisolated final class SuoniTab: @unchecked Sendable {
             let nc = NotificationCenter.default
             osservatori.append(nc.addObserver(forName: AVAudioSession.routeChangeNotification, object: nil, queue: nil) { [weak self] _ in
                 guard let self else { return }
-                self.coda.async { self.leggiUscita() }
+                self.permessoSicuro = false
+                // 24 dic: ogni cambio della sessione audio (ascolto, voce, attesa) passa di qui: il permesso di vibrare torna subito
+                self.coda.async { self.leggiUscita(); self.permetti() }
             })
             // iOS ha riavviato i suoi servizi audio (raro): i lettori di prima non suonano più, si rifanno al prossimo suono
             osservatori.append(nc.addObserver(forName: AVAudioSession.mediaServicesWereResetNotification, object: nil, queue: nil) { [weak self] _ in
@@ -592,6 +596,63 @@ nonisolated final class SuoniTab: @unchecked Sendable {
                     self.acceso = false
                 }
             })
+        }
+    }
+
+    /// L'ultima cosa saputa del permesso di vibrare col microfono aperto (sotto lucchetto): falsa appena l'audio cambia.
+    private var permesso = false
+    private var permessoSicuro: Bool {
+        get { lucchetto.lock(); defer { lucchetto.unlock() }; return permesso }
+        set { lucchetto.lock(); permesso = newValue; lucchetto.unlock() }
+    }
+    /// Con il microfono aperto iOS spegne le vibrazioni se il permesso non c'è più: si rimette, solo se serve. Sulla coda.
+    private func permetti() {
+        let s = AVAudioSession.sharedInstance()
+        if !s.allowHapticsAndSystemSoundsDuringRecording { try? s.setAllowHapticsAndSystemSoundsDuringRecording(true) }
+        permessoSicuro = s.allowHapticsAndSystemSoundsDuringRecording
+    }
+    /// 24 dic: un colpo dei generatori di iOS (vogliono il filo dello schermo). Col permesso già sicuro parte subito, senza chiedere niente
+    /// all'audio; se l'audio è appena cambiato, prima si rimette il permesso dalla coda. Dopo ogni colpo si ricontrolla, sempre dalla coda.
+    @MainActor func colPermesso(_ vibra: @escaping @MainActor @Sendable () -> Void) {
+        guard SuoniTab.vibraQui else { return }
+        if permessoSicuro {
+            vibra()
+            coda.async { [self] in permetti() }
+        } else {
+            coda.async { [self] in
+                permetti()
+                Task { @MainActor in vibra() }
+            }
+        }
+    }
+
+    /// 24 dic: i bip generati dall'app («parli adesso», errore): i lettori si fanno una volta e partono dalla coda come gli altri.
+    func bip(_ nome: String, _ dati: Data, volume: Float, suona: Bool = true) {
+        coda.async { [self] in
+            if lettori[nome] == nil {
+                let l = (0..<SuoniTab.aSezione).compactMap { _ in try? AVAudioPlayer(data: dati) }
+                l.forEach { $0.prepareToPlay() }
+                lettori[nome] = l
+            }
+            guard suona, let l = lettori[nome], !l.isEmpty else { return }
+            let t = turno[nome] ?? 0, p = l[t % l.count]
+            turno[nome] = t + 1
+            if p.isPlaying { p.pause() }
+            p.currentTime = 0
+            p.volume = volume
+            p.play()
+            segna(p.duration)
+        }
+    }
+    /// 24 dic: un suono lungo che accompagna un'animazione (la chat che si carica): uno solo alla volta, da capo.
+    func unico(_ url: URL, volume: Float) {
+        coda.async { [self] in
+            for p in fila(url, SuoniTab.aSezione) where p.isPlaying { p.stop() }
+            guard let p = libero(url, SuoniTab.aSezione) else { return }
+            p.currentTime = 0
+            p.volume = volume
+            p.play()
+            BattitoMani.ignora(per: max(0.5, p.duration + 0.2))            // come prima: la fine dell'avvio non lo aspetta (sfuma con la chat)
         }
     }
 
@@ -656,8 +717,7 @@ nonisolated final class SuoniTab: @unchecked Sendable {
         ultimoColpo = ora
         BattitoMani.ignora(per: 0.5)                                       // la vibrazione arriva al microfono come un battito
         // con il microfono aperto iOS spegne le vibrazioni dell'app se il permesso non c'è più: si rimette, solo se serve
-        let s = AVAudioSession.sharedInstance()
-        if !s.allowHapticsAndSystemSoundsDuringRecording { try? s.setAllowHapticsAndSystemSoundsDuringRecording(true) }
+        permetti()
         guard let m = accendi() else { return }
         let evento = CHHapticEvent(eventType: .hapticTransient,
                                    parameters: [CHHapticEventParameter(parameterID: .hapticIntensity, value: intensita),
@@ -674,8 +734,7 @@ nonisolated final class SuoniTab: @unchecked Sendable {
                riserva: @escaping @MainActor @Sendable () -> Void) {
         guard SuoniTab.vibraQui else { return }
         coda.async { [self] in
-            let s = AVAudioSession.sharedInstance()
-            if !s.allowHapticsAndSystemSoundsDuringRecording { try? s.setAllowHapticsAndSystemSoundsDuringRecording(true) }
+            permetti()
             var eventi: [CHHapticEvent] = lista.map { c in
                 CHHapticEvent(eventType: .hapticTransient,
                               parameters: [CHHapticEventParameter(parameterID: .hapticIntensity, value: c.intensita),

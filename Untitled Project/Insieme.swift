@@ -557,7 +557,7 @@ final class Insieme {
         let (numero, testo, wa, chi) = (a.numero, a.testo, a.whatsapp, a.chi)
         Task { await RegistroMessaggi.mandato(a: numero, testo: testo, whatsapp: wa) }
         Suoni.pronto()
-        UIImpactFeedbackGenerator(style: .medium).impactOccurred()
+        Aptica.tocca(.medium)
         Filo.condiviso.mostra("bozza", titolo: Filo.a(chi).capitalizzata, riga: wa ? "pronto su WhatsApp" : "inviato · \(testo)", sezione: "Messaggi", dura: 3.5, suono: false)
         Filo.condiviso.metti(CosaFilo(chiave: "out:" + Regia.chiave(chi), tipo: "messaggio", nomi: ["messaggio"], titolo: "Messaggio",
                                       riga: Filo.a(chi).capitalizzata + ": " + testo, detto: "il messaggio " + Filo.a(chi), persona: chi,

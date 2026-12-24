@@ -47,6 +47,7 @@ jobs:
           python3 .github/prove/estrai.py . estratti-voce.swift 2>&1 | tee prove-voce.log || esito=1
           if [ "$esito" = "0" ]; then xcrun swiftc -O -parse-as-library "Untitled Project/DialogoVivo.swift" estratti-voce.swift .github/prove/ProvaVoce.swift -o prova-voce 2>&1 | tee -a prove-voce.log || esito=1; fi
           if [ "$esito" = "0" ]; then ./prova-voce 2>&1 | tee -a prove-voce.log || esito=1; fi
+          python3 .github/prove/prova_nomi.py . 2>&1 | tee -a prove-voce.log || esito=1      # 24 dic: una sezione, un nome solo
           { echo "## Prove della voce"; echo '```'; tail -120 prove-voce.log; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
           exit $esito
 

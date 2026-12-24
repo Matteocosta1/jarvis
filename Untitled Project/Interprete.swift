@@ -246,7 +246,7 @@ struct Interprete: View {
         case .torna:
             chiuso = true; orecchio.ferma(); motore.ferma(); chiudi()
         case .dentroInterprete(let a):
-            UIImpactFeedbackGenerator(style: .medium).impactOccurred()
+            Aptica.tocca(.medium)
             switch a {
             case .lingua(let codice): if let l = Lingua.trova(codice) { scegli(l) }
             case .sceltaLingua: withAnimation(.easeOut(duration: 0.25)) { scegliendo = true }   // 9 nov: il pannello LINGUA, qui dentro

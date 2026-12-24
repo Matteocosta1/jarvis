@@ -1447,7 +1447,7 @@ struct VistaCuoreTelefono: View {
     /// Il tasto SOS: posizione dell'iPhone e chiamata alla funzione jarvis-allarme, la stessa dell'orologio.
     private func sos() async {
         inviando = true
-        UINotificationFeedbackGenerator().notificationOccurred(.warning)
+        Aptica.esito(.warning)
         var posizione: String?
         if let p = await Posizione.attuale(), let lat = p["lat"] as? Double, let lon = p["lon"] as? Double {
             posizione = String(format: "%.5f,%.5f", lat, lon)

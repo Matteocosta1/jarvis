@@ -278,7 +278,7 @@ struct VistaProfiler: View {
         guard agganciato, !scattando, !chiuso else { return }
         scattando = true
         stato = "ACQUISIZIONE"
-        UIImpactFeedbackGenerator(style: .rigid).impactOccurred()
+        Aptica.tocca(.rigid)
         Suoni.tocco()
         // 8 nov (controllo): acceso e spento nello stesso istante SwiftUI non disegnava il lampo: si spegne quando è acceso
         withAnimation(.easeOut(duration: 0.06)) { lampo = true } completion: {

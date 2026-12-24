@@ -596,7 +596,7 @@ struct VistaMessaggi: View {
         }
         guard let url else { esito = "Non riesco a preparare il messaggio."; return }
         Suoni.pronto()
-        UIImpactFeedbackGenerator(style: .medium).impactOccurred()
+        Aptica.tocca(.medium)
         Registro.aggiungi(VoceRegistro(nome: s.nome, numero: numero, quando: Date(), tipo: canale == .whatsapp ? "whatsapp" : "imessage", testo: t), a: "registroMessaggi")
         registro = Registro.leggi("registroMessaggi")
         esito = canale == .imessage ? "Inviato con il Comando rapido «\(Strumenti.comandoInvio)»." : "WhatsApp si apre con il messaggio pronto: tocchi Invia."
@@ -802,7 +802,7 @@ struct VistaTelefono: View {
 
     private func premi(_ t: String) {
         Suoni.tocco()
-        UIImpactFeedbackGenerator(style: .light).impactOccurred()
+        Aptica.tocca(.light)
         numero += t
         premuto = (k: t, quando: Date())
     }

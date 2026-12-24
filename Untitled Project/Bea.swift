@@ -691,7 +691,7 @@ struct VistaBea: View {
     }
 
     private func azione(_ corpo: [String: Any]) async {
-        UIImpactFeedbackGenerator(style: .light).impactOccurred()
+        Aptica.tocca(.light)
         _ = await VistaVitals.chiama(corpo)
         await carica()
     }
@@ -892,7 +892,7 @@ struct VistaAiutoBea: View {
         }
         .preferredColorScheme(.dark)
         .onAppear {
-            UINotificationFeedbackGenerator().notificationOccurred(.warning)
+            Aptica.esito(.warning)
         }
         .task {
             // la via, per dirla al 112 o per orientarsi subito

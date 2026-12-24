@@ -50,7 +50,7 @@ final class RuotaCorona: NSObject, ObservableObject {
         dito = (angolo: angolo, campioni: [(t: CACurrentMediaTime(), g: giro)])
         creataDa = nil
         if !vivo { vivo = true; scelta = -1 }
-        Aptica.permettiColMicrofono()                       // col microfono aperto iOS spegnerebbe gli scatti
+        SuoniTab.condivisi.colPermesso {}                   // col microfono aperto iOS spegnerebbe gli scatti (24 dic: dalla coda)
         selezione.prepare()
         aggiornaScelta(suona: false)
         spegniAlle = CACurrentMediaTime() + RuotaCorona.resta

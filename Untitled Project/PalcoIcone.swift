@@ -344,9 +344,8 @@ final class PalcoIcone: NSObject {
     }
 
     private func vibra() {
-        Aptica.permettiColMicrofono()
-        colpo.impactOccurred(intensity: 0.5)
-        colpo.prepare()
+        let c = colpo
+        SuoniTab.condivisi.colPermesso { c.impactOccurred(intensity: 0.5); c.prepare() }      // 24 dic: l'audio si guarda dalla coda, non a dita sullo schermo
     }
 
     // MARK: l'avvio

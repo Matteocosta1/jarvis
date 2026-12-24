@@ -137,14 +137,14 @@ struct BloccoMediaFilo: View {
         if gia < TempiMedia.eroe {
             try? await Task.sleep(for: .seconds(TempiMedia.eroe - gia))
             guard !Task.isCancelled else { return }
-            UIImpactFeedbackGenerator(style: .soft).impactOccurred(intensity: 0.7)
+            Aptica.tocca(.soft, 0.7)
         }
         for k in celle.indices {
             let resta = TempiMedia.atterra(k) - Date().timeIntervalSince(nato)
             if resta > 0 {
                 try? await Task.sleep(for: .seconds(resta))
                 guard !Task.isCancelled else { return }
-                UIImpactFeedbackGenerator(style: .light).impactOccurred(intensity: 0.5)
+                Aptica.tocca(.light, 0.5)
             }
         }
         let ultimo = fine - Date().timeIntervalSince(nato)
@@ -301,7 +301,7 @@ struct BloccoMediaFilo: View {
 
     private func apri(_ i: Int) {
         guard !ZoomTab.tocchiFermi else { return }                    // il dito che si alza dal pizzico non apre il visore
-        UIImpactFeedbackGenerator(style: .light).impactOccurred(intensity: 0.6)
+        Aptica.tocca(.light, 0.6)
         if suoi {
             guard media.indices.contains(i) else { return }
             Filo.condiviso.visore = VisoreFilo(lista: media, da: i)
@@ -509,8 +509,8 @@ enum ZoomTab {
     static func pizzico(_ inCorso: Bool) { fermoFino = inCorso ? .distantFuture : Date().addingTimeInterval(0.5) }
 
     static func tocca(_ inizio: Bool) {
-        if inizio { UIImpactFeedbackGenerator(style: .soft).impactOccurred(intensity: 0.6) }
-        else { UIImpactFeedbackGenerator(style: .rigid).impactOccurred(intensity: 0.8) }
+        if inizio { Aptica.tocca(.soft, 0.6) }
+        else { Aptica.tocca(.rigid, 0.8) }
     }
 }
 

@@ -5204,3 +5204,21 @@ Il numero resta 16.0 (1) (nessuna misura della 16.0 arrivata dal telefono). Part
 - **Prove:** banco dello Studio finto 6 casi (pronto, 3 s di caricamento, chiuso, comando fallito che non si ripete, mai pronto), dialogo, voce 348, palco 151, frasi 111, gesti 289: tutte verdi.
 - **Da provare sul telefono:** «Jarvis, apri lo Studio e metti i raggi X»; una foto allegata e una domanda lunga a voce.
 - **Controllo di GitHub:** primo giro (64662d3) **VERDE alle 03:49: 0 errori, 0 warning, prove del dialogo, della voce e del palco verdi** (16 minuti, gratis). 0 $. Pronta per l'Archive.
+
+## 24 dic 2026, 04:33 · 16.0 (1) · COMPLETEZZA, SUONI E VIBRAZIONI, NUOVA RICERCA DEI CONFLITTI (il signore: «non avevo ancora caricato niente… deve essere completa di tutto quello che abbiamo fatto… ottimizza al massimo 120 Hz, i suoni, le vibrazioni… se rifai una ricerca dei conflitti e un'ottimizzazione te ne sarei grato»)
+Il numero resta 16.0 (1): non è mai stata caricata. La conferma delle azioni (`claude/conferma-azioni`, è il cervello) resta fuori e aspetta il credito, come deciso da lui.
+- **Completezza:** le scelte della MARK XVI cercate una per una nel codice (reattore 320, MISTO, FINE, TUFFO 2, IBRIDI, LUCE e le 27 icone vive, GHIERA 3, VISTA, INTRECCIO, SCALA e tab, avvio sui click, suoi suoni, chat a 14, Obiettivi,
+  JARVIS che chiama, comandi a voce, icona nuova): ci sono tutte. Nessun altro ramo ha lavoro dell'app rimasto fuori. Chiave di Apple per i 120 Hz presente, tutti gli orologi delle animazioni chiedono 80–120.
+1. **Il Workshop non si trovava a voce (difetto vero, dal 13 dic):** nel contenitore delle sezioni si chiamava ancora «App». «Chiudi il Workshop» rispondeva che non era aperto; «crea…», «apri <progetto>» col Workshop davanti
+   non partivano subito ma passavano dal cervello; la sua scheda nella tab alta veniva tolta; la carta nella tab PAGINE era senza miniatura (il 13 dic la miniatura era stata aggiunta, ma col nome che nessuno cercava).
+   Ora il nome è uno solo. Nuova prova a ogni [compila]: `.github/prove/prova_nomi.py`, 156 controlli (contenitore, regia, voce, tab, miniature); sul codice di prima trova il difetto.
+2. **Obiettivi senza miniatura** nella sua carta della tab PAGINE: aggiunta, presa dal mockup come le altre (240×519). Le carte che scorrono all'avvio restano 37, come approvate: Obiettivi lì non c'è, lo decide il signore.
+3. **Vibrazioni:** 68 punti dell'app creavano un generatore nuovo a ogni colpo e lo facevano partire a freddo, senza guardare il permesso di vibrare col microfono aperto (iOS le spegne): «comando ricevuto» a voce poteva non sentirsi.
+   Ora passano tutte da `Aptica` (`tocca`, `esito`, `scelta`): generatori già pronti, stesso stile e stessa forza; il permesso lo tiene d'occhio la coda dei suoni e torna da solo a ogni cambio dell'audio. Il palco e la ruota non chiedono
+   più niente all'audio col dito sullo schermo.
+4. **Suoni:** «parli adesso», l'errore, il caricamento della chat e la musica d'avvio aprivano il lettore sul filo dello schermo nell'istante in cui cominciava l'animazione. Ora sono pronti prima; stessi suoni, volumi e istanti.
+5. **Foto a tutto schermo (Occhi):** la foto intera si decodificava nel primo fotogramma dell'apertura; ora fuori dallo schermo, intanto si apre quella piccola.
+- **Cercato e a posto:** avvisi interni mandati e mai ascoltati (0), impostazioni con valori di partenza diversi (0), frasi rapide uguali in due sezioni (0), disegni che girano dietro (0), orologi mai fermati (0).
+- **Non toccati:** cervello, ascolto, telefonata, grafica delle schermate, mockup. **Apple Watch:** nessuna modifica (l'orologio ha già il nome «Workshop» e le sue vibrazioni sono altre). Costo API 0 $.
+- **Prove:** dialogo, voce 348, palco 151, frasi 111, gesti 289, nomi 156, tipi di Suoni e Aptica con copie finte di iOS: tutte verdi.
+- **Da provare sul telefono:** i 120 Hz, i suoni, le vibrazioni col microfono acceso, i pizzichi; «chiudi il Workshop»; col Workshop davanti «apri» e il nome di un progetto.

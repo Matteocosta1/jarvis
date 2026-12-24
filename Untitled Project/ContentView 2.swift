@@ -1851,9 +1851,9 @@ struct ContentView: View {
     /// Interprete, Trainer…) la sua voce finirebbe nell'ascolto, e lì basta la vibrazione.
     private func comandoSezioni(_ c: ComandoVocale) {
         let parla = schermoLibero
-        let fatto = { UIImpactFeedbackGenerator(style: .medium).impactOccurred() }   // il comando è arrivato, come gli altri
+        let fatto = { Aptica.tocca(.medium) }   // il comando è arrivato, come gli altri
         let dici: (String) -> Void = { frase in
-            if parla { jarvis.annuncia(frase) } else { UINotificationFeedbackGenerator().notificationOccurred(.warning) }
+            if parla { jarvis.annuncia(frase) } else { Aptica.esito(.warning) }
         }
         switch c {
         case .chiudiSezioni:
@@ -1909,12 +1909,12 @@ struct ContentView: View {
         if c.navigaSezioni { comandoSezioni(c); return }
         switch c {
         case .torna:                                     // come «Jarvis, chiudi» da JARVIS: la sezione davanti (il Wiretap dietro resta)
-            UIImpactFeedbackGenerator(style: .medium).impactOccurred()
+            Aptica.tocca(.medium)
             if tendinaAperta { chiudiTendina() }
             chiudiTutto()
         case .apri(let r):
             if r == .scanner && LidarAperta.aperta { return }      // come JARVIS: dentro LiDAR «scansione» è la stanza
-            UIImpactFeedbackGenerator(style: .medium).impactOccurred()
+            Aptica.tocca(.medium)
             apriReparto(r)
         case .pagina(let nome, let voce, let cosa):              // Studio e Social
             jarvis.apriPagina(nome, voce: voce, scheda: cosa, parla: false)

@@ -135,7 +135,7 @@ private struct MailPriorita: View {
             stato = .inviata
             cambia = false
             Suoni.fatto()
-            UINotificationFeedbackGenerator().notificationOccurred(.success)
+            Aptica.esito(.success)
         } else {
             // nessuna risposta in tempo: la mail potrebbe essere partita lo stesso. Riprovare è sicuro: il cervello non la rimanda
             stato = .errore(o == nil ? "Non so se è partita, Sir: controlli in Inviata. Se riprova, JARVIS non la manda due volte."

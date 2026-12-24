@@ -153,7 +153,7 @@ struct ScattoSat: View {
             Suoni.errore(); return
         }
         guard archivio.aggiungi(dati, luogo: luogo.chiave, da: da, cam: davanti ? "davanti" : "dietro") else { Suoni.errore(); return }
-        UIImpactFeedbackGenerator(style: .light).impactOccurred()
+        Aptica.tocca(.light)
         AvvisoSat.mostra("Foto nel dossier di \(luogo.nome), Sir.")
     }
 }

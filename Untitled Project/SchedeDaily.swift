@@ -1209,7 +1209,7 @@ struct VistaSpesa: View {
             let m = Battute.elenco(chieste)
             return .no("\(m) non è da comprare", battuta: { Battute.spesaNonCe(m) })
         }
-        UIImpactFeedbackGenerator(style: .light).impactOccurred()
+        Aptica.tocca(.light)
         Suoni.fatto()
         withAnimation(.spring(duration: 0.35)) {
             daComprare.removeAll { v in prese.contains(v) }
@@ -1379,7 +1379,7 @@ struct VistaSpesa: View {
     }
 
     private func spunta(_ v: Voce) async {
-        UIImpactFeedbackGenerator(style: .light).impactOccurred()
+        Aptica.tocca(.light)
         Suoni.fatto()
         withAnimation(.spring(duration: 0.35)) {
             daComprare.removeAll { $0.id == v.id }

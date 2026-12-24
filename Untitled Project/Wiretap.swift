@@ -456,7 +456,7 @@ struct VistaWiretap: View {
                 if w.attivo || w.confermato.isEmpty {
                     Button {
                         Suoni.tocco()
-                        UIImpactFeedbackGenerator(style: .rigid).impactOccurred()
+                        Aptica.tocca(.rigid)
                         if w.attivo { w.ferma(); dopoLoStop() } else { Task { await w.avvia(da: "tasto") } }
                     } label: {
                         ZStack {
@@ -543,7 +543,7 @@ struct VistaWiretap: View {
                     w.problema = "Non c'è ancora niente da mettere nel verbale."
                     return
                 }
-                UIImpactFeedbackGenerator(style: .medium).impactOccurred()
+                Aptica.tocca(.medium)
                 verbale(w.testo, w.minuti)
             }
             w.comando = { c in
