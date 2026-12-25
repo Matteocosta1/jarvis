@@ -5266,4 +5266,5 @@ Il numero resta 16.0 (1): dal telefono non è arrivato niente di questa versione
    - Ritmo: 13 fatti nuovi dal 7 al 20 dic (53 nella settimana prima, quando le cose in corso non avevano ancora la scadenza).
    - **Prove sul ramo (gratis):** le due funzioni vere con un database finto: fino a 400 fatti testo identico, con 425 prima ne restavano fuori 25 e adesso 0, lo stesso fino a 1.000; prova delle conferme 230 su 230; stessi avvisi dei tipi di prima.
      Nel clone la stessa riga la cambia l'altra chat.
-   - I punti 2 e 3 sono anche in `CLAUDE.md` (stesso «ok»). Attenzione: `main`, il ramo da cui parte il repository, non ha `CLAUDE.md` né le skill: le legge solo una sessione aperta sul ramo di Xcode.
+   - I punti 2 e 3 sono anche in `CLAUDE.md` (stesso «ok»). Le regole e le skill stanno solo sul ramo di Xcode, mentre il repository parte da `main` (fermo al 21 nov): dal 25 dic, 10:09 (il signore: «aggiungi») anche `main` ha un `CLAUDE.md`
+     di poche righe (1186d2d) che manda a `claude/build-23`. Provato con una copia nuova del repository. **Se il ramo di Xcode cambia, va cambiato anche lì.**
