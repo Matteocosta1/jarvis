@@ -163,6 +163,9 @@ delle ultime 48 ore non ne occupano: prima, tre volte, il clone lasciava fuori u
 Con dieci volte la memoria (tre estrazioni, senza l'indice: frasi finte credibili non so farle): completo 425, 431, 434 contro 201, 198, 195, cioè +224 −0, +233 −0, +239 −0.
 Preparare tutta la richiesta: in laboratorio 146 ms, JARVIS 85. Memoria mandata a ogni frase vera, in media: JARVIS 5.094 caratteri, senza modello 3.865, completo 4.112.
 Senza punto interrogativo, come arrivano le frasi dalla voce, cambia poco: 434 e 465, sempre senza perdere contro JARVIS (`SENZA_PUNTO=1`).
+E se JARVIS, quando la risposta non è davanti, la cerca coi suoi strumenti (`sonno/strumento_jarvis.py`)? «Una ricerca» = la frase com'è detta; «la migliore» =
+le parole perfette, scelte sapendo già la risposta (un tetto, non l'uso vero). JARVIS 279 → 330 → 447; clone sul server v28 (senza seguito e indice) 452 → 467 → 479;
+senza modello 438 → 453 → 469; completo 466 → 475 → 480. Quindi 279 contro 466 dice quanto è già pronto, non quante risposte giuste in più: quello lo dirà la prova vera.
 Limiti: le domande fuori dall'esame le ho scritte io, e le 85 nascono da frasi pescate nei riassunti (questo favorisce l'indice: sull'esame non guadagna);
 gli appunti li ho scritti io, non il modello che lo farà; «già davanti» non è ancora «risposta giusta».
 
