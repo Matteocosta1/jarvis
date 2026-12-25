@@ -26,6 +26,7 @@ const BANCO_NUCLEO = 1000;           // lo stesso tetto di memoriaNucleo() nel c
 const BANCO_PAVIMENTO = 0.58;        // sotto, nemmeno candidato
 const BANCO_SOGLIA = 0.70;           // attivazione minima per entrare
 const BANCO_SOGLIA_OPINIONI = 0.74;  // le opinioni di JARVIS su sé stesso e sulle cose: solo se richiamate forte
+const BANCO_SO = 0.66;               // organo 3: il ricordo più vicino sotto questa somiglianza vuol dire «probabilmente non lo so»
 const BANCO_FORTE = 0.72;            // sotto, «nessun ricordo forte»
 const BANCO_PESO_PAROLE = 0.05, BANCO_PESO_RECENZA = 0.04, BANCO_PESO_USO = 0.01, BANCO_PESO_TEMPO = 0.08;
 const BANCO_ORE_RECENTI = 48, BANCO_ORE_SEMPRE = 3, BANCO_CONTESTO_MIN = 10;
@@ -228,7 +229,7 @@ const BANCO_MANOPOLE: BancoManopole = { candFatti: 60, candEpisodi: 15, candRico
 const BANCO_MANOPOLE_10: BancoManopole = { candFatti: 25, candEpisodi: 15, candRicordi: 15, maxFatti: BANCO_MAX_FATTI, carFatti: BANCO_CAR_FATTI, perJarvis: BANCO_FATTI_JARVIS, larghi: 0, scarto: 0, dfQuota: 0, esatto: false, ...BANCO_APPUNTI };
 
 async function bancoDelTurno(frase: string, prima: BancoPrima | null, quando: Date = new Date(), diagnosi = false, regole: string = BANCO_REGOLE,
-  prova: Partial<BancoManopole> = {}, organi: { notte?: string | null; tempo?: boolean } = {}): Promise<BancoTurno> {
+  prova: Partial<BancoManopole> = {}, organi: { notte?: string | null; tempo?: boolean; sapere?: boolean } = {}): Promise<BancoTurno> {
   const notte = organi.notte ?? null, conTempo = organi.tempo === true;
   const P = { ...(regole === "11" ? BANCO_MANOPOLE : BANCO_MANOPOLE_10), ...prova };
   // sempre e solo la copia; con la macchina del tempo, com'era a quell'ora
@@ -531,8 +532,14 @@ async function bancoDelTurno(frase: string, prima: BancoPrima | null, quando: Da
   }
   const t4 = Date.now();
   // un ricordo forte c'è? (il «so di sapere»: se no, la riga manda agli strumenti invece di inventare)
-  const forte = [...fatti, ...episodi].some((c) => c.att >= BANCO_FORTE && c.via !== "recente") || appunti.some((a) => a.sem >= BANCO_FORTE)
+  const forteV11 = [...fatti, ...episodi].some((c) => c.att >= BANCO_FORTE && c.via !== "recente") || appunti.some((a) => a.sem >= BANCO_FORTE)
     || [...cand.values()].some((c) => c.tipo === "fatto" && idNucleo.has(c.id) && (c.att >= BANCO_FORTE || c.lex > 0));
+  // organo 3 · IL SENSO DI SAPERE: prima ancora di trovare la risposta si sente se c'è (feeling of knowing, Hart 1965). La regola di prima diceva «c'è» in 17
+  // domande mai dette su 20. Esperimento di lesione (25 dic: 165 domande, con e senza il ricordo giusto): il segnale migliore è il più semplice, quanto è vicino il
+  // ricordo più vicino. Sotto 0,66: 9 mai dette su 20 riconosciute, e avvisi a torto 1 su 100. L'avviso esce solo se la frase chiede qualcosa del passato.
+  const piuVicino = Math.max(0, ...(semPerIndizio[0] ?? []).filter((r: any) => r.categoria !== "jarvis").map((r: any) => Number(r.sem) || 0), ...appuntiRighe.map((r: any) => Number(r.sem) || 0));
+  const conSapere = organi.sapere === true && !riserva && !!v0;
+  const forte = conSapere ? piuVicino >= BANCO_SO || (nelTempo && (tempoRighe.length > 0 || diarioRighe.length > 0)) || !bancoCercaPassato(frase) : forteV11;
 
   const righe = fatti.map((c) => c.tipo === "ricordo"
     ? `(ricordo${c.categoria ? ` · ${c.categoria}` : ""}, ${bancoQuando(c.data)}) ${bancoTaglia(c.testo, BANCO_CAR_RICORDO)}`
@@ -547,7 +554,7 @@ async function bancoDelTurno(frase: string, prima: BancoPrima | null, quando: Da
     righe,
     episodi: testoEpisodi,
     conti: { banco_fatti: fatti.length, banco_episodi: episodi.length, banco_legati: legati, ...(notte ? { banco_appunti: appunti.length, banco_richiamate: richiamate } : {}), banco_parole: paroleBuone.length,
-      banco_tempo: finestra ? 1 : 0, banco_forte: forte ? 1 : 0, banco_indizi: vettori.length, banco_riserva: riserva ? 1 : 0, banco_ms: Date.now() - t0,
+      banco_tempo: finestra ? 1 : 0, banco_forte: forte ? 1 : 0, ...(conSapere ? { banco_vicino: +piuVicino.toFixed(3) } : {}), banco_indizi: vettori.length, banco_riserva: riserva ? 1 : 0, banco_ms: Date.now() - t0,
       banco_ms_vettori: msVettori, banco_ms_fase1: t1 - t0, banco_ms_cerca: t2 - t1, banco_ms_uso: t3 - t2, banco_ms_legati: t4 - t3 },
     ...(diagnosi ? { regole, candidati: tutti.slice(0, 25).map((c) => ({ tipo: c.tipo, id: c.id, cat: c.categoria, via: c.via,
       sem: +c.sem.toFixed(3), att: +c.att.toFixed(3), peso_parole: c.pesoParole === undefined ? null : +c.pesoParole.toFixed(2),

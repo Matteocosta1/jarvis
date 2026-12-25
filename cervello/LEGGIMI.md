@@ -75,6 +75,18 @@ un caso, perdendo al massimo una domanda; 2) riletti tutti, gli appunti sbagliat
 Lo strumento di JARVIS per cercare le conversazioni non accetta una data («ultimi N giorni», le sei più recenti): ne trova il 4 %. Sull'esame e sulle 85 domande
 non cambia niente (+0 −0); su 45 frasi vere si accende una volta.
 
+## Il senso di sapere (25 dic, `organi.sapere`)
+
+Quando esce l'avviso «se non c'è, dillo invece di inventare». Regola di prima contro il ricordo più vicino sotto 0,66 (scelta con un esperimento di lesione:
+165 domande con e senza il ricordo giusto, `sonno/lesione.py`):
+
+| | prima | adesso | con dieci volte la memoria: prima, adesso |
+|---|---|---|---|
+| domande mai dette (deve uscire) | 3 su 20 | 9 su 20 | 3, 8 |
+| domande con risposta (non deve) | 2 su 165 | 2 su 165 | 7, 0 |
+
+Dice solo quando avvisare: se Claude poi inventa meno lo dirà la prova col modello.
+
 Il nucleo del clone tiene 1.000 fatti invece di 400 (il signore, 25 dic). Con 792 fatti di nucleo trova 2 domande in più su 165.
 
 Controlli a ogni costruzione: `sonno/prova_controllo.sh` e `tempo/prova_tempo.sh` (esempi inventati), `sonno/uguale_spento.py` (con gli organi nuovi spenti le
