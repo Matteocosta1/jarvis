@@ -6,6 +6,8 @@
 - `tempo.ts`: organo 2, il tempo: «il 3 dicembre», «la settimana scorsa», «a fine novembre» diventano una finestra esatta (`organi.tempo`, spento di base).
 - `sonno.ts`: organo 4, il sonno delle conversazioni: di notte ne ricava appunti di una frase, controllati dal codice (`organi.sonno`: il nome del giro
   di appunti da usare, spento di base). La tabella è `clone_notte` (`database/notte.sql`).
+- organo 5, il seguito (`organi.seguito`, dentro `banco.ts`): accanto a un appunto vecchio, quello che è stato detto dopo sulla stessa cosa. I legami li prepara
+  la notte, senza modello (`database/seguiti.sql`, richiesta `{"sonno":{"giro":…,"lega":true}}`).
 - `costruisci.py`: prende il `jarvis` di oggi, identico, e lo mette nella teca. Se JARVIS è cambiato in un punto agganciato, si ferma.
 - `database/macchina_del_tempo.sql`: la memoria com'era a una certa ora (`al_passato`), solo sulla copia. Quello che è stato cancellato non torna.
 - `laboratorio/`: gli stessi pezzi su un computer staccato da JARVIS (database, accesso alle tabelle, motore). Nessun dato personale qui:
@@ -90,25 +92,54 @@ Dice solo quando avvisare: se Claude poi inventa meno lo dirà la prova col mode
 ## A discorso iniziato (25 dic)
 
 42 frasi vere su 45 arrivano a conversazione già aperta, non come prima frase. Lì JARVIS cerca fra le conversazioni solo se la frase ha certe parole («l'altra
-volta», «ne abbiamo già parlato»), e sempre con l'ultima frase da sola. Risposte già davanti a Claude:
-
-| | JARVIS | banco | clone completo |
-|---|---|---|---|
-| esame, prima frase (80) | 71 | 77 | 78 |
-| esame, discorso iniziato (80) | 69 | 77 | 78 |
-| conversazioni, prima frase (85) | 58 | 66 | 77 |
-| conversazioni, discorso iniziato (85) | 11 | 66 | 76 |
-| seguiti («e quanto costava?») (30) | 3 | 24 | 30 |
-| dopo un cambio d'argomento (25) | 3 | 21 | 22 |
-| nomi storpiati dalla voce (31; scritti giusti: 26, 28, 31) | 18 | 21 | 29 |
-| conversazioni con anche una parte privata, prima frase e discorso iniziato (12) | 9, 3 | 5, 5 | 9, 9 |
-
-JARVIS può sempre andare a cercare con uno strumento: è una chiamata in più, e qui non è contata.
+volta», «ne abbiamo già parlato»), e sempre con l'ultima frase da sola. JARVIS può sempre andare a cercare con uno strumento: è una chiamata in più, e qui non
+è contata.
 
 `organi.continuita` rimette accanto al banco i pezzi di JARVIS che il banco copriva: le due conversazioni delle ultime 48 ore, la parte privata col suo permesso,
-«prima della pausa», «ne abbiamo già parlato»; e fa richiamare anche le conversazioni con una parte privata (dal riassunto che si può dire). Con tutto acceso il
-clone non perde contro JARVIS in nessuna di queste prove. Memoria mandata a ogni frase vera, in media: JARVIS 5.094 caratteri, clone completo 4.088.
+«prima della pausa», «ne abbiamo già parlato»; e fa richiamare anche le conversazioni con una parte privata (dal riassunto che si può dire).
 Dal Mac niente appunti né conversazioni, in vetrina niente parte privata (`sonno/privato.py`).
+
+## Il rumore (25 dic)
+
+Sulle 45 frasi vere, che quasi mai sono domande sul passato, uscivano 114 appunti: letti uno per uno, solo 39 c'entravano. Per farsi vedere ora un appunto deve
+arrivare a 0,70, la soglia dei fatti (per fare da chiave alla sua conversazione basta 0,66): 63 righe, 32 c'entrano, 31 no. Costo: una risposta su 487.
+La prossima cosa da pulire è questa metà (`sonno/soglie.py`: le etichette sono solo numeri).
+
+## Il seguito: le cose cambiate (25 dic, `organi.seguito`)
+
+«Con chi vado al cinema?»: prima con uno, il giorno dopo con un altro. 16 domande su cose cambiate (11 scritte prima di fare l'organo, 5 dopo averlo congelato):
+
+| | versione nuova davanti | solo quella vecchia | con dieci volte la memoria: nuova, solo vecchia (tre estrazioni) |
+|---|---|---|---|
+| JARVIS | 8 | 5 | 6 6 6 |
+| banco | 10 | 5 | |
+| clone senza seguito | 12 | 4 | 10 11 11 |
+| clone col seguito | 16 | 0 | 12 14 13 |
+
+Delle 5 mai viste: 3 senza, 5 con. Si accende solo da un appunto forte (0,72): 9 righe in più su 45 frasi vere, 43 caratteri in media a domanda. Il vecchio resta,
+col nuovo dopo («poi, il 9 dic»), in ordine di tempo: chi ricorda anche il cambiamento non confonde le due versioni (Wahlheim e Jacoby 2013).
+Provato prima il modo semplice, mostrare più appunti: per trovarne uno in più ne servivano il doppio, e un caso restava fuori.
+
+## Tutte le prove insieme (`sonno/batteria.py`, 487 domande con una risposta certa)
+
+| | domande | JARVIS | banco | clone completo |
+|---|---|---|---|---|
+| esame, prima frase | 80 | 71 | 77 | 78 |
+| esame, discorso iniziato | 80 | 69 | 77 | 78 |
+| conversazioni, prima frase | 85 | 58 | 66 | 77 |
+| conversazioni, discorso iniziato | 85 | 11 | 66 | 77 |
+| seguiti («e quanto costava?») | 30 | 3 | 24 | 30 |
+| nomi scritti giusti | 31 | 26 | 28 | 31 |
+| gli stessi, storpiati dalla voce | 31 | 18 | 21 | 28 |
+| dopo un cambio d'argomento | 25 | 3 | 21 | 22 |
+| conversazioni con anche una parte privata, prima frase | 12 | 9 | 5 | 9 |
+| le stesse, discorso iniziato | 12 | 3 | 5 | 9 |
+| cose cambiate | 16 | 8 | 10 | 16 |
+| **in tutto** | 487 | 279 | 400 | 455 |
+
+Clone completo contro JARVIS: oggi +176 −0; con dieci volte la memoria (tre estrazioni) 427, 432, 432 contro 196, 200, 195, cioè +231 −0, +232 −0, +238 −1.
+Preparare la richiesta: in laboratorio 138 ms contro 77. Memoria mandata a ogni frase vera, in media: JARVIS 5.094 caratteri, clone completo circa 4.000.
+Limiti: le domande fuori dall'esame le ho scritte io; gli appunti li ho scritti io, non il modello che lo farà; «già davanti» non è ancora «risposta giusta».
 
 Il nucleo del clone tiene 1.000 fatti invece di 400 (il signore, 25 dic). Con 792 fatti di nucleo trova 2 domande in più su 165.
 

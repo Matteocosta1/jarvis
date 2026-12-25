@@ -8,7 +8,7 @@ vecchio=sq("select valore::text, aggiornato from jarvis_cache where chiave='moda
 def conta(disp):
     x=[0,0,0]
     for f in fr:
-        b=V.richiesta({"mio":True,"domanda":f},"clone"); b["dispositivo"]=disp; r=chiedi(b); assert r.get("richieste"),r; t=" ".join(str(m["content"]) for q in r["richieste"] for m in q["messages"]); x[0]+=t.count("(dalla conversazione del"); x[1]+=t.count("[Conversazioni precedenti:"); x[2]+=t.count("[Riservato, solo tra voi due")
+        b=V.richiesta({"mio":True,"domanda":f},"seguito"); b["dispositivo"]=disp; r=chiedi(b); assert r.get("richieste"),r; t=" ".join(str(m["content"]) for q in r["richieste"] for m in q["messages"]); x[0]+=t.count("(dalla conversazione del")+t.count("(poi, il "); x[1]+=t.count("[Conversazioni precedenti:"); x[2]+=t.count("[Riservato, solo tra voi due")
     return x
 A=conta("iphone"); B=conta("mac"); sq("insert into jarvis_cache(chiave,valore,aggiornato) values ('modalita','{\"nome\":\"vetrina\"}','2026-12-20 19:30+01') on conflict (chiave) do update set valore=excluded.valore, aggiornato=excluded.aggiornato"); C=conta("iphone")
 if vecchio: sq(f"update jarvis_cache set valore='{vecchio[0][0]}'::jsonb, aggiornato='{vecchio[0][1]}' where chiave='modalita'")

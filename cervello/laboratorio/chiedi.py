@@ -1,5 +1,6 @@
-import json, sys, urllib.request, urllib.error, time
+import os, json, sys, urllib.request, urllib.error, time
 def chiedi(corpo, porta=9001, chiave="lab"):
+    if os.environ.get('BANCO_PROVA') and porta==9001: corpo={**corpo,'banco_prova':{**json.loads(os.environ['BANCO_PROVA']),**corpo.get('banco_prova',{})}}   # manopole diverse per tutte le prove
     r=urllib.request.Request(f"http://127.0.0.1:{porta}/", data=json.dumps(corpo).encode(), headers={"content-type":"application/json","x-chiave-interna":chiave})
     op=urllib.request.build_opener(urllib.request.ProxyHandler({}))
     try:
