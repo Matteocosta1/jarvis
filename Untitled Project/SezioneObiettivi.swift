@@ -196,10 +196,7 @@ struct VistaObiettivi: View {
     /// La pagina coi lavori di sottofondo: l'elenco che si rilegge (solo il database: gratis).
     private var conLavori: some View {
         pagina
-        .task {
-            await registro.aggiorna()
-            if esito.isEmpty { dice(TestiObiettivi.fraseTutti(registro.obiettivi)) }      // come DOPO.Obiettivi del mockup
-        }
+        .task { await rileggi() }
         // un giro in corso: l'elenco ogni 3 secondi (i passi, poi quello che ha trovato); dietro ogni 6; senza giri fermo
         .task(id: inGiro ? (dietro ? 2 : 1) : 0) {
             guard inGiro else { return }
@@ -216,7 +213,9 @@ struct VistaObiettivi: View {
             guard !dietro else { return }
             while !Task.isCancelled {
                 try? await Task.sleep(for: .seconds(60))
-                guard !Task.isCancelled, !registro.obiettivi.isEmpty else { continue }
+                guard !Task.isCancelled else { return }
+                if registro.errore != nil { await rileggi(); continue }          // 25 dic (debug): la rete è tornata, l'elenco anche
+                guard !registro.obiettivi.isEmpty else { continue }
                 orologio = Date()
                 if registro.obiettivi.contains(where: { $0.accesa && ($0.prossima ?? .distantFuture) < Date() }) { await registro.aggiorna() }
             }
@@ -226,6 +225,13 @@ struct VistaObiettivi: View {
             guard dettatura.attivo else { return }
             desc = (baseDettatura + " " + nuovo).trimmingCharacters(in: .whitespaces)
         }
+    }
+
+    /// L'elenco e, la prima volta che arriva, la frase di JARVIS (come DOPO.Obiettivi del mockup). 25 dic (debug): se non si raggiunge parla
+    /// solo il riquadro dell'errore; prima JARVIS diceva «Nessun obiettivo acceso, Sir.» senza averli visti.
+    private func rileggi() async {
+        await registro.aggiorna()
+        if esito.isEmpty, registro.errore == nil { dice(TestiObiettivi.fraseTutti(registro.obiettivi)) }
     }
 
     // MARK: ATTIVI · NUOVE · AL MESE
@@ -416,7 +422,7 @@ struct VistaObiettivi: View {
         d.voci = lista.flatMap { o in
             o.nuoveBuone.map { v in MiniSezioni.Voce(id: "\(o.id):\(v.indice)", testo: "\(o.nome) · \(v.n)", coda: v.v.map { o.num($0) }) }
         }
-        d.nota = d.voci.isEmpty ? "Niente di nuovo, Sir." : nil
+        d.nota = !d.voci.isEmpty ? nil : lista.isEmpty ? registro.errore ?? "Niente di nuovo, Sir." : "Niente di nuovo, Sir."
         return d
     }
 

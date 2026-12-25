@@ -536,7 +536,9 @@ struct VistaApp: View {
             guard !dietro else { return }
             while !Task.isCancelled {
                 try? await Task.sleep(for: .seconds(60))
-                guard !Task.isCancelled, !officina.automazioni.isEmpty else { continue }
+                guard !Task.isCancelled else { return }
+                if officina.errore != nil { await officina.aggiorna(); continue }     // 25 dic (debug): aperta senza rete, si riprova da sola
+                guard !officina.automazioni.isEmpty else { continue }
                 orologio = Date()
                 if officina.automazioni.contains(where: { $0.accesa && ($0.prossima ?? .distantFuture) < Date() }) { await officina.aggiorna() }
             }
@@ -580,7 +582,7 @@ struct VistaApp: View {
 
     private var sottotitolo: String {
         let on = progetti.filter { $0.online != nil }.count
-        return "\(progetti.count) progetti · \(on) online"
+        return "\(Battute.quanti(progetti.count, "progetto", "progetti")) · \(on) online"
     }
 
     // MARK: STATO · IDEE · COSTI
@@ -651,13 +653,15 @@ struct VistaApp: View {
 
     /// STATO: cosa si sta costruendo, cosa stanotte, cosa è online (scritto dal codice: gratis).
     private func statoJ() {
+        if progetti.isEmpty, let e = officina.errore { dice(e, tieniHUD: true); return }     // 25 dic (debug): senza rete diceva «Niente in costruzione»
         let c = progetti.filter({ $0.inCostruzione })
         let n = progetti.filter({ $0.inAttesa })
         let on = progetti.filter({ $0.online != nil })
         let parti = c.map { "\($0.nome) è al \($0.pctOra(orologio))%, pronta fra poco" } + n.map { "\($0.nome) la faccio stanotte, alle 7 è pronta" }
         let accese = officina.automazioni.filter { $0.accesa }.count
+        let auto: String = accese == 0 ? "Nessuna automazione accesa." : accese == 1 ? "C'è un'automazione accesa." : "Le automazioni accese sono \(accese)."
         dice((parti.isEmpty ? "Niente in costruzione, Sir. " : parti.joined(separator: "; ") + ". ")
-             + "Online: \(on.isEmpty ? "nessuna" : on.map(\.nome).joined(separator: ", ")). Le automazioni accese sono \(accese).", tieniHUD: true)
+             + "Online: \(on.isEmpty ? "nessuna" : on.map(\.nome).joined(separator: ", ")). \(auto)", tieniHUD: true)
     }
 
     /// IDEE: tre app prese dalle sue giornate (la funzione: modello veloce, una volta al giorno).
@@ -673,10 +677,11 @@ struct VistaApp: View {
 
     /// COSTI: il conto del mese della sezione.
     private func costiJ() {
+        if progetti.isEmpty, let e = officina.errore { dice(e, tieniHUD: true); return }
         let m = officina.mese
         let nomeMese: String = meseOggi.prefix(1).uppercased() + String(meseOggi.dropFirst())
         var t = "\(nomeMese): \(dollariApp(m.totale)), Sir. "
-        t += m.create == 0 ? "Nessuna app creata questo mese" : "\(m.create) app create (\(dollariApp(m.costoCreate)))"
+        t += m.create == 0 ? "Nessuna app creata questo mese" : "\(Battute.quanti(m.create, "app creata", "app create")) (\(dollariApp(m.costoCreate)))"
         if m.altro > 0 { t += ", \(m.altro) tra modifiche, voce, domande e automazioni (\(dollariApp(m.costoAltro)))" }
         t += "."
         if m.avvii > 0 { t += " Programmi: \(m.avvii) \(m.avvii == 1 ? "avvio" : "avvii") su GitHub, \(m.minuti) \(m.minuti == 1 ? "minuto" : "minuti") (dentro i gratis)." }

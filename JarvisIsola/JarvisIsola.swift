@@ -5,7 +5,7 @@ import AppIntents
 
 // MARK: - MARK X · DYNAMIC ISLAND di JARVIS (mockup approvato, build 32), disegnata da iOS fuori dall'app.
 // Compatta: a sinistra la linea (TRAVEL), la freccia con la via (GUIDA), il punto rosso (REC), la nuvola (PIOGGIA) o il reattore (VOCE);
-// a destra in ciano «esci 4′», i metri, il tempo registrato o i minuti alla pioggia.
+// a destra in ciano «esca 4′», i metri, il tempo registrato o i minuti alla pioggia.
 // Grande (tocco lungo): il numero grande, la riga ciano in maiuscolo, la riga bianca e i due tasti (il secondo rosso).
 // Nella schermata bloccata la stessa cosa della grande. I tasti che aprono JARVIS sono collegamenti (it.discosizer.jarvis://isola/…),
 // gli altri (Pausa, Stop, Ok, Basta avvisi, Ferma guida) li esegue l'app senza aprirsi (ComandoIsola).
@@ -139,7 +139,7 @@ private struct SinistraCompatta: View {
     }
 }
 
-/// A destra: «esci 4′» (il conto alla rovescia lo tiene iOS), i metri, la fase, il tempo del REC, i minuti alla pioggia.
+/// A destra: «esca 4′» (il conto alla rovescia lo tiene iOS), i metri, la fase, il tempo del REC, i minuti alla pioggia.
 private struct DestraCompatta: View {
     let stato: AttivitaJarvis.ContentState
     var body: some View {
@@ -150,7 +150,7 @@ private struct DestraCompatta: View {
                     .font(.system(size: 12, weight: .bold, design: .monospaced)).monospacedDigit().foregroundStyle(ciano)
                     .frame(maxWidth: 46)
             } else {
-                Text(stato.tipo == "travel" ? "ESCI" : "ORA").font(.system(size: 12, weight: .bold, design: .monospaced)).foregroundStyle(ciano)
+                Text(stato.tipo == "travel" ? "ESCA" : "ORA").font(.system(size: 12, weight: .bold, design: .monospaced)).foregroundStyle(ciano)
             }
         case "rec":
             if let p = stato.pausaSecondi {
@@ -227,7 +227,7 @@ private struct Grande: View {
         case "travel":
             if let e = stato.esci {
                 HStack(spacing: 0) {
-                    Text(e > Date() ? "TRAVEL · ESCI FRA " : "TRAVEL · ESCA ADESSO")
+                    Text(e > Date() ? "TRAVEL · ESCA FRA " : "TRAVEL · ESCA ADESSO")
                     if e > Date() { Text(timerInterval: Date()...e, countsDown: true, showsHours: false).monospacedDigit() }
                 }
             }

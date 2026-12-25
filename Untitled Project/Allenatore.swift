@@ -156,7 +156,7 @@ struct Allenatore: View {
             s.salvata = true
             motore.ultimaSerie = s
             Suoni.fatto()
-            return "Salvata in Vitals: \(s.ripetizioni) ripetizioni"
+            return "Salvata in Vitals: \(Battute.quanti(s.ripetizioni, "ripetizione", "ripetizioni"))"
         }
     }
 

@@ -214,6 +214,7 @@ struct VistaTracciaOrologio: View {
     @StateObject private var bussola = Bussola()
     @State private var luogo: Luogo?
     @State private var caricato = false
+    @State private var errore = false            // 25 dic (debug): senza rete diceva «Nessun luogo salvato, Sir.»
 
     var body: some View {
         SchermoPolso(titolo: "TRACCIA", pronto: caricato) {
@@ -226,14 +227,15 @@ struct VistaTracciaOrologio: View {
                 Text(m.nome)
                     .font(.system(size: 9)).foregroundStyle(ColoriPolso.tenue).multilineTextAlignment(.center)
             } else {
-                Text("Nessun luogo salvato, Sir.").font(.system(size: 11)).foregroundStyle(ColoriPolso.testo)
-                    .multilineTextAlignment(.center)
+                Text(errore ? "Non raggiungo la memoria, Sir." : "Nessun luogo salvato, Sir.").font(.system(size: 11))
+                    .foregroundStyle(errore ? Color.orange : ColoriPolso.testo).multilineTextAlignment(.center)
             }
         }
         .task {
             // i posti arrivano dal più recente: il primo luogo salvato (o vecchio parcheggio) con le coordinate
-            if let o = await VistaVitalsOrologio.chiama(["ricordi": true]),
-               let pk = (o["posti"] as? [[String: Any]] ?? []).first(where: {
+            let o = await VistaVitalsOrologio.chiama(["ricordi": true])
+            errore = o == nil && luogo == nil
+            if let pk = (o?["posti"] as? [[String: Any]] ?? []).first(where: {
                    ["posto", "parcheggio"].contains($0["tipo"] as? String ?? "") && $0["lat"] is NSNumber && $0["lon"] is NSNumber   // come l'iPhone
                }),
                let lat = (pk["lat"] as? NSNumber)?.doubleValue, let lon = (pk["lon"] as? NSNumber)?.doubleValue {
@@ -360,10 +362,11 @@ struct VistaPrioritaOrologio: View {
             }
         }
         .task {
+            let inizio = Date()
             if let o = await VistaVitalsOrologio.chiama(["posta_priorita": true], attesa: 60) {
-                if let e = o["errore"] as? String { errore = e } else { posta = PostaPriorita(o) }
-            } else {
-                errore = "Sto ancora leggendo la posta, Sir: riapra tra un minuto."
+                if let e = o["errore"] as? String { errore = PostaPriorita.motivo(e) } else { posta = PostaPriorita(o) }
+            } else {                                                 // come sull'iPhone: senza rete non sta leggendo (25 dic, debug)
+                errore = Date().timeIntervalSince(inizio) >= 55 ? "Sto ancora leggendo la posta, Sir: riapra tra un minuto." : "Non raggiungo la posta, Sir."
             }
             caricato = true
         }

@@ -31,7 +31,9 @@ struct VistaObiettiviOrologio: View {
                     Text("\(nuove) \(nuove == 1 ? "nuova" : "nuove")").font(.system(size: 8, weight: .semibold, design: .monospaced)).foregroundStyle(.secondary)
                 }
             }
-            Text(TestiObiettivi.fraseTutti(obiettivi)).font(.footnote).foregroundStyle(.secondary).fixedSize(horizontal: false, vertical: true)
+            if errore == nil || !obiettivi.isEmpty {          // 25 dic (debug): senza rete diceva «Nessun obiettivo acceso, Sir.»
+                Text(TestiObiettivi.fraseTutti(obiettivi)).font(.footnote).foregroundStyle(.secondary).fixedSize(horizontal: false, vertical: true)
+            }
             if let errore {
                 Text(errore).font(.footnote).foregroundStyle(.orange)
             }

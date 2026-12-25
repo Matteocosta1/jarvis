@@ -108,6 +108,7 @@ struct VistaSatelliteOrologio: View {
     @StateObject private var bussola = Bussola()
     @State private var luoghi: [LuogoSat] = []
     @State private var caricato = false
+    @State private var errore = false            // 25 dic (debug): senza rete diceva «Nessun luogo salvato, Sir.»
     @State private var avviso: String?
     @State private var parte: String?            // la chiave del luogo per cui sta partendo la guida
     @State private var guida = false
@@ -116,8 +117,8 @@ struct VistaSatelliteOrologio: View {
     var body: some View {
         SchermoPolso(titolo: "SATELLITE", pronto: caricato) {
             if luoghi.isEmpty {
-                Text("Nessun luogo salvato, Sir.").font(.system(size: 11)).foregroundStyle(ColoriSat.testo)
-                    .multilineTextAlignment(.center)
+                Text(errore ? "Non raggiungo la memoria, Sir." : "Nessun luogo salvato, Sir.").font(.system(size: 11))
+                    .foregroundStyle(errore ? Color.orange : ColoriSat.testo).multilineTextAlignment(.center)
             }
             ForEach(luoghi.prefix(4)) { l in
                 TastoSat(testo: l.nome, destra: distanza(l), acceso: parte == l.chiave) {
@@ -135,7 +136,7 @@ struct VistaSatelliteOrologio: View {
         }
         .navigationDestination(isPresented: $guida) { VistaGuidaOrologio() }
         .task {
-            if let o = await VistaVitalsOrologio.chiama(["ricordi": true]) { luoghi = LuogoSat.daRicordi(o) }
+            if let o = await VistaVitalsOrologio.chiama(["ricordi": true]) { luoghi = LuogoSat.daRicordi(o); errore = false } else { errore = luoghi.isEmpty }
             caricato = true
             if !luoghi.isEmpty, !Task.isCancelled { bussola.accendi() }   // pagina già chiusa mentre arrivavano i luoghi: GPS spento
             // a voce: «guidami allo studio» parte da solo (gli altri comandi di SATELLITE vivono sull'iPhone: qui la lista).
@@ -145,7 +146,7 @@ struct VistaSatelliteOrologio: View {
                 try? await Task.sleep(for: .seconds(1.3))          // come il mockup: prima la schermata, poi la guida
                 guard !Task.isCancelled else { return }
                 if let l = LuogoSat.trova(nome, in: luoghi) { await avvia(l) }
-                else { avviso = "Non trovo «\(nome)» tra i suoi luoghi, Sir." }
+                else if !errore { avviso = "Non trovo «\(nome)» tra i suoi luoghi, Sir." }
             }
         }
         .onDisappear { bussola.spegni() }

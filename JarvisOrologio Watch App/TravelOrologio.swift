@@ -123,7 +123,7 @@ struct VistaTravelOrologio: View {
         case .mezzi:
             let esci = Date(timeIntervalSince1970: (d["esci"] as? Double) ?? 0)
             let avviso = (d["avviso"] as? Double) ?? 0
-            nota("ESCI ALLE", colore: ColoriTravel.tenue)
+            nota("ESCA ALLE", colore: ColoriTravel.tenue)
             grande(DatiTravel.ora(esci))
             TimelineView(.periodic(from: .now, by: 1)) { tl in
                 let sec = Int(esci.timeIntervalSince(tl.date))
@@ -248,8 +248,10 @@ struct VistaTravelOrologio: View {
         if let o = await VistaVitalsOrologio.chiama(["ricordi": true]) {
             let luoghi = LuogoSat.daRicordi(o)
             meta = detto.isEmpty ? luoghi.first : (LuogoSat.trova(detto, in: luoghi) ?? luoghi.first)
+            errore = meta != nil ? nil : detto.isEmpty ? "Nessun luogo salvato, Sir." : "Non trovo «\(detto)» tra i suoi luoghi, Sir."
+        } else if meta == nil {
+            errore = "Non raggiungo la memoria, Sir."            // 25 dic (debug): senza rete diceva «Nessun luogo salvato, Sir.»
         }
-        if meta == nil { errore = detto.isEmpty ? "Nessun luogo salvato, Sir." : "Non trovo «\(detto)» tra i suoi luoghi, Sir." }
         // come le altre schede del polso: 0,45 s di caricamento con i suoni, poi la pagina
         let resta = AperturaPolso.caricamento - Date().timeIntervalSince(apertaDa)
         if resta > 0 { try? await Task.sleep(for: .seconds(resta)) }

@@ -241,16 +241,21 @@ nonisolated enum ComandoChiamata {
         return "\(c.hour ?? 0):" + String(format: "%02d", c.minute ?? 0)
     }
 
+    /// «alle 8:00», «all'1:10»; «delle 8:00», «dell'1:10» (25 dic, debug: di notte diceva «La chiamo alle 1:10, Sir.»).
+    static func conPrep(_ prep: String, _ ora: String) -> String {
+        ora == "1" || ora.hasPrefix("1:") ? "\(prep.dropLast())'\(ora)" : "\(prep) \(ora)"
+    }
+
     /// «La chiamo alle 16:55, Sir.» (tra N minuti), «La chiamo domani alle 8:00, Sir.», «La chiamo lunedì alle 9:30, Sir.»
     static func frasePresa(_ q: Date, traMinuti: Bool, adesso: Date = Date(), fuso: TimeZone = .current) -> String {
         let ora = oraDetta(q, fuso: fuso)
-        if traMinuti { return "La chiamo alle \(ora), Sir." }
+        if traMinuti { return "La chiamo \(conPrep("alle", ora)), Sir." }
         var cal = Calendar(identifier: .gregorian)
         cal.timeZone = fuso
         let giorni = cal.dateComponents([.day], from: cal.startOfDay(for: adesso), to: cal.startOfDay(for: q)).day ?? 0
         let nomi = ["domenica", "lunedì", "martedì", "mercoledì", "giovedì", "venerdì", "sabato"]
         let giorno = giorni == 0 ? "oggi" : giorni == 1 ? "domani" : nomi[(cal.component(.weekday, from: q) + 6) % 7]
-        return "La chiamo \(giorno) alle \(ora), Sir."
+        return "La chiamo \(giorno) \(conPrep("alle", ora)), Sir."
     }
 
     /// Le chiamate in programma: «La chiamo domani alle 8:00, Sir, per la riunione.», «Ne ho due in programma, Sir: oggi alle 16:55 e
@@ -272,11 +277,12 @@ nonisolated enum ComandoChiamata {
     /// Annullate (le ore), quelle che restano, cosa aveva chiesto.
     static func fraseAnnulla(ora: Int?, minuti: Int?, annullate: [Date], restano: [Date], fuso: TimeZone = .current) -> String {
         let ore = annullate.map { oraDetta($0, fuso: fuso) }
-        if ore.count == 1 { return "Chiamata delle \(ore[0]) annullata, Sir." }
-        if ore.count > 1 { return "Chiamate delle \(ore.dropLast().joined(separator: ", delle ")) e delle \(ore.last ?? "") annullate, Sir." }
-        if let ora { return "Non ho una chiamata alle \(ora)\(minuti.map { ":" + String(format: "%02d", $0) } ?? ""), Sir." }
+        if ore.count == 1 { return "Chiamata \(conPrep("delle", ore[0])) annullata, Sir." }
+        let tutte = ore.map { conPrep("delle", $0) }
+        if ore.count > 1 { return "Chiamate \(tutte.dropLast().joined(separator: ", ")) e \(tutte.last ?? "") annullate, Sir." }
+        if let ora { return "Non ho una chiamata \(conPrep("alle", "\(ora)" + (minuti.map { ":" + String(format: "%02d", $0) } ?? ""))), Sir." }
         if restano.isEmpty { return "Non ho chiamate in programma, Sir." }
-        let elenco = restano.map { "alle " + oraDetta($0, fuso: fuso) }
+        let elenco = restano.map { conPrep("alle", oraDetta($0, fuso: fuso)) }
         let quante = [2: "due", 3: "tre", 4: "quattro", 5: "cinque"][restano.count] ?? String(restano.count)
         return "Ne ho \(quante) in programma, Sir: \(elenco.dropLast().joined(separator: ", ")) e \(elenco.last ?? ""). Mi dica l'ora di quella da annullare."
     }

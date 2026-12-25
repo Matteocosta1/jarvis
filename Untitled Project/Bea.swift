@@ -29,6 +29,7 @@ struct VistaBea: View {
     @State private var pensiero: String?          // «Ti penso»: il messaggio pronto, da ritoccare e mandare
     @State private var scrivePensiero = false
     @State private var errorePensiero: String?    // 5 nov: «Ti penso» non riuscito, detto a schermo (prima non succedeva niente)
+    @State private var nonSalvata: String?        // 25 dic (debug): la scheda non ha risposto, la scritta resta nel campo
     @State private var pensieroTab: String?       // 14.0 (33): il «Ti penso» scritto dalla scheda nella 3V
     @State private var chiama112 = false
     @State private var chiama112AVoce = false     // «Jarvis, emergenza»: la stessa domanda, aperta a voce (il «sì» resta col dito)
@@ -198,7 +199,7 @@ struct VistaBea: View {
     private var testoSchermo: String {
         var scheda: [String?] = []
         if let d = dati {
-            let date: [String] = d.date.prefix(4).map { r in r.traGiorni == 0 ? "\(r.testo) oggi" : "\(r.testo) tra \(r.traGiorni) giorni" }
+            let date: [String] = d.date.prefix(4).map { r in r.traGiorni == 0 ? "\(r.testo) oggi" : "\(r.testo) tra \(Battute.quanti(r.traGiorni, "giorno", "giorni"))" }
             func voci(_ titolo: String, _ v: [DatiBea.Voce]) -> String? { v.isEmpty ? nil : "\(titolo): " + v.prefix(8).map(\.testo).joined(separator: ", ") }
             scheda = [date.isEmpty ? nil : "prossime date: " + date.joined(separator: "; "), voci("promesse", d.promesse), voci("le piace", d.gusti),
                       voci("non le piace", d.nonPiace), voci("idee", d.idee), voci("regali", d.regali), voci("da non dimenticare", d.note)]
@@ -261,7 +262,11 @@ struct VistaBea: View {
         let t = testo.trimmingCharacters(in: .whitespacesAndNewlines)
         guard !t.isEmpty else { return .no("niente da segnare") }
         Suoni.tocco()
-        _ = await VistaVitals.chiama(["bea_aggiungi": ["tipo": tipo.rawValue, "testo": t] as [String: Any]])
+        let o = await VistaVitals.chiama(["bea_aggiungi": ["tipo": tipo.rawValue, "testo": t] as [String: Any]])
+        // 25 dic (debug): senza rete diceva lo stesso «Annotato»
+        guard o?["ok"] != nil else {
+            return .no("non segnato: la scheda di Bea non risponde", battuta: { "Non raggiungo la scheda, Sir: non l'ho segnato. Riprovi fra poco." })
+        }
         await carica()
         return .fatto("segnato (\(tipo.nome)): \(t)", battuta: { Battute.beaSegnato(tipo.rawValue, t) })
     }
@@ -552,7 +557,7 @@ struct VistaBea: View {
                         if l.fatta { Image(systemName: "checkmark").foregroundStyle(.green) }
                     }
                 }
-                Text("\(d.lavoro.clienti) clienti · incassato questo mese \(d.lavoro.incassato.formatted(.currency(code: "EUR")))")
+                Text("\(d.lavoro.clienti) \(d.lavoro.clienti == 1 ? "cliente" : "clienti") · incassato questo mese \(d.lavoro.incassato.formatted(.currency(code: "EUR")))")
                     .font(.system(size: 10, design: .monospaced)).foregroundStyle(Color.tenue)
             }
         } header: { intestazione("figure.pilates", "IL SUO LAVORO OGGI") }
@@ -584,6 +589,7 @@ struct VistaBea: View {
                 Label("Aggiungi", systemImage: "plus.circle.fill").foregroundStyle(tinta)
             }
             .disabled(nuovo.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty)
+            if let e = nonSalvata { AvvisoJarvis(testo: e, errore: true) }
         } header: { intestazione("plus", "AGGIUNGI · O LO DICA A JARVIS") }
         .listRowBackground(tinta.opacity(0.05))
     }
@@ -708,7 +714,14 @@ struct VistaBea: View {
             if tipoNuovo == .data { voce["annuale"] = annualeNuovo }
         }
         Suoni.tocco()
-        _ = await VistaVitals.chiama(["bea_aggiungi": voce])
+        let o = await VistaVitals.chiama(["bea_aggiungi": voce])
+        // 25 dic (debug): senza rete quello che aveva scritto spariva in silenzio; ora resta nel campo e lo si dice
+        guard o?["ok"] != nil else {
+            Suoni.errore()
+            withAnimation(.easeOut(duration: 0.2)) { nonSalvata = "Non raggiungo la scheda, Sir: la scritta resta qui, riprovi fra poco." }
+            return
+        }
+        nonSalvata = nil
         nuovo = ""
         scrivendo = false
         await carica()

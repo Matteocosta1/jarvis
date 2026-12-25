@@ -347,7 +347,7 @@ struct VistaSonnoOrologio: View {
 struct VistaBriefingOrologio: View {
     @State private var salute: SaluteOggi?
     @State private var meteo: String?
-    @State private var spesa = 0
+    @State private var spesa: Int?                 // nil: non ancora letta (25 dic, debug: senza rete diceva «0 da comprare»)
     @State private var promesse: [String] = []
     @State private var posta: String?
     @State private var caricato = false
@@ -367,7 +367,7 @@ struct VistaBriefingOrologio: View {
             }
             HStack(spacing: 6) {
                 ValoreOrologio(titolo: "POSTA", valore: posta ?? "—", sotto: "non lette")
-                ValoreOrologio(titolo: "SPESA", valore: "\(spesa)", sotto: "da comprare")
+                ValoreOrologio(titolo: "SPESA", valore: spesa.map { "\($0)" } ?? "—", sotto: "da comprare")
             }
             if let s = salute {
                 HStack(spacing: 6) {
@@ -712,7 +712,11 @@ struct VistaShazamOrologio: View {
             if let r = await PonteOrologio.condiviso.musica("brano:" + j) { suona = r.suona; avviso = r.errore; fonte = r.fonte ?? "APPLE MUSIC" }
             else { avviso = "L'IPHONE NON RISPONDE" }
         case .nessuno: stato = .niente("Non la riconosco, Sir. Avvicini il polso alla musica.")
-        case .errore(let e): stato = .niente("Shazam non risponde: \(e)")
+        case .errore(let e):
+            // 25 dic (debug): come l'iPhone dalla 15.0 (20), la frase nostra: il testo di iOS, in inglese e col codice, non va a schermo
+            stato = .niente(e.contains("permesso") ? "Shazam non sente, Sir: manca il permesso del microfono."
+                            : e.hasPrefix("Shazam non ha risposto in tempo") ? "Shazam non ha risposto in tempo, Sir: riprovi tra un momento."
+                            : "Shazam non risponde, Sir: riprovi tra un momento.")
         }
     }
 
@@ -820,7 +824,7 @@ struct VistaGitHubOrologio: View {
                             Text(r["da"] as? String ?? "").font(.system(size: 8, design: .monospaced)).foregroundStyle(.secondary)
                         }
                         if let m = ultimo?["messaggio"] as? String, !m.isEmpty { Text(m).font(.system(size: 10)).foregroundStyle(.secondary).lineLimit(2) }
-                        if let n = (r["issue_aperte"] as? NSNumber)?.intValue, n > 0 { Text("\(n) issue aperte").font(.system(size: 9, design: .monospaced)).foregroundStyle(.orange) }
+                        if let n = (r["issue_aperte"] as? NSNumber)?.intValue, n > 0 { Text("\(n) issue \(n == 1 ? "aperta" : "aperte")").font(.system(size: 9, design: .monospaced)).foregroundStyle(.orange) }
                     }
                     .padding(6).background(Color.white.opacity(0.05)).clipShape(RoundedRectangle(cornerRadius: 8))
                 }
@@ -920,7 +924,7 @@ struct VistaArchivioOrologio: View {
                     VStack(alignment: .leading, spacing: 1) {
                         Text("FILE").font(.system(size: 8, weight: .semibold, design: .monospaced)).foregroundStyle(ciano)
                         Text("\(file.count)").font(.system(size: 16, weight: .semibold, design: .rounded))
-                        Text("\(cartelle.count) cartelle").font(.system(size: 9, design: .monospaced)).foregroundStyle(.secondary)
+                        Text("\(cartelle.count) \(cartelle.count == 1 ? "cartella" : "cartelle")").font(.system(size: 9, design: .monospaced)).foregroundStyle(.secondary)
                     }
                 }
                 TastoJarvisOrologio(testo: "Cosa c'è?", frase: "Cosa c'è nel mio archivio? Le cartelle e le cose più recenti, in due frasi.")

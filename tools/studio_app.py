@@ -31,6 +31,11 @@ s = toppa(s, 'mic.addEventListener("click", () => { suona("aTick"); ascolta(SD_E
 s = toppa(s, 'if (/\\.stl$/i.test(nome)) { dati = zipUno(', 'if (!window.JARVIS_APP && /\\.stl$/i.test(nome)) { dati = zipUno(')
 s = toppa(s, 'window.STUDIO_ATTIVO = { vivo, voce: (t) => ascolta(t.replace(/^./, (c) => c.toLowerCase())),',
           'window.STUDIO_ATTIVO = { vivo, voce: (t) => ascolta(t.replace(/^./, (c) => c.toLowerCase())), foto: (im, nome) => { A.querySelector(".sd-cam")?.remove(); leggiFoto(im, nome || "foto", "oggetto"); },')
+# 25 dic (debug): col credito delle API finito CREA diceva «lo descriva in un altro modo e riprovi»
+s = toppa(s, 'fonte = e?.code === "not_granted" ? "negato" : "errore"; }',
+          'fonte = e?.code === "not_granted" ? "negato" : /credit balance/i.test(e?.message || "") ? "credito" : "errore"; }')
+s = toppa(s, 'riprovi." : fonte === "assente" ? `Qui senza il cervello',
+          'riprovi." : fonte === "credito" ? "Il credito Anthropic è finito, Sir: lo ricarichi dalla Console e glielo progetto." : fonte === "assente" ? `Qui senza il cervello')
 s = toppe_social(s, toppa)
 s = toppe_lidar(s, toppa)
 # il mockup pubblicato ha già il suo scheletro (doctype, viewport): si blocca solo lo zoom col pizzico

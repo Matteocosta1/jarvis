@@ -303,8 +303,8 @@ final class Insieme {
             for v in arr.reversed() { filo.persona(v.nome); filo.metti(Insieme.cosaMessaggio(v)) }
             let nomi = arr.map { Filo.detto($0.nome) }
             // 14 nov: il dato utile va nella tab da solo, mentre lo dice
-            filo.mostra("messaggi", titolo: "Messaggi", riga: "\(arr.count) nuovi · " + nomi.joined(separator: ", "), sezione: "Messaggi")
-            return "\(Battute.numero(arr.count).capitalizzata) nuovi, Sir: \(Insieme.elenco(nomi))."
+            filo.mostra("messaggi", titolo: "Messaggi", riga: Battute.quanti(arr.count, "nuovo", "nuovi") + " · " + nomi.joined(separator: ", "), sezione: "Messaggi")
+            return "\(Battute.numero(arr.count).capitalizzata) \(arr.count == 1 ? "nuovo" : "nuovi"), Sir: \(Insieme.elenco(nomi))."      // 25 dic: «Uno nuovi»
         case .leggi(let di, let q):
             var r: CosaFilo?
             if let di {
@@ -385,8 +385,8 @@ final class Insieme {
         if Insieme.cerca(#"^(?:(?:nuovi |ultimi )?messaggi(?: nuovi| arrivati| di oggi)?|chi mi ha scritto)$"#, t) != nil {
             let arr = Insieme.arrivatiOggi()
             for v in arr.reversed() { filo.persona(v.nome); filo.metti(Insieme.cosaMessaggio(v)) }
-            filo.mostra("messaggi", titolo: "Messaggi", riga: arr.isEmpty ? "niente di nuovo oggi" : "\(arr.count) nuovi · " + arr.map { Filo.detto($0.nome) }.joined(separator: ", "), sezione: "Messaggi")
-            return arr.isEmpty ? "Niente di nuovo, Sir." : "\(Battute.numero(arr.count).capitalizzata) nuovi, Sir."
+            filo.mostra("messaggi", titolo: "Messaggi", riga: arr.isEmpty ? "niente di nuovo oggi" : Battute.quanti(arr.count, "nuovo", "nuovi") + " · " + arr.map { Filo.detto($0.nome) }.joined(separator: ", "), sezione: "Messaggi")
+            return arr.isEmpty ? "Niente di nuovo, Sir." : "\(Battute.numero(arr.count).capitalizzata) \(arr.count == 1 ? "nuovo" : "nuovi"), Sir."
         }
         // 13.1: il meteo e l'agenda li mostra l'app (come il mockup), senza aspettare il cervello
         if Insieme.cerca(Insieme.schemaMeteo, t) != nil {

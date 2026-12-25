@@ -712,6 +712,12 @@ nonisolated struct PostaPriorita: Equatable, Sendable {
         altreNota = (altre["nota"] as? String ?? "").trimmingCharacters(in: .whitespacesAndNewlines)
     }
 
+    /// 25 dic (debug): il motivo che manda il cervello, da leggere: «il modello rapido non risponde (400)» (col credito finito) si vedeva
+    /// così com'era, col codice.
+    static func motivo(_ e: String) -> String {
+        e.contains("modello rapido non risponde") ? "Non riesco a scegliere le mail importanti adesso, Sir: riprovi fra poco." : e
+    }
+
     /// La risposta proposta senza le virgolette «», per mostrarla e modificarla.
     static func senzaVirgolette(_ t: String) -> String {
         t.trimmingCharacters(in: CharacterSet(charactersIn: "«»\"“” \n"))

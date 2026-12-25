@@ -82,7 +82,7 @@ struct VistaShazam: View {
         }
         .task { await lettore.segui() }
         // 8 nov (scelta del signore): «CANCELLARE TUTTO?» olografico come lo Scanner del mockup (prima la domanda di iOS)
-        .domandaCancella($chiediCancella, sotto: "\(storico.count) canzoni riconosciute",
+        .domandaCancella($chiediCancella, sotto: Battute.quanti(storico.count, "canzone riconosciuta", "canzoni riconosciute"),
                          nota: "Si cancella solo la cronologia di Shazam sull'iPhone. Per una sola: ELIMINA sulla sua riga.") {
             Suoni.pronto()
             withAnimation(.timingCurve(0.32, 0.72, 0, 1, duration: 0.28)) { storico = [] }

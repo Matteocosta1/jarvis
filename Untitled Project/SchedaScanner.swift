@@ -136,7 +136,7 @@ struct VistaScanner: View {
             return "Spuntato nella Spesa: «\(v.testo)»"
         }
         // 8 nov (controllo): «CANCELLARE TUTTO?» olografico come il mockup v277 (prima la domanda di iOS)
-        .domandaCancella($chiediCancella, sotto: "\(storico.count) prodotti scansionati",
+        .domandaCancella($chiediCancella, sotto: Battute.quanti(storico.count, "prodotto scansionato", "prodotti scansionati"),
                          nota: "Si cancella solo la cronologia di Scanner sull'iPhone. Per uno solo: ELIMINA sulla sua riga.") {
             Suoni.pronto()
             withAnimation(.timingCurve(0.32, 0.72, 0, 1, duration: 0.28)) { storico = [] }

@@ -2425,16 +2425,16 @@ struct ContentView: View {
         switch voce {
         case "archivio":
             let file = r["file"] as? [[String: Any]] ?? [], cartelle = r["cartelle"] as? [[String: Any]] ?? []
-            return "\(file.count) file · \(cartelle.count) cartelle"
+            return "\(file.count) file · \(Battute.quanti(cartelle.count, "cartella", "cartelle"))"
         case "supabase":
             let log = r["log"] as? [String: Any]
             let errori = ((log?["richieste"] as? [[String: Any]])?.count ?? 0) + ((log?["console"] as? [[String: Any]])?.count ?? 0)
             let mb = (r["database_mb"] as? NSNumber)?.doubleValue ?? 0
-            return "\(errori == 0 ? "nessun errore" : "\(errori) errori") · \(Int(mb)) MB"
+            return "\(errori == 0 ? "nessun errore" : Battute.quanti(errori, "errore", "errori")) · \(Int(mb)) MB"
         case "github":
             let repo = r["repository"] as? [[String: Any]] ?? []
             let issue = repo.reduce(0) { $0 + (($1["issue_aperte"] as? NSNumber)?.intValue ?? 0) }
-            return "\(repo.count) repository · \(issue) issue aperte"
+            return "\(repo.count) repository · \(Battute.quanti(issue, "issue aperta", "issue aperte"))"
         case "costi":
             let oggi = (r["dollari_oggi"] as? NSNumber)?.doubleValue ?? 0, mese = (r["dollari_mese"] as? NSNumber)?.doubleValue ?? 0
             return String(format: "oggi %.2f · mese %.2f $", oggi, mese).replacingOccurrences(of: ".", with: ",")

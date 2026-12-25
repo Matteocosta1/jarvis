@@ -228,7 +228,7 @@ struct VistaBriefing: View {
     @State private var calendarioNegato = false
     @State private var salute: SaluteOggi?
     @State private var posta: (totale: Int, nonLette: Int)?
-    @State private var spesa = 0
+    @State private var spesa: Int?                 // nil: non ancora letta (25 dic, debug: senza rete diceva «0 cose da comprare»)
     @State private var promesse: [(String, String)] = []
     @State private var caricato = false
     @State private var sole: (alba: Double?, tramonto: Double?) = (nil, nil)     // 11.0 (4): per l'ologramma della giornata
@@ -278,7 +278,7 @@ struct VistaBriefing: View {
                     Valore(titolo: "POSTA", valore: posta.map { "\($0.nonLette)" } ?? "—", sotto: posta.map { "non lette su \($0.totale) in 24 h" } ?? "controllo…", tinta: tinta)
                 }
                 Button { apri(.spesa) } label: {
-                    Valore(titolo: "SPESA", valore: "\(spesa)", sotto: spesa == 1 ? "cosa da comprare" : "cose da comprare", tinta: tinta)
+                    Valore(titolo: "SPESA", valore: spesa.map { "\($0)" } ?? "—", sotto: spesa == 1 ? "cosa da comprare" : "cose da comprare", tinta: tinta)
                 }
             }
             .buttonStyle(.plain)
@@ -340,7 +340,7 @@ struct VistaBriefing: View {
             pezzi.append("agenda: " + righe.joined(separator: "; "))
         }
         if let p = posta { pezzi.append("posta: \(p.nonLette) non lette su \(p.totale) nelle ultime 24 ore") }
-        pezzi.append("spesa: \(spesa) cose da comprare")
+        if let spesa { pezzi.append("spesa: \(spesa) cose da comprare") }
         if !promesse.isEmpty { pezzi.append("promesse in sospeso: " + promesse.map { "\($0.0) (\($0.1))" }.joined(separator: "; ")) }
         if let s = salute {
             let dati: [String] = [s.sonno.map { "sonno \($0)" }, s.battito.map { "battito a riposo \($0) bpm" }, s.passi.map { "passi oggi \($0)" }].compactMap { $0 }
@@ -902,6 +902,7 @@ struct VistaSpesa: View {
     @State private var nelCarrello: [Voce] = []          // spuntate in questa visita: si possono rimettere
     @State private var abituali: [Voce] = []             // comprate di recente: un tocco e tornano in lista
     @State private var nuovo = ""
+    @State private var nonSalvata: String?               // 25 dic (debug): la lista non ha risposto, la scritta resta nel campo
     @State private var caricata = false
     @State private var errore = false
     @FocusState private var scrivendo: Bool
@@ -938,6 +939,7 @@ struct VistaSpesa: View {
                         }
                     }
                     .listRowBackground(tinta.opacity(0.08))
+                    if let e = nonSalvata { AvvisoJarvis(testo: e, errore: true).listRowBackground(Color.clear) }
                 }
 
                 if caricata && daComprare.isEmpty && nelCarrello.isEmpty {
@@ -1171,8 +1173,17 @@ struct VistaSpesa: View {
         }
         let totale = daComprare.count
         if !nuove.isEmpty {
+            nonSalvata = nil
             Task {
-                for n in nuove { _ = await VistaVitals.chiama(["ricordo_aggiungi": n, "tipo": "spesa"]) }
+                var perse: [String] = []
+                for n in nuove {
+                    let o = await VistaVitals.chiama(["ricordo_aggiungi": n, "tipo": "spesa"])
+                    if o?["ok"] == nil { perse.append(n) }
+                }
+                if !perse.isEmpty {
+                    withAnimation(.spring(duration: 0.35)) { daComprare.removeAll { v in v.id < 0 && perse.contains(v.testo) } }
+                    nonSegnata(perse.joined(separator: ", "))
+                }
                 await carica()
             }
         }
@@ -1373,9 +1384,21 @@ struct VistaSpesa: View {
         let t = testo.trimmingCharacters(in: .whitespacesAndNewlines)
         guard !t.isEmpty else { return }
         nuovo = ""
+        nonSalvata = nil
         Suoni.tocco()
-        _ = await VistaVitals.chiama(["ricordo_aggiungi": t, "tipo": "spesa"])
+        let o = await VistaVitals.chiama(["ricordo_aggiungi": t, "tipo": "spesa"])
+        guard o?["ok"] != nil else { nonSegnata(t); return }
         await carica()
+    }
+
+    /// 25 dic (debug): la lista non ha risposto (senza rete): quello che ha scritto o detto torna nel campo e lo si dice (prima spariva
+    /// in silenzio).
+    private func nonSegnata(_ testo: String) {
+        if nuovo.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty { nuovo = testo }
+        Suoni.errore()
+        withAnimation(.easeOut(duration: 0.2)) { nonSalvata = "Non raggiungo la lista, Sir: la scritta resta qui, riprovi fra poco." }
+        let m = MiniSezioni.condivise
+        if m.esitoSpesa != nil { m.esitoSpesa = "Non raggiungo la lista, Sir: riprovi fra poco." }     // la scheda nella 3V diceva «Aggiunte: …»
     }
 
     private func spunta(_ v: Voce) async {

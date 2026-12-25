@@ -294,7 +294,7 @@ struct RisultatoModo: Identifiable {
                                      ("Uscite", a.testoUscite), ("Palco, console, bar", a.testoPosati)],
                              modello: .evento(st, a),
                              domanda: "Ho allestito la sala con il LiDAR: \(LidarFormato.m2(st.area)) di pavimento; palco, console e bar: \(a.testoPosati); \(a.stand.count) stand da 3 × 3 m, passaggi da 1,2 m, uscite \(a.testoUscite). Restano circa \(Int(a.areaLibera.rounded())) m² liberi. Quante persone ci stanno con questo allestimento?",
-                             annuncio: "\(a.stand.count) stand da tre per tre, passaggi da un metro e venti, \(a.uscite.count) uscite. Palco, console e bar: \(a.testoPosati), Sir.",
+                             annuncio: "\(a.stand.count) stand da tre per tre, passaggi da un metro e venti, \(Battute.quanti(a.uscite.count, "uscita", "uscite")). Palco, console e bar: \(a.testoPosati), Sir.",
                              capienza: "Con l'allestimento restano circa \(Int(a.areaLibera.rounded())) metri quadri liberi: circa \(posti) persone, Sir, a 1,2 per metro quadro. Quella vera la fissano uscite e commissione.")
     }
 }

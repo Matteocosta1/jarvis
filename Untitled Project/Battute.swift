@@ -283,6 +283,11 @@ enum Battute {
         }
         if diFretta { return una("spesa.presa.lampo", ["Preso.", "Nel carrello.", "Spuntato."]) }
         let cosa = elenco(cose)
+        // 25 dic (debug): con una cosa sola ancora da prendere si sentiva «Restano 1 cose», «Ne mancano 1»
+        if resta == 1 {
+            return una("spesa.presa.una", ["\(maiuscola(cosa)) nel carrello. Ne manca una.", "Preso \(cosa). Ancora una.",
+                                           "Spuntato \(cosa), Sir. Resta una cosa."])
+        }
         return una("spesa.presa", ["\(maiuscola(cosa)) nel carrello. Ne mancano \(resta).", "Preso \(cosa). Ancora \(resta).",
                                    "Spuntato \(cosa), Sir. Restano \(resta) cose."])
     }
@@ -347,7 +352,7 @@ enum Battute {
 
     static func musicaCerca(_ testo: String, trovati: Int) -> String {
         if trovati == 0 { return una("mus.cerca.zero", ["Niente per «\(testo)», Sir.", "Apple Music non conosce «\(testo)»."]) }
-        return una("mus.cerca", ["Ecco cosa trovo per «\(testo)».", "\(trovati) risultati per «\(testo)», Sir.", "Cercato: \(testo)."])
+        return una("mus.cerca", ["Ecco cosa trovo per «\(testo)».", "\(trovati == 1 ? "Un risultato" : "\(trovati) risultati") per «\(testo)», Sir.", "Cercato: \(testo)."])
     }
 
     // MARK: Sistemi (GitHub, Supabase, Costi, Archivio)
@@ -482,6 +487,9 @@ enum Battute {
 // MARK: - 12.0 (16) · Il dialogo: i messaggi preparati, i widget FILO, il congedo, la fretta delle frasi secche
 
 extension Battute {
+    /// «1 brano», «3 brani»: il numero con la sua parola (25 dic, debug: si leggeva «1 brani», «1 issue aperte»).
+    nonisolated static func quanti(_ n: Int, _ uno: String, _ tanti: String) -> String { "\(n) \(n == 1 ? uno : tanti)" }
+
     /// I numeri detti: 3 → «tre», 25 → «venticinque».
     static func numero(_ n: Int) -> String {
         let u = ["zero", "uno", "due", "tre", "quattro", "cinque", "sei", "sette", "otto", "nove", "dieci", "undici", "dodici", "tredici",

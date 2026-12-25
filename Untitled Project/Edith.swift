@@ -325,7 +325,7 @@ struct VistaEdith: View {
             Text(e.s("dominio")).font(.system(size: 13, design: .monospaced)).foregroundStyle(.white)
             if let c = e.voce("certificato") {
                 let giorni = c.n("giorni_rimasti")
-                Text("Certificato: scade fra \(giorni) giorni (\(c.s("emesso_da")))").font(.system(size: 12)).foregroundStyle(giorni < 15 ? .orange : Color.tenue)
+                Text("Certificato: scade fra \(giorni) \(giorni == 1 ? "giorno" : "giorni") (\(c.s("emesso_da")))").font(.system(size: 12)).foregroundStyle(giorni < 15 ? .orange : Color.tenue)
             }
             let simili = e.stringhe("simili_registrati")
             if simili.isEmpty { Text("Nessun dominio simile registrato.").font(.system(size: 12)).foregroundStyle(.green) }

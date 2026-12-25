@@ -46,6 +46,8 @@ function umano(e: unknown, chi = "il modello", altrimenti = "qualcosa non è and
   if (e instanceof Detto) return e.message;
   const nome = e instanceof Error ? e.name : "";
   const m = String(e instanceof Error ? e.message : (e as { message?: unknown } | null)?.message ?? e ?? "");
+  // 25 dic (debug): col credito delle API finito il modello risponde 400 e si leggeva «il modello non ha accettato la richiesta»
+  if (/credit balance|purchase credits/i.test(m)) return "il credito Anthropic è finito";
   const st = Number(/il modello non risponde \((\d{3})\)/.exec(m)?.[1] ?? 0);
   if (st) return st === 429 ? "il modello ha troppe richieste in questo momento" : st === 401 || st === 403 ? "la chiave del modello non va"
     : st >= 500 ? "il modello è occupato" : "il modello non ha accettato la richiesta";
@@ -299,7 +301,7 @@ Esempio: {"nome":"Spese","frase":"segnare le spese di casa con il totale del mes
     body: JSON.stringify({ model: MODELLO_RAPIDO, max_tokens: 500, thinking: { type: "disabled" }, stop_sequences: ["]"], system: sistema,
       messages: [{ role: "user", content: `Le app che ha già: ${gia}.\nLe sue frasi (${n}), dalla più recente:\n${frasi || "(nessuna)"}` }] }),
   });
-  if (!r.ok) throw new Error(`il modello non risponde (${r.status})`);
+  if (!r.ok) throw new Error(`il modello non risponde (${r.status}): ${(await r.text()).slice(0, 160)}`);
   const d = await r.json();
   const testo = ((d.content ?? []) as any[]).filter((b) => b.type === "text").map((b) => b.text).join("");
   const costo = costoDi(d.usage, MODELLO_RAPIDO);
@@ -1422,6 +1424,8 @@ async function serviObiettivi(azione: string, corpo: any): Promise<Response | nu
 // Le chiamate in programma partono col giro di ogni minuto (sveglia_jarvis_auto). Tutto gratis: niente modelli, Apple non fa pagare.
 const VOCI_CH = ["briefing", "bea", "obiettivi", "pioggia"];
 const oraCh = (d: Date) => { const p = partiRoma(d); return `${p.h}:${String(p.mi).padStart(2, "0")}`; };
+const alleCh = (ora: string) => ora.startsWith("1:") ? `all'${ora}` : `alle ${ora}`;          // 25 dic: l'una di notte, come l'app
+const sonoLeCh = (ora: string) => ora.startsWith("1:") ? `è l'${ora}` : `sono le ${ora}`;
 
 async function vociCh(): Promise<Record<string, boolean>> {
   const v: Record<string, boolean> = Object.fromEntries(VOCI_CH.map((k) => [k, true]));
@@ -1527,12 +1531,12 @@ async function chiamateInProgramma(adesso: Date) {
     const { data: presa } = await db.from("jarvis_chiamate").update({ stato: "partita" }).eq("id", c.id).eq("stato", "attesa").select("id");
     if (!presa?.length) continue;                  // un altro giro l'ha già presa
     const q = new Date(c.quando), per = c.motivo ? ` per ${c.motivo}` : "", ora = oraCh(q);
-    const notifica = { titolo: "JARVIS", testo: `Mi aveva chiesto di chiamarla alle ${ora}${per}, Sir.`, azione: "leggi" };
+    const notifica = { titolo: "JARVIS", testo: `Mi aveva chiesto di chiamarla ${alleCh(ora)}${per}, Sir.`, azione: "leggi" };
     if (adesso.getTime() - q.getTime() > 10 * 60_000) {
       const n = await notificaCh(notifica);
       await db.from("jarvis_chiamate").update({ stato: "notifica", esito: `in ritardo: notifica (${n})` }).eq("id", c.id);
     } else {
-      await chiamaCh("richiesta", `Sir, sono le ${ora}: mi aveva chiesto di chiamarla${per}.`, notifica, { riga: Number(c.id), ripiego: true });
+      await chiamaCh("richiesta", `Sir, ${sonoLeCh(ora)}: mi aveva chiesto di chiamarla${per}.`, notifica, { riga: Number(c.id), ripiego: true });
     }
     fatte++;
   }

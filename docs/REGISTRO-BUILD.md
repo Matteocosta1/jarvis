@@ -5268,3 +5268,26 @@ Il numero resta 16.0 (1): dal telefono non è arrivato niente di questa versione
      Nel clone la stessa riga la cambia l'altra chat.
    - I punti 2 e 3 sono anche in `CLAUDE.md` (stesso «ok»). Le regole e le skill stanno solo sul ramo di Xcode, mentre il repository parte da `main` (fermo al 21 nov): dal 25 dic, 10:09 (il signore: «aggiungi») anche `main` ha un `CLAUDE.md`
      di poche righe (1186d2d) che manda a `claude/build-23`. Provato con una copia nuova del repository. **Se il ramo di Xcode cambia, va cambiato anche lì.**
+
+## 25 dic 2026, 10:13 · 16.0 (1) · DEBUG DI TUTTA L'APP PRIMA DELL'ARCHIVE (il signore: «rifai l'ennesimo debug su tutta l'app, cerca errori, correzioni, conflitti, prepara la build… con massima competenza… e poi oggi installerò la build nuova»)
+Il numero resta 16.0 (1) (nessuna misura della 16.0 arrivata dal telefono). Riletto tutto quello che è cambiato dalla 15.0 (34), più i contratti fra app, orologio, server e database. **Corretto (testi e casi senza rete; niente grafica, suoni, ascolto, telefonata):**
+1. **Senza rete JARVIS diceva cose che non sapeva.** Obiettivi: «Nessun obiettivo acceso, Sir.» senza averli visti, e restava così anche a rete tornata finché non si richiudeva (ora riprova da solo ogni minuto; anche il Workshop, che in STATO diceva
+   «Niente in costruzione»). Chiamate in Impostazioni: «In programma: nessuna» → «—» finché non le ha lette. Briefing: «0 cose da comprare» → «—». Orologio (Satellite, Traccia, Travel): «Nessun luogo salvato» → «Non raggiungo la memoria, Sir.»;
+   Priorità: «Sto ancora leggendo la posta» → «Non raggiungo la posta, Sir.», come sull'iPhone.
+2. **Senza rete quello che scriveva si perdeva in silenzio:** Spesa (campo e voce) e Bea (AGGIUNGI). Ora la scritta torna nel campo e lo si dice col riquadro arancione di sempre; a voce Bea non dice più «Annotato» se non è salvato.
+3. **Obiettivo in PAUSA:** diceva «continuo a cercare»; ora «Niente di buono finora, Sir. È spento: non cerco.»
+4. **L'una di notte:** «La chiamo alle 1:10» → «La chiamo all'1:10», anche nell'annullo e nell'elenco delle chiamate.
+5. **Singolari** (a voce e a schermo): «Restano 1 cose», «Uno nuovi, Sir», «1 brani», «1 issue aperte», «1 errori», «1 app create», «fra circa 1 minuti»… Un aiuto solo per tutti: `Battute.quanti`.
+6. **Il Lei in Travel:** «ESCI ALLE», «ESCI FRA», «se esci adesso» → «ESCA…», «se esce adesso» (iPhone, isola, scheda della tab, orologio). Metà delle scritte era già col Lei.
+7. **Errori leggibili:** Shazam al polso mostrava il testo inglese di iOS; Priorità mostrava «il modello rapido non risponde (400)»; CREA dello Studio, col credito finito, diceva «lo descriva in un altro modo e riprovi»: ora
+   «Il credito Anthropic è finito, Sir: lo ricarichi dalla Console e glielo progetto.» (provato nella pagina vera dello Studio, tre casi: credito, altro errore, pezzo riuscito; la toppa è anche in `tools/studio_app.py`).
+- **Punto cieco trovato e chiuso:** `BrowserPrivato.swift`, `ReattoreHUD.swift` e `SchedeSistemi.swift` stanno fuori dalle cartelle e i controlli automatici non li guardavano. Rifatti tutti gli 11 controlli con dentro anche questi: niente di nuovo oltre ai singolari.
+- **Cercato e a posto:** contratti app ↔ server ↔ database ↔ orologio, tasti «occupato» che restano accesi (22 punti), pagine che restano in caricamento, date a cavallo dell'anno, permessi, impostazioni scritte e mai lette, avvisi interni mai mandati,
+  153 simboli di Apple (tutti presenti da iOS 17), immagini e suoni nel pacchetto, numeri troppo grandi per l'orologio (32 bit), frasi col tu, testi in inglese, nomi di versioni vecchie.
+- **Diverso dal mockup (che non è stato toccato):** «Esca alle 14:35» invece di «Esci alle 14:35»; la frase dell'obiettivo in PAUSA; i singolari.
+- **Server, pronto nel repository e NON pubblicato (serve il suo sì, 0 $): `jarvis-app`.** Col credito finito Obiettivi e Workshop dicono «il modello non ha accettato la richiesta»: diventa «il credito Anthropic è finito» (14 casi provati sulle funzioni vere);
+  e «è l'1:10», «chiamarla all'1:10» nelle chiamate. In linea resta la versione di prima (impronta 79893c2e660caa0f): il resto del file è identico.
+- **Il credito delle API è finito** (i registri di oggi: «credit balance is too low»). Torna il 30 dic verso le 14. Fino ad allora non rispondono chat e voce, Obiettivi (CREA, CERCA), Workshop (CREA, MODIFICA, IDEE), CREA dello Studio, «Ti penso», Priorità della posta, CERCA degli Occhi.
+- **Prove:** voce 358 (10 nuove: l'una di notte, l'obiettivo spento), dialogo, palco 151, frasi 111, gesti 289, nomi 346: tutte verdi. Costo API 0 $.
+- **Da provare sul telefono:** l'avvio, le icone in alto e la ruota, le tab, i comandi a voce dell'app, «Prova la chiamata», «chiamami tra un minuto», l'orologio.
+- **Controllo di GitHub:** in corso.

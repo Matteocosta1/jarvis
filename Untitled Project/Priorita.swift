@@ -44,7 +44,7 @@ struct PannelloPriorita: View {
         guard let o = await VistaVitals.chiama(["posta_priorita": true], attesa: 60) else {
             return (nil, Date().timeIntervalSince(inizio) >= 55 ? "Sto ancora leggendo la posta, Sir: riapra tra un minuto." : "Non raggiungo la posta, Sir.")
         }
-        if let e = o["errore"] as? String { return (nil, e) }
+        if let e = o["errore"] as? String { return (nil, PostaPriorita.motivo(e)) }
         guard let p = PostaPriorita(o) else { return (nil, "La posta non è arrivata come mi aspettavo, Sir.") }
         return (p, nil)
     }

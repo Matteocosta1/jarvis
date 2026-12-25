@@ -235,6 +235,12 @@ struct ProvaVoce {
             controlla("VOCE «\(frase)»", atteso ? "MODIFICA" : "DOMANDA", VoceObiettivi.cambia(frase) ? "MODIFICA" : "DOMANDA")
         }
         controlla("Obiettivi (sezione)", "Obiettivi", Regia.destinazione("obiettivi")?.nome ?? "nil")
+        // 25 dic (debug): spento non «continua a cercare»; con una voce buona, spento o acceso, la frase resta quella
+        let vuoto: [String: Any] = ["id": 4, "nome": "Vinili", "cerca": "vinili rari", "giri": 3]
+        controlla("ACCESO, niente di buono", "Niente di buono finora, Sir: continuo a cercare.", Obiettivo(vuoto.merging(["accesa": true]) { a, _ in a }).fraseJarvis)
+        controlla("SPENTO, niente di buono", "Niente di buono finora, Sir. È spento: non cerco.", Obiettivo(vuoto.merging(["accesa": false]) { a, _ in a }).fraseJarvis)
+        controlla("SPENTO, mai partito", "È spento, Sir: non cerco niente.", Obiettivo(["id": 5, "nome": "Vinili", "accesa": false]).fraseJarvis)
+        controlla("tutti spenti", "Nessun obiettivo acceso, Sir.", TestiObiettivi.fraseTutti([Obiettivo(["id": 5, "nome": "Vinili", "accesa": false])]))
 
         // 16.0 (35) · MARK XVI (21 dic, il signore: «aggiungiamo Jarvis che chiama al telefono»): le frasi del mockup e i casi vicini,
         // con l'ora ferma (21 dic 2026, 16:54:20 a Roma) e la frase che JARVIS dice; quello che non è suo va al cervello
@@ -264,7 +270,7 @@ struct ProvaVoce {
             ("chiamami alle 18:30", "La chiamo oggi alle 18:30, Sir."), ("chiamami alle 8 e mezza di sera", "La chiamo oggi alle 20:30, Sir."),
             ("chiamami stasera alle 9 per Bea", "La chiamo oggi alle 21:00, Sir. · per Bea"),
             ("chiamami domani alle 7 e un quarto", "La chiamo domani alle 7:15, Sir."), ("chiamami dopodomani alle 9", "La chiamo mercoledì alle 9:00, Sir."),
-            ("mi chiami alle otto meno un quarto?", "La chiamo domani alle 7:45, Sir."), ("chiamami all'una", "La chiamo domani alle 1:00, Sir."),
+            ("mi chiami alle otto meno un quarto?", "La chiamo domani alle 7:45, Sir."), ("chiamami all'una", "La chiamo domani all'1:00, Sir."),
             ("chiamami a mezzogiorno per il pranzo", "La chiamo domani alle 12:00, Sir. · per il pranzo"),
             ("chiamami alle 8 per favore", "La chiamo domani alle 8:00, Sir."),
             ("chiamami alle 17 per la consegna del lotto, grazie", "La chiamo oggi alle 17:00, Sir. · per la consegna del lotto"),
@@ -310,7 +316,8 @@ struct ProvaVoce {
                                              (12, 30, "chiamami all'una", "La chiamo oggi alle 13:00, Sir."), (14, 0, "chiamami alle 7 meno un quarto", "La chiamo oggi alle 18:45, Sir."),
                                              (14, 0, "chiamami alle 7", "La chiamo domani alle 7:00, Sir."), (14, 0, "chiamami alle 8", "La chiamo domani alle 8:00, Sir."),
                                              (14, 0, "mi puoi chiamare alle 5?", "La chiamo oggi alle 17:00, Sir."), (23, 0, "chiamami alle 3", "La chiamo domani alle 3:00, Sir."),
-                                             (14, 0, "chiamami a mezzanotte", "La chiamo domani alle 0:00, Sir."), (14, 0, "chiamami venerdì alle 3", "La chiamo venerdì alle 3:00, Sir.")] {
+                                             (14, 0, "chiamami a mezzanotte", "La chiamo domani alle 0:00, Sir."), (14, 0, "chiamami venerdì alle 3", "La chiamo venerdì alle 3:00, Sir."),
+                                             (0, 40, "chiamami tra mezz'ora", "La chiamo all'1:10, Sir."), (9, 40, "chiamami tra un'ora", "La chiamo alle 10:40, Sir.")] {
             let ora = calRoma.date(from: DateComponents(year: 2026, month: 12, day: 21, hour: ore, minute: minuti))!
             var avuto = "nil"
             if case .chiama(let q, _, let tra)? = ComandoChiamata.capisci(frase, adesso: ora, fuso: roma) {
@@ -340,6 +347,7 @@ struct ProvaVoce {
         }
         let ottoDomani = calRoma.date(from: DateComponents(year: 2026, month: 12, day: 22, hour: 8))!
         let ventiDomani = calRoma.date(from: DateComponents(year: 2026, month: 12, day: 22, hour: 20))!
+        let unaDomani = calRoma.date(from: DateComponents(year: 2026, month: 12, day: 22, hour: 1, minute: 10))!
         let annulli: [(String, String)] = [
             (ComandoChiamata.fraseAnnulla(ora: 8, minuti: nil, annullate: [ottoDomani], restano: [], fuso: roma), "Chiamata delle 8:00 annullata, Sir."),
             (ComandoChiamata.fraseAnnulla(ora: 8, minuti: nil, annullate: [], restano: [], fuso: roma), "Non ho una chiamata alle 8, Sir."),
@@ -347,6 +355,10 @@ struct ProvaVoce {
             (ComandoChiamata.fraseAnnulla(ora: nil, minuti: nil, annullate: [], restano: [], fuso: roma), "Non ho chiamate in programma, Sir."),
             (ComandoChiamata.fraseAnnulla(ora: nil, minuti: nil, annullate: [], restano: [ottoDomani, ventiDomani], fuso: roma),
              "Ne ho due in programma, Sir: alle 8:00 e alle 20:00. Mi dica l'ora di quella da annullare."),
+            // 25 dic (debug): l'una di notte
+            (ComandoChiamata.fraseAnnulla(ora: 1, minuti: nil, annullate: [unaDomani], restano: [], fuso: roma), "Chiamata dell'1:10 annullata, Sir."),
+            (ComandoChiamata.fraseAnnulla(ora: 1, minuti: nil, annullate: [], restano: [], fuso: roma), "Non ho una chiamata all'1, Sir."),
+            (ComandoChiamata.fraseAnnulla(ora: nil, minuti: nil, annullate: [unaDomani, ottoDomani], restano: [], fuso: roma), "Chiamate dell'1:10 e delle 8:00 annullate, Sir."),
         ]
         for (avuto, atteso) in annulli { controlla("ANNULLA (la frase)", atteso, avuto) }
         controlla("ELENCO vuoto", "Non ho chiamate in programma, Sir.", ComandoChiamata.fraseElenco([], adesso: adesso, fuso: roma))
@@ -354,6 +366,8 @@ struct ProvaVoce {
                   ComandoChiamata.fraseElenco([(quando: ottoDomani, motivo: "la riunione")], adesso: adesso, fuso: roma))
         controlla("ELENCO due", "Ne ho due in programma, Sir: domani alle 8:00 e domani alle 20:00.",
                   ComandoChiamata.fraseElenco([(quando: ottoDomani, motivo: ""), (quando: ventiDomani, motivo: "")], adesso: adesso, fuso: roma))
+        controlla("ELENCO l'una di notte", "Ne ho due in programma, Sir: domani all'1:10 e domani alle 8:00.",
+                  ComandoChiamata.fraseElenco([(quando: unaDomani, motivo: ""), (quando: ottoDomani, motivo: "")], adesso: adesso, fuso: roma))
         controlla("la data di jarvis-app", "8:00", ComandoChiamata.data("2026-12-22T07:00:00+00:00").map { ComandoChiamata.oraDetta($0, fuso: roma) } ?? "nil")
 
         // 22 dic (debug): i comandi generali, le frasi che aprivano la sezione sbagliata e quelle vicine che devono restare uguali

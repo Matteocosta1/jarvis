@@ -74,7 +74,7 @@ extension DatiTravel {
                            terminal: p["terminal"] as? String, gate: p["gate"] as? String, ritardo: p["ritardo"] as? Int), nil)
     }
 
-    /// Gli aeroporti di Milano (per «Per Linate: … · esci alle …»).
+    /// Gli aeroporti di Milano (per «Per Linate: … · esca alle …»).
     static let aeroporti: [String: (nome: String, c: CLLocationCoordinate2D, anticipo: TimeInterval)] = [
         "LIN": ("Linate", CLLocationCoordinate2D(latitude: 45.4600, longitude: 9.2783), 3600),
         "MXP": ("Malpensa", CLLocationCoordinate2D(latitude: 45.6273, longitude: 8.7112), 5400),
@@ -225,7 +225,7 @@ struct SchermoTravel: View {
     @ViewBuilder private var mezzi: some View {
         if let p = percorso {
             VStack(alignment: .leading, spacing: 6) {
-                Text("ESCI ALLE").font(.system(size: 11, weight: .semibold, design: .monospaced)).tracking(3).foregroundStyle(grigio)
+                Text("ESCA ALLE").font(.system(size: 11, weight: .semibold, design: .monospaced)).tracking(3).foregroundStyle(grigio)
                 Text(DatiTravel.ora(p.esci)).font(.system(size: 52, weight: .bold, design: .monospaced)).foregroundStyle(ciano)
                 TimelineView(.periodic(from: .now, by: 1)) { tl in
                     let s = Int(p.esci.timeIntervalSince(tl.date))
@@ -373,7 +373,7 @@ struct SchermoTravel: View {
                 }
                 if let verso, let a = DatiTravel.aeroporti[v.daSigla] {
                     (Text("Per \(a.nome): ").foregroundStyle(chiaro) + Text(verso.linea).foregroundStyle(ciano).bold()
-                     + Text(" da \(verso.fermata) · esci alle \(DatiTravel.ora(verso.esci))").foregroundStyle(chiaro))
+                     + Text(" da \(verso.fermata) · esca alle \(DatiTravel.ora(verso.esci))").foregroundStyle(chiaro))
                         .font(.system(size: 12, design: .monospaced))
                         .padding(.top, 8)
                         .overlay(alignment: .top) { Rectangle().fill(ciano.opacity(0.15)).frame(height: 1) }
@@ -412,7 +412,7 @@ struct SchermoTravel: View {
             VStack(alignment: .leading, spacing: 6) {
                 Text("A PIEDI").font(.system(size: 11, weight: .semibold, design: .monospaced)).tracking(3).foregroundStyle(grigio)
                 Text("\(Int(p.secondi / 60)) min").font(.system(size: 44, weight: .bold, design: .monospaced)).foregroundStyle(ciano)
-                Text("\(String(format: "%.1f", p.metri / 1000).replacingOccurrences(of: ".", with: ",")) km · arrivo \(DatiTravel.ora(Date().addingTimeInterval(p.secondi))) se esci adesso")
+                Text("\(String(format: "%.1f", p.metri / 1000).replacingOccurrences(of: ".", with: ",")) km · arrivo \(DatiTravel.ora(Date().addingTimeInterval(p.secondi))) se esce adesso")
                     .font(.system(size: 12, design: .monospaced)).foregroundStyle(grigio)
             }
             .padding(16).frame(maxWidth: .infinity, alignment: .leading)
@@ -656,7 +656,7 @@ enum PonteTravel {
             if let a = DatiTravel.aeroporti[v.daSigla], let parte = v.parteData, parte > Date(), let lei,
                let p = await DatiTravel.percorso(da: lei, a: a.c, meta: a.nome, arrivoEntro: parte.addingTimeInterval(-a.anticipo)),
                let l = p.primaLinea, let f = p.primaFermata {
-                r["verso"] = "Per \(a.nome): \(l) da \(f) · esci alle \(DatiTravel.ora(p.esci))"
+                r["verso"] = "Per \(a.nome): \(l) da \(f) · esca alle \(DatiTravel.ora(p.esci))"
             }
         case .piedi:
             guard let lei, let dove, let p = await DatiTravel.aPiedi(da: lei, a: dove) else { r["errore"] = "Apple Mappe non trova la strada a piedi, Sir."; break }

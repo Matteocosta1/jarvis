@@ -184,7 +184,8 @@ nonisolated struct Obiettivo: Identifiable, Equatable {
             return "\(n.count == 1 ? "Una buona" : "\(n.count) buone"), Sir: \(elenco)."
         }
         if giri == 0 { return accesa ? "Parto \(prossimaDetta), Sir." : "È spento, Sir: non cerco niente." }
-        guard !b.isEmpty else { return "Niente di buono finora, Sir: continuo a cercare." }
+        // 25 dic (debug): messo in PAUSA diceva «continuo a cercare»
+        guard !b.isEmpty else { return accesa ? "Niente di buono finora, Sir: continuo a cercare." : "Niente di buono finora, Sir. È spento: non cerco." }
         return "Niente di nuovo, Sir. \(b.count == 1 ? "Resta buona" : "Restano buone") \(TestiObiettivi.elenco(b.map { "«\($0.n)»" }))."
     }
 

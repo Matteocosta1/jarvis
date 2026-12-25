@@ -305,7 +305,7 @@ nonisolated enum LettoreFile {
         let tenuti = messaggio.matches(in: testo, range: NSRange(location: 0, length: ns.length))
         guard !tenuti.isEmpty else { return .failure(.zipSenzaChat) }
         let periodo = periodoDi(tenuti[0], tenuti[tenuti.count - 1], in: ns)
-        let conto = "\(numero(totale)) messaggi"
+        let conto = totale == 1 ? "1 messaggio" : "\(numero(totale)) messaggi"
         let tagliato: String? = tenuti.count < totale ? "gli ultimi \(numero(tenuti.count)) messaggi di \(numero(totale))" : nil
         let f = FileAllegato(tipo: "chat", nome: nome, conto: conto, periodo: periodo, tagliato: tagliato, caratteri: testo.count)
         return .success((f, testo))

@@ -474,8 +474,8 @@ struct VistaSupabase: View {
             HStack(alignment: .firstTextBaseline) {
                 Circle().fill(p.n("errori") > 0 ? Color.red : Color.green).frame(width: 7, height: 7)
                     .shadow(color: (p.n("errori") > 0 ? Color.red : Color.green).opacity(0.8), radius: 4)
-                Text("\(p.n("richieste")) richieste").font(.system(size: 13, weight: .semibold, design: .monospaced)).foregroundStyle(.white)
-                if p.n("errori") > 0 { Text("· \(p.n("errori")) errori").font(.system(size: 12, design: .monospaced)).foregroundStyle(.red) }
+                Text("\(p.n("richieste")) \(p.n("richieste") == 1 ? "richiesta" : "richieste")").font(.system(size: 13, weight: .semibold, design: .monospaced)).foregroundStyle(.white)
+                if p.n("errori") > 0 { Text("· \(p.n("errori")) \(p.n("errori") == 1 ? "errore" : "errori")").font(.system(size: 12, design: .monospaced)).foregroundStyle(.red) }
                 Spacer()
                 if !p.s("ultima").isEmpty { Text("ultima \(p.s("ultima"))").font(.system(size: 10, design: .monospaced)).foregroundStyle(Color.tenue) }
             }
@@ -637,7 +637,7 @@ struct VistaArchivio: View {
     @State private var fileTab: [Voce]?
 
     var body: some View {
-        CorniceScheda(titolo: "Archivio", sottotitolo: file.map { "\($0.count) file · \(cartelle.count) cartelle" } ?? "apro il disco nel cloud",
+        CorniceScheda(titolo: "Archivio", sottotitolo: file.map { "\($0.count) file · \(Battute.quanti(cartelle.count, "cartella", "cartelle"))" } ?? "apro il disco nel cloud",
                       icona: "externaldrive.badge.icloud", tinta: tinta, pronto: file != nil || errore != nil) {
             if let errore {
                 Pannello(tinta: tinta) { Text(errore).font(.footnote).foregroundStyle(.orange) }
@@ -958,10 +958,10 @@ struct VistaCosti: View {
                         Text(Self.soldi(c.s("dollari_mese"))).font(.system(size: 46, weight: .thin, design: .rounded)).foregroundStyle(.white)
                         Text("$ questo mese").font(.footnote).foregroundStyle(Color.tenue)
                     }
-                    Text("\(c.n("chiamate_mese")) risposte · stima dai token").font(.system(size: 10, design: .monospaced)).foregroundStyle(Color.tenue)
+                    Text("\(c.n("chiamate_mese")) \(c.n("chiamate_mese") == 1 ? "risposta" : "risposte") · stima dai token").font(.system(size: 10, design: .monospaced)).foregroundStyle(Color.tenue)
                 }
                 HStack(spacing: 10) {
-                    Valore(titolo: "OGGI", valore: Self.soldi(c.s("dollari_oggi")), sotto: "\(c.n("chiamate_oggi")) risposte", tinta: tinta)
+                    Valore(titolo: "OGGI", valore: Self.soldi(c.s("dollari_oggi")), sotto: Battute.quanti(c.n("chiamate_oggi"), "risposta", "risposte"), tinta: tinta)
                     Valore(titolo: "IERI", valore: Self.soldi(c.s("dollari_ieri")), tinta: tinta)
                     Valore(titolo: "7 GIORNI", valore: Self.soldi(c.s("dollari_7_giorni")), tinta: tinta)
                 }
@@ -1002,10 +1002,10 @@ struct VistaCosti: View {
     private var perLaTab: MiniSezioni.Dati {
         guard let c = dati else { return MiniSezioni.Dati() }
         let periodi: [(nome: String, dollari: String, risposte: String?, frasi: [String])] = [
-            ("Oggi", c.s("dollari_oggi"), "\(c.n("chiamate_oggi")) risposte", ["costi di oggi", "i costi di oggi"]),
+            ("Oggi", c.s("dollari_oggi"), Battute.quanti(c.n("chiamate_oggi"), "risposta", "risposte"), ["costi di oggi", "i costi di oggi"]),
             ("Ieri", c.s("dollari_ieri"), nil, ["costi di ieri", "i costi di ieri"]),
             ("7 giorni", c.s("dollari_7_giorni"), nil, ["costi della settimana", "costi degli ultimi sette giorni", "i costi della settimana"]),
-            ("Questo mese", c.s("dollari_mese"), "\(c.n("chiamate_mese")) risposte", ["costi del mese", "costi di questo mese", "i costi del mese"]),
+            ("Questo mese", c.s("dollari_mese"), Battute.quanti(c.n("chiamate_mese"), "risposta", "risposte"), ["costi del mese", "costi di questo mese", "i costi del mese"]),
         ]
         let p = periodi[min(max(periodoTab, 0), periodi.count - 1)]
         return MiniSezioni.Dati(grande: "\(Self.soldi(p.dollari)) $", piccole: [[p.nome, p.risposte].compactMap { $0 }.joined(separator: " · ")],
@@ -1041,7 +1041,7 @@ struct VistaCosti: View {
                 VStack(alignment: .leading, spacing: 5) {
                     HStack {
                         Text(Self.nomeModello(m.s("modello"))).font(.system(size: 14)).foregroundStyle(.white)
-                        Text("\(m.n("chiamate")) risposte").font(.system(size: 10, design: .monospaced)).foregroundStyle(Color.tenue)
+                        Text("\(m.n("chiamate")) \(m.n("chiamate") == 1 ? "risposta" : "risposte")").font(.system(size: 10, design: .monospaced)).foregroundStyle(Color.tenue)
                         Spacer()
                         Text("\(Self.soldi(m.s("dollari"))) $").font(.system(size: 12, design: .monospaced)).foregroundStyle(tinta)
                     }

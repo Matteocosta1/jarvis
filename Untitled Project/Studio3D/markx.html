@@ -6760,12 +6760,12 @@ function studio(ok) {
 Rispondi SOLO con JSON: {"nome":"nome breve in italiano","pezzi":[{"forma":"scatola|cilindro|cono|sfera|toro|cuneo|piramide","misure":{...},"pos":[x,y,z],"rot":[rx,ry,rz],"foro":false}]}
 Regole: Y è l'alto, il piano è y=0; "pos" è il CENTRO del pezzo; "rot" in gradi (facoltativo). Misure: scatola {l (lungo x), p (profondo z), h (alto y)}; cilindro {d,h} (asse verticale); cono {d (base), d2 (cima, 0 = punta), h}; sfera {d, h facoltativo per ellissoide}; toro {d esterno, s spessore} (orizzontale); cuneo {l,p,h} (prisma triangolare col colmo in alto, come un tetto); piramide {d,h}.
 "foro": true scava quel pezzo dagli altri (finestre, cavità, fori). Da 3 a 20 pezzi, proporzioni realistiche, ingombro sui 60-120 mm (o le misure dette), tutto dentro 250 mm, pezzi che si compenetrano un poco così il risultato è un solido unico e stampabile, niente parti sospese.`, { modelTier: "default" }); }
-      catch (e) { ric = null; fonte = e?.code === "not_granted" ? "negato" : "errore"; } }
+      catch (e) { ric = null; fonte = e?.code === "not_granted" ? "negato" : /credit balance/i.test(e?.message || "") ? "credito" : "errore"; } }
     else fonte = "assente";
     if (!ric?.pezzi?.length && !window.JARVIS_APP) { const k = Object.keys(SD_RICETTE).find((n) => new RegExp(n.slice(0, 5)).test(D.toLowerCase())); if (k) { ric = SD_RICETTE[k]; fonte = fonte === "cervello" ? "prova" : fonte; } }
     inventando = false; if (!vivo()) return;
     if (!ric?.pezzi?.length) { info(["CREA · PROGETTO LIBERO", "NESSUN PROGETTO"]);
-      parlaMock(fonte === "negato" ? "Serve il permesso di chiedere al cervello, Sir: lo dia quando il visore lo chiede e riprovi." : fonte === "assente" ? `Qui senza il cervello so disegnare solo alcune cose (${Object.values(SD_RICETTE).map((r) => r.nome.toLowerCase()).join(", ")}). Nell'app «${D}» lo progetta il cervello.` : "Il cervello non è riuscito a progettarlo, Sir: lo descriva in un altro modo e riprovi.", 4200); return; }
+      parlaMock(fonte === "negato" ? "Serve il permesso di chiedere al cervello, Sir: lo dia quando il visore lo chiede e riprovi." : fonte === "credito" ? "Il credito Anthropic è finito, Sir: lo ricarichi dalla Console e glielo progetto." : fonte === "assente" ? `Qui senza il cervello so disegnare solo alcune cose (${Object.values(SD_RICETTE).map((r) => r.nome.toLowerCase()).join(", ")}). Nell'app «${D}» lo progetta il cervello.` : "Il cervello non è riuscito a progettarlo, Sir: lo descriva in un altro modo e riprovi.", 4200); return; }
     // 26 ott sera: l'unione in disparte (Worker), la pagina resta viva; senza Worker, come prima
     let pp = null; try { pp = B.pezzi(ric.pezzi); } catch (e) { console.warn(e); }
     if (!pp) { parlaMock("Il progetto non torna, Sir: riprovi con una descrizione più semplice.", 3000); return; }

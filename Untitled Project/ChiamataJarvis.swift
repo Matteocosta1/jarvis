@@ -484,6 +484,8 @@ final class VociChiamate: ObservableObject {
 
     @Published private(set) var accese: [String: Bool] = ["briefing": true, "bea": true, "obiettivi": true, "pioggia": true]
     @Published private(set) var programmate: [Programmata] = []
+    /// 25 dic (debug): le chiamate in programma sono arrivate almeno una volta. Senza rete il pannello diceva «nessuna» senza saperlo.
+    @Published private(set) var lette = false
     @Published private(set) var errore: String?
 
     func carica() async {
@@ -503,6 +505,7 @@ final class VociChiamate: ObservableObject {
                 return Programmata(id: id, quando: q, motivo: r["motivo"] as? String ?? "")
             }
             if nuove != programmate { programmate = nuove }
+            if !lette { lette = true }
         }
         if errore != nil { errore = nil }
     }
@@ -561,7 +564,7 @@ struct SezioneChiamate: View {
                 Toggle(v.nome, isOn: Binding(get: { voci.accese[v.id] ?? true }, set: { voci.cambia(v.id, $0) }))
             }
             if voci.programmate.isEmpty {
-                LabeledContent("In programma", value: "nessuna")
+                LabeledContent("In programma", value: voci.lette ? "nessuna" : "—")
             } else {
                 ForEach(voci.programmate) { c in
                     HStack(spacing: 10) {

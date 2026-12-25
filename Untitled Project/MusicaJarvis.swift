@@ -810,7 +810,7 @@ struct VistaMusica: View {
         }
         .buttonStyle(.plain)
         Pannello(titolo: r.nome.uppercased(), tinta: .ciano) {
-            Text(braniAperta.map { "\($0.count) brani · \(r.genere)" } ?? "… · \(r.genere)")
+            Text(braniAperta.map { "\(Battute.quanti($0.count, "brano", "brani")) · \(r.genere)" } ?? "… · \(r.genere)")
                 .font(.system(size: 12)).foregroundStyle(Color.tenue)
             Button {
                 Suoni.tocco()
@@ -875,7 +875,7 @@ struct VistaMusica: View {
     /// Le tessere di playlist e album: un tocco apre il dettaglio con «Riproduci».
     private func tessere(_ raccolte: [RaccoltaMusica]) -> [TesseraMusica] {
         raccolte.map { r in
-            TesseraMusica(id: r.id, nome: r.nome, sotto: conti[r.id].map { "\($0) brani" } ?? r.genere, artwork: r.artwork, raccolta: r) {
+            TesseraMusica(id: r.id, nome: r.nome, sotto: conti[r.id].map { Battute.quanti($0, "brano", "brani") } ?? r.genere, artwork: r.artwork, raccolta: r) {
                 apri(r)
             }
         }

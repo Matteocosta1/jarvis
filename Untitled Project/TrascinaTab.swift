@@ -1377,7 +1377,7 @@ final class MiniSezioni: ObservableObject {
         let come = "\(percorso.primaLinea ?? "a piedi"), \(minuti) min"
         guard percorso.esci > Date() else { return "Doveva uscire alle \(DatiTravel.ora(percorso.esci)) · \(come)" }
         AvvisoTravel.accendi(percorso, meta: e.titolo)
-        return "Esci alle \(DatiTravel.ora(percorso.esci)) · \(come) · avviso messo"
+        return "Esca alle \(DatiTravel.ora(percorso.esci)) · \(come) · avviso messo"
     }
 
     /// Dove va l'impegno: le coordinate del calendario se ci sono, se no l'indirizzo cercato in Apple Mappe (come l'Iniziativa).

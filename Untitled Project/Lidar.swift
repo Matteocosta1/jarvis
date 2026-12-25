@@ -84,7 +84,8 @@ nonisolated struct ScansioneLidar: Codable, Identifiable, Hashable, Sendable {
     var riassunto: String {
         var s = "Ho scansionato con il LiDAR «\(nome)»: superficie \(LidarFormato.m2(area)), perimetro \(LidarFormato.m(perimetro)), "
         s += "altezza \(LidarFormato.m(altezza, 2)), volume \(LidarFormato.n(volume, 0)) m³, \(pareti.count) pareti, "
-        s += "\(porte.count) porte, \(finestre.count) finestre, \(aperture.count) aperture"
+        s += "\(Battute.quanti(porte.count, "porta", "porte")), \(Battute.quanti(finestre.count, "finestra", "finestre")), "
+        s += Battute.quanti(aperture.count, "apertura", "aperture")
         if !oggetti.isEmpty { s += ", arredi: \(oggetti.joined(separator: ", "))" }
         s += ". Pareti: " + pareti.map { LidarFormato.m($0.lunghezza, 2) }.joined(separator: ", ") + "."
         return s + " Cosa mi dici di questo spazio?"
