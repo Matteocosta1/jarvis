@@ -5290,4 +5290,5 @@ Il numero resta 16.0 (1) (nessuna misura della 16.0 arrivata dal telefono). Rile
 - **Il credito delle API è finito** (i registri di oggi: «credit balance is too low»). Torna il 30 dic verso le 14. Fino ad allora non rispondono chat e voce, Obiettivi (CREA, CERCA), Workshop (CREA, MODIFICA, IDEE), CREA dello Studio, «Ti penso», Priorità della posta, CERCA degli Occhi.
 - **Prove:** voce 358 (10 nuove: l'una di notte, l'obiettivo spento), dialogo, palco 151, frasi 111, gesti 289, nomi 346: tutte verdi. Costo API 0 $.
 - **Da provare sul telefono:** l'avvio, le icone in alto e la ruota, le tab, i comandi a voce dell'app, «Prova la chiamata», «chiamami tra un minuto», l'orologio.
-- **Controllo di GitHub:** in corso.
+- **Controllo di GitHub:** un solo giro (fa2ae5e), **VERDE alle 11:07: 0 errori, 0 warning, prove del dialogo, della voce (coi nomi e le carte dell'avvio) e del palco verdi** (17 minuti e mezzo, gratis). 0 $.
+  **Questa è la 16.0 (1) da caricare**, al posto di quella delle 03:57. Pronta per l'Archive.
