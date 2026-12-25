@@ -130,10 +130,11 @@ ma come righe davanti a Claude portano molto più rumore, e alzare la soglia fa 
 
 | | risposte pronte su 487 | righe inutili sulle 45 frasi vere | modello |
 |---|---|---|---|
-| appunti della notte | 455 | 31 | circa 0,015 $ al mese col piccolo |
-| le frasi come righe | 455 | 77, lunghe il doppio | no |
-| le frasi solo come chiavi | 434 | 0 | no |
-| appunti, e frasi come chiavi | 465 | 31 | come il primo |
+| niente (banco, continuità, tempo, senso di sapere) | 413 | 0 | no |
+| appunti della notte | 456 | 31 | circa 0,015 $ al mese col piccolo |
+| le frasi come righe | 455 | 81, lunghe il doppio | no |
+| le frasi solo come chiavi | 438 | 0 | no |
+| appunti, e frasi come chiavi | 466 | 31 | come il secondo |
 
 Con dieci volte la memoria, a parità di spazio, gli appunti restano avanti alle frasi (stima solo sui ricordi veri: 61 contro 54 su 85, 21 contro 20 sulle 39 dell'esame).
 L'indice richiama anche conversazioni che non servono: 7 in più su 45 frasi vere, circa 100 caratteri a frase.
