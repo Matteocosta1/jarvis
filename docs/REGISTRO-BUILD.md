@@ -5227,7 +5227,7 @@ Il numero resta 16.0 (1): non è mai stata caricata. La conferma delle azioni (`
 - **Prove:** dialogo, voce 348, palco 151, frasi 111, gesti 289, nomi 193, vibrazioni 9 (Suoni e Aptica veri con un audio finto: permesso che sparisce, cambio dell'audio, 200 colpi in fila): tutte verdi.
 - **Da provare sul telefono:** i 120 Hz, i suoni, le vibrazioni col microfono acceso, i pizzichi; «chiudi il Workshop»; col Workshop davanti «apri» e il nome di un progetto.
 - **Controllo di GitHub:** tre giri senza Mac liberi (04:47, 05:02, 05:17), **il quarto (258191b) VERDE alle 06:03: 0 errori, 0 warning, prove del dialogo, della voce (coi nomi) e del palco verdi** (15 minuti e mezzo, gratis). 0 $.
-  Dopo le conseguenze del nome cercate ovunque, **secondo controllo (4c388be) VERDE alle 06:25, al primo giro: 0 errori, 0 warning, prove tutte verdi** (gratis). 0 $. **Questa è la 16.0 (1) da caricare.** Pronta per l'Archive.
+  Dopo le conseguenze del nome cercate ovunque, **secondo controllo (4c388be) VERDE alle 06:25, al primo giro: 0 errori, 0 warning, prove tutte verdi** (gratis). 0 $. Sostituita da quella del 25 dic, qui sotto.
 
 ## 25 dic 2026, 03:21 · 16.0 (1) · OBIETTIVI ALL'AVVIO E NUOVA RICERCA DI ERRORI (il signore: «Si fallo ora e prima fai un giro di ricerca errori e conflitti e correggi con "massima competenza" e con sicurezza»)
 Il numero resta 16.0 (1): dal telefono non è arrivato niente di questa versione (ultime misure: 15.0 (34), 22 dic). Se risulta già caricata su TestFlight serve la (2).
@@ -5244,3 +5244,4 @@ Il numero resta 16.0 (1): dal telefono non è arrivato niente di questa versione
 - **Prove:** nomi e carte dell'avvio 346 controlli (erano 193: una sezione nuova che manca all'avvio ora ferma il controllo; provato che se ne accorge), dialogo, voce 348, palco 151, frasi 111, gesti 289: tutte verdi.
 - **Non toccati:** cervello, ascolto, telefonata, grafica, suoni, mockup. **Apple Watch:** nessuna modifica (non ha le carte dell'avvio, né queste scritte). Costo API 0 $.
 - **Da provare sul telefono:** l'avvio (l'ultima carta è OBIETTIVI, 38/38), uno scatto normale dagli Occhi.
+- **Controllo di GitHub:** un solo giro (2536b6c), **VERDE alle 03:57: 0 errori, 0 warning, prove del dialogo, della voce (coi nomi e le carte dell'avvio) e del palco verdi** (16 minuti e mezzo, gratis). 0 $. **Questa è la 16.0 (1) da caricare.** Pronta per l'Archive.
