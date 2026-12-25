@@ -5285,10 +5285,18 @@ Il numero resta 16.0 (1) (nessuna misura della 16.0 arrivata dal telefono). Rile
 - **Cercato e a posto:** contratti app ↔ server ↔ database ↔ orologio, tasti «occupato» che restano accesi (22 punti), pagine che restano in caricamento, date a cavallo dell'anno, permessi, impostazioni scritte e mai lette, avvisi interni mai mandati,
   153 simboli di Apple (tutti presenti da iOS 17), immagini e suoni nel pacchetto, numeri troppo grandi per l'orologio (32 bit), frasi col tu, testi in inglese, nomi di versioni vecchie.
 - **Diverso dal mockup (che non è stato toccato):** «Esca alle 14:35» invece di «Esci alle 14:35»; la frase dell'obiettivo in PAUSA; i singolari.
-- **Server, pronto nel repository e NON pubblicato (serve il suo sì, 0 $): `jarvis-app`.** Col credito finito Obiettivi e Workshop dicono «il modello non ha accettato la richiesta»: diventa «il credito Anthropic è finito» (14 casi provati sulle funzioni vere);
-  e «è l'1:10», «chiamarla all'1:10» nelle chiamate. In linea resta la versione di prima (impronta 79893c2e660caa0f): il resto del file è identico.
+- **Server: `jarvis-app`, pubblicata alle 20:13 col suo «pubblica» (qui sotto).** Col credito finito Obiettivi e Workshop dicono «il modello non ha accettato la richiesta»: diventa «il credito Anthropic è finito» (14 casi provati sulle funzioni vere);
+  e «è l'1:10», «chiamarla all'1:10» nelle chiamate. Il resto del file è identico a quello di prima.
 - **Il credito delle API è finito** (i registri di oggi: «credit balance is too low»). Torna il 30 dic verso le 14. Fino ad allora non rispondono chat e voce, Obiettivi (CREA, CERCA), Workshop (CREA, MODIFICA, IDEE), CREA dello Studio, «Ti penso», Priorità della posta, CERCA degli Occhi.
 - **Prove:** voce 358 (10 nuove: l'una di notte, l'obiettivo spento), dialogo, palco 151, frasi 111, gesti 289, nomi 346: tutte verdi. Costo API 0 $.
 - **Da provare sul telefono:** l'avvio, le icone in alto e la ruota, le tab, i comandi a voce dell'app, «Prova la chiamata», «chiamami tra un minuto», l'orologio.
 - **Controllo di GitHub:** un solo giro (fa2ae5e), **VERDE alle 11:07: 0 errori, 0 warning, prove del dialogo, della voce (coi nomi e le carte dell'avvio) e del palco verdi** (17 minuti e mezzo, gratis). 0 $.
   **Questa è la 16.0 (1) da caricare**, al posto di quella delle 03:57. Pronta per l'Archive.
+
+## 25 dic 2026, 20:13 · jarvis-app v27 (il signore: «pubblica»)
+- Pubblicata con jarvis-deploy da GitHub (commit 4436219, impronta 8cdfe0f1c6ec6858…), prova d'accensione superata; il file in linea è identico al repository. Costo 0 $. **Il cervello non è cambiato: il clone non va riallineato.**
+- **Provato sul server vero:** l'elenco del Workshop e quello degli Obiettivi rispondono come prima; IDEE, col credito a zero, risponde «il credito Anthropic è finito» (Anthropic rifiuta la richiesta: 0 $, nessuna riga nei consumi).
+- **Dove si legge:** Obiettivi (CREA, CERCA, MODIFICA) e Workshop (CREA, MODIFICA, la voce in un'app aperta): «Non ci sono riuscito, Sir: il credito Anthropic è finito.»; un progetto fermo lo porta scritto sulla sua riga, col tasto Ora.
+  Il tasto IDEE no: «Oggi non mi viene niente di buono, Sir.» sta nell'app, che di questo errore non legge il motivo.
+- La 16.0 (1) resta quella delle 11:07: l'app non è cambiata.
+- **Per tornare alla 26** (sempre col suo via): jarvis-deploy `?funzione=jarvis-app&da=github&ref=6c05a19cca08b1a99f40b47b5704ee95b4841d7f&sha=79893c2e660caa0f79d3cbffb62adc9270c0c59730c87e212b4ad96316c82e59`
