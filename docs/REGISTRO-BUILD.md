@@ -5254,13 +5254,16 @@ Il numero resta 16.0 (1): dal telefono non è arrivato niente di questa versione
    Verificato: `jarvis` e `jarvis-ascolto` leggono solo `GEMINI_API_KEY`; nessuna funzione legge i segreti tutti insieme o per prefisso.
 3. **Il ramo `cervello/clone` e la funzione `jarvis-cervello` sono dell'altra chat: non unirli e non pubblicarli da qui.** In quel ramo `supabase/functions/jarvis/index.ts` è fermo al 24 ottobre: unirlo darebbe conflitti e rimetterebbe pezzi di un cervello di due mesi fa.
    **Quando si pubblica un cervello nuovo va detto al signore**, perché il clone va riallineato.
-4. **DA FARE, non urgente (col prossimo cervello, mai da solo; aspetta il suo sì): il tetto di 400 fatti del nucleo.**
+4. **DA FARE, non urgente (col prossimo cervello, mai da solo): il tetto di 400 fatti del nucleo. DECISO (il signore, 09:54: «ok») e messo nel ramo `claude/conferma-azioni` (e3da3a7), non pubblicato.**
    - **Il difetto c'è:** `memoriaNucleo()` legge `.order("id").limit(400)`, i 400 più vecchi. Oltre, un fatto detto oggi resta fra i recenti fino a mezzanotte e dal giorno dopo non è più in testa: torna solo se la frase lo richiama.
      Oggi i fatti sono 125 (15.452 caratteri, lo stesso numero che il cervello segna nei consumi). Stessa riga in `claude/conferma-azioni` e nel clone.
    - **Il rimedio proposto** (`ascending: false`, i 400 più nuovi) oggi non cambia il testo, ma oltre i 400 toglie i più vecchi, che sono le basi. Simulato sui fatti veri più 300 finti: escono i primi 25, con nome completo, firma, società e cose di casa
      (nelle istruzioni fisse il nome completo non c'è e la firma compare solo in un esempio). «I più usati» è già stato provato e scartato il 6 dic (pezzo 1b: uscivano 79 fatti, compreso il nome completo).
-   - **Proposta di questa chat:** cambiare solo il numero, `.limit(1000)`, e lasciare l'ordine com'è. Oggi testo identico (confrontato sui fatti veri: la cache non si riscrive); nella stessa simulazione non esce nessuno.
+   - **La scelta (proposta di questa chat):** cambiato solo il numero, `.limit(1000)`, l'ordine resta com'è. Oggi testo identico (confrontato sui fatti veri: la cache non si riscrive); nella stessa simulazione non esce nessuno.
      1.000 è il massimo di partenza di Supabase per una lettura: da ricontrollare alla pubblicazione.
    - **Il freno vero è la pulizia, non il tetto:** ogni 100 fatti in più costano circa 7 $ al mese (stima coi consumi del 7–19 dic: circa 150 chiamate e 5 riscritture intere al giorno, Sonnet). A ogni cervello pubblicato si scrive qui quanti fatti ha il nucleo;
      a 300 si porta al signore l'elenco dei doppioni e dei superati, come il 6 dic (pezzo 1c). Decide lui cosa togliere.
    - Ritmo: 13 fatti nuovi dal 7 al 20 dic (53 nella settimana prima, quando le cose in corso non avevano ancora la scadenza).
+   - **Prove sul ramo (gratis):** le due funzioni vere con un database finto: fino a 400 fatti testo identico, con 425 prima ne restavano fuori 25 e adesso 0, lo stesso fino a 1.000; prova delle conferme 230 su 230; stessi avvisi dei tipi di prima.
+     Nel clone la stessa riga la cambia l'altra chat.
+   - I punti 2 e 3 sono anche in `CLAUDE.md` (stesso «ok»). Attenzione: `main`, il ramo da cui parte il repository, non ha `CLAUDE.md` né le skill: le legge solo una sessione aperta sul ramo di Xcode.

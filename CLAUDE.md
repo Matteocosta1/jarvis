@@ -7,6 +7,8 @@ App di Alessandro: iPhone, Apple Watch (con complicazione) e Mac (la stessa app 
 - Ogni novità va fatta insieme su iPhone e Apple Watch (stessa build), tranne ciò che l'orologio non può fare (es. fotocamera).
 - Regola fissa: nelle sezioni che aprono la fotocamera si chiude con l'icona **X nel cerchio**; nelle sezioni senza fotocamera c'è la scritta **«Chiudi»**.
 - Il cervello (Edge Function su Supabase) si pubblica solo col suo via.
+- **Il clone del cervello è di un'altra chat** («cervello digitale», 25 dic 2026): il ramo `cervello/clone` e la funzione `jarvis-cervello` da qui non si uniscono e non si pubblicano. Quando si pubblica un cervello nuovo glielo si dice, perché il clone va riallineato.
+- **`GEMINI_API_KEY_CLONE` è solo del clone** (progetto Google a parte): JARVIS non la usa mai, nemmeno di riserva a quota finita. I termini di Google vietano di aggirare i limiti.
 - Registro delle build: `docs/REGISTRO-BUILD.md` (aggiornarlo a ogni build). Dossier generale: `docs/DOSSIER-JARVIS.md`.
 
 ## ⚠️ REGOLA FONDAMENTALE (25 nov 2026, dopo il disastro: spesa API moltiplicata, 4 build e 12 cervelli buttati)
