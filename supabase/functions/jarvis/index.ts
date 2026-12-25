@@ -4346,9 +4346,11 @@ const RECENTI_MS = 48 * 3600_000;
 /// in una settimana 57 ricordi nuovi nel nucleo, ≈8 al giorno, ≈0,25–0,5 $ e mezzo secondo in più su quelle frasi): il nucleo cambia una
 /// volta al giorno. Ci stanno solo i ricordi senza scadenza salvati prima della mezzanotte di oggi; quelli di oggi e quelli che scadono
 /// stanno nei recenti (memoriaRecente), che JARVIS vede lo stesso. Un ricordo corretto o tolto lo cambia ancora subito (succede di rado).
+/// 25 dic (il signore: «ok»): il tetto da 400 a 1.000, il massimo per lettura. Oltre il tetto i fatti nuovi uscivano in silenzio; a tenere
+/// corto il nucleo è la pulizia che decide lui (dai 300 fatti), non un taglio.
 async function memoriaNucleo(): Promise<FattoMem[]> {
   const { data } = await memoriaValida(db.from("jarvis_memoria").select("id, fatto, categoria, creata")).in("categoria", NUCLEO_MEMORIA)
-    .is("scade", null).lt("creata", mezzanotteRoma().toISOString()).order("id").limit(400);
+    .is("scade", null).lt("creata", mezzanotteRoma().toISOString()).order("id").limit(1000);
   return (data ?? []) as FattoMem[];
 }
 /// Sempre lo stesso testo finché il nucleo non cambia (per categoria, poi nell'ordine in cui i fatti sono stati salvati): così la cache lo rilegge.
