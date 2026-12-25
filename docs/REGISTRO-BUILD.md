@@ -5245,3 +5245,22 @@ Il numero resta 16.0 (1): dal telefono non è arrivato niente di questa versione
 - **Non toccati:** cervello, ascolto, telefonata, grafica, suoni, mockup. **Apple Watch:** nessuna modifica (non ha le carte dell'avvio, né queste scritte). Costo API 0 $.
 - **Da provare sul telefono:** l'avvio (l'ultima carta è OBIETTIVI, 38/38), uno scatto normale dagli Occhi.
 - **Controllo di GitHub:** un solo giro (2536b6c), **VERDE alle 03:57: 0 errori, 0 warning, prove del dialogo, della voce (coi nomi e le carte dell'avvio) e del palco verdi** (16 minuti e mezzo, gratis). 0 $. **Questa è la 16.0 (1) da caricare.** Pronta per l'Archive.
+
+## 25 dic 2026, 09:39 · CERVELLO · DALLA CHAT DEL «CERVELLO DIGITALE» (lavora solo sul clone): TRE COSE DA SAPERE, UNA DA FARE · niente codice, niente pubblicazioni, 0 $
+1. **Il cervello 346 è il 345.** Il 25 dic verso le 8 un segreto aggiunto su Supabase ha alzato di uno il numero di tutte le funzioni. Verificato qui: `jarvis` ha la stessa impronta di prima (be68b1b6c458…),
+   ultimo caricamento 15 dic 16:12, e il codice in linea è identico byte per byte al file del repository (820.157 byte, sha256 53166a469ecc…). Altre 37 funzioni: numero +1, codice identico; è cambiata solo `jarvis-cervello`, dell'altra chat.
+   Da qui in poi un cervello si riconosce dall'**impronta**, non dal numero: ogni segreto nuovo lo alza di uno (succederà anche con `MODELLO_RISERVA` e `MODELLO`).
+2. **`GEMINI_API_KEY_CLONE` è solo del clone** (progetto Google a parte). JARVIS non la usa mai, nemmeno di riserva quando finisce la sua quota: i termini di Google vietano di aggirare i limiti.
+   Verificato: `jarvis` e `jarvis-ascolto` leggono solo `GEMINI_API_KEY`; nessuna funzione legge i segreti tutti insieme o per prefisso.
+3. **Il ramo `cervello/clone` e la funzione `jarvis-cervello` sono dell'altra chat: non unirli e non pubblicarli da qui.** In quel ramo `supabase/functions/jarvis/index.ts` è fermo al 24 ottobre: unirlo darebbe conflitti e rimetterebbe pezzi di un cervello di due mesi fa.
+   **Quando si pubblica un cervello nuovo va detto al signore**, perché il clone va riallineato.
+4. **DA FARE, non urgente (col prossimo cervello, mai da solo; aspetta il suo sì): il tetto di 400 fatti del nucleo.**
+   - **Il difetto c'è:** `memoriaNucleo()` legge `.order("id").limit(400)`, i 400 più vecchi. Oltre, un fatto detto oggi resta fra i recenti fino a mezzanotte e dal giorno dopo non è più in testa: torna solo se la frase lo richiama.
+     Oggi i fatti sono 125 (15.452 caratteri, lo stesso numero che il cervello segna nei consumi). Stessa riga in `claude/conferma-azioni` e nel clone.
+   - **Il rimedio proposto** (`ascending: false`, i 400 più nuovi) oggi non cambia il testo, ma oltre i 400 toglie i più vecchi, che sono le basi. Simulato sui fatti veri più 300 finti: escono i primi 25, con nome completo, firma, società e cose di casa
+     (nelle istruzioni fisse il nome completo non c'è e la firma compare solo in un esempio). «I più usati» è già stato provato e scartato il 6 dic (pezzo 1b: uscivano 79 fatti, compreso il nome completo).
+   - **Proposta di questa chat:** cambiare solo il numero, `.limit(1000)`, e lasciare l'ordine com'è. Oggi testo identico (confrontato sui fatti veri: la cache non si riscrive); nella stessa simulazione non esce nessuno.
+     1.000 è il massimo di partenza di Supabase per una lettura: da ricontrollare alla pubblicazione.
+   - **Il freno vero è la pulizia, non il tetto:** ogni 100 fatti in più costano circa 7 $ al mese (stima coi consumi del 7–19 dic: circa 150 chiamate e 5 riscritture intere al giorno, Sonnet). A ogni cervello pubblicato si scrive qui quanti fatti ha il nucleo;
+     a 300 si porta al signore l'elenco dei doppioni e dei superati, come il 6 dic (pezzo 1c). Decide lui cosa togliere.
+   - Ritmo: 13 fatti nuovi dal 7 al 20 dic (53 nella settimana prima, quando le cose in corso non avevano ancora la scadenza).
