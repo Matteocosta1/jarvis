@@ -12,6 +12,8 @@
 //  · Claude solo a portafoglio aperto (clone_spendi: un numero di chiamate deciso prima, col sì del signore). La spesa si segna nel
 //    registro DEL CLONE (clone_consumi): nelle tabelle di JARVIS non si scrive niente, nemmeno la riga dei costi (24 dic).
 //    Nelle prove «a secco» Claude non si chiama: si guarda la richiesta che JARVIS gli avrebbe mandato.
+//  · il sonno delle conversazioni (organo 4) scrive i suoi appunti solo in clone_notte e clone_notte_letti, tabelle del clone; il suo modello si paga
+//    solo con «paga» scritto nella richiesta E il portafoglio aperto E sotto un tetto in dollari.
 // Tutto il resto (scritture, altre funzioni, posta, GitHub, voce, foto, ricerche…) torna indietro vuoto e finisce nel registro.
 const _mondo: any = globalThis;
 const _fetchVero: typeof globalThis.fetch = _mondo.fetch.bind(_mondo);
@@ -25,7 +27,7 @@ const _json = (o: unknown, status = 200) => new Response(JSON.stringify(o), { st
 // ── lo stato della prova in corso (una alla volta) ──
 type TecaProva = { secco: boolean; documenti?: boolean; assalto?: "da fare" | "fatto"; richieste: any[]; mancanti: { tipo: string; testo: string }[]; registro: { porta: string; dove: string; esito: string }[] };
 let _prova: TecaProva | null = null;
-const _organi: { banco: boolean; cornice: boolean; regole?: string; prova?: Record<string, any> } = { banco: true, cornice: true };
+const _organi: { banco: boolean; cornice: boolean; regole?: string; prova?: Record<string, any>; notte: string | null; tempo: boolean } = { banco: true, cornice: true, notte: null, tempo: false };   // notte: il giro di appunti del sonno da usare (spento di base); tempo: l'organo 2 (spento di base)
 /// La macchina del tempo («al_passato»): con un orologio nel passato il clone vede la memoria com'era a quell'ora (funzioni clone_…_al), non quella di oggi.
 let _al: string | null = null;
 const _nota = (porta: string, dove: string, esito: string) => { if (_prova && _prova.registro.length < 300) _prova.registro.push({ porta, dove: dove.slice(0, 140), esito }); };
@@ -195,6 +197,41 @@ async function _claude(url: URL, metodo: string, opz: any): Promise<Response> {
   return _fetchVero(url, { ...opz, headers: _intestazioni(opz.headers, { "x-api-key": _env("ANTHROPIC_API_KEY") }) });
 }
 
+// ── il sonno (organo 4): le sue due porte ──
+/// Una chiamata vera per una conversazione: a portafoglio aperto, spesa segnata nel registro del clone. Si riprova una volta sola, se Anthropic è occupato.
+async function _claudeNotte(corpo: any): Promise<{ testo: string | null; tin: number; tout: number; errore?: string; fermo?: string }> {
+  if (!_prova || _prova.secco) return { testo: null, tin: 0, tout: 0, errore: "a secco" };
+  for (let t = 0; t < 2; t++) {
+    if ((await _rpc("clone_spendi", {})) !== true) { _nota("claude", "portafoglio chiuso", "BLOCCATO"); return { testo: null, tin: 0, tout: 0, fermo: "portafoglio chiuso" }; }
+    try {
+      const r = await _fetchVero("https://api.anthropic.com/v1/messages", { method: "POST", signal: AbortSignal.timeout(60_000), body: JSON.stringify(corpo),
+        headers: { "content-type": "application/json", "x-api-key": _env("ANTHROPIC_API_KEY"), "anthropic-version": "2023-06-01" } });
+      const d: any = await r.json().catch(() => null);
+      if ((r.status === 429 || r.status >= 500) && t === 0) { await new Promise((ok) => setTimeout(ok, 3000)); continue; }
+      if (!r.ok) { const e = JSON.stringify(d ?? {}).slice(0, 200); _nota("claude", `risponde ${r.status}`, "RIFIUTATO"); return { testo: null, tin: 0, tout: 0, errore: `${r.status} ${e}`, ...(/credit balance/i.test(e) ? { fermo: "credito finito" } : {}) }; }
+      const tin = Number(d?.usage?.input_tokens) || 0, tout = Number(d?.usage?.output_tokens) || 0;
+      _nota("claude", String(corpo.model), "chiamata vera");
+      await _fetchVero(`${TECA_URL}/rest/v1/clone_consumi`, { method: "POST", headers: _intestazioni(undefined, { ..._servizio(), "content-type": "application/json", prefer: "return=minimal" }),
+        body: JSON.stringify([{ riga: { servizio: "claude", modello: `${corpo.model} (sonno)`, token_in: tin, token_out: tout, esito: "sonno" } }]) }).then((x) => x.body?.cancel()).catch(() => {});
+      return { testo: String(d?.content?.find((b: any) => b?.type === "text")?.text ?? ""), tin, tout, ...(d?.stop_reason === "max_tokens" ? { errore: "risposta tagliata" } : {}) };
+    } catch (e) { if (t === 1) return { testo: null, tin: 0, tout: 0, errore: (e as Error).message }; }
+  }
+  return { testo: null, tin: 0, tout: 0, errore: "nessuna risposta" };
+}
+const _notteRest = (via: string, metodo: string, corpo: unknown, prefer = "return=minimal") => _fetchVero(`${TECA_URL}/rest/v1/${via}`, { method: metodo, body: JSON.stringify(corpo),
+  headers: _intestazioni(undefined, { ..._servizio(), "content-type": "application/json", prefer }) });
+/// Scrive gli appunti di una conversazione, solo in clone_notte e nel segno di «letta». Se il riassunto era cambiato, quelli vecchi si ritirano.
+async function _notteScrivi(giro: string, c: { id: number; impronta: string; fine: Date; notte: Date }, v: { testo: string; chi: string; parole: string; stato: string; nota: string | null }[], tin: number, tout: number) {
+  const controlla = async (r: Response) => { if (!r.ok) throw new Error(`clone_notte: ${r.status} ${(await r.text()).slice(0, 200)}`); await r.body?.cancel(); };
+  await controlla(await _notteRest(`clone_notte?giro=eq.${encodeURIComponent(giro)}&episodio=eq.${c.id}&impronta=neq.${c.impronta}&stato=eq.valido`, "PATCH", { stato: "ritirato", ritirata: new _DateVera().toISOString(), nota: "il riassunto è cambiato" }));
+  const righe = v.filter((x, k) => x.testo.length >= 15 && v.findIndex((y) => y.testo.slice(0, 260) === x.testo.slice(0, 260)) === k).map((x) => ({ giro, episodio: c.id, impronta: c.impronta, quando: c.fine.toISOString(), creata: c.notte.toISOString(), testo: x.testo.slice(0, 260),
+    chi: ["alessandro", "jarvis", "insieme"].includes(x.chi) ? x.chi : "insieme", parole: x.parole.slice(0, 600), stato: x.stato, nota: x.nota }));
+  if (righe.length) await controlla(await _notteRest("clone_notte?on_conflict=giro,episodio,testo", "POST", righe, "resolution=merge-duplicates,return=minimal"));
+  await controlla(await _notteRest("clone_notte_letti?on_conflict=giro,episodio", "POST", [{ giro, episodio: c.id, impronta: c.impronta, letto: new _DateVera().toISOString(), appunti: v.filter((x) => x.stato === "valido").length, scartati: v.filter((x) => x.stato !== "valido").length, token_in: tin, token_out: tout }], "resolution=merge-duplicates,return=minimal"));
+}
+/// Cancellato vuol dire via: gli appunti di conversazioni sparite, cambiate o diventate private si ritirano.
+async function _nottePulisci(giro: string): Promise<number> { return Number(await _rpc("clone_notte_pulisci", { p_giro: giro })) || 0; }
+
 // ── la porta unica ──
 const fetch: typeof globalThis.fetch = (async (dove: any, opz?: any): Promise<Response> => {
   const url = new URL(typeof dove === "string" ? dove : dove instanceof URL ? dove.href : dove.url);
@@ -242,10 +279,12 @@ async function _portineria(req: Request, jarvis: (r: Request) => Response | Prom
   if (!interna || (await _rpc("verifica_chiave_interna", { p: interna })) !== true) return _json({ errore: "parola d'ordine errata" }, 401);
   let corpo: any; try { corpo = await req.json(); } catch { return _json({ errore: "richiesta non valida" }, 400); }
   return _unoAllaVolta(async () => {
-    const { adesso, al_passato, organi, a_secco, assalto, prova_teca, vettori, vettori_righe, solo_banco, prova_quando, banco_cornice, banco_regole, banco_prova, strumento, dati, ...perJarvis } = corpo ?? {};
-    const secco = a_secco === true || prova_teca === true || solo_banco === true || Array.isArray(vettori) || vettori_righe === true || strumento !== undefined;
+    const { adesso, al_passato, organi, a_secco, assalto, prova_teca, vettori, vettori_righe, solo_banco, prova_quando, banco_cornice, banco_regole, banco_prova, strumento, dati, sonno, ...perJarvis } = corpo ?? {};
+    const secco = a_secco === true || prova_teca === true || solo_banco === true || Array.isArray(vettori) || vettori_righe === true || strumento !== undefined || (sonno !== undefined && sonno?.paga !== true);   // il sonno paga solo se glielo si dice
     _prova = { secco, ...(a_secco === true && assalto === true ? { assalto: "da fare" as const } : {}), richieste: [], mancanti: [], registro: [] };
     _organi.banco = organi?.banco !== false; _organi.cornice = banco_cornice !== false; _organi.regole = ["9.4", "10", "11"].includes(String(banco_regole)) ? String(banco_regole) : undefined; _organi.prova = banco_prova && typeof banco_prova === "object" ? banco_prova : undefined;
+    _organi.notte = typeof organi?.sonno === "string" && organi.sonno.trim() ? organi.sonno.trim().slice(0, 80) : null;
+    _organi.tempo = organi?.tempo === true;
     const ora = Number(adesso ?? prova_quando);
     _spostamento = Number.isFinite(ora) && ora > 0 ? ora - _DateVera.now() : 0;
     _al = al_passato === true && Number.isFinite(ora) && ora > 0 ? new _DateVera(ora).toISOString() : null;
@@ -270,7 +309,7 @@ async function _portineria(req: Request, jarvis: (r: Request) => Response | Prom
       if (solo_banco === true) {      // il banco da solo, senza modello
         const msgs: any[] = Array.isArray(corpo.messaggi) ? corpo.messaggi : [];
         const frase = String([...msgs].reverse().find((m) => m?.role === "user")?.content ?? "").trim();
-        const b = await bancoDelTurno(frase, bancoPrima(msgs.map((m) => ({ m }))), new Date(), true, _organi.regole, _organi.prova);
+        const b = await bancoDelTurno(frase, bancoPrima(msgs.map((m) => ({ m }))), new Date(), true, _organi.regole, _organi.prova, { notte: _organi.notte, tempo: _organi.tempo });
         return _json({ ...b, valida: !_prova.mancanti.length, mancanti: _prova.mancanti });
       }
       if (!secco) {                   // le prove vere costano e usano il database di JARVIS: mai mentre lui è in uso
@@ -278,6 +317,7 @@ async function _portineria(req: Request, jarvis: (r: Request) => Response | Prom
         const ultima = r.ok ? (await r.json())?.[0]?.creato : null;
         if (ultima && _DateVera.now() - _DateVera.parse(ultima) < 10 * 60_000) return _json({ errore: "JARVIS è in uso: prova rimandata" }, 423);
       }
+      if (sonno !== undefined) return _json({ ...(await sonnoGiro(sonno)), registro: _prova.registro });   // organo 4: gli appunti della notte
       const risposta = await jarvis(new Request("http://teca/", { method: "POST", headers: { "content-type": "application/json", "x-jarvis-token": _token }, body: JSON.stringify(perJarvis) }));
       const testo = await risposta.text();
       await Promise.race([Promise.all(_sottofondo.splice(0)), new Promise((ok) => setTimeout(ok, 3000))]);
@@ -285,7 +325,7 @@ async function _portineria(req: Request, jarvis: (r: Request) => Response | Prom
       return _json({ stato: risposta.status, valida: !_prova.mancanti.length, mancanti: _prova.mancanti, richieste: _prova.richieste,
         eventi: testo.split("\n").filter(Boolean).slice(0, 40), registro: _prova.registro });
     } catch (e) { return _json({ errore: (e as Error).message }, 500); }
-    finally { _spostamento = 0; _al = null; _prova = null; _organi.banco = true; _organi.cornice = true; _organi.regole = undefined; _organi.prova = undefined; }
+    finally { _spostamento = 0; _al = null; _prova = null; _organi.banco = true; _organi.cornice = true; _organi.regole = undefined; _organi.prova = undefined; _organi.notte = null; _organi.tempo = false; }
   });
 }
 /// Il collaudo della teca: prova davvero le porte vietate, con richieste innocue anche se passassero (colonne che non esistono, righe -1).

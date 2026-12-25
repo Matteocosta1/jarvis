@@ -1,0 +1,22 @@
+// Collaudo delle parole del tempo. L'ora della prova: domenica 20 dicembre 2026, 20:00 a Roma. Si lancia con prova_tempo.sh
+const _q = new Date("2026-12-20T19:00:00Z"), _r = (d: Date) => new Intl.DateTimeFormat("sv-SE", { timeZone: "Europe/Rome", year: "numeric", month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit" }).format(d).replace(" 00:00", "");
+const _casi: [string, string | null][] = [
+  // giorni precisi
+  ["Di cosa abbiamo parlato il 3 dicembre?", "2026-12-03 → 2026-12-04"], ["Cosa ho fatto sabato 28 novembre?", "2026-11-28 → 2026-11-29"], ["cosa ti ho detto il primo dicembre", "2026-12-01 → 2026-12-02"],
+  ["Cosa avevo fatto la mattina del 4 dicembre?", "2026-12-04 05:00 → 2026-12-04 13:00"], ["la notte del 5 dicembre cosa abbiamo provato?", "2026-12-04 21:00 → 2026-12-06 07:00"], ["Il 30 novembre di cosa abbiamo parlato la sera?", "2026-11-30 17:00 → 2026-12-01 03:00"],
+  ["che ho fatto il 6/12?", "2026-12-06 → 2026-12-07"], ["cosa ho fatto il 12 nov?", "2026-11-12 → 2026-11-13"], ["cosa è successo il 3 gennaio?", "2026-01-03 → 2026-01-04"], ["cosa ho fatto il giorno 9?", "2026-12-09 → 2026-12-10"], ["cosa facevo il 24 dicembre 2025?", "2025-12-24 → 2025-12-25"],
+  ["Ieri era il 19 dicembre, che avevo fatto?", "2026-12-19 → 2026-12-20"], ["dell'8 novembre cosa ricordi?", "2026-11-08 → 2026-11-09"],
+  // da un giorno a un altro, settimane, pezzi di mese
+  ["Cosa abbiamo fatto dal 7 al 9 dicembre?", "2026-12-07 → 2026-12-10"], ["cosa ho fatto tra il 28 novembre e il 3 dicembre?", "2026-11-28 → 2026-12-04"], ["cosa abbiamo fatto la settimana del 5 dicembre?", "2026-11-30 → 2026-12-07"],
+  ["Cosa ho fatto la settimana scorsa?", "2026-12-07 → 2026-12-14"], ["di cosa abbiamo parlato questa settimana?", "2026-12-14 → 2026-12-20 20:00"], ["cosa ho fatto due settimane fa?", "2026-12-03 → 2026-12-10"], ["una settimana fa cosa ti ho chiesto?", "2026-12-10 → 2026-12-17"],
+  ["raccontami com'è andata a inizio dicembre", "2026-12-01 → 2026-12-11"], ["cosa avevamo fatto a fine novembre?", "2026-11-20 → 2026-12-01"], ["di cosa parlavamo a metà novembre?", "2026-11-10 → 2026-11-21"], ["cosa ho combinato il mese scorso?", "2026-11-01 → 2026-12-01"],
+  ["cosa ho fatto a novembre?", "2026-11-01 → 2026-12-01"], ["cosa ho fatto ad agosto?", "2026-08-01 → 2026-09-01"], ["cosa abbiamo fatto questo mese?", "2026-12-01 → 2026-12-20 20:00"], ["cosa ho fatto nel weekend?", "2026-12-19 → 2026-12-20 20:00"], ["cosa ho fatto lo scorso weekend?", "2026-12-12 → 2026-12-14"],
+  // quanto tempo fa
+  ["cosa ti ho detto tre giorni fa?", "2026-12-17 → 2026-12-18"], ["cosa abbiamo fatto una decina di giorni fa?", "2026-12-08 → 2026-12-13"], ["di cosa parlavamo qualche giorno fa?", "2026-12-13 → 2026-12-19"], ["l'altro giorno cosa mi avevi detto?", "2026-12-13 → 2026-12-19"], ["cosa ho fatto un mese fa?", "2026-11-12 → 2026-11-28"],
+  ["di cosa abbiamo parlato negli ultimi giorni?", "2026-12-15 → 2026-12-20 20:00"], ["cosa ho fatto ieri notte?", "2026-12-19 21:00 → 2026-12-20 07:00"], ["cosa ho fatto ieri mattina?", "2026-12-19 05:00 → 2026-12-19 13:00"], ["ieri cosa ho fatto?", "2026-12-19 → 2026-12-20"], ["cosa ho fatto martedì?", "2026-12-15 → 2026-12-16"], ["cosa ho fatto martedì scorso?", "2026-12-15 → 2026-12-16"],
+  // niente finestra: programmi, abitudini, numeri qualsiasi
+  ["cosa devo fare il 26 dicembre?", null], ["il 23 dicembre cosa faccio?", null], ["cosa faccio a gennaio?", null], ["cosa faccio di solito il lunedì?", null], ["cosa butto ogni martedì?", null], ["quanto costa il 42 di scarpe?", null], ["ho preso 3 caffè, che ne pensi?", null], ["chi è Giovanni?", null], ["quanto fa 12/5?", null], ["il 90% delle volte ho ragione, no?", null], ["che tempo fa?", null], ["cosa hai fatto tu per me?", null], ["il 3 gennaio dove andiamo?", null], ["a gennaio devo consegnare il muro", null], ["cosa avevo fatto a gennaio?", "2026-01-01 → 2026-02-01"], ["e a ottobre cosa ti raccontavo?", "2026-10-01 → 2026-11-01"], ["cosa facciamo il prossimo weekend?", null], ["cosa ho fatto negli ultimi tre giorni?", "2026-12-17 → 2026-12-20 20:00"],
+];
+let _ok = 0;
+for (const [f, attesa] of _casi) { const w = tempoFinestra(f, _q), x = w ? `${_r(w.da)} → ${_r(w.a)}` : null, bene = x === attesa; if (bene) _ok++; else console.log(`SBAGLIATO «${f}»: ${x}${w ? ` (${w.come})` : ""}, atteso ${attesa}`); }
+console.log(`${_ok} su ${_casi.length}`); if (_ok !== _casi.length) Deno.exit(1);

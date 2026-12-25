@@ -1,8 +1,12 @@
-import json, sys, urllib.request, time
+import json, sys, urllib.request, urllib.error, time
 def chiedi(corpo, porta=9001, chiave="lab"):
     r=urllib.request.Request(f"http://127.0.0.1:{porta}/", data=json.dumps(corpo).encode(), headers={"content-type":"application/json","x-chiave-interna":chiave})
     op=urllib.request.build_opener(urllib.request.ProxyHandler({}))
-    with op.open(r, timeout=60) as f: return json.loads(f.read())
+    try:
+        with op.open(r, timeout=120) as f: return json.loads(f.read())
+    except urllib.error.HTTPError as e:
+        try: return json.loads(e.read())
+        except ValueError: raise e
 if __name__=="__main__":
     ora=1798106400000  # 24/12/2026 11:00 Roma
     for banco in (True, False):

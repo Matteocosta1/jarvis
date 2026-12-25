@@ -3,6 +3,9 @@
 - `teca.ts`: la teca. Il codice di JARVIS gira chiuso: tutto è vietato tranne le letture, i vettori salvati e Claude a portafoglio aperto.
   Nelle tabelle di JARVIS non scrive niente, nemmeno le spese (vanno in `clone_consumi`).
 - `banco.ts`: organo 1, il richiamo dei ricordi (interruttore `organi.banco`).
+- `tempo.ts`: organo 2, il tempo: «il 3 dicembre», «la settimana scorsa», «a fine novembre» diventano una finestra esatta (`organi.tempo`, spento di base).
+- `sonno.ts`: organo 4, il sonno delle conversazioni: di notte ne ricava appunti di una frase, controllati dal codice (`organi.sonno`: il nome del giro
+  di appunti da usare, spento di base). La tabella è `clone_notte` (`database/notte.sql`).
 - `costruisci.py`: prende il `jarvis` di oggi, identico, e lo mette nella teca. Se JARVIS è cambiato in un punto agganciato, si ferma.
 - `database/macchina_del_tempo.sql`: la memoria com'era a una certa ora (`al_passato`), solo sulla copia. Quello che è stato cancellato non torna.
 - `laboratorio/`: gli stessi pezzi su un computer staccato da JARVIS (database, accesso alle tabelle, motore). Nessun dato personale qui:
@@ -38,7 +41,44 @@ primi 12 nel 77 %, la conversazione giusta fra le prime 3 (stesso spazio) nel 39
 vettore: da 12 a 16 domande su 39, poco. Attenzione: i ricordi finti facevano sembrare quell'idea molto migliore (24–26), perché nei finti il
 voto dell'intera e quello del pezzo erano meno legati che nei veri (0,35 contro 0,78). La strada è il sonno: portare nei fatti quello che conta.
 
-Controlli a ogni costruzione: `uguali.py` (stessi ricordi del clone di prima), `identico.py` (con il banco spento la richiesta a Claude è
+## Il sonno delle conversazioni (25 dic, ancora senza modello a pagamento)
+
+Appunti scritti a mano su 98 conversazioni, seguendo le istruzioni che avrà il modello e senza riaprire le domande dell'esame: 281, di cui 278 passano
+il controllo del codice. 85 domande nuove nate da una frase pescata a caso per conversazione, scritte dopo aver congelato gli appunti. Risposte pronte:
+
+| memoria | | JARVIS | banco | banco + appunti |
+|---|---|---|---|---|
+| oggi | esame (80) | 71 | 77 | 78 |
+| | conversazioni (85) | 58 | 66 | 76 |
+| x3 | esame | 67 | 74 | 76 |
+| | conversazioni | 48 | 61 | 74 |
+| x10 (tre estrazioni) | esame | 54–55 | 71 | 73–74 |
+| | conversazioni | 33–37 | 52–55 | 71–72 |
+
+Contro il banco, sulle 85: +10 −0 oggi, +17–20 −0 con dieci volte la memoria. Costo: circa 380 caratteri di memoria in più a ogni domanda (650 con dieci volte).
+È una stima di quanto può rendere: manca la prova col modello vero (98 conversazioni: circa 0,02 $ col piccolo, 0,38 $ col medio).
+
+Regole scritte prima della prova vera. Il sonno resta solo se: 1) con dieci volte la memoria guadagna sul banco con meno di 1 probabilità su 20 di essere
+un caso, perdendo al massimo una domanda; 2) riletti tutti, gli appunti sbagliati sono al massimo 2 su 100; 3) l'esame di oggi non peggiora.
+
+## Il tempo (25 dic)
+
+33 domande nuove con le parole del tempo, 19 senza argomento («cosa abbiamo fatto il 3 dicembre?») e 14 con («cosa mi avevi consigliato … a metà novembre?»):
+
+| | giorni del periodo coperti | conversazioni | di altri periodi | risposta precisa (14) |
+|---|---|---|---|---|
+| JARVIS | 29 % | 14 % | 1,4 | 8 |
+| banco | 24 % | 7 % | 2,1 | 10 |
+| tempo, senza appunti | 100 % | 85 % | 0 | 13 |
+| tempo e appunti | 100 % | 90 % | 0 | 14 |
+
+Lo strumento di JARVIS per cercare le conversazioni non accetta una data («ultimi N giorni», le sei più recenti): ne trova il 4 %. Sull'esame e sulle 85 domande
+non cambia niente (+0 −0); su 45 frasi vere si accende una volta.
+
+Il nucleo del clone tiene 1.000 fatti invece di 400 (il signore, 25 dic). Con 792 fatti di nucleo trova 2 domande in più su 165.
+
+Controlli a ogni costruzione: `sonno/prova_controllo.sh` e `tempo/prova_tempo.sh` (esempi inventati), `sonno/uguale_spento.py` (con gli organi nuovi spenti le
+stesse righe della versione pubblicata), `uguali.py` (stessi ricordi del clone di prima), `identico.py` (con il banco spento la richiesta a Claude è
 identica a quella di JARVIS senza modifiche), `prova_teca` (le porte vietate), `assalto` (tutti gli strumenti insieme),
 `esame/verifica.py` (ogni domanda ha la sua prova, già presente a quell'ora), `esame/misura.py` (l'esame gratuito: cosa arriva davanti a Claude),
 `esame/confronta.py` (due versioni del banco e JARVIS; i dettagli solo sulla metà aperta), `esame/diagnosi.py` (perché un ricordo resta fuori).
