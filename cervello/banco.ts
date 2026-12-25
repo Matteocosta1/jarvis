@@ -520,13 +520,13 @@ async function bancoDelTurno(frase: string, prima: BancoPrima | null, quando: Da
   let carFatti = 0, carEpisodi = 0;
   // il cancello: chi non c'entra abbastanza resta fuori, anche se somiglia. Passano comunque il periodo chiesto e, se la frase chiede qualcosa, i primi della classifica
   const primi = new Set<string>(!centri || !chiede ? [] : tutti.filter((c) => c.tipo !== "episodio").slice(0, P.primi).map((c) => `${c.tipo}:${c.id}`));
-  const primoEp = !centri || !chiede ? undefined : tutti.find((c) => c.tipo === "episodio");
+  const primoEp = !centri || !chiede ? undefined : tutti.filter((c) => c.tipo === "episodio").slice(0, 3).sort((a, b) => (b.sep ?? 0) - (a.sep ?? 0))[0];   // fra le tre più richiamate, quella che c'entra di più
   const passa = (c: BancoCand): boolean => {
     if (!centri || (nelTempo && c.tempo && generica)) return true;
     const sep = c.sep ?? 0;
     if (nelTempo && c.tempo) return sep >= P.sepTempo;   // chiede una cosa precisa di quel momento
     if (conModo && c.tipo === "fatto" && bancoRegola(c.categoria, c.testo)) return sep >= (chiede ? P.sepRegola : P.sepRegolaDice) || (chiede && sep >= P.sepPrimi && primi.has(`fatto:${c.id}`));   // una regola su come parlargli torna solo se si parla proprio di quella
-    if (c.tipo === "episodio") return sep >= (chiede ? P.sepEpChiede : P.sepEpDice) || (c === primoEp && sep >= P.sepPrimoEp) || (chiave.has(c.id) && sep >= P.sepLegate && (chiede || chiave.get(c.id)! + P.legame >= P.legataDice));   // richiamata da un suo appunto o da una sua frase: c'entra per quella
+    if (c.tipo === "episodio") return sep >= (fonte ? P.sepTempo : chiede ? P.sepEpChiede : P.sepEpDice) || (c === primoEp && sep >= P.sepPrimoEp) || (chiave.has(c.id) && sep >= P.sepLegate && (chiede || chiave.get(c.id)! + P.legame >= P.legataDice));   // richiamata da un suo appunto o da una sua frase: c'entra per quella
     if (c.categoria === "jarvis") return sep >= P.sepOpinioni || c.via === "contiguità";
     return sep >= (chiede ? P.sepChiede : P.sepDice) || (sep >= P.sepPrimi && primi.has(`${c.tipo}:${c.id}`));
   };

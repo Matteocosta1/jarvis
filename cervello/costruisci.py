@@ -33,12 +33,12 @@ def uno(vecchio, nuovo, cosa):
     if n != 1: sys.exit(f"aggancio «{cosa}» trovato {n} volte (ne serve 1): JARVIS è cambiato lì, va guardato")
     s = s.replace(vecchio, nuovo)
 
-teca = open(f"{qui}/teca.ts", encoding="utf-8").read(); banco = open(f"{qui}/banco.ts", encoding="utf-8").read(); sonno = open(f"{qui}/sonno.ts", encoding="utf-8").read(); tempo = open(f"{qui}/tempo.ts", encoding="utf-8").read()
+teca = open(f"{qui}/teca.ts", encoding="utf-8").read(); banco = open(f"{qui}/banco.ts", encoding="utf-8").read(); sonno = open(f"{qui}/sonno.ts", encoding="utf-8").read(); tempo = open(f"{qui}/tempo.ts", encoding="utf-8").read(); modo = open(f"{qui}/modo.ts", encoding="utf-8").read(); ricerca = open(f"{qui}/ricerca.ts", encoding="utf-8").read()
 uno(noti[1] + "\n", 'import { createClient as _createClientVero } from "npm:@supabase/supabase-js@2";   // CLONE: vedi la teca\n'
     'import postgres from "https://deno.land/x/postgresjs@v3.4.5/mod.js";   // CLONE: solo per la teca e il banco\n\n' + teca + "\n", "import")
 # 2) il banco: con l'interruttore spento la riga di JARVIS resta quella vera
 uno('          const extra = Promise.all([\n            cronometra("episodi", conRicordi ? episodiPerContesto(',
-    '          const bancoP: Promise<BancoTurno> | null = _organi.banco ? bancoDelTurno(ultimaDomanda, bancoPrima(scelti), new Date(), false, _organi.regole, _organi.prova, { notte: conRicordi ? _organi.notte : null, tempo: conRicordi && _organi.tempo, sapere: _organi.sapere, continuita: conRicordi && _organi.continuita, seguito: conRicordi && _organi.seguito, indice: conRicordi && _organi.indice, cancello: _organi.cancello, modo: _organi.modo })   // CLONE · organo 1; dal Mac (lo usano in due) niente che venga dalle conversazioni, come vuole JARVIS\n'
+    '          const bancoP: Promise<BancoTurno> | null = _organi.banco ? bancoDelTurno(ultimaDomanda, bancoPrima(scelti), new Date(), false, _organi.regole, _organi.prova, { notte: conRicordi ? _organi.notte : null, tempo: conRicordi && _organi.tempo, sapere: _organi.sapere, continuita: conRicordi && _organi.continuita, seguito: conRicordi && _organi.seguito, indice: conRicordi && _organi.indice, cancello: _organi.cancello, modo: conRicordi && _organi.modo })   // CLONE · organo 1; dal Mac (lo usano in due) niente che venga dalle conversazioni, come vuole JARVIS\n'
     '            .catch((e) => { console.log(`banco: ${(e as Error).message}`); return { righe: [] as string[], episodi: "", conti: { banco_errore: 1 } } as BancoTurno; }) : null;\n'
     '          const extra = Promise.all([\n            cronometra("episodi", bancoP ? (!conRicordi ? Promise.resolve("") : !_organi.continuita ? bancoP.then((b) => b.episodi)\n              : Promise.all([episodiPerContesto({ domanda: ultimaDomanda, cercaSignificato: false, inizioFinestra, tagliate, passato: GIA_PARLATO.test(ultimaDomanda), riservatoOk }), bancoP, riservatoOk]).then(([j, b, ok]) => bancoUnisci(j, b, ok))) : conRicordi ? episodiPerContesto(', "conversazioni")
 uno('const viciniMemoria: Promise<FattoMem[]> = ultimaDomanda.trim().length > 8\n', 'const viciniMemoria: Promise<FattoMem[]> = !bancoP && ultimaDomanda.trim().length > 8\n', "fatti vicini")
@@ -57,8 +57,16 @@ uno('async function esegui(nome: string, i: Record<string, any>, turno: Turno = 
 # 4) il nucleo (chi è, le sue persone, la casa, il lessico) fino a 1.000 fatti invece di 400, stesso ordine (il signore, 25 dic). Se JARVIS ce l'ha già, non serve
 NUCLEO = '.is("scade", null).lt("creata", mezzanotteRoma().toISOString()).order("id").limit(%d);'
 if NUCLEO % 1000 not in s: uno(NUCLEO % 400, NUCLEO % 1000 + "   // CLONE: 1000 (era 400)", "tetto del nucleo")
+# 5) organo 7: come vuole che gli si parli. Quello che vale sempre in testa col nucleo (cache), la situazione di adesso vicino alla frase; dal Mac, che si usa in due, no
+uno('        memoriaSistema = testoNucleo(await nucleoLetto);   // 280\n',
+    '        memoriaSistema = testoNucleo(await nucleoLetto) + (_organi.modo && dispositivo !== "mac" ? await modoSempre() : "");   // 280; CLONE: organo 7\n', "modo, sempre")
+uno('${meteoCr}${notteCr}${briefingModo ? "" : `\\n${misura}`}', '${meteoCr}${notteCr}${modoCr}${briefingModo ? "" : `\\n${misura}`}', "modo, adesso")
+uno('          const testoUtente = `${contestoCr}', '          const modoCr = _organi.modo && conRicordi && !briefingModo && !/vetrina/i.test(modalitaCr) ? await modoAdesso(ultimaDomanda, String([...scelti].slice(0, -1).reverse().find(({ m }) => m.role === "user")?.m?.content ?? ""), scelti.length > 1) : "";   // CLONE: organo 7\n'
+    '          const testoUtente = `${contestoCr}', "modo, riga")
+# 6) organo 8: lo strumento per cercare apposta fra le conversazioni, stesso nome e stessa forma
+uno('case "conversazioni_cerca": return await conversazioniCerca(i, turno.riservatoOk === true);', 'case "conversazioni_cerca": return await (_organi.ricerca ? ricercaVolontaria : conversazioniCerca)(i, turno.riservatoOk === true);   // CLONE: organo 8', "ricerca volontaria")
 m = re.search(r'^const MODELLO = ', s, re.M)
 if not m: sys.exit("aggancio «MODELLO» non trovato")
-s = s[:m.start()] + sonno + "\n" + tempo + "\n" + banco + "\n" + s[m.start():]
+s = s[:m.start()] + sonno + "\n" + tempo + "\n" + banco + "\n" + modo + "\n" + ricerca + "\n" + s[m.start():]
 open(uscita, "w", encoding="utf-8").write(s)
 print(f"clone costruito: {len(s.splitlines())} righe, {len(s.encode())} byte")
