@@ -220,8 +220,54 @@ function bancoPrima(scelti: { m: any }[]): BancoPrima | null {
   return { signore: testo(s), jarvis: testo(j), distanza: qa !== null && qp !== null ? qa - qp : Date.now() - (qp ?? 0) };
 }
 
+/// ORGANO 6 · LA SEPARAZIONE (25 dic, sera). Sulle 45 frasi vere il banco mostrava 396 righe di ricordi e ne servivano 88: quasi tutti i ricordi somigliano un po' a tutto
+/// («Alessandro vuole che JARVIS…» sta vicino a ogni frase dove c'è JARVIS), e un ricordo che non c'entra finisce nella risposta. Nella mente lo evita il giro dentato: allontana
+/// i ricordi simili prima di richiamarli (pattern separation; Yassa e Stark 2011). Qui si toglie quello che è comune a tutto: (frase − frase media) · (ricordo − ricordo medio).
+/// Per TROVARE il ricordo giusto non serve (la classifica resta quella di prima), per capire se C'ENTRA sì: separa i 252 fatti etichettati 0,81 invece di 0,67, i 114 appunti 0,88 invece di 0,79.
+type BancoCentri = { frasi: number[]; fatti: number[]; appunti: number[]; episodi: number[]; testo: string; norma: number };
+let _bancoCentri: { c: BancoCentri | null; letti: number } | null = null;
+async function bancoCentri(): Promise<BancoCentri | null> {
+  if (_bancoCentri && _DateVera.now() - _bancoCentri.letti < 30 * 60_000) return _bancoCentri.c;
+  const r: any[] = await bancoSql`select nome, vettore::text as v from clone_centri`.catch((e: Error) => { console.log(`banco: centri ${e.message}`); return []; });
+  const di = (n: string): number[] => { const x = r.find((y) => y.nome === n); return x ? JSON.parse(String(x.v)) : []; };
+  const c = { frasi: di("frasi"), fatti: di("fatti"), appunti: di("appunti"), episodi: di("episodi") };
+  const buoni = [c.frasi, c.fatti, c.episodi].every((x) => x.length === BANCO_DIM);
+  _bancoCentri = { c: buoni ? { ...c, testo: `[${c.frasi.join(",")}]`, norma: Math.sqrt(bancoScalare(c.frasi, c.frasi)) } : null, letti: _DateVera.now() };
+  return _bancoCentri.c;
+}
+const bancoScalare = (a: number[], b: number[]) => { let s = 0; for (let k = 0; k < Math.min(a.length, b.length); k++) s += a[k] * b[k]; return s; };
+/// Il MODO RICORDO (retrieval mode, Tulving 1983): la mente cerca nel passato quando glielo si chiede; se no torna su da solo soltanto quello che è legato stretto a ciò che si sta
+/// dicendo. «Come prendo il caffè?» chiede; «adesso mi faccio un caffè» no. Dalla voce il punto di domanda quasi non arriva mai: si riconosce dalle parole.
+const BANCO_RIEMPITIVI = new Set("e ma allora senti scusa scusami jarvis j ok sì si no quindi poi dai ehi oh ah beh boh concordo però pero va bene perfetto ascolta sir ora ti te".split(" "));
+const BANCO_INTERROGATIVE = new Set("cosa cos com come chi dove dov quando quand quanto quanti quanta quante quale quali qual perché perche".split(" "));
+const BANCO_PREPOSIZIONI = new Set("a al ad di da dal in con per su fra tra fino verso il la i le lo gli e".split(" "));
+function bancoChiede(frase: string): boolean {
+  if (frase.includes("?")) return true;
+  const f = frase.toLowerCase().normalize("NFC").replace(/[’']/g, " ").replace(/[^\p{L}\p{N} ]+/gu, " ").replace(/\s+/g, " ").trim(), w = f.split(" ").filter(Boolean);
+  if (/(?<!\p{L})(?:secondo te|ti ricordi|ti ricorda|ricordami|indovina|dimmi|dimmelo|raccontami|spiegami|fammi (?:capire|vedere|sapere|un)|consigliami|consigliarmi|(?:qualche|un) consiglio (?:su|per|a riguardo)|(?:cosa|che) ne (?:pensi|dici)|riassumi(?:mi)?|(?:me lo |me la )?riassuma|elencami|leggimi|cercami|trovami|sai (?:dirmi|se|chi|cosa|dove|quando|quanto|come))(?!\p{L})/u.test(f)) return true;
+  let k = 0; while (k < w.length && BANCO_RIEMPITIVI.has(w[k])) k++;
+  const r = w.slice(k);
+  if (["ricordi", "hai", "avevi", "sei", "riesci", "puoi", "potresti", "vuoi", "conosci", "sapevi"].includes(r[0] ?? "") && !/^\p{L}{2,}(?:at|ut|it)[oaie]$/u.test(r[1] ?? "")) return true;   // «hai delle proposte»; «hai spaccato» no
+  if (r[0] === "che" && r[1] !== "bello" && r[1] !== "bella" && r[1] !== "figata") return true;      // «che giorno è»
+  if (r.some((x, n) => x === "che" && n > 0 && n <= 4 && ["a", "ad", "di", "da", "in", "con", "per", "fino"].includes(r[n - 1]))) return true;   // «a che ora», «con che mezzo», «a che punto»
+  if (r.some((x) => x === "avevi" || x === "avevamo" || x === "avevo")) return true;   // «poi l'avevamo risolto», «me l'avevi riassunta», «avevo già deciso»: parla di una cosa passata
+  // la parola che chiede: in testa, dopo una preposizione («fra quanti giorni», «con chi», «di cosa»), o dopo una pausa breve («il 23, cosa facciamo»). «Una cosa», «esatto, infatti quando si attacca» no
+  for (let n = 0; n < Math.min(r.length, 6); n++) {
+    if (!BANCO_INTERROGATIVE.has(r[n])) continue;
+    if (n === 0 || (n <= 2 && BANCO_PREPOSIZIONI.has(r[n - 1]) && !(r[n] === "cosa" && ["la", "le", "e"].includes(r[n - 1])))) return true;
+    if (r[n] === "cosa" && !/^(?:un|una|la|qualche|ogni|stessa|altra|questa|quella|sta|qualsiasi|bella|brutta|nessuna|unica|prima|seconda)$/.test(r[n - 1])) return true;
+    if (["quale", "quali", "quanto", "quanti", "quanta", "quante", "dove", "chi"].includes(r[n]) && n <= 4) return true;   // «dei miei, quale ti piace», «ma il drone quanto costava»
+  }
+  return false;
+}
+/// La frase parla di lui, dei suoi o di quello che si sono detti? «Cos'è l'inflazione» no: lì «nessun ricordo forte, se non c'è dillo» era un avviso sbagliato (10 volte su 20), e poteva
+/// mandare Claude a cercare nella memoria una cosa che sa già.
+const bancoPersonale = (frase: string) => /(?<!\p{L})(?:mi[oae]|miei|nostr[oaie]|(?:mi|ti|me|te|ce|ci|io|noi|ti ricordi|ricordi|ricordami)|ho|abbiamo|avevo|avevamo|ero|eravamo|sono|siamo|so|sto|vado|porto|devo|dovevo|volevo|voglio|\p{L}{3,}(?:avo|evo|ivo|avamo|evamo|ivamo|iamo))(?!\p{L})/u.test(frase.toLowerCase().normalize("NFC").replace(/[’']/g, " "));
+/// Le regole su come parlargli («Alessandro non vuole che JARVIS…») non sono ricordi da richiamare per argomento: vedi l'organo 7.
+const bancoRegola = (categoria: string | null, testo: string) => categoria === "preferenze" && /JARVIS|^Alessandro:/.test(testo);
+
 type BancoCand = { tipo: string; id: number; testo: string; categoria: string | null; data: Date; sem: number; lex: number; tempo: boolean;
-  usi: number; att: number; via: string; pesoParole?: number };
+  usi: number; att: number; via: string; pesoParole?: number; sem0: number; sep?: number };
 
 /// v11 (25 dic, prova di crescita: dieci volte i ricordi, circa un anno o due) · Il banco si allarga con la memoria. Con 14 posti le domande
 /// con la risposta in più ricordi crollavano: il secondo e il terzo pezzo finivano al posto 15–40. Ora, oltre ai 12 di JARVIS, entrano fino
@@ -234,16 +280,18 @@ type BancoCand = { tipo: string; id: number; testo: string; categoria: string | 
 /// Stima solo sui ricordi veri, con dieci volte la memoria: la risposta arriva davanti in 23 domande dell'esame su 39 invece di 12.
 type BancoManopole = { candFatti: number; candEpisodi: number; candRicordi: number; maxFatti: number; carFatti: number; perJarvis: number; larghi: number; scarto: number; dfQuota: number; esatto: boolean;
   appunti: number; carAppunti: number; semAppunti: number; semMostra: number; semPeriodo: number; scartoAppunti: number; legame: number;
-  seguiti: number; carSeguiti: number; seguitoVale: number; seguitoSem: number; seguitoDa: number; semIndice: number };
+  seguiti: number; carSeguiti: number; seguitoVale: number; seguitoSem: number; seguitoDa: number; semIndice: number;
+  sepDice: number; sepChiede: number; sepRegola: number; sepEpDice: number; sepEpChiede: number; sepAppDice: number; sepAppChiede: number; sepPrimi: number; sepOpinioni: number; sepPrimoEp: number; sepLegate: number; sepTempo: number; sepRegolaDice: number; legataDice: number; maxDice: number; maxChiede: number; primi: number; appuntiDice: number };
 /// (25 dic, dopo aver letto uno per uno i 114 appunti usciti sulle 45 frasi vere: solo 39 c'entravano) Per farsi VEDERE un appunto deve arrivare a 0,70, la stessa
 /// soglia dei fatti; per fare da chiave alla sua conversazione basta 0,66. Così i rumori scendono da 75 a 30 e le prove perdono una risposta sola su 487.
 const BANCO_APPUNTI = { appunti: 6, carAppunti: 800, semAppunti: 0.66, semMostra: BANCO_SOGLIA, semPeriodo: 0.60, scartoAppunti: 0.04, legame: 0.02,
-  seguiti: 3, carSeguiti: 450, seguitoVale: 0.87, seguitoSem: BANCO_PAVIMENTO, seguitoDa: BANCO_FORTE, semIndice: 0.68 };
+  seguiti: 3, carSeguiti: 450, seguitoVale: 0.87, seguitoSem: BANCO_PAVIMENTO, seguitoDa: BANCO_FORTE, semIndice: 0.68,
+  sepDice: 0.055, sepChiede: 0.06, sepRegola: 0.085, sepEpDice: 0.05, sepEpChiede: 0.045, sepAppDice: 0.07, sepAppChiede: 0.06, sepPrimi: 0.045, sepOpinioni: 0.10, sepPrimoEp: -1, sepLegate: -1, sepTempo: 0.02, sepRegolaDice: 0.12, legataDice: 0.74, maxDice: 5, maxChiede: 30, primi: 6, appuntiDice: 3 };
 const BANCO_MANOPOLE: BancoManopole = { candFatti: 60, candEpisodi: 15, candRicordi: 15, maxFatti: 30, carFatti: 6000, perJarvis: BANCO_FATTI_JARVIS, larghi: 30, scarto: 0.06, dfQuota: 0.06, esatto: true, ...BANCO_APPUNTI };
 const BANCO_MANOPOLE_10: BancoManopole = { candFatti: 25, candEpisodi: 15, candRicordi: 15, maxFatti: BANCO_MAX_FATTI, carFatti: BANCO_CAR_FATTI, perJarvis: BANCO_FATTI_JARVIS, larghi: 0, scarto: 0, dfQuota: 0, esatto: false, ...BANCO_APPUNTI };
 
 async function bancoDelTurno(frase: string, prima: BancoPrima | null, quando: Date = new Date(), diagnosi = false, regole: string = BANCO_REGOLE,
-  prova: Partial<BancoManopole> = {}, organi: { notte?: string | null; tempo?: boolean; sapere?: boolean; continuita?: boolean; seguito?: boolean; indice?: boolean } = {}): Promise<BancoTurno> {
+  prova: Partial<BancoManopole> = {}, organi: { notte?: string | null; tempo?: boolean; sapere?: boolean; continuita?: boolean; seguito?: boolean; indice?: boolean; cancello?: boolean; modo?: boolean } = {}): Promise<BancoTurno> {
   const notte = organi.notte ?? null, conTempo = organi.tempo === true;
   // continuità: le conversazioni con una parte privata si richiamano come fa JARVIS, dal riassunto che si può dire (la parte privata la aggiunge bancoUnisci, col suo permesso)
   const conPrivate = organi.continuita === true, pubbliche = conPrivate ? bancoSql`true` : bancoSql`e.riservato is null`;
@@ -267,18 +315,22 @@ async function bancoDelTurno(frase: string, prima: BancoPrima | null, quando: Da
   const indizi = conPrima ? [frase, `${frase}\n(prima: ${bancoTaglia(prima!.signore, 200)} / ${bancoTaglia(prima!.jarvis, 200)})`] : [frase];
   const proprie = bancoParole(frase);
   const parole = proprie.length < 2 && conPrima ? bancoParole(`${frase} ${prima!.signore}`) : proprie;
-  const finestra: { da: Date; a: Date; larga?: boolean } | null = nuove ? (bancoCercaPassato(frase) ? (conTempo ? tempoFinestra(frase, quando) : bancoFinestra(frase, quando)) : null) : bancoFinestraV92(frase, quando);
+  const chiedeFrase = organi.cancello === true && undici ? bancoChiede(frase) : true;   // organo 6: «ti ho fatto un pezzo stanotte» racconta, non chiede cos'è successo stanotte
+  const finestra: { da: Date; a: Date; larga?: boolean } | null = nuove ? (chiedeFrase && bancoCercaPassato(frase) ? (conTempo ? tempoFinestra(frase, quando) : bancoFinestra(frase, quando)) : null) : bancoFinestraV92(frase, quando);
   const nelTempo = conTempo && !!finestra, generica = nelTempo && !tempoArgomento(proprie).length;   // organo 2: «cosa abbiamo fatto il 3 dicembre?» non ha un argomento, solo un momento
   // fase 1, tutto insieme: il nucleo, i vettori degli indizi e quanto sono rare le parole nella memoria
   let msVettori = 0;
+  const centriP = organi.cancello === true && undici ? bancoCentri() : Promise.resolve(null);
   const [nucleo, vettoriTutti, df] = await Promise.all([nucleoP, bancoVettori(indizi).then((v) => { msVettori = Date.now() - t0; return v; }),
     parole.length ? bancoSql`select w, (select count(*) from ${T("memoria")} m
       where to_tsvector('italian', m.fatto) @@ to_tsquery('italian', w))::int as df,
-      (select count(*) from ${T("memoria")})::int as n from unnest(${parole}::text[]) as w` : Promise.resolve([] as any[])]);
+      (select count(*) from ${T("memoria")})::int as n, ${organi.cancello === true ? bancoSql`exists (select 1 from ${T("memoria")} m where m.fatto ~ ('[^.!?:«(] ' || initcap(w) || '\\M'))` : bancoSql`false`} as nome
+      from unnest(${parole}::text[]) as w` : Promise.resolve([] as any[])]);
   const t1 = Date.now();
   const idNucleo = new Set<number>(nucleo.map((r: any) => Number(r.id)));
   const vettori = vettoriTutti.filter((v): v is string => !!v);
   const v0 = vettori[0] ?? null;
+  const centri = v0 ? await centriP : null, chiede = !centri || chiedeFrase, conModo = organi.modo === true;   // senza i centri il cancello resta aperto
   const simDi = (col: any) => v0 ? bancoSql`1 - (${col} <=> ${v0}::extensions.vector)` : bancoSql`0::float8`;
 
   // ATTIVAZIONE · 1) significato
@@ -359,11 +411,12 @@ async function bancoDelTurno(frase: string, prima: BancoPrima | null, quando: Da
   // (prima si guarda chi è vicino, poi solo per quei pochi si controlla che la conversazione d'origine ci sia ancora, uguale e non privata)
   const perAppunti = notte && undici && v0 ? bancoSql`
     with c as materialized (
-      select n.id, n.episodio, n.testo, n.chi, n.quando, n.impronta, 1 - (v.vettore <=> ${v0}::extensions.vector) as sem, 1 - (v.vettore <=> ${v1}::extensions.vector) as sem2
+      select n.id, n.episodio, n.testo, n.chi, n.quando, n.impronta, 1 - (v.vettore <=> ${v0}::extensions.vector) as sem, 1 - (v.vettore <=> ${v1}::extensions.vector) as sem2,
+             ${centri ? bancoSql`(1 - (v.vettore <=> ${centri.testo}::extensions.vector)) * ${centri.norma}::float8` : bancoSql`0::float8`} as comune
         from clone_notte n join clone_vettori v on v.impronta = n.impronta_riga
        where n.giro = ${notte} and n.creata <= ${q} and n.quando < ${q} and n.stato <> 'scartato' and (n.ritirata is null or n.ritirata > ${q})
        order by greatest(1 - (v.vettore <=> ${v0}::extensions.vector), 1 - (v.vettore <=> ${v1}::extensions.vector)) desc, n.id limit 60)
-    select c.id, c.episodio, c.testo, c.chi, c.quando as data, c.sem, c.sem2, ${tsq ? quali(bancoSql`c.testo`) : bancoSql`'{}'::text[]`} as quali,
+    select c.id, c.episodio, c.testo, c.chi, c.quando as data, c.sem, c.sem2, c.comune, ${tsq ? quali(bancoSql`c.testo`) : bancoSql`'{}'::text[]`} as quali,
            ${finestra ? bancoSql`(c.quando >= ${finestra.da.toISOString()} and c.quando < ${finestra.a.toISOString()})` : bancoSql`false`} as tempo
       from c join clone_episodi e on e.id = c.episodio and e.riservato is null and not coalesce(e.banale, false) and clone_impronta_testo(e.riassunto) = c.impronta
      where greatest(c.sem, c.sem2) >= ${BANCO_PAVIMENTO} order by greatest(c.sem, c.sem2) desc, c.id` : Promise.resolve([] as any[]);
@@ -392,23 +445,23 @@ async function bancoDelTurno(frase: string, prima: BancoPrima | null, quando: Da
      order by e.fine desc limit 4) e where not coalesce(e.banale, false) limit 2` : Promise.resolve([] as any[]);
   const [semPerIndizio, lexRighe, recRighe, tempoRighe, jarvisRighe, appuntiRighe, periodoRighe, diarioRighe, indiceRighe, giaDavanti] = await Promise.all([
     Promise.all(vettori.map((v) => perSignificato(v))), perParole, perRecenza, perTempo, perJarvis, perAppunti, perPeriodo, perDiario, perIndice, perGiaDavanti]);
-  const semRighe = semPerIndizio.flat();
 
   const t2 = Date.now();
   // le attivazioni si sommano per ricordo (vale il significato migliore fra gli indizi)
   const cand = new Map<string, BancoCand>();
-  const prendi = (r: any, via: string) => {
+  const prendi = (r: any, via: string, daSola = true) => {
     const k = `${r.tipo}:${r.id}`;
     const c = cand.get(k) ?? { tipo: String(r.tipo), id: Number(r.id), testo: String(r.testo ?? ""), categoria: r.categoria ? String(r.categoria) : null,
-      data: new Date(r.data), sem: 0, lex: 0, tempo: false, usi: 0, att: 0, via: "" };
+      data: new Date(r.data), sem: 0, lex: 0, tempo: false, usi: 0, att: 0, via: "", sem0: 0 };
     c.sem = Math.max(c.sem, Number(r.sem) || 0);
+    if (daSola) c.sem0 = Math.max(c.sem0, Number(r.sem) || 0);
     if (r.lex !== undefined) c.lex = Math.max(c.lex, Number(r.lex) || 0);
     if (Array.isArray(r.quali)) c.pesoParole = Math.max(c.pesoParole ?? 0, ...r.quali.map((w: string) => pesoParola.get(String(w)) ?? 0));
     if (via === "tempo") c.tempo = true;
     if (!c.via.includes(via)) c.via = c.via ? `${c.via}+${via}` : via;
     cand.set(k, c);
   };
-  for (const r of semRighe) if (Number(r.sem) >= BANCO_PAVIMENTO) prendi(r, "significato");
+  semPerIndizio.forEach((l, k) => { for (const r of l) if (Number(r.sem) >= BANCO_PAVIMENTO) prendi(r, "significato", k === 0); });
   for (const r of lexRighe) prendi(r, "parole");
   for (const r of recRighe) prendi(r, "recente");
   for (const r of tempoRighe) prendi(r, "tempo");
@@ -421,12 +474,26 @@ async function bancoDelTurno(frase: string, prima: BancoPrima | null, quando: Da
     if (fuori.length) for (const r of await bancoSql`select 'episodio' as tipo, e.id, e.riassunto as testo, null as categoria, e.fine as data, ${simDi(bancoSql`e.vettore_g`)} as sem
         from ${T("episodi")} e where e.id = any(${fuori}::bigint[]) and ${pubbliche} and coalesce(e.banale, false) = false and e.fine < ${q}`) prendi(r, "appunto");
   }
+  // organo 6 · quanto ogni ricordo c'entra con QUESTA frase, tolto quello che è comune a tutto. Se la frase non chiede niente vale solo la frase, non il discorso di prima
+  const q0 = centri ? JSON.parse(v0!) as number[] : [], q1 = centri && chiede && v1 && v1 !== v0 ? JSON.parse(v1) as number[] : null;
+  const fermo = (q: number[], m: number[]) => bancoScalare(centri!.frasi, m) - bancoScalare(q, m);
+  const separa = async (righe: { c: { sep?: number }; id: number }[], da: any, media: number[]) => {
+    if (!centri || !righe.length) return;
+    const col = bancoSql`x.vettore_g`, k0 = fermo(q0, media), k1 = q1 ? fermo(q1, media) : 0;
+    const r = await bancoSql`select x.id, 1 - (${col} <=> ${v0}::extensions.vector) as s0, ${q1 ? bancoSql`1 - (${col} <=> ${v1}::extensions.vector)` : bancoSql`0::float8`} as s1,
+      (1 - (${col} <=> ${centri.testo}::extensions.vector)) * ${centri.norma}::float8 as comune from ${da} x where x.id = any(${righe.map((y) => y.id)}::bigint[]) and x.vettore_g is not null`;
+    const per = new Map<number, number>(r.map((y: any) => [Number(y.id), Math.max(Number(y.s0) - Number(y.comune) + k0, q1 ? Number(y.s1) - Number(y.comune) + k1 : -1)]));
+    for (const y of righe) y.c.sep = per.get(y.id) ?? 0;
+  };
+  const diTipo = (t: string) => [...cand.values()].filter((c) => c.tipo === t).map((c) => ({ c, id: c.id }));
+  const separatiP = Promise.all([separa(diTipo("fatto"), T("memoria"), centri?.fatti ?? []), separa(diTipo("ricordo"), T("ricordi"), centri?.fatti ?? []), separa(diTipo("episodio"), T("episodi"), centri?.episodi ?? [])]);
   // l'uso (quante volte sono serviti) per la parte «base» dell'attivazione
   const idFatti = [...cand.values()].filter((c) => c.tipo === "fatto").map((c) => c.id);
   if (idFatti.length) {
     const usi = await bancoSql`select id_fatto, coalesce(usi_lui, 0) * 2 + coalesce(usi_jarvis, 0) as usi from ${T("memoria_uso")} where id_fatto = any(${idFatti}::bigint[])`;
     for (const u of usi) { const c = cand.get(`fatto:${u.id_fatto}`); if (c) c.usi = Number(u.usi) || 0; }
   }
+  await separatiP;
   const t3 = Date.now();
   const maxUsi = Math.max(1, ...[...cand.values()].map((c) => c.usi));
   const tempoMs = quando.getTime();
@@ -451,9 +518,21 @@ async function bancoDelTurno(frase: string, prima: BancoPrima | null, quando: Da
   const dentro = new Set<string>(), davanti = new Set<number>(giaDavanti.map((r: any) => Number(r.id)));
   const fatti: BancoCand[] = [], episodi: BancoCand[] = [];
   let carFatti = 0, carEpisodi = 0;
+  // il cancello: chi non c'entra abbastanza resta fuori, anche se somiglia. Passano comunque il periodo chiesto e, se la frase chiede qualcosa, i primi della classifica
+  const primi = new Set<string>(!centri || !chiede ? [] : tutti.filter((c) => c.tipo !== "episodio").slice(0, P.primi).map((c) => `${c.tipo}:${c.id}`));
+  const primoEp = !centri || !chiede ? undefined : tutti.find((c) => c.tipo === "episodio");
+  const passa = (c: BancoCand): boolean => {
+    if (!centri || (nelTempo && c.tempo && generica)) return true;
+    const sep = c.sep ?? 0;
+    if (nelTempo && c.tempo) return sep >= P.sepTempo;   // chiede una cosa precisa di quel momento
+    if (conModo && c.tipo === "fatto" && bancoRegola(c.categoria, c.testo)) return sep >= (chiede ? P.sepRegola : P.sepRegolaDice) || (chiede && sep >= P.sepPrimi && primi.has(`fatto:${c.id}`));   // una regola su come parlargli torna solo se si parla proprio di quella
+    if (c.tipo === "episodio") return sep >= (chiede ? P.sepEpChiede : P.sepEpDice) || (c === primoEp && sep >= P.sepPrimoEp) || (chiave.has(c.id) && sep >= P.sepLegate && (chiede || chiave.get(c.id)! + P.legame >= P.legataDice));   // richiamata da un suo appunto o da una sua frase: c'entra per quella
+    if (c.categoria === "jarvis") return sep >= P.sepOpinioni || c.via === "contiguità";
+    return sep >= (chiede ? P.sepChiede : P.sepDice) || (sep >= P.sepPrimi && primi.has(`${c.tipo}:${c.id}`));
+  };
   const entra = (c: BancoCand) => {
     const k = `${c.tipo}:${c.id}`;
-    if (dentro.has(k)) return;
+    if (dentro.has(k) || !passa(c)) return;
     if (c.tipo === "episodio") {
       if (davanti.has(c.id)) return;   // c'è già, la mette JARVIS
       const n = Math.min(c.testo.length, dieci && !episodi.length ? BANCO_CAR_EPISODIO_PRIMO : BANCO_CAR_EPISODIO);
@@ -461,6 +540,7 @@ async function bancoDelTurno(frase: string, prima: BancoPrima | null, quando: Da
       episodi.push(c); carEpisodi += n;
     } else {
       const n = Math.min(c.testo.length, BANCO_CAR_RICORDO);
+      if (centri && fatti.length >= (chiede ? P.maxChiede : P.maxDice)) return;
       if (fatti.length >= (dieci ? P.maxFatti : BANCO_MAX_FATTI) || carFatti + n > (dieci ? P.carFatti : BANCO_CAR_FATTI)) return;
       fatti.push(c); carFatti += n;
     }
@@ -535,10 +615,12 @@ async function bancoDelTurno(frase: string, prima: BancoPrima | null, quando: Da
     const ord = appuntiRighe.map((a: any) => ({ a, v: voto(a) })).sort((x: any, y: any) => y.v - x.v || Number(x.a.id) - Number(y.a.id));
     const gia = [...fatti.map((c) => c.testo), ...nucleo.map((r: any) => String(r.fatto ?? ""))].map((t) => ({ r: bancoRadiciDi(t) }));
     let car = 0;
+    const k0 = centri?.appunti.length ? fermo(q0, centri.appunti) : 0, k1 = centri?.appunti.length && q1 ? fermo(q1, centri.appunti) : 0;
+    const sepApp = (a: any) => Math.max(Number(a.sem) - Number(a.comune) + k0, q1 ? Number(a.sem2) - Number(a.comune) + k1 : -1);
     for (const { a, v } of ord) {
-      if (appunti.length >= P.appunti || v < ord[0].v - P.scartoAppunti) break;
+      if (appunti.length >= (chiede ? P.appunti : P.appuntiDice) || v < ord[0].v - P.scartoAppunti) break;
       const testo = bancoTaglia(String(a.testo), 240);
-      if (v < P.semMostra || car + testo.length > P.carAppunti) continue;
+      if ((centri?.appunti.length ? v < P.semAppunti || sepApp(a) < (chiede ? P.sepAppChiede : P.sepAppDice) : v < P.semMostra) || car + testo.length > P.carAppunti) continue;
       if (gia.some((g) => { const c = sonnoContenuto(testo, g.r); return c.quota >= SONNO_DOPPIONE && !c.manca.some((x) => /\d/.test(x)); })) continue;
       appunti.push({ testo, data: new Date(a.data), episodio: Number(a.episodio), sem: v, id: Number(a.id) }); car += testo.length;
     }
@@ -575,7 +657,7 @@ async function bancoDelTurno(frase: string, prima: BancoPrima | null, quando: Da
   // CONTIGUITÀ: i fatti nati insieme a un ricordo forte (stessi 3 minuti, stesso argomento) tornano con lui
   const ancore = fatti.filter((c) => c.tipo === "fatto" && c.categoria !== "jarvis" && c.att >= BANCO_FORTE).sort((a, b) => b.att - a.att).slice(0, 3);
   let legati = 0;
-  if (ancore.length) {
+  if (ancore.length && chiede) {
     const vicini = await bancoSql`
       select m2.id, m2.fatto as testo, m2.categoria, m2.creata as data, a.id as ancora, 1 - (m2.vettore_g <=> a.vettore_g) as sem
         from ${T("memoria")} a join ${T("memoria")} m2
@@ -587,7 +669,8 @@ async function bancoDelTurno(frase: string, prima: BancoPrima | null, quando: Da
       if (idNucleo.has(Number(v.id)) || dentro.has(`fatto:${v.id}`)) continue;
       const anc = ancore.find((a) => a.id === Number(v.ancora));
       const c: BancoCand = { tipo: "fatto", id: Number(v.id), testo: String(v.testo ?? ""), categoria: v.categoria ? String(v.categoria) : null,
-        data: new Date(v.data), sem: Number(v.sem) || 0, lex: 0, tempo: false, usi: 0, att: (anc?.att ?? BANCO_FORTE) - 0.03, via: "contiguità" };
+        data: new Date(v.data), sem: Number(v.sem) || 0, lex: 0, tempo: false, usi: 0, att: (anc?.att ?? BANCO_FORTE) - 0.03, via: "contiguità", sem0: 0 };
+      if (centri) await separa([{ c, id: c.id }], T("memoria"), centri.fatti);
       const prima0 = fatti.length; entra(c); if (fatti.length > prima0) legati++;
     }
   }
@@ -600,7 +683,7 @@ async function bancoDelTurno(frase: string, prima: BancoPrima | null, quando: Da
   // ricordo più vicino. Sotto 0,66: 9 mai dette su 20 riconosciute, e avvisi a torto 1 su 100. L'avviso esce solo se la frase chiede qualcosa del passato.
   const piuVicino = Math.max(0, ...(semPerIndizio[0] ?? []).filter((r: any) => r.categoria !== "jarvis").map((r: any) => Number(r.sem) || 0), ...appuntiRighe.map((r: any) => Number(r.sem) || 0));
   const conSapere = organi.sapere === true && !riserva && !!v0;
-  const forte = conSapere ? piuVicino >= BANCO_SO || (nelTempo && (tempoRighe.length > 0 || diarioRighe.length > 0)) || !bancoCercaPassato(frase) : forteV11;
+  const forte = conSapere ? piuVicino >= BANCO_SO || (nelTempo && (tempoRighe.length > 0 || diarioRighe.length > 0)) || !bancoCercaPassato(frase) || (!!centri && !bancoPersonale(frase) && !df.some((r: any) => r.nome === true)) : forteV11;   // o c'è il nome di qualcuno o di qualcosa che conoscono
 
   const righe = fatti.map((c) => c.tipo === "ricordo"
     ? `(ricordo${c.categoria ? ` · ${c.categoria}` : ""}, ${bancoQuando(c.data)}) ${bancoTaglia(c.testo, BANCO_CAR_RICORDO)}`
@@ -623,12 +706,12 @@ async function bancoDelTurno(frase: string, prima: BancoPrima | null, quando: Da
     conti: { banco_fatti: fatti.length, banco_episodi: episodi.length, banco_legati: legati, ...(notte ? { banco_appunti: appunti.length, banco_richiamate: richiamate } : {}), ...(organi.seguito === true ? { banco_seguiti: seguiti.length } : {}), banco_parole: paroleBuone.length,
       banco_tempo: finestra ? 1 : 0, banco_forte: forte ? 1 : 0, ...(conSapere ? { banco_vicino: +piuVicino.toFixed(3) } : {}), banco_indizi: vettori.length, banco_riserva: riserva ? 1 : 0, banco_ms: Date.now() - t0,
       banco_ms_vettori: msVettori, banco_ms_fase1: t1 - t0, banco_ms_cerca: t2 - t1, banco_ms_uso: t3 - t2, banco_ms_legati: t4 - t3 },
-    ...(diagnosi ? { regole, candidati: tutti.slice(0, 25).map((c) => ({ tipo: c.tipo, id: c.id, cat: c.categoria, via: c.via,
-      sem: +c.sem.toFixed(3), att: +c.att.toFixed(3), peso_parole: c.pesoParole === undefined ? null : +c.pesoParole.toFixed(2),
+    ...(diagnosi ? { regole, candidati: tutti.slice(0, 60).map((c) => ({ tipo: c.tipo, id: c.id, cat: c.categoria, via: c.via,
+      sem: +c.sem.toFixed(3), sem0: +c.sem0.toFixed(3), sep: c.sep === undefined ? null : +c.sep.toFixed(3), att: +c.att.toFixed(3), peso_parole: c.pesoParole === undefined ? null : +c.pesoParole.toFixed(2),
       ore: +((tempoMs - c.data.getTime()) / 3_600_000).toFixed(1), dentro: dentro.has(`${c.tipo}:${c.id}`), testo: bancoTaglia(c.testo, 70) })),
       ...(notte ? { appunti: appunti.map((a) => ({ id: a.id, episodio: a.episodio, voto: +a.sem.toFixed(3), testo: bancoTaglia(a.testo, 70) })), legate: legate.map(([e, x]) => ({ episodio: e, voto: +x.toFixed(3), dentro: dentro.has(`episodio:${e}`) })) } : {}),
       ...(organi.seguito === true ? { seguiti: seguiti.map((x) => ({ tipo: x.tipo, id: x.id, vale: +x.vale.toFixed(3), sem: +x.sem.toFixed(3), testo: bancoTaglia(x.testo, 160) })) } : {}),
-      parole: paroleBuone, finestra: finestra ? [finestra.da.toISOString(), finestra.a.toISOString()] : null } : {}),
+      chiede, parole: paroleBuone, finestra: finestra ? [finestra.da.toISOString(), finestra.a.toISOString()] : null } : {}),
   } as BancoTurno;
 }
 // ═══════════════ fine dell'organo 1 ═══════════════
