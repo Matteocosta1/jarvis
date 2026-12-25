@@ -12,8 +12,9 @@ ora=int(datetime(2026,12,20,20,0,tzinfo=timezone(timedelta(hours=1))).timestamp(
 M=[{"n":f"m{d['ep']}","tipo":"conversazioni","meta":"mie","domanda":d["domanda"],"chiavi":d["chiavi"],"minimo":1,"mio":True} for d in json.load(open('/home/claude/lab/sonno/domande.json'))]
 def richiesta(e,modo):
     b=corpo(e,not modo.startswith("JARVIS")) if not e.get("mio") else {"a_secco":True,"adesso":ora,"organi":{"banco":not modo.startswith("JARVIS")},"dispositivo":"iphone","strumenti_client":[],"messaggi":[{"role":"user","content":e["domanda"],"quando":ora}]}
-    if modo in ("notte","tutti"): b["organi"]["sonno"]=giro
-    if modo in ("tempo","tutti"): b["organi"]["tempo"]=True
+    if modo in ("notte","tutti","clone"): b["organi"]["sonno"]=giro
+    if modo in ("tempo","tutti","clone"): b["organi"]["tempo"]=True
+    if modo=="clone": b["organi"].update({"sapere":True,"continuita":True})   # tutto quello che c'è, più i pezzi di JARVIS
     return b
 def una(a):
     e,modo=a; t=time.time(); r=chiedi(richiesta(e,modo),9005 if modo=="JARVIS" else 9001)   # 9005: la versione 23, col tetto di 400 come JARVIS

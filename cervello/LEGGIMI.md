@@ -87,6 +87,29 @@ Quando esce l'avviso «se non c'è, dillo invece di inventare». Regola di prima
 
 Dice solo quando avvisare: se Claude poi inventa meno lo dirà la prova col modello.
 
+## A discorso iniziato (25 dic)
+
+42 frasi vere su 45 arrivano a conversazione già aperta, non come prima frase. Lì JARVIS cerca fra le conversazioni solo se la frase ha certe parole («l'altra
+volta», «ne abbiamo già parlato»), e sempre con l'ultima frase da sola. Risposte già davanti a Claude:
+
+| | JARVIS | banco | clone completo |
+|---|---|---|---|
+| esame, prima frase (80) | 71 | 77 | 78 |
+| esame, discorso iniziato (80) | 69 | 77 | 78 |
+| conversazioni, prima frase (85) | 58 | 66 | 77 |
+| conversazioni, discorso iniziato (85) | 11 | 66 | 76 |
+| seguiti («e quanto costava?») (30) | 3 | 24 | 30 |
+| dopo un cambio d'argomento (25) | 3 | 21 | 22 |
+| nomi storpiati dalla voce (31; scritti giusti: 26, 28, 31) | 18 | 21 | 29 |
+| conversazioni con anche una parte privata, prima frase e discorso iniziato (12) | 9, 3 | 5, 5 | 9, 9 |
+
+JARVIS può sempre andare a cercare con uno strumento: è una chiamata in più, e qui non è contata.
+
+`organi.continuita` rimette accanto al banco i pezzi di JARVIS che il banco copriva: le due conversazioni delle ultime 48 ore, la parte privata col suo permesso,
+«prima della pausa», «ne abbiamo già parlato»; e fa richiamare anche le conversazioni con una parte privata (dal riassunto che si può dire). Con tutto acceso il
+clone non perde contro JARVIS in nessuna di queste prove. Memoria mandata a ogni frase vera, in media: JARVIS 5.094 caratteri, clone completo 4.088.
+Dal Mac niente appunti né conversazioni, in vetrina niente parte privata (`sonno/privato.py`).
+
 Il nucleo del clone tiene 1.000 fatti invece di 400 (il signore, 25 dic). Con 792 fatti di nucleo trova 2 domande in più su 165.
 
 Controlli a ogni costruzione: `sonno/prova_controllo.sh` e `tempo/prova_tempo.sh` (esempi inventati), `sonno/uguale_spento.py` (con gli organi nuovi spenti le

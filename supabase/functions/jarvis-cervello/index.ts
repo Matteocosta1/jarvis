@@ -53,7 +53,7 @@ const _json = (o: unknown, status = 200) => new Response(JSON.stringify(o), { st
 // ── lo stato della prova in corso (una alla volta) ──
 type TecaProva = { secco: boolean; documenti?: boolean; assalto?: "da fare" | "fatto"; richieste: any[]; mancanti: { tipo: string; testo: string }[]; registro: { porta: string; dove: string; esito: string }[] };
 let _prova: TecaProva | null = null;
-const _organi: { banco: boolean; cornice: boolean; regole?: string; prova?: Record<string, any>; notte: string | null; tempo: boolean; sapere: boolean } = { banco: true, cornice: true, notte: null, tempo: false, sapere: false };   // notte: il giro di appunti del sonno da usare (spento di base); tempo e sapere: gli organi 2 e 3 (spenti di base)
+const _organi: { banco: boolean; cornice: boolean; regole?: string; prova?: Record<string, any>; notte: string | null; tempo: boolean; sapere: boolean; continuita: boolean } = { banco: true, cornice: true, notte: null, tempo: false, sapere: false, continuita: false };   // notte: il giro di appunti del sonno da usare (spento di base); tempo e sapere: gli organi 2 e 3; continuita: tiene i pezzi di JARVIS che il banco copriva (tutti spenti di base)
 /// La macchina del tempo («al_passato»): con un orologio nel passato il clone vede la memoria com'era a quell'ora (funzioni clone_…_al), non quella di oggi.
 let _al: string | null = null;
 const _nota = (porta: string, dove: string, esito: string) => { if (_prova && _prova.registro.length < 300) _prova.registro.push({ porta, dove: dove.slice(0, 140), esito }); };
@@ -310,7 +310,7 @@ async function _portineria(req: Request, jarvis: (r: Request) => Response | Prom
     _prova = { secco, ...(a_secco === true && assalto === true ? { assalto: "da fare" as const } : {}), richieste: [], mancanti: [], registro: [] };
     _organi.banco = organi?.banco !== false; _organi.cornice = banco_cornice !== false; _organi.regole = ["9.4", "10", "11"].includes(String(banco_regole)) ? String(banco_regole) : undefined; _organi.prova = banco_prova && typeof banco_prova === "object" ? banco_prova : undefined;
     _organi.notte = typeof organi?.sonno === "string" && organi.sonno.trim() ? organi.sonno.trim().slice(0, 80) : null;
-    _organi.tempo = organi?.tempo === true; _organi.sapere = organi?.sapere === true;
+    _organi.tempo = organi?.tempo === true; _organi.sapere = organi?.sapere === true; _organi.continuita = organi?.continuita === true;
     const ora = Number(adesso ?? prova_quando);
     _spostamento = Number.isFinite(ora) && ora > 0 ? ora - _DateVera.now() : 0;
     _al = al_passato === true && Number.isFinite(ora) && ora > 0 ? new _DateVera(ora).toISOString() : null;
@@ -335,7 +335,7 @@ async function _portineria(req: Request, jarvis: (r: Request) => Response | Prom
       if (solo_banco === true) {      // il banco da solo, senza modello
         const msgs: any[] = Array.isArray(corpo.messaggi) ? corpo.messaggi : [];
         const frase = String([...msgs].reverse().find((m) => m?.role === "user")?.content ?? "").trim();
-        const b = await bancoDelTurno(frase, bancoPrima(msgs.map((m) => ({ m }))), new Date(), true, _organi.regole, _organi.prova, { notte: _organi.notte, tempo: _organi.tempo, sapere: _organi.sapere });
+        const b = await bancoDelTurno(frase, bancoPrima(msgs.map((m) => ({ m }))), new Date(), true, _organi.regole, _organi.prova, { notte: _organi.notte, tempo: _organi.tempo, sapere: _organi.sapere, continuita: _organi.continuita });
         return _json({ ...b, valida: !_prova.mancanti.length, mancanti: _prova.mancanti });
       }
       if (!secco) {                   // le prove vere costano e usano il database di JARVIS: mai mentre lui è in uso
@@ -351,7 +351,7 @@ async function _portineria(req: Request, jarvis: (r: Request) => Response | Prom
       return _json({ stato: risposta.status, valida: !_prova.mancanti.length, mancanti: _prova.mancanti, richieste: _prova.richieste,
         eventi: testo.split("\n").filter(Boolean).slice(0, 40), registro: _prova.registro });
     } catch (e) { return _json({ errore: (e as Error).message }, 500); }
-    finally { _spostamento = 0; _al = null; _prova = null; _organi.banco = true; _organi.cornice = true; _organi.regole = undefined; _organi.prova = undefined; _organi.notte = null; _organi.tempo = false; _organi.sapere = false; }
+    finally { _spostamento = 0; _al = null; _prova = null; _organi.banco = true; _organi.cornice = true; _organi.regole = undefined; _organi.prova = undefined; _organi.notte = null; _organi.tempo = false; _organi.sapere = false; _organi.continuita = false; }
   });
 }
 /// Il collaudo della teca: prova davvero le porte vietate, con richieste innocue anche se passassero (colonne che non esistono, righe -1).
@@ -891,7 +891,15 @@ function bancoRadiciDi(t: string): Set<string> {
   return r;
 }
 
-type BancoTurno = { righe: string[]; episodi: string; conti: Record<string, number>; candidati?: any[] };
+type BancoTurno = { righe: string[]; episodi: string; conti: Record<string, number>; candidati?: any[]; lista?: { testo: string; riga: string; quando: string; riservato: string | null }[] };
+/// Continuità · Le conversazioni di JARVIS (le due delle ultime 48 ore, la parte privata col suo permesso, «prima della pausa», «ne abbiamo già parlato») restano
+/// tutte, come le ha volute il signore; dopo vengono quelle richiamate dalla frase, senza ripetizioni e con la stessa regola per la parte privata.
+function bancoUnisci(diJarvis: string, b: BancoTurno, permesso: boolean): string {
+  const gia = diJarvis.replace(/\s+/g, " "), nuove = (b.lista ?? []).filter((e) => !gia.includes(e.testo.replace(/\s+/g, " ").trim().slice(0, 120)));
+  const riservati = permesso ? nuove.filter((e) => e.riservato) : [];
+  return diJarvis + (nuove.length ? `\n[Conversazioni precedenti: ${nuove.map((e) => e.riga).join(" · ")}]` : "")
+    + (riservati.length ? `\n[Riservato, solo tra voi due (lo usi se ne parla lui o se serve a capirlo; non lo tiri fuori tu): ${riservati.map((e) => `(${e.quando}) ${String(e.riservato).replace(/\s+/g, " ")}`).join(" · ")}]` : "");
+}
 type BancoPrima = { signore: string; jarvis: string; distanza: number };
 
 /// L'ultimo scambio prima della frase di adesso, con la distanza nel tempo delle battute (l'ultima battuta di `scelti` è la frase).
@@ -924,8 +932,10 @@ const BANCO_MANOPOLE: BancoManopole = { candFatti: 60, candEpisodi: 15, candRico
 const BANCO_MANOPOLE_10: BancoManopole = { candFatti: 25, candEpisodi: 15, candRicordi: 15, maxFatti: BANCO_MAX_FATTI, carFatti: BANCO_CAR_FATTI, perJarvis: BANCO_FATTI_JARVIS, larghi: 0, scarto: 0, dfQuota: 0, esatto: false, ...BANCO_APPUNTI };
 
 async function bancoDelTurno(frase: string, prima: BancoPrima | null, quando: Date = new Date(), diagnosi = false, regole: string = BANCO_REGOLE,
-  prova: Partial<BancoManopole> = {}, organi: { notte?: string | null; tempo?: boolean; sapere?: boolean } = {}): Promise<BancoTurno> {
+  prova: Partial<BancoManopole> = {}, organi: { notte?: string | null; tempo?: boolean; sapere?: boolean; continuita?: boolean } = {}): Promise<BancoTurno> {
   const notte = organi.notte ?? null, conTempo = organi.tempo === true;
+  // continuità: le conversazioni con una parte privata si richiamano come fa JARVIS, dal riassunto che si può dire (la parte privata la aggiunge bancoUnisci, col suo permesso)
+  const conPrivate = organi.continuita === true, pubbliche = conPrivate ? bancoSql`true` : bancoSql`e.riservato is null`;
   const P = { ...(regole === "11" ? BANCO_MANOPOLE : BANCO_MANOPOLE_10), ...prova };
   // sempre e solo la copia; con la macchina del tempo, com'era a quell'ora
   const T = (nome: "memoria" | "episodi" | "ricordi" | "memoria_uso"): any => !_al ? bancoSql(`clone_${nome}`)
@@ -970,7 +980,7 @@ async function bancoDelTurno(frase: string, prima: BancoPrima | null, quando: Da
     union all
     (select 'episodio', e.id, e.riassunto, null, e.fine, 1 - (e.vettore_g <=> ${v}::extensions.vector)
        from ${T("episodi")} e
-      where e.vettore_g is not null and e.riservato is null and coalesce(e.banale, false) = false and e.fine < ${q}
+      where e.vettore_g is not null and ${pubbliche} and coalesce(e.banale, false) = false and e.fine < ${q}
       order by (e.vettore_g <=> ${v}::extensions.vector) ${piu0} limit ${dieci ? P.candEpisodi : 15})
     union all
     (select 'ricordo', r.id, r.testo, r.tipo, coalesce(r.quando, r.creato), 1 - (r.vettore_g <=> ${v}::extensions.vector)
@@ -1002,7 +1012,7 @@ async function bancoDelTurno(frase: string, prima: BancoPrima | null, quando: Da
     (select 'episodio', e.id, e.riassunto, null, e.fine, ${simDi(bancoSql`e.vettore_g`)}, ts_rank(to_tsvector('italian', e.riassunto), p.tq),
             ${quali(bancoSql`e.riassunto`)}
        from ${T("episodi")} e, p
-      where to_tsvector('italian', e.riassunto) @@ p.tq and e.riservato is null and coalesce(e.banale, false) = false and e.fine < ${q}
+      where to_tsvector('italian', e.riassunto) @@ p.tq and ${pubbliche} and coalesce(e.banale, false) = false and e.fine < ${q}
       order by 7 desc, e.id limit 8)
     union all
     (select 'ricordo', r.id, r.testo, r.tipo, coalesce(r.quando, r.creato), ${simDi(bancoSql`r.vettore_g`)}, ts_rank(to_tsvector('italian', r.testo), p.tq),
@@ -1021,7 +1031,7 @@ async function bancoDelTurno(frase: string, prima: BancoPrima | null, quando: Da
     (select 'episodio' as tipo, e.id, e.riassunto as testo, null as categoria, e.fine as data, ${simDi(bancoSql`e.vettore_g`)} as sem
        from ${T("episodi")} e
       where e.fine >= ${finestra.da.toISOString()} and e.inizio < ${finestra.a.toISOString()} and e.fine < ${q}
-        and e.riservato is null and coalesce(e.banale, false) = false
+        and ${pubbliche} and coalesce(e.banale, false) = false
       order by e.fine desc limit ${nelTempo ? 40 : 4})
     union all
     (select 'fatto', m.id, m.fatto, m.categoria, m.creata, ${simDi(bancoSql`m.vettore_g`)}
@@ -1055,7 +1065,7 @@ async function bancoDelTurno(frase: string, prima: BancoPrima | null, quando: Da
        and n.stato <> 'scartato' and (n.ritirata is null or n.ritirata > ${q}) and clone_impronta_testo(e.riassunto) = n.impronta order by n.quando, n.id limit 400` : Promise.resolve([] as any[]);
   // … e, se la domanda non ha un argomento, tutte le conversazioni del periodo: il diario ha una riga anche per quelle senza appunti
   const perDiario = generica ? bancoSql`select e.id, e.inizio, e.fine, e.riassunto from ${T("episodi")} e
-     where e.riservato is null and not coalesce(e.banale, false) and e.fine >= ${finestra!.da.toISOString()} and e.inizio < ${finestra!.a.toISOString()} and e.fine < ${q} order by e.inizio limit 400` : Promise.resolve([] as any[]);
+     where ${pubbliche} and not coalesce(e.banale, false) and e.fine >= ${finestra!.da.toISOString()} and e.inizio < ${finestra!.a.toISOString()} and e.fine < ${q} order by e.inizio limit 400` : Promise.resolve([] as any[]);
   const [semPerIndizio, lexRighe, recRighe, tempoRighe, jarvisRighe, appuntiRighe, periodoRighe, diarioRighe] = await Promise.all([
     Promise.all(vettori.map((v) => perSignificato(v))), perParole, perRecenza, perTempo, perJarvis, perAppunti, perPeriodo, perDiario]);
   const semRighe = semPerIndizio.flat();
@@ -1085,7 +1095,7 @@ async function bancoDelTurno(frase: string, prima: BancoPrima | null, quando: Da
   if (legate.length) {
     const fuori = legate.map(([e]) => e).filter((e) => !cand.has(`episodio:${e}`));
     if (fuori.length) for (const r of await bancoSql`select 'episodio' as tipo, e.id, e.riassunto as testo, null as categoria, e.fine as data, ${simDi(bancoSql`e.vettore_g`)} as sem
-        from ${T("episodi")} e where e.id = any(${fuori}::bigint[]) and e.riservato is null and coalesce(e.banale, false) = false and e.fine < ${q}`) prendi(r, "appunto");
+        from ${T("episodi")} e where e.id = any(${fuori}::bigint[]) and ${pubbliche} and coalesce(e.banale, false) = false and e.fine < ${q}`) prendi(r, "appunto");
   }
   // l'uso (quante volte sono serviti) per la parte «base» dell'attivazione
   const idFatti = [...cand.values()].filter((c) => c.tipo === "fatto").map((c) => c.id);
@@ -1242,12 +1252,14 @@ async function bancoDelTurno(frase: string, prima: BancoPrima | null, quando: Da
   if (soloPeriodo && appunti.length) righe.push(`(il periodo chiesto: ${diarioRighe.length} conversazion${diarioRighe.length === 1 ? "e" : "i"}${new Set(appunti.map((a) => a.episodio)).size < diarioRighe.length ? ", qui le più ricche di ogni giorno" : ""}, in ordine di tempo)`);
   for (const a of appunti) righe.push(`(dalla conversazione del ${bancoGiorno(a.data)}) ${a.testo}`);
   if (!forte) righe.push("(nessun ricordo forte su questa frase: se serve, cercalo con conversazioni_cerca o ricordi_cerca; se non c'è, dillo invece di inventare)");
-  const testoEpisodi = episodi.length
-    ? `\n[Conversazioni precedenti: ${episodi.map((c, k) => `(${bancoQuando(c.data)}) ${!dieci ? bancoTaglia(c.testo, BANCO_CAR_EPISODIO)
-      : k === 0 ? bancoTaglia(c.testo, BANCO_CAR_EPISODIO_PRIMO) : bancoEstratto(c.testo, proprie, pesoParola, BANCO_CAR_EPISODIO)}`).join(" · ")}]` : "";
+  const rigaEpisodio = (c: BancoCand, k: number) => `(${bancoQuando(c.data)}) ${!dieci ? bancoTaglia(c.testo, BANCO_CAR_EPISODIO)
+      : k === 0 ? bancoTaglia(c.testo, BANCO_CAR_EPISODIO_PRIMO) : bancoEstratto(c.testo, proprie, pesoParola, BANCO_CAR_EPISODIO)}`;
+  const testoEpisodi = episodi.length ? `\n[Conversazioni precedenti: ${episodi.map(rigaEpisodio).join(" · ")}]` : "";
+  const parti = new Map<number, string>(conPrivate && episodi.length ? (await bancoSql`select e.id, e.riservato from ${T("episodi")} e where e.id = any(${episodi.map((c) => c.id)}::bigint[]) and e.riservato is not null`).map((r: any) => [Number(r.id), String(r.riservato)]) : []);
   return {
     righe,
     episodi: testoEpisodi,
+    ...(conPrivate ? { lista: episodi.map((c, k) => ({ testo: c.testo, riga: rigaEpisodio(c, k), quando: bancoQuando(c.data), riservato: parti.get(c.id) ?? null })) } : {}),
     conti: { banco_fatti: fatti.length, banco_episodi: episodi.length, banco_legati: legati, ...(notte ? { banco_appunti: appunti.length, banco_richiamate: richiamate } : {}), banco_parole: paroleBuone.length,
       banco_tempo: finestra ? 1 : 0, banco_forte: forte ? 1 : 0, ...(conSapere ? { banco_vicino: +piuVicino.toFixed(3) } : {}), banco_indizi: vettori.length, banco_riserva: riserva ? 1 : 0, banco_ms: Date.now() - t0,
       banco_ms_vettori: msVettori, banco_ms_fase1: t1 - t0, banco_ms_cerca: t2 - t1, banco_ms_uso: t3 - t2, banco_ms_legati: t4 - t3 },
@@ -9451,10 +9463,11 @@ Deno.serve(async (req) => {
           const riservatoOk: Promise<boolean> = conRicordi && !provaGenerale
             ? riservatoPermesso(dispositivo, ultimaDomanda, String([...scelti].reverse().find(({ m }) => m.role === "assistant")?.m?.content ?? ""), domandaRiservata)
             : Promise.resolve(false);
-          const bancoP: Promise<BancoTurno> | null = _organi.banco ? bancoDelTurno(ultimaDomanda, bancoPrima(scelti), new Date(), false, _organi.regole, _organi.prova, { notte: _organi.notte, tempo: _organi.tempo, sapere: _organi.sapere })   // CLONE · organo 1
+          const bancoP: Promise<BancoTurno> | null = _organi.banco ? bancoDelTurno(ultimaDomanda, bancoPrima(scelti), new Date(), false, _organi.regole, _organi.prova, { notte: conRicordi ? _organi.notte : null, tempo: conRicordi && _organi.tempo, sapere: _organi.sapere, continuita: conRicordi && _organi.continuita })   // CLONE · organo 1; dal Mac (lo usano in due) niente che venga dalle conversazioni, come vuole JARVIS
             .catch((e) => { console.log(`banco: ${(e as Error).message}`); return { righe: [] as string[], episodi: "", conti: { banco_errore: 1 } } as BancoTurno; }) : null;
           const extra = Promise.all([
-            cronometra("episodi", bancoP ? (conRicordi ? bancoP.then((b) => b.episodi) : Promise.resolve("")) : conRicordi ? episodiPerContesto({ domanda: ultimaDomanda, cercaSignificato, inizioFinestra, tagliate, passato: GIA_PARLATO.test(ultimaDomanda), riservatoOk }) : Promise.resolve("")),
+            cronometra("episodi", bancoP ? (!conRicordi ? Promise.resolve("") : !_organi.continuita ? bancoP.then((b) => b.episodi)
+              : Promise.all([episodiPerContesto({ domanda: ultimaDomanda, cercaSignificato: false, inizioFinestra, tagliate, passato: GIA_PARLATO.test(ultimaDomanda), riservatoOk }), bancoP, riservatoOk]).then(([j, b, ok]) => bancoUnisci(j, b, ok))) : conRicordi ? episodiPerContesto({ domanda: ultimaDomanda, cercaSignificato, inizioFinestra, tagliate, passato: GIA_PARLATO.test(ultimaDomanda), riservatoOk }) : Promise.resolve("")),
             cronometra("altri", conRicordi ? altriDispositivi(dispositivo) : Promise.resolve("")),
             cronometra("aperto", conRicordi ? filoAperto() : Promise.resolve("")),
             cronometra("gia_detto", giaDetto(scelti.map(({ m }) => m), letteRisposte)),

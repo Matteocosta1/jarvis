@@ -10,7 +10,7 @@ A={}; [A.setdefault(e,[]).append(norm(t)) for e,t in sq(f"select episodio,testo 
 F={i:[x for x in re.split(r'(?<=[.!?;])\s+(?=[A-ZÈÀÉ«"(])',t) if len(x)>=40] or [t[:60]] for i,_,_,t in C}
 def d(s): return datetime.fromisoformat(s if ' ' in s else s+' 00:00').replace(tzinfo=Z)
 Q=[l.rstrip("\n").split("|") for l in open('/home/claude/lab/sonno/domande_tempo.txt') if l.strip()]
-MODI={"JARVIS":(9005,{"banco":False}),"banco":(9001,{"banco":True}),"notte":(9001,{"banco":True,"sonno":giro}),"tempo":(9001,{"banco":True,"sonno":giro,"tempo":True}),"tempo senza notte":(9001,{"banco":True,"tempo":True})}
+MODI={"JARVIS":(9005,{"banco":False}),"banco":(9001,{"banco":True}),"notte":(9001,{"banco":True,"sonno":giro}),"tempo":(9001,{"banco":True,"sonno":giro,"tempo":True}),"tempo senza notte":(9001,{"banco":True,"tempo":True}),"clone":(9001,{"banco":True,"sonno":giro,"tempo":True,"sapere":True,"continuita":True})}
 if __name__=="__main__":
     tot={m:[0,0,0,0,0,0] for m in MODI}; gg={i:a.astimezone(Z).date() for i,a,b,_ in C}; dett="--dettagli" in sys.argv
     for q in Q:
