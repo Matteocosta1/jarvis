@@ -31,8 +31,12 @@ Prova di crescita (`laboratorio/crescita/`): la memoria del laboratorio cresce c
 | 1.908 | 61 | 65 | 72 |
 | 3.753 | 54–56 | 58–62 | 71–73 |
 
-Sulla metà chiusa, a 3.753 fatti: banco 11 contro JARVIS +9, −0 in tutte e tre le estrazioni. Quello che resta sbagliato sta quasi tutto nelle
-conversazioni: riassunti lunghi con tanti argomenti, che il significato trova male.
+Sulla metà chiusa, a 3.753 fatti: banco 11 contro JARVIS +9, −0 in tutte e tre le estrazioni.
+
+Il punto debole che resta sono le conversazioni. Stima solo sui ricordi veri (`stima_vera.py`), con dieci volte tanti: il fatto giusto è fra i
+primi 12 nel 77 %, la conversazione giusta fra le prime 3 (stesso spazio) nel 39 %. Provato a spezzarle in pezzi di due frasi, ognuno col suo
+vettore: da 12 a 16 domande su 39, poco. Attenzione: i ricordi finti facevano sembrare quell'idea molto migliore (24–26), perché nei finti il
+voto dell'intera e quello del pezzo erano meno legati che nei veri (0,35 contro 0,78). La strada è il sonno: portare nei fatti quello che conta.
 
 Controlli a ogni costruzione: `uguali.py` (stessi ricordi del clone di prima), `identico.py` (con il banco spento la richiesta a Claude è
 identica a quella di JARVIS senza modifiche), `prova_teca` (le porte vietate), `assalto` (tutti gli strumenti insieme),
