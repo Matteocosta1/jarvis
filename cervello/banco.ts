@@ -1,7 +1,6 @@
-// ═══════════════ ORGANO 1 · IL BANCO v9 (memoria di lavoro) ═══════════════
-// v8 (8 dic) ha perso la prova alla cieca 7 a 2 (3 pari): troppo stretto, lasciava fuori i ricordi piccoli (sul caffè il ginseng
-// a 0,667 e il caffè a 50 centesimi del mercoledì a 0,682, sotto la soglia di 0,69; su «cosa mi piace da Fede» il fatto giusto
-// a 0,688). v9 richiama come la memoria umana, in due tempi:
+// ═══════════════ ORGANO 1 · IL BANCO v10 (memoria di lavoro) ═══════════════
+// v8 (8 dic) ha perso la prova alla cieca 7 a 2 (3 pari): troppo stretto, lasciava fuori i ricordi piccoli, di poco sotto la soglia di
+// 0,69. v9 richiama come la memoria umana, in due tempi:
 // 1. ATTIVAZIONE da più indizi insieme (ACT-R: attivazione = base, cioè recenza e uso, + contesto): il significato della frase
 //    (e dell'ultimo scambio, se è di pochi minuti fa), le PAROLE e i NOMI della frase («caffè», «Fede»: il significato da solo
 //    li perde, la ricerca per parole li trova, come in Contextual Retrieval di Anthropic), il TEMPO quando la frase lo nomina
@@ -12,6 +11,14 @@
 //    numero di ricordi). Le cose dette nelle ultime 3 ore ci sono sempre. Le opinioni di JARVIS solo se richiamate forte o
 //    legate a un ricordo forte. Se niente è richiamato forte, la riga «non so» manda agli strumenti invece di inventare.
 // Con «quando» (prove) il banco vede solo la memoria che c'era in quel momento (episodi già finiti, fatti già salvati).
+// v10 (25 dic, dopo il primo voto dell'esame: 68 contro i 71 di JARVIS su 80): MAI MENO DI JARVIS.
+// · i ricordi che JARVIS avrebbe trovato da solo ci sono sempre, con le sue stesse regole (i 12 fatti più vicini da 0,65 in su; le due
+//   conversazioni più vicine da 0,64 in su, a inizio discorso o se si parla del passato): la soglia di 0,70 lasciava fuori quello
+//   giusto per un soffio (0,653, 0,661, 0,683). Restano fuori solo le opinioni di JARVIS su sé stesso (soglia loro, più alta);
+// · delle conversazioni la più richiamata entra intera, delle altre le frasi che c'entrano con la domanda (prima i primi 500 caratteri:
+//   68 su 100 sono più lunghe, e il taglio cadeva anche a metà della risposta);
+// · l'indizio della FONTE: «cosa mi avevi consigliato», «ti avevo detto» chiedono una conversazione, non un fatto (specificità della
+//   codifica, Tulving e Thomson 1973): una conversazione che ha le parole della frase entra anche se è un po' meno vicina.
 const bancoSql = tecaSql;   // solo lettura, sulla copia (vedi la teca)
 const BANCO_CATEGORIE_NUCLEO = ["profilo", "persone", "casa", "lessico"];
 const BANCO_DIM = 768;
@@ -23,6 +30,11 @@ const BANCO_PESO_PAROLE = 0.05, BANCO_PESO_RECENZA = 0.04, BANCO_PESO_USO = 0.01
 const BANCO_ORE_RECENTI = 48, BANCO_ORE_SEMPRE = 3, BANCO_CONTESTO_MIN = 10;
 const BANCO_CAR_FATTI = 3600, BANCO_MAX_FATTI = 14, BANCO_CAR_EPISODI = 1500, BANCO_MAX_EPISODI = 3;
 const BANCO_CAR_RICORDO = 400, BANCO_CAR_EPISODIO = 500;
+const BANCO_REGOLE = "10";           // le prove possono chiedere le regole di prima («9.4»), per confrontare
+const BANCO_SEM_JARVIS = 0.65, BANCO_FATTI_JARVIS = 12, BANCO_SEM_JARVIS_EPISODI = 0.64, BANCO_EPISODI_JARVIS = 2;   // le soglie di JARVIS (taratura del 20 nov)
+const BANCO_CAR_EPISODIO_PRIMO = 900, BANCO_CAR_EPISODI_10 = 2000;
+const BANCO_SEM_FONTE = 0.62;
+const BANCO_FONTE = /(?<!\p{L})(?:(?:mi|ci) (?:avevi|hai) (?:già |anche )?(?:consigliat|suggerit|propost|dett|raccontat|spiegat|chiest|rispost)[oaie]|(?:ti|te l['’]?|te lo|te ne) ?(?:avevo|ho) (?:già |anche )?(?:dett|chiest|raccontat|mostrat|parlat|spiegat)[oaie]|(?:abbiamo|avevamo) (?:già )?(?:parlat|dett|decis)[oaie]|(?:mi|ti) (?:dicevi|dicevo|consigliavi))(?!\p{L})/iu;
 /// v9.4 · Pezzo 2 dell'organo 1: venire in mente non vuol dire dirlo. Una riga in testa ai ricordi richiamati (Shi e altri, ICML 2023:
 /// dire al modello di lasciar perdere il contesto che non serve riduce gli errori da distrazione). Le prove la spengono con
 /// «banco_cornice»: false, per confrontare.
@@ -49,6 +61,25 @@ const BANCO_DF_MAX = 25;
 const BANCO_SEM_AIUTO = 0.65, BANCO_SEM_AIUTO_RARA = 0.60, BANCO_SEM_FRESCO = 0.62;
 const bancoTaglia = (t: string, n: number) => { const s = String(t ?? "").replace(/\s+/g, " ").trim(); return s.length > n ? s.slice(0, n - 1).trimEnd() + "…" : s; };
 const bancoQuando = (d: Date) => d.toLocaleString("it-IT", { timeZone: "Europe/Rome", day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" });
+
+/// v10 · Di una conversazione lunga, le frasi che c'entrano con la domanda (nell'ordine in cui sono scritte); se nessuna ha le sue parole, l'inizio.
+function bancoEstratto(testo: string, parole: string[], peso: Map<string, number>, n: number): string {
+  const s = String(testo ?? "").replace(/\s+/g, " ").trim();
+  if (s.length <= n) return s;
+  const frasi = s.split(/(?<=[.!?;])\s+(?=[\p{Lu}\p{N}«"(])/u);
+  const radici = parole.map((w) => ({ r: w.length > 5 ? w.slice(0, 5) : w, p: 0.2 + (peso.get(w) ?? 0.5) }));
+  const voti = frasi.map((f, i) => { const inizi = f.toLowerCase().normalize("NFC").split(/[^\p{L}\p{N}]+/u);
+    return { i, f, v: radici.reduce((t, { r, p }) => t + (inizi.some((w) => w.startsWith(r)) ? p : 0), 0) }; });
+  if (!voti.some((x) => x.v > 0)) return bancoTaglia(s, n);
+  const presi = new Set<number>(); let car = 0;
+  for (const x of [...voti].sort((a, b) => b.v - a.v || a.i - b.i)) {
+    if (car + x.f.length + 2 > n) { if (!presi.size) return bancoTaglia(x.f, n); continue; }
+    presi.add(x.i); car += x.f.length + 2;
+  }
+  let fuori = "", prima = -1;
+  for (const i of [...presi].sort((a, b) => a - b)) { fuori += (i > prima + 1 ? (fuori ? " … " : "… ") : (fuori ? " " : "")) + frasi[i]; prima = i; }
+  return prima < frasi.length - 1 ? `${fuori} …` : fuori;
+}
 
 /// Le parole che portano il significato (niente parole vuote; «Jarvis» solo se non è il richiamo all'inizio).
 function bancoParole(frase: string): string[] {
@@ -172,12 +203,14 @@ function bancoPrima(scelti: { m: any }[]): BancoPrima | null {
 type BancoCand = { tipo: string; id: number; testo: string; categoria: string | null; data: Date; sem: number; lex: number; tempo: boolean;
   usi: number; att: number; via: string; pesoParole?: number };
 
-async function bancoDelTurno(frase: string, prima: BancoPrima | null, quando: Date = new Date(), diagnosi = false, regole = "9.3"): Promise<BancoTurno> {
+async function bancoDelTurno(frase: string, prima: BancoPrima | null, quando: Date = new Date(), diagnosi = false, regole: string = BANCO_REGOLE): Promise<BancoTurno> {
   // sempre e solo la copia; con la macchina del tempo, com'era a quell'ora
   const T = (nome: "memoria" | "episodi" | "ricordi" | "memoria_uso"): any => !_al ? bancoSql(`clone_${nome}`)
     : nome === "memoria" ? bancoSql`clone_memoria_al(${_al}::timestamptz)` : nome === "episodi" ? bancoSql`clone_episodi_al(${_al}::timestamptz)`
     : nome === "ricordi" ? bancoSql`clone_ricordi_al(${_al}::timestamptz)` : bancoSql`clone_memoria_uso_al(${_al}::timestamptz)`;
   const nuove = regole !== "9.2";   // le prove gratis confrontano le regole vecchie e nuove sulle stesse frasi
+  const dieci = regole === "10";
+  const fonte = dieci && BANCO_FONTE.test(frase);
   const t0 = Date.now();
   const oggi = new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Rome" }).format(quando);   // AAAA-MM-GG
   const mezzanotte = bancoMezzanotte(quando);
@@ -269,8 +302,13 @@ async function bancoDelTurno(frase: string, prima: BancoPrima | null, quando: Da
       where m.creata >= ${finestra.da.toISOString()} and m.creata < ${finestra.a.toISOString()} and m.creata < ${q}
         and m.categoria <> 'jarvis' and (m.scade is null or m.scade >= ${oggi}::date)
       order by m.creata desc limit 10)` : Promise.resolve([] as any[]);
-  const [semRighe, lexRighe, recRighe, tempoRighe] = await Promise.all([
-    Promise.all(vettori.map((v) => perSignificato(v))).then((x) => x.flat()), perParole, perRecenza, perTempo]);
+  // v10 · le conversazioni che JARVIS avrebbe trovato: le due più vicine fra TUTTE (se sono banali o riservate non le sostituisce un'altra)
+  const perJarvis = dieci && v0 && (!conPrima || bancoCercaPassato(frase)) ? bancoSql`
+    select e.id, 1 - (e.vettore_g <=> ${v0}::extensions.vector) as sem from ${T("episodi")} e
+     where e.vettore_g is not null and e.fine < ${q} order by e.vettore_g <=> ${v0}::extensions.vector limit ${BANCO_EPISODI_JARVIS}` : Promise.resolve([] as any[]);
+  const [semPerIndizio, lexRighe, recRighe, tempoRighe, jarvisRighe] = await Promise.all([
+    Promise.all(vettori.map((v) => perSignificato(v))), perParole, perRecenza, perTempo, perJarvis]);
+  const semRighe = semPerIndizio.flat();
 
   const t2 = Date.now();
   // le attivazioni si sommano per ricordo (vale il significato migliore fra gli indizi)
@@ -322,8 +360,8 @@ async function bancoDelTurno(frase: string, prima: BancoPrima | null, quando: Da
     const k = `${c.tipo}:${c.id}`;
     if (dentro.has(k)) return;
     if (c.tipo === "episodio") {
-      const n = Math.min(c.testo.length, BANCO_CAR_EPISODIO);
-      if (episodi.length >= BANCO_MAX_EPISODI || carEpisodi + n > BANCO_CAR_EPISODI) return;
+      const n = Math.min(c.testo.length, dieci && !episodi.length ? BANCO_CAR_EPISODIO_PRIMO : BANCO_CAR_EPISODIO);
+      if (episodi.length >= BANCO_MAX_EPISODI || carEpisodi + n > (dieci ? BANCO_CAR_EPISODI_10 : BANCO_CAR_EPISODI)) return;
       episodi.push(c); carEpisodi += n;
     } else {
       const n = Math.min(c.testo.length, BANCO_CAR_RICORDO);
@@ -349,7 +387,14 @@ async function bancoDelTurno(frase: string, prima: BancoPrima | null, quando: Da
     if (nuove && c.sem < BANCO_SEM_FRESCO) continue;   // v9.3: fresco non vuol dire pertinente
     const n = fatti.length; entra(c); if (fatti.length > n) sempre++;
   }
+  // v10 · quello che JARVIS avrebbe trovato da solo con questa frase (il primo indizio), senza le opinioni su sé stesso
+  const comeJarvis = new Set<string>(!dieci || !v0 ? [] : [
+    ...jarvisRighe.filter((r: any) => Number(r.sem) >= BANCO_SEM_JARVIS_EPISODI).map((r: any) => `episodio:${r.id}`),
+    ...(semPerIndizio[0] ?? []).filter((r: any) => r.tipo === "fatto").sort((a: any, b: any) => Number(b.sem) - Number(a.sem)).slice(0, BANCO_FATTI_JARVIS)
+      .filter((r: any) => Number(r.sem) >= BANCO_SEM_JARVIS && r.categoria !== "jarvis").map((r: any) => `fatto:${r.id}`)]);
   for (const c of riserva ? [] : tutti) {
+    if (comeJarvis.has(`${c.tipo}:${c.id}`)) { entra(c); continue; }
+    if (fonte && c.tipo === "episodio" && c.lex > 0 && c.sem >= BANCO_SEM_FONTE && c.att >= BANCO_SOGLIA) { entra(c); continue; }
     if (c.att < (c.categoria === "jarvis" ? BANCO_SOGLIA_OPINIONI : BANCO_SOGLIA)) continue;
     // gli episodi sono lunghi: entrano solo se il significato c'è davvero (come la normalizzazione per lunghezza di BM25),
     // tranne quando la frase nomina il loro momento («oggi», «ieri»…)
@@ -385,14 +430,15 @@ async function bancoDelTurno(frase: string, prima: BancoPrima | null, quando: Da
     : `(${c.categoria}) ${bancoTaglia(c.testo, BANCO_CAR_RICORDO)}`);
   if (!forte) righe.push("(nessun ricordo forte su questa frase: se serve, cercalo con conversazioni_cerca o ricordi_cerca; se non c'è, dillo invece di inventare)");
   const testoEpisodi = episodi.length
-    ? `\n[Conversazioni precedenti: ${episodi.map((c) => `(${bancoQuando(c.data)}) ${bancoTaglia(c.testo, BANCO_CAR_EPISODIO)}`).join(" · ")}]` : "";
+    ? `\n[Conversazioni precedenti: ${episodi.map((c, k) => `(${bancoQuando(c.data)}) ${!dieci ? bancoTaglia(c.testo, BANCO_CAR_EPISODIO)
+      : k === 0 ? bancoTaglia(c.testo, BANCO_CAR_EPISODIO_PRIMO) : bancoEstratto(c.testo, proprie, pesoParola, BANCO_CAR_EPISODIO)}`).join(" · ")}]` : "";
   return {
     righe,
     episodi: testoEpisodi,
     conti: { banco_fatti: fatti.length, banco_episodi: episodi.length, banco_legati: legati, banco_parole: paroleBuone.length,
       banco_tempo: finestra ? 1 : 0, banco_forte: forte ? 1 : 0, banco_indizi: vettori.length, banco_riserva: riserva ? 1 : 0, banco_ms: Date.now() - t0,
       banco_ms_vettori: msVettori, banco_ms_fase1: t1 - t0, banco_ms_cerca: t2 - t1, banco_ms_uso: t3 - t2, banco_ms_legati: t4 - t3 },
-    ...(diagnosi ? { regole: nuove ? "9.3" : "9.2", candidati: tutti.slice(0, 25).map((c) => ({ tipo: c.tipo, id: c.id, cat: c.categoria, via: c.via,
+    ...(diagnosi ? { regole, candidati: tutti.slice(0, 25).map((c) => ({ tipo: c.tipo, id: c.id, cat: c.categoria, via: c.via,
       sem: +c.sem.toFixed(3), att: +c.att.toFixed(3), peso_parole: c.pesoParole === undefined ? null : +c.pesoParole.toFixed(2),
       ore: +((tempoMs - c.data.getTime()) / 3_600_000).toFixed(1), dentro: dentro.has(`${c.tipo}:${c.id}`), testo: bancoTaglia(c.testo, 70) })),
       parole: paroleBuone, finestra: finestra ? [finestra.da.toISOString(), finestra.a.toISOString()] : null } : {}),
