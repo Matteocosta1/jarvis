@@ -610,12 +610,13 @@ final class Pagine: ObservableObject {
     /// 23 nov (il signore: «36»): le carte che scorrono all'avvio, le stesse del mockup e nello stesso ordine (ICONE del mockup):
     /// le sezioni della corona e di INTELLIGENCE più Musica, quelle di SISTEMI, Studio, Travel e Social. All'avvio le carte si guardano
     /// soltanto (non si toccano): Travel ha la sua carta anche se nell'app si apre da Satellite. 15.0 (16) (il signore, 13 dic: «sì
-    /// certo»): 37, col Workshop (nato il 12 dic) prima di Studio, con la sua miniatura.
+    /// certo»): 37, col Workshop (nato il 12 dic) prima di Studio, con la sua miniatura. 25 dic (il signore: «Si fallo ora»): 38, con
+    /// Obiettivi (nata il 21 dic) per ultima, dopo Social, con la sua miniatura.
     static let carteAvvio: [String] = [
         "Musica", "Diario", "Confidente", "Vitals", "Sonno", "Cuore", "Trainer", "Briefing", "Meteo", "Email", "Messaggi", "Spesa",
         "Occhi", "Cucina", "Scanner", "Shazam", "Foto", "Ricordi", "Interprete", "Browser", "Serata", "Telefono", "Bea", "Sentinella",
         "Profiler", "LiDAR", "Wiretap", "Satellite", "GitHub", "Supabase", "Archivio", "Costi", "EDITH", "Workshop", "Studio", "Travel",
-        "Social",
+        "Social", "Obiettivi",
     ]
     /// I simboli delle carte dell'avvio che non sono sulla corona (gli stessi delle pagine aperte, `iconaDiRiserva`).
     static let iconeAvvio: [String: String] = [
@@ -1306,6 +1307,13 @@ private struct LibroPagine: View {
     @State private var rettGlobale: CGRect = .zero
     @ObservedObject private var trascina = Trascina.condiviso
 
+    /// 25 dic: le carte da disegnare, cioè quelle che si vedono. Oltre 3,2 posti dal centro una carta è trasparente: all'avvio, a ogni
+    /// fotogramma, se ne muovevano 37 per vederne 7. La figura è la stessa (quelle fra 3,2 e 3,4 sono pronte, ancora invisibili).
+    nonisolated static func visibili(_ off: Double, _ n: Int) -> Range<Int> {
+        let da = max(0, min(n, Int((off - 3.4).rounded(.up))))
+        return da..<max(da, min(n, Int((off + 3.4).rounded(.down)) + 1))
+    }
+
     var body: some View {
         GeometryReader { g in
             let W = Double(g.size.width), H = Double(g.size.height)
@@ -1331,7 +1339,7 @@ private struct LibroPagine: View {
                             .foregroundStyle(Olo.ciano.opacity(0.45))
                             .frame(width: W, height: H)
                     }
-                    ForEach(0..<n, id: \.self) { i in
+                    ForEach(Self.visibili(off, n), id: \.self) { i in
                         let d = Double(i) - off, ad = abs(d)
                         // 23 nov: ogni carta ha la miniatura fissa della sua sezione, all'avvio e da aperta (le lontane, invisibili, no)
                         let foto: UIImage? = {

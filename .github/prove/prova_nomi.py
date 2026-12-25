@@ -64,6 +64,34 @@ forme = set(re.findall(r'"([^"]+)": "', abitudini[:abitudini.index("return nomi"
 for n in sorted(set(nomi.values())):
     prova(n in forme, f"{n}: manca come si dice in una frase (Abitudini.detta)")
 
+# 25 dic: le carte che scorrono all'avvio. Obiettivi (nata il 21 dic) era rimasta fuori: ogni sezione nuova ci deve essere, una volta sola,
+# con la sua miniatura e il suo simbolo (Travel e Cucina hanno la carta anche se si aprono da Satellite e dagli Occhi)
+pagine = leggi("TabPagine.swift")
+
+
+def elenco(nome):
+    pezzo = pagine[pagine.index("static let " + nome):]
+    return pezzo[:pezzo.index("\n    ]")]
+
+
+carte = re.findall(r'"([^"]+)"', elenco("carteAvvio"))
+simboli = dict(re.findall(r'"([^"]+)": "([^"]+)"', elenco("iconeAvvio")))
+hud = leggi("ContentView 2.swift")
+anello = hud[hud.index("private var scorciatoie:"):]
+anello = anello[:anello.index("\n        ]")]
+intelligenza = hud[hud.index("private var intelligence:"):]
+intelligenza = intelligenza[:intelligenza.index("\n        ]")]
+nellaCorona = set(re.findall(r'\("[A-Z]+", "[^"]+", "([^"]+)"', anello)) | set(re.findall(r'\("[^"]+", "([^"]+)", \{', intelligenza))
+prova(len(nellaCorona) >= 27, f"icone della corona lette dal codice: solo {len(nellaCorona)}")
+prova(len(carte) == 38, f"le carte dell'avvio sono {len(carte)}, non 38")
+prova(len(set(carte)) == len(carte), "una carta dell'avvio c'è due volte")
+for n in sorted(set(nomi.values()) - {"Impostazioni"}):
+    prova(n in carte, f"{n}: manca fra le carte dell'avvio (Pagine.carteAvvio)")
+for n in carte:
+    prova(n in tutti | {"Travel"}, f"carta dell'avvio «{n}»: nessuna sezione ha questo nome")
+    prova(os.path.isdir(os.path.join(cod, "Assets.xcassets", "Miniature", f"Miniatura-{n.lower()}.imageset")), f"carta dell'avvio «{n}»: manca la miniatura")
+    prova(n in nellaCorona or n in simboli, f"carta dell'avvio «{n}»: manca il simbolo (Pagine.iconeAvvio)")
+
 print(f"Prova dei nomi: {provate} controlli, {len(errori)} errori")
 for e in errori:
     print("  ✗", e)

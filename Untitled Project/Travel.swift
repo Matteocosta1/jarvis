@@ -359,7 +359,7 @@ struct SchermoTravel: View {
         if let v = volo {
             VStack(alignment: .leading, spacing: 8) {
                 HStack {
-                    Text("IL TUO VOLO").tracking(2).foregroundStyle(grigio)
+                    Text("IL SUO VOLO").tracking(2).foregroundStyle(grigio)
                     Spacer()
                     Text(statoVolo(v).0).foregroundStyle(statoVolo(v).1)
                 }
@@ -436,7 +436,7 @@ struct SchermoTravel: View {
                 HStack {
                     VStack(alignment: .leading, spacing: 2) {
                         Text(DatiTravel.nome(s.nome)).font(.system(size: 13, design: .monospaced)).foregroundStyle(chiaro).lineLimit(1)
-                        Text(s.vicinoMeta ? "vicino a \(luogo.nome)" : "\(Int(s.metri.rounded())) m da te")
+                        Text(s.vicinoMeta ? "vicino a \(luogo.nome)" : "\(Int(s.metri.rounded())) m da qui")
                             .font(.system(size: 11, design: .monospaced)).foregroundStyle(grigio)
                     }
                     Spacer()

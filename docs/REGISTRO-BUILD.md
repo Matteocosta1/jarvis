@@ -5228,3 +5228,19 @@ Il numero resta 16.0 (1): non è mai stata caricata. La conferma delle azioni (`
 - **Da provare sul telefono:** i 120 Hz, i suoni, le vibrazioni col microfono acceso, i pizzichi; «chiudi il Workshop»; col Workshop davanti «apri» e il nome di un progetto.
 - **Controllo di GitHub:** tre giri senza Mac liberi (04:47, 05:02, 05:17), **il quarto (258191b) VERDE alle 06:03: 0 errori, 0 warning, prove del dialogo, della voce (coi nomi) e del palco verdi** (15 minuti e mezzo, gratis). 0 $.
   Dopo le conseguenze del nome cercate ovunque, **secondo controllo (4c388be) VERDE alle 06:25, al primo giro: 0 errori, 0 warning, prove tutte verdi** (gratis). 0 $. **Questa è la 16.0 (1) da caricare.** Pronta per l'Archive.
+
+## 25 dic 2026, 03:21 · 16.0 (1) · OBIETTIVI ALL'AVVIO E NUOVA RICERCA DI ERRORI (il signore: «Si fallo ora e prima fai un giro di ricerca errori e conflitti e correggi con "massima competenza" e con sicurezza»)
+Il numero resta 16.0 (1): dal telefono non è arrivato niente di questa versione (ultime misure: 15.0 (34), 22 dic). Se risulta già caricata su TestFlight serve la (2).
+1. **Obiettivi fra le carte che scorrono all'avvio:** la trentottesima, ultima della fila dopo Social, con la sua miniatura e il suo simbolo. La durata dello scorrimento non cambia (la decide la voce).
+2. **Le carte dell'avvio più leggere:** a ogni fotogramma se ne muovevano 37 per vederne al massimo 7 (oltre 3,2 posti dal centro sono trasparenti). Ora si muovono solo quelle che si vedono: nei 4,7 secondi dell'avvio
+   3.381 spostamenti invece di 21.318, al massimo una carta nuova per fotogramma. Stessa figura (556.467 posizioni confrontate con la regola di prima, 0 differenze). Vale anche per la tab PAGINE aperta. `LibroPagine.visibili`.
+3. **Occhi, Profiler, dossier e guida di Satellite · uno scatto interrotto (difetto vero, trovato leggendo il codice; mai segnalato):** se la foto non arrivava, per esempio per una telefonata nell'istante dello scatto, la fotocamera restava «occupata»:
+   chi aspettava la foto aspettava per sempre e gli scatti dopo tornavano vuoti. Apple chiude ogni scatto con `didFinishCaptureFor`, sempre e una volta sola: ora JARVIS lo ascolta e risponde «non riuscita». Lo scatto normale è identico.
+4. **Il Lei nelle scritte:** «IL TUO VOLO» → «IL SUO VOLO»; «m da te» → «m da qui» (Travel); «JARVIS TE LO RICORDA PRIMA» → «GLIELO» (Bea, due ologrammi); «Premi REC» → «Tocchi REC» (Wiretap).
+   Venivano dal mockup, che non è stato toccato.
+- **Cercato e a posto (200 file dell'app e dell'orologio):** punti che possono chiudere l'app (forzature, elenchi vuoti, divisioni per zero, numeri fuori misura, chiavi doppie), attese che non finiscono, cicli e orologi mai fermati, immagini, suoni e file che
+  mancano, 96 simboli di Apple (esistono tutti), impostazioni salvate con tipi diversi, avvisi interni doppi, permessi scritti nel progetto, collegamenti di isola e complicazione, doppia punteggiatura.
+  Server: 25 giri programmati, 0 falliti in 48 ore; le due risposte 500 del briefing del 24 dic sono del credito finito. L'altra sessione ha spento funzioni che l'app non chiama e lavora su `jarvis-cervello`: nessun conflitto.
+- **Prove:** nomi e carte dell'avvio 346 controlli (erano 193: una sezione nuova che manca all'avvio ora ferma il controllo; provato che se ne accorge), dialogo, voce 348, palco 151, frasi 111, gesti 289: tutte verdi.
+- **Non toccati:** cervello, ascolto, telefonata, grafica, suoni, mockup. **Apple Watch:** nessuna modifica (non ha le carte dell'avvio, né queste scritte). Costo API 0 $.
+- **Da provare sul telefono:** l'avvio (l'ultima carta è OBIETTIVI, 38/38), uno scatto normale dagli Occhi.

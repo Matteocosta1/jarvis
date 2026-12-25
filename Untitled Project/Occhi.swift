@@ -1531,6 +1531,8 @@ nonisolated final class MotoreOcchi: NSObject, AVCapturePhotoCaptureDelegate, AV
     private let codaVideo = DispatchQueue(label: "it.discosizer.jarvis.occhi.video")
     private var configurata = false
     private var consegna: (@Sendable (Data?) -> Void)?
+    /// 25 dic: di quale scatto è `consegna` (la fine di uno scatto vecchio non tocca quello nuovo).
+    private var idScatto: Int64 = 0
     /// Quale fotocamera è montata: quella dietro (di solito) o quella davanti (selfie nel Profiler).
     private var montata: AVCaptureDevice.Position = .back
     private var camera: AVCaptureDevice?
@@ -1734,6 +1736,7 @@ nonisolated final class MotoreOcchi: NSObject, AVCapturePhotoCaptureDelegate, AV
             let impostazioni = AVCapturePhotoSettings(format: [AVVideoCodecKey: AVVideoCodecType.jpeg])
             if veloce { impostazioni.photoQualityPrioritization = .speed }
             if !veloce, self.flash, self.uscita.supportedFlashModes.contains(.on) { impostazioni.flashMode = .on }   // 4 dic: FLASH
+            self.idScatto = impostazioni.uniqueID
             self.uscita.capturePhoto(with: impostazioni, delegate: self)
         }
     }
@@ -1757,6 +1760,18 @@ nonisolated final class MotoreOcchi: NSObject, AVCapturePhotoCaptureDelegate, AV
             let f = self.consegna
             self.consegna = nil
             f?(dati)
+        }
+    }
+
+    /// 25 dic (controllo): Apple chiama questa sempre, una volta per scatto e per ultima; quella con la foto può non arrivare (uno
+    /// scatto interrotto a metà da una telefonata). Senza questa la consegna restava occupata: chi aspettava la foto aspettava per
+    /// sempre e gli scatti dopo tornavano vuoti.
+    func photoOutput(_ output: AVCapturePhotoOutput, didFinishCaptureFor resolvedSettings: AVCaptureResolvedPhotoSettings, error: (any Error)?) {
+        let id = resolvedSettings.uniqueID
+        coda.async {
+            guard id == self.idScatto, let f = self.consegna else { return }     // la foto è già arrivata, o è uno scatto più nuovo
+            self.consegna = nil
+            f(nil)
         }
     }
 }

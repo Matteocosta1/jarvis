@@ -438,7 +438,7 @@ struct VistaWiretap: View {
                 // la trascrizione che scorre
                 ScrollViewReader { proxy in
                     ScrollView {
-                        Text(w.testo.isEmpty ? (w.attivo ? "In ascolto…" : "Premi REC: trascrivo tutto quello che si dice nella stanza. L'audio non viene salvato, solo il testo.") : w.testo)
+                        Text(w.testo.isEmpty ? (w.attivo ? "In ascolto…" : "Tocchi REC: trascrivo tutto quello che si dice nella stanza. L'audio non viene salvato, solo il testo.") : w.testo)
                             .font(.system(size: 15))
                             .foregroundStyle(w.testo.isEmpty ? Color.tenue : Color(red: 0.85, green: 0.93, blue: 0.97))
                             .frame(maxWidth: .infinity, alignment: .leading)

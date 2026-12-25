@@ -229,7 +229,7 @@ final class ProveBea {
         OP.scritta(&gc, "BEA", 10, 14, 8, 600, OP.c(0.85), .leading)
         if let k = M.scelta, k < B.tags.count, k < posti.count {
             let tag = B.tags[k], p = posti[k]
-            OP.riquadro(&gc, W, H, p.x, p.y, [tag.titolo, tag.sotto, tag.data ? "JARVIS TE LO RICORDA PRIMA" : "SEGNALA «FATTO» QUANDO C'È"],
+            OP.riquadro(&gc, W, H, p.x, p.y, [tag.titolo, tag.sotto, tag.data ? "JARVIS GLIELO RICORDA PRIMA" : "SEGNALA «FATTO» QUANDO C'È"],
                         t - M.sceltaT, codice: tag.data ? "DATA" : "PROMESSA")
         } else if M.scelta == ProveBea.lastraId {
             OP.riquadro(&gc, W, H, (TL.x + TR.x) / 2, TL.y + 20,
@@ -488,7 +488,7 @@ final class ProveBea {
         OP.scritta(&gc, "BEA", 10, 14, 8, 600, OP.c(0.85), .leading)
         if let k = M.scelta, k < B.tags.count, let p = posti[k] {
             let tag = B.tags[k]
-            OP.riquadro(&gc, W, H, p.x, p.y, [tag.titolo, tag.sotto, tag.data ? "JARVIS TE LO RICORDA PRIMA" : "SEGNALA «FATTO» QUANDO C'È"],
+            OP.riquadro(&gc, W, H, p.x, p.y, [tag.titolo, tag.sotto, tag.data ? "JARVIS GLIELO RICORDA PRIMA" : "SEGNALA «FATTO» QUANDO C'È"],
                         t - M.sceltaT, codice: tag.data ? "DATA" : "PROMESSA")
         } else if M.scelta == ProveBea.fotoId {
             OP.riquadro(&gc, W, H, cx, top + h * 0.3, ["BEA", "LA SUA FOTO, IN LUCE", "RESTA SOLO SUL TELEFONO"], t - M.sceltaT, codice: "RITRATTO")
