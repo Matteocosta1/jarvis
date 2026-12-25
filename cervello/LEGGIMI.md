@@ -168,6 +168,19 @@ sole parole 162 contro 75); dieci volte la memoria 168 contro 44. Tempo 44 ms co
 Limiti: le etichette sulle 45 frasi e le soglie sono nate sulle stesse frasi (la prova su frasi vere mai usate è da fare); le domande le ho scritte io; che le correzioni davanti vengano
 poi seguite lo dirà solo la prova con le risposte vere. `dialogo/`: `voto45.py` (rumore), `prova2.py` (rumore e risposte insieme), `voto_ricerca.py`, `correzioni_davanti.py`, `chiede.py`.
 
+**Sul server (25 dic, 23:20)**: clone v29 con tutte le tabelle degli organi 5–8 (`clone_seguiti` 281 legami, `clone_pezzi` 342 pezzi, `clone_centri`, `clone_modo`). Server e laboratorio danno la stessa
+richiesta a Claude, carattere per carattere, 10 volte su 10 (con il seguito acceso 3 su 3); `prova_teca` 16 su 16. Ai 342 pezzi dell'indice manca il vettore: si chiedono dalle 9 del 26 (tetto 550 al giorno).
+
+**Misurato e lasciato perdere: un organo per l'orecchio** (`dialogo/orecchio.py`): su 302 frasi grezze del microfono i nomi storpiati che la memoria conosce sono una mezza dozzina, e sui nomi storpiati
+il clone ne trova già 29 su 31. Correggere a orecchio farebbe anche danni: tante parole qualsiasi suonano come un nome conosciuto.
+
+**La prova del dialogo con le risposte vere** (`dialogo/prova_vera.py`, pronta e collaudata a secco): 24 scambi veri estratti a sorte da `clone_frasi` (JARVIS usato normalmente per un giorno o due, la copia li
+prende ogni notte), rifatti da JARVIS e dal clone nello stesso momento e con la memoria di allora, alla cieca; giudica il signore. Regola decisa prima: il clone è migliore se vince almeno 18 volte su 24 (15 su 20
+se ci sono pari). Conto coi prezzi e i token veri di JARVIS: circa 1,1 $ (0,95 senza ricerche, 1,40 con una ricerca a frase); freni: 106 chiamate al massimo, 50 minuti, blocchi da 8. Parte solo col suo sì.
+
+**Frasi mai usate** (`dialogo/frasi_nuove.py`): 90 frasi grezze estratte a sorte fra 204 e congelate prima di guardare qualsiasi risultato (sha256 53bfc6e6…), per rifare la misura del rumore su frasi che non sono
+servite a scegliere le soglie. Servono 172 vettori: dal 26 mattina.
+
 ## Tutte le prove insieme (`sonno/batteria.py`, 487 domande con una risposta certa)
 
 «Senza modello» = banco, continuità, tempo, senso di sapere e indice. «Completo» = più gli appunti della notte e il seguito.
