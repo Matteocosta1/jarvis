@@ -13,5 +13,5 @@ def quota(L,org):
     return f"{sum(x):3}/{len(x)}"
 S={"mai dette, metà aperta":[corpo(e,True) for e in E if e["tipo"]=="mai dette" and e["meta"]=="aperta"],"mai dette, metà chiusa":[corpo(e,True) for e in E if e["tipo"]=="mai dette" and e["meta"]=="chiusa"],"con risposta, esame":[corpo(e,True) for e in E if e["chiavi"]],"con risposta, mie":[V.richiesta(e,"tutti") for e in V.M],"non serve":[corpo(e,True) for e in E if e["tipo"]=="non serve"],"45 frasi vere":fr}
 B={"sonno":"a mano","tempo":True}
-print(f"{'avvisi':26}{'regola di prima':>17}{'senso di sapere':>17}")
-for n,L in S.items(): print(f"{n:26}{quota(L,B):>17}{quota(L,{**B,'sapere':True}):>17}",flush=True)
+print(f"{'avvisi':26}{'regola di prima':>17}{'senso di sapere':>17}{'… col cancello':>17}")
+for n,L in S.items(): print(f"{n:26}{quota(L,B):>17}{quota(L,{**B,'sapere':True}):>17}{quota(L,{**B,'sapere':True,'cancello':True}):>17}",flush=True)

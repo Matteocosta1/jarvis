@@ -13,6 +13,8 @@ ora=int(datetime(2026,12,20,20,0,tzinfo=timezone(timedelta(hours=1))).timestamp(
 M=[{"n":f"m{d['ep']}","tipo":"conversazioni","meta":"mie","domanda":d["domanda"],"chiavi":d["chiavi"],"minimo":1,"mio":True} for d in json.load(open('/home/claude/lab/sonno/domande.json'))]
 PROVA=json.loads(sys.argv[sys.argv.index('--prova')+1]) if '--prova' in sys.argv else {}   # manopole diverse, solo per confrontare
 def richiesta(e,modo):
+    if '+' in modo:   # tutto+c = col cancello, tutto+cm = cancello e regole di dialogo a parte
+        b=richiesta(e,modo.split('+')[0]); b['organi'].update({**({'cancello':True} if 'c' in modo.split('+')[1] else {}),**({'modo':True} if 'm' in modo.split('+')[1] else {})}); return b
     b=corpo(e,not modo.startswith("JARVIS")) if not e.get("mio") else {"a_secco":True,"adesso":ora,"organi":{"banco":not modo.startswith("JARVIS")},"dispositivo":"iphone","strumenti_client":[],"messaggi":[{"role":"user","content":e["domanda"],"quando":ora}]}
     if modo in ("notte","tutti","clone"): b["organi"]["sonno"]=giro
     if modo in ("tempo","tutti","clone"): b["organi"]["tempo"]=True

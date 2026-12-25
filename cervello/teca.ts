@@ -318,6 +318,7 @@ async function _portineria(req: Request, jarvis: (r: Request) => Response | Prom
         if (ultima && _DateVera.now() - _DateVera.parse(ultima) < 10 * 60_000) return _json({ errore: "JARVIS è in uso: prova rimandata" }, 423);
       }
       if (sonno?.indice === true) return _json({ indice: await _rpc("clone_pezzi_fai", {}) });   // organo 4, parte gratis: le frasi dei riassunti nuovi (poi «vettori_righe»). Senza modello, scrive solo in clone_pezzi
+      if (sonno?.centri === true) { _bancoCentri = null; return _json({ centri: await _rpc("clone_centri_fai", {}) }); }   // organo 6: la frase media e il ricordo medio, rifatti sulla memoria di stanotte. Senza modello, scrive solo in clone_centri
       if (sonno?.lega === true) {     // organo 5: i seguiti degli appunti (dopo che gli appunti nuovi hanno il loro vettore). Senza modello, scrive solo in clone_seguiti
         const t = _DateVera.now(), da = sonno.da ? new _DateVera(sonno.da).toISOString() : "-infinity";
         return _json({ giro: String(sonno.giro ?? ""), legami: Number(await _rpc("clone_seguiti_fai", { p_giro: String(sonno.giro ?? ""), p_dal: da })) || 0, ms: _DateVera.now() - t });

@@ -139,6 +139,35 @@ ma come righe davanti a Claude portano molto più rumore, e alzare la soglia fa 
 Con dieci volte la memoria, a parità di spazio, gli appunti restano avanti alle frasi (stima solo sui ricordi veri: 61 contro 54 su 85, 21 contro 20 sulle 39 dell'esame).
 L'indice richiama anche conversazioni che non servono: 7 in più su 45 frasi vere, circa 100 caratteri a frase.
 
+## Organi 6, 7 e 8 (25 dic, sera): il dialogo e la ricerca apposta
+
+Interruttori `cancello`, `modo`, `ricerca` (spenti di base). Nessun modello, nessuna spesa. Tabelle `clone_centri` e `clone_modo` (`database/centri.sql`, `database/modo.sql`), già sul server.
+
+**6 · La separazione** (`cancello`, in `banco.ts`). Sulle 45 frasi vere uscivano 392 righe di ricordi e ne servivano 88: quasi tutti i ricordi somigliano un po' a tutto. Si toglie la parte
+comune, (frase − frase media) · (ricordo − ricordo medio), e chi non c'entra abbastanza resta fuori (nella mente: giro dentato, pattern separation). Non serve a trovare il ricordo giusto
+(provato: la classifica non migliora), serve a capire se c'entra: separa i fatti etichettati 0,81 invece di 0,67, gli appunti 0,88 invece di 0,79. Insieme, il modo ricordo: se la frase non
+chiede niente («adesso mi faccio un caffè») tornano al massimo cinque fatti, solo quelli legati stretti; l'avviso «se non c'è, dillo» esce solo sulle cose loro (sulle domande qualsiasi 3
+volte su 20, prima 10; le cose mai dette riconosciute restano 8 su 20, prima 9).
+
+| 45 frasi vere | righe di ricordi | servono | non servono | conversazioni che non servono | caratteri a frase |
+|---|---|---|---|---|---|
+| versione 28 | 392 | 88 | 304 | 48 | 2.282 |
+| col cancello e le regole a parte | 204 | 80 | 120 | 23 | 1.235 |
+
+Le risposte non calano: 467 su 487 (prima 466), 466 senza punto interrogativo, tempo 14 su 14 e 100 % dei giorni. Con dieci volte la memoria, due estrazioni: 424 contro 425 e 433 contro 427.
+La parte senza modello: 438 come prima, con 96 righe inutili invece di 265.
+
+**7 · Il modo** (`modo`, in `modo.ts`): la memoria procedurale. Le correzioni del signore su come parlargli JARVIS le tiene fra i fatti: gli tornano per due giorni, poi solo se la frase parla
+dello stesso argomento. Come se le 45 frasi le dicesse oggi: quelle che valgono sempre arrivano davanti 6 volte su 100, quelle della situazione 4 su 38. Col modo 100 su 100 e 37 su 38: quattro
+righe in testa (cache) e al massimo due per la situazione di adesso. Il testo sta nella tabella, scritto a mano da correzioni già in memoria (`fatti` = da quali); dal Mac e in vetrina non esce.
+
+**8 · La ricerca volontaria** (`ricerca`, in `ricerca.ts`): lo strumento `conversazioni_cerca`, stesso nome e stessa forma. Quello di JARVIS guarda gli ultimi 30 giorni e prende le sei
+conversazioni più recenti con una parola qualsiasi della domanda; questo le sei che c'entrano di più. Risposta fra le sei: 186 volte su 243 contro 43 (conversazioni 84 su 85 contro 12; con le
+sole parole 162 contro 75); dieci volte la memoria 168 contro 44. Tempo 44 ms contro 26. **Solo questo pezzo dentro JARVIS: con una ricerca avrebbe 469 risposte su 487 invece di 330.**
+
+Limiti: le etichette sulle 45 frasi e le soglie sono nate sulle stesse frasi (la prova su frasi vere mai usate è da fare); le domande le ho scritte io; che le correzioni davanti vengano
+poi seguite lo dirà solo la prova con le risposte vere. `dialogo/`: `voto45.py` (rumore), `prova2.py` (rumore e risposte insieme), `voto_ricerca.py`, `correzioni_davanti.py`, `chiede.py`.
+
 ## Tutte le prove insieme (`sonno/batteria.py`, 487 domande con una risposta certa)
 
 «Senza modello» = banco, continuità, tempo, senso di sapere e indice. «Completo» = più gli appunti della notte e il seguito.

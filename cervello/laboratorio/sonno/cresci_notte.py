@@ -35,5 +35,7 @@ def cresci(K,seme):
     G.W.autocommit=True; w.execute("vacuum analyze clone_notte"); w.execute("vacuum analyze clone_vettori"); G.W.autocommit=False; return r,n
 if __name__=="__main__":
     if sys.argv[1]=="taratura": taratura()
-    elif sys.argv[1]=="togli": togli(); G.w.execute("delete from clone_vettori where tipo='CRESCITA_FINTO'"); G.W.commit(); print("tornata la memoria di oggi")
+    elif sys.argv[1]=="togli":
+        togli(); G.w.execute("delete from clone_vettori where tipo='CRESCITA_FINTO'"); G.W.commit()
+        import os; os.execvp("python3",["python3","/home/claude/lab/run/riordina.py"])   # in un processo nuovo: qui restano aperte letture che bloccherebbero gli indici
     else: r,n=cresci(int(sys.argv[1]),int(sys.argv[2])); print("fatti, conversazioni, ricordi, nucleo, dal:",r,"| appunti finti",n)
