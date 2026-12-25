@@ -17,7 +17,10 @@ def base(modo,prova,msgs,quando=ora,passato=False):
     if passato: b["al_passato"]=True
     if prova and modo!="JARVIS": b["banco_prova"]=prova
     return b
+import os
+SP=os.environ.get('SENZA_PUNTO')=='1'   # come arrivano dalla voce: quasi sempre senza punto interrogativo (nel laboratorio il vettore è quello della frase col punto)
 def testo(modo,b,ultima):
+    if SP: ultima=ultima.replace('?','').strip(); b=json.loads(json.dumps(b)); b['messaggi'][-1]['content']=b['messaggi'][-1]['content'].replace('?','').strip()
     r=chiedi(b,9005 if modo=="JARVIS" else 9001); assert r.get("richieste") and r["valida"],(ultima,r.get("mancanti"),r.get("errore")); nu,tu,mem,_=pezzi(r,ultima); return norm(nu+"\n"+tu),mem
 def fa(modo,prova):
     lav=[]
@@ -37,7 +40,7 @@ def fa(modo,prova):
         sez,b,u,ch,mi,ve=x; t,mem=testo(modo,b,u); tt=t.lower() if ve else t; return sez,sum(1 for k in ch if re.search(k,tt))>=mi,len(mem)
     with ThreadPoolExecutor(2) as px: R=list(px.map(una,lav))
     out={}; 
-    fa.ultimo=[ok for _,ok,_ in R]
+    fa.ultimo=[ok for _,ok,_ in R]; fa.sezioni=[z for z,_,_ in R]; fa.domande=[x[2] for x in lav]
     for sez,ok,_ in R: a=out.setdefault(sez,[0,0]); a[0]+=ok; a[1]+=1
     # le frasi vere: quante righe di appunti, quante c'entrano (etichette mie), quanti caratteri di memoria
     car=0;righe=0;buone=0;ru=0;ign=0;pi=0

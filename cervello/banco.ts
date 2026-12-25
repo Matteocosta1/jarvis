@@ -66,13 +66,15 @@ const bancoGiorno = (d: Date) => d.toLocaleString("it-IT", { timeZone: "Europe/R
 const bancoQuando = (d: Date) => d.toLocaleString("it-IT", { timeZone: "Europe/Rome", day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" });
 
 /// v10 · Di una conversazione lunga, le frasi che c'entrano con la domanda (nell'ordine in cui sono scritte); se nessuna ha le sue parole, l'inizio.
-function bancoEstratto(testo: string, parole: string[], peso: Map<string, number>, n: number): string {
+/// Con l'indice acceso si sa anche quali frasi sono vicine per significato («vicine», dalla più vicina): passano davanti a quelle con le stesse parole.
+function bancoEstratto(testo: string, parole: string[], peso: Map<string, number>, n: number, vicine: string[] = []): string {
   const s = String(testo ?? "").replace(/\s+/g, " ").trim();
   if (s.length <= n) return s;
   const frasi = s.split(/(?<=[.!?;])\s+(?=[\p{Lu}\p{N}«"(])/u);
   const radici = parole.map((w) => ({ r: w.length > 5 ? w.slice(0, 5) : w, p: 0.2 + (peso.get(w) ?? 0.5) }));
   const voti = frasi.map((f, i) => { const inizi = f.toLowerCase().normalize("NFC").split(/[^\p{L}\p{N}]+/u);
-    return { i, f, v: radici.reduce((t, { r, p }) => t + (inizi.some((w) => w.startsWith(r)) ? p : 0), 0) }; });
+    const k = f.length >= 12 ? vicine.findIndex((z) => z.includes(f)) : -1;
+    return { i, f, v: (k >= 0 ? 20 - k : 0) + radici.reduce((t, { r, p }) => t + (inizi.some((w) => w.startsWith(r)) ? p : 0), 0) }; });
   if (!voti.some((x) => x.v > 0)) return bancoTaglia(s, n);
   const presi = new Set<number>(); let car = 0;
   for (const x of [...voti].sort((a, b) => b.v - a.v || a.i - b.i)) {
@@ -232,16 +234,16 @@ type BancoCand = { tipo: string; id: number; testo: string; categoria: string | 
 /// Stima solo sui ricordi veri, con dieci volte la memoria: la risposta arriva davanti in 23 domande dell'esame su 39 invece di 12.
 type BancoManopole = { candFatti: number; candEpisodi: number; candRicordi: number; maxFatti: number; carFatti: number; perJarvis: number; larghi: number; scarto: number; dfQuota: number; esatto: boolean;
   appunti: number; carAppunti: number; semAppunti: number; semMostra: number; semPeriodo: number; scartoAppunti: number; legame: number;
-  seguiti: number; carSeguiti: number; seguitoVale: number; seguitoSem: number; seguitoDa: number };
+  seguiti: number; carSeguiti: number; seguitoVale: number; seguitoSem: number; seguitoDa: number; semIndice: number };
 /// (25 dic, dopo aver letto uno per uno i 114 appunti usciti sulle 45 frasi vere: solo 39 c'entravano) Per farsi VEDERE un appunto deve arrivare a 0,70, la stessa
 /// soglia dei fatti; per fare da chiave alla sua conversazione basta 0,66. Così i rumori scendono da 75 a 30 e le prove perdono una risposta sola su 487.
 const BANCO_APPUNTI = { appunti: 6, carAppunti: 800, semAppunti: 0.66, semMostra: BANCO_SOGLIA, semPeriodo: 0.60, scartoAppunti: 0.04, legame: 0.02,
-  seguiti: 3, carSeguiti: 450, seguitoVale: 0.87, seguitoSem: BANCO_PAVIMENTO, seguitoDa: BANCO_FORTE };
+  seguiti: 3, carSeguiti: 450, seguitoVale: 0.87, seguitoSem: BANCO_PAVIMENTO, seguitoDa: BANCO_FORTE, semIndice: 0.68 };
 const BANCO_MANOPOLE: BancoManopole = { candFatti: 60, candEpisodi: 15, candRicordi: 15, maxFatti: 30, carFatti: 6000, perJarvis: BANCO_FATTI_JARVIS, larghi: 30, scarto: 0.06, dfQuota: 0.06, esatto: true, ...BANCO_APPUNTI };
 const BANCO_MANOPOLE_10: BancoManopole = { candFatti: 25, candEpisodi: 15, candRicordi: 15, maxFatti: BANCO_MAX_FATTI, carFatti: BANCO_CAR_FATTI, perJarvis: BANCO_FATTI_JARVIS, larghi: 0, scarto: 0, dfQuota: 0, esatto: false, ...BANCO_APPUNTI };
 
 async function bancoDelTurno(frase: string, prima: BancoPrima | null, quando: Date = new Date(), diagnosi = false, regole: string = BANCO_REGOLE,
-  prova: Partial<BancoManopole> = {}, organi: { notte?: string | null; tempo?: boolean; sapere?: boolean; continuita?: boolean; seguito?: boolean } = {}): Promise<BancoTurno> {
+  prova: Partial<BancoManopole> = {}, organi: { notte?: string | null; tempo?: boolean; sapere?: boolean; continuita?: boolean; seguito?: boolean; indice?: boolean } = {}): Promise<BancoTurno> {
   const notte = organi.notte ?? null, conTempo = organi.tempo === true;
   // continuità: le conversazioni con una parte privata si richiamano come fa JARVIS, dal riassunto che si può dire (la parte privata la aggiunge bancoUnisci, col suo permesso)
   const conPrivate = organi.continuita === true, pubbliche = conPrivate ? bancoSql`true` : bancoSql`e.riservato is null`;
@@ -365,6 +367,16 @@ async function bancoDelTurno(frase: string, prima: BancoPrima | null, quando: Da
            ${finestra ? bancoSql`(c.quando >= ${finestra.da.toISOString()} and c.quando < ${finestra.a.toISOString()})` : bancoSql`false`} as tempo
       from c join clone_episodi e on e.id = c.episodio and e.riservato is null and not coalesce(e.banale, false) and clone_impronta_testo(e.riassunto) = c.impronta
      where greatest(c.sem, c.sem2) >= ${BANCO_PAVIMENTO} order by greatest(c.sem, c.sem2) desc, c.id` : Promise.resolve([] as any[]);
+  // organo 4, la parte gratis · L'INDICE: ogni coppia di frasi del riassunto è una maniglia che richiama la conversazione intera. L'ippocampo fa così: non tiene il ricordo,
+  // tiene l'indice, e un pezzo basta a riaverlo tutto (Teyler e DiScenna 1986). Qui le frasi fanno SOLO da chiave: come righe portavano rumore (77 righe inutili su 45
+  // frasi vere, contro 31 degli appunti). Niente modello; vale finché quella frase è ancora nel riassunto.
+  const perIndice = organi.indice === true && undici && v0 ? bancoSql`
+    with p as materialized (
+      select p.id_episodio, p.testo, 1 - (v.vettore <=> ${v0}::extensions.vector) as sem from clone_pezzi p join clone_vettori v on v.impronta = clone_impronta_riga(p.testo)
+       order by v.vettore <=> ${v0}::extensions.vector, p.id_episodio, p.n limit 40)
+    select e.id as episodio, p.testo, p.sem from p join ${T("episodi")} e on e.id = p.id_episodio and ${pubbliche} and not coalesce(e.banale, false)
+       and e.fine < ${q} and clone_notte_dopo(e.fine) <= ${q} and position(p.testo in btrim(regexp_replace(e.riassunto, '\\s+', ' ', 'g'))) > 0
+     where p.sem >= ${BANCO_PAVIMENTO} order by p.sem desc, 1 limit 40` : Promise.resolve([] as any[]);
   // organo 2 · gli appunti di quel periodo, con quanto ognuno rappresenta la sua conversazione
   const perPeriodo = notte && undici && nelTempo ? bancoSql`
     select n.id, n.episodio, n.testo, n.quando as data, ${v0 ? bancoSql`1 - (v.vettore <=> ${v0}::extensions.vector)` : bancoSql`0::float8`} as sem, 1 - (v.vettore <=> e.vettore_g) as centro,
@@ -375,8 +387,11 @@ async function bancoDelTurno(frase: string, prima: BancoPrima | null, quando: Da
   // … e, se la domanda non ha un argomento, tutte le conversazioni del periodo: il diario ha una riga anche per quelle senza appunti
   const perDiario = generica ? bancoSql`select e.id, e.inizio, e.fine, e.riassunto from ${T("episodi")} e
      where ${pubbliche} and not coalesce(e.banale, false) and e.fine >= ${finestra!.da.toISOString()} and e.inizio < ${finestra!.a.toISOString()} and e.fine < ${q} order by e.inizio limit 400` : Promise.resolve([] as any[]);
-  const [semPerIndizio, lexRighe, recRighe, tempoRighe, jarvisRighe, appuntiRighe, periodoRighe, diarioRighe] = await Promise.all([
-    Promise.all(vettori.map((v) => perSignificato(v))), perParole, perRecenza, perTempo, perJarvis, perAppunti, perPeriodo, perDiario]);
+  // continuità: le due conversazioni delle ultime 48 ore le mette JARVIS (stessa regola di episodiPerContesto): non devono occupare i posti del banco, né prendersi il testo lungo
+  const perGiaDavanti = conPrivate ? bancoSql`select e.id from (select e.id, e.banale from ${T("episodi")} e where e.fine >= ${new Date(quando.getTime() - 48 * 3_600_000).toISOString()} and e.fine < ${q}
+     order by e.fine desc limit 4) e where not coalesce(e.banale, false) limit 2` : Promise.resolve([] as any[]);
+  const [semPerIndizio, lexRighe, recRighe, tempoRighe, jarvisRighe, appuntiRighe, periodoRighe, diarioRighe, indiceRighe, giaDavanti] = await Promise.all([
+    Promise.all(vettori.map((v) => perSignificato(v))), perParole, perRecenza, perTempo, perJarvis, perAppunti, perPeriodo, perDiario, perIndice, perGiaDavanti]);
   const semRighe = semPerIndizio.flat();
 
   const t2 = Date.now();
@@ -397,9 +412,9 @@ async function bancoDelTurno(frase: string, prima: BancoPrima | null, quando: Da
   for (const r of lexRighe) prendi(r, "parole");
   for (const r of recRighe) prendi(r, "recente");
   for (const r of tempoRighe) prendi(r, "tempo");
-  // v12 · l'appunto come chiave: la sua conversazione vale almeno quanto lui (meno un soffio), anche se da sola sarebbe rimasta indietro
+  // v12 · l'appunto (e la frase dell'indice) come chiave: la sua conversazione vale almeno quanto lui (meno un soffio), anche se da sola sarebbe rimasta indietro
   const chiave = new Map<number, number>();
-  for (const a of appuntiRighe) { const e = Number(a.episodio), x = Number(a.sem) - P.legame; if (x >= P.semAppunti && x > (chiave.get(e) ?? 0)) chiave.set(e, x); }
+  for (const a of [...appuntiRighe, ...indiceRighe.filter((r: any) => Number(r.sem) >= P.semIndice)]) { const e = Number(a.episodio), x = Number(a.sem) - P.legame; if (x >= P.semAppunti && x > (chiave.get(e) ?? 0)) chiave.set(e, x); }
   const legate = [...chiave].sort((a, b) => b[1] - a[1]).slice(0, 5);
   if (legate.length) {
     const fuori = legate.map(([e]) => e).filter((e) => !cand.has(`episodio:${e}`));
@@ -433,13 +448,14 @@ async function bancoDelTurno(frase: string, prima: BancoPrima | null, quando: Da
 
   // SELEZIONE a capacità limitata
   const tutti = [...cand.values()].filter((c) => !(c.tipo === "fatto" && idNucleo.has(c.id))).sort((a, b) => b.att - a.att);
-  const dentro = new Set<string>();
+  const dentro = new Set<string>(), davanti = new Set<number>(giaDavanti.map((r: any) => Number(r.id)));
   const fatti: BancoCand[] = [], episodi: BancoCand[] = [];
   let carFatti = 0, carEpisodi = 0;
   const entra = (c: BancoCand) => {
     const k = `${c.tipo}:${c.id}`;
     if (dentro.has(k)) return;
     if (c.tipo === "episodio") {
+      if (davanti.has(c.id)) return;   // c'è già, la mette JARVIS
       const n = Math.min(c.testo.length, dieci && !episodi.length ? BANCO_CAR_EPISODIO_PRIMO : BANCO_CAR_EPISODIO);
       if (episodi.length >= BANCO_MAX_EPISODI || carEpisodi + n > (dieci ? BANCO_CAR_EPISODI_10 : BANCO_CAR_EPISODI)) return;
       episodi.push(c); carEpisodi += n;
@@ -474,6 +490,8 @@ async function bancoDelTurno(frase: string, prima: BancoPrima | null, quando: Da
       .filter((r: any, k: number, tutti: any[]) => k < P.perJarvis || Number(r.sem) >= Number(tutti[0].sem) - P.scarto)   // domanda larga: tanti quasi alla pari
       .filter((r: any) => Number(r.sem) >= BANCO_SEM_JARVIS && r.categoria !== "jarvis").map((r: any) => `fatto:${r.id}`)]);
   const soloPeriodo = generica && diarioRighe.length > 0;   // «cosa abbiamo fatto il 3 dicembre?»: le conversazioni di altri giorni confondono
+  // continuità: le due conversazioni che JARVIS avrebbe trovato hanno il posto riservato (prima due più forti per il banco potevano lasciarne fuori una)
+  if (conPrivate && !riserva && !soloPeriodo) for (const c of tutti) if (c.tipo === "episodio" && comeJarvis.has(`episodio:${c.id}`) && (!nelTempo || c.tempo)) entra(c);   // se la frase nomina un periodo, prima quelle del periodo
   for (const c of riserva ? [] : tutti) {
     if (soloPeriodo && c.tipo === "episodio" && !c.tempo) continue;
     if (comeJarvis.has(`${c.tipo}:${c.id}`)) { entra(c); continue; }
@@ -553,6 +571,7 @@ async function bancoDelTurno(frase: string, prima: BancoPrima | null, quando: Da
       seguiti.push({ testo, data: new Date(r.data), tipo: String(r.tipo), id: Number(r.id), categoria: r.categoria ? String(r.categoria) : null, vale: Number(r.vale), sem: Number(r.sem) }); car += testo.length; detti.push(bancoRadiciDi(testo));
     }
   }
+  if (conPrivate) episodi.sort((x, y) => y.att - x.att);   // il testo lungo va alla più forte, non alla prima entrata
   // CONTIGUITÀ: i fatti nati insieme a un ricordo forte (stessi 3 minuti, stesso argomento) tornano con lui
   const ancore = fatti.filter((c) => c.tipo === "fatto" && c.categoria !== "jarvis" && c.att >= BANCO_FORTE).sort((a, b) => b.att - a.att).slice(0, 3);
   let legati = 0;
@@ -592,8 +611,9 @@ async function bancoDelTurno(frase: string, prima: BancoPrima | null, quando: Da
       ...seguiti.map((x) => ({ data: x.data, id: 1e9 + x.id, riga: `(poi, il ${bancoGiorno(x.data)}) ${x.testo}` }))].sort((x, y) => x.data.getTime() - y.data.getTime() || x.id - y.id)) righe.push(a.riga);
   } else for (const a of appunti) righe.push(`(dalla conversazione del ${bancoGiorno(a.data)}) ${a.testo}`);
   if (!forte) righe.push("(nessun ricordo forte su questa frase: se serve, cercalo con conversazioni_cerca o ricordi_cerca; se non c'è, dillo invece di inventare)");
+  const vicine = (e: number) => indiceRighe.filter((r: any) => Number(r.episodio) === e).map((r: any) => String(r.testo));   // le sue frasi più vicine alla domanda (con l'indice)
   const rigaEpisodio = (c: BancoCand, k: number) => `(${bancoQuando(c.data)}) ${!dieci ? bancoTaglia(c.testo, BANCO_CAR_EPISODIO)
-      : k === 0 ? bancoTaglia(c.testo, BANCO_CAR_EPISODIO_PRIMO) : bancoEstratto(c.testo, proprie, pesoParola, BANCO_CAR_EPISODIO)}`;
+      : k === 0 && !vicine(c.id).length ? bancoTaglia(c.testo, BANCO_CAR_EPISODIO_PRIMO) : bancoEstratto(c.testo, proprie, pesoParola, k === 0 ? BANCO_CAR_EPISODIO_PRIMO : BANCO_CAR_EPISODIO, vicine(c.id))}`;
   const testoEpisodi = episodi.length ? `\n[Conversazioni precedenti: ${episodi.map(rigaEpisodio).join(" · ")}]` : "";
   const parti = new Map<number, string>(conPrivate && episodi.length ? (await bancoSql`select e.id, e.riservato from ${T("episodi")} e where e.id = any(${episodi.map((c) => c.id)}::bigint[]) and e.riservato is not null`).map((r: any) => [Number(r.id), String(r.riservato)]) : []);
   return {

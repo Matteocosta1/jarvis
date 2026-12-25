@@ -1,4 +1,4 @@
--- Prova finita, solo laboratorio: sul server non c’è più. Esito: le conversazioni a pezzi aggiungono 3-4 domande su 39, non bastano.
+-- Prova finita, solo laboratorio. Esito del 25 dic mattina: da sole le conversazioni a pezzi non bastano. Ripresa la sera come indice, vedi database/indice.sql.
 -- PROVA (25 dic) · Le conversazioni a pezzi, solo sulla copia: ogni riassunto ha 5–6 frasi con argomenti diversi e un vettore solo.
 -- Qui diventa pezzi di una o due frasi, ognuno col suo vettore. Se una conversazione sparisce o cambia, i suoi pezzi spariscono con lei.
 create table if not exists public.clone_pezzi (

@@ -6,6 +6,9 @@
 - `tempo.ts`: organo 2, il tempo: «il 3 dicembre», «la settimana scorsa», «a fine novembre» diventano una finestra esatta (`organi.tempo`, spento di base).
 - `sonno.ts`: organo 4, il sonno delle conversazioni: di notte ne ricava appunti di una frase, controllati dal codice (`organi.sonno`: il nome del giro
   di appunti da usare, spento di base). La tabella è `clone_notte` (`database/notte.sql`).
+- l'indice, la parte gratis dell'organo 4 (`organi.indice`, dentro `banco.ts`): ogni coppia di frasi di un riassunto, col suo vettore, è una maniglia che richiama
+  la conversazione intera e dice quali frasi mostrare. Sta in `clone_pezzi`; la riempie la notte, senza modello (`database/indice.sql`, richiesta `{"sonno":{"indice":true}}`,
+  poi `vettori_righe`).
 - organo 5, il seguito (`organi.seguito`, dentro `banco.ts`): accanto a un appunto vecchio, quello che è stato detto dopo sulla stessa cosa. I legami li prepara
   la notte, senza modello (`database/seguiti.sql`, richiesta `{"sonno":{"giro":…,"lega":true}}`).
 - `costruisci.py`: prende il `jarvis` di oggi, identico, e lo mette nella teca. Se JARVIS è cambiato in un punto agganciato, si ferma.
@@ -120,26 +123,47 @@ Delle 5 mai viste: 3 senza, 5 con. Si accende solo da un appunto forte (0,72): 9
 col nuovo dopo («poi, il 9 dic»), in ordine di tempo: chi ricorda anche il cambiamento non confonde le due versioni (Wahlheim e Jacoby 2013).
 Provato prima il modo semplice, mostrare più appunti: per trovarne uno in più ne servivano il doppio, e un caso restava fuori.
 
+## Serve davvero un modello? (25 dic)
+
+I riassunti delle conversazioni JARVIS li scrive già. Le loro frasi, prese a coppie come sono, trovano le stesse risposte degli appunti, senza modello e senza spesa;
+ma come righe davanti a Claude portano molto più rumore, e alzare la soglia fa perdere risposte prima di pulire. Come sole chiavi (l'indice) non portano righe:
+
+| | risposte pronte su 487 | righe inutili sulle 45 frasi vere | modello |
+|---|---|---|---|
+| appunti della notte | 455 | 31 | circa 0,015 $ al mese col piccolo |
+| le frasi come righe | 455 | 77, lunghe il doppio | no |
+| le frasi solo come chiavi | 434 | 0 | no |
+| appunti, e frasi come chiavi | 465 | 31 | come il primo |
+
+Con dieci volte la memoria, a parità di spazio, gli appunti restano avanti alle frasi (stima solo sui ricordi veri: 61 contro 54 su 85, 21 contro 20 sulle 39 dell'esame).
+L'indice richiama anche conversazioni che non servono: 7 in più su 45 frasi vere, circa 100 caratteri a frase.
+
 ## Tutte le prove insieme (`sonno/batteria.py`, 487 domande con una risposta certa)
 
-| | domande | JARVIS | banco | clone completo |
-|---|---|---|---|---|
-| esame, prima frase | 80 | 71 | 77 | 78 |
-| esame, discorso iniziato | 80 | 69 | 77 | 78 |
-| conversazioni, prima frase | 85 | 58 | 66 | 77 |
-| conversazioni, discorso iniziato | 85 | 11 | 66 | 77 |
-| seguiti («e quanto costava?») | 30 | 3 | 24 | 30 |
-| nomi scritti giusti | 31 | 26 | 28 | 31 |
-| gli stessi, storpiati dalla voce | 31 | 18 | 21 | 28 |
-| dopo un cambio d'argomento | 25 | 3 | 21 | 22 |
-| conversazioni con anche una parte privata, prima frase | 12 | 9 | 5 | 9 |
-| le stesse, discorso iniziato | 12 | 3 | 5 | 9 |
-| cose cambiate | 16 | 8 | 10 | 16 |
-| **in tutto** | 487 | 279 | 400 | 455 |
+«Senza modello» = banco, continuità, tempo, senso di sapere e indice. «Completo» = più gli appunti della notte e il seguito.
 
-Clone completo contro JARVIS: oggi +176 −0; con dieci volte la memoria (tre estrazioni) 427, 432, 432 contro 196, 200, 195, cioè +231 −0, +232 −0, +238 −1.
-Preparare la richiesta: in laboratorio 138 ms contro 77. Memoria mandata a ogni frase vera, in media: JARVIS 5.094 caratteri, clone completo circa 4.000.
-Limiti: le domande fuori dall'esame le ho scritte io; gli appunti li ho scritti io, non il modello che lo farà; «già davanti» non è ancora «risposta giusta».
+| | domande | JARVIS | banco | senza modello | completo |
+|---|---|---|---|---|---|
+| esame, prima frase | 80 | 71 | 77 | 77 | 78 |
+| esame, discorso iniziato | 80 | 69 | 77 | 77 | 78 |
+| conversazioni, prima frase | 85 | 58 | 66 | 76 | 81 |
+| conversazioni, discorso iniziato | 85 | 11 | 66 | 76 | 81 |
+| seguiti («e quanto costava?») | 30 | 3 | 24 | 25 | 30 |
+| nomi scritti giusti | 31 | 26 | 28 | 30 | 31 |
+| gli stessi, storpiati dalla voce | 31 | 18 | 21 | 25 | 29 |
+| dopo un cambio d'argomento | 25 | 3 | 21 | 23 | 24 |
+| conversazioni con anche una parte privata, prima frase | 12 | 9 | 5 | 9 | 9 |
+| le stesse, discorso iniziato | 12 | 3 | 5 | 9 | 9 |
+| cose cambiate | 16 | 8 | 10 | 11 | 16 |
+| **in tutto** | 487 | 279 | 400 | 438 | 466 |
+
+Contro JARVIS: senza modello +159 −0, completo +187 −0. Con la continuità accesa le due conversazioni che JARVIS avrebbe trovato hanno il posto riservato, e quelle
+delle ultime 48 ore non ne occupano: prima, tre volte, il clone lasciava fuori una cosa che JARVIS aveva.
+Con dieci volte la memoria (tre estrazioni, senza l'indice: frasi finte credibili non so farle): completo 425, 431, 434 contro 201, 198, 195, cioè +224 −0, +233 −0, +239 −0.
+Preparare tutta la richiesta: in laboratorio 146 ms, JARVIS 85. Memoria mandata a ogni frase vera, in media: JARVIS 5.094 caratteri, senza modello 3.865, completo 4.112.
+Senza punto interrogativo, come arrivano le frasi dalla voce, cambia poco: 434 e 465, sempre senza perdere contro JARVIS (`SENZA_PUNTO=1`).
+Limiti: le domande fuori dall'esame le ho scritte io, e le 85 nascono da frasi pescate nei riassunti (questo favorisce l'indice: sull'esame non guadagna);
+gli appunti li ho scritti io, non il modello che lo farà; «già davanti» non è ancora «risposta giusta».
 
 Il nucleo del clone tiene 1.000 fatti invece di 400 (il signore, 25 dic). Con 792 fatti di nucleo trova 2 domande in più su 165.
 

@@ -7,7 +7,8 @@ from datetime import datetime, timezone, timedelta
 from chiedi import chiedi
 from domande import E
 from misura import corpo, pezzi, norm
-giro=sys.argv[sys.argv.index("--giro")+1] if "--giro" in sys.argv else "a mano"
+import os
+giro=sys.argv[sys.argv.index("--giro")+1] if "--giro" in sys.argv else (os.environ.get("GIRO") or "a mano")   # il giro di appunti da usare
 ora=int(datetime(2026,12,20,20,0,tzinfo=timezone(timedelta(hours=1))).timestamp()*1000)
 M=[{"n":f"m{d['ep']}","tipo":"conversazioni","meta":"mie","domanda":d["domanda"],"chiavi":d["chiavi"],"minimo":1,"mio":True} for d in json.load(open('/home/claude/lab/sonno/domande.json'))]
 PROVA=json.loads(sys.argv[sys.argv.index('--prova')+1]) if '--prova' in sys.argv else {}   # manopole diverse, solo per confrontare
@@ -15,7 +16,9 @@ def richiesta(e,modo):
     b=corpo(e,not modo.startswith("JARVIS")) if not e.get("mio") else {"a_secco":True,"adesso":ora,"organi":{"banco":not modo.startswith("JARVIS")},"dispositivo":"iphone","strumenti_client":[],"messaggi":[{"role":"user","content":e["domanda"],"quando":ora}]}
     if modo in ("notte","tutti","clone"): b["organi"]["sonno"]=giro
     if modo in ("tempo","tutti","clone"): b["organi"]["tempo"]=True
-    if modo in ("notte","tutti","clone","seguito"): b["organi"]["sonno"]=giro
+    if modo in ("notte","tutti","clone","seguito","tutto"): b["organi"]["sonno"]=giro
+    if modo=="tutto": b["organi"].update({"tempo":True,"seguito":True,"indice":True,"sapere":True,"continuita":True})   # tutti gli organi accesi
+    if modo=="gratis": b["organi"].update({"tempo":True,"indice":True,"sapere":True,"continuita":True})   # solo quello che non ha bisogno di un modello
     if modo=="seguito": b["organi"].update({"tempo":True,"seguito":True})   # … e l'organo 5
     if modo in ("clone","seguito"): b["organi"].update({"sapere":True,"continuita":True})   # tutto quello che c'è, più i pezzi di JARVIS
     if PROVA and not modo.startswith('JARVIS'): b['banco_prova']=PROVA

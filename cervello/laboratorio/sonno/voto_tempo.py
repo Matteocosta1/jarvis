@@ -4,7 +4,8 @@ from datetime import datetime, timezone, timedelta
 from chiedi import chiedi
 from misura import pezzi, norm
 from sq import sq
-Z=timezone(timedelta(hours=1)); ora=int(datetime(2026,12,20,20,0,tzinfo=Z).timestamp()*1000); giro="a mano"
+import os
+Z=timezone(timedelta(hours=1)); ora=int(datetime(2026,12,20,20,0,tzinfo=Z).timestamp()*1000); giro=os.environ.get("GIRO") or "a mano"
 C=[(a,b,c,norm(d)) for a,b,c,d in sq("select id,inizio,fine,riassunto from clone_episodi where id>0 and id<1000000 and not banale and riservato is null order by id") if d.count(" · ")<3]
 A={}; [A.setdefault(e,[]).append(norm(t)) for e,t in sq(f"select episodio,testo from clone_notte where giro='{giro}' and stato='valido'")]
 F={i:[x for x in re.split(r'(?<=[.!?;])\s+(?=[A-ZÈÀÉ«"(])',t) if len(x)>=40] or [t[:60]] for i,_,_,t in C}
