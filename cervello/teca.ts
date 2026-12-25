@@ -25,7 +25,7 @@ const _json = (o: unknown, status = 200) => new Response(JSON.stringify(o), { st
 // ── lo stato della prova in corso (una alla volta) ──
 type TecaProva = { secco: boolean; documenti?: boolean; assalto?: "da fare" | "fatto"; richieste: any[]; mancanti: { tipo: string; testo: string }[]; registro: { porta: string; dove: string; esito: string }[] };
 let _prova: TecaProva | null = null;
-const _organi: { banco: boolean; cornice: boolean; regole?: string } = { banco: true, cornice: true };
+const _organi: { banco: boolean; cornice: boolean; regole?: string; prova?: Record<string, any> } = { banco: true, cornice: true };
 /// La macchina del tempo («al_passato»): con un orologio nel passato il clone vede la memoria com'era a quell'ora (funzioni clone_…_al), non quella di oggi.
 let _al: string | null = null;
 const _nota = (porta: string, dove: string, esito: string) => { if (_prova && _prova.registro.length < 300) _prova.registro.push({ porta, dove: dove.slice(0, 140), esito }); };
@@ -242,10 +242,10 @@ async function _portineria(req: Request, jarvis: (r: Request) => Response | Prom
   if (!interna || (await _rpc("verifica_chiave_interna", { p: interna })) !== true) return _json({ errore: "parola d'ordine errata" }, 401);
   let corpo: any; try { corpo = await req.json(); } catch { return _json({ errore: "richiesta non valida" }, 400); }
   return _unoAllaVolta(async () => {
-    const { adesso, al_passato, organi, a_secco, assalto, prova_teca, vettori, vettori_righe, solo_banco, prova_quando, banco_cornice, banco_regole, strumento, dati, ...perJarvis } = corpo ?? {};
+    const { adesso, al_passato, organi, a_secco, assalto, prova_teca, vettori, vettori_righe, solo_banco, prova_quando, banco_cornice, banco_regole, banco_prova, strumento, dati, ...perJarvis } = corpo ?? {};
     const secco = a_secco === true || prova_teca === true || solo_banco === true || Array.isArray(vettori) || vettori_righe === true || strumento !== undefined;
     _prova = { secco, ...(a_secco === true && assalto === true ? { assalto: "da fare" as const } : {}), richieste: [], mancanti: [], registro: [] };
-    _organi.banco = organi?.banco !== false; _organi.cornice = banco_cornice !== false; _organi.regole = ["9.4", "10"].includes(String(banco_regole)) ? String(banco_regole) : undefined;
+    _organi.banco = organi?.banco !== false; _organi.cornice = banco_cornice !== false; _organi.regole = ["9.4", "10", "11"].includes(String(banco_regole)) ? String(banco_regole) : undefined; _organi.prova = banco_prova && typeof banco_prova === "object" ? banco_prova : undefined;
     const ora = Number(adesso ?? prova_quando);
     _spostamento = Number.isFinite(ora) && ora > 0 ? ora - _DateVera.now() : 0;
     _al = al_passato === true && Number.isFinite(ora) && ora > 0 ? new _DateVera(ora).toISOString() : null;
@@ -270,7 +270,7 @@ async function _portineria(req: Request, jarvis: (r: Request) => Response | Prom
       if (solo_banco === true) {      // il banco da solo, senza modello
         const msgs: any[] = Array.isArray(corpo.messaggi) ? corpo.messaggi : [];
         const frase = String([...msgs].reverse().find((m) => m?.role === "user")?.content ?? "").trim();
-        const b = await bancoDelTurno(frase, bancoPrima(msgs.map((m) => ({ m }))), new Date(), true, _organi.regole);
+        const b = await bancoDelTurno(frase, bancoPrima(msgs.map((m) => ({ m }))), new Date(), true, _organi.regole, _organi.prova);
         return _json({ ...b, valida: !_prova.mancanti.length, mancanti: _prova.mancanti });
       }
       if (!secco) {                   // le prove vere costano e usano il database di JARVIS: mai mentre lui è in uso
@@ -285,7 +285,7 @@ async function _portineria(req: Request, jarvis: (r: Request) => Response | Prom
       return _json({ stato: risposta.status, valida: !_prova.mancanti.length, mancanti: _prova.mancanti, richieste: _prova.richieste,
         eventi: testo.split("\n").filter(Boolean).slice(0, 40), registro: _prova.registro });
     } catch (e) { return _json({ errore: (e as Error).message }, 500); }
-    finally { _spostamento = 0; _al = null; _prova = null; _organi.banco = true; _organi.cornice = true; _organi.regole = undefined; }
+    finally { _spostamento = 0; _al = null; _prova = null; _organi.banco = true; _organi.cornice = true; _organi.regole = undefined; _organi.prova = undefined; }
   });
 }
 /// Il collaudo della teca: prova davvero le porte vietate, con richieste innocue anche se passassero (colonne che non esistono, righe -1).

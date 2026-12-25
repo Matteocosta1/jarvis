@@ -1,4 +1,4 @@
-// ═══════════════ ORGANO 1 · IL BANCO v10 (memoria di lavoro) ═══════════════
+// ═══════════════ ORGANO 1 · IL BANCO v11 (memoria di lavoro) ═══════════════
 // v8 (8 dic) ha perso la prova alla cieca 7 a 2 (3 pari): troppo stretto, lasciava fuori i ricordi piccoli, di poco sotto la soglia di
 // 0,69. v9 richiama come la memoria umana, in due tempi:
 // 1. ATTIVAZIONE da più indizi insieme (ACT-R: attivazione = base, cioè recenza e uso, + contesto): il significato della frase
@@ -30,7 +30,7 @@ const BANCO_PESO_PAROLE = 0.05, BANCO_PESO_RECENZA = 0.04, BANCO_PESO_USO = 0.01
 const BANCO_ORE_RECENTI = 48, BANCO_ORE_SEMPRE = 3, BANCO_CONTESTO_MIN = 10;
 const BANCO_CAR_FATTI = 3600, BANCO_MAX_FATTI = 14, BANCO_CAR_EPISODI = 1500, BANCO_MAX_EPISODI = 3;
 const BANCO_CAR_RICORDO = 400, BANCO_CAR_EPISODIO = 500;
-const BANCO_REGOLE = "10";           // le prove possono chiedere le regole di prima («9.4»), per confrontare
+const BANCO_REGOLE = "11";           // le prove possono chiedere le regole di prima («9.4», «10»), per confrontare
 const BANCO_SEM_JARVIS = 0.65, BANCO_FATTI_JARVIS = 12, BANCO_SEM_JARVIS_EPISODI = 0.64, BANCO_EPISODI_JARVIS = 2;   // le soglie di JARVIS (taratura del 20 nov)
 const BANCO_CAR_EPISODIO_PRIMO = 900, BANCO_CAR_EPISODI_10 = 2000;
 const BANCO_SEM_FONTE = 0.62;
@@ -203,13 +203,23 @@ function bancoPrima(scelti: { m: any }[]): BancoPrima | null {
 type BancoCand = { tipo: string; id: number; testo: string; categoria: string | null; data: Date; sem: number; lex: number; tempo: boolean;
   usi: number; att: number; via: string; pesoParole?: number };
 
-async function bancoDelTurno(frase: string, prima: BancoPrima | null, quando: Date = new Date(), diagnosi = false, regole: string = BANCO_REGOLE): Promise<BancoTurno> {
+/// v11 (25 dic, prova di crescita: dieci volte i ricordi, circa un anno o due) · Il banco si allarga con la memoria. Con 14 posti le domande
+/// con la risposta in più ricordi crollavano: il secondo e il terzo pezzo finivano al posto 15–40. Ora, oltre ai 12 di JARVIS, entrano fino
+/// a 30 fatti quasi alla pari col migliore (scarto 0,06): tanti solo se la domanda è larga. «Parola comune» è una quota della memoria (non
+/// più 25 fatti fissi), le distanze sono esatte (l'indice veloce ne perdeva 3 su 100) e il nucleo oltre i 400 fatti si può richiamare.
+type BancoManopole = { candFatti: number; candEpisodi: number; candRicordi: number; maxFatti: number; carFatti: number; perJarvis: number; larghi: number; scarto: number; dfQuota: number; esatto: boolean };
+const BANCO_MANOPOLE: BancoManopole = { candFatti: 60, candEpisodi: 15, candRicordi: 15, maxFatti: 30, carFatti: 6000, perJarvis: BANCO_FATTI_JARVIS, larghi: 30, scarto: 0.06, dfQuota: 0.06, esatto: true };
+const BANCO_MANOPOLE_10: BancoManopole = { candFatti: 25, candEpisodi: 15, candRicordi: 15, maxFatti: BANCO_MAX_FATTI, carFatti: BANCO_CAR_FATTI, perJarvis: BANCO_FATTI_JARVIS, larghi: 0, scarto: 0, dfQuota: 0, esatto: false };
+
+async function bancoDelTurno(frase: string, prima: BancoPrima | null, quando: Date = new Date(), diagnosi = false, regole: string = BANCO_REGOLE,
+  prova: Partial<BancoManopole> = {}): Promise<BancoTurno> {
+  const P = { ...(regole === "11" ? BANCO_MANOPOLE : BANCO_MANOPOLE_10), ...prova };
   // sempre e solo la copia; con la macchina del tempo, com'era a quell'ora
   const T = (nome: "memoria" | "episodi" | "ricordi" | "memoria_uso"): any => !_al ? bancoSql(`clone_${nome}`)
     : nome === "memoria" ? bancoSql`clone_memoria_al(${_al}::timestamptz)` : nome === "episodi" ? bancoSql`clone_episodi_al(${_al}::timestamptz)`
     : nome === "ricordi" ? bancoSql`clone_ricordi_al(${_al}::timestamptz)` : bancoSql`clone_memoria_uso_al(${_al}::timestamptz)`;
   const nuove = regole !== "9.2";   // le prove gratis confrontano le regole vecchie e nuove sulle stesse frasi
-  const dieci = regole === "10";
+  const undici = regole === "11", dieci = undici || regole === "10";
   const fonte = dieci && BANCO_FONTE.test(frase);
   const t0 = Date.now();
   const oggi = new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Rome" }).format(quando);   // AAAA-MM-GG
@@ -217,7 +227,8 @@ async function bancoDelTurno(frase: string, prima: BancoPrima | null, quando: Da
   const q = quando.toISOString();
   // il nucleo di JARVIS (stessa regola di memoriaNucleo): quei fatti sono già in testa, qui non si ripetono
   const nucleoP = bancoSql`select id from ${T("memoria")}
-    where categoria in ${bancoSql(BANCO_CATEGORIE_NUCLEO)} and scade is null and creata < ${mezzanotte.toISOString()}`;
+    where categoria in ${bancoSql(BANCO_CATEGORIE_NUCLEO)} and scade is null and creata < ${mezzanotte.toISOString()}
+    order by id limit ${undici ? 400 : 1000000}`;   // v11: JARVIS in testa ne carica 400, i più vecchi: gli altri il banco li può richiamare
   const conPrima = !!prima && prima.distanza < BANCO_CONTESTO_MIN * 60_000 && !!(prima.signore || prima.jarvis);
   const indizi = conPrima ? [frase, `${frase}\n(prima: ${bancoTaglia(prima!.signore, 200)} / ${bancoTaglia(prima!.jarvis, 200)})`] : [frase];
   const proprie = bancoParole(frase);
@@ -236,23 +247,25 @@ async function bancoDelTurno(frase: string, prima: BancoPrima | null, quando: Da
   const simDi = (col: any) => v0 ? bancoSql`1 - (${col} <=> ${v0}::extensions.vector)` : bancoSql`0::float8`;
 
   // ATTIVAZIONE · 1) significato
+  const piu0 = dieci && P.esatto ? bancoSql`+ 0` : bancoSql``;   // «+ 0»: conto esatto, senza l'indice approssimato
   const perSignificato = (v: string) => bancoSql`
     (select 'fatto' as tipo, m.id, m.fatto as testo, m.categoria, m.creata as data, 1 - (m.vettore_g <=> ${v}::extensions.vector) as sem
        from ${T("memoria")} m
       where m.vettore_g is not null and m.creata < ${q} and (m.scade is null or m.scade >= ${oggi}::date)
-      order by m.vettore_g <=> ${v}::extensions.vector limit 25)
+      order by (m.vettore_g <=> ${v}::extensions.vector) ${piu0} limit ${dieci ? P.candFatti : 25})
     union all
     (select 'episodio', e.id, e.riassunto, null, e.fine, 1 - (e.vettore_g <=> ${v}::extensions.vector)
        from ${T("episodi")} e
       where e.vettore_g is not null and e.riservato is null and coalesce(e.banale, false) = false and e.fine < ${q}
-      order by e.vettore_g <=> ${v}::extensions.vector limit 15)
+      order by (e.vettore_g <=> ${v}::extensions.vector) ${piu0} limit ${dieci ? P.candEpisodi : 15})
     union all
     (select 'ricordo', r.id, r.testo, r.tipo, coalesce(r.quando, r.creato), 1 - (r.vettore_g <=> ${v}::extensions.vector)
        from ${T("ricordi")} r
       where r.vettore_g is not null and r.creato < ${q}
-      order by r.vettore_g <=> ${v}::extensions.vector limit 15)`;
+      order by (r.vettore_g <=> ${v}::extensions.vector) ${piu0} limit ${dieci ? P.candRicordi : 15})`;
   // 2) parole e nomi (ricerca per parole, italiano): solo le parole rare nella memoria, come fa l'IDF della ricerca classica
-  const paroleBuone = df.filter((r: any) => Number(r.df) <= BANCO_DF_MAX).map((r: any) => String(r.w));
+  const dfMax = undici ? Math.max(BANCO_DF_MAX, Math.ceil(P.dfQuota * (Number(df[0]?.n) || 0))) : BANCO_DF_MAX;   // v11: «comune» è una quota della memoria
+  const paroleBuone = df.filter((r: any) => Number(r.df) <= dfMax).map((r: any) => String(r.w));
   const tsq = paroleBuone.join(" | ");
   // EFFETTO VENTAGLIO (fan effect, Anderson 1974; ACT-R: S = S_max − ln fan): una parola che sta in tanti ricordi spinge poco ciascuno.
   // Peso da 0 a 1: ln(N/df) / ln(N) («Dondi», in 1 fatto, pesa 1; «casa», in 20, circa la metà).
@@ -305,7 +318,7 @@ async function bancoDelTurno(frase: string, prima: BancoPrima | null, quando: Da
   // v10 · le conversazioni che JARVIS avrebbe trovato: le due più vicine fra TUTTE (se sono banali o riservate non le sostituisce un'altra)
   const perJarvis = dieci && v0 && (!conPrima || bancoCercaPassato(frase)) ? bancoSql`
     select e.id, 1 - (e.vettore_g <=> ${v0}::extensions.vector) as sem from ${T("episodi")} e
-     where e.vettore_g is not null and e.fine < ${q} order by e.vettore_g <=> ${v0}::extensions.vector limit ${BANCO_EPISODI_JARVIS}` : Promise.resolve([] as any[]);
+     where e.vettore_g is not null and e.fine < ${q} order by (e.vettore_g <=> ${v0}::extensions.vector) ${piu0} limit ${BANCO_EPISODI_JARVIS}` : Promise.resolve([] as any[]);
   const [semPerIndizio, lexRighe, recRighe, tempoRighe, jarvisRighe] = await Promise.all([
     Promise.all(vettori.map((v) => perSignificato(v))), perParole, perRecenza, perTempo, perJarvis]);
   const semRighe = semPerIndizio.flat();
@@ -365,7 +378,7 @@ async function bancoDelTurno(frase: string, prima: BancoPrima | null, quando: Da
       episodi.push(c); carEpisodi += n;
     } else {
       const n = Math.min(c.testo.length, BANCO_CAR_RICORDO);
-      if (fatti.length >= BANCO_MAX_FATTI || carFatti + n > BANCO_CAR_FATTI) return;
+      if (fatti.length >= (dieci ? P.maxFatti : BANCO_MAX_FATTI) || carFatti + n > (dieci ? P.carFatti : BANCO_CAR_FATTI)) return;
       fatti.push(c); carFatti += n;
     }
     dentro.add(k);
@@ -390,7 +403,8 @@ async function bancoDelTurno(frase: string, prima: BancoPrima | null, quando: Da
   // v10 · quello che JARVIS avrebbe trovato da solo con questa frase (il primo indizio), senza le opinioni su sé stesso
   const comeJarvis = new Set<string>(!dieci || !v0 ? [] : [
     ...jarvisRighe.filter((r: any) => Number(r.sem) >= BANCO_SEM_JARVIS_EPISODI).map((r: any) => `episodio:${r.id}`),
-    ...(semPerIndizio[0] ?? []).filter((r: any) => r.tipo === "fatto").sort((a: any, b: any) => Number(b.sem) - Number(a.sem)).slice(0, BANCO_FATTI_JARVIS)
+    ...(semPerIndizio[0] ?? []).filter((r: any) => r.tipo === "fatto").sort((a: any, b: any) => Number(b.sem) - Number(a.sem)).slice(0, Math.max(P.perJarvis, P.larghi))
+      .filter((r: any, k: number, tutti: any[]) => k < P.perJarvis || Number(r.sem) >= Number(tutti[0].sem) - P.scarto)   // domanda larga: tanti quasi alla pari
       .filter((r: any) => Number(r.sem) >= BANCO_SEM_JARVIS && r.categoria !== "jarvis").map((r: any) => `fatto:${r.id}`)]);
   for (const c of riserva ? [] : tutti) {
     if (comeJarvis.has(`${c.tipo}:${c.id}`)) { entra(c); continue; }

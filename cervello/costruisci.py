@@ -38,7 +38,7 @@ uno(noti[1] + "\n", 'import { createClient as _createClientVero } from "npm:@sup
     'import postgres from "https://deno.land/x/postgresjs@v3.4.5/mod.js";   // CLONE: solo per la teca e il banco\n\n' + teca + "\n", "import")
 # 2) il banco: con l'interruttore spento la riga di JARVIS resta quella vera
 uno('          const extra = Promise.all([\n            cronometra("episodi", conRicordi ? episodiPerContesto(',
-    '          const bancoP: Promise<BancoTurno> | null = _organi.banco ? bancoDelTurno(ultimaDomanda, bancoPrima(scelti), new Date(), false, _organi.regole)   // CLONE · organo 1\n'
+    '          const bancoP: Promise<BancoTurno> | null = _organi.banco ? bancoDelTurno(ultimaDomanda, bancoPrima(scelti), new Date(), false, _organi.regole, _organi.prova)   // CLONE · organo 1\n'
     '            .catch((e) => { console.log(`banco: ${(e as Error).message}`); return { righe: [] as string[], episodi: "", conti: { banco_errore: 1 } } as BancoTurno; }) : null;\n'
     '          const extra = Promise.all([\n            cronometra("episodi", bancoP ? (conRicordi ? bancoP.then((b) => b.episodi) : Promise.resolve("")) : conRicordi ? episodiPerContesto(', "conversazioni")
 uno('const viciniMemoria: Promise<FattoMem[]> = ultimaDomanda.trim().length > 8\n', 'const viciniMemoria: Promise<FattoMem[]> = !bancoP && ultimaDomanda.trim().length > 8\n', "fatti vicini")

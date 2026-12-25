@@ -21,6 +21,19 @@ Esame, misura gratuita (25 dic, vettori veri): il ricordo giusto è già davanti
 
 Il banco 10 è stato aggiustato solo sulla metà aperta; la chiusa l'ha vista una volta, da congelato. Le risposte vere non sono ancora misurate.
 
+Prova di crescita (`laboratorio/crescita/`): la memoria del laboratorio cresce con ricordi finti tarati su metà di quelli veri tenuta nascosta
+(argomento di un ricordo vero, dettagli di un altro; parole rare che tornano quanto tornano davvero). Ricordi giusti pronti su 80:
+
+| fatti in memoria | JARVIS 345 | banco 10 | banco 11 |
+|---|---|---|---|
+| 432 (oggi) | 71 | 77 | 77 |
+| 1.170 | 67–68 | 72–73 | 74 |
+| 1.908 | 61 | 65 | 72 |
+| 3.753 | 54–56 | 58–62 | 71–73 |
+
+Sulla metà chiusa, a 3.753 fatti: banco 11 contro JARVIS +9, −0 in tutte e tre le estrazioni. Quello che resta sbagliato sta quasi tutto nelle
+conversazioni: riassunti lunghi con tanti argomenti, che il significato trova male.
+
 Controlli a ogni costruzione: `uguali.py` (stessi ricordi del clone di prima), `identico.py` (con il banco spento la richiesta a Claude è
 identica a quella di JARVIS senza modifiche), `prova_teca` (le porte vietate), `assalto` (tutti gli strumenti insieme),
 `esame/verifica.py` (ogni domanda ha la sua prova, già presente a quell'ora), `esame/misura.py` (l'esame gratuito: cosa arriva davanti a Claude),
