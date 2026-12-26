@@ -50,6 +50,14 @@ extension GestoFascia { var trackpadProva: UIPanGestureRecognizer? { nil } }
     // ogni icona: il dito che gira la ruota lungo il cerchio non apre niente e non chiama tab
     for k in stride(from: 0, to: 27, by: 1) { let a = b.palco.angoli[k]; b.giu(1, b.icona(k)); for i in 1...30 { let t = a + Double(i) * 0.03; b.muove(1, CGPoint(x: 196.5 + 160 * cos(t), y: 328 + 160 * sin(t))); b.passa(1.0/120) }; b.su(1); b.passa(0.1)
       ck("giro da \(k)" + s, b.aperte.isEmpty && !DIARIO.contains("TAB BASSA") && !DIARIO.contains("TAB ALTA") && DIARIO.contains("scatto")); ck("pulita giro", b.pulita()); b.casa() }
+    // il dito che scivola mentre tocca (26 dic): fino a 9 punti apre l'icona, sull'anello e dentro i cerchi aperti; da 13 in su è la ruota
+    for k in 0..<27 { for d in [4.0, 8, 9, 13] { var bene = 0; for v in 0..<4 { let a = Double(v) * .pi / 2 + 0.35, p = b.icona(k)
+      b.corsa(1, p, CGPoint(x: p.x + d * cos(a), y: p.y + d * sin(a)), passi: 4); b.passa(0.05); if b.aperte == (d < 10 ? [k] : []) { bene += 1 }; b.casa() }
+      ck("icona \(k) col dito che scivola di \(Int(d)): \(bene) su 4" + s, bene == 4) } }
+    for (i, g) in b.palco.fisica.cerchi.enumerated() { for j in g.icone.indices { for d in [4.0, 8, 9] { var bene = 0; for v in 0..<4 { let a = Double(v) * .pi / 2 + 0.35
+      _ = b.palco.comando(.apri(b.palco.fisica.cerchi[i].nome)); b.passa(2.5); b.aperte = []; let q = b.palco.fisica.nelCerchio(b.palco.fisica.cerchi[i], j), p = CGPoint(x: 196.5 + q.x, y: 328 + q.y)
+      b.corsa(1, p, CGPoint(x: p.x + d * cos(a), y: p.y + d * sin(a)), passi: 4); b.passa(0.05); if b.aperte == [g.icone[j]] { bene += 1 }; b.casa() }
+      ck("nel cerchio \(i) l'icona \(j) col dito che scivola di \(Int(d)): \(bene) su 4" + s, bene == 4) } } }
     // dai bordi verso dentro
     for (da, a, chi) in [(CGPoint(x: 5, y: 500), CGPoint(x: 90, y: 505), "TAB BASSA"), (CGPoint(x: 50, y: 415), CGPoint(x: 130, y: 420), "TAB BASSA"), (CGPoint(x: 388, y: 160), CGPoint(x: 300, y: 165), "TAB ALTA")] {
       for passi in [2, 5, 12] { b.corsa(1, da, a, passi: passi); ck("bordo \(da) in \(passi)" + s, DIARIO.filter { $0 == chi }.count == 1 && b.aperte.isEmpty && !DIARIO.contains("scatto")); ck("pulita bordo", b.pulita()); b.casa() } }
