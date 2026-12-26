@@ -1,3 +1,3 @@
 # gruppo: prove (RegistaTocco.swift) @ramo da compilare (niente: questo)
-dopo-a: campioni icone dock vista reattore cerchi @claude/tocco-dopo
-dopo-b: pagina chiudi subito bordi tab pizzico sezione @claude/tocco-dopo
+fasce-prima: fasce bordi tab
+fasce-dopo: fasce bordi tab dock @claude/tocco-dopo
