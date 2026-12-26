@@ -91,6 +91,10 @@ struct StratoFilo: View {
     var body: some View {
         let visti = filo.visti
         let alto = filo.sottoIcone > 0 ? filo.sottoIcone + 6 : (FasciaAlta.finestra?.safeAreaInsets.top ?? 59) + 58
+        #if DEBUG && os(iOS)
+        let _ = ProvaAlta.accesa ? Self._printChanges() : ()
+        let _ = ProvaAlta.corpo(filo, visti: visti.count, alto: alto, sezione: suSezione, daParte: daParte)
+        #endif
         ZStack(alignment: .topTrailing) {
             Color.clear
             if !visti.isEmpty || filo.vuota || pronta {
