@@ -1025,7 +1025,7 @@ struct ContentView: View {
             .offset(x: acceso ? 0 : -12)
             if mini {
                 // il posto del reattore piccolo (34 punti): il reattore vero ci arriva volando e, toccato, chiude la tastiera e basta
-                Button { tastiera = false } label: {
+                Button { Aptica.click(); tastiera = false } label: {              // 26 dic: come il reattore piccolo che ci sta sopra
                     Color.clear
                         .frame(width: 22, height: 34)               // MARK X (mockup b32): della misura delle icone, 5 dal titolo e 2 dalle icone
                         .contentShape(Rectangle())                  // si tocca tutto il quadrato, non solo il disegno
@@ -1375,7 +1375,8 @@ struct ContentView: View {
         if RegistaTocco.acceso { RegistaTocco.condiviso.preso("reattore"); return }
         #endif
         tastiera = false                                   // piccolo: chiude la tastiera e basta
-        if !piccolo { jarvis.toccaReattore() }
+        // 26 dic (il signore: «ma sì, mettilo dai, il tocco leggero»): piccolo dà il tocco leggero, senza click; il grande ha già il suo
+        if piccolo { Aptica.click() } else { jarvis.toccaReattore() }
     }
 
     /// Un'icona toccata (sull'anello, dentro un cerchio, al centro della ruota, da VoiceOver): apre la sua sezione.
