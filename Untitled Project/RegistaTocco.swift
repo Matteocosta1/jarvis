@@ -197,7 +197,7 @@ final class RegistaTocco: NSObject, ObservableObject {
     /// Un dito che va da `a` a `b` in `durata` secondi partendo a `da`, un punto ogni 16 ms; `fermo`: quanto resta fermo prima e dopo.
     static func strada(_ a: CGPoint, _ b: CGPoint, durata: Double, da: Double = 0, fermo: (Double, Double) = (0.02, 0.02)) -> [Punto] {
         var v: [Punto] = [(t: da, x: Double(a.x), y: Double(a.y))]
-        let n = max(3, Int((durata / 0.016).rounded()))
+        let n = max(3, Int((durata / (veri ? 0.04 : 0.016)).rounded()))      // coi passi larghi il simulatore rispetta la durata; un punto ogni 16 ms lo consegna sempre in 83 ms
         if a != b {
             for i in 1...n {
                 let u = Double(i) / Double(n)
@@ -219,6 +219,26 @@ final class RegistaTocco: NSObject, ObservableObject {
         }
         v.append((t: durata + 0.08, x: Double(b.x), y: Double(b.y)))
         return v
+    }
+    /// I gesti alla velocità vera (26 dic, notte).
+    static var veri = true
+    /// Quello che si sposta mentre il dito corre: «bassa», «alta» il bordo sinistro della tab sullo schermo, «dito» quanto dice il gesto.
+    static var traccia: [(t: Double, chi: String, x: Double)] = []
+    static var registra = false
+    static func posto(_ chi: String, _ x: CGFloat) {
+        guard registra else { return }
+        traccia.append((t: CACurrentMediaTime(), chi: chi, x: Double(x)))
+    }
+    /// Quanti passi, quanto è tornata indietro al massimo in un passo rispetto al verso del dito, quante volte ha cambiato verso, dove è arrivata.
+    static func riassunto(_ chi: String, verso: Double) -> [String: Any] {
+        let v = traccia.filter { $0.chi == chi }.map(\.x)
+        var indietro = 0.0, cambi = 0, ultimoVerso = 0.0
+        for (a, b) in zip(v, v.dropFirst()) {
+            let d = b - a
+            if d * verso < 0 { indietro = max(indietro, abs(d)) }
+            if abs(d) > 2 { let q: Double = d > 0 ? 1 : -1; if ultimoVerso != 0, q != ultimoVerso { cambi += 1 }; ultimoVerso = q }
+        }
+        return ["passi": v.count, "indietro": (indietro * 10).rounded() / 10, "cambi": cambi, "valori": v.prefix(26).map { ($0 * 10).rounded() / 10 }]
     }
     /// Prove su iOS 27: quali gesti della tab alta si spengono (1: il trascinamento della tab, 2: quello dell'argomento, 4: la pressione lunga).
     static var senzaGesti = 0
@@ -327,6 +347,7 @@ final class RegistaTocco: NSObject, ObservableObject {
             case "svelta": await provaSvelta()
             case "pila": await provaPila()
             case "tab": await provaTab()
+            case "mano": await provaMano()
             case "tasti": await provaTasti(); await pulito(); await provaPiccoli()
             case "piccoli": await provaPiccoli()
             case "mail": await provaMail()

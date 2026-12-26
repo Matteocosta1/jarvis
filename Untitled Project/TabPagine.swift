@@ -997,6 +997,7 @@ private struct TabPagineVista: View {
             luceBersaglio = n == 3 ? (da: 1.6, a: 0, t0: ora, dura: 0.5)
                                    : (da: Self.luce(luceBersaglio, ora), a: n == 2 ? 1 : (n == 1 ? 0.45 : 0), t0: ora, dura: 0.18)
         }
+        .onGeometryChange(for: CGFloat.self) { $0.frame(in: .global).minX } action: { RegistaTocco.posto("bassa", $0) }
         .offset(x: p.chiusura == nil ? viaDito : viaChiusa)               // 15.0 (3): segue il dito; 15.0 (5): rientra da dove l'ha lasciata
         // 15.0 (6) (il signore, 13:49: «sembra che si sdoppi»): segue il dito piena, come quando esce (prima sfumava col dito)
         .modifier(NascitaPagine(fase: p.avvio == nil ? nascita : 1))
@@ -1200,6 +1201,7 @@ private struct TabPagineVista: View {
     private func segui(_ v: DragGesture.Value) {
         let dx = v.translation.width, dy = abs(v.translation.height)
         guard p.chiusura == nil else { return }                                // 15.0 (4): va già via da dove l'ha lasciata il dito
+        RegistaTocco.posto("dito", dx)
         guard !ZoomTab.tocchiFermi, dx < 0, -dx > dy * 1.2 else { if viaDito != 0 { viaDito = 0 }; return }   // 15.0 (5): 1,2 (era 1,8)
         viaDito = dx
         if -dx > 50, !(p.piccola && Date().timeIntervalSince(p.fissataAlle) <= 0.8) { rientra() }
@@ -1216,6 +1218,7 @@ private struct TabPagineVista: View {
     /// sola), il dito che va a sinistra si porta dietro la tab come dai bordi: deciso (50 punti) rientra subito.
     private func trascinaDaCarte(_ dx: CGFloat) {
         guard p.chiusura == nil else { return }
+        RegistaTocco.posto("dito", dx)
         viaDito = min(0, dx)
         if -dx > 50 { rientra() }
     }

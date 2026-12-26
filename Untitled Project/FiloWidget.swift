@@ -444,7 +444,7 @@ private struct SchedaFilo: View {
             .animation(.easeInOut(duration: 0.35), value: vetro)
             .allowsHitTesting(false)
         }
-        .onGeometryChange(for: CGRect.self) { $0.frame(in: .global) } action: { filo.rettScheda = $0 }
+        .onGeometryChange(for: CGRect.self) { $0.frame(in: .global) } action: { filo.rettScheda = $0; RegistaTocco.posto("alta", $0.minX) }
         .task(id: Momento(nata: nata, fondo: fondoVoluto, bersaglio: filo.bersaglio, caldo: calore.caldo, vetro: vetro, nascosta: nascosta)) {
             quieta = false
             try? await Task.sleep(for: .milliseconds(1100))
