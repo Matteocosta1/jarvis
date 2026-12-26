@@ -1413,8 +1413,11 @@ async function serviObiettivi(azione: string, corpo: any): Promise<Response | nu
 //   { azione: "ch_registra", token, dispositivo } → { ok }        il gettone VoIP dell'iPhone (PushKit), dalla 35 in su
 //   { azione: "ch_voci" } → { voci, programmate }                 Impostazioni › CHIAMATE: le quattro voci e le chiamate in programma
 //   { azione: "ch_voce", voce, accesa } → { voci }                un interruttore delle voci
-//   { azione: "ch_programma", quando, motivo } → { chiamata, programmate }   «Jarvis, chiamami alle 8 per la riunione»
-//   { azione: "ch_annulla", id } | { azione: "ch_annulla", ora, minuti? } | { azione: "ch_annulla", tutte: true } → { annullate, programmate }   «Annulla» o a voce
+//   { azione: "ch_programma", quando, motivo, regola? } → { chiamata, programmate }   «Jarvis, chiamami alle 8 per la riunione», «ogni mattina alle 8» (regola)
+//   { azione: "ch_programma", adesso: true, motivo } → { ok, iphone }                 «chiamami adesso»: squilla fra 3 secondi (iphone 0: non parte)
+//   { azione: "ch_annulla", id } | { ids, salta? } | { ora, minuti? } | { tutte: true } → { annullate, saltate, programmate }   «Annulla» o a voce; `salta`: di una
+//     fissa solo quei giorni («domani non chiamarmi»)
+//   { azione: "ch_sposta", id, quando, giorni? | salta? } → { chiamata, fissa?, programmate }   «sposta la chiamata alle 9»; `salta`: di una fissa solo quella volta
 //   { azione: "ch_prova" } → { ok, iphone }                       «Prova la chiamata»: squilla fra 5 secondi (iphone 0: non parte)
 //   { azione: "ch_chiama", tipo, detto, notifica: { titolo, testo, azione, jarvis_testo?, extra? }, notifica_gia? } → { chiamate, id }
 //     da jarvis-briefing (briefing, pioggia) e jarvis-bea-sos. 0 = non è partita (voce spenta, nessun iPhone con la 35, Apple non
@@ -1424,7 +1427,7 @@ async function serviObiettivi(azione: string, corpo: any): Promise<Response | nu
 // Le chiamate in programma partono col giro di ogni minuto (sveglia_jarvis_auto). Tutto gratis: niente modelli, Apple non fa pagare.
 const VOCI_CH = ["briefing", "bea", "obiettivi", "pioggia"];
 const oraCh = (d: Date) => { const p = partiRoma(d); return `${p.h}:${String(p.mi).padStart(2, "0")}`; };
-const alleCh = (ora: string) => ora.startsWith("1:") ? `all'${ora}` : `alle ${ora}`;          // 25 dic: l'una di notte, come l'app
+const alleCh = (ora: string) => ora === "0:00" ? "a mezzanotte" : ora.startsWith("1:") ? `all'${ora}` : `alle ${ora}`;          // 25 dic: l'una di notte, come l'app
 const sonoLeCh = (ora: string) => ora.startsWith("1:") ? `è l'${ora}` : `sono le ${ora}`;
 
 async function vociCh(): Promise<Record<string, boolean>> {
@@ -1434,9 +1437,49 @@ async function vociCh(): Promise<Record<string, boolean>> {
   return v;
 }
 async function programmateCh() {
-  const { data } = await db.from("jarvis_chiamate").select("id, quando, motivo").eq("stato", "attesa").order("quando").limit(20);
-  return ((data ?? []) as any[]).map((c) => ({ id: Number(c.id), quando: c.quando, motivo: String(c.motivo ?? "") }));
+  const { data } = await db.from("jarvis_chiamate").select("id, quando, motivo, regola").eq("stato", "attesa").order("quando").limit(20);
+  return ((data ?? []) as any[]).map(perIPhoneCh);
 }
+const perIPhoneCh = (c: any) => ({ id: Number(c.id), quando: c.quando, motivo: String(c.motivo ?? ""), regola: regolaCh(c.regola) });
+
+/// 26 dic 2026 (il signore: «ogni mattina alle 8, una data come il 28, sposta la chiamata: falle tutte»): le chiamate fisse. La regola sta nella riga
+/// (colonna `regola`, supabase/sql/2026-12-26-chiamate-fisse.sql): i giorni della settimana (0 = domenica), l'ora di Roma, l'ultimo giorno compreso e
+/// i giorni da saltare. `quando` è sempre la prossima volta; la riga resta in attesa finché non la annulla.
+type RegolaCh = { giorni: number[]; h: number; m: number; fino?: string; salta?: string[] };
+const GIORNO_CH = /^\d{4}-\d{2}-\d{2}$/;
+function regolaCh(x: any): RegolaCh | null {
+  if (!x || typeof x !== "object" || !Array.isArray(x.giorni)) return null;
+  const giorni = [...new Set((x.giorni as any[]).map(Number))].filter((g) => Number.isInteger(g) && g >= 0 && g <= 6).sort();
+  const h = Number(x.h), m = Number(x.m);
+  if (!giorni.length || !Number.isInteger(h) || h < 0 || h > 23 || !Number.isInteger(m) || m < 0 || m > 59) return null;
+  const salta = (Array.isArray(x.salta) ? x.salta : []).filter((g: any) => typeof g === "string" && GIORNO_CH.test(g)).slice(-40);
+  return { giorni, h, m, ...(typeof x.fino === "string" && GIORNO_CH.test(x.fino) ? { fino: x.fino } : {}), ...(salta.length ? { salta } : {}) };
+}
+const giornoCh = (d: Date) => { const p = partiRoma(d); return `${p.y}-${String(p.mo).padStart(2, "0")}-${String(p.d).padStart(2, "0")}`; };
+/// La prossima volta di una chiamata fissa dopo `dopo` (null: è finita).
+function prossimaCh(r: RegolaCh, dopo: Date): Date | null {
+  const a = partiRoma(dopo);
+  for (let k = 0; k < 400; k++) {
+    const g = new Date(Date.UTC(a.y, a.mo - 1, a.d + k)), scritto = g.toISOString().slice(0, 10);
+    if (r.fino && scritto > r.fino) return null;
+    if (!r.giorni.includes(g.getUTCDay()) || r.salta?.includes(scritto)) continue;
+    const n = istanteRoma(g.getUTCFullYear(), g.getUTCMonth() + 1, g.getUTCDate(), r.h, r.m);
+    if (n > dopo) return n;
+  }
+  return null;
+}
+/// Di una fissa non chiama in quei giorni: la regola nuova e la prossima volta. I giorni saltati già passati si dimenticano.
+function saltaCh(r: RegolaCh, giorni: string[], adesso: Date): { regola: RegolaCh; quando: Date | null } {
+  const oggi = giornoCh(adesso), salta = [...new Set([...(r.salta ?? []), ...giorni])].filter((g) => GIORNO_CH.test(g) && g >= oggi).sort();
+  const regola = { ...r, ...(salta.length ? { salta } : {}) };
+  if (!salta.length) delete regola.salta;
+  return { regola, quando: prossimaCh(regola, adesso) };
+}
+/// Fino a un anno e una settimana avanti («il 28», «il 3 gennaio»); prima erano otto giorni.
+const quandoCh = (x: any, adesso: number): Date | null => {
+  const q = new Date(String(x ?? ""));
+  return Number.isNaN(q.getTime()) || q.getTime() < adesso - 60_000 || q.getTime() > adesso + 373 * 86_400_000 ? null : q;
+};
 
 /// La spinta VoIP: l'iPhone la riceve anche con JARVIS chiuso e la fa squillare (CallKit). Scade dopo 20 secondi: una chiamata
 /// arrivata tardi non serve (a 25 secondi parte la notifica).
@@ -1522,21 +1565,46 @@ async function chiamaCh(tipo: string, detto: string, notifica: any, o: { notific
   return { chiamate: inviate, id, ...(errori.length ? { errori } : {}) };
 }
 
+/// Quello che JARVIS dice rispondendo a una chiamata chiesta a voce. Una fissa saluta e basta: «mi aveva chiesto di chiamarla» ogni mattina è da macchina.
+function dettoCh(q: Date, motivi: string[], fissa: boolean): string {
+  const p = partiRoma(q), ora = oraCh(q), per = motivi.length ? ` per ${motivi.join(" e per ")}` : "";
+  const mezzanotte = p.h === 0 && p.mi === 0, sono = mezzanotte ? "è mezzanotte" : sonoLeCh(ora);
+  if (mezzanotte && p.d === 1 && p.mo === 1) return `Buon anno, Sir. È mezzanotte${per ? `: mi aveva chiesto di chiamarla${per}` : ""}.`;
+  if (!fissa) return `Sir, ${sono}: mi aveva chiesto di chiamarla${per}.`;
+  const saluto = p.h >= 5 && p.h < 13 ? "Buongiorno, Sir." : p.h >= 13 && p.h < 18 ? "Buon pomeriggio, Sir." : p.h >= 18 ? "Buonasera, Sir." : "Sir,";
+  const frase = `${saluto} ${saluto.endsWith(",") ? sono : maiuscola(sono)}`;
+  return per ? `${frase}: mi aveva chiesto di chiamarla${per}.` : `${frase}.`;
+}
+
 /// Il giro di ogni minuto: le chiamate chieste a voce arrivate all'ora (quelle rimaste indietro più di 10 minuti diventano notifica).
 async function chiamateInProgramma(adesso: Date) {
-  const { data } = await db.from("jarvis_chiamate").select("id, quando, motivo").eq("stato", "attesa")
+  const { data } = await db.from("jarvis_chiamate").select("id, quando, motivo, regola").eq("stato", "attesa")
     .lte("quando", new Date(adesso.getTime() + 5000).toISOString()).order("quando").limit(5);
-  let fatte = 0;
+  // 26 dic: due chiamate allo stesso minuto («ogni mattina alle 8» e «domani alle 8 per la visita») sono una telefonata sola, coi due motivi
+  const insieme = new Map<string, { q: Date; motivi: string[]; fissa: boolean; riga?: number }>();
   for (const c of (data ?? []) as any[]) {
-    const { data: presa } = await db.from("jarvis_chiamate").update({ stato: "partita" }).eq("id", c.id).eq("stato", "attesa").select("id");
-    if (!presa?.length) continue;                  // un altro giro l'ha già presa
-    const q = new Date(c.quando), per = c.motivo ? ` per ${c.motivo}` : "", ora = oraCh(q);
-    const notifica = { titolo: "JARVIS", testo: `Mi aveva chiesto di chiamarla ${alleCh(ora)}${per}, Sir.`, azione: "leggi" };
+    const q = new Date(c.quando), regola = regolaCh(c.regola), poi = regola && prossimaCh(regola, new Date(Math.max(adesso.getTime(), q.getTime())));
+    // una fissa va alla volta dopo e resta in attesa; l'ultima e quelle di una volta sola partono con la loro riga
+    const { data: presa } = await db.from("jarvis_chiamate").update(poi ? { quando: poi.toISOString() } : { stato: "partita" })
+      .eq("id", c.id).eq("stato", "attesa").eq("quando", c.quando).select("id");
+    if (!presa?.length) continue;                  // un altro giro l'ha già presa, o l'ha appena spostata
+    const k = String(Math.floor(q.getTime() / 60_000)), x = insieme.get(k) ?? { q, motivi: [], fissa: !!regola };
+    if (c.motivo && !x.motivi.includes(c.motivo)) x.motivi.push(c.motivo);
+    x.fissa = x.fissa && !!regola;
+    if (!poi) { if (x.riga) await db.from("jarvis_chiamate").update({ stato: "notifica", esito: `insieme alla ${x.riga}` }).eq("id", c.id); else x.riga = Number(c.id); }
+    insieme.set(k, x);
+  }
+  let fatte = 0;
+  for (const { q, motivi, fissa, riga } of insieme.values()) {
+    const per = motivi.length ? ` per ${motivi.join(" e per ")}` : "";
+    const notifica = { titolo: "JARVIS", testo: `Mi aveva chiesto di chiamarla ${alleCh(oraCh(q))}${per}, Sir.`, azione: "leggi" };
     if (adesso.getTime() - q.getTime() > 10 * 60_000) {
       const n = await notificaCh(notifica);
-      await db.from("jarvis_chiamate").update({ stato: "notifica", esito: `in ritardo: notifica (${n})` }).eq("id", c.id);
+      const esito = { stato: "notifica", esito: `in ritardo: notifica (${n})` };
+      if (riga) await db.from("jarvis_chiamate").update(esito).eq("id", riga);
+      else await db.from("jarvis_chiamate").insert({ tipo: "richiesta", quando: q.toISOString(), motivo: motivi.join(" e per ").slice(0, 200), ...esito });
     } else {
-      await chiamaCh("richiesta", `Sir, ${sonoLeCh(ora)}: mi aveva chiesto di chiamarla${per}.`, notifica, { riga: Number(c.id), ripiego: true });
+      await chiamaCh("richiesta", dettoCh(q, motivi, fissa), notifica, { riga, ripiego: true, motivo: motivi.join(" e per ") });
     }
     fatte++;
   }
@@ -1559,25 +1627,76 @@ async function serviChiamate(azione: string, corpo: any): Promise<Response | nul
     return json({ voci: await vociCh() });
   }
   if (azione === "ch_programma") {
-    const q = new Date(String(corpo?.quando ?? "")), adesso = Date.now();
-    if (Number.isNaN(q.getTime()) || q.getTime() < adesso - 60_000 || q.getTime() > adesso + 8 * 86_400_000) return json({ errore: "orario non valido" }, 400);
-    const motivo = String(corpo?.motivo ?? "").replace(/\s+/g, " ").trim().slice(0, 120);
-    const { data, error } = await db.from("jarvis_chiamate").insert({ tipo: "richiesta", quando: q.toISOString(), motivo, stato: "attesa" })
-      .select("id, quando, motivo").single();
+    const adesso = Date.now(), motivo = String(corpo?.motivo ?? "").replace(/\s+/g, " ").trim().slice(0, 120);
+    if (corpo?.adesso === true) {
+      // «chiamami adesso»: il tempo di dire «La chiamo subito, Sir.», poi squilla. Senza il gettone di un iPhone non parte, e l'app lo dice
+      const { data: gt } = await db.from("jarvis_voip").select("token");
+      if (!(gt ?? []).length) return json({ ok: false, iphone: 0 });
+      EdgeRuntime.waitUntil((async () => {
+        await new Promise((r) => setTimeout(r, 3000));
+        await chiamaCh("richiesta", motivo ? `Eccomi, Sir, per ${motivo}. Mi dica.` : "Eccomi, Sir. Mi dica.",
+          { titolo: "JARVIS", testo: `L'ho chiamata${motivo ? ` per ${motivo}` : ""}, Sir: non ha risposto.`, azione: "leggi" }, { ripiego: true, motivo });
+      })());
+      return json({ ok: true, iphone: (gt ?? []).length });
+    }
+    const q = quandoCh(corpo?.quando, adesso), regola = corpo?.regola ? regolaCh(corpo.regola) : null;
+    if (!q || (corpo?.regola && !regola)) return json({ errore: "orario non valido" }, 400);
+    // la stessa, chiesta due volte, è una sola (col motivo, se la seconda volta l'ha detto)
+    const { data: gia } = await db.from("jarvis_chiamate").select("id, quando, motivo, regola").eq("stato", "attesa").eq("tipo", "richiesta").limit(50);
+    const uguale = ((gia ?? []) as any[]).find((c) => {
+      const r = regolaCh(c.regola);
+      return regola && r ? r.h === regola.h && r.m === regola.m && r.giorni.join() === regola.giorni.join() : !regola && !r && new Date(c.quando).getTime() === q.getTime();
+    });
+    const campi = { quando: q.toISOString(), motivo: motivo || String(uguale?.motivo ?? ""), regola };
+    const { data, error } = uguale
+      ? await db.from("jarvis_chiamate").update(campi).eq("id", uguale.id).eq("stato", "attesa").select("id, quando, motivo, regola").single()
+      : await db.from("jarvis_chiamate").insert({ tipo: "richiesta", stato: "attesa", ...campi }).select("id, quando, motivo, regola").single();
     if (error) { console.error("jarvis-app ch_programma", error.message); return json({ errore: "il database non l'ha scritta" }, 500); }
-    return json({ chiamata: data, programmate: await programmateCh() });
+    return json({ chiamata: perIPhoneCh(data), programmate: await programmateCh() });
   }
   if (azione === "ch_annulla") {
-    const tutte = await programmateCh();
+    const tutte = await programmateCh(), adesso = new Date();
     let via: typeof tutte = [];
     if (corpo?.tutte === true) via = tutte;                // «annulla tutte le chiamate»
+    else if (Array.isArray(corpo?.ids)) via = tutte.filter((c) => (corpo.ids as any[]).map(Number).includes(c.id));
     else if (corpo?.id != null) via = tutte.filter((c) => c.id === Number(corpo.id));
     else if (corpo?.ora != null) {
       const h = Number(corpo.ora), m = corpo?.minuti == null ? null : Number(corpo.minuti);
-      via = tutte.filter((c) => { const p = partiRoma(new Date(c.quando)); return (p.h === h || p.h === h + 12) && (m === null || p.mi === m); });
+      via = tutte.filter((c) => { const p = partiRoma(new Date(c.quando)); return (p.h === h || (h > 0 && p.h === h + 12)) && (m === null || p.mi === m); });      // 26 dic: «di mezzanotte» non è anche mezzogiorno
     } else if (tutte.length === 1) via = tutte;
-    if (via.length) await db.from("jarvis_chiamate").update({ stato: "annullata" }).in("id", via.map((c) => c.id)).eq("stato", "attesa");
-    return json({ annullate: via, programmate: await programmateCh() });
+    // di una fissa, coi giorni detti, si saltano quelli e basta («domani non chiamarmi»)
+    const salta = (Array.isArray(corpo?.salta) ? corpo.salta as any[] : []).map(String).filter((g) => GIORNO_CH.test(g));
+    const saltate: any[] = [], annullate: typeof tutte = [];
+    for (const c of via) {
+      const n = salta.length && c.regola ? saltaCh(c.regola, salta, adesso) : null;
+      if (n?.quando) {
+        const { data } = await db.from("jarvis_chiamate").update({ quando: n.quando.toISOString(), regola: n.regola }).eq("id", c.id).eq("stato", "attesa").select("id, quando, motivo, regola");
+        if (data?.length) saltate.push(perIPhoneCh(data[0]));
+      } else annullate.push(c);
+    }
+    if (annullate.length) await db.from("jarvis_chiamate").update({ stato: "annullata" }).in("id", annullate.map((c) => c.id)).eq("stato", "attesa");
+    return json({ annullate, saltate, programmate: await programmateCh() });
+  }
+  if (azione === "ch_sposta") {
+    const adesso = new Date(), q = quandoCh(corpo?.quando, adesso.getTime()), c = (await programmateCh()).find((x) => x.id === Number(corpo?.id));
+    if (!q) return json({ errore: "orario non valido" }, 400);
+    if (!c) return json({ errore: "la chiamata non c'è più" }, 404);
+    const p = partiRoma(q);
+    if (c.regola && GIORNO_CH.test(String(corpo?.salta ?? ""))) {
+      // «domani chiamami alle 9 invece che alle 8»: quella fissa salta domani, e domani c'è una chiamata sola alle 9
+      const { data: nuova, error } = await db.from("jarvis_chiamate").insert({ tipo: "richiesta", stato: "attesa", quando: q.toISOString(), motivo: c.motivo })
+        .select("id, quando, motivo, regola").single();
+      if (error) { console.error("jarvis-app ch_sposta", error.message); return json({ errore: "il database non l'ha scritta" }, 500); }
+      const n = saltaCh(c.regola, [String(corpo.salta)], adesso);
+      const { data: fissa } = await db.from("jarvis_chiamate").update(n.quando ? { quando: n.quando.toISOString(), regola: n.regola } : { stato: "annullata" })
+        .eq("id", c.id).eq("stato", "attesa").select("id, quando, motivo, regola");
+      return json({ chiamata: perIPhoneCh(nuova), ...(n.quando && fissa?.length ? { fissa: perIPhoneCh(fissa[0]) } : {}), programmate: await programmateCh() });
+    }
+    const giorni = Array.isArray(corpo?.giorni) ? corpo.giorni : c.regola?.giorni, regola = c.regola && regolaCh({ ...c.regola, giorni, h: p.h, m: p.mi });
+    const { data, error } = await db.from("jarvis_chiamate").update({ quando: q.toISOString(), ...(regola ? { regola } : {}) }).eq("id", c.id).eq("stato", "attesa").select("id, quando, motivo, regola");
+    if (error) { console.error("jarvis-app ch_sposta", error.message); return json({ errore: "il database non l'ha spostata" }, 500); }
+    if (!data?.length) return json({ errore: "la chiamata non c'è più" }, 404);
+    return json({ chiamata: perIPhoneCh(data[0]), programmate: await programmateCh() });
   }
   if (azione === "ch_prova") {
     // 16.0 (35) (debug): senza il gettone di un iPhone la prova non parte (sarebbe arrivata la notifica «non ha risposto»): l'app
