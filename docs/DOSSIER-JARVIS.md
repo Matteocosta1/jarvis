@@ -147,7 +147,7 @@ Impostazioni che contano: Swift 5, `MainActor` di base, **MEMBER_IMPORT_VISIBILI
 
 **Aggiungere una sezione** vuol dire metterla in tutti questi posti, col nome identico (lo controlla `prova_nomi.py`, che ferma il controllo se ne manca uno): `SchedaApp` o `Sezione` · `Regia.destinazioni` ·
 `.regia("Nome")` e `.schedaTab("Nome")` nella sua vista · `ComandiVocali.nomeSezione` · `Abitudini.detta` · `Pagine.carteAvvio` e `iconeAvvio` (oggi 38 carte) · la miniatura `Miniature/Miniatura-nome` ·
-l'icona (corona o Dock) e il suo colpo nella musica d'avvio · i tre ologrammi · l'orologio · il mockup.
+l'icona (corona o Dock) e il suo colpo nella musica d'avvio (come si aggiunge al campione, senza rifare la traccia: registro, «il 25° clic» e «il 26° clic») · i tre ologrammi · l'orologio · il mockup.
 
 ## 6. L'interfaccia MARK XVI
 
@@ -355,5 +355,6 @@ Poi si leggono i fotogrammi (7.6): è la prima volta che la MARK XVI si misura a
 - `docs/REGISTRO-BUILD.md`: ogni build e ogni cervello, con le sue parole. Le voci del 22–23 dic sono la specifica della grafica MARK XVI.
 - `docs/archivio/DOSSIER-FINO-ALLA-MARK-XV.md`: il dossier di prima. Vale per i dettagli storici (avvio, suoni, EDITH, LiDAR, comandi, Workshop); lo stato lì è superato.
 - `supabase/riferimento/`: i cervelli migliori, da cui tornare. `supabase/sql/`: le migrazioni.
+- La chat di prima, «JARVIS Mark XIV»: se serve una sua frase precisa che il registro non ha, si cerca con la ricerca delle chat passate (vale solo fuori dai progetti; da provare di là, da qui non si può).
 - La memoria dell'account (Claude la vede da sé): gusti, persone, decisioni. Le regole per le app sono in «regole-app».
 - I documenti «MARK-14» e «METODO-E-LEZIONI» sono confluiti qui; restano nella storia di GitHub.
