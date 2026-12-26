@@ -114,12 +114,8 @@ final class GestoFascia: NSObject, UIGestureRecognizerDelegate {
     }
 
     @objc private func scorre(_ r: UIPanGestureRecognizer) {
-<<<<<<< HEAD
-        let t = r.translation(in: finestra), v = r.velocity(in: finestra)
-        if RegistaTocco.acceso { RegistaTocco.condiviso.segna("G", "fascia \(Int(verso)) stato \(r.state.rawValue) t \(t) v \(v) fatto \(fatto)") }
-=======
         let t = r.spostamento(da: partenza, in: finestra), v = r.velocity(in: finestra)
->>>>>>> tocco-correzioni
+        if RegistaTocco.acceso { RegistaTocco.condiviso.segna("G", "fascia \(Int(verso)) stato \(r.state.rawValue) t \(t) v \(v) fatto \(fatto)") }
         switch r.state {
         case .began, .changed:
             if PalcoIcone.attuale?.alLavoroColDito == true { fatto = true; return }     // MARK XVI: è arrivato il secondo dito, è un pizzico
@@ -198,11 +194,8 @@ final class GestoFascia: NSObject, UIGestureRecognizerDelegate {
         // MARK XVI: le dita stanno già facendo qualcosa sul palco (un pizzico, una ruota che gira, anche dentro un cerchio al bordo): è loro
         if PalcoIcone.attuale?.alLavoroColDito == true { return false }
         let t = p.translation(in: w)
-<<<<<<< HEAD
-        if RegistaTocco.acceso { RegistaTocco.condiviso.segna("G", "fascia \(Int(verso)) comincia? t \(t) v \(p.velocity(in: w)) lavoro \(PalcoIcone.attuale?.alLavoroColDito ?? false)") }
-=======
         partenza = p.partito(in: w)
->>>>>>> tocco-correzioni
+        if RegistaTocco.acceso { RegistaTocco.condiviso.segna("G", "fascia \(Int(verso)) comincia? t \(t) v \(p.velocity(in: w)) lavoro \(PalcoIcone.attuale?.alLavoroColDito ?? false)") }
         // 15.0 (5) (il signore, 12:10: «non l'aggancio mai al primo colpo»): il pollice fa l'arco, lo swipe parte un po' storto:
         // basta che vada più di lato che in su o giù per 0,7 (circa 55°; prima 45°)
         return t.x * verso > 0 && abs(t.x) > abs(t.y) * 0.7
