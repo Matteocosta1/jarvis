@@ -12,7 +12,7 @@ extension ProcessInfo { var isiOSAppOnMac: Bool { false } }
 struct IconaProfiler: View { var body: some View { EmptyView() } }
 struct IconaSatellite: View { let lato: Double; var body: some View { EmptyView() } }
 struct StileStark: ButtonStyle {}
-@MainActor final class Filo { static let condiviso = Filo(); var daParte = false; var visti: [Int] = []; var vuota = false; var rettScheda = CGRect.zero; func richiama() -> Bool { DIARIO.append("TAB ALTA"); return true } }
+@MainActor final class Filo { static let condiviso = Filo(); var daParte = false; var aperta = false; var visti: [Int] = []; var vuota = false; var rettScheda = CGRect.zero; func richiama() -> Bool { DIARIO.append("TAB ALTA"); return true } }
 @MainActor final class Pagine { static let condivisa = Pagine(); var su = false; var avvio: Int?; var chiusura: Int?; var rett = CGRect.zero; var anello: (rett: CGRect, raggio: CGFloat, lato: CGFloat)? }
 enum TempiTab { static let nascita = 0.2 }
 final class Voce {}; final class Pila { var davanti: Int? }
