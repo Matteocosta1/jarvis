@@ -1,0 +1,49 @@
+Command line invocation:
+    /Applications/Xcode_26.3.app/Contents/Developer/usr/bin/xcodebuild test-without-building -project robot/Dito.xcodeproj -scheme Dito -destination id=941E6287-132F-4C8B-B4D2-8DF8943368C4 -derivedDataPath ddRobot
+
+--- xcodebuild: WARNING: Using the first of multiple matching destinations:
+{ platform:iOS Simulator, arch:arm64, id:941E6287-132F-4C8B-B4D2-8DF8943368C4, OS:18.6, name:Tocco }
+{ platform:iOS Simulator, arch:x86_64, id:941E6287-132F-4C8B-B4D2-8DF8943368C4, OS:18.6, name:Tocco }
+2026-12-26 23:44:16.491462+0000 Dito-Runner[78490:187060] [Default] Running tests...
+2026-12-26 23:44:16.563878+0000 Dito-Runner[78490:187532] [General] Failed to send CA Event for app launch measurements for ca_event_type: 0 event_name: com.apple.app_launch_measurement.FirstFramePresentationMetric
+2026-12-26 23:44:16.604802+0000 Dito-Runner[78490:187532] [General] Failed to send CA Event for app launch measurements for ca_event_type: 1 event_name: com.apple.app_launch_measurement.ExtendedLaunchMetrics
+    t =      nans Interface orientation changed to Portrait
+Test Suite 'All tests' started at 2026-12-26 23:44:24.001.
+Test Suite 'Dito.xctest' started at 2026-12-26 23:44:24.004.
+Test Suite 'DitoRobot' started at 2026-12-26 23:44:24.004.
+Test Case '-[DitoRobot testRobot]' started.
+    t =     0.00s Start Test at 2026-12-26 23:44:24.006
+    t =     0.75s Set Up
+    t =     0.99s Open it.discosizer.jarvis
+    t =     0.99s     Launch it.discosizer.jarvis
+    t =     2.02s         Setting up automation session
+    t =    10.17s Waiting 1.5s for Alert (First Match) to exist
+    t =    11.23s     Checking `Expect predicate `existsNoRetry == 1` for object Alert (First Match)`
+    t =    11.23s         Checking existence of `Alert (First Match)`
+    t =    11.41s Checking existence of `"Consenti" Button`
+    t =    11.49s Checking existence of `"Allow" Button`
+    t =    11.54s Find the Alert (First Match)
+    t =    11.60s Find the "Allow" Button
+    t =    11.64s Find the "Allow" Button
+    t =    12.72s Waiting 0.8s for Alert (First Match) to exist
+    t =    13.53s     Checking existence of `Alert (First Match)`
+    t =    13.61s Collecting debug information to assist test failure triage
+    t =    13.62s     Requesting snapshot of accessibility hierarchy for app with pid 2880
+    t =   673.35s Tear Down
+Test Case '-[DitoRobot testRobot]' passed (673.861 seconds).
+Test Suite 'DitoRobot' passed at 2026-12-26 23:55:37.868.
+	 Executed 1 test, with 0 failures (0 unexpected) in 673.861 (673.864) seconds
+Test Suite 'Dito.xctest' passed at 2026-12-26 23:55:37.870.
+	 Executed 1 test, with 0 failures (0 unexpected) in 673.861 (673.867) seconds
+Test Suite 'All tests' passed at 2026-12-26 23:55:37.871.
+	 Executed 1 test, with 0 failures (0 unexpected) in 673.861 (673.869) seconds
+2026-12-26 23:55:38.995 xcodebuild[76707:182745] [MT] IDETestOperationsObserverDebug: 690.958 elapsed -- Testing started completed.
+2026-12-26 23:55:38.995 xcodebuild[76707:182745] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-26 23:55:38.995 xcodebuild[76707:182745] [MT] IDETestOperationsObserverDebug: 690.958 sec, +690.958 sec -- end
+
+Test session results, code coverage, and logs:
+	/Users/runner/work/jarvis/jarvis/ddRobot/Logs/Test/Test-Dito-2026.12.26_23-43-59-+0000.xcresult
+
+** TEST EXECUTE SUCCEEDED **
+
+Testing started
