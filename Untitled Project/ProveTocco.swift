@@ -657,16 +657,18 @@ extension RegistaTocco {
         await fermo(per: 0.6)
         let giro = g.pila.voci.map(\.id)
         for (lato, x, y) in [("sinistro", 4.0, 430.0), ("sinistro", 4, 330), ("destro", 389, 430)] {
-            for pausa in [0.08, 0.14, 0.2, 0.28, 0.4, 0.6] {
-                for volta in 0..<2 {
+            for pausa in [0.0, 0.05, 0.1, 0.2, 0.3, 0.45, 0.6] {
+                for volta in 0..<3 {
                     if Pagine.condivisa.su { Pagine.condivisa.chiudi(muto: true) }
                     if g.pila.voceDavanti == nil { await apri(.costi) }
                     await dormi(1)
                     let prima = g.pila.davanti.flatMap { giro.firstIndex(of: $0) } ?? -1
                     let v = lato == "destro" ? -1.0 : 1.0
-                    let uno = Self.strada(CGPoint(x: x, y: y), CGPoint(x: x + v * 190, y: y), durata: 0.14)
-                    let due = Self.strada(CGPoint(x: x, y: y), CGPoint(x: x + v * 190, y: y), durata: 0.14, da: (uno.last?.t ?? 0.18) + pausa)
-                    await dita([uno, due])
+                    // due comandi separati: in uno solo XCTest toglie il tempo fra un dito e l'altro. La pausa vera si legge dal registro (T su → T giu)
+                    await dita([Self.strada(CGPoint(x: x, y: y), CGPoint(x: x + v * 190, y: y), durata: 0.12)])
+                    if pausa > 0 { await dormi(pausa) }
+                    segna("I", "secondo swipe")
+                    await dita([Self.strada(CGPoint(x: x, y: y), CGPoint(x: x + v * 190, y: y), durata: 0.2)])
                     await dormi(1)
                     let poi = g.pila.davanti.flatMap { giro.firstIndex(of: $0) } ?? -1
                     let passate = prima < 0 || poi < 0 ? -1 : lato == "destro" ? ((poi - prima) % 3 + 3) % 3 : ((prima - poi) % 3 + 3) % 3
@@ -755,6 +757,21 @@ extension RegistaTocco {
             await dormi(0.7)
             esito("pila-campo", ["giro": giro, "prima": c, "poi": "\(g.naviga.modo)", "tastiera": g.tastiera()])
             if g.tastiera() { g.scrivi(false); await dormi(0.6) }
+        }
+        if g.naviga.modo == .sfoglio { g.naviga.chiesta = .esci; await fermo(per: 0.6) }
+        // un tocco mentre la pagina si muove: poco su dal basso (torna giù), le pagine che si formano, il passaggio dal bordo. Dietro non deve sentire niente
+        for (chi, a, b, durata) in [("torna", CGPoint(x: 196, y: 780), CGPoint(x: 196, y: 735), 0.3), ("forma", CGPoint(x: 196, y: 780), CGPoint(x: 196, y: 480), 0.5), ("bordo", CGPoint(x: 389, y: 430), CGPoint(x: 199, y: 430), 0.12)] {
+            for giro in 0..<4 {
+                if g.naviga.modo == .sfoglio { g.naviga.chiesta = .esci; await fermo(per: 0.6) }
+                await apri(.costi); await dormi(0.5)
+                await dita([Self.strada(a, b, durata: durata, fermo: (0.01, chi == "forma" ? 0.25 : 0.01))])
+                let c = "\(g.naviga.modo)"
+                await tocco(CGPoint(x: 196, y: 786), durata: 0.05)
+                let q = "\(g.naviga.modo)"
+                await dormi(0.9)
+                esito("tocco-dietro", ["chi": chi, "giro": giro, "prima": c, "durante": q, "poi": "\(g.naviga.modo)", "tastiera": g.tastiera(), "davanti": g.pila.voceDavanti?.sezione.nome ?? "-"])
+                if g.tastiera() { g.scrivi(false); await dormi(0.8) }
+            }
         }
         // su dal basso: quanto e quanto veloce per arrivare alle pagine o al reattore
         for (corsa, durata) in [(60.0, 0.10), (60, 0.06), (80, 0.08), (120, 0.12), (120, 0.07), (200, 0.2), (260, 0.45), (200, 0.6), (90, 0.4), (30, 0.05)] {
