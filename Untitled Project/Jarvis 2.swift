@@ -1694,7 +1694,8 @@ final class Jarvis: NSObject, ObservableObject {
         if ChiamataJarvis.attiva, ComandoChiamata.congedo(frase) { ChiamataJarvis.condivisa.saluta(); return true }
         // «annulla la chiamata» senza l'ora mentre JARVIS aspetta un sì (una telefonata da fare, un passo del piano) è per quello: va avanti
         let aspettaSi: Bool = Insieme.condiviso.aspettaIlSi || Regia.condivisa.aspettaIlSi || ManiJarvis.aspettaIlSi || Piano.condiviso.passoInAttesa != nil
-        if let c = ChiamateAVoce.capisci(frase, consuma: true), !(aspettaSi && c == .annulla(ora: nil, minuti: nil)) {
+        // 26 dic: dopo «Cosa le scrivo, Sir?» «chiamami alle 8» è il messaggio
+        if !Insieme.condiviso.aspettaIlTesto, let c = ChiamateAVoce.capisci(frase, consuma: true), !(aspettaSi && c == .annulla(ora: nil, minuti: nil)) {
             Aptica.tocca(.medium)
             Task { @MainActor [weak self] in
                 let detta = await ChiamateAVoce.esegui(c) { await OfficinaApp.condivisa.chiamaApp($0, attesa: 15) }

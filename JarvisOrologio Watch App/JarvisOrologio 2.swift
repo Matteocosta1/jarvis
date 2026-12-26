@@ -1371,7 +1371,8 @@ final class JarvisOrologio: NSObject, ObservableObject {
             // «ricorda questo luogo» sul polso va al cervello: lo salva lui con la posizione dell'orologio
             if let d = ComandoDedicato.riconosci(testo), d != .salvaLuogo { dedicato(d); return }
             // 16.0 (35) · MARK XVI: «Jarvis, chiamami alle 8», «annulla la chiamata delle 8» anche dal polso (squilla l'iPhone), gratis
-            if let c = ChiamateAVoce.capisci(testo, consuma: true) {
+            // 26 dic: come l'iPhone, vale l'ultima intenzione («chiamami alle 8, anzi lascia stare» la programmava lo stesso)
+            if let c = ChiamateAVoce.capisci(FineFrase.ultimaIntenzione(testo), consuma: true) {
                 compito = nil
                 daUnire = nil
                 inCorso = nil
@@ -2067,7 +2068,7 @@ final class JarvisOrologio: NSObject, ObservableObject {
         guard !testo.isEmpty else { return false }
         if let d = ComandoDedicato.riconosci(testo), d != .salvaLuogo { return false }
         // 22 dic (debug): le chiamate non erano qui: col giro unico «chiamami alle 8» dal polso andava al cervello e non si programmava
-        if ChiamateAVoce.capisci(testo, consuma: false) != nil { return false }
+        if ChiamateAVoce.capisci(FineFrase.ultimaIntenzione(testo), consuma: false) != nil { return false }
         if JarvisOrologio.fraseDellIPhone(testo) != nil { return false }
         var comando = FineFrase.comandoComposto(testo) ? nil : ComandoVocale.riconosci(testo)
         if case .rapido(let a)? = comando {

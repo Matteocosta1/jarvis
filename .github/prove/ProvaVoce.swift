@@ -308,6 +308,72 @@ struct ProvaVoce {
             ("che chiamate ho perso?", "cervello"),
         ]
         for (frase, atteso) in frasiChiamata { controlla(frase, atteso, chiamata(frase)) }
+        // 26 dic (il signore: «correggilo con massima competenza»): chi deve chiamare, il «non», l'ora e il giorno giusti
+        let frasi26: [(String, String)] = [
+            // per un altro: va al messaggio o al cervello, JARVIS non programma niente
+            ("scrivi a Matteo di chiamarmi alle 9", "cervello"), ("scrivi a Matteo: chiamami alle 9", "cervello"), ("scrivi a Matteo chiamami alle 9", "cervello"),
+            ("manda un messaggio a Bea e dille di chiamarmi alle 9", "cervello"), ("di' a Matteo di chiamarmi alle 9", "cervello"), ("dì a Bea che mi chiami alle 9", "cervello"),
+            ("digli di chiamarmi alle 9", "cervello"), ("rispondile che può chiamarmi alle 9", "cervello"), ("rispondi chiamami alle 9", "cervello"),
+            ("chiedi a Bea se può chiamarmi alle 9", "cervello"), ("puoi dirle di chiamarmi alle 9?", "cervello"), ("fai sapere a mio padre di chiamarmi alle 9", "cervello"),
+            ("ricordami che Matteo deve chiamarmi alle 9", "cervello"), ("il dottore deve chiamarmi alle 9", "cervello"), ("Matteo ha promesso di chiamarmi alle 9", "cervello"),
+            ("voglio che Bea mi chiami alle 9", "cervello"), ("ho chiesto al dottore di chiamarmi alle 9", "cervello"), ("scrivi a Matteo di non chiamarmi alle 9", "cervello"),
+            ("Bea mi ha scritto chiamami domani", "cervello"), ("perché mi chiami alle 9?", "cervello"), ("dovevi chiamarmi alle 8", "cervello"), ("chiamami per nome", "cervello"),
+            // due richieste in una frase: la seconda è per lui
+            ("scrivi a Bea che arrivo e chiamami alle 8", "La chiamo domani alle 8:00, Sir."), ("aggiungi il latte e ricordati di chiamarmi alle 8", "La chiamo domani alle 8:00, Sir."),
+            // il «non»
+            ("domani non chiamarmi alle 8", "ANNULLA 8"), ("per favore non chiamarmi alle 8", "ANNULLA 8"), ("no, non chiamarmi alle 8", "ANNULLA 8"), ("alle 8 non chiamarmi", "ANNULLA 8"),
+            ("non voglio che mi chiami alle 8", "ANNULLA 8"), ("non mi devi più chiamare alle 8", "ANNULLA 8"), ("evita di chiamarmi alle 8", "ANNULLA 8"), ("è meglio se non mi chiami alle 8", "ANNULLA 8"),
+            ("sono sveglio, non serve che mi chiami", "ANNULLA tutte"), ("Bea arriva alle 7, non chiamarmi", "ANNULLA tutte"), ("non chiamarmi, Sir", "cervello"),
+            ("non dimenticarti di chiamarmi alle 8", "La chiamo domani alle 8:00, Sir."), ("non ti dimenticare di chiamarmi domani alle 8", "La chiamo domani alle 8:00, Sir."),
+            ("non è che mi chiami alle 8?", "La chiamo domani alle 8:00, Sir."), ("non puoi chiamarmi alle 8?", "La chiamo domani alle 8:00, Sir."), ("non puoi chiamarmi alle 8, sono fuori", "ANNULLA 8"),
+            ("non adesso, richiamami tra mezz'ora", "La chiamo alle 17:24, Sir."), ("non adesso, chiamami alle 8", "La chiamo domani alle 8:00, Sir."), ("non ho sonno, mi chiami alle 9?", "La chiamo domani alle 9:00, Sir."),
+            ("non ti preoccupare, chiamami alle 8", "La chiamo domani alle 8:00, Sir."), ("se non mi chiami alle 8 non mi sveglio", "La chiamo domani alle 8:00, Sir."),
+            // più di un'ora: quella della chiamata
+            ("domani ho il treno alle 10, chiamami alle 8", "La chiamo domani alle 8:00, Sir."), ("tra un'ora ho la riunione, chiamami alle 18:30", "La chiamo oggi alle 18:30, Sir."),
+            ("alle 8 chiamami, che alle 10 ho il treno", "La chiamo domani alle 8:00, Sir."), ("mettimi la sveglia alle 7 e chiamami alle 8", "La chiamo domani alle 8:00, Sir."),
+            ("chiamami alle 8, no, alle 9", "La chiamo domani alle 9:00, Sir."), ("annulla la chiamata delle 8, anzi delle 9", "ANNULLA 9"), ("annulla le due chiamate", "ANNULLA TUTTE"),
+            // l'ora è di un'altra frase: la chiede
+            ("domani alle 9 ho la riunione, chiamami", "A CHE ORA"), ("sono le 5 e ho sonno, chiamami domani", "A CHE ORA"), ("chiamami domani, alle 10 ho il treno", "A CHE ORA"),
+            ("ho il treno alle 10, puoi chiamarmi?", "A CHE ORA"), ("Matteo mi aspetta alle 10, chiamami dopo", "A CHE ORA"), ("chiamami un'ora prima della riunione", "A CHE ORA"),
+            ("chiamami dopo cena", "A CHE ORA"), ("vado a dormire, chiamami domattina", "A CHE ORA"), ("domani mi chiami?", "A CHE ORA"), ("ricordati di chiamarmi", "A CHE ORA"),
+            ("mi chiami?", "cervello"), ("quando arrivi chiamami", "cervello"), ("chiamami dopo che hai finito", "cervello"),
+            // le ore a parole
+            ("chiamami alle 8 meno dieci", "La chiamo domani alle 7:50, Sir."), ("chiamami alle otto meno 5 minuti", "La chiamo domani alle 7:55, Sir."), ("chiamami alle ore 8", "La chiamo domani alle 8:00, Sir."),
+            ("chiamami alle ventuno e quarantadue", "La chiamo oggi alle 21:42, Sir."), ("chiamami alle 11 di notte", "La chiamo oggi alle 23:00, Sir."), ("chiamami per mezzogiorno", "La chiamo domani alle 12:00, Sir."),
+            ("chiamami tra un'ora e un quarto", "La chiamo alle 18:09, Sir."), ("chiamami tra due ore e venti", "La chiamo alle 19:14, Sir."), ("chiamami tra tre quarti d'ora", "La chiamo alle 17:39, Sir."),
+            ("chiamami tra una mezz'ora", "La chiamo alle 17:24, Sir."), ("chiamami tra un'oretta", "La chiamo alle 17:54, Sir."), ("chiamami tra una decina di minuti", "La chiamo alle 17:04, Sir."),
+            ("chiamami tra ventiquattro minuti", "La chiamo alle 17:18, Sir."), ("chiamami tra un paio d'ore", "La chiamo alle 18:54, Sir."),
+            // il giorno
+            ("chiamami stasera alle 9 che domani devo partire", "La chiamo oggi alle 21:00, Sir."), ("chiamami alle 18 per la riunione di domani", "La chiamo oggi alle 18:00, Sir. · per la riunione"),
+            ("domani chiamami alle 8, venerdì ho l'esame", "La chiamo domani alle 8:00, Sir."), ("chiamami oggi alle 8", "La chiamo oggi alle 20:00, Sir."), ("chiamami alle 8 per la cena di stasera", "La chiamo oggi alle 20:00, Sir. · per la cena"),
+            ("ieri sera ho fatto tardi, chiamami alle 10", "La chiamo domani alle 10:00, Sir."), ("chiamami alle 7 di mattina, stasera vado a letto presto", "La chiamo domani alle 7:00, Sir."),
+            ("chiamami tra due giorni alle 9", "La chiamo mercoledì alle 9:00, Sir."), ("chiamami domani l'altro alle 9", "La chiamo mercoledì alle 9:00, Sir."),
+            ("per favore chiamami alle 8 per la riunione", "La chiamo domani alle 8:00, Sir. · per la riunione"), ("chiamami per domani alle 8", "La chiamo domani alle 8:00, Sir."),
+            // lo stesso, detto in un altro ordine
+            ("domani mi puoi chiamare alle 8?", "La chiamo domani alle 8:00, Sir."), ("svegliami alle 7 con una chiamata", "La chiamo domani alle 7:00, Sir."), ("domani fammi una chiamata alle 9", "La chiamo domani alle 9:00, Sir."),
+            ("vorrei che mi chiamassi alle 9", "La chiamo domani alle 9:00, Sir."), ("a che ora mi chiami domani?", "ELENCO"), ("annulla la telefonata delle 8", "ANNULLA 8"), ("annulla la chiamata di mezzogiorno", "ANNULLA 12"),
+            ("annulla la chiamata delle 14:30 con Simonetti", "cervello"), ("annulla la chiamata, grazie", "ANNULLA tutte"), ("non chiamarmi, sono in riunione", "ANNULLA tutte"),
+        ]
+        for (frase, atteso) in frasi26 { controlla(frase, atteso, chiamata(frase)) }
+        // a tappeto: quello che si dice prima × come lo si chiede × quando. La risposta giusta la decide l'elenco, non il codice
+        func tappeto(_ nome: String, _ frasi: [(String, String)]) {
+            let sbagliate = frasi.filter { chiamata($0.0) != $0.1 }
+            controlla("a tappeto, \(nome): \(frasi.count) frasi", "tutte giuste", sbagliate.isEmpty ? "tutte giuste" : "\(sbagliate.count) sbagliate, come «\(sbagliate[0].0)» → \(chiamata(sbagliate[0].0))")
+        }
+        let quandi: [(String, String)] = [("alle 8", "La chiamo domani alle 8:00, Sir."), ("alle 18:30", "La chiamo oggi alle 18:30, Sir."), ("alle 9 di sera", "La chiamo oggi alle 21:00, Sir."),
+                                          ("alle 9 meno un quarto", "La chiamo domani alle 8:45, Sir."), ("alle dieci e venti", "La chiamo domani alle 10:20, Sir."), ("domani mattina alle 7", "La chiamo domani alle 7:00, Sir."),
+                                          ("stasera alle 9", "La chiamo oggi alle 21:00, Sir."), ("venerdì alle 9", "La chiamo venerdì alle 9:00, Sir."), ("a mezzogiorno", "La chiamo domani alle 12:00, Sir."),
+                                          ("tra cinque minuti", "La chiamo alle 16:59, Sir."), ("fra mezz'ora", "La chiamo alle 17:24, Sir."), ("tra un'ora e mezza", "La chiamo alle 18:24, Sir.")]
+        let inizi = ["", "Jarvis, ", "per favore ", "buonanotte, ", "vado a dormire, ", "esco a cena, ", "non ho sonno, ", "non ora Jarvis, ", "ho una riunione alle 10, ", "Bea ha chiamato, ", "devo scrivere a Matteo, ",
+                     "so che è tardi, ", "non posso parlare, ", "non è tardi, ", "ho detto a Bea che arrivo, ", "ho mandato un messaggio a Bea, ", "ieri sera ho fatto tardi, ", "scrivi a Bea che arrivo e ", "apri il meteo e "]
+        let modi = ["chiamami", "telefonami", "richiamami", "puoi chiamarmi", "devi chiamarmi", "mi puoi chiamare", "mi chiami", "ricordati di chiamarmi", "non dimenticarti di chiamarmi", "voglio che mi chiami",
+                    "ho bisogno che mi chiami", "fammi una chiamata", "mi raccomando chiamami", "ti va di chiamarmi", "vorrei che mi chiamassi"]
+        tappeto("per JARVIS", inizi.flatMap { i in modi.flatMap { m in quandi.map { ("\(i)\(m) \($0.0)", $0.1) } } })
+        let altri = ["scrivi a # di chiamarmi", "scrivi a # che può chiamarmi", "scrivi a #: chiamami", "di' a # di chiamarmi", "di' a # che mi chiami", "chiedi a # se può chiamarmi", "rispondi a # che può chiamarmi", "ricorda a # di chiamarmi",
+                     "avvisa # di chiamarmi", "ricordami che # deve chiamarmi", "# deve chiamarmi", "# può chiamarmi", "voglio che # mi chiami", "# ha detto di chiamarmi", "digli di chiamarmi", "dille che mi chiami", "# non deve chiamarmi"]
+        tappeto("per un altro", ["", "Jarvis, ", "per favore "].flatMap { i in altri.flatMap { a in ["Matteo", "Bea", "mio padre"].flatMap { chi in quandi.map { (i + a.replacingOccurrences(of: "#", with: chi) + " " + $0.0, "cervello") } } } })
+        let no = ["non chiamarmi", "non mi chiamare", "non mi chiami", "non voglio che mi chiami", "non serve che mi chiami", "non devi chiamarmi", "non c'è bisogno che mi chiami", "non chiamarmi più", "evita di chiamarmi"]
+        tappeto("col non", ["", "Jarvis, ", "no, ", "domani ", "per favore ", "sono già sveglio, "].flatMap { i in no.flatMap { n in [("alle 8", "ANNULLA 8"), ("alle 9 e mezza", "ANNULLA 9:30"), ("alle 8 meno dieci", "ANNULLA 7:50")].map { ("\(i)\(n) \($0.0)", $0.1) } } })
         // 22 dic (approvato dal signore): «alle 3» di pomeriggio è alle 15:00; di notte, o quando le 15 sono passate, come prima
         for (ore, minuti, frase, atteso) in [(14, 0, "chiamami alle 3", "La chiamo oggi alle 15:00, Sir."), (9, 0, "chiamami alle 3", "La chiamo oggi alle 15:00, Sir."),
                                              (2, 0, "chiamami alle 3", "La chiamo oggi alle 3:00, Sir."), (17, 0, "chiamami alle 3", "La chiamo domani alle 3:00, Sir."),
@@ -317,7 +383,12 @@ struct ProvaVoce {
                                              (14, 0, "chiamami alle 7", "La chiamo domani alle 7:00, Sir."), (14, 0, "chiamami alle 8", "La chiamo domani alle 8:00, Sir."),
                                              (14, 0, "mi puoi chiamare alle 5?", "La chiamo oggi alle 17:00, Sir."), (23, 0, "chiamami alle 3", "La chiamo domani alle 3:00, Sir."),
                                              (14, 0, "chiamami a mezzanotte", "La chiamo domani alle 0:00, Sir."), (14, 0, "chiamami venerdì alle 3", "La chiamo venerdì alle 3:00, Sir."),
-                                             (0, 40, "chiamami tra mezz'ora", "La chiamo all'1:10, Sir."), (9, 40, "chiamami tra un'ora", "La chiamo alle 10:40, Sir.")] {
+                                             (0, 40, "chiamami tra mezz'ora", "La chiamo all'1:10, Sir."), (9, 40, "chiamami tra un'ora", "La chiamo alle 10:40, Sir."),
+                                             // 26 dic: di notte «domani» è dopo aver dormito (la regola del cervello); prima delle 6, no
+                                             (2, 0, "chiamami domani alle 10", "La chiamo oggi alle 10:00, Sir."), (2, 0, "svegliami domani mattina alle 9 con una chiamata", "La chiamo oggi alle 9:00, Sir."),
+                                             (2, 0, "chiamami domani alle 3", "La chiamo domani alle 3:00, Sir."), (7, 0, "chiamami domani alle 10", "La chiamo domani alle 10:00, Sir."),
+                                             (11, 0, "chiamami all'una meno un quarto", "La chiamo oggi alle 12:45, Sir."), (9, 0, "chiamami oggi alle 8", "La chiamo oggi alle 20:00, Sir."),
+                                             (22, 0, "chiamami stasera all'una", "La chiamo domani all'1:00, Sir."), (22, 0, "chiamami alle 11 di notte", "La chiamo oggi alle 23:00, Sir.")] {
             let ora = calRoma.date(from: DateComponents(year: 2026, month: 12, day: 21, hour: ore, minute: minuti))!
             var avuto = "nil"
             if case .chiama(let q, _, let tra)? = ComandoChiamata.capisci(frase, adesso: ora, fuso: roma) {
@@ -327,6 +398,9 @@ struct ProvaVoce {
         }
         // «A che ora, Sir?»: la risposta completa la chiamata; se dice altro, la frase è una frase qualsiasi
         for (sospesa, risposta, atteso) in [("chiamami stasera", "alle 9", "La chiamo oggi alle 21:00, Sir."), ("chiamami domani per la riunione", "otto e mezza", "La chiamo domani alle 8:30, Sir. · per la riunione"),
+                                            // 26 dic: anche quando la frase aveva un'ora di un'altra cosa
+                                            ("domani alle 9 ho la riunione, chiamami", "alle 8 e mezza", "La chiamo domani alle 8:30, Sir."), ("chiamami dopo cena", "alle 10", "La chiamo oggi alle 22:00, Sir."),
+                                            ("domani mi chiami?", "le 8", "La chiamo domani alle 8:00, Sir."), ("chiamami", "dieci minuti", "La chiamo alle 17:04, Sir."), ("non dimenticarti di chiamarmi", "alle 8", "La chiamo domani alle 8:00, Sir."),
                                             ("chiamami", "tra un'ora", "La chiamo alle 17:54, Sir."), ("chiamami", "facciamo alle 8", "La chiamo domani alle 8:00, Sir."),
                                             ("chiamami", "domattina alle 7", "La chiamo domani alle 7:00, Sir."), ("chiamami", "venerdì alle 9", "La chiamo venerdì alle 9:00, Sir."), ("chiamami", "va bene, alle 9", "La chiamo domani alle 9:00, Sir."), ("chiamami", "facciamo alle 9 per l'università", "La chiamo domani alle 9:00, Sir. · per l'università"), ("chiamami", "domani alle 7", "La chiamo domani alle 7:00, Sir."),
                                             ("chiamami", "che tempo fa?", "nil"), ("chiamami", "apri il meteo", "nil"), ("chiamami.", "a mezzogiorno", "La chiamo domani alle 12:00, Sir.")] {

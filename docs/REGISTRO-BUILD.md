@@ -5310,3 +5310,23 @@ Solo documenti e strumenti: app, server, cervello e mockup non toccati. 0 $, nes
   di GitHub. Provati anche al contrario: messi apposta nove errori in una copia, li trovano tutti.
 - **Corretto rispetto ai documenti vecchi:** Opus non risponde più alle foto né alle frasi lunghe (dall'11 nov fa quasi tutto Sonnet); il maggiordomo passa alle 10, 15 e 19; le battute di `jarvis_giornata` restano 3 giorni.
 - `CLAUDE.md`: in testa da dove si parte in una chat nuova; il credito finito fino al 30 dic; `tutto.sh` nella LISTA FISSA. Le regole non sono cambiate.
+
+## 26 dic 2026, 06:27 · 16.0 (1) · «CHIAMAMI» CAPITO BENE (il signore: «sistemala con massima competenza e aggiungi la nuova build. Devi essere certo»)
+Il numero resta 16.0 (1): nessun gettone per le chiamate e nessuna misura della 16.0 dal telefono, l'ultima build vista è la 15.0 (34). Niente grafica, suoni, ascolto, telefonata, server, cervello. 0 $.
+- **Trovato nel primo debug della chat nuova** (codice di `ComandoChiamata.swift`, uguale su iPhone, orologio e Mac), poi allargato provando la famiglia intera:
+  1. **Per un altro:** «scrivi a Matteo di chiamarmi alle 9», «digli di chiamarmi», «Matteo deve chiamarmi alle 9» programmavano la chiamata di JARVIS, e il messaggio non partiva.
+  2. **Il contrario:** «non dimenticarti di chiamarmi alle 8», «non adesso, chiamami alle 8» annullavano; «domani non chiamarmi alle 8», «per favore non chiamarmi alle 8» programmavano.
+  3. **L'ora sbagliata:** «domani ho il treno alle 10, chiamami alle 8» → alle 10; «alle 8 meno dieci» → alle 8; «tra un'ora e un quarto» → tra un'ora; «sono le 5 e ho sonno, chiamami domani» → alle 5.
+  4. **Il giorno sbagliato:** «chiamami stasera alle 9 che domani devo partire» → domani sera; di notte «chiamami domani alle 10» → un giorno dopo (il cervello la regola giusta ce l'ha già: fra mezzanotte e le 6 «domani» è dopo aver dormito).
+  5. **Non capite** (andavano al cervello, che le chiamate non le sa programmare): «domani mi puoi chiamare alle 8?», «tra una mezz'ora», «tra un'oretta», «svegliami alle 7 con una chiamata», «vado a dormire, chiamami domattina».
+  6. **Il motivo tagliato:** «per la riunione di domani» → al telefono diceva «per la riunione di.»
+- **Com'è adesso:** si guarda chi regge «chiamami» (`nonPerJarvis`), se il «non» è della chiamata (`negata`) e quale ora e giorno sono i suoi (`inOrdine`, `eSua`: prima quelli attaccati a «chiamami», poi il resto della frase; virgole e punti
+  dividono le frasi). Se l'ora è di un'altra cosa JARVIS non indovina: «A che ora, Sir?». Nel dubbio su chi chiama resta come prima, è JARVIS e lo dice a voce: al cervello la chiamata andrebbe persa in silenzio.
+- **Fuori da quel file:** dopo «Cosa le scrivo, Sir?» «chiamami alle 8» è il testo del messaggio (`Insieme.aspettaIlTesto`, una condizione in `Jarvis 2.swift`); al polso vale l'ultima intenzione come sull'iPhone («chiamami alle 8, anzi lascia stare»).
+- **Prove:** voce 474 (116 nuove; tre a tappeto con 5.418 frasi, dove la risposta giusta la decide l'elenco e non il codice). Sul codice di prima quelle nuove danno un centinaio di errori. In sessione anche 366.320 frasi costruite, tutte giuste, e 3 milioni di
+  frasi a caso senza un blocco né un'ora assurda. `tutto.sh` verde; i 9 punti nuovi del giro letti uno per uno.
+- **Prima strada scartata:** l'elenco delle parole ammesse davanti a «chiamami». Rompeva «vado a dormire, chiamami alle 7», che oggi funziona.
+- **Non le sa fare, come prima** (vanno al cervello): «chiamami adesso», «ogni mattina alle 8», una data («il 28»), «sposta la chiamata». Da decidere con lui.
+- **Mockup non toccato** (è fermo): qui cambia solo quello che JARVIS capisce.
+- **Da provare sul telefono, anche senza credito:** «Domani ho il treno alle 10, chiamami alle 8» → «La chiamo domani alle 8:00, Sir.»; «Domani non chiamarmi alle 8» → «Chiamata delle 8:00 annullata, Sir.»; «Vado a dormire, chiamami domattina» → «A che ora, Sir?»;
+  «Scrivi a Matteo: chiamami alle 9» → prepara il messaggio e chiede il sì («scrivi a Matteo **di** chiamarmi» lo scrive il cervello: dal 30 dic).

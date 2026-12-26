@@ -68,6 +68,8 @@ final class Insieme {
 
     /// «Rispondile» senza il testo: la frase dopo è il testo (entro un minuto).
     private var attesaTesto: (chi: String, numero: String?, quando: Date)?
+    /// 26 dic: JARVIS ha appena chiesto «Cosa le scrivo, Sir?»: «chiamami alle 8» è il messaggio, non una chiamata da programmare.
+    var aspettaIlTesto: Bool { attesaTesto.map { Date().timeIntervalSince($0.quando) < 60 } ?? false }
 
     // MARK: Le frasi
 
@@ -252,7 +254,8 @@ final class Insieme {
         }
         // chiamare (col sì)
         if let m = Insieme.cerca(#"^(?:chiamal([oa])|telefonal([oa])|telefonagli)$"#, n) { return .chiama(.genere((m[1] ?? m[2]) == "a" ? "f" : "m")) }
-        if let m = Insieme.cerca(#"^(?:chiama|chiamami|telefona a) (\w+)$"#, n), let chi = m[1], !["la", "lo", "lei", "lui"].contains(chi) { return .chiama(.nome(chi)) }
+        if let m = Insieme.cerca(#"^(?:chiama|chiamami|telefona a) (\w+)$"#, n), let chi = m[1], !["la", "lo", "lei", "lui"].contains(chi),
+           !(n.hasPrefix("chiamami ") && (chi == "dopo" || ComandoChiamata.diTempo(chi))) { return .chiama(.nome(chi)) }      // 26 dic: «chiamami domani» non è un nome
         // lavorare insieme: «progettiamo il post di stasera», «prepariamo…», «scriviamo…»
         if let m = Insieme.cerca(#"^(?:progettiamo|prepariamo|scriviamo|organizziamo|pensiamo|lavoriamo|impostiamo|creiamo|costruiamo|studiamo|buttiamo giu|mettiamo giu|facciamo)(?: a| al| alla| allo| ai| un| una| il| la| lo| l)? ?(.+)$"#, n),
            let tema = m[1], Insieme.cerca(#"\b(post|reel|storia|instagram|didascalia|carosello)\b"#, tema) != nil {
