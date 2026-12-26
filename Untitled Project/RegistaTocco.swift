@@ -116,6 +116,7 @@ final class RegistaTocco: NSObject, ObservableObject {
         s.append("riv" + Self.due(g.naviga.rivela))
         s.append("ks\(g.tastiera() ? 1 : 0)")
         s.append("si\(g.sistemi() ? 1 : 0)")
+        s.append("fa\(Int(GestoFascia.filo.rett.height)),\(Int(GestoFascia.pagine.rett.height))")
         return s.joined(separator: " ")
     }
 
@@ -165,16 +166,26 @@ final class RegistaTocco: NSObject, ObservableObject {
 
     @discardableResult
     func dita(_ v: [[Punto]]) async -> Bool {
-        let corpo: [String: Any] = ["dita": v.map { d in d.map { p in [p.t, p.x, p.y] } }], prima = appoggiate
-        guard await comanda(corpo) else { return false }
-        let fine = CACurrentMediaTime() + 0.6
-        while appoggiate == prima, CACurrentMediaTime() < fine { await dormi(0.005) }
-        guard appoggiate == prima else { return true }
+        let corpo: [String: Any] = ["dita": v.map { d in d.map { p in [p.t, p.x, p.y] } }]
+        func manda() async -> Bool {
+            let prima = appoggiate
+            guard await comanda(corpo) else { return false }
+            let fine = CACurrentMediaTime() + 0.6
+            while appoggiate == prima, CACurrentMediaTime() < fine { await dormi(0.005) }
+            return appoggiate != prima
+        }
+        if await manda() { return true }
+        guard !robotMuto else { return false }
         sordi += 1
         segna("R", "dita mai arrivate (\(sordi))")
         if sordi <= 5 { await comanda(["foto": "sordo-\(sordi)"]) }
-        await comanda(["avvisi": 1], attesa: 40)
-        return await comanda(corpo)
+        // un avviso di iOS davanti: si accetta col suo tasto; se XCTest non lo sa leggere, si tocca dove sta «Consenti» (il primo tasto, poi il secondo)
+        for y in [542.0, 598, 0] {
+            if y > 0 { await comanda(["dita": [[[0.0, 196.5, y], [0.06, 196.5, y]]]]) } else { await comanda(["avvisi": 1], attesa: 40) }
+            await dormi(0.7)
+            if await manda() { return true }
+        }
+        return false
     }
 
     /// Un dito che va da `a` a `b` in `durata` secondi partendo a `da`, un punto ogni 16 ms; `fermo`: quanto resta fermo prima e dopo.
@@ -291,6 +302,7 @@ final class RegistaTocco: NSObject, ObservableObject {
             case "bordi": await provaBordi()
             case "pagina": await provaPagina()
             case "chiudi": await provaChiudi()
+            case "fasce": await provaFasce()
             case "subito": await provaSubito()
             case "sezione": await provaSezione()
             case "pila": await provaPila()

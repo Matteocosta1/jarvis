@@ -519,7 +519,7 @@ extension RegistaTocco {
                     let a = gradi * .pi / 180, p = CGPoint(x: x, y: Double(z.midY))
                     await dita([Self.strada(p, CGPoint(x: x + 80 * cos(a), y: Double(p.y) - su * 80 * sin(a)), durata: 0.16)])
                     await dormi(0.05)
-                    esito("bordo-sinistro", ["x": x, "gradi": gradi * su, "tab": Pagine.condivisa.su, "ruota": g.palco.ruota.vivo, "tira": Double(g.tendina().tira)])
+                    esito("bordo-sinistro", ["x": x, "gradi": gradi * su, "tab": Pagine.condivisa.su, "ruota": g.palco.ruota.vivo, "tira": Double(g.tendina().tira), "fascia": Self.quadro(GestoFascia.pagine.rett)])
                 }
             }
         }
@@ -530,7 +530,7 @@ extension RegistaTocco {
                     let a = gradi * .pi / 180, p = CGPoint(x: w - x, y: Double(d.minY) + 60)
                     await dita([Self.strada(p, CGPoint(x: w - x - 80 * cos(a), y: Double(p.y) - su * 80 * sin(a)), durata: 0.16)])
                     await dormi(0.05)
-                    esito("bordo-destro", ["x": x, "gradi": gradi * su, "tab": Filo.condiviso.aperta, "ruota": g.palco.ruota.vivo, "tira": Double(g.tendina().tira)])
+                    esito("bordo-destro", ["x": x, "gradi": gradi * su, "tab": Filo.condiviso.aperta, "ruota": g.palco.ruota.vivo, "tira": Double(g.tendina().tira), "fascia": Self.quadro(GestoFascia.filo.rett)])
                 }
             }
         }
@@ -590,6 +590,59 @@ extension RegistaTocco {
                 esito("sezione-bordo", ["lato": lato, "x": x, "gradi": gradi, "da": prima, "a": dopo, "cambia": prima != dopo])
                 if dopo == "-" { await apri(.costi) }
             }
+        }
+        await pulito()
+    }
+
+    // MARK: le fasce che richiamano le tab restano al loro posto?
+
+    /// Le tab aperte e richiuse dopo tempi diversi: un secondo dopo la fascia invisibile c'è ancora (il suo riquadro non è zero) e lo swipe richiama la tab?
+    func provaFasce() async {
+        guard let g = ganci else { return }
+        let w = Double(FasciaAlta.finestra?.bounds.width ?? 393)
+        func stato() -> [String: Any] {
+            ["alta": Self.quadro(GestoFascia.filo.rett), "bassa": Self.quadro(GestoFascia.pagine.rett), "spenta": GestoFascia.filo.spenta, "su": Pagine.condivisa.su, "aperta": Filo.condiviso.aperta]
+        }
+        func swipe(_ chi: String) async -> Bool {
+            if chi == "alta" {
+                await dita([Self.strada(CGPoint(x: w - 2, y: 150), CGPoint(x: w - 92, y: 150), durata: 0.3)])
+                await dormi(0.15)
+                return Filo.condiviso.aperta
+            }
+            await dita([Self.strada(CGPoint(x: 2, y: 500), CGPoint(x: 92, y: 500), durata: 0.3)])
+            await dormi(0.15)
+            return Pagine.condivisa.su
+        }
+        for dopo in [0.05, 0.12, 0.2, 0.26, 0.3, 0.34, 0.4, 0.6] {
+            for giro in 0..<3 {
+                await pulito(); await dormi(0.5)
+                _ = Filo.condiviso.richiama(muto: true)
+                await dormi(dopo)
+                Filo.condiviso.rimandaVia()
+                await dormi(1.2)
+                var v = stato(); v["dopo"] = dopo; v["giro"] = giro; v["chi"] = "alta"; v["swipe"] = await swipe("alta")
+                esito("fasce", v)
+                await pulito(); await dormi(0.5)
+                Pagine.condivisa.apri(davanti: 0)
+                await dormi(dopo)
+                Pagine.condivisa.chiudi(muto: true)
+                await dormi(1.2)
+                v = stato(); v["dopo"] = dopo; v["giro"] = giro; v["chi"] = "bassa"; v["swipe"] = await swipe("bassa")
+                esito("fasce", v)
+            }
+        }
+        // una sezione aperta e richiusa
+        for dopo in [0.15, 0.35, 0.6, 1.2] {
+            await pulito(); await dormi(0.5)
+            g.jarvis.repartoRichiesto = .meteo
+            await dormi(dopo)
+            g.chiudiSezioni()
+            await dormi(1.5)
+            var v = stato(); v["dopo"] = dopo; v["chi"] = "sezione"; v["davanti"] = g.pila.voceDavanti?.sezione.nome ?? "-"
+            v["swipe-alta"] = await swipe("alta")
+            if Filo.condiviso.aperta { Filo.condiviso.rimandaVia(); await dormi(0.8) }
+            v["swipe-bassa"] = await swipe("bassa")
+            esito("fasce", v)
         }
         await pulito()
     }
