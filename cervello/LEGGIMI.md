@@ -252,6 +252,13 @@ riassunto salvato, niente che invecchi. Fuori da quelle forme la richiesta è id
 L'app riconosce da sola i comandi (`ComandiVocali.swift`) e impara le frasi storpiate (`Storpiature.swift`): è già un'abitudine, come i gangli della base. Delle 302 frasi vere arrivate al cervello circa 13 sono comandi semplici,
 quasi tutti sulla TAB. E i ricordi non sono il collo di bottiglia: su 960 turni veri dal 7 dicembre il modello parte dopo 0,44 s (mediana; 1,4 s nel 10 % peggiore) e la prima parola arriva dopo 1,97 s.
 
+### La prova generale (26 dic, votata dal signore alle 9:55)
+
+24 frasi vere mai usate prima, estratte a sorte; 48 risposte scritte da copie di Claude comprese nel piano, con le istruzioni vere di JARVIS e davanti i ricordi di JARVIS o quelli del clone (tutti gli organi, prima
+della v30). Coppie A/B a caso, busta aperta dopo i voti: **clone 13, JARVIS 5, pari 6**. Per la regola servivano 14 su 18: manca un voto (per caso succederebbe il 10 % delle volte). I miei voti alla cieca, scritti
+prima: 18 pari, 4, 2; coincidono coi suoi 8 volte su 24. Quindi il mio giudizio sulle risposte non vale come il suo, neanche quello sull'amigdala qui sopra.
+Se la prova vera andasse allo stesso modo, 24 coppie passerebbero la regola il 38 % delle volte, 48 il 59 % (con l'incertezza su quel 13 su 18). Non sostituisce la prova vera: altro modello, niente strumenti.
+
 ### Sul server: v30 (26 dic, 9:33)
 
 `jarvis-cervello` versione 30: dentro ci sono anche gli organi 9, 10 e 11, spenti di base, e il modo con tutte le correzioni in testa. Colonna `clone_notte.peso` e i 53 pesi. `prova_teca` 16 su 16; istruzioni e
