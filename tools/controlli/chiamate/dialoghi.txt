@@ -1,0 +1,511 @@
+// Dialoghi interi, uno per situazione. «frase → risposta di JARVIS», «= quello che resta in programma» (i giorni 0-6 sono una fissa, 0 = domenica), «@ora → la telefonata».
+// Una frase nuova che non va: si aggiunge qui prima di correggere. bash tools/controlli/chiamate/prova.sh
+
+== 2026-12-26T10:30:00+01:00 · quello che proverà lui
+chiamami adesso → La chiamo subito, Sir.
+chiamami ogni mattina alle 8 → La chiamo ogni mattina alle 8:00, Sir.
+domani non chiamarmi → Domani non la chiamo, Sir. Riprendo lunedì alle 8:00.
+sposta la chiamata alle 9 → Spostata, Sir: la chiamo ogni mattina alle 9:00.
+quando mi chiami? → La chiamo ogni mattina alle 9:00, Sir, da lunedì.
+chiamami il 29 alle 9 e mezza → La chiamo martedì 29 dicembre alle 9:30, Sir, oltre che alle 9:00.
+no, alle 10 → Spostata, Sir: la chiamo martedì alle 10:00.
+quando mi chiami? → Ne ho due in programma, Sir: ogni mattina alle 9:00 e martedì alle 10:00.
+annulla la chiamata → Ne ho due in programma, Sir: ogni mattina alle 9:00 e martedì alle 10:00. Quale annullo?
+quella di ogni mattina → Annullata, Sir: non la chiamo più ogni mattina alle 9:00.
+annulla la chiamata → Chiamata di martedì alle 10:00 annullata, Sir.
+=
+
+== 2026-12-26T10:00:00+01:00 · fissa e singola lo stesso giorno
+chiamami ogni mattina alle 8 → La chiamo ogni mattina alle 8:00, Sir.
+chiamami il 28 alle 10 per la visita → La chiamo lunedì 28 dicembre alle 10:00, Sir, oltre che alle 8:00.
+sposta la chiamata del 28 alle 11 → Spostata, Sir: la chiamo lunedì alle 11:00.
+annulla la chiamata del 28 → Chiamata di lunedì alle 11:00 annullata, Sir.
+annulla la chiamata del 29 → Martedì non la chiamo, Sir. Riprendo mercoledì alle 8:00.
+= 2026-12-27 08:00 [0123456 salta 2026-12-29]
+il 28 non chiamarmi → Lunedì non la chiamo, Sir. Riprendo mercoledì alle 8:00.
+annulla la chiamata di ogni mattina → Annullata, Sir: non la chiamo più ogni mattina alle 8:00.
+=
+
+== 2026-12-26T10:00:00+01:00 · una richiesta intera al posto della risposta
+chiamami ogni mattina alle 8 → La chiamo ogni mattina alle 8:00, Sir.
+chiamami domani alle 10 → La chiamo domani alle 10:00, Sir, oltre che alle 8:00.
+sposta la chiamata alle 11 → Ne ho due in programma, Sir: ogni mattina alle 8:00 e domani alle 10:00. Quale sposto?
+annulla la chiamata di ogni mattina → Annullata, Sir: non la chiamo più ogni mattina alle 8:00.
+= 2026-12-27 10:00
+
+== 2026-12-26T10:00:00+01:00 · lascia stare
+chiamami domani alle 8 → La chiamo domani alle 8:00, Sir.
+chiamami lunedì alle 9 → La chiamo lunedì alle 9:00, Sir.
+annulla la chiamata → Ne ho due in programma, Sir: domani alle 8:00 e lunedì alle 9:00. Quale annullo?
+lascia stare → Va bene, Sir: resta tutto com'è.
+chiamami martedì alle 9 → La chiamo martedì alle 9:00, Sir.
+lascia stare → Chiamata di martedì alle 9:00 annullata, Sir.
+= 2026-12-27 08:00 | 2026-12-28 09:00
+quando mi chiami? → Ne ho due in programma, Sir: domani alle 8:00 e lunedì alle 9:00.
+togli quella di lunedì → Chiamata di lunedì alle 9:00 annullata, Sir.
+che tempo fa? → (cervello)
+annullala → (cervello)
+= 2026-12-27 08:00
+
+== 2026-12-26T21:00:00+01:00 · di sera
+chiamami alle 8 → La chiamo domani alle 8:00, Sir.
+sposta la chiamata alle 9 → Spostata, Sir: la chiamo domani alle 9:00.
+sposta la chiamata alle 7 di sera → Spostata, Sir: la chiamo domani alle 19:00.
+sposta la chiamata alle 9 → Spostata, Sir: la chiamo domani alle 21:00.
+anticipa la chiamata alle 8 → Spostata, Sir: la chiamo domani alle 20:00.
+sposta la chiamata a dopodomani → Spostata, Sir: la chiamo lunedì alle 20:00.
+sposta la chiamata al 3 gennaio alle 10 → Spostata, Sir: la chiamo domenica 3 gennaio alle 10:00.
+sposta la chiamata un'ora prima → Spostata, Sir: la chiamo domenica 3 gennaio alle 9:00.
+= 2027-01-03 09:00
+
+== 2026-12-26T17:00:00+01:00 · oggi, vicino all'ora
+chiamami alle 18 → La chiamo oggi alle 18:00, Sir.
+sposta la chiamata alle 19 → Spostata, Sir: la chiamo oggi alle 19:00.
+anticipa la chiamata alle 16 → Quell'ora è già passata, Sir.
+sposta la chiamata alle 16 → Spostata, Sir: la chiamo domani alle 16:00.
+sposta la chiamata tra un'ora → Spostata, Sir: la chiamo oggi alle 18:00.
+sposta la chiamata di mezz'ora → Spostata, Sir: la chiamo oggi alle 18:30.
+rimanda la chiamata di un'ora e mezza → Spostata, Sir: la chiamo oggi alle 20:00.
+sposta la chiamata a stasera → A che ora, Sir?
+alle 9 → Spostata, Sir: la chiamo oggi alle 21:00.
+sposta la chiamata a mezzanotte → Spostata, Sir: la chiamo stanotte a mezzanotte.
+sposta la chiamata a domani → Spostata, Sir: la chiamo domani a mezzanotte.
+= 2026-12-28 00:00
+
+== 2026-12-26T10:00:00+01:00 · le fisse
+chiamami ogni lunedì alle 9 → La chiamo ogni lunedì alle 9:00, Sir.
+sposta la chiamata di ogni lunedì a martedì → Spostata, Sir: la chiamo ogni martedì alle 9:00.
+sposta la chiamata del martedì alle 10 → Spostata, Sir: la chiamo ogni martedì alle 10:00.
+sposta la chiamata di martedì a mercoledì → Spostata, Sir: la chiamo mercoledì alle 10:00, e poi di nuovo ogni martedì alle 10:00.
+= 2026-12-30 10:00 | 2027-01-05 10:00 [2 salta 2026-12-29]
+annulla tutte le chiamate → Annullate, Sir: mercoledì alle 10:00 e ogni martedì alle 10:00.
+chiamami ogni sera alle 11 → La chiamo ogni sera alle 23:00, Sir.
+sposta la chiamata di un'ora → Spostata, Sir: la chiamo ogni sera a mezzanotte.
+sposta la chiamata di un'ora → Spostata, Sir: la chiamo ogni notte all'1:00.
+anticipa la chiamata di due ore → Spostata, Sir: la chiamo ogni sera alle 23:00.
+stasera non chiamarmi → Oggi non la chiamo, Sir. Riprendo domani alle 23:00.
+= 2026-12-27 23:00 [0123456 salta 2026-12-26]
+
+== 2026-12-26T10:00:00+01:00 · invece che
+chiamami alle 9 invece che alle 8 → La chiamo domani alle 9:00, Sir.
+chiamami alle 10 invece che alle 9 → Spostata, Sir: la chiamo domani alle 10:00.
+non chiamarmi alle 10 ma alle 11 → Spostata, Sir: la chiamo domani alle 11:00.
+non chiamarmi domani, chiamami lunedì alle 9 → Spostata, Sir: la chiamo lunedì alle 9:00.
+= 2026-12-28 09:00
+
+== 2026-12-26T10:00:00+01:00 · da quando e fino a quando
+dal 7 gennaio chiamami ogni mattina alle 7 → La chiamo ogni mattina alle 7:00, Sir, da giovedì 7 gennaio.
+quando mi chiami? → La chiamo ogni mattina alle 7:00, Sir, da giovedì 7 gennaio.
+annullala → Annullata, Sir: non la chiamo più ogni mattina alle 7:00.
+chiamami alle 9 fino a mercoledì → La chiamo ogni mattina alle 9:00, Sir, fino a mercoledì.
+= 2026-12-27 09:00 [0123456 fino 2026-12-30]
+quando mi chiami? → La chiamo ogni mattina alle 9:00, Sir, fino a mercoledì.
+@2026-12-27T09:00:00+01:00 → Buongiorno, Sir. Sono le 9:00.
+@2026-12-30T09:00:00+01:00 → Buongiorno, Sir. Sono le 9:00.
+@2026-12-31T09:00:00+01:00 → niente
+quando mi chiami? → Non ho chiamate in programma, Sir.
+=
+
+== 2026-12-26T01:30:00+01:00 · di notte
+chiamami domani alle 10 → La chiamo oggi alle 10:00, Sir.
+spostala a domani → Spostata, Sir: la chiamo oggi alle 10:00.
+annullala → Chiamata delle 10:00 annullata, Sir.
+da domani chiamami ogni mattina alle 8 → La chiamo ogni mattina alle 8:00, Sir.
+= 2026-12-26 08:00 [0123456]
+domani non chiamarmi → Oggi non la chiamo, Sir. Riprendo domani alle 8:00.
+= 2026-12-27 08:00 [0123456 salta 2026-12-26]
+
+== 2026-12-26T10:30:00+01:00 · ritoccare quella di ogni mattina: un giorno della settimana
+chiamami ogni mattina alle 8 → La chiamo ogni mattina alle 8:00, Sir.
+il sabato non chiamarmi → Va bene, Sir: la chiamo ogni giorno tranne il sabato alle 8:00.
+quando mi chiami? → La chiamo ogni giorno tranne il sabato alle 8:00, Sir.
+= 2026-12-27 08:00 [012345]
+
+== 2026-12-26T10:30:00+01:00 · sabato e domenica
+chiamami ogni mattina alle 8 → La chiamo ogni mattina alle 8:00, Sir.
+il sabato e la domenica non chiamarmi → Va bene, Sir: la chiamo dal lunedì al venerdì alle 8:00.
+quando mi chiami? → La chiamo dal lunedì al venerdì alle 8:00, Sir.
+= 2026-12-28 08:00 [12345]
+
+== 2026-12-26T10:30:00+01:00 · nei weekend
+chiamami ogni mattina alle 8 → La chiamo ogni mattina alle 8:00, Sir.
+nei weekend non chiamarmi → Va bene, Sir: la chiamo dal lunedì al venerdì alle 8:00.
+= 2026-12-28 08:00 [12345]
+
+== 2026-12-26T10:30:00+01:00 · togli il sabato
+chiamami ogni mattina alle 8 → La chiamo ogni mattina alle 8:00, Sir.
+togli la chiamata del sabato → Va bene, Sir: la chiamo ogni giorno tranne il sabato alle 8:00.
+= 2026-12-27 08:00 [012345]
+
+== 2026-12-26T10:30:00+01:00 · non chiamarmi più la domenica
+chiamami ogni mattina alle 8 → La chiamo ogni mattina alle 8:00, Sir.
+non chiamarmi più la domenica → Va bene, Sir: la chiamo ogni giorno tranne la domenica alle 8:00.
+= 2026-12-28 08:00 [123456]
+
+== 2026-12-26T10:30:00+01:00 · da lunedì a mercoledì
+chiamami ogni mattina alle 8 → La chiamo ogni mattina alle 8:00, Sir.
+da lunedì a mercoledì non chiamarmi → Da lunedì a mercoledì non la chiamo, Sir. Riprendo giovedì alle 8:00.
+= 2026-12-27 08:00 [0123456 salta 2026-12-28 2026-12-29 2026-12-30]
+
+== 2026-12-26T10:30:00+01:00 · dal 2 al 6
+chiamami ogni mattina alle 8 → La chiamo ogni mattina alle 8:00, Sir.
+dal 2 al 6 gennaio non chiamarmi → Da sabato 2 gennaio a mercoledì 6 gennaio non la chiamo, Sir. Riprendo giovedì 7 gennaio alle 8:00.
+= 2026-12-27 08:00 [0123456 salta 2027-01-02 2027-01-03 2027-01-04 2027-01-05 2027-01-06]
+
+== 2026-12-26T10:30:00+01:00 · questa settimana
+chiamami ogni mattina alle 8 → La chiamo ogni mattina alle 8:00, Sir.
+questa settimana non chiamarmi → Domani non la chiamo, Sir. Riprendo lunedì alle 8:00.
+= 2026-12-28 08:00 [0123456 salta 2026-12-27]
+
+== 2026-12-26T10:30:00+01:00 · per tre giorni
+chiamami ogni mattina alle 8 → La chiamo ogni mattina alle 8:00, Sir.
+per tre giorni non chiamarmi → Da domani a martedì non la chiamo, Sir. Riprendo mercoledì alle 8:00.
+= 2026-12-30 08:00 [0123456 salta 2026-12-27 2026-12-28 2026-12-29]
+
+== 2026-12-26T10:30:00+01:00 · fino a lunedì
+chiamami ogni mattina alle 8 → La chiamo ogni mattina alle 8:00, Sir.
+non chiamarmi fino a lunedì → Domani non la chiamo, Sir. Riprendo lunedì alle 8:00.
+= 2026-12-28 08:00 [0123456 salta 2026-12-27]
+
+== 2026-12-26T10:30:00+01:00 · la prossima settimana
+chiamami ogni mattina alle 8 → La chiamo ogni mattina alle 8:00, Sir.
+la prossima settimana non chiamarmi → Da lunedì a domenica 3 gennaio non la chiamo, Sir. Riprendo lunedì 4 gennaio alle 8:00.
+= 2026-12-27 08:00 [0123456 salta 2026-12-28 2026-12-29 2026-12-30 2026-12-31 2027-01-01 2027-01-02 2027-01-03]
+
+== 2026-12-26T10:30:00+01:00 · la chiamata di ogni mattina, cambiando i giorni
+chiamami ogni mattina alle 8 → La chiamo ogni mattina alle 8:00, Sir.
+chiamami solo dal lunedì al venerdì → La chiamo solo dal lunedì al venerdì alle 8:00, Sir.
+chiamami dal lunedì al venerdì alle 8 → La chiamo dal lunedì al venerdì alle 8:00, Sir.
+quando mi chiami? → La chiamo dal lunedì al venerdì alle 8:00, Sir.
+= 2026-12-28 08:00 [12345]
+
+== 2026-12-26T10:30:00+01:00 · sabato un'altra ora
+chiamami ogni mattina alle 8 → La chiamo ogni mattina alle 8:00, Sir.
+il sabato chiamami alle 9 → La chiamo ogni sabato alle 9:00, Sir, oltre che alle 8:00.
+quando mi chiami? → Ne ho due in programma, Sir: ogni mattina alle 8:00 e ogni sabato alle 9:00.
+= 2026-12-27 08:00 [0123456] | 2027-01-02 09:00 [6]
+
+== 2026-12-26T10:30:00+01:00 · oggi no, domani sì
+chiamami ogni mattina alle 8 → La chiamo ogni mattina alle 8:00, Sir.
+domani non chiamarmi → Domani non la chiamo, Sir. Riprendo lunedì alle 8:00.
+anzi sì → (cervello)
+domani chiamami → A che ora, Sir?
+domani chiamami alle 8 → La chiamo domani alle 8:00, Sir.
+quando mi chiami? → Ne ho due in programma, Sir: domani alle 8:00 e ogni mattina alle 8:00.
+= 2026-12-27 08:00 | 2026-12-28 08:00 [0123456 salta 2026-12-27]
+
+== 2026-12-26T10:30:00+01:00 · più tardi solo domani
+chiamami ogni mattina alle 8 → La chiamo ogni mattina alle 8:00, Sir.
+domani chiamami alle 9 → La chiamo domani alle 9:00, Sir, oltre che alle 8:00.
+quando mi chiami? → Ne ho due in programma, Sir: ogni mattina alle 8:00 e domani alle 9:00.
+domani chiamami un'ora dopo → A che ora, Sir?
+domani sposta la chiamata alle 10 → Ne ho due in programma, Sir: ogni mattina alle 8:00 e domani alle 9:00. Quale sposto?
+quando mi chiami? → Ne ho due in programma, Sir: ogni mattina alle 8:00 e domani alle 9:00.
+= 2026-12-27 08:00 [0123456] | 2026-12-27 09:00
+
+== 2026-12-26T10:30:00+01:00 · ricomincia
+chiamami ogni mattina alle 8 → La chiamo ogni mattina alle 8:00, Sir.
+questa settimana non chiamarmi → Domani non la chiamo, Sir. Riprendo lunedì alle 8:00.
+riprendi a chiamarmi → Riprendo domani alle 8:00, Sir.
+ricomincia a chiamarmi → Riprendo domani alle 8:00, Sir.
+chiamami di nuovo → (cervello)
+chiamami come sempre → (cervello)
+= 2026-12-27 08:00 [0123456]
+
+== 2026-12-26T10:30:00+01:00 · i giorni feriali al posto di ogni mattina
+chiamami ogni mattina alle 8 → La chiamo ogni mattina alle 8:00, Sir.
+chiamami dal lunedì al venerdì alle 8 → La chiamo solo dal lunedì al venerdì alle 8:00, Sir.
+quando mi chiami? → La chiamo dal lunedì al venerdì alle 8:00, Sir.
+chiamami anche il sabato alle 8 → La chiamo ogni sabato alle 8:00, Sir.
+quando mi chiami? → Ne ho due in programma, Sir: dal lunedì al venerdì alle 8:00 e ogni sabato alle 8:00.
+= 2026-12-28 08:00 [12345] | 2027-01-02 08:00 [6]
+
+== 2026-12-26T10:30:00+01:00 · solo alle 9
+chiamami ogni mattina alle 8 → La chiamo ogni mattina alle 8:00, Sir.
+domani chiamami alle 9 → La chiamo domani alle 9:00, Sir, oltre che alle 8:00.
+no, solo alle 9 → Domani alle 8:00 non la chiamo, Sir. Riprendo lunedì alle 8:00.
+quando mi chiami? → Ne ho due in programma, Sir: domani alle 9:00 e ogni mattina alle 8:00.
+= 2026-12-27 09:00 | 2026-12-28 08:00 [0123456 salta 2026-12-27]
+
+== 2026-12-26T10:30:00+01:00 · togli quella delle 8 (di domani)
+chiamami ogni mattina alle 8 → La chiamo ogni mattina alle 8:00, Sir.
+domani chiamami alle 9 → La chiamo domani alle 9:00, Sir, oltre che alle 8:00.
+togli quella delle 8 → Domani alle 8:00 non la chiamo, Sir. Riprendo lunedì alle 8:00.
+quando mi chiami? → Ne ho due in programma, Sir: domani alle 9:00 e ogni mattina alle 8:00.
+= 2026-12-27 09:00 | 2026-12-28 08:00 [0123456 salta 2026-12-27]
+
+== 2026-12-26T10:30:00+01:00 · sabato alle 9, solo
+chiamami ogni mattina alle 8 → La chiamo ogni mattina alle 8:00, Sir.
+il sabato chiamami alle 9 → La chiamo ogni sabato alle 9:00, Sir, oltre che alle 8:00.
+solo alle 9 → Va bene, Sir: la chiamo ogni giorno tranne il sabato alle 8:00.
+quando mi chiami? → Ne ho due in programma, Sir: ogni giorno tranne il sabato alle 8:00 e ogni sabato alle 9:00.
+= 2026-12-27 08:00 [012345] | 2027-01-02 09:00 [6]
+
+== 2026-12-26T10:30:00+01:00 · due fisse vicine
+chiamami ogni mattina alle 7 → La chiamo ogni mattina alle 7:00, Sir.
+chiamami ogni mattina alle 8 → La chiamo ogni mattina alle 8:00, Sir, oltre che alle 7:00.
+solo alle 8 → Annullata, Sir: non la chiamo più ogni mattina alle 7:00.
+quando mi chiami? → La chiamo ogni mattina alle 8:00, Sir.
+= 2026-12-27 08:00 [0123456]
+
+== 2026-12-26T10:30:00+01:00 · più giorni
+chiamami domani e dopodomani alle 8 → La chiamo domani e lunedì alle 8:00, Sir.
+quando mi chiami? → Ne ho due in programma, Sir: domani alle 8:00 e lunedì alle 8:00.
+annullale → Chiamate delle 8:00 e di lunedì alle 8:00 annullate, Sir.
+quando mi chiami? → Non ho chiamate in programma, Sir.
+chiamami lunedì, mercoledì e venerdì alle 8 e mezza per la palestra → La chiamo lunedì, mercoledì e venerdì alle 8:30, Sir.
+annulla la chiamata di mercoledì → Chiamata di mercoledì alle 8:30 annullata, Sir.
+quando mi chiami? → Ne ho due in programma, Sir: lunedì alle 8:30 e venerdì alle 8:30.
+chiamami il 28 e il 3 gennaio alle 9 → La chiamo lunedì 28 dicembre e domenica 3 gennaio alle 9:00, Sir.
+lascia stare → Chiamate di lunedì alle 9:00 e di domenica 3 gennaio alle 9:00 annullate, Sir.
+quando mi chiami? → Ne ho due in programma, Sir: lunedì alle 8:30 e venerdì alle 8:30.
+= 2026-12-28 08:30 | 2027-01-01 08:30
+
+== 2026-12-26T10:30:00+01:00 · due ore
+chiamami domani alle 8 e alle 9 → La chiamo domani alle 8:00 e alle 9:00, Sir.
+quando mi chiami? → Ne ho due in programma, Sir: domani alle 8:00 e domani alle 9:00.
+spostala alle 10 → Ne ho due in programma, Sir: domani alle 8:00 e domani alle 9:00. Quale sposto?
+la prima → Spostata, Sir: la chiamo domani alle 10:00.
+annulla tutte le chiamate → Chiamate delle 9:00 e delle 10:00 annullate, Sir.
+chiamami ogni mattina alle 8 e ogni sera alle 10 → La chiamo ogni mattina alle 8:00 e ogni sera alle 22:00, Sir.
+quando mi chiami? → Ne ho due in programma, Sir: ogni sera alle 22:00 e ogni mattina alle 8:00.
+annullale → Annullate, Sir: ogni sera alle 22:00 e ogni mattina alle 8:00.
+=
+
+== 2026-12-26T10:30:00+01:00 · due annulli
+chiamami domani alle 8 e lunedì alle 9 → La chiamo domani alle 8:00 e lunedì alle 9:00, Sir.
+annullala → Ne ho due in programma, Sir: domani alle 8:00 e lunedì alle 9:00. Quale annullo?
+quella di lunedì → Chiamata di lunedì alle 9:00 annullata, Sir.
+quando mi chiami? → La chiamo domani alle 8:00, Sir.
+= 2026-12-27 08:00
+
+== 2026-12-26T10:30:00+01:00 · da lunedì basta
+chiamami ogni mattina alle 8 → La chiamo ogni mattina alle 8:00, Sir.
+da lunedì non chiamarmi più → Va bene, Sir: la chiamo ogni mattina alle 8:00, fino a domani.
+quando mi chiami? → La chiamo ogni mattina alle 8:00, Sir, fino a domani.
+@2026-12-27T08:00:00+01:00 → Buongiorno, Sir. Sono le 8:00.
+@2026-12-28T08:00:00+01:00 → niente
+quando mi chiami? → Non ho chiamate in programma, Sir.
+=
+
+== 2026-12-26T10:30:00+01:00 · da domani basta
+chiamami ogni mattina alle 8 → La chiamo ogni mattina alle 8:00, Sir.
+da domani non chiamarmi più → Annullata, Sir: non la chiamo più ogni mattina alle 8:00.
+quando mi chiami? → Non ho chiamate in programma, Sir.
+=
+
+== 2026-12-26T10:30:00+01:00 · ferie
+chiamami ogni mattina alle 8 → La chiamo ogni mattina alle 8:00, Sir.
+sono in ferie fino al 7 gennaio, non chiamarmi → Da domani a mercoledì 6 gennaio non la chiamo, Sir. Riprendo giovedì 7 gennaio alle 8:00.
+quando mi chiami? → La chiamo ogni mattina alle 8:00, Sir, da giovedì 7 gennaio.
+riprendi a chiamarmi da lunedì → Riprendo lunedì alle 8:00, Sir.
+quando mi chiami? → La chiamo ogni mattina alle 8:00, Sir, da lunedì.
+riprendi a chiamarmi → Riprendo domani alle 8:00, Sir.
+quando mi chiami? → La chiamo ogni mattina alle 8:00, Sir.
+= 2026-12-27 08:00 [0123456]
+
+== 2026-12-26T10:30:00+01:00 · sospendi
+chiamami ogni mattina alle 8 → La chiamo ogni mattina alle 8:00, Sir.
+sospendi le chiamate → Fino a quando, Sir? Mi dica per esempio: sospendi le chiamate fino a lunedì.
+sospendi le chiamate fino a mercoledì → Da domani a martedì non la chiamo, Sir. Riprendo mercoledì alle 8:00.
+metti in pausa le chiamate per una settimana → Da mercoledì a sabato 2 gennaio non la chiamo, Sir. Riprendo domenica 3 gennaio alle 8:00.
+puoi annullare la chiamata di ogni mattina? → Annullata, Sir: non la chiamo più ogni mattina alle 8:00.
+quando mi chiami? → Non ho chiamate in programma, Sir.
+=
+
+== 2026-12-26T10:30:00+01:00 · fino a fine mese, fino alle 10
+chiamami ogni mattina alle 8 → La chiamo ogni mattina alle 8:00, Sir.
+non chiamarmi fino a fine mese → In quali giorni, Sir? Mi dica per esempio: non chiamarmi fino a lunedì.
+non chiamarmi fino alle 10 → Le chiamate le salto a giorni interi, Sir: mi dica quale annullare.
+non chiamarmi per un po' → In quali giorni, Sir? Mi dica per esempio: non chiamarmi fino a lunedì.
+non chiamarmi in questi giorni → In quali giorni, Sir? Mi dica per esempio: non chiamarmi fino a lunedì.
+non chiamarmi per due mesi → Più di un mese non lo so saltare, Sir: la annulli, e poi me la richieda.
+= 2026-12-27 08:00 [0123456]
+
+== 2026-12-26T10:30:00+01:00 · una volta sola dentro e fuori
+chiamami domani alle 10 → La chiamo domani alle 10:00, Sir.
+chiamami giovedì alle 10 → La chiamo giovedì alle 10:00, Sir.
+per tre giorni non chiamarmi → Chiamata delle 10:00 annullata, Sir.
+quando mi chiami? → La chiamo giovedì alle 10:00, Sir.
+da mercoledì non chiamarmi più → Chiamata di giovedì alle 10:00 annullata, Sir.
+quando mi chiami? → Non ho chiamate in programma, Sir.
+=
+
+== 2026-12-26T10:30:00+01:00 · feriali e ferie
+chiamami dal lunedì al venerdì alle 7 → La chiamo dal lunedì al venerdì alle 7:00, Sir.
+per una settimana non chiamarmi → Da lunedì a venerdì non la chiamo, Sir. Riprendo lunedì 4 gennaio alle 7:00.
+quando mi chiami? → La chiamo dal lunedì al venerdì alle 7:00, Sir, da lunedì 4 gennaio.
+= 2027-01-04 07:00 [12345 salta 2026-12-28 2026-12-29 2026-12-30 2026-12-31 2027-01-01]
+
+== 2026-12-26T10:30:00+01:00 · mattina e sera
+chiamami ogni mattina alle 8 e ogni sera alle 10 → La chiamo ogni mattina alle 8:00 e ogni sera alle 22:00, Sir.
+domani mattina non chiamarmi → Domani alle 8:00 non la chiamo, Sir. Riprendo lunedì alle 8:00.
+domani non chiamarmi → Domani non la chiamo, Sir. Riprendo lunedì alle 8:00.
+questa settimana la sera non chiamarmi → Oggi non la chiamo, Sir. Riprendo lunedì alle 8:00.
+quando mi chiami? → Ne ho due in programma, Sir: ogni mattina alle 8:00 e ogni sera alle 22:00.
+= 2026-12-28 08:00 [0123456 salta 2026-12-27] | 2026-12-28 22:00 [0123456 salta 2026-12-26 2026-12-27]
+
+== 2026-12-26T10:30:00+01:00 · mezzanotte
+chiamami ogni sera a mezzanotte → La chiamo ogni sera a mezzanotte, Sir.
+il sabato non chiamarmi → Va bene, Sir: la chiamo ogni giorno tranne il sabato a mezzanotte.
+domani non chiamarmi → Domani non la chiamo, Sir. Riprendo lunedì a mezzanotte.
+fino a mercoledì non chiamarmi → Lunedì e martedì non la chiamo, Sir. Riprendo mercoledì a mezzanotte.
+quando mi chiami? → La chiamo ogni giorno tranne il sabato a mezzanotte, Sir, da mercoledì.
+da venerdì non chiamarmi più → Va bene, Sir: la chiamo ogni giorno tranne il sabato a mezzanotte, da mercoledì fino a giovedì.
+= 2026-12-31 00:00 [123456 fino 2027-01-01 salta 2026-12-28 2026-12-29 2026-12-30]
+
+== 2026-12-26T10:30:00+01:00 · domani alle 8 no, ma alle 9 sì
+chiamami ogni mattina alle 8 → La chiamo ogni mattina alle 8:00, Sir.
+domani chiamami alle 9 → La chiamo domani alle 9:00, Sir, oltre che alle 8:00.
+domani non chiamarmi alle 8 → Domani alle 8:00 non la chiamo, Sir. Riprendo lunedì alle 8:00.
+quando mi chiami? → Ne ho due in programma, Sir: domani alle 9:00 e ogni mattina alle 8:00.
+= 2026-12-27 09:00 | 2026-12-28 08:00 [0123456 salta 2026-12-27]
+
+== 2026-12-26T10:30:00+01:00 · salta e chiama
+chiamami ogni mattina alle 8 → La chiamo ogni mattina alle 8:00, Sir.
+non chiamarmi da lunedì a mercoledì, chiamami giovedì alle 9 → Da lunedì a mercoledì non la chiamo, Sir. Riprendo giovedì alle 8:00. La chiamo giovedì alle 9:00, Sir.
+quando mi chiami? → Ne ho due in programma, Sir: ogni mattina alle 8:00 e giovedì alle 9:00.
+= 2026-12-27 08:00 [0123456 salta 2026-12-28 2026-12-29 2026-12-30] | 2026-12-31 09:00
+
+== 2026-12-26T10:30:00+01:00 · non trovo il telefono
+non trovo il telefono, chiamami → La chiamo subito, Sir.
+fai squillare il telefono → La chiamo subito, Sir.
+puoi far squillare il telefono? → La chiamo subito, Sir.
+=
+
+== 2026-12-26T10:30:00+01:00 · no, ogni mattina
+chiamami alle 8 → La chiamo domani alle 8:00, Sir.
+no, ogni mattina → La chiamo ogni mattina alle 8:00, Sir.
+quando mi chiami? → La chiamo ogni mattina alle 8:00, Sir.
+= 2026-12-27 08:00 [0123456]
+
+== 2026-12-26T10:30:00+01:00 · ogni mattina e basta
+chiamami domani alle 8 → La chiamo domani alle 8:00, Sir.
+ogni mattina → La chiamo ogni mattina alle 8:00, Sir.
+tranne la domenica → La chiamo ogni giorno tranne la domenica alle 8:00, Sir.
+quando mi chiami? → La chiamo ogni giorno tranne la domenica alle 8:00, Sir.
+= 2026-12-28 08:00 [123456]
+
+== 2026-12-26T10:30:00+01:00 · la domenica no
+chiamami ogni mattina alle 8 → La chiamo ogni mattina alle 8:00, Sir.
+la domenica no → La chiamo ogni giorno tranne la domenica alle 8:00, Sir.
+domani no → Non ho chiamate domani, Sir.
+fino a venerdì → (cervello)
+quando mi chiami? → La chiamo ogni giorno tranne la domenica alle 8:00, Sir.
+= 2026-12-28 08:00 [123456]
+
+== 2026-12-26T10:30:00+01:00 · solo domani
+chiamami la mattina alle 8 → La chiamo ogni mattina alle 8:00, Sir.
+no, solo domani → La chiamo domani alle 8:00, Sir.
+quando mi chiami? → La chiamo domani alle 8:00, Sir.
+= 2026-12-27 08:00
+
+== 2026-12-26T10:30:00+01:00 · dal lunedì al venerdì
+chiamami ogni mattina alle 8 per la palestra → La chiamo ogni mattina alle 8:00, Sir.
+no, dal lunedì al venerdì → La chiamo solo dal lunedì al venerdì alle 8:00, Sir.
+da lunedì 4 → La chiamo dal lunedì al venerdì alle 8:00, Sir, da lunedì 4 gennaio.
+quando mi chiami? → La chiamo dal lunedì al venerdì alle 8:00, Sir, da lunedì 4 gennaio, per la palestra.
+= 2027-01-04 08:00 [12345]
+
+== 2026-12-26T10:30:00+01:00 · martedì invece di lunedì
+chiamami ogni lunedì alle 9 → La chiamo ogni lunedì alle 9:00, Sir.
+no, ogni martedì → La chiamo ogni martedì alle 9:00, Sir.
+quando mi chiami? → La chiamo ogni martedì alle 9:00, Sir.
+= 2026-12-29 09:00 [2]
+
+== 2026-12-26T10:30:00+01:00 · anche
+chiamami domani alle 8 → La chiamo domani alle 8:00, Sir.
+anche dopodomani → La chiamo lunedì alle 8:00, Sir.
+anche alle 9 → La chiamo lunedì alle 9:00, Sir, oltre che alle 8:00.
+e martedì → La chiamo martedì alle 9:00, Sir.
+quando mi chiami? → Ne ho quattro in programma, Sir: domani alle 8:00, lunedì alle 8:00, lunedì alle 9:00 e martedì alle 9:00.
+= 2026-12-27 08:00 | 2026-12-28 08:00 | 2026-12-28 09:00 | 2026-12-29 09:00
+
+== 2026-12-26T10:30:00+01:00 · anche alle 9, ogni mattina
+chiamami ogni mattina alle 8 → La chiamo ogni mattina alle 8:00, Sir.
+e anche alle 9 → La chiamo ogni mattina alle 9:00, Sir, oltre che alle 8:00.
+quando mi chiami? → Ne ho due in programma, Sir: ogni mattina alle 8:00 e ogni mattina alle 9:00.
+= 2026-12-27 08:00 [0123456] | 2026-12-27 09:00 [0123456]
+
+== 2026-12-26T10:30:00+01:00 · no, lunedì
+chiamami domani alle 8 → La chiamo domani alle 8:00, Sir.
+no, lunedì → Spostata, Sir: la chiamo lunedì alle 8:00.
+no, lunedì e mercoledì → La chiamo lunedì e mercoledì alle 8:00, Sir.
+quando mi chiami? → Ne ho due in programma, Sir: lunedì alle 8:00 e mercoledì alle 8:00.
+= 2026-12-28 08:00 | 2026-12-30 08:00
+
+== 2026-12-26T10:30:00+01:00 · mattina e sera, riprendo
+chiamami ogni mattina alle 8 e ogni sera alle 10 → La chiamo ogni mattina alle 8:00 e ogni sera alle 22:00, Sir.
+domani non chiamarmi → Domani non la chiamo, Sir. Riprendo lunedì alle 8:00.
+questa settimana non chiamarmi → Oggi non la chiamo, Sir. Riprendo lunedì alle 8:00.
+quando mi chiami? → Ne ho due in programma, Sir: ogni mattina alle 8:00 e ogni sera alle 22:00.
+= 2026-12-28 08:00 [0123456 salta 2026-12-27] | 2026-12-28 22:00 [0123456 salta 2026-12-26 2026-12-27]
+
+== 2026-12-26T10:30:00+01:00 · frasi qualsiasi dopo
+chiamami domani alle 8 → La chiamo domani alle 8:00, Sir.
+va bene → (cervello)
+chiamami domani alle 9 → La chiamo domani alle 9:00, Sir, oltre che alle 8:00.
+no → (cervello)
+chiamami domani alle 10 → La chiamo domani alle 10:00, Sir, oltre che alle 8:00 e alle 9:00.
+domani che tempo fa? → (cervello)
+chiamami domani alle 11 → La chiamo domani alle 11:00, Sir, oltre che alle 8:00, alle 9:00 e alle 10:00.
+solo se piove → (cervello)
+chiamami domani alle 12 → La chiamo domani alle 12:00, Sir, oltre che alle 9:00, alle 10:00 e alle 11:00.
+anche a Matteo → (cervello)
+chiamami domani alle 13 → La chiamo domani alle 13:00, Sir, oltre che alle 10:00, alle 11:00 e alle 12:00.
+domani ho la visita → (cervello)
+chiamami domani alle 14 → La chiamo domani alle 14:00, Sir, oltre che alle 11:00, alle 12:00 e alle 13:00.
+e domani? → (cervello)
+= 2026-12-27 08:00 | 2026-12-27 09:00 | 2026-12-27 10:00 | 2026-12-27 11:00 | 2026-12-27 12:00 | 2026-12-27 13:00 | 2026-12-27 14:00
+
+== 2026-12-26T10:30:00+01:00 · mezzanotte (2)
+chiamami a mezzanotte → La chiamo stanotte a mezzanotte, Sir.
+no, ogni sera → La chiamo ogni sera a mezzanotte, Sir.
+la domenica no → La chiamo ogni giorno tranne la domenica a mezzanotte, Sir.
+quando mi chiami? → La chiamo ogni giorno tranne la domenica a mezzanotte, Sir.
+= 2026-12-27 00:00 [023456]
+
+== 2026-12-26T10:30:00+01:00 · tra venti
+chiamami tra dieci minuti → La chiamo alle 10:40, Sir.
+no, tra venti → Spostata, Sir: la chiamo oggi alle 10:50.
+= 2026-12-26 10:50
+
+== 2026-12-26T10:30:00+01:00 · la prossima settimana
+chiamami ogni mattina alle 7 dalla prossima settimana per svegliarmi → La chiamo ogni mattina alle 7:00, Sir, da lunedì.
+quando mi chiami? → La chiamo ogni mattina alle 7:00, Sir, da lunedì, per svegliarla.
+@2026-12-27T07:00:00+01:00 → niente
+@2026-12-28T07:00:00+01:00 → Buongiorno, Sir. Sono le 7:00: mi aveva chiesto di chiamarla per svegliarla.
+= 2026-12-29 07:00 [0123456]
+
+== 2026-12-26T10:30:00+01:00 · e neanche lunedì
+chiamami ogni mattina alle 8 per la palestra → La chiamo ogni mattina alle 8:00, Sir.
+domani non chiamarmi → Domani non la chiamo, Sir. Riprendo lunedì alle 8:00.
+e neanche lunedì → Lunedì non la chiamo, Sir. Riprendo martedì alle 8:00.
+anche martedì e mercoledì → Martedì e mercoledì non la chiamo, Sir. Riprendo giovedì alle 8:00.
+e venerdì? → (cervello)
+= 2026-12-31 08:00 [0123456 salta 2026-12-27 2026-12-28 2026-12-29 2026-12-30]
+domani non chiamarmi → Non ho chiamate domani, Sir.
+
+== 2026-12-26T10:30:00+01:00 · domani no, e il motivo resta
+chiamami domani alle 8 per la visita → La chiamo domani alle 8:00, Sir.
+no, lunedì e martedì → La chiamo lunedì e martedì alle 8:00, Sir.
+quando mi chiami? → Ne ho due in programma, Sir: lunedì alle 8:00 e martedì alle 8:00.
+@2026-12-28T08:00:00+01:00 → Sir, sono le 8:00: mi aveva chiesto di chiamarla per la visita.
+chiamami domani alle 9 → La chiamo domani alle 9:00, Sir, oltre che alle 8:00.
+domani no → Chiamata delle 9:00 annullata, Sir.
+= 2026-12-29 08:00
+
+== 2026-12-26T12:00:00+01:00 · le frasi date da provare il 26 dicembre
+chiamami adesso → La chiamo subito, Sir.
+chiamami ogni mattina alle 8 → La chiamo ogni mattina alle 8:00, Sir.
+domani non chiamarmi → Domani non la chiamo, Sir. Riprendo lunedì alle 8:00.
+il sabato e la domenica non chiamarmi → Va bene, Sir: la chiamo dal lunedì al venerdì alle 8:00.
+quando mi chiami? → La chiamo dal lunedì al venerdì alle 8:00, Sir.
+chiamami il 28 e il 29 alle 9 → La chiamo lunedì 28 dicembre e martedì 29 dicembre alle 9:00, Sir.
+quando mi chiami? → Ne ho tre in programma, Sir: dal lunedì al venerdì alle 8:00, lunedì alle 9:00 e martedì alle 9:00.
+annulla tutte le chiamate → Annullate, Sir: dal lunedì al venerdì alle 8:00, lunedì alle 9:00 e martedì alle 9:00.
+chiamami domani alle 8 → La chiamo domani alle 8:00, Sir.
+no, alle 9 → Spostata, Sir: la chiamo domani alle 9:00.
+sposta la chiamata a lunedì → Spostata, Sir: la chiamo lunedì alle 9:00.
+non chiamarmi fino a mercoledì → Chiamata di lunedì alle 9:00 annullata, Sir.
+=

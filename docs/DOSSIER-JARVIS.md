@@ -32,11 +32,11 @@
 **La prima notte di una chat nuova è il momento più pericoloso.** Il 30 novembre una chat appena aperta ha pubblicato tre cervelli e una build in poche ore senza vederne funzionare uno
 sul telefono; lui: «la chat nuova mi ha creato solo problemi», e si è tornati indietro. All'inizio si osserva, si risponde e si fa solo quello che chiede.
 
-## 2. A che punto siamo (26 dicembre 2026, ore 8)
+## 2. A che punto siamo (26 dicembre 2026, ore 12)
 
 | Cosa | Adesso | Come si ricontrolla |
 |---|---|---|
-| App | **16.0 (1), MARK XVI**, codice nel commit `ecf3c3c` («chiamami» capito bene), controllo di GitHub verde (giro 51909596250, 0 errori, 0 warning) | `git log`, `tools/controlli/segui.py` |
+| App | **16.0 (1), MARK XVI**, codice nel commit `12b6c46` (le chiamate: adesso, ogni mattina, una data, sposta), controllo di GitHub verde (giro 51933026318, 0 errori, 0 warning) | `git log`, `tools/controlli/segui.py` |
 | Sul suo telefono | **non ancora arrivata**: nessuna misura della 16.0, nessun gettone per le chiamate. L'ultima vista è la 15.0 (34), 22 dic | query 7.6 |
 | Ramo di Xcode | `claude/build-23` (lui fa solo Integrate › Pull) | `git ls-remote` |
 | Cervello `jarvis` | versione 346, `index.ts` sha256 `53166a469ecc…`, uguale al repository; in linea dal 15 dic | sha del file; `source_sha256` `e35e6f3a…` |
@@ -49,7 +49,7 @@ sul telefono; lui: «la chat nuova mi ha creato solo problemi», e si è tornati
 | Funzione | Versione | Impronta | A cosa serve |
 |---|---|---|---|
 | `jarvis` | 346 | source `e35e6f3a` | il cervello: conversazione, strumenti, voce, schede |
-| `jarvis-app` | 27 | source `819aff51` | Workshop, Obiettivi (`obi_*`), chiamate (`ch_*`), automazioni |
+| `jarvis-app` | 28 | source `84dc8baf` | Workshop, Obiettivi (`obi_*`), chiamate (`ch_*`, dal 26 dic anche quelle che si ripetono), automazioni. **Da pubblicare la 29** (già sul ramo di Xcode): senza, non vanno due casi rari delle chiamate fisse (registro, 26 dic 08:32) |
 | `jarvis-briefing` | 63 | source `faf31f1d` | briefing, maggiordomo, notte, diario, novità, promesse, radar, isola |
 | `jarvis-bea-sos` | 34 | source `238e1526` | il «Tocco d'aiuto» |
 | `jarvis-deploy` | 40 | source `bd74ac17` | pubblica le altre funzioni da GitHub |
@@ -265,10 +265,11 @@ Xcode qui non c'è. `tools/controlli/` fa girare il **codice vero** su Linux, gr
 | Comando | Cosa prova |
 |---|---|
 | `tutto.sh` | tutte le prove qui sotto, una riga l'una (un minuto) |
-| `.github/prove/` | dialogo, 474 prove a voce (tre a tappeto, con 5.418 frasi di «chiamami»), nomi delle sezioni (346 controlli), 151 prove del palco, 111 frasi del palco: le stesse che rifà GitHub |
+| `.github/prove/` | dialogo, 833 prove a voce (sei a tappeto con le frasi delle chiamate), nomi delle sezioni (346 controlli), 151 prove del palco, 111 frasi del palco: le stesse che rifà GitHub |
 | `gesti/prova.sh` | dita finte sul palco vero: 289 prove e 120.000 passi a caso |
 | `server/prova_server.py` | i tipi delle 17 funzioni; `noti.txt` sono gli avvisi già visti |
-| `supabase/prove/*` | le funzioni vere del server con dati finti |
+| `supabase/prove/*` | le funzioni vere del server con dati finti (`prova-chiamate.ts`: le chiamate su un orologio fermo, 46 casi) |
+| `chiamate/prova.sh` | 63 dialoghi interi sulle chiamate (`dialoghi.txt`): l'app vera che parla col server vero. Una frase che non va si aggiunge lì prima di correggere |
 | `studio/prova_studio.py` | la pagina vera dello Studio in un browser, coi casi d'errore |
 | `giro.py` | dodici ricerche dei difetti già capitati (attese, impostazioni, cicli, risorse, forzature, tasti «occupato», ponte col polso, frasi col tu, simboli…). Mostra solo i punti nuovi rispetto alla 16.0 (1): sospetti da leggere, non errori |
 | `disegno/foto.sh` | un'immagine del palco disegnata dal codice vero: da guardare prima di una build con la grafica cambiata |
@@ -315,9 +316,11 @@ Una prova che si ferma perché un pezzo dell'app ha cambiato forma si aggiorna i
 2. pizzico avanti e indietro lungo la SCALA, tasto VISTA, ruota, ruota dentro un cerchio, rullo in alto; le due tab con PERCEPTION e BIOMETRICS aperti;
 3. a voce: «apri i cerchi», «apri Perception», «nascondi le icone», «chiudi il Workshop», «apri lo Studio e metti i raggi X»;
 4. Impostazioni › Chiamate › **Prova la chiamata**, poi «chiamami tra un minuto»: squillo da bloccato e in mano, voce in cornetta, congedo, musica che riparte, notifica al polso; poi «domani ho il treno alle 10,
-   chiamami alle 8» (La chiamo domani alle 8:00) e «domani non chiamarmi alle 8» (annullata);
+   chiamami alle 8» (La chiamo domani alle 8:00) e «domani non chiamarmi alle 8» (annullata). Dal 26 dic anche: «chiamami adesso»; «chiamami ogni mattina alle 8» → «domani non chiamarmi» → «il sabato e la
+   domenica non chiamarmi»; «chiamami il 28 e il 29 alle 9»; «chiamami domani alle 8» → «no, alle 9»;
 5. suoni e vibrazioni col microfono acceso; uno scatto dagli Occhi; l'orologio.
-Poi si leggono i fotogrammi (7.6): è la prima volta che la MARK XVI si misura a 120 Hz.
+Poi si leggono i fotogrammi (7.6): è la prima volta che la MARK XVI si misura a 120 Hz. E i tempi della voce: `app->>'ms_testo'`, `'ms_frase'`, `'ms_orecchio'`, `'ms_suono_vero'` nelle righe `turno_app` di `jarvis_consumi`
+(prima della 16.0: 1,11 s dalla prima parola al suono; stima della 16.0: 0,91).
 
 **B. Quando torna il credito (30 dic, verso le 14), col suo via, una cosa al giorno:**
 1. pubblicare il cervello del ramo `claude/conferma-azioni` (`e3da3a7`): col sì parte solo l'azione messa da parte, identica e una volta sola; dentro c'è anche il tetto a 1.000 fatti. La prova gratis è
@@ -326,8 +329,13 @@ Poi si leggono i fotogrammi (7.6): è la prima volta che la MARK XVI si misura a
 2. segreto `MODELLO_RISERVA` = `claude-sonnet-5-6,claude-sonnet-5-5`; il giorno dopo `MODELLO` = `claude-opus-5-6`. Niente build né pubblicazioni. Confronto con `ms_prima_parola`; per tornare indietro si rimettono i valori di prima;
 3. il primo giro vero di un Obiettivo (circa 0,05 $).
 
+**B bis. Proposte coi numeri, NON ancora approvate** (registro, «STUDIO DEL DIALOGO SUI DATI VERI», 26 dic):
+1. cervello: i ricordi delle conversazioni in tempo (`TETTO_SIGNIFICATO_MS` da 150 a 450) e la ricerca fra le conversazioni del cervello nuovo (organo 8) dentro lo strumento che c'è già;
+2. app: audio e microfono pronti mentre il cervello pensa (stima altri 0,4 s a risposta). Prima si leggono `ms_testo` e `ms_orecchio` della 16.0, poi un tentativo solo.
+Da non riaprire senza dati nuovi: accorciare la pausa di fine frase, i riconoscitori pronti di fine turno.
+
 **C. Piccole, solo se le chiede:** il tasto IDEE del Workshop dice «Oggi non mi viene niente di buono, Sir» anche quando manca il credito (la frase sta nell'app); oltre 300 fatti nel nucleo va portato a lui l'elenco dei doppioni;
-le chiamate non sanno «chiamami adesso», «ogni mattina», una data, «sposta la chiamata», «domattina presto» senza un'ora: vanno al cervello, che le chiamate non le programma (dal 30 dic guardare cosa risponde: non deve promettere).
+«chiamami domattina presto» senza un'ora va al cervello, che le chiamate non le programma (dal 30 dic guardare cosa risponde: non deve promettere); «aggiungi il latte e chiamami alle 8» fa solo la chiamata.
 
 **D. Idee approvate o raccontate, senza data:** i potenziamenti del Workshop (più orari, app condivise, intelligenza nelle app, contatti dei siti…: elenco nel registro, 13 dic); JARVIS multipiattaforma (issue 25); iniziativa del maggiordomo (issue 44).
 Del 30 novembre, senza traccia nel registro: JARVIS da un QR su uno schermo qualsiasi (in vetrina), voce e schermo su TV e casse con AirPlay, agenti interni (uno per scadenze e posta, uno per memoria e archivio, uno per i briefing),
@@ -341,6 +349,8 @@ archivio dei lavori con le checklist, lo swipe che cancella davvero un messaggio
   In quel ramo il file del cervello è di ottobre: unirlo farebbe danni.
 - **FRIDAY** (l'app per Beatrice): rami `friday-app` e `friday-cervello`, un altro progetto Supabase. Altra chat.
 - **Una sola chat per volta** scrive sul ramo di Xcode. Se `claude/build-23` è più avanti di quanto ci si aspetta, si guarda chi ha scritto prima di toccare.
+- **«Banco del tocco»** (26 dic, ramo `claude/tocco`): un'altra chat prova l'app sul simulatore del Mac di GitHub. È partita dal commit `2597350`: quando si unisce deve prima prendere le novità del ramo di Xcode. Usa gli stessi Mac di
+  GitHub: due controlli insieme si mettono in fila.
 - JARVIS stesso può scrivere codice, solo su rami `jarvis/…`.
 - `claude/build-24` è di ottobre nonostante il numero. I rami `archivio/…` e i vecchi `claude/…` sono punti di ritorno: non si cancellano.
 - `main` ha solo un `CLAUDE.md` che manda al ramo di Xcode: se il ramo cambia, va cambiato anche lì.

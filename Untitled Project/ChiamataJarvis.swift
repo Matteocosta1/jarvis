@@ -477,13 +477,12 @@ final class VociChiamate: ObservableObject {
     static let condivise = VociChiamate()
 
     struct Voce: Identifiable { let id: String; let nome: String }
-    struct Programmata: Identifiable, Equatable { let id: Int; let quando: Date; let motivo: String }
 
     static let elenco: [Voce] = [Voce(id: "briefing", nome: "Briefing del mattino"), Voce(id: "bea", nome: "Tocco d'aiuto di Bea"),
                                  Voce(id: "obiettivi", nome: "Buone nuove degli Obiettivi"), Voce(id: "pioggia", nome: "Pioggia prima di uscire")]
 
     @Published private(set) var accese: [String: Bool] = ["briefing": true, "bea": true, "obiettivi": true, "pioggia": true]
-    @Published private(set) var programmate: [Programmata] = []
+    @Published private(set) var programmate: [ComandoChiamata.InProgramma] = []
     /// 25 dic (debug): le chiamate in programma sono arrivate almeno una volta. Senza rete il pannello diceva «nessuna» senza saperlo.
     @Published private(set) var lette = false
     @Published private(set) var errore: String?
@@ -500,10 +499,7 @@ final class VociChiamate: ObservableObject {
             if nuove != accese { accese = nuove }
         }
         if let p = o["programmate"] as? [[String: Any]] {
-            let nuove: [Programmata] = p.compactMap { r in
-                guard let id = (r["id"] as? NSNumber)?.intValue, let q = ComandoChiamata.data(r["quando"]) else { return nil }
-                return Programmata(id: id, quando: q, motivo: r["motivo"] as? String ?? "")
-            }
+            let nuove: [ComandoChiamata.InProgramma] = p.compactMap { ComandoChiamata.InProgramma($0) }      // 26 dic: anche quelle di ogni mattina
             if nuove != programmate { programmate = nuove }
             if !lette { lette = true }
         }
@@ -543,15 +539,6 @@ final class VociChiamate: ObservableObject {
         errore = "Questo iPhone non è ancora registrato per le chiamate, Sir: chiuda JARVIS, lo riapra e riprovi."
         return false
     }
-
-    /// «Oggi 16:55 · la riunione», «Domani 8:00», «Lunedì 9:30».
-    static func riga(_ c: Programmata, adesso: Date = Date()) -> String {
-        let cal = Calendar.current
-        let giorni = cal.dateComponents([.day], from: cal.startOfDay(for: adesso), to: cal.startOfDay(for: c.quando)).day ?? 0
-        let nomi = ["Domenica", "Lunedì", "Martedì", "Mercoledì", "Giovedì", "Venerdì", "Sabato"]
-        let giorno = giorni == 0 ? "Oggi" : giorni == 1 ? "Domani" : nomi[(cal.component(.weekday, from: c.quando) + 6) % 7]
-        return "\(giorno) \(ComandoChiamata.oraDetta(c.quando))" + (c.motivo.isEmpty ? "" : " · \(c.motivo)")
-    }
 }
 
 struct SezioneChiamate: View {
@@ -566,9 +553,9 @@ struct SezioneChiamate: View {
             if voci.programmate.isEmpty {
                 LabeledContent("In programma", value: voci.lette ? "nessuna" : "—")
             } else {
-                ForEach(voci.programmate) { c in
+                ForEach(voci.programmate, id: \.id) { c in
                     HStack(spacing: 10) {
-                        Text(VociChiamate.riga(c)).lineLimit(2)
+                        Text(ComandoChiamata.riga(c)).lineLimit(2)
                         Spacer(minLength: 8)
                         Button("Annulla") { Task { await voci.annulla(c.id) } }
                             .buttonStyle(.bordered)

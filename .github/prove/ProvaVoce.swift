@@ -250,14 +250,45 @@ struct ProvaVoce {
         calRoma.timeZone = roma
         let adesso = calRoma.date(from: DateComponents(year: 2026, month: 12, day: 21, hour: 16, minute: 54, second: 20))!
         func chiamata(_ frase: String) -> String {
-            switch ComandoChiamata.capisci(frase, adesso: adesso, fuso: roma) {
-            case .chiama(let q, let motivo, let tra)?:
-                return ComandoChiamata.frasePresa(q, traMinuti: tra, adesso: adesso, fuso: roma) + (motivo.isEmpty ? "" : " · per \(motivo)")
-            case .annulla(let ora, let minuti)?:
-                return "ANNULLA " + (ora.map { "\($0)" + (minuti.map { ":" + String(format: "%02d", $0) } ?? "") } ?? "tutte")
+            racconta(ComandoChiamata.capisci(frase, adesso: adesso, fuso: roma), adesso)
+        }
+        // quello che ha capito, come testo: la frase di JARVIS, o che cosa annulla e sposta («ANNULLA 8 il 28/12», «SPOSTA 8 → 9:00 il 29/12»)
+        func racconta(_ r: ComandoChiamata.Richiesta?, _ adesso: Date) -> String {
+            func ore(_ h: Int, _ m: Int?) -> String { "\(h)" + (m.map { ":" + String(format: "%02d", $0) } ?? "") }
+            func il(_ d: Date) -> String { "il \(calRoma.component(.day, from: d))/\(calRoma.component(.month, from: d))" }
+            func quale(_ q: ComandoChiamata.Quale) -> String {
+                var x: [String] = q.ora.map { [ore($0, q.minuti)] } ?? []
+                x += q.giorni.map { il($0) } + (q.fissa ? ["fissa"] : []) + q.nei.map { "del \(ComandoChiamata.nomiGiorni[$0])" } + (q.parte.map { [$0] } ?? []) + (q.salta ? ["la prossima"] : [])
+                if let p = q.periodo {
+                    x.append(p.dal.map { "dal" + String(il($0).dropFirst(2)) } ?? "da adesso")
+                    if let n = p.quanti { x.append("per \(n) giorni") }
+                    if let d = p.al { x.append("al" + String(il(d).dropFirst(2))) }
+                    if p.aperto { x.append("in poi") }
+                }
+                return x.isEmpty ? "l'unica" : x.joined(separator: " ")
+            }
+            switch r {
+            case .chiama(let q, let motivo, let tra, let conData)?:
+                return ComandoChiamata.frasePresa(q, traMinuti: tra, conData: conData, adesso: adesso, fuso: roma) + (motivo.isEmpty ? "" : " · per \(motivo)")
+            case .adesso(let motivo)?: return "SUBITO" + (motivo.isEmpty ? "" : " · per \(motivo)")
+            case .ogni(let x)?: return ComandoChiamata.fraseFissa(x, adesso: adesso, fuso: roma) + " Dal" + il(x.prima).dropFirst(2) + (x.motivo.isEmpty ? "" : " · per \(x.motivo)")
+            case .annulla(let ora, let minuti)?: return "ANNULLA " + (ora.map { ore($0, minuti) } ?? "tutte")
             case .annullaTutte?: return "ANNULLA TUTTE"
+            case .togli(let q)?: return "ANNULLA " + quale(q)
+            case .sposta(let q, let d)?:
+                var x: [String] = d.ora.map { [ore($0, d.minuti)] } ?? []
+                if let g = d.giorno { x.append(il(g)) }
+                if let n = d.di { x.append((d.verso < 0 ? "-" : "+") + "\(n) minuti") }
+                if let n = d.tra { x.append("tra \(n) minuti") }
+                return "SPOSTA \(quale(q)) → \(x.joined(separator: " "))"
+            case .piu(let x)?:
+                let prima = x.compactMap { r -> String? in if case .togli = r { return racconta(r, adesso) } else { return nil } }
+                return (prima + [ComandoChiamata.frasePiu(x, adesso: adesso, fuso: roma)]).joined(separator: " · ")
+            case .invece(_, let r)?: return "AL SUO POSTO " + racconta(r, adesso)
+            case .riprendi(let da)?: return "RIPRENDE" + (da.map { " dal" + String(il($0).dropFirst(2)) } ?? "")
             case .elenco?: return "ELENCO"
             case .mancaOra?: return "A CHE ORA"
+            case .no(let perche)?: return "NO: " + perche
             case nil: return "cervello"
             }
         }
@@ -293,7 +324,7 @@ struct ProvaVoce {
             ("non chiamare", "cervello"), ("non mi chiamare alle 8", "ANNULLA 8"),
             ("chiamami alle 9 di venerdì", "La chiamo venerdì alle 9:00, Sir."),
             ("chiamami venerdì alle 9", "La chiamo venerdì alle 9:00, Sir."),
-            ("chiamami lunedì alle 9", "La chiamo lunedì alle 9:00, Sir."),
+            ("chiamami lunedì alle 9", "La chiamo lunedì 28 dicembre alle 9:00, Sir."),
             ("chiamami lunedì alle 18", "La chiamo oggi alle 18:00, Sir."),
             ("chiamami martedì sera alle 9 per la cena", "La chiamo domani alle 21:00, Sir. · per la cena"),
             ("chiamami alle 8 per la riunione di lunedì", "La chiamo domani alle 8:00, Sir. · per la riunione di lunedì"),
@@ -321,7 +352,7 @@ struct ProvaVoce {
             // due richieste in una frase: la seconda è per lui
             ("scrivi a Bea che arrivo e chiamami alle 8", "La chiamo domani alle 8:00, Sir."), ("aggiungi il latte e ricordati di chiamarmi alle 8", "La chiamo domani alle 8:00, Sir."),
             // il «non»
-            ("domani non chiamarmi alle 8", "ANNULLA 8"), ("per favore non chiamarmi alle 8", "ANNULLA 8"), ("no, non chiamarmi alle 8", "ANNULLA 8"), ("alle 8 non chiamarmi", "ANNULLA 8"),
+            ("domani non chiamarmi alle 8", "ANNULLA 8 il 22/12"), ("per favore non chiamarmi alle 8", "ANNULLA 8"), ("no, non chiamarmi alle 8", "ANNULLA 8"), ("alle 8 non chiamarmi", "ANNULLA 8"),
             ("non voglio che mi chiami alle 8", "ANNULLA 8"), ("non mi devi più chiamare alle 8", "ANNULLA 8"), ("evita di chiamarmi alle 8", "ANNULLA 8"), ("è meglio se non mi chiami alle 8", "ANNULLA 8"),
             ("sono sveglio, non serve che mi chiami", "ANNULLA tutte"), ("Bea arriva alle 7, non chiamarmi", "ANNULLA tutte"), ("non chiamarmi, Sir", "cervello"),
             ("non dimenticarti di chiamarmi alle 8", "La chiamo domani alle 8:00, Sir."), ("non ti dimenticare di chiamarmi domani alle 8", "La chiamo domani alle 8:00, Sir."),
@@ -373,7 +404,7 @@ struct ProvaVoce {
                      "avvisa # di chiamarmi", "ricordami che # deve chiamarmi", "# deve chiamarmi", "# può chiamarmi", "voglio che # mi chiami", "# ha detto di chiamarmi", "digli di chiamarmi", "dille che mi chiami", "# non deve chiamarmi"]
         tappeto("per un altro", ["", "Jarvis, ", "per favore "].flatMap { i in altri.flatMap { a in ["Matteo", "Bea", "mio padre"].flatMap { chi in quandi.map { (i + a.replacingOccurrences(of: "#", with: chi) + " " + $0.0, "cervello") } } } })
         let no = ["non chiamarmi", "non mi chiamare", "non mi chiami", "non voglio che mi chiami", "non serve che mi chiami", "non devi chiamarmi", "non c'è bisogno che mi chiami", "non chiamarmi più", "evita di chiamarmi"]
-        tappeto("col non", ["", "Jarvis, ", "no, ", "domani ", "per favore ", "sono già sveglio, "].flatMap { i in no.flatMap { n in [("alle 8", "ANNULLA 8"), ("alle 9 e mezza", "ANNULLA 9:30"), ("alle 8 meno dieci", "ANNULLA 7:50")].map { ("\(i)\(n) \($0.0)", $0.1) } } })
+        tappeto("col non", ["", "Jarvis, ", "no, ", "domani ", "per favore ", "sono già sveglio, "].flatMap { i in no.flatMap { n in [("alle 8", "ANNULLA 8"), ("alle 9 e mezza", "ANNULLA 9:30"), ("alle 8 meno dieci", "ANNULLA 7:50")].map { ("\(i)\(n) \($0.0)", $0.1 + (i == "domani " ? " il 22/12" : "")) } } })
         // 22 dic (approvato dal signore): «alle 3» di pomeriggio è alle 15:00; di notte, o quando le 15 sono passate, come prima
         for (ore, minuti, frase, atteso) in [(14, 0, "chiamami alle 3", "La chiamo oggi alle 15:00, Sir."), (9, 0, "chiamami alle 3", "La chiamo oggi alle 15:00, Sir."),
                                              (2, 0, "chiamami alle 3", "La chiamo oggi alle 3:00, Sir."), (17, 0, "chiamami alle 3", "La chiamo domani alle 3:00, Sir."),
@@ -382,7 +413,7 @@ struct ProvaVoce {
                                              (12, 30, "chiamami all'una", "La chiamo oggi alle 13:00, Sir."), (14, 0, "chiamami alle 7 meno un quarto", "La chiamo oggi alle 18:45, Sir."),
                                              (14, 0, "chiamami alle 7", "La chiamo domani alle 7:00, Sir."), (14, 0, "chiamami alle 8", "La chiamo domani alle 8:00, Sir."),
                                              (14, 0, "mi puoi chiamare alle 5?", "La chiamo oggi alle 17:00, Sir."), (23, 0, "chiamami alle 3", "La chiamo domani alle 3:00, Sir."),
-                                             (14, 0, "chiamami a mezzanotte", "La chiamo domani alle 0:00, Sir."), (14, 0, "chiamami venerdì alle 3", "La chiamo venerdì alle 3:00, Sir."),
+                                             (14, 0, "chiamami a mezzanotte", "La chiamo stanotte a mezzanotte, Sir."), (14, 0, "chiamami venerdì alle 3", "La chiamo venerdì alle 3:00, Sir."),
                                              (0, 40, "chiamami tra mezz'ora", "La chiamo all'1:10, Sir."), (9, 40, "chiamami tra un'ora", "La chiamo alle 10:40, Sir."),
                                              // 26 dic: di notte «domani» è dopo aver dormito (la regola del cervello); prima delle 6, no
                                              (2, 0, "chiamami domani alle 10", "La chiamo oggi alle 10:00, Sir."), (2, 0, "svegliami domani mattina alle 9 con una chiamata", "La chiamo oggi alle 9:00, Sir."),
@@ -390,11 +421,7 @@ struct ProvaVoce {
                                              (11, 0, "chiamami all'una meno un quarto", "La chiamo oggi alle 12:45, Sir."), (9, 0, "chiamami oggi alle 8", "La chiamo oggi alle 20:00, Sir."),
                                              (22, 0, "chiamami stasera all'una", "La chiamo domani all'1:00, Sir."), (22, 0, "chiamami alle 11 di notte", "La chiamo oggi alle 23:00, Sir.")] {
             let ora = calRoma.date(from: DateComponents(year: 2026, month: 12, day: 21, hour: ore, minute: minuti))!
-            var avuto = "nil"
-            if case .chiama(let q, _, let tra)? = ComandoChiamata.capisci(frase, adesso: ora, fuso: roma) {
-                avuto = ComandoChiamata.frasePresa(q, traMinuti: tra, adesso: ora, fuso: roma)
-            }
-            controlla("ore \(ore): \(frase)", atteso, avuto)
+            controlla("ore \(ore): \(frase)", atteso, racconta(ComandoChiamata.capisci(frase, adesso: ora, fuso: roma), ora))
         }
         // «A che ora, Sir?»: la risposta completa la chiamata; se dice altro, la frase è una frase qualsiasi
         for (sospesa, risposta, atteso) in [("chiamami stasera", "alle 9", "La chiamo oggi alle 21:00, Sir."), ("chiamami domani per la riunione", "otto e mezza", "La chiamo domani alle 8:30, Sir. · per la riunione"),
@@ -404,11 +431,8 @@ struct ProvaVoce {
                                             ("chiamami", "tra un'ora", "La chiamo alle 17:54, Sir."), ("chiamami", "facciamo alle 8", "La chiamo domani alle 8:00, Sir."),
                                             ("chiamami", "domattina alle 7", "La chiamo domani alle 7:00, Sir."), ("chiamami", "venerdì alle 9", "La chiamo venerdì alle 9:00, Sir."), ("chiamami", "va bene, alle 9", "La chiamo domani alle 9:00, Sir."), ("chiamami", "facciamo alle 9 per l'università", "La chiamo domani alle 9:00, Sir. · per l'università"), ("chiamami", "domani alle 7", "La chiamo domani alle 7:00, Sir."),
                                             ("chiamami", "che tempo fa?", "nil"), ("chiamami", "apri il meteo", "nil"), ("chiamami.", "a mezzogiorno", "La chiamo domani alle 12:00, Sir.")] {
-            var avuto = "nil"
-            if case .chiama(let q, let motivo, let tra)? = ComandoChiamata.completa(sospesa, con: risposta, adesso: adesso, fuso: roma) {
-                avuto = ComandoChiamata.frasePresa(q, traMinuti: tra, adesso: adesso, fuso: roma) + (motivo.isEmpty ? "" : " · per \(motivo)")
-            }
-            controlla("\(sospesa) → \(risposta)", atteso, avuto)
+            let avuto = racconta(ComandoChiamata.completa(sospesa, con: risposta, adesso: adesso, fuso: roma), adesso)
+            controlla("\(sospesa) → \(risposta)", atteso, avuto == "cervello" ? "nil" : avuto)
         }
         let congedi: [(String, Bool)] = [
             ("grazie, Jarvis, a dopo", true), ("ciao", true), ("a dopo", true), ("basta così", true), ("è tutto", true), ("niente, grazie", true),
@@ -419,29 +443,230 @@ struct ProvaVoce {
         for (frase, atteso) in congedi {
             controlla("AL TELEFONO «\(frase)»", atteso ? "SALUTA" : "ASCOLTA", ComandoChiamata.congedo(frase) ? "SALUTA" : "ASCOLTA")
         }
-        let ottoDomani = calRoma.date(from: DateComponents(year: 2026, month: 12, day: 22, hour: 8))!
-        let ventiDomani = calRoma.date(from: DateComponents(year: 2026, month: 12, day: 22, hour: 20))!
-        let unaDomani = calRoma.date(from: DateComponents(year: 2026, month: 12, day: 22, hour: 1, minute: 10))!
+        func alle(_ giorno: Int, _ ora: Int, _ minuti: Int = 0, mese: Int = 12) -> Date { calRoma.date(from: DateComponents(year: mese == 12 ? 2026 : 2027, month: mese, day: giorno, hour: ora, minute: minuti))! }
+        typealias Una = ComandoChiamata.InProgramma
+        let ottoDomani = Una(id: 1, quando: alle(22, 8)), ventiDomani = Una(id: 2, quando: alle(22, 20)), unaDomani = Una(id: 3, quando: alle(22, 1, 10))
+        let mattina = Una(id: 4, quando: alle(22, 8), giorni: [0, 1, 2, 3, 4, 5, 6]), lunedi = Una(id: 5, quando: alle(28, 9), motivo: "la riunione"), feriali = Una(id: 6, quando: alle(22, 8), giorni: [1, 2, 3, 4, 5])
+        func annullo(_ ora: Int?, _ via: [Una], _ restano: [Una] = []) -> String { ComandoChiamata.fraseAnnulla(ora: ora, minuti: nil, annullate: via, restano: restano, adesso: adesso, fuso: roma) }
         let annulli: [(String, String)] = [
-            (ComandoChiamata.fraseAnnulla(ora: 8, minuti: nil, annullate: [ottoDomani], restano: [], fuso: roma), "Chiamata delle 8:00 annullata, Sir."),
-            (ComandoChiamata.fraseAnnulla(ora: 8, minuti: nil, annullate: [], restano: [], fuso: roma), "Non ho una chiamata alle 8, Sir."),
-            (ComandoChiamata.fraseAnnulla(ora: 8, minuti: nil, annullate: [ottoDomani, ventiDomani], restano: [], fuso: roma), "Chiamate delle 8:00 e delle 20:00 annullate, Sir."),
-            (ComandoChiamata.fraseAnnulla(ora: nil, minuti: nil, annullate: [], restano: [], fuso: roma), "Non ho chiamate in programma, Sir."),
-            (ComandoChiamata.fraseAnnulla(ora: nil, minuti: nil, annullate: [], restano: [ottoDomani, ventiDomani], fuso: roma),
-             "Ne ho due in programma, Sir: alle 8:00 e alle 20:00. Mi dica l'ora di quella da annullare."),
+            (annullo(8, [ottoDomani]), "Chiamata delle 8:00 annullata, Sir."),
+            (annullo(8, []), "Non ho una chiamata alle 8, Sir."),
+            (annullo(8, [ottoDomani, ventiDomani]), "Chiamate delle 8:00 e delle 20:00 annullate, Sir."),
+            (annullo(nil, []), "Non ho chiamate in programma, Sir."),
+            // 26 dic: dice anche il giorno (due chiamate alle 8 di giorni diversi erano uguali) e aspetta la risposta
+            (annullo(nil, [], [ottoDomani, ventiDomani]), "Ne ho due in programma, Sir: domani alle 8:00 e domani alle 20:00. Quale annullo?"),
             // 25 dic (debug): l'una di notte
-            (ComandoChiamata.fraseAnnulla(ora: 1, minuti: nil, annullate: [unaDomani], restano: [], fuso: roma), "Chiamata dell'1:10 annullata, Sir."),
-            (ComandoChiamata.fraseAnnulla(ora: 1, minuti: nil, annullate: [], restano: [], fuso: roma), "Non ho una chiamata all'1, Sir."),
-            (ComandoChiamata.fraseAnnulla(ora: nil, minuti: nil, annullate: [unaDomani, ottoDomani], restano: [], fuso: roma), "Chiamate dell'1:10 e delle 8:00 annullate, Sir."),
+            (annullo(1, [unaDomani]), "Chiamata dell'1:10 annullata, Sir."),
+            (annullo(1, []), "Non ho una chiamata all'1, Sir."),
+            (annullo(nil, [unaDomani, ottoDomani]), "Chiamate dell'1:10 e delle 8:00 annullate, Sir."),
+            // 26 dic: di un altro giorno, e quelle fisse
+            (annullo(9, [lunedi]), "Chiamata di lunedì 28 dicembre alle 9:00 annullata, Sir."),
+            (annullo(8, [mattina]), "Annullata, Sir: non la chiamo più ogni mattina alle 8:00."),
+            (annullo(nil, [mattina, ventiDomani]), "Annullate, Sir: ogni mattina alle 8:00 e domani alle 20:00."),
         ]
         for (avuto, atteso) in annulli { controlla("ANNULLA (la frase)", atteso, avuto) }
-        controlla("ELENCO vuoto", "Non ho chiamate in programma, Sir.", ComandoChiamata.fraseElenco([], adesso: adesso, fuso: roma))
-        controlla("ELENCO una", "La chiamo domani alle 8:00, Sir, per la riunione.",
-                  ComandoChiamata.fraseElenco([(quando: ottoDomani, motivo: "la riunione")], adesso: adesso, fuso: roma))
-        controlla("ELENCO due", "Ne ho due in programma, Sir: domani alle 8:00 e domani alle 20:00.",
-                  ComandoChiamata.fraseElenco([(quando: ottoDomani, motivo: ""), (quando: ventiDomani, motivo: "")], adesso: adesso, fuso: roma))
-        controlla("ELENCO l'una di notte", "Ne ho due in programma, Sir: domani all'1:10 e domani alle 8:00.",
-                  ComandoChiamata.fraseElenco([(quando: unaDomani, motivo: ""), (quando: ottoDomani, motivo: "")], adesso: adesso, fuso: roma))
+        func elenco(_ x: [Una]) -> String { ComandoChiamata.fraseElenco(x, adesso: adesso, fuso: roma) }
+        controlla("ELENCO vuoto", "Non ho chiamate in programma, Sir.", elenco([]))
+        controlla("ELENCO una", "La chiamo domani alle 8:00, Sir, per la riunione.", elenco([Una(id: 1, quando: alle(22, 8), motivo: "la riunione")]))
+        controlla("ELENCO due", "Ne ho due in programma, Sir: domani alle 8:00 e domani alle 20:00.", elenco([ottoDomani, ventiDomani]))
+        controlla("ELENCO l'una di notte", "Ne ho due in programma, Sir: domani all'1:10 e domani alle 8:00.", elenco([unaDomani, ottoDomani]))
+        controlla("ELENCO una fissa", "La chiamo ogni mattina alle 8:00, Sir, per la riunione.", elenco([Una(id: 4, quando: alle(22, 8), motivo: "la riunione", giorni: [0, 1, 2, 3, 4, 5, 6])]))
+        controlla("ELENCO una fissa che domani salta", "La chiamo ogni mattina alle 8:00, Sir, da mercoledì.", elenco([Una(id: 4, quando: alle(23, 8), giorni: [0, 1, 2, 3, 4, 5, 6], salta: ["2026-12-22"])]))
+        controlla("ELENCO una fissa fino al 31", "La chiamo dal lunedì al venerdì alle 8:00, Sir, fino a giovedì 31 dicembre.", elenco([Una(id: 6, quando: alle(22, 8), giorni: [1, 2, 3, 4, 5], fino: "2026-12-31")]))
+        controlla("ELENCO due, una fissa", "Ne ho due in programma, Sir: ogni mattina alle 8:00 e lunedì 28 dicembre alle 9:00.", elenco([mattina, lunedi]))
+        controlla("IMPOSTAZIONI", "Domani 8:00 | Lunedì 28 dicembre 9:00 · la riunione | Ogni mattina 8:00 | Dal lunedì al venerdì 8:00",
+                  [ottoDomani, lunedi, mattina, feriali].map { ComandoChiamata.riga($0, adesso: adesso, fuso: roma) }.joined(separator: " | "))
+
+        // 26 dic (il signore: «falle tutte»): «chiamami adesso», «ogni mattina alle 8», una data, «sposta la chiamata»
+        print("\n== le chiamate: adesso, ogni mattina, una data, sposta ==")
+        let nonSa = "NO: " + ComandoChiamata.ripetereNonSo
+        let nuove: [(String, String)] = [
+            // adesso
+            ("Jarvis, chiamami adesso", "SUBITO"), ("mi chiami subito?", "SUBITO"), ("chiamami adesso per la riunione", "SUBITO · per la riunione"), ("chiamami subito, alle 11 ho la riunione", "SUBITO"), ("ok, ora chiamami", "SUBITO"),
+            ("fammi uno squillo adesso", "SUBITO"), ("chiamami appena puoi", "SUBITO"), ("chiamami ora che ho finito", "SUBITO"), ("chiamami subito alle 18", "La chiamo oggi alle 18:00, Sir."),
+            ("chiamami subito dopo la riunione", "A CHE ORA"), ("non adesso, chiamami dopo", "A CHE ORA"), ("chiamami subito un taxi", "cervello"), ("chiamami adesso Bea", "cervello"), ("da adesso chiamami capo", "cervello"),
+            ("da ora in poi chiamami Sir", "cervello"), ("scrivi a Bea: chiamami adesso", "cervello"), ("digli di chiamarmi subito", "cervello"), ("perché mi chiami adesso?", "cervello"), ("chiama subito Bea", "cervello"),
+            // ogni mattina
+            ("Jarvis, chiamami ogni mattina alle 8", "La chiamo ogni mattina alle 8:00, Sir. Dal 22/12"), ("chiamami tutte le mattine alle 7 e mezza", "La chiamo ogni mattina alle 7:30, Sir. Dal 22/12"),
+            ("alle 8 chiamami tutti i giorni", "La chiamo ogni mattina alle 8:00, Sir. Dal 22/12"), ("chiamami la mattina alle 8", "La chiamo ogni mattina alle 8:00, Sir. Dal 22/12"), ("svegliami ogni mattina alle 7 con una chiamata", "La chiamo ogni mattina alle 7:00, Sir. Dal 22/12"),
+            ("chiamami ogni sera alle 10", "La chiamo ogni sera alle 22:00, Sir. Dal 21/12"), ("chiamami ogni giorno alle 3", "La chiamo ogni giorno alle 15:00, Sir. Dal 22/12"), ("chiamami ogni lunedì alle 9 per la palestra", "La chiamo ogni lunedì alle 9:00, Sir. Dal 28/12 · per la palestra"),
+            ("chiamami il lunedì alle 9", "La chiamo ogni lunedì alle 9:00, Sir. Dal 28/12"), ("chiamami ogni lunedì, mercoledì e venerdì alle 7", "La chiamo ogni lunedì, mercoledì e venerdì alle 7:00, Sir. Dal 23/12"),
+            ("chiamami dal lunedì al venerdì alle 8", "La chiamo dal lunedì al venerdì alle 8:00, Sir. Dal 22/12"), ("chiamami nei giorni feriali alle 8", "La chiamo dal lunedì al venerdì alle 8:00, Sir. Dal 22/12"),
+            ("chiamami tutti i giorni alle 8 tranne sabato e domenica", "La chiamo dal lunedì al venerdì alle 8:00, Sir. Dal 22/12"), ("chiamami ogni giorno tranne la domenica alle 8", "La chiamo ogni giorno tranne la domenica alle 8:00, Sir. Dal 22/12"),
+            ("chiamami ogni weekend alle 10", "La chiamo ogni sabato e domenica alle 10:00, Sir. Dal 26/12"), ("chiamami ogni settimana il lunedì alle 9", "La chiamo ogni lunedì alle 9:00, Sir. Dal 28/12"),
+            ("dal 7 gennaio chiamami ogni mattina alle 7", "La chiamo ogni mattina alle 7:00, Sir, da giovedì 7 gennaio. Dal 7/1"), ("chiamami ogni mattina alle 8 fino a giovedì", "La chiamo ogni mattina alle 8:00, Sir, fino a giovedì. Dal 22/12"),
+            ("chiamami dal 2 al 6 gennaio alle 9", "La chiamo ogni mattina alle 9:00, Sir, da sabato 2 gennaio fino a mercoledì 6 gennaio. Dal 2/1"), ("da domani chiamami alle 8", "La chiamo ogni mattina alle 8:00, Sir. Dal 22/12"),
+            ("chiamami alle 8 per tre giorni", "La chiamo ogni mattina alle 8:00, Sir, fino a giovedì. Dal 22/12"), ("chiamami ogni venerdì a mezzanotte", "La chiamo ogni venerdì a mezzanotte, Sir. Dal 26/12"),
+            ("chiamami ogni mattina", "A CHE ORA"), ("chiamami ogni ora", nonSa), ("chiamami ogni due settimane alle 9", nonSa), ("chiamami il 28 di ogni mese alle 9", nonSa), ("chiamami un giorno sì e uno no alle 8", nonSa),
+            ("ogni mattina mi sveglio tardi, chiamami alle 10", "La chiamo domani alle 10:00, Sir."), ("ogni lunedì ho palestra, domani chiamami alle 8", "La chiamo domani alle 8:00, Sir."), ("il venerdì ho palestra, chiamami alle 8", "La chiamo venerdì alle 8:00, Sir."),
+            ("Matteo deve chiamarmi ogni lunedì alle 9", "cervello"), ("chiamami ogni volta che piove", "cervello"), ("chiamami tutti i clienti", "cervello"), ("Bea mi chiama ogni mattina alle 8", "cervello"),
+            // una data
+            ("Jarvis, chiamami il 28 alle 9", "La chiamo lunedì 28 dicembre alle 9:00, Sir."), ("il 28 chiamami alle 9", "La chiamo lunedì 28 dicembre alle 9:00, Sir."), ("chiamami il 28 dicembre alle 9 per la visita", "La chiamo lunedì 28 dicembre alle 9:00, Sir. · per la visita"),
+            ("chiamami per la visita il 28 alle 9", "La chiamo lunedì 28 dicembre alle 9:00, Sir. · per la visita"), ("chiamami lunedì 28 sera alle 9", "La chiamo lunedì 28 dicembre alle 21:00, Sir."), ("chiamami il 28/12 alle 9", "La chiamo lunedì 28 dicembre alle 9:00, Sir."),
+            ("chiamami il 3 gennaio alle 10", "La chiamo domenica 3 gennaio alle 10:00, Sir."), ("chiamami l'8 alle 9", "La chiamo venerdì 8 gennaio alle 9:00, Sir."), ("chiamami il primo gennaio alle 11", "La chiamo venerdì primo gennaio alle 11:00, Sir."),
+            ("chiamami il 22 alle 9", "La chiamo domani alle 9:00, Sir."), ("chiamami il 31 a mezzanotte", "La chiamo giovedì 31 dicembre a mezzanotte, Sir."), ("chiamami a mezzanotte di Capodanno", "La chiamo giovedì 31 dicembre a mezzanotte, Sir."),
+            ("chiamami a Natale alle 10", "La chiamo venerdì 25 dicembre alle 10:00, Sir."), ("chiamami il 20 dicembre alle 9", "La chiamo lunedì 20 dicembre 2027 alle 9:00, Sir."), ("chiamami tra una settimana alle 9", "La chiamo lunedì 28 dicembre alle 9:00, Sir."),
+            ("chiamami tra dieci giorni alle 9", "La chiamo giovedì 31 dicembre alle 9:00, Sir."), ("chiamami mercoledì della prossima settimana alle 9", "La chiamo mercoledì 30 dicembre alle 9:00, Sir."), ("chiamami il prossimo venerdì alle 9", "La chiamo venerdì alle 9:00, Sir."),
+            ("il 28 ho la visita alle 10, chiamami alle 8", "La chiamo lunedì 28 dicembre alle 8:00, Sir."), ("chiamami alle 8 per la visita del 28", "La chiamo domani alle 8:00, Sir. · per la visita del 28"), ("chiamami sabato 2 alle 9", "La chiamo sabato 2 gennaio alle 9:00, Sir."),
+            ("chiamami il 28", "A CHE ORA"), ("mi chiami il 28?", "A CHE ORA"), ("chiamami il 31 febbraio alle 9", "NO: Il 31 febbraio non esiste, Sir."), ("chiamami il 28 dicembre 2025 alle 9", "NO: Quel giorno è già passato, Sir."),
+            ("prendo il 14 alle 8, chiamami alle 7", "La chiamo domani alle 7:00, Sir."), ("c'è il 20% di sconto, chiamami alle 8", "La chiamo domani alle 8:00, Sir."), ("scrivi a Matteo di chiamarmi il 28 alle 9", "cervello"), ("chiamami il dottore il 28 alle 9", "cervello"), ("chiamami il 118", "cervello"),
+            // sposta
+            ("Jarvis, sposta la chiamata alle 9", "SPOSTA l'unica → 9:00"), ("sposta la chiamata delle 8 alle 9 e mezza", "SPOSTA 8 → 9:30"), ("sposta la chiamata di domani alle 9", "SPOSTA il 22/12 → 9:00"), ("sposta la chiamata di domani alle 8 alle 9", "SPOSTA 8 il 22/12 → 9:00"),
+            ("sposta la chiamata delle 8 a lunedì", "SPOSTA 8 → il 28/12"), ("sposta la chiamata da lunedì a martedì", "SPOSTA il 28/12 → il 22/12"), ("sposta la chiamata da mercoledì a venerdì", "SPOSTA il 23/12 → il 25/12"), ("sposta la chiamata al 28 alle 10", "SPOSTA l'unica → 10:00 il 28/12"), ("rimanda la chiamata a domani", "SPOSTA l'unica → il 22/12"),
+            ("sposta la chiamata di mezz'ora", "SPOSTA l'unica → +30 minuti"), ("anticipa la chiamata di dieci minuti", "SPOSTA l'unica → -10 minuti"), ("sposta la chiamata un'ora prima", "SPOSTA l'unica → -60 minuti"), ("sposta la chiamata tra un'ora", "SPOSTA l'unica → tra 60 minuti"),
+            ("sposta la chiamata di ogni mattina alle 9", "SPOSTA fissa mattina → 9:00"), ("la chiamata delle 8 spostala alle 9", "SPOSTA 8 → 9:00"), ("puoi spostare la chiamata alle 9?", "SPOSTA l'unica → 9:00"), ("cambia l'ora della chiamata alle 9", "SPOSTA l'unica → 9:00"),
+            ("chiamami alle 9 invece che alle 8", "SPOSTA 8 → 9:00"), ("invece di chiamarmi alle 8, chiamami alle 9", "SPOSTA 8 → 9:00"), ("domani non chiamarmi alle 8 ma alle 9", "SPOSTA 8 il 22/12 → 9:00"), ("sposta la chiamata", "A CHE ORA"),
+            ("sposta la chiamata con Simonetti alle 15", "cervello"), ("scrivi a Matteo di spostare la chiamata alle 9", "cervello"), ("Matteo ha spostato la chiamata alle 9", "cervello"), ("sposta la riunione alle 9", "cervello"), ("sposta la tab a sinistra", "cervello"),
+            // annullare un giorno solo, o tutte le mattine
+            ("domani non chiamarmi", "ANNULLA il 22/12"), ("sabato e domenica non chiamarmi", "ANNULLA il 26/12 il 27/12"), ("domani dormo, non chiamarmi", "ANNULLA il 22/12"), ("annulla la chiamata del 28", "ANNULLA il 28/12"), ("salta la chiamata di domani", "ANNULLA il 22/12"),
+            ("domani niente chiamata", "ANNULLA il 22/12"), ("salta la chiamata", "ANNULLA la prossima"), ("annulla la chiamata di ogni mattina", "ANNULLA fissa mattina"), ("annulla la chiamata del lunedì", "ANNULLA fissa del lunedì"), ("non chiamarmi più la mattina", "ANNULLA mattina"),
+            ("annulla la chiamata delle 8 di sera", "ANNULLA 20"), ("fino a lunedì non chiamarmi", "ANNULLA da adesso al 27/12"), ("scrivi a Matteo: annulla la chiamata delle 8", "cervello"), ("annulla la chiamata di domani con Simonetti", "cervello"),
+            // trovati rileggendo il codice
+            ("il 28 dicembre 2025 ho cambiato casa, chiamami alle 8", "La chiamo domani alle 8:00, Sir."), ("chiamami il dottore della prossima settimana", "cervello"), ("chiamami la prossima settimana", "NO: In quale giorno, Sir? Mi dica per esempio: lunedì alle 9."),
+            ("chiamami ogni mattina alle 8 dal 28 dicembre 2028", "NO: " + ComandoChiamata.troppoLontano), ("chiamami lunedì a mezzanotte", "La chiamo stanotte a mezzanotte, Sir."), ("sarai il primo a chiamarmi", "cervello"), ("chiamami alle 9 e non alle 8", "SPOSTA 8 → 9:00"), ("chiamami alle 9 e non farmi fare tardi", "La chiamo domani alle 9:00, Sir."),
+            ("chiamami ogni mattina alle 9 invece che alle 8", "SPOSTA 8 fissa → 9:00"), ("annulla le due chiamate di domani", "ANNULLA il 22/12"), ("annulla tutte le chiamate tranne quella delle 8", "NO: Non so annullarle tutte tranne una, Sir: mi dica quale annullare."),
+        ]
+        for (frase, atteso) in nuove { controlla(frase, atteso, chiamata(frase)) }
+        // «A che ora, Sir?», con le risposte nuove
+        for (sospesa, risposta, atteso) in [("chiamami", "adesso", "SUBITO"), ("chiamami per la riunione", "anche subito", "SUBITO · per la riunione"), ("chiamami", "il 28 alle 9", "La chiamo lunedì 28 dicembre alle 9:00, Sir."), ("chiamami il 28", "alle 9", "La chiamo lunedì 28 dicembre alle 9:00, Sir."),
+                                            ("chiamami ogni mattina", "alle 7 e mezza", "La chiamo ogni mattina alle 7:30, Sir. Dal 22/12"), ("chiamami", "ogni mattina alle 8", "La chiamo ogni mattina alle 8:00, Sir. Dal 22/12"), ("sposta la chiamata", "alle 9", "SPOSTA l'unica → 9:00"),
+                                            ("sposta la chiamata delle 8", "a domani", "SPOSTA 8 → il 22/12"), ("rimanda la chiamata", "di mezz'ora", "SPOSTA l'unica → +30 minuti"), ("sposta la chiamata", "9 e mezza", "SPOSTA l'unica → 9:30"), ("sposta la chiamata", "che tempo fa?", "nil")] {
+            let avuto = racconta(ComandoChiamata.completa(sospesa, con: risposta, adesso: adesso, fuso: roma), adesso)
+            controlla("\(sospesa) → \(risposta)", atteso, avuto == "cervello" ? "nil" : avuto)
+        }
+        // subito dopo «La chiamo domani alle 8:00, Sir.», e dopo «Quale annullo?», «Quale sposto?»
+        for (risposta, atteso) in [("no, alle 9", "SPOSTA l'unica → 9:00"), ("anzi, facciamo alle 9 e mezza", "SPOSTA l'unica → 9:30"), ("no, chiamami alle 9", "SPOSTA l'unica → 9:00 il 22/12"), ("spostala a venerdì", "SPOSTA l'unica → il 25/12"), ("anticipala di un quarto d'ora", "SPOSTA l'unica → -15 minuti"),
+                                   ("annullala", "ANNULLA l'unica"), ("lascia stare", "ANNULLA l'unica"), ("togli quella delle 8", "ANNULLA 8"), ("no, alle 9 ho il treno", "cervello"), ("alle 9 e mezza ho la riunione", "cervello"), ("grazie", "cervello"), ("che tempo fa?", "cervello"),
+                                   // la stessa ora in altri giorni, e quelle in più
+                                   ("no, ogni mattina", "AL SUO POSTO La chiamo ogni mattina alle 8:00, Sir. Dal 22/12"), ("tutti i giorni", "AL SUO POSTO La chiamo ogni mattina alle 8:00, Sir. Dal 22/12"), ("no, lunedì", "SPOSTA l'unica → il 28/12"),
+                                   ("no, venerdì e sabato", "AL SUO POSTO La chiamo venerdì e sabato alle 8:00, Sir."), ("anche venerdì", "La chiamo venerdì alle 8:00, Sir."), ("e anche alle 9", "La chiamo domani alle 9:00, Sir."), ("fino a venerdì", "AL SUO POSTO La chiamo ogni mattina alle 8:00, Sir, fino a venerdì. Dal 22/12"),
+                                   ("e venerdì?", "cervello"), ("domani", "cervello"), ("domani ho la visita", "cervello"), ("solo se piove", "cervello"), ("anche a Matteo", "cervello"), ("no", "cervello")] {
+            controlla("La chiamo domani alle 8 → \(risposta)", atteso, racconta(ComandoChiamata.ripensa(risposta, su: ComandoChiamata.Appena(chiamate: [ottoDomani], nuove: true), adesso: adesso, fuso: roma), adesso))
+        }
+        for (risposta, atteso) in [("tranne la domenica", "AL SUO POSTO La chiamo ogni giorno tranne la domenica alle 8:00, Sir. Dal 22/12"), ("la domenica no", "AL SUO POSTO La chiamo ogni giorno tranne la domenica alle 8:00, Sir. Dal 22/12"), ("no, solo domani", "AL SUO POSTO La chiamo domani alle 8:00, Sir."),
+                                   ("ma non il sabato e la domenica", "AL SUO POSTO La chiamo dal lunedì al venerdì alle 8:00, Sir. Dal 22/12"), ("no, dal lunedì al venerdì", "AL SUO POSTO La chiamo dal lunedì al venerdì alle 8:00, Sir. Dal 22/12"), ("domani no", "ANNULLA il 22/12"), ("no, alle 9", "SPOSTA l'unica → 9:00"),
+                                   ("fino al 6 gennaio", "AL SUO POSTO La chiamo ogni mattina alle 8:00, Sir, fino a mercoledì 6 gennaio. Dal 22/12"), ("da lunedì", "AL SUO POSTO La chiamo ogni mattina alle 8:00, Sir, da lunedì 28 dicembre. Dal 28/12"), ("e anche alle 9", "La chiamo ogni mattina alle 9:00, Sir. Dal 22/12")] {
+            controlla("La chiamo ogni mattina alle 8 → \(risposta)", atteso, racconta(ComandoChiamata.ripensa(risposta, su: ComandoChiamata.Appena(chiamate: [mattina], nuove: true), adesso: adesso, fuso: roma), adesso))
+        }
+        // «La chiamo domani alle 9:00, Sir, oltre che alle 8:00.»: quale resta. Con più d'una («annullale» tutte, «spostala» chiede quale); dopo un elenco «lascia stare» non annulla
+        let noveDomani = Una(id: 9, quando: alle(22, 9))
+        let dette: [(String, ComandoChiamata.Appena, String, String)] = [("oltre che alle 8", ComandoChiamata.Appena(chiamate: [noveDomani], nuove: true, oltre: [mattina]), "no, solo alle 9", "4 il 22/12"), ("oltre che alle 8", ComandoChiamata.Appena(chiamate: [noveDomani], nuove: true, oltre: [mattina]), "togli quella delle 8", "4 il 22/12"),
+                                            ("oltre che alle 8", ComandoChiamata.Appena(chiamate: [noveDomani], nuove: true, oltre: [mattina]), "togli quella delle 9", "nessuna"), ("due insieme", ComandoChiamata.Appena(chiamate: [ottoDomani, noveDomani], nuove: true), "annullale", "1 9"),
+                                            ("due insieme", ComandoChiamata.Appena(chiamate: [ottoDomani, noveDomani], nuove: true), "annullala", "chiede"), ("un elenco", ComandoChiamata.Appena(chiamate: [ottoDomani]), "lascia stare", "nessuna"), ("un elenco", ComandoChiamata.Appena(chiamate: [ottoDomani]), "annullala", "1"),
+                                                                         ("domani non la chiamo", ComandoChiamata.Appena(saltate: [4]), "e neanche mercoledì", "4 il 23/12"), ("domani non la chiamo", ComandoChiamata.Appena(saltate: [4]), "e mercoledì che tempo fa", "nessuna")]
+        for (nome, x, risposta, atteso) in dette {
+            var avuto = "nessuna"
+            if case .togli(let q)? = ComandoChiamata.ripensa(risposta, su: x, adesso: adesso, fuso: roma) { avuto = q.id.isEmpty ? "chiede" : (q.id.map { "\($0)" } + q.giorni.map { "il \(calRoma.component(.day, from: $0))/12" }).joined(separator: " ") }
+            controlla("\(nome) → \(risposta)", atteso, avuto)
+        }
+        for (risposta, atteso) in [("quella delle 8", [4]), ("alle 8", [4]), ("la prima", [4]), ("la seconda", [5]), ("l'ultima", [5]), ("quella di lunedì", [5]), ("lunedì", [5]), ("quella di ogni mattina", [4]), ("tutte e due", [4, 5]), ("quella delle 11", []), ("che tempo fa?", []), ("sì", [])] {
+            var id: [Int] = []
+            if case .togli(let q)? = ComandoChiamata.scelta(.annulla(ora: nil, minuti: nil), con: risposta, fra: [mattina, lunedi], adesso: adesso, fuso: roma) { id = q.id }
+            controlla("Quale annullo? → \(risposta)", "\(atteso)", "\(id)")
+        }
+        // dove finisce una chiamata spostata: la frase, quella che c'è, la risposta
+        func sposta(_ c: Una, _ frase: String, _ ora: Date) -> String {
+            guard case .sposta(let q, let d)? = ComandoChiamata.capisci(frase, adesso: ora, fuso: roma) else { return "non è uno spostamento" }
+            let (trovate, giorni) = ComandoChiamata.sceglieUna([c], q, adesso: ora, calRoma)
+            guard let c = trovate.first else { return ComandoChiamata.fraseNiente(q, [c], adesso: ora, fuso: roma) }
+            switch ComandoChiamata.nuova(c, d, giorno: giorni.first(where: { ComandoChiamata.cade(c, $0, calRoma) != nil }), adesso: ora, calRoma) {
+            case .no(let perche): return perche
+            case .tutta(let quando, let giorni): return ComandoChiamata.fraseSpostata(Una(id: 1, quando: quando, giorni: giorni), adesso: ora, fuso: roma)
+            case .unaVolta(let quando, let salta): return ComandoChiamata.fraseSpostata(Una(id: 1, quando: quando), fissa: c, adesso: ora, fuso: roma) + " Salta \(salta)"
+            }
+        }
+        let stasera = Una(id: 7, quando: alle(21, 20)), soloLunedi = Una(id: 8, quando: alle(28, 9), giorni: [1])
+        for (c, frase, atteso) in [(ottoDomani, "sposta la chiamata alle 9", "Spostata, Sir: la chiamo domani alle 9:00."), (ottoDomani, "sposta la chiamata alle 3", "Spostata, Sir: la chiamo domani alle 3:00."), (ottoDomani, "sposta la chiamata alle 2", "Spostata, Sir: la chiamo domani alle 14:00."),
+                                   (stasera, "sposta la chiamata alle 9", "Spostata, Sir: la chiamo oggi alle 21:00."), (stasera, "anticipa la chiamata alle 7", "Spostata, Sir: la chiamo oggi alle 19:00."), (stasera, "anticipa la chiamata alle 4", "Quell'ora è già passata, Sir."),
+                                   (stasera, "sposta la chiamata alle 4", "Spostata, Sir: la chiamo domani alle 16:00."), (stasera, "sposta la chiamata a domani", "Spostata, Sir: la chiamo domani alle 20:00."), (stasera, "sposta la chiamata di lunedì a venerdì", "Spostata, Sir: la chiamo venerdì alle 20:00."), (stasera, "sposta la chiamata a domani alle 9", "Spostata, Sir: la chiamo domani alle 9:00."),
+                                   (stasera, "sposta la chiamata a mezzanotte", "Spostata, Sir: la chiamo stanotte a mezzanotte."), (ottoDomani, "rimanda la chiamata di un'ora e mezza", "Spostata, Sir: la chiamo domani alle 9:30."), (ottoDomani, "sposta la chiamata delle 10 alle 11", "Non ho una chiamata alle 10, Sir."),
+                                   (mattina, "sposta la chiamata alle 9", "Spostata, Sir: la chiamo ogni mattina alle 9:00."), (mattina, "sposta la chiamata di domani alle 9", "Spostata, Sir: la chiamo domani alle 9:00, e poi di nuovo ogni mattina alle 8:00. Salta 2026-12-22"),
+                                   (mattina, "venerdì chiamami alle 9 invece che alle 8", "Spostata, Sir: la chiamo venerdì alle 9:00, e poi di nuovo ogni mattina alle 8:00. Salta 2026-12-25"), (soloLunedi, "sposta la chiamata del lunedì al martedì", "Spostata, Sir: la chiamo ogni martedì alle 9:00."),
+                                   (feriali, "sposta la chiamata di sabato alle 9", "Non ho chiamate sabato, Sir."), (mattina, "anticipa la chiamata di mezz'ora", "Spostata, Sir: la chiamo ogni mattina alle 7:30.")] {
+            controlla("SPOSTA «\(frase)»", atteso, sposta(c, frase, adesso))
+        }
+        controlla("SALTA domani", "Domani non la chiamo, Sir. Riprendo mercoledì alle 8:00.", ComandoChiamata.fraseSaltata([alle(22, 0)], dopo: Una(id: 4, quando: alle(23, 8), giorni: [0, 1, 2, 3, 4, 5, 6]), adesso: adesso, fuso: roma))
+        // 26 dic, rileggendo: «il 28 non chiamarmi» → «Lunedì non la chiamo, Sir. Riprendo domani alle 8:00.»
+        let saltate: [(String, [Int], Una, String)] = [("il 28", [28], Una(id: 4, quando: alle(22, 8), giorni: [0, 1, 2, 3, 4, 5, 6], salta: ["2026-12-28"]), "Lunedì 28 dicembre non la chiamo, Sir. Riprendo martedì 29 dicembre alle 8:00."),
+                                                       ("mercoledì e giovedì", [24, 23], Una(id: 4, quando: alle(22, 8), giorni: [0, 1, 2, 3, 4, 5, 6], salta: ["2026-12-23", "2026-12-24"]), "Mercoledì e giovedì non la chiamo, Sir. Riprendo venerdì alle 8:00."),
+                                                       ("venerdì, dal lunedì al venerdì", [25], Una(id: 4, quando: alle(22, 8), giorni: [1, 2, 3, 4, 5], salta: ["2026-12-25"]), "Venerdì non la chiamo, Sir. Riprendo lunedì 28 dicembre alle 8:00."),
+                                                       ("mercoledì e venerdì", [23, 25], Una(id: 4, quando: alle(22, 8), giorni: [0, 1, 2, 3, 4, 5, 6], salta: ["2026-12-23", "2026-12-25"]), "Mercoledì e venerdì non la chiamo, Sir."),
+                                                       ("l'ultimo giorno", [25], Una(id: 4, quando: alle(22, 8), giorni: [0, 1, 2, 3, 4, 5, 6], fino: "2026-12-25", salta: ["2026-12-25"]), "Venerdì non la chiamo, Sir."),
+                                                       ("venerdì a mezzanotte", [25], Una(id: 4, quando: alle(22, 0), giorni: [0, 1, 2, 3, 4, 5, 6], salta: ["2026-12-26"]), "Venerdì non la chiamo, Sir. Riprendo sabato a mezzanotte.")]
+        for (nome, giorni, c, atteso) in saltate {
+            controlla("SALTA \(nome)", atteso, ComandoChiamata.fraseSaltata(giorni.map { alle($0, 0) }, dopo: c, adesso: adesso, fuso: roma))
+        }
+        // 26 dic: più giorni in cui non chiamare, più giorni o più ore in cui chiamare, i giorni detti alla larga
+        let inQuali = "NO: In quale giorno, Sir? Mi dica per esempio: il 28 alle 9.", quali26 = "NO: In quali giorni, Sir? Mi dica per esempio: non chiamarmi fino a lunedì."
+        let tratti: [(String, String)] = [
+            ("non chiamarmi fino a lunedì", "ANNULLA da adesso al 27/12"), ("non chiamarmi fino a lunedì compreso", "ANNULLA da adesso al 28/12"), ("annulla le chiamate fino a lunedì", "ANNULLA da adesso al 28/12"), ("sono in ferie fino al 7 gennaio, non chiamarmi", "ANNULLA da adesso al 6/1"),
+            ("da mercoledì a venerdì non chiamarmi", "ANNULLA dal 23/12 al 25/12"), ("da venerdì a martedì non chiamarmi", "ANNULLA dal 25/12 al 29/12"), ("non chiamarmi dal 2 al 6 gennaio", "ANNULLA dal 2/1 al 6/1"), ("non chiamarmi dal 28 al 3 gennaio", "ANNULLA dal 28/12 al 3/1"),
+            ("non chiamarmi dal 2 al 6 febbraio", "ANNULLA dal 2/2 al 6/2"), ("per tre giorni non chiamarmi", "ANNULLA da adesso per 3 giorni"), ("non chiamarmi per una settimana", "ANNULLA da adesso per 7 giorni"), ("nei prossimi due giorni non chiamarmi", "ANNULLA da adesso per 2 giorni"),
+            ("non chiamarmi per un paio di giorni", "ANNULLA da adesso per 2 giorni"), ("questa settimana non chiamarmi", "ANNULLA da adesso al 27/12"), ("la prossima settimana sono via, non chiamarmi", "ANNULLA dal 28/12 al 3/1"), ("annulla le chiamate della prossima settimana", "ANNULLA dal 28/12 al 3/1"),
+            ("da domani per tre giorni non chiamarmi", "ANNULLA dal 22/12 per 3 giorni"), ("da lunedì non chiamarmi più", "ANNULLA dal 28/12 in poi"), ("sospendi le chiamate fino a lunedì", "ANNULLA da adesso al 27/12"), ("metti in pausa le chiamate per una settimana", "ANNULLA da adesso per 7 giorni"),
+            ("il sabato non chiamarmi", "ANNULLA fissa del sabato"), ("il sabato e la domenica non chiamarmi", "ANNULLA fissa del domenica del sabato"), ("dal lunedì al mercoledì non chiamarmi", "ANNULLA fissa del lunedì del martedì del mercoledì"), ("annulla la chiamata delle 8 fino a lunedì", "ANNULLA 8 da adesso al 28/12"),
+            ("fino a lunedì sono via, annulla la chiamata di domani", "ANNULLA il 22/12"), ("scrivi a Matteo di non chiamarmi fino a lunedì", "cervello"), ("non chiamarmi in questi giorni", quali26), ("non chiamarmi a gennaio", quali26), ("non chiamarmi per un po'", quali26), ("non chiamarmi fino a nuovo ordine", quali26),
+            ("non chiamarmi per due mesi", "NO: Più di un mese non lo so saltare, Sir: la annulli, e poi me la richieda."), ("non chiamarmi fino alle 10", "NO: Le chiamate le salto a giorni interi, Sir: mi dica quale annullare."),
+            ("sospendi le chiamate", "NO: Fino a quando, Sir? Mi dica per esempio: sospendi le chiamate fino a lunedì."), ("puoi annullare la chiamata delle 8?", "ANNULLA 8"), ("vorrei cancellare la chiamata di domani", "ANNULLA il 22/12"), ("devo annullare la chiamata con Simonetti", "cervello"),
+            ("riprendi a chiamarmi", "RIPRENDE"), ("ricomincia a chiamarmi da lunedì", "RIPRENDE dal 28/12"), ("puoi riprendere a chiamarmi?", "RIPRENDE"), ("ricomincia a chiamarmi ogni mattina alle 8", "La chiamo ogni mattina alle 8:00, Sir. Dal 22/12"), ("riprendi la musica", "cervello"), ("riprendi", "cervello"),
+            ("non chiamarmi da mercoledì a venerdì, chiamami sabato alle 9", "ANNULLA dal 23/12 al 25/12 · La chiamo sabato alle 9:00, Sir."), ("non chiamarmi domani, chiamami il 28 alle 9", "SPOSTA il 22/12 → 9:00 il 28/12"),
+            // più giorni, più ore
+            ("chiamami domani e dopodomani alle 8", "La chiamo domani e mercoledì alle 8:00, Sir."), ("chiamami lunedì, mercoledì e venerdì alle 8 e mezza per la palestra", "La chiamo lunedì 28 dicembre, mercoledì 30 dicembre e venerdì primo gennaio alle 8:30, Sir."), ("chiamami mercoledì, giovedì e venerdì alle 8", "La chiamo mercoledì, giovedì e venerdì alle 8:00, Sir."), ("chiamami il 28 e il 29 alle 9", "La chiamo lunedì 28 dicembre e martedì 29 dicembre alle 9:00, Sir."),
+            ("chiamami sabato e domenica alle 10", "La chiamo sabato e domenica alle 10:00, Sir."), ("chiamami il 2 e il 6 febbraio alle 9", "La chiamo martedì 2 febbraio e sabato 6 febbraio alle 9:00, Sir."), ("alle 9 chiamami domani e venerdì", "La chiamo domani e venerdì alle 9:00, Sir."),
+            ("chiamami domani alle 8 e alle 9", "La chiamo domani alle 8:00 e alle 9:00, Sir."), ("chiamami domani alle 8 e venerdì alle 9", "La chiamo domani alle 8:00 e venerdì alle 9:00, Sir."), ("chiamami ogni mattina alle 8 e ogni sera alle 10", "La chiamo ogni mattina alle 8:00 e ogni sera alle 22:00, Sir."),
+            ("chiamami domani sera alle 8 e alle 10", "La chiamo domani alle 20:00 e alle 22:00, Sir."), ("chiamami tra cinque minuti e poi alle 8", "La chiamo alle 16:59 e domani alle 8:00, Sir."), ("chiamami domani a mezzogiorno e a mezzanotte", "La chiamo domani alle 12:00 e a mezzanotte, Sir."),
+            ("chiamami alle 8 e alle 9 ho il treno", "La chiamo domani alle 8:00, Sir."), ("chiamami ogni lunedì alle 9 e ogni giovedì alle 18", "La chiamo ogni lunedì alle 9:00 e ogni giovedì alle 18:00, Sir."),
+            ("non sto bene, evita di chiamarmi domani", "ANNULLA il 22/12"), ("non smettere di chiamarmi alle 8", "La chiamo domani alle 8:00, Sir."), ("scrivi a Bea che arrivo e non chiamarmi domani", "ANNULLA il 22/12"), ("Matteo ha detto di non chiamarmi domani", "cervello"), ("scrivi a Matteo di aspettare e non chiamarmi", "cervello"),
+            ("chiamami domani, lunedì ho l'esame", "A CHE ORA"), ("scrivi a Bea di chiamarmi domani e venerdì alle 9", "cervello"),
+            // il giorno e la parte, i giorni alla larga, il telefono perso
+            ("chiamami la mattina del 28 alle 9", "La chiamo lunedì 28 dicembre alle 9:00, Sir."), ("chiamami la sera del 31 alle 11", "La chiamo giovedì 31 dicembre alle 23:00, Sir."), ("chiamami la mattina di Natale alle 10", "La chiamo venerdì 25 dicembre alle 10:00, Sir."), ("chiamami la sera di venerdì alle 9", "La chiamo venerdì alle 21:00, Sir."),
+            ("annulla la chiamata della mattina del 28", "ANNULLA il 28/12 mattina"), ("chiamami la mattina alle 8 di venerdì", "La chiamo venerdì alle 8:00, Sir."), ("chiamami la prossima domenica alle 10", "La chiamo domenica alle 10:00, Sir."), ("chiamami a fine mese alle 9", inQuali), ("a fine mese chiamami alle 9", inQuali), ("chiamami i primi di gennaio alle 9", inQuali),
+            ("chiamami a metà gennaio alle 9", inQuali), ("chiamami tra qualche giorno alle 9", inQuali), ("chiamami alle 9 per la riunione di fine mese", "La chiamo domani alle 9:00, Sir. · per la riunione di fine mese"), ("chiamami ogni mattina alle 8 da gennaio", "NO: Da quando a quando, Sir? Mi dica per esempio: dal 2 al 31 gennaio."),
+            ("chiamami il primo lunedì del mese alle 9", nonSa), ("chiamami ogni 28 del mese alle 9", nonSa), ("chiamami, non trovo il telefono", "SUBITO"), ("chiamami che non trovo l'iPhone", "SUBITO"), ("fai squillare il telefono", "SUBITO"), ("fai squillare il telefono di Bea", "cervello"), ("non trovo il telefono", "cervello"),
+            ("chiamami al telefono", "A CHE ORA"), ("chiamami all'ora di pranzo", "A CHE ORA"), ("chiamami tra qualche minuto", "A CHE ORA"), ("chiamami quando sono le 8", "La chiamo domani alle 8:00, Sir."), ("chiamami tra venti", "La chiamo alle 17:14, Sir."), ("chiamami tra 20.", "La chiamo alle 17:14, Sir."), ("chiamami quando arrivi", "cervello"),
+            ("chiamami ogni mattina alle 8 dalla prossima settimana", "La chiamo ogni mattina alle 8:00, Sir, da lunedì 28 dicembre. Dal 28/12"), ("la prossima settimana chiamami ogni mattina alle 8", "La chiamo ogni mattina alle 8:00, Sir, da lunedì 28 dicembre fino a domenica 3 gennaio. Dal 28/12"),
+            ("sposta tutte le chiamate di un'ora", "SPOSTA l'unica → +60 minuti"),
+            // il motivo, detto a lui
+            ("chiamami ogni mattina alle 7 per svegliarmi", "La chiamo ogni mattina alle 7:00, Sir. Dal 22/12 · per svegliarla"), ("chiamami alle 8 per ricordarmi la pillola", "La chiamo domani alle 8:00, Sir. · per ricordarle la pillola"), ("chiamami alle 9 per la mia riunione", "La chiamo domani alle 9:00, Sir. · per la sua riunione"),
+            ("chiamami alle 9 per farmi alzare", "La chiamo domani alle 9:00, Sir. · per farla alzare"), ("chiamami alle 9 per farmi compagnia", "La chiamo domani alle 9:00, Sir. · per farle compagnia"), ("chiamami alle 7 per prepararmi", "La chiamo domani alle 7:00, Sir. · per prepararsi"),
+        ]
+        for (frase, atteso) in tratti { controlla(frase, atteso, chiamata(frase)) }
+        // le fisse ritoccate: meno giorni, fino a quando, i giorni di un periodo, riprendere
+        let notte = Una(id: 5, quando: alle(22, 0), giorni: [0, 1, 2, 3, 4, 5, 6]), ferma = Una(id: 4, quando: alle(24, 8), giorni: [0, 1, 2, 3, 4, 5, 6], salta: ["2026-12-22", "2026-12-23"])
+        func ritocca(_ c: Una, _ frase: String) -> String {
+            guard case .togli(let q)? = ComandoChiamata.capisci(frase, adesso: adesso, fuso: roma) else { return "non è un annullo" }
+            return ComandoChiamata.ridotta(c, q, adesso: adesso, calRoma).map { ComandoChiamata.fraseResta([$0], adesso: adesso, fuso: roma) } ?? "via"
+        }
+        let ritocchi: [(String, Una, String, String)] = [("ogni mattina", mattina, "il sabato non chiamarmi", "Va bene, Sir: la chiamo ogni giorno tranne il sabato alle 8:00."), ("ogni mattina", mattina, "il sabato e la domenica non chiamarmi", "Va bene, Sir: la chiamo dal lunedì al venerdì alle 8:00."),
+                                         ("dal lunedì al venerdì", feriali, "nei giorni feriali non chiamarmi", "via"), ("ogni mattina", mattina, "da lunedì non chiamarmi più", "Va bene, Sir: la chiamo ogni mattina alle 8:00, fino a domenica."), ("ogni mattina", mattina, "da domani non chiamarmi più", "via"),
+                                         ("ogni sera a mezzanotte", notte, "il sabato non chiamarmi", "Va bene, Sir: la chiamo ogni giorno tranne il sabato a mezzanotte."), ("ogni sera a mezzanotte", notte, "da venerdì non chiamarmi più", "Va bene, Sir: la chiamo ogni sera a mezzanotte, fino a giovedì.")]
+        for (nome, c, frase, atteso) in ritocchi {
+            controlla("\(nome): \(frase)", atteso, ritocca(c, frase))
+        }
+        func giorniDi(_ p: ComandoChiamata.Periodo, _ lista: [Una]) -> String { ComandoChiamata.giorniDi(p, lista, adesso: adesso, calRoma).map { "\(calRoma.component(.day, from: $0))" }.joined(separator: " ") }
+        controlla("per tre giorni, e oggi ha già chiamato", "22 23 24", giorniDi(ComandoChiamata.Periodo(quanti: 3), [mattina]))
+        controlla("per tre giorni, e stasera deve chiamare", "21 22 23", giorniDi(ComandoChiamata.Periodo(quanti: 3), [stasera, mattina]))
+        controlla("riprende da domani", "22 8 []", ComandoChiamata.ripresa(ferma, da: nil, adesso: adesso, calRoma).map { "\(calRoma.component(.day, from: $0.quando)) \(calRoma.component(.hour, from: $0.quando)) \($0.salta)" } ?? "niente")
+        controlla("riprende da mercoledì", "23 8 [\"2026-12-22\"]", ComandoChiamata.ripresa(ferma, da: alle(23, 0), adesso: adesso, calRoma).map { "\(calRoma.component(.day, from: $0.quando)) \(calRoma.component(.hour, from: $0.quando)) \($0.salta)" } ?? "niente")
+        controlla("riprende: non ne saltava", "niente", ComandoChiamata.ripresa(mattina, da: nil, adesso: adesso, calRoma).map { _ in "qualcosa" } ?? "niente")
+        controlla("SALTA da domani a venerdì", "Da domani a venerdì non la chiamo, Sir. Riprendo sabato alle 8:00.",
+                  ComandoChiamata.fraseSaltata([22, 23, 24, 25].map { alle($0, 0) }, dopo: Una(id: 4, quando: alle(26, 8), giorni: [0, 1, 2, 3, 4, 5, 6], salta: ["2026-12-22", "2026-12-23", "2026-12-24", "2026-12-25"]), adesso: adesso, fuso: roma))
+        controlla("SALTA domani, ne resta un'altra", "Domani alle 8:00 non la chiamo, Sir. Riprendo mercoledì alle 8:00.", ComandoChiamata.fraseSaltata([alle(22, 0)], dopo: Una(id: 4, quando: alle(23, 8), giorni: [0, 1, 2, 3, 4, 5, 6]), ora: alle(22, 8), restano: [noveDomani], adesso: adesso, fuso: roma))
+        controlla("SALTA domani, mercoledì una alle 7", "Domani non la chiamo, Sir. Riprendo mercoledì alle 7:00.", ComandoChiamata.fraseSaltata([alle(22, 0)], dopo: Una(id: 4, quando: alle(23, 8), giorni: [0, 1, 2, 3, 4, 5, 6]), restano: [Una(id: 3, quando: alle(23, 7))], adesso: adesso, fuso: roma))
+        controlla("niente in quei giorni", "Non ho chiamate in quei giorni, Sir.", ComandoChiamata.fraseNiente(ComandoChiamata.Quale(periodo: ComandoChiamata.Periodo(quanti: 3)), [lunedi], adesso: adesso, fuso: roma))
+        controlla("oltre che alle 8", "La chiamo domani alle 9:00, Sir, oltre che alle 8:00.", ComandoChiamata.oltreChe("La chiamo domani alle 9:00, Sir.", ComandoChiamata.vicine(noveDomani, [mattina, noveDomani, ventiDomani], calRoma), fuso: roma))
+        controlla("solo dal lunedì al venerdì", "La chiamo solo dal lunedì al venerdì alle 8:00, Sir.", ComandoChiamata.fraseFissa(ComandoChiamata.Fissa(giorni: [1, 2, 3, 4, 5], prima: alle(22, 8)), solo: true, adesso: adesso, fuso: roma))
+        // a tappeto, come sopra: la risposta giusta la decide l'elenco
+        let ogniTanto: [(String, String)] = [("ogni mattina alle 8", "La chiamo ogni mattina alle 8:00, Sir. Dal 22/12"), ("tutti i giorni alle 18", "La chiamo ogni sera alle 18:00, Sir. Dal 21/12"), ("alle 9 ogni venerdì", "La chiamo ogni venerdì alle 9:00, Sir. Dal 25/12"),
+                                             ("dal lunedì al venerdì alle 7 e mezza", "La chiamo dal lunedì al venerdì alle 7:30, Sir. Dal 22/12"), ("il 28 alle 9", "La chiamo lunedì 28 dicembre alle 9:00, Sir."), ("alle 9 del 3 gennaio", "La chiamo domenica 3 gennaio alle 9:00, Sir."),
+                                             ("il 31 a mezzanotte", "La chiamo giovedì 31 dicembre a mezzanotte, Sir."), ("adesso", "SUBITO"), ("appena puoi", "SUBITO")]
+        tappeto("adesso, ogni e date", inizi.filter { !$0.hasPrefix("non ora") }.flatMap { i in modi.flatMap { m in ogniTanto.map { ("\(i)\(m) \($0.0)", $0.1) } } })
+        tappeto("adesso, ogni e date per un altro", altri.flatMap { a in ["Matteo", "Bea", "mio padre"].flatMap { chi in ogniTanto.dropLast().map { (a.replacingOccurrences(of: "#", with: chi) + " " + $0.0, "cervello") } } })
+        let quali: [(String, String)] = [("", "l'unica"), (" delle 8", "8"), (" di domani", "il 22/12"), (" del 28", "il 28/12"), (" di ogni mattina", "fissa mattina"), (" di domani alle 8", "8 il 22/12")]
+        let dove: [(String, String)] = [("alle 9", "9:00"), ("alle 9 di sera", "21:00"), ("a venerdì", "il 25/12"), ("al 29 alle 10", "10:00 il 29/12"), ("di mezz'ora", "+30 minuti"), ("un'ora prima", "-60 minuti"), ("tra un'ora", "tra 60 minuti")]
+        tappeto("sposta", ["sposta la chiamata#", "Jarvis, puoi spostare la chiamata#", "per favore spostami la telefonata#", "alle 10 ho il treno, sposta la chiamata#"].flatMap { v in quali.flatMap { q in dove.flatMap { d in ["", " per favore", ", grazie", " che ho il treno"].map {
+            (v.replacingOccurrences(of: "#", with: q.0) + " \(d.0)\($0)", "SPOSTA \(q.1) → \(d.1)") } } } })
+
         controlla("la data di jarvis-app", "8:00", ComandoChiamata.data("2026-12-22T07:00:00+00:00").map { ComandoChiamata.oraDetta($0, fuso: roma) } ?? "nil")
 
         // 22 dic (debug): i comandi generali, le frasi che aprivano la sezione sbagliata e quelle vicine che devono restare uguali
