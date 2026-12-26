@@ -5326,7 +5326,9 @@ Il numero resta 16.0 (1): nessun gettone per le chiamate e nessuna misura della 
 - **Prove:** voce 474 (116 nuove; tre a tappeto con 5.418 frasi, dove la risposta giusta la decide l'elenco e non il codice). Sul codice di prima quelle nuove danno un centinaio di errori. In sessione anche 366.320 frasi costruite, tutte giuste, e 3 milioni di
   frasi a caso senza un blocco né un'ora assurda. `tutto.sh` verde; i 9 punti nuovi del giro letti uno per uno.
 - **Prima strada scartata:** l'elenco delle parole ammesse davanti a «chiamami». Rompeva «vado a dormire, chiamami alle 7», che oggi funziona.
-- **Non le sa fare, come prima** (vanno al cervello): «chiamami adesso», «ogni mattina alle 8», una data («il 28»), «sposta la chiamata». Da decidere con lui.
+- **Non le sa fare, come prima** (vanno al cervello): «chiamami adesso», «ogni mattina alle 8», una data («il 28»), «sposta la chiamata», «domattina presto» senza un'ora. Da decidere con lui.
 - **Mockup non toccato** (è fermo): qui cambia solo quello che JARVIS capisce.
 - **Da provare sul telefono, anche senza credito:** «Domani ho il treno alle 10, chiamami alle 8» → «La chiamo domani alle 8:00, Sir.»; «Domani non chiamarmi alle 8» → «Chiamata delle 8:00 annullata, Sir.»; «Vado a dormire, chiamami domattina» → «A che ora, Sir?»;
   «Scrivi a Matteo: chiamami alle 9» → prepara il messaggio e chiede il sì («scrivi a Matteo **di** chiamarmi» lo scrive il cervello: dal 30 dic).
+- **Controllo di GitHub:** un solo giro (ecf3c3c, 51909596250), **VERDE alle 07:52: 0 errori, 0 warning**, prove del dialogo, della voce (474) e del palco verdi (15 minuti e mezzo più 5 di coda, gratis). 0 $.
+  **Questa è la 16.0 (1) da caricare**, al posto di quella del 25 dic. Portata su `claude/build-23` in avanti veloce. Pronta per Pull e Archive.

@@ -32,11 +32,11 @@
 **La prima notte di una chat nuova è il momento più pericoloso.** Il 30 novembre una chat appena aperta ha pubblicato tre cervelli e una build in poche ore senza vederne funzionare uno
 sul telefono; lui: «la chat nuova mi ha creato solo problemi», e si è tornati indietro. All'inizio si osserva, si risponde e si fa solo quello che chiede.
 
-## 2. A che punto siamo (26 dicembre 2026, ore 4)
+## 2. A che punto siamo (26 dicembre 2026, ore 8)
 
 | Cosa | Adesso | Come si ricontrolla |
 |---|---|---|
-| App | **16.0 (1), MARK XVI**, codice nel commit `fa2ae5e`, controllo di GitHub verde (giro 51765086153, 0 errori, 0 warning) | `git log`, `tools/controlli/segui.py` |
+| App | **16.0 (1), MARK XVI**, codice nel commit `ecf3c3c` («chiamami» capito bene), controllo di GitHub verde (giro 51909596250, 0 errori, 0 warning) | `git log`, `tools/controlli/segui.py` |
 | Sul suo telefono | **non ancora arrivata**: nessuna misura della 16.0, nessun gettone per le chiamate. L'ultima vista è la 15.0 (34), 22 dic | query 7.6 |
 | Ramo di Xcode | `claude/build-23` (lui fa solo Integrate › Pull) | `git ls-remote` |
 | Cervello `jarvis` | versione 346, `index.ts` sha256 `53166a469ecc…`, uguale al repository; in linea dal 15 dic | sha del file; `source_sha256` `e35e6f3a…` |
@@ -265,7 +265,7 @@ Xcode qui non c'è. `tools/controlli/` fa girare il **codice vero** su Linux, gr
 | Comando | Cosa prova |
 |---|---|
 | `tutto.sh` | tutte le prove qui sotto, una riga l'una (un minuto) |
-| `.github/prove/` | dialogo, 358 frasi a voce, nomi delle sezioni (346 controlli), 151 prove del palco, 111 frasi del palco: le stesse che rifà GitHub |
+| `.github/prove/` | dialogo, 474 prove a voce (tre a tappeto, con 5.418 frasi di «chiamami»), nomi delle sezioni (346 controlli), 151 prove del palco, 111 frasi del palco: le stesse che rifà GitHub |
 | `gesti/prova.sh` | dita finte sul palco vero: 289 prove e 120.000 passi a caso |
 | `server/prova_server.py` | i tipi delle 17 funzioni; `noti.txt` sono gli avvisi già visti |
 | `supabase/prove/*` | le funzioni vere del server con dati finti |
@@ -314,7 +314,8 @@ Una prova che si ferma perché un pezzo dell'app ha cambiato forma si aggiorna i
 1. l'avvio: icone sui click, lettere che girano, ultima carta OBIETTIVI;
 2. pizzico avanti e indietro lungo la SCALA, tasto VISTA, ruota, ruota dentro un cerchio, rullo in alto; le due tab con PERCEPTION e BIOMETRICS aperti;
 3. a voce: «apri i cerchi», «apri Perception», «nascondi le icone», «chiudi il Workshop», «apri lo Studio e metti i raggi X»;
-4. Impostazioni › Chiamate › **Prova la chiamata**, poi «chiamami tra un minuto»: squillo da bloccato e in mano, voce in cornetta, congedo, musica che riparte, notifica al polso;
+4. Impostazioni › Chiamate › **Prova la chiamata**, poi «chiamami tra un minuto»: squillo da bloccato e in mano, voce in cornetta, congedo, musica che riparte, notifica al polso; poi «domani ho il treno alle 10,
+   chiamami alle 8» (La chiamo domani alle 8:00) e «domani non chiamarmi alle 8» (annullata);
 5. suoni e vibrazioni col microfono acceso; uno scatto dagli Occhi; l'orologio.
 Poi si leggono i fotogrammi (7.6): è la prima volta che la MARK XVI si misura a 120 Hz.
 
@@ -325,7 +326,8 @@ Poi si leggono i fotogrammi (7.6): è la prima volta che la MARK XVI si misura a
 2. segreto `MODELLO_RISERVA` = `claude-sonnet-5-6,claude-sonnet-5-5`; il giorno dopo `MODELLO` = `claude-opus-5-6`. Niente build né pubblicazioni. Confronto con `ms_prima_parola`; per tornare indietro si rimettono i valori di prima;
 3. il primo giro vero di un Obiettivo (circa 0,05 $).
 
-**C. Piccole, solo se le chiede:** il tasto IDEE del Workshop dice «Oggi non mi viene niente di buono, Sir» anche quando manca il credito (la frase sta nell'app); oltre 300 fatti nel nucleo va portato a lui l'elenco dei doppioni.
+**C. Piccole, solo se le chiede:** il tasto IDEE del Workshop dice «Oggi non mi viene niente di buono, Sir» anche quando manca il credito (la frase sta nell'app); oltre 300 fatti nel nucleo va portato a lui l'elenco dei doppioni;
+le chiamate non sanno «chiamami adesso», «ogni mattina», una data, «sposta la chiamata», «domattina presto» senza un'ora: vanno al cervello, che le chiamate non le programma (dal 30 dic guardare cosa risponde: non deve promettere).
 
 **D. Idee approvate o raccontate, senza data:** i potenziamenti del Workshop (più orari, app condivise, intelligenza nelle app, contatti dei siti…: elenco nel registro, 13 dic); JARVIS multipiattaforma (issue 25); iniziativa del maggiordomo (issue 44).
 Del 30 novembre, senza traccia nel registro: JARVIS da un QR su uno schermo qualsiasi (in vetrina), voce e schermo su TV e casse con AirPlay, agenti interni (uno per scadenze e posta, uno per memoria e archivio, uno per i briefing),

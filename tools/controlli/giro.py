@@ -2,7 +2,7 @@
 """IL GIRO DI DEBUG: dodici ricerche automatiche dei difetti già capitati almeno una volta in JARVIS, su tutto il codice (iPhone, orologio,
 isola, complicazione, voce, i tre file fuori dalle cartelle, le funzioni di Supabase). Gratis, un paio di secondi.
 Trovano punti DA LEGGERE, non errori certi: ognuno si guarda nel codice prima di dire che è un difetto.
-  python3 tools/controlli/giro.py              → solo i punti NUOVI rispetto a visti.txt (com'era la 16.0 (1), commit fa2ae5e)
+  python3 tools/controlli/giro.py              → solo i punti NUOVI rispetto a visti.txt (com'era la 16.0 (1), commit ecf3c3c)
   python3 tools/controlli/giro.py --tutto      → tutti
   python3 tools/controlli/giro.py occupato     → una ricerca sola, tutti i suoi punti
   python3 tools/controlli/giro.py --segna      → quelli di adesso diventano «visti» (dopo averli letti, a build consegnata)"""
