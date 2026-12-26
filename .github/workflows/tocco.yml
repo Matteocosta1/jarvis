@@ -64,7 +64,7 @@ jobs:
 
   # 26 dic, notte: il suo iPhone è su iOS 18. Su questi Mac (Xcode più vecchi) c'è ancora un iPhone virtuale con iOS 18?
   ricognizione18:
-    if: contains(github.event.head_commit.message, '[tocco-18]')
+    if: contains(github.event.head_commit.message, '[tocco-ricognizione18]')
     runs-on: ${{ matrix.mac }}
     timeout-minutes: 10
     strategy:
@@ -86,7 +86,7 @@ jobs:
           git push -q "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" "HEAD:refs/heads/tocco-esiti/${{ github.run_id }}-${{ matrix.mac }}"
 
   gruppi:
-    if: contains(github.event.head_commit.message, '[tocco]')
+    if: contains(github.event.head_commit.message, '[tocco]') || contains(github.event.head_commit.message, '[tocco-18]')
     runs-on: ubuntu-latest
     outputs:
       lista: ${{ steps.g.outputs.lista }}
@@ -107,6 +107,7 @@ jobs:
 
   dito:
     needs: gruppi
+    if: contains(github.event.head_commit.message, '[tocco]')
     runs-on: xcode-27
     timeout-minutes: 100
     strategy:
@@ -186,6 +187,96 @@ jobs:
           R=$(mktemp -d); cd "$R"; git init -q; git config user.name "Banco del tocco"; git config user.email "banco@users.noreply.github.com"
           cp -R "$GITHUB_WORKSPACE/esiti" .; git add -A; git commit -q -m "Esiti del giro ${{ github.run_id }} · ${{ matrix.g.nome }}"
           git push -q "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" "HEAD:refs/heads/tocco-esiti/${{ github.run_id }}-${{ matrix.g.nome }}"
+
+  # 26 dic, notte: lo stesso robot sul SUO iOS. Il Mac «macos-15» ha ancora l'iPhone 15 Pro virtuale con iOS 18.6 (e Xcode 26.3, che sa compilare l'app).
+  dito18:
+    needs: gruppi
+    if: contains(github.event.head_commit.message, '[tocco-18]')
+    runs-on: macos-15
+    env:
+      DEVELOPER_DIR: /Applications/Xcode_26.3.app/Contents/Developer
+    timeout-minutes: 100
+    strategy:
+      fail-fast: false
+      max-parallel: 3
+      matrix:
+        g: ${{ fromJSON(needs.gruppi.outputs.lista) }}
+    name: dito18 (${{ matrix.g.nome }})
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ matrix.g.ramo }}
+
+      - name: Accende un iPhone 15 Pro (intanto si compila)
+        run: |
+          mkdir -p esiti /tmp/tocco; xcodebuild -version | tee esiti/xcode.txt
+          # il formato del progetto è quello di Xcode 27: per questo Xcode si abbassa il numero (solo qui)
+          sed -i '' -e 's/objectVersion = 90;/objectVersion = 77;/' -e 's/preferredProjectObjectVersion = 90;/preferredProjectObjectVersion = 77;/' "Untitled Project.xcodeproj/project.pbxproj"
+          echo "${{ matrix.g.nome }} · ${{ matrix.g.ramo }} · $(git rev-parse --short HEAD)" > esiti/gruppo.txt
+          for RT in iOS-18-6 iOS-18-5; do
+            UDID=$(xcrun simctl create "Tocco" com.apple.CoreSimulator.SimDeviceType.iPhone-15-Pro "com.apple.CoreSimulator.SimRuntime.$RT") && break
+          done
+          [ -n "$UDID" ]
+          echo "UDID=$UDID" >> "$GITHUB_ENV"; echo "$RT $UDID" | tee esiti/simulatore.txt
+          defaults write com.apple.iphonesimulator ConnectHardwareKeyboard -bool false || true
+          (date; xcrun simctl boot "$UDID"; xcrun simctl bootstatus "$UDID" -b; date; touch /tmp/acceso) > /tmp/accende.log 2>&1 &
+          disown
+
+      - name: Compila il robot
+        run: |
+          set -o pipefail
+          ruby -e 'require "xcodeproj"' 2>/dev/null || sudo gem install xcodeproj --no-document
+          mkdir -p robot && ruby tools/tocco/progetto.rb robot
+          xcodebuild build-for-testing -project robot/Dito.xcodeproj -scheme Dito -destination "id=$UDID" -derivedDataPath ddRobot > esiti/robot-build.log 2>&1 || { grep -E "error:|warning:" esiti/robot-build.log | head -40; tail -30 esiti/robot-build.log; exit 1; }
+          grep -E "BUILD" esiti/robot-build.log
+
+      - name: Compila JARVIS (versione di prova)
+        run: |
+          set -o pipefail
+          xcodebuild -project "Untitled Project.xcodeproj" -scheme "Untitled Project" -configuration Debug -destination "id=$UDID" \
+            -derivedDataPath dd CODE_SIGNING_ALLOWED=NO -skipPackagePluginValidation -skipMacroValidation build > app-build.log 2>&1 || { grep -E "error: " app-build.log | sort -u | head -60 | tee esiti/errori.txt; tail -40 app-build.log > esiti/app-build-fine.txt; exit 1; }
+          grep -E "BUILD" app-build.log
+
+      - name: Installa
+        run: |
+          for i in $(seq 1 120); do [ -f /tmp/acceso ] && break; sleep 5; done; cat /tmp/accende.log | tail -5
+          APP=$(ls -d dd/Build/Products/Debug-iphonesimulator/*.app | grep -v -i watch | head -1)
+          ID=$(/usr/libexec/PlistBuddy -c "Print CFBundleIdentifier" "$APP/Info.plist"); echo "$ID"
+          xcrun simctl install "$UDID" "$APP"
+          xcrun simctl privacy "$UDID" grant all "$ID" || true
+          xcrun simctl privacy "$UDID" grant contacts "$ID" || true
+          xcrun simctl status_bar "$UDID" override --time "9:41" --batteryLevel 100 --cellularBars 4 || true
+
+      - name: Le prove col dito
+        run: |
+          echo "${{ matrix.g.prove }}" | tr ' ' '\n' | grep . > /tmp/tocco/prove.txt; cat /tmp/tocco/prove.txt
+          set -o pipefail
+          xcodebuild test-without-building -project robot/Dito.xcodeproj -scheme Dito -destination "id=$UDID" -derivedDataPath ddRobot > esiti/robot-giro.log 2>&1 || true
+          tail -5 esiti/robot-giro.log; tail -5 /tmp/tocco/robot.log; grep " I " /tmp/tocco/spia.log | tail -20
+
+      - name: Primo avvio, come su un telefono nuovo
+        if: always()
+        run: |
+          APP=$(ls -d dd/Build/Products/Debug-iphonesimulator/*.app | grep -v -i watch | head -1); ID=$(/usr/libexec/PlistBuddy -c "Print CFBundleIdentifier" "$APP/Info.plist")
+          xcrun simctl terminate "$UDID" "$ID" || true; xcrun simctl uninstall "$UDID" "$ID" || true; xcrun simctl install "$UDID" "$APP"
+          xcrun simctl privacy "$UDID" grant all "$ID" || true
+          xcrun simctl launch "$UDID" "$ID" || true
+          for t in 10 20 30; do sleep 9; xcrun simctl io "$UDID" screenshot --type=jpeg /tmp/tocco/foto-nuovo-$t.jpg > /dev/null 2>&1 || true; sips -Z 700 /tmp/tocco/foto-nuovo-$t.jpg > /dev/null 2>&1 || true; done
+
+      - name: Raccoglie gli esiti
+        if: always()
+        run: |
+          cp /tmp/tocco/robot.log /tmp/tocco/foto-*.jpg /tmp/tocco/censimento-*.json esiti/ 2>/dev/null || true
+          if [ -f /tmp/tocco/spia.log ]; then grep -E "^[0-9.]+ (E|I|R) " /tmp/tocco/spia.log > esiti/esiti.txt || true; gzip -c /tmp/tocco/spia.log > esiti/spia.log.gz; fi
+          for f in ~/Library/Logs/DiagnosticReports/*Untitled* ~/Library/Logs/DiagnosticReports/*JARVIS* ~/Library/Logs/DiagnosticReports/*arvis*; do [ -f "$f" ] && head -c 60000 "$f" > "esiti/crash-$(basename "$f").txt"; done || true
+          ls -la esiti
+
+      - name: Scrive gli esiti
+        if: always()
+        run: |
+          R=$(mktemp -d); cd "$R"; git init -q; git config user.name "Banco del tocco"; git config user.email "banco@users.noreply.github.com"
+          cp -R "$GITHUB_WORKSPACE/esiti" .; git add -A; git commit -q -m "Esiti del giro ${{ github.run_id }} · ${{ matrix.g.nome }}"
+          git push -q "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" "HEAD:refs/heads/tocco-esiti/${{ github.run_id }}-ios18-${{ matrix.g.nome }}"
 
   # 26 dic, sera: la tab alta non si vede sul simulatore. Tre versioni a confronto (a: la 16.0 pulita, b: la 15.0 (34), c: la 16.0 col banco), senza robot.
   alta:
