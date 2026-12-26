@@ -12,10 +12,13 @@ async function modoRighe(): Promise<ModoRiga[]> {
   _modo = { righe: r.map((x) => ({ situazione: String(x.situazione), testo: String(x.testo), peso: Number(x.peso) || 1 })), letto: _DateVera.now() };
   return _modo.righe;
 }
-/// Quello che vale sempre: sta in testa, insieme a chi è il signore, quindi si rilegge dalla cache.
+/// Sta in testa, insieme a chi è il signore, quindi si rilegge dalla cache: quello che vale sempre e, sotto, una riga per situazione. Perché tutte: su 90 frasi vere mai usate prima
+/// (26 dic) le parole delle situazioni ne riconoscevano 6 su 20, sulle frasi con cui erano nate 14 su 15. In testa ci sono comunque; quella riconosciuta torna anche accanto alla frase.
 async function modoSempre(): Promise<string> {
-  const r = (await modoRighe()).filter((x) => x.situazione === "sempre");
-  return r.length ? `\n[Come vuole che gli parli, correzioni sue che valgono sempre:\n${r.map((x) => `- ${x.testo}`).join("\n")}]` : "";
+  const tutte = await modoRighe(), r = tutte.filter((x) => x.situazione === "sempre"), viste = new Set<string>(["sempre"]);
+  const q = tutte.filter((x) => !viste.has(x.situazione) && viste.add(x.situazione));   // le righe arrivano in ordine di peso: la prima di ogni situazione è la più forte
+  const testa = r.length ? `\n[Come vuole che gli parli, correzioni sue che valgono sempre:\n${r.map((x) => `- ${x.testo}`).join("\n")}]` : "";
+  return testa + (q.length ? `\n[Altre correzioni sue, una per situazione: vale solo quella del momento, se c'è:\n${q.map((x) => `- ${x.testo}`).join("\n")}]` : "");
 }
 const MODO_L = "(?<!\\p{L})", MODO_R = "(?!\\p{L})";
 const modoRe = (s: string) => new RegExp(`${MODO_L}(?:${s})${MODO_R}`, "u");
@@ -23,15 +26,15 @@ const modoRe = (s: string) => new RegExp(`${MODO_L}(?:${s})${MODO_R}`, "u");
 const MODO_SITUAZIONI: { nome: string; e: (f: string, prima: string, coda: boolean) => boolean }[] = [
   { nome: "congedo", e: (f, _p, coda) => coda && /^(?:va bene |ok |allora |dai |grazie )*(?:ciao(?: ciao)?|a dopo|a domani|a presto|ci sentiamo(?: dopo| domani)?|buona ?notte|notte)(?: jarvis| j| fratello| bro)?$/u.test(f) },
   { nome: "carica", e: (f) => modoRe("(?:dammi|dare|dai|darmi|mi serve|voglio|un po di|intendo) (?:la |un po di |una )?carica|caricami|mi carichi").test(f) },
-  { nome: "correzione", e: (f) => modoRe("(?:hai|stai) sbagliat[oa]|stai sbagliando|non è così|non (?:è|e) vero|ti ho (?:già |appena )?detto (?:di no|che no|di non)|te l ho già detto|l hai già detto|me l hai già (?:detto|chiesto)|smettila|non (?:dirlo|ripeterlo|farlo) più|ma che dici|che (?:cazzo|cavolo) dici").test(f) },
-  { nome: "complimento", e: (f) => modoRe("(?:hai|ci hai) spaccato|brav(?:o|issimo|a)|sei (?:un )?(?:grande|genio|fortissimo|il migliore|un mito|mitico|una bomba|troppo forte)|(?:grande|mitico|fantastico) (?:jarvis|j|fratello)|ottimo lavoro|complimenti|funziona da dio|bellissima risposta").test(f) && !modoRe("sono (?:stato )?brav[oa]|un brav[oa]").test(f) },
-  { nome: "stanco", e: (f, p) => modoRe("(?:sono|sto|mi sento|ero) (?:\\p{L}+ )?(?:stanc\\p{L}+|a pezzi|distrutt[oa]|cott[oa]|esaust[oa]|giù|morto|fuso)|ho dormito (?:poco|male|niente|pochissimo)|non ho dormito|non riesco a dormire|ho sonno|che sonno").test(f) || modoRe("ho dormito (?:poco|male|niente|pochissimo)|non ho dormito|sono (?:\\p{L}+ )?stanc\\p{L}+").test(p) },
-  { nome: "racconta", e: (f) => modoRe("mi gira(?:no)? (?:il|le)|sono (?:incazzat|arrabbiat|deluso|triste|nervos)\\p{L}*|ho litigato|abbiamo litigato|ci siamo (?:lasciati|litigati)|mi (?:manca|mancano|dispiace|ha fatto male|sento solo)|ti (?:devo|voglio) raccontare|sai cosa mi è successo|sto male").test(f) },
+  { nome: "correzione", e: (f) => modoRe("(?:hai|stai) sbagliat[oa]|stai sbagliando|non è così|non (?:è|e) vero|ti ho (?:già |appena )?detto (?:di no|che no|di non)|te l ho già detto|l hai già detto|me l hai già (?:detto|chiesto)|smettila|non (?:dirlo|ripeterlo|farlo) più|ma che dici|che (?:cazzo|cavolo) dici|sbagli (?:sempre|spesso|i|le|il|la|gli|lo|di|a)|(?:spesso|sempre|di solito) (?:\\p{L}+ )?sbagli|non mi dire (?:di|che|più)|non mi dovevi|(?:mi|me lo|me la|me li) dovevi (?:\\p{L}+(?:are|ere|ire|armi|ermi))|non (?:ti )?ho detto (?:questo|così)").test(f) },
+  { nome: "complimento", e: (f) => modoRe("(?:hai|ci hai) spaccato|brav(?:o|issimo|a)|hai fatto bene|(?:il |tuo |tuoi )merit[oi]|sei (?:\\p{L}+mente |davvero |proprio |sempre |troppo )?(?:un |il |una )?(?:grande|genio|fortissimo|forte|migliore|mito|mitico|bomba|amico|fratello|furb\\p{L}+|intelligente)|(?:grande|mitico|fantastico) (?:jarvis|j|fratello)|ottimo lavoro|complimenti|funziona da dio|bellissima risposta").test(f) && !modoRe("sono (?:stato )?brav[oa]|un brav[oa]").test(f) },
+  { nome: "stanco", e: (f, p) => modoRe("(?:sono|sto|mi sento) (?:\\p{L}+ )?(?:stanc\\p{L}+|a pezzi|distrutt[oa]|cott[oa]|esaust[oa]|giù|morto|fuso)|ho dormito (?:poco|male|niente|pochissimo)|non ho dormito|non riesco a dormire|ho sonno|che sonno").test(f) || modoRe("ho dormito (?:poco|male|niente|pochissimo)|non ho dormito|sono (?:\\p{L}+ )?stanc\\p{L}+").test(p) },
+  { nome: "racconta", e: (f) => modoRe("mi gira(?:no)? (?:il|le)|sono (?:incazzat|arrabbiat|deluso|triste|nervos)\\p{L}*|ho litigato|abbiamo litigato|ci siamo (?:lasciati|litigati)|mi (?:manca|mancano|dispiace|ha fatto male|sento solo|ricorda (?:i|le|la|il|quando|mia|mio|tanto)|mette tristezza|preoccupa)|più tristezza|sono (?:\\p{L}+ ){0,2}preoccupat\\p{L}+|(?:la )?mi[ao] (?:mamma|madre|nonna|nonno|padre|babbo)|le cose con (?!calma|ordine|metodo|attenzione)\\p{L}+|ti (?:devo|voglio) raccontare|sai cosa mi è successo|sto male").test(f) },
   { nome: "scherzo", e: (f) => modoRe("barzelletta|battuta|fammi ridere|(?:ah ?){2,}|scherz\\p{L}+|sono (?:troppo )?(?:bellissimo|bello|figo|un figo|un genio|il più bello)").test(f) },
-  { nome: "opere", e: (f) => modoRe("(?:mio|miei|sto|questo) (?:pezzo|pezzi|treni|treno|muro|graffito|lettering)|ho (?:dipinto|fatto un pezzo|fatto un treno|fatto un muro)|il mio stile|la mia lettera|come (?:ti sembra|è venuto)").test(f) },
-  { nome: "lavoro", e: (f) => modoRe("fattur[ae]|bonific[oi]|pagament[oi]|preventiv[oi]|contratt[oi]|scadenz[ae]|client[ei]|incass[oi]|biglietti a|vado in pari|ritenuta").test(f) },
+  { nome: "opere", e: (f) => modoRe("(?:mio|miei|sto|questo) (?:pezzo|pezzi|treni|treno|muro|graffito|lettering)|(?:pezzo|pezzi|treni|treno|muro|graffito) (?:mio|miei)|ho (?:dipinto|fatto un pezzo|fatto un treno|fatto un muro)|il mio stile|la mia lettera|come (?:ti sembra|è venuto)").test(f) && !modoRe("(?:cerca|trova|mostra|apri|metti|rimetti)(?:mi|meli|mela)?").test(f) },
+  { nome: "lavoro", e: (f) => modoRe("fattur[ae]|bonific[oi]|pagament[oi]|preventiv[oi]|contratt[oi]|scadenz[ae]|client[ei]|incass[oi]|fondo cassa|biglietti a|vado in pari|ritenuta").test(f) },
   { nome: "parere", e: (f) => modoRe("secondo te|(?:cosa|che) ne (?:pensi|dici)|consigliami|consigliarmi|(?:qualche|un) consiglio (?:su|per|a)|mi conviene|cosa faresti|tu che faresti|ti piace|ti piacciono").test(f) },
-  { nome: "esempio", e: (f) => modoRe("(?:per|faccio|facciamo|ti faccio) (?:un )?esempio|metti che|mettiamo che|come (?:nel film|in iron man|quando tony)|la scena (?:in cui|dove|quando|di)").test(f) },
+  { nome: "esempio", e: (f) => modoRe("(?:faccio|facciamo|ti faccio|farti) (?:un )?esempio|metti che|mettiamo che|come (?:nel film|in iron man|quando tony)|la scena (?:in cui|dove|quando|di)").test(f) },
 ];
 /// Al massimo due situazioni: di più sarebbero di nuovo tante regole insieme, e tante regole insieme si seguono male (Jaroslawicz e altri 2025).
 function modoDi(frase: string, prima = "", inCorso = true): string[] {

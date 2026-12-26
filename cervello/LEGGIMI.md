@@ -161,6 +161,10 @@ La parte senza modello: 438 come prima, con 96 righe inutili invece di 265.
 dello stesso argomento. Come se le 45 frasi le dicesse oggi: quelle che valgono sempre arrivano davanti 6 volte su 100, quelle della situazione 4 su 38. Col modo 100 su 100 e 37 su 38: quattro
 righe in testa (cache) e al massimo due per la situazione di adesso. Il testo sta nella tabella, scritto a mano da correzioni già in memoria (`fatti` = da quali); dal Mac e in vetrina non esce.
 
+Corretto il 26 dicembre: su 90 frasi vere mai usate le parole delle situazioni ne riconoscevano 6 su 20 (14 su 15 sulle frasi con cui erano nate). Ora in testa ci sono tutte e 15 le correzioni (quattro che
+valgono sempre, undici «una per situazione»: 2.000 caratteri, in cache) e quella riconosciuta torna anche accanto alla frase. Le parole sono state allargate: 17 su 20 sulle stesse 90 frasi, che però adesso le
+ho viste; sulle 302 frasi vere scatta 49 volte invece di 39, senza falsi allarmi fra i nuovi (`dialogo/situazioni.py`).
+
 **8 · La ricerca volontaria** (`ricerca`, in `ricerca.ts`): lo strumento `conversazioni_cerca`, stesso nome e stessa forma. Quello di JARVIS guarda gli ultimi 30 giorni e prende le sei
 conversazioni più recenti con una parola qualsiasi della domanda; questo le sei che c'entrano di più. Risposta fra le sei: 186 volte su 243 contro 43 (conversazioni 84 su 85 contro 12; con le
 sole parole 162 contro 75); dieci volte la memoria 168 contro 44. Tempo 44 ms contro 26. **Solo questo pezzo dentro JARVIS, senza nessuna tabella nuova (niente appunti né indice): con una ricerca
@@ -198,14 +202,26 @@ Un consiglio che protegge la salute o la vita non entra mai fra quelli «da non 
 | caratteri della riga | 602 | 975 |
 
 Limiti: le famiglie le ho lette io; la soglia è stata scelta guardando lo stesso registro; avvisato non vuol dire evitato (in giornata JARVIS l'avviso ce l'aveva 39 volte e l'ha ridetto lo stesso).
-Da provare coi vettori dei consigli (352, dal 26 mattina): i gruppi per significato dovrebbero prendere anche «parlarne a mente fredda» detto in dieci modi. Le battute: JARVIS mette le ultime 12;
-i motivi ripresi si troveranno sulle risposte vere (`clone_frasi`, dal 30), il registro ne ha solo la parafrasi.
+**Per significato: provato coi vettori di 352 consigli, non serve** (26 dic). Soglia scelta sulla prima metà (28 ridetti), verificata sulla seconda (80): parole 50, significato col gruppo più vicino fra 48 e 62
+secondo la soglia (salta troppo per fidarsi), col centro del gruppo fra 49 e 52. Resta con le parole: nessun vettore da pagare. Le battute: JARVIS mette le ultime 12; i motivi ripresi si troveranno sulle
+risposte vere (`clone_frasi`, dal 30), il registro ne ha solo la parafrasi.
 
 **Google fermo** (`dialogo/google_fermo.py`, simula il 10 dicembre): senza nessun vettore della frase il clone ha ancora 415 risposte su 487 (467 con Google). JARVIS senza nessun vettore 56, ma in casa ha un motore di
 riserva (gte-small) che nel laboratorio non gira: il confronto non è alla pari e non va usato.
 
 **Frasi mai usate** (`dialogo/frasi_nuove.py`): 90 frasi grezze estratte a sorte fra 204 e congelate prima di guardare qualsiasi risultato (sha256 53bfc6e6…), per rifare la misura del rumore su frasi che non sono
-servite a scegliere le soglie. Servono 172 vettori: dal 26 mattina.
+servite a scegliere le soglie. **Fatto il 26 mattina** (`dialogo/novanta.py`, `dialogo/etichette90.py`): 582 righe diverse lette in ordine casuale, senza sapere quale versione le avesse messe.
+
+| 90 frasi mai usate, coi vettori veri | senza cancello (v28) | col cancello (v29) |
+|---|---|---|
+| righe che non c'entrano | 500 | 143 (−71 %, fra −63 e −78) |
+| righe che servono | 36 | 31 |
+| regole di dialogo pescate fra i fatti | 19 | 4 (le porta il modo) |
+| conversazioni passate allegate | 121 | 68 |
+| caratteri a frase | 1.705 | 719 |
+
+Tiene anche fuori dalle frasi con cui era nato (là era −60 %, 304 → 123). Sulle stesse frasi JARVIS mette vicino alla frase 2.162 righe di memoria, il clone 683 (`dialogo/novanta_jarvis.py`): è solo il conto, le
+righe che ha solo JARVIS non le ho etichettate.
 
 ### Organo 10 · L'amigdala (26 dic, 5:30–6:15, `organi.amigdala`)
 
@@ -215,12 +231,13 @@ Quando dice come sta, tornano le cose che hanno pesato. Cercare per somiglianza 
 - **Che cosa**: al massimo 3 righe, 520 caratteri, ultimi 5 giorni, voto = peso × 0,85^giorni (parte privata 3, umore cattivo col motivo 1,5), sotto 1 fuori. Per la carica il segno opposto: 14 giorni, 0,95^giorni,
   e niente che nomini una persona di cui sta parlando adesso. Mai quello che c'è già davanti. Nessun modello, nessun vettore.
 - **Sicurezze** (`dialogo/amigdala_sicura.py`, 30 su 30, resta nel laboratorio): sul Mac e in vetrina niente; la parte privata solo dove JARVIS la farebbe passare; se sta male davvero (panico, 112, farsi del male) l'organo tace.
-- **Misura**: scatta in 9 frasi vere su 302, tutte su come sta. Le prove delle risposte restano 467 su 487. Se le risposte sono migliori lo dice la prova generale, non questa.
+- **Misura**: scatta in 9 frasi vere su 302, tutte su come sta. Le prove delle risposte restano 467 su 487.
+- **Le risposte** (26 dic, prova con copie di Claude comprese nel piano, 8 frasi vere, senza e con l'amigdala, giudicate da me alla cieca): 7 pari, 1 meglio senza. Nessun difetto, nessun vantaggio dimostrato: resta spenta.
 
 ### Organo 11 · La scheda (26 dic, `organi.schede`)
 
-Misurato prima di costruirlo (`dialogo/schede.py`, 16 persone e cose, senza vettori): le persone sono già sempre in testa, e il banco ritrova per nome quasi tutto. Il buco sono i nomi di cui si sa di più: stanno in più
-del 6 % dei fatti e la ricerca per parole li scarta come comuni (effetto ventaglio). Con la scheda 145 fatti su 147 davanti invece di 120. Si compone lì per lì («che cosa sai di…», «chi è…», «parlami di…», «cos'è…»): nessun
+Misurato coi vettori veri (`dialogo/schede.py`, 16 persone e cose, «Che cosa sai di…?»): fatti davanti JARVIS 110 su 147, clone 118, clone con la scheda 145. Il buco sono i nomi di cui si sa di più: stanno in più
+del 6 % dei fatti e la ricerca per parole li scarta come comuni (effetto ventaglio). Si compone lì per lì («che cosa sai di…», «chi è…», «parlami di…», «cos'è…»): nessun
 riassunto salvato, niente che invecchi. Fuori da quelle forme la richiesta è identica (302 frasi vere su 302), e nelle 302 non c'è mai una domanda così: serve poco tutti i giorni, non costa niente.
 
 ### Oblio: misurato, non si fa (26 dic, `laboratorio/oblio/`)
