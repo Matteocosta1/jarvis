@@ -1,0 +1,6 @@
+    |                                         `- error: cannot find type 'View' in scope
+    |                               `- error: cannot find type 'ViewModifier' in scope
+    |                        `- error: cannot find type 'Content' in scope
+/Users/runner/work/jarvis/jarvis/BrowserPrivato.swift:756:31: error: cannot find type 'ViewModifier' in scope
+/Users/runner/work/jarvis/jarvis/BrowserPrivato.swift:757:24: error: cannot find type 'Content' in scope
+/Users/runner/work/jarvis/jarvis/BrowserPrivato.swift:757:41: error: cannot find type 'View' in scope
