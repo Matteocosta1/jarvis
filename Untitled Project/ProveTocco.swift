@@ -932,7 +932,9 @@ extension RegistaTocco {
         for (durata, fine) in [(0.12, 90.0), (0.2, 90.0), (0.35, 90.0), (0.6, 90.0), (0.9, 90.0), (0.35, 109.0), (0.5, 50.0)] {
             await su()
             let q = f.rettScheda
-            await dita([Self.strada(CGPoint(x: Double(q.midX) - 60, y: Double(q.minY) + 84), CGPoint(x: Double(q.midX) + fine, y: Double(q.minY) + 86), durata: durata)])
+            let mx: Double = Double(q.midX), my: Double = Double(q.minY)
+            let via: [Punto] = Self.strada(CGPoint(x: mx - 60, y: my + 84), CGPoint(x: mx + fine, y: my + 86), durata: durata)
+            await dita([via])
             await dormi(1.2)
             esito("lenta-swipe", ["durata": durata, "fine": fine, "via": !f.aperta, "davanti": davanti(), "presi": presi.joined(separator: ",")])
         }
@@ -945,17 +947,23 @@ extension RegistaTocco {
             presi = []
             let q = f.rettScheda, x = Double(q.midX) - 16, y = Double(q.midY)
             if caso == "fuori" {
-                await dita([Self.strada(CGPoint(x: x, y: y + 10), CGPoint(x: x, y: y - 30), durata: 1.1),
-                            Self.strada(CGPoint(x: x, y: Double(q.maxY) + 30), CGPoint(x: x, y: Double(q.maxY) + 130), durata: 1.1)])
+                let sotto: Double = Double(q.maxY)
+                let uno: [Punto] = Self.strada(CGPoint(x: x, y: y + 10), CGPoint(x: x, y: y - 30), durata: 1.1)
+                let due: [Punto] = Self.strada(CGPoint(x: x, y: sotto + 30), CGPoint(x: x, y: sotto + 130), durata: 1.1)
+                await dita([uno, due])
             } else {
-                await dita([Self.strada(CGPoint(x: x, y: y), CGPoint(x: x - 60, y: y - 6), durata: 1.1), Self.strada(CGPoint(x: x + 32, y: y), CGPoint(x: x + 92, y: y + 6), durata: 1.1)])
+                let uno: [Punto] = Self.strada(CGPoint(x: x, y: y), CGPoint(x: x - 60, y: y - 6), durata: 1.1)
+                let due: [Punto] = Self.strada(CGPoint(x: x + 32, y: y), CGPoint(x: x + 92, y: y + 6), durata: 1.1)
+                await dita([uno, due])
             }
             await dormi(0.9)
             let grande = Double(f.scala)
             await comanda(["foto": "lenta-zoom-" + caso])
             let r = f.rettScheda, bassa = Pagine.condivisa.su ? Pagine.condivisa.rett : .zero
             let cx = Double(r.midX), cy = Double(r.minY) + 60
-            await dita([Self.strada(CGPoint(x: cx - 90, y: cy), CGPoint(x: cx - 16, y: cy), durata: 1.1), Self.strada(CGPoint(x: cx + 90, y: cy), CGPoint(x: cx + 16, y: cy), durata: 1.1)])
+            let tre: [Punto] = Self.strada(CGPoint(x: cx - 90, y: cy), CGPoint(x: cx - 16, y: cy), durata: 1.1)
+            let quattro: [Punto] = Self.strada(CGPoint(x: cx + 90, y: cy), CGPoint(x: cx + 16, y: cy), durata: 1.1)
+            await dita([tre, quattro])
             await dormi(0.9)
             esito("lenta-zoom", ["caso": caso, "grande": grande, "tab": Self.quadro(r), "bassa": Self.quadro(bassa), "piccola": Double(f.scala), "aperta": f.aperta,
                                  "davanti": davanti(), "presi": presi.joined(separator: ",")])
@@ -997,7 +1005,9 @@ extension RegistaTocco {
             guard let l = listaIn(q) else { esito("lenta-scorre", ["errore": "nessuna lista"]); break }
             l.setContentOffset(.zero, animated: false)
             await dormi(0.2)
-            await dita([Self.strada(CGPoint(x: Double(q.minX) + x, y: Double(q.maxY) - 26), CGPoint(x: Double(q.minX) + x + 3, y: Double(q.maxY) - 146), durata: 0.9)])
+            let sx: Double = Double(q.minX) + x, sy: Double = Double(q.maxY)
+            let su1: [Punto] = Self.strada(CGPoint(x: sx, y: sy - 26), CGPoint(x: sx + 3, y: sy - 146), durata: 0.9)
+            await dita([su1])
             await dormi(0.4)
             esito("lenta-scorre", ["x": x, "punti": Double(l.contentOffset.y), "aperta": f.aperta, "davanti": davanti()])
         }
@@ -1005,15 +1015,18 @@ extension RegistaTocco {
         f.mostra("prova-1", titolo: "Prova", riga: corta, sezione: "Meteo", suono: false, resta: true)
         await su()
         let q = f.rettScheda
-        await dita([[(t: 0.0, x: Double(q.midX), y: Double(q.minY) + 84), (t: 0.9, x: Double(q.midX), y: Double(q.minY) + 84)]])
+        let px: Double = Double(q.midX), py: Double = Double(q.minY)
+        let ferma: [Punto] = [(t: 0.0, x: px, y: py + 84), (t: 0.9, x: px, y: py + 84)]
+        await dita([ferma])
         await dormi(0.8)
         esito("lenta-fissa", ["fisso": f.visti.first?.fisso ?? false, "davanti": davanti()])
         await su()
-        await tocco(CGPoint(x: Double(q.minX) + 120, y: Double(q.minY) + 58))
+        await tocco(CGPoint(x: px + 14, y: py + 58))
         await dormi(0.9)
         esito("lenta-testata", ["davanti": davanti(), "presi": presi.joined(separator: ","), "aperta": f.aperta])
         await su()
-        await dita([Self.strada(CGPoint(x: Double(q.midX) + 60, y: Double(q.minY) + 84), CGPoint(x: Double(q.midX) - 60, y: Double(q.minY) + 86), durata: 0.7)])
+        let sinistra: [Punto] = Self.strada(CGPoint(x: px + 60, y: py + 84), CGPoint(x: px - 60, y: py + 86), durata: 0.7)
+        await dita([sinistra])
         await dormi(1)
         esito("lenta-sinistra", ["argomenti": f.visti.count, "davanti": davanti(), "presi": presi.joined(separator: ",")])
         _ = f.togliTutti()
