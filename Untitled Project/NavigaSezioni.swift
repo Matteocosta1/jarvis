@@ -310,6 +310,13 @@ struct StratoSezioniVista<Vista: View>: View {
             // il fondo olografico (sfuma con l'opacità, senza entrare e uscire): nelle pagine prende tocchi e sfoglio anche fuori
             FondoVivo(tiro: tiro, tocca: naviga.modo == .sfoglio)
                 .ignoresSafeArea()
+            // 26 dic: mentre le pagine si muovono (la tirata, il ritorno, il passaggio dai bordi) non prendono il dito, e un tocco arrivava a JARVIS che sta
+            // dietro: sul suo campo apriva la tastiera sotto le pagine. Qui si ferma
+            Color.clear
+                .contentShape(Rectangle())
+                .ignoresSafeArea()
+                .allowsHitTesting(naviga.modo == .tira || naviga.modo == .bordo)
+                .accessibilityHidden(true)
             ForEach(pila.voci) { v in
                 pagina(v)
             }
