@@ -3,6 +3,23 @@ import SwiftUI
 import UIKit
 import QuartzCore
 
+// MARK: - Quanto si è spostato il dito
+
+/// 26 dic (il tocco provato sull'iPhone simulato, iOS 27): quando iOS riconosce lo swipe, `translation` riparte da zero. Di un colpo svelto, arrivato
+/// quasi tutto prima, restava zero: la tab non usciva, la sezione non andava nel reattore. Su iOS 18 invece conta dall'inizio. Qui si conta sempre da
+/// dove il dito si è appoggiato: uguale dappertutto.
+extension UIPanGestureRecognizer {
+    /// Dove si è appoggiato il dito. Si legge in `gestureRecognizerShouldBegin`: lì `translation` è ancora tutta.
+    func partito(in v: UIView?) -> CGPoint {
+        let p = location(in: v), t = translation(in: v)
+        return CGPoint(x: p.x - t.x, y: p.y - t.y)
+    }
+    func spostamento(da partenza: CGPoint, in v: UIView?) -> CGPoint {
+        let p = location(in: v)
+        return CGPoint(x: p.x - partenza.x, y: p.y - partenza.y)
+    }
+}
+
 // MARK: - Le fasce delle tab
 
 /// 15.0 (1) · MARK XV (il signore, 10 dic 11:30: sì alla correzione delle fasce). Le due fasce invisibili che richiamano le tab (la 3V
@@ -53,6 +70,8 @@ final class GestoFascia: NSObject, UIGestureRecognizerDelegate {
     private var trackpad: UIPanGestureRecognizer?
     /// Lo swipe di adesso ha già richiamato la sua tab (una volta sola per gesto; 15.0 (4): anche PAGINE).
     private var fatto = false
+    /// Dove si è appoggiato il dito di questo swipe (finestra).
+    private var partenza = CGPoint.zero
 
     init(verso: CGFloat) {
         self.verso = verso
@@ -95,7 +114,7 @@ final class GestoFascia: NSObject, UIGestureRecognizerDelegate {
     }
 
     @objc private func scorre(_ r: UIPanGestureRecognizer) {
-        let t = r.translation(in: finestra), v = r.velocity(in: finestra)
+        let t = r.spostamento(da: partenza, in: finestra), v = r.velocity(in: finestra)
         switch r.state {
         case .began, .changed:
             if PalcoIcone.attuale?.alLavoroColDito == true { fatto = true; return }     // MARK XVI: è arrivato il secondo dito, è un pizzico
@@ -173,6 +192,7 @@ final class GestoFascia: NSObject, UIGestureRecognizerDelegate {
         // MARK XVI: le dita stanno già facendo qualcosa sul palco (un pizzico, una ruota che gira, anche dentro un cerchio al bordo): è loro
         if PalcoIcone.attuale?.alLavoroColDito == true { return false }
         let t = p.translation(in: w)
+        partenza = p.partito(in: w)
         // 15.0 (5) (il signore, 12:10: «non l'aggancio mai al primo colpo»): il pollice fa l'arco, lo swipe parte un po' storto:
         // basta che vada più di lato che in su o giù per 0,7 (circa 55°; prima 45°)
         return t.x * verso > 0 && abs(t.x) > abs(t.y) * 0.7

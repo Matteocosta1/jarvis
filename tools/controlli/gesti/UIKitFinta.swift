@@ -35,7 +35,8 @@ extension UIGestureRecognizerDelegate { func gestureRecognizer(_ g: UIGestureRec
   var cancelsTouchesInView = true, delaysTouchesBegan = false, delaysTouchesEnded = true; weak var delegate: UIGestureRecognizerDelegate?; var view: UIView?
   var state = State.possible; var allowedTouchTypes: [NSNumber] = []
   var tocchi: [UITouch] = []; var numberOfTouches: Int { tocchi.count }
-  func location(in: UIView?) -> CGPoint { tocchi.isEmpty ? .zero : CGPoint(x: tocchi.map(\.p.x).reduce(0, +) / CGFloat(tocchi.count), y: tocchi.map(\.p.y).reduce(0, +) / CGFloat(tocchi.count)) }
+  var fine = CGPoint.zero                                                                       // l'ultimo punto, dopo che il dito si è alzato
+  func location(in: UIView?) -> CGPoint { tocchi.isEmpty ? fine : CGPoint(x: tocchi.map(\.p.x).reduce(0, +) / CGFloat(tocchi.count), y: tocchi.map(\.p.y).reduce(0, +) / CGFloat(tocchi.count)) }
   func location(ofTouch i: Int, in: UIView?) -> CGPoint { tocchi[i].p }
   func touchesBegan(_ t: Set<UITouch>, with e: UIEvent) {}; func touchesMoved(_ t: Set<UITouch>, with e: UIEvent) {}; func touchesEnded(_ t: Set<UITouch>, with e: UIEvent) {}; func touchesCancelled(_ t: Set<UITouch>, with e: UIEvent) {}; func reset() {}
   func manda() {} }
