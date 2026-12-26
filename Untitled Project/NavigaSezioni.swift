@@ -2377,14 +2377,14 @@ final class GestoLatiSezioni: NSObject, UIGestureRecognizerDelegate {
         let p = tocco.location(in: w), destro = p.x >= w.bounds.width - GestoLatiSezioni.largo
         guard destro || p.x <= GestoLatiSezioni.largo, puo(p, destro ? 1 : -1) else { return false }
         lato = destro ? 1 : -1
+        partenza = p
         return true
     }
 
     /// Solo dal bordo verso l'interno, più di lato che in su o in giù.
     func gestureRecognizerShouldBegin(_ g: UIGestureRecognizer) -> Bool {
         guard let p = g as? UIPanGestureRecognizer else { return false }
-        let t = p.translation(in: finestra)
-        partenza = p.partito(in: finestra)
+        let t = p.direzione(da: partenza, in: finestra)
         return t.x * CGFloat(lato) < 0 && abs(t.x) > abs(t.y)
     }
 
@@ -2480,8 +2480,9 @@ final class GestoBassoSezioni: NSObject, UIGestureRecognizerDelegate {
     func gestureRecognizer(_ g: UIGestureRecognizer, shouldReceive tocco: UITouch) -> Bool {
         guard let w = finestra, w.rootViewController?.presentedViewController == nil, puo() else { return false }
         let fondo = w.bounds.height - w.safeAreaInsets.bottom
-        let y = tocco.location(in: w).y
-        guard y <= fondo && y >= fondo - GestoBassoSezioni.alta else { return false }
+        let q = tocco.location(in: w)
+        guard q.y <= fondo && q.y >= fondo - GestoBassoSezioni.alta else { return false }
+        if g.numberOfTouches == 0 { partenza = q }
         sulTesto = GestoBassoSezioni.campoDiTesto(tocco.view)
         giuAlle = tocco.timestamp
         return true
@@ -2492,8 +2493,7 @@ final class GestoBassoSezioni: NSObject, UIGestureRecognizerDelegate {
         guard let p = g as? UIPanGestureRecognizer else { return false }
         // 15.0 (3): sul campo di testo, il dito tenuto fermo è di iOS (incolla, seleziona)
         if sulTesto, ProcessInfo.processInfo.systemUptime - giuAlle > GestoBassoSezioni.tenutaTesto { return false }
-        let t = p.translation(in: finestra)
-        partenza = p.partito(in: finestra)
+        let t = p.direzione(da: partenza, in: finestra)
         return t.y < 0 && -t.y > abs(t.x)
     }
 
