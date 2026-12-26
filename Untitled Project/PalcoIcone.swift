@@ -301,8 +301,9 @@ final class PalcoIcone: NSObject {
     private(set) var tabAlta: CGRect?
     private(set) var tabBassa: CGRect?
 
-    /// Le tab si guardano a ogni passo del tempo: una riga di conti, nessun avviso da mandare in giro.
-    private func guardaTab() {
+    /// Le tab si guardano a ogni passo del tempo: una riga di conti, nessun avviso da mandare in giro. 26 dic: e a ogni dito che si appoggia. A riposo
+    /// il tempo è fermo: una tab ingrandita, ridotta o con una riga in più valeva ancora com'era prima, e il dito finiva anche alle icone lì sotto.
+    fileprivate func guardaTab() {
         let filo = Filo.condiviso, pagine = Pagine.condivisa
         let a: CGRect? = schermataLibera && !filo.daParte && (!filo.visti.isEmpty || filo.vuota) && filo.rettScheda.height > 8 ? filo.rettScheda : nil
         let b: CGRect? = schermataLibera && pagine.su && pagine.avvio == nil && pagine.chiusura == nil && pagine.rett.height > 8 ? pagine.rett : nil
@@ -602,6 +603,7 @@ private final class DitaPalco: UIGestureRecognizer, UIGestureRecognizerDelegate 
         // un menu di iOS aperto (la fotocamera) sta fuori dalla schermata: toccare fuori lo chiude e basta
         if let mia = w.rootViewController?.view, let v = tocco.view, !v.isDescendant(of: mia) { return false }
         let p = tocco.location(in: nil)
+        palco.guardaTab()
         // sopra una tab aperta il dito è della tab
         if let r = palco.tabAlta, TabDaParte.condivise.alta < 0.5, r.contains(p) { return false }
         if PizzicoAlta.condiviso.aspetta(p) { return false }                              // il secondo dito del pizzico della tab alta
