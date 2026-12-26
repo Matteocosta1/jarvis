@@ -280,18 +280,20 @@ struct BarraSezione<Tasti: View>: View {
                         Image(systemName: "chevron.left").font(.system(size: 12, weight: .semibold))
                         Text(testo)
                     }
+                    .frame(minWidth: 44, minHeight: 44)                  // l'area da 44 dentro il tasto: fuori il dito prendeva solo la scritta
+                    .contentShape(Rectangle())
                 }
                 .font(.system(size: 13, weight: .semibold))
                 .tint(tinta)
-                .frame(minWidth: 44, minHeight: 44)
-                .contentShape(Rectangle())
                 .accessibilityLabel("Torna al \(testo)")
             } else if let chiudi {
-                Button(testo) { Suoni.tocco(); chiudi() }               // 15.0 (34): «Chiudi» suona come la X
-                    .font(.system(size: 13, weight: .semibold))       // 7 nov: «le scritte Chiudi ancora più piccole» (prima 17, poi 15)
-                    .tint(tinta)
-                    .frame(minWidth: 44, minHeight: 44)
-                    .contentShape(Rectangle())
+                Button { Suoni.tocco(); chiudi() } label: {             // 15.0 (34): «Chiudi» suona come la X
+                    Text(testo)
+                        .frame(minWidth: 44, minHeight: 44)              // l'area da 44 dentro il tasto: fuori il dito prendeva solo la scritta
+                        .contentShape(Rectangle())
+                }
+                .font(.system(size: 13, weight: .semibold))            // 7 nov: «le scritte Chiudi ancora più piccole» (prima 17, poi 15)
+                .tint(tinta)
             } else {
                 Text(testo).font(.system(size: 13, weight: .semibold)).foregroundStyle(tinta)
                     .frame(minWidth: 44, minHeight: 44)
