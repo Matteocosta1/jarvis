@@ -1,0 +1,1467 @@
+Command line invocation:
+    /Applications/Xcode_27.1.app/Contents/Developer/usr/bin/xcodebuild test-without-building -project robot/Dito.xcodeproj -scheme Dito -destination id=529FF007-7269-41B5-A2B1-7C7F2027800D -derivedDataPath ddRobot
+
+2026-12-26 10:16:19.700 xcodebuild[20392:56961] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+2026-12-26 10:16:32.799348+0000 Dito-Runner[21686:61484] [Default] Running tests...
+    t =      nans Interface orientation changed to Portrait
+Test Suite 'All tests' started at 2026-12-26 10:17:01.389.
+Test Suite 'Dito.xctest' started at 2026-12-26 10:17:01.394.
+Test Suite 'DitoRobot' started at 2026-12-26 10:17:01.394.
+Test Case '-[DitoRobot testRobot]' started.
+    t =     0.03s Start Test at 2026-12-26 10:17:01.426
+objc[21686]: Class UIAccessibilityLoaderWebShared is implemented in both /private/var/run/com.apple.security.cryptexd/mnt/com.apple.iPhoneOS.SimulatorRuntime-v24.2.8117.0.rQmaUI/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 27.2.simruntime/Contents/Resources/RuntimeRoot/System/Library/AccessibilityBundles/WebCore.axbundle/WebCore (0x1078c8310) and /private/var/run/com.apple.security.cryptexd/mnt/com.apple.iPhoneOS.SimulatorRuntime-v24.2.8117.0.rQmaUI/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 27.2.simruntime/Contents/Resources/RuntimeRoot/System/Library/AccessibilityBundles/WebKit.axbundle/WebKit (0x10787c398). This may cause spurious casting failures and mysterious crashes. One of the duplicates must be removed or renamed.
+    t =     1.36s Set Up
+    t =     2.28s Open it.discosizer.jarvis
+    t =     2.28s     Launch it.discosizer.jarvis
+    t =     2.94s         Setting up automation session
+    t =    15.26s Waiting 1.5s for Alert (First Match) to exist
+    t =    16.26s     Checking `Expect predicate `existsNoRetry == 1` for object Alert (First Match)`
+    t =    16.27s         Checking existence of `Alert (First Match)`
+    t =    16.40s Checking existence of `"Consenti" Button`
+    t =    16.45s Checking existence of `"Allow" Button`
+    t =    16.49s Find the Alert (First Match)
+    t =    16.51s Find the "Allow" Button
+    t =    16.55s Find the "Allow" Button
+    t =    17.64s Waiting 0.8s for Alert (First Match) to exist
+    t =    18.45s     Checking existence of `Alert (First Match)`
+    t =    18.54s Collecting debug information to assist test failure triage
+    t =    18.54s     Requesting snapshot of accessibility hierarchy for app with pid 1374
+    t =   277.66s Find the Application 'it.discosizer.jarvis'
+    t =   305.12s Find the Application 'it.discosizer.jarvis'
+    t =   449.18s Waiting 1.5s for Alert (First Match) to exist
+    t =   450.27s     Checking `Expect predicate `existsNoRetry == 1` for object Alert (First Match)`
+    t =   450.27s         Checking existence of `Alert (First Match)`
+    t =   450.36s Checking existence of `"Consenti" Button`
+    t =   450.64s Checking existence of `"Allow" Button`
+    t =   450.96s Checking existence of `"Consenti durante l’uso dell’app" Button`
+    t =   451.07s Checking existence of `"Allow While Using App" Button`
+    t =   451.16s Checking existence of `"Consenti accesso completo" Button`
+    t =   451.28s Checking existence of `"Allow Full Access" Button`
+    t =   451.42s Find the Alert (First Match)
+    t =   451.48s Find the "Allow Full Access" Button
+    t =   451.61s     Collecting debug information to assist test failure triage
+    t =   451.61s         Requesting snapshot of accessibility hierarchy for app with pid 1374
+    t =   451.99s     Requesting snapshot of accessibility hierarchy for app with pid 1374
+    t =   452.15s     Find: Descendants matching type Button
+    t =   452.15s     Find: Elements matching predicate '"Allow Full Access" IN identifiers'
+    t =   452.59s     Requesting snapshot of accessibility hierarchy for app with pid 1374
+    t =   452.74s     Find: Descendants matching type Button
+    t =   452.74s     Find: Elements matching predicate '"Allow Full Access" IN identifiers'
+    t =   452.75s     Requesting snapshot of accessibility hierarchy for app with pid 1374
+    t =   452.94s     Find: Descendants matching type Button
+    t =   452.95s     Requesting snapshot of accessibility hierarchy for app with pid 1374
+    t =   453.19s     Requesting snapshot of accessibility hierarchy for app with pid 1374
+    t =   453.34s     Find: Descendants matching type Alert
+    t =   453.36s     Requesting snapshot of accessibility hierarchy for app with pid 1374
+    t =   453.95s     Requesting snapshot of accessibility hierarchy for app with pid 1374
+/Users/runner/work/jarvis/jarvis/tools/tocco/DitoRobot.m:114: error: -[DitoRobot testRobot] : Failed to get matching snapshot: Find single matching element. Multiple matching elements found for <XCUIElementQuery: 0x11f4e4c80>.
+Sparse tree of matches:
+→App element pid: 1374
+  ↳Window
+    ↳Other
+      ↳Alert
+        ↳Other
+          ↳Other
+            ↳Other
+              ↳ScrollView
+                ↳Other
+                  ↳Other
+                    ↳Button, identifier: 'kTCCServiceCalendar-allow-button', label: 'Allow Full Access'
+                      ↳Button, identifier: 'kTCCServiceCalendar-allow-button', label: 'Allow Full Access'
+Possibly caused by runtime issues:
+Automation type mismatch: computed Alert from legacy attributes vs Sheet from modern attribute. Input attributes and values: {
+    "XC_kAXXCAttributeAutomationType" = 3;
+    "XC_kAXXCAttributeElementBaseType" = "_UIAlertControllerPhoneTVMacView";
+    "XC_kAXXCAttributeElementType" = "_UIAlertControllerPhoneTVMacView";
+    "XC_kAXXCAttributeTraits" = 72057602627862528;
+}
+See test report attachments for more detail.
+    t =   460.13s     Waiting 1.5s for Alert (First Match) to exist
+    t =   461.19s         Checking `Expect predicate `existsNoRetry == 1` for object Alert (First Match)`
+    t =   461.19s             Checking existence of `Alert (First Match)`
+    t =   461.24s     Checking existence of `"Consenti" Button`
+    t =   461.35s     Checking existence of `"Allow" Button`
+    t =   461.44s     Checking existence of `"Consenti durante l’uso dell’app" Button`
+    t =   461.53s     Checking existence of `"Allow While Using App" Button`
+    t =   461.62s     Checking existence of `"Consenti accesso completo" Button`
+    t =   461.72s     Checking existence of `"Allow Full Access" Button`
+    t =   461.84s     Find the Alert (First Match)
+    t =   461.88s     Find the "Allow Full Access" Button
+    t =   461.98s         Collecting debug information to assist test failure triage
+    t =   461.98s             Requesting snapshot of accessibility hierarchy for app with pid 1374
+    t =   462.24s         Requesting snapshot of accessibility hierarchy for app with pid 1374
+    t =   462.38s         Find: Descendants matching type Button
+    t =   462.39s         Find: Elements matching predicate '"Allow Full Access" IN identifiers'
+    t =   462.73s         Requesting snapshot of accessibility hierarchy for app with pid 1374
+    t =   462.97s         Find: Descendants matching type Button
+    t =   462.97s         Find: Elements matching predicate '"Allow Full Access" IN identifiers'
+    t =   462.98s         Requesting snapshot of accessibility hierarchy for app with pid 1374
+    t =   463.13s         Find: Descendants matching type Button
+    t =   463.14s         Requesting snapshot of accessibility hierarchy for app with pid 1374
+    t =   463.30s         Requesting snapshot of accessibility hierarchy for app with pid 1374
+    t =   463.44s         Find: Descendants matching type Alert
+    t =   463.46s         Requesting snapshot of accessibility hierarchy for app with pid 1374
+    t =   463.84s         Requesting snapshot of accessibility hierarchy for app with pid 1374
+/Users/runner/work/jarvis/jarvis/tools/tocco/DitoRobot.m:114: error: -[DitoRobot testRobot] : Failed to get matching snapshot: Find single matching element. Multiple matching elements found for <XCUIElementQuery: 0x11f4e4fa0>.
+Sparse tree of matches:
+→App element pid: 1374
+  ↳Window
+    ↳Other
+      ↳Alert
+        ↳Other
+          ↳Other
+            ↳Other
+              ↳ScrollView
+                ↳Other
+                  ↳Other
+                    ↳Button, identifier: 'kTCCServiceCalendar-allow-button', label: 'Allow Full Access'
+                      ↳Button, identifier: 'kTCCServiceCalendar-allow-button', label: 'Allow Full Access'
+Possibly caused by runtime issues:
+Automation type mismatch: computed Alert from legacy attributes vs Sheet from modern attribute. Input attributes and values: {
+    "XC_kAXXCAttributeAutomationType" = 3;
+    "XC_kAXXCAttributeElementBaseType" = "_UIAlertControllerPhoneTVMacView";
+    "XC_kAXXCAttributeElementType" = "_UIAlertControllerPhoneTVMacView";
+    "XC_kAXXCAttributeTraits" = 72057602627862528;
+}
+See test report attachments for more detail.
+    t =   466.35s         Waiting 1.5s for Alert (First Match) to exist
+    t =   467.40s             Checking `Expect predicate `existsNoRetry == 1` for object Alert (First Match)`
+    t =   467.40s                 Checking existence of `Alert (First Match)`
+    t =   467.47s         Checking existence of `"Consenti" Button`
+    t =   467.57s         Checking existence of `"Allow" Button`
+    t =   467.69s         Checking existence of `"Consenti durante l’uso dell’app" Button`
+    t =   467.78s         Checking existence of `"Allow While Using App" Button`
+    t =   467.88s         Checking existence of `"Consenti accesso completo" Button`
+    t =   467.97s         Checking existence of `"Allow Full Access" Button`
+    t =   468.06s         Find the Alert (First Match)
+    t =   468.10s         Find the "Allow Full Access" Button
+    t =   468.23s             Collecting debug information to assist test failure triage
+    t =   468.23s                 Requesting snapshot of accessibility hierarchy for app with pid 1374
+    t =   468.44s             Requesting snapshot of accessibility hierarchy for app with pid 1374
+    t =   468.60s             Find: Descendants matching type Button
+    t =   468.60s             Find: Elements matching predicate '"Allow Full Access" IN identifiers'
+    t =   468.79s             Requesting snapshot of accessibility hierarchy for app with pid 1374
+    t =   468.96s             Find: Descendants matching type Button
+    t =   468.96s             Find: Elements matching predicate '"Allow Full Access" IN identifiers'
+    t =   468.97s             Requesting snapshot of accessibility hierarchy for app with pid 1374
+    t =   469.10s             Find: Descendants matching type Button
+    t =   469.10s             Requesting snapshot of accessibility hierarchy for app with pid 1374
+    t =   469.23s             Requesting snapshot of accessibility hierarchy for app with pid 1374
+    t =   469.35s             Find: Descendants matching type Alert
+    t =   469.36s             Requesting snapshot of accessibility hierarchy for app with pid 1374
+    t =   469.55s             Requesting snapshot of accessibility hierarchy for app with pid 1374
+/Users/runner/work/jarvis/jarvis/tools/tocco/DitoRobot.m:114: error: -[DitoRobot testRobot] : Failed to get matching snapshot: Find single matching element. Multiple matching elements found for <XCUIElementQuery: 0x11f4e5310>.
+Sparse tree of matches:
+→App element pid: 1374
+  ↳Window
+    ↳Other
+      ↳Alert
+        ↳Other
+          ↳Other
+            ↳Other
+              ↳ScrollView
+                ↳Other
+                  ↳Other
+                    ↳Button, identifier: 'kTCCServiceCalendar-allow-button', label: 'Allow Full Access'
+                      ↳Button, identifier: 'kTCCServiceCalendar-allow-button', label: 'Allow Full Access'
+Possibly caused by runtime issues:
+Automation type mismatch: computed Alert from legacy attributes vs Sheet from modern attribute. Input attributes and values: {
+    "XC_kAXXCAttributeAutomationType" = 3;
+    "XC_kAXXCAttributeElementBaseType" = "_UIAlertControllerPhoneTVMacView";
+    "XC_kAXXCAttributeElementType" = "_UIAlertControllerPhoneTVMacView";
+    "XC_kAXXCAttributeTraits" = 72057602627862528;
+}
+See test report attachments for more detail.
+    t =   472.53s             Waiting 1.5s for Alert (First Match) to exist
+    t =   473.55s                 Checking `Expect predicate `existsNoRetry == 1` for object Alert (First Match)`
+    t =   473.55s                     Checking existence of `Alert (First Match)`
+    t =   473.62s             Checking existence of `"Consenti" Button`
+    t =   473.71s             Checking existence of `"Allow" Button`
+    t =   473.83s             Checking existence of `"Consenti durante l’uso dell’app" Button`
+    t =   473.93s             Checking existence of `"Allow While Using App" Button`
+    t =   474.02s             Checking existence of `"Consenti accesso completo" Button`
+    t =   474.11s             Checking existence of `"Allow Full Access" Button`
+    t =   474.22s             Find the Alert (First Match)
+    t =   474.28s             Find the "Allow Full Access" Button
+    t =   474.38s                 Collecting debug information to assist test failure triage
+    t =   474.38s                     Requesting snapshot of accessibility hierarchy for app with pid 1374
+    t =   474.54s                 Requesting snapshot of accessibility hierarchy for app with pid 1374
+    t =   474.68s                 Find: Descendants matching type Button
+    t =   474.69s                 Find: Elements matching predicate '"Allow Full Access" IN identifiers'
+    t =   474.84s                 Requesting snapshot of accessibility hierarchy for app with pid 1374
+    t =   475.01s                 Find: Descendants matching type Button
+    t =   475.01s                 Find: Elements matching predicate '"Allow Full Access" IN identifiers'
+    t =   475.01s                 Requesting snapshot of accessibility hierarchy for app with pid 1374
+    t =   475.16s                 Find: Descendants matching type Button
+    t =   475.16s                 Requesting snapshot of accessibility hierarchy for app with pid 1374
+    t =   475.30s                 Requesting snapshot of accessibility hierarchy for app with pid 1374
+    t =   475.44s                 Find: Descendants matching type Alert
+    t =   475.45s                 Requesting snapshot of accessibility hierarchy for app with pid 1374
+    t =   475.71s                 Requesting snapshot of accessibility hierarchy for app with pid 1374
+/Users/runner/work/jarvis/jarvis/tools/tocco/DitoRobot.m:114: error: -[DitoRobot testRobot] : Failed to get matching snapshot: Find single matching element. Multiple matching elements found for <XCUIElementQuery: 0x11f4e52c0>.
+Sparse tree of matches:
+→App element pid: 1374
+  ↳Window
+    ↳Other
+      ↳Alert
+        ↳Other
+          ↳Other
+            ↳Other
+              ↳ScrollView
+                ↳Other
+                  ↳Other
+                    ↳Button, identifier: 'kTCCServiceCalendar-allow-button', label: 'Allow Full Access'
+                      ↳Button, identifier: 'kTCCServiceCalendar-allow-button', label: 'Allow Full Access'
+Possibly caused by runtime issues:
+Automation type mismatch: computed Alert from legacy attributes vs Sheet from modern attribute. Input attributes and values: {
+    "XC_kAXXCAttributeAutomationType" = 3;
+    "XC_kAXXCAttributeElementBaseType" = "_UIAlertControllerPhoneTVMacView";
+    "XC_kAXXCAttributeElementType" = "_UIAlertControllerPhoneTVMacView";
+    "XC_kAXXCAttributeTraits" = 72057602627862528;
+}
+See test report attachments for more detail.
+    t =   478.05s                 Waiting 1.5s for Alert (First Match) to exist
+    t =   479.12s                     Checking `Expect predicate `existsNoRetry == 1` for object Alert (First Match)`
+    t =   479.13s                         Checking existence of `Alert (First Match)`
+    t =   479.18s                 Checking existence of `"Consenti" Button`
+    t =   479.28s                 Checking existence of `"Allow" Button`
+    t =   479.38s                 Checking existence of `"Consenti durante l’uso dell’app" Button`
+    t =   479.47s                 Checking existence of `"Allow While Using App" Button`
+    t =   479.57s                 Checking existence of `"Consenti accesso completo" Button`
+    t =   479.66s                 Checking existence of `"Allow Full Access" Button`
+    t =   479.77s                 Find the Alert (First Match)
+    t =   479.81s                 Find the "Allow Full Access" Button
+    t =   479.93s                     Collecting debug information to assist test failure triage
+    t =   479.93s                         Requesting snapshot of accessibility hierarchy for app with pid 1374
+    t =   480.22s                     Requesting snapshot of accessibility hierarchy for app with pid 1374
+    t =   480.34s                     Find: Descendants matching type Button
+    t =   480.34s                     Find: Elements matching predicate '"Allow Full Access" IN identifiers'
+    t =   480.52s                     Requesting snapshot of accessibility hierarchy for app with pid 1374
+    t =   480.67s                     Find: Descendants matching type Button
+    t =   480.67s                     Find: Elements matching predicate '"Allow Full Access" IN identifiers'
+    t =   480.69s                     Requesting snapshot of accessibility hierarchy for app with pid 1374
+    t =   480.82s                     Find: Descendants matching type Button
+    t =   480.83s                     Requesting snapshot of accessibility hierarchy for app with pid 1374
+    t =   481.01s                     Requesting snapshot of accessibility hierarchy for app with pid 1374
+    t =   481.16s                     Find: Descendants matching type Alert
+    t =   481.17s                     Requesting snapshot of accessibility hierarchy for app with pid 1374
+    t =   481.41s                     Requesting snapshot of accessibility hierarchy for app with pid 1374
+/Users/runner/work/jarvis/jarvis/tools/tocco/DitoRobot.m:114: error: -[DitoRobot testRobot] : Failed to get matching snapshot: Find single matching element. Multiple matching elements found for <XCUIElementQuery: 0x11f4e5450>.
+Sparse tree of matches:
+→App element pid: 1374
+  ↳Window
+    ↳Other
+      ↳Alert
+        ↳Other
+          ↳Other
+            ↳Other
+              ↳ScrollView
+                ↳Other
+                  ↳Other
+                    ↳Button, identifier: 'kTCCServiceCalendar-allow-button', label: 'Allow Full Access'
+                      ↳Button, identifier: 'kTCCServiceCalendar-allow-button', label: 'Allow Full Access'
+Possibly caused by runtime issues:
+Automation type mismatch: computed Alert from legacy attributes vs Sheet from modern attribute. Input attributes and values: {
+    "XC_kAXXCAttributeAutomationType" = 3;
+    "XC_kAXXCAttributeElementBaseType" = "_UIAlertControllerPhoneTVMacView";
+    "XC_kAXXCAttributeElementType" = "_UIAlertControllerPhoneTVMacView";
+    "XC_kAXXCAttributeTraits" = 72057602627862528;
+}
+See test report attachments for more detail.
+    t =   483.60s                     Waiting 1.5s for Alert (First Match) to exist
+    t =   484.64s                         Checking `Expect predicate `existsNoRetry == 1` for object Alert (First Match)`
+    t =   484.64s                             Checking existence of `Alert (First Match)`
+    t =   484.70s                     Checking existence of `"Consenti" Button`
+    t =   484.81s                     Checking existence of `"Allow" Button`
+    t =   484.89s                     Checking existence of `"Consenti durante l’uso dell’app" Button`
+    t =   484.98s                     Checking existence of `"Allow While Using App" Button`
+    t =   485.06s                     Checking existence of `"Consenti accesso completo" Button`
+    t =   485.15s                     Checking existence of `"Allow Full Access" Button`
+    t =   485.26s                     Find the Alert (First Match)
+    t =   485.31s                     Find the "Allow Full Access" Button
+    t =   485.41s                         Collecting debug information to assist test failure triage
+    t =   485.41s                             Requesting snapshot of accessibility hierarchy for app with pid 1374
+    t =   485.58s                         Requesting snapshot of accessibility hierarchy for app with pid 1374
+    t =   485.72s                         Find: Descendants matching type Button
+    t =   485.72s                         Find: Elements matching predicate '"Allow Full Access" IN identifiers'
+    t =   485.83s                         Requesting snapshot of accessibility hierarchy for app with pid 1374
+    t =   485.95s                         Find: Descendants matching type Button
+    t =   485.95s                         Find: Elements matching predicate '"Allow Full Access" IN identifiers'
+    t =   485.96s                         Requesting snapshot of accessibility hierarchy for app with pid 1374
+    t =   486.10s                         Find: Descendants matching type Button
+    t =   486.11s                         Requesting snapshot of accessibility hierarchy for app with pid 1374
+    t =   486.23s                         Requesting snapshot of accessibility hierarchy for app with pid 1374
+    t =   486.37s                         Find: Descendants matching type Alert
+    t =   486.38s                         Requesting snapshot of accessibility hierarchy for app with pid 1374
+    t =   486.61s                         Requesting snapshot of accessibility hierarchy for app with pid 1374
+/Users/runner/work/jarvis/jarvis/tools/tocco/DitoRobot.m:114: error: -[DitoRobot testRobot] : Failed to get matching snapshot: Find single matching element. Multiple matching elements found for <XCUIElementQuery: 0x11f4e5590>.
+Sparse tree of matches:
+→App element pid: 1374
+  ↳Window
+    ↳Other
+      ↳Alert
+        ↳Other
+          ↳Other
+            ↳Other
+              ↳ScrollView
+                ↳Other
+                  ↳Other
+                    ↳Button, identifier: 'kTCCServiceCalendar-allow-button', label: 'Allow Full Access'
+                      ↳Button, identifier: 'kTCCServiceCalendar-allow-button', label: 'Allow Full Access'
+Possibly caused by runtime issues:
+Automation type mismatch: computed Alert from legacy attributes vs Sheet from modern attribute. Input attributes and values: {
+    "XC_kAXXCAttributeAutomationType" = 3;
+    "XC_kAXXCAttributeElementBaseType" = "_UIAlertControllerPhoneTVMacView";
+    "XC_kAXXCAttributeElementType" = "_UIAlertControllerPhoneTVMacView";
+    "XC_kAXXCAttributeTraits" = 72057602627862528;
+}
+See test report attachments for more detail.
+    t =   488.47s                         Waiting 1.5s for Alert (First Match) to exist
+    t =   489.51s                             Checking `Expect predicate `existsNoRetry == 1` for object Alert (First Match)`
+    t =   489.51s                                 Checking existence of `Alert (First Match)`
+    t =   489.57s                         Checking existence of `"Consenti" Button`
+    t =   489.66s                         Checking existence of `"Allow" Button`
+    t =   489.74s                         Checking existence of `"Consenti durante l’uso dell’app" Button`
+    t =   489.83s                         Checking existence of `"Allow While Using App" Button`
+    t =   489.90s                         Checking existence of `"Consenti accesso completo" Button`
+    t =   489.98s                         Checking existence of `"Allow Full Access" Button`
+    t =   490.05s                         Find the Alert (First Match)
+    t =   490.12s                         Find the "Allow Full Access" Button
+    t =   490.23s                             Collecting debug information to assist test failure triage
+    t =   490.23s                                 Requesting snapshot of accessibility hierarchy for app with pid 1374
+    t =   490.39s                             Requesting snapshot of accessibility hierarchy for app with pid 1374
+    t =   490.52s                             Find: Descendants matching type Button
+    t =   490.52s                             Find: Elements matching predicate '"Allow Full Access" IN identifiers'
+    t =   490.81s                             Requesting snapshot of accessibility hierarchy for app with pid 1374
+    t =   491.01s                             Find: Descendants matching type Button
+    t =   491.01s                             Find: Elements matching predicate '"Allow Full Access" IN identifiers'
+    t =   491.02s                             Requesting snapshot of accessibility hierarchy for app with pid 1374
+    t =   491.15s                             Find: Descendants matching type Button
+    t =   491.16s                             Requesting snapshot of accessibility hierarchy for app with pid 1374
+    t =   491.30s                             Requesting snapshot of accessibility hierarchy for app with pid 1374
+    t =   491.44s                             Find: Descendants matching type Alert
+    t =   491.45s                             Requesting snapshot of accessibility hierarchy for app with pid 1374
+    t =   491.75s                             Requesting snapshot of accessibility hierarchy for app with pid 1374
+/Users/runner/work/jarvis/jarvis/tools/tocco/DitoRobot.m:114: error: -[DitoRobot testRobot] : Failed to get matching snapshot: Find single matching element. Multiple matching elements found for <XCUIElementQuery: 0x11f4e5810>.
+Sparse tree of matches:
+→App element pid: 1374
+  ↳Window
+    ↳Other
+      ↳Alert
+        ↳Other
+          ↳Other
+            ↳Other
+              ↳ScrollView
+                ↳Other
+                  ↳Other
+                    ↳Button, identifier: 'kTCCServiceCalendar-allow-button', label: 'Allow Full Access'
+                      ↳Button, identifier: 'kTCCServiceCalendar-allow-button', label: 'Allow Full Access'
+Possibly caused by runtime issues:
+Automation type mismatch: computed Alert from legacy attributes vs Sheet from modern attribute. Input attributes and values: {
+    "XC_kAXXCAttributeAutomationType" = 3;
+    "XC_kAXXCAttributeElementBaseType" = "_UIAlertControllerPhoneTVMacView";
+    "XC_kAXXCAttributeElementType" = "_UIAlertControllerPhoneTVMacView";
+    "XC_kAXXCAttributeTraits" = 72057602627862528;
+}
+See test report attachments for more detail.
+    t =   493.96s                             Waiting 1.5s for Alert (First Match) to exist
+    t =   495.02s                                 Checking `Expect predicate `existsNoRetry == 1` for object Alert (First Match)`
+    t =   495.02s                                     Checking existence of `Alert (First Match)`
+    t =   495.07s                             Checking existence of `"Consenti" Button`
+    t =   495.17s                             Checking existence of `"Allow" Button`
+    t =   495.27s                             Checking existence of `"Consenti durante l’uso dell’app" Button`
+    t =   495.38s                             Checking existence of `"Allow While Using App" Button`
+    t =   495.49s                             Checking existence of `"Consenti accesso completo" Button`
+    t =   495.60s                             Checking existence of `"Allow Full Access" Button`
+    t =   495.71s                             Find the Alert (First Match)
+    t =   495.77s                             Find the "Allow Full Access" Button
+    t =   495.91s                                 Collecting debug information to assist test failure triage
+    t =   495.91s                                     Requesting snapshot of accessibility hierarchy for app with pid 1374
+    t =   496.13s                                 Requesting snapshot of accessibility hierarchy for app with pid 1374
+    t =   496.30s                                 Find: Descendants matching type Button
+    t =   496.31s                                 Find: Elements matching predicate '"Allow Full Access" IN identifiers'
+    t =   496.64s                                 Requesting snapshot of accessibility hierarchy for app with pid 1374
+    t =   496.75s                                 Find: Descendants matching type Button
+    t =   496.76s                                 Find: Elements matching predicate '"Allow Full Access" IN identifiers'
+    t =   496.76s                                 Requesting snapshot of accessibility hierarchy for app with pid 1374
+    t =   496.90s                                 Find: Descendants matching type Button
+    t =   496.91s                                 Requesting snapshot of accessibility hierarchy for app with pid 1374
+    t =   497.06s                                 Requesting snapshot of accessibility hierarchy for app with pid 1374
+    t =   497.22s                                 Find: Descendants matching type Alert
+    t =   497.23s                                 Requesting snapshot of accessibility hierarchy for app with pid 1374
+    t =   497.50s                                 Requesting snapshot of accessibility hierarchy for app with pid 1374
+/Users/runner/work/jarvis/jarvis/tools/tocco/DitoRobot.m:114: error: -[DitoRobot testRobot] : Failed to get matching snapshot: Find single matching element. Multiple matching elements found for <XCUIElementQuery: 0x11f4e58b0>.
+Sparse tree of matches:
+→App element pid: 1374
+  ↳Window
+    ↳Other
+      ↳Alert
+        ↳Other
+          ↳Other
+            ↳Other
+              ↳ScrollView
+                ↳Other
+                  ↳Other
+                    ↳Button, identifier: 'kTCCServiceCalendar-allow-button', label: 'Allow Full Access'
+                      ↳Button, identifier: 'kTCCServiceCalendar-allow-button', label: 'Allow Full Access'
+Possibly caused by runtime issues:
+Automation type mismatch: computed Alert from legacy attributes vs Sheet from modern attribute. Input attributes and values: {
+    "XC_kAXXCAttributeAutomationType" = 3;
+    "XC_kAXXCAttributeElementBaseType" = "_UIAlertControllerPhoneTVMacView";
+    "XC_kAXXCAttributeElementType" = "_UIAlertControllerPhoneTVMacView";
+    "XC_kAXXCAttributeTraits" = 72057602627862528;
+}
+See test report attachments for more detail.
+    t =   499.80s                                 Waiting 1.5s for Alert (First Match) to exist
+    t =   500.85s                                     Checking `Expect predicate `existsNoRetry == 1` for object Alert (First Match)`
+    t =   500.85s                                         Checking existence of `Alert (First Match)`
+    t =   500.92s                                 Checking existence of `"Consenti" Button`
+    t =   501.04s                                 Checking existence of `"Allow" Button`
+    t =   501.14s                                 Checking existence of `"Consenti durante l’uso dell’app" Button`
+    t =   501.21s                                 Checking existence of `"Allow While Using App" Button`
+    t =   501.32s                                 Checking existence of `"Consenti accesso completo" Button`
+    t =   501.40s                                 Checking existence of `"Allow Full Access" Button`
+    t =   501.53s                                 Find the Alert (First Match)
+    t =   501.58s                                 Find the "Allow Full Access" Button
+    t =   501.67s                                     Collecting debug information to assist test failure triage
+    t =   501.67s                                         Requesting snapshot of accessibility hierarchy for app with pid 1374
+    t =   501.83s                                     Requesting snapshot of accessibility hierarchy for app with pid 1374
+    t =   501.94s                                     Find: Descendants matching type Button
+    t =   501.94s                                     Find: Elements matching predicate '"Allow Full Access" IN identifiers'
+    t =   502.10s                                     Requesting snapshot of accessibility hierarchy for app with pid 1374
+    t =   502.26s                                     Find: Descendants matching type Button
+    t =   502.26s                                     Find: Elements matching predicate '"Allow Full Access" IN identifiers'
+    t =   502.28s                                     Requesting snapshot of accessibility hierarchy for app with pid 1374
+    t =   502.44s                                     Find: Descendants matching type Button
+    t =   502.45s                                     Requesting snapshot of accessibility hierarchy for app with pid 1374
+    t =   502.58s                                     Requesting snapshot of accessibility hierarchy for app with pid 1374
+    t =   502.79s                                     Find: Descendants matching type Alert
+    t =   502.80s                                     Requesting snapshot of accessibility hierarchy for app with pid 1374
+    t =   503.21s                                     Requesting snapshot of accessibility hierarchy for app with pid 1374
+/Users/runner/work/jarvis/jarvis/tools/tocco/DitoRobot.m:114: error: -[DitoRobot testRobot] : Failed to get matching snapshot: Find single matching element. Multiple matching elements found for <XCUIElementQuery: 0x11f4e5ae0>.
+Sparse tree of matches:
+→App element pid: 1374
+  ↳Window
+    ↳Other
+      ↳Alert
+        ↳Other
+          ↳Other
+            ↳Other
+              ↳ScrollView
+                ↳Other
+                  ↳Other
+                    ↳Button, identifier: 'kTCCServiceCalendar-allow-button', label: 'Allow Full Access'
+                      ↳Button, identifier: 'kTCCServiceCalendar-allow-button', label: 'Allow Full Access'
+Possibly caused by runtime issues:
+Automation type mismatch: computed Alert from legacy attributes vs Sheet from modern attribute. Input attributes and values: {
+    "XC_kAXXCAttributeAutomationType" = 3;
+    "XC_kAXXCAttributeElementBaseType" = "_UIAlertControllerPhoneTVMacView";
+    "XC_kAXXCAttributeElementType" = "_UIAlertControllerPhoneTVMacView";
+    "XC_kAXXCAttributeTraits" = 72057602627862528;
+}
+See test report attachments for more detail.
+    t =   505.88s                                     Waiting 1.5s for Alert (First Match) to exist
+    t =   506.93s                                         Checking `Expect predicate `existsNoRetry == 1` for object Alert (First Match)`
+    t =   506.94s                                             Checking existence of `Alert (First Match)`
+    t =   507.02s                                     Checking existence of `"Consenti" Button`
+    t =   507.15s                                     Checking existence of `"Allow" Button`
+    t =   507.27s                                     Checking existence of `"Consenti durante l’uso dell’app" Button`
+    t =   507.40s                                     Checking existence of `"Allow While Using App" Button`
+    t =   507.52s                                     Checking existence of `"Consenti accesso completo" Button`
+    t =   507.63s                                     Checking existence of `"Allow Full Access" Button`
+    t =   507.74s                                     Find the Alert (First Match)
+    t =   507.80s                                     Find the "Allow Full Access" Button
+    t =   507.95s                                         Collecting debug information to assist test failure triage
+    t =   507.96s                                             Requesting snapshot of accessibility hierarchy for app with pid 1374
+    t =   508.30s                                         Requesting snapshot of accessibility hierarchy for app with pid 1374
+    t =   508.61s                                         Find: Descendants matching type Button
+    t =   508.62s                                         Find: Elements matching predicate '"Allow Full Access" IN identifiers'
+    t =   508.77s                                         Requesting snapshot of accessibility hierarchy for app with pid 1374
+    t =   508.97s                                         Find: Descendants matching type Button
+    t =   508.97s                                         Find: Elements matching predicate '"Allow Full Access" IN identifiers'
+    t =   508.98s                                         Requesting snapshot of accessibility hierarchy for app with pid 1374
+    t =   509.21s                                         Find: Descendants matching type Button
+    t =   509.23s                                         Requesting snapshot of accessibility hierarchy for app with pid 1374
+    t =   509.37s                                         Requesting snapshot of accessibility hierarchy for app with pid 1374
+    t =   509.58s                                         Find: Descendants matching type Alert
+    t =   509.59s                                         Requesting snapshot of accessibility hierarchy for app with pid 1374
+    t =   509.96s                                         Requesting snapshot of accessibility hierarchy for app with pid 1374
+/Users/runner/work/jarvis/jarvis/tools/tocco/DitoRobot.m:114: error: -[DitoRobot testRobot] : Failed to get matching snapshot: Find single matching element. Multiple matching elements found for <XCUIElementQuery: 0x11f4e5c70>.
+Sparse tree of matches:
+→App element pid: 1374
+  ↳Window
+    ↳Other
+      ↳Alert
+        ↳Other
+          ↳Other
+            ↳Other
+              ↳ScrollView
+                ↳Other
+                  ↳Other
+                    ↳Button, identifier: 'kTCCServiceCalendar-allow-button', label: 'Allow Full Access'
+                      ↳Button, identifier: 'kTCCServiceCalendar-allow-button', label: 'Allow Full Access'
+Possibly caused by runtime issues:
+Automation type mismatch: computed Alert from legacy attributes vs Sheet from modern attribute. Input attributes and values: {
+    "XC_kAXXCAttributeAutomationType" = 3;
+    "XC_kAXXCAttributeElementBaseType" = "_UIAlertControllerPhoneTVMacView";
+    "XC_kAXXCAttributeElementType" = "_UIAlertControllerPhoneTVMacView";
+    "XC_kAXXCAttributeTraits" = 72057602627862528;
+}
+See test report attachments for more detail.
+    t =   512.76s                                         Waiting 1.5s for Alert (First Match) to exist
+    t =   513.83s                                             Checking `Expect predicate `existsNoRetry == 1` for object Alert (First Match)`
+    t =   513.83s                                                 Checking existence of `Alert (First Match)`
+    t =   513.92s                                         Checking existence of `"Consenti" Button`
+    t =   514.05s                                         Checking existence of `"Allow" Button`
+    t =   514.17s                                         Checking existence of `"Consenti durante l’uso dell’app" Button`
+    t =   514.28s                                         Checking existence of `"Allow While Using App" Button`
+    t =   514.49s                                         Checking existence of `"Consenti accesso completo" Button`
+    t =   514.64s                                         Checking existence of `"Allow Full Access" Button`
+    t =   515.05s                                         Find the Alert (First Match)
+    t =   515.20s                                         Find the "Allow Full Access" Button
+    t =   515.30s                                             Collecting debug information to assist test failure triage
+    t =   515.30s                                                 Requesting snapshot of accessibility hierarchy for app with pid 1374
+    t =   515.49s                                             Requesting snapshot of accessibility hierarchy for app with pid 1374
+    t =   515.70s                                             Find: Descendants matching type Button
+    t =   515.70s                                             Find: Elements matching predicate '"Allow Full Access" IN identifiers'
+    t =   516.13s                                             Requesting snapshot of accessibility hierarchy for app with pid 1374
+    t =   516.36s                                             Find: Descendants matching type Button
+    t =   516.36s                                             Find: Elements matching predicate '"Allow Full Access" IN identifiers'
+    t =   516.36s                                             Requesting snapshot of accessibility hierarchy for app with pid 1374
+    t =   516.52s                                             Find: Descendants matching type Button
+    t =   516.53s                                             Requesting snapshot of accessibility hierarchy for app with pid 1374
+    t =   516.70s                                             Requesting snapshot of accessibility hierarchy for app with pid 1374
+    t =   516.81s                                             Find: Descendants matching type Alert
+    t =   516.82s                                             Requesting snapshot of accessibility hierarchy for app with pid 1374
+    t =   517.26s                                             Requesting snapshot of accessibility hierarchy for app with pid 1374
+/Users/runner/work/jarvis/jarvis/tools/tocco/DitoRobot.m:114: error: -[DitoRobot testRobot] : Failed to get matching snapshot: Find single matching element. Multiple matching elements found for <XCUIElementQuery: 0x11f4e5ea0>.
+Sparse tree of matches:
+→App element pid: 1374
+  ↳Window
+    ↳Other
+      ↳Alert
+        ↳Other
+          ↳Other
+            ↳Other
+              ↳ScrollView
+                ↳Other
+                  ↳Other
+                    ↳Button, identifier: 'kTCCServiceCalendar-allow-button', label: 'Allow Full Access'
+                      ↳Button, identifier: 'kTCCServiceCalendar-allow-button', label: 'Allow Full Access'
+Possibly caused by runtime issues:
+Automation type mismatch: computed Alert from legacy attributes vs Sheet from modern attribute. Input attributes and values: {
+    "XC_kAXXCAttributeAutomationType" = 3;
+    "XC_kAXXCAttributeElementBaseType" = "_UIAlertControllerPhoneTVMacView";
+    "XC_kAXXCAttributeElementType" = "_UIAlertControllerPhoneTVMacView";
+    "XC_kAXXCAttributeTraits" = 72057602627862528;
+}
+See test report attachments for more detail.
+    t =   520.24s                                             Waiting 1.5s for Alert (First Match) to exist
+    t =   521.26s                                                 Checking `Expect predicate `existsNoRetry == 1` for object Alert (First Match)`
+    t =   521.27s                                                     Checking existence of `Alert (First Match)`
+    t =   521.32s                                             Checking existence of `"Consenti" Button`
+    t =   521.42s                                             Checking existence of `"Allow" Button`
+    t =   521.52s                                             Checking existence of `"Consenti durante l’uso dell’app" Button`
+    t =   521.60s                                             Checking existence of `"Allow While Using App" Button`
+    t =   521.69s                                             Checking existence of `"Consenti accesso completo" Button`
+    t =   521.78s                                             Checking existence of `"Allow Full Access" Button`
+    t =   521.89s                                             Find the Alert (First Match)
+    t =   521.95s                                             Find the "Allow Full Access" Button
+    t =   522.07s                                                 Collecting debug information to assist test failure triage
+    t =   522.07s                                                     Requesting snapshot of accessibility hierarchy for app with pid 1374
+    t =   522.27s                                                 Requesting snapshot of accessibility hierarchy for app with pid 1374
+    t =   522.43s                                                 Find: Descendants matching type Button
+    t =   522.43s                                                 Find: Elements matching predicate '"Allow Full Access" IN identifiers'
+    t =   522.63s                                                 Requesting snapshot of accessibility hierarchy for app with pid 1374
+    t =   522.78s                                                 Find: Descendants matching type Button
+    t =   522.78s                                                 Find: Elements matching predicate '"Allow Full Access" IN identifiers'
+    t =   522.79s                                                 Requesting snapshot of accessibility hierarchy for app with pid 1374
+    t =   522.92s                                                 Find: Descendants matching type Button
+    t =   522.93s                                                 Requesting snapshot of accessibility hierarchy for app with pid 1374
+    t =   523.06s                                                 Requesting snapshot of accessibility hierarchy for app with pid 1374
+    t =   523.21s                                                 Find: Descendants matching type Alert
+    t =   523.21s                                                 Requesting snapshot of accessibility hierarchy for app with pid 1374
+    t =   523.49s                                                 Requesting snapshot of accessibility hierarchy for app with pid 1374
+/Users/runner/work/jarvis/jarvis/tools/tocco/DitoRobot.m:114: error: -[DitoRobot testRobot] : Failed to get matching snapshot: Find single matching element. Multiple matching elements found for <XCUIElementQuery: 0x11f4e5fe0>.
+Sparse tree of matches:
+→App element pid: 1374
+  ↳Window
+    ↳Other
+      ↳Alert
+        ↳Other
+          ↳Other
+            ↳Other
+              ↳ScrollView
+                ↳Other
+                  ↳Other
+                    ↳Button, identifier: 'kTCCServiceCalendar-allow-button', label: 'Allow Full Access'
+                      ↳Button, identifier: 'kTCCServiceCalendar-allow-button', label: 'Allow Full Access'
+Possibly caused by runtime issues:
+Automation type mismatch: computed Alert from legacy attributes vs Sheet from modern attribute. Input attributes and values: {
+    "XC_kAXXCAttributeAutomationType" = 3;
+    "XC_kAXXCAttributeElementBaseType" = "_UIAlertControllerPhoneTVMacView";
+    "XC_kAXXCAttributeElementType" = "_UIAlertControllerPhoneTVMacView";
+    "XC_kAXXCAttributeTraits" = 72057602627862528;
+}
+See test report attachments for more detail.
+    t =   526.26s                                                 Waiting 1.5s for Alert (First Match) to exist
+    t =   527.29s                                                     Checking `Expect predicate `existsNoRetry == 1` for object Alert (First Match)`
+    t =   527.29s                                                         Checking existence of `Alert (First Match)`
+    t =   527.36s                                                 Checking existence of `"Consenti" Button`
+    t =   527.45s                                                 Checking existence of `"Allow" Button`
+    t =   527.51s                                                 Checking existence of `"Consenti durante l’uso dell’app" Button`
+    t =   527.58s                                                 Checking existence of `"Allow While Using App" Button`
+    t =   527.64s                                                 Checking existence of `"Consenti accesso completo" Button`
+    t =   527.72s                                                 Checking existence of `"Allow Full Access" Button`
+    t =   527.81s                                                 Find the Alert (First Match)
+    t =   527.86s                                                 Find the "Allow Full Access" Button
+    t =   527.97s                                                     Collecting debug information to assist test failure triage
+    t =   527.97s                                                         Requesting snapshot of accessibility hierarchy for app with pid 1374
+    t =   528.13s                                                     Requesting snapshot of accessibility hierarchy for app with pid 1374
+    t =   528.26s                                                     Find: Descendants matching type Button
+    t =   528.26s                                                     Find: Elements matching predicate '"Allow Full Access" IN identifiers'
+    t =   528.42s                                                     Requesting snapshot of accessibility hierarchy for app with pid 1374
+    t =   528.63s                                                     Find: Descendants matching type Button
+    t =   528.63s                                                     Find: Elements matching predicate '"Allow Full Access" IN identifiers'
+    t =   528.64s                                                     Requesting snapshot of accessibility hierarchy for app with pid 1374
+    t =   528.81s                                                     Find: Descendants matching type Button
+    t =   528.81s                                                     Requesting snapshot of accessibility hierarchy for app with pid 1374
+    t =   528.97s                                                     Requesting snapshot of accessibility hierarchy for app with pid 1374
+    t =   529.06s                                                     Find: Descendants matching type Alert
+    t =   529.06s                                                     Requesting snapshot of accessibility hierarchy for app with pid 1374
+    t =   529.24s                                                     Requesting snapshot of accessibility hierarchy for app with pid 1374
+/Users/runner/work/jarvis/jarvis/tools/tocco/DitoRobot.m:114: error: -[DitoRobot testRobot] : Failed to get matching snapshot: Find single matching element. Multiple matching elements found for <XCUIElementQuery: 0x11f4e6170>.
+Sparse tree of matches:
+→App element pid: 1374
+  ↳Window
+    ↳Other
+      ↳Alert
+        ↳Other
+          ↳Other
+            ↳Other
+              ↳ScrollView
+                ↳Other
+                  ↳Other
+                    ↳Button, identifier: 'kTCCServiceCalendar-allow-button', label: 'Allow Full Access'
+                      ↳Button, identifier: 'kTCCServiceCalendar-allow-button', label: 'Allow Full Access'
+Possibly caused by runtime issues:
+Automation type mismatch: computed Alert from legacy attributes vs Sheet from modern attribute. Input attributes and values: {
+    "XC_kAXXCAttributeAutomationType" = 3;
+    "XC_kAXXCAttributeElementBaseType" = "_UIAlertControllerPhoneTVMacView";
+    "XC_kAXXCAttributeElementType" = "_UIAlertControllerPhoneTVMacView";
+    "XC_kAXXCAttributeTraits" = 72057602627862528;
+}
+See test report attachments for more detail.
+    t =   531.82s                                                     Waiting 1.5s for Alert (First Match) to exist
+    t =   532.85s                                                         Checking `Expect predicate `existsNoRetry == 1` for object Alert (First Match)`
+    t =   532.85s                                                             Checking existence of `Alert (First Match)`
+    t =   532.90s                                                     Checking existence of `"Consenti" Button`
+    t =   532.98s                                                     Checking existence of `"Allow" Button`
+    t =   533.07s                                                     Checking existence of `"Consenti durante l’uso dell’app" Button`
+    t =   533.16s                                                     Checking existence of `"Allow While Using App" Button`
+    t =   533.25s                                                     Checking existence of `"Consenti accesso completo" Button`
+    t =   533.36s                                                     Checking existence of `"Allow Full Access" Button`
+    t =   533.47s                                                     Find the Alert (First Match)
+    t =   533.52s                                                     Find the "Allow Full Access" Button
+    t =   533.64s                                                         Collecting debug information to assist test failure triage
+    t =   533.64s                                                             Requesting snapshot of accessibility hierarchy for app with pid 1374
+    t =   533.80s                                                         Requesting snapshot of accessibility hierarchy for app with pid 1374
+    t =   533.94s                                                         Find: Descendants matching type Button
+    t =   533.95s                                                         Find: Elements matching predicate '"Allow Full Access" IN identifiers'
+    t =   534.10s                                                         Requesting snapshot of accessibility hierarchy for app with pid 1374
+    t =   534.24s                                                         Find: Descendants matching type Button
+    t =   534.24s                                                         Find: Elements matching predicate '"Allow Full Access" IN identifiers'
+    t =   534.24s                                                         Requesting snapshot of accessibility hierarchy for app with pid 1374
+    t =   534.36s                                                         Find: Descendants matching type Button
+    t =   534.37s                                                         Requesting snapshot of accessibility hierarchy for app with pid 1374
+    t =   534.53s                                                         Requesting snapshot of accessibility hierarchy for app with pid 1374
+    t =   534.65s                                                         Find: Descendants matching type Alert
+    t =   534.66s                                                         Requesting snapshot of accessibility hierarchy for app with pid 1374
+    t =   534.92s                                                         Requesting snapshot of accessibility hierarchy for app with pid 1374
+/Users/runner/work/jarvis/jarvis/tools/tocco/DitoRobot.m:114: error: -[DitoRobot testRobot] : Failed to get matching snapshot: Find single matching element. Multiple matching elements found for <XCUIElementQuery: 0x11f4e6300>.
+Sparse tree of matches:
+→App element pid: 1374
+  ↳Window
+    ↳Other
+      ↳Alert
+        ↳Other
+          ↳Other
+            ↳Other
+              ↳ScrollView
+                ↳Other
+                  ↳Other
+                    ↳Button, identifier: 'kTCCServiceCalendar-allow-button', label: 'Allow Full Access'
+                      ↳Button, identifier: 'kTCCServiceCalendar-allow-button', label: 'Allow Full Access'
+Possibly caused by runtime issues:
+Automation type mismatch: computed Alert from legacy attributes vs Sheet from modern attribute. Input attributes and values: {
+    "XC_kAXXCAttributeAutomationType" = 3;
+    "XC_kAXXCAttributeElementBaseType" = "_UIAlertControllerPhoneTVMacView";
+    "XC_kAXXCAttributeElementType" = "_UIAlertControllerPhoneTVMacView";
+    "XC_kAXXCAttributeTraits" = 72057602627862528;
+}
+See test report attachments for more detail.
+    t =   537.62s                                                         Waiting 1.5s for Alert (First Match) to exist
+    t =   538.64s                                                             Checking `Expect predicate `existsNoRetry == 1` for object Alert (First Match)`
+    t =   538.64s                                                                 Checking existence of `Alert (First Match)`
+    t =   538.72s                                                         Checking existence of `"Consenti" Button`
+    t =   538.84s                                                         Checking existence of `"Allow" Button`
+    t =   538.92s                                                         Checking existence of `"Consenti durante l’uso dell’app" Button`
+    t =   539.01s                                                         Checking existence of `"Allow While Using App" Button`
+    t =   539.09s                                                         Checking existence of `"Consenti accesso completo" Button`
+    t =   539.14s                                                         Checking existence of `"Allow Full Access" Button`
+    t =   539.24s                                                         Find the Alert (First Match)
+    t =   539.31s                                                         Find the "Allow Full Access" Button
+    t =   539.40s                                                             Collecting debug information to assist test failure triage
+    t =   539.41s                                                                 Requesting snapshot of accessibility hierarchy for app with pid 1374
+    t =   539.58s                                                             Requesting snapshot of accessibility hierarchy for app with pid 1374
+    t =   539.70s                                                             Find: Descendants matching type Button
+    t =   539.70s                                                             Find: Elements matching predicate '"Allow Full Access" IN identifiers'
+    t =   539.84s                                                             Requesting snapshot of accessibility hierarchy for app with pid 1374
+    t =   539.97s                                                             Find: Descendants matching type Button
+    t =   539.97s                                                             Find: Elements matching predicate '"Allow Full Access" IN identifiers'
+    t =   539.98s                                                             Requesting snapshot of accessibility hierarchy for app with pid 1374
+    t =   540.13s                                                             Find: Descendants matching type Button
+    t =   540.14s                                                             Requesting snapshot of accessibility hierarchy for app with pid 1374
+    t =   540.26s                                                             Requesting snapshot of accessibility hierarchy for app with pid 1374
+    t =   540.41s                                                             Find: Descendants matching type Alert
+    t =   540.42s                                                             Requesting snapshot of accessibility hierarchy for app with pid 1374
+    t =   540.68s                                                             Requesting snapshot of accessibility hierarchy for app with pid 1374
+/Users/runner/work/jarvis/jarvis/tools/tocco/DitoRobot.m:114: error: -[DitoRobot testRobot] : Failed to get matching snapshot: Find single matching element. Multiple matching elements found for <XCUIElementQuery: 0x11f4e6440>.
+Sparse tree of matches:
+→App element pid: 1374
+  ↳Window
+    ↳Other
+      ↳Alert
+        ↳Other
+          ↳Other
+            ↳Other
+              ↳ScrollView
+                ↳Other
+                  ↳Other
+                    ↳Button, identifier: 'kTCCServiceCalendar-allow-button', label: 'Allow Full Access'
+                      ↳Button, identifier: 'kTCCServiceCalendar-allow-button', label: 'Allow Full Access'
+Possibly caused by runtime issues:
+Automation type mismatch: computed Alert from legacy attributes vs Sheet from modern attribute. Input attributes and values: {
+    "XC_kAXXCAttributeAutomationType" = 3;
+    "XC_kAXXCAttributeElementBaseType" = "_UIAlertControllerPhoneTVMacView";
+    "XC_kAXXCAttributeElementType" = "_UIAlertControllerPhoneTVMacView";
+    "XC_kAXXCAttributeTraits" = 72057602627862528;
+}
+See test report attachments for more detail.
+    t =   543.32s                                                             Waiting 1.5s for Alert (First Match) to exist
+    t =   544.35s                                                                 Checking `Expect predicate `existsNoRetry == 1` for object Alert (First Match)`
+    t =   544.35s                                                                     Checking existence of `Alert (First Match)`
+    t =   544.41s                                                             Checking existence of `"Consenti" Button`
+    t =   544.51s                                                             Checking existence of `"Allow" Button`
+    t =   544.59s                                                             Checking existence of `"Consenti durante l’uso dell’app" Button`
+    t =   544.66s                                                             Checking existence of `"Allow While Using App" Button`
+    t =   544.76s                                                             Checking existence of `"Consenti accesso completo" Button`
+    t =   544.84s                                                             Checking existence of `"Allow Full Access" Button`
+    t =   545.01s                                                             Find the Alert (First Match)
+    t =   545.05s                                                             Find the "Allow Full Access" Button
+    t =   545.17s                                                                 Collecting debug information to assist test failure triage
+    t =   545.17s                                                                     Requesting snapshot of accessibility hierarchy for app with pid 1374
+    t =   545.33s                                                                 Requesting snapshot of accessibility hierarchy for app with pid 1374
+    t =   545.46s                                                                 Find: Descendants matching type Button
+    t =   545.46s                                                                 Find: Elements matching predicate '"Allow Full Access" IN identifiers'
+    t =   545.75s                                                                 Requesting snapshot of accessibility hierarchy for app with pid 1374
+    t =   545.86s                                                                 Find: Descendants matching type Button
+    t =   545.87s                                                                 Find: Elements matching predicate '"Allow Full Access" IN identifiers'
+    t =   545.87s                                                                 Requesting snapshot of accessibility hierarchy for app with pid 1374
+    t =   546.03s                                                                 Find: Descendants matching type Button
+    t =   546.04s                                                                 Requesting snapshot of accessibility hierarchy for app with pid 1374
+    t =   546.19s                                                                 Requesting snapshot of accessibility hierarchy for app with pid 1374
+    t =   546.32s                                                                 Find: Descendants matching type Alert
+    t =   546.34s                                                                 Requesting snapshot of accessibility hierarchy for app with pid 1374
+    t =   546.66s                                                                 Requesting snapshot of accessibility hierarchy for app with pid 1374
+/Users/runner/work/jarvis/jarvis/tools/tocco/DitoRobot.m:114: error: -[DitoRobot testRobot] : Failed to get matching snapshot: Find single matching element. Multiple matching elements found for <XCUIElementQuery: 0x11f4e65d0>.
+Sparse tree of matches:
+→App element pid: 1374
+  ↳Window
+    ↳Other
+      ↳Alert
+        ↳Other
+          ↳Other
+            ↳Other
+              ↳ScrollView
+                ↳Other
+                  ↳Other
+                    ↳Button, identifier: 'kTCCServiceCalendar-allow-button', label: 'Allow Full Access'
+                      ↳Button, identifier: 'kTCCServiceCalendar-allow-button', label: 'Allow Full Access'
+Possibly caused by runtime issues:
+Automation type mismatch: computed Alert from legacy attributes vs Sheet from modern attribute. Input attributes and values: {
+    "XC_kAXXCAttributeAutomationType" = 3;
+    "XC_kAXXCAttributeElementBaseType" = "_UIAlertControllerPhoneTVMacView";
+    "XC_kAXXCAttributeElementType" = "_UIAlertControllerPhoneTVMacView";
+    "XC_kAXXCAttributeTraits" = 72057602627862528;
+}
+See test report attachments for more detail.
+    t =   549.36s                                                                 Waiting 1.5s for Alert (First Match) to exist
+    t =   550.39s                                                                     Checking `Expect predicate `existsNoRetry == 1` for object Alert (First Match)`
+    t =   550.39s                                                                         Checking existence of `Alert (First Match)`
+    t =   550.45s                                                                 Checking existence of `"Consenti" Button`
+    t =   550.55s                                                                 Checking existence of `"Allow" Button`
+    t =   550.63s                                                                 Checking existence of `"Consenti durante l’uso dell’app" Button`
+    t =   550.73s                                                                 Checking existence of `"Allow While Using App" Button`
+    t =   550.83s                                                                 Checking existence of `"Consenti accesso completo" Button`
+    t =   550.92s                                                                 Checking existence of `"Allow Full Access" Button`
+    t =   551.04s                                                                 Find the Alert (First Match)
+    t =   551.08s                                                                 Find the "Allow Full Access" Button
+    t =   551.18s                                                                     Collecting debug information to assist test failure triage
+    t =   551.18s                                                                         Requesting snapshot of accessibility hierarchy for app with pid 1374
+    t =   551.38s                                                                     Requesting snapshot of accessibility hierarchy for app with pid 1374
+    t =   551.56s                                                                     Find: Descendants matching type Button
+    t =   551.56s                                                                     Find: Elements matching predicate '"Allow Full Access" IN identifiers'
+    t =   551.85s                                                                     Requesting snapshot of accessibility hierarchy for app with pid 1374
+    t =   552.00s                                                                     Find: Descendants matching type Button
+    t =   552.00s                                                                     Find: Elements matching predicate '"Allow Full Access" IN identifiers'
+    t =   552.01s                                                                     Requesting snapshot of accessibility hierarchy for app with pid 1374
+    t =   552.15s                                                                     Find: Descendants matching type Button
+    t =   552.16s                                                                     Requesting snapshot of accessibility hierarchy for app with pid 1374
+    t =   552.31s                                                                     Requesting snapshot of accessibility hierarchy for app with pid 1374
+    t =   552.43s                                                                     Find: Descendants matching type Alert
+    t =   552.43s                                                                     Requesting snapshot of accessibility hierarchy for app with pid 1374
+    t =   552.66s                                                                     Requesting snapshot of accessibility hierarchy for app with pid 1374
+/Users/runner/work/jarvis/jarvis/tools/tocco/DitoRobot.m:114: error: -[DitoRobot testRobot] : Failed to get matching snapshot: Find single matching element. Multiple matching elements found for <XCUIElementQuery: 0x11f4e6800>.
+Sparse tree of matches:
+→App element pid: 1374
+  ↳Window
+    ↳Other
+      ↳Alert
+        ↳Other
+          ↳Other
+            ↳Other
+              ↳ScrollView
+                ↳Other
+                  ↳Other
+                    ↳Button, identifier: 'kTCCServiceCalendar-allow-button', label: 'Allow Full Access'
+                      ↳Button, identifier: 'kTCCServiceCalendar-allow-button', label: 'Allow Full Access'
+Possibly caused by runtime issues:
+Automation type mismatch: computed Alert from legacy attributes vs Sheet from modern attribute. Input attributes and values: {
+    "XC_kAXXCAttributeAutomationType" = 3;
+    "XC_kAXXCAttributeElementBaseType" = "_UIAlertControllerPhoneTVMacView";
+    "XC_kAXXCAttributeElementType" = "_UIAlertControllerPhoneTVMacView";
+    "XC_kAXXCAttributeTraits" = 72057602627862528;
+}
+See test report attachments for more detail.
+    t =   555.41s                                                                     Waiting 1.5s for Alert (First Match) to exist
+    t =   556.42s                                                                         Checking `Expect predicate `existsNoRetry == 1` for object Alert (First Match)`
+    t =   556.42s                                                                             Checking existence of `Alert (First Match)`
+    t =   556.50s                                                                     Checking existence of `"Consenti" Button`
+    t =   556.62s                                                                     Checking existence of `"Allow" Button`
+    t =   556.72s                                                                     Checking existence of `"Consenti durante l’uso dell’app" Button`
+    t =   556.81s                                                                     Checking existence of `"Allow While Using App" Button`
+    t =   556.89s                                                                     Checking existence of `"Consenti accesso completo" Button`
+    t =   557.00s                                                                     Checking existence of `"Allow Full Access" Button`
+    t =   557.10s                                                                     Find the Alert (First Match)
+    t =   557.16s                                                                     Find the "Allow Full Access" Button
+    t =   557.25s                                                                         Collecting debug information to assist test failure triage
+    t =   557.25s                                                                             Requesting snapshot of accessibility hierarchy for app with pid 1374
+    t =   557.48s                                                                         Requesting snapshot of accessibility hierarchy for app with pid 1374
+    t =   557.65s                                                                         Find: Descendants matching type Button
+    t =   557.65s                                                                         Find: Elements matching predicate '"Allow Full Access" IN identifiers'
+    t =   558.16s                                                                         Requesting snapshot of accessibility hierarchy for app with pid 1374
+    t =   558.32s                                                                         Find: Descendants matching type Button
+    t =   558.32s                                                                         Find: Elements matching predicate '"Allow Full Access" IN identifiers'
+    t =   558.34s                                                                         Requesting snapshot of accessibility hierarchy for app with pid 1374
+    t =   558.47s                                                                         Find: Descendants matching type Button
+    t =   558.47s                                                                         Requesting snapshot of accessibility hierarchy for app with pid 1374
+    t =   558.64s                                                                         Requesting snapshot of accessibility hierarchy for app with pid 1374
+    t =   558.72s                                                                         Find: Descendants matching type Alert
+    t =   558.74s                                                                         Requesting snapshot of accessibility hierarchy for app with pid 1374
+    t =   558.95s                                                                         Requesting snapshot of accessibility hierarchy for app with pid 1374
+/Users/runner/work/jarvis/jarvis/tools/tocco/DitoRobot.m:114: error: -[DitoRobot testRobot] : Failed to get matching snapshot: Find single matching element. Multiple matching elements found for <XCUIElementQuery: 0x11f4e6850>.
+Sparse tree of matches:
+→App element pid: 1374
+  ↳Window
+    ↳Other
+      ↳Alert
+        ↳Other
+          ↳Other
+            ↳Other
+              ↳ScrollView
+                ↳Other
+                  ↳Other
+                    ↳Button, identifier: 'kTCCServiceCalendar-allow-button', label: 'Allow Full Access'
+                      ↳Button, identifier: 'kTCCServiceCalendar-allow-button', label: 'Allow Full Access'
+Possibly caused by runtime issues:
+Automation type mismatch: computed Alert from legacy attributes vs Sheet from modern attribute. Input attributes and values: {
+    "XC_kAXXCAttributeAutomationType" = 3;
+    "XC_kAXXCAttributeElementBaseType" = "_UIAlertControllerPhoneTVMacView";
+    "XC_kAXXCAttributeElementType" = "_UIAlertControllerPhoneTVMacView";
+    "XC_kAXXCAttributeTraits" = 72057602627862528;
+}
+See test report attachments for more detail.
+    t =   561.73s                                                                         Waiting 1.5s for Alert (First Match) to exist
+    t =   562.76s                                                                             Checking `Expect predicate `existsNoRetry == 1` for object Alert (First Match)`
+    t =   562.76s                                                                                 Checking existence of `Alert (First Match)`
+    t =   562.82s                                                                         Checking existence of `"Consenti" Button`
+    t =   562.89s                                                                         Checking existence of `"Allow" Button`
+    t =   562.96s                                                                         Checking existence of `"Consenti durante l’uso dell’app" Button`
+    t =   563.03s                                                                         Checking existence of `"Allow While Using App" Button`
+    t =   563.13s                                                                         Checking existence of `"Consenti accesso completo" Button`
+    t =   563.21s                                                                         Checking existence of `"Allow Full Access" Button`
+    t =   563.35s                                                                         Find the Alert (First Match)
+    t =   563.39s                                                                         Find the "Allow Full Access" Button
+    t =   563.49s                                                                             Collecting debug information to assist test failure triage
+    t =   563.49s                                                                                 Requesting snapshot of accessibility hierarchy for app with pid 1374
+    t =   563.67s                                                                             Requesting snapshot of accessibility hierarchy for app with pid 1374
+    t =   563.81s                                                                             Find: Descendants matching type Button
+    t =   563.81s                                                                             Find: Elements matching predicate '"Allow Full Access" IN identifiers'
+    t =   564.04s                                                                             Requesting snapshot of accessibility hierarchy for app with pid 1374
+    t =   564.20s                                                                             Find: Descendants matching type Button
+    t =   564.21s                                                                             Find: Elements matching predicate '"Allow Full Access" IN identifiers'
+    t =   564.22s                                                                             Requesting snapshot of accessibility hierarchy for app with pid 1374
+    t =   564.39s                                                                             Find: Descendants matching type Button
+    t =   564.39s                                                                             Requesting snapshot of accessibility hierarchy for app with pid 1374
+    t =   564.54s                                                                             Requesting snapshot of accessibility hierarchy for app with pid 1374
+    t =   564.67s                                                                             Find: Descendants matching type Alert
+    t =   564.68s                                                                             Requesting snapshot of accessibility hierarchy for app with pid 1374
+    t =   564.94s                                                                             Requesting snapshot of accessibility hierarchy for app with pid 1374
+/Users/runner/work/jarvis/jarvis/tools/tocco/DitoRobot.m:114: error: -[DitoRobot testRobot] : Failed to get matching snapshot: Find single matching element. Multiple matching elements found for <XCUIElementQuery: 0x11f4e69e0>.
+Sparse tree of matches:
+→App element pid: 1374
+  ↳Window
+    ↳Other
+      ↳Alert
+        ↳Other
+          ↳Other
+            ↳Other
+              ↳ScrollView
+                ↳Other
+                  ↳Other
+                    ↳Button, identifier: 'kTCCServiceCalendar-allow-button', label: 'Allow Full Access'
+                      ↳Button, identifier: 'kTCCServiceCalendar-allow-button', label: 'Allow Full Access'
+Possibly caused by runtime issues:
+Automation type mismatch: computed Alert from legacy attributes vs Sheet from modern attribute. Input attributes and values: {
+    "XC_kAXXCAttributeAutomationType" = 3;
+    "XC_kAXXCAttributeElementBaseType" = "_UIAlertControllerPhoneTVMacView";
+    "XC_kAXXCAttributeElementType" = "_UIAlertControllerPhoneTVMacView";
+    "XC_kAXXCAttributeTraits" = 72057602627862528;
+}
+See test report attachments for more detail.
+    t =   567.22s                                                                             Waiting 1.5s for Alert (First Match) to exist
+    t =   568.25s                                                                                 Checking `Expect predicate `existsNoRetry == 1` for object Alert (First Match)`
+    t =   568.25s                                                                                     Checking existence of `Alert (First Match)`
+    t =   568.31s                                                                             Checking existence of `"Consenti" Button`
+    t =   568.42s                                                                             Checking existence of `"Allow" Button`
+    t =   568.50s                                                                             Checking existence of `"Consenti durante l’uso dell’app" Button`
+    t =   568.60s                                                                             Checking existence of `"Allow While Using App" Button`
+    t =   568.67s                                                                             Checking existence of `"Consenti accesso completo" Button`
+    t =   568.78s                                                                             Checking existence of `"Allow Full Access" Button`
+    t =   568.87s                                                                             Find the Alert (First Match)
+    t =   568.92s                                                                             Find the "Allow Full Access" Button
+    t =   569.03s                                                                                 Collecting debug information to assist test failure triage
+    t =   569.03s                                                                                     Requesting snapshot of accessibility hierarchy for app with pid 1374
+    t =   569.18s                                                                                 Requesting snapshot of accessibility hierarchy for app with pid 1374
+    t =   569.30s                                                                                 Find: Descendants matching type Button
+    t =   569.30s                                                                                 Find: Elements matching predicate '"Allow Full Access" IN identifiers'
+    t =   569.52s                                                                                 Requesting snapshot of accessibility hierarchy for app with pid 1374
+    t =   569.65s                                                                                 Find: Descendants matching type Button
+    t =   569.66s                                                                                 Find: Elements matching predicate '"Allow Full Access" IN identifiers'
+    t =   569.66s                                                                                 Requesting snapshot of accessibility hierarchy for app with pid 1374
+    t =   569.79s                                                                                 Find: Descendants matching type Button
+    t =   569.80s                                                                                 Requesting snapshot of accessibility hierarchy for app with pid 1374
+    t =   569.96s                                                                                 Requesting snapshot of accessibility hierarchy for app with pid 1374
+    t =   570.09s                                                                                 Find: Descendants matching type Alert
+    t =   570.12s                                                                                 Requesting snapshot of accessibility hierarchy for app with pid 1374
+    t =   570.41s                                                                                 Requesting snapshot of accessibility hierarchy for app with pid 1374
+/Users/runner/work/jarvis/jarvis/tools/tocco/DitoRobot.m:114: error: -[DitoRobot testRobot] : Failed to get matching snapshot: Find single matching element. Multiple matching elements found for <XCUIElementQuery: 0x11f4e6bc0>.
+Sparse tree of matches:
+→App element pid: 1374
+  ↳Window
+    ↳Other
+      ↳Alert
+        ↳Other
+          ↳Other
+            ↳Other
+              ↳ScrollView
+                ↳Other
+                  ↳Other
+                    ↳Button, identifier: 'kTCCServiceCalendar-allow-button', label: 'Allow Full Access'
+                      ↳Button, identifier: 'kTCCServiceCalendar-allow-button', label: 'Allow Full Access'
+Possibly caused by runtime issues:
+Automation type mismatch: computed Alert from legacy attributes vs Sheet from modern attribute. Input attributes and values: {
+    "XC_kAXXCAttributeAutomationType" = 3;
+    "XC_kAXXCAttributeElementBaseType" = "_UIAlertControllerPhoneTVMacView";
+    "XC_kAXXCAttributeElementType" = "_UIAlertControllerPhoneTVMacView";
+    "XC_kAXXCAttributeTraits" = 72057602627862528;
+}
+See test report attachments for more detail.
+    t =   572.53s                                                                                 Waiting 1.5s for Alert (First Match) to exist
+    t =   573.57s                                                                                     Checking `Expect predicate `existsNoRetry == 1` for object Alert (First Match)`
+    t =   573.57s                                                                                         Checking existence of `Alert (First Match)`
+    t =   573.63s                                                                                 Checking existence of `"Consenti" Button`
+    t =   573.75s                                                                                 Checking existence of `"Allow" Button`
+    t =   573.82s                                                                                 Checking existence of `"Consenti durante l’uso dell’app" Button`
+    t =   573.92s                                                                                 Checking existence of `"Allow While Using App" Button`
+    t =   574.00s                                                                                 Checking existence of `"Consenti accesso completo" Button`
+    t =   574.08s                                                                                 Checking existence of `"Allow Full Access" Button`
+    t =   574.17s                                                                                 Find the Alert (First Match)
+    t =   574.21s                                                                                 Find the "Allow Full Access" Button
+    t =   574.31s                                                                                     Collecting debug information to assist test failure triage
+    t =   574.31s                                                                                         Requesting snapshot of accessibility hierarchy for app with pid 1374
+    t =   574.48s                                                                                     Requesting snapshot of accessibility hierarchy for app with pid 1374
+    t =   574.62s                                                                                     Find: Descendants matching type Button
+    t =   574.62s                                                                                     Find: Elements matching predicate '"Allow Full Access" IN identifiers'
+    t =   574.82s                                                                                     Requesting snapshot of accessibility hierarchy for app with pid 1374
+    t =   574.94s                                                                                     Find: Descendants matching type Button
+    t =   574.95s                                                                                     Find: Elements matching predicate '"Allow Full Access" IN identifiers'
+    t =   574.96s                                                                                     Requesting snapshot of accessibility hierarchy for app with pid 1374
+    t =   575.12s                                                                                     Find: Descendants matching type Button
+    t =   575.13s                                                                                     Requesting snapshot of accessibility hierarchy for app with pid 1374
+    t =   575.30s                                                                                     Requesting snapshot of accessibility hierarchy for app with pid 1374
+    t =   575.41s                                                                                     Find: Descendants matching type Alert
+    t =   575.42s                                                                                     Requesting snapshot of accessibility hierarchy for app with pid 1374
+    t =   575.78s                                                                                     Requesting snapshot of accessibility hierarchy for app with pid 1374
+/Users/runner/work/jarvis/jarvis/tools/tocco/DitoRobot.m:114: error: -[DitoRobot testRobot] : Failed to get matching snapshot: Find single matching element. Multiple matching elements found for <XCUIElementQuery: 0x11f4e6ee0>.
+Sparse tree of matches:
+→App element pid: 1374
+  ↳Window
+    ↳Other
+      ↳Alert
+        ↳Other
+          ↳Other
+            ↳Other
+              ↳ScrollView
+                ↳Other
+                  ↳Other
+                    ↳Button, identifier: 'kTCCServiceCalendar-allow-button', label: 'Allow Full Access'
+                      ↳Button, identifier: 'kTCCServiceCalendar-allow-button', label: 'Allow Full Access'
+Possibly caused by runtime issues:
+Automation type mismatch: computed Alert from legacy attributes vs Sheet from modern attribute. Input attributes and values: {
+    "XC_kAXXCAttributeAutomationType" = 3;
+    "XC_kAXXCAttributeElementBaseType" = "_UIAlertControllerPhoneTVMacView";
+    "XC_kAXXCAttributeElementType" = "_UIAlertControllerPhoneTVMacView";
+    "XC_kAXXCAttributeTraits" = 72057602627862528;
+}
+See test report attachments for more detail.
+    t =   578.46s                                                                                     Waiting 1.5s for Alert (First Match) to exist
+    t =   579.51s                                                                                         Checking `Expect predicate `existsNoRetry == 1` for object Alert (First Match)`
+    t =   579.51s                                                                                             Checking existence of `Alert (First Match)`
+    t =   579.57s                                                                                     Checking existence of `"Consenti" Button`
+    t =   579.66s                                                                                     Checking existence of `"Allow" Button`
+    t =   579.74s                                                                                     Checking existence of `"Consenti durante l’uso dell’app" Button`
+    t =   579.82s                                                                                     Checking existence of `"Allow While Using App" Button`
+    t =   579.91s                                                                                     Checking existence of `"Consenti accesso completo" Button`
+    t =   580.00s                                                                                     Checking existence of `"Allow Full Access" Button`
+    t =   580.11s                                                                                     Find the Alert (First Match)
+    t =   580.15s                                                                                     Find the "Allow Full Access" Button
+    t =   580.26s                                                                                         Collecting debug information to assist test failure triage
+    t =   580.26s                                                                                             Requesting snapshot of accessibility hierarchy for app with pid 1374
+    t =   580.42s                                                                                         Requesting snapshot of accessibility hierarchy for app with pid 1374
+    t =   580.55s                                                                                         Find: Descendants matching type Button
+    t =   580.55s                                                                                         Find: Elements matching predicate '"Allow Full Access" IN identifiers'
+    t =   580.68s                                                                                         Requesting snapshot of accessibility hierarchy for app with pid 1374
+    t =   580.85s                                                                                         Find: Descendants matching type Button
+    t =   580.86s                                                                                         Find: Elements matching predicate '"Allow Full Access" IN identifiers'
+    t =   580.86s                                                                                         Requesting snapshot of accessibility hierarchy for app with pid 1374
+    t =   580.99s                                                                                         Find: Descendants matching type Button
+    t =   581.01s                                                                                         Requesting snapshot of accessibility hierarchy for app with pid 1374
+    t =   581.16s                                                                                         Requesting snapshot of accessibility hierarchy for app with pid 1374
+    t =   581.27s                                                                                         Find: Descendants matching type Alert
+    t =   581.28s                                                                                         Requesting snapshot of accessibility hierarchy for app with pid 1374
+    t =   581.61s                                                                                         Requesting snapshot of accessibility hierarchy for app with pid 1374
+/Users/runner/work/jarvis/jarvis/tools/tocco/DitoRobot.m:114: error: -[DitoRobot testRobot] : Failed to get matching snapshot: Find single matching element. Multiple matching elements found for <XCUIElementQuery: 0x11f4e7070>.
+Sparse tree of matches:
+→App element pid: 1374
+  ↳Window
+    ↳Other
+      ↳Alert
+        ↳Other
+          ↳Other
+            ↳Other
+              ↳ScrollView
+                ↳Other
+                  ↳Other
+                    ↳Button, identifier: 'kTCCServiceCalendar-allow-button', label: 'Allow Full Access'
+                      ↳Button, identifier: 'kTCCServiceCalendar-allow-button', label: 'Allow Full Access'
+Possibly caused by runtime issues:
+Automation type mismatch: computed Alert from legacy attributes vs Sheet from modern attribute. Input attributes and values: {
+    "XC_kAXXCAttributeAutomationType" = 3;
+    "XC_kAXXCAttributeElementBaseType" = "_UIAlertControllerPhoneTVMacView";
+    "XC_kAXXCAttributeElementType" = "_UIAlertControllerPhoneTVMacView";
+    "XC_kAXXCAttributeTraits" = 72057602627862528;
+}
+See test report attachments for more detail.
+    t =   583.67s                                                                                         Waiting 1.5s for Alert (First Match) to exist
+    t =   584.72s                                                                                             Checking `Expect predicate `existsNoRetry == 1` for object Alert (First Match)`
+    t =   584.72s                                                                                                 Checking existence of `Alert (First Match)`
+    t =   584.79s                                                                                         Checking existence of `"Consenti" Button`
+    t =   584.88s                                                                                         Checking existence of `"Allow" Button`
+    t =   584.96s                                                                                         Checking existence of `"Consenti durante l’uso dell’app" Button`
+    t =   585.05s                                                                                         Checking existence of `"Allow While Using App" Button`
+    t =   585.14s                                                                                         Checking existence of `"Consenti accesso completo" Button`
+    t =   585.24s                                                                                         Checking existence of `"Allow Full Access" Button`
+    t =   585.34s                                                                                         Find the Alert (First Match)
+    t =   585.40s                                                                                         Find the "Allow Full Access" Button
+    t =   585.50s                                                                                             Collecting debug information to assist test failure triage
+    t =   585.50s                                                                                                 Requesting snapshot of accessibility hierarchy for app with pid 1374
+    t =   585.66s                                                                                             Requesting snapshot of accessibility hierarchy for app with pid 1374
+    t =   585.79s                                                                                             Find: Descendants matching type Button
+    t =   585.79s                                                                                             Find: Elements matching predicate '"Allow Full Access" IN identifiers'
+    t =   585.94s                                                                                             Requesting snapshot of accessibility hierarchy for app with pid 1374
+    t =   586.07s                                                                                             Find: Descendants matching type Button
+    t =   586.07s                                                                                             Find: Elements matching predicate '"Allow Full Access" IN identifiers'
+    t =   586.08s                                                                                             Requesting snapshot of accessibility hierarchy for app with pid 1374
+    t =   586.21s                                                                                             Find: Descendants matching type Button
+    t =   586.22s                                                                                             Requesting snapshot of accessibility hierarchy for app with pid 1374
+    t =   586.34s                                                                                             Requesting snapshot of accessibility hierarchy for app with pid 1374
+    t =   586.46s                                                                                             Find: Descendants matching type Alert
+    t =   586.47s                                                                                             Requesting snapshot of accessibility hierarchy for app with pid 1374
+    t =   586.70s                                                                                             Requesting snapshot of accessibility hierarchy for app with pid 1374
+/Users/runner/work/jarvis/jarvis/tools/tocco/DitoRobot.m:114: error: -[DitoRobot testRobot] : Failed to get matching snapshot: Find single matching element. Multiple matching elements found for <XCUIElementQuery: 0x11f4e7250>.
+Sparse tree of matches:
+→App element pid: 1374
+  ↳Window
+    ↳Other
+      ↳Alert
+        ↳Other
+          ↳Other
+            ↳Other
+              ↳ScrollView
+                ↳Other
+                  ↳Other
+                    ↳Button, identifier: 'kTCCServiceCalendar-allow-button', label: 'Allow Full Access'
+                      ↳Button, identifier: 'kTCCServiceCalendar-allow-button', label: 'Allow Full Access'
+Possibly caused by runtime issues:
+Automation type mismatch: computed Alert from legacy attributes vs Sheet from modern attribute. Input attributes and values: {
+    "XC_kAXXCAttributeAutomationType" = 3;
+    "XC_kAXXCAttributeElementBaseType" = "_UIAlertControllerPhoneTVMacView";
+    "XC_kAXXCAttributeElementType" = "_UIAlertControllerPhoneTVMacView";
+    "XC_kAXXCAttributeTraits" = 72057602627862528;
+}
+See test report attachments for more detail.
+    t =   589.24s                                                                                             Waiting 1.5s for Alert (First Match) to exist
+    t =   590.28s                                                                                                 Checking `Expect predicate `existsNoRetry == 1` for object Alert (First Match)`
+    t =   590.28s                                                                                                     Checking existence of `Alert (First Match)`
+    t =   590.33s                                                                                             Checking existence of `"Consenti" Button`
+    t =   590.43s                                                                                             Checking existence of `"Allow" Button`
+    t =   590.52s                                                                                             Checking existence of `"Consenti durante l’uso dell’app" Button`
+    t =   590.60s                                                                                             Checking existence of `"Allow While Using App" Button`
+    t =   590.67s                                                                                             Checking existence of `"Consenti accesso completo" Button`
+    t =   590.75s                                                                                             Checking existence of `"Allow Full Access" Button`
+    t =   590.83s                                                                                             Find the Alert (First Match)
+    t =   590.88s                                                                                             Find the "Allow Full Access" Button
+    t =   591.01s                                                                                                 Collecting debug information to assist test failure triage
+    t =   591.01s                                                                                                     Requesting snapshot of accessibility hierarchy for app with pid 1374
+    t =   591.17s                                                                                                 Requesting snapshot of accessibility hierarchy for app with pid 1374
+    t =   591.29s                                                                                                 Find: Descendants matching type Button
+    t =   591.29s                                                                                                 Find: Elements matching predicate '"Allow Full Access" IN identifiers'
+    t =   591.48s                                                                                                 Requesting snapshot of accessibility hierarchy for app with pid 1374
+    t =   591.62s                                                                                                 Find: Descendants matching type Button
+    t =   591.62s                                                                                                 Find: Elements matching predicate '"Allow Full Access" IN identifiers'
+    t =   591.62s                                                                                                 Requesting snapshot of accessibility hierarchy for app with pid 1374
+    t =   591.76s                                                                                                 Find: Descendants matching type Button
+    t =   591.76s                                                                                                 Requesting snapshot of accessibility hierarchy for app with pid 1374
+    t =   591.91s                                                                                                 Requesting snapshot of accessibility hierarchy for app with pid 1374
+    t =   592.03s                                                                                                 Find: Descendants matching type Alert
+    t =   592.04s                                                                                                 Requesting snapshot of accessibility hierarchy for app with pid 1374
+    t =   592.31s                                                                                                 Requesting snapshot of accessibility hierarchy for app with pid 1374
+/Users/runner/work/jarvis/jarvis/tools/tocco/DitoRobot.m:114: error: -[DitoRobot testRobot] : Failed to get matching snapshot: Find single matching element. Multiple matching elements found for <XCUIElementQuery: 0x11f4e7520>.
+Sparse tree of matches:
+→App element pid: 1374
+  ↳Window
+    ↳Other
+      ↳Alert
+        ↳Other
+          ↳Other
+            ↳Other
+              ↳ScrollView
+                ↳Other
+                  ↳Other
+                    ↳Button, identifier: 'kTCCServiceCalendar-allow-button', label: 'Allow Full Access'
+                      ↳Button, identifier: 'kTCCServiceCalendar-allow-button', label: 'Allow Full Access'
+Possibly caused by runtime issues:
+Automation type mismatch: computed Alert from legacy attributes vs Sheet from modern attribute. Input attributes and values: {
+    "XC_kAXXCAttributeAutomationType" = 3;
+    "XC_kAXXCAttributeElementBaseType" = "_UIAlertControllerPhoneTVMacView";
+    "XC_kAXXCAttributeElementType" = "_UIAlertControllerPhoneTVMacView";
+    "XC_kAXXCAttributeTraits" = 72057602627862528;
+}
+See test report attachments for more detail.
+    t =   594.46s                                                                                                 Waiting 1.5s for Alert (First Match) to exist
+    t =   595.52s                                                                                                     Checking `Expect predicate `existsNoRetry == 1` for object Alert (First Match)`
+    t =   595.53s                                                                                                         Checking existence of `Alert (First Match)`
+    t =   595.74s                                                                                                         Capturing element debug description
+    t =   595.98s                                                                                                     Checking existence of `Alert (First Match)`
+    t =   596.17s                                                                                                 Collecting debug information to assist test failure triage
+    t =   596.17s                                                                                                     Requesting snapshot of accessibility hierarchy for app with pid 1374
+    t =   614.11s                                                                                                 Waiting 1.5s for Alert (First Match) to exist
+    t =   615.15s                                                                                                     Checking `Expect predicate `existsNoRetry == 1` for object Alert (First Match)`
+    t =   615.15s                                                                                                         Checking existence of `Alert (First Match)`
+    t =   615.28s                                                                                                         Capturing element debug description
+    t =   615.62s                                                                                                     Checking existence of `Alert (First Match)`
+    t =   615.72s                                                                                                 Collecting debug information to assist test failure triage
+    t =   615.72s                                                                                                     Requesting snapshot of accessibility hierarchy for app with pid 1374
+    t =   617.31s                                                                                                 Waiting 1.5s for Alert (First Match) to exist
+    t =   618.35s                                                                                                     Checking `Expect predicate `existsNoRetry == 1` for object Alert (First Match)`
+    t =   618.35s                                                                                                         Checking existence of `Alert (First Match)`
+    t =   618.48s                                                                                                         Capturing element debug description
+    t =   618.82s                                                                                                     Checking existence of `Alert (First Match)`
+    t =   618.91s                                                                                                 Collecting debug information to assist test failure triage
+    t =   618.91s                                                                                                     Requesting snapshot of accessibility hierarchy for app with pid 1374
+    t =   620.54s                                                                                                 Waiting 1.5s for Alert (First Match) to exist
+    t =   621.57s                                                                                                     Checking `Expect predicate `existsNoRetry == 1` for object Alert (First Match)`
+    t =   621.57s                                                                                                         Checking existence of `Alert (First Match)`
+    t =   621.66s                                                                                                         Capturing element debug description
+    t =   622.05s                                                                                                     Checking existence of `Alert (First Match)`
+    t =   622.15s                                                                                                 Collecting debug information to assist test failure triage
+    t =   622.16s                                                                                                     Requesting snapshot of accessibility hierarchy for app with pid 1374
+    t =   623.80s                                                                                                 Waiting 1.5s for Alert (First Match) to exist
+    t =   624.82s                                                                                                     Checking `Expect predicate `existsNoRetry == 1` for object Alert (First Match)`
+    t =   624.82s                                                                                                         Checking existence of `Alert (First Match)`
+    t =   624.89s                                                                                                         Capturing element debug description
+    t =   625.31s                                                                                                     Checking existence of `Alert (First Match)`
+    t =   625.41s                                                                                                 Collecting debug information to assist test failure triage
+    t =   625.41s                                                                                                     Requesting snapshot of accessibility hierarchy for app with pid 1374
+    t =   627.03s                                                                                                 Waiting 1.5s for Alert (First Match) to exist
+    t =   628.07s                                                                                                     Checking `Expect predicate `existsNoRetry == 1` for object Alert (First Match)`
+    t =   628.07s                                                                                                         Checking existence of `Alert (First Match)`
+    t =   628.17s                                                                                                         Capturing element debug description
+    t =   628.53s                                                                                                     Checking existence of `Alert (First Match)`
+    t =   628.64s                                                                                                 Collecting debug information to assist test failure triage
+    t =   628.64s                                                                                                     Requesting snapshot of accessibility hierarchy for app with pid 1374
+    t =   630.28s                                                                                                 Waiting 1.5s for Alert (First Match) to exist
+    t =   631.32s                                                                                                     Checking `Expect predicate `existsNoRetry == 1` for object Alert (First Match)`
+    t =   631.32s                                                                                                         Checking existence of `Alert (First Match)`
+    t =   631.42s                                                                                                         Capturing element debug description
+    t =   631.79s                                                                                                     Checking existence of `Alert (First Match)`
+    t =   631.90s                                                                                                 Collecting debug information to assist test failure triage
+    t =   631.90s                                                                                                     Requesting snapshot of accessibility hierarchy for app with pid 1374
+    t =   633.58s                                                                                                 Waiting 1.5s for Alert (First Match) to exist
+    t =   634.60s                                                                                                     Checking `Expect predicate `existsNoRetry == 1` for object Alert (First Match)`
+    t =   634.60s                                                                                                         Checking existence of `Alert (First Match)`
+    t =   634.71s                                                                                                         Capturing element debug description
+    t =   635.08s                                                                                                     Checking existence of `Alert (First Match)`
+    t =   635.17s                                                                                                 Collecting debug information to assist test failure triage
+    t =   635.17s                                                                                                     Requesting snapshot of accessibility hierarchy for app with pid 1374
+    t =   636.78s                                                                                                 Waiting 1.5s for Alert (First Match) to exist
+    t =   637.83s                                                                                                     Checking `Expect predicate `existsNoRetry == 1` for object Alert (First Match)`
+    t =   637.83s                                                                                                         Checking existence of `Alert (First Match)`
+    t =   637.94s                                                                                                         Capturing element debug description
+    t =   638.28s                                                                                                     Checking existence of `Alert (First Match)`
+    t =   638.34s                                                                                                 Collecting debug information to assist test failure triage
+    t =   638.35s                                                                                                     Requesting snapshot of accessibility hierarchy for app with pid 1374
+    t =   639.91s                                                                                                 Waiting 1.5s for Alert (First Match) to exist
+    t =   640.93s                                                                                                     Checking `Expect predicate `existsNoRetry == 1` for object Alert (First Match)`
+    t =   640.93s                                                                                                         Checking existence of `Alert (First Match)`
+    t =   641.03s                                                                                                         Capturing element debug description
+    t =   641.42s                                                                                                     Checking existence of `Alert (First Match)`
+    t =   641.52s                                                                                                 Collecting debug information to assist test failure triage
+    t =   641.52s                                                                                                     Requesting snapshot of accessibility hierarchy for app with pid 1374
+    t =   643.15s                                                                                                 Waiting 1.5s for Alert (First Match) to exist
+    t =   644.20s                                                                                                     Checking `Expect predicate `existsNoRetry == 1` for object Alert (First Match)`
+    t =   644.20s                                                                                                         Checking existence of `Alert (First Match)`
+    t =   644.30s                                                                                                         Capturing element debug description
+    t =   644.66s                                                                                                     Checking existence of `Alert (First Match)`
+    t =   644.76s                                                                                                 Collecting debug information to assist test failure triage
+    t =   644.76s                                                                                                     Requesting snapshot of accessibility hierarchy for app with pid 1374
+    t =   646.37s                                                                                                 Waiting 1.5s for Alert (First Match) to exist
+    t =   647.40s                                                                                                     Checking `Expect predicate `existsNoRetry == 1` for object Alert (First Match)`
+    t =   647.40s                                                                                                         Checking existence of `Alert (First Match)`
+    t =   647.50s                                                                                                         Capturing element debug description
+    t =   647.88s                                                                                                     Checking existence of `Alert (First Match)`
+    t =   648.00s                                                                                                 Collecting debug information to assist test failure triage
+    t =   648.00s                                                                                                     Requesting snapshot of accessibility hierarchy for app with pid 1374
+    t =   649.65s                                                                                                 Waiting 1.5s for Alert (First Match) to exist
+    t =   650.68s                                                                                                     Checking `Expect predicate `existsNoRetry == 1` for object Alert (First Match)`
+    t =   650.68s                                                                                                         Checking existence of `Alert (First Match)`
+    t =   650.79s                                                                                                         Capturing element debug description
+    t =   651.16s                                                                                                     Checking existence of `Alert (First Match)`
+    t =   651.26s                                                                                                 Collecting debug information to assist test failure triage
+    t =   651.26s                                                                                                     Requesting snapshot of accessibility hierarchy for app with pid 1374
+    t =   652.86s                                                                                                 Waiting 1.5s for Alert (First Match) to exist
+    t =   653.92s                                                                                                     Checking `Expect predicate `existsNoRetry == 1` for object Alert (First Match)`
+    t =   653.92s                                                                                                         Checking existence of `Alert (First Match)`
+    t =   654.01s                                                                                                         Capturing element debug description
+    t =   654.37s                                                                                                     Checking existence of `Alert (First Match)`
+    t =   654.47s                                                                                                 Collecting debug information to assist test failure triage
+    t =   654.47s                                                                                                     Requesting snapshot of accessibility hierarchy for app with pid 1374
+    t =   656.06s                                                                                                 Waiting 1.5s for Alert (First Match) to exist
+    t =   657.08s                                                                                                     Checking `Expect predicate `existsNoRetry == 1` for object Alert (First Match)`
+    t =   657.08s                                                                                                         Checking existence of `Alert (First Match)`
+    t =   657.18s                                                                                                         Capturing element debug description
+    t =   657.57s                                                                                                     Checking existence of `Alert (First Match)`
+    t =   657.68s                                                                                                 Collecting debug information to assist test failure triage
+    t =   657.68s                                                                                                     Requesting snapshot of accessibility hierarchy for app with pid 1374
+    t =   659.28s                                                                                                 Waiting 1.5s for Alert (First Match) to exist
+    t =   660.35s                                                                                                     Checking `Expect predicate `existsNoRetry == 1` for object Alert (First Match)`
+    t =   660.35s                                                                                                         Checking existence of `Alert (First Match)`
+    t =   660.45s                                                                                                         Capturing element debug description
+    t =   660.79s                                                                                                     Checking existence of `Alert (First Match)`
+    t =   660.89s                                                                                                 Collecting debug information to assist test failure triage
+    t =   660.89s                                                                                                     Requesting snapshot of accessibility hierarchy for app with pid 1374
+    t =   662.50s                                                                                                 Waiting 1.5s for Alert (First Match) to exist
+    t =   663.53s                                                                                                     Checking `Expect predicate `existsNoRetry == 1` for object Alert (First Match)`
+    t =   663.53s                                                                                                         Checking existence of `Alert (First Match)`
+    t =   663.63s                                                                                                         Capturing element debug description
+    t =   664.00s                                                                                                     Checking existence of `Alert (First Match)`
+    t =   664.11s                                                                                                 Collecting debug information to assist test failure triage
+    t =   664.11s                                                                                                     Requesting snapshot of accessibility hierarchy for app with pid 1374
+    t =   665.69s                                                                                                 Waiting 1.5s for Alert (First Match) to exist
+    t =   666.73s                                                                                                     Checking `Expect predicate `existsNoRetry == 1` for object Alert (First Match)`
+    t =   666.73s                                                                                                         Checking existence of `Alert (First Match)`
+    t =   666.82s                                                                                                         Capturing element debug description
+    t =   667.20s                                                                                                     Checking existence of `Alert (First Match)`
+    t =   667.28s                                                                                                 Collecting debug information to assist test failure triage
+    t =   667.29s                                                                                                     Requesting snapshot of accessibility hierarchy for app with pid 1374
+    t =   668.91s                                                                                                 Waiting 1.5s for Alert (First Match) to exist
+    t =   669.95s                                                                                                     Checking `Expect predicate `existsNoRetry == 1` for object Alert (First Match)`
+    t =   669.95s                                                                                                         Checking existence of `Alert (First Match)`
+    t =   670.04s                                                                                                         Capturing element debug description
+    t =   670.42s                                                                                                     Checking existence of `Alert (First Match)`
+    t =   670.51s                                                                                                 Collecting debug information to assist test failure triage
+    t =   670.51s                                                                                                     Requesting snapshot of accessibility hierarchy for app with pid 1374
+    t =   672.12s                                                                                                 Waiting 1.5s for Alert (First Match) to exist
+    t =   673.17s                                                                                                     Checking `Expect predicate `existsNoRetry == 1` for object Alert (First Match)`
+    t =   673.17s                                                                                                         Checking existence of `Alert (First Match)`
+    t =   673.26s                                                                                                         Capturing element debug description
+    t =   673.63s                                                                                                     Checking existence of `Alert (First Match)`
+    t =   673.70s                                                                                                 Collecting debug information to assist test failure triage
+    t =   673.70s                                                                                                     Requesting snapshot of accessibility hierarchy for app with pid 1374
+    t =   675.26s                                                                                                 Waiting 1.5s for Alert (First Match) to exist
+    t =   676.30s                                                                                                     Checking `Expect predicate `existsNoRetry == 1` for object Alert (First Match)`
+    t =   676.30s                                                                                                         Checking existence of `Alert (First Match)`
+    t =   676.36s                                                                                                         Capturing element debug description
+    t =   676.77s                                                                                                     Checking existence of `Alert (First Match)`
+    t =   676.87s                                                                                                 Collecting debug information to assist test failure triage
+    t =   676.87s                                                                                                     Requesting snapshot of accessibility hierarchy for app with pid 1374
+    t =   678.46s                                                                                                 Waiting 1.5s for Alert (First Match) to exist
+    t =   679.55s                                                                                                     Checking `Expect predicate `existsNoRetry == 1` for object Alert (First Match)`
+    t =   679.55s                                                                                                         Checking existence of `Alert (First Match)`
+    t =   679.60s                                                                                                         Capturing element debug description
+    t =   679.97s                                                                                                     Checking existence of `Alert (First Match)`
+    t =   680.02s                                                                                                 Collecting debug information to assist test failure triage
+    t =   680.02s                                                                                                     Requesting snapshot of accessibility hierarchy for app with pid 1374
+    t =   681.60s                                                                                                 Waiting 1.5s for Alert (First Match) to exist
+    t =   682.65s                                                                                                     Checking `Expect predicate `existsNoRetry == 1` for object Alert (First Match)`
+    t =   682.65s                                                                                                         Checking existence of `Alert (First Match)`
+    t =   682.71s                                                                                                         Capturing element debug description
+    t =   683.12s                                                                                                     Checking existence of `Alert (First Match)`
+    t =   683.18s                                                                                                 Collecting debug information to assist test failure triage
+    t =   683.18s                                                                                                     Requesting snapshot of accessibility hierarchy for app with pid 1374
+    t =   685.10s                                                                                                 Waiting 1.5s for Alert (First Match) to exist
+    t =   686.15s                                                                                                     Checking `Expect predicate `existsNoRetry == 1` for object Alert (First Match)`
+    t =   686.15s                                                                                                         Checking existence of `Alert (First Match)`
+    t =   686.20s                                                                                                         Capturing element debug description
+    t =   686.62s                                                                                                     Checking existence of `Alert (First Match)`
+    t =   686.68s                                                                                                 Collecting debug information to assist test failure triage
+    t =   686.68s                                                                                                     Requesting snapshot of accessibility hierarchy for app with pid 1374
+    t =   688.96s                                                                                                 Waiting 1.5s for Alert (First Match) to exist
+    t =   690.02s                                                                                                     Checking `Expect predicate `existsNoRetry == 1` for object Alert (First Match)`
+    t =   690.02s                                                                                                         Checking existence of `Alert (First Match)`
+    t =   690.09s                                                                                                         Capturing element debug description
+    t =   690.47s                                                                                                     Checking existence of `Alert (First Match)`
+    t =   690.52s                                                                                                 Collecting debug information to assist test failure triage
+    t =   690.52s                                                                                                     Requesting snapshot of accessibility hierarchy for app with pid 1374
+    t =   692.83s                                                                                                 Waiting 1.5s for Alert (First Match) to exist
+    t =   693.89s                                                                                                     Checking `Expect predicate `existsNoRetry == 1` for object Alert (First Match)`
+    t =   693.89s                                                                                                         Checking existence of `Alert (First Match)`
+    t =   693.95s                                                                                                         Capturing element debug description
+    t =   694.34s                                                                                                     Checking existence of `Alert (First Match)`
+    t =   694.40s                                                                                                 Collecting debug information to assist test failure triage
+    t =   694.40s                                                                                                     Requesting snapshot of accessibility hierarchy for app with pid 1374
+    t =   696.72s                                                                                                 Waiting 1.5s for Alert (First Match) to exist
+    t =   697.75s                                                                                                     Checking `Expect predicate `existsNoRetry == 1` for object Alert (First Match)`
+    t =   697.75s                                                                                                         Checking existence of `Alert (First Match)`
+    t =   697.80s                                                                                                         Capturing element debug description
+    t =   698.23s                                                                                                     Checking existence of `Alert (First Match)`
+    t =   698.29s                                                                                                 Collecting debug information to assist test failure triage
+    t =   698.29s                                                                                                     Requesting snapshot of accessibility hierarchy for app with pid 1374
+    t =   700.59s                                                                                                 Waiting 1.5s for Alert (First Match) to exist
+    t =   701.62s                                                                                                     Checking `Expect predicate `existsNoRetry == 1` for object Alert (First Match)`
+    t =   701.62s                                                                                                         Checking existence of `Alert (First Match)`
+    t =   701.67s                                                                                                         Capturing element debug description
+    t =   702.10s                                                                                                     Checking existence of `Alert (First Match)`
+    t =   702.17s                                                                                                 Collecting debug information to assist test failure triage
+    t =   702.17s                                                                                                     Requesting snapshot of accessibility hierarchy for app with pid 1374
+    t =   704.48s                                                                                                 Waiting 1.5s for Alert (First Match) to exist
+    t =   705.52s                                                                                                     Checking `Expect predicate `existsNoRetry == 1` for object Alert (First Match)`
+    t =   705.52s                                                                                                         Checking existence of `Alert (First Match)`
+    t =   705.58s                                                                                                         Capturing element debug description
+    t =   705.99s                                                                                                     Checking existence of `Alert (First Match)`
+    t =   706.08s                                                                                                 Collecting debug information to assist test failure triage
+    t =   706.09s                                                                                                     Requesting snapshot of accessibility hierarchy for app with pid 1374
+    t =   708.89s                                                                                                 Waiting 1.5s for Alert (First Match) to exist
+    t =   709.93s                                                                                                     Checking `Expect predicate `existsNoRetry == 1` for object Alert (First Match)`
+    t =   709.93s                                                                                                         Checking existence of `Alert (First Match)`
+    t =   709.99s                                                                                                         Capturing element debug description
+    t =   710.39s                                                                                                     Checking existence of `Alert (First Match)`
+    t =   710.46s                                                                                                 Collecting debug information to assist test failure triage
+    t =   710.46s                                                                                                     Requesting snapshot of accessibility hierarchy for app with pid 1374
+    t =   712.80s                                                                                                 Waiting 1.5s for Alert (First Match) to exist
+    t =   713.84s                                                                                                     Checking `Expect predicate `existsNoRetry == 1` for object Alert (First Match)`
+    t =   713.84s                                                                                                         Checking existence of `Alert (First Match)`
+    t =   713.87s                                                                                                         Capturing element debug description
+    t =   714.30s                                                                                                     Checking existence of `Alert (First Match)`
+    t =   714.34s                                                                                                 Collecting debug information to assist test failure triage
+    t =   714.34s                                                                                                     Requesting snapshot of accessibility hierarchy for app with pid 1374
+    t =   716.62s                                                                                                 Waiting 1.5s for Alert (First Match) to exist
+    t =   717.65s                                                                                                     Checking `Expect predicate `existsNoRetry == 1` for object Alert (First Match)`
+    t =   717.65s                                                                                                         Checking existence of `Alert (First Match)`
+    t =   717.68s                                                                                                         Capturing element debug description
+    t =   718.13s                                                                                                     Checking existence of `Alert (First Match)`
+    t =   718.17s                                                                                                 Collecting debug information to assist test failure triage
+    t =   718.17s                                                                                                     Requesting snapshot of accessibility hierarchy for app with pid 1374
+    t =   720.44s                                                                                                 Waiting 1.5s for Alert (First Match) to exist
+    t =   721.49s                                                                                                     Checking `Expect predicate `existsNoRetry == 1` for object Alert (First Match)`
+    t =   721.49s                                                                                                         Checking existence of `Alert (First Match)`
+    t =   721.57s                                                                                                         Capturing element debug description
+    t =   721.95s                                                                                                     Checking existence of `Alert (First Match)`
+    t =   722.02s                                                                                                 Collecting debug information to assist test failure triage
+    t =   722.02s                                                                                                     Requesting snapshot of accessibility hierarchy for app with pid 1374
+    t =   724.35s                                                                                                 Waiting 1.5s for Alert (First Match) to exist
+    t =   725.38s                                                                                                     Checking `Expect predicate `existsNoRetry == 1` for object Alert (First Match)`
+    t =   725.38s                                                                                                         Checking existence of `Alert (First Match)`
+    t =   725.45s                                                                                                         Capturing element debug description
+    t =   725.86s                                                                                                     Checking existence of `Alert (First Match)`
+    t =   725.93s                                                                                                 Collecting debug information to assist test failure triage
+    t =   725.93s                                                                                                     Requesting snapshot of accessibility hierarchy for app with pid 1374
+    t =   780.51s Tear Down
+Test Case '-[DitoRobot testRobot]' failed (782.959 seconds).
+Test Suite 'DitoRobot' failed at 2026-12-26 10:30:04.400.
+	 Executed 1 test, with 24 failures (0 unexpected) in 782.959 (783.006) seconds
+Test Suite 'Dito.xctest' failed at 2026-12-26 10:30:04.435.
+	 Executed 1 test, with 24 failures (0 unexpected) in 782.959 (783.041) seconds
+Test Suite 'All tests' failed at 2026-12-26 10:30:04.436.
+	 Executed 1 test, with 24 failures (0 unexpected) in 782.959 (783.046) seconds
+2026-12-26 10:30:05.994 xcodebuild[20392:56961] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+2026-12-26 10:30:06.020 xcodebuild[20392:56961] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+2026-12-26 10:30:06.079 xcodebuild[20392:56961] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+2026-12-26 10:30:48.592 xcodebuild[20392:56961] [MT] IDETestOperationsObserverDebug: 933.979 elapsed -- Testing started completed.
+2026-12-26 10:30:48.592 xcodebuild[20392:56961] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-26 10:30:48.592 xcodebuild[20392:56961] [MT] IDETestOperationsObserverDebug: 933.979 sec, +933.979 sec -- end
+
+Test session results, code coverage, and logs:
+	/Users/runner/work/jarvis/jarvis/ddRobot/Logs/Test/Test-Dito-2026.12.26_10-15-14-+0000.xcresult
+
+Failing tests:
+	-[DitoRobot testRobot]
+	-[DitoRobot testRobot]
+	-[DitoRobot testRobot]
+	-[DitoRobot testRobot]
+	-[DitoRobot testRobot]
+	-[DitoRobot testRobot]
+	-[DitoRobot testRobot]
+	-[DitoRobot testRobot]
+	-[DitoRobot testRobot]
+	-[DitoRobot testRobot]
+	-[DitoRobot testRobot]
+	-[DitoRobot testRobot]
+	-[DitoRobot testRobot]
+	-[DitoRobot testRobot]
+	-[DitoRobot testRobot]
+	-[DitoRobot testRobot]
+	-[DitoRobot testRobot]
+	-[DitoRobot testRobot]
+	-[DitoRobot testRobot]
+	-[DitoRobot testRobot]
+	-[DitoRobot testRobot]
+	-[DitoRobot testRobot]
+	-[DitoRobot testRobot]
+	-[DitoRobot testRobot]
+
+** TEST EXECUTE FAILED **
+
+Testing started
