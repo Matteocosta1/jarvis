@@ -176,6 +176,12 @@ final class RegistaTocco: NSObject, ObservableObject {
         }
         if await manda() { return true }
         guard !robotMuto else { return false }
+        // la tastiera aperta copre il punto: si chiude e si riprova (non è un avviso di iOS)
+        if ganci?.tastiera() == true {
+            segna("R", "c'era la tastiera davanti")
+            ganci?.scrivi(false); await dormi(0.8)
+            if await manda() { return true }
+        }
         sordi += 1
         segna("R", "dita mai arrivate (\(sordi))")
         if sordi <= 5 { await comanda(["foto": "sordo-\(sordi)"]) }
