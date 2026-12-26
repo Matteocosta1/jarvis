@@ -225,6 +225,7 @@ final class RegistaTocco: NSObject, ObservableObject {
     /// Quello che si sposta mentre il dito corre: «bassa», «alta» il bordo sinistro della tab sullo schermo, «dito» quanto dice il gesto.
     static var traccia: [(t: Double, chi: String, x: Double)] = []
     static var registra = false
+    static var presaVista = false
     static func posto(_ chi: String, _ x: CGFloat) {
         guard registra else { return }
         traccia.append((t: CACurrentMediaTime(), chi: chi, x: Double(x)))

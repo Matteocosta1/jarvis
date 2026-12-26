@@ -913,6 +913,224 @@ extension RegistaTocco {
         g.palco.libera(true)
     }
 
+    // MARK: alla velocità di una mano
+
+    /// Le due tab coi gesti alla velocità vera (26 dic, notte: fino a ieri il simulatore consegnava ogni gesto in 83 ms).
+    func provaMano() async {
+        guard let g = ganci else { return }
+        let f = Filo.condiviso, p = Pagine.condivisa
+        func davanti() -> String { g.pila.voceDavanti?.sezione.nome ?? "-" }
+        func gira() -> Double { Double(g.palco.ruota.giro) }
+        let corta = "una riga di prova\nuna seconda riga\nuna terza riga"
+        let lunga = (1...16).map { "riga numero \($0) della prova" }.joined(separator: "\n")
+        /// La tab alta da capo: una notifica di tre righe, grande, a misura normale.
+        func alta(_ testo: String) async {
+            if !g.pila.voci.isEmpty { g.chiudiSezioni(); await dormi(1) }
+            _ = f.togliTutti()
+            f.scala = 1
+            await dormi(0.4)
+            f.mostra("prova-1", titolo: "Prova", riga: testo, sezione: "Meteo", suono: false, resta: true)
+            await dormi(1)
+            presi = []
+        }
+        func traccia(_ chi: String, verso: Double, _ gesto: [Punto]) async -> [String: Any] {
+            Self.traccia = []; Self.registra = true
+            await dita([gesto])
+            Self.registra = false
+            return Self.riassunto(chi, verso: verso)
+        }
+
+        // 1 · la alta, via con calma: la notifica resta da richiamare
+        for (durata, fine) in [(0.2, 90.0), (0.3, 90.0), (0.45, 90.0), (0.7, 90.0), (0.45, 109.0), (0.45, 60.0), (0.3, 40.0)] {
+            await alta(corta)
+            let q = f.rettScheda, mx = Double(q.midX), my = Double(q.minY)
+            let segue = await traccia("alta", verso: 1, Self.strada(CGPoint(x: mx - 60, y: my + 84), CGPoint(x: mx + fine, y: my + 88), durata: durata, fermo: (0.02, 0.25)))
+            await dormi(1)
+            let via = !f.aperta, quanti = f.argomenti.count
+            if via { _ = f.richiama(muto: true); await dormi(0.8) }
+            esito("mano-alta-via", ["durata": durata, "fine": fine, "via": via, "argomenti": quanti, "vuota": f.vuota, "davanti": davanti(), "presi": presi.joined(separator: ","), "segue": segue])
+        }
+        // 2 · la alta tirata a metà: torna al suo posto, niente fissata né aperta
+        for durata in [0.3, 0.8] {
+            await alta(corta)
+            let q = f.rettScheda, mx = Double(q.midX), my = Double(q.minY)
+            let segue = await traccia("alta", verso: 1, Self.strada(CGPoint(x: mx - 60, y: my + 84), CGPoint(x: mx, y: my + 86), durata: durata, fermo: (0.02, 0.15)))
+            await dormi(0.8)
+            esito("mano-alta-meta", ["durata": durata, "aperta": f.aperta, "argomenti": f.argomenti.count, "x": [Double(q.minX), Double(f.rettScheda.minX)], "fisso": f.visti.first?.fisso ?? false, "davanti": davanti(), "segue": segue])
+        }
+        // 3 · a sinistra: chiude l'argomento
+        for durata in [0.25, 0.6] {
+            await alta(corta)
+            let q = f.rettScheda, mx = Double(q.midX), my = Double(q.minY)
+            await dita([Self.strada(CGPoint(x: mx + 50, y: my + 84), CGPoint(x: mx - 60, y: my + 88), durata: durata)])
+            await dormi(1)
+            esito("mano-alta-sinistra", ["durata": durata, "argomenti": f.argomenti.count, "vuota": f.vuota, "davanti": davanti(), "presi": presi.joined(separator: ",")])
+        }
+        // 4 · il tocco di una mano sulla riga, la pressione, la testata
+        for (durata, dx, dy) in [(0.1, 0.0, 0.0), (0.14, 2.0, 2.0), (0.2, 3.0, 3.0)] {
+            await alta(corta)
+            let q = f.rettScheda, a = CGPoint(x: q.midX - 40, y: q.minY + 84)
+            await dita([Self.strada(a, CGPoint(x: Double(a.x) + dx, y: Double(a.y) + dy), durata: durata)])
+            await dormi(1.4)
+            esito("mano-alta-tocco", ["durata": durata, "scivola": dx, "davanti": davanti(), "presi": presi.joined(separator: ",")])
+        }
+        await alta(corta)
+        do {
+            let q = f.rettScheda, a = CGPoint(x: q.midX - 40, y: q.minY + 84)
+            let ferma: [Punto] = [(t: 0.0, x: Double(a.x), y: Double(a.y)), (t: 0.7, x: Double(a.x), y: Double(a.y))]
+            await dita([ferma])
+            await dormi(0.8)
+            esito("mano-alta-pressione", ["fisso": f.visti.first?.fisso ?? false, "davanti": davanti()])
+        }
+        // 5 · la lista lunga scorre, e non apre né fissa
+        for durata in [0.2, 0.5, 0.9] {
+            await alta(lunga)
+            let q = f.rettScheda
+            guard let l = listaIn(q) else { esito("mano-alta-lista", ["errore": "nessuna lista"]); break }
+            await dita([Self.strada(CGPoint(x: q.midX, y: q.maxY - 26), CGPoint(x: q.midX + 5, y: q.maxY - 146), durata: durata)])
+            await dormi(0.7)
+            esito("mano-alta-lista", ["durata": durata, "punti": Double(l.contentOffset.y), "fisso": f.visti.first?.fisso ?? false, "aperta": f.aperta, "davanti": davanti()])
+        }
+        // 6 · lo zoom: a casa, con un dito fuori, con la bassa aperta, sopra una sezione; poi la parte ingrandita sotto il dito; poi si stringe
+        for caso in ["casa", "fuori", "bassa", "sezione"] {
+            await alta(corta)
+            if caso == "sezione" { await apri(.meteo); await dormi(1) }
+            if caso == "bassa" { p.apri(davanti: 0); await dormi(1) }
+            presi = []
+            let q = f.rettScheda, x = Double(q.midX) - 16, y = Double(q.midY), g0 = gira()
+            var uno: [Punto] = Self.strada(CGPoint(x: x, y: y), CGPoint(x: x - 60, y: y - 6), durata: 0.7)
+            var due: [Punto] = Self.strada(CGPoint(x: x + 32, y: y), CGPoint(x: x + 92, y: y + 6), durata: 0.7)
+            if caso == "fuori" {
+                let sotto = Double(q.maxY)
+                uno = Self.strada(CGPoint(x: x, y: y + 10), CGPoint(x: x, y: y - 30), durata: 0.7)
+                due = Self.strada(CGPoint(x: x, y: sotto + 30), CGPoint(x: x, y: sotto + 130), durata: 0.7)
+            }
+            await dita([uno, due])
+            await dormi(0.9)
+            let grande = Double(f.scala), r = f.rettScheda, tira = Double(g.tendina().tira), g1 = gira()
+            await comanda(["foto": "mano-zoom-" + caso])
+            // un dito sulla parte che prima era fuori dalla tab
+            var gira2 = g1
+            if grande > 1.2 {
+                await dita([Self.strada(CGPoint(x: Double(r.minX) + 18, y: Double(r.maxY) - 12), CGPoint(x: Double(r.minX) + 22, y: Double(r.maxY) - 62), durata: 0.4)])
+                await dormi(0.6)
+                gira2 = gira()
+            }
+            let cx = Double(f.rettScheda.midX), cy = Double(f.rettScheda.minY) + 70
+            await dita([Self.strada(CGPoint(x: cx - 90, y: cy), CGPoint(x: cx - 16, y: cy), durata: 0.7), Self.strada(CGPoint(x: cx + 90, y: cy), CGPoint(x: cx + 16, y: cy), durata: 0.7)])
+            await dormi(0.9)
+            esito("mano-alta-zoom", ["caso": caso, "grande": grande, "piccola": Double(f.scala), "prima": Self.quadro(q), "dopo": Self.quadro(r), "aperta": f.aperta, "argomenti": f.argomenti.count,
+                                     "ruota": [g0, g1, gira2, gira()], "tendina": tira, "davanti": davanti(), "presi": presi.joined(separator: ",")])
+            f.scala = 1
+            if p.su { p.chiudi(muto: true); await dormi(0.6) }
+        }
+        // 7 · il richiamo dal bordo destro
+        for durata in [0.2, 0.45] {
+            await alta(corta)
+            f.rimandaVia(); await dormi(0.8)
+            let b = GestoFascia.filo.rett
+            await dita([Self.strada(CGPoint(x: 389, y: Double(b.midY)), CGPoint(x: 280, y: Double(b.midY) + 8), durata: durata)])
+            await dormi(0.8)
+            esito("mano-alta-richiamo", ["durata": durata, "aperta": f.aperta, "vuota": f.vuota, "davanti": davanti()])
+        }
+        _ = f.togliTutti()
+        await dormi(0.5)
+
+        // ── LA BASSA, con quattro pagine aperte
+        await pulito()
+        await apri(.meteo); await apri(.spesa); await apri(.costi); await apri(.briefing)
+        g.naviga.chiesta = .aggancio
+        await fermo(per: 0.6)
+        func bassa(_ i: Int, piccola: Bool = false) async {
+            if g.pila.voceDavanti != nil { g.naviga.chiesta = .aggancio; await fermo(per: 0.6) }
+            if p.su { p.chiudi(muto: true); await dormi(0.5) }
+            p.apri(davanti: i); await dormi(0.7)
+            if piccola { p.stringi(true); await dormi(0.5) }
+            presi = []
+        }
+        // 8 · tirata a metà: segue il dito e torna; tirata tutta: va via
+        for (dove, y, i) in [("testa", 34.0, 1), ("piede", 143.0, 1), ("carte finite", 85.0, 3)] {
+            for (durata, quanto) in [(0.5, 44.0), (0.25, 44.0), (0.5, 100.0), (0.25, 100.0)] {
+                await bassa(i)
+                let q = p.rett, x = Double(q.midX) + 20
+                let segue = await traccia("bassa", verso: -1, Self.strada(CGPoint(x: x, y: Double(q.minY) + y), CGPoint(x: x - quanto, y: Double(q.minY) + y + 3), durata: durata, fermo: (0.02, 0.1)))
+                let dito = Self.riassunto("dito", verso: -1)
+                await dormi(0.7)
+                esito("mano-bassa-via", ["dove": dove, "durata": durata, "quanto": quanto, "su": p.su, "voci": g.pila.voci.count, "off": p.off, "davanti": davanti(), "segue": segue, "dito": dito])
+            }
+        }
+        // 9 · piccola: tirata a metà, via, toccata
+        for (durata, quanto) in [(0.5, 40.0), (0.3, 90.0), (0.12, 2.0)] {
+            await bassa(1, piccola: true)
+            let q = p.rett, x = Double(q.midX) + 10
+            let segue = await traccia("bassa", verso: -1, Self.strada(CGPoint(x: x, y: Double(q.maxY) - 14), CGPoint(x: x - quanto, y: Double(q.maxY) - 13), durata: durata, fermo: (0.02, 0.1)))
+            await dormi(0.7)
+            esito("mano-bassa-piccola", ["durata": durata, "quanto": quanto, "su": p.su, "piccola": p.piccola, "davanti": davanti(), "segue": segue])
+        }
+        // 10 · le carte: scorrono piano, si alzano a metà, si prendono
+        for (i, dx, durata) in [(1, -36.0, 0.5), (2, 36.0, 0.5), (1, -30.0, 0.2)] {
+            await bassa(i)
+            let q = p.rett
+            await dita([Self.strada(CGPoint(x: q.midX, y: q.minY + 85), CGPoint(x: Double(q.midX) + dx, y: Double(q.minY) + 86), durata: durata)])
+            await dormi(1)
+            esito("mano-bassa-carte", ["da": i, "dx": dx, "durata": durata, "off": p.off, "su": p.su, "davanti": davanti()])
+        }
+        await bassa(1)
+        do {
+            let q = p.rett
+            await dita([Self.strada(CGPoint(x: q.midX, y: q.minY + 90), CGPoint(x: q.midX + 1, y: q.minY + 72), durata: 0.4, fermo: (0.02, 0.12))])
+            await dormi(0.8)
+            esito("mano-bassa-alza", ["quanto": 18, "voci": g.pila.voci.count, "su": p.su, "davanti": davanti()])
+        }
+        await bassa(1)
+        do {
+            let q = p.rett, a = CGPoint(x: q.midX, y: q.minY + 88)
+            let ax = Double(a.x), ay = Double(a.y)
+            Self.presaVista = false
+            let guarda = Task { @MainActor in
+                for _ in 0..<60 {
+                    if Trascina.condiviso.attiva { Self.presaVista = true; break }
+                    try? await Task.sleep(for: .milliseconds(25))
+                }
+            }
+            let presa: [Punto] = [(t: 0.0, x: ax, y: ay), (t: 0.7, x: ax, y: ay), (t: 0.8, x: ax + 6, y: ay - 6), (t: 1.0, x: ax + 3, y: ay - 2)]
+            await dita([presa])
+            guarda.cancel()
+            await dormi(1)
+            esito("mano-bassa-presa", ["presa": Self.presaVista, "tornata": p.in3V.isEmpty, "voci": g.pila.voci.count, "su": p.su, "davanti": davanti()])
+        }
+        for d in [0.0, 3.0] {
+            await bassa(1)
+            let q = p.rett
+            await dita([Self.strada(CGPoint(x: q.midX, y: q.minY + 85), CGPoint(x: Double(q.midX) + d, y: Double(q.minY) + 85 + d), durata: 0.12)])
+            await dormi(1.2)
+            esito("mano-bassa-apre", ["scivola": d, "davanti": davanti(), "su": p.su])
+        }
+        // 11 · lo zoom della bassa, e poi tirarla via da ingrandita
+        await bassa(1)
+        do {
+            let q = p.rett, y = Double(q.midY) + 10
+            await dita([Self.strada(CGPoint(x: Double(q.midX) - 14, y: y), CGPoint(x: Double(q.midX) - 40, y: y - 4), durata: 0.7), Self.strada(CGPoint(x: Double(q.midX) + 14, y: y), CGPoint(x: Double(q.midX) + 60, y: y + 4), durata: 0.7)])
+            await dormi(0.9)
+            let grande = Double(p.scala), r = p.rett
+            await comanda(["foto": "mano-zoom-pagine"])
+            let segue = await traccia("bassa", verso: -1, Self.strada(CGPoint(x: Double(r.midX), y: Double(r.maxY) - 16), CGPoint(x: Double(r.midX) - 44, y: Double(r.maxY) - 15), durata: 0.5, fermo: (0.02, 0.1)))
+            await dormi(0.7)
+            esito("mano-bassa-zoom", ["grande": grande, "prima": Self.quadro(q), "dopo": Self.quadro(r), "su": p.su, "off": p.off, "davanti": davanti(), "segue": segue])
+            p.scala = 1
+        }
+        // 12 · il richiamo dal bordo sinistro
+        for durata in [0.2, 0.45] {
+            await bassa(1)
+            p.chiudi(muto: true); await dormi(0.6)
+            let b = GestoFascia.pagine.rett
+            await dita([Self.strada(CGPoint(x: 4, y: Double(b.midY)), CGPoint(x: 104, y: Double(b.midY) + 8), durata: durata)])
+            await dormi(0.8)
+            esito("mano-bassa-richiamo", ["durata": durata, "su": p.su, "davanti": davanti()])
+        }
+        await pulito()
+    }
+
     /// La tab alta coi gesti lenti (il Mac di GitHub consegna pochi movimenti al secondo: un gesto svelto arriva in uno o due scatti) e le novità
     /// della MARK XVI che su un telefono, vero o finto, non si erano ancora viste: zoom a due dita, posto ai cerchi, rullo dei nomi.
     func provaLenta() async {
