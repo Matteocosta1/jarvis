@@ -1104,6 +1104,14 @@ final class Filo: ObservableObject {
         return Date().timeIntervalSince(s) < 1.2
     }
 
+    /// 26 dic: il dito corre di lato sulla tab (la manda via, o chiude un argomento): alzandosi sopra una riga non la apre, uno swipe non è un tocco
+    /// (visto sull'iPhone virtuale: mandata via la tab, si apriva anche la sezione della riga). Scade da sola: 0,8 s dall'ultimo movimento, 0,25 s
+    /// dal dito alzato.
+    private var corsaFino = Date.distantPast
+    var corsa: Bool { Date() < corsaFino }
+    func corre() { corsaFino = Date().addingTimeInterval(0.8) }
+    func corsaFinita() { corsaFino = min(corsaFino, Date().addingTimeInterval(0.25)) }
+
     /// 14 nov: una frase di JARVIS comincia a suonare (Jarvis.suonoIniziato): la riga della tab di cui parla si accende.
     func voceIniziata(_ frase: String) {
         let t = Filo.piega(TagVoce.togli(frase))

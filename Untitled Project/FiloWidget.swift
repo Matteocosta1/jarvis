@@ -470,6 +470,7 @@ private struct SchedaFilo: View {
             DragGesture(minimumDistance: 20)
                 .updating($trascina) { _, stato, _ in stato = true }
                 .onChanged { v in
+                    if abs(v.translation.width) > abs(v.translation.height) * 1.5 { Filo.condiviso.corre() }      // 26 dic: alzandosi non apre la riga
                     guard !andata else { return }
                     // 5 dic: col pizzico la tab non scivola; 14.0 (36): nemmeno mentre il dito gira la stanza di LiDAR
                     if ZoomTab.tocchiFermi || Trascina.condiviso.attiva || GiraModello.attivo { dx = 0; return }
@@ -505,6 +506,7 @@ private struct SchedaFilo: View {
         })
         .onChange(of: trascina) { _, v in
             Filo.condiviso.toccato(v, da: "trascina")                     // finito (o interrotto): altri 2,8 secondi
+            if !v { Filo.condiviso.corsaFinita() }
             // 15.0 (8): andata via, il dito che si alza non la riporta indietro (sta scivolando fuori dallo schermo)
             if !v, dx != 0, !nascosta { withAnimation(.easeOut(duration: 0.2)) { dx = 0 } }
         }
@@ -704,6 +706,7 @@ private struct ArgomentoVista: View {
         Button {
             guard !Filo.condiviso.consumaSveglia() else { return }       // era compatta: il tocco l'ha solo riaperta
             guard !Filo.condiviso.consumaFissa() else { return }         // 21 nov: la pressione lunga ha appena fissato
+            guard !Filo.condiviso.corsa else { return }                  // 26 dic: era uno swipe, non un tocco
             guard !ZoomTab.tocchiFermi else { return }                    // 5 dic: il dito che si alza dal pizzico non apre la sezione
             // 5 dic (il signore, 06:11: «spesso si apre FOTO»; scelta delle 06:12: «solo le foto si toccano»): la riga sopra le foto
             // non apre FOTO; si toccano le foto (il visore). FOTO si apre a voce o dalla sua icona
