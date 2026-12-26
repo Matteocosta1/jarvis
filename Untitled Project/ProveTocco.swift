@@ -718,7 +718,7 @@ extension RegistaTocco {
             esito("pila-tocco", ["d": d, "apre": scelta, "modo": "\(g.naviga.modo)"])
         }
         // su dal basso: quanto e quanto veloce per arrivare alle pagine o al reattore
-        for (corsa, durata) in [(60.0, 0.10), (120, 0.12), (200, 0.2), (260, 0.45), (200, 0.6), (90, 0.4), (30, 0.05)] {
+        for (corsa, durata) in [(60.0, 0.10), (60, 0.06), (80, 0.08), (120, 0.12), (120, 0.07), (200, 0.2), (260, 0.45), (200, 0.6), (90, 0.4), (30, 0.05)] {
             if g.naviga.modo == .sfoglio { g.naviga.chiesta = .esci; await fermo(per: 0.4) }
             if g.pila.voceDavanti == nil { await apri(.costi) }
             await dita([Self.strada(CGPoint(x: 196, y: 790), CGPoint(x: 196, y: 790 - corsa), durata: durata)])
