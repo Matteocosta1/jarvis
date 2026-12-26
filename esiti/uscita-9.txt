@@ -1,0 +1,62 @@
+ALTA 1798312027.050 variante 9 · iOS 27.2
+ALTA 1798312028.863 schermata 1 sezione false
+StratoFilo: @self, @identity, _filo changed.
+ALTA 1798312029.279 corpo 1: visti 0 vuota false alto 117.0 sezione false daParte false stesso true
+StratoFilo: _filo changed.
+ALTA 1798312030.600 corpo 2: visti 0 vuota false alto 117.0 sezione false daParte false stesso true
+ALTA 1798312030.654 sonda: visti 0 sottoIcone 0.0
+ALTA 1798312030.707 parte
+ALTA 1798312031.356 schermata 2 sezione false
+ALTA 1798312032.189 schermata 3 sezione false
+ALTA 1798312032.204 sonda: visti 0 sottoIcone 117.16666666666666
+ALTA 1798312032.243 schermata 4 sezione false
+ALTA 1798312032.267 sonda: visti 0 sottoIcone 116.16666666666666
+ALTA 1798312034.339 schermata 5 sezione false
+ALTA 1798312034.363 schermata 6 sezione false
+ALTA 1798312035.016 schermata 7 sezione false
+ALTA 1798312035.381 schermata 8 sezione false
+ALTA 1798312035.825 schermata 9 sezione false
+ALTA 1798312035.924 schermata 10 sezione false
+ALTA 1798312036.075 schermata 11 sezione false
+ALTA 1798312036.165 schermata 12 sezione false
+ALTA 1798312036.408 schermata 13 sezione false
+ALTA 1798312036.486 schermata 14 sezione false
+ALTA 1798312036.628 schermata 15 sezione false
+ALTA 1798312036.818 schermata 16 sezione false
+ALTA 1798312036.906 schermata 17 sezione false
+ALTA 1798312037.070 schermata 18 sezione false
+ALTA 1798312037.177 schermata 19 sezione false
+ALTA 1798312037.427 schermata 20 sezione false
+ALTA 1798312037.873 schermata 21 sezione false
+ALTA 1798312039.607 schermata 22 sezione false
+ALTA 1798312039.667 schermata 23 sezione false
+ALTA 1798312039.688 sonda: visti 0 sottoIcone 117.16666666666666
+ALTA 1798312047.094 schermata 24 sezione false
+ALTA 1798312047.507 schermata 25 sezione false
+ALTA 1798312047.992 schermata 26 sezione false
+ALTA 1798312048.646 schermata 27 sezione false
+ALTA 1798312048.840 schermata 28 sezione false
+ALTA 1798312049.539 schermata 29 sezione false
+ALTA 1798312049.964 schermata 30 sezione false
+ALTA 1798312049.991 schermata 31 sezione false
+ALTA 1798312050.398 schermata 32 sezione false
+ALTA 1798312051.689 schermata 33 sezione false
+ALTA 1798312051.815 schermata 34 sezione false
+ALTA 1798312054.216 STATO 0 prima: aperta false fuoco true visti 0 vuota false daParte false sottoIcone 117.16666666666666 scheda (0.0, 0.0, 0.0, 0.0) tasti (0.0, 0.0, 0.0, 0.0) fascia (359.8500000000001, 113.0, 38.0, 64.0) sezione false corpi 2 annunci 3 schermate 34
+ALTA 1798312056.005 sonda: visti 1 sottoIcone 117.16666666666666
+ALTA 1798312059.124 STATO 1 mostrata: aperta true fuoco true visti 1 vuota false daParte false sottoIcone 117.16666666666666 scheda (0.0, 0.0, 0.0, 0.0) tasti (0.0, 0.0, 0.0, 0.0) fascia (359.8500000000001, 113.0, 38.0, 64.0) sezione false corpi 2 annunci 7 schermate 34
+ALTA 1798312060.918 sonda: visti 1 sottoIcone 117.16666666666666
+ALTA 1798312062.631 STATO 2 dopo un annuncio a mano: aperta true fuoco true visti 1 vuota false daParte false sottoIcone 117.16666666666666 scheda (0.0, 0.0, 0.0, 0.0) tasti (0.0, 0.0, 0.0, 0.0) fascia (359.8500000000001, 113.0, 38.0, 64.0) sezione false corpi 2 annunci 8 schermate 34
+ALTA 1798312064.015 schermata 35 sezione false
+ALTA 1798312064.057 schermata 36 sezione true
+ALTA 1798312065.601 schermata 37 sezione true
+ALTA 1798312069.022 STATO 3 sezione davanti: aperta true fuoco true visti 1 vuota false daParte false sottoIcone 117.16666666666666 scheda (0.0, 0.0, 0.0, 0.0) tasti (0.0, 0.0, 0.0, 0.0) fascia (359.8500000000001, 113.0, 38.0, 64.0) sezione true corpi 2 annunci 8 schermate 37
+ALTA 1798312071.199 schermata 38 sezione true
+ALTA 1798312071.221 schermata 39 sezione false
+ALTA 1798312071.240 schermata 40 sezione false
+ALTA 1798312074.300 STATO 4 sezione chiusa: aperta true fuoco true visti 1 vuota false daParte false sottoIcone 117.16666666666666 scheda (0.0, 0.0, 0.0, 0.0) tasti (0.0, 0.0, 0.0, 0.0) fascia (359.8500000000001, 113.0, 38.0, 64.0) sezione false corpi 2 annunci 8 schermate 40
+ALTA 1798312076.196 sonda: visti 0 sottoIcone 117.16666666666666
+ALTA 1798312078.270 STATO 5 via: aperta false fuoco true visti 0 vuota false daParte false sottoIcone 117.16666666666666 scheda (0.0, 0.0, 0.0, 0.0) tasti (0.0, 0.0, 0.0, 0.0) fascia (359.8500000000001, 113.0, 38.0, 64.0) sezione false corpi 2 annunci 13 schermate 40
+ALTA 1798312079.638 sonda: visti 1 sottoIcone 117.16666666666666
+ALTA 1798312082.719 STATO 6 richiamata: aperta true fuoco true visti 1 vuota false daParte false sottoIcone 117.16666666666666 scheda (0.0, 0.0, 0.0, 0.0) tasti (0.0, 0.0, 0.0, 0.0) fascia (359.8500000000001, 113.0, 38.0, 64.0) sezione false corpi 2 annunci 18 schermate 40
+ALTA 1798312085.266 fine

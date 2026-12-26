@@ -1,0 +1,2 @@
+--- /tmp/alta/errori-9.log      355
+   1 Untitled Project[23275:64266] [error] Cycle detected through attribute: 27216
