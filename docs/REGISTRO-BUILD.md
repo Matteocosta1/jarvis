@@ -5340,18 +5340,76 @@ Il numero resta 16.0 (1): sul telefono non è ancora arrivata (0 gettoni per le 
   2. **Che si ripete:** «ogni mattina alle 8», «dal lunedì al venerdì alle 7 e mezza», «tutti i giorni tranne la domenica», «ogni lunedì e giovedì», «dal 7 gennaio», «fino al 6», «per tre giorni» → «La chiamo ogni mattina alle 8:00, Sir.»
   3. **Una data:** «il 28 alle 9», «lunedì 28», «il 3 gennaio», «tra una settimana», «a Capodanno a mezzanotte» → «La chiamo lunedì 28 dicembre alle 9:00, Sir.» Fino a un anno; il 31 febbraio e i giorni passati li dice.
   4. **Spostare:** «sposta la chiamata delle 8 alle 9», «rimandala a lunedì», «anticipala di mezz'ora», «chiamami alle 9 invece che alle 8» → «Spostata, Sir: la chiamo domani alle 9:00.»
-  5. **Un giorno solo di quelle fisse:** «domani non chiamarmi» → «Domani non la chiamo, Sir. Riprendo lunedì alle 8:00.» Senza il giorno («annulla la chiamata di ogni mattina») la toglie tutta, e lo dice.
-  6. **Ripensarci subito dopo:** «no, alle 9», «spostala a lunedì», «annullala» valgono per la chiamata appena detta (solo la frase dopo, entro un minuto e mezzo). Se ce ne sono più d'una chiede quale, e capisce «quella delle 8», «la prima», «tutte e due».
+  5. **Quelle fisse si ritoccano parlando:** «domani non chiamarmi» → «Domani non la chiamo, Sir. Riprendo lunedì alle 8:00.»; «non chiamarmi fino a lunedì», «per tre giorni», «dal 2 al 6 gennaio», «la prossima settimana», «sono in ferie fino al 7 gennaio, non
+     chiamarmi» → «Da domani a mercoledì 6 gennaio non la chiamo, Sir. Riprendo giovedì 7 gennaio alle 8:00.» (al massimo un mese); «il sabato e la domenica non chiamarmi» → «Va bene, Sir: la chiamo dal lunedì al venerdì alle 8:00.»; «da lunedì non chiamarmi più»;
+     «riprendi a chiamarmi». Senza il giorno («annulla la chiamata di ogni mattina») la toglie tutta, e lo dice.
+  6. **Più d'una in una frase:** «domani e dopodomani alle 8», «il 28 e il 29 alle 9», «lunedì, mercoledì e venerdì», «ogni mattina alle 8 e ogni sera alle 10» → «La chiamo domani e lunedì alle 8:00, Sir.»
+  7. **Ripensarci subito dopo** (solo la frase dopo, entro un minuto e mezzo): «no, alle 9», «no, ogni mattina», «solo domani», «tranne la domenica», «anche lunedì», «spostala a lunedì», «annullala». Se quel giorno ce n'è già una vicina lo dice («La chiamo domani
+     alle 9:00, Sir, oltre che alle 8:00.»), e «solo alle 9» toglie l'altra. Se ce ne sono più d'una chiede quale, e capisce «quella delle 8», «la prima», «tutte e due».
+  8. **Il telefono che non si trova:** «non trovo il telefono, chiamami», «fai squillare il telefono» → squilla.
+  9. Il motivo lo ridice col Lei: «per svegliarmi» → «per svegliarla», «per la mia visita» → «per la sua visita».
 - **Com'è fatto:** tutto in `ComandoChiamata.swift`. I giorni detti con più parole diventano una parola sola prima di guardare la frase («il 28 dicembre» → `28/12`, «ogni lunedì e giovedì» → `@14`, «tranne la domenica» → `!0`), così il resto del codice li tratta
-  come «domani». `Jarvis 2.swift`, `DialogoVivo.swift` e il codice dell'orologio non sono cambiati. Costa 0,11 ms a frase (prima 0,05), misurati qui.
+  come «domani». `Jarvis 2.swift`, `DialogoVivo.swift` e il codice dell'orologio non sono cambiati. Una frase che non parla di chiamate costa meno di prima (0,03 ms invece di 0,07), una chiamata 0,16: misurati qui.
 - **Server** (`jarvis-app`): colonna `regola` in `jarvis_chiamate` (`supabase/sql/2026-12-26-chiamate-fisse.sql`, già applicata; null = una volta sola), `ch_programma` con `regola` o `adesso`, `ch_annulla` con `ids` e `salta`, `ch_sposta`. Nel giro di ogni minuto
-  una fissa passa alla volta dopo e resta in attesa; due chiamate allo stesso minuto sono una telefonata sola, coi due motivi.
+  una fissa passa alla volta dopo e resta in attesa; due chiamate allo stesso minuto sono una telefonata sola, coi due motivi. La stessa ora ridetta con altri giorni («dal lunedì al venerdì alle 8» quando c'è «ogni mattina alle 8») cambia quella che c'è, e JARVIS
+  dice «solo»; con un altro motivo sono due.
 - **Sbagliate prima, corrette insieme:** «scrivi a Matteo: annulla la chiamata delle 8» annullava quella di JARVIS; «chiamami alle 8 ogni mattina», «il 3 gennaio chiamami alle 10», «tra una settimana alle 9» finivano a domani;
   «annulla la chiamata delle 8 di sera» prendeva anche le 8 del mattino, quella di mezzanotte anche mezzogiorno.
-- **Non le sa fare, e lo dice:** ogni ora, ogni due settimane, ogni mese, «fino a lunedì non chiamarmi». Con due orari in una frase prende il primo. «Aggiungi il latte e chiamami alle 8» fa solo la chiamata, come prima.
+- **Non le sa fare, e lo dice:** ogni ora, ogni due settimane, ogni mese, «tutte tranne quella delle 8», «fino alle 10», una pausa di più di un mese, «a fine mese» (chiede il giorno). «Aggiungi il latte e chiamami alle 8» fa solo la chiamata, come prima.
 - **Impostazioni › Chiamate:** l'elenco dice anche quelle fisse («Ogni mattina 8:00 · da giovedì 7 gennaio»); il resto della pagina è uguale.
-- **Prove:** voce 674 (200 nuove, tre a tappeto); server `supabase/prove/prova-chiamate.ts`, 39 casi col codice vero e un database finto (ora legale, ultimo giorno, due nello stesso minuto, server fermo). In sessione: 569.265 frasi costruite, tutte giuste, 1,5 milioni
-  di frasi a caso senza un blocco né una data assurda, 73 dialoghi interi (app vera e server vero su un orologio finto). `tutto.sh` verde, i 2 punti nuovi del giro letti.
+- **Prove:** voce 833 (359 nuove, tre a tappeto); server `supabase/prove/prova-chiamate.ts`, 46 casi col codice vero e un database finto (ora legale, ultimo giorno, due nello stesso minuto, server fermo). **Nuova prova fissa** `tools/controlli/chiamate/`:
+  62 dialoghi interi, 370 controlli, con l'app vera (ChiamateAVoce) che parla col server vero su un orologio fermo; sta in `tutto.sh`. In sessione: 608.145 frasi costruite, tutte giuste, e 1,4 milioni
+  di frasi a caso senza un blocco né una data assurda. Le sue 942 frasi vere già scaricate restano tutte al cervello, come prima.
 - **Provato dal vivo sul server** (chiamate lontane, nessuna notifica): programmare, spostare, saltare un giorno, «adesso» senza iPhone registrato. Ha trovato un errore che le prove non avevano: una fissa che comincia più avanti («dal 7 gennaio»), saltandone un giorno,
   ripartiva da subito. Corretto, coi tre casi aggiunti alle prove.
 - **Mockup non toccato** (è fermo).
+- **Controllo di GitHub:** il primo giro (b4d1a6d, 51923252833) verde alle 10:07, 0 errori e 0 warning. Prima di consegnare ho provato a parlarle come farebbe lui, un'altra volta, e quattro cose non andavano: «il sabato non chiamarmi», «questa settimana non chiamarmi»
+  e «per tre giorni non chiamarmi» **annullavano del tutto** quella di ogni mattina; «domani e dopodomani alle 8» programmava solo domani, senza dirlo; «la mattina del 28 alle 9» e «non chiamarmi la prossima settimana» finivano al cervello, che le chiamate non le sa
+  programmare; dopo «il 28 non chiamarmi» diceva «Riprendo domani». Corrette tutte, coi casi nelle prove. Le frasi a caso hanno trovato anche un blocco dell'app («a fine mese chiamami alle 9»), nato in questo giro e corretto prima del controllo.
+  Secondo giro: ESITO-DA-SCRIVERE.
+  **Questa è la 16.0 (1) da caricare**, al posto di quella delle 07:52. Portata su `claude/build-23` in avanti veloce. Pronta per Pull e Archive.
+- **Server in linea: jarvis-app 28**, dalle 09:33 (commit 9fcbb1f, prova d'accensione superata). Workshop e Obiettivi rispondono come prima. Il cervello non è cambiato: il clone non va riallineato.
+  **DA FARE, col suo sì:** pubblicare la 29, con la correzione del salto e la stessa ora in altri giorni (`?funzione=jarvis-app&da=github&ref=COMMIT-DA-SCRIVERE&sha=SHA-DA-SCRIVERE`) e togliere le due chiamate di prova
+  rimaste in `jarvis_chiamate`: la 2 (ogni lunedì alle 10:30, la prima il 28 dicembre) e la 3 (13 settembre 2027). La cancellazione ha chiesto una conferma a cui nessuno ha risposto.
+- **Per tornare alla 27** (sempre col suo via): jarvis-deploy `?funzione=jarvis-app&da=github&ref=44362196dc616efbd228b615be0be20ef7fa938a&sha=8cdfe0f1c6ec68585b68857a02324799041651d430497a14e5dcfb9d5d8e4056`. La colonna `regola` può restare: la 27 non la guarda.
+- **Da provare sul telefono, anche senza credito:** «Chiamami adesso» → «La chiamo subito, Sir.» e squilla; «Chiamami ogni mattina alle 8» → «Domani non chiamarmi» → «Il sabato e la domenica non chiamarmi» → «Va bene, Sir: la chiamo dal lunedì al venerdì alle
+  8:00.»; «Chiamami il 28 e il 29 alle 9»; «Chiamami domani alle 8» → «No, alle 9» → «Spostata, Sir: la chiamo domani alle 9:00.» Squillo, voce in cornetta e tempi si vedono solo lì.
+- **Da sapere:** la chiamata passa da internet, e Non disturbare o una Full Immersion possono zittirla (arriva la notifica): per una sveglia da non perdere serve anche quella dell'iPhone. Se una fissa è alle 9 in punto coincide col briefing: squilla una, l'altra
+  arriva come notifica.
+
+## 26 dic 2026 · STUDIO DEL DIALOGO SUI DATI VERI (il signore: «ti chiedo di nn toccare nulla, ma di testare e portare risultati reali basandoti su studi sia nostri che di altri»)
+Solo lettura: né app né cervello cambiati, 0 $. Dati: 1.154 risposte a voce misurate dal telefono dal 12 nov al 19 dic (`jarvis_consumi`, `turno_app`), 744 coi passi della voce (dal 30 nov), 1.726 turni coi tempi del server (dal 6 dic).
+- **Dalla fine della sua voce al primo suono: 4,2 s di mediana** (metà fra 3,1 e 5,8; 9 su 10 sotto 8,6), fra 4,0 e 4,2 ogni settimana dal 23 novembre. Il 54 % passa i 4 secondi.
+
+| Dove vanno (mediane su 744) | secondi | cosa c'è dentro |
+|---|---|---|
+| la pausa: ha finito di parlare? | 1,16 | da 0,6 a 2,4 s secondo le parole e l'intonazione |
+| il cervello, dall'invio alla prima parola | 1,93 | sul server 0,44 di letture (ricordi, impegni…) e 1,44 di modello |
+| il telefono, dalla prima parola al suono | 1,11 | 0,40 accendere l'audio, 0,40 accendere il microfono che lo sente se lo interrompe, 0,23 la voce di ElevenLabs |
+
+- **La pausa di fine frase non si tocca, e adesso c'è il numero:** quando la risposta anticipata c'è (392 volte), era già pronta alla fine della pausa solo nel 14 %. Accorciare la pausa non farebbe rispondere prima, lo farebbe solo interrompere di più.
+  I riconoscitori pronti di fine turno (Smart Turn v3, anche in italiano e per iPhone) non sono ancora abbastanza sicuri per prenderne il posto: in un confronto fatto da altri ne trova il 58,9 % (arXiv 2603.13379).
+- **Il tratto sicuro è quello del telefono:** 1,1 s uguali ogni giorno, a ogni risposta, col filo dello schermo fermo (altri sviluppatori misurano lo stesso mezzo secondo per accendere l'audio). La 16.0 (1) chiede la voce prima del microfono: stima −0,20 s.
+  Se anche audio e microfono fossero pronti mentre il cervello pensa: stima altri −0,42 s (mediana 3,6 s). È una stima sui 744 turni: la conferma viene da `ms_testo` e `ms_orecchio`, che la 16.0 scrive già. Attenzione: in quei due secondi il
+  «Jarvis» in attesa sente ancora le aggiunte, e usa lo stesso microfono.
+- **La risposta anticipata** (dal 2 dic 358 risposte su 654) è la strada giusta: fra persone il silenzio fra un turno e l'altro è circa 0,2 s, meno del tempo che serve a preparare una frase, quindi chi risponde si prepara prima (Stivers 2009, Levinson e Torreira 2015).
+  LiveKit fa lo stesso con gli stessi tre tentativi. I nostri si bruciano tutti e tre nel 17 % delle frasi (112 su 654), quasi sempre nei discorsi lunghi: lì la risposta riparte da capo, 4,8 s contro 3,6. 894 risposte preparate a vuoto in 17 giorni; 166 (19 %) su
+  frasi che finivano con «e», «di», «il»…, dove l'app sa già che non ha finito. Piccolo guadagno, da solo non vale una build.
+- **Sopra i 4 secondi l'esperienza peggiora, e una frase d'attesa naturale aiuta** (54 persone, 1,5 · 4 · 6,5 s: Maslych 2025). Da noi parte dopo i 2 secondi d'ascolto (scelta del signore, 24 ott) e copre 165 delle 618 risposte oltre i 4 secondi.
+- **Trovato nel cervello di oggi: i ricordi delle conversazioni arrivano tardi.** La ricerca per significato fra le conversazioni ha un limite di 150 ms (`TETTO_SIGNIFICATO_MS`, 12 nov, quando il motore era in casa). Dal 20 nov il motore è Google: su 1.622 turni
+  sarebbe arrivata in tempo nell'8 % (stima dai tempi della ricerca gemella nei fatti; la chat del cervello, provando sul server, 0 volte su 2). Con 450 ms: 79 %, senza un millesimo d'attesa in più, perché il modello parte comunque dopo. È un numero solo.
+  Riguarda l'inizio di una conversazione (circa 6 al giorno) e le frasi come «ti ricordi…».
+
+### Il cervello nuovo, un pezzo alla volta (dai risultati della chat del cervello fino alla v30 del 26 dic; i numeri sono suoi, qui controllati solo i due difetti nel codice di JARVIS)
+| Passo | Cosa cambia | Oggi → col pezzo |
+|---|---|---|
+| 1 · la ricerca (organo 8) e il limite qui sopra | «cosa mi avevi consigliato a metà novembre?»: lo strumento guarda solo gli ultimi 30 giorni e le sei conversazioni più recenti con una parola qualsiasi | la conversazione giusta fra le sei: 43 → 186 su 243. Nessuna tabella nuova, +18 ms |
+| 2 · il banco (organo 1, con tempo, indice e cancello) | i ricordi che arrivano da soli davanti a ogni frase | risposte già davanti: 279 → circa 438 su 487. Righe di memoria davanti a 90 frasi mai usate: 2.162 → 683. Il cancello toglie il 71 % di quelle inutili, e con loro 5 utili su 36 |
+| 3 · il modo (organo 7) | le sue correzioni su come parlargli, sempre davanti | da 6 a 100 su 100 quelle che valgono sempre |
+| 4 · l'abituazione (organo 9) | «questo me l'ha già detto» | avvisi al momento giusto 39 → 72 su 108 |
+| 5 · gli appunti della notte (organi 4 e 5) | le cose cambiate («con chi vado al cinema?») | 438 → 466 su 487, circa 0,015 $ al mese |
+| no per ora | amigdala (7 pari e 1 peggio su 8), scheda (0 volte su 302 frasi), oblio (si perde) | |
+
+- **Non lo rende più veloce:** le letture pesano 0,44 s su 4,2 e il banco ne aggiunge 0,06. Fa risparmiare una chiamata al modello (1,8 s) quando la risposta è già davanti e JARVIS non deve cercarla.
+- **«Già davanti» non è ancora «risposta giusta»:** lo dice solo la prova alla cieca con le risposte vere (24 scambi, circa 1,1 $, già pronta nell'altra chat). Prima di quella, da solo può entrare il passo 1.
+- **Per la velocità vera** restano il modello (5.6, dal 30 dic, `ms_prima_parola`) e il tratto del telefono.

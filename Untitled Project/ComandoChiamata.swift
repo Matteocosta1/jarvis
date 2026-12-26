@@ -7,10 +7,11 @@ import Foundation
 // delle 8». Qui solo testo e date (le prove della voce le provano sul codice vero); la chiamata la programma jarvis-app
 // (ch_programma) e all'ora la fa squillare sull'iPhone. Gratis: niente cervello, niente modelli.
 //
-// 26 dic, il signore: «ottimizza e falle tutte quelle possibili». Si aggiungono «chiamami adesso», «ogni mattina alle 8» (o i giorni che dice,
-// «tranne la domenica», «fino al 6 gennaio»), una data («il 28 alle 9»), «sposta la chiamata delle 8 alle 9», «domani non chiamarmi» (salta solo
-// quel giorno) e, subito dopo la risposta di JARVIS, «no, alle 9», «spostala a lunedì», «annullala». Non le sa fare, e lo dice: ogni ora, ogni due
-// settimane, ogni mese. Da jarvis-app: ch_voci, ch_programma (con `regola` o `adesso`), ch_annulla (con `ids` e `salta`), ch_sposta.
+// 26 dic, il signore: «ottimizza e falle tutte quelle possibili». Si aggiungono «chiamami adesso», «ogni mattina alle 8» (o i giorni che dice, «tranne la domenica», «fino al
+// 6 gennaio»), una data («il 28 alle 9»), «sposta la chiamata delle 8 alle 9». Quelle fisse si ritoccano parlando: «domani non chiamarmi», «non chiamarmi fino a lunedì», «il
+// sabato non chiamarmi», «riprendi a chiamarmi». Più d'una insieme: «domani e dopodomani alle 8», «alle 8 e alle 9». Subito dopo la risposta di JARVIS: «no, alle 9», «no, ogni
+// mattina», «anche lunedì», «annullala». Non le sa fare, e lo dice: ogni ora, ogni due settimane, ogni mese. Da jarvis-app: ch_voci, ch_programma (con `regola` o `adesso`),
+// ch_annulla (con `ids` e `salta`), ch_sposta. I dialoghi interi si provano con tools/controlli/chiamate/prova.sh.
 
 nonisolated enum ComandoChiamata {
     enum Richiesta: Equatable {
@@ -28,6 +29,12 @@ nonisolated enum ComandoChiamata {
         case togli(Quale)
         /// 26 dic: «sposta la chiamata delle 8 alle 9», «rimanda la chiamata di mezz'ora», «chiamami alle 9 invece che alle 8».
         case sposta(Quale, a: Dove)
+        /// 26 dic: più d'una in una frase: «chiamami domani e dopodomani alle 8», «il 28 alle 9 e il 29 alle 10».
+        case piu([Richiesta])
+        /// 26 dic: subito dopo «La chiamo domani alle 8:00, Sir.»: «no, ogni mattina», «solo lunedì»: quella nuova al posto di quella.
+        indirect case invece(Quale, Richiesta)
+        /// 26 dic: «riprendi a chiamarmi», «ricomincia a chiamarmi da lunedì»: di quelle fisse non si salta più niente (da quel giorno).
+        case riprendi(da: Date?)
         /// 22 dic (debug): «quando mi chiami?», «quali chiamate ho in programma?»: le dice l'app (il cervello non le conosce).
         case elenco
         /// 22 dic (debug): «chiamami», «chiamami stasera», «chiamami domani per la riunione»: manca l'ora, JARVIS la chiede. Prima andava
@@ -65,14 +72,31 @@ nonisolated enum ComandoChiamata {
         var salta = false
         /// «Le chiamate di domani»: tutte quelle che trova. Se no, più d'una: JARVIS chiede quale.
         var tutte = false
+        /// «Fino a lunedì», «per tre giorni», «la prossima settimana»: tutti quei giorni.
+        var periodo: Periodo? = nil
         /// Già scelta (dopo «Quale sposto?», o «spostala» appena programmata).
         var id: [Int] = []
 
         func con(_ x: Quale) -> Quale {
             Quale(ora: x.ora ?? ora, minuti: x.ora == nil ? minuti : x.minuti, giorni: giorni + x.giorni, oOggi: oOggi || x.oOggi, fissa: fissa || x.fissa, nei: nei + x.nei, parte: x.parte ?? parte,
-                  forse: forse || x.forse, salta: salta || x.salta, tutte: tutte || x.tutte, id: id + x.id)
+                  forse: forse || x.forse, salta: salta || x.salta, tutte: tutte || x.tutte, periodo: x.periodo ?? periodo, id: id + x.id)
         }
     }
+
+    /// Più giorni in cui non chiamare. Senza `al` e senza `quanti` è per sempre: «da lunedì non chiamarmi più».
+    nonisolated struct Periodo: Equatable, Sendable {
+        /// Nil: da adesso.
+        var dal: Date? = nil
+        /// L'ultimo giorno, compreso.
+        var al: Date? = nil
+        /// «Per tre giorni»: da oggi se oggi una chiamata deve ancora venire, se no da domani.
+        var quanti: Int? = nil
+        var aperto: Bool { al == nil && quanti == nil }
+    }
+
+    /// «Dal lunedì al venerdì» sono tutte le settimane. `abituali`: «da lunedì a mercoledì» (senza articolo) resta com'è detto, sono quei tre giorni («non
+    /// chiamarmi»). `nessuno`: per «sposta la chiamata da lunedì a martedì».
+    enum Intervalli { case tutti, abituali, nessuno }
 
     /// Dove si sposta: un'ora, un giorno, tutti e due, o di quanto. `verso`: -1 «anticipa», +1 «rimanda», 0 non detto.
     nonisolated struct Dove: Equatable, Sendable {
@@ -155,6 +179,9 @@ nonisolated enum ComandoChiamata {
     static let verbi: Set<String> = imperativi.union(["chiamarmi", "telefonarmi", "richiamarmi"])
     static let verbiConMi: Set<String> = ["chiami", "chiamerai", "chiamassi", "telefoni", "telefonerai", "telefonassi", "richiami", "richiamassi"]
     static let toglie: Set<String> = ["annulla", "cancella", "elimina", "togli", "disdici", "annullami", "cancellami", "salta", "saltami"]
+    /// «Puoi annullare la chiamata delle 8?», «vorrei sospendere le chiamate»: chiesto a lui è lo stesso.
+    static let infiniti: [String: String] = ["annullare": "annulla", "cancellare": "cancella", "eliminare": "elimina", "togliere": "togli", "disdire": "disdici", "saltare": "salta", "sospendere": "sospendi",
+                                             "riprendere": "riprendi", "ricominciare": "ricomincia"]
     static let nomi: Set<String> = ["chiamata", "chiamate", "telefonata", "telefonate"]
     static let numeri: [String: Int] = [
         "un": 1, "uno": 1, "una": 1, "due": 2, "tre": 3, "quattro": 4, "cinque": 5, "sei": 6, "sette": 7, "otto": 8, "nove": 9,
@@ -188,7 +215,7 @@ nonisolated enum ComandoChiamata {
     }
 
     /// A quale pezzo della frase appartiene ogni parola di `t` (i pezzi li dividono virgole e punti); tutte 0 se non torna il conto.
-    static func pezzi(_ frase: String, _ t: [String], intervalli: Bool = true) -> [Int] {
+    static func pezzi(_ frase: String, _ t: [String], intervalli: Intervalli = .tutti) -> [Int] {
         var n = 0, dove: [Int] = [], parole: [String] = []
         for p in comeChiamami(ComandoChiamata.parole(frase, pause: true), intervalli: intervalli) {
             if p == "§" { n += 1 } else { dove.append(n); parole.append(p) }
@@ -199,7 +226,7 @@ nonisolated enum ComandoChiamata {
     /// 22 dic (debug): «mi puoi chiamare tra venti minuti», «fammi una chiamata alle 9», «svegliami con una chiamata alle 7» sono
     /// «chiamami…» (andavano al cervello, che non le sa programmare). «Fammi una chiamata a Bea» no: è per lei. 26 dic: in qualunque punto
     /// della frase («domani mi puoi chiamare alle 8?», «svegliami alle 7 con una chiamata»).
-    static func comeChiamami(_ frase: [String], intervalli: Bool = true) -> [String] {
+    static func comeChiamami(_ frase: [String], intervalli: Intervalli = .tutti) -> [String] {
         var t = frase
         func dove(_ modi: [String]) -> Range<Int>? {
             for m in modi {
@@ -209,6 +236,9 @@ nonisolated enum ComandoChiamata {
             return nil
         }
         if let d = dove(["dopo domani", "domani l altro"]) { t.replaceSubrange(d, with: ["dopodomani"]) }
+        if let d = dove(["quando sono le", "appena sono le"]), ora(t, da: d.upperBound) != nil { t.replaceSubrange(d, with: ["alle"]) }
+        // «chiamami tra venti»: minuti
+        if let u = t.lastIndex(where: { $0 != "§" }), u > 0, ["tra", "fra"].contains(t[u - 1]), let n = numero(t[u]), (3...59).contains(n) { t.insert("minuti", at: u + 1) }
         if let d = dove(["subito dopo cena", "dopo cena"]) { t.replaceSubrange(d, with: ["stasera"]) }
         // «mi puoi chiamare», «non mi devi più chiamare», «non mi chiamare» → «puoi chiamarmi», «non devi più chiamarmi», «non chiamarmi»
         let aiuti: Set<String> = ["puoi", "potresti", "devi", "dovresti", "vuoi", "piu", "anche", "pure"]
@@ -218,6 +248,12 @@ nonisolated enum ComandoChiamata {
             t[j] = v
             t.remove(at: i)
             break
+        }
+        for i in t.indices { if let v = infiniti[t[i]], t[max(0, i - 3)..<i].contains(where: { ["puoi", "potresti", "riesci", "vorrei", "voglio", "devi", "dovresti"].contains($0) }) { t[i] = v } }
+        if let d = dove(["metti in pausa", "mettimi in pausa", "mettere in pausa"]) { t.replaceSubrange(d, with: ["sospendi"]) }
+        if let d = dove(["squillare il telefono", "suonare il telefono", "squillare l iphone", "suonare l iphone", "squillare il cellulare", "suonare il cellulare"]), d.lowerBound > 0,
+           ["fai", "fammi", "puoi"].contains(t[d.lowerBound - 1]) || (d.lowerBound > 1 && t[d.lowerBound - 1] == "far"), d.upperBound >= t.count || !["di", "del", "della"].contains(t[d.upperBound]) {
+            t.replaceSubrange((d.lowerBound - 1)..<d.upperBound, with: ["chiamami", "adesso"])      // «fai squillare il telefono»: non lo trova
         }
         if let s = t.firstIndex(of: "svegliami"), let c = dove(["con una chiamata", "con una telefonata", "con uno squillo", "al telefono"]), c.lowerBound > s {
             t.removeSubrange(c)
@@ -247,11 +283,16 @@ nonisolated enum ComandoChiamata {
     /// Il giorno della settimana, anche al plurale («i sabati», «le domeniche»).
     static func settimana(_ p: String) -> Int? { giorni.firstIndex(of: p) ?? ["domeniche": 0, "sabati": 6][p] }
 
-    /// `intervalli`: «dal lunedì al venerdì» sono tutti quei giorni (no per «sposta la chiamata da lunedì a martedì»).
-    static func conGiorni(_ frase: [String], intervalli: Bool = true) -> [String] {
+    static func conGiorni(_ frase: [String], intervalli: Intervalli = .tutti) -> [String] {
         var t: [String] = [], i = 0
         while i < frase.count {
-            if let d = dettaAParole(frase, da: i) ?? dataDetta(frase, da: i) {
+            if let x = parteDi(frase, da: i) {
+                t += x.parole
+                i = x.fine
+            } else if let x = vaga(frase, da: i) {
+                t.append("?/")
+                i = x
+            } else if let d = dettaAParole(frase, da: i) ?? dataDetta(frase, da: i) {
                 t.append(d.parola)
                 i = d.fine
             } else if let r = ripetuta(frase, da: i, intervalli: intervalli) {
@@ -265,6 +306,54 @@ nonisolated enum ComandoChiamata {
                 i += 1
             }
         }
+        return conMese(t)
+    }
+
+    /// «La mattina del 28», «la sera di lunedì», «il pomeriggio di domani»: il giorno e poi la parte, come «lunedì sera».
+    static func parteDi(_ t: [String], da i: Int) -> (parole: [String], fine: Int)? {
+        func p(_ k: Int) -> String { t.indices.contains(k) ? t[k] : "" }
+        guard ["la", "il", "nella", "nel", "della", "del"].contains(p(i)), parti.contains(p(i + 1)), ["di", "del", "dell"].contains(p(i + 2)) else { return nil }
+        let di = ["della", "del"].contains(p(i)) ? ["di"] : []                 // «annulla la chiamata della mattina del 28»
+        if let g = dettaAParole(t, da: i + 3) ?? dataDetta(t, da: i + 3) { return (di + [g.parola, p(i + 1)], g.fine) }
+        return giorniDetti.contains(p(i + 3)) ? (di + [p(i + 3), p(i + 1)], i + 4) : nil
+    }
+
+    /// «A fine mese», «a metà gennaio», «i primi di gennaio», «a gennaio», «in questi giorni», «durante le feste»: un quando senza il giorno («?/»), da
+    /// chiedere. Restituisce dove finisce.
+    static func vaga(_ t: [String], da i: Int) -> Int? {
+        func p(_ k: Int) -> String { t.indices.contains(k) ? t[k] : "" }
+        let prep = ["a", "al", "ad", "alla", "per", "verso", "in", "nel", "nella", "entro", "da", "dalla"].contains(p(i))
+        let k = prep ? i + 1 : i
+        if ["fine", "meta", "inizio"].contains(p(k)) {
+            let j = ["di", "del", "dell"].contains(p(k + 1)) ? k + 2 : k + 1
+            if ["mese", "anno"].contains(p(j)) || mesi.contains(p(j)) { return j + 1 }
+        }
+        let a = ["i", "ai", "gli", "agli", "nei", "negli", "dai", "dagli"].contains(p(i)) ? i + 1 : i
+        if a > i, ["primi", "ultimi"].contains(p(a)), ["di", "del", "dell"].contains(p(a + 1)), ["mese", "anno"].contains(p(a + 2)) || mesi.contains(p(a + 2)) { return a + 3 }
+        if a > i, p(a) == "prossimi", p(a + 1) == "giorni" { return a + 2 }
+        if prep, mesi.contains(p(k)) { return k + 1 }
+        let q = p(i) == "in" ? i + 1 : i
+        if ["questi", "qualche"].contains(p(q)), p(q + 1).hasPrefix("giorn") { return q + 2 }
+        if ["durante", "nelle", "sotto"].contains(p(i)) {
+            let j = p(i + 1) == "le" ? i + 2 : i + 1
+            if ["feste", "vacanze", "ferie"].contains(p(j)) { return j + 1 }
+        }
+        return nil
+    }
+
+    /// «Dal 2 al 6 febbraio», «il 2 e il 6 febbraio»: il mese vale per tutti e due («dal 28 al 3 gennaio»: il 28 è del mese prima).
+    static func conMese(_ frase: [String]) -> [String] {
+        var t = frase, mese = 0, n = 0                                        // la data che segue, se è della stessa fila
+        for k in t.indices.reversed() {
+            let x = t[k].split(separator: "/", omittingEmptySubsequences: false).map(String.init)
+            if x.count >= 2, let g = Int(x[0]) {
+                if let m = Int(x[1]) { (mese, n) = (m, g) } else if x[1].isEmpty, mese > 0 {
+                    if g > n { mese = (mese + 10) % 12 + 1 }
+                    n = g
+                    t[k] = "\(g)/\(mese)"
+                } else { mese = 0 }
+            } else if !["e", "ed", "a", "al", "all", "il", "l", "anche", "fino", "§"].contains(t[k]) { mese = 0 }
+        }
         return t
     }
 
@@ -272,8 +361,8 @@ nonisolated enum ComandoChiamata {
     static func dettaAParole(_ t: [String], da i: Int) -> (parola: String, fine: Int)? {
         func p(_ k: Int) -> String { t.indices.contains(k) ? t[k] : "" }
         let k = ["il", "la", "nella", "della"].contains(p(i)) ? i + 1 : i
-        if p(k) == "prossimo", giorni.contains(p(k + 1)) { return (p(k + 1), k + 2) }
-        if giorni.contains(p(k)), p(k + 1) == "prossimo" { return (p(k), k + 2) }
+        if ["prossimo", "prossima"].contains(p(k)), giorni.contains(p(k + 1)) { return (p(k + 1), k + 2) }
+        if giorni.contains(p(k)), ["prossimo", "prossima"].contains(p(k + 1)) { return (p(k), k + 2) }
         if [["prossima", "settimana"], ["settimana", "prossima"]].contains([p(k), p(k + 1)]) { return ("sett+", k + 2) }
         let g = t[i...].starts(with: ["il", "giorno", "di"]) ? i + 3 : i
         if t[g...].starts(with: ["il", "primo", "dell", "anno"]) { return ("1/1", g + 4) }
@@ -346,15 +435,20 @@ nonisolated enum ComandoChiamata {
     }
 
     /// Da `i` comincia un «ogni…», un «tranne…»? Le parole che lo sostituiscono e dove finisce. Nil: non è un tempo («ogni volta», «tutti i clienti»).
-    static func ripetuta(_ t: [String], da i: Int, intervalli: Bool = true) -> (parole: [String], fine: Int)? {
+    static func ripetuta(_ t: [String], da i: Int, intervalli: Intervalli = .tutti) -> (parole: [String], fine: Int)? {
         func p(_ k: Int) -> String { t.indices.contains(k) ? t[k] : "" }
         func parola(_ segno: String, _ g: Set<Int>) -> String { segno + g.sorted().map { String($0) }.joined() }
         let sempre = "@0123456", feriali = "@12345"
         func diLavoro(_ k: Int) -> Int? { ["ferial", "lavorativ"].contains(where: { p(k).hasPrefix($0) }) ? k + 1 : p(k) == "di" && p(k + 1) == "lavoro" ? k + 2 : nil }
         // «dal lunedì al venerdì», «da lunedì a venerdì»
-        if intervalli, ["da", "dal", "dalla"].contains(p(i)), let a = settimana(p(i + 1)), ["a", "al", "alla"].contains(p(i + 2)), let b = settimana(p(i + 3)), dataDetta(t, da: i + 3) == nil {
+        if intervalli == .tutti || (intervalli == .abituali && p(i) != "da"), ["da", "dal", "dalla"].contains(p(i)), let a = settimana(p(i + 1)), ["a", "al", "alla"].contains(p(i + 2)),
+           let b = settimana(p(i + 3)), dataDetta(t, da: i + 3) == nil {
             return ([parola("@", Set((0...((b - a + 7) % 7)).map { (a + $0) % 7 }))], i + 4)
         }
+        // «il primo lunedì del mese», «ogni 28 del mese»: non le sa fare
+        let s = ["il", "l", "ogni"].contains(p(i)) ? i + 1 : i
+        if (["primo", "secondo", "terzo", "quarto", "ultimo"].contains(p(s)) && settimana(p(s + 1)) != nil) || (p(i) == "ogni" && (numero(p(s)) != nil || p(s) == "primo")),
+           let m = (s + 1..<max(s + 1, min(s + 5, t.count))).first(where: { t[$0] == "mese" }), ["del", "di", "ogni"].contains(p(m - 1)) { return (["@?"], m + 1) }
         // «tranne la domenica», «a parte il weekend», «sabato e domenica esclusi»
         let tranne = ["tranne", "eccetto", "salvo", "meno", "fuorche"].contains(p(i)) || p(i).hasPrefix("esclus") ? i + 1 : p(i) == "a" && p(i + 1) == "parte" ? i + 2 : -1
         if tranne > 0, let g = inFila(t, da: tranne) { return ([parola("!", g.giorni)], g.fine) }
@@ -371,7 +465,11 @@ nonisolated enum ComandoChiamata {
         }
         // «chiamami la mattina alle 8», «la sera chiamami alle 10»: attaccato alla richiesta vuol dire tutte le mattine
         if ["la", "il"].contains(p(i)), parti.contains(p(i + 1)), !["di", "del", "dopo", "seguente", "successiva", "prima"].contains(p(i + 2)),
-           imperativi.contains(p(i + 2)) || (i > 0 && (verbi.contains(p(i - 1)) || verbiConMi.contains(p(i - 1)))) { return ([sempre, p(i + 1)], i + 2) }
+           imperativi.contains(p(i + 2)) || (i > 0 && (verbi.contains(p(i - 1)) || verbiConMi.contains(p(i - 1)))) {
+            // «chiamami la mattina alle 8 di lunedì»: è solo quella
+            if (i + 2..<t.count).contains(where: { ["di", "del"].contains(t[$0]) && (giorniDetti.contains(p($0 + 1)) || dataDetta(t, da: $0 + 1) != nil) }) { return (["di", p(i + 1)], i + 2) }
+            return ([sempre, p(i + 1)], i + 2)
+        }
         if p(i) == "a", p(i + 1) == "giorni", p(i + 2) == "alterni" { return (["@?"], i + 3) }
         if t[i...].starts(with: ["un", "giorno", "si"]), let no = t[i...].prefix(8).lastIndex(of: "no") { return (["@?"], no + 1) }
         // «ogni…», «tutti i…», «tutte le…»
@@ -505,10 +603,11 @@ nonisolated enum ComandoChiamata {
         func p(_ k: Int) -> String { t.indices.contains(k) ? t[k] : "" }
         func aChi(_ k: Int) -> Bool { ["a", "ad", "al", "alla", "allo"].contains(p(k)) && k + 1 < v && !diTempo(p(k + 1)) }
         // `g`: la parola che regge la chiamata («puoi chiamarmi», «ricordati di chiamarmi», «Matteo deve chiamarmi»)
-        let g = t[..<v].lastIndex(where: { !parolette.contains($0) && !diTempo($0) })
+        let g = t[..<v].lastIndex(where: { !parolette.contains($0) && !diTempo($0) && $0 != "non" })
         // «scrivi a Bea che arrivo e chiamami alle 8», «…e non dimenticarti di chiamarmi alle 8»: due richieste, la seconda è per lui
         var capo = imperativo ? (p(v - 1) == "raccomando" ? v - 1 : v) : t[v] == "mi" ? v : -1
-        if !imperativo, let g, aJarvis.contains(t[g]) { capo = g }
+        if !imperativo, let g, aJarvis.contains(t[g]) || (evita.contains(t[g]) && p(g + 1) == "di") { capo = g }
+        if !imperativo, p(v - 1) == "non", !t[..<v].contains("di") { capo = v }      // «scrivi a Matteo di aspettare e non chiamarmi» è per Matteo
         while ["non", "ti", "mi", "ho"].contains(p(capo - 1)) { capo -= 1 }
         if ["e", "poi"].contains(p(capo - 1)) { return false }
         for k in 0..<v {
@@ -539,9 +638,9 @@ nonisolated enum ComandoChiamata {
     /// «evita di chiamarmi alle 8». Restituisce dov'è.
     static func negata(_ t: [String], verbo v: Int, domanda: Bool) -> Int? {
         guard !imperativi.contains(t[v]) else { return nil }
-        guard let n = t[..<v].lastIndex(of: "non") else {
-            return t[..<v].lastIndex(where: { !parolette.contains($0) && !diTempo($0) }).flatMap { evita.contains(t[$0]) ? $0 : nil }
-        }
+        // «non sto bene, evita di chiamarmi» sì; «non smettere di chiamarmi» no
+        if let g = t[..<v].lastIndex(where: { !parolette.contains($0) && !diTempo($0) }), evita.contains(t[g]) { return g > 0 && t[g - 1] == "non" ? nil : g }
+        guard let n = t[..<v].lastIndex(of: "non") else { return nil }
         // «perché non mi chiami alle 8?», «se non mi chiami alle 8 non mi sveglio» chiedono; «è meglio se non mi chiami alle 8» no
         let davanti = n > 0 ? t[n - 1] : ""
         guard davanti != "perche", davanti != "se" || (n > 1 && t[n - 2] == "meglio"), n + 1 == v || !diTempo(t[n + 1]) else { return nil }
@@ -589,6 +688,46 @@ nonisolated enum ComandoChiamata {
         return t[prima..<fine].indices.allSatisfy { neutra(t[$0]) || (t[$0] == "ho" && $0 + 1 < t.count && t[$0 + 1] == "bisogno") }      // «domani alle 8 ho bisogno che mi chiami»
     }
 
+    /// «Fino a lunedì», «da lunedì a mercoledì», «dal 2 al 6 gennaio», «per tre giorni», «questa settimana», «la prossima settimana», «da domani» (in poi): i giorni in
+    /// cui non chiamare, e dove lo dice. «Non chiamarmi fino a lunedì» riprende lunedì; `compreso`: in «annulla le chiamate fino a venerdì» c'è anche venerdì.
+    static func periodo(_ t: [String], compreso: Bool, adesso: Date, _ cal: Calendar) -> (giorni: Periodo, da: Int, a: Int)? {
+        func p(_ k: Int) -> String { t.indices.contains(k) ? t[k] : "" }
+        func giorno(_ k: Int) -> Date? { p(k) != "weekend" && eGiorno(p(k)) ? dataDi(t, k, prossimo: true, adesso: adesso, cal) : nil }
+        func piu(_ d: Date, _ n: Int) -> Date { cal.date(byAdding: .day, value: n, to: d) ?? d }
+        func oltre(_ k: Int, _ quali: Set<String>) -> Int {
+            var j = k
+            while quali.contains(p(j)) { j += 1 }
+            return j
+        }
+        let oggi = cal.startOfDay(for: adesso), domenica = piu(oggi, (8 - cal.component(.weekday, from: adesso)) % 7), lunedi = piu(domenica, 1)
+        let prep: Set<String> = ["a", "ad", "al", "all", "alla"]
+        if let k = t.indices.first(where: { ["da", "dal", "dall", "dalla"].contains(t[$0]) && (giorno($0 + 1) != nil || p($0 + 1) == "sett+") }) {
+            let dal = giorno(k + 1) ?? lunedi, j = oltre(k + 2, parti), f = p(j) == "fino" ? j + 1 : j
+            if prep.contains(p(f)), var al = giorno(f + 1) {
+                if al < dal, giorni.contains(p(f + 1)) { al = piu(al, 7) }                          // «da giovedì a martedì»
+                return (Periodo(dal: al < dal ? nil : dal, al: al), k, oltre(f + 2, parti))         // «dal 2 al 6» detto il 3: da adesso
+            }
+            if p(j) == "per", let n = durata(t, da: j + 1), n > 0 { return (Periodo(dal: dal, quanti: n), k, fineDurata(t, da: j + 1)) }
+            return (Periodo(dal: dal), k, oltre(j, ["in", "poi", "avanti"]))
+        }
+        if let k = t.firstIndex(of: "fino") {
+            let j = prep.contains(p(k + 1)) ? k + 2 : k + 1
+            if p(j) == "sett+", !t.contains(where: { giorni.contains($0) }) { return (Periodo(al: domenica), k, j + 1) }
+            if let g = giorno(j) {
+                let f = oltre(j + 1, parti), detto = p(f).hasPrefix("compres") || p(f).hasPrefix("inclus")
+                return (Periodo(al: max(compreso || detto ? g : piu(g, -1), oggi)), k, detto ? f + 1 : f)
+            }
+        }
+        for k in t.indices {
+            guard let n = durata(t, da: k), n == 0 || ["per", "prossimi", "prossime"].contains(p(k - 1)) else { continue }
+            var da = k
+            while ["per", "i", "le", "nei", "nelle", "prossimi", "prossime"].contains(p(da - 1)) { da -= 1 }
+            return (n == 0 ? Periodo(al: domenica) : Periodo(quanti: n), da, fineDurata(t, da: k))
+        }
+        if let k = t.firstIndex(of: "sett+"), !t.contains(where: { giorni.contains($0) }) { return (Periodo(dal: lunedi, al: piu(lunedi, 6)), k, k + 1) }
+        return nil
+    }
+
     /// L'annullo, con l'ora detta dopo («annulla la chiamata delle 8») o prima («alle 8 non chiamarmi»). Senza l'ora solo la frase nuda
     /// («annulla la chiamata», «non chiamarmi più»): il resto va a JARVIS. La richiesta sta fra `da` e `a`; `tutta`: guarda anche nel resto
     /// della frase («non posso rispondere alle 8, annulla la chiamata»).
@@ -597,11 +736,13 @@ nonisolated enum ComandoChiamata {
         let ordine = inOrdine(t, pezzo, da: da, a: a)
         let nude: Set<String> = ["la", "le", "mia", "programmata", "programmate", "tutte", "per", "favore", "quella", "non", "mi", "piu", "pure", "allora",
                                  "devi", "voglio", "serve", "c", "e", "bisogno", "di", "che", "grazie", "jarvis", "giarvis", "senti", "scusa", "ma", "no", "ok", "niente"]
+        let sospendi = t[da..<a].contains("sospendi")
         var q = Quale()
         var parteOra = -1                                                 // la parola di «alle 8 di sera»: dice l'ora, non quale chiamata
         for x in ordine where eSua(t, pezzo, x, da: da, a: a) || (tutta && x.zona == 3) {
             let k = x.posto, mezz = ["a", "di"].contains(t[k]) && k + 1 < t.count && ["mezzogiorno", "mezzanotte"].contains(t[k + 1])
             guard mezz || quali.contains(t[k]), let o = oraDopo(t, k, quali) else { continue }
+            if k > 0, t[k - 1] == "fino" { return .no("Le chiamate le salto a giorni interi, Sir: mi dica quale annullare.") }      // «fino alle 10 non chiamarmi»
             q.ora = o.ora
             q.minuti = o.minuti
             if o.fine + 1 < t.count, ["di", "del", "della"].contains(t[o.fine]), parti.contains(t[o.fine + 1]) {
@@ -610,13 +751,19 @@ nonisolated enum ComandoChiamata {
             }
             break
         }
+        // 26 dic: «fino a lunedì non chiamarmi», «annulla le chiamate di questa settimana». In un'altra frase («sono in ferie fino a lunedì, non chiamarmi») vale se
+        // nella sua non dice un altro giorno
+        let per = periodo(t, compreso: t[da..<a].contains(where: { toglie.contains($0) }), adesso: adesso, cal)
+        func diPer(_ k: Int) -> Bool { per.map { k >= $0.da && k < $0.a } ?? false }
         // 26 dic: «domani non chiamarmi», «annulla la chiamata del 28», «sabato e domenica non chiamarmi»; «di ogni mattina», «la chiamata fissa»
-        let vicini = ordine.filter { $0.zona <= 1 }.map { $0.posto }
-        let staccati = ordine.filter { $0.zona > 1 && eGiorno(t[$0.posto]) }
+        let vicini = ordine.filter { $0.zona <= 1 && !diPer($0.posto) }.map { $0.posto }
+        let staccati = ordine.filter { $0.zona > 1 && eGiorno(t[$0.posto]) && !diPer($0.posto) }
         let suoi = staccati.filter { eSua(t, pezzo, $0, da: da, a: a) }.map { $0.posto }      // «domani, non chiamarmi alle 8»
         let conGiorno = vicini.contains(where: { eGiorno(t[$0]) })
-        q.forse = !conGiorno && suoi.isEmpty && !staccati.isEmpty
-        for k in (vicini + (conGiorno ? [] : suoi.isEmpty ? staccati.prefix(1).map { $0.posto } : suoi)).sorted() {
+        if let per, pezzo[per.da] == pezzo[da] || !conGiorno { q.periodo = per.giorni }
+        q.forse = q.periodo == nil ? !conGiorno && suoi.isEmpty && !staccati.isEmpty : per.map { pezzo[$0.da] != pezzo[da] } ?? false
+        let dove = q.periodo != nil ? vicini.filter { !eGiorno(t[$0]) } : vicini + (conGiorno ? [] : suoi.isEmpty ? staccati.prefix(1).map { $0.posto } : suoi)
+        for k in dove.sorted() {
             let prima = k > 0 ? t[k - 1] : ""
             if eRipetuta(t[k]), t[k].hasPrefix("@") {
                 guard t[k] != "@?", t[k] != "@s" else { continue }
@@ -633,10 +780,14 @@ nonisolated enum ComandoChiamata {
                 if let p = ["stasera": "sera", "stamattina": "mattina", "domattina": "mattina", "stanotte": "notte"][t[k]] { q.parte = p }
             } else if parti.contains(t[k]), k != parteOra { q.parte = t[k] }
         }
-        if t[da..<a].contains(where: { $0.hasPrefix("salta") }), q.giorni.isEmpty, !q.fissa { q.salta = true }
+        if t[da..<a].contains(where: { $0.hasPrefix("salta") }), q.giorni.isEmpty, q.periodo == nil, !q.fissa { q.salta = true }
+        if let x = q.periodo, !x.aperto, x.quanti ?? giorniFra(x.dal ?? adesso, x.al ?? adesso, cal) + 1 > 31 { return .no("Più di un mese non lo so saltare, Sir: la annulli, e poi me la richieda.") }
+        // «in questi giorni», «a gennaio», «per un po'», «fino a nuovo ordine»: quali?
+        if q.periodo == nil, vicini.contains(where: { ["?/", "fino"].contains(t[$0]) || (t[$0] == "po" && $0 > 1 && t[$0 - 2] == "per") }) {
+            return .no("In quali giorni, Sir? Mi dica per esempio: \(sospendi ? "sospendi le chiamate" : "non chiamarmi") fino a lunedì.")
+        }
+        if sospendi, q.giorni.isEmpty, q.periodo == nil { return .no("Fino a quando, Sir? Mi dica per esempio: sospendi le chiamate fino a lunedì.") }
         if q != Quale(ora: q.ora, minuti: q.minuti) {
-            // «fino a lunedì non chiamarmi»
-            if t.contains("fino") { return .no("Posso saltare un giorno alla volta, Sir: mi dica quale.") }
             // il giorno in un'altra frase: la richiesta dev'essere nuda («domani dormo, non chiamarmi»), se no non è per lui
             let sue = Array(da..<a) + vicini
             if q.forse, q.ora == nil, !sue.allSatisfy({ k in neutra(t[k]) || [nude, evita, nomi, toglie, verbi, verbiConMi].contains(where: { $0.contains(t[k]) }) }) { return nil }
@@ -692,11 +843,11 @@ nonisolated enum ComandoChiamata {
     /// «Sposta la chiamata delle 8 alle 9», «anticipa la chiamata di domani di mezz'ora», «rimanda la chiamata a lunedì», «la chiamata delle 8 spostala alle 9».
     /// Nil: non parla di una chiamata di JARVIS («sposta la chiamata con Simonetti alle 15»).
     static func spostamento(_ frase: String, adesso: Date, _ cal: Calendar) -> Richiesta? {
-        let t = comeChiamami(parole(frase), intervalli: false)              // «da lunedì a martedì» qui è uno spostamento, non tutti i giorni
+        let t = comeChiamami(parole(frase), intervalli: .nessuno)              // «da lunedì a martedì» qui è uno spostamento, non tutti i giorni
         guard let v = t.firstIndex(where: { sposta[$0] != nil }), let c = t.firstIndex(where: { nomi.contains($0) }) else { return nil }
         // «puoi spostare la chiamata?» è chiesto a lui; «devo spostare», «Matteo sposta la chiamata» raccontano
         let chiede: Set<String> = aJarvis.union(["possiamo", "potremmo", "riusciamo"])
-        let pezzo = pezzi(frase, t, intervalli: false)
+        let pezzo = pezzi(frase, t, intervalli: .nessuno)
         var inizio = min(v, c)
         while inizio > 0, chiede.contains(t[inizio - 1]) || (inizio == c && ["la", "le"].contains(t[inizio - 1])) { inizio -= 1 }
         if diUnAltro(t, dopo: c) || perUnAltro(t, pezzo, prima: inizio) { return nil }
@@ -705,7 +856,7 @@ nonisolated enum ComandoChiamata {
         guard conE || t[..<inizio].indices.allSatisfy({ pezzo[$0] != pezzo[inizio] || neutra(t[$0]) || chiede.contains(t[$0]) || ["la", "l"].contains(t[$0]) }) else { return nil }
         var q = Quale(), d = Dove(verso: sposta[t[v]] ?? 0)
         let fine = t[(max(v, c) + 1)...].firstIndex(where: { ["che", "perche", "cosi", "quando"].contains($0) }) ?? t.count
-        let vuote: Set<String> = ["la", "le", "mia", "mie", "l", "in", "programma", "per", "favore", "grazie", "sir", "jarvis", "pure", "invece", "magari", "piuttosto", "ora", "orario", "della", "delle", "e", "tu", "gia",
+        let vuote: Set<String> = ["la", "le", "mia", "mie", "tutte", "l", "in", "programma", "per", "favore", "grazie", "sir", "jarvis", "pure", "invece", "magari", "piuttosto", "ora", "orario", "della", "delle", "e", "tu", "gia",
                                   "a", "di", "anziche", "al", "posto"]
         // le parole fra il verbo e «la chiamata», poi quelle dopo; quale chiamata lo dice subito dopo «la chiamata»
         for (tratto, conQuale) in (c > v ? [(v + 1..<c, false), (c + 1..<fine, true)] : [(c + 1..<v, true), (v + 1..<fine, false)]) {
@@ -815,7 +966,9 @@ nonisolated enum ComandoChiamata {
 
     /// «Per tre giorni», «per una settimana», «per tutta la settimana» (`0`: fino a domenica): quanti giorni.
     static func durata(_ t: [String], da i: Int) -> Int? {
+        guard i <= t.count else { return nil }
         if t[i...].starts(with: ["tutta", "la", "settimana"]) || t[i...].starts(with: ["tutta", "settimana"]) || t[i...].starts(with: ["questa", "settimana"]) { return 0 }
+        if t[i...].starts(with: ["un", "paio", "di"]), i + 3 < t.count { return t[i + 3].hasPrefix("giorn") ? 2 : t[i + 3].hasPrefix("settiman") ? 14 : nil }
         guard i + 1 < t.count, let n = numero(t[i]), (1...365).contains(n) else { return nil }
         switch t[i + 1] {
         case "giorno", "giorni": return n
@@ -823,6 +976,11 @@ nonisolated enum ComandoChiamata {
         case "mese", "mesi": return n * 30
         default: return nil
         }
+    }
+
+    /// La parola dopo «tre giorni», «una settimana».
+    static func fineDurata(_ t: [String], da i: Int) -> Int {
+        (t[min(i, t.count)...].firstIndex(where: { p in ["giorn", "settiman", "mes"].contains(where: { p.hasPrefix($0) }) }) ?? i) + 1
     }
 
     /// La frase senza i giorni che non sono della chiamata: «alle 18 per la riunione di domani», «ieri sera ho fatto tardi». «Per la cena di
@@ -924,6 +1082,9 @@ nonisolated enum ComandoChiamata {
         let seguono: Set<String> = ["che", "per", "perche", "e", "o", "al", "sul", "sulla", "jarvis", "giarvis", "jervis", "sir", "grazie", "pure", "anche", "mentre", "cosi", "ho", "sono", "devo", "a", "dai", "su",
                                     "alle", "all", "tra", "fra"]
         let riempie: Set<String> = ["pure", "anche", "proprio", "gia", "jarvis", "giarvis", "jervis", "sir", "per", "favore", "tu", "gentilmente", "al", "telefono", "si"]
+        // «chiamami, non trovo il telefono»
+        if t.contains(where: { ["telefono", "telefonino", "cellulare", "iphone"].contains($0) }), t.contains(where: { ["trovo", "perso", "dov", "dove", "sparito", "cercando"].contains($0) }),
+           !t.contains(where: { eGiorno($0) || eRipetuta($0) || ["alle", "all", "tra", "fra"].contains($0) }) { return true }
         var k = dopo
         while k < t.count {
             // «chiamami subito un taxi», «chiamami adesso Bea» non sono per lui; «subito dopo cena» non è adesso
@@ -949,7 +1110,7 @@ nonisolated enum ComandoChiamata {
     static func ripetizione(_ t: [String], _ pezzo: [Int], _ ordine: [(posto: Int, zona: Int)], da v: Int, a dopo: Int, adesso: Date, _ cal: Calendar) -> Ripetizione? {
         func sua(_ k: Int) -> Bool { ordine.first(where: { $0.posto == k }).map { eSua(t, pezzo, $0, da: v, a: dopo) } ?? false }
         func p(_ k: Int) -> String { t.indices.contains(k) ? t[k] : "" }
-        func giorno(_ k: Int) -> Date? { k < t.count && eGiorno(t[k]) ? dataDi(t, k, prossimo: false, adesso: adesso, cal) : nil }
+        func giorno(_ k: Int) -> Date? { k < t.count && eGiorno(t[k]) ? dataDi(t, k, prossimo: true, adesso: adesso, cal) : nil }      // «da lunedì» detto di lunedì: il prossimo
         let segni = t.indices.filter { eRipetuta(t[$0]) && sua($0) }
         if segni.contains(where: { t[$0] == "@?" }) { return .no(ripetereNonSo) }
         let ogni = !segni.isEmpty
@@ -969,6 +1130,12 @@ nonisolated enum ComandoChiamata {
         if let k = t.indices.first(where: { ["da", "dal", "dall"].contains(t[$0]) && giorno($0 + 1) != nil && (ogni || sua($0 + 1)) }) {
             dal = giorno(k + 1)
             if ["a", "al", "all"].contains(p(k + 2)), let g = giorno(k + 3) { fino = .giorno(g) }
+        }
+        // «ogni mattina alle 8 dalla prossima settimana»; «la prossima settimana chiamami ogni mattina alle 8»: solo quella
+        if ogni, let k = t.indices.first(where: { t[$0] == "sett+" && ($0 == 0 || !["alla", "fino"].contains(t[$0 - 1])) }), !t.contains(where: { giorni.contains($0) }) {
+            let lunedi = cal.date(byAdding: .day, value: (8 - cal.component(.weekday, from: adesso)) % 7 + 1, to: cal.startOfDay(for: adesso))
+            dal = lunedi
+            if k == 0 || t[k - 1] != "dalla" { fino = lunedi.flatMap { cal.date(byAdding: .day, value: 6, to: $0) }.map { .giorno($0) } }
         }
         if let k = t.indices.first(where: { t[$0] == "fino" && (ogni || sua($0)) }) {
             let j = ["a", "al", "all"].contains(p(k + 1)) ? k + 2 : k + 1
@@ -1031,19 +1198,70 @@ nonisolated enum ComandoChiamata {
         return .sposta(Quale(ora: da.ora, minuti: da.minuti, giorni: giorno.map { [$0] } ?? []), a: Dove(ora: c.hour, minuti: c.minute ?? 0, certa: true, seNo: q, motivo: motivo))
     }
 
+    /// I giorni detti in fila attorno alla parola `k`: «domani e dopodomani», «il 28 e il 29», «lunedì, mercoledì e venerdì» (la fila finisce con una «e»). Vuoto: è uno.
+    static func giorniInsieme(_ t: [String], a k: Int) -> [Int] {
+        func uno(_ p: String) -> Bool { eGiorno(p) && !["sett+", "weekend", "?/"].contains(p) }
+        func lega(_ p: String) -> Bool { ["e", "ed", "il", "l", "anche", "pure", "poi"].contains(p) || parti.contains(p) }
+        var i = k
+        while i > 0, lega(t[i - 1]) || uno(t[i - 1]) { i -= 1 }
+        var fila: [Int] = [], buoni = 0, conE = false
+        for j in i..<t.count {
+            if uno(t[j]) {
+                fila.append(j)
+                if conE { buoni = fila.count }
+                conE = false
+            } else if ["e", "ed"].contains(t[j]) { conE = true } else if !lega(t[j]) { break }
+        }
+        let x = Array(fila.prefix(buoni))
+        return x.count > 1 && x.contains(k) ? x : []
+    }
+
+    /// «… alle 8 e alle 9», «domani alle 8 e lunedì alle 9», «ogni mattina alle 8 e ogni sera alle 10»: dopo la prima ora (la parola `k`) ce n'è un'altra. Se non dice il
+    /// giorno è quello di prima (`giorno`). Nil: quello che segue è un'altra cosa («alle 8 e alle 9 ho il treno»). La prima si rilegge da sola: i giorni della seconda non
+    /// sono suoi («ogni lunedì alle 9 e ogni giovedì alle 18»).
+    static func seconda(_ t: [String], _ pezzo: [Int], verbo v: Int, dopo k: Int, giorno: [String], _ frase: String, adesso: Date, _ cal: Calendar) -> Richiesta? {
+        var j = k
+        while j < t.count, eGiorno(t[j]) || eRipetuta(t[j]) || parti.contains(t[j]) || ["di", "del", "il"].contains(t[j]) { j += 1 }      // «alle 8 domani e alle 9 lunedì»
+        guard j < t.count, ["e", "ed"].contains(t[j]) else { return nil }
+        let resto = t[(j + 1)..<(inizioMotivo(t).map { max($0, j + 1) } ?? t.count)].filter { !imperativi.contains($0) }
+        guard resto.allSatisfy({ (neutra($0) && !["non", "no"].contains($0)) || $0 == "fino" }), resto.contains(where: { ["alle", "all", "mezzogiorno", "mezzanotte"].contains($0) }) else { return nil }
+        let x = ["chiamami"] + (resto.contains(where: { eGiorno($0) || eRipetuta($0) }) ? [] : giorno) + resto
+        guard let altra = programmata(x, x.map { _ in 0 }, verbo: 0, frase, adesso: adesso, cal), let prima = programmata(Array(t[..<j]), Array(pezzo[..<j]), verbo: v, frase, adesso: adesso, cal) else { return nil }
+        guard case .piu(let due)? = insieme([prima, altra]) else { return nil }
+        return .piu(due)
+    }
+
+    /// Le chiamate da programmare, una dopo l'altra (senza doppie, al massimo sette). Una sola: è quella.
+    static func insieme(_ x: [Richiesta?]) -> Richiesta? {
+        var fila: [Richiesta] = []
+        for r in x {
+            switch r {
+            case .chiama?, .ogni?: if let r, !fila.contains(r) { fila.append(r) }
+            case .piu(let y)?: for z in y where !fila.contains(z) { fila.append(z) }
+            default: break
+            }
+        }
+        return fila.count > 1 ? .piu(Array(fila.prefix(7))) : fila.first
+    }
+
     /// La frase è una delle sue? Nil: va a JARVIS come sempre («chiamami quando arrivi», «scrivi a Matteo di chiamarmi alle 9»).
-    static func capisci(_ frase: String, adesso: Date = Date(), fuso: TimeZone = .current) -> Richiesta? {
-        let t = comeChiamami(parole(frase))
-        guard !t.isEmpty else { return nil }
+    static func capisci(_ frase: String, adesso: Date = Date(), fuso: TimeZone = .current, intervalli: Intervalli = .tutti) -> Richiesta? {
+        // tutte le altre frasi della giornata escono qui: senza una di queste parole non è una chiamata
+        let dette = parole(frase)
+        guard dette.contains(where: { p in ["chiam", "richiam", "telefon", "squill", "suonare"].contains(where: { p.hasPrefix($0) }) }) else { return nil }
+        let t = comeChiamami(dette, intervalli: intervalli)
+        /// «Da lunedì a mercoledì non chiamarmi» sono quei tre giorni, non tutte le settimane: si rilegge così.
+        func rilegge() -> Bool { intervalli == .tutti && t != comeChiamami(parole(frase), intervalli: .abituali) }
         // «a che ora mi chiami domani?»: il giorno non conta, le dice tutte
         if frasiElenco.contains(t.filter { !["sir", "jarvis", "grazie", "senti", "scusa", "ma", "e"].contains($0) && !eGiorno($0) && !parti.contains($0) }.joined(separator: " ")) { return .elenco }
         var cal = Calendar(identifier: .gregorian)
         cal.timeZone = fuso
         // «annulla la chiamata delle 8», «cancella le chiamate». «Annulla la chiamata a Bea», «quella delle 14:30 con Simonetti»: a JARVIS
-        let pezzo = pezzi(frase, t)
+        let pezzo = pezzi(frase, t, intervalli: intervalli)
         let niente = t.indices.first(where: { t[$0] == "niente" && $0 + 1 < t.count && nomi.contains(t[$0 + 1]) })      // 26 dic: «domani niente chiamata»
-        if let i = t.firstIndex(where: { toglie.contains($0) }) ?? niente, let c = t.firstIndex(where: { nomi.contains($0) }) {
+        if let i = t.firstIndex(where: { toglie.contains($0) || $0 == "sospendi" }) ?? niente, let c = t.firstIndex(where: { nomi.contains($0) }) {
             if diUnAltro(t, dopo: c) || perUnAltro(t, pezzo, prima: min(i, c)) { return nil }
+            if rilegge() { return capisci(frase, adesso: adesso, fuso: fuso, intervalli: .abituali) }
             if t.contains(where: { ["tranne", "eccetto", "salvo", "fuorche"].contains($0) || $0.hasPrefix("!") }) { return .no("Non so annullarle tutte tranne una, Sir: mi dica quale annullare.") }
             let r = annullo(t, pezzo, da: min(i, c), a: c + 1, tutta: true, adesso: adesso, cal)
             guard c > 0, numero(t[c - 1]) != nil, t[c - 1] != "una" else { return r }
@@ -1053,6 +1271,13 @@ nonisolated enum ComandoChiamata {
         }
         // 26 dic: «sposta la chiamata delle 8 alle 9», «rimanda la chiamata di mezz'ora»
         if let s = spostamento(frase, adesso: adesso, cal) { return s }
+        // 26 dic: «riprendi a chiamarmi», «ricomincia a chiamarmi da lunedì», «riattiva le chiamate»: via i giorni da saltare. Con un'ora è una chiamata come le altre
+        if let r = t.firstIndex(where: { ["riprendi", "ricomincia", "riattiva", "ripristina"].contains($0) }), t[r...].contains(where: { verbi.contains($0) || nomi.contains($0) }),
+           t[..<r].allSatisfy({ neutra($0) && $0 != "non" }), t[(r + 1)...].allSatisfy({ verbi.contains($0) || nomi.contains($0) || neutra($0) || ["da", "dal", "la", "normalmente"].contains($0) }),
+           !t.contains(where: { eRipetuta($0) || ["alle", "all"].contains($0) }) {
+            let da = t.indices.first(where: { $0 > r && eGiorno(t[$0]) }).flatMap { dataDi(t, $0, prossimo: true, adesso: adesso, cal) }
+            return .riprendi(da: da)
+        }
         // il verbo: «chiamami», «telefonami», «mi chiami…»
         func eVerbo(_ k: Int) -> Bool { verbi.contains(t[k]) || (t[k] == "mi" && k + 1 < t.count && verbiConMi.contains(t[k + 1])) }
         guard var v = t.indices.first(where: { eVerbo($0) }) else { return nil }
@@ -1062,17 +1287,39 @@ nonisolated enum ComandoChiamata {
         if nonPerJarvis(t, verbo: v, pezzo: pezzo) { return nil }
         // «non chiamarmi alle 8», «per favore non chiamarmi più»
         if let n = negata(t, verbo: v, domanda: frase.contains("?")) {
+            if rilegge() { return capisci(frase, adesso: adesso, fuso: fuso, intervalli: .abituali) }
             let no = annullo(t, pezzo, da: n, a: dopo, tutta: false, adesso: adesso, cal)
             // 26 dic: «non chiamarmi alle 8 ma alle 9», «non chiamarmi domani, chiamami lunedì alle 9»: la sposta
             var quale: Quale?
             if case .annulla(let ora?, let minuti)? = no { quale = Quale(ora: ora, minuti: minuti) } else if case .togli(let q)? = no { quale = q }
             guard let w = t[dopo...].firstIndex(where: { imperativi.contains($0) || $0 == "ma" }), var quale else { return no }
-            let seguito = t[w] == "ma" ? ["chiamami"] + t[(w + 1)...] : Array(t[w...])
-            guard case .chiama(let q, let motivo, _, _)? = capisci(seguito.joined(separator: " "), adesso: adesso, fuso: fuso) else { return no }
+            let seguito = ["chiamami"] + t[(w + 1)...]
+            guard let altra = programmata(seguito, Array(pezzo[w...]), verbo: 0, frase, adesso: adesso, cal) else { return no }
+            // «non chiamarmi da lunedì a mercoledì, chiamami giovedì alle 9»: più giorni da saltare, e una chiamata nuova
+            if let no, quale.periodo != nil || quale.giorni.count > 1 || quale.fissa {
+                switch altra {
+                case .chiama, .ogni, .piu: return .piu([no, altra])
+                default: return no
+                }
+            }
+            guard case .chiama(let q, let motivo, _, _) = altra else { return no }
             let o = cal.dateComponents([.hour, .minute], from: q)
             quale.tutte = false
             return .sposta(quale, a: Dove(ora: o.hour, minuti: o.minute ?? 0, certa: true, giorno: seguito.contains(where: { eGiorno($0) }) ? cal.startOfDay(for: q) : nil, seNo: q, motivo: motivo))
         }
+        return programmata(t, pezzo, verbo: v, frase, adesso: adesso, cal)
+    }
+
+    /// La chiamata chiesta col verbo alla parola `v`: «chiamami alle 8 per la riunione», «mi chiami ogni mattina alle 8?». `frase`: com'era detta (per il motivo).
+    static func programmata(_ t: [String], _ pezzi: [Int], verbo v: Int, _ frase: String, adesso: Date, _ cal: Calendar) -> Richiesta? {
+        let dopo = t[v] == "mi" ? v + 2 : v + 1
+        // «chiamami alle 8 e venerdì ho l'esame»: dopo la «e» comincia un'altra frase, anche senza la virgola
+        var pezzo = pezzi
+        if let j = t.indices.first(where: { k in
+            guard k >= dopo, ["e", "ed"].contains(t[k]) else { return false }
+            let fine = t[k...].firstIndex(where: { ["per", "che", "perche"].contains($0) }) ?? t.count
+            return t[(k + 1)..<fine].contains(where: { !neutra($0) && !imperativi.contains($0) && $0 != "fino" })
+        }) { for k in j..<t.count { pezzo[k] += 1 } }
         // dopo il verbo l'ora, il giorno o il motivo: «chiamami un taxi alle 8», «chiamami Bea» non sono per lui
         let ammessi: Set<String> = ["tra", "fra", "alle", "all", "le", "a", "ad", "verso", "per", "domani", "dopodomani", "domattina", "stasera", "oggi",
                                     "stamattina", "stanotte", "pure", "piu", "jarvis", "giarvis", "jervis", "sir", "poi", "ancora", "esattamente",
@@ -1087,11 +1334,14 @@ nonisolated enum ComandoChiamata {
         guard dopo >= t.count || staccata || relativa || subito || daQuando || ammessi.contains(t[dopo]) || eGiorno(t[dopo]) || eRipetuta(t[dopo]),
               !t[dopo...].starts(with: ["per", "nome"]) else { return nil }
         let ordine = inOrdine(t, pezzo, da: v, a: dopo)
-        // 26 dic: «il 31 febbraio», «il 28 dicembre 2025», «la prossima settimana» senza il giorno
-        let sue = ordine.filter { eGiorno(t[$0.posto]) && ($0.zona <= 1 || eSua(t, pezzo, $0, da: v, a: dopo)) }.map { t[$0.posto] }
+        // 26 dic: «il 31 febbraio», «il 28 dicembre 2025», «la prossima settimana» e «a fine mese» senza il giorno
+        let giorniSuoi = ordine.filter { eGiorno(t[$0.posto]) && ($0.zona <= 1 || eSua(t, pezzo, $0, da: v, a: dopo)) }.map { $0.posto }, sue = giorniSuoi.map { t[$0] }
+        if giorniSuoi.contains(where: { t[$0] == "?/" && $0 < inizioMotivo(t) ?? t.count && ($0 == 0 || t[$0 - 1] != "fino") }), !sue.contains(where: { !["?/", "sett+"].contains($0) }) {
+            return .no(t.contains(where: { eRipetuta($0) }) ? "Da quando a quando, Sir? Mi dica per esempio: dal 2 al 31 gennaio." : "In quale giorno, Sir? Mi dica per esempio: il 28 alle 9.")
+        }
         if let via = inesistente(sue) { return .no("Il \(via) non esiste, Sir.") }
-        if sue.contains(where: { $0.contains("/") && fraQuanto($0, adesso: adesso, cal) == nil }) { return .no("Quel giorno è già passato, Sir.") }
-        if sue.contains("sett+"), !t.contains(where: { giorni.contains($0) }) { return .no("In quale giorno, Sir? Mi dica per esempio: lunedì alle 9.") }
+        if sue.contains(where: { $0.contains("/") && $0 != "?/" && fraQuanto($0, adesso: adesso, cal) == nil }) { return .no("Quel giorno è già passato, Sir.") }
+        if sue.contains("sett+"), !t.contains(where: { giorni.contains($0) || eRipetuta($0) }) { return .no("In quale giorno, Sir? Mi dica per esempio: lunedì alle 9.") }
         let motivo = ComandoChiamata.motivo(frase)
         let oraAdesso = cal.component(.hour, from: adesso)
         let m = senzaAltriGiorni(t, mattina: oraAdesso < 12)
@@ -1111,7 +1361,8 @@ nonisolated enum ComandoChiamata {
         if let quando, let n = fraMinuti(quando.posto) {
             // al minuto pieno più vicino (la sveglia del server parte al minuto): «tra un minuto» squilla fra 30 e 90 secondi
             let q = adesso.timeIntervalSinceReferenceDate + Double(n) * 60 + 30
-            return .chiama(Date(timeIntervalSinceReferenceDate: (q / 60).rounded(.down) * 60), motivo: motivo, traMinuti: true)
+            let una = Richiesta.chiama(Date(timeIntervalSinceReferenceDate: (q / 60).rounded(.down) * 60), motivo: motivo, traMinuti: true)
+            return seconda(t, pezzo, verbo: v, dopo: durataDetta(t, da: quando.posto + 1)?.fine ?? t.count, giorno: [], frase, adesso: adesso, cal) ?? una      // «tra cinque minuti e poi alle 8»
         }
         if let quando, let o = alle(quando.posto) {
             var h = o.ora
@@ -1126,11 +1377,15 @@ nonisolated enum ComandoChiamata {
             case "notte"?, "stanotte"?: if (9..<12).contains(h), parte?.zona != 3 || quando.zona == 3 { h += 12 }      // «alle 11 di notte»; «stanotte ho dormito male, chiamami alle 10» no
             default: break
             }
+            let parteDetta = parte.map { [t[$0.posto]] } ?? []                       // «domani sera alle 8 e alle 10»: di sera tutte e due
             if case .fissa(let giorni, let dal, let fino)? = fissa {
                 if parte == nil, (1..<6).contains(h), !t[o.posto + 1].hasPrefix("0") { h += 12 }      // «ogni giorno alle 3» è alle 15:00
                 let r = ogni(giorni, ora: h, minuti: o.minuti ?? 0, mezzanotte: t[o.posto + 1] == "mezzanotte", dal: dal, fino: fino, motivo: motivo, adesso: adesso, cal)
                 // «chiamami ogni mattina alle 9 invece che alle 8»: sposta quella fissa, se c'è
-                guard case .ogni(let x) = r, let da = alPosto(t), da.ora != h || (da.minuti ?? 0) != (o.minuti ?? 0) else { return r }
+                guard case .ogni(let x) = r else { return r }
+                guard let da = alPosto(t), da.ora != h || (da.minuti ?? 0) != (o.minuti ?? 0) else {
+                    return seconda(t, pezzo, verbo: v, dopo: o.fine + (suo ? 2 : 0), giorno: t.filter { eRipetuta($0) } + parteDetta, frase, adesso: adesso, cal) ?? r      // «… e ogni sera alle 10»
+                }
                 return .sposta(Quale(ora: da.ora, minuti: da.minuti, fissa: true), a: Dove(ora: h, minuti: o.minuti ?? 0, certa: true, seNoFissa: x))
             }
             let giornoSuo = ordine.first(where: { giornoDetto(m, $0.posto, adesso: adesso, cal) != nil })
@@ -1155,14 +1410,28 @@ nonisolated enum ComandoChiamata {
             if q <= adesso { return .no("Quel giorno è già passato, Sir.") }
             if q.timeIntervalSince(adesso) > 366 * 86_400 { return .no(troppoLontano) }
             let conGiorno = giornoSuo != nil ? cal.startOfDay(for: q) : nil
-            return scambio(t, nuova: q, giorno: conGiorno, motivo: motivo, cal) ?? .chiama(q, motivo: motivo, traMinuti: false, conData: giornoSuo.map { m[$0.posto].contains("/") } ?? false)
+            if let s = scambio(t, nuova: q, giorno: conGiorno, motivo: motivo, cal) { return s }
+            let una = Richiesta.chiama(q, motivo: motivo, traMinuti: false, conData: giornoSuo.map { m[$0.posto].contains("/") } ?? false)
+            // 26 dic: «domani e dopodomani alle 8», «lunedì, mercoledì e venerdì alle 9»: una chiamata per giorno, alla stessa ora
+            var quandi: [(quando: Date, conData: Bool)] = []
+            for k in giornoSuo.map({ giorniInsieme(m, a: $0.posto) }) ?? [] {
+                guard let d = giornoDetto(m, k, adesso: adesso, cal) else { continue }
+                let notte = oraAdesso < 6 && h >= 6 && d.fra == 1 && d.salto == 1, mezz = t[o.posto + 1] == "mezzanotte" && m[k] != "1/1"
+                guard let g = cal.date(byAdding: .day, value: notte ? 0 : d.fra + (mezz ? 1 : 0), to: cal.startOfDay(for: adesso)), var x = cal.date(bySettingHour: h, minute: o.minuti ?? 0, second: 0, of: g) else { continue }
+                if x <= adesso { x = cal.date(byAdding: .day, value: d.salto, to: x) ?? x }
+                // «sabato e domenica» detto di sabato: la domenica dopo quel sabato
+                if let p = quandi.last?.quando, x < p, giorni.contains(m[k]) { x = cal.date(byAdding: .day, value: 7, to: x) ?? x }
+                if x > adesso, x.timeIntervalSince(adesso) <= 366 * 86_400 { quandi.append((quando: x, conData: m[k].contains("/"))) }
+            }
+            if quandi.count > 1 { return insieme(quandi.map { .chiama($0.quando, motivo: motivo, traMinuti: false, conData: $0.conData) }) }
+            return seconda(t, pezzo, verbo: v, dopo: o.fine + (suo ? 2 : 0), giorno: (giornoSuo.map { [m[$0.posto]] } ?? []) + parteDetta, frase, adesso: adesso, cal) ?? una
         }
         // nessuna ora: se la frase dice solo quando (o il perché), manca l'ora; se no («chiamami quando arrivi») va a JARVIS
         let perche = inizioMotivo(t).map { max($0, dopo) } ?? t.count
         let fine = min(perche, (dopo..<t.count).first(where: { pezzo[$0] != pezzo[v] || ["che", "perche"].contains(t[$0]) }) ?? t.count)
         let fraGiorni = ordine.contains(where: { ["tra", "fra"].contains(t[$0.posto]) && $0.posto >= dopo && $0.posto < fine && giornoDetto(t, $0.posto, adesso: adesso, cal) != nil })      // «chiamami tra una settimana»
         guard relativa || fraGiorni || fissa != nil || t[dopo..<fine].allSatisfy({ soloQuando.contains($0) || eGiorno($0) || eRipetuta($0) || cortesie.contains($0) }) else { return nil }
-        let dettoQuando = relativa || fissa != nil || t[dopo..<fine].contains(where: { eGiorno($0) || eRipetuta($0) || ["dopo", "tardi", "tra", "fra"].contains($0) })
+        let dettoQuando = relativa || fissa != nil || t[dopo..<fine].contains(where: { eGiorno($0) || eRipetuta($0) || ["dopo", "tardi", "tra", "fra", "telefono", "pranzo", "cena", "colazione"].contains($0) })
         let soloLui = t[..<v].allSatisfy { neutra($0) }
         let nudo = fine == t.count || fine == perche                      // dopo non c'è un'altra frase
         // 26 dic: «vado a dormire, chiamami domattina», «domani mi chiami?», «alle 9 ho la riunione, chiamami». «Mi chiami?» e «quando arrivi chiamami»
@@ -1174,14 +1443,15 @@ nonisolated enum ComandoChiamata {
 
     static let soloQuando: Set<String> = ["domani", "dopodomani", "domattina", "stasera", "oggi", "stamattina", "stanotte", "mattina", "sera", "pomeriggio",
                                           "nel", "di", "al", "questa", "questo", "pure", "piu", "tardi", "dopo", "poi", "ancora", "per", "jarvis", "giarvis",
-                                          "grazie", "tra", "fra", "un", "poco", "po", "attimo", "tu", "anche"]
+                                          "grazie", "tra", "fra", "un", "poco", "po", "attimo", "tu", "anche", "telefono", "qualche", "minuto", "minuti", "a", "all", "ora", "pranzo", "cena",
+                                          "colazione", "solo", "soltanto"]
 
     /// La risposta a «A che ora, Sir?»: «alle 8», «otto e mezza», «tra un'ora», «alle 9 di sera», «adesso», «il 28 alle 9». Nil: ha detto altro.
     static func completa(_ sospesa: String, con risposta: String, adesso: Date = Date(), fuso: TimeZone = .current) -> Richiesta? {
         // 22 dic: «facciamo alle 8», «va bene, alle 9»: conta quello che viene dopo
         let risposta = risposta.replacingOccurrences(of: #"^\s*(va bene|facciamo|diciamo|direi)[\s,]+"#, with: "", options: [.regularExpression, .caseInsensitive])
             .replacingOccurrences(of: #"^\s*l['’]una"#, with: "all'una", options: [.regularExpression, .caseInsensitive])
-        let t = conGiorni(parole(risposta), intervalli: false)
+        let t = conGiorni(parole(risposta), intervalli: .nessuno)
         guard let prima = t.first, t.count <= 10 else { return nil }
         let frase = sospesa.trimmingCharacters(in: CharacterSet(charactersIn: " .!?,"))
         // 26 dic: «sposta la chiamata» → «A che ora, Sir?» → «alle 9», «a domani», «di mezz'ora»
@@ -1201,6 +1471,7 @@ nonisolated enum ComandoChiamata {
         switch capisci(frase + ", " + detta, adesso: adesso, fuso: fuso) {
         case .chiama(let q, let motivo, let tra, let conData)?: return .chiama(q, motivo: motivo, traMinuti: tra, conData: conData)
         case .ogni(let x)?: return .ogni(x)
+        case .piu(let x)?: return .piu(x)
         case .no(let perche)?: return .no(perche)
         default: return nil
         }
@@ -1229,9 +1500,23 @@ nonisolated enum ComandoChiamata {
                                                with: "", options: [.regularExpression, .caseInsensitive])
             // 26 dic: «per la riunione di domani»: al telefono diceva «per la riunione di.»
             resto = resto.replacingOccurrences(of: #"(\s+(di|del|della|e|che|a|con))+$"#, with: "", options: [.regularExpression, .caseInsensitive])
-            return String(resto.prefix(80))
+            return String(aLei(resto).prefix(80))
         }
         return ""
+    }
+
+    /// Il motivo come lo ridice JARVIS: «per svegliarmi» → «per svegliarla», «per ricordarmi la pillola» → «ricordarle», «per la mia visita» → «la sua visita».
+    static func aLei(_ motivo: String) -> String {
+        var x = motivo
+        for (a, b) in [("mia", "sua"), ("mio", "suo"), ("miei", "suoi"), ("mie", "sue")] { x = x.replacingOccurrences(of: "\\b\(a)\\b", with: b, options: .regularExpression) }
+        guard let r = x.range(of: #"^[a-z]+rmi\b"#, options: .regularExpression), !["armi", "marmi", "fermi", "vermi", "germi"].contains(String(x[r])) else { return x }
+        let verbo = String(x[r].dropLast(2)), v = verbo
+        let si = ["alzar", "preparar", "vestir", "riposar", "allenar", "lavar", "sistemar", "muover", "concentrar", "rilassar", "organizzar"]
+        let la = ["svegliar", "avvisar", "avvertir", "aiutar", "salutar", "chiamar", "richiamar", "accompagnar", "tirar", "motivar", "salvar", "aggiornar", "distrar"]
+        // «tenermi compagnia» → «tenerle», «tenermi sveglio» → «tenerla»; «farmi alzare» → «farla alzare», «farmi compagnia» → «farle compagnia»
+        let resto = x[r.upperBound...].split(separator: " ").map(String.init), infinito = resto.count == 1 && ["are", "ere", "ire"].contains(where: { resto[0].hasSuffix($0) })
+        let lo = v == "tener" ? (resto.first == "compagnia" ? "le" : "la") : v == "far" ? (infinito ? "la" : "le") : si.contains(v) ? "si" : la.contains(v) ? "la" : "le"
+        return x.replacingCharacters(in: r, with: verbo + lo)
     }
 
     // MARK: le frasi di JARVIS (quelle del mockup)
@@ -1306,9 +1591,55 @@ nonisolated enum ComandoChiamata {
     }
 
     /// «La chiamo ogni mattina alle 8:00, Sir.», «La chiamo dal lunedì al venerdì alle 7:30, Sir, da giovedì 7 gennaio.»
-    static func fraseFissa(_ x: Fissa, adesso: Date = Date(), fuso: TimeZone = .current) -> String {
-        let cal = calendario(fuso), mezz = oraDetta(x.prima, fuso: fuso) == "0:00"
-        return "La chiamo \(ogniParlato(x.giorni, x.prima, cal)), Sir\(daFino(dal: x.dal ? x.prima : nil, fino: x.fino, mezzanotte: mezz, adesso: adesso, cal))."
+    /// `solo`: prima, alla stessa ora, erano di più («dal lunedì al venerdì alle 8» quando c'era «ogni mattina alle 8»).
+    static func fraseFissa(_ x: Fissa, solo: Bool = false, adesso: Date = Date(), fuso: TimeZone = .current) -> String {
+        let cal = calendario(fuso), mezz = oraDetta(x.prima, fuso: fuso) == "0:00", ogni = ogniParlato(x.giorni, x.prima, cal)
+        return "La chiamo \(solo && !ogni.hasPrefix("ogni giorno") ? "solo " : "")\(ogni), Sir\(daFino(dal: x.dal ? x.prima : nil, fino: x.fino, mezzanotte: mezz, adesso: adesso, cal))."
+    }
+
+    /// Più chiamate programmate insieme: «La chiamo domani e lunedì alle 8:00, Sir.», «La chiamo domani alle 8:00 e alle 9:00, Sir.», «La chiamo ogni mattina alle 8:00 e
+    /// ogni sera alle 22:00, Sir.»
+    static func frasePiu(_ x: [Richiesta], adesso: Date = Date(), fuso: TimeZone = .current) -> String {
+        let cal = calendario(fuso)
+        var pezzi: [(giorno: String, ora: String)] = [], coda = ""
+        for r in x {
+            switch r {
+            case .chiama(let q, _, let tra, let conData):
+                let intera = quandoParlato(q, conData: conData, adesso: adesso, cal), g = giornoParlato(q, conData: conData, adesso: adesso, cal)
+                if tra { pezzi.append((giorno: "", ora: conPrep("alle", oraDetta(q, fuso: fuso)))) }
+                else if intera.hasSuffix(" a mezzanotte") { pezzi.append((giorno: String(intera.dropLast(" a mezzanotte".count)), ora: "a mezzanotte")) }
+                else { pezzi.append((giorno: g, ora: conPrep("alle", oraDetta(q, fuso: fuso)))) }
+            case .ogni(let y):
+                let mezz = oraDetta(y.prima, fuso: fuso) == "0:00"
+                pezzi.append((giorno: mezz ? ogniDetto(y.giorni.map { ($0 + 6) % 7 }, ora: 0) : ogniDetto(y.giorni, ora: cal.component(.hour, from: y.prima)),
+                              ora: mezz ? "a mezzanotte" : conPrep("alle", oraDetta(y.prima, fuso: fuso))))
+                coda = daFino(dal: y.dal ? y.prima : nil, fino: y.fino, mezzanotte: mezz, adesso: adesso, cal)
+            default: continue
+            }
+        }
+        guard let primo = pezzi.first else { return "" }
+        let quando: String
+        if pezzi.allSatisfy({ $0.ora == primo.ora && !$0.giorno.isEmpty }) { quando = inFilaDetto(pezzi.map { $0.giorno }) + " " + primo.ora }
+        else if pezzi.allSatisfy({ $0.giorno == primo.giorno }) { quando = primo.giorno + (primo.giorno.isEmpty ? "" : " ") + inFilaDetto(pezzi.map { $0.ora }) }
+        else { quando = inFilaDetto(pezzi.map { $0.giorno + ($0.giorno.isEmpty ? "" : " ") + $0.ora }) }
+        return "La chiamo \(quando), Sir\(coda)."
+    }
+
+    /// Le altre che squillano negli stessi giorni, entro tre ore: «chiamami domani alle 9» quando c'è «ogni mattina alle 8». JARVIS lo dice.
+    static func vicine(_ c: InProgramma, _ lista: [InProgramma], _ cal: Calendar) -> [InProgramma] {
+        func minuti(_ x: InProgramma) -> Int { cal.component(.hour, from: x.quando) * 60 + cal.component(.minute, from: x.quando) }
+        return lista.filter { x in
+            guard x.id != c.id, (1...180).contains(abs(minuti(x) - minuti(c))) else { return false }
+            if c.giorni.isEmpty { return x.giorni.isEmpty ? cal.isDate(x.quando, inSameDayAs: c.quando) : cade(x, cal.startOfDay(for: c.quando), cal) != nil }
+            return !Set(x.giorni).isDisjoint(with: c.giorni)
+        }
+    }
+
+    /// «La chiamo domani alle 9:00, Sir, oltre che alle 8:00.»
+    static func oltreChe(_ frase: String, _ altre: [InProgramma], fuso: TimeZone = .current) -> String {
+        var ore: [String] = []
+        for c in altre { let o = conPrep("alle", oraDetta(c.quando, fuso: fuso)); if !ore.contains(o) { ore.append(o) } }
+        return ore.isEmpty ? frase : frase.dropLast() + ", oltre che \(inFilaDetto(ore))."
     }
 
     /// Una chiamata in programma, detta in fila con le altre: «domani alle 8:00», «ogni mattina alle 8:00». `coda`: da quando e fino a quando.
@@ -1367,15 +1698,41 @@ nonisolated enum ComandoChiamata {
     }
 
     /// Saltate solo in quei giorni: «Domani non la chiamo, Sir. Riprendo lunedì alle 8:00.» `dopo`: la chiamata fissa com'è adesso (nil: era l'ultima).
-    static func fraseSaltata(_ giorni: [Date], dopo: InProgramma?, adesso: Date = Date(), fuso: TimeZone = .current) -> String {
-        let cal = calendario(fuso), nomi = inFilaDetto(giorni.sorted().map { giornoParlato($0, adesso: adesso, cal) })
-        return "\(nomi.prefix(1).uppercased() + nomi.dropFirst()) non la chiamo, Sir." + (dopo.map { " Riprendo \(quandoParlato($0.quando, adesso: adesso, cal))." } ?? "")
+    /// Riprende la prima volta dopo i giorni saltati: «il 28 non chiamarmi» detto il 26 riprende il 29 (la prossima, domani, resta com'era).
+    /// Tre o più di fila: «Da domani a venerdì non la chiamo, Sir.» `ora`: in quei giorni ne resta un'altra, e allora dice quale non fa. `restano`: le altre in programma
+    /// («riprendo» è la prima di tutte).
+    static func fraseSaltata(_ giorni: [Date], dopo: InProgramma?, ora: Date? = nil, restano: [InProgramma] = [], adesso: Date = Date(), fuso: TimeZone = .current) -> String {
+        let cal = calendario(fuso), fila = giorni.sorted()
+        guard let primo = fila.first, let ultimo = fila.last else { return "" }
+        /// La prima dopo quel giorno (la mezzanotte è scritta il giorno dopo).
+        func dopoDi(_ g: Date, _ c: InProgramma?) -> Date? {
+            guard let c else { return nil }
+            let o = cal.dateComponents([.hour, .minute], from: c.quando), h = o.hour ?? 0, m = o.minute ?? 0
+            guard let da = cal.date(byAdding: .day, value: h == 0 && m == 0 ? 2 : 1, to: cal.startOfDay(for: g)) else { return nil }
+            if c.giorni.isEmpty { return c.quando >= da ? c.quando : nil }
+            guard let q = primaVolta(c.giorni, ora: h, minuti: m, dal: max(da, c.quando), salta: c.salta, adesso: adesso, cal) else { return nil }
+            return c.fino.map { giornoScritto(q, cal) <= $0 } ?? true ? q : nil
+        }
+        // «sabato e lunedì»: in mezzo c'è domenica, «riprendo» non vorrebbe dire niente
+        let sua = dopoDi(ultimo, dopo).flatMap { $0 == dopoDi(primo, dopo) ? $0 : nil }
+        let poi = sua.map { ora == nil ? (restano.compactMap { dopoDi(ultimo, $0) } + [$0]).min() ?? $0 : $0 }
+        let diFila = fila.count > 2 && (poi != nil || giorniFra(primo, ultimo, cal) == fila.count - 1)
+        let nomi = diFila ? "da \(giornoParlato(primo, adesso: adesso, cal)) a \(giornoParlato(ultimo, adesso: adesso, cal))" : inFilaDetto(fila.map { giornoParlato($0, adesso: adesso, cal) })
+        return "\(nomi.prefix(1).uppercased() + nomi.dropFirst())\(ora.map { " " + conPrep("alle", oraDetta($0, fuso: fuso)) } ?? "") non la chiamo, Sir."
+            + (poi.map { " Riprendo \(quandoParlato($0, adesso: adesso, cal))." } ?? "")
+    }
+
+    /// Quelle fisse che restano, coi giorni di adesso: «Va bene, Sir: la chiamo dal lunedì al venerdì alle 8:00.», «… ogni mattina alle 8:00, fino a domenica.»
+    static func fraseResta(_ c: [InProgramma], adesso: Date = Date(), fuso: TimeZone = .current) -> String {
+        let cal = calendario(fuso), x = c.map { detta($0, adesso: adesso, cal) }
+        return "Va bene, Sir: la chiamo \(inFilaDetto(x.map { $0.testo }))\(x.count == 1 ? x[0].coda : "")."
     }
 
     /// Non c'è: «Non ho chiamate domani, Sir.», «Non ho una chiamata lunedì alle 8, Sir.», «Non ho chiamate fisse, Sir.»
     static func fraseNiente(_ q: Quale, _ lista: [InProgramma], adesso: Date = Date(), fuso: TimeZone = .current) -> String {
         if lista.isEmpty { return fraseElenco([]) }
-        let cal = calendario(fuso), giorni = q.giorni.isEmpty ? "" : " " + inFilaDetto(q.giorni.map { giornoParlato($0, conData: giorniFra(adesso, $0, cal) > 6, adesso: adesso, cal) })
+        let cal = calendario(fuso)
+        let giorni = q.periodo != nil ? " in quei giorni" : q.giorni.isEmpty ? "" : " " + inFilaDetto(q.giorni.map { giornoParlato($0, conData: giorniFra(adesso, $0, cal) > 6, adesso: adesso, cal) })
         if let ora = q.ora { return "Non ho una chiamata\(giorni) \(conPrep("alle", "\(ora)" + (q.minuti.map { ":" + String(format: "%02d", $0) } ?? ""))), Sir." }
         if !giorni.isEmpty { return "Non ho chiamate\(giorni), Sir." }
         return q.fissa ? "Non ho chiamate fisse, Sir." : "Non ne ho una così, Sir. " + fraseElenco(lista, adesso: adesso, fuso: fuso)
@@ -1421,9 +1778,12 @@ nonisolated enum ComandoChiamata {
 
     /// Le chiamate che rispondono a quello che ha detto, e i giorni come valgono («lunedì» detto di lunedì è oggi, se la chiamata è oggi).
     static func scegli(_ lista: [InProgramma], _ q: Quale, adesso: Date, _ cal: Calendar) -> (chiamate: [InProgramma], giorni: [Date]) {
-        if !q.id.isEmpty { return (lista.filter { q.id.contains($0.id) }, q.giorni) }
         var x = q
-        let prime = trova(lista, x, cal)
+        if let p = q.periodo { x.giorni = giorniDi(p, lista, adesso: adesso, cal) }
+        if !q.id.isEmpty { return (lista.filter { q.id.contains($0.id) }, x.giorni) }
+        var prime = trova(lista, x, cal)
+        // «da lunedì non chiamarmi più»: quelle di una volta sola, solo da lunedì in poi
+        if let p = q.periodo, p.aperto, let dal = p.dal { prime = prime.filter { !$0.giorni.isEmpty || $0.quando > dal } }
         if !prime.isEmpty { return (prime, x.giorni) }
         if q.oOggi {
             x.giorni = q.giorni.map { giorniFra(adesso, $0, cal) == 7 ? cal.startOfDay(for: adesso) : $0 }
@@ -1436,11 +1796,52 @@ nonisolated enum ComandoChiamata {
         return (trova(lista, x, cal), [])
     }
 
+    /// I giorni di un periodo («per tre giorni»: da oggi se oggi una deve ancora chiamare, se no da domani).
+    static func giorniDi(_ x: Periodo, _ lista: [InProgramma], adesso: Date, _ cal: Calendar) -> [Date] {
+        let oggi = cal.startOfDay(for: adesso), daOggi = x.quanti == nil || lista.contains(where: { cade($0, oggi, cal) != nil })
+        let primo = x.dal.map { max($0, oggi) } ?? (daOggi ? oggi : cal.date(byAdding: .day, value: 1, to: oggi) ?? oggi)
+        let quanti = x.quanti ?? x.al.map { giorniFra(primo, $0, cal) + 1 } ?? 0
+        return (0..<max(0, min(quanti, 31))).compactMap { cal.date(byAdding: .day, value: $0, to: primo) }
+    }
+
+    /// «Riprendi a chiamarmi»: di una fissa non si salta più niente (da quel giorno in poi). Nil: non ne saltava.
+    static func ripresa(_ c: InProgramma, da: Date?, adesso: Date, _ cal: Calendar) -> (quando: Date, salta: [String])? {
+        let resta = c.salta.filter { s in da.map { s < giornoScritto($0, cal) } ?? false }
+        guard resta.count < c.salta.count else { return nil }
+        let o = cal.dateComponents([.hour, .minute], from: c.quando)
+        // la prima dei giorni ripresi, se viene prima di quella che c'era
+        let prime = c.salta.filter { !resta.contains($0) }.compactMap { giornoLetto($0, cal) }.compactMap { cal.date(bySettingHour: o.hour ?? 0, minute: o.minute ?? 0, second: 0, of: $0) }
+        return (quando: (prime.filter { $0 > adesso } + [c.quando]).min() ?? c.quando, salta: resta)
+    }
+
+    /// I giorni di una fissa come li dice lui: la mezzanotte è della sera prima (scritta il giorno dopo).
+    static func giorniDetti(_ c: InProgramma, _ cal: Calendar) -> [Int] {
+        let o = cal.dateComponents([.hour, .minute], from: c.quando)
+        return o.hour == 0 && o.minute == 0 ? c.giorni.map { ($0 + 6) % 7 } : c.giorni
+    }
+
+    /// Una fissa senza i giorni detti («il sabato non chiamarmi»), o fino a prima di quel giorno («da lunedì non chiamarmi più»): le altre volte restano. Nil: non ne
+    /// resta nessuna.
+    static func ridotta(_ c: InProgramma, _ q: Quale, adesso: Date, _ cal: Calendar) -> InProgramma? {
+        guard !c.giorni.isEmpty else { return nil }
+        let o = cal.dateComponents([.hour, .minute], from: c.quando), h = o.hour ?? 0, m = o.minute ?? 0
+        var x = c
+        if let p = q.periodo, p.aperto, let dal = p.dal {
+            guard c.quando <= dal, let ultimo = cal.date(byAdding: .day, value: h == 0 && m == 0 ? 0 : -1, to: dal) else { return nil }
+            x.fino = c.fino.map { min($0, giornoScritto(ultimo, cal)) } ?? giornoScritto(ultimo, cal)
+            return x
+        }
+        x.giorni = zip(c.giorni, giorniDetti(c, cal)).filter { !q.nei.contains($0.1) }.map { $0.0 }
+        guard let quando = primaVolta(x.giorni, ora: h, minuti: m, dal: c.quando, salta: c.salta, adesso: adesso, cal), c.fino.map({ giornoScritto(quando, cal) <= $0 }) ?? true else { return nil }
+        x.quando = quando
+        return x
+    }
+
     static func trova(_ lista: [InProgramma], _ q: Quale, _ cal: Calendar) -> [InProgramma] {
         return lista.filter { c in
             let o = cal.dateComponents([.hour, .minute], from: c.quando), h = o.hour ?? 0
             if q.fissa, c.giorni.isEmpty { return false }
-            if !q.nei.isEmpty, Set(c.giorni).isDisjoint(with: q.nei) { return false }
+            if !q.nei.isEmpty, Set(giorniDetti(c, cal)).isDisjoint(with: q.nei) { return false }
             if let ora = q.ora, (h != ora && (ora == 0 || h != ora + 12)) || (q.minuti != nil && o.minute != q.minuti) { return false }      // «le 8» sono anche le 20, come per l'annullo
             switch q.parte {
             case "mattina"?, "mattino"?: if !(4..<13).contains(h) { return false }
@@ -1523,7 +1924,7 @@ nonisolated enum ComandoChiamata {
 
     /// La risposta a «Quale annullo?», «Quale sposto?»: «quella delle 8», «la prima», «di lunedì», «tutte e due». Nil: ha detto altro.
     static func scelta(_ r: Richiesta, con risposta: String, fra lista: [InProgramma], adesso: Date = Date(), fuso: TimeZone = .current) -> Richiesta? {
-        let cal = calendario(fuso), t = comeChiamami(parole(risposta), intervalli: false)
+        let cal = calendario(fuso), t = comeChiamami(parole(risposta), intervalli: .nessuno)
         guard !t.isEmpty, t.count <= 9 else { return nil }
         let frase = t.joined(separator: " ")
         if ["nessuna", "niente", "lascia stare", "lascia perdere", "lasciamo stare", "lasciamo perdere", "come non detto", "non importa", "no niente", "no lascia stare"].contains(frase) { return .no("Va bene, Sir: resta tutto com'è.") }
@@ -1559,20 +1960,119 @@ nonisolated enum ComandoChiamata {
         let id = scelte.map { $0.id }
         switch r {
         case .sposta(let q, let d): return id.count == 1 ? .sposta(Quale(giorni: q.giorni, id: id), a: d) : nil
-        case .togli(let q): return .togli(Quale(giorni: q.giorni, id: id))
+        case .togli(let q): return .togli(Quale(giorni: q.giorni, nei: q.nei, periodo: q.periodo, id: id))
         default: return .togli(Quale(id: id))
         }
     }
 
+    /// Quello di cui JARVIS ha appena parlato: le chiamate, se le ha appena programmate (`nuove`: «lascia stare» le annulla; dopo un elenco no) e le altre che ha detto con
+    /// «oltre che alle 8:00».
+    nonisolated struct Appena: Equatable, Sendable {
+        var chiamate: [InProgramma] = []
+        var nuove = false
+        var oltre: [InProgramma] = []
+        /// Quelle a cui ha appena tolto un giorno («Domani non la chiamo, Sir.»): «e neanche lunedì» è per loro.
+        var saltate: [Int] = []
+    }
+
+    /// Subito dopo aver programmato `c`, gli altri giorni alla stessa ora: «no, ogni mattina», «solo domani», «tranne la domenica», «la domenica no», «fino a venerdì», e
+    /// quelle in più: «anche dopodomani», «e anche alle 9». Nil: dice altro.
+    static func altriGiorni(_ frase: String, _ c: InProgramma, adesso: Date, _ cal: Calendar) -> Richiesta? {
+        guard !frase.contains("?") else { return nil }                                                      // «e domani?» chiede altro
+        let detta = comeChiamami(parole(frase)), quella = Quale(id: [c.id])
+        let corregge: Set<String> = ["no", "anzi", "meglio", "scusa", "solo", "soltanto", "solamente", "facciamo", "fammela", "falla", "non"]
+        let via: Set<String> = corregge.union(["si", "ma", "pero", "va", "bene", "ok", "sir", "jarvis", "giarvis", "chiamami", "per", "favore", "grazie", "magari", "anche", "pure", "poi", "ancora"])
+        let anche = detta.contains(where: { ["anche", "pure"].contains($0) }) || ["e", "ed"].contains(detta.first ?? "")
+        var t = detta.filter { !via.contains($0) }
+        while let p = t.first, ["e", "ed"].contains(p) { t.removeFirst() }
+        let o = cal.dateComponents([.hour, .minute, .day, .month], from: c.quando), mezz = o.hour == 0 && o.minute == 0
+        let sera = mezz ? cal.dateComponents([.day, .month], from: c.quando.addingTimeInterval(-1)) : o
+        let regola = c.giorni.isEmpty ? [] : ["@" + giorniDetti(c, cal).sorted().map { String($0) }.joined()]
+        func leggi(_ x: [String]) -> Richiesta? {
+            switch programmata(["chiamami"] + x, x.map { _ in 0 } + [0], verbo: 0, "", adesso: adesso, cal) {
+            case .chiama(let q, _, let tra, let conData)?: return .chiama(q, motivo: c.motivo, traMinuti: tra, conData: conData)
+            case .ogni(var y)?:
+                y.motivo = c.motivo
+                return .ogni(y)
+            case .piu(let y)?:
+                return .piu(y.map { r in
+                    guard case .chiama(let q, _, let tra, let conData) = r else { return r }
+                    return .chiama(q, motivo: c.motivo, traMinuti: tra, conData: conData)
+                })
+            default: return nil
+            }
+        }
+        // «anche alle 9», «e alle 10»: lo stesso giorno, un'altra ora
+        if anche, let k = t.firstIndex(where: { ["alle", "all"].contains($0) }), k == 0, ora(t, da: 1) != nil, t.allSatisfy({ neutra($0) }), !t.contains(where: { eGiorno($0) || eRipetuta($0) }) {
+            let r = leggi((c.giorni.isEmpty ? ["\(sera.day ?? 1)/\(sera.month ?? 1)"] : regola) + t)
+            guard case .chiama(let q, let motivo, _, _)? = r else { return r }
+            return .chiama(q, motivo: motivo, traMinuti: false)
+        }
+        let lega: Set<String> = ["e", "ed", "il", "l", "a", "al", "all", "alla", "da", "dal", "dall", "fino"]
+        guard t.contains(where: { eGiorno($0) || eRipetuta($0) }), t.allSatisfy({ eGiorno($0) || eRipetuta($0) || parti.contains($0) || lega.contains($0) }) else { return nil }
+        let fissi = t.contains(where: { eRipetuta($0) }) || t.contains(where: { ["fino", "da", "dal", "dall"].contains($0) })
+        if detta.contains("non") || (detta.last == "no" && detta.count > 1) {
+            // «la domenica no», «ma non il sabato»; «domani no»: quel giorno si salta (se era solo per domani, si annulla)
+            let giorno = t.firstIndex(where: { eGiorno($0) }).flatMap { fissi ? nil : dataDi(t, $0, prossimo: true, adesso: adesso, cal) }
+            if c.giorni.isEmpty { return giorno.flatMap { cade(c, $0, cal) == nil ? nil : .togli(quella) } }
+            if t.contains(where: { eGiorno($0) }) { return giorno.map { .togli(Quale(giorni: [$0], id: [c.id])) } }
+            t = t.map { $0.hasPrefix("@") ? "!" + $0.dropFirst() : $0 }
+        }
+        guard fissi || anche || detta.contains(where: { corregge.contains($0) }) else { return nil }
+        let base = t.contains(where: { $0.hasPrefix("@") }) || !fissi ? [] : regola                       // «tranne la domenica», «fino a venerdì»: gli stessi giorni
+        let quando = mezz ? ["a", "mezzanotte"] : ["alle", String(format: "%02d:%02d", o.hour ?? 0, o.minute ?? 0)]
+        guard let r = leggi(base + t + quando) else { return nil }
+        if case .chiama(let q, _, _, _) = r {
+            if c.giorni.isEmpty && !anche { return nil }                                                    // «no, lunedì»: la sposta, come sempre
+            if c.giorni.isEmpty, q == c.quando { return nil }
+        }
+        if anche { return r }
+        return .invece(quella, r)
+    }
+
     /// Ci ripensa subito dopo «La chiamo domani alle 8:00, Sir.»: «no, alle 9», «facciamo alle 9 e mezza», «spostala a lunedì», «annullala», «no, chiamami alle 9».
-    /// Vale solo per la frase che viene subito dopo. `c`: la chiamata appena detta (nil: ne ha appena sentite più d'una, «togli quella delle 8»).
-    static func ripensa(_ frase: String, su c: InProgramma?, adesso: Date = Date(), fuso: TimeZone = .current) -> Richiesta? {
-        let cal = calendario(fuso), t = comeChiamami(parole(frase), intervalli: false)
-        let quella = c.map { Quale(id: [$0.id]) }
-        let via: Set<String> = ["annullala", "cancellala", "toglila", "eliminala"]
-        func vuota(_ p: String) -> Bool { parolette.contains(p) || ["pure", "gia", "adesso", "ora", "subito"].contains(p) }
-        if let quella, t.contains(where: { via.contains($0) }), t.allSatisfy({ via.contains($0) || vuota($0) }) { return .togli(quella) }
-        if let quella, ["lascia stare", "lascia perdere", "come non detto", "no lascia stare", "anzi lascia stare", "ma no lascia stare"].contains(t.joined(separator: " ")) { return .togli(quella) }
+    /// Vale solo per la frase che viene subito dopo.
+    static func ripensa(_ frase: String, su x: Appena, adesso: Date = Date(), fuso: TimeZone = .current) -> Richiesta? {
+        let cal = calendario(fuso), t = comeChiamami(parole(frase), intervalli: .nessuno)
+        let c = x.chiamate.count == 1 ? x.chiamate.first : nil, id = x.chiamate.map { $0.id }
+        let quella = Quale(id: c == nil ? [] : id)                                  // più d'una: «spostala alle 9» → «Quale sposto?»
+        // dopo «Domani non la chiamo, Sir.»: «anche lunedì», «e neanche martedì», «e fino a venerdì»
+        if !x.saltate.isEmpty, !frase.contains("?") {
+            let ancora: Set<String> = ["anche", "neanche", "nemmeno", "neppure", "pure", "e", "no", "non"], giorni = t.filter { !ancora.contains($0) }
+            guard t.contains(where: { ["anche", "neanche", "nemmeno", "neppure", "e"].contains($0) }), !giorni.isEmpty, giorni.allSatisfy({ eGiorno($0) || eRipetuta($0) || parti.contains($0) || ["il", "a", "al", "da", "dal", "fino"].contains($0) }),
+                  case .togli(var q)? = capisci("non chiamarmi " + frase.replacingOccurrences(of: #"\b(anche|neanche|nemmeno|neppure|pure|no|non)\b|^\s*e\b|,"#, with: " ", options: [.regularExpression, .caseInsensitive]), adesso: adesso, fuso: fuso) else { return nil }
+            q.id = x.saltate
+            return .togli(q)
+        }
+        let via: Set<String> = ["annullala", "cancellala", "toglila", "eliminala", "annullarla", "cancellarla", "toglierla"], tutte: Set<String> = ["annullale", "cancellale", "toglile", "eliminale", "annullarle"]
+        func vuota(_ p: String) -> Bool { parolette.contains(p) || ["pure", "gia", "adesso", "ora", "subito", "puoi", "tutte"].contains(p) }
+        if !id.isEmpty, t.contains(where: { via.contains($0) || tutte.contains($0) }), t.allSatisfy({ via.contains($0) || tutte.contains($0) || vuota($0) }) {
+            return .togli(t.contains(where: { tutte.contains($0) }) ? Quale(id: id) : quella)
+        }
+        if x.nuove, !id.isEmpty, ["lascia stare", "lascia perdere", "come non detto", "no lascia stare", "anzi lascia stare", "ma no lascia stare"].contains(t.joined(separator: " ")) { return .togli(Quale(id: id)) }
+        if x.nuove, let c, let r = altriGiorni(frase, c, adesso: adesso, cal) { return r }
+        // dopo «… alle 9:00, Sir, oltre che alle 8:00»: «no, solo alle 9», «togli quella delle 8», «invece di quella delle 8» tolgono l'altra, di quel giorno
+        if let c, !x.oltre.isEmpty {
+            func eLora(_ o: (ora: Int, minuti: Int?), _ y: InProgramma) -> Bool {
+                let h = cal.component(.hour, from: y.quando)
+                return (o.ora == h || o.ora + 12 == h) && (o.minuti ?? cal.component(.minute, from: y.quando)) == cal.component(.minute, from: y.quando)
+            }
+            var o: (ora: Int, minuti: Int?)?, altro = false, k = 0
+            let mie: Set<String> = ["solo", "soltanto", "solamente", "quella", "quelle", "invece", "anziche", "al", "posto", "alle", "all", "delle", "dell", "chiamami"]
+            while k < t.count {
+                if o == nil, let y = ora(t, da: k), k > 0, ["alle", "all", "delle", "dell", "le"].contains(t[k - 1]) {
+                    o = (ora: y.ora, minuti: y.minuti)
+                    k = y.fine
+                } else {
+                    altro = altro || !(vuota(t[k]) || mie.contains(t[k]) || toglie.contains(t[k]))
+                    k += 1
+                }
+            }
+            let solo = t.contains(where: { ["solo", "soltanto", "solamente"].contains($0) }) && !t.contains(where: { toglie.contains($0) })
+            let togliere = t.contains(where: { toglie.contains($0) || ["invece", "anziche", "posto"].contains($0) })
+            let quali = altro ? [] : solo && (o.map { eLora($0, c) } ?? true) ? x.oltre : togliere ? x.oltre.filter { y in o.map { eLora($0, y) } ?? false } : []
+            if !quali.isEmpty { return .togli(Quale(giorni: c.giorni.isEmpty ? [cal.startOfDay(for: c.quando)] : [], nei: giorniDetti(c, cal).filter { _ in !c.giorni.isEmpty }, id: quali.map { $0.id })) }
+        }
         // «togli quella delle 8», «sposta quella di domani alle 10»: come con «la chiamata»
         if let k = t.firstIndex(where: { ["quella", "quelle"].contains($0) }), k > 0, k + 1 < t.count, toglie.contains(t[k - 1]) || sposta[t[k - 1]] != nil {
             let x = frase.replacingOccurrences(of: #"\bquell([ae])\b"#, with: "la chiamata", options: [.regularExpression, .caseInsensitive])
@@ -1582,12 +2082,12 @@ nonisolated enum ComandoChiamata {
             default: return nil
             }
         }
-        guard let quella, let c else { return nil }
+        guard !id.isEmpty else { return nil }
         let correzione: Set<String> = ["no", "anzi", "meglio", "facciamo", "scusa", "scusi", "preferisco", "preferirei", "mettila", "falla", "fammela", "facciamola", "piuttosto"]
         guard let i = t.firstIndex(where: { correzione.contains($0) || (sposta[$0] != nil && $0.hasSuffix("la")) }) else { return nil }
         // «no, chiamami alle 9»: al posto di quella di prima
         if t.contains(where: { imperativi.contains($0) }) {
-            guard case .chiama(let q, let motivo, _, _)? = capisci(frase, adesso: adesso, fuso: fuso), c.giorni.isEmpty else { return nil }
+            guard case .chiama(let q, let motivo, _, _)? = capisci(frase, adesso: adesso, fuso: fuso), let c, c.giorni.isEmpty else { return nil }
             let o = cal.dateComponents([.hour, .minute], from: q)
             return .sposta(quella, a: Dove(ora: o.hour, minuti: o.minute ?? 0, certa: true, giorno: o.hour == 0 && o.minute == 0 ? cal.date(byAdding: .day, value: -1, to: cal.startOfDay(for: q)) : cal.startOfDay(for: q), motivo: motivo))
         }
@@ -1632,9 +2132,9 @@ enum ChiamateAVoce {
     /// Quello che JARVIS ha appena chiesto (vale un minuto): «A che ora, Sir?», o quale fra più chiamate.
     private enum Attesa { case ora(String), quale(ComandoChiamata.Richiesta, fra: [ComandoChiamata.InProgramma]) }
     private static var attesa: (cosa: Attesa, quando: Date)?
-    /// 26 dic: la frase di prima parlava delle chiamate: «no, alle 9», «spostala a lunedì», «annullala» sono per quella (nil: ne ha sentite più d'una).
+    /// 26 dic: la frase di prima parlava delle chiamate: «no, alle 9», «spostala a lunedì», «annullala» sono per quella.
     /// Vale per la frase dopo, entro un minuto e mezzo; qualunque altra cosa dica, finisce.
-    private static var appena: (chiamata: ComandoChiamata.InProgramma?, quando: Date)?
+    private static var appena: (cosa: ComandoChiamata.Appena, quando: Date)?
     /// Quella programmata un attimo prima: «chiamami alle 8», poi «chiamami alle 9» → «… alle 9:00, Sir, oltre che alle 8:00.»
     private static var precedente: ComandoChiamata.InProgramma?
 
@@ -1657,8 +2157,8 @@ enum ChiamateAVoce {
             }
         }
         if let prima, Date().timeIntervalSince(prima.quando) < 90 {
-            if let c = ComandoChiamata.ripensa(frase, su: prima.chiamata) { return c }
-            if consuma { precedente = prima.chiamata }
+            if let c = ComandoChiamata.ripensa(frase, su: prima.cosa) { return c }
+            if consuma, prima.cosa.nuove, prima.cosa.chiamate.count == 1 { precedente = prima.cosa.chiamate.first }
         }
         return ComandoChiamata.capisci(frase)
     }
@@ -1668,28 +2168,69 @@ enum ChiamateAVoce {
         func lista(_ x: Any?) -> [ComandoChiamata.InProgramma] {
             (x as? [[String: Any]] ?? []).compactMap { ComandoChiamata.InProgramma($0) }.sorted { $0.quando < $1.quando }
         }
-        /// Programma e se la ricorda, per «no, alle 9».
-        func programma(_ quando: Date, _ motivo: String, _ regola: [String: Any]? = nil) async -> Bool {
+        func una(_ x: Any?) -> ComandoChiamata.InProgramma? { (x as? [String: Any]).flatMap { ComandoChiamata.InProgramma($0) } }
+        /// Programma: com'è scritta, tutte quelle in programma, e i giorni di quella che c'era alla stessa ora (se ne aveva di più). Nil: il server non risponde.
+        func programma(_ quando: Date, _ motivo: String, _ regola: [String: Any]? = nil) async -> (nuova: ComandoChiamata.InProgramma, tutte: [ComandoChiamata.InProgramma], prima: [Int])? {
             var corpo: [String: Any] = ["azione": "ch_programma", "quando": iso.string(from: quando), "motivo": motivo]
             if let regola { corpo["regola"] = regola }
-            guard let o = await chiama(corpo), let c = o["chiamata"] as? [String: Any] else { return false }
-            appena = (ComandoChiamata.InProgramma(c), Date())
-            return true
+            guard let o = await chiama(corpo), let c = una(o["chiamata"]) else { return nil }
+            return (nuova: c, tutte: lista(o["programmate"]), prima: (o["prima"] as? [NSNumber] ?? []).map { $0.intValue })
+        }
+        func regola(_ giorni: [Int], _ quando: Date, _ fino: String?, salta: [String] = []) -> [String: Any] {
+            let c = cal.dateComponents([.hour, .minute], from: quando)
+            var x: [String: Any] = ["giorni": giorni, "h": c.hour ?? 0, "m": c.minute ?? 0]
+            if let fino { x["fino"] = fino }
+            if !salta.isEmpty { x["salta"] = salta }
+            return x
         }
         switch r {
         case .chiama(let quando, let motivo, let traMinuti, let conData):
             let prima = precedente
-            guard await programma(quando, motivo) else { return ComandoChiamata.nonRiesco }
-            let frase = ComandoChiamata.frasePresa(quando, traMinuti: traMinuti, conData: conData)
-            // «chiamami alle 8» e subito dopo «chiamami alle 9»: restano tutte e due, e lo dice
-            guard let prima, prima.giorni.isEmpty, prima.quando != quando, prima.quando > Date(), cal.isDate(prima.quando, inSameDayAs: quando) else { return frase }
-            return frase.dropLast() + ", oltre che \(ComandoChiamata.conPrep("alle", ComandoChiamata.oraDetta(prima.quando)))."
-        case .ogni(let x):
-            let c = cal.dateComponents([.hour, .minute], from: x.prima)
-            var regola: [String: Any] = ["giorni": x.giorni, "h": c.hour ?? 0, "m": c.minute ?? 0]
-            if let fino = x.fino { regola["fino"] = ComandoChiamata.giornoScritto(fino, cal) }
-            guard await programma(x.prima, x.motivo, regola) else { return ComandoChiamata.nonRiesco }
-            return ComandoChiamata.fraseFissa(x)
+            guard let x = await programma(quando, motivo) else { return ComandoChiamata.nonRiesco }
+            // «chiamami alle 8» e subito dopo «chiamami alle 9», o alle 8 c'è quella di ogni mattina: restano tutte e due, e lo dice
+            let altre = x.tutte.filter { y in y.id != x.nuova.id && y.id == prima?.id && y.giorni.isEmpty && y.quando != quando && cal.isDate(y.quando, inSameDayAs: quando) }
+            let oltre = altre + ComandoChiamata.vicine(x.nuova, x.tutte, cal).filter { !altre.contains($0) }
+            appena = (ComandoChiamata.Appena(chiamate: [x.nuova], nuove: true, oltre: oltre), Date())
+            return ComandoChiamata.oltreChe(ComandoChiamata.frasePresa(quando, traMinuti: traMinuti, conData: conData), oltre)
+        case .ogni(let y):
+            guard let x = await programma(y.prima, y.motivo, regola(y.giorni, y.prima, y.fino.map { ComandoChiamata.giornoScritto($0, cal) })) else { return ComandoChiamata.nonRiesco }
+            let oltre = ComandoChiamata.vicine(x.nuova, x.tutte, cal).filter { !$0.giorni.isEmpty }
+            appena = (ComandoChiamata.Appena(chiamate: [x.nuova], nuove: true, oltre: oltre), Date())
+            return ComandoChiamata.oltreChe(ComandoChiamata.fraseFissa(y, solo: Set(y.giorni).isStrictSubset(of: x.prima)), oltre)
+        case .piu(let richieste):
+            // prima quello che si toglie («non chiamarmi da lunedì a mercoledì, chiamami giovedì alle 9»), poi quelle nuove, dette insieme
+            var frasi: [String] = [], fatte: [ComandoChiamata.Richiesta] = [], nuove: [ComandoChiamata.InProgramma] = [], fermo = false
+            for y in richieste where !fermo {
+                switch y {
+                case .chiama(let quando, let motivo, _, _):
+                    if let x = await programma(quando, motivo) { fatte.append(y); nuove.append(x.nuova) } else { fermo = true }
+                case .ogni(let z):
+                    if let x = await programma(z.prima, z.motivo, regola(z.giorni, z.prima, z.fino.map { ComandoChiamata.giornoScritto($0, cal) })) { fatte.append(y); nuove.append(x.nuova) } else { fermo = true }
+                default: frasi.append(await esegui(y, chiama: chiama))
+                }
+            }
+            if !fatte.isEmpty { frasi.append(ComandoChiamata.frasePiu(fatte)) }
+            if fermo { frasi.append(fatte.isEmpty ? ComandoChiamata.nonRiesco : "Le altre no: non raggiungo il server.") }
+            appena = nuove.isEmpty ? nil : (ComandoChiamata.Appena(chiamate: nuove, nuove: true), Date())
+            return frasi.joined(separator: " ")
+        case .invece(let q, let nuova):
+            // prima quella nuova, poi via quella di prima (se è la stessa ora il server ha già cambiato quella)
+            let frase = await esegui(nuova, chiama: chiama)
+            guard let fatte = appena?.cosa, fatte.nuove else { return frase }
+            let via = q.id.filter { id in !fatte.chiamate.contains(where: { $0.id == id }) }
+            if !via.isEmpty { _ = await chiama(["azione": "ch_annulla", "ids": via]) }
+            return frase
+        case .riprendi(let da):
+            guard let o = await chiama(["azione": "ch_voci"]), o["programmate"] != nil else { return ComandoChiamata.nonRiesco }
+            let fisse = lista(o["programmate"]).filter { !$0.giorni.isEmpty }
+            guard !fisse.isEmpty else { return "Non ho chiamate fisse, Sir. Mi dica per esempio: ogni mattina alle 8." }
+            var riprese: [ComandoChiamata.InProgramma] = []
+            for c in fisse {
+                guard let (quando, salta) = ComandoChiamata.ripresa(c, da: da, adesso: Date(), cal) else { riprese.append(c); continue }
+                guard let x = await programma(quando, c.motivo, regola(c.giorni, quando, c.fino, salta: salta)) else { return ComandoChiamata.nonRiesco }
+                riprese.append(x.nuova)
+            }
+            return "Riprendo \(ComandoChiamata.quandoParlato(riprese.map { $0.quando }.min() ?? Date(), adesso: Date(), cal)), Sir."
         case .adesso(let motivo):
             #if os(iOS)
             if ChiamataJarvis.attiva { return "Siamo già al telefono, Sir." }
@@ -1715,18 +2256,50 @@ enum ChiamateAVoce {
                 attesa = (.quale(r, fra: trovate), Date())
                 return ComandoChiamata.fraseQuale(trovate, "annullo")
             }
-            // di una fissa, se ha detto il giorno, si salta quello e basta
-            var salta = Set<String>(), giorni: [Date] = []
-            for c in trovate where !c.giorni.isEmpty {
-                if q.salta { salta.insert(ComandoChiamata.giornoScritto(c.quando, cal)); giorni.append(c.quando.addingTimeInterval(-1)) }
-                for g in detti { if let vero = ComandoChiamata.cade(c, g, cal) { salta.insert(ComandoChiamata.giornoScritto(vero, cal)); giorni.append(g) } }
+            // «il sabato non chiamarmi»: a quella di ogni mattina si tolgono i sabati; «da lunedì non chiamarmi più»: ultima volta domenica
+            if (!q.nei.isEmpty && detti.isEmpty) || q.periodo?.aperto ?? false {
+                var restano: [ComandoChiamata.InProgramma] = [], via: [ComandoChiamata.InProgramma] = []
+                for c in trovate {
+                    guard let n = ComandoChiamata.ridotta(c, q, adesso: Date(), cal) else { via.append(c); continue }
+                    let x: ComandoChiamata.InProgramma?
+                    if n.giorni == c.giorni { x = await programma(n.quando, n.motivo, regola(n.giorni, n.quando, n.fino, salta: n.salta))?.nuova }
+                    else { x = una(await chiama(["azione": "ch_sposta", "id": n.id, "quando": iso.string(from: n.quando), "giorni": n.giorni])?["chiamata"]) }
+                    guard let x else { return ComandoChiamata.nonRiesco }
+                    restano.append(x)
+                }
+                if !via.isEmpty { guard await chiama(["azione": "ch_annulla", "ids": via.map { $0.id }])?["annullate"] != nil else { return ComandoChiamata.nonRiesco } }
+                if restano.isEmpty { return ComandoChiamata.fraseAnnulla(ora: nil, minuti: nil, annullate: via, restano: []) }
+                appena = (ComandoChiamata.Appena(chiamate: restano), Date())
+                return ComandoChiamata.fraseResta(restano)
             }
-            var corpo: [String: Any] = ["azione": "ch_annulla", "ids": trovate.map { $0.id }]
-            if !salta.isEmpty { corpo["salta"] = salta.sorted() }
-            guard let x = await chiama(corpo), x["annullate"] != nil else { return ComandoChiamata.nonRiesco }
-            let saltate = lista(x["saltate"])
-            if giorni.isEmpty { return ComandoChiamata.fraseAnnulla(ora: nil, minuti: nil, annullate: lista(x["annullate"]), restano: []) }
-            return ComandoChiamata.fraseSaltata(Array(Set(giorni.map { cal.startOfDay(for: $0) })), dopo: saltate.first)
+            // di una fissa, se ha detto il giorno, si salta quello e basta. Ognuna coi suoi giorni (la mezzanotte è scritta il giorno dopo)
+            var gruppi: [(ids: [Int], salta: [String])] = [], giorni: [Date] = []
+            for c in trovate {
+                var salta = Set<String>()
+                if !c.giorni.isEmpty {
+                    if q.salta { salta.insert(ComandoChiamata.giornoScritto(c.quando, cal)); giorni.append(c.quando.addingTimeInterval(-1)) }
+                    for g in detti { if let vero = ComandoChiamata.cade(c, g, cal) { salta.insert(ComandoChiamata.giornoScritto(vero, cal)); giorni.append(g) } }
+                }
+                // «domani no», e domani non chiamava già: non c'è niente da saltare (e non si annulla)
+                if !c.giorni.isEmpty, salta.isEmpty, q.periodo != nil || !q.giorni.isEmpty { continue }
+                if let k = gruppi.firstIndex(where: { $0.salta == salta.sorted() }) { gruppi[k].ids.append(c.id) } else { gruppi.append((ids: [c.id], salta: salta.sorted())) }
+            }
+            guard !gruppi.isEmpty else { return ComandoChiamata.fraseNiente(ComandoChiamata.Quale(giorni: q.giorni, periodo: q.periodo), tutte) }
+            var annullate: [ComandoChiamata.InProgramma] = [], saltate: [ComandoChiamata.InProgramma] = [], restano: [ComandoChiamata.InProgramma] = []
+            for g in gruppi {
+                var corpo: [String: Any] = ["azione": "ch_annulla", "ids": g.ids]
+                if !g.salta.isEmpty { corpo["salta"] = g.salta }
+                guard let x = await chiama(corpo), x["annullate"] != nil else { return ComandoChiamata.nonRiesco }
+                annullate += lista(x["annullate"])
+                saltate += lista(x["saltate"])
+                restano = lista(x["programmate"])
+            }
+            if giorni.isEmpty { return ComandoChiamata.fraseAnnulla(ora: nil, minuti: nil, annullate: annullate, restano: []) }
+            let fila = Array(Set(giorni.map { cal.startOfDay(for: $0) }))
+            // quel giorno ne resta un'altra («domani non chiamarmi alle 8»): dice quale non fa
+            let altra = restano.contains(where: { c in fila.contains(where: { ComandoChiamata.cade(c, $0, cal) != nil }) })
+            appena = (ComandoChiamata.Appena(saltate: saltate.map { $0.id }), Date())
+            return ComandoChiamata.fraseSaltata(fila, dopo: saltate.first, ora: altra ? trovate.first(where: { !$0.giorni.isEmpty })?.quando : nil, restano: restano)
         case .sposta(let q, let dove):
             guard let o = await chiama(["azione": "ch_voci"]), o["programmate"] != nil else { return ComandoChiamata.nonRiesco }
             let tutte = lista(o["programmate"]), (trovate, detti) = ComandoChiamata.sceglieUna(tutte, q, adesso: Date(), cal)
@@ -1734,7 +2307,7 @@ enum ChiamateAVoce {
                 // «chiamami alle 9 invece che alle 8», e alle 8 non c'è niente
                 if let x = dove.seNoFissa { return await esegui(.ogni(x), chiama: chiama) }
                 guard let quando = dove.seNo else { return ComandoChiamata.fraseNiente(q, tutte) }
-                return await programma(quando, dove.motivo) ? ComandoChiamata.frasePresa(quando, traMinuti: false) : ComandoChiamata.nonRiesco
+                return await esegui(.chiama(quando, motivo: dove.motivo, traMinuti: false), chiama: chiama)
             }
             if trovate.count > 1 {
                 attesa = (.quale(r, fra: trovate), Date())
@@ -1750,9 +2323,9 @@ enum ChiamateAVoce {
                 corpo["quando"] = iso.string(from: quando)
                 if !giorni.isEmpty { corpo["giorni"] = giorni }
             }
-            guard let x = await chiama(corpo), let nuova = (x["chiamata"] as? [String: Any]).flatMap({ ComandoChiamata.InProgramma($0) }) else { return ComandoChiamata.nonRiesco }
-            appena = (nuova, Date())
-            return ComandoChiamata.fraseSpostata(nuova, fissa: (x["fissa"] as? [String: Any]).flatMap { ComandoChiamata.InProgramma($0) })
+            guard let x = await chiama(corpo), let nuova = una(x["chiamata"]) else { return ComandoChiamata.nonRiesco }
+            appena = (ComandoChiamata.Appena(chiamate: [nuova], nuove: true), Date())
+            return ComandoChiamata.fraseSpostata(nuova, fissa: una(x["fissa"]))
         case .mancaOra(let frase):
             attesa = (.ora(frase), Date())
             return "A che ora, Sir?"
@@ -1761,7 +2334,7 @@ enum ChiamateAVoce {
         case .elenco:
             guard let o = await chiama(["azione": "ch_voci"]), o["programmate"] is [[String: Any]] else { return ComandoChiamata.nonRiesco }
             let tutte = lista(o["programmate"])
-            appena = (tutte.count == 1 ? tutte.first : nil, Date())
+            appena = (ComandoChiamata.Appena(chiamate: tutte), Date())
             return ComandoChiamata.fraseElenco(tutte)
         }
     }

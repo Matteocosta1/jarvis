@@ -118,6 +118,18 @@ if (process.argv[1]?.endsWith("prova-chiamate.ts")) {
   vedi("nemmeno il 7: comincia l'8", roma((await fai({ azione: "ch_annulla", ids: [gennaio], salta: ["2027-01-07"] })).saltate[0].quando), "2027-01-08 08:00");
   vedi("il 10 alle 10 invece che alle 8", [roma((await fai({ azione: "ch_sposta", id: gennaio, quando: "2027-01-10T09:00:00Z", salta: "2027-01-10" })).fissa.quando), attesa()], ["2027-01-08 08:00", ["2027-01-08 08:00 [0123456 salta 2027-01-07,2027-01-09,2027-01-10]", "2027-01-10 10:00"]]);
 
+  // la stessa ora con altri giorni è quella di prima, cambiata; con un altro motivo, solo per qualche giorno, o in giorni che non aveva, sono due
+  pulisci(); const programma = (quando: string, giorni: number[], altro = {}, motivo = "") => fai({ azione: "ch_programma", quando, motivo, regola: { giorni, h: 8, m: 0, ...altro } });
+  await programma("2026-12-27T07:00:00Z", tutti);
+  vedi("dal lunedì al venerdì, e prima era ogni mattina", [(await programma("2026-12-28T07:00:00Z", [1, 2, 3, 4, 5])).prima, attesa()], [tutti, ["2026-12-28 08:00 [12345]"]]);
+  vedi("di nuovo ogni mattina", [(await programma("2026-12-27T07:00:00Z", tutti)).prima, attesa()], [[1, 2, 3, 4, 5], ["2026-12-27 08:00 [0123456]"]]);
+  vedi("il lunedì per la palestra: sono due", [(await programma("2026-12-28T07:00:00Z", [1], {}, "la palestra")).prima, attesa().length], [undefined, 2]);
+  vedi("domani e lunedì e basta: sono tre", (await programma("2026-12-27T07:00:00Z", [0, 1], { fino: "2026-12-28" })).programmate.length, 3);
+  pulisci(); await programma("2026-12-28T07:00:00Z", [1, 2, 3, 4, 5]); vedi("e il sabato", [(await programma("2027-01-02T07:00:00Z", [6])).prima, attesa().length], [undefined, 2]);
+  pulisci(); const pausa = (await programma("2026-12-27T07:00:00Z", tutti)).chiamata.id, ferie = Array.from({ length: 31 }, (_, k) => new VeraData(VeraData.UTC(2026, 11, 27 + k)).toISOString().slice(0, 10));
+  vedi("un mese di ferie", roma((await fai({ azione: "ch_annulla", ids: [pausa], salta: ferie })).saltate[0].quando), "2027-01-27 08:00");
+  vedi("riprende domani", [(await programma("2026-12-27T07:00:00Z", tutti)).chiamata.regola.salta, attesa()], [undefined, ["2026-12-27 08:00 [0123456]"]]);
+
   pulisci(); await fai({ azione: "ch_programma", quando: "2026-12-26T23:00:00Z" }); await fai({ azione: "ch_programma", quando: "2026-12-27T11:00:00Z" });
   vedi("annulla quella di mezzanotte, non mezzogiorno", [(await fai({ azione: "ch_annulla", ora: 0 })).annullate.length, attesa()], [1, ["2026-12-27 12:00"]]);
 

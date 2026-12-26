@@ -1413,7 +1413,8 @@ async function serviObiettivi(azione: string, corpo: any): Promise<Response | nu
 //   { azione: "ch_registra", token, dispositivo } → { ok }        il gettone VoIP dell'iPhone (PushKit), dalla 35 in su
 //   { azione: "ch_voci" } → { voci, programmate }                 Impostazioni › CHIAMATE: le quattro voci e le chiamate in programma
 //   { azione: "ch_voce", voce, accesa } → { voci }                un interruttore delle voci
-//   { azione: "ch_programma", quando, motivo, regola? } → { chiamata, programmate }   «Jarvis, chiamami alle 8 per la riunione», «ogni mattina alle 8» (regola)
+//   { azione: "ch_programma", quando, motivo, regola? } → { chiamata, prima?, programmate }   «Jarvis, chiamami alle 8 per la riunione», «ogni mattina alle 8» (regola);
+//     `prima`: i giorni che aveva la fissa di quell'ora, se li ha cambiati («dal lunedì al venerdì alle 8»)
 //   { azione: "ch_programma", adesso: true, motivo } → { ok, iphone }                 «chiamami adesso»: squilla fra 3 secondi (iphone 0: non parte)
 //   { azione: "ch_annulla", id } | { ids, salta? } | { ora, minuti? } | { tutte: true } → { annullate, saltate, programmate }   «Annulla» o a voce; `salta`: di una
 //     fissa solo quei giorni («domani non chiamarmi»)
@@ -1452,7 +1453,7 @@ function regolaCh(x: any): RegolaCh | null {
   const giorni = [...new Set((x.giorni as any[]).map(Number))].filter((g) => Number.isInteger(g) && g >= 0 && g <= 6).sort();
   const h = Number(x.h), m = Number(x.m);
   if (!giorni.length || !Number.isInteger(h) || h < 0 || h > 23 || !Number.isInteger(m) || m < 0 || m > 59) return null;
-  const salta = (Array.isArray(x.salta) ? x.salta : []).filter((g: any) => typeof g === "string" && GIORNO_CH.test(g)).slice(-40);
+  const salta = (Array.isArray(x.salta) ? x.salta : []).filter((g: any) => typeof g === "string" && GIORNO_CH.test(g)).slice(0, 120);
   return { giorni, h, m, ...(typeof x.fino === "string" && GIORNO_CH.test(x.fino) ? { fino: x.fino } : {}), ...(salta.length ? { salta } : {}) };
 }
 const giornoCh = (d: Date) => { const p = partiRoma(d); return `${p.y}-${String(p.mo).padStart(2, "0")}-${String(p.d).padStart(2, "0")}`; };
@@ -1643,17 +1644,18 @@ async function serviChiamate(azione: string, corpo: any): Promise<Response | nul
     const q = quandoCh(corpo?.quando, adesso), regola = corpo?.regola ? regolaCh(corpo.regola) : null;
     if (!q || (corpo?.regola && !regola)) return json({ errore: "orario non valido" }, 400);
     // la stessa, chiesta due volte, è una sola (col motivo, se la seconda volta l'ha detto)
-    const { data: gia } = await db.from("jarvis_chiamate").select("id, quando, motivo, regola").eq("stato", "attesa").eq("tipo", "richiesta").limit(50);
-    const uguale = ((gia ?? []) as any[]).find((c) => {
-      const r = regolaCh(c.regola);
-      return regola && r ? r.h === regola.h && r.m === regola.m && r.giorni.join() === regola.giorni.join() : !regola && !r && new Date(c.quando).getTime() === q.getTime();
-    });
+    const { data } = await db.from("jarvis_chiamate").select("id, quando, motivo, regola").eq("stato", "attesa").eq("tipo", "richiesta").limit(50);
+    const gia = ((data ?? []) as any[]).map((c) => ({ ...c, r: regolaCh(c.regola) }));
+    const stessa = gia.find((c) => regola && c.r ? c.r.h === regola.h && c.r.m === regola.m && c.r.giorni.join() === regola.giorni.join() : !regola && !c.r && new Date(c.quando).getTime() === q.getTime());
+    // «dal lunedì al venerdì alle 8» quando c'è «ogni mattina alle 8»: è quella, coi giorni nuovi. Con un altro motivo, o solo per qualche giorno («fino a mercoledì»), sono due
+    const altra = !stessa && regola && !regola.fino ? gia.find((c) => c.r && c.r.h === regola.h && c.r.m === regola.m && (!motivo || motivo === c.motivo) && c.r.giorni.some((g: number) => regola.giorni.includes(g))) : undefined;
+    const uguale = stessa ?? altra;
     const campi = { quando: q.toISOString(), motivo: motivo || String(uguale?.motivo ?? ""), regola };
-    const { data, error } = uguale
+    const { data: nuova, error } = uguale
       ? await db.from("jarvis_chiamate").update(campi).eq("id", uguale.id).eq("stato", "attesa").select("id, quando, motivo, regola").single()
       : await db.from("jarvis_chiamate").insert({ tipo: "richiesta", stato: "attesa", ...campi }).select("id, quando, motivo, regola").single();
     if (error) { console.error("jarvis-app ch_programma", error.message); return json({ errore: "il database non l'ha scritta" }, 500); }
-    return json({ chiamata: perIPhoneCh(data), programmate: await programmateCh() });
+    return json({ chiamata: perIPhoneCh(nuova), ...(altra ? { prima: altra.r.giorni } : {}), programmate: await programmateCh() });
   }
   if (azione === "ch_annulla") {
     const tutte = await programmateCh(), adesso = new Date();

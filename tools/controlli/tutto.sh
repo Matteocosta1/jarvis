@@ -1,6 +1,6 @@
 #!/bin/bash
 # TUTTE LE PROVE in un colpo, sul codice vero dell'app e del server, gratis e senza Xcode (circa due minuti):
-# sintassi di ogni file Swift · dialogo · voce · nomi · palco · frasi del palco · gesti · tipi ed errori del server · pagina dello Studio · giro di debug.
+# sintassi di ogni file Swift · dialogo · voce · nomi · palco · frasi del palco · gesti · tipi ed errori del server · pagina dello Studio · giro di debug · dialoghi delle chiamate.
 # Le prime sei sono le stesse che GitHub rifà a ogni [compila]. Quello che qui NON si vede: la compilazione vera (tipi di SwiftUI, avvisi), i 120 Hz, i suoni.
 #   bash tools/controlli/prepara.sh     (la prima volta)
 #   bash tools/controlli/tutto.sh
@@ -22,12 +22,13 @@ server()   { python3 "$QUI/server/prova_server.py"; }
 errori()   { local ko=0; for f in supabase/prove/*.ts supabase/prove/*.mjs; do [ -f "$f" ] && { node --experimental-strip-types --no-warnings "$f" || ko=1; }; done; return $ko; }
 studio()   { python3 -c "import playwright" 2>/dev/null || { echo "saltata: manca Playwright"; return 0; }; python3 "$QUI/studio/prova_studio.py"; }
 giro()     { python3 "$QUI/giro.py"; }
+chiamate() { bash "$QUI/chiamate/prova.sh"; }
 
 male=0
 esito() { # nome codice
   local riga; riga="$(grep -vE '^\s*$|warning:|note:' "$D/$1.log" | tail -1 | cut -c1-150)"
   if [ "$2" = 0 ]; then echo "✓ $1 · $riga"; elif [ "$1" = giro ] && [ "$2" = 3 ]; then echo "→ $1 · $riga"; grep -E '^    ' "$D/$1.log" | head -25 | cut -c1-240; else male=1; echo "✗ $1 · $riga"; grep -E "error:|✗|KO|ROSS" "$D/$1.log" | sort -u | head -12 | cut -c1-240 | sed 's/^/     /'; echo "     tutto in $D/$1.log"; fi; }
-for coppia in "sintassi nomi" "dialogo palco" "voce frasi" "gesti server" "studio errori" "giro"; do
+for coppia in "sintassi nomi" "dialogo palco" "voce frasi" "gesti server" "studio errori" "giro chiamate"; do
   declare -A pid=(); for n in $coppia; do $n > "$D/$n.log" 2>&1 & pid[$n]=$!; done
   for n in $coppia; do wait "${pid[$n]}"; esito "$n" $?; done
 done
