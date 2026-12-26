@@ -1,0 +1,49 @@
+Command line invocation:
+    /Applications/Xcode_27.1.app/Contents/Developer/usr/bin/xcodebuild test-without-building -project robot/Dito.xcodeproj -scheme Dito -destination id=911BB1AD-C6C2-4254-B908-7A8155AF0D02 -derivedDataPath ddRobot
+
+2026-12-26 12:49:42.649 xcodebuild[33464:88707] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+2026-12-26 12:49:48.274521+0000 Dito-Runner[33718:89527] [Default] Running tests...
+    t =      nans Interface orientation changed to Portrait
+Test Suite 'All tests' started at 2026-12-26 12:50:05.337.
+Test Suite 'Dito.xctest' started at 2026-12-26 12:50:05.344.
+Test Suite 'DitoRobot' started at 2026-12-26 12:50:05.347.
+Test Case '-[DitoRobot testRobot]' started.
+    t =     0.10s Start Test at 2026-12-26 12:50:05.451
+objc[33718]: Class UIAccessibilityLoaderWebShared is implemented in both /private/var/run/com.apple.security.cryptexd/mnt/com.apple.iPhoneOS.SimulatorRuntime-v24.2.8117.0.vhQDcc/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 27.2.simruntime/Contents/Resources/RuntimeRoot/System/Library/AccessibilityBundles/WebCore.axbundle/WebCore (0x109738310) and /private/var/run/com.apple.security.cryptexd/mnt/com.apple.iPhoneOS.SimulatorRuntime-v24.2.8117.0.vhQDcc/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 27.2.simruntime/Contents/Resources/RuntimeRoot/System/Library/AccessibilityBundles/WebKit.axbundle/WebKit (0x106394398). This may cause spurious casting failures and mysterious crashes. One of the duplicates must be removed or renamed.
+    t =     1.69s Set Up
+    t =     2.19s Open it.discosizer.jarvis
+    t =     2.19s     Launch it.discosizer.jarvis
+    t =     2.95s         Setting up automation session
+    t =    18.55s Waiting 1.5s for Alert (First Match) to exist
+    t =    19.62s     Checking `Expect predicate `existsNoRetry == 1` for object Alert (First Match)`
+    t =    19.63s         Checking existence of `Alert (First Match)`
+    t =    19.88s Checking existence of `"Consenti" Button`
+    t =    19.98s Checking existence of `"Allow" Button`
+    t =    20.01s Find the Alert (First Match)
+    t =    20.04s Find the "Allow" Button
+    t =    20.08s Find the "Allow" Button
+    t =    21.30s Waiting 0.8s for Alert (First Match) to exist
+    t =    22.11s     Checking existence of `Alert (First Match)`
+    t =    22.19s Collecting debug information to assist test failure triage
+    t =    22.19s     Requesting snapshot of accessibility hierarchy for app with pid 1374
+    t =   351.59s Tear Down
+Test Case '-[DitoRobot testRobot]' passed (355.668 seconds).
+Test Suite 'DitoRobot' passed at 2026-12-26 12:56:01.124.
+	 Executed 1 test, with 0 failures (0 unexpected) in 355.668 (355.778) seconds
+Test Suite 'Dito.xctest' passed at 2026-12-26 12:56:01.143.
+	 Executed 1 test, with 0 failures (0 unexpected) in 355.668 (355.799) seconds
+Test Suite 'All tests' passed at 2026-12-26 12:56:01.144.
+	 Executed 1 test, with 0 failures (0 unexpected) in 355.668 (355.807) seconds
+2026-12-26 12:56:02.117 xcodebuild[33464:88707] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+2026-12-26 12:56:02.134 xcodebuild[33464:88707] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+2026-12-26 12:56:02.267 xcodebuild[33464:88707] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+2026-12-26 12:56:02.792 xcodebuild[33464:88707] [MT] IDETestOperationsObserverDebug: 382.355 elapsed -- Testing started completed.
+2026-12-26 12:56:02.792 xcodebuild[33464:88707] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-26 12:56:02.793 xcodebuild[33464:88707] [MT] IDETestOperationsObserverDebug: 382.355 sec, +382.355 sec -- end
+
+Test session results, code coverage, and logs:
+	/Users/runner/work/jarvis/jarvis/ddRobot/Logs/Test/Test-Dito-2026.12.26_12-49-40-+0000.xcresult
+
+** TEST EXECUTE SUCCEEDED **
+
+Testing started
