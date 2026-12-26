@@ -111,7 +111,7 @@ final class GestoFascia: NSObject, UIGestureRecognizerDelegate {
 
     /// La 3V: parte appena il dito va a sinistra di 22 punti, anche un po' in diagonale (come la fascia di prima).
     private func seguiFilo(_ t: CGPoint) {
-        guard !fatto, t.x < -22, -t.x > abs(t.y) else { return }
+        guard !fatto, t.x < -22, -t.x > abs(t.y) * 0.7 else { return }    // 26 dic: la stessa pendenza con cui il gesto parte (prima 45°: fra 45° e 55° lo prendeva senza aprire)
         fatto = true
         // la vibrazione la dà il suono della tab (Suoni.filo → Aptica.tabArriva), nello stesso istante
         withAnimation(.timingCurve(0.2, 0.8, 0.2, 1, duration: TempiTab.nascita)) { _ = Filo.condiviso.richiama() }
@@ -120,7 +120,7 @@ final class GestoFascia: NSObject, UIGestureRecognizerDelegate {
     /// La 3V: un colpo svelto più corto vale lo stesso (dove arriverebbe il dito lanciato: oltre 70 punti).
     private func fineFilo(_ t: CGPoint, _ v: CGPoint) {
         defer { fatto = false }
-        guard !fatto, t.x + v.x * 0.2 < -70, -t.x > abs(t.y) else { return }
+        guard !fatto, t.x + v.x * 0.2 < -70, -t.x > abs(t.y) * 0.7 else { return }
         withAnimation(.timingCurve(0.2, 0.8, 0.2, 1, duration: TempiTab.nascita)) { _ = Filo.condiviso.richiama() }
     }
 

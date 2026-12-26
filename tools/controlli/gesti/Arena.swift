@@ -75,6 +75,10 @@ extension GestoFascia { var trackpadProva: UIPanGestureRecognizer? { nil } }
     // dai bordi verso dentro
     for (da, a, chi) in [(CGPoint(x: 5, y: 500), CGPoint(x: 90, y: 505), "TAB BASSA"), (CGPoint(x: 50, y: 415), CGPoint(x: 130, y: 420), "TAB BASSA"), (CGPoint(x: 388, y: 160), CGPoint(x: 300, y: 165), "TAB ALTA")] {
       for passi in [2, 5, 12] { b.corsa(1, da, a, passi: passi); ck("bordo \(da) in \(passi)" + s, DIARIO.filter { $0 == chi }.count == 1 && b.aperte.isEmpty && !DIARIO.contains("scatto")); ck("pulita bordo", b.pulita()); b.casa() } }
+    // il pollice storto (26 dic): dalle due fasce, fino a 53 gradi in su o in giù, la tab esce; oltre i 60 il gesto è della pagina
+    for gradi in [-65.0, -53, -48, -40, 0, 40, 48, 53, 65] { for passi in [3, 8] { let u = gradi * .pi / 180, si = abs(gradi) < 60
+      b.corsa(1, CGPoint(x: 388, y: 175), CGPoint(x: 388 - 90 * cos(u), y: 175 + 90 * sin(u)), passi: passi); ck("dal bordo destro a \(Int(gradi)) gradi in \(passi)" + s, DIARIO.contains("TAB ALTA") == si && b.aperte.isEmpty); ck("pulita gradi", b.pulita()); b.casa()
+      b.corsa(1, CGPoint(x: 5, y: 500), CGPoint(x: 5 + 90 * cos(u), y: 500 + 90 * sin(u)), passi: passi); ck("dal bordo sinistro a \(Int(gradi)) gradi in \(passi)" + s, DIARIO.contains("TAB BASSA") == si && b.aperte.isEmpty); ck("pulita gradi 2", b.pulita()); b.casa() } }
     // BIOMETRICS aperto: dal bordo la sua ruota, veloce o piano
     for passi in [2, 4, 12] { _ = b.palco.comando(.apri("BIOMETRICS")); b.passa(2.5); DIARIO = []; let g = b.palco.fisica.cerchi[0]; let c = CGPoint(x: 196.5 + g.x, y: 328 + g.y)
       b.corsa(1, CGPoint(x: max(4, c.x - g.r * 0.75), y: c.y - 8), CGPoint(x: c.x + 20, y: c.y - g.r * 0.7), passi: passi); ck("ruota di BIOMETRICS in \(passi)" + s, !DIARIO.contains("TAB BASSA") && b.aperte.isEmpty, "r \(g.r) c \(c)"); ck("pulita bio", b.pulita()); b.casa() }
