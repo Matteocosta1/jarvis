@@ -647,6 +647,36 @@ extension RegistaTocco {
         await pulito()
     }
 
+    // MARK: le sezioni sfogliate in fretta dai bordi
+
+    /// Tre sezioni aperte e due swipe di fila dallo stesso bordo, il secondo che si appoggia `pausa` secondi dopo il primo: quante sezioni sono passate, e se
+    /// è uscita la tab bassa. A 430 il bordo sinistro è anche il posto della fascia di PAGINE, a 330 no.
+    func provaSvelta() async {
+        guard let g = ganci else { return }
+        await apri(.meteo); await apri(.spesa); await apri(.costi)
+        await fermo(per: 0.6)
+        let giro = g.pila.voci.map(\.id)
+        for (lato, x, y) in [("sinistro", 4.0, 430.0), ("sinistro", 4, 330), ("destro", 389, 430)] {
+            for pausa in [0.08, 0.14, 0.2, 0.28, 0.4, 0.6] {
+                for volta in 0..<2 {
+                    if Pagine.condivisa.su { Pagine.condivisa.chiudi(muto: true) }
+                    if g.pila.voceDavanti == nil { await apri(.costi) }
+                    await dormi(1)
+                    let prima = g.pila.davanti.flatMap { giro.firstIndex(of: $0) } ?? -1
+                    let v = lato == "destro" ? -1.0 : 1.0
+                    let uno = Self.strada(CGPoint(x: x, y: y), CGPoint(x: x + v * 190, y: y), durata: 0.14)
+                    let due = Self.strada(CGPoint(x: x, y: y), CGPoint(x: x + v * 190, y: y), durata: 0.14, da: (uno.last?.t ?? 0.18) + pausa)
+                    await dita([uno, due])
+                    await dormi(1)
+                    let poi = g.pila.davanti.flatMap { giro.firstIndex(of: $0) } ?? -1
+                    let passate = prima < 0 || poi < 0 ? -1 : lato == "destro" ? ((poi - prima) % 3 + 3) % 3 : ((prima - poi) % 3 + 3) % 3
+                    esito("svelta", ["lato": lato, "y": y, "pausa": pausa, "volta": volta, "passate": passate, "tab": Pagine.condivisa.su, "modo": "\(g.naviga.modo)"])
+                }
+            }
+        }
+        await pulito()
+    }
+
     // MARK: «Chiudi» in una sezione vera, e il tocco subito dopo un altro gesto
 
     func provaChiudi() async {
@@ -716,6 +746,15 @@ extension RegistaTocco {
             let scelta = g.naviga.scelta != nil
             await fermo(per: 0.4)
             esito("pila-tocco", ["d": d, "apre": scelta, "modo": "\(g.naviga.modo)"])
+        }
+        // con la PILA davanti, un tocco fuori dalle pagine, dove sotto c'è il campo di JARVIS: torna a JARVIS e la tastiera resta giù
+        for giro in 0..<3 {
+            if g.naviga.modo != .sfoglio { if g.pila.voceDavanti == nil { await apri(.costi) }; g.naviga.chiesta = .sfoglio; await fermo(per: 0.6) }
+            let c = "\(g.naviga.modo)"
+            await tocco(CGPoint(x: 196, y: 786))
+            await dormi(0.7)
+            esito("pila-campo", ["giro": giro, "prima": c, "poi": "\(g.naviga.modo)", "tastiera": g.tastiera()])
+            if g.tastiera() { g.scrivi(false); await dormi(0.6) }
         }
         // su dal basso: quanto e quanto veloce per arrivare alle pagine o al reattore
         for (corsa, durata) in [(60.0, 0.10), (60, 0.06), (80, 0.08), (120, 0.12), (120, 0.07), (200, 0.2), (260, 0.45), (200, 0.6), (90, 0.4), (30, 0.05)] {
@@ -839,7 +878,7 @@ extension RegistaTocco {
         esito("chat", ["alto": alto, "basso": basso, "centro-palco": Double(g.palco.rett.midY)])
         for x in [10.0, 30, 60, 196, 330, 370, 385] {
             for y in [alto + 14, (alto + basso) / 2, basso - 14] {
-                guard let s = lista() ?? listaIn(CGRect(x: 0, y: alto - 10, width: 393, height: basso - alto + 20)) else { esito("chat-scorre", ["errore": "nessuna lista"]); break }
+                guard let s = listaIn(CGRect(x: 0, y: alto - 10, width: 393, height: basso - alto + 20)) else { esito("chat-scorre", ["errore": "nessuna lista"]); break }
                 let prima = Double(s.contentOffset.y)
                 await dita([Self.strada(CGPoint(x: x, y: y), CGPoint(x: x + 3, y: y + 90), durata: 0.16, fermo: (0.01, 0.05))])
                 await dormi(0.1)

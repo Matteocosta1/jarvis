@@ -1,4 +1,4 @@
 # gruppo: prove (RegistaTocco.swift) @ramo da compilare (niente: questo)
-prima-b: pila tendina chat tastiera
-dopo-c: bordi fasce sezione pagina chiudi @claude/tocco-dopo
-dopo-d: pila tendina chat tastiera dock cerchi pizzico @claude/tocco-dopo
+prima-s: svelta pila chat tendina
+dopo-s: svelta pila chat tendina fasce sezione @claude/tocco-dopo
+dopo-f: bordi pagina chiudi dock cerchi pizzico tastiera @claude/tocco-dopo
