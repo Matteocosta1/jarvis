@@ -356,6 +356,7 @@ archivio dei lavori con le checklist, lo swipe che cancella davvero un messaggio
 - **Il robot che tocca** (26 dic, fatto dalla chat «JARVIS Mark XIV»): l'app vera su un iPhone 15 Pro simulato di Apple, nei Mac di GitHub, con le dita nel punto esatto. Il ramo `claude/tocco` ha il robot (`ProveTocco.swift`, `RegistaTocco.swift`,
   `tools/tocco/`, il workflow **Tocco**) e il codice di prima; `claude/tocco-dopo` ha il robot sulla build. **Non si uniscono mai al ramo di Xcode.** Per un giro nuovo: si uniscono le novità di `claude/build-23` dentro `claude/tocco-dopo`, si scrive in
   `tools/tocco/prove.txt` quali prove e su quale ramo, si spinge `claude/tocco` con `[tocco]` nel messaggio. Gli esiti arrivano nei rami `tocco-esiti/…`. Circa 25 minuti, gratis finché il repository è pubblico. Non vede: iOS 18, le vibrazioni, i 120 Hz.
+  I rami `tocco-esiti/…` sono solo misure già lette: si possono cancellare dalla pagina dei rami di GitHub (da una sessione di Claude il permesso non c'è).
 - JARVIS stesso può scrivere codice, solo su rami `jarvis/…`.
 - `claude/build-24` è di ottobre nonostante il numero. I rami `archivio/…` e i vecchi `claude/…` sono punti di ritorno: non si cancellano.
 - `main` ha solo un `CLAUDE.md` che manda al ramo di Xcode: se il ramo cambia, va cambiato anche lì.
