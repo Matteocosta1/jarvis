@@ -261,6 +261,7 @@ final class RegistaTocco: NSObject, ObservableObject {
     // MARK: il giro
 
     func parti() {
+        guard !ProvaAlta.accesa else { return }
         guard Self.acceso, collegamento == nil, let w = FasciaAlta.finestra else {
             if Self.acceso, collegamento == nil { Task { await dormi(0.3); parti() } }
             return

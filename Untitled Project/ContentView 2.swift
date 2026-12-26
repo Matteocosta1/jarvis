@@ -184,6 +184,7 @@ struct ContentView: View {
             .overlay {                                          // -provaBanco costi: il banco degli ologrammi coi dati del mockup
                 if let b = UserDefaults.standard.string(forKey: "provaBanco") { BancoProveOlo(sezione: b) }
             }
+            .overlay { if ProvaAlta.accesa { SondaFilo() } }
             .overlay { if RegistaTocco.acceso { BancoCampioni() } }
             #endif
             .onChange(of: jarvis.chiudiChiesto) { _, si in       // «Jarvis, chiudi» / «torna»: si torna alla schermata principale
@@ -289,6 +290,9 @@ struct ContentView: View {
             }
             .onAppear {
                 Aptica.prepara()
+                #if DEBUG && os(iOS)
+                ProvaAlta.parti()
+                #endif
                 preparaPalco()                                                              // MARK XVI: icone, cerchi, ruota e dita
                 #if DEBUG && os(iOS)
                 if RegistaTocco.acceso { agganciaRegista() }                                // banco del tocco (solo ramo claude/tocco)
@@ -305,7 +309,7 @@ struct ContentView: View {
                 // sottofondo e iOS ne costruisce la schermata: partiva la sequenza d'avvio con la sua musica. Dietro, l'avvio aspetta:
                 // parte solo quando lui apre davvero JARVIS.
                 if UIApplication.shared.applicationState == .background { avvioRimandato = true } else { accendi() }
-                if Portachiavi.leggi().isEmpty, !UserDefaults.standard.bool(forKey: "provaTastiera"), !UserDefaults.standard.bool(forKey: "bancoTocco") { mostraImpostazioni = true; return }
+                if Portachiavi.leggi().isEmpty, !UserDefaults.standard.bool(forKey: "provaTastiera"), !UserDefaults.standard.bool(forKey: "provaAlta"), !UserDefaults.standard.bool(forKey: "bancoTocco") { mostraImpostazioni = true; return }
                 if primaApertura {
                     primaApertura = false
                     if comandi.richiesta == nil && ascoltaApertura {
