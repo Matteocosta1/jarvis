@@ -40,7 +40,12 @@ enum Suoni {
 
     /// Tocco su un'icona o sul reattore. 13 nov: un tocco durante la voce dell'avvio la fa sfumare (a icone finite): il signore
     /// sta già facendo altro, la voce di JARVIS II non resta sopra la sezione che si apre.
-    static func tocco() { sfumaAvvio(); Aptica.click(); suona(.tocco) }
+    static func tocco() {
+        #if DEBUG
+        if RegistaTocco.acceso { RegistaTocco.condiviso.preso("tick") }       // banco del tocco (solo ramo claude/tocco)
+        #endif
+        sfumaAvvio(); Aptica.click(); suona(.tocco)
+    }
     /// JARVIS inizia ad ascoltare.
     static func ascolto() { suona(.ascolto) }
     /// JARVIS ha finito e torna in attesa.

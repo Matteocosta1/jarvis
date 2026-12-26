@@ -150,7 +150,13 @@ enum Aptica {
     // MARK: I cinque gesti
 
     /// Click: la selezione fine di iOS.
+    #if DEBUG
+    static var colpiBanco = 0                            // banco del tocco (solo ramo claude/tocco)
+    #endif
     static func click() {
+        #if DEBUG
+        colpiBanco += 1
+        #endif
         guard disponibile, libero() else { return }
         BattitoMani.ignora(per: 0.5)                     // la vibrazione arriva al microfono come un battito
         scelta()

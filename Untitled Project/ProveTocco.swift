@@ -15,7 +15,10 @@ struct BancoCampioni: View {
                                  "vuoto-con-forma", "indietro", "riga-automatica", "cestino-24", "x-area-forma", "x-area-margini", "x-area-forma-stark"]
 
     var body: some View {
-        if let k = r.campione, k < 100 {
+        if r.campione == 200 {                                                // l'allarme di Bea, quello vero, a tutto schermo
+            VistaAiutoBea(aiuto: AiutoBea(lat: 45.4642, lon: 9.19, prova: true)) { RegistaTocco.condiviso.preso("chiuso") }
+                .environment(\.openURL, OpenURLAction { u in RegistaTocco.condiviso.preso("apre " + (u.scheme ?? "?")); return .handled })
+        } else if let k = r.campione, k < 100 {
             ZStack {
                 Color.black.ignoresSafeArea()
                 campione(k)
@@ -31,7 +34,7 @@ struct BancoCampioni: View {
         case 0: BarraSezione(testata: nil, tinta: Color.ciano, chiudi: ok())
         case 1: BarraSezione(testata: nil, tinta: Color.ciano, conX: true, chiudi: ok())
         case 2: TastiTab(chiudi: ok("chiudi"), riduci: ok("riduci"), apri: ok("apri"))
-        case 3: TastiTab(lato: 11, spazio: 4, oltre: .bassa, chiudi: ok("chiudi"), riduci: ok("riduci"), apri: ok("apri"))
+        case 3: TastiTab(lato: 11, spazio: 5.5, oltre: .bassa, chiudi: ok("chiudi"), riduci: ok("riduci"), apri: ok("apri"))
         case 4: Button(action: ok()) { vuoto }.buttonStyle(StileStark())
         case 5: Button(action: ok()) { vuoto }.buttonStyle(.plain)
         case 6: Button(action: ok()) { vuoto }
@@ -784,6 +787,128 @@ extension RegistaTocco {
             esito("su-dal-basso", ["corsa": corsa, "durata": durata, "subito": subito, "poi": "\(g.naviga.modo)", "davanti": g.pila.voceDavanti?.sezione.nome ?? "-"])
         }
         await pulito()
+    }
+
+    // MARK: 26 dic, sera · i tre tasti con la stessa proporzione e i tocchi leggeri
+
+    /// Un elemento sullo schermo, dal censimento di XCTest: il più piccolo che ha quella scritta.
+    private func trova(_ scritta: String, _ nome: String) async -> CGRect? {
+        await comanda(["censimento": nome], attesa: 60)
+        guard let d = try? Data(contentsOf: Self.cartella.appendingPathComponent("censimento-\(nome).json")),
+              let v = try? JSONSerialization.jsonObject(with: d) as? [[String: Any]] else { return nil }
+        var migliore: CGRect?
+        for e in v {
+            guard let n = e["n"] as? String, n.contains(scritta), let t = (e["t"] as? NSNumber)?.intValue, t == 9 || t == 39 || t == 40,
+                  let f = (e["f"] as? [NSNumber])?.map({ $0.doubleValue }), f.count == 4 else { continue }
+            let r = CGRect(x: f[0], y: f[1], width: f[2], height: f[3])
+            if migliore.map({ r.width * r.height < $0.width * $0.height }) ?? true { migliore = r }
+        }
+        return migliore
+    }
+
+    func provaTasti() async {
+        guard let g = ganci, let w = FasciaAlta.finestra else { return }
+        // la tab bassa: grande e piccola, foto e misure
+        func bassa(piccola: Bool) async {
+            if !Pagine.condivisa.su { Pagine.condivisa.apri(davanti: 0); await dormi(0.9) }
+            if Pagine.condivisa.piccola != piccola { Pagine.condivisa.stringi(piccola); await dormi(0.6) }
+        }
+        for piccola in [false, true] {
+            await bassa(piccola: piccola)
+            await comanda(["foto": piccola ? "bassa-piccola" : "bassa-grande"])
+            esito("misure-bassa", ["piccola": piccola, "tab": Self.quadro(Pagine.condivisa.rett), "tasti": Self.quadro(Pagine.condivisa.rettTasti),
+                                   "zona": Self.quadro(Pagine.condivisa.zona()), "rigaMin": Double(Pagine.condivisa.rigaMin)])
+        }
+        // ogni tasto: al centro, ai lati fin quasi alla metà della distanza dal vicino, sopra e sotto
+        for (k, nome) in ["chiudi", "riduci", "apri"].enumerated() {
+            for (dx, dy) in [(0.0, 0.0), (-7.5, 0), (7.5, 0), (0, -18), (0, 11), (-7.5, -14), (7.5, 10)] {
+                await bassa(piccola: nome == "apri")
+                let t = Pagine.condivisa.rettTasti
+                Aptica.colpiBanco = 0; presi = []
+                await tocco(CGPoint(x: Double(t.minX) + 5.5 + Double(k) * 16.5 + dx, y: Double(t.midY) + dy))
+                await dormi(0.55)
+                let p = Pagine.condivisa
+                let che = !p.su ? "chiudi" : (p.piccola ? "riduci" : "apri")
+                esito("tasti-bassa", ["tasto": nome, "dx": dx, "dy": dy, "fatto": che, "leggeri": Aptica.colpiBanco, "conClick": presi.filter { $0 == "tick" }.count])
+                if !p.su { await dormi(0.4) }
+            }
+        }
+        if Pagine.condivisa.su { Pagine.condivisa.chiudi(muto: true); await dormi(0.5) }
+        // la tab alta
+        func alta(grande: Bool) async {
+            if !Filo.condiviso.aperta { _ = Filo.condiviso.richiama(muto: true); await dormi(0.9) }
+            if Filo.condiviso.fuoco != grande { if grande { Filo.condiviso.apri() } else { Filo.condiviso.riduci() }; await dormi(0.6) }
+        }
+        Filo.condiviso.mostra("prova-1", titolo: "Prova", riga: "una riga di prova\nuna seconda riga\nuna terza riga", sezione: "Meteo", suono: false)
+        await dormi(0.8)
+        for grande in [true, false] {
+            await alta(grande: grande)
+            await comanda(["foto": grande ? "alta-grande" : "alta-piccola"])
+            esito("misure-alta", ["grande": grande, "tab": Self.quadro(Filo.condiviso.rettScheda), "tasti": Self.quadro(Filo.condiviso.rettTasti)])
+        }
+        for (k, nome) in ["chiudi", "riduci", "apri"].enumerated() {
+            for (dx, dy) in [(0.0, 0.0), (-11, 0), (11, 0), (0, -16), (0, 13)] {
+                await alta(grande: nome != "apri")
+                let t = Filo.condiviso.rettTasti
+                Aptica.colpiBanco = 0; presi = []
+                await tocco(CGPoint(x: Double(t.minX) + 8 + Double(k) * 24 + dx, y: Double(t.midY) + dy))
+                await dormi(0.55)
+                let che = !Filo.condiviso.aperta ? "chiudi" : (Filo.condiviso.fuoco ? "apri" : "riduci")
+                esito("tasti-alta", ["tasto": nome, "dx": dx, "dy": dy, "fatto": che, "leggeri": Aptica.colpiBanco, "conClick": presi.filter { $0 == "tick" }.count])
+                if !Filo.condiviso.aperta { await dormi(0.4) }
+            }
+        }
+        await pulito()
+        // le due insieme, per confrontarle in una foto sola
+        await bassa(piccola: false)
+        await alta(grande: true)
+        await comanda(["foto": "tutte-e-due"])
+        await pulito()
+        // SOS in Cuore, «Apri Mail» in Email: i tasti veri nelle sezioni vere
+        for (r, scritta, nome) in [(Reparto.cuore, "SOS", "sos"), (.email, "Apri Mail", "mail")] {
+            await apri(r, attesa: 3)
+            await dormi(2)
+            var posto = await trova(scritta, nome)
+            for _ in 0..<6 {
+                guard posto.map({ $0.midY > w.bounds.height - 90 }) ?? true else { break }
+                await dita([Self.strada(CGPoint(x: w.bounds.midX, y: 640), CGPoint(x: w.bounds.midX, y: 300), durata: 0.35, fermo: (0.02, 0.15))])
+                await dormi(0.9)
+                posto = await trova(scritta, nome)
+            }
+            guard let q = posto else { esito("tocco-leggero", ["dove": nome, "errore": "non trovato"]); continue }
+            await comanda(["foto": nome])
+            Aptica.colpiBanco = 0; presi = []
+            await tocco(CGPoint(x: q.midX, y: q.midY))
+            await dormi(1.2)
+            await comanda(["foto": nome + "-dopo"])
+            esito("tocco-leggero", ["dove": nome, "rett": Self.quadro(q), "leggeri": Aptica.colpiBanco, "conClick": presi.filter { $0 == "tick" }.count])
+            await tocco(CGPoint(x: 40, y: 70))                                     // via la domanda di iOS, senza dire sì
+            await dormi(1)
+            g.chiudiSezioni()
+            await dormi(0.8)
+        }
+        // l'allarme di Bea: i tre tasti
+        let prima = UserDefaults.standard.string(forKey: "numeroBea")
+        UserDefaults.standard.set("3330000000", forKey: "numeroBea")
+        g.palco.libera(false)
+        campione = 200
+        await dormi(2.5)
+        await comanda(["foto": "bea"])
+        for scritta in ["CHIAMA BEA", "PORTAMI DA LEI", "Chiama il 112"] {
+            guard let q = await trova(scritta, "bea") else { esito("tocco-leggero", ["dove": scritta, "errore": "non trovato"]); continue }
+            Aptica.colpiBanco = 0; presi = []
+            await tocco(CGPoint(x: q.midX, y: q.midY))
+            await dormi(1.2)
+            esito("tocco-leggero", ["dove": scritta, "rett": Self.quadro(q), "leggeri": Aptica.colpiBanco,
+                                    "conClick": presi.filter { $0 == "tick" }.count, "fatto": presi.filter { $0 != "tick" }.joined(separator: ",")])
+        }
+        await comanda(["foto": "bea-112"])
+        await tocco(CGPoint(x: 40, y: 70))
+        await dormi(1)
+        campione = nil
+        UserDefaults.standard.set(prima, forKey: "numeroBea")
+        await dormi(0.5)
+        g.palco.libera(true)
     }
 
     // MARK: le due tab
