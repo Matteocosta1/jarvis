@@ -1037,7 +1037,7 @@ struct ContentView: View {
                     .frame(width: 18, height: 18)
                     .foregroundStyle(Color.ciano)
                     .padding(.vertical, 8).padding(.horizontal, mini ? ContentView.margineMini : ContentView.margineDock)
-                    .contentShape(Rectangle())
+                    .modifier(DitoTesta(prima: true))
             }
             .alignmentGuide(.rigaMark) { d in d[VerticalAlignment.center] }
             .anchorPreference(key: PostiTesta.self, value: .bounds) { [ContentView.postoTesta.app: $0] }
@@ -1050,7 +1050,7 @@ struct ContentView: View {
                     .frame(width: 18, height: 18)
                     .foregroundStyle(Color.ciano)
                     .padding(.vertical, 8).padding(.horizontal, mini ? ContentView.margineMini : ContentView.margineDock)
-                    .contentShape(Rectangle())
+                    .modifier(DitoTesta())
             }
             .alignmentGuide(.rigaMark) { d in d[VerticalAlignment.center] }
             .anchorPreference(key: PostiTesta.self, value: .bounds) { [ContentView.postoTesta.obiettivi: $0] }
@@ -1062,7 +1062,7 @@ struct ContentView: View {
                 IconaSocial()
                     .foregroundStyle(Color.ciano)
                     .padding(.vertical, 8).padding(.horizontal, mini ? ContentView.margineMini : ContentView.margineDock)   // MARK X: 6 icone, 2 per lato (mockup b32); con la tastiera 1
-                    .contentShape(Rectangle())
+                    .modifier(DitoTesta())
             }
             .alignmentGuide(.rigaMark) { d in d[VerticalAlignment.center] }
             .anchorPreference(key: PostiTesta.self, value: .bounds) { [ContentView.postoTesta.social: $0] }   // 20 nov: qui si posa l'ologramma (sul tasto, come nella 13.6 (1))
@@ -1076,7 +1076,7 @@ struct ContentView: View {
                     .foregroundStyle(Color.ciano)
                     // 27 ott notte (il signore): il disco un poco più a destra, verso Studio
                     .padding(.vertical, 8).padding(.leading, (mini ? ContentView.margineMini : ContentView.margineDock) + 0.6).padding(.trailing, (mini ? ContentView.margineMini : ContentView.margineDock) - 0.6)
-                    .contentShape(Rectangle())
+                    .modifier(DitoTesta())
             }
             .alignmentGuide(.rigaMark) { d in d[VerticalAlignment.center] }
             .anchorPreference(key: PostiTesta.self, value: .bounds) { [ContentView.postoTesta.musica: $0] }   // 20 nov: qui si posa l'ologramma (sul tasto, come nella 13.6 (1))
@@ -1092,7 +1092,7 @@ struct ContentView: View {
                     // dalle icone vicine resta quella di sempre (~7,5 punti, misurata sulla foto), uguale tra tutte e 6
                     .padding(.vertical, 8)
                     .padding(.leading, (mini ? ContentView.margineMini : ContentView.margineDock) + 0.55).padding(.trailing, (mini ? ContentView.margineMini : ContentView.margineDock) + 0.25)   // spazi a vista uguali
-                    .contentShape(Rectangle())
+                    .modifier(DitoTesta())
             }
             .alignmentGuide(.rigaMark) { d in d[VerticalAlignment.center] }
             .anchorPreference(key: PostiTesta.self, value: .bounds) { [ContentView.postoTesta.studio: $0] }   // 20 nov: qui si posa l'ologramma (sul tasto, come nella 13.6 (1))
@@ -1104,7 +1104,7 @@ struct ContentView: View {
                     .font(.system(size: 11.8, weight: .semibold))   // 27 ott notte (il signore): linee spesse come Social (1,33 pt, misurate sulla foto)                      // 27 ott notte (il signore: «sembra sempre grande»): larga e piena di righe, a vista pesa di più: 13,5 × 10,5 pt
                     .foregroundStyle(Color.ciano)
                     .padding(.vertical, 8).padding(.horizontal, mini ? ContentView.margineMini : ContentView.margineDock)   // MARK X: 6 icone, 2 per lato (mockup b32); con la tastiera 1
-                    .contentShape(Rectangle())          // 27 ott (il signore): niente alone intorno all'icona col menu aperto
+                    .modifier(DitoTesta())          // 27 ott (il signore): niente alone intorno all'icona col menu aperto
             }
             .alignmentGuide(.rigaMark) { d in d[VerticalAlignment.center] }
             .anchorPreference(key: PostiTesta.self, value: .bounds) { [ContentView.postoTesta.sistemi: $0] }   // 20 nov: qui si posa l'ologramma (sul tasto, come nella 13.6 (1))
@@ -1117,7 +1117,7 @@ struct ContentView: View {
                     .foregroundStyle(Color.ciano)
                     // 27 ott (misurato sulla foto: SISTEMI-cestino 7,3 punti, gli altri 7): 0,3 in meno a sinistra
                     .padding(.vertical, 8).padding(.leading, (mini ? ContentView.margineMini : ContentView.margineDock) - 0.8)   /* 27 ott notte: SISTEMI-cestino era troppo larga */.padding(.trailing, (mini ? ContentView.margineMini : ContentView.margineDock) + 0.35)   // foto 02:49: cestino-impostazioni 6,3 → 7
-                    .contentShape(Rectangle())          // 13.1: si tocca tutto il riquadro, come le altre icone in alto (prima solo il disegno)
+                    .modifier(DitoTesta())          // 13.1: si tocca tutto il riquadro, come le altre icone in alto (prima solo il disegno)
             }
             .alignmentGuide(.rigaMark) { d in d[VerticalAlignment.center] }
             .anchorPreference(key: PostiTesta.self, value: .bounds) { [ContentView.postoTesta.cestino: $0] }   // 20 nov: qui si posa l'ologramma (sul tasto, come nella 13.6 (1))
@@ -1139,7 +1139,7 @@ struct ContentView: View {
                     // la rotella gira di un quarto aprendo Impostazioni e torna chiudendo, ora anche nel mockup
                     .rotationEffect(.degrees(mostraImpostazioni ? 90 : 0))
                     .animation(.spring(duration: 0.5), value: mostraImpostazioni)
-                    .contentShape(Rectangle())          // 13.1: si tocca tutto il riquadro, come le altre icone in alto (prima solo il disegno)
+                    .modifier(DitoTesta(ultima: true))          // 13.1: si tocca tutto il riquadro, come le altre icone in alto (prima solo il disegno)
             }
             .alignmentGuide(.rigaMark) { d in d[VerticalAlignment.center] }
             .anchorPreference(key: PostiTesta.self, value: .bounds) { [ContentView.postoTesta.impostazioni: $0] }   // 20 nov: qui si posa l'ologramma (sul tasto, come nella 13.6 (1))
@@ -2825,6 +2825,14 @@ struct StileStark: ButtonStyle {
             .brightness(configuration.isPressed ? 0.25 : 0)
             .animation(.spring(duration: 0.25, bounce: 0.5), value: configuration.isPressed)
     }
+}
+
+/// Il dito sulle icone in alto: il disegno e il posto (22 × 34) restano; l'area scende e sale nel vuoto sopra e sotto (50 punti), e le due ai capi
+/// si allargano verso l'esterno. In mezzo le icone si toccano: di lato non c'è altro posto.
+private struct DitoTesta: ViewModifier {
+    var prima = false
+    var ultima = false
+    func body(content: Content) -> some View { content.areaDito(EdgeInsets(top: 6, leading: prima ? 8 : 0, bottom: 10, trailing: ultima ? 14 : 0)) }
 }
 
 /// Una riga di luce che scorre dall'alto in basso sull'icona in lavorazione, come una scansione.
