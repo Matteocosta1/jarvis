@@ -2512,7 +2512,7 @@ struct ContentView: View {
                     Text("Foto pronta: mi dica cosa vuole sapere, o invii così.")
                         .font(.footnote).foregroundStyle(Color.tenue)
                     Spacer()
-                    Button { jarvis.foto = nil } label: { Image(systemName: "xmark.circle.fill").foregroundStyle(Color.tenue) }
+                    Button { jarvis.foto = nil } label: { Image(systemName: "xmark.circle.fill").foregroundStyle(Color.tenue).areaDito(12) }
                         .accessibilityLabel("Togli la foto")
                 }
                 .padding(.horizontal, 16)
@@ -2535,7 +2535,7 @@ struct ContentView: View {
                     }
                     .font(.footnote).foregroundStyle(Color.tenue)
                     Spacer()
-                    Button { jarvis.togliVideo() } label: { Image(systemName: "xmark.circle.fill").foregroundStyle(Color.tenue) }
+                    Button { jarvis.togliVideo() } label: { Image(systemName: "xmark.circle.fill").foregroundStyle(Color.tenue).areaDito(12) }
                         .accessibilityLabel("Togli il video")
                 }
                 .padding(.horizontal, 16)
@@ -2557,7 +2557,7 @@ struct ContentView: View {
                     }
                     .font(.footnote).foregroundStyle(Color.tenue)
                     Spacer()
-                    Button { jarvis.togliFile() } label: { Image(systemName: "xmark.circle.fill").foregroundStyle(Color.tenue) }
+                    Button { jarvis.togliFile() } label: { Image(systemName: "xmark.circle.fill").foregroundStyle(Color.tenue).areaDito(12) }
                         .accessibilityLabel("Togli il file")
                 }
                 .padding(.horizontal, 16)
@@ -2577,7 +2577,7 @@ struct ContentView: View {
                     Text("\(jarvis.fotoInsieme.count) foto pronte: mi dica cosa vuole sapere, o invii così.")
                         .font(.footnote).foregroundStyle(Color.tenue)
                     Spacer(minLength: 0)
-                    Button { jarvis.fotoInsieme = [] } label: { Image(systemName: "xmark.circle.fill").foregroundStyle(Color.tenue) }
+                    Button { jarvis.fotoInsieme = [] } label: { Image(systemName: "xmark.circle.fill").foregroundStyle(Color.tenue).areaDito(12) }
                         .accessibilityLabel("Togli le foto")
                 }
                 .padding(.horizontal, 16)
@@ -3166,6 +3166,7 @@ private struct MiniaturaPronta: View {
                 Button(action: togli) {
                     Image(systemName: "xmark.circle.fill").font(.system(size: 16))
                         .symbolRenderingMode(.palette).foregroundStyle(Color.tenue, Color.fondo)
+                        .areaDito(10)
                 }
                 .offset(x: 6, y: -6)
                 .accessibilityLabel("Togli questa foto")

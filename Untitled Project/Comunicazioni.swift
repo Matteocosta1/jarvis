@@ -263,6 +263,7 @@ struct VistaMessaggi: View {
                                 Spacer()
                                 Text(v.quando.formatted(date: .numeric, time: .shortened)).font(.system(size: 9, design: .monospaced)).foregroundStyle(Color.tenue)
                             }
+                            .contentShape(Rectangle())                                     // tutta la riga, anche il vuoto in mezzo
                         }
                         .buttonStyle(.plain)
                     }
@@ -463,7 +464,7 @@ struct VistaMessaggi: View {
             Image(systemName: "magnifyingglass").foregroundStyle(tinta)
             TextField("Cerchi un contatto", text: $cerca).foregroundStyle(.white).focused($scrivendo)
                 .campoRegia("contatto", testo: $cerca, cerca: true)      // 12.0 (12) · B2
-            if !cerca.isEmpty { Button { cerca = "" } label: { Image(systemName: "xmark.circle.fill").foregroundStyle(Color.tenue) } }
+            if !cerca.isEmpty { Button { cerca = "" } label: { Image(systemName: "xmark.circle.fill").foregroundStyle(Color.tenue).areaDito(12) } }
         }
         .padding(12).background(tinta.opacity(0.07)).clipShape(RoundedRectangle(cornerRadius: 12))
         .id("messaggiCerca")                                 // 12 nov (CampoInAlto): con la tastiera su, in cima con i contatti sotto
@@ -482,7 +483,7 @@ struct VistaMessaggi: View {
             HStack {
                 RigaContatto(c: s, sotto: numeroScelto, tinta: tinta)
                 Button { Suoni.tocco(); dettatura.ferma(); scelto = nil; testo = ""; esito = nil } label: {
-                    Image(systemName: "xmark.circle.fill").font(.system(size: 22)).foregroundStyle(Color.tenue)
+                    Image(systemName: "xmark.circle.fill").font(.system(size: 22)).foregroundStyle(Color.tenue).areaDito(9)
                 }
             }
             if s.numeri.count > 1 {
@@ -545,6 +546,7 @@ struct VistaMessaggi: View {
                         .background(canale == c ? tinta : Color.clear)
                         .clipShape(RoundedRectangle(cornerRadius: 10))
                         .overlay(RoundedRectangle(cornerRadius: 10).stroke(tinta.opacity(0.6), lineWidth: 1))
+                        .areaDito(EdgeInsets(top: 2, leading: 0, bottom: 2, trailing: 0))     // tutto il tasto, anche quello non scelto
                 }
                 .buttonStyle(.plain)
             }
@@ -789,6 +791,7 @@ struct VistaTelefono: View {
                 .accessibilityLabel("Chiama")
                 Button { if !numero.isEmpty { numero.removeLast(); Suoni.tocco() } } label: {
                     Image(systemName: "delete.left").font(.system(size: 22)).foregroundStyle(tinta).frame(width: 74, height: 74)
+                        .contentShape(Circle())                                            // grande come gli altri tasti, non solo il disegno
                 }
                 .buttonStyle(StileStark())
                 .accessibilityLabel("Cancella")
@@ -817,7 +820,7 @@ struct VistaTelefono: View {
             Image(systemName: "magnifyingglass").foregroundStyle(tinta)
             TextField("Cerchi un contatto", text: $cerca).foregroundStyle(.white).focused($cercaAttiva)
                 .campoRegia("contatto", testo: $cerca, cerca: true)      // 12.0 (12) · B2
-            if !cerca.isEmpty { Button { cerca = "" } label: { Image(systemName: "xmark.circle.fill").foregroundStyle(Color.tenue) } }
+            if !cerca.isEmpty { Button { cerca = "" } label: { Image(systemName: "xmark.circle.fill").foregroundStyle(Color.tenue).areaDito(12) } }
         }
         .padding(12).background(tinta.opacity(0.07)).clipShape(RoundedRectangle(cornerRadius: 12))
         .id("telefonoCerca")                                 // 12 nov (CampoInAlto): con la tastiera su, in cima con i contatti sotto
@@ -830,6 +833,7 @@ struct VistaTelefono: View {
                 RigaContatto(c: c, tinta: tinta)
                 Button { daChiamare = (c.nome, c.primoNumero ?? "") } label: {
                     Image(systemName: "phone.fill").foregroundStyle(Color(red: 0.2, green: 0.75, blue: 0.4)).frame(width: 40, height: 40)
+                        .contentShape(Rectangle())
                 }
                 .buttonStyle(.plain)
                 .accessibilityLabel("Chiama \(c.nome)")
@@ -857,6 +861,7 @@ struct VistaTelefono: View {
                     Spacer()
                     Text(v.quando.formatted(date: .numeric, time: .shortened)).font(.system(size: 9, design: .monospaced)).foregroundStyle(Color.tenue)
                 }
+                .contentShape(Rectangle())                                                 // tutta la riga, anche il vuoto in mezzo
             }
             .buttonStyle(.plain)
             Divider().overlay(tinta.opacity(0.12))

@@ -552,6 +552,22 @@ struct TondoX: View {
     }
 }
 
+extension View {
+    /// Una fila di etichette che scorre di lato (ScrollView orizzontale) taglia l'area del dito alla sua altezza: qui la fila cresce di `m` punti sopra e
+    /// sotto senza spostare niente. `dentro` sulla fila, `fuori` sullo ScrollView, con lo stesso numero.
+    func filaDito(dentro m: CGFloat) -> some View { padding(.vertical, m) }
+    func filaDito(fuori m: CGFloat) -> some View { padding(.vertical, -m) }
+
+    /// L'area del dito di un tasto piccolo, più larga del disegno (la misura di Apple è 44 × 44): `m` punti in più per lato. Il disegno e gli spazi
+    /// attorno restano com'erano. Va nell'etichetta del tasto: messa fuori dal tasto non conta.
+    func areaDito(_ m: CGFloat) -> some View { areaDito(EdgeInsets(top: m, leading: m, bottom: m, trailing: m)) }
+    func areaDito(_ e: EdgeInsets) -> some View {
+        padding(e)
+            .contentShape(Rectangle())
+            .padding(EdgeInsets(top: -e.top, leading: -e.leading, bottom: -e.bottom, trailing: -e.trailing))
+    }
+}
+
 /// 7 nov sera (il signore: «stesso sfondo, stesso caricamento centrale, le pagine con la fotocamera hanno la X per chiudere, le
 /// altre la scritta Chiudi» · «deve esserci continuità grafica e di comportamento»): lo schermo di caricamento, UNO SOLO per tutte
 /// le sezioni, uguale al mockup (v274): lo sfondo della sezione, la riga con «Chiudi» (o la X nel cerchio con la fotocamera), la
@@ -1030,9 +1046,10 @@ struct VistaDiario: View {
                         Spacer()
                         Button { chiedi("Rileggimi la pagina di diario del \(p.giornoTesto) e dimmi cosa ne pensi.") } label: {
                             Label("Ne parliamo", systemImage: "waveform").font(.system(size: 12, weight: .semibold))
+                                .areaDito(EdgeInsets(top: 12, leading: 12, bottom: 12, trailing: 4))
                         }
                         .tint(tinta)
-                        Button(role: .destructive) { daCancellare = p } label: { Image(systemName: "trash") }
+                        Button(role: .destructive) { daCancellare = p } label: { Image(systemName: "trash").areaDito(12) }
                             .tint(.red)
                     }
                 }

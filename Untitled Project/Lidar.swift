@@ -717,6 +717,7 @@ struct VistaLidar: View {
                                 Text("\(LidarFormato.m2(s.area)) · \(s.data.formatted(date: .numeric, time: .shortened))")
                                     .font(.system(size: 12, design: .monospaced)).foregroundStyle(Color.tenue)
                             }
+                            .contentShape(Rectangle())                                     // tutta la riga, anche il vuoto in mezzo
                         }
                         // 4 nov (il signore): ELIMINA › CONFERMA, come lo Studio e Satellite (prima il cestino cancellava subito)
                         let sicuro = daEliminare == s.id

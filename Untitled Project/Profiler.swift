@@ -169,6 +169,7 @@ struct VistaProfiler: View {
                         .frame(maxWidth: .infinity).frame(height: 46)
                         .foregroundStyle(ambra)
                         .overlay(RoundedRectangle(cornerRadius: 12).stroke(ambra.opacity(0.6), lineWidth: 1))
+                        .contentShape(Rectangle())                                         // tutto il tasto, non solo la scritta
                 }
                 Button { profila() } label: {
                     Label("Profila", systemImage: "doc.text.magnifyingglass")

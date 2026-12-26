@@ -174,7 +174,7 @@ struct TendinaProtocolli: View {
                             .foregroundStyle(ok ? TendinaProtocolli.luce : TendinaProtocolli.ciano.opacity(0.72))
                         Spacer(minLength: 0)
                     }
-                    .contentShape(Rectangle())
+                    .areaDito(EdgeInsets(top: 2.5, leading: 6, bottom: 2.5, trailing: 6))      // le righe si toccano: niente vuoti fra una e l'altra
                     .onTapGesture { if toccabile { protocolli.cambia(p, passo) } }   // spegne (o riaccende) solo questo passo, sempre
                     .accessibilityAddTraits(toccabile ? .isButton : [])
                     .accessibilityValue(ok ? "acceso" : "spento")
@@ -210,8 +210,8 @@ struct TendinaProtocolli: View {
                 .background(RoundedRectangle(cornerRadius: 8).fill(TendinaProtocolli.azzurro.opacity(0.1)))
                 .overlay(RoundedRectangle(cornerRadius: 8).stroke(TendinaProtocolli.ciano.opacity(0.55), lineWidth: 1))
                 .shadow(color: TendinaProtocolli.azzurro.opacity(0.25), radius: 4)
-                .padding(.vertical, 7)                                   // l'area del dito resta di 30 punti, come prima
-                .contentShape(Rectangle())
+                .padding(.vertical, 7)                                   // il posto resta di 30 punti, come prima
+                .areaDito(EdgeInsets(top: 10, leading: 12, bottom: 4, trailing: 14))     // il dito ne ha 44, verso il vuoto della scheda
         }
         .buttonStyle(StileStark())
     }

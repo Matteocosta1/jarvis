@@ -164,6 +164,7 @@ struct VistaVitals: View {
                 .foregroundStyle(Color.ciano)
                 .frame(maxWidth: .infinity).frame(height: 40)
                 .overlay(RoundedRectangle(cornerRadius: 10).stroke(Color.ciano.opacity(0.5), lineWidth: 0.8))
+                .areaDito(EdgeInsets(top: 2, leading: 0, bottom: 2, trailing: 0))              // tutto il tasto, non solo la scritta
         }
         .buttonStyle(StileStark())
     }

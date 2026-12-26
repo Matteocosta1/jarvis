@@ -807,6 +807,7 @@ struct VistaMusica: View {
         Button { Suoni.tocco(); aperta = nil } label: {
             Text("‹ \(scheda.rawValue)").font(.system(size: 14, weight: .semibold)).foregroundStyle(Color.ciano)
                 .padding(.vertical, 4)
+                .areaDito(EdgeInsets(top: 10, leading: 12, bottom: 10, trailing: 24))
         }
         .buttonStyle(.plain)
         Pannello(titolo: r.nome.uppercased(), tinta: .ciano) {
