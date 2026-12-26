@@ -1,0 +1,34 @@
+1460.041 neutro XCUIApplicationProcess waitForQuiescenceIncludingAnimationsIdle:isPreEvent: v24@0:8B16B20
+1460.050 neutro XCUIApplicationProcess waitForQuiescenceIncludingAnimationsIdle:usingActivity:isPreEvent: v28@0:8B16B20B24
+1460.084 neutro XCUIApplication _waitForQuiescence v16@0:8
+1460.100 neutro XCUIApplication _waitForQuiescenceAsPreEvent: v20@0:8B16
+1460.128 neutro XCAXClient_iOS waitForQuiescenceOnAllForegroundApplicationsAsPreEvent: v20@0:8B16
+1460.134 neutralizzati 5
+1460.165 lancio l'app
+1468.410 app lanciata
+1478.430 avviso «“Jarvis” Would Like to Send You Notifications» → Allow
+1788.378 comando 370: errore: Interrupting test
+1795.236 comando 374: errore: Interrupting test
+1801.446 comando 378: errore: Interrupting test
+1806.866 comando 382: errore: Interrupting test
+1813.049 comando 386: errore: Interrupting test
+1818.242 comando 389: errore: Interrupting test
+1823.753 comando 392: errore: Interrupting test
+1829.683 comando 395: errore: Interrupting test
+1836.001 comando 398: errore: Interrupting test
+1842.097 comando 401: errore: Interrupting test
+1848.206 comando 404: errore: Interrupting test
+1854.013 comando 407: errore: Interrupting test
+1860.151 comando 410: errore: Interrupting test
+1866.050 comando 413: errore: Interrupting test
+1871.822 comando 416: errore: Interrupting test
+1878.223 comando 419: errore: Interrupting test
+1884.758 comando 422: errore: Interrupting test
+1890.670 comando 425: errore: Interrupting test
+1896.361 comando 428: errore: Interrupting test
+1901.979 comando 431: errore: Interrupting test
+1908.017 comando 434: errore: Interrupting test
+1913.750 comando 437: errore: Interrupting test
+1919.615 comando 440: errore: Interrupting test
+2119.800 fine
+2119.800 eseguiti 648 comandi in 651 s
