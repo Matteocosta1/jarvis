@@ -87,9 +87,11 @@ jobs:
 
       - name: Accende un iPhone 15 Pro (intanto si compila)
         run: |
-          mkdir -p esiti /tmp/tocco
-          RT=$(xcrun simctl list runtimes -j | python3 -c "import json,sys; r=[x for x in json.load(sys.stdin)['runtimes'] if x['isAvailable'] and x['platform']=='iOS']; r.sort(key=lambda x:[int(v) for v in x['version'].split('.')]); print(r[-1]['identifier'])")
-          UDID=$(xcrun simctl create "Tocco" com.apple.CoreSimulator.SimDeviceType.iPhone-15-Pro "$RT")
+          mkdir -p esiti /tmp/tocco; echo "${{ matrix.gruppo }}" > esiti/gruppo.txt
+          for RT in iOS-27-1 iOS-27-2 iOS-27-0; do            # quello dell'SDK di Xcode 27.1, se no il più vicino
+            UDID=$(xcrun simctl create "Tocco" com.apple.CoreSimulator.SimDeviceType.iPhone-15-Pro "com.apple.CoreSimulator.SimRuntime.$RT") && break
+          done
+          [ -n "$UDID" ]
           echo "UDID=$UDID" >> "$GITHUB_ENV"; echo "$RT $UDID" | tee esiti/simulatore.txt
           defaults write com.apple.iphonesimulator ConnectHardwareKeyboard -bool false || true
           (date; xcrun simctl boot "$UDID"; xcrun simctl bootstatus "$UDID" -b; date; touch /tmp/acceso) > /tmp/accende.log 2>&1 &
