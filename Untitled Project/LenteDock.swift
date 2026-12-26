@@ -130,6 +130,6 @@ struct PostoDock: ViewModifier {
             .onGeometryChange(for: CGRect.self) { $0.frame(in: .global) } action: { dock.misura(indice, riquadro: $0) }
             .scaleEffect(s, anchor: .top)
             .animation(.spring(response: dock.x == nil ? 0.22 : 0.1, dampingFraction: 0.9), value: s)
-            .zIndex(s > 1.02 ? 1 : 0)
+            .zIndex(Double(s))                               // la più grande sta sopra: con «oltre 1,02» valeva anche per la vicina (1,03), che a destra le toglieva 6 punti
     }
 }

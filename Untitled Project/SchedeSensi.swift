@@ -613,17 +613,20 @@ struct VistaFotoScheda: View {
                                 .background(periodo == p ? tinta : Color.clear)
                                 .clipShape(Capsule())
                                 .overlay(Capsule().stroke(tinta.opacity(0.6), lineWidth: 1))
+                                .areaDito(EdgeInsets(top: 7, leading: 0, bottom: 7, trailing: 0))     // tutto il tasto, anche quello non scelto
                         }
                         .buttonStyle(.plain)
                     }
                 }
+                .filaDito(dentro: 7)
             }
+            .filaDito(fuori: 7)
             HStack {
                 Image(systemName: "magnifyingglass").foregroundStyle(tinta)
                 TextField("Cosa cerca? cane, mare, treno coi graffiti…", text: $cerca).foregroundStyle(.white).submitLabel(.search)
                     .campoRegia("ricerca", testo: $cerca, cerca: true)   // 12.0 (12) · B2
                     .focused($cercaAttiva)
-                if !cerca.isEmpty { Button { cerca = "" } label: { Image(systemName: "xmark.circle.fill").foregroundStyle(Color.tenue) } }
+                if !cerca.isEmpty { Button { cerca = "" } label: { Image(systemName: "xmark.circle.fill").foregroundStyle(Color.tenue).areaDito(12) } }
             }
             .padding(12)
             .background(tinta.opacity(0.07))
@@ -861,6 +864,7 @@ struct VistaSerata: View {
                                 .clipShape(RoundedRectangle(cornerRadius: 10))
                                 .overlay(RoundedRectangle(cornerRadius: 10).stroke(tinta.opacity(0.5), lineWidth: 1))
                                 .opacity(s.prova ? 0.55 : 1)
+                                .contentShape(Rectangle())                                  // tutto il tasto, anche quello non scelto
                             }
                             .buttonStyle(.plain)
                         }

@@ -382,6 +382,7 @@ struct ChipLidar: View {
                 .background(premuto ? Color.ciano : .clear)
                 .overlay(RoundedRectangle(cornerRadius: 8).stroke(premuto ? Color.ciano : Color.ciano.opacity(0.3), lineWidth: 1))
                 .clipShape(RoundedRectangle(cornerRadius: 8))
+                .areaDito(EdgeInsets(top: 6, leading: 0, bottom: 6, trailing: 0))             // tutto il tasto, anche quello non scelto
         }
         .buttonStyle(StileStark())
         .accessibilityAddTraits(premuto ? .isSelected : [])

@@ -657,6 +657,7 @@ struct AppAperta: View {
                     IconaDock.vista(IconaDock.mic(), tinta: tinta, lato: 24)
                         .frame(width: 62, height: 62)
                         .overlay(Circle().stroke(tinta, lineWidth: 1.5))
+                        .contentShape(Circle())                                            // tutto il cerchio, non solo il microfono
                         .modifier(PulsaAscolto(acceso: sente && !riduci, tinta: tinta))
                 }
                 .buttonStyle(StileStark())

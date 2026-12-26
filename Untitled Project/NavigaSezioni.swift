@@ -267,13 +267,12 @@ struct StratoSezioniVista<Vista: View>: View {
     @State private var assePagina: Int = 0           // 0 da decidere, 1 orizzontale (sfoglia), 2 verticale (alza)
     @State private var trackpad = TrackpadSezioni()  // sul Mac: due dita in orizzontale
     @State private var basso = GestoBassoSezioni()   // su dal basso, poco sopra la barretta di iOS
+    @State private var lati = GestoLatiSezioni()     // dai due bordi, la sezione accanto
     @State private var tiro = TiroPagina()           // la pagina in mano, a 120 Hz
     @State private var telai: [UUID: CGRect] = [:]   // dove sta ogni pagina a riposo (coordinate globali)
     @State private var usate: [UUID] = []            // PILA: le sezioni in ordine d'uso (l'ultima è la più recente)
     @State private var cartaDito: UUID?              // PILA: la pagina sotto il dito quando è partito
     @State private var scatti = ScattiPila()         // 15.0 (2): lo scatto della tab bassa quando una pagina passa al centro
-    /// Debug 13.8 (8), punto 3: il dito partito dal bordo è andato su o giù: quel gesto non sfoglia (come il mockup).
-    @State private var bordoScartato = false
 
     private var altezza: CGFloat { FasciaAlta.finestra?.bounds.height ?? 852 }
     private var larghezza: CGFloat { FasciaAlta.finestra?.bounds.width ?? 393 }
@@ -330,10 +329,9 @@ struct StratoSezioniVista<Vista: View>: View {
                     .allowsHitTesting(false)
                     .zIndex(150)
             }
-            bordi
         }
         .gesture(gestoSfoglio, including: naviga.modo == .sfoglio ? .all : .subviews)
-        .onAppear { preparaTrackpad(); preparaBasso() }
+        .onAppear { preparaTrackpad(); preparaBasso(); preparaLati() }
         // 15.0 (1) · MARK XV (il signore, 11:30: sì al pezzo 1 della fluidità): ogni movimento delle pagine si misura (Fotogrammi)
         .onChange(of: naviga.modo) { _, m in
             let nome: String? = switch m {
@@ -377,6 +375,7 @@ struct StratoSezioniVista<Vista: View>: View {
         .onChange(of: diametroReattore, initial: true) { _, d in naviga.diametroReattore = d }
         .onChange(of: pila.voci.isEmpty) { _, vuota in
             basso.installa()                                              // se all'avvio la finestra non c'era ancora
+            lati.installa()
             // tutte chiuse a voce («Jarvis, chiudi tutto») con le pagine olografiche aperte: si torna a JARVIS
             if vuota, naviga.modo == .sfoglio {
                 Suoni.zittisciOlo()
@@ -612,21 +611,6 @@ struct StratoSezioniVista<Vista: View>: View {
         return nil
     }
 
-    // MARK: i bordi ai lati (la sezione accanto). Su dal basso: `GestoBassoSezioni`, sulla finestra.
-
-    @ViewBuilder private var bordi: some View {
-        let davanti = pila.voceDavanti
-        if naviga.modo != .sfoglio && davanti != nil {
-            HStack(spacing: 0) {
-                Color.clear.frame(width: 20).contentShape(Rectangle()).gesture(gestoBordo(da: -1))
-                Spacer(minLength: 0).allowsHitTesting(false)
-                Color.clear.frame(width: 20).contentShape(Rectangle()).gesture(gestoBordo(da: 1))
-            }
-            .ignoresSafeArea()
-            .zIndex(199)
-        }
-    }
-
     // MARK: su dal basso
 
     private func preparaBasso() {
@@ -823,7 +807,7 @@ struct StratoSezioniVista<Vista: View>: View {
                 if v.translation == .zero { assePagina = 0 }
                 if assePagina == 0 { P0 = naviga.P; cartaDito = cartaSotto(v.startLocation); scatti.parti(naviga.P) }
                 if v.translation == .zero { return }
-                if assePagina == 0, hypot(v.translation.width, v.translation.height) > 8 {
+                if assePagina == 0, hypot(v.translation.width, v.translation.height) > 10 {      // meno è un tocco, come in iOS
                     // in su solo da una pagina (si chiude); altrimenti si scorre
                     assePagina = abs(v.translation.width) >= abs(v.translation.height) || v.translation.height > 0 || cartaDito == nil ? 1 : 2
                     if assePagina == 2 { naviga.alzataId = cartaDito }
@@ -1017,46 +1001,46 @@ struct StratoSezioniVista<Vista: View>: View {
 
     // MARK: i bordi
 
-    private func gestoBordo(da lato: Int) -> some Gesture {
-        DragGesture(minimumDistance: 6, coordinateSpace: .global)
-            .onChanged { v in
-                if bordoScartato { return }
-                if naviga.modo == .normale {
-                    // debug 13.8 (8), punto 3: lo sfoglio parte solo in orizzontale. Prima anche scorrendo su e giù vicino al bordo
-                    // la pagina diventava ologramma per un attimo (lo sfarfallio) e non scorreva
-                    guard abs(v.translation.width) > abs(v.translation.height) else { bordoScartato = true; return }
-                    guard let r = pila.vicina(di: pila.davanti, passo: lato, salta: Pagine.condivisa.in3V) else { return }
-                    naviga.verso = r
-                    naviga.modo = .bordo
-                    Suoni.zittisciOlo()
+    private func preparaLati() {
+        lati.puo = { p, lato in
+            naviga.modo == .normale && !naviga.bassoFermo && !tiro.occupato && !PalcoIcone.sottoUnFoglio && !GestoLatiSezioni.sullaTab(p)
+                && pila.vicina(di: pila.davanti, passo: lato, salta: Pagine.condivisa.in3V) != nil
+        }
+        lati.inizia = { lato in
+            guard naviga.modo == .normale, let r = pila.vicina(di: pila.davanti, passo: lato, salta: Pagine.condivisa.in3V) else { return false }
+            naviga.verso = r
+            naviga.modo = .bordo
+            Suoni.zittisciOlo()
+            return true
+        }
+        lati.segue = { lato, dx in
+            guard naviga.modo == .bordo else { return }
+            // dal bordo destro il dito va a sinistra (avanti), dal sinistro a destra (indietro)
+            let p = max(-1, min(1, dx / larghezza))
+            naviga.bordo = lato > 0 ? min(0, p) : max(0, p)
+        }
+        lati.finisce = { lato, previsto in
+            guard naviga.modo == .bordo else { return }
+            let p = (previsto ?? 0) / larghezza
+            let fatto = previsto != nil && (abs(naviga.bordo) > 0.35 || (lato > 0 ? p < -0.6 : p > 0.6))
+            if fatto, let r = naviga.verso {
+                withAnimation(.easeOut(duration: 0.22)) { naviga.bordo = lato > 0 ? -1 : 1 }
+                Task { @MainActor in
+                    try? await Task.sleep(for: .milliseconds(230))
+                    // 14.0 (36) (il signore, 10 dic: «fa quel saltino, come se si rinquadrasse 2 volte»): la pagina arriva già intera
+                    // dal giro, e la materializzazione sopra (il velo ciano che si scioglie e le staffe) la faceva ricomparire una
+                    // seconda volta. Dal bordo niente materializzazione: il tono dell'ologramma e il colpo quando si posa
+                    var t = Transaction(); t.disablesAnimations = true
+                    withTransaction(t) { portaDavanti(r) }
+                    await Task.yield()
+                    withTransaction(t) { naviga.modo = .normale; naviga.bordo = 0; naviga.verso = nil }
                 }
-                guard naviga.modo == .bordo else { return }
-                // dal bordo destro il dito va a sinistra (avanti), dal sinistro a destra (indietro)
-                let p = max(-1, min(1, v.translation.width / larghezza))
-                naviga.bordo = lato > 0 ? min(0, p) : max(0, p)
+            } else {
+                withAnimation(.spring(response: 0.3, dampingFraction: 0.85)) { naviga.bordo = 0 }
+                Task { @MainActor in try? await Task.sleep(for: .milliseconds(300)); if naviga.bordo == 0 { naviga.modo = .normale; naviga.verso = nil } }
             }
-            .onEnded { v in
-                bordoScartato = false
-                guard naviga.modo == .bordo else { return }
-                let p = v.predictedEndTranslation.width / larghezza
-                let fatto = abs(naviga.bordo) > 0.35 || (lato > 0 ? p < -0.6 : p > 0.6)
-                if fatto, let r = naviga.verso {
-                    withAnimation(.easeOut(duration: 0.22)) { naviga.bordo = lato > 0 ? -1 : 1 }
-                    Task { @MainActor in
-                        try? await Task.sleep(for: .milliseconds(230))
-                        // 14.0 (36) (il signore, 10 dic: «fa quel saltino, come se si rinquadrasse 2 volte»): la pagina arriva già intera
-                        // dal giro, e la materializzazione sopra (il velo ciano che si scioglie e le staffe) la faceva ricomparire una
-                        // seconda volta. Dal bordo niente materializzazione: il tono dell'ologramma e il colpo quando si posa
-                        var t = Transaction(); t.disablesAnimations = true
-                        withTransaction(t) { portaDavanti(r) }
-                        await Task.yield()
-                        withTransaction(t) { naviga.modo = .normale; naviga.bordo = 0; naviga.verso = nil }
-                    }
-                } else {
-                    withAnimation(.spring(response: 0.3, dampingFraction: 0.85)) { naviga.bordo = 0 }
-                    Task { @MainActor in try? await Task.sleep(for: .milliseconds(300)); if naviga.bordo == 0 { naviga.modo = .normale; naviga.verso = nil } }
-                }
-            }
+        }
+        lati.installa()
     }
 
     /// Sul Mac, il trackpad: come il bordo (lato +1 = avanti, la sezione dopo; −1 = indietro).
@@ -2321,6 +2305,77 @@ final class TrackpadSezioni: NSObject, UIGestureRecognizerDelegate {
     }
 
     func gestureRecognizer(_ g: UIGestureRecognizer, shouldRecognizeSimultaneouslyWith o: UIGestureRecognizer) -> Bool { true }
+}
+
+/// Dai due bordi alla sezione accanto. Prima erano due strisce trasparenti larghe 20 sopra la sezione: lì sotto i tasti non sentivano il dito, la
+/// pagina non scorreva in su e in giù e nel Browser lo swipe «indietro» non partiva, anche con una sezione sola aperta. Ora il riconoscitore sta
+/// sulla finestra, come quello dal basso: stessa larghezza, prende solo lo swipe dal bordo verso l'interno e solo se c'è una sezione accanto; i
+/// tocchi e lo scorrimento restano della sezione. Dove c'è la fascia di una tab vince la tab, come prima.
+final class GestoLatiSezioni: NSObject, UIGestureRecognizerDelegate {
+    static let largo: CGFloat = 20
+
+    var puo: (CGPoint, Int) -> Bool = { _, _ in false }          // c'è una sezione accanto da quel lato e nessun altro gesto o foglio in corso
+    var inizia: (Int) -> Bool = { _ in false }                   // il bordo da cui parte (−1 sinistro, 1 destro)
+    var segue: (Int, CGFloat) -> Void = { _, _ in }              // di quanto si è spostato il dito (punti)
+    var finisce: (Int, CGFloat?) -> Void = { _, _ in }           // dove arriverebbe il dito lanciato (nil: gesto interrotto, si torna indietro)
+    private weak var finestra: UIWindow?
+    private var riconoscitore: UIPanGestureRecognizer?
+    private var lato = 1
+    private var preso = false
+
+    func installa() {
+        guard riconoscitore == nil, let w = FasciaAlta.finestra else { return }
+        let r = UIPanGestureRecognizer(target: self, action: #selector(scorre(_:)))
+        r.maximumNumberOfTouches = 1
+        r.delegate = self
+        w.addGestureRecognizer(r)
+        riconoscitore = r
+        finestra = w
+    }
+
+    /// Le tab aperte stanno sopra la sezione: lì il dito è loro.
+    static func sullaTab(_ p: CGPoint) -> Bool {
+        (Pagine.condivisa.su && Pagine.condivisa.rett.contains(p)) || (Filo.condiviso.aperta && Filo.condiviso.rettScheda.contains(p))
+    }
+
+    @objc private func scorre(_ r: UIPanGestureRecognizer) {
+        let dx = r.translation(in: finestra).x
+        switch r.state {
+        case .began:
+            preso = inizia(lato)
+            if preso { segue(lato, dx) }
+        case .changed:
+            if preso { segue(lato, dx) }
+        case .ended:
+            if preso { finisce(lato, dx + r.velocity(in: finestra).x * 0.25) }      // come lo slancio di SwiftUI
+            preso = false
+        case .cancelled, .failed:
+            if preso { finisce(lato, nil) }
+            preso = false
+        default: break
+        }
+    }
+
+    func gestureRecognizer(_ g: UIGestureRecognizer, shouldReceive tocco: UITouch) -> Bool {
+        guard let w = finestra, w.rootViewController?.presentedViewController == nil else { return false }
+        let p = tocco.location(in: w), destro = p.x >= w.bounds.width - GestoLatiSezioni.largo
+        guard destro || p.x <= GestoLatiSezioni.largo, puo(p, destro ? 1 : -1) else { return false }
+        lato = destro ? 1 : -1
+        return true
+    }
+
+    /// Solo dal bordo verso l'interno, più di lato che in su o in giù.
+    func gestureRecognizerShouldBegin(_ g: UIGestureRecognizer) -> Bool {
+        guard let p = g as? UIPanGestureRecognizer else { return false }
+        let t = p.translation(in: finestra)
+        return t.x * CGFloat(lato) < 0 && abs(t.x) > abs(t.y)
+    }
+
+    /// Lo scorrimento e i gesti della sezione aspettano: se lo swipe va verso l'interno è di JARVIS, altrimenti partono subito. Gli altri gesti
+    /// sulla finestra (le fasce delle tab, su dal basso) no: decidono loro.
+    func gestureRecognizer(_ g: UIGestureRecognizer, shouldBeRequiredToFailBy altro: UIGestureRecognizer) -> Bool {
+        altro.view !== finestra && !(altro is UITapGestureRecognizer) && !(altro is UILongPressGestureRecognizer)
+    }
 }
 
 /// Su dal basso (3 nov sera, deciso dal signore): il gesto parte nella fascia appena sopra la zona della barretta di iOS (il margine

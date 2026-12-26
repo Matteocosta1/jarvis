@@ -657,6 +657,7 @@ struct FoglioVoloOcchi: View {
                 Button { Suoni.tocco(); chiudi() } label: {
                     Image(systemName: "xmark").font(.system(size: 14, weight: .semibold)).foregroundStyle(Color.ciano)
                         .frame(width: 36, height: 36).overlay(Circle().stroke(Color.ciano.opacity(0.5), lineWidth: 1))
+                        .areaDito(4)
                 }
                 .accessibilityLabel("Chiudi")
             }

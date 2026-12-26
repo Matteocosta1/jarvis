@@ -378,6 +378,7 @@ struct VistaBea: View {
             }
             Button { sceltaContatto = true } label: {
                 Text("\(nomeContatto) · \(numero) · cambia").font(.system(size: 10, design: .monospaced)).foregroundStyle(Color.tenue)
+                    .areaDito(EdgeInsets(top: 8, leading: 12, bottom: 16, trailing: 12))
             }
             .buttonStyle(.plain)
         }
@@ -789,6 +790,7 @@ struct TiPenso: View {
             }
             Button { altro() } label: {
                 Label("Scrivine un altro", systemImage: "arrow.clockwise").font(.system(size: 13, design: .monospaced)).foregroundStyle(Color.ciano)
+                    .areaDito(EdgeInsets(top: 12, leading: 12, bottom: 12, trailing: 24))
             }
             .buttonStyle(.plain)
             Text("Parte quando tocca Invia nell'app: è sempre lei a mandarlo.").font(.footnote).foregroundStyle(Color.tenue)
@@ -925,6 +927,7 @@ struct VistaAiutoBea: View {
                 .background(pieno ? rosso : Color.clear)
                 .overlay(RoundedRectangle(cornerRadius: 14).stroke(rosso, lineWidth: 1.2))
                 .clipShape(RoundedRectangle(cornerRadius: 14))
+                .contentShape(Rectangle())                                                 // tutto il tasto, anche quello col solo bordo
         }
         .buttonStyle(StileStark())
     }

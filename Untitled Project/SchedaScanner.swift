@@ -212,6 +212,7 @@ struct VistaScanner: View {
             .frame(maxWidth: .infinity).frame(height: 46)
             .foregroundStyle(tinta)
             .overlay(RoundedRectangle(cornerRadius: 12).stroke(tinta.opacity(0.6), lineWidth: 1))
+            .contentShape(Rectangle())                                                     // tutto il tasto, non solo la scritta
     }
 
     // MARK: scheda del prodotto

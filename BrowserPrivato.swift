@@ -287,6 +287,7 @@ struct BrowserPrivato: View {
                         Label("Sblocca", systemImage: "faceid")
                             .padding(.horizontal, 22).padding(.vertical, 10)
                             .overlay(Capsule().stroke(Color.ciano))
+                            .areaDito(4)
                     }
                     Button("Chiudi") { Suoni.tocco(); chiudi() }.foregroundStyle(Color.tenue)
                 }
@@ -411,7 +412,7 @@ struct PaginaBrowser: View {
                 .clipShape(RoundedRectangle(cornerRadius: 10))
                 // MARK X: VIDEO accanto alla barra (solo icona, stile JARVIS): cerca su YouTube quello che c'è scritto
                 Button { apriVideo() } label: {
-                    IconaVideoWeb().frame(width: 22, height: 22).frame(width: 36, height: 36)
+                    IconaVideoWeb().frame(width: 22, height: 22).frame(width: 36, height: 36).areaDito(4)
                 }
                 .accessibilityLabel("Video di YouTube")
             }
@@ -447,16 +448,16 @@ struct PaginaBrowser: View {
                 .padding(.horizontal, 10)
 
             HStack {
-                Button { nav.web.goBack() } label: { Image(systemName: "chevron.left") }
+                Button { nav.web.goBack() } label: { Image(systemName: "chevron.left").modifier(IconaBarraWeb()) }
                     .disabled(!nav.indietro).accessibilityLabel("Indietro")
                 Spacer()
-                Button { nav.web.goForward() } label: { Image(systemName: "chevron.right") }
+                Button { nav.web.goForward() } label: { Image(systemName: "chevron.right").modifier(IconaBarraWeb()) }
                     .disabled(!nav.avanti).accessibilityLabel("Avanti")
                 Spacer()
-                Button { nav.web.reload() } label: { Image(systemName: "arrow.clockwise") }
+                Button { nav.web.reload() } label: { Image(systemName: "arrow.clockwise").modifier(IconaBarraWeb()) }
                     .accessibilityLabel("Ricarica")
                 Spacer()
-                Button { scrivendo = false; mostraCronologia = true } label: { Image(systemName: "clock.arrow.circlepath") }
+                Button { scrivendo = false; mostraCronologia = true } label: { Image(systemName: "clock.arrow.circlepath").modifier(IconaBarraWeb()) }
                     .accessibilityLabel("Cronologia")
                 Spacer()
                 Button { incognito.toggle() } label: {
@@ -464,10 +465,11 @@ struct PaginaBrowser: View {
                         Image(systemName: incognito ? "eyeglasses" : "eye")
                         Text(incognito ? "INCOGNITO" : "NORMALE").font(.system(size: 7, weight: .bold, design: .monospaced))
                     }
+                    .modifier(IconaBarraWeb())
                 }
                 .accessibilityLabel(incognito ? "Navigazione in incognito: tocchi per la normale" : "Navigazione normale: tocchi per l'incognito")
                 Spacer()
-                Button { conFaceID.toggle() } label: { Image(systemName: conFaceID ? "faceid" : "lock.open") }
+                Button { conFaceID.toggle() } label: { Image(systemName: conFaceID ? "faceid" : "lock.open").modifier(IconaBarraWeb()) }
                     .accessibilityLabel(conFaceID ? "Blocco Face ID attivo" : "Blocco Face ID spento")
             }
             .font(.system(size: 19))
@@ -548,7 +550,7 @@ struct PaginaBrowser: View {
                         .foregroundStyle(.white)
                     Spacer()
                     Button { Suoni.tocco(); nav.chiudiPopup() } label: {
-                        Image(systemName: "xmark.circle.fill").font(.system(size: 26))
+                        Image(systemName: "xmark.circle.fill").font(.system(size: 26)).areaDito(7)
                     }
                     .accessibilityLabel("Chiudi il pop-up")
                 }
@@ -747,5 +749,10 @@ struct GloboOlo: View {
         }
         .accessibilityHidden(true)
     }
+}
+
+/// Le icone della barra in basso del Browser: disegno e posto di sempre, il dito ha 44 punti (in su poco: sopra c'è la pagina).
+private struct IconaBarraWeb: ViewModifier {
+    func body(content: Content) -> some View { content.areaDito(EdgeInsets(top: 8, leading: 12, bottom: 14, trailing: 12)) }
 }
 #endif

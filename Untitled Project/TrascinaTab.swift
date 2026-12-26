@@ -1562,7 +1562,7 @@ struct TastoScheda: View {
                 .overlay(RoundedRectangle(cornerRadius: 6)
                     .stroke(rosso ? TastoScheda.rossoChiaro.opacity(acceso ? 1 : 0.75) : (acceso ? TintaTab.chiaro : Olo.azzurro.opacity(0.65)), lineWidth: 1))
                 .shadow(color: acceso ? (rosso ? TastoScheda.rossoChiaro.opacity(0.45) : Olo.azzurro.opacity(0.45)) : .clear, radius: 4)
-                .contentShape(Rectangle())
+                .areaDito(3)                                       // i 6 punti fra un tasto e l'altro sono metà per uno: niente vuoti
         }
         .buttonStyle(.plain)
         .padding(.top, 1)

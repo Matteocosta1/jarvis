@@ -193,12 +193,15 @@ struct SchermoTravel: View {
                             .padding(.horizontal, 12).frame(minHeight: 36)
                             .background(Capsule().fill(scheda == s ? ciano : .clear))
                             .overlay(Capsule().stroke(scheda == s ? ciano : ciano.opacity(0.3), lineWidth: 1))
+                            .areaDito(EdgeInsets(top: 4, leading: 0, bottom: 4, trailing: 0))     // tutto il tasto, anche quello non scelto
                     }
                     .buttonStyle(StileStark())
                     .accessibilityAddTraits(scheda == s ? .isSelected : [])
                 }
             }
+            .filaDito(dentro: 4)
         }
+        .filaDito(fuori: 4)
     }
 
     @ViewBuilder private var contenuto: some View {
@@ -256,12 +259,14 @@ struct SchermoTravel: View {
                         .frame(maxWidth: .infinity, minHeight: 46)
                         .background(RoundedRectangle(cornerRadius: 12).fill(avviso != nil ? Color.clear : ciano))
                         .overlay(RoundedRectangle(cornerRadius: 12).stroke(avviso != nil ? verde : .clear, lineWidth: 1))
+                        .contentShape(Rectangle())
                 }
                 .buttonStyle(StileStark())
                 Button { Suoni.tocco(); apriInMappe() } label: {
                     Text("Apri in Mappe").font(.system(size: 13, weight: .semibold, design: .monospaced)).foregroundStyle(ciano)
                         .frame(maxWidth: .infinity, minHeight: 46)
                         .overlay(RoundedRectangle(cornerRadius: 12).stroke(ciano.opacity(0.35), lineWidth: 1))
+                        .contentShape(Rectangle())                                         // tutto il tasto, non solo la scritta
                 }
                 .buttonStyle(StileStark())
             }

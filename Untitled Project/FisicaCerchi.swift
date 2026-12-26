@@ -12,6 +12,11 @@ final class FisicaCerchi {
     static let cima = -Double.pi / 2
     /// Il raggio dell'anello delle icone.
     static let anello: Double = 160
+    /// Quanto può scivolare il dito restando un tocco: 10 punti, come in iOS. Oltre, gira la ruota (dell'anello o di un cerchio).
+    static let tocco: Double = 10
+    /// Fin dove due dita sono un pizzico: 250 punti, o tutto lo schermo se si appoggiano quasi insieme (chi stringeva partendo con le dita larghe girava la
+    /// ruota). Un dito fermo da un pezzo sul bordo (la mano che regge il telefono) non fa un pizzico con un tocco lontano.
+    static func presa(_ dopo: Double) -> Double { dopo < 0.8 ? 440 : 250 }
 
     /// Uno dei cinque gruppi.
     final class Cerchio {
@@ -74,6 +79,8 @@ final class FisicaCerchi {
         /// Un dito su un cerchio aperto: l'angolo per la sua ruota, e se ha già cominciato a girarla.
         var angolo: Double?
         var gira = false
+        /// È stato di un pizzico già finito: alzandosi, anche molto dopo l'altro (il pollice che resta giù), non tocca niente.
+        var usato = false
         var campioni: [(t: Double, g: Double)] = []
         init(id: Int, x: Double, y: Double, t: Double, cerchio: Cerchio?) {
             self.id = id
@@ -809,7 +816,7 @@ final class FisicaCerchi {
                 if let a = q.cerchio, let b = p.cerchio, a !== b, inMezzo(p, q) == nil { continue }
                 if intorno.giraAnello, ora - q.t > 0.22 { continue }          // sta girando la ruota: un dito in più non è un pizzico
                 let d = ((p.x - q.x) * (p.x - q.x) + (p.y - q.y) * (p.y - q.y)).squareRoot()
-                if d < 250, d < dm { compagno = q; dm = d }
+                if d < FisicaCerchi.presa(ora - q.t), d < dm { compagno = q; dm = d }
             }
         }
         dita[id] = p
@@ -901,10 +908,15 @@ final class FisicaCerchi {
             }
             return true
         }
+        // due dita su due cerchi diversi sono due cose separate (due mani, due cerchi); ma se si avvicinano è un pizzico che stringe, e si torna alle icone
+        if !pizzico, !p.gira, !p.usato, dita.count == 2, let a = p.cerchio, let q = dita.values.first(where: { $0 !== p }), !q.gira, !q.usato, let b = q.cerchio, a !== b {
+            let prima = ((p.x0 - q.x0) * (p.x0 - q.x0) + (p.y0 - q.y0) * (p.y0 - q.y0)).squareRoot(), d = ((p.x - q.x) * (p.x - q.x) + (p.y - q.y) * (p.y - q.y)).squareRoot()
+            if prima - d >= 14 { pizzica(p, q, nil, d, (p.x + q.x) / 2, (p.y + q.y) / 2, ora); return true }
+        }
         guard let a0 = p.angolo, !pizzico, let g = p.cerchio else { return false }
         var da0 = a0
         if !p.gira {
-            guard ((p.x - p.x0) * (p.x - p.x0) + (p.y - p.y0) * (p.y - p.y0)).squareRoot() >= 6 else { return false }
+            guard ((p.x - p.x0) * (p.x - p.x0) + (p.y - p.y0) * (p.y - p.y0)).squareRoot() >= FisicaCerchi.tocco else { return false }
             p.gira = true
             g.dito = id
             g.molla = nil
@@ -924,6 +936,7 @@ final class FisicaCerchi {
     func dito(su id: Int, _ ora: Double, annullato: Bool = false) -> Tocco {
         guard let p = dita.removeValue(forKey: id) else { return .niente }
         if let z = p.pinza { lascia(z, ora); return .consumato }
+        if p.usato { return .consumato }
         if p.gira, let g = p.cerchio { lasciaRuota(p, g, ora); return .consumato }
         guard !annullato, attiva, !intorno.chat, ((p.x - p.x0) * (p.x - p.x0) + (p.y - p.y0) * (p.y - p.y0)).squareRoot() < 12 else { return .niente }
         return tocca(p.x, p.y, ora)
@@ -933,10 +946,12 @@ final class FisicaCerchi {
         pinze.removeAll { $0 === z }
         z.a.pinza = nil
         z.b.pinza = nil
+        z.a.usato = true
+        z.b.usato = true
         if ora - z.t > 0.07 { z.vz = 0 }
         let dopo = z.z + max(-6, min(6, z.vz)) * 0.18, r = z.z0.rounded()
         let m = Int(dopo > r + 0.3 ? z.gradini.su : dopo < r - 0.3 ? z.gradini.giu : r)
-        fermoFino = ora + 0.38
+        fermoFino = ora + 0.1                                        // il dito che resta è già segnato (`usato`): un tocco nuovo vale subito (prima 0,38)
         if let g = z.cerchio, attiva {
             g.pinza = nil
             g.meta = m == 2 ? 0 : 1

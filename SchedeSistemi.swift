@@ -154,6 +154,7 @@ struct VistaGitHub: View {
         } label: {
             Label("Tutti i repository", systemImage: "chevron.left")
                 .font(.system(size: 12, weight: .semibold, design: .monospaced)).foregroundStyle(tinta)
+                .areaDito(EdgeInsets(top: 14, leading: 10, bottom: 14, trailing: 24))
         }
         .buttonStyle(StileStark())
     }
@@ -196,6 +197,7 @@ struct VistaGitHub: View {
                     .frame(maxWidth: .infinity).frame(height: 44)
                     .foregroundStyle(tinta)
                     .overlay(RoundedRectangle(cornerRadius: 12).stroke(tinta.opacity(0.6), lineWidth: 1))
+                    .contentShape(Rectangle())                                             // tutto il tasto, non solo la scritta
             }
             .buttonStyle(StileStark())
         }
@@ -564,6 +566,7 @@ struct VistaSupabase: View {
                     Spacer()
                     Image(systemName: mostraMemoria ? "chevron.up" : "chevron.down").font(.system(size: 11)).foregroundStyle(tinta)
                 }
+                .areaDito(EdgeInsets(top: 12, leading: 0, bottom: 12, trailing: 0))            // tutta la riga, anche il vuoto in mezzo
             }
             .buttonStyle(StileStark())
             if mostraMemoria {
@@ -576,7 +579,7 @@ struct VistaSupabase: View {
                         }
                         Spacer(minLength: 0)
                         Button { Task { await dimentica(m) } } label: {
-                            Image(systemName: "trash").font(.system(size: 12)).foregroundStyle(.red.opacity(0.8)).padding(6)
+                            Image(systemName: "trash").font(.system(size: 12)).foregroundStyle(.red.opacity(0.8)).padding(6).areaDito(EdgeInsets(top: 4, leading: 8, bottom: 4, trailing: 10))
                         }
                         .buttonStyle(StileStark())
                         .accessibilityLabel("Dimentica")
@@ -653,7 +656,7 @@ struct VistaArchivio: View {
                         .textFieldStyle(.plain).font(.system(size: 14)).foregroundStyle(.white)
                         .submitLabel(.search).onSubmit { Task { await carica() } }
                         .focused($cercaAttiva)
-                    if !cerca.isEmpty { Button { cerca = ""; Task { await carica() } } label: { Image(systemName: "xmark.circle.fill").foregroundStyle(Color.tenue) } }
+                    if !cerca.isEmpty { Button { cerca = ""; Task { await carica() } } label: { Image(systemName: "xmark.circle.fill").foregroundStyle(Color.tenue).areaDito(12) } }
                 }
                 .padding(10).background(Color.white.opacity(0.05)).clipShape(RoundedRectangle(cornerRadius: 10))
                 .id("archivioCerca")                                 // 12 nov (CampoInAlto): con la tastiera su, in cima
@@ -666,7 +669,9 @@ struct VistaArchivio: View {
                                 chip("\(c.s("nome")) · \(c.n("file"))", attiva: cartella == c.s("nome")) { cartella = c.s("nome") }
                             }
                         }
+                        .filaDito(dentro: 8)
                     }
+                    .filaDito(fuori: 8)
                 }
                 Pannello(titolo: "CARICA", tinta: tinta) {
                     TextField("Cartella (es. denim, serate, contratti)", text: $cartellaNuova)
@@ -686,12 +691,14 @@ struct VistaArchivio: View {
                                 .font(.system(size: 13, weight: .semibold, design: .monospaced))
                                 .frame(maxWidth: .infinity).frame(height: 42).foregroundStyle(tinta)
                                 .overlay(RoundedRectangle(cornerRadius: 10).stroke(tinta.opacity(0.6), lineWidth: 1))
+                                .contentShape(Rectangle())                                 // tutto il tasto, non solo la scritta
                         }
                         Button { Suoni.tocco(); scegliFile = true } label: {
                             Label("File", systemImage: "doc")
                                 .font(.system(size: 13, weight: .semibold, design: .monospaced))
                                 .frame(maxWidth: .infinity).frame(height: 42).foregroundStyle(tinta)
                                 .overlay(RoundedRectangle(cornerRadius: 10).stroke(tinta.opacity(0.6), lineWidth: 1))
+                                .contentShape(Rectangle())                                 // tutto il tasto, non solo la scritta
                         }
                         .buttonStyle(StileStark())
                     }
@@ -814,6 +821,7 @@ struct VistaArchivio: View {
                 .background(attiva ? tinta : tinta.opacity(0.1))
                 .foregroundStyle(attiva ? Color.fondo : tinta)
                 .clipShape(Capsule())
+                .areaDito(EdgeInsets(top: 8, leading: 0, bottom: 8, trailing: 0))
         }
         .buttonStyle(StileStark())
     }
