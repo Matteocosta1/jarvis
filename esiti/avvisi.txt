@@ -1,0 +1,20 @@
+--- /tmp/alta/errori-0.log      547
+   1 Untitled Project[26950:73208] [error] Cycle detected through attribute: 33544
+--- /tmp/alta/errori-1.log      550
+   1 Untitled Project[28920:79091] [error] Cycle detected through attribute: 33544
+--- /tmp/alta/errori-2.log      535
+   1 Untitled Project[31308:85736] [error] Cycle detected through attribute: 33544
+--- /tmp/alta/errori-3.log      546
+--- /tmp/alta/errori-4.log      552
+   1 Untitled Project[34191:91747] [error] Cycle detected through attribute: 33544
+--- /tmp/alta/errori-5.log      523
+   1 Untitled Project[27789:76092] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+   1 Untitled Project[27789:75967] [error] Cycle detected through attribute: 33544
+--- /tmp/alta/errori-6.log      549
+   2 Untitled Project[38214:101398] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+   1 Untitled Project[38214:101185] [error] Cycle detected through attribute: 33544
+--- /tmp/alta/errori-7.log      551
+   1 Untitled Project[39888:105324] [error] Cycle detected through attribute: 33544
+--- /tmp/alta/errori-9.log      556
+   1 Untitled Project[25718:70024] [error] Cycle detected through attribute: 91400
+   1 Untitled Project[25718:70024] [error] Cycle detected through attribute: 33372
