@@ -1,2 +1,3 @@
 # gruppo: prove (RegistaTocco.swift) @ramo da compilare (niente: questo)
-lenta: lenta @claude/tocco-dopo
+mano-dopo: mano @claude/tocco-dopo
+mano-prima: mano @claude/tocco-prima-mano
