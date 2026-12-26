@@ -1,0 +1,392 @@
+Command line invocation:
+    /Applications/Xcode_27.1.app/Contents/Developer/usr/bin/xcodebuild build-for-testing -project robot/Dito.xcodeproj -scheme Dito -destination id=2FD4FB11-0F3F-4C12-AD98-70B1EA254482 -derivedDataPath ddRobot
+
+ComputePackagePrebuildTargetDependencyGraph
+
+Prepare packages
+
+CreateBuildRequest
+
+SendProjectDescription
+
+CreateBuildOperation
+
+ComputeTargetDependencyGraph
+note: Building targets in dependency order
+note: Target dependency graph (1 target)
+    Target 'Dito' in project 'Dito' (no dependencies)
+
+GatherProvisioningInputs
+
+CreateBuildDescription
+
+ExecuteExternalTool /Applications/Xcode_27.1.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -v -E -dM -arch arm64 -isysroot /Applications/Xcode_27.1.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.1.sdk -x objective-c -c /dev/null
+
+ExecuteExternalTool /Applications/Xcode_27.1.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -v -E -dM -isysroot /Applications/Xcode_27.1.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.1.sdk -x c -c /dev/null
+
+ExecuteExternalTool /Applications/Xcode_27.1.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -v -E -dM -arch arm64 -isysroot /Applications/Xcode_27.1.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.1.sdk -x c -c /dev/null
+
+ExecuteExternalTool /Applications/Xcode_27.1.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/ld -version_details
+
+Build description signature: c2a2a8e11291c12e5fd263ac53a65af2
+Build description path: /Users/runner/work/jarvis/jarvis/ddRobot/Build/Intermediates.noindex/XCBuildData/c2a2a8e11291c12e5fd263ac53a65af2.xcbuilddata
+CreateBuildDirectory /Users/runner/work/jarvis/jarvis/ddRobot/SDKExplicitPrecompiledModules
+    cd /Users/runner/work/jarvis/jarvis/robot/Dito.xcodeproj
+    builtin-create-build-directory /Users/runner/work/jarvis/jarvis/ddRobot/SDKExplicitPrecompiledModules
+
+CreateBuildDirectory /Users/runner/work/jarvis/jarvis/ddRobot/ModuleCache.noindex
+    cd /Users/runner/work/jarvis/jarvis/robot/Dito.xcodeproj
+    builtin-create-build-directory /Users/runner/work/jarvis/jarvis/ddRobot/ModuleCache.noindex
+
+CreateBuildDirectory /Users/runner/work/jarvis/jarvis/ddRobot/CompilationCache.noindex
+    cd /Users/runner/work/jarvis/jarvis/robot/Dito.xcodeproj
+    builtin-create-build-directory /Users/runner/work/jarvis/jarvis/ddRobot/CompilationCache.noindex
+
+CreateBuildDirectory /Users/runner/work/jarvis/jarvis/ddRobot/Build/Products
+    cd /Users/runner/work/jarvis/jarvis/robot/Dito.xcodeproj
+    builtin-create-build-directory /Users/runner/work/jarvis/jarvis/ddRobot/Build/Products
+
+CreateBuildDirectory /Users/runner/work/jarvis/jarvis/ddRobot/Build/Intermediates.noindex
+    cd /Users/runner/work/jarvis/jarvis/robot/Dito.xcodeproj
+    builtin-create-build-directory /Users/runner/work/jarvis/jarvis/ddRobot/Build/Intermediates.noindex
+
+ClangStatCache /Applications/Xcode_27.1.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang-stat-cache /Applications/Xcode_27.1.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.1.sdk /Users/runner/work/jarvis/jarvis/ddRobot/SDKStatCaches.noindex/iphonesimulator27.1-24A94232-e829b21a6f8c9b70876ba0858053c0444d9d9db8bd6230e456490c80ea63f8ae.sdkstatcache
+    cd /Users/runner/work/jarvis/jarvis/robot/Dito.xcodeproj
+    /Applications/Xcode_27.1.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang-stat-cache /Applications/Xcode_27.1.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.1.sdk -o /Users/runner/work/jarvis/jarvis/ddRobot/SDKStatCaches.noindex/iphonesimulator27.1-24A94232-e829b21a6f8c9b70876ba0858053c0444d9d9db8bd6230e456490c80ea63f8ae.sdkstatcache
+
+WriteAuxiliaryFile /Users/runner/work/jarvis/jarvis/ddRobot/Build/Intermediates.noindex/Dito.build/Debug-iphonesimulator/Dito-c04a020bced8cb0ff1408f0ec6f06b81-VFS-iphonesimulator/all-product-headers.yaml
+    cd /Users/runner/work/jarvis/jarvis/robot/Dito.xcodeproj
+    write-file /Users/runner/work/jarvis/jarvis/ddRobot/Build/Intermediates.noindex/Dito.build/Debug-iphonesimulator/Dito-c04a020bced8cb0ff1408f0ec6f06b81-VFS-iphonesimulator/all-product-headers.yaml
+
+CreateBuildDirectory /Users/runner/work/jarvis/jarvis/ddRobot/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules
+    cd /Users/runner/work/jarvis/jarvis/robot/Dito.xcodeproj
+    builtin-create-build-directory /Users/runner/work/jarvis/jarvis/ddRobot/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules
+
+CreateBuildDirectory /Users/runner/work/jarvis/jarvis/ddRobot/Build/Products/Debug-iphonesimulator
+    cd /Users/runner/work/jarvis/jarvis/robot/Dito.xcodeproj
+    builtin-create-build-directory /Users/runner/work/jarvis/jarvis/ddRobot/Build/Products/Debug-iphonesimulator
+
+CreateBuildDirectory /Users/runner/work/jarvis/jarvis/ddRobot/Build/Intermediates.noindex/PrecompiledHeaders
+    cd /Users/runner/work/jarvis/jarvis/robot/Dito.xcodeproj
+    builtin-create-build-directory /Users/runner/work/jarvis/jarvis/ddRobot/Build/Intermediates.noindex/PrecompiledHeaders
+
+CreateBuildDirectory /Users/runner/work/jarvis/jarvis/ddRobot/Build/Intermediates.noindex/ExplicitPrecompiledModules
+    cd /Users/runner/work/jarvis/jarvis/robot/Dito.xcodeproj
+    builtin-create-build-directory /Users/runner/work/jarvis/jarvis/ddRobot/Build/Intermediates.noindex/ExplicitPrecompiledModules
+
+CreateBuildDirectory /Users/runner/work/jarvis/jarvis/ddRobot/Build/Intermediates.noindex/EagerLinkingTBDs/Debug-iphonesimulator
+    cd /Users/runner/work/jarvis/jarvis/robot/Dito.xcodeproj
+    builtin-create-build-directory /Users/runner/work/jarvis/jarvis/ddRobot/Build/Intermediates.noindex/EagerLinkingTBDs/Debug-iphonesimulator
+
+WriteAuxiliaryFile /Users/runner/work/jarvis/jarvis/ddRobot/Build/Intermediates.noindex/Dito.build/Debug-iphonesimulator/Dito.build/empty-Dito.plist (in target 'Dito' from project 'Dito')
+    cd /Users/runner/work/jarvis/jarvis/robot
+    write-file /Users/runner/work/jarvis/jarvis/ddRobot/Build/Intermediates.noindex/Dito.build/Debug-iphonesimulator/Dito.build/empty-Dito.plist
+
+WriteAuxiliaryFile /Users/runner/work/jarvis/jarvis/ddRobot/Build/Intermediates.noindex/Dito.build/Debug-iphonesimulator/Dito.build/ProductTypeInfoPlistAdditions.plist (in target 'Dito' from project 'Dito')
+    cd /Users/runner/work/jarvis/jarvis/robot
+    write-file /Users/runner/work/jarvis/jarvis/ddRobot/Build/Intermediates.noindex/Dito.build/Debug-iphonesimulator/Dito.build/ProductTypeInfoPlistAdditions.plist
+
+WriteAuxiliaryFile /Users/runner/work/jarvis/jarvis/ddRobot/Build/Intermediates.noindex/Dito.build/Debug-iphonesimulator/Dito.build/Objects-normal/arm64/e6072d4f65d7061329687fe24e3d63a7-common-args.resp (in target 'Dito' from project 'Dito')
+    cd /Users/runner/work/jarvis/jarvis/robot
+    write-file /Users/runner/work/jarvis/jarvis/ddRobot/Build/Intermediates.noindex/Dito.build/Debug-iphonesimulator/Dito.build/Objects-normal/arm64/e6072d4f65d7061329687fe24e3d63a7-common-args.resp
+'-std=gnu11' -fobjc-arc -fmodules -gmodules '-fmodules-cache-path=/Users/runner/work/jarvis/jarvis/ddRobot/ModuleCache.noindex' -fpascal-strings -O0 -fno-common '-DDEBUG=1' '-DOBJC_OLD_DISPATCH_PROTOTYPES=0' -g '-fobjc-abi-version=2' -fobjc-legacy-dispatch -iquote /Users/runner/work/jarvis/jarvis/ddRobot/Build/Intermediates.noindex/Dito.build/Debug-iphonesimulator/Dito.build/Dito-generated-files.hmap -I/Users/runner/work/jarvis/jarvis/ddRobot/Build/Intermediates.noindex/Dito.build/Debug-iphonesimulator/Dito.build/Dito-own-target-headers.hmap -I/Users/runner/work/jarvis/jarvis/ddRobot/Build/Intermediates.noindex/Dito.build/Debug-iphonesimulator/Dito.build/Dito-all-target-headers.hmap -iquote /Users/runner/work/jarvis/jarvis/ddRobot/Build/Intermediates.noindex/Dito.build/Debug-iphonesimulator/Dito.build/Dito-project-headers.hmap -I/Users/runner/work/jarvis/jarvis/ddRobot/Build/Products/Debug-iphonesimulator/include -I/Users/runner/work/jarvis/jarvis/ddRobot/Build/Intermediates.noindex/Dito.build/Debug-iphonesimulator/Dito.build/DerivedSources-normal/arm64 -I/Users/runner/work/jarvis/jarvis/ddRobot/Build/Intermediates.noindex/Dito.build/Debug-iphonesimulator/Dito.build/DerivedSources/arm64 -I/Users/runner/work/jarvis/jarvis/ddRobot/Build/Intermediates.noindex/Dito.build/Debug-iphonesimulator/Dito.build/DerivedSources -F/Users/runner/work/jarvis/jarvis/ddRobot/Build/Products/Debug-iphonesimulator -iframework /Applications/Xcode_27.1.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks -iframework /Applications/Xcode_27.1.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.1.sdk/Developer/Library/Frameworks
+
+WriteAuxiliaryFile /Users/runner/work/jarvis/jarvis/ddRobot/Build/Intermediates.noindex/Dito.build/Debug-iphonesimulator/Dito.build/Objects-normal/arm64/Dito.LinkFileList (in target 'Dito' from project 'Dito')
+    cd /Users/runner/work/jarvis/jarvis/robot
+    write-file /Users/runner/work/jarvis/jarvis/ddRobot/Build/Intermediates.noindex/Dito.build/Debug-iphonesimulator/Dito.build/Objects-normal/arm64/Dito.LinkFileList
+
+WriteAuxiliaryFile /Users/runner/work/jarvis/jarvis/ddRobot/Build/Intermediates.noindex/Dito.build/Debug-iphonesimulator/Dito.build/Dito.hmap (in target 'Dito' from project 'Dito')
+    cd /Users/runner/work/jarvis/jarvis/robot
+    write-file /Users/runner/work/jarvis/jarvis/ddRobot/Build/Intermediates.noindex/Dito.build/Debug-iphonesimulator/Dito.build/Dito.hmap
+
+WriteAuxiliaryFile /Users/runner/work/jarvis/jarvis/ddRobot/Build/Intermediates.noindex/Dito.build/Debug-iphonesimulator/Dito.build/Dito.DependencyStaticMetadataFileList (in target 'Dito' from project 'Dito')
+    cd /Users/runner/work/jarvis/jarvis/robot
+    write-file /Users/runner/work/jarvis/jarvis/ddRobot/Build/Intermediates.noindex/Dito.build/Debug-iphonesimulator/Dito.build/Dito.DependencyStaticMetadataFileList
+
+WriteAuxiliaryFile /Users/runner/work/jarvis/jarvis/ddRobot/Build/Intermediates.noindex/Dito.build/Debug-iphonesimulator/Dito.build/Dito.DependencyMetadataFileList (in target 'Dito' from project 'Dito')
+    cd /Users/runner/work/jarvis/jarvis/robot
+    write-file /Users/runner/work/jarvis/jarvis/ddRobot/Build/Intermediates.noindex/Dito.build/Debug-iphonesimulator/Dito.build/Dito.DependencyMetadataFileList
+
+WriteAuxiliaryFile /Users/runner/work/jarvis/jarvis/ddRobot/Build/Intermediates.noindex/Dito.build/Debug-iphonesimulator/Dito.build/Dito-project-headers.hmap (in target 'Dito' from project 'Dito')
+    cd /Users/runner/work/jarvis/jarvis/robot
+    write-file /Users/runner/work/jarvis/jarvis/ddRobot/Build/Intermediates.noindex/Dito.build/Debug-iphonesimulator/Dito.build/Dito-project-headers.hmap
+
+WriteAuxiliaryFile /Users/runner/work/jarvis/jarvis/ddRobot/Build/Intermediates.noindex/Dito.build/Debug-iphonesimulator/Dito.build/Dito-own-target-headers.hmap (in target 'Dito' from project 'Dito')
+    cd /Users/runner/work/jarvis/jarvis/robot
+    write-file /Users/runner/work/jarvis/jarvis/ddRobot/Build/Intermediates.noindex/Dito.build/Debug-iphonesimulator/Dito.build/Dito-own-target-headers.hmap
+
+WriteAuxiliaryFile /Users/runner/work/jarvis/jarvis/ddRobot/Build/Intermediates.noindex/Dito.build/Debug-iphonesimulator/Dito.build/Dito-generated-files.hmap (in target 'Dito' from project 'Dito')
+    cd /Users/runner/work/jarvis/jarvis/robot
+    write-file /Users/runner/work/jarvis/jarvis/ddRobot/Build/Intermediates.noindex/Dito.build/Debug-iphonesimulator/Dito.build/Dito-generated-files.hmap
+
+WriteAuxiliaryFile /Users/runner/work/jarvis/jarvis/ddRobot/Build/Intermediates.noindex/Dito.build/Debug-iphonesimulator/Dito.build/Dito-all-target-headers.hmap (in target 'Dito' from project 'Dito')
+    cd /Users/runner/work/jarvis/jarvis/robot
+    write-file /Users/runner/work/jarvis/jarvis/ddRobot/Build/Intermediates.noindex/Dito.build/Debug-iphonesimulator/Dito.build/Dito-all-target-headers.hmap
+
+WriteAuxiliaryFile /Users/runner/work/jarvis/jarvis/ddRobot/Build/Intermediates.noindex/Dito.build/Debug-iphonesimulator/Dito.build/Dito-all-non-framework-target-headers.hmap (in target 'Dito' from project 'Dito')
+    cd /Users/runner/work/jarvis/jarvis/robot
+    write-file /Users/runner/work/jarvis/jarvis/ddRobot/Build/Intermediates.noindex/Dito.build/Debug-iphonesimulator/Dito.build/Dito-all-non-framework-target-headers.hmap
+
+WriteAuxiliaryFile /Users/runner/work/jarvis/jarvis/ddRobot/Build/Intermediates.noindex/Dito.build/Debug-iphonesimulator/Dito.build/DerivedSources/Entitlements-Simulated.plist (in target 'Dito' from project 'Dito')
+    cd /Users/runner/work/jarvis/jarvis/robot
+    write-file /Users/runner/work/jarvis/jarvis/ddRobot/Build/Intermediates.noindex/Dito.build/Debug-iphonesimulator/Dito.build/DerivedSources/Entitlements-Simulated.plist
+
+MkDir /Users/runner/work/jarvis/jarvis/ddRobot/Build/Products/Debug-iphonesimulator/Dito-Runner.app/PlugIns/Dito.xctest (in target 'Dito' from project 'Dito')
+    cd /Users/runner/work/jarvis/jarvis/robot
+    /bin/mkdir -p /Users/runner/work/jarvis/jarvis/ddRobot/Build/Products/Debug-iphonesimulator/Dito-Runner.app/PlugIns/Dito.xctest
+
+ProcessProductPackaging "" /Users/runner/work/jarvis/jarvis/ddRobot/Build/Intermediates.noindex/Dito.build/Debug-iphonesimulator/Dito.build/Dito.xctest-Simulated.xcent (in target 'Dito' from project 'Dito')
+    cd /Users/runner/work/jarvis/jarvis/robot
+    
+    Entitlements:
+    
+    {
+    "application-identifier" = "FAKETEAMID.it.discosizer.dito.xctrunner";
+    "keychain-access-groups" =     (
+        "FAKETEAMID.it.discosizer.dito.xctrunner"
+    );
+}
+    
+    builtin-productPackagingUtility -entitlements -format xml -o /Users/runner/work/jarvis/jarvis/ddRobot/Build/Intermediates.noindex/Dito.build/Debug-iphonesimulator/Dito.build/Dito.xctest-Simulated.xcent
+
+ProcessProductPackagingDER /Users/runner/work/jarvis/jarvis/ddRobot/Build/Intermediates.noindex/Dito.build/Debug-iphonesimulator/Dito.build/Dito.xctest-Simulated.xcent /Users/runner/work/jarvis/jarvis/ddRobot/Build/Intermediates.noindex/Dito.build/Debug-iphonesimulator/Dito.build/Dito.xctest-Simulated.xcent.der (in target 'Dito' from project 'Dito')
+    cd /Users/runner/work/jarvis/jarvis/robot
+    /usr/bin/derq query -f xml -i /Users/runner/work/jarvis/jarvis/ddRobot/Build/Intermediates.noindex/Dito.build/Debug-iphonesimulator/Dito.build/Dito.xctest-Simulated.xcent -o /Users/runner/work/jarvis/jarvis/ddRobot/Build/Intermediates.noindex/Dito.build/Debug-iphonesimulator/Dito.build/Dito.xctest-Simulated.xcent.der --raw
+
+ProcessInfoPlistFile /Users/runner/work/jarvis/jarvis/ddRobot/Build/Products/Debug-iphonesimulator/Dito-Runner.app/PlugIns/Dito.xctest/Info.plist /Users/runner/work/jarvis/jarvis/ddRobot/Build/Intermediates.noindex/Dito.build/Debug-iphonesimulator/Dito.build/empty-Dito.plist (in target 'Dito' from project 'Dito')
+    cd /Users/runner/work/jarvis/jarvis/robot
+    builtin-infoPlistUtility /Users/runner/work/jarvis/jarvis/ddRobot/Build/Intermediates.noindex/Dito.build/Debug-iphonesimulator/Dito.build/empty-Dito.plist -producttype com.apple.product-type.bundle.ui-testing -expandbuildsettings -format binary -platform iphonesimulator -additionalcontentfile /Users/runner/work/jarvis/jarvis/ddRobot/Build/Intermediates.noindex/Dito.build/Debug-iphonesimulator/Dito.build/ProductTypeInfoPlistAdditions.plist -o /Users/runner/work/jarvis/jarvis/ddRobot/Build/Products/Debug-iphonesimulator/Dito-Runner.app/PlugIns/Dito.xctest/Info.plist
+
+ScanDependencies /Users/runner/work/jarvis/jarvis/ddRobot/Build/Intermediates.noindex/Dito.build/Debug-iphonesimulator/Dito.build/Objects-normal/arm64/DitoRobot.o /Users/runner/work/jarvis/jarvis/tools/tocco/DitoRobot.m normal arm64 objective-c com.apple.compilers.llvm.clang.1_0.compiler (in target 'Dito' from project 'Dito')
+    cd /Users/runner/work/jarvis/jarvis/robot
+    
+    Using response file: /Users/runner/work/jarvis/jarvis/ddRobot/Build/Intermediates.noindex/Dito.build/Debug-iphonesimulator/Dito.build/Objects-normal/arm64/e6072d4f65d7061329687fe24e3d63a7-common-args.resp
+    
+    builtin-ScanDependencies -o /Users/runner/work/jarvis/jarvis/ddRobot/Build/Intermediates.noindex/Dito.build/Debug-iphonesimulator/Dito.build/Objects-normal/arm64/DitoRobot.o.scan -- /Applications/Xcode_27.1.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -x objective-c -ivfsstatcache /Users/runner/work/jarvis/jarvis/ddRobot/SDKStatCaches.noindex/iphonesimulator27.1-24A94232-e829b21a6f8c9b70876ba0858053c0444d9d9db8bd6230e456490c80ea63f8ae.sdkstatcache -target arm64-apple-ios17.0-simulator -fmessage-length\=0 -fdiagnostics-show-note-include-stack -fmacro-backtrace-limit\=0 -fno-color-diagnostics -fmodules-prune-interval\=86400 -fmodules-prune-after\=345600 -fbuild-session-file\=/Users/runner/work/jarvis/jarvis/ddRobot/ModuleCache.noindex/Session.modulevalidation -fmodules-validate-once-per-build-session -Wnon-modular-include-in-framework-module -Werror\=non-modular-include-in-framework-module -Wno-trigraphs -Wno-missing-field-initializers -Wno-missing-prototypes -Werror\=return-type -Wdocumentation -Wunreachable-code -Wquoted-include-in-framework-header -Wno-implicit-atomic-properties -Werror\=deprecated-objc-isa-usage -Wno-objc-interface-ivars -Werror\=objc-root-class -Wno-arc-repeated-use-of-weak -Wimplicit-retain-self -Wduplicate-method-match -Wno-missing-braces -Wparentheses -Wswitch -Wunused-function -Wno-unused-label -Wno-unused-parameter -Wunused-variable -Wunused-value -Wempty-body -Wuninitialized -Wconditional-uninitialized -Wno-unknown-pragmas -Wno-shadow -Wno-four-char-constants -Wno-conversion -Wconstant-conversion -Wint-conversion -Wbool-conversion -Wenum-conversion -Wno-float-conversion -Wnon-literal-null-conversion -Wobjc-literal-conversion -Wshorten-64-to-32 -Wpointer-sign -Wno-newline-eof -Wno-selector -Wno-strict-selector-match -Wundeclared-selector -Wdeprecated-implementations -Wno-implicit-fallthrough -isysroot /Applications/Xcode_27.1.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.1.sdk -fstrict-aliasing -Wprotocol -Wdeprecated-declarations -Wno-sign-conversion -Winfinite-recursion -Wcomma -Wblock-capture-autoreleasing -Wstrict-prototypes -Wno-semicolon-before-method-body -Wunguarded-availability -index-store-path /Users/runner/work/jarvis/jarvis/ddRobot/Index.noindex/DataStore @/Users/runner/work/jarvis/jarvis/ddRobot/Build/Intermediates.noindex/Dito.build/Debug-iphonesimulator/Dito.build/Objects-normal/arm64/e6072d4f65d7061329687fe24e3d63a7-common-args.resp -MMD -MT dependencies -MF /Users/runner/work/jarvis/jarvis/ddRobot/Build/Intermediates.noindex/Dito.build/Debug-iphonesimulator/Dito.build/Objects-normal/arm64/DitoRobot.d --serialize-diagnostics /Users/runner/work/jarvis/jarvis/ddRobot/Build/Intermediates.noindex/Dito.build/Debug-iphonesimulator/Dito.build/Objects-normal/arm64/DitoRobot.dia -c /Users/runner/work/jarvis/jarvis/tools/tocco/DitoRobot.m -o /Users/runner/work/jarvis/jarvis/ddRobot/Build/Intermediates.noindex/Dito.build/Debug-iphonesimulator/Dito.build/Objects-normal/arm64/DitoRobot.o -index-unit-output-path /Dito.build/Debug-iphonesimulator/Dito.build/Objects-normal/arm64/DitoRobot.o
+
+PrecompileModule /Users/runner/work/jarvis/jarvis/ddRobot/Build/Intermediates.noindex/ExplicitPrecompiledModules/ptrauth-4LXWVPB6F0KYK71Q667DBNJSB.scan
+    cd /
+    builtin-precompileModule /Users/runner/work/jarvis/jarvis/ddRobot/Build/Intermediates.noindex/ExplicitPrecompiledModules/ptrauth-4LXWVPB6F0KYK71Q667DBNJSB.scan
+
+PrecompileModule /Users/runner/work/jarvis/jarvis/ddRobot/Build/Intermediates.noindex/ExplicitPrecompiledModules/_AvailabilityInternal-73KEC23QKLMX9MA9WIZJLJ4IK.scan
+    cd /
+    builtin-precompileModule /Users/runner/work/jarvis/jarvis/ddRobot/Build/Intermediates.noindex/ExplicitPrecompiledModules/_AvailabilityInternal-73KEC23QKLMX9MA9WIZJLJ4IK.scan
+
+PrecompileModule /Users/runner/work/jarvis/jarvis/ddRobot/Build/Intermediates.noindex/ExplicitPrecompiledModules/_Builtin_stdbool-AON5NCOZTCC91BXSIL1WJZFGY.scan
+    cd /
+    builtin-precompileModule /Users/runner/work/jarvis/jarvis/ddRobot/Build/Intermediates.noindex/ExplicitPrecompiledModules/_Builtin_stdbool-AON5NCOZTCC91BXSIL1WJZFGY.scan
+
+PrecompileModule /Users/runner/work/jarvis/jarvis/ddRobot/Build/Intermediates.noindex/ExplicitPrecompiledModules/ptrcheck-8LITA18IC6WV4NFY18J3VIBBG.scan
+    cd /
+    builtin-precompileModule /Users/runner/work/jarvis/jarvis/ddRobot/Build/Intermediates.noindex/ExplicitPrecompiledModules/ptrcheck-8LITA18IC6WV4NFY18J3VIBBG.scan
+
+PrecompileModule /Users/runner/work/jarvis/jarvis/ddRobot/Build/Intermediates.noindex/ExplicitPrecompiledModules/_Builtin_stdarg-CCAASF6K3Q0M96C1W69MND3K7.scan
+    cd /
+    builtin-precompileModule /Users/runner/work/jarvis/jarvis/ddRobot/Build/Intermediates.noindex/ExplicitPrecompiledModules/_Builtin_stdarg-CCAASF6K3Q0M96C1W69MND3K7.scan
+
+PrecompileModule /Users/runner/work/jarvis/jarvis/ddRobot/Build/Intermediates.noindex/ExplicitPrecompiledModules/_Builtin_float-5WF1AWZM84LL9QEJSFQHC629O.scan
+    cd /
+    builtin-precompileModule /Users/runner/work/jarvis/jarvis/ddRobot/Build/Intermediates.noindex/ExplicitPrecompiledModules/_Builtin_float-5WF1AWZM84LL9QEJSFQHC629O.scan
+
+PrecompileModule /Users/runner/work/jarvis/jarvis/ddRobot/Build/Intermediates.noindex/ExplicitPrecompiledModules/_Builtin_stddef-4UMJ9W5BHVJRT42VCL433PCN2.scan
+    cd /
+    builtin-precompileModule /Users/runner/work/jarvis/jarvis/ddRobot/Build/Intermediates.noindex/ExplicitPrecompiledModules/_Builtin_stddef-4UMJ9W5BHVJRT42VCL433PCN2.scan
+
+PrecompileModule /Users/runner/work/jarvis/jarvis/ddRobot/Build/Intermediates.noindex/ExplicitPrecompiledModules/_DarwinFoundation1-NBAP7TITBJJ8NW29GXGKLOO6.scan
+    cd /
+    builtin-precompileModule /Users/runner/work/jarvis/jarvis/ddRobot/Build/Intermediates.noindex/ExplicitPrecompiledModules/_DarwinFoundation1-NBAP7TITBJJ8NW29GXGKLOO6.scan
+
+PrecompileModule /Users/runner/work/jarvis/jarvis/ddRobot/Build/Intermediates.noindex/ExplicitPrecompiledModules/_Builtin_limits-AESWGL3H1AGQC6GO79NT558KS.scan
+    cd /
+    builtin-precompileModule /Users/runner/work/jarvis/jarvis/ddRobot/Build/Intermediates.noindex/ExplicitPrecompiledModules/_Builtin_limits-AESWGL3H1AGQC6GO79NT558KS.scan
+
+PrecompileModule /Users/runner/work/jarvis/jarvis/ddRobot/Build/Intermediates.noindex/ExplicitPrecompiledModules/_DarwinFoundation2-3C9P3HUFITXP60Y0JJMK025SL.scan
+    cd /
+    builtin-precompileModule /Users/runner/work/jarvis/jarvis/ddRobot/Build/Intermediates.noindex/ExplicitPrecompiledModules/_DarwinFoundation2-3C9P3HUFITXP60Y0JJMK025SL.scan
+
+PrecompileModule /Users/runner/work/jarvis/jarvis/ddRobot/Build/Intermediates.noindex/ExplicitPrecompiledModules/_Builtin_stdint-EB1IP39962DGG5BZ0C1JL6ROC.scan
+    cd /
+    builtin-precompileModule /Users/runner/work/jarvis/jarvis/ddRobot/Build/Intermediates.noindex/ExplicitPrecompiledModules/_Builtin_stdint-EB1IP39962DGG5BZ0C1JL6ROC.scan
+
+PrecompileModule /Users/runner/work/jarvis/jarvis/ddRobot/Build/Intermediates.noindex/ExplicitPrecompiledModules/_DarwinFoundation3-9B0S1FZ0ESBTKNNDLQAKEL67N.scan
+    cd /
+    builtin-precompileModule /Users/runner/work/jarvis/jarvis/ddRobot/Build/Intermediates.noindex/ExplicitPrecompiledModules/_DarwinFoundation3-9B0S1FZ0ESBTKNNDLQAKEL67N.scan
+
+PrecompileModule /Users/runner/work/jarvis/jarvis/ddRobot/Build/Intermediates.noindex/ExplicitPrecompiledModules/_Builtin_inttypes-DJ69QQBUOR2FE0UE0LN5PI702.scan
+    cd /
+    builtin-precompileModule /Users/runner/work/jarvis/jarvis/ddRobot/Build/Intermediates.noindex/ExplicitPrecompiledModules/_Builtin_inttypes-DJ69QQBUOR2FE0UE0LN5PI702.scan
+
+PrecompileModule /Users/runner/work/jarvis/jarvis/ddRobot/Build/Intermediates.noindex/ExplicitPrecompiledModules/Darwin-C6MJWSB0FMGEDQRAMVBF4N4PJ.scan
+    cd /
+    builtin-precompileModule /Users/runner/work/jarvis/jarvis/ddRobot/Build/Intermediates.noindex/ExplicitPrecompiledModules/Darwin-C6MJWSB0FMGEDQRAMVBF4N4PJ.scan
+
+PrecompileModule /Users/runner/work/jarvis/jarvis/ddRobot/Build/Intermediates.noindex/ExplicitPrecompiledModules/ObjectiveC-B81JM8FIILLO071KPJUJRHIWP.scan
+    cd /
+    builtin-precompileModule /Users/runner/work/jarvis/jarvis/ddRobot/Build/Intermediates.noindex/ExplicitPrecompiledModules/ObjectiveC-B81JM8FIILLO071KPJUJRHIWP.scan
+
+PrecompileModule /Users/runner/work/jarvis/jarvis/ddRobot/Build/Intermediates.noindex/ExplicitPrecompiledModules/os_object-13L2IPAXCQESSP3DJZHOXFT2X.scan
+    cd /
+    builtin-precompileModule /Users/runner/work/jarvis/jarvis/ddRobot/Build/Intermediates.noindex/ExplicitPrecompiledModules/os_object-13L2IPAXCQESSP3DJZHOXFT2X.scan
+
+PrecompileModule /Users/runner/work/jarvis/jarvis/ddRobot/Build/Intermediates.noindex/ExplicitPrecompiledModules/os_workgroup-C9VLK76KX1LTWV257JRJNU1DL.scan
+    cd /
+    builtin-precompileModule /Users/runner/work/jarvis/jarvis/ddRobot/Build/Intermediates.noindex/ExplicitPrecompiledModules/os_workgroup-C9VLK76KX1LTWV257JRJNU1DL.scan
+
+PrecompileModule /Users/runner/work/jarvis/jarvis/ddRobot/Build/Intermediates.noindex/ExplicitPrecompiledModules/Dispatch-4EPBYGE2IE6STQYQB8CAYYYJW.scan
+    cd /
+    builtin-precompileModule /Users/runner/work/jarvis/jarvis/ddRobot/Build/Intermediates.noindex/ExplicitPrecompiledModules/Dispatch-4EPBYGE2IE6STQYQB8CAYYYJW.scan
+
+PrecompileModule /Users/runner/work/jarvis/jarvis/ddRobot/Build/Intermediates.noindex/ExplicitPrecompiledModules/CoreFoundation-7HTYCZR8OZ3I7MIEHKDK3HUBQ.scan
+    cd /
+    builtin-precompileModule /Users/runner/work/jarvis/jarvis/ddRobot/Build/Intermediates.noindex/ExplicitPrecompiledModules/CoreFoundation-7HTYCZR8OZ3I7MIEHKDK3HUBQ.scan
+
+PrecompileModule /Users/runner/work/jarvis/jarvis/ddRobot/Build/Intermediates.noindex/ExplicitPrecompiledModules/XPC-6TLSF70A07O19SAFE47Z2XGWR.scan
+    cd /
+    builtin-precompileModule /Users/runner/work/jarvis/jarvis/ddRobot/Build/Intermediates.noindex/ExplicitPrecompiledModules/XPC-6TLSF70A07O19SAFE47Z2XGWR.scan
+
+PrecompileModule /Users/runner/work/jarvis/jarvis/ddRobot/Build/Intermediates.noindex/ExplicitPrecompiledModules/CFNetwork-9FRSUGHILHNXTC7PKHRB3D96C.scan
+    cd /
+    builtin-precompileModule /Users/runner/work/jarvis/jarvis/ddRobot/Build/Intermediates.noindex/ExplicitPrecompiledModules/CFNetwork-9FRSUGHILHNXTC7PKHRB3D96C.scan
+
+PrecompileModule /Users/runner/work/jarvis/jarvis/ddRobot/Build/Intermediates.noindex/ExplicitPrecompiledModules/Security-55261SLN72X0TT4J6YM412O2E.scan
+    cd /
+    builtin-precompileModule /Users/runner/work/jarvis/jarvis/ddRobot/Build/Intermediates.noindex/ExplicitPrecompiledModules/Security-55261SLN72X0TT4J6YM412O2E.scan
+
+PrecompileModule /Users/runner/work/jarvis/jarvis/ddRobot/Build/Intermediates.noindex/ExplicitPrecompiledModules/CoreGraphics-76WT2XC1TGVE82K031248BUJX.scan
+    cd /
+    builtin-precompileModule /Users/runner/work/jarvis/jarvis/ddRobot/Build/Intermediates.noindex/ExplicitPrecompiledModules/CoreGraphics-76WT2XC1TGVE82K031248BUJX.scan
+
+PrecompileModule /Users/runner/work/jarvis/jarvis/ddRobot/Build/Intermediates.noindex/ExplicitPrecompiledModules/Foundation-B4TS1TVXC7SCUQ6P7Q63R3MQQ.scan
+    cd /
+    builtin-precompileModule /Users/runner/work/jarvis/jarvis/ddRobot/Build/Intermediates.noindex/ExplicitPrecompiledModules/Foundation-B4TS1TVXC7SCUQ6P7Q63R3MQQ.scan
+
+PrecompileModule /Users/runner/work/jarvis/jarvis/ddRobot/Build/Intermediates.noindex/ExplicitPrecompiledModules/ImageIO-4MJEQUCTZ1GCEEZ0DHNDB3489.scan
+    cd /
+    builtin-precompileModule /Users/runner/work/jarvis/jarvis/ddRobot/Build/Intermediates.noindex/ExplicitPrecompiledModules/ImageIO-4MJEQUCTZ1GCEEZ0DHNDB3489.scan
+
+PrecompileModule /Users/runner/work/jarvis/jarvis/ddRobot/Build/Intermediates.noindex/ExplicitPrecompiledModules/CoreText-7IMCSFGNAZYJRWZA35YYGPVS7.scan
+    cd /
+    builtin-precompileModule /Users/runner/work/jarvis/jarvis/ddRobot/Build/Intermediates.noindex/ExplicitPrecompiledModules/CoreText-7IMCSFGNAZYJRWZA35YYGPVS7.scan
+
+PrecompileModule /Users/runner/work/jarvis/jarvis/ddRobot/Build/Intermediates.noindex/ExplicitPrecompiledModules/UserNotifications-ZO1YX3QYCWW82R9TZKVW5NJP.scan
+    cd /
+    builtin-precompileModule /Users/runner/work/jarvis/jarvis/ddRobot/Build/Intermediates.noindex/ExplicitPrecompiledModules/UserNotifications-ZO1YX3QYCWW82R9TZKVW5NJP.scan
+
+PrecompileModule /Users/runner/work/jarvis/jarvis/ddRobot/Build/Intermediates.noindex/ExplicitPrecompiledModules/FileProvider-B17SFGQ5AIGXA07HHC506K4FK.scan
+    cd /
+    builtin-precompileModule /Users/runner/work/jarvis/jarvis/ddRobot/Build/Intermediates.noindex/ExplicitPrecompiledModules/FileProvider-B17SFGQ5AIGXA07HHC506K4FK.scan
+
+PrecompileModule /Users/runner/work/jarvis/jarvis/ddRobot/Build/Intermediates.noindex/ExplicitPrecompiledModules/UIUtilities-DYUFZZGP9ZDC63APIMHNSMRJL.scan
+    cd /
+    builtin-precompileModule /Users/runner/work/jarvis/jarvis/ddRobot/Build/Intermediates.noindex/ExplicitPrecompiledModules/UIUtilities-DYUFZZGP9ZDC63APIMHNSMRJL.scan
+
+PrecompileModule /Users/runner/work/jarvis/jarvis/ddRobot/Build/Intermediates.noindex/ExplicitPrecompiledModules/OpenGLES-CKDJSA7L9OQWMS5PZ9583440D.scan
+    cd /
+    builtin-precompileModule /Users/runner/work/jarvis/jarvis/ddRobot/Build/Intermediates.noindex/ExplicitPrecompiledModules/OpenGLES-CKDJSA7L9OQWMS5PZ9583440D.scan
+
+PrecompileModule /Users/runner/work/jarvis/jarvis/ddRobot/Build/Intermediates.noindex/ExplicitPrecompiledModules/IOSurface-41N1BXDFVTMQBFYB98FA0N49Z.scan
+    cd /
+    builtin-precompileModule /Users/runner/work/jarvis/jarvis/ddRobot/Build/Intermediates.noindex/ExplicitPrecompiledModules/IOSurface-41N1BXDFVTMQBFYB98FA0N49Z.scan
+
+PrecompileModule /Users/runner/work/jarvis/jarvis/ddRobot/Build/Intermediates.noindex/ExplicitPrecompiledModules/_LocationEssentials-BQRFVPD71061WB31PLO4LO2SD.scan
+    cd /
+    builtin-precompileModule /Users/runner/work/jarvis/jarvis/ddRobot/Build/Intermediates.noindex/ExplicitPrecompiledModules/_LocationEssentials-BQRFVPD71061WB31PLO4LO2SD.scan
+
+PrecompileModule /Users/runner/work/jarvis/jarvis/ddRobot/Build/Intermediates.noindex/ExplicitPrecompiledModules/Symbols-2XB9E19A0ZIS5PFG9BPELM337.scan
+    cd /
+    builtin-precompileModule /Users/runner/work/jarvis/jarvis/ddRobot/Build/Intermediates.noindex/ExplicitPrecompiledModules/Symbols-2XB9E19A0ZIS5PFG9BPELM337.scan
+
+PrecompileModule /Users/runner/work/jarvis/jarvis/ddRobot/Build/Intermediates.noindex/ExplicitPrecompiledModules/Metal-CO3U4B9ZYPOHG7B7B2R8TBOE8.scan
+    cd /
+    builtin-precompileModule /Users/runner/work/jarvis/jarvis/ddRobot/Build/Intermediates.noindex/ExplicitPrecompiledModules/Metal-CO3U4B9ZYPOHG7B7B2R8TBOE8.scan
+
+PrecompileModule /Users/runner/work/jarvis/jarvis/ddRobot/Build/Intermediates.noindex/ExplicitPrecompiledModules/CoreLocation-7KUA43QVZRGICIA3KVAEZLDK.scan
+    cd /
+    builtin-precompileModule /Users/runner/work/jarvis/jarvis/ddRobot/Build/Intermediates.noindex/ExplicitPrecompiledModules/CoreLocation-7KUA43QVZRGICIA3KVAEZLDK.scan
+
+PrecompileModule /Users/runner/work/jarvis/jarvis/ddRobot/Build/Intermediates.noindex/ExplicitPrecompiledModules/CoreMotion-9P11D8SE790TPSQ7JRR3ODOUU.scan
+    cd /
+    builtin-precompileModule /Users/runner/work/jarvis/jarvis/ddRobot/Build/Intermediates.noindex/ExplicitPrecompiledModules/CoreMotion-9P11D8SE790TPSQ7JRR3ODOUU.scan
+
+PrecompileModule /Users/runner/work/jarvis/jarvis/ddRobot/Build/Intermediates.noindex/ExplicitPrecompiledModules/CoreVideo-7LJ1HRW0TB5T5W2QQQBX5BDS4.scan
+    cd /
+    builtin-precompileModule /Users/runner/work/jarvis/jarvis/ddRobot/Build/Intermediates.noindex/ExplicitPrecompiledModules/CoreVideo-7LJ1HRW0TB5T5W2QQQBX5BDS4.scan
+
+PrecompileModule /Users/runner/work/jarvis/jarvis/ddRobot/Build/Intermediates.noindex/ExplicitPrecompiledModules/QuartzCore-9W0Z9W392OVLSTMYPYBCJ5JMS.scan
+    cd /
+    builtin-precompileModule /Users/runner/work/jarvis/jarvis/ddRobot/Build/Intermediates.noindex/ExplicitPrecompiledModules/QuartzCore-9W0Z9W392OVLSTMYPYBCJ5JMS.scan
+
+PrecompileModule /Users/runner/work/jarvis/jarvis/ddRobot/Build/Intermediates.noindex/ExplicitPrecompiledModules/CoreImage-6OEE6DTBPCC2N7XM5LZSN219A.scan
+    cd /
+    builtin-precompileModule /Users/runner/work/jarvis/jarvis/ddRobot/Build/Intermediates.noindex/ExplicitPrecompiledModules/CoreImage-6OEE6DTBPCC2N7XM5LZSN219A.scan
+
+PrecompileModule /Users/runner/work/jarvis/jarvis/ddRobot/Build/Intermediates.noindex/ExplicitPrecompiledModules/UIKit-7RLIBCH55OPUJOFTNEXR85ZLZ.scan
+    cd /
+    builtin-precompileModule /Users/runner/work/jarvis/jarvis/ddRobot/Build/Intermediates.noindex/ExplicitPrecompiledModules/UIKit-7RLIBCH55OPUJOFTNEXR85ZLZ.scan
+
+PrecompileModule /Users/runner/work/jarvis/jarvis/ddRobot/Build/Intermediates.noindex/ExplicitPrecompiledModules/XCUIAutomation-CQUJHVJMQP9TPXIO3OHEIVVQU.scan
+    cd /
+    builtin-precompileModule /Users/runner/work/jarvis/jarvis/ddRobot/Build/Intermediates.noindex/ExplicitPrecompiledModules/XCUIAutomation-CQUJHVJMQP9TPXIO3OHEIVVQU.scan
+
+PrecompileModule /Users/runner/work/jarvis/jarvis/ddRobot/Build/Intermediates.noindex/ExplicitPrecompiledModules/XCTest-55A80G0J9I3F27OPSL2620S8X.scan
+    cd /
+    builtin-precompileModule /Users/runner/work/jarvis/jarvis/ddRobot/Build/Intermediates.noindex/ExplicitPrecompiledModules/XCTest-55A80G0J9I3F27OPSL2620S8X.scan
+
+CompileC /Users/runner/work/jarvis/jarvis/ddRobot/Build/Intermediates.noindex/Dito.build/Debug-iphonesimulator/Dito.build/Objects-normal/arm64/DitoRobot.o /Users/runner/work/jarvis/jarvis/tools/tocco/DitoRobot.m normal arm64 objective-c com.apple.compilers.llvm.clang.1_0.compiler (in target 'Dito' from project 'Dito')
+    cd /Users/runner/work/jarvis/jarvis/robot
+    
+    Using response file: /Users/runner/work/jarvis/jarvis/ddRobot/Build/Intermediates.noindex/Dito.build/Debug-iphonesimulator/Dito.build/Objects-normal/arm64/e6072d4f65d7061329687fe24e3d63a7-common-args.resp
+    
+    /Applications/Xcode_27.1.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -x objective-c -ivfsstatcache /Users/runner/work/jarvis/jarvis/ddRobot/SDKStatCaches.noindex/iphonesimulator27.1-24A94232-e829b21a6f8c9b70876ba0858053c0444d9d9db8bd6230e456490c80ea63f8ae.sdkstatcache -target arm64-apple-ios17.0-simulator -fmessage-length\=0 -fdiagnostics-show-note-include-stack -fmacro-backtrace-limit\=0 -fno-color-diagnostics -fmodules-prune-interval\=86400 -fmodules-prune-after\=345600 -fbuild-session-file\=/Users/runner/work/jarvis/jarvis/ddRobot/ModuleCache.noindex/Session.modulevalidation -fmodules-validate-once-per-build-session -Wnon-modular-include-in-framework-module -Werror\=non-modular-include-in-framework-module -Wno-trigraphs -Wno-missing-field-initializers -Wno-missing-prototypes -Werror\=return-type -Wdocumentation -Wunreachable-code -Wquoted-include-in-framework-header -Wno-implicit-atomic-properties -Werror\=deprecated-objc-isa-usage -Wno-objc-interface-ivars -Werror\=objc-root-class -Wno-arc-repeated-use-of-weak -Wimplicit-retain-self -Wduplicate-method-match -Wno-missing-braces -Wparentheses -Wswitch -Wunused-function -Wno-unused-label -Wno-unused-parameter -Wunused-variable -Wunused-value -Wempty-body -Wuninitialized -Wconditional-uninitialized -Wno-unknown-pragmas -Wno-shadow -Wno-four-char-constants -Wno-conversion -Wconstant-conversion -Wint-conversion -Wbool-conversion -Wenum-conversion -Wno-float-conversion -Wnon-literal-null-conversion -Wobjc-literal-conversion -Wshorten-64-to-32 -Wpointer-sign -Wno-newline-eof -Wno-selector -Wno-strict-selector-match -Wundeclared-selector -Wdeprecated-implementations -Wno-implicit-fallthrough -isysroot /Applications/Xcode_27.1.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.1.sdk -fstrict-aliasing -Wprotocol -Wdeprecated-declarations -Wno-sign-conversion -Winfinite-recursion -Wcomma -Wblock-capture-autoreleasing -Wstrict-prototypes -Wno-semicolon-before-method-body -Wunguarded-availability -index-store-path /Users/runner/work/jarvis/jarvis/ddRobot/Index.noindex/DataStore @/Users/runner/work/jarvis/jarvis/ddRobot/Build/Intermediates.noindex/Dito.build/Debug-iphonesimulator/Dito.build/Objects-normal/arm64/e6072d4f65d7061329687fe24e3d63a7-common-args.resp -MMD -MT dependencies -MF /Users/runner/work/jarvis/jarvis/ddRobot/Build/Intermediates.noindex/Dito.build/Debug-iphonesimulator/Dito.build/Objects-normal/arm64/DitoRobot.d --serialize-diagnostics /Users/runner/work/jarvis/jarvis/ddRobot/Build/Intermediates.noindex/Dito.build/Debug-iphonesimulator/Dito.build/Objects-normal/arm64/DitoRobot.dia -c /Users/runner/work/jarvis/jarvis/tools/tocco/DitoRobot.m -o /Users/runner/work/jarvis/jarvis/ddRobot/Build/Intermediates.noindex/Dito.build/Debug-iphonesimulator/Dito.build/Objects-normal/arm64/DitoRobot.o -index-unit-output-path /Dito.build/Debug-iphonesimulator/Dito.build/Objects-normal/arm64/DitoRobot.o
+
+Ld /Users/runner/work/jarvis/jarvis/ddRobot/Build/Products/Debug-iphonesimulator/Dito-Runner.app/PlugIns/Dito.xctest/Dito normal (in target 'Dito' from project 'Dito')
+    cd /Users/runner/work/jarvis/jarvis/robot
+    /Applications/Xcode_27.1.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -Xlinker -reproducible -target arm64-apple-ios17.0-simulator -bundle -isysroot /Applications/Xcode_27.1.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.1.sdk -O0 -Xlinker -no_warn_duplicate_libraries -L/Users/runner/work/jarvis/jarvis/ddRobot/Build/Intermediates.noindex/EagerLinkingTBDs/Debug-iphonesimulator -L/Users/runner/work/jarvis/jarvis/ddRobot/Build/Products/Debug-iphonesimulator -L/Applications/Xcode_27.1.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/usr/lib -F/Users/runner/work/jarvis/jarvis/ddRobot/Build/Intermediates.noindex/EagerLinkingTBDs/Debug-iphonesimulator -F/Users/runner/work/jarvis/jarvis/ddRobot/Build/Products/Debug-iphonesimulator -iframework /Applications/Xcode_27.1.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks -iframework /Applications/Xcode_27.1.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.1.sdk/Developer/Library/Frameworks -filelist /Users/runner/work/jarvis/jarvis/ddRobot/Build/Intermediates.noindex/Dito.build/Debug-iphonesimulator/Dito.build/Objects-normal/arm64/Dito.LinkFileList -Xlinker -rpath -Xlinker @loader_path/Frameworks -Xlinker -rpath -Xlinker @executable_path/Frameworks -Xlinker -dead_strip -Xlinker -object_path_lto -Xlinker /Users/runner/work/jarvis/jarvis/ddRobot/Build/Intermediates.noindex/Dito.build/Debug-iphonesimulator/Dito.build/Objects-normal/arm64/Dito_lto.o -rdynamic -Xlinker -no_deduplicate -Xlinker -objc_abi_version -Xlinker 2 -Xlinker -dependency_info -Xlinker /Users/runner/work/jarvis/jarvis/ddRobot/Build/Intermediates.noindex/Dito.build/Debug-iphonesimulator/Dito.build/Objects-normal/arm64/Dito_dependency_info.dat -fobjc-arc -fobjc-link-runtime -Xlinker -needed_framework -Xlinker XCTest -framework XCTest -Xlinker -needed-lXCTestSwiftSupport -lXCTestSwiftSupport -Xlinker -sectcreate -Xlinker __TEXT -Xlinker __entitlements -Xlinker /Users/runner/work/jarvis/jarvis/ddRobot/Build/Intermediates.noindex/Dito.build/Debug-iphonesimulator/Dito.build/Dito.xctest-Simulated.xcent -Xlinker -sectcreate -Xlinker __TEXT -Xlinker __ents_der -Xlinker /Users/runner/work/jarvis/jarvis/ddRobot/Build/Intermediates.noindex/Dito.build/Debug-iphonesimulator/Dito.build/Dito.xctest-Simulated.xcent.der -framework Foundation -Xlinker -no_adhoc_codesign -o /Users/runner/work/jarvis/jarvis/ddRobot/Build/Products/Debug-iphonesimulator/Dito-Runner.app/PlugIns/Dito.xctest/Dito
+
+MkDir /Users/runner/work/jarvis/jarvis/ddRobot/Build/Products/Debug-iphonesimulator/Dito-Runner.app (in target 'Dito' from project 'Dito')
+    cd /Users/runner/work/jarvis/jarvis/robot
+    /bin/mkdir -p /Users/runner/work/jarvis/jarvis/ddRobot/Build/Products/Debug-iphonesimulator/Dito-Runner.app
+
+CopyPlistFile /Users/runner/work/jarvis/jarvis/ddRobot/Build/Products/Debug-iphonesimulator/Dito-Runner.app/Info.plist /Applications/Xcode_27.1.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Xcode/Agents/XCTRunner.app/Info.plist (in target 'Dito' from project 'Dito')
+    cd /Users/runner/work/jarvis/jarvis/robot
+    builtin-copyPlist --validate --convert xml1 --macro-expansion WRAPPEDPRODUCTNAME Dito-Runner --macro-expansion WRAPPEDPRODUCTBUNDLEIDENTIFIER it.discosizer.dito.xctrunner --macro-expansion TESTPRODUCTNAME Dito --macro-expansion TESTPRODUCTBUNDLEIDENTIFIER it.discosizer.dito --copy-value UIDeviceFamily /Users/runner/work/jarvis/jarvis/ddRobot/Build/Products/Debug-iphonesimulator/Dito-Runner.app/PlugIns/Dito.xctest/Info.plist --outdir /Users/runner/work/jarvis/jarvis/ddRobot/Build/Products/Debug-iphonesimulator/Dito-Runner.app -- /Applications/Xcode_27.1.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Xcode/Agents/XCTRunner.app/Info.plist
+
+CopyAndPreserveArchs /Users/runner/work/jarvis/jarvis/ddRobot/Build/Products/Debug-iphonesimulator/Dito-Runner.app/Dito-Runner (in target 'Dito' from project 'Dito')
+    cd /Users/runner/work/jarvis/jarvis/robot
+    /Applications/Xcode_27.1.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/lipo /Applications/Xcode_27.1.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Xcode/Agents/XCTRunner.app/XCTRunner -output /Users/runner/work/jarvis/jarvis/ddRobot/Build/Products/Debug-iphonesimulator/Dito-Runner.app/Dito-Runner -extract arm64
+
+Copy /Users/runner/work/jarvis/jarvis/ddRobot/Build/Products/Debug-iphonesimulator/Dito-Runner.app/PkgInfo /Applications/Xcode_27.1.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Xcode/Agents/XCTRunner.app/PkgInfo (in target 'Dito' from project 'Dito')
+    cd /Users/runner/work/jarvis/jarvis/robot
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks /Applications/Xcode_27.1.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Xcode/Agents/XCTRunner.app/PkgInfo /Users/runner/work/jarvis/jarvis/ddRobot/Build/Products/Debug-iphonesimulator/Dito-Runner.app
+
+CodeSign /Users/runner/work/jarvis/jarvis/ddRobot/Build/Products/Debug-iphonesimulator/Dito-Runner.app/PlugIns/Dito.xctest (in target 'Dito' from project 'Dito')
+    cd /Users/runner/work/jarvis/jarvis/robot
+    
+    Signing Identity:     "Sign to Run Locally"
+    
+    /usr/bin/codesign --force --sign - --timestamp\=none --generate-entitlement-der /Users/runner/work/jarvis/jarvis/ddRobot/Build/Products/Debug-iphonesimulator/Dito-Runner.app/PlugIns/Dito.xctest
+
+CodeSign /Users/runner/work/jarvis/jarvis/ddRobot/Build/Products/Debug-iphonesimulator/Dito-Runner.app (in target 'Dito' from project 'Dito')
+    cd /Users/runner/work/jarvis/jarvis/robot
+    
+    Signing Identity:     "Sign to Run Locally"
+    
+    /usr/bin/codesign --force --sign - --timestamp\=none --generate-entitlement-der /Users/runner/work/jarvis/jarvis/ddRobot/Build/Products/Debug-iphonesimulator/Dito-Runner.app
+/Users/runner/work/jarvis/jarvis/ddRobot/Build/Products/Debug-iphonesimulator/Dito-Runner.app: replacing existing signature
+
+RegisterExecutionPolicyException /Users/runner/work/jarvis/jarvis/ddRobot/Build/Products/Debug-iphonesimulator/Dito-Runner.app/PlugIns/Dito.xctest (in target 'Dito' from project 'Dito')
+    cd /Users/runner/work/jarvis/jarvis/robot
+    builtin-RegisterExecutionPolicyException /Users/runner/work/jarvis/jarvis/ddRobot/Build/Products/Debug-iphonesimulator/Dito-Runner.app/PlugIns/Dito.xctest
+
+Touch /Users/runner/work/jarvis/jarvis/ddRobot/Build/Products/Debug-iphonesimulator/Dito-Runner.app/PlugIns/Dito.xctest (in target 'Dito' from project 'Dito')
+    cd /Users/runner/work/jarvis/jarvis/robot
+    /usr/bin/touch -c /Users/runner/work/jarvis/jarvis/ddRobot/Build/Products/Debug-iphonesimulator/Dito-Runner.app/PlugIns/Dito.xctest
+
+PruneExplicitPrecompiledModules /Users/runner/work/jarvis/jarvis/ddRobot/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules
+
+PruneExplicitPrecompiledModules /Users/runner/work/jarvis/jarvis/ddRobot/Build/Intermediates.noindex/ExplicitPrecompiledModules
+
+PruneExplicitPrecompiledModules /Users/runner/work/jarvis/jarvis/ddRobot/SDKExplicitPrecompiledModules
+
+** TEST BUILD SUCCEEDED **
+
