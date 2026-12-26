@@ -317,6 +317,7 @@ final class RegistaTocco: NSObject, ObservableObject {
             case "tasti": await provaTasti(); await pulito(); await provaPiccoli()
             case "piccoli": await provaPiccoli()
             case "mail": await provaMail()
+            case "alta": await provaAlta()
             case "chat": await provaChat()
             case "tastiera": await provaTastiera()
             case "tendina": await provaTendina()

@@ -913,6 +913,61 @@ extension RegistaTocco {
         g.palco.libera(true)
     }
 
+    /// La tab alta col dito vero (26 dic sera: prima di oggi sul simulatore non era mai comparsa): via con lo swipe, richiamo dal bordo,
+    /// zoom a due dita (tutte e due dentro, una dentro e una fuori), il tocco sulla riga.
+    func provaAlta() async {
+        guard let g = ganci else { return }
+        let f = Filo.condiviso
+        func su() async {
+            if !f.aperta { _ = f.richiama(muto: true); await dormi(0.8) }
+            if !f.fuoco { f.apri(); await dormi(0.5) }
+        }
+        f.mostra("prova-1", titolo: "Prova", riga: "una riga di prova\nuna seconda riga\nuna terza riga", sezione: "Meteo", suono: false, resta: true)
+        await dormi(1)
+        await comanda(["foto": "alta-aperta"])
+        esito("alta-misure", ["tab": Self.quadro(f.rettScheda), "tasti": Self.quadro(f.rettTasti), "fascia": Self.quadro(GestoFascia.filo.rett)])
+        for y in [34.0, 60, 84] {
+            await su()
+            let q = f.rettScheda
+            await dita([Self.strada(CGPoint(x: Double(q.midX) - 40, y: Double(q.minY) + y), CGPoint(x: Double(q.midX) + 90, y: Double(q.minY) + y + 4), durata: 0.16)])
+            await dormi(0.6)
+            let via = !f.aperta, r = GestoFascia.filo.rett
+            if y == 34 { await comanda(["foto": "alta-via"]) }
+            await dita([Self.strada(CGPoint(x: 389, y: Double(r.midY)), CGPoint(x: 290, y: Double(r.midY) + 6), durata: 0.12)])
+            await dormi(0.8)
+            esito("alta-swipe", ["y": y, "via": via, "fascia": Self.quadro(r), "tornata": f.aperta])
+        }
+        await comanda(["foto": "alta-richiamata"])
+        for fuori in [false, true] {
+            await su()
+            f.scala = 1
+            await dormi(0.5)
+            let q = f.rettScheda
+            let a = CGPoint(x: Double(q.midX) - 12, y: Double(q.midY))
+            let b = fuori ? CGPoint(x: Double(q.midX) - 12, y: Double(q.maxY) + 26) : CGPoint(x: Double(q.midX) + 12, y: Double(q.midY) + 4)
+            let a2 = fuori ? CGPoint(x: a.x, y: a.y - 40) : CGPoint(x: a.x - 46, y: a.y - 6)
+            let b2 = fuori ? CGPoint(x: b.x, y: b.y + 46) : CGPoint(x: b.x + 46, y: b.y + 6)
+            presi = []
+            await dita([Self.strada(a, a2, durata: 0.3), Self.strada(b, b2, durata: 0.3)])
+            await dormi(0.7)
+            esito("alta-zoom", ["unoFuori": fuori, "scala": Double(f.scala), "aperta": f.aperta, "presi": presi.joined(separator: ","), "davanti": g.pila.voceDavanti?.sezione.nome ?? "-"])
+            await comanda(["foto": fuori ? "alta-zoom-fuori" : "alta-zoom"])
+        }
+        f.scala = 1
+        await su()
+        await dormi(0.4)
+        let q = f.rettScheda
+        presi = []
+        await tocco(CGPoint(x: Double(q.midX) - 30, y: Double(q.maxY) - 22))
+        await dormi(1.4)
+        esito("alta-riga", ["davanti": g.pila.voceDavanti?.sezione.nome ?? "-", "presi": presi.joined(separator: ","), "aperta": f.aperta])
+        await comanda(["foto": "alta-riga"])
+        g.chiudiSezioni()
+        await dormi(0.8)
+        if f.aperta { f.rimandaVia(); await dormi(0.5) }
+        _ = f.togliTutti()
+    }
+
     /// Solo «Apri Mail» nella sezione Email vera, e la tab alta: col palco sulle sole icone sta ripiegata, qui si prova a reattore solo.
     func provaMail() async {
         guard let g = ganci else { return }
