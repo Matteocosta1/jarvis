@@ -500,6 +500,7 @@ struct VistaPosta: View {
                 TastoJarvis(testo: "Riassumi", icona: "text.alignleft", tinta: tinta) { chiedi("Riassumimi la posta delle ultime \(ore) ore: cosa conta davvero e cosa posso ignorare?") }
                 Button {                                                 // 26 dic (il signore): il tocco leggero, senza click (un Link non lo può dare da sé)
                     Aptica.click()
+                    if RegistaTocco.acceso { RegistaTocco.condiviso.preso("apre message") }       // banco del tocco (solo ramo claude/tocco)
                     if let u = URL(string: "message://") { apriLink(u) }
                 } label: {
                     Label("Apri Mail", systemImage: "envelope.open")
