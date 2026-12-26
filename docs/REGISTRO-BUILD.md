@@ -5358,7 +5358,7 @@ Il numero resta 16.0 (1): sul telefono non è ancora arrivata (0 gettoni per le 
 - **Non le sa fare, e lo dice:** ogni ora, ogni due settimane, ogni mese, «tutte tranne quella delle 8», «fino alle 10», una pausa di più di un mese, «a fine mese» (chiede il giorno). «Aggiungi il latte e chiamami alle 8» fa solo la chiamata, come prima.
 - **Impostazioni › Chiamate:** l'elenco dice anche quelle fisse («Ogni mattina 8:00 · da giovedì 7 gennaio»); il resto della pagina è uguale.
 - **Prove:** voce 833 (359 nuove, tre a tappeto); server `supabase/prove/prova-chiamate.ts`, 46 casi col codice vero e un database finto (ora legale, ultimo giorno, due nello stesso minuto, server fermo). **Nuova prova fissa** `tools/controlli/chiamate/`:
-  62 dialoghi interi, 370 controlli, con l'app vera (ChiamateAVoce) che parla col server vero su un orologio fermo; sta in `tutto.sh`. In sessione: 608.145 frasi costruite, tutte giuste, e 1,4 milioni
+  63 dialoghi interi, 383 controlli, con l'app vera (ChiamateAVoce) che parla col server vero su un orologio fermo; sta in `tutto.sh`. In sessione: 608.145 frasi costruite, tutte giuste, e 1,4 milioni
   di frasi a caso senza un blocco né una data assurda. Le sue 942 frasi vere già scaricate restano tutte al cervello, come prima.
 - **Provato dal vivo sul server** (chiamate lontane, nessuna notifica): programmare, spostare, saltare un giorno, «adesso» senza iPhone registrato. Ha trovato un errore che le prove non avevano: una fissa che comincia più avanti («dal 7 gennaio»), saltandone un giorno,
   ripartiva da subito. Corretto, coi tre casi aggiunti alle prove.
@@ -5366,11 +5366,12 @@ Il numero resta 16.0 (1): sul telefono non è ancora arrivata (0 gettoni per le 
 - **Controllo di GitHub:** il primo giro (b4d1a6d, 51923252833) verde alle 10:07, 0 errori e 0 warning. Prima di consegnare ho provato a parlarle come farebbe lui, un'altra volta, e quattro cose non andavano: «il sabato non chiamarmi», «questa settimana non chiamarmi»
   e «per tre giorni non chiamarmi» **annullavano del tutto** quella di ogni mattina; «domani e dopodomani alle 8» programmava solo domani, senza dirlo; «la mattina del 28 alle 9» e «non chiamarmi la prossima settimana» finivano al cervello, che le chiamate non le sa
   programmare; dopo «il 28 non chiamarmi» diceva «Riprendo domani». Corrette tutte, coi casi nelle prove. Le frasi a caso hanno trovato anche un blocco dell'app («a fine mese chiamami alle 9»), nato in questo giro e corretto prima del controllo.
-  Secondo giro: ESITO-DA-SCRIVERE.
+  Secondo giro (12b6c46, 51933026318) verde alle 11:30, 0 errori e 0 warning. Minuti dei due giri: 15 e mezzo e 17 e tre quarti, gratis (repository pubblico).
   **Questa è la 16.0 (1) da caricare**, al posto di quella delle 07:52. Portata su `claude/build-23` in avanti veloce. Pronta per Pull e Archive.
 - **Server in linea: jarvis-app 28**, dalle 09:33 (commit 9fcbb1f, prova d'accensione superata). Workshop e Obiettivi rispondono come prima. Il cervello non è cambiato: il clone non va riallineato.
-  **DA FARE, col suo sì:** pubblicare la 29, con la correzione del salto e la stessa ora in altri giorni (`?funzione=jarvis-app&da=github&ref=COMMIT-DA-SCRIVERE&sha=SHA-DA-SCRIVERE`) e togliere le due chiamate di prova
+  **DA FARE, col suo sì:** pubblicare la 29, con la correzione del salto e la stessa ora in altri giorni (`?funzione=jarvis-app&da=github&ref=12b6c46770cdd09fa3b38d31d76d059bb7e3b364&sha=88d780773c789be2daf8731a562c71cd9f6fc966261d57113035efe97f68ee3e`) e togliere le due chiamate di prova
   rimaste in `jarvis_chiamate`: la 2 (ogni lunedì alle 10:30, la prima il 28 dicembre) e la 3 (13 settembre 2027). La cancellazione ha chiesto una conferma a cui nessuno ha risposto.
+  Finché la 29 non c'è l'app nuova va lo stesso (provata qui con la 28): non vanno solo due casi, «dal lunedì al venerdì alle 8» quando c'è già «ogni mattina alle 8» (restano tutte e due) e saltare un giorno di una fissa che comincia più avanti.
 - **Per tornare alla 27** (sempre col suo via): jarvis-deploy `?funzione=jarvis-app&da=github&ref=44362196dc616efbd228b615be0be20ef7fa938a&sha=8cdfe0f1c6ec68585b68857a02324799041651d430497a14e5dcfb9d5d8e4056`. La colonna `regola` può restare: la 27 non la guarda.
 - **Da provare sul telefono, anche senza credito:** «Chiamami adesso» → «La chiamo subito, Sir.» e squilla; «Chiamami ogni mattina alle 8» → «Domani non chiamarmi» → «Il sabato e la domenica non chiamarmi» → «Va bene, Sir: la chiamo dal lunedì al venerdì alle
   8:00.»; «Chiamami il 28 e il 29 alle 9»; «Chiamami domani alle 8» → «No, alle 9» → «Spostata, Sir: la chiamo domani alle 9:00.» Squillo, voce in cornetta e tempi si vedono solo lì.

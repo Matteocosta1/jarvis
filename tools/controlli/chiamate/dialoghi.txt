@@ -494,3 +494,18 @@ quando mi chiami? → Ne ho due in programma, Sir: lunedì alle 8:00 e martedì 
 chiamami domani alle 9 → La chiamo domani alle 9:00, Sir, oltre che alle 8:00.
 domani no → Chiamata delle 9:00 annullata, Sir.
 = 2026-12-29 08:00
+
+== 2026-12-26T12:00:00+01:00 · le frasi date da provare il 26 dicembre
+chiamami adesso → La chiamo subito, Sir.
+chiamami ogni mattina alle 8 → La chiamo ogni mattina alle 8:00, Sir.
+domani non chiamarmi → Domani non la chiamo, Sir. Riprendo lunedì alle 8:00.
+il sabato e la domenica non chiamarmi → Va bene, Sir: la chiamo dal lunedì al venerdì alle 8:00.
+quando mi chiami? → La chiamo dal lunedì al venerdì alle 8:00, Sir.
+chiamami il 28 e il 29 alle 9 → La chiamo lunedì 28 dicembre e martedì 29 dicembre alle 9:00, Sir.
+quando mi chiami? → Ne ho tre in programma, Sir: dal lunedì al venerdì alle 8:00, lunedì alle 9:00 e martedì alle 9:00.
+annulla tutte le chiamate → Annullate, Sir: dal lunedì al venerdì alle 8:00, lunedì alle 9:00 e martedì alle 9:00.
+chiamami domani alle 8 → La chiamo domani alle 8:00, Sir.
+no, alle 9 → Spostata, Sir: la chiamo domani alle 9:00.
+sposta la chiamata a lunedì → Spostata, Sir: la chiamo lunedì alle 9:00.
+non chiamarmi fino a mercoledì → Chiamata di lunedì alle 9:00 annullata, Sir.
+=

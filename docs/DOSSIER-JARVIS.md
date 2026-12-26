@@ -36,7 +36,7 @@ sul telefono; lui: «la chat nuova mi ha creato solo problemi», e si è tornati
 
 | Cosa | Adesso | Come si ricontrolla |
 |---|---|---|
-| App | **16.0 (1), MARK XVI**, codice nel commit `CORTO-DA-SCRIVERE` (le chiamate: adesso, ogni mattina, una data, sposta), controllo di GitHub ESITO-DA-SCRIVERE | `git log`, `tools/controlli/segui.py` |
+| App | **16.0 (1), MARK XVI**, codice nel commit `12b6c46` (le chiamate: adesso, ogni mattina, una data, sposta), controllo di GitHub verde (giro 51933026318, 0 errori, 0 warning) | `git log`, `tools/controlli/segui.py` |
 | Sul suo telefono | **non ancora arrivata**: nessuna misura della 16.0, nessun gettone per le chiamate. L'ultima vista è la 15.0 (34), 22 dic | query 7.6 |
 | Ramo di Xcode | `claude/build-23` (lui fa solo Integrate › Pull) | `git ls-remote` |
 | Cervello `jarvis` | versione 346, `index.ts` sha256 `53166a469ecc…`, uguale al repository; in linea dal 15 dic | sha del file; `source_sha256` `e35e6f3a…` |
@@ -49,7 +49,7 @@ sul telefono; lui: «la chat nuova mi ha creato solo problemi», e si è tornati
 | Funzione | Versione | Impronta | A cosa serve |
 |---|---|---|---|
 | `jarvis` | 346 | source `e35e6f3a` | il cervello: conversazione, strumenti, voce, schede |
-| `jarvis-app` | 28 | source `84dc8baf` | Workshop, Obiettivi (`obi_*`), chiamate (`ch_*`, dal 26 dic anche quelle che si ripetono), automazioni. **Da pubblicare la 29**: una correzione già sul ramo di Xcode (registro, 26 dic 08:32) |
+| `jarvis-app` | 28 | source `84dc8baf` | Workshop, Obiettivi (`obi_*`), chiamate (`ch_*`, dal 26 dic anche quelle che si ripetono), automazioni. **Da pubblicare la 29** (già sul ramo di Xcode): senza, non vanno due casi rari delle chiamate fisse (registro, 26 dic 08:32) |
 | `jarvis-briefing` | 63 | source `faf31f1d` | briefing, maggiordomo, notte, diario, novità, promesse, radar, isola |
 | `jarvis-bea-sos` | 34 | source `238e1526` | il «Tocco d'aiuto» |
 | `jarvis-deploy` | 40 | source `bd74ac17` | pubblica le altre funzioni da GitHub |
@@ -269,7 +269,7 @@ Xcode qui non c'è. `tools/controlli/` fa girare il **codice vero** su Linux, gr
 | `gesti/prova.sh` | dita finte sul palco vero: 289 prove e 120.000 passi a caso |
 | `server/prova_server.py` | i tipi delle 17 funzioni; `noti.txt` sono gli avvisi già visti |
 | `supabase/prove/*` | le funzioni vere del server con dati finti (`prova-chiamate.ts`: le chiamate su un orologio fermo, 46 casi) |
-| `chiamate/prova.sh` | 62 dialoghi interi sulle chiamate (`dialoghi.txt`): l'app vera che parla col server vero. Una frase che non va si aggiunge lì prima di correggere |
+| `chiamate/prova.sh` | 63 dialoghi interi sulle chiamate (`dialoghi.txt`): l'app vera che parla col server vero. Una frase che non va si aggiunge lì prima di correggere |
 | `studio/prova_studio.py` | la pagina vera dello Studio in un browser, coi casi d'errore |
 | `giro.py` | dodici ricerche dei difetti già capitati (attese, impostazioni, cicli, risorse, forzature, tasti «occupato», ponte col polso, frasi col tu, simboli…). Mostra solo i punti nuovi rispetto alla 16.0 (1): sospetti da leggere, non errori |
 | `disegno/foto.sh` | un'immagine del palco disegnata dal codice vero: da guardare prima di una build con la grafica cambiata |
