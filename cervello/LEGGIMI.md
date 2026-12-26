@@ -252,6 +252,18 @@ riassunto salvato, niente che invecchi. Fuori da quelle forme la richiesta è id
 L'app riconosce da sola i comandi (`ComandiVocali.swift`) e impara le frasi storpiate (`Storpiature.swift`): è già un'abitudine, come i gangli della base. Delle 302 frasi vere arrivate al cervello circa 13 sono comandi semplici,
 quasi tutti sulla TAB. E i ricordi non sono il collo di bottiglia: su 960 turni veri dal 7 dicembre il modello parte dopo 0,44 s (mediana; 1,4 s nel 10 % peggiore) e la prima parola arriva dopo 1,97 s.
 
+### Sul server: v30 (26 dic, 9:33)
+
+`jarvis-cervello` versione 30: dentro ci sono anche gli organi 9, 10 e 11, spenti di base, e il modo con tutte le correzioni in testa. Colonna `clone_notte.peso` e i 53 pesi. `prova_teca` 16 su 16; istruzioni e
+strumenti uguali al laboratorio carattere per carattere. Dei cinque confronti a secco due sono identici; gli altri tre hanno una differenza ciascuno, spiegata: i vettori dei 342 pezzi dell'indice, che sul server
+arrivano il 27; un'azione vera delle 9:03 nel registro; e il taglio qui sotto.
+
+**Il laboratorio è generoso con JARVIS.** `episodiPerContesto` dà 150 ms alla ricerca per significato fra le conversazioni (`TETTO_SIGNIFICATO_MS`), poi ne fa a meno. Nel laboratorio il database è in casa e arriva
+sempre in tempo; sul server, stessa frase provata due volte col vettore già pronto, non è arrivata nessuna delle due. Quindi i ricordi davanti a JARVIS misurati qui (279 su 487) sono, se mai, di più di quelli veri.
+Quanti di meno non l'ho misurato.
+
+Il laboratorio non aveva `VOCE_TONI=on`: alle istruzioni mancava la sezione dei toni di voce (3.000 caratteri su 103.977), uguale per le due versioni. Ora `cervello.sh` la accende come sul server.
+
 ## Tutte le prove insieme (`sonno/batteria.py`, 487 domande con una risposta certa)
 
 «Senza modello» = banco, continuità, tempo, senso di sapere e indice. «Completo» = più gli appunti della notte e il seguito.
