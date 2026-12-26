@@ -969,12 +969,14 @@ private struct TabPagineVista: View {
         .contentShape(Rectangle())
         .coordinateSpace(.named("tabPagine"))
         // piccola: il dito non apre subito; se corre verso sinistra la chiude, se si alza fermo la apre (i tasti restano tasti)
-        .gesture(DragGesture(minimumDistance: 0)
+        // 26 dic: il dito si misura da «tabFerma», il posto della tab (in fondo, dopo gli spostamenti). Misurato dentro la tab, che gli va dietro,
+        // a ogni passo si annullava da sé: la tab andava avanti e indietro invece di seguirlo
+        .gesture(DragGesture(minimumDistance: 0, coordinateSpace: .named("tabFerma"))
                     .onChanged { v in if p.piccola { segui(v) } }
                     .onEnded { v in finePiccola(v) }, including: piccola ? .all : .subviews)
         // 13.9 (22) (il signore, 06:40: «ovunque»): aperta, lo swipe deciso verso sinistra la manda via da tutta la tab (anche dai
         // margini e dalla cornice); sulle carte decidono le carte (lento scorre, deciso chiude)
-        .simultaneousGesture(DragGesture(minimumDistance: 10, coordinateSpace: .named("tabPagine"))
+        .simultaneousGesture(DragGesture(minimumDistance: 10, coordinateSpace: .named("tabFerma"))
             .onChanged { v in
                 // 15.0 (5) (il signore, 12:10: «agganciarla subito in tutti i punti della tab bassa»): senza pagine il centro è vuoto e
                 // la tab si prende anche da lì (prima solo dai bordi, dalla riga in alto e dal piede)
@@ -1003,6 +1005,7 @@ private struct TabPagineVista: View {
         .modifier(NascitaPagine(fase: p.avvio == nil ? nascita : 1))
         .modifier(TremolioAvvio(nata: p.avvio == nil ? nil : p.nataDa, spenta: p.avvioSpegne))   // MARK XVI: all'avvio nasce e muore come gli ologrammi in alto
         .modifier(ChiusuraPagine(p: p.chiusura == nil ? 0 : 1, fuori: fuoriPagine))   // 15.0 (8): rientra dritta, intera
+        .coordinateSpace(.named("tabFerma"))
         .onChange(of: p.chiusura == nil) { _, aperta in if aperta { viaDito = 0; viaChiusa = 0 } }   // 15.0 (3): riaperta mentre andava via
         .onAppear {
             ReteTab.condivisa.avvia()
@@ -1308,6 +1311,9 @@ private struct LibroPagine: View {
     @State private var presaTask: Task<Void, Never>?
     @State private var presaID: UUID?
     @State private var rettGlobale: CGRect = .zero
+    /// 26 dic: dove comincia il libro dentro la tab: il dito arriva misurato dal posto della tab («tabFerma»), le carte si cercano nel libro.
+    @State private var origine: CGPoint = .zero
+    private func nelLibro(_ q: CGPoint) -> CGPoint { CGPoint(x: q.x - origine.x, y: q.y - origine.y) }
     @ObservedObject private var trascina = Trascina.condiviso
 
     /// 25 dic: le carte da disegnare, cioè quelle che si vedono. Oltre 3,2 posti dal centro una carta è trasparente: all'avvio, a ogni
@@ -1372,7 +1378,7 @@ private struct LibroPagine: View {
             }
             .contentShape(Rectangle())
             .gesture(
-                DragGesture(minimumDistance: 0)
+                DragGesture(minimumDistance: 0, coordinateSpace: .named("tabFerma"))
                     .onChanged { v in segue(v, W: W, CW: CW, CH: CH) }
                     .onEnded { v in fine(v, W: W, CW: CW, CH: CH) }
             )
@@ -1381,6 +1387,7 @@ private struct LibroPagine: View {
                 let k = Double(r.width) / max(1, W)                       // 14.0 (31): la carta com'è adesso (anche pizzicata)
                 p.misuraCarta = CGSize(width: CW * k, height: CH * k)
             }
+            .onGeometryChange(for: CGPoint.self) { $0.frame(in: .named("tabPagine")).origin } action: { origine = $0 }
             .onChange(of: p.lancioVoce) { _, _ in lanciaAlCentro(W: W, CW: CW, CH: CH) }
         }
         .frame(minHeight: 30)
@@ -1452,14 +1459,14 @@ private struct LibroPagine: View {
         // 14.0 (29): la carta in mano segue il dito (uno a uno, nella finestra); col pizzico torna alla sua carta
         if presaID != nil {
             if ZoomTab.tocchiFermi { Trascina.condiviso.annulla(); presaID = nil; return }
-            Trascina.condiviso.segui(globale(v.location, W: W))
+            Trascina.condiviso.segui(globale(nelLibro(v.location), W: W))
             return
         }
         // appoggiato su una carta: se resta fermo 0,45 s la carta si aggancia (la pressione lunga della tab non fissa)
         if appoggio == nil {
-            let carta = cartaSotto(Double(v.startLocation.x), W: W, CW: CW)
+            let carta = cartaSotto(Double(nelLibro(v.startLocation).x), W: W, CW: CW)
             p.ditoSuCarta = carta != nil
-            if let i = carta { programmaPresa(i, W: W, CW: CW, CH: CH, dito: v.startLocation) }
+            if let i = carta { programmaPresa(i, W: W, CW: CW, CH: CH, dito: nelLibro(v.startLocation)) }
         }
         // 5 dic (il signore, 06:23: «trova i conflitti coi comandi touch»): col pizzico il dito non fa scorrere le carte e non alza una
         // pagina (lasciata andrebbe via e si chiuderebbe): quello che aveva cominciato torna com'era
@@ -1478,7 +1485,7 @@ private struct LibroPagine: View {
             guard hypot(dx, dy) >= 6 else { return }
             p.ferma(Date())
             off0 = p.off
-            let carta = cartaSotto(Double(v.startLocation.x), W: W, CW: CW)
+            let carta = cartaSotto(Double(nelLibro(v.startLocation).x), W: W, CW: CW)
             asse = abs(dx) >= abs(dy) ? .lato : (dy < 0 && carta != nil ? .su : .giu)
             cartaSu = asse == .su ? carta : nil
         }
@@ -1516,7 +1523,7 @@ private struct LibroPagine: View {
         if presaID != nil {                                               // 14.0 (29): la carta in mano
             presaID = nil
             let k = rettGlobale.width / max(1, CGFloat(W))
-            Trascina.condiviso.lascia(dito: globale(v.location, W: W), velocita: CGSize(width: v.velocity.width * k, height: v.velocity.height * k))
+            Trascina.condiviso.lascia(dito: globale(nelLibro(v.location), W: W), velocita: CGSize(width: v.velocity.width * k, height: v.velocity.height * k))
             alzata = 0
             cartaSu = nil
             return
@@ -1571,7 +1578,7 @@ private struct LibroPagine: View {
         case .nessuno:
             // un tocco: di lato la porta al centro, al centro la apre
             guard Date().timeIntervalSince(p.fissataAlle) > 0.8 else { return }   // la pressione lunga ha appena fissato
-            guard let i = cartaSotto(Double(v.startLocation.x), W: W, CW: CW), voci.indices.contains(i) else { return }
+            guard let i = cartaSotto(Double(nelLibro(v.startLocation).x), W: W, CW: CW), voci.indices.contains(i) else { return }
             if i != Int(p.offAdesso(Date()).rounded()) { p.vaiA(i, totale: n); return }
             // 14.0 (36) (il signore: «quando apro le schede dalla tab, la tab piccola si chiude sempre, e invece deve rimanere aperta
             // come quella grande»): la sezione si apre e la tab bassa resta dov'è
