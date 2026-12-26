@@ -110,6 +110,9 @@ final class GestoFascia: NSObject, UIGestureRecognizerDelegate {
 
     private var accesa: Bool {
         guard let w = finestra, w.rootViewController?.presentedViewController == nil else { return false }
+        // 26 dic: con una sezione davanti PAGINE è spenta (scelta dell'11 dic 02:28, «giro solo tra le sezioni»). La sua vista però se ne va solo a fine
+        // animazione, fino a 0,6 s dopo: chi sfogliava le sezioni in fretta dal bordo sinistro si ritrovava la tab invece della sezione prima
+        if verso > 0, Regia.condivisa.pila?.davanti != nil { return false }
         return !spenta && rett.width > 0 && rett.height > 0 && !PalcoIcone.sottoUnFoglio
     }
 

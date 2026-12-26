@@ -15,9 +15,12 @@ for f in ComandoPalco LenteDock TabDaParte PalcoIcone RuotaCorona DisegnoPalco F
 # di GestoFasce serve solo la parte delle dita, non la misura dei fotogrammi
 sed '/^\/\/ MARK: - La misura dei fotogrammi/,$d' "$A/GestoFasce.swift" > "$D/fasce.swift"
 pulisci "$D/fasce.swift" | sed 's/private var dito/var dito/; s/private var finestra/var finestra/; s/private weak var finestra/weak var finestra/' > "$D/src/GestoFasce.swift"
+# di NavigaSezioni il riconoscitore dei due bordi (la sezione accanto)
+sed -n '/^final class GestoLatiSezioni/,/^}/p' "$A/NavigaSezioni.swift" > "$D/lati.swift"; [ -s "$D/lati.swift" ] || { echo "GestoLatiSezioni non c'è più in NavigaSezioni.swift: si aggiorna il banco"; exit 1; }
+{ echo "import Foundation"; pulisci "$D/lati.swift"; } > "$D/src/GestoLati.swift"
 python3 "$REPO/.github/prove/estrai_palco.py" "$REPO" "$D/src/ComandoTab.swift" >/dev/null
 sed -i 's/^\(final class \|enum \|struct \|private struct \|    private struct \|extension Suoni\)/@MainActor \1/; s/^extension PalcoIcone/@MainActor extension PalcoIcone/' \
-  "$D/src/PalcoIcone.swift" "$D/src/RuotaCorona.swift" "$D/src/LenteDock.swift" "$D/src/TabDaParte.swift" "$D/src/GestoFasce.swift"
+  "$D/src/PalcoIcone.swift" "$D/src/RuotaCorona.swift" "$D/src/LenteDock.swift" "$D/src/TabDaParte.swift" "$D/src/GestoFasce.swift" "$D/src/GestoLati.swift"
 sed -e 's/^@_exported import Foundation/import Foundation/' -e 's/^import \(SwiftUI\|UIKit\|Combine\|QuartzCore\)$//' "$QUI/finta/SwiftUI.swift" > "$D/src/S_SwiftUI.swift"
 sed -e 's/^import \(SwiftUI\|UIKit\|Combine\|QuartzCore\)$//' -e '/^enum GestoFascia/d' -e '/^final class Fotogrammi/d' -e '/^typealias CFTimeInterval/d' "$QUI/finta/piu.swift" > "$D/src/S_piu.swift"
 cp "$QUI"/*.swift "$D/src/"
