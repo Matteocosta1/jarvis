@@ -421,6 +421,7 @@ struct VistaBriefing: View {
 // MARK: - EMAIL: la posta iCloud
 
 struct VistaPosta: View {
+    @Environment(\.openURL) private var apriLink
     let chiedi: (String) -> Void
     /// 7 nov: «Chiedi a JARVIS» dal lettore: la domanda in chat e il testo della mail solo per il cervello.
     var chiediCon: ((String, String) -> Void)? = nil
@@ -497,14 +498,16 @@ struct VistaPosta: View {
             }
             HStack(spacing: 10) {
                 TastoJarvis(testo: "Riassumi", icona: "text.alignleft", tinta: tinta) { chiedi("Riassumimi la posta delle ultime \(ore) ore: cosa conta davvero e cosa posso ignorare?") }
-                Link(destination: URL(string: "message://")!) {
+                Button {                                                 // 26 dic (il signore): il tocco leggero, senza click (un Link non lo può dare da sé)
+                    Aptica.click()
+                    if let u = URL(string: "message://") { apriLink(u) }
+                } label: {
                     Label("Apri Mail", systemImage: "envelope.open")
                         .font(.system(size: 14, weight: .semibold, design: .monospaced))
                         .frame(maxWidth: .infinity).frame(height: 48)
                         .foregroundStyle(tinta)
                         .overlay(RoundedRectangle(cornerRadius: 12).stroke(tinta.opacity(0.6), lineWidth: 1))
                 }
-                .simultaneousGesture(TapGesture().onEnded { Aptica.click() })     // 26 dic (il signore): «Apri Mail», il tocco leggero, senza click
             }
             if let posta {
                 if posta.isEmpty {
