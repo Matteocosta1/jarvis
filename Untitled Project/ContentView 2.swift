@@ -325,6 +325,9 @@ struct ContentView: View {
             // schermo grande (il Mac, un iPad in orizzontale): la stessa interfaccia dell'iPhone, centrata,
             // con il reattore che cresce con la finestra e la conversazione sotto, più stretta e al centro
             let alto = g.size.height + g.safeAreaInsets.bottom      // l'altezza vera, anche con la tastiera aperta
+            #if DEBUG && os(iOS)
+            let _ = ProvaAlta.schermata(pila.davanti != nil)
+            #endif
             let mac = ProcessInfo.processInfo.isiOSAppOnMac
             let grande = mac || (g.size.width >= 900 && g.size.width > alto * 1.15)
             // la conversazione: più bassa, così il reattore prende quasi tutto lo schermo; sul Mac anche il testo è più grande
@@ -471,10 +474,17 @@ struct ContentView: View {
                 strato
                     .zIndex(25)
                 // 12.0 (16): i widget FILO («mostrami…», «fissalo»), in alto a destra sopra le sezioni
+                if ProvaAlta.accesa, ProvaAlta.variante != 9 {
+                    StratoFiloProva(daParte: mostraSistemi || tendinaAperta || tendinaTrascina != 0,   // 13.1: col menu SISTEMI e i PROTOCOLLI si fa da parte
+                           suSezione: pila.davanti != nil,                                 // 13.1: sopra una sezione, vetro con la trasparenza dinamica
+                           dock: dock)                                                     // MARK XVI: col rullo dei nomi scende di 35 punti
+                    .zIndex(26)
+                } else {
                 StratoFilo(daParte: mostraSistemi || tendinaAperta || tendinaTrascina != 0,   // 13.1: col menu SISTEMI e i PROTOCOLLI si fa da parte
                            suSezione: pila.davanti != nil,                                 // 13.1: sopra una sezione, vetro con la trasparenza dinamica
                            dock: dock)                                                     // MARK XVI: col rullo dei nomi scende di 35 punti
                     .zIndex(26)
+                }
                 // 14.0 (29): la pagina presa dalla tab bassa vola qui sopra, sopra le due tab (non prende mai il dito)
                 StratoTrascina()
                     .zIndex(27)

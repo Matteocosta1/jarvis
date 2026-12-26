@@ -7,6 +7,9 @@ struct JarvisApp: App {
     @Environment(\.scenePhase) private var fase
 
     init() {
+        #if DEBUG && os(iOS)
+        ProvaAlta.prepara()
+        #endif
         // difetto 7 (controllo del 25 ott): «risponde a qualsiasi frase» parte acceso anche sul Mac, perché il Mac rispondeva già a
         // qualsiasi frase (l'interruttore non contava). Una volta sola, sul Mac, si torna al valore di partenza: un «spento» rimasto
         // da quando l'interruttore non faceva niente non deve cambiare all'improvviso come risponde il Mac. Da qui in poi conta davvero.

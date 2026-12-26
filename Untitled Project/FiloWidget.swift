@@ -1112,3 +1112,76 @@ extension LuceOlografica where Forma == Rectangle {
     /// Le tab: un rettangolo.
     init(forza: Double = 1) { self.init(forma: Rectangle(), forza: forza) }
 }
+
+#if DEBUG && os(iOS)
+/// Banco della tab alta: la copia di StratoFilo da cui si toglie un pezzo alla volta.
+struct StratoFiloProva: View {
+    @ObservedObject private var filo = Filo.condiviso
+    /// 15.0 (5) (il signore, 12:32: «fa che non succeda… più è fluida e leggera, meno succede»): la scheda, costruita la prima volta,
+    /// resta pronta in memoria, nascosta e ferma; uscire è solo mostrarla e farla nascere (prima ogni uscita la costruiva da capo:
+    /// una volta mezzo secondo fermo nella 15.0 (4)); rientrare (15.0 (8)) è scivolare dritta oltre il bordo, senza smontarla.
+    @State private var pronta = false
+    /// 13.1: il menu SISTEMI o la tendina PROTOCOLLI sono aperti (stanno nello stesso angolo): FILO si fa da parte finché si chiudono.
+    var daParte = false
+    /// 13.1: una sezione è davanti: sopra di lei FILO è vetro olografico con la trasparenza dinamica della PILA.
+    var suSezione = false
+    /// MARK XVI: il rullo dei nomi (le icone in alto ingrandite): la tab scende e gli fa posto.
+    let dock: LenteDock
+
+    var body: some View {
+        let visti = filo.visti
+        let alto = filo.sottoIcone > 0 ? filo.sottoIcone + 6 : ((ProvaAlta.senza(3) ? nil : FasciaAlta.finestra?.safeAreaInsets.top) ?? 59) + 58
+        #if DEBUG && os(iOS)
+        let _ = ProvaAlta.accesa ? Self._printChanges() : ()
+        let _ = ProvaAlta.corpo(filo, visti: visti.count, alto: alto, sezione: suSezione, daParte: daParte)
+        #endif
+        ZStack(alignment: .topTrailing) {
+            Color.clear
+            if !visti.isEmpty || filo.vuota || pronta {
+                let mostra = !visti.isEmpty || filo.vuota
+                // nascosta tiene le schede che tornano col richiamo (le stesse, nascoste): mostrata non si ricostruisce niente
+                SchedaFilo(argomenti: mostra ? visti : filo.argomenti, vetro: suSezione, fermo: daParte || !mostra, nascosta: !mostra)
+                    .modifier(AltaDaParte(dock: dock, suSezione: suSezione))      // MARK XVI: PERCEPTION aperto o la ruota in mano, e il rullo
+                    .padding(.top, alto)
+                    .padding(.trailing, 10)
+                    .allowsHitTesting(mostra)
+                    .accessibilityHidden(!mostra)
+                    // 15.0 (8) (il signore, 11 dic 16:55: «la fai rientrare dritta»): se mai la scheda venisse tolta, scivola dritta
+                    // oltre il bordo destro come il rientro (di solito resta pronta e rientra da sé, SchedaFilo.nascosta)
+                    .transition(.asymmetric(insertion: .identity,
+                                            removal: AnyTransition.offset(x: SchedaFilo.fuori * SchedaFilo.zoomMassimo)
+                                                .animation(TempiTab.curvaVia)))   // la nascita la fa la scheda
+            }
+            // 13.1 (il signore, 14 nov: «per richiamarlo il modo migliore per non dare noia alle icone dell'anello»; 02:40: niente
+            // punto di luce, «swipe invisibile in alto»): con FILO via e qualcosa da richiamare, lo swipe verso sinistra dal bordo
+            // destro nella fascia di FILO (sotto le icone di sistema, sopra la corona) lo riporta. Prima la striscia era lunga
+            // 280 punti e copriva l'anello delle icone a destra e la sua rotazione.
+            // 13.8: la fascia c'è sempre, anche senza niente da riportare (la tab si apre vuota, con «NESSUNA NOTIFICA»)
+            if !ProvaAlta.senza(5), visti.isEmpty && !filo.vuota {
+                FasciaFilo(cima: alto - FasciaFilo.sopra)
+                    .padding(.top, alto - FasciaFilo.sopra)
+            }
+        }
+        .modifier(PezzoSicura())
+        .opacity(daParte ? 0 : 1)
+        .allowsHitTesting(!daParte)
+        .onChange(of: daParte, initial: true) { GestoFascia.filo.spenta = daParte }   // 15.0 (1): la fascia della finestra, spenta con lui
+        .modifier(PezzoAnima(daParte: daParte, vuoti: visti.isEmpty, vuota: filo.vuota))
+        .onChange(of: daParte, initial: true) { _, v in filo.daParte = v }
+        .onChange(of: !visti.isEmpty || filo.vuota, initial: true) { _, m in
+            if m { pronta = true }                                       // 15.0 (5): poi resta pronta
+            if !ProvaAlta.senza(7) { PizzicoAlta.condiviso.installa() }
+        }
+        // MARK XVI: il pizzico e il palco sanno se la tab c'è
+        .onChange(of: (!visti.isEmpty || filo.vuota) && !daParte, initial: true) { _, c in
+            PizzicoAlta.condiviso.attiva = c
+            PalcoIcone.attuale?.sveglia(per: 0.8)
+        }
+        .onChange(of: suSezione) { PalcoIcone.attuale?.sveglia(per: 0.8) }
+        // 5 dic: il visore delle foto e dei video della tab (un tocco, «aprila», «la seconda»): qui, così resta aperto anche se la
+        // tab intanto sparisce
+        .modifier(PezzoVisore(visore: $filo.visore))
+        .modifier(PezzoLettore())
+    }
+}
+#endif
