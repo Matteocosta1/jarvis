@@ -828,7 +828,8 @@ private struct ArgomentoVista: View {
 
 /// 13.7 · i tre tasti delle tab (il signore, 21 nov 20:22: «in entrambe un tastino come quelli di Apple: uno per farla grande, uno
 /// per chiuderla e uno per ridurla»): chiudi, riduci, apri, in gradazioni di ciano. Nella tab alta 16 punti, 8 fra l'uno e l'altro
-/// (22 nov 00:32), con attorno un'area di tocco invisibile alta 30 e larga 24; nella tab bassa 11 punti, 4 fra l'uno e l'altro.
+/// (22 nov 00:32), con attorno un'area di tocco invisibile alta 30 e larga 24; nella tab bassa 11 punti, 5,5 fra l'uno e l'altro.
+/// 26 dic (il signore: «proporzionali… che sembrino proprio uguali»): in tutte e due la distanza è metà del tasto (prima nella bassa era 4).
 struct TastiTab: View {
     var lato: CGFloat = 16
     var spazio: CGFloat = 8
@@ -838,7 +839,7 @@ struct TastiTab: View {
     struct Oltre {
         let su: CGFloat, giu: CGFloat, fra: CGFloat, sinistra: CGFloat, destra: CGFloat
         static let alta = Oltre(su: 18, giu: 7, fra: 4, sinistra: 14, destra: 8)
-        static let bassa = Oltre(su: 20, giu: 7.5, fra: 2, sinistra: 10, destra: 7)
+        static let bassa = Oltre(su: 20, giu: 7.5, fra: 2.75, sinistra: 10, destra: 7)      // fra = metà della distanza: niente vuoti, niente sovrapposti
         /// Quello che prendono i tre tasti insieme, dato il riquadro del disegno.
         func attorno(_ r: CGRect) -> CGRect {
             CGRect(x: r.minX - sinistra, y: r.minY - su, width: r.width + sinistra + destra, height: r.height + su + giu)
@@ -854,10 +855,11 @@ struct TastiTab: View {
                 p.move(to: CGPoint(x: 3.6, y: 3.6)); p.addLine(to: CGPoint(x: 8.4, y: 8.4))
                 p.move(to: CGPoint(x: 8.4, y: 3.6)); p.addLine(to: CGPoint(x: 3.6, y: 8.4))
             }
-            tasto("Riduci la tab", sinistra: oltre.fra, destra: oltre.fra, azione: riduci) { p in
+            // 26 dic (il signore): riduci e apri danno il tocco leggero, senza click; il chiudi ha già il suo (Suoni.tabVia)
+            tasto("Riduci la tab", sinistra: oltre.fra, destra: oltre.fra, azione: { Aptica.click(); riduci() }) { p in
                 p.move(to: CGPoint(x: 3.2, y: 6)); p.addLine(to: CGPoint(x: 8.8, y: 6))
             }
-            tasto("Apri la tab intera", sinistra: oltre.fra, destra: oltre.destra, azione: apri) { p in
+            tasto("Apri la tab intera", sinistra: oltre.fra, destra: oltre.destra, azione: { Aptica.click(); apri() }) { p in
                 p.move(to: CGPoint(x: 3.4, y: 8.6)); p.addLine(to: CGPoint(x: 8.6, y: 3.4))
                 p.move(to: CGPoint(x: 5.2, y: 3.4)); p.addLine(to: CGPoint(x: 8.6, y: 3.4)); p.addLine(to: CGPoint(x: 8.6, y: 6.8))
             }

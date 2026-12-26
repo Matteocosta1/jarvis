@@ -894,7 +894,7 @@ struct VistaAiutoBea: View {
                 if numero.isEmpty {
                     Text("Colleghi il contatto di Bea nel reparto Bea per chiamarla da qui.").font(.footnote).foregroundStyle(Color.tenue)
                 }
-                Button { chiama112 = true } label: {
+                Button { Aptica.click(); chiama112 = true } label: {          // 26 dic: come i due tasti grandi
                     Label("Non risponde? Chiama il 112", systemImage: "sos").font(.system(size: 13, weight: .semibold, design: .monospaced)).foregroundStyle(rosso)
                 }
                 .confirmationDialog("Chiamare il 112?", isPresented: $chiama112, titleVisibility: .visible) {
@@ -918,8 +918,9 @@ struct VistaAiutoBea: View {
         }
     }
 
+    /// 26 dic (il signore: «allarme Bea… metticelo»): il tocco leggero, senza click.
     private func grande(_ titolo: String, _ icona: String, pieno: Bool, _ azione: @escaping () -> Void) -> some View {
-        Button(action: azione) {
+        Button { Aptica.click(); azione() } label: {
             Label(titolo, systemImage: icona)
                 .font(.system(size: 16, weight: .bold, design: .monospaced))
                 .frame(maxWidth: .infinity).frame(height: 60)

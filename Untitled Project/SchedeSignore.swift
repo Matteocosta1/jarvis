@@ -1358,7 +1358,7 @@ struct VistaCuoreTelefono: View {
             }
             TastoJarvis(testo: "Come sta il cuore? Chieda a JARVIS", tinta: tinta) { chiedi("Come sta il mio cuore oggi? Guarda battito a riposo e variabilità.") }
             // SOS: avvisa il contatto di emergenza con la posizione, subito
-            Button { confermaSOS = true } label: {
+            Button { Aptica.click(); confermaSOS = true } label: {           // 26 dic (il signore): il tocco leggero, senza click
                 HStack(spacing: 10) {
                     Image(systemName: "sos.circle.fill").font(.system(size: 24))
                     VStack(alignment: .leading, spacing: 1) {

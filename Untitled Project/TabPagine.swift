@@ -1084,7 +1084,7 @@ private struct TabPagineVista: View {
             .foregroundStyle(Olo.ciano)
             .opacity(rete.tipo == .nessuna ? 0.4 : 1)
             Spacer(minLength: 1)
-            TastiTab(lato: 11, spazio: 4, oltre: .bassa, chiudi: {
+            TastiTab(lato: 11, spazio: 5.5, oltre: .bassa, chiudi: {
                 p.chiudi(muto: false)
             }, riduci: {
                 p.stringi(true)
