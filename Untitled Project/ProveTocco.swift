@@ -18,6 +18,8 @@ struct BancoCampioni: View {
         if r.campione == 200 {                                                // l'allarme di Bea, quello vero, a tutto schermo
             VistaAiutoBea(aiuto: AiutoBea(lat: 45.4642, lon: 9.19, prova: true)) { RegistaTocco.condiviso.preso("chiuso") }
                 .environment(\.openURL, OpenURLAction { u in RegistaTocco.condiviso.preso("apre " + (u.scheme ?? "?")); return .handled })
+        } else if r.campione == 201 {                                         // il visore delle foto, quello vero
+            VistaImmagini(immagini: [Immagine(titolo: "Prova", miniatura: "https://127.0.0.1:9/x.jpg", pagina: "https://example.com/")], iniziale: 0)
         } else if let k = r.campione, k < 100 {
             ZStack {
                 Color.black.ignoresSafeArea()
@@ -908,6 +910,38 @@ extension RegistaTocco {
         campione = nil
         UserDefaults.standard.set(prima, forKey: "numeroBea")
         await dormi(0.5)
+        g.palco.libera(true)
+    }
+
+    /// Il reattore piccolo con la tastiera su, e «Apri la pagina» nel visore delle foto.
+    func provaPiccoli() async {
+        guard let g = ganci else { return }
+        for giro in 0..<3 {
+            g.scrivi(true)
+            await dormi(1.6)
+            if giro == 0 { await comanda(["foto": "piccolo"]) }
+            guard let q = await trova("Chiudi la tastiera", "piccolo") else { esito("tocco-leggero", ["dove": "reattore piccolo", "errore": "non trovato"]); break }
+            Aptica.colpiBanco = 0; presi = []
+            await tocco(CGPoint(x: q.midX + CGFloat(giro - 1) * 8, y: q.midY))
+            await dormi(1)
+            esito("tocco-leggero", ["dove": "reattore piccolo", "dx": (giro - 1) * 8, "rett": Self.quadro(q), "leggeri": Aptica.colpiBanco,
+                                    "conClick": presi.filter { $0 == "tick" }.count, "tastiera": g.tastiera()])
+            g.scrivi(false)
+            await dormi(0.8)
+        }
+        g.palco.libera(false)
+        campione = 201
+        await dormi(2)
+        await comanda(["foto": "visore"])
+        if let q = await trova("Apri la pagina", "visore") {
+            Aptica.colpiBanco = 0; presi = []
+            await tocco(CGPoint(x: q.midX, y: q.midY))
+            await dormi(2.5)
+            await comanda(["foto": "visore-dopo"])
+            esito("tocco-leggero", ["dove": "Apri la pagina", "rett": Self.quadro(q), "leggeri": Aptica.colpiBanco, "conClick": presi.filter { $0 == "tick" }.count])
+        } else { esito("tocco-leggero", ["dove": "Apri la pagina", "errore": "non trovato"]) }
+        campione = nil
+        await dormi(0.6)
         g.palco.libera(true)
     }
 

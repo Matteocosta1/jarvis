@@ -1372,7 +1372,7 @@ struct ContentView: View {
     private func toccaReattore(piccolo: Bool) {
         guard !palco.occupato else { return }
         #if DEBUG && os(iOS)
-        if RegistaTocco.acceso { RegistaTocco.condiviso.preso("reattore"); return }
+        if RegistaTocco.acceso { RegistaTocco.condiviso.preso("reattore"); if !piccolo { return } }
         #endif
         tastiera = false                                   // piccolo: chiude la tastiera e basta
         // 26 dic (il signore: «ma sì, mettilo dai, il tocco leggero»): piccolo dà il tocco leggero, senza click; il grande ha già il suo
