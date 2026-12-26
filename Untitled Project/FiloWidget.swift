@@ -485,6 +485,7 @@ private struct SchedaFilo: View {
                     }
                 }
                 .onEnded { v in
+                    if abs(v.translation.width) > abs(v.translation.height) * 1.5 { Filo.condiviso.corre() }
                     if andata { andata = false; return }                        // 15.0 (4): è già andata col dito che si muoveva
                     // 5 dic: un dito del pizzico che va a destra non la manda via
                     if ZoomTab.tocchiFermi || Trascina.condiviso.attiva || GiraModello.attivo { withAnimation(.easeOut(duration: 0.2)) { dx = 0 }; return }
@@ -706,12 +707,17 @@ private struct ArgomentoVista: View {
         Button {
             guard !Filo.condiviso.consumaSveglia() else { return }       // era compatta: il tocco l'ha solo riaperta
             guard !Filo.condiviso.consumaFissa() else { return }         // 21 nov: la pressione lunga ha appena fissato
-            guard !Filo.condiviso.corsa else { return }                  // 26 dic: era uno swipe, non un tocco
             guard !ZoomTab.tocchiFermi else { return }                    // 5 dic: il dito che si alza dal pizzico non apre la sezione
             // 5 dic (il signore, 06:11: «spesso si apre FOTO»; scelta delle 06:12: «solo le foto si toccano»): la riga sopra le foto
             // non apre FOTO; si toccano le foto (il visore). FOTO si apre a voce o dalla sua icona
             guard r.media.isEmpty else { return }
-            if let s = r.sezione { Suoni.tocco(); Regia.condivisa.porta(s) }
+            guard let s = r.sezione else { return }
+            Task { @MainActor in
+                await Task.yield()                                        // in un colpo svelto il movimento arriva insieme al dito che si alza
+                guard !Filo.condiviso.corsa else { return }               // 26 dic: era uno swipe, non un tocco
+                Suoni.tocco()
+                Regia.condivisa.porta(s)
+            }
         } label: {
             HStack(alignment: .firstTextBaseline, spacing: 8) {
                 if let icona = r.icona {

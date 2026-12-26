@@ -163,6 +163,20 @@ extension GestoFascia { var trackpadProva: UIPanGestureRecognizer? { nil } }
     storto(); if !finiti() { storti += 1 }
     if n % 500 == 499 { for id in vivi.keys { b.su(id) }; vivi = [:]; if !b.pulita() { storti += 1 }; PalcoIcone.pagineSopra = false; b.palco.libera(true); b.passa(4); if !b.palco.fisica.cerchi.allSatisfy({ $0.e == 0 || $0.e == 1 }) { storti += 1; print("cerchi a metà, zoppa") } } }
   ck("scimmia zoppa (\(storti) numeri o dita fuori posto, pausa più lunga \(massimo) s)", storti == 0)
+  // 26 dic: una tab che cambia misura a tempo fermo (zoom, una riga in più, «apri» e «riduci»): il dito sulla parte nuova è suo, non delle icone o della
+  // ruota lì sotto; e un'icona che torna scoperta risponde (visto col robot: la tab ingrandita, e il dito girava la ruota)
+  for inverso in [false, true] { b.ordineInverso = inverso; let f = Filo.condiviso, g = Pagine.condivisa
+    let coppie: [(nome: String, piccola: CGRect, grande: CGRect, alta: Bool)] = [
+      (nome: "alta", piccola: CGRect(x: 176, y: 123, width: 212, height: 104), grande: CGRect(x: 92, y: 123, width: 296, height: 204), alta: true),
+      (nome: "bassa", piccola: CGRect(x: 10, y: 425, width: 125, height: 40), grande: CGRect(x: 10, y: 350, width: 187, height: 225), alta: false)]
+    for q in coppie { let scoperte = (0..<27).filter { q.grande.contains(b.icona($0)) && !q.piccola.contains(b.icona($0)) }
+      ck("tab \(q.nome): icone da provare", scoperte.count >= 2, "\(scoperte.count)")
+      for k in scoperte { for cresce in [true, false] { b.casa()
+        func metti(_ r: CGRect, _ su: Bool) { if q.alta { f.visti = su ? [1] : []; f.rettScheda = r } else { g.su = su; g.rett = r } }
+        metti(cresce ? q.piccola : q.grande, true); b.palco.sveglia(per: 0.8); b.passa(5); ck("tempo fermo", CADisplayLink.vivi.isEmpty)
+        metti(cresce ? q.grande : q.piccola, true); b.aperte = []; DIARIO = []; b.tocca(b.icona(k)); b.passa(0.3)
+        ck("tab \(q.nome) \(cresce ? "cresciuta" : "rimpicciolita"), icona \(k)", b.aperte == (cresce ? [] : [k])); ck("pulita tab", b.pulita())
+        metti(.zero, false); b.palco.sveglia(per: 0.8); b.passa(1) } } } }
   b.casa(); b.passa(4); ck("a riposo il tempo si ferma", CADisplayLink.vivi.isEmpty, "\(CADisplayLink.vivi.count)")
   print(ko == 0 ? "TUTTE VERDI" : "KO \(ko)", tot)
 }
