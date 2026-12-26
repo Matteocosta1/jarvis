@@ -12,7 +12,7 @@ struct BancoCampioni: View {
     @ObservedObject private var r = RegistaTocco.condiviso
     static let nomi: [String] = ["chiudi", "x-tondo", "tasti-alta", "tasti-bassa", "vuoto-stark", "vuoto-plain", "vuoto-automatico", "fondo-clear-stark",
                                  "capsula-clear-stark", "x-nuda", "mic-app", "riga-spacer-plain", "tasto-scheda", "x-cerchio-36", "scritta-nuda",
-                                 "vuoto-con-forma", "indietro", "riga-automatica", "cestino-24"]
+                                 "vuoto-con-forma", "indietro", "riga-automatica", "cestino-24", "x-area-forma", "x-area-margini", "x-area-forma-stark"]
 
     var body: some View {
         if let k = r.campione {
@@ -56,6 +56,12 @@ struct BancoCampioni: View {
         case 15: Button(action: ok()) { vuoto.contentShape(Rectangle()) }.buttonStyle(StileStark())
         case 16: BarraSezione(testata: nil, tinta: Color.ciano, testo: "Workshop", indietro: true, chiudi: ok())
         case 17: Button(action: ok()) { HStack { Text("Nome"); Spacer(); Text("12:30") }.foregroundStyle(.white) }.frame(width: 300)
+        case 19: Button(action: ok()) { Image(systemName: "xmark.circle.fill").foregroundStyle(Color.tenue).contentShape(FormaDito()) }
+        case 20:
+            Button(action: ok()) {
+                Image(systemName: "xmark.circle.fill").foregroundStyle(Color.tenue).padding(12).contentShape(Rectangle()).padding(-12)
+            }
+        case 21: Button(action: ok()) { Image(systemName: "xmark.circle.fill").foregroundStyle(Color.tenue).contentShape(FormaDito()) }.buttonStyle(StileStark())
         default: Button(action: ok()) { Image(systemName: "trash").font(.system(size: 12)).foregroundStyle(.red.opacity(0.8)).padding(6) }.buttonStyle(StileStark())
         }
     }
@@ -68,7 +74,103 @@ struct BancoCampioni: View {
     }
 }
 
+/// L'area del dito: almeno 44 × 44 attorno al disegno, anche fuori dal suo riquadro (da provare: iOS la rispetta?).
+private struct FormaDito: Shape {
+    func path(in r: CGRect) -> Path {
+        let w = max(44, r.width), h = max(44, r.height)
+        return Path(CGRect(x: r.midX - w / 2, y: r.midY - h / 2, width: w, height: h))
+    }
+}
+
+/// Una pagina finta dentro la sezione davanti: tasti da bordo a bordo che scorrono. Per i bordi laterali e per la tolleranza di iOS.
+struct BancoPagina: View {
+    @ObservedObject private var r = RegistaTocco.condiviso
+    var body: some View {
+        if r.campione == 100 {
+            ScrollView {
+                VStack(spacing: 10) {
+                    ForEach(0..<40, id: \.self) { i in
+                        Button { RegistaTocco.condiviso.preso("riga\(i)") } label: {
+                            Text("RIGA \(i)").foregroundStyle(.white).frame(maxWidth: .infinity).frame(height: 44).background(Color.ciano.opacity(0.25))
+                        }
+                        .buttonStyle(.plain)
+                    }
+                }
+                .padding(.top, 60)
+            }
+            .background(Color.black)
+            .ignoresSafeArea()
+        }
+    }
+}
+
 extension RegistaTocco {
+    // MARK: la pagina finta: i bordi e la tolleranza
+
+    func provaPagina() async {
+        guard let g = ganci else { return }
+        for quante in [1, 3] {
+            await pulito()
+            if quante == 3 { await apri(.meteo); await apri(.spesa) }
+            await apri(.costi)
+            campione = 100
+            await dormi(0.6)
+            guard let s = lista() else { esito("pagina", ["errore": "nessuna lista"]); campione = nil; return }
+            if quante == 1 { await comanda(["foto": "pagina-finta"]) }
+            func casa() async {
+                s.setContentOffset(CGPoint(x: 0, y: 0), animated: false)
+                if g.naviga.modo != .normale { await fermo(per: 0.4) }
+                await dormi(0.12)
+                presi = []
+            }
+            // i tocchi e lo scorrimento, da ogni distanza dai due bordi
+            for x in [2.0, 6, 10, 14, 18, 21, 26, 100, 367, 372, 375, 379, 383, 387, 391] {
+                await casa()
+                await tocco(CGPoint(x: x, y: 420), durata: 0.06)
+                await dormi(0.1)
+                let premuto = presi.first ?? "niente"
+                await casa()
+                await dita([Self.strada(CGPoint(x: x, y: 560), CGPoint(x: x + 3, y: 400), durata: 0.18, fermo: (0.01, 0.06))])
+                await dormi(0.1)
+                let punti = Double(s.contentOffset.y)
+                esito("pagina-bordo", ["sezioni": quante, "x": x, "tocco": premuto, "scorre": punti, "modo": "\(g.naviga.modo)"])
+                await fermo(per: 0.2)
+            }
+            // dal bordo verso l'interno: la sezione accanto (con tre sezioni) o niente (con una)
+            for (x, v) in [(388.0, -1.0), (380, -1), (374, -1), (368, -1), (5, 1), (13, 1), (19, 1), (25, 1)] {
+                for (corsa, durata) in [(60.0, 0.08), (120, 0.12), (220, 0.25), (150, 0.6)] {
+                    await casa()
+                    let prima = g.pila.voceDavanti?.sezione.nome ?? "-"
+                    await dita([Self.strada(CGPoint(x: x, y: 430), CGPoint(x: x + v * corsa, y: 415), durata: durata)])
+                    await fermo(per: 0.35)
+                    let dopo = g.pila.voceDavanti?.sezione.nome ?? "-"
+                    esito("pagina-lato", ["sezioni": quante, "x": x, "corsa": corsa, "durata": durata, "cambia": prima != dopo, "modo": "\(g.naviga.modo)", "preso": presi])
+                }
+            }
+            // la tolleranza di iOS: un tasto in una pagina che scorre, il dito che scivola
+            if quante == 1 {
+                for d in [3.0, 6, 8, 9, 10, 11, 12, 14, 18] {
+                    var aperti = 0, aperti2 = 0
+                    for v in 0..<4 {
+                        let a = Double(v) * .pi / 2 + 0.35
+                        await casa()
+                        await tocco(CGPoint(x: 200, y: 420), scivola: CGPoint(x: d * cos(a), y: d * sin(a)), durata: 0.08)
+                        await dormi(0.1)
+                        if !presi.isEmpty { aperti += 1 }
+                        await casa()
+                        await tocco(CGPoint(x: 200, y: 420), scivola: CGPoint(x: d, y: 0), durata: 0.08)
+                        await dormi(0.1)
+                        if !presi.isEmpty { aperti2 += 1 }
+                    }
+                    esito("pagina-scivolo", ["d": d, "aperti": aperti, "di-lato": aperti2, "su": 4])
+                }
+            }
+            campione = nil
+            await dormi(0.3)
+        }
+        await pulito()
+    }
+
     // MARK: i campioni
 
     /// Per ogni tasto: una passata in orizzontale e una in verticale; dove risponde.

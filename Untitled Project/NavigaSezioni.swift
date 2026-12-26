@@ -489,6 +489,9 @@ struct StratoSezioniVista<Vista: View>: View {
                 .environment(\.jarvisCoperto, false)
                 .environment(\.materiaOlo, naviga.materia == v.id)        // le pagine web si materializzano anche dentro (OloWeb)
                 .overlay { if naviga.materia == v.id { MaterializzaOlo(web: web) { if naviga.materia == v.id { naviga.materia = nil } } } }
+                #if DEBUG && os(iOS)
+                .overlay { if RegistaTocco.acceso { BancoPagina() } }        // banco del tocco (solo ramo claude/tocco)
+                #endif
                 .modifier(SegueTiro(tiro: tiro, id: v.id, web: web))
                 .modifier(PosaPagina(posa: p, web: web))
                 // PILA: mentre la pagina in mano sale, le altre le stanno attorno (alla sua scala, la pila a sinistra)
