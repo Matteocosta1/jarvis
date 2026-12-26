@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""IL GIRO DI DEBUG: dodici ricerche automatiche dei difetti già capitati almeno una volta in JARVIS, su tutto il codice (iPhone, orologio,
+"""IL GIRO DI DEBUG: tredici ricerche automatiche dei difetti già capitati almeno una volta in JARVIS, su tutto il codice (iPhone, orologio,
 isola, complicazione, voce, i tre file fuori dalle cartelle, le funzioni di Supabase). Gratis, un paio di secondi.
 Trovano punti DA LEGGERE, non errori certi: ognuno si guarda nel codice prima di dire che è un difetto.
   python3 tools/controlli/giro.py              → solo i punti NUOVI rispetto a visti.txt (com'era la 16.0 (1), commit ecf3c3c)
@@ -232,7 +232,13 @@ def simboli():
             elif forte and q not in nostri: yield b, i, f"simbolo che non esiste (o icona disegnata da noi): {q}"
 
 
-GIRI = [attese, chiavi, cicli, collegamenti, risorse, trappole, azioni, occupato, polso, strumenti, tu, simboli]
+def finestra():
+    """I margini della finestra di iOS letti dal codice: dentro un body che si disegna all'avvio, iOS 27 blocca quella vista per sempre (tab alta, 26 dic)."""
+    for b, i, r in righe(IPHONE):
+        if re.search(r"FasciaAlta\.(altezza|fondo|margineAlto)\b|(finestra|window)\??\.safeAreaInsets", r): yield b, i, r.strip()[:160]
+
+
+GIRI = [attese, chiavi, cicli, collegamenti, risorse, trappole, azioni, occupato, polso, strumenti, tu, simboli, finestra]
 VISTI = os.path.join(QUI, "visti.txt")
 
 
