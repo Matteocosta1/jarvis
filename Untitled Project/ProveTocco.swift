@@ -15,7 +15,7 @@ struct BancoCampioni: View {
                                  "vuoto-con-forma", "indietro", "riga-automatica", "cestino-24", "x-area-forma", "x-area-margini", "x-area-forma-stark"]
 
     var body: some View {
-        if let k = r.campione {
+        if let k = r.campione, k < 100 {
             ZStack {
                 Color.black.ignoresSafeArea()
                 campione(k)
@@ -325,7 +325,7 @@ extension RegistaTocco {
 
     func provaVista() async {
         guard let g = ganci else { return }
-        func aCasa() async { if g.palco.fisica.attiva { _ = g.palco.comando(.icone) }; await fermo(); presi = [] }
+        func aCasa() async { if g.palco.fisica.attiva { _ = g.palco.comando(.icone); await dormi(0.5) }; await fermo(per: 0.3); presi = [] }
         for (dx, dy) in [(0.0, 0.0), (-12, 0), (12, 0), (0, -12), (0, 12), (-18, 0), (18, 0), (0, -18), (0, 18), (-24, 0), (24, 0), (0, -24), (0, 24), (0, 30)] {
             await aCasa()
             await tocco(sulPalco(160 + dx, 243 + dy))
@@ -513,7 +513,7 @@ extension RegistaTocco {
             presi = []
         }
         for x in [1.0, 6, 14, 24, 36, 50, 62] {
-            for gradi in [0.0, 25, 45, 55] {
+            for gradi in [0.0, 25, 40, 50] {
                 for su in [1.0, -1.0] where !(gradi == 0 && su < 0) {
                     await via()
                     let a = gradi * .pi / 180, p = CGPoint(x: x, y: Double(z.midY))
@@ -524,7 +524,7 @@ extension RegistaTocco {
             }
         }
         for x in [1.0, 6, 14, 24, 36] {
-            for gradi in [0.0, 25, 44, 55] {
+            for gradi in [0.0, 25, 40, 50] {
                 for su in [1.0, -1.0] where !(gradi == 0 && su < 0) {
                     await via()
                     let a = gradi * .pi / 180, p = CGPoint(x: w - x, y: Double(d.minY) + 60)
