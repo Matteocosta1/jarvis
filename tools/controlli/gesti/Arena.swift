@@ -58,9 +58,27 @@ extension GestoFascia { var trackpadProva: UIPanGestureRecognizer? { nil } }
       _ = b.palco.comando(.apri(b.palco.fisica.cerchi[i].nome)); b.passa(2.5); b.aperte = []; let q = b.palco.fisica.nelCerchio(b.palco.fisica.cerchi[i], j), p = CGPoint(x: 196.5 + q.x, y: 328 + q.y)
       b.corsa(1, p, CGPoint(x: p.x + d * cos(a), y: p.y + d * sin(a)), passi: 4); b.passa(0.05); if b.aperte == [g.icone[j]] { bene += 1 }; b.casa() }
       ck("nel cerchio \(i) l'icona \(j) col dito che scivola di \(Int(d)): \(bene) su 4" + s, bene == 4) } } }
+    // le pinzate (26 dic): dita larghe, due dita su due cerchi, il pollice che resta giù, il tocco subito dopo, due mani su due cerchi
+    func stringi(_ a: CGPoint, _ z: CGPoint, _ q: Double) { b.giu(1, a); b.passa(0.03); b.giu(2, z); for i in 1...30 { let u = q * Double(i) / 30 / 2; b.muove(1, CGPoint(x: a.x + (z.x - a.x) * u, y: a.y + (z.y - a.y) * u)); b.muove(2, CGPoint(x: z.x + (a.x - z.x) * u, y: z.y + (a.y - z.y) * u)); b.passa(1.0/120) }; b.su(1); b.passa(0.03); b.su(2); b.passa(1.2) }
+    for (a, z) in [(CGPoint(x: 20, y: 330), CGPoint(x: 372, y: 326)), (CGPoint(x: 60, y: 200), CGPoint(x: 330, y: 450)), (CGPoint(x: 300, y: 170), CGPoint(x: 90, y: 480))] {
+      stringi(a, z, 0.4); ck("stringe a dita larghe: solo il reattore" + s, !b.palco.fisica.fuori && !b.palco.ruota.vivo && b.aperte.isEmpty); b.casa()
+      _ = b.palco.comando(.cerchi); b.passa(2.2); stringi(a, z, 0.4); ck("dai cerchi, stringe a dita larghe: le icone" + s, !b.palco.fisica.attiva && b.palco.fisica.fuori && b.aperte.isEmpty); b.casa() }
+    for ferma in [0.05, 0.3, 0.5, 1.2] { _ = b.palco.comando(.cerchi); b.passa(2.2); b.aperte = []; let g = b.palco.fisica.cerchi[1], c = CGPoint(x: 196.5 + g.x, y: 328 + g.y)
+      b.giu(1, CGPoint(x: c.x, y: c.y + 50)); b.passa(0.02); b.giu(2, CGPoint(x: c.x + 20, y: c.y - 20)); for i in 1...24 { b.muove(2, CGPoint(x: c.x + 20 + Double(i) * 2.4, y: c.y - 20 - Double(i) * 2.4)); b.passa(1.0/120) }; b.su(2); b.passa(ferma); b.su(1); b.passa(0.6)
+      ck("il pollice che resta giù \(ferma) s non apre niente" + s, b.aperte.isEmpty && g.meta == 1); ck("pulita pollice", b.pulita()); b.casa() }
+    do { b.giu(1, CGPoint(x: 160, y: 328)); b.giu(2, CGPoint(x: 232, y: 328)); for i in 1...20 { b.muove(1, CGPoint(x: 160 - Double(i) * 3, y: 328)); b.muove(2, CGPoint(x: 232 + Double(i) * 3, y: 328)); b.passa(1.0/120) }; b.su(1); b.su(2); b.passa(0.12)
+      let g = b.palco.fisica.cerchi[2]; b.tocca(CGPoint(x: 196.5 + g.x, y: 328 + g.y)); b.passa(1); ck("un tocco 0,12 s dopo il pizzico vale" + s, g.meta == 1); b.casa() }
+    do { _ = b.palco.comando(.cerchi); b.passa(2.2); let g = b.palco.fisica.cerchi[1], h = b.palco.fisica.cerchi[3], c = CGPoint(x: 196.5 + g.x, y: 328 + g.y), k = CGPoint(x: 196.5 + h.x, y: 328 + h.y)
+      b.giu(1, CGPoint(x: c.x - 15, y: c.y)); b.passa(0.02); b.giu(3, CGPoint(x: k.x - 15, y: k.y)); b.passa(0.03); b.giu(2, CGPoint(x: c.x + 15, y: c.y)); b.passa(0.02); b.giu(4, CGPoint(x: k.x + 15, y: k.y))
+      for i in 1...24 { let e = Double(i) * 1.6; b.muove(1, CGPoint(x: c.x - 15 - e, y: c.y)); b.muove(2, CGPoint(x: c.x + 15 + e, y: c.y)); b.muove(3, CGPoint(x: k.x - 15 - e, y: k.y)); b.muove(4, CGPoint(x: k.x + 15 + e, y: k.y)); b.passa(1.0/120) }
+      for id in 1...4 { b.su(id) }; b.passa(1); ck("due mani, due cerchi insieme" + s, g.meta == 1 && h.meta == 1 && b.aperte.isEmpty, "\(String(describing: g.meta)) \(String(describing: h.meta))"); ck("pulita due mani", b.pulita()); b.casa() }
     // dai bordi verso dentro
     for (da, a, chi) in [(CGPoint(x: 5, y: 500), CGPoint(x: 90, y: 505), "TAB BASSA"), (CGPoint(x: 50, y: 415), CGPoint(x: 130, y: 420), "TAB BASSA"), (CGPoint(x: 388, y: 160), CGPoint(x: 300, y: 165), "TAB ALTA")] {
       for passi in [2, 5, 12] { b.corsa(1, da, a, passi: passi); ck("bordo \(da) in \(passi)" + s, DIARIO.filter { $0 == chi }.count == 1 && b.aperte.isEmpty && !DIARIO.contains("scatto")); ck("pulita bordo", b.pulita()); b.casa() } }
+    // il pollice storto (26 dic): dalle due fasce, fino a 53 gradi in su o in giù, la tab esce; oltre i 60 il gesto è della pagina
+    for gradi in [-65.0, -53, -48, -40, 0, 40, 48, 53, 65] { for passi in [3, 8] { let u = gradi * .pi / 180, si = abs(gradi) < 60
+      b.corsa(1, CGPoint(x: 388, y: 175), CGPoint(x: 388 - 90 * cos(u), y: 175 + 90 * sin(u)), passi: passi); ck("dal bordo destro a \(Int(gradi)) gradi in \(passi)" + s, DIARIO.contains("TAB ALTA") == si && b.aperte.isEmpty); ck("pulita gradi", b.pulita()); b.casa()
+      b.corsa(1, CGPoint(x: 5, y: 500), CGPoint(x: 5 + 90 * cos(u), y: 500 + 90 * sin(u)), passi: passi); ck("dal bordo sinistro a \(Int(gradi)) gradi in \(passi)" + s, DIARIO.contains("TAB BASSA") == si && b.aperte.isEmpty); ck("pulita gradi 2", b.pulita()); b.casa() } }
     // BIOMETRICS aperto: dal bordo la sua ruota, veloce o piano
     for passi in [2, 4, 12] { _ = b.palco.comando(.apri("BIOMETRICS")); b.passa(2.5); DIARIO = []; let g = b.palco.fisica.cerchi[0]; let c = CGPoint(x: 196.5 + g.x, y: 328 + g.y)
       b.corsa(1, CGPoint(x: max(4, c.x - g.r * 0.75), y: c.y - 8), CGPoint(x: c.x + 20, y: c.y - g.r * 0.7), passi: passi); ck("ruota di BIOMETRICS in \(passi)" + s, !DIARIO.contains("TAB BASSA") && b.aperte.isEmpty, "r \(g.r) c \(c)"); ck("pulita bio", b.pulita()); b.casa() }
