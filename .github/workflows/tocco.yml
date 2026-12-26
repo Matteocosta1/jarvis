@@ -210,8 +210,16 @@ jobs:
       - name: Accende un iPhone 15 Pro (intanto si compila)
         run: |
           mkdir -p esiti /tmp/tocco; xcodebuild -version | tee esiti/xcode.txt
-          # il formato del progetto è quello di Xcode 27: per questo Xcode si abbassa il numero (solo qui)
-          sed -i '' -e 's/objectVersion = 90;/objectVersion = 77;/' -e 's/preferredProjectObjectVersion = 90;/preferredProjectObjectVersion = 77;/' "Untitled Project.xcodeproj/project.pbxproj"
+          # solo qui: il progetto scritto come lo legge Xcode 26 (quello vero è di Xcode 27), e senza l'orologio, che a queste prove non serve
+          python3 - <<'PY'
+          import re
+          p = "Untitled Project.xcodeproj/project.pbxproj"; s = open(p, encoding="utf-8").read()
+          s = s.replace("objectVersion = 90;", "objectVersion = 77;").replace("preferredProjectObjectVersion = 90;", "preferredProjectObjectVersion = 77;")
+          s = s.replace("dstSubfolder = PlugIns;", "dstSubfolderSpec = 13;").replace("dstSubfolder = Product;", "dstSubfolderSpec = 16;")
+          for r in ("6303067230785BD8005C3D6F /* PBXTargetDependency */,", "6303067730785BD8005C3D6F /* Embed Watch Content */,"):
+              n = len(s); s = re.sub(r"\n[ \t]*" + re.escape(r), "", s); print("tolta" if len(s) < n else "NON TROVATA", r)
+          open(p, "w", encoding="utf-8").write(s)
+          PY
           echo "${{ matrix.g.nome }} · ${{ matrix.g.ramo }} · $(git rev-parse --short HEAD)" > esiti/gruppo.txt
           for RT in iOS-18-6 iOS-18-5; do
             UDID=$(xcrun simctl create "Tocco" com.apple.CoreSimulator.SimDeviceType.iPhone-15-Pro "com.apple.CoreSimulator.SimRuntime.$RT") && break
@@ -233,8 +241,14 @@ jobs:
       - name: Compila JARVIS (versione di prova)
         run: |
           set -o pipefail
+          # il compilatore più vecchio si arrende prima sulle espressioni lunghe: gli si dà più spazio
+          echo 'let a = 1' > /tmp/solo.swift; LARGO=""
+          for f in "-Xfrontend -solver-memory-threshold -Xfrontend 6000000000" "-Xfrontend -solver-scope-threshold=100000000" "-Xfrontend -solver-trail-threshold=6400000000"; do
+            xcrun -sdk iphonesimulator swiftc -target arm64-apple-ios17.6-simulator $f -typecheck /tmp/solo.swift > /dev/null 2>&1 && LARGO="$LARGO $f"
+          done
+          echo "opzioni in più:$LARGO"
           xcodebuild -project "Untitled Project.xcodeproj" -scheme "Untitled Project" -configuration Debug -destination "id=$UDID" \
-            -derivedDataPath dd CODE_SIGNING_ALLOWED=NO -skipPackagePluginValidation -skipMacroValidation build > app-build.log 2>&1 || { grep -E "error: " app-build.log | sort -u | head -60 | tee esiti/errori.txt; tail -40 app-build.log > esiti/app-build-fine.txt; exit 1; }
+            -derivedDataPath dd CODE_SIGNING_ALLOWED=NO -skipPackagePluginValidation -skipMacroValidation "OTHER_SWIFT_FLAGS=\$(inherited)$LARGO" -IDEBuildingContinueBuildingAfterErrors=YES build > app-build.log 2>&1 || { grep -E "error: " app-build.log | sort -u | head -60 | tee esiti/errori.txt; tail -40 app-build.log > esiti/app-build-fine.txt; exit 1; }
           grep -E "BUILD" app-build.log
 
       - name: Installa
