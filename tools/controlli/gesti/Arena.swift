@@ -1,0 +1,101 @@
+import Foundation
+@MainActor final class Banco {
+  let w = UIWindow(), palco = PalcoIcone(); var aperte: [Int] = [], ordineInverso = false; var mani: [Int: UITouch] = [:]
+  var stato: [ObjectIdentifier: [UITouch: CGPoint]] = [:]; var falliti: Set<ObjectIdentifier> = []; var ultimo: [ObjectIdentifier: (CGPoint, Double)] = [:]
+  init() {
+    FasciaAlta.finestra = w
+    func lista(_ n: String, _ q: Int) -> [String] { Array(repeating: n, count: q) }
+    let gruppi: [String] = lista("BIOMETRICS", 6) + lista("OPERATIONS", 5) + lista("PERCEPTION", 5) + lista("ENGINEERING", 6) + lista("INTELLIGENCE", 5)
+    let inizio = 0.75 * Double.pi, fine = 2.25 * Double.pi, vuoto = 0.04 * 2 * Double.pi, utile = (fine - inizio) - vuoto * 3, passo = utile / 21
+    var ang: [Double] = [], a = inizio
+    for k in 0..<22 { if k > 0 && gruppi[k] != gruppi[k-1] { a += vuoto }; ang.append(a); a += passo }
+    for j in 0..<5 { ang.append(2.5 * Double.pi + (Double(j) - 2) * passo) }
+    palco.prepara(gruppi.enumerated().map { (gruppo: $1, icona: "x", nome: "n\($0)") }, angoli: ang)
+    palco.rett = CGRect(x: 196.5 - 186, y: 142, width: 372, height: 372); palco.lato = 372
+    Pagine.condivisa.anello = (rett: palco.rett, raggio: 160, lato: 372)
+    palco.apri = { [unowned self] k in aperte.append(k); palco.sezioneAperta(); palco.libera(false) }
+    palco.installa(); palco.libera(true)
+    GestoFascia.filo.rett = CGRect(x: 355, y: 118, width: 38, height: 120); GestoFascia.filo.installa()
+    GestoFascia.pagine.rett = CGRect(x: 0, y: 384, width: 64, height: 240); GestoFascia.pagine.installa(); GestoFascia.pagine.apri = { DIARIO.append("TAB BASSA") }
+  }
+  func passa(_ s: Double) { let n = Int((s * 120).rounded()); for _ in 0..<n { OROLOGIO += 1.0/120; for l in CADisplayLink.vivi { l.timestamp = OROLOGIO; l.targetTimestamp = OROLOGIO + 1.0/120; (l.chi as? Battibile)?.batte(l.sel, l) } } }
+  var gesti: [UIGestureRecognizer] { ordineInverso ? w.gesti.reversed() : w.gesti }
+  func giu(_ id: Int, _ p: CGPoint) { let t = UITouch(p); mani[id] = t
+    for g in gesti { guard g.delegate?.gestureRecognizer(g, shouldReceive: t) ?? true, !falliti.contains(ObjectIdentifier(g)) else { continue }
+      if let m = g as? UIPanGestureRecognizer { if m.tocchi.count >= m.maximumNumberOfTouches || !g.allowedTouchTypes.isEmpty { continue }; if g === GestoFascia.filo.trackpadProva { continue } }
+      g.tocchi.append(t); stato[ObjectIdentifier(g), default: [:]][t] = p; g.touchesBegan([t], with: UIEvent()) } }
+  func muove(_ id: Int, _ p: CGPoint) { guard let t = mani[id] else { return }; t.p = p
+    for g in gesti where g.tocchi.contains(t) { g.touchesMoved([t], with: UIEvent())
+      if let m = g as? UIPanGestureRecognizer, let da = stato[ObjectIdentifier(g)]?[t] { m.tr = p - da
+        let u = ultimo[ObjectIdentifier(g)] ?? (da, OROLOGIO - 1.0/120); let dt = max(1.0/240, OROLOGIO - u.1); m.vel = CGPoint(x: (p.x - u.0.x) / dt, y: (p.y - u.0.y) / dt); ultimo[ObjectIdentifier(g)] = (p, OROLOGIO)
+        if g.state == .possible, hypot(m.tr.x, m.tr.y) >= 10 { if g.delegate!.gestureRecognizerShouldBegin(g) { g.state = .began; m.manda() } else { g.state = .failed; falliti.insert(ObjectIdentifier(g)) } }
+        else if g.state == .began || g.state == .changed { g.state = .changed; m.manda() } } } }
+  func su(_ id: Int, cancella: Bool = false) { guard let t = mani.removeValue(forKey: id) else { return }
+    for g in gesti where g.tocchi.contains(t) { if cancella { g.touchesCancelled([t], with: UIEvent()) } else { g.touchesEnded([t], with: UIEvent()) }
+      g.tocchi.removeAll { $0 == t }; stato[ObjectIdentifier(g)]?[t] = nil
+      if g.tocchi.isEmpty { if g is UIPanGestureRecognizer { if g.state == .began || g.state == .changed { g.state = cancella ? .cancelled : .ended; g.manda() } }; g.reset(); g.state = .possible; ultimo[ObjectIdentifier(g)] = nil } }
+    if mani.isEmpty { falliti = [] } }
+  func corsa(_ id: Int, _ a: CGPoint, _ b: CGPoint, passi: Int) { giu(id, a); passa(1.0/60); for i in 1...passi { let k = CGFloat(i) / CGFloat(passi); muove(id, CGPoint(x: a.x + (b.x - a.x) * k, y: a.y + (b.y - a.y) * k)); passa(1.0/120) }; su(id); passa(0.02) }
+  func tocca(_ p: CGPoint) { giu(1, p); passa(0.06); su(1); passa(0.03) }
+  func icona(_ k: Int) -> CGPoint { CGPoint(x: 196.5 + 160 * cos(palco.angoli[k]), y: 328 + 160 * sin(palco.angoli[k])) }
+  func pulita() -> Bool { passa(0.2); return palco.dita == 0 && !palco.tiene && !palco.occupato && !palco.alLavoroColDito }
+  func casa() { for id in Array(mani.keys) { su(id) }; PalcoIcone.pagineSopra = false; palco.libera(true); _ = palco.comando(.icone); passa(5); DIARIO = []; aperte = [] }
+}
+extension GestoFascia { var trackpadProva: UIPanGestureRecognizer? { nil } }
+@MainActor func arena() {
+  let b = Banco(); var ko = 0, tot = 0
+  func ck(_ n: String, _ v: Bool, _ extra: String = "") { tot += 1; if !v { ko += 1; print("KO", n, extra, DIARIO, b.aperte) } }
+  for inverso in [false, true] { b.ordineInverso = inverso; b.casa(); let s = inverso ? " (ordine inverso)" : ""
+    for k in 0..<27 { b.tocca(b.icona(k)); ck("tocco icona \(k)" + s, b.aperte == [k], ""); ck("pulita \(k)", b.pulita()); b.casa() }
+    // ogni icona: il dito che gira la ruota lungo il cerchio non apre niente e non chiama tab
+    for k in stride(from: 0, to: 27, by: 1) { let a = b.palco.angoli[k]; b.giu(1, b.icona(k)); for i in 1...30 { let t = a + Double(i) * 0.03; b.muove(1, CGPoint(x: 196.5 + 160 * cos(t), y: 328 + 160 * sin(t))); b.passa(1.0/120) }; b.su(1); b.passa(0.1)
+      ck("giro da \(k)" + s, b.aperte.isEmpty && !DIARIO.contains("TAB BASSA") && !DIARIO.contains("TAB ALTA") && DIARIO.contains("scatto")); ck("pulita giro", b.pulita()); b.casa() }
+    // dai bordi verso dentro
+    for (da, a, chi) in [(CGPoint(x: 5, y: 500), CGPoint(x: 90, y: 505), "TAB BASSA"), (CGPoint(x: 50, y: 415), CGPoint(x: 130, y: 420), "TAB BASSA"), (CGPoint(x: 388, y: 160), CGPoint(x: 300, y: 165), "TAB ALTA")] {
+      for passi in [2, 5, 12] { b.corsa(1, da, a, passi: passi); ck("bordo \(da) in \(passi)" + s, DIARIO.filter { $0 == chi }.count == 1 && b.aperte.isEmpty && !DIARIO.contains("scatto")); ck("pulita bordo", b.pulita()); b.casa() } }
+    // BIOMETRICS aperto: dal bordo la sua ruota, veloce o piano
+    for passi in [2, 4, 12] { _ = b.palco.comando(.apri("BIOMETRICS")); b.passa(2.5); DIARIO = []; let g = b.palco.fisica.cerchi[0]; let c = CGPoint(x: 196.5 + g.x, y: 328 + g.y)
+      b.corsa(1, CGPoint(x: max(4, c.x - g.r * 0.75), y: c.y - 8), CGPoint(x: c.x + 20, y: c.y - g.r * 0.7), passi: passi); ck("ruota di BIOMETRICS in \(passi)" + s, !DIARIO.contains("TAB BASSA") && b.aperte.isEmpty, "r \(g.r) c \(c)"); ck("pulita bio", b.pulita()); b.casa() }
+    // le pagine olografiche davanti
+    PalcoIcone.pagineSopra = true; b.tocca(b.icona(8)); b.corsa(1, b.icona(8), CGPoint(x: 250, y: 200), passi: 10); ck("sotto la PILA niente" + s, b.aperte.isEmpty && DIARIO.isEmpty); PalcoIcone.pagineSopra = false; b.tocca(b.icona(8)); ck("tolta la PILA torna", b.aperte == [8]); b.casa()
+    // la foto della chat davanti
+    FotoOcchi.condivise.dallaChat = 1; b.tocca(b.icona(3)); b.corsa(1, CGPoint(x: 388, y: 160), CGPoint(x: 300, y: 165), passi: 6); b.corsa(1, CGPoint(x: 5, y: 500), CGPoint(x: 90, y: 505), passi: 6); ck("sotto la foto niente" + s, b.aperte.isEmpty && DIARIO.isEmpty); FotoOcchi.condivise.dallaChat = nil; b.casa()
+    // dito perso e dito nuovo
+    b.giu(1, b.icona(4)); b.passa(0.05); b.palco.libera(false); b.palco.libera(true); b.giu(2, b.icona(20)); b.passa(0.03); b.su(1); b.passa(0.03); b.su(2); b.passa(0.05); ck("il dito nuovo vale anche se il vecchio si alza dopo" + s, b.aperte == [20]); ck("pulita perso", b.pulita()); b.casa()
+    // a voce con le pagine davanti, poi si libera
+    PalcoIcone.pagineSopra = true; ck("a voce sotto la PILA: preso", b.palco.comando(.cerchi)); b.passa(0.3); PalcoIcone.pagineSopra = false; b.passa(1); ck("a voce dopo la PILA: i cerchi", b.palco.fisica.vista == 1); b.casa()
+    // icona toccata mentre JARVIS lavora (rifiutata): il cerchio resta aperto
+    let apri = b.palco.apri; b.palco.apri = { _ in }; _ = b.palco.comando(.apri("OPERATIONS")); b.passa(2.5); let g = b.palco.fisica.cerchi[1], q = b.palco.fisica.nelCerchio(g, 2); b.tocca(CGPoint(x: 196.5 + q.x, y: 328 + q.y)); b.passa(1); ck("rifiutata: il cerchio resta" + s, g.e == 1); b.palco.apri = apri; b.casa()
+    // pizzico
+    b.giu(1, CGPoint(x: 150, y: 300)); b.giu(2, CGPoint(x: 240, y: 360)); for i in 1...20 { b.muove(1, CGPoint(x: 150 - Double(i) * 4, y: 300 - Double(i) * 2)); b.muove(2, CGPoint(x: 240 + Double(i) * 4, y: 360 + Double(i) * 2)); b.passa(1.0/120) }; b.su(1); b.su(2); b.passa(1.5); ck("pizzico: i cerchi" + s, b.palco.fisica.vista == 1 && b.aperte.isEmpty && !DIARIO.contains("TAB BASSA")); ck("pulita pizzico", b.pulita()); b.casa()
+    // pizzico che comincia col dito nella fascia di sinistra
+    b.giu(1, CGPoint(x: 30, y: 470)); b.giu(2, CGPoint(x: 90, y: 430)); for i in 1...20 { b.muove(1, CGPoint(x: 30 + Double(i) * 1.2, y: 470 - Double(i) * 0.8)); b.muove(2, CGPoint(x: 90 - Double(i) * 1.2, y: 430 + Double(i) * 0.8)); b.passa(1.0/120) }; b.su(1); b.su(2); b.passa(1); ck("pizzico dalla fascia: niente tab" + s, !DIARIO.contains("TAB BASSA")); b.casa()
+  }
+  // la scimmia: 6.000 gesti a caso, con pagine che vanno e vengono
+  var r = SystemRandomNumberGenerator(); var seme: UInt64 = 88172645463325252; func caso() -> Double { seme ^= seme << 13; seme ^= seme >> 7; seme ^= seme << 17; return Double(seme % 1_000_000) / 1_000_000 }; _ = r.next()
+  var vivi: [Int: CGPoint] = [:], prossimo = 10, male = 0
+  for n in 0..<60_000 { let c = caso()
+    if c < 0.08, vivi.count < 4 { prossimo += 1; let p = CGPoint(x: caso() * 393, y: 100 + caso() * 520); vivi[prossimo] = p; b.giu(prossimo, p) }
+    else if c < 0.8 { for (id, p) in vivi { let q = CGPoint(x: p.x + (caso() - 0.5) * 24, y: p.y + (caso() - 0.5) * 24); vivi[id] = q; b.muove(id, q) } }
+    else if c < 0.86, let id = vivi.keys.sorted().first { vivi[id] = nil; b.su(id, cancella: caso() < 0.1) }
+    else if c < 0.862 { PalcoIcone.pagineSopra.toggle() } else if c < 0.866 { b.palco.libera(caso() < 0.7) } else if c < 0.868 { b.palco.coperto = caso() < 0.3 } else if c < 0.87 { b.palco.chat = caso() < 0.2 } else if c < 0.874 { _ = b.palco.comando([.icone, .cerchi, .reattore, .apri("PERCEPTION"), .chiudi(nil), .vista][Int(caso() * 6)]) }
+    b.passa(1.0/120)
+    if n % 500 == 499 { for id in vivi.keys { b.su(id) }; vivi = [:]; if !b.pulita() { male += 1; if male < 4 { print("scimmia sporca", b.palco.dita, b.palco.tiene) } }; b.palco.coperto = false; b.palco.chat = false; PalcoIcone.pagineSopra = false; b.palco.libera(true); b.passa(4); if !b.palco.fisica.cerchi.allSatisfy({ $0.e == 0 || $0.e == 1 }) { male += 1; print("cerchi a metà") } } }
+  ck("scimmia (\(male))", male == 0)
+  // la scimmia zoppa: i fotogrammi arrivano a caso (due uguali, in ritardo, dopo una pausa lunga). Mai un numero non valido, mai un dito appeso
+  var storti = 0, massimo = 0.0
+  func storto() { let q = caso(); let d = q < 0.12 ? 0 : q < 0.6 ? 1.0/120 : q < 0.8 ? 1.0/60 : q < 0.9 ? 1.0/24 : q < 0.97 ? 0.25 : q < 0.995 ? 1.4 : 40
+    OROLOGIO += d; massimo = max(massimo, d)
+    for l in CADisplayLink.vivi { l.timestamp = OROLOGIO; l.targetTimestamp = OROLOGIO + (caso() < 0.1 ? 0 : 1.0/120); (l.chi as? Battibile)?.batte(l.sel, l) } }
+  func finiti() -> Bool { let f = b.palco.fisica; return f.cerchi.allSatisfy { $0.x.isFinite && $0.y.isFinite && $0.r.isFinite && $0.e.isFinite && $0.giro.isFinite } && b.palco.ruota.giro.isFinite && b.palco.ruota.lente.isFinite && f.presenza.allSatisfy { $0.isFinite && $0 >= -0.001 && $0 <= 1.001 } && f.premeAlta.isFinite && f.premeBassa.isFinite && abs(b.palco.ruota.giro) < 10_000 }
+  for n in 0..<60_000 { let c = caso()
+    if c < 0.08, vivi.count < 4 { prossimo += 1; let p = CGPoint(x: caso() * 393, y: 100 + caso() * 520); vivi[prossimo] = p; b.giu(prossimo, p) }
+    else if c < 0.8 { for (id, p) in vivi { let q = CGPoint(x: p.x + (caso() - 0.5) * 60, y: p.y + (caso() - 0.5) * 60); vivi[id] = q; b.muove(id, q) } }
+    else if c < 0.86, let id = vivi.keys.sorted().first { vivi[id] = nil; b.su(id, cancella: caso() < 0.1) }
+    else if c < 0.862 { PalcoIcone.pagineSopra.toggle() } else if c < 0.866 { b.palco.libera(caso() < 0.7) } else if c < 0.874 { _ = b.palco.comando([.icone, .cerchi, .reattore, .apri("INTELLIGENCE"), .chiudi(nil), .vista][Int(caso() * 6)]) }
+    storto(); if !finiti() { storti += 1 }
+    if n % 500 == 499 { for id in vivi.keys { b.su(id) }; vivi = [:]; if !b.pulita() { storti += 1 }; PalcoIcone.pagineSopra = false; b.palco.libera(true); b.passa(4); if !b.palco.fisica.cerchi.allSatisfy({ $0.e == 0 || $0.e == 1 }) { storti += 1; print("cerchi a metà, zoppa") } } }
+  ck("scimmia zoppa (\(storti) numeri o dita fuori posto, pausa più lunga \(massimo) s)", storti == 0)
+  b.casa(); b.passa(4); ck("a riposo il tempo si ferma", CADisplayLink.vivi.isEmpty, "\(CADisplayLink.vivi.count)")
+  print(ko == 0 ? "TUTTE VERDI" : "KO \(ko)", tot)
+}

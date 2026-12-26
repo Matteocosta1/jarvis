@@ -1,0 +1,11 @@
+jarvis TS18048 'turno.fotoTutte' is possibly 'undefined'.
+jarvis TS2339 Property 'categoria' does not exist on type '{}'.
+jarvis TS2339 Property 'fatto' does not exist on type '{}'.
+jarvis TS2345 Argument of type '{ link: string; destinazione: string; dominio: string; eta_dominio_giorni: number | null; segnali: string[]; esito: string; }' is not assignab
+jarvis TS2503 Cannot find namespace 'Deno'.
+jarvis-ascolto TS2322 Type 'Uint8Array<ArrayBufferLike>' is not assignable to type 'BlobPart'.
+jarvis-file TS2709 Cannot use namespace 'PDFDocument' as a type.
+jarvis-file TS2709 Cannot use namespace 'PDFFont' as a type.
+jarvis-file TS2709 Cannot use namespace 'PDFPage' as a type.
+jarvis-file TS2709 Cannot use namespace 'Zippable' as a type.
+social-token TS2451 Cannot redeclare block-scoped variable 'URL'.

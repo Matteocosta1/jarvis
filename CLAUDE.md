@@ -2,6 +2,8 @@
 
 App di Alessandro: iPhone, Apple Watch (con complicazione) e Mac (la stessa app iPhone installata da TestFlight). Il cervello è su Supabase (progetto "Discosizer Serate"). Le scelte su JARVIS le approva **solo Alessandro**.
 
+- **Da dove si parte, in una chat nuova:** `docs/DOSSIER-JARVIS.md` (stato, come si fa ogni cosa, errori già fatti, cose in sospeso), poi `bash tools/controlli/prepara.sh` e `bash tools/controlli/tutto.sh`
+  (tutte le prove sul codice vero, gratis, un minuto). All'inizio si osserva e si risponde: niente modifiche né pubblicazioni finché non le chiede lui.
 - **Ramo di Xcode:** quello dell'ultima build in corso (oggi `claude/build-23`). Se non è chiaro, chiederlo prima di fare push.
 - **Version** e **Build** li decide il signore a ogni carico (3 dic: 14.0 (1), la MARK XIV; 10 dic: 15.0 (1), la MARK XV; 23 dic: 16.0 (1), la MARK XVI: a ogni MARK nuova la build riparte da 1); senza sue indicazioni la versione resta e sale la build, uguale su iPhone, Watch e complicazione (sempre dopo averglielo chiesto).
 - Ogni novità va fatta insieme su iPhone e Apple Watch (stessa build), tranne ciò che l'orologio non può fare (es. fotocamera).
@@ -9,7 +11,7 @@ App di Alessandro: iPhone, Apple Watch (con complicazione) e Mac (la stessa app 
 - Il cervello (Edge Function su Supabase) si pubblica solo col suo via.
 - **Il clone del cervello è di un'altra chat** («cervello digitale», 25 dic 2026): il ramo `cervello/clone` e la funzione `jarvis-cervello` da qui non si uniscono e non si pubblicano. Quando si pubblica un cervello nuovo glielo si dice, perché il clone va riallineato.
 - **`GEMINI_API_KEY_CLONE` è solo del clone** (progetto Google a parte): JARVIS non la usa mai, nemmeno di riserva a quota finita. I termini di Google vietano di aggirare i limiti.
-- Registro delle build: `docs/REGISTRO-BUILD.md` (aggiornarlo a ogni build). Dossier generale: `docs/DOSSIER-JARVIS.md`.
+- Registro delle build: `docs/REGISTRO-BUILD.md` (aggiornarlo a ogni build, voce nuova in fondo). Dossier: `docs/DOSSIER-JARVIS.md` (la sezione 2, «A che punto siamo», si aggiorna a ogni consegna).
 
 ## ⚠️ REGOLA FONDAMENTALE (25 nov 2026, dopo il disastro: spesa API moltiplicata, 4 build e 12 cervelli buttati)
 Il signore: «stampatela in testa, deve valere su tutti i modelli». Prima di qualsiasi altra regola:
@@ -35,7 +37,7 @@ Novembre: ~2.130 minuti di controlli su questo repo (226 Compila: 162 verdi, 24 
    - mai `[compila]` per provare un'idea, mai due di fila, mai un push mentre un Compila è in corso (lo annulla e i minuti sono buttati);
    - se il controllo è rosso: trovare e correggere tutta la famiglia di errori prima di ricompilare, mai a tentativi;
    - `[prova]` e gli altri workflow a pagamento solo col suo via.
-2. **Crediti API** (200 $/mese nell'organizzazione Console di Matteo, condivisi con le altre app; arrivano col pagamento dell'abbonamento Ultra, **il 30 di ogni mese verso le 14** (30 nov: 200 $ nuovi alle 14:03, scadono il 30 dic), e quello che avanza scade dopo circa un mese senza rimborso; saldo vero: Console › Fatturazione (ricaricare la pagina): al 30 nov 16:18 **294,72 $** = 200 nuovi + 94,72 del ciclo prima che scadono il 3 dic; il numero in alto a destra nella Console è credito, non un addebito; la stima dai token di JARVIS è affidabile): pubblicazioni del cervello (la prova generale fa chiamate vere), prove, replay e voce si fanno solo dopo avergli detto la stima del costo e avuto il suo via.
+2. **Crediti API** (200 $/mese nell'organizzazione Console di Matteo, condivisi con le altre app; arrivano col pagamento dell'abbonamento Ultra, **il 30 di ogni mese verso le 14** (30 nov: 200 $ nuovi alle 14:03, scadono il 30 dic), e quello che avanza scade dopo circa un mese senza rimborso; saldo vero: Console › Fatturazione (ricaricare la pagina): al 30 nov 16:18 **294,72 $** = 200 nuovi + 94,72 del ciclo prima che scadono il 3 dic; il numero in alto a destra nella Console è credito, non un addebito; la stima dai token di JARVIS è affidabile; **26 dic: il credito è finito dal 21, torna il 30 dic verso le 14**): pubblicazioni del cervello (la prova generale fa chiamate vere), prove, replay e voce si fanno solo dopo avergli detto la stima del costo e avuto il suo via.
 3. **Report subito**: dopo ogni azione che consuma minuti GitHub o crediti API, un report breve: cosa è stato fatto, quanto è costato (minuti, $ stimati), quanto è stato usato nel mese e quanto resta. Se una spesa cresce troppo (×2 o più rispetto al solito), avvisarlo prima di continuare.
 4. **Sezione Costi dell'app**: i consumi (GitHub e API) vanno tenuti aggiornati anche lì, così li vede dal telefono.
 
@@ -90,6 +92,8 @@ Ogni controllo guardava da un lato diverso e una parte degli errori nasceva dall
      `.github/prove/estrai.py` prende i pezzi da Regia, ModelloApp e SezioneApp, `.github/prove/ProvaVoce.swift` dice cosa deve
      succedere). Una frase a voce nuova o cambiata → si aggiunge a ProvaVoce. Se estrai.py si ferma, un pezzo ha cambiato nome:
      si aggiorna la prova insieme al codice;
+   - prima di ogni `[compila]`, in sessione e gratis: `bash tools/controlli/tutto.sh` (le stesse prove di GitHub, più i gesti, il server, lo Studio e il giro dei difetti già capitati); poi il controllo
+     di GitHub si segue con `tools/controlli/segui.py`;
    - prima di ogni pubblicazione del mockup: `python3 tools/prova_mockup.py <index.html del mockup>` (tutte le sezioni su
      telefono, iPad e computer, il Workshop col dito, i fogli e i tempi, la tab). Gira nella sessione di Claude, gratis.
      Una funzione nuova nel mockup → la sua prova si aggiunge lì.

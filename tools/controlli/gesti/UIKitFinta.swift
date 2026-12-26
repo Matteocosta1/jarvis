@@ -1,0 +1,50 @@
+import Foundation
+typealias CFTimeInterval = Double
+nonisolated(unsafe) var OROLOGIO: Double = 1000
+func CACurrentMediaTime() -> Double { OROLOGIO }
+struct CAFrameRateRange { init(minimum: Float, maximum: Float, preferred: Float?) {} }
+@MainActor protocol Battibile: AnyObject { func batte(_ s: String, _ l: CADisplayLink) }
+@MainActor final class CADisplayLink {
+  static var vivi: [CADisplayLink] = []
+  let chi: AnyObject, sel: String; var targetTimestamp: Double = 0, timestamp: Double = 0
+  var preferredFrameRateRange = CAFrameRateRange(minimum: 0, maximum: 0, preferred: 0)
+  init(target: AnyObject, selector: String) { chi = target; sel = selector }
+  func add(to: RunLoop, forMode: RunLoop.Mode) { CADisplayLink.vivi.append(self) }
+  func invalidate() { CADisplayLink.vivi.removeAll { $0 === self } }
+}
+protocol ObservableObject: AnyObject {}
+@propertyWrapper struct Published<T> { var wrappedValue: T; init(wrappedValue: T) { self.wrappedValue = wrappedValue } }
+func CGColorSpaceCreateDeviceRGB() -> Int { 0 }
+enum CGImageAlphaInfo: UInt32 { case premultipliedLast }
+enum CGInterpolationQuality { case high }
+class CGContext { init?(data: UnsafeMutableRawPointer?, width: Int, height: Int, bitsPerComponent: Int, bytesPerRow: Int, space: Int, bitmapInfo: UInt32) {}; var interpolationQuality = CGInterpolationQuality.high; func draw(_ c: CGImage, in: CGRect) {} }
+@MainActor class UIView { var bounds = CGRect(x: 0, y: 0, width: 393, height: 852) }
+@MainActor class UIViewController { var presentedViewController: UIViewController? }
+@MainActor final class UIWindow: UIView { var rootViewController: UIViewController? = UIViewController(); var gesti: [UIGestureRecognizer] = []
+  func addGestureRecognizer(_ g: UIGestureRecognizer) { g.view = self; gesti.append(g) } }
+@MainActor final class UITouch { var p: CGPoint; init(_ p: CGPoint) { self.p = p }; func location(in: UIView?) -> CGPoint { p } }
+extension UITouch: @preconcurrency Hashable { static func == (a: UITouch, b: UITouch) -> Bool { a === b }; func hash(into h: inout Hasher) { h.combine(ObjectIdentifier(self)) } }
+class UIEvent {}
+@MainActor protocol UIGestureRecognizerDelegate: AnyObject {
+  func gestureRecognizer(_ g: UIGestureRecognizer, shouldReceive tocco: UITouch) -> Bool
+  func gestureRecognizerShouldBegin(_ g: UIGestureRecognizer) -> Bool }
+extension UIGestureRecognizerDelegate { func gestureRecognizer(_ g: UIGestureRecognizer, shouldReceive tocco: UITouch) -> Bool { true }; func gestureRecognizerShouldBegin(_ g: UIGestureRecognizer) -> Bool { true } }
+@MainActor class UIGestureRecognizer { enum State { case possible, began, changed, ended, cancelled, failed }
+  let bersaglio: AnyObject?, azione: String
+  init(target: AnyObject?, action: String?) { bersaglio = target; azione = action ?? "" }
+  var cancelsTouchesInView = true, delaysTouchesBegan = false, delaysTouchesEnded = true; weak var delegate: UIGestureRecognizerDelegate?; var view: UIView?
+  var state = State.possible; var allowedTouchTypes: [NSNumber] = []
+  var tocchi: [UITouch] = []; var numberOfTouches: Int { tocchi.count }
+  func location(in: UIView?) -> CGPoint { tocchi.isEmpty ? .zero : CGPoint(x: tocchi.map(\.p.x).reduce(0, +) / CGFloat(tocchi.count), y: tocchi.map(\.p.y).reduce(0, +) / CGFloat(tocchi.count)) }
+  func location(ofTouch i: Int, in: UIView?) -> CGPoint { tocchi[i].p }
+  func touchesBegan(_ t: Set<UITouch>, with e: UIEvent) {}; func touchesMoved(_ t: Set<UITouch>, with e: UIEvent) {}; func touchesEnded(_ t: Set<UITouch>, with e: UIEvent) {}; func touchesCancelled(_ t: Set<UITouch>, with e: UIEvent) {}; func reset() {}
+  func manda() {} }
+struct UIScrollTypeMask { static let continuous = UIScrollTypeMask() }
+class UITapGestureRecognizer: UIGestureRecognizer {}; class UILongPressGestureRecognizer: UIGestureRecognizer {}
+@MainActor class UIPanGestureRecognizer: UIGestureRecognizer { var maximumNumberOfTouches = 99, minimumNumberOfTouches = 1; var allowedScrollTypesMask = UIScrollTypeMask(); var da = CGPoint.zero, tr = CGPoint.zero, vel = CGPoint.zero
+  func translation(in: UIView?) -> CGPoint { tr }; func velocity(in: UIView?) -> CGPoint { vel }
+  override func manda() { (bersaglio as? GestoFascia)?.scorre(self) } }
+@MainActor class UIPinchGestureRecognizer: UIGestureRecognizer { var scale: CGFloat = 1; var d0: CGFloat = 0
+  override func manda() { if let p = bersaglio as? PizzicoAlta { p.segue(self) } } }
+@MainActor class UIImpactFeedbackGenerator { enum Style { case soft, rigid, light, medium }; init(style: Style) {}; func impactOccurred(intensity: CGFloat = 1) {}; func prepare() {} }
+extension CGPoint { static func - (a: CGPoint, b: CGPoint) -> CGPoint { CGPoint(x: a.x - b.x, y: a.y - b.y) } }

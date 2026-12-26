@@ -5300,3 +5300,13 @@ Il numero resta 16.0 (1) (nessuna misura della 16.0 arrivata dal telefono). Rile
   Il tasto IDEE no: «Oggi non mi viene niente di buono, Sir.» sta nell'app, che di questo errore non legge il motivo.
 - La 16.0 (1) resta quella delle 11:07: l'app non è cambiata.
 - **Per tornare alla 26** (sempre col suo via): jarvis-deploy `?funzione=jarvis-app&da=github&ref=6c05a19cca08b1a99f40b47b5704ee95b4841d7f&sha=79893c2e660caa0f79d3cbffb62adc9270c0c59730c87e212b4ad96316c82e59`
+
+## 26 dic 2026, 03:47–04:30 · PASSAGGIO ALLA CHAT NUOVA DELLA MARK XVI (il signore: «aprire la nuova chat del Mark 16 in modo completo, con tutto un dossier fatto bene, con tutto. Voglio che la chat di là funzioni davvero bene e si abitui subito al lavoro»)
+Solo documenti e strumenti: app, server, cervello e mockup non toccati. 0 $, nessun controllo di GitHub.
+- **Un dossier solo:** `docs/DOSSIER-JARVIS.md` riscritto da capo (stato con le impronte, architettura, mappa del codice, parole della MARK XVI, ogni procedura coi comandi provati, errori già fatti, decisioni da non riaprire,
+  cose in sospeso). «MARK-14» e «METODO-E-LEZIONI» sono confluiti lì e non ci sono più come file; il dossier di prima è in `docs/archivio/`.
+- **Gli strumenti di controllo**, che stavano solo nel disco di quella chat e sarebbero andati persi, sono in `tools/controlli/`: `prepara.sh` (il compilatore Swift per Linux da due pacchetti di Ubuntu, 40 secondi), `tutto.sh`
+  (tutte le prove in un minuto), il banco dei gesti, le prove del server e dello Studio, il giro dei difetti già capitati (mostra solo i punti nuovi rispetto a questa build), la foto del palco dal codice vero, `segui.py` per il controllo
+  di GitHub. Provati anche al contrario: messi apposta nove errori in una copia, li trovano tutti.
+- **Corretto rispetto ai documenti vecchi:** Opus non risponde più alle foto né alle frasi lunghe (dall'11 nov fa quasi tutto Sonnet); il maggiordomo passa alle 10, 15 e 19; le battute di `jarvis_giornata` restano 3 giorni.
+- `CLAUDE.md`: in testa da dove si parte in una chat nuova; il credito finito fino al 30 dic; `tutto.sh` nella LISTA FISSA. Le regole non sono cambiate.
