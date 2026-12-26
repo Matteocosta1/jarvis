@@ -1,0 +1,40 @@
+
+SwiftCompile normal arm64 /Users/runner/work/jarvis/jarvis/SchedeSistemi.swift (in target 'JarvisOrologio Watch App' from project 'Untitled Project')
+    cd /Users/runner/work/jarvis/jarvis
+    
+
+SwiftCompile normal arm64 /Users/runner/work/jarvis/jarvis/dd/Build/Intermediates.noindex/Untitled\ Project.build/Debug-watchsimulator/JarvisOrologio\ Watch\ App.build/DerivedSources/GeneratedAssetSymbols.swift (in target 'JarvisOrologio Watch App' from project 'Untitled Project')
+    cd /Users/runner/work/jarvis/jarvis
+    
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/jarvis/jarvis/dd/ModuleCache.noindex/WatchKit-EFGU17LZMU2LQ9X09SVXAFPGW.pcm
+
+** BUILD FAILED **
+
+
+The following build commands failed:
+	SwiftCompile normal arm64 Compiling\ AppOrologio.swift,\ BeaOrologio.swift,\ Cuore\ 2.swift,\ JarvisOrologio\ 2.swift,\ JarvisOrologioApp.swift,\ MeteoQui.swift,\ MisuraPolso.swift,\ Musica\ 2.swift,\ MusicaPolso.swift,\ ObiettiviOrologio.swift,\ OlogrammaPolso.swift,\ OrganismoOrologio.swift,\ PianoPolso.swift,\ PonteOrologio\ 2.swift,\ PosizioneOrologio.swift,\ ReattoreOrologio.swift,\ RegiaPolso.swift,\ RigaCorona.swift,\ RuotaPolso.swift,\ SatelliteOrologio.swift,\ SchedaSiPolso.swift,\ SchedeOrologio.swift /Users/runner/work/jarvis/jarvis/JarvisOrologio\ Watch\ App/AppOrologio.swift /Users/runner/work/jarvis/jarvis/JarvisOrologio\ Watch\ App/BeaOrologio.swift /Users/runner/work/jarvis/jarvis/JarvisOrologio\ Watch\ App/Cuore\ 2.swift /Users/runner/work/jarvis/jarvis/JarvisOrologio\ Watch\ App/JarvisOrologio\ 2.swift /Users/runner/work/jarvis/jarvis/JarvisOrologio\ Watch\ App/JarvisOrologioApp.swift /Users/runner/work/jarvis/jarvis/JarvisOrologio\ Watch\ App/MeteoQui.swift /Users/runner/work/jarvis/jarvis/JarvisOrologio\ Watch\ App/MisuraPolso.swift /Users/runner/work/jarvis/jarvis/JarvisOrologio\ Watch\ App/Musica\ 2.swift /Users/runner/work/jarvis/jarvis/JarvisOrologio\ Watch\ App/MusicaPolso.swift /Users/runner/work/jarvis/jarvis/JarvisOrologio\ Watch\ App/ObiettiviOrologio.swift /Users/runner/work/jarvis/jarvis/JarvisOrologio\ Watch\ App/OlogrammaPolso.swift /Users/runner/work/jarvis/jarvis/JarvisOrologio\ Watch\ App/OrganismoOrologio.swift /Users/runner/work/jarvis/jarvis/JarvisOrologio\ Watch\ App/PianoPolso.swift /Users/runner/work/jarvis/jarvis/JarvisOrologio\ Watch\ App/PonteOrologio\ 2.swift /Users/runner/work/jarvis/jarvis/JarvisOrologio\ Watch\ App/PosizioneOrologio.swift /Users/runner/work/jarvis/jarvis/JarvisOrologio\ Watch\ App/ReattoreOrologio.swift /Users/runner/work/jarvis/jarvis/JarvisOrologio\ Watch\ App/RegiaPolso.swift /Users/runner/work/jarvis/jarvis/JarvisOrologio\ Watch\ App/RigaCorona.swift /Users/runner/work/jarvis/jarvis/JarvisOrologio\ Watch\ App/RuotaPolso.swift /Users/runner/work/jarvis/jarvis/JarvisOrologio\ Watch\ App/SatelliteOrologio.swift /Users/runner/work/jarvis/jarvis/JarvisOrologio\ Watch\ App/SchedaSiPolso.swift /Users/runner/work/jarvis/jarvis/JarvisOrologio\ Watch\ App/SchedeOrologio.swift (in target 'JarvisOrologio Watch App' from project 'Untitled Project')
+	SwiftCompile normal arm64 /Users/runner/work/jarvis/jarvis/JarvisOrologio\ Watch\ App/AppOrologio.swift (in target 'JarvisOrologio Watch App' from project 'Untitled Project')
+	SwiftCompile normal arm64 /Users/runner/work/jarvis/jarvis/JarvisOrologio\ Watch\ App/BeaOrologio.swift (in target 'JarvisOrologio Watch App' from project 'Untitled Project')
+	SwiftCompile normal arm64 /Users/runner/work/jarvis/jarvis/JarvisOrologio\ Watch\ App/Cuore\ 2.swift (in target 'JarvisOrologio Watch App' from project 'Untitled Project')
+	SwiftCompile normal arm64 /Users/runner/work/jarvis/jarvis/JarvisOrologio\ Watch\ App/JarvisOrologio\ 2.swift (in target 'JarvisOrologio Watch App' from project 'Untitled Project')
+	SwiftCompile normal arm64 /Users/runner/work/jarvis/jarvis/JarvisOrologio\ Watch\ App/JarvisOrologioApp.swift (in target 'JarvisOrologio Watch App' from project 'Untitled Project')
+	SwiftCompile normal arm64 /Users/runner/work/jarvis/jarvis/JarvisOrologio\ Watch\ App/MeteoQui.swift (in target 'JarvisOrologio Watch App' from project 'Untitled Project')
+	SwiftCompile normal arm64 /Users/runner/work/jarvis/jarvis/JarvisOrologio\ Watch\ App/MisuraPolso.swift (in target 'JarvisOrologio Watch App' from project 'Untitled Project')
+	SwiftCompile normal arm64 /Users/runner/work/jarvis/jarvis/JarvisOrologio\ Watch\ App/Musica\ 2.swift (in target 'JarvisOrologio Watch App' from project 'Untitled Project')
+	SwiftCompile normal arm64 /Users/runner/work/jarvis/jarvis/JarvisOrologio\ Watch\ App/MusicaPolso.swift (in target 'JarvisOrologio Watch App' from project 'Untitled Project')
+	SwiftCompile normal arm64 /Users/runner/work/jarvis/jarvis/JarvisOrologio\ Watch\ App/ObiettiviOrologio.swift (in target 'JarvisOrologio Watch App' from project 'Untitled Project')
+	SwiftCompile normal arm64 /Users/runner/work/jarvis/jarvis/JarvisOrologio\ Watch\ App/OlogrammaPolso.swift (in target 'JarvisOrologio Watch App' from project 'Untitled Project')
+	SwiftCompile normal arm64 /Users/runner/work/jarvis/jarvis/JarvisOrologio\ Watch\ App/OrganismoOrologio.swift (in target 'JarvisOrologio Watch App' from project 'Untitled Project')
+	SwiftCompile normal arm64 /Users/runner/work/jarvis/jarvis/JarvisOrologio\ Watch\ App/PianoPolso.swift (in target 'JarvisOrologio Watch App' from project 'Untitled Project')
+	SwiftCompile normal arm64 /Users/runner/work/jarvis/jarvis/JarvisOrologio\ Watch\ App/PonteOrologio\ 2.swift (in target 'JarvisOrologio Watch App' from project 'Untitled Project')
+	SwiftCompile normal arm64 /Users/runner/work/jarvis/jarvis/JarvisOrologio\ Watch\ App/PosizioneOrologio.swift (in target 'JarvisOrologio Watch App' from project 'Untitled Project')
+	SwiftCompile normal arm64 /Users/runner/work/jarvis/jarvis/JarvisOrologio\ Watch\ App/ReattoreOrologio.swift (in target 'JarvisOrologio Watch App' from project 'Untitled Project')
+	SwiftCompile normal arm64 /Users/runner/work/jarvis/jarvis/JarvisOrologio\ Watch\ App/RegiaPolso.swift (in target 'JarvisOrologio Watch App' from project 'Untitled Project')
+	SwiftCompile normal arm64 /Users/runner/work/jarvis/jarvis/JarvisOrologio\ Watch\ App/RigaCorona.swift (in target 'JarvisOrologio Watch App' from project 'Untitled Project')
+	SwiftCompile normal arm64 /Users/runner/work/jarvis/jarvis/JarvisOrologio\ Watch\ App/RuotaPolso.swift (in target 'JarvisOrologio Watch App' from project 'Untitled Project')
+	SwiftCompile normal arm64 /Users/runner/work/jarvis/jarvis/JarvisOrologio\ Watch\ App/SatelliteOrologio.swift (in target 'JarvisOrologio Watch App' from project 'Untitled Project')
+	SwiftCompile normal arm64 /Users/runner/work/jarvis/jarvis/JarvisOrologio\ Watch\ App/SchedaSiPolso.swift (in target 'JarvisOrologio Watch App' from project 'Untitled Project')
+	SwiftCompile normal arm64 /Users/runner/work/jarvis/jarvis/JarvisOrologio\ Watch\ App/SchedeOrologio.swift (in target 'JarvisOrologio Watch App' from project 'Untitled Project')
+	Building project Untitled Project with scheme Untitled Project and configuration Debug
+(24 failures)
