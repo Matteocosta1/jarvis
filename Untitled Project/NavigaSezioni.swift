@@ -807,7 +807,7 @@ struct StratoSezioniVista<Vista: View>: View {
                 if v.translation == .zero { assePagina = 0 }
                 if assePagina == 0 { P0 = naviga.P; cartaDito = cartaSotto(v.startLocation); scatti.parti(naviga.P) }
                 if v.translation == .zero { return }
-                if assePagina == 0, hypot(v.translation.width, v.translation.height) > 8 {
+                if assePagina == 0, hypot(v.translation.width, v.translation.height) > 10 {      // meno è un tocco, come in iOS
                     // in su solo da una pagina (si chiude); altrimenti si scorre
                     assePagina = abs(v.translation.width) >= abs(v.translation.height) || v.translation.height > 0 || cartaDito == nil ? 1 : 2
                     if assePagina == 2 { naviga.alzataId = cartaDito }

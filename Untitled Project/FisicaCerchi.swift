@@ -12,6 +12,8 @@ final class FisicaCerchi {
     static let cima = -Double.pi / 2
     /// Il raggio dell'anello delle icone.
     static let anello: Double = 160
+    /// Quanto può scivolare il dito restando un tocco: 10 punti, come in iOS. Oltre, gira la ruota (dell'anello o di un cerchio).
+    static let tocco: Double = 10
 
     /// Uno dei cinque gruppi.
     final class Cerchio {
@@ -904,7 +906,7 @@ final class FisicaCerchi {
         guard let a0 = p.angolo, !pizzico, let g = p.cerchio else { return false }
         var da0 = a0
         if !p.gira {
-            guard ((p.x - p.x0) * (p.x - p.x0) + (p.y - p.y0) * (p.y - p.y0)).squareRoot() >= 6 else { return false }
+            guard ((p.x - p.x0) * (p.x - p.x0) + (p.y - p.y0) * (p.y - p.y0)).squareRoot() >= FisicaCerchi.tocco else { return false }
             p.gira = true
             g.dito = id
             g.molla = nil

@@ -1584,7 +1584,7 @@ struct ContentView: View {
     /// Il dito sulla testata: partito sulle icone del Dock (arrivate tutte) scorre sul Dock con la lente; partito altrove (il titolo)
     /// tira giù la tendina PROTOCOLLI, come sempre. Deciso al primo movimento.
     private var gestoTestata: some Gesture {
-        DragGesture(minimumDistance: 6, coordinateSpace: .global)
+        DragGesture(minimumDistance: 10, coordinateSpace: .global)               // 10, come iOS: con 6 il dito che scivola appena perdeva il tocco
             .onChanged { v in
                 if modoTestata == nil {
                     modoTestata = sulDock(v.startLocation) ? .ruota : .tendina
