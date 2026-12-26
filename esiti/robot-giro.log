@@ -1,0 +1,52 @@
+Command line invocation:
+    /Applications/Xcode_27.1.app/Contents/Developer/usr/bin/xcodebuild test-without-building -project robot/Dito.xcodeproj -scheme Dito -destination id=0C5F1B98-DE80-49BC-9C70-04E03EAF725A -derivedDataPath ddRobot
+
+2026-12-26 18:12:21.341 xcodebuild[27544:73008] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+2026-12-26 18:12:36.666804+0000 Dito-Runner[27708:74847] [Default] Running tests...
+    t =      nans Interface orientation changed to Portrait
+Test Suite 'All tests' started at 2026-12-26 18:12:57.108.
+Test Suite 'Dito.xctest' started at 2026-12-26 18:12:57.119.
+Test Suite 'DitoRobot' started at 2026-12-26 18:12:57.119.
+Test Case '-[DitoRobot testRobot]' started.
+    t =     0.04s Start Test at 2026-12-26 18:12:57.163
+objc[27708]: Class UIAccessibilityLoaderWebShared is implemented in both /private/var/run/com.apple.security.cryptexd/mnt/com.apple.iPhoneOS.SimulatorRuntime-v24.2.8117.0.ydWGwp/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 27.2.simruntime/Contents/Resources/RuntimeRoot/System/Library/AccessibilityBundles/WebCore.axbundle/WebCore (0x102580310) and /private/var/run/com.apple.security.cryptexd/mnt/com.apple.iPhoneOS.SimulatorRuntime-v24.2.8117.0.ydWGwp/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 27.2.simruntime/Contents/Resources/RuntimeRoot/System/Library/AccessibilityBundles/WebKit.axbundle/WebKit (0x1025d4398). This may cause spurious casting failures and mysterious crashes. One of the duplicates must be removed or renamed.
+    t =     1.24s Set Up
+    t =     1.52s Open it.discosizer.jarvis
+    t =     1.52s     Launch it.discosizer.jarvis
+    t =     6.69s         Setting up automation session
+    t =    22.92s Waiting 1.5s for Alert (First Match) to exist
+    t =    24.02s     Checking `Expect predicate `existsNoRetry == 1` for object Alert (First Match)`
+    t =    24.02s         Checking existence of `Alert (First Match)`
+    t =    24.59s     Checking existence of `Alert (First Match)`
+    t =    24.68s Checking existence of `"Consenti" Button`
+    t =    24.85s Checking existence of `"Allow" Button`
+    t =    24.91s Find the Alert (First Match)
+    t =    24.98s Find the "Allow" Button
+    t =    25.11s Find the "Allow" Button
+    t =    26.74s Waiting 0.8s for Alert (First Match) to exist
+    t =    27.55s     Checking existence of `Alert (First Match)`
+    t =    27.72s Collecting debug information to assist test failure triage
+    t =    27.72s     Requesting snapshot of accessibility hierarchy for app with pid 1355
+    t =    35.69s Find the Application 'it.discosizer.jarvis'
+    t =    43.50s Find the Application 'it.discosizer.jarvis'
+    t =    48.21s Tear Down
+Test Case '-[DitoRobot testRobot]' passed (50.377 seconds).
+Test Suite 'DitoRobot' passed at 2026-12-26 18:13:47.537.
+	 Executed 1 test, with 0 failures (0 unexpected) in 50.377 (50.418) seconds
+Test Suite 'Dito.xctest' passed at 2026-12-26 18:13:47.539.
+	 Executed 1 test, with 0 failures (0 unexpected) in 50.377 (50.420) seconds
+Test Suite 'All tests' passed at 2026-12-26 18:13:47.541.
+	 Executed 1 test, with 0 failures (0 unexpected) in 50.377 (50.432) seconds
+2026-12-26 18:13:47.754 xcodebuild[27544:73008] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+2026-12-26 18:13:47.757 xcodebuild[27544:73008] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+2026-12-26 18:13:47.807 xcodebuild[27544:73008] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+2026-12-26 18:13:48.210 xcodebuild[27544:73008] [MT] IDETestOperationsObserverDebug: 89.227 elapsed -- Testing started completed.
+2026-12-26 18:13:48.210 xcodebuild[27544:73008] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-26 18:13:48.210 xcodebuild[27544:73008] [MT] IDETestOperationsObserverDebug: 89.227 sec, +89.227 sec -- end
+
+Test session results, code coverage, and logs:
+	/Users/runner/work/jarvis/jarvis/ddRobot/Logs/Test/Test-Dito-2026.12.26_18-12-18-+0000.xcresult
+
+** TEST EXECUTE SUCCEEDED **
+
+Testing started
