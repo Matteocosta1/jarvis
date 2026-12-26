@@ -207,6 +207,34 @@ riserva (gte-small) che nel laboratorio non gira: il confronto non è alla pari 
 **Frasi mai usate** (`dialogo/frasi_nuove.py`): 90 frasi grezze estratte a sorte fra 204 e congelate prima di guardare qualsiasi risultato (sha256 53bfc6e6…), per rifare la misura del rumore su frasi che non sono
 servite a scegliere le soglie. Servono 172 vettori: dal 26 mattina.
 
+### Organo 10 · L'amigdala (26 dic, 5:30–6:15, `organi.amigdala`)
+
+Quando dice come sta, tornano le cose che hanno pesato. Cercare per somiglianza non basta: «sono stanco morto» somiglia alle altre volte che l'ha detto, non a quello che gli è successo ieri.
+- **Il peso**: la notte scrive per ogni appunto un numero da -3 a +3 (`clone_notte.peso`, `database/pesi.sql`; per ora 53 pesi a mano su 278). L'umore e la parte privata di ogni conversazione JARVIS li scrive già.
+- **Quando**: `amMomento()`. «come» (chiede come lo vede), «pesa» (stanco, giù, giornata pesante, un litigio; vale anche per la frase dopo), «carica» (vuole la carica). Il passato non conta («una volta ero stanco»).
+- **Che cosa**: al massimo 3 righe, 520 caratteri, ultimi 5 giorni, voto = peso × 0,85^giorni (parte privata 3, umore cattivo col motivo 1,5), sotto 1 fuori. Per la carica il segno opposto: 14 giorni, 0,95^giorni,
+  e niente che nomini una persona di cui sta parlando adesso. Mai quello che c'è già davanti. Nessun modello, nessun vettore.
+- **Sicurezze** (`dialogo/amigdala_sicura.py`, 30 su 30, resta nel laboratorio): sul Mac e in vetrina niente; la parte privata solo dove JARVIS la farebbe passare; se sta male davvero (panico, 112, farsi del male) l'organo tace.
+- **Misura**: scatta in 9 frasi vere su 302, tutte su come sta. Le prove delle risposte restano 467 su 487. Se le risposte sono migliori lo dice la prova generale, non questa.
+
+### Organo 11 · La scheda (26 dic, `organi.schede`)
+
+Misurato prima di costruirlo (`dialogo/schede.py`, 16 persone e cose, senza vettori): le persone sono già sempre in testa, e il banco ritrova per nome quasi tutto. Il buco sono i nomi di cui si sa di più: stanno in più
+del 6 % dei fatti e la ricerca per parole li scarta come comuni (effetto ventaglio). Con la scheda 145 fatti su 147 davanti invece di 120. Si compone lì per lì («che cosa sai di…», «chi è…», «parlami di…», «cos'è…»): nessun
+riassunto salvato, niente che invecchi. Fuori da quelle forme la richiesta è identica (302 frasi vere su 302), e nelle 302 non c'è mai una domanda così: serve poco tutti i giorni, non costa niente.
+
+### Oblio: misurato, non si fa (26 dic, `laboratorio/oblio/`)
+
+- `curva.py`, il metodo di Anderson e Schooler 1991 sui suoi dati: quante volte una cosa di N giorni fa torna, diviso quante cose di quell'età c'erano. Bisogno ~ età^-0,28 (45 giorni di dati): scende piano.
+- `eta45.py`: fra le 341 righe etichettate delle 45 frasi vere, a parità di somiglianza l'età non dice niente (−0,01 ± 0,15 per ogni fattore 2,7).
+- Provato nel banco (voto − λ·ln(1+età/7 giorni), poi tolto): sulla memoria di oggi solo perdite (467 → 465 → 462). Con dieci volte i ricordi, domande su cose recenti 435 → 444 (λ 0,004), su cose di due anni prima 414 → 408
+  (`sposta.py` rende i ricordi finti più nuovi dei veri). Con quella curva quattro richiami su cinque andrebbero ai ricordi vecchi: in tutto ci si perde.
+
+### Due velocità: c'è già (26 dic)
+
+L'app riconosce da sola i comandi (`ComandiVocali.swift`) e impara le frasi storpiate (`Storpiature.swift`): è già un'abitudine, come i gangli della base. Delle 302 frasi vere arrivate al cervello circa 13 sono comandi semplici,
+quasi tutti sulla TAB. E i ricordi non sono il collo di bottiglia: su 960 turni veri dal 7 dicembre il modello parte dopo 0,44 s (mediana; 1,4 s nel 10 % peggiore) e la prima parola arriva dopo 1,97 s.
+
 ## Tutte le prove insieme (`sonno/batteria.py`, 487 domande con una risposta certa)
 
 «Senza modello» = banco, continuità, tempo, senso di sapere e indice. «Completo» = più gli appunti della notte e il seguito.
