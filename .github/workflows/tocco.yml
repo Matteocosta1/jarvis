@@ -140,6 +140,15 @@ jobs:
           xcodebuild test-without-building -project robot/Dito.xcodeproj -scheme Dito -destination "id=$UDID" -derivedDataPath ddRobot > esiti/robot-giro.log 2>&1 || true
           tail -5 esiti/robot-giro.log; tail -5 /tmp/tocco/robot.log; grep " I " /tmp/tocco/spia.log | tail -20
 
+      - name: Primo avvio, come su un telefono nuovo
+        if: always()
+        run: |
+          APP=$(ls -d dd/Build/Products/Debug-iphonesimulator/*.app | grep -v -i watch | head -1); ID=$(/usr/libexec/PlistBuddy -c "Print CFBundleIdentifier" "$APP/Info.plist")
+          xcrun simctl terminate "$UDID" "$ID" || true; xcrun simctl uninstall "$UDID" "$ID" || true; xcrun simctl install "$UDID" "$APP"
+          xcrun simctl privacy "$UDID" grant all "$ID" || true
+          xcrun simctl launch "$UDID" "$ID" || true
+          for t in 10 20 30; do sleep 9; xcrun simctl io "$UDID" screenshot --type=jpeg /tmp/tocco/foto-nuovo-$t.jpg > /dev/null 2>&1 || true; sips -Z 700 /tmp/tocco/foto-nuovo-$t.jpg > /dev/null 2>&1 || true; done
+
       - name: Raccoglie gli esiti
         if: always()
         run: |
