@@ -112,6 +112,12 @@ if (process.argv[1]?.endsWith("prova-chiamate.ts")) {
   vedi("tutta", [spostata.chiamata.regola.h, spostata.chiamata.regola.m, roma(spostata.chiamata.quando)], [9, 15, "2026-12-28 09:15"]);
   vedi("non c'è più", (await fai({ azione: "ch_sposta", id: 999, quando: "2026-12-28T08:15:00Z" })).errore, "la chiamata non c'è più");
 
+  // una fissa che comincia più avanti («ogni mattina alle 8 dal 7 gennaio»): saltarne un giorno, o spostarne uno, non la fa partire prima (trovato provandola dal vivo)
+  pulisci(); const gennaio = (await fai({ azione: "ch_programma", quando: "2027-01-07T07:00:00Z", regola: { giorni: tutti, h: 8, m: 0 } })).chiamata.id;
+  vedi("dal 7 gennaio, il 9 no", [roma((await fai({ azione: "ch_annulla", ids: [gennaio], salta: ["2027-01-09"] })).saltate[0].quando), attesa()], ["2027-01-07 08:00", ["2027-01-07 08:00 [0123456 salta 2027-01-09]"]]);
+  vedi("nemmeno il 7: comincia l'8", roma((await fai({ azione: "ch_annulla", ids: [gennaio], salta: ["2027-01-07"] })).saltate[0].quando), "2027-01-08 08:00");
+  vedi("il 10 alle 10 invece che alle 8", [roma((await fai({ azione: "ch_sposta", id: gennaio, quando: "2027-01-10T09:00:00Z", salta: "2027-01-10" })).fissa.quando), attesa()], ["2027-01-08 08:00", ["2027-01-08 08:00 [0123456 salta 2027-01-07,2027-01-09,2027-01-10]", "2027-01-10 10:00"]]);
+
   pulisci(); await fai({ azione: "ch_programma", quando: "2026-12-26T23:00:00Z" }); await fai({ azione: "ch_programma", quando: "2026-12-27T11:00:00Z" });
   vedi("annulla quella di mezzanotte, non mezzogiorno", [(await fai({ azione: "ch_annulla", ora: 0 })).annullate.length, attesa()], [1, ["2026-12-27 12:00"]]);
 

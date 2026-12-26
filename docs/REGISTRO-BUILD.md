@@ -5332,3 +5332,26 @@ Il numero resta 16.0 (1): nessun gettone per le chiamate e nessuna misura della 
   «Scrivi a Matteo: chiamami alle 9» → prepara il messaggio e chiede il sì («scrivi a Matteo **di** chiamarmi» lo scrive il cervello: dal 30 dic).
 - **Controllo di GitHub:** un solo giro (ecf3c3c, 51909596250), **VERDE alle 07:52: 0 errori, 0 warning**, prove del dialogo, della voce (474) e del palco verdi (15 minuti e mezzo più 5 di coda, gratis). 0 $.
   **Questa è la 16.0 (1) da caricare**, al posto di quella del 25 dic. Portata su `claude/build-23` in avanti veloce. Pronta per Pull e Archive.
+
+## 26 dic 2026, 08:32 · 16.0 (1) · LE CHIAMATE: «ADESSO», «OGNI MATTINA», UNA DATA, «SPOSTA» (il signore: «ottimizza e falle tutte quelle possibili che aiutano ad avere un'esperienza quotidiana fluida divertente ed efficiente»)
+Il numero resta 16.0 (1): sul telefono non è ancora arrivata (0 gettoni per le chiamate, nessuna misura della 16.0). Niente grafica, suoni, ascolto, telefonata, cervello. 0 $.
+- **Cosa capisce in più** (iPhone, orologio, Mac; lo fa l'app da sola, senza cervello):
+  1. **Adesso:** «chiamami adesso», «mi chiami subito?», «chiamami appena puoi» → «La chiamo subito, Sir.» e squilla dopo 3 secondi. Al telefono: «Eccomi, Sir. Mi dica.»
+  2. **Che si ripete:** «ogni mattina alle 8», «dal lunedì al venerdì alle 7 e mezza», «tutti i giorni tranne la domenica», «ogni lunedì e giovedì», «dal 7 gennaio», «fino al 6», «per tre giorni» → «La chiamo ogni mattina alle 8:00, Sir.»
+  3. **Una data:** «il 28 alle 9», «lunedì 28», «il 3 gennaio», «tra una settimana», «a Capodanno a mezzanotte» → «La chiamo lunedì 28 dicembre alle 9:00, Sir.» Fino a un anno; il 31 febbraio e i giorni passati li dice.
+  4. **Spostare:** «sposta la chiamata delle 8 alle 9», «rimandala a lunedì», «anticipala di mezz'ora», «chiamami alle 9 invece che alle 8» → «Spostata, Sir: la chiamo domani alle 9:00.»
+  5. **Un giorno solo di quelle fisse:** «domani non chiamarmi» → «Domani non la chiamo, Sir. Riprendo lunedì alle 8:00.» Senza il giorno («annulla la chiamata di ogni mattina») la toglie tutta, e lo dice.
+  6. **Ripensarci subito dopo:** «no, alle 9», «spostala a lunedì», «annullala» valgono per la chiamata appena detta (solo la frase dopo, entro un minuto e mezzo). Se ce ne sono più d'una chiede quale, e capisce «quella delle 8», «la prima», «tutte e due».
+- **Com'è fatto:** tutto in `ComandoChiamata.swift`. I giorni detti con più parole diventano una parola sola prima di guardare la frase («il 28 dicembre» → `28/12`, «ogni lunedì e giovedì» → `@14`, «tranne la domenica» → `!0`), così il resto del codice li tratta
+  come «domani». `Jarvis 2.swift`, `DialogoVivo.swift` e il codice dell'orologio non sono cambiati. Costa 0,11 ms a frase (prima 0,05), misurati qui.
+- **Server** (`jarvis-app`): colonna `regola` in `jarvis_chiamate` (`supabase/sql/2026-12-26-chiamate-fisse.sql`, già applicata; null = una volta sola), `ch_programma` con `regola` o `adesso`, `ch_annulla` con `ids` e `salta`, `ch_sposta`. Nel giro di ogni minuto
+  una fissa passa alla volta dopo e resta in attesa; due chiamate allo stesso minuto sono una telefonata sola, coi due motivi.
+- **Sbagliate prima, corrette insieme:** «scrivi a Matteo: annulla la chiamata delle 8» annullava quella di JARVIS; «chiamami alle 8 ogni mattina», «il 3 gennaio chiamami alle 10», «tra una settimana alle 9» finivano a domani;
+  «annulla la chiamata delle 8 di sera» prendeva anche le 8 del mattino, quella di mezzanotte anche mezzogiorno.
+- **Non le sa fare, e lo dice:** ogni ora, ogni due settimane, ogni mese, «fino a lunedì non chiamarmi». Con due orari in una frase prende il primo. «Aggiungi il latte e chiamami alle 8» fa solo la chiamata, come prima.
+- **Impostazioni › Chiamate:** l'elenco dice anche quelle fisse («Ogni mattina 8:00 · da giovedì 7 gennaio»); il resto della pagina è uguale.
+- **Prove:** voce 674 (200 nuove, tre a tappeto); server `supabase/prove/prova-chiamate.ts`, 39 casi col codice vero e un database finto (ora legale, ultimo giorno, due nello stesso minuto, server fermo). In sessione: 569.265 frasi costruite, tutte giuste, 1,5 milioni
+  di frasi a caso senza un blocco né una data assurda, 73 dialoghi interi (app vera e server vero su un orologio finto). `tutto.sh` verde, i 2 punti nuovi del giro letti.
+- **Provato dal vivo sul server** (chiamate lontane, nessuna notifica): programmare, spostare, saltare un giorno, «adesso» senza iPhone registrato. Ha trovato un errore che le prove non avevano: una fissa che comincia più avanti («dal 7 gennaio»), saltandone un giorno,
+  ripartiva da subito. Corretto, coi tre casi aggiunti alle prove.
+- **Mockup non toccato** (è fermo).

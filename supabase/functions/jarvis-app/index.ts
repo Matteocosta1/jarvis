@@ -1468,12 +1468,13 @@ function prossimaCh(r: RegolaCh, dopo: Date): Date | null {
   }
   return null;
 }
-/// Di una fissa non chiama in quei giorni: la regola nuova e la prossima volta. I giorni saltati già passati si dimenticano.
-function saltaCh(r: RegolaCh, giorni: string[], adesso: Date): { regola: RegolaCh; quando: Date | null } {
+/// Di una fissa non chiama in quei giorni: la regola nuova e la prossima volta, mai prima di quella che c'era (`quando`: può cominciare più avanti,
+/// «dal 7 gennaio»). I giorni saltati già passati si dimenticano.
+function saltaCh(r: RegolaCh, giorni: string[], quando: string, adesso: Date): { regola: RegolaCh; quando: Date | null } {
   const oggi = giornoCh(adesso), salta = [...new Set([...(r.salta ?? []), ...giorni])].filter((g) => GIORNO_CH.test(g) && g >= oggi).sort();
   const regola = { ...r, ...(salta.length ? { salta } : {}) };
   if (!salta.length) delete regola.salta;
-  return { regola, quando: prossimaCh(regola, adesso) };
+  return { regola, quando: prossimaCh(regola, new Date(Math.max(adesso.getTime(), new Date(quando).getTime() - 60_000))) };
 }
 /// Fino a un anno e una settimana avanti («il 28», «il 3 gennaio»); prima erano otto giorni.
 const quandoCh = (x: any, adesso: number): Date | null => {
@@ -1668,7 +1669,7 @@ async function serviChiamate(azione: string, corpo: any): Promise<Response | nul
     const salta = (Array.isArray(corpo?.salta) ? corpo.salta as any[] : []).map(String).filter((g) => GIORNO_CH.test(g));
     const saltate: any[] = [], annullate: typeof tutte = [];
     for (const c of via) {
-      const n = salta.length && c.regola ? saltaCh(c.regola, salta, adesso) : null;
+      const n = salta.length && c.regola ? saltaCh(c.regola, salta, c.quando, adesso) : null;
       if (n?.quando) {
         const { data } = await db.from("jarvis_chiamate").update({ quando: n.quando.toISOString(), regola: n.regola }).eq("id", c.id).eq("stato", "attesa").select("id, quando, motivo, regola");
         if (data?.length) saltate.push(perIPhoneCh(data[0]));
@@ -1687,7 +1688,7 @@ async function serviChiamate(azione: string, corpo: any): Promise<Response | nul
       const { data: nuova, error } = await db.from("jarvis_chiamate").insert({ tipo: "richiesta", stato: "attesa", quando: q.toISOString(), motivo: c.motivo })
         .select("id, quando, motivo, regola").single();
       if (error) { console.error("jarvis-app ch_sposta", error.message); return json({ errore: "il database non l'ha scritta" }, 500); }
-      const n = saltaCh(c.regola, [String(corpo.salta)], adesso);
+      const n = saltaCh(c.regola, [String(corpo.salta)], c.quando, adesso);
       const { data: fissa } = await db.from("jarvis_chiamate").update(n.quando ? { quando: n.quando.toISOString(), regola: n.regola } : { stato: "annullata" })
         .eq("id", c.id).eq("stato", "attesa").select("id, quando, motivo, regola");
       return json({ chiamata: perIPhoneCh(nuova), ...(n.quando && fissa?.length ? { fissa: perIPhoneCh(fissa[0]) } : {}), programmate: await programmateCh() });
