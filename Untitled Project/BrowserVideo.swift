@@ -148,14 +148,15 @@ struct VisoreVideo: View {
             Text(v.titolo).font(.system(size: 15, weight: .semibold)).foregroundStyle(.white).multilineTextAlignment(.center)
             Text(v.canale).font(.system(size: 11, design: .monospaced)).foregroundStyle(accento)
             HStack(spacing: 28) {
-                Button { withAnimation { aperto = max(0, i - 1) } } label: { Image(systemName: "chevron.left").font(.system(size: 22)) }
+                Button { withAnimation { aperto = max(0, i - 1) } } label: { Image(systemName: "chevron.left").font(.system(size: 22)).areaDito(13) }
                     .disabled(i == 0).accessibilityLabel("Video precedente")
                 Button { if let u = URL(string: "https://www.youtube.com/watch?v=\(v.id)") { UIApplication.shared.open(u) } } label: {
                     Text("YOUTUBE").font(.system(size: 12, weight: .bold, design: .monospaced)).tracking(1.5)
                         .padding(.horizontal, 18).padding(.vertical, 10)
                         .overlay(Capsule().stroke(accento.opacity(0.6), lineWidth: 1))
+                        .areaDito(4)
                 }
-                Button { withAnimation { aperto = min(video.count - 1, i + 1) } } label: { Image(systemName: "chevron.right").font(.system(size: 22)) }
+                Button { withAnimation { aperto = min(video.count - 1, i + 1) } } label: { Image(systemName: "chevron.right").font(.system(size: 22)).areaDito(13) }
                     .disabled(i == video.count - 1).accessibilityLabel("Video successivo")
             }
             Spacer(minLength: 0)

@@ -1060,7 +1060,7 @@ final class Filo: ObservableObject {
     /// sempre, qualsiasi cosa che tocco»; 03:21: «e nemmeno quella bassa»): FILO resta com'è.
     func toccoSchermo(_ p: CGPoint) {
         guard !visti.isEmpty || vuota, !daParte, rettScheda.width > 0 else { return }
-        if rettTasti.width > 0, rettTasti.insetBy(dx: -4, dy: -7).contains(p) { return }   // 13.7: i tre tasti fanno solo il loro
+        if rettTasti.width > 0, TastiTab.Oltre.alta.attorno(rettTasti).contains(p) { return }   // 13.7: i tre tasti fanno solo il loro
         // 23 nov (il signore: «le tab possono rimanere ingrandite entrambe nello stesso istante»): il dito sulla tab bassa (PAGINE)
         // non è «fuori»: FILO resta com'è
         let pagine = Pagine.condivisa

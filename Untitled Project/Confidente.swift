@@ -99,6 +99,7 @@ struct VistaConfidente: View {
                                 .foregroundStyle(Color.ciano)
                                 .padding(.horizontal, 12).frame(height: 30)
                                 .overlay(RoundedRectangle(cornerRadius: 9).stroke(Color.ciano.opacity(0.7), lineWidth: 1))
+                                .areaDito(EdgeInsets(top: 7, leading: 4, bottom: 7, trailing: 4))
                         }
                         .buttonStyle(StileStark())
                         .accessibilityLabel("Apri una chat esportata da WhatsApp")
@@ -162,6 +163,7 @@ struct VistaConfidente: View {
                             .frame(maxWidth: .infinity).frame(height: 50)
                             .foregroundStyle(Color.ciano)
                             .overlay(RoundedRectangle(cornerRadius: 12).stroke(Color.ciano.opacity(0.7), lineWidth: 1))
+                            .contentShape(Rectangle())                                      // tutto il tasto, non solo la scritta
                     }
                     .buttonStyle(StileStark())
                     .disabled(!puoChiedere)
@@ -327,7 +329,7 @@ struct VistaConfidente: View {
             }
             Spacer(minLength: 0)
             Button { Suoni.tocco(); jarvis.togliFile() } label: {
-                Image(systemName: "xmark.circle.fill").font(.system(size: 20)).foregroundStyle(Color.tenue)
+                Image(systemName: "xmark.circle.fill").font(.system(size: 20)).foregroundStyle(Color.tenue).areaDito(10)
             }
             .accessibilityLabel("Togli la chat")
         }

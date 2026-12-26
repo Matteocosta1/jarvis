@@ -110,6 +110,7 @@ struct Allenatore: View {
                                 .font(.system(size: 13, weight: .semibold, design: .monospaced))
                                 .foregroundStyle(Color.ciano).frame(maxWidth: .infinity).frame(height: 48)
                                 .overlay(RoundedRectangle(cornerRadius: 12).stroke(Color.ciano.opacity(0.6), lineWidth: 1))
+                                .contentShape(Rectangle())                                // tutto il tasto, non solo la scritta
                         }
                         Button { Suoni.tocco(); motore.fineSerie() } label: {
                             Label("Fine serie", systemImage: "flag.checkered")

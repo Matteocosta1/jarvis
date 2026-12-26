@@ -280,18 +280,20 @@ struct BarraSezione<Tasti: View>: View {
                         Image(systemName: "chevron.left").font(.system(size: 12, weight: .semibold))
                         Text(testo)
                     }
+                    .frame(minWidth: 44, minHeight: 44)                  // l'area da 44 dentro il tasto: fuori il dito prendeva solo la scritta
+                    .contentShape(Rectangle())
                 }
                 .font(.system(size: 13, weight: .semibold))
                 .tint(tinta)
-                .frame(minWidth: 44, minHeight: 44)
-                .contentShape(Rectangle())
                 .accessibilityLabel("Torna al \(testo)")
             } else if let chiudi {
-                Button(testo) { Suoni.tocco(); chiudi() }               // 15.0 (34): «Chiudi» suona come la X
-                    .font(.system(size: 13, weight: .semibold))       // 7 nov: «le scritte Chiudi ancora più piccole» (prima 17, poi 15)
-                    .tint(tinta)
-                    .frame(minWidth: 44, minHeight: 44)
-                    .contentShape(Rectangle())
+                Button { Suoni.tocco(); chiudi() } label: {             // 15.0 (34): «Chiudi» suona come la X
+                    Text(testo)
+                        .frame(minWidth: 44, minHeight: 44)              // l'area da 44 dentro il tasto: fuori il dito prendeva solo la scritta
+                        .contentShape(Rectangle())
+                }
+                .font(.system(size: 13, weight: .semibold))            // 7 nov: «le scritte Chiudi ancora più piccole» (prima 17, poi 15)
+                .tint(tinta)
             } else {
                 Text(testo).font(.system(size: 13, weight: .semibold)).foregroundStyle(tinta)
                     .frame(minWidth: 44, minHeight: 44)
@@ -547,6 +549,22 @@ struct TondoX: View {
             .overlay(Circle().stroke(tinta.opacity(0.5), lineWidth: 1))
             .frame(width: 44, height: 44)
             .contentShape(Rectangle())
+    }
+}
+
+extension View {
+    /// Una fila di etichette che scorre di lato (ScrollView orizzontale) taglia l'area del dito alla sua altezza: qui la fila cresce di `m` punti sopra e
+    /// sotto senza spostare niente. `dentro` sulla fila, `fuori` sullo ScrollView, con lo stesso numero.
+    func filaDito(dentro m: CGFloat) -> some View { padding(.vertical, m) }
+    func filaDito(fuori m: CGFloat) -> some View { padding(.vertical, -m) }
+
+    /// L'area del dito di un tasto piccolo, più larga del disegno (la misura di Apple è 44 × 44): `m` punti in più per lato. Il disegno e gli spazi
+    /// attorno restano com'erano. Va nell'etichetta del tasto: messa fuori dal tasto non conta.
+    func areaDito(_ m: CGFloat) -> some View { areaDito(EdgeInsets(top: m, leading: m, bottom: m, trailing: m)) }
+    func areaDito(_ e: EdgeInsets) -> some View {
+        padding(e)
+            .contentShape(Rectangle())
+            .padding(EdgeInsets(top: -e.top, leading: -e.leading, bottom: -e.bottom, trailing: -e.trailing))
     }
 }
 
@@ -1028,9 +1046,10 @@ struct VistaDiario: View {
                         Spacer()
                         Button { chiedi("Rileggimi la pagina di diario del \(p.giornoTesto) e dimmi cosa ne pensi.") } label: {
                             Label("Ne parliamo", systemImage: "waveform").font(.system(size: 12, weight: .semibold))
+                                .areaDito(EdgeInsets(top: 12, leading: 12, bottom: 12, trailing: 4))
                         }
                         .tint(tinta)
-                        Button(role: .destructive) { daCancellare = p } label: { Image(systemName: "trash") }
+                        Button(role: .destructive) { daCancellare = p } label: { Image(systemName: "trash").areaDito(12) }
                             .tint(.red)
                     }
                 }

@@ -832,29 +832,39 @@ private struct ArgomentoVista: View {
 struct TastiTab: View {
     var lato: CGFloat = 16
     var spazio: CGFloat = 8
-    /// L'area di tocco oltre il disegno: sopra e sotto, ai lati.
-    var oltre: (v: CGFloat, h: CGFloat) = (v: 7, h: 4)
+    /// L'area di tocco oltre il disegno: sotto e fra un tasto e l'altro com'era, larga verso il vuoto (sopra, a sinistra del primo, a destra
+    /// dell'ultimo). Prima il tasto della tab bassa ne aveva 15 × 26: sbagliato di poco, il dito finiva sulla tab (che da piccola si riapre).
+    var oltre: Oltre = .alta
+    struct Oltre {
+        let su: CGFloat, giu: CGFloat, fra: CGFloat, sinistra: CGFloat, destra: CGFloat
+        static let alta = Oltre(su: 18, giu: 7, fra: 4, sinistra: 14, destra: 8)
+        static let bassa = Oltre(su: 20, giu: 7.5, fra: 2, sinistra: 10, destra: 7)
+        /// Quello che prendono i tre tasti insieme, dato il riquadro del disegno.
+        func attorno(_ r: CGRect) -> CGRect {
+            CGRect(x: r.minX - sinistra, y: r.minY - su, width: r.width + sinistra + destra, height: r.height + su + giu)
+        }
+    }
     let chiudi: () -> Void
     let riduci: () -> Void
     let apri: () -> Void
 
     var body: some View {
         HStack(spacing: spazio) {
-            tasto("Chiudi la tab", azione: chiudi) { p in
+            tasto("Chiudi la tab", sinistra: oltre.sinistra, destra: oltre.fra, azione: chiudi) { p in
                 p.move(to: CGPoint(x: 3.6, y: 3.6)); p.addLine(to: CGPoint(x: 8.4, y: 8.4))
                 p.move(to: CGPoint(x: 8.4, y: 3.6)); p.addLine(to: CGPoint(x: 3.6, y: 8.4))
             }
-            tasto("Riduci la tab", azione: riduci) { p in
+            tasto("Riduci la tab", sinistra: oltre.fra, destra: oltre.fra, azione: riduci) { p in
                 p.move(to: CGPoint(x: 3.2, y: 6)); p.addLine(to: CGPoint(x: 8.8, y: 6))
             }
-            tasto("Apri la tab intera", azione: apri) { p in
+            tasto("Apri la tab intera", sinistra: oltre.fra, destra: oltre.destra, azione: apri) { p in
                 p.move(to: CGPoint(x: 3.4, y: 8.6)); p.addLine(to: CGPoint(x: 8.6, y: 3.4))
                 p.move(to: CGPoint(x: 5.2, y: 3.4)); p.addLine(to: CGPoint(x: 8.6, y: 3.4)); p.addLine(to: CGPoint(x: 8.6, y: 6.8))
             }
         }
     }
 
-    private func tasto(_ nome: String, azione: @escaping () -> Void, segno: @escaping (inout Path) -> Void) -> some View {
+    private func tasto(_ nome: String, sinistra: CGFloat, destra: CGFloat, azione: @escaping () -> Void, segno: @escaping (inout Path) -> Void) -> some View {
         // 5 dic (video delle 08:32: pizzicando la tab bassa grande, un dito cadeva sul «riduci» e la tab tornava piccola): mentre due
         // dita pizzicano, e mezzo secondo dopo, i tre tasti delle tab non fanno niente
         Button(action: { if !ZoomTab.tocchiFermi { azione() } }) {
@@ -866,9 +876,7 @@ struct TastiTab: View {
                 gc.stroke(p.applying(t), with: .color(TintaTab.chiaro), style: StrokeStyle(lineWidth: 1.5 * k, lineCap: .round, lineJoin: .round))
             }
             .frame(width: lato, height: lato)
-            .padding(EdgeInsets(top: oltre.v, leading: oltre.h, bottom: oltre.v, trailing: oltre.h))
-            .contentShape(Rectangle())
-            .padding(EdgeInsets(top: -oltre.v, leading: -oltre.h, bottom: -oltre.v, trailing: -oltre.h))
+            .areaDito(EdgeInsets(top: oltre.su, leading: sinistra, bottom: oltre.giu, trailing: destra))
         }
         .buttonStyle(StileTastoTab(lato: lato))
         .accessibilityLabel(nome)

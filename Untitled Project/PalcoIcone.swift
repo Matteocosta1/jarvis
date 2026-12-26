@@ -494,8 +494,8 @@ final class PalcoIcone: NSObject {
         if fisica.dito(muove: id, p.x, p.y, adesso) { premi(-1); sveglia(); return }
         switch modo[id] {
         case .icona, .anello:
-            // più di 7 punti: il dito gira la ruota, come sempre; meno, è ancora un tocco
-            guard lungo >= 7, fisica.anelloPronto else { return }
+            // oltre i 10 punti il dito gira la ruota; meno, è ancora un tocco (la misura di iOS: con 7 il pollice che scivola perdeva il tocco)
+            guard lungo >= FisicaCerchi.tocco, fisica.anelloPronto else { return }
             if let q = iniziFinestra[id], GestoFascia.versoUnaTab(da: q, p0.x - q.x, p0.y - q.y) {     // dal bordo verso l'interno: richiama la tab
                 modo[id] = .altro
                 premi(-1)

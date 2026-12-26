@@ -933,7 +933,7 @@ struct VistaSpesa: View {
                             .onSubmit { Task { await aggiungi(nuovo) } }
                         if !nuovo.trimmingCharacters(in: .whitespaces).isEmpty {
                             Button { Task { await aggiungi(nuovo) } } label: {
-                                Image(systemName: "arrow.up.circle.fill").font(.system(size: 24)).foregroundStyle(tinta)
+                                Image(systemName: "arrow.up.circle.fill").font(.system(size: 24)).foregroundStyle(tinta).areaDito(8)
                             }
                             .buttonStyle(.plain)
                         }
@@ -988,12 +988,15 @@ struct VistaSpesa: View {
                                             .padding(.horizontal, 10).padding(.vertical, 7)
                                             .foregroundStyle(tinta)
                                             .overlay(Capsule().stroke(tinta.opacity(0.5), lineWidth: 1))
+                                            .areaDito(EdgeInsets(top: 8, leading: 0, bottom: 8, trailing: 0))
                                     }
                                     .buttonStyle(.plain)
                                 }
                             }
                             .padding(.vertical, 2)
+                            .filaDito(dentro: 6)
                         }
+                        .filaDito(fuori: 6)
                         .listRowBackground(Color.clear)
                     } header: {
                         Text("COMPRATI DI RECENTE · UN TOCCO E TORNANO IN LISTA")

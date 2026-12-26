@@ -445,7 +445,7 @@ final class Pagine: ObservableObject {
     /// signore, 03:21: «toccare fuori dalla tab non la rimpicciolisce più, e nemmeno quella bassa»): il dito fuori non la stringe
     /// più; piccola solo col tasto «riduci».
     func toccoSchermo(_ p: CGPoint) {
-        suTasti = rettTasti.width > 0 && rettTasti.insetBy(dx: -2, dy: -7.5).contains(p)
+        suTasti = rettTasti.width > 0 && TastiTab.Oltre.bassa.attorno(rettTasti).contains(p)
         if su, rett.contains(p) { ditoSopra = true; annullaNascondi() }        // 15.0 (4): col dito sopra non si nasconde
     }
 
@@ -1084,7 +1084,7 @@ private struct TabPagineVista: View {
             .foregroundStyle(Olo.ciano)
             .opacity(rete.tipo == .nessuna ? 0.4 : 1)
             Spacer(minLength: 1)
-            TastiTab(lato: 11, spazio: 4, oltre: (v: 7.5, h: 2), chiudi: {
+            TastiTab(lato: 11, spazio: 4, oltre: .bassa, chiudi: {
                 p.chiudi(muto: false)
             }, riduci: {
                 p.stringi(true)
