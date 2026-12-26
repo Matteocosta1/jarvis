@@ -42,6 +42,20 @@ import Foundation
   func casa() { for id in Array(mani.keys) { su(id) }; PalcoIcone.pagineSopra = false; palco.libera(true); _ = palco.comando(.icone); passa(5); DIARIO = []; aperte = [] }
 }
 extension GestoFascia { var trackpadProva: UIPanGestureRecognizer? { nil } }
+/// Il giro delle sezioni dai due bordi: il riconoscitore vero (GestoLatiSezioni) su tre sezioni finte, con le regole e i tempi di `preparaLati` (0,23 s per posarsi).
+@MainActor final class GiroFinto: Battibile {
+  enum Modo { case normale, bordo }
+  let lati = GestoLatiSezioni(); var modo = Modo.normale, bordo: CGFloat = 0, davanti = 0, verso: Int?, posa: (quando: Double, arriva: Bool)?, inizi = 0, salto: CGFloat = 0; var orologio: CADisplayLink?
+  init() {
+    lati.puo = { _, _ in true }
+    lati.inizia = { [unowned self] lato in guard modo == .normale else { return false }; modo = .bordo; verso = ((davanti + lato) % 3 + 3) % 3; inizi += 1; return true }
+    lati.segue = { [unowned self] lato, dx in guard modo == .bordo else { return }; let p = max(-1, min(1, dx / 393)), n = lato > 0 ? min(0, p) : max(0, p); salto = max(salto, abs(n - bordo)); bordo = n }
+    lati.finisce = { [unowned self] lato, previsto in let p = (previsto ?? 0) / 393, fatto = previsto != nil && (abs(bordo) > 0.35 || (lato > 0 ? p < -0.6 : p > 0.6)); posa = (OROLOGIO + (fatto ? 0.23 : 0.3), fatto) }
+    lati.installa(); let o = CADisplayLink(target: self, selector: ""); o.add(to: .main, forMode: .common); orologio = o
+  }
+  func batte(_ s: String, _ l: CADisplayLink) { guard let q = posa, OROLOGIO >= q.quando else { return }; posa = nil; if q.arriva, let v = verso { davanti = v }; modo = .normale; bordo = 0; verso = nil }
+  func daCapo() { davanti = 0; inizi = 0; salto = 0 }
+}
 /// iOS 27: riconosciuto lo swipe, `translation` riparte da zero (misurato sull'iPhone simulato); iOS 18: conta dall'inizio. Le prove dai bordi in tutti e due i modi.
 @MainActor var IOS27 = false
 @MainActor func arena() {
@@ -88,6 +102,23 @@ extension GestoFascia { var trackpadProva: UIPanGestureRecognizer? { nil } }
     for gradi in [-65.0, -53, -48, -40, 0, 40, 48, 53, 65] { for passi in [3, 8] { let u = gradi * .pi / 180, si = abs(gradi) < 60
       b.corsa(1, CGPoint(x: 388, y: 175), CGPoint(x: 388 - 90 * cos(u), y: 175 + 90 * sin(u)), passi: passi); ck("dal bordo destro a \(Int(gradi)) gradi in \(passi)" + s, DIARIO.contains("TAB ALTA") == si && b.aperte.isEmpty); ck("pulita gradi", b.pulita()); b.casa()
       b.corsa(1, CGPoint(x: 5, y: 500), CGPoint(x: 5 + 90 * cos(u), y: 500 + 90 * sin(u)), passi: passi); ck("dal bordo sinistro a \(Int(gradi)) gradi in \(passi)" + s, DIARIO.contains("TAB BASSA") == si && b.aperte.isEmpty); ck("pulita gradi 2", b.pulita()); b.casa() } }
+    // con una sezione davanti (26 dic): PAGINE è spenta anche se la vista della sua fascia se ne va dopo; la 3V resta
+    b.palco.libera(false); Regia.condivisa.pila?.davanti = 1
+    b.corsa(1, CGPoint(x: 5, y: 500), CGPoint(x: 90, y: 505), passi: 5); ck("una sezione davanti, dal bordo sinistro: niente tab bassa" + s, DIARIO.isEmpty)
+    b.corsa(1, CGPoint(x: 388, y: 160), CGPoint(x: 300, y: 165), passi: 5); ck("una sezione davanti, dal bordo destro in alto: la tab alta" + s, DIARIO == ["TAB ALTA"]); DIARIO = []
+    // dai due bordi alla sezione accanto
+    let giro = GiroFinto()
+    func dalBordo(_ lato: Int, _ lungo: Double, _ passi: Int, gradi: Double = 0) { let x = lato > 0 ? 388.0 : 5, u = gradi * .pi / 180; b.corsa(1, CGPoint(x: x, y: 430), CGPoint(x: x - Double(lato) * lungo * cos(u), y: 430 + lungo * sin(u)), passi: passi) }
+    for lato in [-1, 1] { let v = lato > 0 ? " da destra" : " da sinistra", vicina = lato > 0 ? 1 : 2
+      for (lungo, passi) in [(60.0, 1), (120, 2), (150, 5), (200, 24)] { giro.daCapo(); dalBordo(lato, lungo, passi); b.passa(0.4); ck("la sezione accanto\(v), \(Int(lungo)) punti in \(passi)" + s, giro.davanti == vicina && giro.inizi == 1 && giro.modo == .normale) }
+      giro.daCapo(); dalBordo(lato, 150, 6, gradi: 70); b.passa(0.4); ck("scorrere dal bordo non cambia sezione\(v)" + s, giro.davanti == 0 && giro.inizi == 0)
+      giro.daCapo(); dalBordo(lato, 60, 90); b.passa(0.5); ck("poco e piano: la sezione resta\(v)" + s, giro.davanti == 0 && giro.modo == .normale); ck("parte da ferma\(v): \(giro.salto)" + s, giro.salto < 0.02)
+      // in fretta: il secondo swipe si appoggia mentre la prima sezione si sta ancora posando
+      for pausa in [0.1, 0.15, 0.2, 0.3, 0.6] { giro.daCapo(); dalBordo(lato, 170, 18); b.passa(pausa - 0.02); dalBordo(lato, 170, 18); b.passa(0.6); ck("due swipe svelti\(v), pausa \(pausa): due sezioni" + s, giro.davanti == (vicina * 2) % 3 && giro.inizi == 2 && giro.modo == .normale, "\(giro.davanti) \(giro.inizi)") }
+      // un secondo dito sull'altro bordo mentre il primo trascina: non conta
+      giro.daCapo(); let x = lato > 0 ? 388.0 : 5; b.giu(1, CGPoint(x: x, y: 430)); for i in 1...10 { b.muove(1, CGPoint(x: x - Double(lato * i) * 9, y: 430)); b.passa(1.0/120) }; b.giu(2, CGPoint(x: 393 - x, y: 500))
+      for i in 1...10 { b.muove(1, CGPoint(x: x - Double(lato) * (90 + Double(i) * 9), y: 430)); b.muove(2, CGPoint(x: 393 - x + Double(lato * i) * 6, y: 500)); b.passa(1.0/120) }; b.su(2); b.su(1); b.passa(0.5); ck("il secondo dito sull'altro bordo non conta\(v)" + s, giro.davanti == vicina && giro.inizi == 1) }
+    giro.orologio?.invalidate(); b.w.gesti.removeAll { $0.delegate === giro.lati }; Regia.condivisa.pila?.davanti = nil; b.palco.libera(true); b.casa()
     }; IOS27 = false
     // BIOMETRICS aperto: dal bordo la sua ruota, veloce o piano
     for passi in [2, 4, 12] { _ = b.palco.comando(.apri("BIOMETRICS")); b.passa(2.5); DIARIO = []; let g = b.palco.fisica.cerchi[0]; let c = CGPoint(x: 196.5 + g.x, y: 328 + g.y)

@@ -1006,7 +1006,8 @@ struct StratoSezioniVista<Vista: View>: View {
 
     private func preparaLati() {
         lati.puo = { p, lato in
-            naviga.modo == .normale && !naviga.bassoFermo && !tiro.occupato && !PalcoIcone.sottoUnFoglio && !GestoLatiSezioni.sullaTab(p)
+            // anche mentre la sezione di prima si sta ancora posando (0,23 s): chi sfoglia in fretta non perde lo swipe, parte appena quella ha finito
+            (naviga.modo == .normale || naviga.modo == .bordo) && !naviga.bassoFermo && !tiro.occupato && !PalcoIcone.sottoUnFoglio && !GestoLatiSezioni.sullaTab(p)
                 && pila.vicina(di: pila.davanti, passo: lato, salta: Pagine.condivisa.in3V) != nil
         }
         lati.inizia = { lato in
@@ -2351,11 +2352,8 @@ final class GestoLatiSezioni: NSObject, UIGestureRecognizerDelegate {
     @objc private func scorre(_ r: UIPanGestureRecognizer) {
         let dx = r.spostamento(da: partenza, in: finestra).x
         switch r.state {
-        case .began:
-            scatto = dx
-            preso = inizia(lato)
-            if preso { segue(lato, senzaScatto(dx)) }
-        case .changed:
+        case .began, .changed:
+            if !preso, inizia(lato) { preso = true; scatto = dx }                   // subito, o appena la sezione di prima si è posata
             if preso { segue(lato, senzaScatto(dx)) }
         case .ended:
             if preso { finisce(lato, dx + r.velocity(in: finestra).x * 0.25) }      // come lo slancio di SwiftUI
@@ -2368,7 +2366,7 @@ final class GestoLatiSezioni: NSObject, UIGestureRecognizerDelegate {
     }
 
     func gestureRecognizer(_ g: UIGestureRecognizer, shouldReceive tocco: UITouch) -> Bool {
-        guard let w = finestra, w.rootViewController?.presentedViewController == nil else { return false }
+        guard g.numberOfTouches == 0, let w = finestra, w.rootViewController?.presentedViewController == nil else { return false }   // un dito solo, il primo
         let p = tocco.location(in: w), destro = p.x >= w.bounds.width - GestoLatiSezioni.largo
         guard destro || p.x <= GestoLatiSezioni.largo, puo(p, destro ? 1 : -1) else { return false }
         lato = destro ? 1 : -1

@@ -44,7 +44,7 @@ struct UIScrollTypeMask { static let continuous = UIScrollTypeMask() }
 class UITapGestureRecognizer: UIGestureRecognizer {}; class UILongPressGestureRecognizer: UIGestureRecognizer {}
 @MainActor class UIPanGestureRecognizer: UIGestureRecognizer { var maximumNumberOfTouches = 99, minimumNumberOfTouches = 1; var allowedScrollTypesMask = UIScrollTypeMask(); var da = CGPoint.zero, tr = CGPoint.zero, vel = CGPoint.zero
   func translation(in: UIView?) -> CGPoint { tr }; func velocity(in: UIView?) -> CGPoint { vel }
-  override func manda() { (bersaglio as? GestoFascia)?.scorre(self) } }
+  override func manda() { (bersaglio as? GestoFascia)?.scorre(self); (bersaglio as? GestoLatiSezioni)?.scorre(self) } }
 @MainActor class UIPinchGestureRecognizer: UIGestureRecognizer { var scale: CGFloat = 1; var d0: CGFloat = 0
   override func manda() { if let p = bersaglio as? PizzicoAlta { p.segue(self) } } }
 @MainActor class UIImpactFeedbackGenerator { enum Style { case soft, rigid, light, medium }; init(style: Style) {}; func impactOccurred(intensity: CGFloat = 1) {}; func prepare() {} }
