@@ -32,11 +32,11 @@
 **La prima notte di una chat nuova è il momento più pericoloso.** Il 30 novembre una chat appena aperta ha pubblicato tre cervelli e una build in poche ore senza vederne funzionare uno
 sul telefono; lui: «la chat nuova mi ha creato solo problemi», e si è tornati indietro. All'inizio si osserva, si risponde e si fa solo quello che chiede.
 
-## 2. A che punto siamo (26 dicembre 2026, ore 12)
+## 2. A che punto siamo (26 dicembre 2026, ore 14)
 
 | Cosa | Adesso | Come si ricontrolla |
 |---|---|---|
-| App | **16.0 (1), MARK XVI**, codice nel commit `12b6c46` (le chiamate: adesso, ogni mattina, una data, sposta), controllo di GitHub verde (giro 51933026318, 0 errori, 0 warning) | `git log`, `tools/controlli/segui.py` |
+| App | **16.0 (1), MARK XVI**, codice nel commit `cc97633` (le chiamate: adesso, ogni mattina, una data, sposta; e il tocco: bordi, pizzichi, tasti interi, registro 26 dic 14:02), controllo di GitHub verde (giro 51950264297, 0 errori, 0 warning) | `git log`, `tools/controlli/segui.py` |
 | Sul suo telefono | **non ancora arrivata**: nessuna misura della 16.0, nessun gettone per le chiamate. L'ultima vista è la 15.0 (34), 22 dic | query 7.6 |
 | Ramo di Xcode | `claude/build-23` (lui fa solo Integrate › Pull) | `git ls-remote` |
 | Cervello `jarvis` | versione 346, `index.ts` sha256 `53166a469ecc…`, uguale al repository; in linea dal 15 dic | sha del file; `source_sha256` `e35e6f3a…` |
@@ -321,7 +321,8 @@ Una prova che si ferma perché un pezzo dell'app ha cambiato forma si aggiorna i
 4. Impostazioni › Chiamate › **Prova la chiamata**, poi «chiamami tra un minuto»: squillo da bloccato e in mano, voce in cornetta, congedo, musica che riparte, notifica al polso; poi «domani ho il treno alle 10,
    chiamami alle 8» (La chiamo domani alle 8:00) e «domani non chiamarmi alle 8» (annullata). Dal 26 dic anche: «chiamami adesso»; «chiamami ogni mattina alle 8» → «domani non chiamarmi» → «il sabato e la
    domenica non chiamarmi»; «chiamami il 28 e il 29 alle 9»; «chiamami domani alle 8» → «no, alle 9»;
-5. suoni e vibrazioni col microfono acceso; uno scatto dagli Occhi; l'orologio.
+5. suoni e vibrazioni col microfono acceso; uno scatto dagli Occhi; l'orologio;
+6. il tocco: scorrere e toccare a filo dello schermo in una sezione; due o tre swipe di fila dal bordo sinistro con tre sezioni aperte (le PAGINE non escono); stringere a dita larghe; le icone in fretta, senza mirare; lo swipe «indietro» nel Browser.
 Poi si leggono i fotogrammi (7.6): è la prima volta che la MARK XVI si misura a 120 Hz. E i tempi della voce: `app->>'ms_testo'`, `'ms_frase'`, `'ms_orecchio'`, `'ms_suono_vero'` nelle righe `turno_app` di `jarvis_consumi`
 (prima della 16.0: 1,11 s dalla prima parola al suono; stima della 16.0: 0,91).
 
