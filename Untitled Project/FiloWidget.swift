@@ -497,7 +497,8 @@ private struct SchedaFilo: View {
                         return                                                     // 15.0 (5): rientra da dove l'ha lasciata il dito
                     }
                     withAnimation(.easeOut(duration: 0.2)) { dx = 0 }
-                }
+                },
+            including: RegistaTocco.senzaGesti & 1 != 0 ? .subviews : .all
         )
         // 14 nov (come il mockup): sul Mac e con il trackpad dell'iPad, due dita verso destra sulla tab la mandano via
         .modifier(DueDitaFilo { dx in
@@ -680,7 +681,8 @@ private struct ArgomentoVista: View {
                     guard !Trascina.condiviso.attiva else { return }            // 14.0 (31): la scheda è stata presa (il ritorno)
                     Aptica.tabFissa(!a.fisso)                                   // 14 nov: fissata un colpo pieno, sganciata la selezione
                     withAnimation(.timingCurve(0.2, 0.8, 0.2, 1, duration: 0.22)) { Filo.condiviso.fissaArgomento(a.nome) }
-                }
+                },
+            including: RegistaTocco.senzaGesti & 4 != 0 ? .subviews : .all
         )
         // 13.7: il dito che corre verso sinistra sull'argomento lo chiude (esce a sinistra). Verso destra resta il gesto che manda
         // via tutta la tab. Come il mockup: almeno 40 punti, orizzontale (il doppio del verticale), lungo (70) o svelto
@@ -694,7 +696,8 @@ private struct ArgomentoVista: View {
                     guard !Trascina.condiviso.attiva else { return }            // 14.0 (31): la scheda in mano va verso la tab bassa
                     guard !GiraModello.attivo else { return }                  // 14.0 (36): il dito girava la stanza di LiDAR
                     chiudiASinistra()
-                }
+                },
+            including: RegistaTocco.senzaGesti & 2 != 0 ? .subviews : .all
         )
         // appena arrivato (o aggiornato) si accende un attimo; richiamato col dito dal bordo no (come il mockup)
         .brightness(accesa ? 0.35 : 0)

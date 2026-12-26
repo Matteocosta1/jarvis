@@ -929,11 +929,12 @@ extension RegistaTocco {
         f.mostra("prova-1", titolo: "Prova", riga: corta, sezione: "Meteo", suono: false, resta: true)
         await dormi(1)
         // 1 · via con lo swipe che parte da una riga: la sezione non si deve aprire
-        for (durata, fine) in [(0.12, 90.0), (0.2, 90.0), (0.35, 90.0), (0.6, 90.0), (0.9, 90.0), (0.35, 109.0), (0.5, 50.0)] {
+        for (durata, fine) in [(0.12, 90.0), (0.12, 90.0), (0.12, 60.0), (0.12, 109.0), (0.2, 90.0), (0.35, 90.0), (0.6, 90.0), (0.9, 90.0), (0.35, 109.0), (0.5, 50.0)] {
             await su()
             let q = f.rettScheda
             let mx: Double = Double(q.midX), my: Double = Double(q.minY)
-            let via: [Punto] = Self.strada(CGPoint(x: mx - 60, y: my + 84), CGPoint(x: mx + fine, y: my + 86), durata: durata)
+            let da = CGPoint(x: mx - 60, y: my + 84), al = CGPoint(x: mx + fine, y: my + 86)
+            let via: [Punto] = durata > 0.3 ? Self.lenta(da, al, durata: durata) : Self.strada(da, al, durata: durata)
             await dita([via])
             await dormi(1.2)
             esito("lenta-swipe", ["durata": durata, "fine": fine, "via": !f.aperta, "davanti": davanti(), "presi": presi.joined(separator: ",")])
@@ -948,12 +949,12 @@ extension RegistaTocco {
             let q = f.rettScheda, x = Double(q.midX) - 16, y = Double(q.midY)
             if caso == "fuori" {
                 let sotto: Double = Double(q.maxY)
-                let uno: [Punto] = Self.strada(CGPoint(x: x, y: y + 10), CGPoint(x: x, y: y - 30), durata: 1.1)
-                let due: [Punto] = Self.strada(CGPoint(x: x, y: sotto + 30), CGPoint(x: x, y: sotto + 130), durata: 1.1)
+                let uno: [Punto] = Self.lenta(CGPoint(x: x, y: y + 10), CGPoint(x: x, y: y - 30), durata: 0.9)
+                let due: [Punto] = Self.lenta(CGPoint(x: x, y: sotto + 30), CGPoint(x: x, y: sotto + 130), durata: 0.9)
                 await dita([uno, due])
             } else {
-                let uno: [Punto] = Self.strada(CGPoint(x: x, y: y), CGPoint(x: x - 60, y: y - 6), durata: 1.1)
-                let due: [Punto] = Self.strada(CGPoint(x: x + 32, y: y), CGPoint(x: x + 92, y: y + 6), durata: 1.1)
+                let uno: [Punto] = Self.lenta(CGPoint(x: x, y: y), CGPoint(x: x - 60, y: y - 6), durata: 0.9)
+                let due: [Punto] = Self.lenta(CGPoint(x: x + 32, y: y), CGPoint(x: x + 92, y: y + 6), durata: 0.9)
                 await dita([uno, due])
             }
             await dormi(0.9)
@@ -961,8 +962,8 @@ extension RegistaTocco {
             await comanda(["foto": "lenta-zoom-" + caso])
             let r = f.rettScheda, bassa = Pagine.condivisa.su ? Pagine.condivisa.rett : .zero
             let cx = Double(r.midX), cy = Double(r.minY) + 60
-            let tre: [Punto] = Self.strada(CGPoint(x: cx - 90, y: cy), CGPoint(x: cx - 16, y: cy), durata: 1.1)
-            let quattro: [Punto] = Self.strada(CGPoint(x: cx + 90, y: cy), CGPoint(x: cx + 16, y: cy), durata: 1.1)
+            let tre: [Punto] = Self.lenta(CGPoint(x: cx - 90, y: cy), CGPoint(x: cx - 16, y: cy), durata: 0.9)
+            let quattro: [Punto] = Self.lenta(CGPoint(x: cx + 90, y: cy), CGPoint(x: cx + 16, y: cy), durata: 0.9)
             await dita([tre, quattro])
             await dormi(0.9)
             esito("lenta-zoom", ["caso": caso, "grande": grande, "tab": Self.quadro(r), "bassa": Self.quadro(bassa), "piccola": Double(f.scala), "aperta": f.aperta,
@@ -1006,11 +1007,51 @@ extension RegistaTocco {
             l.setContentOffset(.zero, animated: false)
             await dormi(0.2)
             let sx: Double = Double(q.minX) + x, sy: Double = Double(q.maxY)
-            let su1: [Punto] = Self.strada(CGPoint(x: sx, y: sy - 26), CGPoint(x: sx + 3, y: sy - 146), durata: 0.9)
-            await dita([su1])
-            await dormi(0.4)
-            esito("lenta-scorre", ["x": x, "punti": Double(l.contentOffset.y), "aperta": f.aperta, "davanti": davanti()])
+            for svelto in [true, false] {
+                l.setContentOffset(.zero, animated: false)
+                await dormi(0.2)
+                let da = CGPoint(x: sx, y: sy - 26), al = CGPoint(x: sx + 3, y: sy - 146)
+                let corsa: [Punto] = svelto ? Self.strada(da, al, durata: 0.18) : Self.lenta(da, al, durata: 0.6)
+                await dita([corsa])
+                await dormi(0.5)
+                esito("lenta-scorre", ["x": x, "svelto": svelto, "punti": Double(l.contentOffset.y), "alto": Double(l.contentSize.height - l.bounds.height), "aperta": f.aperta, "davanti": davanti()])
+            }
         }
+        // su iOS 27 la lista non scorreva: chi la tiene? Si spegne un gesto alla volta
+        for senza in [1, 2, 4, 7, 0] {
+            Self.senzaGesti = senza
+            f.mostra("prova-1", titolo: "Prova", riga: (1...16).map { "riga numero \($0) della prova, senza \(senza)" }.joined(separator: "\n"), sezione: "Meteo", suono: false, resta: true)
+            await dormi(1)
+            let q = f.rettScheda
+            guard let l = listaIn(q) else { esito("lenta-chi", ["senza": senza, "errore": "nessuna lista"]); continue }
+            for svelto in [true, false] {
+                l.setContentOffset(.zero, animated: false)
+                await dormi(0.2)
+                let da = CGPoint(x: Double(q.midX), y: Double(q.maxY) - 26), al = CGPoint(x: Double(q.midX) + 3, y: Double(q.maxY) - 146)
+                let corsa: [Punto] = svelto ? Self.strada(da, al, durata: 0.18) : Self.lenta(da, al, durata: 0.6)
+                await dita([corsa])
+                await dormi(0.5)
+                esito("lenta-chi", ["senza": senza, "svelto": svelto, "punti": Double(l.contentOffset.y)])
+            }
+        }
+        Self.senzaGesti = 0
+        // il confronto: la lista di una sezione, con gli stessi due gesti
+        if f.aperta { f.rimandaVia(); await dormi(0.6) }
+        await apri(.interprete)
+        await dormi(1.5)
+        if let w = FasciaAlta.finestra, let l = listaIn(w.bounds) {
+            for svelto in [true, false] {
+                l.setContentOffset(CGPoint(x: 0, y: -l.adjustedContentInset.top), animated: false)
+                await dormi(0.2)
+                let da = CGPoint(x: 200, y: 620), al = CGPoint(x: 203, y: 500)
+                let corsa: [Punto] = svelto ? Self.strada(da, al, durata: 0.18) : Self.lenta(da, al, durata: 0.6)
+                await dita([corsa])
+                await dormi(0.5)
+                esito("lenta-confronto", ["svelto": svelto, "punti": Double(l.contentOffset.y + l.adjustedContentInset.top)])
+            }
+        } else { esito("lenta-confronto", ["errore": "nessuna lista"]) }
+        g.chiudiSezioni()
+        await dormi(1)
         // 6 · la pressione lunga fissa, il tocco sulla testata non apre niente, lo swipe a sinistra chiude l'argomento
         f.mostra("prova-1", titolo: "Prova", riga: corta, sezione: "Meteo", suono: false, resta: true)
         await su()

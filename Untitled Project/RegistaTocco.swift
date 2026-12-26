@@ -210,6 +210,19 @@ final class RegistaTocco: NSObject, ObservableObject {
         return v
     }
 
+    /// La stessa strada a passi larghi: con un punto ogni 16 ms il simulatore la consegna sempre in 83 ms, qualunque durata le si chieda.
+    static func lenta(_ a: CGPoint, _ b: CGPoint, durata: Double, passi: Int = 10) -> [Punto] {
+        var v: [Punto] = [(t: 0, x: Double(a.x), y: Double(a.y))]
+        for i in 1...passi {
+            let u = Double(i) / Double(passi)
+            v.append((t: durata * u, x: Double(a.x) + Double(b.x - a.x) * u, y: Double(a.y) + Double(b.y - a.y) * u))
+        }
+        v.append((t: durata + 0.08, x: Double(b.x), y: Double(b.y)))
+        return v
+    }
+    /// Prove su iOS 27: quali gesti della tab alta si spengono (1: il trascinamento della tab, 2: quello dell'argomento, 4: la pressione lunga).
+    static var senzaGesti = 0
+
     /// Un tocco: il dito si appoggia in `p` e, alzandosi, è scivolato di (dx, dy).
     @discardableResult
     func tocco(_ p: CGPoint, scivola d: CGPoint = .zero, durata: Double = 0.06) async -> Bool {
