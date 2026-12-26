@@ -32,11 +32,11 @@
 **La prima notte di una chat nuova è il momento più pericoloso.** Il 30 novembre una chat appena aperta ha pubblicato tre cervelli e una build in poche ore senza vederne funzionare uno
 sul telefono; lui: «la chat nuova mi ha creato solo problemi», e si è tornati indietro. All'inizio si osserva, si risponde e si fa solo quello che chiede.
 
-## 2. A che punto siamo (26 dicembre 2026, ore 12)
+## 2. A che punto siamo (26 dicembre 2026, ore 14)
 
 | Cosa | Adesso | Come si ricontrolla |
 |---|---|---|
-| App | **16.0 (1), MARK XVI**, codice nel commit `12b6c46` (le chiamate: adesso, ogni mattina, una data, sposta), controllo di GitHub verde (giro 51933026318, 0 errori, 0 warning) | `git log`, `tools/controlli/segui.py` |
+| App | **16.0 (1), MARK XVI**, codice nel commit `cc97633` (le chiamate: adesso, ogni mattina, una data, sposta; e il tocco: bordi, pizzichi, tasti interi, registro 26 dic 14:02), controllo di GitHub verde (giro 51950264297, 0 errori, 0 warning) | `git log`, `tools/controlli/segui.py` |
 | Sul suo telefono | **non ancora arrivata**: nessuna misura della 16.0, nessun gettone per le chiamate. L'ultima vista è la 15.0 (34), 22 dic | query 7.6 |
 | Ramo di Xcode | `claude/build-23` (lui fa solo Integrate › Pull) | `git ls-remote` |
 | Cervello `jarvis` | versione 346, `index.ts` sha256 `53166a469ecc…`, uguale al repository; in linea dal 15 dic | sha del file; `source_sha256` `e35e6f3a…` |
@@ -174,6 +174,9 @@ Regole fisse, oltre a quelle di `CLAUDE.md`:
 - **Tasti vuoti** (bordo e scritta), mai pieni. Tutto in ciano, mai il blu di iOS. Titoli di una parola. Niente frasi di spiegazione sotto i numeri.
 - **Negli esempi** dei mockup mai Discosizer, serate o musica: la sua vita è altro.
 - **Al polso** niente cerchi (l'orologio non sente due dita): colore, reattore e sfondo sì. All'avvio 26 icone coi loro colpi nella traccia.
+- **Il dito** (26 dic, provato sull'iPhone simulato): fino a 10 punti è ancora un tocco, oltre è un gesto. Un tasto col solo bordo, o una riga con un vuoto in mezzo, vuole `.contentShape(Rectangle())` **dentro** l'etichetta: se no risponde solo la scritta.
+  Un tasto piccolo prende `.areaDito(…)`: l'area cresce, il disegno e gli spazi no. Uno swipe si misura con `partito` e `spostamento` (`GestoFasce.swift`), mai con `translation`: su iOS 27 riparte da zero quando lo swipe è riconosciuto.
+  Niente viste trasparenti sopra le sezioni per sentire uno swipe: il riconoscitore sta sulla finestra e chiede al momento se può (una vista che se ne va con l'animazione resta viva fino alla fine).
 
 **Differenze note fra mockup e app** (volute, il mockup è fermo): Travel e Bea col Lei nell'app; la frase dell'obiettivo in PAUSA; i singolari («1 cosa»); Obiettivi trentottesima carta dell'avvio;
 nel mockup un pizzico largo attorno a un cerchio aperto prende il vicino.
@@ -266,7 +269,7 @@ Xcode qui non c'è. `tools/controlli/` fa girare il **codice vero** su Linux, gr
 |---|---|
 | `tutto.sh` | tutte le prove qui sotto, una riga l'una (un minuto) |
 | `.github/prove/` | dialogo, 833 prove a voce (sei a tappeto con le frasi delle chiamate), nomi delle sezioni (346 controlli), 151 prove del palco, 111 frasi del palco: le stesse che rifà GitHub |
-| `gesti/prova.sh` | dita finte sul palco vero: 289 prove e 120.000 passi a caso |
+| `gesti/prova.sh` | dita finte sul palco vero, sulle fasce delle tab e sui bordi delle sezioni: 1.225 prove (gli swipe contati come iOS 18 e come iOS 27) e 120.000 passi a caso |
 | `server/prova_server.py` | i tipi delle 17 funzioni; `noti.txt` sono gli avvisi già visti |
 | `supabase/prove/*` | le funzioni vere del server con dati finti (`prova-chiamate.ts`: le chiamate su un orologio fermo, 46 casi) |
 | `chiamate/prova.sh` | 63 dialoghi interi sulle chiamate (`dialoghi.txt`): l'app vera che parla col server vero. Una frase che non va si aggiunge lì prima di correggere |
@@ -318,7 +321,8 @@ Una prova che si ferma perché un pezzo dell'app ha cambiato forma si aggiorna i
 4. Impostazioni › Chiamate › **Prova la chiamata**, poi «chiamami tra un minuto»: squillo da bloccato e in mano, voce in cornetta, congedo, musica che riparte, notifica al polso; poi «domani ho il treno alle 10,
    chiamami alle 8» (La chiamo domani alle 8:00) e «domani non chiamarmi alle 8» (annullata). Dal 26 dic anche: «chiamami adesso»; «chiamami ogni mattina alle 8» → «domani non chiamarmi» → «il sabato e la
    domenica non chiamarmi»; «chiamami il 28 e il 29 alle 9»; «chiamami domani alle 8» → «no, alle 9»;
-5. suoni e vibrazioni col microfono acceso; uno scatto dagli Occhi; l'orologio.
+5. suoni e vibrazioni col microfono acceso; uno scatto dagli Occhi; l'orologio;
+6. il tocco: scorrere e toccare a filo dello schermo in una sezione; due o tre swipe di fila dal bordo sinistro con tre sezioni aperte (le PAGINE non escono); stringere a dita larghe; le icone in fretta, senza mirare; lo swipe «indietro» nel Browser.
 Poi si leggono i fotogrammi (7.6): è la prima volta che la MARK XVI si misura a 120 Hz. E i tempi della voce: `app->>'ms_testo'`, `'ms_frase'`, `'ms_orecchio'`, `'ms_suono_vero'` nelle righe `turno_app` di `jarvis_consumi`
 (prima della 16.0: 1,11 s dalla prima parola al suono; stima della 16.0: 0,91).
 
@@ -349,8 +353,10 @@ archivio dei lavori con le checklist, lo swipe che cancella davvero un messaggio
   In quel ramo il file del cervello è di ottobre: unirlo farebbe danni.
 - **FRIDAY** (l'app per Beatrice): rami `friday-app` e `friday-cervello`, un altro progetto Supabase. Altra chat.
 - **Una sola chat per volta** scrive sul ramo di Xcode. Se `claude/build-23` è più avanti di quanto ci si aspetta, si guarda chi ha scritto prima di toccare.
-- **«Banco del tocco»** (26 dic, ramo `claude/tocco`): un'altra chat prova l'app sul simulatore del Mac di GitHub. È partita dal commit `2597350`: quando si unisce deve prima prendere le novità del ramo di Xcode. Usa gli stessi Mac di
-  GitHub: due controlli insieme si mettono in fila.
+- **Il robot che tocca** (26 dic, fatto dalla chat «JARVIS Mark XIV»): l'app vera su un iPhone 15 Pro simulato di Apple, nei Mac di GitHub, con le dita nel punto esatto. Il ramo `claude/tocco` ha il robot (`ProveTocco.swift`, `RegistaTocco.swift`,
+  `tools/tocco/`, il workflow **Tocco**) e il codice di prima; `claude/tocco-dopo` ha il robot sulla build. **Non si uniscono mai al ramo di Xcode.** Per un giro nuovo: si uniscono le novità di `claude/build-23` dentro `claude/tocco-dopo`, si scrive in
+  `tools/tocco/prove.txt` quali prove e su quale ramo, si spinge `claude/tocco` con `[tocco]` nel messaggio. Gli esiti arrivano nei rami `tocco-esiti/…`. Circa 25 minuti, gratis finché il repository è pubblico. Non vede: iOS 18, le vibrazioni, i 120 Hz.
+  I rami `tocco-esiti/…` sono solo misure già lette: si possono cancellare dalla pagina dei rami di GitHub (da una sessione di Claude il permesso non c'è).
 - JARVIS stesso può scrivere codice, solo su rami `jarvis/…`.
 - `claude/build-24` è di ottobre nonostante il numero. I rami `archivio/…` e i vecchi `claude/…` sono punti di ritorno: non si cancellano.
 - `main` ha solo un `CLAUDE.md` che manda al ramo di Xcode: se il ramo cambia, va cambiato anche lì.

@@ -504,6 +504,7 @@ struct VistaPosta: View {
                         .foregroundStyle(tinta)
                         .overlay(RoundedRectangle(cornerRadius: 12).stroke(tinta.opacity(0.6), lineWidth: 1))
                 }
+                .simultaneousGesture(TapGesture().onEnded { Aptica.click() })     // 26 dic (il signore): «Apri Mail», il tocco leggero, senza click
             }
             if let posta {
                 if posta.isEmpty {
