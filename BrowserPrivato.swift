@@ -750,9 +750,9 @@ struct GloboOlo: View {
         .accessibilityHidden(true)
     }
 }
-#endif
 
 /// Le icone della barra in basso del Browser: disegno e posto di sempre, il dito ha 44 punti (in su poco: sopra c'è la pagina).
 private struct IconaBarraWeb: ViewModifier {
     func body(content: Content) -> some View { content.areaDito(EdgeInsets(top: 8, leading: 12, bottom: 14, trailing: 12)) }
 }
+#endif

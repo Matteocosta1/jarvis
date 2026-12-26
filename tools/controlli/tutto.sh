@@ -11,7 +11,15 @@ C="$SW/usr/bin/swiftc"; D="$BANCO/prove"; mkdir -p "$D"; cd "$REPO"; A="Untitled
 "$C" --version >/dev/null 2>&1 && [ -f "$BANCO/finti/libAVFoundation.so" ] || { echo "Prima: bash tools/controlli/prepara.sh"; exit 2; }
 F=(-swift-version 5 -parse-as-library -I "$BANCO/finti" -L "$BANCO/finti" -lAVFoundation -Xlinker -rpath -Xlinker "$BANCO/finti")
 
-sintassi() { find . -name '*.swift' -not -path './supabase/*' -not -path "./tools/*" -not -path './.github/*' -print0 | xargs -0 "$C" -frontend -parse -swift-version 5 2>&1 | grep -E 'error' ; [ "${PIPESTATUS[2]}" != 0 ] && echo "tutti i file si leggono"; }
+sintassi() { find . -name '*.swift' -not -path './supabase/*' -not -path "./tools/*" -not -path './.github/*' -print0 | xargs -0 "$C" -frontend -parse -swift-version 5 2>&1 | grep -E 'error' ; [ "${PIPESTATUS[2]}" != 0 ] && fuori && echo "tutti i file si leggono"; }
+# i file nella radice li compila anche l'orologio: tutto quello che è solo dell'iPhone deve stare dentro «#if os(iOS)» (26 dic: BrowserPrivato)
+fuori()    { python3 -c '
+import glob, sys
+ko = 0
+for f in glob.glob("*.swift"):
+    r = open(f, encoding="utf-8").read().rstrip().split("\n")
+    if r[0].startswith("#if os(iOS)") and r[-1].strip() != "#endif": print("error: " + f + ": codice dopo la fine di #if os(iOS)"); ko = 1
+sys.exit(ko)'; }
 dialogo()  { "$C" "${F[@]}" "$A/DialogoVivo.swift" $P/ProvaDialogo.swift -o "$D/dialogo" && "$D/dialogo"; }
 voce()     { python3 $P/estrai.py . "$D/voce.swift" && "$C" "${F[@]}" "$A/DialogoVivo.swift" "$D/voce.swift" $P/ProvaVoce.swift -o "$D/voce" && "$D/voce"; }
 nomi()     { python3 $P/prova_nomi.py .; }
