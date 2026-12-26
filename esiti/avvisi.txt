@@ -1,0 +1,6 @@
+wc: /tmp/uscita.log: open: No such file or directory
+wc: /tmp/errori.log: open: No such file or directory
+       0 total
+--- grafo e avvisi di SwiftUI
+cat: /tmp/uscita.log: No such file or directory
+cat: /tmp/errori.log: No such file or directory
