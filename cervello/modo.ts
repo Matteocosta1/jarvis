@@ -6,6 +6,7 @@
 type ModoRiga = { situazione: string; testo: string; peso: number };
 let _modo: { righe: ModoRiga[]; letto: number } | null = null;
 async function modoRighe(): Promise<ModoRiga[]> {
+  if (Array.isArray(_organi.prova?.modo)) return _organi.prova.modo.map((x: any) => ({ situazione: String(x.situazione), testo: String(x.testo), peso: Number(x.peso) || 1 }));   // solo per le prove al passato: le correzioni che c'erano già quel giorno
   if (_modo && _DateVera.now() - _modo.letto < 10 * 60_000) return _modo.righe;
   const r: any[] = await tecaSql`select situazione, testo, peso from clone_modo where stato = 'valido' order by situazione, peso desc, id`.catch((e: Error) => { console.log(`modo: ${e.message}`); return []; });
   _modo = { righe: r.map((x) => ({ situazione: String(x.situazione), testo: String(x.testo), peso: Number(x.peso) || 1 })), letto: _DateVera.now() };

@@ -18,9 +18,11 @@ def base(modo,prova,msgs,quando=ora,passato=False):
     if prova and modo!="JARVIS": b["banco_prova"]=prova
     return b
 import os
+PIU=int(os.environ.get('GIORNI_DOPO','0'))*86400000   # le stesse domande, ma dette tanti giorni dopo (prova dell'oblio)
 SP=os.environ.get('SENZA_PUNTO')=='1'   # come arrivano dalla voce: quasi sempre senza punto interrogativo (nel laboratorio il vettore è quello della frase col punto)
 def testo(modo,b,ultima):
     if SP: ultima=ultima.replace('?','').strip(); b=json.loads(json.dumps(b)); b['messaggi'][-1]['content']=b['messaggi'][-1]['content'].replace('?','').strip()
+    if PIU: b=json.loads(json.dumps(b)); b['adesso']+=PIU; [m.__setitem__('quando',m['quando']+PIU) for m in b['messaggi'] if 'quando' in m]
     r=chiedi(b,9005 if modo=="JARVIS" else 9001); assert r.get("richieste") and r["valida"],(ultima,r.get("mancanti"),r.get("errore")); nu,tu,mem,_=pezzi(r,ultima); return norm(nu+"\n"+tu),mem
 def fa(modo,prova):
     lav=[]
@@ -44,7 +46,7 @@ def fa(modo,prova):
     for sez,ok,_ in R: a=out.setdefault(sez,[0,0]); a[0]+=ok; a[1]+=1
     # le frasi vere: quante righe di appunti, quante c'entrano (etichette mie), quanti caratteri di memoria
     car=0;righe=0;buone=0;ru=0;ign=0;pi=0
-    if modo!="JARVIS":
+    if modo!="JARVIS" and not PIU:
         for i,f in enumerate(F):
             c=f["corpo"]; o=V.richiesta({"mio":True,"domanda":"x"},modo)["organi"]; r=chiedi({"solo_banco":True,"adesso":c["prova_quando"],"al_passato":True,"messaggi":c["messaggi"],"organi":o,**({"banco_prova":prova} if prova else {})})
             for a in r.get("appunti",[]): righe+=1; e=RIL.get((i,a["testo"])); buone+=e==1; ru+=e==0; ign+=e is None

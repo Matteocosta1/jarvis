@@ -33,7 +33,7 @@ def uno(vecchio, nuovo, cosa):
     if n != 1: sys.exit(f"aggancio «{cosa}» trovato {n} volte (ne serve 1): JARVIS è cambiato lì, va guardato")
     s = s.replace(vecchio, nuovo)
 
-teca = open(f"{qui}/teca.ts", encoding="utf-8").read(); banco = open(f"{qui}/banco.ts", encoding="utf-8").read(); sonno = open(f"{qui}/sonno.ts", encoding="utf-8").read(); tempo = open(f"{qui}/tempo.ts", encoding="utf-8").read(); modo = open(f"{qui}/modo.ts", encoding="utf-8").read(); ricerca = open(f"{qui}/ricerca.ts", encoding="utf-8").read(); abitua = open(f"{qui}/abitua.ts", encoding="utf-8").read()
+teca = open(f"{qui}/teca.ts", encoding="utf-8").read(); banco = open(f"{qui}/banco.ts", encoding="utf-8").read(); sonno = open(f"{qui}/sonno.ts", encoding="utf-8").read(); tempo = open(f"{qui}/tempo.ts", encoding="utf-8").read(); modo = open(f"{qui}/modo.ts", encoding="utf-8").read(); ricerca = open(f"{qui}/ricerca.ts", encoding="utf-8").read(); abitua = open(f"{qui}/abitua.ts", encoding="utf-8").read(); amigdala = open(f"{qui}/amigdala.ts", encoding="utf-8").read(); schede = open(f"{qui}/schede.ts", encoding="utf-8").read()
 uno(noti[1] + "\n", 'import { createClient as _createClientVero } from "npm:@supabase/supabase-js@2";   // CLONE: vedi la teca\n'
     'import postgres from "https://deno.land/x/postgresjs@v3.4.5/mod.js";   // CLONE: solo per la teca e il banco\n\n' + teca + "\n", "import")
 # 2) il banco: con l'interruttore spento la riga di JARVIS resta quella vera
@@ -71,8 +71,15 @@ uno('giaDetto(scelti.map(({ m }) => m), letteRisposte)', 'giaDetto(scelti.map(({
 uno('  let battute: string[] = [], consigli: string[] = [];\n', '  let battute: string[] = [], consigli: string[] = [], abituati = false;   // CLONE: organo 9\n', "abituazione, variabili")
 uno('    consigli = gruppi.slice(0, 8).map(', '    const gia = _organi.abitua && ricordi ? await abituaConsigli() : null; abituati = gia !== null;   // CLONE: organo 9\n    consigli = gia ?? gruppi.slice(0, 8).map(', "abituazione")
 uno('consigli.length ? `consigli già dati oggi, da non ridare', 'consigli.length ? `consigli già dati ${abituati ? "oggi e nei giorni scorsi" : "oggi"}, da non ridare', "abituazione, riga")
+# 8) organo 10: quando parla di come sta, com'è andata nei giorni scorsi. Subito prima della riga del modo, vicino alla frase
+uno('${meteoCr}${notteCr}${modoCr}', '${meteoCr}${notteCr}${amCr}${modoCr}', "amigdala, posto")
+uno('          const testoUtente = `${contestoCr}', '          const amCr = _organi.amigdala && conRicordi && !briefingModo && !/vetrina/i.test(modalitaCr) ? await amigdala(ultimaDomanda, String([...scelti].slice(0, -1).reverse().find(({ m }) => m.role === "user")?.m?.content ?? ""), episodiCr, await riservatoOk, _organi.notte) : "";   // CLONE: organo 10\n'
+    '          const testoUtente = `${contestoCr}', "amigdala, riga")
+# 9) organo 11: «che cosa sai di …?», la scheda composta lì per lì, accanto ai ricordi
+uno('          const testoUtente = `${contestoCr}${episodiCr}', '          const schedaCr = _organi.schede && conRicordi && !briefingModo && !/vetrina/i.test(modalitaCr) ? await scheda(ultimaDomanda, `${contestoCr}${episodiCr}\\n${(await nucleoLetto).map((f) => f.fatto).join("\\n")}`, _organi.notte) : "";   // CLONE: organo 11\n'
+    '          const testoUtente = `${contestoCr}${schedaCr}${episodiCr}', "scheda")
 m = re.search(r'^const MODELLO = ', s, re.M)
 if not m: sys.exit("aggancio «MODELLO» non trovato")
-s = s[:m.start()] + sonno + "\n" + tempo + "\n" + banco + "\n" + modo + "\n" + ricerca + "\n" + abitua + "\n" + s[m.start():]
+s = s[:m.start()] + sonno + "\n" + tempo + "\n" + banco + "\n" + modo + "\n" + ricerca + "\n" + abitua + "\n" + amigdala + "\n" + schede + "\n" + s[m.start():]
 open(uscita, "w", encoding="utf-8").write(s)
 print(f"clone costruito: {len(s.splitlines())} righe, {len(s.encode())} byte")
