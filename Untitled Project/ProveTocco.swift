@@ -1025,13 +1025,13 @@ extension RegistaTocco {
             if p.su { p.chiudi(muto: true); await dormi(0.6) }
         }
         // 7 · il richiamo dal bordo destro
-        for durata in [0.2, 0.45] {
+        for (durata, dy) in [(0.2, 0.0), (0.45, 0), (0.45, 24), (0.45, -30), (0.7, 10), (0.7, -10), (1.0, 0), (1.0, 20)] {
             await alta(corta)
             f.rimandaVia(); await dormi(0.8)
-            let b = GestoFascia.filo.rett
-            await dita([Self.strada(CGPoint(x: 389, y: Double(b.midY)), CGPoint(x: 280, y: Double(b.midY) + 8), durata: durata)])
+            let b = GestoFascia.filo.rett, y0 = Double(b.midY) + dy
+            await dita([Self.strada(CGPoint(x: 389, y: y0), CGPoint(x: 280, y: y0 + 8), durata: durata)])
             await dormi(0.8)
-            esito("mano-alta-richiamo", ["durata": durata, "aperta": f.aperta, "vuota": f.vuota, "davanti": davanti()])
+            esito("mano-alta-richiamo", ["durata": durata, "dy": dy, "aperta": f.aperta, "vuota": f.vuota, "davanti": davanti()])
         }
         _ = f.togliTutti()
         await dormi(0.5)
@@ -1062,10 +1062,20 @@ extension RegistaTocco {
         // 9 · piccola: tirata a metà, via, toccata
         for (durata, quanto) in [(0.5, 40.0), (0.3, 90.0), (0.12, 2.0)] {
             await bassa(1, piccola: true)
-            let q = p.rett, x = Double(q.midX) + 10
+            let q = p.rett, x = Double(q.minX) + 46
             let segue = await traccia("bassa", verso: -1, Self.strada(CGPoint(x: x, y: Double(q.maxY) - 14), CGPoint(x: x - quanto, y: Double(q.maxY) - 13), durata: durata, fermo: (0.02, 0.1)))
             await dormi(0.7)
             esito("mano-bassa-piccola", ["durata": durata, "quanto": quanto, "su": p.su, "piccola": p.piccola, "davanti": davanti(), "segue": segue])
+        }
+        // 9 bis · piccola, toccata in ogni punto: si riapre (sui tre tasti fa il loro)
+        for (y, xs) in [(34.0, [14.0, 40, 62]), (57.0, [14.0, 40, 62, 74, 84, 100, 116])] {
+            for x in xs {
+                await bassa(1, piccola: true)
+                let q = p.rett
+                await tocco(CGPoint(x: Double(q.minX) + x, y: Double(q.minY) + y), durata: 0.09)
+                await dormi(0.7)
+                esito("mano-piccola-tocco", ["x": x, "y": y, "fatto": !p.su ? "chiusa" : (p.piccola ? "piccola" : "grande"), "davanti": davanti()])
+            }
         }
         // 10 · le carte: scorrono piano, si alzano a metà, si prendono
         for (i, dx, durata) in [(1, -36.0, 0.5), (2, 36.0, 0.5), (1, -30.0, 0.2)] {
@@ -1120,13 +1130,13 @@ extension RegistaTocco {
             p.scala = 1
         }
         // 12 · il richiamo dal bordo sinistro
-        for durata in [0.2, 0.45] {
+        for (durata, dy) in [(0.2, 0.0), (0.45, 0), (0.45, 60), (0.45, -60), (0.7, 30), (0.7, -30), (1.0, 0), (1.0, 40)] {
             await bassa(1)
             p.chiudi(muto: true); await dormi(0.6)
-            let b = GestoFascia.pagine.rett
-            await dita([Self.strada(CGPoint(x: 4, y: Double(b.midY)), CGPoint(x: 104, y: Double(b.midY) + 8), durata: durata)])
+            let b = GestoFascia.pagine.rett, y0 = Double(b.midY) + dy
+            await dita([Self.strada(CGPoint(x: 4, y: y0), CGPoint(x: 104, y: y0 + 8), durata: durata)])
             await dormi(0.8)
-            esito("mano-bassa-richiamo", ["durata": durata, "su": p.su, "davanti": davanti()])
+            esito("mano-bassa-richiamo", ["durata": durata, "dy": dy, "su": p.su, "davanti": davanti()])
         }
         await pulito()
     }
