@@ -154,3 +154,77 @@ jobs:
           R=$(mktemp -d); cd "$R"; git init -q; git config user.name "Banco del tocco"; git config user.email "banco@users.noreply.github.com"
           cp -R "$GITHUB_WORKSPACE/esiti" .; git add -A; git commit -q -m "Esiti del giro ${{ github.run_id }} · ${{ matrix.g.nome }}"
           git push -q "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" "HEAD:refs/heads/tocco-esiti/${{ github.run_id }}-${{ matrix.g.nome }}"
+
+  # 26 dic, sera: la tab alta non si vede sul simulatore. Tre versioni a confronto (a: la 16.0 pulita, b: la 15.0 (34), c: la 16.0 col banco), senza robot.
+  alta:
+    if: contains(github.event.head_commit.message, '[tocco-alta]')
+    runs-on: xcode-27
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        nome: [a, b, c]
+    name: alta (${{ matrix.nome }})
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: claude/tocco-alta-${{ matrix.nome }}
+
+      - name: Accende un iPhone 15 Pro (intanto si compila)
+        run: |
+          mkdir -p esiti; echo "${{ matrix.nome }} · $(git rev-parse --short HEAD)" > esiti/gruppo.txt
+          for RT in iOS-27-1 iOS-27-2 iOS-27-0; do
+            UDID=$(xcrun simctl create "Tocco" com.apple.CoreSimulator.SimDeviceType.iPhone-15-Pro "com.apple.CoreSimulator.SimRuntime.$RT") && break
+          done
+          [ -n "$UDID" ]
+          echo "UDID=$UDID" >> "$GITHUB_ENV"; echo "$RT $UDID" | tee esiti/simulatore.txt
+          (date; xcrun simctl boot "$UDID"; xcrun simctl bootstatus "$UDID" -b; date; touch /tmp/acceso) > /tmp/accende.log 2>&1 &
+          disown
+
+      - name: Compila JARVIS (versione di prova)
+        run: |
+          set -o pipefail
+          xcodebuild -project "Untitled Project.xcodeproj" -scheme "Untitled Project" -configuration Debug -destination "id=$UDID" \
+            -derivedDataPath dd CODE_SIGNING_ALLOWED=NO -skipPackagePluginValidation -skipMacroValidation build > app-build.log 2>&1 || { grep -E "error: " app-build.log | sort -u | head -60 | tee esiti/errori.txt; exit 1; }
+          grep -E "BUILD" app-build.log
+
+      - name: Installa
+        run: |
+          for i in $(seq 1 120); do [ -f /tmp/acceso ] && break; sleep 5; done; tail -5 /tmp/accende.log
+          APP=$(ls -d dd/Build/Products/Debug-iphonesimulator/*.app | grep -v -i watch | head -1)
+          ID=$(/usr/libexec/PlistBuddy -c "Print CFBundleIdentifier" "$APP/Info.plist"); echo "$ID"; echo "ID=$ID" >> "$GITHUB_ENV"
+          xcrun simctl install "$UDID" "$APP"
+          xcrun simctl privacy "$UDID" grant all "$ID" || true
+          xcrun simctl privacy "$UDID" grant contacts "$ID" || true
+          xcrun simctl status_bar "$UDID" override --time "9:41" --batteryLevel 100 --cellularBars 4 || true
+
+      - name: La tab alta
+        run: |
+          BANCO=NO; [ "${{ matrix.nome }}" = c ] && BANCO=YES
+          export SIMCTL_CHILD_OS_ACTIVITY_DT_MODE=YES SIMCTL_CHILD_AG_PRINT_CYCLES=1
+          xcrun simctl launch --terminate-running-process --stdout=/tmp/uscita.log --stderr=/tmp/errori.log "$UDID" "$ID" \
+            -provaAlta YES -bancoTocco $BANCO -richiamo NO -ascoltaApertura NO -interruzioneVocale NO -voceCloud NO
+          for i in $(seq 1 110); do
+            N=$(python3 -c 'import time; print("%.1f" % time.time())')
+            xcrun simctl io "$UDID" screenshot --type=jpeg "esiti/foto-$N.jpg" > /dev/null 2>&1 || true
+            sips -Z 640 "esiti/foto-$N.jpg" > /dev/null 2>&1 || true
+            grep -q "ALTA .* fine" /tmp/uscita.log && break
+            sleep 0.7
+          done
+          grep -E "^ALTA|StratoFilo:|SondaFilo:" /tmp/uscita.log | tee esiti/alta.txt | tail -60
+
+      - name: Raccoglie gli esiti
+        if: always()
+        run: |
+          (wc -l /tmp/uscita.log /tmp/errori.log; echo "--- grafo e avvisi di SwiftUI"
+           cat /tmp/uscita.log /tmp/errori.log | grep -i -E "AttributeGraph|cycle|multiple times per frame|Publishing changes|SwiftUI|undefined behavior|Modifying state" | sort | uniq -c | sort -rn | cut -c1-400 | head -60) > esiti/avvisi.txt 2>&1 || true
+          grep -v -i -E "http|token|key|bearer|authoriz|password|parola|cookie|@" /tmp/errori.log | cut -c1-300 | head -c 60000 > esiti/errori-app.txt || true      # il repository è pubblico: niente indirizzi né chiavi
+          for f in ~/Library/Logs/DiagnosticReports/*Untitled* ~/Library/Logs/DiagnosticReports/*JARVIS* ~/Library/Logs/DiagnosticReports/*arvis*; do [ -f "$f" ] && head -c 60000 "$f" > "esiti/crash-$(basename "$f").txt"; done || true
+          ls esiti | head -20
+
+      - name: Scrive gli esiti
+        if: always()
+        run: |
+          R=$(mktemp -d); cd "$R"; git init -q; git config user.name "Banco del tocco"; git config user.email "banco@users.noreply.github.com"
+          cp -R "$GITHUB_WORKSPACE/esiti" .; git add -A; git commit -q -m "Esiti del giro ${{ github.run_id }} · alta ${{ matrix.nome }}"
+          git push -q "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" "HEAD:refs/heads/tocco-esiti/${{ github.run_id }}-alta-${{ matrix.nome }}"
