@@ -1,3 +1,2 @@
 # gruppo: prove (RegistaTocco.swift) @ramo da compilare (niente: questo)
-prima-t: svelta pila
-dopo-t: svelta pila chat fasce sezione @claude/tocco-dopo
+tasti: tasti @claude/tocco-dopo
