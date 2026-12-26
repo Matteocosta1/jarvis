@@ -179,6 +179,31 @@ il clone ne trova già 29 su 31. Correggere a orecchio farebbe anche danni: tant
 prende ogni notte), rifatti da JARVIS e dal clone nello stesso momento e con la memoria di allora, alla cieca; giudica il signore. Regola decisa prima: il clone è migliore se vince almeno 18 volte su 24 (15 su 20
 se ci sono pari). Conto coi prezzi e i token veri di JARVIS: circa 1,1 $ (0,95 senza ricerche, 1,40 con una ricerca a frase); freni: 106 chiamate al massimo, 50 minuti, blocchi da 8. Parte solo col suo sì.
 
+### Organo 9 · L'abituazione (26 dic, 3:40–4:20, «lavorare un po' su qualche organo»)
+**Perché questo.** Censimento delle sue correzioni a JARVIS (i fatti della copia): una cinquantina, e la categoria più grossa, 19, è «questo me l'hai già detto». Registro dei consigli di JARVIS
+(`jarvis_battute`, 467 consigli): dal 27 novembre 352 consigli, 108 dicono la stessa cosa di uno già dato nei 14 giorni prima (famiglie lette a mano), 60 in giornata e 48 da un altro giorno.
+JARVIS davanti a Claude mette solo quelli di oggi, dalle ultime 40 righe del registro.
+
+**Com'è fatto** (`abitua.ts`, interruttore `abitua`, spento di base): i consigli di 14 giorni raggruppati per le parole rare in comune (radici di 5 lettere, nessun vettore, nessun modello), ogni gruppo con quante
+volte e quando; prima i sei più insistiti (la forza cala col tempo, 5 giorni), poi quelli di oggi come fa JARVIS. Cambia solo quella riga: tolta la riga, 45 richieste su 45 uguali; +9 ms.
+Un consiglio che protegge la salute o la vita non entra mai fra quelli «da non ridare». Dal Mac e in vetrina resta la riga di JARVIS (`abitua/privato9.py`).
+
+| nel momento in cui sta per ridirlo, l'avviso c'è? (codice vero, a secco, memoria di allora) | JARVIS | organo 9 |
+|---|---|---|
+| tutti i consigli ridetti (108) | 39 | 72 |
+| ridetti in giornata (60) | 39 | 50 |
+| ridetti da un altro giorno (48) | 0 | 22 |
+| «vada a dormire» (24) | 9 | 23 |
+| «si copra» (24) | 9 | 20 |
+| caratteri della riga | 602 | 975 |
+
+Limiti: le famiglie le ho lette io; la soglia è stata scelta guardando lo stesso registro; avvisato non vuol dire evitato (in giornata JARVIS l'avviso ce l'aveva 39 volte e l'ha ridetto lo stesso).
+Da provare coi vettori dei consigli (352, dal 26 mattina): i gruppi per significato dovrebbero prendere anche «parlarne a mente fredda» detto in dieci modi. Le battute: JARVIS mette le ultime 12;
+i motivi ripresi si troveranno sulle risposte vere (`clone_frasi`, dal 30), il registro ne ha solo la parafrasi.
+
+**Google fermo** (`dialogo/google_fermo.py`, simula il 10 dicembre): senza nessun vettore della frase il clone ha ancora 415 risposte su 487 (467 con Google). JARVIS senza nessun vettore 56, ma in casa ha un motore di
+riserva (gte-small) che nel laboratorio non gira: il confronto non è alla pari e non va usato.
+
 **Frasi mai usate** (`dialogo/frasi_nuove.py`): 90 frasi grezze estratte a sorte fra 204 e congelate prima di guardare qualsiasi risultato (sha256 53bfc6e6…), per rifare la misura del rumore su frasi che non sono
 servite a scegliere le soglie. Servono 172 vettori: dal 26 mattina.
 

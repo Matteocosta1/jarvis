@@ -33,7 +33,7 @@ def uno(vecchio, nuovo, cosa):
     if n != 1: sys.exit(f"aggancio «{cosa}» trovato {n} volte (ne serve 1): JARVIS è cambiato lì, va guardato")
     s = s.replace(vecchio, nuovo)
 
-teca = open(f"{qui}/teca.ts", encoding="utf-8").read(); banco = open(f"{qui}/banco.ts", encoding="utf-8").read(); sonno = open(f"{qui}/sonno.ts", encoding="utf-8").read(); tempo = open(f"{qui}/tempo.ts", encoding="utf-8").read(); modo = open(f"{qui}/modo.ts", encoding="utf-8").read(); ricerca = open(f"{qui}/ricerca.ts", encoding="utf-8").read()
+teca = open(f"{qui}/teca.ts", encoding="utf-8").read(); banco = open(f"{qui}/banco.ts", encoding="utf-8").read(); sonno = open(f"{qui}/sonno.ts", encoding="utf-8").read(); tempo = open(f"{qui}/tempo.ts", encoding="utf-8").read(); modo = open(f"{qui}/modo.ts", encoding="utf-8").read(); ricerca = open(f"{qui}/ricerca.ts", encoding="utf-8").read(); abitua = open(f"{qui}/abitua.ts", encoding="utf-8").read()
 uno(noti[1] + "\n", 'import { createClient as _createClientVero } from "npm:@supabase/supabase-js@2";   // CLONE: vedi la teca\n'
     'import postgres from "https://deno.land/x/postgresjs@v3.4.5/mod.js";   // CLONE: solo per la teca e il banco\n\n' + teca + "\n", "import")
 # 2) il banco: con l'interruttore spento la riga di JARVIS resta quella vera
@@ -65,8 +65,14 @@ uno('          const testoUtente = `${contestoCr}', '          const modoCr = _o
     '          const testoUtente = `${contestoCr}', "modo, riga")
 # 6) organo 8: lo strumento per cercare apposta fra le conversazioni, stesso nome e stessa forma
 uno('case "conversazioni_cerca": return await conversazioniCerca(i, turno.riservatoOk === true);', 'case "conversazioni_cerca": return await (_organi.ricerca ? ricercaVolontaria : conversazioniCerca)(i, turno.riservatoOk === true);   // CLONE: organo 8', "ricerca volontaria")
+# 7) organo 9: i consigli già dati, anche nei giorni scorsi e contati per quello che dicono (JARVIS guarda solo oggi). Dal Mac, che si usa in due, e in vetrina resta la riga di JARVIS
+uno('async function giaDetto(storia: any[], letteGia: Promise<UltimeRisposte>): Promise<string> {', 'async function giaDetto(storia: any[], letteGia: Promise<UltimeRisposte>, ricordi = false): Promise<string> {', "abituazione, firma")
+uno('giaDetto(scelti.map(({ m }) => m), letteRisposte)', 'giaDetto(scelti.map(({ m }) => m), letteRisposte, conRicordi)', "abituazione, chiamata")
+uno('  let battute: string[] = [], consigli: string[] = [];\n', '  let battute: string[] = [], consigli: string[] = [], abituati = false;   // CLONE: organo 9\n', "abituazione, variabili")
+uno('    consigli = gruppi.slice(0, 8).map(', '    const gia = _organi.abitua && ricordi ? await abituaConsigli() : null; abituati = gia !== null;   // CLONE: organo 9\n    consigli = gia ?? gruppi.slice(0, 8).map(', "abituazione")
+uno('consigli.length ? `consigli già dati oggi, da non ridare', 'consigli.length ? `consigli già dati ${abituati ? "oggi e nei giorni scorsi" : "oggi"}, da non ridare', "abituazione, riga")
 m = re.search(r'^const MODELLO = ', s, re.M)
 if not m: sys.exit("aggancio «MODELLO» non trovato")
-s = s[:m.start()] + sonno + "\n" + tempo + "\n" + banco + "\n" + modo + "\n" + ricerca + "\n" + s[m.start():]
+s = s[:m.start()] + sonno + "\n" + tempo + "\n" + banco + "\n" + modo + "\n" + ricerca + "\n" + abitua + "\n" + s[m.start():]
 open(uscita, "w", encoding="utf-8").write(s)
 print(f"clone costruito: {len(s.splitlines())} righe, {len(s.encode())} byte")
