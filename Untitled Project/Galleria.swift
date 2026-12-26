@@ -168,7 +168,7 @@ struct VistaImmagini: View {
             .toolbar {
                 ToolbarItem(placement: .topBarLeading) {
                     if let s = attuale?.pagina, let url = URL(string: s) {
-                        Button { pagina = PaginaWeb(url: url) } label: { Label("Apri la pagina", systemImage: "safari") }
+                        Button { Aptica.click(); pagina = PaginaWeb(url: url) } label: { Label("Apri la pagina", systemImage: "safari") }   // 26 dic (il signore): il tocco leggero, senza click
                             .tint(Color.ciano)                     // 4 nov (il signore): ciano come il resto, mai il blu di iOS
                     }
                 }
