@@ -1,3 +1,4 @@
 # gruppo: prove (RegistaTocco.swift) @ramo da compilare (niente: questo)
-mano-dopo: mano @claude/tocco-dopo
-mano-prima: mano @claude/tocco-prima-mano
+dopo: mano fasce svelta @claude/tocco-dopo
+prima: mano fasce svelta @claude/tocco-prima-mano
+resto: bordi chiudi pila sezione tendina @claude/tocco-dopo
