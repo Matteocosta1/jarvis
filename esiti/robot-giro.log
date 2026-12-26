@@ -1,0 +1,70 @@
+Command line invocation:
+    /Applications/Xcode_27.1.app/Contents/Developer/usr/bin/xcodebuild test-without-building -project robot/Dito.xcodeproj -scheme Dito -destination id=18594DF3-7C29-455A-9E39-5D35FDA24F1C -derivedDataPath ddRobot
+
+2026-12-26 12:10:49.111 xcodebuild[27410:75334] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+2026-12-26 12:10:54.388801+0000 Dito-Runner[27754:76417] [Default] Running tests...
+    t =      nans Interface orientation changed to Portrait
+Test Suite 'All tests' started at 2026-12-26 12:11:10.253.
+Test Suite 'Dito.xctest' started at 2026-12-26 12:11:10.260.
+Test Suite 'DitoRobot' started at 2026-12-26 12:11:10.261.
+Test Case '-[DitoRobot testRobot]' started.
+    t =     0.01s Start Test at 2026-12-26 12:11:10.268
+objc[27754]: Class UIAccessibilityLoaderWebShared is implemented in both /private/var/run/com.apple.security.cryptexd/mnt/com.apple.iPhoneOS.SimulatorRuntime-v24.2.8117.0.hNOJtE/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 27.2.simruntime/Contents/Resources/RuntimeRoot/System/Library/AccessibilityBundles/WebCore.axbundle/WebCore (0x102e00310) and /private/var/run/com.apple.security.cryptexd/mnt/com.apple.iPhoneOS.SimulatorRuntime-v24.2.8117.0.hNOJtE/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 27.2.simruntime/Contents/Resources/RuntimeRoot/System/Library/AccessibilityBundles/WebKit.axbundle/WebKit (0x102f54398). This may cause spurious casting failures and mysterious crashes. One of the duplicates must be removed or renamed.
+    t =     1.10s Set Up
+    t =     2.35s Open it.discosizer.jarvis
+    t =     2.35s     Launch it.discosizer.jarvis
+    t =     3.32s         Setting up automation session
+    t =    17.60s Waiting 1.5s for Alert (First Match) to exist
+    t =    18.65s     Checking `Expect predicate `existsNoRetry == 1` for object Alert (First Match)`
+    t =    18.65s         Checking existence of `Alert (First Match)`
+    t =    18.85s Checking existence of `"Consenti" Button`
+    t =    18.91s Checking existence of `"Allow" Button`
+    t =    18.94s Find the Alert (First Match)
+    t =    18.96s Find the "Allow" Button
+    t =    18.99s Find the "Allow" Button
+    t =    20.24s Waiting 0.8s for Alert (First Match) to exist
+    t =    21.05s     Checking existence of `Alert (First Match)`
+    t =    21.12s Collecting debug information to assist test failure triage
+    t =    21.12s     Requesting snapshot of accessibility hierarchy for app with pid 1384
+    t =   153.48s Waiting 1.5s for Alert (First Match) to exist
+    t =   154.56s     Checking `Expect predicate `existsNoRetry == 1` for object Alert (First Match)`
+    t =   154.57s         Checking existence of `Alert (First Match)`
+    t =   154.81s         Capturing element debug description
+    t =   155.00s     Checking existence of `Alert (First Match)`
+    t =   155.15s Collecting debug information to assist test failure triage
+    t =   155.15s     Requesting snapshot of accessibility hierarchy for app with pid 1384
+2026-12-26 12:14:07.861 xcodebuild[27410:75334] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+2026-12-26 12:14:08.335 xcodebuild[27410:75334] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+2026-12-26 12:14:08.554 xcodebuild[27410:75334] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+2026-12-26 12:16:35.233 xcodebuild[27410:75334] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+2026-12-26 12:19:06.888138+0000 Dito-Runner[35338:99967] [Default] Running tests...
+    t =      nans Interface orientation changed to Portrait
+objc[35338]: Class UIAccessibilityLoaderWebShared is implemented in both /private/var/run/com.apple.security.cryptexd/mnt/com.apple.iPhoneOS.SimulatorRuntime-v24.2.8117.0.hNOJtE/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 27.2.simruntime/Contents/Resources/RuntimeRoot/System/Library/AccessibilityBundles/WebCore.axbundle/WebCore (0x1084e8310) and /private/var/run/com.apple.security.cryptexd/mnt/com.apple.iPhoneOS.SimulatorRuntime-v24.2.8117.0.hNOJtE/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 27.2.simruntime/Contents/Resources/RuntimeRoot/System/Library/AccessibilityBundles/WebKit.axbundle/WebKit (0x10851c398). This may cause spurious casting failures and mysterious crashes. One of the duplicates must be removed or renamed.
+
+Restarting after unexpected exit, crash, or test timeout; summary will include totals from previous launches.
+
+Test Suite 'Selected tests' started at 2026-12-26 12:19:12.057.
+Test Suite 'Dito.xctest' started at 2026-12-26 12:19:12.058.
+Test Suite 'DitoRobot' started at 2026-12-26 12:19:12.058.
+Test Suite 'DitoRobot' passed at 2026-12-26 12:19:12.058.
+	 Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.000) seconds
+Test Suite 'Dito.xctest' passed at 2026-12-26 12:19:12.059.
+	 Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.001) seconds
+Test Suite 'Selected tests' passed at 2026-12-26 12:19:12.059.
+	 Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.003) seconds
+2026-12-26 12:19:12.235 xcodebuild[27410:75334] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+2026-12-26 12:19:12.240 xcodebuild[27410:75334] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+2026-12-26 12:19:12.279 xcodebuild[27410:75334] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+2026-12-26 12:20:32.661 xcodebuild[27410:75334] [MT] IDETestOperationsObserverDebug: 585.406 elapsed -- Testing started completed.
+2026-12-26 12:20:32.664 xcodebuild[27410:75334] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-26 12:20:32.664 xcodebuild[27410:75334] [MT] IDETestOperationsObserverDebug: 585.430 sec, +585.430 sec -- end
+
+Test session results, code coverage, and logs:
+	/Users/runner/work/jarvis/jarvis/ddRobot/Logs/Test/Test-Dito-2026.12.26_12-10-46-+0000.xcresult
+
+Failing tests:
+	-[DitoRobot testRobot]
+
+** TEST EXECUTE FAILED **
+
+Testing started

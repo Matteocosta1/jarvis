@@ -1,0 +1,40 @@
+1241.3034 I regista partito
+1249.7962 E {"angoli":[2.3561944901923448,2.5446900494077322,2.7331856086231197,2.9216811678385071,3.1101767270538945,3.2986722862692819,3.7384952577718527,3.9269908169872401,4.1154863762026279,4.3039819354180153,4.4924774946334027,4.9323004661359739,5.1207960253513614,5.3092915845667488,5.4977871437821362,5.6862827029975236,6.1261056745000948,6.3146012337154822,6.5030967929308696,6.691592352146257,6.8800879113616444,7.0685834705770318,7.476990515543708,7.6654860747590954,7.8539816339744828,8.0424771931898711,8.2309727524052576],"bassa":[10,425,117,150],"chat":[611.5,754],"corona":[-4.8500000000000227,143.16666666666666,402.70000000000016,372],"dock":[209.66666666666666,83,172.33333333333329,34.333333333333329],"fasciaAlta":[359.85000000000008,113,38,64],"fasciaPagine":[0,385,64,230],"fila":[220.66666666666666,242.66666666666666,264.5,286.33333333333331,308.66666666666663,330.33333333333337,350.16666666666663,370.83333333333326],"lato":372,"nomi":["Diario","Confidente","Vitals","Sonno","Cuore","Trainer","Briefing","Meteo","Email","Messaggi","Spesa","Occhi","Cucina","Scanner","Shazam","Foto","Ricordi","Interprete","Browser","Serata","Telefono","LiDAR","Sentinella","Profiler","Wiretap","Satellite","Bea"],"prova":"geometria","schermo":[393,852],"sicura":[59,34],"sottoIcone":117.16666666666666}
+1250.4114 I prova svelta
+1257.1728 E {"lato":"sinistro","modo":"normale","passate":1,"pausa":0.080000000000000002,"prova":"svelta","tab":false,"volta":0,"y":430}
+1259.6676 E {"lato":"sinistro","modo":"normale","passate":1,"pausa":0.080000000000000002,"prova":"svelta","tab":false,"volta":1,"y":430}
+1262.2375 E {"lato":"sinistro","modo":"normale","passate":1,"pausa":0.14000000000000001,"prova":"svelta","tab":false,"volta":0,"y":430}
+1264.8047 E {"lato":"sinistro","modo":"normale","passate":1,"pausa":0.14000000000000001,"prova":"svelta","tab":false,"volta":1,"y":430}
+1267.2443 E {"lato":"sinistro","modo":"normale","passate":1,"pausa":0.20000000000000001,"prova":"svelta","tab":false,"volta":0,"y":430}
+1269.7640 E {"lato":"sinistro","modo":"normale","passate":1,"pausa":0.20000000000000001,"prova":"svelta","tab":false,"volta":1,"y":430}
+1272.2500 E {"lato":"sinistro","modo":"normale","passate":1,"pausa":0.28000000000000003,"prova":"svelta","tab":false,"volta":0,"y":430}
+1274.7253 E {"lato":"sinistro","modo":"normale","passate":1,"pausa":0.28000000000000003,"prova":"svelta","tab":false,"volta":1,"y":430}
+1277.2543 E {"lato":"sinistro","modo":"normale","passate":1,"pausa":0.40000000000000002,"prova":"svelta","tab":false,"volta":0,"y":430}
+1279.8422 E {"lato":"sinistro","modo":"normale","passate":1,"pausa":0.40000000000000002,"prova":"svelta","tab":false,"volta":1,"y":430}
+1282.3601 E {"lato":"sinistro","modo":"normale","passate":1,"pausa":0.59999999999999998,"prova":"svelta","tab":false,"volta":0,"y":430}
+1284.9902 E {"lato":"sinistro","modo":"normale","passate":1,"pausa":0.59999999999999998,"prova":"svelta","tab":false,"volta":1,"y":430}
+1287.5318 E {"lato":"sinistro","modo":"normale","passate":1,"pausa":0.080000000000000002,"prova":"svelta","tab":false,"volta":0,"y":330}
+1290.0471 E {"lato":"sinistro","modo":"normale","passate":1,"pausa":0.080000000000000002,"prova":"svelta","tab":false,"volta":1,"y":330}
+1292.5844 E {"lato":"sinistro","modo":"normale","passate":1,"pausa":0.14000000000000001,"prova":"svelta","tab":false,"volta":0,"y":330}
+1295.0707 E {"lato":"sinistro","modo":"normale","passate":1,"pausa":0.14000000000000001,"prova":"svelta","tab":false,"volta":1,"y":330}
+1297.5801 E {"lato":"sinistro","modo":"normale","passate":1,"pausa":0.20000000000000001,"prova":"svelta","tab":false,"volta":0,"y":330}
+1300.3308 E {"lato":"sinistro","modo":"normale","passate":1,"pausa":0.20000000000000001,"prova":"svelta","tab":false,"volta":1,"y":330}
+1302.8681 E {"lato":"sinistro","modo":"normale","passate":1,"pausa":0.28000000000000003,"prova":"svelta","tab":false,"volta":0,"y":330}
+1305.3153 E {"lato":"sinistro","modo":"normale","passate":1,"pausa":0.28000000000000003,"prova":"svelta","tab":false,"volta":1,"y":330}
+1307.8657 E {"lato":"sinistro","modo":"normale","passate":1,"pausa":0.40000000000000002,"prova":"svelta","tab":false,"volta":0,"y":330}
+1310.3336 E {"lato":"sinistro","modo":"normale","passate":1,"pausa":0.40000000000000002,"prova":"svelta","tab":false,"volta":1,"y":330}
+1312.7809 E {"lato":"sinistro","modo":"normale","passate":1,"pausa":0.59999999999999998,"prova":"svelta","tab":false,"volta":0,"y":330}
+1315.4223 E {"lato":"sinistro","modo":"normale","passate":1,"pausa":0.59999999999999998,"prova":"svelta","tab":false,"volta":1,"y":330}
+1318.0128 E {"lato":"destro","modo":"normale","passate":1,"pausa":0.080000000000000002,"prova":"svelta","tab":false,"volta":0,"y":430}
+1320.7316 E {"lato":"destro","modo":"normale","passate":1,"pausa":0.080000000000000002,"prova":"svelta","tab":false,"volta":1,"y":430}
+1323.1751 E {"lato":"destro","modo":"normale","passate":1,"pausa":0.14000000000000001,"prova":"svelta","tab":false,"volta":0,"y":430}
+1325.7401 E {"lato":"destro","modo":"normale","passate":1,"pausa":0.14000000000000001,"prova":"svelta","tab":false,"volta":1,"y":430}
+1328.3270 E {"lato":"destro","modo":"normale","passate":1,"pausa":0.20000000000000001,"prova":"svelta","tab":false,"volta":0,"y":430}
+1331.0823 E {"lato":"destro","modo":"normale","passate":1,"pausa":0.20000000000000001,"prova":"svelta","tab":false,"volta":1,"y":430}
+1333.5810 E {"lato":"destro","modo":"normale","passate":1,"pausa":0.28000000000000003,"prova":"svelta","tab":false,"volta":0,"y":430}
+1336.1129 E {"lato":"destro","modo":"normale","passate":1,"pausa":0.28000000000000003,"prova":"svelta","tab":false,"volta":1,"y":430}
+1338.6213 E {"lato":"destro","modo":"normale","passate":1,"pausa":0.40000000000000002,"prova":"svelta","tab":false,"volta":0,"y":430}
+1341.1422 E {"lato":"destro","modo":"normale","passate":1,"pausa":0.40000000000000002,"prova":"svelta","tab":false,"volta":1,"y":430}
+1343.7489 E {"lato":"destro","modo":"normale","passate":1,"pausa":0.59999999999999998,"prova":"svelta","tab":false,"volta":0,"y":430}
+1346.3044 E {"lato":"destro","modo":"normale","passate":1,"pausa":0.59999999999999998,"prova":"svelta","tab":false,"volta":1,"y":430}
+1347.0480 I finita svelta in 96.6 s, fotogrammi 3904
