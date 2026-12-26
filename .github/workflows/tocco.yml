@@ -71,7 +71,16 @@ jobs:
       - uses: actions/checkout@v4
       - id: g
         run: |
-          echo "lista=$(grep -v '^#' tools/tocco/prove.txt | grep ':' | cut -d: -f1 | jq -R . | jq -sc .)" >> "$GITHUB_OUTPUT"
+          python3 - <<'PY' >> "$GITHUB_OUTPUT"
+          import json, os
+          v = []
+          for r in open("tools/tocco/prove.txt"):
+              r = r.split("#")[0].strip()
+              if ":" not in r: continue
+              nome, resto = r.split(":", 1); prove, _, ramo = resto.partition("@")
+              v.append({"nome": nome.strip(), "prove": " ".join(prove.split()), "ramo": ramo.strip() or os.environ["GITHUB_SHA"]})
+          print("lista=" + json.dumps(v))
+          PY
 
   dito:
     needs: gruppi
@@ -81,13 +90,16 @@ jobs:
       fail-fast: false
       max-parallel: 3
       matrix:
-        gruppo: ${{ fromJSON(needs.gruppi.outputs.lista) }}
+        g: ${{ fromJSON(needs.gruppi.outputs.lista) }}
+    name: dito (${{ matrix.g.nome }})
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: ${{ matrix.g.ramo }}
 
       - name: Accende un iPhone 15 Pro (intanto si compila)
         run: |
-          mkdir -p esiti /tmp/tocco; echo "${{ matrix.gruppo }}" > esiti/gruppo.txt
+          mkdir -p esiti /tmp/tocco; echo "${{ matrix.g.nome }} · ${{ matrix.g.ramo }} · $(git rev-parse --short HEAD)" > esiti/gruppo.txt
           for RT in iOS-27-1 iOS-27-2 iOS-27-0; do            # quello dell'SDK di Xcode 27.1, se no il più vicino
             UDID=$(xcrun simctl create "Tocco" com.apple.CoreSimulator.SimDeviceType.iPhone-15-Pro "com.apple.CoreSimulator.SimRuntime.$RT") && break
           done
@@ -123,7 +135,7 @@ jobs:
 
       - name: Le prove col dito
         run: |
-          grep "^${{ matrix.gruppo }}:" tools/tocco/prove.txt | cut -d: -f2 | tr ' ' '\n' | grep . > /tmp/tocco/prove.txt; cat /tmp/tocco/prove.txt
+          echo "${{ matrix.g.prove }}" | tr ' ' '\n' | grep . > /tmp/tocco/prove.txt; cat /tmp/tocco/prove.txt
           set -o pipefail
           xcodebuild test-without-building -project robot/Dito.xcodeproj -scheme Dito -destination "id=$UDID" -derivedDataPath ddRobot > esiti/robot-giro.log 2>&1 || true
           tail -5 esiti/robot-giro.log; tail -5 /tmp/tocco/robot.log; grep " I " /tmp/tocco/spia.log | tail -20
@@ -140,5 +152,5 @@ jobs:
         if: always()
         run: |
           R=$(mktemp -d); cd "$R"; git init -q; git config user.name "Banco del tocco"; git config user.email "banco@users.noreply.github.com"
-          cp -R "$GITHUB_WORKSPACE/esiti" .; git add -A; git commit -q -m "Esiti del giro ${{ github.run_id }} · ${{ matrix.gruppo }}"
-          git push -q "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" "HEAD:refs/heads/tocco-esiti/${{ github.run_id }}-${{ matrix.gruppo }}"
+          cp -R "$GITHUB_WORKSPACE/esiti" .; git add -A; git commit -q -m "Esiti del giro ${{ github.run_id }} · ${{ matrix.g.nome }}"
+          git push -q "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" "HEAD:refs/heads/tocco-esiti/${{ github.run_id }}-${{ matrix.g.nome }}"

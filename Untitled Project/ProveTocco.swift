@@ -31,7 +31,7 @@ struct BancoCampioni: View {
         case 0: BarraSezione(testata: nil, tinta: Color.ciano, chiudi: ok())
         case 1: BarraSezione(testata: nil, tinta: Color.ciano, conX: true, chiudi: ok())
         case 2: TastiTab(chiudi: ok("chiudi"), riduci: ok("riduci"), apri: ok("apri"))
-        case 3: TastiTab(lato: 11, spazio: 4, oltre: (v: 7.5, h: 2), chiudi: ok("chiudi"), riduci: ok("riduci"), apri: ok("apri"))
+        case 3: TastiTab(lato: 11, spazio: 4, oltre: .bassa, chiudi: ok("chiudi"), riduci: ok("riduci"), apri: ok("apri"))
         case 4: Button(action: ok()) { vuoto }.buttonStyle(StileStark())
         case 5: Button(action: ok()) { vuoto }.buttonStyle(.plain)
         case 6: Button(action: ok()) { vuoto }
@@ -592,6 +592,62 @@ extension RegistaTocco {
             }
         }
         await pulito()
+    }
+
+    // MARK: «Chiudi» in una sezione vera, e il tocco subito dopo un altro gesto
+
+    func provaChiudi() async {
+        guard let g = ganci, let w = FasciaAlta.finestra else { return }
+        for r in [Reparto.costi, .meteo] {
+            var foto = false
+            for (dx, dy) in [(0.0, 0.0), (0, -20), (0, -16), (0, -12), (0, -8), (0, 8), (0, 12), (0, 16), (0, 20), (-18, 0), (-26, 0), (12, 0), (20, 0), (28, 0)] {
+                if g.pila.voceDavanti == nil { await apri(r) }
+                if !foto { foto = true; await comanda(["foto": "chiudi-" + r.rawValue]); await comanda(["censimento": "chiudi-" + r.rawValue], attesa: 60) }
+                let fondo = Double(TendinaOvunque.fondoTestata ?? 103), x = Double(w.bounds.width) - 38 + dx, y = fondo - 22 + dy
+                await tocco(CGPoint(x: x, y: y), durata: 0.05)
+                await dormi(0.55)
+                esito("chiudi", ["reparto": r.rawValue, "dx": dx, "dy": dy, "x": x, "y": y, "chiude": g.pila.voceDavanti == nil])
+            }
+            g.chiudiSezioni()
+            await dormi(0.6)
+        }
+    }
+
+    /// Dopo un pizzico o la ruota, il tocco che arriva subito: da quando vale?
+    func provaSubito() async {
+        guard let g = ganci else { return }
+        let vera = g.palco.apri, f = g.palco.fisica
+        g.palco.apri = { k in RegistaTocco.condiviso.preso("icona\(k)") }
+        for dopo in [0.05, 0.12, 0.2, 0.3, 0.4, 0.55] {
+            // il pizzico che fa uscire i cinque cerchi, poi un dito su un cerchio
+            _ = g.palco.comando(.icone); await fermo(per: 0.2); presi = []
+            await pizzico(sulPalco(0, 0), da: 120, a: 200, durata: 0.2)
+            await dormi(dopo)
+            let c = f.cerchi[2]
+            await tocco(sulPalco(c.x, c.y), durata: 0.05)
+            await fermo(per: 0.25)
+            esito("subito-pizzico", ["dopo": dopo, "aperto": f.cerchi[2].meta == 1, "vista": f.vista])
+            // la ruota dentro un cerchio aperto, poi un dito su un'icona
+            _ = g.palco.comando(.apri(f.cerchi[1].nome)); await fermo(per: 0.3); presi = []
+            let q = f.cerchi[1], a0 = -0.6, r0 = q.r * 0.64
+            await dita([Self.strada(sulPalco(q.x + r0 * cos(a0), q.y + r0 * sin(a0)), sulPalco(q.x + r0 * cos(a0 + 1.2), q.y + r0 * sin(a0 + 1.2)), durata: 0.2)])
+            await dormi(dopo)
+            let p = f.nelCerchio(f.cerchi[1], 2)
+            await tocco(sulPalco(p.x, p.y), durata: 0.05)
+            await dormi(0.08)
+            esito("subito-ruota", ["dopo": dopo, "aperta": presi.first ?? "niente"])
+            // la ruota grande, poi un dito su un'icona
+            _ = g.palco.comando(.icone); await fermo(per: 0.2); g.palco.ruota.azzera(); await fermo(); presi = []
+            let b0 = 0.2
+            await dita([Self.strada(sulPalco(160 * cos(b0), 160 * sin(b0)), sulPalco(160 * cos(b0 + 0.9), 160 * sin(b0 + 0.9)), durata: 0.18)])
+            await dormi(dopo)
+            await tocco(sulPalco(0, -160), durata: 0.05)
+            await dormi(0.08)
+            esito("subito-anello", ["dopo": dopo, "aperta": presi.first ?? "niente", "scelta": g.palco.ruota.scelta])
+            g.palco.ruota.azzera(); await fermo()
+        }
+        _ = g.palco.comando(.icone); await fermo(per: 0.2)
+        g.palco.apri = vera
     }
 
     // MARK: la PILA
