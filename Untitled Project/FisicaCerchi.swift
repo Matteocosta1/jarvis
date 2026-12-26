@@ -14,8 +14,9 @@ final class FisicaCerchi {
     static let anello: Double = 160
     /// Quanto può scivolare il dito restando un tocco: 10 punti, come in iOS. Oltre, gira la ruota (dell'anello o di un cerchio).
     static let tocco: Double = 10
-    /// Fin dove due dita sono un pizzico: tutta la larghezza del telefono. Con 250 punti (4 cm) chi stringeva partendo con le dita larghe girava la ruota.
-    static let presa: Double = 440
+    /// Fin dove due dita sono un pizzico: 250 punti, o tutto lo schermo se si appoggiano quasi insieme (chi stringeva partendo con le dita larghe girava la
+    /// ruota). Un dito fermo da un pezzo sul bordo (la mano che regge il telefono) non fa un pizzico con un tocco lontano.
+    static func presa(_ dopo: Double) -> Double { dopo < 0.8 ? 440 : 250 }
 
     /// Uno dei cinque gruppi.
     final class Cerchio {
@@ -815,7 +816,7 @@ final class FisicaCerchi {
                 if let a = q.cerchio, let b = p.cerchio, a !== b, inMezzo(p, q) == nil { continue }
                 if intorno.giraAnello, ora - q.t > 0.22 { continue }          // sta girando la ruota: un dito in più non è un pizzico
                 let d = ((p.x - q.x) * (p.x - q.x) + (p.y - q.y) * (p.y - q.y)).squareRoot()
-                if d < FisicaCerchi.presa, d < dm { compagno = q; dm = d }
+                if d < FisicaCerchi.presa(ora - q.t), d < dm { compagno = q; dm = d }
             }
         }
         dita[id] = p
