@@ -1,2 +1,2 @@
 # gruppo: prove (RegistaTocco.swift) @ramo da compilare (niente: questo)
-mail: mail @claude/tocco-dopo
+alta: alta tab tasti fasce @claude/tocco-dopo

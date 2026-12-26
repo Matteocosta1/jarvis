@@ -163,7 +163,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        nome: [a, b]
+        nome: [d]
     name: alta (${{ matrix.nome }})
     steps:
       - uses: actions/checkout@v4
@@ -198,32 +198,33 @@ jobs:
           xcrun simctl privacy "$UDID" grant contacts "$ID" || true
           xcrun simctl status_bar "$UDID" override --time "9:41" --batteryLevel 100 --cellularBars 4 || true
 
-      - name: La tab alta
+      - name: La tab alta e tutte le sezioni
         run: |
-          mkdir -p /tmp/alta; export SIMCTL_CHILD_OS_ACTIVITY_DT_MODE=YES SIMCTL_CHILD_AG_PRINT_CYCLES=1
-          GIRI="9 0 5 1 2 4 3 6 7"; [ "${{ matrix.nome }}" = b ] && GIRI="9"
-          for G in $GIRI; do
-            L=/tmp/alta/uscita-$G.log
-            xcrun simctl launch --terminate-running-process "$UDID" "$ID" -provaAlta YES -altaSenza $G -richiamo NO -ascoltaApertura NO -interruzioneVocale NO -voceCloud NO
-            V=0; T=$(date +%s)
-            while [ $(( $(date +%s) - T )) -lt 150 ]; do
-              N=$(grep -c "STATO" $L 2>/dev/null || true); N=${N:-0}
-              if [ "$N" -gt "$V" ]; then V=$N; if [ $G = 9 ]; then xcrun simctl io "$UDID" screenshot --type=jpeg "/tmp/alta/schermo$G-$((N-1)).jpg" > /dev/null 2>&1 || true; sips -Z 640 "/tmp/alta/schermo$G-$((N-1)).jpg" > /dev/null 2>&1 || true; fi; fi
-              grep -q "ALTA .* fine" $L 2>/dev/null && break
-              sleep 0.4
-            done
-            echo "== variante $G, $(( $(date +%s) - T )) s"; grep "STATO" $L | cut -c1-260 || true
+          mkdir -p /tmp/alta; export SIMCTL_CHILD_OS_ACTIVITY_DT_MODE=YES
+          APP=$(ls -d dd/Build/Products/Debug-iphonesimulator/*.app | grep -v -i watch | head -1)
+          giro() {                                              # nome, secondi al massimo, altri argomenti
+            L=/tmp/alta/uscita-$1.log; N=$1; M=$2; shift 2
+            xcrun simctl launch --terminate-running-process "$UDID" "$ID" -provaAlta YES -altaNome $N -richiamo NO -ascoltaApertura NO -interruzioneVocale NO -voceCloud NO "$@"
+            T=$(date +%s)
+            while [ $(( $(date +%s) - T )) -lt $M ]; do grep -q "ALTA .* fine$" $L 2>/dev/null && break; sleep 1; done
+            echo "== $N, $(( $(date +%s) - T )) s"; grep "STATO" $L | cut -c1-240 || true
+          }
+          for G in fresco1 fresco2 fresco3; do
+            xcrun simctl terminate "$UDID" "$ID" || true; xcrun simctl uninstall "$UDID" "$ID"; xcrun simctl install "$UDID" "$APP"
+            xcrun simctl privacy "$UDID" grant all "$ID" || true; xcrun simctl privacy "$UDID" grant contacts "$ID" || true
+            giro $G 150
           done
+          giro sezioni 420 -altaSezioni YES
 
       - name: Raccoglie gli esiti
         if: always()
         run: |
-          for L in /tmp/alta/uscita-*.log; do n=$(basename $L .log); grep -E "ALTA|Strato|Sonda|Scheda|changed\.|cycle|AttributeGraph" $L | cut -c1-420 | head -400 > esiti/$n.txt || true; done
-          (for L in /tmp/alta/errori-*.log; do echo "--- $L $(wc -l < $L)"
-            grep -i -E "AttributeGraph|cycle|multiple times per frame|Publishing changes|SwiftUI|undefined behavior|Modifying state|onGeometryChange|onChange" $L | sed -E 's/^[0-9: .+-]+//' | sort | uniq -c | sort -rn | cut -c1-400 | head -25; done) > esiti/avvisi.txt 2>&1 || true
-          cp /tmp/alta/app*.jpg /tmp/alta/schermo*.jpg esiti/ 2>/dev/null || true
+          for L in /tmp/alta/uscita-*.log; do n=$(basename $L .log); grep "^ALTA" $L | cut -c1-600 | head -400 > esiti/$n.txt || true; done
+          for L in /tmp/alta/errori-*.log; do n=$(basename $L .log)
+            grep -E "ALTA PUNTO|[Cc]ycle detected|multiple times per frame|Publishing changes|undefined behavior|Modifying state|AttributeGraph" $L | cut -c1-300 > esiti/$n.txt || true; done
+          cp /tmp/alta/app-*.jpg esiti/ 2>/dev/null || true
           for f in ~/Library/Logs/DiagnosticReports/*Untitled* ~/Library/Logs/DiagnosticReports/*JARVIS* ~/Library/Logs/DiagnosticReports/*arvis*; do [ -f "$f" ] && head -c 60000 "$f" > "esiti/crash-$(basename "$f").txt"; done || true
-          ls esiti | head -40
+          ls esiti | head -80
 
       - name: Scrive gli esiti
         if: always()
