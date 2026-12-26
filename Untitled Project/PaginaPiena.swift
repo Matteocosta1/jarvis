@@ -28,7 +28,7 @@ struct PaginaPiena: ViewModifier {
             .overlay(alignment: .top) {
                 Color.clear
                     .frame(height: fascia + 8)
-                    .contentShape(Rectangle())
+                    .contentShape(FasciaTiro())
                     .offset(y: -fascia)
                     .gesture(trascina)
             }
@@ -65,6 +65,17 @@ struct PaginaPiena: ViewModifier {
 extension View {
     /// Una scheda di JARVIS a pagina piena (vedi PaginaPiena).
     func paginaPiena() -> some View { modifier(PaginaPiena()) }
+}
+
+/// Da dove si tira giù una pagina: tutta larga sotto l'ora; negli 8 punti sopra la riga del titolo si ferma prima di «Chiudi», che lì perdeva il dito.
+struct FasciaTiro: Shape {
+    var fondo: CGFloat = 8
+    var libera: CGFloat = 110                              // come la barra della mail (ProiezioneMail)
+    func path(in r: CGRect) -> Path {
+        var p = Path(CGRect(x: r.minX, y: r.minY, width: r.width, height: max(0, r.height - fondo)))
+        p.addRect(CGRect(x: r.minX, y: r.maxY - fondo, width: max(0, r.width - libera), height: fondo))
+        return p
+    }
 }
 
 /// La fascia in alto dello schermo (ora, Dynamic Island): da lì si trascina giù per chiudere.
@@ -194,7 +205,7 @@ struct StratoPagina: View {
             .overlay(alignment: .top) {
                 Color.clear
                     .frame(height: FasciaAlta.altezza + 8)
-                    .contentShape(Rectangle())
+                    .contentShape(FasciaTiro())
                     .gesture(trascina)
             }
             .offset(y: scesa)
