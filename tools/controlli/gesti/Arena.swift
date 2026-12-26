@@ -28,11 +28,11 @@ import Foundation
     for g in gesti where g.tocchi.contains(t) { g.touchesMoved([t], with: UIEvent())
       if let m = g as? UIPanGestureRecognizer, let da = stato[ObjectIdentifier(g)]?[t] { m.tr = p - da
         let u = ultimo[ObjectIdentifier(g)] ?? (da, OROLOGIO - 1.0/120); let dt = max(1.0/240, OROLOGIO - u.1); m.vel = CGPoint(x: (p.x - u.0.x) / dt, y: (p.y - u.0.y) / dt); ultimo[ObjectIdentifier(g)] = (p, OROLOGIO)
-        if g.state == .possible, hypot(m.tr.x, m.tr.y) >= 10 { if g.delegate!.gestureRecognizerShouldBegin(g) { g.state = .began; m.manda() } else { g.state = .failed; falliti.insert(ObjectIdentifier(g)) } }
+        if g.state == .possible, hypot(m.tr.x, m.tr.y) >= 10 { if g.delegate!.gestureRecognizerShouldBegin(g) { g.state = .began; if IOS27 { stato[ObjectIdentifier(g)]?[t] = p; m.tr = .zero }; m.manda() } else { g.state = .failed; falliti.insert(ObjectIdentifier(g)) } }
         else if g.state == .began || g.state == .changed { g.state = .changed; m.manda() } } } }
   func su(_ id: Int, cancella: Bool = false) { guard let t = mani.removeValue(forKey: id) else { return }
     for g in gesti where g.tocchi.contains(t) { if cancella { g.touchesCancelled([t], with: UIEvent()) } else { g.touchesEnded([t], with: UIEvent()) }
-      g.tocchi.removeAll { $0 == t }; stato[ObjectIdentifier(g)]?[t] = nil
+      g.fine = t.p; g.tocchi.removeAll { $0 == t }; stato[ObjectIdentifier(g)]?[t] = nil
       if g.tocchi.isEmpty { if g is UIPanGestureRecognizer { if g.state == .began || g.state == .changed { g.state = cancella ? .cancelled : .ended; g.manda() } }; g.reset(); g.state = .possible; ultimo[ObjectIdentifier(g)] = nil } }
     if mani.isEmpty { falliti = [] } }
   func corsa(_ id: Int, _ a: CGPoint, _ b: CGPoint, passi: Int) { giu(id, a); passa(1.0/60); for i in 1...passi { let k = CGFloat(i) / CGFloat(passi); muove(id, CGPoint(x: a.x + (b.x - a.x) * k, y: a.y + (b.y - a.y) * k)); passa(1.0/120) }; su(id); passa(0.02) }
@@ -42,6 +42,8 @@ import Foundation
   func casa() { for id in Array(mani.keys) { su(id) }; PalcoIcone.pagineSopra = false; palco.libera(true); _ = palco.comando(.icone); passa(5); DIARIO = []; aperte = [] }
 }
 extension GestoFascia { var trackpadProva: UIPanGestureRecognizer? { nil } }
+/// iOS 27: riconosciuto lo swipe, `translation` riparte da zero (misurato sull'iPhone simulato); iOS 18: conta dall'inizio. Le prove dai bordi in tutti e due i modi.
+@MainActor var IOS27 = false
 @MainActor func arena() {
   let b = Banco(); var ko = 0, tot = 0
   func ck(_ n: String, _ v: Bool, _ extra: String = "") { tot += 1; if !v { ko += 1; print("KO", n, extra, DIARIO, b.aperte) } }
@@ -72,7 +74,11 @@ extension GestoFascia { var trackpadProva: UIPanGestureRecognizer? { nil } }
       b.giu(1, CGPoint(x: c.x - 15, y: c.y)); b.passa(0.02); b.giu(3, CGPoint(x: k.x - 15, y: k.y)); b.passa(0.03); b.giu(2, CGPoint(x: c.x + 15, y: c.y)); b.passa(0.02); b.giu(4, CGPoint(x: k.x + 15, y: k.y))
       for i in 1...24 { let e = Double(i) * 1.6; b.muove(1, CGPoint(x: c.x - 15 - e, y: c.y)); b.muove(2, CGPoint(x: c.x + 15 + e, y: c.y)); b.muove(3, CGPoint(x: k.x - 15 - e, y: k.y)); b.muove(4, CGPoint(x: k.x + 15 + e, y: k.y)); b.passa(1.0/120) }
       for id in 1...4 { b.su(id) }; b.passa(1); ck("due mani, due cerchi insieme" + s, g.meta == 1 && h.meta == 1 && b.aperte.isEmpty, "\(String(describing: g.meta)) \(String(describing: h.meta))"); ck("pulita due mani", b.pulita()); b.casa() }
-    // dai bordi verso dentro
+    // dai bordi verso dentro: come conta iOS 18 e come conta iOS 27; anche il colpo svelto, arrivato in uno o due passi
+    for nuovo in [false, true] { IOS27 = nuovo; let s = s + (nuovo ? " (iOS 27)" : "")
+    for (lungo, passi) in [(80.0, 1), (45, 1), (45, 2), (30, 3), (120, 2)] {
+      b.corsa(1, CGPoint(x: 391, y: 150), CGPoint(x: 391 - lungo, y: 153), passi: passi); ck("colpo svelto da destra, \(Int(lungo)) punti in \(passi)" + s, DIARIO.filter { $0 == "TAB ALTA" }.count == 1 && b.aperte.isEmpty); ck("pulita colpo", b.pulita()); b.casa()
+      b.corsa(1, CGPoint(x: 2, y: 500), CGPoint(x: 2 + lungo, y: 503), passi: passi); ck("colpo svelto da sinistra, \(Int(lungo)) punti in \(passi)" + s, DIARIO.filter { $0 == "TAB BASSA" }.count == 1 && b.aperte.isEmpty); ck("pulita colpo 2", b.pulita()); b.casa() }
     for (da, a, chi) in [(CGPoint(x: 5, y: 500), CGPoint(x: 90, y: 505), "TAB BASSA"), (CGPoint(x: 50, y: 415), CGPoint(x: 130, y: 420), "TAB BASSA"), (CGPoint(x: 388, y: 160), CGPoint(x: 300, y: 165), "TAB ALTA")] {
       for passi in [2, 5, 12] { b.corsa(1, da, a, passi: passi); ck("bordo \(da) in \(passi)" + s, DIARIO.filter { $0 == chi }.count == 1 && b.aperte.isEmpty && !DIARIO.contains("scatto")); ck("pulita bordo", b.pulita()); b.casa() } }
     // un dito fermo sul bordo (la mano che regge il telefono): il tocco lontano su un cerchio vale lo stesso
@@ -82,6 +88,7 @@ extension GestoFascia { var trackpadProva: UIPanGestureRecognizer? { nil } }
     for gradi in [-65.0, -53, -48, -40, 0, 40, 48, 53, 65] { for passi in [3, 8] { let u = gradi * .pi / 180, si = abs(gradi) < 60
       b.corsa(1, CGPoint(x: 388, y: 175), CGPoint(x: 388 - 90 * cos(u), y: 175 + 90 * sin(u)), passi: passi); ck("dal bordo destro a \(Int(gradi)) gradi in \(passi)" + s, DIARIO.contains("TAB ALTA") == si && b.aperte.isEmpty); ck("pulita gradi", b.pulita()); b.casa()
       b.corsa(1, CGPoint(x: 5, y: 500), CGPoint(x: 5 + 90 * cos(u), y: 500 + 90 * sin(u)), passi: passi); ck("dal bordo sinistro a \(Int(gradi)) gradi in \(passi)" + s, DIARIO.contains("TAB BASSA") == si && b.aperte.isEmpty); ck("pulita gradi 2", b.pulita()); b.casa() } }
+    }; IOS27 = false
     // BIOMETRICS aperto: dal bordo la sua ruota, veloce o piano
     for passi in [2, 4, 12] { _ = b.palco.comando(.apri("BIOMETRICS")); b.passa(2.5); DIARIO = []; let g = b.palco.fisica.cerchi[0]; let c = CGPoint(x: 196.5 + g.x, y: 328 + g.y)
       b.corsa(1, CGPoint(x: max(4, c.x - g.r * 0.75), y: c.y - 8), CGPoint(x: c.x + 20, y: c.y - g.r * 0.7), passi: passi); ck("ruota di BIOMETRICS in \(passi)" + s, !DIARIO.contains("TAB BASSA") && b.aperte.isEmpty, "r \(g.r) c \(c)"); ck("pulita bio", b.pulita()); b.casa() }

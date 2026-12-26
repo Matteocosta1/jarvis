@@ -2325,6 +2325,13 @@ final class GestoLatiSezioni: NSObject, UIGestureRecognizerDelegate {
     private var riconoscitore: UIPanGestureRecognizer?
     private var lato = 1
     private var preso = false
+    private var partenza = CGPoint.zero
+    /// I punti fatti prima che iOS riconosca lo swipe: la pagina parte da ferma e li recupera nei 48 successivi, come nel gesto dal basso.
+    private var scatto: CGFloat = 0
+    private func senzaScatto(_ dx: CGFloat) -> CGFloat {
+        let d = dx - scatto, u = min(1, abs(d) / 48)
+        return d + scatto * u * u * (3 - 2 * u)
+    }
 
     func installa() {
         guard riconoscitore == nil, let w = FasciaAlta.finestra else { return }
@@ -2342,13 +2349,14 @@ final class GestoLatiSezioni: NSObject, UIGestureRecognizerDelegate {
     }
 
     @objc private func scorre(_ r: UIPanGestureRecognizer) {
-        let dx = r.translation(in: finestra).x
+        let dx = r.spostamento(da: partenza, in: finestra).x
         switch r.state {
         case .began:
+            scatto = dx
             preso = inizia(lato)
-            if preso { segue(lato, dx) }
+            if preso { segue(lato, senzaScatto(dx)) }
         case .changed:
-            if preso { segue(lato, dx) }
+            if preso { segue(lato, senzaScatto(dx)) }
         case .ended:
             if preso { finisce(lato, dx + r.velocity(in: finestra).x * 0.25) }      // come lo slancio di SwiftUI
             preso = false
@@ -2371,6 +2379,7 @@ final class GestoLatiSezioni: NSObject, UIGestureRecognizerDelegate {
     func gestureRecognizerShouldBegin(_ g: UIGestureRecognizer) -> Bool {
         guard let p = g as? UIPanGestureRecognizer else { return false }
         let t = p.translation(in: finestra)
+        partenza = p.partito(in: finestra)
         return t.x * CGFloat(lato) < 0 && abs(t.x) > abs(t.y)
     }
 
@@ -2440,8 +2449,11 @@ final class GestoBassoSezioni: NSObject, UIGestureRecognizerDelegate {
         return false
     }
 
+    /// Dove si è appoggiato il dito di questo swipe (finestra).
+    private var partenza = CGPoint.zero
+
     @objc private func scorre(_ r: UIPanGestureRecognizer) {
-        let t = r.translation(in: finestra), v = r.velocity(in: finestra)
+        let t = r.spostamento(da: partenza, in: finestra), v = r.velocity(in: finestra)
         attivo = r.state == .began || r.state == .changed
         switch r.state {
         case .began:
@@ -2476,6 +2488,7 @@ final class GestoBassoSezioni: NSObject, UIGestureRecognizerDelegate {
         // 15.0 (3): sul campo di testo, il dito tenuto fermo è di iOS (incolla, seleziona)
         if sulTesto, ProcessInfo.processInfo.systemUptime - giuAlle > GestoBassoSezioni.tenutaTesto { return false }
         let t = p.translation(in: finestra)
+        partenza = p.partito(in: finestra)
         return t.y < 0 && -t.y > abs(t.x)
     }
 
