@@ -336,7 +336,7 @@ struct ContentView: View {
             // la corona tiene tutto il suo spazio (anche il nome INTELLIGENCE in basso) più un respiro: niente scritte sopra
             let scala = max(0.3, min(3, (g.size.width - 32) / 430, max(0.7, (alto - 70 - altezzaTesti - altezzaChat - 60 - 10) / (altezzaCorona + 12))))   // anche la larghezza conta
             ZStack {
-                SfondoHUD(fase: jarvis.fase)
+                Group { if RegistaTocco.acceso { Color.fondo.ignoresSafeArea() } else { SfondoHUD(fase: jarvis.fase) } }      // banco: il Mac di GitHub disegna piano
                     .onChange(of: caldoVetro, initial: true) { _, c in CaloreVetro.condiviso.imposta(c) }   // 13.9 (18): i vetri seguono lo sfondo
                 if mostraSistemi { menuSistemi.zIndex(10) }
                 if grande {
@@ -1274,7 +1274,7 @@ struct ContentView: View {
                 .animation(.easeOut(duration: 0.3), value: jarvis.fase)
                 .onGeometryChange(for: CGRect.self) { $0.frame(in: .global) } action: { if !palco.fisica.attiva { Pagine.condivisa.fase = $0 } }   // 13.7: la tab PAGINE si ferma prima
                 .padding(.top, 8)
-            TelemetriaHUD(fase: jarvis.fase)
+            Group { if RegistaTocco.acceso { Text("BANCO DEL TOCCO").font(.system(size: 10, design: .monospaced)).foregroundStyle(Color.tenue) } else { TelemetriaHUD(fase: jarvis.fase) } }
                 .onGeometryChange(for: CGRect.self) { $0.frame(in: .global) } action: { if !palco.fisica.attiva { Pagine.condivisa.tele = $0 } }
                 .padding(.top, 4)
                 .opacity(acceso ? 1 : 0)
@@ -1416,10 +1416,14 @@ struct ContentView: View {
     private var reattore: some View {
         ZStack {
             // MARK XVI (22 dic, 15:26): «quello di oggi, più grande»: 320 punti invece di 290, il cuore in proporzione (308 → 340)
+            if RegistaTocco.acceso {                                                            // banco: il cuore fermo, il Mac di GitHub disegna piano
+                Circle().fill(Color.ciano.opacity(0.12)).overlay(Circle().stroke(Color.ciano.opacity(0.5), lineWidth: 2)).frame(width: ContentView.latoReattore, height: ContentView.latoReattore)
+            } else {
             VetroReattore(caldo: caldoVetro).frame(width: ContentView.latoReattore, height: ContentView.latoReattore)
             AnelliHUD(fase: jarvis.fase).frame(width: ContentView.latoReattore, height: ContentView.latoReattore)
             Reattore(fase: jarvis.fase, piccolo: telefono && !reattoreGrande).frame(width: 340, height: 340)        // 7 nov sera (il signore: «140 il cuore»): era 220
             EtichetteGhiera(fase: jarvis.fase, palco: palco).frame(width: ContentView.latoReattore, height: ContentView.latoReattore)   // le coordinate sopra il cuore, niente sopra di loro
+            }
         }
         .frame(width: 240, height: 240)
         // MARK XI: si tocca il cerchio del reattore, non il quadrato degli anelli (290): l'anello delle icone resta della ruota

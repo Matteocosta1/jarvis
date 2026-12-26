@@ -15,7 +15,7 @@ struct BancoCampioni: View {
                                  "vuoto-con-forma", "indietro", "riga-automatica", "cestino-24", "x-area-forma", "x-area-margini", "x-area-forma-stark"]
 
     var body: some View {
-        if let k = r.campione {
+        if let k = r.campione, k < 100 {
             ZStack {
                 Color.black.ignoresSafeArea()
                 campione(k)
@@ -325,7 +325,7 @@ extension RegistaTocco {
 
     func provaVista() async {
         guard let g = ganci else { return }
-        func aCasa() async { if g.palco.fisica.attiva { _ = g.palco.comando(.icone) }; await fermo(); presi = [] }
+        func aCasa() async { if g.palco.fisica.attiva { _ = g.palco.comando(.icone); await dormi(0.5) }; await fermo(per: 0.3); presi = [] }
         for (dx, dy) in [(0.0, 0.0), (-12, 0), (12, 0), (0, -12), (0, 12), (-18, 0), (18, 0), (0, -18), (0, 18), (-24, 0), (24, 0), (0, -24), (0, 24), (0, 30)] {
             await aCasa()
             await tocco(sulPalco(160 + dx, 243 + dy))
@@ -513,7 +513,7 @@ extension RegistaTocco {
             presi = []
         }
         for x in [1.0, 6, 14, 24, 36, 50, 62] {
-            for gradi in [0.0, 25, 45, 55] {
+            for gradi in [0.0, 25, 40, 50] {
                 for su in [1.0, -1.0] where !(gradi == 0 && su < 0) {
                     await via()
                     let a = gradi * .pi / 180, p = CGPoint(x: x, y: Double(z.midY))
@@ -524,7 +524,7 @@ extension RegistaTocco {
             }
         }
         for x in [1.0, 6, 14, 24, 36] {
-            for gradi in [0.0, 25, 44, 55] {
+            for gradi in [0.0, 25, 40, 50] {
                 for su in [1.0, -1.0] where !(gradi == 0 && su < 0) {
                     await via()
                     let a = gradi * .pi / 180, p = CGPoint(x: w - x, y: Double(d.minY) + 60)
@@ -592,6 +592,62 @@ extension RegistaTocco {
             }
         }
         await pulito()
+    }
+
+    // MARK: «Chiudi» in una sezione vera, e il tocco subito dopo un altro gesto
+
+    func provaChiudi() async {
+        guard let g = ganci, let w = FasciaAlta.finestra else { return }
+        for r in [Reparto.costi, .meteo] {
+            var foto = false
+            for (dx, dy) in [(0.0, 0.0), (0, -20), (0, -16), (0, -12), (0, -8), (0, 8), (0, 12), (0, 16), (0, 20), (-18, 0), (-26, 0), (12, 0), (20, 0), (28, 0)] {
+                if g.pila.voceDavanti == nil { await apri(r) }
+                if !foto { foto = true; await comanda(["foto": "chiudi-" + r.rawValue]); await comanda(["censimento": "chiudi-" + r.rawValue], attesa: 60) }
+                let fondo = Double(TendinaOvunque.fondoTestata ?? 103), x = Double(w.bounds.width) - 38 + dx, y = fondo - 22 + dy
+                await tocco(CGPoint(x: x, y: y), durata: 0.05)
+                await dormi(0.55)
+                esito("chiudi", ["reparto": r.rawValue, "dx": dx, "dy": dy, "x": x, "y": y, "chiude": g.pila.voceDavanti == nil])
+            }
+            g.chiudiSezioni()
+            await dormi(0.6)
+        }
+    }
+
+    /// Dopo un pizzico o la ruota, il tocco che arriva subito: da quando vale?
+    func provaSubito() async {
+        guard let g = ganci else { return }
+        let vera = g.palco.apri, f = g.palco.fisica
+        g.palco.apri = { k in RegistaTocco.condiviso.preso("icona\(k)") }
+        for dopo in [0.05, 0.12, 0.2, 0.3, 0.4, 0.55] {
+            // il pizzico che fa uscire i cinque cerchi, poi un dito su un cerchio
+            _ = g.palco.comando(.icone); await fermo(per: 0.2); presi = []
+            await pizzico(sulPalco(0, 0), da: 120, a: 200, durata: 0.2)
+            await dormi(dopo)
+            let c = f.cerchi[2]
+            await tocco(sulPalco(c.x, c.y), durata: 0.05)
+            await fermo(per: 0.25)
+            esito("subito-pizzico", ["dopo": dopo, "aperto": f.cerchi[2].meta == 1, "vista": f.vista])
+            // la ruota dentro un cerchio aperto, poi un dito su un'icona
+            _ = g.palco.comando(.apri(f.cerchi[1].nome)); await fermo(per: 0.3); presi = []
+            let q = f.cerchi[1], a0 = -0.6, r0 = q.r * 0.64
+            await dita([Self.strada(sulPalco(q.x + r0 * cos(a0), q.y + r0 * sin(a0)), sulPalco(q.x + r0 * cos(a0 + 1.2), q.y + r0 * sin(a0 + 1.2)), durata: 0.2)])
+            await dormi(dopo)
+            let p = f.nelCerchio(f.cerchi[1], 2)
+            await tocco(sulPalco(p.x, p.y), durata: 0.05)
+            await dormi(0.08)
+            esito("subito-ruota", ["dopo": dopo, "aperta": presi.first ?? "niente"])
+            // la ruota grande, poi un dito su un'icona
+            _ = g.palco.comando(.icone); await fermo(per: 0.2); g.palco.ruota.azzera(); await fermo(); presi = []
+            let b0 = 0.2
+            await dita([Self.strada(sulPalco(160 * cos(b0), 160 * sin(b0)), sulPalco(160 * cos(b0 + 0.9), 160 * sin(b0 + 0.9)), durata: 0.18)])
+            await dormi(dopo)
+            await tocco(sulPalco(0, -160), durata: 0.05)
+            await dormi(0.08)
+            esito("subito-anello", ["dopo": dopo, "aperta": presi.first ?? "niente", "scelta": g.palco.ruota.scelta])
+            g.palco.ruota.azzera(); await fermo()
+        }
+        _ = g.palco.comando(.icone); await fermo(per: 0.2)
+        g.palco.apri = vera
     }
 
     // MARK: la PILA

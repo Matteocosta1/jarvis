@@ -159,15 +159,28 @@ final class RegistaTocco: NSObject, ObservableObject {
         return false
     }
 
+    /// Quanti dita si sono appoggiate finora (le conta la spia): se il robot dice «fatto» e qui non è arrivato niente, davanti c'è un avviso di iOS.
+    var appoggiate = 0
+    private var sordi = 0
+
     @discardableResult
     func dita(_ v: [[Punto]]) async -> Bool {
-        await comanda(["dita": v.map { d in d.map { p in [p.t, p.x, p.y] } }])
+        let corpo: [String: Any] = ["dita": v.map { d in d.map { p in [p.t, p.x, p.y] } }], prima = appoggiate
+        guard await comanda(corpo) else { return false }
+        let fine = CACurrentMediaTime() + 0.6
+        while appoggiate == prima, CACurrentMediaTime() < fine { await dormi(0.005) }
+        guard appoggiate == prima else { return true }
+        sordi += 1
+        segna("R", "dita mai arrivate (\(sordi))")
+        if sordi <= 5 { await comanda(["foto": "sordo-\(sordi)"]) }
+        await comanda(["avvisi": 1], attesa: 40)
+        return await comanda(corpo)
     }
 
-    /// Un dito che va da `a` a `b` in `durata` secondi partendo a `da`, un punto ogni 8 ms; `fermo`: quanto resta fermo prima e dopo.
+    /// Un dito che va da `a` a `b` in `durata` secondi partendo a `da`, un punto ogni 16 ms; `fermo`: quanto resta fermo prima e dopo.
     static func strada(_ a: CGPoint, _ b: CGPoint, durata: Double, da: Double = 0, fermo: (Double, Double) = (0.02, 0.02)) -> [Punto] {
         var v: [Punto] = [(t: da, x: Double(a.x), y: Double(a.y))]
-        let n = max(1, Int((durata / 0.008).rounded()))
+        let n = max(3, Int((durata / 0.016).rounded()))
         if a != b {
             for i in 1...n {
                 let u = Double(i) / Double(n)
@@ -277,6 +290,8 @@ final class RegistaTocco: NSObject, ObservableObject {
             case "cerchi": await provaCerchi()
             case "bordi": await provaBordi()
             case "pagina": await provaPagina()
+            case "chiudi": await provaChiudi()
+            case "subito": await provaSubito()
             case "sezione": await provaSezione()
             case "pila": await provaPila()
             case "tab": await provaTab()
@@ -334,8 +349,10 @@ private final class SpiaDita: UIGestureRecognizer, UIGestureRecognizerDelegate {
             RegistaTocco.condiviso.segna("T", che + String(format: " %.1f %.1f arrivato %.4f", Double(p.x), Double(p.y), CACurrentMediaTime()), t.timestamp)
         }
     }
-    override func touchesBegan(_ touches: Set<UITouch>, with event: UIEvent) { scrivi("giu", touches) }
-    override func touchesEnded(_ touches: Set<UITouch>, with event: UIEvent) { scrivi("su", touches); if numberOfTouches <= touches.count { state = .failed } }
+    override func touchesBegan(_ touches: Set<UITouch>, with event: UIEvent) { RegistaTocco.condiviso.appoggiate += touches.count; scrivi("giu", touches) }
+    private var mosse = 0
+    override func touchesMoved(_ touches: Set<UITouch>, with event: UIEvent) { mosse += 1 }
+    override func touchesEnded(_ touches: Set<UITouch>, with event: UIEvent) { scrivi("su", touches); RegistaTocco.condiviso.segna("M", "\(mosse)"); mosse = 0; if numberOfTouches <= touches.count { state = .failed } }
     override func touchesCancelled(_ touches: Set<UITouch>, with event: UIEvent) { scrivi("annullato", touches); state = .failed }
     func gestureRecognizer(_ g: UIGestureRecognizer, shouldRecognizeSimultaneouslyWith altro: UIGestureRecognizer) -> Bool { true }
 }
