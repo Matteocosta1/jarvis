@@ -913,6 +913,49 @@ extension RegistaTocco {
         g.palco.libera(true)
     }
 
+    /// Solo «Apri Mail» nella sezione Email vera, e la tab alta: col palco sulle sole icone sta ripiegata, qui si prova a reattore solo.
+    func provaMail() async {
+        guard let g = ganci else { return }
+        await apri(.email, attesa: 3)
+        await dormi(2)
+        if let q = await trova("Apri Mail", "mail") {
+            await comanda(["foto": "mail"])
+            for _ in 0..<2 {
+                Aptica.colpiBanco = 0; presi = []
+                await tocco(CGPoint(x: q.midX, y: q.midY))
+                await dormi(1.5)
+                esito("tocco-leggero", ["dove": "Apri Mail", "rett": Self.quadro(q), "leggeri": Aptica.colpiBanco,
+                                        "conClick": presi.filter { $0 == "tick" }.count, "fatto": presi.filter { $0 != "tick" }.joined(separator: ",")])
+            }
+        } else { esito("tocco-leggero", ["dove": "Apri Mail", "errore": "non trovato"]) }
+        g.chiudiSezioni()
+        await dormi(0.8)
+        _ = g.palco.comando(.reattore)
+        await dormi(1)
+        Filo.condiviso.mostra("prova-1", titolo: "Prova", riga: "una riga di prova\nuna seconda riga\nuna terza riga", sezione: "Meteo", suono: false)
+        await dormi(1)
+        if Filo.condiviso.rettScheda.width < 1, let q = await trova("FILO", "filo") { await tocco(CGPoint(x: q.midX, y: q.midY)); await dormi(1.2) }
+        Pagine.condivisa.apri(davanti: 0)
+        await dormi(1)
+        await comanda(["foto": "tutte-e-due"])
+        esito("misure-alta", ["tab": Self.quadro(Filo.condiviso.rettScheda), "tasti": Self.quadro(Filo.condiviso.rettTasti), "bassa": Self.quadro(Pagine.condivisa.rettTasti)])
+        for (k, nome) in ["chiudi", "riduci", "apri"].enumerated().reversed() where Filo.condiviso.rettTasti.width > 1 {
+            for dx in [0.0, -11, 11] {
+                if !Filo.condiviso.aperta { _ = Filo.condiviso.richiama(muto: true); await dormi(1) }
+                if nome == "apri" { Filo.condiviso.riduci() } else { Filo.condiviso.apri() }
+                await dormi(0.6)
+                let t = Filo.condiviso.rettTasti
+                Aptica.colpiBanco = 0; presi = []
+                await tocco(CGPoint(x: Double(t.minX) + 8 + Double(k) * 24 + dx, y: Double(t.midY)))
+                await dormi(0.6)
+                let che = !Filo.condiviso.aperta ? "chiudi" : (Filo.condiviso.fuoco ? "apri" : "riduci")
+                esito("tasti-alta", ["tasto": nome, "dx": dx, "fatto": che, "leggeri": Aptica.colpiBanco, "conClick": presi.filter { $0 == "tick" }.count])
+            }
+        }
+        _ = g.palco.comando(.icone)
+        await dormi(0.8)
+    }
+
     /// Il reattore piccolo con la tastiera su, e «Apri la pagina» nel visore delle foto.
     func provaPiccoli() async {
         guard let g = ganci else { return }
