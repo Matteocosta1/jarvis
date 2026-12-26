@@ -1,0 +1,106 @@
+Command line invocation:
+    /Applications/Xcode_27.1.app/Contents/Developer/usr/bin/xcodebuild test-without-building -project robot/Dito.xcodeproj -scheme Dito -destination id=71496314-820C-4346-B190-71650BC73B0D -derivedDataPath ddRobot
+
+2026-12-26 12:10:19.359 xcodebuild[24918:69032] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+2026-12-26 12:10:26.159852+0000 Dito-Runner[24996:69921] [Default] Running tests...
+    t =      nans Interface orientation changed to Portrait
+Test Suite 'All tests' started at 2026-12-26 12:10:41.868.
+Test Suite 'Dito.xctest' started at 2026-12-26 12:10:41.874.
+Test Suite 'DitoRobot' started at 2026-12-26 12:10:41.874.
+Test Case '-[DitoRobot testRobot]' started.
+    t =     0.02s Start Test at 2026-12-26 12:10:41.893
+objc[24996]: Class UIAccessibilityLoaderWebShared is implemented in both /private/var/run/com.apple.security.cryptexd/mnt/com.apple.iPhoneOS.SimulatorRuntime-v24.2.8117.0.47ZTmr/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 27.2.simruntime/Contents/Resources/RuntimeRoot/System/Library/AccessibilityBundles/WebCore.axbundle/WebCore (0x1057b8310) and /private/var/run/com.apple.security.cryptexd/mnt/com.apple.iPhoneOS.SimulatorRuntime-v24.2.8117.0.47ZTmr/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 27.2.simruntime/Contents/Resources/RuntimeRoot/System/Library/AccessibilityBundles/WebKit.axbundle/WebKit (0x1057ec398). This may cause spurious casting failures and mysterious crashes. One of the duplicates must be removed or renamed.
+    t =     1.62s Set Up
+    t =     2.69s Open it.discosizer.jarvis
+    t =     2.69s     Launch it.discosizer.jarvis
+    t =     6.78s         Setting up automation session
+    t =    18.35s Waiting 1.5s for Alert (First Match) to exist
+    t =    19.43s     Checking `Expect predicate `existsNoRetry == 1` for object Alert (First Match)`
+    t =    19.43s         Checking existence of `Alert (First Match)`
+    t =    19.69s Checking existence of `"Consenti" Button`
+    t =    19.75s Checking existence of `"Allow" Button`
+    t =    19.79s Find the Alert (First Match)
+    t =    19.82s Find the "Allow" Button
+    t =    19.87s Find the "Allow" Button
+    t =    21.11s Waiting 0.8s for Alert (First Match) to exist
+    t =    21.91s     Checking existence of `Alert (First Match)`
+    t =    21.98s Collecting debug information to assist test failure triage
+    t =    21.98s     Requesting snapshot of accessibility hierarchy for app with pid 1384
+    t =   153.31s Waiting 1.5s for Alert (First Match) to exist
+    t =   154.37s     Checking `Expect predicate `existsNoRetry == 1` for object Alert (First Match)`
+    t =   154.38s         Checking existence of `Alert (First Match)`
+    t =   154.63s         Capturing element debug description
+    t =   154.84s     Checking existence of `Alert (First Match)`
+    t =   154.94s Collecting debug information to assist test failure triage
+    t =   154.94s     Requesting snapshot of accessibility hierarchy for app with pid 1384
+    t =   161.89s Waiting 1.5s for Alert (First Match) to exist
+    t =   162.95s     Checking `Expect predicate `existsNoRetry == 1` for object Alert (First Match)`
+    t =   162.95s         Checking existence of `Alert (First Match)`
+    t =   163.05s         Capturing element debug description
+    t =   163.40s     Checking existence of `Alert (First Match)`
+    t =   163.49s Collecting debug information to assist test failure triage
+    t =   163.49s     Requesting snapshot of accessibility hierarchy for app with pid 1384
+    t =   170.74s Waiting 1.5s for Alert (First Match) to exist
+    t =   171.82s     Checking `Expect predicate `existsNoRetry == 1` for object Alert (First Match)`
+    t =   171.82s         Checking existence of `Alert (First Match)`
+    t =   171.98s         Capturing element debug description
+    t =   172.25s     Checking existence of `Alert (First Match)`
+    t =   172.34s Collecting debug information to assist test failure triage
+    t =   172.34s     Requesting snapshot of accessibility hierarchy for app with pid 1384
+    t =   179.51s Waiting 1.5s for Alert (First Match) to exist
+    t =   180.58s     Checking `Expect predicate `existsNoRetry == 1` for object Alert (First Match)`
+    t =   180.59s         Checking existence of `Alert (First Match)`
+    t =   180.78s         Capturing element debug description
+    t =   181.02s     Checking existence of `Alert (First Match)`
+    t =   181.15s Collecting debug information to assist test failure triage
+    t =   181.15s     Requesting snapshot of accessibility hierarchy for app with pid 1384
+    t =   188.28s Waiting 1.5s for Alert (First Match) to exist
+    t =   189.30s     Checking `Expect predicate `existsNoRetry == 1` for object Alert (First Match)`
+    t =   189.30s         Checking existence of `Alert (First Match)`
+    t =   189.45s         Capturing element debug description
+    t =   189.79s     Checking existence of `Alert (First Match)`
+    t =   189.89s Collecting debug information to assist test failure triage
+    t =   189.89s     Requesting snapshot of accessibility hierarchy for app with pid 1384
+    t =   196.64s Waiting 1.5s for Alert (First Match) to exist
+    t =   197.69s     Checking `Expect predicate `existsNoRetry == 1` for object Alert (First Match)`
+    t =   197.69s         Checking existence of `Alert (First Match)`
+    t =   197.81s         Capturing element debug description
+    t =   198.14s     Checking existence of `Alert (First Match)`
+    t =   198.28s Collecting debug information to assist test failure triage
+    t =   198.28s     Requesting snapshot of accessibility hierarchy for app with pid 1384
+    t =   204.93s Waiting 1.5s for Alert (First Match) to exist
+    t =   205.98s     Checking `Expect predicate `existsNoRetry == 1` for object Alert (First Match)`
+    t =   205.98s         Checking existence of `Alert (First Match)`
+    t =   206.11s         Capturing element debug description
+    t =   206.44s     Checking existence of `Alert (First Match)`
+    t =   207.36s Collecting debug information to assist test failure triage
+    t =   207.36s     Requesting snapshot of accessibility hierarchy for app with pid 1384
+    t =   214.20s Waiting 1.5s for Alert (First Match) to exist
+    t =   215.25s     Checking `Expect predicate `existsNoRetry == 1` for object Alert (First Match)`
+    t =   215.25s         Checking existence of `Alert (First Match)`
+    t =   215.40s         Capturing element debug description
+    t =   215.70s     Checking existence of `Alert (First Match)`
+    t =   215.79s Collecting debug information to assist test failure triage
+    t =   215.79s     Requesting snapshot of accessibility hierarchy for app with pid 1384
+    t =   243.10s Find the Application 'it.discosizer.jarvis'
+    t =   246.41s Tear Down
+Test Case '-[DitoRobot testRobot]' passed (256.244 seconds).
+Test Suite 'DitoRobot' passed at 2026-12-26 12:14:58.146.
+	 Executed 1 test, with 0 failures (0 unexpected) in 256.244 (256.271) seconds
+Test Suite 'Dito.xctest' passed at 2026-12-26 12:14:58.151.
+	 Executed 1 test, with 0 failures (0 unexpected) in 256.244 (256.277) seconds
+Test Suite 'All tests' passed at 2026-12-26 12:14:58.151.
+	 Executed 1 test, with 0 failures (0 unexpected) in 256.244 (256.283) seconds
+2026-12-26 12:14:59.135 xcodebuild[24918:69032] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+2026-12-26 12:14:59.145 xcodebuild[24918:69032] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+2026-12-26 12:14:59.188 xcodebuild[24918:69032] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+2026-12-26 12:14:59.700 xcodebuild[24918:69032] [MT] IDETestOperationsObserverDebug: 282.626 elapsed -- Testing started completed.
+2026-12-26 12:14:59.700 xcodebuild[24918:69032] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-26 12:14:59.700 xcodebuild[24918:69032] [MT] IDETestOperationsObserverDebug: 282.626 sec, +282.626 sec -- end
+
+Test session results, code coverage, and logs:
+	/Users/runner/work/jarvis/jarvis/ddRobot/Logs/Test/Test-Dito-2026.12.26_12-10-16-+0000.xcresult
+
+** TEST EXECUTE SUCCEEDED **
+
+Testing started
