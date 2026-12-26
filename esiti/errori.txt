@@ -1,0 +1,7 @@
+/Users/runner/work/jarvis/jarvis/Untitled Project/ContentView 2.swift:221:9: error: the compiler is unable to type-check this expression in reasonable time; try breaking up the expression into distinct sub-expressions
+/Users/runner/work/jarvis/jarvis/Untitled Project/ContentView 2.swift:619:9: error: the compiler is unable to type-check this expression in reasonable time; try breaking up the expression into distinct sub-expressions
+/Users/runner/work/jarvis/jarvis/Untitled Project/FotoOcchi.swift:633:16: error: the compiler is unable to type-check this expression in reasonable time; try breaking up the expression into distinct sub-expressions
+/Users/runner/work/jarvis/jarvis/Untitled Project/OlogrammiSezioni.swift:177:13: error: the compiler is unable to type-check this expression in reasonable time; try breaking up the expression into distinct sub-expressions
+/Users/runner/work/jarvis/jarvis/Untitled Project/SchedeSignore.swift:1492:29: error: the compiler is unable to type-check this expression in reasonable time; try breaking up the expression into distinct sub-expressions
+/Users/runner/work/jarvis/jarvis/Untitled Project/TabPagine.swift:1320:25: error: the compiler is unable to type-check this expression in reasonable time; try breaking up the expression into distinct sub-expressions
+/Users/runner/work/jarvis/jarvis/Untitled Project/VideoBreve.swift:59:16: error: the compiler is unable to type-check this expression in reasonable time; try breaking up the expression into distinct sub-expressions
