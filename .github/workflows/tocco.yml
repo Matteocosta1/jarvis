@@ -163,7 +163,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        nome: [a, b, c]
+        nome: [a, b]
     name: alta (${{ matrix.nome }})
     steps:
       - uses: actions/checkout@v4
@@ -200,27 +200,30 @@ jobs:
 
       - name: La tab alta
         run: |
-          BANCO=NO; [ "${{ matrix.nome }}" = c ] && BANCO=YES
-          export SIMCTL_CHILD_OS_ACTIVITY_DT_MODE=YES SIMCTL_CHILD_AG_PRINT_CYCLES=1
-          xcrun simctl launch --terminate-running-process --stdout=/tmp/uscita.log --stderr=/tmp/errori.log "$UDID" "$ID" \
-            -provaAlta YES -bancoTocco $BANCO -richiamo NO -ascoltaApertura NO -interruzioneVocale NO -voceCloud NO
-          for i in $(seq 1 110); do
-            N=$(python3 -c 'import time; print("%.1f" % time.time())')
-            xcrun simctl io "$UDID" screenshot --type=jpeg "esiti/foto-$N.jpg" > /dev/null 2>&1 || true
-            sips -Z 640 "esiti/foto-$N.jpg" > /dev/null 2>&1 || true
-            grep -q "ALTA .* fine" /tmp/uscita.log && break
-            sleep 0.7
+          mkdir -p /tmp/alta; export SIMCTL_CHILD_OS_ACTIVITY_DT_MODE=YES SIMCTL_CHILD_AG_PRINT_CYCLES=1
+          GIRI="9 0 5 1 2 4 3 6 7"; [ "${{ matrix.nome }}" = b ] && GIRI="9"
+          for G in $GIRI; do
+            L=/tmp/alta/uscita-$G.log
+            xcrun simctl launch --terminate-running-process "$UDID" "$ID" -provaAlta YES -altaSenza $G -richiamo NO -ascoltaApertura NO -interruzioneVocale NO -voceCloud NO
+            V=0; T=$(date +%s)
+            while [ $(( $(date +%s) - T )) -lt 150 ]; do
+              N=$(grep -c "STATO" $L 2>/dev/null || true); N=${N:-0}
+              if [ "$N" -gt "$V" ]; then V=$N; if [ $G = 9 ]; then xcrun simctl io "$UDID" screenshot --type=jpeg "/tmp/alta/schermo$G-$((N-1)).jpg" > /dev/null 2>&1 || true; sips -Z 640 "/tmp/alta/schermo$G-$((N-1)).jpg" > /dev/null 2>&1 || true; fi; fi
+              grep -q "ALTA .* fine" $L 2>/dev/null && break
+              sleep 0.4
+            done
+            echo "== variante $G, $(( $(date +%s) - T )) s"; grep "STATO" $L | cut -c1-260 || true
           done
-          grep -E "^ALTA|StratoFilo:|SondaFilo:" /tmp/uscita.log | tee esiti/alta.txt | tail -60
 
       - name: Raccoglie gli esiti
         if: always()
         run: |
-          (wc -l /tmp/uscita.log /tmp/errori.log; echo "--- grafo e avvisi di SwiftUI"
-           cat /tmp/uscita.log /tmp/errori.log | grep -i -E "AttributeGraph|cycle|multiple times per frame|Publishing changes|SwiftUI|undefined behavior|Modifying state" | sort | uniq -c | sort -rn | cut -c1-400 | head -60) > esiti/avvisi.txt 2>&1 || true
-          grep -v -i -E "http|token|key|bearer|authoriz|password|parola|cookie|@" /tmp/errori.log | cut -c1-300 | head -c 60000 > esiti/errori-app.txt || true      # il repository è pubblico: niente indirizzi né chiavi
+          for L in /tmp/alta/uscita-*.log; do n=$(basename $L .log); grep -E "ALTA|Strato|Sonda|Scheda|changed\.|cycle|AttributeGraph" $L | cut -c1-420 | head -400 > esiti/$n.txt || true; done
+          (for L in /tmp/alta/errori-*.log; do echo "--- $L $(wc -l < $L)"
+            grep -i -E "AttributeGraph|cycle|multiple times per frame|Publishing changes|SwiftUI|undefined behavior|Modifying state|onGeometryChange|onChange" $L | sed -E 's/^[0-9: .+-]+//' | sort | uniq -c | sort -rn | cut -c1-400 | head -25; done) > esiti/avvisi.txt 2>&1 || true
+          cp /tmp/alta/app*.jpg /tmp/alta/schermo*.jpg esiti/ 2>/dev/null || true
           for f in ~/Library/Logs/DiagnosticReports/*Untitled* ~/Library/Logs/DiagnosticReports/*JARVIS* ~/Library/Logs/DiagnosticReports/*arvis*; do [ -f "$f" ] && head -c 60000 "$f" > "esiti/crash-$(basename "$f").txt"; done || true
-          ls esiti | head -20
+          ls esiti | head -40
 
       - name: Scrive gli esiti
         if: always()
