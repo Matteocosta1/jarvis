@@ -692,9 +692,6 @@ private struct ArgomentoVista: View {
                     let dx = v.translation.width, dy = abs(v.translation.height)
                     let svelto = -v.predictedEndTranslation.width > 170                 // circa 0,35 punti al millisecondo
                     guard dx < -40, -dx > dy * 2, -dx > 70 || svelto else { return }
-                    // 26 dic: con un movimento calmo la tab esce a destra mentre il dito è ancora giù: visto da qui dentro il dito va a sinistra e
-                    // la notifica si cancellava invece di nascondersi (richiamata: «NESSUNA NOTIFICA»). La tab già via: niente
-                    guard Filo.condiviso.visti.contains(where: { $0.nome == a.nome }) else { return }
                     guard !ZoomTab.tocchiFermi else { return }                  // 5 dic: un dito del pizzico che va a sinistra non chiude
                     guard !Trascina.condiviso.attiva else { return }            // 14.0 (31): la scheda in mano va verso la tab bassa
                     guard !GiraModello.attivo else { return }                  // 14.0 (36): il dito girava la stanza di LiDAR
