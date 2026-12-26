@@ -1,0 +1,43 @@
+name: Tocco
+
+# 26 dic (il signore: «usa un iPhone virtuale e testalo a fondo»): le dita sul simulatore di Apple. Vive solo sul ramo claude/tocco.
+# Parte SOLO quando il messaggio del commit contiene [tocco]. Repository pubblico: gratis.
+
+on:
+  push:
+    branches: [claude/tocco]
+
+concurrency:
+  group: tocco
+  cancel-in-progress: false
+
+jobs:
+  ricognizione:
+    if: contains(github.event.head_commit.message, '[tocco-ricognizione]')
+    runs-on: xcode-27
+    timeout-minutes: 45
+    steps:
+      - name: Cosa c'è su questo Mac
+        run: |
+          sw_vers; sysctl -n machdep.cpu.brand_string hw.ncpu hw.memsize; df -h / | tail -1
+          xcodebuild -version; xcodebuild -showsdks | grep -i ios
+          echo "--- runtime"; xcrun simctl list runtimes
+          echo "--- tipi di iPhone"; xcrun simctl list devicetypes | grep -i iphone
+          echo "--- iPhone pronti"; xcrun simctl list devices available | grep -i iphone | head -30
+          echo "--- strumenti"; which xcodegen xcodeproj pod ffmpeg python3 ruby || true; gem list 2>/dev/null | grep -i xcodeproj || true
+          XC=$(xcode-select -p); ls "$XC/Platforms/iPhoneSimulator.platform/Developer/Library/PrivateFrameworks" | head -60
+          ls "$XC/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks" | head -40
+      - name: I nomi di XCTest per le dita finte
+        if: always()
+        run: |
+          XC=$(xcode-select -p)
+          for f in $(find "$XC/Platforms/iPhoneSimulator.platform/Developer/Library" -type f \( -name "XCUIAutomation" -o -name "XCTest" -o -name "XCTAutomationSupport" -o -name "XCTestCore" \) | head -8); do
+            echo "=== $f"; file "$f" | head -2
+            (nm -arch arm64 "$f" 2>/dev/null || true) | grep -E "XCPointerEventPath|XCSynthesizedEventRecord|waitForQuiescence|synthesizeEvent|eventSynthesizer" | sed 's/^[0-9a-f ]*//' | sort -u | head -80
+          done
+      - name: iOS 18 si può avere
+        if: always()
+        run: |
+          date; (time xcodebuild -downloadPlatform iOS -buildVersion 18.6 2>&1 | tail -5) 2>&1 || true; date
+          xcrun simctl list runtimes
+          df -h / | tail -1
