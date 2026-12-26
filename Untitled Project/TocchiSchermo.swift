@@ -71,8 +71,7 @@ private final class TiraTendina: UIPanGestureRecognizer, UIGestureRecognizerDele
         // debug 13.8 (8), punto 2: con una schermata di iOS sopra (il browser di JARVIS, le foto, un foglio, la condivisione) il dito
         // è suo: prima la tendina scendeva di nascosto dietro (come il gesto dal basso, GestoBassoSezioni)
         if let w = v as? UIWindow, w.rootViewController?.presentedViewController != nil { return false }
-        let t = translation(in: v), alto = v.safeAreaInsets.top
-        partenza = partito(in: v)
+        let t = direzione(da: partenza, in: v), alto = v.safeAreaInsets.top
         let fondo = min(alto + TendinaOvunque.fascia, TendinaOvunque.fondoTestata.map { max(alto + 24, $0) } ?? .infinity)
         guard partenza.y >= alto - 4, partenza.y <= fondo else { return false }
         // revisione 13.8 (6): sulla tab FILO (in alto a destra, sopra la testata) il dito scorre le sue notifiche: lì non è la tendina
@@ -82,6 +81,10 @@ private final class TiraTendina: UIPanGestureRecognizer, UIGestureRecognizerDele
     }
 
     func gestureRecognizer(_ g: UIGestureRecognizer, shouldRecognizeSimultaneouslyWith altro: UIGestureRecognizer) -> Bool { true }
+    func gestureRecognizer(_ g: UIGestureRecognizer, shouldReceive tocco: UITouch) -> Bool {
+        if g.numberOfTouches == 0 { partenza = tocco.location(in: view) }
+        return true
+    }
 
     @objc private func muove(_ g: UIPanGestureRecognizer) {
         guard let v = view else { return }
