@@ -1,0 +1,30 @@
+1229.9472 I regista partito
+1236.7917 E {"angoli":[2.3561944901923448,2.5446900494077322,2.7331856086231197,2.9216811678385071,3.1101767270538945,3.2986722862692819,3.7384952577718527,3.9269908169872401,4.1154863762026279,4.3039819354180153,4.4924774946334027,4.9323004661359739,5.1207960253513614,5.3092915845667488,5.4977871437821362,5.6862827029975236,6.1261056745000948,6.3146012337154822,6.5030967929308696,6.691592352146257,6.8800879113616444,7.0685834705770318,7.476990515543708,7.6654860747590954,7.8539816339744828,8.0424771931898711,8.2309727524052576],"bassa":[10,425,117,150],"chat":[611.5,754],"corona":[-4.8500000000000227,143.16666666666666,402.70000000000016,372],"dock":[209.66666666666666,83,172.33333333333329,34.333333333333329],"fasciaAlta":[359.85000000000008,119.16666666666666,38,105.18465914023201],"fasciaPagine":[0,385,64,230],"fila":[220.66666666666666,242.66666666666666,264.5,286.33333333333331,308.66666666666663,330.33333333333337,350.16666666666663,370.83333333333326],"lato":372,"nomi":["Diario","Confidente","Vitals","Sonno","Cuore","Trainer","Briefing","Meteo","Email","Messaggi","Spesa","Occhi","Cucina","Scanner","Shazam","Foto","Ricordi","Interprete","Browser","Serata","Telefono","LiDAR","Sentinella","Profiler","Wiretap","Satellite","Bea"],"prova":"geometria","schermo":[393,852],"sicura":[59,34],"sottoIcone":117.16666666666666}
+1237.6293 I prova lenta
+1241.2977 E {"davanti":"Meteo","durata":0.12,"fine":90,"presi":"tick","prova":"lenta-swipe","via":true}
+1244.8196 E {"davanti":"-","durata":0.20000000000000001,"fine":90,"presi":"","prova":"lenta-swipe","via":true}
+1247.4172 E {"davanti":"-","durata":0.34999999999999998,"fine":90,"presi":"","prova":"lenta-swipe","via":true}
+1250.0030 E {"davanti":"-","durata":0.59999999999999998,"fine":90,"presi":"","prova":"lenta-swipe","via":true}
+1252.5323 E {"davanti":"-","durata":0.90000000000000002,"fine":90,"presi":"","prova":"lenta-swipe","via":true}
+1255.1237 E {"davanti":"-","durata":0.34999999999999998,"fine":109,"presi":"","prova":"lenta-swipe","via":true}
+1257.6261 E {"davanti":"-","durata":0.5,"fine":50,"presi":"","prova":"lenta-swipe","via":true}
+1261.9677 E {"aperta":true,"bassa":[0,0,0,0],"caso":"casa","davanti":"-","grande":1.3969240363098798,"piccola":1.3969240363098798,"presi":"","prova":"lenta-zoom","tab":[91.852104302305463,123.33333333333333,296.14789569769454,203.95090930124246]}
+1265.6764 E {"aperta":true,"bassa":[0,0,0,0],"caso":"fuori","davanti":"-","grande":1,"piccola":1,"presi":"","prova":"lenta-zoom","tab":[176,123.33333333333333,212,146]}
+1269.9827 E {"aperta":true,"bassa":[10,425,125,150],"caso":"bassa","davanti":"-","grande":1,"piccola":1,"presi":"","prova":"lenta-zoom","tab":[176,123.33333333333333,212,146]}
+1276.2036 E {"aperta":true,"bassa":[0,0,0,0],"caso":"sezione","davanti":"Meteo","grande":1.1687470613482109,"piccola":1,"presi":"","prova":"lenta-zoom","tab":[140.22562299417928,123.33333333333333,247.77437700582072,170.63707095683878]}
+1279.7371 E {"alta":0,"aperta":true,"bassa":0,"pagine":true,"passo":"cerchi","prova":"lenta-cerchi"}
+1282.4147 E {"alta":1,"aperta":true,"bassa":0,"pagine":true,"passo":"PERCEPTION","prova":"lenta-cerchi"}
+1284.7363 E {"alta":0,"aperta":true,"bassa":0,"pagine":true,"passo":"chiuso","prova":"lenta-cerchi"}
+1286.2073 E {"alta":0,"aperta":true,"bassa":1,"pagine":true,"passo":"BIOMETRICS","prova":"lenta-cerchi"}
+1288.9406 E {"alta":0,"aperta":true,"bassa":0,"pagine":true,"passo":"chiuso","prova":"lenta-cerchi"}
+1292.9590 E {"dopo":123.33333333333333,"durante":158,"prima":123.33333333333333,"prova":"lenta-rullo"}
+1294.9917 E {"aperta":true,"davanti":"-","prova":"lenta-scorre","punti":0,"x":16}
+1295.9792 E {"aperta":true,"davanti":"-","prova":"lenta-scorre","punti":0,"x":60}
+1296.9841 E {"aperta":true,"davanti":"-","prova":"lenta-scorre","punti":0,"x":106}
+1297.9628 E {"aperta":true,"davanti":"-","prova":"lenta-scorre","punti":0,"x":160}
+1298.9434 E {"aperta":true,"davanti":"-","prova":"lenta-scorre","punti":0,"x":200}
+1300.9216 E {"davanti":"-","fisso":true,"prova":"lenta-fissa"}
+1302.1785 E {"aperta":true,"davanti":"-","presi":"","prova":"lenta-testata"}
+1303.5213 E {"argomenti":0,"davanti":"-","presi":"","prova":"lenta-sinistra"}
+1304.1354 I finita lenta in 66.5 s, fotogrammi 2484
+1304.1366 I fine
