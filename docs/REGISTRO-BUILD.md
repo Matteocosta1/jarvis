@@ -5449,3 +5449,26 @@ cambiati. Solo l'app dell'iPhone (la stessa del Mac): l'orologio e i mockup rest
 - **Controllo aggiunto a `tutto.sh`:** nei tre file fuori dalle cartelle, che compila anche l'orologio, niente codice dopo la fine di `#if os(iOS)` (era successo oggi in `BrowserPrivato.swift`; l'ha visto il Mac di GitHub).
 - **Controllo di GitHub:** `cc97633`, giro 51950264297, verde alle 14:01: 0 errori, 0 warning, 10 minuti. Il robot ha usato circa 430 minuti di Mac in sette giri. Tutto gratis, il repository è pubblico. Prima del controllo, `tutto.sh` tutto verde.
   **Questa è la 16.0 (1) da caricare**, al posto di quella delle 11:30. Portata su `claude/build-23` in avanti veloce: basta Pull, poi Archive.
+
+## 26 dic 2026, 21:19 · 16.0 (1) · LA TAB ALTA TORNA ANCHE SU iOS 27, I TRE TASTI UGUALI NELLE DUE TAB, IL TOCCO LEGGERO DOVE LO VUOLE LUI (il signore, 18:06: «102 click impazzisco… va bene così come ora»; «la tab bassa ha i 3 tasti non distanziati come quella alta… che sembrino proprio uguali nelle proporzioni»; «verifica… e crea la build»; 18:17: «ma sì, mettilo dai, il tocco leggero mettilo»; 20:26, alla correzione della tab alta: «ok»)
+Fatta nella chat «JARVIS Mark XIV». Il numero resta 16.0 (1): sul telefono non risulta ancora arrivata (ultime misure della 15.0 (34), 22 dic). Solo l'app dell'iPhone (la stessa del Mac). 0 $.
+- **La tab alta su iOS 27 non compariva mai** (notifiche, foto, mini sezioni, «fissala», lo swipe dal bordo destro). C'era già nella 15.0 (34); su iOS 18, il suo, non succede: lì funziona, lo dicono le misure dei fotogrammi fino al 22 dic.
+  **Causa:** `StratoFilo` nel primo istante leggeva il margine della finestra (`FasciaAlta.finestra?.safeAreaInsets.top`) mentre si disegnava. iOS 27 lo vede come un giro su sé stesso (nel registro del sistema: «Cycle detected through attribute»)
+  e non ridisegna mai più quella vista: lo stato diceva «aperta», lo schermo no. **Correzione, una riga:** in quel primo istante un valore fisso (117 punti), poi la misura vera della testata, come prima.
+  **Come si è trovata:** la tab segnava zero in tutte le prove col dito di oggi, che leggevano solo lo stato e per questo erano verdi. Provata tolta un pezzo alla volta (nove varianti nella stessa build): torna solo senza quella lettura.
+  **Provato** su iPhone 15 Pro simulato, iOS 27.2: quattro avvii su quattro, tre da installazione nuova; la tab esce, resta sopra una sezione, va via, torna dal bordo, e c'è ancora dopo aver aperto e chiuso 34 sezioni.
+  Gli altri punti che leggono la finestra mentre disegnano (`PaginaPiena`, `SfondoAncorato`, la grandezza delle pagine, lo zoom della tab) lo fanno a finestra già pronta e nel giro delle sezioni non hanno dato problemi.
+- **I tre tasti della tab bassa:** la distanza era 4 punti su un tasto da 11 (0,36), nella alta è 8 su 16 (0,5). Ora è 5,5: la stessa proporzione. I tasti sono grandi come prima; l'area del dito si divide a metà fra uno e l'altro (`fra` 2 → 2,75).
+  La tab bassa non può essere più stretta della sua riga di stato: sull'iPhone 15 Pro simulato passa da 122 a 125 punti. L'altezza non cambia.
+- **Il tocco leggero** (`Aptica.click()`, solo vibrazione, senza il click) su: riduci e apri delle due tab; «CHIAMA BEA», «PORTAMI DA LEI» e «Non risponde? Chiama il 112» nell'allarme di Bea; «SOS · CHIEDI AIUTO» in Cuore; «Apri Mail» in Email
+  (da Link a Button: apre la stessa cosa); «Apri la pagina» nel visore delle foto; il reattore piccolo con la tastiera su.
+- **Il conto giusto:** i tasti senza risposta non erano «circa 25», come scritto alle 14:02: ricontati uno per uno sul codice erano 96 sull'iPhone, più 6 che rispondono solo a cose fatte, e 29 sull'orologio.
+  **La sua decisione: tutti gli altri restano com'erano, orologio compreso.** Non si ripropone.
+- **Provato col robot** (giri 51980786252 e 51985658055, tasti veri dell'app): i tre tasti della tab bassa, al centro e fino a mezzo punto dal confine col vicino, 9 su 9 giusti; un tocco leggero per ogni riduci e apri e nessun click; lo stesso per SOS,
+  i tre tasti dell'allarme, «Apri la pagina», il reattore piccolo e «Apri Mail».
+- **I tre tasti della tab alta col dito del robot:** in prova mentre si scrive (giro 52001098499), l'esito va qui sotto.
+- **Non provato, e da qui non si può:** la vibrazione vera, iOS 18 e i 120 Hz.
+- **Visto e lasciato com'è:** un secondo «Cycle detected» in un avvio su dieci su iOS 27 (vista non individuata, nessun effetto a schermo); una volta, sul Mac di GitHub, Impostazioni ferma due minuti mentre iOS dava l'elenco delle voci (`speechVoices()`; negli altri giri 3 secondi).
+- **Controllo aggiunto a `tutto.sh`:** la ricerca `finestra` del giro segnala ogni punto nuovo che legge i margini della finestra.
+- **Controlli:** `tutto.sh` tutto verde. GitHub: `590b40c`, giro 52001035008, verde alle 21:19: 0 errori, 0 warning, 18 minuti. Era il secondo della serata: il primo (`4e99464`, 18 minuti, verde) era senza la correzione della tab alta. Il robot e i confronti della sera: sei giri, circa 210 minuti di Mac. Tutto gratis, il repository è pubblico.
+  **Questa è la 16.0 (1) da caricare**, al posto di quella delle 14:02. Basta Pull, poi Archive.
