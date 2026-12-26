@@ -54,7 +54,7 @@ sul telefono; lui: «la chat nuova mi ha creato solo problemi», e si è tornati
 | `jarvis-bea-sos` | 34 | source `238e1526` | il «Tocco d'aiuto» |
 | `jarvis-deploy` | 40 | source `bd74ac17` | pubblica le altre funzioni da GitHub |
 | `jarvis-systems` | 21 | ezbr `2a067cdd` | controllo dei sistemi ogni ora, riepilogo alle 21 (nessun modello) |
-| `jarvis-ascolto` | 49 | ezbr `70fc86ef` | trascrive l'audio dell'orologio e del Mac |
+| `jarvis-ascolto` | 49 | ezbr `70fc86ef` | trascrive l'audio dell'orologio (il Mac passa dal cervello, azione `trascrivi`) |
 | `jarvis-allarme` | 47 | ezbr `df4f5ad7` | battito alto dal polso: messaggio e telefonata al contatto d'emergenza |
 | `jarvis-file` | 8 | ezbr `ed1d077f` | legge PDF, Word, Excel, ZIP e crea PDF e ZIP nell'Archivio |
 | `jarvis-filo` | 11 | ezbr `ace15a77` | passa la conversazione fra iPhone e Mac |
@@ -84,6 +84,10 @@ Workshop (CREA, MODIFICA, IDEE), CREA dello Studio, «Ti penso», Priorità dell
 - Il repository è **pubblico**: mai scriverci segreti, dialoghi, ricordi o cose personali sue o di altri. In chat le chiavi non si mostrano mai.
 - Gli argomenti di sicurezza informatica stanno in un'altra chat (regola sua): qui no.
 - Niente agenti e sottoagenti: i controlli li fa Claude da sé.
+
+**Come suona una buona risposta** (numeri inventati). Lui: «è sul telefono, analizza i fotogrammi».
+Sì: «Ho letto 214 movimenti, Sir. Icone e cerchi vanno a 120 Hz, con lo 0,4 % di fotogrammi persi. L'unico punto debole è la ruota: 6 %, sempre nel primo secondo dopo l'apertura. Il Mac non è ancora arrivato. Se vuole guardo la ruota.»
+No: «Ho eseguito una query sulla tabella raggruppando per movimento…» (il racconto dei passi), «Tutto perfetto!» (senza numeri), oppure cinque proposte di ottimizzazione che non ha chiesto.
 
 ## 4. Cos'è JARVIS e com'è fatto
 
@@ -223,7 +227,11 @@ Solo col suo via, un pezzo alla volta, con le regole «COME SI MODIFICA IL CERVE
 
 ### 7.5 Il mockup
 La sorgente è l'artifact stesso: `index.html` è un file solo, leggibile, circa 7 MB. `list_files`, poi `read_file` con `paths: ["index.html"]` (da solo) lo scarica; servono anche `xray/*.txt` e `v1216/*` per provarlo.
-Si prova con `python3 tools/prova_mockup.py <index.html>` e si aggiorna con `publish_files`, `slug` e `base_version` dell'ultima versione letta. A lui si dice «aggiornato», mai «pubblicato».
+Si aggiorna con `publish_files`, `slug` e `base_version` dell'ultima versione letta. A lui si dice «aggiornato», mai «pubblicato».
+Il registro cita cartelle come `prove-sorgenti/` e `/home/claude/mk16f`: stavano nel disco della chat di prima. I pezzi dei cerchi e delle icone sono dentro `index.html` di «JARVIS Prove»; i suoni originali li ha lui.
+La prova automatica è `python3 tools/prova_mockup.py <index.html>` (qui dura 8–9 minuti). Su «JARVIS Mark XVI» oggi ne passano **170 su 184**: è il punto di partenza. 12 delle 14 rosse sono lo stesso difetto del
+mockup (un cerchio disegnato col raggio negativo mentre le icone nascono con le scie, che nell'app non ci sono); le altre due sono «RADAR · ERRORE» e «tolti tutti i progetti».
+Su «JARVIS Prove» non arriva in fondo, la pagina è troppo pesante per sei browser insieme: lì si provano le cose toccate una per una.
 La pagina di Studio e Social dell'app si rigenera dal mockup con `tools/studio_app.py`: le toppe che non si trovano fermano lo script, apposta.
 
 ### 7.6 Leggere i dati veri
@@ -265,7 +273,7 @@ Xcode qui non c'è. `tools/controlli/` fa girare il **codice vero** su Linux, gr
 | `giro.py` | dodici ricerche dei difetti già capitati (attese, impostazioni, cicli, risorse, forzature, tasti «occupato», ponte col polso, frasi col tu, simboli…). Mostra solo i punti nuovi rispetto alla 16.0 (1): sospetti da leggere, non errori |
 | `disegno/foto.sh` | un'immagine del palco disegnata dal codice vero: da guardare prima di una build con la grafica cambiata |
 | `segui.py` | segue il controllo di GitHub |
-| `tools/prova_mockup.py` | clicca tutto il mockup |
+| `tools/prova_mockup.py` | clicca tutto il mockup intero (7.5) |
 
 **Non vedono:** la compilazione vera di SwiftUI, gli avvisi di Xcode, i 120 Hz, i suoni, il microfono, le dita vere. Una prova verde qui non è «funziona».
 Una prova che si ferma perché un pezzo dell'app ha cambiato forma si aggiorna insieme al codice; non si toglie.
@@ -274,7 +282,7 @@ Una prova che si ferma perché un pezzo dell'app ha cambiato forma si aggiorna i
 
 1. **Troppe cose insieme** (25 nov: spesa moltiplicata, 4 build e 12 cervelli buttati; 30 nov: tre cervelli in una notte). Un cambio, una prova vera, poi il prossimo.
 2. **Consegnare e poi trovare altri errori.** Ogni controllo guardava da un lato diverso. Da lì la LISTA FISSA: sempre tutta, a ogni consegna.
-3. **Una correzione che ne rompe un'altra** (23 dic: la sezione messa da parte non si aggiornava più, per una correzione di un'ora prima). Dopo ogni correzione si cercano le conseguenze ovunque, prima di consegnare.
+3. **Una correzione che ne rompe un'altra** (23 dic: una sezione messa da parte non si aggiornava più, per una correzione dello stesso giorno). Dopo ogni correzione si cercano le conseguenze ovunque, prima di consegnare.
 4. **Dire una cosa che non si sa.** L'app diceva «Nessun obiettivo acceso» senza rete; Claude ha detto «funziona di sicuro» di un link che sul telefono non si apriva. Se non è verificato, si dice che non lo è.
 5. **Fermarsi al primo errore.** Un errore di Xcode ha sempre dei fratelli: si cerca tutta la famiglia prima di ricompilare.
 6. **Un nome solo.** Il Workshop si chiamava «App» in un punto: per undici giorni a voce non si trovava. Un nome cambiato si cerca in app, orologio, mockup, server, ologrammi, frasi del cervello.
@@ -294,7 +302,8 @@ Una prova che si ferma perché un pezzo dell'app ha cambiato forma si aggiorna i
 - Il **carattere** di JARVIS non si rifà: si corregge solo un errore vero che si ripete nei dialoghi.
 - La issue 46 (ascolto col telefono in tasca): niente codice, per sua scelta.
 - Lasciati perdere: rivelatore di bugie (18 dic), domotica (21 dic), dialogo «alla Muse» di Meta (9 dic), JARVIS che si installa da solo sui dispositivi altrui (mai).
-- Bocciati nella grafica MARK XVI: le icone COMETE, VORTICE, SCHEGGE, GALASSIA; i cerchi OLOGRAMMI; i centri ACCESA e BIANCA; le ruote Nano, Alveare, Raggio, Incastro, Fasce; l'avvio con le scie; il filo delle tab; i timer che fanno rientrare le icone.
+- Bocciati nella grafica MARK XVI: le interfacce Incastro, Nano, Alveare, Raggio, Fasce, Nido, Visore; le icone COMETE, VORTICE e SCHEGGE; i cerchi OLOGRAMMI; i centri ACCESA e BIANCA; l'avvio con le scie; i fili delle tab;
+  i timer che fanno rientrare le icone.
 - Modelli 5.6 (deciso il 22 dic): si provano sul campo quando torna il credito, prima Sonnet e il giorno dopo Opus, senza una prova a parte a pagamento.
 - Il tetto del nucleo della memoria passa da 400 a 1.000 fatti, ma **insieme al prossimo cervello**, mai da solo (25 dic).
 - L'indice doppio di `jarvis_consumi` si toglie solo se scrive «togli il doppione».
