@@ -328,6 +328,8 @@ Poi si leggono i fotogrammi (7.6): è la prima volta che la MARK XVI si misura a
 **C. Piccole, solo se le chiede:** il tasto IDEE del Workshop dice «Oggi non mi viene niente di buono, Sir» anche quando manca il credito (la frase sta nell'app); oltre 300 fatti nel nucleo va portato a lui l'elenco dei doppioni.
 
 **D. Idee approvate o raccontate, senza data:** i potenziamenti del Workshop (più orari, app condivise, intelligenza nelle app, contatti dei siti…: elenco nel registro, 13 dic); JARVIS multipiattaforma (issue 25); iniziativa del maggiordomo (issue 44).
+Del 30 novembre, senza traccia nel registro: JARVIS da un QR su uno schermo qualsiasi (in vetrina), voce e schermo su TV e casse con AirPlay, agenti interni (uno per scadenze e posta, uno per memoria e archivio, uno per i briefing),
+archivio dei lavori con le checklist, lo swipe che cancella davvero un messaggio della chat (rimandato a quando JARVIS lavorerà per Messina).
 
 **Le issue di GitHub** (47 aperte) non sono un elenco di lavori: molte sono già fatte e mai chiuse (per esempio 42, 45, 47). Si lavora su una issue solo quando la nomina lui.
 
@@ -357,4 +359,4 @@ Poi si leggono i fotogrammi (7.6): è la prima volta che la MARK XVI si misura a
 - `supabase/riferimento/`: i cervelli migliori, da cui tornare. `supabase/sql/`: le migrazioni.
 - La chat di prima, «JARVIS Mark XIV»: se serve una sua frase precisa che il registro non ha, si cerca con la ricerca delle chat passate (vale solo fuori dai progetti; da provare di là, da qui non si può).
 - La memoria dell'account (Claude la vede da sé): gusti, persone, decisioni. Le regole per le app sono in «regole-app».
-- I documenti «MARK-14» e «METODO-E-LEZIONI» sono confluiti qui; restano nella storia di GitHub.
+- I documenti «MARK-14» e «METODO-E-LEZIONI» sono confluiti qui; restano nella storia di GitHub (`git show 03d5821:docs/MARK-14.md`). Le pagine di MARK-14 su FRIDAY non sono state riportate: il repository è pubblico e FRIDAY ha la sua chat.
