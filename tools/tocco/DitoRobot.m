@@ -1,0 +1,188 @@
+// IL ROBOT DEL TOCCO (26 dic): appoggia dita vere sul simulatore di Apple. Solo ramo claude/tocco, non entra mai nell'app.
+// L'app (RegistaTocco.swift) scrive i comandi in /tmp/tocco: cmd-N.json; qui si eseguono e si risponde ok-N.txt.
+#import <XCTest/XCTest.h>
+#import <QuartzCore/QuartzCore.h>
+#import <UIKit/UIKit.h>
+#import <objc/runtime.h>
+#import <objc/message.h>
+
+@interface NSObject (DitaFinte)
+- (instancetype)initForTouchAtPoint:(CGPoint)p offset:(NSTimeInterval)o;
+- (void)moveToPoint:(CGPoint)p atOffset:(NSTimeInterval)o;
+- (void)liftUpAtOffset:(NSTimeInterval)o;
+- (instancetype)initWithName:(NSString *)n interfaceOrientation:(long long)o;
+- (void)addPointerEventPath:(id)p;
+- (BOOL)synthesizeWithError:(NSError **)e;
+- (id)eventSynthesizer;
+- (id)synthesizeEvent:(id)e completion:(void (^)(BOOL, NSError *))c;
+@end
+
+@interface DitoRobot : XCTestCase
+@end
+
+static NSString *const kCartella = @"/tmp/tocco";
+static FILE *gRegistro = NULL;
+
+static void segna(NSString *s) {
+    if (gRegistro) { fprintf(gRegistro, "%.3f %s\n", CACurrentMediaTime(), s.UTF8String); fflush(gRegistro); }
+}
+
+@implementation DitoRobot {
+    XCUIApplication *_app;
+    XCUIApplication *_molla;                 // SpringBoard: gli avvisi di iOS
+    int _strada;                             // 0: synthesizeWithError, 1: eventSynthesizer
+}
+
+/// XCTest aspetta che l'app stia ferma prima e dopo ogni gesto: qui l'app si muove sempre, e non si aspetta mai.
+static int neutralizza(void) {
+    int fatti = 0;
+    unsigned n = 0;
+    Class *tutte = objc_copyClassList(&n);
+    for (unsigned i = 0; i < n; i++) {
+        const char *nome = class_getName(tutte[i]);
+        if (strncmp(nome, "XC", 2) != 0) continue;
+        unsigned m = 0;
+        Method *metodi = class_copyMethodList(tutte[i], &m);
+        for (unsigned j = 0; j < m; j++) {
+            NSString *s = NSStringFromSelector(method_getName(metodi[j]));
+            if ([s rangeOfString:@"waitForQuiescence" options:NSCaseInsensitiveSearch].location == NSNotFound) continue;
+            const char *tipo = method_getTypeEncoding(metodi[j]);
+            char r = tipo ? tipo[0] : '?';
+            IMP nuova = NULL;
+            if (r == 'v') nuova = imp_implementationWithBlock(^(id io) { });
+            else if (r == 'B' || r == 'c') nuova = imp_implementationWithBlock(^BOOL(id io) { return YES; });
+            if (nuova) { method_setImplementation(metodi[j], nuova); fatti++; }
+            segna([NSString stringWithFormat:@"%s %s %@ %s", nuova ? "neutro" : "lasciato", nome, s, tipo ?: ""]);
+        }
+        free(metodi);
+    }
+    free(tutte);
+    return fatti;
+}
+
+- (void)setUp {
+    self.continueAfterFailure = YES;
+    [NSFileManager.defaultManager createDirectoryAtPath:kCartella withIntermediateDirectories:YES attributes:nil error:nil];
+    gRegistro = fopen([kCartella stringByAppendingPathComponent:@"robot.log"].fileSystemRepresentation, "a");
+}
+
+- (NSString *)gesto:(NSArray *)dita {
+    Class strada = NSClassFromString(@"XCPointerEventPath"), registro = NSClassFromString(@"XCSynthesizedEventRecord");
+    if (!strada || !registro) return @"errore: XCTest senza dita finte";
+    id r = [[registro alloc] initWithName:@"dito" interfaceOrientation:1];
+    for (NSArray *punti in dita) {
+        NSArray *a = punti.firstObject;
+        id s = [[strada alloc] initForTouchAtPoint:CGPointMake([a[1] doubleValue], [a[2] doubleValue]) offset:[a[0] doubleValue]];
+        double x = [a[1] doubleValue], y = [a[2] doubleValue], t = [a[0] doubleValue];
+        for (NSUInteger i = 1; i < punti.count; i++) {
+            NSArray *q = punti[i];
+            double t1 = [q[0] doubleValue], x1 = [q[1] doubleValue], y1 = [q[2] doubleValue];
+            if (x1 != x || y1 != y) [s moveToPoint:CGPointMake(x1, y1) atOffset:t1];
+            t = t1; x = x1; y = y1;
+        }
+        [s liftUpAtOffset:t];
+        [r addPointerEventPath:s];
+    }
+    __block NSError *errore = nil;
+    __block BOOL ok = NO;
+    if (_strada == 0) {
+        @try { ok = [r synthesizeWithError:&errore]; }
+        @catch (NSException *e) { errore = [NSError errorWithDomain:@"dito" code:1 userInfo:@{NSLocalizedDescriptionKey: e.reason ?: @"eccezione"}]; }
+        if (ok) return @"fatto";
+        segna([NSString stringWithFormat:@"synthesizeWithError non va: %@", errore]);
+        _strada = 1;
+    }
+    id sint = [XCUIDevice.sharedDevice eventSynthesizer];
+    dispatch_semaphore_t s = dispatch_semaphore_create(0);
+    [sint synthesizeEvent:r completion:^(BOOL si, NSError *e) { ok = si; errore = e; dispatch_semaphore_signal(s); }];
+    NSDate *fine = [NSDate dateWithTimeIntervalSinceNow:12];
+    while (dispatch_semaphore_wait(s, DISPATCH_TIME_NOW) != 0 && fine.timeIntervalSinceNow > 0) [NSRunLoop.currentRunLoop runUntilDate:[NSDate dateWithTimeIntervalSinceNow:0.002]];
+    return ok ? @"fatto" : [NSString stringWithFormat:@"errore: %@", errore];
+}
+
+/// Gli avvisi di iOS (notifiche, posizione, fotocamera…): si accettano, uno dopo l'altro.
+- (NSString *)avvisi {
+    NSArray *si = @[@"Consenti", @"Allow", @"Consenti durante l’uso dell’app", @"Allow While Using App", @"Consenti accesso completo", @"Allow Full Access",
+                    @"OK", @"Ok", @"Consenti a tutte", @"Continua", @"Continue", @"Non ora", @"Not Now"];
+    int fatti = 0;
+    for (int giro = 0; giro < 8; giro++) {
+        XCUIElement *avviso = _molla.alerts.firstMatch;
+        if (![avviso waitForExistenceWithTimeout:giro == 0 ? 1.5 : 0.8]) break;
+        XCUIElement *tasto = nil;
+        for (NSString *n in si) { XCUIElement *b = avviso.buttons[n]; if (b.exists) { tasto = b; break; } }
+        if (!tasto) tasto = [avviso.buttons elementBoundByIndex:avviso.buttons.count > 1 ? 1 : 0];
+        segna([NSString stringWithFormat:@"avviso «%@» → %@", avviso.label, tasto.label]);
+        CGRect f = tasto.frame;
+        [self gesto:@[@[@[@0, @(CGRectGetMidX(f)), @(CGRectGetMidY(f))], @[@0.06, @(CGRectGetMidX(f)), @(CGRectGetMidY(f))]]]];
+        fatti++;
+        [NSThread sleepForTimeInterval:0.6];
+    }
+    return [NSString stringWithFormat:@"fatto %d", fatti];
+}
+
+static void scorri(id<XCUIElementSnapshot> n, int livello, NSMutableArray *righe) {
+    CGRect f = n.frame;
+    if (f.size.width > 0 && f.size.height > 0) {
+        [righe addObject:@{@"l": @(livello), @"t": @(n.elementType), @"n": n.label ?: @"", @"i": n.identifier ?: @"", @"s": @(n.enabled),
+                           @"f": @[@(round(f.origin.x * 10) / 10), @(round(f.origin.y * 10) / 10), @(round(f.size.width * 10) / 10), @(round(f.size.height * 10) / 10)]}];
+    }
+    for (id<XCUIElementSnapshot> c in n.children) scorri(c, livello + 1, righe);
+}
+
+- (NSString *)censimento:(NSString *)nome {
+    NSError *e = nil;
+    id<XCUIElementSnapshot> s = [_app snapshotWithError:&e];
+    if (!s) return [NSString stringWithFormat:@"errore: %@", e];
+    NSMutableArray *righe = NSMutableArray.array;
+    scorri(s, 0, righe);
+    NSData *d = [NSJSONSerialization dataWithJSONObject:righe options:0 error:nil];
+    [d writeToFile:[kCartella stringByAppendingPathComponent:[NSString stringWithFormat:@"censimento-%@.json", nome]] atomically:YES];
+    return [NSString stringWithFormat:@"fatto %lu", (unsigned long)righe.count];
+}
+
+- (void)testRobot {
+    segna([NSString stringWithFormat:@"neutralizzati %d", neutralizza()]);
+    _molla = [[XCUIApplication alloc] initWithBundleIdentifier:@"com.apple.springboard"];
+    _app = [[XCUIApplication alloc] initWithBundleIdentifier:@"it.discosizer.jarvis"];
+    _app.launchArguments = @[@"-bancoTocco", @"1", @"-bancoCartella", kCartella, @"-indirizzo", @"http://127.0.0.1:9/functions/v1/jarvis"];
+    segna(@"lancio l'app");
+    [_app launch];
+    segna(@"app lanciata");
+    NSFileManager *fm = NSFileManager.defaultManager;
+    NSString *fine = [kCartella stringByAppendingPathComponent:@"fine.txt"];
+    long n = 1;
+    double limite = 45 * 60, da = CACurrentMediaTime(), ultimo = da;
+    while (CACurrentMediaTime() - da < limite) {
+        if ([fm fileExistsAtPath:fine]) { segna(@"fine"); break; }
+        NSString *cmd = [kCartella stringByAppendingPathComponent:[NSString stringWithFormat:@"cmd-%ld.json", n]];
+        NSData *d = [NSData dataWithContentsOfFile:cmd];
+        if (!d) {
+            if (CACurrentMediaTime() - ultimo > 60) {
+                ultimo = CACurrentMediaTime();
+                segna([NSString stringWithFormat:@"aspetto il comando %ld, app in stato %ld", n, (long)_app.state]);
+                if (_app.state != XCUIApplicationStateRunningForeground) { segna(@"app non più davanti: mi fermo"); XCTFail(@"app caduta"); break; }
+            }
+            usleep(1500);
+            continue;
+        }
+        ultimo = CACurrentMediaTime();
+        NSDictionary *c = [NSJSONSerialization JSONObjectWithData:d options:0 error:nil];
+        NSString *esito = @"errore: comando sconosciuto";
+        @try {
+            if (c[@"dita"]) esito = [self gesto:c[@"dita"]];
+            else if (c[@"avvisi"]) esito = [self avvisi];
+            else if (c[@"censimento"]) esito = [self censimento:c[@"censimento"]];
+            else if (c[@"foto"]) {
+                NSData *j = UIImageJPEGRepresentation(XCUIScreen.mainScreen.screenshot.image, 0.6);
+                [j writeToFile:[kCartella stringByAppendingPathComponent:[NSString stringWithFormat:@"foto-%@.jpg", c[@"foto"]]] atomically:YES];
+                esito = @"fatto";
+            }
+        } @catch (NSException *e) { esito = [NSString stringWithFormat:@"errore: %@", e.reason]; }
+        if (![esito hasPrefix:@"fatto"]) segna([NSString stringWithFormat:@"comando %ld: %@", n, esito]);
+        [[esito stringByAppendingString:@";"] writeToFile:[kCartella stringByAppendingPathComponent:[NSString stringWithFormat:@"ok-%ld.txt", n]] atomically:YES encoding:NSUTF8StringEncoding error:nil];
+        [fm removeItemAtPath:cmd error:nil];
+        n++;
+    }
+    segna([NSString stringWithFormat:@"eseguiti %ld comandi in %.0f s", n - 1, CACurrentMediaTime() - da]);
+}
+@end

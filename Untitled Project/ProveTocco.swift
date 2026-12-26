@@ -1,0 +1,711 @@
+#if DEBUG && os(iOS)
+import Combine
+import Foundation
+import QuartzCore
+import SwiftUI
+import UIKit
+
+// MARK: - IL BANCO DEL TOCCO · le prove (vedi RegistaTocco.swift; solo ramo claude/tocco)
+
+/// I tasti veri dell'app, uno alla volta al centro dello schermo: il robot ci passa sopra e si vede dove rispondono.
+struct BancoCampioni: View {
+    @ObservedObject private var r = RegistaTocco.condiviso
+    static let nomi: [String] = ["chiudi", "x-tondo", "tasti-alta", "tasti-bassa", "vuoto-stark", "vuoto-plain", "vuoto-automatico", "fondo-clear-stark",
+                                 "capsula-clear-stark", "x-nuda", "mic-app", "riga-spacer-plain", "tasto-scheda", "x-cerchio-36", "scritta-nuda",
+                                 "vuoto-con-forma", "indietro", "riga-automatica", "cestino-24"]
+
+    var body: some View {
+        if let k = r.campione {
+            ZStack {
+                Color.black.ignoresSafeArea()
+                campione(k)
+                    .onGeometryChange(for: CGRect.self) { $0.frame(in: .global) } action: { r.rettCampione = $0 }
+            }
+        }
+    }
+
+    private func ok(_ s: String = "si") -> () -> Void { { RegistaTocco.condiviso.preso(s) } }
+
+    @ViewBuilder private func campione(_ k: Int) -> some View {
+        switch k {
+        case 0: BarraSezione(testata: nil, tinta: Color.ciano, chiudi: ok())
+        case 1: BarraSezione(testata: nil, tinta: Color.ciano, conX: true, chiudi: ok())
+        case 2: TastiTab(chiudi: ok("chiudi"), riduci: ok("riduci"), apri: ok("apri"))
+        case 3: TastiTab(lato: 11, spazio: 4, oltre: (v: 7.5, h: 2), chiudi: ok("chiudi"), riduci: ok("riduci"), apri: ok("apri"))
+        case 4: Button(action: ok()) { vuoto }.buttonStyle(StileStark())
+        case 5: Button(action: ok()) { vuoto }.buttonStyle(.plain)
+        case 6: Button(action: ok()) { vuoto }
+        case 7: Button(action: ok()) { vuoto.background(Color.clear) }.buttonStyle(StileStark())
+        case 8: Button(action: ok()) { vuoto.background(Capsule().fill(Color.clear)) }.buttonStyle(StileStark())
+        case 9: Button(action: ok()) { Image(systemName: "xmark.circle.fill").foregroundStyle(Color.tenue) }
+        case 10:
+            Button(action: ok()) {
+                IconaDock.vista(IconaDock.mic(), tinta: Color.ciano, lato: 24).frame(width: 62, height: 62).overlay(Circle().stroke(Color.ciano, lineWidth: 1.5))
+            }
+            .buttonStyle(StileStark())
+        case 11:
+            Button(action: ok()) { HStack { Text("Nome"); Spacer(); Text("12:30") }.foregroundStyle(.white) }
+                .buttonStyle(.plain).frame(width: 300)
+        case 12: TastoScheda(testo: "APRI", fai: ok())
+        case 13:
+            Button(action: ok()) {
+                Image(systemName: "xmark").font(.system(size: 14, weight: .semibold)).foregroundStyle(Color.ciano)
+                    .frame(width: 36, height: 36).overlay(Circle().stroke(Color.ciano.opacity(0.5), lineWidth: 1))
+            }
+        case 14: Button(action: ok()) { Text("Cancella").font(.system(size: 12)) }
+        case 15: Button(action: ok()) { vuoto.contentShape(Rectangle()) }.buttonStyle(StileStark())
+        case 16: BarraSezione(testata: nil, tinta: Color.ciano, testo: "Workshop", indietro: true, chiudi: ok())
+        case 17: Button(action: ok()) { HStack { Text("Nome"); Spacer(); Text("12:30") }.foregroundStyle(.white) }.frame(width: 300)
+        default: Button(action: ok()) { Image(systemName: "trash").font(.system(size: 12)).foregroundStyle(.red.opacity(0.8)).padding(6) }.buttonStyle(StileStark())
+        }
+    }
+
+    /// Un tasto vuoto (bordo e scritta), come quelli dell'app: 160 × 44.
+    private var vuoto: some View {
+        Text("PROVA").font(.system(size: 12, weight: .semibold, design: .monospaced)).foregroundStyle(Color.ciano)
+            .frame(width: 160, height: 44)
+            .overlay(RoundedRectangle(cornerRadius: 12).stroke(Color.ciano.opacity(0.7), lineWidth: 1))
+    }
+}
+
+extension RegistaTocco {
+    // MARK: i campioni
+
+    /// Per ogni tasto: una passata in orizzontale e una in verticale; dove risponde.
+    func provaCampioni() async {
+        ganci?.palco.libera(false)                                            // le dita del palco stanno sulla finestra: qui non devono rispondere
+        for (k, nome) in BancoCampioni.nomi.enumerated() {
+            campione = k
+            await dormi(0.5)
+            let r = rettCampione
+            guard r.width > 0 else { esito("campioni", ["nome": nome, "errore": "non misurato"]); continue }
+            // la scritta «Chiudi» sta a destra della barra: si cerca il suo centro passando in orizzontale
+            let largo = r.width > 200 && (k == 0 || k == 1 || k == 16)
+            let x0 = largo ? r.maxX - 130 : r.minX - 18, x1 = largo ? r.maxX + 2 : r.maxX + 18
+            var oriz: [(x: Double, chi: String)] = []
+            var x = x0
+            while x <= x1 {
+                presi = []
+                await tocco(CGPoint(x: x, y: r.midY), durata: 0.03)
+                await dormi(0.03)
+                if let p = presi.first { oriz.append((x: Double(x), chi: p)) }
+                x += largo || r.width > 100 ? 4 : 2
+            }
+            // in verticale, al centro di ognuno di quelli trovati
+            var trovati: [String: [Double]] = [:]
+            for o in oriz { trovati[o.chi, default: []].append(o.x) }
+            for (chi, xs) in trovati {
+                let cx = (xs.min()! + xs.max()!) / 2
+                var ys: [Double] = []
+                var y = r.midY - 36
+                while y <= r.midY + 36 {
+                    presi = []
+                    await tocco(CGPoint(x: cx, y: Double(y)), durata: 0.03)
+                    await dormi(0.03)
+                    if presi.first == chi { ys.append(Double(y - r.midY)) }
+                    y += 2
+                }
+                // a un quarto della larghezza, lontano dalla scritta: il vuoto dentro il bordo risponde?
+                var dentro: [String: Bool] = [:]
+                if r.width >= 60, !largo {
+                    for (n, q) in [("sinistra", CGPoint(x: r.minX + 10, y: r.midY)), ("destra", CGPoint(x: r.maxX - 10, y: r.midY)),
+                                   ("sopra", CGPoint(x: r.midX, y: r.minY + 6)), ("sotto", CGPoint(x: r.midX, y: r.maxY - 6))] {
+                        presi = []
+                        await tocco(q, durata: 0.03)
+                        await dormi(0.03)
+                        dentro[n] = !presi.isEmpty
+                    }
+                }
+                let sinistra: Double = xs.min() ?? 0, destra: Double = xs.max() ?? 0, su: Double = ys.min() ?? 0, giu: Double = ys.max() ?? 0
+                let largoTocco: Double = destra - sinistra, altoTocco: Double = giu - su
+                esito("campioni", ["nome": nome, "chi": chi, "vista": Self.quadro(r), "x": [sinistra, destra],
+                                   "largo": largoTocco, "y": [su, giu], "alto": altoTocco, "vuoto": dentro])
+            }
+            if trovati.isEmpty { esito("campioni", ["nome": nome, "chi": "nessuno", "vista": Self.quadro(r)]) }
+            if k == 0 { await comanda(["foto": "campione-\(nome)"]) }
+            scarica()
+        }
+        campione = nil
+        await dormi(0.4)
+        ganci?.palco.libera(true)
+    }
+
+    // MARK: le icone dell'anello
+
+    func provaIcone() async {
+        guard let g = ganci else { return }
+        let vera = g.palco.apri
+        g.palco.apri = { k in RegistaTocco.condiviso.preso("icona\(k)") }
+        // la mappa: ogni icona al centro e a 12 punti nelle quattro direzioni (verso fuori, verso dentro, di lato)
+        for k in g.palco.angoli.indices {
+            let a = g.palco.angoli[k], c = icona(k)
+            var sbagli: [String] = []
+            for (n, ur, ut) in [("centro", 0.0, 0.0), ("fuori", 16.0, 0.0), ("dentro", -16.0, 0.0), ("lato+", 0.0, 14.0), ("lato-", 0.0, -14.0)] {
+                presi = []
+                let p = CGPoint(x: Double(c.x) + ur * cos(a) - ut * sin(a), y: Double(c.y) + ur * sin(a) + ut * cos(a))
+                await tocco(p, durata: 0.05)
+                await dormi(0.04)
+                if presi.first != "icona\(k)" { sbagli.append(n + ":" + (presi.first ?? "niente")) }
+            }
+            if !sbagli.isEmpty { esito("icone-mappa", ["k": k, "nome": g.palco.nomi[k], "sbagli": sbagli]) }
+            if g.palco.ruota.vivo { g.palco.ruota.azzera(); await fermo() }
+        }
+        esito("icone-mappa", ["finita": g.palco.angoli.count])
+        // il dito che scivola: quanto, prima che l'icona non si apra più
+        for k in [2, 8, 13, 19, 24] {
+            for d in [3.0, 5, 6, 7, 8, 9, 10, 12] {
+                var aperte = 0, ruota = 0
+                for v in 0..<4 {
+                    let a = Double(v) * .pi / 2 + 0.35
+                    presi = []
+                    await tocco(icona(k), scivola: CGPoint(x: d * cos(a), y: d * sin(a)), durata: 0.08)
+                    await dormi(0.05)
+                    if presi.first == "icona\(k)" { aperte += 1 }
+                    if g.palco.ruota.vivo { ruota += 1; g.palco.ruota.azzera(); await fermo() }
+                }
+                esito("icone-scivolo", ["k": k, "d": d, "aperte": aperte, "ruota": ruota, "su": 4])
+            }
+        }
+        g.palco.apri = vera
+    }
+
+    // MARK: il Dock in alto
+
+    func provaDock() async {
+        guard let g = ganci, let p = g.dock.posto else { return }
+        let fila = g.dock.fila.map { Double($0) }, cy = Double(p.midY)
+        func piccole() async { if g.dock.x != nil { g.dock.lascia() }; await dormi(0.3); presi = [] }
+        // il primo tocco: quanto sopra e sotto l'icona
+        for dy in [-30.0, -26, -22, -18, -14, -8, 0, 8, 14, 18, 22, 26, 30] {
+            await piccole()
+            await tocco(CGPoint(x: fila[3], y: cy + dy))
+            await dormi(0.06)
+            esito("dock-primo", ["dy": dy, "ingrandita": g.dock.x == nil ? -1 : (g.dock.sopra ?? -1)])
+        }
+        // il primo tocco spostato di lato: quale s'ingrandisce
+        for i in 0..<fila.count {
+            await piccole()
+            await tocco(CGPoint(x: fila[i], y: cy))
+            await dormi(0.06)
+            esito("dock-quale", ["i": i, "ingrandita": g.dock.x == nil ? -1 : (g.dock.sopra ?? -1)])
+        }
+        // il secondo tocco: apre quella ingrandita, o la vicina?
+        for i in [1, 4, 6] {
+            for dx in [0.0, -6, 6, -10, 10, -13, 13, -16, 16, -19, 19, -22, 22] {
+                await piccole()
+                await tocco(CGPoint(x: fila[i], y: cy))
+                await dormi(0.32)
+                presi = []
+                await tocco(CGPoint(x: fila[i] + dx, y: cy + 6))
+                await dormi(0.08)
+                esito("dock-secondo", ["i": i, "dx": dx, "aperta": presi.first ?? "niente"])
+            }
+        }
+        // il secondo tocco che scivola
+        for d in [2.0, 4, 5, 6, 7, 8, 10, 12] {
+            var aperte = 0
+            for v in 0..<4 {
+                let a = Double(v) * .pi / 2 + 0.35
+                await piccole()
+                await tocco(CGPoint(x: fila[4], y: cy))
+                await dormi(0.32)
+                presi = []
+                await tocco(CGPoint(x: fila[4], y: cy + 6), scivola: CGPoint(x: d * cos(a), y: d * sin(a)), durata: 0.08)
+                await dormi(0.08)
+                if presi.first == "dock4" { aperte += 1 }
+            }
+            esito("dock-scivolo", ["d": d, "aperte": aperte, "su": 4])
+        }
+        await piccole()
+    }
+
+    // MARK: il tasto VISTA
+
+    func provaVista() async {
+        guard let g = ganci else { return }
+        func aCasa() async { if g.palco.fisica.attiva { _ = g.palco.comando(.icone) }; await fermo(); presi = [] }
+        for (dx, dy) in [(0.0, 0.0), (-12, 0), (12, 0), (0, -12), (0, 12), (-18, 0), (18, 0), (0, -18), (0, 18), (-24, 0), (24, 0), (0, -24), (0, 24), (0, 30)] {
+            await aCasa()
+            await tocco(sulPalco(160 + dx, 243 + dy))
+            await dormi(0.06)
+            esito("vista", ["dx": dx, "dy": dy, "cambia": g.palco.fisica.metaVista == 1, "ruota": g.palco.ruota.vivo])
+        }
+        for d in [4.0, 8, 12, 16, 24] {
+            await aCasa()
+            await tocco(sulPalco(160, 243), scivola: CGPoint(x: d * 0.8, y: -d * 0.6), durata: 0.08)
+            await dormi(0.06)
+            esito("vista-scivolo", ["d": d, "cambia": g.palco.fisica.metaVista == 1])
+        }
+        await aCasa()
+    }
+
+    // MARK: il reattore
+
+    func provaReattore() async {
+        for q in [0.0, 60, 100, 112, 118, 124, 130, 136] {
+            var presoReattore = 0, icone = 0
+            for v in 0..<4 {
+                let a = Double(v) * .pi / 2 + 0.6
+                presi = []
+                await tocco(sulPalco(q * cos(a), q * sin(a)))
+                await dormi(0.05)
+                if presi.contains("reattore") { presoReattore += 1 }
+                if presi.contains(where: { $0.hasPrefix("icona") }) { icone += 1 }
+            }
+            esito("reattore", ["raggio": q, "preso": presoReattore, "icone": icone, "su": 4])
+        }
+        for d in [6.0, 10, 11, 12, 14, 20, 30] {
+            var su = 0, giu = 0
+            for (k, v) in [(0, CGPoint(x: 0, y: -d)), (1, CGPoint(x: 0, y: d)), (2, CGPoint(x: d, y: 0))] {
+                presi = []
+                await tocco(sulPalco(0, 20), scivola: v, durata: 0.09)
+                await dormi(0.12)
+                if presi.contains("reattore") { if k == 1 { giu += 1 } else { su += 1 } }
+                if let g = ganci, g.tendina().tira != 0 || g.tendina().aperta { g.chiudiTendina(); await fermo() }
+            }
+            esito("reattore-scivolo", ["d": d, "su-e-lato": su, "di": 2, "giu": giu])
+        }
+    }
+
+    // MARK: il pizzico
+
+    /// Due dita dal centro `c` che passano da `d0` a `d1` punti in `durata` secondi; `dopo`: di quanto arriva il secondo dito.
+    func pizzico(_ c: CGPoint, da d0: Double, a d1: Double, durata: Double, angolo: Double = 0.7, dopo: Double = 0, scivola: Double = 0) async {
+        let ux = cos(angolo), uy = sin(angolo)
+        func q(_ s: Double, _ d: Double) -> CGPoint { CGPoint(x: Double(c.x) + s * ux * d / 2, y: Double(c.y) + s * uy * d / 2) }
+        var uno: [Punto] = [(t: 0, x: Double(q(1, d0).x), y: Double(q(1, d0).y))]
+        // il primo dito aspetta il secondo (magari muovendosi un poco), poi si muovono insieme
+        if dopo > 0 {
+            for i in 1...max(1, Int(dopo / 0.008)) {
+                let u = Double(i) / Double(max(1, Int(dopo / 0.008)))
+                uno.append((t: dopo * u, x: Double(q(1, d0).x) - uy * scivola * u, y: Double(q(1, d0).y) + ux * scivola * u))
+            }
+        }
+        let base = CGPoint(x: uno.last!.x, y: uno.last!.y)
+        var due: [Punto] = [(t: dopo, x: Double(q(-1, d0).x), y: Double(q(-1, d0).y))]
+        let n = max(2, Int(durata / 0.008))
+        for i in 1...n {
+            let u = Double(i) / Double(n), e = (d1 - d0) / 2 * u, t = dopo + 0.02 + durata * u
+            uno.append((t: t, x: Double(base.x) + ux * e, y: Double(base.y) + uy * e))
+            due.append((t: t, x: Double(q(-1, d0).x) - ux * e, y: Double(q(-1, d0).y) - uy * e))
+        }
+        uno.append((t: dopo + 0.03 + durata, x: uno.last!.x, y: uno.last!.y))
+        due.append((t: dopo + 0.036 + durata, x: due.last!.x, y: due.last!.y))
+        await dita([uno, due])
+    }
+
+    func provaPizzico() async {
+        guard let g = ganci else { return }
+        let vera = g.palco.apri
+        g.palco.apri = { k in RegistaTocco.condiviso.preso("icona\(k)") }
+        let c = sulPalco(0, 0)
+        func aCasa() async {
+            if g.palco.ruota.vivo { g.palco.ruota.azzera() }
+            if g.palco.fisica.attiva || !g.palco.fisica.fuori { _ = g.palco.comando(.icone) }
+            await fermo(per: 0.2)
+            presi = []
+        }
+        // quanto bisogna allargare perché scatti il gradino
+        for durata in [0.12, 0.25, 0.5] {
+            for d in [12.0, 18, 24, 30, 40, 60, 100] {
+                await aCasa()
+                await pizzico(c, da: 120, a: 120 + d, durata: durata)
+                await fermo(per: 0.2)
+                esito("pizzico-soglia", ["d": d, "durata": durata, "gradino": g.palco.fisica.metaVista ?? -9, "aperte": presi.count])
+            }
+        }
+        // stringere dalle icone: il reattore solo
+        for d in [18.0, 30, 60] {
+            await aCasa()
+            await pizzico(c, da: 200, a: 200 - d, durata: 0.25)
+            await fermo(per: 0.2)
+            esito("pizzico-dentro", ["d": d, "fuori": g.palco.fisica.fuori, "aperte": presi.count])
+        }
+        // il secondo dito in ritardo, col primo su un'icona e che intanto si muove
+        for dopo in [0.03, 0.08, 0.15, 0.22, 0.30, 0.45] {
+            for s in [0.0, 5, 9, 16] {
+                await aCasa()
+                // il primo dito parte proprio su un'icona dell'anello (raggio 160)
+                let a = g.palco.angoli[8]
+                await pizzico(c, da: 320, a: 260, durata: 0.25, angolo: a, dopo: dopo, scivola: s)
+                let ruota = g.palco.ruota.vivo
+                await fermo(per: 0.2)
+                esito("pizzico-ritardo", ["dopo": dopo, "scivola": s, "dentro": !g.palco.fisica.fuori, "ruota": ruota, "aperte": presi.count])
+            }
+        }
+        await aCasa()
+        g.palco.apri = vera
+    }
+
+    // MARK: i cerchi
+
+    func provaCerchi() async {
+        guard let g = ganci else { return }
+        let vera = g.palco.apri
+        g.palco.apri = { k in RegistaTocco.condiviso.preso("icona\(k)") }
+        let f = g.palco.fisica
+        func aiCerchi() async {
+            _ = g.palco.comando(.cerchi)
+            await fermo(per: 0.25)
+            presi = []
+        }
+        for i in f.cerchi.indices {
+            await aiCerchi()
+            // chiuso: un tocco lo apre, anche verso il bordo
+            for q in [0.0, 0.6, 0.95, 1.1] {
+                await aiCerchi()
+                let c = f.cerchi[i]
+                await tocco(sulPalco(c.x + c.r * q * 0.7, c.y + c.r * q * 0.7))
+                await dormi(0.1)
+                esito("cerchio-apre", ["nome": c.nome, "q": q, "aperto": f.cerchi[i].meta == 1])
+            }
+            // aperto: ogni icona, al centro e a 10 punti
+            _ = g.palco.comando(.apri(f.cerchi[i].nome))
+            await fermo(per: 0.3)
+            var sbagli: [String] = []
+            for j in f.cerchi[i].icone.indices {
+                for (dx, dy) in [(0.0, 0.0), (10, 0), (-10, 0), (0, 10), (0, -10)] {
+                    let p = f.nelCerchio(f.cerchi[i], j)
+                    presi = []
+                    await tocco(sulPalco(p.x + dx, p.y + dy))
+                    await dormi(0.05)
+                    if presi.first != "icona\(f.cerchi[i].icone[j])" { sbagli.append("\(g.palco.nomi[f.cerchi[i].icone[j]]) \(Int(dx)),\(Int(dy)): " + (presi.first ?? "niente")) }
+                    if f.cerchi[i].meta != 1 { _ = g.palco.comando(.apri(f.cerchi[i].nome)); await fermo(per: 0.3) }
+                }
+            }
+            esito("cerchio-icone", ["nome": f.cerchi[i].nome, "r": f.cerchi[i].r, "sbagli": sbagli])
+            // il dito che scivola su un'icona del cerchio aperto
+            for d in [4.0, 5, 6, 7, 8, 10, 12] {
+                var aperte = 0
+                for v in 0..<4 {
+                    let a = Double(v) * .pi / 2 + 0.35, p = f.nelCerchio(f.cerchi[i], 1)
+                    presi = []
+                    await tocco(sulPalco(p.x, p.y), scivola: CGPoint(x: d * cos(a), y: d * sin(a)), durata: 0.08)
+                    await dormi(0.05)
+                    if presi.first == "icona\(f.cerchi[i].icone[1])" { aperte += 1 }
+                    await fermo(per: 0.2)
+                    if f.cerchi[i].giro != 0 || f.cerchi[i].meta != 1 {
+                        _ = g.palco.comando(.cerchi); await fermo(per: 0.2)
+                        _ = g.palco.comando(.apri(f.cerchi[i].nome)); await fermo(per: 0.3)
+                    }
+                }
+                esito("cerchio-scivolo", ["nome": f.cerchi[i].nome, "d": d, "aperte": aperte, "su": 4])
+            }
+        }
+        _ = g.palco.comando(.icone)
+        await fermo(per: 0.2)
+        g.palco.apri = vera
+    }
+
+    // MARK: i bordi con JARVIS davanti (le due tab)
+
+    func provaBordi() async {
+        guard let g = ganci else { return }
+        let z = GestoFascia.pagine.rett, d = GestoFascia.filo.rett, w = Double(FasciaAlta.finestra?.bounds.width ?? 393)
+        func via() async {
+            if Pagine.condivisa.su { Pagine.condivisa.chiudi(muto: true) }
+            if Filo.condiviso.aperta { Filo.condiviso.rimandaVia() }
+            g.palco.ruota.azzera()
+            await dormi(0.35)
+            await fermo()
+            presi = []
+        }
+        for x in [1.0, 6, 14, 24, 36, 50, 62] {
+            for gradi in [0.0, 25, 45, 55] {
+                for su in [1.0, -1.0] where !(gradi == 0 && su < 0) {
+                    await via()
+                    let a = gradi * .pi / 180, p = CGPoint(x: x, y: Double(z.midY))
+                    await dita([Self.strada(p, CGPoint(x: x + 80 * cos(a), y: Double(p.y) - su * 80 * sin(a)), durata: 0.16)])
+                    await dormi(0.05)
+                    esito("bordo-sinistro", ["x": x, "gradi": gradi * su, "tab": Pagine.condivisa.su, "ruota": g.palco.ruota.vivo, "tira": Double(g.tendina().tira)])
+                }
+            }
+        }
+        for x in [1.0, 6, 14, 24, 36] {
+            for gradi in [0.0, 25, 44, 55] {
+                for su in [1.0, -1.0] where !(gradi == 0 && su < 0) {
+                    await via()
+                    let a = gradi * .pi / 180, p = CGPoint(x: w - x, y: Double(d.minY) + 60)
+                    await dita([Self.strada(p, CGPoint(x: w - x - 80 * cos(a), y: Double(p.y) - su * 80 * sin(a)), durata: 0.16)])
+                    await dormi(0.05)
+                    esito("bordo-destro", ["x": x, "gradi": gradi * su, "tab": Filo.condiviso.aperta, "ruota": g.palco.ruota.vivo, "tira": Double(g.tendina().tira)])
+                }
+            }
+        }
+        await via()
+    }
+
+    // MARK: una sezione davanti: lo scorrimento e i bordi
+
+    /// La lista che scorre nella sezione davanti (la più grande sullo schermo).
+    private func lista() -> UIScrollView? {
+        guard let w = FasciaAlta.finestra else { return nil }
+        var trovate: [UIScrollView] = []
+        func cerca(_ v: UIView) {
+            if v.isHidden || v.alpha < 0.01 { return }
+            if let s = v as? UIScrollView, s.bounds.width > 250, s.contentSize.height > s.bounds.height + 60 { trovate.append(s) }
+            v.subviews.forEach(cerca)
+        }
+        cerca(w)
+        return trovate.max { $0.bounds.height * $0.bounds.width < $1.bounds.height * $1.bounds.width }
+    }
+
+    func apri(_ r: Reparto, attesa: Double = 1.2) async {
+        ganci?.jarvis.repartoRichiesto = r
+        await dormi(attesa)
+        if let w = FasciaAlta.finestra, let p = w.rootViewController?.presentedViewController { p.dismiss(animated: false); await dormi(0.3) }
+        await fermo()
+    }
+
+    func provaSezione() async {
+        guard let g = ganci else { return }
+        await apri(.impostazioni, attesa: 1.6)
+        await comanda(["foto": "sezione-impostazioni"])
+        guard let s = lista() else { esito("sezione", ["errore": "nessuna lista"]); return }
+        esito("sezione", ["contenuto": Double(s.contentSize.height), "vista": [Double(s.bounds.width), Double(s.bounds.height)]])
+        // lo scorrimento in su, partendo da ogni distanza dal bordo
+        for x in [2.0, 6, 10, 14, 18, 21, 26, 60, 196, 333, 367, 372, 375, 379, 383, 387, 391] {
+            s.setContentOffset(CGPoint(x: 0, y: -s.adjustedContentInset.top), animated: false)
+            await dormi(0.15)
+            let prima = Double(s.contentOffset.y)
+            await dita([Self.strada(CGPoint(x: x, y: 560), CGPoint(x: x + 4, y: 380), durata: 0.2, fermo: (0.01, 0.06))])
+            await dormi(0.12)
+            let dopo = Double(s.contentOffset.y)
+            esito("sezione-scorre", ["x": x, "punti": dopo - prima, "modo": "\(g.naviga.modo)"])
+            await fermo(per: 0.25)
+        }
+        // un tocco vicino al bordo arriva alla sezione? (si guarda chi riceve il dito)
+        await pulito()
+        // tre sezioni aperte: dal bordo si passa alla vicina
+        await apri(.meteo); await apri(.spesa); await apri(.costi)
+        for (lato, x) in [("destro", 391.0), ("destro", 380), ("destro", 374), ("destro", 370), ("sinistro", 2), ("sinistro", 12), ("sinistro", 19), ("sinistro", 24)] {
+            for gradi in [0.0, 25, 40] {
+                let prima = g.pila.voceDavanti?.sezione.nome ?? "-"
+                let v = lato == "destro" ? -1.0 : 1.0, a = gradi * .pi / 180
+                await dita([Self.strada(CGPoint(x: x, y: 430), CGPoint(x: x + v * 200 * cos(a), y: 430 - 200 * sin(a)), durata: 0.2)])
+                await fermo(per: 0.35)
+                let dopo = g.pila.voceDavanti?.sezione.nome ?? "-"
+                esito("sezione-bordo", ["lato": lato, "x": x, "gradi": gradi, "da": prima, "a": dopo, "cambia": prima != dopo])
+                if dopo == "-" { await apri(.costi) }
+            }
+        }
+        await pulito()
+    }
+
+    // MARK: la PILA
+
+    func provaPila() async {
+        guard let g = ganci else { return }
+        await apri(.meteo); await apri(.spesa); await apri(.costi)
+        for d in [0.0, 4, 7, 8, 9, 10, 12] {
+            if g.naviga.modo != .sfoglio { g.naviga.chiesta = .sfoglio; await fermo(per: 0.4) }
+            guard g.naviga.modo == .sfoglio else { esito("pila-tocco", ["errore": "non aperta", "d": d]); break }
+            await tocco(CGPoint(x: 230, y: 430), scivola: CGPoint(x: d * 0.8, y: d * 0.6), durata: 0.08)
+            await dormi(0.05)
+            let scelta = g.naviga.scelta != nil
+            await fermo(per: 0.4)
+            esito("pila-tocco", ["d": d, "apre": scelta, "modo": "\(g.naviga.modo)"])
+        }
+        // su dal basso: quanto e quanto veloce per arrivare alle pagine o al reattore
+        for (corsa, durata) in [(60.0, 0.10), (120, 0.12), (200, 0.2), (260, 0.45), (200, 0.6), (90, 0.4), (30, 0.05)] {
+            if g.naviga.modo == .sfoglio { g.naviga.chiesta = .esci; await fermo(per: 0.4) }
+            if g.pila.voceDavanti == nil { await apri(.costi) }
+            await dita([Self.strada(CGPoint(x: 196, y: 790), CGPoint(x: 196, y: 790 - corsa), durata: durata)])
+            await dormi(0.05)
+            let subito = "\(g.naviga.modo)"
+            await fermo(per: 0.5)
+            esito("su-dal-basso", ["corsa": corsa, "durata": durata, "subito": subito, "poi": "\(g.naviga.modo)", "davanti": g.pila.voceDavanti?.sezione.nome ?? "-"])
+        }
+        await pulito()
+    }
+
+    // MARK: le due tab
+
+    func provaTab() async {
+        guard let g = ganci else { return }
+        await apri(.meteo); await apri(.spesa); await apri(.costi); await apri(.briefing)
+        g.naviga.chiesta = .aggancio
+        await fermo(per: 0.6)
+        func bassa() async {
+            if g.pila.voceDavanti != nil { g.naviga.chiesta = .aggancio; await fermo(per: 0.6) }
+            if !Pagine.condivisa.su { Pagine.condivisa.apri(davanti: 2); await dormi(0.45) }
+            if Pagine.condivisa.piccola { Pagine.condivisa.stringi(false); await dormi(0.35) }
+        }
+        await bassa()
+        await comanda(["foto": "tab-bassa"])
+        let t = Pagine.condivisa.rettTasti, r = Pagine.condivisa.rett
+        esito("tab-bassa", ["rett": Self.quadro(r), "tasti": Self.quadro(t)])
+        // i tre tasti: centro e spostamenti
+        for (k, nome) in ["chiudi", "riduci", "apri"].enumerated() {
+            let cx = Double(t.minX) + 5.5 + Double(k) * 15
+            for (dx, dy) in [(0.0, 0.0), (0, -8), (0, -12), (0, -16), (0, 8), (0, 12), (0, 16), (-6, 0), (6, 0), (-9, 0), (9, 0)] {
+                await bassa()
+                if nome == "apri" { Pagine.condivisa.stringi(true); await dormi(0.35) }
+                let tt = Pagine.condivisa.rettTasti
+                await tocco(CGPoint(x: cx + dx, y: Double(tt.midY) + dy))
+                await dormi(0.3)
+                let che = !Pagine.condivisa.su ? "chiudi" : (Pagine.condivisa.piccola ? "riduci" : "apri")
+                esito("tab-bassa-tasti", ["tasto": nome, "dx": dx, "dy": dy, "fatto": che, "davanti": g.pila.voceDavanti?.sezione.nome ?? "-"])
+            }
+        }
+        // la carta al centro: un tocco che scivola
+        for d in [0.0, 3, 4, 5, 6, 7, 8, 10] {
+            await bassa()
+            let q = Pagine.condivisa.rett
+            await tocco(CGPoint(x: q.midX, y: q.midY + 14), scivola: CGPoint(x: d * 0.8, y: d * 0.6), durata: 0.08)
+            await dormi(0.6)
+            esito("tab-bassa-carta", ["d": d, "apre": g.pila.voceDavanti?.sezione.nome ?? "-", "su": Pagine.condivisa.su])
+        }
+        // via con lo swipe a sinistra: da dove e quanto
+        for (dove, y) in [("testa", 34.0), ("carte", 80), ("piede", 150)] {
+            for d in [24.0, 36, 50, 70] {
+                await bassa()
+                let q = Pagine.condivisa.rett
+                await dita([Self.strada(CGPoint(x: q.midX, y: q.minY + y), CGPoint(x: Double(q.midX) - d, y: Double(q.minY) + y), durata: 0.1)])
+                await dormi(0.35)
+                esito("tab-bassa-via", ["dove": dove, "d": d, "via": !Pagine.condivisa.su])
+            }
+        }
+        if Pagine.condivisa.su { Pagine.condivisa.chiudi(muto: true); await dormi(0.3) }
+        // la alta
+        func alta() async {
+            if !Filo.condiviso.aperta { _ = Filo.condiviso.richiama(muto: true); await dormi(0.45) }
+            if !Filo.condiviso.fuoco { Filo.condiviso.apri(); await dormi(0.35) }
+        }
+        Filo.condiviso.mostra("prova-1", titolo: "Prova", riga: "una riga di prova\nuna seconda riga\nuna terza riga\nuna quarta riga\nuna quinta riga\nuna sesta riga\nuna settima riga\nuna ottava riga\nuna nona riga\nuna decima riga", sezione: "Meteo", suono: false)
+        await alta()
+        await comanda(["foto": "tab-alta"])
+        let ta = Filo.condiviso.rettTasti, ra = Filo.condiviso.rettScheda
+        esito("tab-alta", ["rett": Self.quadro(ra), "tasti": Self.quadro(ta)])
+        for (k, nome) in ["chiudi", "riduci", "apri"].enumerated() {
+            let cx = Double(ta.minX) + 8 + Double(k) * 24
+            for (dx, dy) in [(0.0, 0.0), (0, -10), (0, -14), (0, -18), (0, 10), (0, 14), (0, 18), (-10, 0), (10, 0), (-14, 0), (14, 0)] {
+                await alta()
+                if nome == "apri" { Filo.condiviso.riduci(); await dormi(0.35) }
+                let tt = Filo.condiviso.rettTasti
+                await tocco(CGPoint(x: cx + dx, y: Double(tt.midY) + dy))
+                await dormi(0.3)
+                let che = !Filo.condiviso.aperta ? "chiudi" : (Filo.condiviso.fuoco ? "apri" : "riduci")
+                esito("tab-alta-tasti", ["tasto": nome, "dx": dx, "dy": dy, "fatto": che, "davanti": g.pila.voceDavanti?.sezione.nome ?? "-"])
+                if g.pila.voceDavanti != nil { g.naviga.chiesta = .aggancio; await fermo(per: 0.6) }
+            }
+        }
+        // lo scorrimento della lista dentro la alta
+        await alta()
+        let q = Filo.condiviso.rettScheda
+        for x in [12.0, 60, 106, 160, 204] {
+            await alta()
+            guard let s = listaIn(q) else { esito("tab-alta-scorre", ["errore": "nessuna lista"]); break }
+            s.setContentOffset(.zero, animated: false)
+            await dormi(0.1)
+            await dita([Self.strada(CGPoint(x: Double(q.minX) + x, y: Double(q.maxY) - 30), CGPoint(x: Double(q.minX) + x + 3, y: Double(q.maxY) - 110), durata: 0.18, fermo: (0.01, 0.05))])
+            await dormi(0.1)
+            esito("tab-alta-scorre", ["x": x, "punti": Double(s.contentOffset.y), "aperta": Filo.condiviso.aperta])
+            await fermo(per: 0.2)
+        }
+        await pulito()
+    }
+    private func listaIn(_ r: CGRect) -> UIScrollView? {
+        guard let w = FasciaAlta.finestra else { return nil }
+        var trovate: [UIScrollView] = []
+        func cerca(_ v: UIView) {
+            if let s = v as? UIScrollView, s.contentSize.height > s.bounds.height + 10, r.insetBy(dx: -4, dy: -4).contains(s.convert(s.bounds, to: nil)) { trovate.append(s) }
+            v.subviews.forEach(cerca)
+        }
+        cerca(w)
+        return trovate.first
+    }
+
+    // MARK: la chat
+
+    func provaChat() async {
+        guard let g = ganci else { return }
+        let salvati = g.jarvis.messaggi
+        g.jarvis.messaggi = (0..<24).map { i in Messaggio(ruolo: i % 2 == 0 ? "user" : "assistant", testo: "Messaggio di prova numero \(i), lungo abbastanza da occupare un paio di righe nella chat sotto il reattore.") }
+        await dormi(0.8)
+        let alto = Double(Pagine.condivisa.chatAlto ?? 600), basso = Double(Pagine.condivisa.chatBasso ?? 780)
+        await comanda(["foto": "chat"])
+        esito("chat", ["alto": alto, "basso": basso, "centro-palco": Double(g.palco.rett.midY)])
+        for x in [10.0, 30, 60, 196, 330, 370, 385] {
+            for y in [alto + 14, (alto + basso) / 2, basso - 14] {
+                guard let s = lista() ?? listaIn(CGRect(x: 0, y: alto - 10, width: 393, height: basso - alto + 20)) else { esito("chat-scorre", ["errore": "nessuna lista"]); break }
+                let prima = Double(s.contentOffset.y)
+                await dita([Self.strada(CGPoint(x: x, y: y), CGPoint(x: x + 3, y: y + 90), durata: 0.16, fermo: (0.01, 0.05))])
+                await dormi(0.1)
+                esito("chat-scorre", ["x": x, "y": y, "punti": Double(s.contentOffset.y) - prima, "ruota": g.palco.ruota.vivo, "tira": Double(g.tendina().tira), "tab": Pagine.condivisa.su])
+                await fermo(per: 0.25)
+                s.setContentOffset(CGPoint(x: 0, y: max(0, s.contentSize.height - s.bounds.height)), animated: false)
+                if g.tendina().aperta || g.tendina().tira != 0 { g.chiudiTendina(); await fermo() }
+                if Pagine.condivisa.su { Pagine.condivisa.chiudi(muto: true); await dormi(0.3) }
+                await dormi(0.1)
+            }
+        }
+        g.jarvis.messaggi = salvati
+        await dormi(0.3)
+    }
+
+    // MARK: la tastiera aperta
+
+    func provaTastiera() async {
+        guard let g = ganci else { return }
+        g.scrivi(true)
+        await dormi(1.4)
+        await comanda(["foto": "tastiera"])
+        guard let p = g.dock.posto else { return }
+        let fila = g.dock.fila.map { Double($0) }
+        esito("tastiera-dock", ["posto": Self.quadro(p), "fila": fila])
+        for i in fila.indices {
+            if g.dock.x != nil { g.dock.lascia(); await dormi(0.3) }
+            await tocco(CGPoint(x: fila[i], y: Double(p.midY)))
+            await dormi(0.06)
+            esito("tastiera-dock-tocco", ["i": i, "ingrandita": g.dock.x == nil ? -1 : (g.dock.sopra ?? -1)])
+        }
+        if g.dock.x != nil { g.dock.lascia() }
+        g.scrivi(false)
+        await dormi(0.8)
+    }
+
+    // MARK: la tendina PROTOCOLLI
+
+    func provaTendina() async {
+        guard let g = ganci else { return }
+        let sottoReattore: Double = Double(sulPalco(0, 250).y) + 20
+        let partenze: [(String, CGPoint)] = [("titolo", CGPoint(x: 80, y: 90)), ("reattore", sulPalco(0, 0)), ("testi", CGPoint(x: 196, y: sottoReattore)), ("anello", sulPalco(0, -205))]
+        for (dove, p) in partenze {
+            for (corsa, durata) in [(90.0, 0.1), (160, 0.25), (240, 0.4), (40, 0.06)] {
+                if g.tendina().aperta || g.tendina().tira != 0 { g.chiudiTendina() }
+                await fermo(per: 0.3)
+                await dita([Self.strada(p, CGPoint(x: Double(p.x) + 5, y: Double(p.y) + corsa), durata: durata)])
+                await dormi(0.1)
+                esito("tendina", ["dove": dove, "corsa": corsa, "durata": durata, "aperta": g.tendina().aperta, "preso": presi])
+                presi = []
+            }
+        }
+        if !g.tendina().aperta { await dita([Self.strada(CGPoint(x: 80, y: 90), CGPoint(x: 80, y: 400), durata: 0.3)]); await fermo(per: 0.4) }
+        await comanda(["foto": "tendina"])
+        await comanda(["censimento": "tendina"], attesa: 40)
+        g.chiudiTendina()
+        await fermo(per: 0.3)
+    }
+
+    // MARK: il censimento dei tasti
+
+    func censimento() async {
+        guard let g = ganci else { return }
+        await comanda(["censimento": "jarvis"], attesa: 60)
+        let tutti: [Reparto] = [.impostazioni, .meteo, .spesa, .costi, .briefing, .email, .messaggi, .telefono, .diario, .confidente, .ricordi, .foto, .browser, .interprete, .bea,
+                                .serata, .musica, .app, .obiettivi, .satellite, .wiretap, .shazam, .github, .supabase, .archivio, .edith, .vitals, .sonno, .cuore,
+                                .scanner, .sentinella, .occhi, .profiler, .allenatore, .lidar]
+        for r in tutti where !robotMuto {
+            await apri(r, attesa: 2)
+            await comanda(["avvisi": 1], attesa: 40)
+            await comanda(["censimento": r.rawValue], attesa: 60)
+            await comanda(["foto": "sezione-" + r.rawValue])
+            esito("censimento", ["reparto": r.rawValue, "davanti": g.pila.voceDavanti?.sezione.nome ?? "-"])
+            g.chiudiSezioni()
+            await dormi(0.7)
+            scarica()
+        }
+    }
+}
+#endif

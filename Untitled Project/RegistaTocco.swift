@@ -1,0 +1,341 @@
+#if DEBUG && os(iOS)
+import Combine
+import Foundation
+import QuartzCore
+import SwiftUI
+import UIKit
+
+// MARK: - IL BANCO DEL TOCCO (26 dic, il signore: «usa un iPhone virtuale e testalo a fondo»)
+// Solo nella versione di prova e solo sul ramo claude/tocco: non va mai nella build. L'app decide i gesti (sa dove sta ogni cosa), un robot
+// (tools/tocco/DitoRobot.m, un test di interfaccia) appoggia le dita vere sul simulatore di Apple, e qui si scrive cosa è successo.
+//  · un comando = un file cmd-N.json nella cartella comune; fatto = ok-N.txt;
+//  · la spia scrive a ogni fotogramma lo stato di chi risponde al dito (solo quando cambia) e ogni tocco che arriva alla finestra.
+
+/// Quello che il regista può leggere e rimettere a posto.
+struct GanciTocco {
+    let palco: PalcoIcone
+    let dock: LenteDock
+    let naviga: NavigaSezioni
+    let pila: PilaSezioni
+    let jarvis: Jarvis
+    let chiudiSezioni: () -> Void
+    let tendina: () -> (aperta: Bool, tira: CGFloat)
+    let chiudiTendina: () -> Void
+    let tastiera: () -> Bool
+    let scrivi: (Bool) -> Void
+    let sistemi: () -> Bool
+}
+
+final class RegistaTocco: NSObject, ObservableObject {
+    static let condiviso = RegistaTocco()
+    static let acceso: Bool = UserDefaults.standard.bool(forKey: "bancoTocco")
+    static let cartella = URL(fileURLWithPath: UserDefaults.standard.string(forKey: "bancoCartella") ?? "/tmp/tocco")
+
+    var ganci: GanciTocco?
+    /// Il campione da misurare a schermo pieno (nil: niente).
+    @Published var campione: Int?
+    var rettCampione: CGRect = .zero
+
+    // quello che ha risposto al dito
+    var presi: [String] = []
+    func preso(_ chi: String) { presi.append(chi); segna("P", chi) }
+    /// Il Dock: invece di aprire la sezione si segna quale.
+    func dockPreso(_ i: Int) { preso("dock\(i)") }
+
+    // MARK: il registro
+
+    private var righe: [String] = []
+    private var ultimo = ""
+    private var cambiato: Double = 0
+    private var collegamento: CADisplayLink?
+    private var fotogrammi = 0
+    private var ultimoFotogramma: Double = 0
+
+    func segna(_ tipo: String, _ testo: String, _ t: Double = CACurrentMediaTime()) {
+        righe.append(String(format: "%.4f", t) + " " + tipo + " " + testo)
+    }
+
+    func scarica() {
+        guard !righe.isEmpty else { return }
+        let testo = righe.joined(separator: "\n") + "\n"
+        righe = []
+        let f = Self.cartella.appendingPathComponent("spia.log")
+        if let h = try? FileHandle(forWritingTo: f) {
+            _ = try? h.seekToEnd()
+            try? h.write(contentsOf: Data(testo.utf8))
+            try? h.close()
+        } else {
+            try? Data(testo.utf8).write(to: f)
+        }
+    }
+
+    /// Un esito: una riga JSON.
+    func esito(_ prova: String, _ v: [String: Any]) {
+        var r = v
+        r["prova"] = prova
+        guard JSONSerialization.isValidJSONObject(r), let d = try? JSONSerialization.data(withJSONObject: r, options: [.sortedKeys]) else {
+            segna("R", "esito non scrivibile: " + prova)
+            return
+        }
+        segna("E", String(decoding: d, as: UTF8.self))
+    }
+
+    private static func due(_ v: Double) -> String { String(format: "%.2f", v) }
+
+    /// Lo stato di chi risponde al dito.
+    private func stato() -> String {
+        guard let g = ganci else { return "" }
+        let f = g.palco.fisica, p = Pagine.condivisa, filo = Filo.condiviso, t = g.tendina()
+        var s: [String] = []
+        s.append("lib\(g.palco.libero ? 1 : 0)")
+        s.append("dita\(g.palco.dita)")
+        s.append("prem\(g.palco.premuta)")
+        s.append("att\(f.attiva ? 1 : 0)")
+        s.append("v" + Self.due(f.vista))
+        s.append("m" + (f.metaVista.map { Self.due($0) } ?? "-"))
+        s.append("fu\(f.fuori ? 1 : 0)")
+        s.append("pr" + Self.due(f.presenza.reduce(0, +) / Double(max(1, f.presenza.count))))
+        s.append("e" + f.cerchi.map { Self.due($0.e) }.joined(separator: ","))
+        s.append("rv\(g.palco.ruota.vivo ? 1 : 0)")
+        s.append("rs\(g.palco.ruota.scelta)")
+        s.append("rg" + Self.due(g.palco.ruota.giro))
+        s.append("dx" + (g.dock.x.map { Self.due(Double($0)) } ?? "-"))
+        s.append("dt\(g.dock.trattenuta ? 1 : 0)")
+        s.append("ds\(g.dock.sopra ?? -1)")
+        s.append("te\(t.aperta ? 1 : 0)")
+        s.append("tt" + Self.due(Double(t.tira)))
+        s.append("ba\(p.su ? 1 : 0)\(p.piccola ? 1 : 0)\(p.chiusura == nil ? 0 : 1)\(p.avvio == nil ? 0 : 1)")
+        s.append("bo" + Self.due(p.off))
+        s.append("al\(filo.aperta ? 1 : 0)\(filo.fuoco ? 1 : 0)")
+        s.append("as" + Self.due(Double(filo.scala)))
+        s.append("sez" + (g.pila.voceDavanti?.sezione.nome ?? "-"))
+        s.append("n\(g.pila.voci.count)")
+        s.append("nav\(g.naviga.modo)")
+        s.append("bor" + Self.due(Double(g.naviga.bordo)))
+        s.append("P" + Self.due(g.naviga.P))
+        s.append("riv" + Self.due(g.naviga.rivela))
+        s.append("ks\(g.tastiera() ? 1 : 0)")
+        s.append("si\(g.sistemi() ? 1 : 0)")
+        return s.joined(separator: " ")
+    }
+
+    @objc private func passo(_ l: CADisplayLink) {
+        fotogrammi += 1
+        let ora = CACurrentMediaTime()
+        if ultimoFotogramma > 0, ora - ultimoFotogramma > 0.045 { segna("F", String(format: "%.0f", (ora - ultimoFotogramma) * 1000)) }
+        ultimoFotogramma = ora
+        let s = stato()
+        guard s != ultimo else { return }
+        ultimo = s
+        cambiato = ora
+        segna("S", s, ora)
+    }
+
+    // MARK: il robot
+
+    private var numero = 0
+    private(set) var robotMuto = false
+
+    typealias Punto = (t: Double, x: Double, y: Double)
+
+    @discardableResult
+    func comanda(_ corpo: [String: Any], attesa: Double = 15) async -> Bool {
+        guard !robotMuto else { return false }
+        numero += 1
+        let f = Self.cartella.appendingPathComponent("cmd-\(numero).json"), ok = Self.cartella.appendingPathComponent("ok-\(numero).txt")
+        guard let d = try? JSONSerialization.data(withJSONObject: corpo) else { return false }
+        try? d.write(to: f, options: .atomic)
+        let fine = CACurrentMediaTime() + attesa
+        while CACurrentMediaTime() < fine {
+            if let t = try? String(contentsOf: ok, encoding: .utf8), t.hasSuffix(";") {
+                if t.contains("errore") { segna("R", "comando \(numero): " + t) }
+                try? FileManager.default.removeItem(at: ok)
+                return true
+            }
+            try? await Task.sleep(for: .milliseconds(3))
+        }
+        segna("R", "robot muto al comando \(numero)")
+        robotMuto = true
+        return false
+    }
+
+    @discardableResult
+    func dita(_ v: [[Punto]]) async -> Bool {
+        await comanda(["dita": v.map { d in d.map { p in [p.t, p.x, p.y] } }])
+    }
+
+    /// Un dito che va da `a` a `b` in `durata` secondi partendo a `da`, un punto ogni 8 ms; `fermo`: quanto resta fermo prima e dopo.
+    static func strada(_ a: CGPoint, _ b: CGPoint, durata: Double, da: Double = 0, fermo: (Double, Double) = (0.02, 0.02)) -> [Punto] {
+        var v: [Punto] = [(t: da, x: Double(a.x), y: Double(a.y))]
+        let n = max(1, Int((durata / 0.008).rounded()))
+        if a != b {
+            for i in 1...n {
+                let u = Double(i) / Double(n)
+                v.append((t: da + fermo.0 + durata * u, x: Double(a.x) + Double(b.x - a.x) * u, y: Double(a.y) + Double(b.y - a.y) * u))
+            }
+            v.append((t: da + fermo.0 + durata + fermo.1, x: Double(b.x), y: Double(b.y)))
+        } else {
+            v.append((t: da + durata, x: Double(b.x), y: Double(b.y)))
+        }
+        return v
+    }
+
+    /// Un tocco: il dito si appoggia in `p` e, alzandosi, è scivolato di (dx, dy).
+    @discardableResult
+    func tocco(_ p: CGPoint, scivola d: CGPoint = .zero, durata: Double = 0.06) async -> Bool {
+        if d == .zero { return await dita([Self.strada(p, p, durata: durata)]) }
+        return await dita([Self.strada(p, CGPoint(x: p.x + d.x, y: p.y + d.y), durata: durata, fermo: (0.012, 0.004))])
+    }
+
+    func dormi(_ s: Double) async { try? await Task.sleep(for: .milliseconds(Int(s * 1000))) }
+
+    /// Aspetta che niente si muova più (lo stato fermo da `per` secondi).
+    func fermo(per: Double = 0.12, massimo: Double = 2.5) async {
+        let fine = CACurrentMediaTime() + massimo
+        while CACurrentMediaTime() < fine {
+            if CACurrentMediaTime() - cambiato > per { return }
+            await dormi(0.02)
+        }
+    }
+
+    /// Tutto com'era all'inizio: JARVIS davanti, le icone attorno al reattore, niente tab.
+    func pulito() async {
+        guard let g = ganci else { return }
+        if g.tendina().aperta || g.tendina().tira != 0 { g.chiudiTendina() }
+        if g.tastiera() { g.scrivi(false) }
+        if g.naviga.modo != .normale { g.naviga.chiesta = .esci; await fermo(per: 0.3) }
+        if !g.pila.voci.isEmpty { g.chiudiSezioni(); await dormi(0.5) }
+        if g.dock.x != nil { g.dock.lascia() }
+        if Filo.condiviso.aperta { Filo.condiviso.rimandaVia(); await dormi(0.25) }
+        if Pagine.condivisa.su { Pagine.condivisa.chiudi(muto: true); await dormi(0.25) }
+        g.palco.ruota.azzera()
+        if g.palco.fisica.attiva || !g.palco.fisica.fuori { _ = g.palco.comando(.icone) }
+        await fermo()
+        presi = []
+    }
+
+    // MARK: dove stanno le cose
+
+    /// Un punto del disegno del palco (dal centro del reattore) nella finestra.
+    func sulPalco(_ x: Double, _ y: Double) -> CGPoint {
+        guard let g = ganci else { return .zero }
+        let k = g.palco.rett.height / max(1, g.palco.lato)
+        return CGPoint(x: g.palco.rett.midX + CGFloat(x) * k, y: g.palco.rett.midY + CGFloat(y) * k)
+    }
+    func icona(_ k: Int) -> CGPoint {
+        guard let g = ganci, g.palco.angoli.indices.contains(k) else { return .zero }
+        let a = g.palco.angoli[k]
+        return sulPalco(160 * cos(a), 160 * sin(a))
+    }
+
+    // MARK: il giro
+
+    func parti() {
+        guard Self.acceso, collegamento == nil, let w = FasciaAlta.finestra else {
+            if Self.acceso, collegamento == nil { Task { await dormi(0.3); parti() } }
+            return
+        }
+        let l = CADisplayLink(target: self, selector: #selector(passo(_:)))
+        l.preferredFrameRateRange = CAFrameRateRange(minimum: 60, maximum: 120, preferred: 120)
+        l.add(to: .main, forMode: .common)
+        collegamento = l
+        w.addGestureRecognizer(SpiaDita())
+        Task { await giro() }
+    }
+
+    private func quali() -> [String] {
+        let t = (try? String(contentsOf: Self.cartella.appendingPathComponent("prove.txt"), encoding: .utf8)) ?? ""
+        return t.split(whereSeparator: { $0 == "\n" || $0 == "," || $0 == " " }).map(String.init)
+    }
+
+    private func giro() async {
+        segna("I", "regista partito")
+        scarica()
+        await dormi(3)
+        await comanda(["avvisi": 1], attesa: 40)
+        Suoni.sfumaAvvio()                                                    // la voce dell'avvio sfuma: le icone in alto arrivano subito
+        let fine = CACurrentMediaTime() + 40
+        while CACurrentMediaTime() < fine {
+            if let g = ganci, g.palco.fisica.avviata, !g.jarvis.avvioInCorso, g.dock.fila.count == ContentView.postoTesta.totale { break }
+            await dormi(0.2)
+        }
+        await dormi(1)
+        geometria()
+        await comanda(["foto": "inizio"])
+        scarica()
+        for p in quali() where !robotMuto {
+            segna("I", "prova " + p)
+            let t0 = CACurrentMediaTime()
+            await pulito()
+            switch p {
+            case "campioni": await provaCampioni()
+            case "icone": await provaIcone()
+            case "dock": await provaDock()
+            case "vista": await provaVista()
+            case "reattore": await provaReattore()
+            case "pizzico": await provaPizzico()
+            case "cerchi": await provaCerchi()
+            case "bordi": await provaBordi()
+            case "sezione": await provaSezione()
+            case "pila": await provaPila()
+            case "tab": await provaTab()
+            case "chat": await provaChat()
+            case "tastiera": await provaTastiera()
+            case "tendina": await provaTendina()
+            case "censimento": await censimento()
+            default: segna("I", "prova sconosciuta " + p)
+            }
+            segna("I", String(format: "finita %@ in %.1f s, fotogrammi %d", p, CACurrentMediaTime() - t0, fotogrammi))
+            scarica()
+        }
+        await pulito()
+        segna("I", "fine")
+        scarica()
+        try? Data("fine".utf8).write(to: Self.cartella.appendingPathComponent("fine.txt"))
+    }
+
+    private func geometria() {
+        guard let g = ganci, let w = FasciaAlta.finestra else { return }
+        var v: [String: Any] = [:]
+        v["schermo"] = [Double(w.bounds.width), Double(w.bounds.height)]
+        v["sicura"] = [Double(w.safeAreaInsets.top), Double(w.safeAreaInsets.bottom)]
+        v["corona"] = Self.quadro(g.palco.rett)
+        v["lato"] = Double(g.palco.lato)
+        v["dock"] = Self.quadro(g.dock.posto ?? .zero)
+        v["fila"] = g.dock.fila.map { Double($0) }
+        v["bassa"] = Self.quadro(Pagine.condivisa.zona())
+        v["fasciaAlta"] = Self.quadro(GestoFascia.filo.rett)
+        v["fasciaPagine"] = Self.quadro(GestoFascia.pagine.rett)
+        v["chat"] = [Double(Pagine.condivisa.chatAlto ?? 0), Double(Pagine.condivisa.chatBasso ?? 0)]
+        v["sottoIcone"] = Double(Filo.condiviso.sottoIcone)
+        v["nomi"] = g.palco.nomi
+        v["angoli"] = g.palco.angoli
+        esito("geometria", v)
+    }
+
+    static func quadro(_ r: CGRect) -> [Double] {
+        r.isNull || r.isInfinite ? [0, 0, 0, 0] : [Double(r.minX), Double(r.minY), Double(r.width), Double(r.height)]
+    }
+}
+
+/// Ogni tocco che arriva alla finestra, con l'ora del tocco. Non riconosce mai niente.
+private final class SpiaDita: UIGestureRecognizer, UIGestureRecognizerDelegate {
+    init() {
+        super.init(target: nil, action: nil)
+        cancelsTouchesInView = false
+        delaysTouchesBegan = false
+        delaysTouchesEnded = false
+        delegate = self
+    }
+    private func scrivi(_ che: String, _ touches: Set<UITouch>) {
+        for t in touches {
+            let p = t.location(in: nil)
+            RegistaTocco.condiviso.segna("T", che + String(format: " %.1f %.1f arrivato %.4f", Double(p.x), Double(p.y), CACurrentMediaTime()), t.timestamp)
+        }
+    }
+    override func touchesBegan(_ touches: Set<UITouch>, with event: UIEvent) { scrivi("giu", touches) }
+    override func touchesEnded(_ touches: Set<UITouch>, with event: UIEvent) { scrivi("su", touches); if numberOfTouches <= touches.count { state = .failed } }
+    override func touchesCancelled(_ touches: Set<UITouch>, with event: UIEvent) { scrivi("annullato", touches); state = .failed }
+    func gestureRecognizer(_ g: UIGestureRecognizer, shouldRecognizeSimultaneouslyWith altro: UIGestureRecognizer) -> Bool { true }
+}
+#endif

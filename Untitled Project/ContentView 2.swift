@@ -184,6 +184,7 @@ struct ContentView: View {
             .overlay {                                          // -provaBanco costi: il banco degli ologrammi coi dati del mockup
                 if let b = UserDefaults.standard.string(forKey: "provaBanco") { BancoProveOlo(sezione: b) }
             }
+            .overlay { if RegistaTocco.acceso { BancoCampioni() } }
             #endif
             .onChange(of: jarvis.chiudiChiesto) { _, si in       // «Jarvis, chiudi» / «torna»: si torna alla schermata principale
                 guard si else { return }
@@ -289,6 +290,9 @@ struct ContentView: View {
             .onAppear {
                 Aptica.prepara()
                 preparaPalco()                                                              // MARK XVI: icone, cerchi, ruota e dita
+                #if DEBUG && os(iOS)
+                if RegistaTocco.acceso { agganciaRegista() }                                // banco del tocco (solo ramo claude/tocco)
+                #endif
                 MotoreGuida.condiviso.parla = { [jarvis] frase in jarvis.annuncia(frase) }   // build 23: la GUIDA di SATELLITE parla
                 Regia.condivisa.pila = pila                                                 // 12.0 (10): la regia vede le sezioni aperte
                 Regia.condivisa.vai = { strada in regiaVai(strada) }                        // e le muove
@@ -301,7 +305,7 @@ struct ContentView: View {
                 // sottofondo e iOS ne costruisce la schermata: partiva la sequenza d'avvio con la sua musica. Dietro, l'avvio aspetta:
                 // parte solo quando lui apre davvero JARVIS.
                 if UIApplication.shared.applicationState == .background { avvioRimandato = true } else { accendi() }
-                if Portachiavi.leggi().isEmpty, !UserDefaults.standard.bool(forKey: "provaTastiera") { mostraImpostazioni = true; return }
+                if Portachiavi.leggi().isEmpty, !UserDefaults.standard.bool(forKey: "provaTastiera"), !UserDefaults.standard.bool(forKey: "bancoTocco") { mostraImpostazioni = true; return }
                 if primaApertura {
                     primaApertura = false
                     if comandi.richiesta == nil && ascoltaApertura {
@@ -1367,6 +1371,9 @@ struct ContentView: View {
     /// pizzico) non è un tocco sul reattore.
     private func toccaReattore(piccolo: Bool) {
         guard !palco.occupato else { return }
+        #if DEBUG && os(iOS)
+        if RegistaTocco.acceso { RegistaTocco.condiviso.preso("reattore"); return }
+        #endif
         tastiera = false                                   // piccolo: chiude la tastiera e basta
         if !piccolo { jarvis.toccaReattore() }
     }
@@ -1560,6 +1567,9 @@ struct ContentView: View {
         // 4 nov: la lente si spegne sempre quando un'icona apre qualcosa. Sul Mac il puntatore era ancora sopra l'icona quando la
         // sezione la copriva: l'icona restava ingrandita (anche dopo lo swipe veloce); ora le icone tornano sempre allineate.
         if dock.x != nil { dock.lascia() }
+        #if DEBUG && os(iOS)
+        if RegistaTocco.acceso { RegistaTocco.condiviso.dockPreso(i); return }
+        #endif
         switch i {
         case ContentView.postoTesta.app:
             Suoni.tocco(); if telefono { tastiera = false }; scheda = .app
@@ -3249,3 +3259,19 @@ extension View {
     /// L'icona in alto arriva quando tocca a lei (vedi `accendi()`): da destra, o (avvio SINGOLO) al posto del suo ologramma.
     func arrivoTesta(_ posto: Int, arrivate: Int, olo: Bool = false) -> some View { modifier(ArrivoTesta(posto: posto, arrivate: arrivate, olo: olo)) }
 }
+
+#if DEBUG && os(iOS)
+extension ContentView {
+    /// Il banco del tocco (RegistaTocco.swift): quello che il regista legge e rimette a posto. Solo ramo claude/tocco.
+    private func agganciaRegista() {
+        RegistaTocco.condiviso.ganci = GanciTocco(palco: palco, dock: dock, naviga: naviga, pila: pila, jarvis: jarvis,
+                                                  chiudiSezioni: { chiudiTutteLeSezioni() },
+                                                  tendina: { (aperta: tendinaAperta, tira: tendinaTrascina) },
+                                                  chiudiTendina: { chiudiTendina() },
+                                                  tastiera: { tastiera },
+                                                  scrivi: { si in tastiera = si },
+                                                  sistemi: { mostraSistemi })
+        RegistaTocco.condiviso.parti()
+    }
+}
+#endif

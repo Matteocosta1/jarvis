@@ -1,0 +1,3 @@
+# gruppo: prove (RegistaTocco.swift)
+uno: campioni icone dock vista reattore
+due: pizzico cerchi bordi

@@ -1,7 +1,8 @@
 name: Tocco
 
 # 26 dic (il signore: «usa un iPhone virtuale e testalo a fondo»): le dita sul simulatore di Apple. Vive solo sul ramo claude/tocco.
-# Parte SOLO quando il messaggio del commit contiene [tocco…]. Repository pubblico: gratis. Gli esiti li scrive nel ramo claude/tocco-esiti.
+# Parte SOLO quando il messaggio del commit contiene [tocco] (le prove col dito) o [tocco-ricognizione]. Repository pubblico: gratis.
+# Gli esiti li scrive nel ramo tocco-esiti/<giro>-<gruppo>. Le prove di ogni gruppo sono in tools/tocco/prove.txt.
 
 on:
   push:
@@ -60,3 +61,82 @@ jobs:
           R=$(mktemp -d); cd "$R"; git init -q; git config user.name "Banco del tocco"; git config user.email "banco@users.noreply.github.com"
           cp -R "$GITHUB_WORKSPACE/esiti" .; git add -A; git commit -q -m "Esiti del giro ${{ github.run_id }}"
           git push -q "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" "HEAD:refs/heads/tocco-esiti/${{ github.run_id }}"
+
+  gruppi:
+    if: contains(github.event.head_commit.message, '[tocco]')
+    runs-on: ubuntu-latest
+    outputs:
+      lista: ${{ steps.g.outputs.lista }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: g
+        run: |
+          echo "lista=$(grep -v '^#' tools/tocco/prove.txt | grep ':' | cut -d: -f1 | jq -R . | jq -sc .)" >> "$GITHUB_OUTPUT"
+
+  dito:
+    needs: gruppi
+    runs-on: xcode-27
+    timeout-minutes: 100
+    strategy:
+      fail-fast: false
+      max-parallel: 3
+      matrix:
+        gruppo: ${{ fromJSON(needs.gruppi.outputs.lista) }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Accende un iPhone 15 Pro (intanto si compila)
+        run: |
+          mkdir -p esiti /tmp/tocco
+          RT=$(xcrun simctl list runtimes -j | python3 -c "import json,sys; r=[x for x in json.load(sys.stdin)['runtimes'] if x['isAvailable'] and x['platform']=='iOS']; r.sort(key=lambda x:[int(v) for v in x['version'].split('.')]); print(r[-1]['identifier'])")
+          UDID=$(xcrun simctl create "Tocco" com.apple.CoreSimulator.SimDeviceType.iPhone-15-Pro "$RT")
+          echo "UDID=$UDID" >> "$GITHUB_ENV"; echo "$RT $UDID" | tee esiti/simulatore.txt
+          defaults write com.apple.iphonesimulator ConnectHardwareKeyboard -bool false || true
+          (date; xcrun simctl boot "$UDID"; xcrun simctl bootstatus "$UDID" -b; date; touch /tmp/acceso) > /tmp/accende.log 2>&1 &
+          disown
+
+      - name: Compila il robot
+        run: |
+          set -o pipefail
+          mkdir -p robot && ruby tools/tocco/progetto.rb robot
+          xcodebuild build-for-testing -project robot/Dito.xcodeproj -scheme Dito -destination "id=$UDID" -derivedDataPath ddRobot > esiti/robot-build.log 2>&1 || { grep -E "error:|warning:" esiti/robot-build.log | head -40; tail -30 esiti/robot-build.log; exit 1; }
+          grep -E "BUILD" esiti/robot-build.log
+
+      - name: Compila JARVIS (versione di prova)
+        run: |
+          set -o pipefail
+          xcodebuild -project "Untitled Project.xcodeproj" -scheme "Untitled Project" -configuration Debug -destination "id=$UDID" \
+            -derivedDataPath dd CODE_SIGNING_ALLOWED=NO -skipPackagePluginValidation -skipMacroValidation build > app-build.log 2>&1 || { grep -E "error: " app-build.log | sort -u | head -60 | tee esiti/errori.txt; exit 1; }
+          grep -E "BUILD" app-build.log
+
+      - name: Installa
+        run: |
+          for i in $(seq 1 120); do [ -f /tmp/acceso ] && break; sleep 5; done; cat /tmp/accende.log | tail -5
+          APP=$(ls -d dd/Build/Products/Debug-iphonesimulator/*.app | grep -v -i watch | head -1)
+          ID=$(/usr/libexec/PlistBuddy -c "Print CFBundleIdentifier" "$APP/Info.plist"); echo "$ID"
+          xcrun simctl install "$UDID" "$APP"
+          xcrun simctl privacy "$UDID" grant all "$ID" || true
+          xcrun simctl privacy "$UDID" grant contacts "$ID" || true
+          xcrun simctl status_bar "$UDID" override --time "9:41" --batteryLevel 100 --cellularBars 4 || true
+
+      - name: Le prove col dito
+        run: |
+          grep "^${{ matrix.gruppo }}:" tools/tocco/prove.txt | cut -d: -f2 | tr ' ' '\n' | grep . > /tmp/tocco/prove.txt; cat /tmp/tocco/prove.txt
+          set -o pipefail
+          xcodebuild test-without-building -project robot/Dito.xcodeproj -scheme Dito -destination "id=$UDID" -derivedDataPath ddRobot > esiti/robot-giro.log 2>&1 || true
+          tail -5 esiti/robot-giro.log; tail -5 /tmp/tocco/robot.log; grep " I " /tmp/tocco/spia.log | tail -20
+
+      - name: Raccoglie gli esiti
+        if: always()
+        run: |
+          cp /tmp/tocco/robot.log /tmp/tocco/foto-*.jpg /tmp/tocco/censimento-*.json esiti/ 2>/dev/null || true
+          if [ -f /tmp/tocco/spia.log ]; then grep -E "^[0-9.]+ (E|I|R) " /tmp/tocco/spia.log > esiti/esiti.txt || true; gzip -c /tmp/tocco/spia.log > esiti/spia.log.gz; fi
+          for f in ~/Library/Logs/DiagnosticReports/*Untitled* ~/Library/Logs/DiagnosticReports/*JARVIS* ~/Library/Logs/DiagnosticReports/*arvis*; do [ -f "$f" ] && head -c 60000 "$f" > "esiti/crash-$(basename "$f").txt"; done || true
+          ls -la esiti
+
+      - name: Scrive gli esiti
+        if: always()
+        run: |
+          R=$(mktemp -d); cd "$R"; git init -q; git config user.name "Banco del tocco"; git config user.email "banco@users.noreply.github.com"
+          cp -R "$GITHUB_WORKSPACE/esiti" .; git add -A; git commit -q -m "Esiti del giro ${{ github.run_id }} · ${{ matrix.gruppo }}"
+          git push -q "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" "HEAD:refs/heads/tocco-esiti/${{ github.run_id }}-${{ matrix.gruppo }}"
