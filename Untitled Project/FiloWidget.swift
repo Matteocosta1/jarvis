@@ -95,6 +95,9 @@ struct StratoFilo: View {
         // 26 dic: nel primo istante (la testata non è ancora misurata) un valore fisso. Prima si leggeva il margine della finestra: iOS 27 non lo
         // permette mentre disegna, e la tab restava bloccata per sempre, mai più a schermo (visto sull'iPhone virtuale). Su iOS 18 è uguale a prima
         let alto = filo.sottoIcone > 0 ? filo.sottoIcone + 6 : 117
+        #if DEBUG && os(iOS)
+        let _ = ProvaAlta.corpo(filo, visti: visti.count, alto: alto, sezione: suSezione, daParte: daParte)
+        #endif
         ZStack(alignment: .topTrailing) {
             Color.clear
             if !visti.isEmpty || filo.vuota || pronta {

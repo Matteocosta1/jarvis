@@ -82,6 +82,9 @@ struct FasciaTiro: Shape {
 @MainActor
 enum FasciaAlta {
     static var finestra: UIWindow? {
+        #if DEBUG && os(iOS)
+        ProvaAlta.legge()
+        #endif
         let finestre = UIApplication.shared.connectedScenes.compactMap { $0 as? UIWindowScene }.flatMap(\.windows)
         return finestre.first { $0.isKeyWindow } ?? finestre.first
     }
