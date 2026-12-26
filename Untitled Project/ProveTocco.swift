@@ -913,6 +913,114 @@ extension RegistaTocco {
         g.palco.libera(true)
     }
 
+    /// La tab alta coi gesti lenti (il Mac di GitHub consegna pochi movimenti al secondo: un gesto svelto arriva in uno o due scatti) e le novità
+    /// della MARK XVI che su un telefono, vero o finto, non si erano ancora viste: zoom a due dita, posto ai cerchi, rullo dei nomi.
+    func provaLenta() async {
+        guard let g = ganci else { return }
+        let f = Filo.condiviso
+        let corta = "una riga di prova\nuna seconda riga\nuna terza riga"
+        func su() async {
+            if !g.pila.voci.isEmpty { g.chiudiSezioni(); await dormi(1) }
+            if !f.aperta { _ = f.richiama(muto: true); await dormi(0.9) }
+            if !f.fuoco { f.apri(); await dormi(0.6) }
+            presi = []
+        }
+        func davanti() -> String { g.pila.voceDavanti?.sezione.nome ?? "-" }
+        f.mostra("prova-1", titolo: "Prova", riga: corta, sezione: "Meteo", suono: false, resta: true)
+        await dormi(1)
+        // 1 · via con lo swipe che parte da una riga: la sezione non si deve aprire
+        for (durata, fine) in [(0.12, 90.0), (0.2, 90.0), (0.35, 90.0), (0.6, 90.0), (0.9, 90.0), (0.35, 109.0), (0.5, 50.0)] {
+            await su()
+            let q = f.rettScheda
+            await dita([Self.strada(CGPoint(x: Double(q.midX) - 60, y: Double(q.minY) + 84), CGPoint(x: Double(q.midX) + fine, y: Double(q.minY) + 86), durata: durata)])
+            await dormi(1.2)
+            esito("lenta-swipe", ["durata": durata, "fine": fine, "via": !f.aperta, "davanti": davanti(), "presi": presi.joined(separator: ",")])
+        }
+        // 2 · lo zoom: a casa, con un dito fuori, con la tab bassa aperta, sopra una sezione; poi si stringe
+        for caso in ["casa", "fuori", "bassa", "sezione"] {
+            await su()
+            f.scala = 1
+            if caso == "sezione" { await apri(.meteo); await dormi(1) }
+            if caso == "bassa" { Pagine.condivisa.apri(davanti: 0); await dormi(1) }
+            presi = []
+            let q = f.rettScheda, x = Double(q.midX) - 16, y = Double(q.midY)
+            if caso == "fuori" {
+                await dita([Self.strada(CGPoint(x: x, y: y + 10), CGPoint(x: x, y: y - 30), durata: 1.1),
+                            Self.strada(CGPoint(x: x, y: Double(q.maxY) + 30), CGPoint(x: x, y: Double(q.maxY) + 130), durata: 1.1)])
+            } else {
+                await dita([Self.strada(CGPoint(x: x, y: y), CGPoint(x: x - 60, y: y - 6), durata: 1.1), Self.strada(CGPoint(x: x + 32, y: y), CGPoint(x: x + 92, y: y + 6), durata: 1.1)])
+            }
+            await dormi(0.9)
+            let grande = Double(f.scala)
+            await comanda(["foto": "lenta-zoom-" + caso])
+            let r = f.rettScheda, bassa = Pagine.condivisa.su ? Pagine.condivisa.rett : .zero
+            let cx = Double(r.midX), cy = Double(r.minY) + 60
+            await dita([Self.strada(CGPoint(x: cx - 90, y: cy), CGPoint(x: cx - 16, y: cy), durata: 1.1), Self.strada(CGPoint(x: cx + 90, y: cy), CGPoint(x: cx + 16, y: cy), durata: 1.1)])
+            await dormi(0.9)
+            esito("lenta-zoom", ["caso": caso, "grande": grande, "tab": Self.quadro(r), "bassa": Self.quadro(bassa), "piccola": Double(f.scala), "aperta": f.aperta,
+                                 "davanti": davanti(), "presi": presi.joined(separator: ",")])
+            f.scala = 1
+            if Pagine.condivisa.su { Pagine.condivisa.chiudi(muto: true); await dormi(0.6) }
+        }
+        // 3 · un cerchio aperto: PERCEPTION fa sparire la alta, BIOMETRICS stringe la bassa; chiusi, tornano
+        await su()
+        Pagine.condivisa.apri(davanti: 0)
+        await dormi(1)
+        for nome in ["", "PERCEPTION", "chiuso", "BIOMETRICS", "chiuso"] {
+            if nome.isEmpty { _ = g.palco.comando(.cerchi) } else if nome == "chiuso" { _ = g.palco.comando(.chiudi(nil)); await dormi(0.3); _ = g.palco.comando(.cerchi) } else { _ = g.palco.comando(.apri(nome)) }
+            await dormi(1.4)
+            esito("lenta-cerchi", ["passo": nome.isEmpty ? "cerchi" : nome, "alta": TabDaParte.condivise.alta, "bassa": TabDaParte.condivise.bassa, "aperta": f.aperta, "pagine": Pagine.condivisa.su])
+            if nome != "chiuso" { await comanda(["foto": "lenta-" + (nome.isEmpty ? "cerchi" : nome.lowercased())]) }
+        }
+        await comanda(["foto": "lenta-dopo-cerchi"])
+        _ = g.palco.comando(.icone)
+        Pagine.condivisa.chiudi(muto: true)
+        await dormi(1)
+        // 4 · il rullo dei nomi: toccata un'icona in alto la tab scende di 35 punti, poi torna
+        if let p = g.dock.posto, g.dock.fila.count > 3 {
+            await su()
+            let prima = Double(f.rettScheda.minY)
+            await tocco(CGPoint(x: Double(g.dock.fila[3]), y: Double(p.midY)))
+            await dormi(0.7)
+            let durante = Double(f.rettScheda.minY)
+            await comanda(["foto": "lenta-rullo"])
+            g.dock.lascia()
+            await dormi(0.9)
+            esito("lenta-rullo", ["prima": prima, "durante": durante, "dopo": Double(f.rettScheda.minY)])
+        }
+        // 5 · la lista lunga scorre
+        f.mostra("prova-1", titolo: "Prova", riga: (1...16).map { "riga numero \($0) della prova" }.joined(separator: "\n"), sezione: "Meteo", suono: false, resta: true)
+        await dormi(1)
+        for x in [16.0, 60, 106, 160, 200] {
+            await su()
+            let q = f.rettScheda
+            guard let l = listaIn(q) else { esito("lenta-scorre", ["errore": "nessuna lista"]); break }
+            l.setContentOffset(.zero, animated: false)
+            await dormi(0.2)
+            await dita([Self.strada(CGPoint(x: Double(q.minX) + x, y: Double(q.maxY) - 26), CGPoint(x: Double(q.minX) + x + 3, y: Double(q.maxY) - 146), durata: 0.9)])
+            await dormi(0.4)
+            esito("lenta-scorre", ["x": x, "punti": Double(l.contentOffset.y), "aperta": f.aperta, "davanti": davanti()])
+        }
+        // 6 · la pressione lunga fissa, il tocco sulla testata non apre niente, lo swipe a sinistra chiude l'argomento
+        f.mostra("prova-1", titolo: "Prova", riga: corta, sezione: "Meteo", suono: false, resta: true)
+        await su()
+        let q = f.rettScheda
+        await dita([[(t: 0.0, x: Double(q.midX), y: Double(q.minY) + 84), (t: 0.9, x: Double(q.midX), y: Double(q.minY) + 84)]])
+        await dormi(0.8)
+        esito("lenta-fissa", ["fisso": f.visti.first?.fisso ?? false, "davanti": davanti()])
+        await su()
+        await tocco(CGPoint(x: Double(q.minX) + 120, y: Double(q.minY) + 58))
+        await dormi(0.9)
+        esito("lenta-testata", ["davanti": davanti(), "presi": presi.joined(separator: ","), "aperta": f.aperta])
+        await su()
+        await dita([Self.strada(CGPoint(x: Double(q.midX) + 60, y: Double(q.minY) + 84), CGPoint(x: Double(q.midX) - 60, y: Double(q.minY) + 86), durata: 0.7)])
+        await dormi(1)
+        esito("lenta-sinistra", ["argomenti": f.visti.count, "davanti": davanti(), "presi": presi.joined(separator: ",")])
+        _ = f.togliTutti()
+        if f.aperta { f.rimandaVia() }
+        await dormi(0.6)
+    }
+
     /// La tab alta col dito vero (26 dic sera: prima di oggi sul simulatore non era mai comparsa): via con lo swipe, richiamo dal bordo,
     /// zoom a due dita (tutte e due dentro, una dentro e una fuori), il tocco sulla riga.
     func provaAlta() async {
