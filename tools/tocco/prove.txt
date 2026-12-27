@@ -1,4 +1,3 @@
 # gruppo: prove (RegistaTocco.swift) @ramo da compilare · con [tocco-insieme] i gruppi che finiscono con 18 girano solo su iOS 18
 icone18: icone dock cerchi @claude/tocco-dopo
-dita18: pizzico reattore vista chat tastiera @claude/tocco-dopo
 resto18: tab alta mail pagina fasce svelta @claude/tocco-dopo
