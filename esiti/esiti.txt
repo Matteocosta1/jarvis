@@ -1,0 +1,156 @@
+333.5231 I regista partito
+341.7056 E {"angoli":[2.3561944901923448,2.5446900494077322,2.7331856086231197,2.9216811678385071,3.1101767270538945,3.2986722862692819,3.7384952577718527,3.9269908169872401,4.1154863762026279,4.3039819354180153,4.4924774946334027,4.9323004661359739,5.1207960253513614,5.3092915845667488,5.4977871437821362,5.6862827029975236,6.1261056745000948,6.3146012337154822,6.5030967929308696,6.691592352146257,6.8800879113616444,7.0685834705770318,7.476990515543708,7.6654860747590954,7.8539816339744828,8.0424771931898711,8.2309727524052576],"bassa":[10,425,117,150],"chat":[611.5,754],"corona":[-4.8500000000000227,143.16666666666666,402.70000000000016,372],"dock":[209.66666666666666,83,172.33333333333329,34.333333333333329],"fasciaAlta":[359.85000000000008,119.16666666666666,38,105.18465914023201],"fasciaPagine":[0,385,64,230],"fila":[220.66666666666666,242.66666666666666,264.5,286.33333333333331,308.66666666666663,330.33333333333337,350.16666666666663,370.83333333333326],"lato":372,"nomi":["Diario","Confidente","Vitals","Sonno","Cuore","Trainer","Briefing","Meteo","Email","Messaggi","Spesa","Occhi","Cucina","Scanner","Shazam","Foto","Ricordi","Interprete","Browser","Serata","Telefono","LiDAR","Sentinella","Profiler","Wiretap","Satellite","Bea"],"prova":"geometria","schermo":[393,852],"sicura":[59,34],"sottoIcone":117.16666666666666}
+342.0281 I prova tasti
+343.6850 E {"piccola":false,"prova":"misure-bassa","rigaMin":125,"tab":[10,425,125,150],"tasti":[84,454.5,44,11],"zona":[10,425,125,150]}
+344.8337 E {"piccola":true,"prova":"misure-bassa","rigaMin":125,"tab":[10,425,125,72],"tasti":[84,454.5,44,11],"zona":[10,425,125,150]}
+346.3675 E {"conClick":0,"dx":0,"dy":0,"fatto":"chiudi","leggeri":0,"prova":"tasti-bassa","tasto":"chiudi"}
+348.6356 E {"conClick":0,"dx":-7.5,"dy":0,"fatto":"chiudi","leggeri":0,"prova":"tasti-bassa","tasto":"chiudi"}
+350.8819 E {"conClick":0,"dx":7.5,"dy":0,"fatto":"chiudi","leggeri":0,"prova":"tasti-bassa","tasto":"chiudi"}
+353.1360 E {"conClick":0,"dx":0,"dy":-18,"fatto":"chiudi","leggeri":0,"prova":"tasti-bassa","tasto":"chiudi"}
+355.3525 E {"conClick":0,"dx":0,"dy":11,"fatto":"apri","leggeri":0,"prova":"tasti-bassa","tasto":"chiudi"}
+356.2526 E {"conClick":0,"dx":-7.5,"dy":-14,"fatto":"chiudi","leggeri":0,"prova":"tasti-bassa","tasto":"chiudi"}
+358.5227 E {"conClick":0,"dx":7.5,"dy":10,"fatto":"apri","leggeri":0,"prova":"tasti-bassa","tasto":"chiudi"}
+359.4343 E {"conClick":0,"dx":0,"dy":0,"fatto":"riduci","leggeri":1,"prova":"tasti-bassa","tasto":"riduci"}
+360.9243 E {"conClick":0,"dx":-7.5,"dy":0,"fatto":"riduci","leggeri":1,"prova":"tasti-bassa","tasto":"riduci"}
+362.4351 E {"conClick":0,"dx":7.5,"dy":0,"fatto":"riduci","leggeri":1,"prova":"tasti-bassa","tasto":"riduci"}
+364.0489 E {"conClick":0,"dx":0,"dy":-18,"fatto":"riduci","leggeri":1,"prova":"tasti-bassa","tasto":"riduci"}
+365.5521 E {"conClick":0,"dx":0,"dy":11,"fatto":"apri","leggeri":0,"prova":"tasti-bassa","tasto":"riduci"}
+366.4386 E {"conClick":0,"dx":-7.5,"dy":-14,"fatto":"riduci","leggeri":1,"prova":"tasti-bassa","tasto":"riduci"}
+368.0293 E {"conClick":0,"dx":7.5,"dy":10,"fatto":"apri","leggeri":0,"prova":"tasti-bassa","tasto":"riduci"}
+369.4925 E {"conClick":0,"dx":0,"dy":0,"fatto":"apri","leggeri":1,"prova":"tasti-bassa","tasto":"apri"}
+371.0015 E {"conClick":0,"dx":-7.5,"dy":0,"fatto":"apri","leggeri":1,"prova":"tasti-bassa","tasto":"apri"}
+372.5053 E {"conClick":0,"dx":7.5,"dy":0,"fatto":"apri","leggeri":1,"prova":"tasti-bassa","tasto":"apri"}
+374.0212 E {"conClick":0,"dx":0,"dy":-18,"fatto":"apri","leggeri":1,"prova":"tasti-bassa","tasto":"apri"}
+375.5266 E {"conClick":0,"dx":0,"dy":11,"fatto":"apri","leggeri":0,"prova":"tasti-bassa","tasto":"apri"}
+376.9835 E {"conClick":0,"dx":-7.5,"dy":-14,"fatto":"apri","leggeri":1,"prova":"tasti-bassa","tasto":"apri"}
+378.4914 E {"conClick":0,"dx":7.5,"dy":10,"fatto":"apri","leggeri":0,"prova":"tasti-bassa","tasto":"apri"}
+380.1983 E {"grande":true,"prova":"misure-alta","tab":[176,123.33333333333333,212,146],"tasti":[316,149.33333333333331,64,16]}
+381.2289 E {"grande":false,"prova":"misure-alta","tab":[176,123.33333333333333,212,88.999999999999986],"tasti":[316,149.33333333333331,64,16]}
+382.7135 E {"conClick":0,"dx":0,"dy":0,"fatto":"chiudi","leggeri":0,"prova":"tasti-alta","tasto":"chiudi"}
+384.9903 E {"conClick":0,"dx":-11,"dy":0,"fatto":"chiudi","leggeri":0,"prova":"tasti-alta","tasto":"chiudi"}
+387.4061 E {"conClick":0,"dx":11,"dy":0,"fatto":"chiudi","leggeri":0,"prova":"tasti-alta","tasto":"chiudi"}
+389.6614 E {"conClick":0,"dx":0,"dy":-16,"fatto":"chiudi","leggeri":0,"prova":"tasti-alta","tasto":"chiudi"}
+391.9077 E {"conClick":0,"dx":0,"dy":13,"fatto":"chiudi","leggeri":0,"prova":"tasti-alta","tasto":"chiudi"}
+394.1822 E {"conClick":0,"dx":0,"dy":0,"fatto":"riduci","leggeri":1,"prova":"tasti-alta","tasto":"riduci"}
+395.6798 E {"conClick":0,"dx":-11,"dy":0,"fatto":"riduci","leggeri":1,"prova":"tasti-alta","tasto":"riduci"}
+397.1928 E {"conClick":0,"dx":11,"dy":0,"fatto":"riduci","leggeri":1,"prova":"tasti-alta","tasto":"riduci"}
+398.6770 E {"conClick":0,"dx":0,"dy":-16,"fatto":"riduci","leggeri":1,"prova":"tasti-alta","tasto":"riduci"}
+400.1611 E {"conClick":0,"dx":0,"dy":13,"fatto":"riduci","leggeri":1,"prova":"tasti-alta","tasto":"riduci"}
+401.1518 E {"conClick":0,"dx":0,"dy":0,"fatto":"apri","leggeri":1,"prova":"tasti-alta","tasto":"apri"}
+402.6375 E {"conClick":0,"dx":-11,"dy":0,"fatto":"apri","leggeri":1,"prova":"tasti-alta","tasto":"apri"}
+404.1344 E {"conClick":0,"dx":11,"dy":0,"fatto":"apri","leggeri":1,"prova":"tasti-alta","tasto":"apri"}
+405.6236 E {"conClick":0,"dx":0,"dy":-16,"fatto":"apri","leggeri":1,"prova":"tasti-alta","tasto":"apri"}
+407.0862 E {"conClick":0,"dx":0,"dy":13,"fatto":"apri","leggeri":1,"prova":"tasti-alta","tasto":"apri"}
+419.1843 E {"conClick":0,"dove":"sos","leggeri":1,"prova":"tocco-leggero","rett":[16.100000000000001,598.70000000000005,361,70]}
+431.3999 E {"conClick":0,"dove":"mail","leggeri":1,"prova":"tocco-leggero","rett":[201.5,656,175.69999999999999,48]}
+438.3589 E {"conClick":0,"dove":"CHIAMA BEA","fatto":"apre tel","leggeri":1,"prova":"tocco-leggero","rett":[24,569.29999999999995,345,60]}
+440.2554 E {"conClick":0,"dove":"PORTAMI DA LEI","fatto":"apre https","leggeri":1,"prova":"tocco-leggero","rett":[24,651.29999999999995,345,60]}
+441.9030 E {"conClick":0,"dove":"Chiama il 112","fatto":"","leggeri":1,"prova":"tocco-leggero","rett":[71.700000000000003,733.29999999999995,249.69999999999999,15.699999999999999]}
+448.1571 E {"conClick":0,"dove":"reattore piccolo","dx":-8,"leggeri":1,"prova":"tocco-leggero","rett":[212.90000000000001,89.299999999999997,19.5,19.5],"tastiera":false}
+452.1251 E {"conClick":0,"dove":"reattore piccolo","dx":0,"leggeri":0,"prova":"tocco-leggero","rett":[212.90000000000001,89.299999999999997,19.5,19.5],"tastiera":true}
+456.3824 E {"conClick":0,"dove":"reattore piccolo","dx":8,"leggeri":1,"prova":"tocco-leggero","rett":[212.90000000000001,89.299999999999997,19.5,19.5],"tastiera":true}
+463.9571 E {"conClick":0,"dove":"Apri la pagina","leggeri":1,"prova":"tocco-leggero","rett":[8,53.700000000000003,44.700000000000003,44]}
+464.5736 I finita tasti in 122.5 s, fotogrammi 6068
+464.5770 I prova tasti
+466.9024 E {"piccola":false,"prova":"misure-bassa","rigaMin":125,"tab":[10,425,125,150],"tasti":[84,454.5,44,11],"zona":[10,425,125,150]}
+468.6484 E {"piccola":true,"prova":"misure-bassa","rigaMin":125,"tab":[10,425,125,72],"tasti":[84,454.5,44,11],"zona":[10,425,125,150]}
+470.3860 E {"conClick":0,"dx":0,"dy":0,"fatto":"chiudi","leggeri":0,"prova":"tasti-bassa","tasto":"chiudi"}
+472.6708 E {"conClick":0,"dx":-7.5,"dy":0,"fatto":"chiudi","leggeri":0,"prova":"tasti-bassa","tasto":"chiudi"}
+475.1857 E {"conClick":0,"dx":7.5,"dy":0,"fatto":"chiudi","leggeri":0,"prova":"tasti-bassa","tasto":"chiudi"}
+477.8467 E {"conClick":0,"dx":0,"dy":-18,"fatto":"chiudi","leggeri":0,"prova":"tasti-bassa","tasto":"chiudi"}
+480.1118 E {"conClick":0,"dx":0,"dy":11,"fatto":"apri","leggeri":0,"prova":"tasti-bassa","tasto":"chiudi"}
+481.1430 E {"conClick":0,"dx":-7.5,"dy":-14,"fatto":"chiudi","leggeri":0,"prova":"tasti-bassa","tasto":"chiudi"}
+483.3506 E {"conClick":0,"dx":7.5,"dy":10,"fatto":"apri","leggeri":0,"prova":"tasti-bassa","tasto":"chiudi"}
+484.2336 E {"conClick":0,"dx":0,"dy":0,"fatto":"riduci","leggeri":1,"prova":"tasti-bassa","tasto":"riduci"}
+485.7675 E {"conClick":0,"dx":-7.5,"dy":0,"fatto":"riduci","leggeri":1,"prova":"tasti-bassa","tasto":"riduci"}
+487.2630 E {"conClick":0,"dx":7.5,"dy":0,"fatto":"riduci","leggeri":1,"prova":"tasti-bassa","tasto":"riduci"}
+488.7510 E {"conClick":0,"dx":0,"dy":-18,"fatto":"riduci","leggeri":1,"prova":"tasti-bassa","tasto":"riduci"}
+490.2975 E {"conClick":0,"dx":0,"dy":11,"fatto":"apri","leggeri":0,"prova":"tasti-bassa","tasto":"riduci"}
+491.2236 E {"conClick":0,"dx":-7.5,"dy":-14,"fatto":"riduci","leggeri":1,"prova":"tasti-bassa","tasto":"riduci"}
+492.7882 E {"conClick":0,"dx":7.5,"dy":10,"fatto":"apri","leggeri":0,"prova":"tasti-bassa","tasto":"riduci"}
+494.3782 E {"conClick":0,"dx":0,"dy":0,"fatto":"apri","leggeri":1,"prova":"tasti-bassa","tasto":"apri"}
+495.8584 E {"conClick":0,"dx":-7.5,"dy":0,"fatto":"apri","leggeri":1,"prova":"tasti-bassa","tasto":"apri"}
+497.3236 E {"conClick":0,"dx":7.5,"dy":0,"fatto":"apri","leggeri":1,"prova":"tasti-bassa","tasto":"apri"}
+498.8105 E {"conClick":0,"dx":0,"dy":-18,"fatto":"apri","leggeri":1,"prova":"tasti-bassa","tasto":"apri"}
+500.3283 E {"conClick":0,"dx":0,"dy":11,"fatto":"apri","leggeri":0,"prova":"tasti-bassa","tasto":"apri"}
+501.8393 E {"conClick":0,"dx":-7.5,"dy":-14,"fatto":"apri","leggeri":1,"prova":"tasti-bassa","tasto":"apri"}
+503.3327 E {"conClick":0,"dx":7.5,"dy":10,"fatto":"apri","leggeri":0,"prova":"tasti-bassa","tasto":"apri"}
+505.3794 E {"grande":true,"prova":"misure-alta","tab":[176,123.33333333333333,212,146],"tasti":[316,149.33333333333331,64,16]}
+506.4244 E {"grande":false,"prova":"misure-alta","tab":[176,123.33333333333333,212,88.999999999999986],"tasti":[316,149.33333333333331,64,16]}
+507.9525 E {"conClick":0,"dx":0,"dy":0,"fatto":"chiudi","leggeri":0,"prova":"tasti-alta","tasto":"chiudi"}
+510.1129 E {"conClick":0,"dx":-11,"dy":0,"fatto":"chiudi","leggeri":0,"prova":"tasti-alta","tasto":"chiudi"}
+512.4283 E {"conClick":0,"dx":11,"dy":0,"fatto":"chiudi","leggeri":0,"prova":"tasti-alta","tasto":"chiudi"}
+514.6926 E {"conClick":0,"dx":0,"dy":-16,"fatto":"chiudi","leggeri":0,"prova":"tasti-alta","tasto":"chiudi"}
+516.9532 E {"conClick":0,"dx":0,"dy":13,"fatto":"chiudi","leggeri":0,"prova":"tasti-alta","tasto":"chiudi"}
+519.4448 E {"conClick":0,"dx":0,"dy":0,"fatto":"riduci","leggeri":1,"prova":"tasti-alta","tasto":"riduci"}
+521.1100 E {"conClick":0,"dx":-11,"dy":0,"fatto":"riduci","leggeri":1,"prova":"tasti-alta","tasto":"riduci"}
+522.6120 E {"conClick":0,"dx":11,"dy":0,"fatto":"riduci","leggeri":1,"prova":"tasti-alta","tasto":"riduci"}
+524.0779 E {"conClick":0,"dx":0,"dy":-16,"fatto":"riduci","leggeri":1,"prova":"tasti-alta","tasto":"riduci"}
+525.6106 E {"conClick":0,"dx":0,"dy":13,"fatto":"riduci","leggeri":1,"prova":"tasti-alta","tasto":"riduci"}
+526.4698 E {"conClick":0,"dx":0,"dy":0,"fatto":"apri","leggeri":1,"prova":"tasti-alta","tasto":"apri"}
+527.9630 E {"conClick":0,"dx":-11,"dy":0,"fatto":"apri","leggeri":1,"prova":"tasti-alta","tasto":"apri"}
+529.4644 E {"conClick":0,"dx":11,"dy":0,"fatto":"apri","leggeri":1,"prova":"tasti-alta","tasto":"apri"}
+530.9150 E {"conClick":0,"dx":0,"dy":-16,"fatto":"apri","leggeri":1,"prova":"tasti-alta","tasto":"apri"}
+532.4083 E {"conClick":0,"dx":0,"dy":13,"fatto":"apri","leggeri":1,"prova":"tasti-alta","tasto":"apri"}
+544.7123 E {"conClick":0,"dove":"sos","leggeri":1,"prova":"tocco-leggero","rett":[16.100000000000001,598.70000000000005,361,70]}
+559.2737 E {"conClick":0,"dove":"mail","leggeri":1,"prova":"tocco-leggero","rett":[201.5,656,175.69999999999999,48]}
+566.9073 E {"conClick":0,"dove":"CHIAMA BEA","fatto":"apre tel","leggeri":1,"prova":"tocco-leggero","rett":[24,569.29999999999995,345,60]}
+569.1045 E {"conClick":0,"dove":"PORTAMI DA LEI","fatto":"apre https","leggeri":1,"prova":"tocco-leggero","rett":[24,651.29999999999995,345,60]}
+571.3143 E {"conClick":0,"dove":"Chiama il 112","fatto":"","leggeri":1,"prova":"tocco-leggero","rett":[71.700000000000003,733.29999999999995,249.69999999999999,15.699999999999999]}
+578.1637 E {"conClick":0,"dove":"reattore piccolo","dx":-8,"leggeri":1,"prova":"tocco-leggero","rett":[212.90000000000001,89.299999999999997,19.5,19.5],"tastiera":false}
+583.2838 E {"conClick":0,"dove":"reattore piccolo","dx":0,"leggeri":0,"prova":"tocco-leggero","rett":[212.90000000000001,89.299999999999997,19.5,19.5],"tastiera":true}
+587.7553 E {"conClick":0,"dove":"reattore piccolo","dx":8,"leggeri":1,"prova":"tocco-leggero","rett":[212.90000000000001,89.299999999999997,19.5,19.5],"tastiera":true}
+594.7134 E {"conClick":0,"dove":"Apri la pagina","leggeri":1,"prova":"tocco-leggero","rett":[8,53.700000000000003,44.700000000000003,44]}
+595.3503 I finita tasti in 130.8 s, fotogrammi 11918
+595.3535 I prova tasti
+597.0269 E {"piccola":false,"prova":"misure-bassa","rigaMin":125,"tab":[10,425,125,150],"tasti":[84,454.5,44,11],"zona":[10,425,125,150]}
+597.9276 E {"piccola":true,"prova":"misure-bassa","rigaMin":125,"tab":[10,425,125,72],"tasti":[84,454.5,44,11],"zona":[10,425,125,150]}
+599.6940 E {"conClick":0,"dx":0,"dy":0,"fatto":"chiudi","leggeri":0,"prova":"tasti-bassa","tasto":"chiudi"}
+602.5326 E {"conClick":0,"dx":-7.5,"dy":0,"fatto":"chiudi","leggeri":0,"prova":"tasti-bassa","tasto":"chiudi"}
+604.8008 E {"conClick":0,"dx":7.5,"dy":0,"fatto":"chiudi","leggeri":0,"prova":"tasti-bassa","tasto":"chiudi"}
+607.0241 E {"conClick":0,"dx":0,"dy":-18,"fatto":"chiudi","leggeri":0,"prova":"tasti-bassa","tasto":"chiudi"}
+609.2874 E {"conClick":0,"dx":0,"dy":11,"fatto":"apri","leggeri":0,"prova":"tasti-bassa","tasto":"chiudi"}
+610.2211 E {"conClick":0,"dx":-7.5,"dy":-14,"fatto":"chiudi","leggeri":0,"prova":"tasti-bassa","tasto":"chiudi"}
+612.5659 E {"conClick":0,"dx":7.5,"dy":10,"fatto":"apri","leggeri":0,"prova":"tasti-bassa","tasto":"chiudi"}
+613.4487 E {"conClick":0,"dx":0,"dy":0,"fatto":"riduci","leggeri":1,"prova":"tasti-bassa","tasto":"riduci"}
+614.9632 E {"conClick":0,"dx":-7.5,"dy":0,"fatto":"riduci","leggeri":1,"prova":"tasti-bassa","tasto":"riduci"}
+616.4646 E {"conClick":0,"dx":7.5,"dy":0,"fatto":"riduci","leggeri":1,"prova":"tasti-bassa","tasto":"riduci"}
+618.0139 E {"conClick":0,"dx":0,"dy":-18,"fatto":"riduci","leggeri":1,"prova":"tasti-bassa","tasto":"riduci"}
+619.5221 E {"conClick":0,"dx":0,"dy":11,"fatto":"apri","leggeri":0,"prova":"tasti-bassa","tasto":"riduci"}
+620.4362 E {"conClick":0,"dx":-7.5,"dy":-14,"fatto":"riduci","leggeri":1,"prova":"tasti-bassa","tasto":"riduci"}
+622.0406 E {"conClick":0,"dx":7.5,"dy":10,"fatto":"apri","leggeri":0,"prova":"tasti-bassa","tasto":"riduci"}
+623.5829 E {"conClick":0,"dx":0,"dy":0,"fatto":"apri","leggeri":1,"prova":"tasti-bassa","tasto":"apri"}
+625.1271 E {"conClick":0,"dx":-7.5,"dy":0,"fatto":"apri","leggeri":1,"prova":"tasti-bassa","tasto":"apri"}
+626.6659 E {"conClick":0,"dx":7.5,"dy":0,"fatto":"apri","leggeri":1,"prova":"tasti-bassa","tasto":"apri"}
+628.1640 E {"conClick":0,"dx":0,"dy":-18,"fatto":"apri","leggeri":1,"prova":"tasti-bassa","tasto":"apri"}
+629.8419 E {"conClick":0,"dx":0,"dy":11,"fatto":"apri","leggeri":0,"prova":"tasti-bassa","tasto":"apri"}
+631.3237 E {"conClick":0,"dx":-7.5,"dy":-14,"fatto":"apri","leggeri":1,"prova":"tasti-bassa","tasto":"apri"}
+632.8304 E {"conClick":0,"dx":7.5,"dy":10,"fatto":"apri","leggeri":0,"prova":"tasti-bassa","tasto":"apri"}
+634.8372 E {"grande":true,"prova":"misure-alta","tab":[176,123.33333333333333,212,146],"tasti":[316,149.33333333333331,64,16]}
+635.8250 E {"grande":false,"prova":"misure-alta","tab":[176,123.33333333333333,212,88.999999999999986],"tasti":[316,149.33333333333331,64,16]}
+637.4237 E {"conClick":0,"dx":0,"dy":0,"fatto":"chiudi","leggeri":0,"prova":"tasti-alta","tasto":"chiudi"}
+639.6122 E {"conClick":0,"dx":-11,"dy":0,"fatto":"chiudi","leggeri":0,"prova":"tasti-alta","tasto":"chiudi"}
+641.8440 E {"conClick":0,"dx":11,"dy":0,"fatto":"chiudi","leggeri":0,"prova":"tasti-alta","tasto":"chiudi"}
+644.1197 E {"conClick":0,"dx":0,"dy":-16,"fatto":"chiudi","leggeri":0,"prova":"tasti-alta","tasto":"chiudi"}
+646.4027 E {"conClick":0,"dx":0,"dy":13,"fatto":"chiudi","leggeri":0,"prova":"tasti-alta","tasto":"chiudi"}
+648.6243 E {"conClick":0,"dx":0,"dy":0,"fatto":"riduci","leggeri":1,"prova":"tasti-alta","tasto":"riduci"}
+650.1113 E {"conClick":0,"dx":-11,"dy":0,"fatto":"riduci","leggeri":1,"prova":"tasti-alta","tasto":"riduci"}
+651.6458 E {"conClick":0,"dx":11,"dy":0,"fatto":"riduci","leggeri":1,"prova":"tasti-alta","tasto":"riduci"}
+653.1796 E {"conClick":0,"dx":0,"dy":-16,"fatto":"riduci","leggeri":1,"prova":"tasti-alta","tasto":"riduci"}
+654.7244 E {"conClick":0,"dx":0,"dy":13,"fatto":"riduci","leggeri":1,"prova":"tasti-alta","tasto":"riduci"}
+655.6029 E {"conClick":0,"dx":0,"dy":0,"fatto":"apri","leggeri":1,"prova":"tasti-alta","tasto":"apri"}
+657.0990 E {"conClick":0,"dx":-11,"dy":0,"fatto":"apri","leggeri":1,"prova":"tasti-alta","tasto":"apri"}
+658.6578 E {"conClick":0,"dx":11,"dy":0,"fatto":"apri","leggeri":1,"prova":"tasti-alta","tasto":"apri"}
+660.1318 E {"conClick":0,"dx":0,"dy":-16,"fatto":"apri","leggeri":1,"prova":"tasti-alta","tasto":"apri"}
+661.6152 E {"conClick":0,"dx":0,"dy":13,"fatto":"apri","leggeri":1,"prova":"tasti-alta","tasto":"apri"}
+673.0863 E {"conClick":0,"dove":"sos","leggeri":1,"prova":"tocco-leggero","rett":[16.100000000000001,598.70000000000005,361,70]}
+685.5957 E {"conClick":0,"dove":"mail","leggeri":1,"prova":"tocco-leggero","rett":[201.5,656,175.69999999999999,48]}
+692.4568 E {"conClick":0,"dove":"CHIAMA BEA","fatto":"apre tel","leggeri":1,"prova":"tocco-leggero","rett":[24,569.29999999999995,345,60]}
+694.1378 E {"conClick":0,"dove":"PORTAMI DA LEI","fatto":"apre https","leggeri":1,"prova":"tocco-leggero","rett":[24,651.29999999999995,345,60]}
+695.7814 E {"conClick":0,"dove":"Chiama il 112","fatto":"","leggeri":1,"prova":"tocco-leggero","rett":[71.700000000000003,733.29999999999995,249.69999999999999,15.699999999999999]}
+701.2707 E {"conClick":0,"dove":"reattore piccolo","dx":-8,"leggeri":1,"prova":"tocco-leggero","rett":[212.90000000000001,89.299999999999997,19.5,19.5],"tastiera":false}
+705.1927 E {"conClick":0,"dove":"reattore piccolo","dx":0,"leggeri":0,"prova":"tocco-leggero","rett":[212.90000000000001,89.299999999999997,19.5,19.5],"tastiera":true}
+709.0523 E {"conClick":0,"dove":"reattore piccolo","dx":8,"leggeri":1,"prova":"tocco-leggero","rett":[212.90000000000001,89.299999999999997,19.5,19.5],"tastiera":true}
+715.0676 E {"conClick":0,"dove":"Apri la pagina","leggeri":1,"prova":"tocco-leggero","rett":[8,53.700000000000003,44.700000000000003,44]}
+715.6882 I finita tasti in 120.3 s, fotogrammi 17683
+715.7001 I fine
