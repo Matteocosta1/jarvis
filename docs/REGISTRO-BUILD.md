@@ -5499,3 +5499,20 @@ Nessun codice cambiato, niente build nuova, 0 $. L'app è quella già compilata 
 - **Righe del robot che sembrano errori e non lo sono:** il primo tocco dentro un cerchio appena aperto (il robot tocca mentre si sta aprendo, uguale su iOS 27); `chat-scorre` a y 625 (12 punti sopra la cornice della chat); `tab-alta-scorre` a x 204 (fuori dalla lista); `pagina-lato` «no» da 120 punti in su (la pagina cambia
   subito dopo il controllo); `tab-bassa-carta` 3, 5 e 6 (le pagine si stanno ancora chiudendo). Gli swipe di 60 punti in 0,15 s fra le sezioni tornano indietro, 6 su 6: su iOS 27 passavano, ma lì il dito arrivava in 0,08 s. È la soglia di sempre.
 - **Resta aperto:** il reattore piccolo con la tastiera aperta (secondo tocco di fila), da provare sul suo telefono.
+
+## 28 dic 2026, 00:50 · 16.0 (1) · L'AVVIO: ACCANTO AD AVVIO IL NOME DELLA SEZIONE CHE SI ACCENDE (il signore, 27 dic 23:10: «vorrei che fosse fatta meglio quell'animazione di scritte che ruotano sotto la scritta Jarvis… così non mi piace, ruota un po' senza senso»; 23:47, provate tre strade nel mockup: «nomi», «producila»)
+Il numero resta 16.0 (1): sul telefono non risulta arrivata (ultime misure della 15.0 (34), 22 dic; nessun gettone per le chiamate). iPhone, Mac e orologio. 0 $.
+- **Prima:** a ogni click delle icone due lettere di AVVIO SISTEMI diventavano un segno a caso (27 volte in tre secondi), e i passaggi a SISTEMI IN LINEA e MARK XVI si decodificavano coi segni a caso.
+- **Ora (NOMI):** AVVIO sta fermo e accanto c'è il nome della sezione che si accende in quel click (DIARIO, CONFIDENTE… BEA), con un lampo che si spegne in 0,2 s. Poi SISTEMI IN LINEA si scrive da sinistra e lascia il posto a MARK XVI. Nessuna lettera a caso.
+  Suoni, tempi, icone e ologrammi non sono stati toccati. Gli ultimi undici nomi passano ogni 52 ms (la raffica della musica): si vedono, non si leggono tutti; lui lo sa e l'ha scelta così.
+- **All'orologio:** stessa riga, coi nomi delle sue 26 icone sui loro click; finite le icone resta AVVIO SISTEMI, che sparisce quando la voce dice «Systems», e SISTEMI IN LINEA si scrive fino a «operational», col lampo di sempre. J.A.R.V.I.S. e MARK XVI al polso si scrivono ancora coi segni a caso:
+  non li ha nominati, non toccati.
+- **Le cuffie** accanto alla MARK arrivano 0,65 s dopo, a MARK scritta: prima si sarebbero sovrapposte alla scritta che se ne va.
+- **Nel codice:** `ScrittaAvvio` (in `AvvioOlografico.swift`, al posto di `TestoDecodificato`), i tempi in `PassiScritta.swift` (uno solo per iPhone e orologio, gli stessi del mockup, confrontati numero per numero), `TestaPolso.sistemi` al polso. A scritta ferma non si disegna più niente.
+- **Il mockup:** «JARVIS Avvio» (copia di «JARVIS Prove», che resta fermo): riga SCRITTA con CARICA, NOMI, LUCE e OGGI; parte già con NOMI.
+- **Provato:** `tutto.sh` tutto verde, con la prova nuova della scritta (9.952 controlli). Su Mac di GitHub, il codice vero filmato fotogramma per fotogramma: la testata dell'iPhone su iOS 18.6 (il suo) e 27.2, quella dell'orologio dentro un'app minuscola (`tools/tocco/scritta`, ramo `claude/tocco`), e l'app intera
+  (il filmato su iOS 27.2; su iOS 18.6 le foto, il filmato non si è chiuso). Nessun lampo e nessuno scatto quando la scritta si ferma. Strisce nei rami `tocco-esiti/52188754230-…`.
+- **Non provato, e da qui non si può:** i 120 Hz e l'orologio vero (l'app dell'orologio sul simulatore si ferma sull'avviso delle notifiche).
+- **Controllo di GitHub:** `d019bb0`, giro 52185336550, verde alle 00:21: 0 errori, 0 warning, 17 minuti. Filmati: circa 49 minuti (giri 52185577945 e 52188754230). Tutto gratis, il repository è pubblico.
+  **Questa è la 16.0 (1) da caricare**, al posto di quella delle 01:54 del 27 dic. Per tornare indietro: `git revert d019bb0`.
+- **Visto e NON toccato:** la ruota dell'orologio chiama ancora «App» il Workshop (`nomeScorciatoia`), mentre la sua pagina si intitola Workshop; nella scritta dell'avvio c'è WORKSHOP.

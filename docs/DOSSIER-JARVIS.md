@@ -32,11 +32,11 @@
 **La prima notte di una chat nuova è il momento più pericoloso.** Il 30 novembre una chat appena aperta ha pubblicato tre cervelli e una build in poche ore senza vederne funzionare uno
 sul telefono; lui: «la chat nuova mi ha creato solo problemi», e si è tornati indietro. All'inizio si osserva, si risponde e si fa solo quello che chiede.
 
-## 2. A che punto siamo (27 dicembre 2026, ore 1)
+## 2. A che punto siamo (28 dicembre 2026, ore 1)
 
 | Cosa | Adesso | Come si ricontrolla |
 |---|---|---|
-| App | **16.0 (1), MARK XVI**, codice nel commit `a51fa9c` (le chiamate e il tocco del 26 dic; della notte: gli swipe che si perdevano, le due tab, i tre tasti uguali, il tocco leggero dove lo vuole lui: registro 27 dic 01:54), controllo di GitHub verde (giro 52032403801, 18 minuti, 0 errori, 0 warning) | `git log`, `tools/controlli/segui.py` |
+| App | **16.0 (1), MARK XVI**, codice nel commit `d019bb0` (le chiamate e il tocco del 26 dic; gli swipe, le due tab e il tocco leggero del 27; la scritta dell'avvio NOMI: registro 28 dic 00:50), controllo di GitHub verde (giro 52185336550, 17 minuti, 0 errori, 0 warning) | `git log`, `tools/controlli/segui.py` |
 | Sul suo telefono | **non ancora arrivata**: nessuna misura della 16.0, nessun gettone per le chiamate. L'ultima vista è la 15.0 (34), 22 dic | query 7.6 |
 | Ramo di Xcode | `claude/build-23` (lui fa solo Integrate › Pull) | `git ls-remote` |
 | Cervello `jarvis` | versione 346, `index.ts` sha256 `53166a469ecc…`, uguale al repository; in linea dal 15 dic | sha del file; `source_sha256` `e35e6f3a…` |
@@ -136,7 +136,7 @@ Impostazioni che contano: Swift 5, `MainActor` di base, **MEMBER_IMPORT_VISIBILI
 | Il dialogo | `Jarvis 2.swift` (il cuore, 5.900 righe) · `DialogoVivo` (fine frase, rumore, intonazione) · `Orecchio` (interruzione) · `Richiamo` («Jarvis…» in attesa) · `AscoltoCloud` (Mac) · `VoceImpronta` · `Suoni` · `Aptica` |
 | I comandi a voce fatti dall'app | `ComandiVocali` · `Regia` (apre e muove le sezioni, anche su richiesta del cervello) · `ComandoPalco` · `ComandoChiamata` · `Insieme` · `Filo` · `Piano` · `ManiJarvis` · `Storpiature` |
 | Le due tab | alta (3V): `FiloWidget`, `FiloMedia` · bassa (PAGINE): `TabPagine` · trascinare fra le due: `TrascinaTab` · bordi e misura dei fotogrammi: `GestoFasce` |
-| L'avvio | `AvvioOlografico` · `ChatAnimata` · tracce `avvio.m4a` e `avvioorologio.m4a` |
+| L'avvio | `AvvioOlografico` (gli ologrammi in alto e la scritta sotto il titolo, `ScrittaAvvio`) · `PassiScritta` (i suoi tempi, gli stessi dell'orologio) · `ChatAnimata` · tracce `avvio.m4a` e `avvioorologio.m4a` |
 | Le telefonate | `ChiamataJarvis` (PushKit e CallKit) · `ComandoChiamata` |
 | Workshop e Obiettivi | `SezioneApp`, `AppAperta`, `PonteApp`, `ModelloApp`, `OlogrammiApp` · `SezioneObiettivi`, `ModelloObiettivi`, `OlogrammiObiettivi` |
 | Gli ologrammi | `ProveOlo` (il motore: `Tav`, `OP`, `ProveOloVista`) · `Prove<Sezione>` · `ProveTavolaA/B/C` · `OlogrammiSezioni`, `OlogrammiNuovi` · `Organismo` |
@@ -151,7 +151,7 @@ l'icona (corona o Dock) e il suo colpo nella musica d'avvio (come si aggiunge al
 
 ## 6. L'interfaccia MARK XVI
 
-Il mockup di riferimento della grafica è **«JARVIS Prove»** (versione `1798000204-511e`). «JARVIS Mark XVI» (`1797955709-29d8`) è il mockup intero con le sezioni vere, ma ha ancora l'avvio vecchio con le scie.
+Il mockup di riferimento della grafica è **«JARVIS Prove»** (versione `1798000204-511e`); la scritta dell'avvio è quella di **«JARVIS Avvio»** (28 dic, versione `1798412338-482d`: la copia di «JARVIS Prove» con la riga SCRITTA, NOMI è quella scelta e già accesa). «JARVIS Mark XVI» (`1797955709-29d8`) è il mockup intero con le sezioni vere, ma ha ancora l'avvio vecchio con le scie.
 Per sua scelta tutti e due **restano fermi**.
 
 | Parola | Cosa vuol dire |
@@ -274,6 +274,7 @@ Xcode qui non c'è. `tools/controlli/` fa girare il **codice vero** su Linux, gr
 | `supabase/prove/*` | le funzioni vere del server con dati finti (`prova-chiamate.ts`: le chiamate su un orologio fermo, 46 casi) |
 | `chiamate/prova.sh` | 63 dialoghi interi sulle chiamate (`dialoghi.txt`): l'app vera che parla col server vero. Una frase che non va si aggiunge lì prima di correggere |
 | `studio/prova_studio.py` | la pagina vera dello Studio in un browser, coi casi d'errore |
+| `scritta/ProvaScritta.swift` | i passi della scritta dell'avvio (`PassiScritta.swift`, uguali su iPhone, orologio e mockup): lettere in ordine, niente scatti quando si ferma, cuffie solo a MARK scritta |
 | `giro.py` | quattordici ricerche dei difetti già capitati (attese, impostazioni, cicli, risorse, forzature, tasti «occupato», ponte col polso, frasi col tu, simboli, margini della finestra, dito misurato dentro la cosa che si muove…). Mostra solo i punti nuovi rispetto alla 16.0 (1): sospetti da leggere, non errori |
 | `disegno/foto.sh` | un'immagine del palco disegnata dal codice vero: da guardare prima di una build con la grafica cambiata |
 | `segui.py` | segue il controllo di GitHub |
@@ -313,7 +314,7 @@ Una prova che si ferma perché un pezzo dell'app ha cambiato forma si aggiorna i
 - Il **carattere** di JARVIS non si rifà: si corregge solo un errore vero che si ripete nei dialoghi.
 - La issue 46 (ascolto col telefono in tasca): niente codice, per sua scelta.
 - Lasciati perdere: rivelatore di bugie (18 dic), domotica (21 dic), dialogo «alla Muse» di Meta (9 dic), JARVIS che si installa da solo sui dispositivi altrui (mai).
-- Bocciati nella grafica MARK XVI: le interfacce Incastro, Nano, Alveare, Raggio, Fasce, Nido, Visore; le icone COMETE, VORTICE e SCHEGGE; i cerchi OLOGRAMMI; i centri ACCESA e BIANCA; l'avvio con le scie; i fili delle tab;
+- Bocciati nella grafica MARK XVI: le interfacce Incastro, Nano, Alveare, Raggio, Fasce, Nido, Visore; le icone COMETE, VORTICE e SCHEGGE; i cerchi OLOGRAMMI; i centri ACCESA e BIANCA; l'avvio con le scie; le lettere a caso nella scritta dell'avvio (27 dic: «ruota un po' senza senso»; scelta NOMI fra CARICA, NOMI e LUCE); i fili delle tab;
   i timer che fanno rientrare le icone.
 - Modelli 5.6 (deciso il 22 dic): si provano sul campo quando torna il credito, prima Sonnet e il giorno dopo Opus, senza una prova a parte a pagamento.
 - Il tetto del nucleo della memoria passa da 400 a 1.000 fatti, ma **insieme al prossimo cervello**, mai da solo (25 dic).
@@ -324,7 +325,7 @@ Una prova che si ferma perché un pezzo dell'app ha cambiato forma si aggiorna i
 ## 11. In sospeso, in ordine
 
 **A. Quando installa la 16.0 (1)** (anche senza credito). Prove sul telefono, da dargli poche alla volta:
-1. l'avvio: icone sui click, lettere che girano, ultima carta OBIETTIVI;
+1. l'avvio: icone sui click, accanto ad AVVIO il nome della sezione che si accende (NOMI, 27 dic), poi SISTEMI IN LINEA e MARK XVI che si scrivono da sinistra; ultima carta OBIETTIVI;
 2. pizzico avanti e indietro lungo la SCALA, tasto VISTA, ruota, ruota dentro un cerchio, rullo in alto; le due tab con PERCEPTION e BIOMETRICS aperti;
 3. a voce: «apri i cerchi», «apri Perception», «nascondi le icone», «chiudi il Workshop», «apri lo Studio e metti i raggi X»;
 4. Impostazioni › Chiamate › **Prova la chiamata**, poi «chiamami tra un minuto»: squillo da bloccato e in mano, voce in cornetta, congedo, musica che riparte, notifica al polso; poi «domani ho il treno alle 10,
@@ -368,6 +369,7 @@ archivio dei lavori con le checklist, lo swipe che cancella davvero un messaggio
 - **Il robot che tocca** (26 dic, fatto dalla chat «JARVIS Mark XIV»): l'app vera su un iPhone 15 Pro simulato di Apple, nei Mac di GitHub, con le dita nel punto esatto. Il ramo `claude/tocco` ha il robot (`ProveTocco.swift`, `RegistaTocco.swift`,
   `tools/tocco/`, il workflow **Tocco**) e il codice di prima; `claude/tocco-dopo` ha il robot sulla build. **Non si uniscono mai al ramo di Xcode.** Per un giro nuovo: si uniscono le novità di `claude/build-23` dentro `claude/tocco-dopo`, si scrive in
   `tools/tocco/prove.txt` quali prove e su quale ramo, si spinge `claude/tocco` con `[tocco]` nel messaggio. **Il giro da usare è `[tocco-insieme]`** (27 dic): compila una volta con Xcode 27.1 e prova la stessa app su iOS 27.2 e, sui Mac `macos-15`, sull'iPhone 15 Pro virtuale con **iOS 18.6, il suo** (i gruppi col nome che finisce in 18 solo lì; con un gruppo `@claude/tocco-prima-mano` anche il confronto con prima). Con `[tocco-alta]` parte invece il giro senza robot (ramo `claude/tocco-alta-d`, `ProvaAlta.swift`): apre da sé la tab alta e tutte le sezioni, fotografa ogni passo e tiene il registro del sistema. Gli esiti arrivano nei rami `tocco-esiti/…`. Circa 40 minuti, gratis finché il repository è pubblico. Non vede: le vibrazioni, i 120 Hz. I gesti durano quanto si chiede (`RegistaTocco.strada`, un punto ogni 40 ms): con un punto ogni 16 ms il simulatore li consegna tutti in 83 ms.
+  **Per filmare l'avvio** (28 dic): `[filmato] ramo X` compila l'app di un ramo e la tiene un giorno, poi `[scritta] ramo X app GIRO` la filma a simulatore caldo, con la scritta sotto J.A.R.V.I.S. anche da sola (`tools/tocco/scritta`), su iOS 27.2 e 18.6.
   I rami `tocco-esiti/…`, `claude/tocco-alta-…` e `claude/tocco-prima-mano` sono solo misure già lette: si possono cancellare dalla pagina dei rami di GitHub (da una sessione di Claude il permesso non c'è).
 - JARVIS stesso può scrivere codice, solo su rami `jarvis/…`.
 - `claude/build-24` è di ottobre nonostante il numero. I rami `archivio/…` e i vecchi `claude/…` sono punti di ritorno: non si cancellano.
@@ -375,7 +377,7 @@ archivio dei lavori con le checklist, lo swipe che cancella davvero un messaggio
 
 ## 13. Link
 
-- Mockup: «JARVIS Prove» `afaa55d6-d6d0-4aeb-a2a7-4951da10e738` · «JARVIS Mark XVI» `4700dbf4-33b3-419f-9ff9-c47eb1387448` · «JARVIS Workshop» `56189a06-56a4-49fb-97e1-507dcc79d4e6` · manuale (30 nov, MARK XIII) `c88234de-8a25-48ec-aba8-416aa1b5346a`
+- Mockup: «JARVIS Prove» `afaa55d6-d6d0-4aeb-a2a7-4951da10e738` · «JARVIS Avvio» `07bac8a2-0009-48ea-ba94-9a4427fe3279` · «JARVIS Mark XVI» `4700dbf4-33b3-419f-9ff9-c47eb1387448` · «JARVIS Workshop» `56189a06-56a4-49fb-97e1-507dcc79d4e6` · manuale (30 nov, MARK XIII) `c88234de-8a25-48ec-aba8-416aa1b5346a`
 - Controlli: https://github.com/Matteocosta1/jarvis/actions · minuti: https://github.com/settings/billing/usage
 - Supabase, funzioni: https://supabase.com/dashboard/project/axalouhijcsizqgnneco/functions · segreti: https://supabase.com/dashboard/project/axalouhijcsizqgnneco/functions/secrets
 - Credito API: https://platform.claude.com (Fatturazione) · chiavi: https://console.anthropic.com/settings/keys
