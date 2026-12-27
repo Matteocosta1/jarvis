@@ -308,3 +308,12 @@ stesse righe della versione pubblicata), `uguali.py` (stessi ricordi del clone d
 identica a quella di JARVIS senza modifiche), `prova_teca` (le porte vietate), `assalto` (tutti gli strumenti insieme),
 `esame/verifica.py` (ogni domanda ha la sua prova, già presente a quell'ora), `esame/misura.py` (l'esame gratuito: cosa arriva davanti a Claude),
 `esame/confronta.py` (due versioni del banco e JARVIS; i dettagli solo sulla metà aperta), `esame/diagnosi.py` (perché un ricordo resta fuori).
+
+## 27 dicembre · organo 12, «svelto» (ramo `cervello/svelto`, non pubblicato, spento di base)
+Il signore: «in base alla domanda, scegli il modello che risponde più velocemente». Interruttore `organi.svelto`.
+- **Che cosa fa.** Le domande semplici vanno a Sonnet 5.5 con `thinking: between_tools` (nessun ragionamento prima di parlare). Conti, date da calcolare, scelte, opinioni, riassunti, racconti lunghi, foto e i momenti di `PENSACI` restano come in JARVIS. Opus solo quando lo chiede lui, come in JARVIS. Haiku no: parte alla stessa velocità di Sonnet e senza ragionare sbaglia di più (tabelle di Anthropic).
+- **Un modo solo per tutto il turno**, strumenti e ritorno dal telefono compresi (segno `modello|voce|svelto`). Se Anthropic rifiuta l'impostazione si riprova come JARVIS e lo si ricorda.
+- **Prove in laboratorio (gratis).** Spento: 45 richieste su 45 identiche a JARVIS e 45 su 45 al clone v30. Acceso: cambia solo il campo `thinking`. Su 295 frasi vere, 278 rispondono subito. Rifiuto, giri con strumenti e ritorno dal telefono: a posto.
+- **Tempi veri di JARVIS (7–19 dic).** Prima parola del cervello su 226 risposte intere: metà entro 1,9 s, media 2,2 s, una su dieci oltre 3,6 s. Ragionamento stimato in 31 su 226, circa 2,2 s l'una. Toglierlo tutto porterebbe la media a 1,9 s: è il massimo possibile, l'organo ne prende una parte.
+- **Da provare a pagamento (dal 30, col suo sì).** Se le risposte restano buone; se cambiare `thinking` fa riscrivere istruzioni e strumenti (Anthropic: «dipende dal modello»): in quel caso si sceglie un modo solo, perché due copie calde costano il doppio.
+- Sonnet 5.6 ragiona sempre e non accetta `between_tools`: per la velocità resta 5.5 (Anthropic lo tiene almeno fino al 28 settembre 2027).

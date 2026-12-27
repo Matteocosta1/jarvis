@@ -33,7 +33,7 @@ def uno(vecchio, nuovo, cosa):
     if n != 1: sys.exit(f"aggancio «{cosa}» trovato {n} volte (ne serve 1): JARVIS è cambiato lì, va guardato")
     s = s.replace(vecchio, nuovo)
 
-teca = open(f"{qui}/teca.ts", encoding="utf-8").read(); banco = open(f"{qui}/banco.ts", encoding="utf-8").read(); sonno = open(f"{qui}/sonno.ts", encoding="utf-8").read(); tempo = open(f"{qui}/tempo.ts", encoding="utf-8").read(); modo = open(f"{qui}/modo.ts", encoding="utf-8").read(); ricerca = open(f"{qui}/ricerca.ts", encoding="utf-8").read(); abitua = open(f"{qui}/abitua.ts", encoding="utf-8").read(); amigdala = open(f"{qui}/amigdala.ts", encoding="utf-8").read(); schede = open(f"{qui}/schede.ts", encoding="utf-8").read()
+teca = open(f"{qui}/teca.ts", encoding="utf-8").read(); banco = open(f"{qui}/banco.ts", encoding="utf-8").read(); sonno = open(f"{qui}/sonno.ts", encoding="utf-8").read(); tempo = open(f"{qui}/tempo.ts", encoding="utf-8").read(); modo = open(f"{qui}/modo.ts", encoding="utf-8").read(); ricerca = open(f"{qui}/ricerca.ts", encoding="utf-8").read(); abitua = open(f"{qui}/abitua.ts", encoding="utf-8").read(); amigdala = open(f"{qui}/amigdala.ts", encoding="utf-8").read(); schede = open(f"{qui}/schede.ts", encoding="utf-8").read(); svelto = open(f"{qui}/svelto.ts", encoding="utf-8").read()
 uno(noti[1] + "\n", 'import { createClient as _createClientVero } from "npm:@supabase/supabase-js@2";   // CLONE: vedi la teca\n'
     'import postgres from "https://deno.land/x/postgresjs@v3.4.5/mod.js";   // CLONE: solo per la teca e il banco\n\n' + teca + "\n", "import")
 # 2) il banco: con l'interruttore spento la riga di JARVIS resta quella vera
@@ -78,8 +78,25 @@ uno('          const testoUtente = `${contestoCr}', '          const amCr = _org
 # 9) organo 11: «che cosa sai di …?», la scheda composta lì per lì, accanto ai ricordi
 uno('          const testoUtente = `${contestoCr}${episodiCr}', '          const schedaCr = _organi.schede && conRicordi && !briefingModo && !/vetrina/i.test(modalitaCr) ? await scheda(ultimaDomanda, `${contestoCr}${episodiCr}\\n${(await nucleoLetto).map((f) => f.fatto).join("\\n")}`, _organi.notte) : "";   // CLONE: organo 11\n'
     '          const testoUtente = `${contestoCr}${schedaCr}${episodiCr}', "scheda")
+# 10) organo 12: Sonnet 5.5 parla subito quando la domanda non chiede di ragionare. Un modo solo per tutto il turno, strumenti compresi; se Anthropic lo rifiuta si riprova come fa JARVIS
+uno('memoria = "", pensa = false): Promise<any> {', 'memoria = "", pensa = false, svelto = false): Promise<any> {', "svelto, firma")
+uno('memoria = "", pensa = false) {\n', 'memoria = "", pensa = false, svelto = false) {\n', "svelto, firma della chiamata")
+uno('segnoFinale, memoria, pensa);\n    } catch', 'segnoFinale, memoria, pensa, svelto);\n    } catch', "svelto, passaggio")
+uno('  const messaggi = cacheSistema ? (segnoFinale', '  let subito = svelto && modello === SVELTO_MODELLO && !fotoInsieme && !pensieroObbligato.has("svelto");   // CLONE: organo 12\n  const messaggi = cacheSistema ? (segnoFinale', "svelto, scelta")
+uno('    ...(senzaPensiero ? { thinking: { type: "disabled" } } : {}),\n', '    ...(senzaPensiero ? { thinking: { type: "disabled" } } : subito ? { thinking: { type: "between_tools" } } : {}),\n', "svelto, richiesta")
+uno('  if (r.status === 400 && (nessunoStrumento || senzaPensiero)) {', '  if (r.status === 400 && subito) {   // CLONE: organo 12. Se un giorno «between_tools» non fosse accettato: si riprova come JARVIS e lo si ricorda\n'
+    '    const testo = await r.text().catch(() => "");\n'
+    '    if (/thinking|between_tools/i.test(testo)) { pensieroObbligato.add("svelto"); subito = false; riarma(); try { r = await conFreno(manda(true)); } catch (e) { fineAttese(); throw e; } }\n'
+    '    else r = new Response(testo, { status: 400, headers: { "content-type": "application/json" } });\n'
+    '  }\n  if (r.status === 400 && (nessunoStrumento || senzaPensiero)) {', "svelto, riserva")
+uno('        let pensa = false;    // 282', '        let sveltoTurno = false;   // CLONE: organo 12\n        let pensa = false;    // 282', "svelto, variabile")
+uno('            pensaTurno = pensa;   // 283\n', '            pensaTurno = pensa;   // 283\n            sveltoTurno = _organi.svelto && !pensa && !briefingModo && !conImmagine && sveltoPensa(frasePensa) === "";   // CLONE: organo 12\n', "svelto, turno")
+uno('!(anticipo && giro === 0), memoriaSistema, pensa);   // 282', '!(anticipo && giro === 0), memoriaSistema, pensa, sveltoTurno);   // 282', "svelto, chiamata")
+uno('const [nomeModello, segno] = String(c.modello ?? "").split("|");', 'const [nomeModello, segno, segnoSvelto] = String(c.modello ?? "").split("|"); sveltoTurno = segnoSvelto === "svelto";   // CLONE: organo 12, lo stesso modo anche al ritorno dal telefono', "svelto, ritorno")
+if s.count('modello: rapida ? `${modello}|voce` : modello') != 2: sys.exit("aggancio «svelto, segno» cambiato")
+s = s.replace('modello: rapida ? `${modello}|voce` : modello', 'modello: sveltoTurno ? `${modello}|${rapida ? "voce" : ""}|svelto` : rapida ? `${modello}|voce` : modello')
 m = re.search(r'^const MODELLO = ', s, re.M)
 if not m: sys.exit("aggancio «MODELLO» non trovato")
-s = s[:m.start()] + sonno + "\n" + tempo + "\n" + banco + "\n" + modo + "\n" + ricerca + "\n" + abitua + "\n" + amigdala + "\n" + schede + "\n" + s[m.start():]
+s = s[:m.start()] + sonno + "\n" + tempo + "\n" + banco + "\n" + modo + "\n" + ricerca + "\n" + abitua + "\n" + amigdala + "\n" + schede + "\n" + svelto + "\n" + s[m.start():]
 open(uscita, "w", encoding="utf-8").write(s)
 print(f"clone costruito: {len(s.splitlines())} righe, {len(s.encode())} byte")
