@@ -553,3 +553,124 @@ jobs:
           R=$(mktemp -d); cd "$R"; git init -q; git config user.name "Banco del tocco"; git config user.email "banco@users.noreply.github.com"
           cp -R "$GITHUB_WORKSPACE/esiti" .; git add -A; git commit -q -m "Esiti del giro ${{ github.run_id }} · alta ${{ matrix.nome }}"
           git push -q "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" "HEAD:refs/heads/tocco-esiti/${{ github.run_id }}-alta-${{ matrix.nome }}"
+
+  # 28 dic: l'avvio filmato (iPhone e orologio), senza robot: si guarda la scritta sotto J.A.R.V.I.S. fotogramma per fotogramma. Il ramo è nel
+  # messaggio del commit: «[filmato] ramo claude/lavoro-chiamate».
+  filmato:
+    if: contains(github.event.head_commit.message, '[filmato]')
+    runs-on: xcode-27
+    timeout-minutes: 60
+    env:
+      MESSAGGIO: ${{ github.event.head_commit.message }}
+    steps:
+      - name: Quale ramo
+        run: echo "RAMO=$(echo "$MESSAGGIO" | grep -oE 'ramo [A-Za-z0-9/_.-]+' | head -1 | cut -c6-)" >> "$GITHUB_ENV"
+
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ env.RAMO }}
+
+      - name: Accende iPhone 15 Pro (intanto si compila)
+        run: |
+          mkdir -p esiti; echo "$RAMO · $(git rev-parse --short HEAD)" > esiti/gruppo.txt
+          for RT in iOS-27-1 iOS-27-2 iOS-27-0; do
+            UDID=$(xcrun simctl create "Film" com.apple.CoreSimulator.SimDeviceType.iPhone-15-Pro "com.apple.CoreSimulator.SimRuntime.$RT") && break
+          done
+          [ -n "$UDID" ]; echo "UDID=$UDID" >> "$GITHUB_ENV"; echo "$RT $UDID" | tee esiti/simulatore.txt
+          for T in Apple-Watch-SE-44mm-2nd-generation Apple-Watch-SE-40mm-2nd-generation Apple-Watch-SE-3-44mm Apple-Watch-SE-3-40mm Apple-Watch-Series-11-42mm Apple-Watch-Series-10-42mm Apple-Watch-Series-9-41mm; do
+            for RT in watchOS-27-2 watchOS-27-0; do
+              WUDID=$(xcrun simctl create "Film polso" "com.apple.CoreSimulator.SimDeviceType.$T" "com.apple.CoreSimulator.SimRuntime.$RT" 2>/dev/null) && break 2
+            done
+          done
+          echo "WUDID=$WUDID" >> "$GITHUB_ENV"; echo "$T $RT $WUDID" | tee -a esiti/simulatore.txt; xcrun simctl list devicetypes | grep -i watch >> esiti/simulatore.txt || true
+          (date; xcrun simctl boot "$UDID"; xcrun simctl bootstatus "$UDID" -b; date; touch /tmp/acceso) > /tmp/accende.log 2>&1 &
+          disown
+
+      - name: Compila JARVIS
+        run: |
+          set -o pipefail
+          xcodebuild -project "Untitled Project.xcodeproj" -scheme "Untitled Project" -configuration Debug -destination "id=$UDID" \
+            -derivedDataPath dd CODE_SIGNING_ALLOWED=NO -skipPackagePluginValidation -skipMacroValidation build > app-build.log 2>&1 || { grep -E "error: " app-build.log | sort -u | head -60 | tee esiti/errori.txt; exit 1; }
+          grep -E "BUILD" app-build.log; ls -d dd/Build/Products/*/*.app | tee esiti/prodotti.txt
+          APP=$(ls -d dd/Build/Products/Debug-iphonesimulator/*.app | grep -v -i watch | head -1); mkdir -p /tmp/app; cp -R "$APP" /tmp/app/; rm -rf /tmp/app/*.app/Watch
+          tar -C /tmp/app -czf /tmp/app.tgz .
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: app-filmato
+          path: /tmp/app.tgz
+          retention-days: 1
+
+      - name: Filma l'avvio sull'iPhone (due volte)
+        run: |
+          set -m                                               # se no un processo in sottofondo ignora il Ctrl-C e il filmato non si chiude
+          ferma() { kill -INT $1 2>/dev/null || true; for i in $(seq 1 25); do kill -0 $1 2>/dev/null || return 0; sleep 1; done; kill -KILL $1 2>/dev/null || true; }
+          for i in $(seq 1 120); do [ -f /tmp/acceso ] && break; sleep 5; done; tail -5 /tmp/accende.log
+          APP=$(ls -d /tmp/app/*.app | head -1); ID=$(/usr/libexec/PlistBuddy -c "Print CFBundleIdentifier" "$APP/Info.plist"); echo "$ID"
+          xcrun simctl install "$UDID" "$APP"; xcrun simctl privacy "$UDID" grant all "$ID" || true; xcrun simctl privacy "$UDID" grant contacts "$ID" || true
+          for n in 1 2; do
+            xcrun simctl io "$UDID" recordVideo --codec=h264 --force "esiti/iphone-$n.mp4" > /tmp/film-$n.log 2>&1 & REC=$!; sleep 4
+            xcrun simctl launch --terminate-running-process "$UDID" "$ID" -richiamo NO -ascoltaApertura NO -interruzioneVocale NO -voceCloud NO
+            sleep 16; ferma $REC; tail -2 /tmp/film-$n.log
+          done
+          xcrun simctl io "$UDID" screenshot --type=jpeg esiti/iphone-fine.jpg || true
+          xcrun simctl shutdown "$UDID" || true
+
+      - name: Filma l'avvio al polso
+        if: always()
+        run: |
+          [ -n "$WUDID" ] || exit 0
+          set -m                                               # se no un processo in sottofondo ignora il Ctrl-C e il filmato non si chiude
+          ferma() { kill -INT $1 2>/dev/null || true; for i in $(seq 1 25); do kill -0 $1 2>/dev/null || return 0; sleep 1; done; kill -KILL $1 2>/dev/null || true; }
+          W=$(ls -d dd/Build/Products/Debug-watchsimulator/*.app 2>/dev/null | head -1); [ -n "$W" ] || W=$(ls -d dd/Build/Products/Debug-iphonesimulator/*.app/Watch/*.app | head -1); echo "$W"
+          WID=$(/usr/libexec/PlistBuddy -c "Print CFBundleIdentifier" "$W/Info.plist"); echo "$WID"
+          xcrun simctl boot "$WUDID"; xcrun simctl bootstatus "$WUDID" -b | tail -2
+          xcrun simctl install "$WUDID" "$W"; xcrun simctl privacy "$WUDID" grant all "$WID" || true
+          for n in 1 2; do
+            xcrun simctl io "$WUDID" recordVideo --codec=h264 --force "esiti/polso-$n.mp4" > /tmp/filmw-$n.log 2>&1 & REC=$!; sleep 4
+            xcrun simctl launch --terminate-running-process "$WUDID" "$WID" || true
+            sleep 24; ferma $REC; tail -2 /tmp/filmw-$n.log
+          done
+          xcrun simctl io "$WUDID" screenshot --type=jpeg esiti/polso-fine.jpg || true
+
+      - name: Scrive gli esiti
+        if: always()
+        run: |
+          for f in ~/Library/Logs/DiagnosticReports/*Untitled* ~/Library/Logs/DiagnosticReports/*JARVIS* ~/Library/Logs/DiagnosticReports/*arvis*; do [ -f "$f" ] && head -c 60000 "$f" > "esiti/crash-$(basename "$f").txt"; done || true
+          ls -la esiti; R=$(mktemp -d); cd "$R"; git init -q; git config user.name "Banco del tocco"; git config user.email "banco@users.noreply.github.com"
+          cp -R "$GITHUB_WORKSPACE/esiti" .; git add -A; git commit -q -m "L'avvio filmato, giro ${{ github.run_id }} · iOS 27 e orologio"
+          git push -q "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" "HEAD:refs/heads/tocco-esiti/${{ github.run_id }}-film27"
+
+  filmato18:
+    needs: filmato
+    if: always() && contains(github.event.head_commit.message, '[filmato]')
+    runs-on: macos-15
+    timeout-minutes: 40
+    env:
+      DEVELOPER_DIR: /Applications/Xcode_26.3.app/Contents/Developer
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: app-filmato
+          path: /tmp/app
+      - name: Filma l'avvio sull'iPhone 15 Pro con iOS 18.6, il suo
+        run: |
+          set -m                                               # se no un processo in sottofondo ignora il Ctrl-C e il filmato non si chiude
+          ferma() { kill -INT $1 2>/dev/null || true; for i in $(seq 1 25); do kill -0 $1 2>/dev/null || return 0; sleep 1; done; kill -KILL $1 2>/dev/null || true; }
+          mkdir -p esiti; tar -C /tmp/app -xzf /tmp/app/app.tgz
+          for RT in iOS-18-6 iOS-18-5; do UDID=$(xcrun simctl create "Film" com.apple.CoreSimulator.SimDeviceType.iPhone-15-Pro "com.apple.CoreSimulator.SimRuntime.$RT") && break; done
+          echo "$RT $UDID" | tee esiti/simulatore.txt; xcrun simctl boot "$UDID"; xcrun simctl bootstatus "$UDID" -b | tail -2
+          APP=$(ls -d /tmp/app/*.app | head -1); ID=$(/usr/libexec/PlistBuddy -c "Print CFBundleIdentifier" "$APP/Info.plist"); echo "$ID"
+          xcrun simctl install "$UDID" "$APP"; xcrun simctl privacy "$UDID" grant all "$ID" || true; xcrun simctl privacy "$UDID" grant contacts "$ID" || true
+          for n in 1 2; do
+            xcrun simctl io "$UDID" recordVideo --codec=h264 --force "esiti/iphone18-$n.mp4" > /tmp/film-$n.log 2>&1 & REC=$!; sleep 4
+            xcrun simctl launch --terminate-running-process "$UDID" "$ID" -richiamo NO -ascoltaApertura NO -interruzioneVocale NO -voceCloud NO
+            sleep 16; ferma $REC; tail -2 /tmp/film-$n.log
+          done
+          xcrun simctl io "$UDID" screenshot --type=jpeg esiti/iphone18-fine.jpg || true
+      - name: Scrive gli esiti
+        if: always()
+        run: |
+          D="$PWD/esiti"; ls -la "$D"; R=$(mktemp -d); cd "$R"; git init -q; git config user.name "Banco del tocco"; git config user.email "banco@users.noreply.github.com"
+          cp -R "$D" .; git add -A; git commit -q -m "L'avvio filmato, giro ${{ github.run_id }} · iOS 18.6"
+          git push -q "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" "HEAD:refs/heads/tocco-esiti/${{ github.run_id }}-film18"
