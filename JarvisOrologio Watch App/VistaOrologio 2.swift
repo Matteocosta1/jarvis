@@ -159,6 +159,7 @@ struct VistaOrologio: View {
     @State private var accese = 0                        // quante icone si sono già accese all'avvio
     @State private var acceso = false                    // sequenza di avvio: reattore e icone si accendono in fila
     @State private var zeroAvvio: Date?                  // 13.7: l'inizio della traccia d'avvio (sul suono che si sente): la testa si scrive a tempo
+    @State private var iconeAvvio: [(nome: String, quando: Double)] = []   // NOMI (27 dic): le icone nell'ordine in cui si accendono, coi loro click
     @State private var testaFinita = false               // 13.7: la testa ha finito di scriversi (J.A.R.V.I.S. · MARK XIV · SISTEMI IN LINEA)
     /// 13.8 (2) (il signore, 22 nov 08:44, video: «le icone caricano così e non è bello»): aprendo l'app il Watch mostra per un attimo
     /// la sua foto dell'ultima volta (la schermata piena, perfino quella di una versione vecchia), poi tutto si spegne e parte l'avvio.
@@ -434,6 +435,7 @@ struct VistaOrologio: View {
             // 13.7 (il signore: «il timing delle icone perfetto, clic per clic»): + 19 ms, l'attacco del clic dentro la traccia
             // (misurato: il suono del clic parte 17–21 ms dopo il colpo della partitura), come il mockup
             let zero = Date().addingTimeInterval(pre + AVAudioSession.sharedInstance().outputLatency + 0.019)
+            iconeAvvio = zip(elenco, colpi).map { (nome: nomeAvvio($0.frase), quando: $1) }
             zeroAvvio = zero
             Task { @MainActor in                                       // la testa finita: a voce finita compare lo stato
                 try? await Task.sleep(for: .seconds(max(0, zero.timeIntervalSinceNow + VoceAvvioPolso.fine + 0.2)))
@@ -539,7 +541,7 @@ struct VistaOrologio: View {
                 // MARK XIV con sotto la riga dei sistemi; SINTESI grande; le icone un po' sopra il reattore; sotto le icone lo stato
                 // del microfono in ciano (dal 13.8 solo la parola, senza la frase sotto)
                 VStack(spacing: 4) {
-                    TestaPolso(zero: zeroAvvio, finita: testaFinita)
+                    TestaPolso(zero: zeroAvvio, icone: iconeAvvio, finita: testaFinita)
                         // la prima misura, a schermata ferma (scorrendo la testa si sposta, ma il riquadro non deve cambiare)
                         .onGeometryChange(for: CGFloat.self) { $0.frame(in: .global).minY } action: { y in if testaY == 0, y > 0 { testaY = y } }
                     Button { jarvis.toccaReattore() } label: { reattore }   // 26 ott sera: niente click in più, la vibrazione d'inizio ascolto basta
@@ -759,6 +761,12 @@ struct VistaOrologio: View {
         case "supabase": return "Supabase"
         default: return nome.prefix(1).uppercased() + nome.dropFirst()
         }
+    }
+
+    /// Il nome di una sezione nella scritta dell'avvio, lo stesso della sua testata: il Workshop qui sopra è ancora «App», il cestino è l'azione.
+    private func nomeAvvio(_ frase: String?) -> String {
+        guard let frase else { return "CESTINO" }
+        return frase == "#app" ? "WORKSHOP" : nomeScorciatoia(frase).uppercased()
     }
 
     /// L'icona di una scorciatoia: un simbolo di sistema, un logo dagli Assets («logo:nome») o la cartella dell'Archivio.
@@ -1407,40 +1415,41 @@ enum VoceAvvioPolso {
 
 /// 13.7 · la testa del polso (il signore, 21 nov 21:47: «questo è il layout da seguire»; mockup «JARVIS Approvato»): J.A.R.V.I.S. a
 /// sinistra e MARK XIV a destra, sotto al centro e piccola, in grigio, la riga dei sistemi. All'avvio si scrivono decodificandosi
-/// a tempo con la voce: AVVIO SISTEMI col reattore, J.A.R.V.I.S. su «Importing… from», MARK XIV su «home interface», poi AVVIO
-/// SISTEMI diventa SISTEMI IN LINEA, lettera per lettera, da «Systems» a «operational», con un lampo. Tutto è una funzione del
-/// tempo della traccia (niente ritardi in fila).
+/// a tempo con la voce: J.A.R.V.I.S. su «Importing… from», MARK XIV su «home interface». La riga sotto (NOMI, scelta dal signore il
+/// 27 dic, come sull'iPhone): AVVIO fermo e accanto il nome dell'icona di quel click; finite le icone AVVIO SISTEMI, che diventa
+/// SISTEMI IN LINEA, una lettera alla volta da sinistra, da «Systems» a «operational», con un lampo. Tutto è una funzione del tempo
+/// della traccia (niente ritardi in fila).
 private struct TestaPolso: View {
     /// L'inizio della traccia d'avvio, sul suono che si sente (nil: la traccia non è ancora partita).
     let zero: Date?
+    /// Le icone nell'ordine in cui si accendono: il nome e il suo click (secondi della traccia).
+    let icone: [(nome: String, quando: Double)]
     /// La testa è scritta (finita la voce, o toccato il reattore durante l'avvio).
     let finita: Bool
 
-    private static let testa = "J.A.R.V.I.S.", marca = "MARK XVI", avvio = "AVVIO SISTEMI", linea = "SISTEMI IN LINEA"   // 3 dic: MARK XIV; 21 dic: MARK XVI
+    private static let testa = "J.A.R.V.I.S.", marca = "MARK XVI", linea = "SISTEMI IN LINEA"   // 3 dic: MARK XIV; 21 dic: MARK XVI
     private static let glifi = Array("ABCDEFGHJKLMNPQRSTUVWXYZ0123456789#%&*+=<>/\\|▪▫░▒")
 
     var body: some View {
         if finita {
-            righe(TestaPolso.testa, TestaPolso.marca, TestaPolso.linea, lampo: 0)
+            righe(TestaPolso.testa, TestaPolso.marca, nil, lampo: 0)
         } else if let zero {
             TimelineView(.animation) { ctx in
                 let t = ctx.date.timeIntervalSince(zero), V = VoceAvvioPolso.self
-                let sotto: String = t < V.systems
-                    ? TestaPolso.decodifica(TestaPolso.avvio, min(1, max(0, (t + 0.25) / 0.75)))
-                    : TestaPolso.trasforma(TestaPolso.avvio, TestaPolso.linea, min(1, (t - V.systems) / (V.operational - V.systems)))
                 let pT = min(1, max(0, (t - V.importing) / (V.from - V.importing)))
                 let pC = min(1, max(0, (t - V.home) / (V.fineInterface - V.home)))
                 // il lampo: 0,34 s dopo «operational», con 0,25 s per accendersi e spegnersi (la transizione del mockup)
                 let lampo = min(1, max(0, (t - V.operational) / 0.25)) * min(1, max(0, (V.operational + 0.34 + 0.25 - t) / 0.25))
                 righe(t >= V.importing ? TestaPolso.decodifica(TestaPolso.testa, pT) : " ",
-                      pC > 0 ? TestaPolso.decodifica(TestaPolso.marca, pC) : " ", sotto, lampo: lampo)
+                      pC > 0 ? TestaPolso.decodifica(TestaPolso.marca, pC) : " ", t, lampo: lampo)
             }
         } else {
-            righe(" ", " ", " ", lampo: 0)
+            righe(" ", " ", -1, lampo: 0)
         }
     }
 
-    private func righe(_ a: String, _ b: String, _ c: String, lampo: Double) -> some View {
+    /// `t`: a che punto è la traccia (nil: la riga dei sistemi è arrivata, ferma).
+    private func righe(_ a: String, _ b: String, _ t: Double?, lampo: Double) -> some View {
         VStack(spacing: 1) {
             HStack(spacing: 0) {
                 Text(a)
@@ -1451,10 +1460,8 @@ private struct TestaPolso: View {
             .foregroundStyle(TintaOrologio.ciano)
             .lineLimit(1)
             .frame(height: 11)
-            Text(c)
+            sistemi(t, lampo: lampo)
                 .font(.system(size: 6.5, weight: .semibold, design: .monospaced)).tracking(1.6)
-                .foregroundStyle(Color(red: (190 + 33 * lampo) / 255, green: (205 + 45 * lampo) / 255, blue: (210 + 45 * lampo) / 255)
-                    .opacity(0.55 + 0.4 * lampo))
                 .shadow(color: TintaOrologio.ciano.opacity(0.9 * lampo), radius: 3)
                 .lineLimit(1)
                 .frame(height: 8)
@@ -1475,16 +1482,62 @@ private struct TestaPolso: View {
         })
     }
 
-    /// Da una scritta all'altra, lettera per lettera (tre glifi sul fronte).
-    private static func trasforma(_ da: String, _ a: String, _ p: Double) -> String {
-        let x = Array(da), y = Array(a), n = max(x.count, y.count), f = p * Double(n)
-        var q = ""
-        for i in 0..<n {
-            if Double(i) < f { if i < y.count { q.append(y[i]) } }
-            else if Double(i) < f + 3 && p > 0 { q.append(i < y.count && y[i] == " " ? " " : (TestaPolso.glifi.randomElement() ?? " ")) }
-            else if i < x.count { q.append(x[i]) }
+    /// La riga dei sistemi, con gli stessi passi dell'iPhone (PassiScritta.swift): AVVIO non si sposta mai mentre i nomi cambiano.
+    @ViewBuilder
+    private func sistemi(_ t: Double?, lampo: Double) -> some View {
+        if let t, t < VoceAvvioPolso.systems {
+            nomi(t)
+        } else if let t, t < VoceAvvioPolso.operational + 0.6 {
+            inLinea(t - VoceAvvioPolso.systems, lampo: lampo)
+        } else {
+            parola(TestaPolso.linea, a: 1, luce: 0)
         }
-        return q
+    }
+
+    /// AVVIO e il nome di turno. Al centro sta il posto di «AVVIO SISTEMI»: i nomi partono tutti dallo stesso punto, anche i più lunghi.
+    private func nomi(_ t: Double) -> some View {
+        let via: Double = PassiScritta.avvioVia(t - VoceAvvioPolso.systems + 0.14)      // sparita quando la voce dice «Systems»
+        let entra: Double = PassiScritta.lim((t + 0.25) / 0.25) * via
+        let di = turno(t)
+        let passo = PassiScritta.nome(t - (di?.quando ?? t))
+        return Text("AVVIO SISTEMI").hidden().overlay(alignment: .leading) {
+            ZStack(alignment: .leading) {
+                parola("AVVIO", a: entra, luce: 0)
+                if let di {
+                    parola("      " + di.nome, a: passo.a * via, luce: passo.luce)       // sei posti: «AVVIO» e lo spazio
+                        .offset(y: CGFloat(passo.giu * 0.65))                              // il carattere è 6,5 (iPhone 10)
+                }
+            }
+            .fixedSize()
+        }
+    }
+
+    /// SISTEMI IN LINEA da «Systems» a «operational»: una lettera alla volta, l'ultima arriva sulla fine della parola. `lampo`: quello di
+    /// «operational», su tutta la riga.
+    private func inLinea(_ t: Double, lampo: Double) -> some View {
+        let passo: Double = (VoceAvvioPolso.operational - VoceAvvioPolso.systems) / Double(TestaPolso.linea.count)
+        var riga = AttributedString()
+        for p in PassiScritta.pezzi(TestaPolso.linea, { PassiScritta.linea($0, t, attesa: 0, passo: passo) }) {
+            var lettera = AttributedString(p.testo)
+            lettera.foregroundColor = TestaPolso.grigio(max(lampo, p.luce), p.a)
+            riga.append(lettera)
+        }
+        return Text(riga)
+    }
+
+    /// Il nome di turno: l'ultima icona accesa; finite le icone (con la coda della musica, 0,37 s ÷ velocità) SISTEMI.
+    private func turno(_ t: Double) -> (nome: String, quando: Double)? {
+        let fine: Double = (icone.last?.quando ?? 0) + 0.37 / AvvioOrologio.velocita
+        if t >= fine { return (nome: "SISTEMI", quando: fine) }
+        return icone.last { t >= $0.quando }
+    }
+
+    private func parola(_ riga: String, a: Double, luce: Double) -> some View { Text(riga).foregroundStyle(TestaPolso.grigio(luce, a)) }
+
+    /// Il grigio della riga dei sistemi, verso il bianco quando c'è luce.
+    private static func grigio(_ l: Double, _ a: Double) -> Color {
+        let r: Double = (190 + 33 * l) / 255, g: Double = (205 + 45 * l) / 255, b: Double = (210 + 45 * l) / 255
+        return Color(red: r, green: g, blue: b).opacity((0.55 + 0.4 * l) * a)
     }
 }
 

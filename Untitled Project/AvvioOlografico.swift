@@ -289,73 +289,101 @@ private struct RigheScansione: View {
         }
     }
 }
-/// 13.7 · la scritta sotto J.A.R.V.I.S. (il signore, 22 nov 00:50: «con la stessa animazione dell'Apple Watch, le lettere che girano
-/// come un computer»): ogni volta che cambia si decodifica lettera per lettera da sinistra, con tre caratteri che girano davanti,
-/// partendo dalla scritta di prima (0,5 s), come `scriviSotto` del mockup «JARVIS Approvato».
-struct TestoDecodificato: View {
+// MARK: - La scritta sotto J.A.R.V.I.S. all'avvio · NOMI (scelta dal signore il 27 dic sul mockup «JARVIS Avvio»; prima a ogni click
+// giravano due lettere a caso). AVVIO sta fermo e accanto si accende il nome della sezione di quel click; poi SISTEMI IN LINEA e la
+// MARK si scrivono da sinistra. Niente lettere a caso. Tutto è una funzione del tempo: i numeri, gli stessi del mockup, stanno in PassiScritta.swift.
+
+/// La scritta: AVVIO SISTEMI (coi nomi delle sezioni), SISTEMI IN LINEA, la MARK. Il carattere e la spaziatura li dà chi la usa.
+struct ScrittaAvvio: View {
+    static let avvio = "AVVIO SISTEMI", linea = "SISTEMI IN LINEA"
+
     let testo: String
-    var durata: Double = 0.5
-    /// MARK XVI (il signore, 23 dic 05:11: le lettere che girano sotto J.A.R.V.I.S.): a ogni click dell'avvio ne gira una (e una più in là).
-    var scatto = 0
-    @State private var da = ""
-    @State private var inizio: Date?
-    @State private var giri: [Int: Date] = [:]
-    @State private var turno = 0
-    private static let glifi = Array("ABCDEFGHJKLMNPQRSTUVWXYZ0123456789#%&*+=<>/\\|▪▫░▒")
+    /// Il nome della sezione che si è accesa con l'ultimo click (vuoto: nessuna ancora).
+    let nome: String
+    @State private var ferma = ""                 // l'ultima scritta arrivata: finché `testo` è diverso, si disegna il passaggio
+    @State private var cambio = Date()            // quando è cominciato il passaggio verso `verso`
+    @State private var verso = ""
+    @State private var acceso = ""                // il nome che si vede, dal suo click
+    @State private var click = Date()
 
     var body: some View {
-        Group {
-            if inizio != nil || !giri.isEmpty {
-                TimelineView(.animation) { tl in
-                    Text(scritta(tl.date))
+        // la scritta ferma tiene il posto (e la linea di base) anche durante i passaggi: arrivata, prende il suo posto senza salti
+        Text(testo)
+            .foregroundStyle(testo == ferma ? (testo == ScrittaAvvio.linea ? Color.ciano : Color.tenue) : Color.clear)
+            .overlay(alignment: .leading) {
+                if testo != ferma {
+                    TimelineView(.animation) { ctx in
+                        passaggio(verso == testo ? max(0, ctx.date.timeIntervalSince(cambio)) : 0, adesso: ctx.date)
+                    }
+                    .fixedSize()
+                    .accessibilityHidden(true)
                 }
+            }
+            .transaction { $0.animation = nil }                              // i passaggi li disegna il tempo, non un'animazione di SwiftUI
+            .accessibilityLabel(testo)
+            .onChange(of: testo) { _, nuovo in
+                let ora = Date()
+                verso = nuovo
+                cambio = ora
+                guard nuovo != ScrittaAvvio.avvio else { acceso = ""; return }      // AVVIO va avanti finché non cambia la scritta
+                let durata = nuovo == ScrittaAvvio.linea ? PassiScritta.durataLinea : PassiScritta.durataMarca
+                Task { @MainActor in
+                    try? await Task.sleep(for: .seconds(durata))
+                    if cambio == ora { ferma = nuovo }                       // arrivata: il testo fermo, niente più fotogrammi
+                }
+            }
+            .onChange(of: nome) { _, nuovo in
+                acceso = nuovo
+                click = Date()
+            }
+    }
+
+    @ViewBuilder
+    private func passaggio(_ t: Double, adesso: Date) -> some View {
+        ZStack(alignment: .leading) {
+            if testo == ScrittaAvvio.avvio {
+                parola("AVVIO", a: 1, luce: 0)
+                if !acceso.isEmpty {
+                    let n = PassiScritta.nome(max(0, adesso.timeIntervalSince(click)))
+                    parola("      " + acceso, a: n.a, luce: n.luce).offset(y: CGFloat(n.giu))       // sei posti: «AVVIO» e lo spazio
+                }
+            } else if testo == ScrittaAvvio.linea {
+                parola(acceso.isEmpty ? "AVVIO" : "AVVIO " + acceso, a: PassiScritta.avvioVia(t), luce: 0)
+                lettere(PassiScritta.pezzi(testo) { PassiScritta.linea($0, t) })
             } else {
-                Text(testo)
-            }
-        }
-        .onChange(of: testo) { vecchio, nuovo in
-            guard !nuovo.isEmpty else { return }
-            da = vecchio
-            let t = Date()
-            inizio = t
-            giri = [:]
-            Task { @MainActor in
-                try? await Task.sleep(for: .seconds(durata + 0.05))
-                if inizio == t { inizio = nil }                          // finita: il testo fermo, niente più fotogrammi
-            }
-        }
-        .onChange(of: scatto) { _, k in
-            let lettere = Array(testo).indices.filter { Array(testo)[$0] != " " }
-            guard k > 0, testo == "AVVIO SISTEMI", !lettere.isEmpty else { return }
-            let adesso = Date()
-            giri[lettere[(k - 1) % lettere.count]] = adesso.addingTimeInterval(0.15)
-            giri[lettere[(k + 4) % lettere.count]] = adesso.addingTimeInterval(0.11)
-            turno += 1
-            let mio = turno
-            Task { @MainActor in
-                try? await Task.sleep(for: .milliseconds(180))
-                if mio == turno { giri = [:] }
+                lettere(PassiScritta.pezzi(ScrittaAvvio.linea) { (a: PassiScritta.lineaVia($0, t), luce: 0) })
+                lettere(PassiScritta.pezzi(testo) { PassiScritta.marca($0, t) }, grigia: true)
             }
         }
     }
 
-    private func scritta(_ ora: Date) -> String {
-        var q = Array(inizio.map { TestoDecodificato.mescola(da, testo, min(1, ora.timeIntervalSince($0) / durata)) } ?? testo)
-        for (i, fine) in giri where ora < fine && q.indices.contains(i) && q[i] != " " { q[i] = TestoDecodificato.glifi.randomElement() ?? q[i] }
-        return String(q)
+    /// Il ciano e il grigio dell'app (Color.ciano, Color.tenue), qui a numeri per andare verso il bianco quando c'è luce.
+    private static func tinta(_ luce: Double, grigia: Bool) -> Color {
+        let l = PassiScritta.lim(luce), base: (r: Double, g: Double, b: Double) = grigia ? (r: 0.30, g: 0.40, b: 0.44) : (r: 0.282, g: 0.886, b: 0.91)
+        let r: Double = base.r + (1 - base.r) * l, g: Double = base.g + (1 - base.g) * l, b: Double = base.b + (1 - base.b) * l
+        return Color(red: r, green: g, blue: b)
+    }
+    private static let alone = Color(red: 0.588, green: 0.98, blue: 1)
+
+    /// Una parola accesa tutta allo stesso modo: un testo semplice, che cambia solo colore. L'alone c'è solo finché c'è luce.
+    private func parola(_ riga: String, a: Double, luce: Double) -> some View {
+        Text(riga)
+            .foregroundStyle(ScrittaAvvio.tinta(luce, grigia: false).opacity(a))
+            .background { if luce > 0.03 { Text(riga).foregroundStyle(ScrittaAvvio.alone.opacity(0.85 * luce * a)).blur(radius: 3.5) } }
     }
 
-    /// Da `da` a `a`, a che punto `p`: le lettere scoperte di `a`, tre glifi sul fronte, poi il resto di `da`.
-    private static func mescola(_ da: String, _ a: String, _ p: Double) -> String {
-        guard p < 1 else { return a }
-        let x = Array(da), y = Array(a), n = max(x.count, y.count), f = p * Double(n)
-        var q = ""
-        for i in 0..<n {
-            if Double(i) < f { if i < y.count { q.append(y[i]) } }
-            else if Double(i) < f + 3 { q.append(i < y.count && y[i] == " " ? " " : (glifi.randomElement() ?? " ")) }
-            else if i < x.count { q.append(x[i]) }
+    /// Una riga in cui ogni lettera è accesa per conto suo.
+    private func lettere(_ pezzi: [(testo: String, a: Double, luce: Double)], grigia: Bool = false) -> some View {
+        var sopra = AttributedString(), sotto = AttributedString()
+        for p in pezzi {
+            var lettera = AttributedString(p.testo), luce = AttributedString(p.testo)
+            lettera.foregroundColor = ScrittaAvvio.tinta(p.luce, grigia: grigia).opacity(p.a)
+            luce.foregroundColor = ScrittaAvvio.alone.opacity(0.85 * p.luce * p.a)
+            sopra.append(lettera)
+            sotto.append(luce)
         }
-        return q
+        let illuminata = pezzi.contains { $0.luce > 0.03 }
+        return Text(sopra).background { if illuminata { Text(sotto).blur(radius: 3.5) } }
     }
 }
 
