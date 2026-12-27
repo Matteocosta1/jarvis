@@ -49,7 +49,7 @@ sul telefono; lui: «la chat nuova mi ha creato solo problemi», e si è tornati
 | Funzione | Versione | Impronta | A cosa serve |
 |---|---|---|---|
 | `jarvis` | 346 | source `e35e6f3a` | il cervello: conversazione, strumenti, voce, schede |
-| `jarvis-app` | 28 | source `84dc8baf` | Workshop, Obiettivi (`obi_*`), chiamate (`ch_*`, dal 26 dic anche quelle che si ripetono), automazioni. **Da pubblicare la 29** (già sul ramo di Xcode): senza, non vanno due casi rari delle chiamate fisse (registro, 26 dic 08:32) |
+| `jarvis-app` | 29 | source `5af3f570` | Workshop, Obiettivi (`obi_*`), chiamate (`ch_*`, dal 26 dic anche quelle che si ripetono), automazioni. In linea dal 27 dic, 04:04 (registro, 26 dic 08:32, in fondo alla voce) |
 | `jarvis-briefing` | 63 | source `faf31f1d` | briefing, maggiordomo, notte, diario, novità, promesse, radar, isola |
 | `jarvis-bea-sos` | 34 | source `238e1526` | il «Tocco d'aiuto» |
 | `jarvis-deploy` | 40 | source `bd74ac17` | pubblica le altre funzioni da GitHub |
