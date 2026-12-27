@@ -674,3 +674,70 @@ jobs:
           D="$PWD/esiti"; ls -la "$D"; R=$(mktemp -d); cd "$R"; git init -q; git config user.name "Banco del tocco"; git config user.email "banco@users.noreply.github.com"
           cp -R "$D" .; git add -A; git commit -q -m "L'avvio filmato, giro ${{ github.run_id }} · iOS 18.6"
           git push -q "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" "HEAD:refs/heads/tocco-esiti/${{ github.run_id }}-film18"
+
+  # 28 dic: la scritta dell'avvio da sola (tools/tocco/scritta: il codice vero dentro un'app minuscola, che il Mac di GitHub disegna senza fatica), poi
+  # l'app intera già compilata nel giro indicato, a simulatore caldo. «[scritta] ramo claude/lavoro-chiamate app 52185577945».
+  scritta:
+    if: contains(github.event.head_commit.message, '[scritta]')
+    runs-on: ${{ matrix.mac }}
+    timeout-minutes: 40
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { nome: ios27, mac: xcode-27, rt: "iOS-27-2 iOS-27-1 iOS-27-0", xcode: "" }
+          - { nome: ios18, mac: macos-15, rt: "iOS-18-6 iOS-18-5", xcode: "/Applications/Xcode_26.3.app/Contents/Developer" }
+    name: scritta (${{ matrix.nome }})
+    env:
+      MESSAGGIO: ${{ github.event.head_commit.message }}
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - name: Quale ramo
+        run: |
+          echo "RAMO=$(echo "$MESSAGGIO" | grep -oE 'ramo [A-Za-z0-9/_.-]+' | head -1 | cut -c6-)" >> "$GITHUB_ENV"
+          echo "DA=$(echo "$MESSAGGIO" | grep -oE 'app [0-9]+' | head -1 | cut -c5-)" >> "$GITHUB_ENV"
+          if [ -n "${{ matrix.xcode }}" ]; then echo "DEVELOPER_DIR=${{ matrix.xcode }}" >> "$GITHUB_ENV"; fi
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ env.RAMO }}
+          path: app
+      - name: Accende un iPhone 15 Pro
+        run: |
+          mkdir -p esiti; echo "$RAMO · $(git -C app rev-parse --short HEAD)" > esiti/gruppo.txt
+          for RT in ${{ matrix.rt }}; do UDID=$(xcrun simctl create "Film" com.apple.CoreSimulator.SimDeviceType.iPhone-15-Pro "com.apple.CoreSimulator.SimRuntime.$RT") && break; done
+          [ -n "$UDID" ]; echo "UDID=$UDID" >> "$GITHUB_ENV"; echo "$RT $UDID" | tee esiti/simulatore.txt
+          xcrun simctl boot "$UDID"; xcrun simctl bootstatus "$UDID" -b | tail -2
+      - name: La scritta da sola
+        run: |
+          set -m
+          ferma() { kill -INT $1 2>/dev/null || true; for i in $(seq 1 25); do kill -0 $1 2>/dev/null || return 0; sleep 1; done; kill -KILL $1 2>/dev/null || true; }
+          APP=$(tools/tocco/scritta/monta.sh "$PWD/app" | tail -1); cp /tmp/scritta/compila.log esiti/ || true; ls -la "$APP"
+          xcrun simctl install "$UDID" "$APP"; xcrun simctl launch "$UDID" banco.scritta; sleep 25; xcrun simctl terminate "$UDID" banco.scritta || true
+          xcrun simctl io "$UDID" recordVideo --codec=h264 --force esiti/scritta.mp4 > /tmp/film.log 2>&1 & REC=$!; sleep 3
+          xcrun simctl launch "$UDID" banco.scritta; sleep 37; ferma $REC; tail -2 /tmp/film.log
+          xcrun simctl terminate "$UDID" banco.scritta || true
+      - name: L'app intera, a simulatore caldo
+        if: always()
+        run: |
+          [ -n "$DA" ] || exit 0
+          set -m
+          ferma() { kill -INT $1 2>/dev/null || true; for i in $(seq 1 25); do kill -0 $1 2>/dev/null || return 0; sleep 1; done; kill -KILL $1 2>/dev/null || true; }
+          mkdir -p /tmp/app; gh run download "$DA" -R "${{ github.repository }}" -n app-filmato -D /tmp/app; tar -C /tmp/app -xzf /tmp/app/app.tgz
+          APP=$(ls -d /tmp/app/*.app | head -1); ID=$(/usr/libexec/PlistBuddy -c "Print CFBundleIdentifier" "$APP/Info.plist"); echo "$ID"
+          xcrun simctl install "$UDID" "$APP"; xcrun simctl privacy "$UDID" grant all "$ID" || true; xcrun simctl privacy "$UDID" grant contacts "$ID" || true
+          A="-provaTastiera YES -richiamo NO -ascoltaApertura NO -interruzioneVocale NO -voceCloud NO"
+          xcrun simctl launch "$UDID" "$ID" $A
+          for t in 1 2 3 4 5 6 7 8; do sleep 6; xcrun simctl io "$UDID" screenshot --type=jpeg /tmp/calda-$t.jpg > /dev/null 2>&1 || true; sips -Z 800 /tmp/calda-$t.jpg --out esiti/calda-$t.jpg > /dev/null 2>&1 || true; done
+          for n in 1 2; do
+            xcrun simctl terminate "$UDID" "$ID" || true; sleep 3
+            xcrun simctl io "$UDID" recordVideo --codec=h264 --force esiti/intera-$n.mp4 > /tmp/film-$n.log 2>&1 & REC=$!; sleep 3
+            xcrun simctl launch "$UDID" "$ID" $A; sleep 32; ferma $REC; tail -2 /tmp/film-$n.log
+          done
+      - name: Scrive gli esiti
+        if: always()
+        run: |
+          for f in ~/Library/Logs/DiagnosticReports/*Untitled* ~/Library/Logs/DiagnosticReports/*Scritta* ~/Library/Logs/DiagnosticReports/*arvis*; do [ -f "$f" ] && head -c 60000 "$f" > "esiti/crash-$(basename "$f").txt"; done || true
+          D="$PWD/esiti"; ls -la "$D"; R=$(mktemp -d); cd "$R"; git init -q; git config user.name "Banco del tocco"; git config user.email "banco@users.noreply.github.com"
+          cp -R "$D" .; git add -A; git commit -q -m "La scritta dell'avvio, giro ${{ github.run_id }} · ${{ matrix.nome }}"
+          git push -q "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" "HEAD:refs/heads/tocco-esiti/${{ github.run_id }}-scritta-${{ matrix.nome }}"
