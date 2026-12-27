@@ -333,6 +333,7 @@ jobs:
           retention-days: 1
 
       - name: Compila JARVIS (prima, per il confronto)
+        if: contains(needs.gruppi.outputs.lista, 'tocco-prima-mano')
         run: |
           set -o pipefail
           git fetch -q --depth 1 origin claude/tocco-prima-mano && git checkout -q FETCH_HEAD -- "Untitled Project"
@@ -342,6 +343,7 @@ jobs:
           tar -C /tmp/app-prima -czf /tmp/app-prima.tgz .; ls -la /tmp/app-prima.tgz
 
       - uses: actions/upload-artifact@v4
+        if: contains(needs.gruppi.outputs.lista, 'tocco-prima-mano')
         with:
           name: app-tocco-prima-mano
           path: /tmp/app-prima.tgz
@@ -368,7 +370,7 @@ jobs:
           import json
           v = []
           for g in json.loads("""${{ needs.gruppi.outputs.lista }}"""):
-              if g["ramo"] == "claude/tocco-dopo": v += [p for p in g["prove"].split() if p not in v]
+              if g["ramo"] == "claude/tocco-dopo" and not g["nome"].endswith("18"): v += [p for p in g["prove"].split() if p not in v]      # «…18»: solo su iOS 18
           print("\n".join(v))
           PY
           cat /tmp/tocco/prove.txt
