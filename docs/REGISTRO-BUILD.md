@@ -5490,3 +5490,12 @@ Il dito del robot va a passi regolari e cade quasi sempre proprio a 10 punti: un
 - **Controlli:** `tutto.sh` tutto verde. GitHub: `a51fa9c`, giro 52032403801, verde alle 01:54: 0 errori, 0 warning, 18 minuti. È il quarto della notte: i primi tre (`4e99464`, `590b40c`, `58d1040`, 17–18 minuti l'uno, verdi) erano senza le ultime correzioni.
   Mac di GitHub dalle 18 del 26 dic: circa 70 minuti di controlli e 505 di robot e confronti. Tutto gratis, il repository è pubblico.
   **Questa è la 16.0 (1) da caricare**, al posto di quella delle 14:02 del 26 dic e di quella delle 21:19. Basta Pull, poi Archive.
+
+## 27 dic 2026, 05:04 · 16.0 (1) · GLI STESSI CONTROLLI SU iOS 18.6 (il signore: «icone, ruota, cerchi, pizzico, chat e tastiera sono provati solo su iOS 27… fai un controllo identico anche sulla mia versione 18.6»)
+Nessun codice cambiato, niente build nuova, 0 $. L'app è quella già compilata nel giro 52028901619 (il codice di `claude/build-23` più i ganci del robot), su iPhone 15 Pro virtuale con iOS 18.6. Giri 52054533262 (`dita18`) e 52056365606 (`icone18`, `resto18`): circa 39 minuti di Mac, gratis.
+- **Uguale a iOS 27.2:** 27 icone dell'anello su 27; dito che scivola fino a 9 punti 120 su 120 (da 12 gira la ruota); le otto icone in alto, anche con la tastiera aperta; i cinque cerchi, col dito che scivola fino a 8 punti 100 su 100; pizzico 48 su 48; reattore fino a 118 punti; tasto VISTA;
+  i tasti delle due tab; le fasce 48 su 48, e 4 su 4 dopo aver chiuso una sezione; i bordi della pagina 30 su 30; due swipe di fila 62 su 63 (il mancato: senza nessuna pausa). Nessun blocco dell'app.
+- **In più, che su iOS 27 il robot non riusciva a provare:** la chat scorre 14 volte su 14, da un bordo all'altro, senza aprire tab né girare la ruota; la lista della tab alta scorre in 4 punti su 4.
+- **Righe del robot che sembrano errori e non lo sono:** il primo tocco dentro un cerchio appena aperto (il robot tocca mentre si sta aprendo, uguale su iOS 27); `chat-scorre` a y 625 (12 punti sopra la cornice della chat); `tab-alta-scorre` a x 204 (fuori dalla lista); `pagina-lato` «no» da 120 punti in su (la pagina cambia
+  subito dopo il controllo); `tab-bassa-carta` 3, 5 e 6 (le pagine si stanno ancora chiudendo). Gli swipe di 60 punti in 0,15 s fra le sezioni tornano indietro, 6 su 6: su iOS 27 passavano, ma lì il dito arrivava in 0,08 s. È la soglia di sempre.
+- **Resta aperto:** il reattore piccolo con la tastiera aperta (secondo tocco di fila), da provare sul suo telefono.

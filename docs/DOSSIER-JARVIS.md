@@ -348,8 +348,7 @@ Poi si leggono i fotogrammi (7.6): è la prima volta che la MARK XVI si misura a
 2. app: audio e microfono pronti mentre il cervello pensa (stima altri 0,4 s a risposta). Prima si leggono `ms_testo` e `ms_orecchio` della 16.0, poi un tentativo solo.
 Da non riaprire senza dati nuovi: accorciare la pausa di fine frase, i riconoscitori pronti di fine turno.
 
-**B ter. Del tocco, rimaste dalla notte del 27 dic:** il reattore piccolo in alto (tastiera aperta): sull'iPhone virtuale con iOS 18.6 il secondo tocco di fila non risponde, su iOS 27 sì; prima lui prova sul telefono, poi si cerca la causa. E col robot su iOS 18.6 mancano icone, ruota, cerchi, pizzico, chat e tastiera
-(`palco18` e `resto18` in `tools/tocco/prove.txt`, sezione 12): quando GitHub ha Mac liberi, gratis.
+**B ter. Del tocco, rimaste dalla notte del 27 dic:** il reattore piccolo in alto (tastiera aperta): sull'iPhone virtuale con iOS 18.6 il secondo tocco di fila non risponde, su iOS 27 sì; prima lui prova sul telefono, poi si cerca la causa. Icone, ruota, cerchi, pizzico, chat e tastiera su iOS 18.6: provati il 27 dic, uguali a iOS 27 (registro, 05:04).
 
 **C. Piccole, solo se le chiede:** il tasto IDEE del Workshop dice «Oggi non mi viene niente di buono, Sir» anche quando manca il credito (la frase sta nell'app); oltre 300 fatti nel nucleo va portato a lui l'elenco dei doppioni;
 «chiamami domattina presto» senza un'ora va al cervello, che le chiamate non le programma (dal 30 dic guardare cosa risponde: non deve promettere); «aggiungi il latte e chiamami alle 8» fa solo la chiamata.
