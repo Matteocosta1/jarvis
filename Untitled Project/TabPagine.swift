@@ -971,9 +971,7 @@ private struct TabPagineVista: View {
         // piccola: il dito non apre subito; se corre verso sinistra la chiude, se si alza fermo la apre (i tasti restano tasti)
         // 26 dic: il dito si misura da «tabFerma», il posto della tab (in fondo, dopo gli spostamenti). Misurato dentro la tab, che gli va dietro,
         // a ogni passo si annullava da sé: la tab andava avanti e indietro invece di seguirlo
-        .gesture(DragGesture(minimumDistance: 0, coordinateSpace: .named("tabFerma"))
-                    .onChanged { v in if p.piccola { segui(v) } }
-                    .onEnded { v in finePiccola(v) }, including: piccola ? .all : .subviews)
+        .gesture(ditoPiccola, including: piccola ? .all : .subviews)
         // 13.9 (22) (il signore, 06:40: «ovunque»): aperta, lo swipe deciso verso sinistra la manda via da tutta la tab (anche dai
         // margini e dalla cornice); sulle carte decidono le carte (lento scorre, deciso chiude)
         .simultaneousGesture(DragGesture(minimumDistance: 10, coordinateSpace: .named("tabFerma"))
@@ -1187,9 +1185,19 @@ private struct TabPagineVista: View {
         .padding(.trailing, -3)
         .contentShape(Rectangle())
         // lo swipe verso sinistra dal piede la manda via: lo prende la tab intera (fuori dalle carte), che segue il dito (15.0 (3))
+        // 27 dic: piccola, la riga delle icone ha lo stesso gesto della tab. Senza, un dito appoggiato lì andava al tasto più vicino della riga sopra:
+        // dalla metà destra, invece di riaprirsi, la tab si chiudeva (o restava piccola)
+        .gesture(ditoPiccola, including: p.piccola ? .all : .subviews)
     }
 
     // MARK: i gesti della tab
+
+    /// Il dito sulla tab piccola: la porta con sé a sinistra; alzato fermo la riapre.
+    private var ditoPiccola: some Gesture {
+        DragGesture(minimumDistance: 0, coordinateSpace: .named("tabFerma"))
+            .onChanged { v in if p.piccola { segui(v) } }
+            .onEnded { v in finePiccola(v) }
+    }
 
     /// Deciso: orizzontale (1,8 volte il verticale), lungo (50) o corto e svelto (24, 400 punti al secondo).
     private static func deciso(_ v: DragGesture.Value) -> Bool {

@@ -5,16 +5,16 @@ import QuartzCore
 
 // MARK: - Quanto si è spostato il dito
 
-/// 26 dic (il tocco provato sull'iPhone simulato, iOS 27): quando iOS riconosce lo swipe, `translation` riparte da zero. Di un colpo svelto, arrivato
-/// quasi tutto prima, restava zero: la tab non usciva, la sezione non andava nel reattore. Su iOS 18 invece conta dall'inizio. Qui si conta sempre da
-/// dove il dito si è appoggiato (lo segna `shouldReceive`, al primo dito): uguale dappertutto.
+/// 26 e 27 dic (il robot sugli iPhone virtuali, iOS 18.6 e 27.2). `translation` non conta i primi 10 punti, quelli che servono a iOS per riconoscere lo
+/// swipe, e su iOS 27 da lì riparte da zero. Se iOS lo riconosce proprio a 10 punti, e più il dito è calmo più capita, quando chiede se può cominciare
+/// `translation` è zero: lo swipe veniva rifiutato (la tab che non esce, la sezione che non cambia «al primo colpo»). Qui si conta sempre da dove il
+/// dito si è appoggiato (lo segna `shouldReceive`, al primo dito): uguale dappertutto.
 extension UIPanGestureRecognizer {
     func spostamento(da partenza: CGPoint, in v: UIView?) -> CGPoint {
         let p = location(in: v)
         return CGPoint(x: p.x - partenza.x, y: p.y - partenza.y)
     }
-    /// Da che parte va il dito quando iOS chiede se lo swipe può cominciare. 27 dic: con un dito calmo, su iOS 27, `translation` lì può essere ancora
-    /// zero e lo swipe andava perso (il robot, alla velocità di una mano: la tab alta richiamata piano, una volta su due).
+    /// Da che parte va il dito quando iOS chiede se lo swipe può cominciare.
     func direzione(da partenza: CGPoint, in v: UIView?) -> CGPoint {
         let s = spostamento(da: partenza, in: v)
         return s == .zero ? velocity(in: v) : s
