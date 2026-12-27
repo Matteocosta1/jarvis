@@ -1068,7 +1068,7 @@ extension RegistaTocco {
             esito("mano-bassa-piccola", ["durata": durata, "quanto": quanto, "su": p.su, "piccola": p.piccola, "davanti": davanti(), "segue": segue])
         }
         // 9 bis · piccola, toccata in ogni punto: si riapre (sui tre tasti fa il loro)
-        for (y, xs) in [(34.0, [14.0, 40, 62]), (57.0, [14.0, 40, 62, 74, 84, 100, 116])] {
+        for (y, xs) in [(34.0, [14.0, 40, 54, 79, 96, 112]), (50.0, [40.0, 66, 79, 96, 112]), (57.0, [14.0, 40, 62, 74, 84, 100, 116]), (66.0, [40.0, 79, 112])] {
             for x in xs {
                 await bassa(1, piccola: true)
                 let q = p.rett
@@ -1076,6 +1076,23 @@ extension RegistaTocco {
                 await dormi(0.7)
                 esito("mano-piccola-tocco", ["x": x, "y": y, "fatto": !p.su ? "chiusa" : (p.piccola ? "piccola" : "grande"), "davanti": davanti()])
             }
+        }
+        // piccola, tirata dalla metà destra della riga delle icone (sotto i tre tasti), e tenuta premuta
+        for (durata, quanto) in [(0.4, 40.0), (0.3, 90.0)] {
+            await bassa(1, piccola: true)
+            let q = p.rett, x = Double(q.minX) + 90
+            let segue = await traccia("bassa", verso: -1, Self.strada(CGPoint(x: x, y: Double(q.minY) + 57), CGPoint(x: x - quanto, y: Double(q.minY) + 58), durata: durata, fermo: (0.02, 0.1)))
+            await dormi(0.7)
+            esito("mano-piccola-destra", ["durata": durata, "quanto": quanto, "su": p.su, "piccola": p.piccola, "davanti": davanti(), "segue": segue])
+        }
+        await bassa(1, piccola: true)
+        do {
+            let q = p.rett, a = CGPoint(x: q.minX + 80, y: q.minY + 57)
+            let ferma: [Punto] = [(t: 0.0, x: Double(a.x), y: Double(a.y)), (t: 0.7, x: Double(a.x), y: Double(a.y))]
+            await dita([ferma])
+            await dormi(0.7)
+            esito("mano-piccola-pressione", ["fissa": p.fissa, "su": p.su, "piccola": p.piccola])
+            if p.fissa { p.fissaOSgancia() }
         }
         // 10 · le carte: scorrono piano, si alzano a metà, si prendono
         for (i, dx, durata) in [(1, -36.0, 0.5), (2, 36.0, 0.5), (1, -30.0, 0.2)] {
