@@ -5,18 +5,19 @@ import QuartzCore
 
 // MARK: - Quanto si è spostato il dito
 
-/// 26 dic (il tocco provato sull'iPhone simulato, iOS 27): quando iOS riconosce lo swipe, `translation` riparte da zero. Di un colpo svelto, arrivato
-/// quasi tutto prima, restava zero: la tab non usciva, la sezione non andava nel reattore. Su iOS 18 invece conta dall'inizio. Qui si conta sempre da
-/// dove il dito si è appoggiato: uguale dappertutto.
+/// 26 e 27 dic (il robot sugli iPhone virtuali, iOS 18.6 e 27.2). `translation` non conta i primi 10 punti, quelli che servono a iOS per riconoscere lo
+/// swipe, e su iOS 27 da lì riparte da zero. Se iOS lo riconosce proprio a 10 punti, e più il dito è calmo più capita, quando chiede se può cominciare
+/// `translation` è zero: lo swipe veniva rifiutato (la tab che non esce, la sezione che non cambia «al primo colpo»). Qui si conta sempre da dove il
+/// dito si è appoggiato (lo segna `shouldReceive`, al primo dito): uguale dappertutto.
 extension UIPanGestureRecognizer {
-    /// Dove si è appoggiato il dito. Si legge in `gestureRecognizerShouldBegin`: lì `translation` è ancora tutta.
-    func partito(in v: UIView?) -> CGPoint {
-        let p = location(in: v), t = translation(in: v)
-        return CGPoint(x: p.x - t.x, y: p.y - t.y)
-    }
     func spostamento(da partenza: CGPoint, in v: UIView?) -> CGPoint {
         let p = location(in: v)
         return CGPoint(x: p.x - partenza.x, y: p.y - partenza.y)
+    }
+    /// Da che parte va il dito quando iOS chiede se lo swipe può cominciare.
+    func direzione(da partenza: CGPoint, in v: UIView?) -> CGPoint {
+        let s = spostamento(da: partenza, in: v)
+        return s == .zero ? velocity(in: v) : s
     }
 }
 
@@ -180,7 +181,9 @@ final class GestoFascia: NSObject, UIGestureRecognizerDelegate {
     func gestureRecognizer(_ g: UIGestureRecognizer, shouldReceive tocco: UITouch) -> Bool {
         guard g === dito, accesa, let w = finestra else { return false }
         let p = tocco.location(in: w)
-        return dentro(p) && PalcoIcone.attuale?.sulCerchioAperto(p) != true      // MARK XVI: BIOMETRICS aperto arriva al bordo: lì il dito gira la sua ruota
+        guard dentro(p), PalcoIcone.attuale?.sulCerchioAperto(p) != true else { return false }   // MARK XVI: BIOMETRICS aperto arriva al bordo: lì il dito gira la sua ruota
+        if g.numberOfTouches == 0 { partenza = p }
+        return true
     }
 
     /// Nella fascia, o nella striscia sotto (solo con JARVIS davanti, nessuna sezione).
@@ -194,8 +197,7 @@ final class GestoFascia: NSObject, UIGestureRecognizerDelegate {
         if p === trackpad { return accesa && dentro(p.location(in: w)) }
         // MARK XVI: le dita stanno già facendo qualcosa sul palco (un pizzico, una ruota che gira, anche dentro un cerchio al bordo): è loro
         if PalcoIcone.attuale?.alLavoroColDito == true { return false }
-        let t = p.translation(in: w)
-        partenza = p.partito(in: w)
+        let t = p.direzione(da: partenza, in: w)
         // 15.0 (5) (il signore, 12:10: «non l'aggancio mai al primo colpo»): il pollice fa l'arco, lo swipe parte un po' storto:
         // basta che vada più di lato che in su o giù per 0,7 (circa 55°; prima 45°)
         return t.x * verso > 0 && abs(t.x) > abs(t.y) * 0.7

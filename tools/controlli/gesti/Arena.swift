@@ -28,7 +28,7 @@ import Foundation
     for g in gesti where g.tocchi.contains(t) { g.touchesMoved([t], with: UIEvent())
       if let m = g as? UIPanGestureRecognizer, let da = stato[ObjectIdentifier(g)]?[t] { m.tr = p - da
         let u = ultimo[ObjectIdentifier(g)] ?? (da, OROLOGIO - 1.0/120); let dt = max(1.0/240, OROLOGIO - u.1); m.vel = CGPoint(x: (p.x - u.0.x) / dt, y: (p.y - u.0.y) / dt); ultimo[ObjectIdentifier(g)] = (p, OROLOGIO)
-        if g.state == .possible, hypot(m.tr.x, m.tr.y) >= 10 { if g.delegate!.gestureRecognizerShouldBegin(g) { g.state = .began; if IOS27 { stato[ObjectIdentifier(g)]?[t] = p; m.tr = .zero }; m.manda() } else { g.state = .failed; falliti.insert(ObjectIdentifier(g)) } }
+        if g.state == .possible, hypot(m.tr.x, m.tr.y) >= 10 { let vero = m.tr; if CALMO { m.tr = .zero }; if g.delegate!.gestureRecognizerShouldBegin(g) { g.state = .began; if IOS27 { stato[ObjectIdentifier(g)]?[t] = p; m.tr = .zero } else { m.tr = vero }; m.manda() } else { g.state = .failed; falliti.insert(ObjectIdentifier(g)) } }
         else if g.state == .began || g.state == .changed { g.state = .changed; m.manda() } } } }
   func su(_ id: Int, cancella: Bool = false) { guard let t = mani.removeValue(forKey: id) else { return }
     for g in gesti where g.tocchi.contains(t) { if cancella { g.touchesCancelled([t], with: UIEvent()) } else { g.touchesEnded([t], with: UIEvent()) }
@@ -58,6 +58,9 @@ extension GestoFascia { var trackpadProva: UIPanGestureRecognizer? { nil } }
 }
 /// iOS 27: riconosciuto lo swipe, `translation` riparte da zero (misurato sull'iPhone simulato); iOS 18: conta dall'inizio. Le prove dai bordi in tutti e due i modi.
 @MainActor var IOS27 = false
+/// 27 dic, col robot alla velocità di una mano (iOS 18.6 e 27.2): `translation` non conta i primi 10 punti. Riconosciuto proprio a 10 punti, quando iOS chiede se
+/// lo swipe può cominciare è zero: succede tanto più spesso quanto più il dito è calmo.
+@MainActor var CALMO = false
 @MainActor func arena() {
   let b = Banco(); var ko = 0, tot = 0
   func ck(_ n: String, _ v: Bool, _ extra: String = "") { tot += 1; if !v { ko += 1; print("KO", n, extra, DIARIO, b.aperte) } }
@@ -89,7 +92,7 @@ extension GestoFascia { var trackpadProva: UIPanGestureRecognizer? { nil } }
       for i in 1...24 { let e = Double(i) * 1.6; b.muove(1, CGPoint(x: c.x - 15 - e, y: c.y)); b.muove(2, CGPoint(x: c.x + 15 + e, y: c.y)); b.muove(3, CGPoint(x: k.x - 15 - e, y: k.y)); b.muove(4, CGPoint(x: k.x + 15 + e, y: k.y)); b.passa(1.0/120) }
       for id in 1...4 { b.su(id) }; b.passa(1); ck("due mani, due cerchi insieme" + s, g.meta == 1 && h.meta == 1 && b.aperte.isEmpty, "\(String(describing: g.meta)) \(String(describing: h.meta))"); ck("pulita due mani", b.pulita()); b.casa() }
     // dai bordi verso dentro: come conta iOS 18 e come conta iOS 27; anche il colpo svelto, arrivato in uno o due passi
-    for nuovo in [false, true] { IOS27 = nuovo; let s = s + (nuovo ? " (iOS 27)" : "")
+    for (nuovo, calmo) in [(false, false), (false, true), (true, false), (true, true)] { IOS27 = nuovo; CALMO = calmo; let s = s + (nuovo ? " (iOS 27)" : " (iOS 18)") + (calmo ? " dito calmo" : "")
     for (lungo, passi) in [(80.0, 1), (45, 1), (45, 2), (30, 3), (120, 2)] {
       b.corsa(1, CGPoint(x: 391, y: 150), CGPoint(x: 391 - lungo, y: 153), passi: passi); ck("colpo svelto da destra, \(Int(lungo)) punti in \(passi)" + s, DIARIO.filter { $0 == "TAB ALTA" }.count == 1 && b.aperte.isEmpty); ck("pulita colpo", b.pulita()); b.casa()
       b.corsa(1, CGPoint(x: 2, y: 500), CGPoint(x: 2 + lungo, y: 503), passi: passi); ck("colpo svelto da sinistra, \(Int(lungo)) punti in \(passi)" + s, DIARIO.filter { $0 == "TAB BASSA" }.count == 1 && b.aperte.isEmpty); ck("pulita colpo 2", b.pulita()); b.casa() }
@@ -119,7 +122,7 @@ extension GestoFascia { var trackpadProva: UIPanGestureRecognizer? { nil } }
       giro.daCapo(); let x = lato > 0 ? 388.0 : 5; b.giu(1, CGPoint(x: x, y: 430)); for i in 1...10 { b.muove(1, CGPoint(x: x - Double(lato * i) * 9, y: 430)); b.passa(1.0/120) }; b.giu(2, CGPoint(x: 393 - x, y: 500))
       for i in 1...10 { b.muove(1, CGPoint(x: x - Double(lato) * (90 + Double(i) * 9), y: 430)); b.muove(2, CGPoint(x: 393 - x + Double(lato * i) * 6, y: 500)); b.passa(1.0/120) }; b.su(2); b.su(1); b.passa(0.5); ck("il secondo dito sull'altro bordo non conta\(v)" + s, giro.davanti == vicina && giro.inizi == 1) }
     giro.orologio?.invalidate(); b.w.gesti.removeAll { $0.delegate === giro.lati }; Regia.condivisa.pila?.davanti = nil; b.palco.libera(true); b.casa()
-    }; IOS27 = false
+    }; IOS27 = false; CALMO = false
     // BIOMETRICS aperto: dal bordo la sua ruota, veloce o piano
     for passi in [2, 4, 12] { _ = b.palco.comando(.apri("BIOMETRICS")); b.passa(2.5); DIARIO = []; let g = b.palco.fisica.cerchi[0]; let c = CGPoint(x: 196.5 + g.x, y: 328 + g.y)
       b.corsa(1, CGPoint(x: max(4, c.x - g.r * 0.75), y: c.y - 8), CGPoint(x: c.x + 20, y: c.y - g.r * 0.7), passi: passi); ck("ruota di BIOMETRICS in \(passi)" + s, !DIARIO.contains("TAB BASSA") && b.aperte.isEmpty, "r \(g.r) c \(c)"); ck("pulita bio", b.pulita()); b.casa() }

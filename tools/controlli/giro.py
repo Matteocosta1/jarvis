@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""IL GIRO DI DEBUG: tredici ricerche automatiche dei difetti già capitati almeno una volta in JARVIS, su tutto il codice (iPhone, orologio,
+"""IL GIRO DI DEBUG: quattordici ricerche automatiche dei difetti già capitati almeno una volta in JARVIS, su tutto il codice (iPhone, orologio,
 isola, complicazione, voce, i tre file fuori dalle cartelle, le funzioni di Supabase). Gratis, un paio di secondi.
 Trovano punti DA LEGGERE, non errori certi: ognuno si guarda nel codice prima di dire che è un difetto.
   python3 tools/controlli/giro.py              → solo i punti NUOVI rispetto a visti.txt (com'era la 16.0 (1), commit ecf3c3c)
@@ -238,7 +238,13 @@ def finestra():
         if re.search(r"FasciaAlta\.(altezza|fondo|margineAlto)\b|(finestra|window)\??\.safeAreaInsets", r): yield b, i, r.strip()[:160]
 
 
-GIRI = [attese, chiavi, cicli, collegamenti, risorse, trappole, azioni, occupato, polso, strumenti, tu, simboli, finestra]
+def dito():
+    """Il dito misurato dentro la vista del gesto: se quella vista si muove col dito, la misura si annulla da sé (le due tab, 26 dic): si misura da un posto fermo."""
+    for b, i, r in righe():
+        if "DragGesture(" in r and "coordinateSpace: .global" not in r: yield b, i, r.strip()[:160]
+
+
+GIRI = [attese, chiavi, cicli, collegamenti, risorse, trappole, azioni, occupato, polso, strumenti, tu, simboli, finestra, dito]
 VISTI = os.path.join(QUI, "visti.txt")
 
 
