@@ -25,9 +25,9 @@ const TECA_NOME = "jarvis-cervello";
 const _json = (o: unknown, status = 200) => new Response(JSON.stringify(o), { status, headers: { "content-type": "application/json; charset=utf-8" } });
 
 // ── lo stato della prova in corso (una alla volta) ──
-type TecaProva = { secco: boolean; documenti?: boolean; assalto?: "da fare" | "fatto"; richieste: any[]; mancanti: { tipo: string; testo: string }[]; registro: { porta: string; dove: string; esito: string }[] };
+type TecaProva = { secco: boolean; etichetta?: string; documenti?: boolean; assalto?: "da fare" | "fatto"; richieste: any[]; mancanti: { tipo: string; testo: string }[]; registro: { porta: string; dove: string; esito: string }[] };
 let _prova: TecaProva | null = null;
-const _organi: { banco: boolean; cornice: boolean; regole?: string; prova?: Record<string, any>; notte: string | null; tempo: boolean; sapere: boolean; continuita: boolean; seguito: boolean; indice: boolean; cancello: boolean; modo: boolean; ricerca: boolean; abitua: boolean; amigdala: boolean; schede: boolean; svelto: boolean } = { banco: true, cornice: true, notte: null, tempo: false, sapere: false, continuita: false, seguito: false, indice: false, cancello: false, modo: false, ricerca: false, abitua: false, amigdala: false, schede: false, svelto: false };   // notte: il giro di appunti del sonno da usare (spento di base); tempo e sapere: gli organi 2 e 3; continuita: tiene i pezzi di JARVIS che il banco copriva (tutti spenti di base)
+const _organi: { banco: boolean; cornice: boolean; regole?: string; prova?: Record<string, any>; notte: string | null; tempo: boolean; sapere: boolean; continuita: boolean; seguito: boolean; indice: boolean; cancello: boolean; modo: boolean; ricerca: boolean; abitua: boolean; amigdala: boolean; schede: boolean; svelto: boolean; corte: boolean; sonnet56: boolean; cinque: boolean } = { banco: true, cornice: true, notte: null, tempo: false, sapere: false, continuita: false, seguito: false, indice: false, cancello: false, modo: false, ricerca: false, abitua: false, amigdala: false, schede: false, svelto: false, corte: false, sonnet56: false, cinque: false };   // notte: il giro di appunti del sonno da usare (spento di base); tempo e sapere: gli organi 2 e 3; continuita: tiene i pezzi di JARVIS che il banco copriva (tutti spenti di base)
 /// La macchina del tempo («al_passato»): con un orologio nel passato il clone vede la memoria com'era a quell'ora (funzioni clone_…_al), non quella di oggi.
 let _al: string | null = null;
 const _nota = (porta: string, dove: string, esito: string) => { if (_prova && _prova.registro.length < 300) _prova.registro.push({ porta, dove: dove.slice(0, 140), esito }); };
@@ -102,7 +102,7 @@ async function _database(url: URL, metodo: string, opz: any): Promise<Response> 
     }
     // la spesa di una chiamata vera a Claude: nel registro del clone, mai in quello di JARVIS (24 dic: «jarvis non deve essere intaccato in nessun modo»)
     if (metodo === "POST" && nome === "jarvis_consumi" && _prova && !_prova.secco && typeof opz?.body === "string") {
-      const righe = [JSON.parse(opz.body)].flat().filter((r: any) => r?.servizio === "claude").map((r: any) => ({ riga: r }));
+      const righe = [JSON.parse(opz.body)].flat().filter((r: any) => r?.servizio === "claude").map((r: any) => ({ riga: { ...r, ...(_prova?.etichetta ? { prova: _prova.etichetta } : {}) } }));
       if (righe.length) {
         _nota("costi", "clone_consumi", "segnato nel registro del clone");
         return _fetchVero(`${TECA_URL}/rest/v1/clone_consumi`, { method: "POST", headers: _intestazioni(undefined, { ..._servizio(), "content-type": "application/json", prefer: "return=minimal" }), body: JSON.stringify(righe) });
@@ -279,12 +279,12 @@ async function _portineria(req: Request, jarvis: (r: Request) => Response | Prom
   if (!interna || (await _rpc("verifica_chiave_interna", { p: interna })) !== true) return _json({ errore: "parola d'ordine errata" }, 401);
   let corpo: any; try { corpo = await req.json(); } catch { return _json({ errore: "richiesta non valida" }, 400); }
   return _unoAllaVolta(async () => {
-    const { adesso, al_passato, organi, a_secco, assalto, prova_teca, vettori, vettori_righe, solo_banco, prova_quando, banco_cornice, banco_regole, banco_prova, strumento, dati, sonno, ...perJarvis } = corpo ?? {};
+    const { adesso, al_passato, organi, a_secco, assalto, prova_teca, vettori, vettori_righe, solo_banco, prova_quando, banco_cornice, banco_regole, banco_prova, strumento, dati, sonno, etichetta, ...perJarvis } = corpo ?? {};
     const secco = a_secco === true || prova_teca === true || solo_banco === true || Array.isArray(vettori) || vettori_righe === true || strumento !== undefined || (sonno !== undefined && sonno?.paga !== true);   // il sonno paga solo se glielo si dice
-    _prova = { secco, ...(a_secco === true && assalto === true ? { assalto: "da fare" as const } : {}), richieste: [], mancanti: [], registro: [] };
+    _prova = { secco, ...(typeof etichetta === "string" ? { etichetta: etichetta.slice(0, 60) } : {}), ...(a_secco === true && assalto === true ? { assalto: "da fare" as const } : {}), richieste: [], mancanti: [], registro: [] };
     _organi.banco = organi?.banco !== false; _organi.cornice = banco_cornice !== false; _organi.regole = ["9.4", "10", "11"].includes(String(banco_regole)) ? String(banco_regole) : undefined; _organi.prova = banco_prova && typeof banco_prova === "object" ? banco_prova : undefined;
     _organi.notte = typeof organi?.sonno === "string" && organi.sonno.trim() ? organi.sonno.trim().slice(0, 80) : null;
-    _organi.tempo = organi?.tempo === true; _organi.sapere = organi?.sapere === true; _organi.continuita = organi?.continuita === true; _organi.seguito = organi?.seguito === true; _organi.indice = organi?.indice === true; _organi.cancello = organi?.cancello === true; _organi.modo = organi?.modo === true; _organi.ricerca = organi?.ricerca === true; _organi.abitua = organi?.abitua === true; _organi.amigdala = organi?.amigdala === true; _organi.schede = organi?.schede === true; _organi.svelto = organi?.svelto === true;
+    _organi.tempo = organi?.tempo === true; _organi.sapere = organi?.sapere === true; _organi.continuita = organi?.continuita === true; _organi.seguito = organi?.seguito === true; _organi.indice = organi?.indice === true; _organi.cancello = organi?.cancello === true; _organi.modo = organi?.modo === true; _organi.ricerca = organi?.ricerca === true; _organi.abitua = organi?.abitua === true; _organi.amigdala = organi?.amigdala === true; _organi.schede = organi?.schede === true; _organi.svelto = organi?.svelto === true; _organi.corte = organi?.corte === true; _organi.sonnet56 = organi?.sonnet56 === true; _organi.cinque = organi?.cinque === true;
     const ora = Number(adesso ?? prova_quando);
     _spostamento = Number.isFinite(ora) && ora > 0 ? ora - _DateVera.now() : 0;
     _al = al_passato === true && Number.isFinite(ora) && ora > 0 ? new _DateVera(ora).toISOString() : null;

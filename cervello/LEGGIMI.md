@@ -309,7 +309,7 @@ identica a quella di JARVIS senza modifiche), `prova_teca` (le porte vietate), `
 `esame/verifica.py` (ogni domanda ha la sua prova, già presente a quell'ora), `esame/misura.py` (l'esame gratuito: cosa arriva davanti a Claude),
 `esame/confronta.py` (due versioni del banco e JARVIS; i dettagli solo sulla metà aperta), `esame/diagnosi.py` (perché un ricordo resta fuori).
 
-## 27 dicembre · organo 12, «svelto» (ramo `cervello/svelto`, non pubblicato, spento di base)
+## 27 dicembre · organo 12, «svelto» (spento di base)
 Il signore: «in base alla domanda, scegli il modello che risponde più velocemente». Interruttore `organi.svelto`.
 - **Che cosa fa.** Le domande semplici vanno a Sonnet 5.5 con `thinking: between_tools` (nessun ragionamento prima di parlare). Conti, date da calcolare, scelte, opinioni, riassunti, racconti lunghi, foto e i momenti di `PENSACI` restano come in JARVIS. Opus solo quando lo chiede lui, come in JARVIS. Haiku no: parte alla stessa velocità di Sonnet e senza ragionare sbaglia di più (tabelle di Anthropic).
 - **Un modo solo per tutto il turno**, strumenti e ritorno dal telefono compresi (segno `modello|voce|svelto`). Se Anthropic rifiuta l'impostazione si riprova come JARVIS e lo si ricorda.
@@ -317,3 +317,22 @@ Il signore: «in base alla domanda, scegli il modello che risponde più veloceme
 - **Tempi veri di JARVIS (7–19 dic).** Prima parola del cervello su 226 risposte intere: metà entro 1,9 s, media 2,2 s, una su dieci oltre 3,6 s. Ragionamento stimato in 31 su 226, circa 2,2 s l'una. Toglierlo tutto porterebbe la media a 1,9 s: è il massimo possibile, l'organo ne prende una parte.
 - **Da provare a pagamento (dal 30, col suo sì).** Se le risposte restano buone; se cambiare `thinking` fa riscrivere istruzioni e strumenti (Anthropic: «dipende dal modello»): in quel caso si sceglie un modo solo, perché due copie calde costano il doppio.
 - Sonnet 5.6 ragiona sempre e non accetta `between_tools`: per la velocità resta 5.5 (Anthropic lo tiene almeno fino al 28 settembre 2027).
+
+## 27 dicembre, sera · organo 13, «corte»: istruzioni corte (`organi.corte`, spento di base)
+
+Sir ha risposto alle 15 voci della scheda «Istruzioni» (sì a unire le regole e a provare le schede; nessuna regola tolta senza il suo sì).
+
+- `corte/base.md`: 74 regole, 4.587 parole, sempre presenti al posto di `SISTEMA + SISTEMA_TONI` (26.596 caratteri contro 103.977).
+- `corte/schede.md`: 24 schede. `corte.ts` le mette accanto alla frase quando servono: parole della frase, note dell'app, modalità accesa, foto. Se la frase non basta c'è la rete: quando Claude usa uno strumento, la scheda di quello strumento arriva col risultato, una volta per turno.
+- `laboratorio/corte/mappa.py`: le 239 righe non vuote dell'originale hanno tutte un posto.
+- Conto sulle frasi vere (etichette scritte a mano prima di vedere gli scatti). Le regole sono state tarate sulle 295: lì 72 schede arrivate su 75 (due delle tre mancate le copre la rete). Su 40 frasi mai usate mancavano 4 su 9, tutte su correzioni, gusti e obiettivi: queste tre schede sono passate nella base. Per le altre, su quelle 40, servivano 2 schede e sono arrivate: troppo poche per una percentuale.
+- Schede in più: 99 su 295 frasi. Costano poche parole; se disturbano le risposte lo dicono solo le prove vere.
+- NON verificato: se le risposte restano buone. Lo dicono solo le prove a pagamento.
+
+### Le prove del 30 (`laboratorio/dialogo/prova30.py`)
+
+Una base sola (il clone) contro tre versioni, ognuna con UNA cosa cambiata: `svelto`, `corte`, `sonnet56`. 24 frasi, 96 risposte. Spesa simulata con la cache pezzo per pezzo: 1,9–2,0 $; ci si ferma a 3,5 $. `organi.cinque` (solo per le prove) usa la cache da 5 minuti. Nel registro del clone ora c'è il tempo passato a ragionare prima della prima parola (`pensa_ms`) e l'etichetta della prova.
+
+- Sonnet 5.6 rifiuta la conversazione se un messaggio precedente cambia: nei giri di strumenti e al ritorno dal telefono i messaggi prima restano uguali (`laboratorio/corte/giri.py`).
+- Percorso a pagamento collaudato in laboratorio con un Claude finto: 96 su 96, portafoglio chiuso = nessuna chiamata.
+- Parte solo col sì di Sir e col credito tornato.

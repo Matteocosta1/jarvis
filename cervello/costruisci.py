@@ -2,7 +2,7 @@
 """Costruisce il clone: il codice di JARVIS di oggi, identico, dentro la teca, con il banco (organo 1) come interruttore.
 Uso: costruisci.py <jarvis.ts> <uscita.ts>
 Se JARVIS è cambiato proprio in uno dei punti agganciati, si ferma e lo dice: mai un clone a metà."""
-import re, sys, os
+import json, re, sys, os
 qui = os.path.dirname(os.path.abspath(__file__))
 sorgente, uscita = sys.argv[1], sys.argv[2]
 s = open(sorgente, encoding="utf-8").read()
@@ -95,8 +95,28 @@ uno('!(anticipo && giro === 0), memoriaSistema, pensa);   // 282', '!(anticipo &
 uno('const [nomeModello, segno] = String(c.modello ?? "").split("|");', 'const [nomeModello, segno, segnoSvelto] = String(c.modello ?? "").split("|"); sveltoTurno = segnoSvelto === "svelto";   // CLONE: organo 12, lo stesso modo anche al ritorno dal telefono', "svelto, ritorno")
 if s.count('modello: rapida ? `${modello}|voce` : modello') != 2: sys.exit("aggancio «svelto, segno» cambiato")
 s = s.replace('modello: rapida ? `${modello}|voce` : modello', 'modello: sveltoTurno ? `${modello}|${rapida ? "voce" : ""}|svelto` : rapida ? `${modello}|voce` : modello')
+# 11) organo 13: le istruzioni corte (base sempre, schede al momento giusto) e, per la prova del 30, Sonnet 5.6 al posto del 5.5. Il 5.6 ragiona sempre: con lui «svelto» non vale
+uno('    system: [{ type: "text", text: SISTEMA + SISTEMA_TONI, ...(cacheSistema', '    system: [{ type: "text", text: _organi.corte ? CORTE_BASE : SISTEMA + SISTEMA_TONI, ...(cacheSistema', "corte, istruzioni")
+uno('let subito = svelto && modello === SVELTO_MODELLO &&', 'const modelloVero = _organi.sonnet56 && modello === SVELTO_MODELLO ? "claude-sonnet-5-6" : modello;   // CLONE: solo per la prova\n  let subito = svelto && modelloVero === SVELTO_MODELLO &&', "5.6, svelto")
+# solo per le prove a pagamento: cache da 5 minuti (scrittura 2,5 $ invece di 4) e il tempo passato a ragionare prima della prima parola, segnato nel registro del clone
+uno('  const cacheSistema = /opus/i.test(modello) ?', '  const cacheSistema = _organi.cinque || /opus/i.test(modello) ?', "cinque minuti")
+uno('          blocchi[e.index] = structuredClone(e.content_block);\n', '          blocchi[e.index] = structuredClone(e.content_block);\n          primoBlocco ??= Date.now(); if (/thinking/.test(String(e.content_block?.type))) pensato = true;   // CLONE\n', "tempo del ragionamento, inizio")
+uno('if (d.type === "text_delta") { primaParola ??= new Date();', 'if (d.type === "text_delta") { if (!primaParola) scritte = { ...scritte, modello_vero: modelloVero, primo_blocco_ms: (primoBlocco ?? Date.now()) - inizio.getTime(), pensa_ms: pensato ? Date.now() - (primoBlocco ?? Date.now()) : 0 } as any; primaParola ??= new Date();', "tempo del ragionamento, fine")
+uno('  let finita = false, scritti = 0;\n', '  let finita = false, scritti = 0;\n  let primoBlocco: number | null = null, pensato = false;   // CLONE\n', "tempo del ragionamento, variabili")
+uno("model: modello, max_tokens: 8000, stream: true", "model: modelloVero, max_tokens: 8000, stream: true", "5.6, modello")
+uno('          const testoUtente = `${contestoCr}', '          const corteCr = _organi.corte ? corteQuali({ f: ultimaDomanda, p: String([...scelti].slice(0, -1).reverse().find(({ m }) => m.role === "user")?.m?.content ?? ""), j: String([...scelti].reverse().find(({ m }) => m.role === "assistant")?.m?.content ?? ""),\n'
+    '            note: `${avvisoCr}${impegniCr}${notaSalute}${notaBriefing}${contestoCr}`, foto: imgs.length > 0, allegato: !!allegatoUltimo, modalita: modalitaCr }).map((id) => `\\n${corteTesto(id, modalitaCr)}`).join("") : "";   // CLONE: organo 13\n'
+    '          const testoUtente = `${contestoCr}', "corte, schede")
+uno('${meteoCr}${notteCr}${amCr}${modoCr}', '${meteoCr}${notteCr}${corteCr}${amCr}${modoCr}', "corte, posto")
+uno('          fermaSeStaccato();   // decisione 4: dopo l\'interruzione nessun nuovo giro con Claude\n', '          fermaSeStaccato();   // decisione 4: dopo l\'interruzione nessun nuovo giro con Claude\n          if (_organi.corte) corteDagliStrumenti(lavoro);   // CLONE: organo 13, la rete\n', "corte, rete")
+import re as _re
+_base = "\n".join(_re.sub(r"^B\d+ ", "- ", r) for r in open(f"{qui}/corte/base.md", encoding="utf-8").read().strip().split("\n"))
+_sch = {}
+for _b in _re.split(r"\n\n(?=S\d+ )", open(f"{qui}/corte/schede.md", encoding="utf-8").read().strip()):
+    _t, _c = _b.split("\n", 1); _m = _re.match(r"(S\d+) ([^|]+) \| (.+)$", _t); _sch[_m[1]] = {"nome": _m[2].strip(), "testo": _c.strip()}
+corte = "const CORTE_BASE = " + json.dumps(_base, ensure_ascii=False) + ";\nconst CORTE_SCHEDE: Record<string, { nome: string; testo: string }> = " + json.dumps(_sch, ensure_ascii=False, indent=1) + ";\n" + open(f"{qui}/corte.ts", encoding="utf-8").read()
 m = re.search(r'^const MODELLO = ', s, re.M)
 if not m: sys.exit("aggancio «MODELLO» non trovato")
-s = s[:m.start()] + sonno + "\n" + tempo + "\n" + banco + "\n" + modo + "\n" + ricerca + "\n" + abitua + "\n" + amigdala + "\n" + schede + "\n" + svelto + "\n" + s[m.start():]
+s = s[:m.start()] + sonno + "\n" + tempo + "\n" + banco + "\n" + modo + "\n" + ricerca + "\n" + abitua + "\n" + amigdala + "\n" + schede + "\n" + svelto + "\n" + corte + "\n" + s[m.start():]
 open(uscita, "w", encoding="utf-8").write(s)
 print(f"clone costruito: {len(s.splitlines())} righe, {len(s.encode())} byte")
