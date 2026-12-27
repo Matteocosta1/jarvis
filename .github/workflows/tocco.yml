@@ -87,7 +87,7 @@ jobs:
           git push -q "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" "HEAD:refs/heads/tocco-esiti/${{ github.run_id }}-${{ matrix.mac }}"
 
   gruppi:
-    if: contains(github.event.head_commit.message, '[tocco]') || contains(github.event.head_commit.message, '[tocco-18]') || contains(github.event.head_commit.message, '[tocco-insieme]')
+    if: contains(github.event.head_commit.message, '[tocco]') || contains(github.event.head_commit.message, '[tocco-18]') || contains(github.event.head_commit.message, '[tocco-insieme]') || contains(github.event.head_commit.message, '[tocco-solo18]')
     runs-on: ubuntu-latest
     outputs:
       lista: ${{ steps.g.outputs.lista }}
@@ -395,11 +395,12 @@ jobs:
 
   insieme18:
     needs: gruppi
-    if: contains(github.event.head_commit.message, '[tocco-insieme]')
+    if: contains(github.event.head_commit.message, '[tocco-insieme]') || contains(github.event.head_commit.message, '[tocco-solo18]')
     runs-on: macos-15
     env:
       DEVELOPER_DIR: /Applications/Xcode_26.3.app/Contents/Developer
       GH_TOKEN: ${{ github.token }}
+      MESSAGGIO: ${{ github.event.head_commit.message }}
     timeout-minutes: 150
     strategy:
       fail-fast: false
@@ -433,8 +434,10 @@ jobs:
       - name: Aspetta l'app compilata con Xcode 27
         run: |
           N="app-$(echo "${{ matrix.g.ramo }}" | sed 's#claude/##')"; mkdir -p /tmp/app
+          # [tocco-solo18]: l'app è già stata compilata in un giro di oggi, il cui numero è nel messaggio del commit («app 123456»)
+          DA="${{ github.run_id }}"; ALTRO=$(echo "$MESSAGGIO" | grep -oE "app [0-9]+" | grep -oE "[0-9]+" | head -1 || true); [ -n "$ALTRO" ] && DA="$ALTRO"; echo "app dal giro $DA"
           for i in $(seq 1 240); do
-            gh run download "${{ github.run_id }}" -R "${{ github.repository }}" -n "$N" -D /tmp/app > /tmp/scarica.log 2>&1 && break
+            gh run download "$DA" -R "${{ github.repository }}" -n "$N" -D /tmp/app > /tmp/scarica.log 2>&1 && break
             FINE=$(gh api "repos/${{ github.repository }}/actions/runs/${{ github.run_id }}/jobs?per_page=30" --jq '.jobs[] | select(.name == "insieme27") | .conclusion' 2>/dev/null || true)
             case "$FINE" in cancelled|failure) echo "la compilazione non c'è: $FINE" | tee -a /tmp/scarica.log; exit 1;; esac
             sleep 20
