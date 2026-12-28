@@ -125,6 +125,10 @@ final class RegistaTocco: NSObject, ObservableObject {
         let ora = CACurrentMediaTime()
         if ultimoFotogramma > 0, ora - ultimoFotogramma > 0.045 { segna("F", String(format: "%.0f", (ora - ultimoFotogramma) * 1000)) }
         ultimoFotogramma = ora
+        if Self.guardaTab, let g = ganci {
+            let q = TabDaParte.condivise
+            Self.strisce.append((t: ora, alta: q.alta, bassa: q.bassa, via: q.viaBassa, viva: g.palco.ruota.vivo))
+        }
         let s = stato()
         guard s != ultimo else { return }
         ultimo = s
@@ -240,6 +244,31 @@ final class RegistaTocco: NSObject, ObservableObject {
             if abs(d) > 2 { let q: Double = d > 0 ? 1 : -1; if ultimoVerso != 0, q != ultimoVerso { cambi += 1 }; ultimoVerso = q }
         }
         return ["passi": v.count, "indietro": (indietro * 10).rounded() / 10, "cambi": cambi, "valori": v.prefix(26).map { ($0 * 10).rounded() / 10 }]
+    }
+    /// 28 dic: quanto le due tab si fanno da parte, a ogni fotogramma (la alta sparita, la bassa piccola, la bassa sparita, la ruota accesa).
+    static var strisce: [(t: Double, alta: Double, bassa: Double, via: Double, viva: Bool)] = []
+    static var guardaTab = false
+    /// Di quanto si sono allontanate fra loro, se la bassa è mai diventata piccola, in quanti millisecondi sono sparite e tornate.
+    static func riassuntoTab() -> [String: Any] {
+        let v = strisce
+        guard let primo = v.firstIndex(where: { $0.viva }) else { return ["errore": "la ruota non si è accesa", "fotogrammi": v.count] }
+        var diversa: Double = 0, piccola: Double = 0, alta: Double = 0, via: Double = 0
+        for q in v {
+            diversa = max(diversa, abs(q.alta - q.via))
+            piccola = max(piccola, q.bassa)
+            alta = max(alta, q.alta)
+            via = max(via, q.via)
+        }
+        let t0: Double = v[primo].t
+        var sparite: Double = -1, spenta: Double = -1, tornate: Double = -1
+        for q in v[primo...] {
+            if sparite < 0, q.alta > 0.98, q.via > 0.98 { sparite = q.t }
+            if spenta < 0, !q.viva { spenta = q.t }
+            if spenta >= 0, tornate < 0, q.alta < 0.02, q.via < 0.02 { tornate = q.t }
+        }
+        func ms(_ a: Double, _ b: Double) -> Int { a < 0 || b < 0 ? -1 : Int(((a - b) * 1000).rounded()) }
+        return ["fotogrammi": v.count, "diversa": (diversa * 1000).rounded() / 1000, "piccolaMax": (piccola * 1000).rounded() / 1000, "altaVia": (alta * 100).rounded() / 100,
+                "bassaVia": (via * 100).rounded() / 100, "spariteMs": ms(sparite, t0), "accesaMs": ms(spenta, t0), "tornateMs": ms(tornate, spenta)]
     }
     /// Prove su iOS 27: quali gesti della tab alta si spengono (1: il trascinamento della tab, 2: quello dell'argomento, 4: la pressione lunga).
     static var senzaGesti = 0
@@ -358,6 +387,7 @@ final class RegistaTocco: NSObject, ObservableObject {
             case "tastiera": await provaTastiera()
             case "tendina": await provaTendina()
             case "censimento": await censimento()
+            case "griglia": await provaGriglia()
             default: segna("I", "prova sconosciuta " + p)
             }
             segna("I", String(format: "finita %@ in %.1f s, fotogrammi %d", p, CACurrentMediaTime() - t0, fotogrammi))

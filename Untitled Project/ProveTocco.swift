@@ -1547,6 +1547,181 @@ extension RegistaTocco {
         return trovate.first
     }
 
+    // MARK: 28 dic · la griglia che gira con le due tab aperte
+
+    /// Le due tab spariscono nello stesso istante, la bassa non diventa mai piccola, e a ruota spenta tornano insieme dov'erano. Dove stava la bassa il
+    /// dito è delle icone; tornata, è suo. I 10 secondi ripartono quando torna. Richiamata dal bordo con la ruota accesa si vede subito.
+    func provaGriglia() async {
+        guard let g = ganci else { return }
+        let p = Pagine.condivisa, f = Filo.condiviso, tab = TabDaParte.condivise
+        await apri(.meteo); await apri(.spesa); await apri(.costi); await apri(.briefing)
+        g.naviga.chiesta = .aggancio
+        await fermo(per: 0.6)
+        let vera = g.palco.apri
+        g.palco.apri = { k in RegistaTocco.condiviso.preso("icona\(k)") }
+        f.mostra("prova-griglia", titolo: "Prova", riga: "una riga di prova\nuna seconda riga", sezione: "Meteo", suono: false, resta: true)
+        func davanti() -> String { g.pila.voceDavanti?.sezione.nome ?? "-" }
+        func casa() async { if g.pila.voceDavanti != nil { g.naviga.chiesta = .aggancio; await fermo(per: 0.6) } }
+        func aperte() async {
+            await casa()
+            if g.palco.ruota.vivo { g.palco.ruota.azzera() }
+            if !f.aperta { _ = f.richiama(muto: true) }
+            if !p.su { p.apri(davanti: 1) }
+            await dormi(0.8)
+            presi = []
+        }
+        func chiuse() async {
+            await casa()
+            if p.su { p.chiudi(muto: true) }
+            if f.aperta { f.rimandaVia() }
+            await dormi(0.9)
+        }
+        func sullAnello(_ t: Double) -> CGPoint { sulPalco(160 * cos(t), 160 * sin(t)) }
+        /// Il dito che gira la ruota lungo l'anello (in basso a destra, dove non ci sono tab); `sosta`: fermo alla fine, senza slancio.
+        func corsa(_ da: Double, _ a: Double, _ durata: Double, sosta: Double = 0) -> [Punto] {
+            let n: Int = max(5, Int(durata / 0.04))
+            var v: [Punto] = []
+            for i in 0...n {
+                let u: Double = Double(i) / Double(n)
+                let q: CGPoint = sullAnello(da + (a - da) * u)
+                let t: Double = i == 0 ? 0 : 0.02 + durata * u
+                v.append((t: t, x: Double(q.x), y: Double(q.y)))
+            }
+            if sosta > 0, let u = v.last { v.append((t: u.t + sosta, x: u.x, y: u.y)) }
+            return v
+        }
+        func spenta() async {
+            let fine = CACurrentMediaTime() + 7
+            while g.palco.ruota.vivo, CACurrentMediaTime() < fine { await dormi(0.02) }
+            await dormi(0.6)
+        }
+        func guarda(_ si: Bool) { if si { Self.strisce = [] }; Self.guardaTab = si }
+
+        // 1 · la griglia gira: svelta, normale, calma, lenta
+        let giri: [(da: Double, a: Double, durata: Double)] = [(da: 0.35, a: 1.15, durata: 0.25), (da: 1.1, a: 0.2, durata: 0.6), (da: 0.3, a: 1.2, durata: 1.2), (da: 1.1, a: 0.3, durata: 2.2)]
+        for (n, q) in giri.enumerated() {
+            await aperte()
+            let b0: CGRect = p.rett, a0: CGRect = f.rettScheda
+            if n == 0 { await comanda(["foto": "griglia-1-aperte"]) }
+            guarda(true)
+            await dita([corsa(q.da, q.a, q.durata)])
+            await dormi(0.5)
+            let accesa: Bool = g.palco.ruota.vivo
+            if n < 2 { await comanda(["foto": "griglia-2-accesa-\(n)"]) }
+            await spenta()
+            guarda(false)
+            if n < 2 { await comanda(["foto": "griglia-3-tornate-\(n)"]) }
+            var e: [String: Any] = Self.riassuntoTab()
+            e["durata"] = q.durata; e["accesa"] = accesa; e["su"] = p.su; e["piccola"] = p.piccola; e["aperta"] = f.aperta
+            e["bassa"] = [Self.quadro(b0), Self.quadro(p.rett)]; e["alta"] = [Self.quadro(a0), Self.quadro(f.rettScheda)]
+            esito("griglia-giro", e)
+        }
+
+        // 2 · dove stava la bassa: nascosta, il dito è dell'icona; tornata, è della tab
+        for volta in 0..<3 {
+            await aperte()
+            let zona: CGRect = p.rett.insetBy(dx: 10, dy: 10)
+            func sotto() -> (k: Int, q: CGPoint)? {
+                for k in g.palco.angoli.indices {
+                    let q: CGPoint = sullAnello(g.palco.angoli[k] + g.palco.ruota.giro)
+                    if zona.contains(q) { return (k: k, q: q) }
+                }
+                return nil
+            }
+            await dita([corsa(0.35, 0.75 + 0.2 * Double(volta), 0.4)])
+            await dormi(0.9)
+            if let s = sotto() {
+                presi = []
+                await tocco(s.q)
+                await dormi(0.3)
+                esito("griglia-sotto", ["k": s.k, "x": Double(s.q.x), "y": Double(s.q.y), "presi": presi.joined(separator: ","), "su": p.su, "davanti": davanti(), "accesa": g.palco.ruota.vivo])
+            } else { esito("griglia-sotto", ["errore": "nessuna icona sotto la bassa", "zona": Self.quadro(zona)]) }
+            await spenta()
+            if let s = sotto() {
+                presi = []
+                await tocco(s.q)
+                await dormi(0.8)
+                esito("griglia-sopra", ["k": s.k, "presi": presi.joined(separator: ","), "davanti": davanti(), "su": p.su])
+            }
+        }
+
+        // 3 · i 10 secondi: la ruota a metà del conto, e la ruota in mano più di 10 secondi
+        await chiuse()
+        p.apri(davanti: 1)
+        let nata: Double = CACurrentMediaTime()
+        await dormi(3.5)
+        guarda(true)
+        await dita([corsa(0.35, 1.1, 1.2)])
+        await spenta()
+        guarda(false)
+        let tornata: Double = Self.strisce.last(where: { $0.via > 0.5 })?.t ?? 0
+        let limite: Double = CACurrentMediaTime() + 14
+        var chiusa: Double = 0
+        while CACurrentMediaTime() < limite {
+            if !p.su || p.chiusura != nil { chiusa = CACurrentMediaTime(); break }
+            await dormi(0.05)
+        }
+        esito("griglia-dieci", ["tornataDopo": ((tornata - nata) * 10).rounded() / 10, "resta": chiusa == 0 ? -1 : ((chiusa - tornata) * 10).rounded() / 10])
+        await aperte()
+        guarda(true)
+        for _ in 0..<3 { await dita([corsa(0.35, 1.15, 3.6)]) }
+        let durante: Bool = p.su
+        await spenta()
+        guarda(false)
+        var lunga: [String: Any] = Self.riassuntoTab()
+        lunga["durante"] = durante; lunga["su"] = p.su; lunga["aperta"] = f.aperta
+        esito("griglia-lunga", lunga)
+
+        // 4 · richiamate dal bordo con la ruota ancora accesa: si vedono subito, la ruota torna a posto
+        for lato in ["sinistra", "destra", "sinistra", "destra"] {
+            await chiuse()
+            await dita([corsa(0.35, 1.1, 0.4)])
+            await dormi(0.7)
+            let accesa: Bool = g.palco.ruota.vivo, daSin: Bool = lato == "sinistra"
+            let z: CGRect = daSin ? GestoFascia.pagine.rett : GestoFascia.filo.rett
+            let y: Double = Double(z.midY)
+            await dita([Self.strada(CGPoint(x: daSin ? 5 : 388, y: y), CGPoint(x: daSin ? 110 : 283, y: y + 3), durata: 0.25)])
+            await dormi(0.4)
+            await comanda(["foto": "griglia-4-" + lato])
+            esito("griglia-bordo", ["lato": lato, "accesaPrima": accesa, "uscita": daSin ? p.su : f.aperta, "nascosta": daSin ? tab.viaBassa : tab.alta, "accesaDopo": g.palco.ruota.vivo])
+        }
+
+        // 5 · i cinque cerchi, com'erano: BIOMETRICS e INTELLIGENCE la bassa piccola, PERCEPTION toglie la alta, gli altri niente
+        await aperte()
+        for nome in ["BIOMETRICS", "OPERATIONS", "PERCEPTION", "ENGINEERING", "INTELLIGENCE"] {
+            if !p.su { p.apri(davanti: 1) }
+            _ = g.palco.comando(.apri(nome))
+            await dormi(1.8)
+            esito("griglia-cerchi", ["nome": nome, "alta": tab.alta, "piccola": tab.bassa, "via": tab.viaBassa, "su": p.su, "aperta": f.aperta])
+            if nome == "BIOMETRICS" || nome == "PERCEPTION" { await comanda(["foto": "griglia-5-" + nome.lowercased()]) }
+            _ = g.palco.comando(.icone)
+            await dormi(1.2)
+        }
+
+        // 6 · la sezione scelta dalla griglia si apre, e a casa le due tab ci sono ancora
+        g.palco.apri = vera
+        for nome in ["Meteo", "Costi"] {
+            await aperte()
+            if let k = g.palco.nomi.firstIndex(where: { $0.lowercased() == nome.lowercased() }) {
+                var d: Double = -Double.pi / 2 - g.palco.angoli[k]
+                d = atan2(sin(d), cos(d))
+                await dita([corsa(0.6, 0.6 + d, 0.6, sosta: 0.2)])
+                await dormi(0.9)
+                let scelta: Int = g.palco.ruota.scelta
+                await tocco(sulPalco(0, 0))
+                await dormi(1.8)
+                if nome == "Meteo" { await comanda(["foto": "griglia-6-sezione"]) }
+                esito("griglia-sezione", ["voluta": nome, "k": k, "scelta": scelta, "davanti": davanti(), "alta": tab.alta, "via": tab.viaBassa, "su": p.su, "aperta": f.aperta])
+                await casa()
+                await dormi(0.5)
+                if nome == "Meteo" { await comanda(["foto": "griglia-7-casa"]) }
+                esito("griglia-casa", ["davanti": davanti(), "alta": tab.alta, "piccola": tab.bassa, "via": tab.viaBassa, "su": p.su, "aperta": f.aperta])
+            } else { esito("griglia-sezione", ["voluta": nome, "errore": "non c'è", "nomi": g.palco.nomi]) }
+        }
+        _ = f.togliTutti()
+        await chiuse()
+    }
+
     // MARK: la chat
 
     func provaChat() async {
