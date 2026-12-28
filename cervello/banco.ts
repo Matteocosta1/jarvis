@@ -388,7 +388,7 @@ async function bancoDelTurno(frase: string, prima: BancoPrima | null, quando: Da
   // 10 dic: niente più pareggi decisi dal caso (prima decideva l'ordine in cui il database restituiva le righe: la stessa frase poteva
   // dare ricordi diversi su JARVIS e sulla copia). Fra i fatti con le stesse parole, la spinta delle parole va al significato più
   // vicino; fra conversazioni e ricordi pari, al più vecchio (come l'ordine di prima, quasi sempre quello d'inserimento).
-  const quali = (col: any) => bancoSql`array(select w from unnest(${paroleBuone}::text[]) as w where to_tsvector('italian', ${col}) @@ to_tsquery('italian', w))`;
+  const quali = (col: any) => bancoSql`(select array(select w from unnest(${paroleBuone}::text[]) as w where t.v @@ to_tsquery('italian', w)) from (select to_tsvector('italian', ${col}) as v offset 0) t)`;   // il testo si scompone una volta sola, non una per parola
   const perParole = tsq ? bancoSql`
     with p as (select to_tsquery('italian', ${tsq}) as tq)
     (select 'fatto' as tipo, m.id, m.fatto as testo, m.categoria, m.creata as data, ${simDi(bancoSql`m.vettore_g`)} as sem,
@@ -433,24 +433,27 @@ async function bancoDelTurno(frase: string, prima: BancoPrima | null, quando: Da
      where e.vettore_g is not null and e.fine < ${q} order by (e.vettore_g <=> ${v0}::extensions.vector) ${piu0} limit ${BANCO_EPISODI_JARVIS}` : Promise.resolve([] as any[]);
   // v12 · gli appunti della notte: significato (il migliore fra gli indizi) e parole rare, in una lettura sola e col conto esatto
   const v1 = vettori[1] ?? v0;
-  // (prima si guarda chi è vicino, poi solo per quei pochi si controlla che la conversazione d'origine ci sia ancora, uguale e non privata)
+  // (prima si guarda chi è vicino, poi solo per quei pochi si controlla che la conversazione d'origine ci sia ancora, uguale e non privata. 28 dic, col cronometro sulle frasi vere: ogni distanza e ogni impronta si calcola
+  // una volta sola, 13 millesimi → 5 con le stesse righe)
   const perAppunti = notte && undici && v0 ? bancoSql`
     with c as materialized (
-      select n.id, n.episodio, n.testo, n.chi, n.quando, n.impronta, 1 - (v.vettore <=> ${v0}::extensions.vector) as sem, 1 - (v.vettore <=> ${v1}::extensions.vector) as sem2,
+      select d.* from (select n.id, n.episodio, n.testo, n.chi, n.quando, n.impronta, 1 - (v.vettore <=> ${v0}::extensions.vector) as sem, 1 - (v.vettore <=> ${v1}::extensions.vector) as sem2,
              ${centri ? bancoSql`(1 - (v.vettore <=> ${centri.testo}::extensions.vector)) * ${centri.norma}::float8` : bancoSql`0::float8`} as comune
         from clone_notte n join clone_vettori v on v.impronta = n.impronta_riga
-       where n.giro = ${notte} and n.creata <= ${q} and n.quando < ${q} and n.stato <> 'scartato' and (n.ritirata is null or n.ritirata > ${q})
-       order by greatest(1 - (v.vettore <=> ${v0}::extensions.vector), 1 - (v.vettore <=> ${v1}::extensions.vector)) desc, n.id limit 60)
+       where n.giro = ${notte} and n.creata <= ${q} and n.quando < ${q} and n.stato <> 'scartato' and (n.ritirata is null or n.ritirata > ${q}) offset 0) d
+       order by greatest(d.sem, d.sem2) desc, d.id limit 60),
+    i as materialized (select e.id, clone_impronta_testo(e.riassunto) as impronta from clone_episodi e
+       where e.id in (select c.episodio from c where greatest(c.sem, c.sem2) >= ${BANCO_PAVIMENTO}) and e.riservato is null and not coalesce(e.banale, false))
     select c.id, c.episodio, c.testo, c.chi, c.quando as data, c.sem, c.sem2, c.comune, ${tsq ? quali(bancoSql`c.testo`) : bancoSql`'{}'::text[]`} as quali,
            ${finestra ? bancoSql`(c.quando >= ${finestra.da.toISOString()} and c.quando < ${finestra.a.toISOString()})` : bancoSql`false`} as tempo
-      from c join clone_episodi e on e.id = c.episodio and e.riservato is null and not coalesce(e.banale, false) and clone_impronta_testo(e.riassunto) = c.impronta
+      from c join i on i.id = c.episodio and i.impronta = c.impronta
      where greatest(c.sem, c.sem2) >= ${BANCO_PAVIMENTO} order by greatest(c.sem, c.sem2) desc, c.id` : Promise.resolve([] as any[]);
   // organo 4, la parte gratis · L'INDICE: ogni coppia di frasi del riassunto è una maniglia che richiama la conversazione intera. L'ippocampo fa così: non tiene il ricordo,
   // tiene l'indice, e un pezzo basta a riaverlo tutto (Teyler e DiScenna 1986). Qui le frasi fanno SOLO da chiave: come righe portavano rumore (77 righe inutili su 45
-  // frasi vere, contro 31 degli appunti). Niente modello; vale finché quella frase è ancora nel riassunto.
+  // frasi vere, contro 31 degli appunti). Niente modello; vale finché quella frase è ancora nel riassunto. Il vettore si trova per testo e non per impronta: calcolare 342 impronte a ogni frase costava 23 millesimi, ora 4
   const perIndice = organi.indice === true && undici && v0 ? bancoSql`
     with p as materialized (
-      select p.id_episodio, p.testo, 1 - (v.vettore <=> ${v0}::extensions.vector) as sem from clone_pezzi p join clone_vettori v on v.impronta = clone_impronta_riga(p.testo)
+      select p.id_episodio, p.testo, 1 - (v.vettore <=> ${v0}::extensions.vector) as sem from clone_pezzi p join clone_vettori v on v.testo = p.testo and v.tipo = 'RETRIEVAL_DOCUMENT'
        order by v.vettore <=> ${v0}::extensions.vector, p.id_episodio, p.n limit 40)
     select e.id as episodio, p.testo, p.sem from p join ${T("episodi")} e on e.id = p.id_episodio and ${pubbliche} and not coalesce(e.banale, false)
        and e.fine < ${q} and clone_notte_dopo(e.fine) <= ${q} and position(p.testo in btrim(regexp_replace(e.riassunto, '\\s+', ' ', 'g'))) > 0

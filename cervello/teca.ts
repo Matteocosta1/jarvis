@@ -64,7 +64,7 @@ const TECA_NASCITA: Record<string, string> = { jarvis_cache: "aggiornato", jarvi
   "riposi", "richieste", "impegni", "azioni", "archivio", "riservate", "modifiche_db", "battute", "attese", "bea_sos", "sviluppo", "novita", "domande_sera"].map((t) => [`jarvis_${t}`, "creato"])) };
 const TECA_RPC = new Set(["clone_significato", "clone_significato_g", "jarvis_costi", "jarvis_voce_caratteri"]);
 /// SQL diretto (il banco e lo strumento supabase_query): un ruolo che può solo leggere, in transazioni di sola lettura, con un tempo massimo.
-const tecaSql = postgres(_env("SUPABASE_DB_URL"), { prepare: false, max: 2, idle_timeout: 20,
+const tecaSql = postgres(_env("SUPABASE_DB_URL"), { prepare: false, max: 4, idle_timeout: 90,
   debug: (linea: number, q: string) => { if (_prova?.secco && _prova.passi.length < 200) _prova.passi.push([_DateVera.now() - _prova.inizio!, 0, `sql ${linea} ${q.replace(/\s+/g, " ").trim().slice(0, 70)}`]); },
   connection: { options: "-c role=clone_lettura -c default_transaction_read_only=on -c statement_timeout=6000" } as any });
 const _intestazioni = (vere: HeadersInit | undefined, extra: Record<string, string>) => { const h = new Headers(vere); for (const [k, v] of Object.entries(extra)) h.set(k, v); return h; };
