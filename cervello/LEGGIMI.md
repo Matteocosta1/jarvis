@@ -457,11 +457,13 @@ Difetti usciti solo così, tutti corretti:
 4. **A chi va il merito**: «non ci sono le immagini» dopo un comando insegnava «le risposte corte non gli piacciono». Ora dopo un dato, un'azione o un lavoro la reazione muove l'umore ma non insegna: 11 mosse imparate invece di 24, 13 erano sbagliate.
 5. **Il freno e le promesse**: su 41 risposte vere che JARVIS stesso aveva segnato come promesse vuote ne fermava 19, 14 a torto. Ora 8, tutte giuste.
 6. **L'interruzione**: non può aver reagito a quello che non ha sentito (`menteUdita`), e la nota dell'app non è un indizio da cercare nella memoria.
-7. **I lutti** tornavano per una parola in comune (6 volte su 1.069, una accanto a un complimento): ora solo se se ne sta parlando.
+7. **I lutti** tornavano per una parola in comune (6 volte su 1.069; con JARVIS 24): ora solo se se ne sta parlando (2).
 8. **«Oggi pomeriggio» e «ieri» per la stessa conversazione**, dopo mezzanotte: un calendario solo.
 9. **La nota «parla di un guasto»** di JARVIS era giusta 4 volte su 44: con la mente accesa serve un sintomo.
 
-`prova30.py` ora manda la richiesta vera, e il conto è salito: circa 2,1 $ invece di 1,2–1,8 (la richiesta del telefono pesa circa 81.000 token, come quelle misurate in JARVIS). I dati della prova stanno nel registro privato del clone, qui c'è solo il programma.
+`prova30.py` ora manda la richiesta vera, e il conto è salito: circa 2,1 $ invece di 1,2–1,8 (la richiesta del telefono pesa circa 81.000 token, come quelle misurate in JARVIS). I dati della prova stanno nel registro privato del clone, qui c'è solo il programma. JARVIS si paga una volta sola: le altre tre novità (`--novita`) girano su 10 delle stesse frasi.
+Provata per intero a vuoto, prima col telefono e il database finti (`vero/prova_giro30.py`) e poi sul server: 60 domande, strumento del telefono e continuazione; 58 richieste su 60 identiche al laboratorio, nelle altre due JARVIS scambia di posto due righe.
+Regola scritta prima: il clone è migliore se vince 21 coppie su 30, 18 su 25 o 15 su 20 (per caso succede 2 volte su 100).
 
 ### I tempi, sul server vero (v39–v41)
 
