@@ -1,0 +1,109 @@
+// ═══════════════ CLONE · organo 15, «mente»: che cosa vuole da questa frase e come sta (28 dic) ═══════════════
+// La corteccia prefrontale mediale e la giunzione temporo-parietale si fanno un'idea di quello che l'altro ha in testa PRIMA di rispondergli (Saxe e Kanwisher 2003). Con i modelli
+// serve la stessa cosa: far scrivere loro che cosa vuole l'altro, prima della risposta, migliora la conversazione (ToMA, 2025). JARVIS oggi parte subito a rispondere.
+// Qui Claude comincia con due parole fra quadre, «[ascolto, stanco]», che il signore non vede e non sente: il cervello le toglie dal flusso e le tiene. È lo stesso trucco di
+// «[aspetto]», che JARVIS usa già. Costa sette parole di computer a risposta (meno di un decimo di secondo, circa un centesimo di dollaro al giorno) e nessuna chiamata in più.
+// Quelle due parole servono poi a tutti: al freno (dopo un saluto niente domande), alla dopamina (in che momento quella mossa è piaciuta), all'amigdala, alla marcia.
+type MenteLetta = { vuole: string; sta: string };
+type MenteRiga = MenteLetta & { quando: number; mosse: string[]; momento: string };
+const MENTE_VUOLE: Record<string, string> = { dato: "dato", risposta: "dato", informazione: "dato", azione: "azione", comando: "azione", parere: "parere", opinione: "parere", consiglio: "parere", ascolto: "ascolto", sfogo: "ascolto",
+  compagnia: "compagnia", chiacchiera: "compagnia", scherzo: "scherzo", gioco: "scherzo", carica: "carica", continua: "continua", continuare: "continua", chiudere: "chiudere", saluto: "chiudere", lavoro: "lavoro" };
+const MENTE_STA: Record<string, string> = { neutro: "neutro", normale: "neutro", bene: "bene", tranquillo: "bene", sereno: "bene", allegro: "allegro", contento: "allegro", carico: "carico", entusiasta: "carico", concentrato: "concentrato",
+  stanco: "stanco", giù: "giù", giu: "giù", triste: "giù", teso: "teso", preoccupato: "teso", agitato: "teso", arrabbiato: "arrabbiato", nervoso: "arrabbiato", seccato: "arrabbiato" };
+/// Le due parole, o niente se la parentesi è un'altra cosa (i toni della voce sono in inglese: «[slightly warm]»)
+function menteLeggi(dentro: string): MenteLetta | null {
+  const p = dentro.toLowerCase().normalize("NFC").split(/[^\p{L}]+/u).filter(Boolean); if (!p.length || p.length > 5) return null;
+  const vuole = p.map((x) => MENTE_VUOLE[x]).find(Boolean), sta = p.map((x) => MENTE_STA[x]).find(Boolean);
+  return vuole || sta ? { vuole: vuole ?? "", sta: sta ?? "" } : null;
+}
+/// Toglie le due parole dal flusso, dovunque capitino, anche se arrivano a pezzi. Il resto passa com'è, toni compresi.
+function menteFiltro(nota: (m: MenteLetta) => void) {
+  let coda = "", mangia = false;
+  const testo = (t: string) => { if (mangia) { t = t.replace(/^\s+/, ""); if (t) mangia = false; } return t; };
+  return (d: string, fine = false): string => {
+    coda += d; let o = "";
+    while (coda) {
+      const i = coda.indexOf("["); if (i < 0) { o += testo(coda); coda = ""; break; }
+      o += testo(coda.slice(0, i)); coda = coda.slice(i);
+      const f = coda.indexOf("]");
+      if (f < 0 && coda.length < 48 && !coda.includes("\n") && !fine) break;                       // forse non è finita
+      const m = menteLeggi(f < 0 ? (coda.match(/^\[\s*([\p{L}]+(?:\s*[,;·]\s*[\p{L}]+)?)/u)?.[1] ?? "") : coda.slice(1, f));
+      if (m) { nota(m); coda = f < 0 ? coda.replace(/^\[\s*[\p{L}]+(?:\s*[,;·]\s*[\p{L}]+)?[\s\].:,–-]*/u, "") : coda.slice(f + 1); mangia = true; continue; }
+      const n = f < 0 ? 1 : f + 1; o += testo(coda.slice(0, n)); coda = coda.slice(n);
+    }
+    return o;
+  };
+}
+/// Sta in testa, nella parte che si rilegge dalla cache
+const MENTE_REGOLA = `\n[Quando accanto alla sua frase trovi «Comincia con le due parole», prima di parlare scrivi due parole solo per te, fra quadre e in italiano: che cosa vuole da questa frase e come sta. Lui non le vede e non le sente. Esempio: «[ascolto, stanco] …».
+Che cosa vuole: dato (la risposta e basta) · azione (la fai, poche parole) · parere (una posizione tua e il perché) · ascolto (raccogli quello che ha detto, niente consigli e niente riassunto) · compagnia (una cosa tua, leggera) · scherzo (stai al gioco) · carica (forza, con fatti suoi) · continua (due parole e lo lasci parlare) · chiudere (lo saluti, senza domande) · lavoro (i fatti, in ordine).
+Come sta: neutro, bene, allegro, carico, concentrato, stanco, giù, teso, arrabbiato. Si capisce da parole, voce e da quello che gli è successo; nel dubbio neutro. Se è seccato per una cosa che non sei tu, non trattarlo come se ce l'avesse con te.
+Poi rispondi a quello che vuole, non alla prima cosa che ti viene.]`;
+const MENTE_RICORDA = "\n[Comincia con le due parole, fra quadre: che cosa vuole, come sta.]";
+/// Un comando o una domanda secca non hanno bisogno di pensarci: lì le due parole non si chiedono, e la voce parte com'è oggi
+const MENTE_SECCA = /^(?:ehi |ok )?(?:jarvis |j )?(?:per favore |adesso |ora |poi )?(?:apri|chiudi|metti|mettimi|mostra|mostrami|fissa|cerca|cercami|trova|trovami|segna|segnami|segnala|manda|mandami|chiama|accendi|spegni|riduci|alza|abbassa|leggi|leggimi|scrivi|cancella|togli|rimetti|rimettimi|ricordami|imposta|avvia|ferma|scorri|che ore sono|che ora è|che tempo fa|che tempo farà|quanti gradi|che giorno è|qual è (?:il|la) (?:data|temperatura))(?!\p{L})/u;
+const menteChiede = (frase: string): boolean => { const f = dopaPiano(frase); return f.length > 0 && !MENTE_SECCA.test(f); };
+// ── l'emisfero destro: il tono della voce insieme alle parole ──
+// Le parole le legge l'emisfero sinistro, il tono il destro; quando non vanno d'accordo l'uomo si fida del tono. L'app misura già velocità, forza, esitazioni, risate, sospiri e
+// sussurri contro il suo solito («[Come parla: …]»); qui si mette insieme quello che ha detto e come l'ha detto. Niente «rilevatore di ironia»: nella voce spontanea i segni
+// dell'ironia sono misti (italiano compreso) e sbaglierebbe spesso. Si dice solo quando la voce non va con le parole, e il perché.
+const TONO_BENE = dopaRe("tutto (?:bene|ok|a posto|apposto|tranquillo)|(?:sto|va) (?:tutto )?bene|bene dai|niente(?: di che| di grave)?|non è (?:niente|nulla)|tranquillo|ci sta|figurati|va be(?:ne|h)|sì sì");
+const TONO_MALE = dopaRe("(?:che|una) (?:merda|schifo|palle)|cazzo|vaffanculo|ti (?:odio|ammazzo|butto|spengo)|sei (?:scemo|stupido|un idiota|uno stronzo|pessimo|inutile)|maledetto|stronz[oa]|che nervi|mi gira(?:no)?");
+const TONO_SU = dopaRe("bell[oai]|bellissim\\p{L}+|spaccat\\p{L}*|grande|evvai|finalmente|perfett[oa]|funziona|ce l ho fatta|ce l abbiamo fatta|che figata|fic[ao]|andiamo|dai");
+type TonoLetto = { dice: string; sta: string };   // la riga per Claude, e come sembra che stia
+function tonoFonde(voce: string | undefined, frase: string, ora: number): TonoLetto {
+  const v = dopaPiano(voce ?? ""), f = dopaPiano(frase); if (!v || !f) return { dice: "", sta: "" };
+  const ha = (s: string) => dopaRe(s).test(v);
+  const ride = ha("riso|ride|ridendo"), sospira = ha("sospirat[oa]|sospira|sospiro"), sussurra = ha("sussurra|sussurrato"), veloce = ha("più veloce"), lento = ha("più lento"), forte = ha("voce più forte"), bassa = ha("voce più bassa"),
+    piatta = ha("tono più (?:basso|piatto)|voce (?:più )?piatta"), viva = ha("tono più alto|voce più viva"), esita = ha("esita");
+  const spento = sospira || piatta || (lento && bassa), acceso = (veloce && (forte || viva)) || (viva && forte);
+  if (ride && TONO_MALE.test(f)) return { dice: "lo dice ridendo: sta scherzando, stai al gioco", sta: "allegro" };
+  if (spento && !ride && TONO_BENE.test(f)) return { dice: `dice che va bene, ma la voce no (${[sospira && "sospira", piatta && "tono piatto", lento && "più lento", bassa && "più basso"].filter(Boolean).join(", ")}): non farglielo notare, stagli più vicino e lascia una porta aperta`, sta: "giù" };
+  if (ride) return { dice: "ha appena riso", sta: "allegro" };
+  if (acceso && TONO_MALE.test(f)) return { dice: "voce forte e svelta su parole dure: è agitato, tu resta calmo e corto", sta: "teso" };
+  if (acceso) return { dice: TONO_SU.test(f) ? "voce forte e svelta: è carico, vagli dietro" : "", sta: TONO_SU.test(f) ? "carico" : "" };
+  if (spento) return { dice: "voce lenta e bassa rispetto al suo solito: ha poca energia, frasi corte e calde", sta: "stanco" };
+  // correzione sua: se la sera parla piano è perché è stanco, non perché voglia che si parli piano
+  if (sussurra) return { dice: ora >= 21 || ora < 7 ? "parla piano perché è tardi o è stanco: tu parla normale" : "", sta: "" };
+  return esita && lento ? { dice: "esita e va piano: sta ancora cercando le parole, non anticiparlo", sta: "" } : { dice: "", sta: "" };
+}
+// ── il quadro, una riga sola accanto alla sua frase ──
+const MENTE_GIU = new Set(["stanco", "giù", "teso", "arrabbiato"]);
+/// In che momento siamo, prima che Claude lo dica: serve solo a scegliere che cosa ricordargli delle sue reazioni
+function menteStima(frase: string, prima: string, sta: string): string {
+  const s = modoDi(frase, prima); if (sta) { const m = dopaMomento("", sta); if (m !== "chiacchiera") return m; }
+  return s.includes("stanco") || s.includes("racconta") ? "giu" : s.includes("scherzo") || s.includes("carica") || s.includes("complimento") ? "su" : s.includes("lavoro") || !menteChiede(frase) ? "lavoro" : "chiacchiera";
+}
+type MenteTurno = { riga: string; tono: TonoLetto; delicato: boolean; imparato: DopaRiga | null };
+/// Legge quello che si sa di lui adesso: l'ultima volta che si è capito come stava, le sue reazioni, la voce. Al passato vede solo quello che c'era allora.
+async function menteRighe(adesso: number): Promise<{ stati: MenteRiga[]; premi: DopaRiga[] }> {
+  if (Array.isArray(_organi.prova?.mente)) return { stati: _organi.prova.mente.filter((x: any) => x.vuole !== undefined).map((x: any) => ({ mosse: [], momento: dopaMomento(x.vuole, x.sta), sta: "", ...x, quando: adesso - (x.minuti ?? 0) * 60_000 })), premi: _organi.prova.mente.filter((x: any) => x.premio !== undefined).map((x: any) => ({ ...x, quando: adesso - (x.minuti ?? 0) * 60_000 })) };
+  const a = new Date(adesso).toISOString(), da = new Date(adesso - DOPA.giorni * 86400_000).toISOString(), poco = new Date(adesso - 3 * 3600_000).toISOString();
+  const r: any[] = await tecaSql`select creato, organo, dati from clone_dialogo where creato <= ${a}::timestamptz and ((organo = 'dopamina' and creato > ${da}::timestamptz) or (organo = 'mente' and creato > ${poco}::timestamptz)) order by creato limit 6000`
+    .catch((e: Error) => { console.log(`mente: ${e.message}`); return []; });
+  const di = (o: string) => r.filter((x) => x.organo === o).map((x) => ({ ...(x.dati ?? {}), quando: new Date(x.creato).getTime() }));
+  return { stati: di("mente") as MenteRiga[], premi: di("dopamina") as DopaRiga[] };
+}
+async function menteTurno(x: { frase: string; prima: string; mia: string; voce?: string; adesso: number; dopamina: boolean }): Promise<MenteTurno> {
+  const { stati, premi } = await menteRighe(x.adesso), ora = Number(new Intl.DateTimeFormat("it-IT", { timeZone: "Europe/Rome", hour: "2-digit", hourCycle: "h23" }).format(new Date(x.adesso)));
+  const stato = stati.at(-1) ?? null, tono = tonoFonde(x.voce, x.frase, ora), fresco = stato && MENTE_GIU.has(stato.sta) && x.adesso - stato.quando < 90 * 60_000 ? stato : null;
+  // la reazione alla risposta di prima: vale solo se la risposta c'è stata ed è di poco fa
+  const reazione = x.mia ? dopaReazione(x.frase, x.prima) : 0;
+  const imparato: DopaRiga | null = reazione && stato && x.adesso - stato.quando < 30 * 60_000 ? { quando: x.adesso, mosse: stato.mosse?.length ? stato.mosse : dopaMossa(x.mia), momento: stato.momento, premio: reazione } : null, tutti = imparato ? [...premi, imparato] : premi;
+  const sta = tono.sta || fresco?.sta || "", momento = menteStima(x.frase, x.prima, sta), sue = x.dopamina ? dopaRiga(tutti, momento, x.adesso) : "";
+  const min = fresco ? Math.max(1, Math.round((x.adesso - fresco.quando) / 60_000)) : 0;
+  const parti = [tono.dice, fresco && !tono.dice && min >= 5 ? `${min} minuti fa era ${fresco.sta}: non cambiare registro di colpo` : "", sue && `dalle sue reazioni, in momenti così: ${sue}`].filter(Boolean);
+  const delicato = MENTE_GIU.has(sta) || modoDi(x.frase, x.prima).some((s) => s === "stanco" || s === "racconta");
+  return { riga: parti.length ? `\n[Lui adesso, una lettura (se la frase dice altro, vale la frase): ${parti.join(" · ")}.]` : "", tono, delicato, imparato };
+}
+/// Dopo la risposta si segnano le due parole e che mosse ha fatto; della risposta di prima, com'è andata; e quante volte il freno ha fermato qualcosa, e perché. Solo etichette, mai il testo. Nelle prove non si scrive niente.
+async function menteSegna(letta: MenteLetta | null, risposta: string, prima: MenteTurno | null, freno: { perche: string; che: string }[] = []): Promise<void> {
+  if (!_prova || (_prova.secco && _organi.prova?.segna !== true) || (_al && _organi.prova?.segna !== true)) return;
+  const mosse = dopaMossa(risposta), sta = letta?.sta || prima?.tono.sta || "", vuole = letta?.vuole ?? "", righe: any[] = [];
+  if (prima?.imparato?.mosse.length) { const { quando: _q, ...p } = prima.imparato; righe.push({ organo: "dopamina", dati: p }); }
+  if (_organi.mente && (vuole || sta || mosse.length)) righe.push({ organo: "mente", dati: { vuole, sta, mosse, momento: dopaMomento(vuole, sta) } });
+  for (const f of freno) righe.push({ organo: "freno", dati: { perche: f.perche, che: f.che } });
+  if (righe.length) await _fetchVero(`${TECA_URL}/rest/v1/clone_dialogo`, { method: "POST", headers: _intestazioni(undefined, { ..._servizio(), "content-type": "application/json", prefer: "return=minimal" }), body: JSON.stringify(righe) })
+    .then((r) => { if (!r.ok) console.log(`mente: non segnata, ${r.status}`); return r.body?.cancel(); }).catch((e) => console.log(`mente: ${(e as Error).message}`));
+}
+// ═══════════════ fine dell'organo 15 ═══════════════

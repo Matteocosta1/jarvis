@@ -33,7 +33,7 @@ def uno(vecchio, nuovo, cosa):
     if n != 1: sys.exit(f"aggancio «{cosa}» trovato {n} volte (ne serve 1): JARVIS è cambiato lì, va guardato")
     s = s.replace(vecchio, nuovo)
 
-teca = open(f"{qui}/teca.ts", encoding="utf-8").read(); banco = open(f"{qui}/banco.ts", encoding="utf-8").read(); sonno = open(f"{qui}/sonno.ts", encoding="utf-8").read(); tempo = open(f"{qui}/tempo.ts", encoding="utf-8").read(); modo = open(f"{qui}/modo.ts", encoding="utf-8").read(); ricerca = open(f"{qui}/ricerca.ts", encoding="utf-8").read(); abitua = open(f"{qui}/abitua.ts", encoding="utf-8").read(); amigdala = open(f"{qui}/amigdala.ts", encoding="utf-8").read(); schede = open(f"{qui}/schede.ts", encoding="utf-8").read(); svelto = open(f"{qui}/svelto.ts", encoding="utf-8").read()
+teca = open(f"{qui}/teca.ts", encoding="utf-8").read(); banco = open(f"{qui}/banco.ts", encoding="utf-8").read(); sonno = open(f"{qui}/sonno.ts", encoding="utf-8").read(); tempo = open(f"{qui}/tempo.ts", encoding="utf-8").read(); modo = open(f"{qui}/modo.ts", encoding="utf-8").read() + "\n" + open(f"{qui}/dopamina.ts", encoding="utf-8").read() + "\n" + open(f"{qui}/mente.ts", encoding="utf-8").read(); ricerca = open(f"{qui}/ricerca.ts", encoding="utf-8").read(); abitua = open(f"{qui}/abitua.ts", encoding="utf-8").read(); amigdala = open(f"{qui}/amigdala.ts", encoding="utf-8").read(); schede = open(f"{qui}/schede.ts", encoding="utf-8").read(); svelto = open(f"{qui}/svelto.ts", encoding="utf-8").read()
 uno(noti[1] + "\n", 'import { createClient as _createClientVero } from "npm:@supabase/supabase-js@2";   // CLONE: vedi la teca\n'
     'import postgres from "https://deno.land/x/postgresjs@v3.4.5/mod.js";   // CLONE: solo per la teca e il banco\n\n' + teca + "\n", "import")
 # 2) il banco: con l'interruttore spento la riga di JARVIS resta quella vera
@@ -124,6 +124,29 @@ uno('!(anticipo && giro === 0), memoriaSistema, pensa, sveltoTurno);   // 282\n 
     '!(anticipo && giro === 0), memoriaSistema, pensa, sveltoTurno);   // 282\n          } catch (e) { if (!cing?.presa() || linea.signal.aborted) throw e; cingRiparti(); continue; }   // CLONE: organo 14\n          if (!segnale) { scaricaInizio(); chiudiEco(); }\n          { const resto = tono.svuota(); if (resto) invia({ t: "testo", d: resto }); }\n'
     '          if (cing?.presa()) { cingRiparti(); continue; }   // CLONE: l\'errore era nell\'ultima frase\n', "cingolo, ripartenza")
 uno('            detto = tono.correggi(detto);', '            if (cing?.registro.length) invia({ t: "freno", d: cing.registro });   // CLONE: per le prove\n            detto = tono.correggi(detto);', "cingolo, registro")
+# 13) organi 15 e 16: la mente (due parole prima di parlare, il tono della voce insieme alle parole) e la dopamina (che cosa gli piace, dalle sue reazioni). Dal Mac, che si usa in due, e in vetrina no
+uno('        let sveltoTurno = false;   // CLONE: organo 12\n', '        let sveltoTurno = false;   // CLONE: organo 12\n        let menteOra: MenteTurno | null = null, menteLetta: MenteLetta | null = null;   // CLONE: organo 15\n', "mente, variabili")
+uno('          const bancoP: Promise<BancoTurno> | null = _organi.banco ?', '          const menteP: Promise<MenteTurno | null> | null = _organi.mente && conRicordi && !briefingModo ? menteTurno({ frase: ultimaDomanda, prima: String([...scelti].slice(0, -1).reverse().find(({ m }) => m.role === "user")?.m?.content ?? ""),\n'
+    '            mia: String([...scelti].reverse().find(({ m }) => m.role === "assistant")?.m?.content ?? ""), voce: turno.voce, adesso: Date.now(), dopamina: _organi.dopamina }).catch((e) => { console.log(`mente: ${(e as Error).message}`); return null; }) : null;   // CLONE: organo 15\n'
+    '          const bancoP: Promise<BancoTurno> | null = _organi.banco ?', "mente, lettura")
+uno('          const amCr = _organi.amigdala && conRicordi', '          menteOra = menteP && !/vetrina/i.test(modalitaCr) ? await menteP : null;   // CLONE: organo 15\n'
+    '          const quadroCr = menteP && !/vetrina/i.test(modalitaCr) ? `${menteOra?.riga ?? ""}${menteChiede(ultimaDomanda) ? MENTE_RICORDA : ""}` : "";\n          const amCr = _organi.amigdala && conRicordi', "mente, quadro")
+uno('${corteCr}${amCr}${modoCr}', '${corteCr}${amCr}${modoCr}${quadroCr}', "mente, posto")
+uno('(_organi.modo && dispositivo !== "mac" ? await modoSempre() : "");', '(_organi.modo && dispositivo !== "mac" ? await modoSempre() : "") + (_organi.mente && dispositivo !== "mac" ? MENTE_REGOLA : "");', "mente, regola")
+uno('episodiCr, await riservatoOk, _organi.notte)', 'episodiCr, await riservatoOk, _organi.notte, MENTE_GIU.has(menteOra?.tono.sta ?? ""))', "mente, amigdala")
+uno('&& !conImmagine && sveltoPensa(frasePensa) === "";', '&& !conImmagine && sveltoPensa(frasePensa) === "" && !menteOra?.delicato;', "mente, marcia")
+uno('        // la risposta si è fermata da sola: si riparte da quello che ha già detto\n', '        // le due parole della mente si tolgono dal flusso prima di ogni altra cosa. CLONE: organo 15\n'
+    '        const menteF = _organi.mente ? menteFiltro((m) => { menteLetta ??= m; }) : null;\n'
+    '        let pezzo: (d: string, gia?: boolean) => void = () => {};\n'
+    '        const menteVuota = () => { if (!menteF) return; const c = menteF("", true); if (c) pezzo(c, true); };\n'
+    '        // la risposta si è fermata da sola: si riparte da quello che ha già detto\n', "mente, filtro")
+uno('const cingRiparti = () => { if (!cing) return;', 'const cingRiparti = () => { if (!cing) return; menteF?.("", true);', "mente e freno")
+uno('await chiamaClaude(lavoro, modello, tools, (d) => {\n              // A1 e P5:', 'await chiamaClaude(lavoro, modello, tools, pezzo = (d, gia = false) => {\n              if (menteF && !gia) { d = menteF(d); if (!d) return; }   // CLONE: organo 15\n              // A1 e P5:', "mente, flusso")
+uno('            () => { scaricaInizio(); chiudiEco(); const resto = tono.svuota();', '            () => { menteVuota(); scaricaInizio(); chiudiEco(); const resto = tono.svuota();', "mente, stacco")
+uno('          if (!segnale) { scaricaInizio(); chiudiEco(); }\n          { const resto', '          menteVuota(); if (!segnale) { scaricaInizio(); chiudiEco(); }\n          { const resto', "mente, coda")
+uno('cingoloMomento(lavoro, memoriaSistema, azioni, cingParole))', 'cingoloMomento(lavoro, memoriaSistema, azioni, cingParole, menteLetta?.vuole ?? ""))', "mente, freno")
+uno('            invia({ t: "fine", testo, azioni, ...(anticipo && !provaGenerale ? { lavoro } : {}) });\n', '            if (_organi.mente) invia({ t: "mente", d: { ...(menteLetta ?? {}), reazione: menteOra?.imparato?.premio ?? 0 } });   // CLONE: per le prove\n'
+    '            invia({ t: "fine", testo, azioni, ...(anticipo && !provaGenerale ? { lavoro } : {}) });\n            if ((_organi.mente || cing?.registro.length) && !anticipo) await menteSegna(menteLetta, testo, menteOra, cing?.registro);   // CLONE: organi 14, 15 e 16\n', "mente, dopo")
 import re as _re
 _base = "\n".join(_re.sub(r"^B\d+ ", "- ", r) for r in open(f"{qui}/corte/base.md", encoding="utf-8").read().strip().split("\n"))
 _sch = {}

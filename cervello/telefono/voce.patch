@@ -1,0 +1,216 @@
+diff --git a/Untitled Project/DialogoVivo.swift b/Untitled Project/DialogoVivo.swift
+index e6f86b4..549c25f 100644
+--- a/Untitled Project/DialogoVivo.swift	
++++ b/Untitled Project/DialogoVivo.swift	
+@@ -118,7 +118,10 @@ nonisolated final class VoceAttiva: @unchecked Sendable {
+     }
+ }
+ 
+-/// Il ritmo del signore: un moltiplicatore delle pause di fine frase, da 1 (i tempi normali) a 1,5.
++/// Il ritmo del signore: un moltiplicatore delle pause di fine frase, da 0,75 (più svelto) a 1,5; 1 sono i tempi normali.
++/// 28 dic: in 359 turni veri (7–19 dic) JARVIS non l'ha mai tagliato, quindi aspettava più del necessario. Ora il ritmo può scendere anche
++/// sotto i tempi normali, pianissimo (0,002 a frase), e torna su in fretta se una volta lo taglia (0,08): si assesta su un taglio ogni
++/// quaranta frasi al massimo, qualunque sia il suo modo di parlare.
+ /// Sale quando il signore riprende a parlare subito dopo che JARVIS ha chiuso la frase (l'«aggiunta»: era stato tagliato),
+ /// scende piano a ogni frase chiusa bene. Resta sul telefono.
+ @MainActor
+@@ -129,17 +132,17 @@ final class RitmoSignore {
+ 
+     private init() {
+         let v = UserDefaults.standard.double(forKey: chiave)
+-        fattore = v >= 1 && v <= 1.5 ? v : 1
++        fattore = v >= 0.75 && v <= 1.5 ? v : 1
+     }
+ 
+     /// Era stato tagliato: la prossima volta un po' più di pazienza.
+     func ripresa() { cambia(fattore + 0.08) }
+ 
+     /// Una frase chiusa bene: si torna piano verso i tempi normali.
+-    func fraseChiusaBene() { cambia(fattore - 0.01) }
++    func fraseChiusaBene() { cambia(fattore - (fattore > 1 ? 0.01 : 0.002)) }
+ 
+     private func cambia(_ v: Double) {
+-        fattore = min(1.5, max(1, v))
++        fattore = min(1.5, max(0.75, v))
+         UserDefaults.standard.set(fattore, forKey: chiave)
+     }
+ }
+@@ -155,17 +158,26 @@ final class ComeParla {
+     private var velocita: Double
+     private var forza: Double
+     private var campioni: Int
++    // 28 dic · il suo tono di sempre: altezza, quanto cambia da sola di frase in frase, quanto si muove dentro la frase
++    private var altezza: Double
++    private var scarto: Double
++    private var escursione: Double
++    private var melodie: Int
+ 
+     private init() {
+         let d = UserDefaults.standard.dictionary(forKey: chiave) ?? [:]
+         velocita = d["velocita"] as? Double ?? 0
+         forza = d["forza"] as? Double ?? 0
+         campioni = d["campioni"] as? Int ?? 0
++        altezza = d["altezza"] as? Double ?? 0
++        scarto = d["scarto"] as? Double ?? 0
++        escursione = d["escursione"] as? Double ?? 0
++        melodie = d["melodie"] as? Int ?? 0
+     }
+ 
+     /// La riga per il cervello (nil: niente di notevole). `segnali`: quello che ha sentito il classificatore dei suoni
+     /// (P2, 12 nov: «ha appena riso», «ha sospirato», «sussurra»).
+-    func riga(testo: String, secondi: Double, forzaDb: Double?, segnali: [String] = []) -> String? {
++    func riga(testo: String, secondi: Double, forzaDb: Double?, segnali: [String] = [], melodia: (altezza: Double, escursione: Double)? = nil) -> String? {
+         let parole = testo.split(whereSeparator: { !$0.isLetter && !$0.isNumber }).count
+         var note: [String] = []
+         if campioni >= 8 {
+@@ -182,13 +194,36 @@ final class ComeParla {
+                 else if lento, f < forza - 5 { note.append("voce più bassa del solito") }
+             }
+         }
++        if let tono = tono(melodia) { note.append(tono) }                 // 28 dic
+         if FineFrase.esitazioni(testo) >= 2 { note.append("esita (ripete parole, «ehm», «cioè»)") }
+         note.append(contentsOf: segnali)
+         return note.isEmpty ? nil : note.joined(separator: ", ")
+     }
+ 
++    /// 28 dic · Il tono contro il suo solito. Due segni dalla stessa parte (altezza ed escursione) contano anche se non sono estremi; uno da
++    /// solo deve essere netto. Finché non ha imparato il suo solito (12 frasi) non dice niente. Soglie provate su voci sintetiche: da
++    /// ritarare sulla sua voce vera prima di farle arrivare al cervello.
++    func tono(_ m: (altezza: Double, escursione: Double)?) -> String? {
++        guard let m, melodie >= 12 else { return nil }
++        let da = m.altezza - altezza, quanto = m.escursione / max(0.5, escursione), solito = max(0.8, scarto)
++        if da < -max(1.4, 1.7 * solito), quanto < 0.68 { return "tono più basso e piatto del solito" }
++        if da > max(1.9, 2.3 * solito), quanto > 1.33 { return "tono più alto e voce più viva del solito" }
++        if quanto < 0.42 { return "voce piatta" }
++        if quanto > 2 { return "voce più viva del solito" }
++        return da > max(3, 3.4 * solito) ? "tono più alto del solito" : nil
++    }
++
++    private func imparaTono(_ m: (altezza: Double, escursione: Double)) {
++        let peso = melodie < 12 ? 1 / Double(melodie + 1) : 0.08
++        scarto += ((melodie == 0 ? 0 : abs(m.altezza - altezza)) - scarto) * peso
++        altezza += (m.altezza - altezza) * peso
++        escursione += (m.escursione - escursione) * peso
++        melodie += 1
++    }
++
+     /// Una frase finita: il suo solito si aggiorna piano (media mobile).
+-    func impara(testo: String, secondi: Double, forzaDb: Double?) {
++    func impara(testo: String, secondi: Double, forzaDb: Double?, melodia: (altezza: Double, escursione: Double)? = nil) {
++        if let melodia { imparaTono(melodia) }
+         let parole = testo.split(whereSeparator: { !$0.isLetter && !$0.isNumber }).count
+         guard parole >= 5, secondi > 1 else { return }
+         let v = Double(parole) / secondi
+@@ -197,7 +232,8 @@ final class ComeParla {
+         velocita += (v - velocita) * peso
+         if let f = forzaDb { forza = forza == 0 ? f : forza + (f - forza) * peso }
+         campioni += 1
+-        UserDefaults.standard.set(["velocita": velocita, "forza": forza, "campioni": campioni] as [String: Any], forKey: chiave)
++        UserDefaults.standard.set(["velocita": velocita, "forza": forza, "campioni": campioni, "altezza": altezza, "scarto": scarto,
++                                   "escursione": escursione, "melodie": melodie] as [String: Any], forKey: chiave)
+     }
+ }
+ 
+@@ -336,7 +372,8 @@ nonisolated enum FineFrase {
+     /// frasi rimaste a metà (2 s e oltre). Sulle altre: voce che scende (ha finito) → si risponde prima; voce sospesa (vuole
+     /// continuare) → un po' più di pazienza, al massimo mezzo secondo in più.
+     static func conVoce(lessicale: Double, ritmo: Double, esitazioni: Int, fine: Intonazione.Fine) -> Double {
+-        var p = lessicale * ritmo
++        // il ritmo svelto (sotto 1) accorcia solo le frasi che sembrano finite: risposte brevi e frasi rimaste a metà restano com'erano
++        var p = lessicale * (lessicale > 0.75 && lessicale < 2.0 ? ritmo : max(1, ritmo))
+         if p >= 1, esitazioni >= 2 { p = min(2.6, p * 1.3) }
+         guard lessicale > 0.75, lessicale < 2.0 else { return p }
+         switch fine {
+@@ -903,10 +940,23 @@ nonisolated final class Intonazione: @unchecked Sendable {
+         let fine = Intonazione.mediana(coda.suffix(4).map(\.st))
+         let inizio = Intonazione.mediana(coda.prefix(4).map(\.st))
+         let livello = Double(fine - base), pendenza = Double(fine - inizio)
+-        let tipo: Fine = livello <= -1.8 && pendenza <= -0.8 ? .scende : (livello >= -0.4 && pendenza >= -0.3 ? .sospesa : .incerta)
++        // 28 dic: 42 frasi su 119 «incerte» finivano molto basse ma piatte (la discesa era cominciata prima): sono frasi finite
++        let tipo: Fine = livello <= -1.8 && pendenza <= 0.5 ? .scende : (livello >= -0.4 && pendenza >= -0.3 ? .sospesa : .incerta)
+         return Giudizio(fine: tipo, livello: (livello * 10).rounded() / 10, pendenza: (pendenza * 10).rounded() / 10, punti: buone.count)
+     }
+ 
++    /// 28 dic · Il tono di questa frase: l'altezza media (semitoni) e quanto si muove (dal 10º al 90º percentile). Le misure ci sono già,
++    /// qui si leggono soltanto. Nil se c'è meno di mezzo secondo di voce intonata.
++    func melodia(ultimi secondi: Double, ora: TimeInterval) -> (altezza: Double, escursione: Double)? {
++        let tutte = misure(ultimi: secondi, ora: ora).map(\.st)
++        guard tutte.count >= 25 else { return nil }
++        let centro = Intonazione.mediana(tutte)
++        let buone = tutte.filter { abs($0 - centro) <= 7 }.sorted()      // via gli errori d'ottava
++        guard buone.count >= 25 else { return nil }
++        let ultimo = Double(buone.count - 1)
++        return (Double(Intonazione.mediana(buone)), Double(buone[Int(ultimo * 0.9)] - buone[Int(ultimo * 0.1)]))
++    }
++
+     static func mediana(_ v: [Float]) -> Float {
+         guard !v.isEmpty else { return 0 }
+         let s = v.sorted()
+diff --git a/Untitled Project/Jarvis 2.swift b/Untitled Project/Jarvis 2.swift
+index 461c2f7..38b41e0 100644
+--- a/Untitled Project/Jarvis 2.swift	
++++ b/Untitled Project/Jarvis 2.swift	
+@@ -71,6 +71,8 @@ enum Impostazioni {
+     static var voceCloud: Bool { UserDefaults.standard.bool(forKey: "voceCloud") }
+     static var idVoceCloud: String { UserDefaults.standard.string(forKey: "idVoceCloud") ?? "" }
+     /// Mentre JARVIS parla, l'iPhone ascolta: «Jarvis», «basta», «aspetta» lo interrompono.
++    /// 28 dic: il tono della voce (altezza ed escursione) arriva al cervello. Spento: si misura e basta, per tarare le soglie sulla sua voce
++    static var tonoDellaVoce: Bool { UserDefaults.standard.bool(forKey: "tonoDellaVoce") }
+     static var interruzioneVocale: Bool { UserDefaults.standard.object(forKey: "interruzioneVocale") as? Bool ?? true }
+     /// In attesa, con l'app aperta, basta dire «Jarvis» per parlargli: niente tocco.
+     static var richiamo: Bool { UserDefaults.standard.object(forKey: "richiamo") as? Bool ?? true }
+@@ -434,6 +436,9 @@ final class Jarvis: NSObject, ObservableObject {
+     private var ultimaRipresa = Date.distantPast
+     /// 12 nov (P3): com'è finita la voce nell'ultima frase (va nei tempi del turno, per regolare le soglie sui dati veri)
+     private var ultimaIntonazione: Intonazione.Giudizio?
++    private var ultimaMelodia: (altezza: Double, escursione: Double)?     // 28 dic: va nei tempi del turno, per tarare le soglie sulla sua voce
++    /// 28 dic: l'ultima volta che si è parlato col cervello; dopo più di un minuto di silenzio la prima parola lo sveglia
++    private static var ultimoContatto = Date.distantPast
+     /// 12 nov (B4): la frase d'attesa preparata dal cervello per questa risposta (al posto di quella a caso)
+     private var ponteDelCervello: String?
+     /// 11 nov · dove comincia la finestra della conversazione mandata al cervello (scorre a scatti di 20 battute)
+@@ -1269,9 +1274,13 @@ final class Jarvis: NSObject, ObservableObject {
+         let secondi = inizio.map { max(0, fine.timeIntervalSince($0)) } ?? 0
+         let forza = VoceAttiva.condivisa.forzaMedia
+         let segnali = segnaliFrase(inizio: inizio ?? fine, secondi: secondi)
+-        voceCome = ComeParla.condiviso.riga(testo: testo, secondi: secondi, forzaDb: forza, segnali: segnali.note)
++        // 28 dic: il tono della frase (altezza ed escursione), dalle misure che l'intonazione fa già
++        let melodia = Intonazione.condivisa.melodia(ultimi: max(1, secondi) + 0.5, ora: Jarvis.ultimaVoceSentita() + 0.1)
++        ultimaMelodia = melodia.map { (altezza: ($0.altezza * 10).rounded() / 10, escursione: ($0.escursione * 10).rounded() / 10) }
++        voceCome = ComeParla.condiviso.riga(testo: testo, secondi: secondi, forzaDb: forza, segnali: segnali.note,
++                                            melodia: Impostazioni.tonoDellaVoce ? melodia : nil)
+         Battute.sentito(voceCome)                         // 12.0 (12) · B5: le battute di JARVIS seguono come sta (ride, sospira, va di fretta)
+-        if secondi > 0 { ComeParla.condiviso.impara(testo: testo, secondi: secondi, forzaDb: forza) }
++        if secondi > 0 { ComeParla.condiviso.impara(testo: testo, secondi: secondi, forzaDb: forza, melodia: melodia) }
+         if segnali.sussurra { Jarvis.sussurroFino = Date().addingTimeInterval(120) }
+         else if Date() < Jarvis.sussurroFino { Jarvis.sussurroFino = .distantPast }
+         // com'era finita la voce quando ha smesso di parlare (adesso, dopo la pausa, sarebbe sempre «incerta»)
+@@ -2717,6 +2726,7 @@ final class Jarvis: NSObject, ObservableObject {
+             corpo["capisce_aspetto"] = true
+             if dopoAspetto { corpo["dopo_aspetto"] = true }
+             if let comeParla { corpo["voce_come"] = comeParla }
++            Jarvis.ultimoContatto = Date()                       // 28 dic: il cervello è sveglio, la prossima parola non lo richiama
+             // 12 nov (P5): l'app sa tacere se la frase non era per JARVIS; la frase è stata presa senza «Jarvis»
+             corpo["capisce_silenzio"] = true
+             if libera { corpo["ascolto_libero"] = true }
+@@ -5369,6 +5379,12 @@ extension Jarvis {
+     /// faceva ripartire il conto da capo. Ora, se le parole sono le stesse, il conto non riparte; e il conto è di 0,35 s (prima 0,45):
+     /// il silenzio vero lo controlla comunque `provaAnticipo`.
+     fileprivate func programmaAnticipo(_ testo: String) {
++        // 28 dic: dopo una pausa il cervello è freddo (preparazione da 0,4 a 0,7–1 s, a volte 3). Alla prima parola lo si sveglia mentre
++        // lui sta ancora parlando: quando ha finito è già pronto. Nessun modello, nessun costo
++        if !testo.isEmpty, Date().timeIntervalSince(Jarvis.ultimoContatto) > 60 {
++            Jarvis.ultimoContatto = Date()
++            Task { await Jarvis.riscalda() }
++        }
+         let norma = Jarvis.normaAnticipo(Jarvis.fraseAnticipabile(testo))
+         if norma == normaProgrammata, timerAnticipo?.isValid == true { return }
+         normaProgrammata = norma
+@@ -5667,6 +5683,7 @@ extension Jarvis {
+         // 12 nov (P3): com'era finita la voce (scende, sospesa, incerta), per regolare le soglie dell'intonazione sui dati veri
+         if let g = ultimaIntonazione {
+             misura["into"] = g.fine.rawValue; misura["into_liv"] = g.livello; misura["into_pend"] = g.pendenza; misura["into_punti"] = g.punti
++            if let m = ultimaMelodia { misura["tono_alt"] = m.altezza; misura["tono_esc"] = m.escursione }      // 28 dic
+         }
+         ultimaIntonazione = nil
+         // 12.0 (11): se nell'ultimo minuto ha parlato sopra JARVIS senza fermarlo, il perché (eco, segnale, folla, orologio, riservato)

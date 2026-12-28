@@ -7,8 +7,8 @@
 //   · riscrivi  una cosa falsa che si può controllare (stato, numero, ora, azione mai fatta) o il tu: la risposta riparte da lì, UNA volta sola per turno;
 //   · passa     tutto il resto, e anche il secondo errore dello stesso turno se è la prima frase: meglio una frase imperfetta che il silenzio.
 type CingParola = { testo: string; mai: boolean };                                            // mai: non la vuole più; altrimenti di rado: non se l'ha già detta da poco
-type CingoloMomento = { davanti: string; sua: string; mie: string[]; strumenti: string[]; parole: CingParola[]; ora: { h: number; m: number } | null };
-type CingoloFermo = { che: "togli" | "riscrivi"; perche: "tu" | "parola" | "ripete" | "azione" | "numero" | "stato" | "ora" | "dentro"; cosa: string; spiega: string };
+type CingoloMomento = { davanti: string; sua: string; mie: string[]; strumenti: string[]; parole: CingParola[]; ora: { h: number; m: number } | null; vuole?: string };
+type CingoloFermo = { che: "togli" | "riscrivi"; perche: "tu" | "parola" | "ripete" | "azione" | "numero" | "stato" | "ora" | "dentro" | "momento"; cosa: string; spiega: string };
 const cingPiano = (t: string) => String(t ?? "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[’`]/g, "'");
 const cingParlato = (t: string) => String(t ?? "").replace(/\[[a-z][a-z \-]{0,23}\]\s*/gi, "").replace(/«[^»]*»|"[^"]*"|“[^”]*”|(?:a tu per tu|(?:dar\p{L}*|do|dà|dia) del tu)/giu, " ");   // senza toni e senza citazioni (un messaggio per altri può avere il tu)
 const CING_TU = /(?<![\p{L}'])(?:ti|tu|tuo|tua|tuoi|tue|hai|vuoi|puoi|dimmi|dimmelo|dammi|dicevi|avevi|eri|sai|fai|scusami|fermati|riposati|calmati)(?![\p{L}'])/iu;
@@ -49,6 +49,11 @@ function cingoloGuarda(frase: string, c: CingoloMomento, prima: boolean): Cingol
     if (x.mai || c.mie.some((y) => cingRe(x.testo).test(cingPiano(cingParlato(y))))) { o.push({ che: prima ? "riscrivi" : "togli", perche: "parola", cosa: m[0], spiega: `«${x.testo}» non lo vuole più sentire${x.mai ? "" : " così spesso"}` }); break; }
   }
   const d = s.match(CING_DENTRO); if (d) o.push({ che: "riscrivi", perche: "dentro", cosa: d[0], spiega: `«${d[0].trim()}» è una cosa di dentro: a lui si dice il fatto e basta` });
+  // quello che vuole l'ha appena scritto Claude stesso (organo 15): dopo un saluto niente domande, a chi vuole solo essere ascoltato niente consigli in coda. La salute resta sempre
+  if (!prima && c.vuole && !/medic|pronto soccorso|guardia|112|118|dottor|respir|petto/.test(s)) {
+    if (c.vuole === "chiudere" && domanda) o.push({ che: "togli", perche: "momento", cosa: "domanda dopo un saluto", spiega: "ti ha salutato" });
+    else if ((c.vuole === "ascolto" || c.vuole === "continua") && dopaMossa(p).includes("consiglio")) o.push({ che: "togli", perche: "momento", cosa: "consiglio non chiesto", spiega: "voleva essere ascoltato, non un consiglio" });
+  }
   // ripete quasi alla lettera una frase sua di poco fa. Mai sulla prima frase: se lui rifà la domanda, la risposta è giustamente la stessa
   if (!prima && !domanda) {
     const R = cingRadici(frase);
@@ -132,11 +137,11 @@ function cingoloNuovo(momento: () => CingoloMomento) {
 /// Le parole che non vuole più sentire stanno nella tabella del modo (è roba sua, non sta nel codice): peso 2 = mai, 1 = di rado
 const cingoloParole = async (): Promise<CingParola[]> => (await modoRighe()).filter((x) => x.situazione === "parola").map((x) => ({ testo: x.testo, mai: x.peso >= 2 }));
 /// Quello che Claude ha davanti in questo turno, e quello che ha già detto lui
-function cingoloMomento(lavoro: any[], nucleo: string, azioni: string[], parole: CingParola[]): CingoloMomento {
+function cingoloMomento(lavoro: any[], nucleo: string, azioni: string[], parole: CingParola[], vuole = ""): CingoloMomento {
   const testi = (c: any): string => typeof c === "string" ? c : Array.isArray(c) ? c.map((b: any) => b?.type === "text" ? b.text : b?.type === "tool_result" ? testi(b.content) : "").join("\n") : "";
   const roma = new Intl.DateTimeFormat("it-IT", { timeZone: "Europe/Rome", hour: "2-digit", minute: "2-digit", hourCycle: "h23" }).format(new Date()).split(":").map(Number);
   const lui = [...lavoro].reverse().find((m) => m?.role === "user" && utenteVero(m)), sua = lui ? senzaNoteApp(senzaContesto(testi(lui.content))) : "";
-  return { davanti: `${nucleo}\n${lavoro.filter((m) => m?.role === "user").map((m) => testi(m.content)).join("\n")}`, sua, parole, ora: { h: roma[0], m: roma[1] },
+  return { davanti: `${nucleo}\n${lavoro.filter((m) => m?.role === "user").map((m) => testi(m.content)).join("\n")}`, sua, parole, vuole, ora: { h: roma[0], m: roma[1] },
     mie: lavoro.filter((m) => m?.role === "assistant").map((m) => testi(m.content)).filter(Boolean).slice(-16), strumenti: [...azioni, ...(strumentiDelTurno(lavoro) ? ["uno"] : [])] };
 }
 // ═══════════════ fine dell'organo 14 ═══════════════

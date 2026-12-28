@@ -21,15 +21,15 @@ const amCorta = (t: string, n: number) => { const s = t.replace(/\s+/g, " ").tri
 const amNomi = (t: string) => [...t.matchAll(/(?<=\p{Ll}[,;:]? )\p{Lu}\p{Ll}{2,}/gu)].map((x) => x[0].toLowerCase()).filter((x) => !["alessandro", "jarvis"].includes(x));
 const amNominata = (perche: string, parole: string[]) => amNomi(perche).some((n) => parole.some((w) => w.length >= 3 && (n.startsWith(w) || w.startsWith(n))));
 /// Parla di come sta? «stanco» e «racconta» sono le situazioni dell'organo 7; qui in più chi chiede «come sto secondo te» e le giornate pesanti. Vale anche per la frase dopo.
-function amMomento(frase: string, prima = ""): "come" | "pesa" | "carica" | null {
+function amMomento(frase: string, prima = "", voceGiu = false): "come" | "pesa" | "carica" | null {
   if (AM_CRISI.test(amPulita(frase)) || AM_CRISI.test(amPulita(prima))) return null;
   const f = frase.replace(AM_NON_ORA, " "), p = prima.replace(AM_NON_ORA, " "), dice = (t: string, q = "") => AM_PESA.test(amPulita(t)) || modoDi(t, q).some((s) => s === "stanco" || s === "racconta");
   if (AM_COME.test(amPulita(f))) return "come";
   if (modoDi(frase).includes("carica")) return "carica";
-  return amPulita(f) && (dice(f, p) || (p && dice(p))) ? "pesa" : null;
+  return amPulita(f) && (dice(f, p) || (p && dice(p)) || voceGiu) ? "pesa" : null;   // `voceGiu`: lo dice la voce di adesso (organo 15), anche se le parole no. Come stava prima non basta: se ha cambiato discorso, i giorni pesanti non si tirano di nuovo in ballo
 }
-async function amigdala(frase: string, prima: string, giaDavanti: string, riservatoOk: boolean, giro: string | null): Promise<string> {
-  const m = amMomento(frase, prima); if (!m) return "";
+async function amigdala(frase: string, prima: string, giaDavanti: string, riservatoOk: boolean, giro: string | null, voceGiu = false): Promise<string> {
+  const m = amMomento(frase, prima, voceGiu); if (!m) return "";
   const adesso = Date.now(), a = new Date(adesso).toISOString(), da = new Date(adesso - (m === "carica" ? AM.carica : AM.giorni) * 86400_000).toISOString();
   const T = !_al ? tecaSql`clone_episodi` : tecaSql`clone_episodi_al(${_al}::timestamptz)`;
   const R: any[] = await tecaSql`
