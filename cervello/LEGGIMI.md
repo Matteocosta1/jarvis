@@ -351,7 +351,7 @@ Il signore, 02:53: nove aree del cervello da valutare, costruire e provare, «in
 - La ripartenza aggiunge una nota all'ultimo messaggio: quello che c'è prima resta uguale e si rilegge dalla cache.
 - Le parole che non vuole stanno in `clone_modo` con situazione `parola` (peso 2 mai, 1 di rado), non nel codice.
 - **Perché serve anche con la regola «solo cose vere»:** la regola è del 2 dicembre, e fra il 6 e l'8 il registro segna altre 5 frasi false; 39 consigli ridetti avevano già l'avviso davanti. Errori di dialogo nel registro: 34 (freno 23, capire 7, complimenti 4). Il 28 notte ne avevo contati 38: quattro righe non erano errori.
-- Delle 23 frasi sbagliate del registro che lo riguardano oggi ne ferma o corregge 12 (taratura: le conoscevo). Le altre sono cose false che un programma non può controllare.
+- Delle 23 frasi sbagliate del registro che lo riguardano oggi ne ferma o corregge 12 (taratura: le conoscevo). Le altre sono quasi tutte cose che un programma non può controllare.
 - Prove: turni interi con un Claude finto che recita 21/21; 96 risposte vere, 202 frasi, 1 fermata, giusta; caso peggiore (tutto preso per «ascolto») 1 frase di coda tolta su 106.
 
 ### Organo 15 · La mente (`organi.mente`, `mente.ts`)
