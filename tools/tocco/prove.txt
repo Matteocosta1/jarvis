@@ -1,3 +1,5 @@
 # gruppo: prove (RegistaTocco.swift) @ramo da compilare · con [tocco-insieme] i gruppi che finiscono con 18 girano solo su iOS 18
-icone18: icone dock cerchi @claude/tocco-dopo
-resto18: tab alta mail pagina fasce svelta @claude/tocco-dopo
+# 28 dic: tutti i gesti soliti sulla 16.0 (1) con la tab bassa che sparisce mentre gira la griglia; «griglia» è la prova nuova
+griglia: griglia icone dock cerchi @claude/tocco-dopo
+dita: pizzico reattore vista chat tastiera tab alta mail lenta mano tasti @claude/tocco-dopo
+bordi: pagina fasce svelta bordi chiudi pila sezione tendina @claude/tocco-dopo
