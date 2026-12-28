@@ -376,6 +376,7 @@ final class Pagine: ObservableObject {
         off = Double(max(0, davanti))
         nataDa = Date()
         su = true
+        PalcoIcone.attuale?.ruotaAPosto()
         Suoni.filo()
     }
 
@@ -467,7 +468,7 @@ final class Pagine: ObservableObject {
         programmaNascondi()
     }
 
-    private func programmaNascondi() {
+    func programmaNascondi() {
         nascondi?.cancel()
         nascondi = nil
         guard su, !fissa else { return }
@@ -487,7 +488,7 @@ final class Pagine: ObservableObject {
         nascondi = nil
         guard su, !fissa, chiusura == nil else { return }
         // MARK XVI: da parte (un cerchio aperto, la ruota in mano) il tempo non corre: riparte quando torna
-        if ditoSopra || TabDaParte.condivise.bassa > 0.5 || avvio != nil || bersaglio != 0 || Trascina.condiviso.attiva || ZoomTab.tocchiFermi {
+        if ditoSopra || TabDaParte.condivise.bassa > 0.5 || TabDaParte.condivise.viaBassa > 0.5 || avvio != nil || bersaglio != 0 || Trascina.condiviso.attiva || ZoomTab.tocchiFermi {
             programmaNascondi()
             return
         }
@@ -725,7 +726,7 @@ struct StratoPagine: View {
                         let misura = zoomPossibile ? (viva ?? p.scala) : 1
                         TabPagineVista(p: p, voci: visibili, icone: icone, apri: apri, chiudi: chiudi, nascosta: !p.su)
                             .frame(width: q.width, height: q.height)
-                            // MARK XVI: BIOMETRICS o INTELLIGENCE aperti, o la ruota in mano: diventa una riga, poi torna
+                            // MARK XVI: BIOMETRICS o INTELLIGENCE aperti: diventa una riga, poi torna. La ruota in mano: sparisce, poi torna
                             .modifier(BassaDaParte(ferma: sezioneDavanti || tastiera || p.avvio != nil || !p.su, parla: parla, icone: iconeVicine, quante: visibili.count))
                             .onGeometryChange(for: CGRect.self) { $0.frame(in: .global) } action: { p.rett = $0 }
                             // 5 dic: lo zoom a due dita, dall'angolo in alto a sinistra (come la tab alta dal suo)

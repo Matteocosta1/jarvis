@@ -974,6 +974,7 @@ final class Filo: ObservableObject {
     @discardableResult
     func richiama(muto: Bool = false) -> Bool {
         if visti.isEmpty && !vuota { Fotogrammi.condiviso.tab("alta") }  // 15.0 (4): la misura della tab che esce
+        PalcoIcone.attuale?.ruotaAPosto()
         guard !argomenti.isEmpty else {
             let eraVia = !vuota
             vuota = true

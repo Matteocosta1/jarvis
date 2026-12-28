@@ -157,7 +157,7 @@ extension GestoFascia { var trackpadProva: UIPanGestureRecognizer? { nil } }
   func storto() { let q = caso(); let d = q < 0.12 ? 0 : q < 0.6 ? 1.0/120 : q < 0.8 ? 1.0/60 : q < 0.9 ? 1.0/24 : q < 0.97 ? 0.25 : q < 0.995 ? 1.4 : 40
     OROLOGIO += d; massimo = max(massimo, d)
     for l in CADisplayLink.vivi { l.timestamp = OROLOGIO; l.targetTimestamp = OROLOGIO + (caso() < 0.1 ? 0 : 1.0/120); (l.chi as? Battibile)?.batte(l.sel, l) } }
-  func finiti() -> Bool { let f = b.palco.fisica; return f.cerchi.allSatisfy { $0.x.isFinite && $0.y.isFinite && $0.r.isFinite && $0.e.isFinite && $0.giro.isFinite } && b.palco.ruota.giro.isFinite && b.palco.ruota.lente.isFinite && f.presenza.allSatisfy { $0.isFinite && $0 >= -0.001 && $0 <= 1.001 } && f.premeAlta.isFinite && f.premeBassa.isFinite && abs(b.palco.ruota.giro) < 10_000 }
+  func finiti() -> Bool { let f = b.palco.fisica; return f.cerchi.allSatisfy { $0.x.isFinite && $0.y.isFinite && $0.r.isFinite && $0.e.isFinite && $0.giro.isFinite } && b.palco.ruota.giro.isFinite && b.palco.ruota.lente.isFinite && f.presenza.allSatisfy { $0.isFinite && $0 >= -0.001 && $0 <= 1.001 } && f.premeAlta.isFinite && f.premeBassa.isFinite && f.viaBassa.isFinite && abs(b.palco.ruota.giro) < 10_000 }
   for n in 0..<60_000 { let c = caso()
     if c < 0.08, vivi.count < 4 { prossimo += 1; let p = CGPoint(x: caso() * 393, y: 100 + caso() * 520); vivi[prossimo] = p; b.giu(prossimo, p) }
     else if c < 0.8 { for (id, p) in vivi { let q = CGPoint(x: p.x + (caso() - 0.5) * 60, y: p.y + (caso() - 0.5) * 60); vivi[id] = q; b.muove(id, q) } }
@@ -180,6 +180,27 @@ extension GestoFascia { var trackpadProva: UIPanGestureRecognizer? { nil } }
         metti(cresce ? q.grande : q.piccola, true); b.aperte = []; DIARIO = []; b.tocca(b.icona(k)); b.passa(0.3)
         ck("tab \(q.nome) \(cresce ? "cresciuta" : "rimpicciolita"), icona \(k)", b.aperte == (cresce ? [] : [k])); ck("pulita tab", b.pulita())
         metti(.zero, false); b.palco.sveglia(per: 0.8); b.passa(1) } } } }
+  // 28 dic: con la ruota in mano spariscono tutte e due le tab e tornano insieme; la bassa non diventa piccola. Dove stava, il dito è del palco; tornata, è suo
+  for inverso in [false, true] { b.ordineInverso = inverso; let s = inverso ? " (ordine inverso)" : "", f = Filo.condiviso, g = Pagine.condivisa, T = TabDaParte.condivise
+    let dove = CGRect(x: 10, y: 384, width: 125, height: 134)
+    func aperte(_ si: Bool) { f.visti = si ? [1] : []; f.rettScheda = si ? CGRect(x: 176, y: 123, width: 212, height: 104) : .zero; g.su = si; g.rett = si ? dove : .zero; b.palco.sveglia(per: 0.8); b.passa(1) }
+    func gira(_ da: Double, _ passi: Int) { func p(_ t: Double) -> CGPoint { CGPoint(x: 196.5 + 160 * cos(t), y: 328 + 160 * sin(t)) }; b.giu(1, p(da)); for i in 1...passi { b.muove(1, p(da - Double(i) * 0.03)); b.passa(1.0/120) } }
+    b.casa(); aperte(true); f.ripartiti = 0; g.ripartiti = 0; ck("tab aperte, al loro posto" + s, T.alta == 0 && T.bassa == 0 && T.viaBassa == 0)
+    gira(0.9, 20); b.passa(0.4); ck("ruota in mano: via tutte e due, mai piccola" + s, T.alta == 1 && T.viaBassa == 1 && T.bassa == 0, "\(T.alta) \(T.bassa) \(T.viaBassa)")
+    b.su(1); b.passa(1.2); ck("lasciata, ancora accesa: ancora via" + s, T.alta == 1 && T.viaBassa == 1 && b.palco.ruota.vivo)
+    let sotto = (0..<27).first { k in let t = b.palco.angoli[k] + b.palco.ruota.giro; return dove.contains(CGPoint(x: 196.5 + 160 * cos(t), y: 328 + 160 * sin(t))) }
+    if let k = sotto { let t = b.palco.angoli[k] + b.palco.ruota.giro; b.aperte = []; b.tocca(CGPoint(x: 196.5 + 160 * cos(t), y: 328 + 160 * sin(t))); b.passa(0.1); ck("l'icona dove stava la bassa si apre" + s, b.aperte == [k], "\(k)") } else { ck("un'icona dove stava la bassa" + s, false) }
+    b.palco.libera(true); b.passa(4); b.aperte = []; ck("tornate, i 10 secondi ripartono una volta sola" + s, f.ripartiti == 1 && g.ripartiti == 1, "\(f.ripartiti) \(g.ripartiti)"); ck("spenta: tornate tutte e due" + s, T.alta == 0 && T.viaBassa == 0 && T.bassa == 0 && !b.palco.ruota.vivo)
+    if let k = (0..<27).first(where: { dove.contains(b.icona($0)) }) { b.tocca(b.icona(k)); b.passa(0.2); ck("tornata, il dito lì è suo" + s, b.aperte.isEmpty, "\(k)") }
+    // sempre insieme, fotogramma per fotogramma
+    var storte = 0; gira(0.9, 12); for _ in 0..<40 { b.passa(1.0/120); if T.alta != T.viaBassa || T.bassa != 0 { storte += 1 } }; b.su(1); for _ in 0..<600 { b.passa(1.0/120); if T.alta != T.viaBassa || T.bassa != 0 { storte += 1 } }; ck("le due tab vanno e tornano nello stesso istante" + s, storte == 0, "\(storte)")
+    // i cerchi restano come prima: BIOMETRICS e INTELLIGENCE la fanno piccola, PERCEPTION toglie la alta
+    for n in ["BIOMETRICS", "INTELLIGENCE", "PERCEPTION"] { _ = b.palco.comando(.apri(n)); b.passa(2.5); ck("\(n): come prima" + s, T.viaBassa == 0 && T.bassa == (n == "PERCEPTION" ? 0 : 1) && T.alta == (n == "PERCEPTION" ? 1 : 0), "\(T.alta) \(T.bassa) \(T.viaBassa)"); _ = b.palco.comando(.icone); b.passa(2) }
+    ck("anche dopo i cerchi: la bassa due volte, la alta una (e le due della ruota)" + s, f.ripartiti == 3 && g.ripartiti == 4, "\(f.ripartiti) \(g.ripartiti)")
+    // richiamata dal bordo con la ruota ancora accesa: chi arriva dopo vince, la ruota torna a posto (come il mockup)
+    aperte(false); gira(0.9, 20); b.su(1); b.passa(0.5); ck("accesa" + s, b.palco.ruota.vivo); b.palco.ruotaAPosto(); aperte(true); ck("richiamata: la ruota torna a posto e le tab si vedono" + s, !b.palco.ruota.vivo && abs(b.palco.ruota.giro) < 0.001 && T.viaBassa == 0 && T.alta == 0)
+    gira(0.9, 10); b.palco.ruotaAPosto(); ck("col dito sulla ruota non si spegne" + s, b.palco.ruota.vivo); b.su(1); b.passa(4); aperte(false); b.casa() }
+  b.ordineInverso = false
   b.casa(); b.passa(4); ck("a riposo il tempo si ferma", CADisplayLink.vivi.isEmpty, "\(CADisplayLink.vivi.count)")
   print(ko == 0 ? "TUTTE VERDI" : "KO \(ko)", tot)
 }
