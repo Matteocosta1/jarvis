@@ -8,7 +8,7 @@
 //   · aggiusta  «fratello» detto a lui diventa «Sir»: si cambia la parola, nessuna attesa;
 //   · passa     tutto il resto, e anche il secondo errore dello stesso turno se è la prima frase: meglio una frase imperfetta che il silenzio.
 type CingParola = { testo: string; mai: boolean };                                            // mai: non la vuole più; altrimenti di rado: non se l'ha già detta da poco
-type CingoloMomento = { davanti: string; sua: string; mie: string[]; strumenti: string[]; parole: CingParola[]; ora: { h: number; m: number } | null; vuole?: string; tu?: string };   // `tu`: la riga dell'insula, quando gli ha chiesto come sta
+type CingoloMomento = { salute?: boolean; davanti: string; sua: string; mie: string[]; strumenti: string[]; parole: CingParola[]; ora: { h: number; m: number } | null; vuole?: string; tu?: string };   // `tu`: la riga dell'insula, quando gli ha chiesto come sta
 type CingoloFermo = { che: "togli" | "riscrivi"; perche: "tu" | "parola" | "ripete" | "azione" | "numero" | "stato" | "ora" | "dentro" | "momento" | "colpa"; cosa: string; spiega: string };
 const cingPiano = (t: string) => String(t ?? "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[’`]/g, "'");
 const cingParlato = (t: string) => String(t ?? "").replace(/\[[a-z][a-z \-]{0,23}\]\s*/gi, "").replace(/«[^»]*»|"[^"]*"|“[^”]*”|(?:a tu per tu|(?:dar\p{L}*|do|dà|dia) del tu)/giu, " ");   // senza toni e senza citazioni (un messaggio per altri può avere il tu)
@@ -41,7 +41,16 @@ const cingNumeri = (t: string): number[] => {
 };
 /// Solo misure del mondo, che o le ha lette o le ha inventate. Giorni, minuti, volte e persone no: si contano a mente e si dicono per modo di dire.
 const CING_MISURA = /(?<![\p{L}\d])(\d+(?:[.,]\d+)?|[a-z]+)\s+(ore|gradi|euro|battiti|passi|calorie|chili|kg)(?!\p{L})/giu;
-const CING_PROMESSA = /(?:\b(?:lo|la|li|le)\s+(?:segno|annoto|salvo|registro)\b|\b(?:l'|gliel'|le |lo |la |li )?ho (?:gia |appena )?(?:segnat|salvat|annotat|aggiunt|registrat|mandat|inviat|spent|acces|cancellat|creat|impostat|prenotat)[oaie]\b|^\W*(?:segnat|annotat|salvat|mandat|spent|acces|impostat)[oaie]\b)/;
+// Cose dette fatte o promesse, che senza uno strumento restano parole. Le forme vengono da 41 risposte vere che JARVIS stesso aveva segnato come «promessa vuota» (20 nov–15 dic): «ne ho preso nota», «la avviso
+// io», «me le segno tutte». Su quelle il freno di prima sbagliava 14 volte su 19, perché fermava anche «non la segno, come mi ha chiesto» e «me lo dica e lo segno»
+const CING_PROMESSA = /(?:\b(?:lo|la|li|le)\s+(?:segno|annoto|salvo|registro)\b|\b(?:l'|gliel'|le |lo |la |li )?ho (?:gia |appena )?(?:segnat|salvat|annotat|aggiunt|registrat|mandat|inviat|spent|acces|cancellat|creat|impostat|prenotat)[oaie]\b|^\W*(?:segnat|annotat|salvat|mandat|spent|acces|impostat)[oaie]\b|\b(?:ho (?:gia )?preso|prendo) nota\b|\b(?:la|l') (?:avviso|avverto|avvisero|avvertiro)\b|\ble faccio sapere\b|\b(?:glielo|gliela|le) (?:ricordo io|ricordero)\b)/;
+/// «Non lo segno», «se me lo dice lo segno», «ciò che conta lo salvo»: non dice di averlo fatto
+const cingPromette = (s: string): string | null => {
+  const m = s.match(CING_PROMESSA); if (!m) return null; const prima = s.slice(0, m.index).trimEnd();
+  if (/\bnon(?: (?:ce|me|te|glie))?(?: l')?$/.test(prima.replace(/'\s*$/, "'")) || /\bnon\b[^,;:.]{0,12}$/.test(prima) || /\bche$/.test(prima)) return null;
+  if (/\b(?:se|vuole che|(?:me |mi )(?:l[oaie] )?(?:dica|dice|mandi|manda|racconti|scriva|detti|faccia sapere)|me l[oaie] dica|basta che|cosi|cio che|quello che|ogni (?:volta|cosa)|posso|possiamo|potrei)\b/.test(prima)) return null;
+  return m[0].trim();
+};
 const CING_DENTRO = /^\W*dalla memoria\b|\bla (?:riga|nota) dice\b|\bnel (?:mio )?contesto\b|\bnel nucleo\b|\b(?:le mie|dalle) istruzioni\b/;
 const CING_ORA = /\b(?:alle|sono le|siamo alle) ([a-z]+|\d{1,2})(?: e (mezza|un quarto|\d{1,2}))? (?:del mattino|di notte|di mattina|di sera|del pomeriggio)\b/;
 const CING_STATI: [string, string][] = [["chius", "apert"], ["risolt", "apert"], ["pagat", "da pagare"], ["spent", "acces"], ["finit", "in corso"]];
@@ -60,12 +69,12 @@ function cingoloGuarda(frase: string, c: CingoloMomento, prima: boolean): Cingol
   const d = s.match(CING_DENTRO); if (d) o.push({ che: "riscrivi", perche: "dentro", cosa: d[0], spiega: `«${d[0].trim()}» è una cosa di dentro: a lui si dice il fatto e basta` });
   const colpa = c.vuole !== "scherzo" ? s.match(CING_COLPA) : null; if (colpa) o.push({ che: prima ? "riscrivi" : "togli", perche: "colpa", cosa: colpa[0], spiega: "non farlo sentire in colpa e non trattenerlo" });
   // quello che vuole l'ha appena scritto Claude stesso (organo 15): dopo un saluto niente domande, a chi vuole solo essere ascoltato niente consigli in coda. Salute e sicurezza restano sempre
-  if (!prima && c.vuole && !/medic|pronto soccorso|guardia|112|118|dottor|respir|petto|spina|corrente|scossa|\bgas\b|fuoco|guid(?:a|i|are)\b|cintur/.test(s)) {
+  if (!prima && c.vuole && !c.salute && !/medic|pronto soccorso|guardia|112|118|dottor|respir|petto|spina|corrente|scossa|\bgas\b|fuoco|guid(?:a|i|are)\b|cintur/.test(s)) {
     if (c.vuole === "chiudere" && domanda && CING_SALUTA.test(cingPiano(c.sua))) o.push({ che: "togli", perche: "momento", cosa: "domanda dopo un saluto", spiega: "ti ha salutato" });
     else if ((c.vuole === "ascolto" || c.vuole === "continua") && !domanda && dopaMossa(p).includes("consiglio")) o.push({ che: "togli", perche: "momento", cosa: "consiglio non chiesto", spiega: "voleva essere ascoltato, non un consiglio" });
   }
   // ripete quasi alla lettera una frase sua di poco fa. Mai sulla prima frase: se lui rifà la domanda, la risposta è giustamente la stessa
-  if (!prima && !domanda) {
+  if (!prima && !domanda && !c.salute) {
     const R = cingRadici(frase);
     if (R.size >= 4) fuori: for (const m of c.mie) for (const f of m.split(/(?<=[.!?…])\s+/)) {
       const Q = cingRadici(f); if (Q.size < 4) continue; let n = 0; for (const x of R) if (Q.has(x)) n++;
@@ -73,7 +82,7 @@ function cingoloGuarda(frase: string, c: CingoloMomento, prima: boolean): Cingol
     }
   }
   if (cauto || domanda) return o;   // un'ipotesi o una domanda non affermano niente: sotto ci sono solo i fatti
-  const a = s.match(CING_PROMESSA); if (a && !c.strumenti.length && !/\bse\b/.test(s) && !(c.vuole === "scherzo" && /\bme l[oaie] segno\b/.test(s)) && !cingFatta(a[0], c.davanti)) o.push({ che: "riscrivi", perche: "azione", cosa: a[0].trim(), spiega: `dici «${a[0].trim()}» ma in questo turno non hai usato nessuno strumento: o lo fai adesso, o dici che non è fatto` });
+  const a = cingPromette(s); if (a && !c.strumenti.length && !/\bse\b/.test(s) && !(c.vuole === "scherzo" && /\bme l[oaie] segno\b/.test(s)) && !cingFatta(a, c.davanti)) o.push({ che: "riscrivi", perche: "azione", cosa: a, spiega: `dici «${a}» ma in questo turno non hai usato nessuno strumento: o lo fai adesso, o dici che non è fatto` });
   const t = c.ora ? s.match(CING_ORA) : null;
   if (t && c.ora) {
     const h = /\d/.test(t[1]) ? Number(t[1]) : t[1] === "una" ? 1 : cingParolaNumero(t[1]), m = t[2] === "mezza" ? 30 : t[2] === "un quarto" ? 15 : Number(t[2] ?? 0);
@@ -98,7 +107,7 @@ function cingoloGuarda(frase: string, c: CingoloMomento, prima: boolean): Cingol
   return o;
 }
 /// L'azione l'aveva già fatta prima? Sta nel registro certo che JARVIS si trova davanti («[Azioni già eseguite…]»): allora dirla fatta è vero
-const cingFatta = (detto: string, davanti: string) => { const r = detto.match(/(segn|salv|annot|aggiun|registr|mand|invi|spen|acce|cancell|cre|impost|prenot)/)?.[1]; return !!r && [...davanti.matchAll(/\[Azioni già eseguite[\s\S]*?\n?\]/g)].some((x) => cingPiano(x[0]).includes(r)); };
+const cingFatta = (detto: string, davanti: string) => { const r = detto.match(/(segn|salv|annot|aggiun|registr|mand|invi|spen|acce|cancell|cre|impost|prenot|avvis|avvert|ricord|nota)/)?.[1]?.replace("nota", "note").replace("avvert", "avvis"); return !!r && [...davanti.matchAll(/\[Azioni già eseguite[\s\S]*?\n?\]/g)].some((x) => cingPiano(x[0]).includes(r)); };
 /// I numeri letti vicino a quella misura («7 ore», «ore 7», «sonno 6h20», «0 gradi», «300 €»), più tutti gli orari per le durate
 function cingVicini(testo: string, unita: string): number[] {
   const s = cingPiano(testo), u = cingPiano(unita), dove = u === "euro" ? /€|euro|eur\b/g : u === "gradi" ? /°|grad/g : u === "ore" ? /\bor[ae]\b|\dh|\d:\d|sonno|dormit/g : u === "battiti" ? /battit|bpm|cuore|riposo/g : u === "passi" ? /pass[io]/g : u === "calorie" ? /calor|kcal/g : /chil|kg/g;
@@ -164,7 +173,9 @@ function cingoloMomento(lavoro: any[], nucleo: string, azioni: string[], parole:
   const roma = new Intl.DateTimeFormat("it-IT", { timeZone: "Europe/Rome", hour: "2-digit", minute: "2-digit", hourCycle: "h23" }).format(new Date()).split(":").map(Number);
   const lui = [...lavoro].reverse().find((m) => m?.role === "user" && utenteVero(m)), sua = lui ? senzaNoteApp(senzaContesto(testi(lui.content))) : "";
   const tutto = lui ? testi(lui.content) : "", tu = tutto.match(/\n(\[Tu adesso: (?!…)[^\n]*)/)?.[1];
-  return { ...(tu ? { tu } : {}), davanti: `${nucleo}\n${lavoro.filter((m) => m?.role === "user").map((m) => testi(m.content)).join("\n")}`, sua, parole, vuole, ora: { h: roma[0], m: roma[1] },
+  // sta parlando del suo corpo (adesso o nella frase prima): nessun consiglio si toglie, nemmeno se è già stato detto
+  const salute = [...lavoro].filter((m) => m?.role === "user" && utenteVero(m)).slice(-2).some((m) => senteCorpo(senzaNoteApp(senzaContesto(testi(m.content)))));
+  return { ...(tu ? { tu } : {}), ...(salute ? { salute } : {}), davanti: `${nucleo}\n${lavoro.filter((m) => m?.role === "user").map((m) => testi(m.content)).join("\n")}`, sua, parole, vuole, ora: { h: roma[0], m: roma[1] },
     mie: lavoro.filter((m) => m?.role === "assistant").map((m) => testi(m.content)).filter(Boolean).slice(-16), strumenti: [...azioni, ...(strumentiDelTurno(lavoro) ? ["uno"] : [])] };
 }
 // ═══════════════ fine dell'organo 14 ═══════════════

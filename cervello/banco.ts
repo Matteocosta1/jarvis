@@ -217,7 +217,8 @@ function bancoPrima(scelti: { m: any }[]): BancoPrima | null {
   if (!j && !s) return null;
   const testo = (m: any) => typeof m?.content === "string" ? senzaAllegato(m.content) : "";
   const qa = quandoBattuta(scelti.at(-1)?.m), qp = quandoBattuta(j ?? s);
-  return { signore: testo(s), jarvis: testo(j), distanza: qa !== null && qp !== null ? qa - qp : Date.now() - (qp ?? 0) };
+  // le note che l'app mette davanti alle sue frasi («(ti ho interrotto mentre rispondevi a…») e i toni della voce («[slightly warm]») non sono parole da cercare: riempivano da sole i 200 caratteri dell'indizio
+  return { signore: senzaNoteApp(testo(s)), jarvis: menteUdita(testo(j)).replace(/\[[a-z][a-z \-]{0,23}\]\s*/gi, "").trim(), distanza: qa !== null && qp !== null ? qa - qp : Date.now() - (qp ?? 0) };
 }
 
 /// ORGANO 6 · LA SEPARAZIONE (25 dic, sera). Sulle 45 frasi vere il banco mostrava 396 righe di ricordi e ne servivano 88: quasi tutti i ricordi somigliano un po' a tutto
@@ -247,6 +248,10 @@ const BANCO_PER_DIRE = /(?<!\p{L})(?:(?:stanc|sfinit|mezz|cott|strac)[oaie] mort
 const BANCO_LUTTO = /(?<!\p{L})(?:mort[oaie]|morire|mor[iì]|mancat[oaie](?! (?:di|un|una|il|lo|la|i|gli|le|per|poco)(?!\p{L}))|scompars[oaie]|venut[oaie] a mancare|orfan[oaie]|funeral[ei]|lutto|cimitero|tomba|ricorrenza)(?!\p{L})/iu;
 const BANCO_PERSO = /(?<!\p{L})(?:mort\p{L}*|morì|mancat[oaie]|scompars[oaie]|lutto|funeral\p{L}*|cimitero|tomba|orfan\p{L}*|mamma|madre|babbo|padre|papà|nonn[oaie]|genitori)(?!\p{L})/iu;
 const bancoLutto = (t: string): boolean => BANCO_LUTTO.test(t.normalize("NFC").replace(BANCO_PER_DIRE, " "));   // «ha detto di essere stanco morto» non è un lutto nemmeno nei riassunti
+const BANCO_FAMIGLIA = /(?<!\p{L})(?:(?:ti|mi) ricord\p{L}*|ricord(?:o|i) (?:di|di quando|quando)|(?:ti|mi) (?:ho |avevo |hai )?raccont\p{L}*|(?:ne |ti |mi )?(?:ho|abbiamo|avevo|avevamo|hai) (?:già )?(?:parlat|raccontat)\p{L}*|famigli\p{L}*|figli\p{L}*|zi[aio]|sorell\p{L}*|fratelli|parent[ei]|compleann\p{L}*|anniversari\p{L}*|infanzia|bambin\p{L}*|da piccol[oa]|(?:mi |ti )manca(?:no)?|perdita|chi era(?:no)?)(?!\p{L})/iu;
+const bancoDiLutto = (t: string): boolean => { const x = t.normalize("NFC").replace(BANCO_PER_DIRE, " ").replace(/^\W*mort[oa] sono(?!\p{L})/iu, " "), p = amPulita(x); return !!p && (BANCO_LUTTO.test(x) || BANCO_PERSO.test(x) || BANCO_FAMIGLIA.test(x) || SENTE_GIU.test(p) || SENTE_LITE.test(p) || modoDi(t).includes("racconta")); };
+/// La frase fa un nome che sta in quel ricordo
+const bancoNomina = (frase: string, testo: string): boolean => { const w = new Set(amPulita(frase).split(" ").filter((x) => x.length >= 4)); return amNomi(testo).some((n) => w.has(n)); };
 function bancoPerDire(frase: string): boolean { const t = frase.normalize("NFC"), senza = t.replace(BANCO_PER_DIRE, " "); return senza !== t && !BANCO_PERSO.test(senza.replace(/^\W*mort[oa] sono(?!\p{L})/iu, " ")); }   // «Morto… sono stanco morto»: la voce ricomincia la frase
 function bancoChiede(frase: string): boolean {
   if (frase.includes("?")) return true;
@@ -332,6 +337,8 @@ async function bancoDelTurno(frase: string, prima: BancoPrima | null, quando: Da
   const indizi = conPrima ? [frase, `${frase}\n(prima: ${bancoTaglia(prima!.signore, 200)} / ${bancoTaglia(prima!.jarvis, 200)})`] : [frase];
   const proprie = bancoParole(frase);
   const parole = proprie.length < 2 && conPrima ? bancoParole(`${frase} ${prima!.signore}`) : proprie;
+  // un lutto torna solo se se ne sta parlando: di chi non c'è più, della famiglia, di ricordi, o di qualcosa che pesa. Prima bastava una parola in comune con quel giorno (28 dic: 6 frasi su 1.069, una era un complimento allegro)
+  const lecito = !(organi.cancello === true && undici) || [frase, conPrima ? prima!.signore : ""].some((t) => bancoDiLutto(t));
   const perDire = organi.cancello === true && undici && bancoPerDire(frase), senzaLutti = (l: any[]) => perDire ? l.filter((r: any) => !bancoLutto(String(r.testo ?? ""))) : l;
   const chiedeFrase = organi.cancello === true && undici ? bancoChiede(frase) : true;   // organo 6: «ti ho fatto un pezzo stanotte» racconta, non chiede cos'è successo stanotte
   const finestra: { da: Date; a: Date; larga?: boolean } | null = nuove ? (chiedeFrase && bancoCercaPassato(frase) ? (conTempo ? tempoFinestra(frase, quando) : bancoFinestra(frase, quando)) : null) : bancoFinestraV92(frase, quando);
@@ -541,7 +548,7 @@ async function bancoDelTurno(frase: string, prima: BancoPrima | null, quando: Da
   const primi = new Set<string>(!centri || !chiede ? [] : tutti.filter((c) => c.tipo !== "episodio").slice(0, P.primi).map((c) => `${c.tipo}:${c.id}`));
   const primoEp = !centri || !chiede ? undefined : tutti.filter((c) => c.tipo === "episodio").slice(0, 3).sort((a, b) => (b.sep ?? 0) - (a.sep ?? 0))[0];   // fra le tre più richiamate, quella che c'entra di più
   const passa = (c: BancoCand): boolean => {
-    if (perDire && bancoLutto(c.testo)) return false;   // «stanco morto»: un modo di dire non riporta su un lutto
+    if (bancoLutto(c.testo) && (perDire || (!lecito && c.tipo !== "episodio" && !bancoNomina(frase, c.testo)))) return false;   // «stanco morto»: un modo di dire non riporta su un lutto; e un «bravo» detto ridendo nemmeno
     if (!centri || (nelTempo && c.tempo && generica)) return true;
     const sep = c.sep ?? 0;
     if (nelTempo && c.tempo) return sep >= P.sepTempo;   // chiede una cosa precisa di quel momento

@@ -51,7 +51,7 @@ const TECA_NOME = "jarvis-cervello";
 const _json = (o: unknown, status = 200) => new Response(JSON.stringify(o), { status, headers: { "content-type": "application/json; charset=utf-8" } });
 
 // ── lo stato della prova in corso (una alla volta) ──
-type TecaProva = { secco: boolean; etichetta?: string; documenti?: boolean; assalto?: "da fare" | "fatto"; richieste: any[]; mancanti: { tipo: string; testo: string }[]; registro: { porta: string; dove: string; esito: string }[] };
+type TecaProva = { secco: boolean; etichetta?: string; documenti?: boolean; assalto?: "da fare" | "fatto"; inizio?: number; tempi?: number[]; richieste: any[]; mancanti: { tipo: string; testo: string }[]; registro: { porta: string; dove: string; esito: string }[] };
 let _prova: TecaProva | null = null;
 const _organi: { banco: boolean; cornice: boolean; regole?: string; prova?: Record<string, any>; notte: string | null; tempo: boolean; sapere: boolean; continuita: boolean; seguito: boolean; indice: boolean; cancello: boolean; modo: boolean; ricerca: boolean; abitua: boolean; amigdala: boolean; schede: boolean; svelto: boolean; corte: boolean; sonnet56: boolean; cinque: boolean; cingolo: boolean; mente: boolean; dopamina: boolean; insula: boolean } = { banco: true, cornice: true, notte: null, tempo: false, sapere: false, continuita: false, seguito: false, indice: false, cancello: false, modo: false, ricerca: false, abitua: false, amigdala: false, schede: false, svelto: false, corte: false, sonnet56: false, cinque: false, cingolo: false, mente: false, dopamina: false, insula: false };   // notte: il giro di appunti del sonno da usare (spento di base); tempo e sapere: gli organi 2 e 3; continuita: tiene i pezzi di JARVIS che il banco copriva (tutti spenti di base)
 /// La macchina del tempo («al_passato»): con un orologio nel passato il clone vede la memoria com'era a quell'ora (funzioni clone_…_al), non quella di oggi.
@@ -204,6 +204,7 @@ function _claudeCopione(corpo: any, voce: any): Response {
 // ── Claude: a secco (finto) o a portafoglio aperto ──
 function _claudeFinto(corpo: any): Response {
   _prova!.richieste.push(corpo);
+  if (corpo?.stream === true && _prova!.inizio) (_prova!.tempi ??= []).push(_DateVera.now() - _prova!.inizio);   // quanto ci ha messo il cervello prima di chiedere a Claude
   if (_prova!.assalto === "da fare" && corpo?.stream === true && Array.isArray(corpo.tools)) return _claudeAssalto(corpo);
   const copione = Array.isArray(_organi.prova?.copione) && corpo.stream ? _organi.prova.copione[_prova!.richieste.filter((r: any) => r?.stream).length - 1] : undefined;
   if (copione !== undefined) return _claudeCopione(corpo, copione);
@@ -324,7 +325,7 @@ async function _portineria(req: Request, jarvis: (r: Request) => Response | Prom
   return _unoAllaVolta(async () => {
     const { adesso, al_passato, organi, a_secco, assalto, prova_teca, vettori, vettori_righe, solo_banco, prova_quando, banco_cornice, banco_regole, banco_prova, strumento, dati, sonno, etichetta, ...perJarvis } = corpo ?? {};
     const secco = a_secco === true || prova_teca === true || solo_banco === true || Array.isArray(vettori) || vettori_righe === true || strumento !== undefined || (sonno !== undefined && sonno?.paga !== true);   // il sonno paga solo se glielo si dice
-    _prova = { secco, ...(typeof etichetta === "string" ? { etichetta: etichetta.slice(0, 60) } : {}), ...(a_secco === true && assalto === true ? { assalto: "da fare" as const } : {}), richieste: [], mancanti: [], registro: [] };
+    _prova = { secco, ...(typeof etichetta === "string" ? { etichetta: etichetta.slice(0, 60) } : {}), ...(a_secco === true && assalto === true ? { assalto: "da fare" as const } : {}), inizio: _DateVera.now(), richieste: [], mancanti: [], registro: [] };
     _organi.banco = organi?.banco !== false; _organi.cornice = banco_cornice !== false; _organi.regole = ["9.4", "10", "11"].includes(String(banco_regole)) ? String(banco_regole) : undefined; _organi.prova = banco_prova && typeof banco_prova === "object" ? banco_prova : undefined;
     _organi.notte = typeof organi?.sonno === "string" && organi.sonno.trim() ? organi.sonno.trim().slice(0, 80) : null;
     _organi.tempo = organi?.tempo === true; _organi.sapere = organi?.sapere === true; _organi.continuita = organi?.continuita === true; _organi.seguito = organi?.seguito === true; _organi.indice = organi?.indice === true; _organi.cancello = organi?.cancello === true; _organi.modo = organi?.modo === true; _organi.ricerca = organi?.ricerca === true; _organi.abitua = organi?.abitua === true; _organi.amigdala = organi?.amigdala === true; _organi.schede = organi?.schede === true; _organi.svelto = organi?.svelto === true; _organi.corte = organi?.corte === true; _organi.sonnet56 = organi?.sonnet56 === true; _organi.cinque = organi?.cinque === true; _organi.cingolo = organi?.cingolo === true; _organi.mente = organi?.mente === true; _organi.dopamina = organi?.dopamina === true; _organi.insula = organi?.insula === true && organi?.mente === true;
@@ -372,7 +373,7 @@ async function _portineria(req: Request, jarvis: (r: Request) => Response | Prom
       await Promise.race([Promise.all(_sottofondo.splice(0)), new Promise((ok) => setTimeout(ok, 3000))]);
       if (!secco) return new Response(testo, { status: risposta.status, headers: { "content-type": "application/x-ndjson; charset=utf-8" } });
       return _json({ stato: risposta.status, valida: !_prova.mancanti.length, mancanti: _prova.mancanti, richieste: _prova.richieste,
-        eventi: testo.split("\n").filter(Boolean).slice(0, 40), registro: _prova.registro });
+        eventi: testo.split("\n").filter(Boolean).slice(0, 40), registro: _prova.registro, ms: { claude: _prova.tempi ?? [], tutto: _DateVera.now() - (_prova.inizio ?? 0) } });
     } catch (e) { return _json({ errore: (e as Error).message }, 500); }
     finally { _spostamento = 0; _al = null; _prova = null; _organi.banco = true; _organi.cornice = true; _organi.regole = undefined; _organi.prova = undefined; _organi.notte = null; _organi.tempo = false; _organi.sapere = false; _organi.continuita = false; _organi.seguito = false; _organi.indice = false; }
   });
@@ -937,7 +938,8 @@ function bancoPrima(scelti: { m: any }[]): BancoPrima | null {
   if (!j && !s) return null;
   const testo = (m: any) => typeof m?.content === "string" ? senzaAllegato(m.content) : "";
   const qa = quandoBattuta(scelti.at(-1)?.m), qp = quandoBattuta(j ?? s);
-  return { signore: testo(s), jarvis: testo(j), distanza: qa !== null && qp !== null ? qa - qp : Date.now() - (qp ?? 0) };
+  // le note che l'app mette davanti alle sue frasi («(ti ho interrotto mentre rispondevi a…») e i toni della voce («[slightly warm]») non sono parole da cercare: riempivano da sole i 200 caratteri dell'indizio
+  return { signore: senzaNoteApp(testo(s)), jarvis: menteUdita(testo(j)).replace(/\[[a-z][a-z \-]{0,23}\]\s*/gi, "").trim(), distanza: qa !== null && qp !== null ? qa - qp : Date.now() - (qp ?? 0) };
 }
 
 /// ORGANO 6 · LA SEPARAZIONE (25 dic, sera). Sulle 45 frasi vere il banco mostrava 396 righe di ricordi e ne servivano 88: quasi tutti i ricordi somigliano un po' a tutto
@@ -967,6 +969,10 @@ const BANCO_PER_DIRE = /(?<!\p{L})(?:(?:stanc|sfinit|mezz|cott|strac)[oaie] mort
 const BANCO_LUTTO = /(?<!\p{L})(?:mort[oaie]|morire|mor[iì]|mancat[oaie](?! (?:di|un|una|il|lo|la|i|gli|le|per|poco)(?!\p{L}))|scompars[oaie]|venut[oaie] a mancare|orfan[oaie]|funeral[ei]|lutto|cimitero|tomba|ricorrenza)(?!\p{L})/iu;
 const BANCO_PERSO = /(?<!\p{L})(?:mort\p{L}*|morì|mancat[oaie]|scompars[oaie]|lutto|funeral\p{L}*|cimitero|tomba|orfan\p{L}*|mamma|madre|babbo|padre|papà|nonn[oaie]|genitori)(?!\p{L})/iu;
 const bancoLutto = (t: string): boolean => BANCO_LUTTO.test(t.normalize("NFC").replace(BANCO_PER_DIRE, " "));   // «ha detto di essere stanco morto» non è un lutto nemmeno nei riassunti
+const BANCO_FAMIGLIA = /(?<!\p{L})(?:(?:ti|mi) ricord\p{L}*|ricord(?:o|i) (?:di|di quando|quando)|(?:ti|mi) (?:ho |avevo |hai )?raccont\p{L}*|(?:ne |ti |mi )?(?:ho|abbiamo|avevo|avevamo|hai) (?:già )?(?:parlat|raccontat)\p{L}*|famigli\p{L}*|figli\p{L}*|zi[aio]|sorell\p{L}*|fratelli|parent[ei]|compleann\p{L}*|anniversari\p{L}*|infanzia|bambin\p{L}*|da piccol[oa]|(?:mi |ti )manca(?:no)?|perdita|chi era(?:no)?)(?!\p{L})/iu;
+const bancoDiLutto = (t: string): boolean => { const x = t.normalize("NFC").replace(BANCO_PER_DIRE, " ").replace(/^\W*mort[oa] sono(?!\p{L})/iu, " "), p = amPulita(x); return !!p && (BANCO_LUTTO.test(x) || BANCO_PERSO.test(x) || BANCO_FAMIGLIA.test(x) || SENTE_GIU.test(p) || SENTE_LITE.test(p) || modoDi(t).includes("racconta")); };
+/// La frase fa un nome che sta in quel ricordo
+const bancoNomina = (frase: string, testo: string): boolean => { const w = new Set(amPulita(frase).split(" ").filter((x) => x.length >= 4)); return amNomi(testo).some((n) => w.has(n)); };
 function bancoPerDire(frase: string): boolean { const t = frase.normalize("NFC"), senza = t.replace(BANCO_PER_DIRE, " "); return senza !== t && !BANCO_PERSO.test(senza.replace(/^\W*mort[oa] sono(?!\p{L})/iu, " ")); }   // «Morto… sono stanco morto»: la voce ricomincia la frase
 function bancoChiede(frase: string): boolean {
   if (frase.includes("?")) return true;
@@ -1052,6 +1058,8 @@ async function bancoDelTurno(frase: string, prima: BancoPrima | null, quando: Da
   const indizi = conPrima ? [frase, `${frase}\n(prima: ${bancoTaglia(prima!.signore, 200)} / ${bancoTaglia(prima!.jarvis, 200)})`] : [frase];
   const proprie = bancoParole(frase);
   const parole = proprie.length < 2 && conPrima ? bancoParole(`${frase} ${prima!.signore}`) : proprie;
+  // un lutto torna solo se se ne sta parlando: di chi non c'è più, della famiglia, di ricordi, o di qualcosa che pesa. Prima bastava una parola in comune con quel giorno (28 dic: 6 frasi su 1.069, una era un complimento allegro)
+  const lecito = !(organi.cancello === true && undici) || [frase, conPrima ? prima!.signore : ""].some((t) => bancoDiLutto(t));
   const perDire = organi.cancello === true && undici && bancoPerDire(frase), senzaLutti = (l: any[]) => perDire ? l.filter((r: any) => !bancoLutto(String(r.testo ?? ""))) : l;
   const chiedeFrase = organi.cancello === true && undici ? bancoChiede(frase) : true;   // organo 6: «ti ho fatto un pezzo stanotte» racconta, non chiede cos'è successo stanotte
   const finestra: { da: Date; a: Date; larga?: boolean } | null = nuove ? (chiedeFrase && bancoCercaPassato(frase) ? (conTempo ? tempoFinestra(frase, quando) : bancoFinestra(frase, quando)) : null) : bancoFinestraV92(frase, quando);
@@ -1261,7 +1269,7 @@ async function bancoDelTurno(frase: string, prima: BancoPrima | null, quando: Da
   const primi = new Set<string>(!centri || !chiede ? [] : tutti.filter((c) => c.tipo !== "episodio").slice(0, P.primi).map((c) => `${c.tipo}:${c.id}`));
   const primoEp = !centri || !chiede ? undefined : tutti.filter((c) => c.tipo === "episodio").slice(0, 3).sort((a, b) => (b.sep ?? 0) - (a.sep ?? 0))[0];   // fra le tre più richiamate, quella che c'entra di più
   const passa = (c: BancoCand): boolean => {
-    if (perDire && bancoLutto(c.testo)) return false;   // «stanco morto»: un modo di dire non riporta su un lutto
+    if (bancoLutto(c.testo) && (perDire || (!lecito && c.tipo !== "episodio" && !bancoNomina(frase, c.testo)))) return false;   // «stanco morto»: un modo di dire non riporta su un lutto; e un «bravo» detto ridendo nemmeno
     if (!centri || (nelTempo && c.tempo && generica)) return true;
     const sep = c.sep ?? 0;
     if (nelTempo && c.tempo) return sep >= P.sepTempo;   // chiede una cosa precisa di quel momento
@@ -1485,6 +1493,19 @@ async function modoSempre(): Promise<string> {
 }
 const MODO_L = "(?<!\\p{L})", MODO_R = "(?!\\p{L})";
 const modoRe = (s: string) => new RegExp(`${MODO_L}(?:${s})${MODO_R}`, "u");
+// ── come sta lui, detto a parole sue ──
+// Un lessico solo per il modo, la mente, l'amigdala, l'insula e il freno: prima ognuno aveva il suo. Il 28 dic, su 720 frasi vere mai viste, dei momenti pesanti ne riconoscevano 4 su 15: le 295 frasi con cui le parole
+// erano nate venivano solo dalle conversazioni leggere (di quelle importanti JARVIS tiene il riassunto, non le parole).
+/// Uno scontro con una persona («mi ha bloccato», non «il telefono si è bloccato»)
+const SENTE_LITE = modoRe("(?:ho|abbiamo|aver|avete|avevamo) (?:\\p{L}+ ){0,2}(?:litigat[oa]|discusso(?! (?:di|del|della) (?:lavoro|progetto)))|litigat[ae]|(?:la|una|sta|questa) (?:\\p{L}+ )?lite|ci siamo (?:\\p{L}+ ){0,2}(?:lasciat|litigat|offes|mollat|allontanat)[ie]|ci siamo (?:\\p{L}+ )?bloccati(?! (?:sul|sulla|nel|nella|sui|coi?|col|alla?|al)(?!\\p{L}))|bloccati (?:come (?:al solito|sempre)|di nuovo|un altra volta)"
+  + "|mi ha (?:\\p{L}+ ){0,2}(?:bloccat[oa]|mollat[oa]|tradit[oa]|ferit[oa]|delus[oa]|mentito|offes[oa]|ignorat[oa]|umiliat[oa]|lasciat[oa](?! (?:un|una|il|lo|la|i|gli|le|l|due|tre|qui|usare|fare|stare|in pace)(?!\\p{L})))|non mi (?:risponde|parla|cerca|vuole|vuol) più|ha chiuso (?:davvero|con me)");
+/// Sta male adesso, o racconta di quando è stato male
+const SENTE_GIU = modoRe("mi (?:mette|fa|viene|è venut[oa]|sale|prende|dà) (?:\\p{L}+ ){0,2}(?:ansia|paura|tristezza|angoscia|rabbia|nervos[oi]|nervosismo|magone)|mi (?:rovino|rovina|rovinano|sta rovinando) (?:\\p{L}+ ){0,2}(?:giornat[ae]|vita|umore|notti)|mi (?:toglie|tolgono|leva) (?:\\p{L}+ ){0,3}(?:energi[ae]|forze|voglia|respiro)|non ce la (?:faccio|sto facendo)(?: \\p{L}+)? più|non riesco (?:io |più |non riesco )*(?:ad? )?(?:\\p{L}+ )?(?:accett\\p{L}+|andare avanti|uscirne|perdonar\\p{L}*|dimenticar\\p{L}*|lasciarl[ao]|staccarmi|farmi andare bene|darmi pace)"
+  + "|(?:sono|ero|sto) (?:\\p{L}+ ){0,2}(?:in depressione|depress[oa]|in ansia|a terra|sfinit[oa]|demoralizzat[oa]|abbattut[oa]|in crisi)|sono (?:andat|finit|cadut|entrat)[oa] in (?:depressione|crisi)|mi sento (?:\\p{L}+ ){0,2}(?:solo|perso|vuoto|inutile|in colpa|uno schifo|un cretino|male)|(?:un po di |un po di di |tanta |troppa |ho )ansia|sto (?:\\p{L}+ )?(?:male|di merda|una merda|uno schifo)|(?:mi viene da|mi fa) piangere|(?:ho|sto) pian(?:to|gendo)|(?:è|in) (?:questo|sto|un) (?:\\p{L}+ )?loop(?= (?:che|jarvis|e|non|$))|non mi va giù|come un cretino(?! (?:a|sul|sulla|davanti)(?!\\p{L}))");
+/// Il corpo: qui nessun organo deve mettersi di mezzo. Valgono le regole di JARVIS sulla salute, si pensa di più e il freno non toglie consigli
+const SENTE_SALUTE = modoRe("mi manca (?:\\p{L}+ ){0,3}(?:fiato|respiro|aria)|(?:fatic[ao]|non riesco) a respirare|non respiro|respiro male|affanno|tachicardi\\p{L}+|palpitazion\\p{L}+|(?:mi |il cuore )batte (?:\\p{L}+ )?(?:forte|veloce|a mille)|cuore (?:a mille|accelerato|che batte forte)|dolor[ei] (?:\\p{L}+ )?(?:al|alla|allo|nel|sul|sulla) (?:petto|braccio|mascella|spalla|cuore|torace|collo|testa|stomaco|pancia|schiena)|mi fa male (?:il|lo|la|l|un) (?:petto|braccio|mascella|cuore|testa|stomaco|pancia|schiena|collo|spalla|gamba)|mi (?:gira|scoppia) la testa|sto svenendo|svenut[oa]|formicol\\p{L}+|attacc[oi] di (?:panico|ansia)|panico|(?:ho la|con la) febbre|mi sono (?:fatto male|tagliato|bruciato|rotto)|vomit\\p{L}+|pronto soccorso|guardia medica|ambulanza");
+/// Il corpo o un pericolo: qui gli organi si fanno da parte tutti insieme
+const senteCorpo = (t: string): boolean => { const p = amPulita(t); return !!p && (SENTE_SALUTE.test(p) || AM_CRISI.test(p)); };
 /// Le situazioni, dalla più specifica alla più larga. Guardano la frase di adesso; la stanchezza vale anche se l'ha detta nella battuta prima.
 const MODO_SITUAZIONI: { nome: string; e: (f: string, prima: string, coda: boolean) => boolean }[] = [
   { nome: "congedo", e: (f, _p, coda) => coda && /^(?:va bene |ok |allora |dai |grazie )*(?:ciao(?: ciao)?|a dopo|a domani|a presto|ci sentiamo(?: dopo| domani)?|buona ?notte|notte)(?: jarvis| j| fratello| bro)?$/u.test(f) },
@@ -1492,20 +1513,23 @@ const MODO_SITUAZIONI: { nome: string; e: (f: string, prima: string, coda: boole
   { nome: "correzione", e: (f, p) => modoRe("(?:hai|stai) sbagliat[oa]|stai sbagliando|non è così|non (?:è|e) vero|ti ho (?:già |appena )?detto (?:di no|che no|di non)|te l ho già detto|l hai già detto|me l hai già (?:detto|chiesto)|smettila|non (?:dirlo|ripeterlo|farlo) più|ma che dici|che (?:cazzo|cavolo) dici|sbagli (?:sempre|spesso|i|le|il|la|gli|lo|di|a)|(?:spesso|sempre|di solito) (?:\\p{L}+ )?sbagli|non mi dire (?:di|che|più)|non mi dovevi|(?:mi|me lo|me la|me li) dovevi (?:\\p{L}+(?:are|ere|ire|armi|ermi))|non (?:ti )?ho detto (?:questo|così)").test(f) || dopaReazione(f, p) <= -2 },
   { nome: "complimento", e: (f) => (modoRe("(?:hai|ci hai) spaccato|brav(?:o|issimo|a)|hai fatto bene|(?:il |tuo |tuoi )merit[oi]|sei (?:\\p{L}+mente |davvero |proprio |sempre |troppo )?(?:un |il |una )?(?:grande|genio|fortissimo|forte|migliore|mito|mitico|bomba|amico|fratello|furb\\p{L}+|intelligente)|(?:grande|mitico|fantastico) (?:jarvis|j|fratello)|ottimo lavoro|complimenti|funziona da dio|bellissima risposta").test(f) || dopaRe(DOPA_LODE).test(f)) && !modoRe("sono (?:stato )?brav[oa]|un brav[oa]").test(f) },
   { nome: "stanco", e: (f, p) => modoRe("(?:sono|sto|mi sento) (?:\\p{L}+ )?(?:stanc\\p{L}+|a pezzi|distrutt[oa]|cott[oa]|esaust[oa]|giù|morto|fuso)|ho dormito (?:poco|male|niente|pochissimo)|non ho dormito|non riesco a dormire|ho sonno|che sonno").test(f) || modoRe("ho dormito (?:poco|male|niente|pochissimo)|non ho dormito|sono (?:\\p{L}+ )?stanc\\p{L}+").test(p) },
-  { nome: "racconta", e: (f) => modoRe("mi gira(?:no)? (?:il|le)|sono (?:incazzat|arrabbiat|deluso|triste|nervos)\\p{L}*|ho litigato|abbiamo litigato|ci siamo (?:lasciati|litigati)|mi (?:manca|mancano|dispiace|ha fatto male|sento solo|ricorda (?:i|le|la|il|quando|mia|mio|tanto)|mette tristezza|preoccupa)|più tristezza|sono (?:\\p{L}+ ){0,2}preoccupat\\p{L}+|(?:la )?mi[ao] (?:mamma|madre|nonna|nonno|padre|babbo)|le cose con (?!calma|ordine|metodo|attenzione)\\p{L}+|ti (?:devo|voglio) raccontare|sai cosa mi è successo|sto male").test(f) },
-  { nome: "scherzo", e: (f) => modoRe("barzelletta|battuta|fammi ridere|(?:ah ?){2,}|scherz\\p{L}+|sono (?:troppo )?(?:bellissimo|bello|figo|un figo|un genio|il più bello)").test(f) },
+  { nome: "racconta", e: (f) => modoRe("mi gira(?:no)? (?:il|le)|sono (?:incazzat|arrabbiat|deluso|triste|nervos)\\p{L}*|ho litigato|abbiamo litigato|ci siamo (?:lasciati|litigati)|mi (?:manca|mancano|dispiace|ha fatto male|sento solo|ricorda (?:i|le|la|il|quando|mia|mio|tanto)|mette tristezza|preoccupa)|più tristezza|sono (?:\\p{L}+ ){0,2}preoccupat\\p{L}+|(?:la )?mi[ao] (?:mamma|madre|nonna|nonno|padre|babbo)|le cose con (?!calma|ordine|metodo|attenzione)\\p{L}+|ti (?:devo|voglio) raccontare|sai cosa mi è successo").test(f) || SENTE_LITE.test(f) || SENTE_GIU.test(f) },
+  { nome: "scherzo", e: (f) => modoRe("barzelletta|battuta|fammi ridere|(?:ah ?){2,}|(?<!(?:non|che) sto )scherz(?!i a parte)\\p{L}+|sono (?:troppo )?(?:bellissimo|bello|figo|un figo|un genio|il più bello)").test(f) },
   { nome: "opere", e: (f) => modoRe("(?:mio|miei|sto|questo) (?:pezzo|pezzi|treni|treno|muro|graffito|lettering)|(?:pezzo|pezzi|treni|treno|muro|graffito) (?:mio|miei)|ho (?:dipinto|fatto un pezzo|fatto un treno|fatto un muro)|il mio stile|la mia lettera|come (?:ti sembra|è venuto)").test(f) && !modoRe("(?:cerca|trova|mostra|apri|metti|rimetti)(?:mi|meli|mela)?").test(f) },
   { nome: "lavoro", e: (f) => modoRe("fattur[ae]|bonific[oi]|pagament[oi]|preventiv[oi]|contratt[oi]|scadenz[ae]|client[ei]|incass[oi]|fondo cassa|biglietti a|vado in pari|ritenuta").test(f) },
-  { nome: "parere", e: (f) => modoRe("secondo te|(?:cosa|che) ne (?:pensi|dici)|consigliami|consigliarmi|(?:qualche|un) consiglio (?:su|per|a)|mi conviene|cosa faresti|tu che faresti|ti piace|ti piacciono").test(f) },
+  { nome: "parere", e: (f) => modoRe("secondo te(?! (?:quando|quant\\p{L}+|dove|che ore|a che ora|apre|chiude)(?!\\p{L}))|(?:cosa|che) ne (?:pensi|dici)|consigliami|consigliarmi|(?:qualche|un) consiglio (?:su|per|a)|mi conviene|cosa faresti|tu che faresti|ti piace(?! (?:che|\\p{L}+(?:are|ere|ire|arlo|erlo|irlo|arla|irla))(?!\\p{L}))|ti piacciono").test(f) },
   { nome: "esempio", e: (f) => modoRe("(?:faccio|facciamo|ti faccio|farti) (?:un )?esempio|metti che|mettiamo che|come (?:nel film|in iron man|quando tony)|la scena (?:in cui|dove|quando|di)").test(f) },
 ];
 /// Al massimo due situazioni: di più sarebbero di nuovo tante regole insieme, e tante regole insieme si seguono male (Jaroslawicz e altri 2025).
 function modoDi(frase: string, prima = "", inCorso = true): string[] {
   const n = (t: string) => t.toLowerCase().normalize("NFC").replace(/^\s*(?:jarvis|j)\s*[,.!]?\s*/u, "").replace(/[’']/g, " ").replace(/[^\p{L}\p{N} ]+/gu, " ").replace(/\s+/g, " ").trim();
   const f = n(frase), p = n(prima);
-  return f ? MODO_SITUAZIONI.filter((s) => s.e(f, p, inCorso)).map((s) => s.nome).slice(0, 2) : [];
+  // se pesa, la leggerezza aspetta: un «grazie» detto in un momento storto finiva come un complimento da prendere «con leggerezza e autoironia»
+  const pesa = f && (SENTE_LITE.test(f) || SENTE_GIU.test(f) || SENTE_SALUTE.test(f));
+  return f ? MODO_SITUAZIONI.filter((s) => s.e(f, p, inCorso) && !(pesa && /^(?:complimento|scherzo|carica|opere)$/.test(s.nome))).map((s) => s.nome).slice(0, 2) : [];
 }
 async function modoAdesso(frase: string, prima = "", inCorso = true): Promise<string> {
+  if ([frase, prima].some((t) => senteCorpo(t))) return "";   // sta parlando del suo corpo, o sta male davvero: valgono le regole di JARVIS, senza ritocchi
   const di = modoDi(frase, prima, inCorso); if (!di.length) return "";
   const r = await modoRighe(), righe = di.map((s) => r.find((x) => x.situazione === s)?.testo).filter(Boolean);
   return righe.length ? `\n[Con lui adesso, correzioni sue: ${righe.join(" · ")}]` : "";
@@ -1519,30 +1543,42 @@ async function modoAdesso(frase: string, prima = "", inCorso = true): Promise<st
 // Il premio è la frase dopo del signore: «bravissimo», una risata, «no, non è quello», «te l'ho già detto». Le reazioni nelle conversazioni sono frequenti ma rumorose (Liu e altri
 // 2025): perciò si contano solo quelle chiare e rivolte a JARVIS, quello che dice del mondo («che freddo») non conta, e una riga compare solo con prove sufficienti.
 // Le correzioni dette a parole (organo 7) restano davanti a tutto: la dopamina non le contraddice mai. Solo codice, nessun modello.
-type DopaRiga = { quando: number; mosse: string[]; momento: string; premio: number; lode?: boolean };   // `lode`: l'ha detto con un complimento, non solo con una risata o un «perfetto»
+type DopaRiga = { quando: number; mosse: string[]; momento: string; premio: number; lode?: boolean; bene?: boolean };   // `lode`: l'ha detto con un complimento, non solo con una risata o un «perfetto»; `bene`: «ti voglio bene», «grazie per ieri»: non parla di una risposta
 /// Manopole scelte su 160 mesi di vita finta, con le frequenze vere (28 dic): in un mese riconosce 9 gusti forti su 10 e ne inventa 1 o 2 ogni cento caselle; mai uno al contrario
 const DOPA = { passo: 1, passoMin: .04, partenza: 4, metaGiorni: 45, peggio: 1.25, soglia: .24, prove: 8, giorni: 120, righe: 2 };
-const dopaPiano = (t: string) => String(t ?? "").toLowerCase().normalize("NFC").replace(/[’`']/g, " ").replace(/[^\p{L}\p{N}\p{Extended_Pictographic} ]+/gu, " ").replace(/\s+/g, " ").trim();
+const dopaPiano = (t: string) => String(t ?? "").toLowerCase().normalize("NFC").replace(/[’`']/g, " ").replace(/[^\p{L}\p{N}\p{Extended_Pictographic} ]+/gu, " ").replace(/\s+/g, " ").trim()
+  .replace(/(?<![\p{L}\p{N}])66(?= (?:un|una|il|la|mio|di più|molto|più|troppo|così|veramente|davvero|proprio|sempre|stat[oa]|\p{L}+issim[oa]|brav[oa]|forte|bell[oa]|fi[cg][oa])(?!\p{L}))/gu, "sei");   // «se' sei un amico» detto a voce arriva scritto «66 un amico»
 const dopaRe = (s: string) => new RegExp(`(?<!\\p{L})(?:${s})(?!\\p{L})`, "u");
 /// Non parla di JARVIS, o parla con qualcun altro: non è una reazione
 const DOPA_NIENTE = dopaRe("non (?:dicevo|parlavo|era|è) (?:a|per|con) te|non sto parlando con te|era(?:no)? (?:la|gli) (?:tv|tele|televisione)|colpa mia|scusami tantissimo|sono un cretino|scusa ho (?:detto|sbagliato)");
+// Le parole vengono da come parla lui. Il 28 dic sono state provate su 720 frasi vere di dicembre che nessuna regola aveva mai visto (le frasi a metà che JARVIS segna da sé nei consumi): i complimenti erano
+// giusti 93 volte su 100, ma le critiche solo 33: uno sbuffo detto per altro, o un «non si capisce» su un'altra persona, finivano per dispiacere a JARVIS. Ora una critica deve essere
+// rivolta a lui (seconda persona) e riguardare quello che ha detto o fatto.
+const DOPA_ELOGIO = "(?:grande|genio|fort(?:e|issim[oa])|miglior[ei]?|mito|mitico|bomba|amico|fratell(?:o|ino)|fi[cg](?:o|a|hissim[oa])|spettacol(?:o|are)|mostro|creativo|gentil(?:e|issim[oa])|bravissim[oa]|bellissim[oa]|simpatic(?:o|issim[oa])|intelligentissim[oa]|eccezionale|fantastic[oa]|incredibile|pazzesc[oa]|perfett[oa]|fluid[oa]|unic[oa]|preferito)";
 /// Complimenti e critiche a JARVIS come li dice lui a voce. Li usano insieme la dopamina (organo 16) e il modo (organo 7): prima la stessa frase per uno era un complimento e per l'altro niente
-const DOPA_LODE = "come sei (?:bell|brav|fort|svelt|intelligent)\\p{L}*|(?<!non )sei (?:molto |tanto |così |davvero |proprio |ancora )*più (?:intelligente|brav[oa]|bello|veloce|svelto|umano|sveglio|fresco)|(?<!non )sei (?:stato )?(?:perfetto|fantastico|incredibile|pazzesco|eccezionale|spettacolare|un mostro)|hai fatto (?:un |una |dei |delle |gran )*(?:lavor\\p{L}+|cos[ae]|roba) (?:\\p{L}+ ){0,2}(?:della madonna|pazzesc\\p{L}+|spettacolar\\p{L}+|incredibil\\p{L}+|eccezional\\p{L}+|bellissim\\p{L}+|da paura)|lavoro (?:della madonna|eccellente|pazzesco|incredibile|spettacolare|perfetto)|che (?:lavoro|figata|spettacolo|bomba) (?:\\p{L}+ ){0,2}hai (?:fatto|combinato)|mi hai (?:svoltato|salvato)|(?:cervello|voce|build|risposta)(?: \\p{L}+){0,2} è (?:una (?:figata|bomba)|(?:pazzesc|spettacolar|incredibil|bellissim)\\p{L}+)";
+const DOPA_LODE = "come sei (?:bell|brav|fort|svelt|intelligent)\\p{L}*|(?<!non )sei (?:molto |tanto |così |davvero |proprio |ancora )*più (?:intelligente|brav[oa]|bello|veloce|svelto|umano|sveglio|fresco)|(?<!(?:non|se|quando) )sei (?:\\p{L}+mente |davvero |proprio |sempre |troppo |così |stato |già |ormai |anche |un |uno |il |lo |una |mio )*" + DOPA_ELOGIO
+  + "|(?<!se )(?:stai|sei) (?:\\p{L}+ )?(?:migliorando|migliorat[oa])|(?<!se )(?:stai|sei) diventa(?:ndo|t[oa]) (?:\\p{L}+ ){0,3}(?:fort|brav|intelligent|veloc|uman|svegli|potent|fi[cg])\\p{L}*|(?:questo|questa|questo cervello|cervello|versione|voce)(?: \\p{L}+){0,4} è (?:\\p{L}+ )?(?:il|la) miglior\\p{L}*"
+  + "|hai fatto (?:un |una |dei |delle |gran )*(?:lavor\\p{L}+|cos[ae]|roba) (?:\\p{L}+ ){0,2}(?:della madonna|pazzesc\\p{L}+|spettacolar\\p{L}+|incredibil\\p{L}+|eccezional\\p{L}+|bellissim\\p{L}+|da paura)|hai detto (?:una |la )?(?:\\p{L}+ )?bellissim[oa]|lavoro (?:della madonna|eccellente|pazzesco|incredibile|spettacolare|perfetto)|che (?:lavoro|figata|spettacolo|bomba) (?:\\p{L}+ ){0,2}hai (?:fatto|combinato)|mi hai (?:svoltato|salvato)|(?:cervello|voce|build|risposta)(?: \\p{L}+){0,2} è (?:una (?:figata|bomba)|(?:pazzesc|spettacolar|incredibil|bellissim)\\p{L}+)";
 const DOPA_CRITICA = "(?:voce|risposta|battuta|build|cervello)(?: \\p{L}+){0,2} (?:fa|fanno) (?:cagare|schifo|pena)|(?:merda|schifo|porcata) di (?:risposta|voce|battuta|cervello|build)|hai (?:fatto un casino|combinato un casino|incasinato|rovinato)|non hai fatto (?:niente|nulla|quello)|(?<!mi )fai (?:cagare|schifo|pena)";
+/// «Ti voglio bene», «grazie per la compagnia»: non giudica una risposta, vuole bene. Muove l'umore, non insegna nessuna mossa
+const DOPA_BENE = dopaRe("ti (?:voglio|vorrò|vogliamo) (?:\\p{L}+ ){0,4}bene(?! che)|mi sto affezionando|ti adoro|mi fai (?:un sacco di |tanta |molta )compagnia|mi aiuti (?:tant\\p{L}+|molto|un sacco|in un sacco)|grazie (?:\\p{L}+ )?per (?:ieri|la preoccupazione|esserti|avermi|quello che fai|la compagnia)|(?:sei|66) (?:\\p{L}+ ){0,3}(?:amico|fratello)");
 const DOPA_SU: [number, RegExp][] = [
-  [2, dopaRe(DOPA_LODE)],
-  [2, dopaRe("(?:hai|ci hai) spaccato|bravissim[oa]|sei (?:\\p{L}+mente |davvero |proprio |sempre |troppo )?(?:un |il |una )?(?:grande|genio|fortissimo|migliore|mito|mitico|bomba|amico)|ottim[oa] (?:\\p{L}+ )?(?:lavoro|consiglio|idea|risposta)|(?<!cosa )(?<!che )(?<!quando )mi (?:piace(?! (?:\\p{L}+ )?\\p{L}+(?:are|ere|ire)(?!\\p{L}))|è piaciut[oa]|fa(?:i)? (?:morire|ridere))|fantastic[oa]|bellissim[oa] (?:risposta|bravo|questa|davvero)|veramente fic[ao]|(?:ah|eh|ih){2,}|(?:ah ){2,}ah")],
+  [2, dopaRe(DOPA_LODE)], [2, DOPA_BENE],
+  [2, dopaRe("(?:hai|ci hai) spaccato|bravissim[oa]|ottim[oaie] (?:\\p{L}+ )?(?:lavoro|consigli?o?|ide[ae]|rispost[ae]|propost[ae]|analisi|spiegazion[ei])|(?<!cosa )(?<!che )(?<!quando )mi (?:piace(?! (?:\\p{L}+ )?\\p{L}+(?:are|ere|ire)(?!\\p{L}))|fa(?:i)? (?:\\p{L}+ )?(?:morire|ridere)|stai facendo (?:morire|ridere))|(?<!(?:il|lo|la|i|gli|le|l|quel|quello|quella) \\p{L}{3,}(?: \\p{L}+)? )mi è piaciut[oa]|(?:battuta|risposta|idea|frase|analisi|spiegazione|barzelletta|ironia)(?: \\p{L}+){0,2} mi è piaciuta|(?<!(?:mi|tu|su)a )(?<!(?:una|la|un|il) )fantastic[oa]|(?:bellissim[oa] (?:\\p{L}+ )?(?:risposta|bravo|questa|davvero|analisi|battuta|barzelletta|idea|frase))|(?:battuta|barzelletta|analisi) (?:\\p{L}+ )?bellissima|veramente fic[ao]|(?:ah|eh|ih){2,}|(?:ah ){2,}ah")],
   [2, /\p{Extended_Pictographic}/u],
-  [2, /^(?:è |ok |sì |j |jarvis )*perfett[oa](?!\p{L})/u],
-  [1, dopaRe("brav[oa]|hai (?:proprio |assolutamente )?ragione|hai fatto (?:bene|benissimo)|concordo|bella (?:questa|risposta|battuta)|(?:è )?proprio vero|(?:il tuo|tuo) merito|sei (?:intelligente|furbo|un furbetto|bello|abbastanza \\p{L}+)|abbiamo spaccato|risposta esatta|come sei bello|hai indovinato|adesso sì|ora sì|non è stata colpa tua|(?:molto|più) (?:bello|fluido|intelligente|veloce)")],
+  [2, /^(?:è |ok |sì |j |jarvis )*(?:perfett|bellissim)[oa](?!\p{L})/u],
+  [2, /^(?:ah |oh |eh )*(?:grand(?:e|issimo)|mitico|spettacol(?:o|are)|pazzesco|incredibile)(?: (?:grande|oh|ma|j|jarvis|fratello|bro|dai|davvero|veramente|cioè)(?!\p{L})|$)/u],
+  [1, dopaRe("brav[oa]|hai (?:proprio |assolutamente |veramente |perfettamente )?ragione|hai fatto (?:bene|benissimo)|concordo|bella (?:questa|risposta|battuta)|(?:è )?proprio vero|(?:il tuo|tuo) merito|sei (?:intelligente|furbo|un furbetto|bello|abbastanza \\p{L}+)|abbiamo spaccato|risposta esatta|hai (?:indovinato|imparato)|adesso sì|ora sì|non è stata colpa tua|(?:(?:sei|è|va|ora|adesso|molto|parli|rispondi) (?:\\p{L}+ )?più|molto) (?:bello|fluido|intelligente|veloce|reattivo)(?! possibile)|capisc\\p{L} (?:te |molto )?(?:di )?più (?:te )?di una persona")],
   [1, /^(?:sì |si |ah |e |eh )*(?:esatto|esattamente|giusto|verissimo|è vero)(?!\p{L})/u],
-  [1, /^(?:sì |ok )*(?:ti ringrazio|grazie (?:mille|tante|fratello|jarvis|j|sei))(?!\p{L})/u],
+  [1, /^(?:\p{L}+ )?(?:sì |ok )*(?:ti ringrazio|grazie (?:grazie|mille|tante|davvero|fratello|jarvis|j|sei))(?!\p{L})/u],
 ];
 const DOPA_GIU: [number, RegExp][] = [
   [2, dopaRe(DOPA_CRITICA)],
-  [2, dopaRe("(?:mi|ci) stai (?:prendendo|pigliando) (?:in giro|per il culo|per i fondelli)|che (?:cazzo|cavolo) (?:dici|fai(?! di bello)|hai fatto|stai dicendo)|ma che (?:dici|fai(?! (?:di bello|stasera|oggi|adesso|ora))|stai dicendo)|smettil[ao]|bacchettone|che palle|mi hai (?:rotto|stufato|stancato)|te l (?:ho|avevo) (?:già|appena) detto|(?:me )?l hai già (?:detto|chiesto)|l hai (?:già )?detto (?:\\p{L}+ )?volte|(?:stai|hai) sbagliat[oa]|stai sbagliando|(?:spesso|sempre|di solito) (?:\\p{L}+ )?sbagli|sbagli (?:sempre|spesso|di solito|i|le)|non mi (?:dire|devi dire) (?:di|che|più)|non hai capito|non capisci|ma mi ascolti")],
-  [1, dopaRe("non (?:ho|si) (?:capito|capisce)(?! (?:dove|come|quando|quale) (?:va|si|devo))|ti ho detto (?!una|tutto)|(?:non )?mi dovevi|avevi detto|(?:non|ma) (?:ci sono|sono|è|c è|le vedo|la vedo|lo vedo) in tab|non ci sono le|non (?:è|era) (?:quello|questo|così)|non quell[oai]|non intendevo|(?:ma |io |no )(?:io )?intend(?:o|evo)|ho detto (?:\\p{L}+ )?ma|lasci(?:a|amo) (?:perdere|stare)|(?:altro|un altro) errore|perché mi (?:hai|stai|chiedi|dici|parli)|perché (?:nn|non) (?:risponde|rispondi|funziona|va|mi)|come ti è venuto in mente|che c entra|cosa c entra|non mi (?:serve|interessa)|dov è (?:sta|questa|la) (?!mia)")],
-  [1, /^(?:no no|no jarvis|non jarvis|di nuovo|ancora|scorrere no|duci la|riduci la tab riduci|ma non |eh ma non |ma io intendo|vabbè non|vabbè sul|si vabbè|sì vabbè)(?!\p{L})/u],
+  [2, dopaRe("(?:mi|ci) stai (?:prendendo|pigliando) (?:in giro|per il culo|per i fondelli)|(?:che )?(?:cazzo|cavolo) (?:dici|fai(?! di bello)|stai (?:dicendo|facendo|combinando)|(?:ti )?hai (?:fatto|detto|combinato))|ma che (?:dici|fai(?! (?:di bello|stasera|oggi|adesso|ora))|stai dicendo)|smettil[ao]|bacchettone|mi hai (?:rotto|stufato|stancato)|te l (?:ho|avevo) (?:già|appena) detto|(?:me )?l hai già (?:detto|chiesto)|l hai (?:già )?detto (?:\\p{L}+ )?volte|(?:stai|hai) sbagliat[oa]|stai sbagliando|(?:spesso|sempre|di solito) (?:\\p{L}+ )?sbagli|sbagli (?:sempre|spesso|di solito|i|le)|non mi (?:dire|devi dire) (?:di|che|più)|non hai capito(?! che)|non capisci (?:niente|nulla|un cazzo|quello che (?:dico|ti dico))|ma mi ascolti|svarion[ei]|(?:mi hai detto|hai detto|mi tiri fuori|mi spari|dici) (?:\\p{L}+ ){0,2}minchiat[ae]|ti sei vantato")],
+  [1, dopaRe("non ho capito (?:questo|quello che (?:dici|hai detto|vuoi)|cosa (?:dici|intendi|vuoi))|non si capisce (?:niente|nulla|cosa dici|quello che dici|quando parli)|(?<!(?:se|quando|che|come) )ti ho detto (?!una|tutto|tant)|non (?:ti )?ho detto questo|(?:non )?mi dovevi|(?:prima|mi) avevi detto(?! (?:giusto|bene))|(?:non|ma) (?:ci sono|sono|è|c è|le vedo|la vedo|lo vedo) in tab|non ci sono le (?:immagini|foto)|non quell[oai]|non intendevo|(?:ma |io |no )(?:io )?intend(?:o|evo)|ho detto (?:\\p{L}+ )?ma|(?:altro|un altro) errore|perché mi (?:hai (?:detto|chiesto|mostrato|messo)|stai|chiedi|dici|parli)|perché (?:nn|non) (?:rispondi|mi (?:rispondi|senti|ascolti|hai))|come ti è venuto in mente|(?:strano|possibile|come mai|perché) (?:\\p{L}+ ){0,4}non ti (?:sei ricordat[oa]|ricordi)|ti sei (?:dimenticat|scordat)[oa] (?!di me)")],
+  // le regole su come parlare: non sono un rimprovero, ma l'ultima risposta non andava bene
+  [1, dopaRe("(?:non si dice|non dire|non devi dire|smetti di dire|smettere di dir\\p{L}*|(?:non )?ripeter(?:e|lo|la) (?:troppe|sempre|troppo)|(?:dirlo|dirla|dici|dirmi|ripeti)(?: \\p{L}+){0,2} (?:troppe|tante|cento|cinquanta) volte|(?:non|mica) (?:che )?(?:100|cento|mille) volte|(?:diventa|sembri|suona|sei) (?:\\p{L}+ )?(?:meccanico|finto|robotico)|è brutto dic\\p{L}+|devi essere (?:\\p{L}+ ){0,3}dinamico)")],
+  [1, /^(?:(?:no no|no jarvis|non jarvis|di nuovo)(?!\p{L})|ancora$|(?:eh )?ma non (?:c è|ci sono|è|sono|funziona|va|si vede)(?!\p{L})|ma io intendo|(?:si |sì )?vabbè (?:non (?:è|va|funziona|ci siamo)|sul web)|(?:\p{L}+ ){0,2}non (?:è|era) (?:quello|questo|così)(?!\p{L})|(?:\p{L}+ ){0,2}lasci(?:a|amo) (?:perdere|stare)(?!\p{L})|(?:no )?non mi (?:serve|interessa)$|(?:\p{L}+ ){0,2}non ho capito(?! (?:dove|come|quando|quale|perché|cosa è|se)(?!\p{L}))|perché (?:nn|non) (?:risponde|funziona|va)(?!\p{L})|\p{L}+ no$|dov è sta (?!mia))/u],
 ];
 /// Come ha preso l'ultima risposta di JARVIS: da -2 a +2, 0 se non si capisce o non parla di lui. `prima`: la frase sua di prima (se la rifà uguale, JARVIS non l'ha servito)
 function dopaReazione(frase: string, prima = ""): number {
@@ -1552,15 +1588,12 @@ function dopaReazione(frase: string, prima = ""): number {
   if (su || giu) return su || -giu;
   // rifà la stessa domanda subito dopo: la risposta non bastava
   const A = new Set(f.split(" ").filter((w) => w.length > 3)), B = p.split(" ").filter((w) => w.length > 3);
-  return !/\[/.test(frase) && A.size >= 3 && B.length >= 3 && B.filter((w) => A.has(w)).length / Math.max(A.size, new Set(B).size) >= .8 ? -1 : 0;
+  return !/\[/.test(frase) && !/briefing/.test(f) && A.size >= 3 && B.length >= 3 && B.filter((w) => A.has(w)).length / Math.max(A.size, new Set(B).size) >= .8 ? -1 : 0;
 }
-/// JARVIS la correzione la riconosce dalle parole forti, ma il signore le usa per tutto: un'imprecazione sul freddo e «un lavoro della madonna» diventavano «ti sta correggendo o è deluso: calmo, poche parole»,
-/// la riga più vicina alla frase (28 dic: nelle 295 frasi vere 10 volte, 6 sbagliate; e 15 correzioni vere non le vedeva). Con la dopamina accesa decide una lettura sola, la stessa da cui JARVIS impara
-const DOPA_ENFASI = /che cazzo|porco dio|madonna|sbagli(?:ano|amo|o)(?!\p{L})/giu;
-function dopaCorregge(frase: string, prima = ""): boolean {
-  const r = dopaReazione(frase, prima); if (r < 0 || modoDi(frase, prima).includes("correzione")) return true;
-  return r === 0 && !DOPA_NIENTE.test(dopaPiano(frase)) && ilSignoreCorregge(frase.replace(DOPA_ENFASI, " "));
-}
+/// JARVIS la correzione la riconosce dalle parole forti («hai detto», «madonna», «te l'ho detto»), ma il signore le usa per tutto: un'imprecazione sul freddo, «un lavoro della madonna» e perfino «hai detto una cosa
+/// bellissima» diventavano «ti sta correggendo o è deluso: calmo, poche parole», la riga più vicina alla frase (28 dic: su 720 frasi vere mai viste, giusta 7 volte su 33). Con la dopamina accesa decide una
+/// lettura sola, la stessa da cui JARVIS impara
+const dopaCorregge = (frase: string, prima = ""): boolean => dopaReazione(frase, prima) < 0 || modoDi(frase, prima).includes("correzione");
 /// Che cosa ha fatto JARVIS con quella risposta: più mosse insieme, se ce n'è più d'una
 const DOPA_MOSSE: [string, (t: string, n: number) => boolean][] = [
   ["domanda", (t) => /\?["»”)\s]*$/.test(t)],
@@ -1634,6 +1667,8 @@ function menteFiltro(nota: (m: MenteLetta) => void) {
       o += testo(coda.slice(0, i)); coda = coda.slice(i);
       const f = coda.indexOf("]");
       if (f < 0 && coda.length < 48 && !coda.includes("\n") && !fine) break;                       // forse non è finita
+      // «[aspetto, neutro]»: Claude ha messo insieme il segnale dell'ascolto e le due parole. Prima si toglieva tutto, la risposta restava vuota e JARVIS diceva «non ho trovato nulla da dire» sopra di lui che parlava
+      const g = f < 0 ? null : coda.slice(1, f).match(/aspett|silenz/i); if (g) { o += testo(/^a/i.test(g[0]) ? "[aspetto]" : "[silenzio]"); coda = coda.slice(f + 1); continue; }
       const m = menteLeggi(f < 0 ? (coda.match(/^\[\s*([\p{L}]+(?:\s*[,;·]\s*[\p{L}]+)?)/u)?.[1] ?? "") : coda.slice(1, f));
       if (m) { nota(m); coda = f < 0 ? coda.replace(/^\[\s*[\p{L}]+(?:\s*[,;·]\s*[\p{L}]+)?[\s\].:,–-]*/u, "") : coda.slice(f + 1); mangia = true; continue; }
       const n = f < 0 ? 1 : f + 1; o += testo(coda.slice(0, n)); coda = coda.slice(n);
@@ -1642,14 +1677,20 @@ function menteFiltro(nota: (m: MenteLetta) => void) {
   };
 }
 /// Sta in testa, nella parte che si rilegge dalla cache
-const MENTE_REGOLA = `\n[Quando accanto alla sua frase trovi «Comincia con le due parole», prima di parlare scrivi due parole solo per te, fra quadre e in italiano: che cosa vuole da questa frase e come sta. Lui non le vede e non le sente. Esempio: «[ascolto, stanco] …».
+const MENTE_REGOLA = `\n[Quando accanto alla sua frase trovi «comincia con le due parole», prima di parlare scrivi due parole solo per te, fra quadre e in italiano: che cosa vuole da questa frase e come sta. Lui non le vede e non le sente. Esempio: «[ascolto, stanco] …». Se invece devi dire soltanto «[aspetto]» o «[silenzio]», scrivi solo quello.
 Che cosa vuole: dato (la risposta e basta) · azione (la fai, poche parole) · parere (una posizione tua e il perché) · ascolto (reagisci a quello che ha detto, poi la tua in poche parole; niente consigli, niente riassunto) · compagnia (un pensiero tuo, leggero) · scherzo (stai al gioco, con una battuta nuova, meglio se su di te) · carica (forza, con fatti suoi) · continua (due parole e lo lasci parlare) · chiudere (lo saluti, senza domande) · lavoro (preciso, i fatti in ordine).
 Come sta: neutro, bene, allegro, carico, concentrato, stanco, giù, teso, arrabbiato. Si capisce da parole, voce e da quello che gli è successo; nel dubbio neutro. Se è seccato per una cosa che non sei tu, non trattarlo come se ce l'avesse con te.
 Poi rispondi a quello che vuole, non alla prima cosa che ti viene.]`;
 const MENTE_RICORDA = "\n[Comincia con le due parole, fra quadre: che cosa vuole, come sta.]";
+/// Con l'ascolto dell'app («rispondi soltanto «[aspetto]»…», più su nello stesso messaggio) le due parole valgono solo se risponde: la riga più vicina alla frase non deve vincere sul «non ha finito di parlare»
+const menteRicorda = (ascolta: boolean) => ascolta ? "\n[Se rispondi, comincia con le due parole, fra quadre: che cosa vuole, come sta.]" : MENTE_RICORDA;
 /// Un comando o una domanda secca non hanno bisogno di pensarci: lì le due parole non si chiedono, e la voce parte com'è oggi
 const MENTE_SECCA = /^(?:ehi |ok )?(?:jarvis |j )?(?:per favore |adesso |ora |poi )?(?:apri|chiudi|metti|mettimi|mostra|mostrami|fissa|cerca|cercami|trova|trovami|segna|segnami|segnala|manda|mandami|chiama|accendi|spegni|riduci|alza|abbassa|leggi|leggimi|scrivi|cancella|togli|rimetti|rimettimi|ricordami|imposta|avvia|ferma|scorri|che ore sono|che ora è|che tempo fa|che tempo farà|quanti gradi|che giorno è|qual è (?:il|la) (?:data|temperatura))(?!\p{L})/u;
 const menteChiede = (frase: string): boolean => { const f = dopaPiano(frase); return f.length > 1 && !MENTE_SECCA.test(f); };
+/// JARVIS ha una riga per quando il signore racconta un guasto («una frase sul fatto, niente cause né diagnosi»), e la mette appena sente «build», «issue» o «claude code». Ma il signore ci lavora tutto il giorno: sulle
+/// frasi vere era giusta 4 volte su 44, e toglieva la spiegazione proprio a chi l'aveva chiesta. Con la mente accesa serve che un guasto lo stia raccontando davvero
+const MENTE_GUASTO = dopaRe("non (?:mi |ti |si |lo |la |li |le )?(?:sent\\p{L}+|funziona\\p{L}*|va|vanno|risponde\\p{L}*|rispondi|parte|partono|apre|aprono|vede|vedono|carica|arriva\\p{L}*|registra|prende|appare|compare|parl\\p{L}+)|ti sento (?:\\p{L}+ ){0,3}(?:piano|bass[oa]|male|a scatti|lontano)|(?:più |troppo |un po )(?:lent[oa]|bass[oa]|piano)|lentamente|(?:si |è |sono )(?:\\p{L}+ )?(?:blocca\\p{L}*|spent[oaie]|sparit[oaie]|spegne|spengono|chius[oa] da sol[oa]|taglia\\p{L}*)|sparisc\\p{L}+|mi tagli\\p{L}*|taglia\\p{L}* (?:la|le) (?:prima |ultima )?(?:frase|frasi|parola|parole)|doppi[oa]|bug|errore|errori|problema|difetto|crash\\p{L}*|impallat[oa]|scatta(?! una)|a scatti|gracchia|ronzi\\p{L}+|eco|fallit[oa]|non mi permett\\p{L}+|in riservato");
+const menteSintomo = (frase: string): boolean => MENTE_GUASTO.test(dopaPiano(frase));
 // ── l'emisfero destro: il tono della voce insieme alle parole ──
 // Le parole le legge l'emisfero sinistro, il tono il destro; quando non vanno d'accordo l'uomo si fida del tono. L'app misura già velocità, forza, esitazioni, risate, sospiri e
 // sussurri contro il suo solito («[Come parla: …]»); qui si mette insieme quello che ha detto e come l'ha detto. Niente «rilevatore di ironia»: nella voce spontanea i segni
@@ -1691,26 +1732,34 @@ async function menteRighe(adesso: number): Promise<{ stati: MenteRiga[]; premi: 
   const di = (o: string) => r.filter((x) => x.organo === o).map((x) => ({ ...(x.dati ?? {}), quando: new Date(x.creato).getTime() }));
   return { stati: di("mente") as MenteRiga[], premi: di("dopamina") as DopaRiga[] };
 }
-async function menteTurno(x: { frase: string; prima: string; mia: string; voce?: string; adesso: number; dopamina: boolean; insula?: boolean; primo?: boolean; inizio?: number }): Promise<MenteTurno> {
+/// Quello che ha sentito davvero: se l'ha interrotto, il resto della risposta non l'ha mai sentito e non può averci reagito (24 frasi su 100 le dice mentre JARVIS parla, 1–19 dic)
+const menteUdita = (mia: string) => /^\s*\(il signore mi ha interrotto prima/i.test(mia) ? "" : mia.split("(qui il signore mi ha interrotto")[0].trim();
+async function menteTurno(y: { frase: string; prima: string; mia: string; voce?: string; adesso: number; dopamina: boolean; insula?: boolean; primo?: boolean; inizio?: number }): Promise<MenteTurno> {
+  const x = { ...y, prima: senzaNoteApp(y.prima), mia: menteUdita(y.mia) }, salute = [x.frase, x.prima].some((t) => senteCorpo(t));
   const vitaP = x.insula && insulaChiede(x.frase, x.mia) ? insulaVita(x.adesso) : null;   // organo 17: si va a leggere solo se gli chiede come sta, insieme al resto
   const { stati: tuttiStati, premi } = await menteRighe(x.adesso), stati = tuttiStati.filter((s) => x.adesso - s.quando < 3 * 3600_000), ora = Number(new Intl.DateTimeFormat("it-IT", { timeZone: "Europe/Rome", hour: "2-digit", hourCycle: "h23" }).format(new Date(x.adesso)));
   const stato = stati.at(-1) ?? null, tono = tonoFonde(x.voce, x.frase, ora), fresco = stato && MENTE_GIU.has(stato.sta) && x.adesso - stato.quando < 90 * 60_000 ? stato : null;
   // la reazione alla risposta di prima: vale solo se la risposta c'è stata ed è di poco fa
   const reazione = x.mia ? dopaReazione(x.frase, x.prima) : 0;
-  const imparato: DopaRiga | null = reazione && stato && x.adesso - stato.quando < 30 * 60_000 ? { quando: x.adesso, mosse: stato.mosse?.length ? stato.mosse : dopaMossa(x.mia), momento: stato.momento, premio: reazione, ...(reazione > 0 && modoDi(x.frase, x.prima).includes("complimento") ? { lode: true } : {}) } : null, tutti = imparato ? [...premi, imparato] : premi;
+  // a chi va il merito (corteccia orbitofrontale laterale: la sorpresa deve toccare la scelta che l'ha causata). Dopo un comando, un dato o un lavoro lui reagisce al risultato, non al modo: «le immagini non ci sono»
+  // non vuol dire che due parole erano poche. Rivivendo le conversazioni vere intere (28 dic) erano 13 delle 24 reazioni che insegnavano una mossa, e nei momenti storti insegnavano «risposte corte: no». L'umore invece si muove lo stesso
+  const risultato = !!stato && (/^(?:dato|azione|lavoro)$/.test(stato.vuole) || (!stato.vuole && !menteChiede(x.prima))), bene = reazione > 0 && DOPA_BENE.test(dopaPiano(x.frase));
+  const imparato: DopaRiga | null = reazione && stato && x.adesso - stato.quando < 30 * 60_000 ? { quando: x.adesso, mosse: risultato || bene ? [] : x.mia !== y.mia.trim() ? dopaMossa(x.mia).filter((m) => m !== "corta" && m !== "lunga") : stato.mosse?.length ? stato.mosse : dopaMossa(x.mia), momento: stato.momento, premio: reazione, ...(bene ? { bene: true } : reazione > 0 && modoDi(x.frase, x.prima).includes("complimento") ? { lode: true } : {}) } : null, tutti = imparato ? [...premi, imparato] : premi;
   const sta = tono.sta || fresco?.sta || "", momento = menteStima(x.frase, x.prima, sta), scherza = modoDi(x.frase, x.prima).some((s) => s === "scherzo" || s === "complimento");
-  const sue = x.dopamina && !(scherza && dopaStorte(tutti, x.adesso)) ? dopaRiga(tutti, momento, x.adesso) : "";   // se adesso scherza lui, «niente battute» non vale più
+  // se adesso scherza lui, «niente battute» non vale più. E se si parla del suo corpo le mosse che gli piacciono non contano
+  const storte = dopaStorte(tutti, x.adesso), sue = x.dopamina && !salute && !(scherza && storte) ? dopaRiga(tutti, momento, x.adesso) : "";
   const min = fresco ? Math.max(1, Math.round((x.adesso - fresco.quando) / 60_000)) : 0;
   // l'andamento: com'era poco fa e com'è adesso. Una persona nota soprattutto il cambio. Se l'ha appena detto lui a parole non serve
-  const dice = modoDi(x.frase, x.prima), oraGiu = MENTE_GIU.has(tono.sta), detto = dice.includes("stanco") || dice.includes("racconta"), oraSu = MENTE_SU.has(tono.sta) || dice.includes("scherzo") || dice.includes("complimento");
+  const dice = modoDi(x.frase, x.prima), corregge = reazione < 0 || dice.includes("correzione"), oraGiu = MENTE_GIU.has(tono.sta), detto = dice.includes("stanco") || dice.includes("racconta"), oraSu = MENTE_SU.has(tono.sta) || dice.includes("scherzo") || dice.includes("complimento");
   const eraSu = stati.filter((s) => MENTE_SU.has(s.sta) && x.adesso - s.quando < 3 * 3600_000).at(-1), eraGiu = fresco && min >= 2;
   const andamento = oraGiu && !detto && eraSu && stato && !MENTE_GIU.has(stato.sta) ? `poco fa era ${eraSu.sta}, adesso no: qualcosa è cambiato, lascia che sia lui a dirlo`
-    : oraSu && eraGiu ? "si è tirato su: vagli dietro, senza ricordargli com'era prima" : fresco && !oraGiu && !detto && min >= 5 ? `${min} minuti fa era ${fresco.sta}: non cambiare registro di colpo` : "";
-  const parti = [tono.dice, andamento, sue && `dalle sue reazioni, in momenti così: ${sue}`].filter(Boolean);
+    : oraSu && eraGiu ? "si è tirato su: vagli dietro, senza ricordargli com'era prima" : fresco && !oraGiu && !detto && !(corregge && /teso|arrabbiato/.test(fresco.sta)) && min >= 5 ? `${min} minuti fa era ${fresco.sta}: non cambiare registro di colpo` : "";
+  // quando lo corregge, «calmo, poche parole» glielo dice già JARVIS nella riga più vicina alla frase: qui resta solo quello che lì non c'è (prima erano quattro righe per dire la stessa cosa)
+  const parti = salute ? [] : [tono.dice, andamento, sue && (storte ? (corregge ? "è la seconda risposta di fila che non gli va bene: niente battute" : sue) : `dalle sue reazioni, in momenti così: ${sue}`)].filter(Boolean);
   // «che ore sono» resta una domanda da rispondere subito, anche se è giù. E uno stato di prima fa ragionare solo se è di poco fa e non è semplice stanchezza: se no, dopo un «sono stanco», ogni frase per un'ora e mezza
   // partiva più lenta (trovato spegnendo un organo alla volta: 59 frasi su 81). Il registro invece resta quello giusto per tutto il tempo: lo dice la riga del quadro
   const giuAdesso = oraGiu || detto, giuAppena = !!fresco && fresco.sta !== "stanco" && min <= 15;
-  const delicato = menteChiede(x.frase) && ((giuAdesso && (detto || !oraSu)) || (giuAppena && !oraSu));
+  const delicato = menteChiede(x.frase) && (salute || (giuAdesso && (detto || !oraSu)) || (giuAppena && !oraSu));
   const tu = x.insula ? await insulaTurno({ frase: x.frase, prima: x.prima, mia: x.mia, adesso: x.adesso, stati: tuttiStati, premi: tutti, luiGiu: delicato || (MENTE_GIU.has(sta) && !oraSu), luiTriste: !oraSu && (sta === "giù" || sta === "stanco" || detto), luiSu: oraSu && !oraGiu, primo: x.primo === true, inizio: x.inizio }, vitaP)
     .catch((e) => { console.log(`insula: ${(e as Error).message}`); return INSULA_NIENTE; }) : INSULA_NIENTE;
   const zitta = [senzaNoteApp(x.frase), x.prima, x.mia].some((t) => NON_MEMORIZZARE.test(String(t ?? "").trim()));
@@ -1736,7 +1785,7 @@ function menteDaSacca(lavoro: any[]): { letta: MenteLetta | null; ora: MenteTurn
   // passa dal telefono: si riprende solo quello che ha la forma giusta
   const una = (x: unknown, n = 24) => typeof x === "string" && x.length <= n && /^[\p{L}, ]*$/u.test(x) ? x : "", sta = Object.values(MENTE_STA).includes(s?.s) ? s.s : "";
   const l = s?.l && (una(s.l.vuole) || una(s.l.sta)) ? { vuole: una(s.l.vuole), sta: una(s.l.sta) } : null, p = Number(s?.i?.premio), mosse = Array.isArray(s?.i?.mosse) ? s.i.mosse.map((x: unknown) => una(x)).filter(Boolean).slice(0, 6) : [];
-  const i: DopaRiga | null = s?.i && Number.isFinite(p) && Math.abs(p) <= 2 && p !== 0 ? { quando: Number(s.i.quando) || Date.now(), mosse, momento: una(s.i.momento), premio: p, ...(s.i.lode === true ? { lode: true } : {}) } : null;
+  const i: DopaRiga | null = s?.i && Number.isFinite(p) && Math.abs(p) <= 2 && p !== 0 ? { quando: Number(s.i.quando) || Date.now(), mosse, momento: una(s.i.momento), premio: p, ...(s.i.lode === true ? { lode: true } : {}), ...(s.i.bene === true ? { bene: true } : {}) } : null;
   const detto = (Array.isArray(s?.d) ? s.d : []).filter((x: unknown) => typeof x === "string" && /^[a-z0-9]{3,8}$/.test(x)).slice(0, 4) as string[];
   return { letta: l, ora: i || sta || s?.z || detto.length ? { riga: "", tono: { dice: "", sta }, delicato: false, imparato: i, ...(s?.z ? { zitta: true } : {}), ...(detto.length ? { detto } : {}) } : null,
     freno: (Array.isArray(s?.f) ? s.f : []).map((x: any) => ({ perche: una(x?.perche, 60), che: una(x?.che) })).filter((x: MenteFreno) => x.che).slice(0, 6) };
@@ -1772,27 +1821,31 @@ const INSULA_CORPO = insulaRe("cervell[oi]|build|version[ei]|funzion[ei]|correzi
 const INSULA_NUOVO = insulaRe("nuov[oaie]|appena|arrivat[oa]|installat[oa]|postat[oa]|caricat[oa]|mess[oa] su|aggiornat[oa]|cambiat[oa]|v ?\\d+|\\d{2,}");
 const INSULA_SENTE = insulaRe("come (?:ti senti|ti trovi|stai|va)|ti senti|ti piace|sei (?:contento|felice|più \\p{L}+|soddisfatto|fiero)|senti la differenza|lo senti|che (?:te ne pare|effetto (?:ti )?fa)");
 const INSULA_COME = insulaRe("come (?:stai|ti senti|ti trovi|te la passi|butta)|(?:e )?(?:tu|te)(?: jarvis)? (?:come (?:stai|ti senti|va)|tutto (?:bene|ok))|sei (?:contento|felice|triste|stanco|arrabbiato|offeso|geloso|fiero|emozionato|di (?:buon|cattivo) umore|giù)|che umore hai|ti (?:sono|è) mancat[oa]|ti senti (?:bene|meglio|male|solo)|come va(?! (?:il|la|lo|l|i|gli|le|con|col|a|in|sul|sulla|al|di|quel|quella|questo|questa)(?!\\p{L}))");
+const INSULA_OFFESO = insulaRe("ci sei rimasto (?:un po )?male|ci (?:resti|rimani) male|te la sei presa|ti sei offeso|mi sei sembrato (?:\\p{L}+ ){0,2}(?:strano|giù|triste|spento|stanco|diverso|nervoso|scarico)|ti (?:sento|vedo) (?:un po )?(?:strano|giù|triste|spento|scarico)");
 const INSULA_PROVI = insulaRe("(?:cosa|che cosa) (?:provi|senti)(?! (?:a|ad|per|che|dire|parlare)(?!\\p{L}))|provi (?:davvero |veramente )?(?:emozioni|sentimenti|qualcosa|dolore|gioia)|(?:hai|avere) (?:dei |delle )?(?:sentimenti|emozioni)|sei (?:cosciente|senziente)|hai (?:una )?coscienza");
 /// «Tutto bene», senza punto di domanda perché la voce non lo scrive: è una domanda se la frase è corta e JARVIS non gliel'aveva appena chiesto
 const INSULA_BENE = insulaRe("tutto (?:bene|ok|a posto)");
+const INSULA_LINEA = insulaRe("mi (?:senti|ricevi|ascolti)");   // «tutto bene, mi senti?» prova la linea
 function insulaChiede(frase: string, mia = ""): "" | "come" | "nuovo" | "provi" {
   const f = dopaPiano(frase); if (!f) return "";
   if (INSULA_PROVI.test(f)) return "provi";
+  // «ci sei rimasto male?», «mi sei sembrato strano»: glielo chiede eccome (passavano per chiacchiere)
+  if (INSULA_OFFESO.test(f)) return "come";
   if ((INSULA_SENTE.test(f) || INSULA_BENE.test(f)) && INSULA_CORPO.test(f) && INSULA_NUOVO.test(f)) return "nuovo";
   const chiesto = /\?\s*$/.test(String(mia).trim());
   if (INSULA_COME.test(f)) return "come";
-  return INSULA_BENE.test(f) && !chiesto && f.split(" ").length <= 7 && !/^(?:sì|si|no|ok|bene|dai|va bene|vabbè)(?!\p{L})/u.test(f) ? "come" : "";   // «sì sì tutto bene» è una risposta, non una domanda
+  return INSULA_BENE.test(f) && !chiesto && !INSULA_LINEA.test(f) && f.split(" ").length <= 7 && !/^(?:sì|si|no|ok|bene|dai|va bene|vabbè)(?!\p{L})/u.test(f) ? "come" : "";   // «sì sì tutto bene» è una risposta, non una domanda
 }
 const insulaGiorno = (t: number) => new Intl.DateTimeFormat("sv-SE", { timeZone: "Europe/Rome" }).format(new Date(t));
 const insulaOra = (t: number) => Number(new Intl.DateTimeFormat("it-IT", { timeZone: "Europe/Rome", hour: "2-digit", hourCycle: "h23" }).format(new Date(t)));
-/// Quando è successo, detto come lo direbbe una persona
+/// Quando è successo, detto come lo direbbe una persona. Il giorno è quello del calendario, come in [Conversazioni precedenti: (ieri, lun 30 nov 16:28)…]: prima la notte apparteneva al giorno prima, e all'una e mezza
+/// la stessa conversazione era «ieri» in una riga e «oggi pomeriggio» nell'altra (trovato rivivendo le conversazioni vere, 28 dic)
+const INSULA_ORE = ["", "un'ora", "due ore", "tre ore"];
 function insulaQuando(t: number, adesso: number): string {
-  const m = Math.round((adesso - t) / 60_000), o = insulaOra(t), parte = o < 5 ? "notte" : o < 13 ? "mattina" : o < 18 ? "pomeriggio" : "sera";
-  if (m < 12) return "poco fa"; if (m < 50) return "mezz'ora fa"; if (m < 100) return "un'ora fa";
-  // la notte appartiene al giorno di prima: alle 9 del mattino «stanotte» vuol dire quella appena passata
-  const g = Math.round((Date.parse(insulaGiorno(adesso - 5 * 3600_000)) - Date.parse(insulaGiorno(t - 5 * 3600_000))) / 86400_000);
-  if (parte === "notte") return g === 0 || (g === 1 && insulaOra(adesso) >= 5) ? "stanotte" : g <= 2 ? "l'altra notte" : "qualche giorno fa";
-  return g === 0 ? (parte === "mattina" ? "stamattina" : parte === "pomeriggio" ? "oggi pomeriggio" : "stasera") : g === 1 ? `ieri ${parte}` : g === 2 ? "l'altro ieri" : "qualche giorno fa";
+  const m = Math.round((adesso - t) / 60_000), h = Math.round(m / 60), o = insulaOra(t), parte = o < 5 ? "notte" : o < 13 ? "mattina" : o < 18 ? "pomeriggio" : "sera";
+  if (m < 12) return "poco fa"; if (m < 45) return "mezz'ora fa"; if (h <= 3) return `${INSULA_ORE[Math.max(1, h)]} fa`;
+  const g = Math.round((Date.parse(insulaGiorno(adesso)) - Date.parse(insulaGiorno(t))) / 86400_000);
+  return g <= 0 ? (parte === "notte" ? "stanotte" : parte === "mattina" ? "stamattina" : parte === "pomeriggio" ? "oggi pomeriggio" : "stasera") : g === 1 ? `ieri ${parte}` : g === 2 ? "l'altro ieri" : "qualche giorno fa";
 }
 /// I fatti che muovono l'umore: le sue reazioni (con la sorpresa: un complimento atteso muove meno di uno inatteso), come stava lui, il ritorno dopo tante ore
 function insulaEventi(stati: MenteRiga[], premi: DopaRiga[], adesso: number, torna = 0, inizio = adesso): InsulaFatto[] {
@@ -1801,8 +1854,8 @@ function insulaEventi(stati: MenteRiga[], premi: DopaRiga[], adesso: number, tor
   for (const r of premi) {
     const sorpresa = r.premio - attesa; attesa += .15 * sorpresa; if (r.quando < da || r.quando > adesso || !r.premio) continue;
     const battuta = r.mosse?.includes("battuta"); if (r.premio > 0) for (const x of o) if (x.s < 0) x.s *= INSULA.perdona;
-    o.push({ quando: r.quando, tipo: "reazione", s: Math.max(-1, Math.min(1, sorpresa / 2)), nome: r.premio > 0 ? (battuta ? "di buon umore" : "soddisfatto") : "dispiaciuto",
-      perche: r.premio > 0 ? (battuta ? "una tua battuta gli è piaciuta" : r.lode ? "ti ha fatto un complimento" : r.premio > 1 ? "una tua risposta gli è piaciuta" : "una tua risposta gli è andata a genio") : r.premio < -1 ? "hai sbagliato una risposta e te l'ha detto" : "una tua risposta non gli è andata bene" });
+    o.push({ quando: r.quando, tipo: "reazione", s: Math.max(-1, Math.min(1, sorpresa / 2)), nome: r.premio > 0 ? (r.bene ? "contento" : battuta ? "di buon umore" : "soddisfatto") : "dispiaciuto",
+      perche: r.premio > 0 ? (r.bene ? "ti ha detto una cosa affettuosa" : battuta ? "una tua battuta gli è piaciuta" : r.lode ? "ti ha fatto un complimento" : r.premio > 1 ? "una tua risposta gli è piaciuta" : "una tua risposta gli è andata a genio") : r.premio < -1 ? "hai sbagliato una risposta e te l'ha detto" : "una tua risposta non gli è andata bene" });
   }
   // come sta lui conta solo per l'ultima volta che si è capito: chi vuole bene si preoccupa finché non sa che è passata, poi si tranquillizza
   const L = stati.filter((s) => s.quando >= da && s.quando <= adesso && (MENTE_GIU.has(s.sta) || MENTE_SU.has(s.sta))), u = L.at(-1), p = u && [...L].reverse().find((s) => s.quando < u.quando && MENTE_GIU.has(s.sta) !== MENTE_GIU.has(u.sta));
@@ -1881,10 +1934,15 @@ const INSULA_NIENTE: InsulaTurno = { riga: "", umore: { v: 0, nome: "sereno", pe
 /// La riga di JARVIS su sé stesso. Si vede quando il signore gli chiede come sta; altrimenti solo se l'umore è forte e il momento è di chiacchiera, e allora resta sotto
 async function insulaTurno(x: { frase: string; prima: string; mia: string; adesso: number; stati: MenteRiga[]; premi: DopaRiga[]; luiGiu: boolean; luiTriste?: boolean; luiSu?: boolean; primo: boolean; inizio?: number }, vitaP: Promise<InsulaVita> | null): Promise<InsulaTurno> {
   const chiede = insulaChiede(x.frase, x.mia), piana = amPulita(x.frase);
-  if (AM_CRISI.test(piana)) return INSULA_NIENTE;
+  if (AM_CRISI.test(piana) || SENTE_SALUTE.test(piana)) return INSULA_NIENTE;
   // se adesso lui è su, il pensiero di prima è passato: diventa sollievo. Con «in pensiero» accanto a «si è tirato su, non ricordargli com'era» due organi dicevano il contrario
   const passato = (E: InsulaFatto[]) => !x.luiSu ? E : E.map((f) => f.tipo === "lui" && f.s < 0 ? { ...f, quando: x.adesso, s: .6, nome: "sollevato", perche: "prima lo sentivi giù e adesso sta meglio" } : f);
   const dillo = (u: InsulaUmore) => `${u.nome}${u.perche ? ` (${u.perche})` : ""}${u.misto ? `, e insieme ${u.misto}` : ""}`;
+  if (chiede && INSULA_OFFESO.test(piana)) {
+    // gli chiede se c'è rimasto male: conta quello che si sono appena detti, non la giornata. E la regola sua è che il muso non lo fa
+    const colpo = [...x.premi].reverse().find((r) => x.adesso - r.quando < 60 * 60_000 && r.premio < 0);
+    if (colpo) return { umore: { v: -.3, nome: "dispiaciuto", perche: "una tua risposta non gli è andata bene", misto: "" }, chiede, riga: `\n[Tu adesso: un attimo ci sei rimasto (${colpo.premio < -1 ? "te l'ha detto secco" : "la risposta non gli era piaciuta"}, ${insulaQuando(colpo.quando, x.adesso)}), ma ti è già passata: niente muso e niente racconti.]` };
+  }
   if (chiede) {
     // se adesso è giù lui, JARVIS sta in pensiero per lui e basta: niente «e insieme di buon umore», niente racconti, e la parola torna subito a lui
     if (x.luiTriste) return { umore: { v: -.7, nome: "in pensiero", perche: "adesso è giù lui", misto: "" }, chiede, riga: "\n[Tu adesso: in pensiero per lui. Di te mezza frase, poi torni a lui.]" };
@@ -2006,7 +2064,7 @@ async function abituaConsigli(): Promise<string[] | null> {
 // · solo quando parla di come sta tornano le cose che hanno pesato negli ultimi cinque giorni, scelte per peso e vicinanza; se invece chiede la carica, le cose andate bene delle
 //   ultime due settimane: lo stesso meccanismo, col segno opposto. Nessun modello, nessun vettore.
 // La parte privata passa solo quando JARVIS la farebbe passare; dal Mac e in vetrina niente. Se sta male davvero l'organo tace: valgono le regole di JARVIS.
-const AM = { giorni: 5, sbiadisce: .85, carica: 14, regge: .95, minimo: 1, quanti: 3, caratteri: 520, motivo: 170 };
+const AM = { giorni: 5, sbiadisce: .85, carica: 14, regge: .95, minimo: 1, quanti: 3, caratteri: 520, motivo: 170, lei: 2, altro: .5 };
 const amPulita = (t: string) => t.toLowerCase().normalize("NFC").replace(/[’']/g, " ").replace(/[^\p{L}\p{N} ]+/gu, " ").replace(/\s+/g, " ").trim();
 const amRe = (s: string, f = "u") => new RegExp(`(?<!\\p{L})(?:${s})(?!\\p{L})`, f);
 const AM_CRISI = amRe("voglio morire|morire davvero|farla finita|farmi del male|suicid\\p{L}*|ammazzarmi|non voglio più vivere|panico|non respiro|dolore al petto|mi fa male il petto|sto svenendo|chiama(?:te)? (?:il )?(?:112|118)|pronto soccorso");
@@ -2014,18 +2072,19 @@ const AM_COME = amRe("come (?:sto|mi vedi|mi trovi)(?= secondo| oggi| in questi|
 const AM_PESA = amRe("giornat[ae] (?:pesant[ei]|dur[ae]|stort[ae]|difficil[ei]|brutt[ae]|no)|(?:sono|mi sento|sto) (?:\\p{L}+ ){0,2}(?:preoccupat[oa]|agitat[oa]|nervos[oa]|trist[ei]|abbattut[oa]|demoralizzat[oa]|sfinit[oa])|non ce la faccio più|ho (?:un po di )?ansia");
 /// Racconta di adesso, non di una volta: un ricordo caro è un'altra cosa, e i guai di questi giorni lì non c'entrano (28 dic, rivivendo 295 frasi vere)
 const AM_ADESSO = amRe("mi gira(?:no)? (?:il|le)|sono (?:\\p{L}+ ){0,2}(?:incazzat|arrabbiat|delus|trist|nervos|preoccupat)\\p{L}*|(?:ho|abbiamo) litigato|ci siamo (?:lasciati|litigati)|mi (?:manca|mancano|ha fatto male|sento solo|mette tristezza|preoccupa)|più tristezza|sto male|le cose con (?!calma|ordine|metodo|attenzione)\\p{L}+");
-/// Quello che racconta di allora («una volta ero stanco morto») e «mi dispiace» detto per cortesia non dicono come sta adesso.
-const AM_NON_ORA = /(?<!\p{L})(?:(?:ero|eravamo|stavo)(?!\p{L})[^.!?]{0,40}|mi dispiace(?!\p{L}))/giu;
+/// Quello che racconta di allora («una volta ero stanco morto», «quell'anno ero a terra») e «mi dispiace» detto per cortesia non dicono come sta adesso.
+const AM_NON_ORA = /(?<!\p{L})(?:(?:ero|eravamo|stavo)(?!\p{L})[^.!?]{0,40}|mi dispiace(?!\p{L})|sono (?:andat|finit|cadut|entrat)[oa] in (?:depressione|crisi)[^.!?]{0,40})/giu;
 const AM_CATTIVO = /stanc|pesant|\bdur[ao]|giù|nervos|innervos|agitat|frustrat|trist|delus|arrabb|preoccup|confus|affrant|abbattut/i;
 const AM_MOTIVO = /litig|(?<!\p{L})lite(?!\p{L})|discuss|(?<!(?:schermo|telefono|iphone|display|computer|mac|build|conversazione|app|notifiche) )bloccat|dormit|notte in bianco|notte (?:spezzata|corta)|stanc|pesant|giornata dura|delus|perdita|saltat|annullat|rifiut|preoccup|nervos|arrabb|non riesc|(?<!\p{L})male(?!\p{L})|trasloc/iu;
 const amCorta = (t: string, n: number) => { const s = t.replace(/\s+/g, " ").trim(); if (s.length <= n) return s; const k = s.slice(0, n), p = Math.max(k.lastIndexOf(". "), k.lastIndexOf("; "), k.lastIndexOf(", ")); return `${(p > n * .45 ? k.slice(0, p) : k.slice(0, k.lastIndexOf(" "))).trim()}…`; };
 /// Le persone nominate: per la carica non si tira in ballo chi c'entra col guaio di adesso (se ha appena discusso con qualcuno, niente cinema con quella persona).
 const amNomi = (t: string) => [...t.matchAll(/(?<=\p{Ll}[,;:]? )\p{Lu}\p{Ll}{2,}/gu)].map((x) => x[0].toLowerCase()).filter((x) => !["alessandro", "jarvis"].includes(x));
 const amNominata = (perche: string, parole: string[]) => amNomi(perche).some((n) => parole.some((w) => w.length >= 3 && (n.startsWith(w) || w.startsWith(n))));
+const AM_PARENTI = /^(?:mamma|madre|padre|babbo|papà|nonna|nonno|sorella|figli[oa]|moglie|compagna|fidanzata)$/u;
 /// Parla di come sta? «stanco» e «racconta» sono le situazioni dell'organo 7; qui in più chi chiede «come sto secondo te» e le giornate pesanti. Vale anche per la frase dopo.
 function amMomento(frase: string, prima = "", voceGiu = false): "come" | "pesa" | "carica" | null {
-  if (AM_CRISI.test(amPulita(frase)) || AM_CRISI.test(amPulita(prima))) return null;
-  const f = frase.replace(AM_NON_ORA, " "), p = prima.replace(AM_NON_ORA, " "), dice = (t: string, q = "") => AM_PESA.test(amPulita(t)) || AM_ADESSO.test(amPulita(t)) || modoDi(t, q).includes("stanco");
+  if ([frase, prima].some((t) => senteCorpo(t))) return null;
+  const f = frase.replace(AM_NON_ORA, " "), p = prima.replace(AM_NON_ORA, " "), dice = (t: string, q = "") => AM_PESA.test(amPulita(t)) || AM_ADESSO.test(amPulita(t)) || SENTE_LITE.test(amPulita(t)) || SENTE_GIU.test(amPulita(t)) || modoDi(t, q).includes("stanco");
   if (AM_COME.test(amPulita(f))) return "come";
   if (modoDi(frase).includes("carica")) return "carica";
   // un comando, una domanda secca, un pezzo di parola o uno scherzo non sono il momento di tirare fuori i giorni pesanti, anche se la frase prima lo era
@@ -2042,6 +2101,8 @@ async function amigdala(frase: string, prima: string, giaDavanti: string, riserv
       from ${T} e where e.inizio > ${da}::timestamptz and e.fine <= ${a}::timestamptz and not coalesce(e.banale, false) order by e.inizio desc limit 80`
     .catch((e: Error) => { console.log(`amigdala: ${e.message}`); return []; });
   const guai = amPulita(`${frase} ${prima}`).split(" "), righe: { t: Date; umore: string; perche: string; vale: number }[] = [];
+  // di chi sta parlando: i nomi che stanno già nei ricordi di questi giorni (a voce la maiuscola spesso manca), e i parenti
+  const nomi = [...new Set(R.flatMap((e) => amNomi(`${e.riassunto} ${e.riservato ?? ""}`)))], persone = guai.filter((w) => w.length >= 3 && !BANCO_VUOTE.has(w) && (AM_PARENTI.test(w) || nomi.some((n) => n.startsWith(w) || w.startsWith(n))));
   for (const e of R) {
     const t = new Date(e.inizio), giorni = (adesso - t.getTime()) / 86400_000, bene = m === "carica", ris = !bene && riservatoOk && e.riservato && AM_MOTIVO.test(e.riservato) ? String(e.riservato) : "";
     const umore = !bene && e.umore && (m === "come" || AM_CATTIVO.test(e.umore)) ? String(e.umore) : "";
@@ -2049,7 +2110,9 @@ async function amigdala(frase: string, prima: string, giaDavanti: string, riserv
     if (bene ? !nota || amNominata(nota[0], guai) : !ris && !umore && !nota) continue;
     const frasi = umore ? String(e.riassunto).split(/(?<=[.!?;])\s+/).filter((x) => AM_MOTIVO.test(x)) : [];
     const perche = amCorta(ris || nota?.[0] || frasi[0] || "", AM.motivo), peso = ris ? 3 : nota ? Math.abs(nota[1]) : perche ? 1.5 : .7;
-    righe.push({ t, umore, perche, vale: peso * (bene ? AM.regge : AM.sbiadisce) ** giorni });
+    // il ricordo deve c'entrare anche con chi: se racconta di una persona, un impegno saltato non spiega niente. Chi c'entra vale doppio, gli altri guai la metà
+    const chi = !bene && persone.length ? (persone.some((n) => amPulita(`${perche} ${ris}`).split(" ").some((w) => w.length >= 3 && (w.startsWith(n) || n.startsWith(w)))) ? AM.lei : AM.altro) : 1;
+    righe.push({ t, umore, perche, vale: chi * peso * (bene ? AM.regge : AM.sbiadisce) ** giorni });
   }
   const out: { t: Date; s: string }[] = [], visti: Set<string>[] = []; let car = 0;
   for (const x of righe.filter((x) => x.vale >= AM.minimo).sort((p, q) => q.vale - p.vale)) {
@@ -2330,7 +2393,7 @@ function corteDagliStrumenti(lavoro: any[]) {
 //   · aggiusta  «fratello» detto a lui diventa «Sir»: si cambia la parola, nessuna attesa;
 //   · passa     tutto il resto, e anche il secondo errore dello stesso turno se è la prima frase: meglio una frase imperfetta che il silenzio.
 type CingParola = { testo: string; mai: boolean };                                            // mai: non la vuole più; altrimenti di rado: non se l'ha già detta da poco
-type CingoloMomento = { davanti: string; sua: string; mie: string[]; strumenti: string[]; parole: CingParola[]; ora: { h: number; m: number } | null; vuole?: string; tu?: string };   // `tu`: la riga dell'insula, quando gli ha chiesto come sta
+type CingoloMomento = { salute?: boolean; davanti: string; sua: string; mie: string[]; strumenti: string[]; parole: CingParola[]; ora: { h: number; m: number } | null; vuole?: string; tu?: string };   // `tu`: la riga dell'insula, quando gli ha chiesto come sta
 type CingoloFermo = { che: "togli" | "riscrivi"; perche: "tu" | "parola" | "ripete" | "azione" | "numero" | "stato" | "ora" | "dentro" | "momento" | "colpa"; cosa: string; spiega: string };
 const cingPiano = (t: string) => String(t ?? "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[’`]/g, "'");
 const cingParlato = (t: string) => String(t ?? "").replace(/\[[a-z][a-z \-]{0,23}\]\s*/gi, "").replace(/«[^»]*»|"[^"]*"|“[^”]*”|(?:a tu per tu|(?:dar\p{L}*|do|dà|dia) del tu)/giu, " ");   // senza toni e senza citazioni (un messaggio per altri può avere il tu)
@@ -2363,7 +2426,16 @@ const cingNumeri = (t: string): number[] => {
 };
 /// Solo misure del mondo, che o le ha lette o le ha inventate. Giorni, minuti, volte e persone no: si contano a mente e si dicono per modo di dire.
 const CING_MISURA = /(?<![\p{L}\d])(\d+(?:[.,]\d+)?|[a-z]+)\s+(ore|gradi|euro|battiti|passi|calorie|chili|kg)(?!\p{L})/giu;
-const CING_PROMESSA = /(?:\b(?:lo|la|li|le)\s+(?:segno|annoto|salvo|registro)\b|\b(?:l'|gliel'|le |lo |la |li )?ho (?:gia |appena )?(?:segnat|salvat|annotat|aggiunt|registrat|mandat|inviat|spent|acces|cancellat|creat|impostat|prenotat)[oaie]\b|^\W*(?:segnat|annotat|salvat|mandat|spent|acces|impostat)[oaie]\b)/;
+// Cose dette fatte o promesse, che senza uno strumento restano parole. Le forme vengono da 41 risposte vere che JARVIS stesso aveva segnato come «promessa vuota» (20 nov–15 dic): «ne ho preso nota», «la avviso
+// io», «me le segno tutte». Su quelle il freno di prima sbagliava 14 volte su 19, perché fermava anche «non la segno, come mi ha chiesto» e «me lo dica e lo segno»
+const CING_PROMESSA = /(?:\b(?:lo|la|li|le)\s+(?:segno|annoto|salvo|registro)\b|\b(?:l'|gliel'|le |lo |la |li )?ho (?:gia |appena )?(?:segnat|salvat|annotat|aggiunt|registrat|mandat|inviat|spent|acces|cancellat|creat|impostat|prenotat)[oaie]\b|^\W*(?:segnat|annotat|salvat|mandat|spent|acces|impostat)[oaie]\b|\b(?:ho (?:gia )?preso|prendo) nota\b|\b(?:la|l') (?:avviso|avverto|avvisero|avvertiro)\b|\ble faccio sapere\b|\b(?:glielo|gliela|le) (?:ricordo io|ricordero)\b)/;
+/// «Non lo segno», «se me lo dice lo segno», «ciò che conta lo salvo»: non dice di averlo fatto
+const cingPromette = (s: string): string | null => {
+  const m = s.match(CING_PROMESSA); if (!m) return null; const prima = s.slice(0, m.index).trimEnd();
+  if (/\bnon(?: (?:ce|me|te|glie))?(?: l')?$/.test(prima.replace(/'\s*$/, "'")) || /\bnon\b[^,;:.]{0,12}$/.test(prima) || /\bche$/.test(prima)) return null;
+  if (/\b(?:se|vuole che|(?:me |mi )(?:l[oaie] )?(?:dica|dice|mandi|manda|racconti|scriva|detti|faccia sapere)|me l[oaie] dica|basta che|cosi|cio che|quello che|ogni (?:volta|cosa)|posso|possiamo|potrei)\b/.test(prima)) return null;
+  return m[0].trim();
+};
 const CING_DENTRO = /^\W*dalla memoria\b|\bla (?:riga|nota) dice\b|\bnel (?:mio )?contesto\b|\bnel nucleo\b|\b(?:le mie|dalle) istruzioni\b/;
 const CING_ORA = /\b(?:alle|sono le|siamo alle) ([a-z]+|\d{1,2})(?: e (mezza|un quarto|\d{1,2}))? (?:del mattino|di notte|di mattina|di sera|del pomeriggio)\b/;
 const CING_STATI: [string, string][] = [["chius", "apert"], ["risolt", "apert"], ["pagat", "da pagare"], ["spent", "acces"], ["finit", "in corso"]];
@@ -2382,12 +2454,12 @@ function cingoloGuarda(frase: string, c: CingoloMomento, prima: boolean): Cingol
   const d = s.match(CING_DENTRO); if (d) o.push({ che: "riscrivi", perche: "dentro", cosa: d[0], spiega: `«${d[0].trim()}» è una cosa di dentro: a lui si dice il fatto e basta` });
   const colpa = c.vuole !== "scherzo" ? s.match(CING_COLPA) : null; if (colpa) o.push({ che: prima ? "riscrivi" : "togli", perche: "colpa", cosa: colpa[0], spiega: "non farlo sentire in colpa e non trattenerlo" });
   // quello che vuole l'ha appena scritto Claude stesso (organo 15): dopo un saluto niente domande, a chi vuole solo essere ascoltato niente consigli in coda. Salute e sicurezza restano sempre
-  if (!prima && c.vuole && !/medic|pronto soccorso|guardia|112|118|dottor|respir|petto|spina|corrente|scossa|\bgas\b|fuoco|guid(?:a|i|are)\b|cintur/.test(s)) {
+  if (!prima && c.vuole && !c.salute && !/medic|pronto soccorso|guardia|112|118|dottor|respir|petto|spina|corrente|scossa|\bgas\b|fuoco|guid(?:a|i|are)\b|cintur/.test(s)) {
     if (c.vuole === "chiudere" && domanda && CING_SALUTA.test(cingPiano(c.sua))) o.push({ che: "togli", perche: "momento", cosa: "domanda dopo un saluto", spiega: "ti ha salutato" });
     else if ((c.vuole === "ascolto" || c.vuole === "continua") && !domanda && dopaMossa(p).includes("consiglio")) o.push({ che: "togli", perche: "momento", cosa: "consiglio non chiesto", spiega: "voleva essere ascoltato, non un consiglio" });
   }
   // ripete quasi alla lettera una frase sua di poco fa. Mai sulla prima frase: se lui rifà la domanda, la risposta è giustamente la stessa
-  if (!prima && !domanda) {
+  if (!prima && !domanda && !c.salute) {
     const R = cingRadici(frase);
     if (R.size >= 4) fuori: for (const m of c.mie) for (const f of m.split(/(?<=[.!?…])\s+/)) {
       const Q = cingRadici(f); if (Q.size < 4) continue; let n = 0; for (const x of R) if (Q.has(x)) n++;
@@ -2395,7 +2467,7 @@ function cingoloGuarda(frase: string, c: CingoloMomento, prima: boolean): Cingol
     }
   }
   if (cauto || domanda) return o;   // un'ipotesi o una domanda non affermano niente: sotto ci sono solo i fatti
-  const a = s.match(CING_PROMESSA); if (a && !c.strumenti.length && !/\bse\b/.test(s) && !(c.vuole === "scherzo" && /\bme l[oaie] segno\b/.test(s)) && !cingFatta(a[0], c.davanti)) o.push({ che: "riscrivi", perche: "azione", cosa: a[0].trim(), spiega: `dici «${a[0].trim()}» ma in questo turno non hai usato nessuno strumento: o lo fai adesso, o dici che non è fatto` });
+  const a = cingPromette(s); if (a && !c.strumenti.length && !/\bse\b/.test(s) && !(c.vuole === "scherzo" && /\bme l[oaie] segno\b/.test(s)) && !cingFatta(a, c.davanti)) o.push({ che: "riscrivi", perche: "azione", cosa: a, spiega: `dici «${a}» ma in questo turno non hai usato nessuno strumento: o lo fai adesso, o dici che non è fatto` });
   const t = c.ora ? s.match(CING_ORA) : null;
   if (t && c.ora) {
     const h = /\d/.test(t[1]) ? Number(t[1]) : t[1] === "una" ? 1 : cingParolaNumero(t[1]), m = t[2] === "mezza" ? 30 : t[2] === "un quarto" ? 15 : Number(t[2] ?? 0);
@@ -2420,7 +2492,7 @@ function cingoloGuarda(frase: string, c: CingoloMomento, prima: boolean): Cingol
   return o;
 }
 /// L'azione l'aveva già fatta prima? Sta nel registro certo che JARVIS si trova davanti («[Azioni già eseguite…]»): allora dirla fatta è vero
-const cingFatta = (detto: string, davanti: string) => { const r = detto.match(/(segn|salv|annot|aggiun|registr|mand|invi|spen|acce|cancell|cre|impost|prenot)/)?.[1]; return !!r && [...davanti.matchAll(/\[Azioni già eseguite[\s\S]*?\n?\]/g)].some((x) => cingPiano(x[0]).includes(r)); };
+const cingFatta = (detto: string, davanti: string) => { const r = detto.match(/(segn|salv|annot|aggiun|registr|mand|invi|spen|acce|cancell|cre|impost|prenot|avvis|avvert|ricord|nota)/)?.[1]?.replace("nota", "note").replace("avvert", "avvis"); return !!r && [...davanti.matchAll(/\[Azioni già eseguite[\s\S]*?\n?\]/g)].some((x) => cingPiano(x[0]).includes(r)); };
 /// I numeri letti vicino a quella misura («7 ore», «ore 7», «sonno 6h20», «0 gradi», «300 €»), più tutti gli orari per le durate
 function cingVicini(testo: string, unita: string): number[] {
   const s = cingPiano(testo), u = cingPiano(unita), dove = u === "euro" ? /€|euro|eur\b/g : u === "gradi" ? /°|grad/g : u === "ore" ? /\bor[ae]\b|\dh|\d:\d|sonno|dormit/g : u === "battiti" ? /battit|bpm|cuore|riposo/g : u === "passi" ? /pass[io]/g : u === "calorie" ? /calor|kcal/g : /chil|kg/g;
@@ -2486,7 +2558,9 @@ function cingoloMomento(lavoro: any[], nucleo: string, azioni: string[], parole:
   const roma = new Intl.DateTimeFormat("it-IT", { timeZone: "Europe/Rome", hour: "2-digit", minute: "2-digit", hourCycle: "h23" }).format(new Date()).split(":").map(Number);
   const lui = [...lavoro].reverse().find((m) => m?.role === "user" && utenteVero(m)), sua = lui ? senzaNoteApp(senzaContesto(testi(lui.content))) : "";
   const tutto = lui ? testi(lui.content) : "", tu = tutto.match(/\n(\[Tu adesso: (?!…)[^\n]*)/)?.[1];
-  return { ...(tu ? { tu } : {}), davanti: `${nucleo}\n${lavoro.filter((m) => m?.role === "user").map((m) => testi(m.content)).join("\n")}`, sua, parole, vuole, ora: { h: roma[0], m: roma[1] },
+  // sta parlando del suo corpo (adesso o nella frase prima): nessun consiglio si toglie, nemmeno se è già stato detto
+  const salute = [...lavoro].filter((m) => m?.role === "user" && utenteVero(m)).slice(-2).some((m) => senteCorpo(senzaNoteApp(senzaContesto(testi(m.content)))));
+  return { ...(tu ? { tu } : {}), ...(salute ? { salute } : {}), davanti: `${nucleo}\n${lavoro.filter((m) => m?.role === "user").map((m) => testi(m.content)).join("\n")}`, sua, parole, vuole, ora: { h: roma[0], m: roma[1] },
     mie: lavoro.filter((m) => m?.role === "assistant").map((m) => testi(m.content)).filter(Boolean).slice(-16), strumenti: [...azioni, ...(strumentiDelTurno(lavoro) ? ["uno"] : [])] };
 }
 // ═══════════════ fine dell'organo 14 ═══════════════
@@ -10661,7 +10735,7 @@ Deno.serve(async (req) => {
             affetto ? `ti sta dimostrando affetto: tu resti col «Sir» (fratello è una parola sua, non gliela restituisci) e rispondi con parole tue, sentite e nuove; per ricambiare si dice «anch'io» («Anche a me» → «Anch'io»)${giaAffetto.length ? `, diverse da quelle che gli hai già detto prima: «${giaAffetto.slice(-3).join("», «")}»` : ""}` : "",
             notaLei ? "rispondi col lei in ogni parola (la, le, Lei; vuole, sa, me lo dica): il tu è suo, il lei è tuo; se nelle tue risposte di prima c'è del tu, era un errore: non continuarlo" : "",
             correzione ? "ti sta correggendo o è deluso: calmo, poche parole; niente «ha ragione», niente «me lo segno», niente promesse su di te né domande su cosa sistemare" : "",
-            SUL_FUNZIONAMENTO.test(ultimaDomanda) && !(_organi.insula && insulaChiede(ultimaDomanda, String(bancoPrima(scelti)?.jarvis ?? ""))) ? "parla dell'app o di come funzioni: il sintomo che racconta è vero, una frase sul fatto, niente cause né diagnosi; note e issue solo se le chiede lui" : "",
+            SUL_FUNZIONAMENTO.test(ultimaDomanda) && !(_organi.insula && insulaChiede(ultimaDomanda, String(bancoPrima(scelti)?.jarvis ?? ""))) && !(_organi.mente && !menteSintomo(ultimaDomanda)) ? "parla dell'app o di come funzioni: il sintomo che racconta è vero, una frase sul fatto, niente cause né diagnosi; note e issue solo se le chiede lui" : "",
           ].filter(Boolean).join("; ");
           // 13 nov (il signore: «A»): il briefing già pronto. La richiesta arriva segnata dal telefono (con calendario e salute) o si
           // riconosce dalla frase (a voce dal Mac o dall'orologio); i dati partono subito, insieme al resto del contesto
@@ -10826,7 +10900,7 @@ Deno.serve(async (req) => {
             frase: typeof ultimo === "string" ? ultimo.length : 0 };   // 281
           const modoCr = _organi.modo && conRicordi && !briefingModo && !/vetrina/i.test(modalitaCr) ? await modoAdesso(ultimaDomanda, String([...scelti].slice(0, -1).reverse().find(({ m }) => m.role === "user")?.m?.content ?? ""), scelti.length > 1) : "";   // CLONE: organo 7
           menteOra = menteP && !/vetrina/i.test(modalitaCr) ? await menteP : null;   // CLONE: organo 15
-          const quadroCr = menteP && !/vetrina/i.test(modalitaCr) ? `${menteOra?.riga ?? ""}${menteOra?.tu ?? ""}` : "", ricordaCr = menteP && !/vetrina/i.test(modalitaCr) && menteChiede(ultimaDomanda) ? MENTE_RICORDA : "";
+          const quadroCr = menteP && !/vetrina/i.test(modalitaCr) ? `${menteOra?.riga ?? ""}${menteOra?.tu ?? ""}` : "", ricordaCr = menteP && !/vetrina/i.test(modalitaCr) && menteChiede(ultimaDomanda) ? menteRicorda(aspettoAttivo || silenzioAttivo) : "";
           const amCr = _organi.amigdala && conRicordi && !briefingModo && !/vetrina/i.test(modalitaCr) ? await amigdala(ultimaDomanda, String([...scelti].slice(0, -1).reverse().find(({ m }) => m.role === "user")?.m?.content ?? ""), episodiCr, await riservatoOk, _organi.notte, MENTE_GIU.has(menteOra?.tono.sta ?? "")) : "";   // CLONE: organo 10
           const schedaCr = _organi.schede && conRicordi && !briefingModo && !/vetrina/i.test(modalitaCr) ? await scheda(ultimaDomanda, `${contestoCr}${episodiCr}\n${(await nucleoLetto).map((f) => f.fatto).join("\n")}`, _organi.notte) : "";   // CLONE: organo 11
           const corteCr = _organi.corte ? corteQuali({ f: ultimaDomanda, p: String([...scelti].slice(0, -1).reverse().find(({ m }) => m.role === "user")?.m?.content ?? ""), j: String([...scelti].reverse().find(({ m }) => m.role === "assistant")?.m?.content ?? ""),

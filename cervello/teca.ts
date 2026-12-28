@@ -25,7 +25,7 @@ const TECA_NOME = "jarvis-cervello";
 const _json = (o: unknown, status = 200) => new Response(JSON.stringify(o), { status, headers: { "content-type": "application/json; charset=utf-8" } });
 
 // ── lo stato della prova in corso (una alla volta) ──
-type TecaProva = { secco: boolean; etichetta?: string; documenti?: boolean; assalto?: "da fare" | "fatto"; richieste: any[]; mancanti: { tipo: string; testo: string }[]; registro: { porta: string; dove: string; esito: string }[] };
+type TecaProva = { secco: boolean; etichetta?: string; documenti?: boolean; assalto?: "da fare" | "fatto"; inizio?: number; tempi?: number[]; richieste: any[]; mancanti: { tipo: string; testo: string }[]; registro: { porta: string; dove: string; esito: string }[] };
 let _prova: TecaProva | null = null;
 const _organi: { banco: boolean; cornice: boolean; regole?: string; prova?: Record<string, any>; notte: string | null; tempo: boolean; sapere: boolean; continuita: boolean; seguito: boolean; indice: boolean; cancello: boolean; modo: boolean; ricerca: boolean; abitua: boolean; amigdala: boolean; schede: boolean; svelto: boolean; corte: boolean; sonnet56: boolean; cinque: boolean; cingolo: boolean; mente: boolean; dopamina: boolean; insula: boolean } = { banco: true, cornice: true, notte: null, tempo: false, sapere: false, continuita: false, seguito: false, indice: false, cancello: false, modo: false, ricerca: false, abitua: false, amigdala: false, schede: false, svelto: false, corte: false, sonnet56: false, cinque: false, cingolo: false, mente: false, dopamina: false, insula: false };   // notte: il giro di appunti del sonno da usare (spento di base); tempo e sapere: gli organi 2 e 3; continuita: tiene i pezzi di JARVIS che il banco copriva (tutti spenti di base)
 /// La macchina del tempo («al_passato»): con un orologio nel passato il clone vede la memoria com'era a quell'ora (funzioni clone_…_al), non quella di oggi.
@@ -178,6 +178,7 @@ function _claudeCopione(corpo: any, voce: any): Response {
 // ── Claude: a secco (finto) o a portafoglio aperto ──
 function _claudeFinto(corpo: any): Response {
   _prova!.richieste.push(corpo);
+  if (corpo?.stream === true && _prova!.inizio) (_prova!.tempi ??= []).push(_DateVera.now() - _prova!.inizio);   // quanto ci ha messo il cervello prima di chiedere a Claude
   if (_prova!.assalto === "da fare" && corpo?.stream === true && Array.isArray(corpo.tools)) return _claudeAssalto(corpo);
   const copione = Array.isArray(_organi.prova?.copione) && corpo.stream ? _organi.prova.copione[_prova!.richieste.filter((r: any) => r?.stream).length - 1] : undefined;
   if (copione !== undefined) return _claudeCopione(corpo, copione);
@@ -298,7 +299,7 @@ async function _portineria(req: Request, jarvis: (r: Request) => Response | Prom
   return _unoAllaVolta(async () => {
     const { adesso, al_passato, organi, a_secco, assalto, prova_teca, vettori, vettori_righe, solo_banco, prova_quando, banco_cornice, banco_regole, banco_prova, strumento, dati, sonno, etichetta, ...perJarvis } = corpo ?? {};
     const secco = a_secco === true || prova_teca === true || solo_banco === true || Array.isArray(vettori) || vettori_righe === true || strumento !== undefined || (sonno !== undefined && sonno?.paga !== true);   // il sonno paga solo se glielo si dice
-    _prova = { secco, ...(typeof etichetta === "string" ? { etichetta: etichetta.slice(0, 60) } : {}), ...(a_secco === true && assalto === true ? { assalto: "da fare" as const } : {}), richieste: [], mancanti: [], registro: [] };
+    _prova = { secco, ...(typeof etichetta === "string" ? { etichetta: etichetta.slice(0, 60) } : {}), ...(a_secco === true && assalto === true ? { assalto: "da fare" as const } : {}), inizio: _DateVera.now(), richieste: [], mancanti: [], registro: [] };
     _organi.banco = organi?.banco !== false; _organi.cornice = banco_cornice !== false; _organi.regole = ["9.4", "10", "11"].includes(String(banco_regole)) ? String(banco_regole) : undefined; _organi.prova = banco_prova && typeof banco_prova === "object" ? banco_prova : undefined;
     _organi.notte = typeof organi?.sonno === "string" && organi.sonno.trim() ? organi.sonno.trim().slice(0, 80) : null;
     _organi.tempo = organi?.tempo === true; _organi.sapere = organi?.sapere === true; _organi.continuita = organi?.continuita === true; _organi.seguito = organi?.seguito === true; _organi.indice = organi?.indice === true; _organi.cancello = organi?.cancello === true; _organi.modo = organi?.modo === true; _organi.ricerca = organi?.ricerca === true; _organi.abitua = organi?.abitua === true; _organi.amigdala = organi?.amigdala === true; _organi.schede = organi?.schede === true; _organi.svelto = organi?.svelto === true; _organi.corte = organi?.corte === true; _organi.sonnet56 = organi?.sonnet56 === true; _organi.cinque = organi?.cinque === true; _organi.cingolo = organi?.cingolo === true; _organi.mente = organi?.mente === true; _organi.dopamina = organi?.dopamina === true; _organi.insula = organi?.insula === true && organi?.mente === true;
@@ -346,7 +347,7 @@ async function _portineria(req: Request, jarvis: (r: Request) => Response | Prom
       await Promise.race([Promise.all(_sottofondo.splice(0)), new Promise((ok) => setTimeout(ok, 3000))]);
       if (!secco) return new Response(testo, { status: risposta.status, headers: { "content-type": "application/x-ndjson; charset=utf-8" } });
       return _json({ stato: risposta.status, valida: !_prova.mancanti.length, mancanti: _prova.mancanti, richieste: _prova.richieste,
-        eventi: testo.split("\n").filter(Boolean).slice(0, 40), registro: _prova.registro });
+        eventi: testo.split("\n").filter(Boolean).slice(0, 40), registro: _prova.registro, ms: { claude: _prova.tempi ?? [], tutto: _DateVera.now() - (_prova.inizio ?? 0) } });
     } catch (e) { return _json({ errore: (e as Error).message }, 500); }
     finally { _spostamento = 0; _al = null; _prova = null; _organi.banco = true; _organi.cornice = true; _organi.regole = undefined; _organi.prova = undefined; _organi.notte = null; _organi.tempo = false; _organi.sapere = false; _organi.continuita = false; _organi.seguito = false; _organi.indice = false; }
   });

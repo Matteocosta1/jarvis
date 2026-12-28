@@ -432,4 +432,33 @@ Correzione a quanto scritto sopra per la v36: delle 295 frasi 175 non avevano il
 accanto alla frase 2,7 fatti in media invece dei 19,4 di JARVIS, e il testo da leggere è più corto (mediana 5.504 caratteri contro 7.036).
 
 Prove: `unita.ts` 98, `freno.ts` 28, `turni.py` 33, `giornata.py` 15 (una giornata e mezza, col database che si riempie da solo), `mese.ts` (150 mesi finti: nessun umore resta incastrato, il dispiacere al massimo 7 ore). Le vecchie: 27, 14, 21, 32, tutte.
-A organi spenti identico a JARVIS 225 su 225. Se le risposte siano davvero migliori lo dicono solo le prove con Claude vero: `prova30.py --tutto`, JARVIS contro il clone tutto acceso, 30 frasi, fra 1,2 e 1,8 $, solo col suo sì.
+A organi spenti identico a JARVIS 225 su 225. Se le risposte siano davvero migliori lo dicono solo le prove con Claude vero: `prova30.py --tutto`, JARVIS contro il clone tutto acceso, 30 frasi (approvata il 28 dic).
+
+### La vita vera (v38, 28 dic, notte)
+
+Fin qui il banco di prova mandava al cervello una richiesta più povera di quella del telefono. Ora `laboratorio/vero/telefono.py` rifà quella dell'app 16.0 (1) campo per campo: 94 strumenti (25 dell'iPhone), voce, ascolto libero, riga dello schermo
+(5.900 caratteri), tutta la conversazione di prima, le note che l'app scrive nella frase («ti ho interrotto mentre rispondevi a…»). E quando il cervello chiede uno strumento del telefono, un telefono finto risponde e il turno continua.
+
+| Prova, a zero dollari | Che cos'è | Esito |
+|---|---|---|
+| `vero/rivivi.py` | 320 frasi in 72 conversazioni intere, tutto acceso, lo stato passa da un giorno all'altro | 0 errori; 14 frasi fermate dal freno, tutte su numeri o azioni inventati apposta nel copione |
+| `rivivi.py spento` contro `puro` | la stessa cosa a organi spenti contro JARVIS | richieste identiche 320 su 320 (due differiscono per un codice a caso di JARVIS) |
+| (solo in laboratorio) | 749 frasi vere del 2–19 dicembre alla loro ora | 0 errori |
+| `vero/app_note.py` | interruzioni, «[aspetto]», «[silenzio]», risposta preparata e adottata, il corpo | 27 su 27 |
+| `vero/segnali.ts` | ogni modo di scrivere «[aspetto]» insieme alle due parole, a pezzi di 1, 3, 7 lettere | 80 su 80 |
+| `vero/esame_organi.py` | l'esame, solo i totali: la prova sta davanti a Claude? | clone 78 su 80, JARVIS 71 |
+
+Difetti usciti solo così, tutti corretti:
+
+1. **«[aspetto, neutro]»** (Claude mette insieme il segnale dell'ascolto e le due parole) veniva inghiottito: risposta vuota, e l'app avrebbe detto «non ho trovato nulla da dire» sopra di lui che stava ancora parlando. Nella vita vera «[aspetto]» esce 588 volte in 18 giorni.
+2. **Le reazioni imparate su 295 frasi non reggevano su frasi nuove.** Su 720 mai viste: critiche giuste 33 su cento, ora 100; complimenti trovati 74, ora 97. «Ti sta correggendo o è deluso»: JARVIS da solo 7 giuste su 33, ora 15 su 15. I numeri
+   «ora» sono misurati sulle stesse 720 su cui si è corretto: valgono come tetto, non come promessa.
+3. **I momenti pesanti**: ne riconosceva 4 su circa 15, ora 13. Un lessico solo (`SENTE_LITE`, `SENTE_GIU`, `SENTE_SALUTE` in `modo.ts`) al posto di uno per organo. Se parla del suo corpo tutti gli organi si fanno da parte (`senteCorpo`).
+4. **A chi va il merito**: «non ci sono le immagini» dopo un comando insegnava «le risposte corte non gli piacciono». Ora dopo un dato, un'azione o un lavoro la reazione muove l'umore ma non insegna: 11 mosse imparate invece di 24, 13 erano sbagliate.
+5. **Il freno e le promesse**: su 41 risposte vere che JARVIS stesso aveva segnato come promesse vuote ne fermava 19, 14 a torto. Ora 8, tutte giuste.
+6. **L'interruzione**: non può aver reagito a quello che non ha sentito (`menteUdita`), e la nota dell'app non è un indizio da cercare nella memoria.
+7. **I lutti** tornavano per una parola in comune (6 volte su 1.069, una accanto a un complimento): ora solo se se ne sta parlando.
+8. **«Oggi pomeriggio» e «ieri» per la stessa conversazione**, dopo mezzanotte: un calendario solo.
+9. **La nota «parla di un guasto»** di JARVIS era giusta 4 volte su 44: con la mente accesa serve un sintomo.
+
+`prova30.py` ora manda la richiesta vera, e il conto è salito: 2,2 $ invece di 1,2–1,8 (la richiesta del telefono pesa circa 82.000 token, come quelle misurate in JARVIS). I dati della prova stanno nel registro privato del clone, qui c'è solo il programma.

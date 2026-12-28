@@ -14,27 +14,31 @@ const INSULA_CORPO = insulaRe("cervell[oi]|build|version[ei]|funzion[ei]|correzi
 const INSULA_NUOVO = insulaRe("nuov[oaie]|appena|arrivat[oa]|installat[oa]|postat[oa]|caricat[oa]|mess[oa] su|aggiornat[oa]|cambiat[oa]|v ?\\d+|\\d{2,}");
 const INSULA_SENTE = insulaRe("come (?:ti senti|ti trovi|stai|va)|ti senti|ti piace|sei (?:contento|felice|più \\p{L}+|soddisfatto|fiero)|senti la differenza|lo senti|che (?:te ne pare|effetto (?:ti )?fa)");
 const INSULA_COME = insulaRe("come (?:stai|ti senti|ti trovi|te la passi|butta)|(?:e )?(?:tu|te)(?: jarvis)? (?:come (?:stai|ti senti|va)|tutto (?:bene|ok))|sei (?:contento|felice|triste|stanco|arrabbiato|offeso|geloso|fiero|emozionato|di (?:buon|cattivo) umore|giù)|che umore hai|ti (?:sono|è) mancat[oa]|ti senti (?:bene|meglio|male|solo)|come va(?! (?:il|la|lo|l|i|gli|le|con|col|a|in|sul|sulla|al|di|quel|quella|questo|questa)(?!\\p{L}))");
+const INSULA_OFFESO = insulaRe("ci sei rimasto (?:un po )?male|ci (?:resti|rimani) male|te la sei presa|ti sei offeso|mi sei sembrato (?:\\p{L}+ ){0,2}(?:strano|giù|triste|spento|stanco|diverso|nervoso|scarico)|ti (?:sento|vedo) (?:un po )?(?:strano|giù|triste|spento|scarico)");
 const INSULA_PROVI = insulaRe("(?:cosa|che cosa) (?:provi|senti)(?! (?:a|ad|per|che|dire|parlare)(?!\\p{L}))|provi (?:davvero |veramente )?(?:emozioni|sentimenti|qualcosa|dolore|gioia)|(?:hai|avere) (?:dei |delle )?(?:sentimenti|emozioni)|sei (?:cosciente|senziente)|hai (?:una )?coscienza");
 /// «Tutto bene», senza punto di domanda perché la voce non lo scrive: è una domanda se la frase è corta e JARVIS non gliel'aveva appena chiesto
 const INSULA_BENE = insulaRe("tutto (?:bene|ok|a posto)");
+const INSULA_LINEA = insulaRe("mi (?:senti|ricevi|ascolti)");   // «tutto bene, mi senti?» prova la linea
 function insulaChiede(frase: string, mia = ""): "" | "come" | "nuovo" | "provi" {
   const f = dopaPiano(frase); if (!f) return "";
   if (INSULA_PROVI.test(f)) return "provi";
+  // «ci sei rimasto male?», «mi sei sembrato strano»: glielo chiede eccome (passavano per chiacchiere)
+  if (INSULA_OFFESO.test(f)) return "come";
   if ((INSULA_SENTE.test(f) || INSULA_BENE.test(f)) && INSULA_CORPO.test(f) && INSULA_NUOVO.test(f)) return "nuovo";
   const chiesto = /\?\s*$/.test(String(mia).trim());
   if (INSULA_COME.test(f)) return "come";
-  return INSULA_BENE.test(f) && !chiesto && f.split(" ").length <= 7 && !/^(?:sì|si|no|ok|bene|dai|va bene|vabbè)(?!\p{L})/u.test(f) ? "come" : "";   // «sì sì tutto bene» è una risposta, non una domanda
+  return INSULA_BENE.test(f) && !chiesto && !INSULA_LINEA.test(f) && f.split(" ").length <= 7 && !/^(?:sì|si|no|ok|bene|dai|va bene|vabbè)(?!\p{L})/u.test(f) ? "come" : "";   // «sì sì tutto bene» è una risposta, non una domanda
 }
 const insulaGiorno = (t: number) => new Intl.DateTimeFormat("sv-SE", { timeZone: "Europe/Rome" }).format(new Date(t));
 const insulaOra = (t: number) => Number(new Intl.DateTimeFormat("it-IT", { timeZone: "Europe/Rome", hour: "2-digit", hourCycle: "h23" }).format(new Date(t)));
-/// Quando è successo, detto come lo direbbe una persona
+/// Quando è successo, detto come lo direbbe una persona. Il giorno è quello del calendario, come in [Conversazioni precedenti: (ieri, lun 30 nov 16:28)…]: prima la notte apparteneva al giorno prima, e all'una e mezza
+/// la stessa conversazione era «ieri» in una riga e «oggi pomeriggio» nell'altra (trovato rivivendo le conversazioni vere, 28 dic)
+const INSULA_ORE = ["", "un'ora", "due ore", "tre ore"];
 function insulaQuando(t: number, adesso: number): string {
-  const m = Math.round((adesso - t) / 60_000), o = insulaOra(t), parte = o < 5 ? "notte" : o < 13 ? "mattina" : o < 18 ? "pomeriggio" : "sera";
-  if (m < 12) return "poco fa"; if (m < 50) return "mezz'ora fa"; if (m < 100) return "un'ora fa";
-  // la notte appartiene al giorno di prima: alle 9 del mattino «stanotte» vuol dire quella appena passata
-  const g = Math.round((Date.parse(insulaGiorno(adesso - 5 * 3600_000)) - Date.parse(insulaGiorno(t - 5 * 3600_000))) / 86400_000);
-  if (parte === "notte") return g === 0 || (g === 1 && insulaOra(adesso) >= 5) ? "stanotte" : g <= 2 ? "l'altra notte" : "qualche giorno fa";
-  return g === 0 ? (parte === "mattina" ? "stamattina" : parte === "pomeriggio" ? "oggi pomeriggio" : "stasera") : g === 1 ? `ieri ${parte}` : g === 2 ? "l'altro ieri" : "qualche giorno fa";
+  const m = Math.round((adesso - t) / 60_000), h = Math.round(m / 60), o = insulaOra(t), parte = o < 5 ? "notte" : o < 13 ? "mattina" : o < 18 ? "pomeriggio" : "sera";
+  if (m < 12) return "poco fa"; if (m < 45) return "mezz'ora fa"; if (h <= 3) return `${INSULA_ORE[Math.max(1, h)]} fa`;
+  const g = Math.round((Date.parse(insulaGiorno(adesso)) - Date.parse(insulaGiorno(t))) / 86400_000);
+  return g <= 0 ? (parte === "notte" ? "stanotte" : parte === "mattina" ? "stamattina" : parte === "pomeriggio" ? "oggi pomeriggio" : "stasera") : g === 1 ? `ieri ${parte}` : g === 2 ? "l'altro ieri" : "qualche giorno fa";
 }
 /// I fatti che muovono l'umore: le sue reazioni (con la sorpresa: un complimento atteso muove meno di uno inatteso), come stava lui, il ritorno dopo tante ore
 function insulaEventi(stati: MenteRiga[], premi: DopaRiga[], adesso: number, torna = 0, inizio = adesso): InsulaFatto[] {
@@ -43,8 +47,8 @@ function insulaEventi(stati: MenteRiga[], premi: DopaRiga[], adesso: number, tor
   for (const r of premi) {
     const sorpresa = r.premio - attesa; attesa += .15 * sorpresa; if (r.quando < da || r.quando > adesso || !r.premio) continue;
     const battuta = r.mosse?.includes("battuta"); if (r.premio > 0) for (const x of o) if (x.s < 0) x.s *= INSULA.perdona;
-    o.push({ quando: r.quando, tipo: "reazione", s: Math.max(-1, Math.min(1, sorpresa / 2)), nome: r.premio > 0 ? (battuta ? "di buon umore" : "soddisfatto") : "dispiaciuto",
-      perche: r.premio > 0 ? (battuta ? "una tua battuta gli è piaciuta" : r.lode ? "ti ha fatto un complimento" : r.premio > 1 ? "una tua risposta gli è piaciuta" : "una tua risposta gli è andata a genio") : r.premio < -1 ? "hai sbagliato una risposta e te l'ha detto" : "una tua risposta non gli è andata bene" });
+    o.push({ quando: r.quando, tipo: "reazione", s: Math.max(-1, Math.min(1, sorpresa / 2)), nome: r.premio > 0 ? (r.bene ? "contento" : battuta ? "di buon umore" : "soddisfatto") : "dispiaciuto",
+      perche: r.premio > 0 ? (r.bene ? "ti ha detto una cosa affettuosa" : battuta ? "una tua battuta gli è piaciuta" : r.lode ? "ti ha fatto un complimento" : r.premio > 1 ? "una tua risposta gli è piaciuta" : "una tua risposta gli è andata a genio") : r.premio < -1 ? "hai sbagliato una risposta e te l'ha detto" : "una tua risposta non gli è andata bene" });
   }
   // come sta lui conta solo per l'ultima volta che si è capito: chi vuole bene si preoccupa finché non sa che è passata, poi si tranquillizza
   const L = stati.filter((s) => s.quando >= da && s.quando <= adesso && (MENTE_GIU.has(s.sta) || MENTE_SU.has(s.sta))), u = L.at(-1), p = u && [...L].reverse().find((s) => s.quando < u.quando && MENTE_GIU.has(s.sta) !== MENTE_GIU.has(u.sta));
@@ -123,10 +127,15 @@ const INSULA_NIENTE: InsulaTurno = { riga: "", umore: { v: 0, nome: "sereno", pe
 /// La riga di JARVIS su sé stesso. Si vede quando il signore gli chiede come sta; altrimenti solo se l'umore è forte e il momento è di chiacchiera, e allora resta sotto
 async function insulaTurno(x: { frase: string; prima: string; mia: string; adesso: number; stati: MenteRiga[]; premi: DopaRiga[]; luiGiu: boolean; luiTriste?: boolean; luiSu?: boolean; primo: boolean; inizio?: number }, vitaP: Promise<InsulaVita> | null): Promise<InsulaTurno> {
   const chiede = insulaChiede(x.frase, x.mia), piana = amPulita(x.frase);
-  if (AM_CRISI.test(piana)) return INSULA_NIENTE;
+  if (AM_CRISI.test(piana) || SENTE_SALUTE.test(piana)) return INSULA_NIENTE;
   // se adesso lui è su, il pensiero di prima è passato: diventa sollievo. Con «in pensiero» accanto a «si è tirato su, non ricordargli com'era» due organi dicevano il contrario
   const passato = (E: InsulaFatto[]) => !x.luiSu ? E : E.map((f) => f.tipo === "lui" && f.s < 0 ? { ...f, quando: x.adesso, s: .6, nome: "sollevato", perche: "prima lo sentivi giù e adesso sta meglio" } : f);
   const dillo = (u: InsulaUmore) => `${u.nome}${u.perche ? ` (${u.perche})` : ""}${u.misto ? `, e insieme ${u.misto}` : ""}`;
+  if (chiede && INSULA_OFFESO.test(piana)) {
+    // gli chiede se c'è rimasto male: conta quello che si sono appena detti, non la giornata. E la regola sua è che il muso non lo fa
+    const colpo = [...x.premi].reverse().find((r) => x.adesso - r.quando < 60 * 60_000 && r.premio < 0);
+    if (colpo) return { umore: { v: -.3, nome: "dispiaciuto", perche: "una tua risposta non gli è andata bene", misto: "" }, chiede, riga: `\n[Tu adesso: un attimo ci sei rimasto (${colpo.premio < -1 ? "te l'ha detto secco" : "la risposta non gli era piaciuta"}, ${insulaQuando(colpo.quando, x.adesso)}), ma ti è già passata: niente muso e niente racconti.]` };
+  }
   if (chiede) {
     // se adesso è giù lui, JARVIS sta in pensiero per lui e basta: niente «e insieme di buon umore», niente racconti, e la parola torna subito a lui
     if (x.luiTriste) return { umore: { v: -.7, nome: "in pensiero", perche: "adesso è giù lui", misto: "" }, chiede, riga: "\n[Tu adesso: in pensiero per lui. Di te mezza frase, poi torni a lui.]" };
