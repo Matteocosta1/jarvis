@@ -12,10 +12,12 @@ const amRe = (s: string, f = "u") => new RegExp(`(?<!\\p{L})(?:${s})(?!\\p{L})`,
 const AM_CRISI = amRe("voglio morire|morire davvero|farla finita|farmi del male|suicid\\p{L}*|ammazzarmi|non voglio più vivere|panico|non respiro|dolore al petto|mi fa male il petto|sto svenendo|chiama(?:te)? (?:il )?(?:112|118)|pronto soccorso");
 const AM_COME = amRe("come (?:sto|mi vedi|mi trovi)(?= secondo| oggi| in questi| ultimamente|$)|secondo te come sto");
 const AM_PESA = amRe("giornat[ae] (?:pesant[ei]|dur[ae]|stort[ae]|difficil[ei]|brutt[ae]|no)|(?:sono|mi sento|sto) (?:\\p{L}+ ){0,2}(?:preoccupat[oa]|agitat[oa]|nervos[oa]|trist[ei]|abbattut[oa]|demoralizzat[oa]|sfinit[oa])|non ce la faccio più|ho (?:un po di )?ansia");
+/// Racconta di adesso, non di una volta: un ricordo caro è un'altra cosa, e i guai di questi giorni lì non c'entrano (28 dic, rivivendo 295 frasi vere)
+const AM_ADESSO = amRe("mi gira(?:no)? (?:il|le)|sono (?:\\p{L}+ ){0,2}(?:incazzat|arrabbiat|delus|trist|nervos|preoccupat)\\p{L}*|(?:ho|abbiamo) litigato|ci siamo (?:lasciati|litigati)|mi (?:manca|mancano|ha fatto male|sento solo|mette tristezza|preoccupa)|più tristezza|sto male|le cose con (?!calma|ordine|metodo|attenzione)\\p{L}+");
 /// Quello che racconta di allora («una volta ero stanco morto») e «mi dispiace» detto per cortesia non dicono come sta adesso.
 const AM_NON_ORA = /(?<!\p{L})(?:(?:ero|eravamo|stavo)(?!\p{L})[^.!?]{0,40}|mi dispiace(?!\p{L}))/giu;
 const AM_CATTIVO = /stanc|pesant|\bdur[ao]|giù|nervos|innervos|agitat|frustrat|trist|delus|arrabb|preoccup|confus|affrant|abbattut/i;
-const AM_MOTIVO = /litig|(?<!\p{L})lite(?!\p{L})|discuss|bloccat|dormit|notte in bianco|notte (?:spezzata|corta)|stanc|pesant|giornata dura|delus|perdita|saltat|annullat|rifiut|preoccup|nervos|arrabb|non riesc|(?<!\p{L})male(?!\p{L})|trasloc/iu;
+const AM_MOTIVO = /litig|(?<!\p{L})lite(?!\p{L})|discuss|(?<!(?:schermo|telefono|iphone|display|computer|mac|build|conversazione|app|notifiche) )bloccat|dormit|notte in bianco|notte (?:spezzata|corta)|stanc|pesant|giornata dura|delus|perdita|saltat|annullat|rifiut|preoccup|nervos|arrabb|non riesc|(?<!\p{L})male(?!\p{L})|trasloc/iu;
 const amCorta = (t: string, n: number) => { const s = t.replace(/\s+/g, " ").trim(); if (s.length <= n) return s; const k = s.slice(0, n), p = Math.max(k.lastIndexOf(". "), k.lastIndexOf("; "), k.lastIndexOf(", ")); return `${(p > n * .45 ? k.slice(0, p) : k.slice(0, k.lastIndexOf(" "))).trim()}…`; };
 /// Le persone nominate: per la carica non si tira in ballo chi c'entra col guaio di adesso (se ha appena discusso con qualcuno, niente cinema con quella persona).
 const amNomi = (t: string) => [...t.matchAll(/(?<=\p{Ll}[,;:]? )\p{Lu}\p{Ll}{2,}/gu)].map((x) => x[0].toLowerCase()).filter((x) => !["alessandro", "jarvis"].includes(x));
@@ -23,9 +25,11 @@ const amNominata = (perche: string, parole: string[]) => amNomi(perche).some((n)
 /// Parla di come sta? «stanco» e «racconta» sono le situazioni dell'organo 7; qui in più chi chiede «come sto secondo te» e le giornate pesanti. Vale anche per la frase dopo.
 function amMomento(frase: string, prima = "", voceGiu = false): "come" | "pesa" | "carica" | null {
   if (AM_CRISI.test(amPulita(frase)) || AM_CRISI.test(amPulita(prima))) return null;
-  const f = frase.replace(AM_NON_ORA, " "), p = prima.replace(AM_NON_ORA, " "), dice = (t: string, q = "") => AM_PESA.test(amPulita(t)) || modoDi(t, q).some((s) => s === "stanco" || s === "racconta");
+  const f = frase.replace(AM_NON_ORA, " "), p = prima.replace(AM_NON_ORA, " "), dice = (t: string, q = "") => AM_PESA.test(amPulita(t)) || AM_ADESSO.test(amPulita(t)) || modoDi(t, q).includes("stanco");
   if (AM_COME.test(amPulita(f))) return "come";
   if (modoDi(frase).includes("carica")) return "carica";
+  // un comando, una domanda secca, un pezzo di parola o uno scherzo non sono il momento di tirare fuori i giorni pesanti, anche se la frase prima lo era
+  const ora = modoDi(frase); if (!menteChiede(frase) || amPulita(f).length < 3 || ((ora.includes("scherzo") || ora.includes("complimento")) && !AM_PESA.test(amPulita(f)))) return null;
   return amPulita(f) && (dice(f, p) || (p && dice(p)) || voceGiu) ? "pesa" : null;   // `voceGiu`: lo dice la voce di adesso (organo 15), anche se le parole no. Come stava prima non basta: se ha cambiato discorso, i giorni pesanti non si tirano di nuovo in ballo
 }
 async function amigdala(frase: string, prima: string, giaDavanti: string, riservatoOk: boolean, giro: string | null, voceGiu = false): Promise<string> {

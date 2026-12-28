@@ -1,0 +1,2 @@
+const V=["ok buonanotte jarvis","Notte Jarvis","ok notte","buona notte","vabbè a domani","ci sentiamo dopo","ciao Jarvis a dopo","dai vado a dormire","ora stacco","devo andare"],F=["vado al bar, tutta la notte ho lavorato","mi piacciono i discorsi della notte","Come sto secondo te","mi dai la carica","apri la tab"];
+let ok=0; for (const f of V) if (CING_SALUTA.test(cingPiano(f))) ok++; else console.log("PERSO",f); for (const f of F) if (!CING_SALUTA.test(cingPiano(f))) ok++; else console.log("DI TROPPO",f); console.log(ok,"su",V.length+F.length);

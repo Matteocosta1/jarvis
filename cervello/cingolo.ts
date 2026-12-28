@@ -15,6 +15,8 @@ const cingParlato = (t: string) => String(t ?? "").replace(/\[[a-z][a-z \-]{0,23
 const CING_TU = /(?<![\p{L}'])(?:ti|tu|tuo|tua|tuoi|tue|hai|vuoi|puoi|dimmi|dimmelo|dammi|dicevi|avevi|eri|sai|fai|scusami|fermati|riposati|calmati|copriti|muoviti|siediti|sbrigati|te (?:lo|la|li|le|ne|l')|(?:dir|dar|far|veder|sentir|aiutar|portar|mandar|chiamar|voler|creder|lasciar|ricordar|spiegar|mostrar|seguir|disturbar|svegliar|scriver|risponder|preparar|cercar|trovar|metter|parlar|raccontar|preoccupar|goder|fermar|riposar|coprir|aspettar)ti)(?![\p{L}'])|(?<![\p{L}'])te l'(?=\p{L})/iu;
 /// «Anche lei per me, fratello.»: quella parola è del signore, JARVIS lo chiama solo «Sir». Si corregge al volo, senza rifare la frase
 const cingAggiusta = (f: string, giaSir: boolean) => f.replace(/,\s*(?:fratello|fratè|bro|capo|amico mio)(?=\s*(?:[.!?…,;:]|$))/iu, giaSir || /\bSir\b/.test(f) ? "" : ", Sir");
+/// Si sta congedando davvero: per togliere una domanda non basta che Claude abbia letto «chiudere», lo devono dire anche le parole (28 dic: con l'etichetta sbagliata sarebbero sparite 29 domande buone su 96)
+const CING_SALUTA = /^\W*(?:(?:ok|allora|dai|bene|va bene)\W+)*notte\b(?=\W*(?:jarvis|j|jay|fratello)?\W*$)|\b(?:buona ?notte|a (?:dopo|domani|presto|stasera|piu tardi)|ci (?:sentiamo|vediamo|aggiorniamo|risentiamo)|ciao|ti saluto|(?:vado|ora) a (?:letto|dormire|nanna)|vado a dormire|dormo|stacco|chiud(?:o|iamo)|basta cosi|buon riposo|devo andare|scappo)\b/;
 const CING_CAUTO = /\b(?:forse|credo|penso|mi pare|mi sembra|mi sa|a occhio|a naso|circa|piu o meno|direi|scommett\w*|immagin\w*|suppong\w*|probabil\w*|se non sbaglio|se ricordo bene|ipotesi|chissa|magari|quasi|sara|saranno)\b/;
 const CING_UNITA: Record<string, number> = { due: 2, tre: 3, quattro: 4, cinque: 5, sei: 6, sette: 7, otto: 8, nove: 9, dieci: 10, undici: 11, dodici: 12, tredici: 13, quattordici: 14, quindici: 15, sedici: 16, diciassette: 17, diciotto: 18, diciannove: 19, venti: 20, trenta: 30, quaranta: 40, cinquanta: 50, sessanta: 60, settanta: 70, ottanta: 80, novanta: 90, cento: 100, mille: 1000 };
 const CING_DECINE = ["venti", "trenta", "quaranta", "cinquanta", "sessanta", "settanta", "ottanta", "novanta"];
@@ -54,7 +56,7 @@ function cingoloGuarda(frase: string, c: CingoloMomento, prima: boolean): Cingol
   const d = s.match(CING_DENTRO); if (d) o.push({ che: "riscrivi", perche: "dentro", cosa: d[0], spiega: `«${d[0].trim()}» è una cosa di dentro: a lui si dice il fatto e basta` });
   // quello che vuole l'ha appena scritto Claude stesso (organo 15): dopo un saluto niente domande, a chi vuole solo essere ascoltato niente consigli in coda. Salute e sicurezza restano sempre
   if (!prima && c.vuole && !/medic|pronto soccorso|guardia|112|118|dottor|respir|petto|spina|corrente|scossa|\bgas\b|fuoco|guid(?:a|i|are)\b|cintur/.test(s)) {
-    if (c.vuole === "chiudere" && domanda) o.push({ che: "togli", perche: "momento", cosa: "domanda dopo un saluto", spiega: "ti ha salutato" });
+    if (c.vuole === "chiudere" && domanda && CING_SALUTA.test(cingPiano(c.sua))) o.push({ che: "togli", perche: "momento", cosa: "domanda dopo un saluto", spiega: "ti ha salutato" });
     else if ((c.vuole === "ascolto" || c.vuole === "continua") && !domanda && dopaMossa(p).includes("consiglio")) o.push({ che: "togli", perche: "momento", cosa: "consiglio non chiesto", spiega: "voleva essere ascoltato, non un consiglio" });
   }
   // ripete quasi alla lettera una frase sua di poco fa. Mai sulla prima frase: se lui rifà la domanda, la risposta è giustamente la stessa
@@ -66,7 +68,7 @@ function cingoloGuarda(frase: string, c: CingoloMomento, prima: boolean): Cingol
     }
   }
   if (cauto || domanda) return o;   // un'ipotesi o una domanda non affermano niente: sotto ci sono solo i fatti
-  const a = s.match(CING_PROMESSA); if (a && !c.strumenti.length && !/\bse\b/.test(s) && !cingFatta(a[0], c.davanti)) o.push({ che: "riscrivi", perche: "azione", cosa: a[0].trim(), spiega: `dici «${a[0].trim()}» ma in questo turno non hai usato nessuno strumento: o lo fai adesso, o dici che non è fatto` });
+  const a = s.match(CING_PROMESSA); if (a && !c.strumenti.length && !/\bse\b/.test(s) && !(c.vuole === "scherzo" && /\bme l[oaie] segno\b/.test(s)) && !cingFatta(a[0], c.davanti)) o.push({ che: "riscrivi", perche: "azione", cosa: a[0].trim(), spiega: `dici «${a[0].trim()}» ma in questo turno non hai usato nessuno strumento: o lo fai adesso, o dici che non è fatto` });
   const t = c.ora ? s.match(CING_ORA) : null;
   if (t && c.ora) {
     const h = /\d/.test(t[1]) ? Number(t[1]) : t[1] === "una" ? 1 : cingParolaNumero(t[1]), m = t[2] === "mezza" ? 30 : t[2] === "un quarto" ? 15 : Number(t[2] ?? 0);
@@ -101,7 +103,7 @@ function cingSpiegato(n: number, N: number[]): boolean {
   return M.some((a, i) => M.some((b, k) => k > i && (eq(a + b) || eq(Math.abs(a - b)))));
 }
 /// Il freno di un turno. Riceve il testo a pezzi e ridà solo frasi già controllate.
-function cingoloNuovo(momento: () => CingoloMomento) {
+function cingoloNuovo(momento: () => CingoloMomento, giaRifatta = false) {   // `giaRifatta`: in questo turno si è già riscritto una volta, prima di passare dal telefono
   let coda = "", dette = "", quante = 0, giri = 0, ritocchi = 0, tolta = false, m: CingoloMomento | null = null, linea = new AbortController();
   let presa: { frase: string; perche: CingoloFermo[] } | null = null;
   const registro: { frase: string; perche: string; che: string }[] = [], saltate: string[] = [];
@@ -115,7 +117,7 @@ function cingoloNuovo(momento: () => CingoloMomento) {
     try { m ??= momento(); E = cingoloGuarda(frase, m, quante === 0); } catch (e) { console.log(`cingolo: ${(e as Error).message}`); }   // un difetto del freno non deve mai fermare la voce
     const e = E.find((x) => x.che === "riscrivi") ?? E[0];
     if (e) {
-      const che = e.che === "riscrivi" ? (giri < 1 ? "riscrivi" : quante ? "togli" : "passa") : "togli";
+      const che = e.che === "riscrivi" ? (giri < 1 && !giaRifatta ? "riscrivi" : quante ? "togli" : "passa") : "togli";
       registro.push({ frase: frase.trim().slice(0, 300), perche: E.map((x) => x.perche).join(","), che });
       if (che === "riscrivi") { presa = { frase: frase.trim(), perche: E }; linea.abort(); return ""; }
       if (che === "togli") { saltate.push(frase); tolta = true; return ""; }
@@ -138,6 +140,12 @@ function cingoloNuovo(momento: () => CingoloMomento) {
     },
   };
 }
+/// A turno finito la nota del freno si toglie: sta in coda alla frase del signore e, se restasse, la giornata e i ricordi la prenderebbero per parole sue (28 dic)
+const cingPulisci = (lavoro: any[]): any[] => lavoro.map((m) => {
+  if (m?.role !== "user" || !Array.isArray(m.content)) return m;
+  const c = m.content.filter((b: any) => !(b?.type === "text" && String(b.text).startsWith("[Ti sei fermato prima di dire: "))); if (c.length === m.content.length) return m;
+  return { ...m, content: c.length === 1 && c[0].type === "text" && Object.keys(c[0]).length === 2 ? c[0].text : c };
+});
 /// Le parole che non vuole più sentire stanno nella tabella del modo (è roba sua, non sta nel codice): peso 2 = mai, 1 = di rado
 const cingoloParole = async (): Promise<CingParola[]> => (await modoRighe()).filter((x) => x.situazione === "parola").map((x) => ({ testo: x.testo, mai: x.peso >= 2 }));
 /// Quello che Claude ha davanti in questo turno, e quello che ha già detto lui

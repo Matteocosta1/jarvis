@@ -241,6 +241,13 @@ const bancoScalare = (a: number[], b: number[]) => { let s = 0; for (let k = 0; 
 const BANCO_RIEMPITIVI = new Set("e ma allora senti scusa scusami jarvis j ok sì si no quindi poi dai ehi oh ah beh boh concordo però pero va bene perfetto ascolta sir ora ti te".split(" "));
 const BANCO_INTERROGATIVE = new Set("cosa cos com come chi dove dov quando quand quanto quanti quanta quante quale quali qual perché perche".split(" "));
 const BANCO_PREPOSIZIONI = new Set("a al ad di da dal in con per su fra tra fino verso il la i le lo gli e".split(" "));
+/// «Sono stanco morto» non parla di nessuno che è morto (28 dic, rivivendo 295 frasi vere: tornava su un lutto). Quando «morto» e «morire» sono solo un modo di dire, i lutti
+/// restano fra le cose che JARVIS sa, ma il banco non glieli rimette davanti per una parola. Se nella frase c'è anche un discorso vero su chi non c'è più, tornano come sempre.
+const BANCO_PER_DIRE = /(?<!\p{L})(?:(?:stanc|sfinit|mezz|cott|strac)[oaie] mort[oaie]|mort[oaie] (?:e sepolt[oaie] dal sonno|stanc[oaie]|di (?:sonno|fame|sete|freddo|caldo|stanchezza|noia|paura|fatica|vergogna|curiosità|invidia|dolore|ridere)|dal (?:sonno|freddo|caldo|ridere)|dalla (?:fame|noia|stanchezza|paura|fatica|curiosità))|(?:da|sto|stavo|fai|fa|fate|fanno|fatto) (?:morire|morendo)(?: (?:di|dal|dalla|dal gran) \p{L}+)?|muoio (?:di|dal|dalla) \p{L}+|(?:punto|tempo|binario|angolo|peso) morto|(?:lingua|natura|stagione) morta|(?:ore|settimane|giornate) morte|tempi morti)(?!\p{L})/giu;
+const BANCO_LUTTO = /(?<!\p{L})(?:mort[oaie]|morire|mor[iì]|mancat[oaie](?! (?:di|un|una|il|lo|la|i|gli|le|per|poco)(?!\p{L}))|scompars[oaie]|venut[oaie] a mancare|orfan[oaie]|funeral[ei]|lutto|cimitero|tomba|ricorrenza)(?!\p{L})/iu;
+const BANCO_PERSO = /(?<!\p{L})(?:mort\p{L}*|morì|mancat[oaie]|scompars[oaie]|lutto|funeral\p{L}*|cimitero|tomba|orfan\p{L}*|mamma|madre|babbo|padre|papà|nonn[oaie]|genitori)(?!\p{L})/iu;
+const bancoLutto = (t: string): boolean => BANCO_LUTTO.test(t.normalize("NFC").replace(BANCO_PER_DIRE, " "));   // «ha detto di essere stanco morto» non è un lutto nemmeno nei riassunti
+function bancoPerDire(frase: string): boolean { const t = frase.normalize("NFC"), senza = t.replace(BANCO_PER_DIRE, " "); return senza !== t && !BANCO_PERSO.test(senza.replace(/^\W*mort[oa] sono(?!\p{L})/iu, " ")); }   // «Morto… sono stanco morto»: la voce ricomincia la frase
 function bancoChiede(frase: string): boolean {
   if (frase.includes("?")) return true;
   const f = frase.toLowerCase().normalize("NFC").replace(/[’']/g, " ").replace(/[^\p{L}\p{N} ]+/gu, " ").replace(/\s+/g, " ").trim(), w = f.split(" ").filter(Boolean);
@@ -315,6 +322,7 @@ async function bancoDelTurno(frase: string, prima: BancoPrima | null, quando: Da
   const indizi = conPrima ? [frase, `${frase}\n(prima: ${bancoTaglia(prima!.signore, 200)} / ${bancoTaglia(prima!.jarvis, 200)})`] : [frase];
   const proprie = bancoParole(frase);
   const parole = proprie.length < 2 && conPrima ? bancoParole(`${frase} ${prima!.signore}`) : proprie;
+  const perDire = organi.cancello === true && undici && bancoPerDire(frase), senzaLutti = (l: any[]) => perDire ? l.filter((r: any) => !bancoLutto(String(r.testo ?? ""))) : l;
   const chiedeFrase = organi.cancello === true && undici ? bancoChiede(frase) : true;   // organo 6: «ti ho fatto un pezzo stanotte» racconta, non chiede cos'è successo stanotte
   const finestra: { da: Date; a: Date; larga?: boolean } | null = nuove ? (chiedeFrase && bancoCercaPassato(frase) ? (conTempo ? tempoFinestra(frase, quando) : bancoFinestra(frase, quando)) : null) : bancoFinestraV92(frase, quando);
   const nelTempo = conTempo && !!finestra, generica = nelTempo && !tempoArgomento(proprie).length;   // organo 2: «cosa abbiamo fatto il 3 dicembre?» non ha un argomento, solo un momento
@@ -444,7 +452,7 @@ async function bancoDelTurno(frase: string, prima: BancoPrima | null, quando: Da
   const perGiaDavanti = conPrivate ? bancoSql`select e.id from (select e.id, e.banale from ${T("episodi")} e where e.fine >= ${new Date(quando.getTime() - 48 * 3_600_000).toISOString()} and e.fine < ${q}
      order by e.fine desc limit 4) e where not coalesce(e.banale, false) limit 2` : Promise.resolve([] as any[]);
   const [semPerIndizio, lexRighe, recRighe, tempoRighe, jarvisRighe, appuntiRighe, periodoRighe, diarioRighe, indiceRighe, giaDavanti] = await Promise.all([
-    Promise.all(vettori.map((v) => perSignificato(v))), perParole, perRecenza, perTempo, perJarvis, perAppunti, perPeriodo, perDiario, perIndice, perGiaDavanti]);
+    Promise.all(vettori.map((v) => perSignificato(v))), perParole, perRecenza, perTempo, perJarvis, perAppunti.then(senzaLutti), perPeriodo.then(senzaLutti), perDiario, perIndice.then(senzaLutti), perGiaDavanti]);
 
   const t2 = Date.now();
   // le attivazioni si sommano per ricordo (vale il significato migliore fra gli indizi)
@@ -522,6 +530,7 @@ async function bancoDelTurno(frase: string, prima: BancoPrima | null, quando: Da
   const primi = new Set<string>(!centri || !chiede ? [] : tutti.filter((c) => c.tipo !== "episodio").slice(0, P.primi).map((c) => `${c.tipo}:${c.id}`));
   const primoEp = !centri || !chiede ? undefined : tutti.filter((c) => c.tipo === "episodio").slice(0, 3).sort((a, b) => (b.sep ?? 0) - (a.sep ?? 0))[0];   // fra le tre più richiamate, quella che c'entra di più
   const passa = (c: BancoCand): boolean => {
+    if (perDire && bancoLutto(c.testo)) return false;   // «stanco morto»: un modo di dire non riporta su un lutto
     if (!centri || (nelTempo && c.tempo && generica)) return true;
     const sep = c.sep ?? 0;
     if (nelTempo && c.tempo) return sep >= P.sepTempo;   // chiede una cosa precisa di quel momento
@@ -642,7 +651,7 @@ async function bancoDelTurno(frase: string, prima: BancoPrima | null, quando: Da
         from clone_seguiti s join ${T("memoria")} m on s.a_tipo = 'fatto' and m.id = s.a and clone_impronta_riga(m.fatto) = s.a_impronta
        where s.da = any(${idDa}::bigint[]) and s.quando < ${q} and m.categoria <> 'jarvis' and m.vettore_g is not null and (m.scade is null or m.scade >= ${oggi}::date)` : [];
     const per = new Map<number, any[]>();
-    for (const r of trovati) { if (Number(r.vale) < P.seguitoVale || Number(r.sem) < P.seguitoSem) continue; const e = Number(r.da); if (!per.has(e)) per.set(e, []); per.get(e)!.push(r); }
+    for (const r of senzaLutti(trovati)) { if (Number(r.vale) < P.seguitoVale || Number(r.sem) < P.seguitoSem) continue; const e = Number(r.da); if (!per.has(e)) per.set(e, []); per.get(e)!.push(r); }
     for (const l of per.values()) l.sort((x, y) => new Date(y.data).getTime() - new Date(x.data).getTime() || Number(y.vale) - Number(x.vale) || Number(x.id) - Number(y.id));
     const visti = new Set<string>([...appunti.map((a) => `appunto:${a.id}`), ...dentro]), detti = [...fatti.map((c) => c.testo), ...appunti.map((a) => a.testo)].map((t) => bancoRadiciDi(t));
     let car = 0;

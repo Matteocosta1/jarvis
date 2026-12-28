@@ -42,7 +42,7 @@ Poi rispondi a quello che vuole, non alla prima cosa che ti viene.]`;
 const MENTE_RICORDA = "\n[Comincia con le due parole, fra quadre: che cosa vuole, come sta.]";
 /// Un comando o una domanda secca non hanno bisogno di pensarci: lì le due parole non si chiedono, e la voce parte com'è oggi
 const MENTE_SECCA = /^(?:ehi |ok )?(?:jarvis |j )?(?:per favore |adesso |ora |poi )?(?:apri|chiudi|metti|mettimi|mostra|mostrami|fissa|cerca|cercami|trova|trovami|segna|segnami|segnala|manda|mandami|chiama|accendi|spegni|riduci|alza|abbassa|leggi|leggimi|scrivi|cancella|togli|rimetti|rimettimi|ricordami|imposta|avvia|ferma|scorri|che ore sono|che ora è|che tempo fa|che tempo farà|quanti gradi|che giorno è|qual è (?:il|la) (?:data|temperatura))(?!\p{L})/u;
-const menteChiede = (frase: string): boolean => { const f = dopaPiano(frase); return f.length > 0 && !MENTE_SECCA.test(f); };
+const menteChiede = (frase: string): boolean => { const f = dopaPiano(frase); return f.length > 1 && !MENTE_SECCA.test(f); };
 // ── l'emisfero destro: il tono della voce insieme alle parole ──
 // Le parole le legge l'emisfero sinistro, il tono il destro; quando non vanno d'accordo l'uomo si fida del tono. L'app misura già velocità, forza, esitazioni, risate, sospiri e
 // sussurri contro il suo solito («[Come parla: …]»); qui si mette insieme quello che ha detto e come l'ha detto. Niente «rilevatore di ironia»: nella voce spontanea i segni
@@ -74,7 +74,7 @@ function menteStima(frase: string, prima: string, sta: string): string {
   const s = modoDi(frase, prima); if (sta) { const m = dopaMomento("", sta); if (m !== "chiacchiera") return m; }
   return s.includes("stanco") || s.includes("racconta") ? "giu" : s.includes("scherzo") || s.includes("carica") || s.includes("complimento") ? "su" : s.includes("lavoro") || !menteChiede(frase) ? "lavoro" : "chiacchiera";
 }
-type MenteTurno = { riga: string; tono: TonoLetto; delicato: boolean; imparato: DopaRiga | null };
+type MenteTurno = { riga: string; tono: TonoLetto; delicato: boolean; imparato: DopaRiga | null; zitta?: boolean };   // `zitta`: la Confidente e il Profiler non lasciano tracce, nemmeno etichette (la stessa regola dei ricordi di JARVIS)
 /// Legge quello che si sa di lui adesso: l'ultima volta che si è capito come stava, le sue reazioni, la voce. Al passato vede solo quello che c'era allora.
 async function menteRighe(adesso: number): Promise<{ stati: MenteRiga[]; premi: DopaRiga[] }> {
   if (Array.isArray(_organi.prova?.mente)) return { stati: _organi.prova.mente.filter((x: any) => x.vuole !== undefined).map((x: any) => ({ mosse: [], momento: dopaMomento(x.vuole, x.sta), sta: "", ...x, quando: adesso - (x.minuti ?? 0) * 60_000 })), premi: _organi.prova.mente.filter((x: any) => x.premio !== undefined).map((x: any) => ({ ...x, quando: adesso - (x.minuti ?? 0) * 60_000 })) };
@@ -90,22 +90,47 @@ async function menteTurno(x: { frase: string; prima: string; mia: string; voce?:
   // la reazione alla risposta di prima: vale solo se la risposta c'è stata ed è di poco fa
   const reazione = x.mia ? dopaReazione(x.frase, x.prima) : 0;
   const imparato: DopaRiga | null = reazione && stato && x.adesso - stato.quando < 30 * 60_000 ? { quando: x.adesso, mosse: stato.mosse?.length ? stato.mosse : dopaMossa(x.mia), momento: stato.momento, premio: reazione } : null, tutti = imparato ? [...premi, imparato] : premi;
-  const sta = tono.sta || fresco?.sta || "", momento = menteStima(x.frase, x.prima, sta), sue = x.dopamina ? dopaRiga(tutti, momento, x.adesso) : "";
+  const sta = tono.sta || fresco?.sta || "", momento = menteStima(x.frase, x.prima, sta), scherza = modoDi(x.frase, x.prima).some((s) => s === "scherzo" || s === "complimento");
+  const sue = x.dopamina && !(scherza && dopaStorte(tutti, x.adesso)) ? dopaRiga(tutti, momento, x.adesso) : "";   // se adesso scherza lui, «niente battute» non vale più
   const min = fresco ? Math.max(1, Math.round((x.adesso - fresco.quando) / 60_000)) : 0;
-  // l'andamento: com'era poco fa e com'è adesso. Una persona nota soprattutto il cambio
-  const dice = modoDi(x.frase, x.prima), oraGiu = MENTE_GIU.has(tono.sta) || dice.includes("stanco") || (dice.includes("racconta") && TONO_MALE.test(dopaPiano(x.frase))), oraSu = MENTE_SU.has(tono.sta) || dice.includes("scherzo") || dice.includes("complimento");
+  // l'andamento: com'era poco fa e com'è adesso. Una persona nota soprattutto il cambio. Se l'ha appena detto lui a parole non serve
+  const dice = modoDi(x.frase, x.prima), oraGiu = MENTE_GIU.has(tono.sta), detto = dice.includes("stanco") || dice.includes("racconta"), oraSu = MENTE_SU.has(tono.sta) || dice.includes("scherzo") || dice.includes("complimento");
   const eraSu = stati.filter((s) => MENTE_SU.has(s.sta) && x.adesso - s.quando < 3 * 3600_000).at(-1), eraGiu = fresco && min >= 2;
-  const andamento = oraGiu && eraSu && stato && !MENTE_GIU.has(stato.sta) ? `poco fa era ${eraSu.sta}, adesso no: qualcosa è cambiato, lascia che sia lui a dirlo`
-    : oraSu && eraGiu ? "si è tirato su: vagli dietro, senza ricordargli com'era prima" : fresco && !oraGiu && min >= 5 ? `${min} minuti fa era ${fresco.sta}: non cambiare registro di colpo` : "";
+  const andamento = oraGiu && !detto && eraSu && stato && !MENTE_GIU.has(stato.sta) ? `poco fa era ${eraSu.sta}, adesso no: qualcosa è cambiato, lascia che sia lui a dirlo`
+    : oraSu && eraGiu ? "si è tirato su: vagli dietro, senza ricordargli com'era prima" : fresco && !oraGiu && !detto && min >= 5 ? `${min} minuti fa era ${fresco.sta}: non cambiare registro di colpo` : "";
   const parti = [tono.dice, andamento, sue && `dalle sue reazioni, in momenti così: ${sue}`].filter(Boolean);
-  const delicato = (MENTE_GIU.has(sta) && !oraSu) || dice.some((s) => s === "stanco" || s === "racconta");
-  return { riga: parti.length ? `\n[Lui adesso, una lettura (se la frase dice altro, vale la frase): ${parti.join(" · ")}.]` : "", tono, delicato, imparato };
+  const delicato = menteChiede(x.frase) && ((MENTE_GIU.has(sta) && !oraSu) || dice.some((s) => s === "stanco" || s === "racconta"));   // «che ore sono» resta una domanda da rispondere subito, anche se è giù
+  const zitta = [senzaNoteApp(x.frase), x.prima, x.mia].some((t) => NON_MEMORIZZARE.test(String(t ?? "").trim()));
+  return { ...(zitta ? { zitta } : {}), riga: parti.length ? `\n[Lui adesso, una lettura (se la frase dice altro, vale la frase): ${parti.join(" · ")}.]` : "", tono, delicato, imparato };
+}
+/// A turno finito le due parole si tolgono anche dal lavoro: lo leggono l'archivista dei ricordi e la giornata, e non le devono prendere per parole di JARVIS
+const mentePulisci = (lavoro: any[]): any[] => lavoro.map((m) => {
+  if (m?.role !== "assistant" || !Array.isArray(m.content) || !m.content.some((b: any) => b?.type === "text" && /\[\s*\p{L}/u.test(String(b.text)))) return m;
+  const c = m.content.map((b: any) => { if (b?.type !== "text") return b; const f = menteFiltro(() => {}), t = f(String(b.text)) + f("", true); return t === b.text ? b : { ...b, text: t }; }).filter((b: any) => b?.type !== "text" || String(b.text).trim());
+  return c.length ? { ...m, content: c } : m;
+});
+// ── un turno può finire in un'altra richiesta ──
+// Succede con gli strumenti del telefono e con la risposta preparata mentre il signore fa una pausa (6 turni su 10, 7–19 dic): il cervello manda il lavoro all'app, l'app lo rimanda quando serve.
+// Quello che la mente ha letto e che il freno ha fermato viaggia lì dentro, che per l'app è un pacco chiuso. Al ritorno si toglie subito: Claude rifiuta i campi che non conosce.
+type MenteFreno = { perche: string; che: string };
+function menteInSacca(lavoro: any[], letta: MenteLetta | null, ora: MenteTurno | null, freno: MenteFreno[] = []): any[] {
+  const s = { ...(letta ? { l: letta } : {}), ...(ora?.imparato ? { i: ora.imparato } : {}), ...(ora?.tono.sta ? { s: ora.tono.sta } : {}), ...(ora?.zitta ? { z: 1 } : {}), ...(freno.length ? { f: freno.slice(0, 6).map((x) => ({ perche: x.perche, che: x.che })) } : {}) };
+  return Object.keys(s).length && lavoro.length ? [...lavoro.slice(0, -1), { ...lavoro[lavoro.length - 1], _mente: s }] : lavoro;
+}
+function menteDaSacca(lavoro: any[]): { letta: MenteLetta | null; ora: MenteTurno | null; freno: MenteFreno[] } {
+  let s: any = null; for (const m of lavoro) if (m && typeof m === "object" && "_mente" in m) { s = m._mente; delete m._mente; }
+  // passa dal telefono: si riprende solo quello che ha la forma giusta
+  const una = (x: unknown, n = 24) => typeof x === "string" && x.length <= n && /^[\p{L}, ]*$/u.test(x) ? x : "", sta = Object.values(MENTE_STA).includes(s?.s) ? s.s : "";
+  const l = s?.l && (una(s.l.vuole) || una(s.l.sta)) ? { vuole: una(s.l.vuole), sta: una(s.l.sta) } : null, p = Number(s?.i?.premio), mosse = Array.isArray(s?.i?.mosse) ? s.i.mosse.map((x: unknown) => una(x)).filter(Boolean).slice(0, 6) : [];
+  const i: DopaRiga | null = s?.i && Number.isFinite(p) && Math.abs(p) <= 2 && p !== 0 ? { quando: Number(s.i.quando) || Date.now(), mosse, momento: una(s.i.momento), premio: p } : null;
+  return { letta: l, ora: i || sta || s?.z ? { riga: "", tono: { dice: "", sta }, delicato: false, imparato: i, ...(s?.z ? { zitta: true } : {}) } : null,
+    freno: (Array.isArray(s?.f) ? s.f : []).map((x: any) => ({ perche: una(x?.perche, 60), che: una(x?.che) })).filter((x: MenteFreno) => x.che).slice(0, 6) };
 }
 /// Dopo la risposta si segnano le due parole e che mosse ha fatto; della risposta di prima, com'è andata; e quante volte il freno ha fermato qualcosa, e perché. Solo etichette, mai il testo. Nelle prove non si scrive niente.
 async function menteSegna(letta: MenteLetta | null, risposta: string, prima: MenteTurno | null, freno: { perche: string; che: string }[] = []): Promise<void> {
-  if (!_prova || (_prova.secco && _organi.prova?.segna !== true) || (_al && _organi.prova?.segna !== true)) return;
+  if (prima?.zitta || !_prova || (_prova.secco && _organi.prova?.segna !== true) || (_al && _organi.prova?.segna !== true)) return;
   const mosse = dopaMossa(risposta), sta = letta?.sta || prima?.tono.sta || "", vuole = letta?.vuole ?? "", righe: any[] = [];
-  if (prima?.imparato?.mosse.length) { const { quando: _q, ...p } = prima.imparato; righe.push({ organo: "dopamina", dati: p }); }
+  if (prima?.imparato) { const { quando: _q, ...p } = prima.imparato; righe.push({ organo: "dopamina", dati: p }); }
   if (_organi.mente && (vuole || sta || mosse.length)) righe.push({ organo: "mente", dati: { vuole, sta, mosse, momento: dopaMomento(vuole, sta) } });
   for (const f of freno) righe.push({ organo: "freno", dati: { perche: f.perche, che: f.che } });
   if (righe.length) await _fetchVero(`${TECA_URL}/rest/v1/clone_dialogo`, { method: "POST", headers: _intestazioni(undefined, { ..._servizio(), "content-type": "application/json", prefer: "return=minimal" }), body: JSON.stringify(righe) })
