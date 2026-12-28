@@ -301,7 +301,7 @@ async function _portineria(req: Request, jarvis: (r: Request) => Response | Prom
   let corpo: any; try { corpo = await req.json(); } catch { return _json({ errore: "richiesta non valida" }, 400); }
   if (Array.isArray(corpo?.giri)) {   // più turni a vuoto, uno dopo l'altro sullo stesso server già caldo: tornano solo i tempi e l'impronta della richiesta
     const o: any[] = [];
-    for (const g of corpo.giri.slice(0, 16)) {
+    for (const g of corpo.giri.slice(0, 8)) {   // otto: di più passano i 2 secondi di processore che Supabase dà a una richiesta
       const r = await _unoAllaVolta(() => _turno({ ...g, a_secco: true }, jarvis)), d: any = await r.json().catch(() => ({})), q = (d.richieste ?? []).find((x: any) => x?.stream), b = q ? new Uint8Array(await crypto.subtle.digest("SHA-256", new TextEncoder().encode(JSON.stringify(q.messages)))) : new Uint8Array();
       o.push({ e: g?.etichetta, stato: r.status, ms: d.ms, impronta: [...b.slice(0, 6)].map((x) => x.toString(16).padStart(2, "0")).join(""), mancanti: d.mancanti?.length });
     }

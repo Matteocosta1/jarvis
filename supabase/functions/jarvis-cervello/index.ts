@@ -327,7 +327,7 @@ async function _portineria(req: Request, jarvis: (r: Request) => Response | Prom
   let corpo: any; try { corpo = await req.json(); } catch { return _json({ errore: "richiesta non valida" }, 400); }
   if (Array.isArray(corpo?.giri)) {   // più turni a vuoto, uno dopo l'altro sullo stesso server già caldo: tornano solo i tempi e l'impronta della richiesta
     const o: any[] = [];
-    for (const g of corpo.giri.slice(0, 16)) {
+    for (const g of corpo.giri.slice(0, 8)) {   // otto: di più passano i 2 secondi di processore che Supabase dà a una richiesta
       const r = await _unoAllaVolta(() => _turno({ ...g, a_secco: true }, jarvis)), d: any = await r.json().catch(() => ({})), q = (d.richieste ?? []).find((x: any) => x?.stream), b = q ? new Uint8Array(await crypto.subtle.digest("SHA-256", new TextEncoder().encode(JSON.stringify(q.messages)))) : new Uint8Array();
       o.push({ e: g?.etichetta, stato: r.status, ms: d.ms, impronta: [...b.slice(0, 6)].map((x) => x.toString(16).padStart(2, "0")).join(""), mancanti: d.mancanti?.length });
     }
@@ -7152,7 +7152,7 @@ async function episodiPerContesto(o: { domanda: string; cercaSignificato: boolea
   tagliate: { r: string; t: string; q: number | null }[]; passato?: boolean; riservatoOk?: Promise<boolean> }): Promise<string> {
   try {
     const vicine: Promise<{ id: number }[]> = o.cercaSignificato && o.domanda.trim().length > 10
-      ? conTetto(vicini("jarvis_episodi", o.domanda, 2, 0.8), TETTO_SIGNIFICATO_MS, [] as { id: number }[])
+      ? conTetto(vicini("jarvis_episodi", o.domanda, 2, 0.8), _al ? 5000 : TETTO_SIGNIFICATO_MS, [] as { id: number }[])
       : Promise.resolve([] as { id: number }[]);
     const [{ data: recenti }, simili, battute, riservatoOk] = await Promise.all([
       db.from("jarvis_episodi").select("id, inizio, fine, umore, riassunto, banale, riservato").gte("fine", new Date(Date.now() - 48 * 3600_000).toISOString()).order("fine", { ascending: false }).limit(4),

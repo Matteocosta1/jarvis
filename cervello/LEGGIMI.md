@@ -462,3 +462,19 @@ Difetti usciti solo così, tutti corretti:
 9. **La nota «parla di un guasto»** di JARVIS era giusta 4 volte su 44: con la mente accesa serve un sintomo.
 
 `prova30.py` ora manda la richiesta vera, e il conto è salito: circa 2,1 $ invece di 1,2–1,8 (la richiesta del telefono pesa circa 81.000 token, come quelle misurate in JARVIS). I dati della prova stanno nel registro privato del clone, qui c'è solo il programma.
+
+### I tempi, sul server vero (v39–v41)
+
+A vuoto il clone segna quando parte e quando torna ogni lettura (`banco_prova.tempi`), e fa più turni di fila nella stessa chiamata (`giri`, al massimo 8). 30 frasi vere, JARVIS e il clone tutto acceso una dopo l'altra, memoria di adesso:
+
+| Prima di chiedere a Claude, mediana | JARVIS | clone |
+|---|---|---|
+| v39 | 0,16 s | 0,25 s |
+| v40 | 0,18 s | 0,23 s |
+
+- L'indice calcolava 342 impronte a ogni frase: ora il vettore si trova per testo (23 millesimi → 4, stesse coppie 342 su 342). Gli appunti calcolavano ogni distanza due volte e ogni impronta una per riga (13 → 5). La richiesta a Claude è identica, lettera per lettera, in 1.050 prove su 1.050.
+- Quattro linee col database invece di due, tenute aperte 90 secondi invece di 20: fra una frase e l'altra passano 20–90 secondi una volta su tre.
+- `vero/voce_parte.py`: col Claude finto che scrive al passo di quello vero e la regola dell'app per attaccare a parlare, le due parole e il freno ritardano la voce di 0,05 s (mediana), 0,12 s una volta su dieci.
+- Tutto il resto della differenza fra un turno e l'altro sono le letture di JARVIS, uguali nei due. Processore: 25 millesimi a frase JARVIS, 48 il clone.
+- Prove al passato: le tabelle «di allora» sono più lente, e sul server JARVIS perdeva la conversazione vicina per il suo tetto di 150 ms (3 frasi su 30). Lì il tetto è 5 secondi, se no il confronto non sarebbe leale verso di lui.
+- Mai più di 6–8 richieste insieme sul server: 60 insieme hanno fatto aspettare fino a 18 secondi, e il database è lo stesso di JARVIS.

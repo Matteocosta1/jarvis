@@ -103,9 +103,10 @@ def sql(cosa):
     if cosa=="leggi": return print(f"select json_build_object('consumi',(select coalesce(json_agg(riga order by id),'[]') from clone_consumi where riga->>'prova' like '%|%'),'giri',(select coalesce(json_agg(json_build_object('e',g.riga->>'e','passo',(g.riga->>'passo')::int,'eventi',(select json_agg(l::jsonb - 'lavoro') from {RIGHE} where l like '{{%')) order by g.id),'[]') from clone_consumi g join net._http_response h on h.id=(g.riga->>'id')::bigint where g.riga->>'tipo'='{TIPO}')) tutto;")
     if cosa=="continua": return chiama("continua","",["Eccolo, Sir."])
     if cosa=="esito": return print(f"select riga->>'e' e, (riga->>'passo')::int passo, h.status_code stato, (select string_agg(coalesce(l::jsonb->>'t','?'),' ') from {RIGHE} where l not like '{{\"t\":\"testo\"%') eventi from clone_consumi g left join net._http_response h on h.id=(g.riga->>'id')::bigint where g.riga->>'tipo'='{TIPO}' order by g.id desc limit {os.environ.get('ULTIME','12')};")
-    if cosa.startswith("tempi"):      # quanto passa prima di chiedere a Claude, sul server vero: JARVIS e il clone sulle stesse frasi, uno dopo l'altro, con la memoria di adesso (le tabelle vere, non quelle di allora). Zero dollari
-        k=int(cosa[5:] or 0); X=frasi()[k*6:k*6+6]; E=",".join(f"('{v}|{x['n']}')" for x in X for v,_ in VERSIONI)
-        return print("do $x$ begin execute replace(replace(replace(replace(replace(replace((select riga->'v'->>'domanda' from clone_consumi where riga->>'tipo'='prova30' and riga->>'chiave'='sql' order by id desc limit 1),'§E§',$q$"+E+"$q$),'§SECCO§',''),'§TIPO§','prova30_tempi'),'§FINTO§',''),'p as (select e, passo, net.http_post','p as (select ''giri'' e, 0 passo, net.http_post'),'body := corpo ','body := jsonb_build_object(''giri'',jsonb_agg(corpo||''{\"al_passato\":false}'' order by md5(e)))'); end $x$;")
+    if cosa.startswith(("tempi","pari")):      # tempi: quanto passa prima di chiedere a Claude, sul server vero: JARVIS e il clone sulle stesse frasi, uno dopo l'altro, con la memoria di adesso (le tabelle vere, non quelle di allora). pari: con la memoria di allora, per confrontare l'impronta della richiesta col laboratorio («pari» senza sql). Zero dollari
+        P_=cosa.startswith("pari"); k=int(cosa.strip("temparipi") or 0); X=frasi()[k*4:k*4+4]; E=",".join(f"('{v}|{x['n']}')" for x in X for v,_ in VERSIONI)
+        dopo="" if P_ else "||''{\"al_passato\":false}''"; tipo="pari" if P_ else "tempi"
+        return print("do $x$ begin execute "+"replace("*6+"(select riga->'v'->>'domanda' from clone_consumi where riga->>'tipo'='prova30' and riga->>'chiave'='sql' order by id desc limit 1),'§E§',$q$"+E+"$q$),'§SECCO§',''),'§TIPO§','prova30_"+tipo+"'),'§FINTO§',''),'p as (select e, passo, net.http_post','p as (select ''giri'' e, 0 passo, net.http_post'),'body := corpo ','body := jsonb_build_object(''giri'',jsonb_agg(corpo"+dopo+" order by md5(e)))'); end $x$;")
     chiama("domanda",",".join(f"('{e}')" for e,_,_,_ in B[int(cosa)]) if cosa.isdigit() else ",".join(f"('{e}')" for e in cosa.split(",")),[CHIEDE,"Eccolo, Sir."])
 def impronte():
     # l'impronta di ogni domanda, fatta dal database del laboratorio con la stessa formula del server: a vuoto, prima di spendere, le due devono coincidere
@@ -113,6 +114,11 @@ def impronte():
     for b in blocchi():
         for e,x,v,o in b:
             q=json.dumps(richiesta(x,o),ensure_ascii=False); k.execute("select md5((%s::jsonb->'messages')::text), md5((%s::jsonb->'system')::text), md5((%s::jsonb->'tools')::text)",(q,q,q)); print(e,*k.fetchone())
+def pari():
+    # l'impronta di ogni domanda nel laboratorio, con lo stesso conto che fa il clone sul server (comando «giri»)
+    X=frasi(); G=[corpo(x,o,True,v) for x in X for v,o in VERSIONI]
+    for k in range(0,len(G),8):
+        for g in chiedi({"giri":G[k:k+8]},9001)["giri"]: print(g["e"],g["impronta"])
 def dollari(r):
     a=r.get("app") or {}; h=a.get("scritti_1h") or 0; m=(r.get("token_cache_scrittura") or 0)-h
     return ((r.get("token_in") or 0)*2+(r.get("token_cache") or 0)*.1+h*4+m*2.5+(r.get("token_out") or 0)*10)/1e6
@@ -128,4 +134,4 @@ def tabella(f):
         base=[(prime[f"base|{r['prova'].split('|')[1]}"].get("ms_prima_parola"),r.get("ms_prima_parola")) for r in L if f"base|{r['prova'].split('|')[1]}" in prime]; dif=[y-x for x,y in base if x and y]
         print(f"{v:10s} frasi {len(L):2d} | prima parola: mediana {med(P)} ms, media {round(sum(P)/max(1,len(P)))} | ha ragionato prima in {sum(x>0 for x in pensa)}, in media {round(sum(pensa)/len(L))} ms a frase | contro la base, stessa frase: mediana {med(dif)} ms, più svelto {sum(d<0 for d in dif)} volte su {len(dif)} | spesa {sum(dollari(r) for r in R if r['prova'].split('|')[0]==v):.2f} $ | modello {set(a('modello_vero'))}")
 if __name__=="__main__":
-    a=[x for x in sys.argv[1:] if not x.startswith("--")] or ["secco"]; {"secco":secco,"impronte":impronte,"dati":lambda: sql_dati(a[1]) if len(a)>1 else print([(i,c,len(json.dumps(v,ensure_ascii=False,separators=(',',':')))) for i,(c,v) in enumerate(dati())]),"sql":lambda: sql(a[1]),"tabella":lambda: tabella(a[1])}[a[0]]()
+    a=[x for x in sys.argv[1:] if not x.startswith("--")] or ["secco"]; {"secco":secco,"impronte":impronte,"pari":pari,"dati":lambda: sql_dati(a[1]) if len(a)>1 else print([(i,c,len(json.dumps(v,ensure_ascii=False,separators=(',',':')))) for i,(c,v) in enumerate(dati())]),"sql":lambda: sql(a[1]),"tabella":lambda: tabella(a[1])}[a[0]]()
