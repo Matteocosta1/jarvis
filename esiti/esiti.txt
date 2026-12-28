@@ -1,0 +1,324 @@
+1175.8215 I regista partito
+1184.6033 E {"angoli":[2.3561944901923448,2.5446900494077322,2.7331856086231197,2.9216811678385071,3.1101767270538945,3.2986722862692819,3.7384952577718527,3.9269908169872401,4.1154863762026279,4.3039819354180153,4.4924774946334027,4.9323004661359739,5.1207960253513614,5.3092915845667488,5.4977871437821362,5.6862827029975236,6.1261056745000948,6.3146012337154822,6.5030967929308696,6.691592352146257,6.8800879113616444,7.0685834705770318,7.476990515543708,7.6654860747590954,7.8539816339744828,8.0424771931898711,8.2309727524052576],"bassa":[10,425,117,150],"chat":[611.5,754],"corona":[-4.8500000000000227,143.16666666666666,402.70000000000016,372],"dock":[209.66666666666666,83,172.33333333333329,34.333333333333329],"fasciaAlta":[359.85000000000008,119.16666666666666,38,105.18465914023201],"fasciaPagine":[0,385,64,230],"fila":[220.66666666666666,242.66666666666666,264.5,286.33333333333331,308.66666666666663,330.33333333333337,350.16666666666663,370.83333333333326],"lato":372,"nomi":["Diario","Confidente","Vitals","Sonno","Cuore","Trainer","Briefing","Meteo","Email","Messaggi","Spesa","Occhi","Cucina","Scanner","Shazam","Foto","Ricordi","Interprete","Browser","Serata","Telefono","LiDAR","Sentinella","Profiler","Wiretap","Satellite","Bea"],"prova":"geometria","schermo":[393,852],"sicura":[59,34],"sottoIcone":117.16666666666666}
+1185.2937 I prova griglia
+1202.0504 E {"accesa":true,"accesaMs":4183,"alta":[[345.60000000000002,123.33333333333333,42.399999999999977,4.9999999999999858],[176,123.33333333333333,212,124.99999999999999]],"altaVia":1,"aperta":true,"bassa":[[10,425,125,150],[10,425,125,150]],"bassaVia":1,"diversa":0,"durata":0.25,"fotogrammi":133,"piccola":false,"piccolaMax":0,"prova":"griglia-giro","spariteMs":1333,"su":true,"tornateMs":350}
+1209.0500 E {"accesa":true,"accesaMs":4091,"alta":[[176,123.33333333333333,212,124.99999999999999],[176,123.33333333333333,212,124.99999999999999]],"altaVia":1,"aperta":true,"bassa":[[10,425,125,150],[10,425,125,150]],"bassaVia":1,"diversa":0,"durata":0.59999999999999998,"fotogrammi":72,"piccola":false,"piccolaMax":0,"prova":"griglia-giro","spariteMs":723,"su":true,"tornateMs":365}
+1212.3909 R dita mai arrivate (1)
+1220.0662 E {"accesa":true,"accesaMs":4573,"alta":[[176,123.33333333333333,212,124.99999999999999],[176,123.33333333333333,212,124.99999999999999]],"altaVia":1,"aperta":true,"bassa":[[10,425,125,150],[10,425,125,150]],"bassaVia":1,"diversa":0,"durata":1.2,"fotogrammi":221,"piccola":false,"piccolaMax":0,"prova":"griglia-giro","spariteMs":673,"su":true,"tornateMs":313}
+1228.2141 E {"accesa":true,"accesaMs":5976,"alta":[[176,123.33333333333333,212,124.99999999999999],[176,123.33333333333333,212,124.99999999999999]],"altaVia":1,"aperta":true,"bassa":[[10,425,125,150],[10,425,125,150]],"bassaVia":1,"diversa":0,"durata":2.2000000000000002,"fotogrammi":242,"piccola":false,"piccolaMax":0,"prova":"griglia-giro","spariteMs":457,"su":true,"tornateMs":365}
+1231.5316 E {"accesa":true,"davanti":"-","k":25,"presi":"icona25","prova":"griglia-sotto","su":true,"x":106.56665954365899,"y":461.49955855059636}
+1235.2719 E {"davanti":"-","k":0,"presi":"","prova":"griglia-sopra","su":false}
+1238.9812 E {"accesa":true,"davanti":"-","k":24,"presi":"icona24","prova":"griglia-sotto","su":true,"x":106.56665954365921,"y":461.49955855059659}
+1242.6579 E {"davanti":"-","k":0,"presi":"","prova":"griglia-sopra","su":false}
+1246.0088 E {"accesa":true,"davanti":"-","k":21,"presi":"icona21","prova":"griglia-sotto","su":true,"x":102.45435963320466,"y":458.60938576665842}
+1249.8678 E {"davanti":"-","k":0,"presi":"","prova":"griglia-sopra","su":false}
+1269.7239 E {"prova":"griglia-dieci","resta":10.199999999999999,"tornataDopo":8.8000000000000007}
+1291.5876 E {"accesaMs":18855,"altaVia":1,"aperta":true,"bassaVia":0,"diversa":1,"durante":false,"fotogrammi":299,"piccolaMax":0,"prova":"griglia-lunga","spariteMs":-1,"su":false,"tornateMs":333}
+1297.3890 E {"accesaDopo":false,"accesaPrima":true,"lato":"sinistra","nascosta":0,"prova":"griglia-bordo","uscita":true}
+1302.9100 E {"accesaDopo":false,"accesaPrima":true,"lato":"destra","nascosta":0,"prova":"griglia-bordo","uscita":true}
+1307.0534 E {"accesaDopo":false,"accesaPrima":true,"lato":"sinistra","nascosta":0,"prova":"griglia-bordo","uscita":true}
+1312.0885 E {"accesaDopo":false,"accesaPrima":true,"lato":"destra","nascosta":0,"prova":"griglia-bordo","uscita":true}
+1317.1290 E {"alta":0,"aperta":true,"nome":"BIOMETRICS","piccola":0,"prova":"griglia-cerchi","su":true,"via":0}
+1321.5565 E {"alta":0,"aperta":true,"nome":"OPERATIONS","piccola":0,"prova":"griglia-cerchi","su":true,"via":0}
+1324.6830 E {"alta":1,"aperta":true,"nome":"PERCEPTION","piccola":0,"prova":"griglia-cerchi","su":true,"via":0}
+1328.2861 E {"alta":0,"aperta":true,"nome":"ENGINEERING","piccola":0,"prova":"griglia-cerchi","su":true,"via":0}
+1331.3843 E {"alta":0,"aperta":true,"nome":"INTELLIGENCE","piccola":1,"prova":"griglia-cerchi","su":true,"via":0}
+1340.0460 E {"alta":0,"aperta":true,"davanti":"Foto","k":7,"prova":"griglia-sezione","scelta":15,"su":true,"via":0,"voluta":"Meteo"}
+1343.0031 E {"alta":0,"aperta":true,"davanti":"-","piccola":0,"prova":"griglia-casa","su":true,"via":0}
+1343.8075 E {"errore":"non c'è","nomi":["Diario","Confidente","Vitals","Sonno","Cuore","Trainer","Briefing","Meteo","Email","Messaggi","Spesa","Occhi","Cucina","Scanner","Shazam","Foto","Ricordi","Interprete","Browser","Serata","Telefono","LiDAR","Sentinella","Profiler","Wiretap","Satellite","Bea"],"prova":"griglia-sezione","voluta":"Costi"}
+1344.8232 I finita griglia in 159.5 s, fotogrammi 3406
+1344.8402 I prova icone
+1359.6481 R dita mai arrivate (2)
+1368.4562 E {"k":7,"nome":"Meteo","prova":"icone-mappa","sbagli":["centro:niente","fuori:niente","dentro:niente","lato+:niente","lato-:niente"]}
+1370.2163 E {"k":8,"nome":"Email","prova":"icone-mappa","sbagli":["centro:niente","fuori:niente","dentro:niente","lato+:niente","lato-:niente"]}
+1371.9955 E {"k":9,"nome":"Messaggi","prova":"icone-mappa","sbagli":["centro:niente","fuori:niente","dentro:niente","lato+:niente","lato-:niente"]}
+1373.8214 E {"k":10,"nome":"Spesa","prova":"icone-mappa","sbagli":["centro:niente","fuori:niente","dentro:niente","lato+:niente","lato-:niente"]}
+1375.6590 E {"k":11,"nome":"Occhi","prova":"icone-mappa","sbagli":["centro:niente","fuori:niente","dentro:niente","lato+:niente","lato-:niente"]}
+1378.2361 R dita mai arrivate (3)
+1386.1413 E {"k":12,"nome":"Cucina","prova":"icone-mappa","sbagli":["centro:niente","fuori:niente","dentro:niente","lato+:niente","lato-:niente"]}
+1387.0635 R dita mai arrivate (4)
+1395.8542 R dita mai arrivate (5)
+1404.8276 R dita mai arrivate (6)
+1413.1337 R dita mai arrivate (7)
+1421.3672 R dita mai arrivate (8)
+1429.2353 E {"k":13,"nome":"Scanner","prova":"icone-mappa","sbagli":["centro:niente","fuori:niente","dentro:niente","lato+:niente","lato-:niente"]}
+1430.1443 R dita mai arrivate (9)
+1438.2912 R dita mai arrivate (10)
+1446.5651 R dita mai arrivate (11)
+1454.8496 R dita mai arrivate (12)
+1463.1942 R dita mai arrivate (13)
+1470.4391 E {"k":14,"nome":"Shazam","prova":"icone-mappa","sbagli":["centro:niente","fuori:niente","dentro:niente","lato+:niente","lato-:niente"]}
+1471.3470 R dita mai arrivate (14)
+1479.5968 R dita mai arrivate (15)
+1487.8338 R dita mai arrivate (16)
+1496.0100 R dita mai arrivate (17)
+1504.2439 R dita mai arrivate (18)
+1511.5673 E {"k":15,"nome":"Foto","prova":"icone-mappa","sbagli":["centro:niente","fuori:niente","dentro:niente","lato+:niente","lato-:niente"]}
+1512.4787 R dita mai arrivate (19)
+1520.6456 R dita mai arrivate (20)
+1528.8435 R dita mai arrivate (21)
+1537.0351 R dita mai arrivate (22)
+1545.2919 R dita mai arrivate (23)
+1553.0218 E {"k":16,"nome":"Ricordi","prova":"icone-mappa","sbagli":["centro:niente","fuori:niente","dentro:niente","lato+:niente","lato-:niente"]}
+1553.9241 R dita mai arrivate (24)
+1562.1716 R dita mai arrivate (25)
+1570.4441 R dita mai arrivate (26)
+1578.7493 R dita mai arrivate (27)
+1586.9830 R dita mai arrivate (28)
+1594.2951 E {"k":17,"nome":"Interprete","prova":"icone-mappa","sbagli":["centro:niente","fuori:niente","dentro:niente","lato+:niente","lato-:niente"]}
+1595.2017 R dita mai arrivate (29)
+1603.4786 R dita mai arrivate (30)
+1611.7817 R dita mai arrivate (31)
+1619.9811 R dita mai arrivate (32)
+1628.1769 R dita mai arrivate (33)
+1635.4509 E {"k":18,"nome":"Browser","prova":"icone-mappa","sbagli":["centro:niente","fuori:niente","dentro:niente","lato+:niente","lato-:niente"]}
+1636.3684 R dita mai arrivate (34)
+1644.6688 R dita mai arrivate (35)
+1652.8443 R dita mai arrivate (36)
+1661.0643 R dita mai arrivate (37)
+1669.3318 R dita mai arrivate (38)
+1676.6328 E {"k":19,"nome":"Serata","prova":"icone-mappa","sbagli":["centro:niente","fuori:niente","dentro:niente","lato+:niente","lato-:niente"]}
+1677.5340 R dita mai arrivate (39)
+1685.6509 R dita mai arrivate (40)
+1694.7427 R dita mai arrivate (41)
+1702.9433 R dita mai arrivate (42)
+1711.1312 R dita mai arrivate (43)
+1718.5608 E {"k":20,"nome":"Telefono","prova":"icone-mappa","sbagli":["centro:niente","fuori:niente","dentro:niente","lato+:niente","lato-:niente"]}
+1719.4695 R dita mai arrivate (44)
+1727.6958 R dita mai arrivate (45)
+1735.9895 R dita mai arrivate (46)
+1744.2774 R dita mai arrivate (47)
+1752.6189 R dita mai arrivate (48)
+1760.1039 E {"k":21,"nome":"LiDAR","prova":"icone-mappa","sbagli":["centro:niente","fuori:niente","dentro:niente","lato+:niente","lato-:niente"]}
+1761.0091 R dita mai arrivate (49)
+1769.3751 R dita mai arrivate (50)
+1777.5596 R dita mai arrivate (51)
+1785.7296 R dita mai arrivate (52)
+1793.8974 R dita mai arrivate (53)
+1801.1372 E {"k":22,"nome":"Sentinella","prova":"icone-mappa","sbagli":["centro:niente","fuori:niente","dentro:niente","lato+:niente","lato-:niente"]}
+1802.0526 R dita mai arrivate (54)
+1810.2829 R dita mai arrivate (55)
+1818.4741 R dita mai arrivate (56)
+1826.6131 R dita mai arrivate (57)
+1834.8112 R dita mai arrivate (58)
+1842.1581 E {"k":23,"nome":"Profiler","prova":"icone-mappa","sbagli":["centro:niente","fuori:niente","dentro:niente","lato+:niente","lato-:niente"]}
+1843.0705 R dita mai arrivate (59)
+1851.9871 R dita mai arrivate (60)
+1860.3112 R dita mai arrivate (61)
+1868.4599 R dita mai arrivate (62)
+1876.8634 R dita mai arrivate (63)
+1884.5028 E {"k":24,"nome":"Wiretap","prova":"icone-mappa","sbagli":["centro:niente","fuori:niente","dentro:niente","lato+:niente","lato-:niente"]}
+1885.4093 R dita mai arrivate (64)
+1893.6109 R dita mai arrivate (65)
+1901.9495 R dita mai arrivate (66)
+1910.2811 R dita mai arrivate (67)
+1918.4942 R dita mai arrivate (68)
+1925.7781 E {"k":25,"nome":"Satellite","prova":"icone-mappa","sbagli":["centro:niente","fuori:niente","dentro:niente","lato+:niente","lato-:niente"]}
+1926.7044 R dita mai arrivate (69)
+1934.9515 R dita mai arrivate (70)
+1943.2418 R dita mai arrivate (71)
+1951.6551 R dita mai arrivate (72)
+1960.0412 R dita mai arrivate (73)
+1967.4848 E {"k":26,"nome":"Bea","prova":"icone-mappa","sbagli":["centro:niente","fuori:niente","dentro:niente","lato+:niente","lato-:niente"]}
+1967.4849 E {"finita":27,"prova":"icone-mappa"}
+1968.4447 R dita mai arrivate (74)
+1976.9805 R dita mai arrivate (75)
+1985.4155 R dita mai arrivate (76)
+1993.8011 R dita mai arrivate (77)
+2001.3070 E {"aperte":0,"d":3,"k":2,"prova":"icone-scivolo","ruota":0,"su":4}
+2002.2629 R dita mai arrivate (78)
+2010.7566 R dita mai arrivate (79)
+2019.1598 R dita mai arrivate (80)
+2027.6805 R dita mai arrivate (81)
+2035.2177 E {"aperte":0,"d":5,"k":2,"prova":"icone-scivolo","ruota":0,"su":4}
+2036.1716 R dita mai arrivate (82)
+2044.5740 R dita mai arrivate (83)
+2053.0092 R dita mai arrivate (84)
+2061.5157 R dita mai arrivate (85)
+2068.9989 E {"aperte":0,"d":6,"k":2,"prova":"icone-scivolo","ruota":0,"su":4}
+2069.9563 R dita mai arrivate (86)
+2078.3863 R dita mai arrivate (87)
+2086.7686 R dita mai arrivate (88)
+2095.2625 R dita mai arrivate (89)
+2102.6823 E {"aperte":0,"d":7,"k":2,"prova":"icone-scivolo","ruota":0,"su":4}
+2103.6713 R dita mai arrivate (90)
+2112.1093 R dita mai arrivate (91)
+2120.6320 R dita mai arrivate (92)
+2129.1133 R dita mai arrivate (93)
+2136.6502 E {"aperte":0,"d":8,"k":2,"prova":"icone-scivolo","ruota":0,"su":4}
+2137.6177 R dita mai arrivate (94)
+2146.0783 R dita mai arrivate (95)
+2154.5875 R dita mai arrivate (96)
+2163.0311 R dita mai arrivate (97)
+2170.4611 E {"aperte":0,"d":9,"k":2,"prova":"icone-scivolo","ruota":0,"su":4}
+2171.4330 R dita mai arrivate (98)
+2180.0709 R dita mai arrivate (99)
+2188.5297 R dita mai arrivate (100)
+2198.3799 R dita mai arrivate (101)
+2205.9285 E {"aperte":0,"d":10,"k":2,"prova":"icone-scivolo","ruota":0,"su":4}
+2206.8896 R dita mai arrivate (102)
+2215.4531 R dita mai arrivate (103)
+2223.9551 R dita mai arrivate (104)
+2232.4614 R dita mai arrivate (105)
+2239.9843 E {"aperte":0,"d":12,"k":2,"prova":"icone-scivolo","ruota":0,"su":4}
+2240.9464 R dita mai arrivate (106)
+2249.4069 R dita mai arrivate (107)
+2257.8408 R dita mai arrivate (108)
+2266.3133 R dita mai arrivate (109)
+2273.7875 E {"aperte":0,"d":3,"k":8,"prova":"icone-scivolo","ruota":0,"su":4}
+2274.7441 R dita mai arrivate (110)
+2283.3141 R dita mai arrivate (111)
+2291.8086 R dita mai arrivate (112)
+2300.3282 R dita mai arrivate (113)
+2307.8903 E {"aperte":0,"d":5,"k":8,"prova":"icone-scivolo","ruota":0,"su":4}
+2308.8472 R dita mai arrivate (114)
+2317.2500 R dita mai arrivate (115)
+2325.8014 R dita mai arrivate (116)
+2334.3296 R dita mai arrivate (117)
+2341.9371 E {"aperte":0,"d":6,"k":8,"prova":"icone-scivolo","ruota":0,"su":4}
+2342.9428 R dita mai arrivate (118)
+2351.4994 R dita mai arrivate (119)
+2359.9773 R dita mai arrivate (120)
+2368.4472 R dita mai arrivate (121)
+2375.9879 E {"aperte":0,"d":7,"k":8,"prova":"icone-scivolo","ruota":0,"su":4}
+2376.9475 R dita mai arrivate (122)
+2385.5544 R dita mai arrivate (123)
+2394.0544 R dita mai arrivate (124)
+2402.5236 R dita mai arrivate (125)
+2410.0455 E {"aperte":0,"d":8,"k":8,"prova":"icone-scivolo","ruota":0,"su":4}
+2411.0120 R dita mai arrivate (126)
+2419.4963 R dita mai arrivate (127)
+2428.0989 R dita mai arrivate (128)
+2436.6318 R dita mai arrivate (129)
+2444.1447 E {"aperte":0,"d":9,"k":8,"prova":"icone-scivolo","ruota":0,"su":4}
+2445.1027 R dita mai arrivate (130)
+2453.6216 R dita mai arrivate (131)
+2462.1795 R dita mai arrivate (132)
+2470.6264 R dita mai arrivate (133)
+2478.6823 E {"aperte":0,"d":10,"k":8,"prova":"icone-scivolo","ruota":0,"su":4}
+2479.6439 R dita mai arrivate (134)
+2488.1329 R dita mai arrivate (135)
+2496.6120 R dita mai arrivate (136)
+2505.0092 R dita mai arrivate (137)
+2512.5141 E {"aperte":0,"d":12,"k":8,"prova":"icone-scivolo","ruota":0,"su":4}
+2513.4756 R dita mai arrivate (138)
+2522.4513 R dita mai arrivate (139)
+2530.8689 R dita mai arrivate (140)
+2539.2934 R dita mai arrivate (141)
+2546.7331 E {"aperte":0,"d":3,"k":13,"prova":"icone-scivolo","ruota":0,"su":4}
+2547.6807 R dita mai arrivate (142)
+2556.1749 R dita mai arrivate (143)
+2564.6475 R dita mai arrivate (144)
+2573.2135 R dita mai arrivate (145)
+2580.6545 E {"aperte":0,"d":5,"k":13,"prova":"icone-scivolo","ruota":0,"su":4}
+2581.6081 R dita mai arrivate (146)
+2590.0286 R dita mai arrivate (147)
+2598.4379 R dita mai arrivate (148)
+2606.8776 R dita mai arrivate (149)
+2614.3500 E {"aperte":0,"d":6,"k":13,"prova":"icone-scivolo","ruota":0,"su":4}
+2615.3066 R dita mai arrivate (150)
+2623.7096 R dita mai arrivate (151)
+2632.1158 R dita mai arrivate (152)
+2641.5793 R dita mai arrivate (153)
+2649.2795 E {"aperte":0,"d":7,"k":13,"prova":"icone-scivolo","ruota":0,"su":4}
+2650.2269 R dita mai arrivate (154)
+2658.6687 R dita mai arrivate (155)
+2667.0881 R dita mai arrivate (156)
+2675.5906 R dita mai arrivate (157)
+2683.0856 E {"aperte":0,"d":8,"k":13,"prova":"icone-scivolo","ruota":0,"su":4}
+2684.0398 R dita mai arrivate (158)
+2692.5565 R dita mai arrivate (159)
+2700.9804 R dita mai arrivate (160)
+2709.5588 R dita mai arrivate (161)
+2717.1283 E {"aperte":0,"d":9,"k":13,"prova":"icone-scivolo","ruota":0,"su":4}
+2718.0972 R dita mai arrivate (162)
+2726.5641 R dita mai arrivate (163)
+2735.1248 R dita mai arrivate (164)
+2743.5882 R dita mai arrivate (165)
+2751.0995 E {"aperte":0,"d":10,"k":13,"prova":"icone-scivolo","ruota":0,"su":4}
+2752.0636 R dita mai arrivate (166)
+2760.5680 R dita mai arrivate (167)
+2768.9596 R dita mai arrivate (168)
+2777.4615 R dita mai arrivate (169)
+2784.8949 E {"aperte":0,"d":12,"k":13,"prova":"icone-scivolo","ruota":0,"su":4}
+2785.8421 R dita mai arrivate (170)
+2794.2941 R dita mai arrivate (171)
+2803.0405 R dita mai arrivate (172)
+2811.4639 R dita mai arrivate (173)
+2818.9165 E {"aperte":0,"d":3,"k":19,"prova":"icone-scivolo","ruota":0,"su":4}
+2819.8626 R dita mai arrivate (174)
+2828.3397 R dita mai arrivate (175)
+2836.7704 R dita mai arrivate (176)
+2845.1607 R dita mai arrivate (177)
+2852.5871 E {"aperte":0,"d":5,"k":19,"prova":"icone-scivolo","ruota":0,"su":4}
+2853.5437 R dita mai arrivate (178)
+2861.9439 R dita mai arrivate (179)
+2870.4595 R dita mai arrivate (180)
+2878.8385 R dita mai arrivate (181)
+2886.2972 E {"aperte":0,"d":6,"k":19,"prova":"icone-scivolo","ruota":0,"su":4}
+2887.2662 R dita mai arrivate (182)
+2895.7397 R dita mai arrivate (183)
+2904.1210 R dita mai arrivate (184)
+2912.5433 R dita mai arrivate (185)
+2920.0047 E {"aperte":0,"d":7,"k":19,"prova":"icone-scivolo","ruota":0,"su":4}
+2920.9599 R dita mai arrivate (186)
+2929.3257 R dita mai arrivate (187)
+2937.8668 R dita mai arrivate (188)
+2946.3087 R dita mai arrivate (189)
+2953.7426 E {"aperte":0,"d":8,"k":19,"prova":"icone-scivolo","ruota":0,"su":4}
+2954.7124 R dita mai arrivate (190)
+2963.0844 R dita mai arrivate (191)
+2971.4794 R dita mai arrivate (192)
+2979.9141 R dita mai arrivate (193)
+2987.3791 E {"aperte":0,"d":9,"k":19,"prova":"icone-scivolo","ruota":0,"su":4}
+2988.3323 R dita mai arrivate (194)
+2996.7777 R dita mai arrivate (195)
+3005.2359 R dita mai arrivate (196)
+3014.0307 R dita mai arrivate (197)
+3021.5309 E {"aperte":0,"d":10,"k":19,"prova":"icone-scivolo","ruota":0,"su":4}
+3022.4885 R dita mai arrivate (198)
+3030.9416 R dita mai arrivate (199)
+3039.2450 R dita mai arrivate (200)
+3047.6970 R dita mai arrivate (201)
+3055.1822 E {"aperte":0,"d":12,"k":19,"prova":"icone-scivolo","ruota":0,"su":4}
+3056.1344 R dita mai arrivate (202)
+3064.5695 R dita mai arrivate (203)
+3072.9773 R dita mai arrivate (204)
+3081.2943 R dita mai arrivate (205)
+3088.7106 E {"aperte":0,"d":3,"k":24,"prova":"icone-scivolo","ruota":0,"su":4}
+3089.6712 R dita mai arrivate (206)
+3098.0476 R dita mai arrivate (207)
+3106.5243 R dita mai arrivate (208)
+3115.1957 R dita mai arrivate (209)
+3122.7849 E {"aperte":0,"d":5,"k":24,"prova":"icone-scivolo","ruota":0,"su":4}
+3123.7415 R dita mai arrivate (210)
+3132.3211 R dita mai arrivate (211)
+3140.7976 R dita mai arrivate (212)
+3149.2532 R dita mai arrivate (213)
+3156.7675 E {"aperte":0,"d":6,"k":24,"prova":"icone-scivolo","ruota":0,"su":4}
+3157.7435 R dita mai arrivate (214)
+3166.2140 R dita mai arrivate (215)
+3174.7287 R dita mai arrivate (216)
+3183.2044 R dita mai arrivate (217)
+3190.6473 E {"aperte":0,"d":7,"k":24,"prova":"icone-scivolo","ruota":0,"su":4}
+3191.6078 R dita mai arrivate (218)
+3200.0428 R dita mai arrivate (219)
+3208.4190 R dita mai arrivate (220)
+3216.8557 R dita mai arrivate (221)
+3224.3478 E {"aperte":0,"d":8,"k":24,"prova":"icone-scivolo","ruota":0,"su":4}
+3225.2976 R dita mai arrivate (222)
+3233.6786 R dita mai arrivate (223)
+3242.0744 R dita mai arrivate (224)
+3250.4986 R dita mai arrivate (225)
+3258.0244 E {"aperte":0,"d":9,"k":24,"prova":"icone-scivolo","ruota":0,"su":4}
+3258.9928 R dita mai arrivate (226)
+3267.3932 R dita mai arrivate (227)
+3275.9647 R dita mai arrivate (228)
+3284.3815 R dita mai arrivate (229)
+3291.8797 E {"aperte":0,"d":10,"k":24,"prova":"icone-scivolo","ruota":0,"su":4}
+3292.8450 R dita mai arrivate (230)
+3301.3153 R dita mai arrivate (231)
+3309.6597 R dita mai arrivate (232)
+3318.1054 R dita mai arrivate (233)
+3325.6183 E {"aperte":0,"d":12,"k":24,"prova":"icone-scivolo","ruota":0,"su":4}
+3325.7241 I finita icone in 1980.8 s, fotogrammi 121889
