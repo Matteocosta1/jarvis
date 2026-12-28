@@ -2093,13 +2093,16 @@ function corteDagliStrumenti(lavoro: any[]) {
 // Guinzaglio lungo, deciso dal signore: si ferma SOLO quello che si può verificare. Opinioni, battute, ipotesi («forse», «credo», «a occhio») non si toccano mai.
 //   · togli     una frase di coda che ripete quello che ha appena detto o una parola che lui non vuole più sentire: si salta, nessuna attesa;
 //   · riscrivi  una cosa falsa che si può controllare (stato, numero, ora, azione mai fatta) o il tu: la risposta riparte da lì, UNA volta sola per turno;
+//   · aggiusta  «fratello» detto a lui diventa «Sir»: si cambia la parola, nessuna attesa;
 //   · passa     tutto il resto, e anche il secondo errore dello stesso turno se è la prima frase: meglio una frase imperfetta che il silenzio.
 type CingParola = { testo: string; mai: boolean };                                            // mai: non la vuole più; altrimenti di rado: non se l'ha già detta da poco
 type CingoloMomento = { davanti: string; sua: string; mie: string[]; strumenti: string[]; parole: CingParola[]; ora: { h: number; m: number } | null; vuole?: string };
 type CingoloFermo = { che: "togli" | "riscrivi"; perche: "tu" | "parola" | "ripete" | "azione" | "numero" | "stato" | "ora" | "dentro" | "momento"; cosa: string; spiega: string };
 const cingPiano = (t: string) => String(t ?? "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[’`]/g, "'");
 const cingParlato = (t: string) => String(t ?? "").replace(/\[[a-z][a-z \-]{0,23}\]\s*/gi, "").replace(/«[^»]*»|"[^"]*"|“[^”]*”|(?:a tu per tu|(?:dar\p{L}*|do|dà|dia) del tu)/giu, " ");   // senza toni e senza citazioni (un messaggio per altri può avere il tu)
-const CING_TU = /(?<![\p{L}'])(?:ti|tu|tuo|tua|tuoi|tue|hai|vuoi|puoi|dimmi|dimmelo|dammi|dicevi|avevi|eri|sai|fai|scusami|fermati|riposati|calmati)(?![\p{L}'])/iu;
+const CING_TU = /(?<![\p{L}'])(?:ti|tu|tuo|tua|tuoi|tue|hai|vuoi|puoi|dimmi|dimmelo|dammi|dicevi|avevi|eri|sai|fai|scusami|fermati|riposati|calmati|copriti|muoviti|siediti|sbrigati|te (?:lo|la|li|le|ne|l')|(?:dir|dar|far|veder|sentir|aiutar|portar|mandar|chiamar|voler|creder|lasciar|ricordar|spiegar|mostrar|seguir|disturbar|svegliar|scriver|risponder|preparar|cercar|trovar|metter|parlar|raccontar|preoccupar|goder|fermar|riposar|coprir|aspettar)ti)(?![\p{L}'])|(?<![\p{L}'])te l'(?=\p{L})/iu;
+/// «Anche lei per me, fratello.»: quella parola è del signore, JARVIS lo chiama solo «Sir». Si corregge al volo, senza rifare la frase
+const cingAggiusta = (f: string, giaSir: boolean) => f.replace(/,\s*(?:fratello|fratè|bro|capo|amico mio)(?=\s*(?:[.!?…,;:]|$))/iu, giaSir || /\bSir\b/.test(f) ? "" : ", Sir");
 const CING_CAUTO = /\b(?:forse|credo|penso|mi pare|mi sembra|mi sa|a occhio|a naso|circa|piu o meno|direi|scommett\w*|immagin\w*|suppong\w*|probabil\w*|se non sbaglio|se ricordo bene|ipotesi|chissa|magari|quasi|sara|saranno)\b/;
 const CING_UNITA: Record<string, number> = { due: 2, tre: 3, quattro: 4, cinque: 5, sei: 6, sette: 7, otto: 8, nove: 9, dieci: 10, undici: 11, dodici: 12, tredici: 13, quattordici: 14, quindici: 15, sedici: 16, diciassette: 17, diciotto: 18, diciannove: 19, venti: 20, trenta: 30, quaranta: 40, cinquanta: 50, sessanta: 60, settanta: 70, ottanta: 80, novanta: 90, cento: 100, mille: 1000 };
 const CING_DECINE = ["venti", "trenta", "quaranta", "cinquanta", "sessanta", "settanta", "ottanta", "novanta"];
@@ -2187,13 +2190,14 @@ function cingSpiegato(n: number, N: number[]): boolean {
 }
 /// Il freno di un turno. Riceve il testo a pezzi e ridà solo frasi già controllate.
 function cingoloNuovo(momento: () => CingoloMomento) {
-  let coda = "", dette = "", quante = 0, giri = 0, tolta = false, m: CingoloMomento | null = null, linea = new AbortController();
+  let coda = "", dette = "", quante = 0, giri = 0, ritocchi = 0, tolta = false, m: CingoloMomento | null = null, linea = new AbortController();
   let presa: { frase: string; perche: CingoloFermo[] } | null = null;
   const registro: { frase: string; perche: string; che: string }[] = [], saltate: string[] = [];
   // una frase finisce con la punteggiatura seguita da uno spazio e dall'inizio di un'altra cosa (non «S. Siro», «8.30», «ecc. e»), o con un a capo
   const FINE = /^[\s\S]*?(?:[.!?…]+["»”)]*(?=\s+(?:["«“(\[]*[\p{Lu}\d]))\s+|\n+)/u;
-  const giudica = (frase: string): string => {
+  const giudica = (grezza: string): string => {
     if (presa) return "";
+    const frase = cingAggiusta(grezza, /\bSir\b/.test(dette)); if (frase !== grezza) { ritocchi++; registro.push({ frase: grezza.trim().slice(0, 300), perche: "nome", che: "aggiusta" }); }
     if (!/\p{L}/u.test(cingParlato(frase))) { dette += frase; return frase; }
     let E: CingoloFermo[] = [];
     try { m ??= momento(); E = cingoloGuarda(frase, m, quante === 0); } catch (e) { console.log(`cingolo: ${(e as Error).message}`); }   // un difetto del freno non deve mai fermare la voce
@@ -2212,7 +2216,7 @@ function cingoloNuovo(momento: () => CingoloMomento) {
   return {
     aggiungi(d: string) { if (presa) return ""; coda += d; let o = ""; for (let x = coda.match(FINE); x && !presa; x = coda.match(FINE)) { coda = coda.slice(x[0].length); o += giudica(x[0]); } return o; },
     svuota() { if (presa || !coda) { coda = ""; return ""; } const x = coda; coda = ""; return giudica(x); },
-    presa: () => presa !== null, finora: () => dette, cambiato: () => saltate.length > 0 || giri > 0, registro, segnale: (altra: AbortSignal) => AbortSignal.any([altra, linea.signal]),
+    presa: () => presa !== null, finora: () => dette, cambiato: () => saltate.length > 0 || giri > 0 || ritocchi > 0, registro, segnale: (altra: AbortSignal) => AbortSignal.any([altra, linea.signal]),
     /// Si riparte: la nota va in fondo all'ultimo messaggio, così tutto quello che c'è prima resta uguale (e si rilegge dalla cache)
     riparti(lavoro: any[]): any[] {
       const p = presa!; presa = null; coda = ""; giri++; linea = new AbortController();

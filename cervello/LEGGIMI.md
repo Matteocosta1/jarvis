@@ -347,11 +347,12 @@ Per le prove del 30 `prova30.py --su-jarvis` usa come base JARVIS com'è (nel cl
 Il signore, 02:53: nove aree del cervello da valutare, costruire e provare, «in modo armonico». Un giro solo per ogni frase: sente (tono + parole) → ricorda → sceglie quanto pensare → capisce (due parole) → frena → parla → impara dalla sua reazione.
 
 ### Organo 14 · Il cingolo, il freno prima di parlare (`organi.cingolo`, `cingolo.ts`)
-- Sta davanti al tenitore del tono: ogni frase intera passa di lì prima di diventare voce. **Togli** (in coda: ripete, parola che non vuole, consiglio a chi voleva ascolto, domanda dopo un saluto) · **riscrivi** una volta sola (stato, numero, ora, azione mai fatta, il tu) · **passa** (opinioni, battute, ipotesi, e il secondo errore se è la prima frase). Salute e sicurezza non si tolgono mai.
+- Sta davanti al tenitore del tono: ogni frase intera passa di lì prima di diventare voce. **Togli** (in coda: ripete, parola che non vuole, consiglio a chi voleva ascolto, domanda dopo un saluto) · **aggiusta** al volo («fratello» detto a lui diventa «Sir») · **riscrivi** una volta sola (stato, numero, ora, azione mai fatta, il tu) · **passa** (opinioni, battute, ipotesi, e il secondo errore se è la prima frase). Salute e sicurezza non si tolgono mai.
 - La ripartenza aggiunge una nota all'ultimo messaggio: quello che c'è prima resta uguale e si rilegge dalla cache.
 - Le parole che non vuole stanno in `clone_modo` con situazione `parola` (peso 2 mai, 1 di rado), non nel codice.
 - **Perché serve anche con la regola «solo cose vere»:** la regola è del 2 dicembre, e fra il 6 e l'8 il registro segna altre 5 frasi false; 39 consigli ridetti avevano già l'avviso davanti. Errori di dialogo nel registro: 34 (freno 23, capire 7, complimenti 4). Il 28 notte ne avevo contati 38: quattro righe non erano errori.
-- Prove: turni interi con un Claude finto che recita 19/19; 96 risposte vere, 202 frasi, 1 fermata, giusta; caso peggiore (tutto preso per «ascolto») 1 frase di coda tolta su 106.
+- Delle 23 frasi sbagliate del registro che lo riguardano oggi ne ferma o corregge 12 (taratura: le conoscevo). Le altre sono cose false che un programma non può controllare.
+- Prove: turni interi con un Claude finto che recita 21/21; 96 risposte vere, 202 frasi, 1 fermata, giusta; caso peggiore (tutto preso per «ascolto») 1 frase di coda tolta su 106.
 
 ### Organo 15 · La mente (`organi.mente`, `mente.ts`)
 - Claude comincia con due parole fra quadre, «[ascolto, stanco]»: che cosa vuole, come sta. `menteFiltro` le toglie dal flusso ovunque capitino (5.100 prove su 5.100 con pezzi di ogni lunghezza). Non si chiedono per comandi e domande secche (25 frasi su 295), dal Mac, in vetrina e nel briefing.
@@ -369,5 +370,5 @@ Il signore, 02:53: nove aree del cervello da valutare, costruire e provare, «in
 ### Telefono (`telefono/`): proposte, non compilate
 Risposte in anticipo a pause crescenti, sveglia alla prima parola, tono misurato. La pausa più corta prima di «ha finito» è scartata: guadagna 0,06 s, non 0,3 come avevo stimato guardando la pausa e non il percorso (`laboratorio/voce/strada.py`).
 
-### Sul server: v33 (28 dic)
-Commit ee6b048, sha 825bc3c0…, tutto spento. A organi spenti identico a JARVIS 45/45. Server e laboratorio danno la stessa richiesta in 5 configurazioni su 5; porte 16/16; portafoglio chiuso, zero spese. Tabella nuova `clone_dialogo` (`database/dialogo.sql`).
+### Sul server: v34 (28 dic)
+Tutto spento. A organi spenti identico a JARVIS 45/45. Server e laboratorio danno la stessa richiesta in 5 configurazioni su 5; porte 16/16; portafoglio chiuso, zero spese. Tabella nuova `clone_dialogo` (`database/dialogo.sql`).
