@@ -147,7 +147,7 @@ index e6f86b4..549c25f 100644
          guard !v.isEmpty else { return 0 }
          let s = v.sorted()
 diff --git a/Untitled Project/Jarvis 2.swift b/Untitled Project/Jarvis 2.swift
-index 461c2f7..38b41e0 100644
+index 461c2f7..0b572bc 100644
 --- a/Untitled Project/Jarvis 2.swift	
 +++ b/Untitled Project/Jarvis 2.swift	
 @@ -71,6 +71,8 @@ enum Impostazioni {
@@ -159,17 +159,19 @@ index 461c2f7..38b41e0 100644
      static var interruzioneVocale: Bool { UserDefaults.standard.object(forKey: "interruzioneVocale") as? Bool ?? true }
      /// In attesa, con l'app aperta, basta dire «Jarvis» per parlargli: niente tocco.
      static var richiamo: Bool { UserDefaults.standard.object(forKey: "richiamo") as? Bool ?? true }
-@@ -434,6 +436,9 @@ final class Jarvis: NSObject, ObservableObject {
+@@ -434,6 +436,11 @@ final class Jarvis: NSObject, ObservableObject {
      private var ultimaRipresa = Date.distantPast
      /// 12 nov (P3): com'è finita la voce nell'ultima frase (va nei tempi del turno, per regolare le soglie sui dati veri)
      private var ultimaIntonazione: Intonazione.Giudizio?
 +    private var ultimaMelodia: (altezza: Double, escursione: Double)?     // 28 dic: va nei tempi del turno, per tarare le soglie sulla sua voce
 +    /// 28 dic: l'ultima volta che si è parlato col cervello; dopo più di un minuto di silenzio la prima parola lo sveglia
 +    private static var ultimoContatto = Date.distantPast
++    /// 28 dic: quanto silenzio serve per preparare la risposta in anticipo, dalla prima prova alla quarta
++    private static let pauseAnticipo: [Double] = [0.35, 0.45, 0.6, 0.8]
      /// 12 nov (B4): la frase d'attesa preparata dal cervello per questa risposta (al posto di quella a caso)
      private var ponteDelCervello: String?
      /// 11 nov · dove comincia la finestra della conversazione mandata al cervello (scorre a scatti di 20 battute)
-@@ -1269,9 +1274,13 @@ final class Jarvis: NSObject, ObservableObject {
+@@ -1269,9 +1276,13 @@ final class Jarvis: NSObject, ObservableObject {
          let secondi = inizio.map { max(0, fine.timeIntervalSince($0)) } ?? 0
          let forza = VoceAttiva.condivisa.forzaMedia
          let segnali = segnaliFrase(inizio: inizio ?? fine, secondi: secondi)
@@ -185,7 +187,7 @@ index 461c2f7..38b41e0 100644
          if segnali.sussurra { Jarvis.sussurroFino = Date().addingTimeInterval(120) }
          else if Date() < Jarvis.sussurroFino { Jarvis.sussurroFino = .distantPast }
          // com'era finita la voce quando ha smesso di parlare (adesso, dopo la pausa, sarebbe sempre «incerta»)
-@@ -2717,6 +2726,7 @@ final class Jarvis: NSObject, ObservableObject {
+@@ -2717,6 +2728,7 @@ final class Jarvis: NSObject, ObservableObject {
              corpo["capisce_aspetto"] = true
              if dopoAspetto { corpo["dopo_aspetto"] = true }
              if let comeParla { corpo["voce_come"] = comeParla }
@@ -193,7 +195,7 @@ index 461c2f7..38b41e0 100644
              // 12 nov (P5): l'app sa tacere se la frase non era per JARVIS; la frase è stata presa senza «Jarvis»
              corpo["capisce_silenzio"] = true
              if libera { corpo["ascolto_libero"] = true }
-@@ -5369,6 +5379,12 @@ extension Jarvis {
+@@ -5369,6 +5381,12 @@ extension Jarvis {
      /// faceva ripartire il conto da capo. Ora, se le parole sono le stesse, il conto non riparte; e il conto è di 0,35 s (prima 0,45):
      /// il silenzio vero lo controlla comunque `provaAnticipo`.
      fileprivate func programmaAnticipo(_ testo: String) {
@@ -206,7 +208,25 @@ index 461c2f7..38b41e0 100644
          let norma = Jarvis.normaAnticipo(Jarvis.fraseAnticipabile(testo))
          if norma == normaProgrammata, timerAnticipo?.isValid == true { return }
          normaProgrammata = norma
-@@ -5667,6 +5683,7 @@ extension Jarvis {
+@@ -5378,13 +5396,15 @@ extension Jarvis {
+         // che» non era mai uguale a «gli ho detto che» e la risposta anticipata si buttava a ogni parola, anche quella di riserva
+         if let a = anticipo, !a.adottato, Jarvis.normaAnticipo(a.messaggio.testo) != norma { scartaAnticipo() }
+         let t = testo
+-        timerAnticipo = Timer.vivo(withTimeInterval: 0.35, repeats: false) { [weak self] _ in
++        // 28 dic: nei discorsi lunghi le tre prove si spendevano tutte nelle prime pause, e alla fine non ce n'era più una (78 turni su 303).
++        // Ora ogni prova buttata fa aspettare un po' di più la prossima: quattro prove invece di tre, con le stesse chiamate in tutto (simulato: da -8 a +2 %)
++        timerAnticipo = Timer.vivo(withTimeInterval: Jarvis.pauseAnticipo[min(anticipiTurno, Jarvis.pauseAnticipo.count - 1)], repeats: false) { [weak self] _ in
+             Task { @MainActor [weak self] in self?.provaAnticipo(t) }
+         }
+     }
+ 
+     private func provaAnticipo(_ t: String) {
+-        guard fase == .ascolto, anticipo == nil, anticipiTurno < 3, Jarvis.normaAnticipo(parziale) == Jarvis.normaAnticipo(t) else { return }
++        guard fase == .ascolto, anticipo == nil, anticipiTurno < Jarvis.pauseAnticipo.count, Jarvis.normaAnticipo(parziale) == Jarvis.normaAnticipo(t) else { return }
+         // la voce si sente ancora (le parole trascritte arrivano in ritardo): si riprova fra un attimo
+         if VoceAttiva.condivisa.silenzioPerFineFrase < 0.3 {     // 13 nov: la voce viva (col rumore l'anticipo non partiva mai)
+             timerAnticipo = Timer.vivo(withTimeInterval: 0.2, repeats: false) { [weak self] _ in
+@@ -5667,6 +5687,7 @@ extension Jarvis {
          // 12 nov (P3): com'era finita la voce (scende, sospesa, incerta), per regolare le soglie dell'intonazione sui dati veri
          if let g = ultimaIntonazione {
              misura["into"] = g.fine.rawValue; misura["into_liv"] = g.livello; misura["into_pend"] = g.pendenza; misura["into_punti"] = g.punti
