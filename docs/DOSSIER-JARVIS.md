@@ -168,7 +168,8 @@ Per sua scelta tutti e due **restano fermi**.
 | **J200, M200** | il cervello di JARVIS e la sua copia per il lavoro (Messina) |
 
 Regole fisse, oltre a quelle di `CLAUDE.md`:
-- **Le tab e i cerchi:** un cerchio aperto disturba solo la tab che toccherebbe davvero. PERCEPTION fa sparire la alta (poi riappare dov'era); BIOMETRICS e INTELLIGENCE stringono la bassa. Rullo aperto: la alta scende di 35 punti. Chi arriva dopo vince.
+- **Le tab e i cerchi:** un cerchio aperto disturba solo la tab che toccherebbe davvero. PERCEPTION fa sparire la alta (poi riappare dov'era); BIOMETRICS e INTELLIGENCE stringono la bassa. **Con la ruota in mano spariscono tutte e due e tornano insieme** (28 dic, scelta sua: la bassa non diventa più piccola lì). Rullo aperto: la alta scende di 35 punti.
+  Chi arriva dopo vince: una tab richiamata da lui con la ruota ancora accesa si vede subito e la ruota torna a posto. I 10 secondi di una tab ripartono quando riappare.
 - **I suoni** delle icone, dei cerchi e delle sezioni li ha scelti lui; al ritorno è lo stesso suono al contrario. Volumi, istanti e file non si toccano. Le vibrazioni passano tutte da `Aptica`.
 - **120 Hz:** animazioni su `CADisplayLink` a 80–120, figure preparate una volta e poi spostate, niente lavoro sul filo dello schermo mentre qualcosa si muove, la schermata di JARVIS che non si ridisegna per colpa delle icone.
 - **Tasti vuoti** (bordo e scritta), mai pieni. Tutto in ciano, mai il blu di iOS. Titoli di una parola. Niente frasi di spiegazione sotto i numeri.
@@ -326,7 +327,7 @@ Una prova che si ferma perché un pezzo dell'app ha cambiato forma si aggiorna i
 
 **A. Quando installa la 16.0 (1)** (anche senza credito). Prove sul telefono, da dargli poche alla volta:
 1. l'avvio: icone sui click, accanto ad AVVIO il nome della sezione che si accende (NOMI, 27 dic), poi SISTEMI IN LINEA e MARK XVI che si scrivono da sinistra; ultima carta OBIETTIVI;
-2. pizzico avanti e indietro lungo la SCALA, tasto VISTA, ruota, ruota dentro un cerchio, rullo in alto; le due tab con PERCEPTION e BIOMETRICS aperti;
+2. pizzico avanti e indietro lungo la SCALA, tasto VISTA, ruota, ruota dentro un cerchio, rullo in alto; le due tab con PERCEPTION e BIOMETRICS aperti; la griglia girata con le due tab aperte (spariscono e tornano insieme, 28 dic);
 3. a voce: «apri i cerchi», «apri Perception», «nascondi le icone», «chiudi il Workshop», «apri lo Studio e metti i raggi X»;
 4. Impostazioni › Chiamate › **Prova la chiamata**, poi «chiamami tra un minuto»: squillo da bloccato e in mano, voce in cornetta, congedo, musica che riparte, notifica al polso; poi «domani ho il treno alle 10,
    chiamami alle 8» (La chiamo domani alle 8:00) e «domani non chiamarmi alle 8» (annullata). Dal 26 dic anche: «chiamami adesso»; «chiamami ogni mattina alle 8» → «domani non chiamarmi» → «il sabato e la
