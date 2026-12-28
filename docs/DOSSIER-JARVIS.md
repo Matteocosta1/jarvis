@@ -32,7 +32,7 @@
 **La prima notte di una chat nuova è il momento più pericoloso.** Il 30 novembre una chat appena aperta ha pubblicato tre cervelli e una build in poche ore senza vederne funzionare uno
 sul telefono; lui: «la chat nuova mi ha creato solo problemi», e si è tornati indietro. All'inizio si osserva, si risponde e si fa solo quello che chiede.
 
-## 2. A che punto siamo (28 dicembre 2026, ore 6)
+## 2. A che punto siamo (28 dicembre 2026, ore 16)
 
 | Cosa | Adesso | Come si ricontrolla |
 |---|---|---|
@@ -50,7 +50,7 @@ sul telefono; lui: «la chat nuova mi ha creato solo problemi», e si è tornati
 |---|---|---|---|
 | `jarvis` | 346 | source `e35e6f3a` | il cervello: conversazione, strumenti, voce, schede |
 | `jarvis-app` | 29 | source `5af3f570` | Workshop, Obiettivi (`obi_*`), chiamate (`ch_*`, dal 26 dic anche quelle che si ripetono), automazioni. In linea dal 27 dic, 04:04 (registro, 26 dic 08:32, in fondo alla voce) |
-| `jarvis-briefing` | 63 | source `faf31f1d` | briefing, maggiordomo, notte, diario, novità, promesse, radar, isola |
+| `jarvis-briefing` | 64 | sha del file `618f8b85` | briefing, maggiordomo, notte, diario, novità, promesse, radar, isola |
 | `jarvis-bea-sos` | 34 | source `238e1526` | il «Tocco d'aiuto» |
 | `jarvis-deploy` | 40 | source `bd74ac17` | pubblica le altre funzioni da GitHub |
 | `jarvis-systems` | 21 | ezbr `2a067cdd` | controllo dei sistemi ogni ora, riepilogo alle 21 (nessun modello) |
@@ -189,17 +189,20 @@ nel mockup un pizzico largo attorno a un cerchio aperto prende il vicino.
 2. Leggere tutta la catena che usa quel pezzo prima di cambiare un numero. Stessa modifica su iPhone, orologio e mockup, o si scrive perché no.
 3. `bash tools/controlli/tutto.sh`. Una frase a voce nuova si aggiunge a `.github/prove/ProvaVoce.swift`; un gesto nuovo a `ProvaPalco.swift` o al banco dei gesti. I punti nuovi del giro si leggono uno per uno.
 4. Rileggere a mano ogni file toccato con la **LISTA FISSA** di `CLAUDE.md`. Per la concorrenza e le prestazioni ci sono le skill: segnalano, non decidono.
-5. Voce nel registro, poi il controllo di GitHub (7.2). Solo a verde si porta il lavoro sul ramo di Xcode, sempre in avanti veloce.
+5. Voce nel registro, `tutto.sh` tutto verde, poi il lavoro va sul ramo di Xcode (in avanti veloce) col suo unico controllo di GitHub (7.2). Finché non è verde lui non fa Pull: se è rosso glielo si dice subito e si corregge.
 6. Consegna: l'elenco delle cose chieste con lo stato, cosa provare sul telefono, e «può fare Pull».
 
 ### 7.2 Il controllo di GitHub
 Parte **solo** se il messaggio dell'ultimo commit contiene `[compila]`; dura circa 17 minuti, **circa 1 $ dei 12 inclusi al mese** (il repository è privato dal 28 dic). Rifà le prove e compila con Xcode 27 in Release: è l'unica prova vera che l'app si compila.
+**Dal 28 dic si lancia una volta sola e direttamente sul ramo di Xcode** (scelto da lui): JARVIS guarda solo quel ramo e gli dice da sé «verde: può fare Archive», «rosso» o «non è partito». Lo stesso commit spinto anche su un altro ramo fa partire un secondo controllo, che si paga: gli altri rami si allineano dopo, con un commit `[skip ci]` in testa.
 ```bash
-git push origin HEAD:refs/heads/claude/lavoro-…                    # il ramo a parte, col [compila] nel messaggio
+git push origin HEAD:refs/heads/claude/build-23                    # il ramo di Xcode, col [compila] nel messaggio e «16.0 (1) · …» in testa
 nohup python3 -u tools/controlli/segui.py > /tmp/segui.log 2>&1 &  # VERDE · ROSSO con file e righe · SENZA MAC
 ```
-- Uno solo per build, a lavoro finito e col suo via. **Mai un push sullo stesso ramo mentre gira**: lo annulla. I commit di soli documenti portano `[skip ci]`.
-- «SENZA MAC»: GitHub non aveva un Mac libero, il giro muore dopo un quarto d'ora. Non è un errore: si rilancia (`--rilancia`, mai sul ramo di Xcode).
+- Uno solo per build, a lavoro finito (`tutto.sh` tutto verde) e col suo via. **Mai un push sullo stesso ramo mentre gira**: lo annulla. I commit di soli documenti portano `[skip ci]`.
+- «SENZA MAC»: GitHub non aveva un Mac libero, il giro muore dopo un quarto d'ora e finisce «failure». Non è un errore e non costa: si rilancia (`--rilancia`, un commit vuoto). Dal 28 dic anche JARVIS lo distingue dal rosso, e distingue i minuti inclusi finiti
+  (GitHub chiude il lavoro in due secondi): `maiPartito` in `jarvis-briefing`, provato sui 35 rossi veri da novembre (14 erano così).
+- **I minuti** si contano dai lavori: ogni lavoro che ha avuto una macchina, arrotondato al minuto (dicembre: 3.285 così, 3.287 nel conto di GitHub). I 12 $ valgono per tutti i repository privati dell'account insieme. Quando il repository di JARVIS diventa pubblico o privato lo segna da sé `jarvis-briefing` (`jarvis_cache`, chiave `github_visibilita`).
 - Per sapere dov'è un ramo adesso: `git ls-remote origin refs/heads/claude/build-23` (i riferimenti locali possono essere vecchi).
 
 ### 7.3 Pubblicare una funzione di Supabase (gratis, tranne il cervello con la prova generale)
@@ -339,6 +342,8 @@ Poi si leggono i fotogrammi (7.6): è la prima volta che la MARK XVI si misura a
 (prima della 16.0: 1,11 s dalla prima parola al suono; stima della 16.0: 0,91).
 
 **B. Quando torna il credito (30 dic, verso le 14), col suo via, una cosa al giorno:**
+0. **già approvato da lui il 28 dic (15:49):** pubblicare, con la prova generale (al massimo circa 1,2 $), il cervello del ramo `claude/prova-spesa` (`038a8a6`): i minuti di Mac veri in Costi › SVILUPPO e «non partito» anche a voce. Prove gratis: `supabase/prove/prova-minuti.ts` su quel ramo.
+   Fino ad allora in Costi si legge circa 14.370 minuti su 2.000: è falso. Dopo: portare il ramo su quello di Xcode, dirlo per il clone, e questo pezzo si unisce a mano con `claude/conferma-azioni` (toccano lo stesso file);
 1. pubblicare il cervello del ramo `claude/conferma-azioni` (`e3da3a7`): col sì parte solo l'azione messa da parte, identica e una volta sola; dentro c'è anche il tetto a 1.000 fatti. La prova gratis è
    `node --experimental-strip-types --no-warnings supabase/prove/prova-conferma.mjs` su quel ramo (230 casi). Costo stimato: circa 1,2 $ con la prova generale. Poi il test a voce, il conto del nucleo nel registro e l'avviso per il clone.
    Prima controllare sul progetto il massimo di righe per lettura (di base 1.000);
@@ -366,6 +371,7 @@ archivio dei lavori con le checklist, lo swipe che cancella davvero un messaggio
 - **«Cervello digitale»** lavora sul clone: ramo `cervello/clone`, funzione `jarvis-cervello`, tabelle `clone_*`, funzioni `cervello-*` e `jarvis-sonno`. Da qui non si uniscono, non si pubblicano, non si correggono.
   In quel ramo il file del cervello è di ottobre: unirlo farebbe danni.
 - **FRIDAY** (l'app per Beatrice): rami `friday-app` e `friday-cervello`, un altro progetto Supabase. Altra chat.
+- **`claude/prova-spesa`** (28 dic): il cervello coi minuti veri, da pubblicare il 30 dic (sezione 11, B, punto 0).
 - **Una sola chat per volta** scrive sul ramo di Xcode. Se `claude/build-23` è più avanti di quanto ci si aspetta, si guarda chi ha scritto prima di toccare.
 - **Il robot che tocca** (26 dic, fatto dalla chat «JARVIS Mark XIV»): l'app vera su un iPhone 15 Pro simulato di Apple, nei Mac di GitHub, con le dita nel punto esatto. Il ramo `claude/tocco` ha il robot (`ProveTocco.swift`, `RegistaTocco.swift`,
   `tools/tocco/`, il workflow **Tocco**) e il codice di prima; `claude/tocco-dopo` ha il robot sulla build. **Non si uniscono mai al ramo di Xcode.** Per un giro nuovo: si uniscono le novità di `claude/build-23` dentro `claude/tocco-dopo`, si scrive in
