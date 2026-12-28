@@ -1,0 +1,4 @@
+const X = JSON.parse(Deno.readTextFileSync("/home/claude/lab/cingolo/risposte.json")); const V = [/a mente fredda/, /\bbruci\w*/, /\btiara\b/, /colori non (?:scappano|aspettano)/, /pesa il doppio/, /solo la sua meta/, /^\W*ha ragione/, /^\W*lo so\b/, /\b(?:vada|andare|torni) a (?:letto|dormire)\b/];
+const conta: Record<string, number> = {}; let ms = 0, frasi = 0, fermate = 0;
+for (const x of X) for (const f of x.r.split(/(?<=[.!?…])\s+/)) { frasi++; const t = performance.now(); const e = cingoloGuarda(f, { davanti: x.davanti, sua: x.sua, mie: [], strumenti: x.strumenti, vietate: V, ora: null }); ms += performance.now() - t; if (e.length) { fermate++; for (const y of e) conta[y.perche] = (conta[y.perche] ?? 0) + 1; console.log(`${x.g} ${x.n} ${x.modo} | ${f.slice(0, 190)} → ${e.map((y) => y.perche + ": " + y.cosa).join(" ; ")}`); } }
+console.log("frasi", frasi, "fermate", fermate, JSON.stringify(conta), "ms a frase", (ms / frasi).toFixed(2));
