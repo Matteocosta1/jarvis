@@ -49,10 +49,10 @@ function cingoloGuarda(frase: string, c: CingoloMomento, prima: boolean): Cingol
     if (x.mai || c.mie.some((y) => cingRe(x.testo).test(cingPiano(cingParlato(y))))) { o.push({ che: prima ? "riscrivi" : "togli", perche: "parola", cosa: m[0], spiega: `«${x.testo}» non lo vuole più sentire${x.mai ? "" : " così spesso"}` }); break; }
   }
   const d = s.match(CING_DENTRO); if (d) o.push({ che: "riscrivi", perche: "dentro", cosa: d[0], spiega: `«${d[0].trim()}» è una cosa di dentro: a lui si dice il fatto e basta` });
-  // quello che vuole l'ha appena scritto Claude stesso (organo 15): dopo un saluto niente domande, a chi vuole solo essere ascoltato niente consigli in coda. La salute resta sempre
-  if (!prima && c.vuole && !/medic|pronto soccorso|guardia|112|118|dottor|respir|petto/.test(s)) {
+  // quello che vuole l'ha appena scritto Claude stesso (organo 15): dopo un saluto niente domande, a chi vuole solo essere ascoltato niente consigli in coda. Salute e sicurezza restano sempre
+  if (!prima && c.vuole && !/medic|pronto soccorso|guardia|112|118|dottor|respir|petto|spina|corrente|scossa|\bgas\b|fuoco|guid(?:a|i|are)\b|cintur/.test(s)) {
     if (c.vuole === "chiudere" && domanda) o.push({ che: "togli", perche: "momento", cosa: "domanda dopo un saluto", spiega: "ti ha salutato" });
-    else if ((c.vuole === "ascolto" || c.vuole === "continua") && dopaMossa(p).includes("consiglio")) o.push({ che: "togli", perche: "momento", cosa: "consiglio non chiesto", spiega: "voleva essere ascoltato, non un consiglio" });
+    else if ((c.vuole === "ascolto" || c.vuole === "continua") && !domanda && dopaMossa(p).includes("consiglio")) o.push({ che: "togli", perche: "momento", cosa: "consiglio non chiesto", spiega: "voleva essere ascoltato, non un consiglio" });
   }
   // ripete quasi alla lettera una frase sua di poco fa. Mai sulla prima frase: se lui rifà la domanda, la risposta è giustamente la stessa
   if (!prima && !domanda) {

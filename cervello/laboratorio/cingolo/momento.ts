@@ -1,0 +1,4 @@
+// che cosa toglierebbe il freno se Claude avesse capito «ascolto» o «chiudere»: sulle 96 risposte vere, tutte come se fossero ascolto (il caso peggiore), poi si legge a mano
+const X = JSON.parse(Deno.readTextFileSync("/home/claude/lab/cingolo/risposte.json")); let n = 0, tutte = 0;
+for (const x of X) { let prima = true; for (const f of x.r.split(/(?<=[.!?…])\s+(?=["«“(\[]*[\p{Lu}\d])/u)) { const e = cingoloGuarda(f, { davanti: x.davanti, sua: x.sua, mie: [], strumenti: x.strumenti, parole: [], ora: null, vuole: "ascolto" }, prima).filter((y) => y.perche === "momento"); if (!prima) tutte++; prima = false; if (e.length) { n++; console.log(`${x.n} ${x.modo} | LUI: ${x.sua.slice(0, 90).replace(/\n/g, " ")} | TOGLIE: ${f.slice(0, 170)}`); } } }
+console.log("frasi di coda", tutte, "tolte se fosse sempre ascolto", n);

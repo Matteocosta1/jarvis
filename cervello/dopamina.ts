@@ -38,7 +38,7 @@ function dopaReazione(frase: string, prima = ""): number {
 /// Che cosa ha fatto JARVIS con quella risposta: più mosse insieme, se ce n'è più d'una
 const DOPA_MOSSE: [string, (t: string, n: number) => boolean][] = [
   ["domanda", (t) => /\?["»”)\s]*$/.test(t)],
-  ["consiglio", (t) => /(?<!\p{L})(?:le conviene|le consiglio|dovrebbe|le farebbe bene|(?:è )?meglio (?:se|che|non)|si (?:riposi|copra|goda|conceda|fermi|prenda|sbrighi|stacchi)|(?<!(?:mi|si|lo|la|ne) )(?:vada|faccia(?! (?:pure|vedere|tutt))|beva|mangi|dorma|provi|eviti|tenga|lasci|stacchi|cominci|parta|torni|chiuda|stia))(?!\p{L})/iu.test(t)],
+  ["consiglio", (t) => /(?<!\p{L})(?:le conviene|le consiglio|dovrebbe|le farebbe bene|(?:è )?meglio (?:se|che|non)|si (?:riposi|copra|conceda|fermi|prenda|sbrighi|stacchi)|(?<!(?:mi|si|lo|la|ne|che|se|ora|chi|dove|come|quando|quanto|purché|sia) )(?:vada|faccia(?! (?:pure|vedere|tutt))|beva|mangi|dorma|provi|eviti|tenga|lasci|stacchi|cominci|parta|torni|chiuda|stia))(?!\p{L})/iu.test(t)],
   ["battuta", (t) => /\[(?:[a-z]+ )*(?:amused|playful|laughs|chuckles|teasing|sarcastic|mischievous|proud)(?: [a-z]+)*\]/i.test(t)],
   ["parere", (t) => /(?<!\p{L})(?:secondo me|per me(?=,| è| sono| va| ha)|io (?:direi|farei|sceglierei|punterei|preferisco)|mi (?:piace|convince|sembra)|la mia (?:idea|preferita)|punterei|preferisco)(?!\p{L})/iu.test(t)],
   ["corta", (_t, n) => n > 0 && n <= 9],

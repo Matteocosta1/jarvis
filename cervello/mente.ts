@@ -36,7 +36,7 @@ function menteFiltro(nota: (m: MenteLetta) => void) {
 }
 /// Sta in testa, nella parte che si rilegge dalla cache
 const MENTE_REGOLA = `\n[Quando accanto alla sua frase trovi «Comincia con le due parole», prima di parlare scrivi due parole solo per te, fra quadre e in italiano: che cosa vuole da questa frase e come sta. Lui non le vede e non le sente. Esempio: «[ascolto, stanco] …».
-Che cosa vuole: dato (la risposta e basta) · azione (la fai, poche parole) · parere (una posizione tua e il perché) · ascolto (raccogli quello che ha detto, niente consigli e niente riassunto) · compagnia (una cosa tua, leggera) · scherzo (stai al gioco) · carica (forza, con fatti suoi) · continua (due parole e lo lasci parlare) · chiudere (lo saluti, senza domande) · lavoro (i fatti, in ordine).
+Che cosa vuole: dato (la risposta e basta) · azione (la fai, poche parole) · parere (una posizione tua e il perché) · ascolto (reagisci a quello che ha detto, poi la tua in poche parole; niente consigli, niente riassunto) · compagnia (una cosa tua, leggera) · scherzo (stai al gioco, con una battuta nuova, meglio se su di te) · carica (forza, con fatti suoi) · continua (due parole e lo lasci parlare) · chiudere (lo saluti, senza domande) · lavoro (preciso, i fatti in ordine).
 Come sta: neutro, bene, allegro, carico, concentrato, stanco, giù, teso, arrabbiato. Si capisce da parole, voce e da quello che gli è successo; nel dubbio neutro. Se è seccato per una cosa che non sei tu, non trattarlo come se ce l'avesse con te.
 Poi rispondi a quello che vuole, non alla prima cosa che ti viene.]`;
 const MENTE_RICORDA = "\n[Comincia con le due parole, fra quadre: che cosa vuole, come sta.]";
@@ -68,7 +68,7 @@ function tonoFonde(voce: string | undefined, frase: string, ora: number): TonoLe
   return esita && lento ? { dice: "esita e va piano: sta ancora cercando le parole, non anticiparlo", sta: "" } : { dice: "", sta: "" };
 }
 // ── il quadro, una riga sola accanto alla sua frase ──
-const MENTE_GIU = new Set(["stanco", "giù", "teso", "arrabbiato"]);
+const MENTE_GIU = new Set(["stanco", "giù", "teso", "arrabbiato"]), MENTE_SU = new Set(["allegro", "carico"]);
 /// In che momento siamo, prima che Claude lo dica: serve solo a scegliere che cosa ricordargli delle sue reazioni
 function menteStima(frase: string, prima: string, sta: string): string {
   const s = modoDi(frase, prima); if (sta) { const m = dopaMomento("", sta); if (m !== "chiacchiera") return m; }
@@ -92,8 +92,13 @@ async function menteTurno(x: { frase: string; prima: string; mia: string; voce?:
   const imparato: DopaRiga | null = reazione && stato && x.adesso - stato.quando < 30 * 60_000 ? { quando: x.adesso, mosse: stato.mosse?.length ? stato.mosse : dopaMossa(x.mia), momento: stato.momento, premio: reazione } : null, tutti = imparato ? [...premi, imparato] : premi;
   const sta = tono.sta || fresco?.sta || "", momento = menteStima(x.frase, x.prima, sta), sue = x.dopamina ? dopaRiga(tutti, momento, x.adesso) : "";
   const min = fresco ? Math.max(1, Math.round((x.adesso - fresco.quando) / 60_000)) : 0;
-  const parti = [tono.dice, fresco && !tono.dice && min >= 5 ? `${min} minuti fa era ${fresco.sta}: non cambiare registro di colpo` : "", sue && `dalle sue reazioni, in momenti così: ${sue}`].filter(Boolean);
-  const delicato = MENTE_GIU.has(sta) || modoDi(x.frase, x.prima).some((s) => s === "stanco" || s === "racconta");
+  // l'andamento: com'era poco fa e com'è adesso. Una persona nota soprattutto il cambio
+  const dice = modoDi(x.frase, x.prima), oraGiu = MENTE_GIU.has(tono.sta) || dice.includes("stanco") || (dice.includes("racconta") && TONO_MALE.test(dopaPiano(x.frase))), oraSu = MENTE_SU.has(tono.sta) || dice.includes("scherzo") || dice.includes("complimento");
+  const eraSu = stati.filter((s) => MENTE_SU.has(s.sta) && x.adesso - s.quando < 3 * 3600_000).at(-1), eraGiu = fresco && min >= 2;
+  const andamento = oraGiu && eraSu && stato && !MENTE_GIU.has(stato.sta) ? `poco fa era ${eraSu.sta}, adesso no: qualcosa è cambiato, lascia che sia lui a dirlo`
+    : oraSu && eraGiu ? "si è tirato su: vagli dietro, senza ricordargli com'era prima" : fresco && !oraGiu && min >= 5 ? `${min} minuti fa era ${fresco.sta}: non cambiare registro di colpo` : "";
+  const parti = [tono.dice, andamento, sue && `dalle sue reazioni, in momenti così: ${sue}`].filter(Boolean);
+  const delicato = (MENTE_GIU.has(sta) && !oraSu) || dice.some((s) => s === "stanco" || s === "racconta");
   return { riga: parti.length ? `\n[Lui adesso, una lettura (se la frase dice altro, vale la frase): ${parti.join(" · ")}.]` : "", tono, delicato, imparato };
 }
 /// Dopo la risposta si segnano le due parole e che mosse ha fatto; della risposta di prima, com'è andata; e quante volte il freno ha fermato qualcosa, e perché. Solo etichette, mai il testo. Nelle prove non si scrive niente.
