@@ -1702,8 +1702,10 @@ extension RegistaTocco {
         for nome in ["BIOMETRICS", "OPERATIONS", "PERCEPTION", "ENGINEERING", "INTELLIGENCE"] {
             if !p.su { p.apri(davanti: 1) }
             _ = g.palco.comando(.apri(nome))
-            await dormi(1.8)
-            esito("griglia-cerchi", ["nome": nome, "alta": tab.alta, "piccola": tab.bassa, "via": tab.viaBassa, "su": p.su, "aperta": f.aperta])
+            let basta: Double = CACurrentMediaTime() + 8                         // sui Mac lenti l'apertura arriva tardi: si aspetta quella
+            while CACurrentMediaTime() < basta, !g.palco.fisica.cerchi.contains(where: { $0.nome == nome && $0.e >= 0.999 }) { await dormi(0.03) }
+            await dormi(0.5)
+            esito("griglia-cerchi", ["nome": nome, "aperto": g.palco.fisica.cerchi.first(where: { $0.nome == nome })?.e ?? -1, "alta": tab.alta, "piccola": tab.bassa, "via": tab.viaBassa, "su": p.su, "aperta": f.aperta])
             if nome == "BIOMETRICS" || nome == "PERCEPTION" { await comanda(["foto": "griglia-5-" + nome.lowercased()]) }
             _ = g.palco.comando(.icone)
             await dormi(1.2)
@@ -1714,11 +1716,17 @@ extension RegistaTocco {
         for nome in ["Meteo", "Spesa"] {
             await aperte()
             if let k = g.palco.nomi.firstIndex(where: { $0.lowercased() == nome.lowercased() }) {
-                var d: Double = -Double.pi / 2 - g.palco.angoli[k]
-                d = atan2(sin(d), cos(d))
-                await dita([corsa(0.6, 0.6 + d, 0.6, sosta: 0.2)])
-                await dormi(0.9)
-                let scelta: Int = g.palco.ruota.scelta
+                var scelta: Int = -1
+                for _ in 0..<4 {                                                 // se il Mac è lento le dita arrivano tutte insieme e la ruota scappa: si riprova
+                    await aperte()
+                    var d: Double = -Double.pi / 2 - g.palco.angoli[k]
+                    d = atan2(sin(d), cos(d))
+                    await dita([corsa(0.6, 0.6 + d, 0.6, sosta: 0.2)])
+                    await dormi(1.1)
+                    scelta = g.palco.ruota.scelta
+                    if scelta == k { break }
+                }
+                guard scelta == k, g.palco.ruota.vivo else { esito("griglia-sezione", ["voluta": nome, "k": k, "scelta": scelta, "errore": "la ruota non si è fermata lì"]); continue }
                 await tocco(sulPalco(0, 0))
                 await dormi(1.8)
                 if nome == "Meteo" { await comanda(["foto": "griglia-6-sezione"]) }

@@ -151,7 +151,7 @@ static void scorri(id<XCUIElementSnapshot> n, int livello, NSMutableArray *righe
     NSFileManager *fm = NSFileManager.defaultManager;
     NSString *fine = [kCartella stringByAppendingPathComponent:@"fine.txt"];
     long n = 1;
-    double limite = 45 * 60, da = CACurrentMediaTime(), ultimo = da;
+    double limite = 60 * 60, da = CACurrentMediaTime(), ultimo = da;
     while (CACurrentMediaTime() - da < limite) {
         if ([fm fileExistsAtPath:fine]) { segna(@"fine"); break; }
         NSString *cmd = [kCartella stringByAppendingPathComponent:[NSString stringWithFormat:@"cmd-%ld.json", n]];
