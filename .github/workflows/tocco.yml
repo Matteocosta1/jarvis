@@ -91,6 +91,7 @@ jobs:
     runs-on: ubuntu-latest
     outputs:
       lista: ${{ steps.g.outputs.lista }}
+      lista18: ${{ steps.g.outputs.lista18 }}
     steps:
       - uses: actions/checkout@v4
       - id: g
@@ -104,6 +105,7 @@ jobs:
               nome, resto = r.split(":", 1); prove, _, ramo = resto.partition("@")
               v.append({"nome": nome.strip(), "prove": " ".join(prove.split()), "ramo": ramo.strip() or os.environ["GITHUB_SHA"]})
           print("lista=" + json.dumps(v))
+          print("lista18=" + json.dumps([g for g in v if not g["nome"].endswith("27")]))      # «…27»: solo su iOS 27 (come «…18» solo su iOS 18)
           PY
 
   dito:
@@ -405,7 +407,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        g: ${{ fromJSON(needs.gruppi.outputs.lista) }}
+        g: ${{ fromJSON(needs.gruppi.outputs.lista18) }}
     name: insieme18 (${{ matrix.g.nome }})
     steps:
       - uses: actions/checkout@v4
