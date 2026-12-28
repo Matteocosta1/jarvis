@@ -437,7 +437,7 @@ A organi spenti identico a JARVIS 225 su 225. Se le risposte siano davvero migli
 ### La vita vera (v38, 28 dic, notte)
 
 Fin qui il banco di prova mandava al cervello una richiesta più povera di quella del telefono. Ora `laboratorio/vero/telefono.py` rifà quella dell'app 16.0 (1) campo per campo: 94 strumenti (25 dell'iPhone), voce, ascolto libero, riga dello schermo
-(5.900 caratteri), tutta la conversazione di prima, le note che l'app scrive nella frase («ti ho interrotto mentre rispondevi a…»). E quando il cervello chiede uno strumento del telefono, un telefono finto risponde e il turno continua.
+(4.400 caratteri), tutta la conversazione di prima, le note che l'app scrive nella frase («ti ho interrotto mentre rispondevi a…»). E quando il cervello chiede uno strumento del telefono, un telefono finto risponde e il turno continua.
 
 | Prova, a zero dollari | Che cos'è | Esito |
 |---|---|---|
@@ -461,4 +461,4 @@ Difetti usciti solo così, tutti corretti:
 8. **«Oggi pomeriggio» e «ieri» per la stessa conversazione**, dopo mezzanotte: un calendario solo.
 9. **La nota «parla di un guasto»** di JARVIS era giusta 4 volte su 44: con la mente accesa serve un sintomo.
 
-`prova30.py` ora manda la richiesta vera, e il conto è salito: 2,2 $ invece di 1,2–1,8 (la richiesta del telefono pesa circa 82.000 token, come quelle misurate in JARVIS). I dati della prova stanno nel registro privato del clone, qui c'è solo il programma.
+`prova30.py` ora manda la richiesta vera, e il conto è salito: circa 2,1 $ invece di 1,2–1,8 (la richiesta del telefono pesa circa 81.000 token, come quelle misurate in JARVIS). I dati della prova stanno nel registro privato del clone, qui c'è solo il programma.

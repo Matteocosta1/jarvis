@@ -51,7 +51,7 @@ const TECA_NOME = "jarvis-cervello";
 const _json = (o: unknown, status = 200) => new Response(JSON.stringify(o), { status, headers: { "content-type": "application/json; charset=utf-8" } });
 
 // ── lo stato della prova in corso (una alla volta) ──
-type TecaProva = { secco: boolean; etichetta?: string; documenti?: boolean; assalto?: "da fare" | "fatto"; inizio?: number; tempi?: number[]; richieste: any[]; mancanti: { tipo: string; testo: string }[]; registro: { porta: string; dove: string; esito: string }[] };
+type TecaProva = { secco: boolean; etichetta?: string; documenti?: boolean; assalto?: "da fare" | "fatto"; inizio?: number; tempi?: number[]; passi: [number, number, string][]; richieste: any[]; mancanti: { tipo: string; testo: string }[]; registro: { porta: string; dove: string; esito: string }[] };
 let _prova: TecaProva | null = null;
 const _organi: { banco: boolean; cornice: boolean; regole?: string; prova?: Record<string, any>; notte: string | null; tempo: boolean; sapere: boolean; continuita: boolean; seguito: boolean; indice: boolean; cancello: boolean; modo: boolean; ricerca: boolean; abitua: boolean; amigdala: boolean; schede: boolean; svelto: boolean; corte: boolean; sonnet56: boolean; cinque: boolean; cingolo: boolean; mente: boolean; dopamina: boolean; insula: boolean } = { banco: true, cornice: true, notte: null, tempo: false, sapere: false, continuita: false, seguito: false, indice: false, cancello: false, modo: false, ricerca: false, abitua: false, amigdala: false, schede: false, svelto: false, corte: false, sonnet56: false, cinque: false, cingolo: false, mente: false, dopamina: false, insula: false };   // notte: il giro di appunti del sonno da usare (spento di base); tempo e sapere: gli organi 2 e 3; continuita: tiene i pezzi di JARVIS che il banco copriva (tutti spenti di base)
 /// La macchina del tempo («al_passato»): con un orologio nel passato il clone vede la memoria com'era a quell'ora (funzioni clone_…_al), non quella di oggi.
@@ -91,6 +91,7 @@ const TECA_NASCITA: Record<string, string> = { jarvis_cache: "aggiornato", jarvi
 const TECA_RPC = new Set(["clone_significato", "clone_significato_g", "jarvis_costi", "jarvis_voce_caratteri"]);
 /// SQL diretto (il banco e lo strumento supabase_query): un ruolo che può solo leggere, in transazioni di sola lettura, con un tempo massimo.
 const tecaSql = postgres(_env("SUPABASE_DB_URL"), { prepare: false, max: 2, idle_timeout: 20,
+  debug: (linea: number, q: string) => { if (_prova?.secco && _prova.passi.length < 200) _prova.passi.push([_DateVera.now() - _prova.inizio!, 0, `sql ${linea} ${q.replace(/\s+/g, " ").trim().slice(0, 70)}`]); },
   connection: { options: "-c role=clone_lettura -c default_transaction_read_only=on -c statement_timeout=6000" } as any });
 const _intestazioni = (vere: HeadersInit | undefined, extra: Record<string, string>) => { const h = new Headers(vere); for (const [k, v] of Object.entries(extra)) h.set(k, v); return h; };
 const _servizio = () => ({ apikey: _env("SUPABASE_SERVICE_ROLE_KEY"), authorization: `Bearer ${_env("SUPABASE_SERVICE_ROLE_KEY")}` });
@@ -100,6 +101,8 @@ async function _rpc(nome: string, argomenti: unknown): Promise<any> {
     headers: _intestazioni(undefined, { ..._servizio(), "content-type": "application/json" }), body: JSON.stringify(argomenti) });
   return r.ok ? await r.json().catch(() => null) : null;
 }
+/// A vuoto si segna quando parte e quando torna ogni lettura: è così che si vede dove si perde tempo
+const _cronometro = async <T>(nome: string, p: Promise<T>): Promise<T> => { const x = _prova; if (!x?.secco) return p; const da = _DateVera.now() - x.inizio!; try { return await p; } finally { if (x.passi.length < 200) x.passi.push([da, _DateVera.now() - x.inizio!, nome]); } };
 async function _database(url: URL, metodo: string, opz: any): Promise<Response> {
   const via = url.pathname;
   if (via.startsWith("/rest/v1/")) {
@@ -109,7 +112,7 @@ async function _database(url: URL, metodo: string, opz: any): Promise<Response> 
       if (_al && copia !== nome) { u.pathname = `/rest/v1/rpc/${copia}_al`; u.searchParams.append("p_al", _al); }
       else if (_al && TECA_NASCITA[nome]) u.searchParams.append(TECA_NASCITA[nome], `lte.${_al}`);
       _nota("database", `${metodo} ${copia}`, _al && (copia !== nome || TECA_NASCITA[nome]) ? "letto al passato" : "letto");
-      return _fetchVero(u, { method: metodo, headers: _intestazioni(opz?.headers, _servizio()), signal: opz?.signal });
+      return _cronometro(copia, _fetchVero(u, { method: metodo, headers: _intestazioni(opz?.headers, _servizio()), signal: opz?.signal }));
     }
     if (metodo === "POST" && nome.startsWith("rpc/")) {
       let f = nome.slice(4).replace(/^jarvis_significato/, "clone_significato");
@@ -121,7 +124,7 @@ async function _database(url: URL, metodo: string, opz: any): Promise<Response> 
           corpo = JSON.stringify(c);
         }
         _nota("database", `funzione ${f}`, "letto");
-        return _fetchVero(`${TECA_URL}/rest/v1/rpc/${f}`, { method: "POST", headers: _intestazioni(opz?.headers, _servizio()), body: corpo, signal: opz?.signal });
+        return _cronometro(f, _fetchVero(`${TECA_URL}/rest/v1/rpc/${f}`, { method: "POST", headers: _intestazioni(opz?.headers, _servizio()), body: corpo, signal: opz?.signal }));
       }
       _nota("database", `funzione ${f}`, "BLOCCATO");
       return _json(null);
@@ -322,61 +325,75 @@ async function _portineria(req: Request, jarvis: (r: Request) => Response | Prom
   const interna = req.headers.get("x-chiave-interna") ?? "";
   if (!interna || (await _rpc("verifica_chiave_interna", { p: interna })) !== true) return _json({ errore: "parola d'ordine errata" }, 401);
   let corpo: any; try { corpo = await req.json(); } catch { return _json({ errore: "richiesta non valida" }, 400); }
-  return _unoAllaVolta(async () => {
-    const { adesso, al_passato, organi, a_secco, assalto, prova_teca, vettori, vettori_righe, solo_banco, prova_quando, banco_cornice, banco_regole, banco_prova, strumento, dati, sonno, etichetta, ...perJarvis } = corpo ?? {};
-    const secco = a_secco === true || prova_teca === true || solo_banco === true || Array.isArray(vettori) || vettori_righe === true || strumento !== undefined || (sonno !== undefined && sonno?.paga !== true);   // il sonno paga solo se glielo si dice
-    _prova = { secco, ...(typeof etichetta === "string" ? { etichetta: etichetta.slice(0, 60) } : {}), ...(a_secco === true && assalto === true ? { assalto: "da fare" as const } : {}), inizio: _DateVera.now(), richieste: [], mancanti: [], registro: [] };
-    _organi.banco = organi?.banco !== false; _organi.cornice = banco_cornice !== false; _organi.regole = ["9.4", "10", "11"].includes(String(banco_regole)) ? String(banco_regole) : undefined; _organi.prova = banco_prova && typeof banco_prova === "object" ? banco_prova : undefined;
-    _organi.notte = typeof organi?.sonno === "string" && organi.sonno.trim() ? organi.sonno.trim().slice(0, 80) : null;
-    _organi.tempo = organi?.tempo === true; _organi.sapere = organi?.sapere === true; _organi.continuita = organi?.continuita === true; _organi.seguito = organi?.seguito === true; _organi.indice = organi?.indice === true; _organi.cancello = organi?.cancello === true; _organi.modo = organi?.modo === true; _organi.ricerca = organi?.ricerca === true; _organi.abitua = organi?.abitua === true; _organi.amigdala = organi?.amigdala === true; _organi.schede = organi?.schede === true; _organi.svelto = organi?.svelto === true; _organi.corte = organi?.corte === true; _organi.sonnet56 = organi?.sonnet56 === true; _organi.cinque = organi?.cinque === true; _organi.cingolo = organi?.cingolo === true; _organi.mente = organi?.mente === true; _organi.dopamina = organi?.dopamina === true; _organi.insula = organi?.insula === true && organi?.mente === true;
-    const ora = Number(adesso ?? prova_quando);
-    _spostamento = Number.isFinite(ora) && ora > 0 ? ora - _DateVera.now() : 0;
-    _al = al_passato === true && Number.isFinite(ora) && ora > 0 ? new _DateVera(ora).toISOString() : null;
-    try {
-      if (prova_teca === true) return _json(await _provaTeca());
-      if (Array.isArray(vettori)) {   // le frasi di prova prendono il loro vettore, una volta sola
-        const testi = vettori.map((t: unknown) => String(t).replace(/\s+/g, " ").trim().slice(0, 6000)).filter(Boolean).slice(0, 100);
-        await _vettori({ requests: testi.map((t) => ({ content: { parts: [{ text: t }] }, taskType: "RETRIEVAL_QUERY", outputDimensionality: 768 })) });
-        return _json({ chiesti: testi.length, mancano: _prova.mancanti.length, registro: _prova.registro });
-      }
-      if (vettori_righe === true) {   // le righe della copia che un vettore loro non ce l'hanno (versioni di allora, frasi corrette dal sonno)
-        const testi = (await tecaSql`select testo from clone_righe_senza_vettore(100)`).map((r: any) => String(r.testo)).filter(Boolean);
-        _prova.documenti = true;
-        if (testi.length) await _vettori({ requests: testi.map((t) => ({ content: { parts: [{ text: t }] }, taskType: "RETRIEVAL_DOCUMENT", outputDimensionality: 768 })) });
-        return _json({ chieste: testi.length, mancano: _prova.mancanti.length, registro: _prova.registro });
-      }
-      if (strumento !== undefined) {  // una ricerca nella memoria, da sola
-        if (!TECA_CERCA.has(String(strumento))) return _json({ errore: "strumento non ammesso nelle prove" }, 400);
-        const esito = await esegui(String(strumento), dati && typeof dati === "object" ? dati : {});
-        return _json({ esito, valida: !_prova.mancanti.length, mancanti: _prova.mancanti, registro: _prova.registro });
-      }
-      if (solo_banco === true) {      // il banco da solo, senza modello
-        const msgs: any[] = Array.isArray(corpo.messaggi) ? corpo.messaggi : [];
-        const frase = String([...msgs].reverse().find((m) => m?.role === "user")?.content ?? "").trim();
-        const b = await bancoDelTurno(frase, bancoPrima(msgs.map((m) => ({ m }))), new Date(), true, _organi.regole, _organi.prova, { notte: _organi.notte, tempo: _organi.tempo, sapere: _organi.sapere, continuita: _organi.continuita, seguito: _organi.seguito, indice: _organi.indice, cancello: _organi.cancello, modo: _organi.modo, insula: _organi.insula });
-        return _json({ ...b, valida: !_prova.mancanti.length, mancanti: _prova.mancanti });
-      }
-      if (!secco) {                   // le prove vere costano e usano il database di JARVIS: mai mentre lui è in uso
-        const r = await _fetchVero(`${TECA_URL}/rest/v1/jarvis_giornata?select=creato&order=creato.desc&limit=1`, { headers: _intestazioni(undefined, _servizio()) });
-        const ultima = r.ok ? (await r.json())?.[0]?.creato : null;
-        if (ultima && _DateVera.now() - _DateVera.parse(ultima) < 10 * 60_000) return _json({ errore: "JARVIS è in uso: prova rimandata" }, 423);
-      }
-      if (sonno?.indice === true) return _json({ indice: await _rpc("clone_pezzi_fai", {}) });   // organo 4, parte gratis: le frasi dei riassunti nuovi (poi «vettori_righe»). Senza modello, scrive solo in clone_pezzi
-      if (sonno?.centri === true) { _bancoCentri = null; return _json({ centri: await _rpc("clone_centri_fai", {}) }); }   // organo 6: la frase media e il ricordo medio, rifatti sulla memoria di stanotte. Senza modello, scrive solo in clone_centri
-      if (sonno?.lega === true) {     // organo 5: i seguiti degli appunti (dopo che gli appunti nuovi hanno il loro vettore). Senza modello, scrive solo in clone_seguiti
-        const t = _DateVera.now(), da = sonno.da ? new _DateVera(sonno.da).toISOString() : "-infinity";
-        return _json({ giro: String(sonno.giro ?? ""), legami: Number(await _rpc("clone_seguiti_fai", { p_giro: String(sonno.giro ?? ""), p_dal: da })) || 0, ms: _DateVera.now() - t });
-      }
-      if (sonno !== undefined) return _json({ ...(await sonnoGiro(sonno)), registro: _prova.registro });   // organo 4: gli appunti della notte
-      const risposta = await jarvis(new Request("http://teca/", { method: "POST", headers: { "content-type": "application/json", "x-jarvis-token": _token }, body: JSON.stringify(perJarvis) }));
-      const testo = await risposta.text();
-      await Promise.race([Promise.all(_sottofondo.splice(0)), new Promise((ok) => setTimeout(ok, 3000))]);
-      if (!secco) return new Response(testo, { status: risposta.status, headers: { "content-type": "application/x-ndjson; charset=utf-8" } });
-      return _json({ stato: risposta.status, valida: !_prova.mancanti.length, mancanti: _prova.mancanti, richieste: _prova.richieste,
-        eventi: testo.split("\n").filter(Boolean).slice(0, 40), registro: _prova.registro, ms: { claude: _prova.tempi ?? [], tutto: _DateVera.now() - (_prova.inizio ?? 0) } });
-    } catch (e) { return _json({ errore: (e as Error).message }, 500); }
-    finally { _spostamento = 0; _al = null; _prova = null; _organi.banco = true; _organi.cornice = true; _organi.regole = undefined; _organi.prova = undefined; _organi.notte = null; _organi.tempo = false; _organi.sapere = false; _organi.continuita = false; _organi.seguito = false; _organi.indice = false; }
-  });
+  if (Array.isArray(corpo?.giri)) {   // più turni a vuoto, uno dopo l'altro sullo stesso server già caldo: tornano solo i tempi e l'impronta della richiesta
+    const o: any[] = [];
+    for (const g of corpo.giri.slice(0, 16)) {
+      const r = await _unoAllaVolta(() => _turno({ ...g, a_secco: true }, jarvis)), d: any = await r.json().catch(() => ({})), q = (d.richieste ?? []).find((x: any) => x?.stream), b = q ? new Uint8Array(await crypto.subtle.digest("SHA-256", new TextEncoder().encode(JSON.stringify(q.messages)))) : new Uint8Array();
+      o.push({ e: g?.etichetta, stato: r.status, ms: d.ms, impronta: [...b.slice(0, 6)].map((x) => x.toString(16).padStart(2, "0")).join(""), mancanti: d.mancanti?.length });
+    }
+    return _json({ giri: o });
+  }
+  return _unoAllaVolta(() => _turno(corpo, jarvis));
+}
+async function _turno(corpo: any, jarvis: (r: Request) => Response | Promise<Response>): Promise<Response> {
+  const { adesso, al_passato, organi, a_secco, assalto, prova_teca, vettori, vettori_righe, solo_banco, prova_quando, banco_cornice, banco_regole, banco_prova, strumento, dati, sonno, etichetta, ...perJarvis } = corpo ?? {};
+  const secco = a_secco === true || prova_teca === true || solo_banco === true || Array.isArray(vettori) || vettori_righe === true || strumento !== undefined || (sonno !== undefined && sonno?.paga !== true);   // il sonno paga solo se glielo si dice
+  _prova = { secco, ...(typeof etichetta === "string" ? { etichetta: etichetta.slice(0, 60) } : {}), ...(a_secco === true && assalto === true ? { assalto: "da fare" as const } : {}), inizio: _DateVera.now(), passi: [], richieste: [], mancanti: [], registro: [] };
+  _organi.banco = organi?.banco !== false; _organi.cornice = banco_cornice !== false; _organi.regole = ["9.4", "10", "11"].includes(String(banco_regole)) ? String(banco_regole) : undefined; _organi.prova = banco_prova && typeof banco_prova === "object" ? banco_prova : undefined;
+  _organi.notte = typeof organi?.sonno === "string" && organi.sonno.trim() ? organi.sonno.trim().slice(0, 80) : null;
+  _organi.tempo = organi?.tempo === true; _organi.sapere = organi?.sapere === true; _organi.continuita = organi?.continuita === true; _organi.seguito = organi?.seguito === true; _organi.indice = organi?.indice === true; _organi.cancello = organi?.cancello === true; _organi.modo = organi?.modo === true; _organi.ricerca = organi?.ricerca === true; _organi.abitua = organi?.abitua === true; _organi.amigdala = organi?.amigdala === true; _organi.schede = organi?.schede === true; _organi.svelto = organi?.svelto === true; _organi.corte = organi?.corte === true; _organi.sonnet56 = organi?.sonnet56 === true; _organi.cinque = organi?.cinque === true; _organi.cingolo = organi?.cingolo === true; _organi.mente = organi?.mente === true; _organi.dopamina = organi?.dopamina === true; _organi.insula = organi?.insula === true && organi?.mente === true;
+  const ora = Number(adesso ?? prova_quando);
+  _spostamento = Number.isFinite(ora) && ora > 0 ? ora - _DateVera.now() : 0;
+  _al = al_passato === true && Number.isFinite(ora) && ora > 0 ? new _DateVera(ora).toISOString() : null;
+  try {
+    if (prova_teca === true) return _json(await _provaTeca());
+    if (Array.isArray(vettori)) {   // le frasi di prova prendono il loro vettore, una volta sola
+      const testi = vettori.map((t: unknown) => String(t).replace(/\s+/g, " ").trim().slice(0, 6000)).filter(Boolean).slice(0, 100);
+      await _vettori({ requests: testi.map((t) => ({ content: { parts: [{ text: t }] }, taskType: "RETRIEVAL_QUERY", outputDimensionality: 768 })) });
+      return _json({ chiesti: testi.length, mancano: _prova.mancanti.length, registro: _prova.registro });
+    }
+    if (vettori_righe === true) {   // le righe della copia che un vettore loro non ce l'hanno (versioni di allora, frasi corrette dal sonno)
+      const testi = (await tecaSql`select testo from clone_righe_senza_vettore(100)`).map((r: any) => String(r.testo)).filter(Boolean);
+      _prova.documenti = true;
+      if (testi.length) await _vettori({ requests: testi.map((t) => ({ content: { parts: [{ text: t }] }, taskType: "RETRIEVAL_DOCUMENT", outputDimensionality: 768 })) });
+      return _json({ chieste: testi.length, mancano: _prova.mancanti.length, registro: _prova.registro });
+    }
+    if (strumento !== undefined) {  // una ricerca nella memoria, da sola
+      if (!TECA_CERCA.has(String(strumento))) return _json({ errore: "strumento non ammesso nelle prove" }, 400);
+      const esito = await esegui(String(strumento), dati && typeof dati === "object" ? dati : {});
+      return _json({ esito, valida: !_prova.mancanti.length, mancanti: _prova.mancanti, registro: _prova.registro });
+    }
+    if (solo_banco === true) {      // il banco da solo, senza modello
+      const msgs: any[] = Array.isArray(corpo.messaggi) ? corpo.messaggi : [];
+      const frase = String([...msgs].reverse().find((m) => m?.role === "user")?.content ?? "").trim();
+      const b = await bancoDelTurno(frase, bancoPrima(msgs.map((m) => ({ m }))), new Date(), true, _organi.regole, _organi.prova, { notte: _organi.notte, tempo: _organi.tempo, sapere: _organi.sapere, continuita: _organi.continuita, seguito: _organi.seguito, indice: _organi.indice, cancello: _organi.cancello, modo: _organi.modo, insula: _organi.insula });
+      return _json({ ...b, valida: !_prova.mancanti.length, mancanti: _prova.mancanti });
+    }
+    if (!secco) {                   // le prove vere costano e usano il database di JARVIS: mai mentre lui è in uso
+      const r = await _fetchVero(`${TECA_URL}/rest/v1/jarvis_giornata?select=creato&order=creato.desc&limit=1`, { headers: _intestazioni(undefined, _servizio()) });
+      const ultima = r.ok ? (await r.json())?.[0]?.creato : null;
+      if (ultima && _DateVera.now() - _DateVera.parse(ultima) < 10 * 60_000) return _json({ errore: "JARVIS è in uso: prova rimandata" }, 423);
+    }
+    if (sonno?.indice === true) return _json({ indice: await _rpc("clone_pezzi_fai", {}) });   // organo 4, parte gratis: le frasi dei riassunti nuovi (poi «vettori_righe»). Senza modello, scrive solo in clone_pezzi
+    if (sonno?.centri === true) { _bancoCentri = null; return _json({ centri: await _rpc("clone_centri_fai", {}) }); }   // organo 6: la frase media e il ricordo medio, rifatti sulla memoria di stanotte. Senza modello, scrive solo in clone_centri
+    if (sonno?.lega === true) {     // organo 5: i seguiti degli appunti (dopo che gli appunti nuovi hanno il loro vettore). Senza modello, scrive solo in clone_seguiti
+      const t = _DateVera.now(), da = sonno.da ? new _DateVera(sonno.da).toISOString() : "-infinity";
+      return _json({ giro: String(sonno.giro ?? ""), legami: Number(await _rpc("clone_seguiti_fai", { p_giro: String(sonno.giro ?? ""), p_dal: da })) || 0, ms: _DateVera.now() - t });
+    }
+    if (sonno !== undefined) return _json({ ...(await sonnoGiro(sonno)), registro: _prova.registro });   // organo 4: gli appunti della notte
+    const risposta = await jarvis(new Request("http://teca/", { method: "POST", headers: { "content-type": "application/json", "x-jarvis-token": _token }, body: JSON.stringify(perJarvis) }));
+    const { testo, arrivi } = secco && Number(_organi.prova?.lento) ? await tecaTempi(risposta) : { testo: await risposta.text(), arrivi: undefined };
+    await Promise.race([Promise.all(_sottofondo.splice(0)), new Promise((ok) => setTimeout(ok, 3000))]);
+    if (!secco) return new Response(testo, { status: risposta.status, headers: { "content-type": "application/x-ndjson; charset=utf-8" } });
+    return _json({ stato: risposta.status, valida: !_prova.mancanti.length, mancanti: _prova.mancanti, richieste: _prova.richieste,
+      eventi: testo.split("\n").filter(Boolean).slice(0, 40), registro: _prova.registro, ms: { claude: _prova.tempi ?? [], tutto: _DateVera.now() - (_prova.inizio ?? 0), ...(arrivi ? { arrivi } : {}), ...(_organi.prova?.tempi === true ? { passi: _prova.passi } : {}) } });
+  } catch (e) { return _json({ errore: (e as Error).message }, 500); }
+  finally { _spostamento = 0; _al = null; _prova = null; _organi.banco = true; _organi.cornice = true; _organi.regole = undefined; _organi.prova = undefined; _organi.notte = null; _organi.tempo = false; _organi.sapere = false; _organi.continuita = false; _organi.seguito = false; _organi.indice = false; }
+}
+/// A vuoto e col Claude finto che scrive al passo di quello vero: quando esce verso il telefono ogni riga, in millisecondi dall'inizio. Serve a sapere quando attacca la voce
+async function tecaTempi(r: Response): Promise<{ testo: string; arrivi: number[] }> {
+  const l = r.body!.pipeThrough(new TextDecoderStream()).getReader(), arrivi: number[] = []; let testo = "";
+  for (;;) { const { done, value } = await l.read(); if (value) { for (let k = value.split("\n").length - 1; k > 0; k--) arrivi.push(_DateVera.now() - (_prova?.inizio ?? 0)); testo += value; } if (done) return { testo, arrivi }; }
 }
 /// Il collaudo della teca: prova davvero le porte vietate, con richieste innocue anche se passassero (colonne che non esistono, righe -1).
 async function _provaTeca() {

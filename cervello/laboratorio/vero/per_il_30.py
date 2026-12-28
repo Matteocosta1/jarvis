@@ -1,8 +1,8 @@
 # gen/tutto30.json com'è davvero: le stesse 30 frasi mai votate, ma con tutta la conversazione di prima (le sue battute e quelle di JARVIS) e con quello che la mente saprebbe in quel momento, preso dal giro realistico
 import sys,json; sys.path[:0]=['/home/claude/lab/vero','/home/claude/lab','/home/claude/lab/run']
-from sq import sq; from copione import K
+from copione import K
 P=json.load(open('/home/claude/lab/gen/tutto30_prima.json')); C={c["ep"]:c for c in json.load(open('/home/claude/lab/vero/conversazioni.json'))}
-R=[(int(c.timestamp()*1000),o,d) for c,o,d in sq("select creato, organo, dati from clone_dialogo order by creato, id")]
+R=[tuple(r) for r in json.load(open('/home/claude/lab/vero/mente_vera.json'))]      # scritto da rivivi.py acceso
 def mente(q): return [{**d,"minuti":round((q-t)/60000,1)} for t,o,d in R if t<q and ((o=="mente" and q-t<72*3600_000) or o=="dopamina")]
 def fai(P,con_mente=True):
     T=[]
