@@ -13,3 +13,9 @@ alter table public.clone_dialogo enable row level security;
 revoke all on public.clone_dialogo from anon, authenticated;
 grant select on public.clone_dialogo to clone_lettura;
 grant select, insert, delete on public.clone_dialogo to service_role;
+
+-- le parole che il signore non vuole più sentire stanno col modo (peso 2 = mai, 1 = di rado): le legge il freno, non vanno fra le regole da leggere
+alter table public.clone_modo drop constraint if exists clone_modo_situazione_check;
+alter table public.clone_modo add constraint clone_modo_situazione_check check (situazione in ('sempre','congedo','carica','correzione','complimento','stanco','racconta','scherzo','opere','lavoro','parere','esempio','parola'));
+alter table public.clone_modo drop constraint if exists clone_modo_testo_check;
+alter table public.clone_modo add constraint clone_modo_testo_check check (length(testo) between 3 and 320);
