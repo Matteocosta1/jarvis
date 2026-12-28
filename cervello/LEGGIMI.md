@@ -341,3 +341,33 @@ Una base sola (il clone) contro tre versioni, ognuna con UNA cosa cambiata: `sve
 
 Clone 7, JARVIS 10, pari 6, una coppia senza voto. Nei due giri insieme 20 a 15: la regola scritta prima ne chiedeva 25 su 35, quindi nel dialogo il clone NON ha dimostrato di essere meglio. Il vantaggio misurato resta nel trovare i ricordi.
 Per le prove del 30 `prova30.py --su-jarvis` usa come base JARVIS com'è (nel clone, `banco:false`) e accende una novità alla volta; `--col-clone` aggiunge il clone intero. In attesa del sì di Sir.
+
+## 28 dicembre · dialogo ed emozioni: organi 14, 15, 16 (spenti di base)
+
+Il signore, 02:53: nove aree del cervello da valutare, costruire e provare, «in modo armonico». Un giro solo per ogni frase: sente (tono + parole) → ricorda → sceglie quanto pensare → capisce (due parole) → frena → parla → impara dalla sua reazione.
+
+### Organo 14 · Il cingolo, il freno prima di parlare (`organi.cingolo`, `cingolo.ts`)
+- Sta davanti al tenitore del tono: ogni frase intera passa di lì prima di diventare voce. **Togli** (in coda: ripete, parola che non vuole, consiglio a chi voleva ascolto, domanda dopo un saluto) · **riscrivi** una volta sola (stato, numero, ora, azione mai fatta, il tu) · **passa** (opinioni, battute, ipotesi, e il secondo errore se è la prima frase). Salute e sicurezza non si tolgono mai.
+- La ripartenza aggiunge una nota all'ultimo messaggio: quello che c'è prima resta uguale e si rilegge dalla cache.
+- Le parole che non vuole stanno in `clone_modo` con situazione `parola` (peso 2 mai, 1 di rado), non nel codice.
+- **Perché serve anche con la regola «solo cose vere»:** la regola è del 2 dicembre, e fra il 6 e l'8 il registro segna altre 5 frasi false; 39 consigli ridetti avevano già l'avviso davanti. Errori di dialogo nel registro: 34 (freno 23, capire 7, complimenti 4). Il 28 notte ne avevo contati 38: quattro righe non erano errori.
+- Prove: turni interi con un Claude finto che recita 19/19; 96 risposte vere, 202 frasi, 1 fermata, giusta; caso peggiore (tutto preso per «ascolto») 1 frase di coda tolta su 106.
+
+### Organo 15 · La mente (`organi.mente`, `mente.ts`)
+- Claude comincia con due parole fra quadre, «[ascolto, stanco]»: che cosa vuole, come sta. `menteFiltro` le toglie dal flusso ovunque capitino (5.100 prove su 5.100 con pezzi di ogni lunghezza). Non si chiedono per comandi e domande secche (25 frasi su 295), dal Mac, in vetrina e nel briefing.
+- Regola in testa (cache), promemoria accanto alla frase. Circa 8 token a risposta. Nessuna chiamata in più.
+- **Tono** (`tonoFonde`): `voce_come` dell'app insieme alle parole. Si dice solo quando la voce non va con le parole, o è netta. Niente rilevatore di ironia. L'andamento: «poco fa era carico, adesso no».
+- **Marcia:** momento delicato → si tiene il ragionamento anche con `svelto` acceso. **Amigdala:** l'accende anche la voce di adesso, non come stava prima (sarebbero 21 frasi in più, fuori posto).
+- Stato in `clone_dialogo`: solo etichette. Nelle prove non si scrive.
+- NON verificato: se le risposte migliorano. `prova30.py --mente` (22 frasi mai votate, circa 0,9 $).
+
+### Organo 16 · La dopamina (`organi.dopamina`, `dopamina.ts`, vuole `mente` accesa)
+- `dopaReazione`: dalla frase dopo, −2…+2. Taratura 46/48 giuste e 46/62 trovate; prova su 40 frasi etichettate prima delle regole 6/7 e 6/6 (il falso allarme è stato poi tolto).
+- Sorpresa = reazione − attesa, divisa fra le mosse (Rescorla-Wagner). `laboratorio/dopamina/impara.ts`: in 30 giorni 84–96 % dei gusti forti, 1,7 % inventati, 1 su 1.200 al contrario. È una simulazione con frequenze vere.
+- Due reazioni storte di fila: corto e dritto, da subito. Le correzioni a parole (organo 7) restano davanti.
+
+### Telefono (`telefono/`): proposte, non compilate
+Risposte in anticipo a pause crescenti, sveglia alla prima parola, tono misurato. La pausa più corta prima di «ha finito» è scartata: guadagna 0,06 s, non 0,3 come avevo stimato guardando la pausa e non il percorso (`laboratorio/voce/strada.py`).
+
+### Sul server: v33 (28 dic)
+Commit ee6b048, sha 825bc3c0…, tutto spento. A organi spenti identico a JARVIS 45/45. Server e laboratorio danno la stessa richiesta in 5 configurazioni su 5; porte 16/16; portafoglio chiuso, zero spese. Tabella nuova `clone_dialogo` (`database/dialogo.sql`).
