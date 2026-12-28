@@ -441,7 +441,7 @@ Fin qui il banco di prova mandava al cervello una richiesta più povera di quell
 
 | Prova, a zero dollari | Che cos'è | Esito |
 |---|---|---|
-| `vero/rivivi.py` | 320 frasi in 72 conversazioni intere, tutto acceso, lo stato passa da un giorno all'altro | 0 errori; 14 frasi fermate dal freno, tutte su numeri o azioni inventati apposta nel copione |
+| `vero/rivivi.py` | 320 frasi in 68 conversazioni intere, tutto acceso, lo stato passa da un giorno all'altro | 0 errori; 14 frasi fermate dal freno, tutte su numeri o azioni inventati apposta nel copione |
 | `rivivi.py spento` contro `puro` | la stessa cosa a organi spenti contro JARVIS | richieste identiche 320 su 320 (due differiscono per un codice a caso di JARVIS) |
 | (solo in laboratorio) | 749 frasi vere del 2–19 dicembre alla loro ora | 0 errori |
 | `vero/app_note.py` | interruzioni, «[aspetto]», «[silenzio]», risposta preparata e adottata, il corpo | 27 su 27 |
@@ -451,7 +451,7 @@ Fin qui il banco di prova mandava al cervello una richiesta più povera di quell
 Difetti usciti solo così, tutti corretti:
 
 1. **«[aspetto, neutro]»** (Claude mette insieme il segnale dell'ascolto e le due parole) veniva inghiottito: risposta vuota, e l'app avrebbe detto «non ho trovato nulla da dire» sopra di lui che stava ancora parlando. Nella vita vera «[aspetto]» esce 588 volte in 18 giorni.
-2. **Le reazioni imparate su 295 frasi non reggevano su frasi nuove.** Su 720 mai viste: critiche giuste 33 su cento, ora 100; complimenti trovati 74, ora 97. «Ti sta correggendo o è deluso»: JARVIS da solo 7 giuste su 33, ora 15 su 15. I numeri
+2. **Le reazioni imparate su 295 frasi non reggevano su frasi nuove.** Su 720 mai viste: critiche giuste 1 su 3, ora 15 su 15; complimenti trovati 74, ora 97. «Ti sta correggendo o è deluso»: JARVIS da solo 7 giuste su 33, ora 15 su 15. I numeri
    «ora» sono misurati sulle stesse 720 su cui si è corretto: valgono come tetto, non come promessa.
 3. **I momenti pesanti**: ne riconosceva 4 su circa 15, ora 13. Un lessico solo (`SENTE_LITE`, `SENTE_GIU`, `SENTE_SALUTE` in `modo.ts`) al posto di uno per organo. Se parla del suo corpo tutti gli organi si fanno da parte (`senteCorpo`).
 4. **A chi va il merito**: «non ci sono le immagini» dopo un comando insegnava «le risposte corte non gli piacciono». Ora dopo un dato, un'azione o un lavoro la reazione muove l'umore ma non insegna: 11 mosse imparate invece di 24, 13 erano sbagliate.
@@ -476,7 +476,8 @@ A vuoto il clone segna quando parte e quando torna ogni lettura (`banco_prova.te
 
 - L'indice calcolava 342 impronte a ogni frase: ora il vettore si trova per testo (23 millesimi → 4, stesse coppie 342 su 342). Gli appunti calcolavano ogni distanza due volte e ogni impronta una per riga (13 → 5). La richiesta a Claude è identica, lettera per lettera, in 1.050 prove su 1.050.
 - Quattro linee col database invece di due, tenute aperte 90 secondi invece di 20: fra una frase e l'altra passano 20–90 secondi una volta su tre.
-- `vero/voce_parte.py`: col Claude finto che scrive al passo di quello vero e la regola dell'app per attaccare a parlare, le due parole e il freno ritardano la voce di 0,05 s (mediana), 0,12 s una volta su dieci.
+- `vero/voce_parte.py`: col Claude finto che scrive al passo di quello vero e la regola dell'app per attaccare a parlare, le due parole e il freno ritardano la voce di 0,055 s (mediana), 0,15 s una volta su dieci, 0,28 al massimo (260 risposte vere).
 - Tutto il resto della differenza fra un turno e l'altro sono le letture di JARVIS, uguali nei due. Processore: 25 millesimi a frase JARVIS, 48 il clone.
 - Prove al passato: le tabelle «di allora» sono più lente, e sul server JARVIS perdeva la conversazione vicina per il suo tetto di 150 ms (3 frasi su 30). Lì il tetto è 5 secondi, se no il confronto non sarebbe leale verso di lui.
+- **Il JARVIS del 30 dicembre** (ramo `claude/prova-spesa`, commit `038a8a66`): per Claude cambia solo la descrizione dello strumento `costi` (45 frasi su 45). Per riallineare il clone basta aggiungere `INCLUSI_GITHUB` alle chiavi note in `costruisci.py` e alle impostazioni in `teca.ts`: provato, a organi spenti 225 richieste su 225 identiche al JARVIS nuovo. Si pubblica dopo di lui, mai prima.
 - Mai più di 6–8 richieste insieme sul server: 60 insieme hanno fatto aspettare fino a 18 secondi, e il database è lo stesso di JARVIS.
