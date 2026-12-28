@@ -129,7 +129,9 @@ function menteDaSacca(lavoro: any[]): { letta: MenteLetta | null; ora: MenteTurn
 /// Dopo la risposta si segnano le due parole e che mosse ha fatto; della risposta di prima, com'è andata; e quante volte il freno ha fermato qualcosa, e perché. Solo etichette, mai il testo. Nelle prove non si scrive niente.
 async function menteSegna(letta: MenteLetta | null, risposta: string, prima: MenteTurno | null, freno: { perche: string; che: string }[] = []): Promise<void> {
   if (prima?.zitta || !_prova || (_prova.secco && _organi.prova?.segna !== true) || (_al && _organi.prova?.segna !== true)) return;
-  const mosse = dopaMossa(risposta), sta = letta?.sta || prima?.tono.sta || "", vuole = letta?.vuole ?? "", righe: any[] = [];
+  const sta = letta?.sta || prima?.tono.sta || "", vuole = letta?.vuole ?? "", righe: any[] = [];
+  // una battuta senza il tono scritto («[amused]») dal testo non si riconosce: lo dice Claude, che ha appena scelto di stare al gioco. Lo stesso per un parere (28 dic, provando il giro intero sul server)
+  const mosse = [...new Set([...dopaMossa(risposta), ...(vuole === "scherzo" ? ["battuta"] : vuole === "parere" ? ["parere"] : [])])];
   if (prima?.imparato) { const { quando: _q, ...p } = prima.imparato; righe.push({ organo: "dopamina", dati: p }); }
   if (_organi.mente && (vuole || sta || mosse.length)) righe.push({ organo: "mente", dati: { vuole, sta, mosse, momento: dopaMomento(vuole, sta) } });
   for (const f of freno) righe.push({ organo: "freno", dati: { perche: f.perche, che: f.che } });
