@@ -82,7 +82,7 @@ final class PalcoIcone: NSObject {
             guard coperto != oldValue else { return }
             if coperto {                                               // coperto, il tempo si ferma: niente resta a metà strada
                 fisica.posa(CACurrentMediaTime())
-                TabDaParte.condivise.metti(alta: 0, bassa: 0)
+                daParte(alta: 0, bassa: 0, viaBassa: 0)
                 fermaOrologio()
                 anello.batti()
                 cerchi.batti()
@@ -321,8 +321,15 @@ final class PalcoIcone: NSObject {
         return FisicaCerchi.Riquadro(x0: a.x, y0: a.y, x1: b.x, y1: b.y)
     }
 
-    private func aggiornaTab() {
-        TabDaParte.condivise.metti(alta: fisica.premeAlta, bassa: fisica.premeBassa)
+    private func aggiornaTab() { daParte(alta: fisica.premeAlta, bassa: fisica.premeBassa, viaBassa: fisica.viaBassa) }
+
+    /// Quanto le tab si fanno da parte. Tornata al suo posto, i suoi 10 secondi ripartono da lì, come nel mockup: prima (28 dic) il conto era quello
+    /// di quando si era aperta, e poteva riapparire e andarsene dopo un attimo.
+    private func daParte(alta a: Double, bassa b: Double, viaBassa v: Double) {
+        let tab = TabDaParte.condivise, eraAlta = tab.alta > 0.5, eraBassa = max(tab.bassa, tab.viaBassa) > 0.5
+        tab.metti(alta: a, bassa: b, viaBassa: v)
+        if eraAlta, a <= 0.5 { Filo.condiviso.programmaNascondi() }
+        if eraBassa, max(b, v) <= 0.5 { Pagine.condivisa.programmaNascondi() }
     }
 
     // MARK: i suoni e le vibrazioni
@@ -414,6 +421,13 @@ final class PalcoIcone: NSObject {
     func lasciaIlPosto() {
         ruota.spegni()
         if fisica.inMano { fisica.chiudiTutti(CACurrentMediaTime()); Suoni.cerchio(aperto: false) }
+        sveglia()
+    }
+    /// Una tab richiamata da lui (dal bordo o a voce) con la ruota ancora accesa: chi arriva dopo vince, la ruota torna a posto e la tab si vede
+    /// subito, come nel mockup. Prima (28 dic, misurato) la alta restava nascosta fino a 3 secondi. Col dito sulla ruota, no.
+    func ruotaAPosto() {
+        guard ruota.vivo, !alLavoroColDito else { return }
+        ruota.spegni()
         sveglia()
     }
     /// Una sezione si apre: la ruota torna a posto, i cerchi aperti si richiudono (la vista resta dov'è).
@@ -604,10 +618,10 @@ private final class DitaPalco: UIGestureRecognizer, UIGestureRecognizerDelegate 
         if let mia = w.rootViewController?.view, let v = tocco.view, !v.isDescendant(of: mia) { return false }
         let p = tocco.location(in: nil)
         palco.guardaTab()
-        // sopra una tab aperta il dito è della tab
+        // sopra una tab aperta il dito è della tab (sparita con la ruota in mano, no)
         if let r = palco.tabAlta, TabDaParte.condivise.alta < 0.5, r.contains(p) { return false }
         if PizzicoAlta.condiviso.aspetta(p) { return false }                              // il secondo dito del pizzico della tab alta
-        if let r = palco.tabBassa, r.contains(p), !(TabDaParte.condivise.bassa > 0.5 && palco.prendeCerchio(p)) { return false }
+        if let r = palco.tabBassa, TabDaParte.condivise.viaBassa < 0.5, r.contains(p), !(TabDaParte.condivise.bassa > 0.5 && palco.prendeCerchio(p)) { return false }
         return palco.dentro(p)
     }
     func gestureRecognizer(_ g: UIGestureRecognizer, shouldRecognizeSimultaneouslyWith altro: UIGestureRecognizer) -> Bool { true }

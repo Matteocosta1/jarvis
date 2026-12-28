@@ -80,15 +80,15 @@ import Foundation
     // ── le tab: chi tocca chi ──
     f.vai(1, ora); corri(1); _ = S()
     f.intorno.alta = FisicaCerchi.Riquadro(x0: -25, y0: -175, x1: 187, y1: -40); f.intorno.bassa = FisicaCerchi.Riquadro(x0: -187, y0: 90, x1: -70, y1: 215); corri(1)
-    ck("tab aperte: nessuno le tocca", f.premeAlta == 0 && f.premeBassa == 0); ck("i cerchi fanno posto", f.cerchi[2].y > 0 && f.cerchi[0].y < 60)
+    ck("tab aperte: nessuno le tocca", f.premeAlta == 0 && f.premeBassa == 0 && f.viaBassa == 0); ck("i cerchi fanno posto", f.cerchi[2].y > 0 && f.cerchi[0].y < 60)
     for (i, n) in ["BIOMETRICS", "OPERATIONS", "PERCEPTION", "ENGINEERING", "INTELLIGENCE"].enumerated() {
       f.tocca(cerchio: i, ora); corri(1); let va = f.premeAlta, vb = f.premeBassa
-      ck("\(n) aperto: \(va) \(vb)", va == (n == "PERCEPTION" ? 1 : 0) && vb == (n == "BIOMETRICS" || n == "INTELLIGENCE" ? 1 : 0))
+      ck("\(n) aperto: \(va) \(vb)", va == (n == "PERCEPTION" ? 1 : 0) && vb == (n == "BIOMETRICS" || n == "INTELLIGENCE" ? 1 : 0) && f.viaBassa == 0)
       f.tocca(cerchio: i, ora); corri(1); ck("\(n) chiuso: tornano", f.premeAlta == 0 && f.premeBassa == 0)
     }
     f.intorno.alta = nil; f.tocca(cerchio: 2, ora); corri(1); f.intorno.alta = FisicaCerchi.Riquadro(x0: -25, y0: -175, x1: 187, y1: -40); corri(1); ck("chi arriva dopo vince", f.cerchi[2].e == 0 && f.premeAlta == 0)
-    f.vai(0, ora); corri(1); f.intorno.ruotaViva = true; corri(0.6); ck("ruota in mano: la alta sparisce, la bassa piccola", f.premeAlta == 1 && f.premeBassa == 1); f.intorno.ruotaViva = false; corri(0.6); ck("ruota ferma: tornano", f.premeAlta == 0 && f.premeBassa == 0)
-    f.porta(fuori: false, ora); corri(1); f.porta(fuori: true, ora); corri(1); ck("icone dentro e fuori: ferme", f.premeAlta == 0 && f.premeBassa == 0 && f.riposa(ora))
+    f.vai(0, ora); corri(1); f.intorno.ruotaViva = true; corri(0.6); ck("ruota in mano: spariscono tutte e due, la bassa non diventa piccola", f.premeAlta == 1 && f.viaBassa == 1 && f.premeBassa == 0); f.intorno.ruotaViva = false; corri(0.6); ck("ruota ferma: tornano", f.premeAlta == 0 && f.viaBassa == 0 && f.premeBassa == 0)
+    f.porta(fuori: false, ora); corri(1); f.porta(fuori: true, ora); corri(1); ck("icone dentro e fuori: ferme", f.premeAlta == 0 && f.premeBassa == 0 && f.viaBassa == 0 && f.riposa(ora))
     f.intorno.alta = nil; f.intorno.bassa = nil; corri(1)
     // ── l'avvio: ognuna sul suo click ──
     _ = S(); f.azzeraAvvio(ora); corri(0.5); ck("avvio: buio", f.presenza.allSatisfy { $0 == 0 } && !f.avviata)

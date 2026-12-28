@@ -42,7 +42,7 @@ struct ContentView: View {
     @State private var ascoltaDopoAvvio = false      // l'ascolto all'apertura parte a sequenza finita: col microfono aperto l'iPhone abbassa l'altoparlante (e il Mac registrerebbe la musica)
     @State private var acceso = false            // sequenza di avvio: le icone si accendono una dopo l'altra
     @State private var regiaChat = RegiaChat()     // la chat che si carica all'avvio e si svuota col cestino (ChatAnimata.swift)
-    @State private var sottotitolo = ""                  // 13.7: si scrive decodificandosi (AVVIO SISTEMI all'avvio, poi SISTEMI IN LINEA, MARK XIV)
+    @State private var sottotitolo = ""                  // AVVIO SISTEMI all'avvio, poi SISTEMI IN LINEA e la MARK (ScrittaAvvio)
     @State private var testaArrivate = 0         // MARK X: quante icone in alto sono già arrivate (da destra, una alla volta, a tempo con l'avvio)
     /// 20 nov · avvio SINGOLO: quando è partita la voce d'avvio (lo zero dell'avvio olografico delle icone in alto); nil = scena spenta.
     @State private var avvioOlo: Date? = nil
@@ -53,7 +53,8 @@ struct ContentView: View {
     @State private var bagliore = false          // MARK X: a «SISTEMI IN LINEA» il titolo prende un leggero bagliore bianco, poi resta fermo
     @State private var iconaAttiva: Int?         // scorciatoia in corso: pulsa finché JARVIS non ha finito
     @State private var scegliLingua = false       // icona Interprete: scelta della lingua
-    @State private var scattoLettera = 0          // MARK XVI: a ogni click dell'avvio gira una lettera di AVVIO SISTEMI
+    @State private var nomeAvvio = ""             // NOMI (27 dic): la sezione che si è accesa con l'ultimo click, scritta accanto ad AVVIO
+    @State private var cuffieInVista = false      // le cuffie accanto alla MARK: quando la MARK è scritta
     @State private var mostraVitals = false
     @State private var mostraConfidente = false
     @State private var mostraRicordi: VistaRicordi.Scheda?
@@ -613,7 +614,7 @@ struct ContentView: View {
         withAnimation(.spring(duration: 0.6 / Avvio.velocita, bounce: 0.35)) { acceso = true }   // il reattore è pieno prima della prima icona
         preparaPalco()
         palco.avvioInizia()                                              // MARK XVI: tutto spento, ogni icona aspetta il suo click
-        sottotitolo = "AVVIO SISTEMI"                                    // 13.7: si scrive lettera per lettera mentre la testata compare
+        sottotitolo = ScrittaAvvio.avvio                                 // AVVIO, e a ogni click il nome della sua sezione
         let chatDaCaricare = !visibili.isEmpty && !UIAccessibility.isReduceMotionEnabled
         if chatDaCaricare { regiaChat.fase = .nascosta }      // la chat aspetta la fine delle icone
         Task { @MainActor in
@@ -696,23 +697,26 @@ struct ContentView: View {
                 chatStampa = nil
             }
             // MARK XVI (il signore, 23 dic 04:45: «ci devono essere i click delle icone, devono caricare»): ogni icona si accende al suo posto,
-            // esattamente sul suo click (0,17 s), e a ogni click gira una lettera di AVVIO SISTEMI
+            // esattamente sul suo click (0,17 s), e a ogni click accanto ad AVVIO c'è il suo nome (NOMI, 27 dic)
             for k in 0..<elenco.count {                             // la corona e, in fondo, INTELLIGENCE sulla curva
                 let manca = zero + colpi[k] - CACurrentMediaTime()
                 if manca > 0 { try? await Task.sleep(for: .seconds(manca)) }
                 palco.avvioAccese(k + 1)
-                scattoLettera = k + 1
+                nomeAvvio = elenco[k].nome.uppercased()
                 if k > 0 { Suoni.plim(k) }
             }
             let resta = inLinea - CACurrentMediaTime()
             if resta > 0 { try? await Task.sleep(for: .seconds(resta)) }
             Suoni.inLinea()
-            withAnimation(.easeOut(duration: 0.3)) { sottotitolo = "SISTEMI IN LINEA" }
+            sottotitolo = ScrittaAvvio.linea
             // 13 nov: il nome della versione (MARK X, deciso dal signore il 26 ott) arriva 2,4 s (÷ velocità) dopo «Sistemi in linea»,
             // come nel mockup. Con la voce dell'avvio (16,6 s) aspettava la fine della voce: «Sistemi in linea» restava scritto 15 s
             Task { @MainActor in
                 try? await Task.sleep(for: .seconds(2.4 / Avvio.velocita))
-                if sottotitolo == "SISTEMI IN LINEA" { withAnimation(.easeOut(duration: 0.6)) { sottotitolo = ContentView.marca } }
+                guard sottotitolo == ScrittaAvvio.linea else { return }
+                sottotitolo = ContentView.marca
+                try? await Task.sleep(for: .seconds(PassiScritta.cuffie))
+                withAnimation(.easeOut(duration: 0.6)) { cuffieInVista = true }
             }
             if !Suoni.avvioSuona {                                        // senza la voce dell'avvio (file mancante): come prima
                 testaArrivate = ContentView.postoTesta.totale             // per sicurezza: a sistemi in linea ci sono tutte
@@ -1008,15 +1012,13 @@ struct ContentView: View {
                     .shadow(color: .white.opacity(bagliore ? 0.38 : 0), radius: 7)      // MARK X: bagliore bianco, si accende una volta e resta
                     .shadow(color: .white.opacity(bagliore ? 0.15 : 0), radius: 16)
                 HStack(alignment: .firstTextBaseline, spacing: 0) {
-                    // 13.7 (il signore, 22 nov 00:50: «le scritte che vengono prima di MARK XIII con la stessa animazione dell'Apple
-                    // Watch, le lettere che girano come un computer»): ogni cambio si decodifica dalla scritta di prima (0,5 s)
-                    TestoDecodificato(testo: sottotitolo, scatto: scattoLettera)
+                    // NOMI (il signore, 27 dic, sul mockup «JARVIS Avvio»): AVVIO fermo e accanto il nome della sezione che si accende
+                    ScrittaAvvio(testo: sottotitolo, nome: nomeAvvio)
                         .font(.system(size: 10, weight: .medium, design: .monospaced))
                         .tracking(3)
-                        .foregroundStyle(sottotitolo == ContentView.marca ? Color.tenue : Color.ciano)
                     // 8 nov · CUFFIE (il signore: «scritta piccola con logo cuffie, finché sono collegate, non invadente… accanto a
                     // MARK XI»): «· EARPODS» sulla stessa riga, stesso carattere e grigio, come il mockup v285; con la tastiera no
-                    if !mini && sottotitolo == ContentView.marca { IndicatoreCuffie() }
+                    if !mini && cuffieInVista { IndicatoreCuffie() }
                 }
                 .alignmentGuide(.rigaMark) { d in d[VerticalAlignment.center] }
             }

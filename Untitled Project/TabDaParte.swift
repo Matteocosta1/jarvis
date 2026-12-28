@@ -7,18 +7,24 @@ import UIKit
 // MARK: - MARK XVI · LE DUE TAB E IL PALCO
 // La logica del signore (23 dic, 05:18): «dinamica, ma anche intelligente e bella». Un cerchio aperto disturba solo la tab che toccherebbe
 // davvero: PERCEPTION fa sparire la alta (chiuso, riappare dov'era), BIOMETRICS e INTELLIGENCE fanno diventare piccola la bassa (poi torna).
-// Con la ruota in mano, tutte e due. Il resto non le muove. La tab segue l'apertura del cerchio punto per punto, anche sotto le dita. Chi
-// arriva dopo vince. Quanto si fanno da parte lo dice FisicaCerchi, a ogni fotogramma.
+// Con la ruota in mano spariscono tutte e due e riappaiono insieme, la alta verso destra e la bassa verso sinistra (28 dic, 03:33: «così è
+// simmetrica… non facciamola diventare piccola, la facciamo semplicemente sparire e poi riapparire»). Il resto non le muove. La tab segue
+// l'apertura del cerchio punto per punto, anche sotto le dita. Chi arriva dopo vince. Quanto si fanno da parte lo dice FisicaCerchi, a ogni
+// fotogramma.
 
 /// Quanto le due tab si fanno da parte (0 al loro posto, 1 da parte). Lo scrive la regia del palco.
 final class TabDaParte: ObservableObject {
     static let condivise = TabDaParte()
     @Published private(set) var alta: Double = 0
+    /// La bassa piccola: un cerchio aperto le sta sopra.
     @Published private(set) var bassa: Double = 0
+    /// La bassa che sparisce come la alta: la ruota in mano.
+    @Published private(set) var viaBassa: Double = 0
 
-    func metti(alta a: Double, bassa b: Double) {
+    func metti(alta a: Double, bassa b: Double, viaBassa v: Double) {
         if alta != a { alta = a }
         if bassa != b { bassa = b }
+        if viaBassa != v { viaBassa = v }
     }
 }
 
@@ -54,8 +60,9 @@ struct AltaDaParte: ViewModifier {
     }
 }
 
-/// La tab bassa: diventa una riga (le tre pagine attorno a quella al centro e quante sono), appoggiata al suo fondo. Un tocco la riapre, e
-/// il cerchio che la copriva si chiude. Mentre si legge quello che dice o che sente, sale di 12 punti.
+/// La tab bassa: con un cerchio aperto diventa una riga (le tre pagine attorno a quella al centro e quante sono), appoggiata al suo fondo; un
+/// tocco la riapre, e il cerchio che la copriva si chiude. Con la ruota in mano sparisce come la alta, scivolando di 14 punti verso il suo
+/// bordo. Mentre si legge quello che dice o che sente, sale di 12 punti.
 struct BassaDaParte: ViewModifier {
     @ObservedObject private var parte = TabDaParte.condivise
     /// Sopra una sezione, con la tastiera o durante l'avvio resta com'è.
@@ -72,7 +79,7 @@ struct BassaDaParte: ViewModifier {
     }
 
     func body(content: Content) -> some View {
-        let f = ferma ? 0 : parte.bassa, su = parla && !ferma
+        let f = ferma ? 0 : parte.bassa, via = ferma ? 0 : parte.viaBassa, su = parla && !ferma
         content
             .opacity(1 - min(1, f * 2.5))
             .allowsHitTesting(f < 0.5)
@@ -87,6 +94,10 @@ struct BassaDaParte: ViewModifier {
                     .opacity(min(1, f * 2.5))
                 }
             }
+            .offset(x: -14 * via)
+            .opacity(1 - via)
+            .allowsHitTesting(via < 0.5)
+            .accessibilityHidden(via > 0.5)
             .offset(y: su ? -12 : 0)
             .animation(.timingCurve(0.2, 0.8, 0.2, 1, duration: 0.2), value: su)
     }

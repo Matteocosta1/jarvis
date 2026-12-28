@@ -170,12 +170,14 @@ final class FisicaCerchi {
     /// Quanto i cerchi sono rientrati nel reattore: per la chat, per la voce; quanto spazio chiedono le tab.
     private(set) var rientro: Double = 0
     private(set) var ritiro: Double = 0
-    /// Quanto spazio chiedono le tab ai cerchi (0…1) e, al contrario, quanto le tab si fanno da parte: la alta sparisce, la bassa diventa piccola.
+    /// Quanto spazio chiedono le tab ai cerchi (0…1) e, al contrario, quanto le tab si fanno da parte: la alta sparisce, la bassa diventa piccola
+    /// (`premeBassa`: un cerchio aperto) o sparisce come la alta (`viaBassa`: la ruota in mano).
     private var alta: Double = 0, bassa: Double = 0
     private var suAlta: Double = 0, suBassa: Double = 0, ruotaInMano: Double = 0
     private var eraAlta = false
     private(set) var premeAlta: Double = 0
     private(set) var premeBassa: Double = 0
+    private(set) var viaBassa: Double = 0
     /// Un pizzico è in corso (o finito da un attimo): i tocchi non aprono niente.
     private(set) var pizzico = false
     private var fermoFino: Double = 0
@@ -421,6 +423,7 @@ final class FisicaCerchi {
         ruotaInMano = 0
         premeAlta = 0
         premeBassa = 0
+        viaBassa = 0
     }
 
     /// Senza passaggio (l'app si chiude in sottofondo, la chat si ripulisce…).
@@ -564,8 +567,9 @@ final class FisicaCerchi {
 
     // MARK: le tab (la logica del signore, 23 dic 05:18: «dinamica, ma anche intelligente e bella»)
     // Un cerchio aperto disturba solo la tab che toccherebbe davvero. PERCEPTION: la alta sparisce e, chiuso, riappare dov'era.
-    // BIOMETRICS e INTELLIGENCE: la bassa diventa piccola, poi torna. Tutto il resto non le muove. La tab segue l'apertura del cerchio
-    // punto per punto, anche sotto le dita. Chi arriva dopo vince.
+    // BIOMETRICS e INTELLIGENCE: la bassa diventa piccola, poi torna. La ruota in mano: spariscono tutte e due, insieme, e insieme riappaiono
+    // (28 dic, 03:33: «lo stesso comportamento di quella alta… non facciamola diventare piccola»; prima la bassa diventava piccola). Tutto il
+    // resto non le muove. La tab segue l'apertura del cerchio punto per punto, anche sotto le dita. Chi arriva dopo vince.
 
     private func toccano(_ q: Riquadro?) -> [Cerchio] {
         guard let q, attiva, q.y1 - q.y0 > 8 else { return [] }
@@ -579,7 +583,7 @@ final class FisicaCerchi {
     private func tocca(_ q: Riquadro?) -> Double { toccano(q).reduce(0) { max($0, FisicaCerchi.liscia(($1.e - 0.05) / 0.5)) } }
 
     private func passoTab(_ dt: Double, _ ora: Double) -> Bool {
-        let F = FisicaCerchi.self, prima = (suAlta, suBassa, premeAlta, premeBassa), sta = !intorno.chat
+        let F = FisicaCerchi.self, prima = (suAlta, suBassa, premeAlta, premeBassa, viaBassa), sta = !intorno.chat
         let a = sta ? intorno.alta : nil, b = sta ? intorno.bassa : nil
         if (a != nil) != eraAlta {
             eraAlta = a != nil
@@ -589,10 +593,11 @@ final class FisicaCerchi {
         suBassa = F.piano(suBassa, b != nil ? 1 : 0, b != nil ? 0.062 : 0.045, dt)
         ruotaInMano = F.piano(ruotaInMano, intorno.ruotaViva && sta ? 1 : 0, 0.045, dt)
         premeAlta = a != nil ? max(tocca(a), ruotaInMano) : 0
-        premeBassa = b != nil ? max(tocca(b), ruotaInMano) : 0
+        premeBassa = b != nil ? tocca(b) : 0
+        viaBassa = b != nil ? ruotaInMano : 0
         alta = suAlta * (1 - premeAlta)
-        bassa = suBassa * (1 - premeBassa)
-        return prima != (suAlta, suBassa, premeAlta, premeBassa)
+        bassa = suBassa * (1 - max(premeBassa, viaBassa))
+        return prima != (suAlta, suBassa, premeAlta, premeBassa, viaBassa)
     }
 
     /// Un numero solo che cambia se si muove qualcosa.

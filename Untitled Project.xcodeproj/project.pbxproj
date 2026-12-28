@@ -135,6 +135,7 @@
 				ComandoChiamata.swift,
 				OlogrammiObiettivi.swift,
 				Organismo.swift,
+				PassiScritta.swift,
 				pronto.m4a,
 				ComandiVocali.swift,
 				olo.m4a,
