@@ -1566,6 +1566,7 @@ extension RegistaTocco {
             await casa()
             if g.palco.ruota.vivo { g.palco.ruota.azzera() }
             if !f.aperta { _ = f.richiama(muto: true) }
+            while p.chiusura != nil { await dormi(0.05) }                      // si sta chiudendo da sola: prima finisce
             if !p.su { p.apri(davanti: 1) }
             await dormi(0.8)
             presi = []
@@ -1662,15 +1663,25 @@ extension RegistaTocco {
             await dormi(0.05)
         }
         esito("griglia-dieci", ["tornataDopo": ((tornata - nata) * 10).rounded() / 10, "resta": chiusa == 0 ? -1 : ((chiusa - tornata) * 10).rounded() / 10])
-        await aperte()
-        guarda(true)
-        for _ in 0..<3 { await dita([corsa(0.35, 1.15, 3.6)]) }
-        let durante: Bool = p.su
-        await spenta()
-        guarda(false)
-        var lunga: [String: Any] = Self.riassuntoTab()
-        lunga["durante"] = durante; lunga["su"] = p.su; lunga["aperta"] = f.aperta
-        esito("griglia-lunga", lunga)
+        for volta in 0..<2 {
+            await dormi(1)
+            await aperte()
+            let prima: Bool = p.su
+            guarda(true)
+            for _ in 0..<(3 + volta) { await dita([corsa(0.35, 1.15, 3.6)]) }
+            let durante: Bool = p.su, nascosta: Double = tab.viaBassa
+            await spenta()
+            guarda(false)
+            var lunga: [String: Any] = Self.riassuntoTab()
+            let torna: Double = Self.strisce.last(where: { $0.via > 0.5 })?.t ?? 0, basta: Double = CACurrentMediaTime() + 14
+            let suBene: Bool = p.su && !p.piccola
+            if volta == 0 { await comanda(["foto": "griglia-3-dopo-lunga"]) }
+            var via: Double = 0
+            while CACurrentMediaTime() < basta { if !p.su || p.chiusura != nil { via = CACurrentMediaTime(); break }; await dormi(0.05) }
+            lunga["prima"] = prima; lunga["durante"] = durante; lunga["nascostaDurante"] = nascosta; lunga["su"] = suBene; lunga["aperta"] = f.aperta
+            lunga["resta"] = via == 0 ? -1 : ((via - torna) * 10).rounded() / 10
+            esito("griglia-lunga", lunga)
+        }
 
         // 4 · richiamate dal bordo con la ruota ancora accesa: si vedono subito, la ruota torna a posto
         for lato in ["sinistra", "destra", "sinistra", "destra"] {
@@ -1700,7 +1711,7 @@ extension RegistaTocco {
 
         // 6 · la sezione scelta dalla griglia si apre, e a casa le due tab ci sono ancora
         g.palco.apri = vera
-        for nome in ["Meteo", "Costi"] {
+        for nome in ["Meteo", "Spesa"] {
             await aperte()
             if let k = g.palco.nomi.firstIndex(where: { $0.lowercased() == nome.lowercased() }) {
                 var d: Double = -Double.pi / 2 - g.palco.angoli[k]
