@@ -36,7 +36,7 @@ sul telefono; lui: «la chat nuova mi ha creato solo problemi», e si è tornati
 
 | Cosa | Adesso | Come si ricontrolla |
 |---|---|---|
-| App | **16.0 (1), MARK XVI**, codice nel commit `5710d1d` (le chiamate e il tocco del 26 dic; gli swipe, le due tab e il tocco leggero del 27; la scritta dell'avvio NOMI e le due tab che spariscono insieme mentre gira la griglia: registro 28 dic 00:50 e 03:33), controllo di GitHub verde (giro 52215149251, 16 minuti, 0 errori, 0 warning) | `git log`, `tools/controlli/segui.py` |
+| App | **16.0 (1), MARK XVI**, codice nel commit `5710d1d` (le chiamate e il tocco del 26 dic; gli swipe, le due tab e il tocco leggero del 27; la scritta dell'avvio NOMI e le due tab che spariscono insieme mentre gira la griglia: registro 28 dic 00:50 e 03:33), controllo di GitHub verde (giro 52215149251; rifatto il 28 dic alle 16:16 sul ramo di Xcode, giro 52322511595, 8 minuti, 0 errori, 0 warning) | `git log`, `tools/controlli/segui.py` |
 | Sul suo telefono | **non ancora arrivata**: nessuna misura della 16.0, nessun gettone per le chiamate. L'ultima vista è la 15.0 (34), 22 dic | query 7.6 |
 | Ramo di Xcode | `claude/build-23` (lui fa solo Integrate › Pull) | `git ls-remote` |
 | Cervello `jarvis` | versione 346, `index.ts` sha256 `53166a469ecc…`, uguale al repository; in linea dal 15 dic | sha del file; `source_sha256` `e35e6f3a…` |
