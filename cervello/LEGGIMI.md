@@ -370,5 +370,29 @@ Il signore, 02:53: nove aree del cervello da valutare, costruire e provare, «in
 ### Telefono (`telefono/`): proposte, non compilate
 Risposte in anticipo a pause crescenti, sveglia alla prima parola, tono misurato. La pausa più corta prima di «ha finito» è scartata: guadagna 0,06 s, non 0,3 come avevo stimato guardando la pausa e non il percorso (`laboratorio/voce/strada.py`).
 
-### Sul server: v34 (28 dic)
-Tutto spento. A organi spenti identico a JARVIS 45/45. Server e laboratorio danno la stessa richiesta in 5 configurazioni su 5; porte 16/16; portafoglio chiuso, zero spese. Tabella nuova `clone_dialogo` (`database/dialogo.sql`).
+### Tutti accesi insieme (28 dic, 03:49: «accendiamo questi organi nuovi e facciamo dei test»)
+
+Solo sul clone, gratis: Claude recita. Dice che il meccanismo regge, non che le risposte siano migliori.
+
+- `laboratorio/insieme/rivivi.py`: 295 frasi vere in ordine, col cervello com'era quel giorno e tutti gli organi accesi. 0 errori, 0 righe che si contraddicono; la riga del quadro compare 7 volte, l'amigdala 9.
+- `tutti_accesi.py`: 96 risposte vere per 4 etichette. Cambiano una frase falsa e un consiglio di dormire.
+- `insieme.py`: 48 richieste, 5 configurazioni, 16 insieme: uguali a quando vanno da sole. Sul server 14 nello stesso istante, ognuna con la sua risposta.
+- `cache.py`: la parte che Anthropic rilegge dalla memoria resta la stessa da un turno all'altro (94,3 % contro 94,9 %).
+- `richieste.py`: 32/32. Il giro intero provato anche sul server: battuta, risata, risposta preparata in anticipo, adottata, premio segnato.
+- Tempo in più sul server, a caldo: circa 0,1 s (mediane 0,27 e 0,13 s, 9 turni accesi e 8 spenti).
+
+Difetti usciti solo accendendoli insieme, tutti corretti:
+
+1. **Mente e dopamina non segnavano le risposte preparate in anticipo** (179 turni su 303) né i turni che passano dal telefono: avrebbero imparato da quattro risposte su dieci. Ora quello che la mente ha letto e il freno ha fermato viaggia nel `lavoro` (`_mente`), che l'app rimanda com'è, e si toglie prima di chiamare Claude. L'app non cambia.
+2. **La nota del freno** («[Ti sei fermato prima di dire…») restava in coda alla frase e la giornata l'avrebbe presa per parole del signore (`cingPulisci`). Lo stesso per le due parole nel lavoro (`mentePulisci`).
+3. **«Chiudere» letto per sbaglio** toglieva domande buone (29 risposte su 96): ora ci vuole anche un saluto vero.
+4. **Un modo di dire riportava su un lutto**: «stanco morto». Regola nel `cancello` del banco (`bancoPerDire`); cambia 2 turni su 295.
+5. **Una battuta senza tono scritto** non si riconosceva: ora vale l'etichetta «scherzo», così la risata la premia.
+6. **L'amigdala** si accendeva su frasi secche e scherzi; «schermo bloccato» sembrava un litigio. Il ragionamento restava acceso anche per «che ore sono».
+7. **«Me la segno»** detto per scherzo sembrava una promessa.
+8. **Modalità confidente**: non lascia più nemmeno le etichette.
+
+`richieste.py` e gli altri vogliono il laboratorio e le frasi vere, che non stanno qui.
+
+### Sul server: v36 (28 dic)
+Tutto spento. A organi spenti identico a JARVIS 225 volte su 225 (45 frasi: turno normale, risposta preparata, adottata, strumento sospeso, strumento del telefono). Server e laboratorio danno la stessa richiesta in 5 configurazioni su 5; porte 16/16; portafoglio chiuso, zero spese. Tabella nuova `clone_dialogo` (`database/dialogo.sql`): ci sono 3 righe di prova, innocue.
