@@ -1,41 +1,8 @@
 diff --git a/Untitled Project/DialogoVivo.swift b/Untitled Project/DialogoVivo.swift
-index e6f86b4..549c25f 100644
+index e6f86b4..57d907a 100644
 --- a/Untitled Project/DialogoVivo.swift	
 +++ b/Untitled Project/DialogoVivo.swift	
-@@ -118,7 +118,10 @@ nonisolated final class VoceAttiva: @unchecked Sendable {
-     }
- }
- 
--/// Il ritmo del signore: un moltiplicatore delle pause di fine frase, da 1 (i tempi normali) a 1,5.
-+/// Il ritmo del signore: un moltiplicatore delle pause di fine frase, da 0,75 (più svelto) a 1,5; 1 sono i tempi normali.
-+/// 28 dic: in 359 turni veri (7–19 dic) JARVIS non l'ha mai tagliato, quindi aspettava più del necessario. Ora il ritmo può scendere anche
-+/// sotto i tempi normali, pianissimo (0,002 a frase), e torna su in fretta se una volta lo taglia (0,08): si assesta su un taglio ogni
-+/// quaranta frasi al massimo, qualunque sia il suo modo di parlare.
- /// Sale quando il signore riprende a parlare subito dopo che JARVIS ha chiuso la frase (l'«aggiunta»: era stato tagliato),
- /// scende piano a ogni frase chiusa bene. Resta sul telefono.
- @MainActor
-@@ -129,17 +132,17 @@ final class RitmoSignore {
- 
-     private init() {
-         let v = UserDefaults.standard.double(forKey: chiave)
--        fattore = v >= 1 && v <= 1.5 ? v : 1
-+        fattore = v >= 0.75 && v <= 1.5 ? v : 1
-     }
- 
-     /// Era stato tagliato: la prossima volta un po' più di pazienza.
-     func ripresa() { cambia(fattore + 0.08) }
- 
-     /// Una frase chiusa bene: si torna piano verso i tempi normali.
--    func fraseChiusaBene() { cambia(fattore - 0.01) }
-+    func fraseChiusaBene() { cambia(fattore - (fattore > 1 ? 0.01 : 0.002)) }
- 
-     private func cambia(_ v: Double) {
--        fattore = min(1.5, max(1, v))
-+        fattore = min(1.5, max(0.75, v))
-         UserDefaults.standard.set(fattore, forKey: chiave)
-     }
- }
-@@ -155,17 +158,26 @@ final class ComeParla {
+@@ -155,17 +155,26 @@ final class ComeParla {
      private var velocita: Double
      private var forza: Double
      private var campioni: Int
@@ -63,7 +30,7 @@ index e6f86b4..549c25f 100644
          let parole = testo.split(whereSeparator: { !$0.isLetter && !$0.isNumber }).count
          var note: [String] = []
          if campioni >= 8 {
-@@ -182,13 +194,36 @@ final class ComeParla {
+@@ -182,13 +191,36 @@ final class ComeParla {
                  else if lento, f < forza - 5 { note.append("voce più bassa del solito") }
              }
          }
@@ -101,7 +68,7 @@ index e6f86b4..549c25f 100644
          let parole = testo.split(whereSeparator: { !$0.isLetter && !$0.isNumber }).count
          guard parole >= 5, secondi > 1 else { return }
          let v = Double(parole) / secondi
-@@ -197,7 +232,8 @@ final class ComeParla {
+@@ -197,7 +229,8 @@ final class ComeParla {
          velocita += (v - velocita) * peso
          if let f = forzaDb { forza = forza == 0 ? f : forza + (f - forza) * peso }
          campioni += 1
@@ -111,23 +78,7 @@ index e6f86b4..549c25f 100644
      }
  }
  
-@@ -336,7 +372,8 @@ nonisolated enum FineFrase {
-     /// frasi rimaste a metà (2 s e oltre). Sulle altre: voce che scende (ha finito) → si risponde prima; voce sospesa (vuole
-     /// continuare) → un po' più di pazienza, al massimo mezzo secondo in più.
-     static func conVoce(lessicale: Double, ritmo: Double, esitazioni: Int, fine: Intonazione.Fine) -> Double {
--        var p = lessicale * ritmo
-+        // il ritmo svelto (sotto 1) accorcia solo le frasi che sembrano finite: risposte brevi e frasi rimaste a metà restano com'erano
-+        var p = lessicale * (lessicale > 0.75 && lessicale < 2.0 ? ritmo : max(1, ritmo))
-         if p >= 1, esitazioni >= 2 { p = min(2.6, p * 1.3) }
-         guard lessicale > 0.75, lessicale < 2.0 else { return p }
-         switch fine {
-@@ -903,10 +940,23 @@ nonisolated final class Intonazione: @unchecked Sendable {
-         let fine = Intonazione.mediana(coda.suffix(4).map(\.st))
-         let inizio = Intonazione.mediana(coda.prefix(4).map(\.st))
-         let livello = Double(fine - base), pendenza = Double(fine - inizio)
--        let tipo: Fine = livello <= -1.8 && pendenza <= -0.8 ? .scende : (livello >= -0.4 && pendenza >= -0.3 ? .sospesa : .incerta)
-+        // 28 dic: 42 frasi su 119 «incerte» finivano molto basse ma piatte (la discesa era cominciata prima): sono frasi finite
-+        let tipo: Fine = livello <= -1.8 && pendenza <= 0.5 ? .scende : (livello >= -0.4 && pendenza >= -0.3 ? .sospesa : .incerta)
+@@ -907,6 +940,18 @@ nonisolated final class Intonazione: @unchecked Sendable {
          return Giudizio(fine: tipo, livello: (livello * 10).rounded() / 10, pendenza: (pendenza * 10).rounded() / 10, punti: buone.count)
      }
  
