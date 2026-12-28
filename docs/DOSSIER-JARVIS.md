@@ -81,7 +81,7 @@ Workshop (CREA, MODIFICA, IDEE), CREA dello Studio, «Ti penso», Priorità dell
 - **Le istruzioni per lui** (Xcode, App Store Connect, console): un passo alla volta, col link diretto. Mai l'elenco lungo.
 - **Risposte corte**, con esempi pratici. Niente racconto dei passi, niente gergo: «il controllo di GitHub», non «la CI».
 - **Prima di spendere si chiede.** Le pubblicazioni gratis si fanno col suo via, quelle a pagamento con la stima in dollari davanti.
-- Il repository è **pubblico**: mai scriverci segreti, dialoghi, ricordi o cose personali sue o di altri. In chat le chiavi non si mostrano mai.
+- Il repository è **privato** (dal 28 dic; prima era pubblico, e può essere riaperto per un giro lungo): mai scriverci segreti, dialoghi, ricordi o cose personali sue o di altri. In chat le chiavi non si mostrano mai.
 - Gli argomenti di sicurezza informatica stanno in un'altra chat (regola sua): qui no.
 - Niente agenti e sottoagenti: i controlli li fa Claude da sé.
 
@@ -193,7 +193,7 @@ nel mockup un pizzico largo attorno a un cerchio aperto prende il vicino.
 6. Consegna: l'elenco delle cose chieste con lo stato, cosa provare sul telefono, e «può fare Pull».
 
 ### 7.2 Il controllo di GitHub
-Parte **solo** se il messaggio dell'ultimo commit contiene `[compila]`; dura circa 17 minuti, gratis finché il repository è pubblico. Rifà le prove e compila con Xcode 27 in Release: è l'unica prova vera che l'app si compila.
+Parte **solo** se il messaggio dell'ultimo commit contiene `[compila]`; dura circa 17 minuti, **circa 1 $ dei 12 inclusi al mese** (il repository è privato dal 28 dic). Rifà le prove e compila con Xcode 27 in Release: è l'unica prova vera che l'app si compila.
 ```bash
 git push origin HEAD:refs/heads/claude/lavoro-…                    # il ramo a parte, col [compila] nel messaggio
 nohup python3 -u tools/controlli/segui.py > /tmp/segui.log 2>&1 &  # VERDE · ROSSO con file e righe · SENZA MAC
@@ -310,7 +310,7 @@ Una prova che si ferma perché un pezzo dell'app ha cambiato forma si aggiorna i
 
 ## 10. Decisioni prese: non riaprirle
 
-- Il repository `jarvis` è **pubblico** (22 dic), così i controlli sono gratis.
+- Il repository `jarvis` è **privato** (28 dic 2026, 15:31, scelto da lui). I controlli si pagano: conti e regole in `CLAUDE.md`, «Minuti e crediti».
 - Il cuore dell'ascolto e la telefonata non si toccano; `completion()` di PushKit in `ChiamataJarvis.swift` resta dov'è.
 - Il **carattere** di JARVIS non si rifà: si corregge solo un errore vero che si ripete nei dialoghi.
 - La issue 46 (ascolto col telefono in tasca): niente codice, per sua scelta.
@@ -369,7 +369,7 @@ archivio dei lavori con le checklist, lo swipe che cancella davvero un messaggio
 - **Una sola chat per volta** scrive sul ramo di Xcode. Se `claude/build-23` è più avanti di quanto ci si aspetta, si guarda chi ha scritto prima di toccare.
 - **Il robot che tocca** (26 dic, fatto dalla chat «JARVIS Mark XIV»): l'app vera su un iPhone 15 Pro simulato di Apple, nei Mac di GitHub, con le dita nel punto esatto. Il ramo `claude/tocco` ha il robot (`ProveTocco.swift`, `RegistaTocco.swift`,
   `tools/tocco/`, il workflow **Tocco**) e il codice di prima; `claude/tocco-dopo` ha il robot sulla build. **Non si uniscono mai al ramo di Xcode.** Per un giro nuovo: si uniscono le novità di `claude/build-23` dentro `claude/tocco-dopo`, si scrive in
-  `tools/tocco/prove.txt` quali prove e su quale ramo, si spinge `claude/tocco` con `[tocco]` nel messaggio. **Il giro da usare è `[tocco-insieme]`** (27 dic): compila una volta con Xcode 27.1 e prova la stessa app su iOS 27.2 e, sui Mac `macos-15`, sull'iPhone 15 Pro virtuale con **iOS 18.6, il suo** (i gruppi col nome che finisce in 18 solo lì, quelli in 27 solo su iOS 27; con un gruppo `@claude/tocco-prima-mano` anche il confronto con prima). Con `[tocco-alta]` parte invece il giro senza robot (ramo `claude/tocco-alta-d`, `ProvaAlta.swift`): apre da sé la tab alta e tutte le sezioni, fotografa ogni passo e tiene il registro del sistema. Gli esiti arrivano nei rami `tocco-esiti/…`. Circa 40 minuti, gratis finché il repository è pubblico. Non vede: le vibrazioni, i 120 Hz. I gesti durano quanto si chiede (`RegistaTocco.strada`, un punto ogni 40 ms): con un punto ogni 16 ms il simulatore li consegna tutti in 83 ms.
+  `tools/tocco/prove.txt` quali prove e su quale ramo, si spinge `claude/tocco` con `[tocco]` nel messaggio. **Il giro da usare è `[tocco-insieme]`** (27 dic): compila una volta con Xcode 27.1 e prova la stessa app su iOS 27.2 e, sui Mac `macos-15`, sull'iPhone 15 Pro virtuale con **iOS 18.6, il suo** (i gruppi col nome che finisce in 18 solo lì, quelli in 27 solo su iOS 27; con un gruppo `@claude/tocco-prima-mano` anche il confronto con prima). Con `[tocco-alta]` parte invece il giro senza robot (ramo `claude/tocco-alta-d`, `ProvaAlta.swift`): apre da sé la tab alta e tutte le sezioni, fotografa ogni passo e tiene il registro del sistema. Gli esiti arrivano nei rami `tocco-esiti/…`. Circa 40 minuti d'orologio ma su più Mac insieme: **da privato si paga** (0,062 $ al minuto di Mac), prima gli si dice il costo. Non vede: le vibrazioni, i 120 Hz. I gesti durano quanto si chiede (`RegistaTocco.strada`, un punto ogni 40 ms): con un punto ogni 16 ms il simulatore li consegna tutti in 83 ms.
   Le prove si scrivono in `ProveTocco.swift` (l'ultima, `griglia`, 28 dic: la ruota con le due tab aperte). Se GitHub non ha Mac liberi un gruppo muore dopo 15 minuti di coda: si rilancia; se manca solo iOS 18, `[tocco-solo18]` con «app NUMERO-DEL-GIRO» usa l'app già compilata.
   Mai far aprire al robot sezioni che chiedono un permesso di iOS (Foto, Occhi…): il foglio di iOS resta davanti e tutto il resto del giro è perso.
   **Per filmare l'avvio** (28 dic): `[filmato] ramo X` compila l'app di un ramo e la tiene un giorno, poi `[scritta] ramo X app GIRO` la filma a simulatore caldo, con la scritta sotto J.A.R.V.I.S. anche da sola (`tools/tocco/scritta`), su iOS 27.2 e 18.6.
@@ -394,4 +394,4 @@ archivio dei lavori con le checklist, lo swipe che cancella davvero un messaggio
 - `supabase/riferimento/`: i cervelli migliori, da cui tornare. `supabase/sql/`: le migrazioni.
 - La chat di prima, «JARVIS Mark XIV»: se serve una sua frase precisa che il registro non ha, si cerca con la ricerca delle chat passate (vale solo fuori dai progetti; da provare di là, da qui non si può).
 - La memoria dell'account (Claude la vede da sé): gusti, persone, decisioni. Le regole per le app sono in «regole-app».
-- I documenti «MARK-14» e «METODO-E-LEZIONI» sono confluiti qui; restano nella storia di GitHub (`git show 03d5821:docs/MARK-14.md`). Le pagine di MARK-14 su FRIDAY non sono state riportate: il repository è pubblico e FRIDAY ha la sua chat.
+- I documenti «MARK-14» e «METODO-E-LEZIONI» sono confluiti qui; restano nella storia di GitHub (`git show 03d5821:docs/MARK-14.md`). Le pagine di MARK-14 su FRIDAY non sono state riportate: FRIDAY ha la sua chat.

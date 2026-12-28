@@ -5535,3 +5535,10 @@ Il numero resta 16.0 (1): sul telefono non risulta arrivata (ultima misura della
 - **Non provato, e da qui non si può:** i 120 Hz e la vibrazione vera.
 - **Controllo di GitHub:** `5710d1d`, giro 52215149251, verde alle 04:29: 0 errori, 0 warning, 16 minuti. Robot: circa 215 minuti di Mac, più i 16 del controllo, gratis (repository pubblico). Fra le 4 e le 5:20 GitHub non aveva Mac liberi e ha annullato tre giri dopo 15 minuti di coda: rilanciati.
   **Questa è la 16.0 (1) da caricare**, al posto di quella delle 00:21. Per tornare indietro: `git revert 4342a50`.
+
+## 28 dic 2026, 15:29–15:40 · REPOSITORY PRIVATO E DUE COMANDI CHIUSI (il signore, 14:44: «rendiamo privata la repo di Jarvis»; 15:29: «si chiudi»)
+Niente build, l'app non cambia. 0 $, 0 minuti.
+- **Repository privato** (lo ha chiuso lui, verificato alle 15:32). Prima di chiuderlo: cercati i tipi di chiave più comuni in tutta la storia (8.731 testi), nessuna.
+- **Due comandi del database chiusi agli esterni:** `sveglia_jarvis_build` e `sveglia_jarvis_maggiordomo`, del 7 dic, erano rimasti senza la riga `revoke` che hanno tutte le altre sveglie. File `supabase/sql/2026-12-28-chiudi-sveglie.sql`. I giri programmati continuano (girano come `postgres`).
+  Per tornare indietro: `grant execute on function public.sveglia_jarvis_build(), public.sveglia_jarvis_maggiordomo() to public;`
+- **La chiave GitHub di JARVIS non ha «Actions: lettura»:** da privato l'avviso «controllo verde», la domanda sull'esito del controllo e i minuti in Costi › SVILUPPO rispondono `GitHub 403`. La lettura dei file va. Manca solo quel permesso, lo aggiunge lui.
