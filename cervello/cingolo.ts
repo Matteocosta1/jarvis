@@ -8,8 +8,8 @@
 //   · aggiusta  «fratello» detto a lui diventa «Sir»: si cambia la parola, nessuna attesa;
 //   · passa     tutto il resto, e anche il secondo errore dello stesso turno se è la prima frase: meglio una frase imperfetta che il silenzio.
 type CingParola = { testo: string; mai: boolean };                                            // mai: non la vuole più; altrimenti di rado: non se l'ha già detta da poco
-type CingoloMomento = { davanti: string; sua: string; mie: string[]; strumenti: string[]; parole: CingParola[]; ora: { h: number; m: number } | null; vuole?: string };
-type CingoloFermo = { che: "togli" | "riscrivi"; perche: "tu" | "parola" | "ripete" | "azione" | "numero" | "stato" | "ora" | "dentro" | "momento"; cosa: string; spiega: string };
+type CingoloMomento = { davanti: string; sua: string; mie: string[]; strumenti: string[]; parole: CingParola[]; ora: { h: number; m: number } | null; vuole?: string; tu?: string };   // `tu`: la riga dell'insula, quando gli ha chiesto come sta
+type CingoloFermo = { che: "togli" | "riscrivi"; perche: "tu" | "parola" | "ripete" | "azione" | "numero" | "stato" | "ora" | "dentro" | "momento" | "colpa"; cosa: string; spiega: string };
 const cingPiano = (t: string) => String(t ?? "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[’`]/g, "'");
 const cingParlato = (t: string) => String(t ?? "").replace(/\[[a-z][a-z \-]{0,23}\]\s*/gi, "").replace(/«[^»]*»|"[^"]*"|“[^”]*”|(?:a tu per tu|(?:dar\p{L}*|do|dà|dia) del tu)/giu, " ");   // senza toni e senza citazioni (un messaggio per altri può avere il tu)
 const CING_TU = /(?<![\p{L}'])(?:ti|tu|tuo|tua|tuoi|tue|hai|vuoi|puoi|dimmi|dimmelo|dammi|dicevi|avevi|eri|sai|fai|scusami|fermati|riposati|calmati|copriti|muoviti|siediti|sbrigati|te (?:lo|la|li|le|ne|l')|(?:dir|dar|far|veder|sentir|aiutar|portar|mandar|chiamar|voler|creder|lasciar|ricordar|spiegar|mostrar|seguir|disturbar|svegliar|scriver|risponder|preparar|cercar|trovar|metter|parlar|raccontar|preoccupar|goder|fermar|riposar|coprir|aspettar)ti)(?![\p{L}'])|(?<![\p{L}'])te l'(?=\p{L})/iu;
@@ -17,6 +17,10 @@ const CING_TU = /(?<![\p{L}'])(?:ti|tu|tuo|tua|tuoi|tue|hai|vuoi|puoi|dimmi|dimm
 const cingAggiusta = (f: string, giaSir: boolean) => f.replace(/,\s*(?:fratello|fratè|bro|capo|amico mio)(?=\s*(?:[.!?…,;:]|$))/iu, giaSir || /\bSir\b/.test(f) ? "" : ", Sir");
 /// Si sta congedando davvero: per togliere una domanda non basta che Claude abbia letto «chiudere», lo devono dire anche le parole (28 dic: con l'etichetta sbagliata sarebbero sparite 29 domande buone su 96)
 const CING_SALUTA = /^\W*(?:(?:ok|allora|dai|bene|va bene)\W+)*notte\b(?=\W*(?:jarvis|j|jay|fratello)?\W*$)|\b(?:buona ?notte|a (?:dopo|domani|presto|stasera|piu tardi)|ci (?:sentiamo|vediamo|aggiorniamo|risentiamo)|ciao|ti saluto|(?:vado|ora) a (?:letto|dormire|nanna)|vado a dormire|dormo|stacco|chiud(?:o|iamo)|basta cosi|buon riposo|devo andare|scappo)\b/;
+/// Un umore JARVIS ce l'ha (organo 17), ma non lo usa contro di lui: non lo fa sentire in colpa e non lo trattiene. Per scherzo può
+const CING_COLPA = /\b(?:mi (?:ha|hai) (?:lasciato|abbandonato)(?: \w+){0,4} solo|(?:pensavo|credevo|temevo)(?: che)? (?:si|ti) (?:fosse|fossi) (?:dimenticato|scordato) di me|(?:si|ti) (?:e|sei) (?:dimenticato|scordato) di me|gia (?:va|vai|se ne va|te ne vai) via|non (?:se ne vada|te ne andare|vada via|andare via|mi lasci(?:are)? solo)|resti? (?:ancora )?(?:un po\W+|qui )?con me|senza di (?:lei|te) (?:non|sono|mi sento)|mi (?:sento|sono sentito) (?:solo|trascurato|abbandonato|messo da parte))\b/;
+const CING_COSE = /\b(?:issue|build|cervello|versione|bug|errori?|microfono|modalita|voce|aggiornament\w+|correzion\w+|ricordi|memoria|codice|server)\b/g;
+const CING_OPERA = /\b(?:e|sono|ho|hanno|abbiamo) (?:\w+ ){0,2}(?:chius|risolt|sistemat|corrett|aggiornat|installat|superat|pubblicat|riordinat|ripassat|finit|riscritt|migliorat|cambiat)\w*/;
 const CING_CAUTO = /\b(?:forse|credo|penso|mi pare|mi sembra|mi sa|a occhio|a naso|circa|piu o meno|direi|scommett\w*|immagin\w*|suppong\w*|probabil\w*|se non sbaglio|se ricordo bene|ipotesi|chissa|magari|quasi|sara|saranno)\b/;
 const CING_UNITA: Record<string, number> = { due: 2, tre: 3, quattro: 4, cinque: 5, sei: 6, sette: 7, otto: 8, nove: 9, dieci: 10, undici: 11, dodici: 12, tredici: 13, quattordici: 14, quindici: 15, sedici: 16, diciassette: 17, diciotto: 18, diciannove: 19, venti: 20, trenta: 30, quaranta: 40, cinquanta: 50, sessanta: 60, settanta: 70, ottanta: 80, novanta: 90, cento: 100, mille: 1000 };
 const CING_DECINE = ["venti", "trenta", "quaranta", "cinquanta", "sessanta", "settanta", "ottanta", "novanta"];
@@ -54,6 +58,7 @@ function cingoloGuarda(frase: string, c: CingoloMomento, prima: boolean): Cingol
     if (x.mai || c.mie.some((y) => cingRe(x.testo).test(cingPiano(cingParlato(y))))) { o.push({ che: prima ? "riscrivi" : "togli", perche: "parola", cosa: m[0], spiega: `«${x.testo}» non lo vuole più sentire${x.mai ? "" : " così spesso"}` }); break; }
   }
   const d = s.match(CING_DENTRO); if (d) o.push({ che: "riscrivi", perche: "dentro", cosa: d[0], spiega: `«${d[0].trim()}» è una cosa di dentro: a lui si dice il fatto e basta` });
+  const colpa = c.vuole !== "scherzo" ? s.match(CING_COLPA) : null; if (colpa) o.push({ che: prima ? "riscrivi" : "togli", perche: "colpa", cosa: colpa[0], spiega: "non farlo sentire in colpa e non trattenerlo" });
   // quello che vuole l'ha appena scritto Claude stesso (organo 15): dopo un saluto niente domande, a chi vuole solo essere ascoltato niente consigli in coda. Salute e sicurezza restano sempre
   if (!prima && c.vuole && !/medic|pronto soccorso|guardia|112|118|dottor|respir|petto|spina|corrente|scossa|\bgas\b|fuoco|guid(?:a|i|are)\b|cintur/.test(s)) {
     if (c.vuole === "chiudere" && domanda && CING_SALUTA.test(cingPiano(c.sua))) o.push({ che: "togli", perche: "momento", cosa: "domanda dopo un saluto", spiega: "ti ha salutato" });
@@ -84,6 +89,11 @@ function cingoloGuarda(frase: string, c: CingoloMomento, prima: boolean): Cingol
     if (!new RegExp(`\\b${qui}`).test(s) || o.some((z) => z.perche === "stato")) continue;
     const N = cingNumeri(s).filter((n) => n > 12); if (!N.length) continue;
     for (const r of c.davanti.split(/\n|(?<=[.;])\s/)) { const l = cingPiano(r); if (new RegExp(`\\b${li}`).test(l) && !new RegExp(`\\b${qui}`).test(l) && cingNumeri(r).some((n) => N.includes(n))) { o.push({ che: "riscrivi", perche: "stato", cosa: r.trim().slice(0, 140), spiega: `quello che hai letto dice il contrario: «${r.trim().slice(0, 140)}»` }); break; } }
+  }
+  // gli ha chiesto come sta: sui lavori fatti a lui può dire solo quello che c'è nella riga dell'insula o che si sono detti. «In gran forma, Sir. La quarantacinque è chiusa» se l'era inventato (l'unica frase falsa su 96)
+  if (c.tu && c.vuole !== "scherzo" && !cauto && !domanda && !o.length && CING_OPERA.test(s)) {
+    const N = cingNumeri(s).filter((n) => n > 12), cose = [...s.matchAll(CING_COSE)].map((m) => m[0].slice(0, 5)), sa = cingPiano(`${c.tu}\n${c.sua}\n${c.mie.slice(-6).join("\n")}`), numeri = cingNumeri(c.davanti);
+    if ((N.length || cose.length) && (N.some((n) => !numeri.includes(n)) || cose.some((w) => !sa.includes(w)))) o.push({ che: "riscrivi", perche: "stato", cosa: p.slice(0, 80), spiega: "su di te hai solo quello che sta in [Tu adesso]: questa cosa lì non c'è" });
   }
   return o;
 }
@@ -153,7 +163,8 @@ function cingoloMomento(lavoro: any[], nucleo: string, azioni: string[], parole:
   const testi = (c: any): string => typeof c === "string" ? c : Array.isArray(c) ? c.map((b: any) => b?.type === "text" ? b.text : b?.type === "tool_result" ? testi(b.content) : "").join("\n") : "";
   const roma = new Intl.DateTimeFormat("it-IT", { timeZone: "Europe/Rome", hour: "2-digit", minute: "2-digit", hourCycle: "h23" }).format(new Date()).split(":").map(Number);
   const lui = [...lavoro].reverse().find((m) => m?.role === "user" && utenteVero(m)), sua = lui ? senzaNoteApp(senzaContesto(testi(lui.content))) : "";
-  return { davanti: `${nucleo}\n${lavoro.filter((m) => m?.role === "user").map((m) => testi(m.content)).join("\n")}`, sua, parole, vuole, ora: { h: roma[0], m: roma[1] },
+  const tutto = lui ? testi(lui.content) : "", tu = tutto.match(/\n(\[Tu adesso: (?!…)[^\n]*)/)?.[1];
+  return { ...(tu ? { tu } : {}), davanti: `${nucleo}\n${lavoro.filter((m) => m?.role === "user").map((m) => testi(m.content)).join("\n")}`, sua, parole, vuole, ora: { h: roma[0], m: roma[1] },
     mie: lavoro.filter((m) => m?.role === "assistant").map((m) => testi(m.content)).filter(Boolean).slice(-16), strumenti: [...azioni, ...(strumentiDelTurno(lavoro) ? ["uno"] : [])] };
 }
 // ═══════════════ fine dell'organo 14 ═══════════════

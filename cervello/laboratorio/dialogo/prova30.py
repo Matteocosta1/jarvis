@@ -11,11 +11,16 @@ if "--jarvis" in sys.argv: VERSIONI.append(("JARVIS",None))
 if "--su-jarvis" in sys.argv:
     VERSIONI=[("base",{"solo":{"banco":False}}),("svelto",{"solo":{"banco":False,"svelto":True}}),("corte",{"solo":{"banco":False,"corte":True}}),("cinque-sei",{"solo":{"banco":False,"sonnet56":True}})]
     if "--col-clone" in sys.argv: VERSIONI.append(("clone",{}))
-FRASI=os.environ.get("FRASI","gen/giro2.json"); CAR=3.2
+# --mente (28 dic): JARVIS com'è contro JARVIS con le due parole prima di parlare, su 22 frasi vere mai votate, tutte chiacchiere (nessun comando). Poi si vota alla cieca
+if "--mente" in sys.argv: VERSIONI=[("base",{"solo":{"banco":False}}),("mente",{"solo":{"banco":False,"mente":True}})]
+# --tutto (28 dic, dopo l'organo 17 e la regia): JARVIS com'è contro il clone con TUTTO acceso, sulle stesse 22 frasi più 8 «come stai» veri. È la prova che dice se il clone parla meglio di JARVIS
+TUTTI={**BASE,"amigdala":True,"svelto":True,"cingolo":True,"mente":True,"dopamina":True,"insula":True}
+if "--tutto" in sys.argv: VERSIONI=[("base",{"solo":{"banco":False}}),("tutto",{"solo":TUTTI})]
+FRASI=os.environ.get("FRASI","gen/tutto30.json" if "--tutto" in sys.argv else "gen/mente22.json" if "--mente" in sys.argv else "gen/giro2.json"); CAR=3.2
 PREZZI=dict(ingresso=2,letta=.1,ora=4,cinque=2.5,uscita=10)     # dollari per milione: uguali per 5.5 e 5.6
 def corpo(x,org):
     o={"banco":False} if org is None else {**org["solo"],**{k:v for k,v in org.items() if k!="solo"}} if "solo" in org else {**BASE,**org}
-    return {"adesso":x["adesso"],"al_passato":True,"organi":o,"dispositivo":"iphone","strumenti_client":[],"messaggi":x["messaggi"],**({"banco_prova":{"modo":modo_al(x["adesso"])}} if o.get("modo") else {})}
+    return {"adesso":x["adesso"],"al_passato":True,"organi":o,"dispositivo":"iphone","strumenti_client":[],"messaggi":x["messaggi"],**({"banco_prova":{"modo":modo_al(x["adesso"]),**({"mente":x["mente"]} if o.get("mente") and x.get("mente") is not None else {})}} if o.get("modo") else {})}
 def richiesta(x,org):
     r=chiedi({**corpo(x,org),"a_secco":True},9001); assert not r.get("mancanti"),(x["n"],"vettori mancanti"); return next(q for q in r["richieste"] if q.get("stream"))
 def pezzi(q):

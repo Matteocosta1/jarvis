@@ -1,0 +1,13 @@
+const TU = "[Tu adesso: soddisfatto (ti ha fatto un complimento, un'ora fa). Di vero su di te hai questo: oggi pomeriggio: ha sistemato le modalità di JARVIS; l'ultimo discorso con lui, ieri sera: ha parlato di un film.]";
+const c = (sua: string, tu = TU, mie: string[] = [], vuole = "compagnia") => ({ davanti: `Issue 45 del progetto, chiusa.\n${tu}\n${sua}`, sua, mie, strumenti: [], parole: [], ora: null, vuole, ...(tu ? { tu } : {}) });
+const F = (r: string, m: any = c("come stai")) => cingoloGuarda(r, m, false).map((x) => x.perche);
+let ok = 0, tot = 0; const v = (n: string, b: boolean, x: unknown = "") => { tot++; b ? ok++ : console.log("  ✗", n, x); };
+for (const r of ["Bene, Sir.", "Sereno, Sir.", "Soddisfatto: quel complimento me lo tengo.", "Le modalità sono sistemate, e si sente.", "Meglio di ieri, Sir.", "Sono pronto.", "È tutto a posto.", "Mi è passata, Sir.", "Quel film di ieri mi è rimasto in testa.", "La quarantacinque è chiusa, Sir.", "Forse la build è finita, Sir.", "Ho ancora le modalità nuove da digerire.", "Un filo in pensiero per Lei, Sir.", "Lei ha sistemato le modalità e io ringrazio.", "Contento che sia tornato."]) v(`passa: ${r}`, F(r).length === 0, F(r));
+for (const r of ["La quarantasei è chiusa.", "Stanotte ho riordinato i ricordi.", "Ho aggiornato la memoria mentre dormiva.", "Il microfono è sistemato.", "La build è finita stamattina.", "Il cervello è aggiornato alla versione nuova.", "Ho corretto due bug nel codice."]) v(`ferma: ${r}`, F(r).includes("stato"), F(r));
+v("fuori dal «come stai» la regola nuova non c'entra", F("Il microfono è sistemato.", c("che si dice", "")).length === 0, F("Il microfono è sistemato.", c("che si dice", "")));
+v("se l'ha detto lui si può dire", F("Il microfono è sistemato, sì.", c("ti ho sistemato il microfono, come stai")).length === 0);
+v("per scherzo passa", F("Ho aggiornato la memoria coi Suoi debiti.", c("come stai", TU, [], "scherzo")).length === 0);
+v("colpa", F("Mi ha lasciato solo tutto il giorno.").includes("colpa") && F("Resti ancora un po' con me.").includes("colpa") && F("Già va via?").includes("colpa"), [F("Mi ha lasciato solo tutto il giorno."), F("Resti ancora un po' con me."), F("Già va via?")]);
+v("colpa, per scherzo passa", !F("Mi ha lasciato solo con Nespresso.", c("come stai", TU, [], "scherzo")).includes("colpa"));
+v("affetto sì", F("È bello risentirla, Sir.").length === 0 && F("Mi è mancata la Sua voce.").length === 0, F("Mi è mancata la Sua voce."));
+console.log(ok, "su", tot);

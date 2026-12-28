@@ -5,14 +5,18 @@
 // Il premio è la frase dopo del signore: «bravissimo», una risata, «no, non è quello», «te l'ho già detto». Le reazioni nelle conversazioni sono frequenti ma rumorose (Liu e altri
 // 2025): perciò si contano solo quelle chiare e rivolte a JARVIS, quello che dice del mondo («che freddo») non conta, e una riga compare solo con prove sufficienti.
 // Le correzioni dette a parole (organo 7) restano davanti a tutto: la dopamina non le contraddice mai. Solo codice, nessun modello.
-type DopaRiga = { quando: number; mosse: string[]; momento: string; premio: number };
+type DopaRiga = { quando: number; mosse: string[]; momento: string; premio: number; lode?: boolean };   // `lode`: l'ha detto con un complimento, non solo con una risata o un «perfetto»
 /// Manopole scelte su 160 mesi di vita finta, con le frequenze vere (28 dic): in un mese riconosce 9 gusti forti su 10 e ne inventa 1 o 2 ogni cento caselle; mai uno al contrario
 const DOPA = { passo: 1, passoMin: .04, partenza: 4, metaGiorni: 45, peggio: 1.25, soglia: .24, prove: 8, giorni: 120, righe: 2 };
 const dopaPiano = (t: string) => String(t ?? "").toLowerCase().normalize("NFC").replace(/[’`']/g, " ").replace(/[^\p{L}\p{N}\p{Extended_Pictographic} ]+/gu, " ").replace(/\s+/g, " ").trim();
 const dopaRe = (s: string) => new RegExp(`(?<!\\p{L})(?:${s})(?!\\p{L})`, "u");
 /// Non parla di JARVIS, o parla con qualcun altro: non è una reazione
 const DOPA_NIENTE = dopaRe("non (?:dicevo|parlavo|era|è) (?:a|per|con) te|non sto parlando con te|era(?:no)? (?:la|gli) (?:tv|tele|televisione)|colpa mia|scusami tantissimo|sono un cretino|scusa ho (?:detto|sbagliato)");
+/// Complimenti e critiche a JARVIS come li dice lui a voce. Li usano insieme la dopamina (organo 16) e il modo (organo 7): prima la stessa frase per uno era un complimento e per l'altro niente
+const DOPA_LODE = "come sei (?:bell|brav|fort|svelt|intelligent)\\p{L}*|(?<!non )sei (?:molto |tanto |così |davvero |proprio |ancora )*più (?:intelligente|brav[oa]|bello|veloce|svelto|umano|sveglio|fresco)|(?<!non )sei (?:stato )?(?:perfetto|fantastico|incredibile|pazzesco|eccezionale|spettacolare|un mostro)|hai fatto (?:un |una |dei |delle |gran )*(?:lavor\\p{L}+|cos[ae]|roba) (?:\\p{L}+ ){0,2}(?:della madonna|pazzesc\\p{L}+|spettacolar\\p{L}+|incredibil\\p{L}+|eccezional\\p{L}+|bellissim\\p{L}+|da paura)|lavoro (?:della madonna|eccellente|pazzesco|incredibile|spettacolare|perfetto)|che (?:lavoro|figata|spettacolo|bomba) (?:\\p{L}+ ){0,2}hai (?:fatto|combinato)|mi hai (?:svoltato|salvato)|(?:cervello|voce|build|risposta)(?: \\p{L}+){0,2} è (?:una (?:figata|bomba)|(?:pazzesc|spettacolar|incredibil|bellissim)\\p{L}+)";
+const DOPA_CRITICA = "(?:voce|risposta|battuta|build|cervello)(?: \\p{L}+){0,2} (?:fa|fanno) (?:cagare|schifo|pena)|(?:merda|schifo|porcata) di (?:risposta|voce|battuta|cervello|build)|hai (?:fatto un casino|combinato un casino|incasinato|rovinato)|non hai fatto (?:niente|nulla|quello)|(?<!mi )fai (?:cagare|schifo|pena)";
 const DOPA_SU: [number, RegExp][] = [
+  [2, dopaRe(DOPA_LODE)],
   [2, dopaRe("(?:hai|ci hai) spaccato|bravissim[oa]|sei (?:\\p{L}+mente |davvero |proprio |sempre |troppo )?(?:un |il |una )?(?:grande|genio|fortissimo|migliore|mito|mitico|bomba|amico)|ottim[oa] (?:\\p{L}+ )?(?:lavoro|consiglio|idea|risposta)|(?<!cosa )(?<!che )(?<!quando )mi (?:piace(?! (?:\\p{L}+ )?\\p{L}+(?:are|ere|ire)(?!\\p{L}))|è piaciut[oa]|fa(?:i)? (?:morire|ridere))|fantastic[oa]|bellissim[oa] (?:risposta|bravo|questa|davvero)|veramente fic[ao]|(?:ah|eh|ih){2,}|(?:ah ){2,}ah")],
   [2, /\p{Extended_Pictographic}/u],
   [2, /^(?:è |ok |sì |j |jarvis )*perfett[oa](?!\p{L})/u],
@@ -21,7 +25,8 @@ const DOPA_SU: [number, RegExp][] = [
   [1, /^(?:sì |ok )*(?:ti ringrazio|grazie (?:mille|tante|fratello|jarvis|j|sei))(?!\p{L})/u],
 ];
 const DOPA_GIU: [number, RegExp][] = [
-  [2, dopaRe("(?:mi|ci) stai (?:prendendo|pigliando) (?:in giro|per il culo|per i fondelli)|che (?:cazzo|cavolo) (?:dici|fai|hai fatto|stai dicendo)|ma che (?:dici|fai|stai dicendo)|smettil[ao]|bacchettone|che palle|mi hai (?:rotto|stufato|stancato)|te l (?:ho|avevo) (?:già|appena) detto|(?:me )?l hai già (?:detto|chiesto)|l hai (?:già )?detto (?:\\p{L}+ )?volte|(?:stai|hai) sbagliat[oa]|stai sbagliando|(?:spesso|sempre|di solito) (?:\\p{L}+ )?sbagli|sbagli (?:sempre|spesso|di solito|i|le)|non mi (?:dire|devi dire) (?:di|che|più)|non hai capito|non capisci|ma mi ascolti")],
+  [2, dopaRe(DOPA_CRITICA)],
+  [2, dopaRe("(?:mi|ci) stai (?:prendendo|pigliando) (?:in giro|per il culo|per i fondelli)|che (?:cazzo|cavolo) (?:dici|fai(?! di bello)|hai fatto|stai dicendo)|ma che (?:dici|fai(?! (?:di bello|stasera|oggi|adesso|ora))|stai dicendo)|smettil[ao]|bacchettone|che palle|mi hai (?:rotto|stufato|stancato)|te l (?:ho|avevo) (?:già|appena) detto|(?:me )?l hai già (?:detto|chiesto)|l hai (?:già )?detto (?:\\p{L}+ )?volte|(?:stai|hai) sbagliat[oa]|stai sbagliando|(?:spesso|sempre|di solito) (?:\\p{L}+ )?sbagli|sbagli (?:sempre|spesso|di solito|i|le)|non mi (?:dire|devi dire) (?:di|che|più)|non hai capito|non capisci|ma mi ascolti")],
   [1, dopaRe("non (?:ho|si) (?:capito|capisce)(?! (?:dove|come|quando|quale) (?:va|si|devo))|ti ho detto (?!una|tutto)|(?:non )?mi dovevi|avevi detto|(?:non|ma) (?:ci sono|sono|è|c è|le vedo|la vedo|lo vedo) in tab|non ci sono le|non (?:è|era) (?:quello|questo|così)|non quell[oai]|non intendevo|(?:ma |io |no )(?:io )?intend(?:o|evo)|ho detto (?:\\p{L}+ )?ma|lasci(?:a|amo) (?:perdere|stare)|(?:altro|un altro) errore|perché mi (?:hai|stai|chiedi|dici|parli)|perché (?:nn|non) (?:risponde|rispondi|funziona|va|mi)|come ti è venuto in mente|che c entra|cosa c entra|non mi (?:serve|interessa)|dov è (?:sta|questa|la) (?!mia)")],
   [1, /^(?:no no|no jarvis|non jarvis|di nuovo|ancora|scorrere no|duci la|riduci la tab riduci|ma non |eh ma non |ma io intendo|vabbè non|vabbè sul|si vabbè|sì vabbè)(?!\p{L})/u],
 ];
@@ -34,6 +39,13 @@ function dopaReazione(frase: string, prima = ""): number {
   // rifà la stessa domanda subito dopo: la risposta non bastava
   const A = new Set(f.split(" ").filter((w) => w.length > 3)), B = p.split(" ").filter((w) => w.length > 3);
   return !/\[/.test(frase) && A.size >= 3 && B.length >= 3 && B.filter((w) => A.has(w)).length / Math.max(A.size, new Set(B).size) >= .8 ? -1 : 0;
+}
+/// JARVIS la correzione la riconosce dalle parole forti, ma il signore le usa per tutto: un'imprecazione sul freddo e «un lavoro della madonna» diventavano «ti sta correggendo o è deluso: calmo, poche parole»,
+/// la riga più vicina alla frase (28 dic: nelle 295 frasi vere 10 volte, 6 sbagliate; e 15 correzioni vere non le vedeva). Con la dopamina accesa decide una lettura sola, la stessa da cui JARVIS impara
+const DOPA_ENFASI = /che cazzo|porco dio|madonna|sbagli(?:ano|amo|o)(?!\p{L})/giu;
+function dopaCorregge(frase: string, prima = ""): boolean {
+  const r = dopaReazione(frase, prima); if (r < 0 || modoDi(frase, prima).includes("correzione")) return true;
+  return r === 0 && !DOPA_NIENTE.test(dopaPiano(frase)) && ilSignoreCorregge(frase.replace(DOPA_ENFASI, " "));
 }
 /// Che cosa ha fatto JARVIS con quella risposta: più mosse insieme, se ce n'è più d'una
 const DOPA_MOSSE: [string, (t: string, n: number) => boolean][] = [

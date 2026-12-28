@@ -396,3 +396,40 @@ Difetti usciti solo accendendoli insieme, tutti corretti:
 
 ### Sul server: v36 (28 dic)
 Tutto spento. A organi spenti identico a JARVIS 225 volte su 225 (45 frasi: turno normale, risposta preparata, adottata, strumento sospeso, strumento del telefono). Server e laboratorio danno la stessa richiesta in 5 configurazioni su 5; porte 16/16; portafoglio chiuso, zero spese. Tabella nuova `clone_dialogo` (`database/dialogo.sql`): ci sono 3 righe di prova, innocue.
+
+### Organo 17 · L'insula, come sta JARVIS (`organi.insula`, `insula.ts`, vuole `mente` accesa)
+
+L'umore di JARVIS nasce da fatti che stanno già nel database, e ognuno porta la sua causa: le reazioni del signore (la stessa sorpresa della dopamina: Rutledge 2014, Eldar 2016), come stava lui l'ultima volta,
+il ritorno dopo ore. Sbiadisce: le cose belle in 5 ore, le storture in un'ora e mezza («il muso dura al massimo due risposte»), il pensiero per lui in 9. Un gesto buono sgonfia le storture di prima.
+Nessuna chiamata in più a Claude, nessuna tabella nuova; una lettura in più solo quando gli si chiede come sta.
+
+- Se il signore gli chiede come sta (nelle 295 frasi vere 17 volte, quasi metà sul cervello nuovo): `[Tu adesso: di buon umore (una tua battuta gli è piaciuta, un'ora fa). Di vero su di te hai questo: …]`. I fatti vengono dai riassunti: che cosa gli
+  è stato cambiato, l'ultimo discorso. Mai una conversazione con dentro una frase intima o pesante: chi chiede «come stai» può avere gente intorno.
+- Altrimenti la riga c'è solo a un saluto o a uno scherzo, se l'umore è forte, e resta «sotto»: non si dice.
+- Se è giù lui: `in pensiero per lui. Di te mezza frase, poi torni a lui`. In un momento di crisi tace.
+- Quello che ha già raccontato di sé lascia un'impronta (mai il testo) e la volta dopo tocca a un'altra cosa.
+- Il freno ferma le cose inventate su di sé («stanotte ho riordinato i ricordi») e le frasi che fanno sentire in colpa o trattengono.
+- Se lo provi davvero non lo sa nessuno, e lui lo dice: uno stato con una causa ce l'ha, se è come il nostro no.
+
+Offesa e noia non hanno una macchina loro: in 295 frasi non c'è un insulto a JARVIS né una richiesta ripetuta. Restano le regole scritte che ha già.
+
+### La regia: gli organi messi d'accordo (28 dic, sera)
+
+Prova nuova: `laboratorio/insula/interferenze.py` spegne un organo alla volta e guarda quali righe DEGLI ALTRI si muovono; `momenti_interi.py` e `giornata.py` si leggono per intero, come li legge Claude. Conflitti trovati e risolti:
+
+1. **Quando Google non risponde il cancello restava aperto**: accanto a un «tutto bene?» trenta fatti, anche pesanti. Ora vale anche lì: pochi fatti, niente di pesante che lui non ha nominato (da 11,4 a 6,3 a frase, frasi con un fatto pesante 8 → 0).
+2. **«Buongiorno Jarvis» richiamava undici ricordi**: un saluto adesso non richiama niente e salta la ricerca (`bancoSaluto`).
+3. **«Nessun ricordo forte, cercalo»** compariva anche quando raccontava una cosa sua (17 frasi, ora 6: solo se chiede).
+4. **«Niente di nuovo negli ultimi due giorni»** era scritto in 104 frasi su 295 ed era falso: il banco non guarda gli ultimi due giorni, guarda che cosa c'entra.
+5. **JARVIS vedeva una correzione dove c'era un'imprecazione**: un'imprecazione sul freddo, «un lavoro della madonna» → «ti sta correggendo o è deluso» (10 volte, 6 sbagliate; e 15 correzioni vere non viste). Con la dopamina accesa legge una volta sola per tutti
+   (`dopaCorregge`), e complimenti e critiche hanno un vocabolario unico per modo e dopamina.
+6. **Un «sono stanco» rallentava tutto per un'ora e mezza**: faceva ragionare prima di ogni frase dopo. Ora ragiona solo se il momento è adesso.
+7. **«In pensiero» accanto a «si è tirato su, non ricordargli com'era»**: se è su, il pensiero diventa sollievo.
+8. **La stessa novità raccontata in quattro «come stai» di fila**; «compagnia: una cosa tua», che invitava a inventarla; la riga sul «sintomo» accanto a «come ti senti»; «ti ha fatto un complimento» detto di una risata.
+9. Quando due righe tirano da parti diverse decide una regola sola (`REGIA_REGOLA`): salute, poi quello che dice adesso, poi le correzioni sue; le letture cedono sempre. Succede 2 volte su 295.
+
+Correzione a quanto scritto sopra per la v36: delle 295 frasi 175 non avevano il loro vettore in laboratorio, quindi erano passate come quando Google non risponde. Rifatte coi vettori veri (398, chiave del clone, sotto il tetto):
+accanto alla frase 2,7 fatti in media invece dei 19,4 di JARVIS, e il testo da leggere è più corto (mediana 5.504 caratteri contro 7.036).
+
+Prove: `unita.ts` 98, `freno.ts` 28, `turni.py` 33, `giornata.py` 15 (una giornata e mezza, col database che si riempie da solo), `mese.ts` (150 mesi finti: nessun umore resta incastrato, il dispiacere al massimo 7 ore). Le vecchie: 27, 14, 21, 32, tutte.
+A organi spenti identico a JARVIS 225 su 225. Se le risposte siano davvero migliori lo dicono solo le prove con Claude vero: `prova30.py --tutto`, JARVIS contro il clone tutto acceso, 30 frasi, fra 1,2 e 1,8 $, solo col suo sì.
