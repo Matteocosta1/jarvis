@@ -1,4 +1,3 @@
 # gruppo: prove (RegistaTocco.swift) @ramo da compilare · con [tocco-insieme] i gruppi che finiscono con 18 girano solo su iOS 18
-# 28 dic: i due gruppi rimasti senza Mac nel giro 52213344594, con l'app compilata lì
-griglia18: griglia icone dock cerchi @claude/tocco-dopo
-bordi18: pagina fasce svelta bordi chiudi pila sezione tendina @claude/tocco-dopo
+# 28 dic: solo la griglia, con la prova dei 10 secondi corretta
+griglia: griglia @claude/tocco-dopo
