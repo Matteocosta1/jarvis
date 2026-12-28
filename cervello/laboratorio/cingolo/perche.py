@@ -8,5 +8,6 @@ ids=[r[0] for r in sq("select id from clone_memoria where categoria='preferenze'
 for n,L in (("capire cosa vuole",CAPIRE),("si ripete",FRENO_RIPETE),("cosa falsa o non controllata",FRENO_FALSO),("forma",FRENO_FORMA)): assert set(L)<=set(ids),set(L)-set(ids); print(n,len(L))
 f=len(FRENO_RIPETE+FRENO_FALSO+FRENO_FORMA); print("capire",len(CAPIRE),"| freno",f,"| altro (gusti, stile, funzioni)",len(ids)-len(CAPIRE)-f,"| in tutto",len(ids))
 # errori di dialogo segnati con ✗ nelle prove vere del registro (numero progressivo dell'elenco)
-N=dict(capire=[8,10,11,16,40,52,54.1,55],freno_falso=[9,12,15,17,30,39,45,53,54.2,56,58,59,64,67],freno_ripete=[20,21,48,50,63],freno_forma=[13,35,36,37,60,61,66],complimenti=[22,23,24,26])
+# corretto il 28 dic: tolte tre righe che erano istruzioni di prova (40, 45, 48) e una smentita dal registro stesso (9)
+N=dict(capire=[8,10,11,16,52,54.1,55],freno_falso=[12,15,17,30,39,53,54.2,56,58,59,64,67],freno_ripete=[20,21,50,63],freno_forma=[13,35,36,37,60,61,66],complimenti=[22,23,24,26])
 print("prove vere:",{k:len(v) for k,v in N.items()},"in tutto",sum(map(len,N.values())))

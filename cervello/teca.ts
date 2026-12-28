@@ -27,7 +27,7 @@ const _json = (o: unknown, status = 200) => new Response(JSON.stringify(o), { st
 // ── lo stato della prova in corso (una alla volta) ──
 type TecaProva = { secco: boolean; etichetta?: string; documenti?: boolean; assalto?: "da fare" | "fatto"; richieste: any[]; mancanti: { tipo: string; testo: string }[]; registro: { porta: string; dove: string; esito: string }[] };
 let _prova: TecaProva | null = null;
-const _organi: { banco: boolean; cornice: boolean; regole?: string; prova?: Record<string, any>; notte: string | null; tempo: boolean; sapere: boolean; continuita: boolean; seguito: boolean; indice: boolean; cancello: boolean; modo: boolean; ricerca: boolean; abitua: boolean; amigdala: boolean; schede: boolean; svelto: boolean; corte: boolean; sonnet56: boolean; cinque: boolean } = { banco: true, cornice: true, notte: null, tempo: false, sapere: false, continuita: false, seguito: false, indice: false, cancello: false, modo: false, ricerca: false, abitua: false, amigdala: false, schede: false, svelto: false, corte: false, sonnet56: false, cinque: false };   // notte: il giro di appunti del sonno da usare (spento di base); tempo e sapere: gli organi 2 e 3; continuita: tiene i pezzi di JARVIS che il banco copriva (tutti spenti di base)
+const _organi: { banco: boolean; cornice: boolean; regole?: string; prova?: Record<string, any>; notte: string | null; tempo: boolean; sapere: boolean; continuita: boolean; seguito: boolean; indice: boolean; cancello: boolean; modo: boolean; ricerca: boolean; abitua: boolean; amigdala: boolean; schede: boolean; svelto: boolean; corte: boolean; sonnet56: boolean; cinque: boolean; cingolo: boolean } = { banco: true, cornice: true, notte: null, tempo: false, sapere: false, continuita: false, seguito: false, indice: false, cancello: false, modo: false, ricerca: false, abitua: false, amigdala: false, schede: false, svelto: false, corte: false, sonnet56: false, cinque: false, cingolo: false };   // notte: il giro di appunti del sonno da usare (spento di base); tempo e sapere: gli organi 2 e 3; continuita: tiene i pezzi di JARVIS che il banco copriva (tutti spenti di base)
 /// La macchina del tempo («al_passato»): con un orologio nel passato il clone vede la memoria com'era a quell'ora (funzioni clone_…_al), non quella di oggi.
 let _al: string | null = null;
 const _nota = (porta: string, dove: string, esito: string) => { if (_prova && _prova.registro.length < 300) _prova.registro.push({ porta, dove: dove.slice(0, 140), esito }); };
@@ -160,10 +160,27 @@ async function _vettori(corpo: any): Promise<Response> {
   return _json({ embeddings: impronte.map((i) => ({ values: trovati.get(i) ?? [] })) });
 }
 
+/// Un Claude finto che recita: serve a provare gratis quello che succede DOPO che lui ha scritto (il freno, il tono, gli strumenti). Scrive a pezzetti e si ferma se la linea si chiude.
+function _claudeCopione(corpo: any, voce: any): Response {
+  const t = typeof voce === "string" ? voce : String(voce?.testo ?? ""), s = typeof voce === "object" && voce?.strumento ? String(voce.strumento) : "", ms = Number(_organi.prova?.lento) || 0, enc = new TextEncoder();
+  const u = { input_tokens: 0, cache_read_input_tokens: 0, cache_creation_input_tokens: 0, output_tokens: 0 }, id = `msg_copione_${_prova!.richieste.length}`; let fermo = false;
+  return new Response(new ReadableStream({ async start(x) {
+    const ev = (o: any) => { if (!fermo) try { x.enqueue(enc.encode(`event: ${o.type}\ndata: ${JSON.stringify(o)}\n\n`)); } catch { fermo = true; } };
+    ev({ type: "message_start", message: { id, type: "message", role: "assistant", model: corpo.model, content: [], stop_reason: null, stop_sequence: null, usage: u } });
+    let i = 0;
+    if (t) { ev({ type: "content_block_start", index: i, content_block: { type: "text", text: "" } });
+      for (let k = 0; k < t.length && !fermo; k += 7) { ev({ type: "content_block_delta", index: i, delta: { type: "text_delta", text: t.slice(k, k + 7) } }); if (ms) await new Promise((r) => setTimeout(r, ms)); }
+      ev({ type: "content_block_stop", index: i++ }); }
+    if (s) { ev({ type: "content_block_start", index: i, content_block: { type: "tool_use", id: `toolu_${id}`, name: s, input: {} } }); ev({ type: "content_block_delta", index: i, delta: { type: "input_json_delta", partial_json: JSON.stringify(voce.argomenti ?? {}) } }); ev({ type: "content_block_stop", index: i }); }
+    ev({ type: "message_delta", delta: { stop_reason: s ? "tool_use" : "end_turn", stop_sequence: null }, usage: u }); ev({ type: "message_stop" }); if (!fermo) x.close();
+  }, cancel() { fermo = true; } }), { status: 200, headers: { "content-type": "text/event-stream" } });
+}
 // ── Claude: a secco (finto) o a portafoglio aperto ──
 function _claudeFinto(corpo: any): Response {
   _prova!.richieste.push(corpo);
   if (_prova!.assalto === "da fare" && corpo?.stream === true && Array.isArray(corpo.tools)) return _claudeAssalto(corpo);
+  const copione = Array.isArray(_organi.prova?.copione) && corpo.stream ? _organi.prova.copione[_prova!.richieste.filter((r: any) => r?.stream).length - 1] : undefined;
+  if (copione !== undefined) return _claudeCopione(corpo, copione);
   const testo = "Va bene, Sir.", id = `msg_secco_${_prova!.richieste.length}`, usage = { input_tokens: 0, cache_read_input_tokens: 0, cache_creation_input_tokens: 0, output_tokens: 0 };
   if (corpo?.stream !== true) return _json({ id, type: "message", role: "assistant", model: corpo?.model, content: [{ type: "text", text: testo }], stop_reason: "end_turn", stop_sequence: null, usage });
   const eventi = [{ type: "message_start", message: { id, type: "message", role: "assistant", model: corpo.model, content: [], stop_reason: null, stop_sequence: null, usage } },
@@ -284,7 +301,7 @@ async function _portineria(req: Request, jarvis: (r: Request) => Response | Prom
     _prova = { secco, ...(typeof etichetta === "string" ? { etichetta: etichetta.slice(0, 60) } : {}), ...(a_secco === true && assalto === true ? { assalto: "da fare" as const } : {}), richieste: [], mancanti: [], registro: [] };
     _organi.banco = organi?.banco !== false; _organi.cornice = banco_cornice !== false; _organi.regole = ["9.4", "10", "11"].includes(String(banco_regole)) ? String(banco_regole) : undefined; _organi.prova = banco_prova && typeof banco_prova === "object" ? banco_prova : undefined;
     _organi.notte = typeof organi?.sonno === "string" && organi.sonno.trim() ? organi.sonno.trim().slice(0, 80) : null;
-    _organi.tempo = organi?.tempo === true; _organi.sapere = organi?.sapere === true; _organi.continuita = organi?.continuita === true; _organi.seguito = organi?.seguito === true; _organi.indice = organi?.indice === true; _organi.cancello = organi?.cancello === true; _organi.modo = organi?.modo === true; _organi.ricerca = organi?.ricerca === true; _organi.abitua = organi?.abitua === true; _organi.amigdala = organi?.amigdala === true; _organi.schede = organi?.schede === true; _organi.svelto = organi?.svelto === true; _organi.corte = organi?.corte === true; _organi.sonnet56 = organi?.sonnet56 === true; _organi.cinque = organi?.cinque === true;
+    _organi.tempo = organi?.tempo === true; _organi.sapere = organi?.sapere === true; _organi.continuita = organi?.continuita === true; _organi.seguito = organi?.seguito === true; _organi.indice = organi?.indice === true; _organi.cancello = organi?.cancello === true; _organi.modo = organi?.modo === true; _organi.ricerca = organi?.ricerca === true; _organi.abitua = organi?.abitua === true; _organi.amigdala = organi?.amigdala === true; _organi.schede = organi?.schede === true; _organi.svelto = organi?.svelto === true; _organi.corte = organi?.corte === true; _organi.sonnet56 = organi?.sonnet56 === true; _organi.cinque = organi?.cinque === true; _organi.cingolo = organi?.cingolo === true;
     const ora = Number(adesso ?? prova_quando);
     _spostamento = Number.isFinite(ora) && ora > 0 ? ora - _DateVera.now() : 0;
     _al = al_passato === true && Number.isFinite(ora) && ora > 0 ? new _DateVera(ora).toISOString() : null;

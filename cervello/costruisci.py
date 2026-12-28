@@ -109,12 +109,27 @@ uno('          const testoUtente = `${contestoCr}', '          const corteCr = _
     '          const testoUtente = `${contestoCr}', "corte, schede")
 uno('${meteoCr}${notteCr}${amCr}${modoCr}', '${meteoCr}${notteCr}${corteCr}${amCr}${modoCr}', "corte, posto")
 uno('          fermaSeStaccato();   // decisione 4: dopo l\'interruzione nessun nuovo giro con Claude\n', '          fermaSeStaccato();   // decisione 4: dopo l\'interruzione nessun nuovo giro con Claude\n          if (_organi.corte) corteDagliStrumenti(lavoro);   // CLONE: organo 13, la rete\n', "corte, rete")
+# 12) organo 14: il freno prima di parlare. Sta davanti al tenitore del tono: tutto quello che va alla voce e alla chat passa di lì, una frase intera alla volta
+uno('        const tono = tenitoreTono(giaRisposte.registri, giaRisposte.risata, correzione);', '        const tonoVero = tenitoreTono(giaRisposte.registri, giaRisposte.risata, correzione);\n'
+    '        const cingParole = _organi.cingolo ? await cingoloParole().catch(() => []) : [];   // CLONE: organo 14\n'
+    '        const cing = _organi.cingolo ? cingoloNuovo(() => cingoloMomento(lavoro, memoriaSistema, azioni, cingParole)) : null;\n'
+    '        const tono = cing ? { aggiungi: (t: string) => { const l = cing.aggiungi(t); return l ? tonoVero.aggiungi(l) : ""; }, svuota: () => { const l = cing.svuota(); return (l ? tonoVero.aggiungi(l) : "") + tonoVero.svuota(); },\n'
+    '          correggi: (t: string) => tonoVero.correggi(cing.cambiato() ? cing.finora() : t) } : tonoVero;\n'
+    '        // la risposta si è fermata da sola: si riparte da quello che ha già detto\n'
+    '        const cingRiparti = () => { if (!cing) return; detto = cing.finora(); lavoro = cing.riparti(lavoro); codaEco = ""; paragrafoChiuso = false; if (!detto.trim()) { detto = ""; inizioTenuto = ""; inizioFatto = false; } };', "cingolo, davanti al tono")
+uno('          const r: any = daEseguire ? {', '          let r: any; try { r = daEseguire ? {', "cingolo, prova")
+uno('            () => { scaricaInizio(); chiudiEco(); const resto = tono.svuota();', '            () => { scaricaInizio(); chiudiEco(); const resto = tono.svuota();', "cingolo, stacco")
+uno('invia({ t: "testo", d: " " }); } }, linea.signal, rapida, (giro === 0 && briefingUnico)', 'invia({ t: "testo", d: " " }); } }, cing ? cing.segnale(linea.signal) : linea.signal, rapida, (giro === 0 && briefingUnico)', "cingolo, linea")
+uno('!(anticipo && giro === 0), memoriaSistema, pensa, sveltoTurno);   // 282\n          if (!segnale) { scaricaInizio(); chiudiEco(); }\n          { const resto = tono.svuota(); if (resto) invia({ t: "testo", d: resto }); }\n',
+    '!(anticipo && giro === 0), memoriaSistema, pensa, sveltoTurno);   // 282\n          } catch (e) { if (!cing?.presa() || linea.signal.aborted) throw e; cingRiparti(); continue; }   // CLONE: organo 14\n          if (!segnale) { scaricaInizio(); chiudiEco(); }\n          { const resto = tono.svuota(); if (resto) invia({ t: "testo", d: resto }); }\n'
+    '          if (cing?.presa()) { cingRiparti(); continue; }   // CLONE: l\'errore era nell\'ultima frase\n', "cingolo, ripartenza")
+uno('            detto = tono.correggi(detto);', '            if (cing?.registro.length) invia({ t: "freno", d: cing.registro });   // CLONE: per le prove\n            detto = tono.correggi(detto);', "cingolo, registro")
 import re as _re
 _base = "\n".join(_re.sub(r"^B\d+ ", "- ", r) for r in open(f"{qui}/corte/base.md", encoding="utf-8").read().strip().split("\n"))
 _sch = {}
 for _b in _re.split(r"\n\n(?=S\d+ )", open(f"{qui}/corte/schede.md", encoding="utf-8").read().strip()):
     _t, _c = _b.split("\n", 1); _m = _re.match(r"(S\d+) ([^|]+) \| (.+)$", _t); _sch[_m[1]] = {"nome": _m[2].strip(), "testo": _c.strip()}
-corte = "const CORTE_BASE = " + json.dumps(_base, ensure_ascii=False) + ";\nconst CORTE_SCHEDE: Record<string, { nome: string; testo: string }> = " + json.dumps(_sch, ensure_ascii=False, indent=1) + ";\n" + open(f"{qui}/corte.ts", encoding="utf-8").read()
+corte = "const CORTE_BASE = " + json.dumps(_base, ensure_ascii=False) + ";\nconst CORTE_SCHEDE: Record<string, { nome: string; testo: string }> = " + json.dumps(_sch, ensure_ascii=False, indent=1) + ";\n" + open(f"{qui}/corte.ts", encoding="utf-8").read() + "\n" + open(f"{qui}/cingolo.ts", encoding="utf-8").read()
 m = re.search(r'^const MODELLO = ', s, re.M)
 if not m: sys.exit("aggancio «MODELLO» non trovato")
 s = s[:m.start()] + sonno + "\n" + tempo + "\n" + banco + "\n" + modo + "\n" + ricerca + "\n" + abitua + "\n" + amigdala + "\n" + schede + "\n" + svelto + "\n" + corte + "\n" + s[m.start():]

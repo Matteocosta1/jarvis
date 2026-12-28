@@ -15,7 +15,7 @@ async function modoRighe(): Promise<ModoRiga[]> {
 /// Sta in testa, insieme a chi è il signore, quindi si rilegge dalla cache: quello che vale sempre e, sotto, una riga per situazione. Perché tutte: su 90 frasi vere mai usate prima
 /// (26 dic) le parole delle situazioni ne riconoscevano 6 su 20, sulle frasi con cui erano nate 14 su 15. In testa ci sono comunque; quella riconosciuta torna anche accanto alla frase.
 async function modoSempre(): Promise<string> {
-  const tutte = await modoRighe(), r = tutte.filter((x) => x.situazione === "sempre"), viste = new Set<string>(["sempre"]);
+  const tutte = (await modoRighe()).filter((x) => x.situazione !== "parola"), r = tutte.filter((x) => x.situazione === "sempre"), viste = new Set<string>(["sempre"]);
   const q = tutte.filter((x) => !viste.has(x.situazione) && viste.add(x.situazione));   // le righe arrivano in ordine di peso: la prima di ogni situazione è la più forte
   const testa = r.length ? `\n[Come vuole che gli parli, correzioni sue che valgono sempre:\n${r.map((x) => `- ${x.testo}`).join("\n")}]` : "";
   return testa + (q.length ? `\n[Altre correzioni sue, una per situazione: vale solo quella del momento, se c'è:\n${q.map((x) => `- ${x.testo}`).join("\n")}]` : "");
