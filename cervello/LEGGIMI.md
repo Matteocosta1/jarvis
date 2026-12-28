@@ -336,3 +336,8 @@ Una base sola (il clone) contro tre versioni, ognuna con UNA cosa cambiata: `sve
 - Sonnet 5.6 rifiuta la conversazione se un messaggio precedente cambia: nei giri di strumenti e al ritorno dal telefono i messaggi prima restano uguali (`laboratorio/corte/giri.py`).
 - Percorso a pagamento collaudato in laboratorio con un Claude finto: 96 su 96, portafoglio chiuso = nessuna chiamata.
 - Parte solo col sì di Sir e col credito tornato.
+
+### 28 dicembre · secondo giro votato
+
+Clone 7, JARVIS 10, pari 6, una coppia senza voto. Nei due giri insieme 20 a 15: la regola scritta prima ne chiedeva 25 su 35, quindi nel dialogo il clone NON ha dimostrato di essere meglio. Il vantaggio misurato resta nel trovare i ricordi.
+Per le prove del 30 `prova30.py --su-jarvis` usa come base JARVIS com'è (nel clone, `banco:false`) e accende una novità alla volta; `--col-clone` aggiunge il clone intero. In attesa del sì di Sir.

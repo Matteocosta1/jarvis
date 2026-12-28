@@ -7,10 +7,14 @@ sys.path[:0]=['/home/claude/lab','/home/claude/lab/dialogo']; from chiedi import
 BASE={"banco":True,"sonno":"a mano","tempo":True,"sapere":True,"continuita":True,"seguito":True,"indice":True,"cancello":True,"modo":True,"ricerca":True,"abitua":True,"schede":True}
 VERSIONI=[("base",{}),("svelto",{"svelto":True}),("corte",{"corte":True}),("cinque-sei",{"sonnet56":True})]
 if "--jarvis" in sys.argv: VERSIONI.append(("JARVIS",None))
+# --su-jarvis (28 dic, dopo il secondo giro: nel dialogo il clone non ha battuto JARVIS): la base è JARVIS com'è oggi, ogni novità accesa da sola su di lui. --col-clone aggiunge il clone intero
+if "--su-jarvis" in sys.argv:
+    VERSIONI=[("base",{"solo":{"banco":False}}),("svelto",{"solo":{"banco":False,"svelto":True}}),("corte",{"solo":{"banco":False,"corte":True}}),("cinque-sei",{"solo":{"banco":False,"sonnet56":True}})]
+    if "--col-clone" in sys.argv: VERSIONI.append(("clone",{}))
 FRASI=os.environ.get("FRASI","gen/giro2.json"); CAR=3.2
 PREZZI=dict(ingresso=2,letta=.1,ora=4,cinque=2.5,uscita=10)     # dollari per milione: uguali per 5.5 e 5.6
 def corpo(x,org):
-    o={"banco":False} if org is None else {**BASE,**org}
+    o={"banco":False} if org is None else {**org["solo"],**{k:v for k,v in org.items() if k!="solo"}} if "solo" in org else {**BASE,**org}
     return {"adesso":x["adesso"],"al_passato":True,"organi":o,"dispositivo":"iphone","strumenti_client":[],"messaggi":x["messaggi"],**({"banco_prova":{"modo":modo_al(x["adesso"])}} if o.get("modo") else {})}
 def richiesta(x,org):
     r=chiedi({**corpo(x,org),"a_secco":True},9001); assert not r.get("mancanti"),(x["n"],"vettori mancanti"); return next(q for q in r["richieste"] if q.get("stream"))
