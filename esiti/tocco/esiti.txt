@@ -189,3 +189,40 @@
 685.5258 E {"comando-acceso":false,"davanti":"Occhi","fermo":true,"fotogrammi-dopo":59,"fotogrammi-prima":16995,"in-pausa":true,"ok":true,"prova":"cielo-dietro","torna-ms":304}
 686.1417 E {"errore":"cerchio Cielo non trovato","ok":false,"prova":"cielo-icona"}
 687.5176 E {"chiusa-ms":247,"come":"tutto insieme","fermo-ms":247,"ok":true,"prova":"cielo-chiusura","spento-ms":1374}
+689.6015 E {"a-mano":true,"agganciato":"Orione","apertura-ms":568,"bussola":false,"dalla-frase-ms":1095,"frase":"mostrami i pianeti","ok":true,"presa":true,"prova":"cielo-apre-3"}
+689.6476 V [seguito] Adesso in cielo, Sir: Giove e Saturno.
+689.6477 E {"ms":46,"ok":true,"prova":"cielo-apre-coi-pianeti"}
+689.6482 E {"errore":"X non trovata","ok":false,"prova":"cielo-x"}
+690.8670 E {"chiusa-ms":109,"come":"tutto insieme","fermo-ms":109,"ok":true,"prova":"cielo-chiusura","spento-ms":1218}
+696.0348 E {"a-mano":false,"agganciato":"Orione","apertura-ms":545,"bussola":true,"dalla-frase-ms":855,"frase":"guarda il cielo","ok":true,"presa":true,"prova":"cielo-telefono-apre"}
+696.0662 V [seguito] Orione, Sir. Le tre stelle in fila sono la sua cintura.
+697.0984 E {"guarda":[135,41.899999999999999],"ok":true,"prova":"cielo-telefono","righe":["AGGANCIO · ORIONE","BUSSOLA SE 135° · ALZO 42°"]}
+698.7328 E {"guarda":[195,30],"ok":true,"prova":"cielo-telefono-gira"}
+701.2510 E {"a-mano":false,"errore":"SEGUI non trovato","ok":false,"prova":"cielo-segui"}
+701.2806 V [seguito] Saturno, Sir: segua la freccia.
+702.9005 V [seguito] Ecco Saturno, Sir, nella Balena.
+703.4124 E {"arrivato-ms":875,"detto":["Saturno, Sir: segua la freccia.","Ecco Saturno, Sir, nella Balena."],"freccia-ms":26,"ok":true,"prova":"cielo-freccia-telefono"}
+703.4457 V [seguito] Inquadri Saturno e lo tocchi sullo schermo, Sir.
+705.4542 E {"chi":"Saturno","gradi":0,"ok":false,"prova":"cielo-allinea"}
+706.7069 E {"chiusa-ms":154,"come":"tutto insieme","fermo-ms":154,"ok":true,"prova":"cielo-chiusura","spento-ms":1251}
+708.7141 E {"a-mano":true,"agganciato":"Orione","apertura-ms":547,"bussola":false,"dalla-frase-ms":1041,"frase":"guarda il cielo","ok":true,"presa":true,"prova":"cielo-otto-apre"}
+708.7676 V [seguito] Orione, Sir. Le tre stelle in fila sono la sua cintura.
+709.9485 E {"a":-1,"cerchi":0,"da":-1,"in-fila":true,"largo":393,"mancano":["Flash","Etichette","Ologramma","Cerca","Manda allo Studio","Aereo","X-Ray","Cielo"],"ok":false,"prova":"cielo-otto","spazi":[]}
+710.4666 E {"errore":"cerchio Cielo non trovato","ok":false,"prova":"cielo-otto-spegne"}
+711.7059 E {"chiusa-ms":143,"come":"tutto insieme","fermo-ms":143,"ok":true,"prova":"cielo-chiusura","spento-ms":1238}
+713.8068 E {"a-mano":true,"agganciato":"Orione","apertura-ms":644,"bussola":false,"dalla-frase-ms":1048,"frase":"guarda il cielo","ok":true,"presa":true,"prova":"cielo-riapre-1"}
+713.8492 V [seguito] Orione, Sir. Le tre stelle in fila sono la sua cintura.
+714.6416 E {"errore":"cerchio Cielo non trovato","ok":false,"prova":"cielo-riapre"}
+717.9444 E {"chiusa-ms":177,"come":"tutto insieme","fermo-ms":177,"ok":true,"prova":"cielo-chiusura","spento-ms":1289}
+719.8672 E {"a-mano":true,"agganciato":"Orione","apertura-ms":586,"bussola":false,"dalla-frase-ms":932,"frase":"dov'è Giove?","ok":true,"presa":true,"prova":"cielo-riapre-2"}
+720.6508 V [seguito] Ecco Giove, Sir, nel Leone.
+723.1061 E {"acceso":true,"agganciato":"Giove","occhi-aperti":true,"ok":true,"prova":"cielo-riapre"}
+723.1066 E {"ms":0,"ok":true,"prova":"cielo-in-memoria"}
+724.3522 E {"chiusa-ms":153,"come":"tutto insieme","fermo-ms":153,"ok":true,"prova":"cielo-chiusura","spento-ms":1244}
+728.6775 E {"acceso":false,"comando":false,"ok":true,"prova":"cielo-chiuso-di-corsa","resta":false,"schermo-sveglio":false}
+732.1156 E {"a-mano":true,"agganciato":"Cigno","apertura-ms":574,"bussola":false,"dalla-frase-ms":1046,"frase":"dov'è il Sole?","ok":true,"presa":true,"prova":"cielo-apre-giorno"}
+732.8447 V [seguito] Ecco il Sole, Sir, nel Sagittario.
+733.6767 E {"agganciato":"Sole","detto":"Ecco il Sole, Sir, nel Sagittario.","ok":true,"prova":"cielo-giorno"}
+734.9544 E {"chiusa-ms":192,"come":"tutto insieme","fermo-ms":192,"ok":true,"prova":"cielo-chiusura","spento-ms":1277}
+735.3709 I finita cielo in 418.1 s, fotogrammi 20421
+735.3723 I fine

@@ -1,40 +1,40 @@
-673.1868 F 68
-673.3478 F 45
-673.6895 F 51
-673.9041 F 59
-674.2645 F 88
-674.4227 F 49
-674.6071 F 66
-675.1247 F 52
-675.2288 F 105
-675.3648 F 104
-675.4452 F 83
-675.4929 F 48
-675.5883 R robot muto al comando 300
-675.7108 F 56
-676.8834 E {"agganciato":"Balena","aperto":false,"gesti":170,"numeri-rotti":0,"ok":false,"prova":"cielo-scimmia","tasto":"satelliti"}
-677.1873 F 334
-677.4368 F 251
-677.6241 F 187
-678.0040 F 374
-678.3729 E {"girato":0,"ok":false,"prova":"cielo-dopo-la-scimmia"}
-678.4256 E {"atteso-ms":16.670000000000002,"fotogrammi":16995,"fra-uno-e-l-altro-99-ms":59.890000000000001,"fra-uno-e-l-altro-meta-ms":16.670000000000002,"lavoro-99-ms":6.5099999999999998,"lavoro-max-ms":103.2,"lavoro-meta-ms":0.97999999999999998,"ok":true,"prova":"cielo-lavoro-tutto"}
-680.9403 F 2941
-680.9394 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n1 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
-682.3314 F 1392
-682.3313 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezMeteo n2 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
-683.7823 F 1451
-683.7823 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezOcchi n2 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
-683.8633 F 81
-684.0579 F 89
-684.1174 F 60
-684.1469 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezOcchi n2 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,0
-684.2063 F 59
-684.4610 F 60
-684.5269 F 66
-685.5258 E {"comando-acceso":false,"davanti":"Occhi","fermo":true,"fotogrammi-dopo":59,"fotogrammi-prima":16995,"in-pausa":true,"ok":true,"prova":"cielo-dietro","torna-ms":304}
-686.1417 E {"errore":"cerchio Cielo non trovato","ok":false,"prova":"cielo-icona"}
-686.3365 F 203
-686.3364 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
-686.4009 F 64
-687.5176 E {"chiusa-ms":247,"come":"tutto insieme","fermo-ms":247,"ok":true,"prova":"cielo-chiusura","spento-ms":1374}
+723.2245 F 124
+723.2244 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
+724.3522 E {"chiusa-ms":153,"come":"tutto insieme","fermo-ms":153,"ok":true,"prova":"cielo-chiusura","spento-ms":1244}
+725.0368 F 284
+725.0368 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezOcchi n1 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
+725.1607 F 124
+725.4291 F 54
+725.5115 F 82
+725.5685 F 57
+725.5685 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezOcchi n1 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,0
+725.8247 F 181
+725.9270 F 102
+726.0559 F 129
+726.0558 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
+726.7208 F 85
+727.1931 F 52
+728.6775 E {"acceso":false,"comando":false,"ok":true,"prova":"cielo-chiuso-di-corsa","resta":false,"schermo-sveglio":false}
+730.5341 F 82
+730.7215 F 187
+730.7215 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezOcchi n1 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
+730.8034 F 82
+731.0442 F 101
+731.1506 F 106
+731.2125 F 62
+731.3413 F 129
+731.3412 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezOcchi n1 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,0
+731.4094 F 68
+731.5223 F 113
+731.5893 F 67
+731.6705 F 61
+732.1156 E {"a-mano":true,"agganciato":"Cigno","apertura-ms":574,"bussola":false,"dalla-frase-ms":1046,"frase":"dov'è il Sole?","ok":true,"presa":true,"prova":"cielo-apre-giorno"}
+732.3840 F 82
+732.8447 V [seguito] Ecco il Sole, Sir, nel Sagittario.
+733.6767 E {"agganciato":"Sole","detto":"Ecco il Sole, Sir, nel Sagittario.","ok":true,"prova":"cielo-giorno"}
+733.8072 F 140
+733.8072 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
+733.8839 F 77
+734.9544 E {"chiusa-ms":192,"come":"tutto insieme","fermo-ms":192,"ok":true,"prova":"cielo-chiusura","spento-ms":1277}
+735.3709 I finita cielo in 418.1 s, fotogrammi 20421
+735.3723 I fine
