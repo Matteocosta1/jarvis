@@ -448,6 +448,7 @@ final class RegistaTocco: NSObject, ObservableObject {
             case "tendina": await provaTendina()
             case "censimento": await censimento()
             case "griglia": await provaGriglia()
+            case "raggi": await provaRaggi()
             case "cielo": await provaCielo()
             case "cielofoto": await provaCieloFoto()
             case let q where q.hasPrefix("cielo-"): await provaCieloUno(String(q.dropFirst(6)))
