@@ -1,40 +1,40 @@
-458.1338 E {"agganciato":"Orione","detto":"Le sue stelle sono vicine solo a vederle, Sir: la prima è a 26 anni luce, l'ultima a 1.800.","frase":"quanto è lontana?","ms":0,"ok":true,"presa":true,"prova":"cielo-frase","tasto":"posizione"}
-458.3986 E {"agganciato":"Orione","detto":"-","frase":"chiudi la scheda","ms":9,"ok":true,"presa":true,"prova":"cielo-frase","tasto":"-"}
-459.1448 V [seguito] Ecco Betelgeuse, Sir, in Orione.
-459.1941 E {"agganciato":"Betelgeuse","detto":"Ecco Betelgeuse, Sir, in Orione.","frase":"dov'è Betelgeuse?","ms":476,"ok":true,"presa":true,"prova":"cielo-frase","tasto":"-"}
-459.4587 V [seguito] 550 anni luce, Sir. La luce che vede è partita intorno al 1480.
-459.4836 E {"agganciato":"Betelgeuse","detto":"550 anni luce, Sir. La luce che vede è partita intorno al 1480.","frase":"quanto è lontana?","ms":25,"ok":true,"presa":true,"prova":"cielo-frase","tasto":"posizione"}
-459.7766 V [seguito] Bellatrix, Sir, in Orione. L'altra spalla di Orione.
-459.7768 E {"agganciato":"Bellatrix","detto":"Bellatrix, Sir, in Orione. L'altra spalla di Orione.","frase":"un'altra","ms":11,"ok":true,"presa":true,"prova":"cielo-frase","tasto":"posizione"}
-460.0783 V [seguito] Orione, Sir. Le tre stelle in fila sono la sua cintura.
-460.0786 E {"agganciato":"Orione","detto":"Orione, Sir. Le tre stelle in fila sono la sua cintura.","frase":"che costellazione è?","ms":9,"ok":true,"presa":true,"prova":"cielo-frase","tasto":"-"}
-461.0308 V [seguito] Ecco Giove, Sir, nel Leone.
-461.0514 E {"agganciato":"Giove","detto":"Ecco Giove, Sir, nel Leone.","frase":"dov'è Giove?","ms":680,"ok":true,"presa":true,"prova":"cielo-frase","tasto":"-"}
-462.2955 V [seguito] Ecco Saturno, Sir, nella Balena.
-462.3104 E {"agganciato":"Saturno","detto":"Ecco Saturno, Sir, nella Balena.","frase":"dov'è Saturno?","ms":989,"ok":true,"presa":true,"prova":"cielo-frase","tasto":"-"}
-462.5792 V [seguito] 25 anni luce, Sir. La luce che vede è partita nel 2001.
-462.5891 E {"agganciato":"Saturno","detto":"25 anni luce, Sir. La luce che vede è partita nel 2001.","frase":"quanto è lontana Vega?","ms":0,"ok":true,"presa":true,"prova":"cielo-frase","tasto":"-"}
-462.8431 V [seguito] Le orbite di oggi non le ho ancora, Sir.
-462.8536 E {"agganciato":"Saturno","detto":"Le orbite di oggi non le ho ancora, Sir.","frase":"quando passa la Stazione spaziale?","ms":0,"ok":true,"presa":true,"prova":"cielo-frase","tasto":"-"}
-463.1218 V [seguito] Qui non c'è la bussola, Sir: il cielo si gira a mano.
-463.1286 E {"agganciato":"Saturno","detto":"Qui non c'è la bussola, Sir: il cielo si gira a mano.","frase":"segui il telefono","ms":0,"ok":true,"presa":true,"prova":"cielo-frase","tasto":"-"}
-463.3960 V [seguito] Qui non c'è la bussola, Sir: il cielo è già al suo posto.
-463.4048 E {"agganciato":"Saturno","detto":"Qui non c'è la bussola, Sir: il cielo è già al suo posto.","frase":"allinea il cielo","ms":0,"ok":true,"presa":true,"prova":"cielo-frase","tasto":"-"}
-463.6735 V [seguito] Adesso è sotto l'orizzonte, Sir: sorge alle 4:08, a est.
-463.6834 E {"agganciato":"Saturno","detto":"Adesso è sotto l'orizzonte, Sir: sorge alle 4:08, a est.","frase":"dov'è Venere?","ms":0,"ok":true,"presa":true,"prova":"cielo-frase","tasto":"-"}
-463.9399 V [seguito] Non è una stella, Sir: è Saturno, nella Balena. I suoi anelli sono quasi tutti ghiaccio.
-463.9488 E {"agganciato":"Saturno","detto":"Non è una stella, Sir: è Saturno, nella Balena. I suoi anelli sono quasi tutti ghiaccio.","frase":"che stella è quella?","ms":0,"ok":true,"presa":true,"prova":"cielo-frase","tasto":"-"}
-464.2050 V [seguito] Saturno, Sir, nella Balena. I suoi anelli sono quasi tutti ghiaccio.
-464.2153 E {"agganciato":"Saturno","detto":"Saturno, Sir, nella Balena. I suoi anelli sono quasi tutti ghiaccio.","frase":"cosa sto guardando?","ms":0,"ok":true,"presa":true,"prova":"cielo-frase","tasto":"-"}
-464.4719 E {"frase":"che tempo fa domani?","ok":true,"prova":"cielo-non-sue"}
-464.4724 E {"frase":"metti la musica","ok":true,"prova":"cielo-non-sue"}
-464.4732 E {"frase":"raccontami la storia di Roma","ok":true,"prova":"cielo-non-sue"}
-464.4740 E {"frase":"dov'è Bea?","ok":true,"prova":"cielo-non-sue"}
-464.4748 E {"frase":"un'altra birra","ok":true,"prova":"cielo-non-sue"}
-464.4755 E {"frase":"chiama Matteo","ok":true,"prova":"cielo-non-sue"}
-464.4759 E {"frase":"zoom","ok":true,"prova":"cielo-non-sue"}
-464.4762 E {"frase":"scatta","ok":true,"prova":"cielo-non-sue"}
-464.4830 P tick
-465.2887 E {"dopo":2,"frase":"zoom","ok":true,"prima":1,"prova":"cielo-zoom-voce"}
-465.2903 P tick
-466.0923 E {"dopo":1,"frase":"allarga","ok":true,"prima":2,"prova":"cielo-zoom-voce"}
+614.4571 G fascia 1 riceve? accesa false spenta false rett (0.0, 0.0, 0.0, 0.0) dito (57.0, 685.6666564941406) dentro false foglio false stato 0
+614.4187 T giu 57.0 685.7 arrivato 614.4674
+614.4695 F 52
+614.4854 T su 57.0 685.7 arrivato 614.5013
+614.5013 M 0
+614.5018 P tick
+614.5613 F 84
+614.9340 F 48
+616.0056 F 72
+616.2172 F 148
+616.4636 G fascia -1 riceve? accesa true spenta false rett (359.8500000000001, 119.16666666666666, 38.0, 105.18465914023201) dito (355.6666564941406, 782.3333282470703) dentro false foglio false stato 0
+616.4650 G fascia 1 riceve? accesa false spenta false rett (0.0, 0.0, 0.0, 0.0) dito (355.6666564941406, 782.3333282470703) dentro false foglio false stato 0
+616.4399 T giu 355.7 782.3 arrivato 616.4687
+616.4795 F 46
+616.5065 T su 355.7 782.3 arrivato 616.5187
+616.5188 M 0
+616.5202 P tick
+616.6023 F 102
+616.7342 E {"ms":0,"ok":true,"prova":"cielo-otto-spegne"}
+616.9012 F 199
+616.9012 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
+616.9583 F 57
+617.1238 F 123
+617.3898 F 104
+617.4942 F 104
+617.6005 F 106
+617.7056 F 105
+617.8115 F 106
+617.9212 F 110
+618.0251 F 104
+618.0849 F 60
+618.7086 F 290
+618.7086 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezOcchi n1 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
+618.8265 F 118
+618.9235 F 52
+619.1337 F 63
+619.2171 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezOcchi n1 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,0
+619.3897 F 54
+619.5228 F 85
+620.0680 E {"a-mano":true,"agganciato":"Orione","apertura-ms":566,"bussola":false,"dalla-frase-ms":1062,"frase":"guarda il cielo","ok":true,"presa":true,"prova":"cielo-riapre-1"}
