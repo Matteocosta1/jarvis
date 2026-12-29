@@ -26,3 +26,16 @@
 513.2965 E {"davanti":"Supabase","prova":"censimento","reparto":"supabase"}
 518.0788 E {"davanti":"Archivio","prova":"censimento","reparto":"archivio"}
 523.6624 E {"davanti":"EDITH","prova":"censimento","reparto":"edith"}
+529.5719 E {"davanti":"Vitals","prova":"censimento","reparto":"vitals"}
+534.7596 E {"davanti":"Sonno","prova":"censimento","reparto":"sonno"}
+540.3609 E {"davanti":"Cuore","prova":"censimento","reparto":"cuore"}
+545.8928 E {"davanti":"Scanner","prova":"censimento","reparto":"scanner"}
+552.4744 E {"davanti":"Sentinella","prova":"censimento","reparto":"sentinella"}
+557.1630 E {"davanti":"-","prova":"censimento","reparto":"occhi"}
+562.0744 E {"davanti":"-","prova":"censimento","reparto":"profiler"}
+566.8324 E {"davanti":"Trainer","prova":"censimento","reparto":"allenatore"}
+572.0654 E {"davanti":"LiDAR","prova":"censimento","reparto":"lidar"}
+581.2618 E {"davanti":"Browser","prova":"censimento","reparto":"browser"}
+581.9902 I finita censimento in 199.8 s, fotogrammi 8422
+581.9903 I prova cielo
+585.9661 E {"a-mano":true,"agganciato":"Orione","apertura-ms":578,"bussola":false,"dalla-frase-ms":3392,"frase":"guarda il cielo","ok":true,"presa":true,"prova":"cielo-apre-1"}
