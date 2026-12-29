@@ -1,0 +1,7 @@
+1093.088 neutro XCUIApplicationProcess waitForQuiescenceIncludingAnimationsIdle:isPreEvent: v24@0:8B16B20
+1093.097 neutro XCUIApplicationProcess waitForQuiescenceIncludingAnimationsIdle:usingActivity:isPreEvent: v28@0:8B16B20B24
+1093.106 neutro XCUIApplication _waitForQuiescence v16@0:8
+1093.117 neutro XCUIApplication _waitForQuiescenceAsPreEvent: v20@0:8B16
+1093.128 neutro XCAXClient_iOS waitForQuiescenceOnAllForegroundApplicationsAsPreEvent: v20@0:8B16
+1093.130 neutralizzati 5
+1093.141 lancio l'app
