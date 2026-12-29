@@ -43,7 +43,7 @@ nonisolated enum ComandoCielo: Equatable, Sendable {
                                              "web", "browser", "canzone", "canzoni", "musica", "disco", "dischi", "album", "volo", "ristorante", "hotel", "negozio", "bar", "via", "viale", "piazza",
                                              "strada", "mail", "messaggio", "messaggi", "numero", "telefono", "chiamata", "appuntamento", "impegno", "nota", "documento", "file", "prezzo", "comprare"]
     private static let contorno: Set<String> = ["la", "il", "lo", "l", "i", "gli", "le", "un", "una", "di", "del", "dello", "della", "dell", "dei", "delle", "a", "ad", "al", "alla", "da", "in", "nel", "con",
-                                                "e", "ma", "ora", "adesso", "qui", "li", "la", "su", "lassu", "questa", "questo", "quella", "quello", "quel", "sua", "suo", "mi", "me", "per", "favore", "sir",
+                                                "e", "ma", "ora", "adesso", "qui", "li", "la", "su", "lassu", "questa", "questo", "quella", "quello", "quel", "quelle", "quelli", "queste", "questi", "sua", "suo", "mi", "me", "per", "favore", "sir",
                                                 "stella", "stelle", "costellazione", "pianeta", "satellite", "cielo", "dimmi", "raccontami", "racconta", "leggimi", "parlami", "sai", "puoi", "vorrei", "sapere",
                                                 "stanotte", "stasera", "allora", "invece", "poi", "ok", "bene", "grazie", "noi", "terra", "dalla", "qual", "quale", "che", "esattamente"]
 
@@ -106,10 +106,12 @@ nonisolated enum ComandoCielo: Equatable, Sendable {
         if ["cosa si vede stanotte", "cosa si vede stasera", "cosa si vede questa notte", "cosa vedo stanotte", "che si vede stanotte", "cosa c e da vedere stanotte"].contains(nudo) { return .stanotte }
         if on, ["stanotte", "cosa c e stanotte", "cosa succede stanotte", "e stanotte", "stasera", "cosa c e stasera"].contains(nudo) { return .stanotte }
         // che cos'è quella?
-        if tutta(["che stella e", "quale stella e", "che stelle sono", "quali stelle sono", "come si chiama quella stella", "come si chiama questa stella"]) { return .stella }
-        if tutta(["che pianeta e", "quale pianeta e", "come si chiama quel pianeta"]) { return .pianeta }
-        if tutta(["che satellite e", "quale satellite e"]) { return .satellite }
-        if tutta(["che costellazione e", "quale costellazione e", "che costellazione sto guardando", "che costellazioni sono", "che costellazione vedo", "come si chiama quella costellazione"]) { return .costellazione }
+        if tutta(["che stella e", "quale stella e", "che stelle sono", "quali stelle sono", "come si chiama quella stella", "come si chiama questa stella", "che stella sto guardando",
+                  "quale stella sto guardando", "che stelle sto guardando"]) { return .stella }
+        if tutta(["che pianeta e", "quale pianeta e", "come si chiama quel pianeta", "che pianeta sto guardando", "quale pianeta sto guardando"]) { return .pianeta }
+        if tutta(["che satellite e", "quale satellite e", "che satellite sto guardando", "quale satellite sto guardando"]) { return .satellite }
+        if tutta(["che costellazione e", "quale costellazione e", "che costellazione sto guardando", "che costellazioni sono", "che costellazione vedo", "come si chiama quella costellazione",
+                  "quale costellazione sto guardando", "quale costellazione vedo", "quali costellazioni sono", "che costellazioni sto guardando"]) { return .costellazione }
         if on, ["cos e", "cos e quella", "cos e quello", "cos e questa", "cos e questo", "che cos e", "che cos e quella", "che cos e quello", "che cos e questa", "che cos e questo", "cosa sto guardando", "cosa vedi",
                 "cosa e quella", "cosa e quello", "dimmi cos e", "chi e quella", "e quella", "e quello"].contains(nudo) { return .stella }
         // quello agganciato, o quello nominato

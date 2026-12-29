@@ -84,6 +84,24 @@ struct ProvaScena {
                 }
             }
             v("toccate \(tutti) stelle e pianeti col dito storto di 8 punti: prese tutte", tutti > 25 && giusti == tutti, sbagli)
+            // toccato al bordo dello schermo resta: non scappa a quello che sta al centro. Portato via col dito, lo lascia
+            var restati = 0, quanti = 0, scappati: [String] = [], lasciati = 0
+            for (az, alt) in stride(from: 0.0, to: 360, by: 30).flatMap({ [($0, 32.0), ($0 + 15, 58)] }) {
+                a.s.vai(az, alt); a.passa(0.5)
+                for q in d.nominate.prefix(40).map({ Astro.stella($0) }) {
+                    a.s.vai(az, alt); a.passa(0.1)
+                    guard let h = a.s.vettore(q), h.z > 0.05, let p = a.s.punto(h), p.x > 14, p.x < 379, p.y > 140, p.y < 636, MotoreCielo.angolo(a.s.cam.F, h) > 13 else { continue }
+                    a.s.tocco(p.x, p.y); guard let preso = a.s.sel, let vp = a.s.vettore(preso), MotoreCielo.angolo(a.s.cam.F, vp) > 13 else { continue }
+                    quanti += 1; a.passa(1.5); if a.s.sel == preso { restati += 1 } else { scappati.append(a.s.nomeDi(preso)) }
+                    let g = a.s.az; a.s.vai(g + (p.x < 196 ? 34 : -34) / max(0.3, cos(a.s.alt * MotoreCielo.G)), a.s.alt); a.passa(1.2); if a.s.sel != preso { lasciati += 1 }
+                }
+            }
+            v("toccati \(quanti) astri lontani dal centro: restano agganciati", quanti > 20 && restati == quanti, scappati)
+            v("e girato il cielo altrove li lascia", lasciati == quanti, (lasciati, quanti))
+            do {
+                let k = d.figuraDi["Ori"]!; a.s.vai(100, 45); a.passa(0.5); a.s.aggancia(.costellazione(k)); a.s.tieni(true); a.passa(0.3); a.s.vai(280, 45); a.passa(0.5); a.s.tieni(false); a.passa(1.2)
+                v("chiuso MITO con la figura alle spalle, la lascia", a.s.sel != .costellazione(k), a.s.sel as Any)
+            }
             // i nomi si toccano: ognuno prende il suo astro
             var nn = 0, ng = 0, ns: [String] = []; for (az, al) in stride(from: 0.0, to: 360, by: 30).flatMap({ [($0, 30.0), ($0 + 15, 55), ($0, 75)] }) { a.s.vai(az, al); a.passa(0.8); for x in a.s.etichette { a.s.vai(az, al); a.s.filtra(nil); a.passa(0.5); guard let y = a.s.etichette.first(where: { $0.astro == x.astro }) else { continue }; nn += 1; a.s.tocco((y.rett.x + y.rett.z) / 2, (y.rett.y + y.rett.w) / 2); if a.s.sel == x.astro { ng += 1 } else { ns.append(a.s.nomeDi(x.astro)) } } }
             v("toccati \(nn) nomi: ognuno prende il suo", nn > 30 && ng == nn, ns)

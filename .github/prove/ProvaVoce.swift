@@ -201,7 +201,8 @@ struct ProvaVoce {
         }
         let cieloSpento: [(String, String)] = [
             ("Jarvis, che stella è quella?", "CIELO stella"), ("che stella è?", "CIELO stella"), ("che stella è quella lassù?", "CIELO stella"),
-            ("Che costellazione è", "CIELO costellazione"), ("quale costellazione sto guardando?", "non CIELO"),
+            ("Che costellazione è", "CIELO costellazione"), ("quale costellazione sto guardando?", "CIELO costellazione"), ("che pianeta sto guardando?", "CIELO pianeta"),
+            ("quale stella sto guardando?", "CIELO stella"), ("che film sto guardando?", "non CIELO"),
             ("che costellazione sto guardando?", "CIELO costellazione"), ("che pianeta è quello?", "CIELO pianeta"), ("che satellite è quello?", "CIELO satellite"),
             ("leggi le stelle", "CIELO apri"), ("guarda il cielo", "CIELO apri"), ("Jarvis, mostrami le stelle", "CIELO apri"), ("apri il cielo", "CIELO apri"),
             ("fammi vedere le costellazioni", "CIELO costellazioni"), ("modalità cielo", "CIELO apri"), ("Cosa si vede stanotte?", "CIELO stanotte"),
