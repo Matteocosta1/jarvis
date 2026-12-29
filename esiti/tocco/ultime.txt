@@ -1,40 +1,40 @@
-2845.0700 T giu 300.0 420.0 arrivato 2845.0931
-2845.3700 T su 300.0 420.0 arrivato 2845.3847
-2845.3847 M 0
-2846.1212 E {"ancora":0,"ok":true,"prova":"cielo-ferma"}
-2846.1553 G fascia -1 riceve? accesa true spenta false rett (359.8500000000001, 119.16666666666666, 38.0, 105.18465914023201) dito (230.0, 430.0) dentro false foglio false stato 0
-2846.1555 G fascia 1 riceve? accesa false spenta false rett (0.0, 0.0, 0.0, 0.0) dito (230.0, 430.0) dentro false foglio false stato 0
-2846.1476 T giu 230.0 430.0 arrivato 2846.1571
-2846.3476 T su 230.0 280.0 arrivato 2846.3518
-2846.3519 M 8
-2846.6048 G fascia -1 riceve? accesa true spenta false rett (359.8500000000001, 119.16666666666666, 38.0, 105.18465914023201) dito (230.0, 430.0) dentro false foglio false stato 0
-2846.6052 G fascia 1 riceve? accesa false spenta false rett (0.0, 0.0, 0.0, 0.0) dito (230.0, 430.0) dentro false foglio false stato 0
-2846.5902 T giu 230.0 430.0 arrivato 2846.6078
-2846.7902 T su 230.0 280.0 arrivato 2846.8015
-2846.8015 M 9
-2847.0564 G fascia -1 riceve? accesa true spenta false rett (359.8500000000001, 119.16666666666666, 38.0, 105.18465914023201) dito (230.0, 430.0) dentro false foglio false stato 0
-2847.0568 G fascia 1 riceve? accesa false spenta false rett (0.0, 0.0, 0.0, 0.0) dito (230.0, 430.0) dentro false foglio false stato 0
-2847.0381 T giu 230.0 430.0 arrivato 2847.0596
-2847.2381 T su 230.0 280.0 arrivato 2847.2516
-2847.2517 M 8
-2847.4885 G fascia -1 riceve? accesa true spenta false rett (359.8500000000001, 119.16666666666666, 38.0, 105.18465914023201) dito (230.0, 430.0) dentro false foglio false stato 0
-2847.4886 G fascia 1 riceve? accesa false spenta false rett (0.0, 0.0, 0.0, 0.0) dito (230.0, 430.0) dentro false foglio false stato 0
-2847.4687 T giu 230.0 430.0 arrivato 2847.4897
-2847.6687 T su 230.0 280.0 arrivato 2847.6849
-2847.6849 M 9
-2847.9408 G fascia -1 riceve? accesa true spenta false rett (359.8500000000001, 119.16666666666666, 38.0, 105.18465914023201) dito (230.0, 430.0) dentro false foglio false stato 0
-2847.9409 G fascia 1 riceve? accesa false spenta false rett (0.0, 0.0, 0.0, 0.0) dito (230.0, 430.0) dentro false foglio false stato 0
-2847.9260 T giu 230.0 430.0 arrivato 2847.9421
-2848.1260 T su 230.0 280.0 arrivato 2848.1350
-2848.1351 M 9
-2848.3706 G fascia -1 riceve? accesa true spenta false rett (359.8500000000001, 119.16666666666666, 38.0, 105.18465914023201) dito (230.0, 430.0) dentro false foglio false stato 0
-2848.3708 G fascia 1 riceve? accesa false spenta false rett (0.0, 0.0, 0.0, 0.0) dito (230.0, 430.0) dentro false foglio false stato 0
-2848.3625 T giu 230.0 430.0 arrivato 2848.3721
-2848.5625 T su 230.0 280.0 arrivato 2848.5676
-2848.5677 M 7
-2848.8233 G fascia -1 riceve? accesa true spenta false rett (359.8500000000001, 119.16666666666666, 38.0, 105.18465914023201) dito (230.0, 430.0) dentro false foglio false stato 0
-2848.8235 G fascia 1 riceve? accesa false spenta false rett (0.0, 0.0, 0.0, 0.0) dito (230.0, 430.0) dentro false foglio false stato 0
-2848.7997 T giu 230.0 430.0 arrivato 2848.8251
-2848.9997 T su 230.0 280.0 arrivato 2849.0185
-2849.0186 M 7
-2850.2430 E {"alzo":-12,"ok":true,"prova":"cielo-limite","verso":"in basso"}
+2911.2506 F 49
+2911.3173 F 49
+2912.2626 F 345
+2912.2626 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezOcchi n1 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
+2912.3910 F 128
+2912.3910 B 325 Untitled Project.debug.dylib`$s16Untitled_Project16IndicatoreCuffieVwst < Untitled Project.debug.dylib`$s7SwiftUI15ModifiedContentVyACyACyACyAA6ButtonVyACyACyACyACyACyACyACyACyAA5ImageVAA30_EnvironmentKeyWritingModifierVyAA4FontVSgGGAA016_ForegroundStyleJ0VyAA5ColorVGGAA14_PaddingLayoutVGAVGAVGAA15_RotationEffectVGAA010_AnimationJ0VySbGGAA01_d5ShapeJ0VyAA9RectangleVGGGAA010_AlignmentiJ0VGAA07_AnchoriJ0VySo6CGRectV16Untitled_Project10PostiTestaVGGA19_11ArrivoTesta33_A91 < Untitled Project.debug.dylib`$s16Untitled_Project11ContentViewV12intestazione33_A91C547AA0806D1F6F3DD5AF7E8FFC26LL4mini7strettaQrSb_SbtF7SwiftUI05TupleD0VyAH0D0PAHE6offset1x1yQr12CoreGraphics7CGFloatV_ARtFQOyAlHE7opacityyQrSdFQOyAlHE5frame8minWidth10idealWidth8maxWidth9minHeight11idealHeight9maxHeight9alignmentQrARSg_A0_A0_A0_A0_A0_AH9AlignmentVtFQOyAH6VStackVyAJyAlHE6shadow5color6radiusAnOQrAH5C < SwiftUICore`$s7SwiftUI6VStackV9alignment7spacing7contentACyxGAA19HorizontalAlignmentV_12CoreGraphics7CGFloatVSgxyXEtcfcxyXEfU_TA < SwiftUICore`$s7SwiftUI13_VariadicViewO4TreeV_7contentAEy_xq_Gx_q_yXEtcfC < SwiftUICore`$s7SwiftUI6HStackV9alignment7spacing7contentACyxGAA17VerticalAlignmentV_12CoreGraphics7CGFloatVSgxyXEtcfC < Untitled Project.debug.dylib`$s16Untitled_Project11ContentViewV12intestazione33_A91C547AA0806D1F6F3DD5AF7E8FFC26LL4mini7strettaQrSb_SbtF < Untitled Project.debug.dylib`$s16Untitled_Project11ContentViewV9schermata33_A91C547AA0806D1F6F3DD5AF7E8FFC26LLQrvg7SwiftUI0D0PAFE5frame5width6height9alignmentQr12CoreGraphics7CGFloatVSg_ApF9AlignmentVtFQOyAhFE11environmentyQrs15WritableKeyPathCyAF17EnvironmentValuesVqd__G_qd__tlFQOyAF6ZStackVyAF05TupleD0VyAhFE8onChange2of7initial_Qrqd___Sbyqd___qd__tctSQRd__lFQOyAF5GroupVyAF012_ConditionalC0VyAhF < SwiftUICore`$s7SwiftUI6VStackV9alignment7spacing7contentACyxGAA19HorizontalAlignmentV_12CoreGraphics7CGFloatVSgxyXEtcfcxyXEfU_TA < SwiftUICore`$s7SwiftUI13_VariadicViewO4TreeV_7contentAEy_xq_Gx_q_yXEtcfC < SwiftUICore`$s7SwiftUI6VStackV9alignment7spacing7contentACyxGAA19HorizontalAlignmentV_12CoreGraphics7CGFloatVSgxyXEtcfC < Untitled Project.debug.dylib`$s16Untitled_Project11ContentViewV9schermata33_A91C547AA0806D1F6F3DD5AF7E8FFC26LLQrvg7SwiftUI0D0PAFE5frame5width6height9alignmentQr12CoreGraphics7CGFloatVSg_ApF9AlignmentVtFQOyAhFE11environmentyQrs15WritableKeyPathCyAF17EnvironmentValuesVqd__G_qd__tlFQOyAF6ZStackVyAF05TupleD0VyAhFE8onChange2of7initial_Qrqd___Sbyqd___qd__tctSQRd__lFQOyAF5GroupVyAF012_ConditionalC0VyAhF < SwiftUICore`$s7SwiftUI6VStackV9alignment7spacing7contentACyxGAA19HorizontalAlignmentV_12CoreGraphics7CGFloatVSgxyXEtcfcxyXEfU_TA < SwiftUICore`$s7SwiftUI13_VariadicViewO4TreeV_7contentAEy_xq_Gx_q_yXEtcfC < SwiftUICore`$s7SwiftUI6ZStackV9alignment7contentACyxGAA9AlignmentV_xyXEtcfC < Untitled Project.debug.dylib`$s16Untitled_Project11ContentViewV9schermata33_A91C547AA0806D1F6F3DD5AF7E8FFC26LLQrvg7SwiftUI0D0PAFE5frame5width6height9alignmentQr12CoreGraphics7CGFloatVSg_ApF9AlignmentVtFQOyAhFE11environmentyQrs15WritableKeyPathCyAF17EnvironmentValuesVqd__G_qd__tlFQOyAF6ZStackVyAF05TupleD0VyAhFE8onChange2of7initial_Qrqd___Sbyqd___qd__tctSQRd__lFQOyAF5GroupVyAF012_ConditionalC0VyAhF < SwiftUICore`$s7SwiftUI14GeometryReaderV5Child33_7D6D22DF7076CCC1FC5284D8E2D1B049LLV11updateValueyyFxyXEfU_xACyxGXEfU_TA < SwiftUICore`$s14AttributeGraph0A0V7SwiftUIE20syncMainIfReferences2doqd__qd__xXE_tlFqd__yXEfU_TA < SwiftUICore`$sSo11AGAttributea7SwiftUIE20syncMainIfReferences5flags19disqualifyAttribute2doxSo19AGChangedValueFlagsV_SbxyXEtlFZyyXEfU_ < SwiftUICore`$sSo11AGAttributea7SwiftUIE20syncMainIfReferences5flags19disqualifyAttribute2doxSo19AGChangedValueFlagsV_SbxyXEtlFZ < SwiftUICore`$s14AttributeGraph0A0V7SwiftUIE20syncMainIfReferences2doqd__qd__xXE_tlF < SwiftUICore`$s7SwiftUI14GeometryReaderV5Child33_7D6D22DF7076CCC1FC5284D8E2D1B049LLV11updateValueyyFxyXEfU_ < SwiftUICore`$s7SwiftUI14GeometryReaderV5Child33_7D6D22DF7076CCC1FC5284D8E2D1B049LLV11updateValueyyF < SwiftUICore`$s14AttributeGraph0A0VyACyxGqd__c5ValueQyd__RszAA12StatefulRuleRd__lufcADSPyqd__GXEfU_ySv_So11AGAttributeatcyXEfU_ySv_AJtcfu_TA < AttributeGraph`_ZN2AG5Graph11UpdateStack6updateEv < AttributeGraph`_ZN2AG8Subgraph6updateEj < SwiftUICore`$s7SwiftUI9GraphHostC17flushTransactionsyyF < SwiftUI`$s7SwiftUI14_UIHostingViewC14_renderForTest8intervalySd_tFyAA9GraphHostCXEfU_ < SwiftUICore`$s7SwiftUI25ViewGraphRootValueUpdaterPAAE06updateD04bodyqd__qd__AA0D4HostCXE_tlFqd__AA0cD0CXEfU_TA < SwiftUICore`$s7SwiftUI25ViewGraphRootValueUpdaterPAAE07_updatecD04bodyqd__Sgqd__AA0cD0CXE_tlF < SwiftUICore`$s7SwiftUI25ViewGraphRootValueUpdaterPAAE06updateD04bodyqd__qd__AA0D4HostCXE_tlF < SwiftUI`$s7SwiftUI14_UIHostingViewC16beginTransactionyyFyycfU_yycfU_ < SwiftUICore`$s7SwiftUI5GroupVAAE7contentACyxGxyXE_tcfC < SwiftUICore`$sSo9NSRunLoopC7SwiftUIE14flushObserversyyFZTf4d_n < SwiftUICore`$sSo9NSRunLoopC7SwiftUIE11addObserveryyyycFZySo05CFRunbF3RefaSg_So0gB8ActivityVSvSgtcfU_To < CoreFoundation`__CFRUNLOOP_IS_CALLING_OUT_TO_AN_OBSERVER_CALLBACK_FUNCTION__ < CoreFoundation`__CFRunLoopDoObservers < CoreFoundation`__CFRunLoopRun < CoreFoundation`_CFRunLoopRunSpecificWithOptions < GraphicsServices`GSEventRunModal < UIKitCore`UIApplicationMain < SwiftUI`$s7SwiftUI17KitRendererCommon33_ACC2C5639A7D76F611E170E831FCA491LLys5NeverOyXlXpFAESpySpys4Int8VGSgGXEfU_ < SwiftUI`$s7SwiftUI6runAppys5NeverOxAA0D0RzlF < SwiftUI`$s7SwiftUI3AppPAAE4mainyyFZ < Untitled Project.debug.dylib`$s16Untitled_Project9JarvisAppV5$mainyyFZ < Untitled Project.debug.dylib`__debug_main_executable_dylib_entry_point < dyld`dyld-internal < 0x1048f5e80
+2912.4674 F 76
+2912.5870 F 120
+2912.6507 F 64
+2912.7173 F 67
+2912.8006 F 83
+2912.9282 F 128
+2912.9281 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezOcchi n1 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,0
+2913.0406 F 112
+2913.1488 F 108
+2913.2673 F 50
+2913.3675 F 100
+2913.4340 F 67
+2913.6172 F 83
+2913.7339 F 49
+2913.8675 F 49
+2914.0506 F 48
+2914.2008 F 150
+2914.3524 F 152
+2914.4832 G fascia -1 riceve? accesa true spenta false rett (359.8500000000001, 119.16666666666666, 38.0, 105.18465914023201) dito (359.66666666666663, 81.0) dentro false foglio false stato 0
+2914.4833 G fascia 1 riceve? accesa false spenta false rett (0.0, 0.0, 0.0, 0.0) dito (359.66666666666663, 81.0) dentro false foglio false stato 0
+2914.4492 T giu 359.7 81.0 arrivato 2914.4870
+2914.4922 F 57
+2914.5159 T su 359.7 81.0 arrivato 2914.5348
+2914.5349 M 0
+2914.5352 P tick
+2914.6848 F 167
+2914.6848 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
+2914.7676 F 83
+2914.8506 F 83
+2914.9507 F 100
+2915.0014 F 51
+2915.0673 F 66
+2915.1840 F 98
+2915.3478 E {"chiusa-ms":0,"comando":false,"fermo-max-ms":345,"ok":false,"prova":"cielo-venti-storta","schermo-sveglio":false,"volta":8}

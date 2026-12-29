@@ -110,3 +110,24 @@
 2844.3080 E {"col-dito":41.200000000000003,"ok":true,"poi-fermo":true,"prova":"cielo-lancio","scivola":14.300000000000001,"verso":1}
 2846.1212 E {"ancora":0,"ok":true,"prova":"cielo-ferma"}
 2850.2430 E {"alzo":-12,"ok":true,"prova":"cielo-limite","verso":"in basso"}
+2854.3650 E {"alzo":89,"ok":true,"prova":"cielo-limite","verso":"in alto"}
+2860.2522 E {"comando-acceso":false,"davanti":"Occhi","fermo":true,"fotogrammi-dopo":35,"fotogrammi-prima":1873,"in-pausa":true,"ok":true,"prova":"cielo-dietro","torna-ms":270}
+2861.9614 E {"chiusa-ms":97,"come":"a voce","fermo-ms":97,"ok":true,"prova":"cielo-chiusura","spento-ms":849}
+2863.5269 E {"a-mano":true,"agganciato":"Orione","apertura-ms":598,"bussola":false,"dalla-frase-ms":966,"frase":"guarda il cielo","ok":true,"presa":true,"prova":"cielo-riapre-1"}
+2863.5668 V [seguito] Orione, Sir. Le tre stelle in fila sono la sua cintura.
+2868.1608 E {"a-mano":true,"agganciato":"Orione","apertura-ms":558,"bussola":false,"dalla-frase-ms":957,"frase":"dov'è Giove?","ok":true,"presa":true,"prova":"cielo-riapre-2"}
+2868.9071 V [seguito] Ecco Giove, Sir, nel Leone.
+2871.2873 E {"acceso":true,"agganciato":"Giove","occhi-aperti":true,"ok":true,"prova":"cielo-riapre"}
+2871.2880 E {"ms":0,"ok":true,"prova":"cielo-in-memoria"}
+2872.4943 E {"chiusa-ms":64,"come":"tutto insieme","fermo-ms":64,"ok":true,"prova":"cielo-chiusura","spento-ms":724}
+2876.5065 E {"acceso":false,"comando":false,"ok":true,"prova":"cielo-chiuso-di-corsa","resta":false,"schermo-sveglio":false}
+2879.7033 E {"a-mano":true,"agganciato":"Orione","apertura-ms":668,"bussola":false,"dalla-frase-ms":915,"frase":"mostrami i pianeti","ok":true,"presa":true,"prova":"cielo-apre-3"}
+2879.7158 V [seguito] Adesso in cielo, Sir: Giove e Saturno.
+2882.5556 E {"chiusa-ms":0,"come":"dalla X","fermo-ms":120,"ok":true,"prova":"cielo-chiusura","spento-ms":0}
+2884.1310 E {"a-mano":true,"agganciato":"Orione","apertura-ms":677,"bussola":false,"dalla-frase-ms":897,"frase":"dov'è Saturno?","ok":true,"presa":true,"prova":"cielo-apre-4"}
+2884.3689 E {"atteso-ms":16.670000000000002,"fotogrammi":2380,"fra-uno-e-l-altro-99-ms":70.359999999999999,"fra-uno-e-l-altro-meta-ms":16.670000000000002,"lavoro-99-ms":3.04,"lavoro-max-ms":5.2599999999999998,"lavoro-meta-ms":0.98999999999999999,"ok":true,"prova":"cielo-lavoro-fine"}
+2884.9175 V [seguito] Ecco Saturno, Sir, nella Balena.
+2885.5716 E {"chiusa-ms":82,"come":"tutto insieme","fermo-ms":96,"ok":true,"prova":"cielo-chiusura","spento-ms":790}
+2885.9971 I finita cielo-fine in 65.8 s, fotogrammi 64476
+2885.9973 I prova cielo-venti
+2915.3478 E {"chiusa-ms":0,"comando":false,"fermo-max-ms":345,"ok":false,"prova":"cielo-venti-storta","schermo-sveglio":false,"volta":8}

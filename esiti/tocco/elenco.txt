@@ -1,10 +1,13 @@
-total 3200
-drwxr-xr-x  18 runner  wheel     576 Dec 29 22:59 .
+total 4176
+drwxr-xr-x  21 runner  wheel     672 Dec 29 23:00 .
 drwxrwxrwt  21 root    wheel     672 Dec 29 22:59 ..
--rw-r--r--   1 runner  wheel   16123 Dec 29 22:59 censimento-cielo-venti.json
--rw-r--r--   1 runner  wheel     131 Dec 29 22:59 cmd-622.json
+-rw-r--r--   1 runner  wheel   14713 Dec 29 23:00 censimento-cielo-riapre.json
+-rw-r--r--   1 runner  wheel   14180 Dec 29 23:00 censimento-cielo-venti.json
+-rw-r--r--   1 runner  wheel   16514 Dec 29 23:00 censimento-cielo-x.json
 -rw-r--r--   1 runner  wheel   23156 Dec 29 22:57 controllo-blocchi.txt
 -rw-r--r--   1 runner  wheel  233398 Dec 29 22:59 foto-cielo-1-aperto.jpg
+-rw-r--r--   1 runner  wheel  235254 Dec 29 22:59 foto-cielo-4-stelle.jpg
+-rw-r--r--   1 runner  wheel  227930 Dec 29 22:59 foto-cielo-8-tornato.jpg
 -rw-r--r--   1 runner  wheel  189469 Dec 29 22:40 foto-inizio.jpg
 -rw-r--r--   1 runner  wheel   55188 Dec 29 22:42 foto-raggi-campione.jpg
 -rw-r--r--   1 runner  wheel   78941 Dec 29 22:46 foto-raggi-chiuso.jpg
@@ -16,4 +19,4 @@ drwxrwxrwt  21 root    wheel     672 Dec 29 22:59 ..
 -rw-r--r--   1 runner  wheel  147910 Dec 29 22:46 foto-sordo-5.jpg
 -rw-r--r--   1 runner  wheel      67 Dec 29 22:38 prove.txt
 -rw-r--r--   1 runner  wheel     785 Dec 29 22:57 robot.log
--rw-r--r--   1 runner  wheel  208106 Dec 29 22:59 spia.log
+-rw-r--r--   1 runner  wheel  255755 Dec 29 23:00 spia.log
