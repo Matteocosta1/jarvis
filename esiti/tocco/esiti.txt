@@ -695,3 +695,76 @@
 2374.3605 E {"d":50,"dove":"testa","prova":"tab-bassa-via","via":true}
 2375.6878 E {"d":70,"dove":"testa","prova":"tab-bassa-via","via":true}
 2376.9758 E {"d":24,"dove":"carte","prova":"tab-bassa-via","via":false}
+2377.8203 E {"d":36,"dove":"carte","prova":"tab-bassa-via","via":false}
+2378.6537 E {"d":50,"dove":"carte","prova":"tab-bassa-via","via":false}
+2379.4878 E {"d":70,"dove":"carte","prova":"tab-bassa-via","via":true}
+2380.7866 E {"d":24,"dove":"piede","prova":"tab-bassa-via","via":false}
+2381.6070 E {"d":36,"dove":"piede","prova":"tab-bassa-via","via":false}
+2382.4138 E {"d":50,"dove":"piede","prova":"tab-bassa-via","via":false}
+2383.2273 E {"d":70,"dove":"piede","prova":"tab-bassa-via","via":false}
+2384.4460 E {"prova":"tab-alta","rett":[176,123.33333333333333,212,259],"tasti":[316,149.33333333333331,64,16]}
+2385.0935 E {"davanti":"-","dx":0,"dy":0,"fatto":"chiudi","prova":"tab-alta-tasti","tasto":"chiudi"}
+2386.2911 E {"davanti":"-","dx":0,"dy":-10,"fatto":"chiudi","prova":"tab-alta-tasti","tasto":"chiudi"}
+2387.5247 E {"davanti":"-","dx":0,"dy":-14,"fatto":"chiudi","prova":"tab-alta-tasti","tasto":"chiudi"}
+2388.8077 E {"davanti":"-","dx":0,"dy":-18,"fatto":"chiudi","prova":"tab-alta-tasti","tasto":"chiudi"}
+2389.8934 E {"davanti":"-","dx":0,"dy":10,"fatto":"chiudi","prova":"tab-alta-tasti","tasto":"chiudi"}
+2391.0465 E {"davanti":"-","dx":0,"dy":14,"fatto":"chiudi","prova":"tab-alta-tasti","tasto":"chiudi"}
+2392.1831 E {"davanti":"-","dx":0,"dy":18,"fatto":"apri","prova":"tab-alta-tasti","tasto":"chiudi"}
+2392.9481 E {"davanti":"-","dx":-10,"dy":0,"fatto":"chiudi","prova":"tab-alta-tasti","tasto":"chiudi"}
+2394.2100 E {"davanti":"-","dx":10,"dy":0,"fatto":"chiudi","prova":"tab-alta-tasti","tasto":"chiudi"}
+2395.4271 E {"davanti":"-","dx":-14,"dy":0,"fatto":"chiudi","prova":"tab-alta-tasti","tasto":"chiudi"}
+2396.5231 E {"davanti":"-","dx":14,"dy":0,"fatto":"riduci","prova":"tab-alta-tasti","tasto":"chiudi"}
+2397.5405 E {"davanti":"-","dx":0,"dy":0,"fatto":"riduci","prova":"tab-alta-tasti","tasto":"riduci"}
+2398.5308 E {"davanti":"-","dx":0,"dy":-10,"fatto":"riduci","prova":"tab-alta-tasti","tasto":"riduci"}
+2399.5338 E {"davanti":"-","dx":0,"dy":-14,"fatto":"riduci","prova":"tab-alta-tasti","tasto":"riduci"}
+2400.5315 E {"davanti":"-","dx":0,"dy":-18,"fatto":"riduci","prova":"tab-alta-tasti","tasto":"riduci"}
+2401.5464 E {"davanti":"-","dx":0,"dy":10,"fatto":"riduci","prova":"tab-alta-tasti","tasto":"riduci"}
+2402.5572 E {"davanti":"-","dx":0,"dy":14,"fatto":"riduci","prova":"tab-alta-tasti","tasto":"riduci"}
+2403.5868 E {"davanti":"-","dx":0,"dy":18,"fatto":"apri","prova":"tab-alta-tasti","tasto":"riduci"}
+2404.2514 E {"davanti":"-","dx":-10,"dy":0,"fatto":"riduci","prova":"tab-alta-tasti","tasto":"riduci"}
+2405.2631 E {"davanti":"-","dx":10,"dy":0,"fatto":"riduci","prova":"tab-alta-tasti","tasto":"riduci"}
+2406.4592 E {"davanti":"-","dx":-14,"dy":0,"fatto":"chiudi","prova":"tab-alta-tasti","tasto":"riduci"}
+2407.5908 E {"davanti":"-","dx":14,"dy":0,"fatto":"apri","prova":"tab-alta-tasti","tasto":"riduci"}
+2408.5711 E {"davanti":"-","dx":0,"dy":0,"fatto":"apri","prova":"tab-alta-tasti","tasto":"apri"}
+2409.5702 E {"davanti":"-","dx":0,"dy":-10,"fatto":"apri","prova":"tab-alta-tasti","tasto":"apri"}
+2410.5605 E {"davanti":"-","dx":0,"dy":-14,"fatto":"apri","prova":"tab-alta-tasti","tasto":"apri"}
+2411.5628 E {"davanti":"-","dx":0,"dy":-18,"fatto":"apri","prova":"tab-alta-tasti","tasto":"apri"}
+2412.5786 E {"davanti":"-","dx":0,"dy":10,"fatto":"apri","prova":"tab-alta-tasti","tasto":"apri"}
+2413.5541 E {"davanti":"-","dx":0,"dy":14,"fatto":"apri","prova":"tab-alta-tasti","tasto":"apri"}
+2414.5221 E {"davanti":"-","dx":0,"dy":18,"fatto":"apri","prova":"tab-alta-tasti","tasto":"apri"}
+2415.4922 E {"davanti":"-","dx":-10,"dy":0,"fatto":"apri","prova":"tab-alta-tasti","tasto":"apri"}
+2416.4978 E {"davanti":"-","dx":10,"dy":0,"fatto":"apri","prova":"tab-alta-tasti","tasto":"apri"}
+2417.4876 E {"davanti":"-","dx":-14,"dy":0,"fatto":"riduci","prova":"tab-alta-tasti","tasto":"apri"}
+2418.8646 E {"davanti":"-","dx":14,"dy":0,"fatto":"apri","prova":"tab-alta-tasti","tasto":"apri"}
+2419.6559 E {"aperta":true,"prova":"tab-alta-scorre","punti":39.666666666666664,"x":12}
+2420.4407 E {"aperta":true,"prova":"tab-alta-scorre","punti":39,"x":60}
+2421.1994 E {"aperta":true,"prova":"tab-alta-scorre","punti":39,"x":106}
+2421.9386 E {"aperta":true,"prova":"tab-alta-scorre","punti":39.666666666666664,"x":160}
+2422.6908 E {"aperta":true,"prova":"tab-alta-scorre","punti":0,"x":204}
+2423.5246 I finita tab in 110.5 s, fotogrammi 67889
+2423.5249 I prova alta
+2424.8793 E {"fascia":[0,0,0,0],"prova":"alta-misure","tab":[176,123.33333333333333,212,146],"tasti":[316,149.33333333333331,64,16]}
+2427.5377 E {"fascia":[359.85000000000008,119.16666666666666,38,105.18465914023201],"prova":"alta-swipe","tornata":true,"via":true,"y":34}
+2429.9512 E {"fascia":[359.85000000000008,119.16666666666666,38,105.18465914023201],"prova":"alta-swipe","tornata":true,"via":true,"y":60}
+2432.3452 E {"fascia":[359.85000000000008,119.16666666666666,38,105.18465914023201],"prova":"alta-swipe","tornata":true,"via":true,"y":84}
+2434.7230 E {"aperta":true,"davanti":"-","presi":"","prova":"alta-zoom","scala":1.5,"unoFuori":false}
+2437.0181 E {"aperta":true,"davanti":"-","presi":"","prova":"alta-zoom","scala":1.5,"unoFuori":true}
+2439.4715 E {"aperta":true,"davanti":"Meteo","presi":"tick","prova":"alta-riga"}
+2441.4563 I finita alta in 17.9 s, fotogrammi 68693
+2441.4567 I prova mail
+2450.1144 E {"conClick":0,"dove":"Apri Mail","fatto":"apre message","leggeri":1,"prova":"tocco-leggero","rett":[201.69999999999999,847,175.30000000000001,48]}
+2451.9702 E {"conClick":0,"dove":"Apri Mail","fatto":"apre message","leggeri":1,"prova":"tocco-leggero","rett":[201.69999999999999,847,175.30000000000001,48]}
+2456.8988 E {"bassa":[84,454.5,44,11],"prova":"misure-alta","tab":[176,123.33333333333333,212,146],"tasti":[316,149.33333333333331,64,16]}
+2458.4836 E {"conClick":0,"dx":0,"fatto":"apri","leggeri":1,"prova":"tasti-alta","tasto":"apri"}
+2460.1056 E {"conClick":0,"dx":-11,"fatto":"apri","leggeri":1,"prova":"tasti-alta","tasto":"apri"}
+2461.6559 E {"conClick":0,"dx":11,"fatto":"apri","leggeri":1,"prova":"tasti-alta","tasto":"apri"}
+2463.2066 E {"conClick":0,"dx":0,"fatto":"riduci","leggeri":1,"prova":"tasti-alta","tasto":"riduci"}
+2464.7953 E {"conClick":0,"dx":-11,"fatto":"riduci","leggeri":1,"prova":"tasti-alta","tasto":"riduci"}
+2466.3219 E {"conClick":0,"dx":11,"fatto":"riduci","leggeri":1,"prova":"tasti-alta","tasto":"riduci"}
+2468.0363 E {"conClick":0,"dx":0,"fatto":"chiudi","leggeri":0,"prova":"tasti-alta","tasto":"chiudi"}
+2470.7887 E {"conClick":0,"dx":-11,"fatto":"chiudi","leggeri":0,"prova":"tasti-alta","tasto":"chiudi"}
+2473.4962 E {"conClick":0,"dx":11,"fatto":"chiudi","leggeri":0,"prova":"tasti-alta","tasto":"chiudi"}
+2474.3494 I finita mail in 32.9 s, fotogrammi 70022
+2474.3498 I prova lenta
+2477.0448 E {"davanti":"-","durata":0.12,"fine":90,"presi":"","prova":"lenta-swipe","via":true}
+2479.6769 E {"davanti":"-","durata":0.12,"fine":90,"presi":"","prova":"lenta-swipe","via":true}
