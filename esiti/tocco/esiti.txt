@@ -460,3 +460,32 @@
 2047.0322 E {"aperte":4,"d":7,"prova":"dock-scivolo","su":4}
 2052.6484 E {"aperte":4,"d":8,"prova":"dock-scivolo","su":4}
 2058.3128 E {"aperte":2,"d":10,"prova":"dock-scivolo","su":4}
+2063.9308 E {"aperte":0,"d":12,"prova":"dock-scivolo","su":4}
+2064.2435 I finita dock in 115.5 s, fotogrammi 54235
+2064.2439 I prova cerchi
+2064.8198 E {"aperto":false,"nome":"BIOMETRICS","prova":"cerchio-apre","q":0}
+2065.8134 E {"aperto":true,"nome":"BIOMETRICS","prova":"cerchio-apre","q":0.59999999999999998}
+2067.0003 E {"aperto":true,"nome":"BIOMETRICS","prova":"cerchio-apre","q":0.94999999999999996}
+2068.1457 E {"aperto":false,"nome":"BIOMETRICS","prova":"cerchio-apre","q":1.1000000000000001}
+2080.8057 E {"nome":"BIOMETRICS","prova":"cerchio-icone","r":84,"sbagli":["Diario 0,0: niente"]}
+2082.6303 E {"aperte":4,"d":4,"nome":"BIOMETRICS","prova":"cerchio-scivolo","su":4}
+2084.3628 E {"aperte":4,"d":5,"nome":"BIOMETRICS","prova":"cerchio-scivolo","su":4}
+2086.2659 E {"aperte":4,"d":6,"nome":"BIOMETRICS","prova":"cerchio-scivolo","su":4}
+2088.0206 E {"aperte":4,"d":7,"nome":"BIOMETRICS","prova":"cerchio-scivolo","su":4}
+2089.7788 E {"aperte":4,"d":8,"nome":"BIOMETRICS","prova":"cerchio-scivolo","su":4}
+2091.5799 E {"aperte":1,"d":10,"nome":"BIOMETRICS","prova":"cerchio-scivolo","su":4}
+2093.5770 E {"aperte":0,"d":12,"nome":"BIOMETRICS","prova":"cerchio-scivolo","su":4}
+2094.0593 E {"aperto":true,"nome":"OPERATIONS","prova":"cerchio-apre","q":0}
+2095.2123 E {"aperto":true,"nome":"OPERATIONS","prova":"cerchio-apre","q":0.59999999999999998}
+2096.5069 E {"aperto":true,"nome":"OPERATIONS","prova":"cerchio-apre","q":0.94999999999999996}
+2097.7998 E {"aperto":false,"nome":"OPERATIONS","prova":"cerchio-apre","q":1.1000000000000001}
+2109.3408 E {"nome":"OPERATIONS","prova":"cerchio-icone","r":84,"sbagli":["Briefing 0,0: niente"]}
+2111.1986 E {"aperte":4,"d":4,"nome":"OPERATIONS","prova":"cerchio-scivolo","su":4}
+2113.0311 E {"aperte":4,"d":5,"nome":"OPERATIONS","prova":"cerchio-scivolo","su":4}
+2115.0624 E {"aperte":4,"d":6,"nome":"OPERATIONS","prova":"cerchio-scivolo","su":4}
+2116.9031 E {"aperte":4,"d":7,"nome":"OPERATIONS","prova":"cerchio-scivolo","su":4}
+2118.6469 E {"aperte":4,"d":8,"nome":"OPERATIONS","prova":"cerchio-scivolo","su":4}
+2120.5583 E {"aperte":2,"d":10,"nome":"OPERATIONS","prova":"cerchio-scivolo","su":4}
+2122.5852 E {"aperte":0,"d":12,"nome":"OPERATIONS","prova":"cerchio-scivolo","su":4}
+2123.0609 E {"aperto":true,"nome":"PERCEPTION","prova":"cerchio-apre","q":0}
+2124.1822 E {"aperto":true,"nome":"PERCEPTION","prova":"cerchio-apre","q":0.59999999999999998}
