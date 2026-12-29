@@ -67,3 +67,14 @@
 1595.9906 E {"cerchi":7,"cerchi-da":757.79999999999995,"cima":592.29999999999995,"dentro":true,"dove":"con la miniatura","ok":true,"prova":"cielo-posti","scheda-fino-a":336,"tasti":7,"ultima-cella":737.29999999999995}
 1597.5520 E {"cerchi":7,"cerchi-da":757.79999999999995,"cima":490.30000000000001,"dentro":true,"dove":"con la miniatura e le stelle","ok":true,"prova":"cielo-posti","scheda-fino-a":336,"tasti":7,"ultima-cella":735.29999999999995}
 1602.2459 E {"apre-ms":161,"cielo-fermo":true,"come":"a voce","fermo-max-ms":211,"fotogrammi-dopo":34,"ok":true,"presa":true,"prova":"cielo-foto-sopra","torna-ms":0}
+1606.9767 E {"apre-ms":0,"cielo-fermo":true,"come":"dalla miniatura","fermo-max-ms":183,"fotogrammi-dopo":45,"ok":true,"presa":true,"prova":"cielo-foto-sopra","torna-ms":0}
+1609.8090 E {"fotogrammi-dopo":43,"ms":0,"ok":true,"prova":"cielo-foto-finite"}
+1610.2296 E {"atteso-ms":16.670000000000002,"fotogrammi":305,"fra-uno-e-l-altro-99-ms":83.010000000000005,"fra-uno-e-l-altro-meta-ms":28.609999999999999,"lavoro-99-ms":7.0199999999999996,"lavoro-max-ms":9.8599999999999994,"lavoro-meta-ms":1.24,"ok":true,"prova":"cielo-lavoro-foto"}
+1611.4327 E {"chiusa-ms":108,"come":"tutto insieme","fermo-ms":108,"ok":true,"prova":"cielo-chiusura","spento-ms":807}
+1611.8513 I finita cielo-foto in 21.1 s, fotogrammi 8341
+1611.8515 I prova cielo-venti
+1625.0657 E {"chiusa-ms":820,"comando":false,"fermo-max-ms":347,"ok":false,"prova":"cielo-venti-storta","schermo-sveglio":false,"volta":3}
+1630.1414 E {"chiusa-ms":846,"comando":false,"fermo-max-ms":330,"ok":false,"prova":"cielo-venti-storta","schermo-sveglio":false,"volta":4}
+1648.8327 E {"chiusa-ms":837,"comando":false,"fermo-max-ms":314,"ok":false,"prova":"cielo-venti-storta","schermo-sveglio":false,"volta":9}
+1654.3231 E {"chiusa-ms":986,"comando":false,"fermo-max-ms":321,"ok":false,"prova":"cielo-venti-storta","schermo-sveglio":false,"volta":10}
+1659.3395 E {"chiusa-ms":0,"comando":false,"fermo-max-ms":337,"ok":false,"prova":"cielo-venti-storta","schermo-sveglio":false,"volta":11}

@@ -1,40 +1,40 @@
-1599.6172 F 48
-1599.6839 F 47
-1599.8005 F 53
-1599.9155 G fascia -1 riceve? accesa true spenta false rett (359.8500000000001, 119.16666666666666, 38.0, 105.18465914023201) dito (110.0, 430.0) dentro false foglio false stato 0
-1599.9157 G fascia 1 riceve? accesa false spenta false rett (0.0, 0.0, 0.0, 0.0) dito (110.0, 430.0) dentro false foglio false stato 0
-1599.8727 T giu 110.0 430.0 arrivato 1599.9173
-1599.9352 F 66
-1599.9851 F 50
-1600.0633 F 78
-1600.1181 F 55
-1600.1727 T su 300.0 430.0 arrivato 1600.1974
-1600.1975 M 11
-1600.2841 F 57
-1600.3506 F 47
-1600.4173 F 46
-1600.4839 F 48
-1600.6172 F 50
-1600.7006 F 67
-1600.7673 F 45
-1600.8339 F 50
-1600.8639 G fascia -1 riceve? accesa true spenta false rett (359.8500000000001, 119.16666666666666, 38.0, 105.18465914023201) dito (196.66666666666666, 96.0) dentro false foglio false stato 0
-1600.8642 G fascia 1 riceve? accesa false spenta false rett (0.0, 0.0, 0.0, 0.0) dito (196.66666666666666, 96.0) dentro false foglio false stato 0
-1600.8479 T giu 196.7 96.0 arrivato 1600.8667
-1600.8845 F 51
-1600.9145 T su 196.7 96.0 arrivato 1600.9679
-1600.9680 M 0
-1600.9684 P tick
-1600.9706 F 53
-1601.0173 F 47
-1601.1006 F 65
-1601.2007 F 73
-1601.2839 F 59
-1601.4174 F 48
-1601.5006 F 67
-1601.5672 F 50
-1601.6340 F 48
-1601.7339 F 50
-1601.7839 F 50
-1602.1173 F 48
-1602.2459 E {"apre-ms":161,"cielo-fermo":true,"come":"a voce","fermo-max-ms":211,"fotogrammi-dopo":34,"ok":true,"presa":true,"prova":"cielo-foto-sopra","torna-ms":0}
+1656.4007 F 72
+1656.5719 F 109
+1656.6172 F 46
+1656.7009 F 84
+1656.7674 F 66
+1656.8825 F 115
+1656.8824 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezOcchi n1 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,0
+1656.9561 F 74
+1657.0822 F 126
+1657.1673 F 50
+1657.2507 F 50
+1657.3173 F 48
+1657.5325 F 82
+1657.6448 G fascia -1 riceve? accesa true spenta false rett (359.8500000000001, 119.16666666666666, 38.0, 105.18465914023201) dito (280.0, 480.0) dentro false foglio false stato 0
+1657.6450 G fascia 1 riceve? accesa false spenta false rett (0.0, 0.0, 0.0, 0.0) dito (280.0, 480.0) dentro false foglio false stato 0
+1657.6239 T giu 280.0 480.0 arrivato 1657.6463
+1657.6520 F 85
+1657.7572 T su 120.0 480.0 arrivato 1657.7688
+1657.7689 M 3
+1657.7717 F 120
+1657.8389 F 51
+1657.9006 F 62
+1657.9839 F 58
+1658.3210 F 337
+1658.3673 F 46
+1658.4430 G fascia -1 riceve? accesa true spenta false rett (359.8500000000001, 119.16666666666666, 38.0, 105.18465914023201) dito (359.66666666666663, 81.0) dentro false foglio false stato 0
+1658.4433 G fascia 1 riceve? accesa false spenta false rett (0.0, 0.0, 0.0, 0.0) dito (359.66666666666663, 81.0) dentro false foglio false stato 0
+1658.4308 T giu 359.7 81.0 arrivato 1658.4452
+1658.4975 T su 359.7 81.0 arrivato 1658.5156
+1658.5156 M 0
+1658.5184 P tick
+1658.6543 F 170
+1658.6542 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
+1658.7012 F 47
+1658.7674 F 66
+1658.8174 F 50
+1658.9007 F 50
+1659.0007 F 76
+1659.2339 F 117
+1659.3395 E {"chiusa-ms":0,"comando":false,"fermo-max-ms":337,"ok":false,"prova":"cielo-venti-storta","schermo-sveglio":false,"volta":11}
