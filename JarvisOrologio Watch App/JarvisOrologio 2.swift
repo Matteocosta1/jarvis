@@ -782,6 +782,7 @@ final class JarvisOrologio: NSObject, ObservableObject {
         liberaProssima = false                           // 12 nov (P5): la frase che arriva adesso è chiesta
         inizioUltimaFrase = Date()                       // 12.0 (10)
         provaSilenziosa = nil
+        if ProvaPolso.accesa { return }                       // banco: il microfono non si chiede
         guard await AVAudioApplication.requestRecordPermission() else {
             stato = "Mi serve il microfono, Sir: lo attivi in Impostazioni › Privacy e sicurezza › Microfono."
             return

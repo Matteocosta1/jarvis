@@ -15,6 +15,9 @@ struct JarvisOrologioApp: App {
         WindowGroup {
             VistaOrologio()
                 .environmentObject(jarvis)
+                #if DEBUG && targetEnvironment(simulator)
+                .task { ProvaPolso.condivisa.parti() }                       // banco dell'orologio: mai nell'app vera
+                #endif
                 .onOpenURL { url in
                     // jarvis://ascolta arriva dalla complicazione sul quadrante
                     if url.host == "ascolta" { jarvis.ascoltaDaComplicazione() }

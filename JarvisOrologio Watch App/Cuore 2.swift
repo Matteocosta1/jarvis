@@ -47,6 +47,7 @@ final class Cuore: NSObject, ObservableObject {
             UNNotificationCategory(identifier: "ALLARME_CUORE", actions: [annulla], intentIdentifiers: [], options: [])
         ])
         Task {
+            if ProvaPolso.accesa { return }                                    // banco: niente fogli di iOS sopra le fotografie
             _ = try? await UNUserNotificationCenter.current().requestAuthorization(options: [.alert, .sound])
             guard await Cuore.autorizza() else { return }
             Cuore.negozio.execute(Cuore.queryOsservatore())
