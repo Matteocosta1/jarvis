@@ -1,40 +1,40 @@
-2139.9894 T giu 380.0 548.0 arrivato 2140.0041
-2140.0560 T su 380.0 548.0 arrivato 2140.0676
-2140.0677 M 0
-2141.4258 E {"dopo-un-secondo":"Rigel","dove":[366.19999999999999,541.89999999999998],"nome":"Rigel","ok":true,"preso":"Rigel","prova":"cielo-nome"}
-2142.0699 G fascia -1 riceve? accesa true spenta false rett (359.8500000000001, 119.16666666666666, 38.0, 105.18465914023201) dito (209.33333333333331, 456.66666666666663) dentro false foglio false stato 0
-2142.0700 G fascia 1 riceve? accesa false spenta false rett (0.0, 0.0, 0.0, 0.0) dito (209.33333333333331, 456.66666666666663) dentro false foglio false stato 0
-2142.0651 T giu 209.3 456.7 arrivato 2142.0709
-2142.1317 T su 209.3 456.7 arrivato 2142.1508
-2142.1508 M 0
-2143.4750 E {"dopo-un-secondo":"Betelgeuse","dove":[184.5,450.60000000000002],"nome":"Betelgeuse","ok":true,"preso":"Betelgeuse","prova":"cielo-nome"}
-2144.1358 G fascia -1 riceve? accesa true spenta false rett (359.8500000000001, 119.16666666666666, 38.0, 105.18465914023201) dito (332.3333333333333, 265.0) dentro false foglio false stato 0
-2144.1359 G fascia 1 riceve? accesa false spenta false rett (0.0, 0.0, 0.0, 0.0) dito (332.3333333333333, 265.0) dentro false foglio false stato 0
-2144.1212 T giu 332.3 265.0 arrivato 2144.1365
-2144.1879 T su 332.3 265.0 arrivato 2144.2008
-2144.2008 M 0
-2145.5574 E {"dopo-un-secondo":"Aldebaran","dove":[310.19999999999999,259],"nome":"Aldebaran","ok":true,"preso":"Aldebaran","prova":"cielo-nome"}
-2147.1197 G fascia -1 riceve? accesa true spenta false rett (359.8500000000001, 119.16666666666666, 38.0, 105.18465914023201) dito (306.66666666666663, 443.0) dentro false foglio false stato 0
-2147.1198 G fascia 1 riceve? accesa false spenta false rett (0.0, 0.0, 0.0, 0.0) dito (306.66666666666663, 443.0) dentro false foglio false stato 0
-2147.1155 T giu 306.7 443.0 arrivato 2147.1204
-2147.1822 T su 306.7 443.0 arrivato 2147.2009
-2147.2009 M 0
-2148.5150 E {"dopo-un-secondo":"Polluce","dove":[287.30000000000001,437.10000000000002],"nome":"Polluce","ok":true,"preso":"Polluce","prova":"cielo-nome"}
-2150.7027 G fascia -1 riceve? accesa true spenta false rett (359.8500000000001, 119.16666666666666, 38.0, 105.18465914023201) dito (250.66666666666666, 445.66666666666663) dentro false foglio false stato 0
-2150.7028 G fascia 1 riceve? accesa false spenta false rett (0.0, 0.0, 0.0, 0.0) dito (250.66666666666666, 445.66666666666663) dentro false foglio false stato 0
-2150.6976 T giu 250.7 445.7 arrivato 2150.7033
-2150.7643 T su 250.7 445.7 arrivato 2150.7675
-2150.7675 M 0
-2152.0896 E {"dopo-un-secondo":"Alpherg","dove":[231.30000000000001,439.60000000000002],"nome":"Alpherg","ok":true,"preso":"Alpherg","prova":"cielo-nome"}
-2152.7193 G fascia -1 riceve? accesa true spenta false rett (359.8500000000001, 119.16666666666666, 38.0, 105.18465914023201) dito (216.66666666666666, 300.0) dentro false foglio false stato 0
-2152.7194 G fascia 1 riceve? accesa false spenta false rett (0.0, 0.0, 0.0, 0.0) dito (216.66666666666666, 300.0) dentro false foglio false stato 0
-2152.7100 T giu 216.7 300.0 arrivato 2152.7202
-2152.7767 T su 216.7 300.0 arrivato 2152.7845
-2152.7846 M 0
-2154.1527 E {"dopo-un-secondo":"Ariete","dove":[193.90000000000001,291.60000000000002],"nome":"Ariete","ok":true,"preso":"Ariete","prova":"cielo-nome"}
-2154.7858 G fascia -1 riceve? accesa true spenta false rett (359.8500000000001, 119.16666666666666, 38.0, 105.18465914023201) dito (217.0, 307.66666666666663) dentro false foglio false stato 0
-2154.7859 G fascia 1 riceve? accesa false spenta false rett (0.0, 0.0, 0.0, 0.0) dito (217.0, 307.66666666666663) dentro false foglio false stato 0
-2154.7700 T giu 217.0 307.7 arrivato 2154.7866
-2154.8365 T su 217.0 307.7 arrivato 2154.8509
-2154.8509 M 0
-2156.2113 E {"dopo-un-secondo":"Hamal","dove":[203.19999999999999,301.80000000000001],"nome":"Hamal","ok":true,"preso":"Hamal","prova":"cielo-nome"}
+2194.8218 T giu 57.0 665.7 arrivato 2194.8387
+2194.8885 T su 57.0 665.7 arrivato 2194.9009
+2194.9009 M 0
+2195.4089 E {"agganciato":"Orione","aperto":false,"dove":"sopra il primo","ok":true,"prova":"cielo-spazi"}
+2195.4360 G fascia -1 riceve? accesa true spenta false rett (359.8500000000001, 119.16666666666666, 38.0, 105.18465914023201) dito (335.66666666666663, 719.6666666666666) dentro false foglio false stato 0
+2195.4361 G fascia 1 riceve? accesa false spenta false rett (0.0, 0.0, 0.0, 0.0) dito (335.66666666666663, 719.6666666666666) dentro false foglio false stato 0
+2195.4238 T giu 335.7 719.7 arrivato 2195.4369
+2195.4904 T su 335.7 719.7 arrivato 2195.5012
+2195.5013 M 0
+2195.5019 P tick
+2196.0366 E {"agganciato":"Orione","aperto":true,"dove":"accanto alla freccia","ok":true,"prova":"cielo-spazi"}
+2197.2339 F 48
+2197.4005 F 49
+2198.8339 F 50
+2199.5361 E {"aperto":508.30000000000001,"attesa-ms":0,"chiuso":582.29999999999995,"ok":true,"prova":"cielo-di-corsa","riaperto":529.29999999999995,"richiuso":582.29999999999995}
+2199.7506 F 47
+2201.5714 E {"aperto":525.70000000000005,"attesa-ms":10,"chiuso":582.29999999999995,"ok":true,"prova":"cielo-di-corsa","riaperto":529.29999999999995,"richiuso":582.29999999999995}
+2203.6028 E {"aperto":525.70000000000005,"attesa-ms":30,"chiuso":582.29999999999995,"ok":true,"prova":"cielo-di-corsa","riaperto":529.29999999999995,"richiuso":582.29999999999995}
+2205.6781 E {"aperto":525.70000000000005,"attesa-ms":60,"chiuso":582.29999999999995,"ok":true,"prova":"cielo-di-corsa","riaperto":529.29999999999995,"richiuso":582.29999999999995}
+2207.1006 F 47
+2207.7909 E {"aperto":525.70000000000005,"attesa-ms":100,"chiuso":582.29999999999995,"ok":true,"prova":"cielo-di-corsa","riaperto":529.29999999999995,"richiuso":582.29999999999995}
+2209.2839 F 48
+2209.9529 E {"aperto":525.70000000000005,"attesa-ms":140,"chiuso":582.29999999999995,"ok":true,"prova":"cielo-di-corsa","riaperto":529.29999999999995,"richiuso":582.29999999999995}
+2210.6889 F 62
+2211.4005 F 62
+2211.5339 F 57
+2212.1929 E {"aperto":525.70000000000005,"attesa-ms":180,"chiuso":582.29999999999995,"ok":true,"prova":"cielo-di-corsa","riaperto":529.29999999999995,"richiuso":582.29999999999995}
+2214.4233 E {"aperto":525.70000000000005,"attesa-ms":240,"chiuso":582.29999999999995,"ok":true,"prova":"cielo-di-corsa","riaperto":529.29999999999995,"richiuso":582.29999999999995}
+2216.7054 E {"aperto":525.70000000000005,"attesa-ms":300,"chiuso":582.29999999999995,"ok":true,"prova":"cielo-di-corsa","riaperto":529.29999999999995,"richiuso":582.29999999999995}
+2217.7037 F 53
+2217.7606 F 57
+2217.7900 E {"elenco":"Stelle","nota":"sta tutto senza scorrere","ok":true,"prova":"cielo-scorre","voci":12}
+2217.8210 G fascia -1 riceve? accesa true spenta false rett (359.8500000000001, 119.16666666666666, 38.0, 105.18465914023201) dito (80.0, 590.6666666666666) dentro false foglio false stato 0
+2217.8211 G fascia 1 riceve? accesa false spenta false rett (0.0, 0.0, 0.0, 0.0) dito (80.0, 590.6666666666666) dentro false foglio false stato 0
+2217.8038 T giu 80.0 590.7 arrivato 2217.8219
+2217.8701 T su 80.0 590.7 arrivato 2217.8847
+2217.8847 M 0
+2217.8852 P tick
+2218.4060 V Ecco Sirio, Sir, nel Cane Maggiore.
+2218.7328 E {"aperto":false,"detto":"Ecco Sirio, Sir, nel Cane Maggiore.","elenco":"Stelle","ms":333,"ok":true,"preso":"Sirio","prova":"cielo-vai","voce":"Sirio"}
