@@ -1454,3 +1454,15 @@
 3886.9073 E {"davanti":"Telefono","prova":"censimento","reparto":"telefono"}
 3892.3132 E {"davanti":"Diario","prova":"censimento","reparto":"diario"}
 3897.9298 E {"davanti":"Confidente","prova":"censimento","reparto":"confidente"}
+3903.4769 E {"davanti":"Ricordi","prova":"censimento","reparto":"ricordi"}
+3910.1495 E {"davanti":"Foto","prova":"censimento","reparto":"foto"}
+3915.9071 E {"davanti":"Interprete","prova":"censimento","reparto":"interprete"}
+3922.6214 E {"davanti":"Bea","prova":"censimento","reparto":"bea"}
+3929.8875 E {"davanti":"Serata","prova":"censimento","reparto":"serata"}
+3937.4129 E {"davanti":"Musica","prova":"censimento","reparto":"musica"}
+3943.2759 E {"davanti":"Workshop","prova":"censimento","reparto":"app"}
+3948.7583 E {"davanti":"Obiettivi","prova":"censimento","reparto":"obiettivi"}
+3954.9109 E {"davanti":"Satellite","prova":"censimento","reparto":"satellite"}
+3960.3302 E {"davanti":"Wiretap","prova":"censimento","reparto":"wiretap"}
+3967.7809 E {"davanti":"Shazam","prova":"censimento","reparto":"shazam"}
+3973.6362 E {"davanti":"GitHub","prova":"censimento","reparto":"github"}
