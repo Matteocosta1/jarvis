@@ -264,3 +264,27 @@
 804.4693 V [seguito] Orione, Sir. Le tre stelle in fila sono la sua cintura.
 806.4263 E {"cielo":"normale · la stessa · tab 00","cielo-girato":0,"fermo-max-ms":79,"fermo-meteo-ms":50,"meteo":"normale · la stessa · tab 00","mossa":"su, poco","ok":true,"prova":"cielo-pagine","un-altra-dietro":true}
 807.6359 E {"chiusa-ms":116,"come":"tutto insieme","fermo-ms":116,"ok":true,"prova":"cielo-chiusura","spento-ms":1199}
+817.7983 E {"a-mano":true,"agganciato":"Orione","apertura-ms":515,"bussola":false,"dalla-frase-ms":788,"frase":"guarda il cielo","ok":true,"presa":true,"prova":"cielo-pagine-apre"}
+817.8156 V [seguito] Orione, Sir. Le tre stelle in fila sono la sua cintura.
+820.3962 E {"cielo":"sfoglio · la stessa · tab 00","cielo-girato":0,"fermo-max-ms":113,"fermo-meteo-ms":93,"meteo":"sfoglio · la stessa · tab 00","mossa":"su, fermo a metà","ok":true,"prova":"cielo-pagine","un-altra-dietro":true}
+822.1728 E {"chiusa-ms":0,"come":"tutto insieme","fermo-ms":27,"ok":true,"prova":"cielo-chiusura","spento-ms":27}
+831.1813 E {"a-mano":true,"agganciato":"Orione","apertura-ms":524,"bussola":false,"dalla-frase-ms":787,"frase":"guarda il cielo","ok":true,"presa":true,"prova":"cielo-pagine-apre"}
+831.2189 V [seguito] Orione, Sir. Le tre stelle in fila sono la sua cintura.
+833.1325 E {"cielo":"normale · nessuna · tab 00","cielo-girato":0,"fermo-max-ms":112,"fermo-meteo-ms":302,"meteo":"normale · nessuna · tab 00","mossa":"su, lanciato","ok":true,"prova":"cielo-pagine","un-altra-dietro":true}
+834.3405 E {"chiusa-ms":0,"come":"tutto insieme","fermo-ms":38,"ok":true,"prova":"cielo-chiusura","spento-ms":38}
+840.4315 E {"a-mano":true,"agganciato":"Orione","apertura-ms":516,"bussola":false,"dalla-frase-ms":819,"frase":"guarda il cielo","ok":true,"presa":true,"prova":"cielo-pagine-apre"}
+840.4324 V [seguito] Orione, Sir. Le tre stelle in fila sono la sua cintura.
+841.9745 E {"cielo":"normale · la stessa · tab 00","cielo-girato":48.799999999999997,"fermo-max-ms":33,"fermo-meteo-ms":22,"meteo":"normale · la stessa · tab 00","mossa":"dal bordo destro","ok":true,"prova":"cielo-pagine","un-altra-dietro":false}
+843.1934 E {"chiusa-ms":79,"come":"tutto insieme","fermo-ms":79,"ok":true,"prova":"cielo-chiusura","spento-ms":1218}
+849.3129 E {"a-mano":true,"agganciato":"Orione","apertura-ms":537,"bussola":false,"dalla-frase-ms":846,"frase":"guarda il cielo","ok":true,"presa":true,"prova":"cielo-pagine-apre"}
+849.3520 V [seguito] Orione, Sir. Le tre stelle in fila sono la sua cintura.
+850.8241 E {"cielo":"normale · la stessa · tab 00","cielo-girato":49.5,"fermo-max-ms":35,"fermo-meteo-ms":21,"meteo":"normale · la stessa · tab 00","mossa":"dal bordo sinistro","ok":true,"prova":"cielo-pagine","un-altra-dietro":false}
+852.0317 E {"chiusa-ms":89,"come":"tutto insieme","fermo-ms":89,"ok":true,"prova":"cielo-chiusura","spento-ms":1169}
+858.2791 E {"a-mano":true,"agganciato":"Orione","apertura-ms":519,"bussola":false,"dalla-frase-ms":823,"frase":"guarda il cielo","ok":true,"presa":true,"prova":"cielo-pagine-apre"}
+858.3137 V [seguito] Orione, Sir. Le tre stelle in fila sono la sua cintura.
+859.9533 E {"cielo":"normale · la stessa · tab 00","cielo-girato":3,"fermo-max-ms":34,"fermo-meteo-ms":21,"meteo":"normale · la stessa · tab 00","mossa":"dal bordo, poco","ok":true,"prova":"cielo-pagine","un-altra-dietro":false}
+861.1641 E {"chiusa-ms":78,"come":"tutto insieme","fermo-ms":78,"ok":true,"prova":"cielo-chiusura","spento-ms":1190}
+867.3801 E {"a-mano":true,"agganciato":"Orione","apertura-ms":547,"bussola":false,"dalla-frase-ms":868,"frase":"guarda il cielo","ok":true,"presa":true,"prova":"cielo-pagine-apre"}
+867.4164 V [seguito] Orione, Sir. Le tre stelle in fila sono la sua cintura.
+868.8982 E {"cielo":"normale · la stessa · tab 01","cielo-girato":0,"fermo-max-ms":46,"fermo-meteo-ms":32,"meteo":"normale · la stessa · tab 01","mossa":"dal bordo in alto","ok":true,"prova":"cielo-pagine","un-altra-dietro":false}
+870.1008 E {"chiusa-ms":99,"come":"tutto insieme","fermo-ms":99,"ok":true,"prova":"cielo-chiusura","spento-ms":1163}

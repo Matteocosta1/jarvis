@@ -1,40 +1,40 @@
-797.1172 F 57
-797.1171 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezMeteo n2 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
-797.4847 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezMeteo n2 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,0
-797.7005 F 49
-798.7702 G fascia -1 riceve? accesa true spenta false rett (359.8500000000001, 119.16666666666666, 38.0, 105.18465914023201) dito (196.0, 786.0) dentro false foglio false stato 0
-798.7703 G fascia 1 riceve? accesa false spenta false rett (0.0, 0.0, 0.0, 0.0) dito (196.0, 786.0) dentro false foglio false stato 0
-798.7553 T giu 196.0 786.0 arrivato 798.7713
-798.8906 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezMeteo n2 navtira bor0.00 P1.00 riv0.00 ks0 si0 fa105,0
-798.9513 F 50
-799.0679 F 50
-799.2053 T su 196.0 752.0 arrivato 799.2179
-799.2180 M 20
-799.7680 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezMeteo n2 navnormale bor0.00 P1.00 riv0.00 ks0 si0 fa105,0
-800.2768 F 76
-800.2768 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 navnormale bor0.00 P1.00 riv0.00 ks0 si0 fa105,230
-801.8866 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezCosti n1 navnormale bor0.00 P1.00 riv0.00 ks0 si0 fa105,230
-802.3021 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezCosti n1 navnormale bor0.00 P1.00 riv0.00 ks0 si0 fa105,0
-803.2254 F 121
-803.2254 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezOcchi n2 navnormale bor0.00 P1.00 riv0.00 ks0 si0 fa105,0
-803.9023 F 101
-804.4312 E {"a-mano":true,"agganciato":"Orione","apertura-ms":532,"bussola":false,"dalla-frase-ms":824,"frase":"guarda il cielo","ok":true,"presa":true,"prova":"cielo-pagine-apre"}
-804.4693 V [seguito] Orione, Sir. Le tre stelle in fila sono la sua cintura.
-804.9523 F 79
-804.9853 G fascia -1 riceve? accesa true spenta false rett (359.8500000000001, 119.16666666666666, 38.0, 105.18465914023201) dito (196.0, 786.0) dentro false foglio false stato 0
-804.9855 G fascia 1 riceve? accesa false spenta false rett (0.0, 0.0, 0.0, 0.0) dito (196.0, 786.0) dentro false foglio false stato 0
-804.9634 T giu 196.0 786.0 arrivato 804.9888
-805.0038 F 51
-805.1209 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezOcchi n2 navtira bor0.00 P1.00 riv0.00 ks0 si0 fa105,0
-805.2174 F 76
-805.3110 F 50
-805.3576 F 47
-805.4078 F 50
-805.4134 T su 196.0 752.0 arrivato 805.4245
-805.4245 M 16
-806.0017 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezOcchi n2 navnormale bor0.00 P1.00 riv0.00 ks0 si0 fa105,0
-806.0522 F 50
-806.4263 E {"cielo":"normale · la stessa · tab 00","cielo-girato":0,"fermo-max-ms":79,"fermo-meteo-ms":50,"meteo":"normale · la stessa · tab 00","mossa":"su, poco","ok":true,"prova":"cielo-pagine","un-altra-dietro":true}
-806.5258 F 108
-806.5258 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 navnormale bor0.00 P1.00 riv0.00 ks0 si0 fa105,230
-807.6359 E {"chiusa-ms":116,"come":"tutto insieme","fermo-ms":116,"ok":true,"prova":"cielo-chiusura","spento-ms":1199}
+863.5845 G fascia -1 stato 3 t (-200.0, 0.0) v (-1167.999938965797, 0.0) fatto true
+863.7839 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al11 as1.00 sezMeteo n1 navnormale bor0.00 P1.00 riv0.00 ks0 si0 fa0,0
+864.3801 F 63
+864.3801 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 navnormale bor0.00 P1.00 riv0.00 ks0 si0 fa105,230
+866.1013 F 108
+866.1013 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezOcchi n1 navnormale bor0.00 P1.00 riv0.00 ks0 si0 fa105,230
+866.4477 F 54
+866.4947 F 47
+866.5300 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezOcchi n1 navnormale bor0.00 P1.00 riv0.00 ks0 si0 fa105,0
+866.7229 F 51
+866.8491 F 69
+867.3801 E {"a-mano":true,"agganciato":"Orione","apertura-ms":547,"bussola":false,"dalla-frase-ms":868,"frase":"guarda il cielo","ok":true,"presa":true,"prova":"cielo-pagine-apre"}
+867.4164 V [seguito] Orione, Sir. Le tre stelle in fila sono la sua cintura.
+867.8024 F 52
+867.9204 G fascia -1 riceve? accesa true spenta false rett (359.8500000000001, 119.16666666666666, 38.0, 105.18465914023201) dito (389.0, 200.0) dentro true foglio false stato 0
+867.9206 G fascia 1 riceve? accesa false spenta false rett (0.0, 0.0, 0.0, 0.0) dito (389.0, 200.0) dentro false foglio false stato 0
+867.9090 T giu 389.0 200.0 arrivato 867.9211
+867.9344 G fascia -1 comincia? t (-18.333343505859375, 0.0) translation (-8.333343505859375, 0.0) v (-1100.000610352563, 0.0) lavoro false
+867.9401 G fascia -1 stato 1 t (-18.333343505859375, 0.0) v (-1100.000610352563, 0.0) fatto false
+867.9514 G fascia -1 stato 2 t (-39.333343505859375, 0.0) v (-1132.0004882822795, 0.0) fatto false
+867.9519 G fascia -1 stato 2 t (-39.333343505859375, 0.0) v (-1132.0004882822795, 0.0) fatto true
+867.9520 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al11 as1.00 sezOcchi n1 navnormale bor0.00 P1.00 riv0.00 ks0 si0 fa105,0
+867.9978 G fascia -1 stato 2 t (-74.66667175292969, 0.0) v (-1219.9999694835315, 0.0) fatto true
+867.9978 F 46
+868.0069 G fascia -1 stato 2 t (-98.66667175292969, 0.0) v (-1135.9998779307207, 0.0) fatto true
+868.0189 G fascia -1 stato 2 t (-100.0, 0.0) v (-1167.999938965906, 0.0) fatto true
+868.0344 G fascia -1 stato 2 t (-124.66667175292969, 0.0) v (-359.99981689283953, 0.0) fatto true
+868.0513 G fascia -1 stato 2 t (-148.6666717529297, 0.0) v (-1472.0002441338875, 0.0) fatto true
+868.0681 G fascia -1 stato 2 t (-150.0, 0.0) v (-1167.999938965906, 0.0) fatto true
+868.0846 G fascia -1 stato 2 t (-174.6666717529297, 0.0) v (-359.9998168948586, 0.0) fatto true
+868.1011 G fascia -1 stato 2 t (-198.6666717529297, 0.0) v (-1472.0002441419638, 0.0) fatto true
+868.1185 G fascia -1 stato 2 t (-200.0, 0.0) v (-1168.1539262680571, 0.0) fatto true
+868.1089 T su 189.0 200.0 arrivato 868.1190
+868.1190 M 11
+868.1197 G fascia -1 stato 3 t (-200.0, 0.0) v (-1168.1539262680571, 0.0) fatto true
+868.3338 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al11 as1.00 sezOcchi n1 navnormale bor0.00 P1.00 riv0.00 ks0 si0 fa0,0
+868.8982 E {"cielo":"normale · la stessa · tab 01","cielo-girato":0,"fermo-max-ms":46,"fermo-meteo-ms":32,"meteo":"normale · la stessa · tab 01","mossa":"dal bordo in alto","ok":true,"prova":"cielo-pagine","un-altra-dietro":false}
+868.9826 F 99
+868.9826 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 navnormale bor0.00 P1.00 riv0.00 ks0 si0 fa105,230
+870.1008 E {"chiusa-ms":99,"come":"tutto insieme","fermo-ms":99,"ok":true,"prova":"cielo-chiusura","spento-ms":1163}
