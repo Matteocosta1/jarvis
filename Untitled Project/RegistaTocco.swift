@@ -26,6 +26,36 @@ struct GanciTocco {
     let sistemi: () -> Bool
 }
 
+/// La guardia dei blocchi (29 dic sera: in un giro l'app è rimasta ferma 14,8 secondi chiudendo la tastiera, e non si sapeva su cosa). Un filo a parte
+/// guarda se quello principale batte ancora: fermo da più di due secondi lascia un segno, e il Mac fotografa cosa stanno facendo i fili dell'app.
+nonisolated final class BattitoPrincipale: @unchecked Sendable {
+    static let solo = BattitoPrincipale()
+    private let serratura = NSLock()
+    private var ultimo = CACurrentMediaTime(), segnato = false
+    private var orologio: (any DispatchSourceTimer)?
+
+    func batte() {
+        serratura.lock()
+        ultimo = CACurrentMediaTime()
+        segnato = false
+        serratura.unlock()
+    }
+    func parti(_ cartella: URL) {
+        let segno = cartella.appendingPathComponent("bloccato.txt")
+        let t = DispatchSource.makeTimerSource(queue: DispatchQueue(label: "banco.guardia", qos: .userInitiated))
+        t.schedule(deadline: .now() + 2, repeating: 0.2)
+        t.setEventHandler { [self] in
+            serratura.lock()
+            let fermo = CACurrentMediaTime() - ultimo, nuovo = fermo > 2 && !segnato
+            if nuovo { segnato = true }
+            serratura.unlock()
+            if nuovo { try? Data(String(format: "%.1f", fermo).utf8).write(to: segno) }
+        }
+        t.resume()
+        orologio = t
+    }
+}
+
 final class RegistaTocco: NSObject, ObservableObject {
     static let condiviso = RegistaTocco()
     static let acceso: Bool = UserDefaults.standard.bool(forKey: "bancoTocco")
@@ -127,6 +157,7 @@ final class RegistaTocco: NSObject, ObservableObject {
         if ultimoFotogramma > 0, ora - ultimoFotogramma > 0.045 { segna("F", String(format: "%.0f", (ora - ultimoFotogramma) * 1000)) }
         if ultimoFotogramma > 0 { Self.fermoMax = max(Self.fermoMax, ora - ultimoFotogramma) }
         ultimoFotogramma = ora
+        BattitoPrincipale.solo.batte()
         if Self.guardaTab, let g = ganci {
             let q = TabDaParte.condivise
             Self.strisce.append((t: ora, alta: q.alta, bassa: q.bassa, via: q.viaBassa, viva: g.palco.ruota.vivo))
@@ -338,6 +369,7 @@ final class RegistaTocco: NSObject, ObservableObject {
         l.preferredFrameRateRange = CAFrameRateRange(minimum: 60, maximum: 120, preferred: 120)
         l.add(to: .main, forMode: .common)
         collegamento = l
+        BattitoPrincipale.solo.parti(Self.cartella)
         w.addGestureRecognizer(SpiaDita())
         Task { await giro() }
     }
