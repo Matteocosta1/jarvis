@@ -523,7 +523,7 @@ final class ScenaCielo {
     private var presa = V3(1, 0, 0), ditoOra = P2(0, 0), strada: [(t: Double, az: Double, alt: Double)] = []
 
     /// La direzione (nord, ovest, alto) che sta sotto un punto dello schermo.
-    private func raggio(_ q: P2) -> V3 { (cam.F + cam.R * ((q.x - W / 2) / cam.f) - cam.U * ((q.y - H / 2) / cam.f)).unitario }
+    func raggio(_ q: P2) -> V3 { (cam.F + cam.R * ((q.x - W / 2) / cam.f) - cam.U * ((q.y - H / 2) / cam.f)).unitario }
     /// Dove guardare perché il punto di cielo preso stia sotto il dito.
     private func tieniSotto() {
         let x = (ditoOra.x - W / 2) / cam.f, y = -(ditoOra.y - H / 2) / cam.f, l = (x * x + y * y + 1).squareRoot(), c = cos(rollio), s = sin(rollio)

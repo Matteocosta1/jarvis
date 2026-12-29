@@ -245,6 +245,8 @@ final class RegistaTocco: NSObject, ObservableObject {
         }
         return ["passi": v.count, "indietro": (indietro * 10).rounded() / 10, "cambi": cambi, "valori": v.prefix(26).map { ($0 * 10).rounded() / 10 }]
     }
+    /// 29 dic · CIELO: ogni fotogramma del cielo (quanto è durato, quanto doveva, il lavoro dell'app, se il cielo si muoveva).
+    static var misureCielo: [(dt: Double, atteso: Double, lavoro: Double, svelto: Bool)] = []
     /// 28 dic: quanto le due tab si fanno da parte, a ogni fotogramma (la alta sparita, la bassa piccola, la bassa sparita, la ruota accesa).
     static var strisce: [(t: Double, alta: Double, bassa: Double, via: Double, viva: Bool)] = []
     static var guardaTab = false
@@ -388,6 +390,9 @@ final class RegistaTocco: NSObject, ObservableObject {
             case "tendina": await provaTendina()
             case "censimento": await censimento()
             case "griglia": await provaGriglia()
+            case "cielo": await provaCielo()
+            case "cielofoto": await provaCieloFoto()
+            case let q where q.hasPrefix("cielo-"): await provaCieloUno(String(q.dropFirst(6)))
             default: segna("I", "prova sconosciuta " + p)
             }
             segna("I", String(format: "finita %@ in %.1f s, fotogrammi %d", p, CACurrentMediaTime() - t0, fotogrammi))

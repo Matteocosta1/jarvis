@@ -1536,7 +1536,7 @@ extension RegistaTocco {
         }
         await pulito()
     }
-    private func listaIn(_ r: CGRect) -> UIScrollView? {
+    func listaIn(_ r: CGRect) -> UIScrollView? {
         guard let w = FasciaAlta.finestra else { return nil }
         var trovate: [UIScrollView] = []
         func cerca(_ v: UIView) {

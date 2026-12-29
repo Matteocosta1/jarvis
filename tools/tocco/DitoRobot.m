@@ -145,6 +145,7 @@ static void scorri(id<XCUIElementSnapshot> n, int livello, NSMutableArray *righe
     _molla = [[XCUIApplication alloc] initWithBundleIdentifier:@"com.apple.springboard"];
     _app = [[XCUIApplication alloc] initWithBundleIdentifier:@"it.discosizer.jarvis"];
     _app.launchArguments = @[@"-bancoTocco", @"1", @"-bancoCartella", kCartella, @"-indirizzo", @"http://127.0.0.1:9/functions/v1/jarvis"];
+    _app.launchEnvironment = @{@"TZ": @"Europe/Rome"};                                   // 29 dic: gli orari come a Milano (i Mac di GitHub sono a Londra)
     segna(@"lancio l'app");
     [_app launch];
     segna(@"app lanciata");

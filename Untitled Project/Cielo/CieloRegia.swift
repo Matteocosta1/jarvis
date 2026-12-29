@@ -76,12 +76,19 @@ final class RegiaCielo: NSObject, ObservableObject, CLLocationManagerDelegate {
     private var nuvole: VoceCielo?, nuvoleAlle = 0.0
     /// Il pannello è aperto (o si sta aprendo), e il tasto toccato quando il cielo non era ancora pronto.
     private var apertoOra = false, daAprire: PannelloCieloVivo.Tasto?
-    private var bordoAlto = 130.0, bordoBasso = 600.0
+    var bordoAlto = 130.0, bordoBasso = 600.0
     /// L'ultima cosa l'ha chiesta a voce, non col dito. E lo schermo tenuto acceso da qui.
     private var aVoce = false, tengoAcceso = false
 
+    #if DEBUG
+    static weak var inUso: RegiaCielo?                        // banco del tocco (solo ramo claude/tocco)
+    static var sposta = 0.0
+    #endif
     override init() {
         super.init()
+        #if DEBUG
+        RegiaCielo.inUso = self
+        #endif
         posizione.delegate = self
         posizione.desiredAccuracy = kCLLocationAccuracyHundredMeters
         posizione.distanceFilter = 500
@@ -91,7 +98,11 @@ final class RegiaCielo: NSObject, ObservableObject, CLLocationManagerDelegate {
     @objc private func viaDallApp() { pausa(.sfondo, true) }
     @objc private func tornaNellApp() { pausa(.sfondo, false) }
 
+    #if DEBUG
+    private var adesso: Double { Date().timeIntervalSince1970 * 1000 + RegiaCielo.sposta }      // banco: la sera anche di giorno
+    #else
     private var adesso: Double { Date().timeIntervalSince1970 * 1000 }
+    #endif
     private var permesso: Bool { posizione.authorizationStatus == .authorizedWhenInUse || posizione.authorizationStatus == .authorizedAlways }
 
     // MARK: Prepararsi, accendere, spegnere
@@ -563,6 +574,9 @@ final class RegiaCielo: NSObject, ObservableObject, CLLocationManagerDelegate {
     private var misurati = 0.0, quanti = 0, persi = 0, buco = 0.0, lenti = 0, lavoroMax = 0.0, finestre = 0, hz = 120
 
     func misura(dt: Double, atteso: Double, svelto: Bool, lavoro: Double) {
+        #if DEBUG
+        if RegistaTocco.acceso { RegistaTocco.misureCielo.append((dt: dt, atteso: atteso, lavoro: lavoro, svelto: svelto)) }
+        #endif
         guard svelto, finestre < 6, dt < 1 else { return }
         misurati += dt
         quanti += 1

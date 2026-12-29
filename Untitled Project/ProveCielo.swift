@@ -1,0 +1,613 @@
+#if DEBUG && os(iOS)
+import AVFoundation
+import Combine
+import Foundation
+import QuartzCore
+import SwiftUI
+import UIKit
+
+// MARK: - IL BANCO DEL TOCCO · CIELO negli Occhi (29 dic 2026; solo ramo claude/tocco)
+// Sull'iPhone virtuale la fotocamera e la bussola non ci sono: il cielo si apre con la frase, come sul Mac, e si gira col dito. Le dita sono quelle
+// vere del simulatore; quello che è successo si legge dalla scena e dalla regia dell'app. Ogni riga ha «ok»: vero o falso.
+
+private struct Pezzo { let tipo: Int, nome: String, rett: CGRect }
+
+/// Numeri a caso sempre uguali: la scimmia rifà lo stesso giro.
+private struct Caso {
+    var s: UInt64
+    mutating func passo() -> Double { s = s &* 6364136223846793005 &+ 1442695040888963407; return Double((s >> 33) & 0xFFFFFF) / Double(0xFFFFFF) }
+    mutating func fra(_ a: Double, _ b: Double) -> Double { a + (b - a) * passo() }
+}
+
+extension RegistaTocco {
+    private var regia: RegiaCielo? { RegiaCielo.inUso }
+    private var scena: ScenaCielo? { RegiaCielo.inUso?.scena }
+    private var pannello: PannelloCieloVivo? { RegiaCielo.inUso?.pannello }
+
+    /// Aspetta che una cosa succeda: quanto ci ha messo (nil: mai).
+    @discardableResult
+    private func attendi(_ massimo: Double, _ f: () -> Bool) async -> Double? {
+        let t0 = CACurrentMediaTime()
+        while CACurrentMediaTime() - t0 < massimo {
+            if f() { return CACurrentMediaTime() - t0 }
+            await dormi(0.008)
+        }
+        return nil
+    }
+    private func ms(_ s: Double?) -> Int { s.map { Int(($0 * 1000).rounded()) } ?? -1 }
+    private func dieci(_ v: Double) -> Double { v.isFinite ? (v * 10).rounded() / 10 : -9999 }
+
+    /// JARVIS ha finito di parlare: solo allora una frase scritta vale come comando.
+    private func zitto() async {
+        guard let g = ganci else { return }
+        if await attendi(5, { g.jarvis.fase == .attesa }) == nil { g.jarvis.interrompi(); await attendi(3) { g.jarvis.fase == .attesa } }
+    }
+
+    private func censisci(_ nome: String) async -> [Pezzo] {
+        await comanda(["censimento": nome], attesa: 60)
+        guard let d = try? Data(contentsOf: Self.cartella.appendingPathComponent("censimento-\(nome).json")),
+              let v = try? JSONSerialization.jsonObject(with: d) as? [[String: Any]] else { return [] }
+        return v.compactMap { e in
+            guard let n = e["n"] as? String, let t = (e["t"] as? NSNumber)?.intValue, let f = (e["f"] as? [NSNumber])?.map({ $0.doubleValue }), f.count == 4 else { return nil }
+            return Pezzo(tipo: t, nome: n, rett: CGRect(x: f[0], y: f[1], width: f[2], height: f[3]))
+        }
+    }
+    private func tasto(_ v: [Pezzo], _ nome: String) -> CGRect? { v.first { $0.tipo == 9 && $0.nome == nome }?.rett }
+    private func centro(_ r: CGRect) -> CGPoint { CGPoint(x: r.midX, y: r.midY) }
+
+    private static let nomiTasti: [(PannelloCieloVivo.Tasto, String)] = [(.stelle, "Stelle"), (.pianeti, "Pianeti"), (.satelliti, "Satelliti"), (.costellazioni, "Costellazioni"),
+                                                                         (.eventi, "Eventi"), (.posizione, "Posizione"), (.mito, "Mito")]
+    private static let cerchi: [String] = ["Flash", "Etichette", "Ologramma", "Cerca", "Manda allo Studio", "Aereo", "Cielo"]
+
+    // MARK: aprire
+
+    @discardableResult
+    private func apriCielo(_ frase: String, _ prova: String) async -> Bool {
+        guard let g = ganci else { return false }
+        await zitto()
+        let t0 = CACurrentMediaTime()
+        let presa = g.jarvis.comandoScritto(frase)
+        let acceso = await attendi(15) { self.regia?.acceso == true }
+        let tAcceso = CACurrentMediaTime()
+        let pronto = await attendi(25) { self.scena?.pronta == true && self.regia?.risorse != nil }
+        let tPronto = CACurrentMediaTime()
+        regia?.parla = { t, seguito in RegistaTocco.condiviso.segna("V", (seguito ? "[seguito] " : "") + t); RegistaTocco.detti.append(t) }
+        let ok: Bool = presa && acceso != nil && pronto != nil
+        esito(prova, ["ok": ok, "frase": frase, "presa": presa, "dalla-frase-ms": Int((tAcceso - t0) * 1000), "apertura-ms": Int((tPronto - tAcceso) * 1000),
+                      "bussola": regia?.conBussola ?? true, "a-mano": scena?.aMano ?? false, "agganciato": nomeScelto()])
+        return ok
+    }
+    /// Quello che JARVIS avrebbe detto.
+    static var detti: [String] = []
+    private func nomeScelto() -> String { guard let s = scena, let a = s.sel else { return "-" }; return s.nomeDi(a) }
+
+    private func chiudiOcchi() async {
+        ganci?.chiudiSezioni()
+        await attendi(4) { self.ganci?.pila.voci.isEmpty == true }
+        await dormi(0.4)
+    }
+
+    /// Il permesso della fotocamera iOS lo chiede una volta sola: prima, così l'apertura si misura pulita.
+    private func permessi() async {
+        guard AVCaptureDevice.authorizationStatus(for: .video) == .notDetermined else { return }
+        let chiesto = Task { await AVCaptureDevice.requestAccess(for: .video) }
+        await dormi(1.2)
+        await comanda(["avvisi": 1], attesa: 40)
+        _ = await chiesto.value
+    }
+
+    /// Un pezzo solo, per rifarlo dopo una correzione: «cielo-dito», «cielo-tocca», «cielo-pizzico», «cielo-tasti»…
+    func provaCieloUno(_ quale: String) async {
+        RegiaCielo.sposta = 1798576200000 - Date().timeIntervalSince1970 * 1000
+        await permessi()
+        guard await apriCielo("guarda il cielo", "cielo-apre") else { await comanda(["foto": "cielo-non-si-apre"]); await chiudiOcchi(); return }
+        await dormi(1.2)
+        Self.misureCielo = []
+        switch quale {
+        case "dito": await ditoSulCielo()
+        case "tocca": await toccaGliAstri()
+        case "pizzico": await pizzicaIlCielo()
+        case "tasti": await iTasti()
+        case "elenchi": await gliElenchi()
+        case "scheda": await laScheda()
+        case "voce": await aVoceNelCielo()
+        case "scimmia": await scimmia()
+        case "dietro": await dietroUnAltra()
+        default: segna("I", "pezzo sconosciuto " + quale)
+        }
+        lavoroDelCielo("cielo-lavoro-" + quale)
+        await chiudiOcchi()
+        RegiaCielo.sposta = 0
+    }
+
+    // MARK: tutto il giro
+
+    func provaCielo() async {
+        guard let g = ganci else { return }
+        RegiaCielo.sposta = 1798576200000 - Date().timeIntervalSince1970 * 1000                // 29 dicembre 2026, 21:30 a Milano
+        await permessi()
+        // da zero, e subito la prima domanda: niente è ancora pronto
+        guard await apriCielo("guarda il cielo", "cielo-apre-1") else { await comanda(["foto": "cielo-non-si-apre"]); await chiudiOcchi(); return }
+        await dormi(1.2)
+        await comanda(["foto": "cielo-1-aperto"])
+        Self.misureCielo = []
+        await ditoSulCielo()
+        await toccaGliAstri()
+        await pizzicaIlCielo()
+        lavoroDelCielo("cielo-lavoro-dito")
+        await iTasti()
+        await gliElenchi()
+        await laScheda()
+        await aVoceNelCielo()
+        await scimmia()
+        lavoroDelCielo("cielo-lavoro-tutto")
+        await dietroUnAltra()
+        // l'icona: chiude, e prima che gli Occhi si chiudano riapre (così si prova anche l'accensione dal cerchio)
+        if regia?.acceso != true { await apriCielo("apri il cielo", "cielo-apre-2") }
+        await dormi(0.6)
+        let v = await censisci("cielo-cerchi")
+        if let r = tasto(v, "Cielo") {
+            await tocco(centro(r))
+            let spento = await attendi(2) { self.regia?.acceso == false }
+            await dormi(0.5)
+            await tocco(centro(r))
+            let riacceso = await attendi(6) { self.regia?.acceso == true && self.scena?.pronta == true }
+            esito("cielo-icona", ["ok": spento != nil && riacceso != nil, "spento-ms": ms(spento), "riacceso-ms": ms(riacceso)])
+            await dormi(1)
+            await comanda(["foto": "cielo-9-dall-icona"])
+            // chiuso dall'icona e basta: senza fotocamera gli Occhi si chiudono da soli
+            await tocco(centro(r))
+            let via = await attendi(6) { g.pila.voceDavanti == nil }
+            esito("cielo-senza-camera", ["ok": via != nil, "chiusi-ms": ms(via), "acceso": regia?.acceso ?? false, "comando": ComandoCielo.acceso, "schermo-sveglio": UIApplication.shared.isIdleTimerDisabled])
+        } else { esito("cielo-icona", ["ok": false, "errore": "cerchio Cielo non trovato"]) }
+        await chiudiOcchi()
+        // la X
+        if await apriCielo("mostrami i pianeti", "cielo-apre-3") {
+            let aperto = await attendi(4) { self.pannello?.aperto == true && self.pannello?.pieno == .pianeti }
+            esito("cielo-apre-coi-pianeti", ["ok": aperto != nil, "ms": ms(aperto)])
+            let x = await censisci("cielo-x")
+            if let r = tasto(x, "Chiudi") {
+                await tocco(centro(r))
+                let via = await attendi(4) { g.pila.voceDavanti == nil }
+                await dormi(0.6)
+                esito("cielo-x", ["ok": via != nil && !ComandoCielo.acceso, "ms": ms(via), "acceso": regia?.acceso ?? false, "schermo-sveglio": UIApplication.shared.isIdleTimerDisabled])
+            } else { esito("cielo-x", ["ok": false, "errore": "X non trovata"]) }
+        }
+        await chiudiOcchi()
+        // di giorno
+        RegiaCielo.sposta = 1798541400000 - Date().timeIntervalSince1970 * 1000                // le 11:50 dello stesso giorno
+        if await apriCielo("dov'è il Sole?", "cielo-apre-giorno") {
+            await attendi(4) { self.nomeScelto() == "Sole" }
+            await dormi(0.8)
+            esito("cielo-giorno", ["ok": nomeScelto() == "Sole", "agganciato": nomeScelto(), "detto": Self.detti.last ?? "-"])
+            await comanda(["foto": "cielo-10-giorno"])
+        }
+        await chiudiOcchi()
+        RegiaCielo.sposta = 0
+    }
+
+    // MARK: il dito sul cielo
+
+    private func ditoSulCielo() async {
+        guard let s = scena else { return }
+        // trascinato e tenuto fermo prima di alzarlo: il punto di cielo sotto il dito ci resta (iOS aspetta una decina di punti prima di dire che è un trascinamento)
+        let strade: [(Double, Double, Double)] = [(120, 0, 0.35), (-120, 0, 0.35), (0, 90, 0.35), (0, -90, 0.35), (80, 60, 0.25), (-150, -40, 0.6), (30, 0, 0.2), (0, -25, 0.2), (170, 10, 0.12)]
+        for (dx, dy, durata) in strade {
+            s.vai(150, 45)
+            await dormi(0.35)
+            let da = CGPoint(x: dx > 0 ? 190 : 260, y: 470), q = s.raggio(P2(Double(da.x), Double(da.y)))
+            await dita([Self.strada(da, CGPoint(x: Double(da.x) + dx, y: Double(da.y) + dy), durata: durata, fermo: (0.02, 0.14))])
+            await dormi(0.25)
+            let p = s.punto(q) ?? P2(-999, -999)
+            let vx: Double = p.x - Double(da.x), vy: Double = p.y - Double(da.y), chiesta: Double = (dx * dx + dy * dy).squareRoot(), fatta: Double = (vx * vx + vy * vy).squareRoot()
+            let dritta: Bool = (vx * dx + vy * dy) > 0.97 * chiesta * fatta || fatta < 6
+            let ok: Bool = fatta <= chiesta + 2 && fatta >= chiesta - 16 && dritta
+            esito("cielo-trascina", ["ok": ok, "chiesta": [dx, dy], "in": durata, "fatta": [dieci(vx), dieci(vy)]])
+        }
+        // lanciato: scivola nello stesso verso e si ferma da solo
+        for verso in [-1.0, 1] {
+            s.vai(150, 45)
+            await dormi(0.35)
+            let a0 = s.az
+            await dita([Self.strada(CGPoint(x: 196 - verso * 70, y: 480), CGPoint(x: 196 + verso * 70, y: 480), durata: 0.1, fermo: (0.01, 0.0))])
+            let a1 = s.az
+            await dormi(2.6)
+            let a2 = s.az
+            await dormi(0.4)
+            let col: Double = (a1 - a0) * -verso, dopo: Double = (a2 - a1) * -verso
+            esito("cielo-lancio", ["ok": col > 2 && dopo > 2 && abs(s.az - a2) < 0.05, "verso": verso, "col-dito": dieci(col), "scivola": dieci(dopo), "poi-fermo": abs(s.az - a2) < 0.05])
+        }
+        // lanciato e fermato appoggiando il dito
+        s.vai(150, 45)
+        await dormi(0.35)
+        await dita([Self.strada(CGPoint(x: 280, y: 480), CGPoint(x: 120, y: 480), durata: 0.1, fermo: (0.01, 0.0))])
+        await dita([Self.strada(CGPoint(x: 300, y: 420), CGPoint(x: 300, y: 420), durata: 0.3)])
+        let f = s.az
+        await dormi(0.5)
+        esito("cielo-ferma", ["ok": abs(s.az - f) < 0.05, "ancora": dieci(s.az - f)])
+        // in alto e in basso ci si ferma ai limiti
+        for (dy, n) in [(-150.0, "in basso"), (150, "in alto")] {
+            for _ in 0..<7 { await dita([Self.strada(CGPoint(x: 230, y: 430), CGPoint(x: 230, y: 430 + dy), durata: 0.12, fermo: (0.01, 0.02))]) }
+            await dormi(1)
+            esito("cielo-limite", ["ok": s.alt >= -12.01 && s.alt <= 89.01, "verso": n, "alzo": dieci(s.alt)])
+        }
+        s.vai(150, 45)
+        await dormi(0.5)
+    }
+
+    /// Le stelle e i pianeti col dito un po' storto, poi i nomi.
+    private func toccaGliAstri() async {
+        guard let s = scena, let d = regia?.risorse?.dati else { return }
+        let nomi: [String] = ["Betelgeuse", "Rigel", "Sirio", "Aldebaran", "Capella", "Procione", "Castore", "Polluce", "Bellatrix", "Alcione"]
+        for n in nomi {
+            guard let i = d.stellaDi[n], let v = s.vettore(.stella(i)), v.z > 0.12 else { esito("cielo-tocca", ["ok": true, "nome": n, "saltata": "sotto l'orizzonte"]); continue }
+            let a = MotoreCielo.azAlt(v)
+            s.vai(a.az + 7, a.alt - 5)
+            await dormi(0.6)
+            guard let w = s.vettore(.stella(i)), let p = s.punto(w) else { continue }
+            Self.detti = []
+            await tocco(CGPoint(x: p.x + 5, y: p.y - 5))
+            await dormi(0.12)
+            esito("cielo-tocca", ["ok": s.sel == .stella(i), "nome": n, "dove": [dieci(p.x), dieci(p.y)], "preso": nomeScelto()])
+        }
+        for (q, n) in [(Pianeta.giove, "Giove"), (.saturno, "Saturno"), (.marte, "Marte"), (.luna, "Luna")] {
+            guard let v = s.vettore(.pianeta(q)), v.z > 0.05 else { esito("cielo-tocca", ["ok": true, "nome": n, "saltata": "sotto l'orizzonte"]); continue }
+            let a = MotoreCielo.azAlt(v)
+            s.vai(a.az - 8, a.alt + 4)
+            await dormi(0.6)
+            guard let w = s.vettore(.pianeta(q)), let p = s.punto(w) else { continue }
+            await tocco(CGPoint(x: p.x - 5, y: p.y + 4))
+            await dormi(0.12)
+            esito("cielo-tocca", ["ok": s.sel == .pianeta(q), "nome": n, "dove": [dieci(p.x), dieci(p.y)], "preso": nomeScelto()])
+        }
+        await comanda(["foto": "cielo-2-toccato"])
+        // i nomi scritti: ognuno prende il suo
+        for (az, alt) in [(135.0, 45.0), (75, 40), (230, 50), (0, 45), (300, 55)] {
+            s.vai(az, alt)
+            await dormi(0.9)
+            for x in s.etichette.prefix(3) {
+                s.vai(az, alt)
+                await dormi(0.5)
+                guard let y = s.etichette.first(where: { $0.astro == x.astro }) else { continue }
+                await tocco(CGPoint(x: (y.rett.x + y.rett.z) / 2, y: (y.rett.y + y.rett.w) / 2))
+                await dormi(0.1)
+                esito("cielo-nome", ["ok": s.sel == x.astro, "nome": s.nomeDi(x.astro), "preso": nomeScelto()])
+            }
+        }
+    }
+
+    private func pizzicaIlCielo() async {
+        guard let s = scena, let r = regia else { return }
+        for (da, a, durata) in [(80.0, 220.0, 0.45), (230.0, 90.0, 0.45), (120.0, 260.0, 0.2), (200.0, 60.0, 0.3)] {
+            s.vai(150, 45)
+            await dormi(0.4)
+            let z0 = r.zoom(), az0 = s.az, al0 = s.alt
+            await pizzico(CGPoint(x: 200, y: 470), da: da, a: a, durata: durata)
+            await dormi(0.6)
+            let z1 = r.zoom(), giusto: Bool = a > da ? z1 > z0 * 1.2 : z1 < z0 * 0.85 || z1 <= 0.51
+            let storto: Double = abs(ParoleCielo.svolta(s.az - az0)) + abs(s.alt - al0)
+            esito("cielo-pizzico", ["ok": giusto && storto < 14 && abs(s.cam.fov - s.campo) < 0.1, "da": da, "a": a, "zoom-prima": dieci(z0), "zoom-dopo": dieci(z1), "campo": dieci(s.cam.fov), "spostato": dieci(storto)])
+        }
+        await comanda(["foto": "cielo-3-pizzico"])
+        // i tasti dello zoom
+        let v = await censisci("cielo-zoom")
+        for (n, atteso) in [("0,5", 0.5), ("2", 2.0), ("3", 3.0), ("1", 1.0)] {
+            let c = v.first { $0.tipo == 9 && ($0.nome == n || $0.nome.hasPrefix(n + "×") || $0.nome == n + ",0×") }
+            guard let c else { esito("cielo-tasto-zoom", ["ok": false, "tasto": n, "errore": "non trovato", "ci-sono": v.filter { $0.tipo == 9 }.map(\.nome)]); continue }
+            await tocco(centro(c.rett))
+            await dormi(0.7)
+            esito("cielo-tasto-zoom", ["ok": abs(r.zoom() - atteso) < 0.06, "tasto": n, "zoom": dieci(r.zoom()), "campo": dieci(s.cam.fov)])
+        }
+        r.metteZoom(1)
+        await dormi(0.4)
+    }
+
+    // MARK: i sette tasti
+
+    /// Niente deve stare sopra la scheda, fuori dallo schermo o sotto i cerchi.
+    private func posti(_ v: [Pezzo], _ dove: String) {
+        guard let r = regia, let w = FasciaAlta.finestra else { return }
+        let cima: Double = r.bordoBasso + 10, sotto: Double = ScenaCielo.scheda.y + ScenaCielo.scheda.h
+        let c: [CGRect] = Self.cerchi.compactMap { tasto(v, $0) }, k: [CGRect] = Self.nomiTasti.compactMap { tasto(v, $0.1) }
+        let largo = Double(w.bounds.width), alto = Double(w.bounds.height)
+        let dentro: Bool = (c + k).allSatisfy { Double($0.minX) >= -0.5 && Double($0.maxX) <= largo + 0.5 && Double($0.maxY) <= alto }
+        let cerchiSu: Double = c.map { Double($0.minY) }.min() ?? 0, tastiGiu: Double = k.map { Double($0.maxY) }.max() ?? 9999
+        // quello che si apre: le celle fra i tasti e i cerchi
+        let ultima: Double = v.filter { $0.tipo == 9 && Double($0.rett.minY) > tastiGiu - 1 && Double($0.rett.maxY) < alto && !Self.cerchi.contains($0.nome) }.map { Double($0.rett.maxY) }.max() ?? tastiGiu
+        esito("cielo-posti", ["ok": c.count == 7 && k.count == 7 && dentro && cima >= sotto + 9 && ultima <= cerchiSu + 1, "dove": dove, "cerchi": c.count, "tasti": k.count, "cima": dieci(cima), "scheda-fino-a": dieci(sotto),
+                              "ultima-cella": dieci(ultima), "cerchi-da": dieci(cerchiSu), "dentro": dentro])
+    }
+
+    private func iTasti() async {
+        guard let p = pannello, let s = scena else { return }
+        s.vai(135, 42)
+        await dormi(1.2)
+        var v = await censisci("cielo-chiuso")
+        posti(v, "chiuso")
+        for (k, nome) in Self.nomiTasti {
+            guard let r = tasto(v, nome) else { esito("cielo-tasto", ["ok": false, "tasto": nome, "errore": "non trovato"]); continue }
+            await tocco(centro(r))
+            let aperto = await attendi(3) { p.aperto && p.tasto == k && p.pieno == k }
+            await dormi(0.45)
+            esito("cielo-tasto", ["ok": aperto != nil, "tasto": nome, "ms": ms(aperto), "voci": p.voci.count])
+            await comanda(["foto": "cielo-4-\(k.rawValue)"])
+            v = await censisci("cielo-\(k.rawValue)")
+            posti(v, nome)
+            // tutto quello che ha un tasto si legge: nessuna cella vuota
+            let vuote = v.filter { $0.tipo == 9 && $0.nome.trimmingCharacters(in: .whitespaces).isEmpty }.count
+            if vuote > 0 { esito("cielo-celle", ["ok": false, "dove": nome, "senza-nome": vuote]) }
+        }
+        // lo stesso tasto lo richiude, la freccia lo riapre e lo richiude
+        if let r = tasto(v, "Mito") {
+            await tocco(centro(r))
+            let chiuso = await attendi(2) { !p.aperto }
+            await dormi(0.4)
+            esito("cielo-richiude", ["ok": chiuso != nil, "ms": ms(chiuso)])
+        }
+        v = await censisci("cielo-freccia")
+        if let r = tasto(v, "Apri il pannello") {
+            await tocco(centro(r))
+            let su = await attendi(2) { p.aperto }
+            await dormi(0.4)
+            let w = await censisci("cielo-freccia-giu")
+            var giu: Double?
+            if let q = tasto(w, "Chiudi il pannello") { await tocco(centro(q)); giu = await attendi(2) { !p.aperto } }
+            esito("cielo-freccia", ["ok": su != nil && giu != nil, "su-ms": ms(su), "giu-ms": ms(giu)])
+        } else { esito("cielo-freccia", ["ok": false, "errore": "freccia non trovata"]) }
+        await dormi(0.4)
+        // i sette tasti toccati di corsa: vince l'ultimo, senza restare a metà
+        v = await censisci("cielo-corsa")
+        for (k, nome) in Self.nomiTasti.reversed() where k != .stelle { if let r = tasto(v, nome) { await tocco(CGPoint(x: r.midX, y: r.midY), durata: 0.03) } }
+        await dormi(0.9)
+        esito("cielo-corsa", ["ok": p.aperto == (p.pieno != nil) || !p.aperto, "aperto": p.aperto, "tasto": p.tasto.rawValue, "pieno": p.pieno?.rawValue ?? "-"])
+        regia?.chiudiPannello()
+        await dormi(0.4)
+        // negli spazi fra un tasto e l'altro il cielo non sente niente
+        v = await censisci("cielo-spazi")
+        if let a = tasto(v, "Eventi"), let b = tasto(v, "Posizione"), let c = tasto(v, "Stelle") {
+            let prima = s.sel, az0 = s.az
+            for q in [CGPoint(x: (a.maxX + b.minX) / 2, y: a.midY), CGPoint(x: a.midX, y: (c.maxY + a.minY) / 2), CGPoint(x: c.minX + 2, y: c.minY - 5)] { await tocco(q); await dormi(0.25); if p.aperto { regia?.chiudiPannello(); await dormi(0.3) } }
+            esito("cielo-spazi", ["ok": abs(s.az - az0) < 0.01 && (s.sel == prima || prima == nil), "az": dieci(s.az - az0)])
+        }
+    }
+
+    // MARK: quello che si apre
+
+    private func gliElenchi() async {
+        guard let p = pannello, let s = scena, let r = regia else { return }
+        for (k, nome) in Self.nomiTasti.prefix(4) {
+            s.vai(135, 42)
+            await dormi(0.4)
+            r.apri(k)
+            await attendi(3) { p.aperto && p.pieno == k }
+            await dormi(0.5)
+            let v = await censisci("cielo-elenco-\(k.rawValue)")
+            // scorre senza muovere il cielo
+            if let q = tasto(v, "Mito"), let w = FasciaAlta.finestra {
+                let zona = CGRect(x: 0, y: q.maxY - 6, width: w.bounds.width, height: 210)
+                if let l = listaIn(zona) {
+                    let y0 = Double(l.contentOffset.y), az0 = s.az, al0 = s.alt, c = l.convert(CGPoint(x: l.bounds.midX, y: l.bounds.maxY - 22), to: nil)
+                    await dita([Self.strada(c, CGPoint(x: c.x + 2, y: c.y - 90), durata: 0.25, fermo: (0.01, 0.06))])
+                    await dormi(0.5)
+                    let y1 = Double(l.contentOffset.y)
+                    esito("cielo-scorre", ["ok": y1 - y0 > 30 && abs(s.az - az0) + abs(s.alt - al0) < 0.01, "elenco": nome, "punti": dieci(y1 - y0), "cielo-mosso": dieci(abs(s.az - az0) + abs(s.alt - al0))])
+                    l.setContentOffset(.zero, animated: false)
+                    await dormi(0.2)
+                } else { esito("cielo-scorre", ["ok": p.voci.count <= 12, "elenco": nome, "voci": p.voci.count, "nota": "sta tutto senza scorrere"]) }
+            }
+            // la prima che adesso c'è: ci si va, e il pannello si chiude
+            if let voce = p.voci.first(where: { $0.su && $0.astro != nil }), let c = v.first(where: { $0.tipo == 9 && $0.nome.hasPrefix(voce.nome) }) {
+                Self.detti = []
+                await tocco(centro(c.rett))
+                let arrivato = await attendi(4) { s.sel == voce.astro }
+                await dormi(0.3)
+                esito("cielo-vai", ["ok": arrivato != nil && !p.aperto, "elenco": nome, "voce": voce.nome, "ms": ms(arrivato), "preso": nomeScelto(), "aperto": p.aperto, "detto": Self.detti.last ?? "-"])
+            } else { esito("cielo-vai", ["ok": k == .satelliti, "elenco": nome, "nota": "nessuna voce adesso in cielo"]) }
+            // una che adesso non c'è: JARVIS dice quando torna, l'elenco resta
+            r.apri(k)
+            await attendi(3) { p.aperto && p.pieno == k }
+            await dormi(0.5)
+            let u = await censisci("cielo-elenco2-\(k.rawValue)"), alto = Double(r.bordoBasso) + 10
+            if let voce = p.voci.first(where: { x in !x.su && x.astro != nil && u.contains { $0.tipo == 9 && $0.nome.hasPrefix(x.nome) && Double($0.rett.minY) > alto && Double($0.rett.maxY) < 700 } }),
+               let c = u.first(where: { $0.tipo == 9 && $0.nome.hasPrefix(voce.nome) }) {
+                Self.detti = []
+                await tocco(centro(c.rett))
+                await attendi(2) { !Self.detti.isEmpty }
+                esito("cielo-non-ce", ["ok": p.aperto && !Self.detti.isEmpty, "elenco": nome, "voce": voce.nome, "detto": Self.detti.last ?? "-", "aperto": p.aperto])
+            }
+            r.chiudiPannello()
+            await dormi(0.35)
+        }
+        // EVENTI: stanotte e i prossimi
+        r.apri(.eventi)
+        await attendi(3) { p.aperto && p.pieno == .eventi }
+        await dormi(0.6)
+        let v = await censisci("cielo-eventi2")
+        for (nome, atteso) in [("Prossimi", true), ("Stanotte", false)] {
+            guard let q = tasto(v, nome) else { esito("cielo-eventi", ["ok": false, "tasto": nome, "errore": "non trovato"]); continue }
+            let prima = p.voci
+            await tocco(centro(q))
+            let fatto = await attendi(3) { p.prossimi == atteso && p.voci != prima }
+            await dormi(0.4)
+            esito("cielo-eventi", ["ok": fatto != nil && !p.voci.isEmpty, "tasto": nome, "ms": ms(fatto), "voci": p.voci.map { $0.nome + " · " + $0.sotto }])
+            await comanda(["foto": "cielo-5-\(nome.lowercased())"])
+        }
+        r.chiudiPannello()
+        await dormi(0.4)
+    }
+
+    private func laScheda() async {
+        guard let p = pannello, let s = scena, let r = regia, let d = r.risorse?.dati else { return }
+        if let i = d.stellaDi["Betelgeuse"] { s.vai(135, 42); await dormi(0.4); s.aggancia(.stella(i)) }
+        await attendi(3) { r.scheda.visibile }
+        await dormi(0.6)
+        let S = ScenaCielo.scheda
+        esito("cielo-scheda", ["ok": r.scheda.visibile && r.scheda.dati != nil, "titolo": r.scheda.dati?.titolo ?? "-", "sotto": r.scheda.dati?.sotto ?? "-", "righe": (r.scheda.dati?.righe ?? []).map { "\($0.k) \($0.v)" }])
+        await tocco(CGPoint(x: S.x + S.w / 2, y: S.y + S.h / 2))
+        let su = await attendi(3) { p.aperto && p.pieno == .posizione }
+        await dormi(0.5)
+        await tocco(CGPoint(x: S.x + S.w / 2, y: S.y + S.h - 20))
+        let giu = await attendi(3) { !p.aperto }
+        esito("cielo-scheda-toccata", ["ok": su != nil && giu != nil, "apre-ms": ms(su), "chiude-ms": ms(giu)])
+        await dormi(0.4)
+        // trascinare partendo dalla scheda non deve bloccare niente
+        await dita([Self.strada(CGPoint(x: S.x + 60, y: S.y + 80), CGPoint(x: S.x + 200, y: S.y + 160), durata: 0.25)])
+        await dormi(0.4)
+        esito("cielo-dalla-scheda", ["ok": r.acceso, "aperto": p.aperto])
+        r.chiudiPannello()
+        // MITO: il testo intero scorre
+        if let k = d.figuraDi["Ori"] { s.aggancia(.costellazione(k)) }
+        r.apri(.mito)
+        await attendi(3) { p.aperto && p.pieno == .mito }
+        await dormi(0.6)
+        await comanda(["foto": "cielo-6-orione-mito"])
+        r.apri(.mito, dalSenso: true)
+        await dormi(0.6)
+        await comanda(["foto": "cielo-6-orione-senso"])
+        esito("cielo-mito", ["ok": p.mito != nil && !(p.mito?.mito.isEmpty ?? true) && !(p.mito?.senso.isEmpty ?? true), "mito": p.mito?.sopra ?? "-", "senso": p.mito?.sotto ?? "-"])
+        r.chiudiPannello()
+        await dormi(0.4)
+    }
+
+    // MARK: le frasi, con la strada vera
+
+    private func aVoceNelCielo() async {
+        guard let g = ganci, let p = pannello, let s = scena, let r = regia else { return }
+        s.vai(135, 42)
+        await dormi(1)
+        func e(_ k: PannelloCieloVivo.Tasto) -> Bool { p.aperto && p.tasto == k && p.pieno == k }
+        let frasi: [(String, () -> Bool)] = [
+            ("mostrami i pianeti", { e(.pianeti) }), ("costellazioni", { e(.costellazioni) }), ("satelliti", { e(.satelliti) }), ("mostrami le stelle", { e(.stelle) }),
+            ("cosa si vede stanotte?", { e(.eventi) && !p.prossimi }), ("che eventi ci sono in cielo?", { e(.eventi) && p.prossimi }), ("chiudi il pannello", { !p.aperto }),
+            ("dov'è Orione?", { s.sel == r.risorse?.dati.figuraDi["Ori"].map { Astro.costellazione($0) } }), ("raccontami il mito", { e(.mito) && !p.dalSenso }), ("che senso ha?", { e(.mito) && p.dalSenso }),
+            ("quando tramonta?", { e(.posizione) }), ("quanto è lontana?", { e(.posizione) }), ("chiudi la scheda", { !p.aperto }),
+            ("dov'è Betelgeuse?", { s.sel == r.risorse?.dati.stellaDi["Betelgeuse"].map { Astro.stella($0) } }), ("quanto è lontana?", { e(.posizione) }), ("un'altra", { s.sel != r.risorse?.dati.stellaDi["Betelgeuse"].map { Astro.stella($0) } && !p.aperto }),
+            ("che costellazione è?", { if case .costellazione? = s.sel { return true }; return false }), ("dov'è Giove?", { s.sel == .pianeta(.giove) }), ("dov'è Saturno?", { s.sel == .pianeta(.saturno) }),
+            ("quanto è lontana Vega?", { true }), ("quando passa la Stazione spaziale?", { true }), ("segui il telefono", { s.aMano }), ("allinea il cielo", { true }),
+            ("dov'è Venere?", { true }), ("che stella è quella?", { s.sel != nil }), ("cosa sto guardando?", { s.sel != nil }),
+        ]
+        for (frase, giusto) in frasi {
+            await zitto()
+            Self.detti = []
+            let presa = g.jarvis.comandoScritto(frase)
+            let fatto = await attendi(3.5, giusto), detto = await attendi(2.5) { !Self.detti.isEmpty || frase.hasPrefix("chiudi") }
+            esito("cielo-frase", ["ok": presa && fatto != nil && detto != nil && r.acceso, "frase": frase, "presa": presa, "ms": ms(fatto), "detto": Self.detti.last ?? "-", "agganciato": nomeScelto(), "tasto": p.aperto ? p.tasto.rawValue : "-"])
+            await dormi(0.25)
+        }
+        // le frasi degli altri: il cielo non le prende (non si mandano: andrebbero al cervello)
+        for f in ["che tempo fa domani?", "metti la musica", "raccontami la storia di Roma", "dov'è Bea?", "un'altra birra", "chiama Matteo", "zoom", "scatta"] {
+            var suo = false
+            if case .cielo? = ComandoOcchi.riconosci(f) { suo = true }
+            esito("cielo-non-sue", ["ok": !suo, "frase": f])
+        }
+        // lo zoom a voce, come nella fotocamera
+        for (f, atteso) in [("zoom", true), ("allarga", false)] {
+            await zitto()
+            let z0 = r.zoom(), presa = g.jarvis.comandoScritto(f)
+            await dormi(0.8)
+            let z1 = r.zoom()
+            esito("cielo-zoom-voce", ["ok": presa && r.acceso && (atteso ? z1 > z0 : z1 < z0), "frase": f, "prima": dieci(z0), "dopo": dieci(z1)])
+        }
+        r.metteZoom(1)
+        r.chiudiPannello()
+        await dormi(0.4)
+    }
+
+    // MARK: la scimmia
+
+    /// Duecento gesti a caso, anche a due dita: il cielo resta in piedi e i numeri restano numeri.
+    private func scimmia() async {
+        guard let p = pannello, let s = scena, let r = regia, let w = FasciaAlta.finestra else { return }
+        var c = Caso(s: 29_12_2026), fatti = 0, rotti = 0
+        let v = await censisci("cielo-scimmia")
+        let vietati: [CGRect] = [tasto(v, "Cielo"), tasto(v, "Chiudi"), tasto(v, "Manda allo Studio")].compactMap { $0?.insetBy(dx: -14, dy: -14) }
+        let W = Double(w.bounds.width), H = Double(w.bounds.height)
+        func punto() -> CGPoint {
+            for _ in 0..<20 { let q = CGPoint(x: c.fra(26, W - 26), y: c.fra(110, H - 60)); if !vietati.contains(where: { $0.contains(q) }) { return q } }
+            return CGPoint(x: W / 2, y: 460)
+        }
+        for i in 0..<200 where !robotMuto {
+            let che = c.passo(), a = punto()
+            if che < 0.5 { await tocco(a, durata: c.fra(0.02, 0.12)) }
+            else if che < 0.85 {
+                let b = CGPoint(x: max(26, min(W - 26, Double(a.x) + c.fra(-190, 190))), y: max(110, min(H - 60, Double(a.y) + c.fra(-220, 220))))
+                await dita([Self.strada(a, b, durata: c.fra(0.06, 0.4), fermo: (0.01, c.fra(0, 0.08)))])
+            } else { await pizzico(CGPoint(x: c.fra(150, 240), y: c.fra(400, 520)), da: c.fra(60, 200), a: c.fra(60, 260), durata: c.fra(0.1, 0.4)) }
+            fatti += 1
+            let q: [Double] = [s.az, s.alt, s.cam.fov, s.cam.F.x, s.cam.F.y, s.cam.F.z, r.zoom()]
+            if q.contains(where: { !$0.isFinite }) { rotti += 1 }
+            if !r.acceso { esito("cielo-scimmia", ["ok": false, "gesto": i, "errore": "il cielo si è spento", "dove": [Double(a.x), Double(a.y)]]); break }
+        }
+        await dormi(1.2)
+        await comanda(["foto": "cielo-7-dopo-la-scimmia"])
+        esito("cielo-scimmia", ["ok": fatti == 200 && rotti == 0 && r.acceso && s.pronta && p.aperto == (p.aperto && p.pieno != nil), "gesti": fatti, "numeri-rotti": rotti, "tasto": p.tasto.rawValue, "aperto": p.aperto, "agganciato": nomeScelto()])
+        // dopo tutto quel giro risponde ancora
+        r.chiudiPannello()
+        r.metteZoom(1)
+        s.vai(135, 42)
+        await dormi(0.8)
+        let az0 = s.az
+        await dita([Self.strada(CGPoint(x: 260, y: 470), CGPoint(x: 160, y: 470), durata: 0.3, fermo: (0.02, 0.12))])
+        await dormi(0.3)
+        esito("cielo-dopo-la-scimmia", ["ok": abs(s.az - az0) > 6, "girato": dieci(s.az - az0)])
+    }
+
+    /// Un'altra sezione davanti: il cielo si ferma; tornati, riparte.
+    private func dietroUnAltra() async {
+        guard let g = ganci, let r = regia else { return }
+        let prima = Self.misureCielo.count
+        await apri(.meteo)
+        let dietro: Bool = r.inPausa, comando: Bool = ComandoCielo.acceso
+        let m0 = Self.misureCielo.count
+        await dormi(1)
+        let fermo: Bool = Self.misureCielo.count == m0
+        // gli Occhi tornano davanti, come dalle pagine olografiche
+        if let id = g.pila.voci.first(where: { $0.sezione.nome == "Occhi" })?.id { g.naviga.chiesta = .porta(id) }
+        let torna = await attendi(6) { g.pila.voceDavanti?.sezione.nome == "Occhi" && !r.inPausa }
+        await dormi(0.6)
+        let m1 = Self.misureCielo.count
+        await dormi(1)
+        esito("cielo-dietro", ["ok": dietro && !comando && fermo && torna != nil && Self.misureCielo.count > m1, "in-pausa": dietro, "comando-acceso": comando, "fermo": fermo, "torna-ms": ms(torna),
+                               "fotogrammi-prima": prima, "davanti": g.pila.voceDavanti?.sezione.nome ?? "-", "fotogrammi-dopo": Self.misureCielo.count - m1])
+        await comanda(["foto": "cielo-8-tornato"])
+    }
+
+    // MARK: quanto pesa
+
+    private func lavoroDelCielo(_ nome: String) {
+        let v = Self.misureCielo
+        guard v.count > 30 else { esito(nome, ["ok": false, "fotogrammi": v.count]); return }
+        let l = v.map { $0.lavoro * 1000 }.sorted(), d = v.filter { $0.svelto && $0.dt < 1 }.map { $0.dt * 1000 }.sorted()
+        func a(_ x: [Double], _ q: Double) -> Double { x.isEmpty ? -1 : (x[min(x.count - 1, Int(Double(x.count) * q))] * 100).rounded() / 100 }
+        esito(nome, ["ok": true, "fotogrammi": v.count, "lavoro-meta-ms": a(l, 0.5), "lavoro-99-ms": a(l, 0.99), "lavoro-max-ms": a(l, 1), "fra-uno-e-l-altro-meta-ms": a(d, 0.5), "fra-uno-e-l-altro-99-ms": a(d, 0.99),
+                     "atteso-ms": (v[v.count / 2].atteso * 100_000).rounded() / 100])
+    }
+
+    // MARK: solo le fotografie (iPad, schermi grandi)
+
+    func provaCieloFoto() async {
+        RegiaCielo.sposta = 1798576200000 - Date().timeIntervalSince1970 * 1000
+        await permessi()
+        guard await apriCielo("guarda il cielo", "cielofoto-apre"), let r = regia, let p = pannello, let s = scena else { await comanda(["foto": "cielofoto-non-si-apre"]); return }
+        s.vai(135, 42)
+        await dormi(1.4)
+        await comanda(["foto": "cielofoto-aperto"])
+        posti(await censisci("cielofoto-aperto"), "chiuso")
+        for (k, nome) in Self.nomiTasti {
+            r.apri(k)
+            await attendi(4) { p.aperto && p.pieno == k }
+            await dormi(0.6)
+            await comanda(["foto": "cielofoto-\(k.rawValue)"])
+            posti(await censisci("cielofoto-\(k.rawValue)"), nome)
+        }
+        r.chiudiPannello()
+        // quanto si vede: col dito, il cielo segue anche qui
+        let az0 = s.az
+        await dita([Self.strada(CGPoint(x: s.W * 0.6, y: s.H * 0.55), CGPoint(x: s.W * 0.4, y: s.H * 0.55), durata: 0.3, fermo: (0.02, 0.12))])
+        await dormi(0.4)
+        esito("cielofoto-dito", ["ok": abs(s.az - az0) > 3, "girato": dieci(s.az - az0), "schermo": [s.W, s.H]])
+        await chiudiOcchi()
+        RegiaCielo.sposta = 0
+    }
+}
+#endif
