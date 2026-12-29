@@ -178,6 +178,8 @@ struct VistaOrologio: View {
     @State private var mostraVitalsB = false               // banco
     @State private var mostraVitalsC = false               // banco
     @State private var mostraVitalsE = false               // banco
+    @State private var mostraVitalsF = false               // banco
+    @State private var mostraVitalsG = false               // banco
     @State private var passoBarra = 0.15                   // quanto dura ogni scorrimento (il tempo fino al colpo dopo)
     /// MARK XI: la barra va col dito, con l'ologramma nel reattore (non osservata qui: la leggono solo barra, icone e ologramma)
     @State private var ruota = RuotaPolso()
@@ -197,6 +199,8 @@ struct VistaOrologio: View {
                 .navigationDestination(isPresented: $mostraVitalsB) { VistaVitalsNuovaB() }          // banco
                 .navigationDestination(isPresented: $mostraVitalsC) { VistaVitalsNuovaC() }          // banco
                 .navigationDestination(isPresented: $mostraVitalsE) { VistaVitalsNuovaA().equatable() }          // banco
+                .navigationDestination(isPresented: $mostraVitalsF) { PaginaVitalsA() }          // banco
+                .navigationDestination(isPresented: $mostraVitalsG) { PaginaVitalsVecchia() }          // banco
                 .navigationDestination(isPresented: $mostraSentinella) { VistaSentinellaOrologio() }
                 .navigationDestination(item: $scheda) { r in paginaScheda(r) }
                 .navigationDestination(item: $polso) { s in paginaPolso(s) }
@@ -239,7 +243,7 @@ struct VistaOrologio: View {
             regia.apriPolso = { s in apriPolso(s) }
             regia.chiudi = {
                 apertura += 1; inApertura = nil                        // 15.0 (19): un'apertura in arrivo non riapre dopo il «chiudi»
-                mostraVitals = false; mostraSentinella = false; scheda = nil; polso = nil; mostraVitalsA = false; mostraVitalsB = false; mostraVitalsC = false; mostraVitalsE = false
+                mostraVitals = false; mostraSentinella = false; scheda = nil; polso = nil; mostraVitalsA = false; mostraVitalsB = false; mostraVitalsC = false; mostraVitalsE = false; mostraVitalsF = false; mostraVitalsG = false
                 aggiornaRegia()
             }
         }
@@ -278,7 +282,7 @@ struct VistaOrologio: View {
     /// 12.0 (10): la sezione aperta sul polso, per la regia (nil: la schermata principale).
     private func aggiornaRegia() {
         if let inApertura { RegiaPolso.condivisa.davanti = inApertura; return }   // 15.0 (19): si sta aprendo, è già lei davanti
-        if mostraVitals || mostraVitalsA || mostraVitalsB || mostraVitalsC || mostraVitalsE { RegiaPolso.condivisa.davanti = "Vitals" }
+        if mostraVitals || mostraVitalsA || mostraVitalsB || mostraVitalsC || mostraVitalsE || mostraVitalsF || mostraVitalsG { RegiaPolso.condivisa.davanti = "Vitals" }
         else if mostraSentinella { RegiaPolso.condivisa.davanti = "Sentinella" }
         else if let scheda { RegiaPolso.condivisa.davanti = RegiaPolso.nome(scheda) }
         else if let polso { RegiaPolso.condivisa.davanti = RegiaPolso.nome(polso) }
@@ -313,7 +317,7 @@ struct VistaOrologio: View {
     /// nil del tutto: la sezione vive sull'iPhone.
     private func strada(_ r: Reparto) -> (nome: String?, mostra: () -> Void)? {
         switch r {
-        case .vitals: return ("Vitals", { switch ProvaPolso.variante { case 8: scheda = .vitals; case 9, 17, 18, 19: mostraVitalsA = true; case 10: mostraVitalsB = true; case 15: mostraVitalsE = true; case 16: mostraVitalsC = true; default: mostraVitals = true } })
+        case .vitals: return ("Vitals", { switch ProvaPolso.variante { case 8: scheda = .vitals; case 9, 17, 18, 19: mostraVitalsA = true; case 10: mostraVitalsB = true; case 15: mostraVitalsE = true; case 16: mostraVitalsC = true; case 20: mostraVitalsF = true; case 21: mostraVitalsG = true; default: mostraVitals = true } })
         case .sentinella: return ("Sentinella", { mostraSentinella = true })
         case .confidente: return (nil, { jarvis.chiedi("Modalità confidente. Ho bisogno di parlarti di una cosa.") })
         case .interprete: return (nil, { jarvis.chiedi("Fammi da interprete: ti dirò una frase e la lingua, tu traducila e dimmela ad alta voce.") })
@@ -1776,6 +1780,10 @@ struct VistaVitalsNuovaC: View {
         await carica()
     }
 }
+
+/// Banco, varianti 20 e 21: la pagina come la vede la pila, senza niente dentro: anche confrontata a byte è sempre uguale a sé stessa.
+struct PaginaVitalsA: View { var body: some View { VistaVitalsNuovaA() } }
+struct PaginaVitalsVecchia: View { var body: some View { VistaVitalsOrologio() } }
 
 /// Banco, variante 15: la pagina si dichiara sempre uguale a sé stessa.
 extension VistaVitalsNuovaA: Equatable {
