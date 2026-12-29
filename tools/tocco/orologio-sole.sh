@@ -14,6 +14,8 @@ sleep 40
 D="$(xcrun simctl get_app_container "$W" "$ID" data)/Documents"; mkdir -p "$D"
 ora() { python3 -c 'import time; print("%.2f" % time.time())'; }
 for C in $COSE; do
+  # l'errore di Apple (FB21077151) si vede soprattutto appena riacceso l'orologio
+  if [ "$C" = riavvia ]; then xcrun simctl shutdown "$W"; sleep 2; xcrun simctl boot "$W"; perl -e 'alarm shift; exec @ARGV' 300 xcrun simctl bootstatus "$W" -b > /dev/null 2>&1; sleep 12; D="$(xcrun simctl get_app_container "$W" "$ID" data)/Documents"; echo "-- riacceso $(date +%T)"; continue; fi
   S="${C%%:*}"; R="${C#*:}"; V="${R%%:*}"; N="${R##*:}"; FERME=0; CAMPIONI=0; NOME="$(echo "$S" | tr ',' '-')-v$V"
   for k in $(seq 1 "$N"); do
     rm -f "$D/fatto.txt" "$D/registro.txt" "$D/foto.txt"

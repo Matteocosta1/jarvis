@@ -94,7 +94,7 @@ import Darwin
         _ = Self.fermo()
         scrivi("apro \(ultima)")
         r.apri?(u)
-        await dormi(3.2)
+        await dormi(Self.variante >= 11 ? 5.6 : 3.2)
         let f = Self.fermo()
         try? Data("\(f)".utf8).write(to: cartella.appendingPathComponent("fatto.txt"), options: .atomic)
         await dormi(0.3)
