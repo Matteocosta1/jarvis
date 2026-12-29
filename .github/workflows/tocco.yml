@@ -1016,3 +1016,77 @@ jobs:
           D="$PWD/esiti"; ls -la "$D"; R=$(mktemp -d); cd "$R"; git init -q; git config user.name "Banco del tocco"; git config user.email "banco@users.noreply.github.com"
           cp -R "$D" .; git add -A; git commit -q -m "La scritta dell'avvio, giro ${{ github.run_id }} · ${{ matrix.nome }}"
           git push -q "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" "HEAD:refs/heads/tocco-esiti/${{ github.run_id }}-scritta-${{ matrix.nome }}"
+
+  # 29 dic, sera: l'app dell'orologio. Si apre da sé ogni schermata (ProvaPolso.swift) e la si fotografa da fuori (tools/tocco/orologio.sh).
+  orologio27:
+    if: contains(github.event.head_commit.message, '[orologio]')
+    runs-on: xcode-27
+    timeout-minutes: 75
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: claude/tocco-dopo
+
+      - name: Compila l'app dell'orologio
+        run: |
+          mkdir -p esiti /tmp/orologio; set -o pipefail
+          (xcrun simctl list runtimes | grep -i watch || true) | tee esiti/runtime.txt; xcrun simctl list devicetypes | grep -i watch >> esiti/runtime.txt || true
+          xcodebuild -project "Untitled Project.xcodeproj" -target "JarvisOrologio Watch App" -sdk watchsimulator -configuration Debug SYMROOT="$PWD/prodotti" OBJROOT="$PWD/oggetti" \
+            CODE_SIGNING_ALLOWED=NO ONLY_ACTIVE_ARCH=NO ARCHS=arm64 -skipPackagePluginValidation -skipMacroValidation build > watch-build.log 2>&1 || { grep -E "error: " watch-build.log | sort -u | head -60 | tee esiti/errori.txt; tail -30 watch-build.log > esiti/coda.txt; exit 1; }
+          grep -E "BUILD" watch-build.log; grep -E ": warning: " watch-build.log | grep -F "$GITHUB_WORKSPACE" | sed "s#$GITHUB_WORKSPACE/##" | sort -u > esiti/avvisi.txt || true
+          ls prodotti/Debug-watchsimulator; cp -R "prodotti/Debug-watchsimulator/JarvisOrologio Watch App.app" /tmp/orologio/
+          tar -C /tmp/orologio -czf /tmp/orologio.tgz .; ls -la /tmp/orologio.tgz
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: app-orologio
+          path: /tmp/orologio.tgz
+          retention-days: 1
+
+      - name: Il giro delle schermate
+        run: |
+          APP="/tmp/orologio/JarvisOrologio Watch App.app"
+          for T in Apple-Watch-SE-44mm-2nd-generation Apple-Watch-SE-40mm-2nd-generation; do
+            for RT in watchOS-27-0 watchOS-27-2; do C=0; bash tools/tocco/orologio.sh "$APP" "$T" "$RT" "esiti/$T" || C=$?; [ "$C" -eq 3 ] || break; done
+          done
+
+      - name: Scrive gli esiti
+        if: always()
+        run: |
+          R=$(mktemp -d); cd "$R"; git init -q; git config user.name "Banco del tocco"; git config user.email "banco@users.noreply.github.com"
+          cp -R "$GITHUB_WORKSPACE/esiti" .; git add -A; git commit -q -m "Esiti del giro ${{ github.run_id }} · orologio, watchOS 27"
+          git push -q "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" "HEAD:refs/heads/tocco-esiti/${{ github.run_id }}-orologio27"
+
+  # il suo iPhone resta su iOS 18, quindi il suo orologio è su watchOS 11
+  orologio11:
+    needs: orologio27
+    if: ${{ !cancelled() && ((contains(github.event.head_commit.message, '[orologio]') && needs.orologio27.result == 'success') || contains(github.event.head_commit.message, '[orologio11]')) }}
+    runs-on: macos-15
+    timeout-minutes: 75
+    env:
+      GH_TOKEN: ${{ github.token }}
+      MESSAGGIO: ${{ github.event.head_commit.message }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: claude/tocco-dopo
+
+      - name: L'app compilata con Xcode 27
+        run: |
+          mkdir -p esiti; DA="${{ github.run_id }}"; ALTRO=$(echo "$MESSAGGIO" | grep -oE "app [0-9]+" | grep -oE "[0-9]+" | head -1 || true); [ -n "$ALTRO" ] && DA="$ALTRO"; echo "app dal giro $DA"
+          mkdir -p /tmp/orologio; for i in 1 2 3 4 5; do gh run download "$DA" -R "${{ github.repository }}" -n app-orologio -D /tmp/orologio && break; sleep 10; done
+          tar -C /tmp/orologio -xzf /tmp/orologio/*.tgz; ls -d /tmp/orologio/*.app
+          xcrun simctl list runtimes | tee esiti/runtime.txt; ls -d /Applications/Xcode*.app | tee -a esiti/runtime.txt; xcrun simctl list devicetypes | grep -i watch >> esiti/runtime.txt || true
+
+      - name: Il giro delle schermate
+        run: |
+          APP="/tmp/orologio/JarvisOrologio Watch App.app"
+          RT=$(xcrun simctl list runtimes | grep -oE "SimRuntime\.watchOS-11-[0-9]+" | sed 's/SimRuntime\.//' | sort -V | tail -1); [ -n "$RT" ] || RT=$(xcrun simctl list runtimes | grep -oE "SimRuntime\.watchOS-[0-9]+-[0-9]+" | sed 's/SimRuntime\.//' | sort -V | head -1); echo "runtime $RT"
+          for T in Apple-Watch-SE-44mm-2nd-generation Apple-Watch-SE-40mm-2nd-generation; do bash tools/tocco/orologio.sh "$APP" "$T" "$RT" "esiti/$T" || true; done
+
+      - name: Scrive gli esiti
+        if: always()
+        run: |
+          R=$(mktemp -d); cd "$R"; git init -q; git config user.name "Banco del tocco"; git config user.email "banco@users.noreply.github.com"
+          cp -R "$GITHUB_WORKSPACE/esiti" .; git add -A; git commit -q -m "Esiti del giro ${{ github.run_id }} · orologio, watchOS 11"
+          git push -q "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" "HEAD:refs/heads/tocco-esiti/${{ github.run_id }}-orologio11"
