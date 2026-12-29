@@ -24,8 +24,9 @@ final class SchedaCieloViva: ObservableObject {
 }
 
 /// I sette tasti e quello che si apre sotto, in un foglio solo: cambia tutto in una volta, lo guarda una vista sola (ComandiCielo) e lo passa alle altre.
-/// Prima ogni vista seguiva per conto suo dieci cose diverse: chiuso e riaperto in meno di un quarto di secondo, in certi avvii il tasto si accendeva e
-/// sotto restava vuoto (29 dic, trovato dal robot).
+/// Prima lo seguivano tre viste, e il contenuto cambiava senza animazione un attimo prima dell'apertura con: SwiftUI finiva il primo cambio a metà del
+/// secondo, e la prima vista iscritta restava indietro. Chi è la prima cambia a ogni avvio: in certi avvii, chiuso e riaperto in meno di un quarto di
+/// secondo, il tasto si accendeva e sotto restava vuoto (29 dic, trovato dal robot). Per questo l'animazione sta sulle viste, non sul cambio.
 final class PannelloCieloVivo: ObservableObject {
     nonisolated enum Tasto: String, CaseIterable, Sendable { case stelle, pianeti, satelliti, costellazioni, eventi, posizione, mito }
     nonisolated struct Foglio: Equatable, Sendable {
