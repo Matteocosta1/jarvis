@@ -1,34 +1,3 @@
-2059.2020 F 368
-2059.2982 F 96
-2059.2982 B 331 libobjc.A.dylib`_ZL16attachCategoriesP10objc_classPK21locstamped_category_tjS0_i < libobjc.A.dylib`_ZL16attachCategoriesP10objc_classPK21locstamped_category_tjS0_i < libobjc.A.dylib`_ZN4objc20UnattachedCategories13attachToClassEP10objc_classS2_i < libobjc.A.dylib`_ZL24realizeClassWithoutSwiftP10objc_classS0_ < libobjc.A.dylib`_ZL33realizeClassMaybeSwiftMaybeRelockP10objc_classR12locker_mixinIN9lockdebug10lock_mixinI16objc_lock_base_tEEEb < libobjc.A.dylib`_ZL24initializeAndMaybeRelockP10objc_classP11objc_objectR12locker_mixinIN9lockdebug10lock_mixinI16objc_lock_base_tEEEb < libobjc.A.dylib`objc_lookUpImpOrForward < libobjcMsgSend.dylib`_objc_msgSend_uncached < QuartzCore`+[CAAnimation CA_automaticallyNotifiesObservers:] < QuartzCore`_ZL23classDescription_lockedP10objc_class < QuartzCore`_ZL16classDescriptionP10objc_class < QuartzCore`CAObject_defaultValueForAtom < QuartzCore`-[CAAnimation delegate] < QuartzCore`-[CALayer addAnimation:forKey:] < UIKitCore`__swift_closure_destructor.117 < UIKitCore`__swift_closure_destructor.117 < UIKitCore`__swift_closure_destructor.117 < UIKitCore`__swift_closure_destructor.117 < UIKitCore`__swift_closure_destructor.117 < UIKitCore`__swift_closure_destructor.117 < UIKitCore`block_destroy_helper.18 < UIKitCore`__swift_closure_destructor.95 < UIKitCore`__swift_closure_destructor.95 < UIKitCore`+[UIView(Animation) performWithoutAnimation:] < UIKitCore`block_destroy_helper.18 < UIKitCore`block_destroy_helper.18 < UIKitCore`block_destroy_helper.18 < UIKitCore`block_destroy_helper.18 < UIKitCore`block_destroy_helper < UIKitCore`block_destroy_helper < UIKitCore`-[UIView(CALayerDelegate) layoutSublayersOfLayer:] < QuartzCore`-[CALayer layoutSublayers] < QuartzCore`_ZN2CA5Layer15perform_update_EPS0_P7CALayerjNS_17LayerUpdateReasonEPNS_11TransactionE < QuartzCore`_ZN2CA5Layer17update_if_needed_EPNS_11TransactionENS_17LayerUpdateReasonE < UIKitCore`-[UIView(Hierarchy) layoutBelowIfNeeded] < UIKitCore`__swift_closure_destructor.95 < UIKitCore`__swift_closure_destructor.95 < UIKitCore`+[UIView(Animation) performWithoutAnimation:] < UIKitCore`block_destroy_helper.18 < UIKitCore`block_destroy_helper.18 < UIKitCore`__swift_memcpy96_8 < UIKitCore`block_destroy_helper < UIKitCore`block_destroy_helper < UIKitCore`block_destroy_helper < UIKitCore`__108-[_UITraitChangeRegistry _performTrackedTraitInvalidations:forTraitEnvironment:withPreviousTraitCollection:]_block_invoke < UIKitCore`_ZL28_UIInlinePointerSetEnumeratePK19_UIInlinePointerSetU13block_pointerFvPvPbE < UIKitCore`-[_UITraitChangeRegistry traitsDidChange:forTraitEnvironment:withPreviousTraitCollection:] < UIKitCore`-[UIView _traitCollectionDidChangeInternal:] < UIKitCore`-[UIView _wrappedProcessTraitChanges:withBehavior:] < UIKitCore`-[UIView _processChangesFromOldTraits:toCurrentTraits:withBehavior:] < UIKitCore`-[UIView _updateTraitCollectionAndProcessChangesWithBehavior:previousCollection:] < UIKitCore`-[UIView _updateTraitsIfNeededWithBehavior:] < UIKitCore`-[UIView(Internal) _didMoveFromWindow:toWindow:] < UIKitCore`__45-[UIView(Hierarchy) _postMovedFromSuperview:]_block_invoke < UIKitCore`-[UIView _postMovedFromSuperview:] < UIKitCore`-[UIView(Internal) _addSubview:positioned:relativeTo:] < UIKitCore`block_destroy_helper < UIKitCore`__swift_closure_destructor.95 < UIKitCore`__swift_closure_destructor.95 < UIKitCore`+[UIView(Animation) performWithoutAnimation:] < UIKitCore`block_destroy_helper < UIKitCore`block_destroy_helper < UIKitCore`block_destroy_helper < UIKitCore`block_destroy_helper
-2066.7706 P tick
-2066.8340 F 59
-2067.5776 R dita mai arrivate (4)
-2075.9207 P tick
-2076.0840 F 153
-2076.7206 R dita mai arrivate (5)
-2078.9523 P tick
-2084.6522 P tick
-2085.4626 R dita mai arrivate (6)
-2092.8198 P tick
-2092.9505 F 123
-2093.6103 R dita mai arrivate (7)
-2095.8673 F 50
-2101.4206 P tick
-2101.5340 F 65
-2102.2377 R dita mai arrivate (8)
-2109.6905 P tick
-2109.7197 F 51
-2109.8839 F 164
-2110.5005 R dita mai arrivate (9)
-2110.6044 P tick
-2111.6195 P tick
-2112.5178 P tick
-2113.5195 P tick
-2116.8361 P tick
-2116.8847 F 46
-2118.2525 P tick
-2119.0647 R dita mai arrivate (10)
 2126.9841 F 57
 2127.4535 P tick
 2127.5177 F 56
@@ -38,3 +7,34 @@
 2144.3031 P tick
 2144.4173 F 103
 2145.1115 R dita mai arrivate (13)
+2147.1179 P tick
+2151.1900 F 89
+2152.8514 P tick
+2152.9172 F 64
+2153.6763 R dita mai arrivate (14)
+2161.0367 P tick
+2161.2173 F 161
+2161.8255 R dita mai arrivate (15)
+2161.8967 F 46
+2169.5909 P tick
+2170.3846 R dita mai arrivate (16)
+2177.7710 P tick
+2177.9174 F 123
+2178.5868 R dita mai arrivate (17)
+2178.6855 P tick
+2179.6868 P tick
+2180.5849 P tick
+2181.6347 P tick
+2184.9017 P tick
+2186.3020 P tick
+2187.1049 R dita mai arrivate (18)
+2194.6033 P tick
+2194.6388 F 55
+2194.7339 F 95
+2195.4079 R dita mai arrivate (19)
+2195.4834 F 47
+2203.2368 P tick
+2204.0333 R dita mai arrivate (20)
+2211.8674 F 61
+2212.3198 P tick
+2212.4006 F 76
