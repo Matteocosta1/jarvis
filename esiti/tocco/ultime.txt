@@ -1,31 +1,3 @@
-2029.2437 F 109
-2029.7060 F 72
-2030.9491 F 49
-2032.4341 F 83
-2032.8926 F 108
-2033.3368 F 53
-2034.5884 F 55
-2036.0359 F 52
-2036.5091 F 108
-2036.9856 F 68
-2038.2563 F 56
-2039.0848 E {"aperture":360,"nascite":60,"nascite-con-vuote":0,"non-chiuse":0,"ok":true,"prova":"raggi-pannello","vuote":0}
-2040.2674 F 484
-2040.2674 B 301 UIKitCore`-[_UIKeyWindowSceneObserver _settingsDiffActionsForScene:] < UIKitCore`-[UIScene _calculateFlattenedDiffActions] < UIKitCore`-[UIScene _registerSceneComponent:forKey:] < UIKitCore`-[UIWindowScene _registerSceneComponent:forKey:] < UIKitCore`-[UIWindowScene(_UIKeyboardResponderOverrideSceneComponent) _keyboardOverridingSceneComponent] < UIKitCore`-[UIResponder _keyboardResponder] < UIKitCore`-[UIResponder _requiresKeyboardWhenFirstResponder] < UIKitCore`-[_UIRemoteKeyboards peekApplicationEvent:] < UIKitCore`__dispatchPreprocessedEventFromEventQueue < UIKitCore`updateCycleEntry < UIKitCore`_UIUpdateSequenceRunNext < UIKitCore`schedulerStepScheduledMainSectionContinue < UpdateCycle`_ZN2UC10DriverCore18continueProcessingEv < CoreFoundation`__CFRUNLOOP_IS_CALLING_OUT_TO_A_SOURCE0_PERFORM_FUNCTION__ < CoreFoundation`__CFRunLoopDoSource0 < CoreFoundation`__CFRunLoopDoSources0 < CoreFoundation`__CFRunLoopRun < CoreFoundation`_CFRunLoopRunSpecificWithOptions < GraphicsServices`GSEventRunModal < UIKitCore`UIApplicationMain < SwiftUI`$s7SwiftUI17KitRendererCommon33_ACC2C5639A7D76F611E170E831FCA491LLys5NeverOyXlXpFAESpySpys4Int8VGSgGXEfU_ < SwiftUI`$s7SwiftUI6runAppys5NeverOxAA0D0RzlF < SwiftUI`$s7SwiftUI3AppPAAE4mainyyFZ < Untitled Project.debug.dylib`$s16Untitled_Project9JarvisAppV5$mainyyFZ < Untitled Project.debug.dylib`__debug_main_executable_dylib_entry_point < dyld`dyld-internal < 0x1048f5e80
-2040.3088 P tick
-2040.3166 F 49
-2040.4006 F 84
-2040.9671 R dita mai arrivate (1)
-2041.3367 P tick
-2042.3347 P tick
-2043.2348 P tick
-2044.2513 P tick
-2047.6689 P tick
-2049.4694 P tick
-2050.2808 R dita mai arrivate (2)
-2057.7353 P tick
-2057.8546 F 137
-2058.5463 R dita mai arrivate (3)
 2059.2020 F 368
 2059.2982 F 96
 2059.2982 B 331 libobjc.A.dylib`_ZL16attachCategoriesP10objc_classPK21locstamped_category_tjS0_i < libobjc.A.dylib`_ZL16attachCategoriesP10objc_classPK21locstamped_category_tjS0_i < libobjc.A.dylib`_ZN4objc20UnattachedCategories13attachToClassEP10objc_classS2_i < libobjc.A.dylib`_ZL24realizeClassWithoutSwiftP10objc_classS0_ < libobjc.A.dylib`_ZL33realizeClassMaybeSwiftMaybeRelockP10objc_classR12locker_mixinIN9lockdebug10lock_mixinI16objc_lock_base_tEEEb < libobjc.A.dylib`_ZL24initializeAndMaybeRelockP10objc_classP11objc_objectR12locker_mixinIN9lockdebug10lock_mixinI16objc_lock_base_tEEEb < libobjc.A.dylib`objc_lookUpImpOrForward < libobjcMsgSend.dylib`_objc_msgSend_uncached < QuartzCore`+[CAAnimation CA_automaticallyNotifiesObservers:] < QuartzCore`_ZL23classDescription_lockedP10objc_class < QuartzCore`_ZL16classDescriptionP10objc_class < QuartzCore`CAObject_defaultValueForAtom < QuartzCore`-[CAAnimation delegate] < QuartzCore`-[CALayer addAnimation:forKey:] < UIKitCore`__swift_closure_destructor.117 < UIKitCore`__swift_closure_destructor.117 < UIKitCore`__swift_closure_destructor.117 < UIKitCore`__swift_closure_destructor.117 < UIKitCore`__swift_closure_destructor.117 < UIKitCore`__swift_closure_destructor.117 < UIKitCore`block_destroy_helper.18 < UIKitCore`__swift_closure_destructor.95 < UIKitCore`__swift_closure_destructor.95 < UIKitCore`+[UIView(Animation) performWithoutAnimation:] < UIKitCore`block_destroy_helper.18 < UIKitCore`block_destroy_helper.18 < UIKitCore`block_destroy_helper.18 < UIKitCore`block_destroy_helper.18 < UIKitCore`block_destroy_helper < UIKitCore`block_destroy_helper < UIKitCore`-[UIView(CALayerDelegate) layoutSublayersOfLayer:] < QuartzCore`-[CALayer layoutSublayers] < QuartzCore`_ZN2CA5Layer15perform_update_EPS0_P7CALayerjNS_17LayerUpdateReasonEPNS_11TransactionE < QuartzCore`_ZN2CA5Layer17update_if_needed_EPNS_11TransactionENS_17LayerUpdateReasonE < UIKitCore`-[UIView(Hierarchy) layoutBelowIfNeeded] < UIKitCore`__swift_closure_destructor.95 < UIKitCore`__swift_closure_destructor.95 < UIKitCore`+[UIView(Animation) performWithoutAnimation:] < UIKitCore`block_destroy_helper.18 < UIKitCore`block_destroy_helper.18 < UIKitCore`__swift_memcpy96_8 < UIKitCore`block_destroy_helper < UIKitCore`block_destroy_helper < UIKitCore`block_destroy_helper < UIKitCore`__108-[_UITraitChangeRegistry _performTrackedTraitInvalidations:forTraitEnvironment:withPreviousTraitCollection:]_block_invoke < UIKitCore`_ZL28_UIInlinePointerSetEnumeratePK19_UIInlinePointerSetU13block_pointerFvPvPbE < UIKitCore`-[_UITraitChangeRegistry traitsDidChange:forTraitEnvironment:withPreviousTraitCollection:] < UIKitCore`-[UIView _traitCollectionDidChangeInternal:] < UIKitCore`-[UIView _wrappedProcessTraitChanges:withBehavior:] < UIKitCore`-[UIView _processChangesFromOldTraits:toCurrentTraits:withBehavior:] < UIKitCore`-[UIView _updateTraitCollectionAndProcessChangesWithBehavior:previousCollection:] < UIKitCore`-[UIView _updateTraitsIfNeededWithBehavior:] < UIKitCore`-[UIView(Internal) _didMoveFromWindow:toWindow:] < UIKitCore`__45-[UIView(Hierarchy) _postMovedFromSuperview:]_block_invoke < UIKitCore`-[UIView _postMovedFromSuperview:] < UIKitCore`-[UIView(Internal) _addSubview:positioned:relativeTo:] < UIKitCore`block_destroy_helper < UIKitCore`__swift_closure_destructor.95 < UIKitCore`__swift_closure_destructor.95 < UIKitCore`+[UIView(Animation) performWithoutAnimation:] < UIKitCore`block_destroy_helper < UIKitCore`block_destroy_helper < UIKitCore`block_destroy_helper < UIKitCore`block_destroy_helper
@@ -38,3 +10,31 @@
 2078.9523 P tick
 2084.6522 P tick
 2085.4626 R dita mai arrivate (6)
+2092.8198 P tick
+2092.9505 F 123
+2093.6103 R dita mai arrivate (7)
+2095.8673 F 50
+2101.4206 P tick
+2101.5340 F 65
+2102.2377 R dita mai arrivate (8)
+2109.6905 P tick
+2109.7197 F 51
+2109.8839 F 164
+2110.5005 R dita mai arrivate (9)
+2110.6044 P tick
+2111.6195 P tick
+2112.5178 P tick
+2113.5195 P tick
+2116.8361 P tick
+2116.8847 F 46
+2118.2525 P tick
+2119.0647 R dita mai arrivate (10)
+2126.9841 F 57
+2127.4535 P tick
+2127.5177 F 56
+2128.2638 R dita mai arrivate (11)
+2136.2068 P tick
+2137.0019 R dita mai arrivate (12)
+2144.3031 P tick
+2144.4173 F 103
+2145.1115 R dita mai arrivate (13)
