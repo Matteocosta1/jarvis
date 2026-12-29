@@ -184,3 +184,41 @@
 1054.6834 E {"ok":true,"prova":"cielo-icona","riacceso-ms":310,"spento-ms":0}
 1054.7124 V Orione, Sir. Le tre stelle in fila sono la sua cintura.
 1058.7095 E {"acceso":false,"chiusi-ms":2048,"comando":false,"ok":true,"prova":"cielo-senza-camera","schermo-sveglio":false}
+1062.5455 E {"a-mano":true,"agganciato":"Orione","apertura-ms":624,"bussola":false,"dalla-frase-ms":1602,"frase":"mostrami i pianeti","ok":true,"presa":true,"prova":"cielo-apre-3"}
+1062.5583 V [seguito] Adesso in cielo, Sir: Giove e Saturno.
+1062.5584 E {"ms":12,"ok":true,"prova":"cielo-apre-coi-pianeti"}
+1063.9690 E {"acceso":false,"ms":0,"ok":true,"prova":"cielo-x","schermo-sveglio":false}
+1067.2305 E {"a-mano":false,"agganciato":"Orione","apertura-ms":554,"bussola":true,"dalla-frase-ms":1072,"frase":"guarda il cielo","ok":true,"presa":true,"prova":"cielo-telefono-apre"}
+1067.2318 V [seguito] Orione, Sir. Le tre stelle in fila sono la sua cintura.
+1068.2379 E {"guarda":[135,42],"ok":true,"prova":"cielo-telefono","righe":["AGGANCIO · ORIONE","BUSSOLA SE 135° · ALZO 42°"]}
+1069.9032 E {"guarda":[195,30],"ok":true,"prova":"cielo-telefono-gira"}
+1073.3415 E {"girato":13.699999999999999,"guarda":[195,30],"ok":true,"prova":"cielo-segui","sopra-altri-tasti":[],"sparito":true,"staccato-ms":0,"torna-ms":226}
+1073.3498 V [seguito] Saturno, Sir: segua la freccia.
+1075.2466 V [seguito] Ecco Saturno, Sir, nella Balena.
+1075.7475 E {"arrivato-ms":858,"detto":["Saturno, Sir: segua la freccia.","Ecco Saturno, Sir, nella Balena."],"freccia-ms":18,"ok":true,"prova":"cielo-freccia-telefono"}
+1075.7722 V [seguito] Inquadri Saturno e lo tocchi sullo schermo, Sir.
+1077.4601 V Allineato su Saturno, Sir.
+1078.1724 E {"chi":"Saturno","gradi":-4.9000000000000004,"ok":true,"prova":"cielo-allinea"}
+1079.3777 E {"chiusa-ms":80,"come":"tutto insieme","fermo-ms":80,"ok":true,"prova":"cielo-chiusura","spento-ms":742}
+1081.3994 E {"a-mano":true,"agganciato":"Orione","apertura-ms":667,"bussola":false,"dalla-frase-ms":946,"frase":"guarda il cielo","ok":true,"presa":true,"prova":"cielo-otto-apre"}
+1081.4191 V [seguito] Orione, Sir. Le tre stelle in fila sono la sua cintura.
+1083.6069 E {"a":373.19999999999999,"cerchi":8,"da":19.5,"in-fila":true,"largo":393,"mancano":[],"ok":true,"prova":"cielo-otto","spazi":[7.7000000000000002,4.2999999999999998,7.7000000000000002,10.300000000000001,10.699999999999999,10.6,10.4]}
+1085.7549 E {"ms":0,"ok":true,"prova":"cielo-otto-spegne"}
+1088.9659 E {"a-mano":true,"agganciato":"Orione","apertura-ms":667,"bussola":false,"dalla-frase-ms":919,"frase":"guarda il cielo","ok":true,"presa":true,"prova":"cielo-riapre-1"}
+1088.9808 V [seguito] Orione, Sir. Le tre stelle in fila sono la sua cintura.
+1093.6985 E {"a-mano":true,"agganciato":"Orione","apertura-ms":638,"bussola":false,"dalla-frase-ms":968,"frase":"dov'è Giove?","ok":true,"presa":true,"prova":"cielo-riapre-2"}
+1094.3982 V [seguito] Ecco Giove, Sir, nel Leone.
+1096.8068 E {"acceso":true,"agganciato":"Giove","occhi-aperti":true,"ok":true,"prova":"cielo-riapre"}
+1104.0508 E {"ms":7242,"ok":true,"prova":"cielo-in-memoria"}
+1105.2645 E {"chiusa-ms":150,"come":"tutto insieme","fermo-ms":150,"ok":true,"prova":"cielo-chiusura","spento-ms":851}
+1109.3259 E {"acceso":false,"comando":false,"ok":true,"prova":"cielo-chiuso-di-corsa","resta":true,"schermo-sveglio":false}
+1112.5170 E {"a-mano":true,"agganciato":"Cigno","apertura-ms":733,"bussola":false,"dalla-frase-ms":828,"frase":"dov'è il Sole?","ok":true,"presa":true,"prova":"cielo-apre-giorno"}
+1113.2122 V [seguito] Ecco il Sole, Sir, nel Sagittario.
+1114.0408 E {"agganciato":"Sole","detto":"Ecco il Sole, Sir, nel Sagittario.","ok":true,"prova":"cielo-giorno"}
+1115.8318 E {"chiusa-ms":76,"come":"tutto insieme","fermo-ms":76,"ok":true,"prova":"cielo-chiusura","spento-ms":774}
+1116.2456 I finita cielo in 386.8 s, fotogrammi 17804
+1116.2463 I prova cielo-incroci
+1117.8983 E {"a-mano":true,"agganciato":"Orione","apertura-ms":642,"bussola":false,"dalla-frase-ms":1006,"frase":"guarda il cielo","ok":true,"presa":true,"prova":"cielo-incroci-apre"}
+1117.9163 V [seguito] Orione, Sir. Le tre stelle in fila sono la sua cintura.
+1123.0759 E {"cerchi":7,"cerchi-da":757.79999999999995,"cima":592.29999999999995,"dentro":true,"dove":"con la miniatura","ok":true,"prova":"cielo-posti","scheda-fino-a":336,"tasti":7,"ultima-cella":737.29999999999995}
+1125.2233 E {"cerchi":7,"cerchi-da":757.79999999999995,"cima":490.30000000000001,"dentro":true,"dove":"con la miniatura e le stelle","ok":true,"prova":"cielo-posti","scheda-fino-a":336,"tasti":7,"ultima-cella":735.29999999999995}

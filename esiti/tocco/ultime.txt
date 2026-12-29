@@ -1,40 +1,40 @@
-1053.0172 F 100
-1053.1163 G fascia -1 riceve? accesa true spenta false rett (359.8500000000001, 119.16666666666666, 38.0, 105.18465914023201) dito (349.3333333333333, 782.0) dentro false foglio false stato 0
-1053.1174 G fascia 1 riceve? accesa false spenta false rett (0.0, 0.0, 0.0, 0.0) dito (349.3333333333333, 782.0) dentro false foglio false stato 0
-1053.0879 T giu 349.3 782.0 arrivato 1053.1201
-1053.1351 F 50
-1053.1545 T su 349.3 782.0 arrivato 1053.1684
-1053.1685 M 0
-1053.1698 P tick
-1053.1876 F 52
-1053.2506 F 63
-1053.4006 F 100
-1053.4506 F 50
-1053.5174 F 67
-1053.9428 G fascia -1 riceve? accesa true spenta false rett (359.8500000000001, 119.16666666666666, 38.0, 105.18465914023201) dito (349.3333333333333, 782.0) dentro false foglio false stato 0
-1053.9430 G fascia 1 riceve? accesa false spenta false rett (0.0, 0.0, 0.0, 0.0) dito (349.3333333333333, 782.0) dentro false foglio false stato 0
-1053.9240 T giu 349.3 782.0 arrivato 1053.9444
-1053.9458 F 45
-1053.9907 T su 349.3 782.0 arrivato 1054.0022
-1054.0024 M 0
-1054.0035 P tick
-1054.1568 F 108
-1054.2843 F 83
-1054.3839 F 57
-1054.4340 F 50
-1054.6834 E {"ok":true,"prova":"cielo-icona","riacceso-ms":310,"spento-ms":0}
-1054.7124 V Orione, Sir. Le tre stelle in fila sono la sua cintura.
-1056.3082 G fascia -1 riceve? accesa true spenta false rett (359.8500000000001, 119.16666666666666, 38.0, 105.18465914023201) dito (349.3333333333333, 782.0) dentro false foglio false stato 0
-1056.3083 G fascia 1 riceve? accesa false spenta false rett (0.0, 0.0, 0.0, 0.0) dito (349.3333333333333, 782.0) dentro false foglio false stato 0
-1056.2969 T giu 349.3 782.0 arrivato 1056.3096
-1056.3634 T su 349.3 782.0 arrivato 1056.3682
-1056.3682 M 0
-1056.3689 P tick
-1056.4338 F 54
-1056.5176 F 47
-1056.5673 F 50
-1056.6672 F 100
-1057.9009 F 66
-1058.5659 F 132
-1058.5658 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n1 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
-1058.7095 E {"acceso":false,"chiusi-ms":2048,"comando":false,"ok":true,"prova":"cielo-senza-camera","schermo-sveglio":false}
+1116.5840 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezOcchi n1 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
+1116.7182 F 134
+1116.8841 F 166
+1116.9839 F 100
+1117.1375 F 154
+1117.2854 F 148
+1117.2854 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezOcchi n1 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,0
+1117.3700 F 85
+1117.4176 F 48
+1117.4674 F 50
+1117.5507 F 67
+1117.8400 F 56
+1117.8983 E {"a-mano":true,"agganciato":"Orione","apertura-ms":642,"bussola":false,"dalla-frase-ms":1006,"frase":"guarda il cielo","ok":true,"presa":true,"prova":"cielo-incroci-apre"}
+1117.9163 V [seguito] Orione, Sir. Le tre stelle in fila sono la sua cintura.
+1120.8477 F 1730
+1121.1675 F 320
+1122.0507 F 50
+1122.7895 F 137
+1123.0006 F 166
+1123.0759 E {"cerchi":7,"cerchi-da":757.79999999999995,"cima":592.29999999999995,"dentro":true,"dove":"con la miniatura","ok":true,"prova":"cielo-posti","scheda-fino-a":336,"tasti":7,"ultima-cella":737.29999999999995}
+1123.1506 F 82
+1123.2505 F 46
+1123.3007 F 50
+1123.4173 F 83
+1123.5009 F 50
+1123.6339 F 112
+1123.7006 F 67
+1123.7857 F 85
+1123.9340 F 132
+1124.1175 F 82
+1124.2174 F 83
+1124.2840 F 67
+1124.3340 F 50
+1124.4007 F 67
+1124.5007 F 48
+1124.6172 F 50
+1124.6839 F 47
+1124.8507 F 167
+1125.1315 F 246
+1125.2233 E {"cerchi":7,"cerchi-da":757.79999999999995,"cima":490.30000000000001,"dentro":true,"dove":"con la miniatura e le stelle","ok":true,"prova":"cielo-posti","scheda-fino-a":336,"tasti":7,"ultima-cella":735.29999999999995}
