@@ -12,9 +12,10 @@ TESTA='''/* CIELO, negli Occhi di JARVIS (29 dic 2026).
    Conti: Astronomy Engine 2.1.19, © Don Cross, licenza MIT (github.com/cosinekitty/astronomy).
    Stelle: catalogo HYG 4.1, © David Nash, CC BY-SA 4.0 (codeberg.org/astronexus/hyg), ridotto alle 2.327 stelle che servono.
    Figure delle costellazioni: d3-celestial, © 2015 Olaf Frohn, licenza BSD a 3 clausole (github.com/ofrohn/d3-celestial).
-   Stazione spaziale: passaggi calcolati con satellite.js (MIT) dall'orbita del 22 dic 2026 (CelesTrak). */
+   Satelliti: conto SGP4 portato da satellite.js, © 2013 Shashwat Kandadai (UCSC), licenza MIT; orbite di prova pubbliche (Stazione e
+   Tiangong del 27 dic 2026, gli altri del 31 agosto). Nell'app si scaricano una volta al giorno da CelesTrak. */
 '''
-pezzi=[B+'node_modules/astronomy-engine/astronomy.browser.min.js']+[B+'sorgenti/'+f+'.js' for f in('testi','dati','iss','motore','vista')]
+pezzi=[B+'node_modules/astronomy-engine/astronomy.browser.min.js']+[B+'sorgenti/'+f+'.js' for f in('testi','dati','orbite','satelliti','motore','vista','pannello')]
 os.makedirs('/home/claude/avvio/cielo',exist_ok=True)
 js=TESTA+'\n;\n'.join(open(p,encoding='utf-8').read() for p in pezzi)+'\n'
 open('/home/claude/avvio/cielo/cielo.js','w',encoding='utf-8').write(js)
@@ -40,7 +41,10 @@ cambia('chatAggiungi("jarvis", testo + " (risposta d\'esempio)"); faseMain("PARL
 cambia('errore: () => { senzaScena = true; if (!window.OCCHI_XRAY_ON) stato(','errore: () => { senzaScena = true; if (!window.OCCHI_XRAY_ON && !window.OCCHI_CIELO_ON) stato(')
 cambia('performance.now() < ferma || window.OCCHI_AEREO_ON || window.OCCHI_XRAY_ON) return;','performance.now() < ferma || window.OCCHI_AEREO_ON || window.OCCHI_XRAY_ON || window.OCCHI_CIELO_ON) return;')
 cambia('''  const XR = xrayOcchi(A, { info, frontale: (v) => { frontale = v; mostraLato(); } });   // proposta 15 dic: «Jarvis, X-ray»''','''  const XR = xrayOcchi(A, { info, frontale: (v) => { frontale = v; mostraLato(); } });   // proposta 15 dic: «Jarvis, X-ray»
-  CIE = cieloOcchi(A, { info, zoom: () => zoom, occupato: () => occupato, dietro: () => { frontale = false; mostraLato(); }, spegniAltri: () => { if (window.OCCHI_AEREO_ON) AER?.spegni(); if (window.OCCHI_XRAY_ON) XR?.spegni(); metti(false); mettiEti(false); } });   // 29 dic · CIELO''')
+  // 29 dic · CIELO: lo zoom col pizzico, anche fra un tasto e l'altro: il tasto acceso segna quello vero, come nell'app
+  let fine = null; const scriviZoom = () => { const z = fine ?? zoom, n = [.5, 1, 2, 3].filter((p) => z >= p - .05).pop() ?? .5; A.querySelectorAll("[data-z]").forEach((b) => { const p = +b.dataset.z, su = p === n; b.setAttribute("aria-pressed", String(su)); b.textContent = (su ? (z < .95 ? "0,5" : String(Math.round(z * 10) / 10)) : String(p)).replace(".", ",") + "×"; }); };
+  A.querySelectorAll("[data-z]").forEach((b) => b.addEventListener("click", () => { if (!occupato && fine !== null) { fine = null; scriviZoom(); } }));
+  CIE = cieloOcchi(A, { info, zoom: () => fine ?? zoom, zoomA: (z) => { if (z === null && fine === null) return; fine = z === null ? null : Math.max(.5, Math.min(8, z)); scriviZoom(); }, occupato: () => occupato, dietro: () => { frontale = false; mostraLato(); }, spegniAltri: () => { if (window.OCCHI_AEREO_ON) AER?.spegni(); if (window.OCCHI_XRAY_ON) XR?.spegni(); metti(false); mettiEti(false); } });   // 29 dic · CIELO''')
 cambia('  let frontale = false, zoom = 1, occupato = false, vivo = null,','  let CIE = null, frontale = false, zoom = 1, occupato = false, vivo = null,')
 cambia('aereo: (p = "AEREO", f) => AER?.comando(p, f), pronta:','aereo: (p = "AEREO", f) => AER?.comando(p, f), cielo: (p = "CIELO", f) => CIE?.comando(p, f), cieloOra: (prima) => CIE?.cambiaOra(prima), pronta:')
 cambia('''  if (ini?.aereo) setTimeout(() => AER?.comando(ini.aereo, ini.frase), 700);''','''  if (ini?.aereo) setTimeout(() => AER?.comando(ini.aereo, ini.frase), 700);
@@ -69,11 +73,14 @@ cambia('''  ...VOCI_AEREO.map(([f, p]) => [f, "Occhi", p]));''','''  ...VOCI_AER
 # scritto nella chat: «dov'è Saturno?», «che stella è quella?», come a voce
 cambia('''    chatAggiungi("io", t); if (window.DOC && window.DOC.scritto(t, mio)) return;''','''    chatAggiungi("io", t); if (!conFoto && cieloScritto(t)) return; if (window.DOC && window.DOC.scritto(t, mio)) return;''')
 
+# quello che dice CIELO sta accanto alla scheda; quello degli altri dove è sempre stato
+cambia('''  let v = $("voceMock"); if (!v) {''','''  let v = $("voceMock"); v?.classList.remove("cielo"); if (!v) {''')
+
 # ── la colonna delle prove ──
 cambia('''  const RIGHE = [["scritta", "SCRITTA",''','''  scelta.ora = cieloOraPrima();   // 29 dic · CIELO: di giorno la prova parte dalle 22, di notte da adesso
-  const PROVE_CIELO = [["STELLA", "Jarvis, che stella è quella?", "CIELO_STELLA"], ["GIOVE", "Jarvis, dov'è Giove?", "CIELO_DOVE:Giove"], ["STANOTTE", "Jarvis, cosa si vede stanotte?", "CIELO_STANOTTE"], ["EVENTI", "Jarvis, che eventi ci sono in cielo?", "CIELO_EVENTI"], ["MITO", "Jarvis, raccontami il mito", "CIELO_MITO"], ["SENSO", "Jarvis, che senso ha?", "CIELO_SENSO"]];
+  const PROVE_CIELO = [["STELLA", "Jarvis, che stella è quella?", "CIELO_STELLA"], ["GIOVE", "Jarvis, dov'è Giove?", "CIELO_DOVE:Giove"], ["LONTANA", "Jarvis, quanto è lontana?", "CIELO_QUANTO"], ["MITO", "Jarvis, raccontami il mito", "CIELO_MITO"], ["SENSO", "Jarvis, che senso ha?", "CIELO_SENSO"], ["ALTRA", "Jarvis, aggancia un'altra stella", "CIELO_ALTRA"]];
   const RIGHE = [["ora", "ORA", ["ADESSO", "19", "22", "0", "3", "5"], (v) => { scelta.ora = v; cieloOraScelta(v); }], ["scritta", "SCRITTA",''')
-cambia('''pan.id = "scelte"; pan.innerHTML = RIGHE.map(''','''pan.id = "scelte"; pan.innerHTML = `<div class="fila"><span>CIELO</span><div>${PROVE_CIELO.map(([n], i) => `<button type="button" data-c="${i}">${n}</button>`).join("")}</div></div>` + RIGHE.map(''')
+cambia('''pan.id = "scelte"; pan.innerHTML = RIGHE.map(''','''pan.id = "scelte"; pan.innerHTML = `<div class="fila"><span>VOCE</span><div>${PROVE_CIELO.map(([n], i) => `<button type="button" data-c="${i}">${n}</button>`).join("")}</div></div>` + RIGHE.map(''')
 cambia('''suona("aTick"); if (b.dataset.f) { const f = b.dataset.f;''','''suona("aTick"); if (b.dataset.c) { document.getElementById("foglioVive")?.remove(); const [, f, p] = PROVE_CIELO[+b.dataset.c]; cieloProva(f, p); return; } if (b.dataset.f) { const f = b.dataset.f;''')
 open(FUORI,'w',encoding='utf-8').write(t)
 print('index.html',len(t.encode()),'· cielo.js',len(js.encode()))
