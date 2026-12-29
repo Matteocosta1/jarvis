@@ -1046,7 +1046,7 @@ jobs:
       - name: Il giro delle schermate
         run: |
           APP="/tmp/orologio/JarvisOrologio Watch App.app"
-          for T in Apple-Watch-SE-44mm-2nd-generation Apple-Watch-SE-40mm-2nd-generation; do
+          for T in Apple-Watch-SE-3-44mm Apple-Watch-SE-3-40mm; do
             for RT in watchOS-27-0 watchOS-27-2; do C=0; bash tools/tocco/orologio.sh "$APP" "$T" "$RT" "esiti/$T" || C=$?; [ "$C" -eq 3 ] || break; done
           done
 
