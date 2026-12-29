@@ -1,40 +1,40 @@
-2907.9676 G fascia 1 stato 2 t (81.66666666666666, 6.666666666666629) v (35.99999999997851, 3.999999999949522) fatto true
-2907.9846 G fascia 1 stato 2 t (83.66666666666666, 6.666666666666629) v (103.99999999933016, 15.999999999798092) fatto true
-2908.0010 G fascia 1 stato 2 t (84.0, 6.666666666666629) v (100.00000000134617, 0.0) fatto true
-2908.0181 G fascia 1 stato 2 t (85.66666666666666, 7.0) v (36.031198591525595, 4.006239718346252) fatto true
-2908.0345 G fascia 1 stato 2 t (87.66666666666666, 7.0) v (104.08747249586612, 16.024958873385014) fatto true
-2908.0514 G fascia 1 stato 2 t (88.0, 7.0) v (99.85071251586078, 0.0) fatto true
-2908.0690 G fascia 1 stato 2 t (89.66666666666666, 7.3333333333332575) v (35.99999999997851, 3.999999999948158) fatto true
-2908.0852 G fascia 1 stato 2 t (91.66666666666666, 7.3333333333332575) v (103.99999999867532, 15.999999999792635) fatto true
-2908.1016 G fascia 1 stato 2 t (92.0, 7.3333333333332575) v (99.99999999883596, 0.0) fatto true
-2908.1176 G fascia 1 stato 2 t (93.66666666666666, 7.3333333333332575) v (35.99999999997851, 0.0) fatto true
-2908.1348 G fascia 1 stato 2 t (95.66666666666666, 7.666666666666629) v (103.99999999933016, 4.0000000000586615) fatto true
-2908.1515 G fascia 1 stato 2 t (96.0, 7.666666666666629) v (100.00000000134617, 16.00000000023465) fatto true
-2908.1682 G fascia 1 stato 2 t (97.66666666666666, 7.666666666666629) v (36.00000000008765, 0.0) fatto true
-2908.1842 G fascia 1 stato 2 t (99.66666666666666, 8.0) v (104.3634416415832, 4.060573606737043) fatto true
-2908.2010 G fascia 1 stato 2 t (100.0, 8.0) v (101.39497360564752, 16.242294426948174) fatto true
-2908.2256 T su 104.0 548.0 arrivato 2908.2346
-2908.2347 M 76
-2908.2353 G fascia 1 stato 3 t (100.0, 8.0) v (101.39497360564752, 16.242294426948174) fatto true
-2908.2362 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba1000 bo1.00 al01 as1.00 sez- n4 navnormale bor0.00 P2.00 riv0.00 ks0 si0 fa105,0
-2909.2523 E {"davanti":"-","durata":1,"dy":40,"prova":"mano-bassa-richiamo","su":true}
-2909.3839 F 145
-2909.3839 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba1000 bo0.00 al01 as1.00 sez- n0 navnormale bor0.00 P2.00 riv0.00 ks0 si0 fa105,0
-2909.7672 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba1010 bo0.00 al01 as1.00 sez- n0 navnormale bor0.00 P2.00 riv0.00 ks0 si0 fa105,0
-2910.1208 I finita mano in 313.5 s, fotogrammi 89957
-2910.1214 I prova tasti
-2910.1339 F 250
-2910.1339 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba1000 bo0.00 al01 as1.00 sez- n0 navnormale bor0.00 P2.00 riv0.00 ks0 si0 fa105,0
-2911.4443 E {"piccola":false,"prova":"misure-bassa","rigaMin":125,"tab":[10,425,125,150],"tasti":[84,454.5,44,11],"zona":[10,425,125,150]}
-2911.4672 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba1100 bo0.00 al01 as1.00 sez- n0 navnormale bor0.00 P2.00 riv0.00 ks0 si0 fa105,0
-2912.7797 E {"piccola":true,"prova":"misure-bassa","rigaMin":125,"tab":[10,425,125,72],"tasti":[84,454.5,44,11],"zona":[10,425,125,150]}
-2912.7879 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba1000 bo0.00 al01 as1.00 sez- n0 navnormale bor0.00 P2.00 riv0.00 ks0 si0 fa105,0
-2913.4348 G fascia -1 riceve? accesa true spenta false rett (359.8500000000001, 119.16666666666666, 38.0, 105.18465914023201) dito (89.66666666666666, 460.0) dentro false foglio false stato 0
-2913.4350 G fascia 1 riceve? accesa false spenta false rett (0.0, 0.0, 0.0, 0.0) dito (89.66666666666666, 460.0) dentro false foglio false stato 0
-2913.4015 T giu 89.7 460.0 arrivato 2913.4382
-2913.4681 T su 89.7 460.0 arrivato 2913.4850
-2913.4851 M 0
-2913.4869 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba1010 bo0.00 al01 as1.00 sez- n0 navnormale bor0.00 P2.00 riv0.00 ks0 si0 fa105,0
-2913.7174 F 115
-2913.7174 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 navnormale bor0.00 P2.00 riv0.00 ks0 si0 fa105,230
-2914.2885 E {"conClick":0,"dx":0,"dy":0,"fatto":"chiudi","leggeri":0,"prova":"tasti-bassa","tasto":"chiudi"}
+2968.4005 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al10 as1.00 sez- n0 navnormale bor0.00 P2.00 riv0.00 ks0 si0 fa0,230
+2968.8008 F 49
+2968.9173 F 49
+2969.0261 G fascia -1 riceve? accesa false spenta false rett (0.0, 0.0, 0.0, 0.0) dito (361.0, 157.33333333333331) dentro false foglio false stato 0
+2969.0262 G fascia 1 riceve? accesa true spenta false rett (0.0, 385.0, 64.0, 230.0) dito (361.0, 157.33333333333331) dentro false foglio false stato 0
+2969.0137 T giu 361.0 157.3 arrivato 2969.0304
+2969.0511 F 49
+2969.0803 T su 361.0 157.3 arrivato 2969.0852
+2969.0852 M 0
+2969.1340 F 65
+2969.1339 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al11 as1.00 sez- n0 navnormale bor0.00 P2.00 riv0.00 ks0 si0 fa0,230
+2969.3672 F 50
+2969.8621 E {"conClick":0,"dx":-11,"dy":0,"fatto":"apri","leggeri":1,"prova":"tasti-alta","tasto":"apri"}
+2969.9006 F 67
+2969.9005 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al10 as1.00 sez- n0 navnormale bor0.00 P2.00 riv0.00 ks0 si0 fa0,230
+2970.5072 G fascia -1 riceve? accesa false spenta false rett (0.0, 0.0, 0.0, 0.0) dito (383.0, 157.33333333333331) dentro false foglio false stato 0
+2970.5075 G fascia 1 riceve? accesa true spenta false rett (0.0, 385.0, 64.0, 230.0) dito (383.0, 157.33333333333331) dentro false foglio false stato 0
+2970.4939 T giu 383.0 157.3 arrivato 2970.5110
+2970.5605 T su 383.0 157.3 arrivato 2970.5681
+2970.5682 M 0
+2970.5699 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al11 as1.00 sez- n0 navnormale bor0.00 P2.00 riv0.00 ks0 si0 fa0,230
+2970.6172 F 47
+2971.3298 E {"conClick":0,"dx":11,"dy":0,"fatto":"apri","leggeri":1,"prova":"tasti-alta","tasto":"apri"}
+2971.3673 F 49
+2971.3673 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al10 as1.00 sez- n0 navnormale bor0.00 P2.00 riv0.00 ks0 si0 fa0,230
+2971.9876 G fascia -1 riceve? accesa false spenta false rett (0.0, 0.0, 0.0, 0.0) dito (372.0, 141.33333333333331) dentro false foglio false stato 0
+2971.9877 G fascia 1 riceve? accesa true spenta false rett (0.0, 385.0, 64.0, 230.0) dito (372.0, 141.33333333333331) dentro false foglio false stato 0
+2971.9817 T giu 372.0 141.3 arrivato 2971.9887
+2972.0483 T su 372.0 141.3 arrivato 2972.0690
+2972.0691 M 0
+2972.0720 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al11 as1.00 sez- n0 navnormale bor0.00 P2.00 riv0.00 ks0 si0 fa0,230
+2972.8452 E {"conClick":0,"dx":0,"dy":-16,"fatto":"apri","leggeri":1,"prova":"tasti-alta","tasto":"apri"}
+2972.8677 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al10 as1.00 sez- n0 navnormale bor0.00 P2.00 riv0.00 ks0 si0 fa0,230
+2973.5042 G fascia -1 riceve? accesa false spenta false rett (0.0, 0.0, 0.0, 0.0) dito (372.0, 170.33333333333331) dentro false foglio false stato 0
+2973.5047 G fascia 1 riceve? accesa true spenta false rett (0.0, 385.0, 64.0, 230.0) dito (372.0, 170.33333333333331) dentro false foglio false stato 0
+2973.4938 T giu 372.0 170.3 arrivato 2973.5073
+2973.5604 T su 372.0 170.3 arrivato 2973.5679
+2973.5680 M 0
+2973.5705 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al11 as1.00 sez- n0 navnormale bor0.00 P2.00 riv0.00 ks0 si0 fa0,230
+2974.3419 E {"conClick":0,"dx":0,"dy":13,"fatto":"apri","leggeri":1,"prova":"tasti-alta","tasto":"apri"}
