@@ -1818,9 +1818,9 @@ extension RegistaTocco {
     func censimento() async {
         guard let g = ganci else { return }
         await comanda(["censimento": "jarvis"], attesa: 60)
-        let tutti: [Reparto] = [.impostazioni, .meteo, .spesa, .costi, .briefing, .email, .messaggi, .telefono, .diario, .confidente, .ricordi, .foto, .browser, .interprete, .bea,
+        let tutti: [Reparto] = [.impostazioni, .meteo, .spesa, .costi, .briefing, .email, .messaggi, .telefono, .diario, .confidente, .ricordi, .foto, .interprete, .bea,
                                 .serata, .musica, .app, .obiettivi, .satellite, .wiretap, .shazam, .github, .supabase, .archivio, .edith, .vitals, .sonno, .cuore,
-                                .scanner, .sentinella, .occhi, .profiler, .allenatore, .lidar]
+                                .scanner, .sentinella, .occhi, .profiler, .allenatore, .lidar, .browser]      // il browser privato chiede il codice: resta sopra, quindi per ultimo
         for r in tutti where !robotMuto {
             await apri(r, attesa: 2)
             await comanda(["avvisi": 1], attesa: 40)

@@ -11,6 +11,7 @@ import UserNotifications
 // Sull'iPhone virtuale la fotocamera e la bussola non ci sono: il cielo si apre con la frase, come sul Mac, e si gira col dito. Le dita sono quelle
 // vere del simulatore; quello che è successo si legge dalla scena e dalla regia dell'app. Ogni riga ha «ok»: vero o falso.
 
+
 private struct Pezzo { let tipo: Int, nome: String, rett: CGRect }
 
 /// Guarda se una regia resta in memoria, senza tenercela.
@@ -146,6 +147,7 @@ extension RegistaTocco {
         case "tocca": await toccaGliAstri()
         case "pizzico": await pizzicaIlCielo()
         case "tasti": await iTasti()
+        case "corsa": await corsaDentro(8)
         case "elenchi": await gliElenchi()
         case "scheda": await laScheda()
         case "voce": await aVoceNelCielo()
@@ -205,6 +207,7 @@ extension RegistaTocco {
         await pizzicaIlCielo()
         lavoroDelCielo("cielo-lavoro-dito")
         await iTasti()
+        await corsaDentro(4)
         await gliElenchi()
         await laScheda()
         await aVoceNelCielo()
@@ -490,6 +493,70 @@ extension RegistaTocco {
             r.chiudiPannello()
             await dormi(0.8)
             esito("cielo-di-corsa", ["ok": su < chiuso - 20 && dopo < chiuso - 20 && abs(r.bordoBasso - chiuso) < 1.5 && !p.aperto && p.pieno == nil, "attesa-ms": Int(attesa * 1000), "chiuso": dieci(chiuso), "aperto": dieci(su), "riaperto": dieci(dopo), "richiuso": dieci(r.bordoBasso)])
+        }
+    }
+
+    /// Il pannello che si apre e si chiude, fotogramma per fotogramma: cresce, non salta.
+    private func mossa() async {
+        guard let p = pannello, let r = regia else { return }
+        func segui(_ quanto: Double) async -> [Double] {
+            var v: [Double] = []
+            let t0 = CACurrentMediaTime()
+            while CACurrentMediaTime() - t0 < quanto { let b = dieci(r.bordoBasso); if v.last != b { v.append(b) }; await dormi(0.004) }
+            return v
+        }
+        r.chiudiPannello()
+        await dormi(0.7)
+        r.apri(.costellazioni)
+        let su: [Double] = await segui(0.5)
+        r.chiudiPannello()
+        let giu: [Double] = await segui(0.45)
+        r.apri(.costellazioni)
+        await attendi(2) { p.aperto }
+        await dormi(0.06)
+        r.chiudiPannello()
+        await dormi(0.05)
+        r.apri(.costellazioni)
+        let ripreso: [Double] = await segui(0.5)
+        r.chiudiPannello()
+        await dormi(0.5)
+        esito("cielo-mossa", ["ok": su.count > 3 && giu.count > 3 && su.last == ripreso.last && su.first == giu.last, "su": su, "giu": giu, "ripreso": ripreso])
+    }
+
+    /// Aperto, chiuso e riaperto di corsa col cielo spento e riacceso ogni volta: a ogni accensione le viste si iscrivono da capo, e la sera del 29
+    /// dicembre in certe accensioni si riapriva sempre vuoto, in altre mai.
+    private func corsaDentro(_ volte: Int) async {
+        guard let p = pannello, let r = regia, let s = scena else { return }
+        await mossa()
+        for volta in 0..<volte {
+            if volta > 0 {
+                r.spegni()
+                await dormi(0.4)
+                let su: Bool = await r.accendi()
+                guard su else { esito("cielo-corsa-riacceso", ["ok": false, "volta": volta, "errore": "non si è riacceso"]); return }
+                await dormi(0.4)
+            }
+            if let i = r.risorse?.dati.stellaDi["Betelgeuse"] { s.aggancia(.stella(i)) }
+            r.chiudiPannello()
+            await dormi(0.6)
+            let chiuso: Double = r.bordoBasso
+            var vuoti = 0, bordi: [Double] = []
+            for attesa in [0.0, 0.04, 0.12, 0.2] {
+                r.apri(.posizione)
+                await attendi(2) { p.aperto && p.pieno == .posizione }
+                await dormi(0.3)
+                r.chiudiPannello()
+                if attesa > 0 { await dormi(attesa) }
+                r.apri(.mito)
+                await attendi(2) { p.aperto && p.pieno == .mito }
+                await dormi(0.4)
+                let dopo: Double = r.bordoBasso
+                bordi.append(dieci(dopo))
+                if dopo > chiuso - 20 { vuoti += 1; if vuoti == 1 { await comanda(["foto": "cielo-4-vuoto-\(volta)"]) } }
+                r.chiudiPannello()
+                await dormi(0.5)
+            }
+            esito("cielo-corsa-riacceso", ["ok": vuoti == 0 && abs(r.bordoBasso - chiuso) < 1.5, "volta": volta, "vuoti": vuoti, "su": bordi.count, "chiuso": dieci(chiuso), "riaperti": bordi])
         }
     }
 

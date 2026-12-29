@@ -164,14 +164,16 @@ static void scorri(id<XCUIElementSnapshot> n, int livello, NSMutableArray *righe
     _molla = [[XCUIApplication alloc] initWithBundleIdentifier:@"com.apple.springboard"];
     _app = [[XCUIApplication alloc] initWithBundleIdentifier:@"it.discosizer.jarvis"];
     _app.launchArguments = @[@"-bancoTocco", @"1", @"-bancoCartella", kCartella, @"-indirizzo", @"http://127.0.0.1:9/functions/v1/jarvis"];
-    _app.launchEnvironment = @{@"TZ": @"Europe/Rome"};                                   // 29 dic: gli orari come a Milano (i Mac di GitHub sono a Londra)
+    // gli orari come a Milano (i Mac di GitHub sono a Londra); con l'app compilata per trovare fili e memoria gli errori finiscono qui, e l'app va avanti
+    _app.launchEnvironment = @{@"TZ": @"Europe/Rome", @"TSAN_OPTIONS": @"log_path=/tmp/tocco/controllo-fili:halt_on_error=0:report_signal_unsafe=0",
+                               @"ASAN_OPTIONS": @"log_path=/tmp/tocco/controllo-memoria:halt_on_error=0:detect_container_overflow=0"};
     segna(@"lancio l'app");
     [_app launch];
     segna(@"app lanciata");
     NSFileManager *fm = NSFileManager.defaultManager;
     NSString *fine = [kCartella stringByAppendingPathComponent:@"fine.txt"];
     long n = 1;
-    double limite = 25 * 60, da = CACurrentMediaTime(), ultimo = da, comandato = da;
+    double limite = 72 * 60, da = CACurrentMediaTime(), ultimo = da, comandato = da;
     while (CACurrentMediaTime() - da < limite) {
         if ([fm fileExistsAtPath:fine]) { segna(@"fine"); break; }
         NSString *cmd = [kCartella stringByAppendingPathComponent:[NSString stringWithFormat:@"cmd-%ld.json", n]];
@@ -199,6 +201,12 @@ static void scorri(id<XCUIElementSnapshot> n, int livello, NSMutableArray *righe
             if (c[@"dita"]) esito = [self gesto:c[@"dita"]];
             else if (c[@"avvisi"]) esito = [self avvisi];
             else if (c[@"censimento"]) esito = [self censimento:c[@"censimento"]];
+            else if (c[@"casa"]) {                  // esce dall'app col tasto Home, aspetta, la riporta davanti
+                [XCUIDevice.sharedDevice pressButton:XCUIDeviceButtonHome];
+                [NSThread sleepForTimeInterval:[c[@"casa"] doubleValue]];
+                [_app activate];
+                esito = @"fatto";
+            }
             else if (c[@"foto"]) {
                 NSData *j = UIImageJPEGRepresentation(XCUIScreen.mainScreen.screenshot.image, 0.6);
                 [j writeToFile:[kCartella stringByAppendingPathComponent:[NSString stringWithFormat:@"foto-%@.jpg", c[@"foto"]]] atomically:YES];
