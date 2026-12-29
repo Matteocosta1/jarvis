@@ -590,6 +590,11 @@ jobs:
         with:
           ref: claude/tocco-dopo
 
+      - name: Il codice di un altro ramo, se lo chiede il messaggio («codice claude/…»)
+        run: |
+          C=$(echo "$MESSAGGIO" | head -1 | grep -oE "codice claude/[a-z0-9/-]+" | sed 's/^codice //' | head -1 || true); [ -n "$C" ] || exit 0
+          git fetch -q --depth 1 origin "$C" && git checkout -q FETCH_HEAD -- "Untitled Project" && echo "codice di $C"
+
       - name: Accende un iPhone 15 Pro (intanto si compila)
         run: |
           mkdir -p esiti /tmp/tocco; echo "iOS 27 · $(git rev-parse --short HEAD)" > esiti/gruppo.txt
