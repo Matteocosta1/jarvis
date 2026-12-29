@@ -1,0 +1,40 @@
+2532.8835 E {"cerchi":7,"cerchi-da":861.79999999999995,"cima":696.29999999999995,"dentro":true,"dove":"chiuso","ok":true,"prova":"cielo-posti","scheda-fino-a":336,"tasti":7,"ultima-cella":841.29999999999995}
+2533.7505 F 117
+2534.3339 F 65
+2534.4672 F 83
+2534.5248 E {"cerchi":7,"cerchi-da":861.79999999999995,"cima":594.29999999999995,"dentro":true,"dove":"Stelle","ok":false,"prova":"cielo-posti","scheda-fino-a":336,"tasti":7,"ultima-cella":866}
+2535.5505 F 65
+2535.6505 F 100
+2536.3341 F 100
+2536.4672 F 67
+2536.7217 F 255
+2536.7838 F 50
+2536.8131 E {"cerchi":7,"cerchi-da":861.79999999999995,"cima":636.29999999999995,"dentro":true,"dove":"Pianeti","ok":false,"prova":"cielo-posti","scheda-fino-a":336,"tasti":7,"ultima-cella":866}
+2537.5838 F 67
+2538.0157 F 49
+2538.0838 F 67
+2538.0951 E {"cerchi":7,"cerchi-da":861.79999999999995,"cima":593.29999999999995,"dentro":true,"dove":"Satelliti","ok":true,"prova":"cielo-posti","scheda-fino-a":336,"tasti":7,"ultima-cella":839.29999999999995}
+2538.3839 F 50
+2539.1410 F 57
+2539.2035 F 63
+2539.2339 E {"cerchi":7,"cerchi-da":861.79999999999995,"cima":593.29999999999995,"dentro":true,"dove":"Costellazioni","ok":true,"prova":"cielo-posti","scheda-fino-a":336,"tasti":7,"ultima-cella":839.29999999999995}
+2539.2674 F 50
+2540.2642 F 47
+2540.3338 F 67
+2540.3430 E {"cerchi":7,"cerchi-da":861.79999999999995,"cima":593.29999999999995,"dentro":true,"dove":"Eventi","ok":true,"prova":"cielo-posti","scheda-fino-a":336,"tasti":7,"ultima-cella":839.29999999999995}
+2541.1172 F 83
+2541.4838 F 50
+2541.5062 E {"cerchi":7,"cerchi-da":861.79999999999995,"cima":639.70000000000005,"dentro":true,"dove":"Posizione","ok":false,"prova":"cielo-posti","scheda-fino-a":336,"tasti":7,"ultima-cella":866}
+2542.4958 F 45
+2542.5505 F 50
+2542.5764 E {"cerchi":7,"cerchi-da":861.79999999999995,"cima":661.29999999999995,"dentro":true,"dove":"Mito","ok":false,"prova":"cielo-posti","scheda-fino-a":336,"tasti":7,"ultima-cella":866}
+2542.6162 G fascia -1 riceve? accesa true spenta false rett (402.0, 122.16666666666666, 38.0, 209.99999999999997) dito (264.0, 525.6666666666666) dentro false foglio false stato 0
+2542.6165 G fascia 1 riceve? accesa false spenta false rett (0.0, 0.0, 0.0, 0.0) dito (264.0, 525.6666666666666) dentro false foglio false stato 0
+2542.5984 T giu 264.0 525.7 arrivato 2542.6176
+2542.6219 F 53
+2543.1479 T su 176.0 525.7 arrivato 2543.1509
+2543.1509 M 22
+2543.7705 E {"girato":8.4000000000000004,"ok":true,"prova":"cielofoto-dito","schermo":[440,956]}
+2543.8017 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa209,244
+2545.2026 I finita cielofoto in 35.1 s, fotogrammi 1457
+2545.2029 I fine
