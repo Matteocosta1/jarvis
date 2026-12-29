@@ -1,0 +1,40 @@
+1714.1341 F 83
+1714.5416 E {"aperto":525.70000000000005,"attesa-ms":180,"chiuso":582.29999999999995,"ok":true,"prova":"cielo-di-corsa","riaperto":529.29999999999995,"richiuso":582.29999999999995}
+1714.6173 F 56
+1714.7174 F 50
+1714.8506 F 100
+1714.9340 F 50
+1715.0341 F 74
+1715.1172 F 65
+1715.2674 F 50
+1715.3650 F 98
+1715.4507 F 86
+1715.7341 F 55
+1716.1505 F 138
+1716.2173 F 49
+1716.2674 F 50
+1716.3839 F 50
+1716.4510 F 67
+1716.8745 E {"aperto":525.70000000000005,"attesa-ms":240,"chiuso":582.29999999999995,"ok":true,"prova":"cielo-di-corsa","riaperto":529.29999999999995,"richiuso":582.29999999999995}
+1717.0173 F 48
+1717.0673 F 50
+1717.4007 F 48
+1717.5174 F 55
+1717.6006 F 53
+1717.6772 F 56
+1717.8007 F 58
+1718.0007 F 56
+1718.5173 F 141
+1718.5845 F 50
+1718.6339 F 49
+1718.8173 F 55
+1719.2249 E {"aperto":525.70000000000005,"attesa-ms":300,"chiuso":582.29999999999995,"ok":true,"prova":"cielo-di-corsa","riaperto":529.29999999999995,"richiuso":582.29999999999995}
+1719.2359 E {"atteso-ms":16.670000000000002,"fotogrammi":1533,"fra-uno-e-l-altro-99-ms":155.71000000000001,"fra-uno-e-l-altro-meta-ms":16.670000000000002,"lavoro-99-ms":7.6399999999999997,"lavoro-max-ms":30.399999999999999,"lavoro-meta-ms":2.8700000000000001,"ok":true,"prova":"cielo-lavoro-tasti"}
+1719.3876 F 170
+1719.3876 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
+1719.4841 F 96
+1719.6675 F 50
+1720.1509 F 49
+1720.4405 E {"chiusa-ms":145,"come":"tutto insieme","fermo-ms":145,"ok":true,"prova":"cielo-chiusura","spento-ms":908}
+1720.8497 I finita cielo-tasti in 57.4 s, fotogrammi 11195
+1720.8509 I fine

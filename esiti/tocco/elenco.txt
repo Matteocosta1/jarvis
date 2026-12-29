@@ -1,18 +1,3 @@
-total 2856
-drwxr-xr-x  17 runner  wheel     544 Dec 29 20:56 .
-drwxrwxrwt  19 root    wheel     608 Dec 29 20:50 ..
--rw-r--r--   1 runner  wheel       3 Dec 29 20:55 bloccato.txt
--rw-r--r--   1 runner  wheel   13817 Dec 29 20:56 censimento-cielo-altri.json
--rw-r--r--   1 runner  wheel   14183 Dec 29 20:56 censimento-cielo-chiuso.json
--rw-r--r--   1 runner  wheel   14119 Dec 29 20:54 censimento-cielo-riapre.json
--rw-r--r--   1 runner  wheel   16375 Dec 29 20:55 censimento-cielo-x.json
--rw-r--r--   1 runner  wheel      29 Dec 29 20:56 cmd-61.json
--rw-r--r--   1 runner  wheel  233419 Dec 29 20:54 foto-cielo-1-aperto.jpg
--rw-r--r--   1 runner  wheel  229130 Dec 29 20:55 foto-cielo-16-poca-memoria.jpg
--rw-r--r--   1 runner  wheel  210767 Dec 29 20:55 foto-cielo-16-tornato-da-fuori.jpg
--rw-r--r--   1 runner  wheel  227981 Dec 29 20:56 foto-cielo-4-stelle.jpg
--rw-r--r--   1 runner  wheel  228096 Dec 29 20:54 foto-cielo-8-tornato.jpg
--rw-r--r--   1 runner  wheel  189502 Dec 29 20:52 foto-inizio.jpg
--rw-r--r--   1 runner  wheel      59 Dec 29 20:51 prove.txt
--rw-r--r--   1 runner  wheel     748 Dec 29 20:53 robot.log
--rw-r--r--   1 runner  wheel   49444 Dec 29 20:56 spia.log
+total 0
+drwxr-xr-x   2 runner  wheel   64 Dec 29 20:57 .
+drwxrwxrwt  21 root    wheel  672 Dec 29 20:57 ..
