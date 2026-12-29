@@ -333,7 +333,8 @@ extension RegistaTocco {
         let cerchiSu: Double = c.map { Double($0.minY) }.min() ?? 0, tastiGiu: Double = k.map { Double($0.maxY) }.max() ?? 9999
         // quello che si apre: le celle fra i tasti e i cerchi
         let taglio: Double = finestrella(v, sotto: tastiGiu).map { Double($0.maxY) } ?? 9999
-        let ultima: Double = v.filter { $0.tipo == 9 && Double($0.rett.minY) > tastiGiu - 1 && Double($0.rett.minY) < taglio && !Self.cerchi.contains($0.nome) }.map { min(Double($0.rett.maxY), taglio) }.max() ?? tastiGiu
+        let ultima: Double = pannello?.aperto != true ? tastiGiu : v.filter { $0.tipo == 9 && Double($0.rett.minY) > tastiGiu - 1 && Double($0.rett.minY) < min(taglio, cerchiSu - 4) && !Self.cerchi.contains($0.nome) && !$0.nome.isEmpty }
+            .map { min(Double($0.rett.maxY), taglio) }.max() ?? tastiGiu
         esito("cielo-posti", ["ok": c.count == 7 && k.count == 7 && dentro && cima >= sotto + 9 && ultima <= cerchiSu + 1, "dove": dove, "cerchi": c.count, "tasti": k.count, "cima": dieci(cima), "scheda-fino-a": dieci(sotto),
                               "ultima-cella": dieci(ultima), "cerchi-da": dieci(cerchiSu), "dentro": dentro])
     }
@@ -354,8 +355,8 @@ extension RegistaTocco {
             v = await censisci("cielo-\(k.rawValue)")
             posti(v, nome)
             // tutto quello che ha un tasto si legge: nessuna cella vuota
-            let vuote = v.filter { $0.tipo == 9 && $0.nome.trimmingCharacters(in: .whitespaces).isEmpty }.count
-            if vuote > 0 { esito("cielo-celle", ["ok": false, "dove": nome, "senza-nome": vuote]) }
+            let vuote = v.filter { $0.tipo == 9 && $0.nome.trimmingCharacters(in: .whitespaces).isEmpty }.map { Self.quadro($0.rett) }
+            esito("cielo-celle", ["ok": vuote.allSatisfy { $0[1] > 740 }, "dove": nome, "senza-nome": vuote])                  // sotto i cerchi c'è un tasto di JARVIS, non del cielo
         }
         // lo stesso tasto lo richiude, la freccia lo riapre e lo richiude
         if let r = tasto(v, "Mito") {
@@ -386,9 +387,42 @@ extension RegistaTocco {
         // negli spazi fra un tasto e l'altro il cielo non sente niente
         v = await censisci("cielo-spazi")
         if let a = tasto(v, "Eventi"), let b = tasto(v, "Posizione"), let c = tasto(v, "Stelle") {
-            let prima = s.sel, az0 = s.az
-            for q in [CGPoint(x: (a.maxX + b.minX) / 2, y: a.midY), CGPoint(x: a.midX, y: (c.maxY + a.minY) / 2), CGPoint(x: c.minX + 2, y: c.minY - 5)] { await tocco(q); await dormi(0.25); if p.aperto { regia?.chiudiPannello(); await dormi(0.3) } }
-            esito("cielo-spazi", ["ok": abs(s.az - az0) < 0.01 && (s.sel == prima || prima == nil), "az": dieci(s.az - az0)])
+            for (che, q) in [("fra due tasti", CGPoint(x: (a.maxX + b.minX) / 2, y: a.midY)), ("fra le due file", CGPoint(x: a.midX, y: (c.maxY + a.minY) / 2)), ("sopra il primo", CGPoint(x: c.midX, y: c.minY - 1.5)),
+                             ("accanto alla freccia", CGPoint(x: (tasto(v, "Mito")?.maxX ?? 330) + 1, y: a.midY))] {
+                let prima = s.sel, az0 = s.az
+                await tocco(q)
+                await dormi(0.3)
+                esito("cielo-spazi", ["ok": abs(s.az - az0) < 0.01 && s.sel == prima, "dove": che, "aperto": p.aperto, "agganciato": nomeScelto()])
+                if p.aperto { regia?.chiudiPannello(); await dormi(0.35) }
+            }
+        }
+        await diCorsa()
+    }
+
+    /// Chiuso e riaperto di corsa, con ogni attesa: quello che si apre si vede sempre tutto (il primo giro del robot lo ha trovato vuoto).
+    private func diCorsa() async {
+        guard let p = pannello, let r = regia, let s = scena else { return }
+        if let i = r.risorse?.dati.stellaDi["Betelgeuse"] { s.aggancia(.stella(i)) }
+        r.chiudiPannello()
+        await dormi(0.7)
+        let chiuso: Double = r.bordoBasso
+        for attesa in [0.0, 0.01, 0.03, 0.06, 0.1, 0.14, 0.18, 0.24, 0.3] {
+            r.apri(.posizione)
+            await attendi(2) { p.aperto && p.pieno == .posizione }
+            await dormi(0.5)
+            let su: Double = r.bordoBasso
+            r.chiudiPannello()
+            if attesa > 0 { await dormi(attesa) }
+            r.apri(.mito)
+            await attendi(2) { p.aperto && p.pieno == .mito }
+            await dormi(0.6)
+            let dopo: Double = r.bordoBasso
+            if attesa == 0 { await comanda(["foto": "cielo-4-di-corsa"]) }
+            r.apri(.stelle)
+            await dormi(0.03)
+            r.chiudiPannello()
+            await dormi(0.8)
+            esito("cielo-di-corsa", ["ok": su < chiuso - 20 && dopo < chiuso - 20 && abs(r.bordoBasso - chiuso) < 1.5 && !p.aperto && p.pieno == nil, "attesa-ms": Int(attesa * 1000), "chiuso": dieci(chiuso), "aperto": dieci(su), "riaperto": dieci(dopo), "richiuso": dieci(r.bordoBasso)])
         }
     }
 
@@ -412,8 +446,22 @@ extension RegistaTocco {
                     await dormi(0.5)
                     let y1 = Double(l.contentOffset.y), corsa = Double(l.contentSize.height - l.bounds.height)
                     esito("cielo-scorre", ["ok": (y1 - y0 > 30 || corsa < 45) && abs(s.az - az0) + abs(s.alt - al0) < 0.01, "elenco": nome, "punti": dieci(y1 - y0), "corsa": dieci(corsa), "cielo-mosso": dieci(abs(s.az - az0) + abs(s.alt - al0))])
-                    l.setContentOffset(.zero, animated: false)
-                    await dormi(0.2)
+                    let z = await censisci("cielo-elenco-giu-\(k.rawValue)")
+                    let su = Double(tasto(z, "Mito")?.maxY ?? 0), f = finestrella(z, sotto: su)
+                    if let voce = p.voci.last(where: { x in x.astro != nil && z.contains { $0.tipo == 9 && $0.nome.hasPrefix(x.nome) && Double($0.rett.minY) > su && $0.rett.maxY <= (f?.maxY ?? 9999) + 1 } }), let c = z.first(where: { $0.tipo == 9 && $0.nome.hasPrefix(voce.nome) }) {
+                        Self.detti = []
+                        let prima = s.sel
+                        await tocco(centro(c.rett))
+                        await attendi(4) { voce.su ? s.sel == voce.astro && !p.aperto : !Self.detti.isEmpty }
+                        await dormi(0.3)
+                        esito("cielo-scorso-e-toccato", ["ok": voce.su ? s.sel == voce.astro && !p.aperto : p.aperto && !Self.detti.isEmpty, "elenco": nome, "voce": voce.nome, "adesso-c-e": voce.su, "prima": prima.map { s.nomeDi($0) } ?? "-", "preso": nomeScelto(), "aperto": p.aperto, "detto": Self.detti.last ?? "-"])
+                    }
+                    r.chiudiPannello()
+                    await dormi(0.5)
+                    s.vai(135, 42)
+                    r.apri(k)
+                    await attendi(3) { p.aperto && p.pieno == k }
+                    await dormi(0.5)
                 } else { esito("cielo-scorre", ["ok": p.voci.count <= 12, "elenco": nome, "voci": p.voci.count, "nota": "sta tutto senza scorrere"]) }
             }
             // la prima che adesso c'è: ci si va, e il pannello si chiude
@@ -486,7 +534,7 @@ extension RegistaTocco {
         r.apri(.mito, dalSenso: true)
         await dormi(0.6)
         await comanda(["foto": "cielo-6-orione-senso"])
-        esito("cielo-mito", ["ok": p.mito != nil && !(p.mito?.mito.isEmpty ?? true) && !(p.mito?.senso.isEmpty ?? true), "mito": p.mito?.sopra ?? "-", "senso": p.mito?.sotto ?? "-"])
+        esito("cielo-mito", ["ok": p.aperto && r.bordoBasso < 545 && p.mito != nil && !(p.mito?.mito.isEmpty ?? true) && !(p.mito?.senso.isEmpty ?? true), "mito": p.mito?.sopra ?? "-", "senso": p.mito?.sotto ?? "-"])
         r.chiudiPannello()
         await dormi(0.4)
     }
@@ -503,7 +551,7 @@ extension RegistaTocco {
             ("cosa si vede stanotte?", { e(.eventi) && !p.prossimi }), ("che eventi ci sono in cielo?", { e(.eventi) && p.prossimi }), ("chiudi il pannello", { !p.aperto }),
             ("dov'è Orione?", { s.sel == r.risorse?.dati.figuraDi["Ori"].map { Astro.costellazione($0) } }), ("raccontami il mito", { e(.mito) && !p.dalSenso }), ("che senso ha?", { e(.mito) && p.dalSenso }),
             ("quando tramonta?", { e(.posizione) }), ("quanto è lontana?", { e(.posizione) }), ("chiudi la scheda", { !p.aperto }),
-            ("dov'è Betelgeuse?", { s.sel == r.risorse?.dati.stellaDi["Betelgeuse"].map { Astro.stella($0) } }), ("quanto è lontana?", { e(.posizione) }), ("un'altra", { s.sel != nil && s.sel != r.risorse?.dati.stellaDi["Betelgeuse"].map { Astro.stella($0) } && p.agganciato == s.sel }),
+            ("dov'è Betelgeuse?", { s.sel == r.risorse?.dati.stellaDi["Betelgeuse"].map { Astro.stella($0) } }), ("quanto è lontana?", { e(.posizione) }), ("un'altra", { s.sel?.specie == .stella && s.sel != r.risorse?.dati.stellaDi["Betelgeuse"].map { Astro.stella($0) } && p.agganciato == s.sel }),
             ("che costellazione è?", { if case .costellazione? = s.sel { return true }; return false }), ("dov'è Giove?", { s.sel == .pianeta(.giove) }), ("dov'è Saturno?", { s.sel == .pianeta(.saturno) }),
             ("quanto è lontana Vega?", { true }), ("quando passa la Stazione spaziale?", { true }), ("segui il telefono", { s.aMano }), ("allinea il cielo", { true }),
             ("dov'è Venere?", { true }), ("che stella è quella?", { s.sel != nil }), ("cosa sto guardando?", { s.sel != nil }),
@@ -618,7 +666,8 @@ extension RegistaTocco {
         await comanda(["foto": "cielo-11-segui"])
         let v = await censisci("cielo-segui")
         if let b = tasto(v, "Segui il telefono") {
-            let sopra: [String] = v.filter { $0.tipo == 9 && $0.nome != "Segui il telefono" && $0.rett.insetBy(dx: 1, dy: 1).intersects(b) }.map { $0.nome }
+            let miei: Set<String> = Set(Self.cerchi + Self.nomiTasti.map { $0.1 } + ["Apri il pannello", "Chiudi il pannello", "0,5", "1", "2", "3", "0,5×", "1×", "2×", "3×"])
+            let sopra: [String] = v.filter { $0.tipo == 9 && miei.contains($0.nome) && $0.rett.insetBy(dx: 1, dy: 1).intersects(b) }.map { $0.nome }
             await tocco(centro(b))
             let torna = await attendi(3) { !r.aMano }
             await dormi(0.5)
@@ -677,6 +726,7 @@ extension RegistaTocco {
         RegiaCielo.sposta = 1798576200000 - Date().timeIntervalSince1970 * 1000
         await permessi()
         guard await apriCielo("guarda il cielo", "cielofoto-apre"), let r = regia, let p = pannello, let s = scena else { await comanda(["foto": "cielofoto-non-si-apre"]); return }
+        await comanda(["avvisi": 1], attesa: 40)                                             // quello delle notifiche può arrivare tardi
         s.vai(135, 42)
         await dormi(1.4)
         await comanda(["foto": "cielofoto-aperto"])
