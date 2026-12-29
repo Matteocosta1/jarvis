@@ -12,6 +12,12 @@ import UIKit
 
 private struct Pezzo { let tipo: Int, nome: String, rett: CGRect }
 
+/// Guarda se una regia resta in memoria, senza tenercela.
+private final class Debole {
+    weak var cosa: RegiaCielo?
+    init(_ c: RegiaCielo?) { cosa = c }
+}
+
 /// Numeri a caso sempre uguali: la scimmia rifà lo stesso giro.
 private struct Caso {
     var s: UInt64
@@ -96,7 +102,7 @@ extension RegistaTocco {
             let t = CACurrentMediaTime()
             buco = max(buco, t - ultimo)
             ultimo = t
-            if vuota == nil, ganci?.pila.voci.isEmpty == true { vuota = t - t0 }
+            if vuota == nil, ganci?.pila.voci.contains(where: { $0.sezione.nome == "Occhi" }) != true { vuota = t - t0 }     // un'altra sezione può restare aperta
             if spento == nil, regia?.acceso != true { spento = t - t0 }
             if vuota != nil, spento != nil, t - t0 > 1.2 { break }
             await dormi(0.008)
@@ -799,7 +805,7 @@ extension RegistaTocco {
         guard let g = ganci else { return }
         guard await apriCielo("guarda il cielo", "cielo-riapre-1") else { await chiudiOcchi(); return }
         await dormi(0.8)
-        weak var vecchia = regia
+        let vecchia = Debole(regia)
         let v = await censisci("cielo-riapre")
         if let r = tasto(v, "Cielo") { await tocco(centro(r)) } else { esito("cielo-riapre", ["ok": false, "errore": "cerchio Cielo non trovato"]) }
         await attendi(2) { self.regia?.acceso == false }
@@ -809,7 +815,7 @@ extension RegistaTocco {
         await dormi(2.4)
         let ancora: Bool = g.pila.voci.contains { $0.sezione.nome == "Occhi" }
         esito("cielo-riapre", ["ok": aperti && ancora && regia?.acceso == true && nomeScelto() == "Giove", "occhi-aperti": ancora, "acceso": regia?.acceso ?? false, "agganciato": nomeScelto()])
-        let libera = await attendi(20) { vecchia == nil }                                       // le orbite chieste a CelesTrak la tengono al massimo 15 secondi
+        let libera = await attendi(20) { vecchia.cosa == nil }                                       // le orbite chieste a CelesTrak la tengono al massimo 15 secondi
         esito("cielo-in-memoria", ["ok": libera != nil, "ms": ms(libera)])
         // chiusi appena il cielo comincia ad accendersi: non si accende più niente
         await chiudiOcchi()
