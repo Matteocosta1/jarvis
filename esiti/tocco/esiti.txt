@@ -235,3 +235,11 @@
 3266.3650 E {"davanti":"Occhi","fermo-max-ms":150,"fotogrammi-dopo":60,"in-pausa":false,"ok":true,"pila":true,"prova":"cielo-in-pila","torna-ms":238}
 3269.9649 E {"fermo-max-ms":222,"fotogrammi-dopo":55,"ok":true,"prova":"cielo-da-parte","schermo-sveglio-dietro":false,"torna-ms":138,"via-ms":532}
 3271.1675 E {"chiusa-ms":138,"come":"tutto insieme","fermo-ms":138,"ok":true,"prova":"cielo-chiusura","spento-ms":801}
+3304.5010 E {"chiusa-ms":872,"comando":false,"fermo-max-ms":328,"ok":false,"prova":"cielo-venti-storta","schermo-sveglio":false,"volta":9}
+3316.7176 E {"chiusa-ms":945,"comando":false,"fermo-max-ms":370,"ok":false,"prova":"cielo-venti-storta","schermo-sveglio":false,"volta":12}
+3328.4009 E {"chiusa-ms":887,"comando":false,"fermo-max-ms":314,"ok":false,"prova":"cielo-venti-storta","schermo-sveglio":false,"volta":15}
+3340.0045 E {"chiusa-ms":844,"comando":false,"fermo-max-ms":332,"ok":false,"prova":"cielo-venti-storta","schermo-sveglio":false,"volta":18}
+3344.9951 E {"aperture":20,"cresce-mb":-0.20000000000000001,"in-memoria":0,"memoria-mb":[93.5,93.700000000000003,93.900000000000006,93.299999999999997,93.099999999999994,93.700000000000003,93.400000000000006,93.299999999999997,93.5,92.5,93.099999999999994,93.900000000000006,93.099999999999994,93.400000000000006,93.700000000000003,92.599999999999994,93.099999999999994,93.5,92.700000000000003,93.299999999999997],"ok":false,"prime-ms":1564,"prova":"cielo-venti","storte":4,"tutte-ms":[1593,1554,1423,1564,1571,1603,1556,1647,1583,1578,1693,1615,1848,1582,1568,1598,1633,1563,1679,1583],"ultime-ms":1598}
+3350.6536 E {"a-mano":true,"agganciato":"Orione","apertura-ms":669,"bussola":false,"dalla-frase-ms":957,"frase":"guarda il cielo","ok":true,"presa":true,"prova":"cielo-libera-apre"}
+3350.7100 V [seguito] Orione, Sir. Le tre stelle in fila sono la sua cintura.
+3356.8130 I fermata alla mossa 13
