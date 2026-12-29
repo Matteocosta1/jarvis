@@ -1,6 +1,7 @@
-total 16288
-drwxr-xr-x  73 runner  wheel    2336 Dec 29 22:39 .
+total 16296
+drwxr-xr-x  73 runner  wheel    2336 Dec 29 22:41 .
 drwxrwxrwt  17 root    wheel     544 Dec 29 22:26 ..
+-rw-r--r--   1 runner  wheel    4530 Dec 29 22:41 .dat.nosync1637.EQcFQl
 -rw-r--r--   1 runner  wheel   13783 Dec 29 22:34 censimento-cielo-altri.json
 -rw-r--r--   1 runner  wheel   14542 Dec 29 22:32 censimento-cielo-cerchi.json
 -rw-r--r--   1 runner  wheel   13420 Dec 29 22:29 censimento-cielo-chiuso.json
@@ -36,7 +37,6 @@ drwxrwxrwt  17 root    wheel     544 Dec 29 22:26 ..
 -rw-r--r--   1 runner  wheel   16986 Dec 29 22:39 censimento-cielo-venti.json
 -rw-r--r--   1 runner  wheel   17020 Dec 29 22:33 censimento-cielo-x.json
 -rw-r--r--   1 runner  wheel   13420 Dec 29 22:28 censimento-cielo-zoom.json
--rw-r--r--   1 runner  wheel     535 Dec 29 22:39 cmd-464.json
 -rw-r--r--   1 runner  wheel  234664 Dec 29 22:27 foto-cielo-1-aperto.jpg
 -rw-r--r--   1 runner  wheel  203340 Dec 29 22:33 foto-cielo-10-giorno.jpg
 -rw-r--r--   1 runner  wheel  205619 Dec 29 22:33 foto-cielo-11-segui.jpg
