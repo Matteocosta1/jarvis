@@ -1,0 +1,40 @@
+929.4215 T su 355.7 679.0 arrivato 929.4344
+929.4345 M 0
+929.4348 P tick
+930.4146 F 47
+930.4672 F 50
+930.4976 E {"girato":13.699999999999999,"guarda":[195,30],"ok":false,"prova":"cielo-segui","sopra-altri-tasti":["Serata","Telefono","Costellazioni","Mito","Apri il pannello"],"sparito":true,"staccato-ms":0,"torna-ms":228}
+930.5032 V [seguito] Saturno, Sir: segua la freccia.
+932.3300 V [seguito] Ecco Saturno, Sir, nella Balena.
+932.8370 E {"arrivato-ms":871,"detto":["Saturno, Sir: segua la freccia.","Ecco Saturno, Sir, nella Balena."],"freccia-ms":10,"ok":true,"prova":"cielo-freccia-telefono"}
+932.8410 V [seguito] Inquadri Saturno e lo tocchi sullo schermo, Sir.
+934.4046 G fascia -1 riceve? accesa true spenta false rett (359.8500000000001, 119.16666666666666, 38.0, 105.18465914023201) dito (241.33333333333331, 426.0) dentro false foglio false stato 0
+934.4047 G fascia 1 riceve? accesa false spenta false rett (0.0, 0.0, 0.0, 0.0) dito (241.33333333333331, 426.0) dentro false foglio false stato 0
+934.3857 T giu 241.3 426.0 arrivato 934.4053
+934.4524 T su 241.3 426.0 arrivato 934.4679
+934.4680 M 0
+934.4762 V Allineato su Saturno, Sir.
+935.1615 E {"chi":"Saturno","gradi":-4.9000000000000004,"ok":true,"prova":"cielo-allinea"}
+935.1954 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
+936.6058 E {"a-mano":false,"agganciato":"Saturno","apertura-ms":0,"bussola":true,"dalla-frase-ms":19,"frase":"dov'è il Sole?","ok":true,"presa":true,"prova":"cielo-apre-giorno"}
+936.6922 F 1124
+936.6922 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezOcchi n1 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
+936.8172 F 125
+936.8172 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezOcchi n1 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,0
+937.0006 F 67
+937.0507 F 50
+937.1506 F 74
+937.2005 F 50
+937.2508 F 50
+937.3844 F 104
+937.4756 F 91
+937.5506 F 50
+937.8007 F 50
+938.7439 F 48
+939.4898 E {"agganciato":"Sole","detto":"Allineato su Saturno, Sir.","ok":true,"prova":"cielo-giorno"}
+939.6006 F 110
+939.9006 F 66
+939.9005 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
+940.0506 F 63
+941.3027 I finita cielo in 274.8 s, fotogrammi 15353
+941.3030 I fine

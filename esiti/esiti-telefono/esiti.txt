@@ -178,3 +178,10 @@
 930.5032 V [seguito] Saturno, Sir: segua la freccia.
 932.3300 V [seguito] Ecco Saturno, Sir, nella Balena.
 932.8370 E {"arrivato-ms":871,"detto":["Saturno, Sir: segua la freccia.","Ecco Saturno, Sir, nella Balena."],"freccia-ms":10,"ok":true,"prova":"cielo-freccia-telefono"}
+932.8410 V [seguito] Inquadri Saturno e lo tocchi sullo schermo, Sir.
+934.4762 V Allineato su Saturno, Sir.
+935.1615 E {"chi":"Saturno","gradi":-4.9000000000000004,"ok":true,"prova":"cielo-allinea"}
+936.6058 E {"a-mano":false,"agganciato":"Saturno","apertura-ms":0,"bussola":true,"dalla-frase-ms":19,"frase":"dov'è il Sole?","ok":true,"presa":true,"prova":"cielo-apre-giorno"}
+939.4898 E {"agganciato":"Sole","detto":"Allineato su Saturno, Sir.","ok":true,"prova":"cielo-giorno"}
+941.3027 I finita cielo in 274.8 s, fotogrammi 15353
+941.3030 I fine
