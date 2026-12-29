@@ -182,6 +182,7 @@ extension RegistaTocco {
         await chiudiOcchi()
         await colTelefono()
         await ottoCerchi()
+        await riapre()
         // di giorno
         RegiaCielo.sposta = 1798541400000 - Date().timeIntervalSince1970 * 1000                // le 11:50 dello stesso giorno
         if await apriCielo("dov'è il Sole?", "cielo-apre-giorno") {
@@ -742,6 +743,37 @@ extension RegistaTocco {
             let spento = await attendi(2) { self.regia?.acceso == false }
             esito("cielo-otto-spegne", ["ok": spento != nil, "ms": ms(spento)])
         } else { esito("cielo-otto-spegne", ["ok": false, "errore": "cerchio Cielo non trovato"]) }
+        await chiudiOcchi()
+    }
+
+    // MARK: chiusi e riaperti di corsa
+
+    /// Senza fotocamera, chiuso il cielo dal suo cerchio gli Occhi si chiudono dopo due secondi. Se intanto lui li ha chiusi e riaperti, quelli nuovi
+    /// restano (il giro delle 10:55 li ha trovati chiusi). E di quelli vecchi non resta niente: né in memoria, né lo schermo tenuto acceso.
+    private func riapre() async {
+        guard let g = ganci else { return }
+        guard await apriCielo("guarda il cielo", "cielo-riapre-1") else { await chiudiOcchi(); return }
+        await dormi(0.8)
+        weak var vecchia = regia
+        let v = await censisci("cielo-riapre")
+        if let r = tasto(v, "Cielo") { await tocco(centro(r)) } else { esito("cielo-riapre", ["ok": false, "errore": "cerchio Cielo non trovato"]) }
+        await attendi(2) { self.regia?.acceso == false }
+        await chiudiOcchi()
+        let aperti = await apriCielo("dov'è Giove?", "cielo-riapre-2")
+        await attendi(4) { self.nomeScelto() == "Giove" }
+        await dormi(2.4)
+        let ancora: Bool = g.pila.voci.contains { $0.sezione.nome == "Occhi" }
+        esito("cielo-riapre", ["ok": aperti && ancora && regia?.acceso == true && nomeScelto() == "Giove", "occhi-aperti": ancora, "acceso": regia?.acceso ?? false, "agganciato": nomeScelto()])
+        esito("cielo-in-memoria", ["ok": vecchia == nil, "resta": vecchia != nil])
+        // chiusi appena il cielo comincia ad accendersi: non si accende più niente
+        await chiudiOcchi()
+        await zitto()
+        _ = g.jarvis.comandoScritto("guarda il cielo")
+        let acceso = await attendi(8) { self.regia?.acceso == true }
+        g.chiudiSezioni()
+        await dormi(2.6)
+        esito("cielo-chiuso-di-corsa", ["ok": acceso != nil && !ComandoCielo.acceso && !UIApplication.shared.isIdleTimerDisabled && regia == nil, "comando": ComandoCielo.acceso,
+                                         "schermo-sveglio": UIApplication.shared.isIdleTimerDisabled, "resta": regia != nil, "acceso": regia?.acceso ?? false])
         await chiudiOcchi()
     }
 
