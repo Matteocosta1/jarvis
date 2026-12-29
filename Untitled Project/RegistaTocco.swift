@@ -35,7 +35,9 @@ nonisolated final class BattitoPrincipale: @unchecked Sendable {
     private var orologio: (any DispatchSourceTimer)?
     /// Dov'era il filo principale mentre l'app era ferma: guardato a 0,3, 0,7 e 1,5 secondi. Lo scrive nella spia lui stesso quando riparte.
     private var passo = 0, pile: [String] = []
-    private static let soglie: [Double] = [0.3, 0.7, 1.5]
+    private static let soglie: [Double] = [0.3, 0.7, 1.5, 5, 20]
+    /// Se non riparte più, la spia non lo può raccontare: dal secondo e mezzo in su lo scrive da sola la guardia.
+    private var diretto: URL?
     private static let quanti = 64
 
     /// Un fotogramma: il filo principale c'è. Restituisce quello che la guardia ha visto mentre era fermo.
@@ -64,9 +66,13 @@ nonisolated final class BattitoPrincipale: @unchecked Sendable {
         serratura.lock()
         pile.append(riga)
         serratura.unlock()
+        guard fermo > 1.4, let f = diretto else { return }
+        let testo = Data((String(format: "%.1f ", CACurrentMediaTime()) + riga + "\n").utf8)
+        if let h = try? FileHandle(forWritingTo: f) { _ = try? h.seekToEnd(); try? h.write(contentsOf: testo); try? h.close() } else { try? testo.write(to: f) }
     }
     func parti(_ cartella: URL) {
         guardia_prepara()
+        diretto = cartella.appendingPathComponent("controllo-blocchi.txt")
         let segno = cartella.appendingPathComponent("bloccato.txt")
         let t = DispatchSource.makeTimerSource(queue: DispatchQueue(label: "banco.guardia", qos: .userInteractive))
         t.schedule(deadline: .now() + 2, repeating: 0.04)
