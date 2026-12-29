@@ -1,40 +1,40 @@
-469.0339 F 71
-469.4543 F 99
-469.7925 F 68
-469.8972 F 78
-470.1506 F 155
-470.2349 E {"cerchi":7,"cerchi-da":757.79999999999995,"cima":489.30000000000001,"dentro":true,"dove":"Satelliti","ok":true,"prova":"cielo-posti","scheda-fino-a":336,"tasti":7,"ultima-cella":748}
-470.2361 E {"dove":"Satelliti","ok":true,"prova":"cielo-celle","senza-nome":[[11,764,44,44]]}
-470.2783 G fascia -1 riceve? accesa true spenta false rett (359.8500000000001, 119.16666666666666, 38.0, 105.18465914023201) dito (314.3333282470703, 511.6666564941406) dentro false foglio false stato 0
-470.2784 G fascia 1 riceve? accesa false spenta false rett (0.0, 0.0, 0.0, 0.0) dito (314.3333282470703, 511.6666564941406) dentro false foglio false stato 0
-470.2609 T giu 314.3 511.7 arrivato 470.2802
-470.3275 T su 314.3 511.7 arrivato 470.3349
-470.3350 M 0
-470.3359 P tick
-470.5302 F 192
-470.6569 F 127
-471.1127 E {"ms":0,"ok":true,"prova":"cielo-tasto","tasto":"Costellazioni","voci":21}
-471.1674 F 49
-471.5104 F 59
-471.6674 F 67
-471.9011 F 199
-472.0171 E {"cerchi":7,"cerchi-da":757.79999999999995,"cima":489.30000000000001,"dentro":true,"dove":"Costellazioni","ok":true,"prova":"cielo-posti","scheda-fino-a":336,"tasti":7,"ultima-cella":748}
-472.0183 E {"dove":"Costellazioni","ok":true,"prova":"cielo-celle","senza-nome":[[11,764,44,44]]}
-472.0550 G fascia -1 riceve? accesa true spenta false rett (359.8500000000001, 119.16666666666666, 38.0, 105.18465914023201) dito (73.0, 546.6666564941406) dentro false foglio false stato 0
-472.0554 G fascia 1 riceve? accesa false spenta false rett (0.0, 0.0, 0.0, 0.0) dito (73.0, 546.6666564941406) dentro false foglio false stato 0
-472.0365 T giu 73.0 546.7 arrivato 472.0572
-472.1031 T su 73.0 546.7 arrivato 472.1189
-472.1189 M 0
-472.1195 P tick
-472.1710 F 50
-472.4030 F 232
-472.4512 F 48
-472.5260 F 52
-472.8035 F 45
-472.8796 F 50
-473.0113 E {"ms":0,"ok":true,"prova":"cielo-tasto","tasto":"Eventi","voci":6}
-473.5730 F 54
-473.6265 F 54
-473.7672 F 141
-473.9009 E {"cerchi":7,"cerchi-da":757.79999999999995,"cima":489.30000000000001,"dentro":true,"dove":"Eventi","ok":true,"prova":"cielo-posti","scheda-fino-a":336,"tasti":7,"ultima-cella":748}
-473.9018 E {"dove":"Eventi","ok":true,"prova":"cielo-celle","senza-nome":[[11,764,44,44]]}
+532.9861 F 92
+533.2839 F 65
+533.4834 E {"ms":0,"ok":true,"prova":"cielo-eventi","tasto":"Prossimi","voci":["Quadrantidi · stelle cadenti · LUN 4 GEN · 04:30 · SENZA LUNA","Luna accanto a Giove · SAB 23 GEN · 1,5° DI DISTANZA","Giove al massimo · GIO 11 FEB · PIÙ VICINO E LUMINOSO","Marte al massimo · VEN 19 FEB · PIÙ VICINO E LUMINOSO","Liridi · stelle cadenti · VEN 23 APR · 03:44 · CON LA LUNA","Eta Aquaridi · stelle cadenti · GIO 6 MAG · SENZA LUNA","Eclissi di Sole · LUN 2 AGO · 11:08 · COPERTO AL 62%"]}
+534.1091 G fascia -1 riceve? accesa true spenta false rett (359.8500000000001, 119.16666666666666, 38.0, 105.18465914023201) dito (109.0, 587.3333282470703) dentro false foglio false stato 0
+534.1092 G fascia 1 riceve? accesa false spenta false rett (0.0, 0.0, 0.0, 0.0) dito (109.0, 587.3333282470703) dentro false foglio false stato 0
+534.0974 T giu 109.0 587.3 arrivato 534.1102
+534.1641 T su 109.0 587.3 arrivato 534.1855
+534.1857 M 0
+534.1870 P tick
+534.2591 F 92
+534.5063 F 55
+534.8082 E {"ms":0,"ok":true,"prova":"cielo-eventi","tasto":"Stanotte","voci":["Stazione spaziale · 6:41 · BASSA, VERSO SUD · 4 MINUTI","Luna · dalle 0:25 all'alba · NELLA VERGINE · 60%, CALANTE","Venere · dalle 4:45 all'alba · NELLA BILANCIA · SORGE A SUD-EST","Giove · fino all'alba · NEL LEONE · ADESSO A EST","Marte · dalle 22:25 all'alba · NEL LEONE · SORGE A EST","Saturno · fino alle 23:55 · NELLA BALENA · ADESSO A SUD-OVEST"]}
+534.8109 F 59
+535.3049 F 53
+535.5005 F 61
+536.7707 E {"ok":true,"prova":"cielo-scheda","righe":["DISTANZA 550 anni luce","CALORE 3.300 °C","GRANDEZZA 750 Soli"],"sotto":"SUPERGIGANTE ROSSA","titolo":"BETELGEUSE"}
+536.8240 G fascia -1 riceve? accesa true spenta false rett (359.8500000000001, 119.16666666666666, 38.0, 105.18465914023201) dito (91.0, 243.0) dentro false foglio false stato 0
+536.8242 G fascia 1 riceve? accesa false spenta false rett (0.0, 0.0, 0.0, 0.0) dito (91.0, 243.0) dentro false foglio false stato 0
+536.8065 T giu 91.0 243.0 arrivato 536.8254
+536.8732 T su 91.0 243.0 arrivato 536.8878
+536.8878 M 0
+536.8888 P tick
+537.1041 F 62
+537.6942 G fascia -1 riceve? accesa true spenta false rett (359.8500000000001, 119.16666666666666, 38.0, 105.18465914023201) dito (91.0, 316.0) dentro false foglio false stato 0
+537.6945 G fascia 1 riceve? accesa false spenta false rett (0.0, 0.0, 0.0, 0.0) dito (91.0, 316.0) dentro false foglio false stato 0
+537.6738 T giu 91.0 316.0 arrivato 537.6958
+537.7404 T su 91.0 316.0 arrivato 537.7511
+537.7511 M 0
+537.7517 P tick
+537.7539 F 47
+537.9423 F 47
+537.9692 E {"apre-ms":0,"chiude-ms":0,"ok":true,"prova":"cielo-scheda-toccata"}
+538.4223 G fascia -1 riceve? accesa true spenta false rett (359.8500000000001, 119.16666666666666, 38.0, 105.18465914023201) dito (76.0, 230.0) dentro false foglio false stato 0
+538.4224 G fascia 1 riceve? accesa false spenta false rett (0.0, 0.0, 0.0, 0.0) dito (76.0, 230.0) dentro false foglio false stato 0
+538.4061 T giu 76.0 230.0 arrivato 538.4228
+538.7561 T su 216.0 310.0 arrivato 538.7682
+538.7682 M 19
+538.7688 P tick
+539.0339 F 50
+539.3856 E {"aperto":true,"ok":true,"prova":"cielo-dalla-scheda"}
