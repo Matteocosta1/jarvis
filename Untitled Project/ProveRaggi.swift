@@ -130,6 +130,8 @@ extension RegistaTocco {
         esito("raggi-pannello", ["ok": vuote == 0 && nonChiuse == 0 && aperture > 0, "aperture": aperture, "vuote": vuote, "non-chiuse": nonChiuse, "nascite": nate, "nascite-con-vuote": conVuote])
 
         // 3 · col dito vero: una scheda lo apre, la freccia lo chiude
+        // (la spia delle dita sta sulla finestra dell'app, qui ce n'è un'altra davanti: si manda e basta, senza aspettare che lo dica lei)
+        func qui(_ x: Double, _ y: Double) async { await comanda(["dita": [[[0.0, x, y], [0.06, x, y]]]]) }
         aperture = 0; vuote = 0; nate = 0; nonChiuse = 0
         var persi = 0
         for n in 0..<8 where !robotMuto {
@@ -143,13 +145,13 @@ extension RegistaTocco {
                 let j = (n + k) % 4
                 var r = m.rett
                 let x1 = r.minX + 9 + 66 + 6, x2 = r.maxX - 9 - 30 - 6
-                await tocco(CGPoint(x: x1 + (x2 - x1) * (Double(j) + 0.5) / 4, y: r.minY + 23))
+                await qui(x1 + (x2 - x1) * (Double(j) + 0.5) / 4, r.minY + 23)
                 await dormi(0.5)
                 if dati.aperto { aperture += 1 } else { persi += 1 }
                 if dati.aperto, m.rett.height < chiuso + 40 { vuote += 1 }
                 if n == 0, k == 0 { await comanda(["foto": "raggi-pannello"]) }
                 r = m.rett
-                await tocco(CGPoint(x: r.maxX - 24, y: r.minY + 23))
+                await qui(r.maxX - 24, r.minY + 23)
                 await dormi(attese[k])
                 if !dati.aperto, attese[k] > 0.25 { await dormi(0.3); if m.rett.height > chiuso + 4 { nonChiuse += 1 } }
             }
