@@ -907,6 +907,7 @@ struct TastoOcchi: View {
                     .shadow(color: Color.ciano.opacity(acceso ? 0.65 : 0), radius: 7)
                 Text(titolo).font(.system(size: stretto ? 7 : 8, weight: .bold, design: .monospaced)).tracking(stretto ? 0.2 : 0.5)
                     .foregroundStyle(acceso ? Color.ciano : Color.ciano.opacity(0.7))
+                    .lineLimit(1).fixedSize()                  // con sette icone (Mac) ETICHETTE e OLOGRAMMA andavano a capo
             }
             .frame(width: stretto ? 44 : 46)
             .animation(.easeOut(duration: 0.2), value: acceso)

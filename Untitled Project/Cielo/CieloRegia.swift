@@ -415,6 +415,11 @@ final class RegiaCielo: NSObject, ObservableObject, CLLocationManagerDelegate {
         guard apertoOra else { return }
         apertoOra = false
         withAnimation(.easeOut(duration: 0.16)) { pannello.aperto = false }
+        // chiuso del tutto, quello che c'era dentro si smonta: mentre il cielo gira non deve costare niente
+        Task {
+            try? await Task.sleep(for: .milliseconds(240))
+            if !apertoOra, pannello.pieno != nil { pannello.pieno = nil }
+        }
         scena?.filtra(nil)
         scena?.tieni(false)
     }
@@ -619,15 +624,16 @@ nonisolated enum OrbiteCielo {
         let o = Orbita.daCSV(t)
         return o.count > 20 ? o : nil
     }
-    /// Quelle nuove, se è passato un giorno. Dopo un errore si riprova fra sei ore, non prima.
+    /// Quelle nuove, se è passato un giorno. Se risponde con un errore si riprova fra sei ore, non prima.
     static func nuove() async -> [Orbita]? {
         if let e = eta(), e < 86_400 { return nil }
         let ultima = UserDefaults.standard.double(forKey: chiesteAlle), ora = Date().timeIntervalSince1970
         guard ora - ultima > 6 * 3600, let u = URL(string: indirizzo), let f = file else { return nil }
-        UserDefaults.standard.set(ora, forKey: chiesteAlle)
         var r = URLRequest(url: u, timeoutInterval: 15)
         r.setValue("JARVIS (iPhone)", forHTTPHeaderField: "User-Agent")
-        guard let (d, q) = try? await URLSession.shared.data(for: r), (q as? HTTPURLResponse)?.statusCode == 200 else { return nil }
+        guard let (d, q) = try? await URLSession.shared.data(for: r) else { return nil }       // senza rete: si riprova alla prossima apertura
+        UserDefaults.standard.set(ora, forKey: chiesteAlle)
+        guard (q as? HTTPURLResponse)?.statusCode == 200 else { return nil }
         let o = Orbita.daCSV(String(decoding: d, as: UTF8.self))
         guard o.count > 20 else { return nil }
         try? d.write(to: f, options: .atomic)

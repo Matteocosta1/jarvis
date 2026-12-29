@@ -128,17 +128,49 @@ struct ComandiCielo<Zoom: View>: View {
     let zoom: Zoom
 
     var body: some View {
-        VStack(spacing: 14) {
-            if !dati.aperto { zoom.transition(.opacity) }
+        VStack(spacing: 0) {
+            AltoQuantoServe(massimo: 200, quanto: dati.aperto ? 0 : 1) { zoom.padding(.bottom, 14) }
+                .opacity(dati.aperto ? 0 : 1)
+                .allowsHitTesting(!dati.aperto)
+                .accessibilityHidden(dati.aperto)
             PannelloCielo(regia: regia, dati: dati, massimo: massimo)
         }
         .overlay(alignment: .topTrailing) {
-            if regia.aMano && regia.conBussola {
-                TastoSeguiCielo { regia.segui() }
-                    .alignmentGuide(.top) { $0[.bottom] + 4 }
-                    .transition(AnyTransition.opacity.combined(with: AnyTransition.offset(y: 6)))
+            // un riquadro alto zero in cima al blocco: SEGUI ci poggia sopra e non copre mai lo zoom né il pannello
+            ZStack(alignment: .bottom) {
+                if regia.aMano && regia.conBussola {
+                    TastoSeguiCielo { regia.segui() }
+                        .transition(AnyTransition.opacity.combined(with: AnyTransition.offset(y: 6)))
+                }
             }
+            .frame(height: 0, alignment: .bottom)
+            .offset(y: -4)
         }
+    }
+}
+
+/// Quello che si apre e si chiude: alto quanto serve, al massimo `massimo`, anche se intorno c'è poco posto. `quanto` va da 0 (chiuso) a 1 (aperto) con
+/// l'animazione. Il contenuto resta montato: aprendo e chiudendo di corsa non si perde per strada (29 dic, trovato dal robot: il tasto acceso e sotto niente).
+nonisolated private struct AltoQuantoServe: Layout {
+    var massimo: CGFloat
+    var quanto: CGFloat
+    var animatableData: CGFloat {
+        get { quanto }
+        set { quanto = newValue }
+    }
+
+    private func serve(_ largo: CGFloat?, _ v: Subviews) -> CGSize {
+        guard let s = v.first else { return .zero }
+        let d = s.sizeThatFits(ProposedViewSize(width: largo, height: nil))
+        return CGSize(width: d.width, height: min(d.height, massimo))
+    }
+    func sizeThatFits(proposal: ProposedViewSize, subviews: Subviews, cache: inout ()) -> CGSize {
+        let d = serve(proposal.width, subviews)
+        return CGSize(width: d.width, height: d.height * max(0, quanto))
+    }
+    func placeSubviews(in bounds: CGRect, proposal: ProposedViewSize, subviews: Subviews, cache: inout ()) {
+        guard let s = subviews.first else { return }
+        s.place(at: CGPoint(x: bounds.minX, y: bounds.minY), proposal: ProposedViewSize(width: bounds.width, height: serve(bounds.width, subviews).height))
     }
 }
 
@@ -226,11 +258,11 @@ private struct PannelloCielo: View {
                     .accessibilityLabel(dati.aperto ? "Chiudi il pannello" : "Apri il pannello")
                 }
             }
-            if dati.aperto {
-                ContenutoCielo(regia: regia, dati: dati)
-                    .frame(maxHeight: massimo)
-                    .transition(.opacity)
-            }
+            AltoQuantoServe(massimo: massimo + 9, quanto: dati.aperto ? 1 : 0) { ContenutoCielo(regia: regia, dati: dati) }
+                .clipped()
+                .opacity(dati.aperto ? 1 : 0)
+                .allowsHitTesting(dati.aperto)
+                .accessibilityHidden(!dati.aperto)
         }
         .padding(.horizontal, 9).padding(.top, 8).padding(.bottom, 9)
         .frame(maxWidth: 520)
@@ -278,6 +310,7 @@ private struct ContenutoCielo: View {
             }
             .id(dati.pieno)                                                      // ogni elenco comincia dall'inizio
         }
+        .padding(.top, 9)                                                        // fermo sopra: le quattro righe ci stanno intere
     }
 
     private var contenuto: some View {
@@ -297,7 +330,6 @@ private struct ContenutoCielo: View {
             }
         }
         .frame(maxWidth: .infinity, alignment: .leading)
-        .padding(.top, 9)
     }
 
     /// Come le righe di tasti di X-RAY.
@@ -326,6 +358,7 @@ private struct ContenutoCielo: View {
     // SATELLITI, EVENTI: una riga ciascuno
     private var righe: some View {
         VStack(spacing: 5) {
+            if dati.pieno == .satelliti && dati.voci.isEmpty { avviso("Le orbite di oggi non ci sono ancora.") }
             ForEach(dati.voci) { v in
                 if v.astro != nil {
                     Button { regia.vai(v) } label: { RigaCieloVista(voce: v, scelta: v.astro == dati.agganciato) }
@@ -379,8 +412,9 @@ private struct ContenutoCielo: View {
         .accessibilityElement(children: .combine)
     }
 
-    private var vuoto: some View {
-        Text("Porti una stella al centro.").font(.system(size: 13.5)).foregroundStyle(Color.white.opacity(0.75))
+    private var vuoto: some View { avviso("Porti una stella al centro.") }
+    private func avviso(_ t: String) -> some View {
+        Text(t).font(.system(size: 13.5)).foregroundStyle(Color.white.opacity(0.75))
             .frame(maxWidth: .infinity).padding(.vertical, 18)
     }
 }

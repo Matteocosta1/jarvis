@@ -182,7 +182,8 @@ final class SchermoCielo: UIView, UIGestureRecognizerDelegate {
     private var orologio: CADisplayLink?
     private var veloce: Bool?
     private var ultimo = 0.0
-    private var partenza = P2(0, 0), primo = P2(0, 0), zoomDa = 1.0
+    /// Dove si è appoggiato il dito (nil: più di uno), il punto di cielo che tiene, dove il gesto è partito e quanto si era già mosso.
+    private var giu: P2?, partenza = P2(0, 0), inizio = P2(0, 0), primo = P2(0, 0), zoomDa = 1.0
 
     init(regia: RegiaCielo, risorse: RisorseCielo) {
         self.regia = regia
@@ -248,6 +249,7 @@ final class SchermoCielo: UIView, UIGestureRecognizerDelegate {
 
     override func touchesBegan(_ touches: Set<UITouch>, with event: UIEvent?) {
         super.touchesBegan(touches, with: event)
+        if let t = touches.first, (event?.allTouches?.count ?? 1) == 1 { let p = t.location(in: self); giu = P2(Double(p.x), Double(p.y)) } else { giu = nil }
         regia.scena?.ditoGiu()
     }
     @objc private func trascina(_ g: UIPanGestureRecognizer) {
@@ -255,13 +257,16 @@ final class SchermoCielo: UIView, UIGestureRecognizerDelegate {
         let t = g.translation(in: self), ora = CACurrentMediaTime()
         switch g.state {
         case .began:
-            // da dove il gesto è partito, non da dove il dito si è appoggiato: il cielo non salta dei primi dieci punti
+            // iOS se ne accorge dopo una decina di punti: quelli si lasciano, così il cielo non salta. Quelli in più, in uno scatto svelto, si
+            // recuperano subito: il punto toccato torna sotto il dito
             let p = g.location(in: self)
-            partenza = P2(Double(p.x), Double(p.y))
+            inizio = P2(Double(p.x), Double(p.y))
             primo = P2(Double(t.x), Double(t.y))
-            s.trascina(da: partenza, a: partenza, ora: ora)
+            partenza = inizio
+            if g.numberOfTouches == 1, let q = giu, (inizio - q).lungo > 10 { partenza = q + (inizio - q) * (10 / (inizio - q).lungo) }
+            s.trascina(da: partenza, a: inizio, ora: ora)
         case .changed:
-            s.trascina(da: partenza, a: partenza + P2(Double(t.x), Double(t.y)) - primo, ora: ora)
+            s.trascina(da: partenza, a: inizio + P2(Double(t.x), Double(t.y)) - primo, ora: ora)
         case .ended, .cancelled, .failed:
             s.ditoSu(ora: ora)
         default:
