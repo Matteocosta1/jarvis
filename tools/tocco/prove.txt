@@ -1,3 +1,3 @@
 # gruppo: prove (RegistaTocco.swift) @ramo da compilare · con [tocco-insieme] i gruppi che finiscono con 18 girano solo su iOS 18, quelli con 27 solo su iOS 27
-# 29 dic sera: ogni sezione dell'app aperta e fotografata su iOS 18.6 (i gesti di tutti i gruppi sono nel giro 52585297459)
-sezioni18: censimento @claude/tocco-dopo
+# 29 dic sera: il pannello del cielo com'era prima del foglio solo, spento e riacceso otto volte: quante volte si riapre vuoto
+prima18: cielo-corsa @claude/tocco-corsa-prima

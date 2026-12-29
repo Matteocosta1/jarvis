@@ -486,7 +486,7 @@ jobs:
   cielo27:
     if: contains(github.event.head_commit.message, '[tocco-cielo]')
     runs-on: xcode-27
-    timeout-minutes: 48
+    timeout-minutes: 130
     env:
       MESSAGGIO: ${{ github.event.head_commit.message }}
     steps:
@@ -567,7 +567,7 @@ jobs:
             xcrun simctl status_bar "$1" override --time "21:30" --batteryLevel 100 --cellularBars 4 || true
           }
           prepara "$UDID"; cp /tmp/prove27.txt /tmp/tocco/prove.txt
-          perl -e 'alarm shift; exec @ARGV' 1560 xcodebuild test-without-building -project robot/Dito.xcodeproj -scheme Dito -destination "id=$UDID" -derivedDataPath ddRobot > esiti/robot-giro.log 2>&1 || true
+          perl -e 'alarm shift; exec @ARGV' 4500 xcodebuild test-without-building -project robot/Dito.xcodeproj -scheme Dito -destination "id=$UDID" -derivedDataPath ddRobot > esiti/robot-giro.log 2>&1 || true
           tail -5 esiti/robot-giro.log; tail -5 /tmp/tocco/robot.log; grep " I " /tmp/tocco/spia.log | tail -20
           mkdir -p /tmp/esiti-telefono; mv /tmp/tocco/* /tmp/esiti-telefono/ || true
           # lo schermo grande e l'iPad: solo le fotografie dei pannelli
@@ -613,7 +613,7 @@ jobs:
       DEVELOPER_DIR: /Applications/Xcode_26.3.app/Contents/Developer
       GH_TOKEN: ${{ github.token }}
       MESSAGGIO: ${{ github.event.head_commit.message }}
-    timeout-minutes: 42
+    timeout-minutes: 90
     steps:
       - uses: actions/checkout@v4
         with:
@@ -666,7 +666,7 @@ jobs:
           xcrun simctl install "$UDID" "$APP"; xcrun simctl privacy "$UDID" grant all "$ID" || true; xcrun simctl privacy "$UDID" grant contacts "$ID" || true
           xcrun simctl location "$UDID" set 45.4642,9.19 || true
           xcrun simctl status_bar "$UDID" override --time "21:30" --batteryLevel 100 --cellularBars 4 || true
-          perl -e 'alarm shift; exec @ARGV' 1560 xcodebuild test-without-building -project robot/Dito.xcodeproj -scheme Dito -destination "id=$UDID" -derivedDataPath ddRobot > esiti/robot-giro.log 2>&1 || true
+          perl -e 'alarm shift; exec @ARGV' 4500 xcodebuild test-without-building -project robot/Dito.xcodeproj -scheme Dito -destination "id=$UDID" -derivedDataPath ddRobot > esiti/robot-giro.log 2>&1 || true
           tail -5 esiti/robot-giro.log; tail -5 /tmp/tocco/robot.log; grep " I " /tmp/tocco/spia.log | tail -20
 
       - name: Raccoglie gli esiti
