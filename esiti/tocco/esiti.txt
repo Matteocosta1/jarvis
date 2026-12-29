@@ -6,3 +6,32 @@
 181.5999 E {"chiesta":[120,0],"fatta":[109.8,2.3999999999999999],"in":0.34999999999999998,"ok":true,"prova":"cielo-trascina"}
 183.0575 E {"chiesta":[-120,0],"fatta":[-110.09999999999999,0.80000000000000004],"in":0.34999999999999998,"ok":true,"prova":"cielo-trascina"}
 184.5299 E {"chiesta":[0,90],"fatta":[-0.20000000000000001,79.599999999999994],"in":0.34999999999999998,"ok":true,"prova":"cielo-trascina"}
+185.9778 E {"chiesta":[0,-90],"fatta":[-0.10000000000000001,-80],"in":0.34999999999999998,"ok":true,"prova":"cielo-trascina"}
+187.3031 E {"chiesta":[80,60],"fatta":[71.099999999999994,55.100000000000001],"in":0.25,"ok":true,"prova":"cielo-trascina"}
+189.0712 E {"chiesta":[-150,-40],"fatta":[-140.90000000000001,-36.5],"in":0.59999999999999998,"ok":true,"prova":"cielo-trascina"}
+190.3526 E {"chiesta":[30,0],"fatta":[20,0.40000000000000002],"in":0.20000000000000001,"ok":true,"prova":"cielo-trascina"}
+191.6171 E {"chiesta":[0,-25],"fatta":[-0,-15],"in":0.20000000000000001,"ok":true,"prova":"cielo-trascina"}
+192.7782 E {"chiesta":[170,10],"fatta":[159.30000000000001,13],"in":0.12,"ok":true,"prova":"cielo-trascina"}
+196.5495 E {"col-dito":39.299999999999997,"ok":true,"poi-fermo":true,"prova":"cielo-lancio","scivola":16.699999999999999,"verso":-1}
+200.4095 E {"col-dito":40.399999999999999,"ok":true,"poi-fermo":true,"prova":"cielo-lancio","scivola":15.5,"verso":1}
+202.1711 E {"ancora":0,"ok":true,"prova":"cielo-ferma"}
+206.1822 E {"alzo":-12,"ok":true,"prova":"cielo-limite","verso":"in basso"}
+210.1748 E {"alzo":89,"ok":true,"prova":"cielo-limite","verso":"in alto"}
+212.8543 E {"dopo-un-secondo":"Betelgeuse","dove":[288.19999999999999,325.69999999999999],"nome":"Betelgeuse","ok":true,"preso":"Betelgeuse","prova":"cielo-tocca"}
+214.9984 E {"dopo-un-secondo":"Rigel","dove":[300.30000000000001,326.19999999999999],"nome":"Rigel","ok":true,"preso":"Rigel","prova":"cielo-tocca"}
+217.1492 E {"dopo-un-secondo":"Sirio","dove":[314.89999999999998,328.5],"nome":"Sirio","ok":true,"preso":"Sirio","prova":"cielo-tocca"}
+219.2607 E {"dopo-un-secondo":"Aldebaran","dove":[261.60000000000002,326.39999999999998],"nome":"Aldebaran","ok":true,"preso":"Aldebaran","prova":"cielo-tocca"}
+221.4544 E {"dopo-un-secondo":"Capella","dove":[235.19999999999999,328.19999999999999],"nome":"Capella","ok":true,"preso":"Capella","prova":"cielo-tocca"}
+223.6162 E {"dopo-un-secondo":"Procione","dove":[308.19999999999999,327.10000000000002],"nome":"Procione","ok":true,"preso":"Procione","prova":"cielo-tocca"}
+225.7608 E {"dopo-un-secondo":"Castore","dove":[286.5,325.69999999999999],"nome":"Castore","ok":true,"preso":"Castore","prova":"cielo-tocca"}
+227.9464 E {"dopo-un-secondo":"Polluce","dove":[292.10000000000002,325.80000000000001],"nome":"Polluce","ok":true,"preso":"Polluce","prova":"cielo-tocca"}
+230.1094 E {"dopo-un-secondo":"Bellatrix","dove":[284.30000000000001,325.69999999999999],"nome":"Bellatrix","ok":true,"preso":"Bellatrix","prova":"cielo-tocca"}
+232.3414 E {"dopo-un-secondo":"Alcione","dove":[243.5,327.60000000000002],"nome":"Alcione","ok":true,"preso":"Alcione","prova":"cielo-tocca"}
+234.5148 E {"dopo-un-secondo":"Giove","dove":[284.89999999999998,467],"nome":"Giove","ok":true,"preso":"Giove","prova":"cielo-tocca"}
+236.6791 E {"dopo-un-secondo":"Saturno","dove":[274.39999999999998,465.30000000000001],"nome":"Saturno","ok":true,"preso":"Saturno","prova":"cielo-tocca"}
+236.6798 E {"nome":"Marte","ok":true,"prova":"cielo-tocca","saltata":"sotto l'orizzonte"}
+236.6801 E {"nome":"Luna","ok":true,"prova":"cielo-tocca","saltata":"sotto l'orizzonte"}
+239.9316 E {"dopo-un-secondo":"Rigel","dove":[366.19999999999999,541.89999999999998],"nome":"Rigel","ok":true,"preso":"Rigel","prova":"cielo-nome"}
+241.9983 E {"dopo-un-secondo":"Betelgeuse","dove":[184.5,450.69999999999999],"nome":"Betelgeuse","ok":true,"preso":"Betelgeuse","prova":"cielo-nome"}
+244.0495 E {"dopo-un-secondo":"Aldebaran","dove":[310.10000000000002,259],"nome":"Aldebaran","ok":true,"preso":"Aldebaran","prova":"cielo-nome"}
+247.0315 E {"dopo-un-secondo":"Polluce","dove":[287.30000000000001,437.10000000000002],"nome":"Polluce","ok":true,"preso":"Polluce","prova":"cielo-nome"}
