@@ -79,7 +79,8 @@ extension RegistaTocco {
 
         // 1 · il campione
         var aperture = 0, vuote = 0, nate = 0, conVuote = 0
-        for _ in 0..<50 where !robotMuto {
+        for n in 0..<36 where !robotMuto {
+            if n % 9 == 0 { await comanda(["foto": "raggi-campione"]) }                    // il robot si ferma se per un po' nessuno gli chiede niente
             let d = DatiCampione(), m = MisuraPannello()
             w.rootViewController = UIHostingController(rootView: PalcoCampione(dati: d) { m.rett = $0 })
             w.isHidden = false
@@ -104,7 +105,8 @@ extension RegistaTocco {
         // 2 · il pannello vero di X-RAY, con la stessa scrittura del suo tasto
         aperture = 0; vuote = 0; nate = 0; conVuote = 0
         var nonChiuse = 0
-        for _ in 0..<70 where !robotMuto {
+        for n in 0..<60 where !robotMuto {
+            if n % 8 == 0 { await comanda(["foto": "raggi-chiuso"]) }
             let s = StatoRaggiX(), m = MisuraPannello(), dati = s.pannello
             w.rootViewController = UIHostingController(rootView: PalcoRaggi(stato: s) { m.rett = $0 })
             w.isHidden = false

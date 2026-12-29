@@ -516,7 +516,12 @@ extension RegistaTocco {
         func segui(_ quanto: Double) async -> [Double] {
             var v: [Double] = []
             let t0 = CACurrentMediaTime()
-            while CACurrentMediaTime() - t0 < quanto { let b = dieci(r.bordoBasso); if v.last != b { v.append(b) }; await dormi(0.004) }
+            var cambiato = t0                                                          // finché si muove: su un Mac lento ci mette di più
+            while CACurrentMediaTime() - t0 < quanto || CACurrentMediaTime() - cambiato < 0.35, CACurrentMediaTime() - t0 < 3 {
+                let b = dieci(r.bordoBasso)
+                if v.last != b { v.append(b); cambiato = CACurrentMediaTime() }
+                await dormi(0.004)
+            }
             return v
         }
         r.chiudiPannello()
