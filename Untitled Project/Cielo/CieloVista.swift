@@ -1,9 +1,12 @@
 #if os(iOS)
+import Foundation
 import SwiftUI
 import UIKit
 import Metal
 import QuartzCore
+import CoreGraphics
 import CoreMotion
+import Dispatch
 
 // MARK: - CIELO · lo schermo (29 dic 2026)
 // La scena (CieloScena) decide, qui si disegna: uno strato di Metal trasparente sopra la ripresa, a 120 Hz quando il cielo si muove e a 60 quando sta

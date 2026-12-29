@@ -1,6 +1,8 @@
 #if os(iOS)
+import Foundation
 import SwiftUI
 import UIKit
+import CoreGraphics
 
 // MARK: - CIELO · i comandi e la scheda (29 dic 2026)
 // Il signore: «cerca di creare un'interfaccia per i comandi touch», «sì, stessa interfaccia tipo occhi» (con la foto di X-RAY), «tutte queste tab falle
