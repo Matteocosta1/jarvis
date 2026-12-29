@@ -536,18 +536,18 @@ Un segnale d'avviso accorcia i tempi di risposta (Posner; Fan e altri 2002). Su 
 Due cause, trovate nei registri del server e nei 1.338 turni (`talamo/copie.py`):
 
 - **Le linee.** A copia viva le frasi sopra il secondo sono 5–7 % fino a 15 secondi di silenzio, poi 14 %, 28 % dopo 30, 37 % dopo 60, e sono lente tutte le letture insieme: con ogni probabilità le connessioni si chiudono (dedotto dai tempi).
-- **La copia nuova.** Il server tiene viva ogni copia del programma 200 secondi dalla nascita, che lavori o no (359 su 368 il 28–29 dicembre). La frase dopo ne trova una nuova, fredda, anche a discorso aperto: lì la preparazione è di 0,98 s contro 0,41 (208 turni contro 1.130).
+- **La copia nuova.** Il server tiene viva ogni copia del programma 200 secondi dalla nascita, che lavori o no (359 su 368 il 28–29 dicembre). La frase dopo ne trova una nuova, fredda. Rifatta la vita delle copie dagli orari veri: 0,98 s a copia nuova contro 0,41 a copia viva (208 turni contro 1.130); a discorso aperto 0,54 contro 0,41 (58 contro 921).
 
-Una frase su due (698 su 1.338) arriva dopo almeno 15 secondi di silenzio e lì JARVIS ci mette 0,34 s in più, contando che il colpetto ne possa togliere al massimo 2: sono 0,18 s in media su tutte le frasi. Se il colpetto partisse solo dopo un minuto di silenzio, come nella proposta del 28, sarebbero 0,12.
+Una frase su due (698 su 1.338) arriva dopo almeno 15 secondi di silenzio e lì JARVIS ci mette in media 0,65 s in più. Il colpetto parte circa due secondi prima della frase, quindi non può toglierne di più: contando così sono 0,34 s su quelle frasi e 0,18 s in media su tutte. Se il colpetto partisse solo dopo un minuto di silenzio, come nella proposta del 28, sarebbero 0,12.
 
 Al primo suono della voce il telefono dà un colpetto. Il clone risponde subito e intanto apre le linee col database, con Claude e con Google; se quella copia è nuova o ferma da più di un minuto fa anche un **ripasso**: prepara a vuoto una domanda qualunque sul passato e la butta (un «buongiorno» salta la memoria e la lascia fredda). Niente modelli, niente impronte, niente scritto, zero dollari.
 Se la frase arriva mentre il ripasso è in corso aspetta il suo turno, e la richiesta a Claude è identica (`vero/ripasso.py`).
 
-| sul server vero, prima frase dopo più di 4 minuti | dall'arrivo della frase alla domanda a Claude |
+| sul server vero, prima frase dopo più di 3 minuti | preparazione, fino alla domanda a Claude |
 |---|---|
-| senza colpetto | @SOLO@ |
+| senza colpetto | 0,85 · 0,96 · 0,97 · 0,99 s |
 | solo le linee (v43) | 0,58 e 0,59 s |
-| linee e ripasso (v46–47), frase dopo 2 secondi o più | @CON@ |
-| copia già calda | 0,31 s |
+| linee e ripasso (v46–47) | 0,29 · 0,31 · 0,33 s |
+| copia già calda | 0,27 s |
 
 **Il telefono** ha già pronta la sua parte in `telefono/voce.patch` («sveglia», 28 dicembre): va fatta partire dopo 15 secondi e non dopo 60, e mandata qui invece che a `sveglia`. È una modifica dell'app, da approvare. In JARVIS la porta `sveglia` c'è già e dovrebbe fare le stesse due cose.
