@@ -156,9 +156,32 @@ struct ProvaScena {
         do {
             let a = await Mano(d, m, sera); a.accendi(); a.s.vai(150, 45); a.passa(1); a.s.filtra(.costellazione); a.passa(1.2); v("COSTELLAZIONI aperto: aggancia solo figure", a.s.sel?.specie == .costellazione, a.s.sel as Any)
             a.s.filtra(nil); a.s.tieni(true); let q = a.s.sel; a.s.vai(200, 60); a.passa(1.5); v("MITO aperto: l'agganciato resta anche girando il cielo", a.s.sel == q || a.s.vettore(q!)!.z < 0, a.s.sel as Any); a.s.tieni(false); a.passa(2); v("chiuso MITO torna ad agganciare quello al centro", a.s.sel != nil, a.s.sel as Any)
-            let e = a.s.sel, n = a.s.altra(); v("«un'altra»: cambia", n != nil && n != e, n as Any); v("«che costellazione è?» con una stella agganciata: la sua", { a.s.aggancia(.stella(d.stellaDi["Betelgeuse"]!)); return a.s.scegli(.solo(.costellazione)) == .costellazione(d.figuraDi["Ori"]!) }())
+            let e = a.s.sel, n = a.s.altra(); v("«un'altra»: cambia", n != nil && n != e, n as Any)
+            // dopo una stella una stella, sempre nuova finché ce ne sono; dopo una figura una figura
+            for (az, alt) in [(135.0, 42.0), (75, 40), (0, 45), (300, 55), (230, 50)] {
+                a.s.vai(az, alt); a.passa(0.4)
+                let su = d.nominate.filter { i in d.mag[i] <= (d.note[d.nome[i]!] != nil ? 3 : 2) && a.s.vettore(.stella(i)).flatMap { $0.z > 0.01 ? a.s.punto($0) : nil }.map { $0.x > 16 && $0.x < a.s.W - 16 && $0.y > a.s.alto && $0.y < a.s.basso } ?? false }
+                guard su.count > 3 else { continue }
+                a.s.aggancia(.stella(su[0])); var giro: [Astro] = [.stella(su[0])]
+                for _ in 1..<su.count { if let q = a.s.altra() { giro.append(q) }; a.passa(0.6); if a.s.sel != giro.last { giro.append(.pianeta(.sole)) } }
+                v("«un'altra» a \(Int(az))°: tutte le \(su.count) stelle sullo schermo, una volta sola", Set(giro) == Set(su.map { Astro.stella($0) }) && giro.count == su.count, giro.map { a.s.nomeDi($0) })
+                let q = a.s.altra(); v("«un'altra» a \(Int(az))°: finite, ricomincia da un'altra stella", q?.specie == .stella && q != giro.last, q as Any)
+            }
+            a.s.vai(135, 42); a.passa(0.4); a.s.aggancia(.costellazione(d.figuraDi["Ori"]!)); let f1 = a.s.altra(), f2 = a.s.altra(); v("«un'altra» dopo una figura: un'altra figura", f1?.specie == .costellazione && f2?.specie == .costellazione && f1 != f2 && f1 != .costellazione(d.figuraDi["Ori"]!), (f1 as Any, f2 as Any))
+            if let g = a.s.vettore(.pianeta(.giove)), g.z > 0 { let h = MotoreCielo.azAlt(g); a.s.vai(h.az, h.alt); a.passa(0.4); a.s.aggancia(.pianeta(.giove)); let q = a.s.altra(); v("«un'altra» dopo l'unico pianeta: quello che c'è vicino", q != nil && q != .pianeta(.giove), q as Any) }
+            // lo scatto svelto: iOS se ne accorge tardi, il punto toccato torna sotto il dito al primo movimento
+            do {
+                a.s.vai(150, 45); a.passa(0.4); let tocco = P2(190, 470), vero = a.s.raggioDi(P2(200, 470))
+                a.s.ditoGiu(); a.t += 1 / a.hz; a.s.trascina(da: P2(200, 470), a: P2(247, 473), ora: a.t); a.s.passo(ora: a.t, ms: a.ms); let p = a.s.punto(vero) ?? P2(-1, -1); v("scatto svelto: il cielo raggiunge subito il dito", (p - P2(247, 473)).lungo < 0.5, (p, tocco)); a.s.ditoSu(ora: a.t)
+            }
+            v("«un'altra» e lo scatto non sporcano niente", a.s.pronta && a.s.acceso); v("«che costellazione è?» con una stella agganciata: la sua", { a.s.aggancia(.stella(d.stellaDi["Betelgeuse"]!)); return a.s.scegli(.solo(.costellazione)) == .costellazione(d.figuraDi["Ori"]!) }())
             a.s.spegni(); v("spento: niente in mano", !a.s.acceso && a.s.sel == nil && !a.s.aMano)
         }
     }
     static var lanci: [Double: Double] = [:]
+}
+
+private extension ScenaCielo {
+    /// La direzione sotto un punto dello schermo (la stessa della scena, che la tiene per sé).
+    func raggioDi(_ q: P2) -> V3 { (cam.F + cam.R * ((q.x - W / 2) / cam.f) - cam.U * ((q.y - H / 2) / cam.f)).unitario }
 }

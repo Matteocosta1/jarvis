@@ -256,6 +256,8 @@ final class ScenaCielo {
     private var tel: GiroCamera?
     /// Quanto è storta la bussola (gradi): la misura «allinea il cielo».
     private(set) var correzione = 0.0
+    /// Quelle già mostrate a forza di «un'altra».
+    private var viste: [Astro] = []
     // la mano
     private(set) var aMano = false
     private(set) var az = 180.0, alt = 45.0
@@ -338,7 +340,7 @@ final class ScenaCielo {
         }
         self.che = che
         acceso = true; pronta = false; solo = nil; sel = nil; guida = nil; daAllineare = nil; cand = nil; volo = nil; torna = nil
-        fisso = false; fermo = false; agganciata = false; va = 0; vl = 0; dito = false
+        fisso = false; fermo = false; agganciata = false; va = 0; vl = 0; dito = false; viste = []
         ora = t; tLuce = t
         cam.fov = campo                                                          // si apre già con lo zoom giusto
         velo = aMano ? 1 : 0
@@ -500,7 +502,7 @@ final class ScenaCielo {
     func trascina(da: P2, a: P2, ora t: Double) {
         guard acceso, da.x.isFinite, da.y.isFinite, a.x.isFinite, a.y.isFinite else { return }
         if !dito {
-            guida = nil; volo = nil; torna = nil; daAllineare = nil
+            guida = nil; volo = nil; torna = nil; daAllineare = nil; viste = []
             presa = raggio(da)
             stacca()
             dito = true
@@ -543,6 +545,7 @@ final class ScenaCielo {
         let q = P2(x, y)
         if let a = daAllineare { allinea(a, q); return true }
         guard let m = sottoIlDito(q) ?? migliore(q, largo: 2.2) else { return false }
+        viste = []
         aggancia(m)
         return true
     }
@@ -595,7 +598,7 @@ final class ScenaCielo {
     nonisolated enum Cerca: Sendable { case sotto, qui, freccia, volo }
     func cerca(_ a: Astro) -> Cerca {
         guard let v = vettore(a), v.z >= 0.01 else { return .sotto }
-        daAllineare = nil
+        daAllineare = nil; viste = []
         if MotoreCielo.angolo(cam.F, v) < 4 { arriva(a); return .qui }
         fisso = false; sel = nil; agganciata = false; va = 0; vl = 0
         ascolti.scelto()
@@ -634,8 +637,26 @@ final class ScenaCielo {
         m = m ?? migliore(nil, che, largo: largo) ?? (che == .astro ? migliore() : nil)
         return m.map { aggancia($0) }
     }
-    /// «Un'altra stella»: quella accanto.
-    func altra() -> Astro? { migliore(nil, .tutto, largo: 3, no: sel).map { aggancia($0) } }
+    /// «Un'altra»: dopo una stella una stella, dopo una figura una figura. La più vicina a quella agganciata fra quelle sullo schermo; le già viste
+    /// tornano solo quando sono finite.
+    func altra() -> Astro? {
+        guard let s = sel, let v = vettore(s) else { return migliore().map { aggancia($0) } }
+        if !viste.contains(s) { viste.append(s) }
+        var vicine: [(gradi: Double, astro: Astro)] = []
+        func prova(_ a: Astro, _ w: V3) {
+            if a != s, let p = punto(w), p.x > 16, p.x < W - 16, p.y > alto, p.y < basso { vicine.append((gradi: MotoreCielo.angolo(v, w), astro: a)) }
+        }
+        switch s {
+        case .stella: for i in agganciabili { let h = cielo.gira(d.dir[i]); if h.z > 0.01 { prova(.stella(i), h) } }
+        case .pianeta: for p in cielo.corpi where p.alt >= 0 && !p.id.invisibile { prova(.pianeta(p.id), p.v) }
+        case .satellite: for q in cielo.passanti { prova(.satellite(q.id), q.v) }
+        case .costellazione: for (k, f) in d.figure.enumerated() where figureSu[k] && f.rango <= 2 { prova(.costellazione(k), cielo.gira(f.mezzo)) }
+        }
+        vicine.sort { $0.gradi < $1.gradi }
+        var m = vicine.first { !viste.contains($0.astro) }?.astro
+        if m == nil, let q = vicine.first { viste = [s]; m = q.astro }
+        return (m ?? migliore(nil, .tutto, largo: 3, no: s)).map { aggancia($0) }
+    }
     /// Un elenco aperto: si aggancia solo quella specie.
     func filtra(_ q: SpecieAstro?) { solo = q; cand = nil; if q != nil { fisso = false } }
     /// POSIZIONE o MITO aperti: l'agganciato resta quello.
