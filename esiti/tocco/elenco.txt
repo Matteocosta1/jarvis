@@ -1,7 +1,6 @@
-total 7456
-drwxr-xr-x  33 runner  wheel    1056 Dec 29 23:04 .
-drwxrwxrwt  21 root    wheel     672 Dec 29 22:59 ..
--rw-r--r--   1 runner  wheel       3 Dec 29 23:03 bloccato.txt
+total 7576
+drwxr-xr-x  32 runner  wheel    1024 Dec 29 23:05 .
+drwxrwxrwt  22 root    wheel     704 Dec 29 23:04 ..
 -rw-r--r--   1 runner  wheel   14183 Dec 29 23:03 censimento-cielo-altri.json
 -rw-r--r--   1 runner  wheel   17951 Dec 29 23:02 censimento-cielo-miniatura-2.json
 -rw-r--r--   1 runner  wheel   17951 Dec 29 23:02 censimento-cielo-miniatura-stelle.json
@@ -31,4 +30,4 @@ drwxrwxrwt  21 root    wheel     672 Dec 29 22:59 ..
 -rw-r--r--   1 runner  wheel  147910 Dec 29 22:46 foto-sordo-5.jpg
 -rw-r--r--   1 runner  wheel      67 Dec 29 22:38 prove.txt
 -rw-r--r--   1 runner  wheel     850 Dec 29 23:02 robot.log
--rw-r--r--   1 runner  wheel  379059 Dec 29 23:04 spia.log
+-rw-r--r--   1 runner  wheel  440607 Dec 29 23:05 spia.log
