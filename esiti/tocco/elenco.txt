@@ -1,5 +1,5 @@
 total 8872
-drwxr-xr-x  46 runner  wheel    1472 Dec 29 17:17 .
+drwxr-xr-x  46 runner  wheel    1472 Dec 29 17:18 .
 drwxrwxrwt  15 root    wheel     480 Dec 29 17:13 ..
 -rw-r--r--   1 runner  wheel   13420 Dec 29 17:15 censimento-cielo-chiuso.json
 -rw-r--r--   1 runner  wheel   19932 Dec 29 17:15 censimento-cielo-costellazioni.json
@@ -25,7 +25,7 @@ drwxrwxrwt  15 root    wheel     480 Dec 29 17:13 ..
 -rw-r--r--   1 runner  wheel   13420 Dec 29 17:16 censimento-cielo-spazi.json
 -rw-r--r--   1 runner  wheel   16893 Dec 29 17:15 censimento-cielo-stelle.json
 -rw-r--r--   1 runner  wheel   13420 Dec 29 17:15 censimento-cielo-zoom.json
--rw-r--r--   1 runner  wheel     353 Dec 29 17:17 cmd-167.json
+-rw-r--r--   1 runner  wheel     113 Dec 29 17:18 cmd-323.json
 -rw-r--r--   1 runner  wheel  234689 Dec 29 17:14 foto-cielo-1-aperto.jpg
 -rw-r--r--   1 runner  wheel  213916 Dec 29 17:15 foto-cielo-2-toccato.jpg
 -rw-r--r--   1 runner  wheel  242811 Dec 29 17:15 foto-cielo-3-pizzico.jpg
