@@ -831,3 +831,15 @@
 2659.9716 E {"aperta":true,"davanti":"-","durata":0.20000000000000001,"fisso":false,"prova":"mano-alta-lista","punti":175}
 2663.1282 E {"aperta":true,"davanti":"-","durata":0.5,"fisso":false,"prova":"mano-alta-lista","punti":102.33333333333333}
 2666.8046 E {"aperta":true,"davanti":"-","durata":0.90000000000000002,"fisso":false,"prova":"mano-alta-lista","punti":110}
+2674.6377 E {"aperta":true,"argomenti":1,"caso":"casa","davanti":"-","dopo":[70,123.33333333333333,318,219],"grande":1.5,"piccola":1,"presi":"","prima":[176,123.33333333333333,212,146],"prova":"mano-alta-zoom","ruota":[0,0,0,0],"tendina":0}
+2682.4712 E {"aperta":true,"argomenti":1,"caso":"fuori","davanti":"-","dopo":[70,123.33333333333333,318,219],"grande":1.5,"piccola":1,"presi":"","prima":[176,123.33333333333333,212,146],"prova":"mano-alta-zoom","ruota":[0,0,0,0],"tendina":0}
+2691.2755 E {"aperta":true,"argomenti":1,"caso":"bassa","davanti":"-","dopo":[70,123.33333333333333,318,219],"grande":1.5,"piccola":1,"presi":"","prima":[176,123.33333333333333,212,146],"prova":"mano-alta-zoom","ruota":[0,0,0,0],"tendina":0}
+2701.4757 E {"aperta":true,"argomenti":1,"caso":"sezione","davanti":"Meteo","dopo":[70,123.33333333333333,318,219],"grande":1.5,"piccola":1,"presi":"","prima":[176,123.33333333333333,212,146],"prova":"mano-alta-zoom","ruota":[0,0,0,0],"tendina":0}
+2706.1435 E {"aperta":true,"davanti":"-","durata":0.20000000000000001,"dy":0,"prova":"mano-alta-richiamo","vuota":false}
+2710.1168 E {"aperta":true,"davanti":"-","durata":0.45000000000000001,"dy":0,"prova":"mano-alta-richiamo","vuota":false}
+2714.0101 E {"aperta":true,"davanti":"-","durata":0.45000000000000001,"dy":24,"prova":"mano-alta-richiamo","vuota":false}
+2717.9024 E {"aperta":true,"davanti":"-","durata":0.45000000000000001,"dy":-30,"prova":"mano-alta-richiamo","vuota":false}
+2722.1843 E {"aperta":true,"davanti":"-","durata":0.69999999999999996,"dy":10,"prova":"mano-alta-richiamo","vuota":false}
+2726.4213 E {"aperta":true,"davanti":"-","durata":0.69999999999999996,"dy":-10,"prova":"mano-alta-richiamo","vuota":false}
+2731.0094 E {"aperta":true,"davanti":"-","durata":1,"dy":0,"prova":"mano-alta-richiamo","vuota":false}
+2735.6580 E {"aperta":true,"davanti":"-","durata":1,"dy":20,"prova":"mano-alta-richiamo","vuota":false}
