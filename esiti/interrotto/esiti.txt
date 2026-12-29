@@ -1,0 +1,7 @@
+1595.1643 I prova raggi
+1764.7711 E {"aperture":300,"nascite":50,"nascite-con-vuote":0,"ok":true,"prova":"raggi-campione","vuote":0}
+2023.2591 E {"aperture":420,"nascite":70,"nascite-con-vuote":0,"non-chiuse":0,"ok":true,"prova":"raggi-pannello","vuote":0}
+2038.7084 R robot muto al comando 3
+2042.2946 E {"aperture":0,"nascite":1,"non-chiuse":0,"ok":false,"prova":"raggi-dito","tocchi-persi":5,"vuote":0}
+2042.3468 I finita raggi in 447.2 s, fotogrammi 25765
+2042.3488 I fine
