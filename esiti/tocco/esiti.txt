@@ -222,3 +222,18 @@
 1117.9163 V [seguito] Orione, Sir. Le tre stelle in fila sono la sua cintura.
 1123.0759 E {"cerchi":7,"cerchi-da":757.79999999999995,"cima":592.29999999999995,"dentro":true,"dove":"con la miniatura","ok":true,"prova":"cielo-posti","scheda-fino-a":336,"tasti":7,"ultima-cella":737.29999999999995}
 1125.2233 E {"cerchi":7,"cerchi-da":757.79999999999995,"cima":490.30000000000001,"dentro":true,"dove":"con la miniatura e le stelle","ok":true,"prova":"cielo-posti","scheda-fino-a":336,"tasti":7,"ultima-cella":735.29999999999995}
+1130.0490 E {"apre-ms":229,"cielo-fermo":true,"come":"a voce","fermo-max-ms":299,"fotogrammi-dopo":22,"ok":true,"presa":true,"prova":"cielo-foto-sopra","torna-ms":0}
+1134.8231 E {"apre-ms":0,"cielo-fermo":true,"come":"dalla miniatura","fermo-max-ms":198,"fotogrammi-dopo":50,"ok":true,"presa":true,"prova":"cielo-foto-sopra","torna-ms":0}
+1137.6147 E {"fotogrammi-dopo":47,"ms":0,"ok":true,"prova":"cielo-foto-finite"}
+1144.8082 E {"fermo-max-ms":122,"fotogrammi":194,"girato":13.800000000000001,"ok":true,"prova":"cielo-notifica"}
+1161.9053 E {"acceso":true,"agganciato":"Betelgeuse","davanti":"Occhi","fermo-max-ms":43,"in-pausa":false,"letta-ms":-1,"ok":false,"prima":"Betelgeuse","prova":"cielo-notifica-toccata"}
+1162.6682 E {"detto":"-","fase":"attesa","ms":691,"ok":true,"presa":true,"prova":"cielo-dopo-la-notifica"}
+1162.6692 V [seguito] Ecco Giove, Sir, nel Leone.
+1166.3563 E {"acceso":true,"cerchio":"Flash","detto":["Qui la fotocamera non c'è, Sir."],"fermo-max-ms":150,"ok":true,"prova":"cielo-altri-cerchi"}
+1168.6490 E {"acceso":true,"cerchio":"Etichette","detto":["Qui la fotocamera non c'è, Sir."],"fermo-max-ms":166,"ok":true,"prova":"cielo-altri-cerchi"}
+1170.9070 E {"acceso":true,"cerchio":"Ologramma","detto":["Qui la fotocamera non c'è, Sir."],"fermo-max-ms":125,"ok":true,"prova":"cielo-altri-cerchi"}
+1173.1460 E {"acceso":true,"cerchio":"Cerca","detto":["Qui la fotocamera non c'è, Sir."],"fermo-max-ms":127,"ok":true,"prova":"cielo-altri-cerchi"}
+1175.4478 E {"acceso":true,"cerchio":"Manda allo Studio","detto":["Qui la fotocamera non c'è, Sir."],"fermo-max-ms":138,"ok":true,"prova":"cielo-altri-cerchi"}
+1177.7230 E {"acceso":true,"cerchio":"Aereo","detto":["Qui la fotocamera non c'è, Sir."],"fermo-max-ms":116,"ok":true,"prova":"cielo-altri-cerchi"}
+1192.4915 V [seguito] Ecco Saturno, Sir, nella Balena.
+1192.5215 E {"acceso":true,"detto":"Ecco Saturno, Sir, nella Balena.","fermo-max-ms":401,"ok":false,"presa":true,"prova":"cielo-senza-rete","ultimo-messaggio":"Non raggiungo il mio cervello, Sir: la rete c'è ma non mi fa passare. Riprovi tra un momento."}
