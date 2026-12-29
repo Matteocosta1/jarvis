@@ -1,40 +1,40 @@
-532.9861 F 92
-533.2839 F 65
-533.4834 E {"ms":0,"ok":true,"prova":"cielo-eventi","tasto":"Prossimi","voci":["Quadrantidi · stelle cadenti · LUN 4 GEN · 04:30 · SENZA LUNA","Luna accanto a Giove · SAB 23 GEN · 1,5° DI DISTANZA","Giove al massimo · GIO 11 FEB · PIÙ VICINO E LUMINOSO","Marte al massimo · VEN 19 FEB · PIÙ VICINO E LUMINOSO","Liridi · stelle cadenti · VEN 23 APR · 03:44 · CON LA LUNA","Eta Aquaridi · stelle cadenti · GIO 6 MAG · SENZA LUNA","Eclissi di Sole · LUN 2 AGO · 11:08 · COPERTO AL 62%"]}
-534.1091 G fascia -1 riceve? accesa true spenta false rett (359.8500000000001, 119.16666666666666, 38.0, 105.18465914023201) dito (109.0, 587.3333282470703) dentro false foglio false stato 0
-534.1092 G fascia 1 riceve? accesa false spenta false rett (0.0, 0.0, 0.0, 0.0) dito (109.0, 587.3333282470703) dentro false foglio false stato 0
-534.0974 T giu 109.0 587.3 arrivato 534.1102
-534.1641 T su 109.0 587.3 arrivato 534.1855
-534.1857 M 0
-534.1870 P tick
-534.2591 F 92
-534.5063 F 55
-534.8082 E {"ms":0,"ok":true,"prova":"cielo-eventi","tasto":"Stanotte","voci":["Stazione spaziale · 6:41 · BASSA, VERSO SUD · 4 MINUTI","Luna · dalle 0:25 all'alba · NELLA VERGINE · 60%, CALANTE","Venere · dalle 4:45 all'alba · NELLA BILANCIA · SORGE A SUD-EST","Giove · fino all'alba · NEL LEONE · ADESSO A EST","Marte · dalle 22:25 all'alba · NEL LEONE · SORGE A EST","Saturno · fino alle 23:55 · NELLA BALENA · ADESSO A SUD-OVEST"]}
-534.8109 F 59
-535.3049 F 53
-535.5005 F 61
-536.7707 E {"ok":true,"prova":"cielo-scheda","righe":["DISTANZA 550 anni luce","CALORE 3.300 °C","GRANDEZZA 750 Soli"],"sotto":"SUPERGIGANTE ROSSA","titolo":"BETELGEUSE"}
-536.8240 G fascia -1 riceve? accesa true spenta false rett (359.8500000000001, 119.16666666666666, 38.0, 105.18465914023201) dito (91.0, 243.0) dentro false foglio false stato 0
-536.8242 G fascia 1 riceve? accesa false spenta false rett (0.0, 0.0, 0.0, 0.0) dito (91.0, 243.0) dentro false foglio false stato 0
-536.8065 T giu 91.0 243.0 arrivato 536.8254
-536.8732 T su 91.0 243.0 arrivato 536.8878
-536.8878 M 0
-536.8888 P tick
-537.1041 F 62
-537.6942 G fascia -1 riceve? accesa true spenta false rett (359.8500000000001, 119.16666666666666, 38.0, 105.18465914023201) dito (91.0, 316.0) dentro false foglio false stato 0
-537.6945 G fascia 1 riceve? accesa false spenta false rett (0.0, 0.0, 0.0, 0.0) dito (91.0, 316.0) dentro false foglio false stato 0
-537.6738 T giu 91.0 316.0 arrivato 537.6958
-537.7404 T su 91.0 316.0 arrivato 537.7511
-537.7511 M 0
-537.7517 P tick
-537.7539 F 47
-537.9423 F 47
-537.9692 E {"apre-ms":0,"chiude-ms":0,"ok":true,"prova":"cielo-scheda-toccata"}
-538.4223 G fascia -1 riceve? accesa true spenta false rett (359.8500000000001, 119.16666666666666, 38.0, 105.18465914023201) dito (76.0, 230.0) dentro false foglio false stato 0
-538.4224 G fascia 1 riceve? accesa false spenta false rett (0.0, 0.0, 0.0, 0.0) dito (76.0, 230.0) dentro false foglio false stato 0
-538.4061 T giu 76.0 230.0 arrivato 538.4228
-538.7561 T su 216.0 310.0 arrivato 538.7682
-538.7682 M 19
-538.7688 P tick
-539.0339 F 50
-539.3856 E {"aperto":true,"ok":true,"prova":"cielo-dalla-scheda"}
+548.3966 E {"agganciato":"Betelgeuse","detto":"Ecco Betelgeuse, Sir, in Orione.","frase":"dov'è Betelgeuse?","ms":481,"ok":true,"presa":true,"prova":"cielo-frase","tasto":"-"}
+548.7015 V [seguito] 550 anni luce, Sir. La luce che vede è partita intorno al 1480.
+548.7215 E {"agganciato":"Betelgeuse","detto":"550 anni luce, Sir. La luce che vede è partita intorno al 1480.","frase":"quanto è lontana?","ms":56,"ok":true,"presa":true,"prova":"cielo-frase","tasto":"posizione"}
+548.8028 F 51
+548.9359 F 52
+549.0206 V [seguito] Bellatrix, Sir, in Orione. L'altra spalla di Orione.
+549.0527 E {"agganciato":"Bellatrix","detto":"Bellatrix, Sir, in Orione. L'altra spalla di Orione.","frase":"un'altra","ms":23,"ok":true,"presa":true,"prova":"cielo-frase","tasto":"posizione"}
+549.3584 V [seguito] Orione, Sir. Le tre stelle in fila sono la sua cintura.
+549.3976 E {"agganciato":"Orione","detto":"Orione, Sir. Le tre stelle in fila sono la sua cintura.","frase":"che costellazione è?","ms":35,"ok":true,"presa":true,"prova":"cielo-frase","tasto":"-"}
+549.4006 F 48
+550.3597 V [seguito] Ecco Giove, Sir, nel Leone.
+550.4095 E {"agganciato":"Giove","detto":"Ecco Giove, Sir, nel Leone.","frase":"dov'è Giove?","ms":693,"ok":true,"presa":true,"prova":"cielo-frase","tasto":"-"}
+551.6669 V [seguito] Ecco Saturno, Sir, nella Balena.
+551.6674 E {"agganciato":"Saturno","detto":"Ecco Saturno, Sir, nella Balena.","frase":"dov'è Saturno?","ms":977,"ok":true,"presa":true,"prova":"cielo-frase","tasto":"-"}
+551.9317 V [seguito] 25 anni luce, Sir. La luce che vede è partita nel 2001.
+551.9403 E {"agganciato":"Saturno","detto":"25 anni luce, Sir. La luce che vede è partita nel 2001.","frase":"quanto è lontana Vega?","ms":0,"ok":true,"presa":true,"prova":"cielo-frase","tasto":"-"}
+552.2098 V [seguito] La Stazione spaziale passa alle 6:41, Sir: da ovest a sud, alta 25 gradi.
+552.2210 E {"agganciato":"Saturno","detto":"La Stazione spaziale passa alle 6:41, Sir: da ovest a sud, alta 25 gradi.","frase":"quando passa la Stazione spaziale?","ms":0,"ok":true,"presa":true,"prova":"cielo-frase","tasto":"-"}
+552.4817 V [seguito] Qui non c'è la bussola, Sir: il cielo si gira a mano.
+552.4921 E {"agganciato":"Saturno","detto":"Qui non c'è la bussola, Sir: il cielo si gira a mano.","frase":"segui il telefono","ms":0,"ok":true,"presa":true,"prova":"cielo-frase","tasto":"-"}
+552.7616 V [seguito] Qui non c'è la bussola, Sir: il cielo è già al suo posto.
+552.7731 E {"agganciato":"Saturno","detto":"Qui non c'è la bussola, Sir: il cielo è già al suo posto.","frase":"allinea il cielo","ms":0,"ok":true,"presa":true,"prova":"cielo-frase","tasto":"-"}
+553.0414 V [seguito] Adesso è sotto l'orizzonte, Sir: sorge alle 4:08, a est.
+553.0556 E {"agganciato":"Saturno","detto":"Adesso è sotto l'orizzonte, Sir: sorge alle 4:08, a est.","frase":"dov'è Venere?","ms":0,"ok":true,"presa":true,"prova":"cielo-frase","tasto":"-"}
+553.3245 V [seguito] Non è una stella, Sir: è Saturno, nella Balena. I suoi anelli sono quasi tutti ghiaccio.
+553.3378 E {"agganciato":"Saturno","detto":"Non è una stella, Sir: è Saturno, nella Balena. I suoi anelli sono quasi tutti ghiaccio.","frase":"che stella è quella?","ms":0,"ok":true,"presa":true,"prova":"cielo-frase","tasto":"-"}
+553.5946 V [seguito] Saturno, Sir, nella Balena. I suoi anelli sono quasi tutti ghiaccio.
+553.6057 E {"agganciato":"Saturno","detto":"Saturno, Sir, nella Balena. I suoi anelli sono quasi tutti ghiaccio.","frase":"cosa sto guardando?","ms":0,"ok":true,"presa":true,"prova":"cielo-frase","tasto":"-"}
+553.8741 E {"frase":"che tempo fa domani?","ok":true,"prova":"cielo-non-sue"}
+553.8750 E {"frase":"metti la musica","ok":true,"prova":"cielo-non-sue"}
+553.8768 E {"frase":"raccontami la storia di Roma","ok":true,"prova":"cielo-non-sue"}
+553.8782 E {"frase":"dov'è Bea?","ok":true,"prova":"cielo-non-sue"}
+553.8798 E {"frase":"un'altra birra","ok":true,"prova":"cielo-non-sue"}
+553.8810 E {"frase":"chiama Matteo","ok":true,"prova":"cielo-non-sue"}
+553.8819 E {"frase":"zoom","ok":true,"prova":"cielo-non-sue"}
+553.8828 E {"frase":"scatta","ok":true,"prova":"cielo-non-sue"}
+553.8909 P tick
+554.7003 E {"dopo":2,"frase":"zoom","ok":true,"prima":1,"prova":"cielo-zoom-voce"}
+554.7031 P tick
+555.5235 E {"dopo":1,"frase":"allarga","ok":true,"prima":2,"prova":"cielo-zoom-voce"}

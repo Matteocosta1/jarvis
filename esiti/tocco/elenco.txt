@@ -1,5 +1,5 @@
-total 7584
-drwxr-xr-x  42 runner  wheel    1344 Dec 29 18:54 .
+total 8720
+drwxr-xr-x  46 runner  wheel    1472 Dec 29 18:55 .
 drwxrwxrwt  15 root    wheel     480 Dec 29 18:49 ..
 -rw-r--r--   1 runner  wheel   13420 Dec 29 18:53 censimento-cielo-chiuso.json
 -rw-r--r--   1 runner  wheel   19932 Dec 29 18:53 censimento-cielo-costellazioni.json
@@ -21,9 +21,11 @@ drwxrwxrwt  15 root    wheel     480 Dec 29 18:49 ..
 -rw-r--r--   1 runner  wheel   16046 Dec 29 18:53 censimento-cielo-pianeti.json
 -rw-r--r--   1 runner  wheel   14149 Dec 29 18:53 censimento-cielo-posizione.json
 -rw-r--r--   1 runner  wheel   16890 Dec 29 18:53 censimento-cielo-satelliti.json
+-rw-r--r--   1 runner  wheel   13500 Dec 29 18:54 censimento-cielo-scimmia.json
 -rw-r--r--   1 runner  wheel   13420 Dec 29 18:53 censimento-cielo-spazi.json
 -rw-r--r--   1 runner  wheel   16893 Dec 29 18:53 censimento-cielo-stelle.json
 -rw-r--r--   1 runner  wheel   13420 Dec 29 18:52 censimento-cielo-zoom.json
+-rw-r--r--   1 runner  wheel     114 Dec 29 18:55 cmd-257.json
 -rw-r--r--   1 runner  wheel  234926 Dec 29 18:51 foto-cielo-1-aperto.jpg
 -rw-r--r--   1 runner  wheel  213797 Dec 29 18:52 foto-cielo-2-toccato.jpg
 -rw-r--r--   1 runner  wheel  244530 Dec 29 18:52 foto-cielo-3-pizzico.jpg
@@ -37,7 +39,9 @@ drwxrwxrwt  15 root    wheel     480 Dec 29 18:49 ..
 -rw-r--r--   1 runner  wheel  228538 Dec 29 18:53 foto-cielo-4-stelle.jpg
 -rw-r--r--   1 runner  wheel  269182 Dec 29 18:54 foto-cielo-5-prossimi.jpg
 -rw-r--r--   1 runner  wheel  270900 Dec 29 18:54 foto-cielo-5-stanotte.jpg
+-rw-r--r--   1 runner  wheel  226831 Dec 29 18:54 foto-cielo-6-orione-mito.jpg
+-rw-r--r--   1 runner  wheel  263521 Dec 29 18:54 foto-cielo-6-orione-senso.jpg
 -rw-r--r--   1 runner  wheel  189699 Dec 29 18:51 foto-inizio.jpg
 -rw-r--r--   1 runner  wheel       6 Dec 29 18:46 prove.txt
 -rw-r--r--   1 runner  wheel     695 Dec 29 18:51 robot.log
--rw-r--r--   1 runner  wheel   66323 Dec 29 18:54 spia.log
+-rw-r--r--   1 runner  wheel   74761 Dec 29 18:54 spia.log
