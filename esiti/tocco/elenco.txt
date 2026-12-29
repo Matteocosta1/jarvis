@@ -1,5 +1,5 @@
-total 14736
-drwxr-xr-x  68 runner  wheel    2176 Dec 29 20:01 .
+total 15624
+drwxr-xr-x  70 runner  wheel    2240 Dec 29 20:03 .
 drwxrwxrwt  17 root    wheel     544 Dec 29 19:53 ..
 -rw-r--r--   1 runner  wheel   13363 Dec 29 20:01 censimento-cielo-altri.json
 -rw-r--r--   1 runner  wheel   14119 Dec 29 19:59 censimento-cielo-cerchi.json
@@ -46,6 +46,8 @@ drwxrwxrwt  17 root    wheel     544 Dec 29 19:53 ..
 -rw-r--r--   1 runner  wheel  240231 Dec 29 20:00 foto-cielo-14-miniatura.jpg
 -rw-r--r--   1 runner  wheel  217425 Dec 29 20:01 foto-cielo-15-notifica-toccata.jpg
 -rw-r--r--   1 runner  wheel  225227 Dec 29 20:00 foto-cielo-15-notifica.jpg
+-rw-r--r--   1 runner  wheel  233520 Dec 29 20:02 foto-cielo-16-poca-memoria.jpg
+-rw-r--r--   1 runner  wheel  213243 Dec 29 20:01 foto-cielo-16-tornato-da-fuori.jpg
 -rw-r--r--   1 runner  wheel  212546 Dec 29 19:55 foto-cielo-2-toccato.jpg
 -rw-r--r--   1 runner  wheel  243160 Dec 29 19:55 foto-cielo-3-pizzico.jpg
 -rw-r--r--   1 runner  wheel  274720 Dec 29 19:56 foto-cielo-4-costellazioni.jpg
@@ -66,4 +68,4 @@ drwxrwxrwt  17 root    wheel     544 Dec 29 19:53 ..
 -rw-r--r--   1 runner  wheel  189470 Dec 29 19:54 foto-inizio.jpg
 -rw-r--r--   1 runner  wheel     179 Dec 29 19:53 prove.txt
 -rw-r--r--   1 runner  wheel     692 Dec 29 19:54 robot.log
--rw-r--r--   1 runner  wheel  220341 Dec 29 20:01 spia.log
+-rw-r--r--   1 runner  wheel  249404 Dec 29 20:03 spia.log
