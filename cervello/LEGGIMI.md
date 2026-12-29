@@ -493,28 +493,32 @@ Domanda: come si fanno dialogare organi che già funzionano da soli? Le ricerche
 - **In testa, una volta sola** (dopo il nucleo, stessa cache di un'ora): il catalogo dell'app, le regole dell'ascolto e la misura, parola per parola quelle di JARVIS, e una guida sola su come leggere le righe fra quadre. L'ultimo catalogo intero si tiene a mente
   (l'app lo manda intero solo quando non c'è niente di aperto) e sta anche in una riga di `clone_consumi` (`tipo = 'schermo'`), così la testa non cambia quando lui apre una sezione.
 - **Accanto alla frase, solo quello che c'entra**: dello schermo la parte che si muove; delle due conversazioni delle ultime 48 ore quelle che passano dallo stesso cancello di tutte le altre (`bancoDelTurno` ora dice quali: `davanti`, `giudicate`); all'inizio di un discorso una
-  traccia dell'ultima; la riga privata solo se ne parla lui; delle azioni le ultime e quelle che c'entrano (tutte se chiede che cosa ha fatto); le battute e i consigli già dati solo quando la frase sta per farli ridire.
+  traccia dell'ultima; la riga privata solo se ne parla lui. Se chiede di una cosa precisa del passato («ti ricordi il…») vale la stessa regola (v44); torna tutto solo quando chiede di un momento o di «che cosa ti dicevo». Delle azioni le ultime e quelle che c'entrano (tutte se chiede che cosa ha fatto); le battute e i consigli già dati solo quando la frase sta per farli ridire.
 - **Dove finisce il «non ripeterti»**: gli elenchi delle domande e delle chiusure non ci sono più, la conversazione è lì. Se sta per rifare una domanda in coda la toglie il freno (organo 14), che prima fermava solo le affermazioni. Provato anche a fargli riconoscere i consigli dei 14 giorni dalle parole:
   a soglia sicura ne prende 12 su 130. Non serve, non c'è.
 
 | 320 frasi vere, richiesta del telefono | JARVIS | clone di ieri | col talamo |
 |---|---|---|---|
-| caratteri accanto alla frase, media | 12.560 | 10.876 | **2.545** |
-| un caso su dieci, oltre | 17.406 | 13.503 | 4.660 |
+| caratteri accanto alla frase, media | 12.560 | 10.876 | **2.518** |
+| un caso su dieci, oltre | 17.406 | 13.503 | 4.602 |
 | testa in cache | 8.633 | 11.600 | 18.356 |
 
-- **Memoria**: 487 domande, 469 con la risposta già davanti, con e senza talamo (+0, −0). Le parole che 96 risposte vere avevano preso da lì accanto ci sono ancora, salvo parole di tutti i giorni.
+- **Memoria**: 487 domande, 469 con la risposta già davanti, con e senza talamo (+0, −0), mentre il testo dei ricordi scende da 3.506 a 2.146 caratteri (`talamo/due_porte.py`). Le parole che 96 risposte vere avevano preso da lì accanto ci sono ancora, salvo parole di tutti i giorni.
 - **Costo** (simulato con la cache pezzo per pezzo e gli orari veri di quelle 320 frasi, che sono sparse): −5 %, con le istruzioni corte −44 %. Sull'uso vero dell'1–21 dicembre (5.736 richieste intere: 4.123 preparate in anticipo, che pagano per intero quello che sta accanto alla frase) la stima è
   circa −20 % e −47 %: 4.700 token in meno accanto a ogni frase, 4.500 in più in testa, riletti a un ventesimo del prezzo. Il tempo cambia poco: circa 0,05 s.
-- **Combinazioni** (`laboratorio/talamo/combinazioni.py`): tutti gli interruttori accesi, tutti meno uno, uno solo, e a caso. 182 combinazioni, 8.290 turni: nessun errore, nessuna risposta vuota, nessuna riga rotta. I doppioni accanto alla frase passano da una frase su sei a una su quaranta.
-- A organi spenti la richiesta è quella di JARVIS: 225 su 225, e 320 su 320. Orologio e Mac non cambiano. Prove dell'organo da solo: `laboratorio/talamo/unita.ts`, 47 su 47.
+- **Combinazioni** (`laboratorio/talamo/combinazioni.py`): tutti gli interruttori accesi, tutti meno uno, uno solo, e a caso. 101 combinazioni diverse, 10.780 turni: nessun errore, nessuna risposta vuota, nessuna riga rotta. I doppioni accanto alla frase passano da una frase su sei a una su quaranta.
+- A organi spenti la richiesta è quella di JARVIS: 225 su 225, e 320 su 320. Orologio e Mac non cambiano. Prove dell'organo da solo: `laboratorio/talamo/unita.ts`, 50 su 50.
+- **Ragionamento**: con conversazioni qualsiasi accanto alla domanda sette modelli di altre case perdono dal 16 al 29 % delle risposte giuste, con distrattori simili alla domanda dal 30 all'81, e ragionare di più peggiora («Lost in the Noise», arXiv 2601.07226; Claude non è fra quelli provati). Togliere quello che non c'entra
+  è quindi la prima cura anche per il ragionamento. Modello, sforzo, ragionamento, tetto di parole e strumenti sono gli stessi con e senza talamo in 320 frasi su 320 (`talamo/ragionamento.py`); prima di parlare si ragiona in 23 frasi su 320 (conti, date, scelte, pareri, racconti lunghi, momenti delicati), nelle altre solo fra uno strumento e l'altro.
+- **Quanto rumore resta fra i ricordi** (`talamo/righe_utili.py`): in media 8 righe a domanda, la risposta sta nel 17 % dei fatti e nel 36 % delle conversazioni. Tenere solo i primi 5 fatti farebbe perdere 4 risposte su 469 e risparmierebbe 340 caratteri (`talamo/taglio.py`): non conviene, resta com'è.
 
 ### Conflitti trovati e tolti il 29 dicembre
 
 1. **Due letture della stessa correzione.** La riga vicina alla frase usa quella dell'organo 16; [Già detto …] usava ancora le parole forti di JARVIS: un'imprecazione sul freddo diventava «è seccato con te, niente battute». 8 frasi su 320. Ora la lettura è una.
 2. **Una conversazione mai riassunta** (le sue frasi in fila) somigliava a tutto quello che dice lui: tornava 34 volte su 320 e non serviva mai. Con l'organo 6 non torna più da sola; se la cerca, si trova.
 3. **«Non ho sentito, ripeti»**: il freno saltava la seconda frase della risposta, perché era già stata detta. Ora se lo chiede lui si ridice tutto.
-4. **La mente spingeva al secco.** Nelle 35 coppie decise dai suoi voti vince 23 volte su 34 la risposta un po' più lunga (p 0,06), quella che si aggancia a un fatto vero e recente; perde chi lo corregge su un dettaglio mentre è contento. Una riga in più nella regola dell'organo 15. È un'ipotesi da provare, non un risultato.
+4. **Il privato nelle domande sul passato** (v44). «Ti ricordi…» faceva passare tutte e due le ultime conversazioni e la riga riservata: 162 volte su 487 domande, mai con la risposta. Ora 49, con le stesse 469 risposte. Nelle frasi vere succedeva chiedendo del sonno, di un muro, di una notifica.
+5. **La mente spingeva al secco.** Nelle 35 coppie decise dai suoi voti vince 23 volte su 34 la risposta un po' più lunga (p 0,06), quella che si aggancia a un fatto vero e recente; perde chi lo corregge su un dettaglio mentre è contento. Una riga in più nella regola dell'organo 15. È un'ipotesi da provare, non un risultato.
 
 ### Organo 19 · L'allerta (`{"allerta":true}`, in `teca.ts`): il risveglio
 

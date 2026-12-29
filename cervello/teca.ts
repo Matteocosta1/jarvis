@@ -297,11 +297,12 @@ const _unoAllaVolta = <T>(f: () => Promise<T>): Promise<T> => { const p = _coda.
 /// Organo 19, «allerta»: il risveglio. Nell'uomo un segnale d'avviso accende la corteccia prima che arrivi la cosa da fare, e la risposta parte prima (Posner; Fan e altri 2002). Al primo suono della voce il telefono
 /// dà un colpetto e il cervello apre le linee mentre il signore sta ancora parlando. Su 1.338 turni veri di JARVIS (7–21 dic) prepararsi a rispondere porta 0,37 s se ha appena parlato, 0,49 dopo un quarto di minuto e
 /// 1,18 dopo sette minuti: allora tutte le letture sono lente insieme, perché le linee sono chiuse. Niente modelli, niente impronte, niente di suo scritto.
-/// Se è fermo da più di un minuto fa anche un ripasso: prepara a vuoto un «buongiorno» e lo butta. Come il pianista che muove le dita prima di attaccare: la strada che farà la frase vera l'ha già fatta una volta
+/// Se è fermo da più di un minuto fa anche un ripasso: prepara a vuoto una domanda qualunque e la butta. Come il pianista che muove le dita prima di attaccare: la strada che farà la frase vera l'ha già fatta una volta.
+/// (una domanda sul passato e non un «buongiorno»: il saluto salta la memoria, e la memoria resterebbe fredda)
 let _ultimoTurno = 0;
 async function _allerta(corpo: any, jarvis: (r: Request) => Response | Promise<Response>): Promise<Response> {
   const t = _DateVera.now(), freddo = t - _ultimoTurno > 60_000;
-  const ripasso = freddo ? _unoAllaVolta(() => _turno({ messaggi: [{ role: "user", content: "Buongiorno, come stai", quando: t }], dispositivo: "iphone", a_voce: true, strumenti_client: [], organi: corpo?.organi, a_secco: true }, jarvis)).then((r) => { r.body?.cancel(); return r.ok; }, () => false) : false;
+  const ripasso = freddo ? _unoAllaVolta(() => _turno({ messaggi: [{ role: "user", content: "Cosa ho fatto due settimane fa?", quando: t }], dispositivo: "iphone", a_voce: true, strumenti_client: [], organi: corpo?.organi, a_secco: true }, jarvis)).then((r) => { r.body?.cancel(); return r.ok; }, () => false) : false;
   const piano = (f: () => Promise<unknown>) => f().then(() => 1, () => 0), casa = (u: string) => piano(async () => { (await _fetchVero(u, { method: "HEAD", signal: AbortSignal.timeout(1500) })).body?.cancel(); });
   const linee = await Promise.all([0, 1, 2, 3].map(() => piano(async () => { await tecaSql`select pg_sleep(0.02)`; })).concat([0, 1, 2].map(() => piano(async () => { (await _fetchVero(`${TECA_URL}/rest/v1/clone_modo?select=id&limit=1`, { headers: _intestazioni(undefined, _servizio()), signal: AbortSignal.timeout(1500) })).body?.cancel(); })),
     [piano(() => bancoCentri()), piano(() => modoRighe()), piano(() => talCatalogo()), casa("https://api.anthropic.com/"), casa("https://generativelanguage.googleapis.com/")]));
