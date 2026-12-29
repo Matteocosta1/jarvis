@@ -440,6 +440,8 @@ jobs:
           DA="${{ github.run_id }}"; ALTRO=$(echo "$MESSAGGIO" | grep -oE "app [0-9]+" | grep -oE "[0-9]+" | head -1 || true); [ -n "$ALTRO" ] && DA="$ALTRO"; echo "app dal giro $DA"
           for i in $(seq 1 240); do
             gh run download "$DA" -R "${{ github.repository }}" -n "$N" -D /tmp/app > /tmp/scarica.log 2>&1 && break
+            # 29 dic: anche l'app di un giro del cielo (è la stessa, col banco)
+            [ -n "$ALTRO" ] && gh run download "$DA" -R "${{ github.repository }}" -n app-cielo -D /tmp/app > /tmp/scarica.log 2>&1 && break
             FINE=$(gh api "repos/${{ github.repository }}/actions/runs/${{ github.run_id }}/jobs?per_page=30" --jq '.jobs[] | select(.name == "insieme27") | .conclusion' 2>/dev/null || true)
             case "$FINE" in cancelled|failure) echo "la compilazione non c'è: $FINE" | tee -a /tmp/scarica.log; exit 1;; esac
             sleep 20
