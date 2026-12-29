@@ -484,7 +484,7 @@ jobs:
   cielo27:
     if: contains(github.event.head_commit.message, '[tocco-cielo]')
     runs-on: xcode-27
-    timeout-minutes: 80
+    timeout-minutes: 48
     env:
       MESSAGGIO: ${{ github.event.head_commit.message }}
     steps:
@@ -538,8 +538,21 @@ jobs:
           mkdir -p robot && ruby tools/tocco/progetto.rb robot
           xcodebuild build-for-testing -project robot/Dito.xcodeproj -scheme Dito -destination "id=$UDID" -derivedDataPath ddRobot > esiti/robot-build.log 2>&1 || { grep -E "error:|warning:" esiti/robot-build.log | head -40; tail -30 esiti/robot-build.log; exit 1; }
 
+      - name: Gli esiti dal vivo
+        run: |
+          # ogni minuto quello che il robot ha scritto finora va su un ramo: si guarda mentre gira, e se qualcosa si ferma si ferma anche il conto
+          cat > /tmp/vivo.sh <<'FINE'
+          R=/tmp/vivo; mkdir -p $R; cd $R; git init -q; git config user.name "Banco del tocco"; git config user.email "banco@users.noreply.github.com"
+          while sleep 60; do
+            rm -rf esiti; mkdir -p esiti; date > esiti/ora.txt
+            for D in /tmp/tocco /tmp/esiti-*; do [ -d "$D" ] || continue; n=$(basename "$D"); mkdir -p "esiti/$n"; cp "$D"/robot.log "esiti/$n/" 2>/dev/null; ls -la "$D" > "esiti/$n/elenco.txt"; [ -f "$D/spia.log" ] && { grep -E "^[0-9.]+ (E|I|R|V) " "$D/spia.log" > "esiti/$n/esiti.txt"; tail -40 "$D/spia.log" > "esiti/$n/ultime.txt"; }; done
+            git add -A; git commit -q -m "dal vivo"; git push -q -f "https://x-access-token:$CHIAVE@github.com/$DOVE" "HEAD:refs/heads/tocco-esiti/$GIRO-vivo" || true
+          done
+          FINE
+          CHIAVE="${{ github.token }}" DOVE="${{ github.repository }}" GIRO="${{ github.run_id }}-cielo27" nohup bash /tmp/vivo.sh > /tmp/vivo.log 2>&1 &
+          disown
+
       - name: Le prove col dito
-        if: ${{ !cancelled() }}
         run: |
           [ -s /tmp/prove27.txt ] || exit 0
           for i in $(seq 1 120); do [ -f /tmp/acceso ] && break; sleep 5; done; tail -5 /tmp/accende.log
@@ -550,7 +563,7 @@ jobs:
             xcrun simctl status_bar "$1" override --time "21:30" --batteryLevel 100 --cellularBars 4 || true
           }
           prepara "$UDID"; cp /tmp/prove27.txt /tmp/tocco/prove.txt
-          xcodebuild test-without-building -project robot/Dito.xcodeproj -scheme Dito -destination "id=$UDID" -derivedDataPath ddRobot > esiti/robot-giro.log 2>&1 || true
+          perl -e 'alarm shift; exec @ARGV' 1560 xcodebuild test-without-building -project robot/Dito.xcodeproj -scheme Dito -destination "id=$UDID" -derivedDataPath ddRobot > esiti/robot-giro.log 2>&1 || true
           tail -5 esiti/robot-giro.log; tail -5 /tmp/tocco/robot.log; grep " I " /tmp/tocco/spia.log | tail -20
           mkdir -p /tmp/esiti-telefono; mv /tmp/tocco/* /tmp/esiti-telefono/ || true
           # lo schermo grande e l'iPad: solo le fotografie dei pannelli
@@ -561,7 +574,7 @@ jobs:
               N=$(echo "$CHE" | tr ' ' '-'); A=$(xcrun simctl create "$N" "$T" "com.apple.CoreSimulator.SimRuntime.$RT") || continue
               xcrun simctl boot "$A"; xcrun simctl bootstatus "$A" -b | tail -1; prepara "$A"
               mkdir -p /tmp/tocco; rm -rf /tmp/tocco/*; echo cielofoto > /tmp/tocco/prove.txt
-              xcodebuild test-without-building -project robot/Dito.xcodeproj -scheme Dito -destination "id=$A" -derivedDataPath ddRobot > "esiti/robot-giro-$N.log" 2>&1 || true
+              perl -e 'alarm shift; exec @ARGV' 420 xcodebuild test-without-building -project robot/Dito.xcodeproj -scheme Dito -destination "id=$A" -derivedDataPath ddRobot > "esiti/robot-giro-$N.log" 2>&1 || true
               mkdir -p "/tmp/esiti-$N"; mv /tmp/tocco/* "/tmp/esiti-$N/" || true; xcrun simctl shutdown "$A" || true
             done
           fi
@@ -571,6 +584,7 @@ jobs:
         run: |
           for i in $(seq 1 40); do grep -q "^uscita" /tmp/luce.log 2>/dev/null && break; sleep 3; done
           cp /tmp/luce.log esiti/luce.txt || true; mkdir -p esiti/luce; cp /tmp/foto-cielo/*.png esiti/luce/ 2>/dev/null || true
+          [ -f /tmp/tocco/spia.log ] && { mkdir -p /tmp/esiti-interrotto; mv /tmp/tocco/* /tmp/esiti-interrotto/; }      # fermato a metà
           for D in /tmp/esiti-*; do [ -d "$D" ] || continue; n=$(basename "$D" | sed 's/^esiti-//'); mkdir -p "esiti/$n"
             cp "$D"/robot.log "$D"/foto-*.jpg esiti/$n/ 2>/dev/null || true
             if [ -f "$D/spia.log" ]; then grep -E "^[0-9.]+ (E|I|R|V) " "$D/spia.log" > "esiti/$n/esiti.txt" || true; gzip -c "$D/spia.log" > "esiti/$n/spia.log.gz"; fi
@@ -593,7 +607,7 @@ jobs:
       DEVELOPER_DIR: /Applications/Xcode_26.3.app/Contents/Developer
       GH_TOKEN: ${{ github.token }}
       MESSAGGIO: ${{ github.event.head_commit.message }}
-    timeout-minutes: 70
+    timeout-minutes: 42
     steps:
       - uses: actions/checkout@v4
         with:
@@ -625,6 +639,20 @@ jobs:
           mkdir -p /tmp/app; for i in 1 2 3 4 5; do gh run download "$DA" -R "${{ github.repository }}" -n app-cielo -D /tmp/app && break; sleep 10; done
           tar -C /tmp/app -xzf /tmp/app/*.tgz; ls -d /tmp/app/*.app
 
+      - name: Gli esiti dal vivo
+        run: |
+          # ogni minuto quello che il robot ha scritto finora va su un ramo: si guarda mentre gira, e se qualcosa si ferma si ferma anche il conto
+          cat > /tmp/vivo.sh <<'FINE'
+          R=/tmp/vivo; mkdir -p $R; cd $R; git init -q; git config user.name "Banco del tocco"; git config user.email "banco@users.noreply.github.com"
+          while sleep 60; do
+            rm -rf esiti; mkdir -p esiti; date > esiti/ora.txt
+            for D in /tmp/tocco /tmp/esiti-*; do [ -d "$D" ] || continue; n=$(basename "$D"); mkdir -p "esiti/$n"; cp "$D"/robot.log "esiti/$n/" 2>/dev/null; ls -la "$D" > "esiti/$n/elenco.txt"; [ -f "$D/spia.log" ] && { grep -E "^[0-9.]+ (E|I|R|V) " "$D/spia.log" > "esiti/$n/esiti.txt"; tail -40 "$D/spia.log" > "esiti/$n/ultime.txt"; }; done
+            git add -A; git commit -q -m "dal vivo"; git push -q -f "https://x-access-token:$CHIAVE@github.com/$DOVE" "HEAD:refs/heads/tocco-esiti/$GIRO-vivo" || true
+          done
+          FINE
+          CHIAVE="${{ github.token }}" DOVE="${{ github.repository }}" GIRO="${{ github.run_id }}-cielo18" nohup bash /tmp/vivo.sh > /tmp/vivo.log 2>&1 &
+          disown
+
       - name: Le prove col dito
         run: |
           for i in $(seq 1 120); do [ -f /tmp/acceso ] && break; sleep 5; done; tail -5 /tmp/accende.log
@@ -632,7 +660,7 @@ jobs:
           xcrun simctl install "$UDID" "$APP"; xcrun simctl privacy "$UDID" grant all "$ID" || true; xcrun simctl privacy "$UDID" grant contacts "$ID" || true
           xcrun simctl location "$UDID" set 45.4642,9.19 || true
           xcrun simctl status_bar "$UDID" override --time "21:30" --batteryLevel 100 --cellularBars 4 || true
-          xcodebuild test-without-building -project robot/Dito.xcodeproj -scheme Dito -destination "id=$UDID" -derivedDataPath ddRobot > esiti/robot-giro.log 2>&1 || true
+          perl -e 'alarm shift; exec @ARGV' 1560 xcodebuild test-without-building -project robot/Dito.xcodeproj -scheme Dito -destination "id=$UDID" -derivedDataPath ddRobot > esiti/robot-giro.log 2>&1 || true
           tail -5 esiti/robot-giro.log; tail -5 /tmp/tocco/robot.log; grep " I " /tmp/tocco/spia.log | tail -20
 
       - name: Raccoglie gli esiti
