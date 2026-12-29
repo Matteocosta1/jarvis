@@ -1084,7 +1084,7 @@ jobs:
         run: |
           APP="/tmp/orologio/JarvisOrologio Watch App.app"
           RT=$(xcrun simctl list runtimes | grep -oE "SimRuntime\.watchOS-11-[0-9]+" | sed 's/SimRuntime\.//' | sort -V | tail -1); [ -n "$RT" ] || RT=$(xcrun simctl list runtimes | grep -oE "SimRuntime\.watchOS-[0-9]+-[0-9]+" | sed 's/SimRuntime\.//' | sort -V | head -1); echo "runtime $RT"
-          for T in Apple-Watch-SE-44mm-2nd-generation Apple-Watch-SE-40mm-2nd-generation; do bash tools/tocco/orologio.sh "$APP" "$T" "$RT" "esiti/$T" || true; done
+          N=0; for T in Apple-Watch-SE-44mm-2nd-generation Apple-Watch-SE-44mm-2nd-generation Apple-Watch-SE-40mm-2nd-generation; do N=$((N+1)); bash tools/tocco/orologio.sh "$APP" "$T" "$RT" "esiti/$N-$T" || true; done
 
       - name: Scrive gli esiti
         if: always()
