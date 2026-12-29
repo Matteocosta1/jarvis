@@ -1,0 +1,9 @@
+4772.273 neutro XCUIApplicationProcess waitForQuiescenceIncludingAnimationsIdle:isPreEvent: v24@0:8B16B20
+4772.293 neutro XCUIApplicationProcess waitForQuiescenceIncludingAnimationsIdle:usingActivity:isPreEvent: v28@0:8B16B20B24
+4772.312 neutro XCUIApplication _waitForQuiescence v16@0:8
+4772.333 neutro XCUIApplication _waitForQuiescenceAsPreEvent: v20@0:8B16
+4772.371 neutro XCAXClient_iOS waitForQuiescenceOnAllForegroundApplicationsAsPreEvent: v20@0:8B16
+4772.380 neutralizzati 5
+4772.402 lancio l'app
+4782.264 app lanciata
+4796.323 avviso «Allow “Jarvis” to access your camera?» → Allow in 294,604
