@@ -5558,3 +5558,15 @@ L'app non cambia: codice identico al commit verde `5710d1d`, resta la **16.0 (1)
 - **Controllo di GitHub:** `83a01b1`, giro 52322511595, sul ramo di Xcode, verde alle 16:16: 0 errori, 0 warning, **8 minuti (0,50 $), il primo pagato** dei 193 inclusi di dicembre. L'app è la stessa di `5710d1d`: serviva a provare l'avviso vero, chiesto da lui («poi come sempre compila»).
   **Alle 16:17 JARVIS gliel'ha detto da solo** («Sir, il controllo della 1 è verde: può fare Archive.»): inviata, e il suo iPhone ha scaricato la voce quattro secondi dopo. Il codice nuovo dei minuti, sugli stessi dati, dà 8 su 193.
 - **Non provato dal vero:** l'avviso «GitHub non aveva un Mac libero» e quello dei minuti finiti (provati sui casi registrati); Costi sul telefono, dopo la pubblicazione del 30.
+
+## 29 dic 2026, 04:21–06:15 · CIELO NEGLI OCCHI, IL MOCKUP (il signore, 04:32: «facciamo solo il cielo, le altre due nn mi interessano»; 04:38: «quindi cielo notturno, costellazioni, eventi celesti, e anche un po di astrosofia», «ovviamente in cielo metti la classica icona tonda che so con delle stelle, e rispetta il layout attuale»)
+Niente build, l'app non cambia. 0 $, 0 minuti. Aggiornato solo «JARVIS Avvio» (versione `1798520612-b51f`); «JARVIS Prove» e «JARVIS Mark XVI» restano fermi.
+- **Cosa fa:** ottava icona degli Occhi, CIELO, l'ultima a destra, il Grande Carro con una stella. Stesso posto e stessi pezzi di AEREO: radar, mirino, filo, scheda a sinistra con l'ologramma, foglio dal basso. Si aggancia quello che sta al centro (stella, pianeta, figura, Stazione spaziale) o quello che lui tocca.
+  A voce: «che stella è quella?», «che costellazione è?», «dov'è Giove?» (una freccia porta fin lì), «cosa si vede stanotte?», «che eventi ci sono in cielo?», «quanto è lontana?», «raccontami il mito», «che senso ha?» (l'astrosofia), «un'altra», «allinea il cielo», «spegni il cielo». Le stesse frasi scritte nella chat.
+- **Come:** niente riconoscimento dalla foto e niente API: i conti (Astronomy Engine) dicono dov'è ogni astro, bussola e inclinazione dove punta il telefono. Va con le nuvole, in città, di giorno, senza rete. Nel mockup il telefono si gira col dito.
+- **Gli ologrammi:** le figure in tre dimensioni con le distanze vere, la Luna con la sua fase, Giove con le quattro lune dove stanno adesso, Saturno con gli anelli inclinati come sono, ogni stella accanto al Sole in scala.
+- **La riga delle icone:** da sette a otto: cerchi uguali, passo 44, scritte da 8 a 7 punti. Nel mockup mancava FLASH, che nell'app c'è dal 4 dic: aggiunta.
+- **La colonna delle prove:** le righe CIELO e ORA (ADESSO, 19, 22, 0, 3, 5; di giorno parte dalle 22). SCRITTA, RUOTA e PROVA restano.
+- **Provato:** 215 prove su cinque schermi, nessuna rossa; 54 frasi; la prova fissa del mockup 183 su 184 (la rossa balla anche sulla versione di prima); la pagina aperta come nell'app di Claude. Posizioni contro un'altra libreria: scarto massimo 0,02°.
+- **Non provato, e da qui non si può:** le stelle vere viste dal suo telefono, la bussola, i 120 Hz.
+- **Sorgenti e prove:** `tools/cielo/` (`LEGGIMI.md`). Per tornare indietro: la versione `1798426920-ba6b` dell'artifact.

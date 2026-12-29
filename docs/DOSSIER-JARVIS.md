@@ -32,11 +32,12 @@
 **La prima notte di una chat nuova è il momento più pericoloso.** Il 30 novembre una chat appena aperta ha pubblicato tre cervelli e una build in poche ore senza vederne funzionare uno
 sul telefono; lui: «la chat nuova mi ha creato solo problemi», e si è tornati indietro. All'inizio si osserva, si risponde e si fa solo quello che chiede.
 
-## 2. A che punto siamo (28 dicembre 2026, ore 16)
+## 2. A che punto siamo (29 dicembre 2026, ore 6)
 
 | Cosa | Adesso | Come si ricontrolla |
 |---|---|---|
 | App | **16.0 (1), MARK XVI**, codice nel commit `5710d1d` (le chiamate e il tocco del 26 dic; gli swipe, le due tab e il tocco leggero del 27; la scritta dell'avvio NOMI e le due tab che spariscono insieme mentre gira la griglia: registro 28 dic 00:50 e 03:33), controllo di GitHub verde (giro 52215149251; rifatto il 28 dic alle 16:16 sul ramo di Xcode, giro 52322511595, 8 minuti, 0 errori, 0 warning) | `git log`, `tools/controlli/segui.py` |
+| **CIELO negli Occhi** | **solo mockup**, in «JARVIS Avvio», fatto il 29 dic: aspetta il suo sì. L'app non è toccata | `tools/cielo/LEGGIMI.md`, registro 29 dic, sezione 11 A bis |
 | Sul suo telefono | **non ancora arrivata**: nessuna misura della 16.0, nessun gettone per le chiamate. L'ultima vista è la 15.0 (34), 22 dic | query 7.6 |
 | Ramo di Xcode | `claude/build-23` (lui fa solo Integrate › Pull) | `git ls-remote` |
 | Cervello `jarvis` | versione 346, `index.ts` sha256 `53166a469ecc…`, uguale al repository; in linea dal 15 dic | sha del file; `source_sha256` `e35e6f3a…` |
@@ -151,8 +152,8 @@ l'icona (corona o Dock) e il suo colpo nella musica d'avvio (come si aggiunge al
 
 ## 6. L'interfaccia MARK XVI
 
-Il mockup di riferimento della grafica è **«JARVIS Prove»** (versione `1798000204-511e`); la scritta dell'avvio è quella di **«JARVIS Avvio»** (28 dic, versione `1798412338-482d`: la copia di «JARVIS Prove» con la riga SCRITTA, NOMI è quella scelta e già accesa). «JARVIS Mark XVI» (`1797955709-29d8`) è il mockup intero con le sezioni vere, ma ha ancora l'avvio vecchio con le scie.
-Per sua scelta tutti e due **restano fermi**.
+Il mockup di riferimento della grafica è **«JARVIS Prove»** (versione `1798000204-511e`); la scritta dell'avvio e **CIELO** sono in **«JARVIS Avvio»** (29 dic, versione `1798520612-b51f`: la copia di «JARVIS Prove» con le righe CIELO, ORA e SCRITTA; NOMI è quella scelta e già accesa). È quello che lui ha aperto accanto alla chat. «JARVIS Mark XVI» (`1797955709-29d8`) è il mockup intero con le sezioni vere, ma ha ancora l'avvio vecchio con le scie.
+Per sua scelta «JARVIS Prove» e «JARVIS Mark XVI» **restano fermi**.
 
 | Parola | Cosa vuol dire |
 |---|---|
@@ -238,6 +239,7 @@ Si aggiorna con `publish_files`, `slug` e `base_version` dell'ultima versione le
 Il registro cita cartelle come `prove-sorgenti/` e `/home/claude/mk16f`: stavano nel disco della chat di prima. I pezzi dei cerchi e delle icone sono dentro `index.html` di «JARVIS Prove»; i suoni originali li ha lui.
 La prova automatica è `python3 tools/prova_mockup.py <index.html>` (qui dura 8–9 minuti). Su «JARVIS Mark XVI» oggi ne passano **170 su 184**: è il punto di partenza. 12 delle 14 rosse sono lo stesso difetto del
 mockup (un cerchio disegnato col raggio negativo mentre le icone nascono con le scie, che nell'app non ci sono); le altre due sono «RADAR · ERRORE» e «tolti tutti i progetti».
+Su «JARVIS Avvio» (29 dic) ne passano **183 su 184**: vuole accanto anche `xray/*.txt`, e va lanciata da sola (due insieme scadono). La rossa sono i tempi degli ologrammi dell'avvio, che ballano anche sulla versione di prima: si rifà da sola con `tools/cielo/prove/solo.py index.html avvio_olo`.
 Su «JARVIS Prove» non arriva in fondo, la pagina è troppo pesante per sei browser insieme: lì si provano le cose toccate una per una.
 La pagina di Studio e Social dell'app si rigenera dal mockup con `tools/studio_app.py`: le toppe che non si trovano fermano lo script, apposta.
 
@@ -283,6 +285,7 @@ Xcode qui non c'è. `tools/controlli/` fa girare il **codice vero** su Linux, gr
 | `disegno/foto.sh` | un'immagine del palco disegnata dal codice vero: da guardare prima di una build con la grafica cambiata |
 | `segui.py` | segue il controllo di GitHub |
 | `tools/prova_mockup.py` | clicca tutto il mockup intero (7.5) |
+| `tools/cielo/prove/` | CIELO nel mockup: ogni comando su cinque schermi (215), 54 frasi, i nomi che non saltano, i conti contro un'altra libreria |
 
 **Non vedono:** la compilazione vera di SwiftUI, gli avvisi di Xcode, i 120 Hz, i suoni, il microfono, le dita vere. Una prova verde qui non è «funziona».
 Una prova che si ferma perché un pezzo dell'app ha cambiato forma si aggiorna insieme al codice; non si toglie.
@@ -340,6 +343,15 @@ Una prova che si ferma perché un pezzo dell'app ha cambiato forma si aggiorna i
 7. le due tab: i tre tasti della bassa (più larghi) e della alta, col tocco leggero su riduci e apri; mandate via piano e richiamate piano dai bordi, al primo colpo; la bassa segue il dito senza tremare; piccola, toccata sulle icone, si riapre; ingrandite con due dita, il dito dentro la tab non tocca le icone sotto; il tocco leggero nell'allarme di Bea, in Cuore (SOS), su «Apri Mail», «Apri la pagina» e sul reattore piccolo.
 Poi si leggono i fotogrammi (7.6): è la prima volta che la MARK XVI si misura a 120 Hz. E i tempi della voce: `app->>'ms_testo'`, `'ms_frase'`, `'ms_orecchio'`, `'ms_suono_vero'` nelle righe `turno_app` di `jarvis_consumi`
 (prima della 16.0: 1,11 s dalla prima parola al suono; stima della 16.0: 0,91).
+
+**A bis. La strada decisa da lui il 29 dic (04:38), in quest'ordine:**
+1. **CIELO negli Occhi** («cielo notturno, costellazioni, eventi celesti, e anche un po di astrosofia… la classica icona tonda… con delle stelle, e rispetta il layout attuale»). Il mockup è pronto; aspetta: il sì per l'app, e se vuole che JARVIS lo avvisi da solo la sera degli eventi. Nell'app:
+   `CieloOcchi` ha già posizione, bussola e assetto; ottava icona, l'ultima a destra (passo 44, cerchi 34, scritte da 8 a 7 punti; 8 dove il passo arriva a 50); Astronomy Engine in C; nuvole da WeatherKit; orbita della Stazione una volta al giorno (CelesTrak).
+   Frasi: l'elenco è in `tools/cielo/costruisci/occhi-cielo.js` (54 provate). Da non rompere: «scansiona il cielo» è di AEREO, «com'è il cielo» è del Meteo (`schemaMeteo` in `Insieme.swift` prende la parola «cielo»). Al polso niente fotocamera: solo a voce, «cosa si vede stanotte?». Sul Mac, senza bussola, il cielo si gira col dito come nel mockup;
+2. **ricerche e pagamenti sempre con la sua autorizzazione.** Studiato il 29 dic: oggi JARVIS da solo in Italia non può pagare con carta (il portafoglio per assistenti di Stripe Link vale per USA e Canada; in Europa la conferma della banca è quasi sempre richiesta). Si può: JARVIS cerca, prepara e apre la pagina, lui paga con Apple Pay;
+3. **Workshop che costruisce a passi e si prova da solo**, senza difetti né conflitti. Oggi: una sola risposta da 16.000 token, un file solo, la «prova» controlla solo che il file sia intero (la costruzione più grande: 9.734 token, 59 secondi);
+4. **negozio che incassa con Stripe.**
+Le altre due idee del 29 dic (menù e carta dei vini, foto notturne con la posa lunga) le ha **scartate**: non riproporle.
 
 **B. Quando torna il credito (30 dic, verso le 14), col suo via, una cosa al giorno:**
 0. **già approvato da lui il 28 dic (15:49):** pubblicare, con la prova generale (al massimo circa 1,2 $), il cervello del ramo `claude/prova-spesa` (`038a8a6`): i minuti di Mac veri in Costi › SVILUPPO e «non partito» anche a voce. Prove gratis: `supabase/prove/prova-minuti.ts` su quel ramo.
