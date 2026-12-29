@@ -1,40 +1,40 @@
-717.9887 P tick
-717.9887 P tick
-717.9887 P tick
-717.9887 P tick
-717.9887 P tick
-717.9888 P tick
-718.0248 P tick
-718.0729 F 58
-718.0830 P tick
-718.1506 F 58
-718.5544 E {"aperto":true,"ok":true,"pieno":"satelliti","prova":"cielo-corsa","tasto":"satelliti","voci":8}
-719.0520 G fascia -1 riceve? accesa true spenta false rett (359.8500000000001, 119.16666666666666, 38.0, 105.18465914023201) dito (124.0, 719.6666564941406) dentro false foglio false stato 0
-719.0521 G fascia 1 riceve? accesa false spenta false rett (0.0, 0.0, 0.0, 0.0) dito (124.0, 719.6666564941406) dentro false foglio false stato 0
-719.0490 T giu 124.0 719.7 arrivato 719.0527
-719.1157 T su 124.0 719.7 arrivato 719.1343
-719.1343 M 0
-719.1347 P tick
-719.6464 E {"agganciato":"Orione","aperto":true,"dove":"fra due tasti","ok":true,"prova":"cielo-spazi"}
-720.0354 G fascia -1 riceve? accesa true spenta false rett (359.8500000000001, 119.16666666666666, 38.0, 105.18465914023201) dito (73.0, 702.3333282470703) dentro false foglio false stato 0
-720.0355 G fascia 1 riceve? accesa false spenta false rett (0.0, 0.0, 0.0, 0.0) dito (73.0, 702.3333282470703) dentro false foglio false stato 0
-720.0259 T giu 73.0 702.3 arrivato 720.0363
-720.0926 T su 73.0 702.3 arrivato 720.1010
-720.1010 M 0
-720.1011 P tick
-720.6232 E {"agganciato":"Orione","aperto":true,"dove":"fra le due file","ok":true,"prova":"cielo-spazi"}
-721.0201 G fascia -1 riceve? accesa true spenta false rett (359.8500000000001, 119.16666666666666, 38.0, 105.18465914023201) dito (57.0, 665.6666564941406) dentro false foglio false stato 0
-721.0202 G fascia 1 riceve? accesa false spenta false rett (0.0, 0.0, 0.0, 0.0) dito (57.0, 665.6666564941406) dentro false foglio false stato 0
-721.0082 T giu 57.0 665.7 arrivato 721.0209
-721.0749 T su 57.0 665.7 arrivato 721.0841
-721.0842 M 0
-721.6041 E {"agganciato":"Orione","aperto":false,"dove":"sopra il primo","ok":true,"prova":"cielo-spazi"}
-721.6190 G fascia -1 riceve? accesa true spenta false rett (359.8500000000001, 119.16666666666666, 38.0, 105.18465914023201) dito (335.6666564941406, 719.6666564941406) dentro false foglio false stato 0
-721.6191 G fascia 1 riceve? accesa false spenta false rett (0.0, 0.0, 0.0, 0.0) dito (335.6666564941406, 719.6666564941406) dentro false foglio false stato 0
-721.6166 T giu 335.7 719.7 arrivato 721.6194
-721.6833 T su 335.7 719.7 arrivato 721.7012
-721.7012 M 0
-721.7015 P tick
-722.2121 E {"agganciato":"Orione","aperto":true,"dove":"accanto alla freccia","ok":true,"prova":"cielo-spazi"}
-725.6508 E {"aperto":508.30000000000001,"attesa-ms":0,"chiuso":582.29999999999995,"ok":true,"prova":"cielo-di-corsa","riaperto":459.30000000000001,"richiuso":582.29999999999995}
-727.7537 E {"aperto":525.70000000000005,"attesa-ms":10,"chiuso":582.29999999999995,"ok":true,"prova":"cielo-di-corsa","riaperto":459.30000000000001,"richiuso":582.29999999999995}
+776.5965 E {"agganciato":"Orione","detto":"Le sue stelle sono vicine solo a vederle, Sir: la prima è a 26 anni luce, l'ultima a 1.800.","frase":"quanto è lontana?","ms":0,"ok":true,"presa":true,"prova":"cielo-frase","tasto":"posizione"}
+776.8836 E {"agganciato":"Orione","detto":"-","frase":"chiudi la scheda","ms":22,"ok":true,"presa":true,"prova":"cielo-frase","tasto":"-"}
+777.6077 V [seguito] Ecco Betelgeuse, Sir, in Orione.
+777.6303 E {"agganciato":"Betelgeuse","detto":"Ecco Betelgeuse, Sir, in Orione.","frase":"dov'è Betelgeuse?","ms":458,"ok":true,"presa":true,"prova":"cielo-frase","tasto":"-"}
+777.9039 V [seguito] 550 anni luce, Sir. La luce che vede è partita intorno al 1480.
+777.9184 E {"agganciato":"Betelgeuse","detto":"550 anni luce, Sir. La luce che vede è partita intorno al 1480.","frase":"quanto è lontana?","ms":34,"ok":true,"presa":true,"prova":"cielo-frase","tasto":"posizione"}
+778.1838 V [seguito] Bellatrix, Sir, in Orione. L'altra spalla di Orione.
+778.1838 E {"agganciato":"Bellatrix","detto":"Bellatrix, Sir, in Orione. L'altra spalla di Orione.","frase":"un'altra","ms":10,"ok":true,"presa":true,"prova":"cielo-frase","tasto":"posizione"}
+778.4634 V [seguito] Orione, Sir. Le tre stelle in fila sono la sua cintura.
+778.4842 E {"agganciato":"Orione","detto":"Orione, Sir. Le tre stelle in fila sono la sua cintura.","frase":"che costellazione è?","ms":14,"ok":true,"presa":true,"prova":"cielo-frase","tasto":"-"}
+779.4254 V [seguito] Ecco Giove, Sir, nel Leone.
+779.4255 E {"agganciato":"Giove","detto":"Ecco Giove, Sir, nel Leone.","frase":"dov'è Giove?","ms":671,"ok":true,"presa":true,"prova":"cielo-frase","tasto":"-"}
+780.6747 V [seguito] Ecco Saturno, Sir, nella Balena.
+780.6813 E {"agganciato":"Saturno","detto":"Ecco Saturno, Sir, nella Balena.","frase":"dov'è Saturno?","ms":988,"ok":true,"presa":true,"prova":"cielo-frase","tasto":"-"}
+780.9370 V [seguito] 25 anni luce, Sir. La luce che vede è partita nel 2001.
+780.9468 E {"agganciato":"Saturno","detto":"25 anni luce, Sir. La luce che vede è partita nel 2001.","frase":"quanto è lontana Vega?","ms":0,"ok":true,"presa":true,"prova":"cielo-frase","tasto":"-"}
+781.1996 V [seguito] La Stazione spaziale passa alle 6:41, Sir: da ovest a sud, alta 25 gradi.
+781.2093 E {"agganciato":"Saturno","detto":"La Stazione spaziale passa alle 6:41, Sir: da ovest a sud, alta 25 gradi.","frase":"quando passa la Stazione spaziale?","ms":0,"ok":true,"presa":true,"prova":"cielo-frase","tasto":"-"}
+781.4749 V [seguito] Qui non c'è la bussola, Sir: il cielo si gira a mano.
+781.4856 E {"agganciato":"Saturno","detto":"Qui non c'è la bussola, Sir: il cielo si gira a mano.","frase":"segui il telefono","ms":0,"ok":true,"presa":true,"prova":"cielo-frase","tasto":"-"}
+781.7371 V [seguito] Qui non c'è la bussola, Sir: il cielo è già al suo posto.
+781.7473 E {"agganciato":"Saturno","detto":"Qui non c'è la bussola, Sir: il cielo è già al suo posto.","frase":"allinea il cielo","ms":0,"ok":true,"presa":true,"prova":"cielo-frase","tasto":"-"}
+782.0049 V [seguito] Adesso è sotto l'orizzonte, Sir: sorge alle 4:08, a est.
+782.0146 E {"agganciato":"Saturno","detto":"Adesso è sotto l'orizzonte, Sir: sorge alle 4:08, a est.","frase":"dov'è Venere?","ms":0,"ok":true,"presa":true,"prova":"cielo-frase","tasto":"-"}
+782.2711 V [seguito] Non è una stella, Sir: è Saturno, nella Balena. I suoi anelli sono quasi tutti ghiaccio.
+782.2794 E {"agganciato":"Saturno","detto":"Non è una stella, Sir: è Saturno, nella Balena. I suoi anelli sono quasi tutti ghiaccio.","frase":"che stella è quella?","ms":0,"ok":true,"presa":true,"prova":"cielo-frase","tasto":"-"}
+782.5354 V [seguito] Saturno, Sir, nella Balena. I suoi anelli sono quasi tutti ghiaccio.
+782.5443 E {"agganciato":"Saturno","detto":"Saturno, Sir, nella Balena. I suoi anelli sono quasi tutti ghiaccio.","frase":"cosa sto guardando?","ms":0,"ok":true,"presa":true,"prova":"cielo-frase","tasto":"-"}
+782.8037 E {"frase":"che tempo fa domani?","ok":true,"prova":"cielo-non-sue"}
+782.8041 E {"frase":"metti la musica","ok":true,"prova":"cielo-non-sue"}
+782.8046 E {"frase":"raccontami la storia di Roma","ok":true,"prova":"cielo-non-sue"}
+782.8050 E {"frase":"dov'è Bea?","ok":true,"prova":"cielo-non-sue"}
+782.8055 E {"frase":"un'altra birra","ok":true,"prova":"cielo-non-sue"}
+782.8059 E {"frase":"chiama Matteo","ok":true,"prova":"cielo-non-sue"}
+782.8061 E {"frase":"zoom","ok":true,"prova":"cielo-non-sue"}
+782.8063 E {"frase":"scatta","ok":true,"prova":"cielo-non-sue"}
+782.8099 P tick
+783.6426 E {"dopo":2,"frase":"zoom","ok":true,"prima":1,"prova":"cielo-zoom-voce"}
+783.6439 P tick
+784.4766 E {"dopo":1,"frase":"allarga","ok":true,"prima":2,"prova":"cielo-zoom-voce"}
