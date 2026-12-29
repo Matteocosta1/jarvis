@@ -150,6 +150,7 @@ struct VistaOrologio: View {
     @State private var dettato = ""
     @State private var chiediPulizia = false
     @State private var mostraVitals = false
+    @State private var mostraVecchia = false          // banco
     /// 15.0 (19) (debug del polso, 14 dic): ogni apertura o chiusura ha il suo numero; la sezione si mostra 0,35 s dopo (il tempo che
     /// la precedente si chiuda) solo se nel frattempo non ne è arrivata un'altra. Prima «apri il meteo» e subito «chiudi» lasciava
     /// aprire il Meteo lo stesso, e due aperture di fila ne mostravano due.
@@ -174,12 +175,6 @@ struct VistaOrologio: View {
     @State private var svuotaDa: Date?                    // la conversazione si ritira verso sinistra quando si pulisce
     @State private var barraInFondo = false                // avvio: la barra parte dall'ultima icona (Bea)
     @State private var scorriA: Int?                       // avvio: l'icona che sta per accendersi, che la barra porta sul bordo sinistro
-    @State private var mostraVitalsA = false               // banco
-    @State private var mostraVitalsB = false               // banco
-    @State private var mostraVitalsC = false               // banco
-    @State private var mostraVitalsE = false               // banco
-    @State private var mostraVitalsF = false               // banco
-    @State private var mostraVitalsG = false               // banco
     @State private var passoBarra = 0.15                   // quanto dura ogni scorrimento (il tempo fino al colpo dopo)
     /// MARK XI: la barra va col dito, con l'ologramma nel reattore (non osservata qui: la leggono solo barra, icone e ologramma)
     @State private var ruota = RuotaPolso()
@@ -188,20 +183,14 @@ struct VistaOrologio: View {
     private let ciano = Color(red: 0.282, green: 0.886, blue: 0.91)
 
     var body: some View {
-        let _: Void = ProvaPolso.accesa ? Self._printChanges() : ()
         NavigationStack {
             principale
                 .avvisaRighe()                                        // MARK XI: toccando fuori dalla riga delle foto, la corona torna alla pagina
                 .onAppear { jarvis.principaleVisibile = true }       // build 31: in attesa ascolta solo dalla schermata principale
                 .onDisappear { jarvis.principaleVisibile = false }
-                .navigationDestination(isPresented: $mostraVitals) { VistaVitalsOrologio() }
-                .navigationDestination(isPresented: $mostraVitalsA) { VistaVitalsNuovaA() }          // banco
-                .navigationDestination(isPresented: $mostraVitalsB) { VistaVitalsNuovaB() }          // banco
-                .navigationDestination(isPresented: $mostraVitalsC) { VistaVitalsNuovaC() }          // banco
-                .navigationDestination(isPresented: $mostraVitalsE) { VistaVitalsNuovaA().equatable() }          // banco
-                .navigationDestination(isPresented: $mostraVitalsF) { PaginaVitalsA() }          // banco
-                .navigationDestination(isPresented: $mostraVitalsG) { PaginaVitalsVecchia() }          // banco
-                .navigationDestination(isPresented: $mostraSentinella) { VistaSentinellaOrologio() }
+                .navigationDestination(isPresented: $mostraVitals) { PaginaPolso<VistaVitalsOrologio>() }
+                .navigationDestination(isPresented: $mostraVecchia) { VistaVitalsOrologio() }          // banco, variante 22: com'era prima della correzione
+                .navigationDestination(isPresented: $mostraSentinella) { PaginaPolso<VistaSentinellaOrologio>() }
                 .navigationDestination(item: $scheda) { r in paginaScheda(r) }
                 .navigationDestination(item: $polso) { s in paginaPolso(s) }
                 // 13.8 (2) (il signore, 22 nov 08:55: «togliamo quei due tasti in alto che ci rubano spazio… sono veramente inutili»):
@@ -243,7 +232,7 @@ struct VistaOrologio: View {
             regia.apriPolso = { s in apriPolso(s) }
             regia.chiudi = {
                 apertura += 1; inApertura = nil                        // 15.0 (19): un'apertura in arrivo non riapre dopo il «chiudi»
-                mostraVitals = false; mostraSentinella = false; scheda = nil; polso = nil; mostraVitalsA = false; mostraVitalsB = false; mostraVitalsC = false; mostraVitalsE = false; mostraVitalsF = false; mostraVitalsG = false
+                mostraVitals = false; mostraSentinella = false; scheda = nil; polso = nil; mostraVecchia = false
                 aggiornaRegia()
             }
         }
@@ -282,7 +271,7 @@ struct VistaOrologio: View {
     /// 12.0 (10): la sezione aperta sul polso, per la regia (nil: la schermata principale).
     private func aggiornaRegia() {
         if let inApertura { RegiaPolso.condivisa.davanti = inApertura; return }   // 15.0 (19): si sta aprendo, è già lei davanti
-        if mostraVitals || mostraVitalsA || mostraVitalsB || mostraVitalsC || mostraVitalsE || mostraVitalsF || mostraVitalsG { RegiaPolso.condivisa.davanti = "Vitals" }
+        if mostraVitals { RegiaPolso.condivisa.davanti = "Vitals" }
         else if mostraSentinella { RegiaPolso.condivisa.davanti = "Sentinella" }
         else if let scheda { RegiaPolso.condivisa.davanti = RegiaPolso.nome(scheda) }
         else if let polso { RegiaPolso.condivisa.davanti = RegiaPolso.nome(polso) }
@@ -317,7 +306,7 @@ struct VistaOrologio: View {
     /// nil del tutto: la sezione vive sull'iPhone.
     private func strada(_ r: Reparto) -> (nome: String?, mostra: () -> Void)? {
         switch r {
-        case .vitals: return ("Vitals", { switch ProvaPolso.variante { case 8: scheda = .vitals; case 9, 17, 18, 19: mostraVitalsA = true; case 10: mostraVitalsB = true; case 15: mostraVitalsE = true; case 16: mostraVitalsC = true; case 20: mostraVitalsF = true; case 21: mostraVitalsG = true; default: mostraVitals = true } })
+        case .vitals: return ("Vitals", { if ProvaPolso.variante == 22 { mostraVecchia = true } else if ProvaPolso.variante == 8 { scheda = .vitals } else { mostraVitals = true } })
         case .sentinella: return ("Sentinella", { mostraSentinella = true })
         case .confidente: return (nil, { jarvis.chiedi("Modalità confidente. Ho bisogno di parlarti di una cosa.") })
         case .interprete: return (nil, { jarvis.chiedi("Fammi da interprete: ti dirò una frase e la lingua, tu traducila e dimmela ad alta voce.") })
@@ -941,28 +930,6 @@ struct VistaCronologia: View {
     }
 }
 
-/// Banco: le strade delle varianti 4 (tasti e strada fuori dalla lista) e 7 (il collegamento col solo nome).
-private struct StradeProva: ViewModifier {
-    @Binding var organismo: Bool
-    @Binding var cuore: Bool
-    func body(content: Content) -> some View {
-        if ProvaPolso.tasti {
-            content
-                .navigationDestination(isPresented: $organismo) { VistaOrganismoOrologio() }
-                .navigationDestination(isPresented: $cuore) { VistaCuore() }
-        } else if ProvaPolso.nomi {
-            content.navigationDestination(for: String.self) { s in if s == "cuore" { VistaCuore() } else { VistaOrganismoOrologio() } }
-        } else { content }
-    }
-}
-
-/// Banco: la variante 6 è senza il caricamento sopra.
-private struct AperturaProva: ViewModifier {
-    func body(content: Content) -> some View {
-        if ProvaPolso.variante == 6 { content } else { content.aperturaOrologio("Vitals") }
-    }
-}
-
 /// Vitals sull'orologio: tutto quello che c'è sull'iPhone, in formato polso.
 /// Oggi (sonno, battito, passi, calorie, allenamenti), periodo 7/30 giorni con medie, grafici di umore e sonno,
 /// battito e passi, la lettura, il diario da rileggere e cancellare, le domande a JARVIS e l'allarme cuore.
@@ -976,22 +943,13 @@ struct VistaVitalsOrologio: View {
     @State private var confermaTutto = false
     @State private var storia: [Date: SaluteStorica.Valori] = [:]      // 9 nov: per la prontezza dell'ologramma
     private let ciano = Color(red: 0.282, green: 0.886, blue: 0.91)
-    @State private var vaiOrganismo = false          // banco, variante 4
-    @State private var vaiCuore = false              // banco, variante 4
 
     var body: some View {
-        let _: Void = ProvaPolso.accesa ? Self._printChanges() : ()
         List {
             // BUILD 22 · B — Organismo: la persona olografica con la prontezza (file OrganismoOrologio.swift)
             Section {
-                if ProvaPolso.tasti {
-                    Button { vaiOrganismo = true } label: { Label("Organismo", systemImage: "figure.stand").foregroundStyle(ciano) }
-                } else if ProvaPolso.nomi {
-                    NavigationLink(value: "organismo") { Label("Organismo", systemImage: "figure.stand").foregroundStyle(ciano) }
-                } else {
-                NavigationLink { VistaOrganismoOrologio() } label: {
+                NavigationLink { PaginaPolso<VistaOrganismoOrologio>() } label: {
                     Label("Organismo", systemImage: "figure.stand").foregroundStyle(ciano)
-                }
                 }
                 // 9 nov (build 19): la prova scelta sull'iPhone (SCANSIONE, ANELLI, RADAR), in piccolo, con la prontezza, come il mockup
                 let organismo = DatiOrganismo.calcola(oggi: oggi, storia: storia, diario: dati)
@@ -1018,11 +976,9 @@ struct VistaVitalsOrologio: View {
             } header: { Text("Oggi") }
 
             Section {
-                if ProvaPolso.senzaScelta { Text("Periodo") } else {
                 Picker("Periodo", selection: $giorni) {
                     Text("7 giorni").tag(7)
                     Text("30 giorni").tag(30)
-                }
                 }
                 if let d = dati {
                     riga("face.smiling", ciano, "Umore", d.mediaUmore.map { String(format: "%.1f / 10", $0) } ?? "—")
@@ -1113,20 +1069,13 @@ struct VistaVitalsOrologio: View {
             }
 
             Section {
-                if ProvaPolso.tasti {
-                    Button { vaiCuore = true } label: { Label("Allarme cuore", systemImage: "bell.badge.fill").foregroundStyle(.red) }
-                } else if ProvaPolso.nomi {
-                    NavigationLink(value: "cuore") { Label("Allarme cuore", systemImage: "bell.badge.fill").foregroundStyle(.red) }
-                } else {
-                NavigationLink { VistaCuore() } label: {
+                NavigationLink { PaginaPolso<VistaCuore>() } label: {
                     Label("Allarme cuore", systemImage: "bell.badge.fill").foregroundStyle(.red)
-                }
                 }
             }
         }
-        .modifier(StradeProva(organismo: $vaiOrganismo, cuore: $vaiCuore))
         .navigationTitle("Vitals")
-        .modifier(AperturaProva())
+        .aperturaOrologio("Vitals")
         .task {
             await cuore.aggiornaUltimo()
             oggi = await SaluteOggi.leggi()
@@ -1152,8 +1101,6 @@ struct VistaVitalsOrologio: View {
         async let salute = SaluteStorica.giorni(giorni)
         let o = await VistaVitalsOrologio.chiama(["vitals": true, "giorni": giorni])
         let s = await salute
-        if ProvaPolso.variante == 1 { dati = DatiVitals(o ?? [:], salute: s, giorni: giorni); return }                 // senza animazione
-        if ProvaPolso.variante == 2 { try? await Task.sleep(for: .milliseconds(1700)) }                                 // a pagina già scoperta
         withAnimation { dati = DatiVitals(o ?? [:], salute: s, giorni: giorni) }
     }
 
@@ -1181,615 +1128,6 @@ struct VistaVitalsOrologio: View {
     }
 }
 
-/// Banco, variante 9: «dismiss» si legge nel tasto, non nella pagina.
-struct DomandaPolsoA: View {
-    let testo: String, icona: String, frase: String
-    @EnvironmentObject var jarvis: JarvisOrologio
-    @Environment(\.dismiss) private var chiudi
-    var body: some View { Button { jarvis.chiedi(frase); chiudi() } label: { Label(testo, systemImage: icona) } }
-}
-
-/// Banco, variante 10: nessun «dismiss», chiude la regia.
-struct DomandaPolsoB: View {
-    let testo: String, icona: String, frase: String
-    @EnvironmentObject var jarvis: JarvisOrologio
-    var body: some View { Button { jarvis.chiedi(frase); RegiaPolso.condivisa.chiudi?() } label: { Label(testo, systemImage: icona) } }
-}
-
-/// Vitals sull'orologio: tutto quello che c'è sull'iPhone, in formato polso.
-/// Oggi (sonno, battito, passi, calorie, allenamenti), periodo 7/30 giorni con medie, grafici di umore e sonno,
-/// battito e passi, la lettura, il diario da rileggere e cancellare, le domande a JARVIS e l'allarme cuore.
-struct VistaVitalsNuovaA: View {
-    @EnvironmentObject var jarvis: JarvisOrologio
-    @ObservedObject private var cuore = Cuore.condiviso
-    @State private var oggi: SaluteOggi?
-    @State private var dati: DatiVitals?
-    @State private var giorni = 7
-    @State private var confermaTutto = false
-    @State private var storia: [Date: SaluteStorica.Valori] = [:]      // 9 nov: per la prontezza dell'ologramma
-    private let ciano = Color(red: 0.282, green: 0.886, blue: 0.91)
-    @State private var vaiOrganismo = false          // banco, variante 4
-    @State private var vaiCuore = false              // banco, variante 4
-
-    var body: some View {
-        let _: Void = ProvaPolso.accesa ? Self._printChanges() : ()
-        List {
-            // BUILD 22 · B — Organismo: la persona olografica con la prontezza (file OrganismoOrologio.swift)
-            Section {
-                if ProvaPolso.tasti {
-                    Button { vaiOrganismo = true } label: { Label("Organismo", systemImage: "figure.stand").foregroundStyle(ciano) }
-                } else if ProvaPolso.nomi {
-                    NavigationLink(value: "organismo") { Label("Organismo", systemImage: "figure.stand").foregroundStyle(ciano) }
-                } else {
-                NavigationLink { VistaOrganismoOrologio() } label: {
-                    Label("Organismo", systemImage: "figure.stand").foregroundStyle(ciano)
-                }
-                }
-                // 9 nov (build 19): la prova scelta sull'iPhone (SCANSIONE, ANELLI, RADAR), in piccolo, con la prontezza, come il mockup
-                let organismo = DatiOrganismo.calcola(oggi: oggi, storia: storia, diario: dati)
-                HStack(spacing: 8) {
-                    OlogrammaVitalsProve(dati: DatiVitalsOlo.da(organismo, giorni: dati?.giorni ?? []), piccolo: true).frame(width: 46, height: 46)
-                    VStack(alignment: .leading, spacing: 1) {
-                        Text("PRONTEZZA").font(.system(size: 8, weight: .semibold, design: .monospaced)).foregroundStyle(ciano)
-                        Text(organismo.prontezza.map { "\($0)%" } ?? "—").font(.system(size: 16, weight: .semibold, design: .rounded))
-                    }
-                }
-            }
-            Section {
-                riga("heart.fill", .red, "Battito ora", cuore.ultimo.map { "\(Int($0.rounded())) bpm" } ?? "—")
-                riga("bed.double.fill", ciano, "Sonno", oggi?.sonno ?? (oggi == nil ? "…" : "—"))
-                if let o = oggi?.orari { Text(o).font(.footnote).foregroundStyle(.secondary) }
-                if let f = oggi?.fasi { Text(f).font(.caption2).foregroundStyle(.secondary) }
-                if let p = oggi?.pisolini { Text("Pisolino \(p)").font(.caption2).foregroundStyle(ciano) }
-                riga("heart.text.square", .pink, "A riposo", oggi?.battito.map { b in "\(b) bpm" + (oggi?.battitoMedia.map { " · media \($0)" } ?? "") } ?? "—")
-                riga("figure.walk", .green, "Passi", oggi?.passi.map { $0.formatted() } ?? "—")
-                riga("flame.fill", .orange, "Calorie", oggi?.calorie.map { "\($0) kcal" } ?? "—")
-                ForEach(oggi?.allenamenti ?? [], id: \.self) { a in
-                    Label(a, systemImage: "figure.run").font(.caption2)
-                }
-            } header: { Text("Oggi") }
-
-            Section {
-                if ProvaPolso.senzaScelta { Text("Periodo") } else {
-                Picker("Periodo", selection: $giorni) {
-                    Text("7 giorni").tag(7)
-                    Text("30 giorni").tag(30)
-                }
-                }
-                if let d = dati {
-                    riga("face.smiling", ciano, "Umore", d.mediaUmore.map { String(format: "%.1f / 10", $0) } ?? "—")
-                    riga("bed.double", ciano, "Sonno", d.mediaSonno.map { String(format: "%.1f h", $0) } ?? "—")
-                    riga("heart", .pink, "Riposo", d.mediaBattito.map { "\(Int($0)) bpm" } ?? "—")
-                } else {
-                    Text("Leggo i Vitals…").font(.footnote).foregroundStyle(.secondary)
-                }
-            } header: { Text("Medie") }
-
-            if let d = dati, !d.giorni.isEmpty {
-                Section {
-                    Chart {
-                        ForEach(d.giorni) { g in
-                            if let s = g.sonno {
-                                BarMark(x: .value("Giorno", g.data, unit: .day), y: .value("Valore", s))
-                                    .foregroundStyle(Color.orange.opacity(0.5))
-                            }
-                        }
-                        ForEach(d.giorni.filter { $0.punteggio != nil }) { g in
-                            LineMark(x: .value("Giorno", g.data, unit: .day), y: .value("Valore", g.punteggio!))
-                                .foregroundStyle(ciano)
-                                .interpolationMethod(.catmullRom)
-                        }
-                    }
-                    .chartYScale(domain: 0...10)
-                    .chartXAxis(.hidden)
-                    .frame(height: 90)
-                    Text("Linea: umore · barre: ore di sonno").font(.caption2).foregroundStyle(.secondary)
-                } header: { Text("Umore e sonno") }
-
-                if !d.battiti.isEmpty {
-                    Section {
-                        Chart(d.battiti) { g in
-                            LineMark(x: .value("Giorno", g.data, unit: .day), y: .value("bpm", g.battito ?? 0))
-                                .foregroundStyle(Color.red)
-                                .interpolationMethod(.catmullRom)
-                        }
-                        .chartYScale(domain: .automatic(includesZero: false))
-                        .chartXAxis(.hidden)
-                        .frame(height: 70)
-                    } header: { Text("Battito a riposo") }
-                }
-
-                if !d.passiGiorni.isEmpty {
-                    Section {
-                        Chart(d.passiGiorni) { g in
-                            BarMark(x: .value("Giorno", g.data, unit: .day), y: .value("Passi", g.passi ?? 0))
-                                .foregroundStyle(ciano.opacity(0.6))
-                        }
-                        .chartXAxis(.hidden)
-                        .frame(height: 70)
-                    } header: { Text("Passi") }
-                }
-            }
-
-            if let d = dati {
-                Section {
-                    ForEach(d.frasi, id: \.self) { f in Text(f).font(.footnote) }
-                } header: { Text("Lettura") }
-            }
-
-            Section {
-                DomandaPolsoA(testo: "Come sto?", icona: "waveform", frase: "Come sto ultimamente? Guarda i miei Vitals: umore, sonno e cuore.")
-                DomandaPolsoA(testo: "Il mio sonno", icona: "bed.double", frase: "Come ho dormito stanotte?")
-                DomandaPolsoA(testo: "Il mio cuore", icona: "heart", frase: "Come sta il mio cuore oggi?")
-            }
-
-            if let d = dati, !d.pagine.isEmpty {
-                Section {
-                    ForEach(d.pagine) { p in
-                        VStack(alignment: .leading, spacing: 2) {
-                            Text("\(p.giorno)\(p.umore.map { " · \($0)" } ?? "")").font(.caption2).foregroundStyle(ciano)
-                            Text(p.risposta).font(.footnote).lineLimit(4)
-                        }
-                        .swipeActions {
-                            Button(role: .destructive) { Task { await cancella(p.id) } } label: { Label("Cancella", systemImage: "trash") }
-                        }
-                    }
-                    Button("Cancella tutto il diario", role: .destructive) { confermaTutto = true }
-                } header: { Text("Diario") }
-            }
-
-            Section {
-                if ProvaPolso.tasti {
-                    Button { vaiCuore = true } label: { Label("Allarme cuore", systemImage: "bell.badge.fill").foregroundStyle(.red) }
-                } else if ProvaPolso.nomi {
-                    NavigationLink(value: "cuore") { Label("Allarme cuore", systemImage: "bell.badge.fill").foregroundStyle(.red) }
-                } else {
-                NavigationLink { VistaCuore() } label: {
-                    Label("Allarme cuore", systemImage: "bell.badge.fill").foregroundStyle(.red)
-                }
-                }
-            }
-        }
-        .modifier(StradeProva(organismo: $vaiOrganismo, cuore: $vaiCuore))
-        .navigationTitle("Vitals")
-        .modifier(AperturaProva())
-        .task {
-            await cuore.aggiornaUltimo()
-            oggi = await SaluteOggi.leggi()
-        }
-        .task(id: giorni) { await carica() }
-        .task { storia = await SaluteStorica.giorni(30) }
-        .confirmationDialog("Cancellare tutto il diario?", isPresented: $confermaTutto) {
-            Button("Cancella tutto", role: .destructive) { Task { await cancella(nil) } }
-            Button("Annulla", role: .cancel) {}
-        }
-    }
-
-    private func riga(_ icona: String, _ colore: Color, _ titolo: String, _ valore: String) -> some View {
-        HStack {
-            Image(systemName: icona).foregroundStyle(colore).frame(width: 20)
-            Text(titolo).font(.footnote)
-            Spacer()
-            Text(valore).font(.footnote.bold()).lineLimit(1).minimumScaleFactor(0.6)
-        }
-    }
-
-    private func carica() async {
-        async let salute = SaluteStorica.giorni(giorni)
-        let o = await VistaVitalsOrologio.chiama(["vitals": true, "giorni": giorni])
-        let s = await salute
-        if ProvaPolso.variante == 1 { dati = DatiVitals(o ?? [:], salute: s, giorni: giorni); return }                 // senza animazione
-        if ProvaPolso.variante == 2 { try? await Task.sleep(for: .milliseconds(1700)) }                                 // a pagina già scoperta
-        withAnimation { dati = DatiVitals(o ?? [:], salute: s, giorni: giorni) }
-    }
-
-    /// nil = tutto il diario
-    private func cancella(_ id: Int?) async {
-        let valore: Any = id.map { $0 as Any } ?? "tutto"
-        _ = await VistaVitalsOrologio.chiama(["diario_cancella": valore])
-        WKInterfaceDevice.current().play(.click)
-        await carica()
-    }
-}
-
-/// Vitals sull'orologio: tutto quello che c'è sull'iPhone, in formato polso.
-/// Oggi (sonno, battito, passi, calorie, allenamenti), periodo 7/30 giorni con medie, grafici di umore e sonno,
-/// battito e passi, la lettura, il diario da rileggere e cancellare, le domande a JARVIS e l'allarme cuore.
-struct VistaVitalsNuovaB: View {
-    @EnvironmentObject var jarvis: JarvisOrologio
-    @ObservedObject private var cuore = Cuore.condiviso
-    @State private var oggi: SaluteOggi?
-    @State private var dati: DatiVitals?
-    @State private var giorni = 7
-    @State private var confermaTutto = false
-    @State private var storia: [Date: SaluteStorica.Valori] = [:]      // 9 nov: per la prontezza dell'ologramma
-    private let ciano = Color(red: 0.282, green: 0.886, blue: 0.91)
-    @State private var vaiOrganismo = false          // banco, variante 4
-    @State private var vaiCuore = false              // banco, variante 4
-
-    var body: some View {
-        let _: Void = ProvaPolso.accesa ? Self._printChanges() : ()
-        List {
-            // BUILD 22 · B — Organismo: la persona olografica con la prontezza (file OrganismoOrologio.swift)
-            Section {
-                if ProvaPolso.tasti {
-                    Button { vaiOrganismo = true } label: { Label("Organismo", systemImage: "figure.stand").foregroundStyle(ciano) }
-                } else if ProvaPolso.nomi {
-                    NavigationLink(value: "organismo") { Label("Organismo", systemImage: "figure.stand").foregroundStyle(ciano) }
-                } else {
-                NavigationLink { VistaOrganismoOrologio() } label: {
-                    Label("Organismo", systemImage: "figure.stand").foregroundStyle(ciano)
-                }
-                }
-                // 9 nov (build 19): la prova scelta sull'iPhone (SCANSIONE, ANELLI, RADAR), in piccolo, con la prontezza, come il mockup
-                let organismo = DatiOrganismo.calcola(oggi: oggi, storia: storia, diario: dati)
-                HStack(spacing: 8) {
-                    OlogrammaVitalsProve(dati: DatiVitalsOlo.da(organismo, giorni: dati?.giorni ?? []), piccolo: true).frame(width: 46, height: 46)
-                    VStack(alignment: .leading, spacing: 1) {
-                        Text("PRONTEZZA").font(.system(size: 8, weight: .semibold, design: .monospaced)).foregroundStyle(ciano)
-                        Text(organismo.prontezza.map { "\($0)%" } ?? "—").font(.system(size: 16, weight: .semibold, design: .rounded))
-                    }
-                }
-            }
-            Section {
-                riga("heart.fill", .red, "Battito ora", cuore.ultimo.map { "\(Int($0.rounded())) bpm" } ?? "—")
-                riga("bed.double.fill", ciano, "Sonno", oggi?.sonno ?? (oggi == nil ? "…" : "—"))
-                if let o = oggi?.orari { Text(o).font(.footnote).foregroundStyle(.secondary) }
-                if let f = oggi?.fasi { Text(f).font(.caption2).foregroundStyle(.secondary) }
-                if let p = oggi?.pisolini { Text("Pisolino \(p)").font(.caption2).foregroundStyle(ciano) }
-                riga("heart.text.square", .pink, "A riposo", oggi?.battito.map { b in "\(b) bpm" + (oggi?.battitoMedia.map { " · media \($0)" } ?? "") } ?? "—")
-                riga("figure.walk", .green, "Passi", oggi?.passi.map { $0.formatted() } ?? "—")
-                riga("flame.fill", .orange, "Calorie", oggi?.calorie.map { "\($0) kcal" } ?? "—")
-                ForEach(oggi?.allenamenti ?? [], id: \.self) { a in
-                    Label(a, systemImage: "figure.run").font(.caption2)
-                }
-            } header: { Text("Oggi") }
-
-            Section {
-                if ProvaPolso.senzaScelta { Text("Periodo") } else {
-                Picker("Periodo", selection: $giorni) {
-                    Text("7 giorni").tag(7)
-                    Text("30 giorni").tag(30)
-                }
-                }
-                if let d = dati {
-                    riga("face.smiling", ciano, "Umore", d.mediaUmore.map { String(format: "%.1f / 10", $0) } ?? "—")
-                    riga("bed.double", ciano, "Sonno", d.mediaSonno.map { String(format: "%.1f h", $0) } ?? "—")
-                    riga("heart", .pink, "Riposo", d.mediaBattito.map { "\(Int($0)) bpm" } ?? "—")
-                } else {
-                    Text("Leggo i Vitals…").font(.footnote).foregroundStyle(.secondary)
-                }
-            } header: { Text("Medie") }
-
-            if let d = dati, !d.giorni.isEmpty {
-                Section {
-                    Chart {
-                        ForEach(d.giorni) { g in
-                            if let s = g.sonno {
-                                BarMark(x: .value("Giorno", g.data, unit: .day), y: .value("Valore", s))
-                                    .foregroundStyle(Color.orange.opacity(0.5))
-                            }
-                        }
-                        ForEach(d.giorni.filter { $0.punteggio != nil }) { g in
-                            LineMark(x: .value("Giorno", g.data, unit: .day), y: .value("Valore", g.punteggio!))
-                                .foregroundStyle(ciano)
-                                .interpolationMethod(.catmullRom)
-                        }
-                    }
-                    .chartYScale(domain: 0...10)
-                    .chartXAxis(.hidden)
-                    .frame(height: 90)
-                    Text("Linea: umore · barre: ore di sonno").font(.caption2).foregroundStyle(.secondary)
-                } header: { Text("Umore e sonno") }
-
-                if !d.battiti.isEmpty {
-                    Section {
-                        Chart(d.battiti) { g in
-                            LineMark(x: .value("Giorno", g.data, unit: .day), y: .value("bpm", g.battito ?? 0))
-                                .foregroundStyle(Color.red)
-                                .interpolationMethod(.catmullRom)
-                        }
-                        .chartYScale(domain: .automatic(includesZero: false))
-                        .chartXAxis(.hidden)
-                        .frame(height: 70)
-                    } header: { Text("Battito a riposo") }
-                }
-
-                if !d.passiGiorni.isEmpty {
-                    Section {
-                        Chart(d.passiGiorni) { g in
-                            BarMark(x: .value("Giorno", g.data, unit: .day), y: .value("Passi", g.passi ?? 0))
-                                .foregroundStyle(ciano.opacity(0.6))
-                        }
-                        .chartXAxis(.hidden)
-                        .frame(height: 70)
-                    } header: { Text("Passi") }
-                }
-            }
-
-            if let d = dati {
-                Section {
-                    ForEach(d.frasi, id: \.self) { f in Text(f).font(.footnote) }
-                } header: { Text("Lettura") }
-            }
-
-            Section {
-                DomandaPolsoB(testo: "Come sto?", icona: "waveform", frase: "Come sto ultimamente? Guarda i miei Vitals: umore, sonno e cuore.")
-                DomandaPolsoB(testo: "Il mio sonno", icona: "bed.double", frase: "Come ho dormito stanotte?")
-                DomandaPolsoB(testo: "Il mio cuore", icona: "heart", frase: "Come sta il mio cuore oggi?")
-            }
-
-            if let d = dati, !d.pagine.isEmpty {
-                Section {
-                    ForEach(d.pagine) { p in
-                        VStack(alignment: .leading, spacing: 2) {
-                            Text("\(p.giorno)\(p.umore.map { " · \($0)" } ?? "")").font(.caption2).foregroundStyle(ciano)
-                            Text(p.risposta).font(.footnote).lineLimit(4)
-                        }
-                        .swipeActions {
-                            Button(role: .destructive) { Task { await cancella(p.id) } } label: { Label("Cancella", systemImage: "trash") }
-                        }
-                    }
-                    Button("Cancella tutto il diario", role: .destructive) { confermaTutto = true }
-                } header: { Text("Diario") }
-            }
-
-            Section {
-                if ProvaPolso.tasti {
-                    Button { vaiCuore = true } label: { Label("Allarme cuore", systemImage: "bell.badge.fill").foregroundStyle(.red) }
-                } else if ProvaPolso.nomi {
-                    NavigationLink(value: "cuore") { Label("Allarme cuore", systemImage: "bell.badge.fill").foregroundStyle(.red) }
-                } else {
-                NavigationLink { VistaCuore() } label: {
-                    Label("Allarme cuore", systemImage: "bell.badge.fill").foregroundStyle(.red)
-                }
-                }
-            }
-        }
-        .modifier(StradeProva(organismo: $vaiOrganismo, cuore: $vaiCuore))
-        .navigationTitle("Vitals")
-        .modifier(AperturaProva())
-        .task {
-            await cuore.aggiornaUltimo()
-            oggi = await SaluteOggi.leggi()
-        }
-        .task(id: giorni) { await carica() }
-        .task { storia = await SaluteStorica.giorni(30) }
-        .confirmationDialog("Cancellare tutto il diario?", isPresented: $confermaTutto) {
-            Button("Cancella tutto", role: .destructive) { Task { await cancella(nil) } }
-            Button("Annulla", role: .cancel) {}
-        }
-    }
-
-    private func riga(_ icona: String, _ colore: Color, _ titolo: String, _ valore: String) -> some View {
-        HStack {
-            Image(systemName: icona).foregroundStyle(colore).frame(width: 20)
-            Text(titolo).font(.footnote)
-            Spacer()
-            Text(valore).font(.footnote.bold()).lineLimit(1).minimumScaleFactor(0.6)
-        }
-    }
-
-    private func carica() async {
-        async let salute = SaluteStorica.giorni(giorni)
-        let o = await VistaVitalsOrologio.chiama(["vitals": true, "giorni": giorni])
-        let s = await salute
-        if ProvaPolso.variante == 1 { dati = DatiVitals(o ?? [:], salute: s, giorni: giorni); return }                 // senza animazione
-        if ProvaPolso.variante == 2 { try? await Task.sleep(for: .milliseconds(1700)) }                                 // a pagina già scoperta
-        withAnimation { dati = DatiVitals(o ?? [:], salute: s, giorni: giorni) }
-    }
-
-    /// nil = tutto il diario
-    private func cancella(_ id: Int?) async {
-        let valore: Any = id.map { $0 as Any } ?? "tutto"
-        _ = await VistaVitalsOrologio.chiama(["diario_cancella": valore])
-        WKInterfaceDevice.current().play(.click)
-        await carica()
-    }
-}
-
-struct VistaVitalsNuovaC: View {
-    @EnvironmentObject var jarvis: JarvisOrologio
-    @ObservedObject private var cuore = Cuore.condiviso
-    @State private var oggi: SaluteOggi?
-    @State private var dati: DatiVitals?
-    @State private var giorni = 7
-    @State private var confermaTutto = false
-    @State private var storia: [Date: SaluteStorica.Valori] = [:]      // 9 nov: per la prontezza dell'ologramma
-    private var ciano: Color { TintaOrologio.ciano }
-    @State private var vaiOrganismo = false          // banco, variante 4
-    @State private var vaiCuore = false              // banco, variante 4
-
-    var body: some View {
-        let _: Void = ProvaPolso.accesa ? Self._printChanges() : ()
-        List {
-            // BUILD 22 · B — Organismo: la persona olografica con la prontezza (file OrganismoOrologio.swift)
-            Section {
-                if ProvaPolso.tasti {
-                    Button { vaiOrganismo = true } label: { Label("Organismo", systemImage: "figure.stand").foregroundStyle(ciano) }
-                } else if ProvaPolso.nomi {
-                    NavigationLink(value: "organismo") { Label("Organismo", systemImage: "figure.stand").foregroundStyle(ciano) }
-                } else {
-                NavigationLink { VistaOrganismoOrologio() } label: {
-                    Label("Organismo", systemImage: "figure.stand").foregroundStyle(ciano)
-                }
-                }
-                // 9 nov (build 19): la prova scelta sull'iPhone (SCANSIONE, ANELLI, RADAR), in piccolo, con la prontezza, come il mockup
-                let organismo = DatiOrganismo.calcola(oggi: oggi, storia: storia, diario: dati)
-                HStack(spacing: 8) {
-                    OlogrammaVitalsProve(dati: DatiVitalsOlo.da(organismo, giorni: dati?.giorni ?? []), piccolo: true).frame(width: 46, height: 46)
-                    VStack(alignment: .leading, spacing: 1) {
-                        Text("PRONTEZZA").font(.system(size: 8, weight: .semibold, design: .monospaced)).foregroundStyle(ciano)
-                        Text(organismo.prontezza.map { "\($0)%" } ?? "—").font(.system(size: 16, weight: .semibold, design: .rounded))
-                    }
-                }
-            }
-            Section {
-                riga("heart.fill", .red, "Battito ora", cuore.ultimo.map { "\(Int($0.rounded())) bpm" } ?? "—")
-                riga("bed.double.fill", ciano, "Sonno", oggi?.sonno ?? (oggi == nil ? "…" : "—"))
-                if let o = oggi?.orari { Text(o).font(.footnote).foregroundStyle(.secondary) }
-                if let f = oggi?.fasi { Text(f).font(.caption2).foregroundStyle(.secondary) }
-                if let p = oggi?.pisolini { Text("Pisolino \(p)").font(.caption2).foregroundStyle(ciano) }
-                riga("heart.text.square", .pink, "A riposo", oggi?.battito.map { b in "\(b) bpm" + (oggi?.battitoMedia.map { " · media \($0)" } ?? "") } ?? "—")
-                riga("figure.walk", .green, "Passi", oggi?.passi.map { $0.formatted() } ?? "—")
-                riga("flame.fill", .orange, "Calorie", oggi?.calorie.map { "\($0) kcal" } ?? "—")
-                ForEach(oggi?.allenamenti ?? [], id: \.self) { a in
-                    Label(a, systemImage: "figure.run").font(.caption2)
-                }
-            } header: { Text("Oggi") }
-
-            Section {
-                if ProvaPolso.senzaScelta { Text("Periodo") } else {
-                Picker("Periodo", selection: $giorni) {
-                    Text("7 giorni").tag(7)
-                    Text("30 giorni").tag(30)
-                }
-                }
-                if let d = dati {
-                    riga("face.smiling", ciano, "Umore", d.mediaUmore.map { String(format: "%.1f / 10", $0) } ?? "—")
-                    riga("bed.double", ciano, "Sonno", d.mediaSonno.map { String(format: "%.1f h", $0) } ?? "—")
-                    riga("heart", .pink, "Riposo", d.mediaBattito.map { "\(Int($0)) bpm" } ?? "—")
-                } else {
-                    Text("Leggo i Vitals…").font(.footnote).foregroundStyle(.secondary)
-                }
-            } header: { Text("Medie") }
-
-            if let d = dati, !d.giorni.isEmpty {
-                Section {
-                    Chart {
-                        ForEach(d.giorni) { g in
-                            if let s = g.sonno {
-                                BarMark(x: .value("Giorno", g.data, unit: .day), y: .value("Valore", s))
-                                    .foregroundStyle(Color.orange.opacity(0.5))
-                            }
-                        }
-                        ForEach(d.giorni.filter { $0.punteggio != nil }) { g in
-                            LineMark(x: .value("Giorno", g.data, unit: .day), y: .value("Valore", g.punteggio!))
-                                .foregroundStyle(ciano)
-                                .interpolationMethod(.catmullRom)
-                        }
-                    }
-                    .chartYScale(domain: 0...10)
-                    .chartXAxis(.hidden)
-                    .frame(height: 90)
-                    Text("Linea: umore · barre: ore di sonno").font(.caption2).foregroundStyle(.secondary)
-                } header: { Text("Umore e sonno") }
-
-                if !d.battiti.isEmpty {
-                    Section {
-                        Chart(d.battiti) { g in
-                            LineMark(x: .value("Giorno", g.data, unit: .day), y: .value("bpm", g.battito ?? 0))
-                                .foregroundStyle(Color.red)
-                                .interpolationMethod(.catmullRom)
-                        }
-                        .chartYScale(domain: .automatic(includesZero: false))
-                        .chartXAxis(.hidden)
-                        .frame(height: 70)
-                    } header: { Text("Battito a riposo") }
-                }
-
-                if !d.passiGiorni.isEmpty {
-                    Section {
-                        Chart(d.passiGiorni) { g in
-                            BarMark(x: .value("Giorno", g.data, unit: .day), y: .value("Passi", g.passi ?? 0))
-                                .foregroundStyle(ciano.opacity(0.6))
-                        }
-                        .chartXAxis(.hidden)
-                        .frame(height: 70)
-                    } header: { Text("Passi") }
-                }
-            }
-
-            if let d = dati {
-                Section {
-                    ForEach(d.frasi, id: \.self) { f in Text(f).font(.footnote) }
-                } header: { Text("Lettura") }
-            }
-
-            Section {
-                DomandaPolsoA(testo: "Come sto?", icona: "waveform", frase: "Come sto ultimamente? Guarda i miei Vitals: umore, sonno e cuore.")
-                DomandaPolsoA(testo: "Il mio sonno", icona: "bed.double", frase: "Come ho dormito stanotte?")
-                DomandaPolsoA(testo: "Il mio cuore", icona: "heart", frase: "Come sta il mio cuore oggi?")
-            }
-
-            if let d = dati, !d.pagine.isEmpty {
-                Section {
-                    ForEach(d.pagine) { p in
-                        VStack(alignment: .leading, spacing: 2) {
-                            Text("\(p.giorno)\(p.umore.map { " · \($0)" } ?? "")").font(.caption2).foregroundStyle(ciano)
-                            Text(p.risposta).font(.footnote).lineLimit(4)
-                        }
-                        .swipeActions {
-                            Button(role: .destructive) { Task { await cancella(p.id) } } label: { Label("Cancella", systemImage: "trash") }
-                        }
-                    }
-                    Button("Cancella tutto il diario", role: .destructive) { confermaTutto = true }
-                } header: { Text("Diario") }
-            }
-
-            Section {
-                if ProvaPolso.tasti {
-                    Button { vaiCuore = true } label: { Label("Allarme cuore", systemImage: "bell.badge.fill").foregroundStyle(.red) }
-                } else if ProvaPolso.nomi {
-                    NavigationLink(value: "cuore") { Label("Allarme cuore", systemImage: "bell.badge.fill").foregroundStyle(.red) }
-                } else {
-                NavigationLink { VistaCuore() } label: {
-                    Label("Allarme cuore", systemImage: "bell.badge.fill").foregroundStyle(.red)
-                }
-                }
-            }
-        }
-        .modifier(StradeProva(organismo: $vaiOrganismo, cuore: $vaiCuore))
-        .navigationTitle("Vitals")
-        .modifier(AperturaProva())
-        .task {
-            await cuore.aggiornaUltimo()
-            oggi = await SaluteOggi.leggi()
-        }
-        .task(id: giorni) { await carica() }
-        .task { storia = await SaluteStorica.giorni(30) }
-        .confirmationDialog("Cancellare tutto il diario?", isPresented: $confermaTutto) {
-            Button("Cancella tutto", role: .destructive) { Task { await cancella(nil) } }
-            Button("Annulla", role: .cancel) {}
-        }
-    }
-
-    private func riga(_ icona: String, _ colore: Color, _ titolo: String, _ valore: String) -> some View {
-        HStack {
-            Image(systemName: icona).foregroundStyle(colore).frame(width: 20)
-            Text(titolo).font(.footnote)
-            Spacer()
-            Text(valore).font(.footnote.bold()).lineLimit(1).minimumScaleFactor(0.6)
-        }
-    }
-
-    private func carica() async {
-        async let salute = SaluteStorica.giorni(giorni)
-        let o = await VistaVitalsOrologio.chiama(["vitals": true, "giorni": giorni])
-        let s = await salute
-        if ProvaPolso.variante == 1 { dati = DatiVitals(o ?? [:], salute: s, giorni: giorni); return }                 // senza animazione
-        if ProvaPolso.variante == 2 { try? await Task.sleep(for: .milliseconds(1700)) }                                 // a pagina già scoperta
-        withAnimation { dati = DatiVitals(o ?? [:], salute: s, giorni: giorni) }
-    }
-
-    /// nil = tutto il diario
-    private func cancella(_ id: Int?) async {
-        let valore: Any = id.map { $0 as Any } ?? "tutto"
-        _ = await VistaVitalsOrologio.chiama(["diario_cancella": valore])
-        WKInterfaceDevice.current().play(.click)
-        await carica()
-    }
-}
-
-/// Banco, varianti 20 e 21: la pagina come la vede la pila, senza niente dentro: anche confrontata a byte è sempre uguale a sé stessa.
-struct PaginaVitalsA: View { var body: some View { VistaVitalsNuovaA() } }
-struct PaginaVitalsVecchia: View { var body: some View { VistaVitalsOrologio() } }
-
-/// Banco, variante 15: la pagina si dichiara sempre uguale a sé stessa.
-extension VistaVitalsNuovaA: Equatable {
-    nonisolated static func == (a: VistaVitalsNuovaA, b: VistaVitalsNuovaA) -> Bool { true }
-}
-
 /// Ricordi: la seconda memoria sul polso. La lista della spesa da spuntare,
 /// le promesse con il loro avviso, le ultime cose segnate. Per aggiungere: basta dirlo a JARVIS.
 struct VistaRicordiOrologio: View {
@@ -1802,7 +1140,7 @@ struct VistaRicordiOrologio: View {
     var body: some View {
         List {
             Section {
-                NavigationLink { VistaTracciaOrologio() } label: { Label("Traccia", systemImage: "location.north.line") }   // build 22
+                NavigationLink { PaginaPolso<VistaTracciaOrologio>() } label: { Label("Traccia", systemImage: "location.north.line") }   // build 22
             }
             if let d = dati {
                 let posti = (d["posti"] as? [[String: Any]] ?? []).prefix(8)

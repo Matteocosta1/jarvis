@@ -12,12 +12,8 @@ import Darwin
 
 @MainActor final class ProvaPolso {
     nonisolated static let accesa: Bool = ProcessInfo.processInfo.environment["POLSO"] != nil
-    /// Per cercare una causa: la stessa schermata con una cosa sola diversa (0: com'è nell'app).
+    /// 0: com'è nell'app; 22: Vitals com'era prima della correzione del 30 dic; 8: Vitals aperta con «item:»; 12: SATELLITE apre da sola la guida.
     nonisolated static let variante: Int = ProcessInfo.processInfo.environment["POLSO_VARIANTE"].flatMap { Int($0) } ?? 0
-    /// 4 e 17: tasti e strade fuori dalla lista; 5 e 18: senza la scelta del periodo; 7 e 19: collegamenti col solo nome.
-    nonisolated static let tasti: Bool = variante == 4 || variante == 17
-    nonisolated static let senzaScelta: Bool = variante == 5 || variante == 18
-    nonisolated static let nomi: Bool = variante == 7 || variante == 19
     nonisolated static let attesa: Double = ProcessInfo.processInfo.environment["POLSO_ATTESA"].flatMap { Double($0) } ?? 5
     /// Una schermata sola, appena l'app è partita: «vitals» o «cuore,vitals» (la prima si apre e si chiude, l'ultima si misura).
     nonisolated static let sole: [String] = (ProcessInfo.processInfo.environment["POLSO_SOLE"] ?? "").split(separator: ",").map(String.init)
@@ -126,7 +122,7 @@ import Darwin
         _ = Self.fermo()
         scrivi("apro \(ultima)")
         r.apri?(u)
-        await dormi(Self.variante == 11 || Self.variante == 12 ? 5.6 : 3.2)
+        await dormi(Self.variante == 12 ? 5.6 : 3.2)
         let f = Self.fermo()
         try? Data("\(f)".utf8).write(to: cartella.appendingPathComponent("fatto.txt"), options: .atomic)
         guard Self.resta else { await dormi(0.3); return }
@@ -205,5 +201,5 @@ import Darwin
     }
 }
 #else
-nonisolated enum ProvaPolso { static let accesa = false, variante = 0, tasti = false, senzaScelta = false, nomi = false }
+nonisolated enum ProvaPolso { static let accesa = false, variante = 0 }
 #endif

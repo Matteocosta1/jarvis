@@ -46,10 +46,10 @@ struct VistaSistemiOrologio: View {
 
     var body: some View {
         CorniceOrologio(titolo: "Sistemi") {
-            NavigationLink { VistaGitHubOrologio() } label: { riga("GitHub") { Image("github-logo").resizable().renderingMode(.template).scaledToFit() } }
-            NavigationLink { VistaSupabaseOrologio() } label: { riga("Supabase") { Image("supabase-logo").resizable().renderingMode(.template).scaledToFit() } }
-            NavigationLink { VistaArchivioOrologio() } label: { riga("Archivio") { IconaArchivioOrologio().scaleEffect(0.75) } }
-            NavigationLink { VistaCostiOrologio() } label: { riga("Costi") { Image(systemName: "gauge.with.dots.needle.33percent") } }
+            NavigationLink { PaginaPolso<VistaGitHubOrologio>() } label: { riga("GitHub") { Image("github-logo").resizable().renderingMode(.template).scaledToFit() } }
+            NavigationLink { PaginaPolso<VistaSupabaseOrologio>() } label: { riga("Supabase") { Image("supabase-logo").resizable().renderingMode(.template).scaledToFit() } }
+            NavigationLink { PaginaPolso<VistaArchivioOrologio>() } label: { riga("Archivio") { IconaArchivioOrologio().scaleEffect(0.75) } }
+            NavigationLink { PaginaPolso<VistaCostiOrologio>() } label: { riga("Costi") { Image(systemName: "gauge.with.dots.needle.33percent") } }
             // EDITH vive sull'iPhone (come Occhi e LiDAR): al polso la riga lo dice e non apre niente
             riga("EDITH", nota: "sull'iPhone") { Image(systemName: "eyeglasses") }.opacity(0.55)
         }

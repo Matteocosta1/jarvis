@@ -112,7 +112,6 @@ struct VistaSatelliteOrologio: View {
     @State private var avviso: String?
     @State private var parte: String?            // la chiave del luogo per cui sta partendo la guida
     @State private var guida = false
-    @State private var guidaNuova = false        // banco
     @State private var azioneFatta = false       // «guidami allo studio»: una volta sola (tornando da GUIDA il compito riparte)
 
     var body: some View {
@@ -135,13 +134,8 @@ struct VistaSatelliteOrologio: View {
                     .font(.system(size: 9)).foregroundStyle(ColoriSat.tenue).multilineTextAlignment(.center)
             }
         }
-        .navigationDestination(isPresented: $guida) { VistaGuidaOrologio() }
-        .navigationDestination(isPresented: $guidaNuova) { VistaGuidaNuova() }          // banco
-        .task {                                                                         // banco: 11 la guida com'è, 12 col tasto a parte
-            guard ProvaPolso.variante == 11 || ProvaPolso.variante == 12 else { return }
-            try? await Task.sleep(for: .seconds(2.2))
-            if ProvaPolso.variante == 11 { guida = true } else { guidaNuova = true }
-        }
+        .navigationDestination(isPresented: $guida) { PaginaPolso<VistaGuidaOrologio>() }
+        .task { if ProvaPolso.variante == 12 { try? await Task.sleep(for: .seconds(2.2)); guida = true } }          // banco: la guida senza un luogo vero
         .task {
             if let o = await VistaVitalsOrologio.chiama(["ricordi": true]) { luoghi = LuogoSat.daRicordi(o); errore = false } else { errore = luoghi.isEmpty }
             caricato = true
@@ -208,85 +202,6 @@ struct VistaGuidaOrologio: View {
                 guida.ferma()
                 indietro()
             }
-        }
-        .task { await guida.aggiorna() }
-        .onAppear { bussola.accendi() }
-        .onDisappear { bussola.spegni() }
-    }
-
-    /// Come la bussola di TRACCIA al polso: il quadrante gira con il polso, la freccia punta il percorso.
-    private func disegna(_ gc: GraphicsContext, _ size: CGSize) {
-        let W = Double(size.width), H = Double(size.height)
-        let cx = W / 2, cy = H / 2, r = H * 0.42
-        let polso = (bussola.direzione ?? 0) * Double.pi / 180
-        let rilevamento = guida.dati.flatMap { $0.arrivato ? nil : $0.rilevamento }
-        let dir = ((rilevamento ?? 0) - (bussola.direzione ?? 0)) * Double.pi / 180
-        func pt(_ x: Double, _ y: Double) -> CGPoint { CGPoint(x: CGFloat(x), y: CGFloat(y)) }
-        let ciano = ColoriSat.ciano
-        gc.stroke(Path(ellipseIn: CGRect(x: cx - r, y: cy - r, width: r * 2, height: r * 2)), with: .color(ciano.opacity(0.35)), lineWidth: 1)
-        var tacche = Path()
-        for i in 0..<36 {
-            let a: Double = Double(i) / 36 * 2 * Double.pi - polso
-            let l: Double = i % 9 == 0 ? 7 : 3
-            tacche.move(to: pt(cx + sin(a) * r, cy - cos(a) * r))
-            tacche.addLine(to: pt(cx + sin(a) * (r - l), cy - cos(a) * (r - l)))
-        }
-        gc.stroke(tacche, with: .color(ciano.opacity(0.35)), lineWidth: 1)
-        let arancio = Color(red: 1.0, green: 0.706, blue: 0.353)          // #ffb45a
-        gc.draw(Text("N").font(.system(size: 8, weight: .bold, design: .monospaced)).foregroundStyle(arancio),
-                at: pt(cx + sin(-polso) * (r - 13), cy - cos(-polso) * (r - 13)), anchor: .center)
-        guard rilevamento != nil else { return }                       // senza guida (o arrivato), niente freccia
-        var freccia = Path()
-        freccia.move(to: pt(0, -r * 0.78))
-        freccia.addLine(to: pt(r * 0.28, r * 0.12))
-        freccia.addLine(to: pt(0, -r * 0.05))
-        freccia.addLine(to: pt(-r * 0.28, r * 0.12))
-        freccia.closeSubpath()
-        var g = gc
-        g.translateBy(x: CGFloat(cx), y: CGFloat(cy))
-        g.rotate(by: .radians(dir))
-        g.addFilter(.shadow(color: ciano, radius: 6))
-        g.fill(freccia, with: .color(ciano))
-    }
-}
-
-/// Banco: «dismiss» letto nel tasto, non nella pagina.
-private struct TastoFineGuida: View {
-    @Environment(\.dismiss) private var indietro
-    var body: some View {
-        TastoSat(testo: "FINE", destra: "›") {
-            WKInterfaceDevice.current().play(.click)
-            SuoniOrologio.tick()
-            GuidaPolso.condivisa.ferma()
-            indietro()
-        }
-    }
-}
-
-struct VistaGuidaNuova: View {
-    @ObservedObject private var guida = GuidaPolso.condivisa
-    @StateObject private var bussola = Bussola()
-
-    var body: some View {
-        SchermoPolso(titolo: "GUIDA") {
-            Canvas { gc, size in disegna(gc, size) }
-                .frame(maxWidth: .infinity).aspectRatio(4 / 3, contentMode: .fit)
-            if let g = guida.dati {
-                Text(g.arrivato ? "ARRIVATO" : Rotta.distanza(g.metri))
-                    .font(.system(size: 22, weight: .bold, design: .monospaced)).foregroundStyle(.white)
-                    .minimumScaleFactor(0.6).lineLimit(1)
-                Text(g.arrivato ? g.nome : "\(GuidaPolsoDati.freccia(g.svolta)) \(g.via)")
-                    .font(.system(size: 9)).foregroundStyle(ColoriSat.tenue).multilineTextAlignment(.center)
-            } else {
-                Text("—").font(.system(size: 22, weight: .bold, design: .monospaced)).foregroundStyle(.white)
-                if let motivo = guida.nonPartita {
-                    // decisione 39: perché la guida non è partita, nello stile degli avvisi di SATELLITE
-                    Text(motivo).font(.system(size: 10)).foregroundStyle(.orange).multilineTextAlignment(.center)
-                } else {
-                    Text("Nessuna guida").font(.system(size: 9)).foregroundStyle(ColoriSat.tenue)
-                }
-            }
-            TastoFineGuida()
         }
         .task { await guida.aggiorna() }
         .onAppear { bussola.accendi() }

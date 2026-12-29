@@ -178,6 +178,27 @@ extension View {
     func aperturaOrologio(_ titolo: String) -> some View { modifier(AperturaOrologio(titolo: titolo)) }
 }
 
+/// 30 dic: una pagina come la vede la pila di watchOS, cioè senza niente dentro. La pila, ogni volta che cambia qualcosa, rifà la pagina e
+/// la confronta con quella che c'è; appena acceso l'orologio SwiftUI non sa ancora confrontare una pagina che tiene qualcosa (stati, colori):
+/// le sembra sempre diversa, la ridisegna, la pila cambia, ricomincia, e l'app resta ferma anche per minuti (Vitals sul 44 mm). Vuota è sempre
+/// uguale. Vale per le pagine aperte con `isPresented:` e con NavigationLink, non per quelle con `item:`.
+protocol Apribile: View { init() }
+struct PaginaPolso<Dentro: Apribile>: View {
+    var body: some View { Dentro() }
+}
+extension VistaVitalsOrologio: Apribile {}
+extension VistaSentinellaOrologio: Apribile {}
+extension VistaGuidaOrologio: Apribile {}
+extension VistaOrganismoOrologio: Apribile {}
+extension VistaCuore: Apribile {}
+extension VistaTracciaOrologio: Apribile {}
+extension VistaRadarOrologio: Apribile {}
+extension VistaPrioritaOrologio: Apribile {}
+extension VistaGitHubOrologio: Apribile {}
+extension VistaSupabaseOrologio: Apribile {}
+extension VistaArchivioOrologio: Apribile {}
+extension VistaCostiOrologio: Apribile {}
+
 /// Un numero grande con l'etichetta, da polso.
 struct ValoreOrologio: View {
     let titolo: String
@@ -431,7 +452,7 @@ struct VistaMeteoOrologio: View {
 
     var body: some View {
         CorniceOrologio(titolo: "Meteo", pronto: meteo != nil || errore != nil) {
-            NavigationLink { VistaRadarOrologio() } label: { Label("Radar", systemImage: "cloud.rain") }   // build 22: RADAR
+            NavigationLink { PaginaPolso<VistaRadarOrologio>() } label: { Label("Radar", systemImage: "cloud.rain") }   // build 22: RADAR
             if let m = meteo {
                 let c = m.currentWeather
                 HStack(spacing: 10) {
@@ -505,7 +526,7 @@ struct VistaPostaOrologio: View {
 
     var body: some View {
         CorniceOrologio(titolo: "Email", pronto: posta != nil || errore != nil) {
-            NavigationLink { VistaPrioritaOrologio() } label: { Label("Priorità", systemImage: "exclamationmark.circle") }   // build 22: PRIORITÀ
+            NavigationLink { PaginaPolso<VistaPrioritaOrologio>() } label: { Label("Priorità", systemImage: "exclamationmark.circle") }   // build 22: PRIORITÀ
             if let posta {
                 let nonLette = posta.filter { !(($0["letta"] as? Bool) ?? true) }.count
                 // v267: SMISTA in piccolo, come le altre sezioni (la riga con l'ologramma e il numero)
