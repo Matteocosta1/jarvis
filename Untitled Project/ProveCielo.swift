@@ -82,11 +82,27 @@ extension RegistaTocco {
     private func nomeScelto() -> String { guard let s = scena, let a = s.sel else { return "-" }; return s.nomeDi(a) }
 
     private func chiudiOcchi() async {
+        let cera: Bool = regia?.acceso == true
         ganci?.chiudiSezioni()
-        await attendi(4) { self.ganci?.pila.voci.isEmpty == true }
-        let spento = await attendi(3) { self.regia?.acceso != true }
-        if spento == nil { esito("cielo-spento-chiudendo", ["ok": false, "errore": "Occhi chiusi da 3 secondi e il cielo è ancora acceso"]) }
+        await guardaChiusura(cera ? "tutto insieme" : nil)
         await dormi(0.4)
+    }
+    /// Mentre la pagina scende: il cielo si spegne, e l'app non si ferma mai (nel giro delle 18:05 restava ferma un secondo, più volte: si chiedeva lo
+    /// schermo a una pagina già scesa).
+    private func guardaChiusura(_ come: String?) async {
+        let t0 = CACurrentMediaTime()
+        var ultimo = t0, buco = 0.0, vuota: Double?, spento: Double?
+        while CACurrentMediaTime() - t0 < 5 {
+            let t = CACurrentMediaTime()
+            buco = max(buco, t - ultimo)
+            ultimo = t
+            if vuota == nil, ganci?.pila.voci.isEmpty == true { vuota = t - t0 }
+            if spento == nil, regia?.acceso != true { spento = t - t0 }
+            if vuota != nil, spento != nil, t - t0 > 1.2 { break }
+            await dormi(0.008)
+        }
+        guard let come else { return }
+        esito("cielo-chiusura", ["ok": vuota != nil && spento != nil && buco < 0.3, "come": come, "chiusa-ms": ms(vuota), "spento-ms": ms(spento), "fermo-ms": ms(buco)])
     }
 
     /// Il permesso della fotocamera iOS lo chiede una volta sola: prima, così l'apertura si misura pulita. Non si aspetta mai all'infinito.
@@ -121,11 +137,38 @@ extension RegistaTocco {
         case "voce": await aVoceNelCielo()
         case "scimmia": await scimmia()
         case "dietro": await dietroUnAltra()
+        case "fine": await fine()
         default: segna("I", "pezzo sconosciuto " + quale)
         }
         lavoroDelCielo("cielo-lavoro-" + quale)
         await chiudiOcchi()
         RegiaCielo.sposta = 0
+    }
+
+    /// Dopo aver portato il disegno su un filo a parte: tutto quello che poteva cambiare.
+    private func fine() async {
+        guard let p = pannello, let g = ganci else { return }
+        await comanda(["foto": "cielo-1-aperto"])
+        await ditoSulCielo()
+        scena?.vai(135, 42)
+        regia?.apri(.stelle)
+        await attendi(3) { p.aperto && p.pieno == .stelle }
+        await dormi(0.6)
+        await comanda(["foto": "cielo-4-stelle"])
+        await dietroUnAltra()
+        // chiusi a voce col cielo acceso
+        await zitto()
+        let presa: Bool = g.jarvis.comandoScritto("chiudi gli occhi")
+        await guardaChiusura(presa ? "a voce" : "a voce, frase non presa")
+        await riapre()
+        // dalla X
+        if await apriCielo("mostrami i pianeti", "cielo-apre-3") {
+            await dormi(1)
+            let x = await censisci("cielo-x")
+            if let r = tasto(x, "Chiudi") { await tocco(centro(r)); await guardaChiusura("dalla X") } else { esito("cielo-chiusura", ["ok": false, "come": "dalla X", "errore": "X non trovata"]) }
+        }
+        // di corsa, col dito ancora in volo
+        if await apriCielo("dov'è Saturno?", "cielo-apre-4") { await dormi(0.2) }
     }
 
     // MARK: tutto il giro
