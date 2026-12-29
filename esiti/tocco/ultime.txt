@@ -1,40 +1,40 @@
-3421.5271 T su 257.7 162.3 arrivato 3421.6481
-3421.6482 M 4
-3421.8340 F 406
-3421.8341 B 337 libsystem_kernel.dylib`__psynch_cvwait < libsystem_pthread.dylib`_pthread_cond_wait < Metal`-[_MTLCommandBuffer waitUntilScheduled] < RenderBox`_ZN2RB11RenderFrameD2Ev < RenderBox`__38-[RBLayer displayWithBounds:callback:]_block_invoke.27 < libdispatch.dylib`_dispatch_client_callout < libdispatch.dylib`_dispatch_lane_barrier_sync_invoke_and_complete < RenderBox`-[RBLayer displayWithBounds:callback:] < RenderBox`-[RBLayer display] < QuartzCore`_ZN2CA5Layer28layout_and_display_if_neededEPNS_11TransactionE < QuartzCore`_ZN2CA7Context18commit_transactionEPNS_11TransactionEdPd < QuartzCore`_ZN2CA11Transaction6commitEv < QuartzCore`_ZN2CA11Transaction5flushEv < QuartzCore`_ZN2CA11Transaction25flush_as_runloop_observerEb < UIKitCore`_UIApplicationFlushCATransaction < UIKitCore`__setupUpdateSequence_block_invoke_2 < UIKitCore`_UIUpdateSequenceRunNext < UIKitCore`schedulerStepScheduledMainSectionContinue < UpdateCycle`_ZN2UC10DriverCore18continueProcessingEv < CoreFoundation`__CFRUNLOOP_IS_CALLING_OUT_TO_A_SOURCE0_PERFORM_FUNCTION__ < CoreFoundation`__CFRunLoopDoSource0 < CoreFoundation`__CFRunLoopDoSources0 < CoreFoundation`__CFRunLoopRun < CoreFoundation`_CFRunLoopRunSpecificWithOptions < GraphicsServices`GSEventRunModal < UIKitCore`UIApplicationMain < SwiftUI`$s7SwiftUI17KitRendererCommon33_ACC2C5639A7D76F611E170E831FCA491LLys5NeverOyXlXpFAESpySpys4Int8VGSgGXEfU_ < SwiftUI`$s7SwiftUI6runAppys5NeverOxAA0D0RzlF < SwiftUI`$s7SwiftUI3AppPAAE4mainyyFZ < Untitled Project.debug.dylib`$s16Untitled_Project9JarvisAppV5$mainyyFZ < Untitled Project.debug.dylib`__debug_main_executable_dylib_entry_point < dyld`dyld-internal < 0x1048f5e80
-3421.8339 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezOcchi n3 navnormale bor0.00 P2.00 riv0.00 ks0 si0 fa105,0
-3421.8586 G fascia -1 riceve? accesa true spenta false rett (359.8500000000001, 119.16666666666666, 38.0, 105.18465914023201) dito (260.3333333333333, 768.6666666666666) dentro false foglio false stato 0
-3421.8590 G fascia 1 riceve? accesa false spenta false rett (0.0, 0.0, 0.0, 0.0) dito (260.3333333333333, 768.6666666666666) dentro false foglio false stato 0
-3421.8495 T giu 260.3 768.7 arrivato 3421.8616
-3421.9495 T su 260.3 768.7 arrivato 3421.9906
-3421.9907 M 0
-3421.9920 P tick
-3422.1567 F 289
-3422.1854 I fermata alla mossa 141
-3422.4461 G fascia -1 riceve? accesa true spenta false rett (359.8500000000001, 119.16666666666666, 38.0, 105.18465914023201) dito (200.33333333333331, 575.0) dentro false foglio false stato 0
-3422.4466 G fascia 1 riceve? accesa false spenta false rett (0.0, 0.0, 0.0, 0.0) dito (200.33333333333331, 575.0) dentro false foglio false stato 0
-3422.2458 T giu 200.3 575.0 arrivato 3422.4495
-3422.4626 F 261
-3422.5185 F 56
-3422.5687 F 50
-3422.6856 F 52
-3422.7291 T su 79.3 610.3 arrivato 3422.7430
-3422.7431 M 12
-3422.7439 P tick
-3422.7676 F 50
-3422.8339 F 66
-3422.9172 F 49
-3423.0006 F 64
-3423.0314 G fascia -1 riceve? accesa true spenta false rett (359.8500000000001, 119.16666666666666, 38.0, 105.18465914023201) dito (73.33333333333333, 407.3333333333333) dentro false foglio false stato 0
-3423.0314 G fascia 1 riceve? accesa false spenta false rett (0.0, 0.0, 0.0, 0.0) dito (73.33333333333333, 407.3333333333333) dentro false foglio false stato 0
-3423.0175 T giu 73.3 407.3 arrivato 3423.0326
-3423.0842 T su 73.3 407.3 arrivato 3423.1189
-3423.1190 M 0
-3423.1292 F 95
-3423.2081 F 79
-3423.2672 F 59
-3423.3673 F 81
-3423.4857 G fascia -1 riceve? accesa true spenta false rett (359.8500000000001, 119.16666666666666, 38.0, 105.18465914023201) dito (345.66666666666663, 274.3333333333333) dentro false foglio false stato 0
-3423.4861 G fascia 1 riceve? accesa false spenta false rett (0.0, 0.0, 0.0, 0.0) dito (345.66666666666663, 274.3333333333333) dentro false foglio false stato 0
-3423.4461 T giu 345.7 274.3 arrivato 3423.4888
-3423.5745 F 207
+3477.0342 F 49
+3477.2304 F 178
+3477.2303 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 navnormale bor0.00 P2.00 riv0.00 ks0 si0 fa105,230
+3477.4006 F 170
+3477.5173 F 82
+3477.5844 F 67
+3477.6339 F 50
+3477.7006 F 67
+3477.7839 F 66
+3477.9172 F 117
+3478.0339 F 117
+3478.8139 E {"chiusa-ms":0,"come":"tutto insieme","fermo-ms":117,"ok":true,"prova":"cielo-chiusura","spento-ms":449}
+3479.2684 F 68
+3479.5035 F 235
+3479.5035 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezOcchi n1 navnormale bor0.00 P2.00 riv0.00 ks0 si0 fa105,230
+3479.6215 F 118
+3479.7005 F 79
+3479.8137 F 113
+3479.9174 F 104
+3480.0174 F 100
+3480.1015 F 84
+3480.1920 F 90
+3480.1920 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezOcchi n1 navnormale bor0.00 P2.00 riv0.00 ks0 si0 fa105,0
+3480.3350 F 143
+3480.4202 F 85
+3480.4673 F 47
+3480.6202 F 86
+3480.8173 F 100
+3480.9343 E {"a-mano":true,"agganciato":"Orione","apertura-ms":649,"bussola":false,"dalla-frase-ms":1068,"frase":"dov'è Giove?","ok":true,"presa":true,"prova":"cielo-libera-dopo"}
+3480.9840 F 47
+3481.6339 F 48
+3481.6454 V [seguito] Ecco Giove, Sir, nel Leone.
+3481.6839 F 50
+3482.4005 F 50
+3482.7312 E {"alla-fine":"Giove","fermate-ms":[301,312,405,357,300,323],"gesti":249,"numeri-rotti":0,"ok":false,"prova":"cielo-libera","riaperto":2,"tornato-davanti":2}
+3482.8087 F 91
+3482.8087 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 navnormale bor0.00 P2.00 riv0.00 ks0 si0 fa105,230
+3483.9392 E {"chiusa-ms":102,"come":"tutto insieme","fermo-ms":102,"ok":true,"prova":"cielo-chiusura","spento-ms":754}
+3484.3425 I finita cielo-incroci in 497.3 s, fotogrammi 86742
+3484.3432 I fine

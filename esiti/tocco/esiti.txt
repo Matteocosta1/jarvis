@@ -245,3 +245,13 @@
 3356.8130 I fermata alla mossa 13
 3395.2897 I fermata alla mossa 83
 3422.1854 I fermata alla mossa 141
+3438.7629 I fermata alla mossa 177
+3439.3825 I fermata alla mossa 178
+3468.0820 I fermata alla mossa 231
+3478.8139 E {"chiusa-ms":0,"come":"tutto insieme","fermo-ms":117,"ok":true,"prova":"cielo-chiusura","spento-ms":449}
+3480.9343 E {"a-mano":true,"agganciato":"Orione","apertura-ms":649,"bussola":false,"dalla-frase-ms":1068,"frase":"dov'è Giove?","ok":true,"presa":true,"prova":"cielo-libera-dopo"}
+3481.6454 V [seguito] Ecco Giove, Sir, nel Leone.
+3482.7312 E {"alla-fine":"Giove","fermate-ms":[301,312,405,357,300,323],"gesti":249,"numeri-rotti":0,"ok":false,"prova":"cielo-libera","riaperto":2,"tornato-davanti":2}
+3483.9392 E {"chiusa-ms":102,"come":"tutto insieme","fermo-ms":102,"ok":true,"prova":"cielo-chiusura","spento-ms":754}
+3484.3425 I finita cielo-incroci in 497.3 s, fotogrammi 86742
+3484.3432 I fine
