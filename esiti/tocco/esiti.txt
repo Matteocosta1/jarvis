@@ -13,3 +13,39 @@
 1465.4250 E {"chiesta":[0,-25],"fatta":[-0,-15],"in":0.20000000000000001,"ok":true,"prova":"cielo-trascina"}
 1466.6069 E {"chiesta":[170,10],"fatta":[159.30000000000001,13],"in":0.12,"ok":true,"prova":"cielo-trascina"}
 1470.4264 E {"col-dito":39.700000000000003,"ok":true,"poi-fermo":true,"prova":"cielo-lancio","scivola":15.9,"verso":-1}
+1474.2725 E {"col-dito":39.100000000000001,"ok":true,"poi-fermo":true,"prova":"cielo-lancio","scivola":18.199999999999999,"verso":1}
+1476.0722 E {"ancora":0,"ok":true,"prova":"cielo-ferma"}
+1480.2324 E {"alzo":-12,"ok":true,"prova":"cielo-limite","verso":"in basso"}
+1484.4602 E {"alzo":89,"ok":true,"prova":"cielo-limite","verso":"in alto"}
+1491.0169 E {"comando-acceso":false,"davanti":"Occhi","fermo":true,"fotogrammi-dopo":30,"fotogrammi-prima":1799,"in-pausa":true,"ok":true,"prova":"cielo-dietro","torna-ms":509}
+1492.7514 E {"chiusa-ms":130,"come":"a voce","fermo-ms":131,"ok":true,"prova":"cielo-chiusura","spento-ms":933}
+1494.7447 E {"a-mano":true,"agganciato":"Orione","apertura-ms":752,"bussola":false,"dalla-frase-ms":1239,"frase":"guarda il cielo","ok":true,"presa":true,"prova":"cielo-riapre-1"}
+1494.7455 V [seguito] Orione, Sir. Le tre stelle in fila sono la sua cintura.
+1500.2966 E {"a-mano":true,"agganciato":"Orione","apertura-ms":701,"bussola":false,"dalla-frase-ms":1048,"frase":"dov'è Giove?","ok":true,"presa":true,"prova":"cielo-riapre-2"}
+1501.0643 V [seguito] Ecco Giove, Sir, nel Leone.
+1503.5773 E {"acceso":true,"agganciato":"Giove","occhi-aperti":true,"ok":true,"prova":"cielo-riapre"}
+1503.5785 E {"ms":0,"ok":true,"prova":"cielo-in-memoria"}
+1504.7851 E {"chiusa-ms":171,"come":"tutto insieme","fermo-ms":171,"ok":true,"prova":"cielo-chiusura","spento-ms":835}
+1509.0267 E {"acceso":false,"comando":false,"ok":true,"prova":"cielo-chiuso-di-corsa","resta":false,"schermo-sveglio":false}
+1512.6457 E {"a-mano":true,"agganciato":"Orione","apertura-ms":715,"bussola":false,"dalla-frase-ms":1261,"frase":"mostrami i pianeti","ok":true,"presa":true,"prova":"cielo-apre-3"}
+1512.8174 V [seguito] Adesso in cielo, Sir: Giove e Saturno.
+1515.5538 E {"chiusa-ms":0,"come":"dalla X","fermo-ms":119,"ok":true,"prova":"cielo-chiusura","spento-ms":0}
+1517.1973 E {"a-mano":true,"agganciato":"Orione","apertura-ms":673,"bussola":false,"dalla-frase-ms":968,"frase":"dov'è Saturno?","ok":true,"presa":true,"prova":"cielo-apre-4"}
+1517.4368 E {"atteso-ms":16.670000000000002,"fotogrammi":2288,"fra-uno-e-l-altro-99-ms":88.109999999999999,"fra-uno-e-l-altro-meta-ms":16.670000000000002,"lavoro-99-ms":7.5800000000000001,"lavoro-max-ms":10.779999999999999,"lavoro-meta-ms":3.04,"ok":true,"prova":"cielo-lavoro-fine"}
+1518.0151 V [seguito] Ecco Saturno, Sir, nella Balena.
+1518.6443 E {"chiusa-ms":123,"come":"tutto insieme","fermo-ms":123,"ok":true,"prova":"cielo-chiusura","spento-ms":907}
+1519.0681 I finita cielo-fine in 78.9 s, fotogrammi 3429
+1519.0688 I prova cielo-fuori
+1520.7439 E {"a-mano":true,"agganciato":"Orione","apertura-ms":653,"bussola":false,"dalla-frase-ms":1020,"frase":"guarda il cielo","ok":true,"presa":true,"prova":"cielo-apre"}
+1520.7935 V [seguito] Orione, Sir. Le tre stelle in fila sono la sua cintura.
+1523.0786 R comando 38: errore: comando sconosciuto;
+1525.2939 E {"agganciato":"Betelgeuse","fermato":false,"fotogrammi-dopo":62,"girato":12.699999999999999,"giro":0,"ok":false,"pannello":false,"prima":"Betelgeuse","prova":"cielo-fuori-e-dentro","schermo-sveglio":true,"torna-ms":0}
+1526.9117 R comando 41: errore: comando sconosciuto;
+1529.0955 E {"agganciato":"-","fermato":false,"fotogrammi-dopo":63,"girato":12.699999999999999,"giro":1,"ok":false,"pannello":true,"prima":"-","prova":"cielo-fuori-e-dentro","schermo-sveglio":true,"torna-ms":0}
+1530.1466 R comando 43: errore: comando sconosciuto;
+1532.3902 E {"agganciato":"Betelgeuse","fermato":false,"fotogrammi-dopo":63,"girato":12.699999999999999,"giro":2,"ok":false,"pannello":false,"prima":"Betelgeuse","prova":"cielo-fuori-e-dentro","schermo-sveglio":true,"torna-ms":0}
+1534.5929 V [seguito] Ecco Orione, Sir.
+1535.1845 E {"agganciato":"Orione","fermo-max-ms":83,"ms":484,"ok":true,"prova":"cielo-poca-memoria"}
+1535.7068 E {"atteso-ms":16.670000000000002,"fotogrammi":740,"fra-uno-e-l-altro-99-ms":52.049999999999997,"fra-uno-e-l-altro-meta-ms":16.670000000000002,"lavoro-99-ms":4.1600000000000001,"lavoro-max-ms":6.75,"lavoro-meta-ms":1.4299999999999999,"ok":true,"prova":"cielo-lavoro-fuori"}
+1536.9170 E {"chiusa-ms":142,"come":"tutto insieme","fermo-ms":142,"ok":true,"prova":"cielo-chiusura","spento-ms":891}
+1537.3302 I finita cielo-fuori in 18.3 s, fotogrammi 4344
