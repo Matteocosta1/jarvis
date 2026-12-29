@@ -1,0 +1,24 @@
+total 4024
+drwxr-xr-x  23 runner  wheel     736 Dec 29 09:01 .
+drwxrwxrwt  20 root    wheel     640 Dec 29 09:01 ..
+-rw-r--r--   1 runner  wheel   10446 Dec 29 09:00 censimento-cielofoto-aperto.json
+-rw-r--r--   1 runner  wheel   14908 Dec 29 09:00 censimento-cielofoto-costellazioni.json
+-rw-r--r--   1 runner  wheel   12282 Dec 29 09:00 censimento-cielofoto-eventi.json
+-rw-r--r--   1 runner  wheel   10959 Dec 29 09:01 censimento-cielofoto-mito.json
+-rw-r--r--   1 runner  wheel   12682 Dec 29 09:00 censimento-cielofoto-pianeti.json
+-rw-r--r--   1 runner  wheel   10762 Dec 29 09:01 censimento-cielofoto-posizione.json
+-rw-r--r--   1 runner  wheel   13179 Dec 29 09:00 censimento-cielofoto-satelliti.json
+-rw-r--r--   1 runner  wheel   13456 Dec 29 09:00 censimento-cielofoto-stelle.json
+-rw-r--r--   1 runner  wheel       4 Dec 29 09:01 fine.txt
+-rw-r--r--   1 runner  wheel  207667 Dec 29 09:00 foto-cielofoto-aperto.jpg
+-rw-r--r--   1 runner  wheel  240242 Dec 29 09:00 foto-cielofoto-costellazioni.jpg
+-rw-r--r--   1 runner  wheel  239441 Dec 29 09:00 foto-cielofoto-eventi.jpg
+-rw-r--r--   1 runner  wheel  229921 Dec 29 09:01 foto-cielofoto-mito.jpg
+-rw-r--r--   1 runner  wheel  191882 Dec 29 09:00 foto-cielofoto-pianeti.jpg
+-rw-r--r--   1 runner  wheel  222383 Dec 29 09:01 foto-cielofoto-posizione.jpg
+-rw-r--r--   1 runner  wheel  197132 Dec 29 09:00 foto-cielofoto-satelliti.jpg
+-rw-r--r--   1 runner  wheel  202779 Dec 29 09:00 foto-cielofoto-stelle.jpg
+-rw-r--r--   1 runner  wheel  171601 Dec 29 09:00 foto-inizio.jpg
+-rw-r--r--   1 runner  wheel      10 Dec 29 08:59 prove.txt
+-rw-r--r--   1 runner  wheel     753 Dec 29 09:01 robot.log
+-rw-r--r--   1 runner  wheel   10928 Dec 29 09:01 spia.log

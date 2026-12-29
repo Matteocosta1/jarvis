@@ -1,0 +1,40 @@
+1393.9175 F 82
+1393.9592 E {"cerchi":7,"cerchi-da":1120,"cima":860.5,"dentro":true,"dove":"Pianeti","ok":false,"prova":"cielo-posti","scheda-fino-a":336,"tasti":7,"ultima-cella":1180}
+1393.9991 F 47
+1394.2339 F 65
+1394.7839 F 83
+1395.3009 F 67
+1395.4005 F 100
+1395.4435 E {"cerchi":7,"cerchi-da":1120,"cima":860.5,"dentro":true,"dove":"Satelliti","ok":true,"prova":"cielo-posti","scheda-fino-a":336,"tasti":7,"ultima-cella":1097.5}
+1395.5006 F 65
+1396.5743 F 74
+1396.6595 F 85
+1396.7022 E {"cerchi":7,"cerchi-da":1120,"cima":860.5,"dentro":true,"dove":"Costellazioni","ok":true,"prova":"cielo-posti","scheda-fino-a":336,"tasti":7,"ultima-cella":1097.5}
+1396.7546 F 69
+1397.8505 F 48
+1397.9172 F 67
+1397.9388 E {"cerchi":7,"cerchi-da":1120,"cima":860.5,"dentro":true,"dove":"Eventi","ok":true,"prova":"cielo-posti","scheda-fino-a":336,"tasti":7,"ultima-cella":1097.5}
+1398.0172 F 83
+1398.6173 F 49
+1399.0927 F 59
+1399.1672 F 66
+1399.1944 E {"cerchi":7,"cerchi-da":1120,"cima":860.5,"dentro":true,"dove":"Posizione","ok":false,"prova":"cielo-posti","scheda-fino-a":336,"tasti":7,"ultima-cella":1180}
+1400.2787 F 62
+1400.3338 F 50
+1400.3597 E {"cerchi":7,"cerchi-da":1120,"cima":860.5,"dentro":true,"dove":"Mito","ok":false,"prova":"cielo-posti","scheda-fino-a":336,"tasti":7,"ultima-cella":1180}
+1400.4360 G fascia -1 riceve? accesa true spenta false rett (796.0, 60.25, 38.0, 210.0) dito (500.5, 665.5) dentro false foglio false stato 0
+1400.4362 G fascia 1 riceve? accesa false spenta false rett (0.0, 0.0, 0.0, 0.0) dito (500.5, 665.5) dentro false foglio false stato 0
+1400.3803 T giu 500.5 665.5 arrivato 1400.4419
+1400.4428 F 92
+1400.5842 F 83
+1400.6672 F 50
+1400.9294 T su 333.5 665.5 arrivato 1400.9342
+1400.9343 M 14
+1401.5725 E {"girato":12.4,"ok":true,"prova":"cielofoto-dito","schermo":[834,1210]}
+1401.6355 F 81
+1401.6355 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa210,232
+1401.7339 F 98
+1401.9505 F 165
+1402.0340 F 66
+1402.0442 I finita cielofoto in 20.4 s, fotogrammi 1226
+1402.0445 I fine
