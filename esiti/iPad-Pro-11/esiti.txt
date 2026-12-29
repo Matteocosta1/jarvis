@@ -1,0 +1,16 @@
+1372.9940 I regista partito
+1381.0134 E {"angoli":[2.3561944901923448,2.5446900494077322,2.7331856086231197,2.9216811678385071,3.1101767270538945,3.2986722862692819,3.7384952577718527,3.9269908169872401,4.1154863762026279,4.3039819354180153,4.4924774946334027,4.9323004661359739,5.1207960253513614,5.3092915845667488,5.4977871437821362,5.6862827029975236,6.1261056745000948,6.3146012337154822,6.5030967929308696,6.691592352146257,6.8800879113616444,7.0685834705770318,7.476990515543708,7.6654860747590954,7.8539816339744828,8.0424771931898711,8.2309727524052576],"bassa":[10,397,212,152],"chat":[584.75,1126],"corona":[0,116.25,834,372],"dock":[645,56,173,34.5],"fasciaAlta":[796,92.25,38,210],"fasciaPagine":[0,357,64,232],"fila":[655.75,677.5,699.5,721.5,743.75,765.5,785.75,806.75],"lato":372,"nomi":["Diario","Confidente","Vitals","Sonno","Cuore","Trainer","Briefing","Meteo","Email","Messaggi","Spesa","Occhi","Cucina","Scanner","Shazam","Foto","Ricordi","Interprete","Browser","Serata","Telefono","LiDAR","Sentinella","Profiler","Wiretap","Satellite","Bea"],"prova":"geometria","schermo":[834,1210],"sicura":[32,20],"sottoIcone":90.25}
+1381.6522 I prova cielofoto
+1389.0938 E {"a-mano":true,"agganciato":"Orione","apertura-ms":1526,"bussola":false,"dalla-frase-ms":1627,"frase":"guarda il cielo","ok":true,"presa":true,"prova":"cielofoto-apre"}
+1389.1158 V [seguito] Orione, Sir. Le tre stelle in fila sono la sua cintura.
+1391.2811 E {"cerchi":7,"cerchi-da":1120,"cima":954.5,"dentro":true,"dove":"chiuso","ok":false,"prova":"cielo-posti","scheda-fino-a":336,"tasti":7,"ultima-cella":1180}
+1392.4884 E {"cerchi":7,"cerchi-da":1120,"cima":860.5,"dentro":true,"dove":"Stelle","ok":true,"prova":"cielo-posti","scheda-fino-a":336,"tasti":7,"ultima-cella":1097.5}
+1393.9592 E {"cerchi":7,"cerchi-da":1120,"cima":860.5,"dentro":true,"dove":"Pianeti","ok":false,"prova":"cielo-posti","scheda-fino-a":336,"tasti":7,"ultima-cella":1180}
+1395.4435 E {"cerchi":7,"cerchi-da":1120,"cima":860.5,"dentro":true,"dove":"Satelliti","ok":true,"prova":"cielo-posti","scheda-fino-a":336,"tasti":7,"ultima-cella":1097.5}
+1396.7022 E {"cerchi":7,"cerchi-da":1120,"cima":860.5,"dentro":true,"dove":"Costellazioni","ok":true,"prova":"cielo-posti","scheda-fino-a":336,"tasti":7,"ultima-cella":1097.5}
+1397.9388 E {"cerchi":7,"cerchi-da":1120,"cima":860.5,"dentro":true,"dove":"Eventi","ok":true,"prova":"cielo-posti","scheda-fino-a":336,"tasti":7,"ultima-cella":1097.5}
+1399.1944 E {"cerchi":7,"cerchi-da":1120,"cima":860.5,"dentro":true,"dove":"Posizione","ok":false,"prova":"cielo-posti","scheda-fino-a":336,"tasti":7,"ultima-cella":1180}
+1400.3597 E {"cerchi":7,"cerchi-da":1120,"cima":860.5,"dentro":true,"dove":"Mito","ok":false,"prova":"cielo-posti","scheda-fino-a":336,"tasti":7,"ultima-cella":1180}
+1401.5725 E {"girato":12.4,"ok":true,"prova":"cielofoto-dito","schermo":[834,1210]}
+1402.0442 I finita cielofoto in 20.4 s, fotogrammi 1226
+1402.0445 I fine

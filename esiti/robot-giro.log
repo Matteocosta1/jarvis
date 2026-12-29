@@ -1,0 +1,79 @@
+Command line invocation:
+    /Applications/Xcode_27.1.app/Contents/Developer/usr/bin/xcodebuild test-without-building -project robot/Dito.xcodeproj -scheme Dito -destination id=2DA1E10B-1540-498E-8551-C4B04E1BC937 -derivedDataPath ddRobot
+
+2026-12-29 08:48:24.400 xcodebuild[18868:59231] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+2026-12-29 08:48:26.693016+0000 Dito-Runner[19362:60379] [Default] Running tests...
+    t =      nans Interface orientation changed to Portrait
+Test Suite 'All tests' started at 2026-12-29 08:48:32.559.
+Test Suite 'Dito.xctest' started at 2026-12-29 08:48:32.560.
+Test Suite 'DitoRobot' started at 2026-12-29 08:48:32.560.
+Test Case '-[DitoRobot testRobot]' started.
+    t =     0.00s Start Test at 2026-12-29 08:48:32.565
+    t =     0.41s Set Up
+objc[19362]: Class UIAccessibilityLoaderWebShared is implemented in both /private/var/run/com.apple.security.cryptexd/mnt/com.apple.iPhoneOS.SimulatorRuntime-v24.2.8117.0.GfudVx/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 27.2.simruntime/Contents/Resources/RuntimeRoot/System/Library/AccessibilityBundles/WebCore.axbundle/WebCore (0x108428310) and /private/var/run/com.apple.security.cryptexd/mnt/com.apple.iPhoneOS.SimulatorRuntime-v24.2.8117.0.GfudVx/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 27.2.simruntime/Contents/Resources/RuntimeRoot/System/Library/AccessibilityBundles/WebKit.axbundle/WebKit (0x107fac398). This may cause spurious casting failures and mysterious crashes. One of the duplicates must be removed or renamed.
+    t =     0.48s Open it.discosizer.jarvis
+    t =     0.48s     Launch it.discosizer.jarvis
+    t =     0.69s         Setting up automation session
+    t =    10.20s Waiting 1.5s for Alert (First Match) to exist
+    t =    11.26s     Checking `Expect predicate `existsNoRetry == 1` for object Alert (First Match)`
+    t =    11.26s         Checking existence of `Alert (First Match)`
+    t =    11.39s Find the Alert (First Match)
+    t =    12.50s Waiting 0.8s for Alert (First Match) to exist
+    t =    13.31s     Checking existence of `Alert (First Match)`
+    t =    13.38s Collecting debug information to assist test failure triage
+    t =    13.38s     Requesting snapshot of accessibility hierarchy for app with pid 4324
+    t =    16.65s Waiting 1.5s for Alert (First Match) to exist
+    t =    17.75s     Checking `Expect predicate `existsNoRetry == 1` for object Alert (First Match)`
+    t =    17.75s         Checking existence of `Alert (First Match)`
+    t =    17.77s Find the Alert (First Match)
+    t =    18.69s Waiting 0.8s for Alert (First Match) to exist
+    t =    19.50s     Checking existence of `Alert (First Match)`
+    t =    19.55s Collecting debug information to assist test failure triage
+    t =    19.55s     Requesting snapshot of accessibility hierarchy for app with pid 4324
+    t =   118.29s Find the Application 'it.discosizer.jarvis'
+    t =   124.30s Find the Application 'it.discosizer.jarvis'
+    t =   125.53s Find the Application 'it.discosizer.jarvis'
+    t =   126.80s Find the Application 'it.discosizer.jarvis'
+    t =   128.12s Find the Application 'it.discosizer.jarvis'
+    t =   129.31s Find the Application 'it.discosizer.jarvis'
+    t =   130.60s Find the Application 'it.discosizer.jarvis'
+    t =   131.95s Find the Application 'it.discosizer.jarvis'
+    t =   133.19s Find the Application 'it.discosizer.jarvis'
+    t =   134.04s Find the Application 'it.discosizer.jarvis'
+    t =   134.89s Find the Application 'it.discosizer.jarvis'
+    t =   136.70s Find the Application 'it.discosizer.jarvis'
+    t =   140.12s Find the Application 'it.discosizer.jarvis'
+    t =   141.73s Find the Application 'it.discosizer.jarvis'
+    t =   143.20s Find the Application 'it.discosizer.jarvis'
+    t =   144.97s Find the Application 'it.discosizer.jarvis'
+    t =   146.79s Find the Application 'it.discosizer.jarvis'
+    t =   148.80s Find the Application 'it.discosizer.jarvis'
+    t =   150.58s Find the Application 'it.discosizer.jarvis'
+    t =   153.30s Find the Application 'it.discosizer.jarvis'
+    t =   154.49s Find the Application 'it.discosizer.jarvis'
+    t =   176.03s Find the Application 'it.discosizer.jarvis'
+    t =   263.78s Find the Application 'it.discosizer.jarvis'
+    t =   270.88s Find the Application 'it.discosizer.jarvis'
+    t =   278.14s Find the Application 'it.discosizer.jarvis'
+    t =   279.29s Find the Application 'it.discosizer.jarvis'
+    t =   290.56s Tear Down
+Test Case '-[DitoRobot testRobot]' passed (292.575 seconds).
+Test Suite 'DitoRobot' passed at 2026-12-29 08:53:25.140.
+	 Executed 1 test, with 0 failures (0 unexpected) in 292.575 (292.580) seconds
+Test Suite 'Dito.xctest' passed at 2026-12-29 08:53:25.141.
+	 Executed 1 test, with 0 failures (0 unexpected) in 292.575 (292.581) seconds
+Test Suite 'All tests' passed at 2026-12-29 08:53:25.141.
+	 Executed 1 test, with 0 failures (0 unexpected) in 292.575 (292.582) seconds
+2026-12-29 08:53:25.314 xcodebuild[18868:59231] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+2026-12-29 08:53:25.315 xcodebuild[18868:59231] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+2026-12-29 08:53:25.317 xcodebuild[18868:59231] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+2026-12-29 08:53:25.731 xcodebuild[18868:59231] [MT] IDETestOperationsObserverDebug: 302.158 elapsed -- Testing started completed.
+2026-12-29 08:53:25.731 xcodebuild[18868:59231] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-29 08:53:25.731 xcodebuild[18868:59231] [MT] IDETestOperationsObserverDebug: 302.158 sec, +302.158 sec -- end
+
+Test session results, code coverage, and logs:
+	/Users/runner/work/jarvis/jarvis/ddRobot/Logs/Test/Test-Dito-2026.12.29_08-48-23-+0000.xcresult
+
+** TEST EXECUTE SUCCEEDED **
+
+Testing started
