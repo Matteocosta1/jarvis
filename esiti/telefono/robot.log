@@ -1,0 +1,70 @@
+943.523 neutro XCUIApplicationProcess waitForQuiescenceIncludingAnimationsIdle:isPreEvent: v24@0:8B16B20
+943.528 neutro XCUIApplicationProcess waitForQuiescenceIncludingAnimationsIdle:usingActivity:isPreEvent: v28@0:8B16B20B24
+943.533 neutro XCUIApplication _waitForQuiescence v16@0:8
+943.551 neutro XCUIApplication _waitForQuiescenceAsPreEvent: v20@0:8B16
+943.561 neutro XCAXClient_iOS waitForQuiescenceOnAllForegroundApplicationsAsPreEvent: v20@0:8B16
+943.563 neutralizzati 5
+943.570 lancio l'app
+947.253 app lanciata
+952.703 avviso «“Jarvis” Would Like to Send You Notifications» → Allow
+959.761 comando 3: errore: Interrupting test
+1017.800 aspetto il comando 4, app in stato 4
+1077.800 aspetto il comando 4, app in stato 4
+1137.801 aspetto il comando 4, app in stato 4
+1197.802 aspetto il comando 4, app in stato 4
+1257.803 aspetto il comando 4, app in stato 4
+1317.806 aspetto il comando 4, app in stato 4
+1377.808 aspetto il comando 4, app in stato 4
+1437.809 aspetto il comando 4, app in stato 4
+1497.810 aspetto il comando 4, app in stato 4
+1557.811 aspetto il comando 4, app in stato 4
+1617.814 aspetto il comando 4, app in stato 4
+1677.816 aspetto il comando 4, app in stato 4
+1737.819 aspetto il comando 4, app in stato 4
+1797.822 aspetto il comando 4, app in stato 4
+1857.824 aspetto il comando 4, app in stato 4
+1917.825 aspetto il comando 4, app in stato 4
+1977.826 aspetto il comando 4, app in stato 4
+2037.829 aspetto il comando 4, app in stato 4
+2097.830 aspetto il comando 4, app in stato 4
+2157.832 aspetto il comando 4, app in stato 4
+2217.834 aspetto il comando 4, app in stato 4
+2277.836 aspetto il comando 4, app in stato 4
+2337.837 aspetto il comando 4, app in stato 4
+2397.838 aspetto il comando 4, app in stato 4
+2457.840 aspetto il comando 4, app in stato 4
+2517.840 aspetto il comando 4, app in stato 4
+2577.841 aspetto il comando 4, app in stato 4
+2637.844 aspetto il comando 4, app in stato 4
+2697.845 aspetto il comando 4, app in stato 4
+2757.845 aspetto il comando 4, app in stato 4
+2817.847 aspetto il comando 4, app in stato 4
+2877.848 aspetto il comando 4, app in stato 4
+2937.849 aspetto il comando 4, app in stato 4
+2997.850 aspetto il comando 4, app in stato 4
+3057.851 aspetto il comando 4, app in stato 4
+3117.851 aspetto il comando 4, app in stato 4
+3177.852 aspetto il comando 4, app in stato 4
+3237.855 aspetto il comando 4, app in stato 4
+3297.855 aspetto il comando 4, app in stato 4
+3357.857 aspetto il comando 4, app in stato 4
+3417.860 aspetto il comando 4, app in stato 4
+3477.861 aspetto il comando 4, app in stato 4
+3537.863 aspetto il comando 4, app in stato 4
+3597.866 aspetto il comando 4, app in stato 4
+3657.867 aspetto il comando 4, app in stato 4
+3717.868 aspetto il comando 4, app in stato 4
+3777.870 aspetto il comando 4, app in stato 4
+3837.871 aspetto il comando 4, app in stato 4
+3897.872 aspetto il comando 4, app in stato 4
+3957.872 aspetto il comando 4, app in stato 4
+4017.874 aspetto il comando 4, app in stato 4
+4077.875 aspetto il comando 4, app in stato 4
+4137.875 aspetto il comando 4, app in stato 4
+4197.875 aspetto il comando 4, app in stato 4
+4257.877 aspetto il comando 4, app in stato 4
+4317.877 aspetto il comando 4, app in stato 4
+4377.879 aspetto il comando 4, app in stato 4
+4437.879 aspetto il comando 4, app in stato 4
+4497.880 aspetto il comando 4, app in stato 4
+4547.256 eseguiti 3 comandi in 3600 s

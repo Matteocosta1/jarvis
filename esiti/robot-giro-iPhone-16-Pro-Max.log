@@ -1,0 +1,67 @@
+Command line invocation:
+    /Applications/Xcode_27.1.app/Contents/Developer/usr/bin/xcodebuild test-without-building -project robot/Dito.xcodeproj -scheme Dito -destination id=5BD9979A-ED62-4297-91CF-983851E16F78 -derivedDataPath ddRobot
+
+2026-12-29 08:22:51.064 xcodebuild[20612:699333] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+2026-12-29 08:22:52.772604+0000 Dito-Runner[20723:699785] [Default] Running tests...
+    t =      nans Interface orientation changed to Portrait
+Test Suite 'All tests' started at 2026-12-29 08:22:55.811.
+Test Suite 'Dito.xctest' started at 2026-12-29 08:22:55.812.
+Test Suite 'DitoRobot' started at 2026-12-29 08:22:55.812.
+Test Case '-[DitoRobot testRobot]' started.
+    t =     0.01s Start Test at 2026-12-29 08:22:55.819
+    t =     0.17s Set Up
+    t =     0.21s Open it.discosizer.jarvis
+    t =     0.21s     Launch it.discosizer.jarvis
+    t =     0.29s         Setting up automation session
+objc[20723]: Class UIAccessibilityLoaderWebShared is implemented in both /private/var/run/com.apple.security.cryptexd/mnt/com.apple.iPhoneOS.SimulatorRuntime-v24.2.8117.0.Qm0s8U/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 27.2.simruntime/Contents/Resources/RuntimeRoot/System/Library/AccessibilityBundles/WebCore.axbundle/WebCore (0x1026a0310) and /private/var/run/com.apple.security.cryptexd/mnt/com.apple.iPhoneOS.SimulatorRuntime-v24.2.8117.0.Qm0s8U/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 27.2.simruntime/Contents/Resources/RuntimeRoot/System/Library/AccessibilityBundles/WebKit.axbundle/WebKit (0x1026d4398). This may cause spurious casting failures and mysterious crashes. One of the duplicates must be removed or renamed.
+    t =     7.82s Waiting 1.5s for Alert (First Match) to exist
+    t =     8.88s     Checking `Expect predicate `existsNoRetry == 1` for object Alert (First Match)`
+    t =     8.88s         Checking existence of `Alert (First Match)`
+    t =     8.98s         Capturing element debug description
+    t =     9.33s     Checking existence of `Alert (First Match)`
+    t =     9.41s Collecting debug information to assist test failure triage
+    t =     9.41s     Requesting snapshot of accessibility hierarchy for app with pid 19417
+    t =    12.54s Waiting 1.5s for Alert (First Match) to exist
+    t =    13.60s     Checking `Expect predicate `existsNoRetry == 1` for object Alert (First Match)`
+    t =    13.60s         Checking existence of `Alert (First Match)`
+    t =    13.62s Checking existence of `"Consenti" Button`
+    t =    13.65s Checking existence of `"Allow" Button`
+    t =    13.67s Find the Alert (First Match)
+    t =    13.68s Find the "Allow" Button
+    t =    13.71s     Collecting debug information to assist test failure triage
+    t =    13.71s         Requesting snapshot of accessibility hierarchy for app with pid 19417
+    t =    13.77s     Requesting snapshot of accessibility hierarchy for app with pid 19417
+    t =    13.83s     Find: Descendants matching type Button
+    t =    13.83s     Find: Elements matching predicate '"Allow" IN identifiers'
+    t =    13.87s     Requesting snapshot of accessibility hierarchy for app with pid 19417
+    t =    13.93s     Find: Descendants matching type Button
+    t =    13.93s     Find: Elements matching predicate '"Allow" IN identifiers'
+    t =    13.93s     Requesting snapshot of accessibility hierarchy for app with pid 19417
+    t =    13.98s     Find: Descendants matching type Button
+    t =    13.98s     Requesting snapshot of accessibility hierarchy for app with pid 19417
+    t =    14.04s     Requesting snapshot of accessibility hierarchy for app with pid 19417
+    t =    14.09s     Find: Descendants matching type Alert
+    t =    14.09s     Requesting snapshot of accessibility hierarchy for app with pid 19417
+    t =    14.18s     Requesting snapshot of accessibility hierarchy for app with pid 19417
+/Users/runner/work/jarvis/jarvis/tools/tocco/DitoRobot.m:114: error: -[DitoRobot testRobot] : Failed to get matching snapshot: Find single matching element. Multiple matching elements found for <XCUIElementQuery: 0x105973d40>.
+Sparse tree of matches:
+→App element pid: 19417
+  ↳Window
+    ↳Other
+      ↳Alert
+        ↳Other
+          ↳Other
+            ↳Other
+              ↳ScrollView
+                ↳Other
+                  ↳Other
+                    ↳Button, identifier: 'kTCCServiceCamera-allow-button', label: 'Allow'
+                      ↳Button, identifier: 'kTCCServiceCamera-allow-button', label: 'Allow'
+Possibly caused by runtime issues:
+Automation type mismatch: computed Alert from legacy attributes vs Sheet from modern attribute. Input attributes and values: {
+    "XC_kAXXCAttributeAutomationType" = 3;
+    "XC_kAXXCAttributeElementBaseType" = "_UIAlertControllerPhoneTVMacView";
+    "XC_kAXXCAttributeElementType" = "_UIAlertControllerPhoneTVMacView";
+    "XC_kAXXCAttributeTraits" = 72057602627862528;
+}
+See test report attachments for more detail.

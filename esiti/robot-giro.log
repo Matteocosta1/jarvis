@@ -1,0 +1,96 @@
+Command line invocation:
+    /Applications/Xcode_27.1.app/Contents/Developer/usr/bin/xcodebuild test-without-building -project robot/Dito.xcodeproj -scheme Dito -destination id=1CB46AD6-D77B-49C2-BB5D-D3B2AF94AB3D -derivedDataPath ddRobot
+
+2026-12-29 07:20:38.205 xcodebuild[29671:82064] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+2026-12-29 07:20:40.318584+0000 Dito-Runner[29679:82165] [Default] Running tests...
+    t =      nans Interface orientation changed to Portrait
+Test Suite 'All tests' started at 2026-12-29 07:20:45.045.
+Test Suite 'Dito.xctest' started at 2026-12-29 07:20:45.045.
+Test Suite 'DitoRobot' started at 2026-12-29 07:20:45.045.
+Test Case '-[DitoRobot testRobot]' started.
+    t =     0.00s Start Test at 2026-12-29 07:20:45.049
+objc[29679]: Class UIAccessibilityLoaderWebShared is implemented in both /private/var/run/com.apple.security.cryptexd/mnt/com.apple.iPhoneOS.SimulatorRuntime-v24.2.8117.0.Qm0s8U/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 27.2.simruntime/Contents/Resources/RuntimeRoot/System/Library/AccessibilityBundles/WebCore.axbundle/WebCore (0x105898310) and /private/var/run/com.apple.security.cryptexd/mnt/com.apple.iPhoneOS.SimulatorRuntime-v24.2.8117.0.Qm0s8U/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 27.2.simruntime/Contents/Resources/RuntimeRoot/System/Library/AccessibilityBundles/WebKit.axbundle/WebKit (0x10584c398). This may cause spurious casting failures and mysterious crashes. One of the duplicates must be removed or renamed.
+    t =     0.43s Set Up
+    t =     0.49s Open it.discosizer.jarvis
+    t =     0.49s     Launch it.discosizer.jarvis
+    t =     0.68s         Setting up automation session
+    t =     8.37s Waiting 1.5s for Alert (First Match) to exist
+    t =     9.43s     Checking `Expect predicate `existsNoRetry == 1` for object Alert (First Match)`
+    t =     9.43s         Checking existence of `Alert (First Match)`
+    t =     9.51s Checking existence of `"Consenti" Button`
+    t =     9.54s Checking existence of `"Allow" Button`
+    t =     9.58s Find the Alert (First Match)
+    t =     9.60s Find the "Allow" Button
+    t =     9.63s Find the "Allow" Button
+    t =    10.69s Waiting 0.8s for Alert (First Match) to exist
+    t =    11.50s     Checking existence of `Alert (First Match)`
+    t =    11.55s Collecting debug information to assist test failure triage
+    t =    11.55s     Requesting snapshot of accessibility hierarchy for app with pid 15008
+    t =    14.73s Waiting 1.5s for Alert (First Match) to exist
+    t =    15.78s     Checking `Expect predicate `existsNoRetry == 1` for object Alert (First Match)`
+    t =    15.78s         Checking existence of `Alert (First Match)`
+    t =    15.80s Checking existence of `"Consenti" Button`
+    t =    15.84s Checking existence of `"Allow" Button`
+    t =    15.86s Find the Alert (First Match)
+    t =    15.88s Find the "Allow" Button
+    t =    15.92s     Collecting debug information to assist test failure triage
+    t =    15.92s         Requesting snapshot of accessibility hierarchy for app with pid 15008
+    t =    15.98s     Requesting snapshot of accessibility hierarchy for app with pid 15008
+    t =    16.03s     Find: Descendants matching type Button
+    t =    16.03s     Find: Elements matching predicate '"Allow" IN identifiers'
+    t =    16.08s     Requesting snapshot of accessibility hierarchy for app with pid 15008
+    t =    16.13s     Find: Descendants matching type Button
+    t =    16.13s     Find: Elements matching predicate '"Allow" IN identifiers'
+    t =    16.14s     Requesting snapshot of accessibility hierarchy for app with pid 15008
+    t =    16.19s     Find: Descendants matching type Button
+    t =    16.19s     Requesting snapshot of accessibility hierarchy for app with pid 15008
+    t =    16.24s     Requesting snapshot of accessibility hierarchy for app with pid 15008
+    t =    16.29s     Find: Descendants matching type Alert
+    t =    16.29s     Requesting snapshot of accessibility hierarchy for app with pid 15008
+    t =    16.38s     Requesting snapshot of accessibility hierarchy for app with pid 15008
+/Users/runner/work/jarvis/jarvis/tools/tocco/DitoRobot.m:114: error: -[DitoRobot testRobot] : Failed to get matching snapshot: Find single matching element. Multiple matching elements found for <XCUIElementQuery: 0x10556b890>.
+Sparse tree of matches:
+→App element pid: 15008
+  ↳Window
+    ↳Other
+      ↳Alert
+        ↳Other
+          ↳Other
+            ↳Other
+              ↳ScrollView
+                ↳Other
+                  ↳Other
+                    ↳Button, identifier: 'kTCCServiceCamera-allow-button', label: 'Allow'
+                      ↳Button, identifier: 'kTCCServiceCamera-allow-button', label: 'Allow'
+Possibly caused by runtime issues:
+Automation type mismatch: computed Alert from legacy attributes vs Sheet from modern attribute. Input attributes and values: {
+    "XC_kAXXCAttributeAutomationType" = 3;
+    "XC_kAXXCAttributeElementBaseType" = "_UIAlertControllerPhoneTVMacView";
+    "XC_kAXXCAttributeElementType" = "_UIAlertControllerPhoneTVMacView";
+    "XC_kAXXCAttributeTraits" = 72057602627862528;
+}
+See test report attachments for more detail.
+    t =  3610.38s Tear Down
+Test Case '-[DitoRobot testRobot]' failed (3610.671 seconds).
+Test Suite 'DitoRobot' failed at 2026-12-29 08:20:55.720.
+	 Executed 1 test, with 1 failure (0 unexpected) in 3610.671 (3610.675) seconds
+Test Suite 'Dito.xctest' failed at 2026-12-29 08:20:55.721.
+	 Executed 1 test, with 1 failure (0 unexpected) in 3610.671 (3610.675) seconds
+Test Suite 'All tests' failed at 2026-12-29 08:20:55.721.
+	 Executed 1 test, with 1 failure (0 unexpected) in 3610.671 (3610.677) seconds
+2026-12-29 08:20:56.998 xcodebuild[29671:82064] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+2026-12-29 08:20:56.999 xcodebuild[29671:82064] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+2026-12-29 08:20:57.008 xcodebuild[29671:82064] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+2026-12-29 08:21:09.744 xcodebuild[29671:82064] [MT] IDETestOperationsObserverDebug: 3632.220 elapsed -- Testing started completed.
+2026-12-29 08:21:09.744 xcodebuild[29671:82064] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-29 08:21:09.744 xcodebuild[29671:82064] [MT] IDETestOperationsObserverDebug: 3632.220 sec, +3632.220 sec -- end
+
+Test session results, code coverage, and logs:
+	/Users/runner/work/jarvis/jarvis/ddRobot/Logs/Test/Test-Dito-2026.12.29_07-20-37-+0000.xcresult
+
+Failing tests:
+	-[DitoRobot testRobot]
+
+** TEST EXECUTE FAILED **
+
+Testing started
