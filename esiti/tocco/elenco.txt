@@ -1,4 +1,8 @@
-total 8
-drwxr-xr-x   3 runner  wheel   96 Dec 29 23:37 .
-drwxrwxrwt  26 root    wheel  832 Dec 29 23:35 ..
--rw-r--r--   1 runner  wheel   10 Dec 29 23:37 prove.txt
+total 432
+drwxr-xr-x   7 runner  wheel     224 Dec 29 23:39 .
+drwxrwxrwt  27 root    wheel     864 Dec 29 23:39 ..
+-rw-r--r--   1 runner  wheel   15544 Dec 29 23:39 controllo-blocchi.txt
+-rw-r--r--   1 runner  wheel  168436 Dec 29 23:39 foto-inizio.jpg
+-rw-r--r--   1 runner  wheel      10 Dec 29 23:37 prove.txt
+-rw-r--r--   1 runner  wheel     611 Dec 29 23:39 robot.log
+-rw-r--r--   1 runner  wheel   21919 Dec 29 23:39 spia.log
