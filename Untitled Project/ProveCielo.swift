@@ -84,6 +84,8 @@ extension RegistaTocco {
     private func chiudiOcchi() async {
         ganci?.chiudiSezioni()
         await attendi(4) { self.ganci?.pila.voci.isEmpty == true }
+        let spento = await attendi(3) { self.regia?.acceso != true }
+        if spento == nil { esito("cielo-spento-chiudendo", ["ok": false, "errore": "Occhi chiusi da 3 secondi e il cielo è ancora acceso"]) }
         await dormi(0.4)
     }
 
