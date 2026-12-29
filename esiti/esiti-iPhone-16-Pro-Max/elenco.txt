@@ -1,6 +1,6 @@
 total 4872
 drwxr-xr-x  23 runner  wheel     736 Dec 29 21:04 .
-drwxrwxrwt  20 root    wheel     640 Dec 29 21:04 ..
+drwxrwxrwt  20 root    wheel     640 Dec 29 21:13 ..
 -rw-r--r--   1 runner  wheel   12667 Dec 29 21:03 censimento-cielofoto-aperto.json
 -rw-r--r--   1 runner  wheel   18343 Dec 29 21:03 censimento-cielofoto-costellazioni.json
 -rw-r--r--   1 runner  wheel   14902 Dec 29 21:03 censimento-cielofoto-eventi.json

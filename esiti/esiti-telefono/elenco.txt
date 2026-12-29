@@ -1,6 +1,6 @@
 total 64440
 drwxr-xr-x  208 runner  wheel     6656 Dec 29 20:49 .
-drwxrwxrwt   20 root    wheel      640 Dec 29 21:04 ..
+drwxrwxrwt   20 root    wheel      640 Dec 29 21:13 ..
 -rw-r--r--    1 runner  wheel    14274 Dec 29 20:49 censimento-allenatore.json
 -rw-r--r--    1 runner  wheel    16981 Dec 29 20:47 censimento-app.json
 -rw-r--r--    1 runner  wheel    13484 Dec 29 20:48 censimento-archivio.json
