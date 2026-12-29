@@ -1,0 +1,36 @@
+VistaOrologio: @self, @identity, _jarvis, _scena, _cuore, _sentinella, _schedaSi, __mostraSentinella, __scheda, __polso, __dettato, __chiediPulizia, __mostraVitals, __apertura, __inApertura, __accese, __acceso, __zeroAvvio, __iconeAvvio, __testaFinita, __perLaFoto, __testaY, __iconaAttiva, __chatDa, __svuotaDa, __barraInFondo, __scorriA, __mostraVitalsA, __mostraVitalsB, __mostraVitalsC, __mostraVitalsE, __mostraVitalsF, __mostraVitalsG, __passoBarra, __ruota changed.
+VistaOrologio: _jarvis changed.
+VistaOrologio: __testaY changed.
+IOSurfaceClientSetSurfaceNotify failed e00002c7
+VistaOrologio: __barraInFondo changed.
+VistaOrologio: @self changed.
+VistaOrologio: __acceso changed.
+VistaOrologio: __zeroAvvio, __iconeAvvio changed.
+VistaOrologio: __accese, __scorriA changed.
+VistaOrologio: __accese, __scorriA changed.
+VistaOrologio: __accese, __scorriA changed.
+VistaOrologio: __accese, __scorriA changed.
+VistaOrologio: __accese, __scorriA changed.
+VistaOrologio: __accese, __scorriA changed.
+VistaOrologio: __accese, __scorriA changed.
+VistaOrologio: __accese, __scorriA changed.
+VistaOrologio: __accese, __scorriA changed.
+VistaOrologio: __accese, __scorriA changed.
+VistaOrologio: __accese, __scorriA changed.
+VistaOrologio: __accese, __scorriA changed.
+VistaOrologio: __accese, __scorriA changed.
+VistaOrologio: __accese, __scorriA changed.
+VistaOrologio: @self, _jarvis changed.
+VistaOrologio: __accese, __scorriA changed.
+VistaOrologio: __accese, __scorriA changed.
+VistaOrologio: __accese, __scorriA changed.
+VistaOrologio: __accese, __scorriA changed.
+VistaOrologio: __accese, __scorriA changed.
+VistaOrologio: __accese, __scorriA changed.
+VistaOrologio: __accese, __scorriA changed.
+VistaOrologio: __accese, __scorriA changed.
+VistaOrologio: __accese, __scorriA changed.
+VistaOrologio: __accese, __scorriA changed.
+VistaOrologio: __accese, __scorriA changed.
+VistaOrologio: __accese changed.
+VistaOrologio: __scheda changed.
