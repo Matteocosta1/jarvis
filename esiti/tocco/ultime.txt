@@ -1,1 +1,40 @@
-373.2693 I regista partito
+431.9870 F 118
+432.1175 F 107
+432.1671 F 50
+432.2007 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezConfidente n1 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,0
+432.4253 F 102
+432.5005 F 75
+433.6508 F 67
+434.0856 F 50
+434.4173 F 48
+434.5533 F 69
+434.6687 F 50
+435.6624 F 45
+435.7339 F 71
+435.9009 F 132
+436.1873 F 52
+436.3825 E {"davanti":"Confidente","prova":"censimento","reparto":"confidente"}
+436.5032 F 234
+436.5032 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
+436.5582 F 55
+436.6509 F 67
+436.8239 F 90
+437.2635 F 180
+437.6975 F 434
+437.6974 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezRicordi n1 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
+437.7479 F 50
+438.1005 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezRicordi n1 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,0
+438.2966 F 63
+438.3463 F 50
+441.2365 E {"davanti":"Ricordi","prova":"censimento","reparto":"ricordi"}
+441.3005 F 65
+441.3005 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
+442.0167 F 50
+442.1532 F 136
+442.1532 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezFoto n1 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
+442.5838 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezFoto n1 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,0
+446.7506 F 82
+446.8529 F 66
+447.7451 E {"davanti":"Foto","prova":"censimento","reparto":"foto"}
+447.8299 F 96
+447.8298 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
