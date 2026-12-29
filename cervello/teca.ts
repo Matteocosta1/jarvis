@@ -296,19 +296,23 @@ let _coda: Promise<unknown> = Promise.resolve();
 const _unoAllaVolta = <T>(f: () => Promise<T>): Promise<T> => { const p = _coda.then(f, f); _coda = p.catch(() => {}); return p; };
 /// Organo 19, «allerta»: il risveglio. Nell'uomo un segnale d'avviso accende la corteccia prima che arrivi la cosa da fare, e la risposta parte prima (Posner; Fan e altri 2002). Al primo suono della voce il telefono
 /// dà un colpetto e il cervello apre le linee mentre il signore sta ancora parlando. Su 1.338 turni veri di JARVIS (7–21 dic) prepararsi a rispondere porta 0,37 s se ha appena parlato, 0,49 dopo un quarto di minuto e
-/// 1,18 dopo sette minuti: allora tutte le letture sono lente insieme, perché le linee sono chiuse. Niente modelli, niente impronte, niente di suo letto o scritto
-async function _allerta(): Promise<Response> {
-  const t = _DateVera.now(), piano = (f: () => Promise<unknown>) => f().then(() => 1, () => 0), casa = (u: string) => piano(async () => { (await _fetchVero(u, { method: "HEAD", signal: AbortSignal.timeout(1500) })).body?.cancel(); });
+/// 1,18 dopo sette minuti: allora tutte le letture sono lente insieme, perché le linee sono chiuse. Niente modelli, niente impronte, niente di suo scritto.
+/// Se è fermo da più di un minuto fa anche un ripasso: prepara a vuoto un «buongiorno» e lo butta. Come il pianista che muove le dita prima di attaccare: la strada che farà la frase vera l'ha già fatta una volta
+let _ultimoTurno = 0;
+async function _allerta(corpo: any, jarvis: (r: Request) => Response | Promise<Response>): Promise<Response> {
+  const t = _DateVera.now(), freddo = t - _ultimoTurno > 60_000;
+  const ripasso = freddo ? _unoAllaVolta(() => _turno({ messaggi: [{ role: "user", content: "Buongiorno, come stai", quando: t }], dispositivo: "iphone", a_voce: true, strumenti_client: [], organi: corpo?.organi, a_secco: true }, jarvis)).then((r) => { r.body?.cancel(); return r.ok; }, () => false) : false;
+  const piano = (f: () => Promise<unknown>) => f().then(() => 1, () => 0), casa = (u: string) => piano(async () => { (await _fetchVero(u, { method: "HEAD", signal: AbortSignal.timeout(1500) })).body?.cancel(); });
   const linee = await Promise.all([0, 1, 2, 3].map(() => piano(async () => { await tecaSql`select pg_sleep(0.02)`; })).concat([0, 1, 2].map(() => piano(async () => { (await _fetchVero(`${TECA_URL}/rest/v1/clone_modo?select=id&limit=1`, { headers: _intestazioni(undefined, _servizio()), signal: AbortSignal.timeout(1500) })).body?.cancel(); })),
     [piano(() => bancoCentri()), piano(() => modoRighe()), piano(() => talCatalogo()), casa("https://api.anthropic.com/"), casa("https://generativelanguage.googleapis.com/")]));
-  return _json({ sveglio: true, linee: linee.reduce((a, b) => a + b, 0), ms: _DateVera.now() - t });
+  const linee_ms = _DateVera.now() - t; return _json({ sveglio: true, linee: linee.reduce((a, b) => a + b, 0), linee_ms, ripasso: await ripasso, ms: _DateVera.now() - t });
 }
 async function _portineria(req: Request, jarvis: (r: Request) => Response | Promise<Response>): Promise<Response> {
   if (req.method !== "POST") return _json({ errore: "metodo non ammesso" }, 405);
   const interna = req.headers.get("x-chiave-interna") ?? "";
   if (!interna || (await _rpc("verifica_chiave_interna", { p: interna })) !== true) return _json({ errore: "parola d'ordine errata" }, 401);
   let corpo: any; try { corpo = await req.json(); } catch { return _json({ errore: "richiesta non valida" }, 400); }
-  if (corpo?.allerta === true) return await _allerta();   // fuori dalla fila: non aspetta il turno in corso
+  if (corpo?.allerta === true) return await _allerta(corpo, jarvis);   // le linee fuori dalla fila; il ripasso, che è un turno, in fila
   if (Array.isArray(corpo?.giri)) {   // più turni a vuoto, uno dopo l'altro sullo stesso server già caldo: tornano solo i tempi e l'impronta della richiesta
     const o: any[] = [];
     for (const g of corpo.giri.slice(0, 8)) {   // otto: di più passano i 2 secondi di processore che Supabase dà a una richiesta
@@ -321,6 +325,7 @@ async function _portineria(req: Request, jarvis: (r: Request) => Response | Prom
 }
 async function _turno(corpo: any, jarvis: (r: Request) => Response | Promise<Response>): Promise<Response> {
   const { adesso, al_passato, organi, a_secco, assalto, prova_teca, vettori, vettori_righe, solo_banco, prova_quando, banco_cornice, banco_regole, banco_prova, strumento, dati, sonno, etichetta, ...perJarvis } = corpo ?? {};
+  _ultimoTurno = _DateVera.now();   // già da adesso: se il telefono dà il colpetto mentre sta ancora rispondendo, niente ripasso in mezzo
   const secco = a_secco === true || prova_teca === true || solo_banco === true || Array.isArray(vettori) || vettori_righe === true || strumento !== undefined || (sonno !== undefined && sonno?.paga !== true);   // il sonno paga solo se glielo si dice
   _prova = { secco, ...(typeof etichetta === "string" ? { etichetta: etichetta.slice(0, 60) } : {}), ...(a_secco === true && assalto === true ? { assalto: "da fare" as const } : {}), inizio: _DateVera.now(), passi: [], richieste: [], mancanti: [], registro: [] };
   _organi.banco = organi?.banco !== false; _organi.cornice = banco_cornice !== false; _organi.regole = ["9.4", "10", "11"].includes(String(banco_regole)) ? String(banco_regole) : undefined; _organi.prova = banco_prova && typeof banco_prova === "object" ? banco_prova : undefined;
@@ -372,7 +377,7 @@ async function _turno(corpo: any, jarvis: (r: Request) => Response | Promise<Res
     return _json({ stato: risposta.status, valida: !_prova.mancanti.length, mancanti: _prova.mancanti, richieste: _prova.richieste,
       eventi: testo.split("\n").filter(Boolean).slice(0, 40), registro: _prova.registro, ms: { claude: _prova.tempi ?? [], tutto: _DateVera.now() - (_prova.inizio ?? 0), ...(arrivi ? { arrivi } : {}), ...(_organi.prova?.tempi === true ? { passi: _prova.passi } : {}) } });
   } catch (e) { return _json({ errore: (e as Error).message }, 500); }
-  finally { _spostamento = 0; _al = null; _prova = null; _organi.banco = true; _organi.cornice = true; _organi.regole = undefined; _organi.prova = undefined; _organi.notte = null; _organi.tempo = false; _organi.sapere = false; _organi.continuita = false; _organi.seguito = false; _organi.indice = false; }
+  finally { _ultimoTurno = _DateVera.now(); _spostamento = 0; _al = null; _prova = null; _organi.banco = true; _organi.cornice = true; _organi.regole = undefined; _organi.prova = undefined; _organi.notte = null; _organi.tempo = false; _organi.sapere = false; _organi.continuita = false; _organi.seguito = false; _organi.indice = false; }
 }
 /// A vuoto e col Claude finto che scrive al passo di quello vero: quando esce verso il telefono ogni riga, in millisecondi dall'inizio. Serve a sapere quando attacca la voce
 async function tecaTempi(r: Response): Promise<{ testo: string; arrivi: number[] }> {

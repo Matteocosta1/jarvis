@@ -9,6 +9,7 @@ import sys,json,hashlib,os,random
 sys.path[:0]=['/home/claude/lab/vero','/home/claude/lab','/home/claude/lab/dialogo']; from telefono import telefono,giro,chiedi,TUTTO,SCHERMO,PAROLE,ESITI,modo_al
 BASE={"banco":False}; NOVITA="--novita" in sys.argv; INTERO="--intero" in sys.argv; VUOTO="--vuoto" in sys.argv
 TUTTE=[("base",BASE),("tutto",TUTTO),("svelto",{**BASE,"svelto":True}),("corte",{**BASE,"corte":True}),("cinque-sei",{**BASE,"sonnet56":True}),("intero",{**TUTTO,"corte":True})]; VERSIONI=TUTTE[2:5] if NOVITA else TUTTE[5:] if INTERO else TUTTE[:2]
+if os.environ.get('SOLO'): VERSIONI=[v for v in VERSIONI if v[0] in os.environ['SOLO'].split(',')]      # SOLO=cinque-sei: una novità soltanto
 FRASI=os.environ.get("FRASI","/home/claude/lab/gen/tutto30.json"); NOME="tutto"
 # Quanti caratteri fa un token: misurato sul riscaldo vero di JARVIS (strumenti e istruzioni: 158.212 caratteri, 72.251 token, 16–21 dic); per i messaggi: le frasi di metà dicembre rifatte qui hanno 26–32 mila caratteri e nella vita vera erano 12–16 mila token
 FISSO,PARLATO=2.19,2.15; PREZZI=dict(ingresso=2,letta=.1,ora=4,cinque=2.5,uscita=10)     # dollari per milione: uguali per 5.5 e 5.6

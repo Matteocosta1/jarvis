@@ -505,7 +505,7 @@ Domanda: come si fanno dialogare organi che già funzionano da soli? Le ricerche
 
 - **Memoria**: 487 domande, 469 con la risposta già davanti, con e senza talamo (+0, −0). Le parole che 96 risposte vere avevano preso da lì accanto ci sono ancora, salvo parole di tutti i giorni.
 - **Costo** (simulato con la cache pezzo per pezzo e gli orari veri di quelle 320 frasi, che sono sparse): −5 %, con le istruzioni corte −44 %. Sull'uso vero dell'1–21 dicembre (5.736 richieste intere: 4.123 preparate in anticipo, che pagano per intero quello che sta accanto alla frase) la stima è
-  circa −23 % e −51 %. Il tempo cambia poco: 5.000 token in meno sono circa 0,05 s.
+  circa −20 % e −47 %: 4.700 token in meno accanto a ogni frase, 4.500 in più in testa, riletti a un ventesimo del prezzo. Il tempo cambia poco: circa 0,05 s.
 - **Combinazioni** (`laboratorio/talamo/combinazioni.py`): tutti gli interruttori accesi, tutti meno uno, uno solo, e a caso. 182 combinazioni, 8.290 turni: nessun errore, nessuna risposta vuota, nessuna riga rotta. I doppioni accanto alla frase passano da una frase su sei a una su quaranta.
 - A organi spenti la richiesta è quella di JARVIS: 225 su 225, e 320 su 320. Orologio e Mac non cambiano. Prove dell'organo da solo: `laboratorio/talamo/unita.ts`, 47 su 47.
 

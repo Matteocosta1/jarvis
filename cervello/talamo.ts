@@ -28,16 +28,17 @@ const TAL_TEMI: [string, RegExp][] = [["sonno", /(?<!\p{L})(?:dorm\p{L}+|sonn[oi
   ["mangiare", /(?<!\p{L})(?:fame|mangi\p{L}*|colazion\p{L}|pranz\p{L}+|cen(?:a|are|iamo)|cornett\p{L}|brioche|ciambell\p{L}|bere|bev\p{L}+|bicchiere|caffè|cappuccin\p{L}|boccone|panin\p{L}|pizz\p{L})(?!\p{L})/iu],
   ["lite", /(?<!\p{L})(?:litig\p{L}+|lit[ei]|discuss\p{L}+|arrabbiat\p{L}|bloccat[oa]|a mente fredda)(?!\p{L})/iu]];
 const talTemi = (t: string): string[] => TAL_TEMI.filter(([, x]) => x.test(t)).map(([n]) => n);
-type TalScena = { r: Set<string>; vicine: Set<string>; parole: string[]; temi: string[]; secca: boolean; passato: boolean; chiedeFatto: boolean; adesso: number };
+type TalScena = { r: Set<string>; vicine: Set<string>; parole: string[]; temi: string[]; secca: boolean; passato: boolean; larga: boolean; chiedeFatto: boolean; adesso: number };
 // Chiede del passato: lo richiama («ti ricordi», «dicevamo»), nomina un momento passato («ieri com'è andata») o domanda di una cosa avvenuta («cosa ho mangiato»). «Cosa vedi qua» no
-const TAL_RICHIAMO = /(?<!\p{L})(?:ti ricordi|ricordi (?:che|quando|cosa|chi|dove|di)|si ricorda|ricordami (?!di |che |domani|tra |fra |alle |stasera)|raccontami|parlav(?:i|amo)|dicev(?:i|amo)|accennavi|nominavi|l['’]altr[oa] (?:giorno|volta|sera|notte)|la scorsa volta|scorsa settimana|settimana scorsa)(?!\p{L})/iu;
+const TAL_RICHIAMO = /(?<!\p{L})(?:ti ricordi|ricordi (?:che|quando|cosa|chi|dove|di)|si ricorda|ricordami (?!di |che |domani|tra |fra |alle |stasera)|raccontami|parlav(?:i|amo)|dicev(?:i|amo)|accennavi|nominavi|cosa (?:ti |le |vi )?(?:dicevo|raccontavo|(?:stavo|stavamo|stavi) dicendo)|di (?:che )?cosa (?:parlavo|(?:stavo|stavamo) parlando)|l['’]altr[oa] (?:giorno|volta|sera|notte)|la scorsa volta|scorsa settimana|settimana scorsa)(?!\p{L})/iu;
 const TAL_AVVENUTO = /(?<!\p{L})(?:ho|abbiamo|hai|avevo|avevi|avevamo|ero|eri|eravamo|era|erano|com['’]è|sono|siamo) (?:già |appena |mai |anche |poi |stat[oaie] )?(?:\p{L}{2,}(?:at|ut|it)[oaie]|fatt[oaie]|dett[oaie]|pres[oaie]|mess[oaie]|vist[oaie]|scritt[oaie]|success[oaie]|venut[oaie])(?!\p{L})/iu;
 const TAL_FATTO = /(?<!\p{L})(?:hai (?:già )?(?:fatt|segnat|salvat|mandat|mess|scritt|cancellat|aggiunt|tolt|impostat|chiamat)[oaie]|(?:l['’]|le |li |lo |la )hai (?:già )?\p{L}+t[oaie]|(?:cosa|che) hai (?:fatto|segnato)|è (?:stat[oa] )?(?:fatt|segnat|salvat|mandat|partit)[oa])(?!\p{L})/iu;
 /// Di che cosa si parla: la frase e, se da sola dice poco («e quello?», «sì dai»), anche la sua frase di prima
 function talScena(frase: string, prima = "", adesso = Date.now()): TalScena {
   const f = senzaNoteApp(frase), p = senzaNoteApp(prima), r = talRadici(f), vicine = talRadici(p);
-  const parole = bancoParole(f), poche = r.size < 2; if (poche) { for (const w of vicine) r.add(w); parole.push(...bancoParole(p)); }
-  return { r, vicine, parole, temi: talTemi(poche ? `${f} ${p}` : f), secca: !menteChiede(f), passato: GIA_PARLATO.test(f) || TAL_RICHIAMO.test(f) || (!!bancoFinestra(f, new Date(adesso)) && bancoCercaPassato(f)) || (bancoChiede(f) && TAL_AVVENUTO.test(f)), chiedeFatto: TAL_FATTO.test(f), adesso };
+  const proprie = r.size, parole = bancoParole(f), poche = r.size < 2; if (poche) { for (const w of vicine) r.add(w); parole.push(...bancoParole(p)); }
+  const momento = !!bancoFinestra(f, new Date(adesso)), passato = GIA_PARLATO.test(f) || TAL_RICHIAMO.test(f) || (momento && bancoCercaPassato(f)) || (bancoChiede(f) && TAL_AVVENUTO.test(f));
+  return { r, vicine, parole, temi: talTemi(poche ? `${f} ${p}` : f), secca: !menteChiede(f), passato, larga: passato && (momento || !proprie), chiedeFatto: TAL_FATTO.test(f), adesso };
 }
 /// Quanto una riga c'entra: le parole non comuni che hanno insieme, e una persona o un posto nominato da tutti e due («Ste» e «Stefano» sono lo stesso)
 const talTocca = (t: string, s: TalScena, nome = 1): number => {
@@ -123,9 +124,9 @@ const TAL_VAGA = /question[ei] personal[ei]|cos[ae] privat[ae]|senza dettagli|po
 const TAL_TITOLO = /^\((?:oggi|ieri|\d+ giorni fa|\p{L}{3} \d|\d{1,2} \p{L}{3})[^()]{0,90}\) /u;
 const talVoci = (b: string): string[] => { const o: string[] = []; for (const x of b.split(" · ")) if (!o.length || TAL_TITOLO.test(`${x} `)) o.push(x); else o[o.length - 1] += ` · ${x}`; return o; };
 function talConversazioni(testo: string, banco: { davanti?: TalDavanti[]; giudicate?: boolean }, s: TalScena, parole: string[], quante: number): string {
-  if (!testo || s.passato) return testo;   // se chiede del passato, tutto resta com'è
+  if (!testo || s.larga) return testo;   // «che cosa ti dicevo ieri»: tutto resta com'è. Se chiede di una cosa precisa («come si chiamava il negozio»), passa solo quello che c'entra: in una domanda sul passato una conversazione che non c'entra fa sbagliare (Lost in the Noise, 2026)
   const piano = (t: string) => t.replace(/\s+/g, " ").trim(), blocchi = testo.split(/(?=\n\[(?:Conversazioni precedenti|Riservato|Prima della pausa))/), peso = new Map(parole.map((w): [string, number] => [w, 0.6]));
-  const davanti = banco.davanti ?? [], servono = banco.giudicate || s.secca ? 2 : 1, tenute = new Set<string>(); let primo = true;   // se il significato ha già detto di no, una parola in comune non basta
+  const davanti = banco.davanti ?? [], servono = (banco.giudicate && !s.passato) || s.secca ? 2 : 1, tenute = new Set<string>(); let primo = true;   // se il significato ha già detto di no, una parola in comune non basta
   return blocchi.map((b) => {
     const c = b.match(/^\n\[Conversazioni precedenti: ([\s\S]*)\]$/);
     if (c && primo) {   // il primo blocco è quello di JARVIS; il secondo l'ha già scelto il banco
@@ -136,7 +137,7 @@ function talConversazioni(testo: string, banco: { davanti?: TalDavanti[]; giudic
         if ((d?.passa && !s.secca) || suo >= servono) { tenute.add(t.trim()); out.push(t + bancoEstratto(corpo, [...new Set([...parole, ...[...s.r]])], peso, TAL.estratto, d?.vicine ?? [])); return; }
         const ore = talOre(t, s.adesso);
         // l'inizio di un discorso nuovo: di che cosa parlavano l'ultima volta, in una frase. Dopo, il filo è la conversazione stessa
-        const f = i === voci.length - 1 && !s.secca && quante <= TAL.tracciaFrasi && ore !== null && ore <= TAL.tracciaOre ? corpo.split(/(?<=[.!?])\s+(?=[\p{Lu}«])/u).find((x) => x.length >= 30 && !TAL_VAGA.test(x)) : undefined;
+        const f = i === voci.length - 1 && !s.secca && !s.passato && quante <= TAL.tracciaFrasi && ore !== null && ore <= TAL.tracciaOre ? corpo.split(/(?<=[.!?])\s+(?=[\p{Lu}«])/u).find((x) => x.length >= 30 && !TAL_VAGA.test(x)) : undefined;
         if (f) out.push(t + bancoTaglia(f, TAL.traccia));
       });
       return out.length ? `\n[Conversazioni precedenti: ${out.join(" · ")}]` : "";
