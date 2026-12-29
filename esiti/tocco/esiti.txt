@@ -81,3 +81,17 @@
 846.7310 R dita mai arrivate (26)
 856.1121 R dita mai arrivate (27)
 866.9265 E {"alzo":45,"ok":true,"prova":"cielo-limite","verso":"in alto"}
+869.0562 R dita mai arrivate (28)
+878.7134 E {"dopo-un-secondo":"Orione","dove":[287.39999999999998,325.69999999999999],"nome":"Betelgeuse","ok":false,"preso":"Orione","prova":"cielo-tocca"}
+880.3455 R dita mai arrivate (29)
+889.6599 E {"dopo-un-secondo":"Orione","dove":[300,326.19999999999999],"nome":"Rigel","ok":false,"preso":"Orione","prova":"cielo-tocca"}
+891.1892 R dita mai arrivate (30)
+900.1222 E {"dopo-un-secondo":"Poppa","dove":[314.60000000000002,328.39999999999998],"nome":"Sirio","ok":false,"preso":"Poppa","prova":"cielo-tocca"}
+901.6799 R dita mai arrivate (31)
+911.2087 E {"dopo-un-secondo":"Orione","dove":[261,326.39999999999998],"nome":"Aldebaran","ok":false,"preso":"Orione","prova":"cielo-tocca"}
+912.7407 R dita mai arrivate (32)
+921.6257 E {"dopo-un-secondo":"Auriga","dove":[233.59999999999999,328.39999999999998],"nome":"Capella","ok":false,"preso":"Auriga","prova":"cielo-tocca"}
+923.1659 R dita mai arrivate (33)
+932.2099 E {"dopo-un-secondo":"Idra","dove":[307.39999999999998,327],"nome":"Procione","ok":false,"preso":"Idra","prova":"cielo-tocca"}
+933.7504 R dita mai arrivate (34)
+942.5528 E {"dopo-un-secondo":"Cancro","dove":[285.19999999999999,325.69999999999999],"nome":"Castore","ok":false,"preso":"Cancro","prova":"cielo-tocca"}

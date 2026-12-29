@@ -1,22 +1,3 @@
-658.1722 E {"chiesta":[-150,-40],"fatta":[0,0],"in":0.59999999999999998,"ok":false,"prova":"cielo-trascina"}
-659.8703 R dita mai arrivate (7)
-669.4082 E {"chiesta":[30,0],"fatta":[0,0],"in":0.20000000000000001,"ok":false,"prova":"cielo-trascina"}
-671.0404 R dita mai arrivate (8)
-674.4974 F 79
-677.7465 F 1144
-678.0973 F 77
-678.1706 F 45
-678.4446 F 61
-678.6629 F 79
-678.9925 F 74
-680.0605 E {"chiesta":[0,-25],"fatta":[0,0],"in":0.20000000000000001,"ok":false,"prova":"cielo-trascina"}
-681.6214 R dita mai arrivate (9)
-690.2173 E {"chiesta":[170,10],"fatta":[0,0],"in":0.12,"ok":false,"prova":"cielo-trascina"}
-691.5610 R dita mai arrivate (10)
-702.7955 E {"col-dito":0,"ok":false,"poi-fermo":true,"prova":"cielo-lancio","scivola":0,"verso":-1}
-704.1402 R dita mai arrivate (11)
-714.9867 E {"col-dito":-0,"ok":false,"poi-fermo":true,"prova":"cielo-lancio","scivola":-0,"verso":1}
-716.3116 R dita mai arrivate (12)
 725.1979 R dita mai arrivate (13)
 733.8092 E {"ancora":0,"ok":true,"prova":"cielo-ferma"}
 734.8345 R dita mai arrivate (14)
@@ -38,3 +19,22 @@
 856.1121 R dita mai arrivate (27)
 864.2859 F 67
 866.9265 E {"alzo":45,"ok":true,"prova":"cielo-limite","verso":"in alto"}
+867.7147 F 96
+869.0562 R dita mai arrivate (28)
+878.7134 E {"dopo-un-secondo":"Orione","dove":[287.39999999999998,325.69999999999999],"nome":"Betelgeuse","ok":false,"preso":"Orione","prova":"cielo-tocca"}
+880.3455 R dita mai arrivate (29)
+883.4562 F 54
+889.6599 E {"dopo-un-secondo":"Orione","dove":[300,326.19999999999999],"nome":"Rigel","ok":false,"preso":"Orione","prova":"cielo-tocca"}
+889.8898 F 105
+891.1892 R dita mai arrivate (30)
+900.1222 E {"dopo-un-secondo":"Poppa","dove":[314.60000000000002,328.39999999999998],"nome":"Sirio","ok":false,"preso":"Poppa","prova":"cielo-tocca"}
+900.2116 F 61
+901.6799 R dita mai arrivate (31)
+911.2087 E {"dopo-un-secondo":"Orione","dove":[261,326.39999999999998],"nome":"Aldebaran","ok":false,"preso":"Orione","prova":"cielo-tocca"}
+911.3569 F 55
+912.7407 R dita mai arrivate (32)
+921.6257 E {"dopo-un-secondo":"Auriga","dove":[233.59999999999999,328.39999999999998],"nome":"Capella","ok":false,"preso":"Auriga","prova":"cielo-tocca"}
+923.1659 R dita mai arrivate (33)
+932.2099 E {"dopo-un-secondo":"Idra","dove":[307.39999999999998,327],"nome":"Procione","ok":false,"preso":"Idra","prova":"cielo-tocca"}
+933.7504 R dita mai arrivate (34)
+942.5528 E {"dopo-un-secondo":"Cancro","dove":[285.19999999999999,325.69999999999999],"nome":"Castore","ok":false,"preso":"Cancro","prova":"cielo-tocca"}
