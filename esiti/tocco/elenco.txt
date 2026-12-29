@@ -1,5 +1,5 @@
-total 48720
-drwxr-xr-x  136 runner  wheel     4352 Dec 29 20:44 .
+total 49136
+drwxr-xr-x  136 runner  wheel     4352 Dec 29 20:45 .
 drwxrwxrwt   17 root    wheel      544 Dec 29 19:53 ..
 -rw-r--r--    1 runner  wheel    16162 Dec 29 20:32 censimento-bea.json
 -rw-r--r--    1 runner  wheel    13113 Dec 29 20:42 censimento-chiudi-costi.json
@@ -122,6 +122,7 @@ drwxrwxrwt   17 root    wheel      544 Dec 29 19:53 ..
 -rw-r--r--    1 runner  wheel   205945 Dec 29 20:26 foto-mano-zoom-sezione.jpg
 -rw-r--r--    1 runner  wheel   147168 Dec 29 20:32 foto-pagina-finta.jpg
 -rw-r--r--    1 runner  wheel   200131 Dec 29 20:32 foto-piccolo.jpg
+-rw-r--r--    1 runner  wheel   216082 Dec 29 20:45 foto-sezione-impostazioni.jpg
 -rw-r--r--    1 runner  wheel   243253 Dec 29 20:10 foto-sordo-1.jpg
 -rw-r--r--    1 runner  wheel   274827 Dec 29 20:31 foto-sos-dopo.jpg
 -rw-r--r--    1 runner  wheel   265443 Dec 29 20:31 foto-sos.jpg
@@ -131,7 +132,6 @@ drwxrwxrwt   17 root    wheel      544 Dec 29 19:53 ..
 -rw-r--r--    1 runner  wheel   248471 Dec 29 20:31 foto-tutte-e-due.jpg
 -rw-r--r--    1 runner  wheel    56249 Dec 29 20:32 foto-visore-dopo.jpg
 -rw-r--r--    1 runner  wheel    68211 Dec 29 20:32 foto-visore.jpg
--rw-r--r--    1 runner  wheel        6 Dec 29 20:44 ok-2510.txt
 -rw-r--r--    1 runner  wheel      179 Dec 29 19:53 prove.txt
 -rw-r--r--    1 runner  wheel      692 Dec 29 19:54 robot.log
--rw-r--r--    1 runner  wheel  3328258 Dec 29 20:44 spia.log
+-rw-r--r--    1 runner  wheel  3391442 Dec 29 20:45 spia.log
