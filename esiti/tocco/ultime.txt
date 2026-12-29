@@ -1,40 +1,40 @@
-1440.5184 M 8
-1441.7973 E {"alzo":-12,"ok":true,"prova":"cielo-limite","verso":"in basso"}
-1441.8420 G fascia -1 riceve? accesa true spenta false rett (359.8500000000001, 119.16666666666666, 38.0, 105.18465914023201) dito (230.0, 430.0) dentro false foglio false stato 0
-1441.8422 G fascia 1 riceve? accesa false spenta false rett (0.0, 0.0, 0.0, 0.0) dito (230.0, 430.0) dentro false foglio false stato 0
-1441.8279 T giu 230.0 430.0 arrivato 1441.8430
-1441.9859 F 51
-1442.0279 T su 230.0 580.0 arrivato 1442.0517
-1442.0518 M 8
-1442.2891 G fascia -1 riceve? accesa true spenta false rett (359.8500000000001, 119.16666666666666, 38.0, 105.18465914023201) dito (230.0, 430.0) dentro false foglio false stato 0
-1442.2896 G fascia 1 riceve? accesa false spenta false rett (0.0, 0.0, 0.0, 0.0) dito (230.0, 430.0) dentro false foglio false stato 0
-1442.2690 T giu 230.0 430.0 arrivato 1442.2918
-1442.4690 T su 230.0 580.0 arrivato 1442.4858
-1442.4859 M 9
-1442.7408 G fascia -1 riceve? accesa true spenta false rett (359.8500000000001, 119.16666666666666, 38.0, 105.18465914023201) dito (230.0, 430.0) dentro false foglio false stato 0
-1442.7410 G fascia 1 riceve? accesa false spenta false rett (0.0, 0.0, 0.0, 0.0) dito (230.0, 430.0) dentro false foglio false stato 0
-1442.7256 T giu 230.0 430.0 arrivato 1442.7424
-1442.9256 T su 230.0 580.0 arrivato 1442.9347
-1442.9348 M 9
-1443.1757 G fascia -1 riceve? accesa true spenta false rett (359.8500000000001, 119.16666666666666, 38.0, 105.18465914023201) dito (230.0, 430.0) dentro false foglio false stato 0
-1443.1759 G fascia 1 riceve? accesa false spenta false rett (0.0, 0.0, 0.0, 0.0) dito (230.0, 430.0) dentro false foglio false stato 0
-1443.1662 T giu 230.0 430.0 arrivato 1443.1774
-1443.3215 F 52
-1443.3662 T su 230.0 580.0 arrivato 1443.3851
-1443.3852 M 8
-1443.6347 G fascia -1 riceve? accesa true spenta false rett (359.8500000000001, 119.16666666666666, 38.0, 105.18465914023201) dito (230.0, 430.0) dentro false foglio false stato 0
-1443.6365 G fascia 1 riceve? accesa false spenta false rett (0.0, 0.0, 0.0, 0.0) dito (230.0, 430.0) dentro false foglio false stato 0
-1443.6133 T giu 230.0 430.0 arrivato 1443.6373
-1443.8133 T su 230.0 580.0 arrivato 1443.8355
-1443.8356 M 7
-1444.0758 G fascia -1 riceve? accesa true spenta false rett (359.8500000000001, 119.16666666666666, 38.0, 105.18465914023201) dito (230.0, 430.0) dentro false foglio false stato 0
-1444.0761 G fascia 1 riceve? accesa false spenta false rett (0.0, 0.0, 0.0, 0.0) dito (230.0, 430.0) dentro false foglio false stato 0
-1444.0589 T giu 230.0 430.0 arrivato 1444.0772
-1444.2589 T su 230.0 580.0 arrivato 1444.2684
-1444.2684 M 9
-1444.5242 G fascia -1 riceve? accesa true spenta false rett (359.8500000000001, 119.16666666666666, 38.0, 105.18465914023201) dito (230.0, 430.0) dentro false foglio false stato 0
-1444.5248 G fascia 1 riceve? accesa false spenta false rett (0.0, 0.0, 0.0, 0.0) dito (230.0, 430.0) dentro false foglio false stato 0
-1444.5050 T giu 230.0 430.0 arrivato 1444.5268
-1444.7050 T su 230.0 580.0 arrivato 1444.7177
-1444.7177 M 9
-1445.9430 E {"alzo":89,"ok":true,"prova":"cielo-limite","verso":"in alto"}
+1503.6859 V [seguito] Orione, Sir. Le tre stelle in fila sono la sua cintura.
+1503.7126 F 80
+1504.3006 F 50
+1505.8505 F 167
+1506.0506 F 200
+1506.1665 G fascia -1 riceve? accesa true spenta false rett (359.8500000000001, 119.16666666666666, 38.0, 105.18465914023201) dito (43.33333333333333, 782.0) dentro false foglio false stato 0
+1506.1669 G fascia 1 riceve? accesa false spenta false rett (0.0, 0.0, 0.0, 0.0) dito (43.33333333333333, 782.0) dentro false foglio false stato 0
+1506.1352 T giu 43.3 782.0 arrivato 1506.1688
+1506.1840 F 48
+1506.2018 T su 43.3 782.0 arrivato 1506.2180
+1506.2181 M 0
+1506.2191 P tick
+1508.0608 E {"acceso":true,"cerchio":"Flash","detto":["Qui la fotocamera non c'è, Sir."],"fermo-max-ms":200,"ok":true,"prova":"cielo-altri-cerchi"}
+1508.2173 F 150
+1508.4172 F 200
+1508.4902 G fascia -1 riceve? accesa true spenta false rett (359.8500000000001, 119.16666666666666, 38.0, 105.18465914023201) dito (94.33333333333333, 782.0) dentro false foglio false stato 0
+1508.4906 G fascia 1 riceve? accesa false spenta false rett (0.0, 0.0, 0.0, 0.0) dito (94.33333333333333, 782.0) dentro false foglio false stato 0
+1508.4758 T giu 94.3 782.0 arrivato 1508.4912
+1508.5425 T su 94.3 782.0 arrivato 1508.5523
+1508.5523 M 0
+1508.5535 P tick
+1510.4083 E {"acceso":true,"cerchio":"Etichette","detto":["Qui la fotocamera non c'è, Sir."],"fermo-max-ms":200,"ok":true,"prova":"cielo-altri-cerchi"}
+1510.5552 F 154
+1510.7506 F 183
+1510.8441 G fascia -1 riceve? accesa true spenta false rett (359.8500000000001, 119.16666666666666, 38.0, 105.18465914023201) dito (145.33333333333331, 782.0) dentro false foglio false stato 0
+1510.8444 G fascia 1 riceve? accesa false spenta false rett (0.0, 0.0, 0.0, 0.0) dito (145.33333333333331, 782.0) dentro false foglio false stato 0
+1510.8232 T giu 145.3 782.0 arrivato 1510.8460
+1510.8899 T su 145.3 782.0 arrivato 1510.9017
+1510.9017 M 0
+1510.9027 P tick
+1512.7574 E {"acceso":true,"cerchio":"Ologramma","detto":["Qui la fotocamera non c'è, Sir."],"fermo-max-ms":183,"ok":true,"prova":"cielo-altri-cerchi"}
+1512.9094 F 159
+1513.1174 F 183
+1513.2090 G fascia -1 riceve? accesa true spenta false rett (359.8500000000001, 119.16666666666666, 38.0, 105.18465914023201) dito (196.33333333333331, 782.0) dentro false foglio false stato 0
+1513.2093 G fascia 1 riceve? accesa false spenta false rett (0.0, 0.0, 0.0, 0.0) dito (196.33333333333331, 782.0) dentro false foglio false stato 0
+1513.1948 T giu 196.3 782.0 arrivato 1513.2119
+1513.2614 T su 196.3 782.0 arrivato 1513.2855
+1513.2855 M 0
+1513.2865 P tick
+1515.1238 E {"acceso":true,"cerchio":"Cerca","detto":["Qui la fotocamera non c'è, Sir."],"fermo-max-ms":183,"ok":true,"prova":"cielo-altri-cerchi"}
