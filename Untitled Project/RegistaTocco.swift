@@ -33,22 +33,50 @@ nonisolated final class BattitoPrincipale: @unchecked Sendable {
     private let serratura = NSLock()
     private var ultimo = CACurrentMediaTime(), segnato = false
     private var orologio: (any DispatchSourceTimer)?
+    /// Dov'era il filo principale mentre l'app era ferma: guardato a 0,3, 0,7 e 1,5 secondi. Lo scrive nella spia lui stesso quando riparte.
+    private var passo = 0, pile: [String] = []
+    private static let soglie: [Double] = [0.3, 0.7, 1.5]
+    private static let quanti = 64
 
-    func batte() {
+    /// Un fotogramma: il filo principale c'è. Restituisce quello che la guardia ha visto mentre era fermo.
+    @discardableResult func batte() -> [String] {
         serratura.lock()
+        defer { serratura.unlock() }
         ultimo = CACurrentMediaTime()
         segnato = false
+        passo = 0
+        guard !pile.isEmpty else { return [] }
+        let p = pile
+        pile = []
+        return p
+    }
+    private func guarda(_ fermo: Double) {
+        var dove = [UInt](repeating: 0, count: Self.quanti)
+        let n = Int(guardia_guarda(&dove, Int32(Self.quanti)))
+        guard n > 0 else { return }
+        var nomi: [String] = []
+        for a in dove.prefix(n) {
+            var b = [CChar](repeating: 0, count: 400)
+            guardia_nome(a, &b, 400)
+            nomi.append(String(cString: b))
+        }
+        let riga = String(format: "%.0f ", fermo * 1000) + nomi.joined(separator: " < ")
+        serratura.lock()
+        pile.append(riga)
         serratura.unlock()
     }
     func parti(_ cartella: URL) {
+        guardia_prepara()
         let segno = cartella.appendingPathComponent("bloccato.txt")
-        let t = DispatchSource.makeTimerSource(queue: DispatchQueue(label: "banco.guardia", qos: .userInitiated))
-        t.schedule(deadline: .now() + 2, repeating: 0.2)
+        let t = DispatchSource.makeTimerSource(queue: DispatchQueue(label: "banco.guardia", qos: .userInteractive))
+        t.schedule(deadline: .now() + 2, repeating: 0.04)
         t.setEventHandler { [self] in
             serratura.lock()
-            let fermo = CACurrentMediaTime() - ultimo, nuovo = fermo > 2 && !segnato
+            let fermo = CACurrentMediaTime() - ultimo, nuovo = fermo > 2 && !segnato, ora = passo < Self.soglie.count && fermo > Self.soglie[passo]
             if nuovo { segnato = true }
+            if ora { passo += 1 }
             serratura.unlock()
+            if ora { guarda(fermo) }
             if nuovo { try? Data(String(format: "%.1f", fermo).utf8).write(to: segno) }
         }
         t.resume()
@@ -157,7 +185,7 @@ final class RegistaTocco: NSObject, ObservableObject {
         if ultimoFotogramma > 0, ora - ultimoFotogramma > 0.045 { segna("F", String(format: "%.0f", (ora - ultimoFotogramma) * 1000)) }
         if ultimoFotogramma > 0 { Self.fermoMax = max(Self.fermoMax, ora - ultimoFotogramma) }
         ultimoFotogramma = ora
-        BattitoPrincipale.solo.batte()
+        for r in BattitoPrincipale.solo.batte() { segna("B", r) }
         if Self.guardaTab, let g = ganci {
             let q = TabDaParte.condivise
             Self.strisce.append((t: ora, alta: q.alta, bassa: q.bassa, via: q.viaBassa, viva: g.palco.ruota.vivo))
