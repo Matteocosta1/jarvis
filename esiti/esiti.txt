@@ -1,0 +1,220 @@
+339.3654 I regista partito
+348.0909 E {"angoli":[2.3561944901923448,2.5446900494077322,2.7331856086231197,2.9216811678385071,3.1101767270538945,3.2986722862692819,3.7384952577718527,3.9269908169872401,4.1154863762026279,4.3039819354180153,4.4924774946334027,4.9323004661359739,5.1207960253513614,5.3092915845667488,5.4977871437821362,5.6862827029975236,6.1261056745000948,6.3146012337154822,6.5030967929308696,6.691592352146257,6.8800879113616444,7.0685834705770318,7.476990515543708,7.6654860747590954,7.8539816339744828,8.0424771931898711,8.2309727524052576],"bassa":[10,425,117,150],"chat":[611.5,754],"corona":[-4.8500000000000227,143.16666666666666,402.70000000000016,372],"dock":[209.66666666666666,83,172.33333333333329,34.333333333333329],"fasciaAlta":[359.85000000000008,119.16666666666666,38,105.18465914023201],"fasciaPagine":[0,385,64,230],"fila":[220.66666666666666,242.66666666666666,264.5,286.33333333333331,308.66666666666663,330.33333333333337,350.16666666666663,370.83333333333326],"lato":372,"nomi":["Diario","Confidente","Vitals","Sonno","Cuore","Trainer","Briefing","Meteo","Email","Messaggi","Spesa","Occhi","Cucina","Scanner","Shazam","Foto","Ricordi","Interprete","Browser","Serata","Telefono","LiDAR","Sentinella","Profiler","Wiretap","Satellite","Bea"],"prova":"geometria","schermo":[393,852],"sicura":[59,34],"sottoIcone":117.16666666666666}
+348.5070 I prova cielo
+359.5285 E {"a-mano":true,"agganciato":"Orione","apertura-ms":4313,"bussola":false,"dalla-frase-ms":2324,"frase":"guarda il cielo","ok":true,"presa":true,"prova":"cielo-apre-1"}
+359.5928 V [seguito] Orione, Sir. Le tre stelle in fila sono la sua cintura.
+363.0544 E {"chiesta":[120,0],"fatta":[109.8,2.3999999999999999],"in":0.34999999999999998,"ok":true,"prova":"cielo-trascina"}
+364.5492 E {"chiesta":[-120,0],"fatta":[-110.09999999999999,0.80000000000000004],"in":0.34999999999999998,"ok":true,"prova":"cielo-trascina"}
+366.0444 E {"chiesta":[0,90],"fatta":[-0.20000000000000001,79.599999999999994],"in":0.34999999999999998,"ok":true,"prova":"cielo-trascina"}
+367.5240 E {"chiesta":[0,-90],"fatta":[-0.10000000000000001,-80],"in":0.34999999999999998,"ok":true,"prova":"cielo-trascina"}
+368.8715 E {"chiesta":[80,60],"fatta":[71.099999999999994,55.200000000000003],"in":0.25,"ok":true,"prova":"cielo-trascina"}
+370.6470 E {"chiesta":[-150,-40],"fatta":[-140.90000000000001,-36.5],"in":0.59999999999999998,"ok":true,"prova":"cielo-trascina"}
+371.9493 E {"chiesta":[30,0],"fatta":[20,0.40000000000000002],"in":0.20000000000000001,"ok":true,"prova":"cielo-trascina"}
+373.2431 E {"chiesta":[0,-25],"fatta":[-0,-15],"in":0.20000000000000001,"ok":true,"prova":"cielo-trascina"}
+374.4466 E {"chiesta":[170,10],"fatta":[159.30000000000001,13],"in":0.12,"ok":true,"prova":"cielo-trascina"}
+378.2972 E {"col-dito":33.299999999999997,"ok":true,"poi-fermo":true,"prova":"cielo-lancio","scivola":12.5,"verso":-1}
+382.1212 E {"col-dito":37,"ok":true,"poi-fermo":true,"prova":"cielo-lancio","scivola":13.300000000000001,"verso":1}
+383.9303 E {"ancora":0,"ok":true,"prova":"cielo-ferma"}
+388.0074 E {"alzo":-12,"ok":true,"prova":"cielo-limite","verso":"in basso"}
+392.1757 E {"alzo":89,"ok":true,"prova":"cielo-limite","verso":"in alto"}
+394.8231 E {"dopo-un-secondo":"Betelgeuse","dove":[288.10000000000002,325.69999999999999],"nome":"Betelgeuse","ok":true,"preso":"Betelgeuse","prova":"cielo-tocca"}
+397.0277 E {"dopo-un-secondo":"Rigel","dove":[300.30000000000001,326.19999999999999],"nome":"Rigel","ok":true,"preso":"Rigel","prova":"cielo-tocca"}
+399.2294 E {"dopo-un-secondo":"Sirio","dove":[314.89999999999998,328.5],"nome":"Sirio","ok":true,"preso":"Sirio","prova":"cielo-tocca"}
+401.3917 E {"dopo-un-secondo":"Aldebaran","dove":[261.60000000000002,326.39999999999998],"nome":"Aldebaran","ok":true,"preso":"Aldebaran","prova":"cielo-tocca"}
+403.5674 E {"dopo-un-secondo":"Capella","dove":[235.19999999999999,328.19999999999999],"nome":"Capella","ok":true,"preso":"Capella","prova":"cielo-tocca"}
+405.7738 E {"dopo-un-secondo":"Procione","dove":[308.10000000000002,327.10000000000002],"nome":"Procione","ok":true,"preso":"Procione","prova":"cielo-tocca"}
+407.9367 E {"dopo-un-secondo":"Castore","dove":[286.39999999999998,325.69999999999999],"nome":"Castore","ok":true,"preso":"Castore","prova":"cielo-tocca"}
+410.1448 E {"dopo-un-secondo":"Polluce","dove":[292.10000000000002,325.80000000000001],"nome":"Polluce","ok":true,"preso":"Polluce","prova":"cielo-tocca"}
+412.3811 E {"dopo-un-secondo":"Bellatrix","dove":[284.30000000000001,325.69999999999999],"nome":"Bellatrix","ok":true,"preso":"Bellatrix","prova":"cielo-tocca"}
+414.6065 E {"dopo-un-secondo":"Alcione","dove":[243.5,327.60000000000002],"nome":"Alcione","ok":true,"preso":"Alcione","prova":"cielo-tocca"}
+416.8391 E {"dopo-un-secondo":"Giove","dove":[284.89999999999998,467],"nome":"Giove","ok":true,"preso":"Giove","prova":"cielo-tocca"}
+419.0047 E {"dopo-un-secondo":"Saturno","dove":[274.39999999999998,465.30000000000001],"nome":"Saturno","ok":true,"preso":"Saturno","prova":"cielo-tocca"}
+419.0062 E {"nome":"Marte","ok":true,"prova":"cielo-tocca","saltata":"sotto l'orizzonte"}
+419.0067 E {"nome":"Luna","ok":true,"prova":"cielo-tocca","saltata":"sotto l'orizzonte"}
+422.8048 E {"dopo-un-secondo":"Rigel","dove":[366.39999999999998,541.70000000000005],"nome":"Rigel","ok":true,"preso":"Rigel","prova":"cielo-nome"}
+424.8255 E {"dopo-un-secondo":"Betelgeuse","dove":[184.69999999999999,450.5],"nome":"Betelgeuse","ok":true,"preso":"Betelgeuse","prova":"cielo-nome"}
+426.8729 E {"dopo-un-secondo":"Aldebaran","dove":[310.39999999999998,258.80000000000001],"nome":"Aldebaran","ok":true,"preso":"Aldebaran","prova":"cielo-nome"}
+429.8608 E {"dopo-un-secondo":"Polluce","dove":[287.39999999999998,436.89999999999998],"nome":"Polluce","ok":true,"preso":"Polluce","prova":"cielo-nome"}
+433.4713 E {"dopo-un-secondo":"Alpherg","dove":[231.5,439.69999999999999],"nome":"Alpherg","ok":true,"preso":"Alpherg","prova":"cielo-nome"}
+435.5884 E {"dopo-un-secondo":"Ariete","dove":[194.09999999999999,291.80000000000001],"nome":"Ariete","ok":true,"preso":"Ariete","prova":"cielo-nome"}
+437.6967 E {"dopo-un-secondo":"Hamal","dove":[203.40000000000001,301.89999999999998],"nome":"Hamal","ok":true,"preso":"Hamal","prova":"cielo-nome"}
+440.7301 E {"dopo-un-secondo":"Polare","dove":[214.40000000000001,425.69999999999999],"nome":"Polare","ok":true,"preso":"Polare","prova":"cielo-nome"}
+442.8307 E {"dopo-un-secondo":"Orsa Minore","dove":[212,510.5],"nome":"Orsa Minore","ok":true,"preso":"Orsa Minore","prova":"cielo-nome"}
+444.9041 E {"dopo-un-secondo":"Giraffa","dove":[214.5,152.59999999999999],"nome":"Giraffa","ok":true,"preso":"Giraffa","prova":"cielo-nome"}
+447.9052 E {"dopo-un-secondo":"Schedar","dove":[196.69999999999999,361.80000000000001],"nome":"Schedar","ok":true,"preso":"Schedar","prova":"cielo-nome"}
+449.9710 E {"dopo-un-secondo":"Cassiopea","dove":[297.19999999999999,323.10000000000002],"nome":"Cassiopea","ok":true,"preso":"Cassiopea","prova":"cielo-nome"}
+452.0375 E {"dopo-un-secondo":"Caph","dove":[288.69999999999999,401.60000000000002],"nome":"Caph","ok":true,"preso":"Caph","prova":"cielo-nome"}
+453.2750 E {"a":220,"campo":31.800000000000001,"da":80,"ok":true,"prova":"cielo-pizzico","spostato":0,"zoom-dopo":2.5,"zoom-prima":1}
+454.4716 E {"a":90,"campo":70.299999999999997,"da":230,"ok":true,"prova":"cielo-pizzico","spostato":0,"zoom-dopo":1,"zoom-prima":2.5}
+455.6058 E {"a":260,"campo":38.299999999999997,"da":120,"ok":true,"prova":"cielo-pizzico","spostato":0,"zoom-dopo":2.1000000000000001,"zoom-prima":1}
+456.8087 E {"a":60,"campo":95.900000000000006,"da":200,"ok":true,"prova":"cielo-pizzico","spostato":0,"zoom-dopo":0.59999999999999998,"zoom-prima":2.1000000000000001}
+459.5158 E {"campo":109.90000000000001,"ok":true,"prova":"cielo-tasto-zoom","tasto":"0,5","zoom":0.5}
+460.5425 E {"campo":39.299999999999997,"ok":true,"prova":"cielo-tasto-zoom","tasto":"2","zoom":2}
+461.5954 E {"campo":26.699999999999999,"ok":true,"prova":"cielo-tasto-zoom","tasto":"3","zoom":3}
+462.6309 E {"campo":71,"ok":true,"prova":"cielo-tasto-zoom","tasto":"1","zoom":1}
+463.0663 E {"atteso-ms":16.670000000000002,"fotogrammi":5615,"fra-uno-e-l-altro-99-ms":65.599999999999994,"fra-uno-e-l-altro-meta-ms":16.670000000000002,"lavoro-99-ms":2.8999999999999999,"lavoro-max-ms":14.630000000000001,"lavoro-meta-ms":0.93999999999999995,"ok":true,"prova":"cielo-lavoro-dito"}
+464.5470 E {"cerchi":7,"cerchi-da":757.79999999999995,"cima":592.29999999999995,"dentro":true,"dove":"chiuso","ok":true,"prova":"cielo-posti","scheda-fino-a":336,"tasti":7,"ultima-cella":737.29999999999995}
+465.3509 E {"ms":0,"ok":true,"prova":"cielo-tasto","tasto":"Stelle","voci":12}
+466.2938 E {"cerchi":7,"cerchi-da":757.79999999999995,"cima":490.30000000000001,"dentro":true,"dove":"Stelle","ok":true,"prova":"cielo-posti","scheda-fino-a":336,"tasti":7,"ultima-cella":735.29999999999995}
+466.2971 E {"dove":"Stelle","ok":true,"prova":"cielo-celle","senza-nome":[[11,764,44,44]]}
+467.1250 E {"ms":0,"ok":true,"prova":"cielo-tasto","tasto":"Pianeti","voci":9}
+467.8935 E {"cerchi":7,"cerchi-da":757.79999999999995,"cima":532.29999999999995,"dentro":true,"dove":"Pianeti","ok":true,"prova":"cielo-posti","scheda-fino-a":336,"tasti":7,"ultima-cella":735.29999999999995}
+467.8944 E {"dove":"Pianeti","ok":true,"prova":"cielo-celle","senza-nome":[[11,764,44,44]]}
+468.6596 E {"ms":0,"ok":true,"prova":"cielo-tasto","tasto":"Satelliti","voci":8}
+470.2349 E {"cerchi":7,"cerchi-da":757.79999999999995,"cima":489.30000000000001,"dentro":true,"dove":"Satelliti","ok":true,"prova":"cielo-posti","scheda-fino-a":336,"tasti":7,"ultima-cella":748}
+470.2361 E {"dove":"Satelliti","ok":true,"prova":"cielo-celle","senza-nome":[[11,764,44,44]]}
+471.1127 E {"ms":0,"ok":true,"prova":"cielo-tasto","tasto":"Costellazioni","voci":21}
+472.0171 E {"cerchi":7,"cerchi-da":757.79999999999995,"cima":489.30000000000001,"dentro":true,"dove":"Costellazioni","ok":true,"prova":"cielo-posti","scheda-fino-a":336,"tasti":7,"ultima-cella":748}
+472.0183 E {"dove":"Costellazioni","ok":true,"prova":"cielo-celle","senza-nome":[[11,764,44,44]]}
+473.0113 E {"ms":0,"ok":true,"prova":"cielo-tasto","tasto":"Eventi","voci":6}
+473.9009 E {"cerchi":7,"cerchi-da":757.79999999999995,"cima":489.30000000000001,"dentro":true,"dove":"Eventi","ok":true,"prova":"cielo-posti","scheda-fino-a":336,"tasti":7,"ultima-cella":748}
+473.9018 E {"dove":"Eventi","ok":true,"prova":"cielo-celle","senza-nome":[[11,764,44,44]]}
+474.7932 E {"ms":0,"ok":true,"prova":"cielo-tasto","tasto":"Posizione","voci":0}
+475.6944 E {"cerchi":7,"cerchi-da":757.79999999999995,"cima":535.70000000000005,"dentro":true,"dove":"Posizione","ok":true,"prova":"cielo-posti","scheda-fino-a":336,"tasti":7,"ultima-cella":610.70000000000005}
+475.6951 E {"dove":"Posizione","ok":true,"prova":"cielo-celle","senza-nome":[[11,764,44,44]]}
+476.4909 E {"ms":0,"ok":true,"prova":"cielo-tasto","tasto":"Mito","voci":0}
+477.3443 E {"cerchi":7,"cerchi-da":757.79999999999995,"cima":539.29999999999995,"dentro":true,"dove":"Mito","ok":true,"prova":"cielo-posti","scheda-fino-a":336,"tasti":7,"ultima-cella":614.29999999999995}
+477.3455 E {"dove":"Mito","ok":true,"prova":"cielo-celle","senza-nome":[[11,764,44,44]]}
+478.0965 E {"ms":0,"ok":true,"prova":"cielo-richiude"}
+479.7629 E {"giu-ms":0,"ok":true,"prova":"cielo-freccia","su-ms":0}
+480.9646 E {"aperto":true,"ok":true,"pieno":"satelliti","prova":"cielo-corsa","tasto":"satelliti","voci":8}
+482.2446 E {"agganciato":"Orione","aperto":true,"dove":"fra due tasti","ok":true,"prova":"cielo-spazi"}
+483.4535 E {"agganciato":"Orione","aperto":true,"dove":"fra le due file","ok":true,"prova":"cielo-spazi"}
+484.4534 E {"agganciato":"Orione","aperto":false,"dove":"sopra il primo","ok":true,"prova":"cielo-spazi"}
+485.1951 E {"agganciato":"Orione","aperto":true,"dove":"accanto alla freccia","ok":true,"prova":"cielo-spazi"}
+489.0228 E {"aperto":508.30000000000001,"attesa-ms":0,"chiuso":582.29999999999995,"ok":false,"prova":"cielo-di-corsa","riaperto":652.29999999999995,"richiuso":582.29999999999995}
+491.2529 E {"aperto":525.70000000000005,"attesa-ms":10,"chiuso":582.29999999999995,"ok":false,"prova":"cielo-di-corsa","riaperto":652.29999999999995,"richiuso":582.29999999999995}
+493.4646 E {"aperto":525.70000000000005,"attesa-ms":30,"chiuso":582.29999999999995,"ok":false,"prova":"cielo-di-corsa","riaperto":652.29999999999995,"richiuso":582.29999999999995}
+495.8053 E {"aperto":525.70000000000005,"attesa-ms":60,"chiuso":582.29999999999995,"ok":false,"prova":"cielo-di-corsa","riaperto":652.29999999999995,"richiuso":582.29999999999995}
+498.1735 E {"aperto":525.70000000000005,"attesa-ms":100,"chiuso":582.29999999999995,"ok":false,"prova":"cielo-di-corsa","riaperto":652.29999999999995,"richiuso":582.29999999999995}
+500.6059 E {"aperto":525.70000000000005,"attesa-ms":140,"chiuso":582.29999999999995,"ok":false,"prova":"cielo-di-corsa","riaperto":652.29999999999995,"richiuso":582.29999999999995}
+503.0757 E {"aperto":525.70000000000005,"attesa-ms":180,"chiuso":582.29999999999995,"ok":false,"prova":"cielo-di-corsa","riaperto":652.29999999999995,"richiuso":582.29999999999995}
+505.5811 E {"aperto":525.70000000000005,"attesa-ms":240,"chiuso":582.29999999999995,"ok":false,"prova":"cielo-di-corsa","riaperto":652.29999999999995,"richiuso":582.29999999999995}
+508.0744 E {"aperto":525.70000000000005,"attesa-ms":300,"chiuso":582.29999999999995,"ok":true,"prova":"cielo-di-corsa","riaperto":529.29999999999995,"richiuso":582.29999999999995}
+509.6402 E {"elenco":"Stelle","nota":"sta tutto senza scorrere","ok":true,"prova":"cielo-scorre","voci":12}
+510.2643 V Ecco Sirio, Sir, nel Cane Maggiore.
+510.5733 E {"aperto":false,"detto":"Ecco Sirio, Sir, nel Cane Maggiore.","elenco":"Stelle","ms":243,"ok":true,"preso":"Sirio","prova":"cielo-vai","voce":"Sirio"}
+513.3454 E {"elenco":"Pianeti","nota":"sta tutto senza scorrere","ok":true,"prova":"cielo-scorre","voci":9}
+514.1273 V Ecco Giove, Sir, nel Leone.
+514.4387 E {"aperto":false,"detto":"Ecco Giove, Sir, nel Leone.","elenco":"Pianeti","ms":461,"ok":true,"preso":"Giove","prova":"cielo-vai","voce":"Giove"}
+515.4875 V Adesso è sotto l'orizzonte, Sir: sorge alle 21:50, a est.
+515.6762 E {"aperto":true,"detto":"Adesso è sotto l'orizzonte, Sir: sorge alle 21:50, a est.","elenco":"Pianeti","ok":true,"prova":"cielo-non-ce","voce":"Marte"}
+519.2605 E {"cielo-mosso":0,"corsa":167,"elenco":"Satelliti","ferma-ms":1081,"ok":true,"prova":"cielo-scorre","punti":167}
+519.6229 V Gaofen-12 02 passa alle 5:45, Sir: da nord-est a sud, alta 36 gradi.
+520.1068 E {"adesso-c-e":false,"aperto":true,"detto":"Gaofen-12 02 passa alle 5:45, Sir: da nord-est a sud, alta 36 gradi.","elenco":"Satelliti","ok":true,"preso":"-","prima":"-","prova":"cielo-scorso-e-toccato","voce":"Gaofen-12 02"}
+521.2439 E {"elenco":"Satelliti","nota":"nessuna voce adesso in cielo","ok":true,"prova":"cielo-vai"}
+522.2128 V La Stazione spaziale passa alle 6:41, Sir: da ovest a sud, alta 25 gradi.
+522.4285 E {"aperto":true,"detto":"La Stazione spaziale passa alle 6:41, Sir: da ovest a sud, alta 25 gradi.","elenco":"Satelliti","ok":true,"prova":"cielo-non-ce","voce":"Stazione spaziale"}
+525.7259 E {"cielo-mosso":0,"corsa":125,"elenco":"Costellazioni","ferma-ms":467,"ok":true,"prova":"cielo-scorre","punti":125}
+526.9280 V Ecco Eridano, Sir.
+527.2379 E {"adesso-c-e":true,"aperto":false,"detto":"Ecco Eridano, Sir.","elenco":"Costellazioni","ok":true,"preso":"Eridano","prima":"Orione","prova":"cielo-scorso-e-toccato","voce":"Eridano"}
+529.1150 V Ecco Orione, Sir.
+529.4240 E {"aperto":false,"detto":"Ecco Orione, Sir.","elenco":"Costellazioni","ms":241,"ok":true,"preso":"Orione","prova":"cielo-vai","voce":"Orione"}
+533.4834 E {"ms":0,"ok":true,"prova":"cielo-eventi","tasto":"Prossimi","voci":["Quadrantidi · stelle cadenti · LUN 4 GEN · 04:30 · SENZA LUNA","Luna accanto a Giove · SAB 23 GEN · 1,5° DI DISTANZA","Giove al massimo · GIO 11 FEB · PIÙ VICINO E LUMINOSO","Marte al massimo · VEN 19 FEB · PIÙ VICINO E LUMINOSO","Liridi · stelle cadenti · VEN 23 APR · 03:44 · CON LA LUNA","Eta Aquaridi · stelle cadenti · GIO 6 MAG · SENZA LUNA","Eclissi di Sole · LUN 2 AGO · 11:08 · COPERTO AL 62%"]}
+534.8082 E {"ms":0,"ok":true,"prova":"cielo-eventi","tasto":"Stanotte","voci":["Stazione spaziale · 6:41 · BASSA, VERSO SUD · 4 MINUTI","Luna · dalle 0:25 all'alba · NELLA VERGINE · 60%, CALANTE","Venere · dalle 4:45 all'alba · NELLA BILANCIA · SORGE A SUD-EST","Giove · fino all'alba · NEL LEONE · ADESSO A EST","Marte · dalle 22:25 all'alba · NEL LEONE · SORGE A EST","Saturno · fino alle 23:55 · NELLA BALENA · ADESSO A SUD-OVEST"]}
+536.7707 E {"ok":true,"prova":"cielo-scheda","righe":["DISTANZA 550 anni luce","CALORE 3.300 °C","GRANDEZZA 750 Soli"],"sotto":"SUPERGIGANTE ROSSA","titolo":"BETELGEUSE"}
+537.9692 E {"apre-ms":0,"chiude-ms":0,"ok":true,"prova":"cielo-scheda-toccata"}
+539.3856 E {"aperto":true,"ok":true,"prova":"cielo-dalla-scheda"}
+541.5320 E {"mito":"MITO","ok":true,"prova":"cielo-mito","senso":"SENSO"}
+543.0898 V [seguito] Adesso in cielo, Sir: Giove e Saturno.
+543.0901 E {"agganciato":"-","detto":"Adesso in cielo, Sir: Giove e Saturno.","frase":"mostrami i pianeti","ms":111,"ok":true,"presa":true,"prova":"cielo-frase","tasto":"pianeti"}
+543.4184 V [seguito] Adesso in cielo, Sir: Orione, l'Orsa Maggiore e Cassiopea.
+543.4187 E {"agganciato":"Orione","detto":"Adesso in cielo, Sir: Orione, l'Orsa Maggiore e Cassiopea.","frase":"costellazioni","ms":57,"ok":true,"presa":true,"prova":"cielo-frase","tasto":"costellazioni"}
+543.7541 V [seguito] La Stazione spaziale passa alle 6:41, Sir: da ovest a sud, alta 25 gradi.
+543.7545 E {"agganciato":"Orione","detto":"La Stazione spaziale passa alle 6:41, Sir: da ovest a sud, alta 25 gradi.","frase":"satelliti","ms":61,"ok":true,"presa":true,"prova":"cielo-frase","tasto":"satelliti"}
+544.0468 V [seguito] Le più luminose adesso, Sir: Sirio, Capella e Rigel.
+544.1075 E {"agganciato":"Orione","detto":"Le più luminose adesso, Sir: Sirio, Capella e Rigel.","frase":"mostrami le stelle","ms":93,"ok":true,"presa":true,"prova":"cielo-frase","tasto":"stelle"}
+544.4245 V [seguito] Alle 6:41, Sir, passa la Stazione spaziale. Giove e Marte sono insieme nel Leone.
+544.5698 E {"agganciato":"Orione","detto":"Alle 6:41, Sir, passa la Stazione spaziale. Giove e Marte sono insieme nel Leone.","frase":"cosa si vede stanotte?","ms":187,"ok":true,"presa":true,"prova":"cielo-frase","tasto":"eventi"}
+544.8600 V [seguito] Il primo, Sir: le Quadrantidi, stelle cadenti, la notte fra il 3 e il 4 gennaio. Il più bello: l'eclissi del 2 agosto, col Sole coperto al 62 per cento.
+544.9210 E {"agganciato":"Orione","detto":"Il primo, Sir: le Quadrantidi, stelle cadenti, la notte fra il 3 e il 4 gennaio. Il più bello: l'eclissi del 2 agosto, col Sole coperto al 62 per cento.","frase":"che eventi ci sono in cielo?","ms":23,"ok":true,"presa":true,"prova":"cielo-frase","tasto":"eventi"}
+545.2107 E {"agganciato":"Orione","detto":"-","frase":"chiudi il pannello","ms":15,"ok":true,"presa":true,"prova":"cielo-frase","tasto":"-"}
+545.9929 V [seguito] Ecco Orione, Sir.
+545.9972 E {"agganciato":"Orione","detto":"Ecco Orione, Sir.","frase":"dov'è Orione?","ms":0,"ok":true,"presa":true,"prova":"cielo-frase","tasto":"-"}
+546.3404 V [seguito] Il cacciatore ucciso dallo Scorpione: gli dèi li misero ai due capi del cielo, quando sorge uno tramonta l'altro.
+546.3407 E {"agganciato":"Orione","detto":"Il cacciatore ucciso dallo Scorpione: gli dèi li misero ai due capi del cielo, quando sorge uno tramonta l'altro.","frase":"raccontami il mito","ms":89,"ok":true,"presa":true,"prova":"cielo-frase","tasto":"mito"}
+546.6338 V [seguito] Io la leggo così, Sir. La forza che ha un limite, e per questo resta grande.
+546.6394 E {"agganciato":"Orione","detto":"Io la leggo così, Sir. La forza che ha un limite, e per questo resta grande.","frase":"che senso ha?","ms":16,"ok":true,"presa":true,"prova":"cielo-frase","tasto":"mito"}
+546.9388 V [seguito] Orione è a sud-est, Sir, 45 gradi sopra l'orizzonte: tramonta alle 5:48.
+546.9760 E {"agganciato":"Orione","detto":"Orione è a sud-est, Sir, 45 gradi sopra l'orizzonte: tramonta alle 5:48.","frase":"quando tramonta?","ms":67,"ok":true,"presa":true,"prova":"cielo-frase","tasto":"posizione"}
+547.2643 V [seguito] Le sue stelle sono vicine solo a vederle, Sir: la prima è a 26 anni luce, l'ultima a 1.800.
+547.2785 E {"agganciato":"Orione","detto":"Le sue stelle sono vicine solo a vederle, Sir: la prima è a 26 anni luce, l'ultima a 1.800.","frase":"quanto è lontana?","ms":0,"ok":true,"presa":true,"prova":"cielo-frase","tasto":"posizione"}
+547.5826 E {"agganciato":"Orione","detto":"-","frase":"chiudi la scheda","ms":28,"ok":true,"presa":true,"prova":"cielo-frase","tasto":"-"}
+548.3962 V [seguito] Ecco Betelgeuse, Sir, in Orione.
+548.3966 E {"agganciato":"Betelgeuse","detto":"Ecco Betelgeuse, Sir, in Orione.","frase":"dov'è Betelgeuse?","ms":481,"ok":true,"presa":true,"prova":"cielo-frase","tasto":"-"}
+548.7015 V [seguito] 550 anni luce, Sir. La luce che vede è partita intorno al 1480.
+548.7215 E {"agganciato":"Betelgeuse","detto":"550 anni luce, Sir. La luce che vede è partita intorno al 1480.","frase":"quanto è lontana?","ms":56,"ok":true,"presa":true,"prova":"cielo-frase","tasto":"posizione"}
+549.0206 V [seguito] Bellatrix, Sir, in Orione. L'altra spalla di Orione.
+549.0527 E {"agganciato":"Bellatrix","detto":"Bellatrix, Sir, in Orione. L'altra spalla di Orione.","frase":"un'altra","ms":23,"ok":true,"presa":true,"prova":"cielo-frase","tasto":"posizione"}
+549.3584 V [seguito] Orione, Sir. Le tre stelle in fila sono la sua cintura.
+549.3976 E {"agganciato":"Orione","detto":"Orione, Sir. Le tre stelle in fila sono la sua cintura.","frase":"che costellazione è?","ms":35,"ok":true,"presa":true,"prova":"cielo-frase","tasto":"-"}
+550.3597 V [seguito] Ecco Giove, Sir, nel Leone.
+550.4095 E {"agganciato":"Giove","detto":"Ecco Giove, Sir, nel Leone.","frase":"dov'è Giove?","ms":693,"ok":true,"presa":true,"prova":"cielo-frase","tasto":"-"}
+551.6669 V [seguito] Ecco Saturno, Sir, nella Balena.
+551.6674 E {"agganciato":"Saturno","detto":"Ecco Saturno, Sir, nella Balena.","frase":"dov'è Saturno?","ms":977,"ok":true,"presa":true,"prova":"cielo-frase","tasto":"-"}
+551.9317 V [seguito] 25 anni luce, Sir. La luce che vede è partita nel 2001.
+551.9403 E {"agganciato":"Saturno","detto":"25 anni luce, Sir. La luce che vede è partita nel 2001.","frase":"quanto è lontana Vega?","ms":0,"ok":true,"presa":true,"prova":"cielo-frase","tasto":"-"}
+552.2098 V [seguito] La Stazione spaziale passa alle 6:41, Sir: da ovest a sud, alta 25 gradi.
+552.2210 E {"agganciato":"Saturno","detto":"La Stazione spaziale passa alle 6:41, Sir: da ovest a sud, alta 25 gradi.","frase":"quando passa la Stazione spaziale?","ms":0,"ok":true,"presa":true,"prova":"cielo-frase","tasto":"-"}
+552.4817 V [seguito] Qui non c'è la bussola, Sir: il cielo si gira a mano.
+552.4921 E {"agganciato":"Saturno","detto":"Qui non c'è la bussola, Sir: il cielo si gira a mano.","frase":"segui il telefono","ms":0,"ok":true,"presa":true,"prova":"cielo-frase","tasto":"-"}
+552.7616 V [seguito] Qui non c'è la bussola, Sir: il cielo è già al suo posto.
+552.7731 E {"agganciato":"Saturno","detto":"Qui non c'è la bussola, Sir: il cielo è già al suo posto.","frase":"allinea il cielo","ms":0,"ok":true,"presa":true,"prova":"cielo-frase","tasto":"-"}
+553.0414 V [seguito] Adesso è sotto l'orizzonte, Sir: sorge alle 4:08, a est.
+553.0556 E {"agganciato":"Saturno","detto":"Adesso è sotto l'orizzonte, Sir: sorge alle 4:08, a est.","frase":"dov'è Venere?","ms":0,"ok":true,"presa":true,"prova":"cielo-frase","tasto":"-"}
+553.3245 V [seguito] Non è una stella, Sir: è Saturno, nella Balena. I suoi anelli sono quasi tutti ghiaccio.
+553.3378 E {"agganciato":"Saturno","detto":"Non è una stella, Sir: è Saturno, nella Balena. I suoi anelli sono quasi tutti ghiaccio.","frase":"che stella è quella?","ms":0,"ok":true,"presa":true,"prova":"cielo-frase","tasto":"-"}
+553.5946 V [seguito] Saturno, Sir, nella Balena. I suoi anelli sono quasi tutti ghiaccio.
+553.6057 E {"agganciato":"Saturno","detto":"Saturno, Sir, nella Balena. I suoi anelli sono quasi tutti ghiaccio.","frase":"cosa sto guardando?","ms":0,"ok":true,"presa":true,"prova":"cielo-frase","tasto":"-"}
+553.8741 E {"frase":"che tempo fa domani?","ok":true,"prova":"cielo-non-sue"}
+553.8750 E {"frase":"metti la musica","ok":true,"prova":"cielo-non-sue"}
+553.8768 E {"frase":"raccontami la storia di Roma","ok":true,"prova":"cielo-non-sue"}
+553.8782 E {"frase":"dov'è Bea?","ok":true,"prova":"cielo-non-sue"}
+553.8798 E {"frase":"un'altra birra","ok":true,"prova":"cielo-non-sue"}
+553.8810 E {"frase":"chiama Matteo","ok":true,"prova":"cielo-non-sue"}
+553.8819 E {"frase":"zoom","ok":true,"prova":"cielo-non-sue"}
+553.8828 E {"frase":"scatta","ok":true,"prova":"cielo-non-sue"}
+554.7003 E {"dopo":2,"frase":"zoom","ok":true,"prima":1,"prova":"cielo-zoom-voce"}
+555.5235 E {"dopo":1,"frase":"allarga","ok":true,"prima":2,"prova":"cielo-zoom-voce"}
+627.0726 V Isis 1 passa alle 0:38, Sir: da nord-est a nord, alta 38 gradi.
+642.3027 E {"agganciato":"Dragone","aperto":true,"gesti":200,"numeri-rotti":0,"ok":true,"prova":"cielo-scimmia","tasto":"posizione"}
+644.2718 E {"girato":10.9,"ok":true,"prova":"cielo-dopo-la-scimmia"}
+644.3250 E {"atteso-ms":16.670000000000002,"fotogrammi":13773,"fra-uno-e-l-altro-99-ms":78.450000000000003,"fra-uno-e-l-altro-meta-ms":16.670000000000002,"lavoro-99-ms":2.8900000000000001,"lavoro-max-ms":17.670000000000002,"lavoro-meta-ms":0.94999999999999996,"ok":true,"prova":"cielo-lavoro-tutto"}
+648.4566 E {"comando-acceso":false,"davanti":"Occhi","fermo":true,"fotogrammi-dopo":58,"fotogrammi-prima":13773,"in-pausa":true,"ok":true,"prova":"cielo-dietro","torna-ms":237}
+651.5729 E {"ok":true,"prova":"cielo-icona","riacceso-ms":456,"spento-ms":0}
+651.6262 V Orione, Sir. Le tre stelle in fila sono la sua cintura.
+655.3779 E {"acceso":false,"chiusi-ms":2012,"comando":false,"ok":true,"prova":"cielo-senza-camera","schermo-sveglio":false}
+658.7546 E {"a-mano":true,"agganciato":"Orione","apertura-ms":579,"bussola":false,"dalla-frase-ms":1170,"frase":"mostrami i pianeti","ok":true,"presa":true,"prova":"cielo-apre-3"}
+658.8857 V [seguito] Adesso in cielo, Sir: Giove e Saturno.
+658.8858 E {"ms":130,"ok":true,"prova":"cielo-apre-coi-pianeti"}
+660.6404 E {"acceso":false,"ms":0,"ok":true,"prova":"cielo-x","schermo-sveglio":false}
+663.9197 E {"a-mano":false,"agganciato":"Orione","apertura-ms":606,"bussola":true,"dalla-frase-ms":1046,"frase":"guarda il cielo","ok":true,"presa":true,"prova":"cielo-telefono-apre"}
+663.9855 V [seguito] Orione, Sir. Le tre stelle in fila sono la sua cintura.
+664.9784 E {"guarda":[135.09999999999999,42],"ok":true,"prova":"cielo-telefono","righe":["AGGANCIO · ORIONE","BUSSOLA SE 135° · ALZO 42°"]}
+666.6477 E {"guarda":[195,30],"ok":true,"prova":"cielo-telefono-gira"}
+670.0429 E {"girato":13.699999999999999,"guarda":[195,30],"ok":true,"prova":"cielo-segui","sopra-altri-tasti":[],"sparito":true,"staccato-ms":0,"torna-ms":207}
+670.0637 V [seguito] Saturno, Sir: segua la freccia.
+672.0167 V [seguito] Ecco Saturno, Sir, nella Balena.
+672.4724 E {"arrivato-ms":881,"detto":["Saturno, Sir: segua la freccia.","Ecco Saturno, Sir, nella Balena."],"freccia-ms":16,"ok":true,"prova":"cielo-freccia-telefono"}
+672.4951 V [seguito] Inquadri Saturno e lo tocchi sullo schermo, Sir.
+674.1804 V Allineato su Saturno, Sir.
+674.8724 E {"chi":"Saturno","gradi":-4.9000000000000004,"ok":true,"prova":"cielo-allinea"}
+676.0783 E {"chiusa-ms":77,"come":"tutto insieme","fermo-ms":77,"ok":true,"prova":"cielo-chiusura","spento-ms":1205}
+678.1335 E {"a-mano":true,"agganciato":"Orione","apertura-ms":543,"bussola":false,"dalla-frase-ms":1085,"frase":"guarda il cielo","ok":true,"presa":true,"prova":"cielo-otto-apre"}
+678.2004 V [seguito] Orione, Sir. Le tre stelle in fila sono la sua cintura.
+681.2791 E {"a":373.19999999999999,"cerchi":8,"da":19.5,"in-fila":true,"largo":393,"mancano":[],"ok":true,"prova":"cielo-otto","spazi":[7.7000000000000002,4.2999999999999998,7.7000000000000002,10.300000000000001,10.699999999999999,10.6,10.4]}
+683.8063 E {"ms":0,"ok":true,"prova":"cielo-otto-spegne"}
+687.0159 E {"a-mano":true,"agganciato":"Orione","apertura-ms":580,"bussola":false,"dalla-frase-ms":979,"frase":"guarda il cielo","ok":true,"presa":true,"prova":"cielo-riapre-1"}
+687.0167 V [seguito] Orione, Sir. Le tre stelle in fila sono la sua cintura.
+691.6498 E {"a-mano":true,"agganciato":"Orione","apertura-ms":527,"bussola":false,"dalla-frase-ms":1003,"frase":"dov'è Giove?","ok":true,"presa":true,"prova":"cielo-riapre-2"}
+692.3885 V [seguito] Ecco Giove, Sir, nel Leone.
+694.9199 E {"acceso":true,"agganciato":"Giove","occhi-aperti":true,"ok":true,"prova":"cielo-riapre"}
+694.9205 E {"ms":0,"ok":true,"prova":"cielo-in-memoria"}
+696.1263 E {"chiusa-ms":123,"come":"tutto insieme","fermo-ms":123,"ok":true,"prova":"cielo-chiusura","spento-ms":1195}
+700.0670 E {"acceso":false,"comando":false,"ok":true,"prova":"cielo-chiuso-di-corsa","resta":false,"schermo-sveglio":false}
+703.7088 E {"a-mano":true,"agganciato":"Cigno","apertura-ms":566,"bussola":false,"dalla-frase-ms":938,"frase":"dov'è il Sole?","ok":true,"presa":true,"prova":"cielo-apre-giorno"}
+704.4875 V [seguito] Ecco il Sole, Sir, nel Sagittario.
+705.3170 E {"agganciato":"Sole","detto":"Ecco il Sole, Sir, nel Sagittario.","ok":true,"prova":"cielo-giorno"}
+707.1702 E {"chiusa-ms":118,"come":"tutto insieme","fermo-ms":118,"ok":true,"prova":"cielo-chiusura","spento-ms":1222}
+707.5932 I finita cielo in 359.1 s, fotogrammi 17485
+707.5936 I fine
