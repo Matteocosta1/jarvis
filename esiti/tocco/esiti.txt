@@ -83,3 +83,10 @@
 2695.6687 R dita mai arrivate (78)
 2703.9004 R dita mai arrivate (79)
 2712.4529 R dita mai arrivate (80)
+2720.3193 E {"aperture":40,"nascite":8,"non-chiuse":0,"ok":true,"prova":"raggi-dito","tocchi-persi":0,"vuote":0}
+2720.6386 I finita raggi in 1042.8 s, fotogrammi 58740
+2720.6392 I prova cielo-venti
+2743.0453 E {"chiusa-ms":761,"comando":false,"fermo-max-ms":4075,"ok":false,"prova":"cielo-venti-storta","schermo-sveglio":false,"volta":0}
+2748.6857 E {"chiusa-ms":911,"comando":false,"fermo-max-ms":463,"ok":false,"prova":"cielo-venti-storta","schermo-sveglio":false,"volta":1}
+2754.8469 E {"chiusa-ms":0,"comando":false,"fermo-max-ms":766,"ok":false,"prova":"cielo-venti-storta","schermo-sveglio":false,"volta":2}
+2773.6451 E {"chiusa-ms":896,"comando":false,"fermo-max-ms":301,"ok":false,"prova":"cielo-venti-storta","schermo-sveglio":false,"volta":7}

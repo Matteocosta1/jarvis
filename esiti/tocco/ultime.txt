@@ -1,40 +1,40 @@
-2618.8039 P tick
-2618.9340 F 121
-2619.6120 R dita mai arrivate (69)
-2621.6515 P tick
-2627.3540 P tick
-2627.4137 F 78
-2628.1460 R dita mai arrivate (70)
-2636.4527 P tick
-2636.5505 F 91
-2637.2607 R dita mai arrivate (71)
-2645.0030 P tick
-2645.8209 R dita mai arrivate (72)
-2653.0184 P tick
-2653.1172 F 93
-2653.7978 R dita mai arrivate (73)
-2653.9018 P tick
-2654.9021 P tick
-2655.7847 P tick
-2656.8032 P tick
-2660.1188 P tick
-2661.5351 P tick
-2662.3463 R dita mai arrivate (74)
-2669.6252 P tick
-2669.6839 F 50
-2670.4327 R dita mai arrivate (75)
-2670.7508 F 50
-2678.2185 P tick
-2679.0249 R dita mai arrivate (76)
-2686.3864 P tick
-2686.4686 F 70
-2687.1928 R dita mai arrivate (77)
-2689.2022 P tick
-2694.8698 P tick
-2695.6687 R dita mai arrivate (78)
-2703.0868 P tick
-2703.2507 F 146
-2703.9004 R dita mai arrivate (79)
-2706.1340 F 45
-2711.6532 P tick
-2712.4529 R dita mai arrivate (80)
+2768.9674 F 100
+2769.0339 F 66
+2769.1176 F 84
+2769.1843 F 66
+2769.2672 F 83
+2769.3339 F 46
+2770.1848 F 184
+2770.1848 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezOcchi n1 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
+2770.3085 F 124
+2770.4006 F 92
+2770.4925 F 92
+2770.6507 F 158
+2770.7509 F 100
+2771.0522 F 301
+2771.0521 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezOcchi n1 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,0
+2771.2007 F 149
+2771.2680 F 67
+2771.4339 F 82
+2771.5424 F 108
+2771.6043 F 62
+2771.6507 F 46
+2771.7741 F 57
+2771.8750 G fascia -1 riceve? accesa true spenta false rett (359.8500000000001, 119.16666666666666, 38.0, 105.18465914023201) dito (280.0, 480.0) dentro false foglio false stato 0
+2771.8755 G fascia 1 riceve? accesa false spenta false rett (0.0, 0.0, 0.0, 0.0) dito (280.0, 480.0) dentro false foglio false stato 0
+2771.8176 T giu 280.0 480.0 arrivato 2771.8783
+2771.8799 F 106
+2771.9545 F 75
+2771.9509 T su 120.0 480.0 arrivato 2771.9694
+2771.9695 M 5
+2772.0344 F 50
+2772.3603 F 293
+2772.3602 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
+2772.4344 F 74
+2772.5006 F 67
+2772.5673 F 67
+2772.6177 F 50
+2772.7177 F 100
+2772.8174 F 100
+2772.9340 F 47
+2773.6451 E {"chiusa-ms":896,"comando":false,"fermo-max-ms":301,"ok":false,"prova":"cielo-venti-storta","schermo-sveglio":false,"volta":7}
