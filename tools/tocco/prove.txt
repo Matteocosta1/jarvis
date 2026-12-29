@@ -1,4 +1,5 @@
 # gruppo: prove (RegistaTocco.swift) @ramo da compilare · con [tocco-insieme] i gruppi che finiscono con 18 girano solo su iOS 18, quelli con 27 solo su iOS 27
-# 28 dic: la griglia sui due iOS (con la ruota in mano più di 10 secondi); tutti i gesti soliti su iOS 27 (nel giro 52213344594 un foglio di iOS era rimasto davanti)
-griglia: griglia @claude/tocco-dopo
-tutto27: icone dock cerchi pizzico reattore vista chat tastiera tab alta mail lenta tasti pagina fasce bordi chiudi pila sezione tendina svelta mano @claude/tocco-dopo
+# 29 dic sera: ricontrollo a fondo, chiesto dal signore. Tutti i gesti soliti sulla 16.0 (1) consegnata (con CIELO negli Occhi), gli stessi gruppi del 28 dic (15aecca), sui due iOS
+griglia: griglia icone dock cerchi @claude/tocco-dopo
+dita: pizzico reattore vista chat tastiera tab alta mail lenta mano tasti @claude/tocco-dopo
+bordi: pagina fasce svelta bordi chiudi pila sezione tendina @claude/tocco-dopo
