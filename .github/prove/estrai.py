@@ -4,7 +4,8 @@ Prende da Regia.swift, ModelloApp.swift e SezioneApp.swift i pezzi puri (solo te
 rapida e li scrive in un file da compilare insieme a DialogoVivo.swift e ProvaVoce.swift. Dal 15 dic anche i comandi a voce
 degli Occhi (ComandoOcchi in OcchiStark.swift: X-RAY, etichette, ologramma, aereo…), dal 19 dic la ricerca video a voce
 (RicercaVideoAVoce in ComandiVocali.swift), dal 21 dic (16.0 (35), MARK XVI) le chiamate a voce (ComandoChiamata in
-ComandoChiamata.swift: «chiamami alle 8», «annulla la chiamata delle 8», il congedo al telefono). Se un pezzo cambia nome o sparisce,
+ComandoChiamata.swift: «chiamami alle 8», «annulla la chiamata delle 8», il congedo al telefono), dal 29 dic il cielo negli Occhi
+(ComandoCielo in Cielo/CieloVoce.swift: «che stella è quella?», «dov'è Giove?»). Se un pezzo cambia nome o sparisce,
 questo script si ferma e lo dice: la prova va aggiornata insieme al codice.
 Uso: python3 .github/prove/estrai.py <cartella del repository> <file da scrivere>"""
 import pathlib
@@ -74,6 +75,11 @@ reparti = sorted(set(re.findall(r"\.apri\(\.(\w+)\)", pezzi_regia[5])))
 progetto = prendi(modello, r"^nonisolated struct ProgettoApp\b", "ModelloApp.swift")
 # 15 dic: i comandi a voce degli Occhi (solo testo: Foundation)
 comandi_occhi = prendi(leggi("OcchiStark.swift"), r"^nonisolated enum ComandoOcchi\b", "OcchiStark.swift")
+# 29 dic · CIELO: le frasi sul cielo (solo testo), con i nomi degli elenchi e la pulizia della frase
+comando_cielo = prendi(leggi("Cielo/CieloVoce.swift"), r"^nonisolated enum ComandoCielo\b", "Cielo/CieloVoce.swift")
+parole_cielo = leggi("Cielo/CieloParole.swift")
+elenco_cielo = prendi(parole_cielo, r"^nonisolated enum ElencoCielo\b", "Cielo/CieloParole.swift")
+piega_cielo = prendi(parole_cielo, r"^\s*static func piega\(", "Cielo/CieloParole.swift")
 # 15 dic (giro di debug): il lato detto col giro della fotocamera («guardami» davanti, «fotocamera dietro» dietro)
 verso_occhi = prendi(leggi("Occhi.swift"), r"^\s*static func verso\(_ frase: String\)", "Occhi.swift")
 # 19 dic, 15.0 (34): la ricerca video a voce (un discorso con «voglio» e «video» non apre il Browser)
@@ -148,7 +154,7 @@ righe = ["// GENERATO da .github/prove/estrai.py a ogni controllo: non si scrive
          *comandi_app, "", "enum Regia {",
          "    enum Strada { case apri(Reparto), pagina(String) }", destinazione, *pezzi_regia, "}", "", progetto, "",
          "final class OfficinaApp { var progetti: [ProgettoApp] = [] }", "", officina, "",
-         "enum VistaAppProva {", gruppi, descrizione, "}", "", comandi_occhi, "", "enum OcchiAperti {", verso_occhi, "}", "", ricerca_video, "",
+         "enum VistaAppProva {", gruppi, descrizione, "}", "", comandi_occhi, "", elenco_cielo, "", "nonisolated enum ParoleCielo {", piega_cielo, "}", "", comando_cielo, "", "enum OcchiAperti {", verso_occhi, "}", "", ricerca_video, "",
          chiamata, "",
          "let frasiWorkshop: [(nome: String, frasi: [String])] = ["]
 righe += [f'    ("{n}", [{", ".join(chr(34) + f + chr(34) for f in fr)}]),' for n, fr in azioni]
@@ -156,5 +162,5 @@ righe += ["]", "", *pezzi_obi, "", "let frasiObiettivi: [(nome: String, frasi: [
 righe += [f'    ("{n}", [{", ".join(chr(34) + f + chr(34) for f in fr)}], {"true" if s else "false"}),' for n, fr, s in azioni_obi]
 righe += ["]", ""]
 FUORI.write_text("\n".join(righe), encoding="utf-8")
-print(f"estrai.py: {len(pezzi_regia) + 8 + len(pezzi_obi) + 7} pezzi presi dal codice, {len(azioni)} azioni del Workshop, "
+print(f"estrai.py: {len(pezzi_regia) + 11 + len(pezzi_obi) + 7} pezzi presi dal codice, {len(azioni)} azioni del Workshop, "
       f"{len(azioni_obi)} degli Obiettivi, {len(reparti)} sezioni")

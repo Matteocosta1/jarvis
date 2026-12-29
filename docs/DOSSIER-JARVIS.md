@@ -32,11 +32,12 @@
 **La prima notte di una chat nuova è il momento più pericoloso.** Il 30 novembre una chat appena aperta ha pubblicato tre cervelli e una build in poche ore senza vederne funzionare uno
 sul telefono; lui: «la chat nuova mi ha creato solo problemi», e si è tornati indietro. All'inizio si osserva, si risponde e si fa solo quello che chiede.
 
-## 2. A che punto siamo (28 dicembre 2026, ore 1)
+## 2. A che punto siamo (29 dicembre 2026, ore 6)
 
 | Cosa | Adesso | Come si ricontrolla |
 |---|---|---|
-| App | **16.0 (1), MARK XVI**, codice nel commit `d019bb0` (le chiamate e il tocco del 26 dic; gli swipe, le due tab e il tocco leggero del 27; la scritta dell'avvio NOMI: registro 28 dic 00:50), controllo di GitHub verde (giro 52185336550, 17 minuti, 0 errori, 0 warning) | `git log`, `tools/controlli/segui.py` |
+| App | **16.0 (1), MARK XVI**, codice nel commit `5710d1d` (le chiamate e il tocco del 26 dic; gli swipe, le due tab e il tocco leggero del 27; la scritta dell'avvio NOMI e le due tab che spariscono insieme mentre gira la griglia: registro 28 dic 00:50 e 03:33), controllo di GitHub verde (giro 52215149251; rifatto il 28 dic alle 16:16 sul ramo di Xcode, giro 52322511595, 8 minuti, 0 errori, 0 warning) | `git log`, `tools/controlli/segui.py` |
+| **CIELO negli Occhi** | **solo mockup**, in «JARVIS Avvio», fatto il 29 dic: aspetta il suo sì. L'app non è toccata | `tools/cielo/LEGGIMI.md`, registro 29 dic, sezione 11 A bis |
 | Sul suo telefono | **non ancora arrivata**: nessuna misura della 16.0, nessun gettone per le chiamate. L'ultima vista è la 15.0 (34), 22 dic | query 7.6 |
 | Ramo di Xcode | `claude/build-23` (lui fa solo Integrate › Pull) | `git ls-remote` |
 | Cervello `jarvis` | versione 346, `index.ts` sha256 `53166a469ecc…`, uguale al repository; in linea dal 15 dic | sha del file; `source_sha256` `e35e6f3a…` |
@@ -50,7 +51,7 @@ sul telefono; lui: «la chat nuova mi ha creato solo problemi», e si è tornati
 |---|---|---|---|
 | `jarvis` | 346 | source `e35e6f3a` | il cervello: conversazione, strumenti, voce, schede |
 | `jarvis-app` | 29 | source `5af3f570` | Workshop, Obiettivi (`obi_*`), chiamate (`ch_*`, dal 26 dic anche quelle che si ripetono), automazioni. In linea dal 27 dic, 04:04 (registro, 26 dic 08:32, in fondo alla voce) |
-| `jarvis-briefing` | 63 | source `faf31f1d` | briefing, maggiordomo, notte, diario, novità, promesse, radar, isola |
+| `jarvis-briefing` | 64 | sha del file `618f8b85` | briefing, maggiordomo, notte, diario, novità, promesse, radar, isola |
 | `jarvis-bea-sos` | 34 | source `238e1526` | il «Tocco d'aiuto» |
 | `jarvis-deploy` | 40 | source `bd74ac17` | pubblica le altre funzioni da GitHub |
 | `jarvis-systems` | 21 | ezbr `2a067cdd` | controllo dei sistemi ogni ora, riepilogo alle 21 (nessun modello) |
@@ -81,7 +82,7 @@ Workshop (CREA, MODIFICA, IDEE), CREA dello Studio, «Ti penso», Priorità dell
 - **Le istruzioni per lui** (Xcode, App Store Connect, console): un passo alla volta, col link diretto. Mai l'elenco lungo.
 - **Risposte corte**, con esempi pratici. Niente racconto dei passi, niente gergo: «il controllo di GitHub», non «la CI».
 - **Prima di spendere si chiede.** Le pubblicazioni gratis si fanno col suo via, quelle a pagamento con la stima in dollari davanti.
-- Il repository è **pubblico**: mai scriverci segreti, dialoghi, ricordi o cose personali sue o di altri. In chat le chiavi non si mostrano mai.
+- Il repository è **privato** (dal 28 dic; prima era pubblico, e può essere riaperto per un giro lungo): mai scriverci segreti, dialoghi, ricordi o cose personali sue o di altri. In chat le chiavi non si mostrano mai.
 - Gli argomenti di sicurezza informatica stanno in un'altra chat (regola sua): qui no.
 - Niente agenti e sottoagenti: i controlli li fa Claude da sé.
 
@@ -151,8 +152,8 @@ l'icona (corona o Dock) e il suo colpo nella musica d'avvio (come si aggiunge al
 
 ## 6. L'interfaccia MARK XVI
 
-Il mockup di riferimento della grafica è **«JARVIS Prove»** (versione `1798000204-511e`); la scritta dell'avvio è quella di **«JARVIS Avvio»** (28 dic, versione `1798412338-482d`: la copia di «JARVIS Prove» con la riga SCRITTA, NOMI è quella scelta e già accesa). «JARVIS Mark XVI» (`1797955709-29d8`) è il mockup intero con le sezioni vere, ma ha ancora l'avvio vecchio con le scie.
-Per sua scelta tutti e due **restano fermi**.
+Il mockup di riferimento della grafica è **«JARVIS Prove»** (versione `1798000204-511e`); la scritta dell'avvio e **CIELO** sono in **«JARVIS Avvio»** (29 dic, versione `1798520612-b51f`: la copia di «JARVIS Prove» con le righe CIELO, ORA e SCRITTA; NOMI è quella scelta e già accesa). È quello che lui ha aperto accanto alla chat. «JARVIS Mark XVI» (`1797955709-29d8`) è il mockup intero con le sezioni vere, ma ha ancora l'avvio vecchio con le scie.
+Per sua scelta «JARVIS Prove» e «JARVIS Mark XVI» **restano fermi**.
 
 | Parola | Cosa vuol dire |
 |---|---|
@@ -168,7 +169,8 @@ Per sua scelta tutti e due **restano fermi**.
 | **J200, M200** | il cervello di JARVIS e la sua copia per il lavoro (Messina) |
 
 Regole fisse, oltre a quelle di `CLAUDE.md`:
-- **Le tab e i cerchi:** un cerchio aperto disturba solo la tab che toccherebbe davvero. PERCEPTION fa sparire la alta (poi riappare dov'era); BIOMETRICS e INTELLIGENCE stringono la bassa. Rullo aperto: la alta scende di 35 punti. Chi arriva dopo vince.
+- **Le tab e i cerchi:** un cerchio aperto disturba solo la tab che toccherebbe davvero. PERCEPTION fa sparire la alta (poi riappare dov'era); BIOMETRICS e INTELLIGENCE stringono la bassa. **Con la ruota in mano spariscono tutte e due e tornano insieme** (28 dic, scelta sua: la bassa non diventa più piccola lì). Rullo aperto: la alta scende di 35 punti.
+  Chi arriva dopo vince: una tab richiamata da lui con la ruota ancora accesa si vede subito e la ruota torna a posto. I 10 secondi di una tab ripartono quando riappare.
 - **I suoni** delle icone, dei cerchi e delle sezioni li ha scelti lui; al ritorno è lo stesso suono al contrario. Volumi, istanti e file non si toccano. Le vibrazioni passano tutte da `Aptica`.
 - **120 Hz:** animazioni su `CADisplayLink` a 80–120, figure preparate una volta e poi spostate, niente lavoro sul filo dello schermo mentre qualcosa si muove, la schermata di JARVIS che non si ridisegna per colpa delle icone.
 - **Tasti vuoti** (bordo e scritta), mai pieni. Tutto in ciano, mai il blu di iOS. Titoli di una parola. Niente frasi di spiegazione sotto i numeri.
@@ -188,17 +190,20 @@ nel mockup un pizzico largo attorno a un cerchio aperto prende il vicino.
 2. Leggere tutta la catena che usa quel pezzo prima di cambiare un numero. Stessa modifica su iPhone, orologio e mockup, o si scrive perché no.
 3. `bash tools/controlli/tutto.sh`. Una frase a voce nuova si aggiunge a `.github/prove/ProvaVoce.swift`; un gesto nuovo a `ProvaPalco.swift` o al banco dei gesti. I punti nuovi del giro si leggono uno per uno.
 4. Rileggere a mano ogni file toccato con la **LISTA FISSA** di `CLAUDE.md`. Per la concorrenza e le prestazioni ci sono le skill: segnalano, non decidono.
-5. Voce nel registro, poi il controllo di GitHub (7.2). Solo a verde si porta il lavoro sul ramo di Xcode, sempre in avanti veloce.
+5. Voce nel registro, `tutto.sh` tutto verde, poi il lavoro va sul ramo di Xcode (in avanti veloce) col suo unico controllo di GitHub (7.2). Finché non è verde lui non fa Pull: se è rosso glielo si dice subito e si corregge.
 6. Consegna: l'elenco delle cose chieste con lo stato, cosa provare sul telefono, e «può fare Pull».
 
 ### 7.2 Il controllo di GitHub
-Parte **solo** se il messaggio dell'ultimo commit contiene `[compila]`; dura circa 17 minuti, gratis finché il repository è pubblico. Rifà le prove e compila con Xcode 27 in Release: è l'unica prova vera che l'app si compila.
+Parte **solo** se il messaggio dell'ultimo commit contiene `[compila]`; dura circa 17 minuti, **circa 1 $ dei 12 inclusi al mese** (il repository è privato dal 28 dic). Rifà le prove e compila con Xcode 27 in Release: è l'unica prova vera che l'app si compila.
+**Dal 28 dic si lancia una volta sola e direttamente sul ramo di Xcode** (scelto da lui): JARVIS guarda solo quel ramo e gli dice da sé «verde: può fare Archive», «rosso» o «non è partito». Lo stesso commit spinto anche su un altro ramo fa partire un secondo controllo, che si paga: gli altri rami si allineano dopo, con un commit `[skip ci]` in testa.
 ```bash
-git push origin HEAD:refs/heads/claude/lavoro-…                    # il ramo a parte, col [compila] nel messaggio
+git push origin HEAD:refs/heads/claude/build-23                    # il ramo di Xcode, col [compila] nel messaggio e «16.0 (1) · …» in testa
 nohup python3 -u tools/controlli/segui.py > /tmp/segui.log 2>&1 &  # VERDE · ROSSO con file e righe · SENZA MAC
 ```
-- Uno solo per build, a lavoro finito e col suo via. **Mai un push sullo stesso ramo mentre gira**: lo annulla. I commit di soli documenti portano `[skip ci]`.
-- «SENZA MAC»: GitHub non aveva un Mac libero, il giro muore dopo un quarto d'ora. Non è un errore: si rilancia (`--rilancia`, mai sul ramo di Xcode).
+- Uno solo per build, a lavoro finito (`tutto.sh` tutto verde) e col suo via. **Mai un push sullo stesso ramo mentre gira**: lo annulla. I commit di soli documenti portano `[skip ci]`.
+- «SENZA MAC»: GitHub non aveva un Mac libero, il giro muore dopo un quarto d'ora e finisce «failure». Non è un errore e non costa: si rilancia (`--rilancia`, un commit vuoto). Dal 28 dic anche JARVIS lo distingue dal rosso, e distingue i minuti inclusi finiti
+  (GitHub chiude il lavoro in due secondi): `maiPartito` in `jarvis-briefing`, provato sui 35 rossi veri da novembre (14 erano così).
+- **I minuti** si contano dai lavori: ogni lavoro che ha avuto una macchina, arrotondato al minuto (dicembre: 3.285 così, 3.287 nel conto di GitHub). I 12 $ valgono per tutti i repository privati dell'account insieme. Quando il repository di JARVIS diventa pubblico o privato lo segna da sé `jarvis-briefing` (`jarvis_cache`, chiave `github_visibilita`).
 - Per sapere dov'è un ramo adesso: `git ls-remote origin refs/heads/claude/build-23` (i riferimenti locali possono essere vecchi).
 
 ### 7.3 Pubblicare una funzione di Supabase (gratis, tranne il cervello con la prova generale)
@@ -234,6 +239,7 @@ Si aggiorna con `publish_files`, `slug` e `base_version` dell'ultima versione le
 Il registro cita cartelle come `prove-sorgenti/` e `/home/claude/mk16f`: stavano nel disco della chat di prima. I pezzi dei cerchi e delle icone sono dentro `index.html` di «JARVIS Prove»; i suoni originali li ha lui.
 La prova automatica è `python3 tools/prova_mockup.py <index.html>` (qui dura 8–9 minuti). Su «JARVIS Mark XVI» oggi ne passano **170 su 184**: è il punto di partenza. 12 delle 14 rosse sono lo stesso difetto del
 mockup (un cerchio disegnato col raggio negativo mentre le icone nascono con le scie, che nell'app non ci sono); le altre due sono «RADAR · ERRORE» e «tolti tutti i progetti».
+Su «JARVIS Avvio» (29 dic) ne passano **183 su 184**: vuole accanto anche `xray/*.txt`, e va lanciata da sola (due insieme scadono). La rossa sono i tempi degli ologrammi dell'avvio, che ballano anche sulla versione di prima: si rifà da sola con `tools/cielo/prove/solo.py index.html avvio_olo`.
 Su «JARVIS Prove» non arriva in fondo, la pagina è troppo pesante per sei browser insieme: lì si provano le cose toccate una per una.
 La pagina di Studio e Social dell'app si rigenera dal mockup con `tools/studio_app.py`: le toppe che non si trovano fermano lo script, apposta.
 
@@ -279,6 +285,7 @@ Xcode qui non c'è. `tools/controlli/` fa girare il **codice vero** su Linux, gr
 | `disegno/foto.sh` | un'immagine del palco disegnata dal codice vero: da guardare prima di una build con la grafica cambiata |
 | `segui.py` | segue il controllo di GitHub |
 | `tools/prova_mockup.py` | clicca tutto il mockup intero (7.5) |
+| `tools/cielo/prove/` | CIELO nel mockup: ogni comando su cinque schermi (215), 54 frasi, i nomi che non saltano, i conti contro un'altra libreria |
 
 **Non vedono:** la compilazione vera di SwiftUI, gli avvisi di Xcode, i 120 Hz, i suoni, il microfono, le dita vere. Una prova verde qui non è «funziona».
 Una prova che si ferma perché un pezzo dell'app ha cambiato forma si aggiorna insieme al codice; non si toglie.
@@ -309,7 +316,7 @@ Una prova che si ferma perché un pezzo dell'app ha cambiato forma si aggiorna i
 
 ## 10. Decisioni prese: non riaprirle
 
-- Il repository `jarvis` è **pubblico** (22 dic), così i controlli sono gratis.
+- Il repository `jarvis` è **privato** (28 dic 2026, 15:31, scelto da lui). I controlli si pagano: conti e regole in `CLAUDE.md`, «Minuti e crediti».
 - Il cuore dell'ascolto e la telefonata non si toccano; `completion()` di PushKit in `ChiamataJarvis.swift` resta dov'è.
 - Il **carattere** di JARVIS non si rifà: si corregge solo un errore vero che si ripete nei dialoghi.
 - La issue 46 (ascolto col telefono in tasca): niente codice, per sua scelta.
@@ -326,7 +333,7 @@ Una prova che si ferma perché un pezzo dell'app ha cambiato forma si aggiorna i
 
 **A. Quando installa la 16.0 (1)** (anche senza credito). Prove sul telefono, da dargli poche alla volta:
 1. l'avvio: icone sui click, accanto ad AVVIO il nome della sezione che si accende (NOMI, 27 dic), poi SISTEMI IN LINEA e MARK XVI che si scrivono da sinistra; ultima carta OBIETTIVI;
-2. pizzico avanti e indietro lungo la SCALA, tasto VISTA, ruota, ruota dentro un cerchio, rullo in alto; le due tab con PERCEPTION e BIOMETRICS aperti;
+2. pizzico avanti e indietro lungo la SCALA, tasto VISTA, ruota, ruota dentro un cerchio, rullo in alto; le due tab con PERCEPTION e BIOMETRICS aperti; la griglia girata con le due tab aperte (spariscono e tornano insieme, 28 dic);
 3. a voce: «apri i cerchi», «apri Perception», «nascondi le icone», «chiudi il Workshop», «apri lo Studio e metti i raggi X»;
 4. Impostazioni › Chiamate › **Prova la chiamata**, poi «chiamami tra un minuto»: squillo da bloccato e in mano, voce in cornetta, congedo, musica che riparte, notifica al polso; poi «domani ho il treno alle 10,
    chiamami alle 8» (La chiamo domani alle 8:00) e «domani non chiamarmi alle 8» (annullata). Dal 26 dic anche: «chiamami adesso»; «chiamami ogni mattina alle 8» → «domani non chiamarmi» → «il sabato e la
@@ -337,7 +344,18 @@ Una prova che si ferma perché un pezzo dell'app ha cambiato forma si aggiorna i
 Poi si leggono i fotogrammi (7.6): è la prima volta che la MARK XVI si misura a 120 Hz. E i tempi della voce: `app->>'ms_testo'`, `'ms_frase'`, `'ms_orecchio'`, `'ms_suono_vero'` nelle righe `turno_app` di `jarvis_consumi`
 (prima della 16.0: 1,11 s dalla prima parola al suono; stima della 16.0: 0,91).
 
+**A bis. La strada decisa da lui il 29 dic (04:38), in quest'ordine:**
+1. **CIELO negli Occhi** («cielo notturno, costellazioni, eventi celesti, e anche un po di astrosofia… la classica icona tonda… con delle stelle, e rispetta il layout attuale»). Il mockup è pronto; aspetta: il sì per l'app, e se vuole che JARVIS lo avvisi da solo la sera degli eventi. Nell'app:
+   `CieloOcchi` ha già posizione, bussola e assetto; ottava icona, l'ultima a destra (passo 44, cerchi 34, scritte da 8 a 7 punti; 8 dove il passo arriva a 50); Astronomy Engine in C; nuvole da WeatherKit; orbita della Stazione una volta al giorno (CelesTrak).
+   Frasi: l'elenco è in `tools/cielo/costruisci/occhi-cielo.js` (54 provate). Da non rompere: «scansiona il cielo» è di AEREO, «com'è il cielo» è del Meteo (`schemaMeteo` in `Insieme.swift` prende la parola «cielo»). Al polso niente fotocamera: solo a voce, «cosa si vede stanotte?». Sul Mac, senza bussola, il cielo si gira col dito come nel mockup;
+2. **ricerche e pagamenti sempre con la sua autorizzazione.** Studiato il 29 dic: oggi JARVIS da solo in Italia non può pagare con carta (il portafoglio per assistenti di Stripe Link vale per USA e Canada; in Europa la conferma della banca è quasi sempre richiesta). Si può: JARVIS cerca, prepara e apre la pagina, lui paga con Apple Pay;
+3. **Workshop che costruisce a passi e si prova da solo**, senza difetti né conflitti. Oggi: una sola risposta da 16.000 token, un file solo, la «prova» controlla solo che il file sia intero (la costruzione più grande: 9.734 token, 59 secondi);
+4. **negozio che incassa con Stripe.**
+Le altre due idee del 29 dic (menù e carta dei vini, foto notturne con la posa lunga) le ha **scartate**: non riproporle.
+
 **B. Quando torna il credito (30 dic, verso le 14), col suo via, una cosa al giorno:**
+0. **già approvato da lui il 28 dic (15:49):** pubblicare, con la prova generale (al massimo circa 1,2 $), il cervello del ramo `claude/prova-spesa` (`038a8a6`): i minuti di Mac veri in Costi › SVILUPPO e «non partito» anche a voce. Prove gratis: `supabase/prove/prova-minuti.ts` su quel ramo.
+   Fino ad allora in Costi si legge circa 14.370 minuti su 2.000: è falso. Dopo: portare il ramo su quello di Xcode, dirlo per il clone, e questo pezzo si unisce a mano con `claude/conferma-azioni` (toccano lo stesso file);
 1. pubblicare il cervello del ramo `claude/conferma-azioni` (`e3da3a7`): col sì parte solo l'azione messa da parte, identica e una volta sola; dentro c'è anche il tetto a 1.000 fatti. La prova gratis è
    `node --experimental-strip-types --no-warnings supabase/prove/prova-conferma.mjs` su quel ramo (230 casi). Costo stimato: circa 1,2 $ con la prova generale. Poi il test a voce, il conto del nucleo nel registro e l'avviso per il clone.
    Prima controllare sul progetto il massimo di righe per lettura (di base 1.000);
@@ -365,10 +383,13 @@ archivio dei lavori con le checklist, lo swipe che cancella davvero un messaggio
 - **«Cervello digitale»** lavora sul clone: ramo `cervello/clone`, funzione `jarvis-cervello`, tabelle `clone_*`, funzioni `cervello-*` e `jarvis-sonno`. Da qui non si uniscono, non si pubblicano, non si correggono.
   In quel ramo il file del cervello è di ottobre: unirlo farebbe danni.
 - **FRIDAY** (l'app per Beatrice): rami `friday-app` e `friday-cervello`, un altro progetto Supabase. Altra chat.
+- **`claude/prova-spesa`** (28 dic): il cervello coi minuti veri, da pubblicare il 30 dic (sezione 11, B, punto 0).
 - **Una sola chat per volta** scrive sul ramo di Xcode. Se `claude/build-23` è più avanti di quanto ci si aspetta, si guarda chi ha scritto prima di toccare.
 - **Il robot che tocca** (26 dic, fatto dalla chat «JARVIS Mark XIV»): l'app vera su un iPhone 15 Pro simulato di Apple, nei Mac di GitHub, con le dita nel punto esatto. Il ramo `claude/tocco` ha il robot (`ProveTocco.swift`, `RegistaTocco.swift`,
   `tools/tocco/`, il workflow **Tocco**) e il codice di prima; `claude/tocco-dopo` ha il robot sulla build. **Non si uniscono mai al ramo di Xcode.** Per un giro nuovo: si uniscono le novità di `claude/build-23` dentro `claude/tocco-dopo`, si scrive in
-  `tools/tocco/prove.txt` quali prove e su quale ramo, si spinge `claude/tocco` con `[tocco]` nel messaggio. **Il giro da usare è `[tocco-insieme]`** (27 dic): compila una volta con Xcode 27.1 e prova la stessa app su iOS 27.2 e, sui Mac `macos-15`, sull'iPhone 15 Pro virtuale con **iOS 18.6, il suo** (i gruppi col nome che finisce in 18 solo lì; con un gruppo `@claude/tocco-prima-mano` anche il confronto con prima). Con `[tocco-alta]` parte invece il giro senza robot (ramo `claude/tocco-alta-d`, `ProvaAlta.swift`): apre da sé la tab alta e tutte le sezioni, fotografa ogni passo e tiene il registro del sistema. Gli esiti arrivano nei rami `tocco-esiti/…`. Circa 40 minuti, gratis finché il repository è pubblico. Non vede: le vibrazioni, i 120 Hz. I gesti durano quanto si chiede (`RegistaTocco.strada`, un punto ogni 40 ms): con un punto ogni 16 ms il simulatore li consegna tutti in 83 ms.
+  `tools/tocco/prove.txt` quali prove e su quale ramo, si spinge `claude/tocco` con `[tocco]` nel messaggio. **Il giro da usare è `[tocco-insieme]`** (27 dic): compila una volta con Xcode 27.1 e prova la stessa app su iOS 27.2 e, sui Mac `macos-15`, sull'iPhone 15 Pro virtuale con **iOS 18.6, il suo** (i gruppi col nome che finisce in 18 solo lì, quelli in 27 solo su iOS 27; con un gruppo `@claude/tocco-prima-mano` anche il confronto con prima). Con `[tocco-alta]` parte invece il giro senza robot (ramo `claude/tocco-alta-d`, `ProvaAlta.swift`): apre da sé la tab alta e tutte le sezioni, fotografa ogni passo e tiene il registro del sistema. Gli esiti arrivano nei rami `tocco-esiti/…`. Circa 40 minuti d'orologio ma su più Mac insieme: **da privato si paga** (0,062 $ al minuto di Mac), prima gli si dice il costo. Non vede: le vibrazioni, i 120 Hz. I gesti durano quanto si chiede (`RegistaTocco.strada`, un punto ogni 40 ms): con un punto ogni 16 ms il simulatore li consegna tutti in 83 ms.
+  Le prove si scrivono in `ProveTocco.swift` (l'ultima, `griglia`, 28 dic: la ruota con le due tab aperte). Se GitHub non ha Mac liberi un gruppo muore dopo 15 minuti di coda: si rilancia; se manca solo iOS 18, `[tocco-solo18]` con «app NUMERO-DEL-GIRO» usa l'app già compilata.
+  Mai far aprire al robot sezioni che chiedono un permesso di iOS (Foto, Occhi…): il foglio di iOS resta davanti e tutto il resto del giro è perso.
   **Per filmare l'avvio** (28 dic): `[filmato] ramo X` compila l'app di un ramo e la tiene un giorno, poi `[scritta] ramo X app GIRO` la filma a simulatore caldo, con la scritta sotto J.A.R.V.I.S. anche da sola (`tools/tocco/scritta`), su iOS 27.2 e 18.6.
   I rami `tocco-esiti/…`, `claude/tocco-alta-…` e `claude/tocco-prima-mano` sono solo misure già lette: si possono cancellare dalla pagina dei rami di GitHub (da una sessione di Claude il permesso non c'è).
 - JARVIS stesso può scrivere codice, solo su rami `jarvis/…`.
@@ -391,4 +412,4 @@ archivio dei lavori con le checklist, lo swipe che cancella davvero un messaggio
 - `supabase/riferimento/`: i cervelli migliori, da cui tornare. `supabase/sql/`: le migrazioni.
 - La chat di prima, «JARVIS Mark XIV»: se serve una sua frase precisa che il registro non ha, si cerca con la ricerca delle chat passate (vale solo fuori dai progetti; da provare di là, da qui non si può).
 - La memoria dell'account (Claude la vede da sé): gusti, persone, decisioni. Le regole per le app sono in «regole-app».
-- I documenti «MARK-14» e «METODO-E-LEZIONI» sono confluiti qui; restano nella storia di GitHub (`git show 03d5821:docs/MARK-14.md`). Le pagine di MARK-14 su FRIDAY non sono state riportate: il repository è pubblico e FRIDAY ha la sua chat.
+- I documenti «MARK-14» e «METODO-E-LEZIONI» sono confluiti qui; restano nella storia di GitHub (`git show 03d5821:docs/MARK-14.md`). Le pagine di MARK-14 su FRIDAY non sono state riportate: FRIDAY ha la sua chat.

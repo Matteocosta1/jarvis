@@ -803,7 +803,26 @@ struct RigheOcchi: View {
 // MARK: - Le tre icone sopra lo zoom: ETICHETTE, OLOGRAMMA, CERCA (disegnate come nel mockup)
 
 nonisolated enum IconaOcchi {
-    nonisolated enum Tipo: Sendable { case etichette, ologramma, cerca, aereo, flash, raggiX }
+    nonisolated enum Tipo: Sendable { case etichette, ologramma, cerca, aereo, flash, raggiX, cielo }
+
+    /// 29 dic · CIELO: il Grande Carro e una stella (viewBox 24×24 del mockup): un contorno solo, così le righe non si vedono sotto i punti.
+    private static let carro: Path = {
+        let punti: [CGPoint] = [CGPoint(x: 2.6, y: 8.2), CGPoint(x: 7.4, y: 7.4), CGPoint(x: 10.9, y: 10.6), CGPoint(x: 14, y: 13.4),
+                                CGPoint(x: 14.6, y: 19.4), CGPoint(x: 21, y: 19.8), CGPoint(x: 21.6, y: 13)]
+        var riga = Path()
+        riga.addLines(punti + [CGPoint(x: 14, y: 13.4)])
+        var tutto = riga.strokedPath(StrokeStyle(lineWidth: 1.4, lineCap: .round, lineJoin: .round))
+        for q in punti { tutto = tutto.union(Path(ellipseIn: CGRect(x: q.x - 1.7, y: q.y - 1.7, width: 3.4, height: 3.4))) }
+        // M17.4 1.2c.35 2.5 1 3.15 3.5 3.5-2.5.35-3.15 1-3.5 3.5-.35-2.5-1-3.15-3.5-3.5 2.5-.35 3.15-1 3.5-3.5z
+        var stella = Path()
+        stella.move(to: CGPoint(x: 17.4, y: 1.2))
+        stella.addCurve(to: CGPoint(x: 20.9, y: 4.7), control1: CGPoint(x: 17.75, y: 3.7), control2: CGPoint(x: 18.4, y: 4.35))
+        stella.addCurve(to: CGPoint(x: 17.4, y: 8.2), control1: CGPoint(x: 18.4, y: 5.05), control2: CGPoint(x: 17.75, y: 5.7))
+        stella.addCurve(to: CGPoint(x: 13.9, y: 4.7), control1: CGPoint(x: 17.05, y: 5.7), control2: CGPoint(x: 16.4, y: 5.05))
+        stella.addCurve(to: CGPoint(x: 17.4, y: 1.2), control1: CGPoint(x: 16.4, y: 4.35), control2: CGPoint(x: 17.05, y: 3.7))
+        stella.closeSubpath()
+        return tutto.union(stella)
+    }()
 
     /// Il disegno dell'icona (viewBox 24×24 del mockup) in un quadrato di `lato` punti.
     static func percorso(_ tipo: Tipo, lato: CGFloat) -> Path {
@@ -854,6 +873,8 @@ nonisolated enum IconaOcchi {
             path.move(to: p(12, 13.5)); path.addLine(to: p(11.1, 15.3)); path.addLine(to: p(12.9, 15.3)); path.closeSubpath()
             path.move(to: p(10, 19.5)); path.addLine(to: p(10, 17.5))
             path.move(to: p(14, 19.5)); path.addLine(to: p(14, 17.5))
+        case .cielo:              // 29 dic · CIELO: il Grande Carro e una stella, già pieni (si riempie, non si traccia)
+            path = carro.applying(CGAffineTransform(scaleX: s, y: s))
         }
         return path
     }
@@ -864,24 +885,30 @@ struct TastoOcchi: View {
     let tipo: IconaOcchi.Tipo
     let titolo: String
     let acceso: Bool
+    /// 29 dic: con CIELO le icone sono otto: gli stessi cerchi, un po' più vicini.
+    var stretto = false
     let azione: () -> Void
 
     var body: some View {
         Button(action: azione) {
             VStack(spacing: 4) {
                 // 8 nov (il signore: «ridurre la dimensione delle icone»): cerchio 34 (era 40), simbolo 15 (era 18), larghezza 46
-                IconaOcchi.percorso(tipo, lato: 15)
-                    .stroke(style: StrokeStyle(lineWidth: tipo == .aereo ? 1.5 : 1.6, lineCap: tipo == .cerca || tipo == .raggiX ? .round : .butt, lineJoin: .round))
+                Group {
+                    if tipo == .cielo { IconaOcchi.percorso(tipo, lato: 15).fill() } else {
+                        IconaOcchi.percorso(tipo, lato: 15)
+                            .stroke(style: StrokeStyle(lineWidth: tipo == .aereo ? 1.5 : 1.6, lineCap: tipo == .cerca || tipo == .raggiX ? .round : .butt, lineJoin: .round))
+                    }
+                }
                     .frame(width: 15, height: 15)
                     .foregroundStyle(acceso ? Color.fondo : Color.ciano.opacity(0.7))
                     .frame(width: 34, height: 34)
                     .background(Circle().fill(acceso ? Color.ciano : Color.black.opacity(0.5)))
                     .overlay(Circle().stroke(Color.ciano.opacity(0.55), lineWidth: 1))
                     .shadow(color: Color.ciano.opacity(acceso ? 0.65 : 0), radius: 7)
-                Text(titolo).font(.system(size: 8, weight: .bold, design: .monospaced)).tracking(0.5)
+                Text(titolo).font(.system(size: stretto ? 7 : 8, weight: .bold, design: .monospaced)).tracking(stretto ? 0.2 : 0.5)
                     .foregroundStyle(acceso ? Color.ciano : Color.ciano.opacity(0.7))
             }
-            .frame(width: 46)
+            .frame(width: stretto ? 44 : 46)
             .animation(.easeOut(duration: 0.2), value: acceso)
         }
         .buttonStyle(StileStark())
@@ -1000,6 +1027,8 @@ nonisolated enum ComandoOcchi: Equatable, Sendable {
     /// fotocamera in uso deve essere quella posteriore, sia come comando fisico che vocale»), "SELFIE" («X-ray selfie», «guardami ai
     /// raggi X»), "OFF" («spegni i raggi X»).
     case raggiX(String)
+    /// 29 dic · CIELO (mockup «JARVIS Avvio»): stelle, pianeti, costellazioni, satelliti, eventi (ComandoCielo, CieloVoce.swift).
+    case cielo(ComandoCielo, frase: String)
 
     /// Un aereo è agganciato negli Occhi aperti: allora valgono anche le domande corte («dove va?», «a che quota è?»).
     /// Lo tengono aggiornato gli Occhi.
@@ -1011,6 +1040,7 @@ nonisolated enum ComandoOcchi: Equatable, Sendable {
         case .studio: return "Gli occhi, Sir: inquadri il pezzo."
         case .social: return "Gli occhi, Sir: inquadri la foto."
         case .aereo(let p, _): return p == "AEREO_OFF" ? nil : "Cerco l'aereo, Sir."
+        case .cielo(let c, _): return c.annuncio
         default: return nil
         }
     }
@@ -1027,7 +1057,7 @@ nonisolated enum ComandoOcchi: Equatable, Sendable {
         case .raggiX("SELFIE"): return "Raggi X sul selfie, Sir."
         case .raggiX("OFF"): return "Raggi X spenti, Sir."
         case .raggiX: return "Raggi X, Sir."
-        case .cerca, .studio, .social, .aereo: return nil
+        case .cerca, .studio, .social, .aereo, .cielo: return nil
         }
     }
 
@@ -1122,6 +1152,7 @@ nonisolated enum ComandoOcchi: Equatable, Sendable {
             .trimmingCharacters(in: CharacterSet(charactersIn: " ,."))
         if let p = fraseAereo(t.joined(separator: " ")) { return .aereo(p, frase: detta.prefix(1).lowercased() + detta.dropFirst()) }
         if let p = fraseRaggiX(t) { return .raggiX(p) }
+        if let c = ComandoCielo.riconosci(frase, acceso: ComandoCielo.acceso) { return .cielo(c, frase: detta) }       // 29 dic · CIELO
         switch t.joined(separator: " ") {
         case "mostra le etichette": return .etichette(true)
         case "togli le etichette": return .etichette(false)

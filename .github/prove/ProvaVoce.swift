@@ -140,6 +140,7 @@ struct ProvaVoce {
             case .studio?: return "STUDIO"
             case .social?: return "SOCIAL"
             case .aereo(let p, _)?: return p
+            case .cielo?: return "CIELO"
             case nil: return "cervello"
             }
         }
@@ -174,6 +175,93 @@ struct ProvaVoce {
                             (ComandoOcchi.raggiX("OFF"), "Raggi X spenti, Sir.")] {
             controlla("risposta \(occhi(c))", atteso, c.risposta ?? "nil")
         }
+
+        // 29 dic · CIELO (mockup «JARVIS Avvio»): le frasi sul cielo, col cielo spento e col cielo acceso negli Occhi, nell'ordine vero
+        // (ComandoDedicato, poi ComandoOcchi). «non CIELO»: la frase resta a chi la prendeva prima (il meteo, la musica, il cervello…)
+        print("\n== il cielo negli Occhi (ComandoCielo): cosa prende e cosa lascia agli altri ==")
+        func delCielo(_ c: ComandoCielo) -> String {
+            func con(_ v: String, _ n: String?) -> String { n.map { v + " " + $0 } ?? v }
+            switch c {
+            case .elenco(let e): return e.rawValue
+            case .passa(let cinese): return cinese ? "passa cinese" : "passa"
+            case .dove(let n): return "dove " + n
+            case .posizione(let n): return con("posizione", n)
+            case .quanto(let n): return con("quanto", n)
+            case .mito(let n): return con("mito", n)
+            case .senso(let n): return con("senso", n)
+            default: return "\(c)"
+            }
+        }
+        func alCielo(_ frase: String, acceso: Bool) -> String {
+            ComandoCielo.acceso = acceso
+            defer { ComandoCielo.acceso = false }
+            if ComandoDedicato.riconosci(frase) != nil { return "non CIELO" }
+            if case .cielo(let c, _)? = ComandoOcchi.riconosci(frase) { return "CIELO " + delCielo(c) }
+            return "non CIELO"
+        }
+        let cieloSpento: [(String, String)] = [
+            ("Jarvis, che stella è quella?", "CIELO stella"), ("che stella è?", "CIELO stella"), ("che stella è quella lassù?", "CIELO stella"),
+            ("Che costellazione è", "CIELO costellazione"), ("quale costellazione sto guardando?", "non CIELO"),
+            ("che costellazione sto guardando?", "CIELO costellazione"), ("che pianeta è quello?", "CIELO pianeta"), ("che satellite è quello?", "CIELO satellite"),
+            ("leggi le stelle", "CIELO apri"), ("guarda il cielo", "CIELO apri"), ("Jarvis, mostrami le stelle", "CIELO apri"), ("apri il cielo", "CIELO apri"),
+            ("fammi vedere le costellazioni", "CIELO costellazioni"), ("modalità cielo", "CIELO apri"), ("Cosa si vede stanotte?", "CIELO stanotte"),
+            ("cosa c'è in cielo?", "CIELO stanotte"), ("cosa si vede in cielo stasera?", "CIELO stanotte"), ("quali pianeti si vedono stasera?", "CIELO pianeti"),
+            ("che satelliti passano stasera?", "CIELO satelliti"), ("che costellazioni ci sono?", "CIELO costellazioni"), ("mostrami i pianeti", "CIELO pianeti"),
+            ("mostrami le stelle più luminose", "CIELO stelle"), ("che eventi ci sono in cielo?", "CIELO eventi"),
+            ("quando è la prossima eclissi?", "CIELO eventi"), ("eventi astronomici", "CIELO eventi"), ("quando passa la Stazione spaziale?", "CIELO passa"),
+            ("a che ora passa Tiangong?", "CIELO passa cinese"), ("quando passa la stazione spaziale cinese?", "CIELO passa cinese"),
+            ("dov'è Giove?", "CIELO dove giove"), ("trovami Orione", "CIELO dove orione"), ("Jarvis dov'è la stella polare", "CIELO dove stella polare"),
+            ("dove si trova Saturno?", "CIELO dove saturno"), ("dov'è la luna?", "CIELO dove luna"), ("dov'è la costellazione del Leone?", "CIELO dove leone"),
+            ("mostrami Cassiopea", "CIELO dove cassiopea"), ("trova il Grande Carro", "CIELO dove grande carro"), ("dov'è il sole?", "CIELO dove sole"),
+            ("spegni il cielo", "CIELO spegni"), ("allinea il cielo", "CIELO allinea"), ("calibra la bussola", "CIELO allinea"), ("com'è il cielo?", "non CIELO"),
+            ("che cielo c'è domani?", "non CIELO"), ("scansiona il cielo", "non CIELO"), ("che aereo è quello?", "non CIELO"), ("dov'è Bea?", "non CIELO"),
+            ("dove va?", "non CIELO"), ("quanto è lontano il ristorante?", "non CIELO"), ("apri il cielo del Meteo", "non CIELO"),
+            ("che tempo fa stasera?", "non CIELO"), ("cosa faccio stasera?", "non CIELO"), ("cosa c'è stasera in televisione?", "non CIELO"),
+            ("che si vede dalla telecamera?", "non CIELO"), ("mettimi la canzone Luna", "non CIELO"), ("cerca le foto della luna", "non CIELO"),
+            ("trova un ristorante a Venere", "non CIELO"), ("chi è Orione?", "non CIELO"), ("raccontami una storia", "non CIELO"), ("che senso ha?", "non CIELO"),
+            ("quanto è alto?", "non CIELO"), ("un'altra", "non CIELO"), ("allinea", "non CIELO"), ("chiudi tutto", "non CIELO"),
+            ("dov'è il leone d'oro in via Savona?", "non CIELO"), ("cercami i video di Marte", "non CIELO"), ("quando passa il treno?", "non CIELO"),
+            ("quando passa il corriere?", "non CIELO"), ("che eventi ci sono?", "non CIELO"), ("mostrami gli eventi", "non CIELO"), ("eventi", "non CIELO"),
+            ("posizione", "non CIELO"), ("stelle", "non CIELO"), ("quante stelle ha il ristorante?", "non CIELO"), ("segui il telefono", "non CIELO"),
+            ("chiudi la scheda", "non CIELO"), ("dov'è l'acquario di Genova?", "non CIELO"), ("mostrami i pesci", "non CIELO"), ("dov'è il cancro?", "non CIELO"),
+            ("mostrami i satelliti", "non CIELO"), ("mostrami il satellite", "non CIELO"), ("dov'è Andromeda?", "non CIELO"), ("dov'è la mia macchina?", "non CIELO"),
+            ("trova la bilancia", "non CIELO"), ("cerca Marte", "non CIELO"), ("quanto dista Milano da Roma?", "non CIELO"),
+            ("che stella del cinema è quella?", "non CIELO"), ("che senso ha la vita?", "non CIELO"),
+            ("ieri sera guardavo le stelle con Bea ed era bellissimo", "non CIELO"), ("dov'è Vega che non la vedo da ieri e devo parlarle?", "non CIELO"),
+            ("a che ora passa la stazione il treno?", "non CIELO"), ("cosa si vede stanotte in televisione?", "non CIELO"), ("mostrami la mail di Marte", "non CIELO"),
+            ("stasera cosa fanno al cinema?", "non CIELO"), ("quando passa Bea?", "non CIELO"), ("sole", "non CIELO"), ("Giove", "non CIELO"),
+            ("domani c'è il sole?", "non CIELO"), ("buona notte", "non CIELO"), ("stanotte", "non CIELO"), ("la luna è bellissima stasera", "non CIELO"),
+            ("spegni", "non CIELO"), ("chiudi", "non CIELO"), ("accendi le stelle di Natale", "non CIELO"), ("guarda", "non CIELO"),
+        ]
+        for (frase, atteso) in cieloSpento { controlla("spento · " + frase, atteso, alCielo(frase, acceso: false)) }
+        let cieloAcceso: [(String, String)] = [
+            ("quanto è lontana?", "CIELO quanto"), ("Jarvis, quanto è lontano da qui?", "CIELO quanto"), ("a che distanza è?", "CIELO quanto"),
+            ("quanto è lontana Vega?", "CIELO quanto vega"), ("quanto dista dalla Terra?", "CIELO quanto"), ("quando tramonta?", "CIELO posizione"),
+            ("a che ora tramonta Giove?", "CIELO posizione giove"), ("dov'è?", "CIELO posizione"), ("posizione", "CIELO posizione"),
+            ("raccontami il mito", "CIELO mito"), ("raccontami la sua storia", "CIELO mito"), ("raccontami il mito di Orione", "CIELO mito orione"),
+            ("mito", "CIELO mito"), ("che senso ha?", "CIELO senso"), ("cosa significa?", "CIELO senso"), ("cosa significa questa costellazione?", "CIELO senso"),
+            ("aggancia un'altra stella", "CIELO altra"), ("un'altra", "CIELO altra"), ("mostrami un'altra stella", "CIELO altra"), ("allinea", "CIELO allinea"),
+            ("segui il telefono", "CIELO segui"), ("pianeti", "CIELO pianeti"), ("le costellazioni", "CIELO costellazioni"), ("stelle", "CIELO stelle"),
+            ("satelliti", "CIELO satelliti"), ("mostrami i satelliti", "CIELO satelliti"), ("eventi", "CIELO eventi"), ("stanotte", "CIELO stanotte"),
+            ("Giove", "CIELO dove giove"), ("la Luna", "CIELO dove luna"), ("il Leone", "CIELO dove leone"), ("dov'è il Toro?", "CIELO dove toro"),
+            ("chiudi l'elenco", "CIELO chiudi"), ("chiudi il pannello", "CIELO chiudi"), ("cos'è quella?", "CIELO stella"), ("cosa vedi?", "CIELO stella"),
+            ("cosa sto guardando?", "CIELO stella"), ("che aereo è quello?", "non CIELO"), ("X-ray", "non CIELO"), ("cerca questo sul web", "non CIELO"),
+            ("chiudi", "non CIELO"), ("scatta", "non CIELO"), ("raccontami la storia di Roma", "non CIELO"), ("che senso ha la vita?", "non CIELO"),
+            ("quanto dista Milano da Roma?", "non CIELO"), ("dov'è la macchina?", "non CIELO"), ("dov'è Bea?", "non CIELO"), ("che ore sono?", "non CIELO"),
+            ("un'altra birra", "non CIELO"), ("mandami un'altra foto", "non CIELO"), ("chiama Matteo", "non CIELO"), ("metti la musica", "non CIELO"),
+            ("posizione della macchina", "non CIELO"), ("che tempo fa stanotte?", "non CIELO"), ("stasera piove?", "non CIELO"), ("cosa faccio stasera?", "non CIELO"),
+            ("segui Matteo su Instagram", "non CIELO"), ("zoom", "non CIELO"), ("allarga", "non CIELO"), ("fai un selfie", "non CIELO"), ("grazie", "non CIELO"),
+            ("ok", "non CIELO"), ("basta", "non CIELO"), ("distanza", "CIELO quanto"),
+        ]
+        for (frase, atteso) in cieloAcceso { controlla("acceso · " + frase, atteso, alCielo(frase, acceso: true)) }
+        // tutte quelle del cielo spento valgono anche a cielo acceso («mostrami le stelle» lì è l'elenco: il cielo è già aperto)
+        for (frase, atteso) in cieloSpento where atteso != "non CIELO" {
+            controlla("acceso · " + frase, frase.hasSuffix("mostrami le stelle") ? "CIELO stelle" : atteso, alCielo(frase, acceso: true))
+        }
+        // quelle degli altri comandi degli Occhi restano loro anche col cielo acceso
+        ComandoCielo.acceso = true
+        for (frase, atteso) in comandiOcchi { controlla("col cielo acceso · " + frase, atteso, occhi(ComandoOcchi.riconosci(frase))) }
+        ComandoCielo.acceso = false
 
         print("\n== il lato detto col giro della fotocamera (OcchiAperti.verso): davanti, dietro, o gira e basta ==")
         let lati: [(String, String)] = [

@@ -1,0 +1,11 @@
+/* OCCHI · CIELO (29 dic): lo stesso posto di AEREO (radar, scheda, foglio); il cielo si gira col dito, come se girasse il telefono */
+.oc-cielo.notte { background: #04060c; } .oc-cielo.notte.on { pointer-events: auto; }
+.oc-cielo.notte .oc-nt { position: absolute; inset: 0; width: 100%; height: 100%; display: block; touch-action: none; cursor: grab; } .oc-cielo.notte .oc-nt:active { cursor: grabbing; }
+.oc-cielo.notte .oc-radar { pointer-events: none; } .oc-cielo.notte .oc-scheda-a { visibility: hidden; transition: opacity .35s, transform .35s, visibility 0s .35s; } .oc-cielo.notte.agg .oc-scheda-a { visibility: visible; transition: opacity .35s, transform .35s; }
+.oc-cielo.notte .oc-scheda-a b { display: block; white-space: nowrap; } .oc-cielo.notte .oc-scheda-a em { white-space: nowrap; } .oc-cielo.notte .oc-scheda-a span { white-space: nowrap; }
+.oc-scheda-a:focus-visible, .oc-web li:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+.oc-web li[data-i] { cursor: pointer; } .oc-web li[data-i]:active { background: rgba(var(--cc),.16); }
+/* con CIELO le icone sono otto: gli stessi cerchi, solo più vicini, e la scritta un punto più piccola */
+.oc-comandi:has(> :nth-child(8)) { gap: 0 !important; } .oc-comandi:has(> :nth-child(8)) .oc-ico { width: 44px !important; font-size: 7px; letter-spacing: .2px; }
+/* la voce di JARVIS quando dice una frase intera */
+.voce-mock.lunga { background: rgba(4,9,12,.95); white-space: normal; width: 336px; box-sizing: border-box; border-radius: 16px; line-height: 1.4; text-align: left; }

@@ -588,27 +588,53 @@ async function voceNotifica(testo: string): Promise<string | null> {
 // Ogni controllo di compilazione («Compila», non quelli saltati o annullati) finito sul ramo di Xcode di JARVIS lo dice da sé, con la
 // voce: «Sir, il controllo della 21 è verde: può fare Archive.» o «… è rosso.». pg_cron ogni 2 minuti ({ build: true }): una lettura
 // a GitHub, nessun modello. Il primo giro (o un controllo finito da più di 30 minuti) si segna senza avvisare.
+// 28 dic: un giro mai partito (GitHub senza Mac, o minuti finiti) lo dice, non è «rosso» (maiPartito).
 const REPO_JARVIS = "Matteocosta1/jarvis", RAMO_XCODE_JARVIS = "claude/build-23";   // lo stesso ramo di RAMO_XCODE nel cervello
+/// 28 dic (il signore: «si»): un giro può finire «failure» senza essere mai partito (nessun Mac assegnato, nessun passo): non è un rosso.
+/// Se il lavoro è «cancelled» GitHub non aveva un Mac libero (14 rossi su 35 da novembre); se è «failure» l'ha fermato GitHub, di solito
+/// per i minuti inclusi finiti. "" = è partito davvero, o i lavori non si leggono: resta il rosso.
+async function maiPartito(repo: string, giro: unknown, h: Record<string, string>): Promise<string> {
+  try {
+    const r = await fetch(`https://api.github.com/repos/${repo}/actions/runs/${giro}/jobs`, { headers: h, signal: AbortSignal.timeout(10000) });
+    const lavori: any[] = r.ok ? ((await r.json()) as any)?.jobs ?? [] : [];
+    if (!lavori.length || !lavori.every((l) => !l.runner_name && !(l.steps ?? []).length)) return "";
+    return lavori.some((l) => l.conclusion === "cancelled") ? "GitHub non aveva un Mac libero" : "GitHub l'ha fermato, di solito perché i minuti inclusi del mese sono finiti";
+  } catch { return ""; }
+}
+/// 28 dic: da privato i controlli si pagano, da pubblico no. Quando il repository cambia si segna l'ora (chiave github_visibilita):
+/// Costi › SVILUPPO conta solo i minuti di quando era privato.
+async function segnaVisibilita(privato: unknown) {
+  if (typeof privato !== "boolean") return;
+  const { data, error } = await db.from("jarvis_cache").select("valore").eq("chiave", "github_visibilita").maybeSingle();
+  if (error) return;                                                               // non letto: non si riscrive la storia
+  const cambi: any[] = Array.isArray(data?.valore?.cambi) ? data!.valore.cambi : [];
+  if (cambi.at(-1)?.privato === privato) return;
+  const ora = new Date().toISOString();
+  await db.from("jarvis_cache").upsert({ chiave: "github_visibilita", valore: { cambi: [...cambi, { dal: ora, privato }].slice(-30) }, aggiornato: ora });
+}
 async function buildFinita(prova = false) {
   const h = { authorization: `Bearer ${Deno.env.get("GITHUB_TOKEN") ?? ""}`, accept: "application/vnd.github+json", "x-github-api-version": "2022-11-28", "user-agent": "JARVIS" };
   const r = await fetch(`https://api.github.com/repos/${REPO_JARVIS}/actions/runs?branch=${encodeURIComponent(RAMO_XCODE_JARVIS)}&per_page=20`, { headers: h, signal: AbortSignal.timeout(10000) });
   if (!r.ok) return { errore: `GitHub ${r.status}` };
   const d: any = await r.json();
+  await segnaVisibilita(d?.workflow_runs?.[0]?.repository?.private).catch(() => {});
   const c = ((d?.workflow_runs ?? []) as any[]).find((x) => x.name === "Compila" && x.status === "completed" && ["success", "failure"].includes(x.conclusion));
   if (!c) return { build: "nessun controllo finito" };
+  const giro = Number(c.run_attempt) > 1 ? `${c.id}.${c.run_attempt}` : String(c.id);   // 28 dic: rilanciato da GitHub tiene lo stesso numero, ma l'esito è nuovo
   if (!prova) {
     const { data: v } = await db.from("jarvis_cache").select("valore").eq("chiave", "build_avvisata").maybeSingle();
     const prima = String(v?.valore?.id ?? "");
-    if (prima === String(c.id)) return { build: "già detta" };
-    await db.from("jarvis_cache").upsert({ chiave: "build_avvisata", valore: { id: String(c.id) }, aggiornato: new Date().toISOString() });
+    if (prima === giro) return { build: "già detta" };
+    await db.from("jarvis_cache").upsert({ chiave: "build_avvisata", valore: { id: giro }, aggiornato: new Date().toISOString() });
     if (!prima || Date.now() - Date.parse(String(c.updated_at)) > 30 * 60_000) return { build: "segnata senza avviso" };
   }
   const n = String(c.head_commit?.message ?? "").match(/\b\d+\.\d+ \((\d+)\)/)?.[1];
-  const verde = c.conclusion === "success";
-  const testo = `Sir, il controllo ${n ? `della ${n}` : "di compilazione"} è ${verde ? "verde: può fare Archive" : "rosso"}.`;
+  const verde = c.conclusion === "success", fermo = verde ? "" : await maiPartito(REPO_JARVIS, c.id, h);
+  const testo = `Sir, il controllo ${n ? `della ${n}` : "di compilazione"} ${verde ? "è verde: può fare Archive"
+    : fermo ? `non è partito: ${fermo}. Il codice non c'entra${/Mac/.test(fermo) ? ", va rilanciato" : ""}` : "è rosso"}.`;
   const e = await mandaATutti("JARVIS · Build", testo, "leggi");
   // chi aveva chiesto «avvisami quando finisce il controllo» è già servito: una notifica sola, e il cervello lo trova nel contesto
-  if (!prova) await db.from("jarvis_attese").update({ avvisato: new Date().toISOString(), esito: `il controllo di jarvis su ${RAMO_XCODE_JARVIS} è ${verde ? "verde" : "rosso"}` })
+  if (!prova) await db.from("jarvis_attese").update({ avvisato: new Date().toISOString(), esito: `il controllo di jarvis su ${RAMO_XCODE_JARVIS} ${verde ? "è verde" : fermo ? `non è partito, ${fermo}` : "è rosso"}` })
     .eq("tipo", "controllo").is("avvisato", null).ilike("repo", REPO_JARVIS).eq("ramo", RAMO_XCODE_JARVIS);
   return { build: testo, ...e };
 }
@@ -718,9 +744,11 @@ Deno.serve(async (req) => {
           const d: any = await gh(`/repos/${a.repo}/actions/runs?branch=${encodeURIComponent(a.ramo)}&per_page=30`);
           const c = ((d?.workflow_runs ?? []) as any[]).find((c) => c.name === "Compila" && c.conclusion !== "skipped" && c.status === "completed");
           if (c && String(c.id) !== String(a.base)) {
-            const stato = c.conclusion === "success" ? "verde" : c.conclusion === "failure" ? "rosso" : c.conclusion === "cancelled" ? "annullato" : String(c.conclusion);
+            const fermo = c.conclusion === "failure" ? await maiPartito(String(a.repo), c.id, h) : "";
+            const stato = c.conclusion === "success" ? "è verde" : fermo ? `non è partito, ${fermo}` : c.conclusion === "failure" ? "è rosso"
+              : c.conclusion === "cancelled" ? "è annullato" : `è ${c.conclusion}`;
             msg = String(c.head_commit?.message ?? "").split("\n")[0].replace(/\s*\[compila\]/i, "").slice(0, 90);
-            esito = `il controllo di ${breve} su ${a.ramo} è ${stato}`;
+            esito = `il controllo di ${breve} su ${a.ramo} ${stato}`;
           }
         } else if (a.tipo === "commit") {                              // 6 dic (268): un commit nuovo su quel ramo
           const b: any = await gh(`/repos/${a.repo}/branches/${encodeURIComponent(a.ramo)}`).catch(() => null);

@@ -3,9 +3,9 @@
 Dura circa 17 minuti: lanciarlo in sottofondo e guardare il registro.
   nohup python3 -u tools/controlli/segui.py > /tmp/segui.log 2>&1 &        → VERDE, ROSSO (con gli errori) o SENZA MAC
   … segui.py --rilancia        → se GitHub non ha un Mac libero (succede: il giro muore dopo 15 minuti senza partire) lo rifà da solo, con un commit
-                                 vuoto [compila] sullo stesso ramo remoto. Mai usarlo sul ramo di Xcode: prima si prova su un ramo a parte.
+                                 vuoto [compila] sullo stesso ramo remoto (dal 28 dic anche quello di Xcode: un giro mai partito non costa).
 Esce con 0 se è verde, 1 se è rosso, 2 se non è mai partito."""
-import json, os, subprocess, sys, time, urllib.error, urllib.request
+import json, os, re, subprocess, sys, time, urllib.error, urllib.request
 REPO = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", ".."))
 API = "https://api.github.com/repos/Matteocosta1/jarvis/"
 
@@ -41,7 +41,8 @@ while time.time() < fine:
                 if "--rilancia" not in sys.argv: dico("SENZA MAC: GitHub non ne aveva uno libero, il controllo non è partito"); sys.exit(2)
                 if sh("git", "status", "--porcelain"): dico("la cartella ha modifiche non salvate: non rilancio"); sys.exit(2)
                 ramo = r["head_branch"]
-                sh("git", "commit", "--allow-empty", "-m", "Altro giro del controllo: GitHub era senza Mac liberi [compila]")
+                build = re.match(r"\d+\.\d+ \(\d+\)", r["display_title"] or "")          # JARVIS legge il numero della build dal messaggio
+                sh("git", "commit", "--allow-empty", "-m", (build.group(0) + " · altro" if build else "Altro") + " giro del controllo: GitHub era senza Mac liberi [compila]")
                 sh("git", "push", "-q", "origin", f"HEAD:refs/heads/{ramo}"); dico("rilanciato su", ramo, sh("git", "rev-parse", "--short", "HEAD")); time.sleep(12)
         elif prima is None and not visto: dico(sha[:7], "nessun controllo per questo commit, per ora"); visto = True
     except urllib.error.URLError as e: dico("rete:", str(e)[:100])

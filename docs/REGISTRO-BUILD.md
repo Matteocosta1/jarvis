@@ -5086,7 +5086,7 @@ Sul mockup «JARVIS Prove» (versione 1797951823-be33). Scartate: Incastro, Fasc
 - **Bocciati:** COMETE, VORTICE, SCHEGGE, OLOGRAMMI, ACCESA, BIANCA; i fili TRATTI, TACCHE, ARCO e il punto con la diagonale; l'avvio con le scie («una delle cose più brutte»).
 - **LA SCALA (05:01, regola fissa):** reattore › icone › cerchi › cerchio aperto. Un pizzico = uno scalino, avanti o indietro. Si resta lì finché non decide lui: niente dito sull'anello, niente mouse,
   niente timer, nemmeno sui cerchi aperti. All'avvio le icone si caricano attorno al reattore e lì restano. Il tasto VISTA fa lo scalino dopo.
-- **LE TAB (05:18, regola fissa):** un cerchio aperto disturba solo la tab che toccherebbe davvero. PERCEPTION: la tab alta sparisce e, chiuso, riappare dov'era. BIOMETRICS e INTELLIGENCE: la bassa diventa piccola,
+- **LE TAB (05:18, regola fissa; dal 28 dic con la ruota in mano spariscono tutte e due, vedi in fondo):** un cerchio aperto disturba solo la tab che toccherebbe davvero. PERCEPTION: la tab alta sparisce e, chiuso, riappare dov'era. BIOMETRICS e INTELLIGENCE: la bassa diventa piccola,
   poi torna. Icone fuori/dentro e gli altri cerchi non le muovono. La tab segue l'apertura del cerchio punto per punto, anche a metà pizzico. Chi arriva dopo vince. Mai «NESSUNA NOTIFICA».
 - **ICONE VIVE (04:14):** la scelta al centro del cerchio si anima, 27 disegni divisi nelle loro 86 parti (vive.js). Mail rifatta (05:03): la busta si apre, esce la lettera, il pallino sparisce.
 - **SUONI SUOI (Pixabay, file originali in prove-sorgenti/suoni-signore):** icone fuori (stirato a 0,455 s senza cambiare nota), dentro lo stesso **al contrario** (0,367 s); cerchio aperto 0,322 s (le icone si accendono a
@@ -5516,3 +5516,57 @@ Il numero resta 16.0 (1): sul telefono non risulta arrivata (ultime misure della
 - **Controllo di GitHub:** `d019bb0`, giro 52185336550, verde alle 00:21: 0 errori, 0 warning, 17 minuti. Filmati: circa 49 minuti (giri 52185577945 e 52188754230). Tutto gratis, il repository è pubblico.
   **Questa è la 16.0 (1) da caricare**, al posto di quella delle 01:54 del 27 dic. Per tornare indietro: `git revert d019bb0`.
 - **Visto e NON toccato:** la ruota dell'orologio chiama ancora «App» il Workshop (`nomeScorciatoia`), mentre la sua pagina si intitola Workshop; nella scritta dell'avvio c'è WORKSHOP.
+
+## 28 dic 2026, 03:33–06:20 · 16.0 (1) · LA GRIGLIA CHE GIRA: SPARISCE ANCHE LA TAB BASSA, INSIEME ALLA ALTA (il signore, 03:33: «facciamoli fare lo stesso comportamento dell'altra… così almeno è simmetrica… non facciamola diventare piccola, la facciamo semplicemente sparire e poi riapparire»; 03:36: «costruisci la build e fai i soliti test dei gesti con iPhone virtuale e mano virtuale»)
+Il numero resta 16.0 (1): sul telefono non risulta arrivata (ultima misura della 15.0 (34), 22 dic; nessun gettone per le chiamate). iPhone e Mac; l'orologio non ha tab, lì non cambia niente. 0 $.
+- **Prima:** girando la ruota la alta spariva e la bassa diventava una riga. **Ora** spariscono tutte e due nello stesso istante e tornano insieme quando la ruota si spegne: la alta scivola di 14 punti verso destra, la bassa di 14 verso sinistra.
+  La regola delle tab del 23 dic (05:18) cambia solo qui: coi cerchi la bassa diventa piccola come prima (BIOMETRICS, INTELLIGENCE), PERCEPTION toglie la alta.
+- **Mentre è nascosta** il dito, lì dov'era, è delle icone (come già per la alta).
+- **Due cose in cui l'app non era come il mockup, trovate preparando questa e corrette, per tutte e due le tab:**
+  1. richiamata dal bordo con la ruota ancora accesa, la alta restava invisibile fino a 3 secondi (misurato sul codice di prima: 3,15 s); la bassa avrebbe preso lo stesso difetto. Ora la ruota torna a posto e la tab si vede subito (`PalcoIcone.ruotaAPosto`);
+  2. i 10 secondi correvano anche mentre la tab era da parte: tornata, poteva chiudersi da sola dopo un secondo o meno. Ora ripartono quando torna (era il punto (3) del 22 dic, «da portare così nell'app»).
+- **Nel codice:** `FisicaCerchi.viaBassa` (accanto a `premeBassa`, che resta dei cerchi), `TabDaParte.viaBassa` e `BassaDaParte`, `PalcoIcone.daParte`, il conto in `Pagine.nascondiDaSola`, `Pagine.apri` e `Filo.richiama`.
+- **Il mockup:** «JARVIS Avvio» fa lo stesso (PROVA › TAB, poi si gira la ruota). «JARVIS Prove» e «JARVIS Mark XVI» restano fermi e fanno ancora come prima.
+- **Provato:** `tutto.sh` tutto verde; nel banco dei gesti 30 prove nuove (1.951, erano 1.921), e quattro guasti messi apposta trovati tutti e quattro.
+- **Con la mano virtuale (iPhone 15 Pro), prova nuova `griglia`, su iOS 18.6 (il suo) e su iOS 27.2:** girata svelta, normale, calma e lenta, le due tab sono uguali fra loro in ogni fotogramma, la bassa non diventa mai piccola e tornano nello stesso posto;
+  con la ruota in mano da 17 a 25 secondi di fila restano nascoste, poi tornano e la bassa resta 10,1–10,4 secondi; sotto la bassa nascosta si apre l'icona; richiamate dai due bordi con la ruota accesa si vedono subito; i cinque cerchi com'erano; la sezione scelta al centro si apre e a casa le tab ci sono ancora.
+- **Tutti i gesti soliti rifatti sui due iOS e confrontati riga per riga coi giri del 26 e 27 dic:** su iOS 18.6 920 risposte uguali su 942. Le 22 diverse sono di quelle che cambiano da un giro all'altro anche a codice uguale (il robot guarda mentre la pagina si muove ancora): i tre swipe che sembravano persi,
+  riletti fotogramma per fotogramma, erano arrivati in fondo. Su iOS 27.2 uguale: le righe diverse vengono dal robot (un dito arrivato tardi, uno mai arrivato) o c'erano già il 26 dic. Mai un blocco dell'app.
+- **Non provato, e da qui non si può:** i 120 Hz e la vibrazione vera.
+- **Controllo di GitHub:** `5710d1d`, giro 52215149251, verde alle 04:29: 0 errori, 0 warning, 16 minuti. Robot: circa 215 minuti di Mac, più i 16 del controllo, gratis (repository pubblico). Fra le 4 e le 5:20 GitHub non aveva Mac liberi e ha annullato tre giri dopo 15 minuti di coda: rilanciati.
+  **Questa è la 16.0 (1) da caricare**, al posto di quella delle 00:21. Per tornare indietro: `git revert 4342a50`.
+
+## 28 dic 2026, 15:29–15:40 · REPOSITORY PRIVATO E DUE COMANDI CHIUSI (il signore, 14:44: «rendiamo privata la repo di Jarvis»; 15:29: «si chiudi»)
+Niente build, l'app non cambia. 0 $, 0 minuti.
+- **Repository privato** (lo ha chiuso lui, verificato alle 15:32). Prima di chiuderlo: cercati i tipi di chiave più comuni in tutta la storia (8.731 testi), nessuna.
+- **Due comandi del database chiusi agli esterni:** `sveglia_jarvis_build` e `sveglia_jarvis_maggiordomo`, del 7 dic, erano rimasti senza la riga `revoke` che hanno tutte le altre sveglie. File `supabase/sql/2026-12-28-chiudi-sveglie.sql`. I giri programmati continuano (girano come `postgres`).
+  Per tornare indietro: `grant execute on function public.sveglia_jarvis_build(), public.sveglia_jarvis_maggiordomo() to public;`
+- **La chiave GitHub di JARVIS non aveva «Actions: lettura»:** da privato l'avviso «controllo verde», la domanda sull'esito e i minuti in Costi › SVILUPPO rispondevano `GitHub 403`. Alle 15:48 lui ha aggiunto **Actions** e **Plan** in sola lettura (la scrittura su Contents e Issues resta): dalle 15:49 JARVIS rilegge.
+
+## 28 dic 2026, 15:49–16:30 · GLI AVVISI DI GITHUB GIUSTI, I MINUTI VERI, UN CONTROLLO SOLO (il signore, 15:38: «vorrei che Jarvis mi avvisasse quando la build è verde, quando mi è andato il controllo e i costi che si aggiornano in minuti»; 15:49: sì alle tre correzioni)
+L'app non cambia: codice identico al commit verde `5710d1d`, resta la **16.0 (1)**.
+- **1 · Un controllo solo, sul ramo di Xcode.** JARVIS guarda solo `claude/build-23`; dal 26 dic i controlli giravano su rami a parte e gli ultimi verdi non glieli aveva detti. Ora si lancia una volta, lì (dossier 7.1 e 7.2, `CLAUDE.md`). `segui.py --rilancia` mette il numero della build nel commit vuoto, così JARVIS lo dice.
+- **2 · Niente rossi falsi: `jarvis-briefing` 64** (commit `1a027ca`, sha del file `618f8b85…`, prova d'accensione superata, 0 $). Quando GitHub non ha un Mac libero il giro finisce «failure» senza essere mai partito, e JARVIS diceva «rosso»: 14 rossi su 35 da novembre, 10 sul ramo di Xcode dal 21 dic,
+  l'ultimo stamattina alle 5:01. Ora: «Sir, il controllo della 1 non è partito: GitHub non aveva un Mac libero. Il codice non c'entra, va rilanciato.» Distinti anche i minuti inclusi finiti (GitHub chiude il lavoro in due secondi, stesso «failure») e il giro rilanciato da GitHub (stesso numero, tentativo nuovo: prima taceva).
+  Vale anche per «avvisami quando finisce il controllo». Segna da sé quando il repository diventa pubblico o privato (`jarvis_cache`, `github_visibilita`; seme: privato dalle 15:30 del 28 dic).
+  Per tornare indietro: ripubblicare il file del commit `1a93840` (versione 63).
+- **3 · I minuti veri in Costi › SVILUPPO: cervello pronto, NON pubblicato** (ramo `claude/prova-spesa`, commit `038a8a6`, sha `0f017656…`): si pubblica il 30 dic, quando torna il credito e la prova generale si può fare. Il cervello in linea, da quando il repository è privato, stima i controlli vecchi a durata × 10: circa 14.370 minuti su 2.000, falso.
+  Com'è adesso il conto di GitHub: piano gratuito, 12 $ al mese per tutti i repository privati dell'account insieme, il minuto di Mac a 0,062 $: 193 minuti. Il vecchio indirizzo dei minuti (`/timing`) è in chiusura e per `xcode-27` risponde vuoto. Ora si contano i lavori (chi ha avuto una macchina, arrotondato al minuto), solo da privato,
+  più gli altri repository privati dal conto (permesso Plan). **Provato sui dati veri di dicembre: 3.285 minuti di Mac contro i 3.287 del conto, uguale giorno per giorno**; adesso darebbe 0 su 193, giusto. Cambia anche la descrizione dello strumento `costi` (una riscrittura della cache alla prima frase).
+- **Prove nuove:** `supabase/prove/prova-github.ts` (16) e, sul ramo del cervello, `prova-minuti.ts` (15), sul codice vero; un guasto messo apposta è stato trovato.
+- **Funzione provvisoria** `jarvis-prova-spesa` (sola lettura del conto di GitHub, chiusa con la chiave interna): pubblicata alle 15:52, tolta alle 15:56.
+- **Controllo di GitHub:** `83a01b1`, giro 52322511595, sul ramo di Xcode, verde alle 16:16: 0 errori, 0 warning, **8 minuti (0,50 $), il primo pagato** dei 193 inclusi di dicembre. L'app è la stessa di `5710d1d`: serviva a provare l'avviso vero, chiesto da lui («poi come sempre compila»).
+  **Alle 16:17 JARVIS gliel'ha detto da solo** («Sir, il controllo della 1 è verde: può fare Archive.»): inviata, e il suo iPhone ha scaricato la voce quattro secondi dopo. Il codice nuovo dei minuti, sugli stessi dati, dà 8 su 193.
+- **Non provato dal vero:** l'avviso «GitHub non aveva un Mac libero» e quello dei minuti finiti (provati sui casi registrati); Costi sul telefono, dopo la pubblicazione del 30.
+
+## 29 dic 2026, 04:21–06:15 · CIELO NEGLI OCCHI, IL MOCKUP (il signore, 04:32: «facciamo solo il cielo, le altre due nn mi interessano»; 04:38: «quindi cielo notturno, costellazioni, eventi celesti, e anche un po di astrosofia», «ovviamente in cielo metti la classica icona tonda che so con delle stelle, e rispetta il layout attuale»)
+Niente build, l'app non cambia. 0 $, 0 minuti. Aggiornato solo «JARVIS Avvio» (versione `1798520612-b51f`); «JARVIS Prove» e «JARVIS Mark XVI» restano fermi.
+- **Cosa fa:** ottava icona degli Occhi, CIELO, l'ultima a destra, il Grande Carro con una stella. Stesso posto e stessi pezzi di AEREO: radar, mirino, filo, scheda a sinistra con l'ologramma, foglio dal basso. Si aggancia quello che sta al centro (stella, pianeta, figura, Stazione spaziale) o quello che lui tocca.
+  A voce: «che stella è quella?», «che costellazione è?», «dov'è Giove?» (una freccia porta fin lì), «cosa si vede stanotte?», «che eventi ci sono in cielo?», «quanto è lontana?», «raccontami il mito», «che senso ha?» (l'astrosofia), «un'altra», «allinea il cielo», «spegni il cielo». Le stesse frasi scritte nella chat.
+- **Come:** niente riconoscimento dalla foto e niente API: i conti (Astronomy Engine) dicono dov'è ogni astro, bussola e inclinazione dove punta il telefono. Va con le nuvole, in città, di giorno, senza rete. Nel mockup il telefono si gira col dito.
+- **Gli ologrammi:** le figure in tre dimensioni con le distanze vere, la Luna con la sua fase, Giove con le quattro lune dove stanno adesso, Saturno con gli anelli inclinati come sono, ogni stella accanto al Sole in scala.
+- **La riga delle icone:** da sette a otto: cerchi uguali, passo 44, scritte da 8 a 7 punti. Nel mockup mancava FLASH, che nell'app c'è dal 4 dic: aggiunta.
+- **La colonna delle prove:** le righe CIELO e ORA (ADESSO, 19, 22, 0, 3, 5; di giorno parte dalle 22). SCRITTA, RUOTA e PROVA restano.
+- **Provato:** 215 prove su cinque schermi, nessuna rossa; 54 frasi; la prova fissa del mockup 183 su 184 (la rossa balla anche sulla versione di prima); la pagina aperta come nell'app di Claude. Posizioni contro un'altra libreria: scarto massimo 0,02°.
+- **Non provato, e da qui non si può:** le stelle vere viste dal suo telefono, la bussola, i 120 Hz.
+- **Sorgenti e prove:** `tools/cielo/` (`LEGGIMI.md`). Per tornare indietro: la versione `1798426920-ba6b` dell'artifact.
