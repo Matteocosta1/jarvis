@@ -179,3 +179,26 @@
 2338.4440 E {"agganciato":"Pesci","aperto":true,"gesti":200,"numeri-rotti":0,"ok":true,"prova":"cielo-scimmia","tasto":"posizione"}
 2340.3499 E {"girato":10.9,"ok":true,"prova":"cielo-dopo-la-scimmia"}
 2340.3722 E {"atteso-ms":16.670000000000002,"fotogrammi":13874,"fra-uno-e-l-altro-99-ms":43.009999999999998,"fra-uno-e-l-altro-meta-ms":16.670000000000002,"lavoro-99-ms":19.039999999999999,"lavoro-max-ms":75.010000000000005,"lavoro-meta-ms":0.84999999999999998,"ok":true,"prova":"cielo-lavoro-tutto"}
+2344.4069 E {"comando-acceso":false,"davanti":"Occhi","fermo":true,"fotogrammi-dopo":57,"fotogrammi-prima":13874,"in-pausa":true,"ok":true,"prova":"cielo-dietro","torna-ms":186}
+2347.0436 E {"ok":true,"prova":"cielo-icona","riacceso-ms":327,"spento-ms":0}
+2347.0440 V Orione, Sir. Le tre stelle in fila sono la sua cintura.
+2350.6191 E {"acceso":false,"chiusi-ms":1864,"comando":false,"ok":true,"prova":"cielo-senza-camera","schermo-sveglio":false}
+2352.5079 E {"a-mano":true,"agganciato":"Orione","apertura-ms":514,"bussola":false,"dalla-frase-ms":885,"frase":"mostrami i pianeti","ok":true,"presa":true,"prova":"cielo-apre-3"}
+2352.5286 V [seguito] Adesso in cielo, Sir: Giove e Saturno.
+2352.5516 E {"ms":43,"ok":true,"prova":"cielo-apre-coi-pianeti"}
+2353.7902 E {"acceso":false,"ms":0,"ok":true,"prova":"cielo-x","schermo-sveglio":false}
+2355.4563 E {"a-mano":false,"agganciato":"Orione","apertura-ms":563,"bussola":true,"dalla-frase-ms":690,"frase":"guarda il cielo","ok":true,"presa":true,"prova":"cielo-telefono-apre"}
+2355.4568 V [seguito] Orione, Sir. Le tre stelle in fila sono la sua cintura.
+2356.4730 E {"guarda":[135.09999999999999,41.899999999999999],"ok":true,"prova":"cielo-telefono","righe":["AGGANCIO · ORIONE","BUSSOLA SE 135° · ALZO 42°"]}
+2358.1503 E {"guarda":[195,30],"ok":true,"prova":"cielo-telefono-gira"}
+2361.1022 E {"girato":13.699999999999999,"guarda":[195,30],"ok":true,"prova":"cielo-segui","sopra-altri-tasti":[],"sparito":true,"staccato-ms":0,"torna-ms":222}
+2361.1106 V [seguito] Saturno, Sir: segua la freccia.
+2362.8908 V [seguito] Ecco Saturno, Sir, nella Balena.
+2363.4323 E {"arrivato-ms":872,"detto":["Saturno, Sir: segua la freccia.","Ecco Saturno, Sir, nella Balena."],"freccia-ms":10,"ok":true,"prova":"cielo-freccia-telefono"}
+2363.4432 V [seguito] Inquadri Saturno e lo tocchi sullo schermo, Sir.
+2365.0774 V Allineato su Saturno, Sir.
+2365.7734 E {"chi":"Saturno","gradi":-4.9000000000000004,"ok":true,"prova":"cielo-allinea"}
+2367.2026 E {"a-mano":false,"agganciato":"Saturno","apertura-ms":0,"bussola":true,"dalla-frase-ms":19,"frase":"dov'è il Sole?","ok":true,"presa":true,"prova":"cielo-apre-giorno"}
+2370.0201 E {"agganciato":"Sole","detto":"Allineato su Saturno, Sir.","ok":true,"prova":"cielo-giorno"}
+2371.7675 I finita cielo in 299.2 s, fotogrammi 16111
+2371.7680 I fine
