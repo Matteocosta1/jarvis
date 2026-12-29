@@ -1,0 +1,40 @@
+4423.8203 F 70
+4423.9007 F 56
+4424.0340 F 108
+4424.1839 F 90
+4424.2505 F 48
+4424.3838 F 111
+4424.4507 F 67
+4424.5007 F 50
+4424.5505 F 50
+4424.6342 F 65
+4424.7006 F 49
+4424.7545 F 54
+4424.8010 F 47
+4424.8508 F 50
+4424.9006 F 50
+4425.0805 F 162
+4425.3111 F 194
+4425.4185 E {"cerchi":7,"cerchi-da":861.79999999999995,"cima":639.70000000000005,"dentro":true,"dove":"Posizione","ok":true,"prova":"cielo-posti","scheda-fino-a":336,"tasti":7,"ultima-cella":714.70000000000005}
+4425.4433 F 76
+4425.5005 F 57
+4426.2673 F 67
+4427.0339 F 100
+4427.1839 F 115
+4427.2256 E {"cerchi":7,"cerchi-da":861.79999999999995,"cima":661.29999999999995,"dentro":true,"dove":"Mito","ok":true,"prova":"cielo-posti","scheda-fino-a":336,"tasti":7,"ultima-cella":736.29999999999995}
+4427.4181 G fascia -1 riceve? accesa true spenta false rett (402.0, 122.16666666666666, 38.0, 209.99999999999997) dito (264.0, 525.6666666666666) dentro false foglio false stato 0
+4427.4195 G fascia 1 riceve? accesa false spenta false rett (0.0, 0.0, 0.0, 0.0) dito (264.0, 525.6666666666666) dentro false foglio false stato 0
+4427.2842 T giu 264.0 525.7 arrivato 4427.4393
+4427.4533 F 169
+4427.5008 F 47
+4427.8342 T su 176.0 525.7 arrivato 4427.8516
+4427.8517 M 18
+4428.4566 E {"girato":8.4000000000000004,"ok":true,"prova":"cielofoto-dito","schermo":[440,956]}
+4428.5694 F 119
+4428.5693 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa209,244
+4428.6507 F 81
+4429.3172 F 48
+4429.6642 E {"chiusa-ms":161,"come":"tutto insieme","fermo-ms":161,"ok":true,"prova":"cielo-chiusura","spento-ms":848}
+4430.0893 I finita cielofoto in 126.5 s, fotogrammi 1945
+4430.0905 I fine
+4431.6670 F 66

@@ -11,3 +11,7 @@
 4423.2287 E {"cerchi":7,"cerchi-da":861.79999999999995,"cima":593.29999999999995,"dentro":true,"dove":"Eventi","ok":true,"prova":"cielo-posti","scheda-fino-a":336,"tasti":7,"ultima-cella":835.29999999999995}
 4425.4185 E {"cerchi":7,"cerchi-da":861.79999999999995,"cima":639.70000000000005,"dentro":true,"dove":"Posizione","ok":true,"prova":"cielo-posti","scheda-fino-a":336,"tasti":7,"ultima-cella":714.70000000000005}
 4427.2256 E {"cerchi":7,"cerchi-da":861.79999999999995,"cima":661.29999999999995,"dentro":true,"dove":"Mito","ok":true,"prova":"cielo-posti","scheda-fino-a":336,"tasti":7,"ultima-cella":736.29999999999995}
+4428.4566 E {"girato":8.4000000000000004,"ok":true,"prova":"cielofoto-dito","schermo":[440,956]}
+4429.6642 E {"chiusa-ms":161,"come":"tutto insieme","fermo-ms":161,"ok":true,"prova":"cielo-chiusura","spento-ms":848}
+4430.0893 I finita cielofoto in 126.5 s, fotogrammi 1945
+4430.0905 I fine
