@@ -242,13 +242,15 @@ extension RegistaTocco {
         for n in nomi {
             guard let i = d.stellaDi[n], let v = s.vettore(.stella(i)), v.z > 0.12 else { esito("cielo-tocca", ["ok": true, "nome": n, "saltata": "sotto l'orizzonte"]); continue }
             let a = MotoreCielo.azAlt(v)
-            s.vai(a.az + 7, a.alt - 5)
+            s.vai(a.az + 11, a.alt - 9)
             await dormi(0.6)
             guard let w = s.vettore(.stella(i)), let p = s.punto(w) else { continue }
             Self.detti = []
             await tocco(CGPoint(x: p.x + 5, y: p.y - 5))
             await dormi(0.12)
-            esito("cielo-tocca", ["ok": s.sel == .stella(i), "nome": n, "dove": [dieci(p.x), dieci(p.y)], "preso": nomeScelto()])
+            let subito: Bool = s.sel == .stella(i), preso = nomeScelto()
+            await dormi(1.1)                                                      // e resta: non scappa a quello che sta al centro
+            esito("cielo-tocca", ["ok": subito && s.sel == .stella(i), "nome": n, "dove": [dieci(p.x), dieci(p.y)], "preso": preso, "dopo-un-secondo": nomeScelto()])
         }
         for (q, n) in [(Pianeta.giove, "Giove"), (.saturno, "Saturno"), (.marte, "Marte"), (.luna, "Luna")] {
             guard let v = s.vettore(.pianeta(q)), v.z > 0.05 else { esito("cielo-tocca", ["ok": true, "nome": n, "saltata": "sotto l'orizzonte"]); continue }
@@ -258,7 +260,9 @@ extension RegistaTocco {
             guard let w = s.vettore(.pianeta(q)), let p = s.punto(w) else { continue }
             await tocco(CGPoint(x: p.x - 5, y: p.y + 4))
             await dormi(0.12)
-            esito("cielo-tocca", ["ok": s.sel == .pianeta(q), "nome": n, "dove": [dieci(p.x), dieci(p.y)], "preso": nomeScelto()])
+            let subito: Bool = s.sel == .pianeta(q), preso = nomeScelto()
+            await dormi(1.1)
+            esito("cielo-tocca", ["ok": subito && s.sel == .pianeta(q), "nome": n, "dove": [dieci(p.x), dieci(p.y)], "preso": preso, "dopo-un-secondo": nomeScelto()])
         }
         await comanda(["foto": "cielo-2-toccato"])
         // i nomi scritti: ognuno prende il suo
@@ -271,7 +275,9 @@ extension RegistaTocco {
                 guard let y = s.etichette.first(where: { $0.astro == x.astro }) else { continue }
                 await tocco(CGPoint(x: (y.rett.x + y.rett.z) / 2, y: (y.rett.y + y.rett.w) / 2))
                 await dormi(0.1)
-                esito("cielo-nome", ["ok": s.sel == x.astro, "nome": s.nomeDi(x.astro), "preso": nomeScelto()])
+                let subito: Bool = s.sel == x.astro
+                await dormi(1)
+                esito("cielo-nome", ["ok": subito && s.sel == x.astro, "nome": s.nomeDi(x.astro), "preso": nomeScelto(), "subito": subito])
             }
         }
     }
