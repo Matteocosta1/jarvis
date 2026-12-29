@@ -1,7 +1,6 @@
-total 15888
-drwxr-xr-x  84 runner  wheel    2688 Dec 29 21:59 .
-drwxrwxrwt  17 root    wheel     544 Dec 29 21:53 ..
--rw-r--r--   1 runner  wheel       3 Dec 29 21:58 bloccato.txt
+total 15880
+drwxr-xr-x  83 runner  wheel    2656 Dec 29 22:00 .
+drwxrwxrwt  18 root    wheel     576 Dec 29 22:00 ..
 -rw-r--r--   1 runner  wheel   11820 Dec 29 21:58 censimento-allenatore.json
 -rw-r--r--   1 runner  wheel   14745 Dec 29 21:56 censimento-app.json
 -rw-r--r--   1 runner  wheel   10724 Dec 29 21:57 censimento-archivio.json
@@ -82,4 +81,4 @@ drwxrwxrwt  17 root    wheel     544 Dec 29 21:53 ..
 -rw-r--r--   1 runner  wheel   79808 Dec 29 21:59 foto-sordo-5.jpg
 -rw-r--r--   1 runner  wheel      17 Dec 29 21:49 prove.txt
 -rw-r--r--   1 runner  wheel    1135 Dec 29 21:57 robot.log
--rw-r--r--   1 runner  wheel   39009 Dec 29 21:59 spia.log
+-rw-r--r--   1 runner  wheel   39780 Dec 29 22:00 spia.log

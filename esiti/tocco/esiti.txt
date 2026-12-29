@@ -52,3 +52,13 @@
 645.3593 E {"chiesta":[80,60],"fatta":[0,0],"in":0.25,"ok":false,"prova":"cielo-trascina"}
 647.5076 R dita mai arrivate (6)
 658.1722 E {"chiesta":[-150,-40],"fatta":[0,0],"in":0.59999999999999998,"ok":false,"prova":"cielo-trascina"}
+659.8703 R dita mai arrivate (7)
+669.4082 E {"chiesta":[30,0],"fatta":[0,0],"in":0.20000000000000001,"ok":false,"prova":"cielo-trascina"}
+671.0404 R dita mai arrivate (8)
+680.0605 E {"chiesta":[0,-25],"fatta":[0,0],"in":0.20000000000000001,"ok":false,"prova":"cielo-trascina"}
+681.6214 R dita mai arrivate (9)
+690.2173 E {"chiesta":[170,10],"fatta":[0,0],"in":0.12,"ok":false,"prova":"cielo-trascina"}
+691.5610 R dita mai arrivate (10)
+702.7955 E {"col-dito":0,"ok":false,"poi-fermo":true,"prova":"cielo-lancio","scivola":0,"verso":-1}
+704.1402 R dita mai arrivate (11)
+714.9867 E {"col-dito":-0,"ok":false,"poi-fermo":true,"prova":"cielo-lancio","scivola":-0,"verso":1}
