@@ -1,40 +1,40 @@
-348.8943 E {"agganciato":"Orione","detto":"Le sue stelle sono vicine solo a vederle, Sir: la prima è a 26 anni luce, l'ultima a 1.800.","frase":"quanto è lontana?","ms":0,"ok":true,"presa":true,"prova":"cielo-frase","tasto":"posizione"}
-349.1667 E {"agganciato":"Orione","detto":"-","frase":"chiudi la scheda","ms":18,"ok":true,"presa":true,"prova":"cielo-frase","tasto":"-"}
-349.8908 V [seguito] Ecco Betelgeuse, Sir, in Orione.
-349.9108 E {"agganciato":"Betelgeuse","detto":"Ecco Betelgeuse, Sir, in Orione.","frase":"dov'è Betelgeuse?","ms":462,"ok":true,"presa":true,"prova":"cielo-frase","tasto":"-"}
-350.1916 V [seguito] 550 anni luce, Sir. La luce che vede è partita intorno al 1480.
-350.1959 E {"agganciato":"Betelgeuse","detto":"550 anni luce, Sir. La luce che vede è partita intorno al 1480.","frase":"quanto è lontana?","ms":32,"ok":true,"presa":true,"prova":"cielo-frase","tasto":"posizione"}
-350.4853 V [seguito] Bellatrix, Sir, in Orione. L'altra spalla di Orione.
-350.4854 E {"agganciato":"Bellatrix","detto":"Bellatrix, Sir, in Orione. L'altra spalla di Orione.","frase":"un'altra","ms":23,"ok":true,"presa":true,"prova":"cielo-frase","tasto":"posizione"}
-350.7635 V [seguito] Orione, Sir. Le tre stelle in fila sono la sua cintura.
-350.7814 E {"agganciato":"Orione","detto":"Orione, Sir. Le tre stelle in fila sono la sua cintura.","frase":"che costellazione è?","ms":15,"ok":true,"presa":true,"prova":"cielo-frase","tasto":"-"}
-351.7076 V [seguito] Ecco Giove, Sir, nel Leone.
-351.7167 E {"agganciato":"Giove","detto":"Ecco Giove, Sir, nel Leone.","frase":"dov'è Giove?","ms":674,"ok":true,"presa":true,"prova":"cielo-frase","tasto":"-"}
-352.9726 V [seguito] Ecco Saturno, Sir, nella Balena.
-352.9763 E {"agganciato":"Saturno","detto":"Ecco Saturno, Sir, nella Balena.","frase":"dov'è Saturno?","ms":1001,"ok":true,"presa":true,"prova":"cielo-frase","tasto":"-"}
-353.2322 V [seguito] 25 anni luce, Sir. La luce che vede è partita nel 2001.
-353.2418 E {"agganciato":"Saturno","detto":"25 anni luce, Sir. La luce che vede è partita nel 2001.","frase":"quanto è lontana Vega?","ms":0,"ok":true,"presa":true,"prova":"cielo-frase","tasto":"-"}
-353.4998 V [seguito] La Stazione spaziale passa alle 6:41, Sir: da ovest a sud, alta 25 gradi.
-353.5098 E {"agganciato":"Saturno","detto":"La Stazione spaziale passa alle 6:41, Sir: da ovest a sud, alta 25 gradi.","frase":"quando passa la Stazione spaziale?","ms":0,"ok":true,"presa":true,"prova":"cielo-frase","tasto":"-"}
-353.7753 V [seguito] Qui non c'è la bussola, Sir: il cielo si gira a mano.
-353.7857 E {"agganciato":"Saturno","detto":"Qui non c'è la bussola, Sir: il cielo si gira a mano.","frase":"segui il telefono","ms":0,"ok":true,"presa":true,"prova":"cielo-frase","tasto":"-"}
-354.0539 V [seguito] Qui non c'è la bussola, Sir: il cielo è già al suo posto.
-354.0640 E {"agganciato":"Saturno","detto":"Qui non c'è la bussola, Sir: il cielo è già al suo posto.","frase":"allinea il cielo","ms":0,"ok":true,"presa":true,"prova":"cielo-frase","tasto":"-"}
-354.3209 V [seguito] Adesso è sotto l'orizzonte, Sir: sorge alle 4:08, a est.
-354.3307 E {"agganciato":"Saturno","detto":"Adesso è sotto l'orizzonte, Sir: sorge alle 4:08, a est.","frase":"dov'è Venere?","ms":0,"ok":true,"presa":true,"prova":"cielo-frase","tasto":"-"}
-354.5955 V [seguito] Non è una stella, Sir: è Saturno, nella Balena. I suoi anelli sono quasi tutti ghiaccio.
-354.6086 E {"agganciato":"Saturno","detto":"Non è una stella, Sir: è Saturno, nella Balena. I suoi anelli sono quasi tutti ghiaccio.","frase":"che stella è quella?","ms":0,"ok":true,"presa":true,"prova":"cielo-frase","tasto":"-"}
-354.8748 V [seguito] Saturno, Sir, nella Balena. I suoi anelli sono quasi tutti ghiaccio.
-354.8872 E {"agganciato":"Saturno","detto":"Saturno, Sir, nella Balena. I suoi anelli sono quasi tutti ghiaccio.","frase":"cosa sto guardando?","ms":0,"ok":true,"presa":true,"prova":"cielo-frase","tasto":"-"}
-355.1543 E {"frase":"che tempo fa domani?","ok":true,"prova":"cielo-non-sue"}
-355.1546 E {"frase":"metti la musica","ok":true,"prova":"cielo-non-sue"}
-355.1555 E {"frase":"raccontami la storia di Roma","ok":true,"prova":"cielo-non-sue"}
-355.1558 E {"frase":"dov'è Bea?","ok":true,"prova":"cielo-non-sue"}
-355.1561 E {"frase":"un'altra birra","ok":true,"prova":"cielo-non-sue"}
-355.1567 E {"frase":"chiama Matteo","ok":true,"prova":"cielo-non-sue"}
-355.1573 E {"frase":"zoom","ok":true,"prova":"cielo-non-sue"}
-355.1575 E {"frase":"scatta","ok":true,"prova":"cielo-non-sue"}
-355.1619 P tick
-355.9972 E {"dopo":2,"frase":"zoom","ok":true,"prima":1,"prova":"cielo-zoom-voce"}
-355.9985 P tick
-356.8040 E {"dopo":1,"frase":"allarga","ok":true,"prima":2,"prova":"cielo-zoom-voce"}
+475.3860 P tick
+475.6308 F 64
+475.6308 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
+476.1839 F 105
+476.1838 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezOcchi n1 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
+476.2672 F 53
+476.4293 F 50
+476.4712 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezOcchi n1 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,0
+476.8484 F 48
+477.3991 E {"a-mano":true,"agganciato":"Orione","apertura-ms":566,"bussola":false,"dalla-frase-ms":781,"frase":"dov'è Giove?","ok":true,"presa":true,"prova":"cielo-riapre-2"}
+477.8714 F 46
+478.0973 V [seguito] Ecco Giove, Sir, nel Leone.
+480.5801 E {"acceso":true,"agganciato":"Giove","occhi-aperti":true,"ok":true,"prova":"cielo-riapre"}
+480.5804 E {"ms":0,"ok":true,"prova":"cielo-in-memoria"}
+480.6338 F 66
+480.6338 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
+482.0463 F 1038
+483.1197 F 1018
+483.6284 E {"errore":"Occhi chiusi da 3 secondi e il cielo è ancora acceso","ok":false,"prova":"cielo-spento-chiudendo"}
+484.0930 F 59
+484.1839 F 91
+484.1839 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezOcchi n1 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
+484.5755 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezOcchi n1 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,0
+484.6339 F 47
+484.8431 F 46
+484.8894 F 46
+484.8894 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
+486.5585 F 1025
+487.7522 E {"acceso":true,"comando":true,"ok":false,"prova":"cielo-chiuso-di-corsa","resta":true,"schermo-sveglio":true}
+487.7640 F 1028
+488.8350 F 1018
+490.4243 F 99
+490.4243 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezOcchi n1 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
+490.4716 F 47
+490.8579 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezOcchi n1 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,0
+491.1433 F 66
+491.6800 E {"a-mano":true,"agganciato":"Cigno","apertura-ms":565,"bussola":false,"dalla-frase-ms":781,"frase":"dov'è il Sole?","ok":true,"presa":true,"prova":"cielo-apre-giorno"}
+492.2172 F 66
+492.4204 V [seguito] Ecco il Sole, Sir, nel Sagittario.
+493.2132 E {"agganciato":"Sole","detto":"Ecco il Sole, Sir, nel Sagittario.","ok":true,"prova":"cielo-giorno"}

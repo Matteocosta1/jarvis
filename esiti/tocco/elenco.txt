@@ -1,6 +1,7 @@
-total 8872
-drwxr-xr-x  46 runner  wheel    1472 Dec 29 17:18 .
+total 12704
+drwxr-xr-x  60 runner  wheel    1920 Dec 29 17:19 .
 drwxrwxrwt  15 root    wheel     480 Dec 29 17:13 ..
+-rw-r--r--   1 runner  wheel   14179 Dec 29 17:18 censimento-cielo-cerchi.json
 -rw-r--r--   1 runner  wheel   13420 Dec 29 17:15 censimento-cielo-chiuso.json
 -rw-r--r--   1 runner  wheel   19932 Dec 29 17:15 censimento-cielo-costellazioni.json
 -rw-r--r--   1 runner  wheel   19932 Dec 29 17:16 censimento-cielo-elenco-costellazioni.json
@@ -18,15 +19,25 @@ drwxrwxrwt  15 root    wheel     480 Dec 29 17:13 ..
 -rw-r--r--   1 runner  wheel   14370 Dec 29 17:16 censimento-cielo-freccia-giu.json
 -rw-r--r--   1 runner  wheel   13420 Dec 29 17:16 censimento-cielo-freccia.json
 -rw-r--r--   1 runner  wheel   14370 Dec 29 17:16 censimento-cielo-mito.json
+-rw-r--r--   1 runner  wheel   17669 Dec 29 17:19 censimento-cielo-otto-aperto.json
+-rw-r--r--   1 runner  wheel   14317 Dec 29 17:19 censimento-cielo-otto.json
 -rw-r--r--   1 runner  wheel   16046 Dec 29 17:15 censimento-cielo-pianeti.json
 -rw-r--r--   1 runner  wheel   14149 Dec 29 17:16 censimento-cielo-posizione.json
+-rw-r--r--   1 runner  wheel   13905 Dec 29 17:19 censimento-cielo-riapre.json
 -rw-r--r--   1 runner  wheel   16914 Dec 29 17:15 censimento-cielo-satelliti.json
 -rw-r--r--   1 runner  wheel   13500 Dec 29 17:17 censimento-cielo-scimmia.json
+-rw-r--r--   1 runner  wheel   13887 Dec 29 17:18 censimento-cielo-segui-dopo.json
+-rw-r--r--   1 runner  wheel   14065 Dec 29 17:18 censimento-cielo-segui.json
 -rw-r--r--   1 runner  wheel   13420 Dec 29 17:16 censimento-cielo-spazi.json
 -rw-r--r--   1 runner  wheel   16893 Dec 29 17:15 censimento-cielo-stelle.json
+-rw-r--r--   1 runner  wheel   16427 Dec 29 17:18 censimento-cielo-x.json
 -rw-r--r--   1 runner  wheel   13420 Dec 29 17:15 censimento-cielo-zoom.json
--rw-r--r--   1 runner  wheel     113 Dec 29 17:18 cmd-323.json
 -rw-r--r--   1 runner  wheel  234689 Dec 29 17:14 foto-cielo-1-aperto.jpg
+-rw-r--r--   1 runner  wheel  203172 Dec 29 17:19 foto-cielo-10-giorno.jpg
+-rw-r--r--   1 runner  wheel  205319 Dec 29 17:18 foto-cielo-11-segui.jpg
+-rw-r--r--   1 runner  wheel  171556 Dec 29 17:18 foto-cielo-12-freccia.jpg
+-rw-r--r--   1 runner  wheel  263826 Dec 29 17:19 foto-cielo-13-otto-aperto.jpg
+-rw-r--r--   1 runner  wheel  237803 Dec 29 17:19 foto-cielo-13-otto.jpg
 -rw-r--r--   1 runner  wheel  213916 Dec 29 17:15 foto-cielo-2-toccato.jpg
 -rw-r--r--   1 runner  wheel  242811 Dec 29 17:15 foto-cielo-3-pizzico.jpg
 -rw-r--r--   1 runner  wheel  276723 Dec 29 17:15 foto-cielo-4-costellazioni.jpg
@@ -41,7 +52,10 @@ drwxrwxrwt  15 root    wheel     480 Dec 29 17:13 ..
 -rw-r--r--   1 runner  wheel  271484 Dec 29 17:16 foto-cielo-5-stanotte.jpg
 -rw-r--r--   1 runner  wheel  263563 Dec 29 17:16 foto-cielo-6-orione-mito.jpg
 -rw-r--r--   1 runner  wheel  262676 Dec 29 17:16 foto-cielo-6-orione-senso.jpg
+-rw-r--r--   1 runner  wheel  212021 Dec 29 17:18 foto-cielo-7-dopo-la-scimmia.jpg
+-rw-r--r--   1 runner  wheel  230397 Dec 29 17:18 foto-cielo-8-tornato.jpg
+-rw-r--r--   1 runner  wheel  233974 Dec 29 17:18 foto-cielo-9-dall-icona.jpg
 -rw-r--r--   1 runner  wheel  190431 Dec 29 17:14 foto-inizio.jpg
 -rw-r--r--   1 runner  wheel       6 Dec 29 17:12 prove.txt
 -rw-r--r--   1 runner  wheel     695 Dec 29 17:14 robot.log
--rw-r--r--   1 runner  wheel   79692 Dec 29 17:17 spia.log
+-rw-r--r--   1 runner  wheel  200079 Dec 29 17:19 spia.log

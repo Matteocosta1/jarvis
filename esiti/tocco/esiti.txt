@@ -176,3 +176,42 @@
 355.1575 E {"frase":"scatta","ok":true,"prova":"cielo-non-sue"}
 355.9972 E {"dopo":2,"frase":"zoom","ok":true,"prima":1,"prova":"cielo-zoom-voce"}
 356.8040 E {"dopo":1,"frase":"allarga","ok":true,"prima":2,"prova":"cielo-zoom-voce"}
+423.0208 V Nei prossimi giorni Tiangong, la stazione cinese non passa di notte, Sir.
+436.9254 E {"agganciato":"Balena","aperto":true,"gesti":200,"numeri-rotti":0,"ok":true,"prova":"cielo-scimmia","tasto":"posizione"}
+438.8400 E {"girato":10.9,"ok":true,"prova":"cielo-dopo-la-scimmia"}
+438.8750 E {"atteso-ms":16.670000000000002,"fotogrammi":14677,"fra-uno-e-l-altro-99-ms":39.159999999999997,"fra-uno-e-l-altro-meta-ms":16.670000000000002,"lavoro-99-ms":15.470000000000001,"lavoro-max-ms":70.659999999999997,"lavoro-meta-ms":0.79000000000000004,"ok":true,"prova":"cielo-lavoro-tutto"}
+442.9939 E {"comando-acceso":false,"davanti":"Occhi","fermo":true,"fotogrammi-dopo":61,"fotogrammi-prima":14677,"in-pausa":true,"ok":true,"prova":"cielo-dietro","torna-ms":121}
+445.5303 E {"ok":true,"prova":"cielo-icona","riacceso-ms":387,"spento-ms":1}
+445.5311 V Orione, Sir. Le tre stelle in fila sono la sua cintura.
+449.0441 E {"acceso":false,"chiusi-ms":1898,"comando":false,"ok":true,"prova":"cielo-senza-camera","schermo-sveglio":false}
+451.0601 E {"a-mano":true,"agganciato":"Orione","apertura-ms":541,"bussola":false,"dalla-frase-ms":978,"frase":"mostrami i pianeti","ok":true,"presa":true,"prova":"cielo-apre-3"}
+451.1124 V [seguito] Adesso in cielo, Sir: Giove e Saturno.
+451.1125 E {"ms":52,"ok":true,"prova":"cielo-apre-coi-pianeti"}
+452.1677 E {"acceso":false,"ms":0,"ok":true,"prova":"cielo-x","schermo-sveglio":false}
+453.8933 E {"a-mano":false,"agganciato":"Orione","apertura-ms":515,"bussola":true,"dalla-frase-ms":799,"frase":"guarda il cielo","ok":true,"presa":true,"prova":"cielo-telefono-apre"}
+453.9170 V [seguito] Orione, Sir. Le tre stelle in fila sono la sua cintura.
+454.9063 E {"guarda":[135,42],"ok":true,"prova":"cielo-telefono","righe":["AGGANCIO · ORIONE","BUSSOLA SE 135° · ALZO 42°"]}
+456.6053 E {"guarda":[195,30],"ok":true,"prova":"cielo-telefono-gira"}
+459.4490 E {"girato":13.699999999999999,"guarda":[195,30],"ok":true,"prova":"cielo-segui","sopra-altri-tasti":[],"sparito":true,"staccato-ms":0,"torna-ms":207}
+459.4620 V [seguito] Saturno, Sir: segua la freccia.
+461.2420 V [seguito] Ecco Saturno, Sir, nella Balena.
+461.7559 E {"arrivato-ms":882,"detto":["Saturno, Sir: segua la freccia.","Ecco Saturno, Sir, nella Balena."],"freccia-ms":11,"ok":true,"prova":"cielo-freccia-telefono"}
+461.7628 V [seguito] Inquadri Saturno e lo tocchi sullo schermo, Sir.
+463.4242 V Allineato su Saturno, Sir.
+464.1215 E {"chi":"Saturno","gradi":-4.9000000000000004,"ok":true,"prova":"cielo-allinea"}
+467.1904 E {"errore":"Occhi chiusi da 3 secondi e il cielo è ancora acceso","ok":false,"prova":"cielo-spento-chiudendo"}
+468.9803 E {"a-mano":true,"agganciato":"Orione","apertura-ms":537,"bussola":false,"dalla-frase-ms":832,"frase":"guarda il cielo","ok":true,"presa":true,"prova":"cielo-otto-apre"}
+469.0100 V [seguito] Orione, Sir. Le tre stelle in fila sono la sua cintura.
+470.7136 E {"a":373.19999999999999,"cerchi":8,"da":19.5,"in-fila":true,"largo":393,"mancano":[],"ok":true,"prova":"cielo-otto","spazi":[7.7000000000000002,4.2999999999999998,7.7000000000000002,10.300000000000001,10.699999999999999,10.6,10.4]}
+472.4210 E {"ms":0,"ok":true,"prova":"cielo-otto-spegne"}
+474.3634 E {"a-mano":true,"agganciato":"Orione","apertura-ms":511,"bussola":false,"dalla-frase-ms":913,"frase":"guarda il cielo","ok":true,"presa":true,"prova":"cielo-riapre-1"}
+474.3721 V [seguito] Orione, Sir. Le tre stelle in fila sono la sua cintura.
+477.3991 E {"a-mano":true,"agganciato":"Orione","apertura-ms":566,"bussola":false,"dalla-frase-ms":781,"frase":"dov'è Giove?","ok":true,"presa":true,"prova":"cielo-riapre-2"}
+478.0973 V [seguito] Ecco Giove, Sir, nel Leone.
+480.5801 E {"acceso":true,"agganciato":"Giove","occhi-aperti":true,"ok":true,"prova":"cielo-riapre"}
+480.5804 E {"ms":0,"ok":true,"prova":"cielo-in-memoria"}
+483.6284 E {"errore":"Occhi chiusi da 3 secondi e il cielo è ancora acceso","ok":false,"prova":"cielo-spento-chiudendo"}
+487.7522 E {"acceso":true,"comando":true,"ok":false,"prova":"cielo-chiuso-di-corsa","resta":true,"schermo-sveglio":true}
+491.6800 E {"a-mano":true,"agganciato":"Cigno","apertura-ms":565,"bussola":false,"dalla-frase-ms":781,"frase":"dov'è il Sole?","ok":true,"presa":true,"prova":"cielo-apre-giorno"}
+492.4204 V [seguito] Ecco il Sole, Sir, nel Sagittario.
+493.2132 E {"agganciato":"Sole","detto":"Ecco il Sole, Sir, nel Sagittario.","ok":true,"prova":"cielo-giorno"}
