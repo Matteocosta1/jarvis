@@ -167,7 +167,7 @@ jobs:
           while sleep 0.3; do
             [ -f /tmp/tocco/bloccato.txt ] || continue
             S=$(cat /tmp/tocco/bloccato.txt); ORA=$(date +%H%M%S)
-            P=$(ps -axo pid=,command= | grep -E "CoreSimulator/Devices/.*/Containers/Bundle/Application/.*\.app/" | grep -v -i "xctrunner\|grep\|PlugIns" | head -1 | awk '{print $1}')
+            P=$(ps -axo pid=,command= | grep -E "CoreSimulator/Devices/.*/Containers/Bundle/Application/.*\.app/" | grep -v -i "xctrunner\|Dito\|grep\|PlugIns" | head -1 | awk '{print $1}')
             [ -n "$P" ] && sample "$P" 1 -mayDie -file "/tmp/campione-$ORA-$S.txt" > /dev/null 2>&1
             rm -f /tmp/tocco/bloccato.txt
           done
@@ -295,7 +295,7 @@ jobs:
           while sleep 0.3; do
             [ -f /tmp/tocco/bloccato.txt ] || continue
             S=$(cat /tmp/tocco/bloccato.txt); ORA=$(date +%H%M%S)
-            P=$(ps -axo pid=,command= | grep -E "CoreSimulator/Devices/.*/Containers/Bundle/Application/.*\.app/" | grep -v -i "xctrunner\|grep\|PlugIns" | head -1 | awk '{print $1}')
+            P=$(ps -axo pid=,command= | grep -E "CoreSimulator/Devices/.*/Containers/Bundle/Application/.*\.app/" | grep -v -i "xctrunner\|Dito\|grep\|PlugIns" | head -1 | awk '{print $1}')
             [ -n "$P" ] && sample "$P" 1 -mayDie -file "/tmp/campione-$ORA-$S.txt" > /dev/null 2>&1
             rm -f /tmp/tocco/bloccato.txt
           done
@@ -421,7 +421,7 @@ jobs:
           while sleep 0.3; do
             [ -f /tmp/tocco/bloccato.txt ] || continue
             S=$(cat /tmp/tocco/bloccato.txt); ORA=$(date +%H%M%S)
-            P=$(ps -axo pid=,command= | grep -E "CoreSimulator/Devices/.*/Containers/Bundle/Application/.*\.app/" | grep -v -i "xctrunner\|grep\|PlugIns" | head -1 | awk '{print $1}')
+            P=$(ps -axo pid=,command= | grep -E "CoreSimulator/Devices/.*/Containers/Bundle/Application/.*\.app/" | grep -v -i "xctrunner\|Dito\|grep\|PlugIns" | head -1 | awk '{print $1}')
             [ -n "$P" ] && sample "$P" 1 -mayDie -file "/tmp/campione-$ORA-$S.txt" > /dev/null 2>&1
             rm -f /tmp/tocco/bloccato.txt
           done
@@ -536,7 +536,7 @@ jobs:
           while sleep 0.3; do
             [ -f /tmp/tocco/bloccato.txt ] || continue
             S=$(cat /tmp/tocco/bloccato.txt); ORA=$(date +%H%M%S)
-            P=$(ps -axo pid=,command= | grep -E "CoreSimulator/Devices/.*/Containers/Bundle/Application/.*\.app/" | grep -v -i "xctrunner\|grep\|PlugIns" | head -1 | awk '{print $1}')
+            P=$(ps -axo pid=,command= | grep -E "CoreSimulator/Devices/.*/Containers/Bundle/Application/.*\.app/" | grep -v -i "xctrunner\|Dito\|grep\|PlugIns" | head -1 | awk '{print $1}')
             [ -n "$P" ] && sample "$P" 1 -mayDie -file "/tmp/campione-$ORA-$S.txt" > /dev/null 2>&1
             rm -f /tmp/tocco/bloccato.txt
           done
@@ -628,7 +628,9 @@ jobs:
             -derivedDataPath dd CODE_SIGNING_ALLOWED=NO -skipPackagePluginValidation -skipMacroValidation build > app-build.log 2>&1 || { grep -E "error: " app-build.log | sort -u | head -80 | tee esiti/errori.txt; exit 1; }
           grep -E "BUILD" app-build.log
           grep -E ": warning: " app-build.log | grep -F "$GITHUB_WORKSPACE" | sed "s#$GITHUB_WORKSPACE/##" | sort -u > esiti/avvisi.txt || true; wc -l esiti/avvisi.txt
-          APP=$(ls -d dd/Build/Products/Debug-iphonesimulator/*.app | grep -v -i watch | head -1); mkdir -p /tmp/app-cielo; cp -R "$APP" /tmp/app-cielo/; rm -rf /tmp/app-cielo/*.app/Watch
+          APP=$(ls -d dd/Build/Products/Debug-iphonesimulator/*.app | grep -v -i watch | head -1)
+          if [ -n "${PIU[*]:-}" ]; then { ls -la "$APP/Frameworks" || true; E=$(/usr/libexec/PlistBuddy -c "Print CFBundleExecutable" "$APP/Info.plist"); otool -L "$APP/$E" | grep -i "san" || echo "nessuna libreria di controllo"; echo "richiami: $(nm -u "$APP/$E" 2>/dev/null | grep -c -i "__tsan\|__asan" || true)"; grep -c "sanitize=" app-build.log || true; } 2>&1 | tee esiti/controllo-acceso.txt; fi
+          mkdir -p /tmp/app-cielo; cp -R "$APP" /tmp/app-cielo/; rm -rf /tmp/app-cielo/*.app/Watch
           tar -C /tmp/app-cielo -czf /tmp/app-cielo.tgz .; ls -la /tmp/app-cielo.tgz
 
       - uses: actions/upload-artifact@v4
@@ -664,7 +666,7 @@ jobs:
           while sleep 0.3; do
             [ -f /tmp/tocco/bloccato.txt ] || continue
             S=$(cat /tmp/tocco/bloccato.txt); ORA=$(date +%H%M%S)
-            P=$(ps -axo pid=,command= | grep -E "CoreSimulator/Devices/.*/Containers/Bundle/Application/.*\.app/" | grep -v -i "xctrunner\|grep\|PlugIns" | head -1 | awk '{print $1}')
+            P=$(ps -axo pid=,command= | grep -E "CoreSimulator/Devices/.*/Containers/Bundle/Application/.*\.app/" | grep -v -i "xctrunner\|Dito\|grep\|PlugIns" | head -1 | awk '{print $1}')
             [ -n "$P" ] && sample "$P" 1 -mayDie -file "/tmp/campione-$ORA-$S.txt" > /dev/null 2>&1
             rm -f /tmp/tocco/bloccato.txt
           done
@@ -794,7 +796,7 @@ jobs:
           while sleep 0.3; do
             [ -f /tmp/tocco/bloccato.txt ] || continue
             S=$(cat /tmp/tocco/bloccato.txt); ORA=$(date +%H%M%S)
-            P=$(ps -axo pid=,command= | grep -E "CoreSimulator/Devices/.*/Containers/Bundle/Application/.*\.app/" | grep -v -i "xctrunner\|grep\|PlugIns" | head -1 | awk '{print $1}')
+            P=$(ps -axo pid=,command= | grep -E "CoreSimulator/Devices/.*/Containers/Bundle/Application/.*\.app/" | grep -v -i "xctrunner\|Dito\|grep\|PlugIns" | head -1 | awk '{print $1}')
             [ -n "$P" ] && sample "$P" 1 -mayDie -file "/tmp/campione-$ORA-$S.txt" > /dev/null 2>&1
             rm -f /tmp/tocco/bloccato.txt
           done
