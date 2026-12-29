@@ -121,6 +121,7 @@ struct RigheCieloVista: View {
 
 struct ComandiCielo<Zoom: View>: View {
     @ObservedObject var regia: RegiaCielo
+    /// Il foglio del pannello si guarda solo da qui e si passa: zoom, tasti e contenuto sono sempre dello stesso momento.
     @ObservedObject var dati: PannelloCieloVivo
     /// Quanto può essere alto quello che si apre: mai sopra la scheda.
     let massimo: CGFloat
@@ -128,12 +129,14 @@ struct ComandiCielo<Zoom: View>: View {
     let zoom: Zoom
 
     var body: some View {
+        let foglio = dati.foglio
         VStack(spacing: 0) {
-            AltoQuantoServe(massimo: 200, quanto: dati.aperto ? 0 : 1) { zoom.padding(.bottom, 14) }
-                .opacity(dati.aperto ? 0 : 1)
-                .allowsHitTesting(!dati.aperto)
-                .accessibilityHidden(dati.aperto)
-            PannelloCielo(regia: regia, dati: dati, massimo: massimo)
+            AltoQuantoServe(massimo: 200, quanto: foglio.aperto ? 0 : 1) { zoom.padding(.bottom, 14) }
+                .opacity(foglio.aperto ? 0 : 1)
+                .animation(foglio.mossa, value: foglio.aperto)
+                .allowsHitTesting(!foglio.aperto)
+                .accessibilityHidden(foglio.aperto)
+            PannelloCielo(regia: regia, foglio: foglio, massimo: massimo)
         }
         .overlay(alignment: .topTrailing) {
             // un riquadro alto zero in cima al blocco: SEGUI ci poggia sopra e non copre mai lo zoom né il pannello
@@ -147,6 +150,11 @@ struct ComandiCielo<Zoom: View>: View {
             .offset(y: -4)
         }
     }
+}
+
+private extension PannelloCieloVivo.Foglio {
+    /// Come si apre e si chiude: lo zoom che lascia il posto e il pannello che cresce vanno insieme.
+    var mossa: Animation { .easeOut(duration: aperto ? 0.2 : 0.16) }
 }
 
 /// Quello che si apre e si chiude: alto quanto serve, al massimo `massimo`, anche se intorno c'è poco posto. `quanto` va da 0 (chiuso) a 1 (aperto) con
@@ -236,7 +244,7 @@ private struct FilaElastica: Layout {
 /// Il pannello di X-RAY con i comandi del cielo.
 private struct PannelloCielo: View {
     let regia: RegiaCielo
-    @ObservedObject var dati: PannelloCieloVivo
+    let foglio: PannelloCieloVivo.Foglio
     let massimo: CGFloat
 
     private let prima: [PannelloCieloVivo.Tasto] = [.stelle, .pianeti, .satelliti, .costellazioni]
@@ -249,20 +257,24 @@ private struct PannelloCielo: View {
                 HStack(spacing: 6) {
                     FilaElastica(spazio: 4) { ForEach(seconda, id: \.self) { tasto($0) } }
                     Button { regia.toccaFreccia() } label: {
-                        Text(dati.aperto ? "▾" : "▴").font(.system(size: 12))
+                        Text(foglio.aperto ? "▾" : "▴").font(.system(size: 12))
                             .foregroundStyle(Color.ciano).frame(width: 30, height: 30)
                             .overlay(Circle().stroke(Color.ciano.opacity(0.4), lineWidth: 1))
                             .areaDito(EdgeInsets(top: 2, leading: 3, bottom: 6, trailing: 8))
                     }
                     .buttonStyle(StileStark())
-                    .accessibilityLabel(dati.aperto ? "Chiudi il pannello" : "Apri il pannello")
+                    .accessibilityLabel(foglio.aperto ? "Chiudi il pannello" : "Apri il pannello")
                 }
             }
-            AltoQuantoServe(massimo: massimo + 9, quanto: dati.aperto ? 1 : 0) { ContenutoCielo(regia: regia, dati: dati) }
-                .clipped()
-                .opacity(dati.aperto ? 1 : 0)
-                .allowsHitTesting(dati.aperto)
-                .accessibilityHidden(!dati.aperto)
+            AltoQuantoServe(massimo: massimo + 9, quanto: foglio.aperto ? 1 : 0) {
+                ContenutoCielo(regia: regia, foglio: foglio)
+                    .transaction { $0.animation = nil }                          // si muove il pannello, non quello che c'è scritto
+            }
+            .clipped()
+            .opacity(foglio.aperto ? 1 : 0)
+            .animation(foglio.mossa, value: foglio.aperto)
+            .allowsHitTesting(foglio.aperto)
+            .accessibilityHidden(!foglio.aperto)
         }
         .padding(.horizontal, 9).padding(.top, 8).padding(.bottom, 9)
         .frame(maxWidth: 520)
@@ -275,7 +287,7 @@ private struct PannelloCielo: View {
     }
 
     private func tasto(_ k: PannelloCieloVivo.Tasto) -> some View {
-        let scelto = dati.tasto == k
+        let scelto = foglio.tasto == k
         return Button { regia.tocca(k) } label: {
             Text(k.rawValue.uppercased()).font(.system(size: 8.5, weight: .bold, design: .monospaced)).tracking(0.8)
                 .lineLimit(1).minimumScaleFactor(0.7)
@@ -295,7 +307,7 @@ private struct PannelloCielo: View {
 /// Quello che si apre sotto i tasti: alto quanto serve, al massimo quattro righe; oltre, scorre.
 private struct ContenutoCielo: View {
     let regia: RegiaCielo
-    @ObservedObject var dati: PannelloCieloVivo
+    let foglio: PannelloCieloVivo.Foglio
 
     private let colonne = Array(repeating: GridItem(.flexible(minimum: 0), spacing: 5), count: 3)
     private let chiaro = Color(red: 0.87, green: 0.97, blue: 1)
@@ -305,23 +317,23 @@ private struct ContenutoCielo: View {
             contenuto
             ScrollViewReader { p in
                 ScrollView(.vertical, showsIndicators: false) { contenuto }
-                    .onAppear { if dati.pieno == .mito, dati.dalSenso { p.scrollTo("senso", anchor: .top) } }
-                    .onChange(of: dati.dalSenso) { _, s in if dati.pieno == .mito { p.scrollTo(s ? "senso" : "mito", anchor: .top) } }
+                    .onAppear { if foglio.pieno == .mito, foglio.dalSenso { p.scrollTo("senso", anchor: .top) } }
+                    .onChange(of: foglio.dalSenso) { _, s in if foglio.pieno == .mito { p.scrollTo(s ? "senso" : "mito", anchor: .top) } }
             }
-            .id(dati.pieno)                                                      // ogni elenco comincia dall'inizio
+            .id(foglio.pieno)                                                      // ogni elenco comincia dall'inizio
         }
         .padding(.top, 9)                                                        // fermo sopra: le quattro righe ci stanno intere
     }
 
     private var contenuto: some View {
         VStack(alignment: .leading, spacing: 7) {
-            switch dati.pieno {
+            switch foglio.pieno {
             case .stelle?, .pianeti?, .costellazioni?: griglia
             case .satelliti?: righe
             case .eventi?:
                 HStack(spacing: 5) {
-                    parte("STANOTTE", acceso: !dati.prossimi) { regia.tocca(prossimi: false) }
-                    parte("PROSSIMI", acceso: dati.prossimi) { regia.tocca(prossimi: true) }
+                    parte("STANOTTE", acceso: !foglio.prossimi) { regia.tocca(prossimi: false) }
+                    parte("PROSSIMI", acceso: foglio.prossimi) { regia.tocca(prossimi: true) }
                 }
                 righe
             case .posizione?: posizione
@@ -350,18 +362,18 @@ private struct ContenutoCielo: View {
     // STELLE, PIANETI, COSTELLAZIONI: tre per riga, con dove sono adesso
     private var griglia: some View {
         LazyVGrid(columns: colonne, spacing: 5) {
-            ForEach(dati.voci) { v in
-                CellaCielo(voce: v, puntino: dati.pieno != .costellazioni, scelta: v.astro != nil && v.astro == dati.agganciato) { regia.vai(v) }
+            ForEach(foglio.voci) { v in
+                CellaCielo(voce: v, puntino: foglio.pieno != .costellazioni, scelta: v.astro != nil && v.astro == foglio.agganciato) { regia.vai(v) }
             }
         }
     }
     // SATELLITI, EVENTI: una riga ciascuno
     private var righe: some View {
         VStack(spacing: 5) {
-            if dati.pieno == .satelliti && dati.voci.isEmpty { avviso("Le orbite di oggi non ci sono ancora.") }
-            ForEach(dati.voci) { v in
+            if foglio.pieno == .satelliti && foglio.voci.isEmpty { avviso("Le orbite di oggi non ci sono ancora.") }
+            ForEach(foglio.voci) { v in
                 if v.astro != nil {
-                    Button { regia.vai(v) } label: { RigaCieloVista(voce: v, scelta: v.astro == dati.agganciato) }
+                    Button { regia.vai(v) } label: { RigaCieloVista(voce: v, scelta: v.astro == foglio.agganciato) }
                         .buttonStyle(StileStark())
                 } else {
                     RigaCieloVista(voce: v, scelta: false)
@@ -371,8 +383,8 @@ private struct ContenutoCielo: View {
     }
 
     @ViewBuilder private var posizione: some View {
-        if let p = dati.posizione {
-            ArcoCielo(giro: p.giro, adesso: dati.adesso, satellite: eSatellite)
+        if let p = foglio.posizione {
+            ArcoCielo(giro: p.giro, adesso: foglio.adesso, satellite: eSatellite)
                 .frame(height: 78)
                 .accessibilityHidden(true)
             VStack(alignment: .leading, spacing: 3) {
@@ -389,11 +401,11 @@ private struct ContenutoCielo: View {
             .padding(.horizontal, 2).padding(.bottom, 1)
         } else { vuoto }
     }
-    private var eSatellite: Bool { if case .satellite? = dati.agganciato { return true }; return false }
+    private var eSatellite: Bool { if case .satellite? = foglio.agganciato { return true }; return false }
 
     /// Scritti come i messaggi della chat: il filo di luce a sinistra, l'etichetta, il testo.
     @ViewBuilder private var mito: some View {
-        if let m = dati.mito {
+        if let m = foglio.mito {
             VStack(alignment: .leading, spacing: 11) {
                 testo(m.sopra, m.mito).id("mito")
                 testo(m.sotto, m.senso).id("senso")

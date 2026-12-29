@@ -7,4 +7,5 @@ Progetto Supabase `axalouhijcsizqgnneco`. Le chiavi NON stanno qui: sono nei seg
 - `jarvis-ascolto` — trascrizione audio (orologio)
 - `jarvis-allarme` — allarmi e avvisi
 - `jarvis-briefing` — briefing del mattino, diario della sera, promesse (notifiche push)
+- `jarvis-cielo` — la sera degli eventi celesti: li calcola, guarda le nuvole e fa mandare la notifica a `jarvis-briefing`
 - `jarvis-deploy` — pubblica una funzione a pezzi dalla tabella `jarvis_deploy_parti`

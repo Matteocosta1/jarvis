@@ -110,6 +110,9 @@ window.CIELO_TESTI = {
     Mars: ["Marte", "", "Il pianeta rosso", "Il rosso è ruggine: ferro nella polvere.", "ferro", "martedì", "il coraggio che si fa parola"],
     Jupiter: ["Giove", "", "Il gigante", "Undici Terre in fila per attraversarlo.", "stagno", "giovedì", "la saggezza che ordina"],
     Saturn: ["Saturno", "", "Il signore degli anelli", "I suoi anelli sono quasi tutti ghiaccio.", "piombo", "sabato", "la memoria che dà profondità"],
+    // gli antichi non li conoscevano: niente metallo, giorno e qualità; al loro posto [una frase per il senso]
+    Uranus: ["Urano", "", "Il pianeta sdraiato", "Gira su un fianco: lassù una stagione dura ventun anni.", "", "", "Gli antichi non lo conoscevano: lo trovò un musicista, nel 1781, con un telescopio fatto in casa."],
+    Neptune: ["Nettuno", "", "L'ultimo", "Per un giro del Sole gli servono centosessantacinque anni.", "", "", "Nessuno sapeva che c'era: nel 1846 lo trovarono prima coi conti, poi con gli occhi."],
   },
   // le stelle più note: [anni luce, gradi in kelvin, quante volte il Sole in larghezza, che stella è, una frase]. Valori arrotondati
   STELLE: {

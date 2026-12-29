@@ -944,7 +944,10 @@ struct VistaSpesa: View {
                         }
                     }
                     .listRowBackground(tinta.opacity(0.08))
-                    if let e = nonSalvata { AvvisoJarvis(testo: e, errore: true).listRowBackground(Color.clear) }
+                    // 29 dic (trovato dal robot): senza rete «Non raggiungo la lista» finiva sopra i tasti dell'ologramma, da un bordo all'altro. Ora in fila, qui
+                    if let e = nonSalvata ?? (errore && !caricata ? "Non raggiungo la lista, Sir." : nil) {
+                        AvvisoJarvis(testo: e, errore: true).listRowBackground(Color.clear)
+                    }
                 }
 
                 if caricata && daComprare.isEmpty && nelCarrello.isEmpty {
@@ -1037,9 +1040,6 @@ struct VistaSpesa: View {
             if !caricamentoVia {
                 CaricamentoHUD(titolo: "Spesa", tinta: tinta).padding(.top, 120).allowsHitTesting(false)
                     .opacity(mostrato ? 0 : 1)    // sfuma in 0,25 s mentre la pagina si stampa, come nel mockup
-            }
-            if errore && !caricata && mostrato {
-                AvvisoJarvis(testo: "Non raggiungo la lista, Sir.", errore: true)   // 15.0 (20)
             }
         }
         .toolbarColorScheme(.dark, for: .navigationBar)

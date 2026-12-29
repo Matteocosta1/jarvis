@@ -23,24 +23,35 @@ final class SchedaCieloViva: ObservableObject {
     @Published var visibile = false
 }
 
-/// I sette tasti e quello che si apre sotto.
+/// I sette tasti e quello che si apre sotto, in un foglio solo: cambia tutto in una volta, lo guarda una vista sola (ComandiCielo) e lo passa alle altre.
+/// Prima ogni vista seguiva per conto suo dieci cose diverse: chiuso e riaperto in meno di un quarto di secondo, in certi avvii il tasto si accendeva e
+/// sotto restava vuoto (29 dic, trovato dal robot).
 final class PannelloCieloVivo: ObservableObject {
     nonisolated enum Tasto: String, CaseIterable, Sendable { case stelle, pianeti, satelliti, costellazioni, eventi, posizione, mito }
-    /// Il tasto acceso.
-    @Published var tasto: Tasto = .stelle
-    /// Quello che si vede sotto, e di quale tasto è: arrivano insieme, così non si vede mai mezzo contenuto.
-    @Published var aperto = false
-    @Published var pieno: Tasto?
-    @Published var voci: [VoceCielo] = []
-    @Published var posizione: PosizioneCielo?
-    @Published var mito: MitoCielo?
-    /// EVENTI: stanotte o i prossimi.
-    @Published var prossimi = false
-    @Published var agganciato: Astro?
-    /// L'istante del punto che si muove sull'arco (millisecondi).
-    @Published var adesso = 0.0
-    /// «Che senso ha?»: il testo parte da lì.
-    @Published var dalSenso = false
+    nonisolated struct Foglio: Equatable, Sendable {
+        /// Il tasto acceso.
+        var tasto: Tasto = .stelle
+        /// Se sotto c'è qualcosa di aperto, e di quale tasto è quello che si vede.
+        var aperto = false
+        var pieno: Tasto?
+        var voci: [VoceCielo] = []
+        var posizione: PosizioneCielo?
+        var mito: MitoCielo?
+        /// EVENTI: stanotte o i prossimi.
+        var prossimi = false
+        var agganciato: Astro?
+        /// L'istante del punto che si muove sull'arco (millisecondi).
+        var adesso = 0.0
+        /// «Che senso ha?»: il testo parte da lì.
+        var dalSenso = false
+    }
+    @Published private(set) var foglio = Foglio()
+    /// Si scrive una volta sola, e solo se qualcosa cambia davvero.
+    func scrivi(_ cambia: (inout Foglio) -> Void) {
+        var f = foglio
+        cambia(&f)
+        if f != foglio { foglio = f }
+    }
 }
 
 final class RegiaCielo: NSObject, ObservableObject, CLLocationManagerDelegate {
@@ -71,7 +82,7 @@ final class RegiaCielo: NSObject, ObservableObject, CLLocationManagerDelegate {
 
     private let sensi = SensiCielo()
     private let posizione = CLLocationManager()
-    private var generazione = 0, frasi = 0, ordini = 0
+    private var generazione = 0, frasi = 0, ordini = 0, chiusure = 0
     private var daAccendere: ScenaCielo.SpecieCercata?
     private var attesa: CheckedContinuation<Bool, Never>?
     private var ultimoConto = 0.0, inConto = false, ultimeRighe = 0.0, ultimaScheda = 0.0, ultimoPannello = 0.0
@@ -231,10 +242,7 @@ final class RegiaCielo: NSObject, ObservableObject, CLLocationManagerDelegate {
         sensi.spegni()
         posizione.stopUpdatingLocation()
         apertoOra = false
-        pannello.aperto = false
-        pannello.pieno = nil
-        pannello.tasto = .stelle
-        pannello.prossimi = false
+        pannello.scrivi { $0 = PannelloCieloVivo.Foglio() }
         withAnimation(.easeOut(duration: 0.2)) { acceso = false; risorse = nil }
         segna()
         chiudiMisura()
@@ -362,8 +370,9 @@ final class RegiaCielo: NSObject, ObservableObject, CLLocationManagerDelegate {
 
     private func cambiato() {
         aggiornaScheda()
-        pannello.agganciato = scena?.sel
-        if apertoOra, pannello.tasto == .posizione || pannello.tasto == .mito { riempi() }
+        let a = scena?.sel
+        pannello.scrivi { $0.agganciato = a }
+        if apertoOra, pannello.foglio.tasto == .posizione || pannello.foglio.tasto == .mito { riempi() }
     }
     private func aggiornaScheda() {
         ultimaScheda = scena?.ora ?? 0
@@ -379,7 +388,7 @@ final class RegiaCielo: NSObject, ObservableObject, CLLocationManagerDelegate {
     func toccaScheda() {
         Suoni.tocco()
         aVoce = false
-        if apertoOra, pannello.tasto == .posizione { chiudiPannello() } else { apri(.posizione) }
+        if apertoOra, pannello.foglio.tasto == .posizione { chiudiPannello() } else { apri(.posizione) }
     }
 
     // MARK: Il dito sul cielo
@@ -387,7 +396,7 @@ final class RegiaCielo: NSObject, ObservableObject, CLLocationManagerDelegate {
     func tocco(_ x: Double, _ y: Double) {
         guard let s = scena, s.pronta else { return }
         aVoce = false
-        if apertoOra, pannello.tasto != .posizione, pannello.tasto != .mito { chiudiPannello() }
+        if apertoOra, pannello.foglio.tasto != .posizione, pannello.foglio.tasto != .mito { chiudiPannello() }
         s.tocco(x, y)
     }
     func segui() { Suoni.tocco(); scena?.segui() }
@@ -396,43 +405,48 @@ final class RegiaCielo: NSObject, ObservableObject, CLLocationManagerDelegate {
 
     func tocca(_ k: PannelloCieloVivo.Tasto) {
         Suoni.tocco()
-        if apertoOra, pannello.tasto == k { chiudiPannello() } else { apri(k) }
+        if apertoOra, pannello.foglio.tasto == k { chiudiPannello() } else { apri(k) }
     }
     func toccaFreccia() {
         Suoni.tocco()
-        if apertoOra { chiudiPannello() } else { apri(pannello.tasto) }
+        if apertoOra { chiudiPannello() } else { apri(pannello.foglio.tasto) }
     }
     func tocca(prossimi b: Bool) {
         Suoni.tocco()
-        if pannello.prossimi != b { apri(.eventi, prossimi: b) }
+        if pannello.foglio.prossimi != b { apri(.eventi, prossimi: b) }
     }
 
     func apri(_ k: PannelloCieloVivo.Tasto, prossimi: Bool? = nil, dalSenso: Bool = false) {
         guard acceso else { return }
-        pannello.tasto = k
-        guard let s = scena, s.pronta, let r = risorse else { daAprire = k; return }      // ancora un attimo: si apre appena ci sono le stelle
-        if let prossimi { pannello.prossimi = prossimi }
-        pannello.dalSenso = dalSenso
+        guard let s = scena, s.pronta, let r = risorse else { pannello.scrivi { $0.tasto = k }; daAprire = k; return }      // ancora un attimo: si apre appena ci sono le stelle
+        pannello.scrivi {
+            $0.tasto = k
+            if let prossimi { $0.prossimi = prossimi }
+            $0.dalSenso = dalSenso
+        }
         apertoOra = true
         let specie: [PannelloCieloVivo.Tasto: SpecieAstro] = [.stelle: .stella, .pianeti: .pianeta, .satelliti: .satellite, .costellazioni: .costellazione]
         s.filtra(specie[k])
         s.tieni(k == .posizione || k == .mito)
         if k == .posizione || k == .mito, s.sel == nil { _ = s.scegli(.tutto) }
-        pannello.agganciato = s.sel
+        let a = s.sel
+        pannello.scrivi { $0.agganciato = a }
         ultimoPannello = s.ora
         riempi()
         // i passaggi della notte: un satellite alla volta, il cielo non rallenta
-        if k == .satelliti { Task { await r.motore.nottata(); if pannello.tasto == .satelliti { riempi() } } }
+        if k == .satelliti { Task { await r.motore.nottata(); if pannello.foglio.tasto == .satelliti { riempi() } } }
     }
     func chiudiPannello() {
         daAprire = nil
         guard apertoOra else { return }
         apertoOra = false
-        withAnimation(.easeOut(duration: 0.16)) { pannello.aperto = false }
+        chiusure += 1
+        let mia = chiusure
+        pannello.scrivi { $0.aperto = false }
         // chiuso del tutto, quello che c'era dentro si smonta: mentre il cielo gira non deve costare niente
         Task {
             try? await Task.sleep(for: .milliseconds(240))
-            if !apertoOra, pannello.pieno != nil { pannello.pieno = nil }
+            if !apertoOra, mia == chiusure { pannello.scrivi { $0.pieno = nil } }
         }
         scena?.filtra(nil)
         scena?.tieni(false)
@@ -441,7 +455,7 @@ final class RegiaCielo: NSObject, ObservableObject, CLLocationManagerDelegate {
     /// Quello che si vede sotto i tasti: si chiede al motore e si mostra tutto insieme. I numeri vivi si aggiornano ogni secondo.
     private func riempi() {
         guard apertoOra, let s = scena, let r = risorse else { return }
-        let k = pannello.tasto, prossimi = pannello.prossimi, a = s.sel, delSuo = k == .posizione || k == .mito
+        let k = pannello.foglio.tasto, prossimi = pannello.foglio.prossimi, a = s.sel, delSuo = k == .posizione || k == .mito
         Task {
             var voci: [VoceCielo] = [], posto: PosizioneCielo?, mito: MitoCielo?
             switch k {
@@ -456,15 +470,17 @@ final class RegiaCielo: NSObject, ObservableObject, CLLocationManagerDelegate {
             case .mito: if let a { mito = await r.motore.pagina(mito: a) }
             }
             // intanto può essere cambiato: vale solo l'ultima cosa chiesta
-            guard acceso, apertoOra, pannello.tasto == k, pannello.prossimi == prossimi, !delSuo || s.sel == a else { return }
-            let p = pannello
-            if p.voci != voci { p.voci = voci }
-            if p.posizione != posto { p.posizione = posto }
-            if p.mito != mito { p.mito = mito }
-            if k == .posizione { p.adesso = adesso }
-            if p.agganciato != s.sel { p.agganciato = s.sel }
-            if p.pieno != k { p.pieno = k }
-            if !p.aperto { withAnimation(.easeOut(duration: 0.2)) { p.aperto = true } }
+            guard acceso, apertoOra, pannello.foglio.tasto == k, pannello.foglio.prossimi == prossimi, !delSuo || s.sel == a else { return }
+            let scelto = s.sel, ora = adesso
+            pannello.scrivi {
+                $0.voci = voci
+                $0.posizione = posto
+                $0.mito = mito
+                if k == .posizione { $0.adesso = ora }
+                $0.agganciato = scelto
+                $0.pieno = k
+                $0.aperto = true
+            }
         }
     }
 

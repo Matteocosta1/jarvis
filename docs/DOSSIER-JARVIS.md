@@ -32,12 +32,12 @@
 **La prima notte di una chat nuova è il momento più pericoloso.** Il 30 novembre una chat appena aperta ha pubblicato tre cervelli e una build in poche ore senza vederne funzionare uno
 sul telefono; lui: «la chat nuova mi ha creato solo problemi», e si è tornati indietro. All'inizio si osserva, si risponde e si fa solo quello che chiede.
 
-## 2. A che punto siamo (29 dicembre 2026, ore 6)
+## 2. A che punto siamo (29 dicembre 2026, ore 19)
 
 | Cosa | Adesso | Come si ricontrolla |
 |---|---|---|
-| App | **16.0 (1), MARK XVI**, codice nel commit `5710d1d` (le chiamate e il tocco del 26 dic; gli swipe, le due tab e il tocco leggero del 27; la scritta dell'avvio NOMI e le due tab che spariscono insieme mentre gira la griglia: registro 28 dic 00:50 e 03:33), controllo di GitHub verde (giro 52215149251; rifatto il 28 dic alle 16:16 sul ramo di Xcode, giro 52322511595, 8 minuti, 0 errori, 0 warning) | `git log`, `tools/controlli/segui.py` |
-| **CIELO negli Occhi** | **solo mockup**, in «JARVIS Avvio», fatto il 29 dic: aspetta il suo sì. L'app non è toccata | `tools/cielo/LEGGIMI.md`, registro 29 dic, sezione 11 A bis |
+| App | **16.0 (1), MARK XVI**, codice nel commit `19a9f46` (le chiamate e il tocco del 26 dic; gli swipe, le due tab e il tocco leggero del 27; la scritta dell'avvio NOMI e le due tab che spariscono insieme mentre gira la griglia, 28; **CIELO negli Occhi**, 29), controllo di GitHub verde (giro 52576718430, 29 dic alle 18:46, sul ramo di Xcode, 9 minuti, 0 errori, 0 warning) | `git log`, `tools/controlli/segui.py` |
+| **CIELO negli Occhi** | **nell'app** dal 29 dic, uguale al mockup «JARVIS Avvio»; provato col robot anche sul suo iOS 18.6. Aspetta le prove sul suo telefono (sezione 11, A, punto 8) | `tools/cielo/LEGGIMI.md`, registro 29 dic 06:07 |
 | Sul suo telefono | **non ancora arrivata**: nessuna misura della 16.0, nessun gettone per le chiamate. L'ultima vista è la 15.0 (34), 22 dic | query 7.6 |
 | Ramo di Xcode | `claude/build-23` (lui fa solo Integrate › Pull) | `git ls-remote` |
 | Cervello `jarvis` | versione 346, `index.ts` sha256 `53166a469ecc…`, uguale al repository; in linea dal 15 dic | sha del file; `source_sha256` `e35e6f3a…` |
@@ -59,16 +59,17 @@ sul telefono; lui: «la chat nuova mi ha creato solo problemi», e si è tornati
 | `jarvis-allarme` | 47 | ezbr `df4f5ad7` | battito alto dal polso: messaggio e telefonata al contatto d'emergenza |
 | `jarvis-file` | 8 | ezbr `ed1d077f` | legge PDF, Word, Excel, ZIP e crea PDF e ZIP nell'Archivio |
 | `jarvis-filo` | 11 | ezbr `ace15a77` | passa la conversazione fra iPhone e Mac |
-| `jarvis-fotogrammi` | 9 | ezbr `6259a006` | riceve le misure dei fotogrammi |
+| `jarvis-fotogrammi` | 10 | ezbr `73d90a96` | riceve le misure dei fotogrammi, dal 29 dic anche quelle del cielo (`cielo-…`) |
+| `jarvis-cielo` | 1 | source `03d3aa54` | dal 29 dic: la sera degli eventi celesti li calcola (gli stessi di PROSSIMI, solo quelli che da dove si trova si vedono), guarda le nuvole di Apple Meteo e fa mandare un avviso a `jarvis-briefing`. Uno solo a sera, nessun modello |
 | `social`, `social-token`, `social-facebook` | 18, 16, 11 | `6c9e23f7`, `ce1d079e`, `6e9ad045` | la sezione Social (Instagram) |
 | `studio-inventa`, `browser-video`, `travel-voli` | 19, 14, 14 | `c926eae3`, `6850b80d`, `2e13c220` | CREA dello Studio, video del Browser, voli di Travel |
 
 **Un cervello si riconosce dall'impronta, non dal numero:** ogni segreto aggiunto su Supabase alza di uno la versione di tutte le funzioni senza cambiarle.
 
-**Il numero della build.** La 16.0 (1) non risulta caricata. Se lui la carica, il prossimo cambio dell'app è la 16.0 (2); se non l'ha caricata, resta la (1). È l'unica cosa da chiedergli sul numero.
+**Il numero della build.** La 16.0 (1) non risulta caricata (riguardato il 29 dic alle 18:12). Se lui la carica, il prossimo cambio dell'app è la 16.0 (2); se non l'ha caricata, resta la (1). È l'unica cosa da chiedergli sul numero.
 
 **Cosa aspettiamo da lui:** Pull, Archive, TestFlight della 16.0 (1), poi le prove della sezione 11. Finché il credito non torna non rispondono: chat e voce, Obiettivi (CREA, CERCA),
-Workshop (CREA, MODIFICA, IDEE), CREA dello Studio, «Ti penso», Priorità della posta, CERCA degli Occhi. Funzionano senza: comandi dell'app, icone e cerchi, tab, sezioni, «Prova la chiamata».
+Workshop (CREA, MODIFICA, IDEE), CREA dello Studio, «Ti penso», Priorità della posta, CERCA degli Occhi. Funzionano senza: comandi dell'app, icone e cerchi, tab, sezioni, «Prova la chiamata», CIELO (le sue frasi e i suoi conti stanno nel telefono).
 
 ## 3. Come si lavora con lui
 
@@ -100,7 +101,7 @@ Il cervello è **uno solo**, su Supabase, e i dispositivi condividono conversazi
  Apple Watch ───┼──► jarvis (cervello) ──► Anthropic · ElevenLabs (voce) · Gemini (memoria per significato)
                 │        │                 posta iCloud · Discogs · Serper · GitHub · Instagram · Apple Meteo
                 │        ▼
-                │     Postgres (tabelle jarvis_*) ◄── pg_cron, 17 giri ──► jarvis-briefing · jarvis-app · jarvis-systems
+                │     Postgres (tabelle jarvis_*) ◄── pg_cron, 18 giri ──► jarvis-briefing · jarvis-app · jarvis-systems
                 └──► jarvis-app · jarvis-ascolto · jarvis-filo · jarvis-fotogrammi · social · studio-inventa · travel-voli · browser-video
  notifiche e telefonate: APNs (notifiche normali e spinte VoIP) da jarvis-briefing, jarvis-app, jarvis-bea-sos
 ```
@@ -117,7 +118,7 @@ Il cervello è **uno solo**, su Supabase, e i dispositivi condividono conversazi
   La ricerca per significato usa Gemini, di riserva il motore di Supabase.
 - **Le altre tabelle che servono:** `jarvis_consumi` (ogni chiamata a un modello o alla voce: token, tempi, esito), `jarvis_azioni` (strumenti usati e com'è andata), `jarvis_fotogrammi`, `jarvis_app*`
   (Workshop), `jarvis_obiettivi`, `jarvis_chiamate*`, `jarvis_voip`, `jarvis_systems`, `jarvis_sviluppo` (le spese di sviluppo che legge Costi › SVILUPPO), `jarvis_cache`, `jarvis_deploy_codici`.
-- **I giri programmati** (pg_cron: 25, di cui 17 di JARVIS): ogni minuto promesse e `jarvis-app-auto` (automazioni, obiettivi, chiamate); ogni 2 attese e build finite; ogni 5 riscaldo; ogni 10 radar, episodi e Social;
+- **I giri programmati** (pg_cron: 26, di cui 18 di JARVIS): ogni minuto promesse e `jarvis-app-auto` (automazioni, obiettivi, chiamate); ogni 2 attese e build finite; ogni 5 riscaldo; ogni 10 radar, episodi, Social ed eventi del cielo;
   ogni 15 Instagram; ogni ora i sistemi. Ora di Roma: costruzioni del Workshop alle 3, memoria della notte alle 4, novità alle 5, briefing alle 9 (segreto `BRIEFING_ORA`), maggiordomo alle 10, 15 e 19, diario alle 23:30.
   In pg_cron gli orari sono in **UTC** e doppi, per l'ora legale: è la funzione a scartare quello sbagliato.
 - **I segreti** stanno solo su Supabase. I nomi si leggono nel codice (`Deno.env.get`). `GEMINI_API_KEY_CLONE` è del clone: JARVIS non la usa mai.
@@ -141,7 +142,7 @@ Impostazioni che contano: Swift 5, `MainActor` di base, **MEMBER_IMPORT_VISIBILI
 | Le telefonate | `ChiamataJarvis` (PushKit e CallKit) · `ComandoChiamata` |
 | Workshop e Obiettivi | `SezioneApp`, `AppAperta`, `PonteApp`, `ModelloApp`, `OlogrammiApp` · `SezioneObiettivi`, `ModelloObiettivi`, `OlogrammiObiettivi` |
 | Gli ologrammi | `ProveOlo` (il motore: `Tav`, `OP`, `ProveOloVista`) · `Prove<Sezione>` · `ProveTavolaA/B/C` · `OlogrammiSezioni`, `OlogrammiNuovi` · `Organismo` |
-| La fotocamera | `Occhi`, `OcchiStark`, `OcchiAereo`, `FotoOcchi` · `RaggiX` (X-RAY) · `Profiler` · `Sentinella` · `SchedaScanner` · `Allenatore` (Trainer) · `Lidar*` |
+| La fotocamera | `Occhi`, `OcchiStark`, `OcchiAereo`, `FotoOcchi` · `RaggiX` (X-RAY) · cartella `Cielo/` (CIELO: conti, scena, scheda grafica, pannello, voce; `tools/cielo/LEGGIMI.md`) · `Profiler` · `Sentinella` · `SchedaScanner` · `Allenatore` (Trainer) · `Lidar*` |
 | Studio e Social | una pagina web sola, `Studio3D/markx.html`, generata dal mockup con `tools/studio_app.py`; il ponte è `StudioWeb.swift` |
 | Le altre sezioni | `SchedeSignore`, `SchedeDaily`, `SchedeSensi` (schede e cornice comune) · `Satellite*` · `Travel*` · `MusicaJarvis` · `Wiretap` · `Interprete` · `Confidente` · `Bea` · `Vitals` · `Ricordi` · `Traccia` · `Edith` |
 | L'orologio | `JarvisOrologio 2.swift` (il dialogo) · `VistaOrologio 2.swift` · `RuotaPolso` · `SchedeOrologio` · `RegiaPolso` · `PonteOrologio 2.swift` (il ponte con l'iPhone) |
@@ -152,7 +153,7 @@ l'icona (corona o Dock) e il suo colpo nella musica d'avvio (come si aggiunge al
 
 ## 6. L'interfaccia MARK XVI
 
-Il mockup di riferimento della grafica è **«JARVIS Prove»** (versione `1798000204-511e`); la scritta dell'avvio e **CIELO** sono in **«JARVIS Avvio»** (29 dic, versione `1798520612-b51f`: la copia di «JARVIS Prove» con le righe CIELO, ORA e SCRITTA; NOMI è quella scelta e già accesa). È quello che lui ha aperto accanto alla chat. «JARVIS Mark XVI» (`1797955709-29d8`) è il mockup intero con le sezioni vere, ma ha ancora l'avvio vecchio con le scie.
+Il mockup di riferimento della grafica è **«JARVIS Prove»** (versione `1798000204-511e`); la scritta dell'avvio e **CIELO** sono in **«JARVIS Avvio»** (29 dic, versione `1798563306-211b`: la copia di «JARVIS Prove» con le righe CIELO, ORA e SCRITTA; NOMI è quella scelta e già accesa). È quello che lui ha aperto accanto alla chat. «JARVIS Mark XVI» (`1797955709-29d8`) è il mockup intero con le sezioni vere, ma ha ancora l'avvio vecchio con le scie.
 Per sua scelta «JARVIS Prove» e «JARVIS Mark XVI» **restano fermi**.
 
 | Parola | Cosa vuol dire |
@@ -239,7 +240,7 @@ Si aggiorna con `publish_files`, `slug` e `base_version` dell'ultima versione le
 Il registro cita cartelle come `prove-sorgenti/` e `/home/claude/mk16f`: stavano nel disco della chat di prima. I pezzi dei cerchi e delle icone sono dentro `index.html` di «JARVIS Prove»; i suoni originali li ha lui.
 La prova automatica è `python3 tools/prova_mockup.py <index.html>` (qui dura 8–9 minuti). Su «JARVIS Mark XVI» oggi ne passano **170 su 184**: è il punto di partenza. 12 delle 14 rosse sono lo stesso difetto del
 mockup (un cerchio disegnato col raggio negativo mentre le icone nascono con le scie, che nell'app non ci sono); le altre due sono «RADAR · ERRORE» e «tolti tutti i progetti».
-Su «JARVIS Avvio» (29 dic) ne passano **183 su 184**: vuole accanto anche `xray/*.txt`, e va lanciata da sola (due insieme scadono). La rossa sono i tempi degli ologrammi dell'avvio, che ballano anche sulla versione di prima: si rifà da sola con `tools/cielo/prove/solo.py index.html avvio_olo`.
+Su «JARVIS Avvio» (29 dic, `1798563306-211b`) ne passano **184 su 184**: vuole accanto anche `xray/*.txt` e `cielo/cielo.js`, e va lanciata da sola (due insieme scadono). Se balla un tempo degli ologrammi dell'avvio si rifà da solo con `tools/cielo/prove/solo.py index.html avvio_olo`.
 Su «JARVIS Prove» non arriva in fondo, la pagina è troppo pesante per sei browser insieme: lì si provano le cose toccate una per una.
 La pagina di Studio e Social dell'app si rigenera dal mockup con `tools/studio_app.py`: le toppe che non si trovano fermano lo script, apposta.
 
@@ -274,7 +275,7 @@ Xcode qui non c'è. `tools/controlli/` fa girare il **codice vero** su Linux, gr
 | Comando | Cosa prova |
 |---|---|
 | `tutto.sh` | tutte le prove qui sotto, una riga l'una (un minuto) |
-| `.github/prove/` | dialogo, 833 prove a voce (sei a tappeto con le frasi delle chiamate), nomi delle sezioni (346 controlli), 151 prove del palco, 111 frasi del palco: le stesse che rifà GitHub |
+| `.github/prove/` | dialogo, 1.071 prove a voce (sei a tappeto con le frasi delle chiamate, 238 sul cielo), nomi delle sezioni (346 controlli), 151 prove del palco, 111 frasi del palco: le stesse che rifà GitHub |
 | `gesti/prova.sh` | dita finte sul palco vero, sulle fasce delle tab, sulle tab che cambiano misura e sui bordi delle sezioni: 1.921 prove (gli swipe come li conta iOS 18 e come li conta iOS 27, col dito svelto e col dito calmo) e 120.000 passi a caso |
 | `server/prova_server.py` | i tipi delle 17 funzioni; `noti.txt` sono gli avvisi già visti |
 | `supabase/prove/*` | le funzioni vere del server con dati finti (`prova-chiamate.ts`: le chiamate su un orologio fermo, 46 casi) |
@@ -285,7 +286,9 @@ Xcode qui non c'è. `tools/controlli/` fa girare il **codice vero** su Linux, gr
 | `disegno/foto.sh` | un'immagine del palco disegnata dal codice vero: da guardare prima di una build con la grafica cambiata |
 | `segui.py` | segue il controllo di GitHub |
 | `tools/prova_mockup.py` | clicca tutto il mockup intero (7.5) |
-| `tools/cielo/prove/` | CIELO nel mockup: ogni comando su cinque schermi (215), 54 frasi, i nomi che non saltano, i conti contro un'altra libreria |
+| `.github/prove/cielo/` (riga «cielo» di `tutto.sh`) | CIELO sul codice vero: dove stanno gli astri contro un'altra libreria, i satelliti, il dito, i nomi, il lavoro per fotogramma (3.178); sul Mac di GitHub anche il programma della scheda grafica, fotografato e misurato |
+| `tools/cielo/finte/` | i tipi e l'isolamento dei file del cielo e degli Occhi, senza Xcode, contro finte firme di iOS: trova qui gli errori che costerebbero un `[compila]` |
+| `tools/cielo/prove/` | CIELO nel mockup: ogni comando su quattro schermi (645), 111 frasi, i nomi che non saltano, i conti contro un'altra libreria |
 
 **Non vedono:** la compilazione vera di SwiftUI, gli avvisi di Xcode, i 120 Hz, i suoni, il microfono, le dita vere. Una prova verde qui non è «funziona».
 Una prova che si ferma perché un pezzo dell'app ha cambiato forma si aggiorna insieme al codice; non si toglie.
@@ -314,6 +317,12 @@ Una prova che si ferma perché un pezzo dell'app ha cambiato forma si aggiorna i
     lì dentro c'è zero e lo swipe si perde. Coordinate di un contenitore fermo, e la partenza segnata quando il dito si appoggia (27 dic).
 18. **Provare alla velocità giusta e sul suo iOS.** Per un giorno il robot ha fatto solo colpi da 83 ms, su iOS 27: tutto verde, e sul suo iPhone uno swipe calmo dal bordo si perdeva. Prima di dire «i gesti vanno»: dita di 0,2–0,8 s, e iOS 18.6 (sezione 12, `[tocco-insieme]`).
 
+19. **Una prova che aspetta senza un limite si paga.** Il primo giro del robot sul cielo (29 dic) ha perso 71 minuti: su iOS 27 l'avviso della fotocamera ha un tasto dentro un altro uguale, il robot si è fermato e l'app lo aspettava per sempre. Ogni attesa ha un massimo,
+    gli esiti si leggono dal vivo mentre gira (rami `…-vivo`, ogni minuto), e se qualcosa si ferma si ferma subito anche il conto.
+20. **Chi si chiude deve portarsi via le sue attese.** Senza fotocamera gli Occhi si chiudono due secondi dopo il cielo: chiusi e riaperti intanto, si chiudevano quelli nuovi. E una funzione che tiene la vista che la tiene resta in memoria. Una cosa che si chiude ferma le attese e lascia le funzioni (`RegiaCielo.congeda`).
+21. **Il filo principale non chiede mai lo schermo a Metal.** `nextDrawable()` su uno strato che non si vede più aspetta un secondo intero: chiusi gli Occhi a voce col cielo acceso, l'app restava ferma un secondo, più volte (29 dic). Si chiede da un filo a parte, e se due fotogrammi
+    sono ancora in viaggio il terzo si salta. Il robot l'aveva scritto fin dal secondo giro (righe `F` di `spia.log`: quanto l'app è rimasta ferma, in millesimi) e nessuna prova lo guardava: **a ogni giro si leggono le `F` sopra 250**, e ogni chiusura si misura.
+
 ## 10. Decisioni prese: non riaprirle
 
 - Il repository `jarvis` è **privato** (28 dic 2026, 15:31, scelto da lui). I controlli si pagano: conti e regole in `CLAUDE.md`, «Minuti e crediti».
@@ -341,13 +350,15 @@ Una prova che si ferma perché un pezzo dell'app ha cambiato forma si aggiorna i
 5. suoni e vibrazioni col microfono acceso; uno scatto dagli Occhi; l'orologio;
 6. il tocco: scorrere e toccare a filo dello schermo in una sezione; due o tre swipe di fila dal bordo sinistro con tre sezioni aperte (le PAGINE non escono); stringere a dita larghe; le icone in fretta, senza mirare; lo swipe «indietro» nel Browser.
 7. le due tab: i tre tasti della bassa (più larghi) e della alta, col tocco leggero su riduci e apri; mandate via piano e richiamate piano dai bordi, al primo colpo; la bassa segue il dito senza tremare; piccola, toccata sulle icone, si riapre; ingrandite con due dita, il dito dentro la tab non tocca le icone sotto; il tocco leggero nell'allarme di Bea, in Cuore (SOS), su «Apri Mail», «Apri la pagina» e sul reattore piccolo.
+8. **CIELO** (di sera, all'aperto; di giorno col Sole): negli Occhi il cerchio CIELO, l'ultimo a destra. Le stelle cadono su quelle vere? Se no: «allinea il cielo» e toccare l'astro vero. Trascinare, lanciare, SEGUI; toccare stelle e nomi; i sette tasti; un altro cerchio lo chiude.
+   A voce: «guarda il cielo», «che stella è quella?», «un'altra», «dov'è Giove?», «cosa si vede stanotte?», «quando passa la Stazione?», «raccontami il mito», «che senso ha?», «chiudi il cielo». E «com'è il cielo?» deve restare del Meteo.
 Poi si leggono i fotogrammi (7.6): è la prima volta che la MARK XVI si misura a 120 Hz. E i tempi della voce: `app->>'ms_testo'`, `'ms_frase'`, `'ms_orecchio'`, `'ms_suono_vero'` nelle righe `turno_app` di `jarvis_consumi`
 (prima della 16.0: 1,11 s dalla prima parola al suono; stima della 16.0: 0,91).
 
 **A bis. La strada decisa da lui il 29 dic (04:38), in quest'ordine:**
-1. **CIELO negli Occhi** («cielo notturno, costellazioni, eventi celesti, e anche un po di astrosofia… la classica icona tonda… con delle stelle, e rispetta il layout attuale»). Il mockup è pronto; aspetta: il sì per l'app, e se vuole che JARVIS lo avvisi da solo la sera degli eventi. Nell'app:
-   `CieloOcchi` ha già posizione, bussola e assetto; ottava icona, l'ultima a destra (passo 44, cerchi 34, scritte da 8 a 7 punti; 8 dove il passo arriva a 50); Astronomy Engine in C; nuvole da WeatherKit; orbita della Stazione una volta al giorno (CelesTrak).
-   Frasi: l'elenco è in `tools/cielo/costruisci/occhi-cielo.js` (54 provate). Da non rompere: «scansiona il cielo» è di AEREO, «com'è il cielo» è del Meteo (`schemaMeteo` in `Insieme.swift` prende la parola «cielo»). Al polso niente fotocamera: solo a voce, «cosa si vede stanotte?». Sul Mac, senza bussola, il cielo si gira col dito come nel mockup;
+1. **CIELO negli Occhi**: **fatto**, mockup e app (29 dic). Col suo sì delle 18:49 ci sono anche le misure sul server e **gli avvisi la sera degli eventi** (`jarvis-cielo`, ogni 10 minuti; il primo il 3 gennaio alle 21:30, le Quadrantidi).
+   Per vedere i prossimi senza mandare niente: `{ "anteprima": true, "giorni": 31 }` con le intestazioni interne; per spegnerli: `spento: true` in `jarvis_cache` «cielo». Le prove: `supabase/prove/prova-cielo.ts`.
+   Da non rompere: «scansiona il cielo» è di AEREO, «com'è il cielo» è del Meteo (`schemaMeteo` in `Insieme.swift` prende la parola «cielo»). Al polso niente: senza fotocamera non c'è CIELO, e «cosa si vede stanotte?» detto lì va al cervello, che non ha questi conti;
 2. **ricerche e pagamenti sempre con la sua autorizzazione.** Studiato il 29 dic: oggi JARVIS da solo in Italia non può pagare con carta (il portafoglio per assistenti di Stripe Link vale per USA e Canada; in Europa la conferma della banca è quasi sempre richiesta). Si può: JARVIS cerca, prepara e apre la pagina, lui paga con Apple Pay;
 3. **Workshop che costruisce a passi e si prova da solo**, senza difetti né conflitti. Oggi: una sola risposta da 16.000 token, un file solo, la «prova» controlla solo che il file sia intero (la costruzione più grande: 9.734 token, 59 secondi);
 4. **negozio che incassa con Stripe.**
@@ -392,6 +403,7 @@ archivio dei lavori con le checklist, lo swipe che cancella davvero un messaggio
   Mai far aprire al robot sezioni che chiedono un permesso di iOS (Foto, Occhi…): il foglio di iOS resta davanti e tutto il resto del giro è perso.
   **Per filmare l'avvio** (28 dic): `[filmato] ramo X` compila l'app di un ramo e la tiene un giorno, poi `[scritta] ramo X app GIRO` la filma a simulatore caldo, con la scritta sotto J.A.R.V.I.S. anche da sola (`tools/tocco/scritta`), su iOS 27.2 e 18.6.
   I rami `tocco-esiti/…`, `claude/tocco-alta-…` e `claude/tocco-prima-mano` sono solo misure già lette: si possono cancellare dalla pagina dei rami di GitHub (da una sessione di Claude il permesso non c'è).
+  **Per il cielo** (29 dic): `[tocco-cielo] 27: cielo 18: cielo altri: sì` nel commit su `claude/tocco`: compila `claude/tocco-dopo`, prova su iOS 27, iPhone 16 Pro Max e iPad (18 minuti) e poi su iOS 18.6 (8). Solo il suo iOS: `[tocco-cielo] 18: cielo` (circa 14). Le prove sono in `ProveCielo.swift`; un pezzo solo, per esempio `18: cielo-tasti`.
 - JARVIS stesso può scrivere codice, solo su rami `jarvis/…`.
 - `claude/build-24` è di ottobre nonostante il numero. I rami `archivio/…` e i vecchi `claude/…` sono punti di ritorno: non si cancellano.
 - `main` ha solo un `CLAUDE.md` che manda al ramo di Xcode: se il ramo cambia, va cambiato anche lì.

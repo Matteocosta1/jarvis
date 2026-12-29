@@ -1,11 +1,37 @@
-/* OCCHI · CIELO (29 dic): lo stesso posto di AEREO (radar, scheda, foglio); il cielo si gira col dito, come se girasse il telefono */
+/* OCCHI · CIELO (29 dic): lo stesso posto di AEREO (mirino, filo, scheda a sinistra), senza radar; il cielo si gira col telefono o col dito */
 .oc-cielo.notte { background: #04060c; } .oc-cielo.notte.on { pointer-events: auto; }
 .oc-cielo.notte .oc-nt { position: absolute; inset: 0; width: 100%; height: 100%; display: block; touch-action: none; cursor: grab; } .oc-cielo.notte .oc-nt:active { cursor: grabbing; }
-.oc-cielo.notte .oc-radar { pointer-events: none; } .oc-cielo.notte .oc-scheda-a { visibility: hidden; transition: opacity .35s, transform .35s, visibility 0s .35s; } .oc-cielo.notte.agg .oc-scheda-a { visibility: visible; transition: opacity .35s, transform .35s; }
+/* il vetro scuro olografico delle tab (il signore: «tutte queste tab falle in vetro scuro olografico come stiamo usando nell'app»), coi numeri di StileOlo
+   SCURO: fondo .84 davanti a una sezione, luce ciano dall'alto .12 › .03 › .07, bordo di luce .45, bagliore dai bordi .16. Niente sfocatura né righe */
+.oc-cielo.notte .oc-scheda-a, .xr-pannello.ci-pannello { background: linear-gradient(180deg, rgba(var(--cc),.12), rgba(var(--cc),.03) 40%, rgba(var(--cc),.07)), rgba(3,12,16,.84); box-shadow: inset 0 0 0 1px rgba(var(--cc),.45), inset 0 0 18px rgba(var(--cc),.16); border: 0; -webkit-backdrop-filter: none; backdrop-filter: none; }
+/* la scheda è una tab: dritta, coi quattro angoli chiari */
+.oc-cielo.notte .oc-scheda-a { visibility: hidden; border-radius: 0; overflow: visible; transition: opacity .35s, transform .35s, visibility 0s .35s; } .oc-cielo.notte.agg .oc-scheda-a { visibility: visible; transition: opacity .35s, transform .35s; }
+.oc-cielo.notte .oc-scheda-a::before { left: -1px; top: -1px; right: -1px; bottom: -1px; width: auto; pointer-events: none; opacity: .9; --a: #c0fafa; background: linear-gradient(var(--a),var(--a)) 0 0/9px 1.5px, linear-gradient(var(--a),var(--a)) 0 0/1.5px 9px, linear-gradient(var(--a),var(--a)) 100% 0/9px 1.5px, linear-gradient(var(--a),var(--a)) 100% 0/1.5px 9px, linear-gradient(var(--a),var(--a)) 0 100%/9px 1.5px, linear-gradient(var(--a),var(--a)) 0 100%/1.5px 9px, linear-gradient(var(--a),var(--a)) 100% 100%/9px 1.5px, linear-gradient(var(--a),var(--a)) 100% 100%/1.5px 9px; background-repeat: no-repeat; }
+.oc-cielo.notte .oc-scheda-a .tre3::after { display: none; } .oc-cielo.notte .oc-scheda-a .tre3 { margin: 4px 4px 0; height: 88px; }
 .oc-cielo.notte .oc-scheda-a b { display: block; white-space: nowrap; } .oc-cielo.notte .oc-scheda-a em { white-space: nowrap; } .oc-cielo.notte .oc-scheda-a span { white-space: nowrap; }
-.oc-scheda-a:focus-visible, .oc-web li:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
-.oc-web li[data-i] { cursor: pointer; } .oc-web li[data-i]:active { background: rgba(var(--cc),.16); }
+.oc-scheda-a:focus-visible, .ci-pannello button:focus-visible, .ci-segui:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+/* i comandi: il pannello di X-RAY (stesse classi), con due file di tasti. I cerchi degli Occhi restano SEMPRE sotto; lo zoom sta sopra e sparisce solo
+   finché il pannello è aperto */
+.allen.occhi.cielo-on .oc-tasti { display: none; } .cielo-on .oc-zoom { order: 1; } .cielo-on .ci-pannello { order: 2; } .cielo-on .oc-comandi { order: 3; }
+.ci-pannello[hidden], .ci-corpo[hidden], .ci-segui[hidden] { display: none; } .cielo-on .oc-giu:has(.ci-pannello.aperto) .oc-zoom { display: none; }
+.ci-tasti { display: grid; gap: 5px; } .ci-tasti .xr-schede button { flex: 1 1 auto; padding: 0 5px; white-space: nowrap; -webkit-tap-highlight-color: transparent; } .ci-tasti .xr-giu { padding: 0; -webkit-tap-highlight-color: transparent; }
+/* piccola, e mai sopra la scheda (il signore: «le tabelle nn devono sovrapporsi, e falla piu piccola»): quattro righe, il resto scorre */
+.ci-corpo { max-height: min(164px, var(--ci-max, 164px)); scrollbar-width: none; position: relative; align-content: start; } .ci-corpo::-webkit-scrollbar { display: none; }
+.ci-voce { display: flex; align-items: center; gap: 7px; min-width: 0; height: 37px; padding: 0 7px; border-radius: 10px; border: 1px solid rgba(var(--cc),.26); background: rgba(var(--cc),.04); color: #fff; text-align: left; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.ci-voce i { flex: none; width: 8px; height: 8px; border-radius: 50%; background: #fff; transform: scale(var(--l)); box-shadow: 0 0 8px var(--ciano); } .ci-voce span { display: grid; gap: 1px; min-width: 0; }
+.ci-voce b { font: 600 11.5px var(--sans, system-ui); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .ci-voce small, .ci-riga small { font: 700 8px var(--mono); letter-spacing: .5px; color: var(--ciano); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ci-voce.giu { border-color: rgba(255,255,255,.1); background: none; } .ci-voce.giu b { color: rgba(255,255,255,.5); } .ci-voce.giu small { color: rgba(var(--cc),.55); } .ci-voce.giu i { background: none; box-shadow: none; border: 1px solid rgba(255,255,255,.4); box-sizing: border-box; }
+.ci-voce[aria-pressed="true"], .ci-riga[aria-pressed="true"] { border-color: var(--ciano); background: rgba(var(--cc),.18); }
+.ci-righe { display: grid; gap: 5px; } .ci-riga { display: grid; gap: 1px; align-content: center; min-height: 37px; box-sizing: border-box; padding: 3px 10px; border-radius: 10px; border: 1px solid rgba(var(--cc),.16); background: rgba(var(--cc),.04); color: #fff; text-align: left; -webkit-tap-highlight-color: transparent; } button.ci-riga { cursor: pointer; border-color: rgba(var(--cc),.26); }
+.ci-riga b { font: 600 12px var(--sans, system-ui); } .ci-riga.su { border-color: rgba(var(--cc),.7); }
+.ci-corpo canvas.ci-arco { position: static; inset: auto; display: block; width: 100%; height: 78px; } .ci-dati { display: grid; grid-template-columns: 82px minmax(0, 1fr); gap: 3px 8px; margin: 0 2px 1px; align-items: baseline; } .ci-dati dt { font: 700 8px var(--mono); letter-spacing: .8px; color: var(--ciano); } .ci-dati dd { margin: 0; font: 500 12px var(--sans, system-ui); }
+/* il mito e il senso, scritti come i messaggi della chat: il filo di luce a sinistra, l'etichetta, il testo */
+.ci-testi { display: grid; gap: 11px; padding: 2px 4px 3px; } .ci-testi p { margin: 0; padding: 1px 0 1px 12px; border-left: 2px solid rgba(var(--cc),.9); font-size: 13px; line-height: 1.38; } .ci-testi small { display: block; margin-bottom: 3px; font: 700 8.5px var(--mono); letter-spacing: 1.4px; color: var(--ciano); }
+.ci-vuoto { margin: 0; padding: 18px 6px; text-align: center; font-size: 13.5px; color: rgba(255,255,255,.75); }
+/* SEGUI: compare quando il cielo è girato a mano, lo riporta dove punta il telefono */
+.ci-segui { position: absolute; right: 20px; bottom: 100%; margin-bottom: 4px; width: 44px; padding: 0; border: 0; background: none; display: grid; justify-items: center; gap: 4px; color: var(--ciano); font: 700 7px var(--mono); letter-spacing: .5px; cursor: pointer; animation: ocSu .2s ease-out both; }
+.ci-segui i { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; border: 1px solid var(--ciano); background: rgba(3,9,11,.7); box-shadow: 0 0 12px rgba(var(--cc),.35); } .ci-segui svg { width: 18px; height: 18px; }
 /* con CIELO le icone sono otto: gli stessi cerchi, solo più vicini, e la scritta un punto più piccola */
 .oc-comandi:has(> :nth-child(8)) { gap: 0 !important; } .oc-comandi:has(> :nth-child(8)) .oc-ico { width: 44px !important; font-size: 7px; letter-spacing: .2px; }
-/* la voce di JARVIS quando dice una frase intera */
-.voce-mock.lunga { background: rgba(4,9,12,.95); white-space: normal; width: 336px; box-sizing: border-box; border-radius: 16px; line-height: 1.4; text-align: left; }
+/* quello che dice JARVIS (solo nella prova: nell'app lo dice a voce): sotto la testata e accanto alla scheda, mai sopra le tabelle */
+.voce-mock.cielo { left: 176px; right: 14px; top: 130px; width: auto; box-sizing: border-box; white-space: normal; padding: 8px 11px; border: 0; border-radius: 0; font-size: 11.5px; line-height: 1.4; text-align: left; transform: translateY(-6px); background: linear-gradient(180deg, rgba(var(--cc),.12), rgba(var(--cc),.03) 40%, rgba(var(--cc),.07)), rgba(3,12,16,.84); box-shadow: inset 0 0 0 1px rgba(var(--cc),.45), inset 0 0 18px rgba(var(--cc),.16); } .voce-mock.cielo.su { transform: none; }
