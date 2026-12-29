@@ -9,7 +9,7 @@ t.build_configurations.each do |c|
   c.build_settings.merge!(
     'PRODUCT_BUNDLE_IDENTIFIER' => 'it.discosizer.dito', 'PRODUCT_NAME' => 'Dito', 'GENERATE_INFOPLIST_FILE' => 'YES',
     'CODE_SIGN_STYLE' => 'Manual', 'CODE_SIGN_IDENTITY' => '-', 'CODE_SIGN_IDENTITY[sdk=iphonesimulator*]' => '-', 'DEVELOPMENT_TEAM' => '',
-    'SDKROOT' => 'iphoneos', 'SUPPORTED_PLATFORMS' => 'iphonesimulator iphoneos', 'TARGETED_DEVICE_FAMILY' => '1', 'CLANG_ENABLE_OBJC_ARC' => 'YES',
+    'SDKROOT' => 'iphoneos', 'SUPPORTED_PLATFORMS' => 'iphonesimulator iphoneos', 'TARGETED_DEVICE_FAMILY' => '1,2', 'CLANG_ENABLE_OBJC_ARC' => 'YES',
     'CLANG_ENABLE_MODULES' => 'YES', 'USES_XCTRUNNER' => 'YES', 'ONLY_ACTIVE_ARCH' => 'YES', 'IPHONEOS_DEPLOYMENT_TARGET' => '17.0',
     'LD_RUNPATH_SEARCH_PATHS' => ['$(inherited)', '@executable_path/Frameworks', '@loader_path/Frameworks']
   )
