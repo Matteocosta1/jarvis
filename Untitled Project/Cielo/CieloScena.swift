@@ -235,8 +235,10 @@ final class ScenaCielo {
     private(set) var pronta = false
     private(set) var sel: Astro?
     private(set) var guida: Astro?
-    /// L'agganciato l'ha scelto lui: resta anche se non è al centro.
+    /// L'agganciato l'ha scelto lui: resta anche se non è al centro, finché non se ne allontana.
     private(set) var fisso = false
+    /// Quanto gli è arrivato vicino il centro da quando l'ha scelto (gradi).
+    private var scarto = 180.0
     /// POSIZIONE o MITO aperti: l'agganciato non cambia.
     private(set) var fermo = false
     /// Con un elenco aperto si aggancia solo quella specie.
@@ -586,7 +588,7 @@ final class ScenaCielo {
     func aggancia(_ m: Astro) -> Astro {
         guida = nil; volo = nil; daAllineare = nil
         imposta(m, conSuono: true)
-        fisso = true; agganciata = true
+        fisso = true; scarto = 180; agganciata = true
         return m
     }
     /// Con la bussola una freccia dice da che parte girarsi; a mano il cielo ci va da solo. Falso: adesso è sotto l'orizzonte.
@@ -608,7 +610,7 @@ final class ScenaCielo {
     private func arriva(_ a: Astro) {
         guida = nil; volo = nil
         imposta(a, conSuono: true)
-        fisso = true; agganciata = true
+        fisso = true; scarto = 180; agganciata = true
         ascolti.arrivato(a)
     }
     /// «Che stella è?» a cielo acceso: l'agganciato, se è della specie giusta; se no il più vicino al centro.
@@ -637,7 +639,7 @@ final class ScenaCielo {
     /// Un elenco aperto: si aggancia solo quella specie.
     func filtra(_ q: SpecieAstro?) { solo = q; cand = nil; if q != nil { fisso = false } }
     /// POSIZIONE o MITO aperti: l'agganciato resta quello.
-    func tieni(_ b: Bool) { fermo = b; if b, sel != nil { fisso = true } }
+    func tieni(_ b: Bool) { fermo = b; if b, sel != nil { fisso = true; scarto = 180 } }
 
     // MARK: Allineare la bussola
 
@@ -663,7 +665,7 @@ final class ScenaCielo {
         if let t = tel { tel = GiroCamera(vettore: V3(0, 0, -storta * MotoreCielo.G)) * t }
         daAllineare = nil; guida = nil
         imposta(a, conSuono: true)
-        fisso = true; agganciata = true
+        fisso = true; scarto = 180; agganciata = true
         ascolti.allineato(a)
     }
 
@@ -729,6 +731,17 @@ final class ScenaCielo {
         }
     }
 
+    /// Quello scelto da lui resta: toccato al bordo dello schermo non scappa subito a quello al centro. Lo lascia quando ci si allontana di otto gradi
+    /// da dove l'ha preso (dodici dal centro, se ci è passato), o quando esce dallo schermo.
+    private func tiene(_ s: Astro) -> Bool {
+        guard let v = vettore(s), v.z >= -0.02 else { return false }
+        let a = MotoreCielo.angolo(cam.F, v), z = cam.fov / 71, figura = s.specie == .costellazione
+        scarto = min(scarto, a)
+        if a > max((figura ? 24 : 12) * z, scarto + 8 * z) { return false }
+        if case .costellazione(let k) = s { return segmenti(k).contains { distanza(P2(W / 2, H / 2), $0) < P2(W, H).lungo / 2 } }
+        guard let p = punto(v) else { return false }
+        return p.x > -24 && p.x < W + 24 && p.y > -24 && p.y < H + 24
+    }
     private func aggancio() {
         if !pronta, ora - tLuce >= 0.46 {
             pronta = true
@@ -742,10 +755,7 @@ final class ScenaCielo {
         }
         // quello al centro diventa l'agganciato, se ci resta un attimo
         if guida == nil, volo == nil, !fermo, daAllineare == nil {
-            if fisso, let s = sel {
-                let v = vettore(s)
-                if v == nil || v!.z < -0.02 || MotoreCielo.angolo(cam.F, v!) > (s.specie == .costellazione ? 24 : 12) * cam.fov / 71 { fisso = false }
-            }
+            if fisso, let s = sel { fisso = tiene(s) }
             if !fisso {
                 let m = migliore(nil, solo.map { .solo($0) } ?? .tutto)
                 if m != cand { cand = m; candDa = ora }

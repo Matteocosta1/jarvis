@@ -25,7 +25,10 @@ const MOVIMENTI = new Set(["tira", "pila", "bordo", "aggancio", "alta", "alta-vi
 // controllate sul viso, quelle scartate) e «-calore» (le immagini, quelle col telefono caldo; sezioni = il calore più alto, 0–3)
 // 16.0 (35) (23 dic, MARK XVI): la schermata nuova: le icone, i cinque cerchi, un cerchio che si apre, la ruota, il rullo dei nomi
 const ammessa = (m: string) => MOVIMENTI.has(m) || /^rec-[a-z]{1,12}$/.test(m) || /^palco-(icone|cerchi|cerchio|ruota|rullo)$/.test(m) ||
-  /^xray-(selfie|corpo)-(disegno|camera|lavoro|nomi|mani|persone|aggancio|viso|ritardo|profondita|scartate|calore)$/.test(m);
+  /^xray-(selfie|corpo)-(disegno|camera|lavoro|nomi|mani|persone|aggancio|viso|ritardo|profondita|scartate|calore)$/.test(m) ||
+  // 16.0 (1) (29 dic, CIELO negli Occhi): quanto ci mette ad aprirsi (sezioni = 1 con la bussola, 0 a mano) e ogni 10 secondi di cielo in movimento
+  // il disegno (i fotogrammi arrivati e persi) e il lavoro (persi = quelli in cui l'app ha lavorato più di 4 ms, buco = il più lungo)
+  /^cielo-(apertura|(mano|telefono)-(disegno|lavoro))$/.test(m);
 const intero = (v: unknown, max: number) => { const n = Math.round(Number(v)); return Number.isFinite(n) ? Math.max(0, Math.min(max, n)) : null; };
 
 Deno.serve(async (req) => {

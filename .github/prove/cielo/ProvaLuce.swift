@@ -37,10 +37,13 @@ enum ProvaLuce {
         }
     }
 
+    /// A parte, in una funzione che non aspetta: dentro una «async» Xcode sceglie l'altra makeLibrary, quella che aspetta.
+    private static func compila(_ s: any MTLDevice) throws { _ = try s.makeLibrary(source: LuceCielo.programma, options: nil) }
+
     static func tutte(_ d: DatiCielo, _ dove: String) async {
         guard let s = MTLCreateSystemDefaultDevice(), let coda = s.makeCommandQueue() else { print("  qui non c'è una scheda grafica: saltata"); return }
         print("  scheda grafica: \(s.name)")
-        do { _ = try s.makeLibrary(source: LuceCielo.programma, options: nil) } catch { v("il programma si compila", false, error); return }
+        do { try compila(s) } catch { v("il programma si compila", false, error); return }
         let inizio = Date()
         guard let g = GraficaCielo(s, d, scala: 2) else { v("la scheda grafica si prepara", false); return }
         print("  preparata in \(Int(Date().timeIntervalSince(inizio) * 1000)) ms, con \(g.lettere.posti.map(\.count)) lettere")

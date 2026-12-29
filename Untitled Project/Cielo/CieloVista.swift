@@ -258,6 +258,11 @@ final class SchermoCielo: UIView, UIGestureRecognizerDelegate {
         default: break
         }
     }
+    /// Sul Mac due dita sul trackpad girano il cielo; se ci sono altre sezioni aperte girano quelle, come dappertutto (TrackpadSezioni).
+    override func gestureRecognizerShouldBegin(_ g: UIGestureRecognizer) -> Bool {
+        if g is UIPanGestureRecognizer, g.numberOfTouches == 0, let p = Regia.condivisa.pila, p.vicina(di: p.davanti, passo: 1, salta: Pagine.condivisa.in3V) != nil { return false }
+        return super.gestureRecognizerShouldBegin(g)
+    }
     func gestureRecognizer(_ g: UIGestureRecognizer, shouldRecognizeSimultaneouslyWith altro: UIGestureRecognizer) -> Bool {
         g.view === self && altro.view === self && !(g is UITapGestureRecognizer) && !(altro is UITapGestureRecognizer)
     }
