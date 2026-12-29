@@ -587,6 +587,7 @@ jobs:
           [ -f /tmp/tocco/spia.log ] && { mkdir -p /tmp/esiti-interrotto; mv /tmp/tocco/* /tmp/esiti-interrotto/; }      # fermato a metà
           for D in /tmp/esiti-*; do [ -d "$D" ] || continue; n=$(basename "$D" | sed 's/^esiti-//'); mkdir -p "esiti/$n"
             cp "$D"/robot.log "$D"/foto-*.jpg esiti/$n/ 2>/dev/null || true
+            mkdir -p "esiti/$n/censimenti"; cp "$D"/censimento-*.json "esiti/$n/censimenti/" 2>/dev/null || true
             if [ -f "$D/spia.log" ]; then grep -E "^[0-9.]+ (E|I|R|V) " "$D/spia.log" > "esiti/$n/esiti.txt" || true; gzip -c "$D/spia.log" > "esiti/$n/spia.log.gz"; fi
           done
           for f in ~/Library/Logs/DiagnosticReports/*Untitled* ~/Library/Logs/DiagnosticReports/*JARVIS* ~/Library/Logs/DiagnosticReports/*arvis*; do [ -f "$f" ] && head -c 60000 "$f" > "esiti/crash-$(basename "$f").txt"; done || true
