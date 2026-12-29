@@ -35,3 +35,55 @@
 241.9983 E {"dopo-un-secondo":"Betelgeuse","dove":[184.5,450.69999999999999],"nome":"Betelgeuse","ok":true,"preso":"Betelgeuse","prova":"cielo-nome"}
 244.0495 E {"dopo-un-secondo":"Aldebaran","dove":[310.10000000000002,259],"nome":"Aldebaran","ok":true,"preso":"Aldebaran","prova":"cielo-nome"}
 247.0315 E {"dopo-un-secondo":"Polluce","dove":[287.30000000000001,437.10000000000002],"nome":"Polluce","ok":true,"preso":"Polluce","prova":"cielo-nome"}
+250.6262 E {"dopo-un-secondo":"Alpherg","dove":[231.30000000000001,439.60000000000002],"nome":"Alpherg","ok":true,"preso":"Alpherg","prova":"cielo-nome"}
+252.6868 E {"dopo-un-secondo":"Ariete","dove":[193.90000000000001,291.60000000000002],"nome":"Ariete","ok":true,"preso":"Ariete","prova":"cielo-nome"}
+254.7282 E {"dopo-un-secondo":"Hamal","dove":[203.19999999999999,301.80000000000001],"nome":"Hamal","ok":true,"preso":"Hamal","prova":"cielo-nome"}
+257.6732 E {"dopo-un-secondo":"Polare","dove":[214.40000000000001,425.69999999999999],"nome":"Polare","ok":true,"preso":"Polare","prova":"cielo-nome"}
+259.6784 E {"dopo-un-secondo":"Orsa Minore","dove":[212,510.5],"nome":"Orsa Minore","ok":true,"preso":"Orsa Minore","prova":"cielo-nome"}
+261.6931 E {"dopo-un-secondo":"Giraffa","dove":[214.59999999999999,152.69999999999999],"nome":"Giraffa","ok":true,"preso":"Giraffa","prova":"cielo-nome"}
+264.6883 E {"dopo-un-secondo":"Schedar","dove":[196.69999999999999,361.60000000000002],"nome":"Schedar","ok":true,"preso":"Schedar","prova":"cielo-nome"}
+266.7715 E {"dopo-un-secondo":"Cassiopea","dove":[297.19999999999999,322.89999999999998],"nome":"Cassiopea","ok":true,"preso":"Cassiopea","prova":"cielo-nome"}
+268.8308 E {"dopo-un-secondo":"Caph","dove":[288.60000000000002,401.39999999999998],"nome":"Caph","ok":true,"preso":"Caph","prova":"cielo-nome"}
+269.9923 E {"a":220,"campo":31.800000000000001,"da":80,"ok":true,"prova":"cielo-pizzico","spostato":0,"zoom-dopo":2.5,"zoom-prima":1}
+271.1416 E {"a":90,"campo":70.299999999999997,"da":230,"ok":true,"prova":"cielo-pizzico","spostato":0,"zoom-dopo":1,"zoom-prima":2.5}
+272.2555 E {"a":260,"campo":38.299999999999997,"da":120,"ok":true,"prova":"cielo-pizzico","spostato":0,"zoom-dopo":2.1000000000000001,"zoom-prima":1}
+273.4397 E {"a":60,"campo":95.900000000000006,"da":200,"ok":true,"prova":"cielo-pizzico","spostato":0,"zoom-dopo":0.59999999999999998,"zoom-prima":2.1000000000000001}
+274.9714 E {"campo":109.90000000000001,"ok":true,"prova":"cielo-tasto-zoom","tasto":"0,5","zoom":0.5}
+275.9981 E {"campo":39.299999999999997,"ok":true,"prova":"cielo-tasto-zoom","tasto":"2","zoom":2}
+276.9981 E {"campo":26.699999999999999,"ok":true,"prova":"cielo-tasto-zoom","tasto":"3","zoom":3}
+278.0048 E {"campo":71,"ok":true,"prova":"cielo-tasto-zoom","tasto":"1","zoom":1}
+278.4260 E {"atteso-ms":16.670000000000002,"fotogrammi":5739,"fra-uno-e-l-altro-99-ms":35.07,"fra-uno-e-l-altro-meta-ms":16.670000000000002,"lavoro-99-ms":18.77,"lavoro-max-ms":70.659999999999997,"lavoro-meta-ms":0.82999999999999996,"ok":true,"prova":"cielo-lavoro-dito"}
+279.7744 E {"cerchi":7,"cerchi-da":757.79999999999995,"cima":592.29999999999995,"dentro":true,"dove":"chiuso","ok":true,"prova":"cielo-posti","scheda-fino-a":336,"tasti":7,"ultima-cella":737.29999999999995}
+280.5511 E {"ms":0,"ok":true,"prova":"cielo-tasto","tasto":"Stelle","voci":12}
+280.9888 E {"cerchi":7,"cerchi-da":757.79999999999995,"cima":490.30000000000001,"dentro":true,"dove":"Stelle","ok":true,"prova":"cielo-posti","scheda-fino-a":336,"tasti":7,"ultima-cella":735.29999999999995}
+280.9891 E {"dove":"Stelle","ok":true,"prova":"cielo-celle","senza-nome":[[11,764,44,44]]}
+281.7641 E {"ms":0,"ok":true,"prova":"cielo-tasto","tasto":"Pianeti","voci":9}
+282.1877 E {"cerchi":7,"cerchi-da":757.79999999999995,"cima":532.29999999999995,"dentro":true,"dove":"Pianeti","ok":true,"prova":"cielo-posti","scheda-fino-a":336,"tasti":7,"ultima-cella":735.29999999999995}
+282.1882 E {"dove":"Pianeti","ok":true,"prova":"cielo-celle","senza-nome":[[11,764,44,44]]}
+282.9405 E {"ms":0,"ok":true,"prova":"cielo-tasto","tasto":"Satelliti","voci":8}
+283.3500 E {"cerchi":7,"cerchi-da":757.79999999999995,"cima":489.30000000000001,"dentro":true,"dove":"Satelliti","ok":true,"prova":"cielo-posti","scheda-fino-a":336,"tasti":7,"ultima-cella":748}
+283.3505 E {"dove":"Satelliti","ok":true,"prova":"cielo-celle","senza-nome":[[11,764,44,44]]}
+284.1230 E {"ms":0,"ok":true,"prova":"cielo-tasto","tasto":"Costellazioni","voci":21}
+284.5946 E {"cerchi":7,"cerchi-da":757.79999999999995,"cima":489.30000000000001,"dentro":true,"dove":"Costellazioni","ok":true,"prova":"cielo-posti","scheda-fino-a":336,"tasti":7,"ultima-cella":748}
+284.5948 E {"dove":"Costellazioni","ok":true,"prova":"cielo-celle","senza-nome":[[11,764,44,44]]}
+285.3457 E {"ms":0,"ok":true,"prova":"cielo-tasto","tasto":"Eventi","voci":6}
+285.6825 E {"cerchi":7,"cerchi-da":757.79999999999995,"cima":489.30000000000001,"dentro":true,"dove":"Eventi","ok":true,"prova":"cielo-posti","scheda-fino-a":336,"tasti":7,"ultima-cella":748}
+285.6827 E {"dove":"Eventi","ok":true,"prova":"cielo-celle","senza-nome":[[11,764,44,44]]}
+286.4663 E {"ms":0,"ok":true,"prova":"cielo-tasto","tasto":"Posizione","voci":0}
+286.8582 E {"cerchi":7,"cerchi-da":757.79999999999995,"cima":535.70000000000005,"dentro":true,"dove":"Posizione","ok":true,"prova":"cielo-posti","scheda-fino-a":336,"tasti":7,"ultima-cella":610.70000000000005}
+286.8584 E {"dove":"Posizione","ok":true,"prova":"cielo-celle","senza-nome":[[11,764,44,44]]}
+287.6166 E {"ms":0,"ok":true,"prova":"cielo-tasto","tasto":"Mito","voci":0}
+288.0526 E {"cerchi":7,"cerchi-da":757.79999999999995,"cima":539.29999999999995,"dentro":true,"dove":"Mito","ok":true,"prova":"cielo-posti","scheda-fino-a":336,"tasti":7,"ultima-cella":614.29999999999995}
+288.0532 E {"dove":"Mito","ok":true,"prova":"cielo-celle","senza-nome":[[11,764,44,44]]}
+288.7639 E {"ms":0,"ok":true,"prova":"cielo-richiude"}
+290.0049 E {"giu-ms":0,"ok":true,"prova":"cielo-freccia","su-ms":0}
+291.1863 E {"aperto":true,"ok":true,"pieno":"satelliti","prova":"cielo-corsa","tasto":"satelliti","voci":8}
+292.3218 E {"agganciato":"Orione","aperto":true,"dove":"fra due tasti","ok":true,"prova":"cielo-spazi"}
+293.2714 E {"agganciato":"Orione","aperto":true,"dove":"fra le due file","ok":true,"prova":"cielo-spazi"}
+294.2371 E {"agganciato":"Orione","aperto":false,"dove":"sopra il primo","ok":true,"prova":"cielo-spazi"}
+294.8445 E {"agganciato":"Orione","aperto":true,"dove":"accanto alla freccia","ok":true,"prova":"cielo-spazi"}
+298.4640 E {"aperto":508.30000000000001,"attesa-ms":0,"chiuso":582.29999999999995,"ok":true,"prova":"cielo-di-corsa","riaperto":529.29999999999995,"richiuso":582.29999999999995}
+300.6226 E {"aperto":525.70000000000005,"attesa-ms":10,"chiuso":582.29999999999995,"ok":true,"prova":"cielo-di-corsa","riaperto":529.29999999999995,"richiuso":582.29999999999995}
+302.8003 E {"aperto":525.70000000000005,"attesa-ms":30,"chiuso":582.29999999999995,"ok":true,"prova":"cielo-di-corsa","riaperto":529.29999999999995,"richiuso":582.29999999999995}
+304.9640 E {"aperto":525.70000000000005,"attesa-ms":60,"chiuso":582.29999999999995,"ok":true,"prova":"cielo-di-corsa","riaperto":529.29999999999995,"richiuso":582.29999999999995}
+307.1570 E {"aperto":525.70000000000005,"attesa-ms":100,"chiuso":582.29999999999995,"ok":true,"prova":"cielo-di-corsa","riaperto":529.29999999999995,"richiuso":582.29999999999995}
