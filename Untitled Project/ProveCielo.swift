@@ -1007,8 +1007,8 @@ extension RegistaTocco {
 
     /// Una notifica mentre guarda il cielo: arriva sopra e il cielo va avanti; toccata, JARVIS la ripete e il cielo resta com'era.
     private func notifica() async {
-        guard let g = ganci, let s = scena, let r = regia, let w = FasciaAlta.finestra else { return }
-        let centroNotifiche = UNUserNotificationCenter.current(), W = Double(w.bounds.width)
+        guard let g = ganci, let s = scena, let r = regia else { return }
+        let centroNotifiche = UNUserNotificationCenter.current()
         let stato = await centroNotifiche.notificationSettings().authorizationStatus
         guard stato == .authorized else { esito("cielo-notifica", ["ok": false, "errore": "notifiche non permesse", "stato": stato.rawValue]); return }
         func manda(_ testo: String) async {
@@ -1037,8 +1037,7 @@ extension RegistaTocco {
         let prima = nomeScelto()
         Self.fermoMax = 0
         await manda("Sir, tocchi questa notifica di prova.")
-        await dormi(1.9)
-        await comanda(["dita": [[[0.0, W / 2, 84.0], [0.06, W / 2, 84.0]]]])                // il dito va sull'avviso di iOS, non sull'app
+        await comanda(["notifica": 8], attesa: 25)                                          // aspetta l'avviso di iOS e lo tocca (29 dic: a tempo fisso a volte arrivava prima lui)
         let letta = await attendi(6) { g.jarvis.fase == .parlo || g.jarvis.messaggi.last?.testo.contains("notifica di prova") == true }
         await dormi(0.6)
         await comanda(["foto": "cielo-15-notifica-toccata"])

@@ -201,6 +201,13 @@ static void scorri(id<XCUIElementSnapshot> n, int livello, NSMutableArray *righe
             if (c[@"dita"]) esito = [self gesto:c[@"dita"]];
             else if (c[@"avvisi"]) esito = [self avvisi];
             else if (c[@"censimento"]) esito = [self censimento:c[@"censimento"]];
+            else if (c[@"notifica"]) {              // l'avviso di iOS in cima allo schermo: lo aspetta e lo tocca
+                XCUIElement *n = _molla.otherElements[@"NotificationShortLookView"].firstMatch;
+                BOOL ce = [n waitForExistenceWithTimeout:[c[@"notifica"] doubleValue]];
+                segna([NSString stringWithFormat:@"avviso di iOS %@", ce ? @"toccato" : @"mai visto"]);
+                if (ce) { CGRect r = n.frame; [[[_molla coordinateWithNormalizedOffset:CGVectorMake(0, 0)] coordinateWithOffset:CGVectorMake(CGRectGetMidX(r), CGRectGetMidY(r))] tap]; }
+                esito = ce ? @"fatto" : @"mai visto";
+            }
             else if (c[@"casa"]) {                  // esce dall'app col tasto Home, aspetta, la riporta davanti
                 [XCUIDevice.sharedDevice pressButton:XCUIDeviceButtonHome];
                 [NSThread sleepForTimeInterval:[c[@"casa"] doubleValue]];

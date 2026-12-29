@@ -179,6 +179,7 @@ final class RegistaTocco: NSObject, ObservableObject {
         return s.joined(separator: " ")
     }
 
+    private var ultimoScarico = 0.0
     @objc private func passo(_ l: CADisplayLink) {
         fotogrammi += 1
         let ora = CACurrentMediaTime()
@@ -186,6 +187,7 @@ final class RegistaTocco: NSObject, ObservableObject {
         if ultimoFotogramma > 0 { Self.fermoMax = max(Self.fermoMax, ora - ultimoFotogramma) }
         ultimoFotogramma = ora
         for r in BattitoPrincipale.solo.batte() { segna("B", r) }
+        if ora - ultimoScarico > 3 { ultimoScarico = ora; scarica() }                      // se si ferma tutto, la spia dice dove (29 dic, sull'iPad non lo diceva)
         if Self.guardaTab, let g = ganci {
             let q = TabDaParte.condivise
             Self.strisce.append((t: ora, alta: q.alta, bassa: q.bassa, via: q.viaBassa, viva: g.palco.ruota.vivo))
