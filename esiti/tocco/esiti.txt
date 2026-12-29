@@ -95,3 +95,17 @@
 932.2099 E {"dopo-un-secondo":"Idra","dove":[307.39999999999998,327],"nome":"Procione","ok":false,"preso":"Idra","prova":"cielo-tocca"}
 933.7504 R dita mai arrivate (34)
 942.5528 E {"dopo-un-secondo":"Cancro","dove":[285.19999999999999,325.69999999999999],"nome":"Castore","ok":false,"preso":"Cancro","prova":"cielo-tocca"}
+944.1103 R dita mai arrivate (35)
+953.1897 E {"dopo-un-secondo":"Cancro","dove":[290.89999999999998,325.80000000000001],"nome":"Polluce","ok":false,"preso":"Cancro","prova":"cielo-tocca"}
+954.7237 R dita mai arrivate (36)
+963.4718 E {"dopo-un-secondo":"Orione","dove":[283.39999999999998,325.69999999999999],"nome":"Bellatrix","ok":false,"preso":"Orione","prova":"cielo-tocca"}
+964.9918 R dita mai arrivate (37)
+973.9064 E {"dopo-un-secondo":"Toro","dove":[243.40000000000001,327.60000000000002],"nome":"Alcione","ok":false,"preso":"Toro","prova":"cielo-tocca"}
+975.4126 R dita mai arrivate (38)
+984.3097 E {"dopo-un-secondo":"Leone","dove":[284.69999999999999,466.89999999999998],"nome":"Giove","ok":false,"preso":"Leone","prova":"cielo-tocca"}
+985.8694 R dita mai arrivate (39)
+994.7399 E {"dopo-un-secondo":"Balena","dove":[275,465.30000000000001],"nome":"Saturno","ok":false,"preso":"Balena","prova":"cielo-tocca"}
+994.7621 E {"nome":"Marte","ok":true,"prova":"cielo-tocca","saltata":"sotto l'orizzonte"}
+994.7628 E {"nome":"Luna","ok":true,"prova":"cielo-tocca","saltata":"sotto l'orizzonte"}
+997.5174 R dita mai arrivate (40)
+1006.4069 E {"dopo-un-secondo":"Orione","dove":[356.19999999999999,549.10000000000002],"nome":"Rigel","ok":false,"preso":"Orione","prova":"cielo-nome"}

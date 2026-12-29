@@ -1,5 +1,5 @@
-total 15888
-drwxr-xr-x  83 runner  wheel    2656 Dec 29 22:04 .
+total 16048
+drwxr-xr-x  84 runner  wheel    2688 Dec 29 22:05 .
 drwxrwxrwt  19 root    wheel     608 Dec 29 22:03 ..
 -rw-r--r--   1 runner  wheel   11820 Dec 29 21:58 censimento-allenatore.json
 -rw-r--r--   1 runner  wheel   14745 Dec 29 21:56 censimento-app.json
@@ -38,6 +38,7 @@ drwxrwxrwt  19 root    wheel     608 Dec 29 22:03 ..
 -rw-r--r--   1 runner  wheel   15968 Dec 29 21:57 censimento-vitals.json
 -rw-r--r--   1 runner  wheel   11283 Dec 29 21:56 censimento-wiretap.json
 -rw-r--r--   1 runner  wheel   79808 Dec 29 21:58 foto-cielo-1-aperto.jpg
+-rw-r--r--   1 runner  wheel   79808 Dec 29 22:05 foto-cielo-2-toccato.jpg
 -rw-r--r--   1 runner  wheel  189681 Dec 29 21:55 foto-inizio.jpg
 -rw-r--r--   1 runner  wheel  112621 Dec 29 21:58 foto-sezione-allenatore.jpg
 -rw-r--r--   1 runner  wheel  246206 Dec 29 21:56 foto-sezione-app.jpg
@@ -81,4 +82,4 @@ drwxrwxrwt  19 root    wheel     608 Dec 29 22:03 ..
 -rw-r--r--   1 runner  wheel   79808 Dec 29 21:59 foto-sordo-5.jpg
 -rw-r--r--   1 runner  wheel      17 Dec 29 21:49 prove.txt
 -rw-r--r--   1 runner  wheel    1135 Dec 29 21:57 robot.log
--rw-r--r--   1 runner  wheel   41910 Dec 29 22:04 spia.log
+-rw-r--r--   1 runner  wheel   43194 Dec 29 22:05 spia.log
