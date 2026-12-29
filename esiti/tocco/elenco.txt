@@ -1,7 +1,6 @@
-total 2432
-drwxr-xr-x  16 runner  wheel     512 Dec 29 22:55 .
-drwxrwxrwt  20 root    wheel     640 Dec 29 22:42 ..
--rw-r--r--   1 runner  wheel      63 Dec 29 22:55 cmd-473.json
+total 2424
+drwxr-xr-x  15 runner  wheel     480 Dec 29 22:56 .
+drwxrwxrwt  20 root    wheel     640 Dec 29 22:55 ..
 -rw-r--r--   1 runner  wheel   10650 Dec 29 22:40 controllo-blocchi.txt
 -rw-r--r--   1 runner  wheel  189469 Dec 29 22:40 foto-inizio.jpg
 -rw-r--r--   1 runner  wheel   55188 Dec 29 22:42 foto-raggi-campione.jpg
@@ -14,4 +13,4 @@ drwxrwxrwt  20 root    wheel     640 Dec 29 22:42 ..
 -rw-r--r--   1 runner  wheel  147910 Dec 29 22:46 foto-sordo-5.jpg
 -rw-r--r--   1 runner  wheel      67 Dec 29 22:38 prove.txt
 -rw-r--r--   1 runner  wheel     619 Dec 29 22:40 robot.log
--rw-r--r--   1 runner  wheel   73664 Dec 29 22:55 spia.log
+-rw-r--r--   1 runner  wheel   74174 Dec 29 22:56 spia.log
