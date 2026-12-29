@@ -1,6 +1,6 @@
 total 3512
 drwxr-xr-x  18 runner  wheel     576 Dec 29 23:43 .
-drwxrwxrwt  21 root    wheel     672 Dec 29 23:43 ..
+drwxrwxrwt  22 root    wheel     704 Dec 29 23:44 ..
 -rw-r--r--   1 runner  wheel       3 Dec 29 23:41 bloccato.txt
 -rw-r--r--   1 runner  wheel   13817 Dec 29 23:42 censimento-cielo-altri.json
 -rw-r--r--   1 runner  wheel   14119 Dec 29 23:41 censimento-cielo-riapre.json
