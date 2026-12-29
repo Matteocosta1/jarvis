@@ -9,6 +9,8 @@ import ImageIO
 // fotografie. La chiama ProvaCielo.swift, alla fine.
 enum ProvaLuce {
     static var bene = 0, male = 0
+    /// Quanto ha lavorato la scheda grafica, un fotogramma dopo l'altro (millesimi).
+    static var gpu: [Double] = []
     static func v(_ che: String, _ ok: Bool, _ dato: Any = "") { if ok { bene += 1 } else { male += 1; print("  ✗ \(che) → \(dato)") } }
 
     /// Un fotogramma vero, letto punto per punto (blu, verde, rosso, quanto copre).
@@ -65,6 +67,7 @@ enum ProvaLuce {
             e.endEncoding()
             b.commit()
             b.waitUntilCompleted()
+            gpu.append((b.gpuEndTime - b.gpuStartTime) * 1000)
             if let x = b.error { v("il fotogramma si disegna", false, x); return nil }
             var o = [UInt8](repeating: 0, count: W * H * 4)
             tela.getBytes(&o, bytesPerRow: W * 4, from: MTLRegionMake2D(0, 0, W, H), mipmapLevel: 0)
@@ -106,6 +109,13 @@ enum ProvaLuce {
         let giorno = await mano(sera - 9.5 * 3600e3)
         giorno.accendi(); giorno.s.vai(180, 30); giorno.passa(1)
         _ = foto(giorno, "6-giorno")
+
+        // quanto pesa alla grandezza vera di un iPhone Pro (1179 × 2556): il fotogramma più carico, tutto il cielo disegnato e l'orizzonte
+        a.s.campo = 71; a.s.vai(135, 20); a.passa(1.2)
+        gpu = []
+        for _ in 0..<40 { let c = a.s; _ = scatta(c.W, c.H, c.vista(scala: 3), c.pennello.forme, c.dietro, c.sotto, c.terra, tutto: true, scala: 3) }
+        let g3 = gpu.sorted()
+        if g3.count > 20 { print(String(format: "  la scheda grafica, a 1179 × 2556: metà dei fotogrammi in %.2f ms, il più lungo %.2f ms (a 120 Hz ce ne sono 8,33)", g3[g3.count / 2], g3.last!)) }
 
         // gli ologrammi della scheda
         var o = OlogrammaAstro(dati: d)
