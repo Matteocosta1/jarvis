@@ -1,0 +1,15 @@
+    0.05  partita · schermo (184.0, 224.0) · watchOS 11.5
+    4.09  avvio, dopo 4 s: fermo al massimo 555.2 ms, memoria 35.2 MB
+    8.10  avvio, dopo 8 s: fermo al massimo 91.6 ms, memoria 35.6 MB
+   12.12  avvio, dopo 12 s: fermo al massimo 81.3 ms, memoria 35.7 MB
+   16.19  avvio, dopo 16 s: fermo al massimo 162.2 ms, memoria 36.0 MB
+   20.33  avvio, dopo 20 s: fermo al massimo 296.9 ms, memoria 36.8 MB
+   24.44  avvio, dopo 24 s: fermo al massimo 214.2 ms, memoria 37.2 MB
+   35.32  nessuno ha fotografato principale
+   45.75  bene  Briefing: davanti Briefing, chiusa - · fermo: apre 278.3 ms, aperta 17.8 ms, chiude 104.6 ms · memoria 41.8 MB
+   52.52  bene  Meteo: davanti Meteo, chiusa - · fermo: apre 165.9 ms, aperta 0.3 ms, chiude 78.4 ms · memoria 42.7 MB
+   59.37  bene  Email: davanti Email, chiusa - · fermo: apre 160.3 ms, aperta 0.2 ms, chiude 71.3 ms · memoria 43.4 MB
+   66.16  bene  Spesa: davanti Spesa, chiusa - · fermo: apre 213.0 ms, aperta 0.7 ms, chiude 61.5 ms · memoria 44.0 MB
+   73.33  bene  Diario: davanti Diario, chiusa - · fermo: apre 114.5 ms, aperta 0.2 ms, chiude 70.8 ms · memoria 44.3 MB
+   80.27  bene  Sonno: davanti Sonno, chiusa - · fermo: apre 152.0 ms, aperta 5.9 ms, chiude 101.7 ms · memoria 44.3 MB
+   87.45  bene  Cuore: davanti Cuore, chiusa - · fermo: apre 301.8 ms, aperta 2.8 ms, chiude 78.5 ms · memoria 45.3 MB
