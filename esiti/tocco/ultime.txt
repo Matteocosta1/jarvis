@@ -1,40 +1,40 @@
-5227.8624 B 322 libsystem_kernel.dylib`__psynch_cvwait < libsystem_pthread.dylib`_pthread_cond_wait < libc++.1.dylib`_ZNSt3__118condition_variable15__do_timed_waitERNS_11unique_lockINS_5mutexEEENS_6chrono10time_pointINS5_12system_clockENS5_8durationIxNS_5ratioILl1ELl1000000000EEEEEEE < RenderBox`_ZNSt3__118condition_variable8wait_forB9fqn220106IxNS_5ratioILl1ELl1000000000EEEEENS_9cv_statusERNS_11unique_lockINS_5mutexEEERKNS_6chrono8durationIT_T0_EE < RenderBox`_ZNSt3__118condition_variable10wait_untilB9fqn220106INS_6chrono12steady_clockENS2_8durationIxNS_5ratioILl1ELl1000000000EEEEEEENS_9cv_statusERNS_11unique_lockINS_5mutexEEERKNS2_10time_pointIT_T0_EE < RenderBox`_ZN2RB13ImageProvider10wait_phaseENS0_5PhaseE < RenderBox`_ZN2RB13ImageProvider20copy_image_block_setEP15CGImageProviderRK6CGRectRK6CGSizePK14__CFDictionary < CoreGraphics`img_blocks_create < CoreGraphics`img_blocks_extent < CoreGraphics`img_interpolate_extent < CoreGraphics`img_data_lock < CoreGraphics`CGSImageDataLock < CoreGraphics`ripc_AcquireRIPImageData < CoreGraphics`ripc_DrawImage < CoreGraphics`CGContextDrawImageWithOptions < CoreGraphics`CGContextDrawImage < Untitled Project.debug.dylib`$s16Untitled_Project10PalcoIconeC5vuotaySbSo10CGImageRefaFZySwXEfU_ < Untitled Project.debug.dylib`$s16Untitled_Project10PalcoIconeC5vuotaySbSo10CGImageRefaFZySwXEfU_TA < libswiftCore.dylib`$sSa22withUnsafeMutableBytesyqd__qd__SwKXEKlFqd__SryxGzKXEfU_Tm < libswiftCore.dylib`$sSa22withUnsafeMutableBytesyqd__qd__SwKXEKlF < Untitled Project.debug.dylib`$s16Untitled_Project10PalcoIconeC5vuotaySbSo10CGImageRefaFZ < Untitled Project.debug.dylib`$s16Untitled_Project10PalcoIconeC7simbolo33_3B979D50DAB3A3A512D92AF83BD1D067LLy7SwiftUI5ImageVSgSSFZ < Untitled Project.debug.dylib`$s16Untitled_Project10PalcoIconeC7disegna33_3B979D50DAB3A3A512D92AF83BD1D067LLyyFyyYacfU3_TY2_ < libswift_Concurrency.dylib`_ZN5swift34runJobInEstablishedExecutorContextEPNS_3JobENS_17SerialExecutorRefENS_15TaskExecutorRefE < libswift_Concurrency.dylib`_ZL17swift_job_runImplPN5swift3JobENS_17SerialExecutorRefE < libdispatch.dylib`_dispatch_main_queue_drain < libdispatch.dylib`_dispatch_main_queue_callback_4CF < CoreFoundation`__CFRUNLOOP_IS_SERVICING_THE_MAIN_DISPATCH_QUEUE__ < CoreFoundation`__CFRunLoopRun < CoreFoundation`_CFRunLoopRunSpecificWithOptions < GraphicsServices`GSEventRunModal < UIKitCore`UIApplicationMain < SwiftUI`$s7SwiftUI17KitRendererCommon33_ACC2C5639A7D76F611E170E831FCA491LLys5NeverOyXlXpFAESpySpys4Int8VGSgGXEfU_ < SwiftUI`$s7SwiftUI6runAppys5NeverOxAA0D0RzlF < SwiftUI`$s7SwiftUI3AppPAAE4mainyyFZ < Untitled Project.debug.dylib`$s16Untitled_Project9JarvisAppV5$mainyyFZ < Untitled Project.debug.dylib`__debug_main_executable_dylib_entry_point < dyld`dyld-internal < 0x100e95e80
-5227.8623 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr0.03 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa210,232
-5228.1472 F 285
-5228.1472 B 722 CoreUI`-[CUIStructuredThemeStore lookupAssetForKey:] < CoreUI`-[CUIStructuredThemeStore lookupAssetForKey:] < CoreUI`-[CUIStructuredThemeStore renditionWithKey:usingKeySignature:] < CoreUI`-[CUICatalog _storageRefForRendition:representsODRContent:] < CoreUI`-[CUICatalog imageWithName:scaleFactor:deviceIdiom:layoutDirection:locale:adjustRenditionKeyWithBlock:] < CoreUI`-[CUINamedVectorGlyph _lookupCatalogImageForIdiom:locale:] < CoreUI`-[CUINamedVectorGlyph initWithName:scaleFactor:deviceIdiom:pointSize:continuousWeight:continuousSize:interpolatedFromRegular:ultralight:black:fromCatalog:themeRef:locale:] < CoreUI`-[CUICatalog namedVectorGlyphWithName:scaleFactor:deviceIdiom:layoutDirection:glyphContinuousSize:glyphContinuousWeight:glyphPointSize:appearanceName:locale:] < SwiftUICore`$s7SwiftUI10NamedImageO9VectorKeyV04loadE4Info33_8E7DCD4CEB1ACDE07B249BFF4CBC75C0LL4from5idiomAC0eH0AGLLVSgSo10CUICatalogC_SitFSo08CUINamedE5GlyphCSgSSXEfU_ < SwiftUICore`$s7SwiftUI10NamedImageO9VectorKeyV04loadE4Info33_8E7DCD4CEB1ACDE07B249BFF4CBC75C0LL4from5idiomAC0eH0AGLLVSgSo10CUICatalogC_SitF < SwiftUICore`$s7SwiftUI10NamedImageO5CacheCyAC10VectorInfo33_8E7DCD4CEB1ACDE07B249BFF4CBC75C0LLVSgAC0F3KeyV_So10CUICatalogCtcAGLlig < SwiftUICore`$s7SwiftUI5ImageV05NamedC8ProviderVAAE10vectorInfo33_8E7DCD4CEB1ACDE07B249BFF4CBC75C0LL2in4from2atAA0dC0O06VectorG0AGLLVSgAA0C17ResolutionContextV_So10CUICatalogCAC8LocationOtFAOSSXEfU_ < SwiftUICore`$s7SwiftUI5ImageV8LocationO8findName_4base4bodyxSgAA17EnvironmentValuesV_SSAISSXEtlFAA05NamedC0O10VectorInfo33_8E7DCD4CEB1ACDE07B249BFF4CBC75C0LLV_TB5 < SwiftUICore`$s7SwiftUI5ImageV05NamedC8ProviderV7resolve2inAcAE8ResolvedVAA0C17ResolutionContextV_tF < SwiftUICore`$s7SwiftUI16ImageProviderBoxC7resolve2inAA0C0VAAE8ResolvedVAA0C17ResolutionContextV_tF < SwiftUICore`$s7SwiftUI5ImageV0C9ViewChild33_BE2D783904D422377BBEBAC3C942583CLLV11updateValueyyF < SwiftUICore`$s14AttributeGraph0A0VyACyxGqd__c5ValueQyd__RszAA12StatefulRuleRd__lufcADSPyqd__GXEfU_ySv_So11AGAttributeatcyXEfU_ySv_AJtcfu_TA < AttributeGraph`_ZN2AG5Graph11UpdateStack6updateEv < AttributeGraph`_ZN2AG5Graph16update_attributeENS_4data3ptrINS_4NodeEEEj < AttributeGraph`_ZN2AG5Graph20input_value_ref_slowENS_4data3ptrINS_4NodeEEENS_11AttributeIDEjjPK15AGSwiftMetadataRhl < AttributeGraph`AGGraphGetValue < SwiftUICore`$s7SwiftUI23InterpolatedDisplayList33_7377A3587909D054D379011E12826F37LLV11updateValueyyFAA5ImageVAAE8ResolvedV_Tg5 < SwiftUICore`$s14AttributeGraph0A0VyACyxGqd__c5ValueQyd__RszAA12StatefulRuleRd__lufcADSPyqd__GXEfU_ySv_So11AGAttributeatcyXEfU_ySv_AJtcfu_7SwiftUI11DisplayListV_AK012InterpolatediJ033_7377A3587909D054D379011E12826F37LLVyAK5ImageVAKE8ResolvedVGTt1g5 < AttributeGraph`_ZN2AG5Graph11UpdateStack6updateEv < AttributeGraph`_ZN2AG8Subgraph6updateEj < SwiftUICore`$s7SwiftUI9GraphHostC14runTransactionyyF < SwiftUICore`$s7SwiftUI9ViewGraphC13updateOutputs2atyAA4TimeV_tF < SwiftUICore`$s7SwiftUI25ViewGraphRootValueUpdaterPAAE6render8interval17updateDisplayList15targetTimestampySd_SbAA4TimeVSgtFyyXEfU_ < SwiftUICore`$s7SwiftUI25ViewGraphRootValueUpdaterPAAE6render8interval17updateDisplayList15targetTimestampySd_SbAA4TimeVSgtF < SwiftUICore`$s7SwiftUI17ImageRendererHostC17renderUntilStable33_361BD72293FC6DBE98FBAA7C88143FB2LLyyF < SwiftUICore`$s7SwiftUI17ImageRendererHostC6render11ifNewerThan8rendererySiSg_ySi_So6CGSizeVyAA15GraphicsContextVzXEtXEtF < SwiftUICore`$s7SwiftUI17ImageRendererHostC02cgC0So10CGImageRefaSgvgTf4n_g < SwiftUICore`$s7SwiftUI13ImageRendererC02cgC0So10CGImageRefaSgvg < Untitled Project.debug.dylib`$s16Untitled_Project10PalcoIconeC7simbolo33_3B979D50DAB3A3A512D92AF83BD1D067LLy7SwiftUI5ImageVSgSSFZ < Untitled Project.debug.dylib`$s16Untitled_Project10PalcoIconeC7disegna33_3B979D50DAB3A3A512D92AF83BD1D067LLyyFyyYacfU3_TY2_ < libswift_Concurrency.dylib`_ZN5swift34runJobInEstablishedExecutorContextEPNS_3JobENS_17SerialExecutorRefENS_15TaskExecutorRefE < libswift_Concurrency.dylib`_ZL17swift_job_runImplPN5swift3JobENS_17SerialExecutorRefE < libdispatch.dylib`_dispatch_main_queue_drain < libdispatch.dylib`_dispatch_main_queue_callback_4CF < CoreFoundation`__CFRUNLOOP_IS_SERVICING_THE_MAIN_DISPATCH_QUEUE__ < CoreFoundation`__CFRunLoopRun < CoreFoundation`_CFRunLoopRunSpecificWithOptions < GraphicsServices`GSEventRunModal < UIKitCore`UIApplicationMain < SwiftUI`$s7SwiftUI17KitRendererCommon33_ACC2C5639A7D76F611E170E831FCA491LLys5NeverOyXlXpFAESpySpys4Int8VGSgGXEfU_ < SwiftUI`$s7SwiftUI6runAppys5NeverOxAA0D0RzlF < SwiftUI`$s7SwiftUI3AppPAAE4mainyyFZ < Untitled Project.debug.dylib`$s16Untitled_Project9JarvisAppV5$mainyyFZ < Untitled Project.debug.dylib`__debug_main_executable_dylib_entry_point < dyld`dyld-internal < 0x100e95e80
-5228.1471 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr0.30 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa210,232
-5228.6928 F 546
-5228.6928 B 306 libsystem_kernel.dylib`__ulock_wait2 < libsystem_platform.dylib`_os_unfair_lock_lock_slow < dyld`dyld-internal < dyld`dyld-internal < dyld`dyld-internal < UIKitCore`+[UIView initialize] < libobjc.A.dylib`CALLING_SOME_+initialize_METHOD < libobjc.A.dylib`initializeNonMetaClass < libobjc.A.dylib`initializeNonMetaClass < libobjc.A.dylib`_ZL24initializeAndMaybeRelockP10objc_classP11objc_objectR12locker_mixinIN9lockdebug10lock_mixinI16objc_lock_base_tEEEb < libobjc.A.dylib`objc_lookUpImpOrForward < libobjcMsgSend.dylib`_objc_msgSend_uncached < libobjc.A.dylib`_ZL20resolveMethod_lockedP11objc_objectP13objc_selectorP10objc_classi < libobjc.A.dylib`class_getInstanceMethod < libAXSafeCategoryBundle.dylib`+[UIAccessibilitySafeCategory _addCategoryMethods:count:excluding:toClass:isClass:useReplace:] < libAXSafeCategoryBundle.dylib`+[UIAccessibilitySafeCategory _installSafeCategoryOnClass:isManaged:] < libAXSafeCategoryBundle.dylib`+[UIAccessibilitySafeCategory _initializeSafeCategoryFromValidationManager] < AXCoreUtilities`-[AXValidationManager installSafeCategory:canInteractWithTargetClass:] < WebKit`__45+[AXWebKitGlue accessibilityInitializeBundle]_block_invoke_4 < AXCoreUtilities`__121-[AXValidationManager performValidations:withPreValidationHandler:postValidationHandler:safeCategoryInstallationHandler:]_block_invoke < AXCoreUtilities`-[AXAccessQueue performSynchronousWritingBlock:] < AXCoreUtilities`-[AXValidationManager performValidations:withPreValidationHandler:postValidationHandler:safeCategoryInstallationHandler:] < WebKit`__45+[AXWebKitGlue accessibilityInitializeBundle]_block_invoke < libdispatch.dylib`_dispatch_client_callout < libdispatch.dylib`_dispatch_once_callout < UIAccessibility`__104+[UIAccessibilityLoader _performInitialAccessibilityBundleLoad:monitorForFutureLoadEvents:trackingMode:]_block_invoke_3 < libdispatch.dylib`_dispatch_call_block_and_release < libdispatch.dylib`_dispatch_client_callout < libdispatch.dylib`_dispatch_main_queue_drain.cold.8 < libdispatch.dylib`_dispatch_main_queue_drain < libdispatch.dylib`_dispatch_main_queue_callback_4CF < CoreFoundation`__CFRUNLOOP_IS_SERVICING_THE_MAIN_DISPATCH_QUEUE__ < CoreFoundation`__CFRunLoopRun < CoreFoundation`_CFRunLoopRunSpecificWithOptions < GraphicsServices`GSEventRunModal < UIKitCore`UIApplicationMain < SwiftUI`$s7SwiftUI17KitRendererCommon33_ACC2C5639A7D76F611E170E831FCA491LLys5NeverOyXlXpFAESpySpys4Int8VGSgGXEfU_ < SwiftUI`$s7SwiftUI6runAppys5NeverOxAA0D0RzlF < SwiftUI`$s7SwiftUI3AppPAAE4mainyyFZ < Untitled Project.debug.dylib`$s16Untitled_Project9JarvisAppV5$mainyyFZ < Untitled Project.debug.dylib`__debug_main_executable_dylib_entry_point < dyld`dyld-internal < 0x100e95e80
-5228.6927 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr0.41 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa210,232
-5228.8563 F 164
-5228.8563 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr0.59 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa210,232
-5229.0428 F 186
-5229.0427 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr0.63 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa210,232
-5229.1414 F 99
-5229.1413 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr0.72 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa210,232
-5229.3078 F 166
-5229.3077 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr0.83 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa210,232
-5229.4008 F 93
-5229.4005 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr0.94 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa210,232
-5229.5037 F 103
-5229.5036 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa210,232
-5229.5509 F 47
-5229.7260 F 175
-5229.9338 F 208
-5230.1073 F 173
-5231.6338 F 174
-5231.6839 F 50
-5231.7672 F 67
-5231.8340 F 50
-5232.0339 F 100
-5232.2024 F 168
-5232.3174 F 82
-5232.4672 F 82
-5232.5340 F 49
-5232.6340 F 70
-5232.6558 E {"angoli":[2.3561944901923448,2.5446900494077322,2.7331856086231197,2.9216811678385071,3.1101767270538945,3.2986722862692819,3.7384952577718527,3.9269908169872401,4.1154863762026279,4.3039819354180153,4.4924774946334027,4.9323004661359739,5.1207960253513614,5.3092915845667488,5.4977871437821362,5.6862827029975236,6.1261056745000948,6.3146012337154822,6.5030967929308696,6.691592352146257,6.8800879113616444,7.0685834705770318,7.476990515543708,7.6654860747590954,7.8539816339744828,8.0424771931898711,8.2309727524052576],"bassa":[10,397,212,152],"chat":[584.75,1126],"corona":[0,116.25,834,372],"dock":[645,55.854862213134766,173,34.5],"fasciaAlta":[796,92.25,38,210],"fasciaPagine":[0,357,64,232],"fila":[655.75,677.5,699.5,721.5,743.75,765.5,785.75,806.75],"lato":372,"nomi":["Diario","Confidente","Vitals","Sonno","Cuore","Trainer","Briefing","Meteo","Email","Messaggi","Spesa","Occhi","Cucina","Scanner","Shazam","Foto","Ricordi","Interprete","Browser","Serata","Telefono","LiDAR","Sentinella","Profiler","Wiretap","Satellite","Bea"],"prova":"geometria","schermo":[834,1210],"sicura":[32,20],"sottoIcone":90.25}
-5232.8380 F 154
-5232.8845 F 46
-5233.5284 I prova cielofoto
-5234.9852 F 268
-5237.1395 F 1238
+5339.2722 F 138
+5339.3175 E {"cerchi":7,"cerchi-da":1129.5,"cima":904,"dentro":true,"dove":"Pianeti","ok":true,"prova":"cielo-posti","scheda-fino-a":336,"tasti":7,"ultima-cella":1107}
+5339.3817 F 46
+5339.6853 F 66
+5339.7672 F 82
+5341.3701 F 136
+5341.5340 F 150
+5341.6084 E {"cerchi":7,"cerchi-da":1129.5,"cima":861,"dentro":true,"dove":"Satelliti","ok":true,"prova":"cielo-posti","scheda-fino-a":336,"tasti":7,"ultima-cella":1106}
+5341.7673 F 166
+5341.8339 F 48
+5343.5792 F 112
+5343.8672 F 200
+5343.9775 E {"cerchi":7,"cerchi-da":1129.5,"cima":861,"dentro":true,"dove":"Costellazioni","ok":true,"prova":"cielo-posti","scheda-fino-a":336,"tasti":7,"ultima-cella":1106}
+5344.1682 F 199
+5344.7173 F 50
+5345.9042 F 104
+5346.1339 F 132
+5346.1781 E {"cerchi":7,"cerchi-da":1129.5,"cima":861,"dentro":true,"dove":"Eventi","ok":true,"prova":"cielo-posti","scheda-fino-a":336,"tasti":7,"ultima-cella":1103}
+5346.3840 F 165
+5347.8172 F 82
+5348.0005 F 132
+5348.0438 E {"cerchi":7,"cerchi-da":1129.5,"cima":907,"dentro":true,"dove":"Posizione","ok":true,"prova":"cielo-posti","scheda-fino-a":336,"tasti":7,"ultima-cella":982}
+5348.8340 F 50
+5350.0174 F 100
+5350.1339 F 117
+5350.1570 E {"cerchi":7,"cerchi-da":1129.5,"cima":928.5,"dentro":true,"dove":"Mito","ok":true,"prova":"cielo-posti","scheda-fino-a":336,"tasti":7,"ultima-cella":1003.5}
+5350.2657 G fascia -1 riceve? accesa true spenta false rett (796.0, 60.25, 38.0, 210.0) dito (500.5, 665.5) dentro false foglio false stato 0
+5350.2669 G fascia 1 riceve? accesa false spenta false rett (0.0, 0.0, 0.0, 0.0) dito (500.5, 665.5) dentro false foglio false stato 0
+5350.2020 T giu 500.5 665.5 arrivato 5350.2873
+5350.3007 F 100
+5350.4339 F 49
+5350.7520 T su 333.5 665.5 arrivato 5350.7684
+5350.7684 M 19
+5351.4064 E {"girato":13.4,"ok":true,"prova":"cielofoto-dito","schermo":[834,1210]}
+5351.5442 F 144
+5351.5441 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa210,232
+5351.7006 F 156
+5352.6127 E {"chiusa-ms":256,"come":"tutto insieme","fermo-ms":256,"ok":true,"prova":"cielo-chiusura","spento-ms":959}
+5353.0147 I finita cielofoto in 119.5 s, fotogrammi 2083
+5353.0151 I fine
