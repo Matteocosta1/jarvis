@@ -97,3 +97,65 @@
 807.3965 E {"ms":0,"ok":true,"prova":"cielo-eventi","tasto":"Stanotte","voci":["Stazione spaziale · 6:41 · BASSA, VERSO SUD · 4 MINUTI","Luna · dalle 0:25 all'alba · NELLA VERGINE · 60%, CALANTE","Venere · dalle 4:45 all'alba · NELLA BILANCIA · SORGE A SUD-EST","Giove · fino all'alba · NEL LEONE · ADESSO A EST","Marte · dalle 22:25 all'alba · NEL LEONE · SORGE A EST","Saturno · fino alle 23:55 · NELLA BALENA · ADESSO A SUD-OVEST"]}
 809.2027 E {"ok":true,"prova":"cielo-scheda","righe":["DISTANZA 550 anni luce","CALORE 3.300 °C","GRANDEZZA 750 Soli"],"sotto":"SUPERGIGANTE ROSSA","titolo":"BETELGEUSE"}
 810.3211 E {"apre-ms":0,"chiude-ms":0,"ok":true,"prova":"cielo-scheda-toccata"}
+811.7318 E {"aperto":true,"ok":true,"prova":"cielo-dalla-scheda"}
+813.6654 E {"mito":"MITO","ok":true,"prova":"cielo-mito","senso":"SENSO"}
+815.1744 V [seguito] Adesso in cielo, Sir: Giove e Saturno.
+815.1745 E {"agganciato":"-","detto":"Adesso in cielo, Sir: Giove e Saturno.","frase":"mostrami i pianeti","ms":40,"ok":true,"presa":true,"prova":"cielo-frase","tasto":"pianeti"}
+815.4829 V [seguito] Adesso in cielo, Sir: Orione, l'Orsa Maggiore e Cassiopea.
+815.4830 E {"agganciato":"-","detto":"Adesso in cielo, Sir: Orione, l'Orsa Maggiore e Cassiopea.","frase":"costellazioni","ms":43,"ok":true,"presa":true,"prova":"cielo-frase","tasto":"costellazioni"}
+815.7630 V [seguito] La Stazione spaziale passa alle 6:41, Sir: da ovest a sud, alta 25 gradi.
+815.7631 E {"agganciato":"Orione","detto":"La Stazione spaziale passa alle 6:41, Sir: da ovest a sud, alta 25 gradi.","frase":"satelliti","ms":19,"ok":true,"presa":true,"prova":"cielo-frase","tasto":"satelliti"}
+816.0338 V [seguito] Le più luminose adesso, Sir: Sirio, Capella e Rigel.
+816.0689 E {"agganciato":"Orione","detto":"Le più luminose adesso, Sir: Sirio, Capella e Rigel.","frase":"mostrami le stelle","ms":41,"ok":true,"presa":true,"prova":"cielo-frase","tasto":"stelle"}
+816.3313 V [seguito] Alle 6:41, Sir, passa la Stazione spaziale. Giove e Marte sono insieme nel Leone.
+816.3696 E {"agganciato":"Orione","detto":"Alle 6:41, Sir, passa la Stazione spaziale. Giove e Marte sono insieme nel Leone.","frase":"cosa si vede stanotte?","ms":46,"ok":true,"presa":true,"prova":"cielo-frase","tasto":"eventi"}
+816.6418 V [seguito] Il primo, Sir: le Quadrantidi, stelle cadenti, la notte fra il 3 e il 4 gennaio. Il più bello: l'eclissi del 2 agosto, col Sole coperto al 62 per cento.
+816.6652 E {"agganciato":"Orione","detto":"Il primo, Sir: le Quadrantidi, stelle cadenti, la notte fra il 3 e il 4 gennaio. Il più bello: l'eclissi del 2 agosto, col Sole coperto al 62 per cento.","frase":"che eventi ci sono in cielo?","ms":28,"ok":true,"presa":true,"prova":"cielo-frase","tasto":"eventi"}
+816.9493 E {"agganciato":"Orione","detto":"-","frase":"chiudi il pannello","ms":18,"ok":true,"presa":true,"prova":"cielo-frase","tasto":"-"}
+817.6738 V [seguito] Ecco Orione, Sir.
+817.6865 E {"agganciato":"Orione","detto":"Ecco Orione, Sir.","frase":"dov'è Orione?","ms":0,"ok":true,"presa":true,"prova":"cielo-frase","tasto":"-"}
+817.9585 V [seguito] Il cacciatore ucciso dallo Scorpione: gli dèi li misero ai due capi del cielo, quando sorge uno tramonta l'altro.
+817.9668 E {"agganciato":"Orione","detto":"Il cacciatore ucciso dallo Scorpione: gli dèi li misero ai due capi del cielo, quando sorge uno tramonta l'altro.","frase":"raccontami il mito","ms":13,"ok":true,"presa":true,"prova":"cielo-frase","tasto":"mito"}
+818.2380 V [seguito] Io la leggo così, Sir. La forza che ha un limite, e per questo resta grande.
+818.2399 E {"agganciato":"Orione","detto":"Io la leggo così, Sir. La forza che ha un limite, e per questo resta grande.","frase":"che senso ha?","ms":10,"ok":true,"presa":true,"prova":"cielo-frase","tasto":"mito"}
+818.5082 V [seguito] Orione è a sud-est, Sir, 45 gradi sopra l'orizzonte: tramonta alle 5:48.
+818.5373 E {"agganciato":"Orione","detto":"Orione è a sud-est, Sir, 45 gradi sopra l'orizzonte: tramonta alle 5:48.","frase":"quando tramonta?","ms":41,"ok":true,"presa":true,"prova":"cielo-frase","tasto":"posizione"}
+818.8015 V [seguito] Le sue stelle sono vicine solo a vederle, Sir: la prima è a 26 anni luce, l'ultima a 1.800.
+818.8017 E {"agganciato":"Orione","detto":"Le sue stelle sono vicine solo a vederle, Sir: la prima è a 26 anni luce, l'ultima a 1.800.","frase":"quanto è lontana?","ms":0,"ok":true,"presa":true,"prova":"cielo-frase","tasto":"posizione"}
+819.0738 E {"agganciato":"Orione","detto":"-","frase":"chiudi la scheda","ms":18,"ok":true,"presa":true,"prova":"cielo-frase","tasto":"-"}
+819.8042 V [seguito] Ecco Betelgeuse, Sir, in Orione.
+819.8144 E {"agganciato":"Betelgeuse","detto":"Ecco Betelgeuse, Sir, in Orione.","frase":"dov'è Betelgeuse?","ms":465,"ok":true,"presa":true,"prova":"cielo-frase","tasto":"-"}
+820.0716 V [seguito] 550 anni luce, Sir. La luce che vede è partita intorno al 1480.
+820.0941 E {"agganciato":"Betelgeuse","detto":"550 anni luce, Sir. La luce che vede è partita intorno al 1480.","frase":"quanto è lontana?","ms":27,"ok":true,"presa":true,"prova":"cielo-frase","tasto":"posizione"}
+820.3693 V [seguito] Orione, Sir. Le tre stelle in fila sono la sua cintura.
+820.3810 E {"agganciato":"Orione","detto":"Orione, Sir. Le tre stelle in fila sono la sua cintura.","frase":"un'altra","ms":21,"ok":true,"presa":true,"prova":"cielo-frase","tasto":"posizione"}
+820.6586 V [seguito] Orione, Sir. Le tre stelle in fila sono la sua cintura.
+820.6588 E {"agganciato":"Orione","detto":"Orione, Sir. Le tre stelle in fila sono la sua cintura.","frase":"che costellazione è?","ms":0,"ok":true,"presa":true,"prova":"cielo-frase","tasto":"-"}
+821.6064 V [seguito] Ecco Giove, Sir, nel Leone.
+821.6163 E {"agganciato":"Giove","detto":"Ecco Giove, Sir, nel Leone.","frase":"dov'è Giove?","ms":685,"ok":true,"presa":true,"prova":"cielo-frase","tasto":"-"}
+822.8563 V [seguito] Ecco Saturno, Sir, nella Balena.
+822.8662 E {"agganciato":"Saturno","detto":"Ecco Saturno, Sir, nella Balena.","frase":"dov'è Saturno?","ms":984,"ok":true,"presa":true,"prova":"cielo-frase","tasto":"-"}
+823.1210 V [seguito] 25 anni luce, Sir. La luce che vede è partita nel 2001.
+823.1285 E {"agganciato":"Saturno","detto":"25 anni luce, Sir. La luce che vede è partita nel 2001.","frase":"quanto è lontana Vega?","ms":0,"ok":true,"presa":true,"prova":"cielo-frase","tasto":"-"}
+823.3927 V [seguito] La Stazione spaziale passa alle 6:41, Sir: da ovest a sud, alta 25 gradi.
+823.4041 E {"agganciato":"Saturno","detto":"La Stazione spaziale passa alle 6:41, Sir: da ovest a sud, alta 25 gradi.","frase":"quando passa la Stazione spaziale?","ms":0,"ok":true,"presa":true,"prova":"cielo-frase","tasto":"-"}
+823.6632 V [seguito] Qui non c'è la bussola, Sir: il cielo si gira a mano.
+823.6734 E {"agganciato":"Saturno","detto":"Qui non c'è la bussola, Sir: il cielo si gira a mano.","frase":"segui il telefono","ms":0,"ok":true,"presa":true,"prova":"cielo-frase","tasto":"-"}
+823.9415 V [seguito] Qui non c'è la bussola, Sir: il cielo è già al suo posto.
+823.9535 E {"agganciato":"Saturno","detto":"Qui non c'è la bussola, Sir: il cielo è già al suo posto.","frase":"allinea il cielo","ms":0,"ok":true,"presa":true,"prova":"cielo-frase","tasto":"-"}
+824.2222 V [seguito] Adesso è sotto l'orizzonte, Sir: sorge alle 4:08, a est.
+824.2304 E {"agganciato":"Saturno","detto":"Adesso è sotto l'orizzonte, Sir: sorge alle 4:08, a est.","frase":"dov'è Venere?","ms":0,"ok":true,"presa":true,"prova":"cielo-frase","tasto":"-"}
+824.4865 V [seguito] Non è una stella, Sir: è Saturno, nella Balena. I suoi anelli sono quasi tutti ghiaccio.
+824.4934 E {"agganciato":"Saturno","detto":"Non è una stella, Sir: è Saturno, nella Balena. I suoi anelli sono quasi tutti ghiaccio.","frase":"che stella è quella?","ms":0,"ok":true,"presa":true,"prova":"cielo-frase","tasto":"-"}
+824.7501 V [seguito] Saturno, Sir, nella Balena. I suoi anelli sono quasi tutti ghiaccio.
+824.7603 E {"agganciato":"Saturno","detto":"Saturno, Sir, nella Balena. I suoi anelli sono quasi tutti ghiaccio.","frase":"cosa sto guardando?","ms":0,"ok":true,"presa":true,"prova":"cielo-frase","tasto":"-"}
+825.0285 E {"frase":"che tempo fa domani?","ok":true,"prova":"cielo-non-sue"}
+825.0290 E {"frase":"metti la musica","ok":true,"prova":"cielo-non-sue"}
+825.0297 E {"frase":"raccontami la storia di Roma","ok":true,"prova":"cielo-non-sue"}
+825.0306 E {"frase":"dov'è Bea?","ok":true,"prova":"cielo-non-sue"}
+825.0314 E {"frase":"un'altra birra","ok":true,"prova":"cielo-non-sue"}
+825.0320 E {"frase":"chiama Matteo","ok":true,"prova":"cielo-non-sue"}
+825.0323 E {"frase":"zoom","ok":true,"prova":"cielo-non-sue"}
+825.0325 E {"frase":"scatta","ok":true,"prova":"cielo-non-sue"}
+825.8524 E {"dopo":2,"frase":"zoom","ok":true,"prima":1,"prova":"cielo-zoom-voce"}
+826.6852 E {"dopo":1,"frase":"allarga","ok":true,"prima":2,"prova":"cielo-zoom-voce"}
