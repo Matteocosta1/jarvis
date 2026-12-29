@@ -62,3 +62,6 @@
 702.7955 E {"col-dito":0,"ok":false,"poi-fermo":true,"prova":"cielo-lancio","scivola":0,"verso":-1}
 704.1402 R dita mai arrivate (11)
 714.9867 E {"col-dito":-0,"ok":false,"poi-fermo":true,"prova":"cielo-lancio","scivola":-0,"verso":1}
+716.3116 R dita mai arrivate (12)
+725.1979 R dita mai arrivate (13)
+733.8092 E {"ancora":0,"ok":true,"prova":"cielo-ferma"}

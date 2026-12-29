@@ -1,6 +1,3 @@
-584.5838 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezOcchi n1 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,0
-584.7185 F 74
-585.1850 F 466
 585.3873 F 202
 585.4564 F 54
 585.5339 F 47
@@ -38,3 +35,6 @@
 702.7955 E {"col-dito":0,"ok":false,"poi-fermo":true,"prova":"cielo-lancio","scivola":0,"verso":-1}
 704.1402 R dita mai arrivate (11)
 714.9867 E {"col-dito":-0,"ok":false,"poi-fermo":true,"prova":"cielo-lancio","scivola":-0,"verso":1}
+716.3116 R dita mai arrivate (12)
+725.1979 R dita mai arrivate (13)
+733.8092 E {"ancora":0,"ok":true,"prova":"cielo-ferma"}
