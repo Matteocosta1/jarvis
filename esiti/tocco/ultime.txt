@@ -1,40 +1,40 @@
-405.1393 E {"agganciato":"Orione","detto":"Le sue stelle sono vicine solo a vederle, Sir: la prima è a 26 anni luce, l'ultima a 1.800.","frase":"quanto è lontana?","ms":0,"ok":true,"presa":true,"prova":"cielo-frase","tasto":"posizione"}
-405.4088 E {"agganciato":"Orione","detto":"-","frase":"chiudi la scheda","ms":14,"ok":true,"presa":true,"prova":"cielo-frase","tasto":"-"}
-406.1178 V [seguito] Ecco Betelgeuse, Sir, in Orione.
-406.1179 E {"agganciato":"Betelgeuse","detto":"Ecco Betelgeuse, Sir, in Orione.","frase":"dov'è Betelgeuse?","ms":437,"ok":true,"presa":true,"prova":"cielo-frase","tasto":"-"}
-406.3963 V [seguito] 550 anni luce, Sir. La luce che vede è partita intorno al 1480.
-406.4192 E {"agganciato":"Betelgeuse","detto":"550 anni luce, Sir. La luce che vede è partita intorno al 1480.","frase":"quanto è lontana?","ms":32,"ok":true,"presa":true,"prova":"cielo-frase","tasto":"posizione"}
-406.7194 V [seguito] Orione, Sir. Le tre stelle in fila sono la sua cintura.
-406.7194 E {"agganciato":"Orione","detto":"Orione, Sir. Le tre stelle in fila sono la sua cintura.","frase":"un'altra","ms":17,"ok":true,"presa":true,"prova":"cielo-frase","tasto":"posizione"}
-406.9971 V [seguito] Orione, Sir. Le tre stelle in fila sono la sua cintura.
-406.9980 E {"agganciato":"Orione","detto":"Orione, Sir. Le tre stelle in fila sono la sua cintura.","frase":"che costellazione è?","ms":0,"ok":true,"presa":true,"prova":"cielo-frase","tasto":"-"}
-407.9470 V [seguito] Ecco Giove, Sir, nel Leone.
-407.9471 E {"agganciato":"Giove","detto":"Ecco Giove, Sir, nel Leone.","frase":"dov'è Giove?","ms":667,"ok":true,"presa":true,"prova":"cielo-frase","tasto":"-"}
-409.1947 V [seguito] Ecco Saturno, Sir, nella Balena.
-409.1992 E {"agganciato":"Saturno","detto":"Ecco Saturno, Sir, nella Balena.","frase":"dov'è Saturno?","ms":984,"ok":true,"presa":true,"prova":"cielo-frase","tasto":"-"}
-409.4533 V [seguito] 25 anni luce, Sir. La luce che vede è partita nel 2001.
-409.4602 E {"agganciato":"Saturno","detto":"25 anni luce, Sir. La luce che vede è partita nel 2001.","frase":"quanto è lontana Vega?","ms":0,"ok":true,"presa":true,"prova":"cielo-frase","tasto":"-"}
-409.7270 V [seguito] Le orbite di oggi non le ho ancora, Sir.
-409.7372 E {"agganciato":"Saturno","detto":"Le orbite di oggi non le ho ancora, Sir.","frase":"quando passa la Stazione spaziale?","ms":0,"ok":true,"presa":true,"prova":"cielo-frase","tasto":"-"}
-409.9982 V [seguito] Qui non c'è la bussola, Sir: il cielo si gira a mano.
-410.0078 E {"agganciato":"Saturno","detto":"Qui non c'è la bussola, Sir: il cielo si gira a mano.","frase":"segui il telefono","ms":0,"ok":true,"presa":true,"prova":"cielo-frase","tasto":"-"}
-410.2703 V [seguito] Qui non c'è la bussola, Sir: il cielo è già al suo posto.
-410.2808 E {"agganciato":"Saturno","detto":"Qui non c'è la bussola, Sir: il cielo è già al suo posto.","frase":"allinea il cielo","ms":0,"ok":true,"presa":true,"prova":"cielo-frase","tasto":"-"}
-410.5404 V [seguito] Adesso è sotto l'orizzonte, Sir: sorge alle 4:08, a est.
-410.5484 E {"agganciato":"Saturno","detto":"Adesso è sotto l'orizzonte, Sir: sorge alle 4:08, a est.","frase":"dov'è Venere?","ms":0,"ok":true,"presa":true,"prova":"cielo-frase","tasto":"-"}
-410.8126 V [seguito] Non è una stella, Sir: è Saturno, nella Balena. I suoi anelli sono quasi tutti ghiaccio.
-410.8227 E {"agganciato":"Saturno","detto":"Non è una stella, Sir: è Saturno, nella Balena. I suoi anelli sono quasi tutti ghiaccio.","frase":"che stella è quella?","ms":0,"ok":true,"presa":true,"prova":"cielo-frase","tasto":"-"}
-411.0875 V [seguito] Saturno, Sir, nella Balena. I suoi anelli sono quasi tutti ghiaccio.
-411.0954 E {"agganciato":"Saturno","detto":"Saturno, Sir, nella Balena. I suoi anelli sono quasi tutti ghiaccio.","frase":"cosa sto guardando?","ms":0,"ok":true,"presa":true,"prova":"cielo-frase","tasto":"-"}
-411.3491 E {"frase":"che tempo fa domani?","ok":true,"prova":"cielo-non-sue"}
-411.3494 E {"frase":"metti la musica","ok":true,"prova":"cielo-non-sue"}
-411.3501 E {"frase":"raccontami la storia di Roma","ok":true,"prova":"cielo-non-sue"}
-411.3505 E {"frase":"dov'è Bea?","ok":true,"prova":"cielo-non-sue"}
-411.3510 E {"frase":"un'altra birra","ok":true,"prova":"cielo-non-sue"}
-411.3514 E {"frase":"chiama Matteo","ok":true,"prova":"cielo-non-sue"}
-411.3517 E {"frase":"zoom","ok":true,"prova":"cielo-non-sue"}
-411.3521 E {"frase":"scatta","ok":true,"prova":"cielo-non-sue"}
-411.3558 P tick
-412.1572 E {"dopo":2,"frase":"zoom","ok":true,"prima":1,"prova":"cielo-zoom-voce"}
-412.1589 P tick
-412.9600 E {"dopo":1,"frase":"allarga","ok":true,"prima":2,"prova":"cielo-zoom-voce"}
+507.6676 F 64
+508.2142 E {"a-mano":false,"agganciato":"Orione","apertura-ms":537,"bussola":true,"dalla-frase-ms":798,"frase":"guarda il cielo","ok":true,"presa":true,"prova":"cielo-telefono-apre"}
+508.2146 V [seguito] Orione, Sir. Le tre stelle in fila sono la sua cintura.
+508.7005 F 50
+509.2460 E {"guarda":[135.09999999999999,42],"ok":true,"prova":"cielo-telefono","righe":["AGGANCIO · ORIONE","BUSSOLA SE 135° · ALZO 42°"]}
+510.8544 E {"guarda":[195,30],"ok":true,"prova":"cielo-telefono-gira"}
+510.8868 G fascia -1 riceve? accesa true spenta false rett (359.8500000000001, 119.16666666666666, 38.0, 105.18465914023201) dito (260.0, 470.0) dentro false foglio false stato 0
+510.8869 G fascia 1 riceve? accesa false spenta false rett (0.0, 0.0, 0.0, 0.0) dito (260.0, 470.0) dentro false foglio false stato 0
+510.8683 T giu 260.0 470.0 arrivato 510.8877
+511.4183 T su 120.0 470.0 arrivato 511.4341
+511.4342 M 25
+512.3838 F 46
+512.4188 G fascia -1 riceve? accesa true spenta false rett (359.8500000000001, 119.16666666666666, 38.0, 105.18465914023201) dito (355.6666564941406, 679.0) dentro false foglio false stato 0
+512.4188 G fascia 1 riceve? accesa false spenta false rett (0.0, 0.0, 0.0, 0.0) dito (355.6666564941406, 679.0) dentro false foglio false stato 0
+512.4049 T giu 355.7 679.0 arrivato 512.4197
+512.4715 T su 355.7 679.0 arrivato 512.4846
+512.4846 M 0
+512.4848 P tick
+513.5109 E {"girato":13.1,"guarda":[195,30],"ok":false,"prova":"cielo-segui","sopra-altri-tasti":["Serata","Telefono","Costellazioni","Mito","Apri il pannello"],"sparito":true,"staccato-ms":0,"torna-ms":227}
+513.5164 V [seguito] Saturno, Sir: segua la freccia.
+515.2234 V [seguito] Ecco Saturno, Sir, nella Balena.
+515.7539 E {"arrivato-ms":880,"detto":["Saturno, Sir: segua la freccia.","Ecco Saturno, Sir, nella Balena."],"freccia-ms":10,"ok":true,"prova":"cielo-freccia-telefono"}
+515.7586 V [seguito] Inquadri Saturno e lo tocchi sullo schermo, Sir.
+517.2859 G fascia -1 riceve? accesa true spenta false rett (359.8500000000001, 119.16666666666666, 38.0, 105.18465914023201) dito (241.3333282470703, 426.0) dentro false foglio false stato 0
+517.2859 G fascia 1 riceve? accesa false spenta false rett (0.0, 0.0, 0.0, 0.0) dito (241.3333282470703, 426.0) dentro false foglio false stato 0
+517.2793 T giu 241.3 426.0 arrivato 517.2864
+517.3460 T su 241.3 426.0 arrivato 517.3681
+517.3681 M 0
+517.3744 V Allineato su Saturno, Sir.
+518.0867 E {"chi":"Saturno","gradi":-4.9000000000000004,"ok":true,"prova":"cielo-allinea"}
+518.1193 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
+519.5140 E {"a-mano":false,"agganciato":"Saturno","apertura-ms":0,"bussola":true,"dalla-frase-ms":12,"frase":"dov'è il Sole?","ok":true,"presa":true,"prova":"cielo-apre-giorno"}
+519.6013 F 1115
+519.6013 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezOcchi n1 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
+519.6295 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezOcchi n1 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,0
+520.2843 F 67
+520.3423 F 58
+521.3339 F 49
+521.5672 F 48
+522.3331 E {"agganciato":"Sole","detto":"Allineato su Saturno, Sir.","ok":true,"prova":"cielo-giorno"}

@@ -157,3 +157,27 @@
 411.3521 E {"frase":"scatta","ok":true,"prova":"cielo-non-sue"}
 412.1572 E {"dopo":2,"frase":"zoom","ok":true,"prima":1,"prova":"cielo-zoom-voce"}
 412.9600 E {"dopo":1,"frase":"allarga","ok":true,"prima":2,"prova":"cielo-zoom-voce"}
+491.6991 E {"agganciato":"Balena","aperto":true,"gesti":200,"numeri-rotti":0,"ok":true,"prova":"cielo-scimmia","tasto":"posizione"}
+493.6570 E {"girato":10.699999999999999,"ok":true,"prova":"cielo-dopo-la-scimmia"}
+493.6821 E {"atteso-ms":16.670000000000002,"fotogrammi":13220,"fra-uno-e-l-altro-99-ms":33.329999999999998,"fra-uno-e-l-altro-meta-ms":16.670000000000002,"lavoro-99-ms":1.71,"lavoro-max-ms":22.449999999999999,"lavoro-meta-ms":0.60999999999999999,"ok":true,"prova":"cielo-lavoro-tutto"}
+497.6719 E {"comando-acceso":false,"davanti":"Occhi","fermo":true,"fotogrammi-dopo":59,"fotogrammi-prima":13220,"in-pausa":true,"ok":true,"prova":"cielo-dietro","torna-ms":94}
+500.0571 E {"ok":true,"prova":"cielo-icona","riacceso-ms":383,"spento-ms":0}
+500.0656 V Orione, Sir. Le tre stelle in fila sono la sua cintura.
+503.4400 E {"acceso":false,"chiusi-ms":1868,"comando":false,"ok":true,"prova":"cielo-senza-camera","schermo-sveglio":false}
+505.3604 E {"a-mano":true,"agganciato":"Orione","apertura-ms":542,"bussola":false,"dalla-frase-ms":930,"frase":"mostrami i pianeti","ok":true,"presa":true,"prova":"cielo-apre-3"}
+505.3907 V [seguito] Adesso in cielo, Sir: Giove e Saturno.
+505.3907 E {"ms":30,"ok":true,"prova":"cielo-apre-coi-pianeti"}
+506.4775 E {"acceso":false,"ms":0,"ok":true,"prova":"cielo-x","schermo-sveglio":false}
+508.2142 E {"a-mano":false,"agganciato":"Orione","apertura-ms":537,"bussola":true,"dalla-frase-ms":798,"frase":"guarda il cielo","ok":true,"presa":true,"prova":"cielo-telefono-apre"}
+508.2146 V [seguito] Orione, Sir. Le tre stelle in fila sono la sua cintura.
+509.2460 E {"guarda":[135.09999999999999,42],"ok":true,"prova":"cielo-telefono","righe":["AGGANCIO · ORIONE","BUSSOLA SE 135° · ALZO 42°"]}
+510.8544 E {"guarda":[195,30],"ok":true,"prova":"cielo-telefono-gira"}
+513.5109 E {"girato":13.1,"guarda":[195,30],"ok":false,"prova":"cielo-segui","sopra-altri-tasti":["Serata","Telefono","Costellazioni","Mito","Apri il pannello"],"sparito":true,"staccato-ms":0,"torna-ms":227}
+513.5164 V [seguito] Saturno, Sir: segua la freccia.
+515.2234 V [seguito] Ecco Saturno, Sir, nella Balena.
+515.7539 E {"arrivato-ms":880,"detto":["Saturno, Sir: segua la freccia.","Ecco Saturno, Sir, nella Balena."],"freccia-ms":10,"ok":true,"prova":"cielo-freccia-telefono"}
+515.7586 V [seguito] Inquadri Saturno e lo tocchi sullo schermo, Sir.
+517.3744 V Allineato su Saturno, Sir.
+518.0867 E {"chi":"Saturno","gradi":-4.9000000000000004,"ok":true,"prova":"cielo-allinea"}
+519.5140 E {"a-mano":false,"agganciato":"Saturno","apertura-ms":0,"bussola":true,"dalla-frase-ms":12,"frase":"dov'è il Sole?","ok":true,"presa":true,"prova":"cielo-apre-giorno"}
+522.3331 E {"agganciato":"Sole","detto":"Allineato su Saturno, Sir.","ok":true,"prova":"cielo-giorno"}
