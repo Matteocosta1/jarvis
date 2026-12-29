@@ -1346,3 +1346,26 @@
 3699.6202 E {"chiude":true,"dx":0,"dy":8,"prova":"chiudi","reparto":"meteo","x":355,"y":89}
 3701.6997 E {"chiude":true,"dx":0,"dy":12,"prova":"chiudi","reparto":"meteo","x":355,"y":93}
 3703.7758 E {"chiude":true,"dx":0,"dy":16,"prova":"chiudi","reparto":"meteo","x":355,"y":97}
+3705.8711 E {"chiude":true,"dx":0,"dy":20,"prova":"chiudi","reparto":"meteo","x":355,"y":101}
+3708.0397 E {"chiude":false,"dx":-18,"dy":0,"prova":"chiudi","reparto":"meteo","x":337,"y":81}
+3708.9871 E {"chiude":false,"dx":-26,"dy":0,"prova":"chiudi","reparto":"meteo","x":329,"y":81}
+3709.9137 E {"chiude":true,"dx":12,"dy":0,"prova":"chiudi","reparto":"meteo","x":367,"y":81}
+3712.0102 E {"chiude":true,"dx":20,"dy":0,"prova":"chiudi","reparto":"meteo","x":375,"y":81}
+3714.1024 E {"chiude":false,"dx":28,"dy":0,"prova":"chiudi","reparto":"meteo","x":383,"y":81}
+3714.7100 I finita chiudi in 56.6 s, fotogrammi 124301
+3714.7104 I prova pila
+3718.7198 E {"d":0,"errore":"non aperta","prova":"pila-tocco"}
+3720.5624 E {"giro":0,"poi":"normale","prima":"sfoglio","prova":"pila-campo","tastiera":false}
+3722.8835 E {"giro":1,"poi":"sfoglio","prima":"normale","prova":"pila-campo","tastiera":false}
+3723.9820 E {"giro":2,"poi":"normale","prima":"sfoglio","prova":"pila-campo","tastiera":false}
+3727.6718 E {"chi":"torna","davanti":"Costi","durante":"tira","giro":0,"poi":"normale","prima":"tira","prova":"tocco-dietro","tastiera":false}
+3731.4606 E {"chi":"torna","davanti":"Costi","durante":"tira","giro":1,"poi":"normale","prima":"tira","prova":"tocco-dietro","tastiera":false}
+3735.2326 E {"chi":"torna","davanti":"Costi","durante":"tira","giro":2,"poi":"normale","prima":"tira","prova":"tocco-dietro","tastiera":false}
+3739.1368 E {"chi":"torna","davanti":"Costi","durante":"tira","giro":3,"poi":"normale","prima":"tira","prova":"tocco-dietro","tastiera":false}
+3743.4209 E {"chi":"forma","davanti":"Costi","durante":"tira","giro":0,"poi":"sfoglio","prima":"tira","prova":"tocco-dietro","tastiera":false}
+3747.5276 E {"chi":"forma","davanti":"-","durante":"sfoglio","giro":1,"poi":"normale","prima":"sfoglio","prova":"tocco-dietro","tastiera":false}
+3751.8004 E {"chi":"forma","davanti":"Costi","durante":"tira","giro":2,"poi":"sfoglio","prima":"tira","prova":"tocco-dietro","tastiera":false}
+3755.9051 E {"chi":"forma","davanti":"-","durante":"sfoglio","giro":3,"poi":"normale","prima":"sfoglio","prova":"tocco-dietro","tastiera":false}
+3759.3720 E {"chi":"bordo","davanti":"Meteo","durante":"normale","giro":0,"poi":"normale","prima":"bordo","prova":"tocco-dietro","tastiera":false}
+3762.9102 E {"chi":"bordo","davanti":"Meteo","durante":"normale","giro":1,"poi":"normale","prima":"bordo","prova":"tocco-dietro","tastiera":false}
+3766.3880 E {"chi":"bordo","davanti":"Meteo","durante":"normale","giro":2,"poi":"normale","prima":"bordo","prova":"tocco-dietro","tastiera":false}
