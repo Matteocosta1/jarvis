@@ -179,3 +179,13 @@
 555.3716 E {"frase":"chiama Matteo","ok":true,"prova":"cielo-non-sue"}
 555.3727 E {"frase":"zoom","ok":true,"prova":"cielo-non-sue"}
 555.3739 E {"frase":"scatta","ok":true,"prova":"cielo-non-sue"}
+556.2446 E {"dopo":2,"frase":"zoom","ok":true,"prima":1,"prova":"cielo-zoom-voce"}
+557.0539 E {"dopo":1,"frase":"allarga","ok":true,"prima":2,"prova":"cielo-zoom-voce"}
+638.3135 V Intercosmos 25 passa alle 2:00, Sir: da nord-est a nord, alta 40 gradi.
+675.5883 R robot muto al comando 300
+676.8834 E {"agganciato":"Balena","aperto":false,"gesti":170,"numeri-rotti":0,"ok":false,"prova":"cielo-scimmia","tasto":"satelliti"}
+678.3729 E {"girato":0,"ok":false,"prova":"cielo-dopo-la-scimmia"}
+678.4256 E {"atteso-ms":16.670000000000002,"fotogrammi":16995,"fra-uno-e-l-altro-99-ms":59.890000000000001,"fra-uno-e-l-altro-meta-ms":16.670000000000002,"lavoro-99-ms":6.5099999999999998,"lavoro-max-ms":103.2,"lavoro-meta-ms":0.97999999999999998,"ok":true,"prova":"cielo-lavoro-tutto"}
+685.5258 E {"comando-acceso":false,"davanti":"Occhi","fermo":true,"fotogrammi-dopo":59,"fotogrammi-prima":16995,"in-pausa":true,"ok":true,"prova":"cielo-dietro","torna-ms":304}
+686.1417 E {"errore":"cerchio Cielo non trovato","ok":false,"prova":"cielo-icona"}
+687.5176 E {"chiusa-ms":247,"come":"tutto insieme","fermo-ms":247,"ok":true,"prova":"cielo-chiusura","spento-ms":1374}
