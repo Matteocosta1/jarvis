@@ -626,7 +626,7 @@ struct Occhi: View {
         }
         .onDisappear {
             cielo.spegni(); ComandoOcchi.aereoAgganciato = false
-            stelle.spegni()
+            stelle.congeda()
             OcchiAperti.scatta = nil; OcchiAperti.giro = nil; OcchiAperti.comando = nil; OcchiAperti.stark = nil; OcchiAperti.apriFoto = nil
             OcchiAperti.raggiX = nil
             attesaREC?.cancel(); attesaREC = nil
@@ -725,11 +725,11 @@ struct Occhi: View {
 
     /// Il cielo chiuso dove la fotocamera non c'è: come sempre, lo si legge e gli Occhi si chiudono.
     private func chiudiSenzaCamera() {
-        guard !chiuso else { return }
+        guard !chiuso, !stelle.via else { return }
         Suoni.errore()
         Task {
             try? await Task.sleep(for: .seconds(2))
-            if !stelle.acceso { chiudi([]) }
+            if !stelle.acceso, !stelle.via { chiudi([]) }                       // chiusi e riaperti intanto: quelli nuovi non si toccano
         }
     }
 
@@ -1163,6 +1163,7 @@ struct Occhi: View {
         let inizio = Date()
         if manualeStark {
             // 29 dic · CIELO: la voce e lo zoom sono quelli degli Occhi; le stelle si preparano qui dietro, così il tasto risponde subito
+            stelle.via = false
             stelle.parla = { t, seguito in
                 if seguito, let f = OcchiAperti.racconta { f(t) } else { OcchiAperti.parla?(t) }
             }

@@ -61,6 +61,9 @@ final class RegiaCielo: NSObject, ObservableObject, CLLocationManagerDelegate {
     var zoom: () -> Double = { 1 }
     var metteZoom: (Double) -> Void = { _ in }
 
+    /// Gli Occhi che lo ospitano non ci sono più.
+    var via = false
+
     /// Perché il cielo è fermo: gli Occhi dietro un'altra sezione, FOTO aperto sopra, l'app chiusa.
     nonisolated enum Pausa: Sendable { case dietro, foto, sfondo }
     private var pause: Set<Pausa> = []
@@ -125,6 +128,7 @@ final class RegiaCielo: NSObject, ObservableObject, CLLocationManagerDelegate {
     /// Accende il cielo. Torna vero quando le stelle sono fiorite.
     @discardableResult
     func accendi(_ che: ScenaCielo.SpecieCercata = .tutto) async -> Bool {
+        guard !via else { return false }
         generazione += 1
         let mio = generazione, partita = CACurrentMediaTime()
         rispondi(false)
@@ -237,6 +241,16 @@ final class RegiaCielo: NSObject, ObservableObject, CLLocationManagerDelegate {
         finestre = 0
         if caricava { Suoni.schedaPronta(soloSfuma: true) }
         rispondi(false)
+    }
+
+    /// Gli Occhi si chiudono: quello che era in attesa non deve più accendere niente, né chiudere gli Occhi aperti dopo; le loro funzioni si lasciano,
+    /// se no resterebbero in memoria tutti e due.
+    func congeda() {
+        via = true
+        spegni()
+        parla = { _, _ in }
+        zoom = { 1 }
+        metteZoom = { _ in }
     }
 
     /// Fermo quando non si vede: niente disegno, niente sensori, niente posizione. Tornato davanti riparte da dove punta il telefono.
@@ -481,6 +495,7 @@ final class RegiaCielo: NSObject, ObservableObject, CLLocationManagerDelegate {
 
     /// Un comando a voce. Se il cielo è spento prima lo accende.
     func comando(_ c: ComandoCielo, _ chiesto: String) {
+        guard !via else { return }
         aVoce = true
         if c == .spegni {
             let era = acceso
