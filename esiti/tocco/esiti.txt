@@ -175,3 +175,7 @@
 2254.9373 E {"frase":"scatta","ok":true,"prova":"cielo-non-sue"}
 2255.7664 E {"dopo":2,"frase":"zoom","ok":true,"prima":1,"prova":"cielo-zoom-voce"}
 2256.6036 E {"dopo":1,"frase":"allarga","ok":true,"prima":2,"prova":"cielo-zoom-voce"}
+2324.2619 V Intercosmos 25 passa alle 2:00, Sir: da nord-est a nord, alta 40 gradi.
+2338.4440 E {"agganciato":"Pesci","aperto":true,"gesti":200,"numeri-rotti":0,"ok":true,"prova":"cielo-scimmia","tasto":"posizione"}
+2340.3499 E {"girato":10.9,"ok":true,"prova":"cielo-dopo-la-scimmia"}
+2340.3722 E {"atteso-ms":16.670000000000002,"fotogrammi":13874,"fra-uno-e-l-altro-99-ms":43.009999999999998,"fra-uno-e-l-altro-meta-ms":16.670000000000002,"lavoro-99-ms":19.039999999999999,"lavoro-max-ms":75.010000000000005,"lavoro-meta-ms":0.84999999999999998,"ok":true,"prova":"cielo-lavoro-tutto"}

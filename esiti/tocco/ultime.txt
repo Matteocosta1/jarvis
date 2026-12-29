@@ -1,40 +1,40 @@
-2249.9839 F 56
-2250.0519 F 50
-2250.1191 F 50
-2250.1218 V [seguito] Bellatrix, Sir, in Orione. L'altra spalla di Orione.
-2250.1266 E {"agganciato":"Bellatrix","detto":"Bellatrix, Sir, in Orione. L'altra spalla di Orione.","frase":"un'altra","ms":11,"ok":true,"presa":true,"prova":"cielo-frase","tasto":"posizione"}
-2250.3970 V [seguito] Orione, Sir. Le tre stelle in fila sono la sua cintura.
-2250.4120 E {"agganciato":"Orione","detto":"Orione, Sir. Le tre stelle in fila sono la sua cintura.","frase":"che costellazione è?","ms":21,"ok":true,"presa":true,"prova":"cielo-frase","tasto":"-"}
-2250.5005 F 47
-2250.5672 F 50
-2251.3531 V [seguito] Ecco Giove, Sir, nel Leone.
-2251.3836 E {"agganciato":"Giove","detto":"Ecco Giove, Sir, nel Leone.","frase":"dov'è Giove?","ms":680,"ok":true,"presa":true,"prova":"cielo-frase","tasto":"-"}
-2252.6758 V [seguito] Ecco Saturno, Sir, nella Balena.
-2252.6880 E {"agganciato":"Saturno","detto":"Ecco Saturno, Sir, nella Balena.","frase":"dov'è Saturno?","ms":1032,"ok":true,"presa":true,"prova":"cielo-frase","tasto":"-"}
-2252.9503 V [seguito] 25 anni luce, Sir. La luce che vede è partita nel 2001.
-2252.9631 E {"agganciato":"Saturno","detto":"25 anni luce, Sir. La luce che vede è partita nel 2001.","frase":"quanto è lontana Vega?","ms":0,"ok":true,"presa":true,"prova":"cielo-frase","tasto":"-"}
-2253.2329 V [seguito] La Stazione spaziale passa alle 6:41, Sir: da ovest a sud, alta 25 gradi.
-2253.2477 E {"agganciato":"Saturno","detto":"La Stazione spaziale passa alle 6:41, Sir: da ovest a sud, alta 25 gradi.","frase":"quando passa la Stazione spaziale?","ms":0,"ok":true,"presa":true,"prova":"cielo-frase","tasto":"-"}
-2253.5386 V [seguito] Qui non c'è la bussola, Sir: il cielo si gira a mano.
-2253.5487 E {"agganciato":"Saturno","detto":"Qui non c'è la bussola, Sir: il cielo si gira a mano.","frase":"segui il telefono","ms":0,"ok":true,"presa":true,"prova":"cielo-frase","tasto":"-"}
-2253.8425 V [seguito] Qui non c'è la bussola, Sir: il cielo è già al suo posto.
-2253.8426 E {"agganciato":"Saturno","detto":"Qui non c'è la bussola, Sir: il cielo è già al suo posto.","frase":"allinea il cielo","ms":0,"ok":true,"presa":true,"prova":"cielo-frase","tasto":"-"}
-2254.1020 V [seguito] Adesso è sotto l'orizzonte, Sir: sorge alle 4:08, a est.
-2254.1119 E {"agganciato":"Saturno","detto":"Adesso è sotto l'orizzonte, Sir: sorge alle 4:08, a est.","frase":"dov'è Venere?","ms":0,"ok":true,"presa":true,"prova":"cielo-frase","tasto":"-"}
-2254.3754 V [seguito] Non è una stella, Sir: è Saturno, nella Balena. I suoi anelli sono quasi tutti ghiaccio.
-2254.3859 E {"agganciato":"Saturno","detto":"Non è una stella, Sir: è Saturno, nella Balena. I suoi anelli sono quasi tutti ghiaccio.","frase":"che stella è quella?","ms":0,"ok":true,"presa":true,"prova":"cielo-frase","tasto":"-"}
-2254.6628 V [seguito] Saturno, Sir, nella Balena. I suoi anelli sono quasi tutti ghiaccio.
-2254.6629 E {"agganciato":"Saturno","detto":"Saturno, Sir, nella Balena. I suoi anelli sono quasi tutti ghiaccio.","frase":"cosa sto guardando?","ms":0,"ok":true,"presa":true,"prova":"cielo-frase","tasto":"-"}
-2254.9352 E {"frase":"che tempo fa domani?","ok":true,"prova":"cielo-non-sue"}
-2254.9355 E {"frase":"metti la musica","ok":true,"prova":"cielo-non-sue"}
-2254.9360 E {"frase":"raccontami la storia di Roma","ok":true,"prova":"cielo-non-sue"}
-2254.9363 E {"frase":"dov'è Bea?","ok":true,"prova":"cielo-non-sue"}
-2254.9365 E {"frase":"un'altra birra","ok":true,"prova":"cielo-non-sue"}
-2254.9369 E {"frase":"chiama Matteo","ok":true,"prova":"cielo-non-sue"}
-2254.9371 E {"frase":"zoom","ok":true,"prova":"cielo-non-sue"}
-2254.9373 E {"frase":"scatta","ok":true,"prova":"cielo-non-sue"}
-2254.9400 P tick
-2255.2339 F 48
-2255.7664 E {"dopo":2,"frase":"zoom","ok":true,"prima":1,"prova":"cielo-zoom-voce"}
-2255.7678 P tick
-2256.6036 E {"dopo":1,"frase":"allarga","ok":true,"prima":2,"prova":"cielo-zoom-voce"}
+2335.2866 T giu 303.7 195.3 arrivato 2335.3042
+2335.3700 T su 303.7 195.3 arrivato 2335.3843
+2335.3843 M 0
+2335.6216 G fascia -1 riceve? accesa true spenta false rett (359.8500000000001, 119.16666666666666, 38.0, 105.18465914023201) dito (292.0, 217.66666666666666) dentro false foglio false stato 0
+2335.6217 G fascia 1 riceve? accesa false spenta false rett (0.0, 0.0, 0.0, 0.0) dito (292.0, 217.66666666666666) dentro false foglio false stato 0
+2335.6105 T giu 292.0 217.7 arrivato 2335.6232
+2335.7271 T su 292.0 217.7 arrivato 2335.7341
+2335.7342 M 0
+2335.9762 G fascia -1 riceve? accesa true spenta false rett (359.8500000000001, 119.16666666666666, 38.0, 105.18465914023201) dito (94.33333333333333, 650.0) dentro false foglio false stato 0
+2335.9763 G fascia 1 riceve? accesa false spenta false rett (0.0, 0.0, 0.0, 0.0) dito (94.33333333333333, 650.0) dentro false foglio false stato 0
+2335.9722 T giu 94.3 650.0 arrivato 2335.9769
+2336.0889 T su 216.7 702.0 arrivato 2336.1017
+2336.1017 M 7
+2336.3359 G fascia -1 riceve? accesa true spenta false rett (359.8500000000001, 119.16666666666666, 38.0, 105.18465914023201) dito (112.66666666666666, 330.3333333333333) dentro false foglio false stato 0
+2336.3359 G fascia 1 riceve? accesa false spenta false rett (0.0, 0.0, 0.0, 0.0) dito (112.66666666666666, 330.3333333333333) dentro false foglio false stato 0
+2336.3207 T giu 112.7 330.3 arrivato 2336.3365
+2336.3707 T su 112.7 330.3 arrivato 2336.3842
+2336.3843 M 0
+2336.3851 P tick
+2336.5839 F 47
+2336.6392 G fascia -1 riceve? accesa true spenta false rett (359.8500000000001, 119.16666666666666, 38.0, 105.18465914023201) dito (164.0, 402.66666666666663) dentro false foglio false stato 0
+2336.6393 G fascia 1 riceve? accesa false spenta false rett (0.0, 0.0, 0.0, 0.0) dito (164.0, 402.66666666666663) dentro false foglio false stato 0
+2336.6114 T giu 164.0 402.7 arrivato 2336.6407
+2336.6947 T su 164.0 402.7 arrivato 2336.7010
+2336.7011 M 0
+2337.4339 F 57
+2338.1844 F 66
+2338.4005 F 48
+2338.4440 E {"agganciato":"Pesci","aperto":true,"gesti":200,"numeri-rotti":0,"ok":true,"prova":"cielo-scimmia","tasto":"posizione"}
+2338.4839 F 48
+2338.5839 F 48
+2338.6505 F 50
+2338.7340 F 65
+2339.2879 G fascia -1 riceve? accesa true spenta false rett (359.8500000000001, 119.16666666666666, 38.0, 105.18465914023201) dito (260.0, 470.0) dentro false foglio false stato 0
+2339.2881 G fascia 1 riceve? accesa false spenta false rett (0.0, 0.0, 0.0, 0.0) dito (260.0, 470.0) dentro false foglio false stato 0
+2339.2819 T giu 260.0 470.0 arrivato 2339.2889
+2339.8318 T su 160.0 470.0 arrivato 2339.8346
+2339.8346 M 24
+2340.3499 E {"girato":10.9,"ok":true,"prova":"cielo-dopo-la-scimmia"}
+2340.3722 E {"atteso-ms":16.670000000000002,"fotogrammi":13874,"fra-uno-e-l-altro-99-ms":43.009999999999998,"fra-uno-e-l-altro-meta-ms":16.670000000000002,"lavoro-99-ms":19.039999999999999,"lavoro-max-ms":75.010000000000005,"lavoro-meta-ms":0.84999999999999998,"ok":true,"prova":"cielo-lavoro-tutto"}
