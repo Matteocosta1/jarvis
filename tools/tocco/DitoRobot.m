@@ -145,6 +145,8 @@ static void scorri(id<XCUIElementSnapshot> n, int livello, NSMutableArray *righe
     _molla = [[XCUIApplication alloc] initWithBundleIdentifier:@"com.apple.springboard"];
     _app = [[XCUIApplication alloc] initWithBundleIdentifier:@"it.discosizer.jarvis"];
     _app.launchArguments = @[@"-bancoTocco", @"1", @"-bancoCartella", kCartella, @"-indirizzo", @"http://127.0.0.1:9/functions/v1/jarvis"];
+    // con l'app compilata per trovare fili e memoria: gli errori finiscono qui, e l'app va avanti
+    _app.launchEnvironment = @{@"TSAN_OPTIONS": @"log_path=/tmp/tocco/controllo-fili:halt_on_error=0:report_signal_unsafe=0", @"ASAN_OPTIONS": @"log_path=/tmp/tocco/controllo-memoria:halt_on_error=0:detect_container_overflow=0"};
     segna(@"lancio l'app");
     [_app launch];
     segna(@"app lanciata");

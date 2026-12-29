@@ -521,7 +521,9 @@ jobs:
       - name: Compila JARVIS
         run: |
           set -o pipefail
-          xcodebuild -project "Untitled Project.xcodeproj" -scheme "Untitled Project" -configuration Debug -destination "id=$UDID" \
+          # 29 dic sera: [fili] trova due fili che toccano la stessa cosa insieme, [memoria] la memoria usata dopo averla lasciata (l'app va molto più piano)
+          PIU=(); echo "$MESSAGGIO" | grep -q "\[fili\]" && PIU=(-enableThreadSanitizer YES ENABLE_DEBUG_DYLIB=NO); echo "$MESSAGGIO" | grep -q "\[memoria\]" && PIU=(-enableAddressSanitizer YES ENABLE_DEBUG_DYLIB=NO); echo "in più: ${PIU[*]:-}"
+          xcodebuild -project "Untitled Project.xcodeproj" -scheme "Untitled Project" -configuration Debug -destination "id=$UDID" ${PIU[@]+"${PIU[@]}"} \
             -derivedDataPath dd CODE_SIGNING_ALLOWED=NO -skipPackagePluginValidation -skipMacroValidation build > app-build.log 2>&1 || { grep -E "error: " app-build.log | sort -u | head -80 | tee esiti/errori.txt; exit 1; }
           grep -E "BUILD" app-build.log
           grep -E ": warning: " app-build.log | grep -F "$GITHUB_WORKSPACE" | sed "s#$GITHUB_WORKSPACE/##" | sort -u > esiti/avvisi.txt || true; wc -l esiti/avvisi.txt
@@ -589,6 +591,7 @@ jobs:
           [ -f /tmp/tocco/spia.log ] && { mkdir -p /tmp/esiti-interrotto; mv /tmp/tocco/* /tmp/esiti-interrotto/; }      # fermato a metà
           for D in /tmp/esiti-*; do [ -d "$D" ] || continue; n=$(basename "$D" | sed 's/^esiti-//'); mkdir -p "esiti/$n"
             cp "$D"/robot.log "$D"/foto-*.jpg esiti/$n/ 2>/dev/null || true
+            for f in "$D"/controllo-*; do [ -f "$f" ] && head -c 900000 "$f" > "esiti/$n/$(basename "$f").txt"; done || true
             mkdir -p "esiti/$n/censimenti"; cp "$D"/censimento-*.json "esiti/$n/censimenti/" 2>/dev/null || true
             if [ -f "$D/spia.log" ]; then grep -E "^[0-9.]+ (E|I|R|V) " "$D/spia.log" > "esiti/$n/esiti.txt" || true; gzip -c "$D/spia.log" > "esiti/$n/spia.log.gz"; fi
           done
