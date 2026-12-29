@@ -1,22 +1,3 @@
-585.3873 F 202
-585.4564 F 54
-585.5339 F 47
-585.9661 E {"a-mano":true,"agganciato":"Orione","apertura-ms":578,"bussola":false,"dalla-frase-ms":3392,"frase":"guarda il cielo","ok":true,"presa":true,"prova":"cielo-apre-1"}
-586.0293 V [seguito] Orione, Sir. Le tre stelle in fila sono la sua cintura.
-586.1006 F 46
-588.1094 F 109
-589.3266 R dita mai arrivate (1)
-599.5566 E {"chiesta":[120,0],"fatta":[0,0],"in":0.34999999999999998,"ok":false,"prova":"cielo-trascina"}
-601.3769 R dita mai arrivate (2)
-611.0599 E {"chiesta":[-120,0],"fatta":[0,0],"in":0.34999999999999998,"ok":false,"prova":"cielo-trascina"}
-612.8925 R dita mai arrivate (3)
-622.9050 E {"chiesta":[0,90],"fatta":[0,0],"in":0.34999999999999998,"ok":false,"prova":"cielo-trascina"}
-624.7236 R dita mai arrivate (4)
-634.4131 E {"chiesta":[0,-90],"fatta":[0,0],"in":0.34999999999999998,"ok":false,"prova":"cielo-trascina"}
-636.0957 R dita mai arrivate (5)
-644.4700 F 86
-645.3593 E {"chiesta":[80,60],"fatta":[0,0],"in":0.25,"ok":false,"prova":"cielo-trascina"}
-647.5076 R dita mai arrivate (6)
 658.1722 E {"chiesta":[-150,-40],"fatta":[0,0],"in":0.59999999999999998,"ok":false,"prova":"cielo-trascina"}
 659.8703 R dita mai arrivate (7)
 669.4082 E {"chiesta":[30,0],"fatta":[0,0],"in":0.20000000000000001,"ok":false,"prova":"cielo-trascina"}
@@ -38,3 +19,22 @@
 716.3116 R dita mai arrivate (12)
 725.1979 R dita mai arrivate (13)
 733.8092 E {"ancora":0,"ok":true,"prova":"cielo-ferma"}
+734.8345 R dita mai arrivate (14)
+743.5781 R dita mai arrivate (15)
+752.6544 R dita mai arrivate (16)
+761.9004 R dita mai arrivate (17)
+771.6719 R dita mai arrivate (18)
+781.0715 R dita mai arrivate (19)
+790.2567 R dita mai arrivate (20)
+799.3589 E {"alzo":45,"ok":true,"prova":"cielo-limite","verso":"in basso"}
+800.4064 R dita mai arrivate (21)
+809.3814 R dita mai arrivate (22)
+814.9259 F 175
+814.9962 F 70
+818.4392 R dita mai arrivate (23)
+827.6574 R dita mai arrivate (24)
+837.0377 R dita mai arrivate (25)
+846.7310 R dita mai arrivate (26)
+856.1121 R dita mai arrivate (27)
+864.2859 F 67
+866.9265 E {"alzo":45,"ok":true,"prova":"cielo-limite","verso":"in alto"}

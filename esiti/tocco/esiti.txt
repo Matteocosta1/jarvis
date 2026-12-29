@@ -65,3 +65,19 @@
 716.3116 R dita mai arrivate (12)
 725.1979 R dita mai arrivate (13)
 733.8092 E {"ancora":0,"ok":true,"prova":"cielo-ferma"}
+734.8345 R dita mai arrivate (14)
+743.5781 R dita mai arrivate (15)
+752.6544 R dita mai arrivate (16)
+761.9004 R dita mai arrivate (17)
+771.6719 R dita mai arrivate (18)
+781.0715 R dita mai arrivate (19)
+790.2567 R dita mai arrivate (20)
+799.3589 E {"alzo":45,"ok":true,"prova":"cielo-limite","verso":"in basso"}
+800.4064 R dita mai arrivate (21)
+809.3814 R dita mai arrivate (22)
+818.4392 R dita mai arrivate (23)
+827.6574 R dita mai arrivate (24)
+837.0377 R dita mai arrivate (25)
+846.7310 R dita mai arrivate (26)
+856.1121 R dita mai arrivate (27)
+866.9265 E {"alzo":45,"ok":true,"prova":"cielo-limite","verso":"in alto"}
