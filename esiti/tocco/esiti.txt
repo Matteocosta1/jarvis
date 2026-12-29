@@ -90,3 +90,23 @@
 2748.6857 E {"chiusa-ms":911,"comando":false,"fermo-max-ms":463,"ok":false,"prova":"cielo-venti-storta","schermo-sveglio":false,"volta":1}
 2754.8469 E {"chiusa-ms":0,"comando":false,"fermo-max-ms":766,"ok":false,"prova":"cielo-venti-storta","schermo-sveglio":false,"volta":2}
 2773.6451 E {"chiusa-ms":896,"comando":false,"fermo-max-ms":301,"ok":false,"prova":"cielo-venti-storta","schermo-sveglio":false,"volta":7}
+2781.9212 E {"chiusa-ms":886,"comando":false,"fermo-max-ms":392,"ok":false,"prova":"cielo-venti-storta","schermo-sveglio":false,"volta":9}
+2814.9012 E {"chiusa-ms":753,"comando":false,"fermo-max-ms":1717,"ok":false,"prova":"cielo-venti-storta","schermo-sveglio":false,"volta":18}
+2820.2135 E {"aperture":20,"cresce-mb":-0.90000000000000002,"in-memoria":0,"memoria-mb":[101,104.2,109,110.7,112.40000000000001,112.90000000000001,111.40000000000001,112.09999999999999,112.3,111.40000000000001,111.3,111.09999999999999,110.3,110.2,110.59999999999999,110,110,110.5,111.5,113.5],"ok":false,"prime-ms":1650,"prova":"cielo-venti","storte":6,"tutte-ms":[11378,1958,1655,1650,1563,1575,1620,1734,1571,1699,1638,1621,1616,1585,1604,1572,1591,1569,1567,1791],"ultime-ms":1572}
+2820.2150 I finita cielo-venti in 99.6 s, fotogrammi 61491
+2820.2156 I prova cielo-fine
+2821.7979 E {"a-mano":true,"agganciato":"Orione","apertura-ms":626,"bussola":false,"dalla-frase-ms":951,"frase":"guarda il cielo","ok":true,"presa":true,"prova":"cielo-apre"}
+2821.8215 V [seguito] Orione, Sir. Le tre stelle in fila sono la sua cintura.
+2825.4057 E {"chiesta":[120,0],"fatta":[109.8,2.3999999999999999],"in":0.34999999999999998,"ok":true,"prova":"cielo-trascina"}
+2826.8784 E {"chiesta":[-120,0],"fatta":[-110.09999999999999,0.80000000000000004],"in":0.34999999999999998,"ok":true,"prova":"cielo-trascina"}
+2828.4033 E {"chiesta":[0,90],"fatta":[-0.20000000000000001,79.599999999999994],"in":0.34999999999999998,"ok":true,"prova":"cielo-trascina"}
+2829.8882 E {"chiesta":[0,-90],"fatta":[-0.10000000000000001,-80],"in":0.34999999999999998,"ok":true,"prova":"cielo-trascina"}
+2831.2322 E {"chiesta":[80,60],"fatta":[71.099999999999994,55.200000000000003],"in":0.25,"ok":true,"prova":"cielo-trascina"}
+2833.0732 E {"chiesta":[-150,-40],"fatta":[-140.90000000000001,-36.600000000000001],"in":0.59999999999999998,"ok":true,"prova":"cielo-trascina"}
+2834.3549 E {"chiesta":[30,0],"fatta":[20,0.40000000000000002],"in":0.20000000000000001,"ok":true,"prova":"cielo-trascina"}
+2835.6448 E {"chiesta":[0,-25],"fatta":[-0,-15],"in":0.20000000000000001,"ok":true,"prova":"cielo-trascina"}
+2836.8110 E {"chiesta":[170,10],"fatta":[159.30000000000001,13],"in":0.12,"ok":true,"prova":"cielo-trascina"}
+2840.5650 E {"col-dito":38.700000000000003,"ok":true,"poi-fermo":true,"prova":"cielo-lancio","scivola":12.800000000000001,"verso":-1}
+2844.3080 E {"col-dito":41.200000000000003,"ok":true,"poi-fermo":true,"prova":"cielo-lancio","scivola":14.300000000000001,"verso":1}
+2846.1212 E {"ancora":0,"ok":true,"prova":"cielo-ferma"}
+2850.2430 E {"alzo":-12,"ok":true,"prova":"cielo-limite","verso":"in basso"}
