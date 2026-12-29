@@ -109,15 +109,25 @@ final class SensiCielo {
     private var daQuando = 0.0
     /// Si parte dal nord della bussola: quello vero vuole la posizione (in Italia sono tre o quattro gradi).
     private(set) var magnetico = false
+    #if DEBUG
+    /// Banco del tocco (solo ramo claude/tocco): un telefono finto, che punta dove dice la prova (azimut, alzo, rollio).
+    static var finto: ((_ t: Double) -> (az: Double, alt: Double, rollio: Double))?
+    private var fintoAcceso = false
+    var attivi: Bool { fintoAcceso || movimento.isDeviceMotionActive }
+    #else
     var attivi: Bool { movimento.isDeviceMotionActive }
+    #endif
 
     /// Il telefono sa dove punta (non il Mac, non l'iPhone virtuale).
-    var ci: Bool { movimento.isDeviceMotionAvailable && !CMMotionManager.availableAttitudeReferenceFrames().isDisjoint(with: [.xTrueNorthZVertical, .xMagneticNorthZVertical]) }
+    var ci: Bool { SensiCielo.finto != nil || movimento.isDeviceMotionAvailable && !CMMotionManager.availableAttitudeReferenceFrames().isDisjoint(with: [.xTrueNorthZVertical, .xMagneticNorthZVertical]) }
     /// La bussola è disturbata (magneti, metallo vicino).
     private(set) var incerta = false
 
     /// `nordVero`: iOS lo sa solo con la posizione; senza, si parte subito da quello magnetico.
     func accendi(nordVero: Bool) {
+        #if DEBUG
+        if SensiCielo.finto != nil { fintoAcceso = true; return }
+        #endif
         guard ci, !movimento.isDeviceMotionActive else { return }
         magnetico = !nordVero || !CMMotionManager.availableAttitudeReferenceFrames().contains(.xTrueNorthZVertical)
         parti()
@@ -127,10 +137,22 @@ final class SensiCielo {
         movimento.startDeviceMotionUpdates(using: magnetico ? .xMagneticNorthZVertical : .xTrueNorthZVertical)
         daQuando = CACurrentMediaTime()
     }
-    func spegni() { if movimento.isDeviceMotionActive { movimento.stopDeviceMotionUpdates() } }
+    func spegni() {
+        #if DEBUG
+        fintoAcceso = false
+        #endif
+        if movimento.isDeviceMotionActive { movimento.stopDeviceMotionUpdates() }
+    }
 
     /// L'ultima lettura: gli assi del telefono in nord, ovest, alto; quanto gira; quanto è vecchia all'istante `t`.
     func leggi(alle t: Double) -> (giro: GiroCamera, gira: V3, vecchio: Double)? {
+        #if DEBUG
+        if let f = SensiCielo.finto {
+            guard fintoAcceso else { return nil }
+            let q = f(t)
+            return (giro: GiroCamera(az: q.az, alt: q.alt, rollio: q.rollio), gira: V3(0, 0, 0), vecchio: 0)
+        }
+        #endif
         guard let d = movimento.deviceMotion, t - d.timestamp < 0.5 else {                  // riaccesi i sensori, l'ultima lettura di prima non conta
             // il nord vero non arriva: quello magnetico
             if movimento.isDeviceMotionActive, !magnetico, t - daQuando > 0.9 { magnetico = true; movimento.stopDeviceMotionUpdates(); parti() }
