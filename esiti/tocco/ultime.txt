@@ -1,0 +1,40 @@
+2720.1250 E {"cerchi":7,"cerchi-da":1129.5,"cima":904,"dentro":true,"dove":"Pianeti","ok":true,"prova":"cielo-posti","scheda-fino-a":336,"tasti":7,"ultima-cella":1107}
+2720.3338 F 48
+2721.1718 F 55
+2721.2252 F 53
+2721.2531 E {"cerchi":7,"cerchi-da":1129.5,"cima":861,"dentro":true,"dove":"Satelliti","ok":true,"prova":"cielo-posti","scheda-fino-a":336,"tasti":7,"ultima-cella":1106}
+2722.3338 F 67
+2722.4071 F 73
+2722.4402 E {"cerchi":7,"cerchi-da":1129.5,"cima":861,"dentro":true,"dove":"Costellazioni","ok":true,"prova":"cielo-posti","scheda-fino-a":336,"tasti":7,"ultima-cella":1106}
+2722.4838 F 48
+2723.2172 F 83
+2723.6172 F 48
+2723.6838 F 67
+2723.7840 E {"cerchi":7,"cerchi-da":1129.5,"cima":861,"dentro":true,"dove":"Eventi","ok":true,"prova":"cielo-posti","scheda-fino-a":336,"tasti":7,"ultima-cella":1103}
+2723.8505 F 48
+2724.6005 F 98
+2725.9927 F 59
+2726.0672 F 50
+2726.0832 E {"cerchi":7,"cerchi-da":1129.5,"cima":907,"dentro":true,"dove":"Posizione","ok":true,"prova":"cielo-posti","scheda-fino-a":336,"tasti":7,"ultima-cella":982}
+2726.6014 F 151
+2727.2261 F 91
+2727.4561 F 205
+2727.6341 E {"cerchi":7,"cerchi-da":1129.5,"cima":928.5,"dentro":true,"dove":"Mito","ok":true,"prova":"cielo-posti","scheda-fino-a":336,"tasti":7,"ultima-cella":1003.5}
+2727.6984 G fascia -1 riceve? accesa true spenta false rett (796.0, 60.25, 38.0, 210.0) dito (500.5, 665.5) dentro false foglio false stato 0
+2727.6990 G fascia 1 riceve? accesa false spenta false rett (0.0, 0.0, 0.0, 0.0) dito (500.5, 665.5) dentro false foglio false stato 0
+2727.6762 T giu 500.5 665.5 arrivato 2727.7002
+2727.8509 F 67
+2728.0009 F 50
+2728.2262 T su 333.5 665.5 arrivato 2728.2560
+2728.2561 M 20
+2728.2672 F 117
+2728.4505 F 50
+2728.5672 F 65
+2728.7172 F 67
+2728.8547 E {"girato":13.4,"ok":true,"prova":"cielofoto-dito","schermo":[834,1210]}
+2728.9005 F 50
+2728.9005 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa210,232
+2728.9672 F 67
+2729.0506 F 50
+2729.3230 I finita cielofoto in 27.9 s, fotogrammi 1451
+2729.3233 I fine
