@@ -1,0 +1,60 @@
+Tue Dec 29 22:23:08 UTC 2026
+Apple-Watch-SE-44mm-2nd-generation · watchOS-11-5 · D5591489-FD43-432E-AE71-75F074F04DFC
+	Finished
+
+Tue Dec 29 22:24:02 UTC 2026
+it.discosizer.jarvis.watchkitapp
+it.discosizer.jarvis.watchkitapp: 6260
+/Users/runner/Library/Developer/CoreSimulator/Devices/D5591489-FD43-432E-AE71-75F074F04DFC/data/Containers/Data/Application/976CCB0D-FDD6-4C40-B35C-99B3DA9FF80E/Documents
+da 51 secondi non chiede niente: guardo cosa fanno i suoi fili (6260)
+Tue Dec 29 22:27:49 UTC 2026
+   80.68  bene  Diario: davanti Diario, chiusa - · fermo: apre 157.7 ms, aperta 0.9 ms, chiude 90.2 ms · memoria 43.2 MB
+   89.12  bene  Sonno: davanti Sonno, chiusa - · fermo: apre 171.4 ms, aperta 3.4 ms, chiude 114.2 ms · memoria 43.6 MB
+   99.29  bene  Cuore: davanti Cuore, chiusa - · fermo: apre 378.0 ms, aperta 5.0 ms, chiude 90.3 ms · memoria 44.0 MB
+finito
+    0.03  partita · schermo (184.0, 224.0) · watchOS 11.5
+    4.07  avvio, dopo 4 s: fermo al massimo 415.7 ms, memoria 33.8 MB
+    8.07  avvio, dopo 8 s: fermo al massimo 84.8 ms, memoria 34.3 MB
+   12.10  avvio, dopo 12 s: fermo al massimo 56.6 ms, memoria 34.6 MB
+   16.11  avvio, dopo 16 s: fermo al massimo 56.2 ms, memoria 34.8 MB
+   20.21  avvio, dopo 20 s: fermo al massimo 217.1 ms, memoria 35.7 MB
+   24.25  avvio, dopo 24 s: fermo al massimo 133.2 ms, memoria 36.2 MB
+   34.94  nessuno ha fotografato principale
+   50.43  bene  Briefing: davanti Briefing, chiusa - · fermo: apre 364.1 ms, aperta 8.9 ms, chiude 117.5 ms · memoria 40.7 MB
+   58.98  bene  Meteo: davanti Meteo, chiusa - · fermo: apre 150.9 ms, aperta 72.1 ms, chiude 124.0 ms · memoria 41.6 MB
+   66.16  bene  Email: davanti Email, chiusa - · fermo: apre 161.8 ms, aperta 0.7 ms, chiude 66.0 ms · memoria 41.9 MB
+   72.92  bene  Spesa: davanti Spesa, chiusa - · fermo: apre 183.6 ms, aperta 1.2 ms, chiude 86.5 ms · memoria 42.7 MB
+   80.68  bene  Diario: davanti Diario, chiusa - · fermo: apre 157.7 ms, aperta 0.9 ms, chiude 90.2 ms · memoria 43.2 MB
+   89.12  bene  Sonno: davanti Sonno, chiusa - · fermo: apre 171.4 ms, aperta 3.4 ms, chiude 114.2 ms · memoria 43.6 MB
+   99.29  bene  Cuore: davanti Cuore, chiusa - · fermo: apre 378.0 ms, aperta 5.0 ms, chiude 90.3 ms · memoria 44.0 MB
+  273.85  bene  Vitals: davanti Vitals, chiusa - · fermo: apre 164411.0 ms, aperta 7.1 ms, chiude 76.2 ms · memoria 53.2 MB
+  281.64  bene  Sentinella: davanti Sentinella, chiusa - · fermo: apre 138.9 ms, aperta 0.2 ms, chiude 55.6 ms · memoria 52.4 MB
+  288.48  bene  Ricordi: davanti Ricordi, chiusa - · fermo: apre 235.7 ms, aperta 3.3 ms, chiude 53.7 ms · memoria 52.3 MB
+  295.25  bene  Serata: davanti Serata, chiusa - · fermo: apre 117.9 ms, aperta 0.3 ms, chiude 51.6 ms · memoria 52.4 MB
+  302.09  bene  Musica: davanti Musica, chiusa - · fermo: apre 97.0 ms, aperta 0.4 ms, chiude 229.4 ms · memoria 52.3 MB
+  310.18  bene  Archivio: davanti Archivio, chiusa - · fermo: apre 161.2 ms, aperta 0.3 ms, chiude 67.0 ms · memoria 52.3 MB
+  318.21  bene  GitHub: davanti GitHub, chiusa - · fermo: apre 134.6 ms, aperta 3.1 ms, chiude 75.1 ms · memoria 52.2 MB
+  325.89  bene  Supabase: davanti Supabase, chiusa - · fermo: apre 142.2 ms, aperta 0.3 ms, chiude 76.0 ms · memoria 52.3 MB
+  333.59  bene  Costi: davanti Costi, chiusa - · fermo: apre 131.6 ms, aperta 0.6 ms, chiude 59.2 ms · memoria 52.3 MB
+  340.78  bene  Sistemi: davanti Sistemi, chiusa - · fermo: apre 221.4 ms, aperta 0.7 ms, chiude 85.5 ms · memoria 52.5 MB
+  347.94  bene  Impostazioni: davanti Impostazioni, chiusa - · fermo: apre 184.9 ms, aperta 0.3 ms, chiude 55.8 ms · memoria 52.5 MB
+  356.11  bene  Workshop: davanti Workshop, chiusa - · fermo: apre 120.0 ms, aperta 3.1 ms, chiude 58.7 ms · memoria 52.5 MB
+  363.98  bene  Obiettivi: davanti Obiettivi, chiusa - · fermo: apre 143.8 ms, aperta 4.7 ms, chiude 59.1 ms · memoria 52.5 MB
+  371.60  bene  Bea: davanti Bea, chiusa - · fermo: apre 385.9 ms, aperta 6.0 ms, chiude 82.7 ms · memoria 52.7 MB
+  378.63  bene  Protocolli: davanti Protocolli, chiusa - · fermo: apre 120.2 ms, aperta 0.2 ms, chiude 61.9 ms · memoria 52.8 MB
+  385.38  bene  Traccia: davanti Traccia, chiusa - · fermo: apre 90.1 ms, aperta 0.2 ms, chiude 51.9 ms · memoria 52.9 MB
+  391.79  bene  Radar: davanti Radar, chiusa - · fermo: apre 85.3 ms, aperta 0.1 ms, chiude 55.5 ms · memoria 52.8 MB
+  398.40  bene  Priorità: davanti Priorità, chiusa - · fermo: apre 99.3 ms, aperta 0.2 ms, chiude 54.8 ms · memoria 52.8 MB
+  405.77  bene  Organismo: davanti Organismo, chiusa - · fermo: apre 250.8 ms, aperta 0.3 ms, chiude 64.6 ms · memoria 54.2 MB
+  412.38  bene  Satellite: davanti Satellite, chiusa - · fermo: apre 123.4 ms, aperta 0.4 ms, chiude 76.8 ms · memoria 54.1 MB
+  419.78  bene  Social: davanti Social, chiusa - · fermo: apre 99.9 ms, aperta 0.3 ms, chiude 85.5 ms · memoria 54.2 MB
+  426.51  bene  Travel: davanti Travel, chiusa - · fermo: apre 201.4 ms, aperta 1.2 ms, chiude 52.6 ms · memoria 54.1 MB
+  441.85  bene  di corsa: aperta e chiusa -, due di fila Spesa, chiusa e riaperta Costi
+  478.99  giro svelto: fermo al massimo 173.0 ms, memoria 56.8 MB
+  516.57  giro svelto: fermo al massimo 204.0 ms, memoria 57.8 MB
+  553.35  giro svelto: fermo al massimo 185.2 ms, memoria 58.2 MB
+  553.35  bene  memoria dopo i giri: [54.4, 56.8, 57.8, 58.2], fra il primo e il terzo 1.4 MB
+  564.42  nessuno ha fotografato alla-fine
+  564.43  fine · schermate 29, storte 0
+      69
+Tue Dec 29 22:35:24 UTC 2026
