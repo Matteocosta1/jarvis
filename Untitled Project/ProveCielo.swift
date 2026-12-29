@@ -5,6 +5,7 @@ import Foundation
 import QuartzCore
 import SwiftUI
 import UIKit
+import UserNotifications
 
 // MARK: - IL BANCO DEL TOCCO · CIELO negli Occhi (29 dic 2026; solo ramo claude/tocco)
 // Sull'iPhone virtuale la fotocamera e la bussola non ci sono: il cielo si apre con la frase, come sul Mac, e si gira col dito. Le dita sono quelle
@@ -129,7 +130,14 @@ extension RegistaTocco {
     func provaCieloUno(_ quale: String) async {
         RegiaCielo.sposta = 1798576200000 - Date().timeIntervalSince1970 * 1000
         await permessi()
-        if quale == "telefono" { await colTelefono(); RegiaCielo.sposta = 0; return }
+        switch quale {
+        case "telefono": await colTelefono(); RegiaCielo.sposta = 0; return
+        case "incroci": await incroci(); RegiaCielo.sposta = 0; return
+        case "pagine": await lePagine(); RegiaCielo.sposta = 0; return
+        case "venti": await venti(); RegiaCielo.sposta = 0; return
+        case "libera": await scimmiaLibera(); RegiaCielo.sposta = 0; return
+        default: break
+        }
         guard await apriCielo("guarda il cielo", "cielo-apre") else { await comanda(["foto": "cielo-non-si-apre"]); await chiudiOcchi(); return }
         await dormi(1.2)
         Self.misureCielo = []
@@ -144,6 +152,10 @@ extension RegistaTocco {
         case "scimmia": await scimmia()
         case "dietro": await dietroUnAltra()
         case "fine": await fine()
+        case "foto": await fotoSopra()
+        case "notifica": await notifica()
+        case "altri": await altriCerchi()
+        case "fuori": await fuoriDallApp()
         default: segna("I", "pezzo sconosciuto " + quale)
         }
         lavoroDelCielo("cielo-lavoro-" + quale)
@@ -826,6 +838,391 @@ extension RegistaTocco {
         await dormi(2.6)
         esito("cielo-chiuso-di-corsa", ["ok": acceso != nil && !ComandoCielo.acceso && !UIApplication.shared.isIdleTimerDisabled && regia?.acceso != true, "comando": ComandoCielo.acceso,
                                          "schermo-sveglio": UIApplication.shared.isIdleTimerDisabled, "resta": regia != nil, "acceso": regia?.acceso ?? false])
+        await chiudiOcchi()
+    }
+
+    // MARK: gli incroci (29 dic, 18:51: «facciamo un ricontrollo a fondo di nuovo su anche su tutto»)
+
+    /// Il cielo insieme al resto dell'app: FOTO sopra, una notifica che arriva, gli altri cerchi, una domanda che non è sua, fuori dall'app, le pagine
+    /// che girano, venti aperture di fila, la scimmia che tocca dappertutto.
+    private func incroci() async {
+        guard await apriCielo("guarda il cielo", "cielo-incroci-apre") else { await comanda(["foto": "cielo-non-si-apre"]); await chiudiOcchi(); return }
+        await dormi(1.2)
+        Self.misureCielo = []
+        await fotoSopra()
+        await notifica()
+        await altriCerchi()
+        await fuoriDallApp()
+        lavoroDelCielo("cielo-lavoro-incroci")
+        await chiudiOcchi()
+        await lePagine()
+        await venti()
+        await scimmiaLibera()
+    }
+
+    /// Una foto finta da scegliere: sull'iPhone virtuale la fotocamera non c'è.
+    private func fotoFinta(_ k: Int) -> Data? {
+        let f = UIGraphicsImageRendererFormat()
+        f.scale = 1
+        let c: [UIColor] = [UIColor.systemRed, UIColor.systemGreen, UIColor.systemOrange]
+        let i = UIGraphicsImageRenderer(size: CGSize(width: 600, height: 800), format: f).image { x in
+            c[k % c.count].setFill()
+            x.fill(CGRect(x: 0, y: 0, width: 600, height: 800))
+        }
+        return i.jpegData(compressionQuality: 0.7)
+    }
+
+    /// Le foto da scegliere col cielo aperto: la miniatura non copre niente, FOTO sopra ferma il cielo, il dito gira le foto e non le stelle, e tornati riparte.
+    private func fotoSopra() async {
+        guard let g = ganci, let s = scena, let r = regia, let p = pannello, let w = FasciaAlta.finestra else { return }
+        let mie: [UUID] = (0..<3).compactMap { k in fotoFinta(k).flatMap { FotoOcchi.condivise.aggiungi([$0]) } }
+        let W = Double(w.bounds.width)
+        s.vai(135, 42)
+        await dormi(1)
+        await comanda(["foto": "cielo-14-miniatura"])
+        posti(await censisci("cielo-miniatura"), "con la miniatura")
+        r.apri(.stelle)
+        await attendi(3) { p.aperto && p.pieno == .stelle }
+        await dormi(0.6)
+        await comanda(["foto": "cielo-14-miniatura-stelle"])
+        posti(await censisci("cielo-miniatura-stelle"), "con la miniatura e le stelle")
+        for giro in 0..<2 {
+            Self.fermoMax = 0
+            var presa = true
+            if giro == 0 {
+                await zitto()
+                presa = g.jarvis.comandoScritto("fammi vedere le foto")
+            } else {
+                let v = await censisci("cielo-miniatura-2")
+                if let c = v.first(where: { $0.tipo == 9 && $0.nome.contains("da scegliere") }) { await tocco(centro(c.rett)) } else { presa = false }
+            }
+            let su = await attendi(3) { r.inPausa }
+            await dormi(0.7)
+            if giro == 0 { await comanda(["foto": "cielo-14-foto"]) }
+            let az0 = s.az, al0 = s.alt, m0 = Self.misureCielo.count
+            for (da, a) in [(300.0, 110.0), (110.0, 300.0)] { await dita([Self.strada(CGPoint(x: da, y: 430), CGPoint(x: a, y: 430), durata: 0.2)]); await dormi(0.4) }
+            let fermo: Bool = Self.misureCielo.count == m0 && abs(s.az - az0) + abs(s.alt - al0) < 0.01
+            await tocco(CGPoint(x: W / 2, y: 96))                                          // fuori dalla foto: si torna negli Occhi
+            let giu = await attendi(3) { !r.inPausa }
+            let m1 = Self.misureCielo.count
+            await dormi(1)
+            let riparte = Self.misureCielo.count - m1
+            esito("cielo-foto-sopra", ["ok": mie.count == 3 && presa && su != nil && fermo && giu != nil && riparte > 15 && r.acceso && Self.fermoMax < 0.3, "come": giro == 0 ? "a voce" : "dalla miniatura", "presa": presa,
+                                       "apre-ms": ms(su), "cielo-fermo": fermo, "torna-ms": ms(giu), "fotogrammi-dopo": riparte, "fermo-max-ms": ms(Self.fermoMax)])
+        }
+        // scartate tutte da dentro FOTO: si chiude da solo e il cielo riparte
+        await zitto()
+        _ = g.jarvis.comandoScritto("fammi vedere le foto")
+        await attendi(3) { r.inPausa }
+        await dormi(0.6)
+        for id in mie { _ = FotoOcchi.condivise.scarta(id); await dormi(0.35) }
+        let solo = await attendi(4) { !r.inPausa }
+        let m2 = Self.misureCielo.count
+        await dormi(1)
+        esito("cielo-foto-finite", ["ok": solo != nil && Self.misureCielo.count - m2 > 15 && r.acceso, "ms": ms(solo), "fotogrammi-dopo": Self.misureCielo.count - m2])
+        r.chiudiPannello()
+        await dormi(0.4)
+    }
+
+    /// Una notifica mentre guarda il cielo: arriva sopra e il cielo va avanti; toccata, JARVIS la ripete e il cielo resta com'era.
+    private func notifica() async {
+        guard let g = ganci, let s = scena, let r = regia, let w = FasciaAlta.finestra else { return }
+        let centroNotifiche = UNUserNotificationCenter.current(), W = Double(w.bounds.width)
+        let stato = await centroNotifiche.notificationSettings().authorizationStatus
+        guard stato == .authorized else { esito("cielo-notifica", ["ok": false, "errore": "notifiche non permesse", "stato": stato.rawValue]); return }
+        func manda(_ testo: String) async {
+            let c = UNMutableNotificationContent()
+            c.title = "JARVIS"
+            c.body = testo
+            c.sound = .default
+            c.userInfo = ["jarvis_azione": "leggi", "jarvis_testo": testo]
+            try? await centroNotifiche.add(UNNotificationRequest(identifier: UUID().uuidString, content: c, trigger: UNTimeIntervalNotificationTrigger(timeInterval: 1, repeats: false)))
+        }
+        await zitto()
+        s.vai(150, 45)
+        await dormi(0.8)
+        Self.fermoMax = 0
+        var m0 = Self.misureCielo.count
+        await manda("Sir, una notifica di prova sopra il cielo.")
+        await dormi(2.2)
+        await comanda(["foto": "cielo-15-notifica"])
+        let az0 = s.az, durante = Self.misureCielo.count - m0
+        await dita([Self.strada(CGPoint(x: 270, y: 470), CGPoint(x: 150, y: 470), durata: 0.3, fermo: (0.02, 0.12))])
+        await dormi(0.3)
+        esito("cielo-notifica", ["ok": r.acceso && !r.inPausa && durante > 40 && abs(ParoleCielo.svolta(s.az - az0)) > 6 && Self.fermoMax < 0.3, "fotogrammi": durante, "girato": dieci(s.az - az0), "fermo-max-ms": ms(Self.fermoMax)])
+        await dormi(5.5)                                                                   // il primo avviso se n'è andato
+        if let i = r.risorse?.dati.stellaDi["Betelgeuse"] { s.vai(135, 42); await dormi(0.4); s.aggancia(.stella(i)) }
+        await dormi(0.6)
+        let prima = nomeScelto()
+        Self.fermoMax = 0
+        await manda("Sir, tocchi questa notifica di prova.")
+        await dormi(1.9)
+        await comanda(["dita": [[[0.0, W / 2, 84.0], [0.06, W / 2, 84.0]]]])                // il dito va sull'avviso di iOS, non sull'app
+        let letta = await attendi(6) { g.jarvis.fase == .parlo || g.jarvis.messaggi.last?.testo.contains("notifica di prova") == true }
+        await dormi(0.6)
+        await comanda(["foto": "cielo-15-notifica-toccata"])
+        m0 = Self.misureCielo.count
+        await dormi(1)
+        esito("cielo-notifica-toccata", ["ok": letta != nil && r.acceso && !r.inPausa && Self.misureCielo.count - m0 > 15 && nomeScelto() == prima && Self.fermoMax < 0.3, "letta-ms": ms(letta), "acceso": r.acceso, "in-pausa": r.inPausa,
+                                         "davanti": g.pila.voceDavanti?.sezione.nome ?? "-", "agganciato": nomeScelto(), "prima": prima, "fermo-max-ms": ms(Self.fermoMax)])
+        // e dopo la voce il cielo risponde ancora
+        await zitto()
+        if g.jarvis.fase != .attesa { g.jarvis.interrompi(); await dormi(0.5) }
+        Self.detti = []
+        let presa = g.jarvis.comandoScritto("dov'è Giove?")
+        let trovato = await attendi(4) { self.nomeScelto() == "Giove" }
+        esito("cielo-dopo-la-notifica", ["ok": presa && trovato != nil && r.acceso, "presa": presa, "ms": ms(trovato), "fase": "\(g.jarvis.fase)", "detto": Self.detti.last ?? "-"])
+        await dormi(0.5)
+    }
+
+    /// Gli altri cerchi col cielo acceso, dove la fotocamera non c'è: JARVIS lo dice, il cielo resta. Poi una domanda che non è del cielo, senza rete.
+    private func altriCerchi() async {
+        guard let g = ganci, let r = regia, let s = scena else { return }
+        s.vai(135, 42)
+        await dormi(0.8)
+        let dice = OcchiAperti.parla
+        var detti: [String] = []
+        OcchiAperti.parla = { detti.append($0) }
+        for n in ["Flash", "Etichette", "Ologramma", "Cerca", "Manda allo Studio", "Aereo"] {
+            detti = []
+            Self.fermoMax = 0
+            guard let c = tasto(await censisci("cielo-altri"), n) else { esito("cielo-altri-cerchi", ["ok": false, "cerchio": n, "errore": "non trovato"]); continue }
+            await tocco(centro(c))
+            await dormi(1)
+            let m = Self.misureCielo.count
+            await dormi(0.6)
+            esito("cielo-altri-cerchi", ["ok": r.acceso && !r.inPausa && Self.misureCielo.count > m && Self.fermoMax < 0.3, "cerchio": n, "detto": detti, "acceso": r.acceso, "fermo-max-ms": ms(Self.fermoMax)])
+        }
+        OcchiAperti.parla = dice
+        // «che tempo fa domani?» va al cervello, che qui non risponde: il cielo non se ne accorge
+        await zitto()
+        Self.fermoMax = 0
+        let lontana = Task { await g.jarvis.inviaScritto("che tempo fa domani a Roma?") }
+        await dormi(0.4)
+        let m1 = Self.misureCielo.count
+        await attendi(20) { g.jarvis.fase == .attesa }
+        await dormi(0.6)
+        lontana.cancel()
+        await zitto()
+        Self.detti = []
+        let presa = g.jarvis.comandoScritto("dov'è Saturno?")
+        let c = await attendi(4) { !Self.detti.isEmpty }
+        esito("cielo-senza-rete", ["ok": r.acceso && !r.inPausa && Self.misureCielo.count > m1 && presa && c != nil && Self.fermoMax < 0.3, "acceso": r.acceso, "presa": presa, "detto": Self.detti.last ?? "-", "fermo-max-ms": ms(Self.fermoMax),
+                                   "ultimo-messaggio": String((g.jarvis.messaggi.last?.testo ?? "-").prefix(120))])
+        await dormi(0.5)
+    }
+
+    /// Uscendo dall'app il cielo si è fermato davvero.
+    static var fermatoFuori = false
+    /// Esce dall'app col cielo acceso e torna: si ferma, riparte da dov'era, il dito e la voce rispondono. Poi iOS chiede memoria.
+    private func fuoriDallApp() async {
+        guard let g = ganci, let r = regia, let s = scena, let p = pannello else { return }
+        for giro in 0..<3 {
+            s.vai(135, 42)
+            if let i = r.risorse?.dati.stellaDi["Betelgeuse"] { await dormi(0.3); s.aggancia(.stella(i)) }
+            if giro == 1 { r.apri(.pianeti); await attendi(3) { p.aperto && p.pieno == .pianeti } } else { r.chiudiPannello() }
+            await dormi(0.7)
+            let prima = nomeScelto(), aperto = p.aperto
+            Self.fermatoFuori = false
+            let guarda = NotificationCenter.default.addObserver(forName: UIApplication.didEnterBackgroundNotification, object: nil, queue: .main) { _ in
+                MainActor.assumeIsolated { RegistaTocco.fermatoFuori = RegiaCielo.inUso?.inPausa == true }
+            }
+            await comanda(["casa": giro == 2 ? 6.0 : 2.5], attesa: 60)
+            let torna = await attendi(8) { UIApplication.shared.applicationState == .active && !r.inPausa }
+            NotificationCenter.default.removeObserver(guarda)
+            let m = Self.misureCielo.count
+            await dormi(1)
+            let vivi = Self.misureCielo.count - m, resta: Bool = nomeScelto() == prima && p.aperto == aperto
+            let az0 = s.az
+            await dita([Self.strada(CGPoint(x: 270, y: 500), CGPoint(x: 150, y: 500), durata: 0.3, fermo: (0.02, 0.12))])
+            await dormi(0.3)
+            let girato = abs(ParoleCielo.svolta(s.az - az0))
+            esito("cielo-fuori-e-dentro", ["ok": Self.fermatoFuori && torna != nil && r.acceso && vivi > 15 && resta && (aperto || girato > 6) && UIApplication.shared.isIdleTimerDisabled, "giro": giro, "fermato": Self.fermatoFuori, "torna-ms": ms(torna),
+                                           "fotogrammi-dopo": vivi, "agganciato": nomeScelto(), "prima": prima, "pannello": p.aperto, "girato": dieci(girato), "schermo-sveglio": UIApplication.shared.isIdleTimerDisabled])
+            if giro == 0 { await comanda(["foto": "cielo-16-tornato-da-fuori"]) }
+        }
+        r.chiudiPannello()
+        await dormi(0.4)
+        // iOS chiede memoria a tutti, più volte
+        Self.fermoMax = 0
+        for _ in 0..<3 { _ = UIApplication.shared.perform(Selector(("_performMemoryWarning"))); await dormi(0.4) }
+        await zitto()
+        let m = Self.misureCielo.count, presa = g.jarvis.comandoScritto("dov'è Orione?")
+        let trovato = await attendi(4) { self.nomeScelto() == "Orione" }
+        await dormi(0.6)
+        esito("cielo-poca-memoria", ["ok": presa && trovato != nil && r.acceso && Self.misureCielo.count > m && Self.fermoMax < 0.3, "ms": ms(trovato), "agganciato": nomeScelto(), "fermo-max-ms": ms(Self.fermoMax)])
+        await comanda(["foto": "cielo-16-poca-memoria"])
+    }
+
+    /// Le mosse delle pagine: le stesse con un'altra sezione davanti e col cielo. Deve succedere la stessa cosa, e il cielo non deve girare col dito.
+    private func lePagine() async {
+        guard let g = ganci, let w = FasciaAlta.finestra else { return }
+        let W = Double(w.bounds.width), H = Double(w.bounds.height)
+        typealias Mossa = (nome: String, da: CGPoint, a: CGPoint, durata: Double, fermo: Double)
+        let mosse: [Mossa] = [
+            (nome: "dal bordo destro", da: CGPoint(x: W - 4, y: 430), a: CGPoint(x: W - 204, y: 430), durata: 0.14, fermo: 0.01),
+            (nome: "dal bordo sinistro", da: CGPoint(x: 4, y: 430), a: CGPoint(x: 204, y: 430), durata: 0.14, fermo: 0.01),
+            (nome: "dal bordo, poco", da: CGPoint(x: W - 4, y: 430), a: CGPoint(x: W - 34, y: 430), durata: 0.2, fermo: 0.08),
+            (nome: "dal bordo in alto", da: CGPoint(x: W - 4, y: 200), a: CGPoint(x: W - 204, y: 200), durata: 0.14, fermo: 0.01),
+            (nome: "su, poco", da: CGPoint(x: 196, y: H - 66), a: CGPoint(x: 196, y: H - 100), durata: 0.3, fermo: 0.04),
+            (nome: "su, fermo a metà", da: CGPoint(x: 196, y: H - 66), a: CGPoint(x: 196, y: H - 366), durata: 0.5, fermo: 0.25),
+            (nome: "su, lanciato", da: CGPoint(x: 196, y: H - 66), a: CGPoint(x: 196, y: H - 266), durata: 0.12, fermo: 0.0)]
+        for dietro in [true, false] {
+            for m in mosse {
+                var esiti: [String] = [], mosso = 0.0, fermo = 0.0
+                for cielo in [false, true] {
+                    if g.naviga.modo == .sfoglio { g.naviga.chiesta = .esci; await self.fermo(per: 0.5) }
+                    if Pagine.condivisa.su { Pagine.condivisa.chiudi(muto: true) }
+                    if Filo.condiviso.aperta { Filo.condiviso.rimandaVia() }
+                    await chiudiOcchi()
+                    if dietro { await apri(.costi) }
+                    if cielo { guard await apriCielo("guarda il cielo", "cielo-pagine-apre") else { continue } } else { await apri(.meteo) }
+                    await dormi(0.5)
+                    await self.fermo(per: 0.4)
+                    let davanti = g.pila.voceDavanti?.sezione.nome ?? "-", s = cielo ? scena : nil, az0 = s?.az ?? 0, al0 = s?.alt ?? 0
+                    Self.fermoMax = 0
+                    await dita([Self.strada(m.da, m.a, durata: m.durata, fermo: (0.01, m.fermo))])
+                    await dormi(0.1)
+                    await self.fermo(per: 0.6, massimo: 4)
+                    let ora = g.pila.voceDavanti?.sezione.nome ?? "-"
+                    esiti.append("\(g.naviga.modo) · \(ora == davanti ? "la stessa" : ora == "-" ? "nessuna" : "l'altra") · tab \(Pagine.condivisa.su ? 1 : 0)\(Filo.condiviso.aperta ? 1 : 0)")
+                    if let s { mosso = abs(ParoleCielo.svolta(s.az - az0)) + abs(s.alt - al0); fermo = Self.fermoMax }
+                }
+                let uguali: Bool = esiti.count == 2 && esiti[0] == esiti[1]
+                // senza un'altra sezione accanto il bordo non è di nessuno: lì il cielo gira col dito, come dappertutto
+                let suo: Bool = !dietro && m.nome.hasPrefix("dal bordo") && esiti.first?.contains("la stessa · tab 00") == true
+                esito("cielo-pagine", ["ok": uguali && (suo || mosso < 1.5) && fermo < 0.3, "mossa": m.nome, "un-altra-dietro": dietro, "meteo": esiti.first ?? "-", "cielo": esiti.last ?? "-", "cielo-girato": dieci(mosso), "fermo-max-ms": ms(fermo)])
+            }
+        }
+        // le pagine tutte insieme col cielo in mezzo: toccata, torna e va avanti; messa da parte nel reattore e richiamata, anche
+        if g.naviga.modo == .sfoglio { g.naviga.chiesta = .esci; await self.fermo(per: 0.5) }
+        await chiudiOcchi()
+        await apri(.costi)
+        guard await apriCielo("guarda il cielo", "cielo-pila-apre"), let r = regia else { return }
+        await dormi(0.8)
+        Self.fermoMax = 0
+        g.naviga.chiesta = .sfoglio
+        await self.fermo(per: 0.6, massimo: 4)
+        let inPila: Bool = g.naviga.modo == .sfoglio
+        await comanda(["foto": "cielo-17-pila"])
+        await tocco(CGPoint(x: 230, y: 430))
+        let torna = await attendi(5) { g.naviga.modo == .normale && g.pila.voceDavanti?.sezione.nome == "Occhi" && !r.inPausa }
+        await dormi(0.4)
+        var m = Self.misureCielo.count
+        await dormi(1)
+        esito("cielo-in-pila", ["ok": inPila && torna != nil && r.acceso && Self.misureCielo.count - m > 15 && Self.fermoMax < 0.3, "pila": inPila, "torna-ms": ms(torna), "davanti": g.pila.voceDavanti?.sezione.nome ?? "-", "in-pausa": r.inPausa,
+                                "fotogrammi-dopo": Self.misureCielo.count - m, "fermo-max-ms": ms(Self.fermoMax)])
+        Self.fermoMax = 0
+        g.naviga.chiesta = .aggancio
+        let via = await attendi(6) { g.pila.voceDavanti?.sezione.nome != "Occhi" && r.inPausa }
+        await self.fermo(per: 0.5, massimo: 4)
+        await dormi(0.6)
+        let sveglio: Bool = UIApplication.shared.isIdleTimerDisabled
+        if let id = g.pila.voci.first(where: { $0.sezione.nome == "Occhi" })?.id { g.naviga.chiesta = .porta(id) }
+        let richiamata = await attendi(6) { g.pila.voceDavanti?.sezione.nome == "Occhi" && !r.inPausa }
+        await dormi(0.5)
+        m = Self.misureCielo.count
+        await dormi(1)
+        esito("cielo-da-parte", ["ok": via != nil && !sveglio && richiamata != nil && r.acceso && Self.misureCielo.count - m > 15 && Self.fermoMax < 0.3, "via-ms": ms(via), "schermo-sveglio-dietro": sveglio, "torna-ms": ms(richiamata),
+                                 "fotogrammi-dopo": Self.misureCielo.count - m, "fermo-max-ms": ms(Self.fermoMax)])
+        await chiudiOcchi()
+    }
+
+    private func memoria() -> Double {
+        #if canImport(Darwin)
+        var i = task_vm_info_data_t(), n = mach_msg_type_number_t(MemoryLayout<task_vm_info_data_t>.size / MemoryLayout<integer_t>.size)
+        let r = withUnsafeMutablePointer(to: &i) { p in p.withMemoryRebound(to: integer_t.self, capacity: Int(n)) { task_info(mach_task_self_, task_flavor_t(TASK_VM_INFO), $0, &n) } }
+        return r == KERN_SUCCESS ? Double(i.phys_footprint) / 1_048_576 : -1
+        #else
+        return 0
+        #endif
+    }
+
+    /// Venti volte aperto e chiuso di fila, in tre modi: l'ultima è svelta come le prime, la memoria non cresce, l'app non si ferma mai.
+    private func venti() async {
+        guard let g = ganci else { return }
+        var aperture: [Double] = [], pesa: [Double] = [], storte = 0, vecchie: [Debole] = []
+        for k in 0..<20 where !robotMuto {
+            await zitto()
+            let t0 = CACurrentMediaTime()
+            Self.fermoMax = 0
+            guard g.jarvis.comandoScritto(k % 2 == 0 ? "guarda il cielo" : "mostrami i pianeti"), await attendi(15, { self.regia?.acceso == true && self.scena?.pronta == true && self.regia?.risorse != nil }) != nil else { storte += 1; await chiudiOcchi(); continue }
+            aperture.append(CACurrentMediaTime() - t0)
+            regia?.parla = { t, _ in RegistaTocco.detti.append(t) }
+            vecchie.append(Debole(regia))
+            if k % 4 == 3 { await dita([Self.strada(CGPoint(x: 280, y: 480), CGPoint(x: 120, y: 480), durata: 0.1, fermo: (0.01, 0.0))]) } else { await dormi(0.35) }
+            switch k % 3 {
+            case 0: g.chiudiSezioni()
+            case 1: await zitto(); _ = g.jarvis.comandoScritto("chiudi gli occhi")
+            default:
+                if let r = tasto(await censisci("cielo-venti"), "Chiudi") { await tocco(centro(r)) } else { storte += 1; g.chiudiSezioni() }
+            }
+            let chiusa = await attendi(4) { !g.pila.voci.contains { $0.sezione.nome == "Occhi" } && self.regia?.acceso != true }
+            await dormi(0.5)
+            if chiusa == nil || Self.fermoMax > 0.3 || ComandoCielo.acceso || UIApplication.shared.isIdleTimerDisabled {
+                storte += 1
+                esito("cielo-venti-storta", ["ok": false, "volta": k, "chiusa-ms": ms(chiusa), "fermo-max-ms": ms(Self.fermoMax), "comando": ComandoCielo.acceso, "schermo-sveglio": UIApplication.shared.isIdleTimerDisabled])
+                await chiudiOcchi()
+            }
+            pesa.append(memoria())
+        }
+        await attendi(20) { vecchie.filter { $0.cosa != nil }.count <= 1 }
+        let vive = vecchie.filter { $0.cosa != nil }.count
+        func meta(_ v: ArraySlice<Double>) -> Double { let x = v.sorted(); return x.isEmpty ? -1 : x[x.count / 2] }
+        let prime = meta(aperture.prefix(6).dropFirst()), ultime = meta(aperture.suffix(5)), cresce: Double = pesa.count > 8 ? meta(pesa.suffix(4)) - meta(pesa.dropFirst(3).prefix(4)) : -1
+        esito("cielo-venti", ["ok": aperture.count == 20 && storte == 0 && vive <= 1 && ultime < prime * 1.5 + 0.15 && cresce < 40, "aperture": aperture.count, "storte": storte, "prime-ms": ms(prime), "ultime-ms": ms(ultime),
+                              "tutte-ms": aperture.map { ms($0) }, "memoria-mb": pesa.map { dieci($0) }, "cresce-mb": dieci(cresce), "in-memoria": vive])
+    }
+
+    /// Duecentocinquanta gesti a caso dappertutto, anche sui bordi e sui cerchi, con altre due sezioni dietro: il cielo si chiude, va dietro, torna. Alla
+    /// fine l'app è in piedi e il cielo si apre come sempre.
+    private func scimmiaLibera() async {
+        guard let g = ganci, let w = FasciaAlta.finestra else { return }
+        await chiudiOcchi()
+        await apri(.costi)
+        await apri(.meteo)
+        guard await apriCielo("guarda il cielo", "cielo-libera-apre") else { return }
+        let W = Double(w.bounds.width), H = Double(w.bounds.height)
+        var c = Caso(s: 30_12_2026), fatti = 0, richiamato = 0, riaperto = 0, rotti = 0, fermate: [Int] = []
+        Self.fermoMax = 0
+        for i in 0..<250 where !robotMuto {
+            // solo gli Occhi: le altre sezioni hanno tasti che escono dall'app
+            if g.pila.voceDavanti?.sezione.nome != "Occhi" || regia?.acceso != true || g.naviga.modo == .sfoglio {
+                if g.naviga.modo == .sfoglio { g.naviga.chiesta = .esci; await self.fermo(per: 0.3, massimo: 3) }
+                if g.tastiera() { g.scrivi(false); await dormi(0.4) }
+                if Pagine.condivisa.su { Pagine.condivisa.chiudi(muto: true) }
+                if Filo.condiviso.aperta { Filo.condiviso.rimandaVia() }
+                if regia?.acceso == true, let id = g.pila.voci.first(where: { $0.sezione.nome == "Occhi" })?.id {
+                    g.naviga.chiesta = .porta(id)
+                    if await attendi(5, { g.pila.voceDavanti?.sezione.nome == "Occhi" && self.regia?.inPausa == false }) != nil { richiamato += 1 }
+                } else {
+                    await dormi(2.2)                                                      // senza fotocamera gli Occhi si chiudono da soli dopo due secondi
+                    await zitto()
+                    _ = g.jarvis.comandoScritto("guarda il cielo")
+                    if await attendi(12, { self.regia?.acceso == true && self.scena?.pronta == true && self.regia?.risorse != nil }) != nil { riaperto += 1; regia?.parla = { t, _ in RegistaTocco.detti.append(t) } }
+                }
+                await dormi(0.2)
+                guard g.pila.voceDavanti?.sezione.nome == "Occhi", regia?.acceso == true else { continue }
+            }
+            let a = CGPoint(x: c.fra(2, W - 2), y: c.fra(64, H - 46)), che = c.passo()
+            if che < 0.45 { await tocco(a, durata: c.fra(0.02, 0.12)) }
+            else if che < 0.88 {
+                let b = CGPoint(x: max(2, min(W - 2, Double(a.x) + c.fra(-260, 260))), y: max(62, min(H - 40, Double(a.y) + c.fra(-320, 320))))
+                await dita([Self.strada(a, b, durata: c.fra(0.05, 0.4), fermo: (0.01, c.fra(0, 0.1)))])
+            } else { await pizzico(CGPoint(x: c.fra(150, 240), y: c.fra(380, 540)), da: c.fra(60, 200), a: c.fra(60, 260), durata: c.fra(0.1, 0.4)) }
+            fatti += 1
+            if let s = scena, [s.az, s.alt, s.cam.fov, s.cam.F.x, s.cam.F.y, s.cam.F.z].contains(where: { !$0.isFinite }) { rotti += 1 }
+            if Self.fermoMax > 0.3 { fermate.append(Int(Self.fermoMax * 1000)); segna("I", "fermata alla mossa \(i)") }
+            Self.fermoMax = 0
+        }
+        await comanda(["foto": "cielo-18-dopo-la-scimmia-libera"])
+        await pulito()
+        await chiudiOcchi()
+        let torna = await apriCielo("dov'è Giove?", "cielo-libera-dopo")
+        await attendi(4) { self.nomeScelto() == "Giove" }
+        await dormi(0.6)
+        await comanda(["foto": "cielo-18-riaperto"])
+        esito("cielo-libera", ["ok": fatti > 150 && rotti == 0 && fermate.isEmpty && torna && nomeScelto() == "Giove", "gesti": fatti, "numeri-rotti": rotti, "tornato-davanti": richiamato, "riaperto": riaperto, "fermate-ms": fermate, "alla-fine": nomeScelto()])
         await chiudiOcchi()
     }
 

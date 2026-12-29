@@ -125,6 +125,7 @@ final class RegistaTocco: NSObject, ObservableObject {
         fotogrammi += 1
         let ora = CACurrentMediaTime()
         if ultimoFotogramma > 0, ora - ultimoFotogramma > 0.045 { segna("F", String(format: "%.0f", (ora - ultimoFotogramma) * 1000)) }
+        if ultimoFotogramma > 0 { Self.fermoMax = max(Self.fermoMax, ora - ultimoFotogramma) }
         ultimoFotogramma = ora
         if Self.guardaTab, let g = ganci {
             let q = TabDaParte.condivise
@@ -247,6 +248,8 @@ final class RegistaTocco: NSObject, ObservableObject {
         return ["passi": v.count, "indietro": (indietro * 10).rounded() / 10, "cambi": cambi, "valori": v.prefix(26).map { ($0 * 10).rounded() / 10 }]
     }
     /// 29 dic · CIELO: ogni fotogramma del cielo (quanto è durato, quanto doveva, il lavoro dell'app, se il cielo si muoveva).
+    /// Il buco più lungo fra due fotogrammi dell'app (secondi); chi prova lo azzera quando vuole.
+    static var fermoMax = 0.0
     static var misureCielo: [(dt: Double, atteso: Double, lavoro: Double, svelto: Bool)] = []
     /// 28 dic: quanto le due tab si fanno da parte, a ogni fotogramma (la alta sparita, la bassa piccola, la bassa sparita, la ruota accesa).
     static var strisce: [(t: Double, alta: Double, bassa: Double, via: Double, viva: Bool)] = []
