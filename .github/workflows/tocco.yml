@@ -1024,6 +1024,8 @@ jobs:
     if: contains(github.event.head_commit.message, '[orologio]')
     runs-on: xcode-27
     timeout-minutes: 75
+    env:
+      MESSAGGIO: ${{ github.event.head_commit.message }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -1048,6 +1050,9 @@ jobs:
       - name: Il giro delle schermate
         run: |
           APP="/tmp/orologio/JarvisOrologio Watch App.app"
+          # 30 dic: «sole: SCHERMATE:VARIANTE:VOLTE …» nel messaggio = una schermata sola tante volte, al posto del giro
+          SOLE=$(printf '%s\n' "$MESSAGGIO" | sed -n 's/^sole: *//p' | head -1)
+          if [ -n "$SOLE" ]; then for RT in watchOS-27-0 watchOS-27-2; do C=0; bash tools/tocco/orologio-sole.sh "$APP" Apple-Watch-SE-3-44mm "$RT" esiti/sole "$(printf '%s\n' "$MESSAGGIO" | sed -n 's/^sole27: *//p' | head -1 | grep . || echo vitals:0:6)" || C=$?; [ "$C" -eq 3 ] || break; done; exit 0; fi
           for T in Apple-Watch-SE-3-44mm Apple-Watch-SE-3-40mm; do
             for RT in watchOS-27-0 watchOS-27-2; do C=0; bash tools/tocco/orologio.sh "$APP" "$T" "$RT" "esiti/$T" || C=$?; [ "$C" -eq 3 ] || break; done
           done
@@ -1084,6 +1089,8 @@ jobs:
         run: |
           APP="/tmp/orologio/JarvisOrologio Watch App.app"
           RT=$(xcrun simctl list runtimes | grep -oE "SimRuntime\.watchOS-11-[0-9]+" | sed 's/SimRuntime\.//' | sort -V | tail -1); [ -n "$RT" ] || RT=$(xcrun simctl list runtimes | grep -oE "SimRuntime\.watchOS-[0-9]+-[0-9]+" | sed 's/SimRuntime\.//' | sort -V | head -1); echo "runtime $RT"
+          SOLE=$(printf '%s\n' "$MESSAGGIO" | sed -n 's/^sole: *//p' | head -1)
+          if [ -n "$SOLE" ]; then bash tools/tocco/orologio-sole.sh "$APP" Apple-Watch-SE-44mm-2nd-generation "$RT" esiti/sole "$SOLE"; exit 0; fi
           N=0; for T in Apple-Watch-SE-44mm-2nd-generation Apple-Watch-SE-44mm-2nd-generation Apple-Watch-SE-40mm-2nd-generation; do N=$((N+1)); bash tools/tocco/orologio.sh "$APP" "$T" "$RT" "esiti/$N-$T" || true; done
 
       - name: Scrive gli esiti
