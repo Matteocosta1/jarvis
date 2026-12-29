@@ -46,12 +46,15 @@ nonisolated final class RisorseCielo: @unchecked Sendable {
 
 /// Un fotogramma su uno strato. Tre fogli a turno: il telefono scrive il prossimo mentre la scheda grafica disegna il precedente. Se è indietro si salta
 /// un fotogramma: lo schermo non aspetta mai.
+/// Lo schermo libero si chiede da un filo a parte: a uno strato che non si vede più (la pagina che è già scesa, chiusa a voce) iOS lo fa aspettare un
+/// secondo intero, e chiesto dal filo principale fermava tutta l'app (29 dic, trovato dal robot).
 final class PittoreCielo {
     private let r: RisorseCielo
     private var fogli: [any MTLBuffer] = []
     private var giro = 0
     private let quante: Int
     private let posti = DispatchSemaphore(value: 2)
+    private let fila = DispatchQueue(label: "it.discosizer.jarvis.cielo", qos: .userInteractive, autoreleaseFrequency: .workItem)
 
     init?(_ r: RisorseCielo, forme n: Int) {
         self.r = r
@@ -72,32 +75,45 @@ final class PittoreCielo {
         s.backgroundColor = nil
     }
 
+    /// Le forme si copiano subito, il resto lo fa l'altro filo. Falso: i due di prima sono ancora in viaggio, questo si salta.
     @discardableResult
     func disegna(su strato: CAMetalLayer, _ vista: VistaCieloGPU, _ forme: [FormaCielo], dietro: Int = 0, sotto: Int = 0, terra: Bool = false, tutto: Bool) -> Bool {
-        guard strato.drawableSize.width >= 1, strato.drawableSize.height >= 1, posti.wait(timeout: .now()) == .success else { return false }
-        let p = posti
-        guard let b = r.coda.makeCommandBuffer(), let tela = strato.nextDrawable() else { p.signal(); return false }
-        let passo = MTLRenderPassDescriptor()
-        if let a = passo.colorAttachments[0] {
-            a.texture = tela.texture
-            a.loadAction = .clear
-            a.clearColor = MTLClearColor(red: 0, green: 0, blue: 0, alpha: 0)
-            a.storeAction = .store
-        }
-        guard let e = b.makeRenderCommandEncoder(descriptor: passo) else { p.signal(); return false }
+        guard posti.wait(timeout: .now()) == .success else { return false }
         giro = (giro + 1) % fogli.count
         let foglio = fogli[giro], n = min(forme.count, quante)
         forme.withUnsafeBytes { q in
             guard n > 0, let da = q.baseAddress else { return }
             foglio.contents().copyMemory(from: da, byteCount: n * MemoryLayout<FormaCielo>.stride)
         }
-        r.grafica.disegna(e, vista, foglio: foglio, forme: n, dietro: dietro, sotto: sotto, terra: terra, tutto: tutto)
-        e.endEncoding()
-        let finito: @Sendable (any MTLCommandBuffer) -> Void = { _ in p.signal() }
-        b.addCompletedHandler(finito)
-        b.present(tela)
-        b.commit()
+        let f = Fotogramma(r: r, strato: strato, vista: vista, foglio: foglio, forme: n, dietro: dietro, sotto: sotto, terra: terra, tutto: tutto, posti: posti)
+        fila.async { f.disegna() }
         return true
+    }
+
+    /// Un fotogramma pronto da disegnare. Il suo posto torna libero quando la scheda grafica ha finito, o subito se lo schermo non c'è.
+    nonisolated private struct Fotogramma: @unchecked Sendable {
+        let r: RisorseCielo, strato: CAMetalLayer, vista: VistaCieloGPU, foglio: any MTLBuffer
+        let forme: Int, dietro: Int, sotto: Int, terra: Bool, tutto: Bool
+        let posti: DispatchSemaphore
+
+        func disegna() {
+            let p = posti
+            guard let b = r.coda.makeCommandBuffer(), let tela = strato.nextDrawable() else { p.signal(); return }
+            let passo = MTLRenderPassDescriptor()
+            if let a = passo.colorAttachments[0] {
+                a.texture = tela.texture
+                a.loadAction = .clear
+                a.clearColor = MTLClearColor(red: 0, green: 0, blue: 0, alpha: 0)
+                a.storeAction = .store
+            }
+            guard let e = b.makeRenderCommandEncoder(descriptor: passo) else { p.signal(); return }
+            r.grafica.disegna(e, vista, foglio: foglio, forme: forme, dietro: dietro, sotto: sotto, terra: terra, tutto: tutto)
+            e.endEncoding()
+            let finito: @Sendable (any MTLCommandBuffer) -> Void = { _ in p.signal() }
+            b.addCompletedHandler(finito)
+            b.present(tela)
+            b.commit()
+        }
     }
 }
 
@@ -180,6 +196,8 @@ final class SchermoCielo: UIView, UIGestureRecognizerDelegate {
     private let regia: RegiaCielo
     private let pittore: PittoreCielo?
     private var orologio: CADisplayLink?
+    /// I punti schermo per punto; zero finché lo strato non ha una misura. Tenuta qui: a ogni fotogramma allo strato non si chiede niente.
+    private var scala = 0.0, grande = CGSize.zero
     private var veloce: Bool?
     private var ultimo = 0.0
     /// Dove si è appoggiato il dito (nil: più di uno), il punto di cielo che tiene, dove il gesto è partito e quanto si era già mosso.
@@ -206,9 +224,13 @@ final class SchermoCielo: UIView, UIGestureRecognizerDelegate {
     override func layoutSubviews() {
         super.layoutSubviews()
         guard let s = strato, bounds.width > 0, bounds.height > 0 else { return }
-        let scala = max(1, traitCollection.displayScale), d = CGSize(width: (bounds.width * scala).rounded(), height: (bounds.height * scala).rounded())
-        s.contentsScale = scala
-        if s.drawableSize != d { s.drawableSize = d }
+        let k = max(1, traitCollection.displayScale), d = CGSize(width: (bounds.width * k).rounded(), height: (bounds.height * k).rounded())
+        if d != grande {
+            grande = d
+            s.contentsScale = k
+            s.drawableSize = d
+            scala = Double(k)
+        }
         regia.scena?.schermo(Double(bounds.width), Double(bounds.height))
     }
     override func didMoveToWindow() {
@@ -236,7 +258,7 @@ final class SchermoCielo: UIView, UIGestureRecognizerDelegate {
         guard regia.schermo === self else { ferma(); return }                    // spento e riacceso di corsa: disegna solo l'ultimo montato
         guard let s = strato, let scena = regia.passo(ora: t, dt: dt) else { return }
         let p = scena.pennello
-        pittore?.disegna(su: s, scena.vista(scala: Double(s.contentsScale)), p.forme, dietro: scena.dietro, sotto: scena.sotto, terra: scena.terra, tutto: true)
+        if scala > 0 { pittore?.disegna(su: s, scena.vista(scala: scala), p.forme, dietro: scena.dietro, sotto: scena.sotto, terra: scena.terra, tutto: true) }
         regia.ologramma(ora: t)
         if veloce != scena.svelto {
             veloce = scena.svelto
@@ -300,6 +322,7 @@ final class SchermoOlogramma: UIView {
     override class var layerClass: AnyClass { CAMetalLayer.self }
     private var strato: CAMetalLayer? { layer as? CAMetalLayer }
     private let pittore: PittoreCielo?
+    private var grande = CGSize.zero, scala: CGFloat = 0
 
     init(risorse: RisorseCielo) {
         pittore = PittoreCielo(risorse, forme: 1024)
@@ -314,14 +337,17 @@ final class SchermoOlogramma: UIView {
     override func layoutSubviews() {
         super.layoutSubviews()
         guard let s = strato, bounds.width > 0, bounds.height > 0 else { return }
-        let scala = max(1, traitCollection.displayScale)
-        s.contentsScale = scala
-        s.drawableSize = CGSize(width: (bounds.width * scala).rounded(), height: (bounds.height * scala).rounded())
+        let k = max(1, traitCollection.displayScale), d = CGSize(width: (bounds.width * k).rounded(), height: (bounds.height * k).rounded())
+        guard d != grande else { return }
+        grande = d
+        scala = k
+        s.contentsScale = k
+        s.drawableSize = d
     }
     func disegna(_ p: PennelloCielo) {
-        guard window != nil, let s = strato, bounds.width > 0 else { return }
+        guard window != nil, let s = strato, scala > 0 else { return }
         var v = VistaCieloGPU()
-        v.s = SIMD4(Float(bounds.width), Float(bounds.height), Float(s.contentsScale), 0)
+        v.s = SIMD4(Float(bounds.width), Float(bounds.height), Float(scala), 0)
         v.t = SIMD4(ScenaCielo.ciano.x, ScenaCielo.ciano.y, ScenaCielo.ciano.z, -1)
         pittore?.disegna(su: s, v, p.forme, tutto: false)
     }
