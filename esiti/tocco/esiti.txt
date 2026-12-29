@@ -243,3 +243,5 @@
 3350.6536 E {"a-mano":true,"agganciato":"Orione","apertura-ms":669,"bussola":false,"dalla-frase-ms":957,"frase":"guarda il cielo","ok":true,"presa":true,"prova":"cielo-libera-apre"}
 3350.7100 V [seguito] Orione, Sir. Le tre stelle in fila sono la sua cintura.
 3356.8130 I fermata alla mossa 13
+3395.2897 I fermata alla mossa 83
+3422.1854 I fermata alla mossa 141
