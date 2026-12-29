@@ -202,9 +202,20 @@ static void scorri(id<XCUIElementSnapshot> n, int livello, NSMutableArray *righe
             else if (c[@"avvisi"]) esito = [self avvisi];
             else if (c[@"censimento"]) esito = [self censimento:c[@"censimento"]];
             else if (c[@"notifica"]) {              // l'avviso di iOS in cima allo schermo: lo aspetta e lo tocca
-                XCUIElement *n = _molla.otherElements[@"NotificationShortLookView"].firstMatch;
-                BOOL ce = [n waitForExistenceWithTimeout:[c[@"notifica"] doubleValue]];
-                segna([NSString stringWithFormat:@"avviso di iOS %@", ce ? @"toccato" : @"mai visto"]);
+                // iOS 18 lo chiama NotificationShortLookView; iOS 27 no: lì si cerca chi porta il testo dell'avviso
+                XCUIElement *corto = _molla.otherElements[@"NotificationShortLookView"].firstMatch;
+                XCUIElement *testo = [[_molla descendantsMatchingType:XCUIElementTypeAny] matchingPredicate:[NSPredicate predicateWithFormat:@"label CONTAINS[c] 'notifica di prova'"]].firstMatch;
+                XCUIElement *n = nil; double da2 = CACurrentMediaTime(); BOOL raccontato = NO;
+                while (!n && CACurrentMediaTime() - da2 < [c[@"notifica"] doubleValue]) {
+                    if (corto.exists) n = corto; else if (testo.exists) n = testo;
+                    if (!n && !raccontato && CACurrentMediaTime() - da2 > 2.6) {
+                        raccontato = YES; NSString *a = _molla.debugDescription;
+                        [[a substringToIndex:MIN(a.length, (NSUInteger)60000)] writeToFile:[kCartella stringByAppendingPathComponent:@"controllo-molla.txt"] atomically:YES encoding:NSUTF8StringEncoding error:nil];
+                    }
+                    if (!n) usleep(150000);
+                }
+                BOOL ce = n != nil;
+                segna([NSString stringWithFormat:@"avviso di iOS %@", ce ? (n == corto ? @"toccato" : @"toccato (dal testo)") : @"mai visto"]);
                 if (ce) { CGRect r = n.frame; [[[_molla coordinateWithNormalizedOffset:CGVectorMake(0, 0)] coordinateWithOffset:CGVectorMake(CGRectGetMidX(r), CGRectGetMidY(r))] tap]; }
                 esito = ce ? @"fatto" : @"mai visto";
             }
