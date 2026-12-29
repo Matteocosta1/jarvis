@@ -1,40 +1,40 @@
-853.5467 G fascia -1 riceve? accesa true spenta false rett (359.8500000000001, 119.16666666666666, 38.0, 105.18465914023201) dito (289.66666666666663, 593.3333333333333) dentro false foglio false stato 0
-853.5468 G fascia 1 riceve? accesa false spenta false rett (0.0, 0.0, 0.0, 0.0) dito (289.66666666666663, 593.3333333333333) dentro false foglio false stato 0
-853.4898 T giu 289.7 593.3 arrivato 853.5494
-853.5517 F 62
-853.5564 T su 289.7 593.3 arrivato 853.5947
-853.5947 M 0
-853.5951 P tick
-853.6816 F 130
-854.2387 E {"ms":0,"ok":true,"prova":"cielo-tasto","tasto":"Mito","voci":0}
-854.8656 F 82
-854.9703 F 105
-855.0409 E {"cerchi":7,"cerchi-da":757.79999999999995,"cima":539.29999999999995,"dentro":true,"dove":"Mito","ok":true,"prova":"cielo-posti","scheda-fino-a":336,"tasti":7,"ultima-cella":614.29999999999995}
-855.0414 E {"dove":"Mito","ok":true,"prova":"cielo-celle","senza-nome":[[11,764,44,44]]}
-855.0742 G fascia -1 riceve? accesa true spenta false rett (359.8500000000001, 119.16666666666666, 38.0, 105.18465914023201) dito (289.66666666666663, 596.6666666666666) dentro false foglio false stato 0
-855.0743 G fascia 1 riceve? accesa false spenta false rett (0.0, 0.0, 0.0, 0.0) dito (289.66666666666663, 596.6666666666666) dentro false foglio false stato 0
-855.0665 T giu 289.7 596.7 arrivato 855.0761
-855.1332 T su 289.7 596.7 arrivato 855.1517
-855.1518 M 0
-855.1524 P tick
-855.3007 F 62
-855.3840 F 61
-855.7764 E {"ms":0,"ok":true,"prova":"cielo-richiude"}
-855.9555 F 172
-856.0408 G fascia -1 riceve? accesa true spenta false rett (359.8500000000001, 119.16666666666666, 38.0, 105.18465914023201) dito (356.3333333333333, 722.3333333333333) dentro false foglio false stato 0
-856.0412 G fascia 1 riceve? accesa false spenta false rett (0.0, 0.0, 0.0, 0.0) dito (356.3333333333333, 722.3333333333333) dentro false foglio false stato 0
-856.0247 T giu 356.3 722.3 arrivato 856.0438
-856.0913 T su 356.3 722.3 arrivato 856.1016
-856.1017 M 0
-856.1027 P tick
-856.2672 F 50
-856.3505 F 59
-856.9479 F 181
-857.0573 G fascia -1 riceve? accesa true spenta false rett (359.8500000000001, 119.16666666666666, 38.0, 105.18465914023201) dito (356.3333333333333, 599.3333333333333) dentro false foglio false stato 0
-857.0575 G fascia 1 riceve? accesa false spenta false rett (0.0, 0.0, 0.0, 0.0) dito (356.3333333333333, 599.3333333333333) dentro false foglio false stato 0
-857.0338 T giu 356.3 599.3 arrivato 857.0603
-857.1005 T su 356.3 599.3 arrivato 857.1182
-857.1183 M 0
-857.1189 P tick
-857.2840 F 73
-857.3157 E {"giu-ms":0,"ok":true,"prova":"cielo-freccia","su-ms":0}
+921.3380 F 59
+921.4672 F 50
+921.5673 F 82
+922.0005 F 117
+922.1414 F 141
+922.2662 E {"elenco":"Pianeti","nota":"sta tutto senza scorrere","ok":true,"prova":"cielo-scorre","voci":9}
+922.3411 G fascia -1 riceve? accesa true spenta false rett (359.8500000000001, 119.16666666666666, 38.0, 105.18465914023201) dito (80.0, 632.6666666666666) dentro false foglio false stato 0
+922.3414 G fascia 1 riceve? accesa false spenta false rett (0.0, 0.0, 0.0, 0.0) dito (80.0, 632.6666666666666) dentro false foglio false stato 0
+922.3178 T giu 80.0 632.7 arrivato 922.3448
+922.3844 T su 80.0 632.7 arrivato 922.4016
+922.4017 M 0
+922.4025 P tick
+922.5340 F 49
+922.6339 F 80
+923.0562 V Ecco Giove, Sir, nel Leone.
+923.3717 E {"aperto":false,"detto":"Ecco Giove, Sir, nel Leone.","elenco":"Pianeti","ms":426,"ok":true,"preso":"Giove","prova":"cielo-vai","voce":"Giove"}
+923.5674 F 79
+923.7006 F 107
+924.0427 F 92
+924.1838 F 133
+924.2608 G fascia -1 riceve? accesa true spenta false rett (359.8500000000001, 119.16666666666666, 38.0, 105.18465914023201) dito (196.33333333333331, 674.6666666666666) dentro false foglio false stato 0
+924.2610 G fascia 1 riceve? accesa false spenta false rett (0.0, 0.0, 0.0, 0.0) dito (196.33333333333331, 674.6666666666666) dentro false foglio false stato 0
+924.2444 T giu 196.3 674.7 arrivato 924.2627
+924.3111 T su 196.3 674.7 arrivato 924.3188
+924.3188 M 0
+924.3195 P tick
+924.3244 V Adesso è sotto l'orizzonte, Sir: sorge alle 21:50, a est.
+924.5256 E {"aperto":true,"detto":"Adesso è sotto l'orizzonte, Sir: sorge alle 21:50, a est.","elenco":"Pianeti","ok":true,"prova":"cielo-non-ce","voce":"Marte"}
+924.6840 F 60
+924.8007 F 100
+924.8506 F 50
+925.3320 F 46
+925.4839 F 60
+925.6356 F 59
+925.7173 F 59
+925.8006 F 67
+925.9366 F 86
+926.0505 F 98
+926.1157 E {"elenco":"Satelliti","nota":"sta tutto senza scorrere","ok":true,"prova":"cielo-scorre","voci":0}
+926.1160 E {"elenco":"Satelliti","nota":"nessuna voce adesso in cielo","ok":true,"prova":"cielo-vai"}
