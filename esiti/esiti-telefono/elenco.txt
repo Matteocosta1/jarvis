@@ -1,6 +1,6 @@
 total 11544
 drwxr-xr-x  56 runner  wheel    1792 Dec 29 09:25 .
-drwxrwxrwt  19 root    wheel     608 Dec 29 09:28 ..
+drwxrwxrwt  19 root    wheel     608 Dec 29 09:30 ..
 -rw-r--r--   1 runner  wheel   14484 Dec 29 09:25 censimento-cielo-cerchi.json
 -rw-r--r--   1 runner  wheel   13301 Dec 29 09:22 censimento-cielo-chiuso.json
 -rw-r--r--   1 runner  wheel   19813 Dec 29 09:22 censimento-cielo-costellazioni.json
