@@ -1,0 +1,14 @@
+Tue Dec 29 17:03:44 UTC 2026
+== la verità ==
+  scarto più grande: 0.0201°
+== i limiti ==
+== le nuvole ==
+== la mano finta ==
+  il lavoro di un fotogramma: metà sotto 9 µs, 99 su 100 sotto 67 µs, il più lungo 1392 µs (a 120 Hz ce ne sono 8333) · forme al massimo 218
+== la luce ==
+  scheda grafica: Apple Paravirtual device
+  preparata in 203 ms, con [112, 112, 112, 112] lettere
+  la scheda grafica, a 1179 × 2556: metà dei fotogrammi in 7.14 ms, il più lungo 48.93 ms (a 120 Hz ce ne sono 8,33)
+Tutte le 3209 prove del cielo superate.
+uscita 0
+Tue Dec 29 17:07:14 UTC 2026
