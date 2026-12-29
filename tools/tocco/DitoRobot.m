@@ -100,24 +100,43 @@ static int neutralizza(void) {
     return ok ? @"fatto" : [NSString stringWithFormat:@"errore: %@", errore];
 }
 
-/// Gli avvisi di iOS (notifiche, posizione, fotocamera…): si accettano, uno dopo l'altro.
+static void tastiDi(id<XCUIElementSnapshot> n, NSMutableArray *v) {
+    if (n.elementType == XCUIElementTypeButton && n.frame.size.width > 1) [v addObject:n];
+    for (id<XCUIElementSnapshot> c in n.children) tastiDi(c, v);
+}
+
+/// Gli avvisi di iOS (notifiche, posizione, fotocamera…): si accettano, uno dopo l'altro. I tasti si leggono da una fotografia dell'avviso: su iOS 27
+/// ognuno ne ha un altro uguale dentro, e a chiederli per nome XCTest si ferma (29 dic: il robot è rimasto un'ora ad aspettare).
 - (NSString *)avvisi {
     NSArray *si = @[@"Consenti", @"Allow", @"Consenti durante l’uso dell’app", @"Allow While Using App", @"Consenti accesso completo", @"Allow Full Access",
                     @"OK", @"Ok", @"Consenti a tutte", @"Continua", @"Continue", @"Non ora", @"Not Now"];
     int fatti = 0;
     for (int giro = 0; giro < 8; giro++) {
-        XCUIElement *avviso = _molla.alerts.firstMatch;
-        if (![avviso waitForExistenceWithTimeout:giro == 0 ? 1.5 : 0.8]) break;
-        XCUIElement *tasto = nil;
-        for (NSString *n in si) { XCUIElement *b = avviso.buttons[n]; if (b.exists) { tasto = b; break; } }
-        if (!tasto) tasto = [avviso.buttons elementBoundByIndex:avviso.buttons.count > 1 ? 1 : 0];
-        segna([NSString stringWithFormat:@"avviso «%@» → %@", avviso.label, tasto.label]);
-        CGRect f = tasto.frame;
-        [self gesto:@[@[@[@0, @(CGRectGetMidX(f)), @(CGRectGetMidY(f))], @[@0.06, @(CGRectGetMidX(f)), @(CGRectGetMidY(f))]]]];
-        fatti++;
+        @try {
+            XCUIElement *avviso = _molla.alerts.firstMatch;
+            if (![avviso waitForExistenceWithTimeout:giro == 0 ? 1.5 : 0.8]) break;
+            NSError *e = nil;
+            id<XCUIElementSnapshot> s = [avviso snapshotWithError:&e], scelto = nil;
+            NSMutableArray *v = NSMutableArray.array;
+            if (s) tastiDi(s, v);
+            for (NSString *n in si) { for (id<XCUIElementSnapshot> b in v) if ([b.label isEqualToString:n]) { scelto = b; break; } if (scelto) break; }
+            if (!scelto) for (id<XCUIElementSnapshot> b in v) if ([b.identifier containsString:@"-allow-"]) { scelto = b; break; }
+            if (!scelto) scelto = v.count > 1 ? v[1] : v.firstObject;
+            if (!scelto) { segna([NSString stringWithFormat:@"avviso senza tasti: %@", e]); [NSThread sleepForTimeInterval:0.5]; continue; }
+            CGRect f = scelto.frame;
+            segna([NSString stringWithFormat:@"avviso «%@» → %@ in %.0f,%.0f", s.label, scelto.label, CGRectGetMidX(f), CGRectGetMidY(f)]);
+            [self gesto:@[@[@[@0, @(CGRectGetMidX(f)), @(CGRectGetMidY(f))], @[@0.06, @(CGRectGetMidX(f)), @(CGRectGetMidY(f))]]]];
+            fatti++;
+        } @catch (NSException *e) { segna([NSString stringWithFormat:@"avviso non letto: %@", e.reason]); }
         [NSThread sleepForTimeInterval:0.6];
     }
     return [NSString stringWithFormat:@"fatto %d", fatti];
+}
+
+/// Da quanti secondi l'app non scrive più niente nel registro.
+static double silenzio(void) {
+    NSDictionary *a = [NSFileManager.defaultManager attributesOfItemAtPath:[kCartella stringByAppendingPathComponent:@"spia.log"] error:nil];
+    return a ? -[a.fileModificationDate timeIntervalSinceNow] : 0;
 }
 
 static void scorri(id<XCUIElementSnapshot> n, int livello, NSMutableArray *righe) {
@@ -152,7 +171,7 @@ static void scorri(id<XCUIElementSnapshot> n, int livello, NSMutableArray *righe
     NSFileManager *fm = NSFileManager.defaultManager;
     NSString *fine = [kCartella stringByAppendingPathComponent:@"fine.txt"];
     long n = 1;
-    double limite = 60 * 60, da = CACurrentMediaTime(), ultimo = da;
+    double limite = 25 * 60, da = CACurrentMediaTime(), ultimo = da, comandato = da;
     while (CACurrentMediaTime() - da < limite) {
         if ([fm fileExistsAtPath:fine]) { segna(@"fine"); break; }
         NSString *cmd = [kCartella stringByAppendingPathComponent:[NSString stringWithFormat:@"cmd-%ld.json", n]];
@@ -163,10 +182,17 @@ static void scorri(id<XCUIElementSnapshot> n, int livello, NSMutableArray *righe
                 segna([NSString stringWithFormat:@"aspetto il comando %ld, app in stato %ld", n, (long)_app.state]);
                 if (_app.state != XCUIApplicationStateRunningForeground) { segna(@"app non più davanti: mi fermo"); XCTFail(@"app caduta"); break; }
             }
+            // niente comandi e niente righe nuove da un minuto e mezzo: qualcosa si è fermato, e ogni minuto qui si paga
+            if (CACurrentMediaTime() - comandato > 90 && silenzio() > 90) {
+                segna([NSString stringWithFormat:@"tutto fermo al comando %ld: mi fermo", n]);
+                NSData *j = UIImageJPEGRepresentation(XCUIScreen.mainScreen.screenshot.image, 0.6);
+                [j writeToFile:[kCartella stringByAppendingPathComponent:@"foto-tutto-fermo.jpg"] atomically:YES];
+                break;
+            }
             usleep(1500);
             continue;
         }
-        ultimo = CACurrentMediaTime();
+        ultimo = CACurrentMediaTime(); comandato = ultimo;
         NSDictionary *c = [NSJSONSerialization JSONObjectWithData:d options:0 error:nil];
         NSString *esito = @"errore: comando sconosciuto";
         @try {

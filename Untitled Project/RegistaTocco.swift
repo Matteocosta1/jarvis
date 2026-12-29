@@ -78,6 +78,7 @@ final class RegistaTocco: NSObject, ObservableObject {
             return
         }
         segna("E", String(decoding: d, as: UTF8.self))
+        scarica()                                                             // 29 dic: subito su disco, così si vede mentre gira e non si perde niente se si ferma
     }
 
     private static func due(_ v: Double) -> String { String(format: "%.2f", v) }

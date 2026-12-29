@@ -87,13 +87,18 @@ extension RegistaTocco {
         await dormi(0.4)
     }
 
-    /// Il permesso della fotocamera iOS lo chiede una volta sola: prima, così l'apertura si misura pulita.
+    /// Il permesso della fotocamera iOS lo chiede una volta sola: prima, così l'apertura si misura pulita. Non si aspetta mai all'infinito.
     private func permessi() async {
-        guard AVCaptureDevice.authorizationStatus(for: .video) == .notDetermined else { return }
-        let chiesto = Task { await AVCaptureDevice.requestAccess(for: .video) }
+        func chiesto() -> Bool { AVCaptureDevice.authorizationStatus(for: .video) == .notDetermined }
+        guard chiesto() else { return }
+        Task { _ = await AVCaptureDevice.requestAccess(for: .video) }
         await dormi(1.2)
-        await comanda(["avvisi": 1], attesa: 40)
-        _ = await chiesto.value
+        for _ in 0..<3 {
+            await comanda(["avvisi": 1], attesa: 40)
+            if await attendi(2, { !chiesto() }) != nil { return }
+        }
+        await comanda(["foto": "permesso-rimasto"])
+        esito("cielo-permesso", ["ok": false, "errore": "l'avviso della fotocamera non si è chiuso"])
     }
 
     /// Un pezzo solo, per rifarlo dopo una correzione: «cielo-dito», «cielo-tocca», «cielo-pizzico», «cielo-tasti»…
@@ -242,7 +247,7 @@ extension RegistaTocco {
         for n in nomi {
             guard let i = d.stellaDi[n], let v = s.vettore(.stella(i)), v.z > 0.12 else { esito("cielo-tocca", ["ok": true, "nome": n, "saltata": "sotto l'orizzonte"]); continue }
             let a = MotoreCielo.azAlt(v)
-            s.vai(a.az + 11, a.alt - 9)
+            s.vai(a.az - 11, a.alt - 9)                                            // in alto a destra: a sinistra c'è la scheda
             await dormi(0.6)
             guard let w = s.vettore(.stella(i)), let p = s.punto(w) else { continue }
             Self.detti = []
@@ -269,15 +274,18 @@ extension RegistaTocco {
         for (az, alt) in [(135.0, 45.0), (75, 40), (230, 50), (0, 45), (300, 55)] {
             s.vai(az, alt)
             await dormi(0.9)
-            for x in s.etichette.prefix(3) {
+            var provati: [Astro] = []
+            for _ in 0..<3 {
                 s.vai(az, alt)
-                await dormi(0.5)
-                guard let y = s.etichette.first(where: { $0.astro == x.astro }) else { continue }
+                await dormi(0.6)
+                guard let y = s.etichette.first(where: { !provati.contains($0.astro) }) else { break }
+                let a = y.astro
+                provati.append(a)
                 await tocco(CGPoint(x: (y.rett.x + y.rett.z) / 2, y: (y.rett.y + y.rett.w) / 2))
                 await dormi(0.1)
-                let subito: Bool = s.sel == x.astro
+                let subito: Bool = s.sel == a, preso = nomeScelto()
                 await dormi(1)
-                esito("cielo-nome", ["ok": subito && s.sel == x.astro, "nome": s.nomeDi(x.astro), "preso": nomeScelto(), "subito": subito])
+                esito("cielo-nome", ["ok": subito && s.sel == a, "nome": s.nomeDi(a), "preso": preso, "dopo-un-secondo": nomeScelto(), "dove": [dieci(y.rett.x), dieci(y.rett.y)]])
             }
         }
     }
@@ -289,7 +297,7 @@ extension RegistaTocco {
             await dormi(0.4)
             let z0 = r.zoom(), az0 = s.az, al0 = s.alt
             await pizzico(CGPoint(x: 200, y: 470), da: da, a: a, durata: durata)
-            await dormi(0.6)
+            await attendi(2) { abs(s.cam.fov - s.campo) < 0.05 }
             let z1 = r.zoom(), giusto: Bool = a > da ? z1 > z0 * 1.2 : z1 < z0 * 0.85 || z1 <= 0.51
             let storto: Double = abs(ParoleCielo.svolta(s.az - az0)) + abs(s.alt - al0)
             esito("cielo-pizzico", ["ok": giusto && storto < 14 && abs(s.cam.fov - s.campo) < 0.1, "da": da, "a": a, "zoom-prima": dieci(z0), "zoom-dopo": dieci(z1), "campo": dieci(s.cam.fov), "spostato": dieci(storto)])
@@ -487,7 +495,7 @@ extension RegistaTocco {
             ("cosa si vede stanotte?", { e(.eventi) && !p.prossimi }), ("che eventi ci sono in cielo?", { e(.eventi) && p.prossimi }), ("chiudi il pannello", { !p.aperto }),
             ("dov'è Orione?", { s.sel == r.risorse?.dati.figuraDi["Ori"].map { Astro.costellazione($0) } }), ("raccontami il mito", { e(.mito) && !p.dalSenso }), ("che senso ha?", { e(.mito) && p.dalSenso }),
             ("quando tramonta?", { e(.posizione) }), ("quanto è lontana?", { e(.posizione) }), ("chiudi la scheda", { !p.aperto }),
-            ("dov'è Betelgeuse?", { s.sel == r.risorse?.dati.stellaDi["Betelgeuse"].map { Astro.stella($0) } }), ("quanto è lontana?", { e(.posizione) }), ("un'altra", { s.sel != r.risorse?.dati.stellaDi["Betelgeuse"].map { Astro.stella($0) } && !p.aperto }),
+            ("dov'è Betelgeuse?", { s.sel == r.risorse?.dati.stellaDi["Betelgeuse"].map { Astro.stella($0) } }), ("quanto è lontana?", { e(.posizione) }), ("un'altra", { s.sel != nil && s.sel != r.risorse?.dati.stellaDi["Betelgeuse"].map { Astro.stella($0) } && p.agganciato == s.sel }),
             ("che costellazione è?", { if case .costellazione? = s.sel { return true }; return false }), ("dov'è Giove?", { s.sel == .pianeta(.giove) }), ("dov'è Saturno?", { s.sel == .pianeta(.saturno) }),
             ("quanto è lontana Vega?", { true }), ("quando passa la Stazione spaziale?", { true }), ("segui il telefono", { s.aMano }), ("allinea il cielo", { true }),
             ("dov'è Venere?", { true }), ("che stella è quella?", { s.sel != nil }), ("cosa sto guardando?", { s.sel != nil }),
@@ -529,7 +537,7 @@ extension RegistaTocco {
         let vietati: [CGRect] = [tasto(v, "Cielo"), tasto(v, "Chiudi"), tasto(v, "Manda allo Studio")].compactMap { $0?.insetBy(dx: -14, dy: -14) }
         let W = Double(w.bounds.width), H = Double(w.bounds.height)
         func punto() -> CGPoint {
-            for _ in 0..<20 { let q = CGPoint(x: c.fra(26, W - 26), y: c.fra(110, H - 60)); if !vietati.contains(where: { $0.contains(q) }) { return q } }
+            for _ in 0..<20 { let q = CGPoint(x: c.fra(26, W - 42), y: c.fra(112, H - 104)); if !vietati.contains(where: { $0.contains(q) }) { return q } }
             return CGPoint(x: W / 2, y: 460)
         }
         for i in 0..<200 where !robotMuto {
