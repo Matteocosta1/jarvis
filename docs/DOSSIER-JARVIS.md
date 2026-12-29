@@ -59,7 +59,8 @@ sul telefono; lui: «la chat nuova mi ha creato solo problemi», e si è tornati
 | `jarvis-allarme` | 47 | ezbr `df4f5ad7` | battito alto dal polso: messaggio e telefonata al contatto d'emergenza |
 | `jarvis-file` | 8 | ezbr `ed1d077f` | legge PDF, Word, Excel, ZIP e crea PDF e ZIP nell'Archivio |
 | `jarvis-filo` | 11 | ezbr `ace15a77` | passa la conversazione fra iPhone e Mac |
-| `jarvis-fotogrammi` | 9 | ezbr `6259a006` | riceve le misure dei fotogrammi. Quella nel repository accetta anche quelle del cielo: **aspetta il suo sì** (gratis) |
+| `jarvis-fotogrammi` | 10 | ezbr `73d90a96` | riceve le misure dei fotogrammi, dal 29 dic anche quelle del cielo (`cielo-…`) |
+| `jarvis-cielo` | 1 | source `03d3aa54` | dal 29 dic: la sera degli eventi celesti li calcola (gli stessi di PROSSIMI, solo quelli che da dove si trova si vedono), guarda le nuvole di Apple Meteo e fa mandare un avviso a `jarvis-briefing`. Uno solo a sera, nessun modello |
 | `social`, `social-token`, `social-facebook` | 18, 16, 11 | `6c9e23f7`, `ce1d079e`, `6e9ad045` | la sezione Social (Instagram) |
 | `studio-inventa`, `browser-video`, `travel-voli` | 19, 14, 14 | `c926eae3`, `6850b80d`, `2e13c220` | CREA dello Studio, video del Browser, voli di Travel |
 
@@ -100,7 +101,7 @@ Il cervello è **uno solo**, su Supabase, e i dispositivi condividono conversazi
  Apple Watch ───┼──► jarvis (cervello) ──► Anthropic · ElevenLabs (voce) · Gemini (memoria per significato)
                 │        │                 posta iCloud · Discogs · Serper · GitHub · Instagram · Apple Meteo
                 │        ▼
-                │     Postgres (tabelle jarvis_*) ◄── pg_cron, 17 giri ──► jarvis-briefing · jarvis-app · jarvis-systems
+                │     Postgres (tabelle jarvis_*) ◄── pg_cron, 18 giri ──► jarvis-briefing · jarvis-app · jarvis-systems
                 └──► jarvis-app · jarvis-ascolto · jarvis-filo · jarvis-fotogrammi · social · studio-inventa · travel-voli · browser-video
  notifiche e telefonate: APNs (notifiche normali e spinte VoIP) da jarvis-briefing, jarvis-app, jarvis-bea-sos
 ```
@@ -117,7 +118,7 @@ Il cervello è **uno solo**, su Supabase, e i dispositivi condividono conversazi
   La ricerca per significato usa Gemini, di riserva il motore di Supabase.
 - **Le altre tabelle che servono:** `jarvis_consumi` (ogni chiamata a un modello o alla voce: token, tempi, esito), `jarvis_azioni` (strumenti usati e com'è andata), `jarvis_fotogrammi`, `jarvis_app*`
   (Workshop), `jarvis_obiettivi`, `jarvis_chiamate*`, `jarvis_voip`, `jarvis_systems`, `jarvis_sviluppo` (le spese di sviluppo che legge Costi › SVILUPPO), `jarvis_cache`, `jarvis_deploy_codici`.
-- **I giri programmati** (pg_cron: 25, di cui 17 di JARVIS): ogni minuto promesse e `jarvis-app-auto` (automazioni, obiettivi, chiamate); ogni 2 attese e build finite; ogni 5 riscaldo; ogni 10 radar, episodi e Social;
+- **I giri programmati** (pg_cron: 26, di cui 18 di JARVIS): ogni minuto promesse e `jarvis-app-auto` (automazioni, obiettivi, chiamate); ogni 2 attese e build finite; ogni 5 riscaldo; ogni 10 radar, episodi, Social ed eventi del cielo;
   ogni 15 Instagram; ogni ora i sistemi. Ora di Roma: costruzioni del Workshop alle 3, memoria della notte alle 4, novità alle 5, briefing alle 9 (segreto `BRIEFING_ORA`), maggiordomo alle 10, 15 e 19, diario alle 23:30.
   In pg_cron gli orari sono in **UTC** e doppi, per l'ora legale: è la funzione a scartare quello sbagliato.
 - **I segreti** stanno solo su Supabase. I nomi si leggono nel codice (`Deno.env.get`). `GEMINI_API_KEY_CLONE` è del clone: JARVIS non la usa mai.
@@ -355,7 +356,8 @@ Poi si leggono i fotogrammi (7.6): è la prima volta che la MARK XVI si misura a
 (prima della 16.0: 1,11 s dalla prima parola al suono; stima della 16.0: 0,91).
 
 **A bis. La strada decisa da lui il 29 dic (04:38), in quest'ordine:**
-1. **CIELO negli Occhi**: **fatto**, mockup e app (29 dic). Restano due cose sue: il sì per le misure (`jarvis-fotogrammi`), e se vuole che JARVIS lo avvisi da solo la sera degli eventi.
+1. **CIELO negli Occhi**: **fatto**, mockup e app (29 dic). Col suo sì delle 18:49 ci sono anche le misure sul server e **gli avvisi la sera degli eventi** (`jarvis-cielo`, ogni 10 minuti; il primo il 3 gennaio alle 21:30, le Quadrantidi).
+   Per vedere i prossimi senza mandare niente: `{ "anteprima": true, "giorni": 31 }` con le intestazioni interne; per spegnerli: `spento: true` in `jarvis_cache` «cielo». Le prove: `supabase/prove/prova-cielo.ts`.
    Da non rompere: «scansiona il cielo» è di AEREO, «com'è il cielo» è del Meteo (`schemaMeteo` in `Insieme.swift` prende la parola «cielo»). Al polso niente: senza fotocamera non c'è CIELO, e «cosa si vede stanotte?» detto lì va al cervello, che non ha questi conti;
 2. **ricerche e pagamenti sempre con la sua autorizzazione.** Studiato il 29 dic: oggi JARVIS da solo in Italia non può pagare con carta (il portafoglio per assistenti di Stripe Link vale per USA e Canada; in Europa la conferma della banca è quasi sempre richiesta). Si può: JARVIS cerca, prepara e apre la pagina, lui paga con Apple Pay;
 3. **Workshop che costruisce a passi e si prova da solo**, senza difetti né conflitti. Oggi: una sola risposta da 16.000 token, un file solo, la «prova» controlla solo che il file sia intero (la costruzione più grande: 9.734 token, 59 secondi);
