@@ -177,3 +177,10 @@
 957.2969 E {"frase":"scatta","ok":true,"prova":"cielo-non-sue"}
 958.1464 E {"dopo":2,"frase":"zoom","ok":true,"prima":1,"prova":"cielo-zoom-voce"}
 958.9721 E {"dopo":1,"frase":"allarga","ok":true,"prima":2,"prova":"cielo-zoom-voce"}
+1045.4476 E {"agganciato":"Balena","aperto":true,"gesti":200,"numeri-rotti":0,"ok":true,"prova":"cielo-scimmia","tasto":"posizione"}
+1047.3625 E {"girato":10.9,"ok":true,"prova":"cielo-dopo-la-scimmia"}
+1047.3905 E {"atteso-ms":16.670000000000002,"fotogrammi":14014,"fra-uno-e-l-altro-99-ms":73.180000000000007,"fra-uno-e-l-altro-meta-ms":16.670000000000002,"lavoro-99-ms":2.8700000000000001,"lavoro-max-ms":28.210000000000001,"lavoro-meta-ms":0.75,"ok":true,"prova":"cielo-lavoro-tutto"}
+1051.5924 E {"comando-acceso":false,"davanti":"Occhi","fermo":true,"fotogrammi-dopo":62,"fotogrammi-prima":14014,"in-pausa":true,"ok":true,"prova":"cielo-dietro","torna-ms":282}
+1054.6834 E {"ok":true,"prova":"cielo-icona","riacceso-ms":310,"spento-ms":0}
+1054.7124 V Orione, Sir. Le tre stelle in fila sono la sua cintura.
+1058.7095 E {"acceso":false,"chiusi-ms":2048,"comando":false,"ok":true,"prova":"cielo-senza-camera","schermo-sveglio":false}
