@@ -1,5 +1,5 @@
-total 37784
-drwxr-xr-x  108 runner  wheel     3456 Dec 29 20:24 .
+total 38280
+drwxr-xr-x  110 runner  wheel     3520 Dec 29 20:25 .
 drwxrwxrwt   17 root    wheel      544 Dec 29 19:53 ..
 -rw-r--r--    1 runner  wheel    13363 Dec 29 20:01 censimento-cielo-altri.json
 -rw-r--r--    1 runner  wheel    14119 Dec 29 19:59 censimento-cielo-cerchi.json
@@ -37,6 +37,7 @@ drwxrwxrwt   17 root    wheel      544 Dec 29 19:53 ..
 -rw-r--r--    1 runner  wheel    16352 Dec 29 19:59 censimento-cielo-x.json
 -rw-r--r--    1 runner  wheel    13301 Dec 29 19:55 censimento-cielo-zoom.json
 -rw-r--r--    1 runner  wheel    15967 Dec 29 20:22 censimento-mail.json
+-rw-r--r--    1 runner  wheel      729 Dec 29 20:25 cmd-1820.json
 -rw-r--r--    1 runner  wheel   236481 Dec 29 20:22 foto-alta-aperta.jpg
 -rw-r--r--    1 runner  wheel   236481 Dec 29 20:22 foto-alta-richiamata.jpg
 -rw-r--r--    1 runner  wheel   205451 Dec 29 20:22 foto-alta-riga.jpg
@@ -94,6 +95,7 @@ drwxrwxrwt   17 root    wheel      544 Dec 29 19:53 ..
 -rw-r--r--    1 runner  wheel   221441 Dec 29 20:24 foto-lenta-cerchi.jpg
 -rw-r--r--    1 runner  wheel   221476 Dec 29 20:24 foto-lenta-dopo-cerchi.jpg
 -rw-r--r--    1 runner  wheel   209869 Dec 29 20:24 foto-lenta-perception.jpg
+-rw-r--r--    1 runner  wheel   247079 Dec 29 20:24 foto-lenta-rullo.jpg
 -rw-r--r--    1 runner  wheel   249567 Dec 29 20:23 foto-lenta-zoom-bassa.jpg
 -rw-r--r--    1 runner  wheel   237543 Dec 29 20:23 foto-lenta-zoom-casa.jpg
 -rw-r--r--    1 runner  wheel   237543 Dec 29 20:23 foto-lenta-zoom-fuori.jpg
@@ -106,4 +108,4 @@ drwxrwxrwt   17 root    wheel      544 Dec 29 19:53 ..
 -rw-r--r--    1 runner  wheel   198837 Dec 29 20:22 foto-tutte-e-due.jpg
 -rw-r--r--    1 runner  wheel      179 Dec 29 19:53 prove.txt
 -rw-r--r--    1 runner  wheel      692 Dec 29 19:54 robot.log
--rw-r--r--    1 runner  wheel  2125475 Dec 29 20:24 spia.log
+-rw-r--r--    1 runner  wheel  2150048 Dec 29 20:25 spia.log

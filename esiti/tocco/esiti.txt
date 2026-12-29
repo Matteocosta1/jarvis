@@ -785,3 +785,33 @@
 2537.6858 E {"alta":0,"aperta":true,"bassa":0,"pagine":true,"passo":"chiuso","prova":"lenta-cerchi"}
 2539.1129 E {"alta":0,"aperta":true,"bassa":1,"pagine":true,"passo":"BIOMETRICS","prova":"lenta-cerchi"}
 2541.8411 E {"alta":0,"aperta":true,"bassa":0,"pagine":true,"passo":"chiuso","prova":"lenta-cerchi"}
+2546.0215 E {"dopo":123.33333333333333,"durante":158,"prima":123.33333333333333,"prova":"lenta-rullo"}
+2548.5424 E {"alto":175,"aperta":true,"davanti":"-","prova":"lenta-scorre","punti":175.66666666666666,"svelto":true,"x":16}
+2550.2676 E {"alto":175,"aperta":true,"davanti":"-","prova":"lenta-scorre","punti":108,"svelto":false,"x":16}
+2551.7397 E {"alto":175,"aperta":true,"davanti":"-","prova":"lenta-scorre","punti":175,"svelto":true,"x":60}
+2553.4514 E {"alto":175,"aperta":true,"davanti":"-","prova":"lenta-scorre","punti":108,"svelto":false,"x":60}
+2554.9110 E {"alto":175,"aperta":true,"davanti":"-","prova":"lenta-scorre","punti":175,"svelto":true,"x":106}
+2556.6303 E {"alto":175,"aperta":true,"davanti":"-","prova":"lenta-scorre","punti":108,"svelto":false,"x":106}
+2558.1213 E {"alto":175,"aperta":true,"davanti":"-","prova":"lenta-scorre","punti":175,"svelto":true,"x":160}
+2559.8537 E {"alto":175,"aperta":true,"davanti":"-","prova":"lenta-scorre","punti":108,"svelto":false,"x":160}
+2561.3212 E {"alto":175,"aperta":true,"davanti":"-","prova":"lenta-scorre","punti":175.66666666666666,"svelto":true,"x":200}
+2563.0469 E {"alto":175,"aperta":true,"davanti":"-","prova":"lenta-scorre","punti":108,"svelto":false,"x":200}
+2565.3208 E {"prova":"lenta-chi","punti":347,"senza":1,"svelto":true}
+2567.0145 E {"prova":"lenta-chi","punti":108,"senza":1,"svelto":false}
+2569.2912 E {"prova":"lenta-chi","punti":220.33333333333334,"senza":2,"svelto":true}
+2570.9898 E {"prova":"lenta-chi","punti":104.66666666666667,"senza":2,"svelto":false}
+2573.2702 E {"prova":"lenta-chi","punti":359.33333333333331,"senza":4,"svelto":true}
+2574.9913 E {"prova":"lenta-chi","punti":108,"senza":4,"svelto":false}
+2577.3044 E {"prova":"lenta-chi","punti":352,"senza":7,"svelto":true}
+2579.0279 E {"prova":"lenta-chi","punti":108,"senza":7,"svelto":false}
+2581.3639 E {"prova":"lenta-chi","punti":352,"senza":0,"svelto":true}
+2583.0884 E {"prova":"lenta-chi","punti":108,"senza":0,"svelto":false}
+2587.7684 E {"prova":"lenta-confronto","punti":0,"svelto":true}
+2589.5432 E {"prova":"lenta-confronto","punti":0,"svelto":false}
+2592.5591 E {"davanti":"-","fisso":false,"prova":"lenta-fissa"}
+2593.8080 E {"aperta":true,"davanti":"-","presi":"","prova":"lenta-testata"}
+2595.9955 E {"argomenti":1,"davanti":"-","presi":"","prova":"lenta-sinistra"}
+2596.6297 I finita lenta in 122.3 s, fotogrammi 75939
+2596.6305 I prova mano
+2600.8247 E {"argomenti":1,"davanti":"-","durata":0.20000000000000001,"fine":90,"presi":"","prova":"mano-alta-via","segue":{"cambi":0,"indietro":0,"passi":8,"valori":[202.30000000000001,206,218.69999999999999,232.30000000000001,236,248.69999999999999,262.30000000000001,422]},"via":true,"vuota":false}
+2605.1410 E {"argomenti":1,"davanti":"-","durata":0.29999999999999999,"fine":90,"presi":"","prova":"mano-alta-via","segue":{"cambi":0,"indietro":0,"passi":10,"valori":[212,213.30000000000001,222,231,232.30000000000001,240.69999999999999,249.69999999999999,251,259.69999999999999,422]},"via":true,"vuota":false}
