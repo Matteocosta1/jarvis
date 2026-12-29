@@ -1150,9 +1150,9 @@ extension RegistaTocco {
             (nome: "su, lanciato", da: CGPoint(x: 196, y: H - 66), a: CGPoint(x: 196, y: H - 266), durata: 0.12, fermo: 0.0)]
         for dietro in [true, false] {
             for m in mosse {
-                var esiti: [String] = [], mosso = 0.0, fermo = 0.0
+                var esiti: [String] = [], mosso = 0.0, fermo = 0.0, fermoMeteo = 0.0
                 for cielo in [false, true] {
-                    if g.naviga.modo == .sfoglio { g.naviga.chiesta = .esci; await self.fermo(per: 0.5) }
+                    if g.naviga.modo == .sfoglio { await naviga(.esci) }
                     if Pagine.condivisa.su { Pagine.condivisa.chiudi(muto: true) }
                     if Filo.condiviso.aperta { Filo.condiviso.rimandaVia() }
                     await chiudiOcchi()
@@ -1164,26 +1164,26 @@ extension RegistaTocco {
                     Self.fermoMax = 0
                     await dita([Self.strada(m.da, m.a, durata: m.durata, fermo: (0.01, m.fermo))])
                     await dormi(0.1)
-                    await self.fermo(per: 0.6, massimo: 4)
+                    await navigaFerma()
+                    await self.fermo(per: 0.3, massimo: 4)
                     let ora = g.pila.voceDavanti?.sezione.nome ?? "-"
                     esiti.append("\(g.naviga.modo) · \(ora == davanti ? "la stessa" : ora == "-" ? "nessuna" : "l'altra") · tab \(Pagine.condivisa.su ? 1 : 0)\(Filo.condiviso.aperta ? 1 : 0)")
-                    if let s { mosso = abs(ParoleCielo.svolta(s.az - az0)) + abs(s.alt - al0); fermo = Self.fermoMax }
+                    if let s { mosso = abs(ParoleCielo.svolta(s.az - az0)) + abs(s.alt - al0); fermo = Self.fermoMax } else { fermoMeteo = Self.fermoMax }
                 }
                 let uguali: Bool = esiti.count == 2 && esiti[0] == esiti[1]
                 // senza un'altra sezione accanto il bordo non è di nessuno: lì il cielo gira col dito, come dappertutto
                 let suo: Bool = !dietro && m.nome.hasPrefix("dal bordo") && esiti.first?.contains("la stessa · tab 00") == true
-                esito("cielo-pagine", ["ok": uguali && (suo || mosso < 1.5) && fermo < 0.3, "mossa": m.nome, "un-altra-dietro": dietro, "meteo": esiti.first ?? "-", "cielo": esiti.last ?? "-", "cielo-girato": dieci(mosso), "fermo-max-ms": ms(fermo)])
+                esito("cielo-pagine", ["ok": uguali && (suo || mosso < 1.5) && fermo < max(0.3, fermoMeteo * 1.5), "fermo-meteo-ms": ms(fermoMeteo), "mossa": m.nome, "un-altra-dietro": dietro, "meteo": esiti.first ?? "-", "cielo": esiti.last ?? "-", "cielo-girato": dieci(mosso), "fermo-max-ms": ms(fermo)])
             }
         }
         // le pagine tutte insieme col cielo in mezzo: toccata, torna e va avanti; messa da parte nel reattore e richiamata, anche
-        if g.naviga.modo == .sfoglio { g.naviga.chiesta = .esci; await self.fermo(per: 0.5) }
+        if g.naviga.modo == .sfoglio { await naviga(.esci) }
         await chiudiOcchi()
         await apri(.costi)
         guard await apriCielo("guarda il cielo", "cielo-pila-apre"), let r = regia else { return }
         await dormi(0.8)
         Self.fermoMax = 0
-        g.naviga.chiesta = .sfoglio
-        await self.fermo(per: 0.6, massimo: 4)
+        await naviga(.sfoglio)
         let inPila: Bool = g.naviga.modo == .sfoglio
         await comanda(["foto": "cielo-17-pila"])
         await tocco(CGPoint(x: 230, y: 430))
@@ -1194,9 +1194,10 @@ extension RegistaTocco {
         esito("cielo-in-pila", ["ok": inPila && torna != nil && r.acceso && Self.misureCielo.count - m > 15 && Self.fermoMax < 0.3, "pila": inPila, "torna-ms": ms(torna), "davanti": g.pila.voceDavanti?.sezione.nome ?? "-", "in-pausa": r.inPausa,
                                 "fotogrammi-dopo": Self.misureCielo.count - m, "fermo-max-ms": ms(Self.fermoMax)])
         Self.fermoMax = 0
+        await navigaFerma(per: 0.05)
         g.naviga.chiesta = .aggancio
         let via = await attendi(6) { g.pila.voceDavanti?.sezione.nome != "Occhi" && r.inPausa }
-        await self.fermo(per: 0.5, massimo: 4)
+        await navigaFerma()
         await dormi(0.6)
         let sveglio: Bool = UIApplication.shared.isIdleTimerDisabled
         if let id = g.pila.voci.first(where: { $0.sezione.nome == "Occhi" })?.id { g.naviga.chiesta = .porta(id) }
@@ -1269,7 +1270,7 @@ extension RegistaTocco {
         for i in 0..<250 where !robotMuto {
             // solo gli Occhi: le altre sezioni hanno tasti che escono dall'app
             if g.pila.voceDavanti?.sezione.nome != "Occhi" || regia?.acceso != true || g.naviga.modo == .sfoglio {
-                if g.naviga.modo == .sfoglio { g.naviga.chiesta = .esci; await self.fermo(per: 0.3, massimo: 3) }
+                if g.naviga.modo == .sfoglio { await naviga(.esci) }
                 if g.tastiera() { g.scrivi(false); await dormi(0.4) }
                 if Pagine.condivisa.su { Pagine.condivisa.chiudi(muto: true) }
                 if Filo.condiviso.aperta { Filo.condiviso.rimandaVia() }

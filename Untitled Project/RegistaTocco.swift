@@ -328,12 +328,34 @@ final class RegistaTocco: NSObject, ObservableObject {
         }
     }
 
+    /// La navigazione ha finito davvero: nessuna richiesta in attesa, niente tirate né voli a metà, da almeno `per` secondi.
+    func navigaFerma(per: Double = 0.45, massimo: Double = 5) async {
+        guard let g = ganci else { return }
+        let t0 = CACurrentMediaTime()
+        var da = t0
+        while CACurrentMediaTime() - t0 < massimo {
+            let m = g.naviga.modo
+            if g.naviga.chiesta != nil || m == .tira || m == .aggancio || m == .bordo { da = CACurrentMediaTime() }
+            if CACurrentMediaTime() - da > per { return }
+            await dormi(0.02)
+        }
+    }
+    /// Una richiesta di navigazione alla volta, aspettando che finisca: due nello stesso fotogramma (il Mac di GitHub ne fa anche da 350 millesimi) e
+    /// SwiftUI scarta la seconda, che poi non parte più (29 dic: metà delle prove delle tab con una sezione rimasta davanti).
+    func naviga(_ c: NavigaSezioni.Chiesta) async {
+        guard let g = ganci else { return }
+        await navigaFerma(per: 0.05)
+        g.naviga.chiesta = c
+        await dormi(0.05)
+        await navigaFerma()
+    }
+
     /// Tutto com'era all'inizio: JARVIS davanti, le icone attorno al reattore, niente tab.
     func pulito() async {
         guard let g = ganci else { return }
         if g.tendina().aperta || g.tendina().tira != 0 { g.chiudiTendina() }
         if g.tastiera() { g.scrivi(false) }
-        if g.naviga.modo != .normale { g.naviga.chiesta = .esci; await fermo(per: 0.3) }
+        if g.naviga.modo != .normale { await naviga(.esci) }
         if !g.pila.voci.isEmpty { g.chiudiSezioni(); await dormi(0.5) }
         if g.dock.x != nil { g.dock.lascia() }
         if Filo.condiviso.aperta { Filo.condiviso.rimandaVia(); await dormi(0.25) }

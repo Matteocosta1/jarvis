@@ -693,10 +693,11 @@ extension RegistaTocco {
             for (dx, dy) in [(0.0, 0.0), (0, -20), (0, -16), (0, -12), (0, -8), (0, 8), (0, 12), (0, 16), (0, 20), (-18, 0), (-26, 0), (12, 0), (20, 0), (28, 0)] {
                 if g.pila.voceDavanti == nil { await apri(r) }
                 if !foto { foto = true; await comanda(["foto": "chiudi-" + r.rawValue]); await comanda(["censimento": "chiudi-" + r.rawValue], attesa: 60) }
-                let fondo = Double(TendinaOvunque.fondoTestata ?? 103), x = Double(w.bounds.width) - 38 + dx, y = fondo - 22 + dy
+                // 29 dic: la pagina che scendeva può scrivere per ultima dove finiva la sua testata, fuori dallo schermo
+                let letto = Double(TendinaOvunque.fondoTestata ?? 103), fondo = letto < 200 ? letto : 103, x = Double(w.bounds.width) - 38 + dx, y = fondo - 22 + dy
                 await tocco(CGPoint(x: x, y: y), durata: 0.05)
                 await dormi(0.55)
-                esito("chiudi", ["reparto": r.rawValue, "dx": dx, "dy": dy, "x": x, "y": y, "chiude": g.pila.voceDavanti == nil])
+                esito("chiudi", ["reparto": r.rawValue, "dx": dx, "dy": dy, "x": x, "y": y, "testata": letto, "chiude": g.pila.voceDavanti == nil])
             }
             g.chiudiSezioni()
             await dormi(0.6)
@@ -746,7 +747,7 @@ extension RegistaTocco {
         guard let g = ganci else { return }
         await apri(.meteo); await apri(.spesa); await apri(.costi)
         for d in [0.0, 4, 7, 8, 9, 10, 12] {
-            if g.naviga.modo != .sfoglio { g.naviga.chiesta = .sfoglio; await fermo(per: 0.4) }
+            if g.naviga.modo != .sfoglio { await naviga(.sfoglio) }
             guard g.naviga.modo == .sfoglio else { esito("pila-tocco", ["errore": "non aperta", "d": d]); break }
             await tocco(CGPoint(x: 230, y: 430), scivola: CGPoint(x: d * 0.8, y: d * 0.6), durata: 0.08)
             await dormi(0.05)
@@ -756,18 +757,18 @@ extension RegistaTocco {
         }
         // con la PILA davanti, un tocco fuori dalle pagine, dove sotto c'è il campo di JARVIS: torna a JARVIS e la tastiera resta giù
         for giro in 0..<3 {
-            if g.naviga.modo != .sfoglio { if g.pila.voceDavanti == nil { await apri(.costi) }; g.naviga.chiesta = .sfoglio; await fermo(per: 0.6) }
+            if g.naviga.modo != .sfoglio { if g.pila.voceDavanti == nil { await apri(.costi) }; await naviga(.sfoglio) }
             let c = "\(g.naviga.modo)"
             await tocco(CGPoint(x: 196, y: 786))
             await dormi(0.7)
             esito("pila-campo", ["giro": giro, "prima": c, "poi": "\(g.naviga.modo)", "tastiera": g.tastiera()])
             if g.tastiera() { g.scrivi(false); await dormi(0.6) }
         }
-        if g.naviga.modo == .sfoglio { g.naviga.chiesta = .esci; await fermo(per: 0.6) }
+        if g.naviga.modo == .sfoglio { await naviga(.esci) }
         // un tocco mentre la pagina si muove: poco su dal basso (torna giù), le pagine che si formano, il passaggio dal bordo. Dietro non deve sentire niente
         for (chi, a, b, durata) in [("torna", CGPoint(x: 196, y: 780), CGPoint(x: 196, y: 735), 0.3), ("forma", CGPoint(x: 196, y: 780), CGPoint(x: 196, y: 480), 0.5), ("bordo", CGPoint(x: 389, y: 430), CGPoint(x: 199, y: 430), 0.12)] {
             for giro in 0..<4 {
-                if g.naviga.modo == .sfoglio { g.naviga.chiesta = .esci; await fermo(per: 0.6) }
+                if g.naviga.modo == .sfoglio { await naviga(.esci) }
                 await apri(.costi); await dormi(0.5)
                 await dita([Self.strada(a, b, durata: durata, fermo: (0.01, chi == "forma" ? 0.25 : 0.01))])
                 let c = "\(g.naviga.modo)"
@@ -780,7 +781,7 @@ extension RegistaTocco {
         }
         // su dal basso: quanto e quanto veloce per arrivare alle pagine o al reattore
         for (corsa, durata) in [(60.0, 0.10), (60, 0.06), (80, 0.08), (120, 0.12), (120, 0.07), (200, 0.2), (260, 0.45), (200, 0.6), (90, 0.4), (30, 0.05)] {
-            if g.naviga.modo == .sfoglio { g.naviga.chiesta = .esci; await fermo(per: 0.4) }
+            if g.naviga.modo == .sfoglio { await naviga(.esci) }
             if g.pila.voceDavanti == nil { await apri(.costi) }
             await dita([Self.strada(CGPoint(x: 196, y: 790), CGPoint(x: 196, y: 790 - corsa), durata: durata)])
             await dormi(0.05)
@@ -1039,10 +1040,9 @@ extension RegistaTocco {
         // ── LA BASSA, con quattro pagine aperte
         await pulito()
         await apri(.meteo); await apri(.spesa); await apri(.costi); await apri(.briefing)
-        g.naviga.chiesta = .aggancio
-        await fermo(per: 0.6)
+        await naviga(.aggancio)
         func bassa(_ i: Int, piccola: Bool = false) async {
-            if g.pila.voceDavanti != nil { g.naviga.chiesta = .aggancio; await fermo(per: 0.6) }
+            if g.pila.voceDavanti != nil { await naviga(.aggancio) }
             if p.su { p.chiudi(muto: true); await dormi(0.5) }
             p.apri(davanti: i); await dormi(0.7)
             if piccola { p.stringi(true); await dormi(0.5) }
@@ -1455,10 +1455,9 @@ extension RegistaTocco {
     func provaTab() async {
         guard let g = ganci else { return }
         await apri(.meteo); await apri(.spesa); await apri(.costi); await apri(.briefing)
-        g.naviga.chiesta = .aggancio
-        await fermo(per: 0.6)
+        await naviga(.aggancio)
         func bassa() async {
-            if g.pila.voceDavanti != nil { g.naviga.chiesta = .aggancio; await fermo(per: 0.6) }
+            if g.pila.voceDavanti != nil { await naviga(.aggancio) }
             if !Pagine.condivisa.su { Pagine.condivisa.apri(davanti: 2); await dormi(0.45) }
             if Pagine.condivisa.piccola { Pagine.condivisa.stringi(false); await dormi(0.35) }
         }
@@ -1518,7 +1517,7 @@ extension RegistaTocco {
                 await dormi(0.3)
                 let che = !Filo.condiviso.aperta ? "chiudi" : (Filo.condiviso.fuoco ? "apri" : "riduci")
                 esito("tab-alta-tasti", ["tasto": nome, "dx": dx, "dy": dy, "fatto": che, "davanti": g.pila.voceDavanti?.sezione.nome ?? "-"])
-                if g.pila.voceDavanti != nil { g.naviga.chiesta = .aggancio; await fermo(per: 0.6) }
+                if g.pila.voceDavanti != nil { await naviga(.aggancio) }
             }
         }
         // lo scorrimento della lista dentro la alta
@@ -1555,13 +1554,12 @@ extension RegistaTocco {
         guard let g = ganci else { return }
         let p = Pagine.condivisa, f = Filo.condiviso, tab = TabDaParte.condivise
         await apri(.meteo); await apri(.spesa); await apri(.costi); await apri(.briefing)
-        g.naviga.chiesta = .aggancio
-        await fermo(per: 0.6)
+        await naviga(.aggancio)
         let vera = g.palco.apri
         g.palco.apri = { k in RegistaTocco.condiviso.preso("icona\(k)") }
         f.mostra("prova-griglia", titolo: "Prova", riga: "una riga di prova\nuna seconda riga", sezione: "Meteo", suono: false, resta: true)
         func davanti() -> String { g.pila.voceDavanti?.sezione.nome ?? "-" }
-        func casa() async { if g.pila.voceDavanti != nil { g.naviga.chiesta = .aggancio; await fermo(per: 0.6) } }
+        func casa() async { if g.pila.voceDavanti != nil { await naviga(.aggancio) } }
         func aperte() async {
             await casa()
             if g.palco.ruota.vivo { g.palco.ruota.azzera() }
