@@ -1,0 +1,14 @@
+365.675 neutro XCUIApplicationProcess waitForQuiescenceIncludingAnimationsIdle:isPreEvent: v24@0:8B16B20
+365.681 neutro XCUIApplicationProcess waitForQuiescenceIncludingAnimationsIdle:usingActivity:isPreEvent: v28@0:8B16B20B24
+365.691 neutro XCUIApplication _waitForQuiescence v16@0:8
+365.696 neutro XCUIApplication _waitForQuiescenceAsPreEvent: v20@0:8B16
+365.840 neutro XCAXClient_iOS waitForQuiescenceOnAllForegroundApplicationsAsPreEvent: v20@0:8B16
+365.843 neutralizzati 5
+365.851 lancio l'app
+370.224 app lanciata
+377.768 avviso «“Jarvis” Would Like to Send You Notifications» → Allow in 264,506
+406.615 avviso «“Jarvis” Would Like Full Access to Your Calendar» → Allow Full Access in 197,497
+452.118 avviso «“Jarvis” Would Like to Access Your Photo Library» → Allow Full Access in 197,574
+469.910 avviso «“Jarvis” would like to access Apple Music, your music and video activity, and your media library» → Allow in 264,512
+499.310 avviso «“Jarvis” Would Like to Access the Microphone» → Allow in 264,498
+550.008 avviso «“Jarvis” Would Like to Access the Camera» → Allow in 264,506

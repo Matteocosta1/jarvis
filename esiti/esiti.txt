@@ -1,0 +1,111 @@
+373.2693 I regista partito
+381.8948 E {"angoli":[2.3561944901923448,2.5446900494077322,2.7331856086231197,2.9216811678385071,3.1101767270538945,3.2986722862692819,3.7384952577718527,3.9269908169872401,4.1154863762026279,4.3039819354180153,4.4924774946334027,4.9323004661359739,5.1207960253513614,5.3092915845667488,5.4977871437821362,5.6862827029975236,6.1261056745000948,6.3146012337154822,6.5030967929308696,6.691592352146257,6.8800879113616444,7.0685834705770318,7.476990515543708,7.6654860747590954,7.8539816339744828,8.0424771931898711,8.2309727524052576],"bassa":[10,425,117,150],"chat":[611.5,754],"corona":[-4.8500000000000227,143.16666666666666,402.70000000000016,372],"dock":[209.66666666666666,83,172.33333333333329,34.333333333333329],"fasciaAlta":[359.85000000000008,119.16666666666666,38,105.18465914023201],"fasciaPagine":[0,385,64,230],"fila":[220.66666666666666,242.66666666666666,264.5,286.33333333333331,308.66666666666663,330.33333333333337,350.16666666666663,370.83333333333326],"lato":372,"nomi":["Diario","Confidente","Vitals","Sonno","Cuore","Trainer","Briefing","Meteo","Email","Messaggi","Spesa","Occhi","Cucina","Scanner","Shazam","Foto","Ricordi","Interprete","Browser","Serata","Telefono","LiDAR","Sentinella","Profiler","Wiretap","Satellite","Bea"],"prova":"geometria","schermo":[393,852],"sicura":[59,34],"sottoIcone":117.16666666666666}
+382.2142 I prova censimento
+386.7782 E {"davanti":"Impostazioni","prova":"censimento","reparto":"impostazioni"}
+391.5110 E {"davanti":"Meteo","prova":"censimento","reparto":"meteo"}
+396.7161 E {"davanti":"Spesa","prova":"censimento","reparto":"spesa"}
+401.4799 E {"davanti":"Costi","prova":"censimento","reparto":"costi"}
+409.8977 E {"davanti":"Briefing","prova":"censimento","reparto":"briefing"}
+415.1770 E {"davanti":"Email","prova":"censimento","reparto":"email"}
+420.4145 E {"davanti":"Messaggi","prova":"censimento","reparto":"messaggi"}
+425.9914 E {"davanti":"Telefono","prova":"censimento","reparto":"telefono"}
+430.8837 E {"davanti":"Diario","prova":"censimento","reparto":"diario"}
+436.3825 E {"davanti":"Confidente","prova":"censimento","reparto":"confidente"}
+441.2365 E {"davanti":"Ricordi","prova":"censimento","reparto":"ricordi"}
+447.7451 E {"davanti":"Foto","prova":"censimento","reparto":"foto"}
+455.3818 E {"davanti":"Interprete","prova":"censimento","reparto":"interprete"}
+461.0166 E {"davanti":"Bea","prova":"censimento","reparto":"bea"}
+465.8762 E {"davanti":"Serata","prova":"censimento","reparto":"serata"}
+472.8659 E {"davanti":"Musica","prova":"censimento","reparto":"musica"}
+478.5273 E {"davanti":"Workshop","prova":"censimento","reparto":"app"}
+484.1155 E {"davanti":"Obiettivi","prova":"censimento","reparto":"obiettivi"}
+490.2254 E {"davanti":"Satellite","prova":"censimento","reparto":"satellite"}
+495.0578 E {"davanti":"Wiretap","prova":"censimento","reparto":"wiretap"}
+503.4027 E {"davanti":"Shazam","prova":"censimento","reparto":"shazam"}
+508.3369 E {"davanti":"GitHub","prova":"censimento","reparto":"github"}
+513.2965 E {"davanti":"Supabase","prova":"censimento","reparto":"supabase"}
+518.0788 E {"davanti":"Archivio","prova":"censimento","reparto":"archivio"}
+523.6624 E {"davanti":"EDITH","prova":"censimento","reparto":"edith"}
+529.5719 E {"davanti":"Vitals","prova":"censimento","reparto":"vitals"}
+534.7596 E {"davanti":"Sonno","prova":"censimento","reparto":"sonno"}
+540.3609 E {"davanti":"Cuore","prova":"censimento","reparto":"cuore"}
+545.8928 E {"davanti":"Scanner","prova":"censimento","reparto":"scanner"}
+552.4744 E {"davanti":"Sentinella","prova":"censimento","reparto":"sentinella"}
+557.1630 E {"davanti":"-","prova":"censimento","reparto":"occhi"}
+562.0744 E {"davanti":"-","prova":"censimento","reparto":"profiler"}
+566.8324 E {"davanti":"Trainer","prova":"censimento","reparto":"allenatore"}
+572.0654 E {"davanti":"LiDAR","prova":"censimento","reparto":"lidar"}
+581.2618 E {"davanti":"Browser","prova":"censimento","reparto":"browser"}
+581.9902 I finita censimento in 199.8 s, fotogrammi 8422
+581.9903 I prova cielo
+585.9661 E {"a-mano":true,"agganciato":"Orione","apertura-ms":578,"bussola":false,"dalla-frase-ms":3392,"frase":"guarda il cielo","ok":true,"presa":true,"prova":"cielo-apre-1"}
+586.0293 V [seguito] Orione, Sir. Le tre stelle in fila sono la sua cintura.
+589.3266 R dita mai arrivate (1)
+599.5566 E {"chiesta":[120,0],"fatta":[0,0],"in":0.34999999999999998,"ok":false,"prova":"cielo-trascina"}
+601.3769 R dita mai arrivate (2)
+611.0599 E {"chiesta":[-120,0],"fatta":[0,0],"in":0.34999999999999998,"ok":false,"prova":"cielo-trascina"}
+612.8925 R dita mai arrivate (3)
+622.9050 E {"chiesta":[0,90],"fatta":[0,0],"in":0.34999999999999998,"ok":false,"prova":"cielo-trascina"}
+624.7236 R dita mai arrivate (4)
+634.4131 E {"chiesta":[0,-90],"fatta":[0,0],"in":0.34999999999999998,"ok":false,"prova":"cielo-trascina"}
+636.0957 R dita mai arrivate (5)
+645.3593 E {"chiesta":[80,60],"fatta":[0,0],"in":0.25,"ok":false,"prova":"cielo-trascina"}
+647.5076 R dita mai arrivate (6)
+658.1722 E {"chiesta":[-150,-40],"fatta":[0,0],"in":0.59999999999999998,"ok":false,"prova":"cielo-trascina"}
+659.8703 R dita mai arrivate (7)
+669.4082 E {"chiesta":[30,0],"fatta":[0,0],"in":0.20000000000000001,"ok":false,"prova":"cielo-trascina"}
+671.0404 R dita mai arrivate (8)
+680.0605 E {"chiesta":[0,-25],"fatta":[0,0],"in":0.20000000000000001,"ok":false,"prova":"cielo-trascina"}
+681.6214 R dita mai arrivate (9)
+690.2173 E {"chiesta":[170,10],"fatta":[0,0],"in":0.12,"ok":false,"prova":"cielo-trascina"}
+691.5610 R dita mai arrivate (10)
+702.7955 E {"col-dito":0,"ok":false,"poi-fermo":true,"prova":"cielo-lancio","scivola":0,"verso":-1}
+704.1402 R dita mai arrivate (11)
+714.9867 E {"col-dito":-0,"ok":false,"poi-fermo":true,"prova":"cielo-lancio","scivola":-0,"verso":1}
+716.3116 R dita mai arrivate (12)
+725.1979 R dita mai arrivate (13)
+733.8092 E {"ancora":0,"ok":true,"prova":"cielo-ferma"}
+734.8345 R dita mai arrivate (14)
+743.5781 R dita mai arrivate (15)
+752.6544 R dita mai arrivate (16)
+761.9004 R dita mai arrivate (17)
+771.6719 R dita mai arrivate (18)
+781.0715 R dita mai arrivate (19)
+790.2567 R dita mai arrivate (20)
+799.3589 E {"alzo":45,"ok":true,"prova":"cielo-limite","verso":"in basso"}
+800.4064 R dita mai arrivate (21)
+809.3814 R dita mai arrivate (22)
+818.4392 R dita mai arrivate (23)
+827.6574 R dita mai arrivate (24)
+837.0377 R dita mai arrivate (25)
+846.7310 R dita mai arrivate (26)
+856.1121 R dita mai arrivate (27)
+866.9265 E {"alzo":45,"ok":true,"prova":"cielo-limite","verso":"in alto"}
+869.0562 R dita mai arrivate (28)
+878.7134 E {"dopo-un-secondo":"Orione","dove":[287.39999999999998,325.69999999999999],"nome":"Betelgeuse","ok":false,"preso":"Orione","prova":"cielo-tocca"}
+880.3455 R dita mai arrivate (29)
+889.6599 E {"dopo-un-secondo":"Orione","dove":[300,326.19999999999999],"nome":"Rigel","ok":false,"preso":"Orione","prova":"cielo-tocca"}
+891.1892 R dita mai arrivate (30)
+900.1222 E {"dopo-un-secondo":"Poppa","dove":[314.60000000000002,328.39999999999998],"nome":"Sirio","ok":false,"preso":"Poppa","prova":"cielo-tocca"}
+901.6799 R dita mai arrivate (31)
+911.2087 E {"dopo-un-secondo":"Orione","dove":[261,326.39999999999998],"nome":"Aldebaran","ok":false,"preso":"Orione","prova":"cielo-tocca"}
+912.7407 R dita mai arrivate (32)
+921.6257 E {"dopo-un-secondo":"Auriga","dove":[233.59999999999999,328.39999999999998],"nome":"Capella","ok":false,"preso":"Auriga","prova":"cielo-tocca"}
+923.1659 R dita mai arrivate (33)
+932.2099 E {"dopo-un-secondo":"Idra","dove":[307.39999999999998,327],"nome":"Procione","ok":false,"preso":"Idra","prova":"cielo-tocca"}
+933.7504 R dita mai arrivate (34)
+942.5528 E {"dopo-un-secondo":"Cancro","dove":[285.19999999999999,325.69999999999999],"nome":"Castore","ok":false,"preso":"Cancro","prova":"cielo-tocca"}
+944.1103 R dita mai arrivate (35)
+953.1897 E {"dopo-un-secondo":"Cancro","dove":[290.89999999999998,325.80000000000001],"nome":"Polluce","ok":false,"preso":"Cancro","prova":"cielo-tocca"}
+954.7237 R dita mai arrivate (36)
+963.4718 E {"dopo-un-secondo":"Orione","dove":[283.39999999999998,325.69999999999999],"nome":"Bellatrix","ok":false,"preso":"Orione","prova":"cielo-tocca"}
+964.9918 R dita mai arrivate (37)
+973.9064 E {"dopo-un-secondo":"Toro","dove":[243.40000000000001,327.60000000000002],"nome":"Alcione","ok":false,"preso":"Toro","prova":"cielo-tocca"}
+975.4126 R dita mai arrivate (38)
+984.3097 E {"dopo-un-secondo":"Leone","dove":[284.69999999999999,466.89999999999998],"nome":"Giove","ok":false,"preso":"Leone","prova":"cielo-tocca"}
+985.8694 R dita mai arrivate (39)
+994.7399 E {"dopo-un-secondo":"Balena","dove":[275,465.30000000000001],"nome":"Saturno","ok":false,"preso":"Balena","prova":"cielo-tocca"}
+994.7621 E {"nome":"Marte","ok":true,"prova":"cielo-tocca","saltata":"sotto l'orizzonte"}
+994.7628 E {"nome":"Luna","ok":true,"prova":"cielo-tocca","saltata":"sotto l'orizzonte"}
+997.5174 R dita mai arrivate (40)
+1006.4069 E {"dopo-un-secondo":"Orione","dove":[356.19999999999999,549.10000000000002],"nome":"Rigel","ok":false,"preso":"Orione","prova":"cielo-nome"}
