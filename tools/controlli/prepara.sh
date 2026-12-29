@@ -3,7 +3,7 @@
 #   1. il compilatore Swift 6.1.3 di Ubuntu 26.04: due pacchetti aperti in /opt/sw, niente installazione di sistema
 #      (557 MB da scaricare, 2,4 GB su disco, uno o due minuti);
 #   2. la finta di AVFoundation: serve a compilare DialogoVivo.swift, che la usa;
-#   3. i pacchetti npm dei controlli (tipi del server, nomi dei simboli di Apple).
+#   3. i pacchetti npm dei controlli (tipi del server, nomi dei simboli di Apple, gli astri degli avvisi del cielo).
 # Si può rilanciare quando si vuole: fa solo quello che manca. Tutto fuori dal repository.
 #   bash tools/controlli/prepara.sh
 set -euo pipefail
@@ -33,11 +33,11 @@ if [ ! -f "$BANCO/finti/libAVFoundation.so" ]; then
 fi
 echo "✓ finta di AVFoundation"
 
-if [ ! -d "$BANCO/npm/node_modules/typescript" ] || [ ! -d "$BANCO/npm/node_modules/sf-symbols-typescript" ]; then
+if [ ! -d "$BANCO/npm/node_modules/typescript" ] || [ ! -d "$BANCO/npm/node_modules/sf-symbols-typescript" ] || [ ! -d "$BANCO/npm/node_modules/astronomy-engine" ]; then
   mkdir -p "$BANCO/npm"
-  (cd "$BANCO/npm" && npm init -y >/dev/null && npm install --silent --no-audit --no-fund typescript@7 sf-symbols-typescript@2.2.0)
+  (cd "$BANCO/npm" && npm init -y >/dev/null && npm install --silent --no-audit --no-fund typescript@7 sf-symbols-typescript@2.2.0 astronomy-engine@2.1.19)
 fi
-echo "✓ pacchetti npm (typescript, sf-symbols-typescript)"
+echo "✓ pacchetti npm (typescript, sf-symbols-typescript, astronomy-engine)"
 
 if python3 -c "import playwright" 2>/dev/null; then echo "✓ Playwright (pagina dello Studio e mockup)"
 else echo "· Playwright non c'è: la prova della pagina dello Studio e quella del mockup si saltano (pip install --break-system-packages playwright)"; fi
