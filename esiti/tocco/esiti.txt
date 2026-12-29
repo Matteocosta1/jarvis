@@ -1055,3 +1055,24 @@
 3177.5167 E {"cambia":false,"corsa":220,"durata":0.25,"modo":"normale","preso":["riga6"],"prova":"pagina-lato","sezioni":3,"x":25}
 3178.6879 E {"cambia":false,"corsa":150,"durata":0.59999999999999998,"modo":"normale","preso":["riga6"],"prova":"pagina-lato","sezioni":3,"x":25}
 3179.5096 I finita pagina in 149.2 s, fotogrammi 103128
+3179.5099 I prova fasce
+3182.1744 E {"alta":[359.85000000000008,119.16666666666666,38,105.18465914023201],"aperta":false,"bassa":[0,385,64,230],"chi":"alta","dopo":0.050000000000000003,"giro":0,"prova":"fasce","spenta":false,"su":false,"swipe":true}
+3185.0729 E {"alta":[359.85000000000008,119.16666666666666,38,105.18465914023201],"aperta":false,"bassa":[0,385,64,230],"chi":"bassa","dopo":0.050000000000000003,"giro":0,"prova":"fasce","spenta":false,"su":false,"swipe":true}
+3188.1423 E {"alta":[359.85000000000008,119.16666666666666,38,105.18465914023201],"aperta":false,"bassa":[0,385,64,230],"chi":"alta","dopo":0.050000000000000003,"giro":1,"prova":"fasce","spenta":false,"su":false,"swipe":true}
+3191.1324 E {"alta":[359.85000000000008,119.16666666666666,38,105.18465914023201],"aperta":false,"bassa":[0,385,64,230],"chi":"bassa","dopo":0.050000000000000003,"giro":1,"prova":"fasce","spenta":false,"su":false,"swipe":true}
+3194.1768 E {"alta":[359.85000000000008,119.16666666666666,38,105.18465914023201],"aperta":false,"bassa":[0,385,64,230],"chi":"alta","dopo":0.050000000000000003,"giro":2,"prova":"fasce","spenta":false,"su":false,"swipe":true}
+3197.1601 E {"alta":[359.85000000000008,119.16666666666666,38,105.18465914023201],"aperta":false,"bassa":[0,385,64,230],"chi":"bassa","dopo":0.050000000000000003,"giro":2,"prova":"fasce","spenta":false,"su":false,"swipe":true}
+3200.3912 E {"alta":[359.85000000000008,119.16666666666666,38,105.18465914023201],"aperta":false,"bassa":[0,385,64,230],"chi":"alta","dopo":0.12,"giro":0,"prova":"fasce","spenta":false,"su":false,"swipe":true}
+3203.4324 E {"alta":[359.85000000000008,119.16666666666666,38,105.18465914023201],"aperta":false,"bassa":[0,385,64,230],"chi":"bassa","dopo":0.12,"giro":0,"prova":"fasce","spenta":false,"su":false,"swipe":true}
+3206.4884 E {"alta":[359.85000000000008,119.16666666666666,38,105.18465914023201],"aperta":false,"bassa":[0,385,64,230],"chi":"alta","dopo":0.12,"giro":1,"prova":"fasce","spenta":false,"su":false,"swipe":true}
+3209.4464 E {"alta":[359.85000000000008,119.16666666666666,38,105.18465914023201],"aperta":false,"bassa":[0,385,64,230],"chi":"bassa","dopo":0.12,"giro":1,"prova":"fasce","spenta":false,"su":false,"swipe":true}
+3212.5413 E {"alta":[359.85000000000008,119.16666666666666,38,105.18465914023201],"aperta":false,"bassa":[0,385,64,230],"chi":"alta","dopo":0.12,"giro":2,"prova":"fasce","spenta":false,"su":false,"swipe":true}
+3215.5423 E {"alta":[359.85000000000008,119.16666666666666,38,105.18465914023201],"aperta":false,"bassa":[0,385,64,230],"chi":"bassa","dopo":0.12,"giro":2,"prova":"fasce","spenta":false,"su":false,"swipe":true}
+3218.6612 E {"alta":[359.85000000000008,119.16666666666666,38,105.18465914023201],"aperta":false,"bassa":[0,385,64,230],"chi":"alta","dopo":0.20000000000000001,"giro":0,"prova":"fasce","spenta":false,"su":false,"swipe":true}
+3221.7592 E {"alta":[359.85000000000008,119.16666666666666,38,105.18465914023201],"aperta":false,"bassa":[0,385,64,230],"chi":"bassa","dopo":0.20000000000000001,"giro":0,"prova":"fasce","spenta":false,"su":false,"swipe":true}
+3225.0349 E {"alta":[359.85000000000008,119.16666666666666,38,105.18465914023201],"aperta":false,"bassa":[0,385,64,230],"chi":"alta","dopo":0.20000000000000001,"giro":1,"prova":"fasce","spenta":false,"su":false,"swipe":true}
+3228.1221 E {"alta":[359.85000000000008,119.16666666666666,38,105.18465914023201],"aperta":false,"bassa":[0,385,64,230],"chi":"bassa","dopo":0.20000000000000001,"giro":1,"prova":"fasce","spenta":false,"su":false,"swipe":true}
+3231.2739 E {"alta":[359.85000000000008,119.16666666666666,38,105.18465914023201],"aperta":false,"bassa":[0,385,64,230],"chi":"alta","dopo":0.20000000000000001,"giro":2,"prova":"fasce","spenta":false,"su":false,"swipe":true}
+3234.3619 E {"alta":[359.85000000000008,119.16666666666666,38,105.18465914023201],"aperta":false,"bassa":[0,385,64,230],"chi":"bassa","dopo":0.20000000000000001,"giro":2,"prova":"fasce","spenta":false,"su":false,"swipe":true}
+3237.6262 E {"alta":[359.85000000000008,119.16666666666666,38,105.18465914023201],"aperta":false,"bassa":[0,385,64,230],"chi":"alta","dopo":0.26000000000000001,"giro":0,"prova":"fasce","spenta":false,"su":false,"swipe":true}
+3240.8270 E {"alta":[359.85000000000008,119.16666666666666,38,105.18465914023201],"aperta":false,"bassa":[0,385,64,230],"chi":"bassa","dopo":0.26000000000000001,"giro":0,"prova":"fasce","spenta":false,"su":false,"swipe":true}

@@ -1,5 +1,5 @@
 total 45960
-drwxr-xr-x  131 runner  wheel     4192 Dec 29 20:34 .
+drwxr-xr-x  131 runner  wheel     4192 Dec 29 20:35 .
 drwxrwxrwt   17 root    wheel      544 Dec 29 19:53 ..
 -rw-r--r--    1 runner  wheel    16162 Dec 29 20:32 censimento-bea.json
 -rw-r--r--    1 runner  wheel    13363 Dec 29 20:01 censimento-cielo-altri.json
@@ -129,4 +129,4 @@ drwxrwxrwt   17 root    wheel      544 Dec 29 19:53 ..
 -rw-r--r--    1 runner  wheel    68211 Dec 29 20:32 foto-visore.jpg
 -rw-r--r--    1 runner  wheel      179 Dec 29 19:53 prove.txt
 -rw-r--r--    1 runner  wheel      692 Dec 29 19:54 robot.log
--rw-r--r--    1 runner  wheel  2581390 Dec 29 20:34 spia.log
+-rw-r--r--    1 runner  wheel  2668602 Dec 29 20:35 spia.log
