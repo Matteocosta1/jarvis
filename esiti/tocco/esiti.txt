@@ -13,3 +13,16 @@
 436.3825 E {"davanti":"Confidente","prova":"censimento","reparto":"confidente"}
 441.2365 E {"davanti":"Ricordi","prova":"censimento","reparto":"ricordi"}
 447.7451 E {"davanti":"Foto","prova":"censimento","reparto":"foto"}
+455.3818 E {"davanti":"Interprete","prova":"censimento","reparto":"interprete"}
+461.0166 E {"davanti":"Bea","prova":"censimento","reparto":"bea"}
+465.8762 E {"davanti":"Serata","prova":"censimento","reparto":"serata"}
+472.8659 E {"davanti":"Musica","prova":"censimento","reparto":"musica"}
+478.5273 E {"davanti":"Workshop","prova":"censimento","reparto":"app"}
+484.1155 E {"davanti":"Obiettivi","prova":"censimento","reparto":"obiettivi"}
+490.2254 E {"davanti":"Satellite","prova":"censimento","reparto":"satellite"}
+495.0578 E {"davanti":"Wiretap","prova":"censimento","reparto":"wiretap"}
+503.4027 E {"davanti":"Shazam","prova":"censimento","reparto":"shazam"}
+508.3369 E {"davanti":"GitHub","prova":"censimento","reparto":"github"}
+513.2965 E {"davanti":"Supabase","prova":"censimento","reparto":"supabase"}
+518.0788 E {"davanti":"Archivio","prova":"censimento","reparto":"archivio"}
+523.6624 E {"davanti":"EDITH","prova":"censimento","reparto":"edith"}

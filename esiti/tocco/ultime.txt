@@ -1,40 +1,40 @@
-431.9870 F 118
-432.1175 F 107
-432.1671 F 50
-432.2007 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezConfidente n1 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,0
-432.4253 F 102
-432.5005 F 75
-433.6508 F 67
-434.0856 F 50
-434.4173 F 48
-434.5533 F 69
-434.6687 F 50
-435.6624 F 45
-435.7339 F 71
-435.9009 F 132
-436.1873 F 52
-436.3825 E {"davanti":"Confidente","prova":"censimento","reparto":"confidente"}
-436.5032 F 234
-436.5032 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
-436.5582 F 55
-436.6509 F 67
-436.8239 F 90
-437.2635 F 180
-437.6975 F 434
-437.6974 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezRicordi n1 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
-437.7479 F 50
-438.1005 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezRicordi n1 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,0
-438.2966 F 63
-438.3463 F 50
-441.2365 E {"davanti":"Ricordi","prova":"censimento","reparto":"ricordi"}
-441.3005 F 65
-441.3005 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
-442.0167 F 50
-442.1532 F 136
-442.1532 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezFoto n1 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
-442.5838 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezFoto n1 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,0
-446.7506 F 82
-446.8529 F 66
-447.7451 E {"davanti":"Foto","prova":"censimento","reparto":"foto"}
-447.8299 F 96
-447.8298 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
+509.8839 F 50
+509.9345 F 51
+513.0165 F 49
+513.0672 F 50
+513.2965 E {"davanti":"Supabase","prova":"censimento","reparto":"supabase"}
+513.3672 F 82
+513.3672 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
+514.2005 F 163
+514.2005 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezArchivio n1 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
+514.2556 F 55
+514.5096 F 55
+514.7706 F 261
+514.8672 F 97
+514.8672 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezArchivio n1 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,0
+514.9228 F 54
+517.8186 F 50
+517.8839 F 65
+518.0788 E {"davanti":"Archivio","prova":"censimento","reparto":"archivio"}
+518.1506 F 82
+518.1506 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
+519.2093 F 408
+519.2092 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezEDITH n1 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
+519.3774 F 168
+519.4361 F 59
+519.5359 F 60
+520.1184 F 533
+520.4006 F 282
+520.4005 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezEDITH n1 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,0
+521.7184 F 56
+521.8212 F 69
+521.9840 F 50
+522.0934 F 58
+522.3005 F 48
+522.6799 F 57
+522.8017 F 47
+523.0105 F 209
+523.3037 F 78
+523.6624 E {"davanti":"EDITH","prova":"censimento","reparto":"edith"}
+523.8228 F 178
+523.8228 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
