@@ -305,3 +305,5 @@
 908.8918 E {"davanti":"Occhi","fermo-max-ms":126,"fotogrammi-dopo":61,"in-pausa":false,"ok":true,"pila":true,"prova":"cielo-in-pila","torna-ms":165}
 912.4397 E {"fermo-max-ms":127,"fotogrammi-dopo":58,"ok":true,"prova":"cielo-da-parte","schermo-sveglio-dietro":false,"torna-ms":101,"via-ms":475}
 913.6606 E {"chiusa-ms":124,"come":"tutto insieme","fermo-ms":124,"ok":true,"prova":"cielo-chiusura","spento-ms":1220}
+990.7391 E {"aperture":20,"cresce-mb":0.10000000000000001,"in-memoria":1,"memoria-mb":[117.7,117.8,119.40000000000001,117.90000000000001,118,119.5,118.8,118.2,119.59999999999999,118.5,118.2,119.7,118.2,118.3,119.90000000000001,118.09999999999999,118.3,119.8,118.90000000000001,118.09999999999999],"ok":true,"prime-ms":1406,"prova":"cielo-venti","storte":0,"tutte-ms":[1347,1369,1406,1418,1352,1428,1383,1354,1365,1449,1337,1400,1399,1357,1346,1369,1357,1330,1416,1406],"ultime-ms":1369}
+996.1468 E {"a-mano":true,"agganciato":"Orione","apertura-ms":541,"bussola":false,"dalla-frase-ms":819,"frase":"guarda il cielo","ok":true,"presa":true,"prova":"cielo-libera-apre"}
