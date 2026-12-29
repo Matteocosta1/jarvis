@@ -316,3 +316,18 @@
 1576.7500 I fermata alla mossa 208
 1597.8155 E {"chiusa-ms":0,"come":"tutto insieme","fermo-ms":125,"ok":true,"prova":"cielo-chiusura","spento-ms":282}
 1599.7762 E {"a-mano":true,"agganciato":"Orione","apertura-ms":560,"bussola":false,"dalla-frase-ms":993,"frase":"dov'è Giove?","ok":true,"presa":true,"prova":"cielo-libera-dopo"}
+1600.4845 V [seguito] Ecco Giove, Sir, nel Leone.
+1601.5216 E {"alla-fine":"Giove","fermate-ms":[320,354,345,311],"gesti":250,"numeri-rotti":0,"ok":false,"prova":"cielo-libera","riaperto":2,"tornato-davanti":2}
+1602.7244 E {"chiusa-ms":102,"come":"tutto insieme","fermo-ms":102,"ok":true,"prova":"cielo-chiusura","spento-ms":757}
+1603.1528 I finita cielo-incroci in 486.9 s, fotogrammi 36772
+1603.1530 I prova griglia
+1618.3298 E {"accesa":true,"accesaMs":4500,"alta":[[176,123.33333333333333,212,124.99999999999999],[176,123.33333333333333,212,124.99999999999999]],"altaVia":1,"aperta":true,"bassa":[[10,425,125,150],[10,425,125,150]],"bassaVia":1,"diversa":0,"durata":0.25,"fotogrammi":160,"piccola":false,"piccolaMax":0,"prova":"griglia-giro","spariteMs":1466,"su":true,"tornateMs":309}
+1624.8927 E {"accesa":true,"accesaMs":4232,"alta":[[176,123.33333333333333,212,124.99999999999999],[176,123.33333333333333,212,124.99999999999999]],"altaVia":1,"aperta":true,"bassa":[[10,425,125,150],[10,425,125,150]],"bassaVia":1,"diversa":0,"durata":0.59999999999999998,"fotogrammi":214,"piccola":false,"piccolaMax":0,"prova":"griglia-giro","spariteMs":484,"su":true,"tornateMs":337}
+1633.4803 E {"accesa":true,"accesaMs":4947,"alta":[[176,123.33333333333333,212,124.99999999999999],[176,123.33333333333333,212,124.99999999999999]],"altaVia":1,"aperta":true,"bassa":[[10,425,125,150],[10,425,125,150]],"bassaVia":1,"diversa":0,"durata":1.2,"fotogrammi":331,"piccola":false,"piccolaMax":0,"prova":"griglia-giro","spariteMs":332,"su":true,"tornateMs":350}
+1641.6576 E {"accesa":true,"accesaMs":6250,"alta":[[176,123.33333333333333,212,124.99999999999999],[176,123.33333333333333,212,124.99999999999999]],"altaVia":1,"aperta":true,"bassa":[[10,425,125,150],[10,425,125,150]],"bassaVia":1,"diversa":0,"durata":2.2000000000000002,"fotogrammi":293,"piccola":false,"piccolaMax":0,"prova":"griglia-giro","spariteMs":301,"su":true,"tornateMs":309}
+1644.8245 E {"accesa":true,"davanti":"-","k":24,"presi":"icona24","prova":"griglia-sotto","su":true,"x":106.56665954365918,"y":461.49955855059653}
+1650.6026 E {"davanti":"-","k":0,"presi":"","prova":"griglia-sopra","su":false}
+1653.8169 E {"accesa":true,"davanti":"-","k":23,"presi":"icona23","prova":"griglia-sotto","su":true,"x":106.56665954365918,"y":461.49955855059653}
+1657.6044 E {"davanti":"-","k":0,"presi":"","prova":"griglia-sopra","su":false}
+1660.8000 E {"accesa":true,"davanti":"-","k":22,"presi":"icona22","prova":"griglia-sotto","su":true,"x":106.56665954365894,"y":461.49955855059636}
+1666.6010 E {"davanti":"-","k":0,"presi":"","prova":"griglia-sopra","su":false}
