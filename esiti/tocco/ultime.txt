@@ -1,31 +1,3 @@
-2181.6347 P tick
-2184.9017 P tick
-2186.3020 P tick
-2187.1049 R dita mai arrivate (18)
-2194.6033 P tick
-2194.6388 F 55
-2194.7339 F 95
-2195.4079 R dita mai arrivate (19)
-2195.4834 F 47
-2203.2368 P tick
-2204.0333 R dita mai arrivate (20)
-2211.8674 F 61
-2212.3198 P tick
-2212.4006 F 76
-2213.1163 R dita mai arrivate (21)
-2215.1357 P tick
-2220.9854 P tick
-2221.8499 R dita mai arrivate (22)
-2229.1217 P tick
-2229.3174 F 185
-2229.9273 R dita mai arrivate (23)
-2237.6514 P tick
-2238.4661 R dita mai arrivate (24)
-2245.7364 P tick
-2245.9006 F 150
-2246.5507 R dita mai arrivate (25)
-2246.6520 P tick
-2247.6698 P tick
 2248.1508 F 83
 2248.5512 P tick
 2249.5697 P tick
@@ -38,3 +10,31 @@
 2263.3465 R dita mai arrivate (27)
 2271.1024 P tick
 2271.9162 R dita mai arrivate (28)
+2279.4197 P tick
+2279.6005 F 156
+2280.2317 R dita mai arrivate (29)
+2282.2526 P tick
+2287.9882 P tick
+2288.0506 F 58
+2288.7960 R dita mai arrivate (30)
+2298.0705 P tick
+2298.1841 F 109
+2298.8983 R dita mai arrivate (31)
+2299.2340 F 52
+2301.2343 F 59
+2306.9223 P tick
+2306.9842 F 60
+2307.7480 R dita mai arrivate (32)
+2315.0028 P tick
+2315.1672 F 156
+2315.8144 R dita mai arrivate (33)
+2315.9024 P tick
+2316.9356 P tick
+2317.8691 P tick
+2318.8690 P tick
+2322.1522 P tick
+2323.5699 P tick
+2324.3643 R dita mai arrivate (34)
+2331.6882 P tick
+2331.8007 F 91
+2332.5007 R dita mai arrivate (35)
