@@ -1,4 +1,6 @@
-total 8
-drwxr-xr-x   3 runner  wheel   96 Dec 29 21:27 .
-drwxrwxrwt  23 root    wheel  736 Dec 29 21:31 ..
--rw-r--r--   1 runner  wheel  240 Dec 29 21:27 spia.log
+total 32
+drwxr-xr-x   5 runner  wheel   160 Dec 29 21:32 .
+drwxrwxrwt  23 root    wheel   736 Dec 29 21:31 ..
+-rw-r--r--   1 runner  wheel    63 Dec 29 21:32 cmd-3.json
+-rw-r--r--   1 runner  wheel     4 Dec 29 21:32 fine.txt
+-rw-r--r--   1 runner  wheel  4544 Dec 29 21:32 spia.log
