@@ -1,5 +1,5 @@
-total 15624
-drwxr-xr-x  70 runner  wheel    2240 Dec 29 20:03 .
+total 15752
+drwxr-xr-x  70 runner  wheel    2240 Dec 29 20:04 .
 drwxrwxrwt  17 root    wheel     544 Dec 29 19:53 ..
 -rw-r--r--   1 runner  wheel   13363 Dec 29 20:01 censimento-cielo-altri.json
 -rw-r--r--   1 runner  wheel   14119 Dec 29 19:59 censimento-cielo-cerchi.json
@@ -68,4 +68,4 @@ drwxrwxrwt  17 root    wheel     544 Dec 29 19:53 ..
 -rw-r--r--   1 runner  wheel  189470 Dec 29 19:54 foto-inizio.jpg
 -rw-r--r--   1 runner  wheel     179 Dec 29 19:53 prove.txt
 -rw-r--r--   1 runner  wheel     692 Dec 29 19:54 robot.log
--rw-r--r--   1 runner  wheel  249404 Dec 29 20:03 spia.log
+-rw-r--r--   1 runner  wheel  275314 Dec 29 20:04 spia.log

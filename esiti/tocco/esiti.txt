@@ -260,3 +260,28 @@
 1274.1476 V [seguito] Orione, Sir. Le tre stelle in fila sono la sua cintura.
 1275.9575 E {"cielo":"normale · la stessa · tab 01","cielo-girato":0,"fermo-max-ms":259,"meteo":"normale · la stessa · tab 01","mossa":"dal bordo in alto","ok":true,"prova":"cielo-pagine","un-altra-dietro":true}
 1277.1653 E {"chiusa-ms":100,"come":"tutto insieme","fermo-ms":191,"ok":true,"prova":"cielo-chiusura","spento-ms":871}
+1285.9129 E {"a-mano":true,"agganciato":"Orione","apertura-ms":551,"bussola":false,"dalla-frase-ms":1044,"frase":"guarda il cielo","ok":true,"presa":true,"prova":"cielo-pagine-apre"}
+1285.9137 V [seguito] Orione, Sir. Le tre stelle in fila sono la sua cintura.
+1287.4049 E {"cielo":"tira · la stessa · tab 00","cielo-girato":0,"fermo-max-ms":210,"meteo":"tira · la stessa · tab 00","mossa":"su, poco","ok":true,"prova":"cielo-pagine","un-altra-dietro":true}
+1288.6115 E {"chiusa-ms":116,"come":"tutto insieme","fermo-ms":222,"ok":true,"prova":"cielo-chiusura","spento-ms":945}
+1297.9959 E {"a-mano":true,"agganciato":"Orione","apertura-ms":541,"bussola":false,"dalla-frase-ms":1066,"frase":"guarda il cielo","ok":true,"presa":true,"prova":"cielo-pagine-apre"}
+1297.9981 V [seguito] Orione, Sir. Le tre stelle in fila sono la sua cintura.
+1300.4172 E {"cielo":"aggancio · la stessa · tab 00","cielo-girato":0,"fermo-max-ms":407,"meteo":"tira · la stessa · tab 00","mossa":"su, fermo a metà","ok":false,"prova":"cielo-pagine","un-altra-dietro":true}
+1305.4201 E {"chiusa-ms":-1,"come":"tutto insieme","fermo-ms":106,"ok":false,"prova":"cielo-chiusura","spento-ms":-1}
+1310.9636 E {"chiusa-ms":0,"come":"tutto insieme","fermo-ms":169,"ok":true,"prova":"cielo-chiusura","spento-ms":169}
+1314.2707 E {"a-mano":true,"agganciato":"Orione","apertura-ms":627,"bussola":false,"dalla-frase-ms":1046,"frase":"guarda il cielo","ok":true,"presa":true,"prova":"cielo-pagine-apre"}
+1314.2803 V [seguito] Orione, Sir. Le tre stelle in fila sono la sua cintura.
+1315.6553 E {"cielo":"aggancio · la stessa · tab 00","cielo-girato":0,"fermo-max-ms":373,"meteo":"aggancio · la stessa · tab 00","mossa":"su, lanciato","ok":false,"prova":"cielo-pagine","un-altra-dietro":true}
+1316.9357 E {"chiusa-ms":0,"come":"tutto insieme","fermo-ms":107,"ok":true,"prova":"cielo-chiusura","spento-ms":107}
+1322.8629 E {"a-mano":true,"agganciato":"Orione","apertura-ms":634,"bussola":false,"dalla-frase-ms":936,"frase":"guarda il cielo","ok":true,"presa":true,"prova":"cielo-pagine-apre"}
+1322.8808 V [seguito] Orione, Sir. Le tre stelle in fila sono la sua cintura.
+1323.9703 E {"cielo":"normale · la stessa · tab 00","cielo-girato":47.600000000000001,"fermo-max-ms":52,"meteo":"normale · la stessa · tab 00","mossa":"dal bordo destro","ok":true,"prova":"cielo-pagine","un-altra-dietro":false}
+1325.1716 E {"chiusa-ms":121,"come":"tutto insieme","fermo-ms":121,"ok":true,"prova":"cielo-chiusura","spento-ms":777}
+1331.1794 E {"a-mano":true,"agganciato":"Orione","apertura-ms":650,"bussola":false,"dalla-frase-ms":983,"frase":"guarda il cielo","ok":true,"presa":true,"prova":"cielo-pagine-apre"}
+1331.1811 V [seguito] Orione, Sir. Le tre stelle in fila sono la sua cintura.
+1332.2572 E {"cielo":"normale · la stessa · tab 00","cielo-girato":45.200000000000003,"fermo-max-ms":45,"meteo":"normale · la stessa · tab 00","mossa":"dal bordo sinistro","ok":true,"prova":"cielo-pagine","un-altra-dietro":false}
+1333.4665 E {"chiusa-ms":76,"come":"tutto insieme","fermo-ms":76,"ok":true,"prova":"cielo-chiusura","spento-ms":802}
+1339.7643 E {"a-mano":true,"agganciato":"Orione","apertura-ms":540,"bussola":false,"dalla-frase-ms":1207,"frase":"guarda il cielo","ok":true,"presa":true,"prova":"cielo-pagine-apre"}
+1339.7804 V [seguito] Orione, Sir. Le tre stelle in fila sono la sua cintura.
+1340.9738 E {"cielo":"normale · la stessa · tab 00","cielo-girato":3,"fermo-max-ms":51,"meteo":"normale · la stessa · tab 00","mossa":"dal bordo, poco","ok":true,"prova":"cielo-pagine","un-altra-dietro":false}
+1342.1764 E {"chiusa-ms":96,"come":"tutto insieme","fermo-ms":96,"ok":true,"prova":"cielo-chiusura","spento-ms":765}
