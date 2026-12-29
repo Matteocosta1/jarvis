@@ -1,40 +1,40 @@
-1576.8339 F 367
-1576.8914 E {"chiusa-ms":129,"come":"tutto insieme","fermo-ms":355,"ok":false,"prova":"cielo-chiusura","spento-ms":784}
-1577.3856 F 85
-1577.4571 F 71
-1577.7841 F 327
-1577.7840 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezOcchi n1 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
-1578.0159 F 232
-1578.1007 F 85
-1578.1680 F 67
-1578.3308 F 163
-1578.5532 F 222
-1578.5532 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
-1578.6581 F 105
-1578.7174 F 59
-1578.7839 F 67
-1578.9007 F 81
-1578.9680 F 67
-1579.0673 F 73
-1579.1174 F 50
-1579.2008 F 50
-1579.8507 F 49
-1579.9840 F 47
-1580.0840 F 48
-1581.0800 E {"acceso":false,"comando":false,"ok":true,"prova":"cielo-chiuso-di-corsa","resta":false,"schermo-sveglio":false}
-1582.8198 F 135
-1583.0369 F 217
-1583.0368 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezOcchi n1 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
-1583.1339 F 97
-1583.2906 F 157
-1583.3674 F 77
-1583.5006 F 133
-1583.6711 F 171
-1583.6711 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezOcchi n1 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,0
-1583.8131 F 142
-1583.8689 F 56
-1583.9347 F 65
-1584.0007 F 67
-1584.1006 F 83
-1584.3506 F 150
-1584.4297 E {"a-mano":true,"agganciato":"Orione","apertura-ms":683,"bussola":false,"dalla-frase-ms":1045,"frase":"mostrami i pianeti","ok":true,"presa":true,"prova":"cielo-apre-3"}
+1663.8561 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezOcchi n1 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
+1664.0188 F 163
+1664.2906 F 272
+1664.4007 F 110
+1664.6422 F 241
+1664.9462 F 304
+1665.1211 F 175
+1665.1210 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezOcchi n1 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,0
+1665.2111 F 90
+1665.2674 F 56
+1665.3340 F 67
+1665.4340 F 83
+1665.4840 F 50
+1665.6174 F 49
+1665.7650 E {"a-mano":true,"agganciato":"Orione","apertura-ms":819,"bussola":false,"dalla-frase-ms":1539,"frase":"guarda il cielo","ok":true,"presa":true,"prova":"cielo-apre"}
+1665.7664 V [seguito] Orione, Sir. Le tre stelle in fila sono la sua cintura.
+1665.7967 F 63
+1665.8508 F 54
+1665.9673 F 50
+1666.1510 F 49
+1666.2675 F 49
+1668.5341 F 264
+1668.8839 F 232
+1668.9409 E {"cerchi":7,"cerchi-da":757.79999999999995,"cima":592.29999999999995,"dentro":true,"dove":"chiuso","ok":true,"prova":"cielo-posti","scheda-fino-a":336,"tasti":7,"ultima-cella":737.29999999999995}
+1669.0053 G fascia -1 riceve? accesa true spenta false rett (359.8500000000001, 119.16666666666666, 38.0, 105.18465914023201) dito (57.0, 684.6666666666666) dentro false foglio false stato 0
+1669.0060 G fascia 1 riceve? accesa false spenta false rett (0.0, 0.0, 0.0, 0.0) dito (57.0, 684.6666666666666) dentro false foglio false stato 0
+1668.9746 T giu 57.0 684.7 arrivato 1669.0077
+1669.0179 F 49
+1669.0412 T su 57.0 684.7 arrivato 1669.0513
+1669.0514 M 0
+1669.0539 P tick
+1669.2158 F 160
+1669.2673 F 52
+1669.3674 F 82
+1669.4339 F 67
+1669.5007 F 67
+1669.5673 F 67
+1669.6342 F 67
+1669.6841 F 50
+1669.7411 E {"ms":0,"ok":true,"prova":"cielo-tasto","tasto":"Stelle","voci":12}
