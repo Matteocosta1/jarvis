@@ -1,35 +1,3 @@
-1455.4129 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 navnormale bor0.00 P1.00 riv0.00 ks0 si0 fa105,230
-1455.4674 F 54
-1455.5507 F 50
-1455.6339 F 57
-1455.7173 F 62
-1455.8005 F 58
-1456.7704 F 124
-1456.7704 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezOcchi n1 navnormale bor0.00 P1.00 riv0.00 ks0 si0 fa105,230
-1456.8678 F 97
-1456.9506 F 57
-1457.0006 F 50
-1457.0969 F 96
-1457.1505 F 54
-1457.2192 F 69
-1457.3173 F 98
-1457.3172 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezOcchi n1 navnormale bor0.00 P1.00 riv0.00 ks0 si0 fa105,0
-1457.3877 F 70
-1457.4887 F 101
-1457.5565 F 68
-1457.6839 F 60
-1457.7506 F 48
-1458.2013 G fascia -1 riceve? accesa true spenta false rett (359.8500000000001, 119.16666666666666, 38.0, 105.18465914023201) dito (280.0, 480.0) dentro false foglio false stato 0
-1458.2014 G fascia 1 riceve? accesa false spenta false rett (0.0, 0.0, 0.0, 0.0) dito (280.0, 480.0) dentro false foglio false stato 0
-1458.1106 T giu 280.0 480.0 arrivato 1458.2022
-1458.2041 F 116
-1458.2439 T su 120.0 480.0 arrivato 1458.2584
-1458.2585 M 4
-1458.2674 F 50
-1458.3850 F 66
-1458.4339 F 49
-1458.6062 F 172
-1458.6062 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 navnormale bor0.00 P1.00 riv0.00 ks0 si0 fa105,230
 1458.6840 F 78
 1458.7680 F 59
 1458.8505 F 50
@@ -38,3 +6,35 @@
 1459.1340 F 56
 1459.2339 F 47
 1470.0231 E {"aperture":20,"cresce-mb":2.2999999999999998,"in-memoria":1,"memoria-mb":[91.299999999999997,91.900000000000006,92.5,91.700000000000003,91.599999999999994,92,91.5,91.400000000000006,91.700000000000003,91.5,91.200000000000003,91.700000000000003,91,91,93.099999999999994,93.599999999999994,94.099999999999994,94,93.400000000000006,93.599999999999994],"ok":false,"prime-ms":1561,"prova":"cielo-venti","storte":1,"tutte-ms":[1442,1536,1561,1567,1575,1532,1565,1538,1560,1575,1437,1447,1559,1543,1541,2067,1581,1527,1623,1457],"ultime-ms":1581}
+1471.9224 F 287
+1471.9223 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezCosti n1 navnormale bor0.00 P1.00 riv0.00 ks0 si0 fa105,230
+1471.9855 F 63
+1472.1075 F 70
+1472.2008 F 93
+1472.2509 F 50
+1472.3512 F 50
+1472.3512 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezCosti n1 navnormale bor0.00 P1.00 riv0.00 ks0 si0 fa105,0
+1472.4339 F 50
+1472.5506 F 100
+1473.1855 F 333
+1473.1855 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezMeteo n2 navnormale bor0.00 P1.00 riv0.00 ks0 si0 fa105,230
+1473.3341 F 50
+1473.5177 F 50
+1473.6507 F 78
+1473.6507 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezMeteo n2 navnormale bor0.00 P1.00 riv0.00 ks0 si0 fa105,0
+1473.8005 F 83
+1474.3188 F 218
+1474.3187 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezOcchi n3 navnormale bor0.00 P1.00 riv0.00 ks0 si0 fa105,0
+1474.4350 F 116
+1474.5182 F 83
+1474.6613 F 143
+1474.7342 F 73
+1474.9008 F 134
+1474.9839 F 83
+1475.1675 F 184
+1475.2341 F 67
+1475.3839 F 60
+1475.4675 F 84
+1475.6006 F 100
+1475.7507 F 132
+1475.7642 E {"a-mano":true,"agganciato":"Orione","apertura-ms":604,"bussola":false,"dalla-frase-ms":1043,"frase":"guarda il cielo","ok":true,"presa":true,"prova":"cielo-libera-apre"}
