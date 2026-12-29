@@ -1432,3 +1432,25 @@
 3833.6711 E {"aperta":false,"corsa":40,"dove":"titolo","durata":0.059999999999999998,"preso":[],"prova":"tendina"}
 3834.3317 E {"aperta":false,"corsa":90,"dove":"reattore","durata":0.10000000000000001,"preso":[],"prova":"tendina"}
 3835.1363 E {"aperta":false,"corsa":160,"dove":"reattore","durata":0.25,"preso":[],"prova":"tendina"}
+3836.2163 E {"aperta":true,"corsa":240,"dove":"reattore","durata":0.40000000000000002,"preso":[],"prova":"tendina"}
+3837.0475 E {"aperta":false,"corsa":40,"dove":"reattore","durata":0.059999999999999998,"preso":[],"prova":"tendina"}
+3837.7427 E {"aperta":false,"corsa":90,"dove":"testi","durata":0.10000000000000001,"preso":[],"prova":"tendina"}
+3838.5515 E {"aperta":false,"corsa":160,"dove":"testi","durata":0.25,"preso":[],"prova":"tendina"}
+3839.6559 E {"aperta":true,"corsa":240,"dove":"testi","durata":0.40000000000000002,"preso":[],"prova":"tendina"}
+3840.6957 E {"aperta":false,"corsa":40,"dove":"testi","durata":0.059999999999999998,"preso":[],"prova":"tendina"}
+3841.2510 E {"aperta":false,"corsa":90,"dove":"anello","durata":0.10000000000000001,"preso":[],"prova":"tendina"}
+3842.1523 E {"aperta":false,"corsa":160,"dove":"anello","durata":0.25,"preso":[],"prova":"tendina"}
+3843.2077 E {"aperta":true,"corsa":240,"dove":"anello","durata":0.40000000000000002,"preso":[],"prova":"tendina"}
+3843.7279 E {"aperta":false,"corsa":40,"dove":"anello","durata":0.059999999999999998,"preso":[],"prova":"tendina"}
+3845.2915 I finita tendina in 14.9 s, fotogrammi 128777
+3845.2917 I prova censimento
+3850.1665 E {"davanti":"Impostazioni","prova":"censimento","reparto":"impostazioni"}
+3855.1002 E {"davanti":"Meteo","prova":"censimento","reparto":"meteo"}
+3860.3109 E {"davanti":"Spesa","prova":"censimento","reparto":"spesa"}
+3865.9485 E {"davanti":"Costi","prova":"censimento","reparto":"costi"}
+3871.3099 E {"davanti":"Briefing","prova":"censimento","reparto":"briefing"}
+3876.4635 E {"davanti":"Email","prova":"censimento","reparto":"email"}
+3881.5005 E {"davanti":"Messaggi","prova":"censimento","reparto":"messaggi"}
+3886.9073 E {"davanti":"Telefono","prova":"censimento","reparto":"telefono"}
+3892.3132 E {"davanti":"Diario","prova":"censimento","reparto":"diario"}
+3897.9298 E {"davanti":"Confidente","prova":"censimento","reparto":"confidente"}
