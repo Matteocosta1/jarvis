@@ -1,40 +1,40 @@
-1988.5383 F 121
-1988.9811 F 64
-1990.2490 F 48
-1991.7006 F 66
-1992.1801 F 112
-1992.6146 F 64
-1993.8553 F 55
-1995.6317 F 48
-1996.1217 F 104
-1996.5731 F 56
-1997.8211 F 53
-1999.2630 F 46
-1999.7704 F 119
-2000.2223 F 71
-2002.8862 F 52
-2003.3995 F 115
-2003.8506 F 66
-2005.1039 F 53
-2006.5642 F 64
-2007.0377 F 103
-2007.0845 F 46
-2007.4866 F 69
-2008.7482 F 48
-2010.2080 F 57
-2010.6844 F 100
-2010.7339 F 49
-2011.1419 F 58
-2012.3914 F 57
-2013.3006 F 50
-2014.3864 F 136
-2014.4339 F 48
-2017.5172 F 49
-2017.9984 F 114
-2018.4511 F 67
-2021.1689 F 52
-2021.2347 F 45
-2021.6626 F 95
-2021.7349 F 47
-2022.1188 F 52
-2023.3699 F 53
+2029.2437 F 109
+2029.7060 F 72
+2030.9491 F 49
+2032.4341 F 83
+2032.8926 F 108
+2033.3368 F 53
+2034.5884 F 55
+2036.0359 F 52
+2036.5091 F 108
+2036.9856 F 68
+2038.2563 F 56
+2039.0848 E {"aperture":360,"nascite":60,"nascite-con-vuote":0,"non-chiuse":0,"ok":true,"prova":"raggi-pannello","vuote":0}
+2040.2674 F 484
+2040.2674 B 301 UIKitCore`-[_UIKeyWindowSceneObserver _settingsDiffActionsForScene:] < UIKitCore`-[UIScene _calculateFlattenedDiffActions] < UIKitCore`-[UIScene _registerSceneComponent:forKey:] < UIKitCore`-[UIWindowScene _registerSceneComponent:forKey:] < UIKitCore`-[UIWindowScene(_UIKeyboardResponderOverrideSceneComponent) _keyboardOverridingSceneComponent] < UIKitCore`-[UIResponder _keyboardResponder] < UIKitCore`-[UIResponder _requiresKeyboardWhenFirstResponder] < UIKitCore`-[_UIRemoteKeyboards peekApplicationEvent:] < UIKitCore`__dispatchPreprocessedEventFromEventQueue < UIKitCore`updateCycleEntry < UIKitCore`_UIUpdateSequenceRunNext < UIKitCore`schedulerStepScheduledMainSectionContinue < UpdateCycle`_ZN2UC10DriverCore18continueProcessingEv < CoreFoundation`__CFRUNLOOP_IS_CALLING_OUT_TO_A_SOURCE0_PERFORM_FUNCTION__ < CoreFoundation`__CFRunLoopDoSource0 < CoreFoundation`__CFRunLoopDoSources0 < CoreFoundation`__CFRunLoopRun < CoreFoundation`_CFRunLoopRunSpecificWithOptions < GraphicsServices`GSEventRunModal < UIKitCore`UIApplicationMain < SwiftUI`$s7SwiftUI17KitRendererCommon33_ACC2C5639A7D76F611E170E831FCA491LLys5NeverOyXlXpFAESpySpys4Int8VGSgGXEfU_ < SwiftUI`$s7SwiftUI6runAppys5NeverOxAA0D0RzlF < SwiftUI`$s7SwiftUI3AppPAAE4mainyyFZ < Untitled Project.debug.dylib`$s16Untitled_Project9JarvisAppV5$mainyyFZ < Untitled Project.debug.dylib`__debug_main_executable_dylib_entry_point < dyld`dyld-internal < 0x1048f5e80
+2040.3088 P tick
+2040.3166 F 49
+2040.4006 F 84
+2040.9671 R dita mai arrivate (1)
+2041.3367 P tick
+2042.3347 P tick
+2043.2348 P tick
+2044.2513 P tick
+2047.6689 P tick
+2049.4694 P tick
+2050.2808 R dita mai arrivate (2)
+2057.7353 P tick
+2057.8546 F 137
+2058.5463 R dita mai arrivate (3)
+2059.2020 F 368
+2059.2982 F 96
+2059.2982 B 331 libobjc.A.dylib`_ZL16attachCategoriesP10objc_classPK21locstamped_category_tjS0_i < libobjc.A.dylib`_ZL16attachCategoriesP10objc_classPK21locstamped_category_tjS0_i < libobjc.A.dylib`_ZN4objc20UnattachedCategories13attachToClassEP10objc_classS2_i < libobjc.A.dylib`_ZL24realizeClassWithoutSwiftP10objc_classS0_ < libobjc.A.dylib`_ZL33realizeClassMaybeSwiftMaybeRelockP10objc_classR12locker_mixinIN9lockdebug10lock_mixinI16objc_lock_base_tEEEb < libobjc.A.dylib`_ZL24initializeAndMaybeRelockP10objc_classP11objc_objectR12locker_mixinIN9lockdebug10lock_mixinI16objc_lock_base_tEEEb < libobjc.A.dylib`objc_lookUpImpOrForward < libobjcMsgSend.dylib`_objc_msgSend_uncached < QuartzCore`+[CAAnimation CA_automaticallyNotifiesObservers:] < QuartzCore`_ZL23classDescription_lockedP10objc_class < QuartzCore`_ZL16classDescriptionP10objc_class < QuartzCore`CAObject_defaultValueForAtom < QuartzCore`-[CAAnimation delegate] < QuartzCore`-[CALayer addAnimation:forKey:] < UIKitCore`__swift_closure_destructor.117 < UIKitCore`__swift_closure_destructor.117 < UIKitCore`__swift_closure_destructor.117 < UIKitCore`__swift_closure_destructor.117 < UIKitCore`__swift_closure_destructor.117 < UIKitCore`__swift_closure_destructor.117 < UIKitCore`block_destroy_helper.18 < UIKitCore`__swift_closure_destructor.95 < UIKitCore`__swift_closure_destructor.95 < UIKitCore`+[UIView(Animation) performWithoutAnimation:] < UIKitCore`block_destroy_helper.18 < UIKitCore`block_destroy_helper.18 < UIKitCore`block_destroy_helper.18 < UIKitCore`block_destroy_helper.18 < UIKitCore`block_destroy_helper < UIKitCore`block_destroy_helper < UIKitCore`-[UIView(CALayerDelegate) layoutSublayersOfLayer:] < QuartzCore`-[CALayer layoutSublayers] < QuartzCore`_ZN2CA5Layer15perform_update_EPS0_P7CALayerjNS_17LayerUpdateReasonEPNS_11TransactionE < QuartzCore`_ZN2CA5Layer17update_if_needed_EPNS_11TransactionENS_17LayerUpdateReasonE < UIKitCore`-[UIView(Hierarchy) layoutBelowIfNeeded] < UIKitCore`__swift_closure_destructor.95 < UIKitCore`__swift_closure_destructor.95 < UIKitCore`+[UIView(Animation) performWithoutAnimation:] < UIKitCore`block_destroy_helper.18 < UIKitCore`block_destroy_helper.18 < UIKitCore`__swift_memcpy96_8 < UIKitCore`block_destroy_helper < UIKitCore`block_destroy_helper < UIKitCore`block_destroy_helper < UIKitCore`__108-[_UITraitChangeRegistry _performTrackedTraitInvalidations:forTraitEnvironment:withPreviousTraitCollection:]_block_invoke < UIKitCore`_ZL28_UIInlinePointerSetEnumeratePK19_UIInlinePointerSetU13block_pointerFvPvPbE < UIKitCore`-[_UITraitChangeRegistry traitsDidChange:forTraitEnvironment:withPreviousTraitCollection:] < UIKitCore`-[UIView _traitCollectionDidChangeInternal:] < UIKitCore`-[UIView _wrappedProcessTraitChanges:withBehavior:] < UIKitCore`-[UIView _processChangesFromOldTraits:toCurrentTraits:withBehavior:] < UIKitCore`-[UIView _updateTraitCollectionAndProcessChangesWithBehavior:previousCollection:] < UIKitCore`-[UIView _updateTraitsIfNeededWithBehavior:] < UIKitCore`-[UIView(Internal) _didMoveFromWindow:toWindow:] < UIKitCore`__45-[UIView(Hierarchy) _postMovedFromSuperview:]_block_invoke < UIKitCore`-[UIView _postMovedFromSuperview:] < UIKitCore`-[UIView(Internal) _addSubview:positioned:relativeTo:] < UIKitCore`block_destroy_helper < UIKitCore`__swift_closure_destructor.95 < UIKitCore`__swift_closure_destructor.95 < UIKitCore`+[UIView(Animation) performWithoutAnimation:] < UIKitCore`block_destroy_helper < UIKitCore`block_destroy_helper < UIKitCore`block_destroy_helper < UIKitCore`block_destroy_helper
+2066.7706 P tick
+2066.8340 F 59
+2067.5776 R dita mai arrivate (4)
+2075.9207 P tick
+2076.0840 F 153
+2076.7206 R dita mai arrivate (5)
+2078.9523 P tick
+2084.6522 P tick
+2085.4626 R dita mai arrivate (6)
