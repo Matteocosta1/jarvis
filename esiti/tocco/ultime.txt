@@ -1,40 +1,40 @@
-1503.6859 V [seguito] Orione, Sir. Le tre stelle in fila sono la sua cintura.
-1503.7126 F 80
-1504.3006 F 50
-1505.8505 F 167
-1506.0506 F 200
-1506.1665 G fascia -1 riceve? accesa true spenta false rett (359.8500000000001, 119.16666666666666, 38.0, 105.18465914023201) dito (43.33333333333333, 782.0) dentro false foglio false stato 0
-1506.1669 G fascia 1 riceve? accesa false spenta false rett (0.0, 0.0, 0.0, 0.0) dito (43.33333333333333, 782.0) dentro false foglio false stato 0
-1506.1352 T giu 43.3 782.0 arrivato 1506.1688
-1506.1840 F 48
-1506.2018 T su 43.3 782.0 arrivato 1506.2180
-1506.2181 M 0
-1506.2191 P tick
-1508.0608 E {"acceso":true,"cerchio":"Flash","detto":["Qui la fotocamera non c'è, Sir."],"fermo-max-ms":200,"ok":true,"prova":"cielo-altri-cerchi"}
-1508.2173 F 150
-1508.4172 F 200
-1508.4902 G fascia -1 riceve? accesa true spenta false rett (359.8500000000001, 119.16666666666666, 38.0, 105.18465914023201) dito (94.33333333333333, 782.0) dentro false foglio false stato 0
-1508.4906 G fascia 1 riceve? accesa false spenta false rett (0.0, 0.0, 0.0, 0.0) dito (94.33333333333333, 782.0) dentro false foglio false stato 0
-1508.4758 T giu 94.3 782.0 arrivato 1508.4912
-1508.5425 T su 94.3 782.0 arrivato 1508.5523
-1508.5523 M 0
-1508.5535 P tick
-1510.4083 E {"acceso":true,"cerchio":"Etichette","detto":["Qui la fotocamera non c'è, Sir."],"fermo-max-ms":200,"ok":true,"prova":"cielo-altri-cerchi"}
-1510.5552 F 154
-1510.7506 F 183
-1510.8441 G fascia -1 riceve? accesa true spenta false rett (359.8500000000001, 119.16666666666666, 38.0, 105.18465914023201) dito (145.33333333333331, 782.0) dentro false foglio false stato 0
-1510.8444 G fascia 1 riceve? accesa false spenta false rett (0.0, 0.0, 0.0, 0.0) dito (145.33333333333331, 782.0) dentro false foglio false stato 0
-1510.8232 T giu 145.3 782.0 arrivato 1510.8460
-1510.8899 T su 145.3 782.0 arrivato 1510.9017
-1510.9017 M 0
-1510.9027 P tick
-1512.7574 E {"acceso":true,"cerchio":"Ologramma","detto":["Qui la fotocamera non c'è, Sir."],"fermo-max-ms":183,"ok":true,"prova":"cielo-altri-cerchi"}
-1512.9094 F 159
-1513.1174 F 183
-1513.2090 G fascia -1 riceve? accesa true spenta false rett (359.8500000000001, 119.16666666666666, 38.0, 105.18465914023201) dito (196.33333333333331, 782.0) dentro false foglio false stato 0
-1513.2093 G fascia 1 riceve? accesa false spenta false rett (0.0, 0.0, 0.0, 0.0) dito (196.33333333333331, 782.0) dentro false foglio false stato 0
-1513.1948 T giu 196.3 782.0 arrivato 1513.2119
-1513.2614 T su 196.3 782.0 arrivato 1513.2855
-1513.2855 M 0
-1513.2865 P tick
-1515.1238 E {"acceso":true,"cerchio":"Cerca","detto":["Qui la fotocamera non c'è, Sir."],"fermo-max-ms":183,"ok":true,"prova":"cielo-altri-cerchi"}
+1577.8340 F 50
+1577.9342 F 100
+1578.4380 F 175
+1578.5173 F 57
+1578.5840 F 67
+1578.8340 F 217
+1578.9172 F 83
+1579.1107 E {"aperto":525.70000000000005,"attesa-ms":100,"chiuso":582.29999999999995,"ok":true,"prova":"cielo-di-corsa","riaperto":529.29999999999995,"richiuso":582.29999999999995}
+1579.2011 F 100
+1579.3006 F 67
+1579.3508 F 50
+1579.4006 F 50
+1579.4506 F 50
+1579.5006 F 50
+1579.5506 F 50
+1579.6177 F 67
+1579.6732 F 55
+1579.9076 F 140
+1580.0840 F 133
+1580.7672 F 183
+1580.8673 F 66
+1580.9339 F 67
+1581.0674 F 133
+1581.1339 F 67
+1581.4588 E {"aperto":525.70000000000005,"attesa-ms":140,"chiuso":582.29999999999995,"ok":true,"prova":"cielo-di-corsa","riaperto":529.29999999999995,"richiuso":582.29999999999995}
+1581.5179 F 66
+1581.6007 F 48
+1581.6507 F 50
+1581.7674 F 117
+1581.8174 F 50
+1581.9173 F 100
+1582.0083 F 72
+1582.1007 F 67
+1582.2735 F 148
+1582.3673 F 94
+1583.1514 F 142
+1583.2340 F 55
+1583.3173 F 83
+1583.4339 F 83
+1583.8584 E {"aperto":525.70000000000005,"attesa-ms":180,"chiuso":582.29999999999995,"ok":true,"prova":"cielo-di-corsa","riaperto":529.29999999999995,"richiuso":582.29999999999995}

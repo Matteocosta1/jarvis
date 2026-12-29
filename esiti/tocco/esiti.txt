@@ -68,3 +68,49 @@
 1510.4083 E {"acceso":true,"cerchio":"Etichette","detto":["Qui la fotocamera non c'è, Sir."],"fermo-max-ms":200,"ok":true,"prova":"cielo-altri-cerchi"}
 1512.7574 E {"acceso":true,"cerchio":"Ologramma","detto":["Qui la fotocamera non c'è, Sir."],"fermo-max-ms":183,"ok":true,"prova":"cielo-altri-cerchi"}
 1515.1238 E {"acceso":true,"cerchio":"Cerca","detto":["Qui la fotocamera non c'è, Sir."],"fermo-max-ms":183,"ok":true,"prova":"cielo-altri-cerchi"}
+1517.4812 E {"acceso":true,"cerchio":"Manda allo Studio","detto":["Qui la fotocamera non c'è, Sir."],"fermo-max-ms":165,"ok":true,"prova":"cielo-altri-cerchi"}
+1519.9120 E {"acceso":true,"cerchio":"Aereo","detto":["Qui la fotocamera non c'è, Sir."],"fermo-max-ms":183,"ok":true,"prova":"cielo-altri-cerchi"}
+1534.6830 V [seguito] Ecco Saturno, Sir, nella Balena.
+1534.7386 E {"acceso":true,"detto":"Ecco Saturno, Sir, nella Balena.","fermo-max-ms":578,"ok":false,"presa":true,"prova":"cielo-senza-rete","ultimo-messaggio":"Non raggiungo il mio cervello, Sir: la rete c'è ma non mi fa passare. Riprovi tra un momento."}
+1535.2494 E {"atteso-ms":16.670000000000002,"fotogrammi":1551,"fra-uno-e-l-altro-99-ms":61.109999999999999,"fra-uno-e-l-altro-meta-ms":16.670000000000002,"lavoro-99-ms":5.4199999999999999,"lavoro-max-ms":16.100000000000001,"lavoro-meta-ms":2.6899999999999999,"ok":true,"prova":"cielo-lavoro-altri"}
+1536.4521 E {"chiusa-ms":117,"come":"tutto insieme","fermo-ms":117,"ok":true,"prova":"cielo-chiusura","spento-ms":859}
+1536.8541 I finita cielo-altri in 35.2 s, fotogrammi 8350
+1536.8547 I prova cielo-tasti
+1538.6977 E {"a-mano":true,"agganciato":"Orione","apertura-ms":709,"bussola":false,"dalla-frase-ms":1132,"frase":"guarda il cielo","ok":true,"presa":true,"prova":"cielo-apre"}
+1538.6986 V [seguito] Orione, Sir. Le tre stelle in fila sono la sua cintura.
+1541.5217 E {"cerchi":7,"cerchi-da":757.79999999999995,"cima":592.29999999999995,"dentro":true,"dove":"chiuso","ok":true,"prova":"cielo-posti","scheda-fino-a":336,"tasti":7,"ultima-cella":737.29999999999995}
+1542.3174 E {"ms":0,"ok":true,"prova":"cielo-tasto","tasto":"Stelle","voci":12}
+1543.3729 E {"cerchi":7,"cerchi-da":757.79999999999995,"cima":490.30000000000001,"dentro":true,"dove":"Stelle","ok":true,"prova":"cielo-posti","scheda-fino-a":336,"tasti":7,"ultima-cella":735.29999999999995}
+1543.3747 E {"dove":"Stelle","ok":true,"prova":"cielo-celle","senza-nome":[[11,764,44,44]]}
+1544.1556 E {"ms":0,"ok":true,"prova":"cielo-tasto","tasto":"Pianeti","voci":9}
+1545.1221 E {"cerchi":7,"cerchi-da":757.79999999999995,"cima":532.29999999999995,"dentro":true,"dove":"Pianeti","ok":true,"prova":"cielo-posti","scheda-fino-a":336,"tasti":7,"ultima-cella":735.29999999999995}
+1545.1227 E {"dove":"Pianeti","ok":true,"prova":"cielo-celle","senza-nome":[[11,764,44,44]]}
+1545.9287 E {"ms":0,"ok":true,"prova":"cielo-tasto","tasto":"Satelliti","voci":2}
+1547.3596 E {"cerchi":7,"cerchi-da":757.79999999999995,"cima":489.30000000000001,"dentro":true,"dove":"Satelliti","ok":true,"prova":"cielo-posti","scheda-fino-a":336,"tasti":7,"ultima-cella":735.29999999999995}
+1547.3609 E {"dove":"Satelliti","ok":true,"prova":"cielo-celle","senza-nome":[[11,764,44,44]]}
+1547.4891 V La Stazione spaziale passa alle 6:41, Sir: da ovest a sud, alta 25 gradi.
+1551.1919 E {"ms":-1,"ok":false,"prova":"cielo-tasto","tasto":"Costellazioni","voci":8}
+1552.2565 E {"cerchi":7,"cerchi-da":757.79999999999995,"cima":489.30000000000001,"dentro":true,"dove":"Costellazioni","ok":true,"prova":"cielo-posti","scheda-fino-a":336,"tasti":7,"ultima-cella":734.29999999999995}
+1552.2578 E {"dove":"Costellazioni","ok":true,"prova":"cielo-celle","senza-nome":[[11,764,44,44]]}
+1553.1263 E {"ms":0,"ok":true,"prova":"cielo-tasto","tasto":"Eventi","voci":6}
+1554.0930 E {"cerchi":7,"cerchi-da":757.79999999999995,"cima":489.30000000000001,"dentro":true,"dove":"Eventi","ok":true,"prova":"cielo-posti","scheda-fino-a":336,"tasti":7,"ultima-cella":731.29999999999995}
+1554.0939 E {"dove":"Eventi","ok":true,"prova":"cielo-celle","senza-nome":[[11,764,44,44]]}
+1554.8487 E {"ms":0,"ok":true,"prova":"cielo-tasto","tasto":"Posizione","voci":0}
+1555.8402 E {"cerchi":7,"cerchi-da":757.79999999999995,"cima":535.70000000000005,"dentro":true,"dove":"Posizione","ok":true,"prova":"cielo-posti","scheda-fino-a":336,"tasti":7,"ultima-cella":610.70000000000005}
+1555.8414 E {"dove":"Posizione","ok":true,"prova":"cielo-celle","senza-nome":[[11,764,44,44]]}
+1556.6396 E {"ms":0,"ok":true,"prova":"cielo-tasto","tasto":"Mito","voci":0}
+1558.0220 E {"cerchi":7,"cerchi-da":757.79999999999995,"cima":539.29999999999995,"dentro":true,"dove":"Mito","ok":true,"prova":"cielo-posti","scheda-fino-a":336,"tasti":7,"ultima-cella":614.29999999999995}
+1558.0227 E {"dove":"Mito","ok":true,"prova":"cielo-celle","senza-nome":[[11,764,44,44]]}
+1558.7567 E {"ms":0,"ok":true,"prova":"cielo-richiude"}
+1560.8755 E {"giu-ms":0,"ok":true,"prova":"cielo-freccia","su-ms":0}
+1562.1515 E {"aperto":true,"ok":true,"pieno":"satelliti","prova":"cielo-corsa","tasto":"satelliti","voci":8}
+1563.5457 E {"agganciato":"Orione","aperto":true,"dove":"fra due tasti","ok":true,"prova":"cielo-spazi"}
+1564.5899 E {"agganciato":"Orione","aperto":true,"dove":"fra le due file","ok":true,"prova":"cielo-spazi"}
+1565.5925 E {"agganciato":"Orione","aperto":false,"dove":"sopra il primo","ok":true,"prova":"cielo-spazi"}
+1566.2602 E {"agganciato":"Orione","aperto":true,"dove":"accanto alla freccia","ok":true,"prova":"cielo-spazi"}
+1570.1957 E {"aperto":508.30000000000001,"attesa-ms":0,"chiuso":582.29999999999995,"ok":true,"prova":"cielo-di-corsa","riaperto":529.29999999999995,"richiuso":582.29999999999995}
+1572.3135 E {"aperto":525.70000000000005,"attesa-ms":10,"chiuso":582.29999999999995,"ok":true,"prova":"cielo-di-corsa","riaperto":529.29999999999995,"richiuso":582.29999999999995}
+1574.5622 E {"aperto":525.70000000000005,"attesa-ms":30,"chiuso":582.29999999999995,"ok":true,"prova":"cielo-di-corsa","riaperto":529.29999999999995,"richiuso":582.29999999999995}
+1576.7683 E {"aperto":525.70000000000005,"attesa-ms":60,"chiuso":582.29999999999995,"ok":true,"prova":"cielo-di-corsa","riaperto":529.29999999999995,"richiuso":582.29999999999995}
+1579.1107 E {"aperto":525.70000000000005,"attesa-ms":100,"chiuso":582.29999999999995,"ok":true,"prova":"cielo-di-corsa","riaperto":529.29999999999995,"richiuso":582.29999999999995}
+1581.4588 E {"aperto":525.70000000000005,"attesa-ms":140,"chiuso":582.29999999999995,"ok":true,"prova":"cielo-di-corsa","riaperto":529.29999999999995,"richiuso":582.29999999999995}
