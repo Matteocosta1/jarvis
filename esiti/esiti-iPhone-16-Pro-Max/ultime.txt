@@ -1,0 +1,40 @@
+4893.7840 F 67
+4893.8506 F 46
+4894.0010 F 60
+4894.1178 F 100
+4894.1840 F 66
+4894.2339 F 50
+4894.3367 F 77
+4894.4339 F 80
+4894.4839 F 50
+4894.5339 F 50
+4894.6174 F 62
+4894.7007 F 63
+4894.8507 F 117
+4894.9339 F 48
+4895.0339 F 76
+4895.1006 F 67
+4895.2620 F 161
+4895.5102 F 193
+4895.6142 E {"cerchi":7,"cerchi-da":861.79999999999995,"cima":639.70000000000005,"dentro":true,"dove":"Posizione","ok":true,"prova":"cielo-posti","scheda-fino-a":336,"tasti":7,"ultima-cella":714.70000000000005}
+4895.6194 F 67
+4895.7006 F 81
+4897.4840 F 100
+4897.6672 F 166
+4897.7322 E {"cerchi":7,"cerchi-da":861.79999999999995,"cima":661.29999999999995,"dentro":true,"dove":"Mito","ok":true,"prova":"cielo-posti","scheda-fino-a":336,"tasti":7,"ultima-cella":736.29999999999995}
+4897.7840 F 66
+4897.8913 G fascia -1 riceve? accesa true spenta false rett (402.0, 122.16666666666666, 38.0, 209.99999999999997) dito (264.0, 525.6666666666666) dentro false foglio false stato 0
+4897.8925 G fascia 1 riceve? accesa false spenta false rett (0.0, 0.0, 0.0, 0.0) dito (264.0, 525.6666666666666) dentro false foglio false stato 0
+4897.8016 T giu 264.0 525.7 arrivato 4897.8976
+4897.9350 F 133
+4898.1185 F 118
+4898.2182 F 100
+4898.3516 T su 176.0 525.7 arrivato 4898.3678
+4898.3678 M 10
+4898.9826 E {"girato":8.4000000000000004,"ok":true,"prova":"cielofoto-dito","schermo":[440,956]}
+4899.1552 F 171
+4899.1551 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa209,244
+4899.2174 F 49
+4900.1923 E {"chiusa-ms":160,"come":"tutto insieme","fermo-ms":160,"ok":true,"prova":"cielo-chiusura","spento-ms":862}
+4900.6092 I finita cielofoto in 106.8 s, fotogrammi 2034
+4900.6098 I fine
