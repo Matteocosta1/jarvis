@@ -768,3 +768,20 @@
 2474.3498 I prova lenta
 2477.0448 E {"davanti":"-","durata":0.12,"fine":90,"presi":"","prova":"lenta-swipe","via":true}
 2479.6769 E {"davanti":"-","durata":0.12,"fine":90,"presi":"","prova":"lenta-swipe","via":true}
+2482.2483 E {"davanti":"-","durata":0.12,"fine":60,"presi":"","prova":"lenta-swipe","via":true}
+2484.9009 E {"davanti":"-","durata":0.12,"fine":109,"presi":"","prova":"lenta-swipe","via":true}
+2487.6094 E {"davanti":"-","durata":0.20000000000000001,"fine":90,"presi":"","prova":"lenta-swipe","via":true}
+2491.1180 E {"davanti":"-","durata":0.34999999999999998,"fine":90,"presi":"","prova":"lenta-swipe","via":true}
+2494.3378 E {"davanti":"-","durata":0.59999999999999998,"fine":90,"presi":"","prova":"lenta-swipe","via":true}
+2497.9087 E {"davanti":"-","durata":0.90000000000000002,"fine":90,"presi":"","prova":"lenta-swipe","via":true}
+2501.0345 E {"davanti":"-","durata":0.34999999999999998,"fine":109,"presi":"","prova":"lenta-swipe","via":true}
+2504.4510 E {"davanti":"-","durata":0.5,"fine":50,"presi":"","prova":"lenta-swipe","via":true}
+2510.2680 E {"aperta":true,"bassa":[0,0,0,0],"caso":"casa","davanti":"-","grande":1.5,"piccola":1,"presi":"","prova":"lenta-zoom","tab":[70,123.33333333333333,318,219]}
+2515.0344 E {"aperta":true,"bassa":[0,0,0,0],"caso":"fuori","davanti":"-","grande":1.5,"piccola":1,"presi":"","prova":"lenta-zoom","tab":[70,123.33333333333333,318,219]}
+2521.2919 E {"aperta":true,"bassa":[10,425,125,150],"caso":"bassa","davanti":"-","grande":1.5,"piccola":1,"presi":"","prova":"lenta-zoom","tab":[70,123.33333333333333,318,219]}
+2529.5218 E {"aperta":true,"bassa":[0,0,0,0],"caso":"sezione","davanti":"Meteo","grande":1.5,"piccola":1,"presi":"","prova":"lenta-zoom","tab":[70,123.33333333333333,318,219]}
+2532.9673 E {"alta":0,"aperta":true,"bassa":0,"pagine":true,"passo":"cerchi","prova":"lenta-cerchi"}
+2535.1923 E {"alta":1,"aperta":true,"bassa":0,"pagine":true,"passo":"PERCEPTION","prova":"lenta-cerchi"}
+2537.6858 E {"alta":0,"aperta":true,"bassa":0,"pagine":true,"passo":"chiuso","prova":"lenta-cerchi"}
+2539.1129 E {"alta":0,"aperta":true,"bassa":1,"pagine":true,"passo":"BIOMETRICS","prova":"lenta-cerchi"}
+2541.8411 E {"alta":0,"aperta":true,"bassa":0,"pagine":true,"passo":"chiuso","prova":"lenta-cerchi"}
