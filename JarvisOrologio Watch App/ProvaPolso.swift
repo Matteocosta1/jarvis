@@ -22,13 +22,39 @@ import Darwin
     /// Una schermata sola, appena l'app è partita: «vitals» o «cuore,vitals» (la prima si apre e si chiude, l'ultima si misura).
     nonisolated static let sole: [String] = (ProcessInfo.processInfo.environment["POLSO_SOLE"] ?? "").split(separator: ",").map(String.init)
     static let condivisa = ProvaPolso()
-    private let cartella: URL = FileManager.default.urls(for: .documentDirectory, in: .userDomainMask).first ?? URL(fileURLWithPath: NSTemporaryDirectory())
+    /// Col robot (DitoPolso.m) le due parti si parlano in una cartella del Mac; da sola, nei suoi documenti.
+    nonisolated static let cartella: URL = ProcessInfo.processInfo.environment["POLSO_CARTELLA"].map { URL(fileURLWithPath: $0) }
+        ?? FileManager.default.urls(for: .documentDirectory, in: .userDomainMask).first ?? URL(fileURLWithPath: NSTemporaryDirectory())
+    private var cartella: URL { Self.cartella }
+    /// Aperta la schermata resta lì: i tasti dentro li tocca il robot.
+    nonisolated static let resta: Bool = ProcessInfo.processInfo.environment["POLSO_RESTA"] != nil
     private var partita = false
     private let inizio = Date()
     private var numero = 0
 
     nonisolated private static let chiave = NSLock()
     nonisolated(unsafe) private static var piuFermo = 0.0
+    nonisolated(unsafe) private static var chiesto: UInt64 = 0          // da quando il filo principale non ha ancora risposto (0: ha risposto)
+
+    /// Con il robot: ogni 0,2 s quanto è rimasta ferma dall'ultima volta che il robot ha azzerato, e quanto lo è adesso (un filo suo: scrive anche se l'app è bloccata).
+    nonisolated private static func racconta() {
+        let t = Thread {
+            let f = cartella.appendingPathComponent("fermo.txt"), z = cartella.appendingPathComponent("azzera.txt")
+            var massimo = 0.0
+            while true {
+                if FileManager.default.fileExists(atPath: z.path) { massimo = 0; _ = fermo(); try? FileManager.default.removeItem(at: z) }
+                chiave.lock()
+                let da = chiesto, m = piuFermo
+                chiave.unlock()
+                let adesso: Double = da == 0 ? 0 : Double(DispatchTime.now().uptimeNanoseconds &- da) / 1_000_000
+                massimo = max(massimo, m, adesso)
+                try? Data("\(Int(massimo)) \(Int(adesso))".utf8).write(to: f, options: .atomic)
+                usleep(200_000)
+            }
+        }
+        t.qualityOfService = .userInitiated
+        t.start()
+    }
 
     nonisolated private static func fermo() -> Double {
         chiave.lock(); defer { chiave.unlock() }
@@ -41,11 +67,12 @@ import Darwin
         let t = Thread {
             while true {
                 let a = DispatchTime.now().uptimeNanoseconds
+                chiave.lock(); chiesto = a; chiave.unlock()
                 let s = DispatchSemaphore(value: 0)
                 DispatchQueue.main.async { s.signal() }
                 s.wait()
                 let ms = Double(DispatchTime.now().uptimeNanoseconds - a) / 1_000_000
-                chiave.lock(); piuFermo = max(piuFermo, ms); chiave.unlock()
+                chiave.lock(); piuFermo = max(piuFermo, ms); chiesto = 0; chiave.unlock()
                 usleep(6_000)
             }
         }
@@ -102,7 +129,12 @@ import Darwin
         await dormi(Self.variante == 11 || Self.variante == 12 ? 5.6 : 3.2)
         let f = Self.fermo()
         try? Data("\(f)".utf8).write(to: cartella.appendingPathComponent("fatto.txt"), options: .atomic)
-        await dormi(0.3)
+        guard Self.resta else { await dormi(0.3); return }
+        Self.racconta()
+        while true {
+            try? Data("\(r.davanti ?? "-")".utf8).write(to: cartella.appendingPathComponent("davanti.txt"), options: .atomic)
+            await dormi(0.25)
+        }
     }
 
     private var schermate: [(nome: String, apri: () -> Void)] {

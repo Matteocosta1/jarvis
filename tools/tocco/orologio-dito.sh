@@ -1,0 +1,26 @@
+#!/bin/bash
+# Banco dell'orologio (30 dic 2026): apre una schermata e tocca davvero una riga dentro la pagina (DitoPolso.m), su un Apple Watch simulato.
+# uso: orologio-dito.sh APP TIPO-DI-OROLOGIO RUNTIME DOVE "schermata|testo|variante;schermata|testo|variante;…"
+APP="$1"; TIPO="$2"; RT="$3"; E="$4"; STRADE="$5"; mkdir -p "$E"; QUI="$(cd "$(dirname "$0")" && pwd)"
+exec > >(tee "$E/giro.log") 2>&1
+date; W=$(xcrun simctl create "Dito" "com.apple.CoreSimulator.SimDeviceType.$TIPO" "com.apple.CoreSimulator.SimRuntime.$RT") || { echo "questo orologio non si crea: $TIPO $RT"; exit 3; }
+echo "$TIPO · $RT · $W"; xcrun simctl boot "$W"
+rm -rf /tmp/polso; mkdir -p /tmp/polso robotPolso; printf '%s\n' "$STRADE" | tr ';' '\n' > /tmp/polso/strade.txt; cat /tmp/polso/strade.txt
+ruby -e 'require "xcodeproj"' 2>/dev/null || sudo gem install xcodeproj --no-document
+ruby "$QUI/progetto-polso.rb" robotPolso
+perl -e 'alarm shift; exec @ARGV' 420 xcrun simctl bootstatus "$W" -b | tail -1; date
+xcodebuild build-for-testing -project robotPolso/DitoPolso.xcodeproj -scheme DitoPolso -destination "id=$W" -derivedDataPath ddPolso > "$E/robot-build.log" 2>&1 || { grep -E "error:|warning:" "$E/robot-build.log" | head -30; tail -20 "$E/robot-build.log"; exit 1; }
+grep -E "TEST BUILD" "$E/robot-build.log"
+ID=$(/usr/libexec/PlistBuddy -c "Print CFBundleIdentifier" "$APP/Info.plist")
+xcrun simctl install "$W" "$APP" || { echo "non si installa"; exit 4; }
+for P in all location microphone; do xcrun simctl privacy "$W" grant $P "$ID" 2>&1 | tail -1; done
+xcrun simctl location "$W" set 45.4642,9.19 2>&1 | tail -1
+xcodebuild test-without-building -project robotPolso/DitoPolso.xcodeproj -scheme DitoPolso -destination "id=$W" -derivedDataPath ddPolso > "$E/robot-prova.log" 2>&1 & P=$!
+FINE=$(( $(date +%s) + 1800 ))
+while kill -0 $P 2>/dev/null && [ "$(date +%s)" -lt "$FINE" ]; do
+  if [ -s /tmp/polso/foto.txt ]; then N=$(cat /tmp/polso/foto.txt); xcrun simctl io "$W" screenshot --type=jpeg "$E/$N.jpg" > /dev/null 2>&1; rm -f /tmp/polso/foto.txt; fi
+  sleep 0.1
+done
+kill $P 2>/dev/null; cp /tmp/polso/robot.log "$E/" 2>/dev/null; cat "$E/robot.log" 2>/dev/null; tail -4 "$E/robot-prova.log"
+xcrun simctl shutdown "$W"; xcrun simctl delete "$W"; date
+exit 0
