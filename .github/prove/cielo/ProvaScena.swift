@@ -102,9 +102,19 @@ struct ProvaScena {
                 let k = d.figuraDi["Ori"]!; a.s.vai(100, 45); a.passa(0.5); a.s.aggancia(.costellazione(k)); a.s.tieni(true); a.passa(0.3); a.s.vai(280, 45); a.passa(0.5); a.s.tieni(false); a.passa(1.2)
                 v("chiuso MITO con la figura alle spalle, la lascia", a.s.sel != .costellazione(k), a.s.sel as Any)
             }
-            // i nomi si toccano: ognuno prende il suo astro
-            var nn = 0, ng = 0, ns: [String] = []; for (az, al) in stride(from: 0.0, to: 360, by: 30).flatMap({ [($0, 30.0), ($0 + 15, 55), ($0, 75)] }) { a.s.vai(az, al); a.passa(0.8); for x in a.s.etichette { a.s.vai(az, al); a.s.filtra(nil); a.passa(0.5); guard let y = a.s.etichette.first(where: { $0.astro == x.astro }) else { continue }; nn += 1; a.s.tocco((y.rett.x + y.rett.z) / 2, (y.rett.y + y.rett.w) / 2); if a.s.sel == x.astro { ng += 1 } else { ns.append(a.s.nomeDi(x.astro)) } } }
-            v("toccati \(nn) nomi: ognuno prende il suo", nn > 30 && ng == nn, ns)
+            // i nomi si toccano: ognuno prende il suo astro, e lo tiene (anche quello di una figura mezza tramontata)
+            var nn = 0, ng = 0, ns: [String] = [], nr = 0, basse = 0
+            for (az, al) in stride(from: 0.0, to: 360, by: 30).flatMap({ [($0, 12.0), ($0, 30), ($0 + 15, 55), ($0, 75)] }) {
+                a.s.vai(az, al); a.passa(0.8)
+                for x in a.s.etichette {
+                    a.s.vai(az, al); a.s.filtra(nil); a.passa(0.5); guard let y = a.s.etichette.first(where: { $0.astro == x.astro }) else { continue }
+                    nn += 1; a.s.tocco((y.rett.x + y.rett.z) / 2, (y.rett.y + y.rett.w) / 2); if a.s.sel == x.astro { ng += 1 } else { ns.append(a.s.nomeDi(x.astro)) }
+                    if let v = a.s.vettore(x.astro), v.z < -0.02 { basse += 1 }
+                    a.passa(1.2); if a.s.sel == x.astro { nr += 1 } else { ns.append(a.s.nomeDi(x.astro) + " scappa") }
+                }
+            }
+            v("toccati \(nn) nomi: ognuno prende il suo", nn > 60 && ng == nn, ns)
+            v("e tutti restano, anche le \(basse) figure col centro sotto l'orizzonte", nr == nn && basse > 0, ns)
             // un tocco su una riga di Orione prende Orione
             let k = d.figuraDi["Ori"]!; _ = a.s.cerca(.costellazione(k)); a.passa(1.4); let l = d.figure[k].linee.first { $0.count > 1 }!
             let p = a.s.punto(a.s.vettore(.stella(l[0]))!)!, q = a.s.punto(a.s.vettore(.stella(l[1]))!)!; a.s.tocco((p.x + q.x) / 2, (p.y + q.y) / 2); a.passa(0.1)
