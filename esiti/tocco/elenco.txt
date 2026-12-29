@@ -1,7 +1,9 @@
-total 48016
-drwxr-xr-x  132 runner  wheel     4224 Dec 29 20:42 .
+total 48720
+drwxr-xr-x  136 runner  wheel     4352 Dec 29 20:43 .
 drwxrwxrwt   17 root    wheel      544 Dec 29 19:53 ..
 -rw-r--r--    1 runner  wheel    16162 Dec 29 20:32 censimento-bea.json
+-rw-r--r--    1 runner  wheel    13113 Dec 29 20:42 censimento-chiudi-costi.json
+-rw-r--r--    1 runner  wheel    13977 Dec 29 20:43 censimento-chiudi-meteo.json
 -rw-r--r--    1 runner  wheel    13363 Dec 29 20:01 censimento-cielo-altri.json
 -rw-r--r--    1 runner  wheel    14119 Dec 29 19:59 censimento-cielo-cerchi.json
 -rw-r--r--    1 runner  wheel    13301 Dec 29 19:55 censimento-cielo-chiuso.json
@@ -41,7 +43,7 @@ drwxrwxrwt   17 root    wheel      544 Dec 29 19:53 ..
 -rw-r--r--    1 runner  wheel    11027 Dec 29 20:32 censimento-piccolo.json
 -rw-r--r--    1 runner  wheel    15167 Dec 29 20:31 censimento-sos.json
 -rw-r--r--    1 runner  wheel    14595 Dec 29 20:32 censimento-visore.json
--rw-r--r--    1 runner  wheel      336 Dec 29 20:42 cmd-2433.json
+-rw-r--r--    1 runner  wheel       55 Dec 29 20:43 cmd-2479.json
 -rw-r--r--    1 runner  wheel   236481 Dec 29 20:22 foto-alta-aperta.jpg
 -rw-r--r--    1 runner  wheel   236477 Dec 29 20:31 foto-alta-grande.jpg
 -rw-r--r--    1 runner  wheel   229188 Dec 29 20:31 foto-alta-piccola.jpg
@@ -55,6 +57,8 @@ drwxrwxrwt   17 root    wheel      544 Dec 29 19:53 ..
 -rw-r--r--    1 runner  wheel   249653 Dec 29 20:32 foto-bea-112.jpg
 -rw-r--r--    1 runner  wheel   138045 Dec 29 20:31 foto-bea.jpg
 -rw-r--r--    1 runner  wheel   223418 Dec 29 20:19 foto-chat.jpg
+-rw-r--r--    1 runner  wheel   131079 Dec 29 20:42 foto-chiudi-costi.jpg
+-rw-r--r--    1 runner  wheel   190686 Dec 29 20:43 foto-chiudi-meteo.jpg
 -rw-r--r--    1 runner  wheel   233487 Dec 29 19:54 foto-cielo-1-aperto.jpg
 -rw-r--r--    1 runner  wheel   202318 Dec 29 20:00 foto-cielo-10-giorno.jpg
 -rw-r--r--    1 runner  wheel   203909 Dec 29 19:59 foto-cielo-11-segui.jpg
@@ -130,4 +134,4 @@ drwxrwxrwt   17 root    wheel      544 Dec 29 19:53 ..
 -rw-r--r--    1 runner  wheel    68211 Dec 29 20:32 foto-visore.jpg
 -rw-r--r--    1 runner  wheel      179 Dec 29 19:53 prove.txt
 -rw-r--r--    1 runner  wheel      692 Dec 29 19:54 robot.log
--rw-r--r--    1 runner  wheel  3217504 Dec 29 20:42 spia.log
+-rw-r--r--    1 runner  wheel  3290680 Dec 29 20:43 spia.log
