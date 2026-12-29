@@ -36,7 +36,7 @@ sul telefono; lui: «la chat nuova mi ha creato solo problemi», e si è tornati
 
 | Cosa | Adesso | Come si ricontrolla |
 |---|---|---|
-| App | **16.0 (1), MARK XVI**, codice nel commit `5710d1d` (le chiamate e il tocco del 26 dic; gli swipe, le due tab e il tocco leggero del 27; la scritta dell'avvio NOMI e le due tab che spariscono insieme mentre gira la griglia: registro 28 dic 00:50 e 03:33), controllo di GitHub verde (giro 52215149251; rifatto il 28 dic alle 16:16 sul ramo di Xcode, giro 52322511595, 8 minuti, 0 errori, 0 warning) | `git log`, `tools/controlli/segui.py` |
+| App | **16.0 (1), MARK XVI**, codice nel commit `19a9f46` (le chiamate e il tocco del 26 dic; gli swipe, le due tab e il tocco leggero del 27; la scritta dell'avvio NOMI e le due tab che spariscono insieme mentre gira la griglia, 28; **CIELO negli Occhi**, 29), controllo di GitHub verde (giro 52576718430, 29 dic alle 18:46, sul ramo di Xcode, 9 minuti, 0 errori, 0 warning) | `git log`, `tools/controlli/segui.py` |
 | **CIELO negli Occhi** | **nell'app** dal 29 dic, uguale al mockup «JARVIS Avvio»; provato col robot anche sul suo iOS 18.6. Aspetta le prove sul suo telefono (sezione 11, A, punto 8) | `tools/cielo/LEGGIMI.md`, registro 29 dic 06:07 |
 | Sul suo telefono | **non ancora arrivata**: nessuna misura della 16.0, nessun gettone per le chiamate. L'ultima vista è la 15.0 (34), 22 dic | query 7.6 |
 | Ramo di Xcode | `claude/build-23` (lui fa solo Integrate › Pull) | `git ls-remote` |
@@ -65,7 +65,7 @@ sul telefono; lui: «la chat nuova mi ha creato solo problemi», e si è tornati
 
 **Un cervello si riconosce dall'impronta, non dal numero:** ogni segreto aggiunto su Supabase alza di uno la versione di tutte le funzioni senza cambiarle.
 
-**Il numero della build.** La 16.0 (1) non risulta caricata. Se lui la carica, il prossimo cambio dell'app è la 16.0 (2); se non l'ha caricata, resta la (1). È l'unica cosa da chiedergli sul numero.
+**Il numero della build.** La 16.0 (1) non risulta caricata (riguardato il 29 dic alle 18:12). Se lui la carica, il prossimo cambio dell'app è la 16.0 (2); se non l'ha caricata, resta la (1). È l'unica cosa da chiedergli sul numero.
 
 **Cosa aspettiamo da lui:** Pull, Archive, TestFlight della 16.0 (1), poi le prove della sezione 11. Finché il credito non torna non rispondono: chat e voce, Obiettivi (CREA, CERCA),
 Workshop (CREA, MODIFICA, IDEE), CREA dello Studio, «Ti penso», Priorità della posta, CERCA degli Occhi. Funzionano senza: comandi dell'app, icone e cerchi, tab, sezioni, «Prova la chiamata», CIELO (le sue frasi e i suoi conti stanno nel telefono).
