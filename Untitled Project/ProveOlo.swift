@@ -549,7 +549,12 @@ struct ProvaOloPiccola: View {
 
     var body: some View {
         let k = min(sezione.nomi.count - 1, max(0, scelta))
-        TimelineView(.animation(minimumInterval: nil, paused: riduci)) { ctx in
+        #if os(watchOS)
+        let fermoProva: Bool = ProvaPolso.variante == 3                 // banco: l'ologramma piccolo fermo
+        #else
+        let fermoProva = false
+        #endif
+        TimelineView(.animation(minimumInterval: nil, paused: riduci || fermoProva)) { ctx in
             let t = riduci ? 6 : ctx.date.timeIntervalSince(inizio)
             Canvas { gc, size in
                 let W = Double(size.width), H = Double(size.height)

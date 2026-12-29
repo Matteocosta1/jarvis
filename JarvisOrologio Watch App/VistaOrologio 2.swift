@@ -182,6 +182,7 @@ struct VistaOrologio: View {
     private let ciano = Color(red: 0.282, green: 0.886, blue: 0.91)
 
     var body: some View {
+        let _: Void = ProvaPolso.accesa ? Self._printChanges() : ()
         NavigationStack {
             principale
                 .avvisaRighe()                                        // MARK XI: toccando fuori dalla riga delle foto, la corona torna alla pagina
@@ -304,7 +305,7 @@ struct VistaOrologio: View {
     /// nil del tutto: la sezione vive sull'iPhone.
     private func strada(_ r: Reparto) -> (nome: String?, mostra: () -> Void)? {
         switch r {
-        case .vitals: return ("Vitals", { mostraVitals = true })
+        case .vitals: return ("Vitals", { if ProvaPolso.variante == 8 { scheda = .vitals } else { mostraVitals = true } })
         case .sentinella: return ("Sentinella", { mostraSentinella = true })
         case .confidente: return (nil, { jarvis.chiedi("Modalità confidente. Ho bisogno di parlarti di una cosa.") })
         case .interprete: return (nil, { jarvis.chiedi("Fammi da interprete: ti dirò una frase e la lingua, tu traducila e dimmela ad alta voce.") })
@@ -374,6 +375,7 @@ struct VistaOrologio: View {
         case .costi: VistaCostiOrologio()
         case .app: VistaAppOrologio()
         case .obiettivi: VistaObiettiviOrologio()
+        case .vitals: VistaVitalsOrologio()           // banco, variante 8
         default: EmptyView()
         }
     }
@@ -927,6 +929,28 @@ struct VistaCronologia: View {
     }
 }
 
+/// Banco: le strade delle varianti 4 (tasti e strada fuori dalla lista) e 7 (il collegamento col solo nome).
+private struct StradeProva: ViewModifier {
+    @Binding var organismo: Bool
+    @Binding var cuore: Bool
+    func body(content: Content) -> some View {
+        if ProvaPolso.variante == 4 {
+            content
+                .navigationDestination(isPresented: $organismo) { VistaOrganismoOrologio() }
+                .navigationDestination(isPresented: $cuore) { VistaCuore() }
+        } else if ProvaPolso.variante == 7 {
+            content.navigationDestination(for: String.self) { s in if s == "cuore" { VistaCuore() } else { VistaOrganismoOrologio() } }
+        } else { content }
+    }
+}
+
+/// Banco: la variante 6 è senza il caricamento sopra.
+private struct AperturaProva: ViewModifier {
+    func body(content: Content) -> some View {
+        if ProvaPolso.variante == 6 { content } else { content.aperturaOrologio("Vitals") }
+    }
+}
+
 /// Vitals sull'orologio: tutto quello che c'è sull'iPhone, in formato polso.
 /// Oggi (sonno, battito, passi, calorie, allenamenti), periodo 7/30 giorni con medie, grafici di umore e sonno,
 /// battito e passi, la lettura, il diario da rileggere e cancellare, le domande a JARVIS e l'allarme cuore.
@@ -940,13 +964,22 @@ struct VistaVitalsOrologio: View {
     @State private var confermaTutto = false
     @State private var storia: [Date: SaluteStorica.Valori] = [:]      // 9 nov: per la prontezza dell'ologramma
     private let ciano = Color(red: 0.282, green: 0.886, blue: 0.91)
+    @State private var vaiOrganismo = false          // banco, variante 4
+    @State private var vaiCuore = false              // banco, variante 4
 
     var body: some View {
+        let _: Void = ProvaPolso.accesa ? Self._printChanges() : ()
         List {
             // BUILD 22 · B — Organismo: la persona olografica con la prontezza (file OrganismoOrologio.swift)
             Section {
+                if ProvaPolso.variante == 4 {
+                    Button { vaiOrganismo = true } label: { Label("Organismo", systemImage: "figure.stand").foregroundStyle(ciano) }
+                } else if ProvaPolso.variante == 7 {
+                    NavigationLink(value: "organismo") { Label("Organismo", systemImage: "figure.stand").foregroundStyle(ciano) }
+                } else {
                 NavigationLink { VistaOrganismoOrologio() } label: {
                     Label("Organismo", systemImage: "figure.stand").foregroundStyle(ciano)
+                }
                 }
                 // 9 nov (build 19): la prova scelta sull'iPhone (SCANSIONE, ANELLI, RADAR), in piccolo, con la prontezza, come il mockup
                 let organismo = DatiOrganismo.calcola(oggi: oggi, storia: storia, diario: dati)
@@ -973,9 +1006,11 @@ struct VistaVitalsOrologio: View {
             } header: { Text("Oggi") }
 
             Section {
+                if ProvaPolso.variante == 5 { Text("Periodo") } else {
                 Picker("Periodo", selection: $giorni) {
                     Text("7 giorni").tag(7)
                     Text("30 giorni").tag(30)
+                }
                 }
                 if let d = dati {
                     riga("face.smiling", ciano, "Umore", d.mediaUmore.map { String(format: "%.1f / 10", $0) } ?? "—")
@@ -1066,13 +1101,20 @@ struct VistaVitalsOrologio: View {
             }
 
             Section {
+                if ProvaPolso.variante == 4 {
+                    Button { vaiCuore = true } label: { Label("Allarme cuore", systemImage: "bell.badge.fill").foregroundStyle(.red) }
+                } else if ProvaPolso.variante == 7 {
+                    NavigationLink(value: "cuore") { Label("Allarme cuore", systemImage: "bell.badge.fill").foregroundStyle(.red) }
+                } else {
                 NavigationLink { VistaCuore() } label: {
                     Label("Allarme cuore", systemImage: "bell.badge.fill").foregroundStyle(.red)
                 }
+                }
             }
         }
+        .modifier(StradeProva(organismo: $vaiOrganismo, cuore: $vaiCuore))
         .navigationTitle("Vitals")
-        .aperturaOrologio("Vitals")
+        .modifier(AperturaProva())
         .task {
             await cuore.aggiornaUltimo()
             oggi = await SaluteOggi.leggi()
@@ -1098,6 +1140,8 @@ struct VistaVitalsOrologio: View {
         async let salute = SaluteStorica.giorni(giorni)
         let o = await VistaVitalsOrologio.chiama(["vitals": true, "giorni": giorni])
         let s = await salute
+        if ProvaPolso.variante == 1 { dati = DatiVitals(o ?? [:], salute: s, giorni: giorni); return }                 // senza animazione
+        if ProvaPolso.variante == 2 { try? await Task.sleep(for: .milliseconds(1700)) }                                 // a pagina già scoperta
         withAnimation { dati = DatiVitals(o ?? [:], salute: s, giorni: giorni) }
     }
 

@@ -12,6 +12,10 @@ import Darwin
 
 @MainActor final class ProvaPolso {
     nonisolated static let accesa: Bool = ProcessInfo.processInfo.environment["POLSO"] != nil
+    /// Per cercare una causa: la stessa schermata con una cosa sola diversa (0: com'è nell'app).
+    nonisolated static let variante: Int = ProcessInfo.processInfo.environment["POLSO_VARIANTE"].flatMap { Int($0) } ?? 0
+    /// Una schermata sola, appena l'app è partita: «vitals» o «cuore,vitals» (la prima si apre e si chiude, l'ultima si misura).
+    nonisolated static let sole: [String] = (ProcessInfo.processInfo.environment["POLSO_SOLE"] ?? "").split(separator: ",").map(String.init)
     static let condivisa = ProvaPolso()
     private let cartella: URL = FileManager.default.urls(for: .documentDirectory, in: .userDomainMask).first ?? URL(fileURLWithPath: NSTemporaryDirectory())
     private var partita = false
@@ -76,7 +80,24 @@ import Darwin
         partita = true
         try? FileManager.default.removeItem(at: cartella.appendingPathComponent("registro.txt"))
         Self.battito()
-        Task { @MainActor in await giro() }
+        Task { @MainActor in if Self.sole.isEmpty { await giro() } else { await unaSola() } }
+    }
+
+    /// L'app appena partita apre una schermata e basta, poi si chiude: da fuori si rilancia tante volte e si conta quante volte non torna più.
+    private func unaSola() async {
+        for _ in 0..<100 { if RegiaPolso.condivisa.apri != nil { break }; await dormi(0.05) }
+        await dormi(5)
+        let r = RegiaPolso.condivisa
+        var x = Self.sole
+        guard let ultima = x.popLast(), let u = Reparto(rawValue: ultima) else { return }
+        for p in x.compactMap({ Reparto(rawValue: $0) }) { r.apri?(p); await dormi(1.7); r.chiudi?(); await dormi(0.8) }
+        _ = Self.fermo()
+        scrivi("apro \(ultima)")
+        r.apri?(u)
+        await dormi(3.2)
+        let f = Self.fermo()
+        try? Data("\(f)".utf8).write(to: cartella.appendingPathComponent("fatto.txt"), options: .atomic)
+        await dormi(0.3)
     }
 
     private var schermate: [(nome: String, apri: () -> Void)] {
@@ -147,5 +168,5 @@ import Darwin
     }
 }
 #else
-nonisolated enum ProvaPolso { static let accesa = false }
+nonisolated enum ProvaPolso { static let accesa = false, variante = 0 }
 #endif
