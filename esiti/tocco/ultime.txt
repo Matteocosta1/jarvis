@@ -1,40 +1,40 @@
-3105.2725 G fascia 1 riceve? accesa false spenta false rett (0.0, 0.0, 0.0, 0.0) dito (200.0, 420.0) dentro false foglio false stato 0
-3105.2608 T giu 200.0 420.0 arrivato 3105.2734
-3105.3775 T su 212.0 420.0 arrivato 3105.3854
-3105.3854 M 6
-3105.3859 P riga6
-3105.8559 G fascia -1 riceve? accesa true spenta false rett (359.8500000000001, 119.16666666666666, 38.0, 105.18465914023201) dito (200.0, 420.0) dentro false foglio false stato 0
-3105.8560 G fascia 1 riceve? accesa false spenta false rett (0.0, 0.0, 0.0, 0.0) dito (200.0, 420.0) dentro false foglio false stato 0
-3105.8414 T giu 200.0 420.0 arrivato 3105.8571
-3105.9571 T su 196.0 431.3 arrivato 3105.9705
-3105.9706 M 7
-3106.4384 G fascia -1 riceve? accesa true spenta false rett (359.8500000000001, 119.16666666666666, 38.0, 105.18465914023201) dito (200.0, 420.0) dentro false foglio false stato 0
-3106.4385 G fascia 1 riceve? accesa false spenta false rett (0.0, 0.0, 0.0, 0.0) dito (200.0, 420.0) dentro false foglio false stato 0
-3106.4223 T giu 200.0 420.0 arrivato 3106.4396
-3106.5390 T su 212.0 420.0 arrivato 3106.5536
-3106.5537 M 7
-3106.5544 P riga6
-3107.0239 G fascia -1 riceve? accesa true spenta false rett (359.8500000000001, 119.16666666666666, 38.0, 105.18465914023201) dito (200.0, 420.0) dentro false foglio false stato 0
-3107.0240 G fascia 1 riceve? accesa false spenta false rett (0.0, 0.0, 0.0, 0.0) dito (200.0, 420.0) dentro false foglio false stato 0
-3107.0081 T giu 200.0 420.0 arrivato 3107.0250
-3107.1248 T su 188.7 416.0 arrivato 3107.1350
-3107.1350 M 7
-3107.1354 P riga6
-3107.6065 G fascia -1 riceve? accesa true spenta false rett (359.8500000000001, 119.16666666666666, 38.0, 105.18465914023201) dito (200.0, 420.0) dentro false foglio false stato 0
-3107.6067 G fascia 1 riceve? accesa false spenta false rett (0.0, 0.0, 0.0, 0.0) dito (200.0, 420.0) dentro false foglio false stato 0
-3107.5917 T giu 200.0 420.0 arrivato 3107.6086
-3107.7083 T su 212.0 420.0 arrivato 3107.7181
-3107.7181 M 7
-3107.7187 P riga6
-3108.1889 G fascia -1 riceve? accesa true spenta false rett (359.8500000000001, 119.16666666666666, 38.0, 105.18465914023201) dito (200.0, 420.0) dentro false foglio false stato 0
-3108.1889 G fascia 1 riceve? accesa false spenta false rett (0.0, 0.0, 0.0, 0.0) dito (200.0, 420.0) dentro false foglio false stato 0
-3108.1762 T giu 200.0 420.0 arrivato 3108.1904
-3108.2929 T su 204.0 408.7 arrivato 3108.3016
-3108.3016 M 7
-3108.7735 G fascia -1 riceve? accesa true spenta false rett (359.8500000000001, 119.16666666666666, 38.0, 105.18465914023201) dito (200.0, 420.0) dentro false foglio false stato 0
-3108.7736 G fascia 1 riceve? accesa false spenta false rett (0.0, 0.0, 0.0, 0.0) dito (200.0, 420.0) dentro false foglio false stato 0
-3108.7527 T giu 200.0 420.0 arrivato 3108.7745
-3108.8693 T su 212.0 420.0 arrivato 3108.8860
-3108.8861 M 7
-3108.8871 P riga6
-3109.1887 E {"aperti":2,"d":12,"di-lato":4,"prova":"pagina-scivolo","su":4}
+3175.3042 F 252
+3175.3042 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezCosti n3 navnormale bor0.00 P2.00 riv0.00 ks0 si0 fa105,230
+3175.4339 F 130
+3175.6731 E {"cambia":true,"corsa":150,"durata":0.59999999999999998,"modo":"normale","preso":[],"prova":"pagina-lato","sezioni":3,"x":19}
+3175.8172 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezCosti n3 navnormale bor0.00 P2.00 riv0.00 ks0 si0 fa105,0
+3175.8426 G fascia -1 riceve? accesa true spenta false rett (359.8500000000001, 119.16666666666666, 38.0, 105.18465914023201) dito (25.0, 430.0) dentro false foglio false stato 0
+3175.8427 G fascia 1 riceve? accesa false spenta false rett (0.0, 0.0, 0.0, 0.0) dito (25.0, 430.0) dentro false foglio false stato 0
+3175.8311 T giu 25.0 430.0 arrivato 3175.8457
+3175.9811 T su 85.0 415.0 arrivato 3176.0058
+3176.0058 M 7
+3176.0073 P riga6
+3176.0094 F 58
+3176.0672 F 58
+3176.2009 E {"cambia":false,"corsa":60,"durata":0.080000000000000002,"modo":"normale","preso":["riga6"],"prova":"pagina-lato","sezioni":3,"x":25}
+3176.3770 G fascia -1 riceve? accesa true spenta false rett (359.8500000000001, 119.16666666666666, 38.0, 105.18465914023201) dito (25.0, 430.0) dentro false foglio false stato 0
+3176.3771 G fascia 1 riceve? accesa false spenta false rett (0.0, 0.0, 0.0, 0.0) dito (25.0, 430.0) dentro false foglio false stato 0
+3176.3596 T giu 25.0 430.0 arrivato 3176.3796
+3176.3816 F 46
+3176.5595 T su 145.0 415.0 arrivato 3176.5681
+3176.5681 M 10
+3176.5698 P riga6
+3176.7840 E {"cambia":false,"corsa":120,"durata":0.12,"modo":"normale","preso":["riga6"],"prova":"pagina-lato","sezioni":3,"x":25}
+3176.9798 G fascia -1 riceve? accesa true spenta false rett (359.8500000000001, 119.16666666666666, 38.0, 105.18465914023201) dito (25.0, 430.0) dentro false foglio false stato 0
+3176.9799 G fascia 1 riceve? accesa false spenta false rett (0.0, 0.0, 0.0, 0.0) dito (25.0, 430.0) dentro false foglio false stato 0
+3176.9511 T giu 25.0 430.0 arrivato 3176.9820
+3177.3011 T su 245.0 415.0 arrivato 3177.3180
+3177.3181 M 18
+3177.3196 P riga6
+3177.5167 E {"cambia":false,"corsa":220,"durata":0.25,"modo":"normale","preso":["riga6"],"prova":"pagina-lato","sezioni":3,"x":25}
+3177.7097 G fascia -1 riceve? accesa true spenta false rett (359.8500000000001, 119.16666666666666, 38.0, 105.18465914023201) dito (25.0, 430.0) dentro false foglio false stato 0
+3177.7098 G fascia 1 riceve? accesa false spenta false rett (0.0, 0.0, 0.0, 0.0) dito (25.0, 430.0) dentro false foglio false stato 0
+3177.6842 T giu 25.0 430.0 arrivato 3177.7125
+3178.4841 T su 175.0 415.0 arrivato 3178.5017
+3178.5026 M 46
+3178.5044 P riga6
+3178.6879 E {"cambia":false,"corsa":150,"durata":0.59999999999999998,"modo":"normale","preso":["riga6"],"prova":"pagina-lato","sezioni":3,"x":25}
+3178.7674 F 62
+3179.0922 F 108
+3179.0922 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 navnormale bor0.00 P2.00 riv0.00 ks0 si0 fa105,230
+3179.5096 I finita pagina in 149.2 s, fotogrammi 103128
