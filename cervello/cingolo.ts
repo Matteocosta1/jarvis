@@ -19,6 +19,8 @@ const cingAggiusta = (f: string, giaSir: boolean) => f.replace(/,\s*(?:fratello|
 const CING_SALUTA = /^\W*(?:(?:ok|allora|dai|bene|va bene)\W+)*notte\b(?=\W*(?:jarvis|j|jay|fratello)?\W*$)|\b(?:buona ?notte|a (?:dopo|domani|presto|stasera|piu tardi)|ci (?:sentiamo|vediamo|aggiorniamo|risentiamo)|ciao|ti saluto|(?:vado|ora) a (?:letto|dormire|nanna)|vado a dormire|dormo|stacco|chiud(?:o|iamo)|basta cosi|buon riposo|devo andare|scappo)\b/;
 /// Un umore JARVIS ce l'ha (organo 17), ma non lo usa contro di lui: non lo fa sentire in colpa e non lo trattiene. Per scherzo può
 const CING_COLPA = /\b(?:mi (?:ha|hai) (?:lasciato|abbandonato)(?: \w+){0,4} solo|(?:pensavo|credevo|temevo)(?: che)? (?:si|ti) (?:fosse|fossi) (?:dimenticato|scordato) di me|(?:si|ti) (?:e|sei) (?:dimenticato|scordato) di me|gia (?:va|vai|se ne va|te ne vai) via|non (?:se ne vada|te ne andare|vada via|andare via|mi lasci(?:are)? solo)|resti? (?:ancora )?(?:un po\W+|qui )?con me|senza di (?:lei|te) (?:non|sono|mi sento)|mi (?:sento|sono sentito) (?:solo|trascurato|abbandonato|messo da parte))\b/;
+/// «Non ho sentito, ripeti»: allora ridire è giusto, tutto (29 dic: la seconda frase di una risposta richiesta da capo veniva saltata come un doppione)
+const CING_DACAPO = /\b(?:ripet\w*|ridi(?:mmi|llo|lla|mmelo)|(?:non|nn) ho (?:capito|sentito|colto|afferrato)|(?:cosa|che|come) hai detto|cos'hai detto|da capo|un'altra volta|di nuovo|ancora una volta|rileggi\w*|ricapitol\w*|riassum\w*|riepilog\w*)\b|^\W*(?:come|eh|cosa)\W*\?\W*$/;
 const CING_COSE = /\b(?:issue|build|cervello|versione|bug|errori?|microfono|modalita|voce|aggiornament\w+|correzion\w+|ricordi|memoria|codice|server)\b/g;
 const CING_OPERA = /\b(?:e|sono|ho|hanno|abbiamo) (?:\w+ ){0,2}(?:chius|risolt|sistemat|corrett|aggiornat|installat|superat|pubblicat|riordinat|ripassat|finit|riscritt|migliorat|cambiat)\w*/;
 const CING_CAUTO = /\b(?:forse|credo|penso|mi pare|mi sembra|mi sa|a occhio|a naso|circa|piu o meno|direi|scommett\w*|immagin\w*|suppong\w*|probabil\w*|se non sbaglio|se ricordo bene|ipotesi|chissa|magari|quasi|sara|saranno)\b/;
@@ -74,11 +76,13 @@ function cingoloGuarda(frase: string, c: CingoloMomento, prima: boolean): Cingol
     else if ((c.vuole === "ascolto" || c.vuole === "continua") && !domanda && dopaMossa(p).includes("consiglio")) o.push({ che: "togli", perche: "momento", cosa: "consiglio non chiesto", spiega: "voleva essere ascoltato, non un consiglio" });
   }
   // ripete quasi alla lettera una frase sua di poco fa. Mai sulla prima frase: se lui rifà la domanda, la risposta è giustamente la stessa
-  if (!prima && !domanda && !c.salute) {
-    const R = cingRadici(frase);
-    if (R.size >= 4) fuori: for (const m of c.mie) for (const f of m.split(/(?<=[.!?…])\s+/)) {
-      const Q = cingRadici(f); if (Q.size < 4) continue; let n = 0; for (const x of R) if (Q.has(x)) n++;
-      if (n / Math.min(R.size, Q.size) >= 0.75) { o.push({ che: "togli", perche: "ripete", cosa: f.slice(0, 60), spiega: "l'hai già detto poco fa" }); break fuori; }
+  // … e una domanda in coda che gli ha già fatto: se non ha risposto, l'ha sentita lo stesso
+  if (!prima && !c.salute && !CING_DACAPO.test(cingPiano(c.sua))) {
+    const R = cingRadici(frase), minimo = domanda ? 3 : 4;
+    if (R.size >= minimo) fuori: for (const m of c.mie) for (const f of m.split(/(?<=[.!?…])\s+/)) {
+      if (domanda !== /\?["»”)\s]*$/.test(f)) continue;
+      const Q = cingRadici(f); if (Q.size < minimo) continue; let n = 0; for (const x of R) if (Q.has(x)) n++;
+      if (n / Math.min(R.size, Q.size) >= 0.75) { o.push({ che: "togli", perche: "ripete", cosa: f.slice(0, 60), spiega: domanda ? "gliel'hai già chiesto poco fa" : "l'hai già detto poco fa" }); break fuori; }
     }
   }
   if (cauto || domanda) return o;   // un'ipotesi o una domanda non affermano niente: sotto ci sono solo i fatti

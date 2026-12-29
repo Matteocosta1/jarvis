@@ -62,6 +62,9 @@ const BANCO_DF_MAX = 25;
 /// non a tutti quelli che contengono la parola); i ricordi freschi (ultime 3 ore) entrano solo se c'entrano almeno un po'.
 const BANCO_SEM_AIUTO = 0.65, BANCO_SEM_AIUTO_RARA = 0.60, BANCO_SEM_FRESCO = 0.62;
 const bancoTaglia = (t: string, n: number) => { const s = String(t ?? "").replace(/\s+/g, " ").trim(); return s.length > n ? s.slice(0, n - 1).trimEnd() + "…" : s; };
+/// Una conversazione mai riassunta: le sue frasi in fila, separate da « · ». Parla come parla lui, perciò somiglia a tutto quello che dice: su 320 frasi vere quella del 10 novembre tornava 34 volte e non è servita mai.
+/// Da sola non torna più; se la cerca, si trova
+const BANCO_GREZZA = /(?: · [^·]{2,}){4,}/;
 const bancoGiorno = (d: Date) => d.toLocaleString("it-IT", { timeZone: "Europe/Rome", day: "numeric", month: "short" });
 const bancoQuando = (d: Date) => d.toLocaleString("it-IT", { timeZone: "Europe/Rome", day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" });
 
@@ -198,7 +201,7 @@ function bancoRadiciDi(t: string): Set<string> {
   return r;
 }
 
-type BancoTurno = { righe: string[]; episodi: string; conti: Record<string, number>; candidati?: any[]; lista?: { testo: string; riga: string; quando: string; riservato: string | null }[] };
+type BancoTurno = { righe: string[]; episodi: string; conti: Record<string, number>; candidati?: any[]; lista?: { testo: string; riga: string; quando: string; riservato: string | null }[]; davanti?: { testo: string; passa: boolean; vicine: string[] }[]; giudicate?: boolean };
 /// Continuità · Le conversazioni di JARVIS (le due delle ultime 48 ore, la parte privata col suo permesso, «prima della pausa», «ne abbiamo già parlato») restano
 /// tutte, come le ha volute il signore; dopo vengono quelle richiamate dalla frase, senza ripetizioni e con la stessa regola per la parte privata.
 function bancoUnisci(diJarvis: string, b: BancoTurno, permesso: boolean): string {
@@ -551,6 +554,7 @@ async function bancoDelTurno(frase: string, prima: BancoPrima | null, quando: Da
   const primi = new Set<string>(!centri || !chiede ? [] : tutti.filter((c) => c.tipo !== "episodio").slice(0, P.primi).map((c) => `${c.tipo}:${c.id}`));
   const primoEp = !centri || !chiede ? undefined : tutti.filter((c) => c.tipo === "episodio").slice(0, 3).sort((a, b) => (b.sep ?? 0) - (a.sep ?? 0))[0];   // fra le tre più richiamate, quella che c'entra di più
   const passa = (c: BancoCand): boolean => {
+    if (organi.cancello === true && c.tipo === "episodio" && BANCO_GREZZA.test(c.testo)) return false;
     if (bancoLutto(c.testo) && (perDire || (!lecito && c.tipo !== "episodio" && !bancoNomina(frase, c.testo)))) return false;   // «stanco morto»: un modo di dire non riporta su un lutto; e un «bravo» detto ridendo nemmeno
     if (!centri || (nelTempo && c.tempo && generica)) return true;
     const sep = c.sep ?? 0;
@@ -737,6 +741,8 @@ async function bancoDelTurno(frase: string, prima: BancoPrima | null, quando: Da
   return {
     righe,
     episodi: testoEpisodi,
+    // per il talamo (organo 18): le due conversazioni delle ultime 48 ore le mette JARVIS; qui si dice quali c'entrano con questa frase, con lo stesso cancello di tutte le altre
+    ...(conPrivate ? { giudicate: !!centri, davanti: [...davanti].map((id) => cand.get(`episodio:${id}`)).filter((c): c is BancoCand => !!c).map((c) => ({ testo: c.testo, vicine: vicine(c.id), passa: !!centri && passa(c) })) } : {}),
     ...(conPrivate ? { lista: episodi.map((c, k) => ({ testo: c.testo, riga: rigaEpisodio(c, k), quando: bancoQuando(c.data), riservato: parti.get(c.id) ?? null })) } : {}),
     conti: { banco_fatti: fatti.length, banco_episodi: episodi.length, banco_legati: legati, ...(notte ? { banco_appunti: appunti.length, banco_richiamate: richiamate } : {}), ...(organi.seguito === true ? { banco_seguiti: seguiti.length } : {}), banco_parole: paroleBuone.length,
       banco_tempo: finestra ? 1 : 0, banco_forte: forte ? 1 : 0, ...(conSapere ? { banco_vicino: +piuVicino.toFixed(3) } : {}), banco_indizi: vettori.length, banco_riserva: riserva ? 1 : 0, banco_ms: Date.now() - t0,

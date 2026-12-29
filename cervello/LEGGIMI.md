@@ -481,3 +481,53 @@ A vuoto il clone segna quando parte e quando torna ogni lettura (`banco_prova.te
 - Prove al passato: le tabelle «di allora» sono più lente, e sul server JARVIS perdeva la conversazione vicina per il suo tetto di 150 ms (3 frasi su 30). Lì il tetto è 5 secondi, se no il confronto non sarebbe leale verso di lui.
 - **Il JARVIS del 30 dicembre** (ramo `claude/prova-spesa`, commit `038a8a66`): per Claude cambia solo la descrizione dello strumento `costi` (45 frasi su 45). Per riallineare il clone basta aggiungere `INCLUSI_GITHUB` alle chiavi note in `costruisci.py` e alle impostazioni in `teca.ts`: provato, a organi spenti 225 richieste su 225 identiche al JARVIS nuovo. Si pubblica dopo di lui, mai prima.
 - Mai più di 6–8 richieste insieme sul server: 60 insieme hanno fatto aspettare fino a 18 secondi, e il database è lo stesso di JARVIS.
+
+## 29 dicembre · far lavorare insieme gli organi
+
+Domanda: come si fanno dialogare organi che già funzionano da soli? Le ricerche con un risultato misurato dicono la stessa cosa da tre parti. Nel cervello poca roba alla volta entra in uno spazio che tutte le aree leggono
+(Baars; Dehaene e Changeux). Claude quello spazio ce l'ha: qualche decina di concetti, e basta nominare una cosa per mettercela, anche per dirgli di lasciarla stare (Anthropic, luglio 2026, arXiv 2607.15495). Le persone preferiscono la risposta
+*senza* ricordi quando i ricordi non c'entrano: 41,9 contro 38,7 % (arXiv 2610.31272); un solo racconto coerente va meglio di tanti pezzi separati (87 contro 78 su Claude, arXiv 2506.00430). Quindi il collegamento non è una riga in più: è un cancello solo per tutti.
+
+### Organo 18 · Il talamo (`organi.talamo`, `talamo.ts`, solo telefono, vuole il banco)
+
+- **In testa, una volta sola** (dopo il nucleo, stessa cache di un'ora): il catalogo dell'app, le regole dell'ascolto e la misura, parola per parola quelle di JARVIS, e una guida sola su come leggere le righe fra quadre. L'ultimo catalogo intero si tiene a mente
+  (l'app lo manda intero solo quando non c'è niente di aperto) e sta anche in una riga di `clone_dialogo` (`organo = 'schermo'`), così la testa non cambia quando lui apre una sezione.
+- **Accanto alla frase, solo quello che c'entra**: dello schermo la parte che si muove; delle due conversazioni delle ultime 48 ore quelle che passano dallo stesso cancello di tutte le altre (`bancoDelTurno` ora dice quali: `davanti`, `giudicate`); all'inizio di un discorso una
+  traccia dell'ultima; la riga privata solo se ne parla lui; delle azioni le ultime e quelle che c'entrano (tutte se chiede che cosa ha fatto); le battute e i consigli già dati solo quando la frase sta per farli ridire.
+- **Dove finisce il «non ripeterti»**: gli elenchi delle domande e delle chiusure non ci sono più, la conversazione è lì. Se sta per rifare una domanda in coda la toglie il freno (organo 14), che prima fermava solo le affermazioni. Provato anche a fargli riconoscere i consigli dei 14 giorni dalle parole:
+  a soglia sicura ne prende 12 su 130. Non serve, non c'è.
+
+| 320 frasi vere, richiesta del telefono | JARVIS | clone di ieri | col talamo |
+|---|---|---|---|
+| caratteri accanto alla frase, media | 12.560 | 10.876 | **2.545** |
+| un caso su dieci, oltre | 17.406 | 13.503 | 4.660 |
+| testa in cache | 8.633 | 11.600 | 18.356 |
+
+- **Memoria**: 487 domande, 469 con la risposta già davanti, con e senza talamo (+0, −0). Le parole che 96 risposte vere avevano preso da lì accanto ci sono ancora, salvo parole di tutti i giorni.
+- **Costo** (simulato con la cache pezzo per pezzo e gli orari veri di quelle 320 frasi, che sono sparse): −5 %, con le istruzioni corte −44 %. Sull'uso vero dell'1–21 dicembre (5.736 richieste intere: 4.123 preparate in anticipo, che pagano per intero quello che sta accanto alla frase) la stima è
+  circa −23 % e −51 %. Il tempo cambia poco: 5.000 token in meno sono circa 0,05 s.
+- **Combinazioni** (`laboratorio/talamo/combinazioni.py`): tutti gli interruttori accesi, tutti meno uno, uno solo, e a caso. 182 combinazioni, 8.290 turni: nessun errore, nessuna risposta vuota, nessuna riga rotta. I doppioni accanto alla frase passano da una frase su sei a una su quaranta.
+- A organi spenti la richiesta è quella di JARVIS: 225 su 225, e 320 su 320. Orologio e Mac non cambiano. Prove dell'organo da solo: `laboratorio/talamo/unita.ts`, 47 su 47.
+
+### Conflitti trovati e tolti il 29 dicembre
+
+1. **Due letture della stessa correzione.** La riga vicina alla frase usa quella dell'organo 16; [Già detto …] usava ancora le parole forti di JARVIS: un'imprecazione sul freddo diventava «è seccato con te, niente battute». 8 frasi su 320. Ora la lettura è una.
+2. **Una conversazione mai riassunta** (le sue frasi in fila) somigliava a tutto quello che dice lui: tornava 34 volte su 320 e non serviva mai. Con l'organo 6 non torna più da sola; se la cerca, si trova.
+3. **«Non ho sentito, ripeti»**: il freno saltava la seconda frase della risposta, perché era già stata detta. Ora se lo chiede lui si ridice tutto.
+4. **La mente spingeva al secco.** Nelle 35 coppie decise dai suoi voti vince 23 volte su 34 la risposta un po' più lunga (p 0,06), quella che si aggancia a un fatto vero e recente; perde chi lo corregge su un dettaglio mentre è contento. Una riga in più nella regola dell'organo 15. È un'ipotesi da provare, non un risultato.
+
+### Organo 19 · L'allerta (`{"allerta":true}`, in `teca.ts`): il risveglio
+
+Un segnale d'avviso accorcia i tempi di risposta (Posner; Fan e altri 2002). Su 1.338 turni veri di JARVIS (7–21 dicembre), quanto passa prima di chiedere a Claude dipende da quanto tempo è stato fermo:
+
+| ferma da | turni | mediana | uno su dieci, oltre | sopra 1 s |
+|---|---|---|---|---|
+| 2–15 s | 400 | 0,37 s | 0,88 s | 6 % |
+| 15–60 s | 461 | 0,49 s | 1,48 s | 19 % |
+| 1–7 min | 65 | 0,8 s | 1,6 s | 37 % |
+| oltre 7 min | 113 | 1,18 s | 11,3 s | 66 % |
+
+(Altri 298 turni sono partiti insieme a un altro: 0,37 s, uno su cinque sopra 1 s.)
+
+Quando è lento sono lente tutte le letture insieme: le linee sono chiuse. Al primo suono della voce il telefono può dare un colpetto: il clone apre le linee col database, con Claude e con Google mentre lui sta ancora parlando. Niente modelli, niente impronte, zero dollari. L'app lo manderebbe
+dove già sveglia la posizione (`Posizione.scalda()`): è una modifica del telefono, da approvare.

@@ -27,21 +27,24 @@ function abFamiglie(dati: AbDato[], adesso: number, mezzanotte: number): AbFamig
     tipica: righe.length < 3 ? righe[righe.length - 1] : righe.map((z) => ({ z, v: righe.reduce((a, y) => a + (y === z ? 0 : abSimili(z, y, p, n)), 0) })).sort((a, b) => b.v - a.v || b.z.s - a.z.s)[0].z }));
 }
 /// I consigli da non ridare: quelli ripetuti anche nei giorni scorsi, i più insistiti prima, e poi quelli di oggi. In vetrina (c'è gente) niente: vale la riga di JARVIS.
-async function abituaConsigli(): Promise<string[] | null> {
+/// `anche`: col talamo (organo 18) qui non si taglia niente, sceglie lui quelli che c'entrano con la frase; e nella stessa lettura prende anche le battute dei 14 giorni
+async function abituaConsigli(anche?: string[]): Promise<string[] | null> {
   const { data: m } = await db.from("jarvis_cache").select("valore").eq("chiave", "modalita").maybeSingle();
   if (/vetrina/i.test(JSON.stringify(m?.valore ?? ""))) return null;
   const adesso = Date.now(), mezzanotte = mezzanotteRoma().getTime();
-  const { data, error } = await db.from("jarvis_battute").select("testo, creato").eq("tipo", "consiglio").gte("creato", new Date(adesso - AB.giorni * 86400_000).toISOString()).order("creato", { ascending: false }).limit(AB.massimo);
+  const tabella = db.from("jarvis_battute"), { data: lette, error } = await (anche ? tabella.select("tipo, testo, creato") : tabella.select("testo, creato").eq("tipo", "consiglio")).gte("creato", new Date(adesso - AB.giorni * 86400_000).toISOString()).order("creato", { ascending: false }).limit(anche ? AB.massimo * 2 : AB.massimo);
   if (error) throw error;
+  if (anche) anche.push(...(lette ?? []).filter((r: any) => r.tipo === "battuta" && Date.parse(r.creato) <= adesso).map((r: any) => String(r.testo).replace(/\s+/g, " ").trim()));
+  const data = anche ? (lette ?? []).filter((r: any) => r.tipo === "consiglio") : lette;
   const dati: AbDato[] = (data ?? []).map((r: any) => ({ testo: String(r.testo).replace(/\s+/g, " ").trim(), s: Date.parse(r.creato), r: abRadici(String(r.testo)) })).filter((d: AbDato) => d.s <= adesso && d.r.size && !AB_PROTEGGE.test(d.testo));
   const quando = (s: number) => s >= mezzanotte ? "oggi" : s >= mezzanotte - 86400_000 ? "ieri" : `${Math.max(2, Math.ceil((mezzanotte - s) / 86400_000))} giorni fa`;
   const F = abFamiglie(dati, adesso, mezzanotte), ultimo = (f: AbFamiglia) => f.righe[f.righe.length - 1].s;
-  const insistiti = F.filter((f) => f.righe.length >= 2).sort((a, b) => b.forza - a.forza).slice(0, AB.insistiti);
-  const oggi = F.filter((f) => f.oggi && !insistiti.includes(f)).sort((a, b) => ultimo(b) - ultimo(a)).slice(0, AB.oggi);   // come JARVIS: quello detto una volta sola, ma oggi
+  const insistiti = F.filter((f) => f.righe.length >= 2).sort((a, b) => b.forza - a.forza).slice(0, anche ? 200 : AB.insistiti);
+  const oggi = F.filter((f) => f.oggi && !insistiti.includes(f)).sort((a, b) => ultimo(b) - ultimo(a)).slice(0, anche ? 200 : AB.oggi);   // come JARVIS: quello detto una volta sola, ma oggi
   const out: string[] = []; let car = 0;
   for (const f of [...insistiti, ...oggi]) {
     const t = f.tipica.testo.slice(0, 90) + (f.righe.length > 1 ? ` (già ${f.righe.length} volte, l'ultima ${quando(ultimo(f))})` : "");
-    if (car + t.length > AB.caratteri) break;
+    if (!anche && car + t.length > AB.caratteri) break;
     out.push(t); car += t.length + 3;
   }
   return out;
