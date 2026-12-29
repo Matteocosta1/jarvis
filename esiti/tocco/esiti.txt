@@ -306,3 +306,5 @@
 1388.4127 E {"davanti":"Occhi","fermo-max-ms":183,"fotogrammi-dopo":60,"in-pausa":false,"ok":false,"pila":false,"prova":"cielo-in-pila","torna-ms":254}
 1392.0709 E {"fermo-max-ms":208,"fotogrammi-dopo":58,"ok":true,"prova":"cielo-da-parte","schermo-sveglio-dietro":false,"torna-ms":129,"via-ms":514}
 1393.2776 E {"chiusa-ms":107,"come":"tutto insieme","fermo-ms":107,"ok":true,"prova":"cielo-chiusura","spento-ms":760}
+1445.2417 E {"chiusa-ms":799,"comando":false,"fermo-max-ms":821,"ok":false,"prova":"cielo-venti-storta","schermo-sveglio":false,"volta":15}
+1470.0231 E {"aperture":20,"cresce-mb":2.2999999999999998,"in-memoria":1,"memoria-mb":[91.299999999999997,91.900000000000006,92.5,91.700000000000003,91.599999999999994,92,91.5,91.400000000000006,91.700000000000003,91.5,91.200000000000003,91.700000000000003,91,91,93.099999999999994,93.599999999999994,94.099999999999994,94,93.400000000000006,93.599999999999994],"ok":false,"prime-ms":1561,"prova":"cielo-venti","storte":1,"tutte-ms":[1442,1536,1561,1567,1575,1532,1565,1538,1560,1575,1437,1447,1559,1543,1541,2067,1581,1527,1623,1457],"ultime-ms":1581}
