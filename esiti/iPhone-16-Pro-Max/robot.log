@@ -1,0 +1,13 @@
+4277.161 neutro XCUIApplicationProcess waitForQuiescenceIncludingAnimationsIdle:isPreEvent: v24@0:8B16B20
+4277.180 neutro XCUIApplicationProcess waitForQuiescenceIncludingAnimationsIdle:usingActivity:isPreEvent: v28@0:8B16B20B24
+4277.198 neutro XCUIApplication _waitForQuiescence v16@0:8
+4277.218 neutro XCUIApplication _waitForQuiescenceAsPreEvent: v20@0:8B16
+4277.272 neutro XCAXClient_iOS waitForQuiescenceOnAllForegroundApplicationsAsPreEvent: v20@0:8B16
+4277.280 neutralizzati 5
+4277.302 lancio l'app
+4288.764 app lanciata
+4306.261 avviso «Allow “Jarvis” to access your camera?» → Allow in 294,604
+4364.832 aspetto il comando 4, app in stato 4
+4405.929 avviso «“Jarvis” Would Like to Send You Notifications» → Allow in 294,559
+4430.152 fine
+4430.153 eseguiti 21 comandi in 141 s
