@@ -1,40 +1,40 @@
-264.8506 F 47
-264.9275 F 77
-264.9575 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezOcchi n1 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,0
-265.1523 F 51
-265.6582 E {"a-mano":true,"agganciato":"Orione","apertura-ms":703,"bussola":false,"dalla-frase-ms":1065,"frase":"guarda il cielo","ok":true,"presa":true,"prova":"cielo-apre-1"}
-265.6857 V [seguito] Orione, Sir. Le tre stelle in fila sono la sua cintura.
-267.5261 G fascia -1 riceve? accesa true spenta false rett (359.8500000000001, 119.16666666666666, 38.0, 105.18465914023201) dito (190.0, 470.0) dentro false foglio false stato 0
-267.5265 G fascia 1 riceve? accesa false spenta false rett (0.0, 0.0, 0.0, 0.0) dito (190.0, 470.0) dentro false foglio false stato 0
-267.5065 T giu 190.0 470.0 arrivato 267.5305
-268.1232 T su 310.0 470.0 arrivato 268.1346
-268.1346 M 28
-268.5955 E {"chiesta":[120,0],"fatta":[106.40000000000001,2.8999999999999999],"in":0.34999999999999998,"ok":true,"prova":"cielo-trascina"}
-269.0031 G fascia -1 riceve? accesa true spenta false rett (359.8500000000001, 119.16666666666666, 38.0, 105.18465914023201) dito (260.0, 470.0) dentro false foglio false stato 0
-269.0032 G fascia 1 riceve? accesa false spenta false rett (0.0, 0.0, 0.0, 0.0) dito (260.0, 470.0) dentro false foglio false stato 0
-268.9884 T giu 260.0 470.0 arrivato 269.0042
-269.6051 T su 140.0 470.0 arrivato 269.6175
-269.6175 M 28
-270.0709 E {"chiesta":[-120,0],"fatta":[-106.8,1.3],"in":0.34999999999999998,"ok":true,"prova":"cielo-trascina"}
-270.4526 G fascia -1 riceve? accesa true spenta false rett (359.8500000000001, 119.16666666666666, 38.0, 105.18465914023201) dito (260.0, 470.0) dentro false foglio false stato 0
-270.4528 G fascia 1 riceve? accesa false spenta false rett (0.0, 0.0, 0.0, 0.0) dito (260.0, 470.0) dentro false foglio false stato 0
-270.4465 T giu 260.0 470.0 arrivato 270.4537
-271.0632 T su 260.0 560.0 arrivato 271.0674
-271.0674 M 28
-271.5324 E {"chiesta":[0,90],"fatta":[-0.20000000000000001,79.599999999999994],"in":0.34999999999999998,"ok":true,"prova":"cielo-trascina"}
-271.9682 F 100
-272.0347 F 48
-272.0565 G fascia -1 riceve? accesa true spenta false rett (359.8500000000001, 119.16666666666666, 38.0, 105.18465914023201) dito (260.0, 470.0) dentro false foglio false stato 0
-272.0566 G fascia 1 riceve? accesa false spenta false rett (0.0, 0.0, 0.0, 0.0) dito (260.0, 470.0) dentro false foglio false stato 0
-272.0301 T giu 260.0 470.0 arrivato 272.0589
-272.1355 F 68
-272.1909 F 52
-272.6467 T su 260.0 380.0 arrivato 272.6508
-272.6508 M 24
-273.1156 E {"chiesta":[0,-90],"fatta":[-0.20000000000000001,-71],"in":0.34999999999999998,"ok":false,"prova":"cielo-trascina"}
-273.5194 G fascia -1 riceve? accesa true spenta false rett (359.8500000000001, 119.16666666666666, 38.0, 105.18465914023201) dito (190.0, 470.0) dentro false foglio false stato 0
-273.5195 G fascia 1 riceve? accesa false spenta false rett (0.0, 0.0, 0.0, 0.0) dito (190.0, 470.0) dentro false foglio false stato 0
-273.5144 T giu 190.0 470.0 arrivato 273.5201
-273.9810 T su 270.0 530.0 arrivato 274.0011
-274.0011 M 16
-274.4567 E {"chiesta":[80,60],"fatta":[65.299999999999997,51.5],"in":0.25,"ok":false,"prova":"cielo-trascina"}
+317.9009 M 0
+319.3290 E {"dopo-un-secondo":"Alcione","dove":[243.5,327.60000000000002],"nome":"Alcione","ok":true,"preso":"Alcione","prova":"cielo-tocca"}
+319.9853 G fascia -1 riceve? accesa true spenta false rett (359.8500000000001, 119.16666666666666, 38.0, 105.18465914023201) dito (280.0, 471.0) dentro false foglio false stato 0
+319.9854 G fascia 1 riceve? accesa false spenta false rett (0.0, 0.0, 0.0, 0.0) dito (280.0, 471.0) dentro false foglio false stato 0
+319.9680 T giu 280.0 471.0 arrivato 319.9866
+320.0346 T su 280.0 471.0 arrivato 320.0508
+320.0508 M 0
+321.5376 E {"dopo-un-secondo":"Giove","dove":[284.89999999999998,467],"nome":"Giove","ok":true,"preso":"Giove","prova":"cielo-tocca"}
+322.1694 G fascia -1 riceve? accesa true spenta false rett (359.8500000000001, 119.16666666666666, 38.0, 105.18465914023201) dito (269.3333282470703, 469.3333282470703) dentro false foglio false stato 0
+322.1695 G fascia 1 riceve? accesa false spenta false rett (0.0, 0.0, 0.0, 0.0) dito (269.3333282470703, 469.3333282470703) dentro false foglio false stato 0
+322.1556 T giu 269.3 469.3 arrivato 322.1706
+322.2223 T su 269.3 469.3 arrivato 322.2342
+322.2342 M 0
+323.6746 E {"dopo-un-secondo":"Saturno","dove":[274.30000000000001,465.19999999999999],"nome":"Saturno","ok":true,"preso":"Saturno","prova":"cielo-tocca"}
+323.6751 E {"nome":"Marte","ok":true,"prova":"cielo-tocca","saltata":"sotto l'orizzonte"}
+323.6754 E {"nome":"Luna","ok":true,"prova":"cielo-tocca","saltata":"sotto l'orizzonte"}
+325.4853 G fascia -1 riceve? accesa true spenta false rett (359.8500000000001, 119.16666666666666, 38.0, 105.18465914023201) dito (380.0, 548.0) dentro false foglio false stato 0
+325.4858 G fascia 1 riceve? accesa false spenta false rett (0.0, 0.0, 0.0, 0.0) dito (380.0, 548.0) dentro false foglio false stato 0
+325.4679 T giu 380.0 548.0 arrivato 325.4865
+325.5346 T su 380.0 548.0 arrivato 325.5510
+325.5510 M 0
+326.8956 E {"dopo-un-secondo":"Rigel","dove":[366.10000000000002,541.89999999999998],"nome":"Rigel","ok":true,"preso":"Rigel","prova":"cielo-nome"}
+327.5185 G fascia -1 riceve? accesa true spenta false rett (359.8500000000001, 119.16666666666666, 38.0, 105.18465914023201) dito (209.3333282470703, 456.6666564941406) dentro false foglio false stato 0
+327.5185 G fascia 1 riceve? accesa false spenta false rett (0.0, 0.0, 0.0, 0.0) dito (209.3333282470703, 456.6666564941406) dentro false foglio false stato 0
+327.5134 T giu 209.3 456.7 arrivato 327.5191
+327.5801 T su 209.3 456.7 arrivato 327.5844
+327.5844 M 0
+328.9542 E {"dopo-un-secondo":"Betelgeuse","dove":[184.5,450.69999999999999],"nome":"Betelgeuse","ok":true,"preso":"Betelgeuse","prova":"cielo-nome"}
+329.5852 G fascia -1 riceve? accesa true spenta false rett (359.8500000000001, 119.16666666666666, 38.0, 105.18465914023201) dito (332.3333282470703, 265.0) dentro false foglio false stato 0
+329.5853 G fascia 1 riceve? accesa false spenta false rett (0.0, 0.0, 0.0, 0.0) dito (332.3333282470703, 265.0) dentro false foglio false stato 0
+329.5745 T giu 332.3 265.0 arrivato 329.5858
+329.6404 T su 332.3 265.0 arrivato 329.6509
+329.6509 M 0
+330.9877 E {"dopo-un-secondo":"Aldebaran","dove":[310.10000000000002,259],"nome":"Aldebaran","ok":true,"preso":"Aldebaran","prova":"cielo-nome"}
+332.5692 G fascia -1 riceve? accesa true spenta false rett (359.8500000000001, 119.16666666666666, 38.0, 105.18465914023201) dito (306.6666564941406, 443.0) dentro false foglio false stato 0
+332.5694 G fascia 1 riceve? accesa false spenta false rett (0.0, 0.0, 0.0, 0.0) dito (306.6666564941406, 443.0) dentro false foglio false stato 0
+332.5625 T giu 306.7 443.0 arrivato 332.5701
+332.6291 T su 306.7 443.0 arrivato 332.6508
+332.6508 M 0
+334.0031 E {"dopo-un-secondo":"Polluce","dove":[287.30000000000001,437.10000000000002],"nome":"Polluce","ok":true,"preso":"Polluce","prova":"cielo-nome"}

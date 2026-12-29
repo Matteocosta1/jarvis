@@ -8,3 +8,30 @@
 271.5324 E {"chiesta":[0,90],"fatta":[-0.20000000000000001,79.599999999999994],"in":0.34999999999999998,"ok":true,"prova":"cielo-trascina"}
 273.1156 E {"chiesta":[0,-90],"fatta":[-0.20000000000000001,-71],"in":0.34999999999999998,"ok":false,"prova":"cielo-trascina"}
 274.4567 E {"chiesta":[80,60],"fatta":[65.299999999999997,51.5],"in":0.25,"ok":false,"prova":"cielo-trascina"}
+276.2113 E {"chiesta":[-150,-40],"fatta":[-140.59999999999999,-36.399999999999999],"in":0.59999999999999998,"ok":true,"prova":"cielo-trascina"}
+277.4624 E {"chiesta":[30,0],"fatta":[18.699999999999999,0.40000000000000002],"in":0.20000000000000001,"ok":true,"prova":"cielo-trascina"}
+278.7330 E {"chiesta":[0,-25],"fatta":[-0,-15],"in":0.20000000000000001,"ok":true,"prova":"cielo-trascina"}
+279.8923 E {"chiesta":[170,10],"fatta":[135.19999999999999,15.6],"in":0.12,"ok":false,"prova":"cielo-trascina"}
+283.7395 E {"col-dito":37,"ok":true,"poi-fermo":true,"prova":"cielo-lancio","scivola":15.6,"verso":-1}
+287.5239 E {"col-dito":37,"ok":true,"poi-fermo":true,"prova":"cielo-lancio","scivola":15.5,"verso":1}
+289.2691 E {"ancora":0,"ok":true,"prova":"cielo-ferma"}
+293.2396 E {"alzo":-12,"ok":true,"prova":"cielo-limite","verso":"in basso"}
+297.2246 E {"alzo":89,"ok":true,"prova":"cielo-limite","verso":"in alto"}
+299.9356 E {"dopo-un-secondo":"Betelgeuse","dove":[288.19999999999999,325.69999999999999],"nome":"Betelgeuse","ok":true,"preso":"Betelgeuse","prova":"cielo-tocca"}
+302.0830 E {"dopo-un-secondo":"Rigel","dove":[300.30000000000001,326.19999999999999],"nome":"Rigel","ok":true,"preso":"Rigel","prova":"cielo-tocca"}
+304.2711 E {"dopo-un-secondo":"Sirio","dove":[314.89999999999998,328.5],"nome":"Sirio","ok":true,"preso":"Sirio","prova":"cielo-tocca"}
+306.4212 E {"dopo-un-secondo":"Aldebaran","dove":[261.60000000000002,326.39999999999998],"nome":"Aldebaran","ok":true,"preso":"Aldebaran","prova":"cielo-tocca"}
+308.5868 E {"dopo-un-secondo":"Capella","dove":[235.19999999999999,328.19999999999999],"nome":"Capella","ok":true,"preso":"Capella","prova":"cielo-tocca"}
+310.7485 E {"dopo-un-secondo":"Procione","dove":[308.19999999999999,327.10000000000002],"nome":"Procione","ok":true,"preso":"Procione","prova":"cielo-tocca"}
+312.8913 E {"dopo-un-secondo":"Castore","dove":[286.5,325.69999999999999],"nome":"Castore","ok":true,"preso":"Castore","prova":"cielo-tocca"}
+315.0165 E {"dopo-un-secondo":"Polluce","dove":[292.10000000000002,325.80000000000001],"nome":"Polluce","ok":true,"preso":"Polluce","prova":"cielo-tocca"}
+317.2111 E {"dopo-un-secondo":"Bellatrix","dove":[284.30000000000001,325.69999999999999],"nome":"Bellatrix","ok":true,"preso":"Bellatrix","prova":"cielo-tocca"}
+319.3290 E {"dopo-un-secondo":"Alcione","dove":[243.5,327.60000000000002],"nome":"Alcione","ok":true,"preso":"Alcione","prova":"cielo-tocca"}
+321.5376 E {"dopo-un-secondo":"Giove","dove":[284.89999999999998,467],"nome":"Giove","ok":true,"preso":"Giove","prova":"cielo-tocca"}
+323.6746 E {"dopo-un-secondo":"Saturno","dove":[274.30000000000001,465.19999999999999],"nome":"Saturno","ok":true,"preso":"Saturno","prova":"cielo-tocca"}
+323.6751 E {"nome":"Marte","ok":true,"prova":"cielo-tocca","saltata":"sotto l'orizzonte"}
+323.6754 E {"nome":"Luna","ok":true,"prova":"cielo-tocca","saltata":"sotto l'orizzonte"}
+326.8956 E {"dopo-un-secondo":"Rigel","dove":[366.10000000000002,541.89999999999998],"nome":"Rigel","ok":true,"preso":"Rigel","prova":"cielo-nome"}
+328.9542 E {"dopo-un-secondo":"Betelgeuse","dove":[184.5,450.69999999999999],"nome":"Betelgeuse","ok":true,"preso":"Betelgeuse","prova":"cielo-nome"}
+330.9877 E {"dopo-un-secondo":"Aldebaran","dove":[310.10000000000002,259],"nome":"Aldebaran","ok":true,"preso":"Aldebaran","prova":"cielo-nome"}
+334.0031 E {"dopo-un-secondo":"Polluce","dove":[287.30000000000001,437.10000000000002],"nome":"Polluce","ok":true,"preso":"Polluce","prova":"cielo-nome"}
