@@ -1,0 +1,7 @@
+total 4160
+drwxr-xr-x   3 runner  staff       96 Dec 29 23:21 .
+drwxr-xr-x  54 runner  staff     1728 Dec 29 23:33 ..
+-rwxr-xr-x   1 runner  staff  2126064 Dec 29 23:21 libclang_rt.tsan_iossim_dynamic.dylib
+	@rpath/libclang_rt.tsan_iossim_dynamic.dylib (compatibility version 0.0.0, current version 0.0.0)
+richiami: 26
+1

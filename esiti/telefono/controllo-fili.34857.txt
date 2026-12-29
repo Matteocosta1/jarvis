@@ -1,0 +1,20 @@
+ThreadSanitizer: parsing '<null>'
+ThreadSanitizer: parsing 'race:^_M_rep$
+race:^_M_is_leaked$
+race:std::_Sp_counted_ptr_inplace<std::thread::_Impl
+mutex:ConvertMatchingCGEvents
+mutex:AcquireCoalescingStack
+mutex:CFRunLoopRunSpecific
+mutex:QuartzCore::post_notification
+'
+ThreadSanitizer: parsed suppression entry '^_M_rep$'
+ThreadSanitizer: parsed suppression entry '^_M_is_leaked$'
+ThreadSanitizer: parsed suppression entry 'std::_Sp_counted_ptr_inplace<std::thread::_Impl'
+ThreadSanitizer: parsed suppression entry 'ConvertMatchingCGEvents'
+ThreadSanitizer: parsed suppression entry 'AcquireCoalescingStack'
+ThreadSanitizer: parsed suppression entry 'CFRunLoopRunSpecific'
+ThreadSanitizer: parsed suppression entry 'QuartzCore::post_notification'
+==34857==Adding instrumented range 0x000104758000-0x0001084c4000 from library '/Users/runner/Library/Developer/CoreSimulator/Devices/3AEB2569-AA9E-46B7-AD8B-939EE2B8151D/data/Containers/Bundle/Application/6F4A8945-6892-4C72-A0B6-2C2430C1F236/Untitled Project.app/Untitled Project'
+==34857==Checking file existence is not allowed under sandbox.
+***** Running under ThreadSanitizer v3 (pid 34857) *****
+ThreadSanitizer ignores mlock/mlockall/munlock/munlockall
