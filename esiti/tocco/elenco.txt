@@ -1,9 +1,9 @@
-total 896
-drwxr-xr-x   8 runner  wheel     256 Dec 29 08:49 .
+total 1344
+drwxr-xr-x   8 runner  wheel     256 Dec 29 08:50 .
 drwxrwxrwt  17 root    wheel     544 Dec 29 08:48 ..
--rw-r--r--   1 runner  wheel     206 Dec 29 08:49 cmd-13.json
 -rw-r--r--   1 runner  wheel  233607 Dec 29 08:48 foto-cielo-1-aperto.jpg
+-rw-r--r--   1 runner  wheel  213455 Dec 29 08:49 foto-cielo-2-toccato.jpg
 -rw-r--r--   1 runner  wheel  189451 Dec 29 08:48 foto-inizio.jpg
 -rw-r--r--   1 runner  wheel       6 Dec 29 08:48 prove.txt
 -rw-r--r--   1 runner  wheel     692 Dec 29 08:48 robot.log
--rw-r--r--   1 runner  wheel   12772 Dec 29 08:49 spia.log
+-rw-r--r--   1 runner  wheel   32195 Dec 29 08:50 spia.log
