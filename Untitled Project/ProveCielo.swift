@@ -1351,4 +1351,48 @@ extension RegistaTocco {
         RegiaCielo.sposta = 0
     }
 }
+
+// MARK: - le pagine che si aprono dentro IMPOSTAZIONI (30 dic)
+
+extension RegistaTocco {
+    /// La scelta della voce e «La mia voce» si aprono dentro una pila di Apple, come Vitals al polso, che ha fermato l'app: qui si aprono e si chiudono col dito.
+    func provaStrade() async {
+        guard let g = ganci else { return }
+        await zitto()
+        let presa: Bool = g.jarvis.comandoScritto("apri le impostazioni")
+        let aperta = await attendi(8) { g.pila.voceDavanti?.sezione.nome == "Impostazioni" }
+        await dormi(2)
+        esito("strade-impostazioni", ["ok": presa && aperta != nil, "davanti": g.pila.voceDavanti?.sezione.nome ?? "-"])
+        for nome in ["Voce cloud", "La mia voce"] {
+            for volta in 0..<4 where !robotMuto {
+                var dove: CGRect?
+                for giro in 0..<6 {
+                    let v = await censisci("strade")
+                    dove = v.filter { $0.nome.hasPrefix(nome) && $0.rett.height > 8 }.sorted { $0.rett.width > $1.rett.width }.first?.rett
+                    if let d = dove, d.midY > 150, d.midY < 690 { break }
+                    dove = nil
+                    let su: Bool = giro < 5
+                    await dita([Self.strada(CGPoint(x: 330, y: su ? 600 : 300), CGPoint(x: 330, y: su ? 400 : 500), durata: 0.4, fermo: (0.02, 0.3))])
+                    await dormi(0.5)
+                }
+                guard let d = dove else { esito("strade-pagina", ["ok": false, "pagina": nome, "volta": volta, "perché": "non la trovo"]); break }
+                Self.fermoMax = 0
+                await tocco(centro(d))
+                await dormi(1.8)
+                let apre = Self.fermoMax
+                if volta == 0 { await comanda(["foto": "strade-" + (nome == "La mia voce" ? "mia-voce" : "voce-cloud")]) }
+                let dentro = await censisci("strade-dentro")
+                let ce: Bool = !dentro.contains { $0.nome.hasPrefix("Interruzione a voce") }
+                Self.fermoMax = 0
+                let indietro = dentro.filter { $0.tipo == 9 && $0.rett.minY < 200 && $0.rett.minX < 90 && $0.rett.height > 12 }.sorted { $0.rett.minY < $1.rett.minY }.last?.rett
+                if let i = indietro { await tocco(centro(i)) } else { await dita([Self.strada(CGPoint(x: 2, y: 420), CGPoint(x: 300, y: 420), durata: 0.25)]) }
+                await dormi(1.3)
+                esito("strade-pagina", ["ok": ce && apre < 0.6 && Self.fermoMax < 0.6, "pagina": nome, "volta": volta, "aperta": ce, "tasto-indietro": indietro != nil, "ferma-aprendo-ms": ms(apre), "ferma-tornando-ms": ms(Self.fermoMax)])
+            }
+        }
+        g.chiudiSezioni()
+        await dormi(1)
+        esito("strade-chiuse", ["ok": g.pila.voceDavanti == nil, "davanti": g.pila.voceDavanti?.sezione.nome ?? "-"])
+    }
+}
 #endif
