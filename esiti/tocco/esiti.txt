@@ -39,3 +39,16 @@
 581.9902 I finita censimento in 199.8 s, fotogrammi 8422
 581.9903 I prova cielo
 585.9661 E {"a-mano":true,"agganciato":"Orione","apertura-ms":578,"bussola":false,"dalla-frase-ms":3392,"frase":"guarda il cielo","ok":true,"presa":true,"prova":"cielo-apre-1"}
+586.0293 V [seguito] Orione, Sir. Le tre stelle in fila sono la sua cintura.
+589.3266 R dita mai arrivate (1)
+599.5566 E {"chiesta":[120,0],"fatta":[0,0],"in":0.34999999999999998,"ok":false,"prova":"cielo-trascina"}
+601.3769 R dita mai arrivate (2)
+611.0599 E {"chiesta":[-120,0],"fatta":[0,0],"in":0.34999999999999998,"ok":false,"prova":"cielo-trascina"}
+612.8925 R dita mai arrivate (3)
+622.9050 E {"chiesta":[0,90],"fatta":[0,0],"in":0.34999999999999998,"ok":false,"prova":"cielo-trascina"}
+624.7236 R dita mai arrivate (4)
+634.4131 E {"chiesta":[0,-90],"fatta":[0,0],"in":0.34999999999999998,"ok":false,"prova":"cielo-trascina"}
+636.0957 R dita mai arrivate (5)
+645.3593 E {"chiesta":[80,60],"fatta":[0,0],"in":0.25,"ok":false,"prova":"cielo-trascina"}
+647.5076 R dita mai arrivate (6)
+658.1722 E {"chiesta":[-150,-40],"fatta":[0,0],"in":0.59999999999999998,"ok":false,"prova":"cielo-trascina"}
