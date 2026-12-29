@@ -1,0 +1,19 @@
+total 3512
+drwxr-xr-x  18 runner  wheel     576 Dec 29 23:43 .
+drwxrwxrwt  21 root    wheel     672 Dec 29 23:43 ..
+-rw-r--r--   1 runner  wheel       3 Dec 29 23:41 bloccato.txt
+-rw-r--r--   1 runner  wheel   13817 Dec 29 23:42 censimento-cielo-altri.json
+-rw-r--r--   1 runner  wheel   14119 Dec 29 23:41 censimento-cielo-riapre.json
+-rw-r--r--   1 runner  wheel   16397 Dec 29 23:41 censimento-cielo-x.json
+-rw-r--r--   1 runner  wheel   36366 Dec 29 23:41 controllo-blocchi.txt
+-rw-r-----   1 runner  wheel    1208 Dec 29 23:38 controllo-fili.34857
+-rw-r--r--   1 runner  wheel       4 Dec 29 23:42 fine.txt
+-rw-r--r--   1 runner  wheel  233642 Dec 29 23:40 foto-cielo-1-aperto.jpg
+-rw-r--r--   1 runner  wheel  234884 Dec 29 23:42 foto-cielo-16-poca-memoria.jpg
+-rw-r--r--   1 runner  wheel  210763 Dec 29 23:41 foto-cielo-16-tornato-da-fuori.jpg
+-rw-r--r--   1 runner  wheel  237951 Dec 29 23:41 foto-cielo-4-stelle.jpg
+-rw-r--r--   1 runner  wheel  227916 Dec 29 23:41 foto-cielo-8-tornato.jpg
+-rw-r--r--   1 runner  wheel  189550 Dec 29 23:39 foto-inizio.jpg
+-rw-r--r--   1 runner  wheel      47 Dec 29 23:37 prove.txt
+-rw-r--r--   1 runner  wheel     800 Dec 29 23:42 robot.log
+-rw-r--r--   1 runner  wheel  305928 Dec 29 23:43 spia.log

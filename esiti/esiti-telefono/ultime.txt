@@ -1,0 +1,40 @@
+1828.6174 F 48
+1829.2507 F 348
+1829.2674 B 333 libsystem_kernel.dylib`mach_msg2_trap < libsystem_kernel.dylib`mach_msg2_internal < libsystem_kernel.dylib`mach_msg_overwrite < libsystem_kernel.dylib`mach_msg < CoreFoundation`__CFRunLoopServiceMachPort < CoreFoundation`__CFRunLoopRun < CoreFoundation`_CFRunLoopRunSpecificWithOptions < GraphicsServices`GSEventRunModal < UIKitCore`UIApplicationMain < SwiftUI`$s7SwiftUI17KitRendererCommon33_ACC2C5639A7D76F611E170E831FCA491LLys5NeverOyXlXpFAESpySpys4Int8VGSgGXEfU_ < SwiftUI`$s7SwiftUI6runAppys5NeverOxAA0D0RzlF < SwiftUI`$s7SwiftUI3AppPAAE4mainyyFZ < Untitled Project`$s16Untitled_Project9JarvisAppV5$mainyyFZ < Untitled Project`main < dyld`dyld-internal < 0x10bc41e80
+1829.6350 F 201
+1829.7506 F 116
+1830.1676 F 66
+1830.4340 F 232
+1830.6234 F 88
+1830.8007 F 177
+1830.8507 F 50
+1831.0341 F 50
+1831.2007 F 50
+1831.3341 F 82
+1831.3935 V [seguito] Ecco Saturno, Sir, nella Balena.
+1831.4430 F 92
+1831.4590 E {"acceso":true,"detto":"Ecco Saturno, Sir, nella Balena.","fermo-max-ms":614,"ok":false,"presa":true,"prova":"cielo-senza-rete","ultimo-messaggio":"Non raggiungo il mio cervello, Sir: la rete c'è ma non mi fa passare. Riprovi tra un momento."}
+1832.0748 F 157
+1832.2732 E {"atteso-ms":16.670000000000002,"fotogrammi":1220,"fra-uno-e-l-altro-99-ms":197.13999999999999,"fra-uno-e-l-altro-meta-ms":16.670000000000002,"lavoro-99-ms":9.7799999999999994,"lavoro-max-ms":84.879999999999995,"lavoro-meta-ms":3.2799999999999998,"ok":true,"prova":"cielo-lavoro-altri"}
+1832.5265 F 251
+1832.5265 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
+1832.6006 F 74
+1832.8006 F 55
+1833.2841 F 62
+1833.4684 F 49
+1833.4844 E {"chiusa-ms":224,"come":"tutto insieme","fermo-ms":224,"ok":true,"prova":"cielo-chiusura","spento-ms":1002}
+1833.7111 F 127
+1833.9041 F 170
+1833.9070 I finita cielo-altri in 38.5 s, fotogrammi 7893
+1833.9080 I fine
+1834.8507 F 50
+1835.5008 F 250
+1835.8174 F 67
+1836.4340 F 98
+1837.0342 F 334
+1837.0855 B 323 libsystem_blocks.dylib`_Block_release < libclang_rt.tsan_iossim_dynamic.dylib`_ZN6__tsanL22dispatch_callback_wrapEPv < libdispatch.dylib`_dispatch_client_callout < libdispatch.dylib`_dispatch_continuation_pop < libdispatch.dylib`_dispatch_source_invoke < libdispatch.dylib`_dispatch_main_queue_drain < libdispatch.dylib`_dispatch_main_queue_callback_4CF < CoreFoundation`__CFRUNLOOP_IS_SERVICING_THE_MAIN_DISPATCH_QUEUE__ < CoreFoundation`__CFRunLoopRun < CoreFoundation`_CFRunLoopRunSpecificWithOptions < GraphicsServices`GSEventRunModal < UIKitCore`UIApplicationMain < SwiftUI`$s7SwiftUI17KitRendererCommon33_ACC2C5639A7D76F611E170E831FCA491LLys5NeverOyXlXpFAESpySpys4Int8VGSgGXEfU_ < SwiftUI`$s7SwiftUI6runAppys5NeverOxAA0D0RzlF < SwiftUI`$s7SwiftUI3AppPAAE4mainyyFZ < Untitled Project`$s16Untitled_Project9JarvisAppV5$mainyyFZ < Untitled Project`main < dyld`dyld-internal < 0x10bc41e80
+1837.8173 F 82
+1838.1008 F 148
+1838.9174 F 81
+1839.1351 F 99
+1839.3173 F 64
