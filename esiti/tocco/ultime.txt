@@ -1,0 +1,9 @@
+1595.1643 I prova raggi
+1595.2088 F 58
+1598.6627 F 52
+1598.9815 F 179
+1599.1639 F 113
+1618.9626 F 62
+1686.2700 F 53
+1690.7339 F 67
+1764.7711 E {"aperture":300,"nascite":50,"nascite-con-vuote":0,"ok":true,"prova":"raggi-campione","vuote":0}

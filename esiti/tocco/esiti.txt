@@ -1,0 +1,2 @@
+1595.1643 I prova raggi
+1764.7711 E {"aperture":300,"nascite":50,"nascite-con-vuote":0,"ok":true,"prova":"raggi-campione","vuote":0}
