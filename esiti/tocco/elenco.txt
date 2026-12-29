@@ -1,8 +1,24 @@
-total 904
-drwxr-xr-x   7 runner  wheel     224 Dec 29 18:52 .
+total 4496
+drwxr-xr-x  22 runner  wheel     704 Dec 29 18:53 .
 drwxrwxrwt  15 root    wheel     480 Dec 29 18:49 ..
+-rw-r--r--   1 runner  wheel      10 Dec 29 18:53 .dat.nosync16EC.IG14nL
+-rw-r--r--   1 runner  wheel   13420 Dec 29 18:53 censimento-cielo-chiuso.json
+-rw-r--r--   1 runner  wheel   19932 Dec 29 18:53 censimento-cielo-costellazioni.json
+-rw-r--r--   1 runner  wheel   16163 Dec 29 18:53 censimento-cielo-eventi.json
+-rw-r--r--   1 runner  wheel   16046 Dec 29 18:53 censimento-cielo-pianeti.json
+-rw-r--r--   1 runner  wheel   16890 Dec 29 18:53 censimento-cielo-satelliti.json
+-rw-r--r--   1 runner  wheel   16893 Dec 29 18:53 censimento-cielo-stelle.json
+-rw-r--r--   1 runner  wheel   13420 Dec 29 18:52 censimento-cielo-zoom.json
+-rw-r--r--   1 runner  wheel      29 Dec 29 18:53 cmd-83.json
 -rw-r--r--   1 runner  wheel  234926 Dec 29 18:51 foto-cielo-1-aperto.jpg
+-rw-r--r--   1 runner  wheel  213797 Dec 29 18:52 foto-cielo-2-toccato.jpg
+-rw-r--r--   1 runner  wheel  244530 Dec 29 18:52 foto-cielo-3-pizzico.jpg
+-rw-r--r--   1 runner  wheel  275998 Dec 29 18:53 foto-cielo-4-costellazioni.jpg
+-rw-r--r--   1 runner  wheel  274139 Dec 29 18:53 foto-cielo-4-eventi.jpg
+-rw-r--r--   1 runner  wheel  211142 Dec 29 18:53 foto-cielo-4-pianeti.jpg
+-rw-r--r--   1 runner  wheel  221179 Dec 29 18:53 foto-cielo-4-satelliti.jpg
+-rw-r--r--   1 runner  wheel  228538 Dec 29 18:53 foto-cielo-4-stelle.jpg
 -rw-r--r--   1 runner  wheel  189699 Dec 29 18:51 foto-inizio.jpg
 -rw-r--r--   1 runner  wheel       6 Dec 29 18:46 prove.txt
 -rw-r--r--   1 runner  wheel     695 Dec 29 18:51 robot.log
--rw-r--r--   1 runner  wheel   23793 Dec 29 18:52 spia.log
+-rw-r--r--   1 runner  wheel   46330 Dec 29 18:53 spia.log
