@@ -14,6 +14,11 @@ import Darwin
     nonisolated static let accesa: Bool = ProcessInfo.processInfo.environment["POLSO"] != nil
     /// Per cercare una causa: la stessa schermata con una cosa sola diversa (0: com'è nell'app).
     nonisolated static let variante: Int = ProcessInfo.processInfo.environment["POLSO_VARIANTE"].flatMap { Int($0) } ?? 0
+    /// 4 e 17: tasti e strade fuori dalla lista; 5 e 18: senza la scelta del periodo; 7 e 19: collegamenti col solo nome.
+    nonisolated static let tasti: Bool = variante == 4 || variante == 17
+    nonisolated static let senzaScelta: Bool = variante == 5 || variante == 18
+    nonisolated static let nomi: Bool = variante == 7 || variante == 19
+    nonisolated static let attesa: Double = ProcessInfo.processInfo.environment["POLSO_ATTESA"].flatMap { Double($0) } ?? 5
     /// Una schermata sola, appena l'app è partita: «vitals» o «cuore,vitals» (la prima si apre e si chiude, l'ultima si misura).
     nonisolated static let sole: [String] = (ProcessInfo.processInfo.environment["POLSO_SOLE"] ?? "").split(separator: ",").map(String.init)
     static let condivisa = ProvaPolso()
@@ -86,7 +91,7 @@ import Darwin
     /// L'app appena partita apre una schermata e basta, poi si chiude: da fuori si rilancia tante volte e si conta quante volte non torna più.
     private func unaSola() async {
         for _ in 0..<100 { if RegiaPolso.condivisa.apri != nil { break }; await dormi(0.05) }
-        await dormi(5)
+        await dormi(Self.attesa)
         let r = RegiaPolso.condivisa
         var x = Self.sole
         guard let ultima = x.popLast(), let u = Reparto(rawValue: ultima) else { return }
@@ -94,7 +99,7 @@ import Darwin
         _ = Self.fermo()
         scrivi("apro \(ultima)")
         r.apri?(u)
-        await dormi(Self.variante >= 11 ? 5.6 : 3.2)
+        await dormi(Self.variante == 11 || Self.variante == 12 ? 5.6 : 3.2)
         let f = Self.fermo()
         try? Data("\(f)".utf8).write(to: cartella.appendingPathComponent("fatto.txt"), options: .atomic)
         await dormi(0.3)
@@ -168,5 +173,5 @@ import Darwin
     }
 }
 #else
-nonisolated enum ProvaPolso { static let accesa = false, variante = 0 }
+nonisolated enum ProvaPolso { static let accesa = false, variante = 0, tasti = false, senzaScelta = false, nomi = false }
 #endif
