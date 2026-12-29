@@ -515,3 +515,83 @@
 2181.5386 E {"aperto":true,"nome":"INTELLIGENCE","prova":"cerchio-apre","q":0.59999999999999998}
 2182.6780 E {"aperto":true,"nome":"INTELLIGENCE","prova":"cerchio-apre","q":0.94999999999999996}
 2183.8187 E {"aperto":false,"nome":"INTELLIGENCE","prova":"cerchio-apre","q":1.1000000000000001}
+2195.0213 E {"nome":"INTELLIGENCE","prova":"cerchio-icone","r":84,"sbagli":["Sentinella 0,0: niente"]}
+2196.9032 E {"aperte":4,"d":4,"nome":"INTELLIGENCE","prova":"cerchio-scivolo","su":4}
+2198.8445 E {"aperte":4,"d":5,"nome":"INTELLIGENCE","prova":"cerchio-scivolo","su":4}
+2200.8459 E {"aperte":4,"d":6,"nome":"INTELLIGENCE","prova":"cerchio-scivolo","su":4}
+2202.6714 E {"aperte":4,"d":7,"nome":"INTELLIGENCE","prova":"cerchio-scivolo","su":4}
+2204.4789 E {"aperte":4,"d":8,"nome":"INTELLIGENCE","prova":"cerchio-scivolo","su":4}
+2206.3830 E {"aperte":2,"d":10,"nome":"INTELLIGENCE","prova":"cerchio-scivolo","su":4}
+2208.3780 E {"aperte":0,"d":12,"nome":"INTELLIGENCE","prova":"cerchio-scivolo","su":4}
+2208.3792 I finita cerchi in 144.1 s, fotogrammi 59334
+2208.3796 I prova pizzico
+2209.2358 E {"aperte":0,"d":12,"durata":0.12,"gradino":1,"prova":"pizzico-soglia"}
+2209.5899 E {"aperte":0,"d":18,"durata":0.12,"gradino":1,"prova":"pizzico-soglia"}
+2209.9339 E {"aperte":0,"d":24,"durata":0.12,"gradino":1,"prova":"pizzico-soglia"}
+2210.6883 E {"aperte":0,"d":30,"durata":0.12,"gradino":1,"prova":"pizzico-soglia"}
+2211.0304 E {"aperte":0,"d":40,"durata":0.12,"gradino":1,"prova":"pizzico-soglia"}
+2211.4172 E {"aperte":0,"d":60,"durata":0.12,"gradino":1,"prova":"pizzico-soglia"}
+2211.8620 E {"aperte":0,"d":100,"durata":0.12,"gradino":1,"prova":"pizzico-soglia"}
+2212.2414 E {"aperte":0,"d":12,"durata":0.25,"gradino":1,"prova":"pizzico-soglia"}
+2212.5981 E {"aperte":0,"d":18,"durata":0.25,"gradino":1,"prova":"pizzico-soglia"}
+2212.9610 E {"aperte":0,"d":24,"durata":0.25,"gradino":1,"prova":"pizzico-soglia"}
+2213.8835 E {"aperte":0,"d":30,"durata":0.25,"gradino":1,"prova":"pizzico-soglia"}
+2214.8488 E {"aperte":0,"d":40,"durata":0.25,"gradino":1,"prova":"pizzico-soglia"}
+2215.2757 E {"aperte":0,"d":60,"durata":0.25,"gradino":1,"prova":"pizzico-soglia"}
+2215.6724 E {"aperte":0,"d":100,"durata":0.25,"gradino":1,"prova":"pizzico-soglia"}
+2216.7273 E {"aperte":0,"d":12,"durata":0.5,"gradino":1,"prova":"pizzico-soglia"}
+2217.5903 E {"aperte":0,"d":18,"durata":0.5,"gradino":1,"prova":"pizzico-soglia"}
+2218.3821 E {"aperte":0,"d":24,"durata":0.5,"gradino":1,"prova":"pizzico-soglia"}
+2219.1093 E {"aperte":0,"d":30,"durata":0.5,"gradino":1,"prova":"pizzico-soglia"}
+2220.0761 E {"aperte":0,"d":40,"durata":0.5,"gradino":1,"prova":"pizzico-soglia"}
+2220.4496 E {"aperte":0,"d":60,"durata":0.5,"gradino":1,"prova":"pizzico-soglia"}
+2220.9087 E {"aperte":0,"d":100,"durata":0.5,"gradino":1,"prova":"pizzico-soglia"}
+2221.3961 E {"aperte":0,"d":18,"fuori":true,"prova":"pizzico-dentro"}
+2222.0467 E {"aperte":0,"d":30,"fuori":false,"prova":"pizzico-dentro"}
+2222.4721 E {"aperte":0,"d":60,"fuori":false,"prova":"pizzico-dentro"}
+2222.8745 E {"aperte":0,"dentro":true,"dopo":0.029999999999999999,"prova":"pizzico-ritardo","ruota":false,"scivola":0}
+2223.4292 E {"aperte":0,"dentro":true,"dopo":0.029999999999999999,"prova":"pizzico-ritardo","ruota":false,"scivola":5}
+2223.8740 E {"aperte":0,"dentro":true,"dopo":0.029999999999999999,"prova":"pizzico-ritardo","ruota":false,"scivola":9}
+2224.5361 E {"aperte":0,"dentro":true,"dopo":0.029999999999999999,"prova":"pizzico-ritardo","ruota":false,"scivola":16}
+2225.3045 E {"aperte":0,"dentro":true,"dopo":0.080000000000000002,"prova":"pizzico-ritardo","ruota":false,"scivola":0}
+2225.8222 E {"aperte":0,"dentro":true,"dopo":0.080000000000000002,"prova":"pizzico-ritardo","ruota":false,"scivola":5}
+2226.2565 E {"aperte":0,"dentro":true,"dopo":0.080000000000000002,"prova":"pizzico-ritardo","ruota":false,"scivola":9}
+2226.9849 E {"aperte":0,"dentro":true,"dopo":0.080000000000000002,"prova":"pizzico-ritardo","ruota":false,"scivola":16}
+2227.6875 E {"aperte":0,"dentro":true,"dopo":0.14999999999999999,"prova":"pizzico-ritardo","ruota":false,"scivola":0}
+2228.1363 E {"aperte":0,"dentro":true,"dopo":0.14999999999999999,"prova":"pizzico-ritardo","ruota":false,"scivola":5}
+2228.5933 E {"aperte":0,"dentro":true,"dopo":0.14999999999999999,"prova":"pizzico-ritardo","ruota":false,"scivola":9}
+2229.3702 E {"aperte":0,"dentro":true,"dopo":0.14999999999999999,"prova":"pizzico-ritardo","ruota":false,"scivola":16}
+2230.2560 E {"aperte":0,"dentro":true,"dopo":0.22,"prova":"pizzico-ritardo","ruota":false,"scivola":0}
+2230.9361 E {"aperte":0,"dentro":true,"dopo":0.22,"prova":"pizzico-ritardo","ruota":false,"scivola":5}
+2231.6065 E {"aperte":0,"dentro":true,"dopo":0.22,"prova":"pizzico-ritardo","ruota":false,"scivola":9}
+2232.4051 E {"aperte":0,"dentro":true,"dopo":0.22,"prova":"pizzico-ritardo","ruota":false,"scivola":16}
+2233.3891 E {"aperte":0,"dentro":true,"dopo":0.29999999999999999,"prova":"pizzico-ritardo","ruota":false,"scivola":0}
+2234.0841 E {"aperte":0,"dentro":true,"dopo":0.29999999999999999,"prova":"pizzico-ritardo","ruota":false,"scivola":5}
+2234.7624 E {"aperte":0,"dentro":true,"dopo":0.29999999999999999,"prova":"pizzico-ritardo","ruota":false,"scivola":9}
+2235.5384 E {"aperte":0,"dentro":true,"dopo":0.29999999999999999,"prova":"pizzico-ritardo","ruota":false,"scivola":16}
+2236.6457 E {"aperte":0,"dentro":true,"dopo":0.45000000000000001,"prova":"pizzico-ritardo","ruota":false,"scivola":0}
+2237.2800 E {"aperte":0,"dentro":true,"dopo":0.45000000000000001,"prova":"pizzico-ritardo","ruota":false,"scivola":5}
+2237.8676 E {"aperte":0,"dentro":true,"dopo":0.45000000000000001,"prova":"pizzico-ritardo","ruota":false,"scivola":9}
+2238.6366 E {"aperte":0,"dentro":true,"dopo":0.45000000000000001,"prova":"pizzico-ritardo","ruota":false,"scivola":16}
+2238.6369 I finita pizzico in 30.3 s, fotogrammi 60671
+2238.6370 I prova reattore
+2240.0925 E {"icone":0,"preso":4,"prova":"reattore","raggio":0,"su":4}
+2241.5068 E {"icone":0,"preso":4,"prova":"reattore","raggio":60,"su":4}
+2242.8921 E {"icone":0,"preso":4,"prova":"reattore","raggio":100,"su":4}
+2244.2426 E {"icone":0,"preso":4,"prova":"reattore","raggio":112,"su":4}
+2245.6576 E {"icone":0,"preso":4,"prova":"reattore","raggio":118,"su":4}
+2247.0378 E {"icone":0,"preso":0,"prova":"reattore","raggio":124,"su":4}
+2248.4093 E {"icone":0,"preso":0,"prova":"reattore","raggio":130,"su":4}
+2249.7905 E {"icone":0,"preso":0,"prova":"reattore","raggio":136,"su":4}
+2251.2064 E {"d":6,"di":2,"giu":1,"prova":"reattore-scivolo","su-e-lato":2}
+2252.6235 E {"d":10,"di":2,"giu":1,"prova":"reattore-scivolo","su-e-lato":2}
+2254.0426 E {"d":11,"di":2,"giu":1,"prova":"reattore-scivolo","su-e-lato":2}
+2255.7712 E {"d":12,"di":2,"giu":0,"prova":"reattore-scivolo","su-e-lato":0}
+2257.2008 E {"d":14,"di":2,"giu":0,"prova":"reattore-scivolo","su-e-lato":0}
+2258.6517 E {"d":20,"di":2,"giu":0,"prova":"reattore-scivolo","su-e-lato":0}
+2260.1818 E {"d":30,"di":2,"giu":0,"prova":"reattore-scivolo","su-e-lato":0}
+2260.1821 I finita reattore in 21.5 s, fotogrammi 61853
+2260.1822 I prova vista
+2260.6514 E {"cambia":true,"dx":0,"dy":0,"prova":"vista","ruota":false}
+2261.9557 E {"cambia":true,"dx":-12,"dy":0,"prova":"vista","ruota":false}
+2263.2554 E {"cambia":true,"dx":12,"dy":0,"prova":"vista","ruota":false}

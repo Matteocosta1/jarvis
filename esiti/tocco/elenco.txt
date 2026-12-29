@@ -1,5 +1,5 @@
 total 26816
-drwxr-xr-x  88 runner  wheel     2816 Dec 29 20:18 .
+drwxr-xr-x  88 runner  wheel     2816 Dec 29 20:19 .
 drwxrwxrwt  17 root    wheel      544 Dec 29 19:53 ..
 -rw-r--r--   1 runner  wheel    13363 Dec 29 20:01 censimento-cielo-altri.json
 -rw-r--r--   1 runner  wheel    14119 Dec 29 19:59 censimento-cielo-cerchi.json
@@ -36,7 +36,7 @@ drwxrwxrwt  17 root    wheel      544 Dec 29 19:53 ..
 -rw-r--r--   1 runner  wheel    17051 Dec 29 20:06 censimento-cielo-venti.json
 -rw-r--r--   1 runner  wheel    16352 Dec 29 19:59 censimento-cielo-x.json
 -rw-r--r--   1 runner  wheel    13301 Dec 29 19:55 censimento-cielo-zoom.json
--rw-r--r--   1 runner  wheel      115 Dec 29 20:18 cmd-1457.json
+-rw-r--r--   1 runner  wheel      115 Dec 29 20:19 cmd-1596.json
 -rw-r--r--   1 runner  wheel   233487 Dec 29 19:54 foto-cielo-1-aperto.jpg
 -rw-r--r--   1 runner  wheel   202318 Dec 29 20:00 foto-cielo-10-giorno.jpg
 -rw-r--r--   1 runner  wheel   203909 Dec 29 19:59 foto-cielo-11-segui.jpg
@@ -86,4 +86,4 @@ drwxrwxrwt  17 root    wheel      544 Dec 29 19:53 ..
 -rw-r--r--   1 runner  wheel   243253 Dec 29 20:10 foto-sordo-1.jpg
 -rw-r--r--   1 runner  wheel      179 Dec 29 19:53 prove.txt
 -rw-r--r--   1 runner  wheel      692 Dec 29 19:54 robot.log
--rw-r--r--   1 runner  wheel  1497732 Dec 29 20:18 spia.log
+-rw-r--r--   1 runner  wheel  1827920 Dec 29 20:19 spia.log
