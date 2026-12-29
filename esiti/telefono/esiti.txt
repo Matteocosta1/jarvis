@@ -1,0 +1,122 @@
+1421.4627 I regista partito
+1430.1944 E {"angoli":[2.3561944901923448,2.5446900494077322,2.7331856086231197,2.9216811678385071,3.1101767270538945,3.2986722862692819,3.7384952577718527,3.9269908169872401,4.1154863762026279,4.3039819354180153,4.4924774946334027,4.9323004661359739,5.1207960253513614,5.3092915845667488,5.4977871437821362,5.6862827029975236,6.1261056745000948,6.3146012337154822,6.5030967929308696,6.691592352146257,6.8800879113616444,7.0685834705770318,7.476990515543708,7.6654860747590954,7.8539816339744828,8.0424771931898711,8.2309727524052576],"bassa":[10,425,117,150],"chat":[611.5,754],"corona":[-4.8500000000000227,143.16666666666666,402.70000000000016,372],"dock":[209.66666666666666,83,172.33333333333329,34.333333333333329],"fasciaAlta":[359.85000000000008,119.16666666666666,38,105.18465914023201],"fasciaPagine":[0,385,64,230],"fila":[220.66666666666666,242.66666666666666,264.5,286.33333333333331,308.66666666666663,330.33333333333337,350.16666666666663,370.83333333333326],"lato":372,"nomi":["Diario","Confidente","Vitals","Sonno","Cuore","Trainer","Briefing","Meteo","Email","Messaggi","Spesa","Occhi","Cucina","Scanner","Shazam","Foto","Ricordi","Interprete","Browser","Serata","Telefono","LiDAR","Sentinella","Profiler","Wiretap","Satellite","Bea"],"prova":"geometria","schermo":[393,852],"sicura":[59,34],"sottoIcone":117.16666666666666}
+1431.1310 I prova cielo-corsa
+1446.8454 E {"a-mano":true,"agganciato":"Orione","apertura-ms":7361,"bussola":false,"dalla-frase-ms":3812,"frase":"guarda il cielo","ok":true,"presa":true,"prova":"cielo-apre"}
+1447.0013 V [seguito] Orione, Sir. Le tre stelle in fila sono la sua cintura.
+1451.2624 E {"giu":[582.29999999999995,561.29999999999995,570.70000000000005,582.10000000000002,582.29999999999995],"ok":false,"prova":"cielo-mossa","ripreso":[555.5,509.69999999999999,482.5,479.30000000000001],"su":[582.29999999999995]}
+1458.0434 E {"chiuso":582.29999999999995,"ok":true,"prova":"cielo-corsa-riacceso","riaperti":[529.29999999999995,529.29999999999995,529.29999999999995,529.29999999999995],"su":4,"volta":0,"vuoti":0}
+1466.0110 E {"chiuso":582.29999999999995,"ok":true,"prova":"cielo-corsa-riacceso","riaperti":[529.29999999999995,529.29999999999995,529.29999999999995,529.29999999999995],"su":4,"volta":1,"vuoti":0}
+1473.9831 E {"chiuso":582.29999999999995,"ok":true,"prova":"cielo-corsa-riacceso","riaperti":[529.29999999999995,529.29999999999995,529.29999999999995,529.29999999999995],"su":4,"volta":2,"vuoti":0}
+1482.0772 E {"chiuso":582.29999999999995,"ok":true,"prova":"cielo-corsa-riacceso","riaperti":[529.29999999999995,529.29999999999995,529.29999999999995,529.29999999999995],"su":4,"volta":3,"vuoti":0}
+1489.9827 E {"chiuso":582.29999999999995,"ok":true,"prova":"cielo-corsa-riacceso","riaperti":[529.29999999999995,529.29999999999995,529.29999999999995,529.29999999999995],"su":4,"volta":4,"vuoti":0}
+1497.9718 E {"chiuso":582.29999999999995,"ok":true,"prova":"cielo-corsa-riacceso","riaperti":[529.29999999999995,529.29999999999995,529.29999999999995,529.29999999999995],"su":4,"volta":5,"vuoti":0}
+1506.1818 E {"chiuso":582.29999999999995,"ok":true,"prova":"cielo-corsa-riacceso","riaperti":[529.29999999999995,529.29999999999995,529.29999999999995,529.29999999999995],"su":4,"volta":6,"vuoti":0}
+1514.2266 E {"chiuso":582.29999999999995,"ok":true,"prova":"cielo-corsa-riacceso","riaperti":[529.29999999999995,529.29999999999995,529.29999999999995,529.29999999999995],"su":4,"volta":7,"vuoti":0}
+1514.2416 E {"atteso-ms":16.670000000000002,"fotogrammi":2138,"fra-uno-e-l-altro-99-ms":101.31999999999999,"fra-uno-e-l-altro-meta-ms":16.670000000000002,"lavoro-99-ms":6.9000000000000004,"lavoro-max-ms":11.029999999999999,"lavoro-meta-ms":1.5700000000000001,"ok":true,"prova":"cielo-lavoro-corsa"}
+1515.4542 E {"chiusa-ms":206,"come":"tutto insieme","fermo-ms":206,"ok":true,"prova":"cielo-chiusura","spento-ms":993}
+1515.8689 I finita cielo-corsa in 84.7 s, fotogrammi 3210
+1515.8693 I prova cielo-fine
+1517.9463 E {"a-mano":true,"agganciato":"Orione","apertura-ms":784,"bussola":false,"dalla-frase-ms":1291,"frase":"guarda il cielo","ok":true,"presa":true,"prova":"cielo-apre"}
+1517.9881 V [seguito] Orione, Sir. Le tre stelle in fila sono la sua cintura.
+1521.3459 E {"chiesta":[120,0],"fatta":[109.8,2.3999999999999999],"in":0.34999999999999998,"ok":true,"prova":"cielo-trascina"}
+1522.8555 E {"chiesta":[-120,0],"fatta":[-110.09999999999999,0.80000000000000004],"in":0.34999999999999998,"ok":true,"prova":"cielo-trascina"}
+1526.7066 E {"chiesta":[0,90],"fatta":[-0.20000000000000001,79.599999999999994],"in":0.34999999999999998,"ok":true,"prova":"cielo-trascina"}
+1528.2172 E {"chiesta":[0,-90],"fatta":[-0.10000000000000001,-80],"in":0.34999999999999998,"ok":true,"prova":"cielo-trascina"}
+1529.5475 E {"chiesta":[80,60],"fatta":[71.099999999999994,55.200000000000003],"in":0.25,"ok":true,"prova":"cielo-trascina"}
+1531.6620 E {"chiesta":[-150,-40],"fatta":[-140.90000000000001,-36.600000000000001],"in":0.59999999999999998,"ok":true,"prova":"cielo-trascina"}
+1532.9660 E {"chiesta":[30,0],"fatta":[20,0.40000000000000002],"in":0.20000000000000001,"ok":true,"prova":"cielo-trascina"}
+1534.2920 E {"chiesta":[0,-25],"fatta":[-0,-15],"in":0.20000000000000001,"ok":true,"prova":"cielo-trascina"}
+1535.4810 E {"chiesta":[170,10],"fatta":[159.30000000000001,12.9],"in":0.12,"ok":true,"prova":"cielo-trascina"}
+1539.2815 E {"col-dito":40.5,"ok":true,"poi-fermo":true,"prova":"cielo-lancio","scivola":15.6,"verso":-1}
+1543.0959 E {"col-dito":44.399999999999999,"ok":true,"poi-fermo":true,"prova":"cielo-lancio","scivola":14.4,"verso":1}
+1545.0434 E {"ancora":0,"ok":true,"prova":"cielo-ferma"}
+1550.1959 E {"alzo":-12,"ok":true,"prova":"cielo-limite","verso":"in basso"}
+1554.5806 E {"alzo":89,"ok":true,"prova":"cielo-limite","verso":"in alto"}
+1561.4815 E {"comando-acceso":false,"davanti":"Occhi","fermo":true,"fotogrammi-dopo":36,"fotogrammi-prima":2034,"in-pausa":true,"ok":true,"prova":"cielo-dietro","torna-ms":375}
+1563.8204 E {"chiusa-ms":168,"come":"a voce","fermo-ms":168,"ok":true,"prova":"cielo-chiusura","spento-ms":973}
+1565.9082 E {"a-mano":true,"agganciato":"Orione","apertura-ms":814,"bussola":false,"dalla-frase-ms":1271,"frase":"guarda il cielo","ok":true,"presa":true,"prova":"cielo-riapre-1"}
+1565.9126 V [seguito] Orione, Sir. Le tre stelle in fila sono la sua cintura.
+1572.4662 E {"a-mano":true,"agganciato":"Orione","apertura-ms":724,"bussola":false,"dalla-frase-ms":1137,"frase":"dov'è Giove?","ok":true,"presa":true,"prova":"cielo-riapre-2"}
+1573.2426 V [seguito] Ecco Giove, Sir, nel Leone.
+1575.6791 E {"acceso":true,"agganciato":"Giove","occhi-aperti":true,"ok":true,"prova":"cielo-riapre"}
+1575.6805 E {"ms":0,"ok":true,"prova":"cielo-in-memoria"}
+1576.8914 E {"chiusa-ms":129,"come":"tutto insieme","fermo-ms":355,"ok":false,"prova":"cielo-chiusura","spento-ms":784}
+1581.0800 E {"acceso":false,"comando":false,"ok":true,"prova":"cielo-chiuso-di-corsa","resta":false,"schermo-sveglio":false}
+1584.4297 E {"a-mano":true,"agganciato":"Orione","apertura-ms":683,"bussola":false,"dalla-frase-ms":1045,"frase":"mostrami i pianeti","ok":true,"presa":true,"prova":"cielo-apre-3"}
+1584.4972 V [seguito] Adesso in cielo, Sir: Giove e Saturno.
+1587.4301 E {"chiusa-ms":0,"come":"dalla X","fermo-ms":120,"ok":true,"prova":"cielo-chiusura","spento-ms":0}
+1589.1137 E {"a-mano":true,"agganciato":"Orione","apertura-ms":594,"bussola":false,"dalla-frase-ms":1088,"frase":"dov'è Saturno?","ok":true,"presa":true,"prova":"cielo-apre-4"}
+1589.3646 E {"atteso-ms":16.670000000000002,"fotogrammi":2523,"fra-uno-e-l-altro-99-ms":100.05,"fra-uno-e-l-altro-meta-ms":16.670000000000002,"lavoro-99-ms":9.0299999999999994,"lavoro-max-ms":20.789999999999999,"lavoro-meta-ms":3.0800000000000001,"ok":true,"prova":"cielo-lavoro-fine"}
+1589.9052 V [seguito] Ecco Saturno, Sir, nella Balena.
+1590.5753 E {"chiusa-ms":128,"come":"tutto insieme","fermo-ms":128,"ok":true,"prova":"cielo-chiusura","spento-ms":886}
+1590.9940 I finita cielo-fine in 75.1 s, fotogrammi 6260
+1590.9948 I prova cielo-fuori
+1592.7613 E {"a-mano":true,"agganciato":"Orione","apertura-ms":558,"bussola":false,"dalla-frase-ms":1206,"frase":"guarda il cielo","ok":true,"presa":true,"prova":"cielo-apre"}
+1592.8012 V [seguito] Orione, Sir. Le tre stelle in fila sono la sua cintura.
+1602.6159 E {"agganciato":"Betelgeuse","fermato":true,"fotogrammi-dopo":56,"girato":12.699999999999999,"giro":0,"ok":true,"pannello":false,"prima":"Betelgeuse","prova":"cielo-fuori-e-dentro","schermo-sveglio":true,"torna-ms":544}
+1610.8818 E {"agganciato":"-","fermato":true,"fotogrammi-dopo":35,"girato":12.699999999999999,"giro":1,"ok":true,"pannello":true,"prima":"-","prova":"cielo-fuori-e-dentro","schermo-sveglio":true,"torna-ms":917}
+1622.5238 E {"agganciato":"Betelgeuse","fermato":true,"fotogrammi-dopo":49,"girato":12.699999999999999,"giro":2,"ok":true,"pannello":false,"prima":"Betelgeuse","prova":"cielo-fuori-e-dentro","schermo-sveglio":true,"torna-ms":414}
+1624.7603 V [seguito] Ecco Orione, Sir.
+1625.3617 E {"agganciato":"Orione","fermo-max-ms":79,"ms":512,"ok":true,"prova":"cielo-poca-memoria"}
+1625.9538 E {"atteso-ms":16.670000000000002,"fotogrammi":954,"fra-uno-e-l-altro-99-ms":69.579999999999998,"fra-uno-e-l-altro-meta-ms":16.670000000000002,"lavoro-99-ms":6.2800000000000002,"lavoro-max-ms":23.5,"lavoro-meta-ms":1.53,"ok":true,"prova":"cielo-lavoro-fuori"}
+1627.1597 E {"chiusa-ms":255,"come":"tutto insieme","fermo-ms":255,"ok":true,"prova":"cielo-chiusura","spento-ms":1023}
+1627.5802 I finita cielo-fuori in 36.6 s, fotogrammi 7725
+1627.5805 I prova cielo-altri
+1629.2571 E {"a-mano":true,"agganciato":"Orione","apertura-ms":586,"bussola":false,"dalla-frase-ms":1089,"frase":"guarda il cielo","ok":true,"presa":true,"prova":"cielo-apre"}
+1629.2958 V [seguito] Orione, Sir. Le tre stelle in fila sono la sua cintura.
+1633.5964 E {"acceso":true,"cerchio":"Flash","detto":["Qui la fotocamera non c'è, Sir."],"fermo-max-ms":150,"ok":true,"prova":"cielo-altri-cerchi"}
+1635.8174 E {"acceso":true,"cerchio":"Etichette","detto":["Qui la fotocamera non c'è, Sir."],"fermo-max-ms":202,"ok":true,"prova":"cielo-altri-cerchi"}
+1638.0454 E {"acceso":true,"cerchio":"Ologramma","detto":["Qui la fotocamera non c'è, Sir."],"fermo-max-ms":133,"ok":true,"prova":"cielo-altri-cerchi"}
+1640.6810 E {"acceso":true,"cerchio":"Cerca","detto":["Qui la fotocamera non c'è, Sir."],"fermo-max-ms":183,"ok":true,"prova":"cielo-altri-cerchi"}
+1643.2803 E {"acceso":true,"cerchio":"Manda allo Studio","detto":["Qui la fotocamera non c'è, Sir."],"fermo-max-ms":166,"ok":true,"prova":"cielo-altri-cerchi"}
+1646.0452 E {"acceso":true,"cerchio":"Aereo","detto":["Qui la fotocamera non c'è, Sir."],"fermo-max-ms":328,"ok":false,"prova":"cielo-altri-cerchi"}
+1661.2168 V [seguito] Ecco Saturno, Sir, nella Balena.
+1661.2177 E {"acceso":true,"detto":"Ecco Saturno, Sir, nella Balena.","fermo-max-ms":471,"ok":false,"presa":true,"prova":"cielo-senza-rete","ultimo-messaggio":"Non raggiungo il mio cervello, Sir: la rete c'è ma non mi fa passare. Riprovi tra un momento."}
+1661.7731 E {"atteso-ms":16.670000000000002,"fotogrammi":1596,"fra-uno-e-l-altro-99-ms":75.930000000000007,"fra-uno-e-l-altro-meta-ms":16.670000000000002,"lavoro-99-ms":6.2199999999999998,"lavoro-max-ms":8.3699999999999992,"lavoro-meta-ms":2.7799999999999998,"ok":true,"prova":"cielo-lavoro-altri"}
+1662.9837 E {"chiusa-ms":150,"come":"tutto insieme","fermo-ms":150,"ok":true,"prova":"cielo-chiusura","spento-ms":899}
+1663.4049 I finita cielo-altri in 35.8 s, fotogrammi 9500
+1663.4052 I prova cielo-tasti
+1665.7650 E {"a-mano":true,"agganciato":"Orione","apertura-ms":819,"bussola":false,"dalla-frase-ms":1539,"frase":"guarda il cielo","ok":true,"presa":true,"prova":"cielo-apre"}
+1665.7664 V [seguito] Orione, Sir. Le tre stelle in fila sono la sua cintura.
+1668.9409 E {"cerchi":7,"cerchi-da":757.79999999999995,"cima":592.29999999999995,"dentro":true,"dove":"chiuso","ok":true,"prova":"cielo-posti","scheda-fino-a":336,"tasti":7,"ultima-cella":737.29999999999995}
+1669.7411 E {"ms":0,"ok":true,"prova":"cielo-tasto","tasto":"Stelle","voci":12}
+1671.0878 E {"cerchi":7,"cerchi-da":757.79999999999995,"cima":490.30000000000001,"dentro":true,"dove":"Stelle","ok":true,"prova":"cielo-posti","scheda-fino-a":336,"tasti":7,"ultima-cella":735.29999999999995}
+1671.0890 E {"dove":"Stelle","ok":true,"prova":"cielo-celle","senza-nome":[[11,764,44,44]]}
+1671.9594 E {"ms":0,"ok":true,"prova":"cielo-tasto","tasto":"Pianeti","voci":9}
+1673.3066 E {"cerchi":7,"cerchi-da":757.79999999999995,"cima":532.29999999999995,"dentro":true,"dove":"Pianeti","ok":true,"prova":"cielo-posti","scheda-fino-a":336,"tasti":7,"ultima-cella":735.29999999999995}
+1673.3072 E {"dove":"Pianeti","ok":true,"prova":"cielo-celle","senza-nome":[[11,764,44,44]]}
+1674.2302 E {"ms":137,"ok":true,"prova":"cielo-tasto","tasto":"Satelliti","voci":2}
+1676.2427 E {"cerchi":7,"cerchi-da":757.79999999999995,"cima":489.30000000000001,"dentro":true,"dove":"Satelliti","ok":true,"prova":"cielo-posti","scheda-fino-a":336,"tasti":7,"ultima-cella":734.29999999999995}
+1676.2440 E {"dove":"Satelliti","ok":true,"prova":"cielo-celle","senza-nome":[[11,764,44,44]]}
+1677.5740 E {"ms":0,"ok":true,"prova":"cielo-tasto","tasto":"Costellazioni","voci":21}
+1679.2284 E {"cerchi":7,"cerchi-da":757.79999999999995,"cima":489.30000000000001,"dentro":true,"dove":"Costellazioni","ok":true,"prova":"cielo-posti","scheda-fino-a":336,"tasti":7,"ultima-cella":734.29999999999995}
+1679.2294 E {"dove":"Costellazioni","ok":true,"prova":"cielo-celle","senza-nome":[[11,764,44,44]]}
+1680.1550 E {"ms":0,"ok":true,"prova":"cielo-tasto","tasto":"Eventi","voci":6}
+1681.3798 E {"cerchi":7,"cerchi-da":757.79999999999995,"cima":489.30000000000001,"dentro":true,"dove":"Eventi","ok":true,"prova":"cielo-posti","scheda-fino-a":336,"tasti":7,"ultima-cella":731.29999999999995}
+1681.3806 E {"dove":"Eventi","ok":true,"prova":"cielo-celle","senza-nome":[[11,764,44,44]]}
+1682.3467 E {"ms":126,"ok":true,"prova":"cielo-tasto","tasto":"Posizione","voci":0}
+1683.8778 E {"cerchi":7,"cerchi-da":757.79999999999995,"cima":535.70000000000005,"dentro":true,"dove":"Posizione","ok":true,"prova":"cielo-posti","scheda-fino-a":336,"tasti":7,"ultima-cella":610.70000000000005}
+1683.8791 E {"dove":"Posizione","ok":true,"prova":"cielo-celle","senza-nome":[[11,764,44,44]]}
+1684.6724 E {"ms":0,"ok":true,"prova":"cielo-tasto","tasto":"Mito","voci":0}
+1685.8341 E {"cerchi":7,"cerchi-da":757.79999999999995,"cima":539.29999999999995,"dentro":true,"dove":"Mito","ok":true,"prova":"cielo-posti","scheda-fino-a":336,"tasti":7,"ultima-cella":614.29999999999995}
+1685.8348 E {"dove":"Mito","ok":true,"prova":"cielo-celle","senza-nome":[[11,764,44,44]]}
+1686.5992 E {"ms":0,"ok":true,"prova":"cielo-richiude"}
+1689.1517 E {"giu-ms":0,"ok":true,"prova":"cielo-freccia","su-ms":0}
+1690.5799 E {"aperto":true,"ok":true,"pieno":"satelliti","prova":"cielo-corsa","tasto":"satelliti","voci":8}
+1692.6665 E {"agganciato":"Orione","aperto":true,"dove":"fra due tasti","ok":true,"prova":"cielo-spazi"}
+1693.6726 E {"agganciato":"Orione","aperto":true,"dove":"fra le due file","ok":true,"prova":"cielo-spazi"}
+1696.2085 E {"agganciato":"-","aperto":true,"dove":"sopra il primo","ok":false,"prova":"cielo-spazi"}
+1697.1689 E {"agganciato":"Orione","aperto":true,"dove":"accanto alla freccia","ok":true,"prova":"cielo-spazi"}
+1700.9219 E {"aperto":508.30000000000001,"attesa-ms":0,"chiuso":582.29999999999995,"ok":true,"prova":"cielo-di-corsa","riaperto":529.29999999999995,"richiuso":582.29999999999995}
+1703.1848 E {"aperto":525.70000000000005,"attesa-ms":10,"chiuso":582.29999999999995,"ok":true,"prova":"cielo-di-corsa","riaperto":529.29999999999995,"richiuso":582.29999999999995}
+1705.4016 E {"aperto":525.70000000000005,"attesa-ms":30,"chiuso":582.29999999999995,"ok":true,"prova":"cielo-di-corsa","riaperto":529.29999999999995,"richiuso":582.29999999999995}
+1707.6458 E {"aperto":525.70000000000005,"attesa-ms":60,"chiuso":582.29999999999995,"ok":true,"prova":"cielo-di-corsa","riaperto":529.29999999999995,"richiuso":582.29999999999995}
+1709.8808 E {"aperto":525.70000000000005,"attesa-ms":100,"chiuso":582.29999999999995,"ok":true,"prova":"cielo-di-corsa","riaperto":529.29999999999995,"richiuso":582.29999999999995}
+1712.1744 E {"aperto":525.70000000000005,"attesa-ms":140,"chiuso":582.29999999999995,"ok":true,"prova":"cielo-di-corsa","riaperto":529.29999999999995,"richiuso":582.29999999999995}
+1714.5416 E {"aperto":525.70000000000005,"attesa-ms":180,"chiuso":582.29999999999995,"ok":true,"prova":"cielo-di-corsa","riaperto":529.29999999999995,"richiuso":582.29999999999995}
+1716.8745 E {"aperto":525.70000000000005,"attesa-ms":240,"chiuso":582.29999999999995,"ok":true,"prova":"cielo-di-corsa","riaperto":529.29999999999995,"richiuso":582.29999999999995}
+1719.2249 E {"aperto":525.70000000000005,"attesa-ms":300,"chiuso":582.29999999999995,"ok":true,"prova":"cielo-di-corsa","riaperto":529.29999999999995,"richiuso":582.29999999999995}
+1719.2359 E {"atteso-ms":16.670000000000002,"fotogrammi":1533,"fra-uno-e-l-altro-99-ms":155.71000000000001,"fra-uno-e-l-altro-meta-ms":16.670000000000002,"lavoro-99-ms":7.6399999999999997,"lavoro-max-ms":30.399999999999999,"lavoro-meta-ms":2.8700000000000001,"ok":true,"prova":"cielo-lavoro-tasti"}
+1720.4405 E {"chiusa-ms":145,"come":"tutto insieme","fermo-ms":145,"ok":true,"prova":"cielo-chiusura","spento-ms":908}
+1720.8497 I finita cielo-tasti in 57.4 s, fotogrammi 11195
+1720.8509 I fine

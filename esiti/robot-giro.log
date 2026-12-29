@@ -1,0 +1,81 @@
+Command line invocation:
+    /Applications/Xcode_27.1.app/Contents/Developer/usr/bin/xcodebuild test-without-building -project robot/Dito.xcodeproj -scheme Dito -destination id=9B61908D-71F8-4FBA-B43F-D45AB2A870C1 -derivedDataPath ddRobot
+
+2026-12-29 20:51:56.748 xcodebuild[30641:82623] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+2026-12-29 20:52:04.599872+0000 Dito-Runner[31087:83832] [Default] Running tests...
+    t =      nans Interface orientation changed to Portrait
+Test Suite 'All tests' started at 2026-12-29 20:52:18.346.
+Test Suite 'Dito.xctest' started at 2026-12-29 20:52:18.352.
+Test Suite 'DitoRobot' started at 2026-12-29 20:52:18.352.
+Test Case '-[DitoRobot testRobot]' started.
+    t =     0.01s Start Test at 2026-12-29 20:52:18.364
+objc[31087]: Class UIAccessibilityLoaderWebShared is implemented in both /private/var/run/com.apple.security.cryptexd/mnt/com.apple.iPhoneOS.SimulatorRuntime-v24.2.8117.0.j95yOm/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 27.2.simruntime/Contents/Resources/RuntimeRoot/System/Library/AccessibilityBundles/WebCore.axbundle/WebCore (0x1063c4310) and /private/var/run/com.apple.security.cryptexd/mnt/com.apple.iPhoneOS.SimulatorRuntime-v24.2.8117.0.j95yOm/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 27.2.simruntime/Contents/Resources/RuntimeRoot/System/Library/AccessibilityBundles/WebKit.axbundle/WebKit (0x10682c398). This may cause spurious casting failures and mysterious crashes. One of the duplicates must be removed or renamed.
+    t =     0.84s Set Up
+    t =     0.97s Open it.discosizer.jarvis
+    t =     0.97s     Launch it.discosizer.jarvis
+    t =     7.97s         Setting up automation session
+    t =    16.69s Waiting 1.5s for Alert (First Match) to exist
+    t =    17.77s     Checking `Expect predicate `existsNoRetry == 1` for object Alert (First Match)`
+    t =    17.77s         Checking existence of `Alert (First Match)`
+    t =    18.01s Find the Alert (First Match)
+    t =    19.23s Waiting 0.8s for Alert (First Match) to exist
+    t =    20.04s     Checking existence of `Alert (First Match)`
+    t =    20.24s Collecting debug information to assist test failure triage
+    t =    20.24s     Requesting snapshot of accessibility hierarchy for app with pid 1424
+    t =    24.32s Waiting 1.5s for Alert (First Match) to exist
+    t =    25.35s     Checking `Expect predicate `existsNoRetry == 1` for object Alert (First Match)`
+    t =    25.36s         Checking existence of `Alert (First Match)`
+    t =    25.42s Find the Alert (First Match)
+    t =    26.43s Waiting 0.8s for Alert (First Match) to exist
+    t =    27.25s     Checking existence of `Alert (First Match)`
+    t =    27.46s Collecting debug information to assist test failure triage
+    t =    27.46s     Requesting snapshot of accessibility hierarchy for app with pid 1424
+    t =   158.70s Find the Application 'it.discosizer.jarvis'
+    t =   177.36s Find the Application 'it.discosizer.jarvis'
+    t =   187.01s Pressing Home button
+    t =   190.13s Open it.discosizer.jarvis
+    t =   190.17s     Activate it.discosizer.jarvis
+    t =   196.29s Pressing Home button
+    t =   199.46s Open it.discosizer.jarvis
+    t =   199.46s     Activate it.discosizer.jarvis
+    t =   203.96s Pressing Home button
+    t =   210.54s Open it.discosizer.jarvis
+    t =   210.55s     Activate it.discosizer.jarvis
+    t =   223.20s Find the Application 'it.discosizer.jarvis'
+    t =   225.51s Find the Application 'it.discosizer.jarvis'
+    t =   227.74s Find the Application 'it.discosizer.jarvis'
+    t =   230.24s Find the Application 'it.discosizer.jarvis'
+    t =   232.60s Find the Application 'it.discosizer.jarvis'
+    t =   235.55s Find the Application 'it.discosizer.jarvis'
+    t =   260.19s Find the Application 'it.discosizer.jarvis'
+    t =   262.31s Find the Application 'it.discosizer.jarvis'
+    t =   264.67s Find the Application 'it.discosizer.jarvis'
+    t =   267.22s Find the Application 'it.discosizer.jarvis'
+    t =   270.37s Find the Application 'it.discosizer.jarvis'
+    t =   272.66s Find the Application 'it.discosizer.jarvis'
+    t =   275.16s Find the Application 'it.discosizer.jarvis'
+    t =   277.21s Find the Application 'it.discosizer.jarvis'
+    t =   278.52s Find the Application 'it.discosizer.jarvis'
+    t =   280.26s Find the Application 'it.discosizer.jarvis'
+    t =   282.90s Find the Application 'it.discosizer.jarvis'
+    t =   313.67s Tear Down
+Test Case '-[DitoRobot testRobot]' passed (317.365 seconds).
+Test Suite 'DitoRobot' passed at 2026-12-29 20:57:35.732.
+	 Executed 1 test, with 0 failures (0 unexpected) in 317.365 (317.380) seconds
+Test Suite 'Dito.xctest' passed at 2026-12-29 20:57:35.751.
+	 Executed 1 test, with 0 failures (0 unexpected) in 317.365 (317.399) seconds
+Test Suite 'All tests' passed at 2026-12-29 20:57:35.752.
+	 Executed 1 test, with 0 failures (0 unexpected) in 317.365 (317.406) seconds
+2026-12-29 20:57:36.815 xcodebuild[30641:82623] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+2026-12-29 20:57:36.857 xcodebuild[30641:82623] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+2026-12-29 20:57:36.893 xcodebuild[30641:82623] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+2026-12-29 20:57:37.339 xcodebuild[30641:82623] [MT] IDETestOperationsObserverDebug: 342.770 elapsed -- Testing started completed.
+2026-12-29 20:57:37.339 xcodebuild[30641:82623] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-29 20:57:37.339 xcodebuild[30641:82623] [MT] IDETestOperationsObserverDebug: 342.770 sec, +342.770 sec -- end
+
+Test session results, code coverage, and logs:
+	/Users/runner/work/jarvis/jarvis/ddRobot/Logs/Test/Test-Dito-2026.12.29_20-51-54-+0000.xcresult
+
+** TEST EXECUTE SUCCEEDED **
+
+Testing started
