@@ -940,3 +940,26 @@
 2971.3298 E {"conClick":0,"dx":11,"dy":0,"fatto":"apri","leggeri":1,"prova":"tasti-alta","tasto":"apri"}
 2972.8452 E {"conClick":0,"dx":0,"dy":-16,"fatto":"apri","leggeri":1,"prova":"tasti-alta","tasto":"apri"}
 2974.3419 E {"conClick":0,"dx":0,"dy":13,"fatto":"apri","leggeri":1,"prova":"tasti-alta","tasto":"apri"}
+2986.3491 E {"conClick":0,"dove":"sos","leggeri":1,"prova":"tocco-leggero","rett":[16,598.70000000000005,361,70]}
+2998.8585 E {"conClick":0,"dove":"mail","leggeri":1,"prova":"tocco-leggero","rett":[201.69999999999999,656,175.30000000000001,48]}
+3005.7208 E {"conClick":0,"dove":"CHIAMA BEA","fatto":"apre tel","leggeri":1,"prova":"tocco-leggero","rett":[24,569.29999999999995,345,60]}
+3007.8037 E {"conClick":0,"dove":"PORTAMI DA LEI","fatto":"apre https","leggeri":1,"prova":"tocco-leggero","rett":[24,651.29999999999995,345,60]}
+3009.6722 E {"conClick":0,"dove":"Chiama il 112","fatto":"","leggeri":1,"prova":"tocco-leggero","rett":[71.700000000000003,733.29999999999995,249.69999999999999,15.699999999999999]}
+3015.1834 E {"conClick":0,"dove":"reattore piccolo","dx":-8,"leggeri":1,"prova":"tocco-leggero","rett":[213.30000000000001,89.299999999999997,19.5,19.5],"tastiera":false}
+3019.1450 E {"conClick":0,"dove":"reattore piccolo","dx":0,"leggeri":1,"prova":"tocco-leggero","rett":[213.30000000000001,89.299999999999997,19.5,19.5],"tastiera":false}
+3023.0769 E {"conClick":0,"dove":"reattore piccolo","dx":8,"leggeri":1,"prova":"tocco-leggero","rett":[213.30000000000001,89.299999999999997,19.5,19.5],"tastiera":true}
+3029.6448 E {"conClick":0,"dove":"Apri la pagina","leggeri":1,"prova":"tocco-leggero","rett":[20,63,36,36]}
+3030.2769 I finita tasti in 120.2 s, fotogrammi 95707
+3030.2772 I prova pagina
+3034.2607 E {"modo":"normale","prova":"pagina-bordo","scorre":317.33333333333331,"sezioni":1,"tocco":"riga6","x":2}
+3035.5997 E {"modo":"normale","prova":"pagina-bordo","scorre":276.33333333333331,"sezioni":1,"tocco":"riga6","x":6}
+3036.9328 E {"modo":"normale","prova":"pagina-bordo","scorre":341,"sezioni":1,"tocco":"riga6","x":10}
+3038.2620 E {"modo":"normale","prova":"pagina-bordo","scorre":333,"sezioni":1,"tocco":"riga6","x":14}
+3039.5570 E {"modo":"normale","prova":"pagina-bordo","scorre":333,"sezioni":1,"tocco":"riga6","x":18}
+3040.8674 E {"modo":"normale","prova":"pagina-bordo","scorre":333,"sezioni":1,"tocco":"riga6","x":21}
+3042.1871 E {"modo":"normale","prova":"pagina-bordo","scorre":346,"sezioni":1,"tocco":"riga6","x":26}
+3043.5111 E {"modo":"normale","prova":"pagina-bordo","scorre":333,"sezioni":1,"tocco":"riga6","x":100}
+3044.8048 E {"modo":"normale","prova":"pagina-bordo","scorre":341.66666666666669,"sezioni":1,"tocco":"riga6","x":367}
+3046.1225 E {"modo":"normale","prova":"pagina-bordo","scorre":342.33333333333331,"sezioni":1,"tocco":"riga6","x":372}
+3047.4794 E {"modo":"normale","prova":"pagina-bordo","scorre":345,"sezioni":1,"tocco":"riga6","x":375}
+3048.8048 E {"modo":"normale","prova":"pagina-bordo","scorre":332.66666666666669,"sezioni":1,"tocco":"riga6","x":379}
