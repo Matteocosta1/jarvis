@@ -117,6 +117,7 @@ struct IconaSocial: View {
 struct TastoOcchiStudio: View {
     /// 26 ott (deciso dal signore): STUDIO si accende da solo, senza ETICHETTE né OLOGRAMMA; acceso, lo scatto va allo Studio.
     var acceso = false
+    var stretto = false                                    // 29 dic: con CIELO le icone sono otto (TastoOcchi)
     let azione: () -> Void
     var body: some View {
         Button(action: azione) {
@@ -128,10 +129,10 @@ struct TastoOcchiStudio: View {
                     .background(Circle().fill(acceso ? Color.ciano : Color.black.opacity(0.5)))
                     .overlay(Circle().stroke(Color.ciano.opacity(0.55), lineWidth: 1))
                     .shadow(color: Color.ciano.opacity(acceso ? 0.65 : 0), radius: 7)
-                Text("STUDIO").font(.system(size: 8, weight: .bold, design: .monospaced)).tracking(0.5)
+                Text("STUDIO").font(.system(size: stretto ? 7 : 8, weight: .bold, design: .monospaced)).tracking(stretto ? 0.2 : 0.5)
                     .foregroundStyle(acceso ? Color.ciano : Color.ciano.opacity(0.7))
             }
-            .frame(width: 46)
+            .frame(width: stretto ? 44 : 46)
             .animation(.easeOut(duration: 0.2), value: acceso)
         }
         .buttonStyle(StileStark())

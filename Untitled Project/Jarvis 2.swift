@@ -638,6 +638,7 @@ final class Jarvis: NSObject, ObservableObject {
             return max(self.inizioUltimaFrase ?? .distantPast, self.messaggi.last(where: { $0.ruolo == "user" })?.data ?? .distantPast)
         }
         OcchiAperti.parla = { [weak self] frase in self?.annuncia(frase) }   // build 23: la voce dagli Occhi («Ecco cosa ho trovato, Sir.»)
+        OcchiAperti.racconta = { [weak self] frase in self?.annunciaConSeguito(frase) }      // 29 dic · CIELO: «quanto è lontana?» subito dopo vale senza «Jarvis»
         // 14 nov · L'INIZIATIVA (Iniziativa.swift): gli impegni e i messaggi detti prima che li chieda, solo quando non disturba
         Iniziativa.condivisa.parla = { [weak self] frase in self?.annunciaConSeguito(frase) }
         Iniziativa.condivisa.libero = { [weak self] urgente in self?.puoDireDaSolo(urgente: urgente) ?? false }
@@ -1317,7 +1318,8 @@ final class Jarvis: NSObject, ObservableObject {
         // 13.9 (22) (il signore, 28 nov 08:44: «cosa vedi dice sempre la stessa cosa»): con gli Occhi manuali aperti anche «cosa vedi?»,
         // «cosa sto guardando?», «cos'è questo?» scattano e partono con la foto nuova (prima andavano al cervello senza foto, e lui
         // rispondeva sulla foto di prima)
-        let vista = !(occhi?.cucina ?? true) && Jarvis.chiedeVista(frase)
+        // 29 dic · CIELO: col cielo acceso «cosa sto guardando?» e «cos'è quella?» sono per lui: dice cosa ha agganciato, senza foto
+        let vista = !(occhi?.cucina ?? true) && !ComandoCielo.acceso && Jarvis.chiedeVista(frase)
         if let o = occhi, let scatta = OcchiAperti.scatta, o.cucina || Jarvis.chiedeScatto(frase) || vista {
             let detta = Jarvis.togliRichiamo(frase).0
             let domanda = o.cucina || vista && !Jarvis.chiedeScatto(frase) ? detta : Jarvis.senzaScatta(detta)
@@ -1923,6 +1925,10 @@ final class Jarvis: NSObject, ObservableObject {
             annuncia("La ricerca degli aerei è già spenta, Sir.")
             return
         }
+        if case .cielo(.spegni, _) = c {                         // 29 dic · CIELO: lo stesso
+            annuncia("Il cielo è già chiuso, Sir.")
+            return
+        }
         if let r = c.risposta ?? c.annuncioApertura ?? Reparto.occhi.annuncio { annuncia(r) }
         guardaManuale(iniziale: c, aVoce: true)
     }
@@ -2080,6 +2086,7 @@ final class Jarvis: NSObject, ObservableObject {
             case .social?: o.manda = "social"
             case .aereo(let p, let f)?: o.aereo = (p: p, frase: f)     // MARK X · AEREO: aperti, cercano e agganciano
             case .raggiX(let p)?: o.raggiX = p == "SELFIE" ? .selfie : .corpo   // 15.0 (23) · X-RAY: aperti coi raggi X già accesi (30: di base CORPO)
+            case .cielo(let q, let f)?: o.cielo = (c: q, frase: f)              // 29 dic · CIELO: aperti col cielo, poi rispondono
             default: break
             }
             occhi = o

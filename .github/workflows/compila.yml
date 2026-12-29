@@ -65,6 +65,21 @@ jobs:
           { echo "## Prove del palco"; echo '```'; tail -130 prove-palco.log; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
           exit $esito
 
+      - name: Prove del cielo
+        # 29 dic: CIELO negli Occhi, sul codice vero (Untitled Project/Cielo): dove stanno gli astri contro un'altra libreria, i limiti, la mano finta
+        # e il programma della scheda grafica, compilato e fotografato (le fotografie stanno nel registro da scaricare)
+        if: always()
+        run: |
+          set -o pipefail
+          esito=0
+          Q="Untitled Project/Cielo"
+          xcrun clang -O2 -w -c "$Q/astronomy.c" -o astronomia.o 2>&1 | tee prove-cielo.log || esito=1
+          xcrun swiftc -swift-version 5 -O -wmo -parse-as-library -import-objc-header "$Q/Cielo-Ponte.h" "$Q"/Cielo{Conti,Parole,Scena,Luce,Ologramma,Grafica}.swift \
+            .github/prove/cielo/*.swift astronomia.o -o prova-cielo 2>&1 | tee -a prove-cielo.log || esito=1
+          if [ "$esito" = "0" ]; then ./prova-cielo . foto-cielo 2>&1 | tee -a prove-cielo.log || esito=1; fi
+          { echo "## Prove del cielo"; echo '```'; tail -80 prove-cielo.log; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+          exit $esito
+
       - name: Compila
         if: always()
         run: |
@@ -111,4 +126,6 @@ jobs:
           path: |
             build.log
             problemi.txt
+            prove-cielo.log
+            foto-cielo
           retention-days: 7

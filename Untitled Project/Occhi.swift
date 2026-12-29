@@ -22,6 +22,8 @@ enum OcchiAperti {
     static var stark: ((ComandoOcchi) -> Bool)?
     /// Build 23: la voce di JARVIS dagli Occhi («Ecco cosa ho trovato, Sir.»): la imposta Jarvis.
     static var parla: ((String) -> Void)?
+    /// 29 dic · CIELO: la risposta a una domanda sul cielo; per qualche secondo il seguito («quanto è lontana?») vale senza «Jarvis».
+    static var racconta: ((String) -> Void)?
     /// 13.9 (21–22): gli Occhi manuali restano aperti e consegnano qui ogni foto (la imposta Jarvis: la manda a JARVIS con la
     /// frase detta e la mette fra le FOTO da scegliere).
     static var consegna: (([Data]) -> Void)?
@@ -89,6 +91,8 @@ struct Occhiata: Identifiable {
     var frontale = false
     /// 15.0 (23) · X-RAY (mockup approvato il 15 dic): aperti a voce coi raggi X già accesi (SELFIE o CORPO).
     var raggiX: ModoRaggiX? = nil
+    /// 29 dic · CIELO, aperti a voce: il comando sul cielo e la frase detta («che stella è quella?», «cosa si vede stanotte?»).
+    var cielo: (c: ComandoCielo, frase: String)? = nil
 }
 
 struct Occhi: View {
@@ -112,6 +116,8 @@ struct Occhi: View {
     var recSecondi: Double? = nil
     /// 15.0 (23) · X-RAY: aperti a voce coi raggi X («Jarvis, X-ray», «X-ray del corpo»), mezzo secondo dopo l'apertura (come il mockup).
     var raggiXIniziale: ModoRaggiX? = nil
+    /// 29 dic · CIELO: aperti a voce col cielo («Jarvis, guarda il cielo», «dov'è Giove?»). La fotocamera qui può anche mancare.
+    var cieloIniziale: (c: ComandoCielo, frase: String)? = nil
     /// Le foto scattate: una, oppure i fotogrammi del giro. Vuoto = chiuso senza scattare.
     let fine: ([Data]) -> Void
 
@@ -190,6 +196,11 @@ struct Occhi: View {
     @State private var raggiXVista = false
     @State private var genRaggiX = 0
     @State private var pannelloRaggiX: CGRect = .zero
+    /// 29 dic · CIELO (cartella Cielo): il cielo vero sopra la ripresa, con la bussola o col dito. `fondoCielo`: dove finisce il suo
+    /// pannello, sopra i cerchi. `senzaCamera`: chiesto a voce dove la fotocamera non c'è (Mac) o non è permessa: si gira a mano e basta.
+    @StateObject private var stelle = RegiaCielo()
+    @State private var fondoCielo: CGFloat = 0
+    @State private var senzaCamera = false
     /// MARK XI: gli Occhi sono dietro un'altra sezione (la fotocamera è ferma). Spenti lì i raggi X, la fotocamera si riaccende
     /// solo quando tornano davanti.
     @State private var dietroOra = false
@@ -198,6 +209,27 @@ struct Occhi: View {
     /// X-RAY c'è dove ARKit segue il viso o il corpo (non sul Mac): solo negli Occhi manuali.
     private var raggiDisponibili: Bool { manualeStark && SupportoRaggiX.almenoUno }
     private var occupato: Bool { scattando || registrando }
+    /// Il modo scritto sotto il titolo.
+    private var modoDetto: String {
+        if cucina { return video ? "GIRO DEL FRIGO" : Occhi.richiesteCucina[min(modoCucina, 2)] }
+        if recSecondi != nil { return "VIDEO" }
+        if video { return "GIRO" }
+        if automatico { return "AUTOMATICO" }
+        return raggiX ? "RAGGI X" : stelle.acceso ? "CIELO" : "MANUALE"
+    }
+    /// Senza bussola lo zoom è solo del cielo: la fotocamera non c'entra.
+    private var zoomDelCielo: Bool { stelle.acceso && !stelle.conBussola }
+    /// Quanto può essere alto quello che si apre nel pannello di CIELO: quattro righe, e mai sopra la scheda (10 punti sotto).
+    private var spazioCielo: CGFloat {
+        guard fondoCielo > 0 else { return 164 }
+        let scheda: CGFloat = CGFloat(ScenaCielo.scheda.y + ScenaCielo.scheda.h), libero: CGFloat = fondoCielo - scheda - 101
+        return max(104, min(164, libero))
+    }
+    /// Quanto spazio fra un'icona e l'altra: con i raggi X sono otto (larghe 44), se no sette (larghe 46).
+    private var passoIcone: CGFloat {
+        let largo: CGFloat = stark.schermo.width - 40
+        return raggiDisponibili ? max(0, min(5, (largo - 352) / 7)) : max(2, min(5, (largo - 322) / 6))
+    }
 
     var body: some View {
         ZStack {
@@ -229,7 +261,7 @@ struct Occhi: View {
             }
             if !cucina {
                 // build 23: il riconoscimento (Occhi manuali) e la freccia della GUIDA di SATELLITE, se è in corso
-                RiconoscimentoHUD(stato: stark, manuale: manualeStark && agganciato && !cambiando && !raggiX, riservati: Array(riservati.values), guida: guida.stato)
+                RiconoscimentoHUD(stato: stark, manuale: manualeStark && agganciato && !cambiando && !raggiX && !stelle.acceso, riservati: Array(riservati.values), guida: guida.stato)
                     .ignoresSafeArea()
                     .allowsHitTesting(false)
             }
@@ -240,6 +272,10 @@ struct Occhi: View {
                     Suoni.riuscito()
                 }
                 .ignoresSafeArea()
+            }
+            if manualeStark, let r = stelle.risorse {
+                // 29 dic · CIELO: le stelle, le figure e i pianeti dove sono davvero (a mano coprono la ripresa) e la scheda con l'ologramma
+                CieloDegliOcchi(regia: stelle, risorse: r).transition(.opacity)
             }
             // decisione 26: negli Occhi MANUALE niente mirino (angoli, reticolo, riga di scansione), come il mockup 23;
             // l'automatico, il giro e la Cucina lo tengono
@@ -312,9 +348,7 @@ struct Occhi: View {
                         ZStack(alignment: .leading) {
                             Text(" ").hidden()
                             if agganciato {
-                                TestoCodice(testo: modoVisto ? (cucina ? (video ? "GIRO DEL FRIGO" : Occhi.richiesteCucina[min(modoCucina, 2)])
-                                                                       : (recSecondi != nil ? "VIDEO" : video ? "GIRO" : automatico ? "AUTOMATICO" : raggiX ? "RAGGI X" : "MANUALE"))
-                                                             : TestiCaricamento.di(cucina ? "Cucina" : "Occhi").uppercased())
+                                TestoCodice(testo: modoVisto ? modoDetto : TestiCaricamento.di(cucina ? "Cucina" : "Occhi").uppercased())
                             }
                         }
                         .font(.system(size: 9, weight: .semibold, design: .monospaced))
@@ -324,7 +358,9 @@ struct Occhi: View {
                             try? await Task.sleep(for: .milliseconds(1300))
                             modoVisto = true
                         }
-                        if manualeStark {
+                        if manualeStark && stelle.acceso {
+                            RigheCieloVista(righe: stelle.righe)            // 29 dic · CIELO: cosa è agganciato, dove si guarda
+                        } else if manualeStark {
                             // sotto OCCHI · MANUALE, piccolo, quello che vede (come i sistemi all'avvio)
                             RigheOcchi(righe: righeInfo)
                                 .animation(.easeOut(duration: 0.35), value: righeInfo.map(\.chiave))
@@ -385,29 +421,41 @@ struct Occhi: View {
                         .onDisappear { pannelloRaggiX = .zero; riservati["raggi"] = nil }
                         .transition(AnyTransition.opacity.combined(with: AnyTransition.offset(y: 8)))
                 }
+                if manualeStark && stelle.acceso {
+                    // 29 dic · CIELO: lo zoom, SEGUI e il pannello coi suoi tasti. I cerchi qui sotto restano sempre (il signore, 06:31:
+                    // «deve esserci sempre il modo di poter tornare indietro alle sezioni di occhi (i cerchi)»)
+                    ComandiCielo(regia: stelle, dati: stelle.pannello, massimo: spazioCielo, zoom: Group { if preselezioni.count > 1 { selettoreZoom } })
+                        .onGeometryChange(for: CGRect.self) { $0.frame(in: .global) } action: { r in
+                            if abs(r.maxY - fondoCielo) > 0.5 { fondoCielo = r.maxY }
+                            stelle.bordi(alto: Double((riservati["testa"]?.minY ?? 53) + 77), basso: Double(r.minY - 10))
+                        }
+                        .transition(AnyTransition.opacity.combined(with: AnyTransition.offset(y: 8)))
+                }
                 if manualeStark {
                     // le tre icone sopra lo zoom: ETICHETTE, OLOGRAMMA (si accendono e si spengono), CERCA (il solo bersaglio)
                     // 8 nov (il signore): cinque icone più piccole, 14 fra l'una e l'altra; AEREO sempre, l'ultima a destra
                     // 15.0 (23) · X-RAY, la settima: come il mockup le icone si stringono (5 punti fra l'una e l'altra; meno se non ci stanno).
                     // Le altre icone usano la fotocamera degli Occhi: con i raggi X accesi prima li spengono, poi fanno la loro cosa
-                    HStack(alignment: .top, spacing: raggiDisponibili ? max(2, min(5, (stark.schermo.width - 40 - 7 * 46) / 6)) : 14) {
+                    // 29 dic · CIELO, l'ultima a destra: con i raggi X sono otto, gli stessi cerchi solo più vicini (come il mockup)
+                    let otto: Bool = raggiDisponibili
+                    HStack(alignment: .top, spacing: passoIcone) {
                         // 4 dic · VIDEO (pagina «JARVIS · Video» v3): FLASH, la prima a sinistra: foto col flash, giro e video con la torcia
-                        TastoOcchi(tipo: .flash, titolo: "FLASH", acceso: flash) {
+                        TastoOcchi(tipo: .flash, titolo: "FLASH", acceso: flash, stretto: otto) {
                             Suoni.tocco(); conCamera { impostaFlash(!flash) }
                         }
-                        TastoOcchi(tipo: .etichette, titolo: "ETICHETTE", acceso: stark.eti) {
+                        TastoOcchi(tipo: .etichette, titolo: "ETICHETTE", acceso: stark.eti, stretto: otto) {
                             guard !occupato else { return }
                             Suoni.tocco(); conCamera { mettiEtichette(!stark.eti) }
                         }
-                        TastoOcchi(tipo: .ologramma, titolo: "OLOGRAMMA", acceso: stark.olo) {
+                        TastoOcchi(tipo: .ologramma, titolo: "OLOGRAMMA", acceso: stark.olo, stretto: otto) {
                             guard !occupato else { return }
                             Suoni.tocco(); conCamera { mettiOlogramma(!stark.olo) }
                         }
-                        TastoOcchi(tipo: .cerca, titolo: "CERCA", acceso: false) {
+                        TastoOcchi(tipo: .cerca, titolo: "CERCA", acceso: false, stretto: otto) {
                             guard !occupato else { return }
                             Suoni.tocco(); conCamera { cerca() }
                         }
-                        TastoOcchiStudio(acceso: modoStudio) {   // MARK X: STUDIO si accende; poi lo scatto va sul banco dello Studio
+                        TastoOcchiStudio(acceso: modoStudio, stretto: otto) {   // MARK X: STUDIO si accende; poi lo scatto va sul banco dello Studio
                             guard !occupato else { return }
                             Suoni.tocco()
                             conCamera {
@@ -416,7 +464,7 @@ struct Occhi: View {
                             }
                         }
                         // MARK X · AEREO: si accende e si spegne; 8 nov (il signore) sempre presente, dopo STUDIO (prima solo chiesto a voce)
-                        TastoOcchi(tipo: .aereo, titolo: "AEREO", acceso: cielo.acceso) {
+                        TastoOcchi(tipo: .aereo, titolo: "AEREO", acceso: cielo.acceso, stretto: otto) {
                             guard !occupato else { return }
                             Suoni.tocco()
                             conCamera {
@@ -427,20 +475,26 @@ struct Occhi: View {
                             // 15.0 (30) · X-RAY (il signore, 17 dic: «clicco x ray e la prima fotocamera… quella posteriore… prima passa a
                             // corpo poi se vuoi puoi selezionare selfie»): dall'icona si accendono sul CORPO (come il mockup); il pannello
                             // (o «guardami») passa al SELFIE
-                            TastoOcchi(tipo: .raggiX, titolo: "X-RAY", acceso: raggiX) {
+                            TastoOcchi(tipo: .raggiX, titolo: "X-RAY", acceso: raggiX, stretto: otto) {
                                 guard !occupato, !filmando, !cambiando else { return }
                                 Suoni.tocco()
                                 if raggiX { Task { await spegniRaggiX() } } else { _ = accendiRaggiX(.corpo) }
                             }
                         }
+                        // 29 dic · CIELO (il signore, 04:38: «metti la classica icona tonda con delle stelle, e rispetta il layout attuale»)
+                        TastoOcchi(tipo: .cielo, titolo: "CIELO", acceso: stelle.acceso, stretto: otto) {
+                            guard !occupato, !filmando, !cambiando else { return }
+                            Suoni.tocco()
+                            if stelle.acceso { stelle.spegni() } else { accendiCielo() }
+                        }
                     }
                     .onGeometryChange(for: CGRect.self) { $0.frame(in: .global) } action: { riservati["icone"] = $0 }
                 }
-                if !video && !davanti && agganciato && !raggiX && (preselezioni.count > 1 || zoomMassimo > 1.05) {
+                if !video && !davanti && agganciato && !raggiX && !stelle.acceso && (preselezioni.count > 1 || zoomMassimo > 1.05) {
                     selettoreZoom
                         .onGeometryChange(for: CGRect.self) { $0.frame(in: .global) } action: { riservati["zoom"] = $0 }
                 }
-                if !automatico && !video && !raggiX {
+                if !automatico && !video && !raggiX && !stelle.acceso && !senzaCamera {
                     HStack(spacing: 34) {
                         // selfie: si vede lei e chi c'è dietro
                         Button { Task { await giraFotocamera() } } label: {
@@ -546,13 +600,20 @@ struct Occhi: View {
         .task { await prepara() }
         .animation(.spring(duration: 0.45, bounce: 0.4), value: tastoAereo)
         .animation(.easeOut(duration: 0.3), value: cielo.foglio)
-        .onChange(of: zoom) { aggiornaCampo() }
+        .onChange(of: zoom) { if stelle.acceso { stelle.zoomato(Double(zoom)) } else { aggiornaCampo() } }
+        .onChange(of: zoomDelCielo) { _, suo in
+            // senza bussola lo zoom è solo del cielo (0,5 · 1 · 2 · 3); chiuso il cielo tornano quelli della fotocamera
+            if suo { preselezioni = [0.5, 1, 2, 3]; zoomMassimo = 8; zoom = 1 } else { leggiZoom(); motore.zoom(1, animato: false) }
+        }
+        .onChange(of: stelle.acceso) { _, si in if !si, senzaCamera { chiudiSenzaCamera() } }
+        .onChange(of: fotoAperte) { _, aperte in stelle.pausa(.foto, aperte) }        // sotto FOTO il cielo sta fermo
         // MARK XI: dietro la fotocamera si ferma (l'ultima immagine resta), davanti riparte col suo suono
-        .pausaDietro(ferma: { dietroOra = true; motore.ferma(); fonte = nil },  // 4 nov: anche la pagina della fonte (iOS) si chiude
+        .pausaDietro(ferma: { dietroOra = true; motore.ferma(); fonte = nil; stelle.pausa(.dietro, true) },  // 4 nov: anche la pagina della fonte (iOS) si chiude
                      riprendi: {
                          dietroOra = false
                          // 15.0 (23): con i raggi X la fotocamera è di ARKit (la sua sessione riprende da sé, VistaRaggiX)
-                         if !raggiX { motore.avvia(posizione: davanti ? .front : .back) { _ in } }
+                         if !raggiX && !senzaCamera { motore.avvia(posizione: davanti ? .front : .back) { _ in } }
+                         stelle.pausa(.dietro, false)
                          Suoni.aperturaCamera()
                      })
         .onChange(of: raggi.guasto) { _, g in
@@ -565,6 +626,7 @@ struct Occhi: View {
         }
         .onDisappear {
             cielo.spegni(); ComandoOcchi.aereoAgganciato = false
+            stelle.spegni()
             OcchiAperti.scatta = nil; OcchiAperti.giro = nil; OcchiAperti.comando = nil; OcchiAperti.stark = nil; OcchiAperti.apriFoto = nil
             OcchiAperti.raggiX = nil
             attesaREC?.cancel(); attesaREC = nil
@@ -616,9 +678,59 @@ struct Occhi: View {
         if raggiX { return raggi.righe }                        // 15.0 (23) · X-RAY: testa, mandibola, mano, corpo
         if !agganciato || occupato { return [("s", stato)] }
         if let avviso { return [("s", avviso)] }
+        if senzaCamera { return [("s", "FOTOCAMERA NON DISPONIBILE")] }
         if cielo.acceso { return cielo.righe() }
         if stark.eti || stark.olo, !stark.conti.isEmpty { return stark.conti }
         return [("s", "INQUADRI E SCATTI")]
+    }
+
+    // MARK: 29 dic · CIELO
+
+    /// Dall'icona: il cielo si apre e JARVIS dice cosa ha agganciato.
+    private func accendiCielo() {
+        Task {
+            guard await preparaCielo() else { return }
+            if await stelle.accendi() { stelle.presenta() }
+        }
+    }
+
+    /// A voce: se il cielo è spento prima lo accende, poi risponde.
+    private func comandoCielo(_ c: ComandoCielo, _ frase: String) {
+        if c == .spegni || stelle.acceso { stelle.comando(c, frase); return }
+        Task {
+            while cambiando && !chiuso { try? await Task.sleep(for: .milliseconds(100)) }      // un giro di fotocamera in corso: aspetta che finisca
+            guard await preparaCielo() else { return }
+            stelle.comando(c, frase)
+        }
+    }
+
+    /// Prima del cielo si chiude quello che c'è (raggi X, AEREO, il foglio di CERCA, etichette e ologramma) e la fotocamera torna quella
+    /// dietro. Poi si legge quanto vede, così le stelle stanno dove sono davvero.
+    private func preparaCielo() async -> Bool {
+        guard manualeStark, agganciato, !chiuso, !occupato, !filmando, !cambiando else { return false }
+        if raggiX { guard await spegniRaggiX() else { return false } }
+        if cielo.acceso { spegniAereo() }
+        if web != nil || cielo.foglio != nil {
+            withAnimation(.easeOut(duration: 0.25)) { web = nil; cielo.foglio = nil }
+            riservati["web"] = nil
+        }
+        if stark.eti { mettiEtichette(false) }
+        if stark.olo { mettiOlogramma(false) }
+        if davanti && !senzaCamera { await giraFotocamera(suono: false) }
+        guard !chiuso, agganciato else { return false }
+        let m = motore, z = Double(zoom)
+        if let c = await Task.detached(priority: .userInitiated, operation: { m.campoVisivo() }).value { stelle.fotocamera(campo: c, zoom: z) }
+        return !chiuso
+    }
+
+    /// Il cielo chiuso dove la fotocamera non c'è: come sempre, lo si legge e gli Occhi si chiudono.
+    private func chiudiSenzaCamera() {
+        guard !chiuso else { return }
+        Suoni.errore()
+        Task {
+            try? await Task.sleep(for: .seconds(2))
+            if !stelle.acceso { chiudi([]) }
+        }
     }
 
     // MARK: MARK X · AEREO
@@ -693,12 +805,13 @@ struct Occhi: View {
     /// chiesto («X-ray selfie», «guardami ai raggi X»).
     @discardableResult
     private func accendiRaggiX(_ chiesto: ModoRaggiX) -> Bool {
-        guard raggiDisponibili, agganciato, !chiuso, !occupato, !filmando, !cambiando else { return false }
+        guard raggiDisponibili, agganciato, !chiuso, !occupato, !filmando, !cambiando, !senzaCamera else { return false }
         let m: ModoRaggiX = chiesto == .corpo ? (SupportoRaggiX.corpo ? .corpo : .selfie) : (SupportoRaggiX.selfie ? .selfie : .corpo)
         if raggiX { cambiaModoRaggiX(m); return true }
         genRaggiX += 1
         let mio = genRaggiX
         if cielo.acceso { spegniAereo() }
+        if stelle.acceso { stelle.spegni() }
         if web != nil || cielo.foglio != nil {
             withAnimation(.easeOut(duration: 0.25)) { web = nil; cielo.foglio = nil }
             riservati["web"] = nil
@@ -767,7 +880,10 @@ struct Occhi: View {
 
     /// Le icone e i comandi che usano la fotocamera degli Occhi: coi raggi X accesi prima li spegne (la fotocamera torna),
     /// poi fa la cosa chiesta; senza raggi X la fa subito.
+    /// 29 dic · CIELO: anche il cielo si chiude prima (la fotocamera è già accesa sotto).
     private func conCamera(_ azione: @escaping @MainActor () -> Void) {
+        if senzaCamera { Suoni.errore(); OcchiAperti.parla?("Qui la fotocamera non c'è, Sir."); return }
+        if stelle.acceso { stelle.spegni() }
         guard raggiX else { azione(); return }
         Task { if await spegniRaggiX() { azione() } }
     }
@@ -1045,7 +1161,21 @@ struct Occhi: View {
 
     private func prepara() async {
         let inizio = Date()
-        guard await AVCaptureDevice.requestAccess(for: .video) else {
+        if manualeStark {
+            // 29 dic · CIELO: la voce e lo zoom sono quelli degli Occhi; le stelle si preparano qui dietro, così il tasto risponde subito
+            stelle.parla = { t, seguito in
+                if seguito, let f = OcchiAperti.racconta { f(t) } else { OcchiAperti.parla?(t) }
+            }
+            stelle.zoom = { Double(zoom) }
+            stelle.metteZoom = { imposta(CGFloat($0), animato: false) }
+            Task {
+                if cieloIniziale == nil { try? await Task.sleep(for: .milliseconds(1200)) }
+                if !chiuso { stelle.prepara() }
+            }
+        }
+        let soloCielo: Bool = manualeStark && cieloIniziale != nil
+        let permesso = await AVCaptureDevice.requestAccess(for: .video)
+        guard permesso || soloCielo else {
             stato = "ACCESSO NEGATO · IMPOSTAZIONI › JARVIS › FOTOCAMERA"
             Suoni.errore()
             try? await Task.sleep(for: .seconds(2.5))
@@ -1060,10 +1190,14 @@ struct Occhi: View {
         // 15.0 (23) (issue 47): «guardami», «fai un selfie»: si parte dalla frontale, come dopo il tasto «Selfie» (senza zoom)
         if frontaleIniziale { davanti = true }
         let posizione: AVCaptureDevice.Position = frontaleIniziale ? .front : .back
-        let pronto = await withCheckedContinuation { (c: CheckedContinuation<Bool, Never>) in
-            motore.avvia(posizione: posizione) { ok in c.resume(returning: ok) }
+        var pronto = false
+        if permesso {
+            pronto = await withCheckedContinuation { (c: CheckedContinuation<Bool, Never>) in
+                motore.avvia(posizione: posizione) { ok in c.resume(returning: ok) }
+            }
         }
-        guard pronto else {
+        senzaCamera = !pronto && soloCielo
+        guard pronto || soloCielo else {
             stato = "FOTOCAMERA NON DISPONIBILE"
             Suoni.errore()
             try? await Task.sleep(for: .seconds(2))
@@ -1104,6 +1238,7 @@ struct Occhi: View {
             stato = cucina ? "INQUADRI FRIGO, DISPENSA O PIATTO" : (davanti ? "SELFIE · LEI E CHI LE STA DIETRO" : "INQUADRI E SCATTI")
             OcchiAperti.scatta = {                     // a voce: «Jarvis, guarda là in fondo»
                 guard agganciato, !scattando, !chiuso, !cambiando else { return false }
+                if senzaCamera { conCamera {}; return false }
                 conCamera { scatta() }                 // 15.0 (23): coi raggi X accesi prima li spegne, poi scatta
                 return true
             }
@@ -1120,6 +1255,16 @@ struct Occhi: View {
                         return true
                     case .occhiStop:
                         return false
+                    default:
+                        conCamera { _ = OcchiAperti.comando?(a) }
+                        return true
+                    }
+                }
+                if stelle.acceso {
+                    // 29 dic · CIELO: lo zoom è anche il suo; girarsi, il video e il flash vogliono la fotocamera, e il cielo si chiude
+                    switch a {
+                    case .occhiZoomAvanti, .occhiZoomIndietro, .occhiZoomNormale: break
+                    case .occhiStop: return false
                     default:
                         conCamera { _ = OcchiAperti.comando?(a) }
                         return true
@@ -1196,6 +1341,11 @@ struct Occhi: View {
                 OcchiAperti.stark = { c in                 // a voce: «mostra le etichette», «scansione olografica»…
                     guard agganciato, !chiuso else { return false }
                     if case .raggiX = c { return false }    // i raggi X hanno il loro (OcchiAperti.raggiX)
+                    if case .cielo(let q, let f) = c { comandoCielo(q, f); return true }       // 29 dic · CIELO
+                    if stelle.acceso || senzaCamera {       // gli altri comandi vogliono la ripresa: il cielo si chiude
+                        conCamera { _ = OcchiAperti.stark?(c) }
+                        return true
+                    }
                     if raggiX {                             // 15.0 (23): prima si spengono i raggi X, poi il comando
                         conCamera { _ = OcchiAperti.stark?(c) }
                         return true
@@ -1208,12 +1358,12 @@ struct Occhi: View {
                     case .studio: manda("studio")
                     case .social: manda("social")
                     case .aereo(let p, let f): comandoAereo(p, f)
-                    case .raggiX: break
+                    case .raggiX, .cielo: break
                     }
                     return true
                 }
                 OcchiAperti.raggiX = { p in                // 15.0 (23) · X-RAY: «Jarvis, X-ray», «X-ray del corpo», «spegni i raggi X»
-                    guard agganciato, !chiuso, raggiDisponibili else { return nil }
+                    guard agganciato, !chiuso, raggiDisponibili, !senzaCamera else { return nil }
                     if p == "OFF" {
                         guard raggiX else { return "I raggi X sono già spenti, Sir." }     // come a Occhi chiusi (e il mockup)
                         Task { await spegniRaggiX() }
@@ -1234,6 +1384,10 @@ struct Occhi: View {
                     try? await Task.sleep(for: .milliseconds(500))
                     if !chiuso { _ = accendiRaggiX(m) }
                 }
+                if let q = cieloIniziale {                   // 29 dic · CIELO: come il mockup, appena gli Occhi sono aperti
+                    try? await Task.sleep(for: .milliseconds(300))
+                    if !chiuso { comandoCielo(q.c, q.frase) }
+                }
                 if let a = aereoIniziale {                   // MARK X · AEREO: come il mockup, 0,7 s dopo l'apertura
                     try? await Task.sleep(for: .milliseconds(700))
                     if !chiuso { comandoAereo(a.p, a.frase) }
@@ -1251,9 +1405,9 @@ struct Occhi: View {
     }
 
     /// Fotocamera davanti (selfie) o dietro.
-    private func giraFotocamera() async {
+    private func giraFotocamera(suono: Bool = true) async {
         guard !cambiando else { return }
-        Suoni.tocco()
+        if suono { Suoni.tocco() }
         cambiando = true
         let nuova = !davanti
         let m = motore
@@ -1318,7 +1472,7 @@ struct Occhi: View {
         zoom = v
         ultimoTocco = Date()
         if automatico && !scattando { stato = "ANALISI OTTICA · \(Occhi.etichetta(v))" }
-        motore.zoom(v, animato: animato)
+        if !zoomDelCielo { motore.zoom(v, animato: animato) }
     }
 
     private func scatta() {
@@ -1410,6 +1564,7 @@ struct Occhi: View {
         OcchiAperti.comando = nil
         OcchiAperti.stark = nil
         OcchiAperti.raggiX = nil
+        stelle.spegni()
         stark.visore.imposta(attivo: false, olo: false, bersaglio: nil)
         motore.ferma()
         fine(dati)
