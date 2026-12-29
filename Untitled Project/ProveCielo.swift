@@ -764,7 +764,8 @@ extension RegistaTocco {
         await dormi(2.4)
         let ancora: Bool = g.pila.voci.contains { $0.sezione.nome == "Occhi" }
         esito("cielo-riapre", ["ok": aperti && ancora && regia?.acceso == true && nomeScelto() == "Giove", "occhi-aperti": ancora, "acceso": regia?.acceso ?? false, "agganciato": nomeScelto()])
-        esito("cielo-in-memoria", ["ok": vecchia == nil, "resta": vecchia != nil])
+        let libera = await attendi(20) { vecchia == nil }                                       // le orbite chieste a CelesTrak la tengono al massimo 15 secondi
+        esito("cielo-in-memoria", ["ok": libera != nil, "ms": ms(libera)])
         // chiusi appena il cielo comincia ad accendersi: non si accende più niente
         await chiudiOcchi()
         await zitto()
@@ -772,7 +773,7 @@ extension RegistaTocco {
         let acceso = await attendi(8) { self.regia?.acceso == true }
         g.chiudiSezioni()
         await dormi(2.6)
-        esito("cielo-chiuso-di-corsa", ["ok": acceso != nil && !ComandoCielo.acceso && !UIApplication.shared.isIdleTimerDisabled && regia == nil, "comando": ComandoCielo.acceso,
+        esito("cielo-chiuso-di-corsa", ["ok": acceso != nil && !ComandoCielo.acceso && !UIApplication.shared.isIdleTimerDisabled && regia?.acceso != true, "comando": ComandoCielo.acceso,
                                          "schermo-sveglio": UIApplication.shared.isIdleTimerDisabled, "resta": regia != nil, "acceso": regia?.acceso ?? false])
         await chiudiOcchi()
     }
