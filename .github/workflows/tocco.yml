@@ -582,7 +582,7 @@ jobs:
       - name: Raccoglie gli esiti
         if: always()
         run: |
-          for i in $(seq 1 40); do grep -q "^uscita" /tmp/luce.log 2>/dev/null && break; sleep 3; done
+          [ "${{ job.status }}" = "cancelled" ] || for i in $(seq 1 40); do grep -q "^uscita" /tmp/luce.log 2>/dev/null && break; sleep 3; done      # fermato a mano: non si aspetta, si paga
           cp /tmp/luce.log esiti/luce.txt || true; mkdir -p esiti/luce; cp /tmp/foto-cielo/*.png esiti/luce/ 2>/dev/null || true
           [ -f /tmp/tocco/spia.log ] && { mkdir -p /tmp/esiti-interrotto; mv /tmp/tocco/* /tmp/esiti-interrotto/; }      # fermato a metà
           for D in /tmp/esiti-*; do [ -d "$D" ] || continue; n=$(basename "$D" | sed 's/^esiti-//'); mkdir -p "esiti/$n"
