@@ -131,3 +131,14 @@
 2885.9971 I finita cielo-fine in 65.8 s, fotogrammi 64476
 2885.9973 I prova cielo-venti
 2915.3478 E {"chiusa-ms":0,"comando":false,"fermo-max-ms":345,"ok":false,"prova":"cielo-venti-storta","schermo-sveglio":false,"volta":8}
+2952.8414 E {"aperture":20,"cresce-mb":0.29999999999999999,"in-memoria":0,"memoria-mb":[111.40000000000001,111.40000000000001,111.8,112.59999999999999,112.3,112.8,112.09999999999999,112.7,112,112.40000000000001,112.5,112.8,112.2,112.3,113.2,112.09999999999999,112,113.7,112.90000000000001,112.40000000000001],"ok":false,"prime-ms":1593,"prova":"cielo-venti","storte":1,"tutte-ms":[1433,1593,1460,1601,1613,1548,1586,1541,1778,1597,1631,1576,1664,1575,1456,1472,1555,1648,1609,1542],"ultime-ms":1555}
+2952.8417 I finita cielo-venti in 66.8 s, fotogrammi 66166
+2952.8417 I prova cielo-altri
+2954.3991 E {"a-mano":true,"agganciato":"Orione","apertura-ms":602,"bussola":false,"dalla-frase-ms":954,"frase":"guarda il cielo","ok":true,"presa":true,"prova":"cielo-apre"}
+2954.4003 V [seguito] Orione, Sir. Le tre stelle in fila sono la sua cintura.
+2958.6413 E {"acceso":true,"cerchio":"Flash","detto":["Qui la fotocamera non c'è, Sir."],"fermo-max-ms":133,"ok":true,"prova":"cielo-altri-cerchi"}
+2960.8448 E {"acceso":true,"cerchio":"Etichette","detto":["Qui la fotocamera non c'è, Sir."],"fermo-max-ms":150,"ok":true,"prova":"cielo-altri-cerchi"}
+2963.0127 E {"acceso":true,"cerchio":"Ologramma","detto":["Qui la fotocamera non c'è, Sir."],"fermo-max-ms":117,"ok":true,"prova":"cielo-altri-cerchi"}
+2965.1964 E {"acceso":true,"cerchio":"Cerca","detto":["Qui la fotocamera non c'è, Sir."],"fermo-max-ms":105,"ok":true,"prova":"cielo-altri-cerchi"}
+2967.4097 E {"acceso":true,"cerchio":"Manda allo Studio","detto":["Qui la fotocamera non c'è, Sir."],"fermo-max-ms":117,"ok":true,"prova":"cielo-altri-cerchi"}
+2969.6126 E {"acceso":true,"cerchio":"Aereo","detto":["Qui la fotocamera non c'è, Sir."],"fermo-max-ms":133,"ok":true,"prova":"cielo-altri-cerchi"}
