@@ -753,14 +753,16 @@ final class ScenaCielo {
     }
 
     /// Quello scelto da lui resta: toccato al bordo dello schermo non scappa subito a quello al centro. Lo lascia quando ci si allontana di otto gradi
-    /// da dove l'ha preso (dodici dal centro, se ci è passato), o quando esce dallo schermo.
+    /// da dove l'ha preso (dodici dal centro, se ci è passato), o quando esce dallo schermo. Una figura mezza tramontata resta finché se ne vede un
+    /// pezzo: il suo centro può stare sotto l'orizzonte.
     private func tiene(_ s: Astro) -> Bool {
-        guard let v = vettore(s), v.z >= -0.02 else { return false }
-        let a = MotoreCielo.angolo(cam.F, v), z = cam.fov / 71, figura = s.specie == .costellazione
+        guard let v = vettore(s) else { return false }
+        let a = MotoreCielo.angolo(cam.F, v), z = cam.fov / 71
         scarto = min(scarto, a)
-        if a > max((figura ? 24 : 12) * z, scarto + 8 * z) { return false }
-        if case .costellazione(let k) = s { return segmenti(k).contains { distanza(P2(W / 2, H / 2), $0) < P2(W, H).lungo / 2 } }
-        guard let p = punto(v) else { return false }
+        if case .costellazione(let k) = s {
+            return figureSu[k] && a <= max(24 * z, scarto + 8 * z) && segmenti(k).contains { distanza(P2(W / 2, H / 2), $0) < P2(W, H).lungo / 2 }
+        }
+        guard v.z >= -0.02, a <= max(12 * z, scarto + 8 * z), let p = punto(v) else { return false }
         return p.x > -24 && p.x < W + 24 && p.y > -24 && p.y < H + 24
     }
     private func aggancio() {
