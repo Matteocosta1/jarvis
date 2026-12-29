@@ -10,15 +10,13 @@ ID=$(/usr/libexec/PlistBuddy -c "Print CFBundleIdentifier" "$APP/Info.plist"); e
 xcrun simctl install "$W" "$APP" || { echo "non si installa"; xcrun simctl delete "$W"; exit 4; }
 xcrun simctl privacy "$W" grant all "$ID" 2>&1 | tail -1; xcrun simctl privacy "$W" grant location "$ID" 2>&1 | tail -1; xcrun simctl privacy "$W" grant microphone "$ID" 2>&1 | tail -1
 xcrun simctl location "$W" set 45.4642,9.19 2>&1 | tail -1
-sleep 8
+sleep 45                                                                 # appena acceso il Mac è tutto preso: l'avvio si vedrebbe a scatti
 xcrun simctl io "$W" screenshot --type=jpeg "$E/00-prima.jpg" > /dev/null 2>&1
+xcrun simctl io "$W" recordVideo --codec=h264 --force "$E/avvio.mp4" > /tmp/film.log 2>&1 & REC=$!; sleep 3
 SIMCTL_CHILD_POLSO=1 xcrun simctl launch "$W" "$ID"; T0=$(python3 -c 'import time; print(time.time())')
 D="$(xcrun simctl get_app_container "$W" "$ID" data)/Documents"; echo "$D"
-# l'avvio, una fotografia dietro l'altra
-for i in $(seq -w 1 34); do
-  xcrun simctl io "$W" screenshot --type=jpeg "$E/avvio-$i.jpg" > /dev/null 2>&1; python3 -c "import time; print('avvio-$i a %.1f s' % (time.time()-$T0))"
-  [ -f "$D/foto.txt" ] && break
-done
+# l'avvio è un filmato: si guarda dopo, fotogramma per fotogramma
+(sleep 30; kill -INT $REC) > /dev/null 2>&1 &
 FINE=$(( $(date +%s) + 1500 )); ULTIMA=$(date +%s)
 while [ "$(date +%s)" -lt "$FINE" ]; do
   if [ -f "$D/foto.txt" ]; then
@@ -26,7 +24,12 @@ while [ "$(date +%s)" -lt "$FINE" ]; do
     rm -f "$D/foto.txt"; ULTIMA=$(date +%s)
   fi
   [ -f "$D/fine.txt" ] && { echo "finito"; break; }
-  if [ $(( $(date +%s) - ULTIMA )) -gt 260 ]; then echo "da 260 secondi non chiede niente: mi fermo"; break; fi
+  FERMA=$(( $(date +%s) - ULTIMA ))
+  if [ "$FERMA" -gt 50 ] && [ ! -f "$E/campione.txt" ]; then
+    P=$(pgrep -f "JarvisOrologio Watch App.app/" | head -1); echo "da $FERMA secondi non chiede niente: guardo cosa fanno i suoi fili ($P)"; date
+    sample "$P" 3 -mayDie -file "$E/campione.txt" > /dev/null 2>&1; xcrun simctl io "$W" screenshot --type=jpeg "$E/ferma.jpg" > /dev/null 2>&1; tail -3 "$D/registro.txt"
+  fi
+  if [ "$FERMA" -gt 200 ]; then echo "da 200 secondi non chiede niente: mi fermo"; break; fi
   if ! pgrep -f "JarvisOrologio Watch App.app/" > /dev/null; then sleep 1; pgrep -f "JarvisOrologio Watch App.app/" > /dev/null || { echo "L'APP NON C'È PIÙ"; break; }; fi
   sleep 0.15
 done
