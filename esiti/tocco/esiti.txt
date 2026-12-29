@@ -1466,3 +1466,18 @@
 3960.3302 E {"davanti":"Wiretap","prova":"censimento","reparto":"wiretap"}
 3967.7809 E {"davanti":"Shazam","prova":"censimento","reparto":"shazam"}
 3973.6362 E {"davanti":"GitHub","prova":"censimento","reparto":"github"}
+3978.6793 E {"davanti":"Supabase","prova":"censimento","reparto":"supabase"}
+3983.7683 E {"davanti":"Archivio","prova":"censimento","reparto":"archivio"}
+3989.2975 E {"davanti":"EDITH","prova":"censimento","reparto":"edith"}
+3998.2089 E {"davanti":"Vitals","prova":"censimento","reparto":"vitals"}
+4004.2155 E {"davanti":"Sonno","prova":"censimento","reparto":"sonno"}
+4010.0777 E {"davanti":"Cuore","prova":"censimento","reparto":"cuore"}
+4015.5769 E {"davanti":"Scanner","prova":"censimento","reparto":"scanner"}
+4020.8062 E {"davanti":"-","prova":"censimento","reparto":"sentinella"}
+4025.8089 E {"davanti":"-","prova":"censimento","reparto":"occhi"}
+4030.6473 E {"davanti":"-","prova":"censimento","reparto":"profiler"}
+4035.7412 E {"davanti":"Trainer","prova":"censimento","reparto":"allenatore"}
+4041.7107 E {"davanti":"LiDAR","prova":"censimento","reparto":"lidar"}
+4049.5517 E {"davanti":"Browser","prova":"censimento","reparto":"browser"}
+4050.3182 I finita censimento in 205.0 s, fotogrammi 135386
+4050.3192 I fine
