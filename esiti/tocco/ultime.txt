@@ -1,40 +1,40 @@
-3044.1724 T giu 367.0 560.0 arrivato 3044.1884
-3044.4890 T su 370.0 400.0 arrivato 3044.5009
-3044.5009 M 15
-3044.8048 E {"modo":"normale","prova":"pagina-bordo","scorre":341.66666666666669,"sezioni":1,"tocco":"riga6","x":367}
-3044.9703 G fascia -1 riceve? accesa true spenta false rett (359.8500000000001, 119.16666666666666, 38.0, 105.18465914023201) dito (372.0, 420.0) dentro false foglio false stato 0
-3044.9703 G fascia 1 riceve? accesa false spenta false rett (0.0, 0.0, 0.0, 0.0) dito (372.0, 420.0) dentro false foglio false stato 0
-3044.9514 T giu 372.0 420.0 arrivato 3044.9711
-3045.0181 T su 372.0 420.0 arrivato 3045.0352
-3045.0353 M 0
-3045.0364 P riga6
-3045.4890 G fascia -1 riceve? accesa true spenta false rett (359.8500000000001, 119.16666666666666, 38.0, 105.18465914023201) dito (372.0, 560.0) dentro false foglio false stato 0
-3045.4891 G fascia 1 riceve? accesa false spenta false rett (0.0, 0.0, 0.0, 0.0) dito (372.0, 560.0) dentro false foglio false stato 0
-3045.4758 T giu 372.0 560.0 arrivato 3045.4902
-3045.7924 T su 375.0 400.0 arrivato 3045.8024
-3045.8025 M 15
-3046.1225 E {"modo":"normale","prova":"pagina-bordo","scorre":342.33333333333331,"sezioni":1,"tocco":"riga6","x":372}
-3046.2868 G fascia -1 riceve? accesa true spenta false rett (359.8500000000001, 119.16666666666666, 38.0, 105.18465914023201) dito (375.0, 420.0) dentro false foglio false stato 0
-3046.2869 G fascia 1 riceve? accesa false spenta false rett (0.0, 0.0, 0.0, 0.0) dito (375.0, 420.0) dentro false foglio false stato 0
-3046.2694 T giu 375.0 420.0 arrivato 3046.2877
-3046.3360 T su 375.0 420.0 arrivato 3046.3519
-3046.3520 M 0
-3046.3526 P riga6
-3046.8389 G fascia -1 riceve? accesa true spenta false rett (359.8500000000001, 119.16666666666666, 38.0, 105.18465914023201) dito (375.0, 560.0) dentro false foglio false stato 0
-3046.8390 G fascia 1 riceve? accesa false spenta false rett (0.0, 0.0, 0.0, 0.0) dito (375.0, 560.0) dentro false foglio false stato 0
-3046.8247 T giu 375.0 560.0 arrivato 3046.8403
-3047.1414 T su 378.0 400.0 arrivato 3047.1517
-3047.1518 M 15
-3047.4794 E {"modo":"normale","prova":"pagina-bordo","scorre":345,"sezioni":1,"tocco":"riga6","x":375}
-3047.6400 G fascia -1 riceve? accesa true spenta false rett (359.8500000000001, 119.16666666666666, 38.0, 105.18465914023201) dito (379.0, 420.0) dentro false foglio false stato 0
-3047.6402 G fascia 1 riceve? accesa false spenta false rett (0.0, 0.0, 0.0, 0.0) dito (379.0, 420.0) dentro false foglio false stato 0
-3047.6212 T giu 379.0 420.0 arrivato 3047.6414
-3047.6878 T su 379.0 420.0 arrivato 3047.7020
-3047.7020 M 0
-3047.7033 P riga6
-3048.1909 G fascia -1 riceve? accesa true spenta false rett (359.8500000000001, 119.16666666666666, 38.0, 105.18465914023201) dito (379.0, 560.0) dentro false foglio false stato 0
-3048.1911 G fascia 1 riceve? accesa false spenta false rett (0.0, 0.0, 0.0, 0.0) dito (379.0, 560.0) dentro false foglio false stato 0
-3048.1792 T giu 379.0 560.0 arrivato 3048.1926
-3048.4956 T su 382.0 400.0 arrivato 3048.5009
-3048.5010 M 11
-3048.8048 E {"modo":"normale","prova":"pagina-bordo","scorre":332.66666666666669,"sezioni":1,"tocco":"riga6","x":379}
+3105.2725 G fascia 1 riceve? accesa false spenta false rett (0.0, 0.0, 0.0, 0.0) dito (200.0, 420.0) dentro false foglio false stato 0
+3105.2608 T giu 200.0 420.0 arrivato 3105.2734
+3105.3775 T su 212.0 420.0 arrivato 3105.3854
+3105.3854 M 6
+3105.3859 P riga6
+3105.8559 G fascia -1 riceve? accesa true spenta false rett (359.8500000000001, 119.16666666666666, 38.0, 105.18465914023201) dito (200.0, 420.0) dentro false foglio false stato 0
+3105.8560 G fascia 1 riceve? accesa false spenta false rett (0.0, 0.0, 0.0, 0.0) dito (200.0, 420.0) dentro false foglio false stato 0
+3105.8414 T giu 200.0 420.0 arrivato 3105.8571
+3105.9571 T su 196.0 431.3 arrivato 3105.9705
+3105.9706 M 7
+3106.4384 G fascia -1 riceve? accesa true spenta false rett (359.8500000000001, 119.16666666666666, 38.0, 105.18465914023201) dito (200.0, 420.0) dentro false foglio false stato 0
+3106.4385 G fascia 1 riceve? accesa false spenta false rett (0.0, 0.0, 0.0, 0.0) dito (200.0, 420.0) dentro false foglio false stato 0
+3106.4223 T giu 200.0 420.0 arrivato 3106.4396
+3106.5390 T su 212.0 420.0 arrivato 3106.5536
+3106.5537 M 7
+3106.5544 P riga6
+3107.0239 G fascia -1 riceve? accesa true spenta false rett (359.8500000000001, 119.16666666666666, 38.0, 105.18465914023201) dito (200.0, 420.0) dentro false foglio false stato 0
+3107.0240 G fascia 1 riceve? accesa false spenta false rett (0.0, 0.0, 0.0, 0.0) dito (200.0, 420.0) dentro false foglio false stato 0
+3107.0081 T giu 200.0 420.0 arrivato 3107.0250
+3107.1248 T su 188.7 416.0 arrivato 3107.1350
+3107.1350 M 7
+3107.1354 P riga6
+3107.6065 G fascia -1 riceve? accesa true spenta false rett (359.8500000000001, 119.16666666666666, 38.0, 105.18465914023201) dito (200.0, 420.0) dentro false foglio false stato 0
+3107.6067 G fascia 1 riceve? accesa false spenta false rett (0.0, 0.0, 0.0, 0.0) dito (200.0, 420.0) dentro false foglio false stato 0
+3107.5917 T giu 200.0 420.0 arrivato 3107.6086
+3107.7083 T su 212.0 420.0 arrivato 3107.7181
+3107.7181 M 7
+3107.7187 P riga6
+3108.1889 G fascia -1 riceve? accesa true spenta false rett (359.8500000000001, 119.16666666666666, 38.0, 105.18465914023201) dito (200.0, 420.0) dentro false foglio false stato 0
+3108.1889 G fascia 1 riceve? accesa false spenta false rett (0.0, 0.0, 0.0, 0.0) dito (200.0, 420.0) dentro false foglio false stato 0
+3108.1762 T giu 200.0 420.0 arrivato 3108.1904
+3108.2929 T su 204.0 408.7 arrivato 3108.3016
+3108.3016 M 7
+3108.7735 G fascia -1 riceve? accesa true spenta false rett (359.8500000000001, 119.16666666666666, 38.0, 105.18465914023201) dito (200.0, 420.0) dentro false foglio false stato 0
+3108.7736 G fascia 1 riceve? accesa false spenta false rett (0.0, 0.0, 0.0, 0.0) dito (200.0, 420.0) dentro false foglio false stato 0
+3108.7527 T giu 200.0 420.0 arrivato 3108.7745
+3108.8693 T su 212.0 420.0 arrivato 3108.8860
+3108.8861 M 7
+3108.8871 P riga6
+3109.1887 E {"aperti":2,"d":12,"di-lato":4,"prova":"pagina-scivolo","su":4}
