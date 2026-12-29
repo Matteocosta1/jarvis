@@ -1,40 +1,40 @@
-2194.8218 T giu 57.0 665.7 arrivato 2194.8387
-2194.8885 T su 57.0 665.7 arrivato 2194.9009
-2194.9009 M 0
-2195.4089 E {"agganciato":"Orione","aperto":false,"dove":"sopra il primo","ok":true,"prova":"cielo-spazi"}
-2195.4360 G fascia -1 riceve? accesa true spenta false rett (359.8500000000001, 119.16666666666666, 38.0, 105.18465914023201) dito (335.66666666666663, 719.6666666666666) dentro false foglio false stato 0
-2195.4361 G fascia 1 riceve? accesa false spenta false rett (0.0, 0.0, 0.0, 0.0) dito (335.66666666666663, 719.6666666666666) dentro false foglio false stato 0
-2195.4238 T giu 335.7 719.7 arrivato 2195.4369
-2195.4904 T su 335.7 719.7 arrivato 2195.5012
-2195.5013 M 0
-2195.5019 P tick
-2196.0366 E {"agganciato":"Orione","aperto":true,"dove":"accanto alla freccia","ok":true,"prova":"cielo-spazi"}
-2197.2339 F 48
-2197.4005 F 49
-2198.8339 F 50
-2199.5361 E {"aperto":508.30000000000001,"attesa-ms":0,"chiuso":582.29999999999995,"ok":true,"prova":"cielo-di-corsa","riaperto":529.29999999999995,"richiuso":582.29999999999995}
-2199.7506 F 47
-2201.5714 E {"aperto":525.70000000000005,"attesa-ms":10,"chiuso":582.29999999999995,"ok":true,"prova":"cielo-di-corsa","riaperto":529.29999999999995,"richiuso":582.29999999999995}
-2203.6028 E {"aperto":525.70000000000005,"attesa-ms":30,"chiuso":582.29999999999995,"ok":true,"prova":"cielo-di-corsa","riaperto":529.29999999999995,"richiuso":582.29999999999995}
-2205.6781 E {"aperto":525.70000000000005,"attesa-ms":60,"chiuso":582.29999999999995,"ok":true,"prova":"cielo-di-corsa","riaperto":529.29999999999995,"richiuso":582.29999999999995}
-2207.1006 F 47
-2207.7909 E {"aperto":525.70000000000005,"attesa-ms":100,"chiuso":582.29999999999995,"ok":true,"prova":"cielo-di-corsa","riaperto":529.29999999999995,"richiuso":582.29999999999995}
-2209.2839 F 48
-2209.9529 E {"aperto":525.70000000000005,"attesa-ms":140,"chiuso":582.29999999999995,"ok":true,"prova":"cielo-di-corsa","riaperto":529.29999999999995,"richiuso":582.29999999999995}
-2210.6889 F 62
-2211.4005 F 62
-2211.5339 F 57
-2212.1929 E {"aperto":525.70000000000005,"attesa-ms":180,"chiuso":582.29999999999995,"ok":true,"prova":"cielo-di-corsa","riaperto":529.29999999999995,"richiuso":582.29999999999995}
-2214.4233 E {"aperto":525.70000000000005,"attesa-ms":240,"chiuso":582.29999999999995,"ok":true,"prova":"cielo-di-corsa","riaperto":529.29999999999995,"richiuso":582.29999999999995}
-2216.7054 E {"aperto":525.70000000000005,"attesa-ms":300,"chiuso":582.29999999999995,"ok":true,"prova":"cielo-di-corsa","riaperto":529.29999999999995,"richiuso":582.29999999999995}
-2217.7037 F 53
-2217.7606 F 57
-2217.7900 E {"elenco":"Stelle","nota":"sta tutto senza scorrere","ok":true,"prova":"cielo-scorre","voci":12}
-2217.8210 G fascia -1 riceve? accesa true spenta false rett (359.8500000000001, 119.16666666666666, 38.0, 105.18465914023201) dito (80.0, 590.6666666666666) dentro false foglio false stato 0
-2217.8211 G fascia 1 riceve? accesa false spenta false rett (0.0, 0.0, 0.0, 0.0) dito (80.0, 590.6666666666666) dentro false foglio false stato 0
-2217.8038 T giu 80.0 590.7 arrivato 2217.8219
-2217.8701 T su 80.0 590.7 arrivato 2217.8847
-2217.8847 M 0
-2217.8852 P tick
-2218.4060 V Ecco Sirio, Sir, nel Cane Maggiore.
-2218.7328 E {"aperto":false,"detto":"Ecco Sirio, Sir, nel Cane Maggiore.","elenco":"Stelle","ms":333,"ok":true,"preso":"Sirio","prova":"cielo-vai","voce":"Sirio"}
+2249.9839 F 56
+2250.0519 F 50
+2250.1191 F 50
+2250.1218 V [seguito] Bellatrix, Sir, in Orione. L'altra spalla di Orione.
+2250.1266 E {"agganciato":"Bellatrix","detto":"Bellatrix, Sir, in Orione. L'altra spalla di Orione.","frase":"un'altra","ms":11,"ok":true,"presa":true,"prova":"cielo-frase","tasto":"posizione"}
+2250.3970 V [seguito] Orione, Sir. Le tre stelle in fila sono la sua cintura.
+2250.4120 E {"agganciato":"Orione","detto":"Orione, Sir. Le tre stelle in fila sono la sua cintura.","frase":"che costellazione è?","ms":21,"ok":true,"presa":true,"prova":"cielo-frase","tasto":"-"}
+2250.5005 F 47
+2250.5672 F 50
+2251.3531 V [seguito] Ecco Giove, Sir, nel Leone.
+2251.3836 E {"agganciato":"Giove","detto":"Ecco Giove, Sir, nel Leone.","frase":"dov'è Giove?","ms":680,"ok":true,"presa":true,"prova":"cielo-frase","tasto":"-"}
+2252.6758 V [seguito] Ecco Saturno, Sir, nella Balena.
+2252.6880 E {"agganciato":"Saturno","detto":"Ecco Saturno, Sir, nella Balena.","frase":"dov'è Saturno?","ms":1032,"ok":true,"presa":true,"prova":"cielo-frase","tasto":"-"}
+2252.9503 V [seguito] 25 anni luce, Sir. La luce che vede è partita nel 2001.
+2252.9631 E {"agganciato":"Saturno","detto":"25 anni luce, Sir. La luce che vede è partita nel 2001.","frase":"quanto è lontana Vega?","ms":0,"ok":true,"presa":true,"prova":"cielo-frase","tasto":"-"}
+2253.2329 V [seguito] La Stazione spaziale passa alle 6:41, Sir: da ovest a sud, alta 25 gradi.
+2253.2477 E {"agganciato":"Saturno","detto":"La Stazione spaziale passa alle 6:41, Sir: da ovest a sud, alta 25 gradi.","frase":"quando passa la Stazione spaziale?","ms":0,"ok":true,"presa":true,"prova":"cielo-frase","tasto":"-"}
+2253.5386 V [seguito] Qui non c'è la bussola, Sir: il cielo si gira a mano.
+2253.5487 E {"agganciato":"Saturno","detto":"Qui non c'è la bussola, Sir: il cielo si gira a mano.","frase":"segui il telefono","ms":0,"ok":true,"presa":true,"prova":"cielo-frase","tasto":"-"}
+2253.8425 V [seguito] Qui non c'è la bussola, Sir: il cielo è già al suo posto.
+2253.8426 E {"agganciato":"Saturno","detto":"Qui non c'è la bussola, Sir: il cielo è già al suo posto.","frase":"allinea il cielo","ms":0,"ok":true,"presa":true,"prova":"cielo-frase","tasto":"-"}
+2254.1020 V [seguito] Adesso è sotto l'orizzonte, Sir: sorge alle 4:08, a est.
+2254.1119 E {"agganciato":"Saturno","detto":"Adesso è sotto l'orizzonte, Sir: sorge alle 4:08, a est.","frase":"dov'è Venere?","ms":0,"ok":true,"presa":true,"prova":"cielo-frase","tasto":"-"}
+2254.3754 V [seguito] Non è una stella, Sir: è Saturno, nella Balena. I suoi anelli sono quasi tutti ghiaccio.
+2254.3859 E {"agganciato":"Saturno","detto":"Non è una stella, Sir: è Saturno, nella Balena. I suoi anelli sono quasi tutti ghiaccio.","frase":"che stella è quella?","ms":0,"ok":true,"presa":true,"prova":"cielo-frase","tasto":"-"}
+2254.6628 V [seguito] Saturno, Sir, nella Balena. I suoi anelli sono quasi tutti ghiaccio.
+2254.6629 E {"agganciato":"Saturno","detto":"Saturno, Sir, nella Balena. I suoi anelli sono quasi tutti ghiaccio.","frase":"cosa sto guardando?","ms":0,"ok":true,"presa":true,"prova":"cielo-frase","tasto":"-"}
+2254.9352 E {"frase":"che tempo fa domani?","ok":true,"prova":"cielo-non-sue"}
+2254.9355 E {"frase":"metti la musica","ok":true,"prova":"cielo-non-sue"}
+2254.9360 E {"frase":"raccontami la storia di Roma","ok":true,"prova":"cielo-non-sue"}
+2254.9363 E {"frase":"dov'è Bea?","ok":true,"prova":"cielo-non-sue"}
+2254.9365 E {"frase":"un'altra birra","ok":true,"prova":"cielo-non-sue"}
+2254.9369 E {"frase":"chiama Matteo","ok":true,"prova":"cielo-non-sue"}
+2254.9371 E {"frase":"zoom","ok":true,"prova":"cielo-non-sue"}
+2254.9373 E {"frase":"scatta","ok":true,"prova":"cielo-non-sue"}
+2254.9400 P tick
+2255.2339 F 48
+2255.7664 E {"dopo":2,"frase":"zoom","ok":true,"prima":1,"prova":"cielo-zoom-voce"}
+2255.7678 P tick
+2256.6036 E {"dopo":1,"frase":"allarga","ok":true,"prima":2,"prova":"cielo-zoom-voce"}
