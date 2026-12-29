@@ -176,6 +176,14 @@ jobs:
           xcrun simctl launch "$UDID" "$ID" || true
           for t in 10 20 30; do sleep 9; xcrun simctl io "$UDID" screenshot --type=jpeg /tmp/tocco/foto-nuovo-$t.jpg > /dev/null 2>&1 || true; sips -Z 700 /tmp/tocco/foto-nuovo-$t.jpg > /dev/null 2>&1 || true; done
 
+      - name: Le lamentele di SwiftUI
+        if: always()
+        run: |
+          # 29 dic sera: un cambio perso («tried to update multiple times per frame»), un ciclo, un cambio scritto mentre disegnava: iOS lo scrive solo nel suo registro
+          ID=$(xcrun simctl list devices booted | grep -oE "[0-9A-F-]{36}" | head -1); [ -n "$ID" ] || ID="$UDID"
+          perl -e 'alarm shift; exec @ARGV' 280 xcrun simctl spawn "$ID" log show --last 100m --style compact --predicate 'eventMessage CONTAINS[c] "times per frame" OR eventMessage CONTAINS[c] "cycle detected" OR eventMessage CONTAINS[c] "from within view updates" OR eventMessage CONTAINS[c] "Modifying state during" OR eventMessage CONTAINS[c] "Publishing changes from"' > /tmp/lamentele.txt 2>&1 || true
+          mkdir -p esiti; wc -l /tmp/lamentele.txt; cut -c1-400 /tmp/lamentele.txt | head -4000 > esiti/lamentele.txt || true
+
       - name: Raccoglie gli esiti
         if: always()
         run: |
@@ -280,6 +288,14 @@ jobs:
           xcrun simctl launch "$UDID" "$ID" || true
           for t in 10 20 30; do sleep 9; xcrun simctl io "$UDID" screenshot --type=jpeg /tmp/tocco/foto-nuovo-$t.jpg > /dev/null 2>&1 || true; sips -Z 700 /tmp/tocco/foto-nuovo-$t.jpg > /dev/null 2>&1 || true; done
 
+      - name: Le lamentele di SwiftUI
+        if: always()
+        run: |
+          # 29 dic sera: un cambio perso («tried to update multiple times per frame»), un ciclo, un cambio scritto mentre disegnava: iOS lo scrive solo nel suo registro
+          ID=$(xcrun simctl list devices booted | grep -oE "[0-9A-F-]{36}" | head -1); [ -n "$ID" ] || ID="$UDID"
+          perl -e 'alarm shift; exec @ARGV' 280 xcrun simctl spawn "$ID" log show --last 100m --style compact --predicate 'eventMessage CONTAINS[c] "times per frame" OR eventMessage CONTAINS[c] "cycle detected" OR eventMessage CONTAINS[c] "from within view updates" OR eventMessage CONTAINS[c] "Modifying state during" OR eventMessage CONTAINS[c] "Publishing changes from"' > /tmp/lamentele.txt 2>&1 || true
+          mkdir -p esiti; wc -l /tmp/lamentele.txt; cut -c1-400 /tmp/lamentele.txt | head -4000 > esiti/lamentele.txt || true
+
       - name: Raccoglie gli esiti
         if: always()
         run: |
@@ -380,6 +396,14 @@ jobs:
           xcodebuild test-without-building -project robot/Dito.xcodeproj -scheme Dito -destination "id=$UDID" -derivedDataPath ddRobot > esiti/robot-giro.log 2>&1 || true
           tail -5 esiti/robot-giro.log; tail -5 /tmp/tocco/robot.log; grep " I " /tmp/tocco/spia.log | tail -20
 
+      - name: Le lamentele di SwiftUI
+        if: always()
+        run: |
+          # 29 dic sera: un cambio perso («tried to update multiple times per frame»), un ciclo, un cambio scritto mentre disegnava: iOS lo scrive solo nel suo registro
+          ID=$(xcrun simctl list devices booted | grep -oE "[0-9A-F-]{36}" | head -1); [ -n "$ID" ] || ID="$UDID"
+          perl -e 'alarm shift; exec @ARGV' 280 xcrun simctl spawn "$ID" log show --last 100m --style compact --predicate 'eventMessage CONTAINS[c] "times per frame" OR eventMessage CONTAINS[c] "cycle detected" OR eventMessage CONTAINS[c] "from within view updates" OR eventMessage CONTAINS[c] "Modifying state during" OR eventMessage CONTAINS[c] "Publishing changes from"' > /tmp/lamentele.txt 2>&1 || true
+          mkdir -p esiti; wc -l /tmp/lamentele.txt; cut -c1-400 /tmp/lamentele.txt | head -4000 > esiti/lamentele.txt || true
+
       - name: Raccoglie gli esiti
         if: always()
         run: |
@@ -463,6 +487,14 @@ jobs:
           set -o pipefail
           xcodebuild test-without-building -project robot/Dito.xcodeproj -scheme Dito -destination "id=$UDID" -derivedDataPath ddRobot > esiti/robot-giro.log 2>&1 || true
           tail -5 esiti/robot-giro.log; tail -5 /tmp/tocco/robot.log; grep " I " /tmp/tocco/spia.log | tail -20
+
+      - name: Le lamentele di SwiftUI
+        if: always()
+        run: |
+          # 29 dic sera: un cambio perso («tried to update multiple times per frame»), un ciclo, un cambio scritto mentre disegnava: iOS lo scrive solo nel suo registro
+          ID=$(xcrun simctl list devices booted | grep -oE "[0-9A-F-]{36}" | head -1); [ -n "$ID" ] || ID="$UDID"
+          perl -e 'alarm shift; exec @ARGV' 280 xcrun simctl spawn "$ID" log show --last 100m --style compact --predicate 'eventMessage CONTAINS[c] "times per frame" OR eventMessage CONTAINS[c] "cycle detected" OR eventMessage CONTAINS[c] "from within view updates" OR eventMessage CONTAINS[c] "Modifying state during" OR eventMessage CONTAINS[c] "Publishing changes from"' > /tmp/lamentele.txt 2>&1 || true
+          mkdir -p esiti; wc -l /tmp/lamentele.txt; cut -c1-400 /tmp/lamentele.txt | head -4000 > esiti/lamentele.txt || true
 
       - name: Raccoglie gli esiti
         if: always()
@@ -570,6 +602,9 @@ jobs:
           perl -e 'alarm shift; exec @ARGV' 4500 xcodebuild test-without-building -project robot/Dito.xcodeproj -scheme Dito -destination "id=$UDID" -derivedDataPath ddRobot > esiti/robot-giro.log 2>&1 || true
           tail -5 esiti/robot-giro.log; tail -5 /tmp/tocco/robot.log; grep " I " /tmp/tocco/spia.log | tail -20
           mkdir -p /tmp/esiti-telefono; mv /tmp/tocco/* /tmp/esiti-telefono/ || true
+          # quello che SwiftUI si è lamentato di fare, prima che l'iPhone si spenga
+          perl -e 'alarm shift; exec @ARGV' 280 xcrun simctl spawn "$UDID" log show --last 100m --style compact --predicate 'eventMessage CONTAINS[c] "times per frame" OR eventMessage CONTAINS[c] "cycle detected" OR eventMessage CONTAINS[c] "from within view updates" OR eventMessage CONTAINS[c] "Modifying state during" OR eventMessage CONTAINS[c] "Publishing changes from"' > /tmp/lamentele-telefono.txt 2>&1 || true
+          cut -c1-400 /tmp/lamentele-telefono.txt | head -4000 > esiti/lamentele-telefono.txt || true; wc -l esiti/lamentele-telefono.txt
           # lo schermo grande e l'iPad: solo le fotografie dei pannelli
           if echo "$MESSAGGIO" | head -1 | grep -q "altri:"; then
             xcrun simctl shutdown "$UDID" || true
@@ -582,6 +617,14 @@ jobs:
               mkdir -p "/tmp/esiti-$N"; mv /tmp/tocco/* "/tmp/esiti-$N/" || true; xcrun simctl shutdown "$A" || true
             done
           fi
+
+      - name: Le lamentele di SwiftUI
+        if: always()
+        run: |
+          # 29 dic sera: un cambio perso («tried to update multiple times per frame»), un ciclo, un cambio scritto mentre disegnava: iOS lo scrive solo nel suo registro
+          ID=$(xcrun simctl list devices booted | grep -oE "[0-9A-F-]{36}" | head -1); [ -n "$ID" ] || ID="$UDID"
+          perl -e 'alarm shift; exec @ARGV' 280 xcrun simctl spawn "$ID" log show --last 100m --style compact --predicate 'eventMessage CONTAINS[c] "times per frame" OR eventMessage CONTAINS[c] "cycle detected" OR eventMessage CONTAINS[c] "from within view updates" OR eventMessage CONTAINS[c] "Modifying state during" OR eventMessage CONTAINS[c] "Publishing changes from"' > /tmp/lamentele.txt 2>&1 || true
+          mkdir -p esiti; wc -l /tmp/lamentele.txt; cut -c1-400 /tmp/lamentele.txt | head -4000 > esiti/lamentele.txt || true
 
       - name: Raccoglie gli esiti
         if: always()
@@ -669,6 +712,14 @@ jobs:
           perl -e 'alarm shift; exec @ARGV' 4500 xcodebuild test-without-building -project robot/Dito.xcodeproj -scheme Dito -destination "id=$UDID" -derivedDataPath ddRobot > esiti/robot-giro.log 2>&1 || true
           tail -5 esiti/robot-giro.log; tail -5 /tmp/tocco/robot.log; grep " I " /tmp/tocco/spia.log | tail -20
 
+      - name: Le lamentele di SwiftUI
+        if: always()
+        run: |
+          # 29 dic sera: un cambio perso («tried to update multiple times per frame»), un ciclo, un cambio scritto mentre disegnava: iOS lo scrive solo nel suo registro
+          ID=$(xcrun simctl list devices booted | grep -oE "[0-9A-F-]{36}" | head -1); [ -n "$ID" ] || ID="$UDID"
+          perl -e 'alarm shift; exec @ARGV' 280 xcrun simctl spawn "$ID" log show --last 100m --style compact --predicate 'eventMessage CONTAINS[c] "times per frame" OR eventMessage CONTAINS[c] "cycle detected" OR eventMessage CONTAINS[c] "from within view updates" OR eventMessage CONTAINS[c] "Modifying state during" OR eventMessage CONTAINS[c] "Publishing changes from"' > /tmp/lamentele.txt 2>&1 || true
+          mkdir -p esiti; wc -l /tmp/lamentele.txt; cut -c1-400 /tmp/lamentele.txt | head -4000 > esiti/lamentele.txt || true
+
       - name: Raccoglie gli esiti
         if: always()
         run: |
@@ -744,6 +795,14 @@ jobs:
             giro $G 150
           done
           giro sezioni 420 -altaSezioni YES
+
+      - name: Le lamentele di SwiftUI
+        if: always()
+        run: |
+          # 29 dic sera: un cambio perso («tried to update multiple times per frame»), un ciclo, un cambio scritto mentre disegnava: iOS lo scrive solo nel suo registro
+          ID=$(xcrun simctl list devices booted | grep -oE "[0-9A-F-]{36}" | head -1); [ -n "$ID" ] || ID="$UDID"
+          perl -e 'alarm shift; exec @ARGV' 280 xcrun simctl spawn "$ID" log show --last 100m --style compact --predicate 'eventMessage CONTAINS[c] "times per frame" OR eventMessage CONTAINS[c] "cycle detected" OR eventMessage CONTAINS[c] "from within view updates" OR eventMessage CONTAINS[c] "Modifying state during" OR eventMessage CONTAINS[c] "Publishing changes from"' > /tmp/lamentele.txt 2>&1 || true
+          mkdir -p esiti; wc -l /tmp/lamentele.txt; cut -c1-400 /tmp/lamentele.txt | head -4000 > esiti/lamentele.txt || true
 
       - name: Raccoglie gli esiti
         if: always()
