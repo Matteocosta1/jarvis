@@ -1,0 +1,42 @@
+Tue Dec 29 23:09:52 UTC 2026
+Apple-Watch-SE-3-44mm · watchOS-27-0 · BD71DE88-52FB-4FA5-A199-1FA66B4CCBE3
+
+Tue Dec 29 23:11:41 UTC 2026
+it.discosizer.jarvis.watchkitapp
+vitals-v0 1: FERMA · righe di SwiftUI  · 
+head: /tmp/uscita-vitals-v0-1.txt: No such file or directory
+vitals-v0 2: FERMA · righe di SwiftUI  · 
+head: /tmp/uscita-vitals-v0-2.txt: No such file or directory
+vitals-v0 3: FERMA, poi torna: 14740.9 ms · righe di SwiftUI  · 
+head: /tmp/uscita-vitals-v0-3.txt: No such file or directory
+vitals-v0 4: FERMA · righe di SwiftUI  · 
+head: /tmp/uscita-vitals-v0-4.txt: No such file or directory
+vitals-v0 5: FERMA · righe di SwiftUI  · 
+head: /tmp/uscita-vitals-v0-5.txt: No such file or directory
+== vitals-v0: ferma 5 su 5
+Tue Dec 29 23:15:58 UTC 2026
+vitals-v9 1: FERMA · righe di SwiftUI  · 
+head: /tmp/uscita-vitals-v9-1.txt: No such file or directory
+vitals-v9 2: FERMA · righe di SwiftUI  · 
+head: /tmp/uscita-vitals-v9-2.txt: No such file or directory
+vitals-v9 3: FERMA · righe di SwiftUI  · 
+head: /tmp/uscita-vitals-v9-3.txt: No such file or directory
+vitals-v9 4: FERMA · righe di SwiftUI  · 
+head: /tmp/uscita-vitals-v9-4.txt: No such file or directory
+vitals-v9 5: FERMA · righe di SwiftUI  · 
+head: /tmp/uscita-vitals-v9-5.txt: No such file or directory
+== vitals-v9: ferma 5 su 5
+Tue Dec 29 23:18:34 UTC 2026
+-- riacceso 23:19:49
+vitals-v0 1: FERMA · righe di SwiftUI  · 
+head: /tmp/uscita-vitals-v0-1.txt: No such file or directory
+vitals-v0 2: FERMA · righe di SwiftUI  · 
+head: /tmp/uscita-vitals-v0-2.txt: No such file or directory
+vitals-v0 3: FERMA · righe di SwiftUI  · 
+head: /tmp/uscita-vitals-v0-3.txt: No such file or directory
+vitals-v0 4: FERMA · righe di SwiftUI  · 
+head: /tmp/uscita-vitals-v0-4.txt: No such file or directory
+vitals-v0 5: torna 516.3 ms · righe di SwiftUI  · 
+== vitals-v0: ferma 4 su 5
+Tue Dec 29 23:22:03 UTC 2026
+Tue Dec 29 23:22:09 UTC 2026
