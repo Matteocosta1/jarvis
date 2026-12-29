@@ -10,10 +10,14 @@ for nudge in (False,True):
     T=[]
     for g in range(4):
         accendi('risveglio_copia.ts'); prima=conta()
-        if nudge: a=chiedi({"allerta":True,"organi":TUTTO},porta); assert conta()==prima,(prima,conta()); time.sleep(.3)
+        if nudge: a=chiedi({"allerta":True,"aspetta":True,"organi":TUTTO},porta); assert conta()==prima,(prima,conta()); time.sleep(.3)
         x=X[(4,5,9,12)[g]]; r=chiedi(corpo(x,TUTTO),porta); T.append(r["ms"]["claude"][0]); k=x["n"]
         if nudge: assert imp(r)==senza[k],("richiesta diversa",k)
         else: senza[k]=imp(r)
     print("col ripasso" if nudge else "da solo",T,a if nudge else "",flush=True)
-a=chiedi({"allerta":True,"organi":TUTTO},porta); print("subito dopo una frase, niente ripasso:",a)
+a=chiedi({"allerta":True,"aspetta":True,"organi":TUTTO},porta); print("subito dopo una frase, niente ripasso:",a)
+T=[]
+for g in range(4):      # la frase arriva mentre il ripasso è ancora in corso: aspetta il suo turno, e la richiesta è identica
+    accendi('risveglio_copia.ts'); a=chiedi({"allerta":True,"organi":TUTTO},porta); assert a["freddo"] and "ms" not in a; time.sleep(.05); x=X[(4,5,9,12)[g]]; r=chiedi({"giri":[corpo(x,TUTTO)]},porta); r2=chiedi(corpo(x,TUTTO),porta); assert imp(r2)==senza[x["n"]]; T.append((r["attesa"],r["giri"][0]["ms"]["claude"][0],r["isola"]==a["isola"]))
+print("mentre ripassa (attesa, preparazione, stessa copia)",T)
 subprocess.run("pkill -f 'deno run.*risveglio_prova.ts'",shell=True)

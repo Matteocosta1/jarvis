@@ -305,7 +305,8 @@ const WebSocket: any = _chiusa("WebSocket"), EventSource: any = _chiusa("EventSo
 void WebSocket; void EventSource; void Worker;
 /// I lavori in sottofondo di JARVIS: dove il motore di Supabase non c'è (laboratorio) li aspetta la teca.
 const _sottofondo: Promise<unknown>[] = [];
-if (!_mondo.EdgeRuntime) _mondo.EdgeRuntime = { waitUntil: (p: Promise<unknown>) => { _sottofondo.push(Promise.resolve(p).catch(() => {})); } };
+const _motore = _mondo.EdgeRuntime;   // quello vero, se c'è
+if (!_motore) _mondo.EdgeRuntime = { waitUntil: (p: Promise<unknown>) => { _sottofondo.push(Promise.resolve(p).catch(() => {})); } };
 
 /// Gli strumenti che scrivono o agiscono: la teca li fermerebbe comunque; così a JARVIS rispondono «fatto», come nella vita vera.
 const TECA_FINTI = new Set(["archivio_elimina", "archivio_salva", "avvisami_quando", "bea_fatto", "bea_segna", "diario_cancella", "diario_scrivi",
@@ -325,28 +326,32 @@ const _unoAllaVolta = <T>(f: () => Promise<T>): Promise<T> => { const p = _coda.
 /// 1,18 dopo sette minuti: allora tutte le letture sono lente insieme, perché le linee sono chiuse. Niente modelli, niente impronte, niente di suo scritto.
 /// Se è fermo da più di un minuto fa anche un ripasso: prepara a vuoto una domanda qualunque e la butta. Come il pianista che muove le dita prima di attaccare: la strada che farà la frase vera l'ha già fatta una volta.
 /// (una domanda sul passato e non un «buongiorno»: il saluto salta la memoria, e la memoria resterebbe fredda)
-let _ultimoTurno = 0;
+/// Si risponde subito e il risveglio va avanti da solo: finché una richiesta è aperta il server considera occupata questa copia del programma, e la frase vera la manderebbe a una copia nuova, fredda (visto il 29 dic: 1,12 s invece di 0,37)
+const _isola = crypto.randomUUID().slice(0, 6);   // quale copia risponde
+let _ultimoTurno = 0, _risveglio: { linee: number; linee_ms: number; ripasso: boolean; ms: number } | null = null;
 async function _allerta(corpo: any, jarvis: (r: Request) => Response | Promise<Response>): Promise<Response> {
-  const t = _DateVera.now(), freddo = t - _ultimoTurno > 60_000;
-  const ripasso = freddo ? _unoAllaVolta(() => _turno({ messaggi: [{ role: "user", content: "Cosa ho fatto due settimane fa?", quando: t }], dispositivo: "iphone", a_voce: true, strumenti_client: [], organi: corpo?.organi, a_secco: true }, jarvis)).then((r) => { r.body?.cancel(); return r.ok; }, () => false) : false;
-  const piano = (f: () => Promise<unknown>) => f().then(() => 1, () => 0), casa = (u: string) => piano(async () => { (await _fetchVero(u, { method: "HEAD", signal: AbortSignal.timeout(1500) })).body?.cancel(); });
-  const linee = await Promise.all([0, 1, 2, 3].map(() => piano(async () => { await tecaSql`select pg_sleep(0.02)`; })).concat([0, 1, 2].map(() => piano(async () => { (await _fetchVero(`${TECA_URL}/rest/v1/clone_modo?select=id&limit=1`, { headers: _intestazioni(undefined, _servizio()), signal: AbortSignal.timeout(1500) })).body?.cancel(); })),
-    [piano(() => bancoCentri()), piano(() => modoRighe()), piano(() => talCatalogo()), casa("https://api.anthropic.com/"), casa("https://generativelanguage.googleapis.com/")]));
-  const linee_ms = _DateVera.now() - t; return _json({ sveglio: true, linee: linee.reduce((a, b) => a + b, 0), linee_ms, ripasso: await ripasso, ms: _DateVera.now() - t });
+  const t = _DateVera.now(), freddo = t - _ultimoTurno > 60_000, piano = (f: () => Promise<unknown>) => f().then(() => 1, () => 0), casa = (u: string) => piano(async () => { (await _fetchVero(u, { method: "HEAD", signal: AbortSignal.timeout(1500) })).body?.cancel(); });
+  const linee = Promise.all([0, 1, 2, 3].map(() => piano(async () => { await tecaSql`select pg_sleep(0.02)`; })).concat([0, 1, 2].map(() => piano(async () => { (await _fetchVero(`${TECA_URL}/rest/v1/clone_modo?select=id&limit=1`, { headers: _intestazioni(undefined, _servizio()), signal: AbortSignal.timeout(1500) })).body?.cancel(); })),
+    [piano(() => bancoCentri()), piano(() => modoRighe()), piano(() => talCatalogo()), casa("https://api.anthropic.com/"), casa("https://generativelanguage.googleapis.com/")])).then((l) => ({ linee: l.reduce((a, b) => a + b, 0), linee_ms: _DateVera.now() - t }));
+  const ripasso = freddo ? _unoAllaVolta(() => _turno({ messaggi: [{ role: "user", content: "Cosa ho fatto due settimane fa?", quando: t }], dispositivo: "iphone", a_voce: true, strumenti_client: [], organi: corpo?.organi, a_secco: true }, jarvis)).then((r) => { r.body?.cancel(); return r.ok; }, () => false) : Promise.resolve(false);
+  const tutto = Promise.all([linee, ripasso]).then(([l, r]) => { _risveglio = { ...l, ripasso: r, ms: _DateVera.now() - t }; });
+  _motore?.waitUntil?.(tutto); if (corpo?.aspetta === true) await tutto;   // «aspetta»: solo nelle prove
+  return _json({ sveglio: true, isola: _isola, freddo, ...(corpo?.aspetta === true ? _risveglio : {}) });
 }
 async function _portineria(req: Request, jarvis: (r: Request) => Response | Promise<Response>): Promise<Response> {
+  const arrivo = _DateVera.now();
   if (req.method !== "POST") return _json({ errore: "metodo non ammesso" }, 405);
   const interna = req.headers.get("x-chiave-interna") ?? "";
   if (!interna || (await _rpc("verifica_chiave_interna", { p: interna })) !== true) return _json({ errore: "parola d'ordine errata" }, 401);
   let corpo: any; try { corpo = await req.json(); } catch { return _json({ errore: "richiesta non valida" }, 400); }
   if (corpo?.allerta === true) return await _allerta(corpo, jarvis);   // le linee fuori dalla fila; il ripasso, che è un turno, in fila
   if (Array.isArray(corpo?.giri)) {   // più turni a vuoto, uno dopo l'altro sullo stesso server già caldo: tornano solo i tempi e l'impronta della richiesta
-    const o: any[] = [];
+    const o: any[] = []; let attesa = -1;   // attesa: dall'arrivo della richiesta a quando comincia la prima frase (la parola d'ordine, e il ripasso se non ha ancora finito)
     for (const g of corpo.giri.slice(0, 8)) {   // otto: di più passano i 2 secondi di processore che Supabase dà a una richiesta
-      const r = await _unoAllaVolta(() => _turno({ ...g, a_secco: true }, jarvis)), d: any = await r.json().catch(() => ({})), q = (d.richieste ?? []).find((x: any) => x?.stream), b = q ? new Uint8Array(await crypto.subtle.digest("SHA-256", new TextEncoder().encode(JSON.stringify(q.messages)))) : new Uint8Array();
+      const r = await _unoAllaVolta(() => { if (attesa < 0) attesa = _DateVera.now() - arrivo; return _turno({ ...g, a_secco: true }, jarvis); }), d: any = await r.json().catch(() => ({})), q = (d.richieste ?? []).find((x: any) => x?.stream), b = q ? new Uint8Array(await crypto.subtle.digest("SHA-256", new TextEncoder().encode(JSON.stringify(q.messages)))) : new Uint8Array();
       o.push({ e: g?.etichetta, stato: r.status, ms: d.ms, impronta: [...b.slice(0, 6)].map((x) => x.toString(16).padStart(2, "0")).join(""), mancanti: d.mancanti?.length });
     }
-    return _json({ giri: o });
+    return _json({ giri: o, isola: _isola, attesa, ...(_risveglio ? { risveglio: _risveglio } : {}) });
   }
   return _unoAllaVolta(() => _turno(corpo, jarvis));
 }
