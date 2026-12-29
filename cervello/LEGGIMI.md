@@ -550,4 +550,4 @@ Se la frase arriva mentre il ripasso è in corso aspetta il suo turno, e la rich
 | linee e ripasso (v46–47) | 0,29 · 0,31 · 0,33 s |
 | copia già calda | 0,27 s |
 
-**Il telefono** ha già pronta la sua parte in `telefono/voce.patch` («sveglia», 28 dicembre): va fatta partire dopo 15 secondi e non dopo 60, e mandata qui invece che a `sveglia`. È una modifica dell'app, da approvare. In JARVIS la porta `sveglia` c'è già e dovrebbe fare le stesse due cose.
+**Il telefono** ha già pronta la sua parte in `telefono/voce.patch` («sveglia», 28 dicembre; dal 29 parte dopo 15 secondi di silenzio invece di 60). Non è in nessuna build. È una modifica dell'app, da approvare. In JARVIS la porta `sveglia` c'è già e dovrebbe fare le stesse due cose.

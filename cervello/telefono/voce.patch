@@ -115,7 +115,7 @@ index 461c2f7..0b572bc 100644
      /// 12 nov (P3): com'è finita la voce nell'ultima frase (va nei tempi del turno, per regolare le soglie sui dati veri)
      private var ultimaIntonazione: Intonazione.Giudizio?
 +    private var ultimaMelodia: (altezza: Double, escursione: Double)?     // 28 dic: va nei tempi del turno, per tarare le soglie sulla sua voce
-+    /// 28 dic: l'ultima volta che si è parlato col cervello; dopo più di un minuto di silenzio la prima parola lo sveglia
++    /// 28 dic: l'ultima volta che si è parlato col cervello; dopo più di 15 secondi di silenzio la prima parola lo sveglia
 +    private static var ultimoContatto = Date.distantPast
 +    /// 28 dic: quanto silenzio serve per preparare la risposta in anticipo, dalla prima prova alla quarta
 +    private static let pauseAnticipo: [Double] = [0.35, 0.45, 0.6, 0.8]
@@ -152,7 +152,7 @@ index 461c2f7..0b572bc 100644
      fileprivate func programmaAnticipo(_ testo: String) {
 +        // 28 dic: dopo una pausa il cervello è freddo (preparazione da 0,4 a 0,7–1 s, a volte 3). Alla prima parola lo si sveglia mentre
 +        // lui sta ancora parlando: quando ha finito è già pronto. Nessun modello, nessun costo
-+        if !testo.isEmpty, Date().timeIntervalSince(Jarvis.ultimoContatto) > 60 {
++        if !testo.isEmpty, Date().timeIntervalSince(Jarvis.ultimoContatto) > 15 {
 +            Jarvis.ultimoContatto = Date()
 +            Task { await Jarvis.riscalda() }
 +        }
