@@ -181,6 +181,7 @@ extension RegistaTocco {
         }
         await chiudiOcchi()
         await colTelefono()
+        await ottoCerchi()
         // di giorno
         RegiaCielo.sposta = 1798541400000 - Date().timeIntervalSince1970 * 1000                // le 11:50 dello stesso giorno
         if await apriCielo("dov'è il Sole?", "cielo-apre-giorno") {
@@ -333,7 +334,9 @@ extension RegistaTocco {
         let cerchiSu: Double = c.map { Double($0.minY) }.min() ?? 0, tastiGiu: Double = k.map { Double($0.maxY) }.max() ?? 9999
         // quello che si apre: le celle fra i tasti e i cerchi
         let taglio: Double = finestrella(v, sotto: tastiGiu).map { Double($0.maxY) } ?? 9999
-        let ultima: Double = pannello?.aperto != true ? tastiGiu : v.filter { $0.tipo == 9 && Double($0.rett.minY) > tastiGiu - 1 && Double($0.rett.minY) < min(taglio, cerchiSu - 4) && !Self.cerchi.contains($0.nome) && !$0.nome.isEmpty }
+        // solo le celle del pannello: dietro agli Occhi ci sono anche le icone della ruota («Bea», «Satellite»), che non sono del cielo
+        let mie: [String] = pannello?.voci.map(\.nome) ?? []
+        let ultima: Double = pannello?.aperto != true ? tastiGiu : v.filter { z in z.tipo == 9 && Double(z.rett.minY) > tastiGiu - 1 && Double(z.rett.minY) < min(taglio, cerchiSu - 4) && mie.contains { z.nome.hasPrefix($0) } }
             .map { min(Double($0.rett.maxY), taglio) }.max() ?? tastiGiu
         esito("cielo-posti", ["ok": c.count == 7 && k.count == 7 && dentro && cima >= sotto + 9 && ultima <= cerchiSu + 1, "dove": dove, "cerchi": c.count, "tasti": k.count, "cima": dieci(cima), "scheda-fino-a": dieci(sotto),
                               "ultima-cella": dieci(ultima), "cerchi-da": dieci(cerchiSu), "dentro": dentro])
@@ -443,12 +446,13 @@ extension RegistaTocco {
                 if let l = listaIn(zona) {
                     let y0 = Double(l.contentOffset.y), az0 = s.az, al0 = s.alt, c = l.convert(CGPoint(x: l.bounds.midX, y: l.bounds.maxY - 22), to: nil)
                     await dita([Self.strada(c, CGPoint(x: c.x + 2, y: c.y - 90), durata: 0.25, fermo: (0.01, 0.06))])
-                    await dormi(0.5)
+                    let ferma = await attendi(3) { !l.isDecelerating && !l.isDragging && !l.isTracking }
+                    await dormi(0.15)
                     let y1 = Double(l.contentOffset.y), corsa = Double(l.contentSize.height - l.bounds.height)
-                    esito("cielo-scorre", ["ok": (y1 - y0 > 30 || corsa < 45) && abs(s.az - az0) + abs(s.alt - al0) < 0.01, "elenco": nome, "punti": dieci(y1 - y0), "corsa": dieci(corsa), "cielo-mosso": dieci(abs(s.az - az0) + abs(s.alt - al0))])
+                    esito("cielo-scorre", ["ok": (y1 - y0 > 30 || corsa < 45) && abs(s.az - az0) + abs(s.alt - al0) < 0.01, "elenco": nome, "ferma-ms": ms(ferma), "punti": dieci(y1 - y0), "corsa": dieci(corsa), "cielo-mosso": dieci(abs(s.az - az0) + abs(s.alt - al0))])
                     let z = await censisci("cielo-elenco-giu-\(k.rawValue)")
                     let su = Double(tasto(z, "Mito")?.maxY ?? 0), f = finestrella(z, sotto: su)
-                    if let voce = p.voci.last(where: { x in x.astro != nil && z.contains { $0.tipo == 9 && $0.nome.hasPrefix(x.nome) && Double($0.rett.minY) > su && $0.rett.maxY <= (f?.maxY ?? 9999) + 1 } }), let c = z.first(where: { $0.tipo == 9 && $0.nome.hasPrefix(voce.nome) }) {
+                    if let voce = p.voci.last(where: { x in x.astro != nil && z.contains { $0.tipo == 9 && $0.nome.hasPrefix(x.nome) && Double($0.rett.minY) > su && $0.rett.maxY <= (f?.maxY ?? 9999) + 1 } }), let c = z.first(where: { $0.tipo == 9 && $0.nome.hasPrefix(voce.nome) && Double($0.rett.minY) > su }) {
                         Self.detti = []
                         let prima = s.sel
                         await tocco(centro(c.rett))
@@ -465,7 +469,9 @@ extension RegistaTocco {
                 } else { esito("cielo-scorre", ["ok": p.voci.count <= 12, "elenco": nome, "voci": p.voci.count, "nota": "sta tutto senza scorrere"]) }
             }
             // la prima che adesso c'è: ci si va, e il pannello si chiude
-            if let voce = p.voci.first(where: { $0.su && $0.astro != nil }), let c = v.first(where: { $0.tipo == 9 && $0.nome.hasPrefix(voce.nome) }) {
+            // (sotto i tasti: anche la scheda in alto comincia col nome dell'astro)
+            let tasti: Double = Double(tasto(v, "Mito")?.maxY ?? 0)
+            if let voce = p.voci.first(where: { $0.su && $0.astro != nil }), let c = v.first(where: { $0.tipo == 9 && $0.nome.hasPrefix(voce.nome) && Double($0.rett.minY) > tasti }) {
                 Self.detti = []
                 await tocco(centro(c.rett))
                 let arrivato = await attendi(4) { s.sel == voce.astro }
@@ -479,7 +485,7 @@ extension RegistaTocco {
             let u = await censisci("cielo-elenco2-\(k.rawValue)"), alto = Double(r.bordoBasso) + 10
             let giu: Double = finestrella(u, sotto: Double(tasto(u, "Mito")?.maxY ?? 0)).map { Double($0.maxY) } ?? Double(tasto(u, "Cielo")?.minY ?? 700)
             if let voce = p.voci.first(where: { x in !x.su && x.astro != nil && u.contains { $0.tipo == 9 && $0.nome.hasPrefix(x.nome) && Double($0.rett.minY) > alto && Double($0.rett.maxY) <= giu + 1 } }),
-               let c = u.first(where: { $0.tipo == 9 && $0.nome.hasPrefix(voce.nome) }) {
+               let c = u.first(where: { $0.tipo == 9 && $0.nome.hasPrefix(voce.nome) && Double($0.rett.minY) > alto }) {
                 Self.detti = []
                 await tocco(centro(c.rett))
                 await attendi(2) { !Self.detti.isEmpty }
@@ -706,6 +712,36 @@ extension RegistaTocco {
                 esito("cielo-allinea", ["ok": k > 2 && k < 8 && s.sel == x && s.daAllineare == nil, "chi": s.nomeDi(x), "gradi": dieci(s.correzione - prima)])
             } else { esito("cielo-allinea", ["ok": false, "errore": "l'astro non è sullo schermo", "chi": s.nomeDi(x)]) }
         } else { esito("cielo-allinea", ["ok": false, "errore": "non chiede di allineare"]) }
+        await chiudiOcchi()
+    }
+
+    // MARK: otto cerchi (sul telefono vero c'è anche X-RAY; sull'iPhone virtuale ARKit non c'è e sarebbero sette)
+
+    static var otto = false
+    private func ottoCerchi() async {
+        Self.otto = true
+        defer { Self.otto = false }
+        guard await apriCielo("guarda il cielo", "cielo-otto-apre"), let s = scena, let p = pannello, let w = FasciaAlta.finestra else { await chiudiOcchi(); return }
+        s.vai(135, 42)
+        await dormi(1.2)
+        var v = await censisci("cielo-otto")
+        await comanda(["foto": "cielo-13-otto"])
+        let nomi: [String] = ["Flash", "Etichette", "Ologramma", "Cerca", "Manda allo Studio", "Aereo", "X-Ray", "Cielo"]
+        let c: [CGRect] = nomi.compactMap { tasto(v, $0) }
+        let spazi: [Double] = zip(c, c.dropFirst()).map { Double($1.minX - $0.maxX) }
+        let dentro: Bool = c.allSatisfy { $0.minX >= 0 && $0.maxX <= w.bounds.width && $0.maxY <= w.bounds.height }, fila: Bool = c.allSatisfy { abs($0.minY - (c.first?.minY ?? 0)) < 1 }
+        esito("cielo-otto", ["ok": c.count == 8 && dentro && fila && spazi.allSatisfy { $0 >= -0.6 }, "cerchi": c.count, "mancano": nomi.filter { tasto(v, $0) == nil }, "da": dieci(Double(c.first?.minX ?? -1)),
+                             "a": dieci(Double(c.last?.maxX ?? -1)), "largo": dieci(Double(w.bounds.width)), "spazi": spazi.map { dieci($0) }, "in-fila": fila])
+        // coi tasti aperti, e ogni cerchio toccato in mezzo è il suo: il cielo si chiude dal suo cerchio, che adesso è l'ottavo
+        if let r = tasto(v, "Stelle") { await tocco(centro(r)); await attendi(3) { p.aperto && p.pieno == .stelle } }
+        await dormi(0.5)
+        await comanda(["foto": "cielo-13-otto-aperto"])
+        v = await censisci("cielo-otto-aperto")
+        if let r = tasto(v, "Cielo") {
+            await tocco(centro(r))
+            let spento = await attendi(2) { self.regia?.acceso == false }
+            esito("cielo-otto-spegne", ["ok": spento != nil, "ms": ms(spento)])
+        } else { esito("cielo-otto-spegne", ["ok": false, "errore": "cerchio Cielo non trovato"]) }
         await chiudiOcchi()
     }
 

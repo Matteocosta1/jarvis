@@ -207,7 +207,7 @@ struct Occhi: View {
     /// Gli Occhi manuali (non la Cucina, non l'automatico, non il giro): qui c'è il riconoscimento del mockup 23.
     private var manualeStark: Bool { !automatico && !video && !cucina }
     /// X-RAY c'è dove ARKit segue il viso o il corpo (non sul Mac): solo negli Occhi manuali.
-    private var raggiDisponibili: Bool { manualeStark && SupportoRaggiX.almenoUno }
+    private var raggiDisponibili: Bool { manualeStark && (SupportoRaggiX.almenoUno || RegistaTocco.otto) }
     private var occupato: Bool { scattando || registrando }
     /// Il modo scritto sotto il titolo.
     private var modoDetto: String {
