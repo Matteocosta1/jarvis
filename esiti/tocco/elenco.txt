@@ -1,21 +1,23 @@
-total 6440
-drwxr-xr-x  31 runner  wheel     992 Dec 29 23:02 .
+total 7456
+drwxr-xr-x  33 runner  wheel    1056 Dec 29 23:04 .
 drwxrwxrwt  21 root    wheel     672 Dec 29 22:59 ..
--rw-r--r--   1 runner  wheel   14183 Dec 29 23:02 censimento-cielo-altri.json
+-rw-r--r--   1 runner  wheel       3 Dec 29 23:03 bloccato.txt
+-rw-r--r--   1 runner  wheel   14183 Dec 29 23:03 censimento-cielo-altri.json
 -rw-r--r--   1 runner  wheel   17951 Dec 29 23:02 censimento-cielo-miniatura-2.json
 -rw-r--r--   1 runner  wheel   17951 Dec 29 23:02 censimento-cielo-miniatura-stelle.json
 -rw-r--r--   1 runner  wheel   14478 Dec 29 23:02 censimento-cielo-miniatura.json
 -rw-r--r--   1 runner  wheel   14713 Dec 29 23:00 censimento-cielo-riapre.json
 -rw-r--r--   1 runner  wheel   16214 Dec 29 23:01 censimento-cielo-venti.json
 -rw-r--r--   1 runner  wheel   16514 Dec 29 23:00 censimento-cielo-x.json
--rw-r--r--   1 runner  wheel     115 Dec 29 23:02 cmd-682.json
--rw-r--r--   1 runner  wheel   23156 Dec 29 22:57 controllo-blocchi.txt
+-rw-r--r--   1 runner  wheel   26880 Dec 29 23:03 controllo-blocchi.txt
 -rw-r--r--   1 runner  wheel  233398 Dec 29 22:59 foto-cielo-1-aperto.jpg
 -rw-r--r--   1 runner  wheel   91645 Dec 29 23:02 foto-cielo-14-foto.jpg
 -rw-r--r--   1 runner  wheel  229908 Dec 29 23:02 foto-cielo-14-miniatura-stelle.jpg
 -rw-r--r--   1 runner  wheel  239939 Dec 29 23:02 foto-cielo-14-miniatura.jpg
 -rw-r--r--   1 runner  wheel  217244 Dec 29 23:02 foto-cielo-15-notifica-toccata.jpg
 -rw-r--r--   1 runner  wheel  225178 Dec 29 23:02 foto-cielo-15-notifica.jpg
+-rw-r--r--   1 runner  wheel  234119 Dec 29 23:03 foto-cielo-16-poca-memoria.jpg
+-rw-r--r--   1 runner  wheel  211693 Dec 29 23:03 foto-cielo-16-tornato-da-fuori.jpg
 -rw-r--r--   1 runner  wheel  235254 Dec 29 22:59 foto-cielo-4-stelle.jpg
 -rw-r--r--   1 runner  wheel  227930 Dec 29 22:59 foto-cielo-8-tornato.jpg
 -rw-r--r--   1 runner  wheel  189469 Dec 29 22:40 foto-inizio.jpg
@@ -29,4 +31,4 @@ drwxrwxrwt  21 root    wheel     672 Dec 29 22:59 ..
 -rw-r--r--   1 runner  wheel  147910 Dec 29 22:46 foto-sordo-5.jpg
 -rw-r--r--   1 runner  wheel      67 Dec 29 22:38 prove.txt
 -rw-r--r--   1 runner  wheel     850 Dec 29 23:02 robot.log
--rw-r--r--   1 runner  wheel  309601 Dec 29 23:02 spia.log
+-rw-r--r--   1 runner  wheel  379059 Dec 29 23:04 spia.log

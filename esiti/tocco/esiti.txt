@@ -160,3 +160,17 @@
 3037.5027 E {"detto":"-","fase":"attesa","ms":664,"ok":true,"presa":true,"prova":"cielo-dopo-la-notifica"}
 3037.5086 V [seguito] Ecco Giove, Sir, nel Leone.
 3041.1327 E {"acceso":true,"cerchio":"Flash","detto":["Qui la fotocamera non c'è, Sir."],"fermo-max-ms":165,"ok":true,"prova":"cielo-altri-cerchi"}
+3043.3924 E {"acceso":true,"cerchio":"Etichette","detto":["Qui la fotocamera non c'è, Sir."],"fermo-max-ms":133,"ok":true,"prova":"cielo-altri-cerchi"}
+3045.6769 E {"acceso":true,"cerchio":"Ologramma","detto":["Qui la fotocamera non c'è, Sir."],"fermo-max-ms":277,"ok":true,"prova":"cielo-altri-cerchi"}
+3047.8741 E {"acceso":true,"cerchio":"Cerca","detto":["Qui la fotocamera non c'è, Sir."],"fermo-max-ms":221,"ok":true,"prova":"cielo-altri-cerchi"}
+3050.1086 E {"acceso":true,"cerchio":"Manda allo Studio","detto":["Qui la fotocamera non c'è, Sir."],"fermo-max-ms":117,"ok":true,"prova":"cielo-altri-cerchi"}
+3052.4449 E {"acceso":true,"cerchio":"Aereo","detto":["Qui la fotocamera non c'è, Sir."],"fermo-max-ms":167,"ok":true,"prova":"cielo-altri-cerchi"}
+3066.5370 V [seguito] Ecco Saturno, Sir, nella Balena.
+3066.5661 E {"acceso":true,"detto":"Ecco Saturno, Sir, nella Balena.","fermo-max-ms":158,"ok":true,"presa":true,"prova":"cielo-senza-rete","ultimo-messaggio":"Non raggiungo il mio cervello, Sir: la rete c'è ma non mi fa passare. Riprovi tra un momento."}
+3074.9138 E {"agganciato":"Betelgeuse","fermato":true,"fotogrammi-dopo":49,"girato":12.699999999999999,"giro":0,"ok":true,"pannello":false,"prima":"Betelgeuse","prova":"cielo-fuori-e-dentro","schermo-sveglio":true,"torna-ms":272}
+3082.5941 E {"agganciato":"-","fermato":true,"fotogrammi-dopo":49,"girato":12.699999999999999,"giro":1,"ok":true,"pannello":true,"prima":"-","prova":"cielo-fuori-e-dentro","schermo-sveglio":true,"torna-ms":223}
+3092.9648 E {"agganciato":"Betelgeuse","fermato":true,"fotogrammi-dopo":38,"girato":12.699999999999999,"giro":2,"ok":true,"pannello":false,"prima":"Betelgeuse","prova":"cielo-fuori-e-dentro","schermo-sveglio":true,"torna-ms":352}
+3095.0849 V [seguito] Ecco Orione, Sir.
+3095.6885 E {"agganciato":"Orione","fermo-max-ms":50,"ms":436,"ok":true,"prova":"cielo-poca-memoria"}
+3096.4826 E {"atteso-ms":16.670000000000002,"fotogrammi":4402,"fra-uno-e-l-altro-99-ms":79.950000000000003,"fra-uno-e-l-altro-meta-ms":16.670000000000002,"lavoro-99-ms":3.73,"lavoro-max-ms":28.170000000000002,"lavoro-meta-ms":0.98999999999999999,"ok":true,"prova":"cielo-lavoro-incroci"}
+3097.6945 E {"chiusa-ms":94,"come":"tutto insieme","fermo-ms":94,"ok":true,"prova":"cielo-chiusura","spento-ms":843}

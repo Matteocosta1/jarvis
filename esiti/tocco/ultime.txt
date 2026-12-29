@@ -1,40 +1,40 @@
-3006.2673 F 114
-3006.3173 F 50
-3006.4006 F 65
-3006.4507 F 50
-3006.5673 F 65
-3006.6338 F 48
-3006.7339 E {"fotogrammi-dopo":26,"ms":0,"ok":true,"prova":"cielo-foto-finite"}
-3006.8347 F 201
-3006.9006 F 46
-3007.0006 F 74
-3007.1172 F 83
-3008.1816 F 64
-3010.2173 F 217
-3011.0508 F 84
-3011.6609 G fascia -1 riceve? accesa true spenta false rett (359.8500000000001, 119.16666666666666, 38.0, 105.18465914023201) dito (270.0, 470.0) dentro false foglio false stato 0
-3011.6613 G fascia 1 riceve? accesa false spenta false rett (0.0, 0.0, 0.0, 0.0) dito (270.0, 470.0) dentro false foglio false stato 0
-3011.6372 T giu 270.0 470.0 arrivato 3011.6636
-3011.7853 F 50
-3011.9514 F 50
-3012.1872 T su 150.0 470.0 arrivato 3012.2019
-3012.2019 M 23
-3012.7097 E {"fermo-max-ms":217,"fotogrammi":187,"girato":13.800000000000001,"ok":true,"prova":"cielo-notifica"}
-3018.7172 F 75
-3018.8984 F 48
-3018.9512 F 53
-3036.6897 E {"acceso":true,"agganciato":"Betelgeuse","davanti":"Occhi","fermo-max-ms":33,"in-pausa":false,"letta-ms":-1,"ok":false,"prima":"Betelgeuse","prova":"cielo-notifica-toccata"}
-3036.7339 F 49
-3036.7839 F 50
-3037.5027 E {"detto":"-","fase":"attesa","ms":664,"ok":true,"presa":true,"prova":"cielo-dopo-la-notifica"}
-3037.5086 V [seguito] Ecco Giove, Sir, nel Leone.
-3037.5344 F 182
-3038.9320 F 115
-3039.1151 F 165
-3039.2462 G fascia -1 riceve? accesa true spenta false rett (359.8500000000001, 119.16666666666666, 38.0, 105.18465914023201) dito (43.33333333333333, 782.0) dentro false foglio false stato 0
-3039.2466 G fascia 1 riceve? accesa false spenta false rett (0.0, 0.0, 0.0, 0.0) dito (43.33333333333333, 782.0) dentro false foglio false stato 0
-3039.2226 T giu 43.3 782.0 arrivato 3039.2511
-3039.2893 T su 43.3 782.0 arrivato 3039.3013
-3039.3014 M 0
-3039.3024 P tick
-3041.1327 E {"acceso":true,"cerchio":"Flash","detto":["Qui la fotocamera non c'è, Sir."],"fermo-max-ms":165,"ok":true,"prova":"cielo-altri-cerchi"}
+3095.6885 E {"agganciato":"Orione","fermo-max-ms":50,"ms":436,"ok":true,"prova":"cielo-poca-memoria"}
+3095.9672 F 198
+3096.4826 E {"atteso-ms":16.670000000000002,"fotogrammi":4402,"fra-uno-e-l-altro-99-ms":79.950000000000003,"fra-uno-e-l-altro-meta-ms":16.670000000000002,"lavoro-99-ms":3.73,"lavoro-max-ms":28.170000000000002,"lavoro-meta-ms":0.98999999999999999,"ok":true,"prova":"cielo-lavoro-incroci"}
+3096.5871 F 120
+3096.5871 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
+3096.6340 F 47
+3097.3345 F 67
+3097.6945 E {"chiusa-ms":94,"come":"tutto insieme","fermo-ms":94,"ok":true,"prova":"cielo-chiusura","spento-ms":843}
+3100.5043 F 1820
+3101.5486 F 648
+3101.5487 B 303 dyld`dyld-internal < dyld`dyld-internal < dyld`dyld-internal < dyld`dyld-internal < libswiftCore.dylib`_ZL52swift_conformsToProtocolMaybeInstantiateSuperclassesPKN5swift14TargetMetadataINS_9InProcessEEEPKNS_24TargetProtocolDescriptorIS1_EEb < libswiftCore.dylib`swift_conformsToProtocolWithExecutionContext < libswiftCore.dylib`_ZN5swift19_conformsToProtocolEPKNS_11OpaqueValueEPKNS_14TargetMetadataINS_9InProcessEEENS_27TargetProtocolDescriptorRefIS4_EEPPKNS_18TargetWitnessTableIS4_EEPNS_27ConformanceExecutionContextE < libswiftCore.dylib`_ZN5swift25_checkGenericRequirementsEN7__swift9__runtime4llvm8ArrayRefINS_22GenericParamDescriptorEEENS3_INS_34TargetGenericRequirementDescriptorINS_9InProcessEEEEERNS2_15SmallVectorImplIPKvEENS2_12function_refIFSC_jjEEESH_NSF_IFPKNS_18TargetWitnessTableIS7_EEPKNS_14TargetMetadataIS7_EEjEEEPNS_27ConformanceExecutionContextE < libswiftCore.dylib`_ZL24_gatherGenericParametersPKN5swift23TargetContextDescriptorINS_9InProcessEEEN7__swift9__runtime4llvm8ArrayRefINS_19MetadataPackOrValueEEEPKNS_14TargetMetadataIS1_EERNS7_15SmallVectorImplIjEERNSF_IPKvEERNS_8Demangle9__runtime9DemanglerE < libswiftCore.dylib`_ZNK12_GLOBAL__N_122DecodedMetadataBuilder22createBoundGenericTypeEPKN5swift23TargetContextDescriptorINS1_9InProcessEEEN7__swift9__runtime4llvm8ArrayRefINS1_19MetadataPackOrValueEEESB_ < libswiftCore.dylib`_ZN5swift8Demangle9__runtime11TypeDecoderIN12_GLOBAL__N_122DecodedMetadataBuilderEE17decodeMangledTypeEPNS1_4NodeEjbb < libswiftCore.dylib`_ZN5swift8Demangle9__runtime11TypeDecoderIN12_GLOBAL__N_122DecodedMetadataBuilderEE17decodeGenericArgsEPNS1_4NodeEjRN7__swift9__runtime4llvm15SmallVectorImplINS_19MetadataPackOrValueEEE < libswiftCore.dylib`_ZN5swift8Demangle9__runtime11TypeDecoderIN12_GLOBAL__N_122DecodedMetadataBuilderEE17decodeMangledTypeEPNS1_4NodeEjbb < libswiftCore.dylib`_ZL30swift_getTypeByMangledNodeImplN5swift15MetadataRequestERNS_8Demangle9__runtime9DemanglerEPNS2_4NodeEPKPKvNSt3__18functionIFS8_jjEEENSC_IFPKNS_18TargetWitnessTableINS_9InProcessEEEPKNS_14TargetMetadataISG_EEjEEE < libswiftCore.dylib`swift_getTypeByMangledNode < libswiftCore.dylib`_ZL30swift_getTypeByMangledNameImplN5swift15MetadataRequestEN7__swift9__runtime4llvm9StringRefEPKPKvNSt3__18functionIFS6_jjEEENSA_IFPKNS_18TargetWitnessTableINS_9InProcessEEEPKNS_14TargetMetadataISE_EEjEEE < libswiftCore.dylib`swift_getTypeByMangledName < libswiftCore.dylib`_ZN12_GLOBAL__N_122DecodedMetadataBuilder17resolveOpaqueTypeEPN5swift8Demangle9__runtime4NodeEN7__swift9__runtime4llvm8ArrayRefINS9_INS1_19MetadataPackOrValueEEEEEj < libswiftCore.dylib`_ZN5swift8Demangle9__runtime11TypeDecoderIN12_GLOBAL__N_122DecodedMetadataBuilderEE17decodeMangledTypeEPNS1_4NodeEjbb < libswiftCore.dylib`_ZN5swift8Demangle9__runtime11TypeDecoderIN12_GLOBAL__N_122DecodedMetadataBuilderEE17decodeMangledTypeEPNS1_4NodeEjbb < libswiftCore.dylib`_ZN5swift8Demangle9__runtime11TypeDecoderIN12_GLOBAL__N_122DecodedMetadataBuilderEE17decodeMangledTypeEPNS1_4NodeEjbb < libswiftCore.dylib`_ZN5swift8Demangle9__runtime11TypeDecoderIN12_GLOBAL__N_122DecodedMetadataBuilderEE17decodeGenericArgsEPNS1_4NodeEjRN7__swift9__runtime4llvm15SmallVectorImplINS_19MetadataPackOrValueEEE < libswiftCore.dylib`_ZN5swift8Demangle9__runtime11TypeDecoderIN12_GLOBAL__N_122DecodedMetadataBuilderEE17decodeMangledTypeEPNS1_4NodeEjbb < libswiftCore.dylib`_ZN5swift8Demangle9__runtime11TypeDecoderIN12_GLOBAL__N_122DecodedMetadataBuilderEE17decodeGenericArgsEPNS1_4NodeEjRN7__swift9__runtime4llvm15SmallVectorImplINS_19MetadataPackOrValueEEE < libswiftCore.dylib`_ZN5swift8Demangle9__runtime11TypeDecoderIN12_GLOBAL__N_122DecodedMetadataBuilderEE17decodeMangledTypeEPNS1_4NodeEjbb < libswiftCore.dylib`_ZN5swift8Demangle9__runtime11TypeDecoderIN12_GLOBAL__N_122DecodedMetadataBuilderEE17decodeGenericArgsEPNS1_4NodeEjRN7__swift9__runtime4llvm15SmallVectorImplINS_19MetadataPackOrValueEEE < libswiftCore.dylib`_ZN5swift8Demangle9__runtime11TypeDecoderIN12_GLOBAL__N_122DecodedMetadataBuilderEE17decodeMangledTypeEPNS1_4NodeEjbb < libswiftCore.dylib`_ZN5swift8Demangle9__runtime11TypeDecoderIN12_GLOBAL__N_122DecodedMetadataBuilderEE17decodeGenericArgsEPNS1_4NodeEjRN7__swift9__runtime4llvm15SmallVectorImplINS_19MetadataPackOrValueEEE < libswiftCore.dylib`_ZN5swift8Demangle9__runtime11TypeDecoderIN12_GLOBAL__N_122DecodedMetadataBuilderEE17decodeMangledTypeEPNS1_4NodeEjbb < libswiftCore.dylib`_ZN5swift8Demangle9__runtime11TypeDecoderIN12_GLOBAL__N_122DecodedMetadataBuilderEE17decodeMangledTypeEPNS1_4NodeEjbb < libswiftCore.dylib`_ZN5swift8Demangle9__runtime11TypeDecoderIN12_GLOBAL__N_122DecodedMetadataBuilderEE17decodeGenericArgsEPNS1_4NodeEjRN7__swift9__runtime4llvm15SmallVectorImplINS_19MetadataPackOrValueEEE < libswiftCore.dylib`_ZN5swift8Demangle9__runtime11TypeDecoderIN12_GLOBAL__N_122DecodedMetadataBuilderEE17decodeMangledTypeEPNS1_4NodeEjbb < libswiftCore.dylib`_ZN5swift8Demangle9__runtime11TypeDecoderIN12_GLOBAL__N_122DecodedMetadataBuilderEE17decodeGenericArgsEPNS1_4NodeEjRN7__swift9__runtime4llvm15SmallVectorImplINS_19MetadataPackOrValueEEE < libswiftCore.dylib`_ZN5swift8Demangle9__runtime11TypeDecoderIN12_GLOBAL__N_122DecodedMetadataBuilderEE17decodeMangledTypeEPNS1_4NodeEjbb < libswiftCore.dylib`_ZN5swift8Demangle9__runtime11TypeDecoderIN12_GLOBAL__N_122DecodedMetadataBuilderEE17decodeMangledTypeEPNS1_4NodeEjbb < libswiftCore.dylib`_ZN5swift8Demangle9__runtime11TypeDecoderIN12_GLOBAL__N_122DecodedMetadataBuilderEE17decodeGenericArgsEPNS1_4NodeEjRN7__swift9__runtime4llvm15SmallVectorImplINS_19MetadataPackOrValueEEE < libswiftCore.dylib`_ZN5swift8Demangle9__runtime11TypeDecoderIN12_GLOBAL__N_122DecodedMetadataBuilderEE17decodeMangledTypeEPNS1_4NodeEjbb < libswiftCore.dylib`_ZN5swift8Demangle9__runtime11TypeDecoderIN12_GLOBAL__N_122DecodedMetadataBuilderEE17decodeGenericArgsEPNS1_4NodeEjRN7__swift9__runtime4llvm15SmallVectorImplINS_19MetadataPackOrValueEEE < libswiftCore.dylib`_ZN5swift8Demangle9__runtime11TypeDecoderIN12_GLOBAL__N_122DecodedMetadataBuilderEE17decodeMangledTypeEPNS1_4NodeEjbb < libswiftCore.dylib`_ZN5swift8Demangle9__runtime11TypeDecoderIN12_GLOBAL__N_122DecodedMetadataBuilderEE17decodeGenericArgsEPNS1_4NodeEjRN7__swift9__runtime4llvm15SmallVectorImplINS_19MetadataPackOrValueEEE < libswiftCore.dylib`_ZN5swift8Demangle9__runtime11TypeDecoderIN12_GLOBAL__N_122DecodedMetadataBuilderEE17decodeMangledTypeEPNS1_4NodeEjbb < libswiftCore.dylib`_ZN5swift8Demangle9__runtime11TypeDecoderIN12_GLOBAL__N_122DecodedMetadataBuilderEE17decodeGenericArgsEPNS1_4NodeEjRN7__swift9__runtime4llvm15SmallVectorImplINS_19MetadataPackOrValueEEE < libswiftCore.dylib`_ZN5swift8Demangle9__runtime11TypeDecoderIN12_GLOBAL__N_122DecodedMetadataBuilderEE17decodeMangledTypeEPNS1_4NodeEjbb < libswiftCore.dylib`_ZN5swift8Demangle9__runtime11TypeDecoderIN12_GLOBAL__N_122DecodedMetadataBuilderEE17decodeMangledTypeEPNS1_4NodeEjbb < libswiftCore.dylib`_ZL30swift_getTypeByMangledNodeImplN5swift15MetadataRequestERNS_8Demangle9__runtime9DemanglerEPNS2_4NodeEPKPKvNSt3__18functionIFS8_jjEEENSC_IFPKNS_18TargetWitnessTableINS_9InProcessEEEPKNS_14TargetMetadataISG_EEjEEE < libswiftCore.dylib`swift_getTypeByMangledNode < libswiftCore.dylib`_ZL30swift_getTypeByMangledNameImplN5swift15MetadataRequestEN7__swift9__runtime4llvm9StringRefEPKPKvNSt3__18functionIFS6_jjEEENSA_IFPKNS_18TargetWitnessTableINS_9InProcessEEEPKNS_14TargetMetadataISE_EEjEEE < libswiftCore.dylib`swift_getTypeByMangledName < libswiftCore.dylib`_ZL38swift_getAssociatedTypeWitnessSlowImplN5swift15MetadataRequestEPNS_18TargetWitnessTableINS_9InProcessEEEPKNS_14TargetMetadataIS2_EEPKNS_25TargetProtocolRequirementIS2_EESC_ < libswiftCore.dylib`_ZNK12_GLOBAL__N_122DecodedMetadataBuilder25createDependentMemberTypeEN7__swift9__runtime4llvm9StringRefEN5swift19MetadataPackOrValueENS5_27TargetProtocolDescriptorRefINS5_9InProcessEEE < libswiftCore.dylib`_ZN5swift8Demangle9__runtime11TypeDecoderIN12_GLOBAL__N_122DecodedMetadataBuilderEE17decodeMangledTypeEPNS1_4NodeEjbb < libswiftCore.dylib`_ZL30swift_getTypeByMangledNodeImplN5swift15MetadataRequestERNS_8Demangle9__runtime9DemanglerEPNS2_4NodeEPKPKvNSt3__18functionIFS8_jjEEENSC_IFPKNS_18TargetWitnessTableINS_9InProcessEEEPKNS_14TargetMetadataISG_EEjEEE < libswiftCore.dylib`swift_getTypeByMangledNode < libswiftCore.dylib`_ZL30swift_getTypeByMangledNameImplN5swift15MetadataRequestEN7__swift9__runtime4llvm9StringRefEPKPKvNSt3__18functionIFS6_jjEEENSA_IFPKNS_18TargetWitnessTableINS_9InProcessEEEPKNS_14TargetMetadataISE_EEjEEE < libswiftCore.dylib`swift_getTypeByMangledName < libswiftCore.dylib`_ZL38swift_getAssociatedTypeWitnessSlowImplN5swift15MetadataRequestEPNS_18TargetWitnessTableINS_9InProcessEEEPKNS_14TargetMetadataIS2_EEPKNS_25TargetProtocolRequirementIS2_EESC_ < SwiftUICore`$s7SwiftUI12BodyAccessorPAAE04makeC09container6inputs6fieldsAA11_GraphValueVy0C0QzG_AA22_DynamicPropertyBufferVSgtAIy9ContainerQzG_AA01_I6InputsVzAA0kL5CacheV6FieldsVtF < SwiftUICore`$s7SwiftUI4ViewPAAE8makeBody33_CE1D93D8ECBBEB5FE2E32E69A123E7CBLL4view6inputs6fieldsAA11_GraphValueVy0E0QzG_AA22_DynamicPropertyBufferVSgtAJyxG_AA01_S6InputsVzAA0uV5CacheV6FieldsVtFZ < SwiftUICore`$s7SwiftUI4ViewPAAE04makeC4List4view6inputsAA01_cE7OutputsVAA11_GraphValueVyxG_AA01_cE6InputsVtFZ < SwiftUICore`$s7SwiftUI4ViewPAAE05_makeC4List4view6inputsAA01_cE7OutputsVAA11_GraphValueVyxG_AA01_cE6InputsVtFZ < Untitled Project.debug.dylib`$s16Untitled_Project13CorniceSchedaVyxG7SwiftUI4ViewAaeFP05_makeG4List4view6inputsAE01_gI7OutputsVAE11_GraphValueVyxG_AE01_gI6InputsVtFZTW < SwiftUICore`$s7SwiftUI15ModifiedContentVA2A4ViewRzAA0E8ModifierR_rlE05_makeE4List4view6inputsAA01_eH7OutputsVAA11_GraphValueVyACyxq_GG_AA01_eH6InputsVtFZAjA01_L0V_APtcfU0_ < SwiftUICore`$s7SwiftUI27ViewModifierContentProvider33_2BA0A33A15B7F322F46AFB9D0D1A262DLLPAAE012providerMakeC4List4view6inputsAA01_cS7OutputsVAA11_GraphValueVyxG_AA01_cS6InputsVtFZ < SwiftUICore`$s7SwiftUI21_ViewModifier_ContentV05_makeC4List4view6inputsAA01_cG7OutputsVAA11_GraphValueVyACyxGG_AA01_cG6InputsVtFZ
+3101.5485 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezCosti n1 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
+3101.7355 F 187
+3101.8176 F 82
+3101.8672 F 50
+3101.9673 F 65
+3102.0193 F 52
+3102.0838 F 65
+3102.3218 F 220
+3102.3218 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n1 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
+3102.5728 F 251
+3102.5728 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezMeteo n2 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
+3102.7173 F 144
+3102.7172 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezMeteo n2 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,0
+3102.9368 F 85
+3103.0339 F 50
+3103.2915 F 173
+3103.9998 G fascia -1 riceve? accesa true spenta false rett (359.8500000000001, 119.16666666666666, 38.0, 105.18465914023201) dito (389.0, 430.0) dentro false foglio false stato 0
+3104.0026 G fascia 1 riceve? accesa false spenta false rett (0.0, 0.0, 0.0, 0.0) dito (389.0, 430.0) dentro false foglio false stato 0
+3103.9655 T giu 389.0 430.0 arrivato 3104.0057
+3104.0191 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezMeteo n2 navbordo bor0.00 P0.00 riv0.00 ks0 si0 fa105,0
+3104.1418 F 123
+3104.1418 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezMeteo n2 navbordo bor-0.44 P0.00 riv0.00 ks0 si0 fa105,0
+3104.1655 T su 189.0 430.0 arrivato 3104.1929
+3104.1931 M 5
+3104.2673 F 125
+3104.2672 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezMeteo n2 navbordo bor-1.00 P0.00 riv0.00 ks0 si0 fa105,0
+3104.3506 F 66
+3104.4675 F 117
+3104.6424 F 175
