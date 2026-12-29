@@ -1,6 +1,6 @@
 total 520
 drwxr-xr-x   8 runner  wheel     256 Dec 29 21:26 .
-drwxrwxrwt  22 root    wheel     704 Dec 29 21:26 ..
+drwxrwxrwt  23 root    wheel     736 Dec 29 21:31 ..
 -rw-r--r--   1 runner  wheel       3 Dec 29 21:24 bloccato.txt
 -rw-r--r--   1 runner  wheel  189476 Dec 29 21:24 foto-inizio.jpg
 -rw-r--r--   1 runner  wheel   55684 Dec 29 21:26 foto-tutto-fermo.jpg
