@@ -1,40 +1,40 @@
-614.4571 G fascia 1 riceve? accesa false spenta false rett (0.0, 0.0, 0.0, 0.0) dito (57.0, 685.6666564941406) dentro false foglio false stato 0
-614.4187 T giu 57.0 685.7 arrivato 614.4674
-614.4695 F 52
-614.4854 T su 57.0 685.7 arrivato 614.5013
-614.5013 M 0
-614.5018 P tick
-614.5613 F 84
-614.9340 F 48
-616.0056 F 72
-616.2172 F 148
-616.4636 G fascia -1 riceve? accesa true spenta false rett (359.8500000000001, 119.16666666666666, 38.0, 105.18465914023201) dito (355.6666564941406, 782.3333282470703) dentro false foglio false stato 0
-616.4650 G fascia 1 riceve? accesa false spenta false rett (0.0, 0.0, 0.0, 0.0) dito (355.6666564941406, 782.3333282470703) dentro false foglio false stato 0
-616.4399 T giu 355.7 782.3 arrivato 616.4687
-616.4795 F 46
-616.5065 T su 355.7 782.3 arrivato 616.5187
-616.5188 M 0
-616.5202 P tick
-616.6023 F 102
-616.7342 E {"ms":0,"ok":true,"prova":"cielo-otto-spegne"}
-616.9012 F 199
-616.9012 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
-616.9583 F 57
-617.1238 F 123
-617.3898 F 104
-617.4942 F 104
-617.6005 F 106
-617.7056 F 105
-617.8115 F 106
-617.9212 F 110
-618.0251 F 104
-618.0849 F 60
-618.7086 F 290
-618.7086 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezOcchi n1 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
-618.8265 F 118
-618.9235 F 52
-619.1337 F 63
-619.2171 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezOcchi n1 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,0
-619.3897 F 54
-619.5228 F 85
-620.0680 E {"a-mano":true,"agganciato":"Orione","apertura-ms":566,"bussola":false,"dalla-frase-ms":1062,"frase":"guarda il cielo","ok":true,"presa":true,"prova":"cielo-riapre-1"}
+657.3182 P tick
+658.5395 E {"apre-ms":67,"cielo-fermo":true,"come":"a voce","fermo-max-ms":82,"fotogrammi-dopo":61,"ok":true,"presa":true,"prova":"cielo-foto-sopra","torna-ms":0}
+658.6672 F 92
+658.7742 G fascia -1 riceve? accesa true spenta false rett (359.8500000000001, 119.16666666666666, 38.0, 105.18465914023201) dito (196.3333282470703, 449.3333282470703) dentro false foglio false stato 0
+658.7744 G fascia 1 riceve? accesa false spenta false rett (0.0, 0.0, 0.0, 0.0) dito (196.3333282470703, 449.3333282470703) dentro false foglio false stato 0
+658.7540 T giu 196.3 449.3 arrivato 658.7783
+658.8207 T su 196.3 449.3 arrivato 658.8347
+658.8348 M 0
+658.8357 P tick
+658.8934 F 57
+659.8030 G fascia -1 riceve? accesa true spenta false rett (359.8500000000001, 119.16666666666666, 38.0, 105.18465914023201) dito (300.0, 430.0) dentro false foglio false stato 0
+659.8031 G fascia 1 riceve? accesa false spenta false rett (0.0, 0.0, 0.0, 0.0) dito (300.0, 430.0) dentro false foglio false stato 0
+659.7935 T giu 300.0 430.0 arrivato 659.8055
+660.0935 T su 110.0 430.0 arrivato 660.1014
+660.1015 M 16
+660.7703 G fascia -1 riceve? accesa true spenta false rett (359.8500000000001, 119.16666666666666, 38.0, 105.18465914023201) dito (110.0, 430.0) dentro false foglio false stato 0
+660.7705 G fascia 1 riceve? accesa false spenta false rett (0.0, 0.0, 0.0, 0.0) dito (110.0, 430.0) dentro false foglio false stato 0
+660.7649 T giu 110.0 430.0 arrivato 660.7727
+661.0649 T su 300.0 430.0 arrivato 661.0845
+661.0846 M 14
+661.7200 G fascia -1 riceve? accesa true spenta false rett (359.8500000000001, 119.16666666666666, 38.0, 105.18465914023201) dito (196.66665649414062, 96.0) dentro false foglio false stato 0
+661.7201 G fascia 1 riceve? accesa false spenta false rett (0.0, 0.0, 0.0, 0.0) dito (196.66665649414062, 96.0) dentro false foglio false stato 0
+661.7124 T giu 196.7 96.0 arrivato 661.7207
+661.7791 T su 196.7 96.0 arrivato 661.8016
+661.8017 M 0
+661.8020 P tick
+663.0580 E {"apre-ms":0,"cielo-fermo":true,"come":"dalla miniatura","fermo-max-ms":92,"fotogrammi-dopo":62,"ok":true,"presa":true,"prova":"cielo-foto-sopra","torna-ms":0}
+663.0975 F 47
+664.5172 F 65
+665.8304 E {"fotogrammi-dopo":60,"ms":0,"ok":true,"prova":"cielo-foto-finite"}
+668.5839 F 65
+670.1384 G fascia -1 riceve? accesa true spenta false rett (359.8500000000001, 119.16666666666666, 38.0, 105.18465914023201) dito (270.0, 470.0) dentro false foglio false stato 0
+670.1387 G fascia 1 riceve? accesa false spenta false rett (0.0, 0.0, 0.0, 0.0) dito (270.0, 470.0) dentro false foglio false stato 0
+670.1244 T giu 270.0 470.0 arrivato 670.1402
+670.6744 T su 150.0 470.0 arrivato 670.6847
+670.6847 M 25
+671.2049 E {"fermo-max-ms":65,"fotogrammi":171,"girato":13.800000000000001,"ok":true,"prova":"cielo-notifica"}
+680.1129 F 46
+688.2957 E {"acceso":true,"agganciato":"Betelgeuse","davanti":"Occhi","fermo-max-ms":46,"in-pausa":false,"letta-ms":-1,"ok":false,"prima":"Betelgeuse","prova":"cielo-notifica-toccata"}
+688.9562 E {"detto":"-","fase":"attesa","ms":648,"ok":true,"presa":true,"prova":"cielo-dopo-la-notifica"}

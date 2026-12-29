@@ -205,3 +205,26 @@
 614.3697 E {"a":373.19999999999999,"cerchi":8,"da":19.5,"in-fila":true,"largo":393,"mancano":[],"ok":true,"prova":"cielo-otto","spazi":[7.7000000000000002,4.2999999999999998,7.7000000000000002,10.300000000000001,10.699999999999999,10.6,10.4]}
 616.7342 E {"ms":0,"ok":true,"prova":"cielo-otto-spegne"}
 620.0680 E {"a-mano":true,"agganciato":"Orione","apertura-ms":566,"bussola":false,"dalla-frase-ms":1062,"frase":"guarda il cielo","ok":true,"presa":true,"prova":"cielo-riapre-1"}
+620.0996 V [seguito] Orione, Sir. Le tre stelle in fila sono la sua cintura.
+624.7680 E {"a-mano":true,"agganciato":"Orione","apertura-ms":564,"bussola":false,"dalla-frase-ms":963,"frase":"dov'è Giove?","ok":true,"presa":true,"prova":"cielo-riapre-2"}
+625.5161 V [seguito] Ecco Giove, Sir, nel Leone.
+627.8941 E {"acceso":true,"agganciato":"Giove","occhi-aperti":true,"ok":true,"prova":"cielo-riapre"}
+635.2301 E {"ms":7335,"ok":true,"prova":"cielo-in-memoria"}
+636.5024 E {"chiusa-ms":156,"come":"tutto insieme","fermo-ms":156,"ok":true,"prova":"cielo-chiusura","spento-ms":1269}
+640.4955 E {"acceso":false,"comando":false,"ok":true,"prova":"cielo-chiuso-di-corsa","resta":true,"schermo-sveglio":false}
+643.9298 E {"a-mano":true,"agganciato":"Cigno","apertura-ms":535,"bussola":false,"dalla-frase-ms":807,"frase":"dov'è il Sole?","ok":true,"presa":true,"prova":"cielo-apre-giorno"}
+644.6826 V [seguito] Ecco il Sole, Sir, nel Sagittario.
+645.4741 E {"agganciato":"Sole","detto":"Ecco il Sole, Sir, nel Sagittario.","ok":true,"prova":"cielo-giorno"}
+647.2150 E {"chiusa-ms":81,"come":"tutto insieme","fermo-ms":81,"ok":true,"prova":"cielo-chiusura","spento-ms":1166}
+647.6216 I finita cielo in 405.1 s, fotogrammi 21573
+647.6218 I prova cielo-incroci
+648.9466 E {"a-mano":true,"agganciato":"Orione","apertura-ms":520,"bussola":false,"dalla-frase-ms":802,"frase":"guarda il cielo","ok":true,"presa":true,"prova":"cielo-incroci-apre"}
+648.9749 V [seguito] Orione, Sir. Le tre stelle in fila sono la sua cintura.
+652.4289 E {"cerchi":7,"cerchi-da":757.79999999999995,"cima":592.29999999999995,"dentro":true,"dove":"con la miniatura","ok":true,"prova":"cielo-posti","scheda-fino-a":336,"tasti":7,"ultima-cella":737.29999999999995}
+654.2749 E {"cerchi":7,"cerchi-da":757.79999999999995,"cima":490.30000000000001,"dentro":true,"dove":"con la miniatura e le stelle","ok":true,"prova":"cielo-posti","scheda-fino-a":336,"tasti":7,"ultima-cella":735.29999999999995}
+658.5395 E {"apre-ms":67,"cielo-fermo":true,"come":"a voce","fermo-max-ms":82,"fotogrammi-dopo":61,"ok":true,"presa":true,"prova":"cielo-foto-sopra","torna-ms":0}
+663.0580 E {"apre-ms":0,"cielo-fermo":true,"come":"dalla miniatura","fermo-max-ms":92,"fotogrammi-dopo":62,"ok":true,"presa":true,"prova":"cielo-foto-sopra","torna-ms":0}
+665.8304 E {"fotogrammi-dopo":60,"ms":0,"ok":true,"prova":"cielo-foto-finite"}
+671.2049 E {"fermo-max-ms":65,"fotogrammi":171,"girato":13.800000000000001,"ok":true,"prova":"cielo-notifica"}
+688.2957 E {"acceso":true,"agganciato":"Betelgeuse","davanti":"Occhi","fermo-max-ms":46,"in-pausa":false,"letta-ms":-1,"ok":false,"prima":"Betelgeuse","prova":"cielo-notifica-toccata"}
+688.9562 E {"detto":"-","fase":"attesa","ms":648,"ok":true,"presa":true,"prova":"cielo-dopo-la-notifica"}
