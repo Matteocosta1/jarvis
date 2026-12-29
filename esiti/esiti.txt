@@ -1,0 +1,40 @@
+389.0691 I regista partito
+397.8963 E {"angoli":[2.3561944901923448,2.5446900494077322,2.7331856086231197,2.9216811678385071,3.1101767270538945,3.2986722862692819,3.7384952577718527,3.9269908169872401,4.1154863762026279,4.3039819354180153,4.4924774946334027,4.9323004661359739,5.1207960253513614,5.3092915845667488,5.4977871437821362,5.6862827029975236,6.1261056745000948,6.3146012337154822,6.5030967929308696,6.691592352146257,6.8800879113616444,7.0685834705770318,7.476990515543708,7.6654860747590954,7.8539816339744828,8.0424771931898711,8.2309727524052576],"bassa":[10,425,117,150],"chat":[611.5,754],"corona":[-4.8500000000000227,143.16666666666666,402.70000000000016,372],"dock":[209.66666666666666,83,172.33333333333329,34.333333333333329],"fasciaAlta":[359.85000000000008,119.16666666666666,38,105.18465914023201],"fasciaPagine":[0,385,64,230],"fila":[220.66666666666666,242.66666666666666,264.5,286.33333333333331,308.66666666666663,330.33333333333337,350.16666666666663,370.83333333333326],"lato":372,"nomi":["Diario","Confidente","Vitals","Sonno","Cuore","Trainer","Briefing","Meteo","Email","Messaggi","Spesa","Occhi","Cucina","Scanner","Shazam","Foto","Ricordi","Interprete","Browser","Serata","Telefono","LiDAR","Sentinella","Profiler","Wiretap","Satellite","Bea"],"prova":"geometria","schermo":[393,852],"sicura":[59,34],"sottoIcone":117.16666666666666}
+398.2925 I prova censimento
+402.9310 E {"davanti":"Impostazioni","prova":"censimento","reparto":"impostazioni"}
+408.2580 E {"davanti":"Meteo","prova":"censimento","reparto":"meteo"}
+413.6845 E {"davanti":"Spesa","prova":"censimento","reparto":"spesa"}
+418.8027 E {"davanti":"Costi","prova":"censimento","reparto":"costi"}
+425.5663 E {"davanti":"Briefing","prova":"censimento","reparto":"briefing"}
+433.2021 E {"davanti":"Email","prova":"censimento","reparto":"email"}
+438.8923 E {"davanti":"Messaggi","prova":"censimento","reparto":"messaggi"}
+444.6866 E {"davanti":"Telefono","prova":"censimento","reparto":"telefono"}
+449.7213 E {"davanti":"Diario","prova":"censimento","reparto":"diario"}
+455.3131 E {"davanti":"Confidente","prova":"censimento","reparto":"confidente"}
+460.4362 E {"davanti":"Ricordi","prova":"censimento","reparto":"ricordi"}
+467.3784 E {"davanti":"Foto","prova":"censimento","reparto":"foto"}
+481.2856 E {"davanti":"Browser","prova":"censimento","reparto":"browser"}
+486.5417 E {"davanti":"Interprete","prova":"censimento","reparto":"interprete"}
+492.9656 E {"davanti":"Bea","prova":"censimento","reparto":"bea"}
+497.6786 E {"davanti":"Serata","prova":"censimento","reparto":"serata"}
+504.4675 E {"davanti":"Musica","prova":"censimento","reparto":"musica"}
+509.9325 E {"davanti":"Workshop","prova":"censimento","reparto":"app"}
+515.3098 E {"davanti":"Obiettivi","prova":"censimento","reparto":"obiettivi"}
+520.3929 E {"davanti":"Satellite","prova":"censimento","reparto":"satellite"}
+525.5430 E {"davanti":"Wiretap","prova":"censimento","reparto":"wiretap"}
+533.3125 E {"davanti":"Shazam","prova":"censimento","reparto":"shazam"}
+538.4820 E {"davanti":"GitHub","prova":"censimento","reparto":"github"}
+543.5426 E {"davanti":"Supabase","prova":"censimento","reparto":"supabase"}
+548.6497 E {"davanti":"Archivio","prova":"censimento","reparto":"archivio"}
+555.3982 E {"davanti":"EDITH","prova":"censimento","reparto":"edith"}
+562.0865 E {"davanti":"Vitals","prova":"censimento","reparto":"vitals"}
+567.1169 E {"davanti":"Sonno","prova":"censimento","reparto":"sonno"}
+572.2121 E {"davanti":"Cuore","prova":"censimento","reparto":"cuore"}
+577.1862 E {"davanti":"Scanner","prova":"censimento","reparto":"scanner"}
+583.3378 E {"davanti":"Sentinella","prova":"censimento","reparto":"sentinella"}
+588.1788 E {"davanti":"-","prova":"censimento","reparto":"occhi"}
+592.9276 E {"davanti":"-","prova":"censimento","reparto":"profiler"}
+597.8122 E {"davanti":"Trainer","prova":"censimento","reparto":"allenatore"}
+606.5552 E {"davanti":"LiDAR","prova":"censimento","reparto":"lidar"}
+607.3120 I finita censimento in 209.0 s, fotogrammi 9105
+607.3132 I fine

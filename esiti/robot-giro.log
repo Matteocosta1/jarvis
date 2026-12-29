@@ -1,0 +1,332 @@
+Command line invocation:
+    /Applications/Xcode_26.3.app/Contents/Developer/usr/bin/xcodebuild test-without-building -project robot/Dito.xcodeproj -scheme Dito -destination id=56DF86A0-FF03-4E3E-8701-32C51EA8FFD0 -derivedDataPath ddRobot
+
+--- xcodebuild: WARNING: Using the first of multiple matching destinations:
+{ platform:iOS Simulator, arch:arm64, id:56DF86A0-FF03-4E3E-8701-32C51EA8FFD0, OS:18.6, name:Tocco }
+{ platform:iOS Simulator, arch:x86_64, id:56DF86A0-FF03-4E3E-8701-32C51EA8FFD0, OS:18.6, name:Tocco }
+2026-12-29 19:00:42.784231+0000 Dito-Runner[6587:23503] [Default] Running tests...
+    t =      nans Interface orientation changed to Portrait
+Test Suite 'All tests' started at 2026-12-29 19:00:51.558.
+Test Suite 'Dito.xctest' started at 2026-12-29 19:00:51.561.
+Test Suite 'DitoRobot' started at 2026-12-29 19:00:51.562.
+Test Case '-[DitoRobot testRobot]' started.
+    t =     0.00s Start Test at 2026-12-29 19:00:51.563
+    t =     0.80s Set Up
+    t =     1.17s Open it.discosizer.jarvis
+    t =     1.17s     Launch it.discosizer.jarvis
+    t =    11.06s         Setting up automation session
+    t =    19.29s Waiting 1.5s for Alert (First Match) to exist
+    t =    20.38s     Checking `Expect predicate `existsNoRetry == 1` for object Alert (First Match)`
+    t =    20.39s         Checking existence of `Alert (First Match)`
+    t =    20.81s     Checking existence of `Alert (First Match)`
+    t =    20.85s Find the Alert (First Match)
+    t =    22.14s Waiting 0.8s for Alert (First Match) to exist
+    t =    22.95s     Checking existence of `Alert (First Match)`
+    t =    23.05s Collecting debug information to assist test failure triage
+    t =    23.05s     Requesting snapshot of accessibility hierarchy for app with pid 1989
+    t =    25.29s Find the Application 'it.discosizer.jarvis'
+    t =    27.76s Waiting 1.5s for Alert (First Match) to exist
+    t =    28.82s     Checking `Expect predicate `existsNoRetry == 1` for object Alert (First Match)`
+    t =    28.82s         Checking existence of `Alert (First Match)`
+    t =    28.97s         Capturing element debug description
+    t =    29.26s     Checking existence of `Alert (First Match)`
+    t =    29.35s Collecting debug information to assist test failure triage
+    t =    29.35s     Requesting snapshot of accessibility hierarchy for app with pid 1989
+    t =    29.45s Find the Application 'it.discosizer.jarvis'
+    t =    32.67s Waiting 1.5s for Alert (First Match) to exist
+    t =    33.75s     Checking `Expect predicate `existsNoRetry == 1` for object Alert (First Match)`
+    t =    33.75s         Checking existence of `Alert (First Match)`
+    t =    33.92s         Capturing element debug description
+    t =    34.18s     Checking existence of `Alert (First Match)`
+    t =    34.37s Collecting debug information to assist test failure triage
+    t =    34.37s     Requesting snapshot of accessibility hierarchy for app with pid 1989
+    t =    34.49s Find the Application 'it.discosizer.jarvis'
+    t =    38.00s Waiting 1.5s for Alert (First Match) to exist
+    t =    39.06s     Checking `Expect predicate `existsNoRetry == 1` for object Alert (First Match)`
+    t =    39.07s         Checking existence of `Alert (First Match)`
+    t =    39.35s         Capturing element debug description
+    t =    39.51s     Checking existence of `Alert (First Match)`
+    t =    39.73s Collecting debug information to assist test failure triage
+    t =    39.73s     Requesting snapshot of accessibility hierarchy for app with pid 1989
+    t =    39.98s Find the Application 'it.discosizer.jarvis'
+    t =    43.50s Waiting 1.5s for Alert (First Match) to exist
+    t =    44.54s     Checking `Expect predicate `existsNoRetry == 1` for object Alert (First Match)`
+    t =    44.55s         Checking existence of `Alert (First Match)`
+    t =    44.82s         Capturing element debug description
+    t =    45.01s     Checking existence of `Alert (First Match)`
+    t =    45.16s Collecting debug information to assist test failure triage
+    t =    45.16s     Requesting snapshot of accessibility hierarchy for app with pid 1989
+    t =    45.36s Find the Application 'it.discosizer.jarvis'
+    t =    48.56s Waiting 1.5s for Alert (First Match) to exist
+    t =    49.65s     Checking `Expect predicate `existsNoRetry == 1` for object Alert (First Match)`
+    t =    49.65s         Checking existence of `Alert (First Match)`
+    t =    50.05s         Capturing element debug description
+    t =    50.10s     Checking existence of `Alert (First Match)`
+    t =    50.44s Collecting debug information to assist test failure triage
+    t =    50.45s     Requesting snapshot of accessibility hierarchy for app with pid 1989
+    t =    50.94s Find the Application 'it.discosizer.jarvis'
+    t =    55.36s Waiting 1.5s for Alert (First Match) to exist
+    t =    56.41s     Checking `Expect predicate `existsNoRetry == 1` for object Alert (First Match)`
+    t =    56.41s         Checking existence of `Alert (First Match)`
+    t =    56.55s Find the Alert (First Match)
+    t =    57.75s Waiting 0.8s for Alert (First Match) to exist
+    t =    58.56s     Checking existence of `Alert (First Match)`
+    t =    58.84s Collecting debug information to assist test failure triage
+    t =    58.84s     Requesting snapshot of accessibility hierarchy for app with pid 1989
+    t =    59.24s Find the Application 'it.discosizer.jarvis'
+    t =    63.05s Waiting 1.5s for Alert (First Match) to exist
+    t =    64.11s     Checking `Expect predicate `existsNoRetry == 1` for object Alert (First Match)`
+    t =    64.11s         Checking existence of `Alert (First Match)`
+    t =    64.43s         Capturing element debug description
+    t =    64.56s     Checking existence of `Alert (First Match)`
+    t =    64.82s Collecting debug information to assist test failure triage
+    t =    64.82s     Requesting snapshot of accessibility hierarchy for app with pid 1989
+    t =    65.04s Find the Application 'it.discosizer.jarvis'
+    t =    68.70s Waiting 1.5s for Alert (First Match) to exist
+    t =    69.75s     Checking `Expect predicate `existsNoRetry == 1` for object Alert (First Match)`
+    t =    69.75s         Checking existence of `Alert (First Match)`
+    t =    69.95s         Capturing element debug description
+    t =    70.20s     Checking existence of `Alert (First Match)`
+    t =    70.41s Collecting debug information to assist test failure triage
+    t =    70.41s     Requesting snapshot of accessibility hierarchy for app with pid 1989
+    t =    70.66s Find the Application 'it.discosizer.jarvis'
+    t =    74.52s Waiting 1.5s for Alert (First Match) to exist
+    t =    75.55s     Checking `Expect predicate `existsNoRetry == 1` for object Alert (First Match)`
+    t =    75.55s         Checking existence of `Alert (First Match)`
+    t =    75.73s         Capturing element debug description
+    t =    76.04s     Checking existence of `Alert (First Match)`
+    t =    76.21s Collecting debug information to assist test failure triage
+    t =    76.21s     Requesting snapshot of accessibility hierarchy for app with pid 1989
+    t =    76.37s Find the Application 'it.discosizer.jarvis'
+    t =    79.50s Waiting 1.5s for Alert (First Match) to exist
+    t =    80.56s     Checking `Expect predicate `existsNoRetry == 1` for object Alert (First Match)`
+    t =    80.57s         Checking existence of `Alert (First Match)`
+    t =    80.88s         Capturing element debug description
+    t =    81.01s     Checking existence of `Alert (First Match)`
+    t =    81.20s Collecting debug information to assist test failure triage
+    t =    81.20s     Requesting snapshot of accessibility hierarchy for app with pid 1989
+    t =    81.34s Find the Application 'it.discosizer.jarvis'
+    t =    85.23s Waiting 1.5s for Alert (First Match) to exist
+    t =    86.29s     Checking `Expect predicate `existsNoRetry == 1` for object Alert (First Match)`
+    t =    86.30s         Checking existence of `Alert (First Match)`
+    t =    86.57s         Capturing element debug description
+    t =    86.74s     Checking existence of `Alert (First Match)`
+    t =    86.91s Collecting debug information to assist test failure triage
+    t =    86.91s     Requesting snapshot of accessibility hierarchy for app with pid 1989
+    t =    87.05s Find the Application 'it.discosizer.jarvis'
+    t =    90.21s Waiting 1.5s for Alert (First Match) to exist
+    t =    91.26s     Checking `Expect predicate `existsNoRetry == 1` for object Alert (First Match)`
+    t =    91.26s         Checking existence of `Alert (First Match)`
+    t =    91.55s         Capturing element debug description
+    t =    91.72s     Checking existence of `Alert (First Match)`
+    t =    92.18s Collecting debug information to assist test failure triage
+    t =    92.19s     Requesting snapshot of accessibility hierarchy for app with pid 1989
+    t =    92.50s Find the Application 'it.discosizer.jarvis'
+    t =    97.50s Waiting 1.5s for Alert (First Match) to exist
+    t =    98.93s     Checking `Expect predicate `existsNoRetry == 1` for object Alert (First Match)`
+    t =    98.93s         Checking existence of `Alert (First Match)`
+    t =    99.52s         Capturing element debug description
+    t =    99.54s     Checking existence of `Alert (First Match)`
+    t =   100.24s Find the Alert (First Match)
+    t =   102.87s Waiting 0.8s for Alert (First Match) to exist
+    t =   103.71s     Checking existence of `Alert (First Match)`
+    t =   104.66s Collecting debug information to assist test failure triage
+    t =   104.66s     Requesting snapshot of accessibility hierarchy for app with pid 1989
+    t =   106.27s Find the Application 'it.discosizer.jarvis'
+    t =   111.13s Waiting 1.5s for Alert (First Match) to exist
+    t =   112.20s     Checking `Expect predicate `existsNoRetry == 1` for object Alert (First Match)`
+    t =   112.21s         Checking existence of `Alert (First Match)`
+    t =   112.50s         Capturing element debug description
+    t =   112.64s     Checking existence of `Alert (First Match)`
+    t =   112.92s Collecting debug information to assist test failure triage
+    t =   112.92s     Requesting snapshot of accessibility hierarchy for app with pid 1989
+    t =   113.20s Find the Application 'it.discosizer.jarvis'
+    t =   116.33s Waiting 1.5s for Alert (First Match) to exist
+    t =   117.47s     Checking `Expect predicate `existsNoRetry == 1` for object Alert (First Match)`
+    t =   117.48s         Checking existence of `Alert (First Match)`
+    t =   118.13s         Capturing element debug description
+    t =   118.13s     Checking existence of `Alert (First Match)`
+    t =   118.57s Collecting debug information to assist test failure triage
+    t =   118.57s     Requesting snapshot of accessibility hierarchy for app with pid 1989
+    t =   119.06s Find the Application 'it.discosizer.jarvis'
+    t =   122.76s Waiting 1.5s for Alert (First Match) to exist
+    t =   123.81s     Checking `Expect predicate `existsNoRetry == 1` for object Alert (First Match)`
+    t =   123.81s         Checking existence of `Alert (First Match)`
+    t =   123.99s         Capturing element debug description
+    t =   124.27s     Checking existence of `Alert (First Match)`
+    t =   124.38s Collecting debug information to assist test failure triage
+    t =   124.38s     Requesting snapshot of accessibility hierarchy for app with pid 1989
+    t =   124.51s Find the Application 'it.discosizer.jarvis'
+    t =   127.46s Waiting 1.5s for Alert (First Match) to exist
+    t =   128.53s     Checking `Expect predicate `existsNoRetry == 1` for object Alert (First Match)`
+    t =   128.54s         Checking existence of `Alert (First Match)`
+    t =   128.64s Find the Alert (First Match)
+    t =   129.73s Waiting 0.8s for Alert (First Match) to exist
+    t =   130.53s     Checking existence of `Alert (First Match)`
+    t =   130.80s Collecting debug information to assist test failure triage
+    t =   130.80s     Requesting snapshot of accessibility hierarchy for app with pid 1989
+    t =   130.99s Find the Application 'it.discosizer.jarvis'
+    t =   134.24s Waiting 1.5s for Alert (First Match) to exist
+    t =   135.30s     Checking `Expect predicate `existsNoRetry == 1` for object Alert (First Match)`
+    t =   135.30s         Checking existence of `Alert (First Match)`
+    t =   135.62s         Capturing element debug description
+    t =   135.76s     Checking existence of `Alert (First Match)`
+    t =   136.18s Collecting debug information to assist test failure triage
+    t =   136.18s     Requesting snapshot of accessibility hierarchy for app with pid 1989
+    t =   136.49s Find the Application 'it.discosizer.jarvis'
+    t =   139.79s Waiting 1.5s for Alert (First Match) to exist
+    t =   140.87s     Checking `Expect predicate `existsNoRetry == 1` for object Alert (First Match)`
+    t =   140.87s         Checking existence of `Alert (First Match)`
+    t =   141.34s         Capturing element debug description
+    t =   141.34s     Checking existence of `Alert (First Match)`
+    t =   141.71s Collecting debug information to assist test failure triage
+    t =   141.71s     Requesting snapshot of accessibility hierarchy for app with pid 1989
+    t =   142.04s Find the Application 'it.discosizer.jarvis'
+    t =   145.19s Waiting 1.5s for Alert (First Match) to exist
+    t =   146.26s     Checking `Expect predicate `existsNoRetry == 1` for object Alert (First Match)`
+    t =   146.26s         Checking existence of `Alert (First Match)`
+    t =   146.46s         Capturing element debug description
+    t =   146.71s     Checking existence of `Alert (First Match)`
+    t =   146.91s Collecting debug information to assist test failure triage
+    t =   146.91s     Requesting snapshot of accessibility hierarchy for app with pid 1989
+    t =   147.13s Find the Application 'it.discosizer.jarvis'
+    t =   150.31s Waiting 1.5s for Alert (First Match) to exist
+    t =   151.32s     Checking `Expect predicate `existsNoRetry == 1` for object Alert (First Match)`
+    t =   151.32s         Checking existence of `Alert (First Match)`
+    t =   151.65s         Capturing element debug description
+    t =   151.82s     Checking existence of `Alert (First Match)`
+    t =   152.06s Collecting debug information to assist test failure triage
+    t =   152.06s     Requesting snapshot of accessibility hierarchy for app with pid 1989
+    t =   152.27s Find the Application 'it.discosizer.jarvis'
+    t =   155.37s Waiting 1.5s for Alert (First Match) to exist
+    t =   156.41s     Checking `Expect predicate `existsNoRetry == 1` for object Alert (First Match)`
+    t =   156.41s         Checking existence of `Alert (First Match)`
+    t =   156.59s Find the Alert (First Match)
+    t =   157.78s Waiting 0.8s for Alert (First Match) to exist
+    t =   158.59s     Checking existence of `Alert (First Match)`
+    t =   159.11s Collecting debug information to assist test failure triage
+    t =   159.11s     Requesting snapshot of accessibility hierarchy for app with pid 1989
+    t =   159.64s Find the Application 'it.discosizer.jarvis'
+    t =   163.29s Waiting 1.5s for Alert (First Match) to exist
+    t =   164.36s     Checking `Expect predicate `existsNoRetry == 1` for object Alert (First Match)`
+    t =   164.37s         Checking existence of `Alert (First Match)`
+    t =   164.75s         Capturing element debug description
+    t =   164.79s     Checking existence of `Alert (First Match)`
+    t =   165.04s Collecting debug information to assist test failure triage
+    t =   165.04s     Requesting snapshot of accessibility hierarchy for app with pid 1989
+    t =   165.28s Find the Application 'it.discosizer.jarvis'
+    t =   168.35s Waiting 1.5s for Alert (First Match) to exist
+    t =   169.41s     Checking `Expect predicate `existsNoRetry == 1` for object Alert (First Match)`
+    t =   169.41s         Checking existence of `Alert (First Match)`
+    t =   169.68s         Capturing element debug description
+    t =   169.87s     Checking existence of `Alert (First Match)`
+    t =   170.16s Collecting debug information to assist test failure triage
+    t =   170.16s     Requesting snapshot of accessibility hierarchy for app with pid 1989
+    t =   170.35s Find the Application 'it.discosizer.jarvis'
+    t =   173.42s Waiting 1.5s for Alert (First Match) to exist
+    t =   174.49s     Checking `Expect predicate `existsNoRetry == 1` for object Alert (First Match)`
+    t =   174.49s         Checking existence of `Alert (First Match)`
+    t =   174.83s         Capturing element debug description
+    t =   174.93s     Checking existence of `Alert (First Match)`
+    t =   175.20s Collecting debug information to assist test failure triage
+    t =   175.20s     Requesting snapshot of accessibility hierarchy for app with pid 1989
+    t =   175.40s Find the Application 'it.discosizer.jarvis'
+    t =   178.98s Waiting 1.5s for Alert (First Match) to exist
+    t =   179.99s     Checking `Expect predicate `existsNoRetry == 1` for object Alert (First Match)`
+    t =   180.00s         Checking existence of `Alert (First Match)`
+    t =   180.95s         Capturing element debug description
+    t =   180.95s     Checking existence of `Alert (First Match)`
+    t =   181.48s Collecting debug information to assist test failure triage
+    t =   181.48s     Requesting snapshot of accessibility hierarchy for app with pid 1989
+    t =   181.84s Find the Application 'it.discosizer.jarvis'
+    t =   185.31s Waiting 1.5s for Alert (First Match) to exist
+    t =   186.41s     Checking `Expect predicate `existsNoRetry == 1` for object Alert (First Match)`
+    t =   186.42s         Checking existence of `Alert (First Match)`
+    t =   186.76s         Capturing element debug description
+    t =   186.82s     Checking existence of `Alert (First Match)`
+    t =   187.35s Collecting debug information to assist test failure triage
+    t =   187.35s     Requesting snapshot of accessibility hierarchy for app with pid 1989
+    t =   187.88s Find the Application 'it.discosizer.jarvis'
+    t =   191.88s Waiting 1.5s for Alert (First Match) to exist
+    t =   192.98s     Checking `Expect predicate `existsNoRetry == 1` for object Alert (First Match)`
+    t =   192.98s         Checking existence of `Alert (First Match)`
+    t =   193.29s         Capturing element debug description
+    t =   193.39s     Checking existence of `Alert (First Match)`
+    t =   193.72s Collecting debug information to assist test failure triage
+    t =   193.72s     Requesting snapshot of accessibility hierarchy for app with pid 1989
+    t =   193.91s Find the Application 'it.discosizer.jarvis'
+    t =   196.92s Waiting 1.5s for Alert (First Match) to exist
+    t =   198.00s     Checking `Expect predicate `existsNoRetry == 1` for object Alert (First Match)`
+    t =   198.00s         Checking existence of `Alert (First Match)`
+    t =   198.21s         Capturing element debug description
+    t =   198.43s     Checking existence of `Alert (First Match)`
+    t =   198.72s Collecting debug information to assist test failure triage
+    t =   198.72s     Requesting snapshot of accessibility hierarchy for app with pid 1989
+    t =   199.01s Find the Application 'it.discosizer.jarvis'
+    t =   202.02s Waiting 1.5s for Alert (First Match) to exist
+    t =   203.05s     Checking `Expect predicate `existsNoRetry == 1` for object Alert (First Match)`
+    t =   203.05s         Checking existence of `Alert (First Match)`
+    t =   203.28s         Capturing element debug description
+    t =   203.53s     Checking existence of `Alert (First Match)`
+    t =   203.80s Collecting debug information to assist test failure triage
+    t =   203.80s     Requesting snapshot of accessibility hierarchy for app with pid 1989
+    t =   203.99s Find the Application 'it.discosizer.jarvis'
+    t =   207.05s Waiting 1.5s for Alert (First Match) to exist
+    t =   208.09s     Checking `Expect predicate `existsNoRetry == 1` for object Alert (First Match)`
+    t =   208.09s         Checking existence of `Alert (First Match)`
+    t =   208.15s Find the Alert (First Match)
+    t =   209.13s Waiting 0.8s for Alert (First Match) to exist
+    t =   209.94s     Checking existence of `Alert (First Match)`
+    t =   210.05s Collecting debug information to assist test failure triage
+    t =   210.05s     Requesting snapshot of accessibility hierarchy for app with pid 1989
+    t =   210.20s Find the Application 'it.discosizer.jarvis'
+    t =   213.23s Waiting 1.5s for Alert (First Match) to exist
+    t =   214.30s     Checking `Expect predicate `existsNoRetry == 1` for object Alert (First Match)`
+    t =   214.30s         Checking existence of `Alert (First Match)`
+    t =   214.48s         Capturing element debug description
+    t =   214.74s     Checking existence of `Alert (First Match)`
+    t =   214.91s Collecting debug information to assist test failure triage
+    t =   214.91s     Requesting snapshot of accessibility hierarchy for app with pid 1989
+    t =   215.07s Find the Application 'it.discosizer.jarvis'
+    t =   218.01s Waiting 1.5s for Alert (First Match) to exist
+    t =   219.05s     Checking `Expect predicate `existsNoRetry == 1` for object Alert (First Match)`
+    t =   219.05s         Checking existence of `Alert (First Match)`
+    t =   219.20s         Capturing element debug description
+    t =   219.52s     Checking existence of `Alert (First Match)`
+    t =   219.64s Collecting debug information to assist test failure triage
+    t =   219.64s     Requesting snapshot of accessibility hierarchy for app with pid 1989
+    t =   219.79s Find the Application 'it.discosizer.jarvis'
+    t =   222.84s Waiting 1.5s for Alert (First Match) to exist
+    t =   223.89s     Checking `Expect predicate `existsNoRetry == 1` for object Alert (First Match)`
+    t =   223.89s         Checking existence of `Alert (First Match)`
+    t =   224.17s         Capturing element debug description
+    t =   224.35s     Checking existence of `Alert (First Match)`
+    t =   224.53s Collecting debug information to assist test failure triage
+    t =   224.53s     Requesting snapshot of accessibility hierarchy for app with pid 1989
+    t =   224.67s Find the Application 'it.discosizer.jarvis'
+    t =   228.21s Waiting 1.5s for Alert (First Match) to exist
+    t =   229.28s     Checking `Expect predicate `existsNoRetry == 1` for object Alert (First Match)`
+    t =   229.28s         Checking existence of `Alert (First Match)`
+    t =   229.49s         Capturing element debug description
+    t =   229.72s     Checking existence of `Alert (First Match)`
+    t =   229.97s Collecting debug information to assist test failure triage
+    t =   229.97s     Requesting snapshot of accessibility hierarchy for app with pid 1989
+    t =   230.09s Find the Application 'it.discosizer.jarvis'
+    t =   235.33s Tear Down
+Test Case '-[DitoRobot testRobot]' passed (235.700 seconds).
+Test Suite 'DitoRobot' passed at 2026-12-29 19:04:47.264.
+	 Executed 1 test, with 0 failures (0 unexpected) in 235.700 (235.702) seconds
+Test Suite 'Dito.xctest' passed at 2026-12-29 19:04:47.265.
+	 Executed 1 test, with 0 failures (0 unexpected) in 235.700 (235.704) seconds
+Test Suite 'All tests' passed at 2026-12-29 19:04:47.265.
+	 Executed 1 test, with 0 failures (0 unexpected) in 235.700 (235.707) seconds
+2026-12-29 19:04:48.603 xcodebuild[5654:20856] [MT] IDETestOperationsObserverDebug: 255.783 elapsed -- Testing started completed.
+2026-12-29 19:04:48.604 xcodebuild[5654:20856] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-29 19:04:48.604 xcodebuild[5654:20856] [MT] IDETestOperationsObserverDebug: 255.783 sec, +255.783 sec -- end
+
+Test session results, code coverage, and logs:
+	/Users/runner/work/jarvis/jarvis/ddRobot/Logs/Test/Test-Dito-2026.12.29_19-00-24-+0000.xcresult
+
+** TEST EXECUTE SUCCEEDED **
+
+Testing started
