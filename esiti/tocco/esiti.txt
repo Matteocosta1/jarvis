@@ -142,3 +142,21 @@
 2965.1964 E {"acceso":true,"cerchio":"Cerca","detto":["Qui la fotocamera non c'è, Sir."],"fermo-max-ms":105,"ok":true,"prova":"cielo-altri-cerchi"}
 2967.4097 E {"acceso":true,"cerchio":"Manda allo Studio","detto":["Qui la fotocamera non c'è, Sir."],"fermo-max-ms":117,"ok":true,"prova":"cielo-altri-cerchi"}
 2969.6126 E {"acceso":true,"cerchio":"Aereo","detto":["Qui la fotocamera non c'è, Sir."],"fermo-max-ms":133,"ok":true,"prova":"cielo-altri-cerchi"}
+2984.8641 V [seguito] Ecco Saturno, Sir, nella Balena.
+2984.8644 E {"acceso":true,"detto":"Ecco Saturno, Sir, nella Balena.","fermo-max-ms":790,"ok":false,"presa":true,"prova":"cielo-senza-rete","ultimo-messaggio":"Non raggiungo il mio cervello, Sir: la rete c'è ma non mi fa passare. Riprovi tra un momento."}
+2985.3912 E {"atteso-ms":16.670000000000002,"fotogrammi":1534,"fra-uno-e-l-altro-99-ms":45.670000000000002,"fra-uno-e-l-altro-meta-ms":16.670000000000002,"lavoro-99-ms":2.1200000000000001,"lavoro-max-ms":3.54,"lavoro-meta-ms":0.91000000000000003,"ok":true,"prova":"cielo-lavoro-altri"}
+2986.6009 E {"chiusa-ms":89,"come":"tutto insieme","fermo-ms":89,"ok":true,"prova":"cielo-chiusura","spento-ms":766}
+2987.0048 I finita cielo-altri in 34.2 s, fotogrammi 67891
+2987.0052 I prova cielo-incroci
+2988.6167 E {"a-mano":true,"agganciato":"Orione","apertura-ms":562,"bussola":false,"dalla-frase-ms":1047,"frase":"guarda il cielo","ok":true,"presa":true,"prova":"cielo-incroci-apre"}
+2988.6214 V [seguito] Orione, Sir. Le tre stelle in fila sono la sua cintura.
+2992.7252 E {"cerchi":7,"cerchi-da":757.79999999999995,"cima":592.29999999999995,"dentro":true,"dove":"con la miniatura","ok":true,"prova":"cielo-posti","scheda-fino-a":336,"tasti":7,"ultima-cella":737.29999999999995}
+2994.2684 E {"cerchi":7,"cerchi-da":757.79999999999995,"cima":490.30000000000001,"dentro":true,"dove":"con la miniatura e le stelle","ok":true,"prova":"cielo-posti","scheda-fino-a":336,"tasti":7,"ultima-cella":735.29999999999995}
+2999.1946 E {"apre-ms":150,"cielo-fermo":true,"come":"a voce","fermo-max-ms":199,"fotogrammi-dopo":31,"ok":true,"presa":true,"prova":"cielo-foto-sopra","torna-ms":0}
+3003.8902 E {"apre-ms":0,"cielo-fermo":true,"come":"dalla miniatura","fermo-max-ms":150,"fotogrammi-dopo":23,"ok":true,"presa":true,"prova":"cielo-foto-sopra","torna-ms":0}
+3006.7339 E {"fotogrammi-dopo":26,"ms":0,"ok":true,"prova":"cielo-foto-finite"}
+3012.7097 E {"fermo-max-ms":217,"fotogrammi":187,"girato":13.800000000000001,"ok":true,"prova":"cielo-notifica"}
+3036.6897 E {"acceso":true,"agganciato":"Betelgeuse","davanti":"Occhi","fermo-max-ms":33,"in-pausa":false,"letta-ms":-1,"ok":false,"prima":"Betelgeuse","prova":"cielo-notifica-toccata"}
+3037.5027 E {"detto":"-","fase":"attesa","ms":664,"ok":true,"presa":true,"prova":"cielo-dopo-la-notifica"}
+3037.5086 V [seguito] Ecco Giove, Sir, nel Leone.
+3041.1327 E {"acceso":true,"cerchio":"Flash","detto":["Qui la fotocamera non c'è, Sir."],"fermo-max-ms":165,"ok":true,"prova":"cielo-altri-cerchi"}
