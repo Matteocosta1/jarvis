@@ -1,0 +1,1 @@
+Untitled Project/ProveCielo.swift:759:18: warning: weak variable 'vecchia' was never mutated; consider changing to 'let' constant [#VariableNeverMutated::WeakMutability]
