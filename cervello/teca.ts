@@ -300,7 +300,8 @@ const _unoAllaVolta = <T>(f: () => Promise<T>): Promise<T> => { const p = _coda.
 /// 1,18 dopo sette minuti: allora tutte le letture sono lente insieme, perché le linee sono chiuse. Niente modelli, niente impronte, niente di suo scritto.
 /// Se è fermo da più di un minuto fa anche un ripasso: prepara a vuoto una domanda qualunque e la butta. Come il pianista che muove le dita prima di attaccare: la strada che farà la frase vera l'ha già fatta una volta.
 /// (una domanda sul passato e non un «buongiorno»: il saluto salta la memoria, e la memoria resterebbe fredda)
-/// Si risponde subito e il risveglio va avanti da solo: finché una richiesta è aperta il server considera occupata questa copia del programma, e la frase vera la manderebbe a una copia nuova, fredda (visto il 29 dic: 1,12 s invece di 0,37)
+/// Si risponde subito e il risveglio va avanti da solo. Serve a ogni prima parola, non solo dopo una pausa lunga: il server tiene ogni copia del programma 200 secondi dalla nascita, che lavori o no (359 su 368 nei registri del 28–29 dic),
+/// e la frase dopo ne trova una nuova e fredda; e dopo 15 secondi di silenzio le letture rallentano tutte insieme (le linee si chiudono). Una frase vera su due arriva così
 const _isola = crypto.randomUUID().slice(0, 6);   // quale copia risponde
 let _ultimoTurno = 0, _risveglio: { linee: number; linee_ms: number; ripasso: boolean; ms: number } | null = null;
 async function _allerta(corpo: any, jarvis: (r: Request) => Response | Promise<Response>): Promise<Response> {
