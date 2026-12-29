@@ -1,40 +1,40 @@
-651.0013 M 0
-652.4404 E {"dopo-un-secondo":"Procione","dove":[308.10000000000002,327.10000000000002],"nome":"Procione","ok":true,"preso":"Procione","prova":"cielo-tocca"}
-653.0852 G fascia -1 riceve? accesa true spenta false rett (359.8500000000001, 119.16666666666666, 38.0, 105.18465914023201) dito (291.3333282470703, 320.6666564941406) dentro false foglio false stato 0
-653.0852 G fascia 1 riceve? accesa false spenta false rett (0.0, 0.0, 0.0, 0.0) dito (291.3333282470703, 320.6666564941406) dentro false foglio false stato 0
-653.0779 T giu 291.3 320.7 arrivato 653.0855
-653.1445 T su 291.3 320.7 arrivato 653.1510
-653.1510 M 0
-654.5876 E {"dopo-un-secondo":"Castore","dove":[286.5,325.69999999999999],"nome":"Castore","ok":true,"preso":"Castore","prova":"cielo-tocca"}
-655.2187 G fascia -1 riceve? accesa true spenta false rett (359.8500000000001, 119.16666666666666, 38.0, 105.18465914023201) dito (297.0, 320.6666564941406) dentro false foglio false stato 0
-655.2187 G fascia 1 riceve? accesa false spenta false rett (0.0, 0.0, 0.0, 0.0) dito (297.0, 320.6666564941406) dentro false foglio false stato 0
-655.2037 T giu 297.0 320.7 arrivato 655.2190
-655.2704 T su 297.0 320.7 arrivato 655.2841
-655.2841 M 0
-656.7024 E {"dopo-un-secondo":"Polluce","dove":[292.10000000000002,325.80000000000001],"nome":"Polluce","ok":true,"preso":"Polluce","prova":"cielo-tocca"}
-657.3194 G fascia -1 riceve? accesa true spenta false rett (359.8500000000001, 119.16666666666666, 38.0, 105.18465914023201) dito (289.3333282470703, 320.6666564941406) dentro false foglio false stato 0
-657.3195 G fascia 1 riceve? accesa false spenta false rett (0.0, 0.0, 0.0, 0.0) dito (289.3333282470703, 320.6666564941406) dentro false foglio false stato 0
-657.3148 T giu 289.3 320.7 arrivato 657.3206
-657.3814 T su 289.3 320.7 arrivato 657.4011
-657.4011 M 0
-658.8527 E {"dopo-un-secondo":"Bellatrix","dove":[284.30000000000001,325.69999999999999],"nome":"Bellatrix","ok":true,"preso":"Bellatrix","prova":"cielo-tocca"}
-659.4854 G fascia -1 riceve? accesa true spenta false rett (359.8500000000001, 119.16666666666666, 38.0, 105.18465914023201) dito (248.3333282470703, 322.6666564941406) dentro false foglio false stato 0
-659.4855 G fascia 1 riceve? accesa false spenta false rett (0.0, 0.0, 0.0, 0.0) dito (248.3333282470703, 322.6666564941406) dentro false foglio false stato 0
-659.4811 T giu 248.3 322.7 arrivato 659.4858
-659.5477 T su 248.3 322.7 arrivato 659.5677
-659.5677 M 0
-661.0186 E {"dopo-un-secondo":"Alcione","dove":[243.5,327.60000000000002],"nome":"Alcione","ok":true,"preso":"Alcione","prova":"cielo-tocca"}
-661.6354 G fascia -1 riceve? accesa true spenta false rett (359.8500000000001, 119.16666666666666, 38.0, 105.18465914023201) dito (280.0, 471.0) dentro false foglio false stato 0
-661.6354 G fascia 1 riceve? accesa false spenta false rett (0.0, 0.0, 0.0, 0.0) dito (280.0, 471.0) dentro false foglio false stato 0
-661.6327 T giu 280.0 471.0 arrivato 661.6357
-661.6993 T su 280.0 471.0 arrivato 661.7178
-661.7178 M 0
-663.1573 E {"dopo-un-secondo":"Giove","dove":[284.89999999999998,467],"nome":"Giove","ok":true,"preso":"Giove","prova":"cielo-tocca"}
-663.8020 G fascia -1 riceve? accesa true spenta false rett (359.8500000000001, 119.16666666666666, 38.0, 105.18465914023201) dito (269.3333282470703, 469.3333282470703) dentro false foglio false stato 0
-663.8021 G fascia 1 riceve? accesa false spenta false rett (0.0, 0.0, 0.0, 0.0) dito (269.3333282470703, 469.3333282470703) dentro false foglio false stato 0
-663.7883 T giu 269.3 469.3 arrivato 663.8025
-663.8549 T su 269.3 469.3 arrivato 663.8675
-663.8675 M 0
-665.3272 E {"dopo-un-secondo":"Saturno","dove":[274.30000000000001,465.19999999999999],"nome":"Saturno","ok":true,"preso":"Saturno","prova":"cielo-tocca"}
-665.3275 E {"nome":"Marte","ok":true,"prova":"cielo-tocca","saltata":"sotto l'orizzonte"}
-665.3278 E {"nome":"Luna","ok":true,"prova":"cielo-tocca","saltata":"sotto l'orizzonte"}
+717.9887 P tick
+717.9887 P tick
+717.9887 P tick
+717.9887 P tick
+717.9887 P tick
+717.9888 P tick
+718.0248 P tick
+718.0729 F 58
+718.0830 P tick
+718.1506 F 58
+718.5544 E {"aperto":true,"ok":true,"pieno":"satelliti","prova":"cielo-corsa","tasto":"satelliti","voci":8}
+719.0520 G fascia -1 riceve? accesa true spenta false rett (359.8500000000001, 119.16666666666666, 38.0, 105.18465914023201) dito (124.0, 719.6666564941406) dentro false foglio false stato 0
+719.0521 G fascia 1 riceve? accesa false spenta false rett (0.0, 0.0, 0.0, 0.0) dito (124.0, 719.6666564941406) dentro false foglio false stato 0
+719.0490 T giu 124.0 719.7 arrivato 719.0527
+719.1157 T su 124.0 719.7 arrivato 719.1343
+719.1343 M 0
+719.1347 P tick
+719.6464 E {"agganciato":"Orione","aperto":true,"dove":"fra due tasti","ok":true,"prova":"cielo-spazi"}
+720.0354 G fascia -1 riceve? accesa true spenta false rett (359.8500000000001, 119.16666666666666, 38.0, 105.18465914023201) dito (73.0, 702.3333282470703) dentro false foglio false stato 0
+720.0355 G fascia 1 riceve? accesa false spenta false rett (0.0, 0.0, 0.0, 0.0) dito (73.0, 702.3333282470703) dentro false foglio false stato 0
+720.0259 T giu 73.0 702.3 arrivato 720.0363
+720.0926 T su 73.0 702.3 arrivato 720.1010
+720.1010 M 0
+720.1011 P tick
+720.6232 E {"agganciato":"Orione","aperto":true,"dove":"fra le due file","ok":true,"prova":"cielo-spazi"}
+721.0201 G fascia -1 riceve? accesa true spenta false rett (359.8500000000001, 119.16666666666666, 38.0, 105.18465914023201) dito (57.0, 665.6666564941406) dentro false foglio false stato 0
+721.0202 G fascia 1 riceve? accesa false spenta false rett (0.0, 0.0, 0.0, 0.0) dito (57.0, 665.6666564941406) dentro false foglio false stato 0
+721.0082 T giu 57.0 665.7 arrivato 721.0209
+721.0749 T su 57.0 665.7 arrivato 721.0841
+721.0842 M 0
+721.6041 E {"agganciato":"Orione","aperto":false,"dove":"sopra il primo","ok":true,"prova":"cielo-spazi"}
+721.6190 G fascia -1 riceve? accesa true spenta false rett (359.8500000000001, 119.16666666666666, 38.0, 105.18465914023201) dito (335.6666564941406, 719.6666564941406) dentro false foglio false stato 0
+721.6191 G fascia 1 riceve? accesa false spenta false rett (0.0, 0.0, 0.0, 0.0) dito (335.6666564941406, 719.6666564941406) dentro false foglio false stato 0
+721.6166 T giu 335.7 719.7 arrivato 721.6194
+721.6833 T su 335.7 719.7 arrivato 721.7012
+721.7012 M 0
+721.7015 P tick
+722.2121 E {"agganciato":"Orione","aperto":true,"dove":"accanto alla freccia","ok":true,"prova":"cielo-spazi"}
+725.6508 E {"aperto":508.30000000000001,"attesa-ms":0,"chiuso":582.29999999999995,"ok":true,"prova":"cielo-di-corsa","riaperto":459.30000000000001,"richiuso":582.29999999999995}
+727.7537 E {"aperto":525.70000000000005,"attesa-ms":10,"chiuso":582.29999999999995,"ok":true,"prova":"cielo-di-corsa","riaperto":459.30000000000001,"richiuso":582.29999999999995}
