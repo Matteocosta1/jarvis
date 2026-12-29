@@ -401,8 +401,16 @@ final class RegistaTocco: NSObject, ObservableObject {
         return t.split(whereSeparator: { $0 == "\n" || $0 == "," || $0 == " " }).map(String.init)
     }
 
+    /// Il controllo dei fili funziona davvero? Due fili scrivono apposta lo stesso numero: col controllo acceso il suo registro deve avere questa contesa, e
+    /// solo questa. Senza, un registro vuoto non direbbe niente (29 dic).
+    nonisolated(unsafe) private static var contesa = 0
+    nonisolated private static func contesaVoluta() {
+        for _ in 0..<2 { Thread.detachNewThread { for _ in 0..<5_000 { contesa += 1 } } }
+    }
+
     private func giro() async {
         segna("I", "regista partito")
+        Self.contesaVoluta()
         scarica()
         await dormi(3)
         await comanda(["avvisi": 1], attesa: 40)
