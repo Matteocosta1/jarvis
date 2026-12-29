@@ -1,0 +1,43 @@
+let ok = 0, n = 0; const si = (nome: string, v: unknown, dopo?: unknown) => { n++; if (v) ok++; else console.log("NO ·", nome, dopo === undefined ? "" : JSON.stringify(dopo).slice(0, 400)); };
+const T0 = Date.parse("2026-12-14T18:30:00+01:00");
+// ── lo schermo ──
+const FISSI = ["REGIA (strumento «regia»: sezione, azione, valori; * = serve il sì del signore)", "SI APRONO: Meteo, Spesa, Email", "SEMPRE: apri(sezione), chiudi(sezione)", "SA FARE ANCHE DA CHIUSE (la regia le apre da sola, poi l'azione): Meteo: aggiorna; Spesa: aggiungi(cosa)"];
+const princ = [FISSI[0], "DAVANTI JARVIS (la schermata principale)", FISSI[1], FISSI[2], FISSI[3]].join(" ‖ ");
+_talCatalogo = null; let cat = await talCatalogo(princ);
+si("schermata principale: catalogo intero in testa", cat === FISSI.join(" ‖ "), cat);
+si("schermata principale: accanto niente", talSchermo(princ, cat) === undefined);
+const spesa = [FISSI[0], "DAVANTI Spesa: latte, uova", "azioni Spesa: aggiungi(cosa) mette in lista", "HAI APPENA PROPOSTO: cancellare il latte (se dice sì la fa l'app)", "DIETRO Meteo: 7 gradi · azioni: aggiorna", FISSI[1], FISSI[2], "APPENA: 18:29 aperta Spesa", "SA FARE ANCHE DA CHIUSE (la regia le apre da sola, poi l'azione): Meteo: aggiorna"].join(" ‖ ");
+const c2 = await talCatalogo(spesa); si("sezione aperta: la testa non cambia", c2 === cat);
+const a2 = talSchermo(spesa, c2)!; si("sezione aperta: accanto c'è davanti, azioni, proposta, dietro, appena", ["DAVANTI Spesa", "azioni Spesa", "HAI APPENA PROPOSTO", "DIETRO Meteo", "APPENA:"].every((x) => a2.includes(x)) && !/SI APRONO|SEMPRE:|REGIA \(|SA FARE/.test(a2), a2);
+const app = [FISSI[0], "DAVANTI JARVIS (la schermata principale)", "RITMO: il signore ha fretta: rispondi in una riga sola", FISSI[1], FISSI[2], "APPENA: 18:29 aperta Meteo; 18:30 chiusa Meteo", FISSI[3]].join(" ‖ ");
+const a3 = talSchermo(app, await talCatalogo(app))!; si("principale ma con qualcosa di appena successo: resta", a3.includes("APPENA:") && a3.includes("RITMO:"), a3);
+_talCatalogo = null; const senza = await talCatalogo(spesa); si("mai visto intero: niente catalogo", senza === ""); si("… e la riga resta quella di JARVIS", talSchermo(spesa, senza) === spesa);
+_talCatalogo = null; const tagliato = princ.slice(0, princ.length - 20) + "…"; si("riga tagliata: non è il catalogo intero", (await talCatalogo(tagliato)) === "");
+_talCatalogo = null; await talCatalogo(princ); si("turno che torna dal telefono, senza schermo: stessa testa", (await talCatalogo(undefined)) === cat); si("nessuno schermo: accanto niente", talSchermo(undefined, cat) === undefined);
+// ── la testa e i richiami ──
+const testa = talTesta(cat); si("in testa le regole di JARVIS parola per parola", [NOTA_ASPETTO, NOTA_SILENZIO, MISURA_TURNO].every((x) => testa.includes(talDentro(x)) && talDentro(x).length > 200)); si("la testa si chiude", testa.trimEnd().endsWith("]") && testa.split("\n[").length === 3, testa.split("\n[").length);
+si("ascolto accorciato", talAscolto(NOTA_ASPETTO) === TAL_ASCOLTO); const extra = NOTA_SILENZIO.replace(/\]$/, " Ha parlato 3 secondi dopo.]"); si("ascolto libero accorciato, il di più resta", talAscolto(extra) === TAL_LIBERO + " Ha parlato 3 secondi dopo.]", talAscolto(extra)); si("ascolto libero senza di più: si chiude", talAscolto(NOTA_SILENZIO).endsWith("]"));
+si("misura normale accorciata", talMisura(MISURA_TURNO) === TAL_MISURA); si("misura delle foto com'è", talMisura("[Come rispondere adesso: tre foto]") === "[Come rispondere adesso: tre foto]");
+// ── di che cosa si parla ──
+const S = (f: string, p = "") => talScena(f, p, T0);
+si("«cosa vedi qua» non chiede del passato", !S("cosa vedi invece qua").passato); si("«cosa ho mangiato ieri» sì", S("cosa ho mangiato ieri").passato); si("«ti ricordi il treno» sì", S("ti ricordi il treno blu").passato); si("«ricordami di chiamare» no", !S("ricordami di chiamare il dentista").passato); si("«com'è andata oggi con lei» sì", S("com'è andata oggi con lei").passato, S("com'è andata oggi con lei")); si("«che tempo fa domani» è un comando", S("che tempo fa domani").secca);
+si("sigla di tre lettere", S("un messaggio strano da BRT").r.has("brt")); si("poche parole: vale anche la frase di prima", S("e quello", "il trapano nuovo del garage").r.has("trapa"));
+// ── già detto ──
+const C = ["riposare mezz'ora prima di ricominciare (già 3 volte, l'ultima oggi)", "parlarne con Ada a mente fresca", "mettere sciarpa e guanti con il freddo", "aspettare un giorno dopo la lite con Ada", "tenere fissa la TAB del meteo"];
+si("stanco: torna il consiglio sul sonno", talGia(C, S("sono stanco morto"), 2).join("|") === C[0], talGia(C, S("sono stanco morto"), 2)); si("build fresca: non tira su niente", talGia(C, S("la build è arrivata e sei più fresco"), 2).length === 0, talGia(C, S("la build è arrivata e sei più fresco"), 2)); si("freddo: sciarpa e guanti", talGia(C, S("che freddo fa"), 2)[0] === C[2]);
+si("la lite torna solo se ne parla lui", talGia(C, S("come si chiama il cane di Ada"), 2).length === 0 && talGia(C, S("ho litigato con Ada"), 2).includes(C[3]), [talGia(C, S("come si chiama il cane di Ada"), 2), talGia(C, S("ho litigato con Ada"), 2)]);
+// ── le azioni ──
+const A = ["15:40 · memoria_salva · {\"fatto\":\"x\"} · fatta (iphone)", "16:10 · foto_cerca · {\"cerca\":\"treno\"} · fatta (iphone)", "16:12 · foto_cerca · {\"cerca\":\"treno\"} · fatta (iphone)", "18:25 · musica_riproduci · {\"brano\":\"Popstar\"} · fatta (iphone)"];
+const a4 = talAzioni(A, S("che bella serata")); si("azioni: resta quella appena fatta, le altre contate", a4.length === 2 && a4[0].startsWith("(nelle tre ore prima anche:") && a4[1] === A[3], a4); si("azioni: quella che c'entra", talAzioni(A, S("fammi rivedere il treno")).some((x) => x === A[2]), talAzioni(A, S("fammi rivedere il treno"))); si("azioni: «l'hai segnato?» il registro intero", talAzioni(A, S("l'hai già segnato?")).length === 4); si("azioni: la stessa due volte conta una", !talAzioni(A, S("fammi rivedere il treno")).includes(A[1])); si("azioni: una sola resta com'è", talAzioni([A[0]], S("ciao")).length === 1);
+// ── le conversazioni ──
+const e1 = "Alessandro ha parlato del giradischi nuovo e della puntina rotta. Vuole portarlo a riparare sabato.", e2 = "Ha lavorato alla build con la tab nuova. Ha poi parlato di una questione personale.";
+const riga = `\n[Conversazioni precedenti: (ieri, dom 13 dic 12:06) ${e1} · (oggi, lun 14 dic 15:20, umore sereno) ${e2}]\n[Riservato, solo tra voi due (lo usi se ne parla lui): (oggi, lun 14 dic 15:20, umore sereno) Lite con Ada per un messaggio.]\n[Conversazioni precedenti: (3 dic, 10:00) una vecchia scelta dal banco]`;
+const D = (p1: boolean, p2: boolean) => ({ giudicate: true, davanti: [{ testo: e1, passa: p1, vicine: [] }, { testo: e2, passa: p2, vicine: [] }] });
+const dopo = (f: string, b: any, q = 5, p = "") => talConversazioni(riga, b, S(f, p), bancoParole(f), q);
+si("c'entra per significato: resta, l'altra no", dopo("la puntina è arrivata", D(true, false)).includes("puntina") && !dopo("la puntina è arrivata", D(true, false)).includes("tab nuova"), dopo("la puntina è arrivata", D(true, false)));
+si("il significato dice no e c'è una parola sola: via", !dopo("quella build era bella", D(false, false)).includes("tab nuova"), dopo("quella build era bella", D(false, false))); si("due parole in comune: resta", dopo("la tab della build", D(false, false)).includes("tab nuova"));
+si("la riga scelta dal banco non si tocca", dopo("che bella serata", D(false, false)).includes("una vecchia scelta dal banco")); si("privata: via se non ne parla", !dopo("che bella serata", D(false, false)).includes("Lite con Ada")); si("privata: resta se la nomina", dopo("stasera vedo Ada", D(false, false)).includes("Lite con Ada")); si("privata: resta se parla di un litigio", dopo("ho litigato di nuovo", D(false, false)).includes("Lite con Ada"));
+const inizio = dopo("buonasera jarvis", D(false, false), 1); si("inizio del discorso: una traccia, senza «questione personale»", inizio.includes("Ha lavorato alla build") && !/questione personale/.test(inizio), inizio); si("inizio con un comando: niente traccia", !dopo("apri la musica", D(false, false), 1).includes("Ha lavorato"));
+si("chiede del passato: tutto com'è", dopo("cosa ho fatto ieri", D(false, false)) === riga); si("comando col significato vicino: basta il comando", !dopo("che tempo fa domani", D(true, true)).includes("puntina")); si("nessuna conversazione: niente", talConversazioni("", {}, S("ciao"), [], 1) === "");
+si("senza banco (vettore mancante): basta una parola non comune", talConversazioni(riga, {}, S("il giradischi"), ["giradischi"], 5).includes("giradischi"));
+console.log(`talamo: ${ok} su ${n}`);

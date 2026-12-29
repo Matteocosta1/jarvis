@@ -1,8 +1,8 @@
 # Le conversazioni vere, intere, con la richiesta vera del telefono: tutte le battute di prima (sue e di JARVIS), i 94 strumenti, la riga dello schermo, l'ascolto libero, la posizione, le due parole e lo strumento che JARVIS chiamerebbe.
 # Lo stato passa da una frase all'altra e da un giorno all'altro (umore, premi, freno), come succederebbe davvero. Zero dollari.   python3 vero/rivivi.py acceso|spento|puro [nome]
-import sys,json,time,re; sys.path[:0]=['/home/claude/lab/vero']
+import sys,json,time,re,os; sys.path[:0]=['/home/claude/lab/vero']
 from telefono import *; from copione import K,FUORI
-MODO=sys.argv[1]; NOME=sys.argv[2] if len(sys.argv)>2 else MODO; PORTA=9003 if MODO=="puro" else 9001; O=SPENTO if MODO in("spento","puro") else TUTTO; PASSATO=MODO!="puro" and "--ora" not in sys.argv
+MODO=sys.argv[1]; NOME=sys.argv[2] if len(sys.argv)>2 else MODO; PORTA=int(os.environ.get("PORTA") or (9003 if MODO=="puro" else 9001)); O=SPENTO if MODO in("spento","puro") else {**TUTTO,**json.loads(os.environ.get("ORGANI") or "{}")}; PASSATO=MODO!="puro" and "--ora" not in sys.argv
 C=json.load(open('/home/claude/lab/vero/conversazioni.json')); out=[]; t0=time.time()
 if MODO=="acceso": sq("delete from clone_dialogo")
 def storia(F,k):

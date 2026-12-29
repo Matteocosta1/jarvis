@@ -7,7 +7,7 @@ NOMI,DEF=_v["nomi"],_v["descritti"]; SCHERMO=open('/home/claude/lab/vero/schermo
 _p=sq("select lat,lon,precisione from jarvis_posizione where dispositivo='iphone'"); POS=dict(lat=float(_p[0][0]),lon=float(_p[0][1]),precisione=float(_p[0][2] or 12)) if _p else None
 PAROLE=[{"situazione":"parola","testo":t,"peso":p} for t,p in sq("select testo, peso from clone_modo where situazione='parola'")]
 SPENTO={"banco":False}
-TUTTO={"banco":True,"sonno":"a mano","tempo":True,"sapere":True,"continuita":True,"seguito":True,"indice":True,"cancello":True,"modo":True,"ricerca":True,"abitua":True,"amigdala":True,"schede":True,"svelto":True,"cingolo":True,"mente":True,"dopamina":True,"insula":True}
+TUTTO={"banco":True,"sonno":"a mano","tempo":True,"sapere":True,"continuita":True,"seguito":True,"indice":True,"cancello":True,"modo":True,"ricerca":True,"abitua":True,"amigdala":True,"schede":True,"svelto":True,"cingolo":True,"mente":True,"dopamina":True,"insula":True,"talamo":True}
 def telefono(messaggi,adesso,org,*,nome=False,dopo=3.2,anticipo=False,dopo_aspetto=False,schermo=SCHERMO,voce=None,copione=None,mente=None,segna=False,vita=None,altro=None,etichetta=None,secco=True,passato=True,modo=True,posto=True):
     c={"messaggi":messaggi,"dispositivo":"iphone","strumenti_client":NOMI,"strumenti_client_def":DEF,"a_voce":True,"capisce_silenzio":True,"schermo":schermo,"adesso":adesso,"organi":org}
     if POS and posto: c["posizione"]=POS

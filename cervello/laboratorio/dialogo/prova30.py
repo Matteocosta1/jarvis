@@ -1,13 +1,14 @@
 # Le prove del 30 dicembre, con la richiesta vera del telefono (vero/telefono.py): 94 strumenti, voce, ascolto libero, riga dello schermo, tutta la conversazione di prima. COSTA: parte solo col sì del signore e a portafoglio aperto.
 #   --tutto       JARVIS com'è contro il clone con tutto acceso, 30 frasi vere mai votate (approvata il 28 dic)
+#   --intero      il cervello nuovo intero, cioè tutto acceso più le istruzioni corte, sulle stesse 30 frasi: al posto delle novità, solo se lui dice sì (29 dic)
 #   --novita      dopo la prima, sulle stesse frasi (una su tre): JARVIS con una novità sola, cioè senza ragionare prima (svelto), istruzioni corte, Sonnet 5.6. Il confronto è con le risposte di JARVIS già pagate
 # Nel laboratorio, gratis:   secco | impronte
 # SQL per il connettore:     dati 0|1|…   (i dati delle prove, una volta sola, in clone_consumi)   ·   sql K [--vuoto] (blocco K; a vuoto non costa)   ·   sql continua [--vuoto]   ·   sql apri|spesa|leggi|chiudi
 # Il telefono è finto ma il giro è quello vero: se il cervello chiede uno strumento dell'iPhone si risponde come risponderebbe l'app e il turno continua; dopo «[aspetto]» si rifà la domanda come fa l'app quando lui non aggiunge altro
 import sys,json,hashlib,os,random
 sys.path[:0]=['/home/claude/lab/vero','/home/claude/lab','/home/claude/lab/dialogo']; from telefono import telefono,giro,chiedi,TUTTO,SCHERMO,PAROLE,ESITI,modo_al
-BASE={"banco":False}; NOVITA="--novita" in sys.argv; VUOTO="--vuoto" in sys.argv
-TUTTE=[("base",BASE),("tutto",TUTTO),("svelto",{**BASE,"svelto":True}),("corte",{**BASE,"corte":True}),("cinque-sei",{**BASE,"sonnet56":True})]; VERSIONI=TUTTE[2:] if NOVITA else TUTTE[:2]
+BASE={"banco":False}; NOVITA="--novita" in sys.argv; INTERO="--intero" in sys.argv; VUOTO="--vuoto" in sys.argv
+TUTTE=[("base",BASE),("tutto",TUTTO),("svelto",{**BASE,"svelto":True}),("corte",{**BASE,"corte":True}),("cinque-sei",{**BASE,"sonnet56":True}),("intero",{**TUTTO,"corte":True})]; VERSIONI=TUTTE[2:5] if NOVITA else TUTTE[5:] if INTERO else TUTTE[:2]
 FRASI=os.environ.get("FRASI","/home/claude/lab/gen/tutto30.json"); NOME="tutto"
 # Quanti caratteri fa un token: misurato sul riscaldo vero di JARVIS (strumenti e istruzioni: 158.212 caratteri, 72.251 token, 16–21 dic); per i messaggi: le frasi di metà dicembre rifatte qui hanno 26–32 mila caratteri e nella vita vera erano 12–16 mila token
 FISSO,PARLATO=2.19,2.15; PREZZI=dict(ingresso=2,letta=.1,ora=4,cinque=2.5,uscita=10)     # dollari per milione: uguali per 5.5 e 5.6
@@ -16,7 +17,7 @@ def corpo(x,org,secco=False,v=""):
     o={**org,"cinque":True}
     return telefono(x["messaggi"],x["adesso"],o,nome=x.get("nome",False),mente=x.get("mente") if o.get("mente") else None,secco=secco,posto=False,etichetta=f"{v}|{x['n']}")
 def richiesta(x,org):
-    r=chiedi(corpo(x,org,True),9001); assert not r.get("mancanti"),(x["n"],"vettori mancanti"); return next(q for q in r["richieste"] if q.get("stream"))
+    r=chiedi(corpo(x,org,True),int(os.environ.get('PORTA') or 9001)); assert not r.get("mancanti"),(x["n"],"vettori mancanti"); return next(q for q in r["richieste"] if q.get("stream"))
 def pezzi(q):
     # la richiesta come sequenza di pezzi (strumenti, istruzioni, messaggi) coi punti di cache
     P=[("tools",json.dumps(q["tools"],ensure_ascii=False),any(t.get("cache_control") for t in q["tools"]))]
@@ -118,7 +119,7 @@ def pari():
     # l'impronta di ogni domanda nel laboratorio, con lo stesso conto che fa il clone sul server (comando «giri»)
     X=frasi(); G=[corpo(x,o,True,v) for x in X for v,o in VERSIONI]
     for k in range(0,len(G),8):
-        for g in chiedi({"giri":G[k:k+8]},9001)["giri"]: print(g["e"],g["impronta"])
+        for g in chiedi({"giri":G[k:k+8]},int(os.environ.get("PORTA") or 9001))["giri"]: print(g["e"],g["impronta"])
 def dollari(r):
     a=r.get("app") or {}; h=a.get("scritti_1h") or 0; m=(r.get("token_cache_scrittura") or 0)-h
     return ((r.get("token_in") or 0)*2+(r.get("token_cache") or 0)*.1+h*4+m*2.5+(r.get("token_out") or 0)*10)/1e6

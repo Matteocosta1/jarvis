@@ -23,7 +23,7 @@ SP=os.environ.get('SENZA_PUNTO')=='1'   # come arrivano dalla voce: quasi sempre
 def testo(modo,b,ultima):
     if SP: ultima=ultima.replace('?','').strip(); b=json.loads(json.dumps(b)); b['messaggi'][-1]['content']=b['messaggi'][-1]['content'].replace('?','').strip()
     if PIU: b=json.loads(json.dumps(b)); b['adesso']+=PIU; [m.__setitem__('quando',m['quando']+PIU) for m in b['messaggi'] if 'quando' in m]
-    r=chiedi(b,9005 if modo=="JARVIS" else 9001); assert r.get("richieste") and r["valida"],(ultima,r.get("mancanti"),r.get("errore")); nu,tu,mem,_=pezzi(r,ultima); return norm(nu+"\n"+tu),mem
+    r=chiedi(b,9005 if modo=="JARVIS" else int(os.environ.get('PORTA') or 9001)); assert r.get("richieste") and r["valida"],(ultima,r.get("mancanti"),r.get("errore")); nu,tu,mem,_=pezzi(r,ultima); return norm(nu+"\n"+tu),mem
 def fa(modo,prova):
     lav=[]
     def dom(sez,b,ultima,chiavi,minimo=1,vecchie=None): lav.append((sez,b,ultima,chiavi,minimo,vecchie))
@@ -48,7 +48,7 @@ def fa(modo,prova):
     car=0;righe=0;buone=0;ru=0;ign=0;pi=0
     if modo!="JARVIS" and not PIU:
         for i,f in enumerate(F):
-            c=f["corpo"]; o=V.richiesta({"mio":True,"domanda":"x"},modo)["organi"]; r=chiedi({"solo_banco":True,"adesso":c["prova_quando"],"al_passato":True,"messaggi":c["messaggi"],"organi":o,**({"banco_prova":prova} if prova else {})})
+            c=f["corpo"]; o=V.richiesta({"mio":True,"domanda":"x"},modo)["organi"]; r=chiedi({"solo_banco":True,"adesso":c["prova_quando"],"al_passato":True,"messaggi":c["messaggi"],"organi":o,**({"banco_prova":prova} if prova else {})},int(os.environ.get('PORTA') or 9001))
             for a in r.get("appunti",[]): righe+=1; e=RIL.get((i,a["testo"])); buone+=e==1; ru+=e==0; ign+=e is None
             pi+=len(r.get("seguiti",[]))
     return out,sum(x[2] for x in R)/len(R),(righe,buone,ru,ign,pi)

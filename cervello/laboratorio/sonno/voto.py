@@ -14,7 +14,7 @@ M=[{"n":f"m{d['ep']}","tipo":"conversazioni","meta":"mie","domanda":d["domanda"]
 PROVA=json.loads(sys.argv[sys.argv.index('--prova')+1]) if '--prova' in sys.argv else {}   # manopole diverse, solo per confrontare
 def richiesta(e,modo):
     if '+' in modo:   # tutto+c = col cancello, tutto+cm = cancello e regole di dialogo a parte
-        b=richiesta(e,modo.split('+')[0]); b['organi'].update({**({'cancello':True} if 'c' in modo.split('+')[1] else {}),**({'modo':True} if 'm' in modo.split('+')[1] else {}),**({'ricerca':True,'abitua':True,'amigdala':True,'schede':True} if 'z' in modo.split('+')[1] else {})}); return b
+        b=richiesta(e,modo.split('+')[0]); b['organi'].update({**({'cancello':True} if 'c' in modo.split('+')[1] else {}),**({'modo':True} if 'm' in modo.split('+')[1] else {}),**({'ricerca':True,'abitua':True,'amigdala':True,'schede':True} if 'z' in modo.split('+')[1] else {}),**({'svelto':True,'cingolo':True,'mente':True,'dopamina':True,'insula':True} if 'd' in modo.split('+')[1] else {}),**({'talamo':True} if 't' in modo.split('+')[1] else {}),**({'corte':True} if 'k' in modo.split('+')[1] else {})}); return b
     b=corpo(e,not modo.startswith("JARVIS")) if not e.get("mio") else {"a_secco":True,"adesso":ora,"organi":{"banco":not modo.startswith("JARVIS")},"dispositivo":"iphone","strumenti_client":[],"messaggi":[{"role":"user","content":e["domanda"],"quando":ora}]}
     if modo in ("notte","tutti","clone"): b["organi"]["sonno"]=giro
     if modo in ("tempo","tutti","clone"): b["organi"]["tempo"]=True
@@ -26,7 +26,7 @@ def richiesta(e,modo):
     if PROVA and not modo.startswith('JARVIS'): b['banco_prova']=PROVA
     return b
 def una(a):
-    e,modo=a; t=time.time(); r=chiedi(richiesta(e,modo),9005 if modo=="JARVIS" else 9001)   # 9005: la versione 23, col tetto di 400 come JARVIS
+    e,modo=a; t=time.time(); r=chiedi(richiesta(e,modo),9005 if modo=="JARVIS" else int(os.environ.get('PORTA') or 9001))   # 9005: la versione 23, col tetto di 400 come JARVIS
     assert r.get("richieste") and r["valida"],(e["n"],r.get("mancanti"),r.get("errore"))
     nu,tu,mem,_=pezzi(r,e["domanda"]); k=sum(1 for c in e["chiavi"] if re.search(c,norm(nu+"\n"+tu))); return (k>=e["minimo"] if e["chiavi"] else None,len(mem),round((time.time()-t)*1000))
 def giri(modo,L):

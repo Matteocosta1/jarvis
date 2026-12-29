@@ -491,7 +491,7 @@ Domanda: come si fanno dialogare organi che già funzionano da soli? Le ricerche
 ### Organo 18 · Il talamo (`organi.talamo`, `talamo.ts`, solo telefono, vuole il banco)
 
 - **In testa, una volta sola** (dopo il nucleo, stessa cache di un'ora): il catalogo dell'app, le regole dell'ascolto e la misura, parola per parola quelle di JARVIS, e una guida sola su come leggere le righe fra quadre. L'ultimo catalogo intero si tiene a mente
-  (l'app lo manda intero solo quando non c'è niente di aperto) e sta anche in una riga di `clone_dialogo` (`organo = 'schermo'`), così la testa non cambia quando lui apre una sezione.
+  (l'app lo manda intero solo quando non c'è niente di aperto) e sta anche in una riga di `clone_consumi` (`tipo = 'schermo'`), così la testa non cambia quando lui apre una sezione.
 - **Accanto alla frase, solo quello che c'entra**: dello schermo la parte che si muove; delle due conversazioni delle ultime 48 ore quelle che passano dallo stesso cancello di tutte le altre (`bancoDelTurno` ora dice quali: `davanti`, `giudicate`); all'inizio di un discorso una
   traccia dell'ultima; la riga privata solo se ne parla lui; delle azioni le ultime e quelle che c'entrano (tutte se chiede che cosa ha fatto); le battute e i consigli già dati solo quando la frase sta per farli ridire.
 - **Dove finisce il «non ripeterti»**: gli elenchi delle domande e delle chiusure non ci sono più, la conversazione è lì. Se sta per rifare una domanda in coda la toglie il freno (organo 14), che prima fermava solo le affermazioni. Provato anche a fargli riconoscere i consigli dei 14 giorni dalle parole:

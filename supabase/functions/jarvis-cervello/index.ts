@@ -2662,20 +2662,20 @@ const talTocca = (t: string, s: TalScena, nome = 1): number => {
 // L'app manda a ogni frase il catalogo di tutte le sezioni e di quello che sanno fare: 4.400 caratteri, un terzo di quello che Claude legge accanto alla frase, sempre uguali. Di nuovo c'è solo che cosa ha davanti.
 const TAL_FISSO = /^(?:REGIA \(|SI APRONO: |SEMPRE: |SA FARE ANCHE DA CHIUSE)/;
 let _talCatalogo: { testo: string; letto: number } | null = null;
+/// L'ultimo catalogo intero sta anche in una riga del registro del clone: un cervello appena sveglio (o il turno che torna dal telefono, che lo schermo non lo rimanda) lo ritrova lì
+const talRilegge = async (): Promise<string> => { try { const r = await _fetchVero(`${TECA_URL}/rest/v1/clone_consumi?select=testo:riga->>testo&riga->>tipo=eq.schermo&order=id.desc&limit=1`, { headers: _intestazioni(undefined, _servizio()), signal: AbortSignal.timeout(3000) }); return r.ok ? String((await r.json())?.[0]?.testo ?? "") : ""; } catch { return ""; } };
+const talSegna = async (testo: string): Promise<void> => { try { (await _fetchVero(`${TECA_URL}/rest/v1/clone_consumi`, { method: "POST", headers: _intestazioni(undefined, { ..._servizio(), "content-type": "application/json", prefer: "return=minimal" }), body: JSON.stringify([{ riga: { tipo: "schermo", testo } }]) })).body?.cancel(); } catch { /* si riprova al prossimo cambio */ } };
 const talSpezza = (schermo: string) => { const p = schermo.split(" ‖ "); return { fisso: p.filter((x) => TAL_FISSO.test(x)), mosso: p.filter((x) => !TAL_FISSO.test(x)) }; };
 /// Il catalogo intero si vede solo quando non c'è niente di aperto (le sezioni aperte escono dall'elenco): si tiene l'ultimo intero, così la testa non cambia ogni volta che lui apre una sezione
 async function talCatalogo(schermo = ""): Promise<string> {   // senza la riga dello schermo (il turno che torna dal telefono) vale l'ultimo conosciuto
   const { fisso, mosso } = talSpezza(schermo), intero = fisso.length >= 4 && !schermo.endsWith("…") && !mosso.some((x) => /^DIETRO /.test(x)) && mosso.some((x) => /^DAVANTI JARVIS\b/.test(x));
   if (intero) {
     const testo = fisso.join(" ‖ "), nuovo = _talCatalogo?.testo !== testo;
-    if (nuovo && _prova && !_prova.secco && !_al) {
-      const r: any[] = await tecaSql`select dati->>'testo' as testo from clone_dialogo where organo = 'schermo' order by creato desc limit 1`.catch(() => []);
-      if (r[0]?.testo !== testo) await _fetchVero(`${TECA_URL}/rest/v1/clone_dialogo`, { method: "POST", headers: _intestazioni(undefined, { ..._servizio(), "content-type": "application/json", prefer: "return=minimal" }), body: JSON.stringify([{ organo: "schermo", dati: { testo } }]) }).then((x) => x.body?.cancel()).catch(() => {});
-    }
+    if (nuovo && _prova && !_prova.secco && !_al) _sottofondo.push(talRilegge().then((x) => x === testo ? undefined : talSegna(testo)));   // in sottofondo: la frase non aspetta
     if (nuovo) _talCatalogo = { testo, letto: _DateVera.now() };
     return testo;
   }
-  if (!_talCatalogo) { const r: any[] = await tecaSql`select dati->>'testo' as testo from clone_dialogo where organo = 'schermo' order by creato desc limit 1`.catch(() => []); if (r[0]?.testo) _talCatalogo = { testo: String(r[0].testo), letto: _DateVera.now() }; }
+  if (!_talCatalogo) { const testo = await talRilegge(); if (testo) _talCatalogo = { testo, letto: _DateVera.now() }; }
   return _talCatalogo?.testo ?? "";
 }
 /// Accanto alla frase resta quello che si muove; sulla schermata principale, senza niente di aperto, non c'è niente da dire
