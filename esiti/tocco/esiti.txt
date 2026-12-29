@@ -307,3 +307,11 @@
 913.6606 E {"chiusa-ms":124,"come":"tutto insieme","fermo-ms":124,"ok":true,"prova":"cielo-chiusura","spento-ms":1220}
 990.7391 E {"aperture":20,"cresce-mb":0.10000000000000001,"in-memoria":1,"memoria-mb":[117.7,117.8,119.40000000000001,117.90000000000001,118,119.5,118.8,118.2,119.59999999999999,118.5,118.2,119.7,118.2,118.3,119.90000000000001,118.09999999999999,118.3,119.8,118.90000000000001,118.09999999999999],"ok":true,"prime-ms":1406,"prova":"cielo-venti","storte":0,"tutte-ms":[1347,1369,1406,1418,1352,1428,1383,1354,1365,1449,1337,1400,1399,1357,1346,1369,1357,1330,1416,1406],"ultime-ms":1369}
 996.1468 E {"a-mano":true,"agganciato":"Orione","apertura-ms":541,"bussola":false,"dalla-frase-ms":819,"frase":"guarda il cielo","ok":true,"presa":true,"prova":"cielo-libera-apre"}
+996.2001 V [seguito] Orione, Sir. Le tre stelle in fila sono la sua cintura.
+1124.7155 E {"chiusa-ms":0,"come":"tutto insieme","fermo-ms":135,"ok":true,"prova":"cielo-chiusura","spento-ms":694}
+1126.5467 E {"a-mano":true,"agganciato":"Orione","apertura-ms":559,"bussola":false,"dalla-frase-ms":843,"frase":"dov'è Giove?","ok":true,"presa":true,"prova":"cielo-libera-dopo"}
+1127.3011 V [seguito] Ecco Giove, Sir, nel Leone.
+1128.4049 E {"alla-fine":"Giove","fermate-ms":[],"gesti":248,"numeri-rotti":0,"ok":true,"prova":"cielo-libera","riaperto":2,"tornato-davanti":4}
+1129.6114 E {"chiusa-ms":107,"come":"tutto insieme","fermo-ms":107,"ok":true,"prova":"cielo-chiusura","spento-ms":1206}
+1130.0292 I finita cielo-incroci in 482.4 s, fotogrammi 46150
+1130.0299 I fine
