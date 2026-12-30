@@ -51,6 +51,11 @@ nonisolated struct EsitoProve: Equatable {
 
     var tutte: Bool { tot > 0 && ok == tot }
     var no: [ProvaFatta] { elenco.filter { !$0.ok } }
+    /// Una casella per prova (la FUCINA): passata o no. L'elenco porta solo quelle che non passano: vanno in fondo.
+    var caselle: [Bool] {
+        if elenco.count == tot { return elenco.map(\.ok) }
+        return Array(repeating: true, count: max(0, ok)) + Array(repeating: false, count: max(0, tot - ok))
+    }
     /// «10 prove su 12», «1 prova su 3».
     var detto: String { "\(ok) \(ok == 1 ? "prova" : "prove") su \(tot)" }
 }

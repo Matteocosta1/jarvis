@@ -308,6 +308,7 @@ struct AppAperta: View {
     @State private var chiedePubblica = false
     // 30 dic · il laboratorio: il sì anche con delle prove non passate, la prova toccata nel foglio PROVE, quello che manca da mettere
     @State private var pubblicaLoStesso = false
+    @State private var controllo = false              // PUBBLICA: il server sta rileggendo la pagina appena messa online
     @State private var guardata = ""
     @State private var sente = false                 // VOCE: in ascolto
     @State private var detto = ""
@@ -491,6 +492,7 @@ struct AppAperta: View {
     private func scriviFine(_ e: EsitoLavoro?, _ a: ProgettoApp) {
         let costo = e?.costo ?? 0
         costoFoglio = costo > 0 ? dollariApp(costo) : ""
+        if let e, e.lavoro != "modifica", !e.frase.isEmpty { testoFoglio = e.frase; return }      // una prova o una correzione finita col foglio aperto
         if let e, !e.errore.isEmpty { testoFoglio = "Non ci sono riuscito, Sir: \(e.errore)."; return }
         var t = "Fatto: \(e?.fatto ?? "fatto"). È la versione \(max(1, a.versione))."
         if let p = a.prove, p.tot > 0 { t += " \(p.detto)." }
@@ -811,9 +813,10 @@ struct AppAperta: View {
     // MODIFICA: cosa cambiare, Applica, «Fatto: … È la versione N.»
     @ViewBuilder private var foglioModifica: some View {
         titoloFoglio("MODIFICA")
-        if lavora || app.lavora != nil {
+        if let l = app.lavora {
+            lavoroInCorso(l)                                   // 30 dic: i passi; il foglio si può chiudere
+        } else if lavora {
             fraseJarvis("Ci lavoro, Sir.", costo: "stima \(dollariApp(CapisciApp.ritocco))")
-            if app.lavora != nil { PassiLab(passi: app.passi, ferma: dietro) }        // 30 dic: i passi; il foglio si può chiudere
         } else if !testoFoglio.isEmpty {
             fraseJarvis(testoFoglio, costo: costoFoglio)
         } else {
@@ -870,9 +873,7 @@ struct AppAperta: View {
         }
         if !testoFoglio.isEmpty { fraseJarvis(testoFoglio) }
         if let l {
-            fraseJarvis(l.cosa == "riprova" ? "La provo, Sir." : l.cosa == "correggi" ? "La correggo, Sir." : "La sto cambiando, Sir.",
-                        costo: l.cosa == "correggi" ? "stima \(dollariApp(CapisciApp.ritocco))" : "")
-            PassiLab(passi: app.passi, ferma: dietro)
+            lavoroInCorso(l)
         } else if let p, p.tot > 0 {
             HStack(spacing: 10) {
                 numero("GIRI", "\(p.giri)")
@@ -902,6 +903,13 @@ struct AppAperta: View {
                 if let p, !p.no.isEmpty { TastoComando(testo: "Correggi", attivo: !lavora) { Suoni.tocco(); Task { await riprova(correggi: true) } } }
             }
         }
+    }
+
+    /// Il lavoro in corso, nei fogli MODIFICA e PROVE: la frase, la stima (una riprova è gratis) e i passi.
+    @ViewBuilder private func lavoroInCorso(_ l: LavoroInCorso) -> some View {
+        fraseJarvis(l.cosa == "riprova" ? "La provo, Sir." : l.cosa == "correggi" ? "La correggo, Sir." : "Ci lavoro, Sir.",
+                    costo: l.cosa == "riprova" ? "" : "stima \(dollariApp(CapisciApp.ritocco))")
+        PassiLab(passi: app.passi, ferma: dietro)
     }
 
     private func numero(_ titolo: String, _ valore: String) -> some View {
@@ -973,7 +981,7 @@ struct AppAperta: View {
                                         .overlay(Capsule().stroke(tinta, lineWidth: 1)).contentShape(Capsule())
                                 }
                                 .buttonStyle(StileStark())
-                                .disabled(lavora)
+                                .disabled(lavora || app.lavora != nil)
                             }
                         }
                         .padding(.vertical, 8)
@@ -1006,7 +1014,7 @@ struct AppAperta: View {
             titoloFoglio("PUBBLICA")
             Spacer(minLength: 8)
             // 30 dic: messa online, il server rilegge la pagina e guarda che sia quella giusta
-            if app.online != nil, !chiedePubblica, !lavora, testoFoglio.isEmpty {
+            if app.online != nil, !chiedePubblica, !lavora, testoFoglio.isEmpty, app.onlineControllata || controllo {
                 Text(app.onlineControllata ? "CONTROLLATA" : "CONTROLLO").font(.system(size: 11, weight: .bold, design: .monospaced)).tracking(1).foregroundStyle(tinta)
             }
         }
@@ -1051,6 +1059,8 @@ struct AppAperta: View {
 
     /// 30 dic: online, il server rilegge la pagina e la confronta (di solito meno di un minuto): appena torna, CONTROLLATA.
     private func aspettaControllo() async {
+        controllo = true
+        defer { controllo = false }
         for _ in 0..<30 {
             try? await Task.sleep(for: .seconds(4))
             guard foglio == "pubblica" else { return }

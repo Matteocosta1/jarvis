@@ -284,7 +284,7 @@ enum IsolaJarvis {
         guard permesso, VociChiamate.condivise.accese[VociChiamate.workshopAvvisi] ?? true else { return }
         chiudiWorkshop()
         let passi = p.passi.isEmpty ? PassoLavoro.primi(["CAPISCO", "PROGETTO", "CODICE", "PROVA", "PRONTA"]) : p.passi
-        let prova = p.lavora != nil
+        let prova = p.faseOra == "prova"
         let s = AttivitaJarvis.ContentState(tipo: "workshop", riga: "\(p.nome) · \(prova ? "la provo davvero" : "leggo la richiesta")",
                                             fase: passi.first(where: { $0.stato == "fa" })?.testo ?? "CAPISCO", segno: p.tipo, male: false,
                                             passi: passi.map { AttivitaJarvis.PassoIsola(t: $0.testo, s: $0.stato) })

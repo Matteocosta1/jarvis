@@ -72,7 +72,8 @@ pezzi_regia = [prendi(regia, r"^\s*(?:private\s+)?static\s+" + s, "Regia.swift")
     r"let destinazioni\b", r"func destinazione\(", r"func chiave\(", r"func eAssenso\("]]
 destinazione = prendi(regia, r"^\s*struct Destinazione\b", "Regia.swift")
 reparti = sorted(set(re.findall(r"\.apri\(\.(\w+)\)", pezzi_regia[5])))
-progetto = prendi(modello, r"^nonisolated struct ProgettoApp\b", "ModelloApp.swift")
+# 30 dic: con le prove, i passi e il lavoro in corso del laboratorio
+progetto = "\n\n".join(prendi(modello, r"^nonisolated struct " + s + r"\b", "ModelloApp.swift") for s in ["ProvaFatta", "EsitoProve", "PassoLavoro", "LavoroInCorso", "ProgettoApp"])
 # 15 dic: i comandi a voce degli Occhi (solo testo: Foundation)
 comandi_occhi = prendi(leggi("OcchiStark.swift"), r"^nonisolated enum ComandoOcchi\b", "OcchiStark.swift")
 # 29 dic · CIELO: le frasi sul cielo (solo testo), con i nomi degli elenchi e la pulizia della frase
@@ -114,7 +115,7 @@ for m in re.finditer(r'(azione[A-Z]\w*)|AzioneRegia\("(\w+)"', elenco):
         azioni.append(frasi_di(sezione[i:fine_dichiarazione(sezione, i)]))
     else:
         azioni.append(frasi_di(elenco[m.start():]))
-if [a for a, _ in azioni] != ["crea", "stanotte", "idee", "ora", "apri"]:
+if [a for a, _ in azioni] != ["crea", "stanotte", "idee", "ora", "apri", "punto", "prova", "correggi", "chiama", "non_chiamare"]:
     sys.exit(f"estrai.py: le azioni del Workshop sono cambiate ({[a for a, _ in azioni]}): la prova va aggiornata")
 
 # 21 dic, 15.0 (35): gli Obiettivi a voce. Da ModelloObiettivi.swift il modello e VoceObiettivi (l'obiettivo detto, MODIFICA o

@@ -1503,15 +1503,16 @@ struct VistaApp: View {
             azioneOra,
             azioneApri,
             azionePunto,
-            azioneRiprova(correggi: false),
-            azioneRiprova(correggi: true),
+            azioneProva,
+            azioneCorreggi,
             // 30 dic: la telefonata a lavoro finito, accesa e spenta anche a voce (la leva di AVVISI, la stessa di Impostazioni)
             AzioneRegia("chiama", "lo chiama al telefono quando un lavoro del Workshop è finito",
                         frasi: ["chiamami quando è pronta", "chiamami quando è pronto", "chiamami quando hai finito", "chiamami a lavoro finito"]) { _ in
                 chiamata(true)
             },
             AzioneRegia("non_chiamare", "niente telefonate dal Workshop: resta la notifica",
-                        frasi: ["non chiamarmi", "non chiamarmi quando è pronta", "non chiamarmi per il workshop", "niente chiamate", "niente telefonate"]) { _ in
+                        frasi: ["non chiamarmi per il workshop", "non chiamarmi quando è pronta", "non chiamarmi quando è pronto", "non chiamarmi quando hai finito",
+                                "non chiamarmi a lavoro finito", "niente chiamate dal workshop", "niente telefonate dal workshop"]) { _ in
                 chiamata(false)
             },
         ]
@@ -1542,23 +1543,33 @@ struct VistaApp: View {
         .solo { !OfficinaApp.detti($0, fra: visibili).isEmpty }
     }
 
-    /// 30 dic · «prova Mostra» (gratis), «correggi Mostra» (circa 0,05 $): con più progetti con quelle parole chiede quale.
-    private func azioneRiprova(correggi: Bool) -> AzioneRegia {
-        AzioneRegia(correggi ? "correggi" : "prova", correggi ? "corregge quello che non passa le prove in un progetto" : "riprova un progetto davvero (una macchina lo apre e lo usa)",
-                    valore: "nome", frasi: correggi ? ["correggi *", "sistema *", "aggiusta *"] : ["prova *", "riprova *", "collauda *"]) { v in
-            await attendiElenco()
-            let trovati = OfficinaApp.detti(v["nome"] ?? "", fra: visibili.filter { $0.siApre })
-            guard let a = trovati.first else { return .no("nessun progetto finito con quel nome") }
-            if trovati.count > 1 {
-                let domanda = Self.quale(correggi ? "correggo" : "provo", trovati)
-                dice(domanda)
-                return .no("più progetti con quelle parole: \(trovati.map(\.nome).joined(separator: ", ")); chiedigli quale", battuta: { domanda })
-            }
-            let no = await riprova(a, correggi: correggi)
-            let frase = no ?? (correggi ? "Correggo \(a.nome), Sir." : "Provo \(a.nome), Sir.")
-            return .fatto(frase, battuta: { frase })
-        }
+    /// 30 dic · «prova Mostra» (gratis).
+    private var azioneProva: AzioneRegia {
+        AzioneRegia("prova", "riprova un progetto davvero (una macchina lo apre e lo usa)", valore: "nome",
+                    frasi: ["prova *", "riprova *", "collauda *"]) { v in await riprovaAVoce(v["nome"] ?? "", correggi: false) }
         .solo { !OfficinaApp.detti($0, fra: visibili.filter { $0.siApre }).isEmpty }
+    }
+
+    /// 30 dic · «correggi Mostra» (circa 0,05 $).
+    private var azioneCorreggi: AzioneRegia {
+        AzioneRegia("correggi", "corregge quello che non passa le prove in un progetto", valore: "nome",
+                    frasi: ["correggi *", "sistema *", "aggiusta *"]) { v in await riprovaAVoce(v["nome"] ?? "", correggi: true) }
+        .solo { !OfficinaApp.detti($0, fra: visibili.filter { $0.siApre }).isEmpty }
+    }
+
+    /// Il progetto detto si prova o si corregge; con più progetti con quelle parole chiede quale.
+    private func riprovaAVoce(_ nome: String, correggi: Bool) async -> EsitoRegia {
+        await attendiElenco()
+        let trovati = OfficinaApp.detti(nome, fra: visibili.filter { $0.siApre })
+        guard let a = trovati.first else { return .no("nessun progetto finito con quel nome") }
+        if trovati.count > 1 {
+            let domanda = Self.quale(correggi ? "correggo" : "provo", trovati)
+            dice(domanda)
+            return .no("più progetti con quelle parole: \(trovati.map(\.nome).joined(separator: ", ")); chiedigli quale", battuta: { domanda })
+        }
+        let no = await riprova(a, correggi: correggi)
+        let frase = no ?? (correggi ? "Correggo \(a.nome), Sir." : "Provo \(a.nome), Sir.")
+        return .fatto(frase, battuta: { frase })
     }
 
     /// 15.0 (16): detta a voce, come dalla tab (`campo` falso): quello che c'è scritto nel campo CREA e il tipo scelto col dito
