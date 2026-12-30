@@ -35,80 +35,84 @@ struct VistaLaMiaVoce: View {
 
     var body: some View {
         Form {
-            Section {
-                Label(registrata ? "Impronta registrata" : "Nessuna impronta", systemImage: registrata ? "checkmark.seal.fill" : "waveform")
-                    .foregroundStyle(registrata ? Color.ciano : Color.secondary)
-                if registrata {
-                    Toggle("Riconosci la mia voce nella confusione", isOn: $riconosci)
-                }
-            } footer: {
-                Text("Quando intorno c'è folla, musica o TV, JARVIS risponde solo alla sua voce. Nella calma non controlla nulla. L'impronta resta su questo iPhone.")
-            }
-
-            Section {
-                if fase == .registro && !aVoceBassa {
-                    ForEach(Self.frasi, id: \.self) { Text($0).font(.callout) }
-                    ProgressView(value: min(secondi, 20), total: 20) { Text("Legga ad alta voce, con calma · \(Int(secondi)) s") }
-                    Button("Ho finito") { Task { await fine() } }.disabled(secondi < 8)
-                } else if fase == .calcolo && !aVoceBassa {
-                    HStack { ProgressView(); Text("Calcolo l'impronta…") }
-                } else {
-                    Button(registrata ? "Registra di nuovo" : "Registra la mia voce") { aVoceBassa = false; avvia(prova: false) }
-                        .disabled(fase != .ferma)
-                }
-            } header: { Text("Registrazione") } footer: {
-                Text("Circa 20 secondi: legga le frasi che compaiono, con la voce di sempre, in un posto tranquillo.")
-            }
-
-            if registrata {
+            Group {
                 Section {
-                    Label(bassaRegistrata ? "Voce bassa registrata" : "Voce bassa non ancora registrata",
-                          systemImage: bassaRegistrata ? "checkmark.seal.fill" : "speaker.wave.1")
-                        .foregroundStyle(bassaRegistrata ? Color.ciano : Color.secondary)
-                    if fase == .registro && aVoceBassa {
-                        ForEach(Self.frasiBasse, id: \.self) { Text($0).font(.callout) }
-                        ProgressView(value: min(secondi, 20), total: 20) { Text("Legga a voce bassa, quasi sussurrando · \(Int(secondi)) s") }
+                    Label(registrata ? "Impronta registrata" : "Nessuna impronta", systemImage: registrata ? "checkmark.seal.fill" : "waveform")
+                        .foregroundStyle(registrata ? Color.ciano : Color.secondary)
+                    if registrata {
+                        Toggle("Riconosci la mia voce nella confusione", isOn: $riconosci)
+                    }
+                } footer: {
+                    Text("Quando intorno c'è folla, musica o TV, JARVIS risponde solo alla sua voce. Nella calma non controlla nulla. L'impronta resta su questo iPhone.")
+                }
+
+                Section {
+                    if fase == .registro && !aVoceBassa {
+                        ForEach(Self.frasi, id: \.self) { Text($0).font(.callout) }
+                        ProgressView(value: min(secondi, 20), total: 20) { Text("Legga ad alta voce, con calma · \(Int(secondi)) s") }
                         Button("Ho finito") { Task { await fine() } }.disabled(secondi < 8)
-                    } else if fase == .calcolo && aVoceBassa {
+                    } else if fase == .calcolo && !aVoceBassa {
                         HStack { ProgressView(); Text("Calcolo l'impronta…") }
                     } else {
-                        Button(bassaRegistrata ? "Registra di nuovo la voce bassa" : "Registra la voce bassa") { aVoceBassa = true; avvia(prova: false) }
+                        Button(registrata ? "Registra di nuovo" : "Registra la mia voce") { aVoceBassa = false; avvia(prova: false) }
                             .disabled(fase != .ferma)
                     }
-                } header: { Text("Voce bassa") } footer: {
-                    Text("Facoltativa: le stesse frasi di sempre, ma a voce bassa, come quando parla piano in mezzo alla gente. Così la riconosce anche lì.")
+                } header: { Text("Registrazione") } footer: {
+                    Text("Circa 20 secondi: legga le frasi che compaiono, con la voce di sempre, in un posto tranquillo.")
                 }
 
-                Section {
-                    if fase == .prova {
-                        HStack { ProgressView(); Text("Parli per 3 secondi…") }
-                    } else {
-                        Button("Prova: parlo io") { avvia(prova: true) }
+                if registrata {
+                    Section {
+                        Label(bassaRegistrata ? "Voce bassa registrata" : "Voce bassa non ancora registrata",
+                              systemImage: bassaRegistrata ? "checkmark.seal.fill" : "speaker.wave.1")
+                            .foregroundStyle(bassaRegistrata ? Color.ciano : Color.secondary)
+                        if fase == .registro && aVoceBassa {
+                            ForEach(Self.frasiBasse, id: \.self) { Text($0).font(.callout) }
+                            ProgressView(value: min(secondi, 20), total: 20) { Text("Legga a voce bassa, quasi sussurrando · \(Int(secondi)) s") }
+                            Button("Ho finito") { Task { await fine() } }.disabled(secondi < 8)
+                        } else if fase == .calcolo && aVoceBassa {
+                            HStack { ProgressView(); Text("Calcolo l'impronta…") }
+                        } else {
+                            Button(bassaRegistrata ? "Registra di nuovo la voce bassa" : "Registra la voce bassa") { aVoceBassa = true; avvia(prova: false) }
+                                .disabled(fase != .ferma)
+                        }
+                    } header: { Text("Voce bassa") } footer: {
+                        Text("Facoltativa: le stesse frasi di sempre, ma a voce bassa, come quando parla piano in mezzo alla gente. Così la riconosce anche lì.")
                     }
-                    if let esitoProva { Text(esitoProva).font(.callout) }
-                    if let ultimo = UserDefaults.standard.object(forKey: "ultimoControlloVoce") as? Double,
-                       let quando = UserDefaults.standard.object(forKey: "ultimoControlloVoceQuando") as? Date {
-                        Text("Ultimo controllo dal vivo: \(Int(ultimo * 100)) · \(quando.formatted(date: .omitted, time: .shortened))")
-                            .font(.footnote).foregroundStyle(.secondary)
+
+                    Section {
+                        if fase == .prova {
+                            HStack { ProgressView(); Text("Parli per 3 secondi…") }
+                        } else {
+                            Button("Prova: parlo io") { avvia(prova: true) }
+                        }
+                        if let esitoProva { Text(esitoProva).font(.callout) }
+                        if let ultimo = UserDefaults.standard.object(forKey: "ultimoControlloVoce") as? Double,
+                           let quando = UserDefaults.standard.object(forKey: "ultimoControlloVoceQuando") as? Date {
+                            Text("Ultimo controllo dal vivo: \(Int(ultimo * 100)) · \(quando.formatted(date: .omitted, time: .shortened))")
+                                .font(.footnote).foregroundStyle(.secondary)
+                        }
+                        VStack(alignment: .leading) {
+                            Text("Severità: \(Int(soglia * 100))").font(.callout)
+                            Slider(value: $soglia, in: 0.60...0.85, step: 0.01)
+                        }
+                    } header: { Text("Prova e taratura") } footer: {
+                        Text("La prova mostra quanto la voce somiglia all'impronta. Se la riconosce poco, abbassi la severità; se risponde anche agli altri, la alzi.")
                     }
-                    VStack(alignment: .leading) {
-                        Text("Severità: \(Int(soglia * 100))").font(.callout)
-                        Slider(value: $soglia, in: 0.60...0.85, step: 0.01)
-                    }
-                } header: { Text("Prova e taratura") } footer: {
-                    Text("La prova mostra quanto la voce somiglia all'impronta. Se la riconosce poco, abbassi la severità; se risponde anche agli altri, la alzi.")
-                }
-                Section {
-                    Button("Cancella l'impronta", role: .destructive) {
-                        VoceDelSignore.impronta = nil
-                        VoceDelSignore.improntaBassa = nil
-                        registrata = false
-                        bassaRegistrata = false
-                        esitoProva = nil
+                    Section {
+                        Button("Cancella l'impronta", role: .destructive) {
+                            VoceDelSignore.impronta = nil
+                            VoceDelSignore.improntaBassa = nil
+                            registrata = false
+                            bassaRegistrata = false
+                            esitoProva = nil
+                        }
                     }
                 }
             }
+            .listRowBackground(Color.ciano.opacity(0.06))
         }
+        .modifier(PaginaDentroImpostazioni())
         .navigationTitle("La mia voce")
         .onAppear { jarvis.micOccupato = true }
         .onDisappear { registratore.ferma(); jarvis.micOccupato = false }
@@ -161,6 +165,55 @@ struct VistaLaMiaVoce: View {
             esitoProva = "Troppo corto o troppo silenzioso: riprovi."
         }
         fase = .ferma
+    }
+}
+
+/// 30 dic (il signore: «fallo»): le pagine che si aprono dentro IMPOSTAZIONI hanno lo sfondo e i margini di IMPOSTAZIONI, non il grigio di iOS.
+/// Le righe portano lo stesso velo ciano (`listRowBackground` sul gruppo delle righe).
+struct PaginaDentroImpostazioni: ViewModifier {
+    func body(content: Content) -> some View {
+        content
+            .scrollContentBackground(.hidden)
+            .contentMargins(.horizontal, 16, for: .scrollContent)
+            .background { SfondoFoglio().ignoresSafeArea() }
+    }
+}
+
+/// La scelta della voce del cloud: un tocco la sceglie e torna indietro, come la pagina di iOS che c'era prima.
+struct PaginaVoceCloud: View {
+    let voci: [VoceRemota]
+    @AppStorage("idVoceCloud") private var scelta = ""
+
+    var body: some View {
+        Form {
+            Group {
+                RigaVoceCloud(testo: "Predefinita", accesa: scelta.isEmpty) { scelta = "" }
+                ForEach(voci) { v in
+                    RigaVoceCloud(testo: v.scritta, accesa: scelta == v.id) { scelta = v.id }
+                }
+            }
+            .listRowBackground(Color.ciano.opacity(0.06))
+        }
+        .modifier(PaginaDentroImpostazioni())
+        .navigationTitle("Voce cloud")
+    }
+}
+
+private struct RigaVoceCloud: View {
+    let testo: String
+    let accesa: Bool
+    let scegli: () -> Void
+    @Environment(\.dismiss) private var indietro          // letto dalla riga, non dalla pagina: cambia spesso, e la pagina non si rifà per questo
+
+    var body: some View {
+        Button { scegli(); indietro() } label: {
+            HStack(spacing: 10) {
+                Text(testo).foregroundStyle(Color.primary)
+                Spacer(minLength: 8)
+                if accesa { Image(systemName: "checkmark").fontWeight(.semibold).foregroundStyle(Color.ciano) }
+            }
+        }
+        .accessibilityAddTraits(accesa ? .isSelected : [])
     }
 }
 

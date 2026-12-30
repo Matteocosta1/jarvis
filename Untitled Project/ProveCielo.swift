@@ -1359,10 +1359,21 @@ extension RegistaTocco {
     func provaStrade() async {
         guard let g = ganci else { return }
         await zitto()
+        // EDITH: la riga sotto il titolo, intera
+        let edith: Bool = g.jarvis.comandoScritto("apri edith")
+        let sopra = await attendi(8) { g.pila.voceDavanti?.sezione.nome == "EDITH" }
+        await dormi(3)
+        await comanda(["foto": "strade-edith"])
+        esito("strade-edith", ["ok": edith && sopra != nil, "davanti": g.pila.voceDavanti?.sezione.nome ?? "-"])
+        g.chiudiSezioni()
+        await dormi(1)
+        UserDefaults.standard.set("", forKey: "idVoceCloud")
+        VoceDelSignore.impronta = nil
         UserDefaults.standard.set(true, forKey: "voceCloud")                                   // la riga «Voce cloud» c'è solo con la voce del cloud accesa
         let presa: Bool = g.jarvis.comandoScritto("apri le impostazioni")
         let aperta = await attendi(8) { g.pila.voceDavanti?.sezione.nome == "Impostazioni" }
         await dormi(2)
+        await comanda(["foto": "strade-impostazioni"])
         esito("strade-impostazioni", ["ok": presa && aperta != nil, "davanti": g.pila.voceDavanti?.sezione.nome ?? "-"])
         /// La testata di Impostazioni c'è solo nella pagina di partenza: nelle pagine dentro se ne va con lei.
         func inPartenza(_ v: [Pezzo]) -> Bool { v.contains { $0.nome.uppercased() == "CONFIGURAZIONE NUCLEO" && $0.rett.minX > 20 && $0.rett.minX < 200 } }
@@ -1370,6 +1381,7 @@ extension RegistaTocco {
             for _ in 0..<5 { await dita([Self.strada(CGPoint(x: 330, y: 250), CGPoint(x: 330, y: 700), durata: 0.18)]); await dormi(0.4) }      // in cima
             await dormi(0.8)
             for volta in 0..<4 where !robotMuto {
+                if nome == "La mia voce", volta == 2 { VoceDelSignore.impronta = [Float](repeating: 0.1, count: 192) }
                 var dove: CGRect?
                 var visti: [String] = []
                 for _ in 0..<14 {
@@ -1386,9 +1398,27 @@ extension RegistaTocco {
                 await tocco(centro(d))
                 await dormi(1.8)
                 let apre = Self.fermoMax
-                if volta == 0 { await comanda(["foto": "strade-" + (nome == "La mia voce" ? "mia-voce" : "voce-cloud")]) }
+                if volta == 0 || volta == 2 { await comanda(["foto": "strade-" + (nome == "La mia voce" ? "mia-voce" : "voce-cloud") + "-\(volta)"]) }
+                if nome == "La mia voce", volta == 3 {
+                    await dita([Self.strada(CGPoint(x: 330, y: 640), CGPoint(x: 330, y: 260), durata: 0.4, fermo: (0.02, 0.3))])
+                    await dormi(0.6)
+                    await comanda(["foto": "strade-mia-voce-sotto"])
+                }
                 let dentro = await censisci("strade-dentro")
                 let ce: Bool = !inPartenza(dentro)
+                // la voce scelta con un tocco: la pagina torna indietro da sola e la riga cambia
+                if nome == "Voce cloud", volta == 1 || volta == 3 {
+                    let voluta = volta == 1 ? "Voce uno" : "Predefinita"
+                    let r = dentro.filter { $0.nome.hasPrefix(voluta) && $0.rett.minY > 100 && $0.rett.height > 20 }.sorted { $0.rett.width > $1.rett.width }.first?.rett
+                    if let r { await tocco(centro(r)) }
+                    await dormi(1.4)
+                    let dopo = await censisci("strade-scelta")
+                    let riga = dopo.first { $0.nome.hasPrefix("Voce cloud") }?.nome ?? "-"
+                    let id = UserDefaults.standard.string(forKey: "idVoceCloud") ?? "-"
+                    if volta == 1 { await comanda(["foto": "strade-voce-scelta"]) }
+                    esito("strade-scelta", ["ok": r != nil && inPartenza(dopo) && id == (volta == 1 ? "prova-1" : ""), "voluta": voluta, "id": id, "tornata-da-sola": inPartenza(dopo), "riga": riga])
+                    continue
+                }
                 Self.fermoMax = 0
                 // il tasto indietro di iOS: in alto a sinistra e stretto (la prima riga dell'elenco comincia lì sotto ed è larga quanto la pagina)
                 let indietro = dentro.filter { $0.tipo == 9 && $0.rett.minY > 40 && $0.rett.minY < 130 && $0.rett.minX > -5 && $0.rett.minX < 90 && $0.rett.height > 12 && $0.rett.width < 180 }.sorted { $0.rett.minY < $1.rett.minY }.first?.rett
@@ -1400,6 +1430,8 @@ extension RegistaTocco {
                                         "aperta": ce, "tornata": tornata, "tasto-indietro": indietro != nil, "ferma-aprendo-ms": ms(apre), "ferma-tornando-ms": ms(torna)])
             }
         }
+        VoceDelSignore.impronta = nil
+        UserDefaults.standard.set("", forKey: "idVoceCloud")
         g.chiudiSezioni()
         await dormi(1)
         esito("strade-chiuse", ["ok": g.pila.voceDavanti == nil, "davanti": g.pila.voceDavanti?.sezione.nome ?? "-"])

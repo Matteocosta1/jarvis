@@ -2958,13 +2958,8 @@ struct ImpostazioniView: View {
                 Section {
                     Toggle("Voce di JARVIS (cloud)", isOn: $voceCloud)
                     if voceCloud {
-                        Picker("Voce cloud", selection: $idVoceCloud) {
-                            Text("Predefinita").tag("")
-                            ForEach(vociCloud) { v in
-                                Text(v.descrizione?.isEmpty == false ? "\(v.nome) · \(v.descrizione!)" : v.nome).tag(v.id)
-                            }
-                        }
-                        .pickerStyle(.navigationLink)
+                        // 30 dic (il signore: «fallo»): la pagina della scelta è nostra (VistaVoce.swift), col velo ciano come le altre: quella di iOS restava grigia
+                        NavigationLink { PaginaVoceCloud(voci: vociCloud) } label: { LabeledContent("Voce cloud", value: nomeVoceCloud) }
                         if !statoCloud.isEmpty {
                             Text(statoCloud).font(.footnote).foregroundStyle(.secondary)
                         }
@@ -3077,8 +3072,19 @@ struct ImpostazioniView: View {
         }
     }
 
+    /// La voce scelta, come nella riga di prima: «Predefinita», oppure nome e descrizione (niente finché l'elenco non è arrivato).
+    private var nomeVoceCloud: String { idVoceCloud.isEmpty ? "Predefinita" : (vociCloud.first { $0.id == idVoceCloud }?.scritta ?? "") }
+
     private func caricaVociCloud() async {
         guard voceCloud else { return }
+        #if DEBUG && os(iOS)
+        if RegistaTocco.acceso {                                                                 // banco: tre voci finte, sul simulatore l'elenco vero non arriva
+            vociCloud = [VoceRemota(id: "prova-1", nome: "Voce uno", descrizione: "calma e profonda, adatta ai racconti lunghi"),
+                         VoceRemota(id: "prova-2", nome: "Voce due", descrizione: nil), VoceRemota(id: "prova-3", nome: "Voce tre", descrizione: "chiara")]
+            statoCloud = "Attiva · 3 voci."
+            return
+        }
+        #endif
         statoCloud = "Cerco le voci…"
         if let elenco = await VoceCloud.elencoVoci() {
             vociCloud = elenco

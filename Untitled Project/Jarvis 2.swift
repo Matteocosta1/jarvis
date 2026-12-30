@@ -4463,6 +4463,11 @@ nonisolated struct VoceRemota: Identifiable, Decodable, Hashable, Sendable {
     let id: String
     let nome: String
     let descrizione: String?
+    /// Come si legge in IMPOSTAZIONI: il nome, e la descrizione se c'è.
+    var scritta: String {
+        if let d = descrizione, !d.isEmpty { return "\(nome) · \(d)" }
+        return nome
+    }
 }
 
 @MainActor
