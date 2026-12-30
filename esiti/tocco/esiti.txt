@@ -269,3 +269,55 @@
 1942.1512 E {"icone":0,"preso":4,"prova":"reattore","raggio":100,"su":4}
 1943.5505 E {"icone":0,"preso":4,"prova":"reattore","raggio":112,"su":4}
 1944.9476 E {"icone":0,"preso":4,"prova":"reattore","raggio":118,"su":4}
+1946.3186 E {"icone":0,"preso":0,"prova":"reattore","raggio":124,"su":4}
+1947.7067 E {"icone":0,"preso":0,"prova":"reattore","raggio":130,"su":4}
+1949.0934 E {"icone":0,"preso":0,"prova":"reattore","raggio":136,"su":4}
+1950.5122 E {"d":6,"di":2,"giu":1,"prova":"reattore-scivolo","su-e-lato":2}
+1951.9093 E {"d":10,"di":2,"giu":1,"prova":"reattore-scivolo","su-e-lato":2}
+1953.3012 E {"d":11,"di":2,"giu":1,"prova":"reattore-scivolo","su-e-lato":2}
+1954.7576 E {"d":12,"di":2,"giu":0,"prova":"reattore-scivolo","su-e-lato":1}
+1956.1815 E {"d":14,"di":2,"giu":0,"prova":"reattore-scivolo","su-e-lato":0}
+1957.6626 E {"d":20,"di":2,"giu":0,"prova":"reattore-scivolo","su-e-lato":0}
+1959.0805 E {"d":30,"di":2,"giu":0,"prova":"reattore-scivolo","su-e-lato":0}
+1959.0808 I finita reattore in 21.1 s, fotogrammi 86516
+1959.0814 I prova tastiera
+1960.7336 E {"fila":[245.5,264.5,283.5,302.5,322,340.83333333333337,357.66666666666663,375.33333333333326],"posto":[236,82,148.99999999999994,34.333333333333329],"prova":"tastiera-dock"}
+1961.1023 E {"i":0,"ingrandita":0,"prova":"tastiera-dock-tocco"}
+1961.8226 E {"i":1,"ingrandita":1,"prova":"tastiera-dock-tocco"}
+1962.5497 E {"i":2,"ingrandita":2,"prova":"tastiera-dock-tocco"}
+1963.2689 E {"i":3,"ingrandita":3,"prova":"tastiera-dock-tocco"}
+1964.0048 E {"i":4,"ingrandita":4,"prova":"tastiera-dock-tocco"}
+1964.7016 E {"i":5,"ingrandita":5,"prova":"tastiera-dock-tocco"}
+1965.4069 E {"i":6,"ingrandita":6,"prova":"tastiera-dock-tocco"}
+1966.1342 E {"i":7,"ingrandita":7,"prova":"tastiera-dock-tocco"}
+1966.9591 I finita tastiera in 7.9 s, fotogrammi 86761
+1966.9600 I prova tab
+1974.2510 E {"prova":"tab-bassa","rett":[10,425,125,150],"tasti":[84,454.5,44,11]}
+1975.1763 E {"davanti":"-","dx":0,"dy":0,"fatto":"chiudi","prova":"tab-bassa-tasti","tasto":"chiudi"}
+1976.4027 E {"davanti":"-","dx":0,"dy":-8,"fatto":"chiudi","prova":"tab-bassa-tasti","tasto":"chiudi"}
+1977.8400 E {"davanti":"-","dx":0,"dy":-12,"fatto":"chiudi","prova":"tab-bassa-tasti","tasto":"chiudi"}
+1979.3228 R dita mai arrivate (81)
+1981.0837 E {"davanti":"-","dx":0,"dy":-16,"fatto":"chiudi","prova":"tab-bassa-tasti","tasto":"chiudi"}
+1982.1610 E {"davanti":"-","dx":0,"dy":8,"fatto":"chiudi","prova":"tab-bassa-tasti","tasto":"chiudi"}
+1983.2764 E {"davanti":"Costi","dx":0,"dy":12,"fatto":"apri","prova":"tab-bassa-tasti","tasto":"chiudi"}
+1985.3769 E {"davanti":"Costi","dx":0,"dy":16,"fatto":"apri","prova":"tab-bassa-tasti","tasto":"chiudi"}
+1987.5444 E {"davanti":"-","dx":-6,"dy":0,"fatto":"chiudi","prova":"tab-bassa-tasti","tasto":"chiudi"}
+1988.7039 E {"davanti":"-","dx":6,"dy":0,"fatto":"chiudi","prova":"tab-bassa-tasti","tasto":"chiudi"}
+1989.8535 E {"davanti":"-","dx":-9,"dy":0,"fatto":"chiudi","prova":"tab-bassa-tasti","tasto":"chiudi"}
+1990.9839 E {"davanti":"-","dx":9,"dy":0,"fatto":"riduci","prova":"tab-bassa-tasti","tasto":"chiudi"}
+1991.9734 E {"davanti":"-","dx":0,"dy":0,"fatto":"riduci","prova":"tab-bassa-tasti","tasto":"riduci"}
+1993.0064 E {"davanti":"-","dx":0,"dy":-8,"fatto":"riduci","prova":"tab-bassa-tasti","tasto":"riduci"}
+1994.1305 E {"davanti":"-","dx":0,"dy":-12,"fatto":"riduci","prova":"tab-bassa-tasti","tasto":"riduci"}
+1995.1561 E {"davanti":"-","dx":0,"dy":-16,"fatto":"riduci","prova":"tab-bassa-tasti","tasto":"riduci"}
+1996.2525 E {"davanti":"-","dx":0,"dy":8,"fatto":"riduci","prova":"tab-bassa-tasti","tasto":"riduci"}
+1997.3122 E {"davanti":"-","dx":0,"dy":12,"fatto":"apri","prova":"tab-bassa-tasti","tasto":"riduci"}
+1997.9945 E {"davanti":"-","dx":0,"dy":16,"fatto":"apri","prova":"tab-bassa-tasti","tasto":"riduci"}
+1998.6386 E {"davanti":"-","dx":-6,"dy":0,"fatto":"riduci","prova":"tab-bassa-tasti","tasto":"riduci"}
+1999.7072 E {"davanti":"-","dx":6,"dy":0,"fatto":"riduci","prova":"tab-bassa-tasti","tasto":"riduci"}
+2000.7408 E {"davanti":"-","dx":-9,"dy":0,"fatto":"chiudi","prova":"tab-bassa-tasti","tasto":"riduci"}
+2001.8984 E {"davanti":"-","dx":9,"dy":0,"fatto":"riduci","prova":"tab-bassa-tasti","tasto":"riduci"}
+2003.2657 E {"davanti":"-","dx":0,"dy":0,"fatto":"apri","prova":"tab-bassa-tasti","tasto":"apri"}
+2004.2502 E {"davanti":"-","dx":0,"dy":-8,"fatto":"apri","prova":"tab-bassa-tasti","tasto":"apri"}
+2005.2430 E {"davanti":"-","dx":0,"dy":-12,"fatto":"apri","prova":"tab-bassa-tasti","tasto":"apri"}
+2007.6741 E {"davanti":"-","dx":0,"dy":-16,"fatto":"apri","prova":"tab-bassa-tasti","tasto":"apri"}
+2008.6935 E {"davanti":"-","dx":0,"dy":8,"fatto":"apri","prova":"tab-bassa-tasti","tasto":"apri"}

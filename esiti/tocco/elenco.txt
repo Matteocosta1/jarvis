@@ -1,11 +1,12 @@
-total 8392
-drwxr-xr-x  31 runner  wheel     992 Dec 30 00:19 .
+total 9136
+drwxr-xr-x  33 runner  wheel    1056 Dec 30 00:20 .
 drwxrwxrwt  17 root    wheel     544 Dec 30 00:08 ..
 -rw-r--r--   1 runner  wheel   14433 Dec 30 00:10 censimento-cielo-altri.json
 -rw-r--r--   1 runner  wheel   17353 Dec 30 00:10 censimento-cielo-miniatura-2.json
 -rw-r--r--   1 runner  wheel   17353 Dec 30 00:10 censimento-cielo-miniatura-stelle.json
 -rw-r--r--   1 runner  wheel   13880 Dec 30 00:10 censimento-cielo-miniatura.json
 -rw-r--r--   1 runner  wheel   17304 Dec 30 00:15 censimento-cielo-venti.json
+-rw-r--r--   1 runner  wheel      59 Dec 30 00:20 cmd-1077.json
 -rw-r--r--   1 runner  wheel  224303 Dec 30 00:18 foto-chat.jpg
 -rw-r--r--   1 runner  wheel   93292 Dec 30 00:10 foto-cielo-14-foto.jpg
 -rw-r--r--   1 runner  wheel  231099 Dec 30 00:10 foto-cielo-14-miniatura-stelle.jpg
@@ -26,7 +27,8 @@ drwxrwxrwt  17 root    wheel     544 Dec 30 00:08 ..
 -rw-r--r--   1 runner  wheel  155981 Dec 29 23:58 foto-sordo-3.jpg
 -rw-r--r--   1 runner  wheel   79841 Dec 29 23:59 foto-sordo-4.jpg
 -rw-r--r--   1 runner  wheel  148889 Dec 29 23:59 foto-sordo-5.jpg
--rw-r--r--   1 runner  wheel  210230 Dec 30 00:19 foto-tastiera.jpg
+-rw-r--r--   1 runner  wheel  242519 Dec 30 00:19 foto-tab-bassa.jpg
+-rw-r--r--   1 runner  wheel  210232 Dec 30 00:19 foto-tastiera.jpg
 -rw-r--r--   1 runner  wheel     117 Dec 29 23:47 prove.txt
 -rw-r--r--   1 runner  wheel     739 Dec 30 00:10 robot.log
--rw-r--r--   1 runner  wheel  580259 Dec 30 00:19 spia.log
+-rw-r--r--   1 runner  wheel  673992 Dec 30 00:20 spia.log

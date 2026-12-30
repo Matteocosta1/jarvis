@@ -1,40 +1,40 @@
-1943.2114 T giu 259.7 236.7 arrivato 1943.2194
-1943.2201 S lib1 dita1 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 navnormale bor0.00 P2.00 riv0.00 ks0 si0 fa105,230
-1943.2781 T su 259.7 236.7 arrivato 1943.3015
-1943.3015 M 0
-1943.3021 P reattore
-1943.3028 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 navnormale bor0.00 P2.00 riv0.00 ks0 si0 fa105,230
-1943.5505 E {"icone":0,"preso":4,"prova":"reattore","raggio":112,"su":4}
-1943.5866 G fascia -1 riceve? accesa true spenta false rett (359.8500000000001, 119.16666666666666, 38.0, 105.18465914023201) dito (294.0, 395.6666564941406) dentro false foglio false stato 0
-1943.5867 G fascia 1 riceve? accesa true spenta false rett (0.0, 385.0, 64.0, 230.0) dito (294.0, 395.6666564941406) dentro false foglio false stato 0
-1943.5787 T giu 294.0 395.7 arrivato 1943.5895
-1943.5956 S lib1 dita1 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 navnormale bor0.00 P2.00 riv0.00 ks0 si0 fa105,230
-1943.6454 T su 294.0 395.7 arrivato 1943.6681
-1943.6682 M 0
-1943.6687 P reattore
-1943.6694 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 navnormale bor0.00 P2.00 riv0.00 ks0 si0 fa105,230
-1943.9349 G fascia -1 riceve? accesa true spenta false rett (359.8500000000001, 119.16666666666666, 38.0, 105.18465914023201) dito (130.0, 426.6666564941406) dentro false foglio false stato 0
-1943.9349 G fascia 1 riceve? accesa true spenta false rett (0.0, 385.0, 64.0, 230.0) dito (130.0, 426.6666564941406) dentro false foglio false stato 0
-1943.9305 T giu 130.0 426.7 arrivato 1943.9360
-1943.9366 S lib1 dita1 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 navnormale bor0.00 P2.00 riv0.00 ks0 si0 fa105,230
-1943.9964 T su 130.0 426.7 arrivato 1944.0017
-1944.0017 M 0
-1944.0023 P reattore
-1944.0030 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 navnormale bor0.00 P2.00 riv0.00 ks0 si0 fa105,230
-1944.2855 G fascia -1 riceve? accesa true spenta false rett (359.8500000000001, 119.16666666666666, 38.0, 105.18465914023201) dito (99.0, 262.6666564941406) dentro false foglio false stato 0
-1944.2856 G fascia 1 riceve? accesa true spenta false rett (0.0, 385.0, 64.0, 230.0) dito (99.0, 262.6666564941406) dentro false foglio false stato 0
-1944.2675 T giu 99.0 262.7 arrivato 1944.2865
-1944.2871 S lib1 dita1 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 navnormale bor0.00 P2.00 riv0.00 ks0 si0 fa105,230
-1944.3342 T su 99.0 262.7 arrivato 1944.3517
-1944.3517 M 0
-1944.3524 P reattore
-1944.3535 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 navnormale bor0.00 P2.00 riv0.00 ks0 si0 fa105,230
-1944.6182 G fascia -1 riceve? accesa true spenta false rett (359.8500000000001, 119.16666666666666, 38.0, 105.18465914023201) dito (263.0, 231.66665649414062) dentro false foglio false stato 0
-1944.6182 G fascia 1 riceve? accesa true spenta false rett (0.0, 385.0, 64.0, 230.0) dito (263.0, 231.66665649414062) dentro false foglio false stato 0
-1944.6095 T giu 263.0 231.7 arrivato 1944.6190
-1944.6197 S lib1 dita1 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 navnormale bor0.00 P2.00 riv0.00 ks0 si0 fa105,230
-1944.6762 T su 263.0 231.7 arrivato 1944.6854
-1944.6855 M 0
-1944.6860 P reattore
-1944.6867 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 navnormale bor0.00 P2.00 riv0.00 ks0 si0 fa105,230
-1944.9476 E {"icone":0,"preso":4,"prova":"reattore","raggio":118,"su":4}
+2003.7402 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba1000 bo2.00 al01 as1.00 sez- n4 navnormale bor0.00 P2.00 riv0.00 ks0 si0 fa105,0
+2003.8305 F 45
+2003.9434 F 91
+2004.2502 E {"davanti":"-","dx":0,"dy":-8,"fatto":"apri","prova":"tab-bassa-tasti","tasto":"apri"}
+2004.2597 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba1100 bo2.00 al01 as1.00 sez- n4 navnormale bor0.00 P2.00 riv0.00 ks0 si0 fa105,0
+2004.4172 F 46
+2004.4883 F 53
+2004.6543 G fascia -1 riceve? accesa true spenta false rett (359.8500000000001, 119.16666666666666, 38.0, 105.18465914023201) dito (119.33332824707031, 448.0) dentro false foglio false stato 0
+2004.6546 G fascia 1 riceve? accesa false spenta false rett (0.0, 0.0, 0.0, 0.0) dito (119.33332824707031, 448.0) dentro false foglio false stato 0
+2004.6404 T giu 119.3 448.0 arrivato 2004.6588
+2004.7071 T su 119.3 448.0 arrivato 2004.7186
+2004.7187 M 0
+2004.7217 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba1000 bo2.00 al01 as1.00 sez- n4 navnormale bor0.00 P2.00 riv0.00 ks0 si0 fa105,0
+2004.8672 F 66
+2005.2430 E {"davanti":"-","dx":0,"dy":-12,"fatto":"apri","prova":"tab-bassa-tasti","tasto":"apri"}
+2005.2595 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba1100 bo2.00 al01 as1.00 sez- n4 navnormale bor0.00 P2.00 riv0.00 ks0 si0 fa105,0
+2005.3617 F 60
+2006.4296 F 45
+2007.0727 G fascia -1 riceve? accesa true spenta false rett (359.8500000000001, 119.16666666666666, 38.0, 105.18465914023201) dito (119.33332824707031, 444.0) dentro false foglio false stato 0
+2007.0730 G fascia 1 riceve? accesa false spenta false rett (0.0, 0.0, 0.0, 0.0) dito (119.33332824707031, 444.0) dentro false foglio false stato 0
+2007.0605 T giu 119.3 444.0 arrivato 2007.0787
+2007.1272 T su 119.3 444.0 arrivato 2007.1353
+2007.1354 M 0
+2007.1367 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba1000 bo2.00 al01 as1.00 sez- n4 navnormale bor0.00 P2.00 riv0.00 ks0 si0 fa105,0
+2007.3197 F 84
+2007.4884 F 70
+2007.6741 E {"davanti":"-","dx":0,"dy":-16,"fatto":"apri","prova":"tab-bassa-tasti","tasto":"apri"}
+2007.6854 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba1100 bo2.00 al01 as1.00 sez- n4 navnormale bor0.00 P2.00 riv0.00 ks0 si0 fa105,0
+2007.7742 F 55
+2007.9050 F 48
+2008.0731 G fascia -1 riceve? accesa true spenta false rett (359.8500000000001, 119.16666666666666, 38.0, 105.18465914023201) dito (119.33332824707031, 468.0) dentro false foglio false stato 0
+2008.0731 G fascia 1 riceve? accesa false spenta false rett (0.0, 0.0, 0.0, 0.0) dito (119.33332824707031, 468.0) dentro false foglio false stato 0
+2008.0582 T giu 119.3 468.0 arrivato 2008.0774
+2008.1249 T su 119.3 468.0 arrivato 2008.1348
+2008.1348 M 0
+2008.1363 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba1000 bo2.00 al01 as1.00 sez- n4 navnormale bor0.00 P2.00 riv0.00 ks0 si0 fa105,0
+2008.3117 F 61
+2008.5388 F 70
+2008.6258 F 50
+2008.6935 E {"davanti":"-","dx":0,"dy":8,"fatto":"apri","prova":"tab-bassa-tasti","tasto":"apri"}
