@@ -169,13 +169,17 @@ struct VistaLaMiaVoce: View {
 }
 
 /// 30 dic (il signore: «fallo»): le pagine che si aprono dentro IMPOSTAZIONI hanno lo sfondo e i margini di IMPOSTAZIONI, non il grigio di iOS.
-/// Le righe portano lo stesso velo ciano (`listRowBackground` sul gruppo delle righe).
+/// Le righe portano lo stesso velo ciano (`listRowBackground` sul gruppo delle righe). L'elenco comincia sotto la riga del titolo, come in
+/// IMPOSTAZIONI sotto la testata: scorrendo ci sparisce sotto, senza la fascia grigia di iOS (il signore, 5 nov: «se scorro si vede quella
+/// barra grigia»). Il punto di margine serve a questo: un elenco che tocca il titolo iOS lo fa passare dietro.
 struct PaginaDentroImpostazioni: ViewModifier {
     func body(content: Content) -> some View {
         content
             .scrollContentBackground(.hidden)
             .contentMargins(.horizontal, 16, for: .scrollContent)
+            .padding(.top, 1)
             .background { SfondoFoglio().ignoresSafeArea() }
+            .toolbarBackground(.hidden, for: .navigationBar)
     }
 }
 

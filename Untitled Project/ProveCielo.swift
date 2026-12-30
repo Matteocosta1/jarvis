@@ -1389,8 +1389,15 @@ extension RegistaTocco {
                     let v = await censisci("strade-" + (nome == "La mia voce" ? "b" : "a"))
                     for e in v where !e.nome.isEmpty && e.rett.minY > 100 && e.rett.maxY < 830 && e.rett.minX >= 0 && e.rett.width > 60 && !visti.contains(String(e.nome.prefix(28))) { visti.append(String(e.nome.prefix(28))) }
                     let righe: [Pezzo] = v.filter { $0.nome.range(of: nome, options: .caseInsensitive) != nil && $0.rett.height > 8 && $0.rett.midY > 150 && $0.rett.midY < 700 && $0.rett.midX > 0 && $0.rett.midX < 393 }
-                    dove = righe.sorted { $0.rett.width > $1.rett.width }.first?.rett
-                    if dove != nil { break }
+                    let trovata = righe.sorted { $0.rett.width > $1.rett.width }.first?.rett
+                    // l'elenco dev'essere fermo: un tocco mentre scorre lo ferma e basta (è di iOS), e la riga non si apre
+                    if let t = trovata {
+                        if let d = dove, abs(d.minY - t.minY) < 0.6 { break }
+                        dove = t
+                        await dormi(0.6)
+                        continue
+                    }
+                    dove = nil
                     await dita([Self.strada(CGPoint(x: 330, y: 600), CGPoint(x: 330, y: 380), durata: 0.4, fermo: (0.02, 0.3))])
                     await dormi(0.5)
                 }
@@ -1423,12 +1430,14 @@ extension RegistaTocco {
                 Self.fermoMax = 0
                 // il tasto indietro di iOS: in alto a sinistra e stretto (la prima riga dell'elenco comincia lì sotto ed è larga quanto la pagina)
                 let indietro = dentro.filter { $0.tipo == 9 && $0.rett.minY > 40 && $0.rett.minY < 130 && $0.rett.minX > -5 && $0.rett.minX < 90 && $0.rett.height > 12 && $0.rett.width < 180 }.sorted { $0.rett.minY < $1.rett.minY }.first?.rett
-                if let i = indietro { await tocco(centro(i)) } else { await dita([Self.strada(CGPoint(x: 2, y: 420), CGPoint(x: 300, y: 420), durata: 0.25)]) }
+                if let i = indietro { await tocco(centro(i)) } else if volta == 2 { await tocco(CGPoint(x: 26, y: 78)) } else { await dita([Self.strada(CGPoint(x: 2, y: 420), CGPoint(x: 300, y: 420), durata: 0.25)]) }
                 await dormi(1.3)
                 let torna = Self.fermoMax
                 let tornata: Bool = inPartenza(await censisci("strade-tornata"))
+                let sopra: [Pezzo] = dentro.filter { !$0.nome.isEmpty && $0.rett.minY > 40 && $0.rett.maxY < 132 }
+                let alto: [String] = sopra.prefix(8).map { p in "\(p.tipo) \(p.nome.prefix(24)) \(Int(p.rett.minX)),\(Int(p.rett.minY)) \(Int(p.rett.width))×\(Int(p.rett.height))" }
                 esito("strade-pagina", ["ok": ce && tornata && apre < 0.6 && torna < 0.6, "pagina": nome, "volta": volta, "riga": "\(Int(d.minX)),\(Int(d.minY)) \(Int(d.width))×\(Int(d.height))",
-                                        "aperta": ce, "tornata": tornata, "tasto-indietro": indietro != nil, "ferma-aprendo-ms": ms(apre), "ferma-tornando-ms": ms(torna)])
+                                        "aperta": ce, "tornata": tornata, "tasto-indietro": indietro != nil, "in-alto": alto, "ferma-aprendo-ms": ms(apre), "ferma-tornando-ms": ms(torna)])
             }
         }
         VoceDelSignore.impronta = nil

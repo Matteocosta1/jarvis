@@ -167,7 +167,7 @@ static void scorri(id<XCUIElementSnapshot> n, int livello, NSMutableArray *righe
     // le pagine dentro Impostazioni si provano in silenzio: EDITH si annuncia a voce, e mentre JARVIS parla un comando scritto è un messaggio
     NSString *prove = [NSString stringWithContentsOfFile:[kCartella stringByAppendingPathComponent:@"prove.txt"] encoding:NSUTF8StringEncoding error:nil] ?: @"";
     if ([[prove stringByTrimmingCharactersInSet:NSCharacterSet.whitespaceAndNewlineCharacterSet] isEqualToString:@"strade"])
-        _app.launchArguments = [_app.launchArguments arrayByAddingObjectsFromArray:@[@"-muto", @"YES"]];
+        _app.launchArguments = [_app.launchArguments arrayByAddingObjectsFromArray:@[@"-muto", @"YES", @"-AppleLanguages", @"(it)", @"-AppleLocale", @"it_IT"]];   // in italiano, come il suo telefono
     // gli orari come a Milano (i Mac di GitHub sono a Londra); con l'app compilata per trovare fili e memoria gli errori finiscono qui, e l'app va avanti
     _app.launchEnvironment = @{@"TZ": @"Europe/Rome", @"TSAN_OPTIONS": @"log_path=/tmp/tocco/controllo-fili:verbosity=1:halt_on_error=0:report_signal_unsafe=0",
                                @"ASAN_OPTIONS": @"log_path=/tmp/tocco/controllo-memoria:verbosity=1:halt_on_error=0:detect_container_overflow=0"};
