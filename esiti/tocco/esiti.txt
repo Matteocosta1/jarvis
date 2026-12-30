@@ -79,3 +79,17 @@
 1322.3212 R dita mai arrivate (74)
 1330.3663 R dita mai arrivate (75)
 1338.8018 R dita mai arrivate (76)
+1346.8540 R dita mai arrivate (77)
+1355.2679 R dita mai arrivate (78)
+1363.4306 R dita mai arrivate (79)
+1372.0265 R dita mai arrivate (80)
+1379.5994 E {"aperture":40,"nascite":8,"non-chiuse":0,"ok":true,"prova":"raggi-dito","tocchi-persi":0,"vuote":0}
+1379.6429 I finita raggi in 1018.1 s, fotogrammi 60350
+1379.6431 I prova cielo-incroci
+1388.9741 E {"a-mano":true,"agganciato":"Orione","apertura-ms":2157,"bussola":false,"dalla-frase-ms":2905,"frase":"guarda il cielo","ok":true,"presa":true,"prova":"cielo-incroci-apre"}
+1389.0546 V [seguito] Orione, Sir. Le tre stelle in fila sono la sua cintura.
+1392.4908 E {"cerchi":7,"cerchi-da":757.79999999999995,"cima":592.29999999999995,"dentro":true,"dove":"con la miniatura","ok":true,"prova":"cielo-posti","scheda-fino-a":336,"tasti":7,"ultima-cella":737.29999999999995}
+1394.6015 E {"cerchi":7,"cerchi-da":757.79999999999995,"cima":490.30000000000001,"dentro":true,"dove":"con la miniatura e le stelle","ok":true,"prova":"cielo-posti","scheda-fino-a":336,"tasti":7,"ultima-cella":735.29999999999995}
+1399.1767 E {"apre-ms":120,"cielo-fermo":true,"come":"a voce","fermo-max-ms":148,"fotogrammi-dopo":44,"ok":true,"presa":true,"prova":"cielo-foto-sopra","torna-ms":0}
+1404.1494 E {"apre-ms":0,"cielo-fermo":true,"come":"dalla miniatura","fermo-max-ms":149,"fotogrammi-dopo":40,"ok":true,"presa":true,"prova":"cielo-foto-sopra","torna-ms":0}
+1407.0284 E {"fotogrammi-dopo":37,"ms":0,"ok":true,"prova":"cielo-foto-finite"}
