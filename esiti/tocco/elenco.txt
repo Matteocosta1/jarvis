@@ -1,7 +1,6 @@
 total 2184
-drwxr-xr-x  15 runner  wheel     480 Dec 30 00:04 .
+drwxr-xr-x  14 runner  wheel     448 Dec 30 00:05 .
 drwxrwxrwt  17 root    wheel     544 Dec 29 23:51 ..
--rw-r--r--   1 runner  wheel      12 Dec 30 00:04 cmd-299.json
 -rw-r--r--   1 runner  wheel  189721 Dec 29 23:52 foto-inizio.jpg
 -rw-r--r--   1 runner  wheel   56016 Dec 29 23:54 foto-raggi-campione.jpg
 -rw-r--r--   1 runner  wheel   79719 Dec 29 23:58 foto-raggi-chiuso.jpg
@@ -13,4 +12,4 @@ drwxrwxrwt  17 root    wheel     544 Dec 29 23:51 ..
 -rw-r--r--   1 runner  wheel  148889 Dec 29 23:59 foto-sordo-5.jpg
 -rw-r--r--   1 runner  wheel     117 Dec 29 23:47 prove.txt
 -rw-r--r--   1 runner  wheel     610 Dec 29 23:52 robot.log
--rw-r--r--   1 runner  wheel   15897 Dec 30 00:04 spia.log
+-rw-r--r--   1 runner  wheel   16466 Dec 30 00:05 spia.log
