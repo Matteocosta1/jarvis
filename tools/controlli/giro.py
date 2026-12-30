@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""IL GIRO DI DEBUG: quattordici ricerche automatiche dei difetti già capitati almeno una volta in JARVIS, su tutto il codice (iPhone, orologio,
+"""IL GIRO DI DEBUG: quindici ricerche automatiche dei difetti già capitati almeno una volta in JARVIS, su tutto il codice (iPhone, orologio,
 isola, complicazione, voce, i tre file fuori dalle cartelle, le funzioni di Supabase). Gratis, un paio di secondi.
 Trovano punti DA LEGGERE, non errori certi: ognuno si guarda nel codice prima di dire che è un difetto.
   python3 tools/controlli/giro.py              → solo i punti NUOVI rispetto a visti.txt (com'era la 16.0 (1), commit ecf3c3c)
@@ -244,7 +244,18 @@ def dito():
         if "DragGesture(" in r and "coordinateSpace: .global" not in r: yield b, i, r.strip()[:160]
 
 
-GIRI = [attese, chiavi, cicli, collegamenti, risorse, trappole, azioni, occupato, polso, strumenti, tu, simboli, finestra, dito]
+def pagine():
+    """Al polso una pagina aperta con «isPresented:» o con NavigationLink senza il guscio vuoto PaginaPolso: appena acceso l'orologio l'app può restare ferma per minuti (Vitals, 30 dic)."""
+    for (c, b), L in SWIFT.items():
+        if c != POLSO: continue
+        for i, r in enumerate(L, 1):
+            m = re.search(r"\bNavigationLink *\{(.*)|\.navigationDestination\(isPresented:[^)]*\) *\{(.*)", r)
+            if not m: continue
+            dentro = (m[1] or m[2] or "").strip() or next((x.strip() for x in L[i:i + 3] if x.strip()), "")
+            if not dentro.startswith("PaginaPolso<"): yield b, i, r.strip()[:160]
+
+
+GIRI = [attese, chiavi, cicli, collegamenti, risorse, trappole, azioni, occupato, polso, strumenti, tu, simboli, finestra, dito, pagine]
 VISTI = os.path.join(QUI, "visti.txt")
 
 

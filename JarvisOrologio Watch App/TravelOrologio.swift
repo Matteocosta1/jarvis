@@ -77,7 +77,7 @@ struct VistaTravelOrologio: View {
                 CaricamentoOrologio(titolo: "TRAVEL")
             }
         }
-        .navigationDestination(isPresented: $guida) { VistaGuidaOrologio() }
+        .navigationDestination(isPresented: $guida) { PaginaPolso<VistaGuidaOrologio>() }
         .onAppear {
             guard !mostrato else { return }
             apertaDa = Date()

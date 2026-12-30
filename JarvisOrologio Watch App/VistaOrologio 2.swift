@@ -187,8 +187,8 @@ struct VistaOrologio: View {
                 .avvisaRighe()                                        // MARK XI: toccando fuori dalla riga delle foto, la corona torna alla pagina
                 .onAppear { jarvis.principaleVisibile = true }       // build 31: in attesa ascolta solo dalla schermata principale
                 .onDisappear { jarvis.principaleVisibile = false }
-                .navigationDestination(isPresented: $mostraVitals) { VistaVitalsOrologio() }
-                .navigationDestination(isPresented: $mostraSentinella) { VistaSentinellaOrologio() }
+                .navigationDestination(isPresented: $mostraVitals) { PaginaPolso<VistaVitalsOrologio>() }
+                .navigationDestination(isPresented: $mostraSentinella) { PaginaPolso<VistaSentinellaOrologio>() }
                 .navigationDestination(item: $scheda) { r in paginaScheda(r) }
                 .navigationDestination(item: $polso) { s in paginaPolso(s) }
                 // 13.8 (2) (il signore, 22 nov 08:55: «togliamo quei due tasti in alto che ci rubano spazio… sono veramente inutili»):
@@ -945,7 +945,7 @@ struct VistaVitalsOrologio: View {
         List {
             // BUILD 22 · B — Organismo: la persona olografica con la prontezza (file OrganismoOrologio.swift)
             Section {
-                NavigationLink { VistaOrganismoOrologio() } label: {
+                NavigationLink { PaginaPolso<VistaOrganismoOrologio>() } label: {
                     Label("Organismo", systemImage: "figure.stand").foregroundStyle(ciano)
                 }
                 // 9 nov (build 19): la prova scelta sull'iPhone (SCANSIONE, ANELLI, RADAR), in piccolo, con la prontezza, come il mockup
@@ -1066,7 +1066,7 @@ struct VistaVitalsOrologio: View {
             }
 
             Section {
-                NavigationLink { VistaCuore() } label: {
+                NavigationLink { PaginaPolso<VistaCuore>() } label: {
                     Label("Allarme cuore", systemImage: "bell.badge.fill").foregroundStyle(.red)
                 }
             }
@@ -1137,7 +1137,7 @@ struct VistaRicordiOrologio: View {
     var body: some View {
         List {
             Section {
-                NavigationLink { VistaTracciaOrologio() } label: { Label("Traccia", systemImage: "location.north.line") }   // build 22
+                NavigationLink { PaginaPolso<VistaTracciaOrologio>() } label: { Label("Traccia", systemImage: "location.north.line") }   // build 22
             }
             if let d = dati {
                 let posti = (d["posti"] as? [[String: Any]] ?? []).prefix(8)

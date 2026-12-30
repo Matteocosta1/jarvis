@@ -134,7 +134,7 @@ struct VistaSatelliteOrologio: View {
                     .font(.system(size: 9)).foregroundStyle(ColoriSat.tenue).multilineTextAlignment(.center)
             }
         }
-        .navigationDestination(isPresented: $guida) { VistaGuidaOrologio() }
+        .navigationDestination(isPresented: $guida) { PaginaPolso<VistaGuidaOrologio>() }
         .task {
             if let o = await VistaVitalsOrologio.chiama(["ricordi": true]) { luoghi = LuogoSat.daRicordi(o); errore = false } else { errore = luoghi.isEmpty }
             caricato = true
