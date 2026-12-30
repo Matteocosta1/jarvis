@@ -216,7 +216,16 @@ static void scorri(id<XCUIElementSnapshot> n, int livello, NSMutableArray *righe
                 }
                 BOOL ce = n != nil;
                 segna([NSString stringWithFormat:@"avviso di iOS %@", ce ? (n == corto ? @"toccato" : @"toccato (dal testo)") : @"mai visto"]);
-                if (ce) { CGRect r = n.frame; [[[_molla coordinateWithNormalizedOffset:CGVectorMake(0, 0)] coordinateWithOffset:CGVectorMake(CGRectGetMidX(r), CGRectGetMidY(r))] tap]; }
+                if (ce) {
+                    // l'avviso scende: si tocca quando è fermo e tutto dentro lo schermo
+                    CGRect r = CGRectZero; double q = CACurrentMediaTime();
+                    while (CACurrentMediaTime() - q < 2.5) {
+                        CGRect x = n.exists ? n.frame : CGRectZero; [NSThread sleepForTimeInterval:0.25];
+                        if (n.exists && x.origin.y >= 0 && x.size.height > 20 && CGRectEqualToRect(x, n.frame)) { r = x; break; }
+                    }
+                    segna([NSString stringWithFormat:@"avviso fermo in %@", NSStringFromCGRect(r)]);
+                    if (r.size.height > 0) [[[_molla coordinateWithNormalizedOffset:CGVectorMake(0, 0)] coordinateWithOffset:CGVectorMake(CGRectGetMidX(r), CGRectGetMidY(r))] tap];
+                }
                 esito = ce ? @"fatto" : @"mai visto";
             }
             else if (c[@"casa"]) {                  // esce dall'app col tasto Home, aspetta, la riporta davanti
