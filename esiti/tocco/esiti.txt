@@ -20,3 +20,14 @@
 503.5911 E {"chiusa-ms":128,"ferma-aprendo-ms":253,"ferma-chiudendo-ms":136,"ok":true,"prova":"ws-corsa","volta":5}
 511.2080 E {"chiusa-ms":-1,"ferma-aprendo-ms":140,"ferma-chiudendo-ms":67,"ok":false,"prova":"ws-corsa","volta":6}
 513.6175 E {"chiusa-ms":142,"ferma-aprendo-ms":241,"ferma-chiudendo-ms":137,"ok":true,"prova":"ws-corsa","volta":7}
+580.2169 E {"ok":false,"perché":"non lo trovo","prova":"ws-tocco","tasto":"Magazzino"}
+582.4091 E {"ok":true,"prova":"ws-corsa-chiusa"}
+582.4098 I finita workshop-corsa in 106.9 s, fotogrammi 6978
+582.4101 I prova workshop
+582.4106 E {"ok":true,"prova":"ws-racconto","scene":9}
+584.0433 E {"davanti":"Workshop","errore":"-","ferma-ms":382,"ms":1631,"ok":true,"presa":true,"prova":"ws-apre"}
+614.0948 R robot muto al comando 30
+622.9561 E {"dove":"40,597 313×38","ferma-ms":143,"ok":true,"prova":"ws-tocco","tasto":"Descrizione della nuova app"}
+628.9028 E {"ok":false,"prova":"ws-capito","scritto":true}
+629.4061 E {"dove":"29,716 106×39","ferma-ms":70,"ok":true,"prova":"ws-tocco","tasto":"Crea"}
+629.4081 E {"crea":"[:]","ok":false,"prova":"ws-richiesta"}

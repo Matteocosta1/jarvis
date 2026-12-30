@@ -1,14 +1,19 @@
-total 3584
-drwxr-xr-x  14 runner  wheel     448 Dec 30 13:34 .
-drwxrwxrwt  17 root    wheel     544 Dec 30 13:29 ..
--rw-r--r--   1 runner  wheel   18111 Dec 30 13:34 censimento-ws.json
+total 4600
+drwxr-xr-x  18 runner  wheel     576 Dec 30 13:34 .
+drwxrwxrwt  18 root    wheel     576 Dec 30 13:35 ..
+-rw-r--r--   1 runner  wheel       3 Dec 30 13:34 bloccato.txt
+-rw-r--r--   1 runner  wheel   17138 Dec 30 13:34 censimento-ws.json
+-rw-r--r--   1 runner  wheel    7543 Dec 30 13:35 controllo-blocchi.txt
 -rw-r--r--   1 runner  wheel  189713 Dec 30 13:31 foto-inizio.jpg
--rw-r--r--   1 runner  wheel  245451 Dec 30 13:32 foto-ws-a1-elenco.jpg
+-rw-r--r--   1 runner  wheel  245435 Dec 30 13:34 foto-ws-a1-elenco.jpg
+-rw-r--r--   1 runner  wheel  250870 Dec 30 13:34 foto-ws-corsa-fine.jpg
 -rw-r--r--   1 runner  wheel  244910 Dec 30 13:31 foto-ws-isola-codice-aperta.jpg
 -rw-r--r--   1 runner  wheel  244910 Dec 30 13:31 foto-ws-isola-codice-piccola.jpg
 -rw-r--r--   1 runner  wheel  244910 Dec 30 13:31 foto-ws-isola-correggo-aperta.jpg
 -rw-r--r--   1 runner  wheel  244910 Dec 30 13:31 foto-ws-isola-correggo-piccola.jpg
 -rw-r--r--   1 runner  wheel  246448 Dec 30 13:32 foto-ws-isola-fine.jpg
+-rw-r--r--   1 runner  wheel  249569 Dec 30 13:34 foto-ws-manca-riga.jpg
+-rw-r--r--@  1 runner  wheel       6 Dec 30 13:34 ok-30.txt
 -rw-r--r--   1 runner  wheel      39 Dec 30 13:26 prove.txt
--rw-r--r--   1 runner  wheel     656 Dec 30 13:34 robot.log
--rw-r--r--   1 runner  wheel   77893 Dec 30 13:34 spia.log
+-rw-r--r--   1 runner  wheel     702 Dec 30 13:35 robot.log
+-rw-r--r--   1 runner  wheel  104802 Dec 30 13:35 spia.log
