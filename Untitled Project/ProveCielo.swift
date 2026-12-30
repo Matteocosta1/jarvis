@@ -1390,7 +1390,8 @@ extension RegistaTocco {
                 let dentro = await censisci("strade-dentro")
                 let ce: Bool = !inPartenza(dentro)
                 Self.fermoMax = 0
-                let indietro = dentro.filter { $0.tipo == 9 && $0.rett.minY > 40 && $0.rett.minY < 200 && $0.rett.minX > -5 && $0.rett.minX < 90 && $0.rett.height > 12 }.sorted { $0.rett.minY < $1.rett.minY }.last?.rett
+                // il tasto indietro di iOS: in alto a sinistra e stretto (la prima riga dell'elenco comincia lì sotto ed è larga quanto la pagina)
+                let indietro = dentro.filter { $0.tipo == 9 && $0.rett.minY > 40 && $0.rett.minY < 130 && $0.rett.minX > -5 && $0.rett.minX < 90 && $0.rett.height > 12 && $0.rett.width < 180 }.sorted { $0.rett.minY < $1.rett.minY }.first?.rett
                 if let i = indietro { await tocco(centro(i)) } else { await dita([Self.strada(CGPoint(x: 2, y: 420), CGPoint(x: 300, y: 420), durata: 0.25)]) }
                 await dormi(1.3)
                 let torna = Self.fermoMax
