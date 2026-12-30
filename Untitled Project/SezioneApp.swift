@@ -515,6 +515,7 @@ struct VistaApp: View {
     @State private var provo: String?
     @State private var foglioApri = ""
     @FocusState private var scrive: Bool
+    @State private var chiede = false                     // 30 dic: Crea senza descrizione: il campo si apre con la domanda di JARVIS in vista
     @Environment(\.sezioneDietro) private var dietro
     @Environment(\.accessibilityReduceMotion) private var riduci
 
@@ -608,6 +609,13 @@ struct VistaApp: View {
         .onChange(of: dettatura.testo) { _, nuovo in
             guard dettatura.attivo, !daTab else { return }          // dalla tab la frase non va nel campo CREA di qui
             desc = (baseDettatura + " " + nuovo).trimmingCharacters(in: .whitespaces)
+        }
+        // 30 dic (il robot sull'iPhone virtuale): con la tastiera aperta il tasto Crea ci restava sotto. Come nelle altre sezioni (12 nov,
+        // CampoInAlto) CREA sale in cima coi suoi tasti; se manca la descrizione sale anche la frase di JARVIS che la chiede
+        .onChange(of: scrive) { _, su in
+            guard su else { return }
+            CampoInAlto.porta(chiede ? "riquadroWorkshop" : "creaWorkshop")
+            chiede = false
         }
         // 15.0 (12) · CREA A VOCE dalla tab: la frase finisce quando lui si ferma (1,4 s senza parole nuove, come VOCE nell'app aperta)
         .task(id: daTab && dettatura.attivo ? dettatura.testo : "") {
@@ -970,6 +978,12 @@ struct VistaApp: View {
                 TastoComando(testo: "Stanotte", attivo: !lavoro) { Suoni.tocco(); Task { await creaApp(stanotte: true) } }
             }
         }
+        .id("creaWorkshop")
+    }
+
+    /// 30 dic: quello che JARVIS risponde a Crea (coi passi del lavoro) sta sopra CREA: si porta in vista.
+    private func mostraRiquadro(_ dalCampo: Bool) {
+        if dalCampo { CampoInAlto.porta("riquadroWorkshop") }
     }
 
     private func leggiTipo() {
@@ -1004,7 +1018,11 @@ struct VistaApp: View {
         guard !lavoro else { dice("Un momento, Sir: sto già creando l'altra."); return nil }
         if dettatura.attivo { dettatura.ferma() }
         let d = (detta ?? desc).trimmingCharacters(in: .whitespacesAndNewlines)
-        guard !d.isEmpty else { scrive = true; dice("Cosa le costruisco, Sir? Me lo descriva qui sopra o lo detti."); return nil }
+        guard !d.isEmpty else {
+            dice("Cosa le costruisco, Sir? Me lo descriva qui sotto o lo detti.")
+            if scrive { mostraRiquadro(campo) } else { chiede = true; scrive = true }
+            return nil
+        }
         let c = CapisciApp.capisci(d, scelto: campo && tipoMano ? tipo : "")
         // 30 dic: la stima e il massimo (oltre, JARVIS smette di correggere e tiene il giro migliore)
         let ti = c.tipo, costo = "stima \(dollariApp(CapisciApp.costo[ti] ?? 0.11)), massimo \(dollariApp(CapisciApp.massimo))"
@@ -1020,6 +1038,8 @@ struct VistaApp: View {
             lavoro = true
             defer { lavoro = false }
             dice("La scrivo e la provo, Sir.")
+            if scrive { scrive = false }                       // la tastiera si chiude e si vede cosa risponde
+            mostraRiquadro(campo)
             let r = await officina.creaAutomazione(d, nome: nome)
             guard let nuova = r.automazione else {
                 dice(r.motivo ?? "Non raggiungo il workshop, Sir: la descrizione resta qui, riprovi fra poco.", costo: r.costo > 0 ? dollariApp(r.costo) : "")
@@ -1044,6 +1064,7 @@ struct VistaApp: View {
         let lungo = stanotte || CapisciApp.lungo(d)
         lavoro = true
         defer { lavoro = false }
+        defer { mostraRiquadro(campo) }                        // partito o no, la risposta è lì
         guard let p = await officina.crea(descrizione: d, tipo: ti, nome: nome, stanotte: lungo, scelto: campo && tipoMano) else {
             dice("Non raggiungo il workshop, Sir: la descrizione resta qui, riprovi fra poco.")
             return nil
