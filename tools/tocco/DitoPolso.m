@@ -71,7 +71,10 @@ static int neutralizza(void) {
                 if (ce && CGRectGetMidY(r) > 62 && CGRectGetMidY(r) < alto - 22) { trovata = YES; break; }
                 BOOL indietro = ce && CGRectGetMidY(r) <= 62;
                 XCUICoordinate *da = [app coordinateWithNormalizedOffset:CGVectorMake(0.5, indietro ? 0.5 : 0.78)], *fino = [app coordinateWithNormalizedOffset:CGVectorMake(0.5, indietro ? 0.72 : 0.5)];
-                [da pressForDuration:0.05 thenDragToCoordinate:fino];
+                // 30 dic: piano e fermandosi in fondo, se no l'elenco prosegue da solo e la riga cercata passa oltre («Periodo»)
+                if ([da respondsToSelector:@selector(pressForDuration:thenDragToCoordinate:withVelocity:thenHoldForDuration:)])
+                    [da pressForDuration:0.05 thenDragToCoordinate:fino withVelocity:120 thenHoldForDuration:0.35];
+                else [da pressForDuration:0.05 thenDragToCoordinate:fino];
                 [NSThread sleepForTimeInterval:0.7]; giri++;
             }
             if (!trovata) { segna([NSString stringWithFormat:@"%@: non trovo «%@» dopo %ld scorrimenti, app in stato %ld", riga, c[1], (long)giri, (long)app.state]); foto([NSString stringWithFormat:@"%02ld-%@-non-trovata", (long)n, c[0]]); [app terminate]; continue; }
@@ -87,7 +90,7 @@ static int neutralizza(void) {
             segna([NSString stringWithFormat:@"%@: aperta %@ ms · toccata %@ (scorrimenti %ld) · ferma al massimo %@ ms, adesso %@ · davanti %@%@", riga, aperta, NSStringFromCGRect(r), (long)giri, v.firstObject, v.lastObject, davanti, ferma ? @" · BLOCCATA" : @""]);
             if (ferma) { [NSThread sleepForTimeInterval:8]; segna([NSString stringWithFormat:@"   dopo altri 8 s: %@", leggi(@"fermo.txt")]); }
             [app terminate];
-        } @catch (NSException *x) { segna([NSString stringWithFormat:@"%@: errore %@", riga, x.reason]); }
+        } @catch (NSException *x) { segna([NSString stringWithFormat:@"%@: errore %@", riga, x.reason]); foto([NSString stringWithFormat:@"%02ld-%@-errore", (long)n, c[0]]); }
     }
     segna(@"fine");
 }
