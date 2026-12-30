@@ -107,3 +107,24 @@
 1462.7237 E {"acceso":true,"detto":"Ecco Saturno, Sir, nella Balena.","fermo-max-ms":353,"ok":false,"presa":true,"prova":"cielo-senza-rete","ultimo-messaggio":"Non raggiungo il mio cervello, Sir: la rete c'è ma non mi fa passare. Riprovi tra un momento."}
 1469.9059 E {"agganciato":"Betelgeuse","fermato":true,"fotogrammi-dopo":48,"girato":12.699999999999999,"giro":0,"ok":true,"pannello":false,"prima":"Betelgeuse","prova":"cielo-fuori-e-dentro","schermo-sveglio":true,"torna-ms":136}
 1476.9484 E {"agganciato":"-","fermato":true,"fotogrammi-dopo":48,"girato":12.699999999999999,"giro":1,"ok":true,"pannello":true,"prima":"-","prova":"cielo-fuori-e-dentro","schermo-sveglio":true,"torna-ms":197}
+1487.0458 E {"agganciato":"Betelgeuse","fermato":true,"fotogrammi-dopo":44,"girato":12.699999999999999,"giro":2,"ok":true,"pannello":false,"prima":"Betelgeuse","prova":"cielo-fuori-e-dentro","schermo-sveglio":true,"torna-ms":131}
+1489.1580 V [seguito] Ecco Orione, Sir.
+1489.7655 E {"agganciato":"Orione","fermo-max-ms":39,"ms":448,"ok":true,"prova":"cielo-poca-memoria"}
+1490.2273 E {"atteso-ms":16.670000000000002,"fotogrammi":4372,"fra-uno-e-l-altro-99-ms":51.960000000000001,"fra-uno-e-l-altro-meta-ms":16.670000000000002,"lavoro-99-ms":3.4900000000000002,"lavoro-max-ms":18.100000000000001,"lavoro-meta-ms":1.1100000000000001,"ok":true,"prova":"cielo-lavoro-incroci"}
+1491.5657 E {"chiusa-ms":226,"come":"tutto insieme","fermo-ms":226,"ok":true,"prova":"cielo-chiusura","spento-ms":1337}
+1502.1783 E {"a-mano":true,"agganciato":"Orione","apertura-ms":559,"bussola":false,"dalla-frase-ms":1196,"frase":"guarda il cielo","ok":true,"presa":true,"prova":"cielo-pagine-apre"}
+1502.2371 V [seguito] Orione, Sir. Le tre stelle in fila sono la sua cintura.
+1504.4390 E {"cielo":"normale · l'altra · tab 00","cielo-girato":0,"fermo-max-ms":427,"fermo-meteo-ms":186,"meteo":"normale · l'altra · tab 00","mossa":"dal bordo destro","ok":false,"prova":"cielo-pagine","un-altra-dietro":true}
+1505.6433 E {"chiusa-ms":0,"come":"tutto insieme","fermo-ms":83,"ok":true,"prova":"cielo-chiusura","spento-ms":83}
+1514.7214 E {"a-mano":true,"agganciato":"Orione","apertura-ms":588,"bussola":false,"dalla-frase-ms":989,"frase":"guarda il cielo","ok":true,"presa":true,"prova":"cielo-pagine-apre"}
+1514.7813 V [seguito] Orione, Sir. Le tre stelle in fila sono la sua cintura.
+1516.4260 E {"cielo":"normale · l'altra · tab 00","cielo-girato":0,"fermo-max-ms":267,"fermo-meteo-ms":142,"meteo":"normale · l'altra · tab 00","mossa":"dal bordo sinistro","ok":true,"prova":"cielo-pagine","un-altra-dietro":true}
+1517.6403 E {"chiusa-ms":0,"come":"tutto insieme","fermo-ms":142,"ok":true,"prova":"cielo-chiusura","spento-ms":142}
+1526.4827 E {"a-mano":true,"agganciato":"Orione","apertura-ms":597,"bussola":false,"dalla-frase-ms":865,"frase":"guarda il cielo","ok":true,"presa":true,"prova":"cielo-pagine-apre"}
+1526.5218 V [seguito] Orione, Sir. Le tre stelle in fila sono la sua cintura.
+1528.2131 E {"cielo":"normale · la stessa · tab 00","cielo-girato":0,"fermo-max-ms":101,"fermo-meteo-ms":93,"meteo":"normale · la stessa · tab 00","mossa":"dal bordo, poco","ok":true,"prova":"cielo-pagine","un-altra-dietro":true}
+1529.5010 E {"chiusa-ms":144,"come":"tutto insieme","fermo-ms":144,"ok":true,"prova":"cielo-chiusura","spento-ms":1286}
+1538.3504 E {"a-mano":true,"agganciato":"Orione","apertura-ms":634,"bussola":false,"dalla-frase-ms":895,"frase":"guarda il cielo","ok":true,"presa":true,"prova":"cielo-pagine-apre"}
+1538.3897 V [seguito] Orione, Sir. Le tre stelle in fila sono la sua cintura.
+1539.8752 E {"cielo":"normale · la stessa · tab 01","cielo-girato":0,"fermo-max-ms":68,"fermo-meteo-ms":220,"meteo":"normale · la stessa · tab 01","mossa":"dal bordo in alto","ok":true,"prova":"cielo-pagine","un-altra-dietro":true}
+1541.1647 E {"chiusa-ms":212,"come":"tutto insieme","fermo-ms":212,"ok":true,"prova":"cielo-chiusura","spento-ms":1289}
