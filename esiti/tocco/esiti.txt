@@ -174,3 +174,6 @@
 1660.2954 E {"fermo-max-ms":140,"fotogrammi-dopo":53,"ok":true,"prova":"cielo-da-parte","schermo-sveglio-dietro":false,"torna-ms":140,"via-ms":522}
 1661.5288 E {"chiusa-ms":142,"come":"tutto insieme","fermo-ms":142,"ok":true,"prova":"cielo-chiusura","spento-ms":1232}
 1732.5401 E {"aperture":20,"cresce-mb":0.10000000000000001,"in-memoria":0,"memoria-mb":[118.5,118.7,120.2,118.59999999999999,118.7,120.09999999999999,118.7,118.5,119.8,118.59999999999999,118.5,120.09999999999999,118.7,118.59999999999999,120,118.7,118.59999999999999,120.09999999999999,118.90000000000001,118.8],"ok":true,"prime-ms":1462,"prova":"cielo-venti","storte":0,"tutte-ms":[1469,1462,1471,1566,1433,1456,1507,1438,1471,1510,1450,1525,1524,1450,1399,1531,1415,1441,1581,1530],"ultime-ms":1530}
+1738.2536 E {"a-mano":true,"agganciato":"Orione","apertura-ms":589,"bussola":false,"dalla-frase-ms":1042,"frase":"guarda il cielo","ok":true,"presa":true,"prova":"cielo-libera-apre"}
+1738.2931 V [seguito] Orione, Sir. Le tre stelle in fila sono la sua cintura.
+1765.3816 I fermata alla mossa 48
