@@ -32,12 +32,12 @@
 **La prima notte di una chat nuova è il momento più pericoloso.** Il 30 novembre una chat appena aperta ha pubblicato tre cervelli e una build in poche ore senza vederne funzionare uno
 sul telefono; lui: «la chat nuova mi ha creato solo problemi», e si è tornati indietro. All'inizio si osserva, si risponde e si fa solo quello che chiede.
 
-## 2. A che punto siamo (29 dicembre 2026, ore 19)
+## 2. A che punto siamo (30 dicembre 2026, ore 4)
 
 | Cosa | Adesso | Come si ricontrolla |
 |---|---|---|
-| App | **16.0 (1), MARK XVI**, codice nel commit `19a9f46` (le chiamate e il tocco del 26 dic; gli swipe, le due tab e il tocco leggero del 27; la scritta dell'avvio NOMI e le due tab che spariscono insieme mentre gira la griglia, 28; **CIELO negli Occhi**, 29), controllo di GitHub verde (giro 52576718430, 29 dic alle 18:46, sul ramo di Xcode, 9 minuti, 0 errori, 0 warning) | `git log`, `tools/controlli/segui.py` |
-| **CIELO negli Occhi** | **nell'app** dal 29 dic, uguale al mockup «JARVIS Avvio»; provato col robot anche sul suo iOS 18.6. Aspetta le prove sul suo telefono (sezione 11, A, punto 8) | `tools/cielo/LEGGIMI.md`, registro 29 dic 06:07 |
+| App | **16.0 (1), MARK XVI**, codice nel commit `05631324` (le chiamate e il tocco del 26 dic; gli swipe, le due tab e il tocco leggero del 27; la scritta dell'avvio NOMI e le due tab che spariscono insieme mentre gira la griglia, 28; CIELO negli Occhi, 29; **il ricontrollo a fondo della notte del 30**: quattro difetti corretti, registro 29 dic 18:49), controllo di GitHub verde (giro 52665280153, 30 dic alle 04:08, sul ramo di Xcode, 19 minuti, 0 errori, 0 warning) | `git log`, `tools/controlli/segui.py` |
+| **CIELO negli Occhi** | **nell'app** dal 29 dic, uguale al mockup «JARVIS Avvio»; provato col robot anche sul suo iOS 18.6. Nella notte del 30 il pannello è diventato un foglio solo (chiuso e riaperto di corsa a volte restava vuoto). Aspetta le prove sul suo telefono (sezione 11, A, punto 8) | `tools/cielo/LEGGIMI.md`, registro 29 dic 06:07 e 18:49 |
 | Sul suo telefono | **non ancora arrivata**: nessuna misura della 16.0, nessun gettone per le chiamate. L'ultima vista è la 15.0 (34), 22 dic | query 7.6 |
 | Ramo di Xcode | `claude/build-23` (lui fa solo Integrate › Pull) | `git ls-remote` |
 | Cervello `jarvis` | versione 346, `index.ts` sha256 `53166a469ecc…`, uguale al repository; in linea dal 15 dic | sha del file; `source_sha256` `e35e6f3a…` |
@@ -66,7 +66,7 @@ sul telefono; lui: «la chat nuova mi ha creato solo problemi», e si è tornati
 
 **Un cervello si riconosce dall'impronta, non dal numero:** ogni segreto aggiunto su Supabase alza di uno la versione di tutte le funzioni senza cambiarle.
 
-**Il numero della build.** La 16.0 (1) non risulta caricata (riguardato il 29 dic alle 18:12). Se lui la carica, il prossimo cambio dell'app è la 16.0 (2); se non l'ha caricata, resta la (1). È l'unica cosa da chiedergli sul numero.
+**Il numero della build.** La 16.0 (1) non l'aveva ancora caricata (lui, 29 dic 18:49: «la metto domani»). Se la carica, il prossimo cambio dell'app è la 16.0 (2); se non l'ha caricata, resta la (1). È l'unica cosa da chiedergli sul numero.
 
 **Cosa aspettiamo da lui:** Pull, Archive, TestFlight della 16.0 (1), poi le prove della sezione 11. Finché il credito non torna non rispondono: chat e voce, Obiettivi (CREA, CERCA),
 Workshop (CREA, MODIFICA, IDEE), CREA dello Studio, «Ti penso», Priorità della posta, CERCA degli Occhi. Funzionano senza: comandi dell'app, icone e cerchi, tab, sezioni, «Prova la chiamata», CIELO (le sue frasi e i suoi conti stanno nel telefono).
@@ -354,7 +354,7 @@ Una prova che si ferma perché un pezzo dell'app ha cambiato forma si aggiorna i
 4. Impostazioni › Chiamate › **Prova la chiamata**, poi «chiamami tra un minuto»: squillo da bloccato e in mano, voce in cornetta, congedo, musica che riparte, notifica al polso; poi «domani ho il treno alle 10,
    chiamami alle 8» (La chiamo domani alle 8:00) e «domani non chiamarmi alle 8» (annullata). Dal 26 dic anche: «chiamami adesso»; «chiamami ogni mattina alle 8» → «domani non chiamarmi» → «il sabato e la
    domenica non chiamarmi»; «chiamami il 28 e il 29 alle 9»; «chiamami domani alle 8» → «no, alle 9»;
-5. suoni e vibrazioni col microfono acceso; uno scatto dagli Occhi; l'orologio;
+5. suoni e vibrazioni col microfono acceso; uno scatto dagli Occhi; l'orologio, e in particolare: riacceso l'orologio, aprire subito JARVIS e poi Vitals (dal 30 dic si apre subito; prima poteva restare ferma anche minuti);
 6. il tocco: scorrere e toccare a filo dello schermo in una sezione; due o tre swipe di fila dal bordo sinistro con tre sezioni aperte (le PAGINE non escono); stringere a dita larghe; le icone in fretta, senza mirare; lo swipe «indietro» nel Browser.
 7. le due tab: i tre tasti della bassa (più larghi) e della alta, col tocco leggero su riduci e apri; mandate via piano e richiamate piano dai bordi, al primo colpo; la bassa segue il dito senza tremare; piccola, toccata sulle icone, si riapre; ingrandite con due dita, il dito dentro la tab non tocca le icone sotto; il tocco leggero nell'allarme di Bea, in Cuore (SOS), su «Apri Mail», «Apri la pagina» e sul reattore piccolo.
 8. **CIELO** (di sera, all'aperto; di giorno col Sole): negli Occhi il cerchio CIELO, l'ultimo a destra. Le stelle cadono su quelle vere? Se no: «allinea il cielo» e toccare l'astro vero. Trascinare, lanciare, SEGUI; toccare stelle e nomi; i sette tasti; un altro cerchio lo chiude.
@@ -389,6 +389,9 @@ Da non riaprire senza dati nuovi: accorciare la pausa di fine frase, i riconosci
 
 **C. Piccole, solo se le chiede:** il tasto IDEE del Workshop dice «Oggi non mi viene niente di buono, Sir» anche quando manca il credito (la frase sta nell'app); oltre 300 fatti nel nucleo va portato a lui l'elenco dei doppioni;
 «chiamami domattina presto» senza un'ora va al cervello, che le chiamate non le programma (dal 30 dic guardare cosa risponde: non deve promettere); «aggiungi il latte e chiamami alle 8» fa solo la chiamata.
+
+**C bis. Visti nel ricontrollo del 30 dic e non toccati** (registro, 29 dic 18:49, «Visti e non toccati»): la riga sotto EDITH tagliata (proposta: «DIFESA E RICONOSCIMENTO»); il grigio di iOS nelle due pagine dentro IMPOSTAZIONI; **prima di passare a iOS 27 o all'iPhone 16 Pro Max** riguardare `Jarvis.voceScelta()`,
+che a ogni frase chiede a iOS l'elenco delle voci sul filo principale: su iOS 27, su un telefono virtuale appena nato, la prima volta l'app è rimasta ferma 65–85 secondi (sul suo iOS 18.6 al massimo 0,26).
 
 **D. Idee approvate o raccontate, senza data:** i potenziamenti del Workshop (più orari, app condivise, intelligenza nelle app, contatti dei siti…: elenco nel registro, 13 dic); JARVIS multipiattaforma (issue 25); iniziativa del maggiordomo (issue 44).
 Del 30 novembre, senza traccia nel registro: JARVIS da un QR su uno schermo qualsiasi (in vetrina), voce e schermo su TV e casse con AirPlay, agenti interni (uno per scadenze e posta, uno per memoria e archivio, uno per i briefing),
