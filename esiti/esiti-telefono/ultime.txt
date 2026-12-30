@@ -1,0 +1,40 @@
+1260.1896 G fascia 1 riceve? accesa false spenta false rett (0.0, 385.0, 64.0, 230.0) dito (345.66666666666663, 761.6666666666666) dentro false foglio false stato 0
+1260.1812 T giu 345.7 761.7 arrivato 1260.1909
+1260.3010 F 50
+1260.3172 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezOcchi n3 navnormale bor0.00 P2.00 riv0.00 ks0 si0 fa105,0
+1260.5069 F 51
+1260.6646 T su 221.0 812.0 arrivato 1260.6844
+1260.6844 M 15
+1260.8005 F 50
+1260.9839 F 83
+1261.4006 F 107
+1261.4005 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 navnormale bor0.00 P2.00 riv0.00 ks0 si0 fa105,230
+1261.4506 F 50
+1261.5505 F 50
+1261.9172 F 133
+1262.0505 F 133
+1262.1672 F 117
+1263.1033 E {"chiusa-ms":0,"come":"tutto insieme","fermo-ms":123,"ok":true,"prova":"cielo-chiusura","spento-ms":285}
+1263.5682 F 51
+1263.7735 F 205
+1263.7735 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezOcchi n1 navnormale bor0.00 P2.00 riv0.00 ks0 si0 fa105,230
+1263.8201 F 47
+1263.9173 F 97
+1264.0749 F 91
+1264.1673 F 50
+1264.2339 F 67
+1264.2839 F 50
+1264.3692 F 85
+1264.3691 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezOcchi n1 navnormale bor0.00 P2.00 riv0.00 ks0 si0 fa105,0
+1264.4823 F 113
+1264.5465 F 64
+1264.6840 F 67
+1265.0596 F 59
+1265.0963 E {"a-mano":true,"agganciato":"Orione","apertura-ms":656,"bussola":false,"dalla-frase-ms":913,"frase":"dov'è Giove?","ok":true,"presa":true,"prova":"cielo-libera-dopo"}
+1265.8123 V [seguito] Ecco Giove, Sir, nel Leone.
+1266.7336 E {"alla-fine":"Giove","fermate-ms":[358],"gesti":248,"numeri-rotti":0,"ok":false,"prova":"cielo-libera","riaperto":2,"tornato-davanti":4}
+1266.8006 F 66
+1266.8005 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 navnormale bor0.00 P2.00 riv0.00 ks0 si0 fa105,230
+1267.9406 E {"chiusa-ms":59,"come":"tutto insieme","fermo-ms":59,"ok":true,"prova":"cielo-chiusura","spento-ms":727}
+1268.3678 I finita cielo-incroci in 467.6 s, fotogrammi 23455
+1268.3681 I fine
