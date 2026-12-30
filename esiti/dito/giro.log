@@ -1,0 +1,17 @@
+Wed Dec 30 01:40:33 UTC 2026
+Apple-Watch-SE-44mm-2nd-generation · watchOS-11-5 · EB08196E-7F81-45A4-8BAD-0408BBECC838
+vitals|Periodo|0
+vitals|Come sto?|0
+progetto fatto: /Users/runner/work/jarvis/jarvis/robotPolso/DitoPolso.xcodeproj
+
+Wed Dec 30 01:41:35 UTC 2026
+** TEST BUILD SUCCEEDED **
+222.1 neutralizzati 5
+255.8 vitals|Periodo|0: aperta 514.8 ms · toccata {{2, 132}, {180, 47}} (scorrimenti 7) · ferma al massimo 160 ms, adesso 0 · davanti Vitals
+304.3 vitals|Come sto?|0: aperta 309.6 ms · toccata {{2, 132.5}, {180, 47}} (scorrimenti 13) · ferma al massimo 609 ms, adesso 24 · davanti -
+305.4 fine
+
+** TEST EXECUTE SUCCEEDED **
+
+Testing started
+Wed Dec 30 01:44:32 UTC 2026

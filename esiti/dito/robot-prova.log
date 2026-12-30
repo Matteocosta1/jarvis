@@ -1,0 +1,267 @@
+Command line invocation:
+    /Applications/Xcode_16.4.app/Contents/Developer/usr/bin/xcodebuild test-without-building -project robotPolso/DitoPolso.xcodeproj -scheme DitoPolso -destination id=EB08196E-7F81-45A4-8BAD-0408BBECC838 -derivedDataPath ddPolso
+
+--- xcodebuild: WARNING: Using the first of multiple matching destinations:
+{ platform:watchOS Simulator, arch:arm64, id:EB08196E-7F81-45A4-8BAD-0408BBECC838, OS:11.5, name:Dito }
+{ platform:watchOS Simulator, arch:x86_64, id:EB08196E-7F81-45A4-8BAD-0408BBECC838, OS:11.5, name:Dito }
+2026-12-30 01:42:52.224224+0000 DitoPolso-Runner[4625:17356] [SceneConfiguration] Info.plist contained no UIScene configuration dictionary (looking for configuration named "Default Configuration")
+2026-12-30 01:42:52.337763+0000 DitoPolso-Runner[4625:17356] [Default] Running tests...
+Test Suite 'All tests' started at 2026-12-30 01:42:55.839.
+Test Suite 'DitoPolso.xctest' started at 2026-12-30 01:42:55.840.
+Test Suite 'DitoPolso' started at 2026-12-30 01:42:55.840.
+Test Case '-[DitoPolso testStrade]' started.
+    t =     0.00s Start Test at 2026-12-30 01:42:55.840
+    t =     0.55s Set Up
+2026-12-30 01:42:56.479452+0000 DitoPolso-Runner[4625:17356] DITO neutralizzati 5
+    t =     0.68s Open it.discosizer.jarvis.watchkitapp
+    t =     0.69s     Launch it.discosizer.jarvis.watchkitapp
+    t =     0.69s         Waiting for system app quiescence
+    t =     2.43s         Setting up automation session
+    t =    11.24s Find the Application 'it.discosizer.jarvis.watchkitapp'
+    t =    11.31s Checking existence of `Any (First Match)`
+    t =    11.42s Press Application 'it.discosizer.jarvis.watchkitapp'[0.50, 0.78] for 0.1 seconds, then drag to Application 'it.discosizer.jarvis.watchkitapp'[0.50, 0.50] with velocity of 120.00 pixels per second, and then hold for 0.3 seconds 
+    t =    11.42s     Find the Application 'it.discosizer.jarvis.watchkitapp'
+    t =    11.44s     Check for interrupting elements affecting "Jarvis" Application
+    t =    11.48s     Synthesize event
+    t =    11.48s         Find the Application 'it.discosizer.jarvis.watchkitapp'
+    t =    11.49s         Find the Application 'it.discosizer.jarvis.watchkitapp'
+    t =    11.51s         Find the Application 'it.discosizer.jarvis.watchkitapp'
+    t =    11.53s         Find the Application 'it.discosizer.jarvis.watchkitapp'
+    t =    11.54s         Find the Application 'it.discosizer.jarvis.watchkitapp'
+    t =    13.55s Checking existence of `Any (First Match)`
+    t =    13.63s Press Application 'it.discosizer.jarvis.watchkitapp'[0.50, 0.78] for 0.1 seconds, then drag to Application 'it.discosizer.jarvis.watchkitapp'[0.50, 0.50] with velocity of 120.00 pixels per second, and then hold for 0.3 seconds 
+    t =    13.63s     Find the Application 'it.discosizer.jarvis.watchkitapp'
+    t =    13.66s     Check for interrupting elements affecting "Jarvis" Application
+    t =    13.68s     Synthesize event
+    t =    13.68s         Find the Application 'it.discosizer.jarvis.watchkitapp'
+    t =    13.70s         Find the Application 'it.discosizer.jarvis.watchkitapp'
+    t =    13.72s         Find the Application 'it.discosizer.jarvis.watchkitapp'
+    t =    13.75s         Find the Application 'it.discosizer.jarvis.watchkitapp'
+    t =    13.77s         Find the Application 'it.discosizer.jarvis.watchkitapp'
+    t =    15.66s Checking existence of `Any (First Match)`
+    t =    15.78s Press Application 'it.discosizer.jarvis.watchkitapp'[0.50, 0.78] for 0.1 seconds, then drag to Application 'it.discosizer.jarvis.watchkitapp'[0.50, 0.50] with velocity of 120.00 pixels per second, and then hold for 0.3 seconds 
+    t =    15.78s     Find the Application 'it.discosizer.jarvis.watchkitapp'
+    t =    15.81s     Check for interrupting elements affecting "Jarvis" Application
+    t =    15.83s     Synthesize event
+    t =    15.83s         Find the Application 'it.discosizer.jarvis.watchkitapp'
+    t =    15.85s         Find the Application 'it.discosizer.jarvis.watchkitapp'
+    t =    15.87s         Find the Application 'it.discosizer.jarvis.watchkitapp'
+    t =    15.89s         Find the Application 'it.discosizer.jarvis.watchkitapp'
+    t =    15.92s         Find the Application 'it.discosizer.jarvis.watchkitapp'
+    t =    17.83s Checking existence of `Any (First Match)`
+    t =    17.91s Press Application 'it.discosizer.jarvis.watchkitapp'[0.50, 0.78] for 0.1 seconds, then drag to Application 'it.discosizer.jarvis.watchkitapp'[0.50, 0.50] with velocity of 120.00 pixels per second, and then hold for 0.3 seconds 
+    t =    17.91s     Find the Application 'it.discosizer.jarvis.watchkitapp'
+    t =    17.93s     Check for interrupting elements affecting "Jarvis" Application
+    t =    17.98s     Synthesize event
+    t =    17.99s         Find the Application 'it.discosizer.jarvis.watchkitapp'
+    t =    18.00s         Find the Application 'it.discosizer.jarvis.watchkitapp'
+    t =    18.03s         Find the Application 'it.discosizer.jarvis.watchkitapp'
+    t =    18.05s         Find the Application 'it.discosizer.jarvis.watchkitapp'
+    t =    18.07s         Find the Application 'it.discosizer.jarvis.watchkitapp'
+    t =    19.98s Checking existence of `Any (First Match)`
+    t =    20.05s Press Application 'it.discosizer.jarvis.watchkitapp'[0.50, 0.78] for 0.1 seconds, then drag to Application 'it.discosizer.jarvis.watchkitapp'[0.50, 0.50] with velocity of 120.00 pixels per second, and then hold for 0.3 seconds 
+    t =    20.05s     Find the Application 'it.discosizer.jarvis.watchkitapp'
+    t =    20.07s     Check for interrupting elements affecting "Jarvis" Application
+    t =    20.09s     Synthesize event
+    t =    20.09s         Find the Application 'it.discosizer.jarvis.watchkitapp'
+    t =    20.10s         Find the Application 'it.discosizer.jarvis.watchkitapp'
+    t =    20.12s         Find the Application 'it.discosizer.jarvis.watchkitapp'
+    t =    20.13s         Find the Application 'it.discosizer.jarvis.watchkitapp'
+    t =    20.15s         Find the Application 'it.discosizer.jarvis.watchkitapp'
+    t =    22.04s Checking existence of `Any (First Match)`
+    t =    22.10s Press Application 'it.discosizer.jarvis.watchkitapp'[0.50, 0.78] for 0.1 seconds, then drag to Application 'it.discosizer.jarvis.watchkitapp'[0.50, 0.50] with velocity of 120.00 pixels per second, and then hold for 0.3 seconds 
+    t =    22.10s     Find the Application 'it.discosizer.jarvis.watchkitapp'
+    t =    22.12s     Check for interrupting elements affecting "Jarvis" Application
+    t =    22.13s     Synthesize event
+    t =    22.14s         Find the Application 'it.discosizer.jarvis.watchkitapp'
+    t =    22.15s         Find the Application 'it.discosizer.jarvis.watchkitapp'
+    t =    22.16s         Find the Application 'it.discosizer.jarvis.watchkitapp'
+    t =    22.17s         Find the Application 'it.discosizer.jarvis.watchkitapp'
+    t =    22.19s         Find the Application 'it.discosizer.jarvis.watchkitapp'
+    t =    24.07s Checking existence of `Any (First Match)`
+    t =    24.11s Find the Any (First Match)
+    t =    24.15s Press Application 'it.discosizer.jarvis.watchkitapp'[0.50, 0.78] for 0.1 seconds, then drag to Application 'it.discosizer.jarvis.watchkitapp'[0.50, 0.50] with velocity of 120.00 pixels per second, and then hold for 0.3 seconds 
+    t =    24.15s     Find the Application 'it.discosizer.jarvis.watchkitapp'
+    t =    24.17s     Check for interrupting elements affecting "Jarvis" Application
+    t =    24.20s     Synthesize event
+    t =    24.20s         Find the Application 'it.discosizer.jarvis.watchkitapp'
+    t =    24.22s         Find the Application 'it.discosizer.jarvis.watchkitapp'
+    t =    24.24s         Find the Application 'it.discosizer.jarvis.watchkitapp'
+    t =    24.26s         Find the Application 'it.discosizer.jarvis.watchkitapp'
+    t =    24.28s         Find the Application 'it.discosizer.jarvis.watchkitapp'
+    t =    26.18s Checking existence of `"Periodo, 7 giorni" Cell`
+    t =    26.21s Find the "Periodo, 7 giorni" Cell
+    t =    26.75s Tap Application 'it.discosizer.jarvis.watchkitapp'[0.00, 0.00] -> (92.0, 155.5)
+    t =    26.75s     Find the Application 'it.discosizer.jarvis.watchkitapp'
+    t =    26.78s     Check for interrupting elements affecting "Jarvis" Application
+    t =    26.81s     Synthesize event
+    t =    26.81s         Find the Application 'it.discosizer.jarvis.watchkitapp'
+    t =    26.83s         Find the Application 'it.discosizer.jarvis.watchkitapp'
+    t =    26.86s         Find the Application 'it.discosizer.jarvis.watchkitapp'
+2026-12-30 01:43:30.205987+0000 DitoPolso-Runner[4625:17356] DITO vitals|Periodo|0: aperta 514.8 ms · toccata {{2, 132}, {180, 47}} (scorrimenti 7) · ferma al massimo 160 ms, adesso 0 · davanti Vitals
+    t =    34.37s Terminate it.discosizer.jarvis.watchkitapp:4845
+    t =    35.39s Open it.discosizer.jarvis.watchkitapp
+    t =    35.39s     Launch it.discosizer.jarvis.watchkitapp
+    t =    35.73s         Setting up automation session
+    t =    45.09s Find the Application 'it.discosizer.jarvis.watchkitapp'
+    t =    45.14s Checking existence of `Any (First Match)`
+    t =    45.20s Press Application 'it.discosizer.jarvis.watchkitapp'[0.50, 0.78] for 0.1 seconds, then drag to Application 'it.discosizer.jarvis.watchkitapp'[0.50, 0.50] with velocity of 120.00 pixels per second, and then hold for 0.3 seconds 
+    t =    45.20s     Find the Application 'it.discosizer.jarvis.watchkitapp'
+    t =    45.22s     Check for interrupting elements affecting "Jarvis" Application
+    t =    45.25s     Synthesize event
+    t =    45.25s         Find the Application 'it.discosizer.jarvis.watchkitapp'
+    t =    45.26s         Find the Application 'it.discosizer.jarvis.watchkitapp'
+    t =    45.28s         Find the Application 'it.discosizer.jarvis.watchkitapp'
+    t =    45.40s         Find the Application 'it.discosizer.jarvis.watchkitapp'
+    t =    45.42s         Find the Application 'it.discosizer.jarvis.watchkitapp'
+    t =    47.31s Checking existence of `Any (First Match)`
+    t =    47.37s Press Application 'it.discosizer.jarvis.watchkitapp'[0.50, 0.78] for 0.1 seconds, then drag to Application 'it.discosizer.jarvis.watchkitapp'[0.50, 0.50] with velocity of 120.00 pixels per second, and then hold for 0.3 seconds 
+    t =    47.38s     Find the Application 'it.discosizer.jarvis.watchkitapp'
+    t =    47.40s     Check for interrupting elements affecting "Jarvis" Application
+    t =    47.42s     Synthesize event
+    t =    47.42s         Find the Application 'it.discosizer.jarvis.watchkitapp'
+    t =    47.43s         Find the Application 'it.discosizer.jarvis.watchkitapp'
+    t =    47.46s         Find the Application 'it.discosizer.jarvis.watchkitapp'
+    t =    47.48s         Find the Application 'it.discosizer.jarvis.watchkitapp'
+    t =    47.50s         Find the Application 'it.discosizer.jarvis.watchkitapp'
+    t =    49.40s Checking existence of `Any (First Match)`
+    t =    49.46s Press Application 'it.discosizer.jarvis.watchkitapp'[0.50, 0.78] for 0.1 seconds, then drag to Application 'it.discosizer.jarvis.watchkitapp'[0.50, 0.50] with velocity of 120.00 pixels per second, and then hold for 0.3 seconds 
+    t =    49.46s     Find the Application 'it.discosizer.jarvis.watchkitapp'
+    t =    49.49s     Check for interrupting elements affecting "Jarvis" Application
+    t =    49.53s     Synthesize event
+    t =    49.54s         Find the Application 'it.discosizer.jarvis.watchkitapp'
+    t =    49.56s         Find the Application 'it.discosizer.jarvis.watchkitapp'
+    t =    49.58s         Find the Application 'it.discosizer.jarvis.watchkitapp'
+    t =    49.60s         Find the Application 'it.discosizer.jarvis.watchkitapp'
+    t =    49.63s         Find the Application 'it.discosizer.jarvis.watchkitapp'
+    t =    51.53s Checking existence of `Any (First Match)`
+    t =    51.61s Press Application 'it.discosizer.jarvis.watchkitapp'[0.50, 0.78] for 0.1 seconds, then drag to Application 'it.discosizer.jarvis.watchkitapp'[0.50, 0.50] with velocity of 120.00 pixels per second, and then hold for 0.3 seconds 
+    t =    51.61s     Find the Application 'it.discosizer.jarvis.watchkitapp'
+    t =    51.63s     Check for interrupting elements affecting "Jarvis" Application
+    t =    51.67s     Synthesize event
+    t =    51.68s         Find the Application 'it.discosizer.jarvis.watchkitapp'
+    t =    51.70s         Find the Application 'it.discosizer.jarvis.watchkitapp'
+    t =    51.73s         Find the Application 'it.discosizer.jarvis.watchkitapp'
+    t =    51.75s         Find the Application 'it.discosizer.jarvis.watchkitapp'
+    t =    51.78s         Find the Application 'it.discosizer.jarvis.watchkitapp'
+    t =    53.70s Checking existence of `Any (First Match)`
+    t =    53.81s Press Application 'it.discosizer.jarvis.watchkitapp'[0.50, 0.78] for 0.1 seconds, then drag to Application 'it.discosizer.jarvis.watchkitapp'[0.50, 0.50] with velocity of 120.00 pixels per second, and then hold for 0.3 seconds 
+    t =    53.81s     Find the Application 'it.discosizer.jarvis.watchkitapp'
+    t =    53.83s     Check for interrupting elements affecting "Jarvis" Application
+    t =    53.85s     Synthesize event
+    t =    53.86s         Find the Application 'it.discosizer.jarvis.watchkitapp'
+    t =    53.87s         Find the Application 'it.discosizer.jarvis.watchkitapp'
+    t =    53.89s         Find the Application 'it.discosizer.jarvis.watchkitapp'
+    t =    53.90s         Find the Application 'it.discosizer.jarvis.watchkitapp'
+    t =    53.91s         Find the Application 'it.discosizer.jarvis.watchkitapp'
+    t =    55.79s Checking existence of `Any (First Match)`
+    t =    55.87s Press Application 'it.discosizer.jarvis.watchkitapp'[0.50, 0.78] for 0.1 seconds, then drag to Application 'it.discosizer.jarvis.watchkitapp'[0.50, 0.50] with velocity of 120.00 pixels per second, and then hold for 0.3 seconds 
+    t =    55.87s     Find the Application 'it.discosizer.jarvis.watchkitapp'
+    t =    55.89s     Check for interrupting elements affecting "Jarvis" Application
+    t =    55.91s     Synthesize event
+    t =    55.91s         Find the Application 'it.discosizer.jarvis.watchkitapp'
+    t =    55.92s         Find the Application 'it.discosizer.jarvis.watchkitapp'
+    t =    55.94s         Find the Application 'it.discosizer.jarvis.watchkitapp'
+    t =    55.96s         Find the Application 'it.discosizer.jarvis.watchkitapp'
+    t =    55.98s         Find the Application 'it.discosizer.jarvis.watchkitapp'
+    t =    57.87s Checking existence of `Any (First Match)`
+    t =    58.02s Press Application 'it.discosizer.jarvis.watchkitapp'[0.50, 0.78] for 0.1 seconds, then drag to Application 'it.discosizer.jarvis.watchkitapp'[0.50, 0.50] with velocity of 120.00 pixels per second, and then hold for 0.3 seconds 
+    t =    58.02s     Find the Application 'it.discosizer.jarvis.watchkitapp'
+    t =    58.04s     Check for interrupting elements affecting "Jarvis" Application
+    t =    58.07s     Synthesize event
+    t =    58.07s         Find the Application 'it.discosizer.jarvis.watchkitapp'
+    t =    58.09s         Find the Application 'it.discosizer.jarvis.watchkitapp'
+    t =    58.11s         Find the Application 'it.discosizer.jarvis.watchkitapp'
+    t =    58.14s         Find the Application 'it.discosizer.jarvis.watchkitapp'
+    t =    58.16s         Find the Application 'it.discosizer.jarvis.watchkitapp'
+    t =    60.05s Checking existence of `Any (First Match)`
+    t =    60.12s Press Application 'it.discosizer.jarvis.watchkitapp'[0.50, 0.78] for 0.1 seconds, then drag to Application 'it.discosizer.jarvis.watchkitapp'[0.50, 0.50] with velocity of 120.00 pixels per second, and then hold for 0.3 seconds 
+    t =    60.12s     Find the Application 'it.discosizer.jarvis.watchkitapp'
+    t =    60.14s     Check for interrupting elements affecting "Jarvis" Application
+    t =    60.16s     Synthesize event
+    t =    60.17s         Find the Application 'it.discosizer.jarvis.watchkitapp'
+    t =    60.18s         Find the Application 'it.discosizer.jarvis.watchkitapp'
+    t =    60.19s         Find the Application 'it.discosizer.jarvis.watchkitapp'
+    t =    60.21s         Find the Application 'it.discosizer.jarvis.watchkitapp'
+    t =    60.25s         Find the Application 'it.discosizer.jarvis.watchkitapp'
+    t =    62.13s Checking existence of `Any (First Match)`
+    t =    62.18s Press Application 'it.discosizer.jarvis.watchkitapp'[0.50, 0.78] for 0.1 seconds, then drag to Application 'it.discosizer.jarvis.watchkitapp'[0.50, 0.50] with velocity of 120.00 pixels per second, and then hold for 0.3 seconds 
+    t =    62.18s     Find the Application 'it.discosizer.jarvis.watchkitapp'
+    t =    62.21s     Check for interrupting elements affecting "Jarvis" Application
+    t =    62.22s     Synthesize event
+    t =    62.22s         Find the Application 'it.discosizer.jarvis.watchkitapp'
+    t =    62.23s         Find the Application 'it.discosizer.jarvis.watchkitapp'
+    t =    62.25s         Find the Application 'it.discosizer.jarvis.watchkitapp'
+    t =    62.26s         Find the Application 'it.discosizer.jarvis.watchkitapp'
+    t =    62.28s         Find the Application 'it.discosizer.jarvis.watchkitapp'
+    t =    64.18s Checking existence of `Any (First Match)`
+    t =    64.31s Press Application 'it.discosizer.jarvis.watchkitapp'[0.50, 0.78] for 0.1 seconds, then drag to Application 'it.discosizer.jarvis.watchkitapp'[0.50, 0.50] with velocity of 120.00 pixels per second, and then hold for 0.3 seconds 
+    t =    64.31s     Find the Application 'it.discosizer.jarvis.watchkitapp'
+    t =    64.33s     Check for interrupting elements affecting "Jarvis" Application
+    t =    64.38s     Synthesize event
+    t =    64.38s         Find the Application 'it.discosizer.jarvis.watchkitapp'
+    t =    64.39s         Find the Application 'it.discosizer.jarvis.watchkitapp'
+    t =    64.41s         Find the Application 'it.discosizer.jarvis.watchkitapp'
+    t =    64.44s         Find the Application 'it.discosizer.jarvis.watchkitapp'
+    t =    64.46s         Find the Application 'it.discosizer.jarvis.watchkitapp'
+    t =    66.35s Checking existence of `Any (First Match)`
+    t =    66.46s Press Application 'it.discosizer.jarvis.watchkitapp'[0.50, 0.78] for 0.1 seconds, then drag to Application 'it.discosizer.jarvis.watchkitapp'[0.50, 0.50] with velocity of 120.00 pixels per second, and then hold for 0.3 seconds 
+    t =    66.46s     Find the Application 'it.discosizer.jarvis.watchkitapp'
+    t =    66.49s     Check for interrupting elements affecting "Jarvis" Application
+    t =    66.52s     Synthesize event
+    t =    66.52s         Find the Application 'it.discosizer.jarvis.watchkitapp'
+    t =    66.53s         Find the Application 'it.discosizer.jarvis.watchkitapp'
+    t =    66.55s         Find the Application 'it.discosizer.jarvis.watchkitapp'
+    t =    66.56s         Find the Application 'it.discosizer.jarvis.watchkitapp'
+    t =    66.59s         Find the Application 'it.discosizer.jarvis.watchkitapp'
+    t =    68.49s Checking existence of `Any (First Match)`
+    t =    68.56s Press Application 'it.discosizer.jarvis.watchkitapp'[0.50, 0.78] for 0.1 seconds, then drag to Application 'it.discosizer.jarvis.watchkitapp'[0.50, 0.50] with velocity of 120.00 pixels per second, and then hold for 0.3 seconds 
+    t =    68.56s     Find the Application 'it.discosizer.jarvis.watchkitapp'
+    t =    68.58s     Check for interrupting elements affecting "Jarvis" Application
+    t =    68.61s     Synthesize event
+    t =    68.61s         Find the Application 'it.discosizer.jarvis.watchkitapp'
+    t =    68.62s         Find the Application 'it.discosizer.jarvis.watchkitapp'
+    t =    68.64s         Find the Application 'it.discosizer.jarvis.watchkitapp'
+    t =    68.66s         Find the Application 'it.discosizer.jarvis.watchkitapp'
+    t =    68.68s         Find the Application 'it.discosizer.jarvis.watchkitapp'
+    t =    70.58s Checking existence of `Any (First Match)`
+    t =    70.63s Find the Any (First Match)
+    t =    70.65s Press Application 'it.discosizer.jarvis.watchkitapp'[0.50, 0.78] for 0.1 seconds, then drag to Application 'it.discosizer.jarvis.watchkitapp'[0.50, 0.50] with velocity of 120.00 pixels per second, and then hold for 0.3 seconds 
+    t =    70.66s     Find the Application 'it.discosizer.jarvis.watchkitapp'
+    t =    70.66s     Check for interrupting elements affecting "Jarvis" Application
+    t =    70.68s     Synthesize event
+    t =    70.69s         Find the Application 'it.discosizer.jarvis.watchkitapp'
+    t =    70.70s         Find the Application 'it.discosizer.jarvis.watchkitapp'
+    t =    70.72s         Find the Application 'it.discosizer.jarvis.watchkitapp'
+    t =    70.73s         Find the Application 'it.discosizer.jarvis.watchkitapp'
+    t =    70.76s         Find the Application 'it.discosizer.jarvis.watchkitapp'
+    t =    72.65s Checking existence of `"Come sto?" Cell`
+    t =    72.68s Find the "Come sto?" Cell
+    t =    73.20s Tap Application 'it.discosizer.jarvis.watchkitapp'[0.00, 0.00] -> (92.0, 156.0)
+    t =    73.20s     Find the Application 'it.discosizer.jarvis.watchkitapp'
+    t =    73.22s     Check for interrupting elements affecting "Jarvis" Application
+    t =    73.24s     Synthesize event
+    t =    73.25s         Find the Application 'it.discosizer.jarvis.watchkitapp'
+    t =    73.26s         Find the Application 'it.discosizer.jarvis.watchkitapp'
+    t =    73.28s         Find the Application 'it.discosizer.jarvis.watchkitapp'
+2026-12-30 01:44:18.735728+0000 DitoPolso-Runner[4625:17356] DITO vitals|Come sto?|0: aperta 309.6 ms · toccata {{2, 132.5}, {180, 47}} (scorrimenti 13) · ferma al massimo 609 ms, adesso 24 · davanti -
+    t =    82.90s Terminate it.discosizer.jarvis.watchkitapp:6495
+2026-12-30 01:44:19.795371+0000 DitoPolso-Runner[4625:17356] DITO fine
+    t =    83.96s Tear Down
+Test Case '-[DitoPolso testStrade]' passed (84.010 seconds).
+Test Suite 'DitoPolso' passed at 2026-12-30 01:44:19.850.
+	 Executed 1 test, with 0 failures (0 unexpected) in 84.010 (84.010) seconds
+Test Suite 'DitoPolso.xctest' passed at 2026-12-30 01:44:19.852.
+	 Executed 1 test, with 0 failures (0 unexpected) in 84.010 (84.012) seconds
+Test Suite 'All tests' passed at 2026-12-30 01:44:19.852.
+	 Executed 1 test, with 0 failures (0 unexpected) in 84.010 (84.013) seconds
+2026-12-30 01:44:20.497 xcodebuild[4038:15767] [MT] IDETestOperationsObserverDebug: 103.137 elapsed -- Testing started completed.
+2026-12-30 01:44:20.497 xcodebuild[4038:15767] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-30 01:44:20.498 xcodebuild[4038:15767] [MT] IDETestOperationsObserverDebug: 103.137 sec, +103.137 sec -- end
+
+Test session results, code coverage, and logs:
+	/Users/runner/work/jarvis/jarvis/ddPolso/Logs/Test/Test-DitoPolso-2026.12.30_01-42-36-+0000.xcresult
+
+** TEST EXECUTE SUCCEEDED **
+
+Testing started
