@@ -53,3 +53,28 @@
 960.9167 V [seguito] Orione, Sir. Le tre stelle in fila sono la sua cintura.
 962.9051 E {"cielo":"normale · la stessa · tab 00","cielo-girato":0,"fermo-max-ms":121,"fermo-meteo-ms":139,"meteo":"normale · la stessa · tab 00","mossa":"su, poco","ok":true,"prova":"cielo-pagine","un-altra-dietro":true}
 964.1097 E {"chiusa-ms":97,"come":"tutto insieme","fermo-ms":97,"ok":true,"prova":"cielo-chiusura","spento-ms":754}
+974.3605 E {"a-mano":true,"agganciato":"Orione","apertura-ms":614,"bussola":false,"dalla-frase-ms":810,"frase":"guarda il cielo","ok":true,"presa":true,"prova":"cielo-pagine-apre"}
+974.3611 V [seguito] Orione, Sir. Le tre stelle in fila sono la sua cintura.
+976.9503 E {"cielo":"sfoglio · la stessa · tab 00","cielo-girato":0,"fermo-max-ms":103,"fermo-meteo-ms":142,"meteo":"sfoglio · la stessa · tab 00","mossa":"su, fermo a metà","ok":true,"prova":"cielo-pagine","un-altra-dietro":true}
+978.7456 E {"chiusa-ms":0,"come":"tutto insieme","fermo-ms":59,"ok":true,"prova":"cielo-chiusura","spento-ms":59}
+987.7764 E {"a-mano":true,"agganciato":"Orione","apertura-ms":601,"bussola":false,"dalla-frase-ms":800,"frase":"guarda il cielo","ok":true,"presa":true,"prova":"cielo-pagine-apre"}
+987.7773 V [seguito] Orione, Sir. Le tre stelle in fila sono la sua cintura.
+989.7421 E {"cielo":"normale · nessuna · tab 00","cielo-girato":0,"fermo-max-ms":114,"fermo-meteo-ms":321,"meteo":"normale · nessuna · tab 00","mossa":"su, lanciato","ok":true,"prova":"cielo-pagine","un-altra-dietro":true}
+990.9509 E {"chiusa-ms":0,"come":"tutto insieme","fermo-ms":29,"ok":true,"prova":"cielo-chiusura","spento-ms":29}
+997.0610 E {"a-mano":true,"agganciato":"Orione","apertura-ms":512,"bussola":false,"dalla-frase-ms":856,"frase":"guarda il cielo","ok":true,"presa":true,"prova":"cielo-pagine-apre"}
+997.0802 V [seguito] Orione, Sir. Le tre stelle in fila sono la sua cintura.
+998.5738 E {"cielo":"normale · la stessa · tab 00","cielo-girato":49.5,"fermo-max-ms":33,"fermo-meteo-ms":23,"meteo":"normale · la stessa · tab 00","mossa":"dal bordo destro","ok":true,"prova":"cielo-pagine","un-altra-dietro":false}
+999.7832 E {"chiusa-ms":61,"come":"tutto insieme","fermo-ms":61,"ok":true,"prova":"cielo-chiusura","spento-ms":719}
+1005.9101 E {"a-mano":true,"agganciato":"Orione","apertura-ms":576,"bussola":false,"dalla-frase-ms":829,"frase":"guarda il cielo","ok":true,"presa":true,"prova":"cielo-pagine-apre"}
+1005.9108 V [seguito] Orione, Sir. Le tre stelle in fila sono la sua cintura.
+1007.4304 E {"cielo":"normale · la stessa · tab 00","cielo-girato":49.600000000000001,"fermo-max-ms":33,"fermo-meteo-ms":21,"meteo":"normale · la stessa · tab 00","mossa":"dal bordo sinistro","ok":true,"prova":"cielo-pagine","un-altra-dietro":false}
+1008.6398 E {"chiusa-ms":71,"come":"tutto insieme","fermo-ms":71,"ok":true,"prova":"cielo-chiusura","spento-ms":728}
+1014.9463 E {"a-mano":true,"agganciato":"Orione","apertura-ms":573,"bussola":false,"dalla-frase-ms":808,"frase":"guarda il cielo","ok":true,"presa":true,"prova":"cielo-pagine-apre"}
+1014.9487 V [seguito] Orione, Sir. Le tre stelle in fila sono la sua cintura.
+1016.6074 E {"cielo":"normale · la stessa · tab 00","cielo-girato":3,"fermo-max-ms":33,"fermo-meteo-ms":21,"meteo":"normale · la stessa · tab 00","mossa":"dal bordo, poco","ok":true,"prova":"cielo-pagine","un-altra-dietro":false}
+1017.8183 E {"chiusa-ms":93,"come":"tutto insieme","fermo-ms":93,"ok":true,"prova":"cielo-chiusura","spento-ms":752}
+1024.0932 E {"a-mano":true,"agganciato":"Orione","apertura-ms":534,"bussola":false,"dalla-frase-ms":869,"frase":"guarda il cielo","ok":true,"presa":true,"prova":"cielo-pagine-apre"}
+1024.1130 V [seguito] Orione, Sir. Le tre stelle in fila sono la sua cintura.
+1025.6332 E {"cielo":"normale · la stessa · tab 01","cielo-girato":0,"fermo-max-ms":83,"fermo-meteo-ms":49,"meteo":"normale · la stessa · tab 01","mossa":"dal bordo in alto","ok":true,"prova":"cielo-pagine","un-altra-dietro":false}
+1026.8432 E {"chiusa-ms":68,"come":"tutto insieme","fermo-ms":91,"ok":true,"prova":"cielo-chiusura","spento-ms":774}
+1033.4948 E {"a-mano":true,"agganciato":"Orione","apertura-ms":537,"bussola":false,"dalla-frase-ms":856,"frase":"guarda il cielo","ok":true,"presa":true,"prova":"cielo-pagine-apre"}
