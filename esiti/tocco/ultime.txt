@@ -1,40 +1,40 @@
-414.8505 F 48
-414.9473 F 57
-415.0673 F 50
-415.1935 F 58
-415.4008 F 59
-415.5839 F 56
-415.7018 F 56
-415.7853 F 66
-415.8840 F 79
-416.0019 F 117
-416.0626 F 62
-416.1857 F 123
-416.3016 F 48
-416.6269 F 50
-417.4493 F 798
-417.4493 B 327 libsystem_kernel.dylib`semaphore_wait_trap < libdispatch.dylib`_dispatch_sema4_wait < libdispatch.dylib`_dispatch_semaphore_wait_slow < FrontBoardServices`-[FBSSceneSnapshotRequestHandle performRequestForScene:] < FrontBoardServices`-[FBSSceneSnapshotAction snapshotRequest:performWithContext:] < FrontBoardServices`-[FBSSceneSnapshotRequest performSnapshotWithContext:] < UIKitCore`__65-[UIApplication _performSnapshotsWithAction:forScene:completion:]_block_invoke_3 < FrontBoardServices`-[FBSSceneSnapshotAction _executeNextRequest] < FrontBoardServices`-[FBSSceneSnapshotAction executeRequestsWithHandler:completionHandler:expirationHandler:] < UIKitCore`__65-[UIApplication _performSnapshotsWithAction:forScene:completion:]_block_invoke_2 < UIKitCore`-[UIApplication _beginSnapshotSessionForScene:withSnapshotBlock:] < UIKitCore`__65-[UIApplication _performSnapshotsWithAction:forScene:completion:]_block_invoke < UIKitCore`-[UIScene _enableOverrideSettingsForActions:] < UIKitCore`-[UIScene _performSystemSnapshotWithActions:] < UIKitCore`-[UIApplication _performSnapshotsWithAction:forScene:completion:] < UIKitCore`__98-[_UISceneSnapshotBSActionsHandler _respondToActions:forFBSScene:inUIScene:fromTransitionContext:]_block_invoke_3 < UIKitCore`__98-[_UISceneSnapshotBSActionsHandler _respondToActions:forFBSScene:inUIScene:fromTransitionContext:]_block_invoke_2 < UIKitCore`-[UIScene _emitSceneSettingsUpdateResponseForCompletion:afterSceneUpdateWork:] < UIKitCore`-[UIScene scene:didUpdateWithDiff:transitionContext:completion:] < UIKitCore`-[UIApplicationSceneClientAgent scene:handleEvent:withCompletion:] < FrontBoardServices`__76-[FBSScene updater:didUpdateSettings:withDiff:transitionContext:completion:]_block_invoke.112 < FrontBoardServices`-[FBSScene _callOutQueue_coalesceClientSettingsUpdates:] < FrontBoardServices`-[FBSScene updater:didUpdateSettings:withDiff:transitionContext:completion:] < FrontBoardServices`__94-[FBSWorkspaceScenesClient _queue_updateScene:withSettings:diff:transitionContext:completion:]_block_invoke_2 < FrontBoardServices`-[FBSWorkspace _calloutQueue_executeCalloutFromSource:withBlock:] < FrontBoardServices`__94-[FBSWorkspaceScenesClient _queue_updateScene:withSettings:diff:transitionContext:completion:]_block_invoke.cold.1 < FrontBoardServices`__94-[FBSWorkspaceScenesClient _queue_updateScene:withSettings:diff:transitionContext:completion:]_block_invoke < libdispatch.dylib`_dispatch_client_callout < libdispatch.dylib`_dispatch_block_invoke_direct < FrontBoardServices`__FBSSERIALQUEUE_IS_CALLING_OUT_TO_A_BLOCK__ < FrontBoardServices`-[FBSMainRunLoopSerialQueue _targetQueue_performNextIfPossible] < FrontBoardServices`-[FBSMainRunLoopSerialQueue _performNextFromRunLoopSource] < CoreFoundation`__CFRUNLOOP_IS_CALLING_OUT_TO_A_SOURCE0_PERFORM_FUNCTION__ < CoreFoundation`__CFRunLoopDoSource0 < CoreFoundation`__CFRunLoopDoSources0 < CoreFoundation`__CFRunLoopRun < CoreFoundation`CFRunLoopRunSpecific < GraphicsServices`GSEventRunModal < UIKitCore`-[UIApplication _run] < UIKitCore`UIApplicationMain < SwiftUI`$s7SwiftUI17KitRendererCommon33_ACC2C5639A7D76F611E170E831FCA491LLys5NeverOyXlXpFAESpySpys4Int8VGSgGXEfU_ < SwiftUI`$s7SwiftUI6runAppys5NeverOxAA0D0RzlF < SwiftUI`$s7SwiftUI3AppPAAE4mainyyFZ < Untitled Project.debug.dylib`$s16Untitled_Project9JarvisAppV5$mainyyFZ < Untitled Project.debug.dylib`__debug_main_executable_dylib_entry_point < 0x1043893d4 < 0x10445ab98
-417.4493 B 727 EventKit`objc_msgSend$preferredAvailableDaemonConnection < EventKit`+[EKDaemonConnection anyAvailableDaemonConnection] < EventKit`+[EKEventStore realAuthorizationStatusForEntityType:] < EventKit`+[EKEventStore authorizationStatusForEntityType:] < Untitled Project.debug.dylib`$s16Untitled_Project10IniziativaC11avvisiFuori12perPreparareSaySS2id_SS5testo10Foundation4DateV6quandoSb7urgentetGSb_tYaFTY0_ < libswift_Concurrency.dylib`_ZN5swift34runJobInEstablishedExecutorContextEPNS_3JobE < libswift_Concurrency.dylib`_ZL17swift_job_runImplPN5swift3JobENS_17SerialExecutorRefE < libdispatch.dylib`_dispatch_main_queue_drain < libdispatch.dylib`_dispatch_main_queue_callback_4CF < CoreFoundation`__CFRUNLOOP_IS_SERVICING_THE_MAIN_DISPATCH_QUEUE__ < CoreFoundation`__CFRunLoopRun < CoreFoundation`CFRunLoopRunSpecific < GraphicsServices`GSEventRunModal < UIKitCore`-[UIApplication _run] < UIKitCore`UIApplicationMain < SwiftUI`$s7SwiftUI17KitRendererCommon33_ACC2C5639A7D76F611E170E831FCA491LLys5NeverOyXlXpFAESpySpys4Int8VGSgGXEfU_ < SwiftUI`$s7SwiftUI6runAppys5NeverOxAA0D0RzlF < SwiftUI`$s7SwiftUI3AppPAAE4mainyyFZ < Untitled Project.debug.dylib`$s16Untitled_Project9JarvisAppV5$mainyyFZ < Untitled Project.debug.dylib`__debug_main_executable_dylib_entry_point < 0x1043893d4 < 0x10445ab98
-422.7672 F 298
-422.8506 F 83
-423.0463 F 196
-423.1748 F 129
-423.2782 F 61
-423.3764 F 72
-423.4506 F 49
-423.6246 F 78
-423.8480 F 59
-424.0308 F 47
-424.5594 F 58
-425.1686 F 68
-425.3967 F 46
-425.7840 F 57
-425.8881 F 49
-426.1580 F 63
-426.2339 F 50
-426.4085 F 58
-426.6096 F 50
-426.9760 F 51
-427.0770 F 46
-427.2040 F 52
-427.3049 F 83
+490.1009 F 59
+490.1708 F 54
+490.8257 F 58
+491.3508 F 47
+491.5287 F 61
+491.8202 F 53
+492.1876 F 51
+492.3630 F 146
+492.4673 F 65
+492.6119 E {"chiusa-ms":-1,"ferma-aprendo-ms":146,"ferma-chiudendo-ms":123,"ok":false,"prova":"ws-corsa","volta":2}
+492.7634 F 195
+492.7633 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
+492.9252 F 58
+493.1219 F 88
+493.2919 F 170
+493.2918 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezWorkshop n1 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
+493.5520 F 101
+493.5940 E {"chiusa-ms":182,"ferma-aprendo-ms":170,"ferma-chiudendo-ms":195,"ok":true,"prova":"ws-corsa","volta":3}
+493.6074 F 55
+493.6074 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezWorkshop n1 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,0
+493.6667 G fascia -1 riceve? accesa true spenta false rett (359.8500000000001, 119.16666666666666, 38.0, 105.18465914023201) dito (2.0, 420.0) dentro false foglio false stato 0
+493.6670 G fascia 1 riceve? accesa false spenta false rett (0.0, 0.0, 0.0, 0.0) dito (2.0, 420.0) dentro false foglio false stato 0
+493.6290 T giu 2.0 420.0 arrivato 493.6681
+493.6741 F 67
+493.7681 F 94
+493.8185 F 50
+493.9620 F 143
+493.9790 T su 330.0 420.0 arrivato 494.0423
+494.0423 M 5
+494.0506 F 89
+494.1378 F 69
+494.2876 F 52
+494.3340 F 46
+494.3903 F 56
+494.5629 F 62
+494.7752 F 57
+494.9205 F 52
+495.0960 F 45
+495.3979 F 71
+496.4514 F 49
