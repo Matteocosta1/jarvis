@@ -1370,6 +1370,7 @@ extension RegistaTocco {
         UserDefaults.standard.set("", forKey: "idVoceCloud")
         VoceDelSignore.impronta = nil
         UserDefaults.standard.set(true, forKey: "voceCloud")                                   // la riga «Voce cloud» c'è solo con la voce del cloud accesa
+        await zitto()                                                                          // EDITH si è annunciata: mentre parla, un comando scritto è un messaggio
         let presa: Bool = g.jarvis.comandoScritto("apri le impostazioni")
         let aperta = await attendi(8) { g.pila.voceDavanti?.sezione.nome == "Impostazioni" }
         await dormi(2)
