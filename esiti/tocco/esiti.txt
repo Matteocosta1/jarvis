@@ -16,3 +16,7 @@
 486.3486 E {"chiusa-ms":109,"ferma-aprendo-ms":163,"ferma-chiudendo-ms":148,"ok":true,"prova":"ws-corsa","volta":1}
 492.6119 E {"chiusa-ms":-1,"ferma-aprendo-ms":146,"ferma-chiudendo-ms":123,"ok":false,"prova":"ws-corsa","volta":2}
 493.5940 E {"chiusa-ms":182,"ferma-aprendo-ms":170,"ferma-chiudendo-ms":195,"ok":true,"prova":"ws-corsa","volta":3}
+501.1905 E {"chiusa-ms":-1,"ferma-aprendo-ms":102,"ferma-chiudendo-ms":143,"ok":false,"prova":"ws-corsa","volta":4}
+503.5911 E {"chiusa-ms":128,"ferma-aprendo-ms":253,"ferma-chiudendo-ms":136,"ok":true,"prova":"ws-corsa","volta":5}
+511.2080 E {"chiusa-ms":-1,"ferma-aprendo-ms":140,"ferma-chiudendo-ms":67,"ok":false,"prova":"ws-corsa","volta":6}
+513.6175 E {"chiusa-ms":142,"ferma-aprendo-ms":241,"ferma-chiudendo-ms":137,"ok":true,"prova":"ws-corsa","volta":7}
