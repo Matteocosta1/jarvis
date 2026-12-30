@@ -1,11 +1,18 @@
-total 9688
-drwxr-xr-x  33 runner  wheel    1056 Dec 30 00:21 .
+total 13456
+drwxr-xr-x  42 runner  wheel    1344 Dec 30 00:22 .
 drwxrwxrwt  17 root    wheel     544 Dec 30 00:08 ..
 -rw-r--r--   1 runner  wheel   14433 Dec 30 00:10 censimento-cielo-altri.json
 -rw-r--r--   1 runner  wheel   17353 Dec 30 00:10 censimento-cielo-miniatura-2.json
 -rw-r--r--   1 runner  wheel   17353 Dec 30 00:10 censimento-cielo-miniatura-stelle.json
 -rw-r--r--   1 runner  wheel   13880 Dec 30 00:10 censimento-cielo-miniatura.json
 -rw-r--r--   1 runner  wheel   17304 Dec 30 00:15 censimento-cielo-venti.json
+-rw-r--r--   1 runner  wheel   15805 Dec 30 00:22 censimento-mail.json
+-rw-r--r--   1 runner  wheel  237095 Dec 30 00:21 foto-alta-aperta.jpg
+-rw-r--r--   1 runner  wheel  237095 Dec 30 00:21 foto-alta-richiamata.jpg
+-rw-r--r--   1 runner  wheel  206401 Dec 30 00:22 foto-alta-riga.jpg
+-rw-r--r--   1 runner  wheel  219382 Dec 30 00:21 foto-alta-via.jpg
+-rw-r--r--   1 runner  wheel  238056 Dec 30 00:21 foto-alta-zoom-fuori.jpg
+-rw-r--r--   1 runner  wheel  238056 Dec 30 00:21 foto-alta-zoom.jpg
 -rw-r--r--   1 runner  wheel  224303 Dec 30 00:18 foto-chat.jpg
 -rw-r--r--   1 runner  wheel   93292 Dec 30 00:10 foto-cielo-14-foto.jpg
 -rw-r--r--   1 runner  wheel  231099 Dec 30 00:10 foto-cielo-14-miniatura-stelle.jpg
@@ -18,6 +25,7 @@ drwxrwxrwt  17 root    wheel     544 Dec 30 00:08 ..
 -rw-r--r--   1 runner  wheel  188507 Dec 30 00:17 foto-cielo-18-dopo-la-scimmia-libera.jpg
 -rw-r--r--   1 runner  wheel  202593 Dec 30 00:18 foto-cielo-18-riaperto.jpg
 -rw-r--r--   1 runner  wheel  189721 Dec 29 23:52 foto-inizio.jpg
+-rw-r--r--   1 runner  wheel  254767 Dec 30 00:22 foto-mail.jpg
 -rw-r--r--   1 runner  wheel   56016 Dec 29 23:54 foto-raggi-campione.jpg
 -rw-r--r--   1 runner  wheel   79719 Dec 29 23:58 foto-raggi-chiuso.jpg
 -rw-r--r--   1 runner  wheel  136969 Dec 29 23:58 foto-raggi-pannello.jpg
@@ -28,7 +36,8 @@ drwxrwxrwt  17 root    wheel     544 Dec 30 00:08 ..
 -rw-r--r--   1 runner  wheel  148889 Dec 29 23:59 foto-sordo-5.jpg
 -rw-r--r--   1 runner  wheel  219382 Dec 30 00:20 foto-tab-alta.jpg
 -rw-r--r--   1 runner  wheel  242519 Dec 30 00:19 foto-tab-bassa.jpg
--rw-r--r--   1 runner  wheel  210232 Dec 30 00:19 foto-tastiera.jpg
+-rw-r--r--   1 runner  wheel  210447 Dec 30 00:22 foto-tastiera.jpg
+-rw-r--r--   1 runner  wheel  199361 Dec 30 00:22 foto-tutte-e-due.jpg
 -rw-r--r--   1 runner  wheel     117 Dec 29 23:47 prove.txt
 -rw-r--r--   1 runner  wheel     739 Dec 30 00:10 robot.log
--rw-r--r--   1 runner  wheel  749204 Dec 30 00:21 spia.log
+-rw-r--r--   1 runner  wheel  818795 Dec 30 00:22 spia.log

@@ -383,3 +383,50 @@
 2077.5214 E {"davanti":"-","dx":14,"dy":0,"fatto":"apri","prova":"tab-alta-tasti","tasto":"apri"}
 2078.3083 E {"aperta":true,"prova":"tab-alta-scorre","punti":37.666666666666664,"x":12}
 2079.0556 E {"aperta":true,"prova":"tab-alta-scorre","punti":40,"x":60}
+2079.8117 E {"aperta":true,"prova":"tab-alta-scorre","punti":39.666666666666664,"x":106}
+2080.5724 E {"aperta":true,"prova":"tab-alta-scorre","punti":39,"x":160}
+2081.3660 E {"aperta":true,"prova":"tab-alta-scorre","punti":0,"x":204}
+2082.1612 I finita tab in 115.2 s, fotogrammi 90323
+2082.1621 I prova tastiera
+2084.1565 E {"fila":[245.5,264.5,283.5,302.5,322,340.83333333333337,357.66666666666663,375.33333333333326],"posto":[236,82,148.99999999999994,34.333333333333329],"prova":"tastiera-dock"}
+2084.6730 E {"i":0,"ingrandita":0,"prova":"tastiera-dock-tocco"}
+2085.4341 E {"i":1,"ingrandita":1,"prova":"tastiera-dock-tocco"}
+2086.2363 E {"i":2,"ingrandita":2,"prova":"tastiera-dock-tocco"}
+2087.0055 E {"i":3,"ingrandita":3,"prova":"tastiera-dock-tocco"}
+2087.7756 E {"i":4,"ingrandita":4,"prova":"tastiera-dock-tocco"}
+2088.5140 E {"i":5,"ingrandita":5,"prova":"tastiera-dock-tocco"}
+2089.3260 E {"i":6,"ingrandita":6,"prova":"tastiera-dock-tocco"}
+2090.1610 E {"i":7,"ingrandita":7,"prova":"tastiera-dock-tocco"}
+2090.9793 I finita tastiera in 8.8 s, fotogrammi 90543
+2090.9803 I prova alta
+2092.5254 E {"fascia":[0,0,0,0],"prova":"alta-misure","tab":[176,123.33333333333333,212,146],"tasti":[316,149.33333333333331,64,16]}
+2095.1436 E {"fascia":[359.85000000000008,119.16666666666666,38,105.18465914023201],"prova":"alta-swipe","tornata":true,"via":true,"y":34}
+2097.5226 E {"fascia":[359.85000000000008,119.16666666666666,38,105.18465914023201],"prova":"alta-swipe","tornata":true,"via":true,"y":60}
+2099.9823 E {"fascia":[359.85000000000008,119.16666666666666,38,105.18465914023201],"prova":"alta-swipe","tornata":true,"via":true,"y":84}
+2102.2669 E {"aperta":true,"davanti":"-","presi":"","prova":"alta-zoom","scala":1.5,"unoFuori":false}
+2104.5694 E {"aperta":true,"davanti":"-","presi":"","prova":"alta-zoom","scala":1.5,"unoFuori":true}
+2107.0606 E {"aperta":true,"davanti":"Meteo","presi":"tick","prova":"alta-riga"}
+2108.6892 I finita alta in 17.7 s, fotogrammi 91324
+2108.6895 I prova tastiera
+2110.4407 E {"fila":[245.5,264.5,283.5,302.5,322,340.83333333333337,357.66666666666663,375.33333333333326],"posto":[236,82,148.99999999999994,34.333333333333329],"prova":"tastiera-dock"}
+2110.8252 E {"i":0,"ingrandita":0,"prova":"tastiera-dock-tocco"}
+2111.5175 E {"i":1,"ingrandita":1,"prova":"tastiera-dock-tocco"}
+2112.2190 E {"i":2,"ingrandita":2,"prova":"tastiera-dock-tocco"}
+2112.9647 E {"i":3,"ingrandita":3,"prova":"tastiera-dock-tocco"}
+2113.6945 E {"i":4,"ingrandita":4,"prova":"tastiera-dock-tocco"}
+2114.4861 E {"i":5,"ingrandita":5,"prova":"tastiera-dock-tocco"}
+2115.2238 E {"i":6,"ingrandita":6,"prova":"tastiera-dock-tocco"}
+2115.9631 E {"i":7,"ingrandita":7,"prova":"tastiera-dock-tocco"}
+2116.7837 I finita tastiera in 8.1 s, fotogrammi 91537
+2116.7841 I prova mail
+2124.6723 E {"conClick":0,"dove":"Apri Mail","fatto":"apre message","leggeri":1,"prova":"tocco-leggero","rett":[201.5,850,175.69999999999999,48]}
+2126.5422 E {"conClick":0,"dove":"Apri Mail","fatto":"apre message","leggeri":1,"prova":"tocco-leggero","rett":[201.5,850,175.69999999999999,48]}
+2130.9471 E {"bassa":[84,454.5,44,11],"prova":"misure-alta","tab":[176,123.33333333333333,212,146],"tasti":[316,149.33333333333331,64,16]}
+2132.6290 E {"conClick":0,"dx":0,"fatto":"apri","leggeri":1,"prova":"tasti-alta","tasto":"apri"}
+2134.2688 E {"conClick":0,"dx":-11,"fatto":"apri","leggeri":1,"prova":"tasti-alta","tasto":"apri"}
+2135.9297 E {"conClick":0,"dx":11,"fatto":"apri","leggeri":1,"prova":"tasti-alta","tasto":"apri"}
+2137.5453 E {"conClick":0,"dx":0,"fatto":"riduci","leggeri":1,"prova":"tasti-alta","tasto":"riduci"}
+2139.2540 E {"conClick":0,"dx":-11,"fatto":"riduci","leggeri":1,"prova":"tasti-alta","tasto":"riduci"}
+2140.8770 E {"conClick":0,"dx":11,"fatto":"riduci","leggeri":1,"prova":"tasti-alta","tasto":"riduci"}
+2142.4211 E {"conClick":0,"dx":0,"fatto":"chiudi","leggeri":0,"prova":"tasti-alta","tasto":"chiudi"}
+2144.9408 E {"conClick":0,"dx":-11,"fatto":"chiudi","leggeri":0,"prova":"tasti-alta","tasto":"chiudi"}
