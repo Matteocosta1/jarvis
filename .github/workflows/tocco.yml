@@ -270,7 +270,7 @@ jobs:
           set -o pipefail
           # il compilatore più vecchio si arrende prima sulle espressioni lunghe: gli si dà più spazio
           echo 'let a = 1' > /tmp/solo.swift; LARGO=""
-          for f in "-Xfrontend -solver-memory-threshold -Xfrontend 6000000000" "-Xfrontend -solver-scope-threshold=100000000" "-Xfrontend -solver-trail-threshold=6400000000"; do
+          for f in "-Xfrontend -solver-memory-threshold -Xfrontend 4200000000" "-Xfrontend -solver-scope-threshold=100000000" "-Xfrontend -solver-trail-threshold=4200000000"; do
             xcrun -sdk iphonesimulator swiftc -target arm64-apple-ios17.6-simulator $f -typecheck /tmp/solo.swift > /dev/null 2>&1 && LARGO="$LARGO $f"
           done
           echo "opzioni in più:$LARGO"
