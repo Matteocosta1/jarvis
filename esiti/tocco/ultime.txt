@@ -1,40 +1,40 @@
-1029.9506 F 50
-1030.0172 F 48
-1030.0672 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezMeteo n1 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,0
-1030.5405 F 57
-1030.5405 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
-1032.2344 F 100
-1032.2344 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezOcchi n1 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
-1032.2839 F 49
-1032.3341 F 50
-1032.3839 F 50
-1032.4783 F 61
-1032.5505 F 72
-1032.6506 F 100
-1032.7505 F 100
-1032.7505 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezOcchi n1 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,0
-1032.9007 F 150
-1032.9844 F 84
-1033.3006 F 50
-1033.4948 E {"a-mano":true,"agganciato":"Orione","apertura-ms":537,"bussola":false,"dalla-frase-ms":856,"frase":"guarda il cielo","ok":true,"presa":true,"prova":"cielo-pagine-apre"}
-1033.5140 V [seguito] Orione, Sir. Le tre stelle in fila sono la sua cintura.
-1033.5878 F 54
-1034.0568 G fascia -1 riceve? accesa true spenta false rett (359.8500000000001, 119.16666666666666, 38.0, 105.18465914023201) dito (196.0, 786.0) dentro false foglio false stato 0
-1034.0570 G fascia 1 riceve? accesa false spenta false rett (0.0, 0.0, 0.0, 0.0) dito (196.0, 786.0) dentro false foglio false stato 0
-1034.0484 T giu 196.0 786.0 arrivato 1034.0583
-1034.1936 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezOcchi n1 navtira bor0.00 P0.00 riv0.00 ks0 si0 fa105,0
-1034.2955 F 58
-1034.3917 F 96
-1034.4876 F 96
-1034.4984 T su 196.0 752.0 arrivato 1034.5194
-1034.5195 M 14
-1034.5339 F 46
-1034.6005 F 67
-1034.6839 F 65
-1034.7839 F 65
-1034.8839 F 74
-1034.9673 F 50
-1035.0508 F 64
-1035.1006 F 50
-1035.1006 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezOcchi n1 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,0
-1035.5091 E {"cielo":"normale · la stessa · tab 00","cielo-girato":0,"fermo-max-ms":96,"fermo-meteo-ms":89,"meteo":"normale · la stessa · tab 00","mossa":"su, poco","ok":true,"prova":"cielo-pagine","un-altra-dietro":false}
+1092.4315 F 53
+1092.5173 F 50
+1092.6007 F 50
+1092.9892 G fascia -1 riceve? accesa true spenta false rett (359.8500000000001, 119.16666666666666, 38.0, 105.18465914023201) dito (280.0, 480.0) dentro false foglio false stato 0
+1092.9894 G fascia 1 riceve? accesa false spenta false rett (0.0, 0.0, 0.0, 0.0) dito (280.0, 480.0) dentro false foglio false stato 0
+1092.9640 T giu 280.0 480.0 arrivato 1092.9911
+1092.9919 F 58
+1093.0488 F 57
+1093.0973 T su 120.0 480.0 arrivato 1093.1180
+1093.1181 M 4
+1093.4005 F 99
+1093.4005 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 navnormale bor0.00 P1.00 riv0.00 ks0 si0 fa105,230
+1093.4506 F 50
+1093.5172 F 47
+1093.7173 F 67
+1094.7228 F 97
+1094.7228 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezOcchi n1 navnormale bor0.00 P1.00 riv0.00 ks0 si0 fa105,230
+1094.8005 F 78
+1094.8672 F 50
+1095.0577 F 83
+1095.1506 F 50
+1095.2006 F 50
+1095.2005 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezOcchi n1 navnormale bor0.00 P1.00 riv0.00 ks0 si0 fa105,0
+1095.2507 F 50
+1095.3006 F 50
+1095.4016 F 101
+1095.4513 F 50
+1095.5339 F 48
+1095.5840 F 50
+1095.7839 F 50
+1096.0977 F 47
+1096.4543 F 70
+1096.5448 F 90
+1096.6232 G fascia -1 riceve? accesa true spenta false rett (359.8500000000001, 119.16666666666666, 38.0, 105.18465914023201) dito (359.66666666666663, 81.0) dentro false foglio false stato 0
+1096.6233 G fascia 1 riceve? accesa false spenta false rett (0.0, 0.0, 0.0, 0.0) dito (359.66666666666663, 81.0) dentro false foglio false stato 0
+1096.6031 T giu 359.7 81.0 arrivato 1096.6246
+1096.6698 T su 359.7 81.0 arrivato 1096.6843
+1096.6844 M 0
+1096.6851 P tick
+1096.8005 F 91
