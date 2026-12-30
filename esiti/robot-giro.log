@@ -1,0 +1,45 @@
+Command line invocation:
+    /Applications/Xcode_26.3.app/Contents/Developer/usr/bin/xcodebuild test-without-building -project robot/Dito.xcodeproj -scheme Dito -destination id=8BD47ADA-F62E-49DF-AE4C-309C1E4CC260 -derivedDataPath ddRobot
+
+--- xcodebuild: WARNING: Using the first of multiple matching destinations:
+{ platform:iOS Simulator, arch:arm64, id:8BD47ADA-F62E-49DF-AE4C-309C1E4CC260, OS:18.6, name:Tocco }
+{ platform:iOS Simulator, arch:x86_64, id:8BD47ADA-F62E-49DF-AE4C-309C1E4CC260, OS:18.6, name:Tocco }
+2026-12-30 01:17:49.915469+0000 Dito-Runner[6390:22696] [Default] Running tests...
+2026-12-30 01:17:50.006943+0000 Dito-Runner[6390:23273] [General] Failed to send CA Event for app launch measurements for ca_event_type: 0 event_name: com.apple.app_launch_measurement.FirstFramePresentationMetric
+2026-12-30 01:17:50.050927+0000 Dito-Runner[6390:23281] [General] Failed to send CA Event for app launch measurements for ca_event_type: 1 event_name: com.apple.app_launch_measurement.ExtendedLaunchMetrics
+    t =      nans Interface orientation changed to Portrait
+Test Suite 'All tests' started at 2026-12-30 01:17:56.882.
+Test Suite 'Dito.xctest' started at 2026-12-30 01:17:56.885.
+Test Suite 'DitoRobot' started at 2026-12-30 01:17:56.885.
+Test Case '-[DitoRobot testRobot]' started.
+    t =     0.00s Start Test at 2026-12-30 01:17:56.887
+    t =     0.61s Set Up
+    t =     0.84s Open it.discosizer.jarvis
+    t =     0.84s     Launch it.discosizer.jarvis
+    t =     1.60s         Setting up automation session
+    t =    10.25s Waiting 1.5s for Alert (First Match) to exist
+    t =    11.28s     Checking `Expect predicate `existsNoRetry == 1` for object Alert (First Match)`
+    t =    11.28s         Checking existence of `Alert (First Match)`
+    t =    11.45s Find the Alert (First Match)
+    t =    12.77s Waiting 0.8s for Alert (First Match) to exist
+    t =    13.58s     Checking existence of `Alert (First Match)`
+    t =    13.66s Collecting debug information to assist test failure triage
+    t =    13.66s     Requesting snapshot of accessibility hierarchy for app with pid 1374
+    t =    49.27s Tear Down
+Test Case '-[DitoRobot testRobot]' passed (50.432 seconds).
+Test Suite 'DitoRobot' passed at 2026-12-30 01:18:47.319.
+	 Executed 1 test, with 0 failures (0 unexpected) in 50.432 (50.434) seconds
+Test Suite 'Dito.xctest' passed at 2026-12-30 01:18:47.319.
+	 Executed 1 test, with 0 failures (0 unexpected) in 50.432 (50.434) seconds
+Test Suite 'All tests' passed at 2026-12-30 01:18:47.320.
+	 Executed 1 test, with 0 failures (0 unexpected) in 50.432 (50.438) seconds
+2026-12-30 01:18:48.365 xcodebuild[5779:20909] [MT] IDETestOperationsObserverDebug: 66.887 elapsed -- Testing started completed.
+2026-12-30 01:18:48.405 xcodebuild[5779:20909] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-30 01:18:48.405 xcodebuild[5779:20909] [MT] IDETestOperationsObserverDebug: 66.887 sec, +66.887 sec -- end
+
+Test session results, code coverage, and logs:
+	/Users/runner/work/jarvis/jarvis/ddRobot/Logs/Test/Test-Dito-2026.12.30_01-17-33-+0000.xcresult
+
+** TEST EXECUTE SUCCEEDED **
+
+Testing started
