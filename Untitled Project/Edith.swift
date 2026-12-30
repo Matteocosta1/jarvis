@@ -28,7 +28,7 @@ struct VistaEdith: View {
     @FocusState private var campoAttivo: String?
 
     var body: some View {
-        CorniceScheda(titolo: "EDITH", sottotitolo: "Sistema di Difesa e Riconoscimento", icona: "eyeglasses", tinta: tinta) {
+        CorniceScheda(titolo: "EDITH", sottotitolo: "Difesa e Riconoscimento", icona: "eyeglasses", tinta: tinta) {
             // 9 nov (build 19, il signore: «falli tutti J»): in testa l'ologramma con le prove OCCHIALI, DRONI, SCUDO (i nove controlli;
             // toccato due volte, un controllo col campo scritto parte, come il suo tasto)
             OlogrammaEdithProve(dati: DatiEdithOlo(controlli: controlliOlo, avvia: { esegui($0) })).corniceOlo(tinta)
