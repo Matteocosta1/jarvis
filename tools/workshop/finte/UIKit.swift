@@ -49,3 +49,6 @@ extension UIResponder { public var isFirstResponder: Bool { false } }
 extension UIView { public var subviews: [UIView] { [] } }
 @MainActor public protocol UITextInputTraits: NSObjectProtocol {}
 @MainActor public protocol UIKeyInput: UITextInputTraits { func insertText(_ text: String); var hasText: Bool { get } }
+extension UIResponder { public static let keyboardDidShowNotification = Notification.Name("a"), keyboardDidChangeFrameNotification = Notification.Name("b"), keyboardDidHideNotification = Notification.Name("c"); public static let keyboardFrameEndUserInfoKey = "k"; @discardableResult public func resignFirstResponder() -> Bool { false } }
+extension NSValue { public var cgRectValue: CGRect { .zero } }
+extension UIApplication { @discardableResult public func sendAction(_ a: Selector, to: Any?, from: Any?, for e: UIEvent?) -> Bool { false } }

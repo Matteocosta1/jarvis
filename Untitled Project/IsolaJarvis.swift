@@ -289,7 +289,10 @@ enum IsolaJarvis {
                                             fase: passi.first(where: { $0.stato == "fa" })?.testo ?? "CAPISCO", segno: p.tipo, male: false,
                                             passi: passi.map { AttivitaJarvis.PassoIsola(t: $0.testo, s: $0.stato) })
         let vecchia = Date().addingTimeInterval(480)
-        guard let a = try? Activity.request(attributes: AttivitaJarvis(meta: p.id), content: ActivityContent(state: s, staleDate: vecchia), pushType: .token) else { return }
+        // banco: sull'iPhone virtuale l'app non è firmata e il gettone delle notifiche può mancare: l'isola si prova lo stesso
+        let conGettone = try? Activity.request(attributes: AttivitaJarvis(meta: p.id), content: ActivityContent(state: s, staleDate: vecchia), pushType: .token)
+        RegistaTocco.condiviso.segna("I", "isola del Workshop: " + (conGettone == nil ? "senza gettone" : "col gettone"))
+        guard let a = conGettone ?? (try? Activity.request(attributes: AttivitaJarvis(meta: p.id), content: ActivityContent(state: s, staleDate: vecchia), pushType: nil)) else { return }
         let id = p.id
         gettoneWorkshop = Task {
             for await dati in a.pushTokenUpdates {

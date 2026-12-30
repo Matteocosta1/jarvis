@@ -165,6 +165,26 @@ nonisolated final class FintoWorkshop: URLProtocol, @unchecked Sendable {
 
 private struct Pezzo { let tipo: Int, nome: String, rett: CGRect }
 
+/// Dove comincia la tastiera di iOS (infinito: chiusa).
+private final class TastieraIOS {
+    static let sola = TastieraIOS()
+    private(set) var alto: CGFloat = .infinity
+    private var segni: [any NSObjectProtocol] = []
+    func guarda() {
+        guard segni.isEmpty else { return }
+        for n in [UIResponder.keyboardDidShowNotification, UIResponder.keyboardDidChangeFrameNotification, UIResponder.keyboardDidHideNotification] {
+            segni.append(NotificationCenter.default.addObserver(forName: n, object: nil, queue: .main) { q in
+                let r = (q.userInfo?[UIResponder.keyboardFrameEndUserInfoKey] as? NSValue)?.cgRectValue, chiusa = q.name == UIResponder.keyboardDidHideNotification
+                MainActor.assumeIsolated {
+                    let sotto = FasciaAlta.finestra?.bounds.height ?? 852
+                    TastieraIOS.sola.alto = chiusa || r == nil || (r?.minY ?? 0) >= sotto - 4 ? .infinity : (r?.minY ?? .infinity)
+                }
+            })
+        }
+    }
+    static func chiudi() { UIApplication.shared.sendAction(#selector(UIResponder.resignFirstResponder), to: nil, from: nil, for: nil) }
+}
+
 extension RegistaTocco {
     private func attendi(_ massimo: Double, _ f: () -> Bool) async -> Double? {
         let t0 = CACurrentMediaTime()
@@ -207,6 +227,14 @@ extension RegistaTocco {
     private func premi(_ nome: String, inizio: Bool = false, tasto: Bool = true, scorri: Bool = false, _ prova: String) async -> Bool {
         for giro in 0..<(scorri ? 7 : 2) {
             let v = await censisci("ws")
+            let alto = TastieraIOS.sola.alto
+            if let r = trova(v, nome, inizio: inizio, tasto: tasto), r.midY >= alto {
+                esito("ws-tocco", ["ok": false, "tasto": nome, "prova": prova, "perché": "sta sotto la tastiera", "dove": "\(Int(r.minX)),\(Int(r.minY)) \(Int(r.width))×\(Int(r.height))", "tastiera": Int(alto)])
+                await foto("coperto-" + prova)
+                TastieraIOS.chiudi()
+                await dormi(0.8)
+                continue
+            }
             if let r = trova(v, nome, inizio: inizio, tasto: tasto), r.midY > 110, r.midY < schermo.height - 24 {
                 Self.fermoMax = 0
                 await tocco(centro(r))
@@ -224,6 +252,7 @@ extension RegistaTocco {
         return false
     }
     private func inCima() async {
+        if TastieraIOS.sola.alto < 9999 { segna("R", "la tastiera era ancora aperta"); TastieraIOS.chiudi(); await dormi(0.8) }
         for _ in 0..<3 { await dita([Self.strada(CGPoint(x: 370, y: 260), CGPoint(x: 370, y: 700), durata: 0.16)]); await dormi(0.3) }
         await dormi(0.4)
     }
@@ -291,6 +320,7 @@ extension RegistaTocco {
     func provaWorkshop(_ quale: String) async {
         guard let g = ganci else { return }
         FintoWorkshop.parti()
+        TastieraIOS.sola.guarda()
         esito("ws-racconto", ["ok": FintoWorkshop.quanteScene() == 9, "scene": FintoWorkshop.quanteScene()])
         UserDefaults.standard.set(0, forKey: SezioneOlo.app.chiave)
         guard await apriWorkshop("prima") else { await foto("non-si-apre"); return }
@@ -308,8 +338,16 @@ extension RegistaTocco {
         await foto("a2-scritta")
         var v = await censisci("ws-scritta")
         esito("ws-capito", ["ok": scritto && ce(v, "CAPITO APP"), "scritto": scritto])
+        for n in ["Crea", "Detta", "Stanotte"] {
+            let r = trova(v, n)
+            esito("ws-sopra-tastiera", ["ok": r.map { $0.maxY <= TastieraIOS.sola.alto && $0.minY > 100 } ?? false, "tasto": n, "sotto": r.map { Int($0.maxY) } ?? -1, "tastiera": TastieraIOS.sola.alto.isFinite ? Int(TastieraIOS.sola.alto) : -1])
+        }
         _ = await premi("Crea", scorri: true, "crea")
         esito("ws-richiesta", ["ok": FintoWorkshop.chieste("crea").count == 1, "crea": "\(FintoWorkshop.chieste("crea").first ?? [:])"])
+        await dormi(0.6)
+        await foto("a3-dopo-crea")
+        v = await censisci("ws-dopo-crea")
+        esito("ws-riquadro-in-vista", ["ok": ce(v, "Ci lavoro, Sir") && ce(v, "Passo: ") && !(TastieraIOS.sola.alto < 9999)])
         await inCima()
         UserDefaults.standard.set(1, forKey: SezioneOlo.app.chiave)                  // FUCINA davanti mentre lavora
         let passi = await segui("magazzino", "b", massimo: 60)
@@ -356,6 +394,9 @@ extension RegistaTocco {
         let scritta = await batti("fondo chiaro")
         await dormi(0.4)
         await foto("d1-modifica")
+        v = await censisci("ws-applica")
+        let ap = trova(v, "Applica")
+        esito("ws-sopra-tastiera", ["ok": ap.map { $0.maxY <= TastieraIOS.sola.alto } ?? false, "tasto": "Applica", "sotto": ap.map { Int($0.maxY) } ?? -1, "tastiera": TastieraIOS.sola.alto.isFinite ? Int(TastieraIOS.sola.alto) : -1])
         _ = await premi("Applica", "applica")
         _ = await attendi(4) { self.progetto("magazzino")?.lavora != nil }
         await dormi(1.2)
@@ -502,6 +543,23 @@ extension RegistaTocco {
         await inCima()
         await foto("g-spenta")
         esito("ws-spenta", ["ok": ce(await censisci("ws-spenta"), "Denim è spenta, Sir")])
+        // lo swipe sulla riga: JARVIS chiede, CONFERMA la toglie
+        for _ in 0..<5 {
+            if let r = trova(await censisci("ws-mostra"), "Mostra", tasto: false), r.midY > 130, r.midY < 760 {
+                await dita([Self.strada(CGPoint(x: 330, y: r.midY), CGPoint(x: 110, y: r.midY), durata: 0.25)])
+                break
+            }
+            await dita([Self.strada(CGPoint(x: 370, y: 640), CGPoint(x: 370, y: 400), durata: 0.35, fermo: (0.02, 0.3))])
+            await dormi(0.5)
+        }
+        await dormi(1.1)
+        await foto("g-elimina")
+        v = await censisci("ws-elimina")
+        let chiesta: Bool = ce(v, "Elimino «Mostra», Sir?")
+        if trova(v, "Conferma: elimina Mostra") == nil { _ = await premi("Elimina Mostra", "elimina") }
+        _ = await premi("Conferma: elimina Mostra", "conferma")
+        let tolta = await attendi(4) { self.progetto("mostra") == nil }
+        esito("ws-elimina", ["ok": chiesta && tolta != nil && FintoWorkshop.chieste("elimina").count == 1, "chiesta": chiesta, "tolta": tolta != nil])
         esito("ws-mai", ["ok": !robotMuto, "errori": OfficinaApp.condivisa.errore ?? "-", "chieste": FintoWorkshop.chieste("elenco").count])
         await chiudiWorkshop()
         esito("ws-chiuso", ["ok": g.pila.voceDavanti == nil && AppAperta.torna == nil, "davanti": g.pila.voceDavanti?.sezione.nome ?? "-"])
