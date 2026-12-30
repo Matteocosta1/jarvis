@@ -1,12 +1,13 @@
-total 4272
-drwxr-xr-x  21 runner  wheel     672 Dec 30 00:51 .
+total 4416
+drwxr-xr-x  22 runner  wheel     704 Dec 30 00:52 .
 drwxrwxrwt  19 root    wheel     608 Dec 30 00:44 ..
 -rw-r--r--   1 runner  wheel   14180 Dec 30 00:47 censimento-cielo-altri.json
 -rw-r--r--   1 runner  wheel   17948 Dec 30 00:46 censimento-cielo-miniatura-2.json
 -rw-r--r--   1 runner  wheel   17948 Dec 30 00:46 censimento-cielo-miniatura-stelle.json
 -rw-r--r--   1 runner  wheel   14475 Dec 30 00:46 censimento-cielo-miniatura.json
--rw-r--r--   1 runner  wheel   14866 Dec 30 00:51 censimento-cielo-venti.json
+-rw-r--r--   1 runner  wheel   17292 Dec 30 00:51 censimento-cielo-venti.json
 -rw-r--r--   1 runner  wheel   21797 Dec 30 00:46 censimento-strade.json
+-rw-r--r--   1 runner  wheel     113 Dec 30 00:52 cmd-160.json
 -rw-r--r--   1 runner  wheel    1599 Dec 30 00:45 controllo-blocchi.txt
 -rw-r--r--   1 runner  wheel   91710 Dec 30 00:46 foto-cielo-14-foto.jpg
 -rw-r--r--   1 runner  wheel  229916 Dec 30 00:46 foto-cielo-14-miniatura-stelle.jpg
@@ -19,4 +20,4 @@ drwxrwxrwt  19 root    wheel     608 Dec 30 00:44 ..
 -rw-r--r--   1 runner  wheel  189487 Dec 30 00:45 foto-inizio.jpg
 -rw-r--r--   1 runner  wheel      21 Dec 30 00:45 prove.txt
 -rw-r--r--   1 runner  wheel     779 Dec 30 00:46 robot.log
--rw-r--r--   1 runner  wheel  158852 Dec 30 00:51 spia.log
+-rw-r--r--   1 runner  wheel  203285 Dec 30 00:52 spia.log
