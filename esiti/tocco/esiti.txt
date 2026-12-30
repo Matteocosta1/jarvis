@@ -30,3 +30,9 @@
 1661.6895 E {"lavora":false,"ok":false,"prova":"ws-riprova"}
 1668.2424 E {"ok":false,"perché":"non lo trovo","prova":"ws-tocco","tasto":"Modifica"}
 1678.2920 E {"ok":false,"perché":"non lo trovo","prova":"ws-tocco","tasto":"Applica"}
+1685.1804 E {"ok":false,"prova":"ws-modifica-parte"}
+1694.1181 E {"ok":false,"prova":"ws-foglio-chiuso","sotto":"-"}
+1721.9092 E {"ok":false,"prova":"ws-modificata","versione":0}
+1726.8811 E {"ok":false,"perché":"non lo trovo","prova":"ws-tocco","tasto":"Modifica"}
+1736.2096 E {"ok":false,"perché":"non lo trovo","prova":"ws-tocco","tasto":"Applica"}
+1766.8613 E {"ok":false,"prova":"ws-resta","versione":0}
