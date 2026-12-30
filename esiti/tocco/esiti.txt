@@ -36,3 +36,10 @@
 1726.8811 E {"ok":false,"perché":"non lo trovo","prova":"ws-tocco","tasto":"Modifica"}
 1736.2096 E {"ok":false,"perché":"non lo trovo","prova":"ws-tocco","tasto":"Applica"}
 1766.8613 E {"ok":false,"prova":"ws-resta","versione":0}
+1775.1583 E {"ok":false,"perché":"non lo trovo","prova":"ws-tocco","tasto":"Versioni"}
+1777.3902 E {"ok":false,"prova":"ws-versioni"}
+1780.0790 E {"ok":false,"perché":"non lo trovo","prova":"ws-tocco","tasto":"Pubblica"}
+1781.3446 E {"ok":false,"prova":"ws-pubblica-dati"}
+1784.2293 E {"ok":false,"perché":"non lo trovo","prova":"ws-tocco","tasto":"Torna al Workshop"}
+1784.7566 E {"ok":true,"prova":"ws-indietro"}
+1848.7736 E {"ferma-ms":1049,"lavoro":"e","ok":false,"passi":[],"prova":"ws-segui","secondi":60}
