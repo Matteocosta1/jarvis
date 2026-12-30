@@ -1,7 +1,12 @@
-total 64
-drwxr-xr-x   6 runner  wheel    192 Dec 30 13:30 .
-drwxrwxrwt  17 root    wheel    544 Dec 30 13:29 ..
--rw-r--r--   1 runner  wheel     12 Dec 30 13:30 cmd-1.json
--rw-r--r--   1 runner  wheel     39 Dec 30 13:26 prove.txt
--rw-r--r--   1 runner  wheel    520 Dec 30 13:30 robot.log
--rw-r--r--   1 runner  wheel  17752 Dec 30 13:30 spia.log
+total 2896
+drwxr-xr-x  11 runner  wheel     352 Dec 30 13:31 .
+drwxrwxrwt  17 root    wheel     544 Dec 30 13:29 ..
+-rw-r--r--   1 runner  wheel  189713 Dec 30 13:31 foto-inizio.jpg
+-rw-r--r--   1 runner  wheel  246438 Dec 30 13:31 foto-ws-a1-elenco.jpg
+-rw-r--r--   1 runner  wheel  244910 Dec 30 13:31 foto-ws-isola-codice-aperta.jpg
+-rw-r--r--   1 runner  wheel  244910 Dec 30 13:31 foto-ws-isola-codice-piccola.jpg
+-rw-r--r--   1 runner  wheel  244910 Dec 30 13:31 foto-ws-isola-correggo-aperta.jpg
+-rw-r--r--   1 runner  wheel  244910 Dec 30 13:31 foto-ws-isola-correggo-piccola.jpg
+-rw-r--r--   1 runner  wheel      39 Dec 30 13:26 prove.txt
+-rw-r--r--   1 runner  wheel     610 Dec 30 13:30 robot.log
+-rw-r--r--   1 runner  wheel   47859 Dec 30 13:32 spia.log
