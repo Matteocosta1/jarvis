@@ -1,0 +1,40 @@
+1388.0920 G fascia -1 riceve? accesa true spenta false rett (359.8500000000001, 119.16666666666666, 38.0, 105.18465914023201) dito (330.0, 600.0) dentro false foglio false stato 0
+1388.0921 G fascia 1 riceve? accesa false spenta false rett (0.0, 0.0, 0.0, 0.0) dito (330.0, 600.0) dentro false foglio false stato 0
+1388.0383 T giu 330.0 600.0 arrivato 1388.0927
+1388.1356 F 100
+1388.8550 T su 330.0 380.0 arrivato 1388.8676
+1388.8677 M 28
+1389.6767 F 50
+1389.7605 G fascia -1 riceve? accesa true spenta false rett (359.8500000000001, 119.16666666666666, 38.0, 105.18465914023201) dito (330.0, 600.0) dentro false foglio false stato 0
+1389.7606 G fascia 1 riceve? accesa false spenta false rett (0.0, 0.0, 0.0, 0.0) dito (330.0, 600.0) dentro false foglio false stato 0
+1389.7189 T giu 330.0 600.0 arrivato 1389.7612
+1389.8005 F 82
+1390.5356 T su 330.0 380.0 arrivato 1390.5510
+1390.5510 M 29
+1391.3066 F 56
+1391.3824 F 76
+1391.4861 G fascia -1 riceve? accesa true spenta false rett (359.8500000000001, 119.16666666666666, 38.0, 105.18465914023201) dito (330.0, 600.0) dentro false foglio false stato 0
+1391.4862 G fascia 1 riceve? accesa false spenta false rett (0.0, 0.0, 0.0, 0.0) dito (330.0, 600.0) dentro false foglio false stato 0
+1391.4380 T giu 330.0 600.0 arrivato 1391.4867
+1391.5339 F 98
+1392.2547 T su 330.0 380.0 arrivato 1392.2679
+1392.2680 M 28
+1393.0365 F 53
+1393.1027 F 66
+1393.2136 G fascia -1 riceve? accesa true spenta false rett (359.8500000000001, 119.16666666666666, 38.0, 105.18465914023201) dito (330.0, 600.0) dentro false foglio false stato 0
+1393.2137 G fascia 1 riceve? accesa false spenta false rett (0.0, 0.0, 0.0, 0.0) dito (330.0, 600.0) dentro false foglio false stato 0
+1393.1584 T giu 330.0 600.0 arrivato 1393.2141
+1393.2165 F 66
+1393.2698 F 53
+1393.9751 T su 330.0 380.0 arrivato 1393.9846
+1393.9846 M 28
+1394.8172 F 67
+1394.9172 F 82
+1395.0177 G fascia -1 riceve? accesa true spenta false rett (359.8500000000001, 119.16666666666666, 38.0, 105.18465914023201) dito (330.0, 600.0) dentro false foglio false stato 0
+1395.0180 G fascia 1 riceve? accesa false spenta false rett (0.0, 0.0, 0.0, 0.0) dito (330.0, 600.0) dentro false foglio false stato 0
+1394.9520 T giu 330.0 600.0 arrivato 1395.0190
+1395.0260 F 75
+1395.0840 F 58
+1395.7687 T su 330.0 380.0 arrivato 1395.7843
+1395.7843 M 26
+1396.5629 F 62
