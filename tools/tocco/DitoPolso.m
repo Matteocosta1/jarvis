@@ -63,10 +63,18 @@ static int neutralizza(void) {
             if (!aspetta(@"fatto.txt", 40)) { segna([NSString stringWithFormat:@"%@: la schermata non si è aperta (ferma)", riga]); foto([NSString stringWithFormat:@"%02ld-%@-ferma", (long)n, c[0]]); [app terminate]; continue; }
             NSString *aperta = leggi(@"fatto.txt");
             XCUIElement *e = [[app descendantsMatchingType:XCUIElementTypeAny] matchingPredicate:[NSPredicate predicateWithFormat:@"label BEGINSWITH[c] %@ AND elementType != %d", c[1], XCUIElementTypeStaticText]].firstMatch;
-            NSInteger giri = 0;
-            while (!(e.exists && e.isHittable) && giri < 16) { [app swipeUp]; giri++; }
-            if (!e.exists) { segna([NSString stringWithFormat:@"%@: non trovo «%@» dopo %ld scorrimenti", riga, c[1], (long)giri]); foto([NSString stringWithFormat:@"%02ld-%@-non-trovata", (long)n, c[0]]); [app terminate]; continue; }
-            CGRect r = e.frame;
+            NSInteger giri = 0; CGRect r = CGRectZero; BOOL trovata = NO;
+            CGFloat alto = app.frame.size.height;
+            // si scorre a passi corti, e se la riga è già passata si torna indietro
+            while (giri < 26 && app.state == XCUIApplicationStateRunningForeground) {
+                BOOL ce = e.exists; r = ce ? e.frame : CGRectZero;
+                if (ce && CGRectGetMidY(r) > 62 && CGRectGetMidY(r) < alto - 22) { trovata = YES; break; }
+                BOOL indietro = ce && CGRectGetMidY(r) <= 62;
+                XCUICoordinate *da = [app coordinateWithNormalizedOffset:CGVectorMake(0.5, indietro ? 0.5 : 0.78)], *fino = [app coordinateWithNormalizedOffset:CGVectorMake(0.5, indietro ? 0.72 : 0.5)];
+                [da pressForDuration:0.05 thenDragToCoordinate:fino];
+                [NSThread sleepForTimeInterval:0.7]; giri++;
+            }
+            if (!trovata) { segna([NSString stringWithFormat:@"%@: non trovo «%@» dopo %ld scorrimenti, app in stato %ld", riga, c[1], (long)giri, (long)app.state]); foto([NSString stringWithFormat:@"%02ld-%@-non-trovata", (long)n, c[0]]); [app terminate]; continue; }
             [@"via" writeToFile:[kDove stringByAppendingPathComponent:@"azzera.txt"] atomically:YES encoding:NSUTF8StringEncoding error:nil];
             [NSThread sleepForTimeInterval:0.5];
             // il tocco a coordinate non aspetta che l'app si calmi (qui dentro qualcosa si muove sempre)

@@ -18,9 +18,10 @@ xcrun simctl location "$W" set 45.4642,9.19 2>&1 | tail -1
 xcodebuild test-without-building -project robotPolso/DitoPolso.xcodeproj -scheme DitoPolso -destination "id=$W" -derivedDataPath ddPolso > "$E/robot-prova.log" 2>&1 & P=$!
 FINE=$(( $(date +%s) + 1800 ))
 while kill -0 $P 2>/dev/null && [ "$(date +%s)" -lt "$FINE" ]; do
-  if [ -s /tmp/polso/foto.txt ]; then N=$(cat /tmp/polso/foto.txt); xcrun simctl io "$W" screenshot --type=jpeg "$E/$N.jpg" > /dev/null 2>&1; rm -f /tmp/polso/foto.txt; fi
+  if [ -s /tmp/polso/foto.txt ]; then N=$(tr -d '?' < /tmp/polso/foto.txt); xcrun simctl io "$W" screenshot --type=jpeg "$E/$N.jpg" > /dev/null 2>&1; rm -f /tmp/polso/foto.txt; fi
   sleep 0.1
 done
+for f in ~/Library/Logs/DiagnosticReports/*rologio*; do [ -f "$f" ] && { echo "CADUTA: $f"; head -c 80000 "$f" > "$E/crash-$(basename "$f").txt"; rm -f "$f"; }; done
 kill $P 2>/dev/null; cp /tmp/polso/robot.log "$E/" 2>/dev/null; cat "$E/robot.log" 2>/dev/null; tail -4 "$E/robot-prova.log"
 xcrun simctl shutdown "$W"; xcrun simctl delete "$W"; date
 exit 0

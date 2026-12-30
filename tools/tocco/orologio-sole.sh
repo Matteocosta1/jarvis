@@ -42,5 +42,6 @@ for C in $COSE; do
   done
   echo "== $NOME: ferma $FERME su $N · $(date +%T)"
 done
+for f in ~/Library/Logs/DiagnosticReports/*rologio*; do [ -f "$f" ] && { echo "CADUTA: $f"; head -c 80000 "$f" > "$E/crash-$(basename "$f").txt"; rm -f "$f"; }; done
 via; xcrun simctl shutdown "$W"; xcrun simctl delete "$W"; date
 exit 0
