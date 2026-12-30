@@ -1,0 +1,900 @@
+    <0x10843e0e0:it.discosizer.jarvis.watchkitapp>;
+    <0x11009ed50:StatusBar-it.discosizer.jarvis.watchkitapp>;
+}
+2026-12-30 01:52:12.592 Df Carousel[2373:281a] [com.apple.Carousel:scene_presentation] provider:<CSLMainUIScenePresentationProvider:0x10fc83ea0> requested to end transition to presentations (
+    "<CUISScenePresentation: 0x10ff6cd60; sceneIdentifier: it.discosizer.jarvis.watchkitapp; state: visible; level: -1>"
+) transitioning:[<CSLMainUIScenePresentationProvider; elapsed: 0.00s; completions: []>]
+2026-12-30 01:52:12.592 Df Carousel[2373:281a] [com.apple.Carousel:scene_presentation] _sortedScenePresentations is (
+    "<CSLScenePresentationAndProvider: 0x10d6b4fc0; scenePresentation: <CUISScenePresentation: 0x10ff6cd60; sceneIdentifier: it.discosizer.jarvis.watchkitapp; state: visible; level: -1>; sceneProvider: \134"<CSLMainUIScenePresentationProvider: 0x10fc83ea0>\134"; levelWithinProvider: 1>"
+)
+2026-12-30 01:52:12.592 Df Carousel[2373:281a] [com.apple.Carousel:scene_presentation] _presentationForFBScenes: scene (
+    "it.discosizer.jarvis.watchkitapp"
+), _alwaysOnEnabled=NO
+2026-12-30 01:52:12.592 Df Carousel[2373:281a] [com.apple.Carousel:scene_presentation] processScenePresentations – updated presentation (no session) to <BLSHBacklightEnvironmentPresentation: 0x10d6f1850> {
+    <0x10843e0e0:it.discosizer.jarvis.watchkitapp>;
+    <0x11009ed50:StatusBar-it.discosizer.jarvis.watchkitapp>;
+}
+2026-12-30 01:52:12.647 Df Carousel[2373:8696] [com.apple.runningboard:monitor] Received state update for 11316 (app<it.discosizer.jarvis.watchkitapp((null))>, running-active-Visible
+2026-12-30 01:52:12.662 E  Carousel[2373:8697] [com.apple.Carousel:sessions] client is not entitled and _clientBundleID JarvisOrologio Watch App does not match requested bundleID it.discosizer.jarvis.watchkitapp. rejecting
+2026-12-30 01:52:12.664 E  Carousel[2373:86aa] [com.apple.Carousel:sessions] client is not entitled and _clientBundleID JarvisOrologio Watch App does not match requested bundleID it.discosizer.jarvis.watchkitapp. rejecting
+2026-12-30 01:52:12.665 E  Carousel[2373:8697] [com.apple.Carousel:sessions] client is not entitled and _clientBundleID JarvisOrologio Watch App does not match requested bundleID it.discosizer.jarvis.watchkitapp. rejecting
+2026-12-30 01:52:12.666 E  Carousel[2373:86aa] [com.apple.Carousel:sessions] client is not entitled and _clientBundleID JarvisOrologio Watch App does not match requested bundleID it.discosizer.jarvis.watchkitapp. rejecting
+2026-12-30 01:52:12.672 Df backboardd[2397:602b] [com.apple.BackBoard:EventDelivery] new deferring rules for pid:11316: [
+    [11316-1]; <keyboardFocus; builtin; …mappservices/FBSceneManager:it.discosizer.jarvis.watchkitapp> -> <token: 0xB776118E; pid: 11316>; reason: …gin event deferring in keyboardFocus for window: 0x101f57090,
+    [11316-2]; <keyboardFocus; builtin> -> <token: 0xB776118E; pid: 11316>; reason: …gin event deferring in keyboardFocus for window: 0x101f57090
+]
+2026-12-30 01:52:12.672 Df backboardd[2397:602b] [com.apple.BackBoard:EventDelivery] chain did update (setDeferringRules) <keyboardFocus; display: null; compatibilityDisplay: builtin> [
+    <token: CSL-mainUI; pid: 2373>,
+    <token: com.apple.frontboard.systemappservices/FBSceneManager:it.discosizer.jarvis.watchkitapp; pid: 11316>,
+    <token: 0xB776118E; pid: 11316>
+]
+2026-12-30 01:52:12.672 Df backboardd[2397:602b] [com.apple.BackBoard:EventDelivery] chain did update (setDeferringRules) <keyboardFocus; display: builtin> [
+    <token: CSL-mainUI; pid: 2373>,
+    <token: com.apple.frontboard.systemappservices/FBSceneManager:it.discosizer.jarvis.watchkitapp; pid: 11316>,
+    <token: 0xB776118E; pid: 11316>
+]
+2026-12-30 01:52:12.696 Df runningboardd[2377:859b] [com.apple.runningboard:connection] Inheritance changeset: <RBSInheritanceChangeSet| gained:{(
+)} lost:{(
+    <RBSInheritance| environment:UIScene:com.apple.frontboard.systemappservices/FBSceneManager:com.apple.clockface name:com.apple.frontboard.visibility origID:2377-2373-388 payload 17366327389883471337>
+)}>
+2026-12-30 01:52:12.696 Df runningboardd[2377:859b] [com.apple.runningboard:monitor] Calculated state for app<com.apple.clockface((null))>: running-active (role: UserInteractiveFocal) (endowments: {(
+    <RBSProcessEndowmentInfo| namespace:com.apple.frontboard.visibility env:(null)  0>
+)})
+2026-12-30 01:52:12.697 Df Carousel[2373:86aa] [com.apple.runningboard:monitor] Received state update for 2929 (app<com.apple.clockface((null))>, running-active-Visible
+2026-12-30 01:52:12.840 Df Carousel[2373:281a] [com.apple.FrontBoard:Scene] [(FBSceneManager):it.discosizer.jarvis.watchkitapp] Received action(s): BLSInvalidateFrameSpecifiersAction
+2026-12-30 01:52:12.923 Df Carousel[2373:668e] [com.apple.FrontBoard:ProcessScene] [0x10d64f930:(FBSceneManager):it.discosizer.jarvis.watchkitapp] Scene action [Logical Activate][0x514e] completed with success: 1
+2026-12-30 01:52:12.923 Df Carousel[2373:281a] [com.apple.FrontBoard:Scene] [(FBSceneManager):it.discosizer.jarvis.watchkitapp] scene content state changed: ready
+2026-12-30 01:52:12.929 Df runningboardd[2377:86a6] [com.apple.runningboard:ttl] Invalidating assertion 2377-11316-393 (target:[app<it.discosizer.jarvis.watchkitapp((null))>:11316]) from originator [app<it.discosizer.jarvis.watchkitapp((null))>:11316]
+2026-12-30 01:52:13.156 Df runningboardd[2377:859b] [com.apple.runningboard:ttl] Acquiring assertion targeting [app<it.discosizer.jarvis.watchkitapp((null))>:11316] from originator [app<it.discosizer.jarvis.watchkitapp((null))>:11316] with description <RBSAssertionDescriptor| "AudioRecording" ID:2377-11316-394 target:11316 attributes:[
+	<RBSDomainAttribute| domain:"com.apple.mediaexperience" name:"AudioRecording" sourceEnvironment:"(null)">
+	]>
+2026-12-30 01:52:13.156 Df runningboardd[2377:859b] [com.apple.runningboard:ttl] Assertion 2377-11316-394 (target:[app<it.discosizer.jarvis.watchkitapp((null))>:11316]) will be created as active
+2026-12-30 01:52:13.157 Df runningboardd[2377:86a6] [com.apple.runningboard:monitor] Calculated state for app<it.discosizer.jarvis.watchkitapp((null))>: running-active (role: UserInteractiveFocal) (endowments: {(
+    <RBSProcessEndowmentInfo| namespace:com.apple.frontboard.visibility env:(null)  0>
+)})
+2026-12-30 01:52:13.157 Df runningboardd[2377:85f1] [com.apple.runningboard:ttl] Attempting to rename power assertion 65535 for target app<it.discosizer.jarvis.watchkitapp((null))> to app<it.discosizer.jarvis.watchkitapp((null))>;2377-11316-394:AudioRecording;2377-2373-389:FBApplicationProcess
+2026-12-30 01:52:13.158 Df Carousel[2373:668e] [com.apple.runningboard:monitor] Received state update for 11316 (app<it.discosizer.jarvis.watchkitapp((null))>, running-active-Visible
+2026-12-30 01:52:13.158 Df runningboardd[2377:86a4] [com.apple.runningboard:ttl] Acquiring assertion targeting [app<it.discosizer.jarvis.watchkitapp((null))>:11316] from originator [app<it.discosizer.jarvis.watchkitapp((null))>:11316] with description <RBSAssertionDescriptor| "MediaPlayback" ID:2377-11316-395 target:11316 attributes:[
+	<RBSDomainAttribute| domain:"com.apple.mediaexperience" name:"MediaPlayback" sourceEnvironment:"(null)">
+	]>
+2026-12-30 01:52:13.158 Df runningboardd[2377:86a4] [com.apple.runningboard:ttl] Assertion 2377-11316-395 (target:[app<it.discosizer.jarvis.watchkitapp((null))>:11316]) will be created as active
+2026-12-30 01:52:13.159 Df runningboardd[2377:85f1] [com.apple.runningboard:ttl] Attempting to rename power assertion 65535 for target app<it.discosizer.jarvis.watchkitapp((null))> to app<it.discosizer.jarvis.watchkitapp((null))>;2377-11316-394:AudioRecording;2377-11316-395:MediaPlayback;2377-2373-389:FBApplicationProcess
+2026-12-30 01:52:13.159 Df runningboardd[2377:859b] [com.apple.runningboard:monitor] Calculated state for app<it.discosizer.jarvis.watchkitapp((null))>: running-active (role: UserInteractiveFocal) (endowments: {(
+    <RBSProcessEndowmentInfo| namespace:com.apple.frontboard.visibility env:(null)  0>
+)})
+2026-12-30 01:52:13.160 Df Carousel[2373:86a8] [com.apple.runningboard:monitor] Received state update for 11316 (app<it.discosizer.jarvis.watchkitapp((null))>, running-active-Visible
+2026-12-30 01:52:13.550 Df Carousel[2373:281a] [com.apple.FrontBoard:Scene] [(FBSceneManager):it.discosizer.jarvis.watchkitapp] Setting parent scene: (FBSceneManager):com.apple.Carousel
+2026-12-30 01:52:13.550 Df Carousel[2373:281a] [com.apple.FrontBoard:Scene] [(FBSceneManager):it.discosizer.jarvis.watchkitapp] propagating 4 settings from (FBSceneManager):com.apple.Carousel
+2026-12-30 01:52:13.551 Df runningboardd[2377:85f1] [com.apple.runningboard:ttl] Acquiring assertion targeting [app<it.discosizer.jarvis.watchkitapp((null))>:11316](UIScene:com.apple.frontboard.systemappservices/FBSceneManager:it.discosizer.jarvis.watchkitapp) from originator [osservice<com.apple.Carousel>:2373] with description <RBSAssertionDescriptor| "injecting inherited from "UIScene:com.apple.frontboard.systemap
+	<RBSHereditaryGrant| endowmentNamespace:com.apple.boardservices.endpoint-injection UIScene:com.apple.frontboard.systemappservices/FBSceneManager:com.apple.Carousel>,
+	<RBSHereditaryGrant| endowmentNamespace:com.apple.frontboard.visibility UIScene:com.apple.frontboard.systemappservices/FBSceneManager:com.apple.Carousel>
+	]>
+2026-12-30 01:52:13.552 Df runningboardd[2377:85f1] [com.apple.runningboard:ttl] Assertion 2377-2373-396 (target:[app<it.discosizer.jarvis.watchkitapp((null))>:11316](UIScene:com.apple.frontboard.systemappservices/FBSceneManager:it.discosizer.jarvis.watchkitapp)) will be created as active
+2026-12-30 01:52:13.553 Df runningboardd[2377:85f1] [com.apple.runningboard:monitor] Calculated state for app<it.discosizer.jarvis.watchkitapp((null))>: running-active (role: UserInteractiveFocal) (endowments: {(
+    <RBSProcessEndowmentInfo| namespace:com.apple.frontboard.visibility env:(null)  0>,
+    <RBSProcessEndowmentInfo| namespace:com.apple.frontboard.visibility env:UIScene:com.apple.frontboard.systemappservices/FBSceneManager:it.discosizer.jarvis.watchkitapp payload: 17366327389883471337>
+)})
+2026-12-30 01:52:13.553 Df runningboardd[2377:86a6] [com.apple.runningboard:connection] Inheritance changeset: <RBSInheritanceChangeSet| gained:{(
+    <RBSInheritance| environment:UIScene:com.apple.frontboard.systemappservices/FBSceneManager:it.discosizer.jarvis.watchkitapp name:com.apple.frontboard.visibility origID:2377-2373-396 payload 17366327389883471337>
+)} lost:{(
+)}>
+2026-12-30 01:52:13.554 Df Carousel[2373:86aa] [com.apple.runningboard:monitor] Received state update for 11316 (app<it.discosizer.jarvis.watchkitapp((null))>, running-active-Visible
+2026-12-30 01:52:13.569 Df Carousel[2373:86aa] [com.apple.FrontBoard:ProcessWorkspace] [app<it.discosizer.jarvis.watchkitapp>:11316] Now acquiring workspace assertion with state: ForegroundFocal.
+2026-12-30 01:52:13.569 Df runningboardd[2377:86a6] [com.apple.runningboard:ttl] Acquiring assertion targeting [app<it.discosizer.jarvis.watchkitapp((null))>:11316] from originator [osservice<com.apple.Carousel>:2373] with description <RBSAssertionDescriptor| "FBWorkspace (ForegroundFocal)" ID:2377-2373-397 target:11316 attributes:[
+	<RBSDomainAttribute| domain:"com.apple.frontboard" name:"Workspace-ForegroundFocal" sourceEnvironment:"(null)">,
+	<RBSAcquisitionCompletionAttribute| policy:AfterApplication>,
+	<RBSDomainAttribute| domain:"com.apple.frontboard" name:"Visibility" sourceEnvironment:"(null)">
+	]>
+2026-12-30 01:52:13.569 Df runningboardd[2377:86a6] [com.apple.runningboard:ttl] Assertion 2377-2373-397 (target:[app<it.discosizer.jarvis.watchkitapp((null))>:11316]) will be created as active
+2026-12-30 01:52:13.570 Df runningboardd[2377:859b] [com.apple.runningboard:monitor] Calculated state for app<it.discosizer.jarvis.watchkitapp((null))>: running-active (role: UserInteractiveFocal) (endowments: {(
+    <RBSProcessEndowmentInfo| namespace:com.apple.frontboard.visibility env:(null)  0>,
+    <RBSProcessEndowmentInfo| namespace:com.apple.frontboard.visibility env:UIScene:com.apple.frontboard.systemappservices/FBSceneManager:it.discosizer.jarvis.watchkitapp payload: 17366327389883471337>
+)})
+2026-12-30 01:52:13.570 Df Carousel[2373:86aa] [com.apple.FrontBoard:ProcessWorkspace] [app<it.discosizer.jarvis.watchkitapp>:11316] Dropping launch assertion.
+2026-12-30 01:52:13.570 Df runningboardd[2377:85f1] [com.apple.runningboard:ttl] Invalidating assertion 2377-2373-389 (target:app<it.discosizer.jarvis.watchkitapp((null))>) from originator [osservice<com.apple.Carousel>:2373]
+2026-12-30 01:52:13.570 Df Carousel[2373:8696] [com.apple.runningboard:monitor] Received state update for 11316 (app<it.discosizer.jarvis.watchkitapp((null))>, running-active-Visible
+2026-12-30 01:52:13.674 Df runningboardd[2377:86a6] [com.apple.runningboard:monitor] Calculated state for app<it.discosizer.jarvis.watchkitapp((null))>: running-active (role: UserInteractiveFocal) (endowments: {(
+    <RBSProcessEndowmentInfo| namespace:com.apple.frontboard.visibility env:(null)  0>,
+    <RBSProcessEndowmentInfo| namespace:com.apple.frontboard.visibility env:UIScene:com.apple.frontboard.systemappservices/FBSceneManager:it.discosizer.jarvis.watchkitapp payload: 17366327389883471337>
+)})
+2026-12-30 01:52:13.674 Df runningboardd[2377:859b] [com.apple.runningboard:ttl] Attempting to rename power assertion 65535 for target app<it.discosizer.jarvis.watchkitapp((null))> to app<it.discosizer.jarvis.watchkitapp((null))>;2377-11316-394:AudioRecording;2377-11316-395:MediaPlayback
+2026-12-30 01:52:13.674 Df Carousel[2373:8696] [com.apple.runningboard:monitor] Received state update for 11316 (app<it.discosizer.jarvis.watchkitapp((null))>, running-active-Visible
+2026-12-30 01:52:14.157 Df Carousel[2373:281a] [com.apple.FrontBoard:Scene] [(FBSceneManager):it.discosizer.jarvis.watchkitapp] Received action(s): BLSInvalidateFrameSpecifiersAction
+2026-12-30 01:52:18.685 Df Carousel[2373:281a] [com.apple.FrontBoard:Scene] [(FBSceneManager):it.discosizer.jarvis.watchkitapp] Received action(s): BLSInvalidateFrameSpecifiersAction
+2026-12-30 01:52:18.771 Df Carousel[2373:281a] [com.apple.FrontBoard:Scene] [(FBSceneManager):it.discosizer.jarvis.watchkitapp] Received action(s): BLSInvalidateFrameSpecifiersAction
+2026-12-30 01:52:18.773 Df runningboardd[2377:86a4] [com.apple.runningboard:ttl] Acquiring assertion targeting [app<it.discosizer.jarvis.watchkitapp((null))>:11316] from originator [app<it.discosizer.jarvis.watchkitapp((null))>:11316] with description <RBSAssertionDescriptor| "systemAnimationFence" ID:2377-11316-398 target:11316 attributes:[
+	<RBSLegacyAttribute| requestedReason:FinishTask reason:FinishTask flags:( AllowIdleSleep PreventTaskSuspend PreventTaskThrottleDown )>,
+	<RBSAcquisitionCompletionAttribute| policy:AfterValidation>
+	]>
+2026-12-30 01:52:18.773 Df runningboardd[2377:86a4] [com.apple.runningboard:ttl] Assertion 2377-11316-398 (target:[app<it.discosizer.jarvis.watchkitapp((null))>:11316]) will be created as inactive as start-time-defining assertions exist
+2026-12-30 01:52:18.825 Df runningboardd[2377:86a4] [com.apple.runningboard:ttl] Invalidating assertion 2377-11316-398 (target:[app<it.discosizer.jarvis.watchkitapp((null))>:11316]) from originator [app<it.discosizer.jarvis.watchkitapp((null))>:11316]
+2026-12-30 01:52:19.198 Df Carousel[2373:281a] [com.apple.FrontBoard:Scene] [(FBSceneManager):it.discosizer.jarvis.watchkitapp] Received action(s): BLSInvalidateFrameSpecifiersAction
+2026-12-30 01:52:28.081 Df Carousel[2373:281a] [com.apple.FrontBoard:Scene] [(FBSceneManager):it.discosizer.jarvis.watchkitapp] Received action(s): BLSInvalidateFrameSpecifiersAction
+2026-12-30 01:52:29.579 Df Carousel[2373:281a] [com.apple.FrontBoard:Scene] [(FBSceneManager):it.discosizer.jarvis.watchkitapp] Received action(s): BLSInvalidateFrameSpecifiersAction
+2026-12-30 01:52:49.371 Df runningboardd[2377:94d9] [com.apple.runningboard:ttl] Acquiring assertion targeting [app<it.discosizer.jarvis.watchkitapp((null))>:11316] from originator [app<it.discosizer.jarvis.watchkitapp((null))>:11316] with description <RBSAssertionDescriptor| "systemAnimationFence" ID:2377-11316-399 target:11316 attributes:[
+	<RBSLegacyAttribute| requestedReason:FinishTask reason:FinishTask flags:( AllowIdleSleep PreventTaskSuspend PreventTaskThrottleDown )>,
+	<RBSAcquisitionCompletionAttribute| policy:AfterValidation>
+	]>
+2026-12-30 01:52:49.371 Df runningboardd[2377:94d9] [com.apple.runningboard:ttl] Assertion 2377-11316-399 (target:[app<it.discosizer.jarvis.watchkitapp((null))>:11316]) will be created as inactive as start-time-defining assertions exist
+2026-12-30 01:52:49.426 Df runningboardd[2377:94d7] [com.apple.runningboard:ttl] Invalidating assertion 2377-11316-399 (target:[app<it.discosizer.jarvis.watchkitapp((null))>:11316]) from originator [app<it.discosizer.jarvis.watchkitapp((null))>:11316]
+2026-12-30 01:52:49.824 Df runningboardd[2377:859b] [com.apple.runningboard:ttl] Invalidating assertion 2377-11316-394 (target:[app<it.discosizer.jarvis.watchkitapp((null))>:11316]) from originator [app<it.discosizer.jarvis.watchkitapp((null))>:11316]
+2026-12-30 01:52:49.824 Df runningboardd[2377:859b] [com.apple.runningboard:ttl] Invalidating assertion 2377-11316-395 (target:[app<it.discosizer.jarvis.watchkitapp((null))>:11316]) from originator [app<it.discosizer.jarvis.watchkitapp((null))>:11316]
+2026-12-30 01:52:49.824 Df runningboardd[2377:859b] [com.apple.runningboard:ttl] Acquiring assertion targeting [app<it.discosizer.jarvis.watchkitapp((null))>:11316] from originator [app<it.discosizer.jarvis.watchkitapp((null))>:11316] with description <RBSAssertionDescriptor| "AudioRecording" ID:2377-11316-400 target:11316 attributes:[
+	<RBSDomainAttribute| domain:"com.apple.mediaexperience" name:"AudioRecording" sourceEnvironment:"(null)">
+	]>
+2026-12-30 01:52:49.824 Df runningboardd[2377:859b] [com.apple.runningboard:ttl] Assertion 2377-11316-400 (target:[app<it.discosizer.jarvis.watchkitapp((null))>:11316]) will be created as active
+2026-12-30 01:52:49.825 Df runningboardd[2377:859b] [com.apple.runningboard:ttl] Attempting to rename power assertion 65535 for target app<it.discosizer.jarvis.watchkitapp((null))> to app<it.discosizer.jarvis.watchkitapp((null))>;2377-11316-394:AudioRecording;2377-11316-395:MediaPlayback;2377-11316-400:AudioRecording
+2026-12-30 01:52:49.825 Df runningboardd[2377:859b] [com.apple.runningboard:ttl] Acquiring assertion targeting [app<it.discosizer.jarvis.watchkitapp((null))>:11316] from originator [app<it.discosizer.jarvis.watchkitapp((null))>:11316] with description <RBSAssertionDescriptor| "MediaPlayback" ID:2377-11316-401 target:11316 attributes:[
+	<RBSDomainAttribute| domain:"com.apple.mediaexperience" name:"MediaPlayback" sourceEnvironment:"(null)">
+	]>
+2026-12-30 01:52:49.825 Df runningboardd[2377:859b] [com.apple.runningboard:ttl] Assertion 2377-11316-401 (target:[app<it.discosizer.jarvis.watchkitapp((null))>:11316]) will be created as active
+2026-12-30 01:52:49.826 Df runningboardd[2377:9669] [com.apple.runningboard:ttl] Attempting to rename power assertion 65535 for target app<it.discosizer.jarvis.watchkitapp((null))> to app<it.discosizer.jarvis.watchkitapp((null))>;2377-11316-394:AudioRecording;2377-11316-395:MediaPlayback;2377-11316-400:AudioRecording;2377-11316-401:MediaPlayback
+2026-12-30 01:52:49.931 Df runningboardd[2377:94d7] [com.apple.runningboard:ttl] Attempting to rename power assertion 65535 for target app<it.discosizer.jarvis.watchkitapp((null))> to app<it.discosizer.jarvis.watchkitapp((null))>;2377-11316-400:AudioRecording;2377-11316-401:MediaPlayback
+2026-12-30 01:52:50.035 Df runningboardd[2377:859b] [com.apple.runningboard:ttl] Executing launch request for xpcservice<com.apple.ax.MauiTTSSupport.MauiAUSP([app<it.discosizer.jarvis.watchkitapp((null))>:11316])>{vt hash: 0} (Launching extension com.apple.ax.MauiTTSSupport.MauiAUSP(B40AF853-CB54-4724-B29A-29EA4D9FAA16) for host 11316) from requestor: [osservice<com.apple.pluginkit.pkd>:2525]
+2026-12-30 01:52:50.035 Df runningboardd[2377:859b] [com.apple.runningboard:job] Creating and launching job for: xpcservice<com.apple.ax.MauiTTSSupport.MauiAUSP([app<it.discosizer.jarvis.watchkitapp((null))>:11316])>{vt hash: 0}
+2026-12-30 01:52:50.035 Df runningboardd[2377:94d8] [com.apple.runningboard:job_oversize] '(null)' Submitting extension overlay (host PID 11316, path /Library/Developer/CoreSimulator/Volumes/watchOS_22T572/Library/Developer/CoreSimulator/Profiles/Runtimes/watchOS 11.5.simruntime/Contents/Resources/RuntimeRoot/System/Library/PrivateFrameworks/TextToSpeechMauiSupport.framework/PlugIns/MauiAUSP.appex/MauiAUSP):
+<dictionary: 0x102d64fd0> { count = 3, transaction: 0, voucher = 0x0, contents =
+	"XPCService" => <dictionary: 0x102d7d630> { count = 10, transaction: 0, voucher = 0x0, contents =
+		"_ManagedBy" => <string: 0x102d7bc40> { length = 22, contents = "com.apple.runningboard" }
+		"Platform" => <int64: 0xa1f1948e7fd6713f>: 9
+		"RunLoopType" => <string: 0x102d7bbd0> { length = 9, contents = "NSRunLoop" }
+		"_SandboxProfile" => <string: 0x102d7bad0> { length = 8, contents = "keyboard" }
+		"_AdditionalSubServices" => <dictionary: 0x102d7d6c0> { count = 1, transaction: 0, voucher = 0x0, contents =
+			"apple-extension-service" => <bool: 0x1d68c6510>: true
+		}
+		"_AdditionalProperties" => <dictionary: 0x102d64ec0> { count = 1, transaction: 0, voucher = 0x0, contents =
+			"RunningBoard" => <dictionary: 0x102d7a0a0> { count = 3, transaction: 0, voucher = 0x0, contents =
+				"Managed" => <bool: 0x1d68c6510>: true
+				"RunningBoardLaunchedIdentity" => <dictionary: 0x102d7db10> { count = 5, transaction: 0, voucher = 0x0, contents =
+					"TYPE" => <int64: 0xa1f1948e7fd67157>: 4
+					"h" => <int64: 0xa1f1948e7fd710d7>: 11316
+					"i" => <string: 0x102d7f0d0> { length = 36, contents = "com.apple.ax.MauiTTSSupport.MauiAUSP" }
+					"r" => <int64: 0xa1f1948e7fd67167>: 2
+					"H" => <dictionary: 0x102d7b0d0> { count = 2, transaction: 0, voucher = 0x0, contents =
+						"TYPE" => <int64: 0xa1f1948e7fd67167>: 2
+						"EAI" => <string: 0x102d81580> { length = 32, contents = "it.discosizer.jarvis.watchkitapp" }
+					}
+				}
+				"RunningBoardLaunched" => <bool: 0x1d68c6510>: true
+			}
+		}
+		"EnvironmentVariables" => <dictionary: 0x102d7d550> { count = 3, transaction: 0, voucher = 0x0, contents =
+			"TMPDIR" => <string: 0x102d83450> { length = 168, contents = "/Users/runner/Library/Developer/CoreSimulator/Devices/7EB8B1DC-6964-47AA-BCA1-49E5CC8FF724/data/Containers/Data/PluginKitPlugin/BCC18CCD-249A-494C-B15A-337BCF562C55/tmp" }
+			"HOME" => <string: 0x102d84ee0> { length = 164, contents = "/Users/runner/Library/Developer/CoreSimulator/Devices/7EB8B1DC-6964-47AA-BCA1-49E5CC8FF724/data/Containers/Data/PluginKitPlugin/BCC18CCD-249A-494C-B15A-337BCF562C55" }
+			"CFFIXED_USER_HOME" => <string: 0x102d7a360> { length = 164, contents = "/Users/runner/Library/Developer/CoreSimulator/Devices/7EB8B1DC-6964-47AA-BCA1-49E5CC8FF724/data/Containers/Data/PluginKitPlugin/BCC18CCD-249A-494C-B15A-337BCF562C55" }
+		}
+		"_OmitSandboxParameters" => <bool: 0x1d68c6510>: true
+		"ServiceType" => <string: 0x102d7f040> { length = 11, contents = "Application" }
+		"ProgramArguments" => <array: 0x102d7da80> { count = 3, capacity = 8, contents =
+			0: <string: 0x102d7d780> { length = 259, contents = "/Library/Developer/CoreSimulator/Volumes/watchOS_22T572/Library/Developer/CoreSimulator/Profiles/Runtimes/watchOS 11.5.simruntime/Contents/Resources/RuntimeRoot/System/Library/PrivateFrameworks/TextToSpeechMauiSupport.framework/PlugIns/MauiAUSP.appex/MauiAUSP" }
+			1: <string: 0x102d81950> { length = 15, contents = "-AppleLanguages" }
+			2: <string: 0x102d7f070> { length = 9, contents = "("en-US")" }
+		}
+	}
+	"RunningBoard" => <dictionary: 0x102d79e10> { count = 1, transaction: 0, voucher = 0x0, contents =
+		"Managed" => <bool: 0x1d68c6510>: true
+	}
+	"CFBundlePackageType" => <string: 0x102d28c80> { length = 4, contents = "XPC!" }
+}
+2026-12-30 01:52:51.160 Df runningboardd[2377:859b] [com.apple.runningboard:general] Full encoding handle [xpcservice<com.apple.ax.MauiTTSSupport.MauiAUSP([app<it.discosizer.jarvis.watchkitapp((null))>:11316])>{vt hash: 0}:12780], with data f7f80e20000031ec, and pid 12780
+2026-12-30 01:52:51.161 Df runningboardd[2377:859b] [com.apple.runningboard:process] [xpcservice<com.apple.ax.MauiTTSSupport.MauiAUSP([app<it.discosizer.jarvis.watchkitapp((null))>:11316])>{vt hash: 0}:12780] Memory Limits: active 0 inactive 0
+ <RBJetsamProperties| tasklimit=0
+(null)>
+2026-12-30 01:52:51.162 Df runningboardd[2377:859b] [com.apple.runningboard:process] [xpcservice<com.apple.ax.MauiTTSSupport.MauiAUSP([app<it.discosizer.jarvis.watchkitapp((null))>:11316])>{vt hash: 0}:12780] This process will be managed.
+2026-12-30 01:52:51.163 E  runningboardd[2377:859b] [com.apple.runningboard:process] [xpcservice<com.apple.ax.MauiTTSSupport.MauiAUSP([app<it.discosizer.jarvis.watchkitapp((null))>:11316])>{vt hash: 0}:12780] Memorystatus failed with unexpected error: Operation not permitted (1)
+2026-12-30 01:52:51.163 Df runningboardd[2377:859b] [com.apple.runningboard:process] [xpcservice<com.apple.ax.MauiTTSSupport.MauiAUSP([app<it.discosizer.jarvis.watchkitapp((null))>:11316])>{vt hash: 0}:12780] is not freezer eligible, disabling freezing.
+2026-12-30 01:52:51.163 E  runningboardd[2377:859b] [com.apple.runningboard:process] [xpcservice<com.apple.ax.MauiTTSSupport.MauiAUSP([app<it.discosizer.jarvis.watchkitapp((null))>:11316])>{vt hash: 0}:12780] Memorystatus failed with unexpected error: Invalid argument (22)
+2026-12-30 01:52:51.163 Df runningboardd[2377:859b] [com.apple.runningboard:ttl] Now tracking process: [xpcservice<com.apple.ax.MauiTTSSupport.MauiAUSP([app<it.discosizer.jarvis.watchkitapp((null))>:11316])>{vt hash: 0}:12780]
+2026-12-30 01:52:51.167 Df runningboardd[2377:94d8] [com.apple.runningboard:monitor] Calculated state for xpcservice<com.apple.ax.MauiTTSSupport.MauiAUSP([app<it.discosizer.jarvis.watchkitapp((null))>:11316])>{vt hash: 0}: running-suspended (role: None) (endowments: (null))
+2026-12-30 01:52:51.169 Df runningboardd[2377:859b] [com.apple.runningboard:general] [xpcservice<com.apple.ax.MauiTTSSupport.MauiAUSP([app<it.discosizer.jarvis.watchkitapp((null))>:11316])>{vt hash: 0}:12780] reported to RB as running
+2026-12-30 01:52:51.171 Df runningboardd[2377:94d9] [com.apple.runningboard:ttl] Acquiring assertion targeting [xpcservice<com.apple.ax.MauiTTSSupport.MauiAUSP([app<it.discosizer.jarvis.watchkitapp((null))>:11316])>{vt hash: 0}:12780] from originator [app<it.discosizer.jarvis.watchkitapp((null))>:11316] with description <RBSAssertionDescriptor| "com.apple.extension.session" ID:2377-11316-402 target:12780 attributes:[
+	<RBSLegacyAttribute| requestedReason:ViewService reason:ViewService flags:( AllowIdleSleep PreventTaskSuspend PreventTaskThrottleDown )>,
+	<RBSAcquisitionCompletionAttribute| policy:AfterValidation>
+	]>
+2026-12-30 01:52:51.173 Df runningboardd[2377:94d9] [com.apple.runningboard:ttl] Assertion 2377-11316-402 (target:[xpcservice<com.apple.ax.MauiTTSSupport.MauiAUSP([app<it.discosizer.jarvis.watchkitapp((null))>:11316])>{vt hash: 0}:12780]) will be created as active
+2026-12-30 01:52:51.175 Df Carousel[2373:8697] [com.apple.runningboard:process] Hit the server for a process handle 17f80e20000031ec that resolved to: [xpcservice<com.apple.ax.MauiTTSSupport.MauiAUSP([app<it.discosizer.jarvis.watchkitapp((null))>:11316])>{vt hash: 0}:12780]
+2026-12-30 01:52:51.176 Df runningboardd[2377:94d9] [com.apple.runningboard:ttl] [xpcservice<com.apple.ax.MauiTTSSupport.MauiAUSP([app<it.discosizer.jarvis.watchkitapp((null))>:11316])>{vt hash: 0}:12780] Resuming task.
+2026-12-30 01:52:51.176 Df runningboardd[2377:9669] [com.apple.runningboard:monitor] Calculated state for xpcservice<com.apple.ax.MauiTTSSupport.MauiAUSP([app<it.discosizer.jarvis.watchkitapp((null))>:11316])>{vt hash: 0}: running-active (role: UserInteractiveNonFocal) (endowments: (null))
+2026-12-30 01:52:51.177 Df Carousel[2373:8697] [com.apple.runningboard:monitor] Received state update for 12780 (xpcservice<com.apple.ax.MauiTTSSupport.MauiAUSP([app<it.discosizer.jarvis.watchkitapp((null))>:11316])>{vt hash: 0}, running-suspended-NotVisible
+2026-12-30 01:52:51.178 Df Carousel[2373:9634] [com.apple.runningboard:monitor] Received state update for 12780 (xpcservice<com.apple.ax.MauiTTSSupport.MauiAUSP([app<it.discosizer.jarvis.watchkitapp((null))>:11316])>{vt hash: 0}, running-active-NotVisible
+2026-12-30 01:52:51.206 Df runningboardd[2377:94d9] [com.apple.runningboard:process] [xpcservice<com.apple.ax.MauiTTSSupport.MauiAUSP([app<it.discosizer.jarvis.watchkitapp((null))>:11316])>{vt hash: 0}:12780] Result 45 setting darwin role to UserInteractiveNonFocal: Operation not supported, falling back to setting priority
+2026-12-30 01:52:51.206 Df runningboardd[2377:94d9] [com.apple.runningboard:ttl] [xpcservice<com.apple.ax.MauiTTSSupport.MauiAUSP([app<it.discosizer.jarvis.watchkitapp((null))>:11316])>{vt hash: 0}:12780] Set darwin priority to: PRIO_DEFAULT
+2026-12-30 01:52:51.206 E  runningboardd[2377:94d9] [com.apple.runningboard:process] [xpcservice<com.apple.ax.MauiTTSSupport.MauiAUSP([app<it.discosizer.jarvis.watchkitapp((null))>:11316])>{vt hash: 0}:12780] Error 1 setting Carplay mode to 0: Operation not permitted
+2026-12-30 01:52:52.114 Df runningboardd[2377:859b] [com.apple.runningboard:connection] Setting client for [xpcservice<com.apple.ax.MauiTTSSupport.MauiAUSP([app<it.discosizer.jarvis.watchkitapp((null))>:11316])>{vt hash: 0}:12780] as ready
+2026-12-30 01:52:52.231 Df runningboardd[2377:94d8] [com.apple.runningboard:ttl] Acquiring assertion targeting [xpcservice<com.apple.ax.MauiTTSSupport.MauiAUSP([app<it.discosizer.jarvis.watchkitapp((null))>:11316])>{vt hash: 0}:12780] from originator [app<it.discosizer.jarvis.watchkitapp((null))>:11316] with description <RBSAssertionDescriptor| "com.apple.extension.session" ID:2377-11316-403 target:12780 attributes:[
+	<RBSLegacyAttribute| requestedReason:ViewService reason:ViewService flags:( AllowIdleSleep PreventTaskSuspend PreventTaskThrottleDown WantsForegroundResourcePriority )>,
+	<RBSAcquisitionCompletionAttribute| policy:AfterValidation>
+	]>
+2026-12-30 01:52:52.231 Df runningboardd[2377:94d8] [com.apple.runningboard:ttl] Assertion 2377-11316-403 (target:[xpcservice<com.apple.ax.MauiTTSSupport.MauiAUSP([app<it.discosizer.jarvis.watchkitapp((null))>:11316])>{vt hash: 0}:12780]) will be created as active
+2026-12-30 01:52:52.237 Df runningboardd[2377:859b] [com.apple.runningboard:ttl] Invalidating assertion 2377-11316-402 (target:[xpcservice<com.apple.ax.MauiTTSSupport.MauiAUSP([app<it.discosizer.jarvis.watchkitapp((null))>:11316])>{vt hash: 0}:12780]) from originator [app<it.discosizer.jarvis.watchkitapp((null))>:11316]
+2026-12-30 01:52:57.467 Df runningboardd[2377:94d7] [com.apple.runningboard:ttl] Invalidating assertion 2377-11316-400 (target:[app<it.discosizer.jarvis.watchkitapp((null))>:11316]) from originator [app<it.discosizer.jarvis.watchkitapp((null))>:11316]
+2026-12-30 01:52:57.467 Df runningboardd[2377:94d7] [com.apple.runningboard:ttl] Invalidating assertion 2377-11316-401 (target:[app<it.discosizer.jarvis.watchkitapp((null))>:11316]) from originator [app<it.discosizer.jarvis.watchkitapp((null))>:11316]
+2026-12-30 01:52:57.467 Df runningboardd[2377:94d7] [com.apple.runningboard:ttl] Acquiring assertion targeting [app<it.discosizer.jarvis.watchkitapp((null))>:11316] from originator [app<it.discosizer.jarvis.watchkitapp((null))>:11316] with description <RBSAssertionDescriptor| "AudioRecording" ID:2377-11316-404 target:11316 attributes:[
+	<RBSDomainAttribute| domain:"com.apple.mediaexperience" name:"AudioRecording" sourceEnvironment:"(null)">
+	]>
+2026-12-30 01:52:57.467 Df runningboardd[2377:94d7] [com.apple.runningboard:ttl] Assertion 2377-11316-404 (target:[app<it.discosizer.jarvis.watchkitapp((null))>:11316]) will be created as active
+2026-12-30 01:52:57.468 Df runningboardd[2377:859b] [com.apple.runningboard:ttl] Attempting to rename power assertion 65535 for target app<it.discosizer.jarvis.watchkitapp((null))> to app<it.discosizer.jarvis.watchkitapp((null))>;2377-11316-400:AudioRecording;2377-11316-401:MediaPlayback;2377-11316-404:AudioRecording
+2026-12-30 01:52:57.469 Df runningboardd[2377:94d7] [com.apple.runningboard:ttl] Acquiring assertion targeting [app<it.discosizer.jarvis.watchkitapp((null))>:11316] from originator [app<it.discosizer.jarvis.watchkitapp((null))>:11316] with description <RBSAssertionDescriptor| "MediaPlayback" ID:2377-11316-405 target:11316 attributes:[
+	<RBSDomainAttribute| domain:"com.apple.mediaexperience" name:"MediaPlayback" sourceEnvironment:"(null)">
+	]>
+2026-12-30 01:52:57.469 Df runningboardd[2377:94d7] [com.apple.runningboard:ttl] Assertion 2377-11316-405 (target:[app<it.discosizer.jarvis.watchkitapp((null))>:11316]) will be created as active
+2026-12-30 01:52:57.469 Df runningboardd[2377:94d7] [com.apple.runningboard:ttl] Attempting to rename power assertion 65535 for target app<it.discosizer.jarvis.watchkitapp((null))> to app<it.discosizer.jarvis.watchkitapp((null))>;2377-11316-400:AudioRecording;2377-11316-401:MediaPlayback;2377-11316-404:AudioRecording;2377-11316-405:MediaPlayback
+2026-12-30 01:52:57.580 Df runningboardd[2377:94d7] [com.apple.runningboard:ttl] Attempting to rename power assertion 65535 for target app<it.discosizer.jarvis.watchkitapp((null))> to app<it.discosizer.jarvis.watchkitapp((null))>;2377-11316-404:AudioRecording;2377-11316-405:MediaPlayback
+2026-12-30 01:52:58.207 Df runningboardd[2377:94d9] [com.apple.runningboard:ttl] Invalidating assertion 2377-11316-404 (target:[app<it.discosizer.jarvis.watchkitapp((null))>:11316]) from originator [app<it.discosizer.jarvis.watchkitapp((null))>:11316]
+2026-12-30 01:52:58.209 Df runningboardd[2377:94d9] [com.apple.runningboard:ttl] Invalidating assertion 2377-11316-405 (target:[app<it.discosizer.jarvis.watchkitapp((null))>:11316]) from originator [app<it.discosizer.jarvis.watchkitapp((null))>:11316]
+2026-12-30 01:52:58.211 Df runningboardd[2377:94d9] [com.apple.runningboard:ttl] Acquiring assertion targeting [app<it.discosizer.jarvis.watchkitapp((null))>:11316] from originator [app<it.discosizer.jarvis.watchkitapp((null))>:11316] with description <RBSAssertionDescriptor| "AudioRecording" ID:2377-11316-406 target:11316 attributes:[
+	<RBSDomainAttribute| domain:"com.apple.mediaexperience" name:"AudioRecording" sourceEnvironment:"(null)">
+	]>
+2026-12-30 01:52:58.212 Df runningboardd[2377:94d9] [com.apple.runningboard:ttl] Assertion 2377-11316-406 (target:[app<it.discosizer.jarvis.watchkitapp((null))>:11316]) will be created as active
+2026-12-30 01:52:58.214 Df runningboardd[2377:94d7] [com.apple.runningboard:ttl] Attempting to rename power assertion 65535 for target app<it.discosizer.jarvis.watchkitapp((null))> to app<it.discosizer.jarvis.watchkitapp((null))>;2377-11316-404:AudioRecording;2377-11316-405:MediaPlayback;2377-11316-406:AudioRecording
+2026-12-30 01:52:58.215 Df runningboardd[2377:976e] [com.apple.runningboard:ttl] Acquiring assertion targeting [app<it.discosizer.jarvis.watchkitapp((null))>:11316] from originator [app<it.discosizer.jarvis.watchkitapp((null))>:11316] with description <RBSAssertionDescriptor| "MediaPlayback" ID:2377-11316-407 target:11316 attributes:[
+	<RBSDomainAttribute| domain:"com.apple.mediaexperience" name:"MediaPlayback" sourceEnvironment:"(null)">
+	]>
+2026-12-30 01:52:58.215 Df runningboardd[2377:976e] [com.apple.runningboard:ttl] Assertion 2377-11316-407 (target:[app<it.discosizer.jarvis.watchkitapp((null))>:11316]) will be created as active
+2026-12-30 01:52:58.216 Df runningboardd[2377:94d7] [com.apple.runningboard:ttl] Attempting to rename power assertion 65535 for target app<it.discosizer.jarvis.watchkitapp((null))> to app<it.discosizer.jarvis.watchkitapp((null))>;2377-11316-404:AudioRecording;2377-11316-405:MediaPlayback;2377-11316-406:AudioRecording;2377-11316-407:MediaPlayback
+2026-12-30 01:52:58.317 Df runningboardd[2377:94d9] [com.apple.runningboard:ttl] Attempting to rename power assertion 65535 for target app<it.discosizer.jarvis.watchkitapp((null))> to app<it.discosizer.jarvis.watchkitapp((null))>;2377-11316-406:AudioRecording;2377-11316-407:MediaPlayback
+2026-12-30 01:52:58.859 Df runningboardd[2377:976e] [com.apple.runningboard:connection] Received termination request from [osservice<com.apple.testmanagerd>:4333] on <RBSProcessPredicate <RBSProcessBundleIdentifierPredicate "it.discosizer.jarvis.watchkitapp">> with context <RBSTerminateContext| explanation:Terminating for automation testing. reportType:None maxTerminationResistance:Absolute>
+2026-12-30 01:52:58.859 Df runningboardd[2377:976e] [com.apple.runningboard:general] Found 1 extensions contained in it.discosizer.jarvis.watchkitapp
+2026-12-30 01:52:58.860 Df runningboardd[2377:976e] [com.apple.runningboard:connection] expanding termination predicate from <RBSProcessPredicate <RBSProcessBundleIdentifierPredicate "it.discosizer.jarvis.watchkitapp">> to <RBSProcessPredicate <RBSProcessBundleIdentifiersPredicate| {(
+    "it.discosizer.jarvis.watchkitapp.JarvisComplicazione",
+    "it.discosizer.jarvis.watchkitapp"
+)}>>
+2026-12-30 01:52:58.860 Df runningboardd[2377:976e] [com.apple.runningboard:process] Executing termination request for: <RBSProcessPredicate <RBSProcessBundleIdentifiersPredicate| {(
+    "it.discosizer.jarvis.watchkitapp.JarvisComplicazione",
+    "it.discosizer.jarvis.watchkitapp"
+)}>>
+2026-12-30 01:52:58.860 Df runningboardd[2377:976e] [com.apple.runningboard:process] [app<it.discosizer.jarvis.watchkitapp((null))>:11316] Terminating with context: <RBSTerminateContext| explanation:Terminating for automation testing. reportType:None maxTerminationResistance:Absolute>
+2026-12-30 01:52:58.860 Df runningboardd[2377:976e] [com.apple.runningboard:process] [app<it.discosizer.jarvis.watchkitapp((null))>:11316] terminate_with_reason() success
+2026-12-30 01:52:58.864 Df backboardd[2397:97b3] [com.apple.iohid:default] Connection removed: IOHIDEventSystemConnection uuid:AB3B1C47-86AB-4E21-8BE2-048D423F3150 pid:11316 process:JarvisOrologio Watch App type:Passive entitlements:0x0 caller:BackBoardServices: ___getHIDEventSystemClient_block_invoke + 276 attributes:{
+    HighFrequency = 0;
+    bundleID = "it.discosizer.jarvis.watchkitapp";
+    pid = 11316;
+} state:0x1 events:880 mask:0x800 dropped:0 dropStatus:0 droppedMask:0x0 lastDroppedTime:NONE
+2026-12-30 01:52:58.864 Df backboardd[2397:97b3] [com.apple.BackBoard:HID] Removing client connection <BKHIDClientConnection: 0x103058410; IOHIDEventSystemConnectionRef: 0x10304a010; vpid: 11316(v5A59); taskPort: 0x14B03; bundleID: it.discosizer.jarvis.watchkitapp> for client: IOHIDEventSystemConnection uuid:AB3B1C47-86AB-4E21-8BE2-048D423F3150 pid:11316 process:JarvisOrologio Watch App type:Passive entitlements:0x0 
+    HighFrequency = 0;
+    bundleID = "it.discosizer.jarvis.watchkitapp";
+    pid = 11316;
+} state:0x1 events:880 mask:0x800 dropped:0 dropStatus:0 droppedMask:0x0 lastDroppedTime:NONE source:HID
+2026-12-30 01:52:58.867 Df Carousel[2373:97b5] [com.apple.FrontBoard:ProcessWorkspace] [app<it.discosizer.jarvis.watchkitapp>:11316] Workspace connection invalidated.
+2026-12-30 01:52:58.867 Df Carousel[2373:97b5] [com.apple.FrontBoard:Process] [app<it.discosizer.jarvis.watchkitapp>:11316] Now flagged as pending exit for reason: workspace client connection invalidated
+2026-12-30 01:52:58.871 Df backboardd[2397:772f] [com.apple.BackBoard:EventDelivery] chain did update (setDeferringRules) <keyboardFocus; display: null> [
+    <token: CSL-mainUI; pid: 2373>,
+    <token: com.apple.frontboard.systemappservices/FBSceneManager:it.discosizer.jarvis.watchkitapp; pid: 11316>
+]
+2026-12-30 01:52:58.871 Df backboardd[2397:772f] [com.apple.BackBoard:EventDelivery] chain did update (setDeferringRules) <keyboardFocus; display: builtin> [
+    <token: CSL-mainUI; pid: 2373>,
+    <token: com.apple.frontboard.systemappservices/FBSceneManager:it.discosizer.jarvis.watchkitapp; pid: 11316>
+]
+2026-12-30 01:52:59.025 Df runningboardd[2377:94d9] [com.apple.runningboard:ttl] [app<it.discosizer.jarvis.watchkitapp((null))>:11316] termination reported by launchd (15, 0, 9)
+2026-12-30 01:52:59.025 Df runningboardd[2377:94d9] [com.apple.runningboard:process] Removing process: [app<it.discosizer.jarvis.watchkitapp((null))>:11316]
+2026-12-30 01:52:59.026 Df runningboardd[2377:94d9] [com.apple.runningboard:job] Removing launch job for: [app<it.discosizer.jarvis.watchkitapp((null))>:11316]
+2026-12-30 01:52:59.027 Df runningboardd[2377:94d9] [com.apple.runningboard:job] Removed job for [app<it.discosizer.jarvis.watchkitapp((null))>:11316]
+2026-12-30 01:52:59.027 Df runningboardd[2377:94d9] [com.apple.runningboard:process] Removing assertions for terminated process: [app<it.discosizer.jarvis.watchkitapp((null))>:11316]
+2026-12-30 01:52:59.027 Df runningboardd[2377:94d9] [com.apple.runningboard:assertion] Removed last relative-start-date-defining assertion for process app<it.discosizer.jarvis.watchkitapp((null))>
+2026-12-30 01:52:59.027 Df runningboardd[2377:94d9] [com.apple.runningboard:assertion] Removed last relative-start-date-defining assertion for process xpcservice<com.apple.ax.MauiTTSSupport.MauiAUSP([app<it.discosizer.jarvis.watchkitapp((null))>:11316])>{vt hash: 0}
+2026-12-30 01:52:59.027 Df runningboardd[2377:94d9] [com.apple.runningboard:ttl] Suspending assertion 2377-11316-403 (target:[xpcservice<com.apple.ax.MauiTTSSupport.MauiAUSP([app<it.discosizer.jarvis.watchkitapp((null))>:11316])>{vt hash: 0}:12780])
+2026-12-30 01:52:59.029 Df runningboardd[2377:976d] [com.apple.runningboard:process] Notifying connection [osservice<com.apple.Carousel>:2373] that process [app<it.discosizer.jarvis.watchkitapp((null))>:11316] exited with context <RBSProcessExitContext| specific, status:<RBSProcessExitStatus| domain:runningboard(15) code:0>>
+2026-12-30 01:52:59.029 Df runningboardd[2377:94d7] [com.apple.runningboard:ttl] [xpcservice<com.apple.ax.MauiTTSSupport.MauiAUSP([app<it.discosizer.jarvis.watchkitapp((null))>:11316])>{vt hash: 0}:12780] termination reported by launchd (2, 15, 15)
+2026-12-30 01:52:59.029 Df runningboardd[2377:94d7] [com.apple.runningboard:process] Removing process: [xpcservice<com.apple.ax.MauiTTSSupport.MauiAUSP([app<it.discosizer.jarvis.watchkitapp((null))>:11316])>{vt hash: 0}:12780]
+2026-12-30 01:52:59.029 Df runningboardd[2377:97d7] [com.apple.runningboard:connection] Inheritance changeset: <RBSInheritanceChangeSet| gained:(null) lost:{(
+    <RBSInheritance| environment:UIScene:com.apple.frontboard.systemappservices/FBSceneManager:it.discosizer.jarvis.watchkitapp name:com.apple.frontboard.visibility origID:2377-2373-396 payload 17366327389883471337>,
+    <RBSInheritance| environment:(none) name:com.apple.frontboard.visibility origID:2377-2373-397 0>
+)}>
+2026-12-30 01:52:59.029 Df Carousel[2373:9695] [com.apple.FrontBoard:ProcessWorkspace] [app<it.discosizer.jarvis.watchkitapp>:11316] Workspace assertion invalidated: <NSError: 0x10e258730; domain: RBSAssertionErrorDomain; code: 1; "Assertions were invalidated">
+2026-12-30 01:52:59.029 Df runningboardd[2377:859b] [com.apple.runningboard:monitor] Calculated state for app<it.discosizer.jarvis.watchkitapp((null))>: none (role: None) (endowments: (null))
+2026-12-30 01:52:59.030 Df runningboardd[2377:94d7] [com.apple.runningboard:process] Removing assertions for terminated process: [xpcservice<com.apple.ax.MauiTTSSupport.MauiAUSP([app<it.discosizer.jarvis.watchkitapp((null))>:11316])>{vt hash: 0}:12780]
+2026-12-30 01:52:59.030 Df runningboardd[2377:859b] [com.apple.runningboard:monitor] Calculated state for xpcservice<com.apple.ax.MauiTTSSupport.MauiAUSP([app<it.discosizer.jarvis.watchkitapp((null))>:11316])>{vt hash: 0}: none (role: None) (endowments: (null))
+2026-12-30 01:52:59.030 Df Carousel[2373:97b6] [com.apple.runningboard:monitor] Received state update for 11316 (app<it.discosizer.jarvis.watchkitapp((null))>, none-NotVisible
+2026-12-30 01:52:59.030 Df runningboardd[2377:859b] [com.apple.runningboard:monitor] Calculated state for app<it.discosizer.jarvis.watchkitapp((null))>: none (role: None) (endowments: (null))
+2026-12-30 01:52:59.031 Df runningboardd[2377:859b] [com.apple.runningboard:monitor] Calculated state for xpcservice<com.apple.ax.MauiTTSSupport.MauiAUSP([app<it.discosizer.jarvis.watchkitapp((null))>:11316])>{vt hash: 0}: none (role: None) (endowments: (null))
+2026-12-30 01:52:59.031 Df Carousel[2373:97b5] [com.apple.runningboard:process] Calling process death completion block for handle [app<it.discosizer.jarvis.watchkitapp((null))>:11316]
+2026-12-30 01:52:59.032 Df Carousel[2373:97b6] [com.apple.runningboard:monitor] Received state update for 11316 (app<it.discosizer.jarvis.watchkitapp((null))>, none-NotVisible
+2026-12-30 01:52:59.032 Df Carousel[2373:97b5] [com.apple.FrontBoard:Process] [app<it.discosizer.jarvis.watchkitapp>:11316] Process exited: <RBSProcessExitContext| specific, status:<RBSProcessExitStatus| domain:runningboard(15) code:0>>.
+2026-12-30 01:52:59.032 Df Carousel[2373:97b5] [com.apple.FrontBoard:Process] [app<it.discosizer.jarvis.watchkitapp>:11316] Setting process task state to: Not Running
+2026-12-30 01:52:59.032 Df Carousel[2373:97b6] [com.apple.runningboard:monitor] Received state update for 12780 (xpcservice<com.apple.ax.MauiTTSSupport.MauiAUSP([app<it.discosizer.jarvis.watchkitapp((null))>:11316])>{vt hash: 0}, none-NotVisible
+2026-12-30 01:52:59.032 Df Carousel[2373:97b5] [com.apple.FrontBoard:Process] [app<it.discosizer.jarvis.watchkitapp>:11316] Setting process visibility to: Unknown
+2026-12-30 01:52:59.034 Df Carousel[2373:97b4] [com.apple.FrontBoard:ProcessWorkspace] [app<it.discosizer.jarvis.watchkitapp>:11316] Invalidating workspace.
+2026-12-30 01:52:59.034 Df Carousel[2373:97b4] [com.apple.FrontBoard:ProcessWorkspace] Removing source registration for processHandle: [app<it.discosizer.jarvis.watchkitapp((null))>:11316]
+2026-12-30 01:52:59.034 Df Carousel[2373:97b4] [com.apple.FrontBoard:ProcessScene] [0x10d64f930:(FBSceneManager):it.discosizer.jarvis.watchkitapp] Invalidated for connection: 0x1100ead50.
+2026-12-30 01:52:59.034 Df Carousel[2373:97b4] [com.apple.FrontBoard:Process] Removing: <FBApplicationProcess: 0x1100f4280; app<it.discosizer.jarvis.watchkitapp>:11316(v5A59)>
+2026-12-30 01:52:59.035 Df Carousel[2373:97b4] [com.apple.Carousel:prelaunch] it.discosizer.jarvis.watchkitapp has exited for reason 128; next permitted launch date after 4 exits is in 480.0s at Wed Dec 30 02:00:59 2026
+2026-12-30 01:52:59.035 Df Carousel[2373:97b6] [com.apple.runningboard:monitor] Received state update for 12780 (xpcservice<com.apple.ax.MauiTTSSupport.MauiAUSP([app<it.discosizer.jarvis.watchkitapp((null))>:11316])>{vt hash: 0}, none-NotVisible
+2026-12-30 01:52:59.040 Df Carousel[2373:97b4] [com.apple.Carousel:workspace] <FBApplicationProcess: 0x1100f4280; app<it.discosizer.jarvis.watchkitapp>:11316(v5A59)> -> <RBSProcessExitContext| specific, status:<RBSProcessExitStatus| domain:runningboard(15) code:0>>
+2026-12-30 01:52:59.040 Df Carousel[2373:281a] [com.apple.Carousel:workspace] <IOSSHLApplication: 0x10d555710; bundleID: it.discosizer.jarvis.watchkitapp; pid: 11316; taskState: 1; activationState: 3> exited with exit reason 0x80
+2026-12-30 01:52:59.046 Df Carousel[2373:281a] [com.apple.FrontBoard:Scene] [(FBSceneManager):it.discosizer.jarvis.watchkitapp] Removing parent scene.
+2026-12-30 01:52:59.048 Df Carousel[2373:281a] [com.apple.Carousel:workspace] application needs exit transaction <IOSSHLApplication: 0x10d555710; bundleID: it.discosizer.jarvis.watchkitapp; pid: -1; taskState: 1; activationState: 0>
+2026-12-30 01:52:59.052 Df Carousel[2373:281a] [com.apple.Carousel:workspace] application it.discosizer.jarvis.watchkitapp still needs exit transaction: YES; isTopmost=YES; isRunning=NO; hasPendingLaunchRequest=NO
+2026-12-30 01:52:59.052 Df Carousel[2373:281a] [com.apple.Carousel:fluidui] CarouselClass handleMainUIEvent: <CSLMainUIEvent: 0x10d4ee250; type: CSLMainUIEventTypeExitedApplication; bundleIdentifier: it.discosizer.jarvis.watchkitapp>
+2026-12-30 01:52:59.056 Df Carousel[2373:281a] [com.apple.UIKit:SceneDeactivation] [it.discosizer.jarvis.watchkitapp] Setting deactivation reasons to: 'systemAnimation' for reason: updateAllScenesForBand - Assertion added.
+2026-12-30 01:52:59.057 Df Carousel[2373:281a] [com.apple.Carousel:scene_presentation] (CSLMainUIScenePresentationProvider) beginPresentingState: <CSLMainUIState: 0x1100ea770; type: Clock>, fromState: <CSLMainUIState: 0x10d588e50; type: App; bundleIdentifier: it.discosizer.jarvis.watchkitapp>
+2026-12-30 01:52:59.058 Df Carousel[2373:281a] [com.apple.Carousel:scene_presentation] provider:<CSLMainUIScenePresentationProvider:0x10fc83ea0> requested to begin transition to presentations (
+    "<CUISScenePresentation: 0x10d449770; sceneIdentifier: com.apple.Carousel; state: animatingIn; level: -1>",
+    "<CUISScenePresentation: 0x1085220a0; sceneIdentifier: it.discosizer.jarvis.watchkitapp; state: visible; level: -1>",
+    "<CUISScenePresentation: 0x1085220d0; sceneIdentifier: com.apple.clockface; state: visible; level: -1>"
+), transitioning:[<CSLMainUIScenePresentationProvider; elapsed: 0.00s; completions: [11464E16-6330-48B3-B428-DEB6D4798710]>]
+2026-12-30 01:52:59.058 Df Carousel[2373:281a] [com.apple.Carousel:scene_presentation] _sortedScenePresentations is (
+    "<CSLScenePresentationAndProvider: 0x1100e4100; scenePresentation: <CUISScenePresentation: 0x10d449770; sceneIdentifier: com.apple.Carousel; state: animatingIn; level: -1>; sceneProvider: \134"<CSLMainUIScenePresentationProvider: 0x10fc83ea0>\134"; levelWithinProvider: 3>",
+    "<CSLScenePresentationAndProvider: 0x1100e4120; scenePresentation: <CUISScenePresentation: 0x1085220a0; sceneIdentifier: it.discosizer.jarvis.watchkitapp; state: visible; level: -1>; sceneProvider: \134"<CSLMainUIScenePresentationProvider: 0x10fc83ea0>\134"; levelWithinProvider: 2>",
+    "<CSLScenePresentationAndProvider: 0x10850e460; scenePresentation: <CUISScenePresentation: 0x1085220d0; sceneIdentifier: com.apple.clockface; state: visible; level: -1>; sceneProvider: \134"<CSLMainUIScenePresentationProvider: 0x10fc83ea0>\134"; levelWithinProvider: 1>"
+)
+2026-12-30 01:52:59.058 Df Carousel[2373:281a] [com.apple.Carousel:scene_presentation] _presentationForFBScenes: scene (
+    "com.apple.Carousel",
+    "it.discosizer.jarvis.watchkitapp",
+    "com.apple.clockface"
+), _alwaysOnEnabled=NO
+2026-12-30 01:52:59.058 Df Carousel[2373:281a] [com.apple.Carousel:scene_presentation] processScenePresentations – updated presentation (no session) to <BLSHBacklightEnvironmentPresentation: 0x1100eaa70> {
+    <0x102f3fd80:com.apple.Carousel>;
+    <0x10843e0e0:it.discosizer.jarvis.watchkitapp>;
+    <0x11009ed50:StatusBar-it.discosizer.jarvis.watchkitapp>;
+    <0x10df4bfe0:com.apple.clockface>;
+}
+2026-12-30 01:52:59.059 Df Carousel[2373:281a] [com.apple.FrontBoard:Scene] [(FBSceneManager):it.discosizer.jarvis.watchkitapp] client invalidated
+2026-12-30 01:52:59.059 Df Carousel[2373:281a] [com.apple.FrontBoard:Scene] Invalidating scene: it.discosizer.jarvis.watchkitapp
+2026-12-30 01:52:59.060 Df Carousel[2373:281a] [com.apple.FrontBoard:Scene] [(FBSceneManager):it.discosizer.jarvis.watchkitapp][1] Scene invalidated.
+2026-12-30 01:52:59.060 Df Carousel[2373:281a] [com.apple.UIKit:SceneDeactivation] No longer tracking: <FBScene: 0x11068e610; (null):it.discosizer.jarvis.watchkitapp>
+2026-12-30 01:52:59.061 Df Carousel[2373:97da] [com.apple.Carousel:snapshot] it.discosizer.jarvis.watchkitapp~9F2474E3-78E4-4FA6-BC78-6682BFD6B777: adding new system schedule item CSLSSnapshotReasonAppBackgrounded
+2026-12-30 01:52:59.062 E  Carousel[2373:281a] [com.apple.FrontBoard:Scene] [(FBSceneManager):it.discosizer.jarvis.watchkitapp] Update failed: <NSError: 0x1085230c0; domain: FBSceneErrorDomain; code: 1 ("operation-failed"); "Scene update failed."> {
+    NSUnderlyingError = <NSError: 0x10d556ef0; domain: FBWorkspace; code: 1; "Scene client is invalid.">;
+}
+2026-12-30 01:52:59.064 Df Carousel[2373:281a] [com.apple.Carousel:fluidui] MainUIStateMachine transitioned to state Clock, previous Application it.discosizer.jarvis.watchkitapp
+2026-12-30 01:52:59.068 Df Carousel[2373:281a] [com.apple.FrontBoard:Scene] [(FBSceneManager):com.apple.clockface] Setting parent scene: (FBSceneManager):com.apple.Carousel
+2026-12-30 01:52:59.068 Df Carousel[2373:281a] [com.apple.FrontBoard:Scene] [(FBSceneManager):com.apple.clockface] propagating 4 settings from (FBSceneManager):com.apple.Carousel
+2026-12-30 01:52:59.068 Df runningboardd[2377:976e] [com.apple.runningboard:process] XPC connection invalidated: [app<it.discosizer.jarvis.watchkitapp((null))>:11316]
+2026-12-30 01:52:59.069 Df runningboardd[2377:976e] [com.apple.runningboard:ttl] Acquiring assertion targeting [app<com.apple.clockface((null))>:2929](UIScene:com.apple.frontboard.systemappservices/FBSceneManager:com.apple.clockface) from originator [osservice<com.apple.Carousel>:2373] with description <RBSAssertionDescriptor| "injecting inherited from "UIScene:com.apple.frontboard.systemappservices/FBSceneManager:co
+	<RBSHereditaryGrant| endowmentNamespace:com.apple.boardservices.endpoint-injection UIScene:com.apple.frontboard.systemappservices/FBSceneManager:com.apple.Carousel>,
+	<RBSHereditaryGrant| endowmentNamespace:com.apple.frontboard.visibility UIScene:com.apple.frontboard.systemappservices/FBSceneManager:com.apple.Carousel>
+	]>
+2026-12-30 01:52:59.069 Df runningboardd[2377:976e] [com.apple.runningboard:ttl] Assertion 2377-2373-408 (target:[app<com.apple.clockface((null))>:2929](UIScene:com.apple.frontboard.systemappservices/FBSceneManager:com.apple.clockface)) will be created as active
+2026-12-30 01:52:59.070 Df runningboardd[2377:859b] [com.apple.runningboard:monitor] Calculated state for app<com.apple.clockface((null))>: running-active (role: UserInteractiveFocal) (endowments: {(
+    <RBSProcessEndowmentInfo| namespace:com.apple.frontboard.visibility env:UIScene:com.apple.frontboard.systemappservices/FBSceneManager:com.apple.clockface payload: 17366327389883471337>,
+    <RBSProcessEndowmentInfo| namespace:com.apple.frontboard.visibility env:(null)  0>
+)})
+2026-12-30 01:52:59.070 Df runningboardd[2377:97d8] [com.apple.runningboard:connection] Inheritance changeset: <RBSInheritanceChangeSet| gained:{(
+    <RBSInheritance| environment:UIScene:com.apple.frontboard.systemappservices/FBSceneManager:com.apple.clockface name:com.apple.frontboard.visibility origID:2377-2373-408 payload 17366327389883471337>
+)} lost:{(
+)}>
+2026-12-30 01:52:59.072 Df Carousel[2373:97b6] [com.apple.runningboard:monitor] Received state update for 2929 (app<com.apple.clockface((null))>, running-active-Visible
+2026-12-30 01:52:59.077 Df Carousel[2373:281a] [com.apple.Carousel:usage_metering] CSLUIVisitMetricsCollector updated visit state to: <CSLUIMutableVisitState: 0x10d57af80; clockFace: NTKBigNumeralsDigitalFace; backlightState: ActiveOn; mainUIState: <CSLMainUIState: 0x11009d410; type: Clock>; scrollCenterAppearState: disappeared; scrollCenterEdge: None; alertIdentifier: 0x0; controlCenterPresented: NO>
+2026-12-30 01:52:59.077 Df Carousel[2373:281a] [com.apple.Carousel:usage_metering] CSLUIVisitMetricsCollector processing entry <CSLUIVisitMetricEntry: 0x10d4f1870; visitMetric: <CSLUIVisitMetric: 0x10d593f80; location: application; identifier: it.discosizer.jarvis.watchkitapp; backlightState: ActiveOn>; arrivalTime: 332.115184> with departureTime 378.606204
+2026-12-30 01:52:59.086 Df Carousel[2373:281a] [com.apple.Carousel:scene_presentation] provider:<CSLMainUIScenePresentationProvider:0x10fc83ea0> requested to end transition to presentations (
+    "<CUISScenePresentation: 0x10d65f110; sceneIdentifier: com.apple.clockface; state: visible; level: -1>"
+) transitioning:[<CSLMainUIScenePresentationProvider; elapsed: 0.03s; completions: []>]
+2026-12-30 01:52:59.086 Df Carousel[2373:281a] [com.apple.Carousel:scene_presentation] _sortedScenePresentations is (
+    "<CSLScenePresentationAndProvider: 0x10850e460; scenePresentation: <CUISScenePresentation: 0x10d65f110; sceneIdentifier: com.apple.clockface; state: visible; level: -1>; sceneProvider: \134"<CSLMainUIScenePresentationProvider: 0x10fc83ea0>\134"; levelWithinProvider: 1>"
+)
+2026-12-30 01:52:59.086 Df Carousel[2373:281a] [com.apple.Carousel:scene_presentation] _presentationForFBScenes: scene (
+    "com.apple.clockface"
+), _alwaysOnEnabled=NO
+2026-12-30 01:52:59.087 Df Carousel[2373:281a] [com.apple.Carousel:scene_presentation] processScenePresentations – updated presentation (no session) to <BLSHBacklightEnvironmentPresentation: 0x102f99e10> {
+    <0x10df4bfe0:com.apple.clockface>;
+}
+2026-12-30 01:52:59.134 Df runningboardd[2377:976e] [com.apple.runningboard:process] XPC connection invalidated: [app<it.discosizer.jarvis.watchkitapp((null))>:11316]
+2026-12-30 01:52:59.154 E  Carousel[2373:9634] [com.apple.Carousel:snapshot] Could not get process state for it.discosizer.jarvis.watchkitapp, Error Domain=RBSRequestErrorDomain Code=3 "Specified predicate did not match any processes" UserInfo={NSLocalizedFailureReason=Specified predicate did not match any processes}
+2026-12-30 01:52:59.154 E  Carousel[2373:9634] [com.apple.Carousel:snapshot] it.discosizer.jarvis.watchkitapp has been terminated, ignoring snapshot request <CSLSSnapshotScheduleItem: 0x10d45efd0; date: 2026-12-30 01:53:59 +0000; uuid: 9F2474E3-78E4-4FA6-BC78-6682BFD6B777; systemScheduled: YES; returnToPrimaryUI: NO; scheduleFreebee: YES; reason: CSLSSnapshotReasonAppBackgrounded>
+2026-12-30 01:52:59.156 Df runningboardd[2377:976e] [com.apple.runningboard:process] XPC connection invalidated: [xpcservice<com.apple.ax.MauiTTSSupport.MauiAUSP([app<it.discosizer.jarvis.watchkitapp((null))>:11316])>{vt hash: 0}:12780]
+2026-12-30 01:52:59.240 Df Carousel[2373:97b5] [com.apple.Carousel:snapshot] it.discosizer.jarvis.watchkitapp has terminated, cancelling outstanding snapshots
+2026-12-30 01:52:59.240 Df Carousel[2373:9634] [com.apple.UserNotifications:RemoteNotifications] [it.discosizer.jarvis.watchkitapp] it.discosizer.jarvis.watchkitapp application state changed to <RBSProcessState| task:none debug:none>
+2026-12-30 01:52:59.243 Df Carousel[2373:9634] [com.apple.UserNotifications:RemoteNotifications] [it.discosizer.jarvis.watchkitapp] Ignore becoming background for application without push registration
+2026-12-30 01:52:59.256 Df Carousel[2373:9634] [com.apple.Carousel:prelaunch] <CSLPrelaunchActivityManager: 0x1033a8f80; state: CSLPrelaunchStateStopped; #appsToPrelaunch: 0> prelaunchable apps have changed, processing {(
+    <CSLPrelaunchableApp: 0x10e5492f0; bundleID: com.apple.QuickboardViewService; prelaunchDate: 2026-12-30 01:48:44 +0000>,
+    <CSLPrelaunchableApp: 0x10fc992f0; bundleID: com.apple.MobileSMS; prelaunchDate: 2026-12-30 01:48:59 +0000>,
+    <CSLPrelaunchableApp: 0x10fc8d960; bundleID: it.discosizer.jarvis.watchkitapp; prelaunchDate: 2026-12-30 02:00:59 +0000>
+)}
+2026-12-30 01:52:59.278 E  runningboardd[2377:97d7] [com.apple.runningboard:general] RBSStateCapture remove item called for untracked item <RBConnectionClient| 11316 name:app<it.discosizer.jarvis.watchkitapp((null))> entitlements:<RBEntitlements| [
+			
+			]> inheritanceManager:<RBClientInheritanceManager| >>
+2026-12-30 01:52:59.995 Df Carousel[2373:9634] [com.apple.FrontBoard:Common] [FBSystemService][0xa1aa] Received request to open "it.discosizer.jarvis.watchkitapp" from testmanagerd:4333.
+2026-12-30 01:52:59.995 Df Carousel[2373:281a] [com.apple.Carousel:ui] (IOSSHLWorkspace) handleOpenApplicationRequest: <FBSystemServiceOpenApplicationRequest: 0x1088eb260; trusted: YES; bundleID: it.discosizer.jarvis.watchkitapp; client: osservice<com.apple.testmanagerd>:4333>
+2026-12-30 01:52:59.999 Df Carousel[2373:281a] [com.apple.Carousel:scene_presentation] (CSLMainUIScenePresentationProvider) beginPresentingState: <CSLMainUIState: 0x10d50a640; type: App; bundleIdentifier: it.discosizer.jarvis.watchkitapp>, fromState: <CSLMainUIState: 0x10d4f0480; type: Clock>
+2026-12-30 01:52:59.999 Df Carousel[2373:281a] [com.apple.Carousel:scene_presentation] provider:<CSLMainUIScenePresentationProvider:0x10fc83ea0> requested to begin transition to presentations (
+    "<CUISScenePresentation: 0x108441480; sceneIdentifier: com.apple.Carousel; state: animatingIn; level: -1>",
+    "<CUISScenePresentation: 0x10d5e31a0; sceneIdentifier: com.apple.clockface; state: visible; level: -1>"
+), transitioning:[<CSLMainUIScenePresentationProvider; elapsed: 0.00s; completions: [EC24F561-EC4E-4CBD-993A-20C48234924A]>]
+2026-12-30 01:52:59.999 Df Carousel[2373:281a] [com.apple.Carousel:scene_presentation] _sortedScenePresentations is (
+    "<CSLScenePresentationAndProvider: 0x10840a970; scenePresentation: <CUISScenePresentation: 0x108441480; sceneIdentifier: com.apple.Carousel; state: animatingIn; level: -1>; sceneProvider: \134"<CSLMainUIScenePresentationProvider: 0x10fc83ea0>\134"; levelWithinProvider: 2>",
+    "<CSLScenePresentationAndProvider: 0x10843f880; scenePresentation: <CUISScenePresentation: 0x10d5e31a0; sceneIdentifier: com.apple.clockface; state: visible; level: -1>; sceneProvider: \134"<CSLMainUIScenePresentationProvider: 0x10fc83ea0>\134"; levelWithinProvider: 1>"
+)
+2026-12-30 01:52:59.999 Df Carousel[2373:281a] [com.apple.Carousel:scene_presentation] _presentationForFBScenes: scene (
+    "com.apple.Carousel",
+    "com.apple.clockface"
+), _alwaysOnEnabled=NO
+2026-12-30 01:52:59.999 Df Carousel[2373:281a] [com.apple.Carousel:scene_presentation] processScenePresentations – updated presentation (no session) to <BLSHBacklightEnvironmentPresentation: 0x10d5113f0> {
+    <0x102f3fd80:com.apple.Carousel>;
+    <0x10df4bfe0:com.apple.clockface>;
+}
+2026-12-30 01:53:00.001 Df Carousel[2373:281a] [com.apple.FrontBoard:Process] Asked to bootstrap a new process with identity: app<it.discosizer.jarvis.watchkitapp((null))>
+2026-12-30 01:53:00.001 Df Carousel[2373:281a] [com.apple.FrontBoard:Process] Creating process (sync=false) with identity: app<it.discosizer.jarvis.watchkitapp((null))>
+2026-12-30 01:53:00.001 Df Carousel[2373:281a] [com.apple.FrontBoard:ProcessWorkspace] Created <FBWorkspace: 0x102fae1e0; <FBApplicationProcess: 0x102fad6f0; app<it.discosizer.jarvis.watchkitapp>:<invalid>>>
+2026-12-30 01:53:00.001 Df Carousel[2373:97b5] [com.apple.FrontBoard:Process] Bootstrapping app<it.discosizer.jarvis.watchkitapp> with intent foreground-interactive
+2026-12-30 01:53:00.004 Df Carousel[2373:281a] [com.apple.Carousel:fluidui] CSLMainUITransitionTransaction transitioning to state <CSLMainUIState: 0x10d50a640; type: App; bundleIdentifier: it.discosizer.jarvis.watchkitapp>, for reason openURL, animated YES
+2026-12-30 01:53:00.004 Df Carousel[2373:281a] [com.apple.Carousel:fluidui] MainUIStateMachine transitioned to state Application it.discosizer.jarvis.watchkitapp, previous Clock
+2026-12-30 01:53:00.009 Df runningboardd[2377:94d9] [com.apple.runningboard:ttl] Acquiring assertion targeting app<it.discosizer.jarvis.watchkitapp((null))> from originator [osservice<com.apple.Carousel>:2373] with description <RBSAssertionDescriptor| "FBApplicationProcess" ID:2377-2373-409 target:app<it.discosizer.jarvis.watchkitapp((null))> attributes:[
+	<RBSDomainAttribute| domain:"com.apple.frontboard" name:"Bootstrap-Foreground" sourceEnvironment:"(null)">,
+	<RBSDomainAttribute| domain:"com.apple.frontboard" name:"Visibility" sourceEnvironment:"(null)">
+	]>
+2026-12-30 01:53:00.009 Df runningboardd[2377:94d9] [com.apple.runningboard:ttl] Assertion 2377-2373-409 (target:app<it.discosizer.jarvis.watchkitapp((null))>) will be created as active
+2026-12-30 01:53:00.009 Df runningboardd[2377:94d9] [com.apple.runningboard:job] Creating and launching job for: app<it.discosizer.jarvis.watchkitapp((null))>
+2026-12-30 01:53:00.009 Df runningboardd[2377:94d9] [com.apple.runningboard:general] _mutateContextIfNeeded called for it.discosizer.jarvis.watchkitapp
+2026-12-30 01:53:00.009 Df runningboardd[2377:94d9] [com.apple.runningboard:job] 'app<it.discosizer.jarvis.watchkitapp((null))>' Skipping container path lookup because containerization was prevented (<RBSLaunchContext: 0x102e6dde0>)
+2026-12-30 01:53:00.010 Df runningboardd[2377:94d7] [com.apple.runningboard:job_oversize] 'app<it.discosizer.jarvis.watchkitapp((null))>' Constructed job description:
+<dictionary: 0x102d79320> { count = 19, transaction: 0, voucher = 0x0, contents =
+	"ProcessType" => <string: 0x102d64fa0> { length = 3, contents = "App" }
+	"EnableTransactions" => <bool: 0x1d68c6530>: false
+	"_ManagedBy" => <string: 0x102d79960> { length = 22, contents = "com.apple.runningboard" }
+	"RootedSimulatorPath" => <bool: 0x1d68c6510>: true
+	"CFBundleIdentifier" => <string: 0x102d74ee0> { length = 32, contents = "it.discosizer.jarvis.watchkitapp" }
+	"_ResourceCoalition" => <string: 0x102d7a470> { length = 45, contents = "app<it.discosizer.jarvis.watchkitapp((null))>" }
+	"ThrottleInterval" => <int64: 0xa1f1948d80298e8f>: 2147483647
+	"MachServices" => <dictionary: 0x102d7b940> { count = 0, transaction: 0, voucher = 0x0, contents =
+	}
+	"EnablePressuredExit" => <bool: 0x1d68c6530>: false
+	"InitialTaskRole" => <int64: 0xa1f1948e7fd6717f>: 1
+	"UserName" => <string: 0x102d65920> { length = 6, contents = "mobile" }
+	"EnvironmentVariables" => <dictionary: 0x102d7b1d0> { count = 16, transaction: 0, voucher = 0x0, contents =
+		"DYLD_FRAMEWORK_PATH" => <string: 0x102d7a4d0> { length = 76, contents = "/Users/runner/work/jarvis/jarvis/ddPolso/Build/Products/Debug-watchsimulator" }
+		"XCODE_SCHEME_NAME" => <string: 0x102d84910> { length = 9, contents = "DitoPolso" }
+		"TMPDIR" => <string: 0x102d85270> { length = 164, contents = "/Users/runner/Library/Developer/CoreSimulator/Devices/7EB8B1DC-6964-47AA-BCA1-49E5CC8FF724/data/Containers/Data/Application/26105DCA-1EF3-44C6-87AE-ABA4F261926E/tmp" }
+		"POLSO_CARTELLA" => <string: 0x102d75710> { length = 10, contents = "/tmp/polso" }
+		"HOME" => <string: 0x102d83a90> { length = 160, contents = "/Users/runner/Library/Developer/CoreSimulator/Devices/7EB8B1DC-6964-47AA-BCA1-49E5CC8FF724/data/Containers/Data/Application/26105DCA-1EF3-44C6-87AE-ABA4F261926E" }
+		"__XPC_DYLD_FRAMEWORK_PATH" => <string: 0x102d75000> { length = 76, contents = "/Users/runner/work/jarvis/jarvis/ddPolso/Build/Products/Debug-watchsimulator" }
+		"APP_DISTRIBUTOR_ID_OVERRIDE" => <string: 0x102d64c90> { length = 18, contents = "com.apple.AppStore" }
+		"CFFIXED_USER_HOME" => <string: 0x102d4c510> { length = 160, contents = "/Users/runner/Library/Developer/CoreSimulator/Devices/7EB8B1DC-6964-47AA-BCA1-49E5CC8FF724/data/Containers/Data/Application/26105DCA-1EF3-44C6-87AE-ABA4F261926E" }
+		"__XPC_DYLD_LIBRARY_PATH" => <string: 0x102d768e0> { length = 76, contents = "/Users/runner/work/jarvis/jarvis/ddPolso/Build/Products/Debug-watchsimulator" }
+		"__XCODE_BUILT_PRODUCTS_DIR_PATHS" => <string: 0x102d85c60> { length = 76, contents = "/Users/runner/work/jarvis/jarvis/ddPolso/Build/Products/Debug-watchsimulator" }
+		"POLSO_VARIANTE" => <string: 0x102d85380> { length = 1, contents = "0" }
+		"POLSO" => <string: 0x102d85c90> { length = 1, contents = "1" }
+		"TZ" => <string: 0x102d74760> { length = 11, contents = "Europe/Rome" }
+		"POLSO_RESTA" => <string: 0x102d62a60> { length = 1, contents = "1" }
+		"POLSO_SOLE" => <string: 0x102d819d0> { length = 6, contents = "vitals" }
+		"DYLD_LIBRARY_PATH" => <string: 0x102d838b0> { length = 76, contents = "/Users/runner/work/jarvis/jarvis/ddPolso/Build/Products/Debug-watchsimulator" }
+	}
+	"_AdditionalProperties" => <dictionary: 0x102d628e0> { count = 1, transaction: 0, voucher = 0x0, contents =
+		"RunningBoard" => <dictionary: 0x102d7ee40> { count = 5, transaction: 0, voucher = 0x0, contents =
+			"TMPDIR" => <string: 0x102d65390> { length = 164, contents = "/Users/runner/Library/Developer/CoreSimulator/Devices/7EB8B1DC-6964-47AA-BCA1-49E5CC8FF724/data/Containers/Data/Application/26105DCA-1EF3-44C6-87AE-ABA4F261926E/tmp" }
+			"Managed" => <bool: 0x1d68c6510>: true
+			"HOME" => <string: 0x102d606b0> { length = 160, contents = "/Users/runner/Library/Developer/CoreSimulator/Devices/7EB8B1DC-6964-47AA-BCA1-49E5CC8FF724/data/Containers/Data/Application/26105DCA-1EF3-44C6-87AE-ABA4F261926E" }
+			"RunningBoardLaunchedIdentity" => <dictionary: 0x102d788a0> { count = 2, transaction: 0, voucher = 0x0, contents =
+				"TYPE" => <int64: 0xa1f1948e7fd67167>: 2
+				"EAI" => <string: 0x102d7b7e0> { length = 32, contents = "it.discosizer.jarvis.watchkitapp" }
+			}
+			"RunningBoardLaunched" => <bool: 0x1d68c6510>: true
+		}
+	}
+	"ExitTimeOut" => <int64: 0xa1f1948e7fd6717f>: 1
+	"Label" => <string: 0x102d82e10> { length = 66, contents = "UIKitApplication:it.discosizer.jarvis.watchkitapp[96af][rb-legacy]" }
+	"MaterializeDatalessFiles" => <bool: 0x1d68c6510>: true
+	"_LaunchType" => <int64: 0xa1f1948e7fd6716f>: 3
+	"ProgramArguments" => <array: 0x102d7d750> { count = 1, capacity = 8, contents =
+		0: <string: 0x102d7bc40> { length = 216, contents = "/Users/runner/Library/Developer/CoreSimulator/Devices/7EB8B1DC-6964-47AA-BCA1-49E5CC8FF724/data/Containers/Bundle/Application/164468BB-21CD-4C83-A28E-EBEA7ED477A8/JarvisOrologio Watch App.app/JarvisOrologio Watch App" }
+	}
+	"Program" => <string: 0x102d7f9a0> { length = 216, contents = "/Users/runner/Library/Developer/CoreSimulator/Devices/7EB8B1DC-6964-47AA-BCA1-49E5CC8FF724/data/Containers/Bundle/Application/164468BB-21CD-4C83-A28E-EBEA7ED477A8/JarvisOrologio Watch App.app/JarvisOrologio Watch App" }
+}
+2026-12-30 01:53:00.108 Df runningboardd[2377:94d9] [com.apple.runningboard:general] Full encoding handle [app<it.discosizer.jarvis.watchkitapp((null))>:12921], with data fd2cc8ef00003279, and pid 12921
+2026-12-30 01:53:00.109 Df runningboardd[2377:94d9] [com.apple.runningboard:process] [app<it.discosizer.jarvis.watchkitapp((null))>:12921] Memory Limits: active 0 inactive 0
+ <RBJetsamProperties| tasklimit=0
+(null)>
+2026-12-30 01:53:00.109 Df runningboardd[2377:94d9] [com.apple.runningboard:process] [app<it.discosizer.jarvis.watchkitapp((null))>:12921] This process will be managed.
+2026-12-30 01:53:00.109 E  runningboardd[2377:94d9] [com.apple.runningboard:process] [app<it.discosizer.jarvis.watchkitapp((null))>:12921] Memorystatus failed with unexpected error: Operation not permitted (1)
+2026-12-30 01:53:00.109 Df runningboardd[2377:94d9] [com.apple.runningboard:process] [app<it.discosizer.jarvis.watchkitapp((null))>:12921] is not freezer eligible, disabling freezing.
+2026-12-30 01:53:00.109 E  runningboardd[2377:94d9] [com.apple.runningboard:process] [app<it.discosizer.jarvis.watchkitapp((null))>:12921] Memorystatus failed with unexpected error: Invalid argument (22)
+2026-12-30 01:53:00.109 E  runningboardd[2377:94d9] [com.apple.runningboard:process] [app<it.discosizer.jarvis.watchkitapp((null))>:12921] Memorystatus failed with unexpected error: Operation not permitted (1)
+2026-12-30 01:53:00.109 Df runningboardd[2377:94d9] [com.apple.runningboard:ttl] Now tracking process: [app<it.discosizer.jarvis.watchkitapp((null))>:12921]
+2026-12-30 01:53:00.109 Df runningboardd[2377:94d9] [com.apple.runningboard:assertion] [app<it.discosizer.jarvis.watchkitapp((null))>:12921]: applying persistent assertion '2377-2373-409 (target:app<it.discosizer.jarvis.watchkitapp((null))>)'
+2026-12-30 01:53:00.109 Df runningboardd[2377:97d7] [com.apple.runningboard:monitor] Calculated state for app<it.discosizer.jarvis.watchkitapp((null))>: running-active (role: UserInteractiveFocal) (endowments: {(
+    <RBSProcessEndowmentInfo| namespace:com.apple.frontboard.visibility env:(null)  0>
+)})
+2026-12-30 01:53:00.110 Df runningboardd[2377:94d9] [com.apple.runningboard:assertion] Using default underlying assertion for app: [app<it.discosizer.jarvis.watchkitapp((null))>:12921]
+2026-12-30 01:53:00.110 Df runningboardd[2377:94d9] [com.apple.runningboard:ttl] Acquiring assertion targeting [app<it.discosizer.jarvis.watchkitapp((null))>:12921] from originator [app<it.discosizer.jarvis.watchkitapp((null))>:12921] with description <RBSAssertionDescriptor| "RB Underlying Assertion" ID:2377-2377-410 target:12921 attributes:[
+	<RBSDomainAttribute| domain:"com.apple.underlying" name:"defaultUnderlyingAppAssertion" sourceEnvironment:"(null)">,
+	<RBSAcquisitionCompletionAttribute| policy:AfterApplication>
+	]>
+2026-12-30 01:53:00.110 Df runningboardd[2377:94d9] [com.apple.runningboard:ttl] Assertion 2377-2377-410 (target:[app<it.discosizer.jarvis.watchkitapp((null))>:12921]) will be created as active
+2026-12-30 01:53:00.111 Df Carousel[2373:97b5] [com.apple.FrontBoard:Process] [app<it.discosizer.jarvis.watchkitapp>:12921] Bootstrap success!
+2026-12-30 01:53:00.111 Df runningboardd[2377:976e] [com.apple.runningboard:ttl] [app<it.discosizer.jarvis.watchkitapp((null))>:12921] Resuming task.
+2026-12-30 01:53:00.112 Df Carousel[2373:97b5] [com.apple.runningboard:process] Hit the server for a process handle 1d2cc8ef00003279 that resolved to: [app<it.discosizer.jarvis.watchkitapp((null))>:12921]
+2026-12-30 01:53:00.112 Df Carousel[2373:86a7] [com.apple.runningboard:process] Hit the server for a process handle 1d2cc8ef00003279 that resolved to: [app<it.discosizer.jarvis.watchkitapp((null))>:12921]
+2026-12-30 01:53:00.112 Df Carousel[2373:97b5] [com.apple.FrontBoard:Process] [app<it.discosizer.jarvis.watchkitapp>:12921] Setting process task state to: Running
+2026-12-30 01:53:00.112 Df Carousel[2373:97b5] [com.apple.FrontBoard:Process] [app<it.discosizer.jarvis.watchkitapp>:12921] Setting process visibility to: Foreground
+2026-12-30 01:53:00.112 Df Carousel[2373:97b5] [com.apple.FrontBoard:ProcessWorkspace] [app<it.discosizer.jarvis.watchkitapp>:12921] Registering event dispatcher after bootstrap
+2026-12-30 01:53:00.112 Df Carousel[2373:97b5] [com.apple.FrontBoard:ProcessWorkspace] [app<it.discosizer.jarvis.watchkitapp>:12921] Initial launch assertion state: ForegroundFocal.
+2026-12-30 01:53:00.112 Df Carousel[2373:97b5] [com.apple.runningboard:process] Starting death monitoring for handle [app<it.discosizer.jarvis.watchkitapp((null))>:12921]
+2026-12-30 01:53:00.113 Df Carousel[2373:97b5] [com.apple.FrontBoard:Process] Adding: <FBApplicationProcess: 0x102fad6f0; app<it.discosizer.jarvis.watchkitapp>:12921(v6708)>
+2026-12-30 01:53:00.114 Df Carousel[2373:281a] [com.apple.FrontBoard:ProcessScene] [0x1100ec6a0:(FBSceneManager):it.discosizer.jarvis.watchkitapp] Initialized with connection: 0x11066f4a0.
+2026-12-30 01:53:00.115 Df Carousel[2373:281a] [com.apple.FrontBoard:ProcessWorkspace] [app<it.discosizer.jarvis.watchkitapp>:12921] Registered new scene: <FBUIApplicationWorkspaceScene: 0x1100ec6a0; (FBSceneManager):it.discosizer.jarvis.watchkitapp> (fromRemnant = 0)
+2026-12-30 01:53:00.115 Df Carousel[2373:281a] [com.apple.FrontBoard:Scene] [(FBSceneManager):it.discosizer.jarvis.watchkitapp][1] Scene activated.
+2026-12-30 01:53:00.115 Df Carousel[2373:97b4] [com.apple.FrontBoard:ProcessWorkspace] [app<it.discosizer.jarvis.watchkitapp>:12921] Workspace interruption policy did change: terminate
+2026-12-30 01:53:00.115 Df Carousel[2373:281a] [com.apple.UIKit:SceneDeactivation] Now tracking: <FBScene: 0x103425e30; FBSceneManager:it.discosizer.jarvis.watchkitapp>
+2026-12-30 01:53:00.116 Df runningboardd[2377:97d8] [com.apple.runningboard:ttl] Acquiring assertion targeting [app<it.discosizer.jarvis.watchkitapp((null))>:12921] from originator [osservice<com.apple.Carousel>:2373] with description <RBSAssertionDescriptor| "com.apple.frontboard.after-life.subordinate" ID:2377-2373-411 target:12921 attributes:[
+	<RBSDomainAttribute| domain:"com.apple.frontboard" name:"AfterLife-Subordinate" sourceEnvironment:"(null)">
+	]>
+2026-12-30 01:53:00.116 Df runningboardd[2377:97d8] [com.apple.runningboard:ttl] Assertion 2377-2373-411 (target:[app<it.discosizer.jarvis.watchkitapp((null))>:12921]) will be created as active
+2026-12-30 01:53:00.116 Df runningboardd[2377:97d7] [com.apple.runningboard:general] [app<it.discosizer.jarvis.watchkitapp((null))>:12921] reported to RB as running
+2026-12-30 01:53:00.116 Df Carousel[2373:281a] [com.apple.UIKit:SceneDeactivation] [it.discosizer.jarvis.watchkitapp] Setting deactivation reasons to: 'systemAnimation' for reason: scene settings update - settings are eligible for deactivation reasons.
+2026-12-30 01:53:00.117 Df Carousel[2373:281a] [com.apple.FrontBoard:Scene] [(FBSceneManager):it.discosizer.jarvis.watchkitapp] scene content state changed: preparing
+2026-12-30 01:53:00.117 Df Carousel[2373:9695] [com.apple.FrontBoard:ProcessScene] [0x1100ec6a0:(FBSceneManager):it.discosizer.jarvis.watchkitapp] Scene lifecycle state did change: Foreground
+2026-12-30 01:53:00.118 Df Carousel[2373:9695] [com.apple.FrontBoard:ProcessScene] [0x1100ec6a0:(FBSceneManager):it.discosizer.jarvis.watchkitapp] Scene assertion state did change: ForegroundFocal.
+2026-12-30 01:53:00.118 Df Carousel[2373:9695] [com.apple.FrontBoard:ProcessWorkspace] [app<it.discosizer.jarvis.watchkitapp>:12921] Launch assertion supersedes update of workspace assertion to ForegroundFocal.
+2026-12-30 01:53:00.118 Df Carousel[2373:9695] [com.apple.FrontBoard:ProcessWorkspace] [app<it.discosizer.jarvis.watchkitapp>:12921] Workspace assertion state did change: ForegroundFocal (acquireAssertion = NO).
+2026-12-30 01:53:00.118 Df Carousel[2373:9695] [com.apple.FrontBoard:ProcessWorkspace] [app<it.discosizer.jarvis.watchkitapp>:12921] Workspace interruption policy did change: reconnect
+2026-12-30 01:53:00.119 Df runningboardd[2377:97d8] [com.apple.runningboard:ttl] Invalidating assertion 2377-2373-411 (target:[app<it.discosizer.jarvis.watchkitapp((null))>:12921]) from originator [osservice<com.apple.Carousel>:2373]
+2026-12-30 01:53:00.120 Df runningboardd[2377:97d8] [com.apple.runningboard:ttl] Acquiring assertion targeting [app<it.discosizer.jarvis.watchkitapp((null))>:12921] from originator [osservice<com.apple.Carousel>:2373] with description <RBSAssertionDescriptor| "com.apple.frontboard.after-life.interrupted" ID:2377-2373-412 target:12921 attributes:[
+	<RBSDomainAttribute| domain:"com.apple.frontboard" name:"AfterLife-Interrupted" sourceEnvironment:"(null)">
+	]>
+2026-12-30 01:53:00.120 Df runningboardd[2377:97d8] [com.apple.runningboard:ttl] Assertion 2377-2373-412 (target:[app<it.discosizer.jarvis.watchkitapp((null))>:12921]) will be created as inactive as originator process has not exited
+2026-12-30 01:53:00.120 Df runningboardd[2377:97d7] [com.apple.runningboard:monitor] Calculated state for app<it.discosizer.jarvis.watchkitapp((null))>: running-active (role: UserInteractiveFocal) (endowments: {(
+    <RBSProcessEndowmentInfo| namespace:com.apple.frontboard.visibility env:(null)  0>
+)})
+2026-12-30 01:53:00.121 Df runningboardd[2377:97d7] [com.apple.runningboard:monitor] Calculated state for app<it.discosizer.jarvis.watchkitapp((null))>: running-active (role: UserInteractiveFocal) (endowments: {(
+    <RBSProcessEndowmentInfo| namespace:com.apple.frontboard.visibility env:(null)  0>
+)})
+2026-12-30 01:53:00.121 Df Carousel[2373:86a7] [com.apple.runningboard:monitor] Received state update for 12921 (app<it.discosizer.jarvis.watchkitapp((null))>, running-active-Visible
+2026-12-30 01:53:00.125 Df runningboardd[2377:976e] [com.apple.runningboard:ttl] [app<it.discosizer.jarvis.watchkitapp((null))>:12921] Set darwin role to: UserInteractiveFocal
+2026-12-30 01:53:00.125 E  runningboardd[2377:976e] [com.apple.runningboard:process] [app<it.discosizer.jarvis.watchkitapp((null))>:12921] Error 1 setting Carplay mode to 0: Operation not permitted
+2026-12-30 01:53:00.125 Df runningboardd[2377:976e] [com.apple.runningboard:ttl] [app<it.discosizer.jarvis.watchkitapp((null))>:12921] visiblity is yes
+2026-12-30 01:53:00.125 Df runningboardd[2377:976d] [com.apple.runningboard:assertion] Successfully acquired underlying assertion for [app<it.discosizer.jarvis.watchkitapp((null))>:12921]
+2026-12-30 01:53:00.137 Df Carousel[2373:97b6] [com.apple.Carousel:prelaunch] <CSLFreezer: 0x102f347b0> adding prelaunch 1 freezerApps({(
+    "it.discosizer.jarvis.watchkitapp"
+)})
+2026-12-30 01:53:00.142 Df Carousel[2373:97b4] [com.apple.UserNotifications:RemoteNotifications] [it.discosizer.jarvis.watchkitapp] it.discosizer.jarvis.watchkitapp application state changed to <RBSProcessState| task:running-active debug:none endowmentNamespace:[
+	com.apple.frontboard.visibility
+	]>
+2026-12-30 01:53:00.143 Df Carousel[2373:97b4] [com.apple.UserNotifications:RemoteNotifications] [it.discosizer.jarvis.watchkitapp] Ignore becoming foreground for application without push registration
+2026-12-30 01:53:00.221 Df Carousel[2373:9634] [com.apple.runningboard:monitor] Received state update for 12921 (app<it.discosizer.jarvis.watchkitapp((null))>, running-active-Visible
+2026-12-30 01:53:00.230 Df runningboardd[2377:94d7] [com.apple.runningboard:monitor] Calculated state for app<it.discosizer.jarvis.watchkitapp((null))>: running-active (role: UserInteractiveFocal) (endowments: {(
+    <RBSProcessEndowmentInfo| namespace:com.apple.frontboard.visibility env:(null)  0>
+)})
+2026-12-30 01:53:00.231 Df Carousel[2373:97b6] [com.apple.runningboard:monitor] Received state update for 12921 (app<it.discosizer.jarvis.watchkitapp((null))>, running-active-Visible
+2026-12-30 01:53:00.381 Df Carousel[2373:281a] [com.apple.FrontBoard:Scene] [(FBSceneManager):com.apple.clockface] Removing parent scene.
+2026-12-30 01:53:00.382 Df runningboardd[2377:98a9] [com.apple.runningboard:ttl] Invalidating assertion 2377-2373-408 (target:[app<com.apple.clockface((null))>:2929](UIScene:com.apple.frontboard.systemappservices/FBSceneManager:com.apple.clockface)) from originator [osservice<com.apple.Carousel>:2373]
+2026-12-30 01:53:00.387 Df Carousel[2373:281a] [com.apple.Carousel:idle_navigation] <Carousel.ScreenOffIdleNavigator: 0x10e23d7f0> didSettle on <CSLMainUIState: 0x102f12450; type: App; bundleIdentifier: it.discosizer.jarvis.watchkitapp>
+2026-12-30 01:53:00.388 Df Carousel[2373:281a] [com.apple.UIKit:SceneDeactivation] [it.discosizer.jarvis.watchkitapp] Setting deactivation reasons to: '(none)' for reason: updateAllScenesForBand - Assertion removed.
+2026-12-30 01:53:00.391 Df Carousel[2373:281a] [com.apple.Carousel:crown] crown focus updateFocus setting crown focus to app[it.discosizer.jarvis.watchkitapp 12921]
+2026-12-30 01:53:00.393 Df Carousel[2373:281a] [com.apple.Carousel:idle_navigation] <Carousel.ScreenOffIdleNavigator: 0x10dff22b0> didSettle on <CSLMainUIState: 0x102f12450; type: App; bundleIdentifier: it.discosizer.jarvis.watchkitapp>
+2026-12-30 01:53:00.393 Df Carousel[2373:86a7] [com.apple.UserNotifications:Connections] [it.discosizer.jarvis.watchkitapp] Setting 1 notification categories
+2026-12-30 01:53:00.393 Df Carousel[2373:281a] [com.apple.Carousel:usage_metering] CSLUIVisitMetricsCollector updated visit state to: <CSLUIMutableVisitState: 0x1100e50d0; clockFace: NTKBigNumeralsDigitalFace; backlightState: ActiveOn; mainUIState: <CSLMainUIState: 0x102f12450; type: App; bundleIdentifier: it.discosizer.jarvis.watchkitapp>; scrollCenterAppearState: disappeared; scrollCenterEdge: None; alertIdentifier
+2026-12-30 01:53:00.395 Df Carousel[2373:281a] [com.apple.Carousel:usage_metering] CSLUIVisitMetricsCollector updated active metric entry to: <CSLUIVisitMetricEntry: 0x10d51fbf0; visitMetric: <CSLUIVisitMetric: 0x10d594250; location: application; identifier: it.discosizer.jarvis.watchkitapp; backlightState: ActiveOn>; arrivalTime: 379.923573>
+2026-12-30 01:53:00.395 Df Carousel[2373:281a] [com.apple.Carousel:scene_presentation] (CSLMainUIScenePresentationProvider) didSettle: <CSLMainUIState: 0x102f12450; type: App; bundleIdentifier: it.discosizer.jarvis.watchkitapp>
+2026-12-30 01:53:00.400 Df Carousel[2373:281a] [com.apple.Carousel:scene_presentation] provider:<CSLMainUIScenePresentationProvider:0x10fc83ea0> requested to begin transition to presentations (
+    "<CUISScenePresentation: 0x10d560500; sceneIdentifier: com.apple.Carousel; state: animatingIn; level: -1>",
+    "<CUISScenePresentation: 0x10d50e260; sceneIdentifier: com.apple.clockface; state: visible; level: -1>",
+    "<CUISScenePresentation: 0x10d567d50; sceneIdentifier: it.discosizer.jarvis.watchkitapp; state: visible; level: -1>"
+), transitioning:[<CSLMainUIScenePresentationProvider; elapsed: 0.00s; completions: [B94D9548-A443-4539-A8DE-12FDC85AE678]>]
+2026-12-30 01:53:00.401 Df backboardd[2397:8bcb] [com.apple.iohid:default] Connection added: IOHIDEventSystemConnection uuid:541A18A5-753D-4B41-828B-61001E9B9C62 pid:12921 process:JarvisOrologio Watch App type:Passive entitlements:0x0 caller:BackBoardServices: ___getHIDEventSystemClient_block_invoke + 276 attributes:{
+    HighFrequency = 0;
+    bundleID = "it.discosizer.jarvis.watchkitapp";
+    pid = 12921;
+} state:0x0 events:0 mask:0x0 dropped:0 dropStatus:0 droppedMask:0x0 lastDroppedTime:NONE
+2026-12-30 01:53:00.401 Df backboardd[2397:8bcb] [com.apple.BackBoard:HID] Adding client connection: <BKHIDClientConnection: 0x102784fc0; IOHIDEventSystemConnectionRef: 0x1027eaf90; vpid: 12921(v6708); taskPort: 0x13CDF; bundleID: it.discosizer.jarvis.watchkitapp> for client: IOHIDEventSystemConnection uuid:541A18A5-753D-4B41-828B-61001E9B9C62 pid:12921 process:JarvisOrologio Watch App type:Passive entitlements:0x0 c
+    HighFrequency = 0;
+    bundleID = "it.discosizer.jarvis.watchkitapp";
+    pid = 12921;
+} state:0x0 events:0 mask:0x0 dropped:0 dropStatus:0 droppedMask:0x0 lastDroppedTime:NONE
+2026-12-30 01:53:00.401 Df Carousel[2373:281a] [com.apple.Carousel:scene_presentation] _sortedScenePresentations is (
+    "<CSLScenePresentationAndProvider: 0x1100f8b90; scenePresentation: <CUISScenePresentation: 0x10d560500; sceneIdentifier: com.apple.Carousel; state: animatingIn; level: -1>; sceneProvider: \134"<CSLMainUIScenePresentationProvider: 0x10fc83ea0>\134"; levelWithinProvider: 3>",
+    "<CSLScenePresentationAndProvider: 0x1100987b0; scenePresentation: <CUISScenePresentation: 0x10d50e260; sceneIdentifier: com.apple.clockface; state: visible; level: -1>; sceneProvider: \134"<CSLMainUIScenePresentationProvider: 0x10fc83ea0>\134"; levelWithinProvider: 2>",
+    "<CSLScenePresentationAndProvider: 0x1100eabc0; scenePresentation: <CUISScenePresentation: 0x10d567d50; sceneIdentifier: it.discosizer.jarvis.watchkitapp; state: visible; level: -1>; sceneProvider: \134"<CSLMainUIScenePresentationProvider: 0x10fc83ea0>\134"; levelWithinProvider: 1>"
+)
+2026-12-30 01:53:00.402 Df Carousel[2373:281a] [com.apple.Carousel:scene_presentation] _presentationForFBScenes: scene (
+    "com.apple.Carousel",
+    "com.apple.clockface",
+    "it.discosizer.jarvis.watchkitapp"
+), _alwaysOnEnabled=NO
+2026-12-30 01:53:00.403 Df Carousel[2373:281a] [com.apple.Carousel:scene_presentation] processScenePresentations – updated presentation (no session) to <BLSHBacklightEnvironmentPresentation: 0x110696750> {
+    <0x102f3fd80:com.apple.Carousel>;
+    <0x10df4bfe0:com.apple.clockface>;
+    <0x1106980f0:it.discosizer.jarvis.watchkitapp>;
+    <0x11009ed50:StatusBar-it.discosizer.jarvis.watchkitapp>;
+}
+2026-12-30 01:53:00.403 Df Carousel[2373:281a] [com.apple.Carousel:scene_presentation] provider:<CSLMainUIScenePresentationProvider:0x10fc83ea0> requested to end transition to presentations (
+    "<CUISScenePresentation: 0x10d5193c0; sceneIdentifier: it.discosizer.jarvis.watchkitapp; state: visible; level: -1>"
+) transitioning:[<CSLMainUIScenePresentationProvider; elapsed: 0.00s; completions: []>]
+2026-12-30 01:53:00.404 Df Carousel[2373:281a] [com.apple.Carousel:scene_presentation] _sortedScenePresentations is (
+    "<CSLScenePresentationAndProvider: 0x1033bb2c0; scenePresentation: <CUISScenePresentation: 0x10d5193c0; sceneIdentifier: it.discosizer.jarvis.watchkitapp; state: visible; level: -1>; sceneProvider: \134"<CSLMainUIScenePresentationProvider: 0x10fc83ea0>\134"; levelWithinProvider: 1>"
+)
+2026-12-30 01:53:00.405 Df Carousel[2373:281a] [com.apple.Carousel:scene_presentation] _presentationForFBScenes: scene (
+    "it.discosizer.jarvis.watchkitapp"
+), _alwaysOnEnabled=NO
+2026-12-30 01:53:00.405 Df Carousel[2373:281a] [com.apple.Carousel:scene_presentation] processScenePresentations – updated presentation (no session) to <BLSHBacklightEnvironmentPresentation: 0x10d6e6720> {
+    <0x1106980f0:it.discosizer.jarvis.watchkitapp>;
+    <0x11009ed50:StatusBar-it.discosizer.jarvis.watchkitapp>;
+}
+2026-12-30 01:53:00.409 Df runningboardd[2377:98a9] [com.apple.runningboard:connection] Setting client for [app<it.discosizer.jarvis.watchkitapp((null))>:12921] as ready
+2026-12-30 01:53:00.412 Df runningboardd[2377:976d] [com.apple.runningboard:ttl] Acquiring assertion targeting [app<it.discosizer.jarvis.watchkitapp((null))>:12921] from originator [app<it.discosizer.jarvis.watchkitapp((null))>:12921] with description <RBSAssertionDescriptor| "Shared Background Assertion 0 for it.discosizer.jarvis.watchkitapp" ID:2377-12921-413 target:12921 attributes:[
+	<RBSLegacyAttribute| requestedReason:FinishTask reason:FinishTask flags:( PreventTaskSuspend )>,
+	<RBSAcquisitionCompletionAttribute| policy:AfterValidation>
+	]>
+2026-12-30 01:53:00.412 Df runningboardd[2377:976d] [com.apple.runningboard:ttl] Assertion 2377-12921-413 (target:[app<it.discosizer.jarvis.watchkitapp((null))>:12921]) will be created as inactive as start-time-defining assertions exist
+2026-12-30 01:53:00.414 Df Carousel[2373:97b6] [com.apple.FrontBoard:ProcessWorkspace] [app<it.discosizer.jarvis.watchkitapp>:12921] Connection established.
+2026-12-30 01:53:00.415 Df Carousel[2373:97b6] [com.apple.FrontBoard:ProcessWorkspace] [app<it.discosizer.jarvis.watchkitapp>:12921] created proxy of <BSXPCServiceConnectionProxy<FBSWorkspaceServiceServerInterface>: 0x10d53f920>
+2026-12-30 01:53:00.416 Df Carousel[2373:9634] [com.apple.FrontBoard:Process] [app<it.discosizer.jarvis.watchkitapp>:12921] Connection to remote process established!
+2026-12-30 01:53:00.416 Df Carousel[2373:97b6] [com.apple.Carousel:prelaunch] it.discosizer.jarvis.watchkitapp launched
+2026-12-30 01:53:00.416 Df Carousel[2373:9634] [com.apple.FrontBoard:ProcessScene] [0x1100ec6a0:(FBSceneManager):it.discosizer.jarvis.watchkitapp] Sending scene action [Logical Activate][0x4bff] to process 0x102fad6f0 (watchdog: 19.70s)
+2026-12-30 01:53:00.416 Df Carousel[2373:9634] [com.apple.FrontBoard:ProcessScene] [0x1100ec6a0:(FBSceneManager):it.discosizer.jarvis.watchkitapp] Sending scene create.
+2026-12-30 01:53:00.420 Df backboardd[2397:8cc2] [com.apple.BackBoard:EventDelivery] new deferring rules for pid:2373: [
+    [2373-3]; <keyboardFocus; builtin; …ontboard.systemappservices/FBSceneManager:com.apple.Carousel> -> <token: 0x7ACA0C23; pid: 2373>; reason: …gin event deferring in keyboardFocus for window: 0x10e258c50,
+    [2373-12]; <keyboardFocus; CSL-mainUI> -> <token: …mappservices/FBSceneManager:it.discosizer.jarvis.watchkitapp; pid: 12921>; reason: …ices/FBSceneManager:it.discosizer.jarvis.watchkitapp (12921),
+    [2373-1]; <keyboardFocus> -> <token: CSL-mainUI; pid: 2373>; reason: CUISEventFocusManager
+]
+2026-12-30 01:53:00.420 Df backboardd[2397:8cc2] [com.apple.BackBoard:EventDelivery] chain did update (setDeferringRules) <keyboardFocus; display: null> [
+    <token: CSL-mainUI; pid: 2373>,
+    <token: com.apple.frontboard.systemappservices/FBSceneManager:it.discosizer.jarvis.watchkitapp; pid: 12921>
+]
+2026-12-30 01:53:00.420 Df backboardd[2397:8cc2] [com.apple.BackBoard:EventDelivery] chain did update (setDeferringRules) <keyboardFocus; display: builtin> [
+    <token: CSL-mainUI; pid: 2373>,
+    <token: com.apple.frontboard.systemappservices/FBSceneManager:it.discosizer.jarvis.watchkitapp; pid: 12921>
+]
+2026-12-30 01:53:00.424 Df Carousel[2373:97b6] [com.apple.FrontBoard:ProcessWorkspace] received incoming handshake : process=<FBApplicationProcess: 0x102fad6f0; app<it.discosizer.jarvis.watchkitapp>:12921(v6708); taskState: Running; visibility: Foreground> remote=<BSAuditToken: 0x10d53dd60; AUID: 501; EUID: 501; EGID: 20; RUID: 501; RGID: 20; PID: 12921; ASID: 100012; PIDVersion: 26376> remnants=0
+2026-12-30 01:53:00.425 Df Carousel[2373:281a] [com.apple.Carousel:workspace] received reconnection handshake <FBSceneClientHandshake:0x102fa8950; [app<it.discosizer.jarvis.watchkitapp((null))>:12921] remnants=0> from <FBApplicationProcess: 0x102fad6f0; app<it.discosizer.jarvis.watchkitapp>:12921(v6708)>
+2026-12-30 01:53:00.493 Df runningboardd[2377:98a9] [com.apple.runningboard:monitor] Calculated state for app<com.apple.clockface((null))>: running-active (role: UserInteractiveFocal) (endowments: {(
+    <RBSProcessEndowmentInfo| namespace:com.apple.frontboard.visibility env:(null)  0>
+)})
+2026-12-30 01:53:00.494 Df runningboardd[2377:94d7] [com.apple.runningboard:connection] Inheritance changeset: <RBSInheritanceChangeSet| gained:{(
+)} lost:{(
+    <RBSInheritance| environment:UIScene:com.apple.frontboard.systemappservices/FBSceneManager:com.apple.clockface name:com.apple.frontboard.visibility origID:2377-2373-408 payload 17366327389883471337>
+)}>
+2026-12-30 01:53:00.495 Df Carousel[2373:9634] [com.apple.runningboard:monitor] Received state update for 2929 (app<com.apple.clockface((null))>, running-active-Visible
+2026-12-30 01:53:00.601 Df Carousel[2373:97b4] [com.apple.runningboard:monitor] Received state update for 12921 (app<it.discosizer.jarvis.watchkitapp((null))>, running-active-Visible
+2026-12-30 01:53:00.624 E  Carousel[2373:9695] [com.apple.Carousel:sessions] client is not entitled and _clientBundleID JarvisOrologio Watch App does not match requested bundleID it.discosizer.jarvis.watchkitapp. rejecting
+2026-12-30 01:53:00.629 E  Carousel[2373:97b5] [com.apple.Carousel:sessions] client is not entitled and _clientBundleID JarvisOrologio Watch App does not match requested bundleID it.discosizer.jarvis.watchkitapp. rejecting
+2026-12-30 01:53:00.631 E  Carousel[2373:9695] [com.apple.Carousel:sessions] client is not entitled and _clientBundleID JarvisOrologio Watch App does not match requested bundleID it.discosizer.jarvis.watchkitapp. rejecting
+2026-12-30 01:53:00.636 E  Carousel[2373:97b5] [com.apple.Carousel:sessions] client is not entitled and _clientBundleID JarvisOrologio Watch App does not match requested bundleID it.discosizer.jarvis.watchkitapp. rejecting
+2026-12-30 01:53:00.641 Df backboardd[2397:4bb3] [com.apple.BackBoard:EventDelivery] new deferring rules for pid:12921: [
+    [12921-1]; <keyboardFocus; builtin; …mappservices/FBSceneManager:it.discosizer.jarvis.watchkitapp> -> <token: 0x4B41B745; pid: 12921>; reason: …gin event deferring in keyboardFocus for window: 0x10720f500,
+    [12921-2]; <keyboardFocus; builtin> -> <token: 0x4B41B745; pid: 12921>; reason: …gin event deferring in keyboardFocus for window: 0x10720f500
+]
+2026-12-30 01:53:00.641 Df backboardd[2397:4bb3] [com.apple.BackBoard:EventDelivery] chain did update (setDeferringRules) <keyboardFocus; display: null; compatibilityDisplay: builtin> [
+    <token: CSL-mainUI; pid: 2373>,
+    <token: com.apple.frontboard.systemappservices/FBSceneManager:it.discosizer.jarvis.watchkitapp; pid: 12921>,
+    <token: 0x4B41B745; pid: 12921>
+]
+2026-12-30 01:53:00.641 Df backboardd[2397:4bb3] [com.apple.BackBoard:EventDelivery] chain did update (setDeferringRules) <keyboardFocus; display: builtin> [
+    <token: CSL-mainUI; pid: 2373>,
+    <token: com.apple.frontboard.systemappservices/FBSceneManager:it.discosizer.jarvis.watchkitapp; pid: 12921>,
+    <token: 0x4B41B745; pid: 12921>
+]
+2026-12-30 01:53:00.908 Df Carousel[2373:281a] [com.apple.FrontBoard:Scene] [(FBSceneManager):it.discosizer.jarvis.watchkitapp] Received action(s): BLSInvalidateFrameSpecifiersAction
+2026-12-30 01:53:01.003 Df Carousel[2373:97b5] [com.apple.FrontBoard:ProcessScene] [0x1100ec6a0:(FBSceneManager):it.discosizer.jarvis.watchkitapp] Scene action [Logical Activate][0x4bff] completed with success: 1
+2026-12-30 01:53:01.003 Df Carousel[2373:281a] [com.apple.FrontBoard:Scene] [(FBSceneManager):it.discosizer.jarvis.watchkitapp] scene content state changed: ready
+2026-12-30 01:53:01.008 Df runningboardd[2377:98a9] [com.apple.runningboard:ttl] Invalidating assertion 2377-12921-413 (target:[app<it.discosizer.jarvis.watchkitapp((null))>:12921]) from originator [app<it.discosizer.jarvis.watchkitapp((null))>:12921]
+2026-12-30 01:53:01.323 Df runningboardd[2377:94d7] [com.apple.runningboard:ttl] Acquiring assertion targeting [app<it.discosizer.jarvis.watchkitapp((null))>:12921] from originator [app<it.discosizer.jarvis.watchkitapp((null))>:12921] with description <RBSAssertionDescriptor| "AudioRecording" ID:2377-12921-414 target:12921 attributes:[
+	<RBSDomainAttribute| domain:"com.apple.mediaexperience" name:"AudioRecording" sourceEnvironment:"(null)">
+	]>
+2026-12-30 01:53:01.323 Df runningboardd[2377:94d7] [com.apple.runningboard:ttl] Assertion 2377-12921-414 (target:[app<it.discosizer.jarvis.watchkitapp((null))>:12921]) will be created as active
+2026-12-30 01:53:01.324 Df runningboardd[2377:98a9] [com.apple.runningboard:monitor] Calculated state for app<it.discosizer.jarvis.watchkitapp((null))>: running-active (role: UserInteractiveFocal) (endowments: {(
+    <RBSProcessEndowmentInfo| namespace:com.apple.frontboard.visibility env:(null)  0>
+)})
+2026-12-30 01:53:01.324 Df runningboardd[2377:94d7] [com.apple.runningboard:ttl] Attempting to rename power assertion 65535 for target app<it.discosizer.jarvis.watchkitapp((null))> to app<it.discosizer.jarvis.watchkitapp((null))>;2377-12921-414:AudioRecording;2377-2373-409:FBApplicationProcess
+2026-12-30 01:53:01.324 Df runningboardd[2377:976e] [com.apple.runningboard:ttl] Acquiring assertion targeting [app<it.discosizer.jarvis.watchkitapp((null))>:12921] from originator [app<it.discosizer.jarvis.watchkitapp((null))>:12921] with description <RBSAssertionDescriptor| "MediaPlayback" ID:2377-12921-415 target:12921 attributes:[
+	<RBSDomainAttribute| domain:"com.apple.mediaexperience" name:"MediaPlayback" sourceEnvironment:"(null)">
+	]>
+2026-12-30 01:53:01.324 Df runningboardd[2377:976e] [com.apple.runningboard:ttl] Assertion 2377-12921-415 (target:[app<it.discosizer.jarvis.watchkitapp((null))>:12921]) will be created as active
+2026-12-30 01:53:01.324 Df runningboardd[2377:94d7] [com.apple.runningboard:ttl] Attempting to rename power assertion 65535 for target app<it.discosizer.jarvis.watchkitapp((null))> to app<it.discosizer.jarvis.watchkitapp((null))>;2377-12921-414:AudioRecording;2377-12921-415:MediaPlayback;2377-2373-409:FBApplicationProcess
+2026-12-30 01:53:01.325 Df runningboardd[2377:98a9] [com.apple.runningboard:monitor] Calculated state for app<it.discosizer.jarvis.watchkitapp((null))>: running-active (role: UserInteractiveFocal) (endowments: {(
+    <RBSProcessEndowmentInfo| namespace:com.apple.frontboard.visibility env:(null)  0>
+)})
+2026-12-30 01:53:01.326 Df Carousel[2373:97b5] [com.apple.runningboard:monitor] Received state update for 12921 (app<it.discosizer.jarvis.watchkitapp((null))>, running-active-Visible
+2026-12-30 01:53:01.328 Df Carousel[2373:9634] [com.apple.runningboard:monitor] Received state update for 12921 (app<it.discosizer.jarvis.watchkitapp((null))>, running-active-Visible
+2026-12-30 01:53:01.460 Df Carousel[2373:86a7] [com.apple.FrontBoard:ProcessWorkspace] [app<it.discosizer.jarvis.watchkitapp>:12921] Now acquiring workspace assertion with state: ForegroundFocal.
+2026-12-30 01:53:01.461 Df runningboardd[2377:94d7] [com.apple.runningboard:ttl] Acquiring assertion targeting [app<it.discosizer.jarvis.watchkitapp((null))>:12921] from originator [osservice<com.apple.Carousel>:2373] with description <RBSAssertionDescriptor| "FBWorkspace (ForegroundFocal)" ID:2377-2373-416 target:12921 attributes:[
+	<RBSDomainAttribute| domain:"com.apple.frontboard" name:"Workspace-ForegroundFocal" sourceEnvironment:"(null)">,
+	<RBSAcquisitionCompletionAttribute| policy:AfterApplication>,
+	<RBSDomainAttribute| domain:"com.apple.frontboard" name:"Visibility" sourceEnvironment:"(null)">
+	]>
+2026-12-30 01:53:01.461 Df runningboardd[2377:94d7] [com.apple.runningboard:ttl] Assertion 2377-2373-416 (target:[app<it.discosizer.jarvis.watchkitapp((null))>:12921]) will be created as active
+2026-12-30 01:53:01.462 Df runningboardd[2377:98a9] [com.apple.runningboard:monitor] Calculated state for app<it.discosizer.jarvis.watchkitapp((null))>: running-active (role: UserInteractiveFocal) (endowments: {(
+    <RBSProcessEndowmentInfo| namespace:com.apple.frontboard.visibility env:(null)  0>
+)})
+2026-12-30 01:53:01.462 Df Carousel[2373:86a7] [com.apple.FrontBoard:ProcessWorkspace] [app<it.discosizer.jarvis.watchkitapp>:12921] Dropping launch assertion.
+2026-12-30 01:53:01.463 Df Carousel[2373:9634] [com.apple.runningboard:monitor] Received state update for 12921 (app<it.discosizer.jarvis.watchkitapp((null))>, running-active-Visible
+2026-12-30 01:53:01.463 Df runningboardd[2377:94d9] [com.apple.runningboard:ttl] Invalidating assertion 2377-2373-409 (target:app<it.discosizer.jarvis.watchkitapp((null))>) from originator [osservice<com.apple.Carousel>:2373]
+2026-12-30 01:53:01.568 Df runningboardd[2377:94d9] [com.apple.runningboard:monitor] Calculated state for app<it.discosizer.jarvis.watchkitapp((null))>: running-active (role: UserInteractiveFocal) (endowments: {(
+    <RBSProcessEndowmentInfo| namespace:com.apple.frontboard.visibility env:(null)  0>
+)})
+2026-12-30 01:53:01.568 Df runningboardd[2377:98a9] [com.apple.runningboard:ttl] Attempting to rename power assertion 65535 for target app<it.discosizer.jarvis.watchkitapp((null))> to app<it.discosizer.jarvis.watchkitapp((null))>;2377-12921-414:AudioRecording;2377-12921-415:MediaPlayback
+2026-12-30 01:53:01.568 Df Carousel[2373:97b5] [com.apple.runningboard:monitor] Received state update for 12921 (app<it.discosizer.jarvis.watchkitapp((null))>, running-active-Visible
+2026-12-30 01:53:01.678 Df Carousel[2373:281a] [com.apple.FrontBoard:Scene] [(FBSceneManager):it.discosizer.jarvis.watchkitapp] Setting parent scene: (FBSceneManager):com.apple.Carousel
+2026-12-30 01:53:01.679 Df Carousel[2373:281a] [com.apple.FrontBoard:Scene] [(FBSceneManager):it.discosizer.jarvis.watchkitapp] propagating 4 settings from (FBSceneManager):com.apple.Carousel
+2026-12-30 01:53:01.679 Df runningboardd[2377:98a9] [com.apple.runningboard:ttl] Acquiring assertion targeting [app<it.discosizer.jarvis.watchkitapp((null))>:12921](UIScene:com.apple.frontboard.systemappservices/FBSceneManager:it.discosizer.jarvis.watchkitapp) from originator [osservice<com.apple.Carousel>:2373] with description <RBSAssertionDescriptor| "injecting inherited from "UIScene:com.apple.frontboard.systemap
+	<RBSHereditaryGrant| endowmentNamespace:com.apple.boardservices.endpoint-injection UIScene:com.apple.frontboard.systemappservices/FBSceneManager:com.apple.Carousel>,
+	<RBSHereditaryGrant| endowmentNamespace:com.apple.frontboard.visibility UIScene:com.apple.frontboard.systemappservices/FBSceneManager:com.apple.Carousel>
+	]>
+2026-12-30 01:53:01.679 Df runningboardd[2377:98a9] [com.apple.runningboard:ttl] Assertion 2377-2373-417 (target:[app<it.discosizer.jarvis.watchkitapp((null))>:12921](UIScene:com.apple.frontboard.systemappservices/FBSceneManager:it.discosizer.jarvis.watchkitapp)) will be created as active
+2026-12-30 01:53:01.680 Df runningboardd[2377:94d7] [com.apple.runningboard:monitor] Calculated state for app<it.discosizer.jarvis.watchkitapp((null))>: running-active (role: UserInteractiveFocal) (endowments: {(
+    <RBSProcessEndowmentInfo| namespace:com.apple.frontboard.visibility env:(null)  0>,
+    <RBSProcessEndowmentInfo| namespace:com.apple.frontboard.visibility env:UIScene:com.apple.frontboard.systemappservices/FBSceneManager:it.discosizer.jarvis.watchkitapp payload: 17366327389883471337>
+)})
+2026-12-30 01:53:01.680 Df runningboardd[2377:98a9] [com.apple.runningboard:connection] Inheritance changeset: <RBSInheritanceChangeSet| gained:{(
+    <RBSInheritance| environment:UIScene:com.apple.frontboard.systemappservices/FBSceneManager:it.discosizer.jarvis.watchkitapp name:com.apple.frontboard.visibility origID:2377-2373-417 payload 17366327389883471337>
+)} lost:{(
+)}>
+2026-12-30 01:53:01.681 Df Carousel[2373:97b5] [com.apple.runningboard:monitor] Received state update for 12921 (app<it.discosizer.jarvis.watchkitapp((null))>, running-active-Visible
+2026-12-30 01:53:02.343 Df Carousel[2373:281a] [com.apple.FrontBoard:Scene] [(FBSceneManager):it.discosizer.jarvis.watchkitapp] Received action(s): BLSInvalidateFrameSpecifiersAction
+2026-12-30 01:53:06.887 Df Carousel[2373:281a] [com.apple.FrontBoard:Scene] [(FBSceneManager):it.discosizer.jarvis.watchkitapp] Received action(s): BLSInvalidateFrameSpecifiersAction
+2026-12-30 01:53:06.997 Df Carousel[2373:281a] [com.apple.FrontBoard:Scene] [(FBSceneManager):it.discosizer.jarvis.watchkitapp] Received action(s): BLSInvalidateFrameSpecifiersAction
+2026-12-30 01:53:07.001 Df runningboardd[2377:98a9] [com.apple.runningboard:ttl] Acquiring assertion targeting [app<it.discosizer.jarvis.watchkitapp((null))>:12921] from originator [app<it.discosizer.jarvis.watchkitapp((null))>:12921] with description <RBSAssertionDescriptor| "systemAnimationFence" ID:2377-12921-418 target:12921 attributes:[
+	<RBSLegacyAttribute| requestedReason:FinishTask reason:FinishTask flags:( AllowIdleSleep PreventTaskSuspend PreventTaskThrottleDown )>,
+	<RBSAcquisitionCompletionAttribute| policy:AfterValidation>
+	]>
+2026-12-30 01:53:07.001 Df runningboardd[2377:98a9] [com.apple.runningboard:ttl] Assertion 2377-12921-418 (target:[app<it.discosizer.jarvis.watchkitapp((null))>:12921]) will be created as inactive as start-time-defining assertions exist
+2026-12-30 01:53:07.063 Df runningboardd[2377:98a9] [com.apple.runningboard:ttl] Invalidating assertion 2377-12921-418 (target:[app<it.discosizer.jarvis.watchkitapp((null))>:12921]) from originator [app<it.discosizer.jarvis.watchkitapp((null))>:12921]
+2026-12-30 01:53:07.433 Df Carousel[2373:281a] [com.apple.FrontBoard:Scene] [(FBSceneManager):it.discosizer.jarvis.watchkitapp] Received action(s): BLSInvalidateFrameSpecifiersAction
+2026-12-30 01:53:17.841 Df Carousel[2373:281a] [com.apple.FrontBoard:Scene] [(FBSceneManager):it.discosizer.jarvis.watchkitapp] Received action(s): BLSInvalidateFrameSpecifiersAction
+2026-12-30 01:53:46.950 Df runningboardd[2377:97d7] [com.apple.runningboard:connection] Received termination request from [osservice<com.apple.testmanagerd>:4333] on <RBSProcessPredicate <RBSProcessBundleIdentifierPredicate "it.discosizer.jarvis.watchkitapp">> with context <RBSTerminateContext| explanation:Terminating for automation testing. reportType:None maxTerminationResistance:Absolute>
+2026-12-30 01:53:46.951 Df runningboardd[2377:97d7] [com.apple.runningboard:general] Found 1 extensions contained in it.discosizer.jarvis.watchkitapp
+2026-12-30 01:53:46.951 Df runningboardd[2377:97d7] [com.apple.runningboard:connection] expanding termination predicate from <RBSProcessPredicate <RBSProcessBundleIdentifierPredicate "it.discosizer.jarvis.watchkitapp">> to <RBSProcessPredicate <RBSProcessBundleIdentifiersPredicate| {(
+    "it.discosizer.jarvis.watchkitapp.JarvisComplicazione",
+    "it.discosizer.jarvis.watchkitapp"
+)}>>
+2026-12-30 01:53:46.951 Df runningboardd[2377:97d7] [com.apple.runningboard:process] Executing termination request for: <RBSProcessPredicate <RBSProcessBundleIdentifiersPredicate| {(
+    "it.discosizer.jarvis.watchkitapp.JarvisComplicazione",
+    "it.discosizer.jarvis.watchkitapp"
+)}>>
+2026-12-30 01:53:46.951 Df runningboardd[2377:97d7] [com.apple.runningboard:process] [app<it.discosizer.jarvis.watchkitapp((null))>:12921] Terminating with context: <RBSTerminateContext| explanation:Terminating for automation testing. reportType:None maxTerminationResistance:Absolute>
+2026-12-30 01:53:46.951 Df runningboardd[2377:97d7] [com.apple.runningboard:process] [app<it.discosizer.jarvis.watchkitapp((null))>:12921] terminate_with_reason() success
+2026-12-30 01:53:46.952 Df Carousel[2373:a9d1] [com.apple.FrontBoard:ProcessWorkspace] [app<it.discosizer.jarvis.watchkitapp>:12921] Workspace connection invalidated.
+2026-12-30 01:53:46.952 Df Carousel[2373:a9d1] [com.apple.FrontBoard:Process] [app<it.discosizer.jarvis.watchkitapp>:12921] Now flagged as pending exit for reason: workspace client connection invalidated
+2026-12-30 01:53:46.952 Df backboardd[2397:a9d4] [com.apple.iohid:default] Connection removed: IOHIDEventSystemConnection uuid:541A18A5-753D-4B41-828B-61001E9B9C62 pid:12921 process:JarvisOrologio Watch App type:Passive entitlements:0x0 caller:BackBoardServices: ___getHIDEventSystemClient_block_invoke + 276 attributes:{
+    HighFrequency = 0;
+    bundleID = "it.discosizer.jarvis.watchkitapp";
+    pid = 12921;
+} state:0x1 events:938 mask:0x800 dropped:0 dropStatus:0 droppedMask:0x0 lastDroppedTime:NONE
+2026-12-30 01:53:46.953 Df backboardd[2397:a9d4] [com.apple.BackBoard:HID] Removing client connection <BKHIDClientConnection: 0x102784fc0; IOHIDEventSystemConnectionRef: 0x1027eaf90; vpid: 12921(v6708); taskPort: 0x13CDF; bundleID: it.discosizer.jarvis.watchkitapp> for client: IOHIDEventSystemConnection uuid:541A18A5-753D-4B41-828B-61001E9B9C62 pid:12921 process:JarvisOrologio Watch App type:Passive entitlements:0x0 
+    HighFrequency = 0;
+    bundleID = "it.discosizer.jarvis.watchkitapp";
+    pid = 12921;
+} state:0x1 events:938 mask:0x800 dropped:0 dropStatus:0 droppedMask:0x0 lastDroppedTime:NONE source:HID
+2026-12-30 01:53:46.954 Df backboardd[2397:8cc3] [com.apple.BackBoard:EventDelivery] chain did update (setDeferringRules) <keyboardFocus; display: null> [
+    <token: CSL-mainUI; pid: 2373>,
+    <token: com.apple.frontboard.systemappservices/FBSceneManager:it.discosizer.jarvis.watchkitapp; pid: 12921>
+]
+2026-12-30 01:53:46.954 Df backboardd[2397:8cc3] [com.apple.BackBoard:EventDelivery] chain did update (setDeferringRules) <keyboardFocus; display: builtin> [
+    <token: CSL-mainUI; pid: 2373>,
+    <token: com.apple.frontboard.systemappservices/FBSceneManager:it.discosizer.jarvis.watchkitapp; pid: 12921>
+]
+2026-12-30 01:53:51.533 Df runningboardd[2377:a9cf] [com.apple.runningboard:ttl] [app<it.discosizer.jarvis.watchkitapp((null))>:12921] termination reported by launchd (15, 0, 9)
+2026-12-30 01:53:51.533 Df runningboardd[2377:a9cf] [com.apple.runningboard:process] Removing process: [app<it.discosizer.jarvis.watchkitapp((null))>:12921]
+2026-12-30 01:53:51.534 Df runningboardd[2377:a9cf] [com.apple.runningboard:job] Removing launch job for: [app<it.discosizer.jarvis.watchkitapp((null))>:12921]
+2026-12-30 01:53:51.534 Df runningboardd[2377:a9cf] [com.apple.runningboard:job] Removed job for [app<it.discosizer.jarvis.watchkitapp((null))>:12921]
+2026-12-30 01:53:51.534 Df runningboardd[2377:a9cf] [com.apple.runningboard:process] Removing assertions for terminated process: [app<it.discosizer.jarvis.watchkitapp((null))>:12921]
+2026-12-30 01:53:51.535 Df runningboardd[2377:a9cf] [com.apple.runningboard:assertion] Removed last relative-start-date-defining assertion for process app<it.discosizer.jarvis.watchkitapp((null))>
+2026-12-30 01:53:51.536 Df runningboardd[2377:acfe] [com.apple.runningboard:process] Notifying connection [osservice<com.apple.Carousel>:2373] that process [app<it.discosizer.jarvis.watchkitapp((null))>:12921] exited with context <RBSProcessExitContext| specific, status:<RBSProcessExitStatus| domain:runningboard(15) code:0>>
+2026-12-30 01:53:51.536 Df runningboardd[2377:acfd] [com.apple.runningboard:connection] Inheritance changeset: <RBSInheritanceChangeSet| gained:(null) lost:{(
+    <RBSInheritance| environment:(none) name:com.apple.frontboard.visibility origID:2377-2373-416 0>,
+    <RBSInheritance| environment:UIScene:com.apple.frontboard.systemappservices/FBSceneManager:it.discosizer.jarvis.watchkitapp name:com.apple.frontboard.visibility origID:2377-2373-417 payload 17366327389883471337>
+)}>
+2026-12-30 01:53:51.536 Df runningboardd[2377:acfd] [com.apple.runningboard:monitor] Calculated state for app<it.discosizer.jarvis.watchkitapp((null))>: none (role: None) (endowments: (null))
+2026-12-30 01:53:51.537 Df runningboardd[2377:acfd] [com.apple.runningboard:monitor] Calculated state for app<it.discosizer.jarvis.watchkitapp((null))>: none (role: None) (endowments: (null))
+2026-12-30 01:53:51.537 Df Carousel[2373:a9d2] [com.apple.FrontBoard:ProcessWorkspace] [app<it.discosizer.jarvis.watchkitapp>:12921] Workspace assertion invalidated: <NSError: 0x10d567730; domain: RBSAssertionErrorDomain; code: 1; "Assertions were invalidated">
+2026-12-30 01:53:51.538 Df Carousel[2373:86a7] [com.apple.runningboard:process] Calling process death completion block for handle [app<it.discosizer.jarvis.watchkitapp((null))>:12921]
+2026-12-30 01:53:51.538 Df Carousel[2373:86a7] [com.apple.FrontBoard:Process] [app<it.discosizer.jarvis.watchkitapp>:12921] Process exited: <RBSProcessExitContext| specific, status:<RBSProcessExitStatus| domain:runningboard(15) code:0>>.
+2026-12-30 01:53:51.538 Df Carousel[2373:86a7] [com.apple.FrontBoard:Process] [app<it.discosizer.jarvis.watchkitapp>:12921] Setting process task state to: Not Running
+2026-12-30 01:53:51.538 Df Carousel[2373:966e] [com.apple.runningboard:monitor] Received state update for 12921 (app<it.discosizer.jarvis.watchkitapp((null))>, none-NotVisible
+2026-12-30 01:53:51.538 Df Carousel[2373:86a7] [com.apple.FrontBoard:Process] [app<it.discosizer.jarvis.watchkitapp>:12921] Setting process visibility to: Unknown
+2026-12-30 01:53:51.539 Df Carousel[2373:86a7] [com.apple.FrontBoard:ProcessWorkspace] [app<it.discosizer.jarvis.watchkitapp>:12921] Invalidating workspace.
+2026-12-30 01:53:51.539 Df Carousel[2373:966e] [com.apple.runningboard:monitor] Received state update for 12921 (app<it.discosizer.jarvis.watchkitapp((null))>, none-NotVisible
+2026-12-30 01:53:51.539 Df Carousel[2373:86a7] [com.apple.FrontBoard:ProcessWorkspace] Removing source registration for processHandle: [app<it.discosizer.jarvis.watchkitapp((null))>:12921]
+2026-12-30 01:53:51.539 Df Carousel[2373:86a7] [com.apple.FrontBoard:ProcessScene] [0x1100ec6a0:(FBSceneManager):it.discosizer.jarvis.watchkitapp] Invalidated for connection: 0x11066f4a0.
+2026-12-30 01:53:51.540 Df Carousel[2373:86a7] [com.apple.FrontBoard:Process] Removing: <FBApplicationProcess: 0x102fad6f0; app<it.discosizer.jarvis.watchkitapp>:12921(v6708)>
+2026-12-30 01:53:51.540 Df Carousel[2373:86a7] [com.apple.Carousel:prelaunch] it.discosizer.jarvis.watchkitapp has exited for reason 128; next permitted launch date after 5 exits is in 960.0s at Wed Dec 30 02:09:51 2026
+2026-12-30 01:53:51.541 Df Carousel[2373:86a7] [com.apple.Carousel:workspace] <FBApplicationProcess: 0x102fad6f0; app<it.discosizer.jarvis.watchkitapp>:12921(v6708)> -> <RBSProcessExitContext| specific, status:<RBSProcessExitStatus| domain:runningboard(15) code:0>>
+2026-12-30 01:53:51.541 Df Carousel[2373:281a] [com.apple.Carousel:workspace] <IOSSHLApplication: 0x10d555710; bundleID: it.discosizer.jarvis.watchkitapp; pid: 12921; taskState: 4; activationState: 3> exited with exit reason 0x80
+2026-12-30 01:53:51.547 Df Carousel[2373:281a] [com.apple.FrontBoard:Scene] [(FBSceneManager):it.discosizer.jarvis.watchkitapp] Removing parent scene.
+2026-12-30 01:53:51.550 Df Carousel[2373:281a] [com.apple.Carousel:workspace] application needs exit transaction <IOSSHLApplication: 0x10d555710; bundleID: it.discosizer.jarvis.watchkitapp; pid: -1; taskState: 4; activationState: 0>
+2026-12-30 01:53:51.555 Df Carousel[2373:281a] [com.apple.Carousel:workspace] application it.discosizer.jarvis.watchkitapp still needs exit transaction: YES; isTopmost=YES; isRunning=NO; hasPendingLaunchRequest=NO
+2026-12-30 01:53:51.555 Df Carousel[2373:281a] [com.apple.Carousel:fluidui] CarouselClass handleMainUIEvent: <CSLMainUIEvent: 0x10df4f8f0; type: CSLMainUIEventTypeExitedApplication; bundleIdentifier: it.discosizer.jarvis.watchkitapp>
+2026-12-30 01:53:51.558 Df Carousel[2373:281a] [com.apple.UIKit:SceneDeactivation] [it.discosizer.jarvis.watchkitapp] Setting deactivation reasons to: 'systemAnimation' for reason: updateAllScenesForBand - Assertion added.
+2026-12-30 01:53:51.560 Df Carousel[2373:281a] [com.apple.Carousel:scene_presentation] (CSLMainUIScenePresentationProvider) beginPresentingState: <CSLMainUIState: 0x11063f020; type: Clock>, fromState: <CSLMainUIState: 0x10df77760; type: App; bundleIdentifier: it.discosizer.jarvis.watchkitapp>
+2026-12-30 01:53:51.560 Df Carousel[2373:281a] [com.apple.Carousel:scene_presentation] provider:<CSLMainUIScenePresentationProvider:0x10fc83ea0> requested to begin transition to presentations (
+    "<CUISScenePresentation: 0x1100e6560; sceneIdentifier: com.apple.Carousel; state: animatingIn; level: -1>",
+    "<CUISScenePresentation: 0x1100b49e0; sceneIdentifier: it.discosizer.jarvis.watchkitapp; state: visible; level: -1>",
+    "<CUISScenePresentation: 0x1100fc060; sceneIdentifier: com.apple.clockface; state: visible; level: -1>"
+), transitioning:[<CSLMainUIScenePresentationProvider; elapsed: 0.00s; completions: [9CC5E458-CBBB-4FCA-B4C5-7E6E63613B0E]>]
+2026-12-30 01:53:51.560 Df Carousel[2373:281a] [com.apple.Carousel:scene_presentation] _sortedScenePresentations is (
+    "<CSLScenePresentationAndProvider: 0x1100e91f0; scenePresentation: <CUISScenePresentation: 0x1100e6560; sceneIdentifier: com.apple.Carousel; state: animatingIn; level: -1>; sceneProvider: \134"<CSLMainUIScenePresentationProvider: 0x10fc83ea0>\134"; levelWithinProvider: 3>",
+    "<CSLScenePresentationAndProvider: 0x1100e7d80; scenePresentation: <CUISScenePresentation: 0x1100b49e0; sceneIdentifier: it.discosizer.jarvis.watchkitapp; state: visible; level: -1>; sceneProvider: \134"<CSLMainUIScenePresentationProvider: 0x10fc83ea0>\134"; levelWithinProvider: 2>",
+    "<CSLScenePresentationAndProvider: 0x1100ef580; scenePresentation: <CUISScenePresentation: 0x1100fc060; sceneIdentifier: com.apple.clockface; state: visible; level: -1>; sceneProvider: \134"<CSLMainUIScenePresentationProvider: 0x10fc83ea0>\134"; levelWithinProvider: 1>"
+)
+2026-12-30 01:53:51.561 Df Carousel[2373:281a] [com.apple.Carousel:scene_presentation] _presentationForFBScenes: scene (
+    "com.apple.Carousel",
+    "it.discosizer.jarvis.watchkitapp",
+    "com.apple.clockface"
+), _alwaysOnEnabled=NO
+2026-12-30 01:53:51.561 Df Carousel[2373:281a] [com.apple.Carousel:scene_presentation] processScenePresentations – updated presentation (no session) to <BLSHBacklightEnvironmentPresentation: 0x1033832b0> {
+    <0x102f3fd80:com.apple.Carousel>;
+    <0x1106980f0:it.discosizer.jarvis.watchkitapp>;
+    <0x11009ed50:StatusBar-it.discosizer.jarvis.watchkitapp>;
+    <0x10df4bfe0:com.apple.clockface>;
+}
+2026-12-30 01:53:51.563 Df Carousel[2373:281a] [com.apple.FrontBoard:Scene] [(FBSceneManager):it.discosizer.jarvis.watchkitapp] client invalidated
+2026-12-30 01:53:51.563 Df Carousel[2373:281a] [com.apple.FrontBoard:Scene] Invalidating scene: it.discosizer.jarvis.watchkitapp
+2026-12-30 01:53:51.564 Df Carousel[2373:281a] [com.apple.FrontBoard:Scene] [(FBSceneManager):it.discosizer.jarvis.watchkitapp][1] Scene invalidated.
+2026-12-30 01:53:51.564 Df Carousel[2373:281a] [com.apple.UIKit:SceneDeactivation] No longer tracking: <FBScene: 0x103425e30; (null):it.discosizer.jarvis.watchkitapp>
+2026-12-30 01:53:51.565 Df Carousel[2373:a9d0] [com.apple.Carousel:snapshot] it.discosizer.jarvis.watchkitapp~8441E66A-165E-4273-AE5B-2FAC94B93761: adding new system schedule item CSLSSnapshotReasonAppBackgrounded
+2026-12-30 01:53:51.566 E  Carousel[2373:281a] [com.apple.FrontBoard:Scene] [(FBSceneManager):it.discosizer.jarvis.watchkitapp] Update failed: <NSError: 0x10d407ed0; domain: FBSceneErrorDomain; code: 1 ("operation-failed"); "Scene update failed."> {
+    NSUnderlyingError = <NSError: 0x102fab760; domain: FBWorkspace; code: 1; "Scene client is invalid.">;
+}
+2026-12-30 01:53:51.568 Df Carousel[2373:281a] [com.apple.Carousel:fluidui] MainUIStateMachine transitioned to state Clock, previous Application it.discosizer.jarvis.watchkitapp
+2026-12-30 01:53:51.573 Df Carousel[2373:281a] [com.apple.FrontBoard:Scene] [(FBSceneManager):com.apple.clockface] Setting parent scene: (FBSceneManager):com.apple.Carousel
+2026-12-30 01:53:51.574 Df runningboardd[2377:97d7] [com.apple.runningboard:process] XPC connection invalidated: [app<it.discosizer.jarvis.watchkitapp((null))>:12921]
+2026-12-30 01:53:51.574 Df Carousel[2373:281a] [com.apple.FrontBoard:Scene] [(FBSceneManager):com.apple.clockface] propagating 4 settings from (FBSceneManager):com.apple.Carousel
+2026-12-30 01:53:51.574 Df runningboardd[2377:97d7] [com.apple.runningboard:ttl] Acquiring assertion targeting [app<com.apple.clockface((null))>:2929](UIScene:com.apple.frontboard.systemappservices/FBSceneManager:com.apple.clockface) from originator [osservice<com.apple.Carousel>:2373] with description <RBSAssertionDescriptor| "injecting inherited from "UIScene:com.apple.frontboard.systemappservices/FBSceneManager:co
+	<RBSHereditaryGrant| endowmentNamespace:com.apple.boardservices.endpoint-injection UIScene:com.apple.frontboard.systemappservices/FBSceneManager:com.apple.Carousel>,
+	<RBSHereditaryGrant| endowmentNamespace:com.apple.frontboard.visibility UIScene:com.apple.frontboard.systemappservices/FBSceneManager:com.apple.Carousel>
+	]>
+2026-12-30 01:53:51.574 Df runningboardd[2377:97d7] [com.apple.runningboard:ttl] Assertion 2377-2373-420 (target:[app<com.apple.clockface((null))>:2929](UIScene:com.apple.frontboard.systemappservices/FBSceneManager:com.apple.clockface)) will be created as active
+2026-12-30 01:53:51.575 Df runningboardd[2377:ad02] [com.apple.runningboard:monitor] Calculated state for app<com.apple.clockface((null))>: running-active (role: UserInteractiveFocal) (endowments: {(
+    <RBSProcessEndowmentInfo| namespace:com.apple.frontboard.visibility env:UIScene:com.apple.frontboard.systemappservices/FBSceneManager:com.apple.clockface payload: 17366327389883471337>,
+    <RBSProcessEndowmentInfo| namespace:com.apple.frontboard.visibility env:(null)  0>
+)})
+2026-12-30 01:53:51.575 Df runningboardd[2377:acfd] [com.apple.runningboard:connection] Inheritance changeset: <RBSInheritanceChangeSet| gained:{(
+    <RBSInheritance| environment:UIScene:com.apple.frontboard.systemappservices/FBSceneManager:com.apple.clockface name:com.apple.frontboard.visibility origID:2377-2373-420 payload 17366327389883471337>
+)} lost:{(
+)}>
+2026-12-30 01:53:51.577 Df Carousel[2373:ad00] [com.apple.runningboard:monitor] Received state update for 2929 (app<com.apple.clockface((null))>, running-active-Visible
+2026-12-30 01:53:51.582 Df Carousel[2373:281a] [com.apple.Carousel:usage_metering] CSLUIVisitMetricsCollector updated visit state to: <CSLUIMutableVisitState: 0x10d5923a0; clockFace: NTKBigNumeralsDigitalFace; backlightState: ActiveOn; mainUIState: <CSLMainUIState: 0x10d56df40; type: Clock>; scrollCenterAppearState: disappeared; scrollCenterEdge: None; alertIdentifier: 0x0; controlCenterPresented: NO>
+2026-12-30 01:53:51.583 Df Carousel[2373:281a] [com.apple.Carousel:usage_metering] CSLUIVisitMetricsCollector processing entry <CSLUIVisitMetricEntry: 0x10d51fbf0; visitMetric: <CSLUIVisitMetric: 0x10d594250; location: application; identifier: it.discosizer.jarvis.watchkitapp; backlightState: ActiveOn>; arrivalTime: 379.923573> with departureTime 431.111425
+2026-12-30 01:53:51.589 Df Carousel[2373:281a] [com.apple.Carousel:scene_presentation] provider:<CSLMainUIScenePresentationProvider:0x10fc83ea0> requested to end transition to presentations (
+    "<CUISScenePresentation: 0x10d5193c0; sceneIdentifier: com.apple.clockface; state: visible; level: -1>"
+) transitioning:[<CSLMainUIScenePresentationProvider; elapsed: 0.03s; completions: []>]
+2026-12-30 01:53:51.589 Df Carousel[2373:281a] [com.apple.Carousel:scene_presentation] _sortedScenePresentations is (
+    "<CSLScenePresentationAndProvider: 0x10d594e20; scenePresentation: <CUISScenePresentation: 0x10d5193c0; sceneIdentifier: com.apple.clockface; state: visible; level: -1>; sceneProvider: \134"<CSLMainUIScenePresentationProvider: 0x10fc83ea0>\134"; levelWithinProvider: 1>"
+)
+2026-12-30 01:53:51.589 Df Carousel[2373:281a] [com.apple.Carousel:scene_presentation] _presentationForFBScenes: scene (
+    "com.apple.clockface"
+), _alwaysOnEnabled=NO
+2026-12-30 01:53:51.589 Df Carousel[2373:281a] [com.apple.Carousel:scene_presentation] processScenePresentations – updated presentation (no session) to <BLSHBacklightEnvironmentPresentation: 0x10d407ed0> {
+    <0x10df4bfe0:com.apple.clockface>;
+}
+2026-12-30 01:53:51.660 Df Carousel[2373:a9d1] [com.apple.Carousel:snapshot] it.discosizer.jarvis.watchkitapp has terminated, cancelling outstanding snapshots
+2026-12-30 01:53:51.676 Df runningboardd[2377:97d7] [com.apple.runningboard:process] XPC connection invalidated: [app<it.discosizer.jarvis.watchkitapp((null))>:12921]
+2026-12-30 01:53:51.705 Df Carousel[2373:ad00] [com.apple.UserNotifications:RemoteNotifications] [it.discosizer.jarvis.watchkitapp] it.discosizer.jarvis.watchkitapp application state changed to <RBSProcessState| task:none debug:none>
+2026-12-30 01:53:51.706 Df Carousel[2373:ad00] [com.apple.UserNotifications:RemoteNotifications] [it.discosizer.jarvis.watchkitapp] Ignore becoming background for application without push registration
+2026-12-30 01:53:51.707 E  Carousel[2373:a9d0] [com.apple.Carousel:snapshot] Could not get process state for it.discosizer.jarvis.watchkitapp, Error Domain=RBSRequestErrorDomain Code=3 "Specified predicate did not match any processes" UserInfo={NSLocalizedFailureReason=Specified predicate did not match any processes}
+2026-12-30 01:53:51.708 E  Carousel[2373:a9d0] [com.apple.Carousel:snapshot] it.discosizer.jarvis.watchkitapp has been terminated, ignoring snapshot request <CSLSSnapshotScheduleItem: 0x10d647a80; date: 2026-12-30 01:54:51 +0000; uuid: 8441E66A-165E-4273-AE5B-2FAC94B93761; systemScheduled: YES; returnToPrimaryUI: NO; scheduleFreebee: YES; reason: CSLSSnapshotReasonAppBackgrounded>
+2026-12-30 01:53:51.709 Df Carousel[2373:86a7] [com.apple.Carousel:prelaunch] <CSLPrelaunchActivityManager: 0x1033a8f80; state: CSLPrelaunchStateStopped; #appsToPrelaunch: 0> prelaunchable apps have changed, processing {(
+    <CSLPrelaunchableApp: 0x10d511590; bundleID: com.apple.QuickboardViewService; prelaunchDate: 2026-12-30 01:48:44 +0000>,
+    <CSLPrelaunchableApp: 0x10d51fbf0; bundleID: com.apple.MobileSMS; prelaunchDate: 2026-12-30 01:48:59 +0000>,
+    <CSLPrelaunchableApp: 0x10d58ce90; bundleID: it.discosizer.jarvis.watchkitapp; prelaunchDate: 2026-12-30 02:09:51 +0000>
+)}
+2026-12-30 01:53:51.729 E  runningboardd[2377:97d7] [com.apple.runningboard:general] RBSStateCapture remove item called for untracked item <RBConnectionClient| 12921 name:app<it.discosizer.jarvis.watchkitapp((null))> entitlements:<RBEntitlements| [
+			
+			]> inheritanceManager:<RBClientInheritanceManager| >>
+2026-12-30 01:53:52.266 Df backboardd[2397:ad1d] [com.apple.iohid:default] Connection removed: IOHIDEventSystemConnection uuid:18A4B4A3-DE0A-4C3A-BBD1-A6D7ED16B5C6 pid:4560 process:DitoPolso-Runner type:Passive entitlements:0x0 caller:BackBoardServices: ___getHIDEventSystemClient_block_invoke + 276 attributes:{
+    HighFrequency = 0;
+    bundleID = "it.discosizer.ditopolso.xctrunner";
+    pid = 4560;
+} state:0x1 events:0 mask:0x0 dropped:0 dropStatus:0 droppedMask:0x0 lastDroppedTime:NONE
+2026-12-30 01:53:52.266 Df Carousel[2373:ad00] [com.apple.FrontBoard:ProcessWorkspace] [app<it.discosizer.ditopolso.xctrunner>:4560] Workspace connection invalidated.
+2026-12-30 01:53:52.266 Df backboardd[2397:ad1d] [com.apple.BackBoard:HID] Removing client connection <BKHIDClientConnection: 0x103140e20; IOHIDEventSystemConnectionRef: 0x103049540; vpid: 4560(v25A0); taskPort: 0x1681F; bundleID: it.discosizer.ditopolso.xctrunner> for client: IOHIDEventSystemConnection uuid:18A4B4A3-DE0A-4C3A-BBD1-A6D7ED16B5C6 pid:4560 process:DitoPolso-Runner type:Passive entitlements:0x0 caller:Ba
+    HighFrequency = 0;
+    bundleID = "it.discosizer.ditopolso.xctrunner";
+    pid = 4560;
+} state:0x1 events:0 mask:0x0 dropped:0 dropStatus:0 droppedMask:0x0 lastDroppedTime:NONE source:HID
+2026-12-30 01:53:52.267 Df Carousel[2373:ad00] [com.apple.FrontBoard:Process] [app<it.discosizer.ditopolso.xctrunner>:4560] Now flagged as pending exit for reason: workspace client connection invalidated
+2026-12-30 01:53:52.277 Df runningboardd[2377:ad04] [com.apple.runningboard:ttl] [app<it.discosizer.ditopolso.xctrunner((null))>:4560] termination reported by launchd (0, 0, 0)
+2026-12-30 01:53:52.277 Df runningboardd[2377:ad04] [com.apple.runningboard:process] Removing process: [app<it.discosizer.ditopolso.xctrunner((null))>:4560]
+2026-12-30 01:53:52.277 Df runningboardd[2377:ad04] [com.apple.runningboard:job] Removing launch job for: [app<it.discosizer.ditopolso.xctrunner((null))>:4560]
+2026-12-30 01:53:52.278 Df runningboardd[2377:ad04] [com.apple.runningboard:job] Removed job for [app<it.discosizer.ditopolso.xctrunner((null))>:4560]
+2026-12-30 01:53:52.278 Df runningboardd[2377:ad04] [com.apple.runningboard:process] Removing assertions for terminated process: [app<it.discosizer.ditopolso.xctrunner((null))>:4560]
+2026-12-30 01:53:52.278 Df runningboardd[2377:ad04] [com.apple.runningboard:assertion] Removed last relative-start-date-defining assertion for process app<it.discosizer.ditopolso.xctrunner((null))>
+2026-12-30 01:53:52.281 Df runningboardd[2377:ad02] [com.apple.runningboard:process] Notifying connection [osservice<com.apple.Carousel>:2373] that process [app<it.discosizer.ditopolso.xctrunner((null))>:4560] exited with context <RBSProcessExitContext| voluntary>
+2026-12-30 01:53:52.281 Df runningboardd[2377:a9cf] [com.apple.runningboard:monitor] Calculated state for app<it.discosizer.ditopolso.xctrunner((null))>: none (role: None) (endowments: (null))
+2026-12-30 01:53:52.281 Df runningboardd[2377:ad02] [com.apple.runningboard:monitor] Calculated state for app<it.discosizer.ditopolso.xctrunner((null))>: none (role: None) (endowments: (null))
+2026-12-30 01:53:52.282 Df Carousel[2373:86a7] [com.apple.runningboard:process] Calling process death completion block for handle [app<it.discosizer.ditopolso.xctrunner((null))>:4560]
+2026-12-30 01:53:52.282 Df Carousel[2373:86a7] [com.apple.FrontBoard:Process] [app<it.discosizer.ditopolso.xctrunner>:4560] Process exited: <RBSProcessExitContext| voluntary>.
+2026-12-30 01:53:52.282 Df Carousel[2373:86a7] [com.apple.FrontBoard:Process] [app<it.discosizer.ditopolso.xctrunner>:4560] Setting process task state to: Not Running
+2026-12-30 01:53:52.282 Df Carousel[2373:ad00] [com.apple.runningboard:monitor] Received state update for 4560 (app<it.discosizer.ditopolso.xctrunner((null))>, none-NotVisible
+2026-12-30 01:53:52.282 Df Carousel[2373:86a7] [com.apple.FrontBoard:Process] [app<it.discosizer.ditopolso.xctrunner>:4560] Setting process visibility to: Unknown
+2026-12-30 01:53:52.283 Df Carousel[2373:86a7] [com.apple.FrontBoard:ProcessWorkspace] [app<it.discosizer.ditopolso.xctrunner>:4560] Invalidating workspace.
+2026-12-30 01:53:52.284 Df Carousel[2373:86a7] [com.apple.FrontBoard:ProcessWorkspace] Removing source registration for processHandle: [app<it.discosizer.ditopolso.xctrunner((null))>:4560]
+2026-12-30 01:53:52.284 Df Carousel[2373:86a7] [com.apple.FrontBoard:ProcessScene] [0x10e20c270:(FBSceneManager):it.discosizer.ditopolso.xctrunner] Invalidated for connection: 0x11065e700.
+2026-12-30 01:53:52.284 Df Carousel[2373:86a7] [com.apple.FrontBoard:Process] Removing: <FBApplicationProcess: 0x102f6a550; app<it.discosizer.ditopolso.xctrunner>:4560(v25A0)>
+2026-12-30 01:53:52.285 Df Carousel[2373:86a7] [com.apple.Carousel:prelaunch] it.discosizer.ditopolso.xctrunner has exited for reason 1; next permitted launch date after 1 exits is in 60.0s at Wed Dec 30 01:54:52 2026
+2026-12-30 01:53:52.287 Df Carousel[2373:86a7] [com.apple.Carousel:workspace] <FBApplicationProcess: 0x102f6a550; app<it.discosizer.ditopolso.xctrunner>:4560(v25A0)> -> <RBSProcessExitContext| voluntary>
+2026-12-30 01:53:52.287 Df Carousel[2373:281a] [com.apple.Carousel:workspace] <IOSSHLApplication: 0x110657010; bundleID: it.discosizer.ditopolso.xctrunner; pid: 4560; taskState: 4; activationState: 0> exited with exit reason 0x1
+2026-12-30 01:53:52.288 Df Carousel[2373:281a] [com.apple.FrontBoard:Scene] [(FBSceneManager):it.discosizer.ditopolso.xctrunner] client invalidated
+2026-12-30 01:53:52.288 Df Carousel[2373:281a] [com.apple.FrontBoard:Scene] Invalidating scene: it.discosizer.ditopolso.xctrunner
+2026-12-30 01:53:52.289 Df Carousel[2373:281a] [com.apple.FrontBoard:Scene] [(FBSceneManager):it.discosizer.ditopolso.xctrunner][1] Scene invalidated.
+2026-12-30 01:53:52.289 Df Carousel[2373:86a7] [com.apple.runningboard:monitor] Received state update for 4560 (app<it.discosizer.ditopolso.xctrunner((null))>, none-NotVisible
+2026-12-30 01:53:52.335 Df runningboardd[2377:acff] [com.apple.runningboard:process] XPC connection invalidated: [app<it.discosizer.ditopolso.xctrunner((null))>:4560]
+2026-12-30 01:53:52.433 Df Carousel[2373:a9d2] [com.apple.UserNotifications:RemoteNotifications] [it.discosizer.ditopolso.xctrunner] it.discosizer.ditopolso.xctrunner application state changed to <RBSProcessState| task:none debug:none>
