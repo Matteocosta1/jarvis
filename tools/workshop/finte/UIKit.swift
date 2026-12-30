@@ -41,3 +41,11 @@ public class UIPinchGestureRecognizer: UIGestureRecognizer { public var scale: C
 extension NotificationCenter { public func addObserver(_ observer: Any, selector aSelector: Selector, name: NSNotification.Name?, object: Any?) {} }
 
 extension UIApplication { @discardableResult public func perform(_ s: Selector) -> Unmanaged<AnyObject>? { nil } }
+// per le prove del robot (ramo claude/tocco-dopo)
+@MainActor public class UIScene: UIResponder {}
+extension UIApplication { public var connectedScenes: Set<UIResponder> { [] } }
+extension UIWindowScene { public var windows: [UIWindow] { [] } }
+extension UIResponder { public var isFirstResponder: Bool { false } }
+extension UIView { public var subviews: [UIView] { [] } }
+@MainActor public protocol UITextInputTraits: NSObjectProtocol {}
+@MainActor public protocol UIKeyInput: UITextInputTraits { func insertText(_ text: String); var hasText: Bool { get } }

@@ -393,6 +393,8 @@ struct PuntiOlo {
 final class ManoOlo {
     struct Zona { let x: Double; let y: Double; let r: Double; let id: Int }
 
+    /// Banco (solo il robot): la mano dell'ologramma disegnato per ultimo, per sapere dove toccare.
+    static weak var ultima: ManoOlo?
     var giro = 0.0
     var vel = 0.0
     var dx = 0.0
@@ -490,6 +492,7 @@ enum MotoreOlo {
         guard W > 4, H > 4 else { return }
         let dt = M.ultimo.map { min(0.05, max(0, t - $0)) } ?? 1.0 / 60
         M.ultimo = t
+        ManoOlo.ultima = M                                       // banco
         M.passo(dt)
         M.zone.removeAll(keepingCapacity: true)
         M.t = t

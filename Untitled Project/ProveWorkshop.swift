@@ -1,0 +1,578 @@
+#if DEBUG && os(iOS)
+import ActivityKit
+import Combine
+import Foundation
+import QuartzCore
+import SwiftUI
+import UIKit
+
+// MARK: - IL BANCO DEL TOCCO · IL WORKSHOP CHE SI PROVA DA SOLO (30 dic 2026; solo ramo claude/tocco-dopo)
+// Le risposte sono quelle vere di jarvis-app (RaccontoWorkshop.swift, scritte da tools/tocco/workshop/racconta.mjs), coi loro tempi: al posto della rete
+// c'è FintoWorkshop. Le dita sono quelle del simulatore. Ogni riga ha «ok»: vero o falso.
+
+/// La funzione jarvis-app, finta: quello che l'app chiede riceve quello che il server vero ha risposto a quel punto del lavoro.
+nonisolated final class FintoWorkshop: URLProtocol, @unchecked Sendable {
+    private struct Riga { let azione: String; let t: Double; let testo: String; let ora: Double }
+    private struct Giro { let scena: String; let da: Double; let inizio: Date }
+    private static let serratura = NSLock()
+    nonisolated(unsafe) private static var scene: [String: [Riga]] = [:]
+    nonisolated(unsafe) private static var giri: [String: Giro] = [:]                 // progetto → il lavoro in corso (o l'ultimo)
+    nonisolated(unsafe) private static var prima: [String: Giro] = [:]                // progetto → l'ultimo lavoro finito
+    nonisolated(unsafe) private static var ordine: [String] = []
+    nonisolated(unsafe) private static var via: Set<String> = []
+    nonisolated(unsafe) private static var pronti: [String: [String: Any]] = [:]
+    nonisolated(unsafe) private static var voci: [String: Bool] = [:]
+    nonisolated(unsafe) private static var leve: [Int: Bool] = [:]
+    nonisolated(unsafe) private static var partito = Date()
+    nonisolated(unsafe) private static var richieste: [[String: Any]] = []
+    private static let progetto = ["crea": "magazzino", "prova": "magazzino", "modifica": "magazzino", "rompe": "magazzino", "nonfinita": "listino", "correggi": "listino",
+                                   "daprovare": "vetrina", "provadopo": "vetrina"]
+
+    static func parti() {
+        serratura.lock()
+        defer { serratura.unlock() }
+        guard scene.isEmpty else { return }
+        for r in RaccontoWorkshop.testo.split(separator: "\n") {
+            guard let d = (try? JSONSerialization.jsonObject(with: Data(r.utf8))) as? [String: Any], let s = d["scena"] as? String, let a = d["azione"] as? String, let o = d["risposta"],
+                  let j = try? JSONSerialization.data(withJSONObject: o) else { continue }
+            scene[s, default: []].append(Riga(azione: a, t: ((d["t"] as? NSNumber)?.doubleValue ?? 0) / 1000, testo: String(decoding: j, as: UTF8.self), ora: ((d["ora"] as? NSNumber)?.doubleValue ?? 0) / 1000))
+        }
+        partito = Date()
+        _ = URLProtocol.registerClass(FintoWorkshop.self)
+    }
+    /// Quello che l'app ha chiesto finora (per una sola azione).
+    static func chieste(_ azione: String) -> [[String: Any]] {
+        serratura.lock()
+        defer { serratura.unlock() }
+        return richieste.filter { $0["azione"] as? String == azione }
+    }
+    static func quanteScene() -> Int { serratura.lock(); defer { serratura.unlock() }; return scene.count }
+
+    override class func canInit(with request: URLRequest) -> Bool { request.url?.path.hasSuffix("/functions/v1/jarvis-app") == true }
+    override class func canonicalRequest(for request: URLRequest) -> URLRequest { request }
+    override func stopLoading() {}
+    override func startLoading() {
+        var dati = request.httpBody ?? Data()
+        if dati.isEmpty, let s = request.httpBodyStream {
+            s.open()
+            var b = [UInt8](repeating: 0, count: 65_536)
+            while true { let n = s.read(&b, maxLength: b.count); if n <= 0 { break }; dati.append(contentsOf: b.prefix(n)) }
+            s.close()
+        }
+        let corpo = (try? JSONSerialization.jsonObject(with: dati)) as? [String: Any] ?? [:]
+        Thread.sleep(forTimeInterval: 0.06)                                       // la rete
+        let r = Self.rispondi(corpo), d = (try? JSONSerialization.data(withJSONObject: r)) ?? Data("{}".utf8)
+        guard let u = request.url, let h = HTTPURLResponse(url: u, statusCode: 200, httpVersion: "HTTP/1.1", headerFields: ["Content-Type": "application/json"]) else { return }
+        client?.urlProtocol(self, didReceive: h, cacheStoragePolicy: .notAllowed)
+        client?.urlProtocol(self, didLoad: d)
+        client?.urlProtocolDidFinishLoading(self)
+    }
+
+    /// Le date del racconto spostate a oggi: il lavoro è cominciato quando l'app l'ha chiesto.
+    private static func sposta(_ t: String, _ di: Double) -> String {
+        guard let re = try? NSRegularExpression(pattern: "\\d{4}-\\d\\d-\\d\\dT\\d\\d:\\d\\d:\\d\\d\\.\\d{3}Z") else { return t }
+        let f = ISO8601DateFormatter()
+        f.formatOptions = [.withInternetDateTime, .withFractionalSeconds]
+        let n = NSMutableString(string: t)
+        for m in re.matches(in: t, range: NSRange(location: 0, length: n.length)).reversed() {
+            guard let d = f.date(from: n.substring(with: m.range)) else { continue }
+            n.replaceCharacters(in: m.range, with: f.string(from: d.addingTimeInterval(di)))
+        }
+        return n as String
+    }
+    /// La risposta di quell'azione, dopo tanti secondi di quel lavoro.
+    private static func pezzo(_ scena: String, _ azione: String, _ secondi: Double, _ inizio: Date) -> [String: Any] {
+        let v = (scene[scena] ?? []).enumerated().filter { $0.element.azione == azione }
+        guard let q = v.last(where: { $0.element.t <= secondi }) ?? v.first else { return ["errore": "nel racconto non c'è"] }
+        let chiave = "\(scena)/\(q.offset)/\(inizio.timeIntervalSince1970)"
+        if let p = pronti[chiave] { return p }
+        let r = q.element, t = sposta(r.testo, inizio.timeIntervalSince1970 - (r.ora - r.t))
+        let o = (try? JSONSerialization.jsonObject(with: Data(t.utf8))) as? [String: Any] ?? [:]
+        pronti[chiave] = o
+        return o
+    }
+    private static func fine(_ g: Giro) -> Double { (scene[g.scena] ?? []).map(\.t).max() ?? 0 }
+    private static func passati(_ g: Giro) -> Double { CACurrentMediaTime() - g.da }
+    private static func finito(_ g: Giro) -> Bool { passati(g) >= fine(g) }
+    /// Il lavoro coi file veri: quello di adesso se è finito, se no quello di prima.
+    private static func fatto(_ id: String) -> Giro? { giri[id].flatMap { finito($0) ? $0 : prima[id] } }
+    private static func comincia(_ scena: String) -> [String: Any] {
+        guard let id = progetto[scena] else { return ["errore": "scena sconosciuta"] }
+        if let g = giri[id], finito(g) { prima[id] = g }
+        let g = Giro(scena: scena, da: CACurrentMediaTime(), inizio: Date())
+        giri[id] = g
+        via.remove(id)
+        ordine.removeAll { $0 == id }
+        ordine.append(id)
+        return pezzo(scena, "avvio", 0, g.inizio)
+    }
+
+    private static func rispondi(_ c: [String: Any]) -> [String: Any] {
+        serratura.lock()
+        defer { serratura.unlock() }
+        richieste.append(c)
+        let azione = c["azione"] as? String ?? "", id = c["id"] as? String ?? "", testo = ((c["descrizione"] ?? c["richiesta"]) as? String ?? "").lowercased()
+        switch azione {
+        case "elenco":
+            var o = pezzo("base", "elenco", 0, partito)
+            var app = (o["app"] as? [[String: Any]] ?? []).filter { !via.contains($0["id"] as? String ?? "") }
+            for k in ordine where !via.contains(k) {
+                guard let g = giri[k], let v = pezzo(g.scena, "elenco", passati(g), g.inizio)["app"] as? [[String: Any]], let r = v.first(where: { $0["id"] as? String == k }) else { continue }
+                app.insert(r, at: 0)
+            }
+            o["app"] = app
+            o["automazioni"] = (o["automazioni"] as? [[String: Any]] ?? []).map { a in
+                var x = a
+                if let n = (a["id"] as? NSNumber)?.intValue, let su = leve[n] { x["accesa"] = su }
+                return x
+            }
+            return o
+        case "crea":
+            return comincia(testo.contains("listino") ? "nonfinita" : testo.contains("vetrina") ? "daprovare" : "crea")
+        case "prova": return comincia(id == "vetrina" ? "provadopo" : "prova")
+        case "correggi": return comincia("correggi")
+        case "modifica": return comincia(testo.contains("gigante") ? "rompe" : "modifica")
+        case "stato":
+            guard let g = giri[id] else { return pezzo("base", "leggi", 0, partito) }
+            return pezzo(g.scena, "stato", passati(g), g.inizio)
+        case "leggi", "versioni":
+            if id == "mostra" { return pezzo("base", azione, 0, partito) }
+            guard let g = fatto(id) else { return ["errore": "l'app non ha ancora una versione"] }
+            return pezzo(g.scena, azione, 999, g.inizio)
+        case "auto_prova": return pezzo("base", "auto_prova", 0, partito)
+        case "auto_accendi":
+            let n = (c["id"] as? NSNumber)?.intValue ?? 0
+            leve[n] = c["accesa"] as? Bool ?? true
+            let v = pezzo("base", "elenco", 0, partito)["automazioni"] as? [[String: Any]] ?? []
+            guard var a = v.first(where: { ($0["id"] as? NSNumber)?.intValue == n }) else { return ["errore": "automazione non trovata"] }
+            a["accesa"] = leve[n]
+            return ["automazione": a]
+        case "ch_voci", "ch_voce":
+            var o = pezzo("base", "ch_voci", 0, partito)
+            var v = o["voci"] as? [String: Any] ?? [:]
+            if let k = c["voce"] as? String, let su = c["accesa"] as? Bool { voci[k] = su }
+            for (k, su) in voci { v[k] = su }
+            o["voci"] = v
+            return o
+        case "idee": return ["idee": [["nome": "Spese studio", "frase": "segnare le spese dello studio col totale del mese", "tipo": "APP"], ["nome": "Denim", "frase": "mostrare i custom su denim", "tipo": "PORTFOLIO"],
+                                      ["nome": "Foto leggere", "frase": "ridurre le foto di una cartella", "tipo": "PROGRAMMA"]], "costo": 0.001]
+        case "elimina": via.insert(id); return ["ok": true]
+        case "salva_dati", "guarda", "isola": return ["ok": true]
+        default: return ["errore": "il robot non risponde a «\(azione)»"]
+        }
+    }
+}
+
+private struct Pezzo { let tipo: Int, nome: String, rett: CGRect }
+
+extension RegistaTocco {
+    private func attendi(_ massimo: Double, _ f: () -> Bool) async -> Double? {
+        let t0 = CACurrentMediaTime()
+        while CACurrentMediaTime() - t0 < massimo {
+            if f() { return CACurrentMediaTime() - t0 }
+            await dormi(0.02)
+        }
+        return nil
+    }
+    private func ms(_ s: Double?) -> Int { s.map { Int(($0 * 1000).rounded()) } ?? -1 }
+    private func centro(_ r: CGRect) -> CGPoint { CGPoint(x: r.midX, y: r.midY) }
+    private func zitto() async {
+        guard let g = ganci else { return }
+        if await attendi(6, { g.jarvis.fase == .attesa }) == nil { g.jarvis.interrompi(); _ = await attendi(3) { g.jarvis.fase == .attesa } }
+    }
+    private func censisci(_ nome: String) async -> [Pezzo] {
+        await comanda(["censimento": nome], attesa: 60)
+        guard let d = try? Data(contentsOf: Self.cartella.appendingPathComponent("censimento-\(nome).json")), let v = try? JSONSerialization.jsonObject(with: d) as? [[String: Any]] else { return [] }
+        return v.compactMap { e in
+            guard let n = e["n"] as? String, let t = (e["t"] as? NSNumber)?.intValue, let f = (e["f"] as? [NSNumber])?.map({ $0.doubleValue }), f.count == 4 else { return nil }
+            return Pezzo(tipo: t, nome: n, rett: CGRect(x: f[0], y: f[1], width: f[2], height: f[3]))
+        }
+    }
+    private var schermo: CGRect { FasciaAlta.finestra?.bounds ?? CGRect(x: 0, y: 0, width: 393, height: 852) }
+    /// Il più piccolo che si chiama così (intero, o l'inizio), dentro lo schermo.
+    private func trova(_ v: [Pezzo], _ nome: String, inizio: Bool = false, tasto: Bool = true) -> CGRect? {
+        let buoni: [Pezzo] = v.filter { p in
+            guard !tasto || p.tipo == 9, p.rett.width > 4, schermo.contains(CGPoint(x: p.rett.midX, y: p.rett.midY)) else { return false }
+            // i TastoComando si scrivono in maiuscolo: il nome si confronta senza guardarle
+            return inizio ? p.nome.range(of: nome, options: [.anchored, .caseInsensitive]) != nil : p.nome.compare(nome, options: .caseInsensitive) == .orderedSame
+        }
+        return buoni.min { $0.rett.width * $0.rett.height < $1.rett.width * $1.rett.height }?.rett
+    }
+    private func ce(_ v: [Pezzo], _ testo: String) -> Bool { v.contains { $0.nome.range(of: testo, options: [.caseInsensitive, .diacriticInsensitive]) != nil && $0.rett.intersects(schermo) } }
+    private func foto(_ nome: String) async { await comanda(["foto": "ws-" + nome]) }
+    private func progetto(_ id: String) -> ProgettoApp? { OfficinaApp.condivisa.progetti.first { $0.id == id } }
+
+    /// Tocca un tasto per nome; se è più giù (o più su) scorre finché non lo vede. Falso: non c'è.
+    @discardableResult
+    private func premi(_ nome: String, inizio: Bool = false, tasto: Bool = true, scorri: Bool = false, _ prova: String) async -> Bool {
+        for giro in 0..<(scorri ? 7 : 2) {
+            let v = await censisci("ws")
+            if let r = trova(v, nome, inizio: inizio, tasto: tasto), r.midY > 110, r.midY < schermo.height - 24 {
+                Self.fermoMax = 0
+                await tocco(centro(r))
+                await dormi(0.45)
+                esito("ws-tocco", ["ok": Self.fermoMax < 0.45, "tasto": nome, "prova": prova, "dove": "\(Int(r.minX)),\(Int(r.minY)) \(Int(r.width))×\(Int(r.height))", "ferma-ms": ms(Self.fermoMax)])
+                return true
+            }
+            guard scorri else { await dormi(0.5); continue }
+            let giu: Bool = giro < 4
+            await dita([Self.strada(CGPoint(x: 370, y: giu ? 640 : 300), CGPoint(x: 370, y: giu ? 400 : 640), durata: 0.35, fermo: (0.02, 0.3))])
+            await dormi(0.5)
+        }
+        esito("ws-tocco", ["ok": false, "tasto": nome, "prova": prova, "perché": "non lo trovo"])
+        await foto("manca-" + prova)
+        return false
+    }
+    private func inCima() async {
+        for _ in 0..<3 { await dita([Self.strada(CGPoint(x: 370, y: 260), CGPoint(x: 370, y: 700), durata: 0.16)]); await dormi(0.3) }
+        await dormi(0.4)
+    }
+
+    /// Chi ha la tastiera: ci si scrive dentro come farebbe lei.
+    private static func primo(_ v: UIView) -> UIView? {
+        if v.isFirstResponder { return v }
+        for s in v.subviews { if let t = primo(s) { return t } }
+        return nil
+    }
+    private func batti(_ testo: String) async -> Bool {
+        var campo: (any UIKeyInput)?
+        for _ in 0..<40 {
+            for s in UIApplication.shared.connectedScenes.compactMap({ $0 as? UIWindowScene }) { for w in s.windows { if let c = Self.primo(w) as? any UIKeyInput { campo = c } } }
+            if campo != nil { break }
+            await dormi(0.05)
+        }
+        guard let campo else { return false }
+        for c in testo { campo.insertText(String(c)); await dormi(0.012) }
+        return true
+    }
+
+    /// Aspetta che il progetto arrivi in fondo, fotografando ogni passo nuovo. Restituisce i passi visti.
+    private func segui(_ id: String, _ nome: String, massimo: Double, foto fotografa: Bool = true) async -> [String] {
+        let t0 = CACurrentMediaTime()
+        var visti: [String] = [], cominciato = false
+        Self.fermoMax = 0
+        while CACurrentMediaTime() - t0 < massimo {
+            guard let a = progetto(id) else { await dormi(0.1); continue }
+            if a.alLavoro { cominciato = true }
+            let q = a.alLavoro ? a.passoOra : (a.pronta ? "Pronta" : a.daProvare ? "Da provare" : "Non finita")
+            if cominciato || !a.alLavoro, visti.last != q {
+                visti.append(q)
+                await dormi(0.9)
+                if fotografa { await foto(nome + "-" + String(visti.count) + "-" + q.lowercased().replacingOccurrences(of: " ", with: "-")) }
+            }
+            if cominciato, !a.alLavoro { break }
+            await dormi(0.1)
+        }
+        esito("ws-segui", ["ok": cominciato && Self.fermoMax < 0.5, "lavoro": nome, "passi": visti, "secondi": Int(CACurrentMediaTime() - t0), "ferma-ms": ms(Self.fermoMax)])
+        return visti
+    }
+
+    @discardableResult
+    private func apriWorkshop(_ prova: String) async -> Bool {
+        guard let g = ganci else { return false }
+        await zitto()
+        Self.fermoMax = 0
+        let t0 = CACurrentMediaTime(), presa: Bool = g.jarvis.comandoScritto("apri il workshop")
+        let su = await attendi(8) { g.pila.voceDavanti?.sezione.nome == "Workshop" }
+        let pieno = await attendi(8) { OfficinaApp.condivisa.caricato && OfficinaApp.condivisa.errore == nil }
+        await dormi(1.2)
+        let ok: Bool = presa && su != nil && pieno != nil
+        esito("ws-apre", ["ok": ok && Self.fermoMax < 0.5, "prova": prova, "presa": presa, "davanti": g.pila.voceDavanti?.sezione.nome ?? "-", "ms": Int((CACurrentMediaTime() - t0) * 1000), "ferma-ms": ms(Self.fermoMax),
+                          "errore": OfficinaApp.condivisa.errore ?? "-"])
+        return ok
+    }
+    private func chiudiWorkshop() async {
+        ganci?.chiudiSezioni()
+        await dormi(1)
+    }
+    private func ologramma(_ v: [Pezzo]) -> CGRect? { v.first { $0.nome.hasPrefix("Ologramma, prova") && $0.rett.height > 120 }?.rett }
+
+    /// Tutto il giro, col dito.
+    func provaWorkshop(_ quale: String) async {
+        guard let g = ganci else { return }
+        FintoWorkshop.parti()
+        esito("ws-racconto", ["ok": FintoWorkshop.quanteScene() == 9, "scene": FintoWorkshop.quanteScene()])
+        UserDefaults.standard.set(0, forKey: SezioneOlo.app.chiave)
+        guard await apriWorkshop("prima") else { await foto("non-si-apre"); return }
+        await foto("a1-elenco")
+        switch quale {
+        case "corsa": await wsCorsa(); return
+        case "isola": await wsIsola(); return
+        default: break
+        }
+
+        // 1 · CREA col dito: il campo, la tastiera, il tasto
+        _ = await premi("Descrizione della nuova app", tasto: false, scorri: true, "campo")
+        let scritto = await batti("un'app per i lotti in magazzino, con pezzi, prezzo e il totale in euro")
+        await dormi(0.6)
+        await foto("a2-scritta")
+        var v = await censisci("ws-scritta")
+        esito("ws-capito", ["ok": scritto && ce(v, "CAPITO APP"), "scritto": scritto])
+        _ = await premi("Crea", scorri: true, "crea")
+        esito("ws-richiesta", ["ok": FintoWorkshop.chieste("crea").count == 1, "crea": "\(FintoWorkshop.chieste("crea").first ?? [:])"])
+        await inCima()
+        UserDefaults.standard.set(1, forKey: SezioneOlo.app.chiave)                  // FUCINA davanti mentre lavora
+        let passi = await segui("magazzino", "b", massimo: 60)
+        esito("ws-crea", ["ok": passi.last == "Pronta" && passi.contains(where: { $0.hasPrefix("Correggo") }), "passi": passi])
+        await dormi(1)
+        await foto("b-fine")
+        v = await censisci("ws-fine")
+        esito("ws-pronta", ["ok": ce(v, "Pronta: Magazzino. 11 prove su 11") && trova(v, "APRI") != nil, "apri": trova(v, "APRI") != nil])
+
+        // 2 · la si apre dal tasto del riquadro; il dock ha sei tasti, tutti dentro e abbastanza grandi
+        _ = await premi("APRI", scorri: true, "apri")
+        _ = await attendi(6) { AppAperta.torna != nil }
+        await dormi(1.6)
+        await foto("c1-aperta")
+        v = await censisci("ws-dock")
+        for n in ["Voce", "Modifica", "Prove", "Versioni", "Pubblica", "Codice"] {
+            let r = trova(v, n)
+            esito("ws-dock", ["ok": r.map { $0.minX >= 4 && $0.maxX <= schermo.width - 4 && $0.height >= 44 && $0.width >= 44 } ?? false, "tasto": n, "dove": r.map { "\(Int($0.minX)),\(Int($0.minY)) \(Int($0.width))×\(Int($0.height))" } ?? "-"])
+        }
+        // PROVE: il foglio, una pillola toccata, PROVA
+        _ = await premi("Prove", "prove")
+        await dormi(0.6)
+        await foto("c2-prove")
+        v = await censisci("ws-prove")
+        esito("ws-foglio-prove", ["ok": ce(v, "11 SU 11") && ce(v, "GIRI") && ce(v, "TEMPO") && ce(v, "COSTO") && trova(v, "Prova") != nil && trova(v, "Correggi") == nil, "correggi": trova(v, "Correggi") != nil])
+        _ = await premi("Somma due lotti, passata", "pillola")
+        await foto("c3-pillola")
+        v = await censisci("ws-pillola")
+        esito("ws-pillola", ["ok": ce(v, "Dalla sua richiesta: fatto e ricontrollato coi numeri")])
+        _ = await premi("Prova", "prova")
+        _ = await attendi(4) { self.progetto("magazzino")?.lavora != nil }
+        await dormi(1.2)
+        await foto("c4-riprova")
+        v = await censisci("ws-riprova")
+        esito("ws-riprova", ["ok": ce(v, "La provo, Sir.") && ce(v, "Passo: prova") && trova(v, "Prova") == nil, "lavora": progetto("magazzino")?.lavora != nil])
+        _ = await attendi(20) { self.progetto("magazzino")?.lavora == nil }
+        await dormi(2)
+        await foto("c5-riprovata")
+        await tocco(CGPoint(x: 196, y: 150))                                                    // fuori dal foglio: si chiude
+        await dormi(0.7)
+
+        // MODIFICA: il foglio si chiude mentre lavora, la versione di prima si usa, poi arriva quella nuova
+        _ = await premi("Modifica", "modifica")
+        let scritta = await batti("fondo chiaro")
+        await dormi(0.4)
+        await foto("d1-modifica")
+        _ = await premi("Applica", "applica")
+        _ = await attendi(4) { self.progetto("magazzino")?.lavora != nil }
+        await dormi(1.2)
+        await foto("d2-lavora")
+        v = await censisci("ws-lavora")
+        esito("ws-modifica-parte", ["ok": scritta && ce(v, "Ci lavoro, Sir.") && ce(v, "Passo: ") && FintoWorkshop.chieste("modifica").count == 1])
+        await tocco(CGPoint(x: 196, y: 150))
+        await dormi(0.8)
+        await foto("d3-dietro")
+        v = await censisci("ws-dietro")
+        esito("ws-foglio-chiuso", ["ok": !ce(v, "Ci lavoro, Sir.") && ce(v, "v1 · "), "sotto": v.first { $0.nome.hasPrefix("v1 · ") }?.nome ?? "-"])
+        _ = await attendi(25) { self.progetto("magazzino")?.versione == 2 && self.progetto("magazzino")?.lavora == nil }
+        await dormi(1.4)
+        await foto("d4-nuova")
+        v = await censisci("ws-nuova")
+        esito("ws-modificata", ["ok": progetto("magazzino")?.versione == 2 && ce(v, "app · v2"), "versione": progetto("magazzino")?.versione ?? 0])
+        // una che rompe: resta com'era, e lo dice nel foglio rimasto aperto
+        await dormi(3)
+        _ = await premi("Modifica", "modifica2")
+        _ = await batti("titolo gigante")
+        _ = await premi("Applica", "applica2")
+        _ = await attendi(4) { self.progetto("magazzino")?.lavora != nil }
+        _ = await attendi(20) { self.progetto("magazzino")?.lavora?.fase == "correggo" }
+        await dormi(1)
+        await foto("d5-corregge")
+        _ = await attendi(20) { self.progetto("magazzino")?.lavora == nil }
+        await dormi(1.9)
+        await foto("d6-resta")
+        v = await censisci("ws-resta")
+        esito("ws-resta", ["ok": ce(v, "la modifica rompe") && progetto("magazzino")?.versione == 2, "versione": progetto("magazzino")?.versione ?? 0])
+        await dormi(3.5)
+        if trova(await censisci("ws-ancora"), "Versioni") == nil { await tocco(CGPoint(x: 196, y: 150)); await dormi(0.6) }
+        _ = await premi("Versioni", "versioni")
+        await dormi(0.8)
+        await foto("d7-versioni")
+        v = await censisci("ws-versioni")
+        esito("ws-versioni", ["ok": ce(v, "9 SU 11") && ce(v, "11 SU 11") && ce(v, "QUESTA") && trova(v, "TORNA") != nil])
+        await tocco(CGPoint(x: 196, y: 150))
+        await dormi(0.6)
+        _ = await premi("Pubblica", "pubblica")
+        await foto("d8-pubblica")
+        v = await censisci("ws-pubblica")
+        esito("ws-pubblica-dati", ["ok": ce(v, "Un'app coi dati resta in JARVIS")])
+        await tocco(CGPoint(x: 196, y: 150))
+        await dormi(0.6)
+        _ = await premi("Torna al Workshop", "indietro")
+        let tornata = await attendi(4) { AppAperta.torna == nil }
+        esito("ws-indietro", ["ok": tornata != nil && g.pila.voceDavanti?.sezione.nome == "Workshop"])
+        await dormi(0.8)
+
+        // 3 · una che non riesce: arancione, si apre lo stesso, CORREGGI
+        await zitto()
+        await inCima()
+        let presa: Bool = g.jarvis.comandoScritto("crea un sito col listino delle serigrafie")
+        let passiL = await segui("listino", "e", massimo: 60)
+        await dormi(1)
+        await inCima()
+        await foto("e-fine")
+        v = await censisci("ws-listino")
+        esito("ws-non-finita", ["ok": presa && passiL.last == "Non finita" && ce(v, "Non finita: Listino. 8 prove su 11") && trova(v, "APRI") != nil && trova(v, "PROVE") != nil, "presa": presa, "passi": passiL])
+        UserDefaults.standard.set(0, forKey: SezioneOlo.app.chiave)
+        await dormi(1.4)
+        await foto("e-orbita")
+        UserDefaults.standard.set(2, forKey: SezioneOlo.app.chiave)
+        await dormi(1.6)
+        await foto("e-esploso")
+        UserDefaults.standard.set(1, forKey: SezioneOlo.app.chiave)
+        await dormi(1.4)
+        await foto("e-fucina")
+        // la FUCINA col dito: PROVA toccata due volte apre il foglio PROVE
+        if let r = ologramma(await censisci("ws-olo")), let m = ManoOlo.ultima, let z = m.zone.first(where: { $0.id == 103 }) {
+            let p = CGPoint(x: r.minX + CGFloat(z.x), y: r.minY + CGFloat(z.y))
+            await tocco(p)
+            await dormi(0.9)
+            await foto("e-fucina-1")
+            let q: ManoOlo.Zona = ManoOlo.ultima?.zone.first(where: { $0.id == 103 }) ?? z
+            await tocco(CGPoint(x: r.minX + CGFloat(q.x), y: r.minY + CGFloat(q.y)))
+            let su = await attendi(4) { AppAperta.torna != nil }
+            await dormi(1.4)
+            v = await censisci("ws-daolo")
+            esito("ws-fucina-prove", ["ok": su != nil && ce(v, "8 SU 11") && trova(v, "Correggi") != nil, "aperta": su != nil])
+            await foto("e-prove")
+        } else { esito("ws-fucina-prove", ["ok": false, "perché": "la zona PROVA non c'è", "zone": ManoOlo.ultima?.zone.map(\.id) ?? []]) }
+        if AppAperta.torna == nil { _ = await premi("PROVE", scorri: true, "prove-riquadro"); await dormi(1.4) }
+        _ = await premi("Correggi", "correggi")
+        _ = await attendi(20) { self.progetto("listino")?.lavora?.fase == "correggo" }
+        await dormi(1)
+        await foto("e-correggi")
+        v = await censisci("ws-correggi")
+        esito("ws-correggi", ["ok": ce(v, "La correggo, Sir.") && ce(v, "8 SU 11")])
+        _ = await attendi(25) { self.progetto("listino")?.lavora == nil }
+        await dormi(1.6)
+        await foto("e-corretta")
+        await tocco(CGPoint(x: 196, y: 130))
+        await dormi(0.7)
+        _ = await premi("Pubblica", "pubblica-storta")
+        await foto("e-pubblica")
+        v = await censisci("ws-pubblica-storta")
+        esito("ws-pubblica-storta", ["ok": trova(v, "Sì") != nil && trova(v, "No") != nil && ce(v, "lo stesso"), "frase": v.first { $0.nome.hasPrefix("JARVIS: «") }?.nome ?? "-"])
+        _ = await premi("No", "no")
+        esito("ws-non-pubblicata", ["ok": FintoWorkshop.chieste("pubblica").isEmpty])
+        _ = await premi("Torna al Workshop", "indietro2")
+        await dormi(0.8)
+
+        // 4 · GitHub fermo: scritta, non provata; la pillola PROVA sulla riga
+        await zitto()
+        await inCima()
+        let presaV: Bool = g.jarvis.comandoScritto("crea una vetrina per le tele")
+        let passiV = await segui("vetrina", "f", massimo: 40)
+        await dormi(0.8)
+        await inCima()
+        await foto("f-fine")
+        esito("ws-da-provare", ["ok": presaV && passiV.last == "Da provare", "presa": presaV, "passi": passiV])
+        _ = await premi("Prova Vetrina", scorri: true, "prova-riga")
+        await dormi(0.6)
+        await foto("f-riga")
+        let passiD = await segui("vetrina", "f2", massimo: 30, foto: false)
+        esito("ws-provata-dopo", ["ok": passiD.last == "Pronta", "passi": passiD])
+
+        // 5 · le tre tessere, gli avvisi, le automazioni, l'eliminazione
+        await inCima()
+        for n in ["STATO", "IDEE", "COSTI"] {
+            _ = await premi(n, inizio: true, "tessera")
+            await dormi(0.8)
+            await foto("g-" + n.lowercased())
+        }
+        for (nome, dopo) in [("Chiamata a lavoro finito, accesa", "Chiamata a lavoro finito, spenta"), ("Notifiche del Workshop, accese", "Notifiche del Workshop, spente")] {
+            _ = await premi(nome, scorri: true, "avvisi")
+            await dormi(0.5)
+            v = await censisci("ws-avvisi")
+            esito("ws-avvisi", ["ok": ce(v, dopo), "leva": nome])
+        }
+        await foto("g-avvisi")
+        esito("ws-avvisi-server", ["ok": FintoWorkshop.chieste("ch_voce").count == 2, "chieste": "\(FintoWorkshop.chieste("ch_voce"))"])
+        _ = await premi("Acqua", tasto: false, scorri: true, "automazione")
+        await inCima()
+        await foto("g-automazione")
+        v = await censisci("ws-automazione")
+        esito("ws-automazione", ["ok": ce(v, "È ora di bere, Sir.") && ce(v, "domani 10:00") && trova(v, "PROVA") != nil && trova(v, "ELIMINA") != nil])
+        _ = await premi("PROVA", scorri: true, "auto-prova")
+        await dormi(1)
+        await foto("g-auto-provata")
+        _ = await premi("Denim", tasto: false, scorri: true, "automazione-spenta")
+        await inCima()
+        await foto("g-spenta")
+        esito("ws-spenta", ["ok": ce(await censisci("ws-spenta"), "Denim è spenta, Sir")])
+        esito("ws-mai", ["ok": !robotMuto, "errori": OfficinaApp.condivisa.errore ?? "-", "chieste": FintoWorkshop.chieste("elenco").count])
+        await chiudiWorkshop()
+        esito("ws-chiuso", ["ok": g.pila.voceDavanti == nil && AppAperta.torna == nil, "davanti": g.pila.voceDavanti?.sezione.nome ?? "-"])
+        await foto("z-fine")
+    }
+
+    /// L'isola: parte col lavoro, si guarda da fuori (piccola e aperta), «Nascondi» la toglie, finito il lavoro lo dice.
+    private func wsIsola() async {
+        guard let g = ganci else { return }
+        await zitto()
+        esito("ws-isola-permesso", ["ok": ActivityAuthorizationInfo().areActivitiesEnabled])
+        let presa: Bool = g.jarvis.comandoScritto("crea un'app per i lotti in magazzino")
+        func isole() -> [AttivitaJarvis.ContentState] { Activity<AttivitaJarvis>.activities.map(\.content.state).filter { $0.tipo == "workshop" } }
+        let nata = await attendi(8) { !isole().isEmpty }
+        await dormi(2.5)
+        esito("ws-isola-nata", ["ok": presa && nata != nil && isole().count == 1, "quante": isole().count, "stato": "\(isole().first.map { String(describing: $0) } ?? "-")"])
+        await comanda(["isola": "ws-isola-codice", "secondi": 3.0], attesa: 60)
+        await dormi(1)
+        esito("ws-guarda", ["ok": FintoWorkshop.chieste("guarda").contains { $0["su"] as? Bool == false }, "chieste": "\(FintoWorkshop.chieste("guarda").count)"])
+        _ = await attendi(25) { self.progetto("magazzino")?.faseOra == "correggo" }
+        await dormi(1)
+        await comanda(["isola": "ws-isola-correggo", "secondi": 2.0], attesa: 60)
+        _ = await attendi(40) { self.progetto("magazzino")?.alLavoro == false }
+        await dormi(2)
+        esito("ws-isola-fine", ["ok": progetto("magazzino")?.pronta == true, "stato": "\(isole().first.map { String(describing: $0) } ?? "nessuna")"])
+        await foto("isola-fine")
+        // «Nascondi» (lo stesso comando del tasto dell'isola)
+        _ = g.jarvis.comandoScritto("prova magazzino")
+        _ = await attendi(8) { !isole().isEmpty }
+        await dormi(1)
+        ComandiIsola.esegui?("nascondi")
+        let via = await attendi(6) { isole().isEmpty }
+        esito("ws-isola-nascosta", ["ok": via != nil, "gettone": "\(FintoWorkshop.chieste("isola").last ?? [:])"])
+        await chiudiWorkshop()
+    }
+
+    /// Aperta e chiusa di corsa, mentre lavora e da ferma: mai un secondo ferma, niente lasciato in giro.
+    private func wsCorsa() async {
+        guard let g = ganci else { return }
+        await zitto()
+        _ = g.jarvis.comandoScritto("crea un'app per i lotti in magazzino")
+        await dormi(1.5)
+        for k in 0..<8 where !robotMuto {
+            Self.fermoMax = 0
+            if k % 2 == 0 { await dita([Self.strada(CGPoint(x: 2, y: 420), CGPoint(x: 330, y: 420), durata: 0.25)]) } else { g.chiudiSezioni() }
+            let via = await attendi(5) { g.pila.voceDavanti == nil }
+            await dormi(k < 4 ? 0.25 : 0.9)
+            let chiude = Self.fermoMax
+            Self.fermoMax = 0
+            await zitto()
+            let presa: Bool = g.jarvis.comandoScritto("apri il workshop")
+            let su = await attendi(6) { g.pila.voceDavanti?.sezione.nome == "Workshop" }
+            await dormi(k < 4 ? 0.3 : 1)
+            esito("ws-corsa", ["ok": via != nil && presa && su != nil && chiude < 0.45 && Self.fermoMax < 0.45, "volta": k, "chiusa-ms": ms(via), "ferma-chiudendo-ms": ms(chiude), "ferma-aprendo-ms": ms(Self.fermoMax)])
+        }
+        _ = await attendi(50) { self.progetto("magazzino")?.pronta == true }
+        await dormi(1)
+        // aprire e chiudere il progetto col dito
+        for k in 0..<4 where !robotMuto {
+            guard await premi("Magazzino", tasto: false, scorri: true, "riga") else { break }
+            let su = await attendi(5) { AppAperta.torna != nil }
+            await dormi(0.8)
+            Self.fermoMax = 0
+            _ = await premi("Torna al Workshop", "corsa-indietro")
+            let via = await attendi(4) { AppAperta.torna == nil }
+            esito("ws-corsa-progetto", ["ok": su != nil && via != nil && Self.fermoMax < 0.45, "volta": k, "ferma-ms": ms(Self.fermoMax)])
+            await dormi(0.6)
+        }
+        await foto("corsa-fine")
+        await chiudiWorkshop()
+        esito("ws-corsa-chiusa", ["ok": g.pila.voceDavanti == nil && AppAperta.torna == nil])
+    }
+}
+#endif

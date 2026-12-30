@@ -166,7 +166,8 @@ static void scorri(id<XCUIElementSnapshot> n, int livello, NSMutableArray *righe
     _app.launchArguments = @[@"-bancoTocco", @"1", @"-bancoCartella", kCartella, @"-indirizzo", @"http://127.0.0.1:9/functions/v1/jarvis"];
     // le pagine dentro Impostazioni si provano in silenzio: EDITH si annuncia a voce, e mentre JARVIS parla un comando scritto è un messaggio
     NSString *prove = [NSString stringWithContentsOfFile:[kCartella stringByAppendingPathComponent:@"prove.txt"] encoding:NSUTF8StringEncoding error:nil] ?: @"";
-    if ([[prove stringByTrimmingCharactersInSet:NSCharacterSet.whitespaceAndNewlineCharacterSet] isEqualToString:@"strade"])
+    NSString *quali = [prove stringByTrimmingCharactersInSet:NSCharacterSet.whitespaceAndNewlineCharacterSet];
+    if ([quali isEqualToString:@"strade"] || [quali hasPrefix:@"workshop"])
         _app.launchArguments = [_app.launchArguments arrayByAddingObjectsFromArray:@[@"-muto", @"YES", @"-AppleLanguages", @"(it)", @"-AppleLocale", @"it_IT"]];   // in italiano, come il suo telefono
     // gli orari come a Milano (i Mac di GitHub sono a Londra); con l'app compilata per trovare fili e memoria gli errori finiscono qui, e l'app va avanti
     _app.launchEnvironment = @{@"TZ": @"Europe/Rome", @"TSAN_OPTIONS": @"log_path=/tmp/tocco/controllo-fili:verbosity=1:halt_on_error=0:report_signal_unsafe=0",
@@ -243,6 +244,24 @@ static void scorri(id<XCUIElementSnapshot> n, int livello, NSMutableArray *righe
                     }
                 }
                 esito = ce ? @"fatto" : @"mai visto";
+            }
+            else if (c[@"isola"]) {                 // esce col tasto Home, fotografa l'isola piccola, la tiene premuta (si apre), la fotografa, torna nell'app
+                NSString *nome = c[@"isola"]; double sec = [c[@"secondi"] doubleValue] ?: 2;
+                [XCUIDevice.sharedDevice pressButton:XCUIDeviceButtonHome];
+                [NSThread sleepForTimeInterval:sec];
+                void (^scatta)(NSString *) = ^(NSString *quale) {
+                    NSData *j = UIImageJPEGRepresentation(XCUIScreen.mainScreen.screenshot.image, 0.8);
+                    [j writeToFile:[kCartella stringByAppendingPathComponent:[NSString stringWithFormat:@"foto-%@-%@.jpg", nome, quale]] atomically:YES];
+                };
+                scatta(@"piccola");
+                double mezzo = UIScreen.mainScreen.bounds.size.width / 2;
+                [self gesto:@[@[@[@0, @(mezzo), @30], @[@1.1, @(mezzo), @30]]]];
+                [NSThread sleepForTimeInterval:1.4];
+                scatta(@"aperta");
+                [self gesto:@[@[@[@0, @(mezzo), @640], @[@0.06, @(mezzo), @640]]]];          // un tocco fuori: l'isola si richiude
+                [NSThread sleepForTimeInterval:0.8];
+                [_app activate];
+                esito = @"fatto";
             }
             else if (c[@"casa"]) {                  // esce dall'app col tasto Home, aspetta, la riporta davanti
                 [XCUIDevice.sharedDevice pressButton:XCUIDeviceButtonHome];

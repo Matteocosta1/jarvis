@@ -497,6 +497,8 @@ final class RegistaTocco: NSObject, ObservableObject {
             case "cielo": await provaCielo()
             case "cielofoto": await provaCieloFoto()
             case let q where q.hasPrefix("cielo-"): await provaCieloUno(String(q.dropFirst(6)))
+            case "workshop": await provaWorkshop("")
+            case let q where q.hasPrefix("workshop-"): await provaWorkshop(String(q.dropFirst(9)))
             default: segna("I", "prova sconosciuta " + p)
             }
             segna("I", String(format: "finita %@ in %.1f s, fotogrammi %d", p, CACurrentMediaTime() - t0, fotogrammi))
