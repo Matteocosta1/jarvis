@@ -1,0 +1,28 @@
+Wed Dec 30 02:02:59 UTC 2026
+Apple-Watch-SE-44mm-2nd-generation · watchOS-11-5 · D01CB151-DFB9-47A0-ACA8-80776F0BD41B
+vitals|Il mio sonno|0
+vitals|Il mio cuore|0
+vitals|Il mio sonno|0
+vitals|Come sto?|0
+vitals|Il mio sonno|0
+vitals|Il mio cuore|0
+vitals|Il mio sonno|0
+progetto fatto: /Users/runner/work/jarvis/jarvis/robotPolso/DitoPolso.xcodeproj
+
+Wed Dec 30 02:03:56 UTC 2026
+** TEST BUILD SUCCEEDED **
+     900 esiti/dito/quadrante.txt
+233.1 neutralizzati 5
+297.3 vitals|Il mio sonno|0: aperta 460.1 ms · toccata {{2, 132.5}, {180, 47}} (scorrimenti 14) · ferma al massimo 438 ms, adesso 17 · davanti - · stati 44444444
+355.6 vitals|Il mio cuore|0: aperta 299.0 ms · toccata {{2, 132.5}, {180, 47}} (scorrimenti 15) · ferma al massimo 522 ms, adesso 10 · davanti - · stati 44444444
+411.8 vitals|Il mio sonno|0: aperta 299.8 ms · toccata {{2, 132.5}, {180, 47}} (scorrimenti 14) · ferma al massimo 503 ms, adesso 0 · davanti - · stati 44444444
+458.0 vitals|Come sto?|0: aperta 471.2 ms · toccata {{2, 132.5}, {180, 47}} (scorrimenti 13) · ferma al massimo 407 ms, adesso 8 · davanti - · stati 44444444
+507.9 vitals|Il mio sonno|0: aperta 318.9 ms · toccata {{2, 136.5}, {180, 47}} (scorrimenti 14) · ferma al massimo 578 ms, adesso 0 · davanti - · stati 44444444
+566.2 vitals|Il mio cuore|0: aperta 229.9 ms · toccata {{2, 132.5}, {180, 47}} (scorrimenti 15) · ferma al massimo 471 ms, adesso 0 · davanti - · stati 44444444
+615.9 vitals|Il mio sonno|0: aperta 245.5 ms · toccata {{2, 132.5}, {180, 47}} (scorrimenti 14) · ferma al massimo 477 ms, adesso 0 · davanti - · stati 44444444
+616.9 fine
+
+** TEST EXECUTE SUCCEEDED **
+
+Testing started
+Wed Dec 30 02:11:47 UTC 2026
