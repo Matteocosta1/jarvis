@@ -15,3 +15,18 @@
 1577.4482 R dita mai arrivate (3)
 1591.1894 R dita mai arrivate (4)
 1605.0152 R dita mai arrivate (5)
+1625.3640 E {"ok":false,"perché":"non lo trovo","prova":"ws-tocco","tasto":"APRI"}
+1635.4965 E {"dove":"-","ok":false,"prova":"ws-dock","tasto":"Voce"}
+1635.4999 E {"dove":"-","ok":false,"prova":"ws-dock","tasto":"Modifica"}
+1635.5010 E {"dove":"-","ok":false,"prova":"ws-dock","tasto":"Prove"}
+1635.5024 E {"dove":"-","ok":false,"prova":"ws-dock","tasto":"Versioni"}
+1635.5038 E {"dove":"-","ok":false,"prova":"ws-dock","tasto":"Pubblica"}
+1635.5045 E {"dove":"-","ok":false,"prova":"ws-dock","tasto":"Codice"}
+1637.9891 E {"ok":false,"perché":"non lo trovo","prova":"ws-tocco","tasto":"Prove"}
+1641.0916 E {"correggi":false,"ok":false,"prova":"ws-foglio-prove"}
+1645.5258 E {"ok":false,"perché":"non lo trovo","prova":"ws-tocco","tasto":"Somma due lotti, passata"}
+1650.6517 E {"ok":false,"prova":"ws-pillola"}
+1653.4721 E {"ok":false,"perché":"non lo trovo","prova":"ws-tocco","tasto":"Prova"}
+1661.6895 E {"lavora":false,"ok":false,"prova":"ws-riprova"}
+1668.2424 E {"ok":false,"perché":"non lo trovo","prova":"ws-tocco","tasto":"Modifica"}
+1678.2920 E {"ok":false,"perché":"non lo trovo","prova":"ws-tocco","tasto":"Applica"}
