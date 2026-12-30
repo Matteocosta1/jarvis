@@ -1,0 +1,446 @@
+353.2097 I regista partito
+361.2558 E {"angoli":[2.3561944901923448,2.5446900494077322,2.7331856086231197,2.9216811678385071,3.1101767270538945,3.2986722862692819,3.7384952577718527,3.9269908169872401,4.1154863762026279,4.3039819354180153,4.4924774946334027,4.9323004661359739,5.1207960253513614,5.3092915845667488,5.4977871437821362,5.6862827029975236,6.1261056745000948,6.3146012337154822,6.5030967929308696,6.691592352146257,6.8800879113616444,7.0685834705770318,7.476990515543708,7.6654860747590954,7.8539816339744828,8.0424771931898711,8.2309727524052576],"bassa":[10,425,117,150],"chat":[611.5,754],"corona":[-4.8500000000000227,143.16666666666666,402.70000000000016,372],"dock":[209.66666666666666,83,172.33333333333329,34.333333333333329],"fasciaAlta":[359.85000000000008,119.16666666666666,38,105.18465914023201],"fasciaPagine":[0,385,64,230],"fila":[220.66666666666666,242.66666666666666,264.5,286.33333333333331,308.66666666666663,330.33333333333337,350.16666666666663,370.83333333333326],"lato":372,"nomi":["Diario","Confidente","Vitals","Sonno","Cuore","Trainer","Briefing","Meteo","Email","Messaggi","Spesa","Occhi","Cucina","Scanner","Shazam","Foto","Ricordi","Interprete","Browser","Serata","Telefono","LiDAR","Sentinella","Profiler","Wiretap","Satellite","Bea"],"prova":"geometria","schermo":[393,852],"sicura":[59,34],"sottoIcone":117.16666666666666}
+361.5027 I prova raggi
+483.0356 E {"aperture":216,"nascite":36,"nascite-con-vuote":0,"ok":true,"prova":"raggi-campione","vuote":0}
+703.3435 E {"aperture":360,"nascite":60,"nascite-con-vuote":0,"non-chiuse":0,"ok":true,"prova":"raggi-pannello","vuote":0}
+704.7263 R dita mai arrivate (1)
+713.7441 R dita mai arrivate (2)
+722.2171 R dita mai arrivate (3)
+731.2645 R dita mai arrivate (4)
+739.5719 R dita mai arrivate (5)
+748.3234 R dita mai arrivate (6)
+756.4059 R dita mai arrivate (7)
+764.8904 R dita mai arrivate (8)
+773.1017 R dita mai arrivate (9)
+781.5875 R dita mai arrivate (10)
+791.3548 R dita mai arrivate (11)
+799.8947 R dita mai arrivate (12)
+807.9677 R dita mai arrivate (13)
+816.4872 R dita mai arrivate (14)
+824.6419 R dita mai arrivate (15)
+833.2185 R dita mai arrivate (16)
+841.3967 R dita mai arrivate (17)
+850.1533 R dita mai arrivate (18)
+858.4964 R dita mai arrivate (19)
+867.0450 R dita mai arrivate (20)
+876.0637 R dita mai arrivate (21)
+884.5233 R dita mai arrivate (22)
+892.4678 R dita mai arrivate (23)
+900.9029 R dita mai arrivate (24)
+908.8744 R dita mai arrivate (25)
+917.6878 R dita mai arrivate (26)
+925.7841 R dita mai arrivate (27)
+934.2388 R dita mai arrivate (28)
+942.6404 R dita mai arrivate (29)
+951.1843 R dita mai arrivate (30)
+960.1927 R dita mai arrivate (31)
+968.6938 R dita mai arrivate (32)
+976.6580 R dita mai arrivate (33)
+985.2354 R dita mai arrivate (34)
+993.3723 R dita mai arrivate (35)
+1001.8622 R dita mai arrivate (36)
+1010.2981 R dita mai arrivate (37)
+1018.8737 R dita mai arrivate (38)
+1027.1371 R dita mai arrivate (39)
+1035.7149 R dita mai arrivate (40)
+1044.6753 R dita mai arrivate (41)
+1053.1979 R dita mai arrivate (42)
+1061.2087 R dita mai arrivate (43)
+1069.7864 R dita mai arrivate (44)
+1078.0003 R dita mai arrivate (45)
+1086.5709 R dita mai arrivate (46)
+1094.7091 R dita mai arrivate (47)
+1103.1730 R dita mai arrivate (48)
+1111.4316 R dita mai arrivate (49)
+1120.1939 R dita mai arrivate (50)
+1129.3619 R dita mai arrivate (51)
+1137.9489 R dita mai arrivate (52)
+1145.8920 R dita mai arrivate (53)
+1154.3505 R dita mai arrivate (54)
+1162.4387 R dita mai arrivate (55)
+1170.8749 R dita mai arrivate (56)
+1178.9296 R dita mai arrivate (57)
+1187.3955 R dita mai arrivate (58)
+1195.5285 R dita mai arrivate (59)
+1204.0444 R dita mai arrivate (60)
+1213.0808 R dita mai arrivate (61)
+1221.6005 R dita mai arrivate (62)
+1229.5259 R dita mai arrivate (63)
+1238.0941 R dita mai arrivate (64)
+1246.2101 R dita mai arrivate (65)
+1254.6463 R dita mai arrivate (66)
+1262.8098 R dita mai arrivate (67)
+1271.3614 R dita mai arrivate (68)
+1279.5508 R dita mai arrivate (69)
+1288.1290 R dita mai arrivate (70)
+1297.2611 R dita mai arrivate (71)
+1305.7383 R dita mai arrivate (72)
+1313.7927 R dita mai arrivate (73)
+1322.3212 R dita mai arrivate (74)
+1330.3663 R dita mai arrivate (75)
+1338.8018 R dita mai arrivate (76)
+1346.8540 R dita mai arrivate (77)
+1355.2679 R dita mai arrivate (78)
+1363.4306 R dita mai arrivate (79)
+1372.0265 R dita mai arrivate (80)
+1379.5994 E {"aperture":40,"nascite":8,"non-chiuse":0,"ok":true,"prova":"raggi-dito","tocchi-persi":0,"vuote":0}
+1379.6429 I finita raggi in 1018.1 s, fotogrammi 60350
+1379.6431 I prova cielo-incroci
+1388.9741 E {"a-mano":true,"agganciato":"Orione","apertura-ms":2157,"bussola":false,"dalla-frase-ms":2905,"frase":"guarda il cielo","ok":true,"presa":true,"prova":"cielo-incroci-apre"}
+1389.0546 V [seguito] Orione, Sir. Le tre stelle in fila sono la sua cintura.
+1392.4908 E {"cerchi":7,"cerchi-da":757.79999999999995,"cima":592.29999999999995,"dentro":true,"dove":"con la miniatura","ok":true,"prova":"cielo-posti","scheda-fino-a":336,"tasti":7,"ultima-cella":737.29999999999995}
+1394.6015 E {"cerchi":7,"cerchi-da":757.79999999999995,"cima":490.30000000000001,"dentro":true,"dove":"con la miniatura e le stelle","ok":true,"prova":"cielo-posti","scheda-fino-a":336,"tasti":7,"ultima-cella":735.29999999999995}
+1399.1767 E {"apre-ms":120,"cielo-fermo":true,"come":"a voce","fermo-max-ms":148,"fotogrammi-dopo":44,"ok":true,"presa":true,"prova":"cielo-foto-sopra","torna-ms":0}
+1404.1494 E {"apre-ms":0,"cielo-fermo":true,"come":"dalla miniatura","fermo-max-ms":149,"fotogrammi-dopo":40,"ok":true,"presa":true,"prova":"cielo-foto-sopra","torna-ms":0}
+1407.0284 E {"fotogrammi-dopo":37,"ms":0,"ok":true,"prova":"cielo-foto-finite"}
+1412.5066 E {"fermo-max-ms":50,"fotogrammi":181,"girato":13.800000000000001,"ok":true,"prova":"cielo-notifica"}
+1430.9287 E {"acceso":true,"agganciato":"Betelgeuse","davanti":"Occhi","fermo-max-ms":61,"in-pausa":false,"letta-ms":-1,"ok":false,"prima":"Betelgeuse","prova":"cielo-notifica-toccata"}
+1431.6662 E {"detto":"-","fase":"attesa","ms":715,"ok":true,"presa":true,"prova":"cielo-dopo-la-notifica"}
+1431.6680 V [seguito] Ecco Giove, Sir, nel Leone.
+1435.2404 E {"acceso":true,"cerchio":"Flash","detto":["Qui la fotocamera non c'è, Sir."],"fermo-max-ms":130,"ok":true,"prova":"cielo-altri-cerchi"}
+1437.6569 E {"acceso":true,"cerchio":"Etichette","detto":["Qui la fotocamera non c'è, Sir."],"fermo-max-ms":262,"ok":true,"prova":"cielo-altri-cerchi"}
+1439.8627 E {"acceso":true,"cerchio":"Ologramma","detto":["Qui la fotocamera non c'è, Sir."],"fermo-max-ms":140,"ok":true,"prova":"cielo-altri-cerchi"}
+1442.1427 E {"acceso":true,"cerchio":"Cerca","detto":["Qui la fotocamera non c'è, Sir."],"fermo-max-ms":149,"ok":true,"prova":"cielo-altri-cerchi"}
+1444.4626 E {"acceso":true,"cerchio":"Manda allo Studio","detto":["Qui la fotocamera non c'è, Sir."],"fermo-max-ms":165,"ok":true,"prova":"cielo-altri-cerchi"}
+1446.7405 E {"acceso":true,"cerchio":"Aereo","detto":["Qui la fotocamera non c'è, Sir."],"fermo-max-ms":178,"ok":true,"prova":"cielo-altri-cerchi"}
+1462.6580 V [seguito] Ecco Saturno, Sir, nella Balena.
+1462.7237 E {"acceso":true,"detto":"Ecco Saturno, Sir, nella Balena.","fermo-max-ms":353,"ok":false,"presa":true,"prova":"cielo-senza-rete","ultimo-messaggio":"Non raggiungo il mio cervello, Sir: la rete c'è ma non mi fa passare. Riprovi tra un momento."}
+1469.9059 E {"agganciato":"Betelgeuse","fermato":true,"fotogrammi-dopo":48,"girato":12.699999999999999,"giro":0,"ok":true,"pannello":false,"prima":"Betelgeuse","prova":"cielo-fuori-e-dentro","schermo-sveglio":true,"torna-ms":136}
+1476.9484 E {"agganciato":"-","fermato":true,"fotogrammi-dopo":48,"girato":12.699999999999999,"giro":1,"ok":true,"pannello":true,"prima":"-","prova":"cielo-fuori-e-dentro","schermo-sveglio":true,"torna-ms":197}
+1487.0458 E {"agganciato":"Betelgeuse","fermato":true,"fotogrammi-dopo":44,"girato":12.699999999999999,"giro":2,"ok":true,"pannello":false,"prima":"Betelgeuse","prova":"cielo-fuori-e-dentro","schermo-sveglio":true,"torna-ms":131}
+1489.1580 V [seguito] Ecco Orione, Sir.
+1489.7655 E {"agganciato":"Orione","fermo-max-ms":39,"ms":448,"ok":true,"prova":"cielo-poca-memoria"}
+1490.2273 E {"atteso-ms":16.670000000000002,"fotogrammi":4372,"fra-uno-e-l-altro-99-ms":51.960000000000001,"fra-uno-e-l-altro-meta-ms":16.670000000000002,"lavoro-99-ms":3.4900000000000002,"lavoro-max-ms":18.100000000000001,"lavoro-meta-ms":1.1100000000000001,"ok":true,"prova":"cielo-lavoro-incroci"}
+1491.5657 E {"chiusa-ms":226,"come":"tutto insieme","fermo-ms":226,"ok":true,"prova":"cielo-chiusura","spento-ms":1337}
+1502.1783 E {"a-mano":true,"agganciato":"Orione","apertura-ms":559,"bussola":false,"dalla-frase-ms":1196,"frase":"guarda il cielo","ok":true,"presa":true,"prova":"cielo-pagine-apre"}
+1502.2371 V [seguito] Orione, Sir. Le tre stelle in fila sono la sua cintura.
+1504.4390 E {"cielo":"normale · l'altra · tab 00","cielo-girato":0,"fermo-max-ms":427,"fermo-meteo-ms":186,"meteo":"normale · l'altra · tab 00","mossa":"dal bordo destro","ok":false,"prova":"cielo-pagine","un-altra-dietro":true}
+1505.6433 E {"chiusa-ms":0,"come":"tutto insieme","fermo-ms":83,"ok":true,"prova":"cielo-chiusura","spento-ms":83}
+1514.7214 E {"a-mano":true,"agganciato":"Orione","apertura-ms":588,"bussola":false,"dalla-frase-ms":989,"frase":"guarda il cielo","ok":true,"presa":true,"prova":"cielo-pagine-apre"}
+1514.7813 V [seguito] Orione, Sir. Le tre stelle in fila sono la sua cintura.
+1516.4260 E {"cielo":"normale · l'altra · tab 00","cielo-girato":0,"fermo-max-ms":267,"fermo-meteo-ms":142,"meteo":"normale · l'altra · tab 00","mossa":"dal bordo sinistro","ok":true,"prova":"cielo-pagine","un-altra-dietro":true}
+1517.6403 E {"chiusa-ms":0,"come":"tutto insieme","fermo-ms":142,"ok":true,"prova":"cielo-chiusura","spento-ms":142}
+1526.4827 E {"a-mano":true,"agganciato":"Orione","apertura-ms":597,"bussola":false,"dalla-frase-ms":865,"frase":"guarda il cielo","ok":true,"presa":true,"prova":"cielo-pagine-apre"}
+1526.5218 V [seguito] Orione, Sir. Le tre stelle in fila sono la sua cintura.
+1528.2131 E {"cielo":"normale · la stessa · tab 00","cielo-girato":0,"fermo-max-ms":101,"fermo-meteo-ms":93,"meteo":"normale · la stessa · tab 00","mossa":"dal bordo, poco","ok":true,"prova":"cielo-pagine","un-altra-dietro":true}
+1529.5010 E {"chiusa-ms":144,"come":"tutto insieme","fermo-ms":144,"ok":true,"prova":"cielo-chiusura","spento-ms":1286}
+1538.3504 E {"a-mano":true,"agganciato":"Orione","apertura-ms":634,"bussola":false,"dalla-frase-ms":895,"frase":"guarda il cielo","ok":true,"presa":true,"prova":"cielo-pagine-apre"}
+1538.3897 V [seguito] Orione, Sir. Le tre stelle in fila sono la sua cintura.
+1539.8752 E {"cielo":"normale · la stessa · tab 01","cielo-girato":0,"fermo-max-ms":68,"fermo-meteo-ms":220,"meteo":"normale · la stessa · tab 01","mossa":"dal bordo in alto","ok":true,"prova":"cielo-pagine","un-altra-dietro":true}
+1541.1647 E {"chiusa-ms":212,"come":"tutto insieme","fermo-ms":212,"ok":true,"prova":"cielo-chiusura","spento-ms":1289}
+1550.3477 E {"a-mano":true,"agganciato":"Orione","apertura-ms":540,"bussola":false,"dalla-frase-ms":946,"frase":"guarda il cielo","ok":true,"presa":true,"prova":"cielo-pagine-apre"}
+1550.3831 V [seguito] Orione, Sir. Le tre stelle in fila sono la sua cintura.
+1552.3669 E {"cielo":"normale · la stessa · tab 00","cielo-girato":0,"fermo-max-ms":131,"fermo-meteo-ms":101,"meteo":"normale · la stessa · tab 00","mossa":"su, poco","ok":true,"prova":"cielo-pagine","un-altra-dietro":true}
+1553.6337 E {"chiusa-ms":181,"come":"tutto insieme","fermo-ms":181,"ok":true,"prova":"cielo-chiusura","spento-ms":1266}
+1563.9376 E {"a-mano":true,"agganciato":"Orione","apertura-ms":623,"bussola":false,"dalla-frase-ms":907,"frase":"guarda il cielo","ok":true,"presa":true,"prova":"cielo-pagine-apre"}
+1563.9793 V [seguito] Orione, Sir. Le tre stelle in fila sono la sua cintura.
+1566.5000 E {"cielo":"sfoglio · la stessa · tab 00","cielo-girato":0,"fermo-max-ms":151,"fermo-meteo-ms":175,"meteo":"sfoglio · la stessa · tab 00","mossa":"su, fermo a metà","ok":true,"prova":"cielo-pagine","un-altra-dietro":true}
+1568.2879 E {"chiusa-ms":0,"come":"tutto insieme","fermo-ms":34,"ok":true,"prova":"cielo-chiusura","spento-ms":34}
+1577.6031 E {"a-mano":true,"agganciato":"Orione","apertura-ms":557,"bussola":false,"dalla-frase-ms":943,"frase":"guarda il cielo","ok":true,"presa":true,"prova":"cielo-pagine-apre"}
+1577.6422 V [seguito] Orione, Sir. Le tre stelle in fila sono la sua cintura.
+1579.6089 E {"cielo":"normale · nessuna · tab 00","cielo-girato":0,"fermo-max-ms":278,"fermo-meteo-ms":396,"meteo":"normale · nessuna · tab 00","mossa":"su, lanciato","ok":true,"prova":"cielo-pagine","un-altra-dietro":true}
+1580.8195 E {"chiusa-ms":0,"come":"tutto insieme","fermo-ms":76,"ok":true,"prova":"cielo-chiusura","spento-ms":76}
+1587.0331 E {"a-mano":true,"agganciato":"Orione","apertura-ms":541,"bussola":false,"dalla-frase-ms":910,"frase":"guarda il cielo","ok":true,"presa":true,"prova":"cielo-pagine-apre"}
+1587.0600 V [seguito] Orione, Sir. Le tre stelle in fila sono la sua cintura.
+1588.5604 E {"cielo":"normale · la stessa · tab 00","cielo-girato":49.600000000000001,"fermo-max-ms":37,"fermo-meteo-ms":24,"meteo":"normale · la stessa · tab 00","mossa":"dal bordo destro","ok":true,"prova":"cielo-pagine","un-altra-dietro":false}
+1589.7693 E {"chiusa-ms":101,"come":"tutto insieme","fermo-ms":101,"ok":true,"prova":"cielo-chiusura","spento-ms":1208}
+1595.9354 E {"a-mano":true,"agganciato":"Orione","apertura-ms":520,"bussola":false,"dalla-frase-ms":913,"frase":"guarda il cielo","ok":true,"presa":true,"prova":"cielo-pagine-apre"}
+1595.9814 V [seguito] Orione, Sir. Le tre stelle in fila sono la sua cintura.
+1597.5055 E {"cielo":"normale · la stessa · tab 00","cielo-girato":49.700000000000003,"fermo-max-ms":59,"fermo-meteo-ms":26,"meteo":"normale · la stessa · tab 00","mossa":"dal bordo sinistro","ok":true,"prova":"cielo-pagine","un-altra-dietro":false}
+1598.7467 E {"chiusa-ms":156,"come":"tutto insieme","fermo-ms":156,"ok":true,"prova":"cielo-chiusura","spento-ms":1240}
+1605.1093 E {"a-mano":true,"agganciato":"Orione","apertura-ms":520,"bussola":false,"dalla-frase-ms":914,"frase":"guarda il cielo","ok":true,"presa":true,"prova":"cielo-pagine-apre"}
+1605.1154 V [seguito] Orione, Sir. Le tre stelle in fila sono la sua cintura.
+1606.8491 E {"cielo":"normale · la stessa · tab 00","cielo-girato":3,"fermo-max-ms":79,"fermo-meteo-ms":24,"meteo":"normale · la stessa · tab 00","mossa":"dal bordo, poco","ok":true,"prova":"cielo-pagine","un-altra-dietro":false}
+1608.1137 E {"chiusa-ms":120,"come":"tutto insieme","fermo-ms":120,"ok":true,"prova":"cielo-chiusura","spento-ms":1263}
+1614.3034 E {"a-mano":true,"agganciato":"Orione","apertura-ms":566,"bussola":false,"dalla-frase-ms":836,"frase":"guarda il cielo","ok":true,"presa":true,"prova":"cielo-pagine-apre"}
+1614.3369 V [seguito] Orione, Sir. Le tre stelle in fila sono la sua cintura.
+1615.9350 E {"cielo":"normale · la stessa · tab 01","cielo-girato":0,"fermo-max-ms":46,"fermo-meteo-ms":38,"meteo":"normale · la stessa · tab 01","mossa":"dal bordo in alto","ok":true,"prova":"cielo-pagine","un-altra-dietro":false}
+1617.2029 E {"chiusa-ms":173,"come":"tutto insieme","fermo-ms":173,"ok":true,"prova":"cielo-chiusura","spento-ms":1266}
+1623.9656 E {"a-mano":true,"agganciato":"Orione","apertura-ms":573,"bussola":false,"dalla-frase-ms":971,"frase":"guarda il cielo","ok":true,"presa":true,"prova":"cielo-pagine-apre"}
+1624.0072 V [seguito] Orione, Sir. Le tre stelle in fila sono la sua cintura.
+1626.0048 E {"cielo":"normale · la stessa · tab 00","cielo-girato":0,"fermo-max-ms":102,"fermo-meteo-ms":69,"meteo":"normale · la stessa · tab 00","mossa":"su, poco","ok":true,"prova":"cielo-pagine","un-altra-dietro":false}
+1627.2195 E {"chiusa-ms":96,"come":"tutto insieme","fermo-ms":96,"ok":true,"prova":"cielo-chiusura","spento-ms":1214}
+1635.1210 E {"a-mano":true,"agganciato":"Orione","apertura-ms":605,"bussola":false,"dalla-frase-ms":894,"frase":"guarda il cielo","ok":true,"presa":true,"prova":"cielo-pagine-apre"}
+1635.1694 V [seguito] Orione, Sir. Le tre stelle in fila sono la sua cintura.
+1637.6867 E {"cielo":"sfoglio · la stessa · tab 00","cielo-girato":0,"fermo-max-ms":108,"fermo-meteo-ms":37,"meteo":"sfoglio · la stessa · tab 00","mossa":"su, fermo a metà","ok":true,"prova":"cielo-pagine","un-altra-dietro":false}
+1639.4629 E {"chiusa-ms":0,"come":"tutto insieme","fermo-ms":34,"ok":true,"prova":"cielo-chiusura","spento-ms":34}
+1646.2072 E {"a-mano":true,"agganciato":"Orione","apertura-ms":589,"bussola":false,"dalla-frase-ms":955,"frase":"guarda il cielo","ok":true,"presa":true,"prova":"cielo-pagine-apre"}
+1646.2773 V [seguito] Orione, Sir. Le tre stelle in fila sono la sua cintura.
+1648.1184 E {"cielo":"normale · nessuna · tab 00","cielo-girato":0,"fermo-max-ms":158,"fermo-meteo-ms":171,"meteo":"normale · nessuna · tab 00","mossa":"su, lanciato","ok":true,"prova":"cielo-pagine","un-altra-dietro":false}
+1649.3237 E {"chiusa-ms":0,"come":"tutto insieme","fermo-ms":51,"ok":true,"prova":"cielo-chiusura","spento-ms":51}
+1652.4863 E {"a-mano":true,"agganciato":"Orione","apertura-ms":670,"bussola":false,"dalla-frase-ms":873,"frase":"guarda il cielo","ok":true,"presa":true,"prova":"cielo-pila-apre"}
+1652.5434 V [seguito] Orione, Sir. Le tre stelle in fila sono la sua cintura.
+1656.6888 E {"davanti":"Occhi","fermo-max-ms":141,"fotogrammi-dopo":60,"in-pausa":false,"ok":true,"pila":true,"prova":"cielo-in-pila","torna-ms":180}
+1660.2954 E {"fermo-max-ms":140,"fotogrammi-dopo":53,"ok":true,"prova":"cielo-da-parte","schermo-sveglio-dietro":false,"torna-ms":140,"via-ms":522}
+1661.5288 E {"chiusa-ms":142,"come":"tutto insieme","fermo-ms":142,"ok":true,"prova":"cielo-chiusura","spento-ms":1232}
+1732.5401 E {"aperture":20,"cresce-mb":0.10000000000000001,"in-memoria":0,"memoria-mb":[118.5,118.7,120.2,118.59999999999999,118.7,120.09999999999999,118.7,118.5,119.8,118.59999999999999,118.5,120.09999999999999,118.7,118.59999999999999,120,118.7,118.59999999999999,120.09999999999999,118.90000000000001,118.8],"ok":true,"prime-ms":1462,"prova":"cielo-venti","storte":0,"tutte-ms":[1469,1462,1471,1566,1433,1456,1507,1438,1471,1510,1450,1525,1524,1450,1399,1531,1415,1441,1581,1530],"ultime-ms":1530}
+1738.2536 E {"a-mano":true,"agganciato":"Orione","apertura-ms":589,"bussola":false,"dalla-frase-ms":1042,"frase":"guarda il cielo","ok":true,"presa":true,"prova":"cielo-libera-apre"}
+1738.2931 V [seguito] Orione, Sir. Le tre stelle in fila sono la sua cintura.
+1765.3816 I fermata alla mossa 48
+1845.5688 I fermata alla mossa 208
+1856.1798 I fermata alla mossa 231
+1867.0727 E {"chiusa-ms":0,"come":"tutto insieme","fermo-ms":133,"ok":true,"prova":"cielo-chiusura","spento-ms":857}
+1869.0724 E {"a-mano":true,"agganciato":"Orione","apertura-ms":575,"bussola":false,"dalla-frase-ms":997,"frase":"dov'è Giove?","ok":true,"presa":true,"prova":"cielo-libera-dopo"}
+1869.8916 V [seguito] Ecco Giove, Sir, nel Leone.
+1870.9299 E {"alla-fine":"Giove","fermate-ms":[371,342,497],"gesti":249,"numeri-rotti":0,"ok":false,"prova":"cielo-libera","riaperto":2,"tornato-davanti":3}
+1872.2028 E {"chiusa-ms":159,"come":"tutto insieme","fermo-ms":159,"ok":true,"prova":"cielo-chiusura","spento-ms":1272}
+1872.6078 I finita cielo-incroci in 493.0 s, fotogrammi 82404
+1872.6086 I prova tastiera
+1875.2423 E {"fila":[245.5,264.5,283.5,302.5,322,340.83333333333337,357.66666666666663,375.33333333333326],"posto":[236,82,148.99999999999994,34.333333333333329],"prova":"tastiera-dock"}
+1875.9011 E {"i":0,"ingrandita":0,"prova":"tastiera-dock-tocco"}
+1876.7248 E {"i":1,"ingrandita":1,"prova":"tastiera-dock-tocco"}
+1877.4595 E {"i":2,"ingrandita":2,"prova":"tastiera-dock-tocco"}
+1878.1680 E {"i":3,"ingrandita":3,"prova":"tastiera-dock-tocco"}
+1878.9890 E {"i":4,"ingrandita":4,"prova":"tastiera-dock-tocco"}
+1879.7615 E {"i":5,"ingrandita":5,"prova":"tastiera-dock-tocco"}
+1880.6190 E {"i":6,"ingrandita":6,"prova":"tastiera-dock-tocco"}
+1881.3449 E {"i":7,"ingrandita":7,"prova":"tastiera-dock-tocco"}
+1882.1776 I finita tastiera in 9.6 s, fotogrammi 82605
+1882.1782 I prova chat
+1883.1737 E {"alto":611.5,"basso":754,"centro-palco":329.16666666666663,"prova":"chat"}
+1883.7957 E {"prova":"chat-scorre","punti":0,"ruota":false,"tab":false,"tira":0,"x":10,"y":625.5}
+1884.5079 E {"prova":"chat-scorre","punti":-195.66666666666674,"ruota":false,"tab":false,"tira":0,"x":10,"y":682.75}
+1885.2430 E {"prova":"chat-scorre","punti":-139.66666666666674,"ruota":false,"tab":false,"tira":0,"x":10,"y":740}
+1885.9714 E {"prova":"chat-scorre","punti":0,"ruota":false,"tab":false,"tira":0,"x":30,"y":625.5}
+1886.6837 E {"prova":"chat-scorre","punti":-196.66666666666674,"ruota":false,"tab":false,"tira":0,"x":30,"y":682.75}
+1887.3973 E {"prova":"chat-scorre","punti":-192.66666666666674,"ruota":false,"tab":false,"tira":0,"x":30,"y":740}
+1888.1100 E {"prova":"chat-scorre","punti":0,"ruota":false,"tab":false,"tira":0,"x":60,"y":625.5}
+1888.8234 E {"prova":"chat-scorre","punti":-197.66666666666674,"ruota":false,"tab":false,"tira":0,"x":60,"y":682.75}
+1889.5414 E {"prova":"chat-scorre","punti":-165.33333333333348,"ruota":false,"tab":false,"tira":0,"x":60,"y":740}
+1890.2611 E {"prova":"chat-scorre","punti":0,"ruota":false,"tab":false,"tira":0,"x":196,"y":625.5}
+1890.9813 E {"prova":"chat-scorre","punti":-188.66666666666674,"ruota":false,"tab":false,"tira":0,"x":196,"y":682.75}
+1891.7088 E {"prova":"chat-scorre","punti":-196.66666666666674,"ruota":false,"tab":false,"tira":0,"x":196,"y":740}
+1892.4321 E {"prova":"chat-scorre","punti":0,"ruota":false,"tab":false,"tira":0,"x":330,"y":625.5}
+1893.1577 E {"prova":"chat-scorre","punti":-200.33333333333348,"ruota":false,"tab":false,"tira":0,"x":330,"y":682.75}
+1893.8873 E {"prova":"chat-scorre","punti":-170,"ruota":false,"tab":false,"tira":0,"x":330,"y":740}
+1894.6008 E {"prova":"chat-scorre","punti":0,"ruota":false,"tab":false,"tira":0,"x":370,"y":625.5}
+1895.3120 E {"prova":"chat-scorre","punti":-187,"ruota":false,"tab":false,"tira":0,"x":370,"y":682.75}
+1896.0356 E {"prova":"chat-scorre","punti":-202,"ruota":false,"tab":false,"tira":0,"x":370,"y":740}
+1896.7544 E {"prova":"chat-scorre","punti":0,"ruota":false,"tab":false,"tira":0,"x":385,"y":625.5}
+1897.4771 E {"prova":"chat-scorre","punti":-192.33333333333348,"ruota":false,"tab":false,"tira":0,"x":385,"y":682.75}
+1898.1927 E {"prova":"chat-scorre","punti":-196.66666666666674,"ruota":false,"tab":false,"tira":0,"x":385,"y":740}
+1898.6002 I finita chat in 16.4 s, fotogrammi 83549
+1898.6004 I prova tastiera
+1900.1927 E {"fila":[245.5,264.5,283.5,302.5,322,340.83333333333337,357.66666666666663,375.33333333333326],"posto":[236,82,148.99999999999994,34.333333333333329],"prova":"tastiera-dock"}
+1900.5623 E {"i":0,"ingrandita":0,"prova":"tastiera-dock-tocco"}
+1901.3019 E {"i":1,"ingrandita":1,"prova":"tastiera-dock-tocco"}
+1902.0450 E {"i":2,"ingrandita":2,"prova":"tastiera-dock-tocco"}
+1902.7827 E {"i":3,"ingrandita":3,"prova":"tastiera-dock-tocco"}
+1903.4917 E {"i":4,"ingrandita":4,"prova":"tastiera-dock-tocco"}
+1904.1821 E {"i":5,"ingrandita":5,"prova":"tastiera-dock-tocco"}
+1904.8878 E {"i":6,"ingrandita":6,"prova":"tastiera-dock-tocco"}
+1905.6006 E {"i":7,"ingrandita":7,"prova":"tastiera-dock-tocco"}
+1906.4334 I finita tastiera in 7.8 s, fotogrammi 83816
+1906.4340 I prova vista
+1907.1983 E {"cambia":true,"dx":0,"dy":0,"prova":"vista","ruota":false}
+1908.6256 E {"cambia":true,"dx":-12,"dy":0,"prova":"vista","ruota":false}
+1909.9044 E {"cambia":true,"dx":12,"dy":0,"prova":"vista","ruota":false}
+1911.1633 E {"cambia":true,"dx":0,"dy":-12,"prova":"vista","ruota":false}
+1912.4003 E {"cambia":true,"dx":0,"dy":12,"prova":"vista","ruota":false}
+1913.6366 E {"cambia":true,"dx":-18,"dy":0,"prova":"vista","ruota":false}
+1914.9097 E {"cambia":true,"dx":18,"dy":0,"prova":"vista","ruota":false}
+1916.1491 E {"cambia":true,"dx":0,"dy":-18,"prova":"vista","ruota":false}
+1917.3845 E {"cambia":true,"dx":0,"dy":18,"prova":"vista","ruota":false}
+1918.6096 E {"cambia":false,"dx":-24,"dy":0,"prova":"vista","ruota":false}
+1919.0637 E {"cambia":true,"dx":24,"dy":0,"prova":"vista","ruota":false}
+1920.3100 E {"cambia":true,"dx":0,"dy":-24,"prova":"vista","ruota":false}
+1921.5785 E {"cambia":true,"dx":0,"dy":24,"prova":"vista","ruota":false}
+1922.8415 E {"cambia":true,"dx":0,"dy":30,"prova":"vista","ruota":false}
+1924.1560 E {"cambia":true,"d":4,"prova":"vista-scivolo"}
+1925.4762 E {"cambia":true,"d":8,"prova":"vista-scivolo"}
+1926.8049 E {"cambia":true,"d":12,"prova":"vista-scivolo"}
+1928.0674 E {"cambia":true,"d":16,"prova":"vista-scivolo"}
+1929.3844 E {"cambia":true,"d":24,"prova":"vista-scivolo"}
+1930.2561 I finita vista in 23.8 s, fotogrammi 85032
+1930.2563 I prova tastiera
+1931.8550 E {"fila":[245.5,264.5,283.5,302.5,322,340.83333333333337,357.66666666666663,375.33333333333326],"posto":[236,82,148.99999999999994,34.333333333333329],"prova":"tastiera-dock"}
+1932.2605 E {"i":0,"ingrandita":0,"prova":"tastiera-dock-tocco"}
+1932.9796 E {"i":1,"ingrandita":1,"prova":"tastiera-dock-tocco"}
+1933.7056 E {"i":2,"ingrandita":2,"prova":"tastiera-dock-tocco"}
+1934.4286 E {"i":3,"ingrandita":3,"prova":"tastiera-dock-tocco"}
+1935.1416 E {"i":4,"ingrandita":4,"prova":"tastiera-dock-tocco"}
+1935.8145 E {"i":5,"ingrandita":5,"prova":"tastiera-dock-tocco"}
+1936.4988 E {"i":6,"ingrandita":6,"prova":"tastiera-dock-tocco"}
+1937.1893 E {"i":7,"ingrandita":7,"prova":"tastiera-dock-tocco"}
+1938.0014 I finita tastiera in 7.7 s, fotogrammi 85292
+1938.0017 I prova reattore
+1939.3974 E {"icone":0,"preso":4,"prova":"reattore","raggio":0,"su":4}
+1940.7734 E {"icone":0,"preso":4,"prova":"reattore","raggio":60,"su":4}
+1942.1512 E {"icone":0,"preso":4,"prova":"reattore","raggio":100,"su":4}
+1943.5505 E {"icone":0,"preso":4,"prova":"reattore","raggio":112,"su":4}
+1944.9476 E {"icone":0,"preso":4,"prova":"reattore","raggio":118,"su":4}
+1946.3186 E {"icone":0,"preso":0,"prova":"reattore","raggio":124,"su":4}
+1947.7067 E {"icone":0,"preso":0,"prova":"reattore","raggio":130,"su":4}
+1949.0934 E {"icone":0,"preso":0,"prova":"reattore","raggio":136,"su":4}
+1950.5122 E {"d":6,"di":2,"giu":1,"prova":"reattore-scivolo","su-e-lato":2}
+1951.9093 E {"d":10,"di":2,"giu":1,"prova":"reattore-scivolo","su-e-lato":2}
+1953.3012 E {"d":11,"di":2,"giu":1,"prova":"reattore-scivolo","su-e-lato":2}
+1954.7576 E {"d":12,"di":2,"giu":0,"prova":"reattore-scivolo","su-e-lato":1}
+1956.1815 E {"d":14,"di":2,"giu":0,"prova":"reattore-scivolo","su-e-lato":0}
+1957.6626 E {"d":20,"di":2,"giu":0,"prova":"reattore-scivolo","su-e-lato":0}
+1959.0805 E {"d":30,"di":2,"giu":0,"prova":"reattore-scivolo","su-e-lato":0}
+1959.0808 I finita reattore in 21.1 s, fotogrammi 86516
+1959.0814 I prova tastiera
+1960.7336 E {"fila":[245.5,264.5,283.5,302.5,322,340.83333333333337,357.66666666666663,375.33333333333326],"posto":[236,82,148.99999999999994,34.333333333333329],"prova":"tastiera-dock"}
+1961.1023 E {"i":0,"ingrandita":0,"prova":"tastiera-dock-tocco"}
+1961.8226 E {"i":1,"ingrandita":1,"prova":"tastiera-dock-tocco"}
+1962.5497 E {"i":2,"ingrandita":2,"prova":"tastiera-dock-tocco"}
+1963.2689 E {"i":3,"ingrandita":3,"prova":"tastiera-dock-tocco"}
+1964.0048 E {"i":4,"ingrandita":4,"prova":"tastiera-dock-tocco"}
+1964.7016 E {"i":5,"ingrandita":5,"prova":"tastiera-dock-tocco"}
+1965.4069 E {"i":6,"ingrandita":6,"prova":"tastiera-dock-tocco"}
+1966.1342 E {"i":7,"ingrandita":7,"prova":"tastiera-dock-tocco"}
+1966.9591 I finita tastiera in 7.9 s, fotogrammi 86761
+1966.9600 I prova tab
+1974.2510 E {"prova":"tab-bassa","rett":[10,425,125,150],"tasti":[84,454.5,44,11]}
+1975.1763 E {"davanti":"-","dx":0,"dy":0,"fatto":"chiudi","prova":"tab-bassa-tasti","tasto":"chiudi"}
+1976.4027 E {"davanti":"-","dx":0,"dy":-8,"fatto":"chiudi","prova":"tab-bassa-tasti","tasto":"chiudi"}
+1977.8400 E {"davanti":"-","dx":0,"dy":-12,"fatto":"chiudi","prova":"tab-bassa-tasti","tasto":"chiudi"}
+1979.3228 R dita mai arrivate (81)
+1981.0837 E {"davanti":"-","dx":0,"dy":-16,"fatto":"chiudi","prova":"tab-bassa-tasti","tasto":"chiudi"}
+1982.1610 E {"davanti":"-","dx":0,"dy":8,"fatto":"chiudi","prova":"tab-bassa-tasti","tasto":"chiudi"}
+1983.2764 E {"davanti":"Costi","dx":0,"dy":12,"fatto":"apri","prova":"tab-bassa-tasti","tasto":"chiudi"}
+1985.3769 E {"davanti":"Costi","dx":0,"dy":16,"fatto":"apri","prova":"tab-bassa-tasti","tasto":"chiudi"}
+1987.5444 E {"davanti":"-","dx":-6,"dy":0,"fatto":"chiudi","prova":"tab-bassa-tasti","tasto":"chiudi"}
+1988.7039 E {"davanti":"-","dx":6,"dy":0,"fatto":"chiudi","prova":"tab-bassa-tasti","tasto":"chiudi"}
+1989.8535 E {"davanti":"-","dx":-9,"dy":0,"fatto":"chiudi","prova":"tab-bassa-tasti","tasto":"chiudi"}
+1990.9839 E {"davanti":"-","dx":9,"dy":0,"fatto":"riduci","prova":"tab-bassa-tasti","tasto":"chiudi"}
+1991.9734 E {"davanti":"-","dx":0,"dy":0,"fatto":"riduci","prova":"tab-bassa-tasti","tasto":"riduci"}
+1993.0064 E {"davanti":"-","dx":0,"dy":-8,"fatto":"riduci","prova":"tab-bassa-tasti","tasto":"riduci"}
+1994.1305 E {"davanti":"-","dx":0,"dy":-12,"fatto":"riduci","prova":"tab-bassa-tasti","tasto":"riduci"}
+1995.1561 E {"davanti":"-","dx":0,"dy":-16,"fatto":"riduci","prova":"tab-bassa-tasti","tasto":"riduci"}
+1996.2525 E {"davanti":"-","dx":0,"dy":8,"fatto":"riduci","prova":"tab-bassa-tasti","tasto":"riduci"}
+1997.3122 E {"davanti":"-","dx":0,"dy":12,"fatto":"apri","prova":"tab-bassa-tasti","tasto":"riduci"}
+1997.9945 E {"davanti":"-","dx":0,"dy":16,"fatto":"apri","prova":"tab-bassa-tasti","tasto":"riduci"}
+1998.6386 E {"davanti":"-","dx":-6,"dy":0,"fatto":"riduci","prova":"tab-bassa-tasti","tasto":"riduci"}
+1999.7072 E {"davanti":"-","dx":6,"dy":0,"fatto":"riduci","prova":"tab-bassa-tasti","tasto":"riduci"}
+2000.7408 E {"davanti":"-","dx":-9,"dy":0,"fatto":"chiudi","prova":"tab-bassa-tasti","tasto":"riduci"}
+2001.8984 E {"davanti":"-","dx":9,"dy":0,"fatto":"riduci","prova":"tab-bassa-tasti","tasto":"riduci"}
+2003.2657 E {"davanti":"-","dx":0,"dy":0,"fatto":"apri","prova":"tab-bassa-tasti","tasto":"apri"}
+2004.2502 E {"davanti":"-","dx":0,"dy":-8,"fatto":"apri","prova":"tab-bassa-tasti","tasto":"apri"}
+2005.2430 E {"davanti":"-","dx":0,"dy":-12,"fatto":"apri","prova":"tab-bassa-tasti","tasto":"apri"}
+2007.6741 E {"davanti":"-","dx":0,"dy":-16,"fatto":"apri","prova":"tab-bassa-tasti","tasto":"apri"}
+2008.6935 E {"davanti":"-","dx":0,"dy":8,"fatto":"apri","prova":"tab-bassa-tasti","tasto":"apri"}
+2009.6821 E {"davanti":"-","dx":0,"dy":12,"fatto":"apri","prova":"tab-bassa-tasti","tasto":"apri"}
+2010.6986 E {"davanti":"-","dx":0,"dy":16,"fatto":"apri","prova":"tab-bassa-tasti","tasto":"apri"}
+2011.7148 E {"davanti":"-","dx":-6,"dy":0,"fatto":"riduci","prova":"tab-bassa-tasti","tasto":"apri"}
+2013.0609 E {"davanti":"-","dx":6,"dy":0,"fatto":"apri","prova":"tab-bassa-tasti","tasto":"apri"}
+2014.1073 E {"davanti":"-","dx":-9,"dy":0,"fatto":"riduci","prova":"tab-bassa-tasti","tasto":"apri"}
+2015.4974 E {"davanti":"-","dx":9,"dy":0,"fatto":"apri","prova":"tab-bassa-tasti","tasto":"apri"}
+2016.7723 E {"apre":"Costi","d":0,"prova":"tab-bassa-carta","su":true}
+2019.4171 E {"apre":"Costi","d":3,"prova":"tab-bassa-carta","su":true}
+2022.0522 E {"apre":"Costi","d":4,"prova":"tab-bassa-carta","su":true}
+2024.7507 E {"apre":"Costi","d":5,"prova":"tab-bassa-carta","su":true}
+2027.4259 E {"apre":"-","d":6,"prova":"tab-bassa-carta","su":true}
+2028.4418 E {"apre":"-","d":7,"prova":"tab-bassa-carta","su":true}
+2029.4268 E {"apre":"-","d":8,"prova":"tab-bassa-carta","su":true}
+2030.4592 E {"apre":"-","d":10,"prova":"tab-bassa-carta","su":true}
+2031.3304 E {"d":24,"dove":"testa","prova":"tab-bassa-via","via":true}
+2032.6530 E {"d":36,"dove":"testa","prova":"tab-bassa-via","via":true}
+2034.0157 E {"d":50,"dove":"testa","prova":"tab-bassa-via","via":true}
+2035.4223 E {"d":70,"dove":"testa","prova":"tab-bassa-via","via":true}
+2036.7861 E {"d":24,"dove":"carte","prova":"tab-bassa-via","via":false}
+2037.6340 E {"d":36,"dove":"carte","prova":"tab-bassa-via","via":false}
+2038.5106 E {"d":50,"dove":"carte","prova":"tab-bassa-via","via":false}
+2039.3191 E {"d":70,"dove":"carte","prova":"tab-bassa-via","via":true}
+2040.6590 E {"d":24,"dove":"piede","prova":"tab-bassa-via","via":false}
+2041.4651 E {"d":36,"dove":"piede","prova":"tab-bassa-via","via":false}
+2042.3269 E {"d":50,"dove":"piede","prova":"tab-bassa-via","via":false}
+2043.1272 E {"d":70,"dove":"piede","prova":"tab-bassa-via","via":false}
+2043.9792 E {"prova":"tab-alta","rett":[176,123.33333333333333,212,258.99353304776275],"tasti":[316,149.33268414121684,64,15.999600497159093]}
+2044.6037 E {"davanti":"-","dx":0,"dy":0,"fatto":"chiudi","prova":"tab-alta-tasti","tasto":"chiudi"}
+2045.6889 E {"davanti":"-","dx":0,"dy":-10,"fatto":"chiudi","prova":"tab-alta-tasti","tasto":"chiudi"}
+2046.8139 E {"davanti":"-","dx":0,"dy":-14,"fatto":"chiudi","prova":"tab-alta-tasti","tasto":"chiudi"}
+2047.9492 E {"davanti":"-","dx":0,"dy":-18,"fatto":"chiudi","prova":"tab-alta-tasti","tasto":"chiudi"}
+2049.0520 E {"davanti":"-","dx":0,"dy":10,"fatto":"chiudi","prova":"tab-alta-tasti","tasto":"chiudi"}
+2050.1597 E {"davanti":"-","dx":0,"dy":14,"fatto":"chiudi","prova":"tab-alta-tasti","tasto":"chiudi"}
+2051.2827 E {"davanti":"-","dx":0,"dy":18,"fatto":"apri","prova":"tab-alta-tasti","tasto":"chiudi"}
+2051.8878 E {"davanti":"-","dx":-10,"dy":0,"fatto":"chiudi","prova":"tab-alta-tasti","tasto":"chiudi"}
+2052.9741 E {"davanti":"-","dx":10,"dy":0,"fatto":"chiudi","prova":"tab-alta-tasti","tasto":"chiudi"}
+2054.0542 E {"davanti":"-","dx":-14,"dy":0,"fatto":"chiudi","prova":"tab-alta-tasti","tasto":"chiudi"}
+2055.1505 E {"davanti":"-","dx":14,"dy":0,"fatto":"riduci","prova":"tab-alta-tasti","tasto":"chiudi"}
+2056.1370 E {"davanti":"-","dx":0,"dy":0,"fatto":"riduci","prova":"tab-alta-tasti","tasto":"riduci"}
+2057.1083 E {"davanti":"-","dx":0,"dy":-10,"fatto":"riduci","prova":"tab-alta-tasti","tasto":"riduci"}
+2058.0944 E {"davanti":"-","dx":0,"dy":-14,"fatto":"riduci","prova":"tab-alta-tasti","tasto":"riduci"}
+2059.0878 E {"davanti":"-","dx":0,"dy":-18,"fatto":"riduci","prova":"tab-alta-tasti","tasto":"riduci"}
+2060.0784 E {"davanti":"-","dx":0,"dy":10,"fatto":"riduci","prova":"tab-alta-tasti","tasto":"riduci"}
+2061.0726 E {"davanti":"-","dx":0,"dy":14,"fatto":"riduci","prova":"tab-alta-tasti","tasto":"riduci"}
+2062.0542 E {"davanti":"-","dx":0,"dy":18,"fatto":"apri","prova":"tab-alta-tasti","tasto":"riduci"}
+2062.6778 E {"davanti":"-","dx":-10,"dy":0,"fatto":"riduci","prova":"tab-alta-tasti","tasto":"riduci"}
+2063.7273 E {"davanti":"-","dx":10,"dy":0,"fatto":"riduci","prova":"tab-alta-tasti","tasto":"riduci"}
+2064.7296 E {"davanti":"-","dx":-14,"dy":0,"fatto":"chiudi","prova":"tab-alta-tasti","tasto":"riduci"}
+2065.8234 E {"davanti":"-","dx":14,"dy":0,"fatto":"apri","prova":"tab-alta-tasti","tasto":"riduci"}
+2066.8665 E {"davanti":"-","dx":0,"dy":0,"fatto":"apri","prova":"tab-alta-tasti","tasto":"apri"}
+2067.8437 E {"davanti":"-","dx":0,"dy":-10,"fatto":"apri","prova":"tab-alta-tasti","tasto":"apri"}
+2068.8473 E {"davanti":"-","dx":0,"dy":-14,"fatto":"apri","prova":"tab-alta-tasti","tasto":"apri"}
+2069.8464 E {"davanti":"-","dx":0,"dy":-18,"fatto":"apri","prova":"tab-alta-tasti","tasto":"apri"}
+2070.9043 E {"davanti":"-","dx":0,"dy":10,"fatto":"apri","prova":"tab-alta-tasti","tasto":"apri"}
+2071.9512 E {"davanti":"-","dx":0,"dy":14,"fatto":"apri","prova":"tab-alta-tasti","tasto":"apri"}
+2072.9546 E {"davanti":"-","dx":0,"dy":18,"fatto":"apri","prova":"tab-alta-tasti","tasto":"apri"}
+2074.0606 E {"davanti":"-","dx":-10,"dy":0,"fatto":"apri","prova":"tab-alta-tasti","tasto":"apri"}
+2075.0797 E {"davanti":"-","dx":10,"dy":0,"fatto":"apri","prova":"tab-alta-tasti","tasto":"apri"}
+2076.1228 E {"davanti":"-","dx":-14,"dy":0,"fatto":"riduci","prova":"tab-alta-tasti","tasto":"apri"}
+2077.5214 E {"davanti":"-","dx":14,"dy":0,"fatto":"apri","prova":"tab-alta-tasti","tasto":"apri"}
+2078.3083 E {"aperta":true,"prova":"tab-alta-scorre","punti":37.666666666666664,"x":12}
+2079.0556 E {"aperta":true,"prova":"tab-alta-scorre","punti":40,"x":60}
+2079.8117 E {"aperta":true,"prova":"tab-alta-scorre","punti":39.666666666666664,"x":106}
+2080.5724 E {"aperta":true,"prova":"tab-alta-scorre","punti":39,"x":160}
+2081.3660 E {"aperta":true,"prova":"tab-alta-scorre","punti":0,"x":204}
+2082.1612 I finita tab in 115.2 s, fotogrammi 90323
+2082.1621 I prova tastiera
+2084.1565 E {"fila":[245.5,264.5,283.5,302.5,322,340.83333333333337,357.66666666666663,375.33333333333326],"posto":[236,82,148.99999999999994,34.333333333333329],"prova":"tastiera-dock"}
+2084.6730 E {"i":0,"ingrandita":0,"prova":"tastiera-dock-tocco"}
+2085.4341 E {"i":1,"ingrandita":1,"prova":"tastiera-dock-tocco"}
+2086.2363 E {"i":2,"ingrandita":2,"prova":"tastiera-dock-tocco"}
+2087.0055 E {"i":3,"ingrandita":3,"prova":"tastiera-dock-tocco"}
+2087.7756 E {"i":4,"ingrandita":4,"prova":"tastiera-dock-tocco"}
+2088.5140 E {"i":5,"ingrandita":5,"prova":"tastiera-dock-tocco"}
+2089.3260 E {"i":6,"ingrandita":6,"prova":"tastiera-dock-tocco"}
+2090.1610 E {"i":7,"ingrandita":7,"prova":"tastiera-dock-tocco"}
+2090.9793 I finita tastiera in 8.8 s, fotogrammi 90543
+2090.9803 I prova alta
+2092.5254 E {"fascia":[0,0,0,0],"prova":"alta-misure","tab":[176,123.33333333333333,212,146],"tasti":[316,149.33333333333331,64,16]}
+2095.1436 E {"fascia":[359.85000000000008,119.16666666666666,38,105.18465914023201],"prova":"alta-swipe","tornata":true,"via":true,"y":34}
+2097.5226 E {"fascia":[359.85000000000008,119.16666666666666,38,105.18465914023201],"prova":"alta-swipe","tornata":true,"via":true,"y":60}
+2099.9823 E {"fascia":[359.85000000000008,119.16666666666666,38,105.18465914023201],"prova":"alta-swipe","tornata":true,"via":true,"y":84}
+2102.2669 E {"aperta":true,"davanti":"-","presi":"","prova":"alta-zoom","scala":1.5,"unoFuori":false}
+2104.5694 E {"aperta":true,"davanti":"-","presi":"","prova":"alta-zoom","scala":1.5,"unoFuori":true}
+2107.0606 E {"aperta":true,"davanti":"Meteo","presi":"tick","prova":"alta-riga"}
+2108.6892 I finita alta in 17.7 s, fotogrammi 91324
+2108.6895 I prova tastiera
+2110.4407 E {"fila":[245.5,264.5,283.5,302.5,322,340.83333333333337,357.66666666666663,375.33333333333326],"posto":[236,82,148.99999999999994,34.333333333333329],"prova":"tastiera-dock"}
+2110.8252 E {"i":0,"ingrandita":0,"prova":"tastiera-dock-tocco"}
+2111.5175 E {"i":1,"ingrandita":1,"prova":"tastiera-dock-tocco"}
+2112.2190 E {"i":2,"ingrandita":2,"prova":"tastiera-dock-tocco"}
+2112.9647 E {"i":3,"ingrandita":3,"prova":"tastiera-dock-tocco"}
+2113.6945 E {"i":4,"ingrandita":4,"prova":"tastiera-dock-tocco"}
+2114.4861 E {"i":5,"ingrandita":5,"prova":"tastiera-dock-tocco"}
+2115.2238 E {"i":6,"ingrandita":6,"prova":"tastiera-dock-tocco"}
+2115.9631 E {"i":7,"ingrandita":7,"prova":"tastiera-dock-tocco"}
+2116.7837 I finita tastiera in 8.1 s, fotogrammi 91537
+2116.7841 I prova mail
+2124.6723 E {"conClick":0,"dove":"Apri Mail","fatto":"apre message","leggeri":1,"prova":"tocco-leggero","rett":[201.5,850,175.69999999999999,48]}
+2126.5422 E {"conClick":0,"dove":"Apri Mail","fatto":"apre message","leggeri":1,"prova":"tocco-leggero","rett":[201.5,850,175.69999999999999,48]}
+2130.9471 E {"bassa":[84,454.5,44,11],"prova":"misure-alta","tab":[176,123.33333333333333,212,146],"tasti":[316,149.33333333333331,64,16]}
+2132.6290 E {"conClick":0,"dx":0,"fatto":"apri","leggeri":1,"prova":"tasti-alta","tasto":"apri"}
+2134.2688 E {"conClick":0,"dx":-11,"fatto":"apri","leggeri":1,"prova":"tasti-alta","tasto":"apri"}
+2135.9297 E {"conClick":0,"dx":11,"fatto":"apri","leggeri":1,"prova":"tasti-alta","tasto":"apri"}
+2137.5453 E {"conClick":0,"dx":0,"fatto":"riduci","leggeri":1,"prova":"tasti-alta","tasto":"riduci"}
+2139.2540 E {"conClick":0,"dx":-11,"fatto":"riduci","leggeri":1,"prova":"tasti-alta","tasto":"riduci"}
+2140.8770 E {"conClick":0,"dx":11,"fatto":"riduci","leggeri":1,"prova":"tasti-alta","tasto":"riduci"}
+2142.4211 E {"conClick":0,"dx":0,"fatto":"chiudi","leggeri":0,"prova":"tasti-alta","tasto":"chiudi"}
+2144.9408 E {"conClick":0,"dx":-11,"fatto":"chiudi","leggeri":0,"prova":"tasti-alta","tasto":"chiudi"}
+2147.4533 E {"conClick":0,"dx":11,"fatto":"chiudi","leggeri":0,"prova":"tasti-alta","tasto":"chiudi"}
+2148.2628 I finita mail in 31.5 s, fotogrammi 92705
+2148.2637 I prova tastiera
+2150.0212 E {"fila":[245.5,264.5,283.5,302.5,322,340.83333333333337,357.66666666666663,375.33333333333326],"posto":[236,82,148.99999999999994,34.333333333333329],"prova":"tastiera-dock"}
+2150.5073 E {"i":0,"ingrandita":0,"prova":"tastiera-dock-tocco"}
+2151.2134 E {"i":1,"ingrandita":1,"prova":"tastiera-dock-tocco"}
+2151.9813 E {"i":2,"ingrandita":2,"prova":"tastiera-dock-tocco"}
+2152.7972 E {"i":3,"ingrandita":3,"prova":"tastiera-dock-tocco"}
+2153.5296 E {"i":4,"ingrandita":4,"prova":"tastiera-dock-tocco"}
+2154.2924 E {"i":5,"ingrandita":5,"prova":"tastiera-dock-tocco"}
+2155.0288 E {"i":6,"ingrandita":6,"prova":"tastiera-dock-tocco"}
+2155.8221 E {"i":7,"ingrandita":7,"prova":"tastiera-dock-tocco"}
+2156.6747 I finita tastiera in 8.4 s, fotogrammi 92903
+2156.6751 I fine
