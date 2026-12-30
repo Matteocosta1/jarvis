@@ -652,7 +652,7 @@ jobs:
           R=/tmp/vivo; mkdir -p $R; cd $R; git init -q; git config user.name "Banco del tocco"; git config user.email "banco@users.noreply.github.com"
           while sleep 60; do
             rm -rf esiti; mkdir -p esiti; date > esiti/ora.txt
-            for D in /tmp/tocco /tmp/esiti-*; do [ -d "$D" ] || continue; n=$(basename "$D"); mkdir -p "esiti/$n"; cp "$D"/robot.log "esiti/$n/" 2>/dev/null; ls -la "$D" > "esiti/$n/elenco.txt"; [ -f "$D/spia.log" ] && { grep -E "^[0-9.]+ (E|I|R|V) " "$D/spia.log" > "esiti/$n/esiti.txt"; tail -40 "$D/spia.log" > "esiti/$n/ultime.txt"; }; done
+            for D in /tmp/tocco /tmp/esiti-*; do [ -d "$D" ] || continue; n=$(basename "$D"); mkdir -p "esiti/$n"; cp "$D"/robot.log "$D"/foto-*.jpg "esiti/$n/" 2>/dev/null; ls -la "$D" > "esiti/$n/elenco.txt"; [ -f "$D/spia.log" ] && { grep -E "^[0-9.]+ (E|I|R|V) " "$D/spia.log" > "esiti/$n/esiti.txt"; tail -40 "$D/spia.log" > "esiti/$n/ultime.txt"; }; done
             git add -A; git commit -q -m "dal vivo"; git push -q -f "https://x-access-token:$CHIAVE@github.com/$DOVE" "HEAD:refs/heads/tocco-esiti/$GIRO-vivo" || true
           done
           FINE
@@ -782,7 +782,7 @@ jobs:
           R=/tmp/vivo; mkdir -p $R; cd $R; git init -q; git config user.name "Banco del tocco"; git config user.email "banco@users.noreply.github.com"
           while sleep 60; do
             rm -rf esiti; mkdir -p esiti; date > esiti/ora.txt
-            for D in /tmp/tocco /tmp/esiti-*; do [ -d "$D" ] || continue; n=$(basename "$D"); mkdir -p "esiti/$n"; cp "$D"/robot.log "esiti/$n/" 2>/dev/null; ls -la "$D" > "esiti/$n/elenco.txt"; [ -f "$D/spia.log" ] && { grep -E "^[0-9.]+ (E|I|R|V) " "$D/spia.log" > "esiti/$n/esiti.txt"; tail -40 "$D/spia.log" > "esiti/$n/ultime.txt"; }; done
+            for D in /tmp/tocco /tmp/esiti-*; do [ -d "$D" ] || continue; n=$(basename "$D"); mkdir -p "esiti/$n"; cp "$D"/robot.log "$D"/foto-*.jpg "esiti/$n/" 2>/dev/null; ls -la "$D" > "esiti/$n/elenco.txt"; [ -f "$D/spia.log" ] && { grep -E "^[0-9.]+ (E|I|R|V) " "$D/spia.log" > "esiti/$n/esiti.txt"; tail -40 "$D/spia.log" > "esiti/$n/ultime.txt"; }; done
             git add -A; git commit -q -m "dal vivo"; git push -q -f "https://x-access-token:$CHIAVE@github.com/$DOVE" "HEAD:refs/heads/tocco-esiti/$GIRO-vivo" || true
           done
           FINE
