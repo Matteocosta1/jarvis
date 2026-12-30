@@ -46,7 +46,6 @@ export function mondo({ corsa = 1, modello, macchina, siti = {}, github = {} } =
     constructor(t) { if (!(t in m.tavole)) throw new Error("tabella sconosciuta: " + t); Object.assign(this, { t, f: [], cosa: "leggi", dati: null, quante: 1e9, ord: null, colonne: null }); }
     select(c) { this.colonne = c ?? "*"; return this; }
     eq(k, v) { this.f.push((r) => ist(vale(r, k)) === ist(v)); return this; } neq(k, v) { this.f.push((r) => vale(r, k) !== v); return this; }
-    not(k, op, v) { this.f.push((r) => (vale(r, k) ?? null) !== (op === "is" ? v : NaN)); return this; }
     lt(k, v) { this.f.push((r) => (vale(r, k) ?? null) !== null && ist(vale(r, k)) < ist(v)); return this; } lte(k, v) { this.f.push((r) => r[k] !== null && ist(r[k]) <= ist(v)); return this; }
     gt(k, v) { this.f.push((r) => r[k] !== null && ist(r[k]) > ist(v)); return this; } gte(k, v) { this.f.push((r) => r[k] !== null && ist(r[k]) >= ist(v)); return this; }
     in(k, v) { this.f.push((r) => v.includes(vale(r, k))); return this; } not(k, _o, v) { this.f.push((r) => (r[k] ?? null) !== v); return this; }
@@ -56,17 +55,18 @@ export function mondo({ corsa = 1, modello, macchina, siti = {}, github = {} } =
     insert(d) { this.cosa = "metti"; this.dati = d; return this; } update(d) { this.cosa = "cambia"; this.dati = d; return this; }
     upsert(d) { this.cosa = "sopra"; this.dati = d; return this; } delete() { this.cosa = "togli"; return this; }
     fai() {
-      const T = m.tavole, mie = () => T[this.t].filter((r) => this.f.every((g) => g(r))), pulita = (d) => JSON.parse(JSON.stringify(d ?? null));
+      const T = m.tavole, mie = () => T[this.t].filter((r) => this.f.every((g) => g(r))), copia = (d) => JSON.parse(JSON.stringify(d ?? null)), scelte = this.colonne && this.colonne !== "*" ? this.colonne.split(",").map((x) => x.trim()) : null;
+      const pulita = (d) => { const c = copia(d); return scelte && Array.isArray(c) ? c.map((r) => Object.fromEntries(scelte.map((k) => [k, r[k] ?? null]))) : c; };      // come il database: solo le colonne chieste
       if (this.colonne && COLONNE[this.t] && this.colonne !== "*") for (const c of this.colonne.split(",").map((x) => x.trim())) if (!COLONNE[this.t].split(" ").includes(c)) return { data: null, error: { message: `column ${this.t}.${c} does not exist` } };
       if (this.cosa === "metti" || this.cosa === "sopra") {
         const k = CHIAVI[this.t], vecchia = this.cosa === "sopra" ? T[this.t].find((r) => r[k] === this.dati[k]) : null;
-        const r = vecchia ?? { ...(partenza[this.t]?.() ?? { id: ++m.conta }) }, nuova = { ...r, ...pulita(this.dati) }, e = controlla(this.t, nuova);
+        const r = vecchia ?? { ...(partenza[this.t]?.() ?? { id: ++m.conta }) }, nuova = { ...r, ...copia(this.dati) }, e = controlla(this.t, nuova);
         if (e) return { data: null, error: { message: e } };
         if (!vecchia && this.t === "jarvis_app" && T[this.t].some((x) => x.id === nuova.id)) return { data: null, error: { message: "duplicate key value" } };
         if (!vecchia && this.t === "jarvis_app_versioni" && T[this.t].some((x) => x.app === nuova.app && x.numero === nuova.numero)) return { data: null, error: { message: "duplicate key value" } };
-        Object.assign(r, nuova); if (!vecchia) T[this.t].push(r); return { data: [pulita(r)], error: null };
+        Object.assign(r, nuova); if (!vecchia) T[this.t].push(r); return { data: pulita([r]), error: null };
       }
-      if (this.cosa === "cambia") { const x = mie(), d = pulita(this.dati); for (const r of x) { const e = controlla(this.t, { ...r, ...d }); if (e) return { data: null, error: { message: e } }; } for (const r of x) Object.assign(r, structuredClone(d)); return { data: pulita(x), error: null }; }
+      if (this.cosa === "cambia") { const x = mie(), d = copia(this.dati); for (const r of x) { const e = controlla(this.t, { ...r, ...d }); if (e) return { data: null, error: { message: e } }; } for (const r of x) Object.assign(r, structuredClone(d)); return { data: pulita(x), error: null }; }
       if (this.cosa === "togli") { const x = mie(); T[this.t] = T[this.t].filter((r) => !x.includes(r)); if (this.t === "jarvis_app") for (const a of x) for (const k of ["jarvis_app_versioni", "jarvis_app_dati", "jarvis_prove", "jarvis_avvii"]) T[k] = T[k].filter((r) => r.app !== a.id); return { data: pulita(x), error: null }; }
       const x = mie(); for (const [k, v] of [...(this.ord ?? [])].reverse()) x.sort((a, b) => (ist(a[k]) < ist(b[k]) ? -1 : ist(a[k]) > ist(b[k]) ? 1 : 0) * v);
       return { data: pulita(x.slice(0, this.quante)), error: null };
@@ -94,7 +94,7 @@ export function mondo({ corsa = 1, modello, macchina, siti = {}, github = {} } =
       const scritti = Math.min(r?.token ?? tok, c.max_tokens), tagliato = r?.troncato || (r?.token ?? tok) > c.max_tokens;      // come il modello vero: oltre max_tokens si taglia
       return dai({ content: [{ type: "text", text: tagliato && !r?.troncato ? testo.slice(0, testo.length / 2) : testo }], stop_reason: tagliato ? "max_tokens" : "end_turn", usage: { input_tokens: Math.ceil((sis.length + c.messages.reduce((n, x) => n + JSON.stringify(x.content).length, 0)) / 3.2), output_tokens: scritti } });
     }
-    if (url.includes("/dispatches")) { const b = JSON.parse(o.body); m.eventi.push(b); if (github.stato) return dai("", github.stato); if (macchina) EdgeRuntime.waitUntil(macchina(b.client_payload, m)); return new Response(null, { status: 204 }); }
+    if (url.includes("/dispatches")) { const b = JSON.parse(o.body); m.eventi.push(b); if (github.stato) return dai("", github.stato); if (macchina && b.event_type === "prova") EdgeRuntime.waitUntil(macchina(b.client_payload, m)); return new Response(null, { status: 204 }); }
     if (url.includes("api.github.com")) return github.risposta ? github.risposta(url, o, dai) : dai({ sha: "x" });
     if (url.includes("push.apple.com")) { const b = JSON.parse(o.body), a = url.split("/").pop();
       if (o.headers["apns-push-type"] === "liveactivity") { if (m.morti.has(a)) return dai({ reason: "BadDeviceToken" }, 400); m.isole.push({ gettone: a, evento: b.aps.event, urgente: o.headers["apns-priority"] === "10", ...b.aps["content-state"] }); return dai({}); }

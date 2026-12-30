@@ -224,6 +224,28 @@ caso("i passi come nell'app e nel mockup", async () => {
     [["correggi", "nonfinita", "x", p(5, 7)], "5 SU 7:no CODICE:ok PRONTA:"], [["correggi", "pronta", "Pronta", p(7, 7)], "PROVA:ok CODICE:ok PRONTA:ok"]]) uguale(x.slice(0, 3).join(" "), P(...x), y);
 });
 
+// ── AVVIA ──
+const programma = (m, altro = {}) => { const a = pronta(m, { id: "conta", nome: "Conta foto", tipo: "PROGRAMMA", ...altro }); m.tavole.jarvis_app_versioni.at(-1).codice = "# CARTELLA: foto\nprint('ciao')\n"; return a; };
+caso("avvia: un evento, la chiave usa e getta, il registro", async () => {
+  const m = nuovo({ ora: 15 }); programma(m); const r = await m.chiama({ azione: "avvia", id: "conta" }), e = m.eventi[0];
+  uguale("parte con l'evento, senza codice né file", [r.avvio.stato, e.event_type, Object.keys(e.client_payload).sort(), e.client_payload.veloce, e.client_payload.nome], ["coda", "avvia", ["avvio", "indirizzo", "nome", "token", "veloce"], false, "Conta foto"]);
+  uguale("la chiave non torna all'app", JSON.stringify(r).includes(e.client_payload.token), false);
+  const di = async (azione, altro = {}) => (await m.manda(new Request("http://finto/", { method: "POST", body: JSON.stringify({ azione, avvio: e.client_payload.avvio, token: e.client_payload.token, ...altro }) }))).json();
+  uguale("un secondo tocco segue quello che gira", [(await m.chiama({ azione: "avvia", id: "conta" })).avvio.id, m.eventi.length], [r.avvio.id, 1]);
+  const i = await di("avvio_inizio"); uguale("la macchina riceve il codice", [i.cartella, i.codice.includes("ciao")], ["foto", true]); await m.aspetta(9000); await di("avvio_fine", { esito: "fatto", log: "ciao\n2 foto", caricati: 0 });
+  const v = m.tavole.jarvis_avvii[0]; uguale("finito", [v.stato, v.log, v.minuti], ["fatto", "ciao\n2 foto", 1]); uguale("la chiave vale una volta", (await di("avvio_inizio")).errore, "già avviato");
+});
+caso("avvia: la macchina veloce solo se l'ha scelta, e solo col dito", async () => {
+  const m = nuovo({ ora: 15 }); programma(m); m.tavole.jarvis_cache = m.tavole.jarvis_cache.filter((x) => x.chiave !== "workshop_prove"); m.tavole.jarvis_cache.push({ chiave: "workshop_prove", valore: { accese: true, avvia_veloce: true }, aggiornato: m.iso() });
+  await m.chiama({ azione: "avvia", id: "conta" }); uguale("col dito", m.eventi.at(-1).client_payload.veloce, true); m.tavole.jarvis_avvii = [];
+  m.tavole.jarvis_automazioni.push({ id: 7, nome: "Conta", frase: "ogni giorno alle 9 conta le foto", orario: "ogni giorno 9:00", regola: { ogni: "giorno", h: 9, m: 0 }, accesa: true, prossima: new Date(m.adesso() - 1000).toISOString(), ultima: null, esito: null, creata: m.iso(), passi: [{ fai: "programma", app: "conta" }], memoria: {}, giri: 0, costo: 0, prove: null, guasti: 0 });
+  await m.chiama({ azione: "giro" }); await m.finisci(); uguale("da un'automazione resta quella leggera", [m.eventi.length, m.eventi.at(-1).client_payload.veloce, m.tavole.jarvis_avvii[0]?.automazione], [2, false, 7]);
+});
+caso("avvia: GitHub non risponde", async () => {
+  const m = nuovo({ ora: 15, github: { stato: 404 } }); programma(m); const r = await m.chiama({ azione: "avvia", id: "conta" });
+  uguale("dice perché e non resta in coda", [r.stato, r.errore, m.tavole.jarvis_avvii[0].stato], [502, "la chiave di GitHub non vede il repository jarvis-programmi", "errore"]);
+});
+
 // ── MODIFICA ──
 caso("modifica: passa", async () => {
   const m = nuovo({ ora: 15, macchina: macchina(() => bene), modello: { modifica: pezzo("<p>uno</p>", "<p>rosso</p>", "tasti rossi.") } }); pronta(m);

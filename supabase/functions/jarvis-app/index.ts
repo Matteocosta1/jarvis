@@ -679,10 +679,10 @@ async function controllaOnline(id: string, nome: string, versione: number, codic
 //   programma (avvia un suo programma) · avvisa (la notifica) · chiama (la telefonata, 30 dic). Un passo con «se» falso ferma il giro:
 //   niente notifiche a vuoto. 30 dic: prima di accendersi fa un giro di prova, e due giri andati male di fila glieli dice.
 //   Il giro: pg_cron ogni minuto guarda nel database se qualcuna deve partire e solo allora chiama «giro» (sveglia_jarvis_auto).
-// AVVIA: il programma gira su GitHub nel repository privato jarvis-programmi (Linux leggero). JARVIS scrive richieste/<avvio>.json
-//   (l'avvio e la sua chiave, niente codice né file): il push fa partire il workflow «Avvia», che chiede qui il codice e i link dei
-//   file (avvio_inizio), lo fa girare nella copia della cartella dell'Archivio, rimette i file nuovi o cambiati (avvio_carica) e
-//   manda il registro (avvio_fine). La chiave vale per quell'avvio solo; finito, la richiesta si cancella ([skip ci]).
+// AVVIA: il programma gira su GitHub nel repository privato jarvis-programmi (Linux leggero). JARVIS manda l'evento «avvia»
+//   (l'avvio e la sua chiave, niente codice né file): parte il workflow «Avvia», che chiede qui il codice e i link dei file
+//   (avvio_inizio), lo fa girare nella copia della cartella dell'Archivio, rimette i file nuovi o cambiati (avvio_carica) e manda il
+//   registro (avvio_fine). La chiave vale per quell'avvio solo.
 const PROGRAMMI = "Matteocosta1/jarvis-programmi";
 const QUI = `${Deno.env.get("SUPABASE_URL")}/functions/v1/jarvis-app`;
 const GIORNI_B = ["dom", "lun", "mar", "mer", "gio", "ven", "sab"], MESI_B = ["gen", "feb", "mar", "apr", "mag", "giu", "lug", "ago", "set", "ott", "nov", "dic"];
@@ -1134,9 +1134,12 @@ async function avviaProgramma(id: string, automazione: number | null): Promise<{
   const { data: v, error } = await db.from("jarvis_avvii").insert({ app: id, automazione, token }).select("id, app, stato, log, creato").single();
   if (error) { console.error("jarvis-app avvia", id, error.message); return { errore: "il database non ha segnato l'avvio", stato: 500 }; }
   const corpo = { avvio: v.id, token, indirizzo: QUI };
-  const w = await fetch(`https://api.github.com/repos/${PROGRAMMI}/contents/richieste/${v.id}.json`, {
-    method: "PUT", headers: { ...GH_H, "content-type": "application/json" },
-    body: JSON.stringify({ message: `JARVIS: avvia ${p.a.nome}`, content: base64(JSON.stringify(corpo)) }),
+  // 30 dic: un evento al posto di un file scritto nel repository (due commit in meno a ogni avvio). «veloce»: la macchina delle prove, solo
+  // se lo avvia lui e se l'ha scelta (0,006 $ al minuto invece di 0,002, dentro i 12 $ inclusi); le automazioni restano su quella leggera
+  const veloce = automazione === null && (await regoleProve())?.avvia_veloce === true;
+  const w = await fetch(`https://api.github.com/repos/${PROGRAMMI}/dispatches`, {
+    method: "POST", headers: { ...GH_H, "content-type": "application/json" },
+    body: JSON.stringify({ event_type: "avvia", client_payload: { ...corpo, nome: p.a.nome, veloce } }),
   });
   if (!w.ok) {
     const motivo = w.status === 404 || w.status === 403 ? "la chiave di GitHub non vede il repository jarvis-programmi" : `GitHub risponde ${w.status}`;
@@ -1146,22 +1149,13 @@ async function avviaProgramma(id: string, automazione: number | null): Promise<{
   return { avvio: v };
 }
 
-/// Fine di un avvio: stato, registro, minuti; la richiesta via da GitHub; se l'ha avviato un'automazione, la notifica con l'esito.
+/// Fine di un avvio: stato, registro, minuti; se l'ha avviato un'automazione, la notifica con l'esito.
 async function chiudiAvvio(avvio: string, stato: "fatto" | "errore", log: string, caricati: number | null) {
   const { data: v } = await db.from("jarvis_avvii").select("id, app, automazione, inizio, creato, stato").eq("id", avvio).maybeSingle();
   if (!v || (v.stato !== "coda" && v.stato !== "corsa")) return;
   const fine = new Date(), da = new Date(v.inizio ?? v.creato);
   const minuti = v.inizio ? Math.max(1, Math.ceil((fine.getTime() - da.getTime()) / 60000 + 0.5)) : null;   // GitHub arrotonda al minuto (più la preparazione)
   await db.from("jarvis_avvii").update({ stato, log: log.slice(-20000), fine: fine.toISOString(), minuti, ...(caricati !== null ? { caricati } : {}) }).eq("id", avvio);
-  // la richiesta (con la chiave) si toglie dal repository; [skip ci]: questo commit non fa partire un altro giro
-  try {
-    const g = await fetch(`https://api.github.com/repos/${PROGRAMMI}/contents/richieste/${avvio}.json`, { headers: GH_H });
-    if (g.ok) {
-      const sha = (await g.json()).sha;
-      await fetch(`https://api.github.com/repos/${PROGRAMMI}/contents/richieste/${avvio}.json`, { method: "DELETE",
-        headers: { ...GH_H, "content-type": "application/json" }, body: JSON.stringify({ message: "JARVIS: avvio finito [skip ci]", sha }) });
-    }
-  } catch { /* resta: il prossimo avvio la salta (avvio_inizio risponde 409) */ }
   const { data: a } = await db.from("jarvis_app").select("nome").eq("id", v.app).maybeSingle();
   const ultima = log.split("\n").map((r) => r.trim()).filter(Boolean).pop() ?? "";
   if (v.automazione) {
@@ -1510,9 +1504,10 @@ const secondiDa = (t: unknown) => (Date.now() - Date.parse(String(t))) / 1000;
 const pausa = (ms: number) => new Promise((r) => setTimeout(r, ms));
 const adessoIso = () => new Date().toISOString();
 
+const regoleProve = async () => ((await db.from("jarvis_cache").select("valore").eq("chiave", "workshop_prove").maybeSingle()).data as any)?.valore;
 async function proveAccese(id: string): Promise<boolean> {
   if (!GITHUB) return false;
-  const { data } = await db.from("jarvis_cache").select("valore").eq("chiave", "workshop_prove").maybeSingle(), v = (data as any)?.valore;
+  const v = await regoleProve();
   return v?.accese !== false || (typeof v.solo === "string" && !!v.solo && id.startsWith(v.solo));
 }
 /// Una chiamata al modello, col suo consumo segnato. Se è occupato (429, 5xx: non si paga) si riprova una volta dopo cinque secondi.
