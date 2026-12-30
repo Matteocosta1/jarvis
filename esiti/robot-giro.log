@@ -1,0 +1,102 @@
+Command line invocation:
+    /Applications/Xcode_27.1.app/Contents/Developer/usr/bin/xcodebuild test-without-building -project robot/Dito.xcodeproj -scheme Dito -destination id=F39B7500-79FA-449B-BE5F-583C50541DE4 -derivedDataPath ddRobot
+
+2026-12-30 00:45:21.645 xcodebuild[21780:60554] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+2026-12-30 00:45:24.779875+0000 Dito-Runner[22338:61903] [Default] Running tests...
+objc[22338]: Class UIAccessibilityLoaderWebShared is implemented in both /private/var/run/com.apple.security.cryptexd/mnt/com.apple.iPhoneOS.SimulatorRuntime-v24.2.8117.0.1f6dFN/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 27.2.simruntime/Contents/Resources/RuntimeRoot/System/Library/AccessibilityBundles/WebCore.axbundle/WebCore (0x108478310) and /private/var/run/com.apple.security.cryptexd/mnt/com.apple.iPhoneOS.SimulatorRuntime-v24.2.8117.0.1f6dFN/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 27.2.simruntime/Contents/Resources/RuntimeRoot/System/Library/AccessibilityBundles/WebKit.axbundle/WebKit (0x10840c398). This may cause spurious casting failures and mysterious crashes. One of the duplicates must be removed or renamed.
+    t =      nans Interface orientation changed to Portrait
+Test Suite 'All tests' started at 2026-12-30 00:45:34.272.
+Test Suite 'Dito.xctest' started at 2026-12-30 00:45:34.273.
+Test Suite 'DitoRobot' started at 2026-12-30 00:45:34.274.
+Test Case '-[DitoRobot testRobot]' started.
+    t =     0.01s Start Test at 2026-12-30 00:45:34.279
+    t =     0.73s Set Up
+    t =     0.88s Open it.discosizer.jarvis
+    t =     0.88s     Launch it.discosizer.jarvis
+    t =     1.20s         Setting up automation session
+    t =    13.38s Waiting 1.5s for Alert (First Match) to exist
+    t =    14.44s     Checking `Expect predicate `existsNoRetry == 1` for object Alert (First Match)`
+    t =    14.44s         Checking existence of `Alert (First Match)`
+    t =    14.61s Find the Alert (First Match)
+    t =    15.71s Waiting 0.8s for Alert (First Match) to exist
+    t =    16.52s     Checking existence of `Alert (First Match)`
+    t =    16.57s Collecting debug information to assist test failure triage
+    t =    16.57s     Requesting snapshot of accessibility hierarchy for app with pid 1384
+    t =    22.60s Find the Application 'it.discosizer.jarvis'
+    t =    24.64s Find the Application 'it.discosizer.jarvis'
+    t =    26.42s Find the Application 'it.discosizer.jarvis'
+    t =    28.18s Find the Application 'it.discosizer.jarvis'
+    t =    29.92s Find the Application 'it.discosizer.jarvis'
+    t =    31.70s Find the Application 'it.discosizer.jarvis'
+    t =    33.44s Find the Application 'it.discosizer.jarvis'
+    t =    35.21s Find the Application 'it.discosizer.jarvis'
+    t =    36.98s Find the Application 'it.discosizer.jarvis'
+    t =    38.70s Find the Application 'it.discosizer.jarvis'
+    t =    40.42s Find the Application 'it.discosizer.jarvis'
+    t =    42.14s Find the Application 'it.discosizer.jarvis'
+    t =    46.14s Waiting 1.5s for Alert (First Match) to exist
+    t =    47.18s     Checking `Expect predicate `existsNoRetry == 1` for object Alert (First Match)`
+    t =    47.18s         Checking existence of `Alert (First Match)`
+    t =    47.20s Find the Alert (First Match)
+    t =    48.12s Waiting 0.8s for Alert (First Match) to exist
+    t =    48.93s     Checking existence of `Alert (First Match)`
+    t =    48.99s Collecting debug information to assist test failure triage
+    t =    48.99s     Requesting snapshot of accessibility hierarchy for app with pid 1384
+    t =    55.18s Find the Application 'it.discosizer.jarvis'
+    t =    56.70s Find the Application 'it.discosizer.jarvis'
+    t =    61.31s Find the Application 'it.discosizer.jarvis'
+    t =    80.16s Checking existence of `"NotificationShortLookView" Other`
+    t =    80.46s Checking existence of `Any (First Match)`
+    t =    80.53s Checking existence of `Any (First Match)`
+    t =    80.58s Find the Any (First Match)
+    t =    80.93s Checking existence of `"NotificationShortLookView" BannerNotification`
+    t =    80.99s Find the "NotificationShortLookView" BannerNotification
+    t =    81.08s Tap Application 'com.apple.springboard'[0.00, 0.00] -> (196.5, 89.0)
+    t =    81.08s     Find the Application 'com.apple.springboard'
+    t =    81.12s     Check for interrupting elements affecting " " Application
+    t =    81.32s     Synthesize event
+    t =    81.33s         Find the Application 'com.apple.springboard'
+    t =    81.39s         Find the Application 'com.apple.springboard'
+    t =    81.43s         Find the Application 'com.apple.springboard'
+    t =    91.90s Find the Application 'it.discosizer.jarvis'
+    t =    94.08s Find the Application 'it.discosizer.jarvis'
+    t =    96.22s Find the Application 'it.discosizer.jarvis'
+    t =    98.30s Find the Application 'it.discosizer.jarvis'
+    t =   100.54s Find the Application 'it.discosizer.jarvis'
+    t =   102.67s Find the Application 'it.discosizer.jarvis'
+    t =   120.42s Pressing Home button
+    t =   123.42s Open it.discosizer.jarvis
+    t =   123.42s     Activate it.discosizer.jarvis
+    t =   127.54s Pressing Home button
+    t =   130.54s Open it.discosizer.jarvis
+    t =   130.54s     Activate it.discosizer.jarvis
+    t =   134.01s Pressing Home button
+    t =   140.49s Open it.discosizer.jarvis
+    t =   140.50s     Activate it.discosizer.jarvis
+    t =   322.42s Find the Application 'it.discosizer.jarvis'
+    t =   331.53s Find the Application 'it.discosizer.jarvis'
+    t =   340.52s Find the Application 'it.discosizer.jarvis'
+    t =   349.35s Find the Application 'it.discosizer.jarvis'
+    t =   358.14s Find the Application 'it.discosizer.jarvis'
+    t =   366.86s Find the Application 'it.discosizer.jarvis'
+    t =   514.09s Tear Down
+Test Case '-[DitoRobot testRobot]' passed (516.865 seconds).
+Test Suite 'DitoRobot' passed at 2026-12-30 00:54:11.145.
+	 Executed 1 test, with 0 failures (0 unexpected) in 516.865 (516.872) seconds
+Test Suite 'Dito.xctest' passed at 2026-12-30 00:54:11.163.
+	 Executed 1 test, with 0 failures (0 unexpected) in 516.865 (516.889) seconds
+Test Suite 'All tests' passed at 2026-12-30 00:54:11.163.
+	 Executed 1 test, with 0 failures (0 unexpected) in 516.865 (516.891) seconds
+2026-12-30 00:54:11.751 xcodebuild[21780:60554] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+2026-12-30 00:54:11.764 xcodebuild[21780:60554] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+2026-12-30 00:54:11.782 xcodebuild[21780:60554] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+2026-12-30 00:54:12.204 xcodebuild[21780:60554] [MT] IDETestOperationsObserverDebug: 531.752 elapsed -- Testing started completed.
+2026-12-30 00:54:12.204 xcodebuild[21780:60554] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-30 00:54:12.204 xcodebuild[21780:60554] [MT] IDETestOperationsObserverDebug: 531.752 sec, +531.752 sec -- end
+
+Test session results, code coverage, and logs:
+	/Users/runner/work/jarvis/jarvis/ddRobot/Logs/Test/Test-Dito-2026.12.30_00-45-20-+0000.xcresult
+
+** TEST EXECUTE SUCCEEDED **
+
+Testing started
