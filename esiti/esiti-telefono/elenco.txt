@@ -1,0 +1,18 @@
+total 2616
+drwxr-xr-x  17 runner  wheel     544 Dec 30 02:25 .
+drwxrwxrwt  21 root    wheel     672 Dec 30 02:25 ..
+-rw-r--r--   1 runner  wheel       3 Dec 30 02:23 bloccato.txt
+-rw-r--r--   1 runner  wheel   23515 Dec 30 02:24 censimento-strade-a.json
+-rw-r--r--   1 runner  wheel   23404 Dec 30 02:24 censimento-strade-b.json
+-rw-r--r--   1 runner  wheel   14355 Dec 30 02:24 censimento-strade-dentro.json
+-rw-r--r--   1 runner  wheel   23404 Dec 30 02:24 censimento-strade-tornata.json
+-rw-r--r--   1 runner  wheel   19842 Dec 30 02:23 controllo-blocchi.txt
+-rw-r--r--   1 runner  wheel       4 Dec 30 02:25 fine.txt
+-rw-r--r--   1 runner  wheel  217897 Dec 30 02:25 foto-cielo-15-notifica-toccata.jpg
+-rw-r--r--   1 runner  wheel  225256 Dec 30 02:25 foto-cielo-15-notifica.jpg
+-rw-r--r--   1 runner  wheel  189430 Dec 30 02:23 foto-inizio.jpg
+-rw-r--r--   1 runner  wheel  301121 Dec 30 02:24 foto-strade-mia-voce.jpg
+-rw-r--r--   1 runner  wheel   67398 Dec 30 02:24 foto-strade-voce-cloud.jpg
+-rw-r--r--   1 runner  wheel      22 Dec 30 02:22 prove.txt
+-rw-r--r--   1 runner  wheel     885 Dec 30 02:25 robot.log
+-rw-r--r--   1 runner  wheel  187738 Dec 30 02:25 spia.log
