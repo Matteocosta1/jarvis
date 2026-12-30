@@ -1,25 +1,3 @@
-583.8241 F 57
-586.9623 F 45
-587.4873 F 70
-591.1342 F 50
-594.2888 F 55
-594.7923 F 58
-597.9592 F 75
-609.5251 F 58
-612.6526 F 52
-616.2981 F 64
-616.7867 F 53
-620.4265 F 59
-622.7311 F 46
-626.4009 F 99
-626.7781 F 53
-627.2235 F 56
-627.7424 F 92
-649.3501 F 50
-656.6923 F 58
-657.1867 F 53
-667.7798 F 63
-671.9108 F 60
 686.5499 F 49
 687.1175 F 50
 703.3435 E {"aperture":360,"nascite":60,"nascite-con-vuote":0,"non-chiuse":0,"ok":true,"prova":"raggi-pannello","vuote":0}
@@ -38,3 +16,25 @@
 721.6269 F 142
 721.8508 F 50
 722.2171 R dita mai arrivate (3)
+730.4522 P tick
+731.2645 R dita mai arrivate (4)
+738.6686 P tick
+739.5719 R dita mai arrivate (5)
+747.5182 P tick
+747.6667 F 49
+748.3234 R dita mai arrivate (6)
+755.5857 P tick
+755.6759 F 83
+756.4059 R dita mai arrivate (7)
+764.0881 P tick
+764.8904 R dita mai arrivate (8)
+772.2851 P tick
+772.3477 F 58
+773.1017 R dita mai arrivate (9)
+773.2180 P tick
+774.2346 P tick
+775.1349 P tick
+776.1186 P tick
+779.3848 P tick
+780.7847 P tick
+781.5875 R dita mai arrivate (10)
