@@ -1,0 +1,35 @@
+Wed Dec 30 00:52:14 UTC 2026
+Apple-Watch-SE-44mm-2nd-generation · watchOS-11-5 · 46E5E9A1-A5E0-42A8-B9A8-76103BAE74D4
+vitals|Organismo|0
+vitals|Periodo|0
+vitals|Allarme cuore|0
+vitals|Come sto?|0
+ricordi|Traccia|0
+meteo|Radar|0
+email|Priorità|0
+sistemi|GitHub|0
+sistemi|Supabase|0
+sistemi|Archivio|0
+sistemi|Costi|0
+progetto fatto: /Users/runner/work/jarvis/jarvis/robotPolso/DitoPolso.xcodeproj
+
+Wed Dec 30 00:52:59 UTC 2026
+** TEST BUILD SUCCEEDED **
+156.3 neutralizzati 5
+173.4 vitals|Organismo|0: aperta 299.6 ms · toccata {{2, 55}, {180, 47}} (scorrimenti 0) · ferma al massimo 156 ms, adesso 0 · davanti Vitals
+193.5 vitals|Periodo|0: errore Interrupting test
+221.3 vitals|Allarme cuore|0: aperta 189.8 ms · toccata {{2, 155}, {180, 47}} (scorrimenti 4) · ferma al massimo 109 ms, adesso 0 · davanti Vitals
+240.8 vitals|Come sto?|0: aperta 213.2 ms · toccata {{2, 51}, {180, 47}} (scorrimenti 3) · ferma al massimo 10 ms, adesso 0 · davanti Vitals
+255.8 ricordi|Traccia|0: aperta 214.5 ms · toccata {{2, 55}, {180, 47}} (scorrimenti 0) · ferma al massimo 70 ms, adesso 0 · davanti Ricordi
+271.0 meteo|Radar|0: aperta 152.3 ms · toccata {{10.5, 55}, {163, 51}} (scorrimenti 0) · ferma al massimo 53 ms, adesso 0 · davanti Meteo
+286.1 email|Priorità|0: aperta 161.8 ms · toccata {{10.5, 55}, {163, 51}} (scorrimenti 0) · ferma al massimo 60 ms, adesso 0 · davanti Email
+301.5 sistemi|GitHub|0: aperta 213.3 ms · toccata {{6, 55}, {163, 51}} (scorrimenti 0) · ferma al massimo 64 ms, adesso 0 · davanti Sistemi
+317.0 sistemi|Supabase|0: aperta 178.3 ms · toccata {{6, 114}, {163, 51}} (scorrimenti 0) · ferma al massimo 104 ms, adesso 0 · davanti Sistemi
+332.5 sistemi|Archivio|0: aperta 160.8 ms · toccata {{6, 173}, {163, 51}} (scorrimenti 0) · ferma al massimo 65 ms, adesso 0 · davanti Sistemi
+349.3 sistemi|Costi|0: aperta 159.2 ms · toccata {{6, 109}, {163, 51}} (scorrimenti 1) · ferma al massimo 101 ms, adesso 0 · davanti Sistemi
+353.3 fine
+
+** TEST EXECUTE FAILED **
+
+Testing started
+Wed Dec 30 00:57:14 UTC 2026
