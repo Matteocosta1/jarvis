@@ -2,4 +2,4 @@ total 56
 drwxr-xr-x   4 runner  wheel    128 Dec 30 02:25 .
 drwxrwxrwt  23 root    wheel    736 Dec 30 02:30 ..
 -rw-r--r--   1 runner  wheel   2728 Dec 30 02:26 controllo-blocchi.txt
--rw-r--r--   1 runner  wheel  23276 Dec 30 02:30 spia.log
+-rw-r--r--   1 runner  wheel  23291 Dec 30 02:30 spia.log
