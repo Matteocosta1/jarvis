@@ -200,6 +200,14 @@ extension RegistaTocco {
         guard let g = ganci else { return }
         if await attendi(6, { g.jarvis.fase == .attesa }) == nil { g.jarvis.interrompi(); _ = await attendi(3) { g.jarvis.fase == .attesa } }
     }
+    /// Una frase detta a JARVIS con la sezione davanti: cosa risponde (nil: la sezione non l'ha presa).
+    @discardableResult
+    private func dico(_ frase: String, _ deve: String = "") async -> String? {
+        await zitto()
+        let t0 = CACurrentMediaTime(), risposta = await Regia.condivisa.subito(frase)
+        esito("ws-voce", ["ok": risposta != nil && (deve.isEmpty || risposta?.range(of: deve, options: .caseInsensitive) != nil), "frase": frase, "risposta": risposta ?? "-", "ms": Int((CACurrentMediaTime() - t0) * 1000)])
+        return risposta
+    }
     private func censisci(_ nome: String) async -> [Pezzo] {
         await comanda(["censimento": nome], attesa: 60)
         guard let d = try? Data(contentsOf: Self.cartella.appendingPathComponent("censimento-\(nome).json")), let v = try? JSONSerialization.jsonObject(with: d) as? [[String: Any]] else { return [] }
@@ -448,9 +456,8 @@ extension RegistaTocco {
         await dormi(0.8)
 
         // 3 · una che non riesce: arancione, si apre lo stesso, CORREGGI
-        await zitto()
         await inCima()
-        let presa: Bool = g.jarvis.comandoScritto("crea un sito col listino delle serigrafie")
+        let presa: Bool = await dico("crea un sito col listino delle serigrafie", "Ci lavoro, Sir") != nil
         let passiL = await segui("listino", "e", massimo: 60)
         await dormi(1)
         await inCima()
@@ -502,9 +509,8 @@ extension RegistaTocco {
         await dormi(0.8)
 
         // 4 · GitHub fermo: scritta, non provata; la pillola PROVA sulla riga
-        await zitto()
         await inCima()
-        let presaV: Bool = g.jarvis.comandoScritto("crea una vetrina per le tele")
+        let presaV: Bool = await dico("crea un sito vetrina per le tele", "Ci lavoro, Sir") != nil
         let passiV = await segui("vetrina", "f", massimo: 40)
         await dormi(0.8)
         await inCima()
@@ -515,6 +521,13 @@ extension RegistaTocco {
         await foto("f-riga")
         let passiD = await segui("vetrina", "f2", massimo: 30, foto: false)
         esito("ws-provata-dopo", ["ok": passiD.last == "Pronta", "passi": passiD])
+
+        // a voce: a che punto è, la telefonata accesa e spenta, il progetto già a posto
+        await dico("a che punto è Listino", "non è finita")
+        await dico("a che punto è Magazzino", "11 prove su 11")
+        await dico("correggi Vetrina", "a posto")
+        await dico("chiamami quando hai finito", "la chiamo")
+        await foto("g-voce")
 
         // 5 · le tre tessere, gli avvisi, le automazioni, l'eliminazione
         await inCima()
@@ -530,7 +543,7 @@ extension RegistaTocco {
             esito("ws-avvisi", ["ok": ce(v, dopo), "leva": nome])
         }
         await foto("g-avvisi")
-        esito("ws-avvisi-server", ["ok": FintoWorkshop.chieste("ch_voce").count == 2, "chieste": "\(FintoWorkshop.chieste("ch_voce"))"])
+        esito("ws-avvisi-server", ["ok": FintoWorkshop.chieste("ch_voce").count == 3, "chieste": "\(FintoWorkshop.chieste("ch_voce"))"])
         _ = await premi("Acqua", tasto: false, scorri: true, "automazione")
         await inCima()
         await foto("g-automazione")
@@ -568,10 +581,8 @@ extension RegistaTocco {
 
     /// L'isola: parte col lavoro, si guarda da fuori (piccola e aperta), «Nascondi» la toglie, finito il lavoro lo dice.
     private func wsIsola() async {
-        guard let g = ganci else { return }
-        await zitto()
         esito("ws-isola-permesso", ["ok": ActivityAuthorizationInfo().areActivitiesEnabled])
-        let presa: Bool = g.jarvis.comandoScritto("crea un'app per i lotti in magazzino")
+        let presa: Bool = await dico("crea un'app per i lotti in magazzino", "Ci lavoro, Sir") != nil
         func isole() -> [AttivitaJarvis.ContentState] { Activity<AttivitaJarvis>.activities.map(\.content.state).filter { $0.tipo == "workshop" } }
         let nata = await attendi(8) { !isole().isEmpty }
         await dormi(2.5)
@@ -587,7 +598,7 @@ extension RegistaTocco {
         esito("ws-isola-fine", ["ok": progetto("magazzino")?.pronta == true, "stato": "\(isole().first.map { String(describing: $0) } ?? "nessuna")"])
         await foto("isola-fine")
         // «Nascondi» (lo stesso comando del tasto dell'isola)
-        _ = g.jarvis.comandoScritto("prova magazzino")
+        await dico("prova magazzino", "Provo Magazzino")
         _ = await attendi(8) { !isole().isEmpty }
         await dormi(1)
         ComandiIsola.esegui?("nascondi")
@@ -599,12 +610,13 @@ extension RegistaTocco {
     /// Aperta e chiusa di corsa, mentre lavora e da ferma: mai un secondo ferma, niente lasciato in giro.
     private func wsCorsa() async {
         guard let g = ganci else { return }
-        await zitto()
-        _ = g.jarvis.comandoScritto("crea un'app per i lotti in magazzino")
+        await dico("crea un'app per i lotti in magazzino", "Ci lavoro, Sir")
         await dormi(1.5)
+        let chiudi: CGRect? = trova(await censisci("ws-chiudi"), "Chiudi")
+        esito("ws-chiudi", ["ok": chiudi != nil])
         for k in 0..<8 where !robotMuto {
             Self.fermoMax = 0
-            if k % 2 == 0 { await dita([Self.strada(CGPoint(x: 2, y: 420), CGPoint(x: 330, y: 420), durata: 0.25)]) } else { g.chiudiSezioni() }
+            if k % 2 == 0, let q = chiudi { await tocco(centro(q)) } else { g.chiudiSezioni() }
             let via = await attendi(5) { g.pila.voceDavanti == nil }
             await dormi(k < 4 ? 0.25 : 0.9)
             let chiude = Self.fermoMax
