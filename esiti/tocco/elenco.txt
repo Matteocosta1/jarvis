@@ -1,4 +1,10 @@
-total 8
-drwxr-xr-x   3 runner  wheel   96 Dec 30 04:26 .
-drwxrwxrwt  19 root    wheel  608 Dec 30 04:25 ..
--rw-r--r--   1 runner  wheel    7 Dec 30 04:26 prove.txt
+total 1440
+drwxr-xr-x   9 runner  wheel     288 Dec 30 04:27 .
+drwxrwxrwt  19 root    wheel     608 Dec 30 04:25 ..
+-rw-r--r--   1 runner  wheel      25 Dec 30 04:27 cmd-10.json
+-rw-r--r--   1 runner  wheel  189532 Dec 30 04:27 foto-inizio.jpg
+-rw-r--r--   1 runner  wheel  228093 Dec 30 04:27 foto-strade-edith.jpg
+-rw-r--r--   1 runner  wheel  253716 Dec 30 04:27 foto-strade-impostazioni.jpg
+-rw-r--r--   1 runner  wheel       7 Dec 30 04:26 prove.txt
+-rw-r--r--   1 runner  wheel     619 Dec 30 04:27 robot.log
+-rw-r--r--   1 runner  wheel   47906 Dec 30 04:27 spia.log
