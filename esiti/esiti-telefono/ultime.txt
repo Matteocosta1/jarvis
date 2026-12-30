@@ -1,0 +1,40 @@
+1473.5673 B 1079 libsystem_kernel.dylib`mach_msg2_trap < libsystem_kernel.dylib`mach_msg2_internal < libsystem_kernel.dylib`mach_msg_overwrite < libsystem_kernel.dylib`mach_msg < CoreFoundation`__CFRunLoopServiceMachPort < CoreFoundation`__CFRunLoopRun < CoreFoundation`_CFRunLoopRunSpecificWithOptions < GraphicsServices`GSEventRunModal < UIKitCore`UIApplicationMain < SwiftUI`$s7SwiftUI17KitRendererCommon33_ACC2C5639A7D76F611E170E831FCA491LLys5NeverOyXlXpFAESpySpys4Int8VGSgGXEfU_ < SwiftUI`$s7SwiftUI6runAppys5NeverOxAA0D0RzlF < SwiftUI`$s7SwiftUI3AppPAAE4mainyyFZ < Untitled Project.debug.dylib`$s16Untitled_Project9JarvisAppV5$mainyyFZ < Untitled Project.debug.dylib`__debug_main_executable_dylib_entry_point < dyld`dyld-internal < 0x104f95e80
+1475.8222 F 105
+1476.5834 N avviso toccato, arrivato all'app: Sir, tocchi questa notifica di prova.
+1477.2372 F 653
+1477.2372 B 322 libsystem_kernel.dylib`semaphore_wait_trap < libdispatch.dylib`_dispatch_sema4_wait < libdispatch.dylib`_dispatch_semaphore_wait_slow < libswiftDispatch.dylib`$sSo21OS_dispatch_semaphoreC8DispatchE4wait11wallTimeoutAC0dG6ResultOAC0D8WallTimeV_tF < AXCoreUtilities`$s15AXCoreUtilities18axUnsafeForcedSync18executorPreference_xSch_pSg_xyYaYbctlF < TextToSpeech`_ZN5ausdk15BufferAllocator8instanceEv < TextToSpeech`_ZN24CAStreamBasicDescription8FromTextEPKcR27AudioStreamBasicDescription < Untitled Project.debug.dylib`$s16Untitled_Project6JarvisC12vociItalianeSaySo22AVSpeechSynthesisVoiceCGyFZ < Untitled Project.debug.dylib`$s16Untitled_Project6JarvisC10voceSceltaSo22AVSpeechSynthesisVoiceCSgyFZ < Untitled Project.debug.dylib`$s16Untitled_Project6JarvisC4dici33_DCD3275B527494AE2945936A47061B4FLL_2diySS_10Foundation4UUIDVSgtF < Untitled Project.debug.dylib`$s16Untitled_Project6JarvisC10accodaVoce33_DCD3275B527494AE2945936A47061B4FLL_5forza2diySS_Sb10Foundation4UUIDVSgtF < Untitled Project.debug.dylib`$s16Untitled_Project6JarvisC11leggiAdesso33_DCD3275B527494AE2945936A47061B4FLLyySSF < Untitled Project.debug.dylib`$s16Untitled_Project6JarvisC5leggiyySSF < Untitled Project.debug.dylib`$s16Untitled_Project6JarvisC13leggiEAscoltayySSF < Untitled Project.debug.dylib`$s16Untitled_Project11ContentViewV13eseguiComando33_A91C547AA0806D1F6F3DD5AF7E8FFC26LLyyF < Untitled Project.debug.dylib`$s16Untitled_Project11ContentViewV4bodyQrvgyycfU_ < SwiftUICore`$s7SwiftUI21ReorderDifferenceCoreVyxq_GIegn_ADytIegnr_SHRzSHR_s8SendableR_r0_lTRTA < SwiftUICore`$s7SwiftUI21_ValueActionModifier2V04sendD03oldyACyxGSg_tF < SwiftUICore`$s7SwiftUI21ValueActionDispatcherV06updateC0yyFyycfU0_TA < SwiftUICore`$s7SwiftUI11UpdateGroupC6Action33_6733BA79212FB37D3E5D979DE425452BLLV14callAsFunctionyyF < SwiftUICore`$s7SwiftUI11UpdateGroupC15dispatchActionsyyF0E0L_yyF < SwiftUICore`$s7SwiftUI11UpdateGroupC15dispatchActionsyyF < SwiftUICore`$s7SwiftUI11UpdateGroupC3endyyF < SwiftUICore`$sSo9NSRunLoopC7SwiftUIE14flushObserversyyFZTf4d_n < SwiftUICore`$sSo9NSRunLoopC7SwiftUIE11addObserveryyyycFZySo05CFRunbF3RefaSg_So0gB8ActivityVSvSgtcfU_To < CoreFoundation`__CFRUNLOOP_IS_CALLING_OUT_TO_AN_OBSERVER_CALLBACK_FUNCTION__ < CoreFoundation`__CFRunLoopDoObservers < CoreFoundation`__CFRunLoopRun < CoreFoundation`_CFRunLoopRunSpecificWithOptions < GraphicsServices`GSEventRunModal < UIKitCore`UIApplicationMain < SwiftUI`$s7SwiftUI17KitRendererCommon33_ACC2C5639A7D76F611E170E831FCA491LLys5NeverOyXlXpFAESpySpys4Int8VGSgGXEfU_ < SwiftUI`$s7SwiftUI6runAppys5NeverOxAA0D0RzlF < SwiftUI`$s7SwiftUI3AppPAAE4mainyyFZ < Untitled Project.debug.dylib`$s16Untitled_Project9JarvisAppV5$mainyyFZ < Untitled Project.debug.dylib`__debug_main_executable_dylib_entry_point < dyld`dyld-internal < 0x104f95e80
+1477.3172 F 80
+1478.5339 F 66
+1478.6483 F 48
+1478.8134 F 46
+1479.0149 F 48
+1479.9454 F 478
+1480.1340 F 83
+1481.1449 E {"acceso":true,"agganciato":"Betelgeuse","davanti":"Occhi","fermo-max-ms":653,"in-pausa":false,"letta-ms":0,"ok":false,"prima":"Betelgeuse","prova":"cielo-notifica-toccata"}
+1481.1516 F 217
+1481.3006 F 47
+1481.9224 E {"detto":"-","fase":"attesa","ms":729,"ok":true,"presa":true,"prova":"cielo-dopo-la-notifica"}
+1481.9237 V [seguito] Ecco Giove, Sir, nel Leone.
+1481.9454 F 78
+1482.4538 F 303
+1482.4734 E {"atteso-ms":16.670000000000002,"fotogrammi":1046,"fra-uno-e-l-altro-99-ms":70.049999999999997,"fra-uno-e-l-altro-meta-ms":16.670000000000002,"lavoro-99-ms":2.6299999999999999,"lavoro-max-ms":6.9299999999999997,"lavoro-meta-ms":0.81999999999999995,"ok":true,"prova":"cielo-lavoro-notifica"}
+1482.5840 F 130
+1482.5840 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
+1482.6784 F 94
+1482.8172 F 139
+1483.6173 F 65
+1483.7483 E {"chiusa-ms":99,"come":"tutto insieme","fermo-ms":123,"ok":true,"prova":"cielo-chiusura","spento-ms":974}
+1483.7506 F 116
+1484.0548 F 54
+1484.1697 I finita cielo-notifica in 36.5 s, fotogrammi 5145
+1484.1704 I fine
+1484.5577 F 240
+1484.9006 F 50
+1485.1010 F 50
+1485.4006 F 200
+1485.5505 F 65
+1485.6340 F 50
+1485.8174 F 150
+1485.9507 F 115
+1486.0011 F 50
+1486.1180 F 66

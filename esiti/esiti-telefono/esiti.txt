@@ -1,0 +1,22 @@
+1356.8648 I regista partito
+1365.5090 E {"angoli":[2.3561944901923448,2.5446900494077322,2.7331856086231197,2.9216811678385071,3.1101767270538945,3.2986722862692819,3.7384952577718527,3.9269908169872401,4.1154863762026279,4.3039819354180153,4.4924774946334027,4.9323004661359739,5.1207960253513614,5.3092915845667488,5.4977871437821362,5.6862827029975236,6.1261056745000948,6.3146012337154822,6.5030967929308696,6.691592352146257,6.8800879113616444,7.0685834705770318,7.476990515543708,7.6654860747590954,7.8539816339744828,8.0424771931898711,8.2309727524052576],"bassa":[10,425,117,150],"chat":[611.5,754],"corona":[-4.8500000000000227,143.16666666666666,402.70000000000016,372],"dock":[209.66666666666666,83,172.33333333333329,34.333333333333329],"fasciaAlta":[359.85000000000008,119.16666666666666,38,105.18465914023201],"fasciaPagine":[0,385,64,230],"fila":[220.66666666666666,242.66666666666666,264.5,286.33333333333331,308.66666666666663,330.33333333333337,350.16666666666663,370.83333333333326],"lato":372,"nomi":["Diario","Confidente","Vitals","Sonno","Cuore","Trainer","Briefing","Meteo","Email","Messaggi","Spesa","Occhi","Cucina","Scanner","Shazam","Foto","Ricordi","Interprete","Browser","Serata","Telefono","LiDAR","Sentinella","Profiler","Wiretap","Satellite","Bea"],"prova":"geometria","schermo":[393,852],"sicura":[59,34],"sottoIcone":117.16666666666666}
+1366.0700 I prova strade
+1371.1957 E {"davanti":"Impostazioni","ok":true,"prova":"strade-impostazioni"}
+1382.7999 E {"aperta":true,"ferma-aprendo-ms":328,"ferma-tornando-ms":67,"ok":false,"pagina":"Voce cloud","prova":"strade-pagina","riga":"11,349 370×52","tasto-indietro":true,"tornata":false,"volta":0}
+1407.2034 E {"ok":false,"pagina":"Voce cloud","perché":"non la trovo","prova":"strade-pagina","visti":["Predefinita","Parla con Jarvis","IN ATTESA","BANCO DEL TOCCO","Mi parli · un tocco: solo «J","Oppure scriva qui, signore…","Horizontal scroll bar, 1 pag"],"volta":1}
+1416.0212 R dita mai arrivate (1)
+1420.9852 R dita mai arrivate (2)
+1446.5952 E {"ok":false,"pagina":"La mia voce","perché":"non la trovo","prova":"strade-pagina","visti":["Predefinita","Parla con Jarvis","IN ATTESA","BANCO DEL TOCCO","Mi parli · un tocco: solo «J","Oppure scriva qui, signore…","Horizontal scroll bar, 1 pag"],"volta":0}
+1447.6269 E {"davanti":"-","ok":true,"prova":"strade-chiuse"}
+1447.6278 I finita strade in 81.6 s, fotogrammi 3686
+1447.6279 I prova cielo-notifica
+1459.1889 E {"a-mano":true,"agganciato":"Orione","apertura-ms":1374,"bussola":false,"dalla-frase-ms":3659,"frase":"guarda il cielo","ok":true,"presa":true,"prova":"cielo-apre"}
+1459.2277 V [seguito] Orione, Sir. Le tre stelle in fila sono la sua cintura.
+1466.4271 E {"fermo-max-ms":83,"fotogrammi":178,"girato":13.800000000000001,"ok":true,"prova":"cielo-notifica"}
+1481.1449 E {"acceso":true,"agganciato":"Betelgeuse","davanti":"Occhi","fermo-max-ms":653,"in-pausa":false,"letta-ms":0,"ok":false,"prima":"Betelgeuse","prova":"cielo-notifica-toccata"}
+1481.9224 E {"detto":"-","fase":"attesa","ms":729,"ok":true,"presa":true,"prova":"cielo-dopo-la-notifica"}
+1481.9237 V [seguito] Ecco Giove, Sir, nel Leone.
+1482.4734 E {"atteso-ms":16.670000000000002,"fotogrammi":1046,"fra-uno-e-l-altro-99-ms":70.049999999999997,"fra-uno-e-l-altro-meta-ms":16.670000000000002,"lavoro-99-ms":2.6299999999999999,"lavoro-max-ms":6.9299999999999997,"lavoro-meta-ms":0.81999999999999995,"ok":true,"prova":"cielo-lavoro-notifica"}
+1483.7483 E {"chiusa-ms":99,"come":"tutto insieme","fermo-ms":123,"ok":true,"prova":"cielo-chiusura","spento-ms":974}
+1484.1697 I finita cielo-notifica in 36.5 s, fotogrammi 5145
+1484.1704 I fine
