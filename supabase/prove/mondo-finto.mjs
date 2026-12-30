@@ -10,7 +10,7 @@ const STATI = { jarvis_app: { stato: ["costruzione", "notte", "pronta", "parzial
   jarvis_chiamate: { tipo: ["richiesta", "prova", "briefing", "bea", "obiettivi", "pioggia", "workshop", "automazione"], stato: ["attesa", "partita", "squilla", "risposta", "persa", "annullata", "notifica"] },
   jarvis_chiamate_voci: { voce: ["briefing", "bea", "obiettivi", "pioggia", "workshop", "workshop_avvisi"] } };
 const COLONNE = {
-  jarvis_app: "id nome tipo descrizione stato pct passo versione online dove lingua costo creata aggiornata pubblicata fase scheda prove esempio lavora inizio avvisa_alle online_ok",
+  jarvis_app: "id nome tipo descrizione stato pct passo versione online dove lingua costo creata aggiornata pubblicata fase scheda prove esempio lavora inizio avvisa_alle online_ok isola",
   jarvis_app_versioni: "id app numero codice nota costo creata prove", jarvis_app_dati: "app dati aggiornata",
   jarvis_prove: "id app lavoro token stato giro provato codice migliore migliore_giro scheda base base_codice giri richiesta fatto dati risposta manca motivo costo minuti creata arrivata vista fine",
   jarvis_automazioni: "id nome frase orario accesa prossima ultima esito creata regola passi memoria giri costo prove guasti",
@@ -25,14 +25,14 @@ export function mondo({ corsa = 1, modello, macchina, siti = {}, github = {} } =
   const aspetta = (f, ms = 0, ...x) => setTimeout(f, ms / corsa, ...x);
   const iso = () => new Orologio().toISOString();
   const partenza = {
-    jarvis_app: () => ({ descrizione: "", stato: "costruzione", pct: 0, passo: null, versione: 0, online: null, dove: null, lingua: null, costo: 0, creata: iso(), aggiornata: iso(), pubblicata: null, fase: null, scheda: null, prove: null, esempio: null, lavora: null, inizio: null, avvisa_alle: null, online_ok: null }),
+    jarvis_app: () => ({ descrizione: "", stato: "costruzione", pct: 0, passo: null, versione: 0, online: null, dove: null, lingua: null, costo: 0, creata: iso(), aggiornata: iso(), pubblicata: null, fase: null, scheda: null, prove: null, esempio: null, lavora: null, inizio: null, avvisa_alle: null, online_ok: null, isola: null }),
     jarvis_app_versioni: () => ({ id: ++m.conta, nota: null, costo: 0, creata: iso(), prove: null }), jarvis_app_dati: () => ({ dati: {}, aggiornata: iso() }),
     jarvis_prove: () => ({ id: randomUUID(), lavoro: "crea", stato: "aperta", giro: -1, provato: -1, codice: null, migliore: null, migliore_giro: null, scheda: null, base: null, base_codice: null, giri: [], richiesta: null, fatto: null, dati: null, risposta: null, manca: null, motivo: null, costo: 0, minuti: null, creata: iso(), arrivata: null, vista: iso(), fine: null }),
     jarvis_automazioni: () => ({ id: ++m.conta, orario: null, accesa: true, prossima: null, ultima: null, esito: null, creata: iso(), regola: null, passi: [], memoria: {}, giri: 0, costo: 0, prove: null, guasti: 0 }),
     jarvis_avvii: () => ({ id: randomUUID(), automazione: null, stato: "coda", log: "", caricati: 0, minuti: null, creato: iso(), inizio: null, fine: null }),
     jarvis_consumi: () => ({ id: ++m.conta, creato: iso() }), jarvis_cache: () => ({ aggiornato: iso() }),
     jarvis_chiamate: () => ({ id: ++m.conta, tipo: "richiesta", quando: iso(), motivo: "", detto: "", stato: "attesa", esito: "", creata: iso(), regola: null }), jarvis_chiamate_voci: () => ({ accesa: true, aggiornato: iso() }) };
-  const m = { salto: 0, conta: 0, tavole: Object.fromEntries(Object.keys(COLONNE).map((k) => [k, []])), notifiche: [], spinte: [], modello: [], eventi: [], pagine: {}, dopo: new Set(), errori: [], segreti: { WORKSHOP: "1" }, iphone: true };
+  const m = { salto: 0, conta: 0, tavole: Object.fromEntries(Object.keys(COLONNE).map((k) => [k, []])), notifiche: [], spinte: [], isole: [], morti: new Set(), modello: [], eventi: [], pagine: {}, dopo: new Set(), errori: [], segreti: { WORKSHOP: "1" }, iphone: true };
 
   // ── il database ──
   const vale = (r, k) => { const p = /^(\w+)->>(\w+)$/.exec(k); return p ? r[p[1]]?.[p[2]] ?? null : r[k]; };
@@ -46,6 +46,7 @@ export function mondo({ corsa = 1, modello, macchina, siti = {}, github = {} } =
     constructor(t) { if (!(t in m.tavole)) throw new Error("tabella sconosciuta: " + t); Object.assign(this, { t, f: [], cosa: "leggi", dati: null, quante: 1e9, ord: null, colonne: null }); }
     select(c) { this.colonne = c ?? "*"; return this; }
     eq(k, v) { this.f.push((r) => ist(vale(r, k)) === ist(v)); return this; } neq(k, v) { this.f.push((r) => vale(r, k) !== v); return this; }
+    not(k, op, v) { this.f.push((r) => (vale(r, k) ?? null) !== (op === "is" ? v : NaN)); return this; }
     lt(k, v) { this.f.push((r) => (vale(r, k) ?? null) !== null && ist(vale(r, k)) < ist(v)); return this; } lte(k, v) { this.f.push((r) => r[k] !== null && ist(r[k]) <= ist(v)); return this; }
     gt(k, v) { this.f.push((r) => r[k] !== null && ist(r[k]) > ist(v)); return this; } gte(k, v) { this.f.push((r) => r[k] !== null && ist(r[k]) >= ist(v)); return this; }
     in(k, v) { this.f.push((r) => v.includes(vale(r, k))); return this; } not(k, _o, v) { this.f.push((r) => (r[k] ?? null) !== v); return this; }
@@ -95,7 +96,9 @@ export function mondo({ corsa = 1, modello, macchina, siti = {}, github = {} } =
     }
     if (url.includes("/dispatches")) { const b = JSON.parse(o.body); m.eventi.push(b); if (github.stato) return dai("", github.stato); if (macchina) EdgeRuntime.waitUntil(macchina(b.client_payload, m)); return new Response(null, { status: 204 }); }
     if (url.includes("api.github.com")) return github.risposta ? github.risposta(url, o, dai) : dai({ sha: "x" });
-    if (url.includes("push.apple.com")) { const b = JSON.parse(o.body); if (b.jarvis_chiamata) { m.spinte.push(b.jarvis_chiamata); const r = m.tavole.jarvis_chiamate.find((x) => x.id === b.jarvis_chiamata.id); if (r && m.iphone) r.stato = "squilla"; } else m.notifiche.push({ testo: b.aps.alert.body, suona: !!b.aps.sound, livello: b.aps["interruption-level"], insieme: o.headers["apns-collapse-id"] ?? null, azione: b.jarvis_azione, app: b.jarvis_app }); return dai({}); }
+    if (url.includes("push.apple.com")) { const b = JSON.parse(o.body), a = url.split("/").pop();
+      if (o.headers["apns-push-type"] === "liveactivity") { if (m.morti.has(a)) return dai({ reason: "BadDeviceToken" }, 400); m.isole.push({ gettone: a, evento: b.aps.event, urgente: o.headers["apns-priority"] === "10", ...b.aps["content-state"] }); return dai({}); }
+      if (b.jarvis_chiamata) { m.spinte.push(b.jarvis_chiamata); const r = m.tavole.jarvis_chiamate.find((x) => x.id === b.jarvis_chiamata.id); if (r && m.iphone) r.stato = "squilla"; } else m.notifiche.push({ testo: b.aps.alert.body, suona: !!b.aps.sound, livello: b.aps["interruption-level"], insieme: o.headers["apns-collapse-id"] ?? null, azione: b.jarvis_azione, app: b.jarvis_app }); return dai({}); }
     if (url.startsWith("https://matteocosta1.github.io/")) { const k = url.split("/")[3]; return m.pagine[k] ? dai(m.pagine[k]) : dai("non c'è", 404); }
     const s = siti[url.split("?")[0]] ?? siti["*"]; if (!s) throw new TypeError("fetch failed"); const r = typeof s === "function" ? s() : s; return dai(r.testo ?? "", r.stato ?? 200);
   };
@@ -105,7 +108,7 @@ export function mondo({ corsa = 1, modello, macchina, siti = {}, github = {} } =
   const EdgeRuntime = { waitUntil: (p) => { const q = Promise.resolve(p).catch((e) => m.errori.push("in sottofondo: " + (e?.stack ?? e))).finally(() => m.dopo.delete(q)); m.dopo.add(q); } };
   class SignJWT { setProtectedHeader() { return this; } setIssuer() { return this; } setIssuedAt() { return this; } async sign() { return "finto"; } }
   const muta = { ...console, error: (...a) => m.errori.push(a.map((x) => x?.message ?? String(x)).join(" ")) };
-  new Function("createClient", "SignJWT", "importPKCS8", "Deno", "EdgeRuntime", "fetch", "Date", "setTimeout", "console", "PROVE", sorgente + "\n;Object.assign(PROVE,{regolaDi,prossimaDa,quandoRoma,nonSo,formaDi,unisciForme,fuoriForma,pezziDa,applicaPezzi,schedaValida,testoProve,capisci,volteAlMese,fraseFine,provaAutomazione,cambiaOrarioObi,partiRoma,quanteVoci})")(createClient, SignJWT, async () => "k", Deno, EdgeRuntime, rete, Orologio, aspetta, muta, m.funzioni = {});
+  new Function("createClient", "SignJWT", "importPKCS8", "Deno", "EdgeRuntime", "fetch", "Date", "setTimeout", "console", "PROVE", sorgente + "\n;Object.assign(PROVE,{regolaDi,prossimaDa,quandoRoma,nonSo,formaDi,unisciForme,fuoriForma,pezziDa,applicaPezzi,schedaValida,testoProve,capisci,volteAlMese,fraseFine,passiLavoro,contenutoIsola,provaAutomazione,cambiaOrarioObi,partiRoma,quanteVoci})")(createClient, SignJWT, async () => "k", Deno, EdgeRuntime, rete, Orologio, aspetta, muta, m.funzioni = {});
   m.tavole.jarvis_dispositivi.push({ token: "b".repeat(64) }); m.tavole.jarvis_voip.push({ token: "a".repeat(64) });
   m.manda = (req) => servizio(req);
   m.chiama = async (corpo, chiave = "segreto") => { const r = await servizio(new Request("http://finto/", { method: "POST", headers: { "x-jarvis-token": chiave }, body: JSON.stringify(corpo) })); const t = await r.text(); return { stato: r.status, ...JSON.parse(t) }; };

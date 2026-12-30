@@ -144,7 +144,7 @@ function capisci(desc: string): { tipo: Tipo | "AUTOMAZIONE"; nome: string } {
   if (m) return { tipo: ti, nome: maiuscola(m[1].trim()) };
   const q = desc.match(/\bper\s+(?:[a-zà-ù]{2,}(?:are|ere|ire)\s+)?(?:(?:il|la|lo|i|le|gli|un|una|mio|mia|miei|mie)\s+|l['’])*([A-Za-zÀ-ÿ][\wÀ-ÿ]{2,20})/i);
   if (q && !VUOTE_C.has(q[1].toLowerCase())) return { tipo: ti, nome: maiuscola(q[1]) };
-  const x = t.replace(/ogni\s+\S+/g, " ").replace(/\balle?\s+\d{1,2}(?:[:.]\d{2})?/g, " ").replace(COMANDI_C, " ");
+  const x = t.replace(/ogni\s+\S+/g, " ").replace(new RegExp(`\\b${G_C}|\\bferial\\w*|\\blavorativ\\w*|\\bweekend|\\bprimo\\b|\\bultimo\\b`, "g"), " ").replace(/\balle?\s+\d{1,2}(?:[:.]\d{2})?/g, " ").replace(COMANDI_C, " ");
   const p = x.split(/[^a-zà-ÿ0-9]+/).filter((w) => w.length > 2 && !VUOTE_C.has(w));
   return { tipo: ti, nome: p.length ? maiuscola(DOPPI_C.test(p[0]) && p[1] ? `${p[0]} ${p[1]}` : p[0]) : "App nuova" };
 }
@@ -272,12 +272,15 @@ async function costruisci(id: string, nome: string, tipo: Tipo, descrizione: str
       }
     }
     await passo(id, "Progetto", 20, { scheda });
+    EdgeRuntime.waitUntil(isolaLavoro(id));
     const c = prove ? await apriCorsa({ id, nome, tipo }, "crea", { scheda, costo: conto.costo }) : null;
     corsa = c?.id ?? "";
     await passo(id, "Codice", 30, { fase: "codice" });
+    EdgeRuntime.waitUntil(isolaLavoro(id));
     if (prove) EdgeRuntime.waitUntil(andamento(id, "scrivo il codice"));
     const { codice, manca } = await scriviFile(id, nome, tipo, descrizione, tipo === "PROGRAMMA" ? await cartelleArchivio() : [], scheda, conto);
     await passo(id, "Prova", 90, { fase: "prova" });
+    EdgeRuntime.waitUntil(isolaLavoro(id));
     if (c) {
       await consegna(c.id, 0, codice, { costo: conto.costo, manca });
       if (c.fermo) await chiudiCorsa(c.id, c.fermo); else await aspettaMacchina(c.id, 45);
@@ -1252,7 +1255,7 @@ async function servi(req: Request): Promise<Response> {
       for (const x of ferme) Object.assign(x, { stato: "errore", passo, pct: 0 });
     }
     // 30 dic: mentre JARVIS lavora e lui guarda (l'elenco si rilegge ogni 2 secondi), niente notifiche né telefonate
-    for (const x of app) { if (x.lavora && !inLavoro(x)) x.lavora = null; x.prove = proveCorte(x.prove) ?? null; }
+    for (const x of app) { if (x.lavora && !inLavoro(x)) x.lavora = null; if (x.lavora || x.stato === "costruzione") x.passi = passiLavoro(x.lavora?.cosa ?? "crea", String((x.lavora ?? x).fase ?? ""), String((x.lavora ?? x).passo ?? ""), (x.lavora ?? x).prove); if (x.lavora?.prove) x.lavora.prove = proveCorte(x.lavora.prove); x.prove = proveCorte(x.prove) ?? null; }
     if (app.some((x) => x.stato === "costruzione" || x.lavora)) await segnaGuarda();
     return json({ app, automazioni: b.data ?? [], mese: m });
   }
@@ -1265,6 +1268,7 @@ async function servi(req: Request): Promise<Response> {
       app.versione > 0 ? db.from("jarvis_app_versioni").select("codice").eq("app", id).eq("numero", app.versione).maybeSingle() : Promise.resolve({ data: null }),
       db.from("jarvis_app_dati").select("dati").eq("app", id).maybeSingle(),
     ]);
+    for (const k of ["isola", "scheda", "esempio"]) delete (app as any)[k];                 // roba del server
     return json({ app, codice: (v as any).data?.codice ?? null, dati: d.data?.dati ?? {} });
   }
 
@@ -1395,7 +1399,16 @@ async function servi(req: Request): Promise<Response> {
     if (!a) return json({ errore: "progetto non trovato" }, 404);
     if ((a as any).stato === "costruzione" || (a as any).lavora) await segnaGuarda();
     const u = c?.[0] as any, r = u?.fine && secondiDa(u.fine) < 900 ? u.risposta : null;
+    if ((a as any).stato === "costruzione" || inLavoro(a)) { const l = (a as any).lavora ?? a; (a as any).passi = passiLavoro(l.cosa ?? "crea", String(l.fase ?? ""), String(l.passo ?? ""), l.prove); }
     return json({ app: a, esito: r && (r.versione || r.errore) ? { corsa: u.id, lavoro: u.lavoro, ...r, dati: undefined } : null });
+  }
+  if (azione === "isola") {
+    // il gettone dell'isola accesa dall'iPhone per questo lavoro (vuoto: l'ha nascosta lui); da qui in poi la aggiorna il server
+    const id = String(corpo?.id ?? ""), g = String(corpo?.gettone ?? "").replace(/[^0-9a-f]/gi, "").slice(0, 1200);
+    const { data: a } = await db.from("jarvis_app").update({ isola: g || null }).eq("id", id).select("stato, lavora").maybeSingle();
+    if (!a) return json({ errore: "progetto non trovato" }, 404);
+    if (g) EdgeRuntime.waitUntil(isolaLavoro(id, (a as any).stato === "costruzione" || inLavoro(a) ? undefined : {}));      // già finito mentre il gettone arrivava: dice com'è andata e si chiude
+    return json({ ok: true });
   }
   if (azione === "prova" || azione === "correggi") { const r: any = await riprova(String(corpo?.id ?? ""), azione === "prova" ? "riprova" : "correggi"); return json(r, r.stato ?? 200); }
   if (azione === "auto_prova") {
@@ -1678,10 +1691,12 @@ async function aspettaMacchina(corsa: string, s: number) {
   }
   await chiudiCorsa(corsa, "GitHub non è partito");
 }
-/// A che punto è: nella riga del progetto se si costruisce, in «lavora» se è una modifica o una riprova.
-async function segnaPasso(app: string, lavoro: Lavoro, corsa: string | null, fase: string, p: string, pct: number, altro: Record<string, unknown> = {}) {
-  if (lavoro === "crea") { await passo(app, p, pct, { fase, ...altro }); return; }
-  await db.from("jarvis_app").update({ lavora: { cosa: lavoro, fase, passo: p, pct, corsa, dal: adessoIso() }, ...altro }).eq("id", app);
+/// A che punto è: nella riga del progetto se si costruisce, in «lavora» se è una modifica o una riprova. `prove`: com'è andato il giro
+/// appena fatto (mentre corregge si vede già cosa non passa).
+async function segnaPasso(app: string, lavoro: Lavoro, corsa: string | null, fase: string, p: string, pct: number, prove?: unknown) {
+  if (lavoro === "crea") await passo(app, p, pct, { fase, ...(prove ? { prove } : {}) });
+  else await db.from("jarvis_app").update({ lavora: { cosa: lavoro, fase, passo: p, pct, corsa, dal: adessoIso(), ...(prove ? { prove } : {}) } }).eq("id", app);
+  EdgeRuntime.waitUntil(isolaLavoro(app));
 }
 
 /// Le chiamate della macchina delle prove: con la chiave della sua corsa (niente parola d'ordine di JARVIS).
@@ -1761,8 +1776,8 @@ async function decidi(id: string, giro: number, grezzo: any, lavoroDetto: Lavoro
   const basta = fatte >= lim.correzioni ? (lim.correzioni ? `dopo ${lim.correzioni} correzioni` : "senza correzioni") : ripetuti.length ? "lo stesso errore è tornato"
     : uscita < 2500 ? "il costo massimo" : secondi > lim.secondi - 50 ? "il tempo massimo" : "";
   if (basta) { await chiudiCorsa(id, lavoro === "riprova" ? "" : basta); return { fine: true }; }
-  await segnaPasso(c.app, lavoro, id, "correggo", `Correggo ${fatte + 1} di ${lim.correzioni}`, Math.min(98, 91 + 2 * (fatte + 1)));
-  EdgeRuntime.waitUntil((async () => { await andamento(c.app, `${e.ok} prove su ${e.tot}: correggo ${no[0].n.toLowerCase()}`); await correggi(id, Math.min(110_000, (lim.secondi - secondi - 15) * 1000)); })());
+  await segnaPasso(c.app, lavoro, id, "correggo", `Correggo ${fatte + 1} di ${lim.correzioni}`, Math.min(98, 91 + 2 * (fatte + 1)), proveScritte(c, giri.at(-1), secondi, Number(c.costo)));
+  EdgeRuntime.waitUntil((async () => { await andamento(c.app, `${proveSu(e)}: correggo ${no[0].n.toLowerCase()}`); await correggi(id, Math.min(110_000, (lim.secondi - secondi - 15) * 1000)); })());
   return { avanti: true };
 }
 
@@ -1858,7 +1873,7 @@ ${PEZZI}`;
     const r = await pezziNuovi(c.app, "app_correzione", tipo, sistema, `Il file (${tipo}, «${(a as any).nome}»):\n${codice}\n\nNon passano:\n${erroriInParole(daSistemare(g.elenco, c.base), scheda)}`, codice, ms, LIMITI[c.lavoro as Lavoro].costo - Number(c.costo), c.lavoro === "crea" ? {} : { modifica: true });
     await db.from("jarvis_prove").update({ costo: Number(c.costo) + r.costo }).eq("id", id);
     if (!r.nuovo) return await chiudiCorsa(id, "non sono riuscito a correggerla");
-    await segnaPasso(c.app, c.lavoro, id, "prova", "Prova", Math.min(98, 92 + 2 * (c.giri as any[]).length));
+    await segnaPasso(c.app, c.lavoro, id, "prova", "Prova", Math.min(98, 92 + 2 * (c.giri as any[]).length), proveScritte(c, (c.giri as any[]).at(-1), secondiDa((a as any).inizio ?? c.creata), Number(c.costo) + r.costo));
     await consegna(id, Number(c.giro) + 1, r.nuovo);
   } catch (e) {
     if (!(e instanceof Detto)) console.error("jarvis-app correggi", c.app, e);
@@ -1882,6 +1897,7 @@ async function chiudiCorsa(id: string, motivo = "") {
     if (c.lavoro === "crea") await passo(c.app, umano(e).slice(0, 200), 0, { stato: "errore", fase: null });
     else await db.from("jarvis_app").update({ lavora: null }).eq("id", c.app);
     await db.from("jarvis_prove").update({ risposta: { errore: "il database non ha salvato la versione nuova", costo: Number(c.costo) } }).eq("id", id);
+    EdgeRuntime.waitUntil(isolaLavoro(c.app, c.lavoro === "crea" ? {} : { lavoro: c.lavoro, resta: "non l'ho salvata" }));
   }
 }
 /// Per l'elenco, riletto ogni 2 secondi: solo i conti e quello che non passa (il resto lo danno «leggi» e «stato»).
@@ -1921,8 +1937,9 @@ function fraseFine(nome: string, p: any, fase: string, motivo: string): string {
   if (fase === "daprovare") return `${nome} è scritta ma non l'ho provata, Sir: ${motivo || "GitHub è fermo"}. Si apre lo stesso.`;
   if (fase === "pronta") return `Pronta: ${nome}. ${p.tot} prove su ${p.tot}.${manca || " La apro, Sir?"}`;
   const no = ((p.elenco ?? []) as Prova[]).filter((e) => !e.ok);
-  return `Non finita: ${nome}. ${p.ok} prove su ${p.tot}, non va ${elenca(no.slice(0, 2).map((e) => `«${e.n}»`))}${no.length > 2 ? ` e altre ${no.length - 2}` : ""}. Si apre lo stesso, Sir.`;
+  return `Non finita: ${nome}. ${proveSu(p)}, non ${no.length === 1 ? "va" : "vanno"} ${elenca(no.slice(0, 2).map((e) => `«${e.n}»`))}${no.length > 2 ? ` e altre ${no.length - 2}` : ""}. Si apre lo stesso, Sir.`;
 }
+const proveSu = (p: any) => `${p.ok} ${p.ok === 1 ? "prova" : "prove"} su ${p.tot}`;
 const elenca = (v: string[]) => v.length < 2 ? v.join("") : `${v.slice(0, -1).join(", ")} e ${v[v.length - 1]}`;
 
 async function finisciModifica(a: any, c: any, motivo: string) {
@@ -1930,16 +1947,16 @@ async function finisciModifica(a: any, c: any, motivo: string) {
   const prove = proveScritte(c, g, secondiDa(c.creata), costo), no = g ? daSistemare(g.elenco, c.base) : [], tutte = !!g && g.ok === g.tot, codice = String((g ? c.migliore : c.codice) ?? "");
   const com = (p: any, ok: boolean) => ({ stato: ok ? "pronta" : "parziale", fase: ok ? "pronta" : "nonfinita", passo: ok ? "Pronta" : nonFinita(p), prove: p });
   const riga: any = { lavora: null, aggiornata: adessoIso(), costo: Number(a.costo || 0) + costo, ...(dati ? { esempio: dati } : {}) };
-  let risposta: any, frase = "";
+  let risposta: any, frase = "", fine: Fine = { lavoro };
   if (lavoro === "riprova" || (lavoro === "correggi" && g && (c.migliore_giro === 0 || !codice))) {
-    if (!g) risposta = { errore: motivo || "GitHub è fermo", costo };
+    if (!g) { risposta = { errore: motivo || "GitHub è fermo", costo }; frase = `Non ho potuto provare ${a.nome}, Sir: ${risposta.errore}.`; fine = { lavoro, resta: `non provata: ${risposta.errore}` }; }
     else {
       Object.assign(riga, com(prove, tutte));
       await db.from("jarvis_app_versioni").update({ prove }).eq("app", a.id).eq("numero", a.versione);
       risposta = { versione: a.versione, prove, fatto: tutte ? "tutte passate" : "", costo };
       frase = tutte ? `${a.nome}: ${prove.tot} prove su ${prove.tot}, Sir.` : fraseFine(a.nome, prove, "nonfinita", motivo);
     }
-  } else if (!codice || c.giro < 1) risposta = { errore: motivo || "il file resta com'era", costo };
+  } else if (!codice || c.giro < 1) { risposta = { errore: motivo || "il file resta com'era", costo }; frase = `${a.nome} resta com'era, Sir${risposta.errore === "il file resta com'era" ? "" : `: ${risposta.errore}`}.`; fine = { lavoro, resta: "resta com'era" }; }
   else if (lavoro === "correggi" || !no.length) {
     // passata (o migliorata): è la versione nuova. Se GitHub era fermo entra lo stesso, ma «da provare»
     const sistemate = lavoro === "correggi" && g ? (((c.giri as any[])[0]?.elenco ?? []) as Prova[]).filter((e) => !e.ok && (g.elenco as Prova[]).some((x) => x.n === e.n && x.ok)).map((e) => e.n) : [];
@@ -1947,17 +1964,17 @@ async function finisciModifica(a: any, c: any, motivo: string) {
     const versione = await versioneNuova(a.id, codice, nota, costo, prove);
     Object.assign(riga, { versione, scheda: c.scheda }, g ? com(prove, tutte) : { stato: "parziale", fase: "daprovare", passo: "Da provare", prove });
     risposta = { versione, prove, fatto: String(lavoro === "correggi" ? `sistemato ${elenca(sistemate.map((x) => `«${x}»`))}` : c.fatto || "fatto"), costo };
-    frase = !g ? `${a.nome} è cambiata ma non l'ho provata, Sir: ${motivo || "GitHub è fermo"}.` : `${a.nome}: ${risposta.fatto}. ${prove.ok} prove su ${prove.tot}. La apro, Sir?`;
+    frase = !g ? `${a.nome} è cambiata ma non l'ho provata, Sir: ${motivo || "GitHub è fermo"}.` : `${a.nome}: ${risposta.fatto}. ${proveSu(prove)}. La apro, Sir?`;
   } else {
     // rompe qualcosa che prima andava: resta la versione di prima; quella nuova si tiene fra le VERSIONI, non in uso
     const numero = await versioneNuova(a.id, codice, String(c.richiesta ?? ""), costo, prove);
     risposta = { errore: `la modifica rompe ${elenca(no.slice(0, 2).map((e) => `«${e.n}»`))}: resta la versione di prima`, provata: numero, prove, costo };
-    frase = `${a.nome}: ${risposta.errore}, Sir.`;
+    frase = `${a.nome}: ${risposta.errore}, Sir.`; fine = { lavoro, resta: "resta la versione di prima", prove };
   }
   const { error } = await db.from("jarvis_app").update(riga).eq("id", a.id);
   if (error) throw new Detto("il database non ha salvato la versione nuova");
   await db.from("jarvis_prove").update({ risposta }).eq("id", c.id);
-  if (frase) await dilloFine(a, frase, { modifica: true });
+  if (frase) await dilloFine(a, frase, { modifica: true, fine });
 }
 /// Un'app che non passa le prove non fa partire automazioni: si spengono e la riga dice perché.
 async function fermaAutomazioni(app: string, perche: string) {
@@ -1992,24 +2009,73 @@ async function notificaLavoro(id: string, testo: string, fine: boolean): Promise
 async function andamento(id: string, testo: string) {
   try {
     if (!(await vociCh()).workshop_avvisi || await staGuardando()) return;
-    const { data: a } = await db.from("jarvis_app").select("nome, avvisa_alle").eq("id", id).maybeSingle();
-    if (!a || (a as any).avvisa_alle) return;                           // quelle della notte si dicono alle 7
+    const { data: a } = await db.from("jarvis_app").select("nome, avvisa_alle, isola").eq("id", id).maybeSingle();
+    if (!a || (a as any).avvisa_alle || (a as any).isola) return;       // quelle della notte si dicono alle 7; con l'isola accesa lo mostra lei
     await notificaLavoro(id, `${(a as any).nome} · ${testo}`, false);
   } catch (e) { console.error("jarvis-app andamento", id, e); }
+}
+// L'ISOLA (Dynamic Island e schermata bloccata): l'app la accende quando un lavoro parte dall'iPhone e manda qui il suo gettone (azione
+// «isola»). Ogni passo la aggiorna, anche ad app chiusa; alla fine dice com'è andata e dopo una ventina di secondi sparisce.
+const STRADE: Record<string, string[]> = { crea: ["capisco", "progetto", "codice", "prova", "pronta"], modifica: ["capisco", "codice", "prova", "pronta"], correggi: ["prova", "codice", "pronta"], riprova: ["prova", "pronta"] };
+/// I passi di un lavoro, uguali ovunque (sezione, foglio, isola, orologio, mockup): fatto «ok», acceso «fa», con prove non passate «no».
+/// «ferma»: il lavoro è finito senza cambiare niente (la modifica rompeva qualcosa, GitHub non è partito).
+function passiLavoro(cosa: string, fase: string, passo: string, p: any): { t: string; s: string }[] {
+  const strada = STRADE[cosa] ?? STRADE.crea, male = !!p?.tot && p.ok < p.tot, chiuso = ["nonfinita", "daprovare", "ferma"].includes(fase), prima = strada.indexOf("prova");
+  const k = chiuso || fase === "pronta" ? -1 : strada.indexOf(fase === "correggo" ? "codice" : passo === "Progetto" ? "progetto" : fase);
+  const fatto = (n: string, i: number) => fase === "pronta" || (chiuso ? i < prima || (n === "codice" && fase !== "ferma") : i < k || (n === "codice" && cosa === "correggi" && !!p?.tot));       // CORREGGI: prova, corregge, riprova
+  return strada.map((n, i) => ({ t: n === "codice" && fase === "correggo" ? "CORREGGO" : n === "prova" && male ? `${p.ok} SU ${p.tot}` : n.toUpperCase(),
+    s: i === k ? "fa" : n === "prova" && male ? "no" : fatto(n, i) ? "ok" : "" }));
+}
+/// Come finisce un lavoro: quale era e, se non ha cambiato niente, perché (`resta`, coi risultati del tentativo).
+type Fine = { lavoro?: string; resta?: string; prove?: any };
+function contenutoIsola(a: any, fine?: Fine): Record<string, unknown> {
+  const l = fine ? null : a.lavora, cosa = String(fine?.lavoro ?? l?.cosa ?? "crea"), p = fine?.resta ? fine.prove : l ? l.prove : a.prove, male = !!p?.tot && p.ok < p.tot;
+  const errore = a.stato === "errore", fase = fine?.resta ? "ferma" : String((l ?? a).fase ?? ""), passo = String((l ?? a).passo ?? ""), no = ((p?.elenco ?? []) as Prova[]).find((e) => !e.ok)?.n ?? "";
+  const [parola, riga] = errore ? ["ERRORE", "non è riuscita"] : fase === "ferma" ? ["COM'ERA", fine?.resta ?? ""] : fase === "daprovare" ? ["DA PROVARE", "scritta, non provata"]
+    : fase === "nonfinita" ? [`${p?.ok} SU ${p?.tot}`, "non finita, si apre lo stesso"] : fase === "pronta" ? ["PRONTA", p?.tot ? proveSu(p) : "pronta"]
+    : fase === "correggo" ? ["CORREGGO", `${proveSu(p ?? {})}, sistemo «${no}»`] : fase === "prova" ? ["PROVA", male ? `${proveSu(p)}, la riprovo` : "la provo davvero"]
+    : fase === "codice" ? ["CODICE", "scrivo il codice"] : passo === "Progetto" ? ["PROGETTO", "preparo le prove"] : ["CAPISCO", "leggo la richiesta"];
+  return { tipo: "workshop", riga: `${a.nome} · ${riga}`.slice(0, 160), fase: parola, segno: a.tipo, male: errore || ["ferma", "nonfinita", "daprovare"].includes(fase), passi: errore ? [] : passiLavoro(cosa, fase, passo, p) };
+}
+async function isolaLavoro(id: string, fine?: Fine) {
+  try {
+    const leggi = async () => (await db.from("jarvis_app").select("nome, tipo, stato, fase, passo, prove, lavora, isola").eq("id", id).maybeSingle()).data as any, a = await leggi();
+    if (!a?.isola) return;
+    const jwt = await jwtApple(), bundle = Deno.env.get("JARVIS_BUNDLE_ID");
+    if (!jwt || !bundle) return;
+    const contenuto = contenutoIsola(a, fine), manda = async (evento: "update" | "end") => {
+      const ora = Math.floor(Date.now() / 1000), corpo = { aps: { timestamp: ora, event: evento, "content-state": contenuto, ...(evento === "end" ? { "dismissal-date": ora + 60 } : { "stale-date": ora + 480 }) } };
+      // i passi veloci dell'inizio con priorità bassa (non consumano il conto che iOS tiene); prove, correzioni e fine subito
+      const testa = { "apns-topic": `${bundle}.push-type.liveactivity`, "apns-push-type": "liveactivity", "apns-priority": fine || /PROVA|CORREGGO/.test(String(contenuto.fase)) ? "10" : "5" };
+      let e = await push("https://api.push.apple.com", jwt, a.isola, corpo, testa);
+      if (!e.ok && e.motivo === "BadDeviceToken") e = await push("https://api.sandbox.push.apple.com", jwt, a.isola, corpo, testa);
+      return e;
+    };
+    const dimentica = () => db.from("jarvis_app").update({ isola: null }).eq("id", id).eq("isola", a.isola);
+    const e = await manda("update");
+    if (!e.ok && /BadDeviceToken|Unregistered|ExpiredToken/.test(e.motivo)) { await dimentica(); return; }
+    if (!fine) return;
+    await pausa(20_000);
+    const q = await leggi();                                             // nel frattempo l'ha rilanciata (CORREGGI, PROVA): l'isola serve ancora
+    if (!q || q.isola !== a.isola || q.stato === "costruzione" || inLavoro(q)) return;
+    await manda("end"); await dimentica();
+  } catch (e) { console.error("jarvis-app isola", id, e); }
 }
 /// La stessa frase detta al telefono: «Sir» una volta sola, in cima.
 function aVoce(testo: string, nome: string): string {
   const t = testo.replace(/ La apro, Sir\?$/, "").replace(/,? Sir\b/g, "").replace(/^Pronta: (.+?)\. /, "$1 è pronta: ").replace(/^Non finita: (.+?)\. /, "$1 non è finita: ");
   return `Sir, ${nome && t.startsWith(nome) ? t : t.charAt(0).toLowerCase() + t.slice(1)}`;
 }
-/// Finito: la telefonata (se accesa, dalle 7 alle 23 e se non sta guardando), se no la notifica. Le costruzioni della notte aspettano le 7.
-async function dilloFine(a: any, testo: string, o: { modifica?: boolean } = {}) {
+/// Finito: la telefonata (se accesa), se no la notifica; niente se sta guardando. A qualsiasi ora: il lavoro l'ha lanciato lui pochi minuti
+/// prima. Solo le costruzioni della notte (STANOTTE) aspettano le 7.
+async function dilloFine(a: any, testo: string, o: { modifica?: boolean; fine?: Fine } = {}) {
+  EdgeRuntime.waitUntil(isolaLavoro(a.id, o.fine ?? {}));
   try {
     if (!o.modifica && a.avvisa_alle && Date.parse(a.avvisa_alle) > Date.now()) return;     // lo dice il giro delle 7
     if (!o.modifica && a.avvisa_alle) await db.from("jarvis_app").update({ avvisa_alle: null }).eq("id", a.id);
     if (await staGuardando()) return;
-    const voci = await vociCh(), h = oraRoma();
-    if (voci.workshop && h >= 7 && h < 23) {
+    const voci = await vociCh();
+    if (voci.workshop) {
       const c = await chiamaCh("workshop", aVoce(testo, a.nome), { titolo: "JARVIS", testo, azione: "app", extra: { jarvis_app: a.id } });
       if (c.chiamate > 0) return;
     }
@@ -2027,10 +2093,14 @@ async function giroLaboratorio(adesso: Date) {
     await chiudiCorsa(c.id, c.giro < 0 ? "si è interrotta a metà" : c.provato < c.giro ? "GitHub non risponde" : "la correzione si è interrotta"); chiuse++;
   }
   await db.from("jarvis_app").update({ lavora: null }).lt("lavora->>dal", new Date(adesso.getTime() - 480_000).toISOString());   // una modifica rimasta a metà
+  // un'isola rimasta accesa a lavoro finito (la funzione si è spenta prima di chiuderla): si chiude adesso
+  const { data: isole } = await db.from("jarvis_app").select("id, stato, lavora").not("isola", "is", null).lt("aggiornata", new Date(adesso.getTime() - 75_000).toISOString()).limit(10);
+  for (const x of (isole ?? []) as any[]) if (x.stato !== "costruzione" && !x.lavora) EdgeRuntime.waitUntil(isolaLavoro(x.id, {}));
   const { data: notte } = await db.from("jarvis_app").select("id, nome, stato, prove").lte("avvisa_alle", adesso.toISOString()).in("stato", ["pronta", "parziale", "errore"]).order("creata");
   const v = (notte ?? []) as any[];
   if (v.length) {
     await db.from("jarvis_app").update({ avvisa_alle: null }).in("id", v.map((x) => x.id));
+    if (!(await vociCh()).workshop_avvisi) return { chiuse, notte: v.length };
     const com = (x: any) => x.stato === "errore" ? `${x.nome} (non riuscita)` : x.stato === "pronta" ? `${x.nome} (${x.prove?.tot ? `${x.prove.tot} prove su ${x.prove.tot}` : "pronta"})` : `${x.nome} (${x.prove?.tot ? `non finita, ${x.prove.ok} su ${x.prove.tot}` : "da provare"})`;
     const testo = `Il lavoro di stanotte, Sir: ${elenca(v.map(com))}.`;
     if (v.length === 1) await notificaLavoro(v[0].id, testo, true); else await avvisa(testo, "");

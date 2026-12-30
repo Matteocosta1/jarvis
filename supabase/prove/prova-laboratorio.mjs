@@ -148,9 +148,10 @@ caso("avvisi: sta guardando", async () => {
   for (let k = 0; k < 200 && m.app(r.app.id).stato === "costruzione"; k++) { await m.chiama({ azione: "elenco" }); await m.aspetta(2000); } await m.finisci();
   uguale("niente notifiche né telefonate", [m.notifiche.length, m.spinte.length], [0, 0]);
 });
-caso("avvisi: di notte", async () => {
-  const m = nuovo({ ora: 2, macchina: macchina(() => bene) }); await crea(m);
-  uguale("la notifica sì, la telefonata no", [m.spinte.length, m.notifiche.at(-1)], [0, { testo: "Pronta: Magazzino. 3 prove su 3. La apro, Sir?", suona: true, livello: "active", insieme: "ws-magazzino", azione: "app", app: "magazzino" }]);
+caso("avvisi: di notte, se il lavoro l'ha lanciato lui", async () => {
+  const m = nuovo({ ora: 2, macchina: macchina(() => bene) }); await crea(m); uguale("telefona anche alle 2: è sveglio, l'ha appena chiesto", m.spinte.map((s) => s.detto), ["Sir, Magazzino è pronta: 3 prove su 3."]);
+  const n = nuovo({ ora: 2, macchina: macchina(() => bene) }); await n.chiama({ azione: "ch_voce", voce: "workshop", accesa: false }); await crea(n);
+  uguale("telefonata spenta: la notifica, che suona e apre il progetto", [n.spinte.length, n.notifiche.at(-1)], [0, { testo: "Pronta: Magazzino. 3 prove su 3. La apro, Sir?", suona: true, livello: "active", insieme: "ws-magazzino", azione: "app", app: "magazzino" }]);
 });
 caso("avvisi: spenti", async () => {
   const m = nuovo({ ora: 15, macchina: macchina(() => bene) }); for (const voce of ["workshop", "workshop_avvisi"]) await m.chiama({ azione: "ch_voce", voce, accesa: false });
@@ -165,6 +166,62 @@ caso("avvisi: il giro delle 3 si dice alle 7", async () => {
   await m.chiama({ azione: "giro" }); uguale("ancora zitto prima delle 7", m.notifiche.length, 0);
   m.salto += 4 * 3600_000; await m.chiama({ azione: "giro" }); await m.chiama({ azione: "giro" });
   uguale("alle 7 una notifica sola", m.notifiche.map((n) => n.testo), ["Il lavoro di stanotte, Sir: Magazzino (3 prove su 3) e Mostra (non finita, 2 su 3)."]);
+});
+
+caso("avvisi: alle 7 con le notifiche spente", async () => {
+  const m = nuovo({ ora: 3, macchina: macchina(() => bene) }); await m.chiama({ azione: "ch_voce", voce: "workshop_avvisi", accesa: false }); await m.chiama({ azione: "crea", descrizione: "x", tipo: "APP", nome: "Magazzino", stanotte: true });
+  await m.chiama({ azione: "notte" }); await m.finisci(); m.salto += 4 * 3600_000; await m.chiama({ azione: "giro" }); uguale("zitto, e non lo ripete", [m.notifiche.length, m.spinte.length, m.app("magazzino").avvisa_alle], [0, 0, null]);
+});
+caso("avvisi: due prove che non vanno", async () => {
+  const m = nuovo({ ora: 15, macchina: macchina(() => [["APERTURA", true], ["SCHERMO", false, "il menu esce dallo schermo"], ["CONTATTI", false, "la mail è finta"]]), modello: { correzione: "niente" } }); await crea(m, "x", { nome: "Mostra" });
+  uguale("al plurale", m.spinte.map((s) => s.detto), ["Sir, Mostra non è finita: 1 prova su 3, non vanno «SCHERMO» e «CONTATTI». Si apre lo stesso."]);
+});
+// ── L'ISOLA ──
+caso("isola: segue il lavoro fino in fondo", async () => {
+  const m = nuovo({ ora: 15, macchina: macchina((c) => c.includes("due") ? bene : male()), modello: { correzione: pezzo("<p></p>", "<p>due</p>") } }), r = await m.chiama({ azione: "crea", descrizione: "lotti", tipo: "APP", nome: "Magazzino" });
+  const g = await m.chiama({ azione: "isola", id: r.app.id, gettone: "AB12cd" }); vedi("il gettone si tiene", g.ok === true && m.app(r.app.id).isola === "AB12cd", g);
+  await m.finisci(); const f = m.isole.filter((x) => x.evento === "update").map((x) => x.fase), u = m.isole.at(-1);
+  vedi("i passi, uno per uno", ["CODICE", "PROVA", "CORREGGO", "PRONTA"].every((x) => f.includes(x)) && f.indexOf("PROVA") < f.indexOf("CORREGGO") && f.lastIndexOf("PROVA") > f.indexOf("CORREGGO"), f);
+  const c = m.isole.find((x) => x.fase === "CORREGGO"); uguale("mentre corregge dice cosa", [c.riga, c.passi.map((p) => `${p.t}:${p.s}`), c.urgente], ["Magazzino · 2 prove su 3, sistemo «Somma due lotti»", ["CAPISCO:ok", "PROGETTO:ok", "CORREGGO:fa", "2 SU 3:no", "PRONTA:"], true]);
+  uguale("alla fine si chiude", [u.evento, u.fase, u.riga, u.male, u.passi.map((p) => p.s), m.app(r.app.id).isola], ["end", "PRONTA", "Magazzino · 3 prove su 3", false, ["ok", "ok", "ok", "ok", "ok"], null]);
+  uguale("con l'isola accesa niente notifiche d'andamento (la telefonata sì)", [m.notifiche.length, m.spinte.length], [0, 1]);
+});
+caso("isola: nascosta, o col gettone morto", async () => {
+  const m = nuovo({ ora: 15, macchina: macchina(() => bene) }), r = await m.chiama({ azione: "crea", descrizione: "lotti", tipo: "APP", nome: "Magazzino" }); await m.chiama({ azione: "isola", id: r.app.id, gettone: "ab12" }); await m.aspetta(500); const prima = m.isole.length;
+  await m.chiama({ azione: "isola", id: r.app.id, gettone: "" }); await m.finisci(); vedi("nascosta: più niente", m.isole.length - prima <= 1, m.isole.length - prima);
+  const n = nuovo({ ora: 15, macchina: macchina(() => bene) }); n.morti.add("ab12"); const q = await n.chiama({ azione: "crea", descrizione: "lotti", tipo: "APP", nome: "Magazzino" }); await n.chiama({ azione: "isola", id: q.app.id, gettone: "ab12" }); await n.finisci();
+  uguale("morto: si dimentica, il lavoro finisce lo stesso", [n.app(q.app.id).isola, n.app(q.app.id).stato, n.errori], [null, "pronta", []]);
+  uguale("un progetto che non c'è", (await n.chiama({ azione: "isola", id: "boh", gettone: "ab" })).stato, 404);
+});
+caso("isola: arriva a lavoro finito", async () => {
+  const m = nuovo({ ora: 15, macchina: macchina(() => bene) }); pronta(m); await m.chiama({ azione: "isola", id: "magazzino", gettone: "ab12" }); await m.finisci(); uguale("dice com'è andata e si chiude", m.isole.map((x) => [x.evento, x.fase]), [["update", "PRONTA"], ["end", "PRONTA"]]);
+});
+caso("isola: una modifica che rompe, e una rilanciata subito", async () => {
+  const m = nuovo({ ora: 15, macchina: macchina((c) => c.includes("rosso") ? male() : bene), modello: { modifica: pezzo("<p>uno</p>", "<p>rosso</p>", "tasti rossi"), correzione: "niente" } }); pronta(m);
+  await m.chiama({ azione: "modifica", id: "magazzino", richiesta: "tasti rossi", subito: true }); await m.chiama({ azione: "isola", id: "magazzino", gettone: "ab12" }); await m.finisci(); const u = m.isole.at(-1);
+  uguale("non dice «pronta»: resta com'era, e quale prova", [u.evento, u.fase, u.riga, u.male, u.passi.map((p) => `${p.t}:${p.s}`)], ["end", "COM'ERA", "Magazzino · resta la versione di prima", true, ["CAPISCO:ok", "CODICE:ok", "2 SU 3:no", "PRONTA:"]]);
+  const n = nuovo({ ora: 15, corsa: 30, macchina: macchina(() => bene) }); pronta(n); await n.chiama({ azione: "prova", id: "magazzino" }); await n.chiama({ azione: "isola", id: "magazzino", gettone: "ab12" });
+  for (let k = 0; k < 400 && n.app("magazzino").lavora; k++) await n.aspetta(500); await n.aspetta(3000); await n.chiama({ azione: "prova", id: "magazzino" }); await n.finisci();
+  uguale("la seconda prova tiene la sua isola: si chiude una volta, alla fine", [n.isole.filter((x) => x.evento === "end").length, n.isole.at(-1).evento, n.isole.at(-1).fase, n.app("magazzino").isola], [1, "end", "PRONTA", null]);
+});
+caso("isola: GitHub fermo, e la funzione che si spegne prima di chiuderla", async () => {
+  const m = nuovo({ ora: 15, github: { stato: 500 } }); pronta(m, { stato: "parziale", fase: "daprovare", prove: { ok: 0, tot: 0, elenco: [] } }); await m.chiama({ azione: "isola", id: "magazzino", gettone: "ab12" }); await m.finisci(); m.isole.length = 0;
+  await m.chiama({ azione: "prova", id: "magazzino" }); await m.chiama({ azione: "isola", id: "magazzino", gettone: "ab12" }); await m.finisci(); const u = m.isole.at(-1);
+  vedi("dice perché", u?.evento === "end" && ["COM'ERA", "DA PROVARE"].includes(u.fase), u);
+  const n = nuovo({ ora: 15 }); pronta(n, { isola: "ab12", aggiornata: new Date(n.adesso() - 200_000).toISOString() }); await n.chiama({ azione: "giro" }); await n.finisci(); uguale("il giro del minuto la chiude", [n.isole.map((x) => x.evento), n.app("magazzino").isola], [["update", "end"], null]);
+});
+caso("mentre corregge si vede cosa non passa", async () => {
+  const m = nuovo({ ora: 15, macchina: macchina((c) => c.includes("due") ? bene : male()), modello: { correzione: () => ({ testo: pezzo("<p></p>", "<p>due</p>"), ms: 20_000 }) } }), r = await m.chiama({ azione: "crea", descrizione: "lotti", tipo: "APP", nome: "Magazzino" }); let visto = null;
+  for (let k = 0; k < 300 && m.app(r.app.id).stato === "costruzione"; k++) { const a = (await m.chiama({ azione: "elenco" })).app[0]; if (a.fase === "correggo") visto = visto ?? a; await m.aspetta(1500); } await m.finisci();
+  uguale("nell'elenco", [visto?.passo, visto?.prove?.ok, visto?.prove?.tot, visto?.prove?.elenco?.map((e) => e.n)], ["Correggo 1 di 3", 2, 3, ["Somma due lotti"]]); uguale("coi passi già pronti da disegnare", visto?.passi?.map((p) => `${p.t}:${p.s}`), ["CAPISCO:ok", "PROGETTO:ok", "CORREGGO:fa", "2 SU 3:no", "PRONTA:"]);
+});
+caso("i passi come nell'app e nel mockup", async () => {
+  const m = nuovo(), P = (...x) => m.funzioni.passiLavoro(...x).map((p) => `${p.t}:${p.s}`).join(" "), p = (ok, tot, giri = 1) => ({ ok, tot, giri });
+  for (const [x, y] of [[["crea", "capisco", "Capisco", null], "CAPISCO:fa PROGETTO: CODICE: PROVA: PRONTA:"], [["crea", "capisco", "Progetto", null], "CAPISCO:ok PROGETTO:fa CODICE: PROVA: PRONTA:"], [["crea", "codice", "Codice", null], "CAPISCO:ok PROGETTO:ok CODICE:fa PROVA: PRONTA:"],
+    [["crea", "prova", "Prova", p(10, 12)], "CAPISCO:ok PROGETTO:ok CODICE:ok 10 SU 12:fa PRONTA:"], [["crea", "correggo", "Correggo 1 di 3", p(10, 12)], "CAPISCO:ok PROGETTO:ok CORREGGO:fa 10 SU 12:no PRONTA:"], [["crea", "pronta", "Pronta", p(12, 12)], "CAPISCO:ok PROGETTO:ok CODICE:ok PROVA:ok PRONTA:ok"],
+    [["crea", "nonfinita", "x", p(10, 12)], "CAPISCO:ok PROGETTO:ok CODICE:ok 10 SU 12:no PRONTA:"], [["crea", "daprovare", "x", null], "CAPISCO:ok PROGETTO:ok CODICE:ok PROVA: PRONTA:"], [["correggi", "prova", "Prova", null], "PROVA:fa CODICE: PRONTA:"], [["correggi", "correggo", "Correggo 1 di 3", p(5, 7)], "5 SU 7:no CORREGGO:fa PRONTA:"],
+    [["correggi", "prova", "Prova", p(5, 7)], "5 SU 7:fa CODICE:ok PRONTA:"], [["riprova", "prova", "Prova", null], "PROVA:fa PRONTA:"], [["modifica", "codice", "Codice", null], "CAPISCO:ok CODICE:fa PROVA: PRONTA:"], [["modifica", "ferma", "", p(2, 3)], "CAPISCO:ok CODICE:ok 2 SU 3:no PRONTA:"], [["riprova", "ferma", "", null], "PROVA: PRONTA:"],
+    [["correggi", "nonfinita", "x", p(5, 7)], "5 SU 7:no CODICE:ok PRONTA:"], [["correggi", "pronta", "Pronta", p(7, 7)], "PROVA:ok CODICE:ok PRONTA:ok"]]) uguale(x.slice(0, 3).join(" "), P(...x), y);
 });
 
 // ── MODIFICA ──
