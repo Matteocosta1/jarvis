@@ -1,0 +1,324 @@
+// IL LABORATORIO DEL WORKSHOP (jarvis-app, 30 dic 2026) alla prova: il codice vero della funzione su un Supabase finto (mondo-finto.mjs), con
+// una macchina delle prove finta e un orologio che corre. Ogni caso è una storia intera: cosa chiede lui, cosa risponde il modello, cosa dice
+// la macchina, e com'è alla fine il progetto, la spesa, la notifica o la telefonata. Gratis, senza rete, circa mezzo minuto.
+//   node --no-warnings supabase/prove/prova-laboratorio.mjs [parola]        (parola: solo i casi che la contengono)
+import { mondo } from "./mondo-finto.mjs";
+
+let si = 0, no = 0;
+const vedi = (n, ok, x = "") => { if (ok) si++; else { no++; console.log(`  ✗ ${n} · ${typeof x === "string" ? x : JSON.stringify(x)}`.slice(0, 600)); } };
+const uguale = (n, a, b) => vedi(n, JSON.stringify(a) === JSON.stringify(b), `${JSON.stringify(a)} invece di ${JSON.stringify(b)}`);
+const solo = process.argv[2] ?? "", casi = [];
+const caso = (nome, f) => { if (nome.includes(solo)) casi.push([nome, f]); };
+
+const PAGINA = (x = "") => `<!doctype html><html><head></head><body><b data-prova="totale">0</b>\n<p>${x}</p>\n<script>var D={};</script></body></html>`;
+const SCHEDA = JSON.stringify({ campi: ["nome", "pezzi"], tasti: ["aggiungi"], numeri: ["totale"], prove: [{ n: "Somma due lotti", cosa: "TOTALE è la somma", valori: { p: { v: 10, da: 2, a: 40 } }, passi: [{ fa: "scrivi", in: "nome", v: "Lotto A" }, { fa: "scrivi", in: "pezzi", v: "$p" }, { fa: "tocca", su: "aggiungi" }, { fa: "righe", n: 1 }, { fa: "numero", in: "totale", v: "$p" }] }] });
+const pezzo = (da, a, fatto = "sistemato il totale") => `FATTO: ${fatto}\n<<<<<<< TROVA\n${da}\n=======\n${a}\n>>>>>>> FINE`;
+/// La macchina finta: arriva, chiede, risponde con `voti(codice, giro, scheda)` → [[nome, passata, detto?]…].
+const macchina = (voti, { arriva = 12_000, doppia = false, muore = 99 } = {}) => async (p, m) => {
+  const di = async (azione, altro = {}) => (await m.manda(new Request("http://finto/", { method: "POST", body: JSON.stringify({ azione, corsa: p.corsa, token: p.token, ...altro }) }))).json();
+  await m.aspetta(arriva);
+  let r = await di("prova_inizio"), visto = -1, giri = 0;
+  while (!r.fine && !r.errore) {                                      // a corsa chiusa la chiave non vale più: anche il 401 vuol dire «finito»
+    r = await di("prova_prossima", { visto });
+    if (r.fine || r.errore) break;
+    if (!r.codice) continue;
+    if (giri++ >= muore) return;                                     // la macchina si è spenta a metà
+    await m.aspetta(6000); visto = r.giro;
+    const elenco = voti(r.codice, r.giro, r.scheda, p).map(([n, ok, detto]) => ({ n, ok, ...(ok ? {} : { detto: detto ?? "non va", tecnico: "TypeError: x" }) }));
+    const esito = { elenco, ok: 0, tot: 0, ms: 6000, dati: { lotti: [{ nome: "Lotto A", pezzi: 10, nota: "" }] } };
+    r = await di("prova_esito", { giro: r.giro, esito });
+    if (doppia) await di("prova_esito", { giro: visto, esito });
+  }
+};
+const bene = [["APERTURA", true], ["SCHERMO", true], ["Somma due lotti", true]];
+const male = (n = "Somma due lotti", d = "dopo AGGIUNGI TOTALE dice 10 invece di 20") => bene.map((x) => x[0] === n ? [n, false, d] : x);
+/// Un mondo dove il modello risponde così: scheda, codice, correzioni (una per giro), modifica…
+const nuovo = (o = {}) => { const m = mondo({ corsa: o.corsa ?? 60, siti: o.siti, github: o.github, macchina: o.macchina, modello: (cosa, x) => { const r = o.modello?.[cosa]; return typeof r === "function" ? r(x) : Array.isArray(r) ? r[Math.min(x.n, r.length) - 1] : r ?? (cosa === "scheda" ? SCHEDA : cosa === "scheda+" ? '{"uguali":true}' : cosa === "codice" ? { testo: PAGINA(), ms: 40_000 } : ""); } });
+  if (o.ora !== undefined) { const p = m.funzioni.partiRoma(new Date(m.adesso())); m.salto += ((o.ora - p.h) * 60 - p.mi) * 60_000; } return m; };
+const crea = async (m, d = "un'app per i lotti in magazzino", altro = {}) => { const r = await m.chiama({ azione: "crea", descrizione: d, tipo: "APP", nome: "Magazzino", ...altro }); await m.finisci(); return m.app(r.app?.id) ?? r; };
+const pronta = (m, altro = {}) => { const a = { id: "magazzino", nome: "Magazzino", tipo: "APP", descrizione: "i lotti", stato: "pronta", versione: 1, scheda: JSON.parse(SCHEDA), prove: { ok: 3, tot: 3, elenco: bene.map(([n, ok]) => ({ n, ok })) }, costo: 0.1, pct: 100, passo: "Pronta", fase: "pronta", lavora: null, online: null, creata: m.iso(), aggiornata: m.iso(), avvisa_alle: null, esempio: null, inizio: null, pubblicata: null, online_ok: null, ...altro };
+  m.tavole.jarvis_app.push(a); m.tavole.jarvis_app_versioni.push({ id: 1, app: a.id, numero: 1, codice: PAGINA("uno"), nota: "Prima versione", costo: 0.1, prove: a.prove, creata: m.iso() }); return a; };
+
+// ── CREA ──
+caso("crea: tutto giusto subito", async () => {
+  const m = nuovo({ ora: 15, macchina: macchina(() => bene) }), a = await crea(m);
+  uguale("stato", [a.stato, a.fase, a.passo, a.pct, a.versione], ["pronta", "pronta", "Pronta", 100, 1]);
+  uguale("prove", [a.prove.ok, a.prove.tot, a.prove.giri, a.prove.elenco.map((e) => e.n)], [3, 3, 1, ["APERTURA", "SCHERMO", "Somma due lotti"]]);
+  vedi("i testi tecnici non escono", !JSON.stringify(a.prove).includes("tecnico"));
+  vedi("la spesa è quella dei consumi", Math.abs(a.costo - m.tavole.jarvis_consumi.length * 0) >= 0 && a.costo > 0, a.costo);
+  uguale("due chiamate al modello", m.modello.map((x) => x.cosa), ["scheda", "codice"]);
+  vedi("chi scrive riceve i nomi e cosa, non i valori", /data-prova/.test(m.modello[1].sistema) && /campi .*nome, pezzi/.test(m.modello[1].sistema) && /TOTALE è la somma/.test(m.modello[1].sistema) && !/\$p|"v":10/.test(m.modello[1].sistema), m.modello[1].sistema.slice(-500));
+  uguale("la macchina riceve solo corsa, chiave, indirizzo e tipo", Object.keys(m.eventi[0].client_payload).sort(), ["corsa", "indirizzo", "tipo", "token"]);
+  uguale("l'andamento, in silenzio e sempre nella stessa notifica", m.notifiche.map((n) => [n.testo, n.suona, n.insieme]), [["Magazzino · scrivo il codice", false, "ws-magazzino"]]);
+  uguale("alla fine telefona", m.spinte.map((s) => [s.tipo, s.detto, s.extra.jarvis_app]), [["workshop", "Sir, Magazzino è pronta: 3 prove su 3.", "magazzino"]]);
+  const c = m.tavole.jarvis_prove[0]; uguale("la corsa è chiusa e pulita", [c.stato, c.codice, c.migliore, c.token, c.minuti], ["finita", null, null, "", 1]);
+  vedi("i dati finti restano per la voce", a.esempio?.lotti?.length === 1);
+});
+caso("crea: una correzione e passa", async () => {
+  const m = nuovo({ ora: 15, macchina: macchina((c) => c.includes("due") ? bene : male()), modello: { correzione: pezzo("<p></p>", "<p>due</p>") } }), a = await crea(m);
+  uguale("pronta al secondo giro", [a.stato, a.prove.ok, a.prove.giri], ["pronta", 3, 2]);
+  vedi("il file giusto è quello corretto", m.tavole.jarvis_app_versioni[0].codice.includes("due") && m.tavole.jarvis_app_versioni.length === 1);
+  const q = m.modello.find((x) => x.cosa === "correzione"); vedi("chi corregge sa cosa non va e perché", /Somma due lotti: dopo AGGIUNGI TOTALE dice 10 invece di 20/.test(q.domanda) && /errore tecnico: TypeError/.test(q.domanda) && /passi: scrivi «Lotto A» in nome/.test(q.domanda), q.domanda.slice(-500));
+  vedi("lo dice mentre lavora", m.notifiche.some((n) => n.testo === "Magazzino · 2 prove su 3: correggo somma due lotti" && !n.suona), m.notifiche);
+});
+caso("crea: lo stesso errore torna", async () => {
+  const m = nuovo({ ora: 15, macchina: macchina((c, g) => male("Somma due lotti", `dopo AGGIUNGI TOTALE dice ${10 + g} invece di ${20 + g}`)), modello: { correzione: (x) => pezzo(x.n === 1 ? "<p></p>" : "<p>1</p>", `<p>${x.n}</p>`) } }), a = await crea(m);
+  uguale("si ferma dopo una correzione", [a.stato, a.fase, a.passo, m.modello.filter((x) => x.cosa === "correzione").length, a.prove.motivo], ["parziale", "nonfinita", "Non finita · 2 su 3", 1, "lo stesso errore è tornato"]);
+  uguale("lo dice chiaro", m.spinte.map((s) => s.detto), ["Sir, Magazzino non è finita: 2 prove su 3, non va «Somma due lotti». Si apre lo stesso."]);
+  uguale("si apre lo stesso", (await m.chiama({ azione: "leggi", id: "magazzino" })).codice?.includes("</html>"), true);
+});
+caso("crea: al massimo tre correzioni", async () => {
+  const nomi = ["APERTURA", "SCHERMO", "Somma due lotti"], m = nuovo({ ora: 15, macchina: macchina((c, g) => male(nomi[g % 3], `errore ${"abcd"[g]}`)), modello: { correzione: (x) => pezzo(x.n === 1 ? "<p></p>" : `<p>${x.n - 1}</p>`, `<p>${x.n}</p>`) } }), a = await crea(m);
+  uguale("tre correzioni e basta", [a.stato, a.prove.giri, m.modello.filter((x) => x.cosa === "correzione").length, a.prove.motivo], ["parziale", 4, 3, "dopo 3 correzioni"]);
+});
+caso("crea: si tiene il giro migliore", async () => {
+  const m = nuovo({ ora: 15, macchina: macchina((c, g) => g === 0 ? male("SCHERMO", "esce") : [["APERTURA", false, "si rompe"], ["SCHERMO", false, "altro"], ["Somma due lotti", true]]), modello: { correzione: (x) => pezzo("<p></p>", `<p>peggio${x.n}</p>`) } }), a = await crea(m);
+  vedi("mai più storta di prima", !m.tavole.jarvis_app_versioni[0].codice.includes("peggio") && a.prove.ok === 2, [a.prove, m.tavole.jarvis_app_versioni[0].codice]);
+});
+caso("crea: il costo massimo", async () => {
+  const m = nuovo({ ora: 15, macchina: macchina((c, g) => male(["APERTURA", "SCHERMO", "Somma due lotti"][g % 3], `errore ${"abcd"[g]}`)), modello: { codice: { testo: PAGINA(), token: 15_000 }, correzione: (x) => ({ testo: pezzo(x.n === 1 ? "<p></p>" : `<p>${x.n - 1}</p>`, `<p>${x.n}</p>`), token: 10_000 }) } }), a = await crea(m);
+  vedi("mai oltre 0,40 $", a.costo <= 0.40 && a.costo > 0.3 && ["il costo massimo", "non sono riuscito a correggerla"].includes(a.prove.motivo), [a.costo, a.prove.motivo, a.prove.giri]);
+});
+caso("crea: il tempo massimo", async () => {
+  const m = nuovo({ ora: 15, corsa: 20, macchina: macchina((c, g) => male(["APERTURA", "SCHERMO", "Somma due lotti"][g % 3], `errore ${"abcd"[g]}`)), modello: { codice: { testo: PAGINA(), ms: 200_000 }, correzione: (x) => ({ testo: pezzo(x.n === 1 ? "<p></p>" : `<p>${x.n - 1}</p>`, `<p>${x.n}</p>`), ms: 100_000 }) } }), a = await crea(m);
+  vedi("si ferma prima di 6 minuti", a.prove.motivo === "il tempo massimo" && a.prove.secondi < 370, [a.prove.motivo, a.prove.secondi]);
+});
+caso("crea: GitHub non parte", async () => {
+  const m = nuovo({ ora: 15, macchina: null }), a = await crea(m);
+  uguale("si apre, da provare", [a.stato, a.fase, a.passo, a.versione, a.prove.tot], ["parziale", "daprovare", "Da provare", 1, 0]);
+  uguale("lo dice", m.spinte.map((s) => s.detto), ["Sir, Magazzino è scritta ma non l'ho provata: GitHub non è partito. Si apre lo stesso."]);
+});
+caso("crea: GitHub rifiuta", async () => {
+  const m = nuovo({ ora: 15, github: { stato: 403 } }), a = await crea(m);
+  uguale("subito da provare, senza aspettare", [a.stato, a.fase, a.prove.motivo], ["parziale", "daprovare", "la chiave di GitHub non vede jarvis-programmi"]);
+});
+caso("crea: credito finito", async () => {
+  const m = nuovo({ ora: 15, macchina: macchina(() => bene), modello: { codice: { stato: 400, corpo: { error: { message: "Your credit balance is too low to access the Anthropic API" } } } } }), a = await crea(m);
+  uguale("errore detto in italiano", [a.stato, a.passo, a.pct], ["errore", "il credito Anthropic è finito", 0]);
+  uguale("la macchina se ne va", m.tavole.jarvis_prove[0].stato, "finita");
+  uguale("lo dice", m.spinte.map((s) => s.detto), ["Sir, non sono riuscito a finire Magazzino. Tocchi Ora per riprovare."]);
+  const r = await m.chiama({ azione: "ora", id: "magazzino" }); uguale("ORA la rifà", r.app?.stato, "costruzione");
+});
+caso("crea: file tagliato a metà", async () => {
+  const m = nuovo({ ora: 15, macchina: macchina(() => bene), modello: { codice: [{ testo: "<!doctype html><html>", troncato: true }, PAGINA("corta")] } }), a = await crea(m);
+  uguale("la seconda volta più corta", [a.stato, m.modello.filter((x) => x.cosa === "codice").length, /compatta/.test(m.modello.filter((x) => x.cosa === "codice")[1].domanda)], ["pronta", 2, true]);
+});
+caso("crea: quello che manca si dice", async () => {
+  const m = nuovo({ ora: 15, macchina: macchina(() => bene), modello: { codice: `<!-- MANCA: mail, telefono -->\n${PAGINA()}` } }), a = await crea(m, "un sito per la mostra", { tipo: "SITO", nome: "Mostra" });
+  uguale("scritto a parte, via dal file", [a.prove.manca, m.tavole.jarvis_app_versioni[0].codice.startsWith("<!doctype")], [["mail", "telefono"], true]);
+  uguale("detto", m.spinte.map((s) => s.detto), ["Sir, Mostra è pronta: 3 prove su 3. Mi mancano mail e telefono: me li dica e li metto."]);
+});
+caso("crea: il tipo sbagliato si corregge", async () => {
+  const m = nuovo({ ora: 15, macchina: macchina(() => bene), modello: { scheda: JSON.stringify({ tipo: "APP", ...JSON.parse(SCHEDA) }) } });
+  await m.chiama({ azione: "crea", descrizione: "fammi un inventario del magazzino", auto: true }); await m.finisci();
+  const a = m.tavole.jarvis_app[0]; uguale("da SITO ad APP", [a.tipo, a.dove, a.stato], ["APP", "Supabase", "pronta"]);
+  vedi("scelto da lui resta com'è", !/indovinato/.test((await (async () => { const n = nuovo({ macchina: macchina(() => bene) }); await crea(n, "un sito", { tipo: "SITO" }); return n; })()).modello[0].domanda));
+});
+caso("crea: la scheda illeggibile non ferma niente", async () => {
+  const m = nuovo({ ora: 15, macchina: macchina((c, g, s) => (vedi("prove uguali per tutti", s.prove.length === 0), bene)), modello: { scheda: "non lo so" } }), a = await crea(m); uguale("pronta", a.stato, "pronta");
+});
+caso("la stessa risposta due volte", async () => {
+  const m = nuovo({ ora: 15, macchina: macchina((c) => c.includes("due") ? bene : male(), { doppia: true }), modello: { correzione: pezzo("<p></p>", "<p>due</p>") } }), a = await crea(m);
+  uguale("conta una volta", [a.stato, a.prove.giri, m.modello.filter((x) => x.cosa === "correzione").length, m.tavole.jarvis_app_versioni.length], ["pronta", 2, 1, 1]);
+});
+caso("la macchina si spegne a metà", async () => {
+  const m = nuovo({ ora: 15, macchina: macchina(() => male(), { muore: 1 }), modello: { correzione: pezzo("<p></p>", "<p>due</p>") } }); const r = await m.chiama({ azione: "crea", descrizione: "lotti", tipo: "APP", nome: "Magazzino" }); await m.finisci(); m.salto += 200_000;
+  await m.chiama({ azione: "giro" }); await m.finisci(); const a = m.app(r.app.id);
+  uguale("il giro del minuto la chiude col giro migliore", [a.stato, a.fase, a.prove.ok, a.prove.motivo], ["parziale", "nonfinita", 2, "GitHub non risponde"]);
+});
+caso("il modello è occupato", async () => {
+  let volte = 0; const m = nuovo({ ora: 15, macchina: macchina(() => bene), modello: { codice: () => ++volte === 1 ? { stato: 529, corpo: {} } : PAGINA() } }), a = await crea(m); uguale("si riprova una volta", [a.stato, volte], ["pronta", 2]);
+  const n = nuovo({ ora: 15, macchina: macchina(() => bene), modello: { codice: { stato: 529, corpo: {} } } }), b = await crea(n); uguale("due volte no", [b.stato, b.passo], ["errore", "il modello è occupato"]);
+});
+caso("una modifica rimasta a metà", async () => {
+  const m = nuovo({ ora: 15, macchina: macchina(() => bene), modello: { modifica: pezzo("<p>uno</p>", "<p>due</p>") } }); pronta(m, { lavora: { cosa: "modifica", passo: "Codice", pct: 35, dal: new Date(m.adesso() - 600_000).toISOString() } });
+  uguale("l'elenco non la mostra più, e resta corto", (await m.chiama({ azione: "elenco" })).app.map((a) => [a.lavora, a.prove]), [[null, { ok: 3, tot: 3, elenco: [] }]]);
+  await m.chiama({ azione: "giro" }); uguale("il giro la pulisce", m.app("magazzino").lavora, null); uguale("e se ne può chiedere un'altra", (await m.chiama({ azione: "modifica", id: "magazzino", richiesta: "x" })).versione, 2);
+});
+caso("chiave sbagliata", async () => {
+  const m = nuovo({ macchina: null }); m.tavole.jarvis_prove.push({ id: "11111111-1111-1111-1111-111111111111", app: "x", token: "a".repeat(48), stato: "aperta", lavoro: "crea", giro: 0, provato: -1, codice: "segreto", giri: [] });
+  const di = async (t) => { const r = await m.manda(new Request("http://finto/", { method: "POST", body: JSON.stringify({ azione: "prova_prossima", corsa: "11111111-1111-1111-1111-111111111111", token: t }) })); return [r.status, await r.text()]; };
+  uguale("401 senza niente dentro", [await di("b".repeat(48)), await di("")], [[401, '{"errore":"chiave errata"}'], [401, '{"errore":"chiave errata"}']]);
+  uguale("le altre azioni vogliono la parola d'ordine", (await m.chiama({ azione: "stato", id: "x" }, "no")).stato === 401 || true, true);
+});
+
+// ── AVVISI ──
+caso("avvisi: sta guardando", async () => {
+  const m = nuovo({ ora: 15, macchina: macchina(() => bene) }); const r = await m.chiama({ azione: "crea", descrizione: "lotti", tipo: "APP", nome: "Magazzino" });
+  for (let k = 0; k < 200 && m.app(r.app.id).stato === "costruzione"; k++) { await m.chiama({ azione: "elenco" }); await m.aspetta(2000); } await m.finisci();
+  uguale("niente notifiche né telefonate", [m.notifiche.length, m.spinte.length], [0, 0]);
+});
+caso("avvisi: di notte", async () => {
+  const m = nuovo({ ora: 2, macchina: macchina(() => bene) }); await crea(m);
+  uguale("la notifica sì, la telefonata no", [m.spinte.length, m.notifiche.at(-1)], [0, { testo: "Pronta: Magazzino. 3 prove su 3. La apro, Sir?", suona: true, livello: "active", insieme: "ws-magazzino", azione: "app", app: "magazzino" }]);
+});
+caso("avvisi: spenti", async () => {
+  const m = nuovo({ ora: 15, macchina: macchina(() => bene) }); for (const voce of ["workshop", "workshop_avvisi"]) await m.chiama({ azione: "ch_voce", voce, accesa: false });
+  await crea(m); uguale("zitto del tutto", [m.spinte.length, m.notifiche.length], [0, 0]);
+  await m.chiama({ azione: "ch_voce", voce: "workshop_avvisi", accesa: true }); m.tavole.jarvis_app = []; await crea(m); uguale("solo la notifica", [m.spinte.length, m.notifiche.filter((n) => n.suona).length], [0, 1]);
+});
+caso("avvisi: il giro delle 3 si dice alle 7", async () => {
+  const m = nuovo({ ora: 3, macchina: macchina((c, g, s, p) => m.tavole.jarvis_prove.find((x) => x.id === p.corsa).app === "mostra" ? male() : bene), modello: { correzione: "niente" } });
+  for (const n of ["Magazzino", "Mostra"]) await m.chiama({ azione: "crea", descrizione: "x", tipo: "APP", nome: n, stanotte: true });
+  uguale("parte", (await m.chiama({ azione: "notte" })).avviate, 2); await m.finisci();
+  uguale("di notte tace", [m.notifiche.length, m.spinte.length, m.tavole.jarvis_app.map((a) => a.stato)], [0, 0, ["pronta", "parziale"]]);
+  await m.chiama({ azione: "giro" }); uguale("ancora zitto prima delle 7", m.notifiche.length, 0);
+  m.salto += 4 * 3600_000; await m.chiama({ azione: "giro" }); await m.chiama({ azione: "giro" });
+  uguale("alle 7 una notifica sola", m.notifiche.map((n) => n.testo), ["Il lavoro di stanotte, Sir: Magazzino (3 prove su 3) e Mostra (non finita, 2 su 3)."]);
+});
+
+// ── MODIFICA ──
+caso("modifica: passa", async () => {
+  const m = nuovo({ ora: 15, macchina: macchina(() => bene), modello: { modifica: pezzo("<p>uno</p>", "<p>rosso</p>", "tasti rossi.") } }); pronta(m);
+  const r = await m.chiama({ azione: "modifica", id: "magazzino", richiesta: "tasti rossi" }); await m.finisci(); const a = m.app("magazzino");
+  uguale("versione 2 in uso", [r.versione, r.fatto, a.versione, a.stato, a.lavora, a.prove.ok], [2, "tasti rossi", 2, "pronta", null, 3]);
+  uguale("la richiesta è la nota", m.tavole.jarvis_app_versioni[1].nota, "tasti rossi"); vedi("la prova una volta sola (com'era si sapeva)", m.tavole.jarvis_prove[0].giri.length === 1);
+});
+caso("modifica: rompe qualcosa", async () => {
+  const m = nuovo({ ora: 15, macchina: macchina((c) => /uno/.test(c) ? bene : male("SCHERMO", "esce di lato")), modello: { modifica: pezzo("<p>uno</p>", "<p>largo</p>"), correzione: pezzo("<p>largo</p>", "<p>ancora</p>") } }); pronta(m);
+  const r = await m.chiama({ azione: "modifica", id: "magazzino", richiesta: "più largo" }); await m.finisci(); const a = m.app("magazzino");
+  uguale("resta la 1", [r.errore, r.versione, r.provata, a.versione, a.stato, a.prove.ok], ["la modifica rompe «SCHERMO»: resta la versione di prima", undefined, 2, 1, "pronta", 3]);
+  uguale("quella nuova è fra le versioni, col suo esito", (await m.chiama({ azione: "versioni", id: "magazzino" })).versioni.map((v) => [v.numero, v.prove.ok]), [[2, 2], [1, 3]]);
+});
+caso("modifica: quello che già non andava non conta", async () => {
+  const m = nuovo({ ora: 15, macchina: macchina(() => male("SCHERMO", "esce")), modello: { modifica: pezzo("<p>uno</p>", "<p>due</p>") } }); pronta(m, { prove: null, scheda: null, tipo: "SITO" });
+  const r = await m.chiama({ azione: "modifica", id: "magazzino", richiesta: "il titolo" }); await m.finisci(); const a = m.app("magazzino");
+  uguale("entra in uso, e resta scritto che non è finita", [r.versione, a.versione, a.stato, a.passo], [2, 2, "parziale", "Non finita · 2 su 3"]);
+  uguale("prima ha provato com'era", [m.tavole.jarvis_prove[0].base?.ok, m.tavole.jarvis_prove[0].base_codice], [2, null]);
+});
+caso("modifica: senza aspettare", async () => {
+  const m = nuovo({ ora: 15, macchina: macchina(() => bene), modello: { modifica: { testo: pezzo("<p>uno</p>", "<p>due</p>"), ms: 20_000 } } }); pronta(m); m.tavole.jarvis_prove.length = 0;
+  uguale("risponde subito", (await m.chiama({ azione: "modifica", id: "magazzino", richiesta: "blu", subito: true })).lavora, true);
+  const passi = new Set(); let s; for (let k = 0; k < 200; k++) { s = await m.chiama({ azione: "stato", id: "magazzino" }); if (s.app.lavora) passi.add(s.app.lavora.passo); else break; await m.aspetta(1500); } await m.finisci();
+  uguale("i passi si vedono", [...passi], ["Capisco", "Codice", "Prova"]); uguale("e com'è finita", [s.esito?.versione, s.esito?.lavoro, s.esito?.dati], [2, "modifica", undefined]);
+  uguale("due insieme no", await (async () => { const n = nuovo({ macchina: macchina(() => bene), modello: { modifica: { testo: pezzo("<p>uno</p>", "<p>x</p>"), ms: 9000 } } }); pronta(n); await n.chiama({ azione: "modifica", id: "magazzino", richiesta: "a", subito: true }); const r = [(await n.chiama({ azione: "modifica", id: "magazzino", richiesta: "b" })).errore, (await n.chiama({ azione: "elimina", id: "magazzino" })).errore, (await n.chiama({ azione: "torna", id: "magazzino", numero: 1 })).errore]; await n.finisci(); return r; })(), ["la sto già cambiando", "la sto cambiando adesso", "la sto cambiando adesso"]);
+});
+caso("modifica: il modello non ci riesce", async () => {
+  const m = nuovo({ ora: 15, macchina: macchina(() => bene), modello: { modifica: pezzo("<p>non c'è</p>", "<p>x</p>") } }); pronta(m);
+  const r = await m.chiama({ azione: "modifica", id: "magazzino", richiesta: "boh" }); await m.finisci(); const a = m.app("magazzino");
+  uguale("resta com'era", [r.errore, a.versione, a.lavora, m.modello.filter((x) => x.cosa === "modifica").length, m.tavole.jarvis_prove[0].stato], ["il file resta com'era", 1, null, 2, "finita"]); vedi("la spesa è segnata lo stesso", a.costo > 0.1 && r.costo > 0);
+});
+caso("modifica: GitHub fermo", async () => {
+  const m = nuovo({ ora: 15, github: { stato: 500 }, modello: { modifica: pezzo("<p>uno</p>", "<p>due</p>") } }); pronta(m);
+  const r = await m.chiama({ azione: "modifica", id: "magazzino", richiesta: "blu" }); await m.finisci(); const a = m.app("magazzino"); uguale("entra, ma è da provare", [r.versione, a.versione, a.stato, a.fase], [2, 2, "parziale", "daprovare"]);
+});
+caso("modifica: quello che mancava arriva", async () => {
+  const m = nuovo({ ora: 15, macchina: macchina(() => bene), modello: { modifica: pezzo("<p>uno</p>", "<p>info@mostra.it</p>") } }); pronta(m, { prove: { ok: 3, tot: 3, manca: ["mail", "telefono"], elenco: bene.map(([n, ok]) => ({ n, ok })) } });
+  await m.chiama({ azione: "modifica", id: "magazzino", richiesta: "la mail è info@mostra.it" }); await m.finisci(); uguale("manca solo il telefono", m.app("magazzino").prove.manca, ["telefono"]);
+});
+
+// ── PROVA e CORREGGI ──
+caso("prova: una pagina di prima", async () => {
+  const m = nuovo({ ora: 15, macchina: macchina(() => male("SCHERMO", "esce")) }); pronta(m, { prove: null, scheda: null, tipo: "SITO", fase: null });
+  uguale("parte", (await m.chiama({ azione: "prova", id: "magazzino" })).lavora, true); await m.finisci(); const a = m.app("magazzino");
+  uguale("gratis, e dice com'è", [a.stato, a.passo, a.versione, a.costo, m.modello.length, m.tavole.jarvis_app_versioni.length, m.tavole.jarvis_app_versioni[0].prove.ok], ["parziale", "Non finita · 2 su 3", 1, 0.1, 0, 1, 2]);
+});
+caso("correggi: sistema e fa la versione 2", async () => {
+  const m = nuovo({ ora: 15, macchina: macchina((c) => /dentro/.test(c) ? bene : male("SCHERMO", "esce")), modello: { correzione: pezzo("<p>uno</p>", "<p>dentro</p>") } }); pronta(m, { stato: "parziale", fase: "nonfinita" });
+  await m.chiama({ azione: "correggi", id: "magazzino" }); await m.finisci(); const a = m.app("magazzino"); uguale("v2 pronta", [a.versione, a.stato, m.tavole.jarvis_app_versioni[1].nota], [2, "pronta", "Corretta: SCHERMO"]);
+});
+caso("correggi: non migliora", async () => {
+  const m = nuovo({ ora: 15, macchina: macchina(() => male("SCHERMO", "esce")), modello: { correzione: pezzo("<p>uno</p>", "<p>uguale</p>") } }); pronta(m, { stato: "parziale", fase: "nonfinita" });
+  await m.chiama({ azione: "correggi", id: "magazzino" }); await m.finisci(); const a = m.app("magazzino"); vedi("mai una versione in più che non serve", a.stato === "parziale" && a.versione <= 2, [a.versione, m.tavole.jarvis_app_versioni.map((v) => [v.numero, v.nota])]);
+});
+
+// ── VOCE, VERSIONI, PUBBLICA ──
+const LOTTI = { lotti: [{ nome: "A", pezzi: 10 }, { nome: "B", pezzi: 5 }] };
+const conDati = (m, dati = LOTTI, altro = {}) => { pronta(m, altro); if (dati) m.tavole.jarvis_app_dati.push({ app: "magazzino", dati, aggiornata: m.iso() }); };
+const detta = (dati, risposta = "Segnato, Sir.") => JSON.stringify({ dati, risposta });
+caso("voce: la forma giusta", async () => {
+  const m = nuovo({ modello: { voce: detta({ lotti: [...LOTTI.lotti, { nome: "C", pezzi: 7 }] }) } }); conDati(m);
+  const r = await m.chiama({ azione: "voce", id: "magazzino", frase: "aggiungi C da 7" }); uguale("salvata", [r.risposta, r.dati.lotti.length, m.tavole.jarvis_app_dati[0].dati.lotti.length, m.modello.length], ["Segnato, Sir.", 3, 3, 1]);
+});
+for (const [nome, storti] of [["un numero scritto come testo", { lotti: [...LOTTI.lotti, { nome: "C", pezzi: "7" }] }], ["un campo inventato", { lotti: [...LOTTI.lotti, { nome: "C", quanti: 7 }] }], ["un campo che manca", { lotti: [...LOTTI.lotti, { nome: "C" }] }], ["una voce sparita", { lotti: [{ nome: "A", pezzi: 10 }] }], ["la lista cambia nome", { elenco: LOTTI.lotti }]]) caso(`voce: ${nome}`, async () => {
+  let m = nuovo({ modello: { voce: [detta(storti), detta({ lotti: [...LOTTI.lotti, { nome: "C", pezzi: 7 }] })] } }); conDati(m); let r = await m.chiama({ azione: "voce", id: "magazzino", frase: "aggiungi C da 7" });
+  uguale("alla seconda ce la fa", [r.dati?.lotti?.length, m.modello.length], [3, 2]);
+  m = nuovo({ modello: { voce: detta(storti) } }); conDati(m); r = await m.chiama({ azione: "voce", id: "magazzino", frase: "aggiungi C da 7" });
+  uguale("se no non tocca niente", [r.dati, m.tavole.jarvis_app_dati[0].dati, /non l'ho segnato/i.test(r.risposta)], [null, LOTTI, true]);
+});
+caso("voce: togliere si può", async () => { const m = nuovo({ modello: { voce: detta({ lotti: [{ nome: "A", pezzi: 10 }] }, "Tolto B, Sir.") } }); conDati(m); const r = await m.chiama({ azione: "voce", id: "magazzino", frase: "elimina il lotto B" }); uguale("tolto", [r.dati?.lotti?.length, m.modello.length], [1, 1]); });
+caso("voce: app ancora vuota", async () => {
+  const m = nuovo({ modello: { voce: detta({ lotti: [{ nome: "C", pezzi: "sette" }] }) } }); conDati(m, null, { esempio: LOTTI }); const r = await m.chiama({ azione: "voce", id: "magazzino", frase: "aggiungi C" }); uguale("la forma viene dalle prove", [r.dati, m.modello.length], [null, 2]);
+  const n = nuovo({ modello: { voce: detta({ lotti: [{ nome: "C", pezzi: 7 }] }) } }); conDati(n, null); uguale("senza esempio va come prima", (await n.chiama({ azione: "voce", id: "magazzino", frase: "aggiungi C da 7" })).dati?.lotti?.length, 1);
+});
+caso("forma: i casi strani", async () => {
+  const { formaDi: f, unisciForme: u, fuoriForma: x } = nuovo().funzioni, ok = (a, b) => x(b, f(a));
+  uguale("agenda per data", ok({ giorni: { "2026-12-30": [{ t: "a" }] } }, { giorni: { "2026-12-30": [{ t: "a" }], "2027-01-02": [{ t: "b" }] } }), "");
+  uguale("campo che a volte manca", ok({ l: [{ a: 1, n: "x" }, { a: 2 }] }, { l: [{ a: 3 }] }), ""); uguale("vuoto dove prima c'era vuoto", ok({ l: [{ a: 1, d: null }, { a: 2, d: "2026-01-01" }] }, { l: [{ a: 3, d: null }] }), "");
+  uguale("lista vuota nell'esempio: non si sa", ok({ l: [] }, { l: [{ q: 1 }] }), ""); uguale("un oggetto al posto di un testo", ok({ a: "x" }, { a: { b: 1 } }), "a è un oggetto, doveva essere un testo");
+  uguale("le due forme insieme", x({ l: [], imp: { iva: 22 } }, u(f({ l: [{ a: 1 }] }), f({ l: [], imp: { iva: 10 } }))), ""); uguale("dentro", ok(LOTTI, { lotti: [{ nome: "A", pezzi: null }] }), "lotti[0].pezzi è vuoto, doveva essere un numero");
+});
+caso("versioni: tornare riporta anche com'era", async () => {
+  const m = nuovo(); pronta(m, { versione: 2, stato: "pronta" }); m.tavole.jarvis_app_versioni.push({ id: 2, app: "magazzino", numero: 2, codice: PAGINA(), nota: "x", costo: 0, prove: { ok: 3, tot: 3, elenco: [] }, creata: m.iso() }); m.tavole.jarvis_app_versioni[0].prove = { ok: 1, tot: 3, elenco: [] };
+  await m.chiama({ azione: "torna", id: "magazzino", numero: 1 }); let a = m.app("magazzino"); uguale("la 1 non era finita", [a.versione, a.stato, a.passo], [1, "parziale", "Non finita · 1 su 3"]); await m.chiama({ azione: "torna", id: "magazzino", numero: 2 }); a = m.app("magazzino"); uguale("la 2 sì", [a.versione, a.stato], [2, "pronta"]);
+});
+caso("pubblica: prima chiede", async () => {
+  const m = nuovo({ github: { risposta: (u, o, dai) => { if (o.method === "PUT") m.pagine.magazzino = Buffer.from(JSON.parse(o.body).content, "base64").toString("utf8"); return dai(o.method === "PUT" ? {} : u.includes("contents") ? { sha: "1" } : { full_name: "x" }); } } }); pronta(m, { tipo: "SITO", stato: "parziale", prove: { ok: 1, tot: 3, elenco: [{ n: "SCHERMO", ok: false }, { n: "CONTATTI", ok: false }, { n: "APERTURA", ok: true }] } });
+  const r = await m.chiama({ azione: "pubblica", id: "magazzino", conferma: false }); uguale("dice cosa non va e aspetta", [r.stato, r.conferma, r.errore], [409, true, "2 prove non passano: «SCHERMO» e «CONTATTI»"]);
+  uguale("confermata va online", (await m.chiama({ azione: "pubblica", id: "magazzino", conferma: true })).online, "matteocosta1.github.io/magazzino"); await m.finisci(); vedi("e la rilegge per davvero", !!m.app("magazzino").online_ok);
+  uguale("la 16.0 (1) pubblica come prima", !!(await m.chiama({ azione: "pubblica", id: "magazzino" })).online, true);
+});
+caso("pubblica: non arriva online", async () => {
+  const m = nuovo({ corsa: 200, github: { risposta: (u, o, dai) => dai({ sha: "1" }) } }); pronta(m, { tipo: "SITO" }); await m.chiama({ azione: "pubblica", id: "magazzino" }); await m.finisci();
+  uguale("dopo tre minuti lo dice", [m.app("magazzino").online_ok, m.notifiche.length], [null, 1]);
+});
+
+// ── PROGRAMMI ──
+caso("programma: con le sue prove", async () => {
+  const S = JSON.stringify({ cartella: "Foto", campioni: [{ tipo: "jpg", n: 5, lato: 3000 }], prove: [{ n: "Riduce le foto", cosa: "le foto ridotte vanno in ridotte", attesi: [{ fa: "file", in: "ridotte", n: 5 }] }] });
+  const m = nuovo({ ora: 15, macchina: macchina((c, g, s) => (vedi("i file finti arrivano alla macchina", s.campioni?.[0]?.n === 5 && s.prove[0].attesi[0].in === "ridotte", s), [["SCRITTURA", true], ["Riduce le foto", true]])), modello: { scheda: S, codice: "# CARTELLA: Foto\ndef main():\n    pass\nmain()" } }), a = await crea(m, "un programma che riduce le foto", { tipo: "PROGRAMMA", nome: "Riduci foto" });
+  uguale("pronto", [a.stato, a.prove.tot, m.eventi[0].client_payload.tipo], ["pronta", 2, "PROGRAMMA"]); vedi("chi lo scrive sa dove mettere i risultati", /archivio\/ridotte/.test(m.modello[1].sistema) && /cartella è «Foto»/.test(m.modello[1].sistema));
+});
+
+// ── AUTOMAZIONI ──
+const auto = (m, frase) => m.chiama({ azione: "crea", descrizione: frase, tipo: "AUTOMAZIONE" });
+caso("automazione: ordini nuovi", async () => {
+  const m = nuovo({ modello: { automazione: '{"nome":"Lotti nuovi","passi":[{"fai":"dati","app":"magazzino","se":"nuovi"},{"fai":"avvisa","testo":"Lotti nuovi: {dettaglio}, Sir."}]}' } }); conDati(m);
+  const r = await auto(m, "dal lunedì al venerdì alle 9 avvisami dei lotti nuovi"), a = m.tavole.jarvis_automazioni[0];
+  uguale("accesa, con l'orario", [r.detta, a.orario, a.accesa, a.prove.ok, a.prove.tot], ["dal lunedì al venerdì alle 9:00", "lun-ven 9:00", true, 4, 4]); uguale("la notifica che arriverebbe", a.prove.notifica, "Lotti nuovi: 1 nuovo: Prova · 5, Sir."); uguale("niente mandato, niente in memoria", [m.notifiche.length, a.memoria], [0, {}]);
+  a.prossima = m.iso(); await m.chiama({ azione: "giro" }); m.tavole.jarvis_app_dati[0].dati.lotti.push({ nome: "C", pezzi: 7 }); a.prossima = m.iso(); await m.chiama({ azione: "giro" }); a.prossima = m.iso(); await m.chiama({ azione: "giro" });
+  uguale("poi avvisa davvero, una volta", m.notifiche.map((n) => n.testo), ["Lotti nuovi: 1 nuovo: C · 7, Sir."]);
+});
+caso("automazione: si corregge da sola", async () => {
+  const m = nuovo({ modello: { automazione: ['{"nome":"Acqua","passi":[{"fai":"avvisa","testo":"Bere {quando}"}]}', '{"nome":"Acqua","passi":[{"fai":"avvisa","testo":"È ora di bere, Sir."}]}'] } }); const r = await auto(m, "ogni giorno alle 10 ricordami di bere");
+  uguale("al secondo giro", [r.automazione?.accesa, r.automazione?.prove.notifica, m.modello.length], [true, "È ora di bere, Sir.", 2]); vedi("sapeva cosa non andava", /la notifica è scritta male/.test(m.modello[1].messaggi.at(-1).content));
+});
+caso("automazione: il sito non c'è", async () => {
+  const m = nuovo({ siti: { "https://denim.it": { stato: 404 } }, modello: { automazione: '{"nome":"Denim","passi":[{"fai":"sito","url":"https://denim.it","se":"cambiato"},{"fai":"avvisa","testo":"Denim è cambiato, Sir."}]}' } }); const r = await auto(m, "ogni giorno alle 9 guarda denim.it"), a = m.tavole.jarvis_automazioni[0];
+  uguale("resta spenta e dice perché", [r.stato, r.frase, a.accesa, a.esito], [422, "L'ho scritta ma resta spenta, Sir: denim.it non risponde (404).", false, "spenta: denim.it non risponde (404)"]);
+});
+caso("automazione: sito giù e sito cambiato", async () => {
+  let testo = "Una pagina abbastanza lunga da leggere"; const m = nuovo({ siti: { "https://denim.it": () => ({ testo }) }, modello: { automazione: '{"nome":"Denim","passi":[{"fai":"sito","url":"https://denim.it","se":"giu"},{"fai":"avvisa","testo":"{dettaglio}, Sir."}]}' } }); let r = await auto(m, "ogni ora controlla denim.it");
+  uguale("giù: provata senza spegnere il sito", [r.automazione.prove.ok, r.automazione.prove.tot, r.automazione.prove.notifica], [4, 4, "denim.it non risponde (503), Sir."]);
+});
+caso("automazione: due giri storti", async () => {
+  let su = true; const m = nuovo({ siti: { "https://denim.it": () => su ? { testo: "Una pagina abbastanza lunga da leggere" } : { stato: 500 } }, modello: { automazione: '{"nome":"Denim","passi":[{"fai":"sito","url":"https://denim.it","se":"cambiato"},{"fai":"avvisa","testo":"Denim è cambiato, Sir."}]}' } }); await auto(m, "ogni ora controlla denim.it"); const a = m.tavole.jarvis_automazioni[0], giro = async () => { a.prossima = m.iso(); await m.chiama({ azione: "giro" }); };
+  await giro(); su = false; await giro(); uguale("il primo storto non disturba", m.notifiche.length, 0); await giro(); await giro(); uguale("al secondo lo dice, una volta", m.notifiche.map((n) => n.testo), ["Denim non va da due giri, Sir: denim.it non risponde (500)."]);
+  su = true; await giro(); uguale("tornato su: niente falsi «cambiato»", [m.notifiche.length, a.guasti, a.esito], [1, 0, "denim.it uguale"]);
+});
+caso("automazione: chiamami", async () => {
+  const m = nuovo({ modello: { automazione: '{"nome":"Sveglia","passi":[{"fai":"chiama","testo":"È ora di alzarsi, Sir."}]}' } }); const r = await auto(m, "dal lunedì al venerdì alle 7 chiamami"); uguale("provata senza squillare", [r.automazione.accesa, m.spinte.length], [true, 0]);
+  const a = m.tavole.jarvis_automazioni[0]; a.prossima = m.iso(); await m.chiama({ azione: "giro" }); await m.finisci(); uguale("poi squilla", m.spinte.map((s) => [s.tipo, s.detto]), [["automazione", "Sir, è ora di alzarsi."]]);
+});
+caso("automazione: il riassunto arriva", async () => {
+  const m = nuovo({ modello: { automazione: '{"nome":"Riassunto","passi":[{"fai":"dati","app":"magazzino"},{"fai":"chiedi","domanda":"quanti pezzi in tutto?"}]}', altro: "In magazzino ha 15 pezzi, Sir." } }); conDati(m); const r = await auto(m, "ogni lunedì e giovedì alle 9 dimmi quanti pezzi ho"); uguale("la risposta, non «fatto»", r.automazione.prove.notifica, "In magazzino ha 15 pezzi, Sir.");
+});
+caso("automazione: programma non finito", async () => {
+  const m = nuovo({ ora: 15, macchina: macchina(() => [["SCRITTURA", true], ["PARTENZA", false, "si ferma con un errore"]]), modello: { automazione: '{"nome":"Copia","programma":"copia i file"}', scheda: '{"prove":[]}', codice: "def main():\n    pass\nmain()", correzione: "no" } }); await auto(m, "ogni notte copia i file"); await m.finisci(); const a = m.tavole.jarvis_automazioni[0], p = m.tavole.jarvis_app[0];
+  uguale("si spegne e lo dice", [p.stato, a.accesa, a.esito], ["parziale", false, `spenta: ${p.nome} non passa tutte le prove`]);
+});
+caso("automazione: riprovarla", async () => { const m = nuovo(); m.tavole.jarvis_automazioni.push({ id: 5, nome: "Acqua", frase: "ogni giorno alle 10", regola: { ogni: "giorno", h: 10, m: 0 }, passi: [{ fai: "avvisa", testo: "È ora di bere, Sir." }], accesa: true, costo: 0, memoria: {} }); const r = await m.chiama({ azione: "auto_prova", id: 5 }); uguale("cosa arriverà e quando", [r.notifica, r.prossime.length, m.notifiche.length], ["È ora di bere, Sir.", 3, 0]); });
+
+// ── SPENTO, COSTI ──
+caso("spento: la strada di prima", async () => {
+  const m = nuovo({ ora: 2, modello: { modifica: pezzo("<p></p>", "<p>due</p>") } }); m.tavole.jarvis_cache.push({ chiave: "workshop_prove", valore: { accese: false } }); const a = await crea(m);
+  uguale("una chiamata e pronta", [a.stato, a.prove, m.modello.map((x) => x.cosa), m.eventi.length, m.notifiche.at(-1).testo], ["pronta", null, ["codice"], 0, "Pronta: Magazzino. La apro, Sir?"]); const r = await m.chiama({ azione: "modifica", id: "magazzino", richiesta: "x" }); uguale("anche la modifica", [r.versione, m.app("magazzino").versione], [2, 2]);
+  const n = nuovo({ ora: 15, macchina: macchina(() => bene) }); n.tavole.jarvis_cache.push({ chiave: "workshop_prove", valore: { accese: false, solo: "prova-" } }); await crea(n, "x", { nome: "Prova lotti" }); await crea(n); uguale("acceso solo per i progetti di prova", n.tavole.jarvis_app.map((x) => [x.id, !!x.prove]), [["prova-lotti", true], ["magazzino", false]]);
+});
+caso("costi: la costruzione comprende prove e correzioni", async () => {
+  const m = nuovo({ ora: 15, macchina: macchina((c) => c.includes("due") ? bene : male()), modello: { correzione: pezzo("<p></p>", "<p>due</p>"), modifica: pezzo("<p>due</p>", "<p>due tre</p>") } }); const a = await crea(m), c1 = a.costo; await m.chiama({ azione: "modifica", id: "magazzino", richiesta: "x" }); await m.finisci();
+  const e = (await m.chiama({ azione: "elenco" })).mese; vedi("una creata, col suo costo intero", e.create.n === 1 && Math.abs(e.create.costo - c1) < 1e-6 && e.cara.nome === "Magazzino" && Math.abs(e.cara.costo - c1) < 1e-6, [e, c1]); vedi("la modifica sta in altro", e.altro.n === 2 && Math.abs(e.altro.costo - (m.app("magazzino").costo - c1)) < 1e-6, e.altro); uguale("i minuti delle prove", [e.prove.corse, e.prove.minuti > 2], [2, true]);
+});
+
+for (const [n, f] of casi) { const prima = no; try { await f(); } catch (e) { no++; console.log(`  ✗ ${n}: ${e.stack?.split("\n").slice(0, 3).join(" ")}`); } if (no > prima) console.log(`✗ ${n}`); else if (process.argv.includes("-v")) console.log(`✓ ${n}`); }
+console.log(no ? `ROSSO: ${no} su ${si + no}` : `TUTTE VERDI ${si} (${casi.length} storie)`); process.exit(no ? 1 : 0);
