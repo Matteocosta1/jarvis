@@ -1,7 +1,20 @@
-total 48
-drwxr-xr-x   6 runner  wheel   192 Dec 30 03:57 .
-drwxrwxrwt  17 root    wheel   544 Dec 30 03:56 ..
--rw-r--r--   1 runner  wheel    12 Dec 30 03:57 cmd-1.json
--rw-r--r--   1 runner  wheel     7 Dec 30 03:53 prove.txt
--rw-r--r--   1 runner  wheel   520 Dec 30 03:57 robot.log
--rw-r--r--   1 runner  wheel  9181 Dec 30 03:57 spia.log
+total 4624
+drwxr-xr-x  19 runner  wheel     608 Dec 30 03:58 .
+drwxrwxrwt  17 root    wheel     544 Dec 30 03:56 ..
+-rw-r--r--   1 runner  wheel   24528 Dec 30 03:57 censimento-strade-a.json
+-rw-r--r--   1 runner  wheel   24747 Dec 30 03:58 censimento-strade-b.json
+-rw-r--r--   1 runner  wheel   22488 Dec 30 03:58 censimento-strade-dentro.json
+-rw-r--r--   1 runner  wheel   25322 Dec 30 03:57 censimento-strade-scelta.json
+-rw-r--r--   1 runner  wheel   24747 Dec 30 03:58 censimento-strade-tornata.json
+-rw-r--r--   1 runner  wheel  189712 Dec 30 03:57 foto-inizio.jpg
+-rw-r--r--   1 runner  wheel  228028 Dec 30 03:57 foto-strade-edith.jpg
+-rw-r--r--   1 runner  wheel  271696 Dec 30 03:57 foto-strade-impostazioni.jpg
+-rw-r--r--   1 runner  wheel  322480 Dec 30 03:58 foto-strade-mia-voce-0.jpg
+-rw-r--r--   1 runner  wheel  287649 Dec 30 03:58 foto-strade-mia-voce-2.jpg
+-rw-r--r--   1 runner  wheel  268285 Dec 30 03:58 foto-strade-mia-voce-sotto.jpg
+-rw-r--r--   1 runner  wheel  153253 Dec 30 03:57 foto-strade-voce-cloud-0.jpg
+-rw-r--r--   1 runner  wheel  153051 Dec 30 03:57 foto-strade-voce-cloud-2.jpg
+-rw-r--r--   1 runner  wheel  263202 Dec 30 03:57 foto-strade-voce-scelta.jpg
+-rw-r--r--   1 runner  wheel       7 Dec 30 03:53 prove.txt
+-rw-r--r--   1 runner  wheel     610 Dec 30 03:57 robot.log
+-rw-r--r--   1 runner  wheel   64980 Dec 30 03:58 spia.log
