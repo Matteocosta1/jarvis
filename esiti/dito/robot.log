@@ -1,0 +1,13 @@
+411.8 neutralizzati 5
+435.6 vitals|Organismo|0: aperta 1137.9 ms · toccata {{2, 55}, {180, 47}} (scorrimenti 0) · ferma al massimo 390 ms, adesso 0 · davanti Vitals
+449.0 vitals|Periodo|0: non trovo «Periodo» dopo 1 scorrimenti
+476.8 vitals|Allarme cuore|0: aperta 550.8 ms · toccata {{2, 134.5}, {180, 47}} (scorrimenti 2) · ferma al massimo 375 ms, adesso 0 · davanti Vitals
+506.5 vitals|Come sto?|0: aperta 560.4 ms · toccata {{2, -33}, {180, 47}} (scorrimenti 16) · ferma al massimo 214 ms, adesso 0 · davanti Vitals
+530.5 ricordi|Traccia|0: aperta 902.3 ms · toccata {{2, 55}, {180, 47}} (scorrimenti 0) · ferma al massimo 243 ms, adesso 0 · davanti Ricordi
+552.0 meteo|Radar|0: aperta 741.8 ms · toccata {{10.5, 55}, {163, 51}} (scorrimenti 0) · ferma al massimo 145 ms, adesso 0 · davanti Meteo
+573.8 email|Priorità|0: aperta 838.6 ms · toccata {{10.5, 55}, {163, 51}} (scorrimenti 0) · ferma al massimo 210 ms, adesso 0 · davanti Email
+594.2 sistemi|GitHub|0: aperta 503.3 ms · toccata {{6, 55}, {163, 51}} (scorrimenti 0) · ferma al massimo 167 ms, adesso 0 · davanti Sistemi
+615.4 sistemi|Supabase|0: aperta 600.4 ms · toccata {{6, 114}, {163, 51}} (scorrimenti 0) · ferma al massimo 265 ms, adesso 0 · davanti Sistemi
+635.0 sistemi|Archivio|0: aperta 647.6 ms · toccata {{6, 173}, {163, 51}} (scorrimenti 0) · ferma al massimo 268 ms, adesso 0 · davanti Sistemi
+656.1 sistemi|Costi|0: aperta 598.1 ms · toccata {{6, 101}, {163, 51}} (scorrimenti 1) · ferma al massimo 204 ms, adesso 0 · davanti Sistemi
+657.1 fine
