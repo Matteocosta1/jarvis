@@ -1,4 +1,13 @@
-total 8
-drwxr-xr-x   3 runner  wheel   96 Dec 30 03:37 .
-drwxrwxrwt  19 root    wheel  608 Dec 30 03:36 ..
--rw-r--r--   1 runner  wheel    7 Dec 30 03:37 prove.txt
+total 1536
+drwxr-xr-x  12 runner  wheel     384 Dec 30 03:39 .
+drwxrwxrwt  19 root    wheel     608 Dec 30 03:36 ..
+-rw-r--r--   1 runner  wheel       3 Dec 30 03:38 bloccato.txt
+-rw-r--r--   1 runner  wheel    9127 Dec 30 03:39 censimento-strade-a.json
+-rw-r--r--   1 runner  wheel     340 Dec 30 03:39 cmd-19.json
+-rw-r--r--   1 runner  wheel    2757 Dec 30 03:38 controllo-blocchi.txt
+-rw-r--r--   1 runner  wheel  189475 Dec 30 03:38 foto-inizio.jpg
+-rw-r--r--   1 runner  wheel  228165 Dec 30 03:38 foto-strade-edith.jpg
+-rw-r--r--   1 runner  wheel  188899 Dec 30 03:38 foto-strade-impostazioni.jpg
+-rw-r--r--   1 runner  wheel       7 Dec 30 03:37 prove.txt
+-rw-r--r--   1 runner  wheel     619 Dec 30 03:38 robot.log
+-rw-r--r--   1 runner  wheel   84482 Dec 30 03:38 spia.log
