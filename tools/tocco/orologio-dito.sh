@@ -22,6 +22,8 @@ while kill -0 $P 2>/dev/null && [ "$(date +%s)" -lt "$FINE" ]; do
   sleep 0.1
 done
 for f in ~/Library/Logs/DiagnosticReports/*rologio*; do [ -f "$f" ] && { echo "CADUTA: $f"; head -c 80000 "$f" > "$E/crash-$(basename "$f").txt"; rm -f "$f"; }; done
+# chi ha mandato via l'app, secondo watchOS (Carousel è la sua schermata dei quadranti e delle app)
+perl -e 'alarm shift; exec @ARGV' 150 xcrun simctl spawn "$W" log show --last 9m --style compact --predicate '(process == "Carousel" OR process == "runningboardd" OR process == "backboardd") AND (eventMessage CONTAINS[c] "discosizer" OR eventMessage CONTAINS[c] "return to clock" OR eventMessage CONTAINS[c] "clockface" OR eventMessage CONTAINS[c] "inactivity" OR eventMessage CONTAINS[c] "wrist")' 2>/dev/null | cut -c1-420 | tail -900 > "$E/quadrante.txt"; wc -l "$E/quadrante.txt"
 kill $P 2>/dev/null; cp /tmp/polso/robot.log "$E/" 2>/dev/null; cat "$E/robot.log" 2>/dev/null; tail -4 "$E/robot-prova.log"
 xcrun simctl shutdown "$W"; xcrun simctl delete "$W"; date
 exit 0
