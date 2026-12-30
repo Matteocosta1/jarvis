@@ -3,3 +3,13 @@
 1366.0700 I prova strade
 1371.1957 E {"davanti":"Impostazioni","ok":true,"prova":"strade-impostazioni"}
 1382.7999 E {"aperta":true,"ferma-aprendo-ms":328,"ferma-tornando-ms":67,"ok":false,"pagina":"Voce cloud","prova":"strade-pagina","riga":"11,349 370×52","tasto-indietro":true,"tornata":false,"volta":0}
+1407.2034 E {"ok":false,"pagina":"Voce cloud","perché":"non la trovo","prova":"strade-pagina","visti":["Predefinita","Parla con Jarvis","IN ATTESA","BANCO DEL TOCCO","Mi parli · un tocco: solo «J","Oppure scriva qui, signore…","Horizontal scroll bar, 1 pag"],"volta":1}
+1416.0212 R dita mai arrivate (1)
+1420.9852 R dita mai arrivate (2)
+1446.5952 E {"ok":false,"pagina":"La mia voce","perché":"non la trovo","prova":"strade-pagina","visti":["Predefinita","Parla con Jarvis","IN ATTESA","BANCO DEL TOCCO","Mi parli · un tocco: solo «J","Oppure scriva qui, signore…","Horizontal scroll bar, 1 pag"],"volta":0}
+1447.6269 E {"davanti":"-","ok":true,"prova":"strade-chiuse"}
+1447.6278 I finita strade in 81.6 s, fotogrammi 3686
+1447.6279 I prova cielo-notifica
+1459.1889 E {"a-mano":true,"agganciato":"Orione","apertura-ms":1374,"bussola":false,"dalla-frase-ms":3659,"frase":"guarda il cielo","ok":true,"presa":true,"prova":"cielo-apre"}
+1459.2277 V [seguito] Orione, Sir. Le tre stelle in fila sono la sua cintura.
+1466.4271 E {"fermo-max-ms":83,"fotogrammi":178,"girato":13.800000000000001,"ok":true,"prova":"cielo-notifica"}
