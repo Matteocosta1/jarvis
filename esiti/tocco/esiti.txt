@@ -13,3 +13,8 @@
 375.0110 E {"davanti":"-","ok":true,"prova":"strade-chiuse"}
 375.0124 I finita strade in 55.8 s, fotogrammi 2884
 375.0129 I prova cielo-notifica
+408.4202 E {"a-mano":true,"agganciato":"Orione","apertura-ms":1708,"bussola":false,"dalla-frase-ms":23704,"frase":"guarda il cielo","ok":false,"presa":true,"prova":"cielo-apre"}
+408.4646 V [seguito] Orione, Sir. Le tre stelle in fila sono la sua cintura.
+410.5932 E {"chiusa-ms":258,"come":"tutto insieme","fermo-ms":299,"ok":true,"prova":"cielo-chiusura","spento-ms":1386}
+411.0111 I finita cielo-notifica in 36.0 s, fotogrammi 3494
+411.0119 I fine
