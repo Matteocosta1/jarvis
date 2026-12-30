@@ -19,6 +19,12 @@ xcodebuild test-without-building -project robotPolso/DitoPolso.xcodeproj -scheme
 FINE=$(( $(date +%s) + 1800 ))
 while kill -0 $P 2>/dev/null && [ "$(date +%s)" -lt "$FINE" ]; do
   if [ -s /tmp/polso/foto.txt ]; then N=$(tr -d '?' < /tmp/polso/foto.txt); xcrun simctl io "$W" screenshot --type=jpeg "$E/$N.jpg" > /dev/null 2>&1; rm -f /tmp/polso/foto.txt; fi
+  # l'app è ferma da più di 0,7 secondi: si fotografa cosa sta facendo il suo filo principale
+  A=$(cut -d' ' -f2 /tmp/polso/fermo.txt 2>/dev/null)
+  if [ "${A:-0}" -gt 700 ] 2>/dev/null && [ "${K:-0}" -lt 12 ]; then
+    P2=$(pgrep -f "Watch App.app/JarvisOrologio" | head -1); K=$(( ${K:-0} + 1 ))
+    [ -n "$P2" ] && sample "$P2" 1 -mayDie -file "$E/campione-$K-$A.txt" > /dev/null 2>&1
+  fi
   sleep 0.1
 done
 for f in ~/Library/Logs/DiagnosticReports/*rologio*; do [ -f "$f" ] && { echo "CADUTA: $f"; head -c 80000 "$f" > "$E/crash-$(basename "$f").txt"; rm -f "$f"; }; done

@@ -17,7 +17,7 @@ static BOOL aspetta(NSString *n, double s) { double da = adesso(); while (adesso
 // la fotografia la fa il Mac da fuori: anche con l'app bloccata
 static void foto(NSString *n) {
     [n writeToFile:[kDove stringByAppendingPathComponent:@"foto.txt"] atomically:YES encoding:NSUTF8StringEncoding error:nil];
-    double da = adesso(); while (adesso() - da < 6 && leggi(@"foto.txt").length) usleep(80000);
+    double da = adesso(); while (adesso() - da < 20 && leggi(@"foto.txt").length) usleep(80000);        // la prima fotografia può metterci più di 6 secondi
 }
 
 /// XCTest aspetta che l'app stia ferma prima e dopo ogni gesto: qui l'app si muove sempre, e non si aspetta mai (come DitoRobot.m).
