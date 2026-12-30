@@ -197,3 +197,75 @@
 1881.3449 E {"i":7,"ingrandita":7,"prova":"tastiera-dock-tocco"}
 1882.1776 I finita tastiera in 9.6 s, fotogrammi 82605
 1882.1782 I prova chat
+1883.1737 E {"alto":611.5,"basso":754,"centro-palco":329.16666666666663,"prova":"chat"}
+1883.7957 E {"prova":"chat-scorre","punti":0,"ruota":false,"tab":false,"tira":0,"x":10,"y":625.5}
+1884.5079 E {"prova":"chat-scorre","punti":-195.66666666666674,"ruota":false,"tab":false,"tira":0,"x":10,"y":682.75}
+1885.2430 E {"prova":"chat-scorre","punti":-139.66666666666674,"ruota":false,"tab":false,"tira":0,"x":10,"y":740}
+1885.9714 E {"prova":"chat-scorre","punti":0,"ruota":false,"tab":false,"tira":0,"x":30,"y":625.5}
+1886.6837 E {"prova":"chat-scorre","punti":-196.66666666666674,"ruota":false,"tab":false,"tira":0,"x":30,"y":682.75}
+1887.3973 E {"prova":"chat-scorre","punti":-192.66666666666674,"ruota":false,"tab":false,"tira":0,"x":30,"y":740}
+1888.1100 E {"prova":"chat-scorre","punti":0,"ruota":false,"tab":false,"tira":0,"x":60,"y":625.5}
+1888.8234 E {"prova":"chat-scorre","punti":-197.66666666666674,"ruota":false,"tab":false,"tira":0,"x":60,"y":682.75}
+1889.5414 E {"prova":"chat-scorre","punti":-165.33333333333348,"ruota":false,"tab":false,"tira":0,"x":60,"y":740}
+1890.2611 E {"prova":"chat-scorre","punti":0,"ruota":false,"tab":false,"tira":0,"x":196,"y":625.5}
+1890.9813 E {"prova":"chat-scorre","punti":-188.66666666666674,"ruota":false,"tab":false,"tira":0,"x":196,"y":682.75}
+1891.7088 E {"prova":"chat-scorre","punti":-196.66666666666674,"ruota":false,"tab":false,"tira":0,"x":196,"y":740}
+1892.4321 E {"prova":"chat-scorre","punti":0,"ruota":false,"tab":false,"tira":0,"x":330,"y":625.5}
+1893.1577 E {"prova":"chat-scorre","punti":-200.33333333333348,"ruota":false,"tab":false,"tira":0,"x":330,"y":682.75}
+1893.8873 E {"prova":"chat-scorre","punti":-170,"ruota":false,"tab":false,"tira":0,"x":330,"y":740}
+1894.6008 E {"prova":"chat-scorre","punti":0,"ruota":false,"tab":false,"tira":0,"x":370,"y":625.5}
+1895.3120 E {"prova":"chat-scorre","punti":-187,"ruota":false,"tab":false,"tira":0,"x":370,"y":682.75}
+1896.0356 E {"prova":"chat-scorre","punti":-202,"ruota":false,"tab":false,"tira":0,"x":370,"y":740}
+1896.7544 E {"prova":"chat-scorre","punti":0,"ruota":false,"tab":false,"tira":0,"x":385,"y":625.5}
+1897.4771 E {"prova":"chat-scorre","punti":-192.33333333333348,"ruota":false,"tab":false,"tira":0,"x":385,"y":682.75}
+1898.1927 E {"prova":"chat-scorre","punti":-196.66666666666674,"ruota":false,"tab":false,"tira":0,"x":385,"y":740}
+1898.6002 I finita chat in 16.4 s, fotogrammi 83549
+1898.6004 I prova tastiera
+1900.1927 E {"fila":[245.5,264.5,283.5,302.5,322,340.83333333333337,357.66666666666663,375.33333333333326],"posto":[236,82,148.99999999999994,34.333333333333329],"prova":"tastiera-dock"}
+1900.5623 E {"i":0,"ingrandita":0,"prova":"tastiera-dock-tocco"}
+1901.3019 E {"i":1,"ingrandita":1,"prova":"tastiera-dock-tocco"}
+1902.0450 E {"i":2,"ingrandita":2,"prova":"tastiera-dock-tocco"}
+1902.7827 E {"i":3,"ingrandita":3,"prova":"tastiera-dock-tocco"}
+1903.4917 E {"i":4,"ingrandita":4,"prova":"tastiera-dock-tocco"}
+1904.1821 E {"i":5,"ingrandita":5,"prova":"tastiera-dock-tocco"}
+1904.8878 E {"i":6,"ingrandita":6,"prova":"tastiera-dock-tocco"}
+1905.6006 E {"i":7,"ingrandita":7,"prova":"tastiera-dock-tocco"}
+1906.4334 I finita tastiera in 7.8 s, fotogrammi 83816
+1906.4340 I prova vista
+1907.1983 E {"cambia":true,"dx":0,"dy":0,"prova":"vista","ruota":false}
+1908.6256 E {"cambia":true,"dx":-12,"dy":0,"prova":"vista","ruota":false}
+1909.9044 E {"cambia":true,"dx":12,"dy":0,"prova":"vista","ruota":false}
+1911.1633 E {"cambia":true,"dx":0,"dy":-12,"prova":"vista","ruota":false}
+1912.4003 E {"cambia":true,"dx":0,"dy":12,"prova":"vista","ruota":false}
+1913.6366 E {"cambia":true,"dx":-18,"dy":0,"prova":"vista","ruota":false}
+1914.9097 E {"cambia":true,"dx":18,"dy":0,"prova":"vista","ruota":false}
+1916.1491 E {"cambia":true,"dx":0,"dy":-18,"prova":"vista","ruota":false}
+1917.3845 E {"cambia":true,"dx":0,"dy":18,"prova":"vista","ruota":false}
+1918.6096 E {"cambia":false,"dx":-24,"dy":0,"prova":"vista","ruota":false}
+1919.0637 E {"cambia":true,"dx":24,"dy":0,"prova":"vista","ruota":false}
+1920.3100 E {"cambia":true,"dx":0,"dy":-24,"prova":"vista","ruota":false}
+1921.5785 E {"cambia":true,"dx":0,"dy":24,"prova":"vista","ruota":false}
+1922.8415 E {"cambia":true,"dx":0,"dy":30,"prova":"vista","ruota":false}
+1924.1560 E {"cambia":true,"d":4,"prova":"vista-scivolo"}
+1925.4762 E {"cambia":true,"d":8,"prova":"vista-scivolo"}
+1926.8049 E {"cambia":true,"d":12,"prova":"vista-scivolo"}
+1928.0674 E {"cambia":true,"d":16,"prova":"vista-scivolo"}
+1929.3844 E {"cambia":true,"d":24,"prova":"vista-scivolo"}
+1930.2561 I finita vista in 23.8 s, fotogrammi 85032
+1930.2563 I prova tastiera
+1931.8550 E {"fila":[245.5,264.5,283.5,302.5,322,340.83333333333337,357.66666666666663,375.33333333333326],"posto":[236,82,148.99999999999994,34.333333333333329],"prova":"tastiera-dock"}
+1932.2605 E {"i":0,"ingrandita":0,"prova":"tastiera-dock-tocco"}
+1932.9796 E {"i":1,"ingrandita":1,"prova":"tastiera-dock-tocco"}
+1933.7056 E {"i":2,"ingrandita":2,"prova":"tastiera-dock-tocco"}
+1934.4286 E {"i":3,"ingrandita":3,"prova":"tastiera-dock-tocco"}
+1935.1416 E {"i":4,"ingrandita":4,"prova":"tastiera-dock-tocco"}
+1935.8145 E {"i":5,"ingrandita":5,"prova":"tastiera-dock-tocco"}
+1936.4988 E {"i":6,"ingrandita":6,"prova":"tastiera-dock-tocco"}
+1937.1893 E {"i":7,"ingrandita":7,"prova":"tastiera-dock-tocco"}
+1938.0014 I finita tastiera in 7.7 s, fotogrammi 85292
+1938.0017 I prova reattore
+1939.3974 E {"icone":0,"preso":4,"prova":"reattore","raggio":0,"su":4}
+1940.7734 E {"icone":0,"preso":4,"prova":"reattore","raggio":60,"su":4}
+1942.1512 E {"icone":0,"preso":4,"prova":"reattore","raggio":100,"su":4}
+1943.5505 E {"icone":0,"preso":4,"prova":"reattore","raggio":112,"su":4}
+1944.9476 E {"icone":0,"preso":4,"prova":"reattore","raggio":118,"su":4}
