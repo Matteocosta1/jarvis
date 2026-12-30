@@ -477,7 +477,7 @@ extension ChiamataJarvis: CXProviderDelegate {
 
 // MARK: Impostazioni › CHIAMATE (come il mockup MARK XVI)
 
-/// Le quattro voci (sul server: jarvis_chiamate_voci) e le chiamate in programma.
+/// Le voci (sul server: jarvis_chiamate_voci) e le chiamate in programma.
 @MainActor
 final class VociChiamate: ObservableObject {
     static let condivise = VociChiamate()

@@ -11,4 +11,8 @@ Nati il 30 dicembre 2026 col laboratorio del Workshop. Gratis, su Linux; prima s
 - `disegno/monta.py` — **gli ologrammi disegnati davvero**: ORBITA, FUCINA ed ESPLOSO dal codice dell'app, con un piccolo SwiftUI che scrive SVG, poi le foto in `banco-jarvis/disegno/`. Le scene sono in
   `disegno/main.swift` (codice, prova, correzione, pronta, non finita, da provare, stanotte, modifica, il polso): una scena nuova è una riga.
 
+- `contratto/prova.py` — **il server e l'app dicono la stessa cosa**: `racconta.mjs` fa vivere una giornata di Workshop al server vero (jarvis-app su un Supabase finto: nasce con una correzione, non ci
+  riesce, GitHub fermo, PROVA, CORREGGI, una MODIFICA che va e una che rompe, STANOTTE, una pagina di prima del laboratorio) e `Contratto.swift` legge ogni risposta col codice vero dell'app, scrivendo quello
+  che comparirebbe a schermo. Se un campo cambia nome da una parte sola si vede qui. Sta anche in `tutto.sh`.
+
 Quello che qui NON si vede: la compilazione vera (`[compila]`), i 120 Hz, le dita, i suoni.

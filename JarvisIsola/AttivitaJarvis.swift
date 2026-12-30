@@ -74,6 +74,10 @@ struct ComandoIsola: LiveActivityIntent {
             for v in Activity<AttivitaJarvis>.activities where v.content.state.tipo == "voce" { await v.end(nil, dismissalPolicy: .immediate) }
         }
         await MainActor.run { ComandiIsola.esegui?(a) }
+        // 30 dic: «Nascondi» sull'isola del Workshop la toglie sempre, anche se iOS aveva chiuso JARVIS (dopo: l'app legge da lì il progetto)
+        if a == "nascondi" {
+            for v in Activity<AttivitaJarvis>.activities where v.content.state.tipo == "workshop" { await v.end(nil, dismissalPolicy: .immediate) }
+        }
         return .result()
     }
 }

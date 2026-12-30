@@ -114,7 +114,7 @@ extension OfficinaApp {
     /// qualche secondo chiesto a iOS, se l'app sta uscendo.
     func esco() {
         let compito = CompitoSfondo()
-        compito.id = UIApplication.shared.beginBackgroundTask(withName: "workshop-esco") { MainActor.assumeIsolated { compito.chiudi() } }
+        compito.id = UIApplication.shared.beginBackgroundTask(withName: "workshop-esco") { compito.chiudi() }
         Task {
             _ = await chiamaApp(["azione": "guarda", "su": false], attesa: 8)
             compito.chiudi()
