@@ -1,0 +1,28 @@
+362.3133 I regista partito
+370.5794 E {"angoli":[2.3561944901923448,2.5446900494077322,2.7331856086231197,2.9216811678385071,3.1101767270538945,3.2986722862692819,3.7384952577718527,3.9269908169872401,4.1154863762026279,4.3039819354180153,4.4924774946334027,4.9323004661359739,5.1207960253513614,5.3092915845667488,5.4977871437821362,5.6862827029975236,6.1261056745000948,6.3146012337154822,6.5030967929308696,6.691592352146257,6.8800879113616444,7.0685834705770318,7.476990515543708,7.6654860747590954,7.8539816339744828,8.0424771931898711,8.2309727524052576],"bassa":[10,425,117,150],"chat":[611.5,754],"corona":[-4.8500000000000227,143.16666666666666,402.70000000000016,372],"dock":[209.66666666666666,83,172.33333333333329,34.333333333333329],"fasciaAlta":[359.85000000000008,119.16666666666666,38,105.18465914023201],"fasciaPagine":[0,385,64,230],"fila":[220.66666666666666,242.66666666666666,264.5,286.33333333333331,308.66666666666663,330.33333333333337,350.16666666666663,370.83333333333326],"lato":372,"nomi":["Diario","Confidente","Vitals","Sonno","Cuore","Trainer","Briefing","Meteo","Email","Messaggi","Spesa","Occhi","Cucina","Scanner","Shazam","Foto","Ricordi","Interprete","Browser","Serata","Telefono","LiDAR","Sentinella","Profiler","Wiretap","Satellite","Bea"],"prova":"geometria","schermo":[393,852],"sicura":[59,34],"sottoIcone":117.16666666666666}
+370.9023 I prova cielo-notifica
+379.7835 E {"a-mano":true,"agganciato":"Orione","apertura-ms":2667,"bussola":false,"dalla-frase-ms":1991,"frase":"guarda il cielo","ok":true,"presa":true,"prova":"cielo-apre"}
+379.8165 V [seguito] Orione, Sir. Le tre stelle in fila sono la sua cintura.
+385.7787 E {"fermo-max-ms":121,"fotogrammi":96,"girato":13.800000000000001,"ok":true,"prova":"cielo-notifica"}
+400.9798 E {"acceso":true,"agganciato":"Betelgeuse","davanti":"Occhi","fermo-max-ms":505,"in-pausa":false,"letta-ms":0,"ok":false,"prima":"Betelgeuse","prova":"cielo-notifica-toccata"}
+401.6907 E {"detto":"-","fase":"attesa","ms":695,"ok":true,"presa":true,"prova":"cielo-dopo-la-notifica"}
+401.7067 V [seguito] Ecco Giove, Sir, nel Leone.
+402.2235 E {"atteso-ms":16.670000000000002,"fotogrammi":1096,"fra-uno-e-l-altro-99-ms":64.400000000000006,"fra-uno-e-l-altro-meta-ms":16.670000000000002,"lavoro-99-ms":2.6600000000000001,"lavoro-max-ms":11.369999999999999,"lavoro-meta-ms":0.71999999999999997,"ok":true,"prova":"cielo-lavoro-notifica"}
+403.5022 E {"chiusa-ms":126,"come":"tutto insieme","fermo-ms":126,"ok":true,"prova":"cielo-chiusura","spento-ms":1278}
+403.9237 I finita cielo-notifica in 33.0 s, fotogrammi 1957
+403.9241 I prova cielo-corsa
+405.6669 E {"a-mano":true,"agganciato":"Orione","apertura-ms":576,"bussola":false,"dalla-frase-ms":1165,"frase":"guarda il cielo","ok":true,"presa":true,"prova":"cielo-apre"}
+405.7279 V [seguito] Orione, Sir. Le tre stelle in fila sono la sua cintura.
+410.7794 E {"giu":[479.30000000000001,496.5,531.29999999999995,552.10000000000002,577.89999999999998,581.60000000000002,582.29999999999995],"ok":true,"prova":"cielo-mossa","ripreso":[557,567.89999999999998,573,542.39999999999998,504.89999999999998,486.30000000000001,480.60000000000002,479.30000000000001],"su":[582.29999999999995,569.89999999999998,556.89999999999998,533.20000000000005,508.89999999999998,487.39999999999998,480.80000000000001,479.30000000000001]}
+417.2589 E {"chiuso":582.29999999999995,"ok":true,"prova":"cielo-corsa-riacceso","riaperti":[529.29999999999995,529.29999999999995,529.29999999999995,529.29999999999995],"su":4,"volta":0,"vuoti":0}
+425.2539 E {"chiuso":582.29999999999995,"ok":true,"prova":"cielo-corsa-riacceso","riaperti":[529.29999999999995,529.29999999999995,529.29999999999995,529.29999999999995],"su":4,"volta":1,"vuoti":0}
+433.2106 E {"chiuso":582.29999999999995,"ok":true,"prova":"cielo-corsa-riacceso","riaperti":[529.29999999999995,529.29999999999995,529.29999999999995,529.29999999999995],"su":4,"volta":2,"vuoti":0}
+441.1600 E {"chiuso":582.29999999999995,"ok":true,"prova":"cielo-corsa-riacceso","riaperti":[529.29999999999995,529.29999999999995,529.29999999999995,529.29999999999995],"su":4,"volta":3,"vuoti":0}
+449.1749 E {"chiuso":582.29999999999995,"ok":true,"prova":"cielo-corsa-riacceso","riaperti":[529.29999999999995,529.29999999999995,529.29999999999995,529.29999999999995],"su":4,"volta":4,"vuoti":0}
+457.3641 E {"chiuso":582.29999999999995,"ok":true,"prova":"cielo-corsa-riacceso","riaperti":[529.29999999999995,529.29999999999995,529.29999999999995,529.29999999999995],"su":4,"volta":5,"vuoti":0}
+465.3727 E {"chiuso":582.29999999999995,"ok":true,"prova":"cielo-corsa-riacceso","riaperti":[529.29999999999995,529.29999999999995,529.29999999999995,529.29999999999995],"su":4,"volta":6,"vuoti":0}
+473.3706 E {"chiuso":582.29999999999995,"ok":true,"prova":"cielo-corsa-riacceso","riaperti":[529.29999999999995,529.29999999999995,529.29999999999995,529.29999999999995],"su":4,"volta":7,"vuoti":0}
+473.3785 E {"atteso-ms":16.670000000000002,"fotogrammi":2680,"fra-uno-e-l-altro-99-ms":64.159999999999997,"fra-uno-e-l-altro-meta-ms":16.670000000000002,"lavoro-99-ms":2.5499999999999998,"lavoro-max-ms":9.7799999999999994,"lavoro-meta-ms":0.59999999999999998,"ok":true,"prova":"cielo-lavoro-corsa"}
+474.7207 E {"chiusa-ms":207,"come":"tutto insieme","fermo-ms":207,"ok":true,"prova":"cielo-chiusura","spento-ms":1337}
+475.1240 I finita cielo-corsa in 71.2 s, fotogrammi 4919
+475.1244 I fine
