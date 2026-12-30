@@ -1253,7 +1253,7 @@ async function servi(req: Request): Promise<Response> {
     }
     // 30 dic: mentre JARVIS lavora e lui guarda (l'elenco si rilegge ogni 2 secondi), niente notifiche né telefonate
     for (const x of app) { if (x.lavora && !inLavoro(x)) x.lavora = null; if (x.lavora || x.stato === "costruzione") x.passi = passiLavoro(x.lavora?.cosa ?? "crea", String((x.lavora ?? x).fase ?? ""), String((x.lavora ?? x).passo ?? ""), (x.lavora ?? x).prove); if (x.lavora?.prove) x.lavora.prove = proveCorte(x.lavora.prove); x.prove = proveCorte(x.prove) ?? null; }
-    if (app.some((x) => x.stato === "costruzione" || x.lavora)) await segnaGuarda();
+    if (corpo?.guarda !== false && app.some((x) => x.stato === "costruzione" || x.lavora)) await segnaGuarda();
     return json({ app, automazioni: ((b.data ?? []) as any[]).map(conProssime), mese: m });
   }
 
@@ -1266,6 +1266,8 @@ async function servi(req: Request): Promise<Response> {
       db.from("jarvis_app_dati").select("dati").eq("app", id).maybeSingle(),
     ]);
     for (const k of ["isola", "scheda", "esempio"]) delete (app as any)[k];                 // roba del server
+    if ((app as any).lavora && !inLavoro(app)) (app as any).lavora = null;
+    if ((app as any).lavora) { const l = (app as any).lavora; (app as any).passi = passiLavoro(String(l.cosa ?? ""), String(l.fase ?? ""), String(l.passo ?? ""), l.prove); }
     return json({ app, codice: (v as any).data?.codice ?? null, dati: d.data?.dati ?? {} });
   }
 
@@ -1394,15 +1396,16 @@ async function servi(req: Request): Promise<Response> {
       db.from("jarvis_prove").select("id, lavoro, fine, risposta, motivo").eq("app", id).neq("lavoro", "crea").order("creata", { ascending: false }).limit(1),
     ]);
     if (!a) return json({ errore: "progetto non trovato" }, 404);
-    if ((a as any).stato === "costruzione" || (a as any).lavora) await segnaGuarda();
+    if (corpo?.guarda !== false && ((a as any).stato === "costruzione" || (a as any).lavora)) await segnaGuarda();
     const u = c?.[0] as any, r = u?.fine && secondiDa(u.fine) < 900 ? u.risposta : null;
     if ((a as any).stato === "costruzione" || inLavoro(a)) { const l = (a as any).lavora ?? a; (a as any).passi = passiLavoro(l.cosa ?? "crea", String(l.fase ?? ""), String(l.passo ?? ""), l.prove); }
-    return json({ app: a, esito: r && (r.versione || r.errore) ? { corsa: u.id, lavoro: u.lavoro, ...r, dati: undefined } : null });
+    return json({ app: a, esito: r && (r.versione || r.errore) ? { corsa: u.id, lavoro: u.lavoro, ...r, dati: undefined, da: Math.round(secondiDa(u.fine)) } : null });
   }
+  if (azione === "guarda") { await segnaGuarda(corpo?.su === true); return json({ ok: true }); }      // è uscito dal Workshop (o da JARVIS) mentre lavora
   if (azione === "isola") {
-    // il gettone dell'isola accesa dall'iPhone per questo lavoro (vuoto: l'ha nascosta lui); da qui in poi la aggiorna il server
+    // il gettone dell'isola accesa dall'iPhone per questo lavoro (vuoto: l'ha nascosta lui, col tasto); da qui in poi la aggiorna il server
     const id = String(corpo?.id ?? ""), g = String(corpo?.gettone ?? "").replace(/[^0-9a-f]/gi, "").slice(0, 1200);
-    const { data: a } = await db.from("jarvis_app").update({ isola: g || null }).eq("id", id).select("stato, lavora").maybeSingle();
+    const { data: a } = await db.from("jarvis_app").update({ isola: g || NASCOSTA }).eq("id", id).select("stato, lavora").maybeSingle();
     if (!a) return json({ errore: "progetto non trovato" }, 404);
     if (g) EdgeRuntime.waitUntil(isolaLavoro(id, (a as any).stato === "costruzione" || inLavoro(a) ? undefined : {}));      // già finito mentre il gettone arrivava: dice com'è andata e si chiude
     return json({ ok: true });
@@ -1971,7 +1974,7 @@ async function finisciModifica(a: any, c: any, motivo: string) {
   }
   const { error } = await db.from("jarvis_app").update(riga).eq("id", a.id);
   if (error) throw new Detto("il database non ha salvato la versione nuova");
-  await db.from("jarvis_prove").update({ risposta }).eq("id", c.id);
+  await db.from("jarvis_prove").update({ risposta: { ...risposta, ...(frase ? { frase } : {}) } }).eq("id", c.id);
   if (frase) await dilloFine(a, frase, { modifica: true, fine });
 }
 /// Un'app che non passa le prove non fa partire automazioni: si spengono e la riga dice perché.
@@ -1982,10 +1985,12 @@ async function fermaAutomazioni(app: string, perche: string) {
 
 // ── l'andamento detto a lui: una notifica sola che si aggiorna, e la telefonata a lavoro finito ──
 /// Sta guardando il Workshop? (l'app rilegge l'elenco o lo stato mentre JARVIS lavora): allora vede da sé, niente notifiche né telefonate.
-async function segnaGuarda() { await db.from("jarvis_cache").upsert({ chiave: "workshop_visto", valore: { quando: Date.now() }, aggiornato: adessoIso() }); }
+/// Lui sta guardando il lavoro (la sezione davanti si rilegge ogni 2 secondi); `su` falso: è uscito (azione «guarda»), da qui in poi JARVIS
+/// chiama o avvisa.
+async function segnaGuarda(su = true) { await db.from("jarvis_cache").upsert({ chiave: "workshop_visto", valore: { quando: su ? Date.now() : 0 }, aggiornato: adessoIso() }); }
 async function staGuardando(): Promise<boolean> {
   const { data } = await db.from("jarvis_cache").select("valore").eq("chiave", "workshop_visto").maybeSingle();
-  return Date.now() - Number((data as any)?.valore?.quando ?? 0) < 9000;
+  return Date.now() - Number((data as any)?.valore?.quando ?? 0) < 7000;
 }
 /// La notifica di un progetto: sempre la stessa (si aggiorna al suo posto). `fine`: suona e, toccata, apre il progetto.
 async function notificaLavoro(id: string, testo: string, fine: boolean): Promise<number> {
@@ -2035,10 +2040,13 @@ function contenutoIsola(a: any, fine?: Fine): Record<string, unknown> {
     : fase === "codice" ? ["CODICE", "scrivo il codice"] : passo === "Progetto" ? ["PROGETTO", "preparo le prove"] : ["CAPISCO", "leggo la richiesta"];
   return { tipo: "workshop", riga: `${a.nome} · ${riga}`.slice(0, 160), fase: parola, segno: a.tipo, male: errore || ["ferma", "nonfinita", "daprovare"].includes(fase), passi: errore ? [] : passiLavoro(cosa, fase, passo, p) };
 }
+const NASCOSTA = "nascosta";                                            // l'ha nascosta lui: niente isola né notifiche d'andamento, solo la fine
 async function isolaLavoro(id: string, fine?: Fine) {
   try {
     const leggi = async () => (await db.from("jarvis_app").select("nome, tipo, stato, fase, passo, prove, lavora, isola").eq("id", id).maybeSingle()).data as any, a = await leggi();
     if (!a?.isola) return;
+    const dimentica = () => db.from("jarvis_app").update({ isola: null }).eq("id", id).eq("isola", a.isola);
+    if (a.isola === NASCOSTA) { if (fine) await dimentica(); return; }
     const jwt = await jwtApple(), bundle = Deno.env.get("JARVIS_BUNDLE_ID");
     if (!jwt || !bundle) return;
     const contenuto = contenutoIsola(a, fine), manda = async (evento: "update" | "end") => {
@@ -2049,7 +2057,6 @@ async function isolaLavoro(id: string, fine?: Fine) {
       if (!e.ok && e.motivo === "BadDeviceToken") e = await push("https://api.sandbox.push.apple.com", jwt, a.isola, corpo, testa);
       return e;
     };
-    const dimentica = () => db.from("jarvis_app").update({ isola: null }).eq("id", id).eq("isola", a.isola);
     const e = await manda("update");
     if (!e.ok && /BadDeviceToken|Unregistered|ExpiredToken/.test(e.motivo)) { await dimentica(); return; }
     if (!fine) return;

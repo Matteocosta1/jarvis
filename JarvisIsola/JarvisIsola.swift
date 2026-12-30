@@ -5,7 +5,7 @@ import AppIntents
 
 // MARK: - MARK X · DYNAMIC ISLAND di JARVIS (mockup approvato, build 32), disegnata da iOS fuori dall'app.
 // Compatta: a sinistra la linea (TRAVEL), la freccia con la via (GUIDA), il punto rosso (REC), la nuvola (PIOGGIA) o il reattore (VOCE);
-// a destra in ciano «esca 4′», i metri, il tempo registrato o i minuti alla pioggia.
+// a destra in ciano «esca 4′», i metri, il tempo registrato o i minuti alla pioggia. WORKSHOP (30 dic): il segno del progetto e il passo.
 // Grande (tocco lungo): il numero grande, la riga ciano in maiuscolo, la riga bianca e i due tasti (il secondo rosso).
 // Nella schermata bloccata la stessa cosa della grande. I tasti che aprono JARVIS sono collegamenti (it.discosizer.jarvis://isola/…),
 // gli altri (Pausa, Stop, Ok, Basta avvisi, Ferma guida) li esegue l'app senza aprirsi (ComandoIsola).
@@ -22,6 +22,7 @@ struct IsolaJarvisBundle: WidgetBundle {
 private let ciano = Color(red: 72 / 255, green: 226 / 255, blue: 232 / 255)
 private let rossoTasto = Color(red: 1, green: 138 / 255, blue: 138 / 255)
 private let rossoRec = Color(red: 1, green: 59 / 255, blue: 48 / 255)
+private let arancio = Color(red: 1, green: 159 / 255, blue: 10 / 255)          // #ff9f0a: quello che non passa le prove
 
 private func colore(_ hex: String?) -> Color {
     guard let hex, hex.count == 6, let v = UInt32(hex, radix: 16) else { return Color(red: 200 / 255, green: 0, blue: 26 / 255) }
@@ -52,9 +53,11 @@ struct IsolaJarvisWidget: Widget {
             } minimal: {
                 // 13.9 (27) (il signore, 29 nov: «ATT…» che non va mai via): con un'altra isola accesa iOS mostra JARVIS nel tondino;
                 // la VOCE lì ha il reattore (la parola non ci sta e usciva «ATT…»). Le altre restano come prima.
-                if ctx.state.tipo == "voce" { ReattoreIsola(lato: 22) } else { DestraCompatta(stato: ctx.state) }
+                if ctx.state.tipo == "voce" { ReattoreIsola(lato: 22) }
+                else if ctx.state.tipo == "workshop" { SegnoIsola(stato: ctx.state, lato: 17) }      // il passo non ci sta: il segno
+                else { DestraCompatta(stato: ctx.state) }
             }
-            .widgetURL(comando("apri"))
+            .widgetURL(comando(ctx.state.tipo == "workshop" ? "workshop" : "apri"))
             .keylineTint(ciano)
         }
     }
@@ -84,6 +87,37 @@ private struct ReattoreIsola: View {
             Circle().fill(ciano).frame(width: lato * 0.3, height: lato * 0.3).shadow(color: ciano, radius: lato * 0.12)
         }
         .frame(width: lato, height: lato)
+    }
+}
+
+/// WORKSHOP (30 dic): il segno del progetto (app, sito, negozio…), arancione se qualcosa non passa.
+private struct SegnoIsola: View {
+    let stato: AttivitaJarvis.ContentState
+    let lato: CGFloat
+    var body: some View {
+        DisegnoTipo.percorso(stato.segno ?? "APP", k: lato / 24)
+            .stroke(stato.male == true ? arancio : ciano, style: StrokeStyle(lineWidth: 1.7 * lato / 24, lineCap: .round, lineJoin: .round))
+            .frame(width: lato, height: lato)
+    }
+}
+
+/// WORKSHOP: i passi del lavoro, come nella sezione: fatto, adesso, con prove non passate («10 SU 12», arancione), da fare.
+private struct PassiIsola: View {
+    let passi: [AttivitaJarvis.PassoIsola]
+    var body: some View {
+        HStack(alignment: .top, spacing: 6) {
+            ForEach(passi.indices, id: \.self) { i in uno(passi[i]) }
+        }
+    }
+
+    private func uno(_ p: AttivitaJarvis.PassoIsola) -> some View {
+        let riga: Color = p.s == "fa" ? ciano : p.s == "no" ? arancio : ciano.opacity(p.s == "ok" ? 0.6 : 0.18)
+        let testo: Color = p.s == "fa" ? .white : p.s == "no" ? arancio : p.s == "ok" ? ciano : .white.opacity(0.4)
+        return VStack(alignment: .leading, spacing: 5) {
+            Rectangle().fill(riga).frame(height: 2)
+            Text(p.t).font(.system(size: 8, weight: .bold, design: .monospaced)).foregroundStyle(testo).lineLimit(1).minimumScaleFactor(0.6)
+        }
+        .frame(maxWidth: .infinity, alignment: .leading)
     }
 }
 
@@ -129,6 +163,8 @@ private struct SinistraCompatta: View {
             }
         case "voce":
             ReattoreIsola(lato: 22)
+        case "workshop":
+            SegnoIsola(stato: stato, lato: 19)
         default:
             HStack(spacing: 6) {
                 Text(stato.freccia ?? "↑").font(.system(size: 16, weight: .bold, design: .monospaced)).foregroundStyle(ciano)
@@ -165,6 +201,9 @@ private struct DestraCompatta: View {
                 Text(parolaVoce(stato.fase)).font(.system(size: 12, weight: .bold, design: .monospaced)).foregroundStyle(ciano)
                 if stato.fase == "LA ASCOLTO" || stato.fase == "PARLO" { BarreVoce() }
             }
+        case "workshop":
+            Text(stato.fase ?? "").font(.system(size: 12, weight: .bold, design: .monospaced)).foregroundStyle(stato.male == true ? arancio : ciano)
+                .lineLimit(1).minimumScaleFactor(0.7)
         default:
             Text("\(stato.metri ?? 0) m").font(.system(size: 12, weight: .bold, design: .monospaced)).monospacedDigit().foregroundStyle(ciano)
         }
@@ -175,18 +214,22 @@ private struct DestraCompatta: View {
 private struct Grande: View {
     let stato: AttivitaJarvis.ContentState
     let meta: String
+    /// 30 dic: il Workshop ha una riga in più (i passi) e deve stare nella stessa altezza delle altre (iOS taglia oltre i 160 punti).
+    private var officina: Bool { stato.tipo == "workshop" }
+
     var body: some View {
-        VStack(alignment: .leading, spacing: 8) {
+        VStack(alignment: .leading, spacing: officina ? 7 : 8) {
             HStack(alignment: .center, spacing: 14) {
                 sinistra
-                VStack(alignment: .leading, spacing: 4) {
+                VStack(alignment: .leading, spacing: officina ? 3 : 4) {
                     titolo
-                        .font(.system(size: 11, weight: .bold, design: .monospaced)).tracking(2).foregroundStyle(ciano).lineLimit(1)
-                    Text(stato.riga).font(.system(size: 14)).foregroundStyle(.white).lineLimit(2)
+                        .font(.system(size: 11, weight: .bold, design: .monospaced)).tracking(2).foregroundStyle(officina && stato.male == true ? arancio : ciano).lineLimit(1)
+                    Text(stato.riga).font(.system(size: officina ? 13 : 14)).foregroundStyle(.white).lineLimit(2)
                 }
             }
+            if officina, let p = stato.passi, !p.isEmpty { PassiIsola(passi: p) }
             HStack(spacing: 8) { tasti }
-                .padding(.top, 4)
+                .padding(.top, officina ? 0 : 4)
         }
     }
 
@@ -217,6 +260,11 @@ private struct Grande: View {
             .frame(maxWidth: 120, alignment: .leading)
         case "voce":
             ReattoreIsola(lato: 58)
+        case "workshop":
+            SegnoIsola(stato: stato, lato: 25)
+                .frame(width: 44, height: 44)
+                .background(RoundedRectangle(cornerRadius: 13).fill(ciano.opacity(0.08)))
+                .overlay(RoundedRectangle(cornerRadius: 13).stroke(ciano.opacity(0.4), lineWidth: 1))
         default:
             Text(stato.freccia ?? "↑").font(.system(size: 44, weight: .bold, design: .monospaced)).foregroundStyle(ciano)
         }
@@ -240,6 +288,8 @@ private struct Grande: View {
             Text(stato.esci.map { $0 > Date() } == true ? "RADAR · PIOGGIA IN ARRIVO" : "RADAR · STA PIOVENDO")
         case "voce":
             Text("J.A.R.V.I.S. · \(stato.fase ?? "IN ATTESA")")
+        case "workshop":
+            Text("WORKSHOP · \(stato.fase ?? "")")
         default:
             Text("GUIDA · \((stato.via ?? meta).uppercased()) · \(stato.metri ?? 0) M")
         }
@@ -259,6 +309,9 @@ private struct Grande: View {
         case "voce":
             collegamento("Apri", "apri")
             azione("Fine", "finevoce", rosso: true)
+        case "workshop":
+            collegamento("Apri", "workshop")
+            azione("Nascondi", "nascondi", rosso: true)
         default:
             collegamento("Apri", "guida")
             azione("Ferma guida", "ferma", rosso: true)
@@ -268,7 +321,7 @@ private struct Grande: View {
     private func etichetta(_ t: String, rosso: Bool) -> some View {
         Text(t).font(.system(size: 12, weight: .semibold, design: .monospaced))
             .foregroundStyle(rosso ? rossoTasto : ciano)
-            .frame(maxWidth: .infinity).padding(.vertical, 9)
+            .frame(maxWidth: .infinity).padding(.vertical, officina ? 7 : 9)
             .background(Capsule().fill(rosso ? Color(red: 1, green: 90 / 255, blue: 90 / 255).opacity(0.18) : ciano.opacity(0.16)))
     }
 

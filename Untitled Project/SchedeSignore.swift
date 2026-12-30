@@ -155,6 +155,8 @@ struct TestataScheda: View {
     var riga: AnyView? = nil
     /// 7 nov sera: nella riga di «Chiudi» (BarraSezione): niente margine sotto, nome e sottotitolo su una riga sola.
     var inBarra = false
+    /// Il colore del sottotitolo, se non è quello della sezione (vedi DatiTestata.tintaSotto).
+    var tintaSotto: Color? = nil
     /// 4 nov: la sezione è dietro (MARK XI, invisibile o pagina olografica non davanti): l'arco si ferma, davanti riparte.
     @Environment(\.sezioneDietro) private var dietro
 
@@ -207,7 +209,7 @@ struct TestataScheda: View {
                 // 27 ott (il signore): la scritta sotto il nome arriva dal lato in trasparenza (TestoCodice)
                 TestoCodice(testo: sottotitolo.uppercased())
                     .font(.system(size: marchio ? 10.5 : 9, weight: marchio ? .bold : .semibold, design: .monospaced)).tracking(2)
-                    .foregroundStyle(tinta)   // 27 ott: in Sound (come Studio e Social) la dicitura più marcata, senza bagliore
+                    .foregroundStyle(tintaSotto ?? tinta)   // 27 ott: in Sound (come Studio e Social) la dicitura più marcata, senza bagliore
                 if let riga { riga }
             }
             .padding(.top, riga == nil ? 0 : 2)
@@ -229,6 +231,8 @@ struct DatiTestata {
     var titoloColorato = false
     /// Una riga in più sotto il sottotitolo (Sentinella: l'ora), come nel mockup: la riga in alto si allunga di quella.
     var riga: AnyView? = nil
+    /// 30 dic (Workshop): il sottotitolo di un altro colore («V1 · NON FINITA · 5 SU 7», arancione). Nil: quello della sezione, come sempre.
+    var tintaSotto: Color? = nil
 }
 
 /// 7 nov sera (il signore: «perché non mettiamo le icone e il titolo e sottotitolo della sezione nel frame dove c'è Chiudi, almeno
@@ -259,7 +263,7 @@ struct BarraSezione<Tasti: View>: View {
         HStack(alignment: testata?.riga == nil ? .center : .top, spacing: 0) {
             if let t = testata {
                 TestataScheda(titolo: t.titolo, sottotitolo: t.sottotitolo, icona: t.icona, tinta: t.tinta, marchio: t.marchio,
-                              titoloColorato: t.titoloColorato, riga: t.riga, inBarra: true)
+                              titoloColorato: t.titoloColorato, riga: t.riga, inBarra: true, tintaSotto: t.tintaSotto)
                     .padding(.top, t.riga == nil ? 0 : 2)
                     .padding(.trailing, 12)
             } else {

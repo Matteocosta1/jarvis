@@ -196,7 +196,7 @@ final class Regia {
         "Costi": "aggiorna",
         "EDITH": "controlla(tipo, dato)",
         "Vitals": "periodo(giorni)",
-        "Workshop": "crea(cosa), stanotte(cosa), idee, ora(nome), apri(nome)",   // 15.0 (16): anche prima di averlo mai aperto
+        "Workshop": "crea(cosa), stanotte(cosa), idee, ora(nome), apri(nome), punto(nome), prova(nome), correggi(nome), chiama, non_chiamare",   // 15.0 (16): anche prima di averlo mai aperto; 30 dic: il laboratorio
         "Obiettivi": "novita(nome), apri(nome), crea(cosa), cerca(nome)*",          // 15.0 (35)
     ]
 

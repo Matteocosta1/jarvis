@@ -148,6 +148,11 @@ caso("avvisi: sta guardando", async () => {
   for (let k = 0; k < 200 && m.app(r.app.id).stato === "costruzione"; k++) { await m.chiama({ azione: "elenco" }); await m.aspetta(2000); } await m.finisci();
   uguale("niente notifiche né telefonate", [m.notifiche.length, m.spinte.length], [0, 0]);
 });
+caso("avvisi: esce mentre lavora", async () => {
+  const m = nuovo({ ora: 15, macchina: macchina(() => bene) }); const r = await m.chiama({ azione: "crea", descrizione: "lotti", tipo: "APP", nome: "Magazzino" });
+  for (let k = 0; k < 200 && m.app(r.app.id).stato === "costruzione"; k++) { await m.chiama({ azione: "elenco", ...(k > 3 ? { guarda: false } : {}) }); if (k === 3) await m.chiama({ azione: "guarda", su: false }); await m.aspetta(1500); } await m.finisci();
+  uguale("la sezione dietro si aggiorna ma non conta come guardare: JARVIS chiama", m.spinte.length, 1);
+});
 caso("avvisi: di notte, se il lavoro l'ha lanciato lui", async () => {
   const m = nuovo({ ora: 2, macchina: macchina(() => bene) }); await crea(m); uguale("telefona anche alle 2: è sveglio, l'ha appena chiesto", m.spinte.map((s) => s.detto), ["Sir, Magazzino è pronta: 3 prove su 3."]);
   const n = nuovo({ ora: 2, macchina: macchina(() => bene) }); await n.chiama({ azione: "ch_voce", voce: "workshop", accesa: false }); await crea(n);
@@ -188,7 +193,7 @@ caso("isola: segue il lavoro fino in fondo", async () => {
 });
 caso("isola: nascosta, o col gettone morto", async () => {
   const m = nuovo({ ora: 15, macchina: macchina(() => bene) }), r = await m.chiama({ azione: "crea", descrizione: "lotti", tipo: "APP", nome: "Magazzino" }); await m.chiama({ azione: "isola", id: r.app.id, gettone: "ab12" }); await m.aspetta(500); const prima = m.isole.length;
-  await m.chiama({ azione: "isola", id: r.app.id, gettone: "" }); await m.finisci(); vedi("nascosta: più niente", m.isole.length - prima <= 1, m.isole.length - prima);
+  await m.chiama({ azione: "isola", id: r.app.id, gettone: "" }); await m.finisci(); vedi("nascosta: più niente, nemmeno le notifiche d'andamento; la fine sì", m.isole.length - prima <= 1 && m.notifiche.length === 0 && m.spinte.length === 1 && m.app(r.app.id).isola === null, [m.isole.length - prima, m.notifiche.length, m.spinte.length, m.app(r.app.id).isola]);
   const n = nuovo({ ora: 15, macchina: macchina(() => bene) }); n.morti.add("ab12"); const q = await n.chiama({ azione: "crea", descrizione: "lotti", tipo: "APP", nome: "Magazzino" }); await n.chiama({ azione: "isola", id: q.app.id, gettone: "ab12" }); await n.finisci();
   uguale("morto: si dimentica, il lavoro finisce lo stesso", [n.app(q.app.id).isola, n.app(q.app.id).stato, n.errori], [null, "pronta", []]);
   uguale("un progetto che non c'è", (await n.chiama({ azione: "isola", id: "boh", gettone: "ab" })).stato, 404);

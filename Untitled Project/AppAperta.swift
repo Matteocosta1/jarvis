@@ -5,8 +5,8 @@ import WebKit
 
 // MARK: - APP · L'APP APERTA (15.0 (11), 12 dic 2026, pezzo 3) — `#appF` del mockup MARK XV / «JARVIS App»
 // A schermo pieno sopra la sezione: la riga in alto come tutte le sezioni (anello col segno del tipo, nome, «tipo · vN · kit jarvis»,
-// «Chiudi»), la pagina vera che si usa con le dita (i dati li salva JARVIS: jarvis_app_dati), in basso i cinque tasti VOCE · MODIFICA ·
-// VERSIONI · PUBBLICA · CODICE; ognuno apre il foglio dal basso col velo (`.giu`, `.velo-a`).
+// «Chiudi»), la pagina vera che si usa con le dita (i dati li salva JARVIS: jarvis_app_dati), in basso i sei tasti VOCE · MODIFICA ·
+// PROVE (30 dic, il laboratorio) · VERSIONI · PUBBLICA · CODICE; ognuno apre il foglio dal basso col velo (`.giu`, `.velo-a`).
 // La pagina gira in una WKWebView chiusa: niente rete (Content-Security-Policy, solo immagini), niente salvataggi del browser; i dati
 // entrano come window.JARVIS_DATI e tornano con parent.postMessage({ app, dati }) → il ponte «jarvisApp» → la funzione jarvis-app.
 // 15.0 (15) (strada 1): window.JARVIS (scansiona, excel, web, promemoria) → il ponte «jarvisPonte» → PonteApp.swift.
@@ -55,6 +55,7 @@ nonisolated struct VersioneApp: Identifiable, Equatable {
     var id: Int { numero }
     let numero: Int
     let nota: String
+    var prove: EsitoProve?       // 30 dic: com'è andata alle prove (nil: mai provata)
 }
 
 extension OfficinaApp {
@@ -81,18 +82,9 @@ extension OfficinaApp {
         return (o["risposta"] as? String ?? "Fatto, Sir.", dati, costo)
     }
 
-    /// MODIFICA: la versione nuova (o l'errore, col costo comunque speso).
-    func modifica(_ id: String, richiesta: String) async -> (versione: Int?, testo: String, costo: Double)? {
-        guard let o = await chiamaApp(["azione": "modifica", "id": id, "richiesta": richiesta], attesa: 170) else { return nil }
-        let costo = (o["costo"] as? NSNumber)?.doubleValue ?? 0
-        segnaSpesa(costo)
-        if let e = o["errore"] as? String { return (nil, e, costo) }
-        return ((o["versione"] as? NSNumber)?.intValue, o["fatto"] as? String ?? "fatto", costo)
-    }
-
     func versioni(_ id: String) async -> [VersioneApp] {
         let lista = await chiamaApp(["azione": "versioni", "id": id])?["versioni"] as? [[String: Any]] ?? []
-        return lista.compactMap { d in (d["numero"] as? NSNumber).map { VersioneApp(numero: $0.intValue, nota: d["nota"] as? String ?? "") } }
+        return lista.compactMap { d in (d["numero"] as? NSNumber).map { VersioneApp(numero: $0.intValue, nota: d["nota"] as? String ?? "", prove: EsitoProve(d["prove"])) } }
     }
 
     func torna(_ id: String, numero: Int) async -> Bool {
@@ -112,11 +104,12 @@ extension OfficinaApp {
         return ((o["avvio"] as? [String: Any]).map { AvvioApp($0) }, true)
     }
 
-    /// PUBBLICA: l'indirizzo online o l'errore.
-    func pubblica(_ id: String) async -> (online: String?, errore: String?) {
-        guard let o = await chiamaApp(["azione": "pubblica", "id": id], attesa: 60) else { return (nil, "non raggiungo il workshop") }
-        if let on = o["online"] as? String { return (on, nil) }
-        return (nil, o["errore"] as? String ?? "non è andata")
+    /// PUBBLICA: l'indirizzo online o l'errore. 30 dic: con delle prove non passate la funzione lo dice e aspetta il sì (`conferma`).
+    func pubblica(_ id: String, conferma: Bool) async -> (online: String?, errore: String?, chiede: String?) {
+        guard let o = await chiamaApp(["azione": "pubblica", "id": id, "conferma": conferma], attesa: 60) else { return (nil, "non raggiungo il workshop", nil) }
+        if let on = o["online"] as? String { return (on, nil, nil) }
+        let e = o["errore"] as? String ?? "non è andata"
+        return o["conferma"] as? Bool == true ? (nil, nil, e) : (nil, e, nil)
     }
 }
 
@@ -313,6 +306,9 @@ struct AppAperta: View {
     @State private var richiesta = ""
     @State private var versioni: [VersioneApp] = []
     @State private var chiedePubblica = false
+    // 30 dic · il laboratorio: il sì anche con delle prove non passate, la prova toccata nel foglio PROVE, quello che manca da mettere
+    @State private var pubblicaLoStesso = false
+    @State private var guardata = ""
     @State private var sente = false                 // VOCE: in ascolto
     @State private var detto = ""
     // 15.0 (13) · AVVIA (i programmi): l'ultimo avvio, lo script del registro per la pagina
@@ -336,9 +332,11 @@ struct AppAperta: View {
     private static var tornaDi: UUID?
     @State private var mio = UUID()
 
-    init(progetto: ProgettoApp, chiudi: @escaping () -> Void) {
+    /// 30 dic: `foglio`, aperta già su quel foglio (PROVE, da un tasto del riquadro o dalla FUCINA).
+    init(progetto: ProgettoApp, foglio: String = "", chiudi: @escaping () -> Void) {
         self.chiudi = chiudi
         _app = State(initialValue: progetto)
+        _foglio = State(initialValue: foglio.isEmpty ? nil : foglio)
     }
 
     var body: some View {
@@ -346,7 +344,8 @@ struct AppAperta: View {
             SfondoSezione(tinta: tinta)
             VStack(spacing: 0) {
                 // 15.0 (16): dal progetto si torna al Workshop («‹ Workshop» al posto di «Chiudi», che resta solo sulla pagina Workshop)
-                BarraSezione(testata: DatiTestata(titolo: app.nome, sottotitolo: sottotitolo, icona: "segno:\(app.tipo)", tinta: tinta),
+                BarraSezione(testata: DatiTestata(titolo: app.nome, sottotitolo: sottotitolo, icona: "segno:\(app.tipo)", tinta: tinta,
+                                                   tintaSotto: app.storta && app.lavora == nil ? .arancioLab : nil),
                              tinta: tinta, testo: "Workshop", indietro: true, chiudi: { Suoni.tocco(); dettatura.ferma(); chiudi() })
                 pagina
                     .padding(.horizontal, 12)
@@ -386,6 +385,25 @@ struct AppAperta: View {
             guard !Task.isCancelled, !avvisatoRete else { return }
             avvisatoRete = true
             PonteJarvis.avviso("Non raggiungo il workshop, Sir: l'ultima modifica non è ancora salvata.")
+        }
+        // 30 dic · il laboratorio: mentre JARVIS ci lavora (modifica, prova, correzione) lo stato ogni secondo e mezzo; il foglio si può
+        // chiudere e la versione di prima si usa intanto
+        .task(id: app.lavora != nil) {
+            guard app.lavora != nil else { return }
+            while !Task.isCancelled {
+                try? await Task.sleep(for: .milliseconds(1500))
+                guard !Task.isCancelled else { return }
+                guard let r = await officina.stato(app.id, guarda: !dietro), !Task.isCancelled else { continue }
+                if r.progetto.lavora == nil {
+                    // la frase prima di tutto: se no per un attimo tornerebbe il campo di MODIFICA
+                    if foglio == "modifica" { scriviFine(r.esito, r.progetto) }
+                    app = app.con(r.progetto)
+                    let e = r.esito
+                    Task { await racconta(e) }                 // a parte: l'id di questo compito cambia e lo cancellerebbe a metà
+                    return
+                }
+                app = app.con(r.progetto)
+            }
         }
         // VOCE: la frase finisce quando lui si ferma (1,4 s senza parole nuove), o al tocco sull'onda
         .task(id: sente ? detto : "") {
@@ -459,7 +477,82 @@ struct AppAperta: View {
         scriviRegistro()
     }
 
-    private var sottotitolo: String { "\(app.tipo.lowercased()) · v\(max(1, app.versione))\(app.kit ? " · kit jarvis" : "")" }
+    private var sottotitolo: String {
+        let v = "v\(max(1, app.versione))"
+        if app.lavora != nil { return "\(v) · \(app.passoOra)" }                      // 30 dic: il lavoro in corso, o com'è andata alle prove
+        if app.daProvare { return "\(v) · da provare" }
+        if app.storta, let p = app.prove { return "\(v) · non finita · \(p.ok) su \(p.tot)" }
+        return "\(app.tipo.lowercased()) · \(v)\(app.kit ? " · kit jarvis" : "")"
+    }
+
+    // MARK: 30 dic · il laboratorio
+
+    /// Com'è finita, nel foglio di MODIFICA aperto.
+    private func scriviFine(_ e: EsitoLavoro?, _ a: ProgettoApp) {
+        let costo = e?.costo ?? 0
+        costoFoglio = costo > 0 ? dollariApp(costo) : ""
+        if let e, !e.errore.isEmpty { testoFoglio = "Non ci sono riuscito, Sir: \(e.errore)."; return }
+        var t = "Fatto: \(e?.fatto ?? "fatto"). È la versione \(max(1, a.versione))."
+        if let p = a.prove, p.tot > 0 { t += " \(p.detto)." }
+        testoFoglio = t
+    }
+
+    /// Il lavoro è finito: la versione nuova, se c'è, e la frase di JARVIS nell'avviso in alto, se il foglio era chiuso.
+    private func racconta(_ e: EsitoLavoro?) async {
+        IsolaJarvis.chiudiWorkshop(app.id)
+        // una modifica col dito ancora da salvare va prima sul server: la versione nuova si apre coi dati di adesso
+        if let j = daSalvare, j != salvato {
+            daSalvare = nil
+            datiJSON = j
+            if await officina.salvaDati(app.id, json: j) { salvato = j }
+        }
+        let prima = codice
+        if let l = await officina.leggi(app.id) {
+            app = l.progetto
+            if l.codice != prima {                             // una riprova non cambia il file: la pagina resta com'è
+                codice = l.codice
+                datiJSON = l.dati
+                salvato = l.dati
+                prepara()
+            }
+        }
+        officina.segnaSpesa(e?.costo ?? 0)
+        await officina.aggiorna()
+        guard e?.appena ?? true else { return }                // finito mentre lui era fuori: l'ha già saputo al telefono o da una notifica
+        let male = !(e?.errore.isEmpty ?? true) || app.storta
+        if male { Suoni.errore() } else { Suoni.pronto() }
+        if foglio == "modifica", !testoFoglio.isEmpty {
+            let detto = testoFoglio
+            try? await Task.sleep(for: .milliseconds(male ? 3600 : 2400))
+            if foglio == "modifica", testoFoglio == detto { chiudiFoglio() }
+        } else if foglio != "prove" {
+            let frase = e?.frase ?? ""
+            PonteJarvis.avviso(frase.isEmpty ? FrasiLab.punto(app) : frase)
+        }
+    }
+
+    /// PROVA e CORREGGI, dal foglio PROVE.
+    private func riprova(correggi: Bool) async {
+        guard app.lavora == nil, !lavora else { return }
+        lavora = true
+        let motivo = await officina.riprova(app.id, correggi: correggi)
+        lavora = false
+        if let motivo {
+            testoFoglio = motivo.isEmpty ? "Non raggiungo il workshop, Sir. Riprovi fra poco." : "Non è partita, Sir: \(motivo)."
+            return
+        }
+        testoFoglio = ""
+        guardata = ""
+        seguiLavoro()
+    }
+
+    /// Il lavoro appena partito, come lo sa l'elenco: da qui lo segue questa pagina, e l'isola quando esce.
+    private func seguiLavoro() {
+        guard let p = officina.progetti.first(where: { $0.id == app.id }) else { return }
+        app.lavora = p.lavora
+        app.passi = p.passi
+        IsolaJarvis.workshop(app)
+    }
 
     /// 15.0 (15) · JARVIS.scansiona(): lo scanner a schermo pieno (solo uno alla volta: una seconda chiamata riceve null).
     private func apriScanner(_ fine: @escaping (String?) -> Void) {
@@ -518,14 +611,15 @@ struct AppAperta: View {
     // MARK: il dock
 
     private var dock: some View {
-        HStack(spacing: 6) {
+        HStack(spacing: 5) {
             tastoDock("voce", "VOCE") { IconaDock.mic() }
             tastoDock("modifica", "MODIFICA") { IconaDock.matita() }
+            tastoDock("prove", "PROVE") { IconaDock.provetta() }
             tastoDock("versioni", "VERSIONI") { IconaDock.ore() }
             tastoDock("pubblica", "PUBBLICA") { IconaDock.globo() }
             tastoDock("codice", "CODICE") { IconaDock.codice() }
         }
-        .padding(.top, 10).padding(.horizontal, 12).padding(.bottom, 10)
+        .padding(.top, 10).padding(.horizontal, 10).padding(.bottom, 10)
     }
 
     private func tastoDock(_ k: String, _ testo: String, disegno: () -> Path) -> some View {
@@ -538,9 +632,15 @@ struct AppAperta: View {
                     gc.stroke(forma, with: .color(tinta), style: StrokeStyle(lineWidth: 1.6, lineCap: .round, lineJoin: .round))
                 }
                 .frame(width: 20, height: 20)
-                Text(testo).font(.system(size: 8.5, weight: .semibold, design: .monospaced)).tracking(1).foregroundStyle(tinta).lineLimit(1).minimumScaleFactor(0.7)
+                Text(testo).font(.system(size: 8.5, weight: .semibold, design: .monospaced)).tracking(0.45).foregroundStyle(tinta).lineLimit(1).minimumScaleFactor(0.7)
             }
             .frame(maxWidth: .infinity, minHeight: 52)
+            // 30 dic: il puntino sulla provetta: ciano se passa tutto (respira mentre lavora), arancione se qualcosa non passa
+            .overlay(alignment: .top) {
+                if k == "prove", app.prove != nil || app.lavora != nil || app.storta {
+                    PuntoProve(no: app.storta && app.lavora == nil, respira: app.lavora != nil && !dietro && !riduci).offset(x: 12, y: 7)
+                }
+            }
             .background(tinta.opacity(0.05))
             .clipShape(RoundedRectangle(cornerRadius: 12))
             .overlay(RoundedRectangle(cornerRadius: 12).stroke(Self.bordo, lineWidth: 1))
@@ -554,7 +654,7 @@ struct AppAperta: View {
     private func toccaDock(_ k: String) {
         Suoni.tocco()
         guard !lavora else { return }
-        testoFoglio = ""; costoFoglio = ""; chiedePubblica = false
+        testoFoglio = ""; costoFoglio = ""; chiedePubblica = false; pubblicaLoStesso = false; guardata = ""
         switch k {
         case "voce":
             guard app.kit || app.tipo == "NEGOZIO" else {
@@ -576,8 +676,9 @@ struct AppAperta: View {
                 }
             }
         case "modifica":
-            richiesta = ""
             foglio = k
+            guard app.lavora == nil else { return }            // 30 dic: ci sta già lavorando: i passi, non il campo
+            richiesta = ""
             scrive = true
         case "versioni":
             versioni = []
@@ -591,7 +692,11 @@ struct AppAperta: View {
             else if app.online != nil, app.pubblicataVersione == app.versione { testoFoglio = "" }
             else {
                 chiedePubblica = true
-                testoFoglio = app.online == nil ? "La metto online su GitHub Pages, gratis: la vedrà chiunque abbia il link. Procedo?"
+                // 30 dic: se una prova non passa lo dice prima, e aspetta il suo sì
+                let no = app.prove?.no ?? []
+                pubblicaLoStesso = !no.isEmpty
+                testoFoglio = !no.isEmpty ? FrasiLab.pubblicaLoStesso(no)
+                    : app.online == nil ? "La metto online su GitHub Pages, gratis: la vedrà chiunque abbia il link. Procedo?"
                     : "Online c'è la versione \(app.pubblicataVersione ?? 1), qui è la \(max(1, app.versione)). Aggiorno quella online?"
             }
             foglio = k
@@ -613,6 +718,7 @@ struct AppAperta: View {
             switch foglio ?? "" {
             case "voce": foglioVoce
             case "modifica": foglioModifica
+            case "prove": foglioProve
             case "versioni": foglioVersioni
             case "pubblica": foglioPubblica
             default: foglioCodice
@@ -705,8 +811,11 @@ struct AppAperta: View {
     // MODIFICA: cosa cambiare, Applica, «Fatto: … È la versione N.»
     @ViewBuilder private var foglioModifica: some View {
         titoloFoglio("MODIFICA")
-        if lavora || !testoFoglio.isEmpty {
-            fraseJarvis(lavora ? "Ci lavoro, Sir." : testoFoglio, costo: costoFoglio)
+        if lavora || app.lavora != nil {
+            fraseJarvis("Ci lavoro, Sir.", costo: "stima \(dollariApp(CapisciApp.ritocco))")
+            if app.lavora != nil { PassiLab(passi: app.passi, ferma: dietro) }        // 30 dic: i passi; il foglio si può chiudere
+        } else if !testoFoglio.isEmpty {
+            fraseJarvis(testoFoglio, costo: costoFoglio)
         } else {
             TextField("Es. fondo chiaro, tasti rossi, testi più grandi", text: $richiesta, axis: .vertical)
                 .lineLimit(2...5)
@@ -731,13 +840,110 @@ struct AppAperta: View {
         let r = await officina.modifica(app.id, richiesta: t)
         lavora = false
         guard let r else { testoFoglio = "Non raggiungo il workshop, Sir: la modifica non è partita."; return }
-        costoFoglio = r.costo > 0 ? dollariApp(r.costo) : ""
-        guard let v = r.versione else { testoFoglio = "Non ci sono riuscito, Sir: \(r.testo)."; return }
-        testoFoglio = "Fatto: \(r.testo). È la versione \(v)."
-        await carica()
-        await officina.aggiorna()
-        try? await Task.sleep(for: .milliseconds(1800))
-        if foglio == "modifica" { chiudiFoglio() }
+        switch r {
+        case .lavora:
+            seguiLavoro()                                      // 30 dic: va avanti sul server, coi passi; la fine la dice `racconta`
+        case .no(let motivo, let costo):
+            costoFoglio = costo > 0 ? dollariApp(costo) : ""
+            testoFoglio = "Non ci sono riuscito, Sir: \(motivo)."
+        case .fatta(let v, let fatto, let costo):
+            costoFoglio = costo > 0 ? dollariApp(costo) : ""
+            testoFoglio = "Fatto: \(fatto). È la versione \(v)."
+            await carica()
+            await officina.aggiorna()
+            try? await Task.sleep(for: .milliseconds(1800))
+            if foglio == "modifica" { chiudiFoglio() }
+        }
+    }
+
+    // PROVE (30 dic): prima quello che non va, con la frase; poi quello che passa (toccato, dice cosa guarda) e quello che manca
+    @ViewBuilder private var foglioProve: some View {
+        let l: LavoroInCorso? = app.lavora
+        let p: EsitoProve? = l == nil ? app.prove : l?.prove
+        HStack(alignment: .firstTextBaseline) {
+            titoloFoglio("PROVE")
+            Spacer(minLength: 8)
+            if let p, p.tot > 0 {
+                Text("\(p.ok) SU \(p.tot)").font(.system(size: 11, weight: .bold, design: .monospaced)).tracking(1)
+                    .foregroundStyle(p.tutte ? ColoriHUD.chiaro : Color.arancioLab)
+            }
+        }
+        if !testoFoglio.isEmpty { fraseJarvis(testoFoglio) }
+        if let l {
+            fraseJarvis(l.cosa == "riprova" ? "La provo, Sir." : l.cosa == "correggi" ? "La correggo, Sir." : "La sto cambiando, Sir.",
+                        costo: l.cosa == "correggi" ? "stima \(dollariApp(CapisciApp.ritocco))" : "")
+            PassiLab(passi: app.passi, ferma: dietro)
+        } else if let p, p.tot > 0 {
+            HStack(spacing: 10) {
+                numero("GIRI", "\(p.giri)")
+                numero("TEMPO", p.secondi >= 100 ? "\(Int((Double(p.secondi) / 60).rounded())) min" : "\(p.secondi) s")
+                numero("COSTO", dollariApp(p.costo))
+            }
+        } else if testoFoglio.isEmpty {
+            let motivo = app.prove?.motivo ?? ""
+            fraseJarvis(motivo.isEmpty ? "Non l'ho ancora provata, Sir." : "Non l'ho ancora provata, Sir: \(motivo).")
+        }
+        if let p, p.tot > 0 {
+            AltoQuantoServe(massimo: 300, quanto: 1) {
+                ScrollView {
+                    VStack(alignment: .leading, spacing: 12) {
+                        if !p.no.isEmpty { VStack(spacing: 0) { ForEach(p.no) { RigaNonPassa(prova: $0) } } }
+                        ProvePassate(prove: p.elenco, guardata: $guardata)
+                        if l == nil, !p.manca.isEmpty { rigaManca(p.manca) }
+                    }
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                }
+                .scrollBounceBehavior(.basedOnSize)
+            }
+        }
+        if l == nil {
+            HStack(spacing: 8) {
+                TastoComando(testo: "Prova", attivo: !lavora) { Suoni.tocco(); Task { await riprova(correggi: false) } }
+                if let p, !p.no.isEmpty { TastoComando(testo: "Correggi", attivo: !lavora) { Suoni.tocco(); Task { await riprova(correggi: true) } } }
+            }
+        }
+    }
+
+    private func numero(_ titolo: String, _ valore: String) -> some View {
+        VStack(alignment: .leading, spacing: 6) {
+            Text(titolo).font(.system(size: 9.5, weight: .bold, design: .monospaced)).tracking(2).foregroundStyle(tinta).lineLimit(1).minimumScaleFactor(0.8)
+            Text(valore).font(.system(size: 17, weight: .bold, design: .monospaced)).tracking(-0.5).foregroundStyle(ColoriHUD.chiaro)
+                .shadow(color: tinta.opacity(0.35), radius: 6).lineLimit(1).minimumScaleFactor(0.6)
+        }
+        .padding(.top, 9).padding(.horizontal, 12).padding(.bottom, 10)
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .background(LinearGradient(colors: [tinta.opacity(0.08), tinta.opacity(0.012)], startPoint: .top, endPoint: .bottom))
+        .clipShape(RoundedRectangle(cornerRadius: 14))
+        .overlay(RoundedRectangle(cornerRadius: 14).stroke(Self.bordo, lineWidth: 1))
+        .accessibilityElement(children: .combine)
+    }
+
+    /// «la mail», «il telefono».
+    private static func conArticolo(_ cosa: String) -> String {
+        let femminile = cosa.hasPrefix("mail") || cosa.hasPrefix("via") || cosa.hasPrefix("password")
+        return (femminile ? "la " : "il ") + cosa
+    }
+
+    /// Quello che JARVIS non ha inventato («mail», «telefono»): METTI apre MODIFICA già scritta, manca solo il dato.
+    private func rigaManca(_ cose: [String]) -> some View {
+        HStack(spacing: 10) {
+            Text("Manca").font(.system(size: 13, weight: .medium, design: .monospaced)).foregroundStyle(ColoriHUD.chiaro)
+            Text(Battute.elenco(cose)).font(.system(size: 13, weight: .semibold)).foregroundStyle(ColoriHUD.chiaro).lineLimit(2)
+            Spacer(minLength: 6)
+            Button {
+                Suoni.tocco()
+                testoFoglio = ""; costoFoglio = ""
+                richiesta = "Metti \(Battute.elenco(cose.map(Self.conArticolo))): "
+                foglio = "modifica"
+                scrive = true
+            } label: {
+                Text("METTI").font(.system(size: 10, weight: .bold, design: .monospaced)).tracking(1.4).foregroundStyle(tinta)
+                    .frame(minWidth: 52, minHeight: 30).padding(.horizontal, 12)
+                    .overlay(Capsule().stroke(tinta, lineWidth: 1)).contentShape(Capsule())
+            }
+            .buttonStyle(StileStark())
+        }
+        .padding(.vertical, 8)
     }
 
     // VERSIONI: dalla più nuova; QUESTA o TORNA
@@ -752,8 +958,12 @@ struct AppAperta: View {
                     ForEach(versioni) { v in
                         HStack(spacing: 10) {
                             Text("v\(v.numero)").font(.system(size: 13, weight: .medium, design: .monospaced)).foregroundStyle(ColoriHUD.chiaro)
-                            Text(v.nota).font(.system(size: 11)).foregroundStyle(Color.tenue).lineLimit(1)
+                            Text(v.nota).font(.system(size: 12)).foregroundStyle(Color.tenue).lineLimit(1)
                             Spacer(minLength: 6)
+                            if let p = v.prove, p.tot > 0 {                        // 30 dic: com'è andata alle prove
+                                Text("\(p.ok) SU \(p.tot)").font(.system(size: 10, weight: .bold, design: .monospaced)).tracking(0.8)
+                                    .foregroundStyle(p.tutte ? OP.c(0.7) : Color.arancioLab).fixedSize()
+                            }
                             if v.numero == app.versione {
                                 Text("QUESTA").font(.system(size: 10, weight: .bold, design: .monospaced)).tracking(1.4).foregroundStyle(tinta)
                             } else {
@@ -776,7 +986,7 @@ struct AppAperta: View {
     }
 
     private func torna(_ numero: Int) async {
-        guard !lavora else { return }
+        guard !lavora, app.lavora == nil else { return }
         lavora = true
         let ok = await officina.torna(app.id, numero: numero)
         lavora = false
@@ -792,7 +1002,14 @@ struct AppAperta: View {
 
     // PUBBLICA: GitHub Pages (gratis), col sì
     @ViewBuilder private var foglioPubblica: some View {
-        titoloFoglio("PUBBLICA")
+        HStack(alignment: .firstTextBaseline) {
+            titoloFoglio("PUBBLICA")
+            Spacer(minLength: 8)
+            // 30 dic: messa online, il server rilegge la pagina e guarda che sia quella giusta
+            if app.online != nil, !chiedePubblica, !lavora, testoFoglio.isEmpty {
+                Text(app.onlineControllata ? "CONTROLLATA" : "CONTROLLO").font(.system(size: 11, weight: .bold, design: .monospaced)).tracking(1).foregroundStyle(tinta)
+            }
+        }
         if let on = app.online, !chiedePubblica, !lavora, testoFoglio.isEmpty {
             (Text("Online: ").font(.system(size: 14)).foregroundStyle(ColoriHUD.chiaro) + Text(on).font(.system(size: 14)).foregroundStyle(tinta))
                 .textSelection(.enabled)
@@ -814,15 +1031,31 @@ struct AppAperta: View {
         guard !lavora else { return }                 // 13 dic (debug): un doppio tocco su Sì non pubblica due volte
         chiedePubblica = false
         lavora = true
-        let r = await officina.pubblica(app.id)
+        let r = await officina.pubblica(app.id, conferma: pubblicaLoStesso)
         lavora = false
-        if let on = r.online {
+        if let domanda = r.chiede {                            // le prove sono cambiate intanto: lo dice il server, e aspetta il sì
+            testoFoglio = "\(FrasiLab.frase(domanda)) La metto online lo stesso, Sir?"
+            pubblicaLoStesso = true
+            chiedePubblica = true
+        } else if let on = r.online {
             app.online = on
             app.pubblicataVersione = app.versione
+            app.onlineControllata = false
             testoFoglio = ""
             await officina.aggiorna()
+            await aspettaControllo()
         } else {
             testoFoglio = "Non l'ho pubblicata, Sir: \(r.errore ?? "non è andata")."
+        }
+    }
+
+    /// 30 dic: online, il server rilegge la pagina e la confronta (di solito meno di un minuto): appena torna, CONTROLLATA.
+    private func aspettaControllo() async {
+        for _ in 0..<30 {
+            try? await Task.sleep(for: .seconds(4))
+            guard foglio == "pubblica" else { return }
+            await officina.aggiorna()
+            if officina.progetti.first(where: { $0.id == app.id })?.onlineControllata == true { app.onlineControllata = true; return }
         }
     }
 
@@ -837,6 +1070,22 @@ struct AppAperta: View {
                 .textSelection(.enabled)
         }
         .frame(maxHeight: 300)
+    }
+}
+
+/// Il puntino sulla provetta di PROVE (`.lab-punto`): respira mentre JARVIS lavora.
+private struct PuntoProve: View {
+    let no: Bool
+    let respira: Bool
+    var body: some View {
+        let colore = no ? Color.arancioLab : Color.ciano
+        TimelineView(.animation(minimumInterval: nil, paused: !respira)) { t in
+            let f = respira ? (1 + cos(t.date.timeIntervalSinceReferenceDate.truncatingRemainder(dividingBy: 1.1) / 1.1 * 2 * .pi)) / 2 : 1
+            Circle().fill(colore).frame(width: 6, height: 6).shadow(color: colore, radius: 4).opacity(0.35 + 0.65 * f)
+        }
+        .frame(width: 6, height: 6)
+        .allowsHitTesting(false)
+        .accessibilityHidden(true)
     }
 }
 
@@ -869,6 +1118,18 @@ enum IconaDock {
         p.move(to: CGPoint(x: 4, y: 20)); p.addLine(to: CGPoint(x: 5, y: 16)); p.addLine(to: CGPoint(x: 16, y: 5))
         p.addLine(to: CGPoint(x: 19, y: 8)); p.addLine(to: CGPoint(x: 8, y: 19)); p.closeSubpath()
         p.move(to: CGPoint(x: 14, y: 7)); p.addLine(to: CGPoint(x: 17, y: 10))
+        return p
+    }
+    /// 30 dic · PROVE: la provetta (`IC.prove` del mockup).
+    static func provetta() -> Path {
+        var p = Path()
+        p.move(to: CGPoint(x: 9.5, y: 3.5)); p.addLine(to: CGPoint(x: 14.5, y: 3.5))
+        p.move(to: CGPoint(x: 10.5, y: 3.5)); p.addLine(to: CGPoint(x: 10.5, y: 9.5)); p.addLine(to: CGPoint(x: 5.4, y: 18))
+        p.addCurve(to: CGPoint(x: 6.9, y: 20.5), control1: CGPoint(x: 4.75, y: 19.1), control2: CGPoint(x: 5.6, y: 20.5))
+        p.addLine(to: CGPoint(x: 17.1, y: 20.5))
+        p.addCurve(to: CGPoint(x: 18.6, y: 18), control1: CGPoint(x: 18.4, y: 20.5), control2: CGPoint(x: 19.25, y: 19.1))
+        p.addLine(to: CGPoint(x: 13.5, y: 9.5)); p.addLine(to: CGPoint(x: 13.5, y: 3.5))
+        p.move(to: CGPoint(x: 8, y: 14.6)); p.addLine(to: CGPoint(x: 16, y: 14.6))
         return p
     }
     static func ore() -> Path {

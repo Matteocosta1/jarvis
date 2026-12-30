@@ -159,7 +159,7 @@ private extension PannelloCieloVivo.Foglio {
 
 /// Quello che si apre e si chiude: alto quanto serve, al massimo `massimo`, anche se intorno c'è poco posto. `quanto` va da 0 (chiuso) a 1 (aperto) con
 /// l'animazione. Il contenuto resta montato: aprendo e chiudendo di corsa non si perde per strada (29 dic, trovato dal robot: il tasto acceso e sotto niente).
-nonisolated private struct AltoQuantoServe: Layout {
+nonisolated struct AltoQuantoServe: Layout {
     var massimo: CGFloat
     var quanto: CGFloat
     var animatableData: CGFloat {

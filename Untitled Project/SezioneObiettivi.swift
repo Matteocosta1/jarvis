@@ -1079,7 +1079,7 @@ private struct PassoGiro: View {
 }
 
 /// La REGOLA in pillole: cosa cerca, il numero, le altre condizioni, l'orario (come `.ob-regole`).
-private struct RegoleObiettivo: View {
+struct RegoleObiettivo: View {
     let voci: [String]
     let tinta: Color
     var body: some View {
@@ -1097,7 +1097,7 @@ private struct RegoleObiettivo: View {
 }
 
 /// Le pillole che vanno a capo (flex-wrap del mockup).
-private struct FlussoObiettivi: Layout {
+struct FlussoObiettivi: Layout {
     let spazio: CGFloat
 
     func sizeThatFits(proposal: ProposedViewSize, subviews: Subviews, cache: inout ()) -> CGSize {

@@ -29,9 +29,10 @@ nonisolated struct DatiChiamata: Sendable {
     let detto: String
     let titolo: String
     let testo: String
-    let azione: String        // il tocco della notifica: leggi, briefing, radar, bea_sos
+    let azione: String        // il tocco della notifica: leggi, briefing, radar, bea_sos, app
     let notificaGia: Bool     // Bea: la notifica è già partita dal server
     let obiettivo: Int
+    let app: String           // 30 dic · un lavoro del Workshop finito: il progetto da aprire a fine telefonata
     let lat: Double?
     let lon: Double?
     let prova: Bool
@@ -48,6 +49,7 @@ nonisolated struct DatiChiamata: Sendable {
         azione = c["azione"] as? String ?? "leggi"
         notificaGia = c["notifica_gia"] as? Bool ?? false
         obiettivo = (x["jarvis_obiettivo"] as? NSNumber)?.intValue ?? 0
+        app = x["jarvis_app"] as? String ?? ""
         lat = (x["lat"] as? NSNumber)?.doubleValue
         lon = (x["lon"] as? NSNumber)?.doubleValue
         prova = x["prova"] as? Bool ?? false
@@ -58,6 +60,7 @@ nonisolated struct DatiChiamata: Sendable {
     var infoNotifica: [AnyHashable: Any] {
         var i: [AnyHashable: Any] = ["jarvis_azione": azione, "jarvis_testo": testo]
         if obiettivo > 0 { i["jarvis_obiettivo"] = obiettivo }
+        if !app.isEmpty { i["jarvis_app"] = app }
         if let lat, let lon { i["lat"] = lat; i["lon"] = lon }
         if azione == "bea_sos" { i["prova"] = prova; i["sos_id"] = sosId }
         return i
@@ -341,6 +344,9 @@ final class ChiamataJarvis: NSObject {
         else if d.obiettivo > 0 {
             RegistroObiettivi.condiviso.daAprire = d.obiettivo
             Comandi.condiviso.richiesta = .obiettivo("")         // vuoto: la pagina e basta (l'ha già sentita al telefono)
+        } else if d.azione == "app", !d.app.isEmpty {
+            OfficinaApp.condivisa.daAprire = d.app               // 30 dic · «Sir, Magazzino è pronta»: si apre, come toccando la notifica
+            Comandi.condiviso.richiesta = .app
         }
         apriBeaDopo(detta: true)
     }
@@ -478,10 +484,15 @@ final class VociChiamate: ObservableObject {
 
     struct Voce: Identifiable { let id: String; let nome: String }
 
-    static let elenco: [Voce] = [Voce(id: "briefing", nome: "Briefing del mattino"), Voce(id: "bea", nome: "Tocco d'aiuto di Bea"),
-                                 Voce(id: "obiettivi", nome: "Buone nuove degli Obiettivi"), Voce(id: "pioggia", nome: "Pioggia prima di uscire")]
+    /// 30 dic · il Workshop: la telefonata a lavoro finito (anche in Impostazioni) e la notifica con l'andamento (solo nel suo pannello AVVISI).
+    static let workshop = "workshop"
+    static let workshopAvvisi = "workshop_avvisi"
 
-    @Published private(set) var accese: [String: Bool] = ["briefing": true, "bea": true, "obiettivi": true, "pioggia": true]
+    static let elenco: [Voce] = [Voce(id: "briefing", nome: "Briefing del mattino"), Voce(id: "bea", nome: "Tocco d'aiuto di Bea"),
+                                 Voce(id: "obiettivi", nome: "Buone nuove degli Obiettivi"), Voce(id: "pioggia", nome: "Pioggia prima di uscire"),
+                                 Voce(id: workshop, nome: "Lavori del Workshop")]
+
+    @Published private(set) var accese: [String: Bool] = ["briefing": true, "bea": true, "obiettivi": true, "pioggia": true, "workshop": true, "workshop_avvisi": true]
     @Published private(set) var programmate: [ComandoChiamata.InProgramma] = []
     /// 25 dic (debug): le chiamate in programma sono arrivate almeno una volta. Senza rete il pannello diceva «nessuna» senza saperlo.
     @Published private(set) var lette = false

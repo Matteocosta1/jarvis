@@ -1,4 +1,5 @@
 import Foundation
+import SwiftUI
 import ActivityKit
 import AppIntents
 
@@ -11,7 +12,7 @@ import AppIntents
 
 nonisolated struct AttivitaJarvis: ActivityAttributes {
     nonisolated struct ContentState: Codable, Hashable, Sendable {
-        /// "travel", "guida", "rec", "pioggia" o "voce".
+        /// "travel", "guida", "rec", "pioggia", "voce" o "workshop".
         var tipo: String
         /// TRAVEL: quando uscire. PIOGGIA: quando comincia (il conto alla rovescia lo fa iOS, anche ad app chiusa).
         var esci: Date?
@@ -32,8 +33,18 @@ nonisolated struct AttivitaJarvis: ActivityAttributes {
         /// VOCE (12 nov, #16): la fase del dialogo fuori dall'app, come la scritta sotto il reattore («LA ASCOLTO», «ELABORO»,
         /// «PARLO», «IN ATTESA»). La riga è quello che sente o quello che risponde.
         var fase: String? = nil
+        /// WORKSHOP (30 dic): l'andamento di un lavoro, scritto dal server a ogni passo anche ad app chiusa (jarvis-app, `contenutoIsola`):
+        /// la fase è la parola dell'isola stretta («CODICE», «10 SU 12», «PRONTA»), la riga «Magazzino · scrivo il codice», il segno il tipo
+        /// del progetto, `male` se qualcosa non passa (arancione), i passi con «ok», «fa», «no» o vuoto.
+        var segno: String? = nil
+        var male: Bool? = nil
+        var passi: [PassoIsola]? = nil
     }
-    /// Dove va: il luogo di SATELLITE (TRAVEL, GUIDA); «Wiretap» o «Radar» per le altre.
+    nonisolated struct PassoIsola: Codable, Hashable, Sendable {
+        var t: String
+        var s: String
+    }
+    /// Dove va: il luogo di SATELLITE (TRAVEL, GUIDA); «Wiretap» o «Radar» per le altre; WORKSHOP: l'id del progetto.
     var meta: String
 }
 
@@ -118,5 +129,45 @@ nonisolated enum ErroreAscoltoFuori: Error, CustomLocalizedStringResourceConvert
         case .chiuso: return "Apra JARVIS una volta, Sir: poi la ascolto anche da bloccato."
         case .microfono: return "Il microfono di JARVIS è spento, Sir: lo riaccenda toccando il reattore."
         }
+    }
+}
+
+/// 30 dic (era in SezioneApp.swift, uguale): il segno di un tipo (APP, SITO, NEGOZIO, PORTFOLIO, PROGRAMMA, AUTOMAZIONE), come `SEGNO` del
+/// mockup, su un quadro di 24. Qui perché lo disegnano sia l'app (righe, CREA, testata) sia l'isola del Workshop.
+nonisolated enum DisegnoTipo {
+    static func percorso(_ tipo: String, k: CGFloat, dx: CGFloat = 0, dy: CGFloat = 0) -> Path {
+        func p(_ x: CGFloat, _ y: CGFloat) -> CGPoint { CGPoint(x: dx + x * k, y: dy + y * k) }
+        func spezzata(_ v: [(CGFloat, CGFloat)], chiusa: Bool = false) -> Path {
+            var q = Path()
+            q.move(to: p(v[0].0, v[0].1))
+            for (x, y) in v.dropFirst() { q.addLine(to: p(x, y)) }
+            if chiusa { q.closeSubpath() }
+            return q
+        }
+        var d = Path()
+        switch tipo {
+        case "SITO":
+            d.addEllipse(in: CGRect(x: dx + 3.5 * k, y: dy + 3.5 * k, width: 17 * k, height: 17 * k))
+            d.move(to: p(3.5, 12)); d.addLine(to: p(20.5, 12))
+            d.move(to: p(12, 3.5)); d.addCurve(to: p(12, 20.5), control1: p(14.6, 6.1), control2: p(14.6, 17.9))
+            d.move(to: p(12, 3.5)); d.addCurve(to: p(12, 20.5), control1: p(9.4, 6.1), control2: p(9.4, 17.9))
+        case "NEGOZIO":
+            d.addPath(spezzata([(5, 8), (19, 8), (17.8, 20), (6.2, 20)], chiusa: true))
+            d.move(to: p(9, 8))
+            d.addArc(center: p(12, 8), radius: 3 * k, startAngle: .radians(.pi), endAngle: .radians(2 * .pi), clockwise: false)
+        case "PORTFOLIO":
+            d.addRoundedRect(in: CGRect(x: dx + 3.5 * k, y: dy + 5 * k, width: 17 * k, height: 14 * k), cornerSize: CGSize(width: 1.5 * k, height: 1.5 * k))
+            d.addPath(spezzata([(6, 16), (10, 11), (13, 14), (15, 12), (18, 16)]))
+        case "PROGRAMMA":
+            d.addPath(spezzata([(9, 8), (5, 12), (9, 16)]))
+            d.addPath(spezzata([(15, 8), (19, 12), (15, 16)]))
+        case "AUTOMAZIONE":
+            d.addPath(spezzata([(13, 3), (5, 13.5), (11, 13.5), (10, 21), (18, 10.5), (12, 10.5)], chiusa: true))
+        default:   // APP: quattro quadrati
+            for (x, y) in [(4.5, 4.5), (13.5, 4.5), (4.5, 13.5), (13.5, 13.5)] as [(CGFloat, CGFloat)] {
+                d.addRect(CGRect(x: dx + x * k, y: dy + y * k, width: 6 * k, height: 6 * k))
+            }
+        }
+        return d
     }
 }
