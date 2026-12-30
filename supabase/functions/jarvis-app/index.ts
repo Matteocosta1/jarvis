@@ -820,6 +820,11 @@ function passiValidi(v: unknown, ids: Map<string, string>): any[] {
   return fuori;
 }
 
+/// Le prossime tre volte di un'automazione accesa, pronte da scrivere (gli orari li sa solo il server).
+function conProssime(x: any): any {
+  if (x?.accesa && x.regola) { let t = new Date(); x.prossime = [0, 1, 2].map(() => quandoRoma(t = prossimaDa(x.regola, t), { ...x.regola, ogni: x.regola.ogni === "ora" ? "giorno" : x.regola.ogni })); }
+  return x;
+}
 /// Una frase in un'automazione: l'orario dal codice, i passi dal modello veloce (circa 0,001 $). Se serve un programma, lo costruisce.
 /// 30 dic: prima di accenderla si fa un giro di prova (`provaAutomazione`); se qualcosa non va si corregge, e se non basta resta spenta.
 async function creaAutomazione(frase: string, nomeDato: string | null) {
@@ -888,7 +893,7 @@ ${elenco}`;
     prossima: prossima.toISOString(), costo, prove, ...(buona ? {} : { esito: `spenta: ${perche}`.slice(0, 300) }) }).select("*").single();
   if (error) { console.error("jarvis-app automazione", error.message); return { errore: "il database non ha salvato l'automazione", stato: 500, costo }; }
   if (!buona) return { errore: `L'ho scritta ma resta spenta, Sir: ${perche}.`, stato: 422, costo, automazione: a };
-  return { automazione: a, detta: o.detta, prima: quandoRoma(prossima, o.regola), costo, programma, prove };
+  return { automazione: conProssime(a), detta: o.detta, prima: quandoRoma(prossima, o.regola), costo, programma, prove };
 }
 
 const impronta = async (t: string) => Array.from(new Uint8Array(await crypto.subtle.digest("SHA-256", new TextEncoder().encode(t))))
@@ -1134,12 +1139,10 @@ async function avviaProgramma(id: string, automazione: number | null): Promise<{
   const { data: v, error } = await db.from("jarvis_avvii").insert({ app: id, automazione, token }).select("id, app, stato, log, creato").single();
   if (error) { console.error("jarvis-app avvia", id, error.message); return { errore: "il database non ha segnato l'avvio", stato: 500 }; }
   const corpo = { avvio: v.id, token, indirizzo: QUI };
-  // 30 dic: un evento al posto di un file scritto nel repository (due commit in meno a ogni avvio). «veloce»: la macchina delle prove, solo
-  // se lo avvia lui e se l'ha scelta (0,006 $ al minuto invece di 0,002, dentro i 12 $ inclusi); le automazioni restano su quella leggera
-  const veloce = automazione === null && (await regoleProve())?.avvia_veloce === true;
+  // 30 dic: un evento al posto di un file scritto nel repository (due commit in meno a ogni avvio): dal tocco alla fine 16 secondi (erano 35-50)
   const w = await fetch(`https://api.github.com/repos/${PROGRAMMI}/dispatches`, {
     method: "POST", headers: { ...GH_H, "content-type": "application/json" },
-    body: JSON.stringify({ event_type: "avvia", client_payload: { ...corpo, nome: p.a.nome, veloce } }),
+    body: JSON.stringify({ event_type: "avvia", client_payload: { ...corpo, nome: p.a.nome } }),
   });
   if (!w.ok) {
     const motivo = w.status === 404 || w.status === 403 ? "la chiave di GitHub non vede il repository jarvis-programmi" : `GitHub risponde ${w.status}`;
@@ -1251,7 +1254,7 @@ async function servi(req: Request): Promise<Response> {
     // 30 dic: mentre JARVIS lavora e lui guarda (l'elenco si rilegge ogni 2 secondi), niente notifiche né telefonate
     for (const x of app) { if (x.lavora && !inLavoro(x)) x.lavora = null; if (x.lavora || x.stato === "costruzione") x.passi = passiLavoro(x.lavora?.cosa ?? "crea", String((x.lavora ?? x).fase ?? ""), String((x.lavora ?? x).passo ?? ""), (x.lavora ?? x).prove); if (x.lavora?.prove) x.lavora.prove = proveCorte(x.lavora.prove); x.prove = proveCorte(x.prove) ?? null; }
     if (app.some((x) => x.stato === "costruzione" || x.lavora)) await segnaGuarda();
-    return json({ app, automazioni: b.data ?? [], mese: m });
+    return json({ app, automazioni: ((b.data ?? []) as any[]).map(conProssime), mese: m });
   }
 
   if (azione === "leggi") {
@@ -1275,7 +1278,7 @@ async function servi(req: Request): Promise<Response> {
     if (corpo?.tipo === "AUTOMAZIONE" || auto?.tipo === "AUTOMAZIONE") {
       const r: any = await creaAutomazione(descrizione, auto ? null : (typeof corpo?.nome === "string" ? corpo.nome : null));
       // 422: la frase di JARVIS col motivo («Non vedo la sua posta da qui, Sir…»), da mostrare così com'è
-      if ("errore" in r) return json({ errore: r.errore, ...(r.stato === 422 ? { frase: r.errore } : {}), costo: r.costo }, r.stato);
+      if ("errore" in r) return json({ errore: r.errore, ...(r.stato === 422 ? { frase: r.errore } : {}), costo: r.costo, ...(r.automazione ? { spenta: r.automazione } : {}) }, r.stato);
       return json(r);
     }
     if (auto) {
@@ -1416,13 +1419,13 @@ async function servi(req: Request): Promise<Response> {
   if (azione === "auto_accendi") {
     // la leva della riga: accesa riparte dalla prossima volta da adesso; spenta resta ferma
     const id = Number(corpo?.id), accesa = corpo?.accesa === true;
-    const { data: a } = await db.from("jarvis_automazioni").select("id, frase, regola").eq("id", id).maybeSingle();
+    const { data: a } = await db.from("jarvis_automazioni").select("id, frase, regola, esito").eq("id", id).maybeSingle();
     if (!a) return json({ errore: "automazione non trovata" }, 404);
     const r: Regola = (a as any).regola ?? regolaDi(String((a as any).frase)).regola;
-    const { data, error } = await db.from("jarvis_automazioni").update({ accesa, ...(accesa ? { prossima: prossimaDa(r).toISOString(), guasti: 0 } : {}) })
+    const { data, error } = await db.from("jarvis_automazioni").update({ accesa, ...(accesa ? { prossima: prossimaDa(r).toISOString(), guasti: 0, ...(String((a as any).esito ?? "").startsWith("spenta:") ? { esito: null } : {}) } : {}) })
       .eq("id", id).select("id, nome, frase, orario, regola, accesa, prossima, ultima, esito, giri, costo, passi, prove, guasti").single();
     if (error) { console.error("jarvis-app auto_accendi", id, error.message); return json({ errore: "il database non l'ha cambiata" }, 500); }
-    return json({ automazione: data });
+    return json({ automazione: conProssime(data) });
   }
   if (azione === "auto_elimina") {
     // 15.0 (14): ELIMINA › CONFERMA nel riquadro (gli avvii già fatti restano, senza automazione)

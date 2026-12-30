@@ -228,18 +228,23 @@ caso("i passi come nell'app e nel mockup", async () => {
 const programma = (m, altro = {}) => { const a = pronta(m, { id: "conta", nome: "Conta foto", tipo: "PROGRAMMA", ...altro }); m.tavole.jarvis_app_versioni.at(-1).codice = "# CARTELLA: foto\nprint('ciao')\n"; return a; };
 caso("avvia: un evento, la chiave usa e getta, il registro", async () => {
   const m = nuovo({ ora: 15 }); programma(m); const r = await m.chiama({ azione: "avvia", id: "conta" }), e = m.eventi[0];
-  uguale("parte con l'evento, senza codice né file", [r.avvio.stato, e.event_type, Object.keys(e.client_payload).sort(), e.client_payload.veloce, e.client_payload.nome], ["coda", "avvia", ["avvio", "indirizzo", "nome", "token", "veloce"], false, "Conta foto"]);
+  uguale("parte con l'evento, senza codice né file", [r.avvio.stato, e.event_type, Object.keys(e.client_payload).sort(), e.client_payload.nome], ["coda", "avvia", ["avvio", "indirizzo", "nome", "token"], "Conta foto"]);
   uguale("la chiave non torna all'app", JSON.stringify(r).includes(e.client_payload.token), false);
   const di = async (azione, altro = {}) => (await m.manda(new Request("http://finto/", { method: "POST", body: JSON.stringify({ azione, avvio: e.client_payload.avvio, token: e.client_payload.token, ...altro }) }))).json();
   uguale("un secondo tocco segue quello che gira", [(await m.chiama({ azione: "avvia", id: "conta" })).avvio.id, m.eventi.length], [r.avvio.id, 1]);
   const i = await di("avvio_inizio"); uguale("la macchina riceve il codice", [i.cartella, i.codice.includes("ciao")], ["foto", true]); await m.aspetta(9000); await di("avvio_fine", { esito: "fatto", log: "ciao\n2 foto", caricati: 0 });
   const v = m.tavole.jarvis_avvii[0]; uguale("finito", [v.stato, v.log, v.minuti], ["fatto", "ciao\n2 foto", 1]); uguale("la chiave vale una volta", (await di("avvio_inizio")).errore, "già avviato");
 });
-caso("avvia: la macchina veloce solo se l'ha scelta, e solo col dito", async () => {
-  const m = nuovo({ ora: 15 }); programma(m); m.tavole.jarvis_cache = m.tavole.jarvis_cache.filter((x) => x.chiave !== "workshop_prove"); m.tavole.jarvis_cache.push({ chiave: "workshop_prove", valore: { accese: true, avvia_veloce: true }, aggiornato: m.iso() });
-  await m.chiama({ azione: "avvia", id: "conta" }); uguale("col dito", m.eventi.at(-1).client_payload.veloce, true); m.tavole.jarvis_avvii = [];
+caso("avvia: da un'automazione, all'ora giusta", async () => {
+  const m = nuovo({ ora: 15 }); programma(m);
   m.tavole.jarvis_automazioni.push({ id: 7, nome: "Conta", frase: "ogni giorno alle 9 conta le foto", orario: "ogni giorno 9:00", regola: { ogni: "giorno", h: 9, m: 0 }, accesa: true, prossima: new Date(m.adesso() - 1000).toISOString(), ultima: null, esito: null, creata: m.iso(), passi: [{ fai: "programma", app: "conta" }], memoria: {}, giri: 0, costo: 0, prove: null, guasti: 0 });
-  await m.chiama({ azione: "giro" }); await m.finisci(); uguale("da un'automazione resta quella leggera", [m.eventi.length, m.eventi.at(-1).client_payload.veloce, m.tavole.jarvis_avvii[0]?.automazione], [2, false, 7]);
+  await m.chiama({ azione: "giro" }); await m.finisci(); uguale("il programma parte e si sa chi l'ha avviato", [m.eventi.length, m.eventi.at(-1).event_type, m.tavole.jarvis_avvii[0]?.automazione], [1, "avvia", 7]);
+});
+caso("automazioni: le prossime tre volte, e quella nata spenta", async () => {
+  const m = nuovo({ ora: 15 }); m.tavole.jarvis_automazioni.push({ id: 9, nome: "Acqua", frase: "ogni giorno alle 10", orario: "ogni giorno 10:00", regola: { ogni: "giorno", h: 10, m: 0 }, accesa: false, prossima: null, ultima: null, esito: "spenta: il sito non risponde (503)", creata: m.iso(), passi: [], memoria: {}, giri: 0, costo: 0, prove: null, guasti: 2 });
+  uguale("spenta: niente volte", (await m.chiama({ azione: "elenco" })).automazioni[0].prossime ?? null, null);
+  const r = await m.chiama({ azione: "auto_accendi", id: 9, accesa: true }); vedi("riaccesa: tre volte, e il motivo di prima non resta", r.automazione.prossime.length === 3 && r.automazione.prossime[0] === "domani 10:00" && r.automazione.esito === null, r.automazione);
+  vedi("anche nell'elenco", (await m.chiama({ azione: "elenco" })).automazioni[0].prossime?.length === 3);
 });
 caso("avvia: GitHub non risponde", async () => {
   const m = nuovo({ ora: 15, github: { stato: 404 } }); programma(m); const r = await m.chiama({ azione: "avvia", id: "conta" });
@@ -364,7 +369,7 @@ caso("automazione: si corregge da sola", async () => {
 });
 caso("automazione: il sito non c'è", async () => {
   const m = nuovo({ siti: { "https://denim.it": { stato: 404 } }, modello: { automazione: '{"nome":"Denim","passi":[{"fai":"sito","url":"https://denim.it","se":"cambiato"},{"fai":"avvisa","testo":"Denim è cambiato, Sir."}]}' } }); const r = await auto(m, "ogni giorno alle 9 guarda denim.it"), a = m.tavole.jarvis_automazioni[0];
-  uguale("resta spenta e dice perché", [r.stato, r.frase, a.accesa, a.esito], [422, "L'ho scritta ma resta spenta, Sir: denim.it non risponde (404).", false, "spenta: denim.it non risponde (404)"]);
+  uguale("resta spenta e dice perché", [r.stato, r.frase, a.accesa, a.esito], [422, "L'ho scritta ma resta spenta, Sir: denim.it non risponde (404).", false, "spenta: denim.it non risponde (404)"]); uguale("e torna all'app, con un nome che le build di prima non scambiano per «fatta»", [r.spenta?.id, r.automazione], [a.id, undefined]);
 });
 caso("automazione: sito giù e sito cambiato", async () => {
   let testo = "Una pagina abbastanza lunga da leggere"; const m = nuovo({ siti: { "https://denim.it": () => ({ testo }) }, modello: { automazione: '{"nome":"Denim","passi":[{"fai":"sito","url":"https://denim.it","se":"giu"},{"fai":"avvisa","testo":"{dettaglio}, Sir."}]}' } }); let r = await auto(m, "ogni ora controlla denim.it");
