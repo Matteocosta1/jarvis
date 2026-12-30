@@ -96,3 +96,31 @@
 556.9158 E {"prova":"chat-scorre","punti":0,"ruota":false,"tab":false,"tira":0,"x":30,"y":625.5}
 557.6233 E {"prova":"chat-scorre","punti":-168,"ruota":false,"tab":false,"tira":0,"x":30,"y":682.75}
 558.3414 E {"prova":"chat-scorre","punti":-198.33333333333348,"ruota":false,"tab":false,"tira":0,"x":30,"y":740}
+559.0634 E {"prova":"chat-scorre","punti":0,"ruota":false,"tab":false,"tira":0,"x":60,"y":625.5}
+559.7886 E {"prova":"chat-scorre","punti":-165.66666666666674,"ruota":false,"tab":false,"tira":0,"x":60,"y":682.75}
+560.5071 E {"prova":"chat-scorre","punti":-181,"ruota":false,"tab":false,"tira":0,"x":60,"y":740}
+561.2466 E {"prova":"chat-scorre","punti":0,"ruota":false,"tab":false,"tira":0,"x":196,"y":625.5}
+561.9966 E {"prova":"chat-scorre","punti":-188.66666666666674,"ruota":false,"tab":false,"tira":0,"x":196,"y":682.75}
+562.7489 E {"prova":"chat-scorre","punti":-198,"ruota":false,"tab":false,"tira":0,"x":196,"y":740}
+563.4776 E {"prova":"chat-scorre","punti":0,"ruota":false,"tab":false,"tira":0,"x":330,"y":625.5}
+564.2159 E {"prova":"chat-scorre","punti":-193.66666666666674,"ruota":false,"tab":false,"tira":0,"x":330,"y":682.75}
+564.9256 E {"prova":"chat-scorre","punti":-191.33333333333348,"ruota":false,"tab":false,"tira":0,"x":330,"y":740}
+565.6511 E {"prova":"chat-scorre","punti":0,"ruota":false,"tab":false,"tira":0,"x":370,"y":625.5}
+566.3782 E {"prova":"chat-scorre","punti":-180.66666666666674,"ruota":false,"tab":false,"tira":0,"x":370,"y":682.75}
+567.1380 E {"prova":"chat-scorre","punti":-203,"ruota":false,"tab":false,"tira":0,"x":370,"y":740}
+567.8632 E {"prova":"chat-scorre","punti":0,"ruota":false,"tab":false,"tira":0,"x":385,"y":625.5}
+568.5977 E {"prova":"chat-scorre","punti":-166.66666666666674,"ruota":false,"tab":false,"tira":0,"x":385,"y":682.75}
+569.3269 E {"prova":"chat-scorre","punti":-196.66666666666674,"ruota":false,"tab":false,"tira":0,"x":385,"y":740}
+569.7560 I finita chat in 16.7 s, fotogrammi 5243
+569.7567 I prova tastiera
+573.0914 E {"fila":[245.16666666666666,264.16666666666663,283.16666666666663,302.16666666666663,321.66666666666663,340.5,357.5,375.33333333333326],"posto":[235.66666666666666,82,149.33333333333329,34.333333333333329],"prova":"tastiera-dock"}
+573.5622 E {"i":0,"ingrandita":0,"prova":"tastiera-dock-tocco"}
+574.3414 E {"i":1,"ingrandita":1,"prova":"tastiera-dock-tocco"}
+575.0846 E {"i":2,"ingrandita":2,"prova":"tastiera-dock-tocco"}
+575.8693 E {"i":3,"ingrandita":3,"prova":"tastiera-dock-tocco"}
+576.5888 E {"i":4,"ingrandita":4,"prova":"tastiera-dock-tocco"}
+577.3469 E {"i":5,"ingrandita":5,"prova":"tastiera-dock-tocco"}
+578.1833 E {"i":6,"ingrandita":6,"prova":"tastiera-dock-tocco"}
+578.8793 E {"i":7,"ingrandita":7,"prova":"tastiera-dock-tocco"}
+579.6838 I finita tastiera in 9.9 s, fotogrammi 5483
+579.6844 I fine
