@@ -43,3 +43,13 @@
 1784.2293 E {"ok":false,"perché":"non lo trovo","prova":"ws-tocco","tasto":"Torna al Workshop"}
 1784.7566 E {"ok":true,"prova":"ws-indietro"}
 1848.7736 E {"ferma-ms":1049,"lavoro":"e","ok":false,"passi":[],"prova":"ws-segui","secondi":60}
+1853.8840 E {"ok":false,"passi":[],"presa":false,"prova":"ws-non-finita"}
+1860.2415 E {"ok":false,"perché":"la zona PROVA non c'è","prova":"ws-fucina-prove","zone":[100,900]}
+1874.6634 E {"ok":false,"perché":"non lo trovo","prova":"ws-tocco","tasto":"PROVE"}
+1878.3960 E {"ok":false,"perché":"non lo trovo","prova":"ws-tocco","tasto":"Correggi"}
+1900.9087 E {"ok":false,"prova":"ws-correggi"}
+1906.6773 E {"ok":false,"perché":"non lo trovo","prova":"ws-tocco","tasto":"Pubblica"}
+1907.9729 E {"frase":"-","ok":false,"prova":"ws-pubblica-storta"}
+1909.4735 E {"ok":false,"perché":"non lo trovo","prova":"ws-tocco","tasto":"No"}
+1910.0221 E {"ok":true,"prova":"ws-non-pubblicata"}
+1911.6730 E {"ok":false,"perché":"non lo trovo","prova":"ws-tocco","tasto":"Torna al Workshop"}
