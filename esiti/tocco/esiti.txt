@@ -93,3 +93,17 @@
 1399.1767 E {"apre-ms":120,"cielo-fermo":true,"come":"a voce","fermo-max-ms":148,"fotogrammi-dopo":44,"ok":true,"presa":true,"prova":"cielo-foto-sopra","torna-ms":0}
 1404.1494 E {"apre-ms":0,"cielo-fermo":true,"come":"dalla miniatura","fermo-max-ms":149,"fotogrammi-dopo":40,"ok":true,"presa":true,"prova":"cielo-foto-sopra","torna-ms":0}
 1407.0284 E {"fotogrammi-dopo":37,"ms":0,"ok":true,"prova":"cielo-foto-finite"}
+1412.5066 E {"fermo-max-ms":50,"fotogrammi":181,"girato":13.800000000000001,"ok":true,"prova":"cielo-notifica"}
+1430.9287 E {"acceso":true,"agganciato":"Betelgeuse","davanti":"Occhi","fermo-max-ms":61,"in-pausa":false,"letta-ms":-1,"ok":false,"prima":"Betelgeuse","prova":"cielo-notifica-toccata"}
+1431.6662 E {"detto":"-","fase":"attesa","ms":715,"ok":true,"presa":true,"prova":"cielo-dopo-la-notifica"}
+1431.6680 V [seguito] Ecco Giove, Sir, nel Leone.
+1435.2404 E {"acceso":true,"cerchio":"Flash","detto":["Qui la fotocamera non c'è, Sir."],"fermo-max-ms":130,"ok":true,"prova":"cielo-altri-cerchi"}
+1437.6569 E {"acceso":true,"cerchio":"Etichette","detto":["Qui la fotocamera non c'è, Sir."],"fermo-max-ms":262,"ok":true,"prova":"cielo-altri-cerchi"}
+1439.8627 E {"acceso":true,"cerchio":"Ologramma","detto":["Qui la fotocamera non c'è, Sir."],"fermo-max-ms":140,"ok":true,"prova":"cielo-altri-cerchi"}
+1442.1427 E {"acceso":true,"cerchio":"Cerca","detto":["Qui la fotocamera non c'è, Sir."],"fermo-max-ms":149,"ok":true,"prova":"cielo-altri-cerchi"}
+1444.4626 E {"acceso":true,"cerchio":"Manda allo Studio","detto":["Qui la fotocamera non c'è, Sir."],"fermo-max-ms":165,"ok":true,"prova":"cielo-altri-cerchi"}
+1446.7405 E {"acceso":true,"cerchio":"Aereo","detto":["Qui la fotocamera non c'è, Sir."],"fermo-max-ms":178,"ok":true,"prova":"cielo-altri-cerchi"}
+1462.6580 V [seguito] Ecco Saturno, Sir, nella Balena.
+1462.7237 E {"acceso":true,"detto":"Ecco Saturno, Sir, nella Balena.","fermo-max-ms":353,"ok":false,"presa":true,"prova":"cielo-senza-rete","ultimo-messaggio":"Non raggiungo il mio cervello, Sir: la rete c'è ma non mi fa passare. Riprovi tra un momento."}
+1469.9059 E {"agganciato":"Betelgeuse","fermato":true,"fotogrammi-dopo":48,"girato":12.699999999999999,"giro":0,"ok":true,"pannello":false,"prima":"Betelgeuse","prova":"cielo-fuori-e-dentro","schermo-sveglio":true,"torna-ms":136}
+1476.9484 E {"agganciato":"-","fermato":true,"fotogrammi-dopo":48,"girato":12.699999999999999,"giro":1,"ok":true,"pannello":true,"prima":"-","prova":"cielo-fuori-e-dentro","schermo-sveglio":true,"torna-ms":197}
