@@ -8,7 +8,10 @@ import SwiftUI
 //          il fascio verso l'alto, quelle in costruzione sono tratteggiate e si riempiono.
 // FUCINA   l'app che JARVIS sta costruendo, a strati come l'armatura sul banco di Tony: CAPISCO, PROGETTO, CODICE, PROVA, PRONTA
 //          scendono e si posano uno alla volta. Di notte la luna e l'ora; il tasto ORA la fa costruire subito.
+//          30 dic (il laboratorio): gli strati sono le fasi vere del lavoro, anche di una modifica; sulla PROVA una tacca per ogni
+//          prova, quella che non va arancione, e il CODICE torna sotto la lama mentre corregge. Toccata due volte apre le PROVE.
 // ESPLOSO  l'app scelta aperta a strati: SCHERMO, DATI, CODICE, RETE; a fianco JARVIS (voce) e Lei (dita) collegati agli stessi dati.
+//          30 dic: lo strato dove sta quello che non passa è arancione.
 // Gli id del tocco (il mockup usa scritte): ORBITA 1000 + n° della tessera; FUCINA 100 + strato, 900 il tasto ORA;
 // ESPLOSO 1 schermo · 2 dati · 3 codice · 4 rete · 5 JARVIS · 6 Lei.
 
@@ -20,6 +23,8 @@ struct DatiAppOlo {
     var scegli: (String) -> Void
     var apri: (String) -> Void
     var costruisciOra: (String) -> Void
+    /// 30 dic: il foglio PROVE di un progetto (lo strato PROVA della FUCINA, toccato due volte).
+    var vediProve: (String) -> Void
 
     /// L'app scelta (dall'ORBITA o dall'elenco), se no la prima.
     var sel: ProgettoApp? { app.first(where: { $0.id == scelta }) ?? app.first }
@@ -30,9 +35,13 @@ final class ProveApp {
     private var tessere: [String] = []        // ORBITA: l'id dell'app di ogni tessera (nell'ordine dell'ultimo disegno)
     private var inFucina: String?             // FUCINA: l'app sul banco
     private static let idOra = 900
-    private static let passi: [(String, String)] = [("CAPISCO", "LA RICHIESTA, IN PAROLE SUE"), ("PROGETTO", "SCHERMATE E DATI"),
-                                                    ("CODICE", "KIT JARVIS · HTML · JS"), ("PROVA", "JARVIS LA APRE E LA CONTROLLA"),
+    private static let passi: [(String, String)] = [("CAPISCO", "LA RICHIESTA, IN PAROLE SUE"), ("PROGETTO", "SCHERMATE, DATI, PROVE"),
+                                                    ("CODICE", "KIT JARVIS · HTML · JS"), ("PROVA", "UNA MACCHINA LA USA DAVVERO"),
                                                     ("PRONTA", "NEL WORKSHOP")]          // 15.0 (16): la sezione si chiama Workshop
+    // 30 dic · FUCINA: quanto è posato ogni strato adesso (0…1), che segue le fasi vere senza salti
+    private var posati: [Double] = [0, 0, 0, 0, 0]
+    private var chiPosa = ""
+    private var ultimoT = 0.0
 
     func crea(_ k: Int) {}
 
@@ -51,9 +60,12 @@ final class ProveApp {
         { [weak self, weak M] id in
             guard let self, let M, let D = self.D else { return false }
             switch k {
-            case 1:   // FUCINA: il tasto ORA
-                guard id == ProveApp.idOra, let a = self.inFucina else { return false }
-                D.costruisciOra(a)
+            case 1:   // FUCINA: il tasto ORA; lo strato PROVA toccato di nuovo apre il foglio PROVE (30 dic)
+                guard let a = self.inFucina else { return false }
+                if id == ProveApp.idOra { D.costruisciOra(a); return true }
+                guard id == 103, M.scelta == 103, D.app.first(where: { $0.id == a })?.siApre == true else { return false }
+                D.vediProve(a)
+                M.scelta = nil
                 return true
             case 2:   // ESPLOSO: lo schermo toccato di nuovo apre l'app
                 guard id == 1, M.scelta == 1 else { return false }
@@ -108,10 +120,67 @@ final class ProveApp {
     /// Il riassunto di un'app per i riquadri (una riga per cosa).
     private static func righe(_ a: ProgettoApp, _ ora: Date) -> [String] {
         let st = a.inCostruzione ? "IN COSTRUZIONE · \(a.pctOra(ora))%" : a.inAttesa ? "STANOTTE · PRONTA ALLE 7:00"
-            : a.inErrore ? "NON FINITA · TOCCHI ORA" : a.online != nil ? "ONLINE" : "USATA \(a.quando.uppercased())"
+            : a.inErrore ? "NON RIUSCITA · TOCCHI ORA" : a.storta ? Self.nonFinita(a) : a.online != nil ? "ONLINE" : "USATA \(a.quando.uppercased())"
         return [a.nome.uppercased(), "\(a.tipo) · V\(max(1, a.versione))\(a.kit ? " · KIT JARVIS" : "")", st,
-                a.pronta ? "TOCCA ANCORA: SI APRE" : "LE DICO IO QUANDO È PRONTA"]
+                a.siApre ? "TOCCA ANCORA: SI APRE" : "LE DICO IO QUANDO È PRONTA"]
     }
+
+    /// 30 dic: «NON FINITA · 10 SU 12», o «DA PROVARE».
+    private static func nonFinita(_ a: ProgettoApp) -> String {
+        guard !a.daProvare, let p = a.prove else { return "DA PROVARE" }
+        return "NON FINITA · \(p.ok) SU \(p.tot)"
+    }
+
+    /// L'arancione delle scritte e delle linee (#ffb040 sul nero del vetro, più chiaro di quello dei tasti).
+    private static func ara(_ a: Double) -> Color { Color(red: 1, green: 176 / 255, blue: 64 / 255).opacity(a) }
+
+    /// 30 dic · quello che non passa: linee arancioni sopra la luce, non sommate (con la somma diventerebbero bianche).
+    private static func arancio(_ gc: inout GraphicsContext, _ linee: [(P3, P3)], _ w: Double) {
+        guard !linee.isEmpty else { return }
+        var p = Path()
+        for (a, b) in linee { p.move(to: CGPoint(x: a.x, y: a.y)); p.addLine(to: CGPoint(x: b.x, y: b.y)) }
+        var g = gc
+        g.blendMode = .normal
+        g.stroke(p, with: .color(Color.arancioLab.opacity(0.16)), lineWidth: w * 4)
+        g.stroke(p, with: .color(ara(0.96)), lineWidth: w)
+    }
+
+    /// 30 dic: quanto è posato ogni strato (0…1), dalle fasi vere del lavoro. Quello su cui lavora si ferma poco prima di posarsi
+    /// finché il server non passa a quello dopo.
+    private static func strati(_ a: ProgettoApp?, _ ora: Date) -> [Double] {
+        guard let a, !a.inAttesa, !a.inErrore else { return [0, 0, 0, 0, 0] }
+        guard a.alLavoro else { return a.daProvare ? [1, 1, 1, 0.5, 0] : [1, 1, 1, 1, 1] }
+        let p = Double(a.pctOra(ora)), modifica = a.lavora != nil
+        func sale(_ secondi: Double) -> Double { 0.1 + 0.84 * min(1, max(0, ora.timeIntervalSince(a.aggiornata ?? ora) / secondi)) }
+        switch a.faseOra.isEmpty ? a.passoOra.lowercased() : a.faseOra {
+        case "codice": return [1, 1, min(0.94, max(0.1, (p - 20) / (modifica ? 65 : 68))), 0, 0]
+        case "prova", "correggo": return [1, 1, 1, 0.72, 0]
+        default:
+            if modifica { return [1, 1, min(0.94, p / 40), 0, 0] }               // una modifica parte dal codice che c'è già
+            return a.passo == "Progetto" ? [1, sale(8), 0, 0, 0] : [sale(5), 0, 0, 0, 0]
+        }
+    }
+
+    /// 30 dic · ESPLOSO: in quale strato sta quello che non passa (1 schermo, 2 dati, 3 codice, 4 rete).
+    private static func guai(_ a: ProgettoApp) -> [Int: [ProvaFatta]] {
+        guard a.storta, let no = a.prove?.no else { return [:] }
+        var g: [Int: [ProvaFatta]] = [:]
+        for e in no {
+            let dove: Int
+            switch e.nome {
+            case "SCHERMO", "TOCCO", "CONTATTI": dove = 1
+            case "MEMORIA", "PESO", "ORIGINALI", "RIPETE", "VUOTA": dove = 2
+            case "APERTURA", "SCRITTURA", "PARTENZA", "REGISTRO": dove = 3
+            case "RETE": dove = 4
+            default: dove = a.kit || a.tipo == "NEGOZIO" ? 2 : 1                 // una prova della sua richiesta: i conti, o quello che si vede
+            }
+            g[dove, default: []].append(e)
+        }
+        return g
+    }
+
+    /// «✕ SCHERMO: IL MENU ESCE A DESTRA», nel riquadro.
+    private static func croce(_ e: ProvaFatta) -> String { OP.taglia("✕ \(e.nome): \(e.detto)".uppercased(), 46) }
 
     private static func vetro(_ gc: inout GraphicsContext, _ c: [P3], _ a: Double) {
         var p = Path()
@@ -161,7 +230,7 @@ final class ProveApp {
             let scelta = M.scelta == 1000 + i, g = scelta ? 5 : dav ? 4 : 2
             F.linea(dav ? 1 : 0, centro.x, centro.y, p.x, p.y)                 // il filo verso JARVIS
             // la tessera: tratteggiata se in costruzione (o stanotte), con la sua barra
-            let cant = !a.pronta
+            let cant = !a.siApre
             let x0 = p.x - lato, y0 = p.y - lato * 0.78, x1 = p.x + lato, y1 = p.y + lato * 0.78
             if cant {
                 let pz = 8
@@ -189,6 +258,12 @@ final class ProveApp {
             tess.append((a, p, dav, lato, y1))
         }
         Tav.traccia(&gc, F, piccolo)
+        // 30 dic: quella che non passa tutte le prove ha due angoli arancioni
+        for q in tess where q.a.storta {
+            let k = q.s * 0.45, su = P3(q.p.x + q.s, q.p.y - q.s * 0.78, 0), giu = P3(q.p.x - q.s, q.p.y + q.s * 0.78, 0)
+            let angoli: [(P3, P3)] = [(P3(su.x - k, su.y, 0), su), (su, P3(su.x, su.y + k, 0)), (P3(giu.x, giu.y - k, 0), giu), (giu, P3(giu.x + k, giu.y, 0))]
+            Self.arancio(&gc, angoli, piccolo ? 0.9 : 1.6)
+        }
         Tav.alone(&gc, centro.x, centro.y, s.sz * 0.32, 0.22 + 0.06 * sin(t * 3), Tav.bianco)
         guard !piccolo else { return }
         OP.scritta(&gc, "JARVIS", centro.x, centro.y + s.sz * 0.36, 6.5, 800, OP.b(0.75))
@@ -208,8 +283,9 @@ final class ProveApp {
             OP.scritta(&gc, nome, q.p.x, q.y1 + 10, 6.5, 800, M.scelta == 1000 + i ? OP.b(0.98) : OP.c(0.85))
         }
         let on = A.filter({ $0.online != nil }).count
-        let cantieri = A.filter({ $0.inCostruzione || $0.inAttesa }).count
-        Tav.testate(&gc, W, "ORBITA · WORKSHOP", "\(A.count) PROGETTI", "\(on) ONLINE\(cantieri > 0 ? " · \(cantieri) IN COSTRUZIONE" : "")")
+        let cantieri = A.filter({ $0.inCostruzione || $0.inAttesa }).count, storte = A.filter(\.storta).count
+        let altro = cantieri > 0 ? " · \(cantieri) IN COSTRUZIONE" : storte > 0 ? " · \(storte) NON \(storte == 1 ? "FINITA" : "FINITE")" : ""
+        Tav.testate(&gc, W, "ORBITA · WORKSHOP", "\(A.count) PROGETTI", "\(on) ONLINE\(altro)")
         if let i = Tav.scelta(M, 1000), i < tess.count {
             OP.riquadro(&gc, W, H, tess[i].p.x, tess[i].p.y, Self.righe(tess[i].a, D.ora), t - M.sceltaT, codice: "APP \(i + 1)/\(A.count)")
         }
@@ -218,13 +294,25 @@ final class ProveApp {
     // MARK: FUCINA
 
     private func fucina(_ gc: inout GraphicsContext, _ W: Double, _ H: Double, _ t: Double, _ M: ManoOlo, _ D: DatiAppOlo, _ piccolo: Bool) {
-        let banco = D.app.first(where: { $0.inCostruzione }) ?? D.app.first(where: { $0.inAttesa }) ?? D.sel
+        // sul banco: quella che si costruisce, poi quella che si cambia o si corregge, poi quella di stanotte, poi la scelta
+        let banco = D.app.first(where: { $0.inCostruzione }) ?? D.app.first(where: { $0.lavora != nil }) ?? D.app.first(where: { $0.inAttesa }) ?? D.sel
         inFucina = banco.map(\.id)
-        let notte = banco?.inAttesa ?? false
-        let pct: Int = banco.map({ p in p.inCostruzione ? p.pctOra(D.ora) : (p.inAttesa || p.inErrore ? 0 : 100) }) ?? 0
+        let notte = banco?.inAttesa ?? false, lavora = banco?.alLavoro ?? false
         let s = Tav.scena(&gc, W, H, t, M, piccolo, OpzioniOlo(al: 0.62, sz: 1.08, su: 0.34, oscilla: 0.42, mano: 0.7, rx: 0.3, conoSu: 0.2, conoW: 0.75, conoA: 0.06))
         var F = FasciOlo(6)
         let w = 0.62, h = 0.4, dz = 0.15
+        // gli strati seguono le fasi del lavoro scendendo, senza salti (uno nuovo sul banco parte già com'è)
+        let meta = Self.strati(banco, D.ora), dt = min(0.05, max(0, t - ultimoT))
+        ultimoT = t
+        if chiPosa != banco?.id {
+            chiPosa = banco?.id ?? ""
+            posati = meta
+        } else {
+            for i in 0..<5 {
+                posati[i] += (meta[i] - posati[i]) * min(1, dt * 5)
+                if abs(meta[i] - posati[i]) < 0.004 { posati[i] = meta[i] }
+            }
+        }
         // il banco: la piastra in basso, con la griglia
         @discardableResult
         func piastra(_ z: Double, _ g: Int, _ k: Double = 1) -> [P3] {
@@ -234,16 +322,22 @@ final class ProveApp {
         }
         piastra(0.02, 1, 1.18)
         for i in -3...3 { F.metti(0, s.P(Double(i) / 3 * w * 1.18, -h * 1.18, 0.02), s.P(Double(i) / 3 * w * 1.18, h * 1.18, 0.02)) }
-        // gli strati: posati quelli fatti, quello di adesso scende dall'alto
-        let fatti = Double(pct) / 20
-        var centri: [(x: Double, y: Double, i: Int, dentro: Double)] = []
+        let prove: EsitoProve? = banco?.proveOra
+        let storto = !lavora && (banco?.storta ?? false), fase = banco?.faseOra ?? ""
+        let corregge = lavora && fase == "correggo", prova = lavora && fase == "prova"
+        var centri: [(x: Double, y: Double, i: Int, posa: Double, qui: Bool)] = []
+        var storte: [(P3, P3)] = []                                    // in arancione, sopra la luce
         if let a = banco {
             for i in 0..<5 {
-                let zf = 0.1 + Double(i) * dz, dentro = min(1, max(0, fatti - Double(i)))
-                if dentro <= 0 && !(notte && i == 0) { continue }
-                let scende = dentro < 1 ? OP.lis(dentro) : 1, z = zf + (1 - scende) * 0.55, g = dentro >= 1 ? (i == 4 ? 5 : 3) : 4
+                let dentro = min(1, max(0, posati[i]))
+                if dentro <= 0.002 && !(notte && i == 0) { continue }
+                let posa = i == 3 ? min(1, dentro / 0.7) : dentro, scende = posa < 1 ? OP.lis(posa) : 1
+                let z = 0.1 + Double(i) * dz + (1 - scende) * 0.55
+                let qui = (i == 2 && corregge) || (i == 3 && prova) || (posa < 1 && lavora)      // la lama è qui
+                let g = qui ? 4 : posa >= 1 ? (i == 4 ? 5 : 3) : 4
                 let c = piastra(z * s.nasce, notte ? 1 : g)
-                Self.vetro(&gc, c, dentro >= 1 ? 0.035 : 0.07)
+                Self.vetro(&gc, c, qui ? 0.07 : 0.035)
+                if storto && i == 4 { for j in 0..<4 { storte.append((c[j], c[(j + 1) % 4])) } }
                 // i dettagli di ogni strato
                 func Q(_ u: Double, _ v: Double) -> P3 { s.P(u * w, v * h, z * s.nasce) }
                 switch i {
@@ -257,26 +351,34 @@ final class ProveApp {
                     F.metti(g, Q(-0.6, -0.3), Q(-0.8, 0)); F.metti(g, Q(-0.8, 0), Q(-0.6, 0.3)); F.metti(g, Q(0.6, -0.3), Q(0.8, 0)); F.metti(g, Q(0.8, 0), Q(0.6, 0.3))
                     for r in 0..<4 { F.metti(g - 2, Q(-0.4, -0.45 + Double(r) * 0.3), Q(-0.4 + 0.5 + 0.4 * OP.caso(r + 9), -0.45 + Double(r) * 0.3)) }
                 case 3:
-                    for r in 0..<3 {
-                        for k in 0..<4 {
-                            let u = -0.7 + Double(k) * 0.45, v = -0.5 + Double(r) * 0.5, ok = Double(r * 4 + k) <= (fatti - 3) * 12
-                            F.metti(ok ? g : g - 2, Q(u - 0.06, v), Q(u, v + 0.08)); F.metti(ok ? g : g - 2, Q(u, v + 0.08), Q(u + 0.12, v - 0.1))
+                    // una tacca per ogni prova, quattro per riga: passata la spunta, non passata la croce arancione; finché non ci sono i
+                    // risultati, tenui, con quella di adesso che corre
+                    let fatte: [Bool] = prove?.caselle ?? [], n = prove == nil ? 12 : fatte.count
+                    let file = max(1, (n + 3) / 4), alta = 0.24 / Double(file)
+                    for k in 0..<n {
+                        let u = -0.72 + Double(k % 4) * 0.46, v = file < 2 ? 0 : -0.62 + Double(k / 4) * (1.24 / Double(file - 1))
+                        if k < fatte.count, !fatte[k] {
+                            storte.append((Q(u - 0.05, v - alta), Q(u + 0.09, v + alta)))
+                            storte.append((Q(u + 0.09, v - alta), Q(u - 0.05, v + alta)))
+                            continue
                         }
+                        let g1 = k < fatte.count ? g : prova && Int(t * 9) % n == k ? 4 : g - 2
+                        F.metti(g1, Q(u - 0.06, v), Q(u, v + alta)); F.metti(g1, Q(u, v + alta), Q(u + 0.12, v - alta))
                     }
                 default:
                     let o = Q(0, 0)
-                    Tav.alone(&gc, o.x, o.y, s.sz * 0.3, 0.25 + 0.1 * sin(t * 3), Tav.bianco)
-                    Self.segno(&F, 5, a.tipo, o.x, o.y, s.sz * 0.12)
+                    if !storto { Tav.alone(&gc, o.x, o.y, s.sz * 0.3, 0.25 + 0.1 * sin(t * 3), Tav.bianco) }
+                    Self.segno(&F, storto ? 3 : 5, a.tipo, o.x, o.y, s.sz * 0.12)
                 }
-                // la lama che scansiona lo strato che si sta posando
-                if dentro > 0 && dentro < 1 {
+                // la lama che scansiona lo strato su cui lavora
+                if qui {
                     let v = -1 + 2 * (t * 0.9).truncatingRemainder(dividingBy: 1)
                     F.metti(5, Q(-1, v), Q(1, v))
                     let m = Q(0, v)
                     Tav.alone(&gc, m.x, m.y, s.sz * 0.25, 0.12, Tav.bianco)
                 }
                 let lato = s.P(w * 1.02, 0, z * s.nasce)
-                centri.append((lato.x, lato.y, i, dentro))
+                centri.append((lato.x, lato.y, i, posa, qui))
             }
         }
         if notte {   // la luna e l'ora: la costruisce stanotte
@@ -286,16 +388,22 @@ final class ProveApp {
             OP.stelle(&gc, W, H, t, 18, 7, alto: 0.45, forza: 0.8)
         }
         Tav.traccia(&gc, F, piccolo)
+        Self.arancio(&gc, storte, piccolo ? 0.8 : 1.3)
         guard !piccolo else { return }
         guard let a = banco else {
             Tav.testate(&gc, W, "FUCINA", "IN ATTESA", "CREI UN'APP QUI SOTTO")
             return
         }
-        // le scritte degli strati, a destra, con la spunta quando sono fatti
+        // le scritte degli strati, a destra: la spunta quando sono fatti, la croce arancione se qualcosa non passa
+        let contate = prove.map { $0.tot > 0 } ?? false, male = contate && !(prove?.tutte ?? true)
         for c in centri {
-            let fatto = c.dentro >= 1, ora = c.dentro > 0 && c.dentro < 1
-            OP.scritta(&gc, "\(fatto ? "✓ " : ora ? "▸ " : "")\(Self.passi[c.i].0)", c.x + 8, c.y + 3, 6.5, 800,
-                       fatto ? OP.b(0.9) : ora ? OP.b(0.98) : OP.c(0.6), .leading)
+            let no = (c.i == 3 && male) || (c.i == 4 && storto)
+            var nome = Self.passi[c.i].0
+            if c.i == 2 && corregge { nome = "CORREGGO" }
+            if c.i == 3, contate, let p = prove { nome = "PROVA \(p.ok)/\(p.tot)" }
+            if c.i == 4 && storto { nome = "NON FINITA" }
+            OP.scritta(&gc, "\(c.qui ? "▸ " : no ? "✕ " : c.posa >= 1 ? "✓ " : "")\(nome)", c.x + 8, c.y + 3, 6.5, 800,
+                       no && !c.qui ? Self.ara(0.98) : c.qui ? OP.b(0.98) : OP.b(0.9), .leading)
             M.zona(c.x - 20, c.y, 18, 100 + c.i)
         }
         if notte {
@@ -308,13 +416,28 @@ final class ProveApp {
             OP.scritta(&gc, "ORA", b.x, b.y + 28 + 3, 8, 800, OP.b(1))
             M.zona(b.x, b.y + 28, 22, Self.idOra)
         }
-        let passo = notte ? "PRONTA ALLE 7:00" : a.inErrore ? "NON FINITA · TOCCHI ORA NELL'ELENCO" : pct >= 100 ? "PRONTA"
-            : "\(Self.passi[min(4, Int(fatti))].0) · ≈ \(max(1, Int((Double(100 - pct) / 50).rounded()))) MIN"
-        Tav.testate(&gc, W, "FUCINA · \(OP.taglia(a.nome.uppercased(), 16))", notte ? "STANOTTE" : "\(pct)%", passo)
+        let (dato, passo) = Self.testataFucina(a, D.ora)
+        Tav.testate(&gc, W, "FUCINA · \(OP.taglia(a.nome.uppercased(), 16))", dato, passo)
         if let sc = Tav.scelta(M, 100), sc < 5, let c = centri.first(where: { $0.i == sc }) {
-            OP.riquadro(&gc, W, H, c.x, c.y, [Self.passi[sc].0, Self.passi[sc].1, c.dentro >= 1 ? "FATTO" : c.dentro > 0 ? "IN CORSO" : "DA FARE"],
-                        t - M.sceltaT, codice: "STRATO \(sc + 1)/5")
+            var righe: [String] = [Self.passi[sc].0, Self.passi[sc].1, c.qui ? "IN CORSO" : c.posa >= 1 ? "FATTO" : "DA FARE"]
+            if sc == 3, contate, let p = prove {
+                righe = [p.detto.uppercased()]
+                for e in p.no.prefix(2) { righe.append(Self.croce(e)) }
+                if p.no.isEmpty { righe.append("TUTTE PASSATE") }
+                if !lavora { righe.append("TOCCA ANCORA: LE PROVE") }
+            }
+            OP.riquadro(&gc, W, H, c.x, c.y, righe, t - M.sceltaT, codice: "STRATO \(sc + 1)/5")
         }
+    }
+
+    /// In alto a destra sulla FUCINA: il dato e, sotto, lo stato.
+    private static func testataFucina(_ a: ProgettoApp, _ ora: Date) -> (String, String) {
+        if a.inAttesa { return ("STANOTTE", "PRONTA ALLE 7:00") }
+        if a.inErrore { return ("NON RIUSCITA", "TOCCHI ORA NELL'ELENCO") }
+        if a.alLavoro { return ("\(a.pctOra(ora))%", a.passoOra.uppercased()) }
+        if a.daProvare { return ("DA PROVARE", "SCRITTA, NON PROVATA") }
+        guard let p = a.prove, p.tot > 0 else { return ("PRONTA", "MAI PROVATA") }        // costruita prima del laboratorio
+        return ("\(p.ok) SU \(p.tot)", a.storta ? "NON FINITA" : "PRONTA")
     }
 
     // MARK: ESPLOSO
@@ -383,6 +506,24 @@ final class ProveApp {
             }
         }
         Tav.traccia(&gc, F, piccolo)
+        // 30 dic: lo strato dove sta quello che non passa le prove è arancione
+        let guai = Self.guai(a)
+        if !guai.isEmpty {
+            var og: [(P3, P3)] = []
+            func giro(_ r: Double, _ z: Double) {
+                for k in 0..<40 {
+                    let u = Double(k) / 40 * OP.due, v = Double(k + 1) / 40 * OP.due
+                    og.append((s.P(cos(u) * r, sin(u) * r, z), s.P(cos(v) * r, sin(v) * r, z)))
+                }
+            }
+            for j in 0..<4 {
+                if guai[1] != nil { og.append((cs[j], cs[(j + 1) % 4])) }
+                if guai[3] != nil { og.append((cc[j], cc[(j + 1) % 4])) }
+            }
+            if guai[2] != nil { giro(Rd, zD + 0.09); giro(Rd, zD - 0.09) }
+            if guai[4] != nil { giro(Rg, zR) }
+            Self.arancio(&gc, og, piccolo ? 0.9 : 1.4)
+        }
         Tav.segmento(&gc, jv, dd, OP.c(0.6), 1, tratteggio: [2, 3])
         Tav.segmento(&gc, lei, ss, OP.c(0.6), 1, tratteggio: [2, 3])
         let u1 = (t * 0.7).truncatingRemainder(dividingBy: 1), u2 = (t * 0.7 + 0.5).truncatingRemainder(dividingBy: 1)
@@ -396,7 +537,7 @@ final class ProveApp {
         Tav.alone(&gc, g0.x, g0.y, 16, on ? 0.35 : 0.12, Tav.bianco)
         guard !piccolo else { return }
         // le scritte: lo schermo a sinistra in alto, i dati e il codice a destra, la rete a destra del globo
-        func tl(_ testo: String, _ x: Double, _ y: Double, _ k: Int) { OP.scritta(&gc, testo, x, y, 6.5, 800, sel(k) ? OP.b(1) : OP.c(0.85), .leading) }
+        func tl(_ testo: String, _ x: Double, _ y: Double, _ k: Int) { OP.scritta(&gc, testo, x, y, 6.5, 800, guai[k] != nil ? Self.ara(1) : sel(k) ? OP.b(1) : OP.c(0.85), .leading) }
         let sx = cs.map(\.x).min() ?? 0, sy = cs.map(\.y).min() ?? 0, pd = s.P(Rd, 0, zD)
         tl("SCHERMO", sx, sy - 6, 1)
         tl("DATI · \(n)", pd.x + 8, pd.y + 3, 2)
@@ -415,7 +556,7 @@ final class ProveApp {
         let privata: String = a.kit ? "I DATI RESTANO IN JARVIS" : a.tipo == "PROGRAMMA" ? "GIRA SU GITHUB · LO AVVIA QUI"
             : a.tipo == "NEGOZIO" ? "VA SU SHOPIFY · PIÙ AVANTI" : "PUBBLICA: UN TOCCO NELL'APP"
         let info: [Int: [String]] = [
-            1: [a.nome.uppercased(), "\(a.tipo) · \(ver)", a.pronta ? "TOCCA ANCORA: SI APRE" : "IN COSTRUZIONE"],
+            1: [a.nome.uppercased(), "\(a.tipo) · \(ver)", a.siApre ? "TOCCA ANCORA: SI APRE" : "IN COSTRUZIONE"],
             2: ["DATI", a.doveScritto.uppercased(), "\(n) \(a.kit ? "VOCI" : "ELEMENTI") · LI USA ANCHE JARVIS"],
             3: ["CODICE", "\(a.lingua.uppercased()) · \(ver)", "SUPABASE · LE SUE VERSIONI"],
             4: [on ? "ONLINE" : "PRIVATA", on ? (a.online ?? "").uppercased() : "SOLO DENTRO JARVIS", on ? "GITHUB PAGES · GRATIS" : privata],
@@ -423,6 +564,9 @@ final class ProveApp {
             6: ["LEI", "TOCCA E SCRIVE CON LE DITA", "JARVIS LO SA SUBITO"],
         ]
         let pos: [Int: P3] = [1: centroS, 2: centroD, 3: centroC, 4: g0, 5: jv, 6: lei]
-        if let righe = info[scelto], let p = pos[scelto] { OP.riquadro(&gc, W, H, p.x, p.y, righe, t - M.sceltaT, codice: "STRATO") }
+        if var righe = info[scelto], let p = pos[scelto] {
+            for e in (guai[scelto] ?? []).prefix(2) { righe.append(Self.croce(e)) }        // 30 dic: cosa non passa in questo strato
+            OP.riquadro(&gc, W, H, p.x, p.y, righe, t - M.sceltaT, codice: "STRATO")
+        }
     }
 }

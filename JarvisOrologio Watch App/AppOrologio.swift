@@ -8,6 +8,7 @@ import WatchKit
 // (la dettatura dell'orologio, gratis); la frase di JARVIS; fino a 6 app con lo stato vivo, prima quelle in costruzione.
 // L'app la costruisce la funzione jarvis-app su Supabase: tipo, nome e lavoro lungo li capisce lei («auto», come il CREA dell'iPhone).
 // Le app si aprono e si usano sull'iPhone; qui si creano e si guardano.
+// 30 dic (il laboratorio): le carte dicono anche le modifiche in corso e quello che non passa le prove («10 su 12», «da provare»).
 
 struct VistaAppOrologio: View {
     @State private var progetti: [ProgettoApp] = []
@@ -26,13 +27,13 @@ struct VistaAppOrologio: View {
 
     /// 15.0 (16) (debug, batteria): ogni 4 secondi solo mentre un'app si costruisce; con un'app di stanotte ogni minuto (se dall'iPhone
     /// tocca Ora, qui lo vede); senza lavori fermo. Prima l'attesa di stanotte teneva la lettura ogni 4 secondi per ore.
-    private var passoLettura: Int { progetti.contains { $0.inCostruzione } ? 4 : progetti.contains { $0.inAttesa } ? 60 : 0 }
+    private var passoLettura: Int { progetti.contains { $0.alLavoro } ? 4 : progetti.contains { $0.inAttesa } ? 60 : 0 }
     private var online: Int { progetti.filter { $0.online != nil }.count }
 
     /// Le carte: prima quelle in costruzione (e di stanotte), poi le altre; sei al massimo.
     private var carte: [ProgettoApp] {
-        let vive = progetti.filter { $0.inCostruzione || $0.inAttesa }
-        return Array((vive + progetti.filter { !($0.inCostruzione || $0.inAttesa) }).prefix(6))
+        let vive = progetti.filter { $0.alLavoro || $0.inAttesa }
+        return Array((vive + progetti.filter { !($0.alLavoro || $0.inAttesa) }).prefix(6))
     }
 
     var body: some View {
@@ -75,10 +76,7 @@ struct VistaAppOrologio: View {
 
     /// Una carta: il nome e lo stato a destra, sotto il passo o il tipo (come `cartePolso` del mockup).
     private func carta(_ a: ProgettoApp) -> some View {
-        let stato = a.inAttesa ? "stanotte" : a.inCostruzione ? "\(a.pctOra(ora))%" : a.inErrore ? "errore" : a.online != nil ? "online" : "pronta"
-        // 15.0 (19): un progetto non finito dice il motivo, come sull'iPhone («si è interrotta a metà»), non il tipo
-        let riga = a.inCostruzione ? "In costruzione · \(a.passo)" : a.inAttesa ? "Pronta alle 7:00"
-            : a.inErrore ? (a.passo.isEmpty ? "non finita" : a.passo) : "\(a.tipo.lowercased()) · \(a.quando)"
+        let male = a.inErrore || (a.storta && !a.alLavoro)
         return VStack(alignment: .leading, spacing: 1) {
             HStack(spacing: 6) {
                 HStack(spacing: 4) {
@@ -86,16 +84,37 @@ struct VistaAppOrologio: View {
                     Text(a.nome).font(.system(size: 11, weight: .bold)).lineLimit(1)
                 }
                 Spacer(minLength: 4)
-                Text(stato).font(.system(size: 8, design: .monospaced)).foregroundStyle(a.inErrore ? Color.orange : Color.secondary)
+                Text(stato(a)).font(.system(size: 8, design: .monospaced)).foregroundStyle(male ? Color.arancioLab : Color.secondary)
             }
-            Text(riga).font(.system(size: 10)).foregroundStyle(.secondary).lineLimit(2)
+            Text(riga(a)).font(.system(size: 10)).foregroundStyle(.secondary).lineLimit(2)
         }
         .padding(6).background(Color.white.opacity(a.id == mia ? 0.08 : 0.05)).clipShape(RoundedRectangle(cornerRadius: 8))
     }
 
+    /// A destra del nome: la percentuale del lavoro, «10 su 12», «da provare», «online», «pronta».
+    private func stato(_ a: ProgettoApp) -> String {
+        if a.inAttesa { return "stanotte" }
+        if a.alLavoro { return "\(a.pctOra(ora))%" }
+        if a.inErrore { return "errore" }
+        if a.daProvare { return "da provare" }
+        if a.storta, let p = a.prove { return "\(p.ok) su \(p.tot)" }
+        return a.online != nil ? "online" : "pronta"
+    }
+
+    /// Sotto il nome: il passo, cosa non passa, o il tipo. 15.0 (19): un progetto non riuscito dice il motivo («si è interrotta a metà»).
+    private func riga(_ a: ProgettoApp) -> String {
+        if a.inCostruzione { return "In costruzione · \(a.passo)" }
+        if let l = a.lavora { return l.passo }
+        if a.inAttesa { return "Pronta alle 7:00" }
+        if a.inErrore { return a.passo.isEmpty ? "non finita" : a.passo }
+        if a.daProvare { return "Scritta, non provata" }
+        if a.storta { return "Non finita · \(a.prove?.no.first?.nome.lowercased() ?? "")" }
+        return "\(a.tipo.lowercased()) · \(a.quando)"
+    }
+
     /// Quello che l'ologramma legge (sul polso non si tocca: le app si aprono sull'iPhone).
     private var datiOlo: DatiAppOlo {
-        DatiAppOlo(app: progetti, scelta: mia, ora: ora, scegli: { _ in }, apri: { _ in }, costruisciOra: { _ in })
+        DatiAppOlo(app: progetti, scelta: mia, ora: ora, scegli: { _ in }, apri: { _ in }, costruisciOra: { _ in }, vediProve: { _ in })
     }
 
     // MARK: la funzione jarvis-app (come l'iPhone, con la parola d'ordine dell'orologio)
@@ -142,6 +161,10 @@ struct VistaAppOrologio: View {
             if a.pronta {
                 testo = "Pronta: \(a.nome). La trova sull'iPhone."
                 WKInterfaceDevice.current().play(.success)
+            } else if a.storta {                                // 30 dic: si apre lo stesso, ma lo dice
+                testo = a.daProvare ? "\(a.nome) è scritta ma non l'ho provata, Sir. La trova sull'iPhone."
+                    : "Non finita: \(a.nome), \(a.prove?.detto ?? ""). La trova sull'iPhone."
+                WKInterfaceDevice.current().play(.failure)
             } else if a.inErrore {
                 testo = "Non sono riuscito a finire \(a.nome), Sir: la trova sull'iPhone."
                 WKInterfaceDevice.current().play(.failure)

@@ -586,6 +586,9 @@ struct ContentView: View {
                 if let l = MotoreGuida.condiviso.luogo { RichiestaSatellite.condivisa.azione = .guida(l.nome); apriReparto(.satellite) }
             case "radar":                                    // PIOGGIA › Radar: il Meteo con il radar in testa
                 apriReparto(.meteo)
+            case "workshop":                                 // 30 dic · WORKSHOP › Apri: la sezione, sul progetto di cui parla l'isola
+                OfficinaApp.condivisa.daAprire = IsolaJarvis.progettoWorkshop
+                apriReparto(.app)
             default: break                                   // «apri», «basta», «ferma»: JARVIS davanti, il resto l'ha già fatto l'isola
             }
         }

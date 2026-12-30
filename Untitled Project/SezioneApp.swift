@@ -1,6 +1,7 @@
 import Foundation
 import SwiftUI
 import Combine
+import UIKit
 
 // MARK: - APP (15.0 (10), 12 dic 2026, pezzo 2) — la sezione App, identica al mockup MARK XV («JARVIS App», modello2.html)
 // Il signore (11-12 dic): «siti web… e-commerce, mini siti, portfoli, siti personali… mini app, dove gli descrivi l'app e lui te la
@@ -24,6 +25,12 @@ nonisolated struct AutomazioneApp: Identifiable, Equatable {
     var prossima: Date?
     var ultima: Date?
     var esito: String
+    /// 30 dic · il laboratorio: com'è andato il giro di prova (con la notifica che arriverà), le prossime tre volte già scritte, se chiama
+    /// invece di avvisare, e perché è spenta («denim.it non risponde (404)»; vuoto: l'ha spenta lui).
+    var prove: EsitoProve?
+    var prossime: [String]
+    var chiama: Bool
+    var spenta: String
 
     init(_ d: [String: Any]) {
         id = (d["id"] as? NSNumber)?.stringValue ?? (d["id"] as? String ?? UUID().uuidString)
@@ -34,7 +41,12 @@ nonisolated struct AutomazioneApp: Identifiable, Equatable {
         accesa = d["accesa"] as? Bool ?? false
         prossima = ProgettoApp.data(d["prossima"] as? String)
         ultima = ProgettoApp.data(d["ultima"] as? String)
-        esito = d["esito"] as? String ?? ""
+        let detto = d["esito"] as? String ?? ""
+        esito = detto
+        prove = EsitoProve(d["prove"])
+        prossime = d["prossime"] as? [String] ?? []
+        chiama = (d["passi"] as? [[String: Any]] ?? []).contains(where: { $0["fai"] as? String == "chiama" })
+        spenta = d["accesa"] as? Bool != true && detto.hasPrefix("spenta: ") ? String(detto.dropFirst(8)) : ""
     }
 
     /// La prossima volta come nel mockup: «oggi 9:00», «domani 9:00», «lun 14 dic 9:00»; ogni ora «fra 23 min».
@@ -68,6 +80,8 @@ nonisolated struct CostiMeseApp: Equatable {
     var cara: (nome: String, costo: Double)?
     var avvii = 0                  // 15.0 (13): i programmi avviati su GitHub questo mese
     var minuti = 0
+    var corse = 0                  // 30 dic: le prove del Workshop su GitHub, e i loro minuti
+    var minutiProve = 0
 
     init() {}
     init(_ d: [String: Any]) {
@@ -81,11 +95,15 @@ nonisolated struct CostiMeseApp: Equatable {
         let p = d["programmi"] as? [String: Any] ?? [:]
         avvii = (p["avvii"] as? NSNumber)?.intValue ?? 0
         minuti = (p["minuti"] as? NSNumber)?.intValue ?? 0
+        let l = d["prove"] as? [String: Any] ?? [:]
+        corse = (l["corse"] as? NSNumber)?.intValue ?? 0
+        minutiProve = (l["minuti"] as? NSNumber)?.intValue ?? 0
     }
 
     static func == (a: CostiMeseApp, b: CostiMeseApp) -> Bool {
         a.totale == b.totale && a.create == b.create && a.costoCreate == b.costoCreate && a.altro == b.altro && a.costoAltro == b.costoAltro
             && a.cara?.nome == b.cara?.nome && a.cara?.costo == b.cara?.costo && a.avvii == b.avvii && a.minuti == b.minuti
+            && a.corse == b.corse && a.minutiProve == b.minutiProve
     }
 }
 
@@ -128,8 +146,11 @@ final class OfficinaApp: ObservableObject {
     }
 
     /// L'elenco da capo (progetti, automazioni, costi del mese).
-    func aggiorna() async {
-        guard let o = await chiamaApp(["azione": "elenco"]) else {
+    /// 30 dic: `guarda` falso, la sezione è dietro o si aggiorna da sola: il server non lo prende per uno che sta guardando il lavoro.
+    func aggiorna(guarda: Bool = true) async {
+        var corpo: [String: Any] = ["azione": "elenco"]
+        if !guarda { corpo["guarda"] = false }
+        guard let o = await chiamaApp(corpo) else {
             if !caricato { errore = "Non raggiungo il workshop, Sir."; caricato = true }
             return
         }
@@ -149,9 +170,20 @@ final class OfficinaApp: ObservableObject {
         if !caricato { caricato = true }
     }
 
-    /// Crea un progetto: la riga arriva subito, la costruzione continua sul server (o stanotte alle 3).
-    func crea(descrizione: String, tipo: String, nome: String, stanotte: Bool) async -> ProgettoApp? {
-        guard let o = await chiamaApp(["azione": "crea", "descrizione": descrizione, "tipo": tipo, "nome": nome, "stanotte": stanotte]),
+    /// 30 dic · un progetto o un'automazione cambiati da un'altra parte (Laboratorio.swift): solo se cambia davvero qualcosa.
+    func cambia(_ id: String, _ come: (ProgettoApp) -> ProgettoApp) {
+        guard let i = progetti.firstIndex(where: { $0.id == id }) else { return }
+        let nuovo = come(progetti[i])
+        if nuovo != progetti[i] { progetti[i] = nuovo }
+    }
+    func sostituisci(_ a: AutomazioneApp) {
+        if let i = automazioni.firstIndex(where: { $0.id == a.id }), automazioni[i] != a { automazioni[i] = a }
+    }
+
+    /// Crea un progetto: la riga arriva subito, la costruzione continua sul server (o stanotte alle 3). 30 dic: `scelto` falso, il tipo
+    /// l'ha capito JARVIS dalle parole: chi scrive le prove può correggerlo.
+    func crea(descrizione: String, tipo: String, nome: String, stanotte: Bool, scelto: Bool = true) async -> ProgettoApp? {
+        guard let o = await chiamaApp(["azione": "crea", "descrizione": descrizione, "tipo": tipo, "nome": nome, "stanotte": stanotte, "scelto": scelto]),
               let a = o["app"] as? [String: Any] else { return nil }
         let p = ProgettoApp(a)
         progetti.removeAll { $0.id == p.id }
@@ -162,13 +194,20 @@ final class OfficinaApp: ObservableObject {
     /// 15.0 (13) · un'automazione dalla frase: l'orario e i passi li capisce la funzione (modello veloce, circa 0,001 $; se serve un
     /// programma, lo costruisce: circa 0,05 $). Nil + motivo: la frase di JARVIS quando non si può fare.
     func creaAutomazione(_ frase: String, nome: String) async -> (automazione: AutomazioneApp?, detta: String, prima: String, costo: Double, programma: String?, motivo: String?) {
-        guard let o = await chiamaApp(["azione": "crea", "descrizione": frase, "tipo": "AUTOMAZIONE", "nome": nome], attesa: 60) else {
+        guard let o = await chiamaApp(["azione": "crea", "descrizione": frase, "tipo": "AUTOMAZIONE", "nome": nome], attesa: 120) else {
             return (nil, "", "", 0, nil, nil)
         }
         let costo = (o["costo"] as? NSNumber)?.doubleValue ?? 0
         segnaSpesa(costo)
         // 13 dic (debug): un errore della funzione (il modello che non risponde) si dice col motivo, non «Non raggiungo il workshop»
         guard let d = o["automazione"] as? [String: Any] else {
+            // 30 dic: scritta ma con una prova che non passa: resta spenta, nell'elenco, e il riquadro dice perché
+            if let sp = o["spenta"] as? [String: Any] {
+                let a = AutomazioneApp(sp)
+                automazioni.removeAll { $0.id == a.id }
+                automazioni.insert(a, at: 0)
+                return (a, "", "", costo, nil, o["frase"] as? String ?? "L'ho scritta ma resta spenta, Sir: \(a.spenta).")
+            }
             return (nil, "", "", costo, nil, o["frase"] as? String ?? (o["errore"] as? String).map { "Non ci sono riuscito, Sir: \($0)." })
         }
         let a = AutomazioneApp(d)
@@ -225,20 +264,24 @@ final class OfficinaApp: ObservableObject {
         guard let o = await chiamaApp(["azione": "ora", "id": id]), o["app"] != nil else { return false }
         if let i = progetti.firstIndex(where: { $0.id == id }) {
             progetti[i].stato = "costruzione"; progetti[i].pct = 0; progetti[i].passo = "Capisco"; progetti[i].aggiornata = Date()
+            progetti[i].fase = "capisco"; progetti[i].prove = nil
+            progetti[i].passi = PassoLavoro.primi(["CAPISCO", "PROGETTO", "CODICE", "PROVA", "PRONTA"])
         }
         return true
     }
 
-    /// Le tre idee del giorno (la prima volta del giorno costa circa 0,001 $; poi sono quelle salvate, gratis).
-    func idee() async -> (idee: [IdeaApp], costo: Double)? {
-        guard let o = await chiamaApp(["azione": "idee"], attesa: 40), o["errore"] == nil else { return nil }
+    /// Le tre idee del giorno (la prima volta del giorno costa circa 0,001 $; poi sono quelle salvate, gratis). 30 dic: con un errore il
+    /// motivo (prima «non mi viene niente di buono» anche a credito finito).
+    func idee() async -> (idee: [IdeaApp], costo: Double, motivo: String)? {
+        guard let o = await chiamaApp(["azione": "idee"], attesa: 40) else { return nil }
+        if let e = o["errore"] as? String { return ([], 0, e) }
         let lista = (o["idee"] as? [[String: Any]] ?? []).compactMap { d -> IdeaApp? in
             guard let n = d["nome"] as? String, let f = d["frase"] as? String else { return nil }
             return IdeaApp(nome: n, frase: f, tipo: d["tipo"] as? String ?? "APP")
         }
         let costo = (o["costo"] as? NSNumber)?.doubleValue ?? 0
         segnaSpesa(costo)
-        return (lista, costo)
+        return (lista, costo, "")
     }
 
     /// Una spesa della sezione fuori dalle creazioni (idee, voce, modifiche): subito nel riquadro COSTI.
@@ -323,6 +366,15 @@ enum CapisciApp {
     // 13 dic (debug): anche «tutti i giorni», «ogni pomeriggio», «ogni notte», «ogni 2 ore» (la funzione dice che non si può, invece
     // di costruire un'app a pagamento); «ogni servizio», «ogni ordine» no. Uguale ad AUTO_C della funzione e del mockup
     static let auto = #"(ogni|tutti i|tutte le)\s+(\d+\s+(minut|or[ae]|giorn|settiman|mes)|giorn[oi]\b|mattin[ae]\b|ser[ae]\b|pomerigg|nott[ei]\b|or[ae]\b|settiman[ae]\b|mes[ei]\b|luned|marted|mercoled|gioved|venerd|sabat[oi]\b|domenic)"#
+    /// 30 dic: anche gli orari detti senza «ogni» («dal lunedì al venerdì», «il lunedì e il giovedì», «ogni due ore», «il 15 del mese», «a fine
+    /// mese»), ma solo se c'è qualcosa da fare («controlla», «ricordami»…): «un sito per il bar aperto dal lunedì al venerdì» resta un
+    /// sito. Uguali ad AUTO2_C e FARE_C della funzione.
+    private static let giorni = "(?:luned|marted|mercoled|gioved|venerd|sabat|domenic)[a-zì]*"
+    private static let auto2 = #"\bda(?:l|lla)?\s+\#(giorni)\s+a(?:l|lla)?\s+\#(giorni)|\b(?:il|la)\s+\#(giorni)(?:\s*,\s*(?:il\s+|la\s+)?\#(giorni))*\s+e\s+(?:il|la)\s+\#(giorni)"#
+        + #"|giorn[oi]\s+(?:ferial|lavorativ)|weekend|fine ?settimana|ogni\s+(?:due|tre|quattro|sei|otto|dodici)\s+(?:ore|minut|giorn|settiman|mes)"#
+        + #"|(?:il|ogni|l')\s*(?:\d{1,2}|primo|ultimo)\s+(?:giorno\s+)?(?:del|di\s+ogni)\s+mese|fine\s+mese"#
+    private static let fare = #"\b(avvisami|avvertimi|ricordami|mandami|inviami|controlla|controllami|guarda|verifica|dimmi|riassumimi?|riassumi|aggiornami|chiamami|telefonami|scrivimi|avvia|fai girare|lancia)\b"#
+    static func automazione(_ t: String) -> Bool { c(auto, t) || (c(auto2, t) && c(fare, t)) }
     private static let comandi = #"\b(fammi|fai|crea|creami|costruisci|costruiscimi|voglio|vorrei|serve|servirebbe|mandami|manda|inviami|controlla|controllami|segna|segnami|tieni|tenere|fare|avvisami|ricordami|dimmi|riassumi|riassumimi|avvisa|scrivimi|guarda|verifica|aggiornami)\b"#
 
     /// 15.0 (16) (debug, fluidità): ogni lettera scritta o dettata nel CREA rifà `capisci` (il tipo che si accende): prima ogni
@@ -348,7 +400,7 @@ enum CapisciApp {
     static func capisci(_ desc: String, scelto: String = "") -> (tipo: String, nome: String) {
         let t = desc.lowercased()
         let ti: String = !scelto.isEmpty ? scelto
-            : c(auto, t) ? "AUTOMAZIONE"
+            : automazione(t) ? "AUTOMAZIONE"
             : c(#"negozi|e-?commerce|vend[eo]r|shop"#, t) ? "NEGOZIO"
             : c(#"portfoli|i miei lavori|galleria"#, t) ? "PORTFOLIO"
             : c(#"python|script|programm"#, t) ? "PROGRAMMA"
@@ -364,6 +416,8 @@ enum CapisciApp {
         }
         // 3. senza «per»: tolti orari, comandi e tipo, la prima parola che conta (con la seguente se è un verbo da solo)
         var s = t.replacingOccurrences(of: #"ogni\s+\S+"#, with: " ", options: .regularExpression)
+        // 30 dic: il nome è la cosa da fare, non il giorno («ogni lunedì e giovedì controlla gli ordini» → Ordini, non «Giovedì»)
+        s = s.replacingOccurrences(of: #"\b\#(giorni)|\bferial\w*|\blavorativ\w*|\bweekend|\bprimo\b|\bultimo\b"#, with: " ", options: .regularExpression)
         s = s.replacingOccurrences(of: #"\balle?\s+\d{1,2}(?:[:.]\d{2})?"#, with: " ", options: .regularExpression)
         s = s.replacingOccurrences(of: comandi, with: " ", options: .regularExpression)
         let parole = s.components(separatedBy: CharacterSet.letters.union(.decimalDigits).inverted).filter { $0.count > 2 && !vuote.contains($0) }
@@ -372,8 +426,12 @@ enum CapisciApp {
         return (ti, maiuscola(p0))
     }
 
-    /// La stima a creazione (col kit di JARVIS), come il mockup.
-    static let costo: [String: Double] = ["SITO": 0.10, "NEGOZIO": 0.15, "PORTFOLIO": 0.09, "APP": 0.08, "PROGRAMMA": 0.05, "AUTOMAZIONE": 0.001]   // 15.0 (13): l'automazione col modello veloce
+    /// La stima a creazione (col kit di JARVIS), come il mockup. 30 dic: con le prove scritte dalla sua richiesta e, quando serve, le
+    /// correzioni; oltre `massimo` JARVIS si ferma e tiene il giro migliore.
+    static let costo: [String: Double] = ["SITO": 0.12, "NEGOZIO": 0.17, "PORTFOLIO": 0.11, "APP": 0.11, "PROGRAMMA": 0.08, "AUTOMAZIONE": 0.002]
+    static let massimo = 0.40
+    /// La stima di una modifica o di una correzione (con le prove).
+    static let ritocco = 0.05
 
     /// Un lavoro lungo (lo fa stanotte): «completo», «gestionale», tante pagine, login, pagamenti, o una descrizione lunga.
     static func lungo(_ d: String) -> Bool {
@@ -413,41 +471,8 @@ struct SegnoApp: View {
         .accessibilityHidden(true)
     }
 
-    static func percorso(_ tipo: String, k: CGFloat, dx: CGFloat = 0, dy: CGFloat = 0) -> Path {
-        func p(_ x: CGFloat, _ y: CGFloat) -> CGPoint { CGPoint(x: dx + x * k, y: dy + y * k) }
-        func spezzata(_ v: [(CGFloat, CGFloat)], chiusa: Bool = false) -> Path {
-            var q = Path()
-            q.move(to: p(v[0].0, v[0].1))
-            for (x, y) in v.dropFirst() { q.addLine(to: p(x, y)) }
-            if chiusa { q.closeSubpath() }
-            return q
-        }
-        var d = Path()
-        switch tipo {
-        case "SITO":
-            d.addEllipse(in: CGRect(x: dx + 3.5 * k, y: dy + 3.5 * k, width: 17 * k, height: 17 * k))
-            d.move(to: p(3.5, 12)); d.addLine(to: p(20.5, 12))
-            d.move(to: p(12, 3.5)); d.addCurve(to: p(12, 20.5), control1: p(14.6, 6.1), control2: p(14.6, 17.9))
-            d.move(to: p(12, 3.5)); d.addCurve(to: p(12, 20.5), control1: p(9.4, 6.1), control2: p(9.4, 17.9))
-        case "NEGOZIO":
-            d.addPath(spezzata([(5, 8), (19, 8), (17.8, 20), (6.2, 20)], chiusa: true))
-            d.move(to: p(9, 8))
-            d.addArc(center: p(12, 8), radius: 3 * k, startAngle: .radians(.pi), endAngle: .radians(2 * .pi), clockwise: false)
-        case "PORTFOLIO":
-            d.addRoundedRect(in: CGRect(x: dx + 3.5 * k, y: dy + 5 * k, width: 17 * k, height: 14 * k), cornerSize: CGSize(width: 1.5 * k, height: 1.5 * k))
-            d.addPath(spezzata([(6, 16), (10, 11), (13, 14), (15, 12), (18, 16)]))
-        case "PROGRAMMA":
-            d.addPath(spezzata([(9, 8), (5, 12), (9, 16)]))
-            d.addPath(spezzata([(15, 8), (19, 12), (15, 16)]))
-        case "AUTOMAZIONE":
-            d.addPath(spezzata([(13, 3), (5, 13.5), (11, 13.5), (10, 21), (18, 10.5), (12, 10.5)], chiusa: true))
-        default:   // APP: quattro quadrati
-            for (x, y) in [(4.5, 4.5), (13.5, 4.5), (4.5, 13.5), (13.5, 13.5)] as [(CGFloat, CGFloat)] {
-                d.addRect(CGRect(x: dx + x * k, y: dy + y * k, width: 6 * k, height: 6 * k))
-            }
-        }
-        return d
-    }
+    /// 30 dic: il disegno sta in AttivitaJarvis.swift (lo usa anche l'isola, che è un'altra app).
+    static func percorso(_ tipo: String, k: CGFloat, dx: CGFloat = 0, dy: CGFloat = 0) -> Path { DisegnoTipo.percorso(tipo, k: k, dx: dx, dy: dy) }
 }
 
 // MARK: - La sezione
@@ -482,12 +507,26 @@ struct VistaApp: View {
     @State private var appRiquadro: String?          // 14 dic: il progetto di cui chiede (lo swipe sulla riga), il tasto CONFERMA
     @State private var eliminaSicuro = false
     @State private var giroElimina = 0
+    // 30 dic · il laboratorio: il progetto di cui il riquadro mostra i passi, i tasti sotto la frase (APRI, PROVE), la prova toccata,
+    // l'automazione che sta provando, il foglio con cui aprire un progetto (PROVE, dalla FUCINA o da un tasto)
+    @State private var segue: String?
+    @State private var tasti: [TastoLab] = []
+    @State private var guardata = ""
+    @State private var provo: String?
+    @State private var foglioApri = ""
     @FocusState private var scrive: Bool
     @Environment(\.sezioneDietro) private var dietro
     @Environment(\.accessibilityReduceMotion) private var riduci
 
+    /// Un tasto sotto la frase di JARVIS.
+    private struct TastoLab: Identifiable {
+        let id: String
+        let azione: () -> Void
+    }
+
     private var progetti: [ProgettoApp] { officina.progetti }
-    private var inCostruzione: Bool { progetti.contains { $0.inCostruzione } }
+    /// 30 dic: JARVIS sta lavorando su qualcosa (costruisce, cambia, prova, corregge).
+    private var alLavoro: Bool { progetti.contains { $0.alLavoro } }
 
     // 15.0 (13) (debug): il corpo diviso in tre pezzi (la pagina, i lavori di sottofondo, il resto): con tutti i modificatori in una catena
     // sola il compilatore rischiava di non finire il controllo dei tipi
@@ -496,13 +535,13 @@ struct VistaApp: View {
             .onChange(of: desc) { _, _ in leggiTipo() }
             // 15.0 (13): la notifica toccata apre l'app di cui parla (pronta) o dice com'è andata (errore), come il mockup
             .onChange(of: officina.daAprire, initial: true) { _, _ in apriDaNotifica() }
-            .onChange(of: progetti) { _, _ in apriDaNotifica() }
+            .onChange(of: progetti) { prima, ora in apriDaNotifica(); finiti(prima, ora) }
             .regia("Workshop", stato: testoSchermo, azioni: azioniRegia)
             .schedaTab("Workshop", perLaTab) { await toccoTab($0) }              // 15.0 (12): la scheda nella 3V
             // 15.0 (11): l'app aperta sale dal basso sopra la sezione (come `#appF` del mockup: 0,35 s, la curva dei fogli)
             .overlay {
                 if let a = aperta {
-                    AppAperta(progetto: a) { aperta = nil; Task { await officina.aggiorna() } }
+                    AppAperta(progetto: a, foglio: foglioApri) { aperta = nil; Task { await officina.aggiorna() } }
                         .id(a.id)
                         .transition(.move(edge: .bottom))
                 }
@@ -519,6 +558,7 @@ struct VistaApp: View {
             hud
             if !esito.isEmpty { riquadroJarvis }
             crea
+            AvvisiWorkshop(tinta: tinta)
             if let e = officina.errore {
                 AvvisoJarvis(testo: e, errore: true)                        // 15.0 (20): l'errore nel riquadro JARVIS
             }
@@ -543,19 +583,28 @@ struct VistaApp: View {
                 if officina.automazioni.contains(where: { $0.accesa && ($0.prossima ?? .distantFuture) < Date() }) { await officina.aggiorna() }
             }
         }
-        // mentre una costruisce: l'elenco ogni 2 secondi (la percentuale, il passo, Pronta). 15.0 (12): dietro (anche nella 3V, dove
-        // la scheda mostra le percentuali) ogni 4 secondi; senza lavori fermo. Solo letture del database: niente crediti
-        .task(id: inCostruzione ? (dietro ? 2 : 1) : 0) {
-            guard inCostruzione else { return }
+        // mentre JARVIS lavora: l'elenco ogni 2 secondi (la percentuale, il passo, Pronta). 15.0 (12): dietro (anche nella 3V, dove
+        // la scheda mostra le percentuali) ogni 4 secondi; senza lavori fermo. Solo letture del database: niente crediti.
+        // 30 dic: davanti il server sa che lui guarda, e non chiama né avvisa; dietro, o uscito, sì
+        .task(id: alLavoro ? (dietro ? 2 : 1) : 0) {
+            guard alLavoro else { return }
+            if dietro { officina.esco() }
             while !Task.isCancelled {
                 try? await Task.sleep(for: .seconds(dietro ? 4 : 2))
                 guard !Task.isCancelled else { return }
                 orologio = Date()
-                await officina.aggiorna()
-                if !officina.progetti.contains(where: { $0.inCostruzione }) { return }
+                await officina.aggiorna(guarda: !dietro)
+                if !officina.progetti.contains(where: { $0.alLavoro }) { return }
             }
         }
-        .onDisappear { daTab = false; dettatura.ferma() }
+        .onReceive(NotificationCenter.default.publisher(for: UIApplication.didEnterBackgroundNotification)) { _ in
+            if alLavoro { officina.esco() }
+        }
+        .onDisappear {
+            daTab = false
+            dettatura.ferma()
+            if alLavoro { officina.esco() }
+        }
         .onChange(of: dettatura.testo) { _, nuovo in
             guard dettatura.attivo, !daTab else { return }          // dalla tab la frase non va nel campo CREA di qui
             desc = (baseDettatura + " " + nuovo).trimmingCharacters(in: .whitespaces)
@@ -576,6 +625,7 @@ struct VistaApp: View {
         .onChange(of: statoTabApp) { _, _ in
             guard let id = tabApp, let a = progetti.first(where: { $0.id == id }) else { return }
             if a.pronta { tabTesto = "Pronta: \(a.nome). La trova nel Workshop."; tabApp = nil }
+            else if a.storta { tabTesto = "\(a.daProvare ? "Da provare" : "Non finita"): \(a.nome). Si apre lo stesso, nel Workshop."; tabApp = nil }
             else if a.inErrore { tabTesto = "Non sono riuscito a finire \(a.nome), Sir: la trova nel Workshop."; tabApp = nil }
         }
     }
@@ -587,14 +637,32 @@ struct VistaApp: View {
 
     // MARK: STATO · IDEE · COSTI
 
+    /// 30 dic: chi lavora adesso (col passo da solo: col nome davanti si tagliava), chi è di stanotte, poi chi non è finito (arancione).
+    private struct StatoHUD {
+        let grande: String
+        let sotto: String
+        let pct: Int
+        var gira = false
+        var no = false
+    }
+
+    private var statoHUD: StatoHUD {
+        if let l = progetti.first(where: { $0.inCostruzione }) ?? progetti.first(where: { $0.lavora != nil }) {
+            let pct = l.pctOra(orologio)
+            return StatoHUD(grande: "\(pct)%", sotto: l.faseOra == "correggo" ? "correggo" : l.passoOra, pct: pct, gira: true)
+        }
+        if progetti.contains(where: { $0.inAttesa }) { return StatoHUD(grande: "7:00", sotto: "stanotte", pct: 0) }
+        let z = progetti.filter { $0.storta }
+        guard let a = z.first else { return StatoHUD(grande: "100%", sotto: "tutto pronto", pct: 100) }
+        guard z.count == 1 else { return StatoHUD(grande: "\(z.count)", sotto: "non finite", pct: 50, no: true) }
+        guard let p = a.prove, p.tot > 0 else { return StatoHUD(grande: "?", sotto: "da provare", pct: 0, no: true) }
+        return StatoHUD(grande: "\(p.ok)/\(p.tot)", sotto: "non finita", pct: p.ok * 100 / p.tot, no: true)
+    }
+
     private var hud: some View {
-        let c = progetti.first(where: { $0.inCostruzione })
-        let n = progetti.first(where: { $0.inAttesa })
-        let pct: Int = c.map({ $0.pctOra(orologio) }) ?? (n != nil ? 0 : 100)
-        let statoGrande: String = c.map({ "\($0.pctOra(orologio))%" }) ?? (n != nil ? "7:00" : "100%")
-        let statoSotto: String = c.map({ "\($0.nome) · \($0.passo)" }) ?? n.map({ "\($0.nome) · stanotte" }) ?? "tutto pronto"
+        let q = statoHUD
         return HStack(spacing: 10) {
-            tessera("stato", "STATO", grande: statoGrande, sotto: statoSotto) { IconaStatoHUD(pct: pct, lavora: c != nil, ferma: dietro || riduci) }
+            tessera("stato", "STATO", grande: q.grande, sotto: q.sotto, no: q.no) { IconaStatoHUD(pct: q.pct, lavora: q.gira, ferma: dietro || riduci, no: q.no) }
             tessera("idee", "IDEE", grande: "3", sotto: "nuove") { IconaIdeeHUD(ferma: dietro || riduci) }
             tessera("costi", "COSTI", grande: dollariApp(officina.mese.totale), sotto: meseOggi) { IconaCostiHUD() }
         }
@@ -605,7 +673,7 @@ struct VistaApp: View {
             max(0, min(11, Calendar.current.component(.month, from: Date()) - 1))]
     }
 
-    private func tessera<Icona: View>(_ k: String, _ titolo: String, grande: String, sotto: String, @ViewBuilder icona: () -> Icona) -> some View {
+    private func tessera<Icona: View>(_ k: String, _ titolo: String, grande: String, sotto: String, no: Bool = false, @ViewBuilder icona: () -> Icona) -> some View {
         let scelto = hudScelto == k
         let disegno = icona()
         return Button { toccaHUD(k) } label: {
@@ -622,7 +690,7 @@ struct VistaApp: View {
                     .lineLimit(1).minimumScaleFactor(0.6)
                 Text(sotto.uppercased())
                     .font(.system(size: 9.5, weight: .medium, design: .monospaced)).tracking(0.6)
-                    .foregroundStyle(OP.c(0.6)).lineLimit(1).truncationMode(.tail)
+                    .foregroundStyle(no ? Color.arancioLab : OP.c(0.6)).lineLimit(1).truncationMode(.tail)
             }
             .padding(.top, 11).padding(.horizontal, 14).padding(.bottom, 12)
             .frame(maxWidth: .infinity, minHeight: 92, alignment: .leading)
@@ -657,18 +725,33 @@ struct VistaApp: View {
         let c = progetti.filter({ $0.inCostruzione })
         let n = progetti.filter({ $0.inAttesa })
         let on = progetti.filter({ $0.online != nil })
-        let parti = c.map { "\($0.nome) è al \($0.pctOra(orologio))%, pronta fra poco" } + n.map { "\($0.nome) la faccio stanotte, alle 7 è pronta" }
+        // 30 dic: anche quelle che sta cambiando o provando, quelle non finite e quelle mai provate, l'automazione spenta da una prova
+        let l = progetti.filter({ $0.lavora != nil })
+        let z = progetti.filter({ $0.storta && $0.lavora == nil })
+        let nonFinite = z.filter({ !$0.daProvare }).map { "\($0.nome) (\($0.prove?.detto ?? ""))" }
+        let daProvare = z.filter({ $0.daProvare }).map(\.nome)
+        var parti: [String] = c.map { "\($0.nome) è al \($0.pctOra(orologio))%, pronta fra poco" }
+        parti += l.map { "\($0.nome) è al \($0.pctOra(orologio))%, la sto \($0.lavora?.cosa == "riprova" ? "provando" : "sistemando")" }
+        parti += n.map { "\($0.nome) la faccio stanotte, alle 7 è pronta" }
         let accese = officina.automazioni.filter { $0.accesa }.count
-        let auto: String = accese == 0 ? "Nessuna automazione accesa." : accese == 1 ? "C'è un'automazione accesa." : "Le automazioni accese sono \(accese)."
-        dice((parti.isEmpty ? "Niente in costruzione, Sir. " : parti.joined(separator: "; ") + ". ")
-             + "Online: \(on.isEmpty ? "nessuna" : on.map(\.nome).joined(separator: ", ")). \(auto)", tieniHUD: true)
+        var t = parti.isEmpty ? "Niente in costruzione, Sir. " : parti.joined(separator: "; ") + ". "
+        if !nonFinite.isEmpty { t += "Non \(nonFinite.count == 1 ? "finita" : "finite"): \(Battute.elenco(nonFinite)). " }
+        if !daProvare.isEmpty { t += "Da provare: \(Battute.elenco(daProvare)). " }
+        t += "Online: \(on.isEmpty ? "nessuna" : on.map(\.nome).joined(separator: ", ")). "
+        t += accese == 0 ? "Nessuna automazione accesa." : accese == 1 ? "C'è un'automazione accesa." : "Le automazioni accese sono \(accese)."
+        if let sp = officina.automazioni.first(where: { !$0.spenta.isEmpty }) { t += " \(sp.nome) è spenta: \(sp.spenta)." }
+        dice(t, tieniHUD: true)
     }
 
     /// IDEE: tre app prese dalle sue giornate (la funzione: modello veloce, una volta al giorno).
     private func ideeJ() async {
         dice("Ci penso, Sir…", tieniHUD: true)
-        guard let r = await officina.idee(), !r.idee.isEmpty else {
-            if hudScelto == "idee" { dice("Oggi non mi viene niente di buono, Sir. Riprovi più tardi.", tieniHUD: true) }
+        let risposta = await officina.idee()
+        guard let r = risposta, !r.idee.isEmpty else {
+            guard hudScelto == "idee" else { return }
+            // 30 dic: il motivo vero («il credito è finito»), non sempre «non mi viene niente di buono»
+            let motivo = risposta?.motivo ?? "non raggiungo il workshop"
+            dice(motivo.isEmpty ? "Oggi non mi viene niente di buono, Sir. Riprovi più tardi." : "Non ci sono riuscito, Sir: \(motivo).", tieniHUD: true)
             return
         }
         guard hudScelto == "idee" else { return }
@@ -685,6 +768,7 @@ struct VistaApp: View {
         if m.altro > 0 { t += ", \(m.altro) tra modifiche, voce, domande e automazioni (\(dollariApp(m.costoAltro)))" }
         t += "."
         if m.avvii > 0 { t += " Programmi: \(m.avvii) \(m.avvii == 1 ? "avvio" : "avvii") su GitHub, \(m.minuti) \(m.minuti == 1 ? "minuto" : "minuti") (dentro i gratis)." }
+        if m.corse > 0 { t += " Prove: \(Battute.quanti(m.corse, "giro", "giri")) su GitHub, \(Battute.quanti(m.minutiProve, "minuto", "minuti")) (dentro i gratis)." }
         if let c = m.cara { t += " La più cara: \(c.nome), \(dollariApp(c.costo))." }
         dice(t, tieniHUD: true)
     }
@@ -694,6 +778,9 @@ struct VistaApp: View {
         autoRiquadro = nil                                    // 15.0 (14): una frase nuova toglie il tasto ELIMINA
         appRiquadro = nil
         eliminaSicuro = false
+        segue = nil                                           // 30 dic: e i passi e i tasti della frase di prima
+        tasti = []
+        guardata = ""
         esito = t
         esitoCosto = costo
         idee = nuove
@@ -719,30 +806,70 @@ struct VistaApp: View {
                     }
                 }
             }
+            // 30 dic · il laboratorio: i passi del lavoro dal vivo, o il giro di prova dell'automazione toccata
+            if let id = segue, let a = progetti.first(where: { $0.id == id }), a.alLavoro {
+                PassiLab(passi: a.passi, ferma: dietro)
+            }
+            let auto: AutomazioneApp? = autoRiquadro.flatMap { id in officina.automazioni.first(where: { $0.id == id }) }
+            let daTogliere: ProgettoApp? = auto != nil ? nil : appRiquadro.flatMap { id in progetti.first(where: { $0.id == id }) }
+            if let a = auto { bloccoAutomazione(a) }
             // 15.0 (14): toccata la riga di un'automazione, sotto la frase ELIMINA › CONFERMA (3 secondi), come Studio, Satellite e Lidar.
             // 14 dic: lo stesso tasto per un progetto, dopo lo swipe sulla sua riga (parte già da CONFERMA: lo swipe è il primo tocco)
-            if let id = autoRiquadro, let a = officina.automazioni.first(where: { $0.id == id }) {
-                tastoElimina(a.nome) { toccaElimina(a) }
-            } else if let id = appRiquadro, let p = officina.progetti.first(where: { $0.id == id }) {
-                tastoElimina(p.nome) { toccaEliminaProgetto(p) }
+            if !tasti.isEmpty || auto != nil || daTogliere != nil {
+                HStack(spacing: 8) {
+                    ForEach(tasti) { t in tastoPiccolo(t.id) { Suoni.tocco(); t.azione() } }
+                    if let a = auto {
+                        tastoPiccolo("PROVA") { Suoni.tocco(); Task { await provaAutomazione(a) } }.disabled(provo != nil)
+                        tastoElimina(a.nome) { toccaElimina(a) }
+                    } else if let p = daTogliere {
+                        tastoElimina(p.nome) { toccaEliminaProgetto(p) }
+                    }
+                }
+                .padding(.top, 2)
             }
         }
         .id("riquadroWorkshop")
     }
 
-    private func tastoElimina(_ nome: String, _ azione: @escaping () -> Void) -> some View {
-        let rosso = Color(red: 1, green: 107 / 255, blue: 107 / 255)                                            // #ff6b6b
-        return Button(action: azione) {
-            Text(eliminaSicuro ? "CONFERMA" : "ELIMINA")
+    private func tastoPiccolo(_ testo: String, _ colore: Color = .ciano, _ azione: @escaping () -> Void) -> some View {
+        Button(action: azione) {
+            Text(testo)
                 .font(.system(size: 9, weight: .semibold, design: .monospaced)).tracking(1)
-                .foregroundStyle(eliminaSicuro ? rosso : Color.ciano)
-                .padding(.vertical, 6).padding(.horizontal, 10).frame(minHeight: 30)
-                .overlay(RoundedRectangle(cornerRadius: 8).stroke(eliminaSicuro ? rosso.opacity(0.6) : Color.ciano.opacity(0.3), lineWidth: 1))
+                .foregroundStyle(colore)
+                .padding(.horizontal, 10).frame(minWidth: 72, minHeight: 34)
+                .overlay(RoundedRectangle(cornerRadius: 8).stroke(colore.opacity(colore == .ciano ? 0.3 : 0.6), lineWidth: 1))
                 .contentShape(RoundedRectangle(cornerRadius: 8))
         }
         .buttonStyle(StileStark())
-        .padding(.top, 2)
-        .accessibilityLabel(eliminaSicuro ? "Conferma: elimina \(nome)" : "Elimina \(nome)")
+    }
+
+    private func tastoElimina(_ nome: String, _ azione: @escaping () -> Void) -> some View {
+        let rosso = Color(red: 1, green: 107 / 255, blue: 107 / 255)                                            // #ff6b6b
+        return tastoPiccolo(eliminaSicuro ? "CONFERMA" : "ELIMINA", eliminaSicuro ? rosso : .ciano, azione)
+            .accessibilityLabel(eliminaSicuro ? "Conferma: elimina \(nome)" : "Elimina \(nome)")
+    }
+
+    /// 30 dic · quello che si sa di un'automazione dal giro di prova: la notifica (o la telefonata) che arriverà, le prossime tre volte,
+    /// quello che non va, quello che passa (toccato, dice cosa guarda).
+    @ViewBuilder private func bloccoAutomazione(_ a: AutomazioneApp) -> some View {
+        if let p = a.prove, !p.notifica.isEmpty { AnteprimaAvviso(testo: p.notifica, chiama: a.chiama) }
+        if a.accesa, !a.prossime.isEmpty { RegoleObiettivo(voci: a.prossime, tinta: tinta) }
+        if let p = a.prove {
+            ForEach(p.no) { RigaNonPassa(prova: $0) }
+            ProvePassate(prove: p.elenco, guardata: $guardata)
+        }
+    }
+
+    /// PROVA: un giro finto (niente mandato, niente avviato).
+    private func provaAutomazione(_ a: AutomazioneApp) async {
+        guard provo == nil else { return }
+        provo = a.id
+        defer { provo = nil }
+        dice("Provo \(a.nome), Sir: niente parte davvero.")
+        let r = await officina.provaAutomazione(a)
+        guard let nuova = r, let p = nuova.prove else { dice("Non raggiungo il workshop, Sir. Riprovi fra poco."); return }
+        if let no = p.no.first { dice("\(nuova.nome) non va, Sir: \(no.detto).") } else { dice("\(nuova.nome): \(p.detto), Sir.") }
+        autoRiquadro = nuova.id
     }
 
     /// Il primo tocco chiede CONFERMA per 3 secondi, il secondo elimina (come l'archivio del Lidar). Lo stato cambia subito, nel
@@ -879,7 +1006,8 @@ struct VistaApp: View {
         let d = (detta ?? desc).trimmingCharacters(in: .whitespacesAndNewlines)
         guard !d.isEmpty else { scrive = true; dice("Cosa le costruisco, Sir? Me lo descriva qui sopra o lo detti."); return nil }
         let c = CapisciApp.capisci(d, scelto: campo && tipoMano ? tipo : "")
-        let ti = c.tipo, costo = "stima \(dollariApp(CapisciApp.costo[ti] ?? 0.08))"
+        // 30 dic: la stima e il massimo (oltre, JARVIS smette di correggere e tiene il giro migliore)
+        let ti = c.tipo, costo = "stima \(dollariApp(CapisciApp.costo[ti] ?? 0.11)), massimo \(dollariApp(CapisciApp.massimo))"
         // un nome già usato non si ripete: «Lavori» c'è già → «Sito lavori»
         let usati = Set(progetti.map { $0.nome.lowercased() } + officina.automazioni.map { $0.nome.lowercased() })
         var nome = c.nome
@@ -891,24 +1019,32 @@ struct VistaApp: View {
         if ti == "AUTOMAZIONE" {
             lavoro = true
             defer { lavoro = false }
+            dice("La scrivo e la provo, Sir.")
             let r = await officina.creaAutomazione(d, nome: nome)
-            guard r.automazione != nil else {
+            guard let nuova = r.automazione else {
                 dice(r.motivo ?? "Non raggiungo il workshop, Sir: la descrizione resta qui, riprovi fra poco.", costo: r.costo > 0 ? dollariApp(r.costo) : "")
                 return nil
             }
             if campo { desc = ""; tipo = ""; tipoMano = false; scrive = false }
-            if let pr = r.programma {
-                dice("Fatta, Sir: per questa scrivo il programma «\(pr)» (circa 0,05 $); parte \(r.detta), la prima volta \(r.prima).",
+            if let spenta = r.motivo {
+                // 30 dic: una prova non passa: c'è, ma spenta, e il riquadro dice perché
+                dice(spenta, costo: dollariApp(r.costo))
+                Suoni.errore()
+            } else if let pr = r.programma {
+                dice("Fatta, Sir: per questa scrivo il programma «\(pr)» (circa \(dollariApp(CapisciApp.costo["PROGRAMMA"] ?? 0.08))); parte \(r.detta), la prima volta \(r.prima).",
                      costo: dollariApp(r.costo))
+                segue = officina.progetti.first(where: { $0.nome == pr })?.id
             } else {
                 dice("Fatta, Sir: parte \(r.detta), la prima volta \(r.prima).", costo: dollariApp(r.costo))
+                Suoni.pronto()
             }
+            if r.programma == nil { autoRiquadro = nuova.id }                    // la notifica che arriverà, le prossime volte, le prove
             return nil
         }
         let lungo = stanotte || CapisciApp.lungo(d)
         lavoro = true
         defer { lavoro = false }
-        guard let p = await officina.crea(descrizione: d, tipo: ti, nome: nome, stanotte: lungo) else {
+        guard let p = await officina.crea(descrizione: d, tipo: ti, nome: nome, stanotte: lungo, scelto: campo && tipoMano) else {
             dice("Non raggiungo il workshop, Sir: la descrizione resta qui, riprovi fra poco.")
             return nil
         }
@@ -920,6 +1056,8 @@ struct VistaApp: View {
         } else {
             orologio = Date()
             dice("Ci lavoro, Sir: di solito un paio di minuti. Può fare altro, Le dico io quando è pronta.", costo: costo)
+            segue = p.id                                       // 30 dic: i passi dal vivo, qui sotto e nell'isola quando esce
+            IsolaJarvis.workshop(p)
         }
         return p
     }
@@ -933,7 +1071,7 @@ struct VistaApp: View {
 
     private var perLaTab: MiniSezioni.Dati {
         var d = MiniSezioni.Dati()
-        d.voci = progetti.filter { $0.inCostruzione || $0.inAttesa }.map {
+        d.voci = progetti.filter { $0.alLavoro || $0.inAttesa }.map {
             MiniSezioni.Voce(id: $0.id, testo: $0.nome, coda: $0.inAttesa ? "stanotte" : "\($0.pctOra(orologio))%")
         }
         let sente = daTab && dettatura.attivo
@@ -951,7 +1089,7 @@ struct VistaApp: View {
         guard id == "crea" else {
             // una app in costruzione: dove è arrivata
             guard let a = progetti.first(where: { $0.id == id }) else { return nil }
-            return a.inAttesa ? "Stanotte: alle 7 la trova pronta." : "In costruzione · \(a.passo)"
+            return a.inAttesa ? "Stanotte: alle 7 la trova pronta." : a.lavora != nil ? "La sistemo · \(a.passoOra)" : "In costruzione · \(a.passo)"
         }
         // di nuovo il tasto mentre ascolta: la frase è finita
         if daTab && dettatura.attivo { Task { await creaDaTab() }; return nil }
@@ -1019,7 +1157,9 @@ struct VistaApp: View {
 
     private func sottoDi(_ a: ProgettoApp) -> String {
         if a.inAttesa { return "pronta alle 7:00" }
-        if a.inCostruzione { return a.passo }
+        if a.alLavoro { return a.passoOra }
+        if a.daProvare { return "da provare" }                 // 30 dic: scritta, mai provata
+        if a.storta { return "non finita · \(a.nonPassano)" }
         if a.inErrore { return a.passo.isEmpty ? "non finita" : a.passo }
         if let o = a.online { return o.replacingOccurrences(of: "matteocosta1.github.io/", with: "online · /") }
         return a.doveScritto
@@ -1036,7 +1176,7 @@ struct VistaApp: View {
             VStack(alignment: .leading, spacing: 3) {
                 Text(a.nome).font(.system(size: 15, weight: .semibold)).foregroundStyle(.white).lineLimit(1)
                 Text(sottoDi(a).uppercased()).font(.system(size: 10, weight: .medium, design: .monospaced)).tracking(0.8)
-                    .foregroundStyle(Color.tenue).lineLimit(1).truncationMode(.tail)
+                    .foregroundStyle(a.storta && !a.alLavoro ? Color.arancioLab : Color.tenue).lineLimit(1).truncationMode(.tail)
             }
             .frame(maxWidth: .infinity, alignment: .leading)
             destra(a, pct: pct)
@@ -1048,7 +1188,7 @@ struct VistaApp: View {
             if a.online != nil { Capsule().fill(tinta).frame(width: 2).padding(.vertical, 10).shadow(color: tinta, radius: 5) }
         }
         .overlay(alignment: .bottom) {
-            if a.inCostruzione {
+            if a.alLavoro {
                 GeometryReader { g in
                     ZStack(alignment: .leading) {
                         Rectangle().fill(tinta.opacity(0.12))
@@ -1072,27 +1212,38 @@ struct VistaApp: View {
 
     @ViewBuilder private func destra(_ a: ProgettoApp, pct: Int) -> some View {
         let etichetta = Font.system(size: 10, weight: .bold, design: .monospaced)
-        if a.inCostruzione {
+        if a.alLavoro {
             Text("\(pct)%").font(.system(size: 15, weight: .bold, design: .monospaced)).foregroundStyle(ColoriHUD.chiaro)
                 .contentTransition(.numericText(value: Double(pct)))
         } else if a.inAttesa || a.inErrore {
-            Button { Suoni.tocco(); Task { await oraApp(a) } } label: {
-                Text("ORA").font(etichetta).tracking(1.4).foregroundStyle(tinta)
-                    .padding(.vertical, 5).padding(.horizontal, 12)
-                    .overlay(Capsule().stroke(tinta, lineWidth: 1))
-                    .contentShape(Capsule())
-            }
-            .buttonStyle(StileStark())
-            .disabled(lavoro)
-            .accessibilityLabel("Costruisci ora \(a.nome)")
-        } else if a.online != nil {
-            HStack(spacing: 6) {
-                PuntoVivo(tinta: tinta, fermo: dietro || riduci)
-                Text("ONLINE").font(etichetta).tracking(1.4).foregroundStyle(OP.c(0.7))
-            }
+            pillolaRiga("ORA", "Costruisci ora \(a.nome)") { Task { await oraApp(a) } }
+        } else if a.daProvare {
+            pillolaRiga("PROVA", "Prova \(a.nome)") { Task { await riprova(a, correggi: false) } }      // 30 dic: GitHub era fermo
+        } else if a.storta {
+            Text("\(a.prove?.ok ?? 0) SU \(a.prove?.tot ?? 0)").font(etichetta).tracking(1.4).foregroundStyle(Color.arancioLab)
         } else {
-            Text(a.quando.uppercased()).font(etichetta).tracking(1.4).foregroundStyle(OP.c(0.7))
+            HStack(spacing: 6) {
+                if a.prove?.tutte == true {                    // 30 dic: la spunta, tutte le prove passate
+                    SegnoLab(si: true).stroke(tinta, style: StrokeStyle(lineWidth: 1.4, lineCap: .round, lineJoin: .round)).frame(width: 12, height: 12)
+                        .accessibilityLabel("Prove passate")
+                }
+                if a.online != nil { PuntoVivo(tinta: tinta, fermo: dietro || riduci) }
+                Text(a.online != nil ? "ONLINE" : a.quando.uppercased()).font(etichetta).tracking(1.4).foregroundStyle(OP.c(0.7))
+            }
         }
+    }
+
+    /// Il tasto a pillola in fondo a una riga (ORA, PROVA).
+    private func pillolaRiga(_ testo: String, _ voce: String, _ azione: @escaping () -> Void) -> some View {
+        Button { Suoni.tocco(); azione() } label: {
+            Text(testo).font(.system(size: 10, weight: .bold, design: .monospaced)).tracking(1.4).foregroundStyle(tinta)
+                .padding(.vertical, 5).padding(.horizontal, 12)
+                .overlay(Capsule().stroke(tinta, lineWidth: 1))
+                .contentShape(Capsule())
+        }
+        .buttonStyle(StileStark())
+        .disabled(lavoro)
+        .accessibilityLabel(voce)
     }
 
     /// 15.0 (13): come `rigaAuto` del mockup: l'orario e la prossima volta (o «spenta»), la leva a destra; toccata, JARVIS dice
@@ -1105,9 +1256,9 @@ struct VistaApp: View {
                 .overlay(RoundedRectangle(cornerRadius: 11).stroke(tinta.opacity(0.38), lineWidth: 1))
             VStack(alignment: .leading, spacing: 3) {
                 Text(a.nome).font(.system(size: 15, weight: .semibold)).foregroundStyle(.white).lineLimit(1)
-                Text(((a.orario.isEmpty ? a.frase : a.orario) + (a.accesa ? (a.prossima == nil ? "" : " · " + a.quando(orologio)) : " · spenta")).uppercased())
+                Text(sottoAutomazione(a).uppercased())
                     .font(.system(size: 10, weight: .medium, design: .monospaced)).tracking(0.8)
-                    .foregroundStyle(Color.tenue).lineLimit(1)
+                    .foregroundStyle(a.spenta.isEmpty ? Color.tenue : Color.arancioLab).lineLimit(1)
             }
             .frame(maxWidth: .infinity, alignment: .leading)
             LevaApp(accesa: a.accesa, tinta: tinta) { Task { await leva(a) } }
@@ -1121,12 +1272,19 @@ struct VistaApp: View {
         .accessibilityAction(named: "Ultimo giro") { diceAutomazione(a) }   // la leva resta un tasto a sé per VoiceOver
     }
 
-    /// L'ultimo giro di un'automazione, scritto nel riquadro di JARVIS.
+    /// L'orario e la prossima volta; spenta da una prova che non passa, il motivo (arancione).
+    private func sottoAutomazione(_ a: AutomazioneApp) -> String {
+        if !a.spenta.isEmpty { return "spenta · \(a.spenta)" }
+        let quando = a.orario.isEmpty ? a.frase : a.orario
+        guard a.accesa else { return quando + " · spenta" }
+        return a.prossima == nil ? quando : quando + " · " + a.quando(orologio)
+    }
+
     /// 14 dic (il signore: «si fa uno swipe e ci chiede se dobbiamo eliminare il progetto»): JARVIS chiede nel riquadro, e il riquadro
     /// sale in cima alla pagina (la riga può essere più giù, fuori dalla vista). CONFERMA per 3 secondi, poi ELIMINA, come le automazioni.
     private func chiediElimina(_ a: ProgettoApp) {
         Suoni.tocco()
-        if a.inCostruzione { dice("La sto costruendo, Sir: la elimino quando ha finito."); CampoInAlto.porta("riquadroWorkshop"); return }
+        if a.alLavoro { dice("La sto \(a.inCostruzione ? "costruendo" : "sistemando"), Sir: la elimino quando ha finito."); CampoInAlto.porta("riquadroWorkshop"); return }
         let perso = a.kit || a.tipo == "NEGOZIO" ? "Codice, versioni e dati vanno persi per sempre." : "Codice e versioni vanno persi per sempre."
         dice("Elimino «\(a.nome)», Sir? \(perso)" + (a.online != nil ? " La tolgo anche da internet." : ""))
         appRiquadro = a.id
@@ -1161,8 +1319,11 @@ struct VistaApp: View {
         }
     }
 
+    /// L'ultimo giro di un'automazione, scritto nel riquadro di JARVIS, col giro di prova sotto (30 dic).
     private func diceAutomazione(_ a: AutomazioneApp) {
-        if let u = a.ultima {
+        if !a.spenta.isEmpty {
+            dice("\(a.nome) è spenta, Sir: \(a.spenta).")
+        } else if let u = a.ultima {
             let esito = a.esito.isEmpty ? "fatto" : a.esito
             dice("\(a.nome), ultimo giro \(AutomazioneApp.giorno(u, orologio)): \(esito)." + (a.accesa ? " La prossima \(a.quando(orologio))." : " Ora è spenta."))
         } else {
@@ -1181,7 +1342,11 @@ struct VistaApp: View {
     private func toccaRiga(_ a: ProgettoApp) {
         Suoni.tocco()
         scelta = a.id
-        if let s = nonPronta(a) { dice(s); return }
+        if let s = nonPronta(a) {
+            dice(s)
+            if a.inCostruzione { segue = a.id }                // 30 dic: coi passi sotto la frase
+            return
+        }
         apri(a)
     }
 
@@ -1206,13 +1371,64 @@ struct VistaApp: View {
     private func apriDaNotifica() {
         guard let id = officina.daAprire, let a = progetti.first(where: { $0.id == id }) else { return }
         officina.daAprire = nil
-        if a.pronta { scelta = a.id; apri(a) } else { toccaRiga(a) }
+        if a.siApre { scelta = a.id; apri(a) } else { toccaRiga(a) }
     }
 
-    /// L'app pronta, a schermo pieno (VOCE · MODIFICA · VERSIONI · PUBBLICA · CODICE): AppAperta.swift.
-    private func apri(_ a: ProgettoApp) {
+    /// L'app pronta (o non finita: si apre lo stesso), a schermo pieno (VOCE · MODIFICA · PROVE · VERSIONI · PUBBLICA · CODICE):
+    /// AppAperta.swift. `foglio`: già su quel foglio (PROVE).
+    private func apri(_ a: ProgettoApp, foglio: String = "") {
         dice("")
+        foglioApri = foglio
         aperta = a
+    }
+
+    // MARK: 30 dic · i lavori finiti, le prove
+
+    /// Un lavoro finito mentre guarda: JARVIS lo dice nel riquadro, coi tasti (fuori da qui lo chiama o lo avvisa il server). Il progetto
+    /// aperto lo dice la sua pagina; con un altro aperto, l'avviso in alto.
+    private func finiti(_ prima: [ProgettoApp], _ ora: [ProgettoApp]) {
+        for v in prima where v.alLavoro {
+            guard let a = ora.first(where: { $0.id == v.id }), !a.alLavoro else { continue }
+            guard !dietro else { continue }                    // non davanti: l'isola la chiude il server, che lo chiama
+            IsolaJarvis.chiudiWorkshop(a.id)
+            guard aperta?.id != a.id else { continue }
+            let nuova = v.inCostruzione
+            Task { await raccontaFine(a, nuova: nuova) }
+        }
+    }
+
+    private func raccontaFine(_ a: ProgettoApp, nuova: Bool) async {
+        var frase = nuova ? FrasiLab.finita(a) : ""
+        // finito da pochi secondi: se no l'ha già saputo al telefono o da una notifica (era fuori), e qui si scrive e basta
+        var appena = nuova && Date().timeIntervalSince(a.aggiornata ?? .distantPast) < 12
+        if a.inErrore { frase = "Non sono riuscito a finire \(a.nome), Sir. Tocchi Ora per riprovare." }
+        if !nuova, let e = (await officina.stato(a.id))?.esito { frase = e.frase; appena = e.appena }
+        if frase.isEmpty { frase = FrasiLab.punto(a) }
+        if appena { if a.inErrore || a.storta { Suoni.errore() } else { Suoni.pronto() } }
+        guard aperta == nil else { if appena { PonteJarvis.avviso(frase) }; return }
+        dice(frase)
+        guard a.siApre else { return }
+        tasti = [TastoLab(id: "APRI") { scelta = a.id; apri(a) }]
+        if a.storta { tasti.append(TastoLab(id: "PROVE") { scelta = a.id; apri(a, foglio: "prove") }) }
+    }
+
+    /// PROVA e CORREGGI dalla riga o a voce: partono e il riquadro mostra i passi. Nil: partita; se no quello che ha detto JARVIS.
+    @discardableResult
+    private func riprova(_ a: ProgettoApp, correggi: Bool) async -> String? {
+        if a.alLavoro { dice("Ci sto già lavorando, Sir."); segue = a.id; return esito }
+        if correggi, let p = a.prove, p.tutte { dice("\(a.nome) è a posto, Sir: \(p.detto)."); return esito }
+        lavoro = true
+        defer { lavoro = false }
+        scelta = a.id
+        dice(correggi ? "Correggo \(a.nome), Sir." : "Provo \(a.nome), Sir.", costo: correggi ? "stima \(dollariApp(CapisciApp.ritocco))" : "")
+        if let motivo = await officina.riprova(a.id, correggi: correggi) {
+            dice(motivo.isEmpty ? "Non raggiungo il workshop, Sir. Riprovi fra poco." : "Non è partita, Sir: \(motivo).")
+            return esito
+        }
+        orologio = Date()
+        segue = a.id
+        if let p = progetti.first(where: { $0.id == a.id }) { IsolaJarvis.workshop(p) }
+        return nil
     }
 
     private func oraApp(_ a: ProgettoApp) async {
@@ -1222,6 +1438,8 @@ struct VistaApp: View {
         if await officina.ora(a.id) {
             orologio = Date()
             dice("Allora ci lavoro adesso, Sir. Le dico io quando è pronta.")
+            segue = a.id
+            if let p = progetti.first(where: { $0.id == a.id }) { IsolaJarvis.workshop(p) }
         } else {
             dice("Non raggiungo il workshop, Sir. Riprovi fra poco.")
         }
@@ -1232,15 +1450,28 @@ struct VistaApp: View {
     private var datiOlo: DatiAppOlo {
         DatiAppOlo(app: progetti, scelta: scelta, ora: orologio,
                    scegli: { id in scelta = id },
-                   apri: { id in if let a = progetti.first(where: { $0.id == id }), a.pronta { apri(a) } },
-                   costruisciOra: { id in if let a = progetti.first(where: { $0.id == id }) { Task { await oraApp(a) } } })
+                   apri: { id in if let a = progetti.first(where: { $0.id == id }), a.siApre { apri(a) } },
+                   costruisciOra: { id in if let a = progetti.first(where: { $0.id == id }) { Task { await oraApp(a) } } },
+                   vediProve: { id in if let a = progetti.first(where: { $0.id == id }), a.siApre { apri(a, foglio: "prove") } })
     }
 
     // MARK: la regia (JARVIS vede la pagina e la usa a voce)
 
+    /// Com'è un progetto, per JARVIS (30 dic: anche le prove).
+    private func comeSta(_ a: ProgettoApp) -> String {
+        if a.inCostruzione { return "in costruzione \(a.pctOra(orologio))%, \(a.passo.lowercased())" }
+        if a.lavora != nil { return "la sta sistemando \(a.pctOra(orologio))%, \(a.passoOra.lowercased())" }
+        if a.inAttesa { return "stanotte" }
+        if a.inErrore { return "non riuscita" }
+        if a.daProvare { return "scritta ma non provata" }
+        if a.storta { return "non finita, \(a.prove?.detto ?? ""), non passano: \(a.nonPassano)" }
+        let prove = a.prove?.tutte == true ? ", \(a.prove?.detto ?? "")" : ""
+        return (a.online != nil ? "online" : "pronta") + prove
+    }
+
     private var testoSchermo: String {
         let righe = visibili.prefix(15).map { a in                        // 15.0 (16): nell'ordine dello schermo
-            "\(a.nome) (\(a.tipo.lowercased()), \(a.inCostruzione ? "in costruzione \(a.pctOra(orologio))%" : a.inAttesa ? "stanotte" : a.inErrore ? "non finita" : a.online != nil ? "online" : "pronta"))"
+            "\(a.nome) (\(a.tipo.lowercased()), \(comeSta(a)))"
         }
         return Schermo.unisci("Workshop", [righe.isEmpty ? "nessun progetto" : "progetti: " + righe.joined(separator: "; "),
                                       Schermo.campo("descrizione nel campo CREA (non ancora creata)", desc),
@@ -1271,7 +1502,74 @@ struct VistaApp: View {
             },
             azioneOra,
             azioneApri,
+            azionePunto,
+            azioneProva,
+            azioneCorreggi,
+            // 30 dic: la telefonata a lavoro finito, accesa e spenta anche a voce (la leva di AVVISI, la stessa di Impostazioni)
+            AzioneRegia("chiama", "lo chiama al telefono quando un lavoro del Workshop è finito",
+                        frasi: ["chiamami quando è pronta", "chiamami quando è pronto", "chiamami quando hai finito", "chiamami a lavoro finito"]) { _ in
+                chiamata(true)
+            },
+            AzioneRegia("non_chiamare", "niente telefonate dal Workshop: resta la notifica",
+                        frasi: ["non chiamarmi per il workshop", "non chiamarmi quando è pronta", "non chiamarmi quando è pronto", "non chiamarmi quando hai finito",
+                                "non chiamarmi a lavoro finito", "niente chiamate dal workshop", "niente telefonate dal workshop"]) { _ in
+                chiamata(false)
+            },
         ]
+    }
+
+    private func chiamata(_ su: Bool) -> EsitoRegia {
+        VociChiamate.condivise.cambia(VociChiamate.workshop, su)
+        let notifiche = VociChiamate.condivise.accese[VociChiamate.workshopAvvisi] ?? true
+        let frase = su ? (alLavoro ? "La chiamo quando è pronta, Sir." : "D'accordo, Sir: la chiamo a ogni lavoro finito.")
+            : "Va bene, Sir: niente telefonate dal Workshop.\(notifiche ? " Le mando la notifica." : "")"
+        dice(frase)
+        return .fatto(frase, battuta: { frase })
+    }
+
+    /// 30 dic · «a che punto è Magazzino?», «com'è messa Mostra?».
+    private var azionePunto: AzioneRegia {
+        AzioneRegia("punto", "dice a che punto è un progetto e com'è andata alle prove", valore: "nome",
+                    frasi: ["a che punto è *", "a che punto sei con *", "com'è messa *", "com'è messo *"]) { v in
+            await attendiElenco()
+            let trovati = OfficinaApp.detti(v["nome"] ?? "", fra: visibili)
+            guard let a = trovati.first else { return .no("nessun progetto con quel nome") }
+            orologio = Date()
+            let frase = FrasiLab.punto(a, orologio)
+            dice(frase)
+            if a.alLavoro { segue = a.id }
+            return .fatto(frase, battuta: { frase })
+        }
+        .solo { !OfficinaApp.detti($0, fra: visibili).isEmpty }
+    }
+
+    /// 30 dic · «prova Mostra» (gratis).
+    private var azioneProva: AzioneRegia {
+        AzioneRegia("prova", "riprova un progetto davvero (una macchina lo apre e lo usa)", valore: "nome",
+                    frasi: ["prova *", "riprova *", "collauda *"]) { v in await riprovaAVoce(v["nome"] ?? "", correggi: false) }
+        .solo { !OfficinaApp.detti($0, fra: visibili.filter { $0.siApre }).isEmpty }
+    }
+
+    /// 30 dic · «correggi Mostra» (circa 0,05 $).
+    private var azioneCorreggi: AzioneRegia {
+        AzioneRegia("correggi", "corregge quello che non passa le prove in un progetto", valore: "nome",
+                    frasi: ["correggi *", "sistema *", "aggiusta *"]) { v in await riprovaAVoce(v["nome"] ?? "", correggi: true) }
+        .solo { !OfficinaApp.detti($0, fra: visibili.filter { $0.siApre }).isEmpty }
+    }
+
+    /// Il progetto detto si prova o si corregge; con più progetti con quelle parole chiede quale.
+    private func riprovaAVoce(_ nome: String, correggi: Bool) async -> EsitoRegia {
+        await attendiElenco()
+        let trovati = OfficinaApp.detti(nome, fra: visibili.filter { $0.siApre })
+        guard let a = trovati.first else { return .no("nessun progetto finito con quel nome") }
+        if trovati.count > 1 {
+            let domanda = Self.quale(correggi ? "correggo" : "provo", trovati)
+            dice(domanda)
+            return .no("più progetti con quelle parole: \(trovati.map(\.nome).joined(separator: ", ")); chiedigli quale", battuta: { domanda })
+        }
+        let no = await riprova(a, correggi: correggi)
+        let frase = no ?? (correggi ? "Correggo \(a.nome), Sir." : "Provo \(a.nome), Sir.")
+        return .fatto(frase, battuta: { frase })
     }
 
     /// 15.0 (16): detta a voce, come dalla tab (`campo` falso): quello che c'è scritto nel campo CREA e il tipo scelto col dito
@@ -1417,10 +1715,11 @@ private struct IconaStatoHUD: View {
     let pct: Int
     let lavora: Bool
     let ferma: Bool
+    var no = false                    // 30 dic: qualcosa non è finito: l'arco arancione
     var body: some View {
         ZStack {
             Circle().stroke(Color.ciano.opacity(0.2), lineWidth: 2).padding(3)
-            Circle().trim(from: 0, to: CGFloat(pct) / 100).stroke(Color.ciano, style: StrokeStyle(lineWidth: 2, lineCap: .round))
+            Circle().trim(from: 0, to: CGFloat(pct) / 100).stroke(no ? Color.arancioLab : Color.ciano, style: StrokeStyle(lineWidth: 2, lineCap: .round))
                 .rotationEffect(.degrees(-90)).padding(3)
                 .animation(.timingCurve(0.2, 0.8, 0.2, 1, duration: 0.45), value: pct)
             if lavora {
