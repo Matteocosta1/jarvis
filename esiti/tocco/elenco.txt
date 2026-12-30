@@ -1,0 +1,9 @@
+total 504
+drwxr-xr-x   8 runner  wheel     256 Dec 30 00:45 .
+drwxrwxrwt  19 root    wheel     608 Dec 30 00:44 ..
+-rw-r--r--   1 runner  wheel   24289 Dec 30 00:45 censimento-strade.json
+-rw-r--r--   1 runner  wheel    1599 Dec 30 00:45 controllo-blocchi.txt
+-rw-r--r--   1 runner  wheel  189487 Dec 30 00:45 foto-inizio.jpg
+-rw-r--r--   1 runner  wheel      21 Dec 30 00:45 prove.txt
+-rw-r--r--   1 runner  wheel     610 Dec 30 00:45 robot.log
+-rw-r--r--   1 runner  wheel   27814 Dec 30 00:45 spia.log
