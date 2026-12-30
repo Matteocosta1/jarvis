@@ -45,3 +45,69 @@
 495.5232 E {"aperte":0,"dentro":true,"dopo":0.29999999999999999,"prova":"pizzico-ritardo","ruota":false,"scivola":5}
 496.1930 E {"aperte":0,"dentro":true,"dopo":0.29999999999999999,"prova":"pizzico-ritardo","ruota":false,"scivola":9}
 496.9689 E {"aperte":0,"dentro":true,"dopo":0.29999999999999999,"prova":"pizzico-ritardo","ruota":false,"scivola":16}
+498.0540 E {"aperte":0,"dentro":true,"dopo":0.45000000000000001,"prova":"pizzico-ritardo","ruota":false,"scivola":0}
+498.7688 E {"aperte":0,"dentro":true,"dopo":0.45000000000000001,"prova":"pizzico-ritardo","ruota":false,"scivola":5}
+499.5434 E {"aperte":0,"dentro":true,"dopo":0.45000000000000001,"prova":"pizzico-ritardo","ruota":false,"scivola":9}
+500.3253 E {"aperte":0,"dentro":true,"dopo":0.45000000000000001,"prova":"pizzico-ritardo","ruota":false,"scivola":16}
+500.3265 I finita pizzico in 32.8 s, fotogrammi 1625
+500.3269 I prova reattore
+501.7884 E {"icone":0,"preso":4,"prova":"reattore","raggio":0,"su":4}
+503.1807 E {"icone":0,"preso":4,"prova":"reattore","raggio":60,"su":4}
+504.5697 E {"icone":0,"preso":4,"prova":"reattore","raggio":100,"su":4}
+505.9741 E {"icone":0,"preso":4,"prova":"reattore","raggio":112,"su":4}
+507.3586 E {"icone":0,"preso":4,"prova":"reattore","raggio":118,"su":4}
+508.7419 E {"icone":0,"preso":0,"prova":"reattore","raggio":124,"su":4}
+510.1296 E {"icone":0,"preso":0,"prova":"reattore","raggio":130,"su":4}
+511.5057 E {"icone":0,"preso":0,"prova":"reattore","raggio":136,"su":4}
+512.9384 E {"d":6,"di":2,"giu":1,"prova":"reattore-scivolo","su-e-lato":2}
+514.3550 E {"d":10,"di":2,"giu":1,"prova":"reattore-scivolo","su-e-lato":2}
+515.7667 E {"d":11,"di":2,"giu":1,"prova":"reattore-scivolo","su-e-lato":2}
+517.3008 E {"d":12,"di":2,"giu":0,"prova":"reattore-scivolo","su-e-lato":1}
+518.7200 E {"d":14,"di":2,"giu":0,"prova":"reattore-scivolo","su-e-lato":0}
+520.1399 E {"d":20,"di":2,"giu":0,"prova":"reattore-scivolo","su-e-lato":0}
+521.5741 E {"d":30,"di":2,"giu":0,"prova":"reattore-scivolo","su-e-lato":0}
+521.5746 I finita reattore in 21.2 s, fotogrammi 2859
+521.5747 I prova vista
+522.2017 E {"cambia":true,"dx":0,"dy":0,"prova":"vista","ruota":false}
+523.5649 E {"cambia":true,"dx":-12,"dy":0,"prova":"vista","ruota":false}
+524.8700 E {"cambia":true,"dx":12,"dy":0,"prova":"vista","ruota":false}
+526.1764 E {"cambia":true,"dx":0,"dy":-12,"prova":"vista","ruota":false}
+527.4498 E {"cambia":true,"dx":0,"dy":12,"prova":"vista","ruota":false}
+528.7121 E {"cambia":true,"dx":-18,"dy":0,"prova":"vista","ruota":false}
+529.9996 E {"cambia":true,"dx":18,"dy":0,"prova":"vista","ruota":false}
+531.2947 E {"cambia":true,"dx":0,"dy":-18,"prova":"vista","ruota":false}
+532.5492 E {"cambia":true,"dx":0,"dy":18,"prova":"vista","ruota":false}
+533.7684 E {"cambia":false,"dx":-24,"dy":0,"prova":"vista","ruota":false}
+534.1916 E {"cambia":true,"dx":24,"dy":0,"prova":"vista","ruota":false}
+535.5247 E {"cambia":true,"dx":0,"dy":-24,"prova":"vista","ruota":false}
+536.8003 E {"cambia":true,"dx":0,"dy":24,"prova":"vista","ruota":false}
+538.1101 E {"cambia":true,"dx":0,"dy":30,"prova":"vista","ruota":false}
+539.5286 E {"cambia":true,"d":4,"prova":"vista-scivolo"}
+540.8883 E {"cambia":true,"d":8,"prova":"vista-scivolo"}
+542.2836 E {"cambia":true,"d":12,"prova":"vista-scivolo"}
+543.6139 E {"cambia":true,"d":16,"prova":"vista-scivolo"}
+544.9801 E {"cambia":true,"d":24,"prova":"vista-scivolo"}
+545.8574 I finita vista in 24.3 s, fotogrammi 3983
+545.8584 I prova chat
+546.8731 E {"alto":611.5,"basso":754,"centro-palco":329.16666666666663,"prova":"chat"}
+547.4974 E {"prova":"chat-scorre","punti":0,"ruota":false,"tab":false,"tira":0,"x":10,"y":625.5}
+548.2204 E {"prova":"chat-scorre","punti":-200.33333333333348,"ruota":false,"tab":false,"tira":0,"x":10,"y":682.75}
+548.9451 E {"prova":"chat-scorre","punti":-138.33333333333348,"ruota":false,"tab":false,"tira":0,"x":10,"y":740}
+549.6632 E {"prova":"chat-scorre","punti":0,"ruota":false,"tab":false,"tira":0,"x":30,"y":625.5}
+550.4353 E {"prova":"chat-scorre","punti":-143,"ruota":false,"tab":false,"tira":0,"x":30,"y":682.75}
+551.1624 E {"prova":"chat-scorre","punti":-145.66666666666674,"ruota":false,"tab":false,"tira":0,"x":30,"y":740}
+551.8881 E {"prova":"chat-scorre","punti":0,"ruota":false,"tab":false,"tira":0,"x":60,"y":625.5}
+552.6098 E {"prova":"chat-scorre","punti":-193.66666666666674,"ruota":false,"tab":false,"tira":0,"x":60,"y":682.75}
+553.3282 E {"prova":"chat-scorre","punti":-196.66666666666674,"ruota":false,"tab":false,"tira":0,"x":60,"y":740}
+554.0575 E {"prova":"chat-scorre","punti":0,"ruota":false,"tab":false,"tira":0,"x":196,"y":625.5}
+554.8637 E {"prova":"chat-scorre","punti":-193.66666666666674,"ruota":false,"tab":false,"tira":0,"x":196,"y":682.75}
+555.5950 E {"prova":"chat-scorre","punti":-196.66666666666674,"ruota":false,"tab":false,"tira":0,"x":196,"y":740}
+556.3467 E {"prova":"chat-scorre","punti":0,"ruota":false,"tab":false,"tira":0,"x":330,"y":625.5}
+557.0702 E {"prova":"chat-scorre","punti":-189.66666666666674,"ruota":false,"tab":false,"tira":0,"x":330,"y":682.75}
+557.7979 E {"prova":"chat-scorre","punti":-196.66666666666674,"ruota":false,"tab":false,"tira":0,"x":330,"y":740}
+558.5277 E {"prova":"chat-scorre","punti":0,"ruota":false,"tab":false,"tira":0,"x":370,"y":625.5}
+559.2399 E {"prova":"chat-scorre","punti":-193.66666666666674,"ruota":false,"tab":false,"tira":0,"x":370,"y":682.75}
+559.9557 E {"prova":"chat-scorre","punti":-205.33333333333348,"ruota":false,"tab":false,"tira":0,"x":370,"y":740}
+560.6805 E {"prova":"chat-scorre","punti":0,"ruota":false,"tab":false,"tira":0,"x":385,"y":625.5}
+561.4099 E {"prova":"chat-scorre","punti":-193.66666666666674,"ruota":false,"tab":false,"tira":0,"x":385,"y":682.75}
+562.1287 E {"prova":"chat-scorre","punti":-175,"ruota":false,"tab":false,"tira":0,"x":385,"y":740}

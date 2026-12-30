@@ -1,40 +1,40 @@
-497.1508 S lib1 dita1 prem-1 att0 v0.00 m- fu1 pr0.32 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
-497.1676 S lib1 dita1 prem-1 att0 v0.00 m- fu1 pr0.37 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
-497.1845 S lib1 dita1 prem-1 att0 v0.00 m- fu1 pr0.41 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
-497.2176 S lib1 dita1 prem-1 att0 v0.00 m- fu1 pr0.51 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
-497.2351 S lib1 dita1 prem-1 att0 v0.00 m- fu1 pr0.56 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
-497.2509 S lib1 dita1 prem-1 att0 v0.00 m- fu1 pr0.61 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
-497.2684 S lib1 dita1 prem-1 att0 v0.00 m- fu1 pr0.66 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
-497.2841 S lib1 dita1 prem-1 att0 v0.00 m- fu1 pr0.70 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
-497.3010 S lib1 dita1 prem-1 att0 v0.00 m- fu1 pr0.75 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
-497.3177 S lib1 dita1 prem-1 att0 v0.00 m- fu1 pr0.80 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
-497.3341 S lib1 dita1 prem-1 att0 v0.00 m- fu1 pr0.85 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
-497.3512 S lib1 dita1 prem-1 att0 v0.00 m- fu1 pr0.89 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
-497.3677 S lib1 dita1 prem-1 att0 v0.00 m- fu1 pr0.92 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
-497.3845 S lib1 dita1 prem-1 att0 v0.00 m- fu1 pr0.95 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
-497.4012 S lib1 dita1 prem-1 att0 v0.00 m- fu1 pr0.97 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
-497.4177 S lib1 dita1 prem-1 att0 v0.00 m- fu1 pr0.99 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
-497.4342 S lib1 dita1 prem-1 att0 v0.00 m- fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
-497.4695 G fascia -1 riceve? accesa true spenta false rett (359.8500000000001, 119.16666666666666, 38.0, 105.18465914023201) dito (286.3333282470703, 461.3333282470703) dentro false foglio false stato 0
-497.4696 G fascia 1 riceve? accesa true spenta false rett (0.0, 385.0, 64.0, 230.0) dito (286.3333282470703, 461.3333282470703) dentro false foglio false stato 0
-497.4604 T giu 286.3 461.3 arrivato 497.4714
-497.4723 S lib1 dita2 prem-1 att0 v0.00 m- fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
-497.4937 T su 123.3 221.7 arrivato 497.5194
-497.5194 M 7
-497.4937 T su 269.7 436.7 arrivato 497.5207
-497.5207 M 1
-497.5213 S lib1 dita0 prem-1 att0 v0.00 m- fu0 pr0.80 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
-497.5339 S lib1 dita0 prem-1 att0 v0.00 m- fu0 pr0.78 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
-497.5506 S lib1 dita0 prem-1 att0 v0.00 m- fu0 pr0.75 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
-497.5672 S lib1 dita0 prem-1 att0 v0.00 m- fu0 pr0.72 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
-497.5840 S lib1 dita0 prem-1 att0 v0.00 m- fu0 pr0.69 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
-497.6005 S lib1 dita0 prem-1 att0 v0.00 m- fu0 pr0.64 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
-497.6172 S lib1 dita0 prem-1 att0 v0.00 m- fu0 pr0.59 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
-497.6347 S lib1 dita0 prem-1 att0 v0.00 m- fu0 pr0.54 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
-497.6516 S lib1 dita0 prem-1 att0 v0.00 m- fu0 pr0.44 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
-497.6687 S lib1 dita0 prem-1 att0 v0.00 m- fu0 pr0.40 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
-497.6951 S lib1 dita0 prem-1 att0 v0.00 m- fu0 pr0.35 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
-497.7460 F 51
-497.7460 S lib1 dita0 prem-1 att0 v0.00 m- fu0 pr0.30 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
-497.7690 S lib1 dita0 prem-1 att0 v0.00 m- fu0 pr0.13 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
-497.8145 F 45
+557.1922 T giu 330.0 740.0 arrivato 557.2066
+557.4755 T su 333.0 830.0 arrivato 557.4857
+557.4858 M 12
+557.7979 E {"prova":"chat-scorre","punti":-196.66666666666674,"ruota":false,"tab":false,"tira":0,"x":330,"y":740}
+557.9389 G fascia -1 riceve? accesa true spenta false rett (360.0, 119.16666666666666, 38.0, 105.18465914023201) dito (370.0, 625.3333282470703) dentro false foglio false stato 0
+557.9390 G fascia 1 riceve? accesa true spenta false rett (0.0, 385.0, 64.0, 230.0) dito (370.0, 625.3333282470703) dentro false foglio false stato 0
+557.9264 T giu 370.0 625.3 arrivato 557.9409
+558.2098 T su 373.0 715.3 arrivato 558.2178
+558.2180 M 12
+558.5277 E {"prova":"chat-scorre","punti":0,"ruota":false,"tab":false,"tira":0,"x":370,"y":625.5}
+558.6524 G fascia -1 riceve? accesa true spenta false rett (360.0, 119.16666666666666, 38.0, 105.18465914023201) dito (370.0, 682.6666564941406) dentro false foglio false stato 0
+558.6524 G fascia 1 riceve? accesa true spenta false rett (0.0, 385.0, 64.0, 230.0) dito (370.0, 682.6666564941406) dentro false foglio false stato 0
+558.6473 T giu 370.0 682.7 arrivato 558.6535
+558.9306 T su 373.0 772.7 arrivato 558.9345
+558.9345 M 11
+559.2399 E {"prova":"chat-scorre","punti":-193.66666666666674,"ruota":false,"tab":false,"tira":0,"x":370,"y":682.75}
+559.3716 G fascia -1 riceve? accesa true spenta false rett (360.0, 119.16666666666666, 38.0, 105.18465914023201) dito (370.0, 740.0) dentro false foglio false stato 0
+559.3717 G fascia 1 riceve? accesa true spenta false rett (0.0, 385.0, 64.0, 230.0) dito (370.0, 740.0) dentro false foglio false stato 0
+559.3554 T giu 370.0 740.0 arrivato 559.3739
+559.6387 T su 373.0 830.0 arrivato 559.6510
+559.6510 M 12
+559.9557 E {"prova":"chat-scorre","punti":-205.33333333333348,"ruota":false,"tab":false,"tira":0,"x":370,"y":740}
+560.0871 G fascia -1 riceve? accesa true spenta false rett (360.0, 119.16666666666666, 38.0, 105.18465914023201) dito (385.0, 625.3333282470703) dentro false foglio false stato 0
+560.0873 G fascia 1 riceve? accesa true spenta false rett (0.0, 385.0, 64.0, 230.0) dito (385.0, 625.3333282470703) dentro false foglio false stato 0
+560.0764 T giu 385.0 625.3 arrivato 560.0892
+560.3597 T su 388.0 715.3 arrivato 560.3676
+560.3676 M 12
+560.6805 E {"prova":"chat-scorre","punti":0,"ruota":false,"tab":false,"tira":0,"x":385,"y":625.5}
+560.8195 G fascia -1 riceve? accesa true spenta false rett (360.0, 119.16666666666666, 38.0, 105.18465914023201) dito (385.0, 682.6666564941406) dentro false foglio false stato 0
+560.8196 G fascia 1 riceve? accesa true spenta false rett (0.0, 385.0, 64.0, 230.0) dito (385.0, 682.6666564941406) dentro false foglio false stato 0
+560.8063 T giu 385.0 682.7 arrivato 560.8207
+561.0897 T su 388.0 772.7 arrivato 561.1018
+561.1019 M 12
+561.4099 E {"prova":"chat-scorre","punti":-193.66666666666674,"ruota":false,"tab":false,"tira":0,"x":385,"y":682.75}
+561.5382 G fascia -1 riceve? accesa true spenta false rett (360.0, 119.16666666666666, 38.0, 105.18465914023201) dito (385.0, 740.0) dentro false foglio false stato 0
+561.5383 G fascia 1 riceve? accesa true spenta false rett (0.0, 385.0, 64.0, 230.0) dito (385.0, 740.0) dentro false foglio false stato 0
+561.5287 T giu 385.0 740.0 arrivato 561.5391
+561.8120 T su 388.0 830.0 arrivato 561.8177
+561.8177 M 8
+562.1287 E {"prova":"chat-scorre","punti":-175,"ruota":false,"tab":false,"tira":0,"x":385,"y":740}
