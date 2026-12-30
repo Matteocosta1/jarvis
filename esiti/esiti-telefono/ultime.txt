@@ -1,0 +1,40 @@
+1468.1088 T su 37.0 81.0 arrivato 1468.1176
+1468.1177 M 0
+1468.3007 F 182
+1468.8550 F 138
+1469.6985 F 65
+1469.7838 F 83
+1469.8154 E {"aperta":true,"ferma-aprendo-ms":301,"ferma-tornando-ms":182,"in-alto":["9 Indietro 15,59 44×44","48 La mia voce 149,70 93×20","48 J.A.R.V.I.S. 11,67 198×24","9 Workshop 209,83 22×34","9 Obiettivi 231,83 22×34","9 Social 253,83 21×34","9 Musica 275,83 22×34","9 Studio 297,83 22×34"],"ok":true,"pagina":"La mia voce","prova":"strade-pagina","riga":"11,447 370×52","tasto-indietro":true,"tornata":true,"volta":2}
+1469.9465 F 145
+1470.6505 F 66
+1470.7338 F 83
+1470.8030 G fascia -1 riceve? accesa true spenta false rett (359.8500000000001, 119.16666666666666, 38.0, 105.18465914023201) dito (196.33333333333331, 473.66666666666663) dentro false foglio false stato 0
+1470.8031 G fascia 1 riceve? accesa false spenta false rett (0.0, 0.0, 0.0, 0.0) dito (196.33333333333331, 473.66666666666663) dentro false foglio false stato 0
+1470.7953 T giu 196.3 473.7 arrivato 1470.8056
+1470.8620 T su 196.3 473.7 arrivato 1470.8676
+1470.8676 M 0
+1471.0965 F 226
+1471.2009 F 104
+1471.6036 F 69
+1473.0392 G fascia -1 riceve? accesa true spenta false rett (359.8500000000001, 119.16666666666666, 38.0, 105.18465914023201) dito (330.0, 640.0) dentro false foglio false stato 0
+1473.0392 G fascia 1 riceve? accesa false spenta false rett (0.0, 0.0, 0.0, 0.0) dito (330.0, 640.0) dentro false foglio false stato 0
+1473.0169 T giu 330.0 640.0 arrivato 1473.0409
+1473.8334 T su 330.0 260.0 arrivato 1473.8341
+1473.8341 M 29
+1474.9113 F 77
+1474.9872 F 76
+1475.0529 G fascia -1 riceve? accesa true spenta false rett (359.8500000000001, 119.16666666666666, 38.0, 105.18465914023201) dito (37.0, 81.0) dentro false foglio false stato 0
+1475.0529 G fascia 1 riceve? accesa false spenta false rett (0.0, 0.0, 0.0, 0.0) dito (37.0, 81.0) dentro false foglio false stato 0
+1475.0410 T giu 37.0 81.0 arrivato 1475.0536
+1475.1076 T su 37.0 81.0 arrivato 1475.1177
+1475.1178 M 0
+1475.2679 F 149
+1475.8278 F 127
+1476.6933 F 60
+1476.7726 F 79
+1476.8236 E {"aperta":true,"ferma-aprendo-ms":226,"ferma-tornando-ms":149,"in-alto":["9 Indietro 15,59 44×44","48 La mia voce 149,70 93×20","48 J.A.R.V.I.S. 11,67 198×24","9 Workshop 209,83 22×34","9 Obiettivi 231,83 22×34","9 Social 253,83 21×34","43 GlifoInstagram 253,83 21×34","9 Musica 275,83 22×34"],"ok":true,"pagina":"La mia voce","prova":"strade-pagina","riga":"11,447 370×52","tasto-indietro":true,"tornata":true,"volta":3}
+1476.9506 F 132
+1476.9505 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
+1477.8369 E {"davanti":"-","ok":true,"prova":"strade-chiuse"}
+1477.8372 I finita strade in 69.6 s, fotogrammi 3561
+1477.8374 I fine
