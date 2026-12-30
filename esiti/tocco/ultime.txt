@@ -1,19 +1,3 @@
-1375.3505 F 200
-1376.0339 F 198
-1376.1868 F 99
-1377.1506 F 64
-1377.6173 F 332
-1377.6354 B 324 libsystem_kernel.dylib`mach_msg2_trap < libsystem_kernel.dylib`mach_msg2_internal < libsystem_kernel.dylib`mach_msg_overwrite < libsystem_kernel.dylib`mach_msg < CoreFoundation`__CFRunLoopServiceMachPort < CoreFoundation`__CFRunLoopRun < CoreFoundation`_CFRunLoopRunSpecificWithOptions < GraphicsServices`GSEventRunModal < UIKitCore`UIApplicationMain < SwiftUI`$s7SwiftUI17KitRendererCommon33_ACC2C5639A7D76F611E170E831FCA491LLys5NeverOyXlXpFAESpySpys4Int8VGSgGXEfU_ < SwiftUI`$s7SwiftUI6runAppys5NeverOxAA0D0RzlF < SwiftUI`$s7SwiftUI3AppPAAE4mainyyFZ < Untitled Project.debug.dylib`$s16Untitled_Project9JarvisAppV5$mainyyFZ < Untitled Project.debug.dylib`__debug_main_executable_dylib_entry_point < dyld`dyld-internal < 0x105001e80
-1377.9839 F 65
-1378.2506 F 98
-1378.3339 F 49
-1378.6672 F 50
-1378.7839 F 48
-1379.0839 F 99
-1379.3506 F 48
-1379.5839 F 183
-1379.9172 F 65
-1380.0506 F 82
 1380.4006 F 65
 1380.6608 F 77
 1380.7839 F 65
@@ -26,3 +10,31 @@
 1382.8172 B 443 libsystem_kernel.dylib`mach_msg2_trap < libsystem_kernel.dylib`mach_msg2_internal < libsystem_kernel.dylib`mach_msg_overwrite < libsystem_kernel.dylib`mach_msg < CoreFoundation`__CFRunLoopServiceMachPort < CoreFoundation`__CFRunLoopRun < CoreFoundation`_CFRunLoopRunSpecificWithOptions < GraphicsServices`GSEventRunModal < UIKitCore`UIApplicationMain < SwiftUI`$s7SwiftUI17KitRendererCommon33_ACC2C5639A7D76F611E170E831FCA491LLys5NeverOyXlXpFAESpySpys4Int8VGSgGXEfU_ < SwiftUI`$s7SwiftUI6runAppys5NeverOxAA0D0RzlF < SwiftUI`$s7SwiftUI3AppPAAE4mainyyFZ < Untitled Project.debug.dylib`$s16Untitled_Project9JarvisAppV5$mainyyFZ < Untitled Project.debug.dylib`__debug_main_executable_dylib_entry_point < dyld`dyld-internal < 0x105001e80
 1383.2507 F 50
 1384.6428 F 909
+1385.2172 F 49
+1385.8672 F 133
+1386.1674 F 132
+1386.5005 F 66
+1386.6339 F 50
+1386.7839 F 67
+1386.9673 F 65
+1387.0839 F 48
+1387.7506 F 66
+1388.1006 F 67
+1388.4006 F 49
+1388.6193 F 67
+1388.7506 F 48
+1389.2339 F 49
+1389.3601 F 76
+1389.5673 F 49
+1389.9116 F 128
+1390.0172 F 49
+1390.1506 F 100
+1390.8865 F 119
+1391.8174 F 365
+1391.8522 B 359 dyld`dyld-internal < libswiftCore.dylib`_ZL52swift_conformsToProtocolMaybeInstantiateSuperclassesPKN5swift14TargetMetadataINS_9InProcessEEEPKNS_24TargetProtocolDescriptorIS1_EEb < libswiftCore.dylib`swift_conformsToProtocolWithExecutionContext < libswiftCore.dylib`_ZN5swift19_conformsToProtocolEPKNS_11OpaqueValueEPKNS_14TargetMetadataINS_9InProcessEEENS_27TargetProtocolDescriptorRefIS4_EEPPKNS_18TargetWitnessTableIS4_EEPNS_27ConformanceExecutionContextE < libswiftCore.dylib`_ZN5swift28_conformsToProtocolInContextEPKNS_11OpaqueValueEPKNS_14TargetMetadataINS_9InProcessEEENS_27TargetProtocolDescriptorRefIS4_EEPPKNS_18TargetWitnessTableIS4_EEb < libswiftCore.dylib`_ZL20_conformsToProtocolsPKN5swift11OpaqueValueEPKNS_14TargetMetadataINS_9InProcessEEEPKNS_29TargetExistentialTypeMetadataIS4_EEPPKNS_18TargetWitnessTableIS4_EEb < libswiftCore.dylib`_ZL37tryCastToConstrainedOpaqueExistentialPN5swift11OpaqueValueEPKNS_14TargetMetadataINS_9InProcessEEES1_S6_RS6_S7_bbb < libswiftCore.dylib`_ZL7tryCastPN5swift11OpaqueValueEPKNS_14TargetMetadataINS_9InProcessEEES1_S6_RS6_S7_bbb < libswiftCore.dylib`swift_dynamicCast < Combine`$s7Combine9PublishedV6access_7keyPath7storageyqd___s020ReferenceWritableKeyE0Cyqd__xGAHyqd__ACyxGGtRld__ClFZTf4nndn_n < Combine`$s7Combine9PublishedV18_enclosingInstance7wrapped7storagexqd___s24ReferenceWritableKeyPathCyqd__xGAHyqd__ACyxGGtcRld__CluigZ < Untitled Project.debug.dylib`$s16Untitled_Project6JarvisC8messaggiSayAA9MessaggioVGvg < Untitled Project.debug.dylib`$s16Untitled_Project6JarvisCACycfcSSSgycfU45_AdCXEfU_ < Untitled Project.debug.dylib`$sSq7flatMapyqd_0_SgABxqd__YKXEqd__YKs5ErrorRd__Ri_d_0_r0_lF < Untitled Project.debug.dylib`$s16Untitled_Project6JarvisCACycfcSSSgycfU45_ < Untitled Project.debug.dylib`$s16Untitled_Project7SiPolsoC9controllayyF < Untitled Project.debug.dylib`$s16Untitled_Project7SiPolsoC5avviayyFyyYacfU_TY2_ < libswift_Concurrency.dylib`_ZN5swift34runJobInEstablishedExecutorContextEPNS_3JobENS_17SerialExecutorRefENS_15TaskExecutorRefE < libswift_Concurrency.dylib`_ZL17swift_job_runImplPN5swift3JobENS_17SerialExecutorRefE < libdispatch.dylib`_dispatch_main_queue_drain < libdispatch.dylib`_dispatch_main_queue_callback_4CF < CoreFoundation`__CFRUNLOOP_IS_SERVICING_THE_MAIN_DISPATCH_QUEUE__ < CoreFoundation`__CFRunLoopRun < CoreFoundation`_CFRunLoopRunSpecificWithOptions < GraphicsServices`GSEventRunModal < UIKitCore`UIApplicationMain < SwiftUI`$s7SwiftUI17KitRendererCommon33_ACC2C5639A7D76F611E170E831FCA491LLys5NeverOyXlXpFAESpySpys4Int8VGSgGXEfU_ < SwiftUI`$s7SwiftUI6runAppys5NeverOxAA0D0RzlF < SwiftUI`$s7SwiftUI3AppPAAE4mainyyFZ < Untitled Project.debug.dylib`$s16Untitled_Project9JarvisAppV5$mainyyFZ < Untitled Project.debug.dylib`__debug_main_executable_dylib_entry_point < dyld`dyld-internal < 0x105001e80
+1392.9182 F 49
+1395.1508 F 1999
+1395.2173 F 67
+1395.2173 B 1996 libsystem_kernel.dylib`mach_msg2_trap < libsystem_kernel.dylib`mach_msg2_internal < libsystem_kernel.dylib`mach_msg_overwrite < libsystem_kernel.dylib`mach_msg < CoreFoundation`__CFRunLoopServiceMachPort < CoreFoundation`__CFRunLoopRun < CoreFoundation`_CFRunLoopRunSpecificWithOptions < GraphicsServices`GSEventRunModal < UIKitCore`UIApplicationMain < SwiftUI`$s7SwiftUI17KitRendererCommon33_ACC2C5639A7D76F611E170E831FCA491LLys5NeverOyXlXpFAESpySpys4Int8VGSgGXEfU_ < SwiftUI`$s7SwiftUI6runAppys5NeverOxAA0D0RzlF < SwiftUI`$s7SwiftUI3AppPAAE4mainyyFZ < Untitled Project.debug.dylib`$s16Untitled_Project9JarvisAppV5$mainyyFZ < Untitled Project.debug.dylib`__debug_main_executable_dylib_entry_point < dyld`dyld-internal < 0x105001e80
+1395.5506 F 117
+1395.9339 F 133

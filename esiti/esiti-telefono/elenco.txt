@@ -1,6 +1,6 @@
 total 1560
 drwxr-xr-x  13 runner  wheel     416 Dec 30 03:39 .
-drwxrwxrwt  21 root    wheel     672 Dec 30 03:39 ..
+drwxrwxrwt  22 root    wheel     704 Dec 30 03:40 ..
 -rw-r--r--   1 runner  wheel       3 Dec 30 03:38 bloccato.txt
 -rw-r--r--   1 runner  wheel    9127 Dec 30 03:39 censimento-strade-a.json
 -rw-r--r--   1 runner  wheel    9127 Dec 30 03:39 censimento-strade-b.json
