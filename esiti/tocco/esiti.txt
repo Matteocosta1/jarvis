@@ -177,3 +177,23 @@
 1738.2536 E {"a-mano":true,"agganciato":"Orione","apertura-ms":589,"bussola":false,"dalla-frase-ms":1042,"frase":"guarda il cielo","ok":true,"presa":true,"prova":"cielo-libera-apre"}
 1738.2931 V [seguito] Orione, Sir. Le tre stelle in fila sono la sua cintura.
 1765.3816 I fermata alla mossa 48
+1845.5688 I fermata alla mossa 208
+1856.1798 I fermata alla mossa 231
+1867.0727 E {"chiusa-ms":0,"come":"tutto insieme","fermo-ms":133,"ok":true,"prova":"cielo-chiusura","spento-ms":857}
+1869.0724 E {"a-mano":true,"agganciato":"Orione","apertura-ms":575,"bussola":false,"dalla-frase-ms":997,"frase":"dov'è Giove?","ok":true,"presa":true,"prova":"cielo-libera-dopo"}
+1869.8916 V [seguito] Ecco Giove, Sir, nel Leone.
+1870.9299 E {"alla-fine":"Giove","fermate-ms":[371,342,497],"gesti":249,"numeri-rotti":0,"ok":false,"prova":"cielo-libera","riaperto":2,"tornato-davanti":3}
+1872.2028 E {"chiusa-ms":159,"come":"tutto insieme","fermo-ms":159,"ok":true,"prova":"cielo-chiusura","spento-ms":1272}
+1872.6078 I finita cielo-incroci in 493.0 s, fotogrammi 82404
+1872.6086 I prova tastiera
+1875.2423 E {"fila":[245.5,264.5,283.5,302.5,322,340.83333333333337,357.66666666666663,375.33333333333326],"posto":[236,82,148.99999999999994,34.333333333333329],"prova":"tastiera-dock"}
+1875.9011 E {"i":0,"ingrandita":0,"prova":"tastiera-dock-tocco"}
+1876.7248 E {"i":1,"ingrandita":1,"prova":"tastiera-dock-tocco"}
+1877.4595 E {"i":2,"ingrandita":2,"prova":"tastiera-dock-tocco"}
+1878.1680 E {"i":3,"ingrandita":3,"prova":"tastiera-dock-tocco"}
+1878.9890 E {"i":4,"ingrandita":4,"prova":"tastiera-dock-tocco"}
+1879.7615 E {"i":5,"ingrandita":5,"prova":"tastiera-dock-tocco"}
+1880.6190 E {"i":6,"ingrandita":6,"prova":"tastiera-dock-tocco"}
+1881.3449 E {"i":7,"ingrandita":7,"prova":"tastiera-dock-tocco"}
+1882.1776 I finita tastiera in 9.6 s, fotogrammi 82605
+1882.1782 I prova chat
