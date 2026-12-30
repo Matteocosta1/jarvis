@@ -1,40 +1,40 @@
-818.5739 F 59
-818.7316 T su 110.0 430.0 arrivato 818.7511
-818.7512 M 11
-818.9006 F 48
-819.0506 F 48
-819.3172 F 47
-819.4068 G fascia -1 riceve? accesa true spenta false rett (359.8500000000001, 119.16666666666666, 38.0, 105.18465914023201) dito (110.0, 430.0) dentro false foglio false stato 0
-819.4070 G fascia 1 riceve? accesa false spenta false rett (0.0, 0.0, 0.0, 0.0) dito (110.0, 430.0) dentro false foglio false stato 0
-819.3915 T giu 110.0 430.0 arrivato 819.4094
-819.5261 F 53
-819.5771 F 51
-819.6915 T su 300.0 430.0 arrivato 819.7013
-819.7013 M 12
-820.1173 F 47
-820.2672 F 48
-820.3379 G fascia -1 riceve? accesa true spenta false rett (359.8500000000001, 119.16666666666666, 38.0, 105.18465914023201) dito (196.66666666666666, 96.0) dentro false foglio false stato 0
-820.3380 G fascia 1 riceve? accesa false spenta false rett (0.0, 0.0, 0.0, 0.0) dito (196.66666666666666, 96.0) dentro false foglio false stato 0
-820.3319 T giu 196.7 96.0 arrivato 820.3383
-820.3978 T su 196.7 96.0 arrivato 820.4011
-820.4012 M 0
-820.4014 P tick
-821.6566 E {"apre-ms":0,"cielo-fermo":true,"come":"dalla miniatura","fermo-max-ms":149,"fotogrammi-dopo":50,"ok":true,"presa":true,"prova":"cielo-foto-sopra","torna-ms":0}
-821.7006 F 75
-821.8173 F 50
-821.8839 F 48
-822.0006 F 48
-822.3511 F 66
-822.7173 F 66
-823.1174 F 82
-823.5340 F 49
-824.4190 E {"fotogrammi-dopo":52,"ms":0,"ok":true,"prova":"cielo-foto-finite"}
-824.5506 F 46
-826.7672 F 50
-828.3875 G fascia -1 riceve? accesa true spenta false rett (359.8500000000001, 119.16666666666666, 38.0, 105.18465914023201) dito (270.0, 470.0) dentro false foglio false stato 0
-828.3876 G fascia 1 riceve? accesa false spenta false rett (0.0, 0.0, 0.0, 0.0) dito (270.0, 470.0) dentro false foglio false stato 0
-828.3808 T giu 270.0 470.0 arrivato 828.3943
-828.9308 T su 150.0 470.0 arrivato 828.9510
-828.9511 M 19
-829.4538 E {"fermo-max-ms":50,"fotogrammi":160,"girato":13.800000000000001,"ok":true,"prova":"cielo-notifica"}
-837.0885 F 71
+886.6510 F 49
+886.8341 F 100
+886.8843 F 50
+887.7887 G fascia -1 riceve? accesa true spenta false rett (359.8500000000001, 119.16666666666666, 38.0, 105.18465914023201) dito (270.0, 500.0) dentro false foglio false stato 0
+887.7888 G fascia 1 riceve? accesa false spenta false rett (0.0, 0.0, 0.0, 0.0) dito (270.0, 500.0) dentro false foglio false stato 0
+887.7718 T giu 270.0 500.0 arrivato 887.7900
+888.3218 T su 150.0 500.0 arrivato 888.3345
+888.3346 M 25
+888.8546 E {"agganciato":"-","fermato":true,"fotogrammi-dopo":54,"girato":12.699999999999999,"giro":1,"ok":true,"pannello":true,"prima":"-","prova":"cielo-fuori-e-dentro","schermo-sveglio":true,"torna-ms":218}
+889.3506 F 50
+889.4172 F 49
+890.2507 F 78
+890.3517 F 68
+891.4804 F 613
+891.4804 B 307 libsystem_kernel.dylib`semaphore_wait_trap < libdispatch.dylib`_dispatch_sema4_wait < libdispatch.dylib`_dispatch_semaphore_wait_slow < FrontBoardServices`-[FBSSceneSnapshotRequestHandle performRequestForScene:] < FrontBoardServices`-[FBSSceneSnapshotAction snapshotRequest:performWithContext:] < FrontBoardServices`-[FBSSceneSnapshotRequest performSnapshotWithContext:] < UIKitCore`__65-[UIApplication _performSnapshotsWithAction:forScene:completion:]_block_invoke_3 < FrontBoardServices`-[FBSSceneSnapshotAction _executeNextRequest] < FrontBoardServices`-[FBSSceneSnapshotAction _executeNextRequest] < FrontBoardServices`-[FBSSceneSnapshotAction executeRequestsWithHandler:completionHandler:expirationHandler:] < UIKitCore`__65-[UIApplication _performSnapshotsWithAction:forScene:completion:]_block_invoke_2 < UIKitCore`-[UIApplication _beginSnapshotSessionForScene:withSnapshotBlock:] < UIKitCore`__65-[UIApplication _performSnapshotsWithAction:forScene:completion:]_block_invoke < UIKitCore`-[UIScene _enableOverrideSettingsForActions:] < UIKitCore`-[UIScene _performSystemSnapshotWithActions:] < UIKitCore`-[UIApplication _performSnapshotsWithAction:forScene:completion:] < UIKitCore`__98-[_UISceneSnapshotBSActionsHandler _respondToActions:forFBSScene:inUIScene:fromTransitionContext:]_block_invoke_3 < UIKitCore`__98-[_UISceneSnapshotBSActionsHandler _respondToActions:forFBSScene:inUIScene:fromTransitionContext:]_block_invoke_2 < UIKitCore`-[UIScene _emitSceneSettingsUpdateResponseForCompletion:afterSceneUpdateWork:] < UIKitCore`-[UIScene scene:didUpdateWithDiff:transitionContext:completion:] < UIKitCore`-[UIApplicationSceneClientAgent scene:handleEvent:withCompletion:] < FrontBoardServices`__76-[FBSScene updater:didUpdateSettings:withDiff:transitionContext:completion:]_block_invoke.111 < FrontBoardServices`-[FBSScene _callOutQueue_maybeCoalesceClientSettingsUpdates:] < FrontBoardServices`-[FBSScene updater:didUpdateSettings:withDiff:transitionContext:completion:] < FrontBoardServices`__94-[FBSWorkspaceScenesClient _queue_updateScene:withSettings:diff:transitionContext:completion:]_block_invoke_2.cold.1 < FrontBoardServices`__94-[FBSWorkspaceScenesClient _queue_updateScene:withSettings:diff:transitionContext:completion:]_block_invoke_2 < FrontBoardServices`-[FBSWorkspace _calloutQueue_executeCalloutFromSource:withBlock:] < libdispatch.dylib`_dispatch_client_callout < libdispatch.dylib`_dispatch_block_invoke_direct < BoardServices`__BSSERVICEMAINRUNLOOPQUEUE_IS_CALLING_OUT_TO_A_BLOCK__ < BoardServices`BSServiceMainRunLoopSourceHandler < CoreFoundation`__CFRUNLOOP_IS_CALLING_OUT_TO_A_SOURCE0_PERFORM_FUNCTION__ < CoreFoundation`__CFRunLoopDoSource0 < CoreFoundation`__CFRunLoopDoSources0 < CoreFoundation`__CFRunLoopRun < CoreFoundation`_CFRunLoopRunSpecificWithOptions < GraphicsServices`GSEventRunModal < UIKitCore`UIApplicationMain < SwiftUI`$s7SwiftUI17KitRendererCommon33_ACC2C5639A7D76F611E170E831FCA491LLys5NeverOyXlXpFAESpySpys4Int8VGSgGXEfU_ < SwiftUI`$s7SwiftUI6runAppys5NeverOxAA0D0RzlF < SwiftUI`$s7SwiftUI3AppPAAE4mainyyFZ < Untitled Project.debug.dylib`$s16Untitled_Project9JarvisAppV5$mainyyFZ < Untitled Project.debug.dylib`__debug_main_executable_dylib_entry_point < dyld`dyld-internal < 0x1011a1e80
+896.5328 F 130
+896.7171 F 100
+896.9380 F 186
+896.9841 F 46
+897.8894 G fascia -1 riceve? accesa true spenta false rett (359.8500000000001, 119.16666666666666, 38.0, 105.18465914023201) dito (270.0, 500.0) dentro false foglio false stato 0
+897.8897 G fascia 1 riceve? accesa false spenta false rett (0.0, 0.0, 0.0, 0.0) dito (270.0, 500.0) dentro false foglio false stato 0
+897.8668 T giu 270.0 500.0 arrivato 897.8917
+898.4168 T su 150.0 500.0 arrivato 898.4346
+898.4347 M 22
+898.9370 E {"agganciato":"Betelgeuse","fermato":true,"fotogrammi-dopo":53,"girato":12.699999999999999,"giro":2,"ok":true,"pannello":false,"prima":"Betelgeuse","prova":"cielo-fuori-e-dentro","schermo-sveglio":true,"torna-ms":245}
+901.0249 V [seguito] Ecco Orione, Sir.
+901.6329 E {"agganciato":"Orione","fermo-max-ms":32,"ms":447,"ok":true,"prova":"cielo-poca-memoria"}
+902.0521 E {"atteso-ms":16.670000000000002,"fotogrammi":4167,"fra-uno-e-l-altro-99-ms":46.549999999999997,"fra-uno-e-l-altro-meta-ms":16.670000000000002,"lavoro-99-ms":2.54,"lavoro-max-ms":4.9000000000000004,"lavoro-meta-ms":0.89000000000000001,"ok":true,"prova":"cielo-lavoro-incroci"}
+902.1237 F 71
+902.1237 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
+903.2556 E {"chiusa-ms":61,"come":"tutto insieme","fermo-ms":61,"ok":true,"prova":"cielo-chiusura","spento-ms":730}
+905.4625 F 144
+905.4624 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezCosti n1 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
+905.5180 F 56
+905.6131 F 63
+905.7839 F 47
+905.9007 F 48
+905.9340 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezCosti n1 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,0
+906.1839 F 58
+906.5375 F 54
