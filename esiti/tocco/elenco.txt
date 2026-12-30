@@ -1,11 +1,10 @@
-total 5584
-drwxr-xr-x  26 runner  wheel     832 Dec 30 00:13 .
+total 5952
+drwxr-xr-x  26 runner  wheel     832 Dec 30 00:14 .
 drwxrwxrwt  17 root    wheel     544 Dec 30 00:08 ..
 -rw-r--r--   1 runner  wheel   14433 Dec 30 00:10 censimento-cielo-altri.json
 -rw-r--r--   1 runner  wheel   17353 Dec 30 00:10 censimento-cielo-miniatura-2.json
 -rw-r--r--   1 runner  wheel   17353 Dec 30 00:10 censimento-cielo-miniatura-stelle.json
 -rw-r--r--   1 runner  wheel   13880 Dec 30 00:10 censimento-cielo-miniatura.json
--rw-r--r--   1 runner  wheel     190 Dec 30 00:13 cmd-638.json
 -rw-r--r--   1 runner  wheel   93292 Dec 30 00:10 foto-cielo-14-foto.jpg
 -rw-r--r--   1 runner  wheel  231099 Dec 30 00:10 foto-cielo-14-miniatura-stelle.jpg
 -rw-r--r--   1 runner  wheel  241124 Dec 30 00:10 foto-cielo-14-miniatura.jpg
@@ -13,6 +12,7 @@ drwxrwxrwt  17 root    wheel     544 Dec 30 00:08 ..
 -rw-r--r--   1 runner  wheel  228395 Dec 30 00:10 foto-cielo-15-notifica.jpg
 -rw-r--r--   1 runner  wheel  234687 Dec 30 00:11 foto-cielo-16-poca-memoria.jpg
 -rw-r--r--   1 runner  wheel  213121 Dec 30 00:11 foto-cielo-16-tornato-da-fuori.jpg
+-rw-r--r--   1 runner  wheel  192470 Dec 30 00:14 foto-cielo-17-pila.jpg
 -rw-r--r--   1 runner  wheel  189721 Dec 29 23:52 foto-inizio.jpg
 -rw-r--r--   1 runner  wheel   56016 Dec 29 23:54 foto-raggi-campione.jpg
 -rw-r--r--   1 runner  wheel   79719 Dec 29 23:58 foto-raggi-chiuso.jpg
@@ -24,4 +24,4 @@ drwxrwxrwt  17 root    wheel     544 Dec 30 00:08 ..
 -rw-r--r--   1 runner  wheel  148889 Dec 29 23:59 foto-sordo-5.jpg
 -rw-r--r--   1 runner  wheel     117 Dec 29 23:47 prove.txt
 -rw-r--r--   1 runner  wheel     739 Dec 30 00:10 robot.log
--rw-r--r--   1 runner  wheel  151225 Dec 30 00:13 spia.log
+-rw-r--r--   1 runner  wheel  179825 Dec 30 00:14 spia.log
