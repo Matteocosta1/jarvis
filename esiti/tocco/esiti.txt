@@ -8,3 +8,10 @@
 1468.9895 R dita mai arrivate (1)
 1484.2421 E {"dove":"29,619 106×39","ferma-ms":5945,"ok":false,"prova":"ws-tocco","tasto":"Crea"}
 1484.2441 E {"crea":"[:]","ok":false,"prova":"ws-richiesta"}
+1550.8733 E {"ferma-ms":5517,"lavoro":"b","ok":false,"passi":[],"prova":"ws-segui","secondi":63}
+1550.8736 E {"ok":false,"passi":[],"prova":"ws-crea"}
+1553.3003 E {"apri":false,"ok":false,"prova":"ws-pronta"}
+1555.7112 R dita mai arrivate (2)
+1577.4482 R dita mai arrivate (3)
+1591.1894 R dita mai arrivate (4)
+1605.0152 R dita mai arrivate (5)
