@@ -1,0 +1,69 @@
+Command line invocation:
+    /Applications/Xcode_26.3.app/Contents/Developer/usr/bin/xcodebuild test-without-building -project robot/Dito.xcodeproj -scheme Dito -destination id=8FCE6C1B-5B42-414A-9051-8274F203D59A -derivedDataPath ddRobot
+
+--- xcodebuild: WARNING: Using the first of multiple matching destinations:
+{ platform:iOS Simulator, arch:arm64, id:8FCE6C1B-5B42-414A-9051-8274F203D59A, OS:18.6, name:Tocco }
+{ platform:iOS Simulator, arch:x86_64, id:8FCE6C1B-5B42-414A-9051-8274F203D59A, OS:18.6, name:Tocco }
+2026-12-30 02:53:33.998836+0000 Dito-Runner[6537:22984] [Default] Running tests...
+    t =      nans Interface orientation changed to Portrait
+Test Suite 'All tests' started at 2026-12-30 02:53:39.635.
+Test Suite 'Dito.xctest' started at 2026-12-30 02:53:39.636.
+Test Suite 'DitoRobot' started at 2026-12-30 02:53:39.636.
+Test Case '-[DitoRobot testRobot]' started.
+    t =     0.00s Start Test at 2026-12-30 02:53:39.637
+    t =     0.56s Set Up
+    t =     0.73s Open it.discosizer.jarvis
+    t =     0.73s     Launch it.discosizer.jarvis
+    t =     2.49s         Setting up automation session
+    t =    10.26s Waiting 1.5s for Alert (First Match) to exist
+    t =    11.31s     Checking `Expect predicate `existsNoRetry == 1` for object Alert (First Match)`
+    t =    11.31s         Checking existence of `Alert (First Match)`
+    t =    11.43s Find the Alert (First Match)
+    t =    12.52s Waiting 0.8s for Alert (First Match) to exist
+    t =    13.34s     Checking existence of `Alert (First Match)`
+    t =    13.61s Collecting debug information to assist test failure triage
+    t =    13.61s     Requesting snapshot of accessibility hierarchy for app with pid 2559
+    t =    16.92s Waiting 1.5s for Alert (First Match) to exist
+    t =    17.97s     Checking `Expect predicate `existsNoRetry == 1` for object Alert (First Match)`
+    t =    17.97s         Checking existence of `Alert (First Match)`
+    t =    17.99s Find the Alert (First Match)
+    t =    18.91s Waiting 0.8s for Alert (First Match) to exist
+    t =    19.72s     Checking existence of `Alert (First Match)`
+    t =    19.82s Collecting debug information to assist test failure triage
+    t =    19.82s     Requesting snapshot of accessibility hierarchy for app with pid 2559
+    t =    41.61s Checking existence of `"NotificationShortLookView" Other`
+    t =    42.25s Checking existence of `Any (First Match)`
+    t =    42.72s Checking existence of `"NotificationShortLookView" Other`
+    t =    43.54s Checking existence of `Any (First Match)`
+    t =    43.99s Checking existence of `"NotificationShortLookView" Other`
+    t =    44.58s Checking existence of `Any (First Match)`
+    t =    45.06s Checking existence of `Any (First Match)`
+    t =    45.30s Find the Any (First Match)
+    t =    45.84s Checking existence of `"NotificationShortLookView" BannerNotification`
+    t =    45.98s Find the "NotificationShortLookView" BannerNotification
+    t =    46.13s Tap Application 'com.apple.springboard'[0.00, 0.00] -> (196.5, 89.0)
+    t =    46.13s     Find the Application 'com.apple.springboard'
+    t =    46.22s     Check for interrupting elements affecting " " Application
+    t =    46.85s     Synthesize event
+    t =    46.86s         Find the Application 'com.apple.springboard'
+    t =    46.92s         Find the Application 'com.apple.springboard'
+    t =    48.17s         Find the Application 'com.apple.springboard'
+    t =    49.95s Checking existence of `"JARVIS, now, JARVIS, Sir, tocchi questa notifica di prova." BannerNotification`
+    t =    55.37s Tear Down
+Test Case '-[DitoRobot testRobot]' passed (57.998 seconds).
+Test Suite 'DitoRobot' passed at 2026-12-30 02:54:37.637.
+	 Executed 1 test, with 0 failures (0 unexpected) in 57.998 (58.001) seconds
+Test Suite 'Dito.xctest' passed at 2026-12-30 02:54:37.638.
+	 Executed 1 test, with 0 failures (0 unexpected) in 57.998 (58.002) seconds
+Test Suite 'All tests' passed at 2026-12-30 02:54:37.638.
+	 Executed 1 test, with 0 failures (0 unexpected) in 57.998 (58.003) seconds
+2026-12-30 02:54:39.649 xcodebuild[5966:21346] [MT] IDETestOperationsObserverDebug: 74.817 elapsed -- Testing started completed.
+2026-12-30 02:54:39.649 xcodebuild[5966:21346] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-30 02:54:39.649 xcodebuild[5966:21346] [MT] IDETestOperationsObserverDebug: 74.817 sec, +74.817 sec -- end
+
+Test session results, code coverage, and logs:
+	/Users/runner/work/jarvis/jarvis/ddRobot/Logs/Test/Test-Dito-2026.12.30_02-53-19-+0000.xcresult
+
+** TEST EXECUTE SUCCEEDED **
+
+Testing started
