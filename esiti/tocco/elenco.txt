@@ -1,0 +1,7 @@
+total 48
+drwxr-xr-x   6 runner  wheel   192 Dec 30 03:57 .
+drwxrwxrwt  17 root    wheel   544 Dec 30 03:56 ..
+-rw-r--r--   1 runner  wheel    12 Dec 30 03:57 cmd-1.json
+-rw-r--r--   1 runner  wheel     7 Dec 30 03:53 prove.txt
+-rw-r--r--   1 runner  wheel   520 Dec 30 03:57 robot.log
+-rw-r--r--   1 runner  wheel  9181 Dec 30 03:57 spia.log
