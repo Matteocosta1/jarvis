@@ -1,5 +1,13 @@
-total 16
-drwxr-xr-x   4 runner  wheel  128 Dec 30 02:39 .
-drwxrwxrwt  17 root    wheel  544 Dec 30 02:38 ..
--rw-r--r--   1 runner  wheel   22 Dec 30 02:35 prove.txt
--rw-r--r--   1 runner  wheel  499 Dec 30 02:39 robot.log
+total 1512
+drwxr-xr-x  12 runner  wheel     384 Dec 30 02:40 .
+drwxrwxrwt  17 root    wheel     544 Dec 30 02:38 ..
+-rw-r--r--   1 runner  wheel   25258 Dec 30 02:40 censimento-strade-a.json
+-rw-r--r--   1 runner  wheel   24894 Dec 30 02:40 censimento-strade-b.json
+-rw-r--r--   1 runner  wheel   15279 Dec 30 02:40 censimento-strade-dentro.json
+-rw-r--r--   1 runner  wheel   24894 Dec 30 02:40 censimento-strade-tornata.json
+-rw-r--r--   1 runner  wheel  189693 Dec 30 02:39 foto-inizio.jpg
+-rw-r--r--   1 runner  wheel  328588 Dec 30 02:40 foto-strade-mia-voce.jpg
+-rw-r--r--   1 runner  wheel   70646 Dec 30 02:40 foto-strade-voce-cloud.jpg
+-rw-r--r--   1 runner  wheel      22 Dec 30 02:35 prove.txt
+-rw-r--r--   1 runner  wheel     610 Dec 30 02:39 robot.log
+-rw-r--r--   1 runner  wheel   62043 Dec 30 02:40 spia.log
