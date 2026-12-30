@@ -69,6 +69,9 @@ final class Notifiche: NSObject, UIApplicationDelegate, UNUserNotificationCenter
     /// Tocco sulla notifica: per il briefing JARVIS lo prepara completo (con calendario e sonno); per il resto legge il testo.
     func userNotificationCenter(_ centro: UNUserNotificationCenter, didReceive risposta: UNNotificationResponse) async {
         let contenuto = risposta.notification.request.content
+        #if DEBUG
+        RegistaTocco.condiviso.segna("N", "avviso toccato, arrivato all'app: \(contenuto.body.prefix(60))")        // banco
+        #endif
         // 13.1 (2): Sì o No sulla notifica del sì in attesa (sul telefono o, con lo specchio acceso, sull'orologio). Toccata e basta:
         // si apre JARVIS, dove la domanda è ancora lì
         if contenuto.categoryIdentifier == SiPolso.categoria {

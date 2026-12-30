@@ -812,7 +812,12 @@ struct ContentView: View {
     }
 
     private func eseguiComando() {
-        guard let r = comandi.richiesta, !Portachiavi.leggi().isEmpty else { return }
+        #if DEBUG && os(iOS)
+        let conParola: Bool = !Portachiavi.leggi().isEmpty || RegistaTocco.acceso        // banco: sul simulatore la parola d'ordine non c'è
+        #else
+        let conParola: Bool = !Portachiavi.leggi().isEmpty
+        #endif
+        guard let r = comandi.richiesta, conParola else { return }
         comandi.richiesta = nil
         // 13 nov: ogni comando che apre JARVIS (Siri, una notifica: briefing, avviso, pioggia, Bea) è il signore che chiede qualcosa: la
         // voce dell'avvio sfuma appena icone e chat sono finite, e quello che ha chiesto non le finisce sopra.

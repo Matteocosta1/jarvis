@@ -224,7 +224,19 @@ static void scorri(id<XCUIElementSnapshot> n, int livello, NSMutableArray *righe
                         if (n.exists && x.origin.y >= 0 && x.size.height > 20 && CGRectEqualToRect(x, n.frame)) { r = x; break; }
                     }
                     segna([NSString stringWithFormat:@"avviso fermo in %@", NSStringFromCGRect(r)]);
-                    if (r.size.height > 0) [[[_molla coordinateWithNormalizedOffset:CGVectorMake(0, 0)] coordinateWithOffset:CGVectorMake(CGRectGetMidX(r), CGRectGetMidY(r))] tap];
+                    if (r.size.height > 0) {
+                        [[[_molla coordinateWithNormalizedOffset:CGVectorMake(0, 0)] coordinateWithOffset:CGVectorMake(CGRectGetMidX(r), CGRectGetMidY(r))] tap];
+                        // toccato davvero, l'avviso se ne va subito: se dopo un secondo è ancora lì, il tocco non è arrivato e si prova dall'elemento
+                        [NSThread sleepForTimeInterval:1.0];
+                        BOOL ancora = n.exists && n.frame.origin.y >= 0 && n.frame.size.height > 20;
+                        segna([NSString stringWithFormat:@"avviso dopo il tocco: %@", ancora ? @"ancora lì" : @"andato via"]);
+                        if (ancora) {
+                            [n tap];
+                            [NSThread sleepForTimeInterval:1.0];
+                            BOOL ancora2 = n.exists && n.frame.origin.y >= 0 && n.frame.size.height > 20;
+                            segna([NSString stringWithFormat:@"avviso dopo il secondo tocco: %@", ancora2 ? @"ancora lì" : @"andato via"]);
+                        }
+                    }
                 }
                 esito = ce ? @"fatto" : @"mai visto";
             }
