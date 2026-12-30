@@ -1,40 +1,40 @@
-379.1508 F 67
-379.2073 G fascia -1 riceve? accesa true spenta false rett (359.8500000000001, 119.16666666666666, 38.0, 105.18465914023201) dito (2.0, 420.0) dentro false foglio false stato 0
-379.2084 G fascia 1 riceve? accesa false spenta false rett (0.0, 0.0, 0.0, 0.0) dito (2.0, 420.0) dentro false foglio false stato 0
-379.1929 T giu 2.0 420.0 arrivato 379.2096
-379.3919 F 174
-379.5423 T su 300.0 420.0 arrivato 379.5514
-379.5514 M 10
-381.1434 F 59
-381.2684 F 124
-381.3259 E {"aperta":true,"ferma-aprendo-ms":323,"ferma-tornando-ms":174,"in-alto":["48 J.A.R.V.I.S. 11,67 198×24","48 MARK XVI 11,94 73×12","43 Audiolibro 94,96 8×8","9 Workshop 209,83 22×34","9 Obiettivi 231,83 22×34","9 Social 253,83 21×34","9 Musica 275,83 22×34","9 Studio 297,83 22×34"],"ok":true,"pagina":"Voce cloud","prova":"strade-pagina","riga":"11,334 370×44","tasto-indietro":false,"tornata":true,"volta":0}
-381.3839 F 66
-381.5006 F 98
-382.2548 F 53
-382.3505 F 96
-382.4569 G fascia -1 riceve? accesa true spenta false rett (359.8500000000001, 119.16666666666666, 38.0, 105.18465914023201) dito (196.3333282470703, 356.0) dentro false foglio false stato 0
-382.4571 G fascia 1 riceve? accesa false spenta false rett (0.0, 0.0, 0.0, 0.0) dito (196.3333282470703, 356.0) dentro false foglio false stato 0
-382.4343 T giu 196.3 356.0 arrivato 382.4590
-382.5004 T su 196.3 356.0 arrivato 382.5177
-382.5178 M 0
-382.7344 F 213
-384.5957 F 45
-384.6672 F 67
-384.7028 G fascia -1 riceve? accesa true spenta false rett (359.8500000000001, 119.16666666666666, 38.0, 105.18465914023201) dito (196.3333282470703, 210.0) dentro false foglio false stato 0
-384.7028 G fascia 1 riceve? accesa false spenta false rett (0.0, 0.0, 0.0, 0.0) dito (196.3333282470703, 210.0) dentro false foglio false stato 0
-384.6877 T giu 196.3 210.0 arrivato 384.7038
-384.7544 T su 196.3 210.0 arrivato 384.7677
-384.7677 M 0
-384.9507 F 180
-386.5090 F 58
-386.6339 F 124
-386.8954 E {"id":"prova-1","ok":true,"prova":"strade-scelta","riga":"Voce cloud, Voce uno · calma e profonda, adatta ai racconti lunghi","tornata-da-sola":true,"voluta":"Voce uno"}
-387.0673 F 125
-387.7694 F 69
-387.9339 F 132
-388.0074 G fascia -1 riceve? accesa true spenta false rett (359.8500000000001, 119.16666666666666, 38.0, 105.18465914023201) dito (196.3333282470703, 377.0) dentro false foglio false stato 0
-388.0077 G fascia 1 riceve? accesa false spenta false rett (0.0, 0.0, 0.0, 0.0) dito (196.3333282470703, 377.0) dentro false foglio false stato 0
-387.9833 T giu 196.3 377.0 arrivato 388.0099
-388.0491 T su 196.3 377.0 arrivato 388.0510
-388.0510 M 0
-388.2506 F 196
+421.6882 T giu 26.0 78.0 arrivato 421.7038
+421.7549 T su 26.0 78.0 arrivato 421.7677
+421.7677 M 0
+421.8840 F 115
+422.4679 F 117
+422.5839 F 116
+423.4172 F 89
+423.4667 E {"aperta":true,"ferma-aprendo-ms":344,"ferma-tornando-ms":117,"in-alto":["48 J.A.R.V.I.S. 11,67 198×24","48 MARK XVI 11,94 73×12","43 Audiolibro 94,96 8×8","9 Workshop 209,83 22×34","9 Obiettivi 231,83 22×34","9 Social 253,83 21×34","9 Musica 275,83 22×34","9 Studio 297,83 22×34"],"ok":true,"pagina":"La mia voce","prova":"strade-pagina","riga":"11,374 370×44","tasto-indietro":false,"tornata":true,"volta":2}
+423.6005 F 90
+424.3370 F 53
+424.4172 F 80
+424.4705 G fascia -1 riceve? accesa true spenta false rett (359.8500000000001, 119.16666666666666, 38.0, 105.18465914023201) dito (196.3333282470703, 396.3333282470703) dentro false foglio false stato 0
+424.4706 G fascia 1 riceve? accesa false spenta false rett (0.0, 0.0, 0.0, 0.0) dito (196.3333282470703, 396.3333282470703) dentro false foglio false stato 0
+424.4642 T giu 196.3 396.3 arrivato 424.4714
+424.5309 T su 196.3 396.3 arrivato 424.5514
+424.5515 M 0
+424.8529 F 298
+425.0005 F 148
+426.6883 G fascia -1 riceve? accesa true spenta false rett (359.8500000000001, 119.16666666666666, 38.0, 105.18465914023201) dito (330.0, 640.0) dentro false foglio false stato 0
+426.6884 G fascia 1 riceve? accesa false spenta false rett (0.0, 0.0, 0.0, 0.0) dito (330.0, 640.0) dentro false foglio false stato 0
+426.6680 T giu 330.0 640.0 arrivato 426.6893
+427.4847 T su 330.0 260.0 arrivato 427.5008
+427.5009 M 31
+428.5255 F 75
+428.6172 F 90
+428.6538 G fascia -1 riceve? accesa true spenta false rett (359.8500000000001, 119.16666666666666, 38.0, 105.18465914023201) dito (2.0, 420.0) dentro false foglio false stato 0
+428.6539 G fascia 1 riceve? accesa false spenta false rett (0.0, 0.0, 0.0, 0.0) dito (2.0, 420.0) dentro false foglio false stato 0
+428.6491 T giu 2.0 420.0 arrivato 428.6545
+428.8356 F 118
+428.9991 T su 300.0 420.0 arrivato 429.0179
+429.0179 M 12
+429.2699 F 118
+430.6425 F 75
+430.7506 F 107
+430.8086 E {"aperta":true,"ferma-aprendo-ms":298,"ferma-tornando-ms":118,"in-alto":["48 J.A.R.V.I.S. 11,67 198×24","48 MARK XVI 11,94 73×12","43 Audiolibro 94,96 8×8","9 Workshop 209,83 22×34","9 Obiettivi 231,83 22×34","9 Social 253,83 21×34","9 Musica 275,83 22×34","9 Studio 297,83 22×34"],"ok":true,"pagina":"La mia voce","prova":"strade-pagina","riga":"11,374 370×44","tasto-indietro":false,"tornata":true,"volta":3}
+430.9673 F 166
+430.9672 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
+431.8523 E {"davanti":"-","ok":true,"prova":"strade-chiuse"}
+431.8526 I finita strade in 70.3 s, fotogrammi 3559
+431.8532 I fine
