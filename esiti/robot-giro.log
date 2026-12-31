@@ -1,0 +1,150 @@
+Command line invocation:
+    /Applications/Xcode_26.3.app/Contents/Developer/usr/bin/xcodebuild test-without-building -project robot/Dito.xcodeproj -scheme Dito -destination id=1E9E2A99-D30C-4B64-BB83-B3E31844FCA3 -derivedDataPath ddRobot
+
+--- xcodebuild: WARNING: Using the first of multiple matching destinations:
+{ platform:iOS Simulator, arch:arm64, id:1E9E2A99-D30C-4B64-BB83-B3E31844FCA3, OS:18.6, name:Tocco }
+{ platform:iOS Simulator, arch:x86_64, id:1E9E2A99-D30C-4B64-BB83-B3E31844FCA3, OS:18.6, name:Tocco }
+2026-12-31 21:48:56.353961+0000 Dito-Runner[7513:25806] [Default] Running tests...
+    t =      nans Interface orientation changed to Portrait
+Test Suite 'All tests' started at 2026-12-31 21:49:04.941.
+Test Suite 'Dito.xctest' started at 2026-12-31 21:49:04.945.
+Test Suite 'DitoRobot' started at 2026-12-31 21:49:04.945.
+Test Case '-[DitoRobot testRobot]' started.
+    t =     0.00s Start Test at 2026-12-31 21:49:04.946
+    t =     0.83s Set Up
+    t =     1.12s Open it.discosizer.jarvis
+    t =     1.12s     Launch it.discosizer.jarvis
+    t =     2.09s         Setting up automation session
+    t =    12.30s Waiting 1.5s for Alert (First Match) to exist
+    t =    13.35s     Checking `Expect predicate `existsNoRetry == 1` for object Alert (First Match)`
+    t =    13.35s         Checking existence of `Alert (First Match)`
+    t =    13.55s Find the Alert (First Match)
+    t =    14.81s Waiting 0.8s for Alert (First Match) to exist
+    t =    15.62s     Checking existence of `Alert (First Match)`
+    t =    15.76s Collecting debug information to assist test failure triage
+    t =    15.76s     Requesting snapshot of accessibility hierarchy for app with pid 2079
+    t =    20.46s Find the Application 'it.discosizer.jarvis'
+    t =    30.48s Find the Application 'it.discosizer.jarvis'
+    t =    31.47s Find the Application 'it.discosizer.jarvis'
+    t =    34.58s Find the Application 'it.discosizer.jarvis'
+    t =    36.38s Find the Application 'it.discosizer.jarvis'
+    t =    68.62s Find the Application 'it.discosizer.jarvis'
+    t =    69.26s Find the Application 'it.discosizer.jarvis'
+    t =    74.11s Find the Application 'it.discosizer.jarvis'
+    t =    75.24s Find the Application 'it.discosizer.jarvis'
+    t =    80.18s Find the Application 'it.discosizer.jarvis'
+    t =    81.91s Find the Application 'it.discosizer.jarvis'
+    t =    84.32s Find the Application 'it.discosizer.jarvis'
+    t =    85.42s Find the Application 'it.discosizer.jarvis'
+    t =    89.41s Find the Application 'it.discosizer.jarvis'
+    t =   102.52s Find the Application 'it.discosizer.jarvis'
+    t =   106.94s Find the Application 'it.discosizer.jarvis'
+    t =   108.10s Find the Application 'it.discosizer.jarvis'
+    t =   112.55s Find the Application 'it.discosizer.jarvis'
+    t =   115.54s Find the Application 'it.discosizer.jarvis'
+    t =   129.25s Find the Application 'it.discosizer.jarvis'
+    t =   134.14s Find the Application 'it.discosizer.jarvis'
+    t =   137.52s Find the Application 'it.discosizer.jarvis'
+    t =   167.84s Find the Application 'it.discosizer.jarvis'
+    t =   172.40s Find the Application 'it.discosizer.jarvis'
+    t =   173.35s Find the Application 'it.discosizer.jarvis'
+    t =   176.57s Find the Application 'it.discosizer.jarvis'
+    t =   179.21s Find the Application 'it.discosizer.jarvis'
+    t =   181.73s Find the Application 'it.discosizer.jarvis'
+    t =   184.22s Find the Application 'it.discosizer.jarvis'
+    t =   225.87s Find the Application 'it.discosizer.jarvis'
+    t =   226.99s Find the Application 'it.discosizer.jarvis'
+    t =   230.46s Find the Application 'it.discosizer.jarvis'
+    t =   234.19s Find the Application 'it.discosizer.jarvis'
+    t =   237.81s Find the Application 'it.discosizer.jarvis'
+    t =   242.42s Find the Application 'it.discosizer.jarvis'
+    t =   243.82s Find the Application 'it.discosizer.jarvis'
+    t =   259.38s Find the Application 'it.discosizer.jarvis'
+    t =   270.02s Find the Application 'it.discosizer.jarvis'
+    t =   271.81s Find the Application 'it.discosizer.jarvis'
+    t =   272.84s Find the Application 'it.discosizer.jarvis'
+    t =   274.30s Find the Application 'it.discosizer.jarvis'
+    t =   298.20s Find the Application 'it.discosizer.jarvis'
+    t =   302.19s Find the Application 'it.discosizer.jarvis'
+    t =   303.27s Find the Application 'it.discosizer.jarvis'
+    t =   320.43s Find the Application 'it.discosizer.jarvis'
+    t =   323.14s Find the Application 'it.discosizer.jarvis'
+    t =   326.75s Find the Application 'it.discosizer.jarvis'
+    t =   327.94s Find the Application 'it.discosizer.jarvis'
+    t =   331.63s Find the Application 'it.discosizer.jarvis'
+    t =   332.96s Find the Application 'it.discosizer.jarvis'
+    t =   335.41s Find the Application 'it.discosizer.jarvis'
+    t =   339.63s Find the Application 'it.discosizer.jarvis'
+    t =   342.27s Find the Application 'it.discosizer.jarvis'
+    t =   345.07s Find the Application 'it.discosizer.jarvis'
+    t =   347.88s Find the Application 'it.discosizer.jarvis'
+    t =   351.47s Find the Application 'it.discosizer.jarvis'
+    t =   352.48s Find the Application 'it.discosizer.jarvis'
+    t =   354.34s Find the Application 'it.discosizer.jarvis'
+    t =   354.89s Find the Application 'it.discosizer.jarvis'
+    t =   356.84s Find the Application 'it.discosizer.jarvis'
+    t =   357.28s Find the Application 'it.discosizer.jarvis'
+    t =   359.22s Find the Application 'it.discosizer.jarvis'
+    t =   359.69s Find the Application 'it.discosizer.jarvis'
+    t =   361.49s Find the Application 'it.discosizer.jarvis'
+    t =   362.75s Find the Application 'it.discosizer.jarvis'
+    t =   365.11s Find the Application 'it.discosizer.jarvis'
+    t =   366.09s Find the Application 'it.discosizer.jarvis'
+    t =   369.18s Find the Application 'it.discosizer.jarvis'
+    t =   369.85s Find the Application 'it.discosizer.jarvis'
+    t =   372.50s Find the Application 'it.discosizer.jarvis'
+    t =   375.95s Find the Application 'it.discosizer.jarvis'
+    t =   377.84s Find the Application 'it.discosizer.jarvis'
+    t =   380.28s Find the Application 'it.discosizer.jarvis'
+    t =   381.59s Find the Application 'it.discosizer.jarvis'
+    t =   384.97s Find the Application 'it.discosizer.jarvis'
+    t =   385.55s Find the Application 'it.discosizer.jarvis'
+    t =   387.57s Find the Application 'it.discosizer.jarvis'
+    t =   389.84s Find the Application 'it.discosizer.jarvis'
+    t =   392.66s Find the Application 'it.discosizer.jarvis'
+    t =   398.07s Find the Application 'it.discosizer.jarvis'
+    t =   400.18s Find the Application 'it.discosizer.jarvis'
+    t =   407.01s Pressing Home button
+    t =   416.38s Open it.discosizer.jarvis
+    t =   416.39s     Activate it.discosizer.jarvis
+    t =   426.83s Pressing Home button
+    t =   434.11s Open it.discosizer.jarvis
+    t =   434.12s     Activate it.discosizer.jarvis
+    t =   444.19s Find the Application 'it.discosizer.jarvis'
+    t =   475.24s Find the Application 'it.discosizer.jarvis'
+    t =   479.01s Find the Application 'it.discosizer.jarvis'
+    t =   480.10s Find the Application 'it.discosizer.jarvis'
+    t =   483.01s Find the Application 'it.discosizer.jarvis'
+    t =   486.15s Find the Application 'it.discosizer.jarvis'
+    t =   488.70s Find the Application 'it.discosizer.jarvis'
+    t =   493.32s Find the Application 'it.discosizer.jarvis'
+    t =   495.70s Find the Application 'it.discosizer.jarvis'
+    t =   497.95s Find the Application 'it.discosizer.jarvis'
+    t =   500.27s Find the Application 'it.discosizer.jarvis'
+    t =   505.74s Find the Application 'it.discosizer.jarvis'
+    t =   509.55s Find the Application 'it.discosizer.jarvis'
+    t =   510.97s Find the Application 'it.discosizer.jarvis'
+    t =   520.64s Find the Application 'it.discosizer.jarvis'
+    t =   524.18s Find the Application 'it.discosizer.jarvis'
+    t =   525.32s Find the Application 'it.discosizer.jarvis'
+    t =   536.04s Find the Application 'it.discosizer.jarvis'
+    t =   539.70s Find the Application 'it.discosizer.jarvis'
+    t =   540.79s Find the Application 'it.discosizer.jarvis'
+    t =   551.40s Tear Down
+Test Case '-[DitoRobot testRobot]' passed (551.807 seconds).
+Test Suite 'DitoRobot' passed at 2026-12-31 21:58:16.754.
+	 Executed 1 test, with 0 failures (0 unexpected) in 551.807 (551.809) seconds
+Test Suite 'Dito.xctest' passed at 2026-12-31 21:58:16.756.
+	 Executed 1 test, with 0 failures (0 unexpected) in 551.807 (551.811) seconds
+Test Suite 'All tests' passed at 2026-12-31 21:58:16.756.
+	 Executed 1 test, with 0 failures (0 unexpected) in 551.807 (551.815) seconds
+2026-12-31 21:58:18.115 xcodebuild[5869:21623] [MT] IDETestOperationsObserverDebug: 573.294 elapsed -- Testing started completed.
+2026-12-31 21:58:18.115 xcodebuild[5869:21623] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-31 21:58:18.115 xcodebuild[5869:21623] [MT] IDETestOperationsObserverDebug: 573.294 sec, +573.294 sec -- end
+
+Test session results, code coverage, and logs:
+	/Users/runner/work/jarvis/jarvis/ddRobot/Logs/Test/Test-Dito-2026.12.31_21-48-37-+0000.xcresult
+
+** TEST EXECUTE SUCCEEDED **
+
+Testing started
