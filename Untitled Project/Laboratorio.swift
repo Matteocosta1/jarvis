@@ -149,6 +149,21 @@ enum FrasiLab {
         return " Quello che mi manca: \(quali). Me lo dica e lo metto."
     }
 
+    /// METTI: MODIFICA si apre già scritta, manca solo il dato: «Metti la mail e il telefono: », «Metti gli orari e l'indirizzo: ». Una parola che non conosce
+    /// resta senza articolo.
+    static func metti(_ cose: [String]) -> String { "Metti \(Battute.elenco(cose.map { articolo($0) + $0 })): " }
+    private static func articolo(_ cosa: String) -> String {
+        switch cosa.lowercased().split(separator: " ").first.map(String.init) ?? "" {
+        case "mail", "via", "password", "descrizione", "biografia", "data", "partita", "città": return "la "
+        case "telefono", "cellulare", "numero", "nome", "cognome", "prezzo", "link", "logo", "testo", "listino", "profilo", "sito": return "il "
+        case "indirizzo", "orario", "email", "e-mail": return "l'"
+        case "orari", "indirizzi": return "gli "
+        case "prezzi", "contatti", "numeri", "nomi", "testi", "titoli", "recapiti": return "i "
+        case "foto", "misure", "date", "tecniche", "descrizioni": return "le "
+        default: return ""
+        }
+    }
+
     /// Finita una costruzione: pronta, non finita o da provare.
     static func finita(_ a: ProgettoApp) -> String {
         guard let p = a.prove, p.tot > 0 else {
