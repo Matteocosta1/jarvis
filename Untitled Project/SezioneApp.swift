@@ -1877,6 +1877,9 @@ private struct ScorriElimina: ViewModifier {
             scoperta(content, spostata)
                 .gesture(SwipeSinistra(attivo: attivo) { x in
                     spostata = Self.elastico(x)
+                    #if DEBUG && targetEnvironment(simulator)
+                    RegistaTocco.posto("riga", spostata)
+                    #endif
                 } fine: { s in
                     // lasciata oltre la soglia, ancora di lato: chiede. La riga torna al suo posto, anche se iOS interrompe lo swipe
                     if let s, s.x <= -Self.soglia, abs(s.x) > abs(s.y) { chiedi() }

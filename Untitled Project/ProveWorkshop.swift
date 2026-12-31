@@ -375,6 +375,7 @@ extension RegistaTocco {
         case "corsa": await wsCorsa(); return
         case "isola": await wsIsola(); return
         case "fondo": await wsFondo(); return
+        case "scorri": await wsScorri(); return
         default: break
         }
 
@@ -779,6 +780,130 @@ extension RegistaTocco {
         }
         await foto("fondo-1")
         await chiudiWorkshop()
+    }
+
+    /// 31 dic, dopo la correzione: i colpi svelti cominciati sulle righe, a ogni velocità; lo swipe di ELIMINA in tutti i modi; e la chat di JARVIS, che ha lo
+    /// stesso gesto sui messaggi (non toccata: qui si misura e basta).
+    private func wsScorri() async {
+        guard let g = ganci, let w = FasciaAlta.finestra else { return }
+        func cerca(_ v: UIView, _ si: (UIScrollView, CGRect) -> Bool) -> UIScrollView? {
+            if v.isHidden || v.alpha < 0.05 { return nil }
+            if let s = v as? UIScrollView, s.window != nil, s.panGestureRecognizer.isEnabled, s.contentSize.height > s.bounds.height + 40, si(s, s.convert(s.bounds, to: nil)) { return s }
+            for x in v.subviews.reversed() { if let s = cerca(x, si) { return s } }
+            return nil
+        }
+        func pagina() -> UIScrollView? { cerca(w) { s, r in s.bounds.height > 500 && r.minX < 40 && r.maxX > 300 } }
+        func chat() -> UIScrollView? { cerca(w) { _, r in r.width > 300 && r.height < 260 && r.minY > 500 } }
+        func fondo(_ s: UIScrollView) -> CGFloat { s.contentSize.height + s.adjustedContentInset.bottom - s.bounds.height }
+        func metti(_ s: UIScrollView, _ y: CGFloat) async {
+            s.setContentOffset(CGPoint(x: s.contentOffset.x, y: max(-s.adjustedContentInset.top, y)), animated: false)
+            await dormi(0.15)
+        }
+        /// Un colpo di dito da `p`, lungo `dy`, alla velocità data (punti al secondo): di quanto si è mossa la pagina e come è finito il suo gesto.
+        func colpo(_ nome: String, _ s: UIScrollView, _ p: CGPoint, _ dy: CGFloat, _ velocita: Double) async {
+            let prima: CGFloat = s.contentOffset.y
+            var stati: Set<Int> = []
+            var corre = true
+            let guarda = Task { @MainActor in
+                while corre { stati.insert(s.panGestureRecognizer.state.rawValue); await dormi(0.006) }
+            }
+            await dita([Self.strada(p, CGPoint(x: p.x, y: p.y + dy), durata: Double(abs(dy)) / velocita, fermo: (0, 0.02))])
+            await dormi(0.12)
+            corre = false
+            _ = await guarda.value
+            _ = await attendi(4) { !(s.isDragging || s.isTracking || s.isDecelerating) }
+            await dormi(0.1)
+            let fatti: CGFloat = s.contentOffset.y - prima
+            let giusto: Bool = abs(fatti) > 30 && (fatti > 0) == (dy < 0)
+            esito("ws-colpo", ["ok": giusto, "come": nome, "velocità": Int(velocita), "da": "\(Int(p.x)),\(Int(p.y))", "fatti": Int(fatti), "prima": Int(prima), "pan": stati.sorted().map { String($0) }.joined(separator: " ")])
+        }
+        let velocita: [Double] = [500, 800, 1200, 1800, 2600, 4000]
+
+        // 1 · la pagina del Workshop, coi progetti fermi
+        await dico("crea un'app per i lotti in magazzino", "Ci lavoro, Sir")
+        _ = await attendi(50) { self.progetto("magazzino")?.pronta == true }
+        await dico("crea un sito col listino delle serigrafie", "Ci lavoro, Sir")
+        _ = await attendi(60) { self.progetto("listino")?.alLavoro == false }
+        await dormi(1.5)
+        guard let s = pagina() else { esito("ws-colpo", ["ok": false, "come": "la pagina non c'è"]); return }
+        await metti(s, fondo(s))
+        var v = await censisci("ws-scorri")
+        await foto("s-fondo")
+        let alta: CGRect = trova(v, "Magazzino", inizio: true) ?? CGRect(x: 16, y: 274, width: 361, height: 64)
+        let bassa: CGRect = trova(v, "Mostra", inizio: true) ?? CGRect(x: 16, y: 526, width: 361, height: 64)
+        esito("ws-scorri-righe", ["ok": trova(v, "Magazzino", inizio: true) != nil && trova(v, "Mostra", inizio: true) != nil, "alta": "\(alta)", "bassa": "\(bassa)"])
+        for k in velocita where !robotMuto {
+            for _ in 0..<2 {
+                await metti(s, fondo(s))
+                await colpo("in giù da una riga", s, CGPoint(x: 200, y: alta.midY), 240, k)
+                await metti(s, fondo(s))
+                await colpo("in giù da sopra una riga", s, CGPoint(x: 350, y: alta.minY - 12), 240, k)
+                await metti(s, fondo(s) - 300)                                            // le righe scendono di 300: quella alta sta sotto, a metà schermo
+                await colpo("in su da una riga", s, CGPoint(x: 200, y: min(780, alta.midY + 300)), -240, k)
+            }
+        }
+
+        // 2 · lo swipe di ELIMINA: chiede solo se va di lato e abbastanza; la riga segue il dito e torna; il progetto non si apre
+        func swipe(_ nome: String, _ riga: String, _ dx: CGFloat, _ dy: CGFloat, _ durata: Double, chiede: Bool, si: Bool = true) async {
+            await dico("a che punto è Magazzino", "prove su")                             // toglie la domanda di prima
+            await metti(s, fondo(s))
+            guard let r = trova(await censisci("ws-swipe"), riga, inizio: true) else { esito("ws-swipe", ["ok": false, "come": nome, "perché": "la riga non c'è"]); return }
+            let p = CGPoint(x: dx < 0 ? 330 : 90, y: r.midY)
+            Self.traccia = []
+            Self.registra = true
+            await dita([Self.strada(p, CGPoint(x: p.x + dx, y: p.y + dy), durata: durata)])
+            await dormi(0.7)
+            Self.registra = false
+            let passi: [Double] = Self.traccia.filter { $0.chi == "riga" }.map(\.x)
+            let dopo: [Pezzo] = await censisci("ws-swipe")
+            let chiesto: Bool = ce(dopo, "Elimino «" + riga), aperto: Bool = AppAperta.torna != nil
+            let torna: CGFloat = trova(dopo, riga, inizio: true)?.minX ?? r.minX
+            esito("ws-swipe", ["ok": chiesto == chiede && !aperto && abs(torna - r.minX) < 1 && (passi.isEmpty != si), "come": nome, "chiesto": chiesto, "aperto": aperto, "passi": passi.count,
+                               "più a sinistra": Int(passi.min() ?? 0), "torna": Int(torna)])
+        }
+        await swipe("corto", "Mostra", -60, 0, 0.3, chiede: false)
+        await swipe("lungo", "Mostra", -170, 0, 0.35, chiede: true)
+        await foto("s-chiede")
+        await swipe("svelto", "Mostra", -200, 0, 0.1, chiede: true)
+        await swipe("piano", "Mostra", -150, 0, 1.2, chiede: true)
+        await swipe("un po' storto", "Mostra", -170, 50, 0.35, chiede: true)
+        await swipe("in diagonale", "Mostra", -110, 100, 0.35, chiede: false, si: false)
+        await swipe("a destra", "Mostra", 160, 0, 0.35, chiede: false, si: false)
+        await swipe("un'altra riga", "Listino", -170, 0, 0.35, chiede: true)
+        // il tocco sulla riga apre ancora il progetto; tornati, lo swipe funziona ancora
+        await metti(s, fondo(s))
+        _ = await premi("Magazzino", "apre")
+        let aperta = await attendi(5) { AppAperta.torna != nil }
+        esito("ws-tocco-riga", ["ok": aperta != nil])
+        await dormi(1)
+        _ = await premi("Torna al Workshop", "torna")
+        _ = await attendi(4) { AppAperta.torna == nil }
+        await dormi(0.8)
+        await swipe("dopo il tocco", "Mostra", -170, 0, 0.35, chiede: true)
+        v = await censisci("ws-scorri-2")
+        esito("ws-conferma", ["ok": trova(v, "Conferma: elimina Mostra") != nil || ce(v, "Elimino «Mostra»")])
+        await chiudiWorkshop()
+
+        // 3 · la chat di JARVIS com'è oggi: gli stessi colpi, cominciati su un messaggio
+        await dormi(1)
+        g.jarvis.messaggi = (0..<18).map { k in
+            Messaggio(ruolo: k % 2 == 0 ? "user" : "assistant", testo: k % 2 == 0 ? "Domanda numero \(k)" : "Risposta numero \(k), lunga abbastanza da prendere due righe nella chat, Sir.")
+        }
+        await dormi(1.5)
+        await foto("s-chat")
+        if let q = chat() {
+            let r: CGRect = q.convert(q.bounds, to: nil)
+            esito("ws-chat-c'è", ["ok": true, "dove": "\(r)", "lunga": Int(q.contentSize.height)])
+            for k in velocita where !robotMuto {
+                for _ in 0..<2 {
+                    await metti(q, fondo(q) / 2)
+                    await colpo("chat in giù", q, CGPoint(x: 200, y: r.minY + 34), 150, k)
+                    await metti(q, fondo(q) / 2)
+                    await colpo("chat in su", q, CGPoint(x: 200, y: r.maxY - 24), -150, k)
+                }
+            }
+        } else { esito("ws-chat-c'è", ["ok": false]) }
+        g.jarvis.messaggi = []
     }
 
     /// Aperta e chiusa di corsa, mentre lavora e da ferma: mai un secondo ferma, niente lasciato in giro.
