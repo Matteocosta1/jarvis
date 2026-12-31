@@ -101,3 +101,33 @@
 2173.8361 E {"frase":"crea un'app per i lotti in magazzino","ms":232,"ok":true,"prova":"ws-voce","risposta":"Ci lavoro, Sir: di solito un paio di minuti. Può fare altro, Le dico io quando è pronta."}
 2176.5933 E {"ok":true,"prova":"ws-isola-nata","quante":1,"stato":"ContentState(tipo: \"workshop\", esci: nil, sigla: nil, coloreSigla: nil, oraMezzo: nil, freccia: nil, via: nil, metri: nil, riga: \"Magazzino · leggo la richiesta\", inizio: nil, pausaSecondi: nil, fase: Optional(\"CAPISCO\"), segno: Optional(\"APP\"), male: Optional(false), passi: Optional([Untitled_Project.AttivitaJarvis.PassoIsola(t: \"CAPISCO\", s: \"fa\"), Untitled_Project.AttivitaJarvis.PassoIsola(t: \"PROGETTO\", s: \"\"), Untitled_Project.AttivitaJarvis.PassoIsola(t: \"CODICE\", s: \"\"), Untitled_Project.AttivitaJarvis.PassoIsola(t: \"PROVA\", s: \"\"), Untitled_Project.AttivitaJarvis.PassoIsola(t: \"PRONTA\", s: \"\")]))"}
 2191.7462 E {"chieste":"1","ok":true,"prova":"ws-guarda"}
+2209.6497 E {"ok":true,"prova":"ws-isola-fine","stato":"nessuna"}
+2210.2507 I isola del Workshop: senza gettone
+2210.2763 E {"frase":"prova magazzino","ms":119,"ok":true,"prova":"ws-voce","risposta":"Provo Magazzino, Sir."}
+2211.4443 E {"gettone":"[\"gettone\": , \"azione\": isola, \"id\": magazzino]","ok":true,"prova":"ws-isola-nascosta"}
+2212.4634 I finita workshop-isola in 42.7 s, fotogrammi 5470
+2212.4639 I prova workshop-corsa
+2212.4642 E {"ok":true,"prova":"ws-racconto","scene":9}
+2214.0972 E {"davanti":"Workshop","errore":"-","ferma-ms":287,"ms":1631,"ok":true,"presa":true,"prova":"ws-apre"}
+2214.7261 I isola del Workshop: senza gettone
+2214.7476 E {"frase":"crea un'app per i lotti in magazzino","ms":124,"ok":true,"prova":"ws-voce","risposta":"Ci lavoro, Sir: di solito un paio di minuti. Può fare altro, Le dico io quando è pronta."}
+2217.3186 E {"ok":true,"prova":"ws-chiudi"}
+2218.6835 E {"chiusa-ms":0,"ferma-aprendo-ms":282,"ferma-chiudendo-ms":267,"ok":true,"prova":"ws-corsa","volta":0}
+2219.8741 E {"chiusa-ms":126,"ferma-aprendo-ms":259,"ferma-chiudendo-ms":182,"ok":true,"prova":"ws-corsa","volta":1}
+2221.0202 E {"chiusa-ms":0,"ferma-aprendo-ms":187,"ferma-chiudendo-ms":273,"ok":true,"prova":"ws-corsa","volta":2}
+2221.9550 E {"chiusa-ms":108,"ferma-aprendo-ms":250,"ferma-chiudendo-ms":159,"ok":true,"prova":"ws-corsa","volta":3}
+2224.6326 E {"chiusa-ms":0,"ferma-aprendo-ms":302,"ferma-chiudendo-ms":145,"ok":true,"prova":"ws-corsa","volta":4}
+2227.0896 E {"chiusa-ms":130,"ferma-aprendo-ms":250,"ferma-chiudendo-ms":264,"ok":true,"prova":"ws-corsa","volta":5}
+2236.1604 E {"chiusa-ms":0,"ferma-aprendo-ms":1338,"ferma-chiudendo-ms":568,"ok":false,"prova":"ws-corsa","volta":6}
+2239.1626 E {"chiusa-ms":135,"ferma-aprendo-ms":205,"ferma-chiudendo-ms":5468,"ok":false,"prova":"ws-corsa","volta":7}
+2257.3430 R dita mai arrivate (5)
+2263.4989 E {"dove":"82,397 77×18","ferma-ms":167,"ok":true,"prova":"ws-tocco","tasto":"Magazzino"}
+2276.5119 E {"ok":false,"perché":"non lo trovo","prova":"ws-tocco","tasto":"Torna al Workshop"}
+2281.7663 E {"ferma-ms":8132,"ok":false,"prova":"ws-corsa-progetto","volta":0}
+2284.8772 E {"dove":"82,397 77×18","ferma-ms":454,"ok":false,"prova":"ws-tocco","tasto":"Magazzino"}
+2288.9922 E {"ok":false,"perché":"non lo trovo","prova":"ws-tocco","tasto":"Torna al Workshop"}
+2293.7474 E {"ferma-ms":648,"ok":false,"prova":"ws-corsa-progetto","volta":1}
+2296.8618 E {"dove":"82,397 77×18","ferma-ms":149,"ok":true,"prova":"ws-tocco","tasto":"Magazzino"}
+2301.0611 E {"ok":false,"perché":"non lo trovo","prova":"ws-tocco","tasto":"Torna al Workshop"}
+2305.7404 E {"ferma-ms":1083,"ok":false,"prova":"ws-corsa-progetto","volta":2}
+2309.5476 E {"dove":"82,397 77×18","ferma-ms":315,"ok":true,"prova":"ws-tocco","tasto":"Magazzino"}
