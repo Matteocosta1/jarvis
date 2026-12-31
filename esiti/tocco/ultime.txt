@@ -1,40 +1,40 @@
-1425.8016 F 65
-1425.9511 F 114
-1426.1516 F 116
-1426.2359 F 85
-1426.3857 F 150
-1426.4589 T su 200.0 500.0 arrivato 1426.7304
-1426.7305 M 16
-1426.7507 F 333
-1426.7507 B 304 libsystem_kernel.dylib`__psynch_mutexwait < libsystem_pthread.dylib`_pthread_mutex_firstfit_lock_wait < libsystem_pthread.dylib`_pthread_mutex_firstfit_lock_slow < libsystem_pthread.dylib`_pthread_cond_wait < Metal`-[_MTLCommandBuffer waitUntilScheduled] < RenderBox`_ZN2RB11RenderFrameD2Ev < RenderBox`__38-[RBLayer displayWithBounds:callback:]_block_invoke.27 < libdispatch.dylib`_dispatch_client_callout < libdispatch.dylib`_dispatch_lane_barrier_sync_invoke_and_complete < RenderBox`-[RBLayer displayWithBounds:callback:] < RenderBox`-[RBLayer display] < QuartzCore`_ZN2CA5Layer28layout_and_display_if_neededEPNS_11TransactionE < QuartzCore`_ZN2CA7Context18commit_transactionEPNS_11TransactionEdPd < QuartzCore`_ZN2CA11Transaction6commitEv < QuartzCore`_ZN2CA11Transaction5flushEv < QuartzCore`_ZN2CA11Transaction25flush_as_runloop_observerEb < UIKitCore`_UIApplicationFlushCATransaction < UIKitCore`__setupUpdateSequence_block_invoke_2 < UIKitCore`_UIUpdateSequenceRunNext < UIKitCore`schedulerStepScheduledMainSectionContinue < UpdateCycle`_ZN2UC10DriverCore18continueProcessingEv < CoreFoundation`__CFMachPortPerform < CoreFoundation`__CFRUNLOOP_IS_CALLING_OUT_TO_A_SOURCE1_PERFORM_FUNCTION__ < CoreFoundation`__CFRunLoopDoSource1 < CoreFoundation`__CFRunLoopRun < CoreFoundation`_CFRunLoopRunSpecificWithOptions < GraphicsServices`GSEventRunModal < UIKitCore`UIApplicationMain < SwiftUI`$s7SwiftUI17KitRendererCommon33_ACC2C5639A7D76F611E170E831FCA491LLys5NeverOyXlXpFAESpySpys4Int8VGSgGXEfU_ < SwiftUI`$s7SwiftUI6runAppys5NeverOxAA0D0RzlF < SwiftUI`$s7SwiftUI3AppPAAE4mainyyFZ < Untitled Project.debug.dylib`$s16Untitled_Project9JarvisAppV5$mainyyFZ < Untitled Project.debug.dylib`__debug_main_executable_dylib_entry_point < dyld`dyld-internal < 0x1023f9e80
-1426.8172 F 67
-1426.9340 F 117
-1426.9758 R pagina ferma dopo un po' su: 88 ms, da 857 a 857 di 907
-1427.4447 F 468
-1427.4447 B 327 libsystem_kernel.dylib`read < CoreFoundation`_CFReadBytesFromFile < CoreFoundation`_CFDataCreateFromURL < CoreFoundation`_CFBundleLoadNonLocTableData < CoreFoundation`_CFBundleGetStringsSources < CoreFoundation`_copyStringTable < CoreFoundation`_CFBundleCopyLocalizedStringForLocalizationTableURLAndMarkdownOption < CoreFoundation`_CFBundleCopyLocalizedStringForLocalizationAndTableURL < CoreFoundation`CFBundleCopyLocalizedStringForLocalization < libAccessibility.dylib`AXLocalizedStringForLocale < libAccessibility.dylib`AXNSLocalizedStringForLocale < AccessibilitySharedSupport`AXSSAccessibilityDescriptionForSymbolName < SwiftUICore`AXSwiftUIDescriptionForSymbolName < SwiftUICore`$s7SwiftUI17AccessibilityCoreO11description3for2inSSSgSS_AA17EnvironmentValuesVtFZTf4nnd_n < SwiftUICore`$s7SwiftUI23AccessibilityImageLabelO23SystemSymbolTextStorage33_96A6D9E0D6EA43C386EBC45EDA3A548BLLC7resolve4into2in4with10stableDateyxz_AA17EnvironmentValuesVAA0H0V14ResolveOptionsVAA06StableX0VSgtAA08ResolvedH9ContainerRzlF < SwiftUICore`$s7SwiftUI17AccessibilityCoreO23textResolvedToPlainText_2in7options5idiomSSAA0I0V_AA17EnvironmentValuesVAC0I17ResolutionOptionsVAA17AnyInterfaceIdiomVSgtFZ < SwiftUICore`$s7SwiftUI17AccessibilityCoreO24textsResolvedToPlainText_2in7options5idiom9separatorSSSgSayAA0I0VG_AA17EnvironmentValuesVAC0I17ResolutionOptionsVAA17AnyInterfaceIdiomVSgSStFZ < SwiftUI`$s7SwiftUI17AccessibilityNodeC18resolvedPlainTexts_9separatorSSSgSayAA4TextVGSg_AHtFTf4ndn_n < SwiftUI`$s7SwiftUI17AccessibilityNodeC18accessibilityLabelSSSgvgTo < UIAccessibility`-[NSObject(AXPrivCategory) _accessibilityPotentiallyAttributedValueForNonAttributedSelector:attributedSelector:] < UIAccessibility`-[NSObject(AXPrivCategory) _accessibilityAXAttributedLabel] < SwiftUI`-[AccessibilityNodeAccessibility _accessibilityAXAttributedLabel] < UIAccessibility`-[NSObject(AXPrivCategory) _accessibilityProcessedLabelAttribute] < UIAccessibility`-[NSObject(AXPrivCategory) _iosAccessibilityAttributeValue:] < UIAccessibility`_accessibilityAttributesForObject < UIAccessibility`-[NSObject(UIAccessibilityAutomation) _accessibilityUserTestingSnapshotDescendantsWithAttributes:maxDepth:maxChildren:maxArrayCount:honorsModalViews:] < UIAccessibility`-[NSObject(UIAccessibilityAutomation) _accessibilityUserTestingSnapshotWithOptions:] < UIAccessibility`-[NSObject(AXPrivCategory) _iosAccessibilityAttributeValue:forParameter:] < UIKit`-[UIApplicationAccessibility _iosAccessibilityAttributeValue:forParameter:] < UIAccessibility`_copyParameterizedAttributeValueCallback < AXRuntime`___AXXMIGCopyParameterizedAttributeValue_block_invoke < AXRuntime`_handleNonMainThreadCallback < AXRuntime`_AXXMIGCopyParameterizedAttributeValue < AXRuntime`_XCopyParameterizedAttributeValue < AXRuntime`mshMIGPerform < CoreFoundation`__CFRUNLOOP_IS_CALLING_OUT_TO_A_SOURCE1_PERFORM_FUNCTION__ < CoreFoundation`__CFRunLoopDoSource1 < CoreFoundation`__CFRunLoopRun < CoreFoundation`_CFRunLoopRunSpecificWithOptions < GraphicsServices`GSEventRunModal < UIKitCore`UIApplicationMain < SwiftUI`$s7SwiftUI17KitRendererCommon33_ACC2C5639A7D76F611E170E831FCA491LLys5NeverOyXlXpFAESpySpys4Int8VGSgGXEfU_ < SwiftUI`$s7SwiftUI6runAppys5NeverOxAA0D0RzlF < SwiftUI`$s7SwiftUI3AppPAAE4mainyyFZ < Untitled Project.debug.dylib`$s16Untitled_Project9JarvisAppV5$mainyyFZ < Untitled Project.debug.dylib`__debug_main_executable_dylib_entry_point < dyld`dyld-internal < 0x1023f9e80
-1427.6507 F 149
-1427.9371 F 268
-1428.6778 F 705
-1428.6778 B 454 libsystem_kernel.dylib`mach_msg2_trap < libsystem_kernel.dylib`mach_msg2_internal < libsystem_kernel.dylib`mach_msg_overwrite < libsystem_kernel.dylib`mach_msg < libdispatch.dylib`_dispatch_mach_send_and_wait_for_reply < libdispatch.dylib`dispatch_mach_send_with_result_and_wait_for_reply < libxpc.dylib`xpc_connection_send_message_with_reply_sync < MTLSimDriver`_Z27sendXPCMessageWithReplySyncPU24objcproto13OS_xpc_object8NSObjectS1_ < MTLSimDriver`_Z24_MTLNewObject_DeprecatedPU24objcproto13OS_xpc_object8NSObjectPU27objcproto16OS_dispatch_dataS_U13block_pointerFvS1_EU13block_pointerFvPKvmE < MTLSimDriver`-[MTLSimDevice newTextureWithDescriptor:] < RenderBox`_ZN2RB7Texture5allocEPNS_6DeviceE14MTLPixelFormatDv2_ijNSt3__18optionalINS_10ColorSpaceEEENS0_5UsageENS_12PixelSwizzleE < RenderBox`_ZN2RB6Device20alloc_shared_textureE14MTLPixelFormatDv2_ijNS_10ColorSpaceENS_7Texture5UsageEb < RenderBox`_ZN2RB11RenderFrame13alloc_textureE14MTLPixelFormatDv2_ijNS_10ColorSpaceENS_7Texture5UsageEb < RenderBox`_ZN2RB10RenderPass21set_extra_attachmentsENS0_16ExtraAttachmentsE < RenderBox`_ZN2RB11DisplayList11RenderState11RootTexture6renderEPvj < RenderBox`_ZN2RB11DisplayList11RenderStateD2Ev < RenderBox`_ZN2RB11DisplayList11render_manyERKNS_12RenderParamsEU13block_pointerFPU21objcproto10MTLTexture11objc_objectvENSt3__14spanIKNS0_10RenderableELm18446744073709551615EEE < RenderBox`_ZN2RB11DisplayList6renderERKNS0_8ContentsERKNS_12RenderParamsEU13block_pointerFPU21objcproto10MTLTexture11objc_objectvENS_6BoundsEfNS_10RenderPass12InitialStateEDv4_fPv < RenderBox`__38-[RBLayer displayWithBounds:callback:]_block_invoke.27 < libdispatch.dylib`_dispatch_client_callout < libdispatch.dylib`_dispatch_lane_barrier_sync_invoke_and_complete < RenderBox`-[RBLayer displayWithBounds:callback:] < RenderBox`-[RBLayer display] < QuartzCore`_ZN2CA5Layer28layout_and_display_if_neededEPNS_11TransactionE < QuartzCore`_ZN2CA7Context18commit_transactionEPNS_11TransactionEdPd < QuartzCore`_ZN2CA11Transaction6commitEv < QuartzCore`_ZN2CA11Transaction5flushEv < QuartzCore`_ZN2CA11Transaction25flush_as_runloop_observerEb < UIKitCore`_UIApplicationFlushCATransaction < UIKitCore`__setupUpdateSequence_block_invoke_2 < UIKitCore`_UIUpdateSequenceRunNext < UIKitCore`schedulerStepScheduledMainSectionContinue < UpdateCycle`_ZN2UC10DriverCore18continueProcessingEv < CoreFoundation`__CFRUNLOOP_IS_CALLING_OUT_TO_A_SOURCE0_PERFORM_FUNCTION__ < CoreFoundation`__CFRunLoopDoSource0 < CoreFoundation`__CFRunLoopDoSources0 < CoreFoundation`__CFRunLoopRun < CoreFoundation`_CFRunLoopRunSpecificWithOptions < GraphicsServices`GSEventRunModal < UIKitCore`UIApplicationMain < SwiftUI`$s7SwiftUI17KitRendererCommon33_ACC2C5639A7D76F611E170E831FCA491LLys5NeverOyXlXpFAESpySpys4Int8VGSgGXEfU_ < SwiftUI`$s7SwiftUI6runAppys5NeverOxAA0D0RzlF < SwiftUI`$s7SwiftUI3AppPAAE4mainyyFZ < Untitled Project.debug.dylib`$s16Untitled_Project9JarvisAppV5$mainyyFZ < Untitled Project.debug.dylib`__debug_main_executable_dylib_entry_point < dyld`dyld-internal < 0x1023f9e80
-1428.9506 F 233
-1429.0172 F 67
-1429.1377 G fascia -1 riceve? accesa true spenta false rett (359.8500000000001, 119.16666666666666, 38.0, 105.18465914023201) dito (335.0, 278.0) dentro false foglio false stato 0
-1429.1383 G fascia 1 riceve? accesa false spenta false rett (0.0, 0.0, 0.0, 0.0) dito (335.0, 278.0) dentro false foglio false stato 0
-1429.0455 T giu 335.0 278.0 arrivato 1429.1392
-1429.1621 F 145
-1429.2951 T su 335.0 718.0 arrivato 1429.3566
-1429.3567 M 8
-1429.3672 F 132
-1429.4339 F 67
-1429.5672 F 133
-1429.7006 F 108
-1429.9339 F 233
-1430.1006 F 139
-1430.2006 F 100
-1430.3172 F 117
-1430.3674 F 50
-1430.4673 F 100
-1430.6006 F 133
-1430.6673 F 50
-1430.8152 R pagina ferma dopo su più su, testata APP, : 517 ms, da 10 a 0 di 907
-1430.8218 E {"catena":"PlatformGroupContainer < SCORRE","come":"più su, testata APP, ","da":"335,278","dopo":0,"fondo":907,"gesti":"TiraTendina=5 UIScrollViewDelayedTouchesBeganGestureRecognizer=5 UIScrollViewPanGestureRecognizer=2 _UISystemGestureGateGestureRecognizer=5","ok":true,"prima":857,"prova":"ws-fondo","sotto":"APP, 1","subito":10,"vista":"PlatformGroupContainer"}
+1488.5672 F 165
+1488.7672 F 183
+1488.9673 F 183
+1489.1173 F 132
+1491.6674 F 2550
+1491.7369 F 70
+1491.7370 B 2537 libsystem_kernel.dylib`mach_msg2_trap < libsystem_kernel.dylib`mach_msg2_internal < libsystem_kernel.dylib`mach_msg_overwrite < libsystem_kernel.dylib`mach_msg < libdispatch.dylib`_dispatch_mach_send_and_wait_for_reply < libdispatch.dylib`dispatch_mach_send_with_result_and_wait_for_reply < libxpc.dylib`xpc_connection_send_message_with_reply_sync < IOSurface`_ioSurfaceSendMessageWithReplySync < IOSurface`IOSurfaceClientDecrementUseCount < QuartzCore`_ZL13release_imageP13_CAImageQueuemP20CAImageQueueReleasedb < QuartzCore`CAImageQueueCollect_ < RenderBox`_ZN2RB11SurfacePool16wait_image_queueEP13_CAImageQueue < RenderBox`_ZN2RB11SurfacePool5allocEPNS_6DeviceEDv2_i14MTLPixelFormatNS_10ColorSpaceEfNS_12SurfaceUsageEP8NSStringNS_9OptionSetINS_15IOSurfaceOptionEhEES3_P13_CAImageQueue < RenderBox`__38-[RBLayer displayWithBounds:callback:]_block_invoke_2.cold.1 < RenderBox`__38-[RBLayer displayWithBounds:callback:]_block_invoke_2 < RenderBox`_ZN2RB11DisplayList11RenderState11RootTexture12make_textureEv < RenderBox`_ZN2RB11DisplayList11RenderState11RootTexture6renderEPvj < RenderBox`_ZN2RB11DisplayList11RenderStateD2Ev < RenderBox`_ZN2RB11DisplayList11render_manyERKNS_12RenderParamsEU13block_pointerFPU21objcproto10MTLTexture11objc_objectvENSt3__14spanIKNS0_10RenderableELm18446744073709551615EEE < RenderBox`_ZN2RB11DisplayList6renderERKNS0_8ContentsERKNS_12RenderParamsEU13block_pointerFPU21objcproto10MTLTexture11objc_objectvENS_6BoundsEfNS_10RenderPass12InitialStateEDv4_fPv < RenderBox`__38-[RBLayer displayWithBounds:callback:]_block_invoke.27 < libdispatch.dylib`_dispatch_client_callout < libdispatch.dylib`_dispatch_lane_barrier_sync_invoke_and_complete < RenderBox`-[RBLayer displayWithBounds:callback:] < RenderBox`-[RBLayer display] < QuartzCore`_ZN2CA5Layer28layout_and_display_if_neededEPNS_11TransactionE < QuartzCore`_ZN2CA7Context18commit_transactionEPNS_11TransactionEdPd < QuartzCore`_ZN2CA11Transaction6commitEv < QuartzCore`_ZN2CA11Transaction5flushEv < QuartzCore`_ZN2CA11Transaction25flush_as_runloop_observerEb < UIKitCore`_UIApplicationFlushCATransaction < UIKitCore`__setupUpdateSequence_block_invoke_2 < UIKitCore`_UIUpdateSequenceRunNext < UIKitCore`schedulerStepScheduledMainSectionContinue < UpdateCycle`_ZN2UC10DriverCore18continueProcessingEv < CoreFoundation`__CFMachPortPerform < CoreFoundation`__CFRUNLOOP_IS_CALLING_OUT_TO_A_SOURCE1_PERFORM_FUNCTION__ < CoreFoundation`__CFRunLoopDoSource1 < CoreFoundation`__CFRunLoopRun < CoreFoundation`_CFRunLoopRunSpecificWithOptions < GraphicsServices`GSEventRunModal < UIKitCore`UIApplicationMain < SwiftUI`$s7SwiftUI17KitRendererCommon33_ACC2C5639A7D76F611E170E831FCA491LLys5NeverOyXlXpFAESpySpys4Int8VGSgGXEfU_ < SwiftUI`$s7SwiftUI6runAppys5NeverOxAA0D0RzlF < SwiftUI`$s7SwiftUI3AppPAAE4mainyyFZ < Untitled Project.debug.dylib`$s16Untitled_Project9JarvisAppV5$mainyyFZ < Untitled Project.debug.dylib`__debug_main_executable_dylib_entry_point < dyld`dyld-internal < 0x1023f9e80
+1491.9339 F 197
+1492.0007 F 67
+1492.1009 F 100
+1492.1842 F 57
+1492.2507 F 66
+1492.3022 F 51
+1492.3673 F 65
+1492.4341 F 67
+1492.5339 F 100
+1492.5856 F 52
+1492.6839 F 98
+1492.7377 F 54
+1492.8340 F 96
+1492.9506 F 86
+1493.0007 F 50
+1493.1007 F 100
+1493.1673 F 67
+1493.2839 F 117
+1493.3339 F 50
+1493.4340 F 100
+1493.5347 F 101
+1493.6506 F 116
+1493.8006 F 117
+1494.0007 F 171
+1494.0839 F 83
+1494.1341 F 50
+1494.2339 F 100
+1494.2839 F 50
+1494.4006 F 117
+1494.4506 F 50
+1494.5506 F 100
+1494.6006 F 50
+1494.6839 F 83
