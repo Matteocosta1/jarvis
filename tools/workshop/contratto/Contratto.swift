@@ -53,6 +53,11 @@ import Foundation
             default: break
             }
         }
+        // METTI: la richiesta già scritta, con gli articoli giusti (31 dic: diceva «il orari»)
+        for (m, f) in [(["mail"], "Metti la mail: "), (["mail", "telefono"], "Metti la mail e il telefono: "), (["orari", "indirizzo"], "Metti gli orari e l'indirizzo: "),
+                       (["prezzi delle tele", "foto", "partita iva"], "Metti i prezzi delle tele, le foto e la partita iva: "), (["ritiro in studio"], "Metti ritiro in studio: ")] as [([String], String)] {
+            vedi("METTI \(m)", FrasiLab.metti(m) == f, FrasiLab.metti(m))
+        }
         for x in ["pronta", "nonfinita", "daprovare", "modifica", "modifica no", "riprova", "correggi"] { vedi("vista anche «\(x)»", visti.contains(x), "\(visti.sorted())") }
         print(no == 0 ? "\nTUTTO TORNA: \(si) controlli su \(conta) risposte" : "\n\(no) NON tornano, \(si) sì")
         exit(no == 0 ? 0 : 1)

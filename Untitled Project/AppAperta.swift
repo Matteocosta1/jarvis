@@ -926,12 +926,6 @@ struct AppAperta: View {
         .accessibilityElement(children: .combine)
     }
 
-    /// «la mail», «il telefono».
-    private static func conArticolo(_ cosa: String) -> String {
-        let femminile = cosa.hasPrefix("mail") || cosa.hasPrefix("via") || cosa.hasPrefix("password")
-        return (femminile ? "la " : "il ") + cosa
-    }
-
     /// Quello che JARVIS non ha inventato («mail», «telefono»): METTI apre MODIFICA già scritta, manca solo il dato.
     private func rigaManca(_ cose: [String]) -> some View {
         HStack(spacing: 10) {
@@ -941,7 +935,7 @@ struct AppAperta: View {
             Button {
                 Suoni.tocco()
                 testoFoglio = ""; costoFoglio = ""
-                richiesta = "Metti \(Battute.elenco(cose.map(Self.conArticolo))): "
+                richiesta = FrasiLab.metti(cose)
                 foglio = "modifica"
                 scrive = true
             } label: {
