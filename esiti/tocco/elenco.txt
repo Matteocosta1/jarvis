@@ -1,9 +1,17 @@
-total 4304
-drwxr-xr-x  17 runner  wheel     544 Dec 31 21:50 .
+total 8896
+drwxr-xr-x  36 runner  wheel    1152 Dec 31 21:51 .
 drwxrwxrwt  17 root    wheel     544 Dec 31 21:47 ..
+-rw-r--r--   1 runner  wheel   20917 Dec 31 21:50 censimento-ws-applica.json
+-rw-r--r--   1 runner  wheel   21935 Dec 31 21:51 censimento-ws-dietro.json
+-rw-r--r--   1 runner  wheel   20960 Dec 31 21:50 censimento-ws-dock.json
 -rw-r--r--   1 runner  wheel   19545 Dec 31 21:49 censimento-ws-dopo-crea.json
+-rw-r--r--   1 runner  wheel   18987 Dec 31 21:50 censimento-ws-fine.json
+-rw-r--r--   1 runner  wheel   22732 Dec 31 21:50 censimento-ws-lavora.json
+-rw-r--r--   1 runner  wheel   24941 Dec 31 21:50 censimento-ws-pillola.json
+-rw-r--r--   1 runner  wheel   24470 Dec 31 21:50 censimento-ws-prove.json
+-rw-r--r--   1 runner  wheel   22124 Dec 31 21:50 censimento-ws-riprova.json
 -rw-r--r--   1 runner  wheel   20377 Dec 31 21:49 censimento-ws-scritta.json
--rw-r--r--   1 runner  wheel   19398 Dec 31 21:49 censimento-ws.json
+-rw-r--r--   1 runner  wheel   20917 Dec 31 21:50 censimento-ws.json
 -rw-r--r--   1 runner  wheel    2514 Dec 31 21:49 controllo-blocchi.txt
 -rw-r--r--   1 runner  wheel  189677 Dec 31 21:49 foto-inizio.jpg
 -rw-r--r--   1 runner  wheel  246301 Dec 31 21:49 foto-ws-a1-elenco.jpg
@@ -13,6 +21,17 @@ drwxrwxrwt  17 root    wheel     544 Dec 31 21:47 ..
 -rw-r--r--   1 runner  wheel  286299 Dec 31 21:49 foto-ws-b-2-codice.jpg
 -rw-r--r--   1 runner  wheel  286114 Dec 31 21:49 foto-ws-b-3-prova.jpg
 -rw-r--r--   1 runner  wheel  287683 Dec 31 21:50 foto-ws-b-4-correggo-1-di-3.jpg
+-rw-r--r--   1 runner  wheel  286026 Dec 31 21:50 foto-ws-b-5-prova.jpg
+-rw-r--r--   1 runner  wheel  240080 Dec 31 21:50 foto-ws-b-6-pronta.jpg
+-rw-r--r--   1 runner  wheel  239271 Dec 31 21:50 foto-ws-b-fine.jpg
+-rw-r--r--   1 runner  wheel  111916 Dec 31 21:50 foto-ws-c1-aperta.jpg
+-rw-r--r--   1 runner  wheel  187756 Dec 31 21:50 foto-ws-c2-prove.jpg
+-rw-r--r--   1 runner  wheel  203021 Dec 31 21:50 foto-ws-c3-pillola.jpg
+-rw-r--r--   1 runner  wheel  127787 Dec 31 21:50 foto-ws-c4-riprova.jpg
+-rw-r--r--   1 runner  wheel  186589 Dec 31 21:50 foto-ws-c5-riprovata.jpg
+-rw-r--r--   1 runner  wheel  180944 Dec 31 21:50 foto-ws-d1-modifica.jpg
+-rw-r--r--   1 runner  wheel  133080 Dec 31 21:50 foto-ws-d2-lavora.jpg
+-rw-r--r--   1 runner  wheel  152382 Dec 31 21:51 foto-ws-d3-dietro.jpg
 -rw-r--r--   1 runner  wheel      39 Dec 31 21:44 prove.txt
 -rw-r--r--   1 runner  wheel     610 Dec 31 21:49 robot.log
--rw-r--r--   1 runner  wheel   56628 Dec 31 21:50 spia.log
+-rw-r--r--   1 runner  wheel  111342 Dec 31 21:51 spia.log

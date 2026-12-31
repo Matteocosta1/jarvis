@@ -14,3 +14,26 @@
 370.3101 E {"ok":false,"prova":"ws-riquadro-in-vista"}
 371.7741 R pagina ferma dopo in cima: 660 ms, da -38 a 0 di 749
 372.9127 E {"dove":"141,383 109×26","ferma-ms":153,"ok":true,"prova":"ws-tocco","tasto":"FUCINA"}
+402.5696 E {"ferma-ms":155,"lavoro":"b","ok":true,"passi":["Capisco","Codice","Prova","Correggo 1 di 3","Prova","Pronta"],"prova":"ws-segui","secondi":29}
+402.5702 E {"ok":true,"passi":["Capisco","Codice","Prova","Correggo 1 di 3","Prova","Pronta"],"prova":"ws-crea"}
+404.6568 E {"apri":true,"ok":true,"prova":"ws-pronta"}
+406.1010 E {"dove":"30,616 72×34","ferma-ms":207,"ok":true,"prova":"ws-tocco","tasto":"APRI"}
+410.6109 E {"dove":"5,756 59×52","ok":true,"prova":"ws-dock","tasto":"Voce"}
+410.6127 E {"dove":"69,756 59×52","ok":true,"prova":"ws-dock","tasto":"Modifica"}
+410.6146 E {"dove":"134,756 59×52","ok":true,"prova":"ws-dock","tasto":"Prove"}
+410.6152 E {"dove":"199,756 59×52","ok":true,"prova":"ws-dock","tasto":"Versioni"}
+410.6164 E {"dove":"263,756 59×52","ok":true,"prova":"ws-dock","tasto":"Pubblica"}
+410.6173 E {"dove":"328,756 59×52","ok":true,"prova":"ws-dock","tasto":"Codice"}
+414.5729 E {"dove":"134,756 59×52","ferma-ms":156,"ok":true,"prova":"ws-tocco","tasto":"Prove"}
+417.3071 E {"correggi":false,"ok":true,"prova":"ws-foglio-prove"}
+419.3219 E {"dove":"164,686 131×28","ferma-ms":116,"ok":true,"prova":"ws-tocco","tasto":"Somma due lotti, passata"}
+420.8139 E {"ok":true,"prova":"ws-pillola"}
+422.2826 I isola del Workshop: senza gettone
+423.1117 E {"dove":"12,759 367×39","ferma-ms":382,"ok":true,"prova":"ws-tocco","tasto":"Prova"}
+426.0055 E {"lavora":true,"ok":true,"prova":"ws-riprova"}
+440.4767 E {"dove":"69,756 59×52","ferma-ms":1150,"ok":false,"prova":"ws-tocco","tasto":"Modifica"}
+443.5013 E {"ok":true,"prova":"ws-sopra-tastiera","sotto":496,"tastiera":516,"tasto":"Applica"}
+445.3517 I isola del Workshop: senza gettone
+446.2803 E {"dove":"199,457 180×39","ferma-ms":379,"ok":true,"prova":"ws-tocco","tasto":"Applica"}
+449.3146 E {"ok":true,"prova":"ws-modifica-parte"}
+452.2122 E {"ok":true,"prova":"ws-foglio-chiuso","sotto":"-"}
