@@ -127,3 +127,25 @@
 1021.7792 E {"chiusa-ms":0,"ferma-aprendo-ms":283,"ferma-chiudendo-ms":162,"ok":true,"prova":"ws-corsa","volta":6}
 1023.9591 E {"chiusa-ms":128,"ferma-aprendo-ms":259,"ferma-chiudendo-ms":161,"ok":true,"prova":"ws-corsa","volta":7}
 1042.6721 E {"dove":"82,587 77×18","ferma-ms":99,"ok":true,"prova":"ws-tocco","tasto":"Magazzino"}
+1051.0509 E {"ok":false,"perché":"non lo trovo","prova":"ws-tocco","tasto":"Torna al Workshop"}
+1051.6412 E {"ferma-ms":213,"ok":false,"prova":"ws-corsa-progetto","volta":0}
+1054.2142 E {"dove":"82,554 77×18","ferma-ms":457,"ok":false,"prova":"ws-tocco","tasto":"Magazzino"}
+1057.8642 E {"dove":"305,59 76×44","ferma-ms":206,"ok":true,"prova":"ws-tocco","tasto":"Torna al Workshop"}
+1057.8647 E {"ferma-ms":206,"ok":true,"prova":"ws-corsa-progetto","volta":1}
+1060.0179 E {"dove":"82,425 77×18","ferma-ms":211,"ok":true,"prova":"ws-tocco","tasto":"Magazzino"}
+1063.6028 E {"dove":"305,59 76×44","ferma-ms":112,"ok":true,"prova":"ws-tocco","tasto":"Torna al Workshop"}
+1063.6039 E {"ferma-ms":112,"ok":true,"prova":"ws-corsa-progetto","volta":2}
+1065.7759 E {"dove":"82,425 77×18","ferma-ms":160,"ok":true,"prova":"ws-tocco","tasto":"Magazzino"}
+1068.4265 E {"dove":"305,59 76×44","ferma-ms":90,"ok":true,"prova":"ws-tocco","tasto":"Torna al Workshop"}
+1068.4268 E {"ferma-ms":90,"ok":true,"prova":"ws-corsa-progetto","volta":3}
+1076.0276 E {"dove":"82,716 77×18","ferma-ms":163,"ok":true,"prova":"ws-tocco","tasto":"Magazzino"}
+1079.4320 E {"come":"tasto","ferma-ms":159,"ok":true,"pagina-ms":1199,"pila-ms":175,"prova":"ws-chiude-tutto","voci":0}
+1082.4137 E {"davanti":"Workshop","errore":"-","ferma-ms":304,"ms":1459,"ok":true,"presa":true,"prova":"ws-apre"}
+1089.4399 E {"dove":"82,492 77×18","ferma-ms":169,"ok":true,"prova":"ws-tocco","tasto":"Magazzino"}
+1096.4142 E {"come":"voce","ferma-ms":241,"ok":true,"pagina-ms":0,"pila-ms":259,"prova":"ws-chiude-tutto","voci":0}
+1099.7697 E {"davanti":"Workshop","errore":"-","ferma-ms":238,"ms":1514,"ok":true,"presa":true,"prova":"ws-apre"}
+1106.5867 E {"dove":"82,508 77×18","ferma-ms":130,"ok":true,"prova":"ws-tocco","tasto":"Magazzino"}
+1113.7400 E {"come":"home","ferma-ms":239,"ok":true,"pagina-ms":0,"pila-ms":305,"prova":"ws-chiude-tutto","voci":0}
+1116.8692 E {"ok":true,"prova":"ws-corsa-chiusa"}
+1116.8706 I finita workshop-corsa in 112.7 s, fotogrammi 13268
+1116.8716 I fine

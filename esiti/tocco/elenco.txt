@@ -1,5 +1,5 @@
-total 32024
-drwxr-xr-x  108 runner  wheel    3456 Dec 31 21:13 .
+total 36688
+drwxr-xr-x  120 runner  wheel    3840 Dec 31 21:15 .
 drwxrwxrwt   17 root    wheel     544 Dec 31 21:02 ..
 -rw-r--r--    1 runner  wheel       3 Dec 31 21:12 bloccato.txt
 -rw-r--r--    1 runner  wheel   22245 Dec 31 21:06 censimento-ws-ancora.json
@@ -31,8 +31,9 @@ drwxrwxrwt   17 root    wheel     544 Dec 31 21:02 ..
 -rw-r--r--    1 runner  wheel   20377 Dec 31 21:04 censimento-ws-scritta.json
 -rw-r--r--    1 runner  wheel   22060 Dec 31 21:11 censimento-ws-spenta.json
 -rw-r--r--    1 runner  wheel   24067 Dec 31 21:06 censimento-ws-versioni.json
--rw-r--r--    1 runner  wheel   20030 Dec 31 21:13 censimento-ws.json
+-rw-r--r--    1 runner  wheel   19756 Dec 31 21:14 censimento-ws.json
 -rw-r--r--    1 runner  wheel   19954 Dec 31 21:12 controllo-blocchi.txt
+-rw-r--r--    1 runner  wheel       4 Dec 31 21:15 fine.txt
 -rw-r--r--    1 runner  wheel  189677 Dec 31 21:04 foto-inizio.jpg
 -rw-r--r--    1 runner  wheel  249875 Dec 31 21:13 foto-ws-a1-elenco.jpg
 -rw-r--r--    1 runner  wheel  247407 Dec 31 21:04 foto-ws-a2-scritta.jpg
@@ -49,6 +50,7 @@ drwxrwxrwt   17 root    wheel     544 Dec 31 21:02 ..
 -rw-r--r--    1 runner  wheel  202999 Dec 31 21:05 foto-ws-c3-pillola.jpg
 -rw-r--r--    1 runner  wheel  127848 Dec 31 21:05 foto-ws-c4-riprova.jpg
 -rw-r--r--    1 runner  wheel  186618 Dec 31 21:05 foto-ws-c5-riprovata.jpg
+-rw-r--r--    1 runner  wheel  248681 Dec 31 21:14 foto-ws-corsa-fine.jpg
 -rw-r--r--    1 runner  wheel  180524 Dec 31 21:05 foto-ws-d1-modifica.jpg
 -rw-r--r--    1 runner  wheel  133145 Dec 31 21:05 foto-ws-d2-lavora.jpg
 -rw-r--r--    1 runner  wheel  152408 Dec 31 21:05 foto-ws-d3-dietro.jpg
@@ -100,10 +102,20 @@ drwxrwxrwt   17 root    wheel     544 Dec 31 21:02 ..
 -rw-r--r--    1 runner  wheel  151432 Dec 31 21:11 foto-ws-manca-automazione.jpg
 -rw-r--r--    1 runner  wheel  151389 Dec 31 21:10 foto-ws-manca-avvisi.jpg
 -rw-r--r--    1 runner  wheel  150966 Dec 31 21:12 foto-ws-manca-conferma.jpg
+-rw-r--r--    1 runner  wheel  248190 Dec 31 21:13 foto-ws-manca-corsa-indietro.jpg
 -rw-r--r--    1 runner  wheel  150893 Dec 31 21:12 foto-ws-manca-elimina.jpg
 -rw-r--r--    1 runner  wheel  145303 Dec 31 21:09 foto-ws-manca-metti.jpg
+-rw-r--r--    1 runner  wheel  249397 Dec 31 21:14 foto-ws-tutto-home-0.jpg
+-rw-r--r--    1 runner  wheel  249366 Dec 31 21:14 foto-ws-tutto-home-1.jpg
+-rw-r--r--    1 runner  wheel  189841 Dec 31 21:15 foto-ws-tutto-home-2.jpg
+-rw-r--r--    1 runner  wheel  111939 Dec 31 21:14 foto-ws-tutto-tasto-0.jpg
+-rw-r--r--    1 runner  wheel  189841 Dec 31 21:14 foto-ws-tutto-tasto-1.jpg
+-rw-r--r--    1 runner  wheel  189841 Dec 31 21:14 foto-ws-tutto-tasto-2.jpg
+-rw-r--r--    1 runner  wheel  248695 Dec 31 21:14 foto-ws-tutto-voce-0.jpg
+-rw-r--r--    1 runner  wheel  248668 Dec 31 21:14 foto-ws-tutto-voce-1.jpg
+-rw-r--r--    1 runner  wheel  189841 Dec 31 21:14 foto-ws-tutto-voce-2.jpg
 -rw-r--r--    1 runner  wheel  187131 Dec 31 21:12 foto-ws-z-fine.jpg
 -rw-r--r--    1 runner  wheel  340713 Dec 31 21:12 foto-ws-z-impostazioni.jpg
 -rw-r--r--    1 runner  wheel      39 Dec 31 20:57 prove.txt
--rw-r--r--    1 runner  wheel     610 Dec 31 21:04 robot.log
--rw-r--r--    1 runner  wheel  352431 Dec 31 21:13 spia.log
+-rw-r--r--    1 runner  wheel     663 Dec 31 21:15 robot.log
+-rw-r--r--    1 runner  wheel  388268 Dec 31 21:15 spia.log
