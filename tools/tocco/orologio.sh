@@ -13,6 +13,7 @@ xcrun simctl location "$W" set 45.4642,9.19 2>&1 | tail -1
 sleep 45                                                                 # appena acceso il Mac è tutto preso: l'avvio si vedrebbe a scatti
 xcrun simctl io "$W" screenshot --type=jpeg "$E/00-prima.jpg" > /dev/null 2>&1
 xcrun simctl io "$W" recordVideo --codec=h264 --force "$E/avvio.mp4" > /tmp/film.log 2>&1 & REC=$!; sleep 3
+printf '%s\n' "$MESSAGGIO" | grep -q "^lab:" && export SIMCTL_CHILD_POLSO_LAB=1      # 31 dic: solo il Workshop, in ogni momento di un lavoro
 SIMCTL_CHILD_POLSO=1 xcrun simctl launch "$W" "$ID"; T0=$(python3 -c 'import time; print(time.time())')
 D="$(xcrun simctl get_app_container "$W" "$ID" data)/Documents"; echo "$D"
 # l'avvio è un filmato: si guarda dopo, fotogramma per fotogramma

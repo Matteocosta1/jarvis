@@ -17,6 +17,10 @@ import Darwin
     nonisolated static let attesa: Double = ProcessInfo.processInfo.environment["POLSO_ATTESA"].flatMap { Double($0) } ?? 5
     /// Una schermata sola, appena l'app è partita: «vitals» o «cuore,vitals» (la prima si apre e si chiude, l'ultima si misura).
     nonisolated static let sole: [String] = (ProcessInfo.processInfo.environment["POLSO_SOLE"] ?? "").split(separator: ",").map(String.init)
+    /// 31 dic: solo la pagina Workshop, in ogni momento di un lavoro (ProvaPolsoDati.swift), senza rete.
+    nonisolated static let lab: Bool = ProcessInfo.processInfo.environment["POLSO_LAB"] != nil
+    /// Le pagine si aprono già scorse fin qui (nil: dall'alto), per fotografare quello che sta sotto.
+    static var ancora: UnitPoint?
     static let condivisa = ProvaPolso()
     /// Col robot (DitoPolso.m) le due parti si parlano in una cartella del Mac; da sola, nei suoi documenti.
     nonisolated static let cartella: URL = ProcessInfo.processInfo.environment["POLSO_CARTELLA"].map { URL(fileURLWithPath: $0) }
@@ -108,7 +112,64 @@ import Darwin
         partita = true
         try? FileManager.default.removeItem(at: cartella.appendingPathComponent("registro.txt"))
         Self.battito()
-        Task { @MainActor in if Self.sole.isEmpty { await giro() } else { await unaSola() } }
+        if Self.lab { _ = URLProtocol.registerClass(FintoPolso.self) }
+        Task { @MainActor in if Self.lab { await giroLab() } else if Self.sole.isEmpty { await giro() } else { await unaSola() } }
+    }
+
+    /// 31 dic: il laboratorio al polso. Ogni momento dall'alto e dal fondo; i tre ologrammi; poi un lavoro che va avanti da solo a pagina aperta.
+    private func giroLab() async {
+        scrivi("laboratorio · schermo \(WKInterfaceDevice.current().screenBounds.size) · watchOS \(WKInterfaceDevice.current().systemVersion) · momenti \(FintoPolso.momenti.count)")
+        for _ in 0..<100 { if RegiaPolso.condivisa.apri != nil { break }; await dormi(0.1) }
+        await dormi(26)                                                    // l'avvio con la voce
+        let r = RegiaPolso.condivisa, pagina = RegiaPolso.nome(Reparto.app)
+        var storte = 0
+        for m in FintoPolso.momenti {
+            for (dove, punto) in [("alto", nil), ("fondo", UnitPoint.bottom)] as [(String, UnitPoint?)] {
+                Self.ancora = punto
+                FintoPolso.metti(m.nome)
+                let prima = FintoPolso.chieste()
+                _ = Self.fermo()
+                r.apri?(.app)
+                await dormi(2.8)
+                let f = Self.fermo(), davanti = r.davanti ?? "-", lette = FintoPolso.chieste() - prima
+                await foto("lab-\(m.nome)-\(dove)")
+                r.chiudi?()
+                await dormi(0.9)
+                let bene: Bool = davanti == pagina && r.davanti == nil && lette > 0
+                if !bene { storte += 1 }
+                scrivi("\(bene ? "bene " : "ROSSA") \(m.nome) \(dove): davanti \(davanti), letture \(lette), fermo \(f) ms, memoria \(Self.memoria()) MB")
+            }
+        }
+        Self.ancora = nil
+        for k in 0..<3 {
+            UserDefaults.standard.set(k, forKey: SezioneOlo.app.chiave)
+            FintoPolso.metti("correggi")
+            r.apri?(.app)
+            await dormi(2.8)
+            await foto("lab-ologramma-\(k)")
+            r.chiudi?()
+            await dormi(0.9)
+        }
+        // a pagina aperta: il lavoro va avanti, la pagina lo legge da sola ogni 4 secondi e, finito, smette
+        Self.ancora = .bottom
+        FintoPolso.metti("codice")
+        r.apri?(.app)
+        await dormi(3)
+        for n in ["prova", "correggo", "tutte"] {
+            FintoPolso.metti(n)
+            await dormi(5.4)
+            await foto("lab-vivo-\(n)")
+        }
+        let a = FintoPolso.chieste()
+        await dormi(9)
+        let b = FintoPolso.chieste() - a
+        // con uno di stanotte legge una volta al minuto: in nove secondi al massimo una
+        if b > 1 { storte += 1 }
+        scrivi("\(b > 1 ? "ROSSA" : "bene ") finito il lavoro: letture in nove secondi \(b)")
+        r.chiudi?()
+        await dormi(1)
+        scrivi("fine · laboratorio, storte \(storte)")
+        try? Data("fine".utf8).write(to: cartella.appendingPathComponent("fine.txt"))
     }
 
     /// L'app appena partita apre una schermata e basta, poi si chiude: da fuori si rilancia tante volte e si conta quante volte non torna più.
@@ -201,5 +262,5 @@ import Darwin
     }
 }
 #else
-nonisolated enum ProvaPolso { static let accesa = false, variante = 0 }
+nonisolated enum ProvaPolso { static let accesa = false, variante = 0, lab = false }
 #endif

@@ -73,5 +73,67 @@ ${testo}
 #endif
 `;
 writeFileSync(new URL("../../../Untitled Project/RaccontoWorkshop.swift", import.meta.url), righeSwift);
+
+// ── il polso (31 dic): la pagina Workshop dell'orologio in ogni momento di un lavoro (ProvaPolso.swift con POLSO_LAB). Le date sono «@millesimi da adesso».
+const elenchi = righe.map((r) => JSON.parse(r)).filter((d) => d.azione === "elenco"), adessoDa = (o, ora) => JSON.parse(JSON.stringify(o), (k, v) => typeof v === "string" && /^\d{4}-\d\d-\d\dT[\d:.]+(Z|\+00:00)$/.test(v) ? `@${Date.parse(v) - ora}` : v);
+const quando = (scena, f) => { const d = elenchi.filter((x) => x.scena === scena && f(x.risposta.app[0])).at(-1); if (!d) throw new Error("nel racconto non c'è: " + scena); return adessoDa(d.risposta.app, d.ora); };
+const [stanotte, mostra] = ["gestionale", "mostra"].map((id) => quando("base", () => true).find((a) => a.id === id)), magazzino = quando("crea", (a) => a.stato === "pronta")[0];
+const momenti = [["codice", quando("crea", (a) => a.fase === "codice")], ["prova", quando("crea", (a) => a.fase === "prova" && !a.prove)], ["correggo", quando("crea", (a) => a.fase === "correggo")],
+  ["modifica", quando("modifica", (a) => a.lavora?.fase === "codice")], ["correggi", quando("correggi", (a) => a.lavora?.fase === "correggo")]].map(([n, a]) => ({ nome: n, app: [...a, mostra] }));
+momenti.push({ nome: "tutte", app: [quando("correggi", (a) => !a.lavora)[0], quando("daprovare", (a) => a.stato === "parziale")[0], stanotte, magazzino, { ...mostra, online: "matteocosta1.github.io/mostra" }] });
+momenti.push({ nome: "errore", app: [{ ...magazzino, stato: "errore", fase: null, prove: null, pct: 0, passo: "si è interrotta a metà" }, mostra] });
+writeFileSync(new URL("../../../JarvisOrologio Watch App/ProvaPolsoDati.swift", import.meta.url), `#if DEBUG && targetEnvironment(simulator)
+import Foundation
+
+// Scritto da tools/tocco/workshop/racconta.mjs: la pagina Workshop del polso in ogni momento di un lavoro, con le risposte vere di jarvis-app. Solo per il banco.
+nonisolated enum DatiPolso {
+    static let testo = ##"""
+${momenti.map((m) => JSON.stringify(m)).join("\n")}
+"""##
+}
+
+/// Con POLSO_LAB ogni richiesta dell'orologio finisce qui: a jarvis-app il momento scelto, a tutte le altre niente (non esce una richiesta vera).
+nonisolated final class FintoPolso: URLProtocol, @unchecked Sendable {
+    private static let serratura = NSLock()
+    nonisolated(unsafe) private static var riga = "{}"
+    nonisolated(unsafe) private static var quante = 0
+    static let momenti: [(nome: String, riga: String)] = DatiPolso.testo.split(separator: "\\n").compactMap { r in
+        guard let o = (try? JSONSerialization.jsonObject(with: Data(r.utf8))) as? [String: Any], let n = o["nome"] as? String else { return nil }
+        return (nome: n, riga: String(r))
+    }
+    static func metti(_ nome: String) { serratura.lock(); riga = momenti.first { $0.nome == nome }?.riga ?? "{}"; serratura.unlock() }
+    static func chieste() -> Int { serratura.lock(); defer { serratura.unlock() }; return quante }
+
+    /// Le date «@millesimi» diventano vere, da adesso.
+    private static func adesso() -> String {
+        serratura.lock()
+        let t = riga
+        quante += 1
+        serratura.unlock()
+        guard let re = try? NSRegularExpression(pattern: "@(-?[0-9]+)") else { return t }
+        let f = ISO8601DateFormatter()
+        f.formatOptions = [.withInternetDateTime, .withFractionalSeconds]
+        let n = NSMutableString(string: t)
+        for m in re.matches(in: t, range: NSRange(location: 0, length: n.length)).reversed() {
+            let ms = Double(n.substring(with: m.range(at: 1))) ?? 0
+            n.replaceCharacters(in: m.range, with: f.string(from: Date().addingTimeInterval(ms / 1000)))
+        }
+        return n as String
+    }
+
+    override class func canInit(with request: URLRequest) -> Bool { request.url?.scheme?.hasPrefix("http") == true }
+    override class func canonicalRequest(for request: URLRequest) -> URLRequest { request }
+    override func stopLoading() {}
+    override func startLoading() {
+        let sua: Bool = request.url?.path.hasSuffix("/jarvis-app") == true
+        let d = Data((sua ? Self.adesso() : "{}").utf8)
+        guard let u = request.url, let h = HTTPURLResponse(url: u, statusCode: 200, httpVersion: "HTTP/1.1", headerFields: ["Content-Type": "application/json"]) else { return }
+        client?.urlProtocol(self, didReceive: h, cacheStoragePolicy: .notAllowed)
+        client?.urlProtocol(self, didLoad: d)
+        client?.urlProtocolDidFinishLoading(self)
+    }
+}
+#endif
+`);
 const tempi = {}; for (const r of righe) { const d = JSON.parse(r); if (d.azione === "elenco") { const a = d.risposta.app.find((x) => x.lavora || x.stato === "costruzione") ?? d.risposta.app[0]; (tempi[d.scena] ??= []).push(`${(d.t / 1000).toFixed(1)}s ${a?.lavora?.passo ?? a?.passo}${a?.lavora?.prove ? " " + a.lavora.prove.ok + "/" + a.lavora.prove.tot : a?.prove ? " " + a.prove.ok + "/" + a.prove.tot : ""}`); } }
 console.log(righe.length, "risposte,", Math.round(testo.length / 1000), "KB"); for (const [k, v] of Object.entries(tempi)) console.log(k.padEnd(10), v.join(" → ")); process.exit(0);
