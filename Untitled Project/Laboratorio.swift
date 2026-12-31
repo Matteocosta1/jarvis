@@ -67,7 +67,7 @@ extension OfficinaApp {
         return (ProgettoApp(a), EsitoLavoro(o["esito"]))
     }
 
-    /// PROVA (gratis: un minuto di GitHub) e CORREGGI (circa 0,05 $): partono e vanno avanti sul server. Nil: partita; "" la funzione non
+    /// PROVA (gratis: un minuto di GitHub) e CORREGGI (circa 0,03 $): partono e vanno avanti sul server. Nil: partita; "" la funzione non
     /// risponde; se no il motivo.
     func riprova(_ id: String, correggi: Bool) async -> String? {
         guard let o = await chiamaApp(["azione": correggi ? "correggi" : "prova", "id": id], attesa: 40) else { return "" }

@@ -705,7 +705,7 @@ async def laboratorio(pw):
     prova("2 prove non passano: «SCHERMO» e «CONTATTI». La metto online lo stesso, Sir?" in g, f"PUBBLICA: chiede prima ({g[10:90]})")
     await tocca("#axPubNo"); await ora(300)
     await dock("prove"); await ora(400); await tocca("[data-lab-correggi]"); await aspetta("WS.APP.find((x) => x.id === 'mostra').lavora?.fase === 'correggo'"); await ora(300)
-    g = await giu(); prova("La correggo, Sir." in g and "CORREGGO" in g and "5 SU 7" in g and "stima 0,05 $" in g, f"CORREGGI: al lavoro coi passi ({g[:90]})")
+    g = await giu(); prova("La correggo, Sir." in g and "CORREGGO" in g and "5 SU 7" in g and "stima 0,03 $" in g, f"CORREGGI: al lavoro coi passi ({g[:90]})")
     await lavora("mostra"); await ora(900); a = await app("mostra"); g = await giu()
     prova(a["prove"] == [7, 7] and a["v"] == 2 and a["stato"] == "pronta" and "Manca mail" in g, f"CORREGGI: 7 su 7, versione 2, manca la mail {a['prove']} {a['manca']}")
     prova(not await cornice().evaluate("document.documentElement.scrollWidth > innerWidth + 1") and "esempio.it" not in await cornice().inner_text("body"), "CORREGGI: il menu sta nello schermo, la mail finta non c'è più")

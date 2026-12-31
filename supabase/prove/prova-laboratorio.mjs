@@ -403,6 +403,11 @@ caso("voce: i conti si chiedono coi nomi veri", async () => {
   vedi("due numeri: pezzi per prezzo", /\{somma\(lotti, pezzi\*prezzo\)\}/.test(v) && /numeri: imp\.iva/.test(v) && !/\bid\b/.test(v), v); vedi("senza dati", /coi nomi che l'app dà ai campi/.test(q(null)) && !/undefined/.test(q(f({ voci: ["a"] }))), q(f({ voci: ["a"] })));
   uguale("«lista» quando ce n'è una sola", [c("somma(lista, importo)", CASSA), c("conta(lista)", { a: [1], b: [2] })], [92.5, null]);
 });
+caso("voce: i conti con un sì o no", async () => {
+  const { comeContare: q, formaDi: f, contoDati: c } = nuovo().funzioni, d = { ospiti: [{ id: "a", nome: "Rossi", persone: 4, arrivato: false }, { id: "b", nome: "Bianchi", persone: 2, arrivato: true }, { id: "c", nome: "Verdi", persone: 6, arrivato: false }] };
+  for (const [x, v] of [["somma(ospiti, persone, arrivato = false)", 10], ["conta(ospiti, arrivato = true)", 1], ["conta(ospiti, arrivato)", 1], ["conta(ospiti, arrivato != true)", 2], ["conta(ospiti, arrivato = false, persone > 5)", 1], ["somma(ospiti, persone, arrivato = falso, nome = 'rossi')", 4], ["conta(ospiti, nome = false)", null], ["conta(ospiti, persone)", null], ["conta(ospiti, arrivato = false, )", null]]) uguale(x, c(x, d), v);
+  const t = q(f(d)); vedi("detto a chi scrive", /arrivato \(true o false\)/.test(t) && /\{somma\(ospiti, persone, arrivato = false\)\}/.test(t) && [...t.matchAll(/\{([^{}]+)\}/g)].every(([, x]) => c(x, d) !== null), t);
+});
 caso("voce: per un numero a mente si chiede il conto", async () => {
   const nuovi = { lotti: [...LOTTI.lotti, { nome: "C", pezzi: 7 }] };
   let m = nuovo({ modello: { voce: [detta(nuovi, "Segnato: in tutto 25 pezzi, 3 lotti, Sir."), "1 = {somma(lotti, pezzi)}"] } }); conDati(m); let r = await m.chiama({ azione: "voce", id: "magazzino", frase: "aggiungi C da 7" });

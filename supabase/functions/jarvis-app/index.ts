@@ -36,7 +36,7 @@
 //   avvisi: la spiegazione sta sopra a `Lavoro`). «crea» e «modifica» passano da lì; «pronta» vuol dire: tutte le prove passate.
 //   { azione: "modifica", id, richiesta, subito: true } → { lavora }   non aspetta: l'app segue con «stato» (16.0 (2) in su)
 //   { azione: "pubblica", id, conferma? } → 409 { conferma: true, errore }   se la versione ha prove non passate, prima lo chiede
-// Costo: per app creata circa 0,12–0,24 $ (le prove, il file, le correzioni), scritto in jarvis_consumi (servizio «app») e nel progetto.
+// Costo: per progetto creato circa 0,03–0,17 $, misurati il 31 dic (le prove, il file, le correzioni), scritto in jarvis_consumi (servizio «app») e nel progetto.
 import "jsr:@supabase/functions-js/edge-runtime.d.ts";
 import { createClient } from "npm:@supabase/supabase-js@2";
 import { SignJWT, importPKCS8 } from "npm:jose@5";
@@ -490,7 +490,7 @@ const TOGLIE = /\b(togl\w*|elimin\w*|cancell\w*|rimuov\w*|leva\w*|svuot\w*|butt\
 
 /// I conti della risposta li fa il codice, sui dati veri (31 dic: il modello veloce a mente diceva 550 invece di 700). Un conto: «interi*15+bar»,
 /// «somma(spese, importo)», «conta(lotti)», «media(lotti, prezzo)», anche con una condizione in fondo: «conta(lotti, pezzi < 5)»,
-/// «somma(spese, importo, nome = 'musica')». Null: non si legge.
+/// «somma(spese, importo, nome = 'musica')», «conta(ospiti, arrivato = false)». Null: non si legge.
 function contoDati(conto: string, dati: any): number | null {
   const pezzi = conto.match(/'[^']*'|\d+(?:\.\d+)?|[\p{L}_][\p{L}\d_]*(?:\.[\p{L}_][\p{L}\d_]*)*|[<>!]=|[-+*/(),<>=]/gu) ?? []; let i = 0;
   if (!pezzi.length || pezzi.join("").replace(/\s+/g, "") !== conto.replace(/\s+/g, "")) return null;
@@ -510,6 +510,9 @@ function contoDati(conto: string, dati: any): number | null {
   };
   const parole = (v: unknown) => String(v ?? "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").trim();
   const condizione = (dove: any[]): boolean => {
+    // un sì o no: «arrivato = false», o il campo da solo
+    if (/^(true|false|vero|falso)$/.test(pezzi[i + 2] ?? "") && /^!?=$/.test(pezzi[i + 1] ?? "")) { const v = vale(pezzi[i], dove), x = /^(true|vero)$/.test(pezzi[i + 2]); if (typeof v !== "boolean") return no(); const uguale = pezzi[i + 1] === "="; i += 3; return (v === x) === uguale; }
+    if (/^[\p{L}_]/u.test(pezzi[i] ?? "") && /^[,)]$/.test(pezzi[i + 1] ?? "")) { const v = vale(pezzi[i], dove); if (typeof v !== "boolean") return no(); i++; return v; }
     const campo = /^[\p{L}_]/u.test(pezzi[i] ?? "") && /^([<>!]=|[<>=])$/.test(pezzi[i + 1] ?? "") && /^'/.test(pezzi[i + 2] ?? "") ? pezzi[i] : "";
     if (campo) { const v = parole(vale(campo, dove)), op = pezzi[i + 1], x = parole(pezzi[i + 2].slice(1, -1)); i += 3; return op === "=" ? v.includes(x) : op === "!=" ? !v.includes(x) : no(); }
     const a = somma(dove), op = pezzi[i++], b = somma(dove);
@@ -525,7 +528,7 @@ function contoDati(conto: string, dati: any): number | null {
     for (const x of l) {
       i = qui; let v = 1, si = true;
       if (f !== "conta") { vuole(","); v = somma([x, ...dove]); }
-      if (pezzi[i] === ",") { i++; si = condizione([x, ...dove]); }
+      while (pezzi[i] === ",") { i++; si = condizione([x, ...dove]) && si; }
       if (i !== fine - 1) return no();
       if (si) buoni.push(v);
     }
@@ -538,16 +541,16 @@ function contoDati(conto: string, dati: any): number | null {
 /// Come si chiede al modello di non fare i conti a mente (VOCE e il passo «chiedi» delle automazioni), coi nomi veri di questi dati: con dei
 /// nomi d'esempio li copiava («somma(lista, importo)»).
 function comeContare(f: Forma): string {
-  const numeri: string[] = [], liste: { nome: string; num: string[]; testi: string[] }[] = [];
+  const numeri: string[] = [], liste: { nome: string; num: string[]; testi: string[]; si: string[] }[] = [];
   const giu = (x: Forma, p: string, n: number) => { for (const [k, v] of Object.entries(x?.campi ?? {})) {
     const nome = p ? `${p}.${k}` : k;
-    if (v?.t.includes("lista")) { const c = Object.entries(v.voci?.campi ?? {}).filter(([y]) => !/^(id|uid|_id|key|chiave)$/i.test(y)); liste.push({ nome, num: c.filter(([, y]) => y?.t.includes("number")).map(([y]) => y), testi: c.filter(([, y]) => y?.t.includes("string")).map(([y]) => y) }); }
+    if (v?.t.includes("lista")) { const c = Object.entries(v.voci?.campi ?? {}).filter(([y]) => !/^(id|uid|_id|key|chiave)$/i.test(y)); liste.push({ nome, num: c.filter(([, y]) => y?.t.includes("number")).map(([y]) => y), testi: c.filter(([, y]) => y?.t.includes("string")).map(([y]) => y), si: c.filter(([, y]) => y?.t.includes("boolean")).map(([y]) => y) }); }
     else if (v?.t.includes("number")) numeri.push(nome); else if (v?.campi && n < 2) giu(v, nome, n + 1);
   } };
   giu(f, "", 0);
   const l = liste.find((x) => x.num.length) ?? liste[0], [a, b] = l?.num ?? [], forme = [numeri.length ? `{${numeri.slice(0, 2).join("+")}}` : "",
-    ...(l ? [a && `{somma(${l.nome}, ${a})}`, b && `{somma(${l.nome}, ${a}*${b})}`, a && l.testi[0] && `{somma(${l.nome}, ${a}, ${l.testi[0]} = 'parola')}`, `{conta(${l.nome})}`, a && `{conta(${l.nome}, ${a} < 5)}`, a && `{media(${l.nome}, ${a})}`, a && `{max(${l.nome}, ${a})}`, a && `{min(${l.nome}, ${a})}`] : [])].filter(Boolean);
-  const cosa = [numeri.length ? `numeri: ${numeri.join(", ")}` : "", ...liste.map((x) => `${x.nome} è una lista${x.num.length + x.testi.length ? `, ogni voce ha ${[...x.testi.map((y) => `${y} (testo)`), ...x.num.map((y) => `${y} (numero)`)].join(", ")}` : ""}`)].filter(Boolean).join("; ");
+    ...(l ? [a && `{somma(${l.nome}, ${a})}`, b && `{somma(${l.nome}, ${a}*${b})}`, a && l.testi[0] && `{somma(${l.nome}, ${a}, ${l.testi[0]} = 'parola')}`, `{conta(${l.nome})}`, a && `{conta(${l.nome}, ${a} < 5)}`, l.si[0] && `{conta(${l.nome}, ${l.si[0]} = false)}`, a && l.si[0] && `{somma(${l.nome}, ${a}, ${l.si[0]} = false)}`, a && `{media(${l.nome}, ${a})}`, a && `{max(${l.nome}, ${a})}`, a && `{min(${l.nome}, ${a})}`] : [])].filter(Boolean);
+  const cosa = [numeri.length ? `numeri: ${numeri.join(", ")}` : "", ...liste.map((x) => `${x.nome} è una lista${x.num.length + x.testi.length + x.si.length ? `, ogni voce ha ${[...x.testi.map((y) => `${y} (testo)`), ...x.num.map((y) => `${y} (numero)`), ...x.si.map((y) => `${y} (true o false)`)].join(", ")}` : ""}`)].filter(Boolean).join("; ");
   return `I conti li fa il sistema. Un numero che sta già nei dati si scrive com'è (la quantità di una voce, un prezzo). Un numero da calcolare (una somma, una differenza, una media, quante voci) si scrive come conto fra graffe, ${cosa ? `coi nomi di questi dati (${cosa})` : "coi nomi che l'app dà ai campi"}, e la frase dice che cos'è.${forme.length ? ` Per esempio: ${forme.join(", ")}; si combinano con + - * / e le parentesi.` : ""}`;
 }
 /// I dati, con a zero i campi che ancora non ci sono (li dice l'esempio delle prove): «quanto ho incassato?» su un'app vuota fa 0.
@@ -1660,7 +1663,7 @@ async function servi(req: Request): Promise<Response> {
 //   jarvis_prove: una riga per corsa (una macchina). provato < giro: c'è un file da provare; provato = giro: si sta correggendo.
 //   { azione: "stato", id } → { app }                    com'è adesso (fase, passo, prove, lavora): l'app lo rilegge mentre lavora; gratis
 //   { azione: "prova", id } → { lavora }                 rifà le prove alla versione in uso; niente modello (minuti di GitHub)
-//   { azione: "correggi", id } → { lavora }              prova la versione in uso e corregge quello che non passa (circa 0,05 $ a correzione)
+//   { azione: "correggi", id } → { lavora }              prova la versione in uso e corregge quello che non passa (circa 0,02 $ a correzione)
 //   { azione: "auto_prova", id } → { prove, notifica }   il giro di prova di un'automazione: niente notifiche vere, niente memoria
 //   prova_inizio · prova_prossima · prova_esito · prova_guasto: la macchina, con la chiave della sua corsa
 // L'interruttore è in jarvis_cache, «workshop_prove»: {"accese": false} torna alla strada di prima (una chiamata e via) senza pubblicare
