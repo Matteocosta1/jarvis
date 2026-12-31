@@ -22,3 +22,20 @@
 1366.1474 E {"dove":"199,756 59×52","ok":true,"prova":"ws-dock","tasto":"Versioni"}
 1366.1480 E {"dove":"263,756 59×52","ok":true,"prova":"ws-dock","tasto":"Pubblica"}
 1366.1487 E {"dove":"328,756 59×52","ok":true,"prova":"ws-dock","tasto":"Codice"}
+1368.0845 E {"dove":"134,756 59×52","ferma-ms":559,"ok":false,"prova":"ws-tocco","tasto":"Prove"}
+1369.8881 E {"correggi":false,"ok":true,"prova":"ws-foglio-prove"}
+1371.4954 E {"dove":"164,686 131×28","ferma-ms":252,"ok":true,"prova":"ws-tocco","tasto":"Somma due lotti, passata"}
+1372.7437 E {"ok":true,"prova":"ws-pillola"}
+1373.7402 I isola del Workshop: senza gettone
+1374.4076 E {"dove":"12,759 367×39","ferma-ms":198,"ok":true,"prova":"ws-tocco","tasto":"Prova"}
+1376.4434 E {"lavora":true,"ok":true,"prova":"ws-riprova"}
+1390.8965 E {"dove":"69,756 59×52","ferma-ms":502,"ok":false,"prova":"ws-tocco","tasto":"Modifica"}
+1393.4165 E {"ok":true,"prova":"ws-sopra-tastiera","sotto":504,"tastiera":524,"tasto":"Applica"}
+1394.8121 I isola del Workshop: senza gettone
+1395.2885 E {"dove":"199,465 180×39","ferma-ms":402,"ok":true,"prova":"ws-tocco","tasto":"Applica"}
+1397.4456 E {"ok":true,"prova":"ws-modifica-parte"}
+1399.6024 E {"ok":true,"prova":"ws-foglio-chiuso","sotto":"-"}
+1413.0496 E {"ok":false,"prova":"ws-modificata","versione":2}
+1417.5489 E {"dove":"69,756 59×52","ferma-ms":334,"ok":true,"prova":"ws-tocco","tasto":"Modifica"}
+1422.8124 I isola del Workshop: senza gettone
+1423.7747 E {"dove":"199,465 180×39","ferma-ms":378,"ok":true,"prova":"ws-tocco","tasto":"Applica"}
