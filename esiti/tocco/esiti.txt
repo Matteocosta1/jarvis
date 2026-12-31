@@ -88,3 +88,16 @@
 646.3383 R pagina ferma dopo un po' su: 0 ms, da 857 a 857 di 907
 649.2946 R pagina ferma dopo su più su, testata APP, : 475 ms, da -26 a 0 di 907
 649.2951 E {"catena":"RBDrawingView < _UIInheritedView < PlatformGroupContainer < SCORRE","come":"più su, testata APP, ","da":"335,278","dopo":0,"fondo":907,"gesti":"TiraTendina=5 UIScrollViewDelayedTouchesBeganGestureRecognizer=5 UIScrollViewPanGestureRecognizer=1 UIScrollViewPanGestureRecognizer=2 _UISystemGestureGateGestureRecognizer=5","ok":true,"prima":857,"prova":"ws-fondo","sotto":"APP, 1","subito":-26,"vista":"_UIShapeHitTestingView"}
+652.3248 R pagina ferma dopo giù: 2064 ms, da 378 a 668 di 907
+653.8133 R pagina ferma dopo giù: 518 ms, da 929 a 907 di 907
+654.9808 R pagina ferma dopo un po' su: 0 ms, da 857 a 857 di 907
+657.6046 R pagina ferma dopo su più su, testata SITI, : 618 ms, da -20 a 0 di 907
+657.6056 E {"catena":"_UIGraphicsView < PlatformGroupContainer < SCORRE","come":"più su, testata SITI, ","da":"335,382","dopo":0,"fondo":907,"gesti":"TiraTendina=5 UIScrollViewDelayedTouchesBeganGestureRecognizer=5 UIScrollViewPanGestureRecognizer=1 UIScrollViewPanGestureRecognizer=2 _UISystemGestureGateGestureRecognizer=5","ok":true,"prima":857,"prova":"ws-fondo","sotto":"SITI, 2","subito":-20,"vista":"_UIShapeHitTestingView"}
+659.2434 I finita workshop-fondo in 219.7 s, fotogrammi 4875
+659.2437 I prova workshop-scorri
+659.2456 E {"ok":true,"prova":"ws-racconto","scene":9}
+661.3335 E {"davanti":"Workshop","errore":"-","ferma-ms":830,"ms":2086,"ok":false,"presa":true,"prova":"ws-apre"}
+661.9092 I isola del Workshop: senza gettone
+662.0444 E {"frase":"crea un'app per i lotti in magazzino","ms":374,"ok":true,"prova":"ws-voce","risposta":"Ci lavoro, Sir: di solito un paio di minuti. Può fare altro, Le dico io quando è pronta."}
+694.6563 I isola del Workshop: senza gettone
+694.6943 E {"frase":"crea un sito col listino delle serigrafie","ms":180,"ok":true,"prova":"ws-voce","risposta":"Ci lavoro, Sir: di solito un paio di minuti. Può fare altro, Le dico io quando è pronta."}
