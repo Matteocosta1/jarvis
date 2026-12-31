@@ -88,3 +88,20 @@
 1642.8341 E {"leva":"Notifiche del Workshop, accese","ok":true,"prova":"ws-avvisi"}
 1643.6273 E {"chieste":"[[\"azione\": ch_voce, \"accesa\": 1, \"voce\": workshop], [\"azione\": ch_voce, \"accesa\": 0, \"voce\": workshop_avvisi]]","ok":false,"prova":"ws-avvisi-server"}
 1646.5662 E {"dove":"82,646 45×18","ferma-ms":100,"ok":true,"prova":"ws-tocco","tasto":"Acqua"}
+1650.2668 E {"ok":false,"prova":"ws-automazione"}
+1651.3741 E {"dove":"30,793 72×34","ferma-ms":138,"ok":true,"prova":"ws-tocco","tasto":"PROVA"}
+1658.6384 E {"dove":"82,732 46×18","ferma-ms":283,"ok":true,"prova":"ws-tocco","tasto":"Denim"}
+1663.9818 E {"ok":false,"prova":"ws-spenta"}
+1670.3058 E {"ok":false,"perché":"non lo trovo","prova":"ws-tocco","tasto":"Conferma: elimina Mostra"}
+1675.1969 E {"chiesta":true,"ok":false,"prova":"ws-elimina","tolta":false}
+1675.1977 E {"chieste":80,"errori":"-","ok":true,"prova":"ws-mai"}
+1676.2415 E {"davanti":"-","ok":true,"progetto":false,"prova":"ws-chiuso"}
+1684.0756 E {"ok":true,"prova":"ws-impostazioni"}
+1685.0882 I finita workshop in 378.3 s, fotogrammi 5320
+1685.0885 I prova workshop-isola
+1685.0898 E {"ok":true,"prova":"ws-racconto","scene":9}
+1686.5237 E {"davanti":"Workshop","errore":"-","ferma-ms":246,"ms":1432,"ok":true,"presa":true,"prova":"ws-apre"}
+1687.1770 E {"ok":true,"prova":"ws-isola-permesso"}
+1687.3504 E {"frase":"crea un'app per i lotti in magazzino","ms":172,"ok":true,"prova":"ws-voce","risposta":"Ci lavoro, Sir: di solito un paio di minuti. Può fare altro, Le dico io quando è pronta."}
+1698.0613 E {"ok":false,"prova":"ws-isola-nata","quante":0,"stato":"-"}
+1709.1075 E {"chieste":"1","ok":true,"prova":"ws-guarda"}
