@@ -18,3 +18,26 @@
 1642.1962 E {"ok":true,"passi":["Codice","Prova","Correggo 1 di 3","Prova","Pronta"],"prova":"ws-crea"}
 1644.6494 E {"apri":true,"ok":true,"prova":"ws-pronta"}
 1656.4799 E {"dove":"30,616 72×34","ferma-ms":5673,"ok":false,"prova":"ws-tocco","tasto":"APRI"}
+1661.8348 E {"dove":"5,756 59×52","ok":true,"prova":"ws-dock","tasto":"Voce"}
+1661.8373 E {"dove":"69,756 59×52","ok":true,"prova":"ws-dock","tasto":"Modifica"}
+1661.8391 E {"dove":"134,756 59×52","ok":true,"prova":"ws-dock","tasto":"Prove"}
+1661.8415 E {"dove":"199,756 59×52","ok":true,"prova":"ws-dock","tasto":"Versioni"}
+1661.8427 E {"dove":"263,756 59×52","ok":true,"prova":"ws-dock","tasto":"Pubblica"}
+1661.8444 E {"dove":"328,756 59×52","ok":true,"prova":"ws-dock","tasto":"Codice"}
+1665.8607 E {"dove":"134,756 59×52","ferma-ms":395,"ok":true,"prova":"ws-tocco","tasto":"Prove"}
+1667.9779 E {"correggi":false,"ok":true,"prova":"ws-foglio-prove"}
+1669.9178 E {"dove":"164,686 131×28","ferma-ms":281,"ok":true,"prova":"ws-tocco","tasto":"Somma due lotti, passata"}
+1671.6070 E {"ok":true,"prova":"ws-pillola"}
+1673.7373 I isola del Workshop: senza gettone
+1673.9745 E {"dove":"12,759 367×39","ferma-ms":336,"ok":true,"prova":"ws-tocco","tasto":"Prova"}
+1677.1736 E {"lavora":true,"ok":true,"prova":"ws-riprova"}
+1691.4098 E {"dove":"69,756 59×52","ferma-ms":808,"ok":false,"prova":"ws-tocco","tasto":"Modifica"}
+1695.2999 E {"ok":true,"prova":"ws-sopra-tastiera","sotto":504,"tastiera":524,"tasto":"Applica"}
+1696.9794 I isola del Workshop: senza gettone
+1697.0482 E {"dove":"199,465 180×39","ferma-ms":342,"ok":true,"prova":"ws-tocco","tasto":"Applica"}
+1699.4868 E {"ok":true,"prova":"ws-modifica-parte"}
+1702.1933 E {"ok":true,"prova":"ws-foglio-chiuso","sotto":"-"}
+1717.5444 E {"ok":true,"prova":"ws-modificata","versione":2}
+1723.1347 E {"dove":"69,756 59×52","ferma-ms":675,"ok":false,"prova":"ws-tocco","tasto":"Modifica"}
+1726.8025 I isola del Workshop: senza gettone
+1726.9694 E {"dove":"199,465 180×39","ferma-ms":718,"ok":false,"prova":"ws-tocco","tasto":"Applica"}
