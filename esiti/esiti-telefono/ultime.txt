@@ -1,0 +1,40 @@
+2177.0339 F 200
+2177.0698 G fascia -1 riceve? accesa true spenta false rett (359.8500000000001, 119.16666666666666, 38.0, 105.18465914023201) dito (120.66666666666666, 554.6666666666666) dentro false foglio false stato 0
+2177.0700 G fascia 1 riceve? accesa false spenta false rett (0.0, 0.0, 0.0, 0.0) dito (120.66666666666666, 554.6666666666666) dentro false foglio false stato 0
+2177.0433 T giu 120.7 554.7 arrivato 2177.0724
+2177.1099 T su 120.7 554.7 arrivato 2177.1877
+2177.1878 M 0
+2177.1892 P tick
+2177.2842 F 211
+2177.3968 F 92
+2177.5839 F 187
+2177.6707 F 87
+2177.8204 E {"dove":"82,545 77×18","ferma-ms":211,"ok":true,"prova":"ws-tocco","tasto":"Magazzino"}
+2177.8340 F 163
+2178.0341 F 200
+2178.2006 F 147
+2178.3172 F 117
+2178.4340 F 117
+2178.5674 F 109
+2178.6340 F 67
+2178.8841 F 221
+2179.0506 F 142
+2179.2843 F 206
+2179.4506 F 148
+2179.5675 F 99
+2179.6507 F 65
+2179.9509 F 300
+2179.9508 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
+2180.0008 F 50
+2180.1505 F 150
+2180.2339 F 83
+2180.3339 F 100
+2180.4507 F 117
+2180.5339 F 83
+2180.6339 F 100
+2180.7172 F 83
+2180.7960 E {"aperto":true,"come":"home","ferma-ms":300,"ok":true,"pagina-ms":858,"pila-ms":195,"prova":"ws-chiude-tutto","voci":0}
+2180.8005 F 62
+2183.7431 E {"ok":true,"prova":"ws-corsa-chiusa"}
+2183.7439 I finita workshop-corsa in 107.5 s, fotogrammi 6214
+2183.7446 I fine

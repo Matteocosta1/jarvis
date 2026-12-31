@@ -168,3 +168,15 @@
 2149.8694 E {"dove":"82,470 77×18","ferma-ms":183,"ok":true,"prova":"ws-tocco","tasto":"Magazzino"}
 2153.1596 E {"aperto":true,"come":"tasto","ferma-ms":200,"ok":true,"pagina-ms":962,"pila-ms":165,"prova":"ws-chiude-tutto","voci":0}
 2157.2334 E {"davanti":"Workshop","errore":"-","ferma-ms":255,"ms":1527,"ok":true,"presa":true,"prova":"ws-apre"}
+2157.9445 R pagina ferma dopo in cima: 0 ms, da 0 a 0 di 577
+2161.7753 R pagina ferma dopo trascinata: 1985 ms, da 237 a 456 di 577
+2164.1341 E {"dove":"82,483 77×18","ferma-ms":200,"ok":true,"prova":"ws-tocco","tasto":"Magazzino"}
+2167.3074 E {"aperto":true,"come":"voce","ferma-ms":400,"ok":true,"pagina-ms":829,"pila-ms":145,"prova":"ws-chiude-tutto","voci":0}
+2170.8297 E {"davanti":"Workshop","errore":"-","ferma-ms":291,"ms":1479,"ok":true,"presa":true,"prova":"ws-apre"}
+2171.5946 R pagina ferma dopo in cima: 0 ms, da 0 a 0 di 577
+2175.3180 R pagina ferma dopo trascinata: 1902 ms, da 213 a 394 di 577
+2177.8204 E {"dove":"82,545 77×18","ferma-ms":211,"ok":true,"prova":"ws-tocco","tasto":"Magazzino"}
+2180.7960 E {"aperto":true,"come":"home","ferma-ms":300,"ok":true,"pagina-ms":858,"pila-ms":195,"prova":"ws-chiude-tutto","voci":0}
+2183.7431 E {"ok":true,"prova":"ws-corsa-chiusa"}
+2183.7439 I finita workshop-corsa in 107.5 s, fotogrammi 6214
+2183.7446 I fine
