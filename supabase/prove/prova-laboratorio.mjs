@@ -396,6 +396,12 @@ caso("voce: i conti li fa il codice", async () => {
   uguale("quelli veri sì", ["Interi 20, ridotti 10, Luci 12,50 €.", "Due spese: 2 in tutto.", "Ne ha 0.", "Le ho aggiunto i 7 che ha detto."].map((x) => f(x, CASSA, {}, "aggiungine 7").no), ["", "", "", ""]);
   uguale("date, ore e codici", f("Il 6 marzo alle 9:30, codice 8001234567890, prima erano 5.", { d: "2027-03-06T09:30", c: "8001234567890" }, { x: 5 }, "").no, "");
 });
+caso("voce: i conti si chiedono coi nomi veri", async () => {
+  const { comeContare: q, formaDi: f, contoDati: c } = nuovo().funzioni, t = q(f(CASSA)), v = q(f({ lotti: [{ id: 1, nome: "A", pezzi: 2, prezzo: 5 }], imp: { iva: 22 } }));
+  vedi("numeri e liste", /numeri: interi, ridotti, bar; spese è una lista, ogni voce ha nome \(testo\), importo \(numero\)/.test(t), t); vedi("esempi che si leggono davvero", [...t.matchAll(/\{([^{}]+)\}/g)].length === 8 && [...t.matchAll(/\{([^{}]+)\}/g)].every(([, x]) => c(x, CASSA) !== null), t);
+  vedi("due numeri: pezzi per prezzo", /\{somma\(lotti, pezzi\*prezzo\)\}/.test(v) && /numeri: imp\.iva/.test(v) && !/\bid\b/.test(v), v); vedi("senza dati", /coi nomi che l'app dà ai campi/.test(q(null)) && !/undefined/.test(q(f({ voci: ["a"] }))), q(f({ voci: ["a"] })));
+  uguale("«lista» quando ce n'è una sola", [c("somma(lista, importo)", CASSA), c("conta(lista)", { a: [1], b: [2] })], [92.5, null]);
+});
 caso("voce: il conto sbagliato si richiede", async () => {
   const nuovi = { lotti: [...LOTTI.lotti, { nome: "C", pezzi: 7 }] };
   let m = nuovo({ modello: { voce: [detta(nuovi, "Segnato: in tutto 25 pezzi, Sir."), detta(nuovi, "Segnato: in tutto {somma(lotti, pezzi)} pezzi, Sir.")] } }); conDati(m); let r = await m.chiama({ azione: "voce", id: "magazzino", frase: "aggiungi C da 7" });

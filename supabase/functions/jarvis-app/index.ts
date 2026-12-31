@@ -517,7 +517,7 @@ function contoDati(conto: string, dati: any): number | null {
   };
   const lista = (f: string, dove: any[]): number => {
     if (!["somma", "conta", "media", "max", "min"].includes(f)) return no();
-    vuole("("); const l = vale(pezzi[i++] ?? "", dove); if (!Array.isArray(l)) return no();
+    vuole("("); const nome = pezzi[i++] ?? "", una = Object.values(dati ?? {}).filter(Array.isArray), l = nome === "lista" && una.length === 1 && !dati.lista ? una[0] : vale(nome, dove); if (!Array.isArray(l)) return no();
     const qui = i, buoni: number[] = [];
     // la parentesi che chiude: serve anche con la lista vuota
     let fine = i; for (let k = 1; k; fine++) { if (fine >= pezzi.length) return no(); if (pezzi[fine] === "(") k++; if (pezzi[fine] === ")") k--; }
@@ -535,9 +535,21 @@ function contoDati(conto: string, dati: any): number | null {
   };
   try { const v = somma([dati]); return i === pezzi.length && Number.isFinite(v) ? Math.round(v * 100) / 100 : null; } catch { return null; }
 }
-/// Come si chiede al modello di non fare i conti a mente (VOCE e il passo «chiedi» delle automazioni).
-const CONTI = `I conti li fa il sistema. Un numero che sta già nei dati si scrive com'è (la quantità di una voce, un prezzo). Un numero da calcolare (una somma, una differenza, una media, quante voci) si scrive come conto fra graffe, coi nomi dei campi che questi dati hanno davvero, e la frase dice che cos'è.
-Le forme: {campo*8+altro}, {somma(lista, campo)}, {somma(lista, campo*altro)}, {somma(lista, campo, nome = 'x')}, {conta(lista)}, {conta(lista, campo < 5)}, {media(lista, campo)}, {max(lista, campo)}, {min(lista, campo)}; si combinano con + - * / e le parentesi.`;
+/// Come si chiede al modello di non fare i conti a mente (VOCE e il passo «chiedi» delle automazioni), coi nomi veri di questi dati: con dei
+/// nomi d'esempio li copiava («somma(lista, importo)»).
+function comeContare(f: Forma): string {
+  const numeri: string[] = [], liste: { nome: string; num: string[]; testi: string[] }[] = [];
+  const giu = (x: Forma, p: string, n: number) => { for (const [k, v] of Object.entries(x?.campi ?? {})) {
+    const nome = p ? `${p}.${k}` : k;
+    if (v?.t.includes("lista")) { const c = Object.entries(v.voci?.campi ?? {}).filter(([y]) => !/^(id|uid|_id|key|chiave)$/i.test(y)); liste.push({ nome, num: c.filter(([, y]) => y?.t.includes("number")).map(([y]) => y), testi: c.filter(([, y]) => y?.t.includes("string")).map(([y]) => y) }); }
+    else if (v?.t.includes("number")) numeri.push(nome); else if (v?.campi && n < 2) giu(v, nome, n + 1);
+  } };
+  giu(f, "", 0);
+  const l = liste.find((x) => x.num.length) ?? liste[0], [a, b] = l?.num ?? [], forme = [numeri.length ? `{${numeri.slice(0, 2).join("+")}}` : "",
+    ...(l ? [a && `{somma(${l.nome}, ${a})}`, b && `{somma(${l.nome}, ${a}*${b})}`, a && l.testi[0] && `{somma(${l.nome}, ${a}, ${l.testi[0]} = 'parola')}`, `{conta(${l.nome})}`, a && `{conta(${l.nome}, ${a} < 5)}`, a && `{media(${l.nome}, ${a})}`, a && `{max(${l.nome}, ${a})}`, a && `{min(${l.nome}, ${a})}`] : [])].filter(Boolean);
+  const cosa = [numeri.length ? `numeri: ${numeri.join(", ")}` : "", ...liste.map((x) => `${x.nome} è una lista${x.num.length + x.testi.length ? `, ogni voce ha ${[...x.testi.map((y) => `${y} (testo)`), ...x.num.map((y) => `${y} (numero)`)].join(", ")}` : ""}`)].filter(Boolean).join("; ");
+  return `I conti li fa il sistema. Un numero che sta già nei dati si scrive com'è (la quantità di una voce, un prezzo). Un numero da calcolare (una somma, una differenza, una media, quante voci) si scrive come conto fra graffe, ${cosa ? `coi nomi di questi dati (${cosa})` : "coi nomi che l'app dà ai campi"}, e la frase dice che cos'è.${forme.length ? ` Per esempio: ${forme.join(", ")}; si combinano con + - * / e le parentesi.` : ""}`;
+}
 /// I dati, con a zero i campi che ancora non ci sono (li dice l'esempio delle prove): «quanto ho incassato?» su un'app vuota fa 0.
 const azzerati = (x: any): any => Array.isArray(x) ? [] : x && typeof x === "object" ? Object.fromEntries(Object.entries(x).map(([k, v]) => [k, azzerati(v)])) : typeof x === "number" ? 0 : "";
 const conVuoti = (dati: any, esempio: any) => ({ ...(esempio && typeof esempio === "object" && !Array.isArray(esempio) ? azzerati(esempio) : {}), ...(dati ?? {}) });
@@ -596,7 +608,7 @@ async function voce(id: string, frase: string) {
     { type: "text", text: `Sei JARVIS dentro l'app «${p.a.nome}» di Alessandro (${p.a.descrizione}). I dati dell'app sono un oggetto JSON: è quello che l'app legge in window.JARVIS_DATI; la forma (nomi dei campi, tipi, liste) la vedi nel codice qui sotto.
 Il signore ti dice a voce cosa segnare, cambiare, togliere o sapere. Mantieni esattamente la forma che l'app si aspetta e non inventare niente che lui non abbia detto.
 Rispondi SOLO con JSON: {"dati": l'oggetto intero aggiornato (null se non cambia niente), "risposta": "una o due frasi brevi col Lei: cosa hai fatto o la risposta, coi numeri calcolati scritti come conto fra graffe"}.
-${CONTI} Si fanno sui dati aggiornati. Esempio di risposta: «Segnato, Sir: il totale adesso è {somma(lista, campo*altro)} €.»
+${comeContare(forma)} Valgono i dati aggiornati.
 ${esempio ? `\nUn esempio di dati nella forma giusta (finti, servono solo per la forma): ${JSON.stringify(esempio).slice(0, 3000)}\n` : ""}
 Il codice dell'app:
 ${p.codice}` , cache_control: { type: "ephemeral" } },
@@ -1057,7 +1069,7 @@ const VERO: Mondo = {
     for (let k = 0; k < 2; k++) {
       const inizio = Date.now();
       const { d, testo } = await chiamaModello({ model: MODELLO_RAPIDO, max_tokens: 300, thinking: { type: "disabled" },
-        system: `Sei JARVIS, l'assistente di Alessandro. Rispondi col Lei e chiamalo Sir, in una o due frasi brevi, coi numeri, solo con quello che vedi qui.${app.length ? `\n${CONTI}${app.length > 1 ? ` Con più app davanti al campo c'è l'app: ${Object.keys(base).map((x) => `${x}.…`).join(", ")}.` : ""}` : ""}`,
+        system: `Sei JARVIS, l'assistente di Alessandro. Rispondi col Lei e chiamalo Sir, in una o due frasi brevi, coi numeri, solo con quello che vedi qui.${app.length ? `\n${comeContare(formaDi(base))}` : ""}`,
         messages: messaggi }, 45_000);
       await segnaConsumo(MODELLO_RAPIDO, "app_automazione_giro", d.usage, inizio, { automazione: a.id, ...(k ? { seconda: true } : {}) });
       costo += costoDi(d.usage, MODELLO_RAPIDO);
