@@ -36,7 +36,7 @@
 //   avvisi: la spiegazione sta sopra a `Lavoro`). «crea» e «modifica» passano da lì; «pronta» vuol dire: tutte le prove passate.
 //   { azione: "modifica", id, richiesta, subito: true } → { lavora }   non aspetta: l'app segue con «stato» (16.0 (2) in su)
 //   { azione: "pubblica", id, conferma? } → 409 { conferma: true, errore }   se la versione ha prove non passate, prima lo chiede
-// Costo: per app creata circa 0,12–0,24 $ (le prove, il file, le correzioni), scritto in jarvis_consumi (servizio «app») e nel progetto.
+// Costo: per progetto creato circa 0,03–0,17 $, misurati il 31 dic (le prove, il file, le correzioni), scritto in jarvis_consumi (servizio «app») e nel progetto.
 import "jsr:@supabase/functions-js/edge-runtime.d.ts";
 import { createClient } from "npm:@supabase/supabase-js@2";
 import { SignJWT, importPKCS8 } from "npm:jose@5";
@@ -198,7 +198,7 @@ A schermo (print) una riga breve per ogni passo, in italiano, coi numeri (es. «
   const strumento = tipo === "APP";
   return `Scrivi UNA pagina HTML completa in un file solo (CSS e JavaScript dentro, nessuna libreria esterna, nessun font esterno).
 Si apre dentro l'app di JARVIS sull'iPhone: prima di tutto per il telefono (anche 375 px), poi tablet e computer; niente esce dai bordi, i menu che si aprono restano dentro lo schermo e i testi stanno ad almeno 16 px dai lati.
-Sull'iPhone alert(), confirm(), prompt(), window.open() e print() non fanno niente: conferme e messaggi stanno nella pagina, le pagine fuori sono collegamenti <a href>. I campi hanno caratteri da almeno 16 px, i tasti sono alti almeno 40 px.
+Sull'iPhone alert(), confirm(), prompt(), window.open() e print() non fanno niente: conferme e messaggi stanno nella pagina, le pagine fuori sono collegamenti <a href>. I campi hanno caratteri da almeno 16 px, i tasti sono alti almeno 40 px. Se un pezzo si nasconde con hidden, nel CSS c'è [hidden]{display:none !important}.
 Mail, telefoni, indirizzi, prezzi e nomi: solo quelli che dà lui. Quello che manca non si inventa e non si mette: si scrive nella prima riga del file, <!-- MANCA: mail, telefono -->.
 ${strumento
     ? `È uno strumento di JARVIS: colori di JARVIS (fondo #03080c, testo #e6f4f8, ciano #4fe3ff, linee rgba(79,227,255,.25)); tasti vuoti, solo bordo e scritta; titoli ed etichette di una parola.`
@@ -243,12 +243,10 @@ async function scriviFile(id: string, nome: string, tipo: Tipo, descrizione: str
     const r = await chiedi(id, "app_crea", { model: MODELLO, max_tokens: 16000, system: istruzioni(tipo, cartelle) + testoProve(tipo, scheda),
       messages: [{ role: "user", content: k ? `${domanda}\nTienila compatta: solo quello che la richiesta dice, al massimo 500 righe. Il file deve arrivare intero.` : domanda }] }, 300_000, { tipo });
     conto.costo += r.costo;
-    let codice = r.testo.trim().replace(/^```[a-zA-Z]*\s*\n/, "").replace(/\n```\s*$/, "").trim();   // se scrive lo stesso i blocchi di markdown
+    const codice = r.testo.trim().replace(/^```[a-zA-Z]*\s*\n/, "").replace(/\n```\s*$/, "").trim();   // se scrive lo stesso i blocchi di markdown
     // il file è intero (una pagina chiusa, o un programma con main) e non è stato tagliato a metà
     if (codice && !r.troncato && intero(tipo, codice)) {
-      const m = /<!--\s*MANCA:\s*([^<>]{0,240}?)\s*-->\s*/i.exec(codice.slice(0, 900));
-      if (m) codice = codice.replace(m[0], "");
-      return { codice, manca: (m?.[1] ?? "").split(/\s*[,;]\s*/).map((x) => x.trim().toLowerCase().slice(0, 40)).filter((x) => x && !/^(niente|nulla|nessun[oa]?|-)$/.test(x)).slice(0, 6) };
+      return togliManca(codice);
     }
     if (k || conto.costo + 0.17 > LIMITI.crea.costo) throw new Detto(r.troncato ? "il file era troppo lungo ed è stato tagliato" : "il file non è completo");
   }
@@ -490,6 +488,139 @@ const quanteVoci = (x: unknown): number => Array.isArray(x) ? x.length + x.reduc
   : x && typeof x === "object" ? Object.values(x as Record<string, unknown>).reduce<number>((n, y) => n + quanteVoci(y), 0) : 0;
 const TOGLIE = /\b(togl\w*|elimin\w*|cancell\w*|rimuov\w*|leva\w*|svuot\w*|butt\w*|azzer\w*|via)\b/i;
 
+/// I conti della risposta li fa il codice, sui dati veri (31 dic: il modello veloce a mente diceva 550 invece di 700). Un conto: «interi*15+bar»,
+/// «somma(spese, importo)», «conta(lotti)», «media(lotti, prezzo)», anche con una condizione in fondo: «conta(lotti, pezzi < 5)»,
+/// «somma(spese, importo, nome = 'musica')», «conta(ospiti, arrivato = false)». Null: non si legge.
+function contoDati(conto: string, dati: any): number | null {
+  const pezzi = conto.match(/'[^']*'|\d+(?:\.\d+)?|[\p{L}_][\p{L}\d_]*(?:\.[\p{L}_][\p{L}\d_]*)*|[<>!]=|[-+*/(),<>=]/gu) ?? []; let i = 0;
+  if (!pezzi.length || pezzi.join("").replace(/\s+/g, "") !== conto.replace(/\s+/g, "")) return null;
+  const no = (): never => { throw new Error("conto"); }, vuole = (c: string) => { if (pezzi[i++] !== c) no(); };
+  const strada = (nome: string, da: any) => nome.replace(/^dati\./, "").split(".").reduce((x: any, k) => x && typeof x === "object" && Object.hasOwn(x, k) ? x[k] : undefined, da);
+  const vale = (nome: string, dove: any[]) => { for (const d of dove) { const v = strada(nome, d); if (v !== undefined && v !== null) return v; } return no(); };
+  const numero = (v: any): number => { const n = typeof v === "number" ? v : typeof v === "string" && /\d/.test(v) ? Number(/,\d{1,2}(?!\d)/.test(v) ? v.replace(/[^\d,-]/g, "").replace(",", ".") : v.replace(/[^\d.-]/g, "")) : NaN; return Number.isFinite(n) ? n : no(); };
+  const somma = (dove: any[]): number => { let v = per(dove); while (pezzi[i] === "+" || pezzi[i] === "-") v = pezzi[i++] === "+" ? v + per(dove) : v - per(dove); return v; };
+  const per = (dove: any[]): number => { let v = uno(dove); while (pezzi[i] === "*" || pezzi[i] === "/") v = pezzi[i++] === "*" ? v * uno(dove) : v / uno(dove); return v; };
+  const uno = (dove: any[]): number => {
+    const p = pezzi[i++] ?? "";
+    if (p === "-") return -uno(dove);
+    if (p === "(") { const v = somma(dove); vuole(")"); return v; }
+    if (/^\d/.test(p)) return Number(p);
+    if (!/^[\p{L}_]/u.test(p)) return no();
+    return pezzi[i] === "(" ? lista(p, dove) : numero(vale(p, dove));
+  };
+  const parole = (v: unknown) => String(v ?? "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").trim();
+  const condizione = (dove: any[]): boolean => {
+    // un sì o no: «arrivato = false», o il campo da solo
+    if (/^(true|false|vero|falso)$/.test(pezzi[i + 2] ?? "") && /^!?=$/.test(pezzi[i + 1] ?? "")) { const v = vale(pezzi[i], dove), x = /^(true|vero)$/.test(pezzi[i + 2]); if (typeof v !== "boolean") return no(); const uguale = pezzi[i + 1] === "="; i += 3; return (v === x) === uguale; }
+    if (/^[\p{L}_]/u.test(pezzi[i] ?? "") && /^[,)]$/.test(pezzi[i + 1] ?? "")) { const v = vale(pezzi[i], dove); if (typeof v !== "boolean") return no(); i++; return v; }
+    const campo = /^[\p{L}_]/u.test(pezzi[i] ?? "") && /^([<>!]=|[<>=])$/.test(pezzi[i + 1] ?? "") && /^'/.test(pezzi[i + 2] ?? "") ? pezzi[i] : "";
+    if (campo) { const v = parole(vale(campo, dove)), op = pezzi[i + 1], x = parole(pezzi[i + 2].slice(1, -1)); i += 3; return op === "=" ? v.includes(x) : op === "!=" ? !v.includes(x) : no(); }
+    const a = somma(dove), op = pezzi[i++], b = somma(dove);
+    return op === "=" ? Math.abs(a - b) < 1e-9 : op === "!=" ? Math.abs(a - b) >= 1e-9 : op === ">" ? a > b : op === "<" ? a < b : op === ">=" ? a >= b : op === "<=" ? a <= b : no();
+  };
+  const lista = (f: string, dove: any[]): number => {
+    if (!["somma", "conta", "media", "max", "min"].includes(f)) return no();
+    vuole("("); const nome = pezzi[i++] ?? "", una = Object.values(dati ?? {}).filter(Array.isArray), l = nome === "lista" && una.length === 1 && !dati.lista ? una[0] : vale(nome, dove); if (!Array.isArray(l)) return no();
+    const qui = i, buoni: number[] = [];
+    // la parentesi che chiude: serve anche con la lista vuota
+    let fine = i; for (let k = 1; k; fine++) { if (fine >= pezzi.length) return no(); if (pezzi[fine] === "(") k++; if (pezzi[fine] === ")") k--; }
+    if (f !== "conta" && pezzi[qui] !== ",") return no();
+    for (const x of l) {
+      i = qui; let v = 1, si = true;
+      if (f !== "conta") { vuole(","); v = somma([x, ...dove]); }
+      while (pezzi[i] === ",") { i++; si = condizione([x, ...dove]) && si; }
+      if (i !== fine - 1) return no();
+      if (si) buoni.push(v);
+    }
+    i = fine;
+    const tot = buoni.reduce((a, b) => a + b, 0);
+    return f === "somma" || f === "conta" ? tot : !buoni.length ? no() : f === "media" ? tot / buoni.length : f === "max" ? Math.max(...buoni) : Math.min(...buoni);
+  };
+  try { const v = somma([dati]); return i === pezzi.length && Number.isFinite(v) ? Math.round(v * 100) / 100 : null; } catch { return null; }
+}
+/// Come si chiede al modello di non fare i conti a mente (VOCE e il passo «chiedi» delle automazioni), coi nomi veri di questi dati: con dei
+/// nomi d'esempio li copiava («somma(lista, importo)»).
+function comeContare(f: Forma): string {
+  const numeri: string[] = [], liste: { nome: string; num: string[]; testi: string[]; si: string[] }[] = [];
+  const giu = (x: Forma, p: string, n: number) => { for (const [k, v] of Object.entries(x?.campi ?? {})) {
+    const nome = p ? `${p}.${k}` : k;
+    if (v?.t.includes("lista")) { const c = Object.entries(v.voci?.campi ?? {}).filter(([y]) => !/^(id|uid|_id|key|chiave)$/i.test(y)); liste.push({ nome, num: c.filter(([, y]) => y?.t.includes("number")).map(([y]) => y), testi: c.filter(([, y]) => y?.t.includes("string")).map(([y]) => y), si: c.filter(([, y]) => y?.t.includes("boolean")).map(([y]) => y) }); }
+    else if (v?.t.includes("number")) numeri.push(nome); else if (v?.campi && n < 2) giu(v, nome, n + 1);
+  } };
+  giu(f, "", 0); numeri.splice(24); liste.splice(8); for (const x of liste) for (const y of [x.num, x.testi, x.si]) y.splice(8);
+  const l = liste.find((x) => x.num.length) ?? liste[0], [a, b] = l?.num ?? [], forme = [numeri.length ? `{${numeri.slice(0, 2).join("+")}}` : "",
+    ...(l ? [a && `{somma(${l.nome}, ${a})}`, b && `{somma(${l.nome}, ${a}*${b})}`, a && l.testi[0] && `{somma(${l.nome}, ${a}, ${l.testi[0]} = 'parola')}`, `{conta(${l.nome})}`, a && `{conta(${l.nome}, ${a} < 5)}`, l.si[0] && `{conta(${l.nome}, ${l.si[0]} = false)}`, a && l.si[0] && `{somma(${l.nome}, ${a}, ${l.si[0]} = false)}`, a && `{media(${l.nome}, ${a})}`, a && `{max(${l.nome}, ${a})}`, a && `{min(${l.nome}, ${a})}`] : [])].filter(Boolean);
+  const cosa = [numeri.length ? `numeri: ${numeri.join(", ")}` : "", ...liste.map((x) => `${x.nome} è una lista${x.num.length + x.testi.length + x.si.length ? `, ogni voce ha ${[...x.testi.map((y) => `${y} (testo)`), ...x.num.map((y) => `${y} (numero)`), ...x.si.map((y) => `${y} (true o false)`)].join(", ")}` : ""}`)].filter(Boolean).join("; ");
+  return `I conti li fa il sistema. Un numero che sta già nei dati si scrive com'è (la quantità di una voce, un prezzo). Un numero da calcolare (una somma, una differenza, una media, quante voci) si scrive come conto fra graffe, ${cosa ? `coi nomi di questi dati (${cosa})` : "coi nomi che l'app dà ai campi"}, e la frase dice che cos'è.${forme.length ? ` Per esempio: ${forme.join(", ")}; si combinano con + - * / e le parentesi.` : ""}`;
+}
+/// I dati, con a zero i campi che ancora non ci sono (li dice l'esempio delle prove): «quanto ho incassato?» su un'app vuota fa 0.
+const azzerati = (x: any): any => Array.isArray(x) ? [] : x && typeof x === "object" ? Object.fromEntries(Object.entries(x).map(([k, v]) => [k, azzerati(v)])) : typeof x === "number" ? 0 : "";
+const conVuoti = (dati: any, esempio: any) => ({ ...(esempio && typeof esempio === "object" && !Array.isArray(esempio) ? azzerati(esempio) : {}), ...(dati ?? {}) });
+/// «1 pezzi» → «1 pezzo»: chi scrive la frase il numero non lo sa ancora.
+const UNO: Record<string, string> = { pezzi: "pezzo", lotti: "lotto", articoli: "articolo", prodotti: "prodotto", spese: "spesa", voci: "voce", ingressi: "ingresso", persone: "persona", ordini: "ordine", clienti: "cliente", copie: "copia", ore: "ora", giorni: "giorno", minuti: "minuto" };
+const scritto = (n: number) => n.toLocaleString("it-IT", { useGrouping: "always", minimumFractionDigits: Number.isInteger(n) ? 0 : 2, maximumFractionDigits: 2 } as any);
+/// I numeri detti a parole («cinque», «venticinque», «centoventi», «duemilacinquecento»): la voce li scrive spesso così.
+const NUMERI_PAROLE = (() => {
+  const U = "zero uno due tre quattro cinque sei sette otto nove dieci undici dodici tredici quattordici quindici sedici diciassette diciotto diciannove".split(" "), D = "venti trenta quaranta cinquanta sessanta settanta ottanta novanta".split(" ");
+  const sotto = (n: number): string => n < 20 ? U[n] : n < 100 ? (n % 10 === 1 || n % 10 === 8 ? D[Math.floor(n / 10) - 2].slice(0, -1) : D[Math.floor(n / 10) - 2]) + (n % 10 ? U[n % 10] : "") : (n < 200 ? "" : U[Math.floor(n / 100)]) + "cento" + (n % 100 ? sotto(n % 100) : "");
+  const m = new Map<string, number>([["un", 1], ["una", 1], ["mille", 1000], ["mezzo", 0.5], ["mezza", 30], ["dozzina", 12]]);
+  for (let n = 0; n < 1000; n++) { const p = sotto(n); m.set(p, n); if (n) { m.set(`mille${p}`, 1000 + n); m.set(`${n === 1 ? "un" : p}mila`, n * 1000); } }
+  for (let k = 2; k < 10; k++) for (let n = 1; n < 1000; n++) m.set(`${U[k]}mila${sotto(n)}`, k * 1000 + n);
+  return m;
+})();
+/// La risposta coi conti fatti. `mancano`: i conti che non si leggono e i numeri che non stanno né nei dati né in quello che si sa (`altro`: la
+/// sua frase, la descrizione, la pagina); `giusti`: per ognuno il conto da cui viene, se è stato chiesto.
+function contiFatti(risposta: string, dati: any, prima: any, altro: string, giusti = new Map<string, string>()): { testo: string; mancano: string[] } {
+  const noti = new Set<number>([0]), letture = (m: string) => [Number(m.replace(/[.,]/g, "")), Number(m.replace(/\./g, "").replace(",", ".")), Number(m.replace(",", "."))].filter(Number.isFinite);
+  const metti = (x: string) => { for (const m of x.match(/\d+(?:[.,]\d+)*/g) ?? []) for (const n of [...letture(m), ...m.split(/[.,]/).map(Number)]) noti.add(n); };
+  const quando = (d: Date) => { if (Number.isNaN(d.getTime())) return; const p = partiRoma(d); for (const n of [p.y, p.mo, p.d, p.h, p.mi]) noti.add(n); };       // un istante nei dati: l'ora che si dice è quella di Roma
+  const giu = (x: any) => { if (Array.isArray(x)) { noti.add(x.length); x.forEach(giu); } else if (x && typeof x === "object") Object.values(x).forEach(giu); else if (typeof x === "number") { noti.add(Math.abs(x)); if (x > 1e11 && x < 1e13) quando(new Date(x)); } else if (typeof x === "string") { metti(x); if (/^\d{4}-\d\d-\d\dT/.test(x)) quando(new Date(x)); } };
+  giu(dati); giu(prima); metti(altro); metti(giornoRoma());
+  for (const w of altro.toLowerCase().replace(/é/g, "e").match(/\p{L}+/gu) ?? []) { const n = NUMERI_PAROLE.get(w); if (n !== undefined) noti.add(n); }
+  const certo = (n: number) => { for (const k of noti) if (Math.abs(k - n) < 0.006) return true; return false; };
+  // un conto fatto di soli numeri («{700}») vale se quei numeri si sanno
+  const fa = (c: string) => /[\p{L}_]/u.test(c) || (c.match(/\d+(?:\.\d+)?/g) ?? []).every((n) => certo(Number(n))) ? contoDati(c, dati) : null;
+  const segni: string[] = [], mancano: string[] = [];
+  const metto = (com: string, conto: string | undefined) => { const v = conto === undefined ? null : fa(conto); if (v === null) { mancano.push(com); return com; } segni.push(scritto(v)); return `\u0001${segni.length - 1}\u0001`; };
+  const t = risposta.replace(/\{([^{}]{1,600})\}/g, (tutto, c) => metto(tutto, giusti.get(tutto) ?? c)).split(/(\u0001\d+\u0001|\{[^{}]*\})/)
+    .map((p) => /^[\u0001{]/.test(p) ? p : p.replace(/\d+(?:[.,]\d+)*/g, (m) => letture(m).some(certo) ? m : metto(m, giusti.get(m)))).join("");
+  return { testo: t.replace(/\u0001(\d+)\u0001(\s+(\p{L}+))?/gu, (_, k, coda, x) => segni[Number(k)] + (segni[Number(k)] === "1" && UNO[x] ? ` ${UNO[x]}` : coda ?? "")), mancano: [...new Set(mancano)] };
+}
+/// La frase coi numeri certi: per un numero detto a mente si chiede da che conto viene, e vale il conto. Null: non torna, e non si dice.
+async function fraseCerta(frase: string, dati: any, prima: any, altro: string, richiedi: (domanda: string) => Promise<string>): Promise<string | null> {
+  const c = contiFatti(frase, dati, prima, altro);
+  if (!c.mancano.length) return c.testo;
+  const detto = await richiedi(`Questi numeri della risposta non stanno scritti nei dati:\n${c.mancano.map((x, i) => `${i + 1}) ${x}`).join("\n")}\nPer ognuno scrivi solo una riga col conto da cui viene, coi nomi dei dati: 1 = {…}`), giusti = new Map<string, string>();
+  for (const [, n, x] of detto.matchAll(/(\d+)"?\s*[).:=]+\s*"?\{([^{}]+)\}/g)) if (c.mancano[Number(n) - 1]) giusti.set(c.mancano[Number(n) - 1], x);
+  const d = contiFatti(frase, dati, prima, altro, giusti);
+  if (d.mancano.length) console.warn("jarvis-app conto che non torna", d.mancano.join(" · ").slice(0, 200));
+  return d.mancano.length ? null : d.testo;
+}
+/// Quello che la pagina dice di suo («Interi 15 €, ridotti 10 €»): numeri veri, anche se non stanno nei dati.
+const testoPagina = (codice: string) => codice.replace(/<(script|style|svg)\b[\s\S]*?<\/\1>/gi, " ").replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").slice(0, 4000);
+/// Una voce nuova segnata a voce ha un id suo: quello copiato dall'esempio delle prove, o doppio nella sua lista, si cambia (31 dic: se no
+/// ELIMINA ne toglieva due).
+function idNuovi(dati: any, prima: any, esempio: any): any {
+  const campo = (o: any) => o && typeof o === "object" && !Array.isArray(o) ? Object.keys(o).find((k) => /^(id|uid|_id|key|chiave)$/i.test(k)) : undefined;
+  const ids = (x: any, v = new Set<unknown>()): Set<unknown> => { if (Array.isArray(x)) x.forEach((y) => ids(y, v)); else if (x && typeof x === "object") { const c = campo(x); if (c) v.add(x[c]); Object.values(x).forEach((y) => ids(y, v)); } return v; };
+  const nuovo = () => `${Date.now()}-${crypto.randomUUID().slice(0, 5)}`, gia = ids(prima), cambi = new Map<string, string>();
+  for (const f of ids(esempio)) if (typeof f === "string" && f.length > 5 && /\d/.test(f) && !gia.has(f)) cambi.set(f, nuovo());
+  const giu = (x: any, y: any): any => {
+    if (typeof x === "string") return cambi.get(x) ?? x;
+    if (Array.isArray(x)) {
+      const vecchie = new Map(((Array.isArray(y) ? y : []) as any[]).map((o) => [JSON.stringify(o), o])), presi = new Set<unknown>();
+      for (const o of x) { const c = campo(o); if (c && vecchie.has(JSON.stringify(o))) presi.add(o[c]); }                // quelle rimaste uguali tengono il loro
+      return x.map((o) => {
+        const c = campo(o), z = giu(o, Array.isArray(y) && c ? y.find((q) => q?.[c] === o[c]) : undefined);
+        if (!c || vecchie.has(JSON.stringify(o))) return z;
+        if (presi.has(z[c])) z[c] = typeof z[c] === "number" ? Math.max(0, ...(x as any[]).map((q) => Number(q?.[c]) || 0), ...[...presi].map((q) => Number(q) || 0)) + 1 : nuovo();
+        presi.add(z[c]); return z;
+      });
+    }
+    return x && typeof x === "object" ? Object.fromEntries(Object.entries(x).map(([k, v]) => [k, giu(v, y?.[k])])) : x;
+  };
+  return giu(dati, prima);
+}
 /// VOCE (scelta B del signore, 11:48): il modello veloce legge il codice (per la forma dei dati) e i dati, e risponde col JSON nuovo.
 /// 30 dic: quello che torna si salva solo se ha la stessa forma dei dati dell'app e se non è sparita nessuna voce che lui non ha tolto;
 /// se no si richiede una volta, e se non basta non si tocca niente.
@@ -505,28 +636,35 @@ async function voce(id: string, frase: string) {
   const sistema = [
     { type: "text", text: `Sei JARVIS dentro l'app «${p.a.nome}» di Alessandro (${p.a.descrizione}). I dati dell'app sono un oggetto JSON: è quello che l'app legge in window.JARVIS_DATI; la forma (nomi dei campi, tipi, liste) la vedi nel codice qui sotto.
 Il signore ti dice a voce cosa segnare, cambiare, togliere o sapere. Mantieni esattamente la forma che l'app si aspetta e non inventare niente che lui non abbia detto.
-Rispondi SOLO con JSON: {"dati": l'oggetto intero aggiornato (null se non cambia niente), "risposta": "una o due frasi brevi col Lei, coi numeri: cosa hai fatto o la risposta"}.
+Rispondi SOLO con JSON: {"dati": l'oggetto intero aggiornato (null se non cambia niente), "risposta": "una o due frasi brevi col Lei: cosa hai fatto o la risposta, coi numeri calcolati scritti come conto fra graffe"}.
+${comeContare(forma)} Valgono i dati aggiornati.
 ${esempio ? `\nUn esempio di dati nella forma giusta (finti, servono solo per la forma): ${JSON.stringify(esempio).slice(0, 3000)}\n` : ""}
 Il codice dell'app:
 ${p.codice}` , cache_control: { type: "ephemeral" } },
   ];
   const messaggi: any[] = [{ role: "user", content: `Dati attuali: ${datiTesto}\nOggi è ${giornoRoma()}. Il signore: «${frase}»` }];
   let costo = 0, dati: Record<string, unknown> | null = null, risposta = "";
+  const domanda = async (m: any[], quanti: number, altro: Record<string, unknown> = {}) => {
+    const inizio = Date.now(), r = await chiamaModello({ model: MODELLO_RAPIDO, max_tokens: quanti, thinking: { type: "disabled" }, system: sistema, messages: m }, 45_000);
+    await segnaConsumo(MODELLO_RAPIDO, "app_voce", r.d.usage, inizio, { app: id, ...altro });
+    costo += costoDi(r.d.usage, MODELLO_RAPIDO); return r;
+  };
   for (let k = 0; k < 2; k++) {
-    const inizio = Date.now();
-    const { d, testo } = await chiamaModello({ model: MODELLO_RAPIDO, max_tokens: Math.min(8000, 400 + Math.ceil(datiTesto.length / 2.5)), thinking: { type: "disabled" }, system: sistema, messages: messaggi }, 45_000);
-    await segnaConsumo(MODELLO_RAPIDO, "app_voce", d.usage, inizio, { app: id, ...(k ? { seconda: true } : {}) });
-    costo += costoDi(d.usage, MODELLO_RAPIDO);
+    const { d, testo } = await domanda(messaggi, Math.min(8000, 400 + Math.ceil(datiTesto.length / 2.5)), k ? { seconda: true } : {});
     // 13 dic (debug): la risposta tagliata (i dati da riscrivere erano troppi) non è «non ho capito»
     if (d.stop_reason === "max_tokens") { risposta = "Sono troppi dati da riscrivere a voce, Sir: questa la segni dalla pagina."; break; }
     const r = jsonDa(testo);
     if (!r || typeof r.risposta !== "string") { risposta = "Non ho capito bene, Sir: me lo ripete?"; break; }
-    risposta = r.risposta.slice(0, 400);
-    if (!r.dati || typeof r.dati !== "object" || Array.isArray(r.dati)) break;
-    const t = JSON.stringify(r.dati);
-    if (t === datiTesto || t.length > MAX_DATI) break;
-    const perse = TOGLIE.test(frase) ? 0 : prima - quanteVoci(r.dati), no = fuoriForma(r.dati, forma) || (perse > 0 ? `sono sparite ${perse} voci che lui non ha tolto` : "");
-    if (!no) { dati = r.dati; break; }
+    const cambia = !!r.dati && typeof r.dati === "object" && !Array.isArray(r.dati) && JSON.stringify(r.dati) !== datiTesto && JSON.stringify(r.dati).length <= MAX_DATI;
+    const perse = !cambia || TOGLIE.test(frase) ? 0 : prima - quanteVoci(r.dati), no = !cambia ? "" : fuoriForma(r.dati, forma) || (perse > 0 ? `sono sparite ${perse} voci che lui non ha tolto` : "");
+    if (!no) {
+      if (cambia) dati = idNuovi(r.dati, p.dati ?? {}, esempio);
+      // un numero che non torna non si dice: si dice solo quello che è certo
+      risposta = (await fraseCerta(r.risposta.slice(0, 900), conVuoti(dati ?? p.dati, esempio), p.dati ?? {}, `${frase} ${p.a.descrizione} ${testoPagina(p.codice)}`,
+        async (q) => (await domanda([...messaggi, { role: "assistant", content: testo }, { role: "user", content: q }], 300, { conti: true })).testo).catch(() => null))?.slice(0, 400)
+        ?? (dati ? "Segnato, Sir. I conti li vede nella pagina." : "Questo conto a voce non mi torna, Sir: lo guardi nella pagina.");
+      break;
+    }
     risposta = "Non l'ho segnato, Sir: avrei rovinato i dati di questa app. Lo scriva dalla pagina.";
     messaggi.push({ role: "assistant", content: testo }, { role: "user", content: `Così l'app si rompe: ${no}. Rimanda il JSON intero, con la forma dei dati attuali e tutte le voci che c'erano.` });
   }
@@ -540,7 +678,8 @@ const inLavoro = (a: any) => !!a?.lavora && secondiDa(a.lavora.dal) < 420;
 const sistemaModifica = (tipo: Tipo, cartelle: string[], scheda: Scheda | null) => `Sei l'officina di JARVIS, l'assistente di Alessandro. MODIFICHI un file che esiste già: cambia solo quello che chiede, il resto resta identico.
 Le regole del file restano queste:
 ${regole(tipo, cartelle)}${testoProve(tipo, scheda)}
-${PEZZI}`;
+${PEZZI}${tipo === "PROGRAMMA" ? "" : `
+Sotto FATTO aggiungi la riga «MANCA: …»: i dati che servono alla pagina e che lui non ha ancora detto, contando anche questa richiesta («MANCA: niente» se ci sono tutti).`}`;
 
 /// MODIFICA: Sonnet cambia solo i pezzi che servono (le stesse regole della costruzione); ogni modifica è una versione nuova.
 /// 30 dic: dopo la modifica si rifanno le prove; se rompe qualcosa che prima andava si corregge, e se non basta resta la versione di prima.
@@ -574,14 +713,14 @@ async function modificaProvata(p: any, richiesta: string): Promise<any> {
     const c = await apriCorsa(a, "modifica", { scheda: a.scheda ?? { prove: [] }, richiesta, ...(gia ? { base: gia } : { base_codice: p.codice }) });
     if (!c) throw new Detto("il database non risponde");
     corsa = c.id;
-    const s = await aggiornaScheda(a, richiesta);
+    const s = await aggiornaScheda(a, richiesta), mancava = (a.prove?.manca ?? []) as string[];
     costo += s.costo;
     await segnaPasso(a.id, "modifica", corsa, "codice", "Codice", 35);
     const r = await pezziNuovi(a.id, "app_modifica", tipo, sistemaModifica(tipo, tipo === "PROGRAMMA" ? await cartelleArchivio() : [], s.scheda),
-      `Il file attuale (${tipo}, «${a.nome}»):\n${p.codice}\n\nCosa cambiare: «${richiesta}»`, p.codice, 110_000, LIMITI.modifica.costo - costo);
+      `Il file attuale (${tipo}, «${a.nome}»):\n${p.codice}\n\n${mancava.length ? `Finora mancava: ${mancava.join(", ")}.\n` : ""}Cosa cambiare: «${richiesta}»`, p.codice, 110_000, LIMITI.modifica.costo - costo);
     costo += r.costo;
-    // quello che mancava e che lui adesso ha detto («la mail è…») non manca più
-    const manca = ((a.prove?.manca ?? []) as string[]).filter((m) => !richiesta.toLowerCase().includes(m.toLowerCase()));
+    // quello che mancava e che lui adesso ha detto («gli orari sono…») non manca più: lo dice chi ha cambiato la pagina, se no le parole uguali
+    const manca = r.manca ?? mancava.filter((m) => !richiesta.toLowerCase().includes(m.toLowerCase()));
     await db.from("jarvis_prove").update({ costo, fatto: r.fatto, scheda: s.scheda, manca }).eq("id", corsa);
     if (!r.nuovo) await chiudiCorsa(corsa, "il file resta com'era");
     else {
@@ -642,7 +781,7 @@ async function pubblica(id: string, prova: boolean, conferma?: boolean) {
   if (!p.codice) return { errore: "l'app non ha ancora una versione", stato: 409 };
   // 30 dic: online va quello che passa le prove; se qualcosa non passa lo dice e aspetta la sua conferma (`conferma`: la chiede l'app 16.0 (2))
   const male = ((p.a.prove?.elenco ?? []) as Prova[]).filter((e) => !e.ok);
-  if (conferma === false && male.length) return { conferma: true, errore: `${male.length === 1 ? "una prova non passa" : `${male.length} prove non passano`}: ${elenca(male.slice(0, 3).map((e) => `«${e.n}»`))}`, stato: 409 };
+  if (conferma === false && male.length) return { conferma: true, errore: `${male.length === 1 ? "una prova non passa" : `${male.length} prove non passano`}${male.length > 3 ? ", tra cui" : ":"} ${elenca(male.slice(0, 3).map((e) => `«${e.n}»`))}`, stato: 409 };
   const percorso = `${id}/index.html`;
   const g = await fetch(`https://api.github.com/repos/${PAGINE}/contents/${percorso}`, { headers: GH_H });
   const sha = g.ok ? (await g.json()).sha : undefined;
@@ -703,6 +842,22 @@ function ogniQuanteOre(t: string): number | null {
   const m = t.match(/ogni\s+(\d+|due|tre|quattro|sei|otto|dodici)\s+ore\b/), n = m ? NUMERI_ORE[m[1]] ?? Number(m[1]) : 0;
   return n && n > 1 && 24 % n === 0 && n < 24 ? n : null;
 }
+/// «dalle 9 alle 19» in un ritmo a ore: le ore di quel tratto, da mattina a sera o a cavallo della notte (31 dic: prima non lo guardava, e
+/// «ogni due ore, dalle 9 alle 19, ricordami di bere» suonava anche alle 4 di notte). Coi soli giorni («ogni ora dal lunedì al venerdì»): tutte le ore.
+function fasciaDi(t: string, ogni: number, giorni: boolean): { ore: [number, number][]; corta: string; detta: string } | null {
+  const parte = "(?:\\s+(?:di|del|della)\\s+(mattin\\w*|pomeriggio|sera|notte))?";
+  const f = new RegExp(`\\bdalle?\\s+(\\d{1,2})(?:[:.](\\d{2}))?${parte}\\s+(?:fino\\s+)?(?:alle?|a)\\s+(\\d{1,2}|mezzogiorno|mezzanotte)(?:[:.](\\d{2}))?${parte}`).exec(t);
+  if (!f) return giorni ? { ore: Array.from({ length: Math.ceil(24 / ogni) }, (_, k) => [k * ogni, 0] as [number, number]), corta: "", detta: "" } : null;
+  const dopo = (h: number, p?: string) => h < 12 && /pomeriggio|sera/.test(p ?? "") ? h + 12 : h;
+  const da = dopo(Number(f[1]), f[3]), m = Math.min(59, Number(f[2] ?? 0)), ma = Math.min(59, Number(f[5] ?? 0));
+  let a = f[4] === "mezzogiorno" ? 12 : f[4] === "mezzanotte" ? 24 : dopo(Number(f[4]), f[6]);
+  if (da > 23 || a > 24) return null;
+  if (a * 60 + ma <= da * 60 + m) a += da < 12 && a < 12 && !f[6] ? 12 : 24;                    // «dalle 9 alle 7» finisce alle 19, «dalle 22 alle 6» la mattina dopo
+  const ore: [number, number][] = [];
+  for (let h = da; h * 60 + m <= a * 60 + ma && ore.length < 24; h += ogni) ore.push([h % 24, m]);
+  const x = `${da}:${due(m)}`, y = `${a % 24}:${due(ma)}`;
+  return { ore: ore.sort((p, q) => p[0] - q[0]), corta: ` ${x}-${y}`, detta: ` dalle ${x} alle ${y}` };
+}
 /// Un ritmo che le regole non hanno («ogni 5 minuti», «ogni 3 giorni»): la frase di JARVIS, detta prima di spendere (null: si può).
 function nonSo(frase: string): string | null {
   const t = frase.toLowerCase(), m = t.match(/ogni\s+(\d+|due|tre|quattro|cinque|sei|sette|otto|dieci|dodici|quindici|venti|trenta)\s+(minut\w*|or[ae]|giorn\w*|settiman\w*|mes[ei])/);
@@ -731,9 +886,10 @@ function oreDi(t: string): [number, number][] {
 /// L'orario dalla frase («ogni domenica alle 3», «dal lunedì al venerdì alle 8», «ogni giorno alle 9 e alle 18», «ogni 15 del mese»,
 /// «ogni 2 ore»): la regola, come si scrive nella riga e come lo dice JARVIS.
 function regolaDi(frase: string): { regola: Regola; orario: string; detta: string } {
-  const t = comeOgni(frase.toLowerCase()), dette = oreDi(t), quante = ogniQuanteOre(t);
-  if (/ogni\s+ora\b/.test(t) || quante) {
-    const mm = Number(/\bal(?:\s+minuto)?\s+(\d{1,2})\b/.exec(t)?.[1] ?? 0) || (dette[0]?.[1] ?? 0), n = quante ? `ogni ${quante} ore` : "ogni ora", o = mm ? `${n} ai :${due(mm)}` : n;
+  const t = comeOgni(frase.toLowerCase()), dette = oreDi(t), quante = ogniQuanteOre(t), aOre = !!quante || /ogni\s+ora\b/.test(t), g = giorniDi(t);
+  const fascia = aOre ? fasciaDi(t, quante ?? 1, g.length > 0 && g.length < 7) : null, ritmo = quante ? `ogni ${quante} ore` : "ogni ora";
+  if (aOre && !fascia) {
+    const mm = Number(/\bal(?:\s+minuto)?\s+(\d{1,2})\b/.exec(t)?.[1] ?? 0) || (dette[0]?.[1] ?? 0), o = mm ? `${ritmo} ai :${due(mm)}` : ritmo;
     return { regola: { ogni: "ora", h: 0, m: Math.min(59, mm), ...(quante ? { passo: quante } : {}) }, orario: o, detta: o };
   }
   // senza «alle»: mezzogiorno 12, mezzanotte 0, mattina 8, pomeriggio 15, sera 20, notte 3 (come il giro delle app), se no 9
@@ -744,15 +900,15 @@ function regolaDi(frase: string): { regola: Regola; orario: string; detta: strin
     if (h >= 7 && h < 12 && /nott/.test(t)) h += 12;            // «alle 11 di notte» = 23:00; «alle 3 di notte» resta 3:00
     return [h === 24 ? 0 : Math.min(23, h), m];
   };
-  const ore = (dette.length ? dette.map(dette.length > 1 ? ([h, m]) => [h === 24 ? 0 : Math.min(23, h), m] as [number, number] : giusta) : [sola]).sort((a, b) => a[0] - b[0] || a[1] - b[1]);
+  const ore = fascia ? fascia.ore : (dette.length ? dette.map(dette.length > 1 ? ([h, m]) => [h === 24 ? 0 : Math.min(23, h), m] as [number, number] : giusta) : [sola]).sort((a, b) => a[0] - b[0] || a[1] - b[1]);
   const [h, m] = ore[0], scritte = ore.map(([a, b]) => `${a}:${due(b)}`), piu = ore.length > 1 ? { ore } : {};
-  const ora = elenca(scritte), alle = elenca(scritte.map((x) => `alle ${x}`));
-  const g = giorniDi(t), giorni = g.length ? g : /ogni\s+settimana/.test(t) ? [1] : [];
+  const ora = fascia ? ritmo + fascia.corta : elenca(scritte), alle = fascia ? ritmo + fascia.detta : elenca(scritte.map((x) => `alle ${x}`));
+  const giorni = g.length ? g : /ogni\s+settimana/.test(t) ? [1] : [];
   if (giorni.length && giorni.length < 7) {
     const fila = giorni.length > 2 && giorni.every((x, i) => !i || daLunedi(x) === daLunedi(giorni[i - 1]) + 1);          // lun-ven
     const corti = fila ? `${GIORNI_B[giorni[0]]}-${GIORNI_B[giorni[giorni.length - 1]]}` : elenca(giorni.map((x) => GIORNI_B[x]));
     const lunghi = fila ? `da${giorni[0] ? "l" : "lla"} ${GIORNI_L[giorni[0]]} a${giorni[giorni.length - 1] ? "l" : "lla"} ${GIORNI_L[giorni[giorni.length - 1]]}` : `ogni ${elenca(giorni.map((x) => GIORNI_L[x]))}`;
-    return { regola: { ogni: "settimana", h, m, dow: giorni[0], ...(giorni.length > 1 ? { giorni } : {}), ...piu }, orario: `${fila ? "" : "ogni "}${corti} ${ora}`, detta: `${lunghi} ${alle}` };
+    return { regola: { ogni: "settimana", h, m, dow: giorni[0], ...(giorni.length > 1 ? { giorni } : {}), ...piu }, orario: `${fila || fascia ? "" : "ogni "}${corti} ${ora}`, detta: `${lunghi}${fascia ? "," : ""} ${alle}` };
   }
   const ultimo = /(?:ultimo\s+(?:giorno\s+)?del(?:l'ultimo)?\s+mese|fine\s+mese|ultimo\s+(?:giorno\s+)?di\s+ogni\s+mese)/.test(t);
   const del = /\b(?:ogni|il)\s+(\d{1,2})\s+(?:del|di\s+ogni)\s+mese/.exec(t) ?? /\bogni\s+mese\s+il\s+(\d{1,2})\b/.exec(t);
@@ -760,7 +916,7 @@ function regolaDi(frase: string): { regola: Regola; orario: string; detta: strin
     const n = ultimo ? 31 : del ? Math.max(1, Math.min(31, Number(del[1]))) : 1;
     return { regola: { ogni: "mese", h, m, ...(n > 1 ? { g: n } : {}), ...piu }, orario: ultimo ? `ogni ultimo del mese ${ora}` : `ogni ${n === 1 ? "1°" : n} del mese ${ora}`, detta: `${ultimo ? "l'ultimo" : n === 1 ? "il primo" : `il ${n}`} del mese ${alle}` };
   }
-  return { regola: { ogni: "giorno", h, m, ...piu }, orario: `ogni giorno ${ora}`, detta: `ogni giorno ${alle}` };
+  return { regola: { ogni: "giorno", h, m, ...piu }, orario: fascia ? ora : `ogni giorno ${ora}`, detta: fascia ? alle : `ogni giorno ${alle}` };
 }
 /// Quante volte al mese parte una regola (per le stime dei costi).
 const volteAlMese = (r: Regola) => r.ogni === "ora" ? 720 / (r.passo ?? 1) : (r.ogni === "mese" ? 1 : r.ogni === "settimana" ? 4.3 * (r.giorni?.length ?? 1) : 30) * (r.ore?.length ?? 1);
@@ -814,7 +970,7 @@ function passiValidi(v: unknown, ids: Map<string, string>): any[] {
     if (x.fai === "sito" && /^https?:\/\/[^\s]+$/i.test(String(x.url ?? ""))) fuori.push({ fai: "sito", url: String(x.url).slice(0, 300), ...(x.se === "giu" || x.se === "cambiato" ? { se: x.se } : {}) });
     if (x.fai === "dati" && ids.get(String(x.app)) && ids.get(String(x.app)) !== "PROGRAMMA") fuori.push({ fai: "dati", app: String(x.app), ...(x.se === "nuovi" || x.se === "cambiati" ? { se: x.se } : {}) });
     if (x.fai === "chiedi" && String(x.domanda ?? "").trim()) fuori.push({ fai: "chiedi", domanda: String(x.domanda).trim().slice(0, 400) });
-    if (x.fai === "programma" && ids.get(String(x.app)) === "PROGRAMMA") fuori.push({ fai: "programma", app: String(x.app) });
+    if (x.fai === "programma" && ids.get(String(x.app)) === "PROGRAMMA") { fuori.push({ fai: "programma", app: String(x.app) }); break; }   // l'esito lo manda lui a fine lavoro: dopo non parte altro
     if (x.fai === "avvisa" || x.fai === "chiama") fuori.push({ fai: x.fai, testo: String(x.testo ?? "").trim().slice(0, 300) });
   }
   return fuori;
@@ -840,17 +996,19 @@ async function creaAutomazione(frase: string, nomeDato: string | null) {
 I passi (JSON), in ordine:
 - {"fai":"sito","url":"https://…","se":"giu"|"cambiato"}: apre un sito. Con "giu" il giro va avanti solo se il sito non risponde; con "cambiato" solo se la pagina è cambiata dall'ultimo giro; senza "se" va sempre avanti.
 - {"fai":"dati","app":"<id>","se":"nuovi"|"cambiati"}: legge i dati di una sua app (elenco sotto). Con "nuovi" va avanti solo se ci sono elementi nuovi dall'ultimo giro.
-- {"fai":"chiedi","domanda":"…"}: il modello veloce risponde in due frasi, vedendo i dati e i siti letti prima (riassunti, conti, consigli).
+- {"fai":"chiedi","domanda":"…"}: risponde in due frasi vedendo i dati e i siti letti prima: riassunti, consigli e conti (somme, medie, quante voci con una condizione: li fa il sistema, precisi).
 - {"fai":"programma","app":"<id>"}: avvia un suo programma Python (tipo PROGRAMMA nell'elenco); a fine lavoro il signore riceve l'esito.
-- {"fai":"avvisa","testo":"…"}: la notifica sul telefono, una frase breve col Lei che finisce con «Sir» (es. «È ora di un bicchiere d'acqua, Sir.»). Nel testo {dettaglio} è quello che hanno trovato i passi prima, {risposta} la risposta di chiedi.
+- {"fai":"avvisa","testo":"…"}: la notifica sul telefono, una frase breve col Lei e con «Sir» (es. «È ora di un bicchiere d'acqua, Sir.»). {dettaglio} è quello che hanno trovato i passi prima, già in parole («mostra.it è cambiato», «2 nuovi (Anna; Luca)»), e la frase lo usa una volta sola: «Sir, {dettaglio}.», «Sir, ordini di Denim: {dettaglio}.». {risposta} è la risposta di chiedi.
 - {"fai":"chiama","testo":"…"}: come avvisa, ma JARVIS gli telefona e dice il testo a voce. Solo se nella frase chiede di essere chiamato («chiamami», «telefonami»).
 Rispondi SOLO con JSON, uno di questi:
 {"nome":"una o due parole chiare sul soggetto","passi":[…]} quando i passi bastano;
-{"nome":"…","programma":"cosa deve fare il programma Python, in una frase"} quando serve lavorare sui file dell'Archivio o fare calcoli che i passi non fanno (il programma lo scrive l'officina e l'automazione lo avvia);
+{"nome":"…","programma":"cosa deve fare il programma Python, in una frase"} quando serve lavorare sui file dell'Archivio (il programma lo scrive l'officina e l'automazione lo avvia; vede solo quei file, non i dati delle app);
 {"no":"il motivo in una frase breve col Lei, con «Sir»"} quando serve qualcosa che JARVIS da qui non vede (es. «Da qui non vedo la sua posta, Sir: questa non la posso fare.»).
-Esempio: «ogni giorno alle 9 controlla gli ordini di Denim e avvisami» → {"nome":"Ordini Denim","passi":[{"fai":"dati","app":"denim","se":"nuovi"},{"fai":"avvisa","testo":"Ordini nuovi su Denim: {dettaglio}, Sir."}]}
+Esempio: «ogni giorno alle 9 controlla gli ordini di Denim e avvisami» → {"nome":"Ordini Denim","passi":[{"fai":"dati","app":"denim","se":"nuovi"},{"fai":"avvisa","testo":"Sir, ordini di Denim: {dettaglio}."}]}
 Le sue app:
 ${elenco}`;
+  const detto = frase.toLowerCase(), nominati = ((app ?? []) as any[]).filter((a) => detto.includes(String(a.nome).toLowerCase()));
+  const citata = /\b(file|foto|cartell|archivi|pdf|csv|immagin|video|audio|document)/.test(detto) || nominati.some((a) => a.tipo === "PROGRAMMA") ? null : nominati[0] ?? null;
   const messaggi: any[] = [{ role: "user", content: `«${frase}»` }];
   let costo = 0, nome = "", passi: any[] = [], programma: any = null, prove: any = null;
   for (let giro = 0; giro < 3; giro++) {
@@ -866,6 +1024,11 @@ ${elenco}`;
     await segnaConsumo(MODELLO_RAPIDO, "app_automazione", d.usage, inizio, { automazione: nome, ...(giro ? { correzione: giro } : {}) });
     if (r && typeof r.no === "string" && r.no.trim()) return { errore: r.no.trim().slice(0, 300), stato: 422, costo };
     passi = r ? passiValidi(r.passi, ids) : [];
+    // 31 dic: «quanto ho guadagnato con Cassa» sono dati di un'app: un programma non li vede (e costruirlo costa cento volte tanto)
+    if (citata && (typeof r?.programma === "string" && r.programma.trim() || passi.some((x) => x.fai === "programma"))) {
+      messaggi.push({ role: "assistant", content: testo }, { role: "user", content: `Un programma non vede i dati di «${citata.nome}»: usa i passi "dati" e "chiedi". Rimanda il JSON.` });
+      passi = []; continue;
+    }
     if (r && typeof r.programma === "string" && r.programma.trim() && !passi.length) {
       // serve un programma: lo costruisce l'officina (come CREA, con le sue prove) e l'automazione lo avvia
       const pnome = maiuscola(`programma ${nome.toLowerCase()}`).slice(0, 60), pid = await idLibero(idDi(pnome));
@@ -874,7 +1037,7 @@ ${elenco}`;
         pct: 0, passo: "Capisco", dove: "Archivio", lingua: "Python" }).select("*").single();
       if (error) { console.error("jarvis-app programma", error.message); return { errore: "il database non ha salvato il programma", stato: 500, costo }; }
       EdgeRuntime.waitUntil(costruisci(pid, pnome, "PROGRAMMA", desc));
-      programma = p;
+      programma = p; prove = null;                        // le prove di un tentativo di prima non c'entrano: la prova la fa il programma
       passi = [{ fai: "programma", app: pid }];
       break;
     }
@@ -918,7 +1081,7 @@ function riga(x: unknown): string {
 /// Il mondo di un giro: quello vero (legge i dati e i siti, manda le notifiche, telefona, avvia i programmi) o quello finto delle prove.
 type Mondo = {
   dati: (app: string) => Promise<Record<string, unknown>>; sito: (url: string) => Promise<{ ok: boolean; motivo: string; testo: string }>;
-  chiedi: (a: any, domanda: string, contesto: string) => Promise<{ risposta: string; costo: number }>; avvisa: (t: string) => Promise<unknown>;
+  chiedi: (a: any, domanda: string, contesto: string, letti: Record<string, any>) => Promise<{ risposta: string; costo: number; no?: string }>; avvisa: (t: string) => Promise<unknown>;
   chiama: (t: string) => Promise<unknown>; programma: (app: string, automazione: number) => Promise<string>;
 };
 const VERO: Mondo = {
@@ -930,13 +1093,24 @@ const VERO: Mondo = {
       return { ok: r.ok, motivo: String(r.status), testo };
     } catch (e) { return { ok: false, motivo: e instanceof Error && e.name === "TimeoutError" ? "non risponde in 15 s" : "non raggiungibile", testo: "" }; }
   },
-  chiedi: async (a, domanda, contesto) => {
-    const inizio = Date.now();
-    const { d, testo } = await chiamaModello({ model: MODELLO_RAPIDO, max_tokens: 300, thinking: { type: "disabled" },
-      system: "Sei JARVIS, l'assistente di Alessandro. Rispondi col Lei e chiamalo Sir, in una o due frasi brevi, coi numeri, solo con quello che vedi qui.",
-      messages: [{ role: "user", content: `${domanda}\n${contesto ? `\nQuello che ho letto:${contesto}` : ""}` }] }, 45_000);
-    await segnaConsumo(MODELLO_RAPIDO, "app_automazione_giro", d.usage, inizio, { automazione: a.id });
-    return { risposta: testo.trim().slice(0, 400), costo: costoDi(d.usage, MODELLO_RAPIDO) };
+  chiedi: async (a, domanda, contesto, letti) => {
+    // 31 dic: i conti sui dati di un'app li fa il codice, anche qui; un numero che non torna due volte non si manda (`no`)
+    const app = Object.keys(letti), { data: es } = app.length ? await db.from("jarvis_app").select("id, nome, descrizione, esempio").in("id", app) : { data: [] };
+    const cosa = ((es ?? []) as any[]).map((x) => `«${x.nome}» è: ${String(x.descrizione).slice(0, 400)}`).join("\n");      // i prezzi e le regole stanno lì, non nei dati
+    const piena = (id: string) => conVuoti(letti[id], ((es ?? []) as any[]).find((x) => x.id === id)?.esempio);
+    const base = app.length === 1 ? piena(app[0]) : Object.fromEntries(app.map((id) => [id.replace(/-/g, "_"), piena(id)]));
+    const messaggi: any[] = [{ role: "user", content: `${domanda}\n${cosa ? `\n${cosa}\n` : ""}${contesto ? `\nQuello che ho letto:${contesto}` : ""}` }];
+    const sistema = `Sei JARVIS, l'assistente di Alessandro. Rispondi col Lei e chiamalo Sir, in una o due frasi brevi, coi numeri, solo con quello che vedi qui.${app.length ? `\n${comeContare(formaDi(base))}` : ""}`;
+    let costo = 0;
+    const domandaA = async (m: any[]) => {
+      const inizio = Date.now(), r = await chiamaModello({ model: MODELLO_RAPIDO, max_tokens: 300, thinking: { type: "disabled" }, system: sistema, messages: m }, 45_000);
+      await segnaConsumo(MODELLO_RAPIDO, "app_automazione_giro", r.d.usage, inizio, { automazione: a.id, ...(m.length > 1 ? { conti: true } : {}) });
+      costo += costoDi(r.d.usage, MODELLO_RAPIDO); return r.testo.trim().replace(/\s+/g, " ");
+    };
+    const testo = await domandaA(messaggi);
+    if (!app.length) return { risposta: testo.slice(0, 400), costo };
+    const certa = await fraseCerta(testo.slice(0, 900), base, {}, `${domanda} ${contesto} ${cosa}`, (q) => domandaA([...messaggi, { role: "assistant", content: testo || "(vuoto)" }, { role: "user", content: q }]));
+    return certa === null ? { risposta: "", costo, no: "il conto non torna" } : { risposta: certa.slice(0, 400), costo };
   },
   avvisa: (t) => avvisa(t, ""),
   chiama: (t) => chiamaCh("automazione", aVoce(t, ""), { titolo: "JARVIS", testo: t, azione: "leggi" }, { ripiego: true }),
@@ -948,6 +1122,7 @@ type GiroAuto = { esito: string; memoria: Record<string, unknown>; costo: number
 /// andato, e al secondo di fila lui lo sa).
 async function eseguiAutomazione(a: any, m: Mondo = VERO): Promise<GiroAuto> {
   const memoria: Record<string, any> = { ...(a.memoria ?? {}) };
+  const letti: Record<string, any> = {};
   let dettaglio = "", risposta = "", costo = 0, contesto = "";
   for (const [k, p] of ((a.passi ?? []) as any[]).entries()) {
     const chiave = `p${k}`;
@@ -963,7 +1138,7 @@ async function eseguiAutomazione(a: any, m: Mondo = VERO): Promise<GiroAuto> {
         dettaglio = `${host} è cambiato`;
       } else dettaglio = ok ? `${host} risponde` : `${host} non risponde (${motivo})`;
     } else if (p.fai === "dati") {
-      const dati = await m.dati(p.app);
+      const dati = letti[p.app] = await m.dati(p.app);
       contesto += `\nI dati dell'app ${p.app}: ${JSON.stringify(dati).slice(0, 6000)}`;
       if (p.se === "nuovi") {
         const tutti = elementi(dati), imp = await Promise.all(tutti.map((x) => impronta(JSON.stringify(x))));
@@ -971,7 +1146,7 @@ async function eseguiAutomazione(a: any, m: Mondo = VERO): Promise<GiroAuto> {
         memoria[chiave] = imp;                     // 13 dic (debug): tutte (prima 1000: oltre, gli altri tornavano «nuovi» a ogni giro)
         const nuovi = prima ? tutti.filter((_, i) => !prima.has(imp[i])) : [];
         if (!nuovi.length) return { esito: prima ? "niente di nuovo" : `${tutti.length} elementi letti la prima volta`, memoria, costo };
-        dettaglio = `${nuovi.length} ${nuovi.length === 1 ? "nuovo" : "nuovi"}: ${nuovi.slice(0, 3).map(riga).join("; ")}`;
+        dettaglio = `${nuovi.length} ${nuovi.length === 1 ? "nuovo" : "nuovi"} (${nuovi.slice(0, 3).map(riga).join("; ")}${nuovi.length > 3 ? "…" : ""})`;
       } else if (p.se === "cambiati") {
         const imp = await impronta(JSON.stringify(dati)), prima = memoria[chiave];
         memoria[chiave] = imp;
@@ -979,15 +1154,18 @@ async function eseguiAutomazione(a: any, m: Mondo = VERO): Promise<GiroAuto> {
         dettaglio = "i dati sono cambiati";
       } else { const n = elementi(dati).length; dettaglio = `${n} ${n === 1 ? "elemento" : "elementi"}`; }
     } else if (p.fai === "chiedi") {
-      const r = await m.chiedi(a, p.domanda, contesto);
+      const r = await m.chiedi(a, p.domanda, contesto, letti);
       costo += r.costo; risposta = r.risposta;
+      if (r.no) return { esito: "il conto non torna", memoria, costo, guasto: true };
     } else if (p.fai === "programma") {
       const no = await m.programma(p.app, Number(a.id));
       if (no) return { esito: `il programma non parte: ${no}`, memoria, costo, guasto: true };
       return { esito: "programma avviato", memoria, costo };   // l'esito lo manda il programma a fine lavoro (avvio_fine)
     } else if (p.fai === "avvisa" || p.fai === "chiama") {
-      const t = (p.testo || (risposta ? "{risposta}" : `${a.nome}: {dettaglio}, Sir.`)).replaceAll("{dettaglio}", dettaglio || "fatto").replaceAll("{risposta}", risposta || dettaglio || "fatto").replaceAll("{nome}", a.nome)
-        .replace(/([.!?])[.,]\s*Sir\b/g, "$1").replace(/(\bSir\b[^]*?)(?:,\s*Sir)(?=[.!?]?\s*$)/, "$1").replace(/([.!?])\1+/g, "$1").slice(0, 300);
+      const forma = String(p.testo || (risposta ? "{risposta}" : `${a.nome}: {dettaglio}, Sir.`));
+      const detta = /\bSir\b/.test(forma) ? risposta.replace(/^Sir,\s*/, "").replace(/,\s*Sir(?=[.!?]?$)/, "") : risposta;        // «Sir» una volta sola, quello della frase
+      const t = forma.replaceAll("{dettaglio}", dettaglio || "fatto").replaceAll("{risposta}", detta || dettaglio || "fatto").replaceAll("{nome}", a.nome)
+        .replace(/^Sir, (?=[^]*\bSir\b)(\p{L})/u, (_, x) => x.toUpperCase()).replace(/([.!?])[.,]\s*Sir\b/g, "$1").replace(/(\bSir\b[^]*?)(?:,\s*Sir)(?=[.!?]?\s*$)/, "$1").replace(/([.!?])\1+/g, "$1").slice(0, 300);
       if (p.fai === "chiama") await m.chiama(t); else await m.avvisa(t);
       return { esito: `${p.fai === "chiama" ? "chiamato" : "avvisato"}: ${t.slice(0, 200)}`, memoria, costo };
     }
@@ -1016,7 +1194,7 @@ async function provaAutomazione(a: any): Promise<{ ok: number; tot: number; elen
       const { data } = await db.from("jarvis_app").select("nome, esempio").eq("id", p.app).maybeSingle(), x = data as any, dati = await VERO.dati(p.app);
       if (!x) male = "l'app da leggere non c'è più";
       else if (elementi(dati).length) veri[p.app] = dati;
-      else if (x.esempio && elementi(x.esempio).length) veri[p.app] = x.esempio;
+      else if (x.esempio && elementi(x.esempio).length) { veri[p.app] = x.esempio; meta = `${x.nome} è ancora vuota: provata con dati finti`; }
       else { veri[p.app] = {}; meta = `${x.nome} è ancora vuota`; }
     } else if (p.fai === "programma") {
       const { data } = await db.from("jarvis_app").select("nome, stato, versione").eq("id", p.app).maybeSingle(), x = data as any;
@@ -1033,7 +1211,7 @@ async function provaAutomazione(a: any): Promise<{ ok: number; tot: number; elen
     sito: async (u) => { const p = passi.find((x) => x.url === u); return p?.se === "giu" ? (novita ? { ok: false, motivo: "503", testo: "" } : { ok: true, motivo: "200", testo: "" })
       : p?.se === "cambiato" ? { ok: true, motivo: "200", testo: `${siti[u]?.testo ?? ""}${novita ? " novità" : ""}` } : siti[u] ?? { ok: true, motivo: "200", testo: "" }; },
     dati: async (app) => conNovita(veri[app] ?? {}, novita),
-    chiedi: async (x, d, c) => { if (chiesto) return { risposta: chiesto, costo: 0 }; const z = await VERO.chiedi(x, d, c); chiesto = z.risposta; costo += z.costo; return z; },
+    chiedi: async (x, d, c, l) => { if (chiesto) return { risposta: chiesto, costo: 0 }; const z = await VERO.chiedi(x, d, c, l); chiesto = z.risposta; costo += z.costo; return z; },
     avvisa: async (t) => { mandati.push(t); }, chiama: async (t) => { mandati.push(t); }, programma: async () => "",
   };
   const conSe = passi.some((p) => p.se), soloProgramma = passi.some((p) => p.fai === "programma");
@@ -1044,7 +1222,8 @@ async function provaAutomazione(a: any): Promise<{ ok: number; tot: number; elen
       const due_ = conSe ? await eseguiAutomazione({ ...a, memoria: uno.memoria }, finto) : uno;
       notifica = mandati[0] ?? "";
       const vuota = passi.some((p) => p.fai === "dati" && p.se && !elementi(veri[p.app]).length);
-      const storto = !notifica ? "con una novità non arriva niente" : /[{}]|undefined|null|NaN/.test(notifica) ? `la notifica è scritta male («${notifica.slice(0, 80)}»)` : !/\bSir\b/.test(notifica) ? "la notifica non dice «Sir»" : notifica.length < 8 ? "la notifica è vuota" : "";
+      const guasto = [due_, uno].find((x) => x.guasto)?.esito;
+      const storto = !notifica ? guasto ?? "con una novità non arriva niente" : /[{}]|undefined|null|NaN/.test(notifica) ? `la notifica è scritta male («${notifica.slice(0, 80)}»)` : !/\bSir\b/.test(notifica) ? "la notifica non dice «Sir»" : notifica.length < 8 ? "la notifica è vuota" : "";
       if (vuota && !notifica) segna("AVVISO", true, "", "si prova davvero al primo dato");
       else segna("AVVISO", !storto, storto);
       if (conSe) { mandati = []; novita = passi.some((p) => p.se === "giu") ? 0 : 1; await eseguiAutomazione({ ...a, memoria: due_.memoria }, finto); segna("SILENZIO", !mandati.length, "avvisa anche quando non c'è niente di nuovo"); }
@@ -1495,14 +1674,14 @@ async function servi(req: Request): Promise<Response> {
 //   jarvis_prove: una riga per corsa (una macchina). provato < giro: c'è un file da provare; provato = giro: si sta correggendo.
 //   { azione: "stato", id } → { app }                    com'è adesso (fase, passo, prove, lavora): l'app lo rilegge mentre lavora; gratis
 //   { azione: "prova", id } → { lavora }                 rifà le prove alla versione in uso; niente modello (minuti di GitHub)
-//   { azione: "correggi", id } → { lavora }              prova la versione in uso e corregge quello che non passa (circa 0,05 $ a correzione)
+//   { azione: "correggi", id } → { lavora }              prova la versione in uso e corregge quello che non passa (circa 0,02 $ a correzione)
 //   { azione: "auto_prova", id } → { prove, notifica }   il giro di prova di un'automazione: niente notifiche vere, niente memoria
 //   prova_inizio · prova_prossima · prova_esito · prova_guasto: la macchina, con la chiave della sua corsa
 // L'interruttore è in jarvis_cache, «workshop_prove»: {"accese": false} torna alla strada di prima (una chiamata e via) senza pubblicare
 // niente; con "solo": "prova-" resta acceso per i progetti che cominciano così (per provarlo dal vero senza toccare i suoi).
 type Lavoro = "crea" | "modifica" | "riprova" | "correggi";
 type Prova = { n: string; ok: boolean; detto?: string; tecnico?: string; parziale?: string; guasto?: boolean; passo?: number; valori?: Record<string, unknown> };
-type Scheda = { campi?: string[]; tasti?: string[]; numeri?: string[]; cartella?: string; campioni?: any[]; prove: any[] };
+type Scheda = { campi?: string[]; tasti?: string[]; numeri?: string[]; liste?: string[]; cartella?: string; campioni?: any[]; prove: any[] };
 const LIMITI: Record<Lavoro, { correzioni: number; costo: number; secondi: number }> = {
   crea: { correzioni: 3, costo: 0.40, secondi: 360 }, correggi: { correzioni: 3, costo: 0.40, secondi: 360 },
   modifica: { correzioni: 2, costo: 0.25, secondi: 300 }, riprova: { correzioni: 0, costo: 0, secondi: 300 } };
@@ -1529,13 +1708,13 @@ async function chiedi(app: string, esito: string, corpo: Record<string, unknown>
 const SCHEDA_PAGINA = `Sei il collaudatore dell'officina di JARVIS. Prima che l'app venga scritta, dalla richiesta di Alessandro scrivi le prove che deve passare: quelle che farebbe lui col dito.
 Le esegue una macchina su un telefono: apre l'app da vuota, scrive, tocca, guarda. Chi scrive l'app riceve i nomi degli elementi e «cosa», non i valori.
 Rispondi SOLO con JSON: {"campi":[…],"tasti":[…],"numeri":[…],"prove":[{"n":"…","cosa":"…","valori":{…},"passi":[…]}]}
-- campi, tasti, numeri: i nomi degli elementi (una parola minuscola senza accenti): dove si scrive o si sceglie, cosa si tocca, i numeri calcolati. Una riga di una lista si chiama sempre «riga».
+- campi, tasti, numeri: i nomi degli elementi (una parola minuscola senza accenti): dove si scrive o si sceglie, cosa si tocca, i numeri calcolati. Tasti che fanno cose diverse hanno nomi diversi. Una riga di una lista si chiama «riga»; con due liste l'altra ha il suo nome, scritto in "liste":["prodotto"], e i suoi passi dicono "di":"prodotto".
 - prove: da 3 a 6, le cose che contano di più nella richiesta. "n": due, tre o quattro parole («Somma due lotti»). "cosa": che cosa deve succedere, in una frase, senza i valori.
 - valori: i numeri della prova con i loro limiti, {"p":{"v":10,"da":2,"a":40}}: cambiano da soli a ogni giro. Nei passi si scrivono $p, anche nei conti: "$p*$z".
-- passi, in ordine; ogni prova parte dall'app vuota:
+- passi, in ordine; ogni prova parte dall'app vuota e si crea da sola quello che le serve (in un negozio: prima mette il prodotto in catalogo col suo prezzo, poi lo compra, e il totale è un conto):
   {"fa":"scrivi","in":"nome","v":"Lotto A"}  scrive in un campo (una data: "oggi", "domani", "fra 3 giorni")
   {"fa":"scegli","in":"categoria","v":"Casa"}  sceglie una voce di un menù o di un gruppo di tasti
-  {"fa":"tocca","su":"aggiungi"}  tocca un tasto; dentro una riga: {"fa":"tocca","su":"elimina","riga":"Lotto A"}
+  {"fa":"tocca","su":"aggiungi"}  tocca un tasto; dentro una riga: {"fa":"tocca","su":"elimina","riga":"Lotto A"}; di un'altra lista: {"fa":"tocca","su":"compra","riga":"Stampa A","di":"prodotto"}
   {"fa":"righe","n":1}  quante righe si vedono
   {"fa":"vedi","testo":"Lotto A"}  si legge a schermo; {"fa":"nonvedi","testo":"Lotto A"} il contrario
   {"fa":"numero","in":"totale","v":"$p*$z"}  quanto dice un numero calcolato
@@ -1568,10 +1747,12 @@ Prova solo quello che la richiesta dice. Se il lavoro ha bisogno di internet o d
 const nomeProva = (v: unknown) => String(v ?? "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9_-]+/g, "-").replace(/^-+|-+$/g, "").slice(0, 24);
 const CONTO_PROVA = /^[\d\s.,+\-*/()×÷$a-z_]+$/i, GUARDA = new Set(["righe", "vedi", "nonvedi", "numero", "chiamato", "riapri"]);
 /// Un passo di una prova, pulito (null: non è un passo che la macchina sa fare, e la prova si butta).
-function passoProva(p: any, valori: Record<string, unknown>, nomi: { campi: Set<string>; tasti: Set<string>; numeri: Set<string> }): any {
+function passoProva(p: any, valori: Record<string, unknown>, nomi: { campi: Set<string>; tasti: Set<string>; numeri: Set<string>; liste: Set<string> }): any {
   const fa = String(p?.fa ?? ""), noti = (t: unknown) => [...String(t ?? "").matchAll(/\$([a-zA-Z_]\w*)/g)].every((m) => m[1] in valori);
   const conto = (t: unknown) => CONTO_PROVA.test(String(t ?? "")) && noti(t) && !/[a-z_]/i.test(String(t).replace(/\$[a-zA-Z_]\w*/g, ""));
-  const riga = p?.riga === undefined || p?.riga === null || p?.riga === "" ? {} : { riga: typeof p.riga === "number" ? p.riga : String(p.riga).slice(0, 80) };
+  const altra = nomeProva(p?.di), di = altra && altra !== "riga" ? { di: altra } : {};           // la lista, se non è quella principale
+  const riga = p?.riga === undefined || p?.riga === null || p?.riga === "" ? {} : { riga: typeof p.riga === "number" ? p.riga : String(p.riga).slice(0, 80), ...di };
+  if (di.di && (fa === "righe" || "riga" in riga)) nomi.liste.add(di.di);
   if (fa === "scrivi" || fa === "scegli") {
     const c = nomeProva(p.in);
     if (!c || p.v === undefined || p.v === null || !noti(p.v)) return null;
@@ -1579,7 +1760,7 @@ function passoProva(p: any, valori: Record<string, unknown>, nomi: { campi: Set<
   }
   if (fa === "tocca") { const c = nomeProva(p.su ?? p.in); if (!c) return null; nomi.tasti.add(c); return { fa, su: c, ...riga }; }
   if (fa === "vedi" || fa === "nonvedi") { const t = String(p.testo ?? p.v ?? "").trim(); return t && noti(t) ? { fa, testo: t.slice(0, 160) } : null; }
-  if (fa === "righe") return conto(p.n ?? p.v) ? { fa, n: String(p.n ?? p.v) } : null;
+  if (fa === "righe") return conto(p.n ?? p.v) ? { fa, n: String(p.n ?? p.v), ...di } : null;
   if (fa === "numero") { const c = nomeProva(p.in); if (!c || !conto(p.v)) return null; nomi.numeri.add(c); return { fa, in: c, v: String(p.v).slice(0, 120) }; }
   if (fa === "riapri") return { fa };
   if (fa === "chiamato") return ["excel", "promemoria", "scansiona", "web"].includes(p.cosa) ? { fa, cosa: p.cosa, ...(p.righe !== undefined && conto(p.righe) ? { righe: String(p.righe) } : {}) } : null;
@@ -1600,8 +1781,8 @@ function schedaValida(tipo: string, x: any): Scheda {
     }
     return { cartella: testo(x?.cartella, 60), campioni: campioni(x?.campioni), prove };
   }
-  const nomi = { campi: new Set<string>(), tasti: new Set<string>(), numeri: new Set<string>() };
-  for (const k of ["campi", "tasti", "numeri"] as const) for (const v of lista(x?.[k]).slice(0, 24)) { const n = nomeProva(v); if (n && n !== "riga") nomi[k].add(n); }
+  const nomi = { campi: new Set<string>(), tasti: new Set<string>(), numeri: new Set<string>(), liste: new Set<string>() };
+  for (const k of ["campi", "tasti", "numeri", "liste"] as const) for (const v of lista(x?.[k]).slice(0, 24)) { const n = nomeProva(v); if (n && n !== "riga") nomi[k].add(n); }
   for (const t of lista(x?.prove).slice(0, 8)) {
     const n = testo(t?.n, 40), valori: Record<string, unknown> = {};
     for (const [k, v] of Object.entries((t?.valori ?? {}) as Record<string, any>).slice(0, 10)) if (/^[a-z]\w{0,11}$/i.test(k)) valori[k] = v && typeof v === "object" ? { v: v.v, da: v.da, a: v.a } : { v };
@@ -1610,7 +1791,7 @@ function schedaValida(tipo: string, x: any): Scheda {
     for (const p of lista(t?.passi).slice(0, 40)) { const q = passoProva(p, valori, nomi); if (!q) { buona = false; break; } passi.push(q); }
     if (buona && passi.some((p) => GUARDA.has(p.fa))) prove.push({ n, cosa: testo(t.cosa, 240), valori, passi });
   }
-  return { campi: [...nomi.campi], tasti: [...nomi.tasti], numeri: [...nomi.numeri], prove: prove.slice(0, 7) };
+  return { campi: [...nomi.campi], tasti: [...nomi.tasti], numeri: [...nomi.numeri], ...(nomi.liste.size ? { liste: [...nomi.liste] } : {}), prove: prove.slice(0, 7) };
 }
 const letturaDi = (tipo: string) => tipo === "SITO" || tipo === "PORTFOLIO";
 const sistemaScheda = (tipo: string) => tipo === "PROGRAMMA" ? SCHEDA_PROGRAMMA : SCHEDA_PAGINA + (letturaDi(tipo) ? SCHEDA_LETTURA : "");
@@ -1660,7 +1841,7 @@ function testoProve(tipo: string, s: Scheda | null | undefined): string {
   const gruppi: [string, string[] | undefined][] = [["campi (sull'input, select o textarea)", s.campi], ["tasti (sul tasto)", s.tasti], ["numeri (sull'elemento che contiene solo quel numero)", s.numeri]];
   const nomi = gruppi.filter(([, v]) => v?.length).map(([k, v]) => `- ${k}: ${v!.join(", ")}`).join("\n");
   if (!nomi && !cosa) return "";
-  return `\nPrima di consegnarla un collaudatore la prova sul telefono: trova gli elementi con l'attributo data-prova, scritto uguale.\n${nomi}${letturaDi(tipo) ? "" : `\n- ogni riga di una lista: data-prova="riga" sul suo contenitore; i tasti della riga stanno dentro.`}${cosa ? `\nCosa prova, sempre partendo da vuota:\n${cosa}` : ""}`;
+  return `\nPrima di consegnarla un collaudatore la prova sul telefono: trova gli elementi con l'attributo data-prova, scritto uguale.\n${nomi}${letturaDi(tipo) ? "" : `\n- ogni riga di una lista: data-prova="riga" sul suo contenitore; i tasti della riga stanno dentro.${s.liste?.length ? ` Le righe di un'altra lista hanno il suo nome: ${s.liste.map((x) => `data-prova="${x}"`).join(", ")}.` : ""}`}${cosa ? `\nCosa prova, sempre partendo da vuota:\n${cosa}` : ""}`;
 }
 
 // ── la corsa: una macchina di GitHub per tutti i giri di un progetto ──
@@ -1785,8 +1966,8 @@ async function decidi(id: string, giro: number, grezzo: any, lavoroDetto: Lavoro
 /// I passi di una prova detti in parole (per chi corregge).
 function passiInParole(t: any, valori: Record<string, unknown> | undefined, finoA: number | undefined): string {
   const v = (x: unknown) => String(x ?? "").replace(/\$([a-zA-Z_]\w*)/g, (_, k) => String((valori ?? {})[k] ?? `$${k}`));
-  return ((t?.passi ?? []) as any[]).slice(0, finoA ?? 40).map((p) => p.fa === "scrivi" || p.fa === "scegli" ? `${p.fa} «${v(p.v)}» in ${p.in}` : p.fa === "tocca" ? `tocca ${p.su}${p.riga ? ` nella riga «${v(p.riga)}»` : ""}`
-    : p.fa === "numero" ? `${p.in} deve dire ${v(p.v)}` : p.fa === "righe" ? `le righe devono essere ${v(p.n)}` : p.fa === "vedi" ? `si deve leggere «${v(p.testo)}»` : p.fa === "nonvedi" ? `non si deve leggere «${v(p.testo)}»`
+  return ((t?.passi ?? []) as any[]).slice(0, finoA ?? 40).map((p) => p.fa === "scrivi" || p.fa === "scegli" ? `${p.fa} «${v(p.v)}» in ${p.in}` : p.fa === "tocca" ? `tocca ${p.su}${p.riga ? ` nella riga «${v(p.riga)}»${p.di ? ` di ${p.di}` : ""}` : ""}`
+    : p.fa === "numero" ? `${p.in} deve dire ${v(p.v)}` : p.fa === "righe" ? `le righe${p.di ? ` di ${p.di}` : ""} devono essere ${v(p.n)}` : p.fa === "vedi" ? `si deve leggere «${v(p.testo)}»` : p.fa === "nonvedi" ? `non si deve leggere «${v(p.testo)}»`
     : p.fa === "chiamato" ? `deve partire ${p.cosa}` : p.fa).join(" → ");
 }
 function erroriInParole(no: Prova[], scheda: Scheda | null): string {
@@ -1796,15 +1977,27 @@ function erroriInParole(no: Prova[], scheda: Scheda | null): string {
   }).join("\n");
 }
 const PEZZI = `Rispondi così, senza altro testo:
-FATTO: in poche parole cosa è cambiato (es. fondo chiaro, tasti rossi)
+FATTO: cosa è cambiato, al massimo dieci parole (es. fondo chiaro, tasti rossi)
 <<<<<<< TROVA
 righe esatte del file
 =======
 righe nuove
 >>>>>>> FINE
 Un blocco per ogni pezzo da cambiare. TROVA è copiato carattere per carattere dal file, a righe intere, abbastanza lungo da comparire una volta sola; per aggiungere, ripeti la riga vicina anche nelle righe nuove.`;
-/// I blocchi TROVA / FINE di una risposta (riga per riga: dentro può esserci qualunque codice).
-function pezziDa(testo: string): { fatto: string; pezzi: { trova: string; sostituisci: string }[] } {
+/// «mail, telefono» → le cose che mancano, una per una (le virgole fra parentesi non dividono).
+const mancaDa = (t: string) => t.split(/\s*[,;]\s*(?![^()]*\))/).map((x) => x.trim().toLowerCase().replace(/[.\s]+$/, "").slice(0, 60)).filter((x) => x && !/^(niente|nulla|nessun[oa]?|-)$/.test(x)).slice(0, 6);
+/// La prima riga del file «<!-- MANCA: mail -->» (quello che serve e che lui non ha detto): si legge e si toglie dal file.
+function togliManca(codice: string): { codice: string; manca: string[] } {
+  const m = /<!--\s*MANCA:\s*([^<>]{0,240}?)\s*-->\s*/i.exec(codice.slice(0, 900));
+  return m ? { codice: codice.replace(m[0], ""), manca: mancaDa(m[1]) } : { codice, manca: [] };
+}
+/// «FATTO: …» com'è detto a lui: la prima frase, virgolette nostre, e se è lunga si ferma a una parola intera.
+function fattoDa(t: string): string {
+  const x = t.trim().replace(/"([^"]*)"/g, "«$1»").split(/(?<=[^\d.][.!?])\s+(?=\p{Lu})/u)[0].replace(/[.!…\s]+$/u, "");
+  return x.length <= 140 ? x : x.slice(0, 140).replace(/[\s,;:(«]+\S*$/u, "").replace(/\([^)]*$/, "").trim();
+}
+/// I blocchi TROVA / FINE di una risposta (riga per riga: dentro può esserci qualunque codice). `manca`: la riga MANCA, se c'è.
+function pezziDa(testo: string): { fatto: string; manca: string[] | null; pezzi: { trova: string; sostituisci: string }[] } {
   const pezzi: { trova: string; sostituisci: string }[] = [];
   let dove = 0, a: string[] = [], b: string[] = [];
   for (const r of testo.split("\n")) {
@@ -1813,7 +2006,8 @@ function pezziDa(testo: string): { fatto: string; pezzi: { trova: string; sostit
     else if (dove === 2 && /^>{6,}\s*FINE\s*$/.test(r)) { pezzi.push({ trova: a.join("\n"), sostituisci: b.join("\n") }); dove = 0; }
     else if (dove === 1) a.push(r); else if (dove === 2) b.push(r);
   }
-  return { fatto: (/^\s*FATTO:\s*(.+)$/m.exec(testo)?.[1] ?? "").trim().replace(/[.!…\s]+$/u, "").slice(0, 200), pezzi };
+  const testa = testo.split(/^<{6,}/m)[0], m = /^\s*MANCA:\s*(.+)$/m.exec(testa)?.[1];
+  return { fatto: fattoDa(/^\s*FATTO:\s*(.+)$/m.exec(testo)?.[1] ?? ""), manca: m === undefined ? null : mancaDa(m), pezzi };
 }
 /// Mette i pezzi nel file. Se un TROVA non è uguale uguale, si cerca riga per riga senza guardare gli spazi ai lati (una volta sola).
 function applicaPezzi(codice: string, pezzi: { trova: string; sostituisci: string }[]): { codice: string; mancano: string[] } {
@@ -1835,24 +2029,24 @@ function applicaPezzi(codice: string, pezzi: { trova: string; sostituisci: strin
 /// Quanti token può ancora scrivere il modello con questi dollari, tolto quello che costa leggere la domanda.
 const tokenPer = (dollari: number, lettere: number) => { const [pin, , pout] = prezzoDi(MODELLO); return Math.floor((dollari - lettere / 3 * pin / 1e6) * 1e6 / pout); };
 /// Una richiesta di pezzi al modello, e una seconda se qualcuno non si trova o il file si rompe. `nuovo` vuoto: non ci è riuscito.
-async function pezziNuovi(app: string, esito: string, tipo: string, sistema: string, domanda: string, codice: string, ms: number, resta: number, altro: Record<string, unknown> = {}): Promise<{ nuovo: string; fatto: string; costo: number }> {
+async function pezziNuovi(app: string, esito: string, tipo: string, sistema: string, domanda: string, codice: string, ms: number, resta: number, altro: Record<string, unknown> = {}): Promise<{ nuovo: string; fatto: string; manca: string[] | null; costo: number }> {
   const messaggi: any[] = [{ role: "user", content: domanda }], inizio = Date.now();
-  let costo = 0, fatto = "";
+  let costo = 0, fatto = "", manca: string[] | null = null;
   for (let k = 0; k < 2; k++) {
     const uscita = tokenPer(resta - costo, sistema.length + messaggi.reduce((n, m) => n + m.content.length, 0)), tempo = ms - (Date.now() - inizio);
     if (k && (uscita < 1500 || tempo < 20_000)) break;                  // la seconda volta solo se ci sta, nel costo e nel tempo
     const r = await chiedi(app, esito, { model: MODELLO, max_tokens: Math.max(1500, Math.min(12_000, uscita)), output_config: { effort: "low" }, system: sistema, messages: messaggi }, tempo, altro);
     costo += r.costo;
-    const { fatto: f, pezzi } = pezziDa(r.testo);
-    fatto = f || fatto;
+    const { fatto: f, manca: m, pezzi } = pezziDa(r.testo);
+    fatto = f || fatto; manca = m ?? manca;
     if (r.troncato) break;
     const p = applicaPezzi(codice, pezzi);
-    if (pezzi.length && !p.mancano.length && p.codice !== codice && intero(tipo, p.codice)) return { nuovo: p.codice, fatto, costo };
+    if (pezzi.length && !p.mancano.length && p.codice !== codice && intero(tipo, p.codice)) { const t = togliManca(p.codice); return { nuovo: t.codice, fatto, manca: manca ?? (t.manca.length ? t.manca : null), costo }; }
     messaggi.push({ role: "assistant", content: r.testo || "(vuoto)" }, { role: "user", content: !pezzi.length ? "Rispondi solo coi blocchi TROVA e FINE, come detto."
       : p.mancano.length ? `Questi TROVA non sono nel file o ci sono più volte: ${JSON.stringify(p.mancano)}. Rimanda TUTTI i blocchi, coi TROVA copiati esatti e unici.`
       : "Così il file non cambia o si rompe a metà: rimanda TUTTI i blocchi, col file che resta intero." });
   }
-  return { nuovo: "", fatto, costo };
+  return { nuovo: "", fatto, manca, costo };
 }
 const intero = (tipo: string, codice: string) => tipo === "PROGRAMMA" ? /def\s+main\s*\(/.test(codice) : /<\/html>\s*$/i.test(codice);
 
@@ -1872,7 +2066,7 @@ Le regole del file:
 ${regole(tipo, cartelle)}${testoProve(tipo, scheda)}
 ${PEZZI}`;
     const r = await pezziNuovi(c.app, "app_correzione", tipo, sistema, `Il file (${tipo}, «${(a as any).nome}»):\n${codice}\n\nNon passano:\n${erroriInParole(daSistemare(g.elenco, c.base), scheda)}`, codice, ms, LIMITI[c.lavoro as Lavoro].costo - Number(c.costo), c.lavoro === "crea" ? {} : { modifica: true });
-    await db.from("jarvis_prove").update({ costo: Number(c.costo) + r.costo }).eq("id", id);
+    await db.from("jarvis_prove").update({ costo: Number(c.costo) + r.costo, ...(r.manca?.length ? { manca: [...new Set([...((c.manca ?? []) as string[]), ...r.manca])].slice(0, 6) } : {}) }).eq("id", id);
     if (!r.nuovo) return await chiudiCorsa(id, "non sono riuscito a correggerla");
     await segnaPasso(c.app, c.lavoro, id, "prova", "Prova", Math.min(98, 92 + 2 * (c.giri as any[]).length), proveScritte(c, (c.giri as any[]).at(-1), secondiDa((a as any).inizio ?? c.creata), Number(c.costo) + r.costo));
     await consegna(id, Number(c.giro) + 1, r.nuovo);
@@ -1932,13 +2126,18 @@ async function finisciCrea(a: any, c: any, motivo: string) {
   if (a.tipo === "PROGRAMMA" && !tutte) await fermaAutomazioni(a.id, `${a.nome} ${g ? "non passa tutte le prove" : "è da provare"}`);
   await dilloFine(a, fraseFine(a.nome, prove, fase, motivo));
 }
+/// « Quello che mi manca: mail e telefono. Me lo dica e lo metto.» (da cinque cose in su ne dice tre: l'elenco intero sta in PROVE).
+function fraseManca(v: unknown): string {
+  const m = (Array.isArray(v) ? v : []) as string[];
+  return m.length ? ` Quello che mi manca: ${m.length > 4 ? `${m.slice(0, 3).join(", ")} e altre ${m.length - 3} cose` : elenca(m)}. Me lo dica e lo metto.` : "";
+}
 /// Com'è andata, detto da JARVIS (nella notifica e al telefono).
 function fraseFine(nome: string, p: any, fase: string, motivo: string): string {
-  const manca = Array.isArray(p.manca) && p.manca.length ? ` Mi ${p.manca.length === 1 ? "manca" : "mancano"} ${elenca(p.manca)}: me li dica e ${p.manca.length === 1 ? "lo metto" : "li metto"}.` : "";
+  const manca = fraseManca(p.manca);
   if (fase === "daprovare") return `${nome} è scritta ma non l'ho provata, Sir: ${motivo || "GitHub è fermo"}. Si apre lo stesso.`;
   if (fase === "pronta") return `Pronta: ${nome}. ${p.tot} prove su ${p.tot}.${manca || " La apro, Sir?"}`;
   const no = ((p.elenco ?? []) as Prova[]).filter((e) => !e.ok);
-  return `Non finita: ${nome}. ${proveSu(p)}, non ${no.length === 1 ? "va" : "vanno"} ${elenca(no.slice(0, 2).map((e) => `«${e.n}»`))}${no.length > 2 ? ` e altre ${no.length - 2}` : ""}. Si apre lo stesso, Sir.`;
+  return `Non finita: ${nome}. ${proveSu(p)}, non ${no.length === 1 ? "va" : "vanno"} ${no.length > 3 ? `«${no[0].n}», «${no[1].n}» e altre ${no.length - 2}` : elenca(no.map((e) => `«${e.n}»`))}. Si apre lo stesso, Sir.`;
 }
 const proveSu = (p: any) => `${p.ok} ${p.ok === 1 ? "prova" : "prove"} su ${p.tot}`;
 const elenca = (v: string[]) => v.length < 2 ? v.join("") : `${v.slice(0, -1).join(", ")} e ${v[v.length - 1]}`;
@@ -1965,7 +2164,8 @@ async function finisciModifica(a: any, c: any, motivo: string) {
     const versione = await versioneNuova(a.id, codice, nota, costo, prove);
     Object.assign(riga, { versione, scheda: c.scheda }, g ? com(prove, tutte) : { stato: "parziale", fase: "daprovare", passo: "Da provare", prove });
     risposta = { versione, prove, fatto: String(lavoro === "correggi" ? `sistemato ${elenca(sistemate.map((x) => `«${x}»`))}` : c.fatto || "fatto"), costo };
-    frase = !g ? `${a.nome} è cambiata ma non l'ho provata, Sir: ${motivo || "GitHub è fermo"}.` : `${a.nome}: ${risposta.fatto}. ${proveSu(prove)}. La apro, Sir?`;
+    const nuove = lavoro === "correggi" ? ((prove.manca ?? []) as string[]).filter((x) => !((a.prove?.manca ?? []) as string[]).includes(x)) : [];   // un dato finto tolto: adesso serve quello vero
+    frase = !g ? `${a.nome} è cambiata ma non l'ho provata, Sir: ${motivo || "GitHub è fermo"}.` : `${a.nome}: ${risposta.fatto}. ${proveSu(prove)}.${fraseManca(nuove) || " La apro, Sir?"}`;
   } else {
     // rompe qualcosa che prima andava: resta la versione di prima; quella nuova si tiene fra le VERSIONI, non in uso
     const numero = await versioneNuova(a.id, codice, String(c.richiesta ?? ""), costo, prove);

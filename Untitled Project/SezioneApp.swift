@@ -192,7 +192,7 @@ final class OfficinaApp: ObservableObject {
     }
 
     /// 15.0 (13) · un'automazione dalla frase: l'orario e i passi li capisce la funzione (modello veloce, circa 0,001 $; se serve un
-    /// programma, lo costruisce: circa 0,05 $). Nil + motivo: la frase di JARVIS quando non si può fare.
+    /// programma, lo costruisce: circa 0,04 $). Nil + motivo: la frase di JARVIS quando non si può fare.
     func creaAutomazione(_ frase: String, nome: String) async -> (automazione: AutomazioneApp?, detta: String, prima: String, costo: Double, programma: String?, motivo: String?) {
         guard let o = await chiamaApp(["azione": "crea", "descrizione": frase, "tipo": "AUTOMAZIONE", "nome": nome], attesa: 120) else {
             return (nil, "", "", 0, nil, nil)
@@ -426,12 +426,12 @@ enum CapisciApp {
         return (ti, maiuscola(p0))
     }
 
-    /// La stima a creazione (col kit di JARVIS), come il mockup. 30 dic: con le prove scritte dalla sua richiesta e, quando serve, le
-    /// correzioni; oltre `massimo` JARVIS si ferma e tiene il giro migliore.
-    static let costo: [String: Double] = ["SITO": 0.12, "NEGOZIO": 0.17, "PORTFOLIO": 0.11, "APP": 0.11, "PROGRAMMA": 0.08, "AUTOMAZIONE": 0.002]
+    /// La stima a creazione (col kit di JARVIS), come il mockup: i costi veri misurati il 31 dic, con le prove scritte dalla sua richiesta e,
+    /// quando serve, le correzioni; oltre `massimo` JARVIS si ferma e tiene il giro migliore.
+    static let costo: [String: Double] = ["SITO": 0.07, "NEGOZIO": 0.16, "PORTFOLIO": 0.07, "APP": 0.08, "PROGRAMMA": 0.04, "AUTOMAZIONE": 0.001]
     static let massimo = 0.40
     /// La stima di una modifica o di una correzione (con le prove).
-    static let ritocco = 0.05
+    static let ritocco = 0.03
 
     /// Un lavoro lungo (lo fa stanotte): «completo», «gestionale», tante pagine, login, pagamenti, o una descrizione lunga.
     static func lungo(_ d: String) -> Bool {
@@ -1025,7 +1025,7 @@ struct VistaApp: View {
         }
         let c = CapisciApp.capisci(d, scelto: campo && tipoMano ? tipo : "")
         // 30 dic: la stima e il massimo (oltre, JARVIS smette di correggere e tiene il giro migliore)
-        let ti = c.tipo, costo = "stima \(dollariApp(CapisciApp.costo[ti] ?? 0.11)), massimo \(dollariApp(CapisciApp.massimo))"
+        let ti = c.tipo, costo = "stima \(dollariApp(CapisciApp.costo[ti] ?? 0.08)), massimo \(dollariApp(CapisciApp.massimo))"
         // un nome già usato non si ripete: «Lavori» c'è già → «Sito lavori»
         let usati = Set(progetti.map { $0.nome.lowercased() } + officina.automazioni.map { $0.nome.lowercased() })
         var nome = c.nome
@@ -1051,7 +1051,7 @@ struct VistaApp: View {
                 dice(spenta, costo: dollariApp(r.costo))
                 Suoni.errore()
             } else if let pr = r.programma {
-                dice("Fatta, Sir: per questa scrivo il programma «\(pr)» (circa \(dollariApp(CapisciApp.costo["PROGRAMMA"] ?? 0.08))); parte \(r.detta), la prima volta \(r.prima).",
+                dice("Fatta, Sir: per questa scrivo il programma «\(pr)» (circa \(dollariApp(CapisciApp.costo["PROGRAMMA"] ?? 0.04))); parte \(r.detta), la prima volta \(r.prima).",
                      costo: dollariApp(r.costo))
                 segue = officina.progetti.first(where: { $0.nome == pr })?.id
             } else {
@@ -1571,7 +1571,7 @@ struct VistaApp: View {
         .solo { !OfficinaApp.detti($0, fra: visibili.filter { $0.siApre }).isEmpty }
     }
 
-    /// 30 dic · «correggi Mostra» (circa 0,05 $).
+    /// 30 dic · «correggi Mostra» (circa 0,03 $).
     private var azioneCorreggi: AzioneRegia {
         AzioneRegia("correggi", "corregge quello che non passa le prove in un progetto", valore: "nome",
                     frasi: ["correggi *", "sistema *", "aggiusta *"]) { v in await riprovaAVoce(v["nome"] ?? "", correggi: true) }
