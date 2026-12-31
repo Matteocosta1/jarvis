@@ -85,3 +85,19 @@
 2092.5369 E {"ok":false,"perché":"non lo trovo","prova":"ws-tocco","tasto":"Acqua"}
 2097.8551 E {"ok":false,"prova":"ws-automazione"}
 2116.4911 E {"ok":false,"perché":"non lo trovo","prova":"ws-tocco","tasto":"PROVA"}
+2135.1333 E {"ok":false,"perché":"non lo trovo","prova":"ws-tocco","tasto":"Denim"}
+2140.3163 E {"ok":false,"prova":"ws-spenta"}
+2158.9704 E {"ok":false,"perché":"non lo trovo","prova":"ws-tocco","tasto":"Elimina Mostra"}
+2162.7031 E {"ok":false,"perché":"non lo trovo","prova":"ws-tocco","tasto":"Conferma: elimina Mostra"}
+2167.3968 E {"chiesta":false,"ok":false,"prova":"ws-elimina","tolta":false}
+2167.3984 E {"chieste":70,"errori":"-","ok":true,"prova":"ws-mai"}
+2169.1931 E {"davanti":"-","ok":false,"prova":"ws-chiuso"}
+2169.7205 I finita workshop in 542.5 s, fotogrammi 5029
+2169.7212 I prova workshop-isola
+2169.7269 E {"ok":true,"prova":"ws-racconto","scene":9}
+2172.9192 E {"davanti":"Workshop","errore":"-","ferma-ms":1423,"ms":3186,"ok":false,"presa":true,"prova":"ws-apre"}
+2173.6034 E {"ok":true,"prova":"ws-isola-permesso"}
+2173.7895 I isola del Workshop: senza gettone
+2173.8361 E {"frase":"crea un'app per i lotti in magazzino","ms":232,"ok":true,"prova":"ws-voce","risposta":"Ci lavoro, Sir: di solito un paio di minuti. Può fare altro, Le dico io quando è pronta."}
+2176.5933 E {"ok":true,"prova":"ws-isola-nata","quante":1,"stato":"ContentState(tipo: \"workshop\", esci: nil, sigla: nil, coloreSigla: nil, oraMezzo: nil, freccia: nil, via: nil, metri: nil, riga: \"Magazzino · leggo la richiesta\", inizio: nil, pausaSecondi: nil, fase: Optional(\"CAPISCO\"), segno: Optional(\"APP\"), male: Optional(false), passi: Optional([Untitled_Project.AttivitaJarvis.PassoIsola(t: \"CAPISCO\", s: \"fa\"), Untitled_Project.AttivitaJarvis.PassoIsola(t: \"PROGETTO\", s: \"\"), Untitled_Project.AttivitaJarvis.PassoIsola(t: \"CODICE\", s: \"\"), Untitled_Project.AttivitaJarvis.PassoIsola(t: \"PROVA\", s: \"\"), Untitled_Project.AttivitaJarvis.PassoIsola(t: \"PRONTA\", s: \"\")]))"}
+2191.7462 E {"chieste":"1","ok":true,"prova":"ws-guarda"}
