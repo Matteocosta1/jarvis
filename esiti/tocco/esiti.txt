@@ -5,3 +5,15 @@
 1189.9656 E {"davanti":"Workshop","errore":"-","ferma-ms":761,"ms":2468,"ok":false,"presa":true,"prova":"ws-apre"}
 1190.9288 I isola del Workshop: senza gettone
 1191.2983 E {"frase":"crea un'app per i lotti in magazzino","ms":771,"ok":true,"prova":"ws-voce","risposta":"Ci lavoro, Sir: di solito un paio di minuti. Può fare altro, Le dico io quando è pronta."}
+1222.7242 I isola del Workshop: senza gettone
+1222.7398 E {"frase":"crea un sito col listino delle serigrafie","ms":143,"ok":true,"prova":"ws-voce","risposta":"Ci lavoro, Sir: di solito un paio di minuti. Può fare altro, Le dico io quando è pronta."}
+1257.1468 E {"alta":"(16.0, 244.0, 361.0, 64.0)","bassa":"(16.0, 422.0, 361.0, 64.0)","ok":true,"prova":"ws-scorri-righe"}
+1260.2826 E {"come":"in giù da una riga","da":"200,276","fatti":-293,"ok":true,"pan":"0 1 2","prima":843,"prova":"ws-colpo","velocità":500}
+1263.6230 E {"come":"in giù da sopra una riga","da":"350,232","fatti":-466,"ok":true,"pan":"0 1 2","prima":843,"prova":"ws-colpo","velocità":500}
+1265.5960 E {"come":"in su da una riga","da":"200,576","fatti":300,"ok":true,"pan":"0 1 2","prima":543,"prova":"ws-colpo","velocità":500}
+1268.3029 E {"come":"in giù da una riga","da":"200,276","fatti":-342,"ok":true,"pan":"0 1 2","prima":843,"prova":"ws-colpo","velocità":500}
+1271.2106 E {"come":"in giù da sopra una riga","da":"350,232","fatti":-334,"ok":true,"pan":"0 1 2","prima":843,"prova":"ws-colpo","velocità":500}
+1273.4655 E {"come":"in su da una riga","da":"200,576","fatti":300,"ok":true,"pan":"0 1 2","prima":543,"prova":"ws-colpo","velocità":500}
+1276.3191 E {"come":"in giù da una riga","da":"200,276","fatti":-407,"ok":true,"pan":"0 1 2","prima":843,"prova":"ws-colpo","velocità":800}
+1279.5028 E {"come":"in giù da sopra una riga","da":"350,232","fatti":-608,"ok":true,"pan":"0 1 2","prima":843,"prova":"ws-colpo","velocità":800}
+1284.7635 E {"come":"in su da una riga","da":"200,576","fatti":300,"ok":true,"pan":"0 1 2","prima":543,"prova":"ws-colpo","velocità":800}
