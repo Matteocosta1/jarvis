@@ -51,3 +51,12 @@
 524.4322 R pagina ferma dopo in cima: 854 ms, da 0 a 0 di 607
 524.5562 I isola del Workshop: senza gettone
 524.5866 E {"frase":"crea un sito col listino delle serigrafie","ms":154,"ok":true,"prova":"ws-voce","risposta":"Ci lavoro, Sir: di solito un paio di minuti. Può fare altro, Le dico io quando è pronta."}
+558.2602 E {"ferma-ms":188,"lavoro":"e","ok":true,"passi":["Capisco","Codice","Prova","Correggo 1 di 3","Prova","Non finita"],"prova":"ws-segui","secondi":33}
+560.7455 R pagina ferma dopo in cima: 738 ms, da -118 a 0 di 739
+562.3863 E {"ok":true,"passi":["Capisco","Codice","Prova","Correggo 1 di 3","Prova","Non finita"],"presa":true,"prova":"ws-non-finita"}
+564.1320 E {"dove":"26,383 109×26","ferma-ms":309,"ok":true,"prova":"ws-tocco","tasto":"ORBITA"}
+567.3967 E {"dove":"257,383 109×26","ferma-ms":170,"ok":true,"prova":"ws-tocco","tasto":"ESPLOSO"}
+571.2233 E {"dove":"141,383 109×26","ferma-ms":197,"ok":true,"prova":"ws-tocco","tasto":"FUCINA"}
+578.8145 E {"aperta":true,"ok":true,"prova":"ws-fucina-prove"}
+580.1620 I isola del Workshop: senza gettone
+580.6992 E {"dove":"199,759 180×39","ferma-ms":206,"ok":true,"prova":"ws-tocco","tasto":"Correggi"}
