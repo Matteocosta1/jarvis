@@ -106,3 +106,24 @@
 966.3583 I isola del Workshop: senza gettone
 966.4469 E {"frase":"crea un'app per i lotti in magazzino","ms":207,"ok":true,"prova":"ws-voce","risposta":"Ci lavoro, Sir: di solito un paio di minuti. Può fare altro, Le dico io quando è pronta."}
 969.0697 E {"ok":true,"prova":"ws-isola-nata","quante":1,"stato":"ContentState(tipo: \"workshop\", esci: nil, sigla: nil, coloreSigla: nil, oraMezzo: nil, freccia: nil, via: nil, metri: nil, riga: \"Magazzino · leggo la richiesta\", inizio: nil, pausaSecondi: nil, fase: Optional(\"CAPISCO\"), segno: Optional(\"APP\"), male: Optional(false), passi: Optional([Untitled_Project.AttivitaJarvis.PassoIsola(t: \"CAPISCO\", s: \"fa\"), Untitled_Project.AttivitaJarvis.PassoIsola(t: \"PROGETTO\", s: \"\"), Untitled_Project.AttivitaJarvis.PassoIsola(t: \"CODICE\", s: \"\"), Untitled_Project.AttivitaJarvis.PassoIsola(t: \"PROVA\", s: \"\"), Untitled_Project.AttivitaJarvis.PassoIsola(t: \"PRONTA\", s: \"\")]))"}
+979.5617 E {"chieste":"1","ok":true,"prova":"ws-guarda"}
+1001.4201 E {"ok":true,"prova":"ws-isola-fine","stato":"nessuna"}
+1001.9086 I isola del Workshop: senza gettone
+1001.9343 E {"frase":"prova magazzino","ms":139,"ok":true,"prova":"ws-voce","risposta":"Provo Magazzino, Sir."}
+1003.0378 E {"gettone":"[:]","ok":true,"prova":"ws-isola-nascosta"}
+1004.1240 I finita workshop-isola in 39.9 s, fotogrammi 10926
+1004.1243 I prova workshop-corsa
+1004.1246 E {"ok":true,"prova":"ws-racconto","scene":9}
+1005.7217 E {"davanti":"Workshop","errore":"-","ferma-ms":348,"ms":1596,"ok":true,"presa":true,"prova":"ws-apre"}
+1006.8471 I isola del Workshop: senza gettone
+1006.8831 E {"frase":"crea un'app per i lotti in magazzino","ms":175,"ok":true,"prova":"ws-voce","risposta":"Ci lavoro, Sir: di solito un paio di minuti. Può fare altro, Le dico io quando è pronta."}
+1009.6911 E {"ok":true,"prova":"ws-chiudi"}
+1010.9290 E {"chiusa-ms":0,"ferma-aprendo-ms":151,"ferma-chiudendo-ms":158,"ok":true,"prova":"ws-corsa","volta":0}
+1011.9433 E {"chiusa-ms":127,"ferma-aprendo-ms":240,"ferma-chiudendo-ms":219,"ok":true,"prova":"ws-corsa","volta":1}
+1013.2870 E {"chiusa-ms":0,"ferma-aprendo-ms":220,"ferma-chiudendo-ms":204,"ok":true,"prova":"ws-corsa","volta":2}
+1014.2369 E {"chiusa-ms":132,"ferma-aprendo-ms":116,"ferma-chiudendo-ms":196,"ok":true,"prova":"ws-corsa","volta":3}
+1016.8080 E {"chiusa-ms":0,"ferma-aprendo-ms":231,"ferma-chiudendo-ms":192,"ok":true,"prova":"ws-corsa","volta":4}
+1019.2969 E {"chiusa-ms":158,"ferma-aprendo-ms":316,"ferma-chiudendo-ms":137,"ok":true,"prova":"ws-corsa","volta":5}
+1021.7792 E {"chiusa-ms":0,"ferma-aprendo-ms":283,"ferma-chiudendo-ms":162,"ok":true,"prova":"ws-corsa","volta":6}
+1023.9591 E {"chiusa-ms":128,"ferma-aprendo-ms":259,"ferma-chiudendo-ms":161,"ok":true,"prova":"ws-corsa","volta":7}
+1042.6721 E {"dove":"82,587 77×18","ferma-ms":99,"ok":true,"prova":"ws-tocco","tasto":"Magazzino"}
