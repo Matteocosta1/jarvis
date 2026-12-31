@@ -1,0 +1,40 @@
+1539.7616 G fascia 1 riceve? accesa true spenta false rett (0.0, 385.0, 64.0, 230.0) dito (283.0, 358.3333333333333) dentro false foglio false stato 0
+1539.7476 T giu 283.0 358.3 arrivato 1539.7703
+1539.8809 T su 283.0 188.3 arrivato 1539.9010
+1539.9010 M 5
+1540.3293 E {"come":"FILO in su","da":"283,358","fatti":0,"ok":false,"pan":"0 5","prima":325,"prova":"ws-colpo","velocità":1800}
+1540.5400 G fascia -1 riceve? accesa false spenta false rett (0.0, 0.0, 0.0, 0.0) dito (283.0, 198.33333333333331) dentro false foglio false stato 0
+1540.5401 G fascia 1 riceve? accesa true spenta false rett (0.0, 385.0, 64.0, 230.0) dito (283.0, 198.33333333333331) dentro false foglio false stato 0
+1540.5125 T giu 283.0 198.3 arrivato 1540.5516
+1540.5555 F 55
+1540.6458 T su 283.0 368.3 arrivato 1540.6693
+1540.6694 M 5
+1541.0874 E {"come":"FILO in giù","da":"283,198","fatti":0,"ok":false,"pan":"0 5","prima":325,"prova":"ws-colpo","velocità":2600}
+1541.2710 G fascia -1 riceve? accesa false spenta false rett (0.0, 0.0, 0.0, 0.0) dito (283.0, 358.3333333333333) dentro false foglio false stato 0
+1541.2711 G fascia 1 riceve? accesa true spenta false rett (0.0, 385.0, 64.0, 230.0) dito (283.0, 358.3333333333333) dentro false foglio false stato 0
+1541.2636 T giu 283.0 358.3 arrivato 1541.2799
+1541.3969 T su 283.0 188.3 arrivato 1541.4182
+1541.4183 M 5
+1541.8409 E {"come":"FILO in su","da":"283,358","fatti":0,"ok":false,"pan":"0 5","prima":325,"prova":"ws-colpo","velocità":2600}
+1542.0400 G fascia -1 riceve? accesa false spenta false rett (0.0, 0.0, 0.0, 0.0) dito (283.0, 198.33333333333331) dentro false foglio false stato 0
+1542.0400 G fascia 1 riceve? accesa true spenta false rett (0.0, 385.0, 64.0, 230.0) dito (283.0, 198.33333333333331) dentro false foglio false stato 0
+1542.0261 T giu 283.0 198.3 arrivato 1542.0450
+1542.0595 T su 283.0 368.3 arrivato 1542.0653
+1542.0653 M 1
+1542.1020 F 48
+1542.5158 E {"come":"FILO in giù","da":"283,198","fatti":0,"ok":false,"pan":"0 5","prima":325,"prova":"ws-colpo","velocità":4000}
+1542.7071 G fascia -1 riceve? accesa false spenta false rett (0.0, 0.0, 0.0, 0.0) dito (283.0, 358.3333333333333) dentro false foglio false stato 0
+1542.7072 G fascia 1 riceve? accesa true spenta false rett (0.0, 385.0, 64.0, 230.0) dito (283.0, 358.3333333333333) dentro false foglio false stato 0
+1542.6881 T giu 283.0 358.3 arrivato 1542.7115
+1542.7214 T su 283.0 188.3 arrivato 1542.7344
+1542.7345 M 1
+1543.1732 E {"come":"FILO in su","da":"283,358","fatti":0,"ok":false,"pan":"0 5","prima":325,"prova":"ws-colpo","velocità":4000}
+1543.2069 I finita workshop-scorri in 355.7 s, fotogrammi 6860
+1543.3006 F 132
+1543.3005 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
+1543.3672 F 67
+1543.4660 I fine
+1543.4676 F 84
+1543.5673 F 67
+1543.6177 F 50
+1543.7506 F 133

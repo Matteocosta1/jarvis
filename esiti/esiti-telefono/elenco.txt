@@ -1,0 +1,27 @@
+total 6808
+drwxr-xr-x  26 runner  wheel     832 Dec 31 23:41 .
+drwxrwxrwt  22 root    wheel     704 Dec 31 23:41 ..
+-rw-r--r--   1 runner  wheel   19501 Dec 31 23:38 censimento-ws-auto-vista.json
+-rw-r--r--   1 runner  wheel   15067 Dec 31 23:39 censimento-ws-obi.json
+-rw-r--r--   1 runner  wheel   19151 Dec 31 23:38 censimento-ws-scorri-2.json
+-rw-r--r--   1 runner  wheel   18651 Dec 31 23:36 censimento-ws-scorri.json
+-rw-r--r--   1 runner  wheel   19151 Dec 31 23:38 censimento-ws-swipe.json
+-rw-r--r--   1 runner  wheel   12796 Dec 31 23:39 censimento-ws.json
+-rw-r--r--   1 runner  wheel   42687 Dec 31 23:40 controllo-blocchi.txt
+-rw-r--r--   1 runner  wheel       4 Dec 31 23:41 fine.txt
+-rw-r--r--   1 runner  wheel  189470 Dec 31 23:35 foto-inizio.jpg
+-rw-r--r--   1 runner  wheel  246527 Dec 31 23:35 foto-ws-a1-elenco.jpg
+-rw-r--r--   1 runner  wheel  255137 Dec 31 23:38 foto-ws-s-auto-Acqua.jpg
+-rw-r--r--   1 runner  wheel  251409 Dec 31 23:38 foto-ws-s-auto-Denim.jpg
+-rw-r--r--   1 runner  wheel  216044 Dec 31 23:40 foto-ws-s-chat-dopo.jpg
+-rw-r--r--   1 runner  wheel  193503 Dec 31 23:40 foto-ws-s-chat-foto-piano.jpg
+-rw-r--r--   1 runner  wheel  194876 Dec 31 23:41 foto-ws-s-chat-foto-svelto.jpg
+-rw-r--r--   1 runner  wheel  214676 Dec 31 23:39 foto-ws-s-chat.jpg
+-rw-r--r--   1 runner  wheel  244012 Dec 31 23:38 foto-ws-s-chiede.jpg
+-rw-r--r--   1 runner  wheel  216533 Dec 31 23:41 foto-ws-s-filo.jpg
+-rw-r--r--   1 runner  wheel  238442 Dec 31 23:36 foto-ws-s-fondo.jpg
+-rw-r--r--   1 runner  wheel  201495 Dec 31 23:39 foto-ws-s-obi-tastiera.jpg
+-rw-r--r--   1 runner  wheel  225025 Dec 31 23:39 foto-ws-s-obiettivi.jpg
+-rw-r--r--   1 runner  wheel      16 Dec 31 23:34 prove.txt
+-rw-r--r--   1 runner  wheel     718 Dec 31 23:41 robot.log
+-rw-r--r--   1 runner  wheel  346694 Dec 31 23:41 spia.log
