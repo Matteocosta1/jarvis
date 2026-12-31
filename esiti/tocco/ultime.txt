@@ -1,40 +1,40 @@
-452.7707 F 120
-452.8339 F 63
-452.9438 F 110
-453.0584 F 115
-453.1911 F 133
-453.3450 F 94
-453.4172 F 72
-453.5339 F 117
-453.5854 F 51
-453.6980 F 113
-453.7709 F 73
-453.8317 F 61
-453.8975 F 66
-454.0052 F 69
-454.0921 F 57
-454.1978 F 74
-454.2558 F 58
-454.3408 F 85
-454.4361 F 64
-454.5576 F 89
-454.6186 F 61
-454.7124 F 94
-454.8341 F 82
-454.9378 F 83
-454.9840 F 46
-455.0474 F 63
-455.0967 F 49
-455.1928 F 96
-455.2970 F 68
-455.4216 F 80
-455.5235 F 66
-455.6044 F 52
-455.7600 F 125
-455.8673 F 73
-455.9864 F 75
-456.0922 F 64
-456.1851 F 67
-456.2904 F 57
-456.3869 F 69
-456.4691 F 82
+522.5871 T giu 350.0 260.0 arrivato 523.3614
+523.3745 F 787
+523.3745 B 315 libsystem_kernel.dylib`mach_msg2_trap < libsystem_kernel.dylib`mach_msg2_internal < libsystem_kernel.dylib`mach_msg_overwrite < libsystem_kernel.dylib`mach_msg < libdispatch.dylib`_dispatch_mach_send_and_wait_for_reply < libdispatch.dylib`dispatch_mach_send_with_result_and_wait_for_reply < libxpc.dylib`xpc_connection_send_message_with_reply_sync < Foundation`__NSXPCCONNECTION_IS_WAITING_FOR_A_SYNCHRONOUS_REPLY__ < Foundation`-[NSXPCConnection _sendInvocation:orArguments:count:methodSignature:selector:withProxy:] < Foundation`-[NSXPCConnection _sendSelector:withProxy:arg1:] < Foundation`_NSXPCDistantObjectSimpleMessageSend1 < Speech`+[SFLocalSpeechRecognitionClient cleanupCacheWithCompletion:] < Untitled Project.debug.dylib`$sSo18SFSpeechRecognizerCSgWOh < Untitled Project.debug.dylib`$s16Untitled_Project7WiretapCfd < Untitled Project.debug.dylib`$s16Untitled_Project7WiretapCfZ < libswift_Concurrency.dylib`_ZL31swift_task_deinitOnExecutorImplPvPU9swiftcallFvS_EN5swift17SerialExecutorRefEm < Untitled Project.debug.dylib`swift_task_deinitOnExecutorMainActorBackDeploy < Untitled Project.debug.dylib`$s16Untitled_Project7WiretapCfD < libswiftCore.dylib`_swift_release_dealloc < libswiftCore.dylib`_ZN5swift9RefCountsINS_13RefCountBitsTILNS_19RefCountInlinednessE1EEEE15doDecrementSlowILNS_13PerformDeinitE1EEEbS3_j < Untitled Project.debug.dylib`$s7SwiftUI11StateObjectV7StorageOy16Untitled_Project7WiretapC_GWOe < Untitled Project.debug.dylib`__swift_closure_destructor.260 < libswiftCore.dylib`_swift_release_dealloc < libswiftCore.dylib`_ZN5swift9RefCountsINS_13RefCountBitsTILNS_19RefCountInlinednessE1EEEE15doDecrementSlowILNS_13PerformDeinitE1EEEbS3_j < SwiftUICore`$s7SwiftUI22ContentResponderHelperVwxx < SwiftUICore`$s7SwiftUI17LeafViewResponderCfd < SwiftUICore`$s7SwiftUI17LeafViewResponderCfD < libswiftCore.dylib`_swift_release_dealloc < libswiftCore.dylib`_ZN5swift9RefCountsINS_13RefCountBitsTILNS_19RefCountInlinednessE1EEEE15doDecrementSlowILNS_13PerformDeinitE1EEEbS3_j < libswiftCore.dylib`swift_arrayDestroy < libswiftCore.dylib`$ss23_ContiguousArrayStorageCfD < libswiftCore.dylib`_swift_release_dealloc < libswiftCore.dylib`_ZN5swift9RefCountsINS_13RefCountBitsTILNS_19RefCountInlinednessE1EEEE15doDecrementSlowILNS_13PerformDeinitE1EEEbS3_j < SwiftUI`$s7SwiftUI21ContentShapeResponder33_DEE7A9A341D7A5DA4357011E578980C2LLCfd < SwiftUI`$s7SwiftUI21ContentShapeResponder33_DEE7A9A341D7A5DA4357011E578980C2LLCfD < libswiftCore.dylib`_swift_release_dealloc < libswiftCore.dylib`_ZN5swift9RefCountsINS_21SideTableRefCountBitsEE15doDecrementSlowILNS_13PerformDeinitE1EEEbS1_j < libswiftCore.dylib`swift_arrayDestroy < libswiftCore.dylib`$ss23_ContiguousArrayStorageCfD < libswiftCore.dylib`_swift_release_dealloc < libswiftCore.dylib`_ZN5swift9RefCountsINS_13RefCountBitsTILNS_19RefCountInlinednessE1EEEE15doDecrementSlowILNS_13PerformDeinitE1EEEbS3_j < SwiftUICore`$s7SwiftUI26DefaultLayoutViewResponderCfd < SwiftUICore`$s7SwiftUI16GestureResponder33_9DF46B4E935FF03A55FF3DDFB0B1FF2BLLCfd < SwiftUICore`$s7SwiftUI16GestureResponder33_9DF46B4E935FF03A55FF3DDFB0B1FF2BLLCfD < libswiftCore.dylib`_swift_release_dealloc < libswiftCore.dylib`_ZN5swift9RefCountsINS_21SideTableRefCountBitsEE15doDecrementSlowILNS_13PerformDeinitE1EEEbS1_j < libswiftCore.dylib`swift_arrayDestroy < libswiftCore.dylib`$ss23_ContiguousArrayStorageCfD < libswiftCore.dylib`_swift_release_dealloc < libswiftCore.dylib`_ZN5swift9RefCountsINS_13RefCountBitsTILNS_19RefCountInlinednessE1EEEE15doDecrementSlowILNS_13PerformDeinitE1EEEbS3_j < SwiftUICore`$s7SwiftUI26DefaultLayoutViewResponderCfd < SwiftUICore`$s7SwiftUI16GestureResponder33_9DF46B4E935FF03A55FF3DDFB0B1FF2BLLCfd < SwiftUICore`$s7SwiftUI16GestureResponder33_9DF46B4E935FF03A55FF3DDFB0B1FF2BLLCfD < libswiftCore.dylib`_swift_release_dealloc < libswiftCore.dylib`_ZN5swift9RefCountsINS_21SideTableRefCountBitsEE15doDecrementSlowILNS_13PerformDeinitE1EEEbS1_j < libswiftCore.dylib`swift_arrayDestroy < libswiftCore.dylib`$ss23_ContiguousArrayStorageCfD < libswiftCore.dylib`_swift_release_dealloc < libswiftCore.dylib`_ZN5swift9RefCountsINS_13RefCountBitsTILNS_19RefCountInlinednessE1EEEE15doDecrementSlowILNS_13PerformDeinitE1EEEbS3_j < SwiftUICore`$s7SwiftUI18MultiViewResponderC20containsGlobalPoints_8cacheKey7optionsAA0dE0C08ContainsH6ResultVSaySo7CGPointVG_s6UInt32VSgAH0lH7OptionsVtF < SwiftUICore`$s7SwiftUI18MultiViewResponderC20containsGlobalPoints_8cacheKey7optionsAA0dE0C08ContainsH6ResultVSaySo7CGPointVG_s6UInt32VSgAH0lH7OptionsVtFAJyXEfU_ < SwiftUICore`$s7SwiftUI20OpacityViewResponder33_34FFA2034B9AD53E0463E3971529C5A1LLC20containsGlobalPoints_8cacheKey7optionsAA0dE0C08ContainsO6ResultVSaySo7CGPointVG_s6UInt32VSgAI0sO7OptionsVtF < SwiftUICore`$s7SwiftUI18MultiViewResponderC20containsGlobalPoints_8cacheKey7optionsAA0dE0C08ContainsH6ResultVSaySo7CGPointVG_s6UInt32VSgAH0lH7OptionsVtFAJyXEfU_ < SwiftUICore`$s7SwiftUI20OpacityViewResponder33_34FFA2034B9AD53E0463E3971529C5A1LLC20containsGlobalPoints_8cacheKey7optionsAA0dE0C08ContainsO6ResultVSaySo7CGPointVG_s6UInt32VSgAI0sO7OptionsVtF
+523.3745 B 715 libsystem_kernel.dylib`mach_msg2_trap < libsystem_kernel.dylib`mach_msg2_internal < libsystem_kernel.dylib`mach_msg_overwrite < libsystem_kernel.dylib`mach_msg < libdispatch.dylib`_dispatch_mach_send_and_wait_for_reply < libdispatch.dylib`dispatch_mach_send_with_result_and_wait_for_reply < libxpc.dylib`xpc_connection_send_message_with_reply_sync < Foundation`__NSXPCCONNECTION_IS_WAITING_FOR_A_SYNCHRONOUS_REPLY__ < Foundation`-[NSXPCConnection _sendInvocation:orArguments:count:methodSignature:selector:withProxy:] < Foundation`-[NSXPCConnection _sendSelector:withProxy:arg1:] < Foundation`_NSXPCDistantObjectSimpleMessageSend1 < Speech`+[SFLocalSpeechRecognitionClient cleanupCacheWithCompletion:] < Untitled Project.debug.dylib`$sSo18SFSpeechRecognizerCSgWOh < Untitled Project.debug.dylib`$s16Untitled_Project7WiretapCfd < Untitled Project.debug.dylib`$s16Untitled_Project7WiretapCfZ < libswift_Concurrency.dylib`_ZL31swift_task_deinitOnExecutorImplPvPU9swiftcallFvS_EN5swift17SerialExecutorRefEm < Untitled Project.debug.dylib`swift_task_deinitOnExecutorMainActorBackDeploy < Untitled Project.debug.dylib`$s16Untitled_Project7WiretapCfD < libswiftCore.dylib`_swift_release_dealloc < libswiftCore.dylib`_ZN5swift9RefCountsINS_13RefCountBitsTILNS_19RefCountInlinednessE1EEEE15doDecrementSlowILNS_13PerformDeinitE1EEEbS3_j < Untitled Project.debug.dylib`$s7SwiftUI11StateObjectV7StorageOy16Untitled_Project7WiretapC_GWOe < Untitled Project.debug.dylib`__swift_closure_destructor.260 < libswiftCore.dylib`_swift_release_dealloc < libswiftCore.dylib`_ZN5swift9RefCountsINS_13RefCountBitsTILNS_19RefCountInlinednessE1EEEE15doDecrementSlowILNS_13PerformDeinitE1EEEbS3_j < SwiftUICore`$s7SwiftUI22ContentResponderHelperVwxx < SwiftUICore`$s7SwiftUI17LeafViewResponderCfd < SwiftUICore`$s7SwiftUI17LeafViewResponderCfD < libswiftCore.dylib`_swift_release_dealloc < libswiftCore.dylib`_ZN5swift9RefCountsINS_13RefCountBitsTILNS_19RefCountInlinednessE1EEEE15doDecrementSlowILNS_13PerformDeinitE1EEEbS3_j < libswiftCore.dylib`swift_arrayDestroy < libswiftCore.dylib`$ss23_ContiguousArrayStorageCfD < libswiftCore.dylib`_swift_release_dealloc < libswiftCore.dylib`_ZN5swift9RefCountsINS_13RefCountBitsTILNS_19RefCountInlinednessE1EEEE15doDecrementSlowILNS_13PerformDeinitE1EEEbS3_j < SwiftUI`$s7SwiftUI21ContentShapeResponder33_DEE7A9A341D7A5DA4357011E578980C2LLCfd < SwiftUI`$s7SwiftUI21ContentShapeResponder33_DEE7A9A341D7A5DA4357011E578980C2LLCfD < libswiftCore.dylib`_swift_release_dealloc < libswiftCore.dylib`_ZN5swift9RefCountsINS_21SideTableRefCountBitsEE15doDecrementSlowILNS_13PerformDeinitE1EEEbS1_j < libswiftCore.dylib`swift_arrayDestroy < libswiftCore.dylib`$ss23_ContiguousArrayStorageCfD < libswiftCore.dylib`_swift_release_dealloc < libswiftCore.dylib`_ZN5swift9RefCountsINS_13RefCountBitsTILNS_19RefCountInlinednessE1EEEE15doDecrementSlowILNS_13PerformDeinitE1EEEbS3_j < SwiftUICore`$s7SwiftUI26DefaultLayoutViewResponderCfd < SwiftUICore`$s7SwiftUI16GestureResponder33_9DF46B4E935FF03A55FF3DDFB0B1FF2BLLCfd < SwiftUICore`$s7SwiftUI16GestureResponder33_9DF46B4E935FF03A55FF3DDFB0B1FF2BLLCfD < libswiftCore.dylib`_swift_release_dealloc < libswiftCore.dylib`_ZN5swift9RefCountsINS_21SideTableRefCountBitsEE15doDecrementSlowILNS_13PerformDeinitE1EEEbS1_j < libswiftCore.dylib`swift_arrayDestroy < libswiftCore.dylib`$ss23_ContiguousArrayStorageCfD < libswiftCore.dylib`_swift_release_dealloc < libswiftCore.dylib`_ZN5swift9RefCountsINS_13RefCountBitsTILNS_19RefCountInlinednessE1EEEE15doDecrementSlowILNS_13PerformDeinitE1EEEbS3_j < SwiftUICore`$s7SwiftUI26DefaultLayoutViewResponderCfd < SwiftUICore`$s7SwiftUI16GestureResponder33_9DF46B4E935FF03A55FF3DDFB0B1FF2BLLCfd < SwiftUICore`$s7SwiftUI16GestureResponder33_9DF46B4E935FF03A55FF3DDFB0B1FF2BLLCfD < libswiftCore.dylib`_swift_release_dealloc < libswiftCore.dylib`_ZN5swift9RefCountsINS_21SideTableRefCountBitsEE15doDecrementSlowILNS_13PerformDeinitE1EEEbS1_j < libswiftCore.dylib`swift_arrayDestroy < libswiftCore.dylib`$ss23_ContiguousArrayStorageCfD < libswiftCore.dylib`_swift_release_dealloc < libswiftCore.dylib`_ZN5swift9RefCountsINS_13RefCountBitsTILNS_19RefCountInlinednessE1EEEE15doDecrementSlowILNS_13PerformDeinitE1EEEbS3_j < SwiftUICore`$s7SwiftUI18MultiViewResponderC20containsGlobalPoints_8cacheKey7optionsAA0dE0C08ContainsH6ResultVSaySo7CGPointVG_s6UInt32VSgAH0lH7OptionsVtF < SwiftUICore`$s7SwiftUI18MultiViewResponderC20containsGlobalPoints_8cacheKey7optionsAA0dE0C08ContainsH6ResultVSaySo7CGPointVG_s6UInt32VSgAH0lH7OptionsVtFAJyXEfU_ < SwiftUICore`$s7SwiftUI20OpacityViewResponder33_34FFA2034B9AD53E0463E3971529C5A1LLC20containsGlobalPoints_8cacheKey7optionsAA0dE0C08ContainsO6ResultVSaySo7CGPointVG_s6UInt32VSgAI0sO7OptionsVtF < SwiftUICore`$s7SwiftUI18MultiViewResponderC20containsGlobalPoints_8cacheKey7optionsAA0dE0C08ContainsH6ResultVSaySo7CGPointVG_s6UInt32VSgAH0lH7OptionsVtFAJyXEfU_ < SwiftUICore`$s7SwiftUI20OpacityViewResponder33_34FFA2034B9AD53E0463E3971529C5A1LLC20containsGlobalPoints_8cacheKey7optionsAA0dE0C08ContainsO6ResultVSaySo7CGPointVG_s6UInt32VSgAI0sO7OptionsVtF
+522.8371 T su 350.0 700.0 arrivato 523.3908
+523.3908 M 3
+523.5113 F 76
+523.6067 F 72
+523.7255 F 69
+523.8457 F 69
+523.9673 F 92
+524.0528 F 68
+524.1466 F 55
+524.2409 F 55
+524.3555 F 87
+524.4322 R pagina ferma dopo in cima: 854 ms, da 0 a 0 di 607
+524.4679 F 82
+524.5213 F 53
+524.5562 I isola del Workshop: senza gettone
+524.5866 E {"frase":"crea un sito col listino delle serigrafie","ms":154,"ok":true,"prova":"ws-voce","risposta":"Ci lavoro, Sir: di solito un paio di minuti. Può fare altro, Le dico io quando è pronta."}
+524.6235 F 102
+524.7546 F 71
+524.8406 F 45
+524.9140 F 45
+525.0200 F 77
+525.0907 F 47
+525.2117 F 68
+525.3005 F 65
+525.3673 F 48
+525.4457 F 45
+525.5865 F 116
+525.6942 F 52
+525.8950 F 91
+525.9950 F 77
+526.1752 F 156
+526.3097 F 135
+526.3936 F 84
+526.5203 F 99
+526.6578 F 114
+526.7610 F 103
