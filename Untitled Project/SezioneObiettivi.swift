@@ -291,6 +291,9 @@ struct VistaObiettivi: View {
                     .accessibilityValue(dettatura.attivo ? "in ascolto" : "")
             }
         }
+        // 1 gen: con la tastiera aperta CREA sale in cima coi suoi tasti (CampoInAlto), come nel Workshop: Crea ci restava sotto
+        .onChange(of: scrive) { _, su in if su { CampoInAlto.porta("creaObiettivi") } }
+        .id("creaObiettivi")
     }
 
     private func detta() {
