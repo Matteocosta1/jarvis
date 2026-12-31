@@ -536,10 +536,13 @@ function contoDati(conto: string, dati: any): number | null {
   try { const v = somma([dati]); return i === pezzi.length && Number.isFinite(v) ? Math.round(v * 100) / 100 : null; } catch { return null; }
 }
 /// Come si chiede al modello di non fare i conti a mente (VOCE e il passo «chiedi» delle automazioni).
-const CONTI = `I conti li fa il sistema: ogni numero che non sta già scritto nei dati è un conto fra graffe, coi nomi dei campi: «Entrate {interi*15+bar} €», «Valore {somma(lotti, pezzi*prezzo)} €», «Per la musica {somma(spese, importo, nome = 'musica')} €», «{conta(lotti, pezzi < 5)} lotti quasi finiti»; ci sono anche media, max e min.`;
+const CONTI = `I conti li fa il sistema. Un numero che sta già nei dati si scrive com'è (la quantità di una voce, un prezzo). Un numero da calcolare (una somma, una differenza, una media, quante voci) si scrive come conto fra graffe, coi nomi dei campi che questi dati hanno davvero, e la frase dice che cos'è.
+Le forme: {campo*8+altro}, {somma(lista, campo)}, {somma(lista, campo*altro)}, {somma(lista, campo, nome = 'x')}, {conta(lista)}, {conta(lista, campo < 5)}, {media(lista, campo)}, {max(lista, campo)}, {min(lista, campo)}; si combinano con + - * / e le parentesi.`;
 /// I dati, con a zero i campi che ancora non ci sono (li dice l'esempio delle prove): «quanto ho incassato?» su un'app vuota fa 0.
 const azzerati = (x: any): any => Array.isArray(x) ? [] : x && typeof x === "object" ? Object.fromEntries(Object.entries(x).map(([k, v]) => [k, azzerati(v)])) : typeof x === "number" ? 0 : "";
 const conVuoti = (dati: any, esempio: any) => ({ ...(esempio && typeof esempio === "object" && !Array.isArray(esempio) ? azzerati(esempio) : {}), ...(dati ?? {}) });
+/// «1 pezzi» → «1 pezzo»: chi scrive la frase il numero non lo sa ancora.
+const UNO: Record<string, string> = { pezzi: "pezzo", lotti: "lotto", articoli: "articolo", prodotti: "prodotto", spese: "spesa", voci: "voce", ingressi: "ingresso", persone: "persona", ordini: "ordine", clienti: "cliente", copie: "copia", ore: "ora", giorni: "giorno", minuti: "minuto" };
 const scritto = (n: number) => n.toLocaleString("it-IT", { useGrouping: "always", minimumFractionDigits: Number.isInteger(n) ? 0 : 2, maximumFractionDigits: 2 } as any);
 /// La risposta coi conti fatti; `no`: perché non si può dire (un conto che non si legge, o un numero che non sta né nei dati né nella frase).
 function contiFatti(risposta: string, dati: any, prima: any, frase: string): { testo: string; no: string } {
@@ -550,7 +553,7 @@ function contiFatti(risposta: string, dati: any, prima: any, frase: string): { t
   const giu = (x: any) => { if (Array.isArray(x)) { noti.add(x.length); x.forEach(giu); } else if (x && typeof x === "object") Object.values(x).forEach(giu); else if (typeof x === "number") noti.add(Math.abs(x)); else if (typeof x === "string") metti(x); };
   giu(dati); giu(prima); metti(frase); metti(giornoRoma());
   for (const m of t.replace(/\u0001\d+\u0001/g, " ").match(/\d+(?:[.,]\d+)*/g) ?? []) if (!letture(m).slice(0, 3).some((n) => [...noti].some((k) => Math.abs(k - n) < 0.006))) no ||= `${m} non è nei dati`;
-  return { testo: t.replace(/\u0001(\d+)\u0001/g, (_, k) => segni[Number(k)]), no };
+  return { testo: t.replace(/\u0001(\d+)\u0001(\s+(\p{L}+))?/gu, (_, k, coda, x) => segni[Number(k)] + (segni[Number(k)] === "1" && UNO[x] ? ` ${UNO[x]}` : coda ?? "")), no };
 }
 /// Quello che la pagina dice di suo («Interi 15 €, ridotti 10 €»): numeri veri, anche se non stanno nei dati.
 const testoPagina = (codice: string) => codice.replace(/<(script|style|svg)\b[\s\S]*?<\/\1>/gi, " ").replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").slice(0, 4000);
@@ -593,7 +596,7 @@ async function voce(id: string, frase: string) {
     { type: "text", text: `Sei JARVIS dentro l'app «${p.a.nome}» di Alessandro (${p.a.descrizione}). I dati dell'app sono un oggetto JSON: è quello che l'app legge in window.JARVIS_DATI; la forma (nomi dei campi, tipi, liste) la vedi nel codice qui sotto.
 Il signore ti dice a voce cosa segnare, cambiare, togliere o sapere. Mantieni esattamente la forma che l'app si aspetta e non inventare niente che lui non abbia detto.
 Rispondi SOLO con JSON: {"dati": l'oggetto intero aggiornato (null se non cambia niente), "risposta": "una o due frasi brevi col Lei: cosa hai fatto o la risposta, coi numeri calcolati scritti come conto fra graffe"}.
-${CONTI} I conti si fanno sui dati aggiornati. Esempio di risposta: «Segnato, Sir: il totale adesso è {somma(lotti, pezzi*prezzo)} €.»
+${CONTI} Si fanno sui dati aggiornati. Esempio di risposta: «Segnato, Sir: il totale adesso è {somma(lista, campo*altro)} €.»
 ${esempio ? `\nUn esempio di dati nella forma giusta (finti, servono solo per la forma): ${JSON.stringify(esempio).slice(0, 3000)}\n` : ""}
 Il codice dell'app:
 ${p.codice}` , cache_control: { type: "ephemeral" } },
@@ -1115,7 +1118,7 @@ async function eseguiAutomazione(a: any, m: Mondo = VERO): Promise<GiroAuto> {
       return { esito: "programma avviato", memoria, costo };   // l'esito lo manda il programma a fine lavoro (avvio_fine)
     } else if (p.fai === "avvisa" || p.fai === "chiama") {
       const t = (p.testo || (risposta ? "{risposta}" : `${a.nome}: {dettaglio}, Sir.`)).replaceAll("{dettaglio}", dettaglio || "fatto").replaceAll("{risposta}", risposta || dettaglio || "fatto").replaceAll("{nome}", a.nome)
-        .replace(/([.!?])[.,]\s*Sir\b/g, "$1").replace(/(\bSir\b[^]*?)(?:,\s*Sir)(?=[.!?]?\s*$)/, "$1").replace(/([.!?])\1+/g, "$1").slice(0, 300);
+        .replace(/^Sir, (?=[^]*\bSir\b)(\p{L})/u, (_, x) => x.toUpperCase()).replace(/([.!?])[.,]\s*Sir\b/g, "$1").replace(/(\bSir\b[^]*?)(?:,\s*Sir)(?=[.!?]?\s*$)/, "$1").replace(/([.!?])\1+/g, "$1").slice(0, 300);
       if (p.fai === "chiama") await m.chiama(t); else await m.avvisa(t);
       return { esito: `${p.fai === "chiama" ? "chiamato" : "avvisato"}: ${t.slice(0, 200)}`, memoria, costo };
     }
