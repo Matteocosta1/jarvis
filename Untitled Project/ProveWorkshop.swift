@@ -711,6 +711,16 @@ extension RegistaTocco {
             }
             return nomi.joined(separator: " ")
         }
+        /// Le viste sotto il dito, dalla più dentro in su: se fra loro non c'è quella che scorre, la pagina il dito non lo vede.
+        func catena(_ p: CGPoint) -> String {
+            var v: UIView? = w.hitTest(p, with: nil), nomi: [String] = []
+            while let x = v {
+                if x is UIScrollView { nomi.append("SCORRE"); break }
+                nomi.append(String(String(describing: type(of: x)).prefix(34)))
+                v = x.superview
+            }
+            return nomi.joined(separator: " < ")
+        }
         func inFondo() async {
             for _ in 0..<9 {
                 if let s = scorre(), s.y >= s.fondo - 1 { break }
@@ -737,7 +747,7 @@ extension RegistaTocco {
             let subito = scorre()?.y ?? -1
             await pagFerma("su " + nome)
             let dopo = scorre()?.y ?? -1
-            esito("ws-fondo", ["ok": prima - dopo > 60, "come": nome, "da": "\(Int(da.x)),\(Int(da.y))", "sotto": sotto, "vista": chi, "prima": Int(prima), "subito": Int(subito), "dopo": Int(dopo), "fondo": Int(fondo), "gesti": vivi.sorted().joined(separator: " ")])
+            esito("ws-fondo", ["ok": prima - dopo > 60, "come": nome, "da": "\(Int(da.x)),\(Int(da.y))", "sotto": sotto, "vista": chi, "catena": catena(da), "prima": Int(prima), "subito": Int(subito), "dopo": Int(dopo), "fondo": Int(fondo), "gesti": vivi.sorted().joined(separator: " ")])
         }
         await inFondo()
         await foto("fondo-0")
@@ -759,6 +769,13 @@ extension RegistaTocco {
         for nome in ["APP, ", "SITI, ", "AUTOMAZIONI, "] where !robotMuto {
             await inFondo()
             if let r = trova(await censisci("ws-fondo"), nome, inizio: true, tasto: false) { await su("testata " + nome, CGPoint(x: r.maxX - 40, y: r.midY)) }
+        }
+        // le stesse testate con la pagina un po' più su del fondo: è la testata o è il fondo?
+        for nome in ["APP, ", "SITI, "] where !robotMuto {
+            await inFondo()
+            await dita([Self.lenta(CGPoint(x: 200, y: 440), CGPoint(x: 200, y: 500), durata: 0.6)])
+            await pagFerma("un po' su")
+            if let r = trova(await censisci("ws-fondo"), nome, inizio: true, tasto: false) { await su("più su, testata " + nome, CGPoint(x: r.maxX - 40, y: r.midY)) }
         }
         await foto("fondo-1")
         await chiudiWorkshop()
