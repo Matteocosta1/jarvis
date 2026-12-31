@@ -1,0 +1,40 @@
+1544.7505 F 182
+1545.2505 F 64
+1545.2949 G fascia -1 riceve? accesa true spenta false rett (359.8500000000001, 119.16666666666666, 38.0, 105.18465914023201) dito (335.0, 382.0) dentro false foglio false stato 0
+1545.2952 G fascia 1 riceve? accesa false spenta false rett (0.0, 0.0, 0.0, 0.0) dito (335.0, 382.0) dentro false foglio false stato 0
+1545.2719 T giu 335.0 382.0 arrivato 1545.3004
+1545.3190 F 51
+1545.5219 T su 335.0 760.0 arrivato 1545.5349
+1545.5350 M 12
+1545.7173 F 57
+1545.7672 F 50
+1545.8506 F 61
+1545.9839 F 94
+1546.0508 F 50
+1546.1906 R pagina ferma dopo su più su, testata SITI, : 0 ms, da 857 a 857 di 907
+1546.1966 E {"catena":"PlatformGroupContainer < SCORRE","come":"più su, testata SITI, ","da":"335,382","dopo":857,"fondo":907,"gesti":"TiraTendina=5 UIScrollViewDelayedTouchesBeganGestureRecognizer=5 UIScrollViewPanGestureRecognizer=5 _UISystemGestureGateGestureRecognizer=5","ok":false,"prima":857,"prova":"ws-fondo","sotto":"SITI, 2","subito":857,"vista":"PlatformGroupContainer"}
+1546.2013 F 59
+1546.5007 F 200
+1546.5507 F 50
+1546.6506 F 67
+1546.7675 F 83
+1547.0502 F 265
+1547.0502 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
+1547.1341 F 84
+1547.2019 F 68
+1547.3172 F 115
+1547.4023 F 67
+1547.5172 F 115
+1547.6339 F 117
+1547.8172 F 150
+1547.8876 I finita workshop-fondo in 154.2 s, fotogrammi 2695
+1547.8884 I fine
+1547.9006 F 83
+1549.3082 F 91
+1550.1401 F 606
+1550.1688 B 603 libobjc.A.dylib`objc_retain < CoreFoundation`-[NSMutableArray removeObject:] < AccessibilityUIUtilities`__66+[AXUIContextDrawingAnnotation addLabel:boundingRect:withContext:]_block_invoke < libdispatch.dylib`_dispatch_client_callout < libdispatch.dylib`_dispatch_continuation_pop < libdispatch.dylib`_dispatch_source_invoke < libdispatch.dylib`_dispatch_main_queue_drain < libdispatch.dylib`_dispatch_main_queue_callback_4CF < CoreFoundation`__CFRUNLOOP_IS_SERVICING_THE_MAIN_DISPATCH_QUEUE__ < CoreFoundation`__CFRunLoopRun < CoreFoundation`_CFRunLoopRunSpecificWithOptions < GraphicsServices`GSEventRunModal < UIKitCore`UIApplicationMain < SwiftUI`$s7SwiftUI17KitRendererCommon33_ACC2C5639A7D76F611E170E831FCA491LLys5NeverOyXlXpFAESpySpys4Int8VGSgGXEfU_ < SwiftUI`$s7SwiftUI6runAppys5NeverOxAA0D0RzlF < SwiftUI`$s7SwiftUI3AppPAAE4mainyyFZ < Untitled Project.debug.dylib`$s16Untitled_Project9JarvisAppV5$mainyyFZ < Untitled Project.debug.dylib`__debug_main_executable_dylib_entry_point < dyld`dyld-internal < 0x104d7de80
+1550.6506 F 50
+1550.9673 F 50
+1551.8719 F 305
+1553.0279 F 111
+1553.4328 F 265
