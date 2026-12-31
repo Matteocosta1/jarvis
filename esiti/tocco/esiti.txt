@@ -34,3 +34,15 @@
 550.8297 I isola del Workshop: senza gettone
 551.6919 E {"dove":"199,457 180×39","ferma-ms":333,"ok":true,"prova":"ws-tocco","tasto":"Applica"}
 554.4288 E {"ok":true,"prova":"ws-modifica-parte"}
+557.1377 E {"ok":true,"prova":"ws-foglio-chiuso","sotto":"-"}
+570.0570 E {"ok":true,"prova":"ws-modificata","versione":2}
+575.0724 E {"dove":"69,756 59×52","ferma-ms":136,"ok":true,"prova":"ws-tocco","tasto":"Modifica"}
+578.5194 I isola del Workshop: senza gettone
+579.0728 E {"dove":"199,457 180×39","ferma-ms":199,"ok":true,"prova":"ws-tocco","tasto":"Applica"}
+607.9876 E {"ok":true,"prova":"ws-resta","versione":2}
+614.3855 E {"dove":"199,756 59×52","ferma-ms":100,"ok":true,"prova":"ws-tocco","tasto":"Versioni"}
+616.7885 E {"ok":true,"prova":"ws-versioni"}
+619.4350 E {"dove":"263,756 59×52","ferma-ms":103,"ok":true,"prova":"ws-tocco","tasto":"Pubblica"}
+620.7834 E {"ok":true,"prova":"ws-pubblica-dati"}
+623.3147 E {"dove":"305,59 76×44","ferma-ms":105,"ok":true,"prova":"ws-tocco","tasto":"Torna al Workshop"}
+623.3154 E {"ok":true,"prova":"ws-indietro"}

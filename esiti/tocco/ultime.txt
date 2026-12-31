@@ -1,40 +1,40 @@
-552.8017 F 71
-552.8956 F 68
-552.9839 F 65
-553.0635 F 61
-553.1613 F 77
-553.2098 F 49
-553.3898 F 135
-553.4767 F 58
-553.5767 F 75
-553.8507 F 274
-553.9772 F 93
-554.0952 F 77
-554.1874 F 65
-554.2508 F 63
-554.3611 F 56
-554.4288 E {"ok":true,"prova":"ws-modifica-parte"}
-554.4344 F 49
-554.5304 G fascia -1 riceve? accesa true spenta false rett (359.8500000000001, 119.16666666666666, 38.0, 105.18465914023201) dito (196.0, 150.0) dentro false foglio false stato 0
-554.5307 G fascia 1 riceve? accesa false spenta false rett (0.0, 0.0, 0.0, 0.0) dito (196.0, 150.0) dentro false foglio false stato 0
-554.4611 T giu 196.0 150.0 arrivato 554.5316
-554.5356 F 80
-554.5278 T su 196.0 150.0 arrivato 554.6305
-554.6305 M 0
-554.6385 F 103
-554.7607 F 122
-554.8098 F 49
-554.8911 F 81
-554.9516 F 61
-555.0556 F 104
-555.1518 F 67
-555.2270 F 58
-555.4091 F 49
-555.4633 F 54
-555.5307 F 46
-555.7006 F 106
-555.7844 F 66
-555.8388 F 54
-555.8841 F 45
-556.0258 F 119
-556.1840 F 158
+620.5790 F 45
+620.6917 F 61
+620.7834 E {"ok":true,"prova":"ws-pubblica-dati"}
+620.8619 G fascia -1 riceve? accesa true spenta false rett (359.8500000000001, 119.16666666666666, 38.0, 105.18465914023201) dito (196.0, 150.0) dentro false foglio false stato 0
+620.8621 G fascia 1 riceve? accesa false spenta false rett (0.0, 0.0, 0.0, 0.0) dito (196.0, 150.0) dentro false foglio false stato 0
+620.8171 T giu 196.0 150.0 arrivato 620.8633
+620.8718 F 70
+620.8838 T su 196.0 150.0 arrivato 620.8925
+620.8925 M 0
+620.9958 F 54
+621.1051 F 86
+621.1897 F 54
+621.2740 F 57
+621.3574 F 56
+621.4468 F 61
+621.5725 F 53
+621.7298 F 46
+621.8187 F 89
+622.0839 F 161
+622.1873 F 49
+622.2340 F 47
+622.2964 F 46
+622.5411 G fascia -1 riceve? accesa true spenta false rett (359.8500000000001, 119.16666666666666, 38.0, 105.18465914023201) dito (343.6666564941406, 81.0) dentro false foglio false stato 0
+622.5412 G fascia 1 riceve? accesa false spenta false rett (0.0, 0.0, 0.0, 0.0) dito (343.6666564941406, 81.0) dentro false foglio false stato 0
+622.5025 T giu 343.7 81.0 arrivato 622.5428
+622.5448 F 60
+622.5691 T su 343.7 81.0 arrivato 622.5853
+622.5854 M 0
+622.5858 P tick
+622.6508 F 64
+622.7865 F 52
+622.8958 F 56
+622.9732 F 55
+623.0866 F 86
+623.1890 F 64
+623.2938 F 105
+623.3147 E {"dove":"305,59 76×44","ferma-ms":105,"ok":true,"prova":"ws-tocco","tasto":"Torna al Workshop"}
+623.3154 E {"ok":true,"prova":"ws-indietro"}
+623.3857 F 51
+623.5702 F 69
