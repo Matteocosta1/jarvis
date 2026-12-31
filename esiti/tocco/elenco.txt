@@ -1,14 +1,16 @@
-total 2368
-drwxr-xr-x  13 runner  wheel     416 Dec 31 23:22 .
-drwxrwxrwt  17 root    wheel     544 Dec 31 23:15 ..
--rw-r--r--   1 runner  wheel       3 Dec 31 23:20 bloccato.txt
+total 3008
+drwxr-xr-x  15 runner  wheel     480 Dec 31 23:24 .
+drwxrwxrwt  18 root    wheel     576 Dec 31 23:23 ..
 -rw-r--r--   1 runner  wheel   20318 Dec 31 23:22 censimento-ws-fondo.json
+-rw-r--r--   1 runner  wheel   19329 Dec 31 23:23 censimento-ws-scorri.json
 -rw-r--r--   1 runner  wheel   20277 Dec 31 23:21 censimento-ws.json
+-rw-r--r--   1 runner  wheel     146 Dec 31 23:24 cmd-126.json
 -rw-r--r--   1 runner  wheel    9804 Dec 31 23:20 controllo-blocchi.txt
 -rw-r--r--   1 runner  wheel  190424 Dec 31 23:18 foto-inizio.jpg
 -rw-r--r--   1 runner  wheel  250621 Dec 31 23:22 foto-ws-a1-elenco.jpg
 -rw-r--r--   1 runner  wheel  242257 Dec 31 23:19 foto-ws-fondo-0.jpg
 -rw-r--r--   1 runner  wheel  253272 Dec 31 23:22 foto-ws-fondo-1.jpg
+-rw-r--r--   1 runner  wheel  238528 Dec 31 23:23 foto-ws-s-fondo.jpg
 -rw-r--r--   1 runner  wheel      31 Dec 31 23:12 prove.txt
--rw-r--r--   1 runner  wheel     655 Dec 31 23:19 robot.log
--rw-r--r--   1 runner  wheel  189443 Dec 31 23:23 spia.log
+-rw-r--r--   1 runner  wheel     702 Dec 31 23:23 robot.log
+-rw-r--r--   1 runner  wheel  211529 Dec 31 23:24 spia.log
