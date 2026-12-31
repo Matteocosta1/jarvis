@@ -513,6 +513,12 @@ caso("automazione: prima i conti non tornano, poi serve un programma", async () 
   const m = nuovo({ ora: 15, macchina: macchina(() => [["SCRITTURA", true]]), modello: { automazione: ['{"nome":"Conto","passi":[{"fai":"dati","app":"magazzino"},{"fai":"chiedi","domanda":"quanti pezzi?"}]}', '{"nome":"Conto","programma":"conta i pezzi e scrive un file"}'], altro: "Ha 25 pezzi, Sir.", scheda: '{"prove":[]}', codice: "def main():\n    pass\nmain()" } }); conDati(m);
   const r = await auto(m, "ogni domenica alle 22 conta i pezzi"); await m.finisci(); uguale("accesa: la prova la fa il programma", [r.automazione?.accesa, r.automazione?.prove, m.tavole.jarvis_automazioni[0].passi.map((x) => x.fai)], [true, null, ["programma"]]);
 });
+caso("automazione: i dati di un'app non vanno a un programma", async () => {
+  const giusta = '{"nome":"Incasso","passi":[{"fai":"dati","app":"magazzino"},{"fai":"chiedi","domanda":"quanti pezzi?"}]}';
+  let m = nuovo({ ora: 15, macchina: macchina(() => [["SCRITTURA", true]]), modello: { automazione: ['{"nome":"Incasso","programma":"somma i pezzi"}', giusta], altro: "Ha {somma(lotti, pezzi)} pezzi, Sir." } }); conDati(m); let r = await auto(m, "ogni domenica alle 22 dimmi quanti pezzi ho in Magazzino"); await m.finisci();
+  uguale("niente programma costruito", [r.automazione?.accesa, r.automazione?.passi.map((x) => x.fai), m.tavole.jarvis_app.length], [true, ["dati", "chiedi", "avvisa"], 1]);
+  m = nuovo({ ora: 15, macchina: macchina(() => [["SCRITTURA", true]]), modello: { automazione: '{"nome":"Copia","programma":"copia i file"}', scheda: '{"prove":[]}', codice: "def main():\n    pass\nmain()" } }); conDati(m); r = await auto(m, "ogni domenica alle 22 copia i file di Magazzino in una cartella"); await m.finisci(); uguale("coi file sì", r.automazione?.passi.map((x) => x.fai), ["programma"]);
+});
 caso("automazione: riprovarla", async () => { const m = nuovo(); m.tavole.jarvis_automazioni.push({ id: 5, nome: "Acqua", frase: "ogni giorno alle 10", regola: { ogni: "giorno", h: 10, m: 0 }, passi: [{ fai: "avvisa", testo: "È ora di bere, Sir." }], accesa: true, costo: 0, memoria: {} }); const r = await m.chiama({ azione: "auto_prova", id: 5 }); uguale("cosa arriverà e quando", [r.notifica, r.prossime.length, m.notifiche.length], ["È ora di bere, Sir.", 3, 0]); });
 
 // ── SPENTO, COSTI ──

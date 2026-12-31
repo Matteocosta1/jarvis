@@ -942,7 +942,7 @@ function passiValidi(v: unknown, ids: Map<string, string>): any[] {
     if (x.fai === "sito" && /^https?:\/\/[^\s]+$/i.test(String(x.url ?? ""))) fuori.push({ fai: "sito", url: String(x.url).slice(0, 300), ...(x.se === "giu" || x.se === "cambiato" ? { se: x.se } : {}) });
     if (x.fai === "dati" && ids.get(String(x.app)) && ids.get(String(x.app)) !== "PROGRAMMA") fuori.push({ fai: "dati", app: String(x.app), ...(x.se === "nuovi" || x.se === "cambiati" ? { se: x.se } : {}) });
     if (x.fai === "chiedi" && String(x.domanda ?? "").trim()) fuori.push({ fai: "chiedi", domanda: String(x.domanda).trim().slice(0, 400) });
-    if (x.fai === "programma" && ids.get(String(x.app)) === "PROGRAMMA") fuori.push({ fai: "programma", app: String(x.app) });
+    if (x.fai === "programma" && ids.get(String(x.app)) === "PROGRAMMA") { fuori.push({ fai: "programma", app: String(x.app) }); break; }   // l'esito lo manda lui a fine lavoro: dopo non parte altro
     if (x.fai === "avvisa" || x.fai === "chiama") fuori.push({ fai: x.fai, testo: String(x.testo ?? "").trim().slice(0, 300) });
   }
   return fuori;
@@ -968,17 +968,19 @@ async function creaAutomazione(frase: string, nomeDato: string | null) {
 I passi (JSON), in ordine:
 - {"fai":"sito","url":"https://…","se":"giu"|"cambiato"}: apre un sito. Con "giu" il giro va avanti solo se il sito non risponde; con "cambiato" solo se la pagina è cambiata dall'ultimo giro; senza "se" va sempre avanti.
 - {"fai":"dati","app":"<id>","se":"nuovi"|"cambiati"}: legge i dati di una sua app (elenco sotto). Con "nuovi" va avanti solo se ci sono elementi nuovi dall'ultimo giro.
-- {"fai":"chiedi","domanda":"…"}: il modello veloce risponde in due frasi, vedendo i dati e i siti letti prima (riassunti, conti, consigli).
+- {"fai":"chiedi","domanda":"…"}: risponde in due frasi vedendo i dati e i siti letti prima: riassunti, consigli e conti (somme, medie, quante voci con una condizione: li fa il sistema, precisi).
 - {"fai":"programma","app":"<id>"}: avvia un suo programma Python (tipo PROGRAMMA nell'elenco); a fine lavoro il signore riceve l'esito.
 - {"fai":"avvisa","testo":"…"}: la notifica sul telefono, una frase breve col Lei e con «Sir» (es. «È ora di un bicchiere d'acqua, Sir.»). {dettaglio} è quello che hanno trovato i passi prima, già in parole («mostra.it è cambiato», «2 nuovi (Anna; Luca)»), e la frase lo usa una volta sola: «Sir, {dettaglio}.», «Sir, ordini di Denim: {dettaglio}.». {risposta} è la risposta di chiedi.
 - {"fai":"chiama","testo":"…"}: come avvisa, ma JARVIS gli telefona e dice il testo a voce. Solo se nella frase chiede di essere chiamato («chiamami», «telefonami»).
 Rispondi SOLO con JSON, uno di questi:
 {"nome":"una o due parole chiare sul soggetto","passi":[…]} quando i passi bastano;
-{"nome":"…","programma":"cosa deve fare il programma Python, in una frase"} quando serve lavorare sui file dell'Archivio o fare calcoli che i passi non fanno (il programma lo scrive l'officina e l'automazione lo avvia);
+{"nome":"…","programma":"cosa deve fare il programma Python, in una frase"} quando serve lavorare sui file dell'Archivio (il programma lo scrive l'officina e l'automazione lo avvia; vede solo quei file, non i dati delle app);
 {"no":"il motivo in una frase breve col Lei, con «Sir»"} quando serve qualcosa che JARVIS da qui non vede (es. «Da qui non vedo la sua posta, Sir: questa non la posso fare.»).
 Esempio: «ogni giorno alle 9 controlla gli ordini di Denim e avvisami» → {"nome":"Ordini Denim","passi":[{"fai":"dati","app":"denim","se":"nuovi"},{"fai":"avvisa","testo":"Sir, ordini di Denim: {dettaglio}."}]}
 Le sue app:
 ${elenco}`;
+  const detto = frase.toLowerCase(), nominati = ((app ?? []) as any[]).filter((a) => detto.includes(String(a.nome).toLowerCase()));
+  const citata = /\b(file|foto|cartell|archivi|pdf|csv|immagin|video|audio|document)/.test(detto) || nominati.some((a) => a.tipo === "PROGRAMMA") ? null : nominati[0] ?? null;
   const messaggi: any[] = [{ role: "user", content: `«${frase}»` }];
   let costo = 0, nome = "", passi: any[] = [], programma: any = null, prove: any = null;
   for (let giro = 0; giro < 3; giro++) {
@@ -994,6 +996,11 @@ ${elenco}`;
     await segnaConsumo(MODELLO_RAPIDO, "app_automazione", d.usage, inizio, { automazione: nome, ...(giro ? { correzione: giro } : {}) });
     if (r && typeof r.no === "string" && r.no.trim()) return { errore: r.no.trim().slice(0, 300), stato: 422, costo };
     passi = r ? passiValidi(r.passi, ids) : [];
+    // 31 dic: «quanto ho guadagnato con Cassa» sono dati di un'app: un programma non li vede (e costruirlo costa cento volte tanto)
+    if (citata && (typeof r?.programma === "string" && r.programma.trim() || passi.some((x) => x.fai === "programma"))) {
+      messaggi.push({ role: "assistant", content: testo }, { role: "user", content: `Un programma non vede i dati di «${citata.nome}»: usa i passi "dati" e "chiedi". Rimanda il JSON.` });
+      passi = []; continue;
+    }
     if (r && typeof r.programma === "string" && r.programma.trim() && !passi.length) {
       // serve un programma: lo costruisce l'officina (come CREA, con le sue prove) e l'automazione lo avvia
       const pnome = maiuscola(`programma ${nome.toLowerCase()}`).slice(0, 60), pid = await idLibero(idDi(pnome));
