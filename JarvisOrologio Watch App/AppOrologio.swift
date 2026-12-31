@@ -125,6 +125,9 @@ struct VistaAppOrologio: View {
     }
 
     private static func chiama(_ corpo: [String: Any], attesa: TimeInterval) async -> [String: Any]? {
+        #if DEBUG && targetEnvironment(simulator)
+        if ProvaPolso.lab { return FintoPolso.risposta() }              // banco: il laboratorio al polso, senza rete
+        #endif
         let token = PortachiaviOrologio.leggi()
         guard !token.isEmpty, let url = indirizzo else { return nil }
         var req = URLRequest(url: url)
@@ -139,7 +142,7 @@ struct VistaAppOrologio: View {
 
     private func carica() async {
         defer { caricato = true }
-        guard !PortachiaviOrologio.leggi().isEmpty else { errore = "Manca la parola d'ordine, Sir: apra JARVIS sull'iPhone."; return }
+        guard ProvaPolso.lab || !PortachiaviOrologio.leggi().isEmpty else { errore = "Manca la parola d'ordine, Sir: apra JARVIS sull'iPhone."; return }
         let chiesto = Date()
         guard let o = await Self.chiama(["azione": "elenco"], attesa: 20) else {
             if progetti.isEmpty { errore = "Non raggiungo il workshop, Sir." }

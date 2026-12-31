@@ -92,8 +92,8 @@ ${momenti.map((m) => JSON.stringify(m)).join("\n")}
 """##
 }
 
-/// Con POLSO_LAB ogni richiesta dell'orologio finisce qui: a jarvis-app il momento scelto, a tutte le altre niente (non esce una richiesta vera).
-nonisolated final class FintoPolso: URLProtocol, @unchecked Sendable {
+/// Con POLSO_LAB la pagina Workshop dell'orologio chiede qui invece che al server (URLSession.shared sull'orologio non passa dai finti di URLProtocol).
+nonisolated enum FintoPolso {
     private static let serratura = NSLock()
     nonisolated(unsafe) private static var riga = "{}"
     nonisolated(unsafe) private static var quante = 0
@@ -104,13 +104,13 @@ nonisolated final class FintoPolso: URLProtocol, @unchecked Sendable {
     static func metti(_ nome: String) { serratura.lock(); riga = momenti.first { $0.nome == nome }?.riga ?? "{}"; serratura.unlock() }
     static func chieste() -> Int { serratura.lock(); defer { serratura.unlock() }; return quante }
 
-    /// Le date «@millesimi» diventano vere, da adesso.
-    private static func adesso() -> String {
+    /// La risposta di quel momento: le date «@millesimi» diventano vere, da adesso.
+    static func risposta() -> [String: Any]? {
         serratura.lock()
         let t = riga
         quante += 1
         serratura.unlock()
-        guard let re = try? NSRegularExpression(pattern: "@(-?[0-9]+)") else { return t }
+        guard let re = try? NSRegularExpression(pattern: "@(-?[0-9]+)") else { return nil }
         let f = ISO8601DateFormatter()
         f.formatOptions = [.withInternetDateTime, .withFractionalSeconds]
         let n = NSMutableString(string: t)
@@ -118,19 +118,7 @@ nonisolated final class FintoPolso: URLProtocol, @unchecked Sendable {
             let ms = Double(n.substring(with: m.range(at: 1))) ?? 0
             n.replaceCharacters(in: m.range, with: f.string(from: Date().addingTimeInterval(ms / 1000)))
         }
-        return n as String
-    }
-
-    override class func canInit(with request: URLRequest) -> Bool { request.url?.scheme?.hasPrefix("http") == true }
-    override class func canonicalRequest(for request: URLRequest) -> URLRequest { request }
-    override func stopLoading() {}
-    override func startLoading() {
-        let sua: Bool = request.url?.path.hasSuffix("/jarvis-app") == true
-        let d = Data((sua ? Self.adesso() : "{}").utf8)
-        guard let u = request.url, let h = HTTPURLResponse(url: u, statusCode: 200, httpVersion: "HTTP/1.1", headerFields: ["Content-Type": "application/json"]) else { return }
-        client?.urlProtocol(self, didReceive: h, cacheStoragePolicy: .notAllowed)
-        client?.urlProtocol(self, didLoad: d)
-        client?.urlProtocolDidFinishLoading(self)
+        return (try? JSONSerialization.jsonObject(with: Data((n as String).utf8))) as? [String: Any]
     }
 }
 #endif

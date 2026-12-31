@@ -30,7 +30,6 @@ enum PortachiaviOrologio {
     private static let servizio = "it.discosizer.jarvis.token"
 
     static func leggi() -> String {
-        if ProvaPolso.lab { return "banco" }                 // banco: niente rete, risponde FintoPolso
         let q: [String: Any] = [kSecClass as String: kSecClassGenericPassword,
                                 kSecAttrService as String: servizio,
                                 kSecReturnData as String: true,

@@ -112,7 +112,6 @@ import Darwin
         partita = true
         try? FileManager.default.removeItem(at: cartella.appendingPathComponent("registro.txt"))
         Self.battito()
-        if Self.lab { _ = URLProtocol.registerClass(FintoPolso.self) }
         Task { @MainActor in if Self.lab { await giroLab() } else if Self.sole.isEmpty { await giro() } else { await unaSola() } }
     }
 
