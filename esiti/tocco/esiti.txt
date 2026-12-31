@@ -55,3 +55,15 @@
 684.9554 I isola del Workshop: senza gettone
 685.5788 E {"dove":"199,759 180×39","ferma-ms":171,"ok":true,"prova":"ws-tocco","tasto":"Correggi"}
 700.8243 E {"ok":true,"prova":"ws-correggi"}
+711.5958 E {"dove":"263,756 59×52","ferma-ms":128,"ok":true,"prova":"ws-tocco","tasto":"Pubblica"}
+713.1570 E {"frase":"JARVIS: «3 prove non passano: «SCHERMO», «TOCCO» e «Somma due lotti». La metto online lo stesso, Sir?»","ok":true,"prova":"ws-pubblica-storta"}
+715.4087 E {"dove":"12,759 180×39","ferma-ms":136,"ok":true,"prova":"ws-tocco","tasto":"No"}
+715.4100 E {"ok":true,"prova":"ws-non-pubblicata"}
+717.0853 E {"dove":"305,59 76×44","ferma-ms":144,"ok":true,"prova":"ws-tocco","tasto":"Torna al Workshop"}
+721.1523 I isola del Workshop: senza gettone
+721.1921 E {"frase":"crea un sito vetrina per le tele","ms":179,"ok":true,"prova":"ws-voce","risposta":"Ci lavoro, Sir: di solito un paio di minuti. Può fare altro, Le dico io quando è pronta."}
+738.0363 E {"ferma-ms":158,"lavoro":"f","ok":true,"passi":["Capisco","Codice","Da provare"],"prova":"ws-segui","secondi":16}
+742.3993 E {"ok":true,"passi":["Capisco","Codice","Da provare"],"presa":true,"prova":"ws-da-provare"}
+748.3845 E {"dove":"303,599 62×22","ferma-ms":87,"ok":true,"prova":"ws-tocco","tasto":"Prova Vetrina"}
+779.7597 E {"ferma-ms":123,"lavoro":"f2","ok":false,"passi":["Da provare"],"prova":"ws-segui","secondi":30}
+779.7605 E {"ok":false,"passi":["Da provare"],"prova":"ws-provata-dopo"}
