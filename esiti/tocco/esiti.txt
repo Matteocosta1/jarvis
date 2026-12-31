@@ -12,3 +12,25 @@
 476.3154 E {"dove":"29,268 106×39","ferma-ms":769,"ok":false,"prova":"ws-tocco","tasto":"Crea"}
 476.3158 E {"crea":"[\"tipo\": APP, \"scelto\": 0, \"stanotte\": 0, \"descrizione\": un'app per i lotti in magazzino, con pezzi, prezzo e il totale in euro, \"nome\": Lotti, \"azione\": crea]","ok":true,"prova":"ws-richiesta"}
 478.5293 E {"ok":true,"prova":"ws-riquadro-in-vista"}
+508.1479 E {"ferma-ms":409,"lavoro":"b","ok":true,"passi":["Capisco","Codice","Prova","Correggo 1 di 3","Prova","Pronta"],"prova":"ws-segui","secondi":26}
+508.1487 E {"ok":true,"passi":["Capisco","Codice","Prova","Correggo 1 di 3","Prova","Pronta"],"prova":"ws-crea"}
+510.3616 E {"apri":true,"ok":true,"prova":"ws-pronta"}
+512.0823 E {"dove":"30,616 72×34","ferma-ms":789,"ok":false,"prova":"ws-tocco","tasto":"APRI"}
+517.0024 E {"dove":"5,756 59×52","ok":true,"prova":"ws-dock","tasto":"Voce"}
+517.0043 E {"dove":"69,756 59×52","ok":true,"prova":"ws-dock","tasto":"Modifica"}
+517.0064 E {"dove":"134,756 59×52","ok":true,"prova":"ws-dock","tasto":"Prove"}
+517.0076 E {"dove":"199,756 59×52","ok":true,"prova":"ws-dock","tasto":"Versioni"}
+517.0081 E {"dove":"263,756 59×52","ok":true,"prova":"ws-dock","tasto":"Pubblica"}
+517.0086 E {"dove":"328,756 59×52","ok":true,"prova":"ws-dock","tasto":"Codice"}
+521.3890 E {"dove":"134,756 59×52","ferma-ms":157,"ok":true,"prova":"ws-tocco","tasto":"Prove"}
+523.7297 E {"correggi":false,"ok":true,"prova":"ws-foglio-prove"}
+525.0823 E {"dove":"164,686 131×28","ferma-ms":87,"ok":true,"prova":"ws-tocco","tasto":"Somma due lotti, passata"}
+526.5362 E {"ok":true,"prova":"ws-pillola"}
+528.5032 I isola del Workshop: senza gettone
+528.8570 E {"dove":"12,759 367×39","ferma-ms":314,"ok":true,"prova":"ws-tocco","tasto":"Prova"}
+531.5725 E {"lavora":true,"ok":true,"prova":"ws-riprova"}
+546.6744 E {"dove":"69,756 59×52","ferma-ms":87,"ok":true,"prova":"ws-tocco","tasto":"Modifica"}
+549.5062 E {"ok":true,"prova":"ws-sopra-tastiera","sotto":496,"tastiera":516,"tasto":"Applica"}
+550.8297 I isola del Workshop: senza gettone
+551.6919 E {"dove":"199,457 180×39","ferma-ms":333,"ok":true,"prova":"ws-tocco","tasto":"Applica"}
+554.4288 E {"ok":true,"prova":"ws-modifica-parte"}

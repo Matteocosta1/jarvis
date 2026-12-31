@@ -1,40 +1,40 @@
-474.5206 B 305 libswiftCore.dylib`_ZN5swift12metadataimpl29FixedSizeBufferValueWitnessesINS0_14ValueWitnessesINS0_20OpaqueExistentialBoxILj0EEEEELb1ELm32ELm8ELb1EE23getEnumTagSinglePayloadEPKNS_11OpaqueValueEjPKNS_14TargetMetadataINS_9InProcessEEE < libswiftCore.dylib`_ZL7tryCastPN5swift11OpaqueValueEPKNS_14TargetMetadataINS_9InProcessEEES1_S6_RS6_S7_bb < libswiftCore.dylib`swift_dynamicCast < SwiftUICore`$s7SwiftUI23AccessibilityPropertiesVy13PropertyValueQzxmcAA0cD3KeyRzluigAC06TraitsG0V_Tt0B5 < SwiftUICore`$s7SwiftUI23AccessibilityPropertiesV6traitsAA0C17NullableOptionSetVyAA0c5TraitH0VGvg < SwiftUI`$s7SwiftUI17AccessibilityNodeC28_accessibilityAutomationTypeSo012AXAutomationG0VyF < SwiftUI`$s7SwiftUI17AccessibilityNodeC28_accessibilityAutomationTypeSo012AXAutomationG0VyFTo < UIAccessibility`-[NSObject(AXPrivCategory) _iosAccessibilityAttributeValue:] < UIAccessibility`_accessibilityAttributesForObject < UIAccessibility`_fetchAttributesIfNecessary < UIAccessibility`_accessibilityAttributesForObject < UIAccessibility`-[NSObject(UIAccessibilityAutomation) _accessibilityUserTestingSnapshotDescendantsWithAttributes:maxDepth:maxChildren:maxArrayCount:honorsModalViews:] < UIAccessibility`-[NSObject(UIAccessibilityAutomation) _accessibilityUserTestingSnapshotWithOptions:] < UIAccessibility`-[NSObject(AXPrivCategory) _iosAccessibilityAttributeValue:forParameter:] < UIKit`-[UIApplicationAccessibility _iosAccessibilityAttributeValue:forParameter:] < UIAccessibility`_copyParameterizedAttributeValueCallback < AXRuntime`___AXXMIGCopyParameterizedAttributeValue_block_invoke < AXRuntime`_handleNonMainThreadCallback < AXRuntime`_AXXMIGCopyParameterizedAttributeValue < AXRuntime`_XCopyParameterizedAttributeValue < AXRuntime`mshMIGPerform < CoreFoundation`__CFRUNLOOP_IS_CALLING_OUT_TO_A_SOURCE1_PERFORM_FUNCTION__ < CoreFoundation`__CFRunLoopDoSource1 < CoreFoundation`__CFRunLoopRun < CoreFoundation`CFRunLoopRunSpecific < GraphicsServices`GSEventRunModal < UIKitCore`-[UIApplication _run] < UIKitCore`UIApplicationMain < SwiftUI`$s7SwiftUI17KitRendererCommon33_ACC2C5639A7D76F611E170E831FCA491LLys5NeverOyXlXpFAESpySpys4Int8VGSgGXEfU_ < SwiftUI`$s7SwiftUI6runAppys5NeverOxAA0D0RzlF < SwiftUI`$s7SwiftUI3AppPAAE4mainyyFZ < Untitled Project.debug.dylib`$s16Untitled_Project9JarvisAppV5$mainyyFZ < Untitled Project.debug.dylib`__debug_main_executable_dylib_entry_point < 0x100efd3d4 < 0x10101ab98
-474.6338 F 113
-474.7247 F 91
-474.8485 G fascia -1 riceve? accesa true spenta false rett (359.8500000000001, 119.16666666666666, 38.0, 105.18465914023201) dito (83.0, 288.0) dentro false foglio false stato 0
-474.8488 G fascia 1 riceve? accesa false spenta false rett (0.0, 0.0, 0.0, 0.0) dito (83.0, 288.0) dentro false foglio false stato 0
-474.7718 T giu 83.0 288.0 arrivato 474.8497
-474.8385 T su 83.0 288.0 arrivato 474.8773
-474.8774 M 0
-474.8819 P tick
-474.8836 F 129
-475.2033 I isola del Workshop: senza gettone
-475.6526 F 769
-475.6527 B 328 libsystem_kernel.dylib`mach_msg2_trap < libsystem_kernel.dylib`mach_msg2_internal < libsystem_kernel.dylib`mach_msg_overwrite < libsystem_kernel.dylib`mach_msg < libdispatch.dylib`_dispatch_mach_send_and_wait_for_reply < libdispatch.dylib`dispatch_mach_send_with_result_and_wait_for_reply < libxpc.dylib`xpc_connection_send_message_with_reply_sync < BoardServices`-[BSXPCServiceConnectionMessage _sendWithMode:] < BoardServices`-[BSXPCServiceConnectionMessage sendSynchronouslyWithError:] < BoardServices`__71+[BSXPCServiceConnectionProxy createImplementationOfProtocol:forClass:]_block_invoke < ActivityKit`block_destroy_helper.83 < ActivityKit`block_destroy_helper.83 < ActivityKit`block_destroy_helper.43 < libswiftDispatch.dylib`$sxs5Error_pIgrzo_xsAA_pIegrzo_lTRTA < libswiftDispatch.dylib`$sxs5Error_pIgrzo_xsAA_pIegrzo_lTRTA.64 < libswiftDispatch.dylib`$sSo17OS_dispatch_queueC8DispatchE11_syncHelper33_F417D752D2C4E9330E1C700411CE0C6ALL2fn7execute6rescuexyyyXEXE_xyKXExs5Error_pKXEtKlFyxyKcXEfU_yyXEfU_ < libswiftDispatch.dylib`$sSiIgy_SiIegy_TRTA < libswiftDispatch.dylib`$sIeg_IyB_TR < libdispatch.dylib`_dispatch_client_callout < libdispatch.dylib`_dispatch_lane_barrier_sync_invoke_and_complete < libswiftDispatch.dylib`$sSo17OS_dispatch_queueC8DispatchE12asyncAndWait7executexxyKXE_tKlFyyyXEcABcfu_yyyXEcfu0_Tm < libswiftDispatch.dylib`$sSo17OS_dispatch_queueC8DispatchE4sync7executexxyKXE_tKlFyyyXEcABcfu_yyyXEcfu0_TA < libswiftDispatch.dylib`$sSo17OS_dispatch_queueC8DispatchE11_syncHelper33_F417D752D2C4E9330E1C700411CE0C6ALL2fn7execute6rescuexyyyXEXE_xyKXExs5Error_pKXEtKlF < libswiftDispatch.dylib`$sSo17OS_dispatch_queueC8DispatchE12asyncAndWait7executexxyKXE_tKlFTm < libswiftDispatch.dylib`$sSo17OS_dispatch_queueC8DispatchE4sync7executexxyKXE_tKlF < ActivityKit`block_destroy_helper.43 < ActivityKit`block_destroy_helper.39 < ActivityKit`block_destroy_helper.39 < Untitled Project.debug.dylib`$s16Untitled_Project11IsolaJarvisO8workshopyyAA11ProgettoAppVFZ < Untitled Project.debug.dylib`$s16Untitled_Project8VistaAppV04creaD033_A18D74826334B2C6A3C3CBBD4DCC6FE6LL8stanotte5detta5campoAA08ProgettoD0VSgSb_SSSgSbtYaFTY4_ < libswift_Concurrency.dylib`_ZN5swift34runJobInEstablishedExecutorContextEPNS_3JobE < libswift_Concurrency.dylib`_ZL17swift_job_runImplPN5swift3JobENS_17SerialExecutorRefE < libdispatch.dylib`_dispatch_main_queue_drain < libdispatch.dylib`_dispatch_main_queue_callback_4CF < CoreFoundation`__CFRUNLOOP_IS_SERVICING_THE_MAIN_DISPATCH_QUEUE__ < CoreFoundation`__CFRunLoopRun < CoreFoundation`CFRunLoopRunSpecific < GraphicsServices`GSEventRunModal < UIKitCore`-[UIApplication _run] < UIKitCore`UIApplicationMain < SwiftUI`$s7SwiftUI17KitRendererCommon33_ACC2C5639A7D76F611E170E831FCA491LLys5NeverOyXlXpFAESpySpys4Int8VGSgGXEfU_ < SwiftUI`$s7SwiftUI6runAppys5NeverOxAA0D0RzlF < SwiftUI`$s7SwiftUI3AppPAAE4mainyyFZ < Untitled Project.debug.dylib`$s16Untitled_Project9JarvisAppV5$mainyyFZ < Untitled Project.debug.dylib`__debug_main_executable_dylib_entry_point < 0x100efd3d4 < 0x10101ab98
-475.6527 B 728 libswiftCore.dylib`_ZNK5swift16MetadataCacheKeyeqERKS0_ < libswiftCore.dylib`_ZN5swift25ConcurrentReadableHashMapINS_21HashMapElementWrapperIN12_GLOBAL__N_117GenericCacheEntryEEENS_5MutexEE4findINS_16MetadataCacheKeyEEENSt3__14pairIPS4_jEERKT_NS6_12IndexStorageEmSB_ < libswiftCore.dylib`_ZL25_swift_getGenericMetadataN5swift15MetadataRequestEPKPKvPKNS_27TargetTypeContextDescriptorINS_9InProcessEEE < libswiftCore.dylib`__swift_instantiateCanonicalPrespecializedGenericMetadata < SwiftUICore`$s7SwiftUI16ChildEnvironment33_3B04936F6043A290A3E53AE94FE09355LLV11updateValueyyF < SwiftUICore`$s14AttributeGraph0A0VyACyxGqd__c5ValueQyd__RszAA12StatefulRuleRd__lufcADSPyqd__GXEfU_ySv_So11AGAttributeatcyXEfU_ySv_AJtcfu_TA < AttributeGraph`_ZN2AG5Graph11UpdateStack6updateEv < AttributeGraph`_ZN2AG5Graph16update_attributeENS_4data3ptrINS_4NodeEEEj < AttributeGraph`_ZN2AG8Subgraph6updateEj < SwiftUICore`$s7SwiftUI9GraphHostC14runTransaction_2do2idyAA0F0VSg_yyXEs6UInt32VSgtF03$s7a3UI9cD97C17flushTransactionsyyFyycAA16AsyncTransaction33_F9F204BD2F8DB167A76F17F3FB1B3335LLVYbcfu_yycfu0_AA0pF001_rstuvwxyZ5B3335LLVTf1ncnn_nTf4nnng_nTm < SwiftUICore`$s7SwiftUI9GraphHostC17flushTransactionsyyF < SwiftUI`$s7SwiftUI14_UIHostingViewC14_renderForTest8intervalySd_tFyAA9GraphHostCXEfU_ < SwiftUICore`$s7SwiftUI17ViewGraphDelegatePAAE06updateD04bodyqd__qd__AA0D4HostCXE_tlFqd__AA0cD0CXEfU_TA < SwiftUICore`$s7SwiftUI16ViewRendererHostPAAE06updateC5Graph4bodyqd__qd__AA0cG0CXE_tlF < SwiftUICore`$s7SwiftUI17ViewGraphDelegatePAAE06updateD04bodyqd__qd__AA0D4HostCXE_tlF < SwiftUI`$s7SwiftUI14_UIHostingViewC16beginTransactionyyFyycfU_yycfU_yyXEfU_ < SwiftUI`$s7SwiftUI14_UIHostingViewC16beginTransactionyyFyycfU_yycfU_yyXEfU_TA < SwiftUICore`$s7SwiftUI6UpdateO6ensureyxxyKXEKlFZxyKXEfU_ < SwiftUICore`$s7SwiftUI6UpdateO6ensureyxxyKXEKlFZ < SwiftUI`$s7SwiftUI14_UIHostingViewC16beginTransactionyyFyycfU_yycfU_TA < SwiftUICore`$sIg_Ieg_TR < SwiftUICore`$sSo9NSRunLoopC7SwiftUIE11addObserveryyyycFZySo05CFRunbF3RefaSg_So0gB8ActivityVSvSgtcfU_Tf4ddd_n < CoreFoundation`__CFRUNLOOP_IS_CALLING_OUT_TO_AN_OBSERVER_CALLBACK_FUNCTION__ < CoreFoundation`__CFRunLoopDoObservers < CoreFoundation`__CFRunLoopRun < CoreFoundation`CFRunLoopRunSpecific < GraphicsServices`GSEventRunModal < UIKitCore`-[UIApplication _run] < UIKitCore`UIApplicationMain < SwiftUI`$s7SwiftUI17KitRendererCommon33_ACC2C5639A7D76F611E170E831FCA491LLys5NeverOyXlXpFAESpySpys4Int8VGSgGXEfU_ < SwiftUI`$s7SwiftUI6runAppys5NeverOxAA0D0RzlF < SwiftUI`$s7SwiftUI3AppPAAE4mainyyFZ < Untitled Project.debug.dylib`$s16Untitled_Project9JarvisAppV5$mainyyFZ < Untitled Project.debug.dylib`__debug_main_executable_dylib_entry_point < 0x100efd3d4 < 0x10101ab98
-475.8520 F 199
-475.9840 F 132
-476.1506 F 167
-476.3154 E {"dove":"29,268 106×39","ferma-ms":769,"ok":false,"prova":"ws-tocco","tasto":"Crea"}
-476.3158 E {"crea":"[\"tipo\": APP, \"scelto\": 0, \"stanotte\": 0, \"descrizione\": un'app per i lotti in magazzino, con pezzi, prezzo e il totale in euro, \"nome\": Lotti, \"azione\": crea]","ok":true,"prova":"ws-richiesta"}
-476.3507 F 200
-476.5019 F 151
-476.6672 F 165
-476.8840 F 217
-476.9906 F 90
-477.0788 F 60
-477.3672 F 116
-477.4795 F 77
-477.5674 F 49
-477.8008 F 116
-478.0027 F 184
-478.2822 F 279
-478.3682 F 76
-478.4172 F 49
-478.4673 F 50
-478.5293 E {"ok":true,"prova":"ws-riquadro-in-vista"}
-478.5352 F 68
-478.6064 G fascia -1 riceve? accesa true spenta false rett (359.8500000000001, 119.16666666666666, 38.0, 105.18465914023201) dito (370.0, 260.0) dentro false foglio false stato 0
-478.6065 G fascia 1 riceve? accesa false spenta false rett (0.0, 0.0, 0.0, 0.0) dito (370.0, 260.0) dentro false foglio false stato 0
-478.5582 T giu 370.0 260.0 arrivato 478.6072
-478.6141 F 79
+552.8017 F 71
+552.8956 F 68
+552.9839 F 65
+553.0635 F 61
+553.1613 F 77
+553.2098 F 49
+553.3898 F 135
+553.4767 F 58
+553.5767 F 75
+553.8507 F 274
+553.9772 F 93
+554.0952 F 77
+554.1874 F 65
+554.2508 F 63
+554.3611 F 56
+554.4288 E {"ok":true,"prova":"ws-modifica-parte"}
+554.4344 F 49
+554.5304 G fascia -1 riceve? accesa true spenta false rett (359.8500000000001, 119.16666666666666, 38.0, 105.18465914023201) dito (196.0, 150.0) dentro false foglio false stato 0
+554.5307 G fascia 1 riceve? accesa false spenta false rett (0.0, 0.0, 0.0, 0.0) dito (196.0, 150.0) dentro false foglio false stato 0
+554.4611 T giu 196.0 150.0 arrivato 554.5316
+554.5356 F 80
+554.5278 T su 196.0 150.0 arrivato 554.6305
+554.6305 M 0
+554.6385 F 103
+554.7607 F 122
+554.8098 F 49
+554.8911 F 81
+554.9516 F 61
+555.0556 F 104
+555.1518 F 67
+555.2270 F 58
+555.4091 F 49
+555.4633 F 54
+555.5307 F 46
+555.7006 F 106
+555.7844 F 66
+555.8388 F 54
+555.8841 F 45
+556.0258 F 119
+556.1840 F 158
