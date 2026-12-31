@@ -1853,15 +1853,16 @@ struct LevaApp: View {
 /// La riga trascinata verso sinistra scopre ELIMINA (bordo rosso e cestino, come CONFERMA); lasciata oltre la soglia torna al suo
 /// posto e JARVIS chiede nel riquadro. Conta solo il trascinamento orizzontale: in verticale la pagina scorre come sempre.
 /// 31 dic (il robot, iOS 27): un colpo svelto in su o in giù cominciato su una riga, o appena sopra, non faceva scorrere la pagina. Se il dito passa
-/// i 18 punti in un fotogramma solo, il trascinamento di SwiftUI parte insieme allo scorrimento e iOS annulla quest'ultimo. Da iOS 18 lo swipe è
-/// quello di iOS (`SwipeSinistra`) e comincia solo se il dito va di lato: in verticale non parte mai e la pagina è libera.
+/// i 18 punti in un fotogramma solo, il trascinamento di SwiftUI parte insieme allo scorrimento e iOS annulla quest'ultimo. Lì lo swipe è quello di
+/// iOS (`SwipeSinistra`) e comincia solo se il dito va di lato: in verticale non parte mai e la pagina è libera. Su iOS 18 (il suo) non succede, provato
+/// con gli stessi colpi: resta com'era.
 private struct ScorriElimina: ViewModifier {
     let attivo: Bool
     let chiedi: () -> Void
-    /// iOS 17 · 14 dic (debug): il trascinamento in uno stato di gesto, non in @State: se lo scorrimento della pagina prende il dito a metà,
+    /// Fino a iOS 18 · 14 dic (debug): il trascinamento in uno stato di gesto, non in @State: se lo scorrimento della pagina prende il dito a metà,
     /// iOS annulla il gesto senza chiamare `onEnded` e la riga restava spostata con ELIMINA scoperto. Così torna da sola al suo posto.
     @GestureState(resetTransaction: Transaction(animation: ScorriElimina.ritorno)) private var tiro = Tiro()
-    /// Da iOS 18: di quanto è spostata la riga.
+    /// Dopo iOS 18: di quanto è spostata la riga.
     @State private var spostata: CGFloat = 0
     private static let soglia: CGFloat = 76
     private static let ritorno: Animation = .timingCurve(0.2, 0.8, 0.2, 1, duration: 0.3)
@@ -1873,7 +1874,7 @@ private struct ScorriElimina: ViewModifier {
     }
 
     func body(content: Content) -> some View {
-        if #available(iOS 18.0, *) {
+        if #available(iOS 26.0, *) {
             scoperta(content, spostata)
                 .gesture(SwipeSinistra(attivo: attivo) { x in
                     spostata = Self.elastico(x)
