@@ -374,6 +374,7 @@ extension RegistaTocco {
         switch quale {
         case "corsa": await wsCorsa(); return
         case "isola": await wsIsola(); return
+        case "fondo": await wsFondo(); return
         default: break
         }
 
@@ -685,6 +686,81 @@ extension RegistaTocco {
         ComandiIsola.esegui?("nascondi")
         let via = await attendi(6) { isole().isEmpty }
         esito("ws-isola-nascosta", ["ok": via != nil, "gettone": "\(FintoWorkshop.chieste("isola").last ?? [:])"])
+        await chiudiWorkshop()
+    }
+
+    /// 31 dic: in fondo alla pagina cinque swipe verso il basso da (350, 260) non l'hanno fatta risalire. Qui: da dove parte il dito, dove sta la pagina, con un
+    /// tocco prima o no, veloce o piano; cosa c'è sotto il dito e quali gesti iOS ha fatto partire.
+    private func wsFondo() async {
+        guard let w = FasciaAlta.finestra else { return }
+        await dico("crea un'app per i lotti in magazzino", "Ci lavoro, Sir")                 // abbastanza righe da scorrere
+        _ = await attendi(50) { self.progetto("magazzino")?.pronta == true }
+        await dico("crea un sito col listino delle serigrafie", "Ci lavoro, Sir")
+        _ = await attendi(60) { self.progetto("listino")?.alLavoro == false }
+        await dormi(1.5)
+        /// Chi ascolta il dito in quel punto, dalla vista toccata fino alla finestra, e a che stato è (1 comincia, 2 si muove, 3 finito, 4 annullato, 5 no).
+        func gesti(_ p: CGPoint, soloVivi: Bool) -> String {
+            var v: UIView? = w.hitTest(p, with: nil), nomi: [String] = []
+            while let x = v {
+                for g in x.gestureRecognizers ?? [] {
+                    let s: Int = g.state.rawValue
+                    if soloVivi && s == 0 { continue }
+                    nomi.append("\(type(of: g))=\(s)\(g.isEnabled ? "" : " spento")")
+                }
+                v = x.superview
+            }
+            return nomi.joined(separator: " ")
+        }
+        func inFondo() async {
+            for _ in 0..<9 {
+                if let s = scorre(), s.y >= s.fondo - 1 { break }
+                await dita([Self.strada(CGPoint(x: 200, y: 640), CGPoint(x: 200, y: 340), durata: 0.3, fermo: (0.02, 0.12))])
+                await pagFerma("giù")
+            }
+        }
+        /// Uno swipe verso il basso: la pagina deve risalire.
+        func su(_ nome: String, _ da: CGPoint, piano: Bool = false) async {
+            let v = await censisci("ws-fondo")
+            let sotto: String = v.filter { $0.rett.contains(da) && $0.rett.height < 200 }.min { $0.rett.width * $0.rett.height < $1.rett.width * $1.rett.height }?.nome ?? "niente"
+            let prima = scorre()?.y ?? -1, fondo = scorre()?.fondo ?? -1
+            let chi: String = String(describing: type(of: w.hitTest(da, with: nil) ?? w))
+            var vivi: Set<String> = []
+            var corre = true
+            let guarda = Task { @MainActor in
+                while corre { for x in gesti(da, soloVivi: true).split(separator: " ") { vivi.insert(String(x)) }; await dormi(0.012) }
+            }
+            let a = CGPoint(x: da.x, y: min(da.y + 440, 760))
+            await dita([piano ? Self.lenta(da, a, durata: 0.6, passi: 14) : Self.strada(da, a, durata: 0.16)])
+            await dormi(0.25)
+            corre = false
+            _ = await guarda.value
+            let subito = scorre()?.y ?? -1
+            await pagFerma("su " + nome)
+            let dopo = scorre()?.y ?? -1
+            esito("ws-fondo", ["ok": prima - dopo > 60, "come": nome, "da": "\(Int(da.x)),\(Int(da.y))", "sotto": sotto, "vista": chi, "prima": Int(prima), "subito": Int(subito), "dopo": Int(dopo), "fondo": Int(fondo), "gesti": vivi.sorted().joined(separator: " ")])
+        }
+        await inFondo()
+        await foto("fondo-0")
+        segna("R", "chi ascolta in 350,260: " + gesti(CGPoint(x: 350, y: 260), soloVivi: false))
+        let punti: [(String, CGPoint)] = [("350-260", CGPoint(x: 350, y: 260)), ("350-260 bis", CGPoint(x: 350, y: 260)), ("200-260", CGPoint(x: 200, y: 260)), ("200-420", CGPoint(x: 200, y: 420)),
+                                          ("60-600", CGPoint(x: 60, y: 600)), ("350-300", CGPoint(x: 350, y: 300)), ("350-235", CGPoint(x: 350, y: 235)), ("200-150", CGPoint(x: 200, y: 150))]
+        for (n, p) in punti where !robotMuto { await inFondo(); await su("fondo " + n, p) }
+        for (n, p) in punti.prefix(4) where !robotMuto {
+            await inFondo()
+            _ = await premi("Denim", tasto: false, "fondo-denim")
+            await su("dopo il tocco " + n, p)
+        }
+        await inFondo()
+        await su("piano", CGPoint(x: 350, y: 260), piano: true)
+        await inFondo()
+        await su("piano dal centro", CGPoint(x: 200, y: 420), piano: true)
+        // le testate dei gruppi, a metà pagina: il dito ci parte sopra
+        await inCima()
+        for nome in ["APP, ", "SITI, ", "AUTOMAZIONI, "] where !robotMuto {
+            await inFondo()
+            if let r = trova(await censisci("ws-fondo"), nome, inizio: true, tasto: false) { await su("testata " + nome, CGPoint(x: r.maxX - 40, y: r.midY)) }
+        }
+        await foto("fondo-1")
         await chiudiWorkshop()
     }
 

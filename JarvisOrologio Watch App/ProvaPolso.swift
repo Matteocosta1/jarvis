@@ -19,8 +19,8 @@ import Darwin
     nonisolated static let sole: [String] = (ProcessInfo.processInfo.environment["POLSO_SOLE"] ?? "").split(separator: ",").map(String.init)
     /// 31 dic: solo la pagina Workshop, in ogni momento di un lavoro (ProvaPolsoDati.swift), senza rete.
     nonisolated static let lab: Bool = ProcessInfo.processInfo.environment["POLSO_LAB"] != nil
-    /// Le pagine si aprono già scorse fin qui (nil: dall'alto), per fotografare quello che sta sotto.
-    static var ancora: UnitPoint?
+    /// Nel Workshop solo le carte, senza quello che sta sopra: per fotografarle.
+    static var soloCarte = false
     static let condivisa = ProvaPolso()
     /// Col robot (DitoPolso.m) le due parti si parlano in una cartella del Mac; da sola, nei suoi documenti.
     nonisolated static let cartella: URL = ProcessInfo.processInfo.environment["POLSO_CARTELLA"].map { URL(fileURLWithPath: $0) }
@@ -123,8 +123,8 @@ import Darwin
         let r = RegiaPolso.condivisa, pagina = RegiaPolso.nome(Reparto.app)
         var storte = 0
         for m in FintoPolso.momenti {
-            for (dove, punto) in [("alto", nil), ("fondo", UnitPoint.bottom)] as [(String, UnitPoint?)] {
-                Self.ancora = punto
+            for (dove, carte) in [("alto", false), ("carte", true)] as [(String, Bool)] {
+                Self.soloCarte = carte
                 FintoPolso.metti(m.nome)
                 let prima = FintoPolso.chieste()
                 _ = Self.fermo()
@@ -139,7 +139,7 @@ import Darwin
                 scrivi("\(bene ? "bene " : "ROSSA") \(m.nome) \(dove): davanti \(davanti), letture \(lette), fermo \(f) ms, memoria \(Self.memoria()) MB")
             }
         }
-        Self.ancora = nil
+        Self.soloCarte = false
         for k in 0..<3 {
             UserDefaults.standard.set(k, forKey: SezioneOlo.app.chiave)
             FintoPolso.metti("correggi")
@@ -150,7 +150,7 @@ import Darwin
             await dormi(0.9)
         }
         // a pagina aperta: il lavoro va avanti, la pagina lo legge da sola ogni 4 secondi e, finito, smette
-        Self.ancora = .bottom
+        Self.soloCarte = true
         FintoPolso.metti("codice")
         r.apri?(.app)
         await dormi(3)

@@ -38,6 +38,27 @@ struct VistaAppOrologio: View {
 
     var body: some View {
         CorniceOrologio(titolo: "Workshop", pronto: caricato) {
+            #if DEBUG && targetEnvironment(simulator)
+            if !ProvaPolso.soloCarte { testaPagina }                      // banco: per fotografare le carte, sopra si toglie tutto
+            #else
+            testaPagina
+            #endif
+            ForEach(carte) { a in carta(a) }
+        }
+        .task { await carica() }
+        // mentre una costruisce: l'elenco ogni 4 secondi (la percentuale, il passo, Pronta); cambiato il passo, il compito riparte
+        .task(id: passoLettura) {
+            let passo = passoLettura
+            guard passo > 0 else { return }
+            while !Task.isCancelled {
+                try? await Task.sleep(for: .seconds(passo))
+                guard !Task.isCancelled else { return }
+                await carica()
+            }
+        }
+    }
+
+    @ViewBuilder private var testaPagina: some View {
             HStack(spacing: 8) {
                 ProvaOloPiccola(sezione: .app) { k, gc, W, H, t, M in prove.disegna(k, &gc, W, H, t, M, datiOlo, piccolo: true) }
                     .frame(width: 46, height: 46)
@@ -59,19 +80,6 @@ struct VistaAppOrologio: View {
             if let errore {
                 Text(errore).font(.footnote).foregroundStyle(.orange)
             }
-            ForEach(carte) { a in carta(a) }
-        }
-        .task { await carica() }
-        // mentre una costruisce: l'elenco ogni 4 secondi (la percentuale, il passo, Pronta); cambiato il passo, il compito riparte
-        .task(id: passoLettura) {
-            let passo = passoLettura
-            guard passo > 0 else { return }
-            while !Task.isCancelled {
-                try? await Task.sleep(for: .seconds(passo))
-                guard !Task.isCancelled else { return }
-                await carica()
-            }
-        }
     }
 
     /// Una carta: il nome e lo stato a destra, sotto il passo o il tipo (come `cartePolso` del mockup).

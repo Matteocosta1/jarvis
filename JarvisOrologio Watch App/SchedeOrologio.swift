@@ -64,9 +64,6 @@ struct CorniceOrologio<Contenuto: View>: View {
                     .padding(.horizontal, 4)
                     .clipShape(TaglioPolso(progresso: stampa))
             }
-            #if DEBUG && targetEnvironment(simulator)
-            .defaultScrollAnchor(ProvaPolso.ancora)              // banco: la pagina già scorsa
-            #endif
             .avvisaRighe()                       // MARK XI: toccando fuori da una riga di lato, la corona torna alla pagina
             .allowsHitTesting(mostrato)
             .accessibilityHidden(!mostrato)
