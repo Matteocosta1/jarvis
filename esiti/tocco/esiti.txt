@@ -57,3 +57,22 @@
 1366.1328 E {"frase":"a che punto è Magazzino","ms":3,"ok":true,"prova":"ws-voce","risposta":"Magazzino è pronta, Sir: 11 prove su 11."}
 1370.1168 E {"aperto":false,"chiesto":false,"come":"in diagonale","ok":true,"passi":0,"più a sinistra":0,"prova":"ws-swipe","torna":16}
 1370.1224 E {"frase":"a che punto è Magazzino","ms":3,"ok":true,"prova":"ws-voce","risposta":"Magazzino è pronta, Sir: 11 prove su 11."}
+1372.8527 E {"aperto":false,"chiesto":false,"come":"a destra","ok":true,"passi":0,"più a sinistra":0,"prova":"ws-swipe","torna":16}
+1372.8556 E {"frase":"a che punto è Magazzino","ms":2,"ok":true,"prova":"ws-voce","risposta":"Magazzino è pronta, Sir: 11 prove su 11."}
+1375.9030 E {"aperto":false,"chiesto":true,"come":"un'altra riga","ok":true,"passi":11,"più a sinistra":-99,"prova":"ws-swipe","torna":16}
+1380.7884 E {"dove":"82,259 77×18","ferma-ms":626,"ok":false,"prova":"ws-tocco","tasto":"Magazzino"}
+1380.7888 E {"ok":true,"prova":"ws-tocco-riga"}
+1384.4068 E {"dove":"305,59 76×44","ferma-ms":167,"ok":true,"prova":"ws-tocco","tasto":"Torna al Workshop"}
+1385.5714 E {"frase":"a che punto è Magazzino","ms":8,"ok":true,"prova":"ws-voce","risposta":"Magazzino è pronta, Sir: 11 prove su 11."}
+1388.5525 E {"aperto":false,"chiesto":true,"come":"dopo il tocco","ok":true,"passi":7,"più a sinistra":-99,"prova":"ws-swipe","torna":16}
+1388.9779 E {"ok":true,"prova":"ws-conferma"}
+1393.4344 E {"dove":"82,646 45×18","ferma-ms":210,"ok":true,"prova":"ws-tocco","tasto":"Acqua"}
+1395.1903 E {"chi":"Acqua","dove":"139","ok":true,"pagina":448,"prova":"ws-auto-vista"}
+1400.7493 E {"dove":"82,722 46×18","ferma-ms":183,"ok":true,"prova":"ws-tocco","tasto":"Denim"}
+1402.5492 E {"chi":"Denim","dove":"139","ok":true,"pagina":448,"prova":"ws-auto-vista"}
+1407.2127 E {"davanti":"Obiettivi","ok":true,"prova":"ws-obiettivi"}
+1426.8155 E {"dove":"40,565 313×38","ferma-ms":487,"ok":false,"prova":"ws-tocco","tasto":"Cosa cerco"}
+1431.1485 E {"ok":true,"prova":"ws-obi-tastiera","sotto":253,"tastiera":524,"tasto":"Crea"}
+1431.1493 E {"ok":true,"prova":"ws-obi-tastiera","sotto":253,"tastiera":524,"tasto":"Detta"}
+1440.5945 E {"dove":"(7.0, 637.6666666666666, 379.0, 110.33333333333337)","lunga":1017,"ok":true,"prova":"ws-chat-c'è"}
+1442.4486 E {"come":"chat in giù","da":"200,671","fatti":-132,"ok":true,"pan":"0 1 2","prima":453,"prova":"ws-colpo","velocità":500}
