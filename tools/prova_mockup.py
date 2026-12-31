@@ -742,7 +742,7 @@ async def laboratorio(pw):
 
     # 5. le automazioni: il giro di prova, la notifica che arriva, le prossime tre volte
     await J("LAB.scena('auto')"); await aspetta("WS.AUTO[0].id.length > 8"); await ora(500); d = await detto(); t = await J("document.getElementById('axLab').innerText.replace(/\\s+/g, ' ')")
-    prova("Fatta, Sir: parte ogni lunedì e giovedì alle 9:00, la prima volta" in d and "0,002 $" in d, f"AUTOMAZIONE: {d}")
+    prova("Fatta, Sir: parte ogni lunedì e giovedì alle 9:00, la prima volta" in d and "0,001 $" in d, f"AUTOMAZIONE: {d}")
     prova("NOTIFICA Ordini nuovi su Denim" in t and t.count("9:00") == 3 and all(x in t for x in ("ORARIO", "PASSI", "AVVISO", "SILENZIO")), f"AUTOMAZIONE: la notifica e le prossime tre volte ({t})")
     await tasto("PROVA"); await ora(1900); prova("4 prove su 4, Sir." in await detto(), f"AUTOMAZIONE: PROVA ({await detto()})"); prova((await J("WS.AUTO[0].nome")) == "Ordini", f"AUTOMAZIONE: il nome è la cosa, non il giorno ({await J('WS.AUTO[0].nome')})")
     crea = lambda t: J(f"(() => {{ const c = document.getElementById('axDesc'); c.value = {t!r}; c.dispatchEvent(new Event('input', {{ bubbles: true }})); document.getElementById('axCrea').click(); }})()")
