@@ -39,6 +39,28 @@ const crea = async (m, d = "un'app per i lotti in magazzino", altro = {}) => { c
 const pronta = (m, altro = {}) => { const a = { id: "magazzino", nome: "Magazzino", tipo: "APP", descrizione: "i lotti", stato: "pronta", versione: 1, scheda: JSON.parse(SCHEDA), prove: { ok: 3, tot: 3, elenco: bene.map(([n, ok]) => ({ n, ok })) }, costo: 0.1, pct: 100, passo: "Pronta", fase: "pronta", lavora: null, online: null, creata: m.iso(), aggiornata: m.iso(), avvisa_alle: null, esempio: null, inizio: null, pubblicata: null, online_ok: null, ...altro };
   m.tavole.jarvis_app.push(a); m.tavole.jarvis_app_versioni.push({ id: 1, app: a.id, numero: 1, codice: PAGINA("uno"), nota: "Prima versione", costo: 0.1, prove: a.prove, creata: m.iso() }); return a; };
 
+// ── GLI ORARI ── (la frase di lui → come si scrive nella riga, come la dice JARVIS, e le ore vere)
+caso("gli orari dalla frase", async () => {
+  const { regolaDi, prossimaDa, partiRoma } = nuovo().funzioni, ore = (r, n = 3, da = new Date("2026-12-31T18:31:00Z")) => { const v = []; for (let t = da; v.length < n;) { t = prossimaDa(r, t); const p = partiRoma(t); v.push(`${p.d} ${p.h}:${String(p.mi).padStart(2, "0")}`); } return v.join(", "); };
+  for (const [frase, orario, detta, prossime] of [
+    ["ogni due ore, dalle 9 alle 19, ricordami di bere", "ogni 2 ore 9:00-19:00", "ogni 2 ore dalle 9:00 alle 19:00", "1 9:00, 1 11:00, 1 13:00"],
+    ["ogni ora dalle 9 alle 7 ricordami di alzarmi", "ogni ora 9:00-19:00", "ogni ora dalle 9:00 alle 19:00", "1 9:00, 1 10:00, 1 11:00"],
+    ["ogni 3 ore dalle 8 di mattina alle 8 di sera", "ogni 3 ore 8:00-20:00", "ogni 3 ore dalle 8:00 alle 20:00", "31 20:00, 1 8:00, 1 11:00"],
+    ["ogni 4 ore dalle 22 alle 6 controlla il sito", "ogni 4 ore 22:00-6:00", "ogni 4 ore dalle 22:00 alle 6:00", "31 22:00, 1 2:00, 1 6:00"],
+    ["ogni ora dalle 9:30 alle 18 controlla gli ordini", "ogni ora 9:30-18:00", "ogni ora dalle 9:30 alle 18:00", "1 9:30, 1 10:30, 1 11:30"],
+    ["ogni 2 ore dalle 9 alle 19 dal lunedì al venerdì guarda gli ordini", "lun-ven ogni 2 ore 9:00-19:00", "dal lunedì al venerdì, ogni 2 ore dalle 9:00 alle 19:00", "1 9:00, 1 11:00, 1 13:00"],
+    ["ogni lunedì e giovedì, ogni ora dalle 10 a mezzogiorno, avvisami", "lun e gio ogni ora 10:00-12:00", "ogni lunedì e giovedì, ogni ora dalle 10:00 alle 12:00", "4 10:00, 4 11:00, 4 12:00"],
+    ["ogni 6 ore dal lunedì al venerdì controlla il sito", "lun-ven ogni 6 ore", "dal lunedì al venerdì, ogni 6 ore", "1 0:00, 1 6:00, 1 12:00"],
+    ["ogni due ore ricordami di bere", "ogni 2 ore", "ogni 2 ore", "31 20:00, 31 22:00, 1 0:00"],
+    ["ogni ora al minuto 15", "ogni ora ai :15", "ogni ora ai :15", "31 20:15, 31 21:15, 31 22:15"],
+    ["ogni lunedì e giovedì alle 9 guarda denim.it", "ogni lun e gio 9:00", "ogni lunedì e giovedì alle 9:00", "4 9:00, 7 9:00, 11 9:00"],
+    ["il primo di ogni mese alle 10", "ogni 1° del mese 10:00", "il primo del mese alle 10:00", "1 10:00, 1 10:00, 1 10:00"],
+    ["ogni sera alle 8", "ogni giorno 20:00", "ogni giorno alle 20:00", "31 20:00, 1 20:00, 2 20:00"],
+    ["ogni giorno alle 9 e alle 18", "ogni giorno 9:00 e 18:00", "ogni giorno alle 9:00 e alle 18:00", "1 9:00, 1 18:00, 2 9:00"]]) {
+    const r = regolaDi(frase); uguale(frase, [r.orario, r.detta, ore(r.regola)], [orario, detta, prossime]);
+  }
+});
+
 // ── CREA ──
 caso("crea: tutto giusto subito", async () => {
   const m = nuovo({ ora: 15, macchina: macchina(() => bene) }), a = await crea(m);
@@ -379,11 +401,11 @@ caso("programma: con le sue prove", async () => {
 // ── AUTOMAZIONI ──
 const auto = (m, frase) => m.chiama({ azione: "crea", descrizione: frase, tipo: "AUTOMAZIONE" });
 caso("automazione: ordini nuovi", async () => {
-  const m = nuovo({ modello: { automazione: '{"nome":"Lotti nuovi","passi":[{"fai":"dati","app":"magazzino","se":"nuovi"},{"fai":"avvisa","testo":"Lotti nuovi: {dettaglio}, Sir."}]}' } }); conDati(m);
+  const m = nuovo({ modello: { automazione: '{"nome":"Lotti nuovi","passi":[{"fai":"dati","app":"magazzino","se":"nuovi"},{"fai":"avvisa","testo":"Sir, lotti: {dettaglio}."}]}' } }); conDati(m);
   const r = await auto(m, "dal lunedì al venerdì alle 9 avvisami dei lotti nuovi"), a = m.tavole.jarvis_automazioni[0];
-  uguale("accesa, con l'orario", [r.detta, a.orario, a.accesa, a.prove.ok, a.prove.tot], ["dal lunedì al venerdì alle 9:00", "lun-ven 9:00", true, 4, 4]); uguale("la notifica che arriverebbe", a.prove.notifica, "Lotti nuovi: 1 nuovo: Prova · 5, Sir."); uguale("niente mandato, niente in memoria", [m.notifiche.length, a.memoria], [0, {}]);
+  uguale("accesa, con l'orario", [r.detta, a.orario, a.accesa, a.prove.ok, a.prove.tot], ["dal lunedì al venerdì alle 9:00", "lun-ven 9:00", true, 4, 4]); uguale("la notifica che arriverebbe", a.prove.notifica, "Sir, lotti: 1 nuovo (Prova · 5)."); uguale("niente mandato, niente in memoria", [m.notifiche.length, a.memoria], [0, {}]);
   a.prossima = m.iso(); await m.chiama({ azione: "giro" }); m.tavole.jarvis_app_dati[0].dati.lotti.push({ nome: "C", pezzi: 7 }); a.prossima = m.iso(); await m.chiama({ azione: "giro" }); a.prossima = m.iso(); await m.chiama({ azione: "giro" });
-  uguale("poi avvisa davvero, una volta", m.notifiche.map((n) => n.testo), ["Lotti nuovi: 1 nuovo: C · 7, Sir."]);
+  uguale("poi avvisa davvero, una volta", m.notifiche.map((n) => n.testo), ["Sir, lotti: 1 nuovo (C · 7)."]);
 });
 caso("automazione: si corregge da sola", async () => {
   const m = nuovo({ modello: { automazione: ['{"nome":"Acqua","passi":[{"fai":"avvisa","testo":"Bere {quando}"}]}', '{"nome":"Acqua","passi":[{"fai":"avvisa","testo":"È ora di bere, Sir."}]}'] } }); const r = await auto(m, "ogni giorno alle 10 ricordami di bere");

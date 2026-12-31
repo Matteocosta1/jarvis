@@ -703,6 +703,22 @@ function ogniQuanteOre(t: string): number | null {
   const m = t.match(/ogni\s+(\d+|due|tre|quattro|sei|otto|dodici)\s+ore\b/), n = m ? NUMERI_ORE[m[1]] ?? Number(m[1]) : 0;
   return n && n > 1 && 24 % n === 0 && n < 24 ? n : null;
 }
+/// «dalle 9 alle 19» in un ritmo a ore: le ore di quel tratto, da mattina a sera o a cavallo della notte (31 dic: prima non lo guardava, e
+/// «ogni due ore, dalle 9 alle 19, ricordami di bere» suonava anche alle 4 di notte). Coi soli giorni («ogni ora dal lunedì al venerdì»): tutte le ore.
+function fasciaDi(t: string, ogni: number, giorni: boolean): { ore: [number, number][]; corta: string; detta: string } | null {
+  const parte = "(?:\\s+(?:di|del|della)\\s+(mattin\\w*|pomeriggio|sera|notte))?";
+  const f = new RegExp(`\\bdalle?\\s+(\\d{1,2})(?:[:.](\\d{2}))?${parte}\\s+(?:fino\\s+)?(?:alle?|a)\\s+(\\d{1,2}|mezzogiorno|mezzanotte)(?:[:.](\\d{2}))?${parte}`).exec(t);
+  if (!f) return giorni ? { ore: Array.from({ length: Math.ceil(24 / ogni) }, (_, k) => [k * ogni, 0] as [number, number]), corta: "", detta: "" } : null;
+  const dopo = (h: number, p?: string) => h < 12 && /pomeriggio|sera/.test(p ?? "") ? h + 12 : h;
+  const da = dopo(Number(f[1]), f[3]), m = Math.min(59, Number(f[2] ?? 0)), ma = Math.min(59, Number(f[5] ?? 0));
+  let a = f[4] === "mezzogiorno" ? 12 : f[4] === "mezzanotte" ? 24 : dopo(Number(f[4]), f[6]);
+  if (da > 23 || a > 24) return null;
+  if (a * 60 + ma <= da * 60 + m) a += da < 12 && a < 12 && !f[6] ? 12 : 24;                    // «dalle 9 alle 7» finisce alle 19, «dalle 22 alle 6» la mattina dopo
+  const ore: [number, number][] = [];
+  for (let h = da; h * 60 + m <= a * 60 + ma && ore.length < 24; h += ogni) ore.push([h % 24, m]);
+  const x = `${da}:${due(m)}`, y = `${a % 24}:${due(ma)}`;
+  return { ore: ore.sort((p, q) => p[0] - q[0]), corta: ` ${x}-${y}`, detta: ` dalle ${x} alle ${y}` };
+}
 /// Un ritmo che le regole non hanno («ogni 5 minuti», «ogni 3 giorni»): la frase di JARVIS, detta prima di spendere (null: si può).
 function nonSo(frase: string): string | null {
   const t = frase.toLowerCase(), m = t.match(/ogni\s+(\d+|due|tre|quattro|cinque|sei|sette|otto|dieci|dodici|quindici|venti|trenta)\s+(minut\w*|or[ae]|giorn\w*|settiman\w*|mes[ei])/);
@@ -731,9 +747,10 @@ function oreDi(t: string): [number, number][] {
 /// L'orario dalla frase («ogni domenica alle 3», «dal lunedì al venerdì alle 8», «ogni giorno alle 9 e alle 18», «ogni 15 del mese»,
 /// «ogni 2 ore»): la regola, come si scrive nella riga e come lo dice JARVIS.
 function regolaDi(frase: string): { regola: Regola; orario: string; detta: string } {
-  const t = comeOgni(frase.toLowerCase()), dette = oreDi(t), quante = ogniQuanteOre(t);
-  if (/ogni\s+ora\b/.test(t) || quante) {
-    const mm = Number(/\bal(?:\s+minuto)?\s+(\d{1,2})\b/.exec(t)?.[1] ?? 0) || (dette[0]?.[1] ?? 0), n = quante ? `ogni ${quante} ore` : "ogni ora", o = mm ? `${n} ai :${due(mm)}` : n;
+  const t = comeOgni(frase.toLowerCase()), dette = oreDi(t), quante = ogniQuanteOre(t), aOre = !!quante || /ogni\s+ora\b/.test(t), g = giorniDi(t);
+  const fascia = aOre ? fasciaDi(t, quante ?? 1, g.length > 0 && g.length < 7) : null, ritmo = quante ? `ogni ${quante} ore` : "ogni ora";
+  if (aOre && !fascia) {
+    const mm = Number(/\bal(?:\s+minuto)?\s+(\d{1,2})\b/.exec(t)?.[1] ?? 0) || (dette[0]?.[1] ?? 0), o = mm ? `${ritmo} ai :${due(mm)}` : ritmo;
     return { regola: { ogni: "ora", h: 0, m: Math.min(59, mm), ...(quante ? { passo: quante } : {}) }, orario: o, detta: o };
   }
   // senza «alle»: mezzogiorno 12, mezzanotte 0, mattina 8, pomeriggio 15, sera 20, notte 3 (come il giro delle app), se no 9
@@ -744,15 +761,15 @@ function regolaDi(frase: string): { regola: Regola; orario: string; detta: strin
     if (h >= 7 && h < 12 && /nott/.test(t)) h += 12;            // «alle 11 di notte» = 23:00; «alle 3 di notte» resta 3:00
     return [h === 24 ? 0 : Math.min(23, h), m];
   };
-  const ore = (dette.length ? dette.map(dette.length > 1 ? ([h, m]) => [h === 24 ? 0 : Math.min(23, h), m] as [number, number] : giusta) : [sola]).sort((a, b) => a[0] - b[0] || a[1] - b[1]);
+  const ore = fascia ? fascia.ore : (dette.length ? dette.map(dette.length > 1 ? ([h, m]) => [h === 24 ? 0 : Math.min(23, h), m] as [number, number] : giusta) : [sola]).sort((a, b) => a[0] - b[0] || a[1] - b[1]);
   const [h, m] = ore[0], scritte = ore.map(([a, b]) => `${a}:${due(b)}`), piu = ore.length > 1 ? { ore } : {};
-  const ora = elenca(scritte), alle = elenca(scritte.map((x) => `alle ${x}`));
-  const g = giorniDi(t), giorni = g.length ? g : /ogni\s+settimana/.test(t) ? [1] : [];
+  const ora = fascia ? ritmo + fascia.corta : elenca(scritte), alle = fascia ? ritmo + fascia.detta : elenca(scritte.map((x) => `alle ${x}`));
+  const giorni = g.length ? g : /ogni\s+settimana/.test(t) ? [1] : [];
   if (giorni.length && giorni.length < 7) {
     const fila = giorni.length > 2 && giorni.every((x, i) => !i || daLunedi(x) === daLunedi(giorni[i - 1]) + 1);          // lun-ven
     const corti = fila ? `${GIORNI_B[giorni[0]]}-${GIORNI_B[giorni[giorni.length - 1]]}` : elenca(giorni.map((x) => GIORNI_B[x]));
     const lunghi = fila ? `da${giorni[0] ? "l" : "lla"} ${GIORNI_L[giorni[0]]} a${giorni[giorni.length - 1] ? "l" : "lla"} ${GIORNI_L[giorni[giorni.length - 1]]}` : `ogni ${elenca(giorni.map((x) => GIORNI_L[x]))}`;
-    return { regola: { ogni: "settimana", h, m, dow: giorni[0], ...(giorni.length > 1 ? { giorni } : {}), ...piu }, orario: `${fila ? "" : "ogni "}${corti} ${ora}`, detta: `${lunghi} ${alle}` };
+    return { regola: { ogni: "settimana", h, m, dow: giorni[0], ...(giorni.length > 1 ? { giorni } : {}), ...piu }, orario: `${fila || fascia ? "" : "ogni "}${corti} ${ora}`, detta: `${lunghi}${fascia ? "," : ""} ${alle}` };
   }
   const ultimo = /(?:ultimo\s+(?:giorno\s+)?del(?:l'ultimo)?\s+mese|fine\s+mese|ultimo\s+(?:giorno\s+)?di\s+ogni\s+mese)/.test(t);
   const del = /\b(?:ogni|il)\s+(\d{1,2})\s+(?:del|di\s+ogni)\s+mese/.exec(t) ?? /\bogni\s+mese\s+il\s+(\d{1,2})\b/.exec(t);
@@ -760,7 +777,7 @@ function regolaDi(frase: string): { regola: Regola; orario: string; detta: strin
     const n = ultimo ? 31 : del ? Math.max(1, Math.min(31, Number(del[1]))) : 1;
     return { regola: { ogni: "mese", h, m, ...(n > 1 ? { g: n } : {}), ...piu }, orario: ultimo ? `ogni ultimo del mese ${ora}` : `ogni ${n === 1 ? "1°" : n} del mese ${ora}`, detta: `${ultimo ? "l'ultimo" : n === 1 ? "il primo" : `il ${n}`} del mese ${alle}` };
   }
-  return { regola: { ogni: "giorno", h, m, ...piu }, orario: `ogni giorno ${ora}`, detta: `ogni giorno ${alle}` };
+  return { regola: { ogni: "giorno", h, m, ...piu }, orario: fascia ? ora : `ogni giorno ${ora}`, detta: fascia ? alle : `ogni giorno ${alle}` };
 }
 /// Quante volte al mese parte una regola (per le stime dei costi).
 const volteAlMese = (r: Regola) => r.ogni === "ora" ? 720 / (r.passo ?? 1) : (r.ogni === "mese" ? 1 : r.ogni === "settimana" ? 4.3 * (r.giorni?.length ?? 1) : 30) * (r.ore?.length ?? 1);
@@ -842,13 +859,13 @@ I passi (JSON), in ordine:
 - {"fai":"dati","app":"<id>","se":"nuovi"|"cambiati"}: legge i dati di una sua app (elenco sotto). Con "nuovi" va avanti solo se ci sono elementi nuovi dall'ultimo giro.
 - {"fai":"chiedi","domanda":"…"}: il modello veloce risponde in due frasi, vedendo i dati e i siti letti prima (riassunti, conti, consigli).
 - {"fai":"programma","app":"<id>"}: avvia un suo programma Python (tipo PROGRAMMA nell'elenco); a fine lavoro il signore riceve l'esito.
-- {"fai":"avvisa","testo":"…"}: la notifica sul telefono, una frase breve col Lei che finisce con «Sir» (es. «È ora di un bicchiere d'acqua, Sir.»). Nel testo {dettaglio} è quello che hanno trovato i passi prima, {risposta} la risposta di chiedi.
+- {"fai":"avvisa","testo":"…"}: la notifica sul telefono, una frase breve col Lei e con «Sir» (es. «È ora di un bicchiere d'acqua, Sir.»). {dettaglio} è quello che hanno trovato i passi prima, già in parole («mostra.it è cambiato», «2 nuovi (Anna; Luca)»), e la frase lo usa una volta sola: «Sir, {dettaglio}.», «Sir, ordini di Denim: {dettaglio}.». {risposta} è la risposta di chiedi.
 - {"fai":"chiama","testo":"…"}: come avvisa, ma JARVIS gli telefona e dice il testo a voce. Solo se nella frase chiede di essere chiamato («chiamami», «telefonami»).
 Rispondi SOLO con JSON, uno di questi:
 {"nome":"una o due parole chiare sul soggetto","passi":[…]} quando i passi bastano;
 {"nome":"…","programma":"cosa deve fare il programma Python, in una frase"} quando serve lavorare sui file dell'Archivio o fare calcoli che i passi non fanno (il programma lo scrive l'officina e l'automazione lo avvia);
 {"no":"il motivo in una frase breve col Lei, con «Sir»"} quando serve qualcosa che JARVIS da qui non vede (es. «Da qui non vedo la sua posta, Sir: questa non la posso fare.»).
-Esempio: «ogni giorno alle 9 controlla gli ordini di Denim e avvisami» → {"nome":"Ordini Denim","passi":[{"fai":"dati","app":"denim","se":"nuovi"},{"fai":"avvisa","testo":"Ordini nuovi su Denim: {dettaglio}, Sir."}]}
+Esempio: «ogni giorno alle 9 controlla gli ordini di Denim e avvisami» → {"nome":"Ordini Denim","passi":[{"fai":"dati","app":"denim","se":"nuovi"},{"fai":"avvisa","testo":"Sir, ordini di Denim: {dettaglio}."}]}
 Le sue app:
 ${elenco}`;
   const messaggi: any[] = [{ role: "user", content: `«${frase}»` }];
@@ -971,7 +988,7 @@ async function eseguiAutomazione(a: any, m: Mondo = VERO): Promise<GiroAuto> {
         memoria[chiave] = imp;                     // 13 dic (debug): tutte (prima 1000: oltre, gli altri tornavano «nuovi» a ogni giro)
         const nuovi = prima ? tutti.filter((_, i) => !prima.has(imp[i])) : [];
         if (!nuovi.length) return { esito: prima ? "niente di nuovo" : `${tutti.length} elementi letti la prima volta`, memoria, costo };
-        dettaglio = `${nuovi.length} ${nuovi.length === 1 ? "nuovo" : "nuovi"}: ${nuovi.slice(0, 3).map(riga).join("; ")}`;
+        dettaglio = `${nuovi.length} ${nuovi.length === 1 ? "nuovo" : "nuovi"} (${nuovi.slice(0, 3).map(riga).join("; ")}${nuovi.length > 3 ? "…" : ""})`;
       } else if (p.se === "cambiati") {
         const imp = await impronta(JSON.stringify(dati)), prima = memoria[chiave];
         memoria[chiave] = imp;
@@ -1535,7 +1552,7 @@ Rispondi SOLO con JSON: {"campi":[…],"tasti":[…],"numeri":[…],"prove":[{"n
 - passi, in ordine; ogni prova parte dall'app vuota e si crea da sola quello che le serve (in un negozio: prima mette il prodotto in catalogo col suo prezzo, poi lo compra, e il totale è un conto):
   {"fa":"scrivi","in":"nome","v":"Lotto A"}  scrive in un campo (una data: "oggi", "domani", "fra 3 giorni")
   {"fa":"scegli","in":"categoria","v":"Casa"}  sceglie una voce di un menù o di un gruppo di tasti
-  {"fa":"tocca","su":"aggiungi"}  tocca un tasto; dentro una riga: {"fa":"tocca","su":"elimina","riga":"Lotto A"}
+  {"fa":"tocca","su":"aggiungi"}  tocca un tasto; dentro una riga: {"fa":"tocca","su":"elimina","riga":"Lotto A"}; di un'altra lista: {"fa":"tocca","su":"compra","riga":"Stampa A","di":"prodotto"}
   {"fa":"righe","n":1}  quante righe si vedono
   {"fa":"vedi","testo":"Lotto A"}  si legge a schermo; {"fa":"nonvedi","testo":"Lotto A"} il contrario
   {"fa":"numero","in":"totale","v":"$p*$z"}  quanto dice un numero calcolato
