@@ -1,0 +1,93 @@
+Timestamp               Ty Process[PID:TID]
+2026-12-31 21:51:58.333 E  JarvisOrologio Watch App[14715:b109] [com.apple.UIKit:SceneConfiguration] Info.plist contained no UIScene configuration dictionary (looking for configuration named "Default Configuration")
+2026-12-31 21:51:58.422 E  JarvisOrologio Watch App[14715:b118] [com.apple.Carousel:sessions] could not connect to service for it.discosizer.jarvis.watchkitapp Error Domain=com.apple.CarouselServices.SessionErrorDomain Code=14 "client is not entitled and _clientBundleID JarvisOrologio Watch App does not match requested bundleID it.discosizer.jarvis.watchkita
+2026-12-31 21:51:58.426 E  JarvisOrologio Watch App[14715:b118] [com.apple.Carousel:sessions] existingSessionsForBundleID encountered server error Error Domain=com.apple.CarouselServices.SessionErrorDomain Code=14 "client is not entitled and _clientBundleID JarvisOrologio Watch App does not match requested bundleID it.discosizer.jarvis.watchkitapp. rejecting
+2026-12-31 21:51:58.428 E  JarvisOrologio Watch App[14715:b118] [com.apple.Carousel:sessions] existingScheduledSessionsForBundleID encountered server error Error Domain=com.apple.CarouselServices.SessionErrorDomain Code=14 "client is not entitled and _clientBundleID JarvisOrologio Watch App does not match requested bundleID it.discosizer.jarvis.watchkitapp. 
+2026-12-31 21:51:58.860 E  JarvisOrologio Watch App[14715:b122] [com.apple.ttsasset:asset] Failed to get sandbox extensions
+2026-12-31 21:51:58.933 E  JarvisOrologio Watch App[14715:b122] [com.apple.ttsasset:catalog] Query for com.apple.MobileAsset.VoiceServicesVocalizerVoice failed: 2
+2026-12-31 21:51:58.934 E  JarvisOrologio Watch App[14715:b122] [com.apple.ttsasset:asset] #FactoryInstall Unable to query results, error: 5
+2026-12-31 21:51:58.954 E  JarvisOrologio Watch App[14715:b122] [com.apple.ttsasset:catalog] Query for com.apple.MobileAsset.VoiceServices.GryphonVoice failed: 2
+2026-12-31 21:51:58.959 E  JarvisOrologio Watch App[14715:b122] [com.apple.ttsasset:catalog] Query for com.apple.MobileAsset.VoiceServices.CustomVoice failed: 2
+2026-12-31 21:51:59.103 E  JarvisOrologio Watch App[14715:b109] [com.apple.CFBundle:plugin] AddInstanceForFactory: No factory registered for id <CFUUID 0x10195ddd0> F8BB1C28-BAE8-11D6-9C31-00039315CD46
+2026-12-31 21:51:59.177 E  JarvisOrologio Watch App[14715:b109] [com.apple.coreaudio:aqme]        LoudnessManager.mm:721   unable to open stream for LoudnessManager plist
+2026-12-31 21:51:59.296 E  JarvisOrologio Watch App[14715:b109] (libCoreFSCache.dylib) fopen failed for data file: errno = 2 (No such file or directory)
+2026-12-31 21:51:59.297 E  JarvisOrologio Watch App[14715:b109] (libCoreFSCache.dylib) Errors found! Invalidating cache...
+2026-12-31 21:51:59.504 E  JarvisOrologio Watch App[14715:b109] (libCoreFSCache.dylib) fopen failed for data file: errno = 2 (No such file or directory)
+2026-12-31 21:51:59.504 E  JarvisOrologio Watch App[14715:b109] (libCoreFSCache.dylib) Errors found! Invalidating cache...
+2026-12-31 21:52:17.883 E  JarvisOrologio Watch App[14715:b16d] [com.apple.coreaudio:aqme] iOSSimulatorAudioDevice-14715-0: Abandoning I/O cycle because reconfig pending
+2026-12-31 21:52:17.896 E  JarvisOrologio Watch App[14715:b16e] (CoreAudio)             HALPlugIn.cpp:540    HALPlugIn::StopIOProc: got an error from the plug-in routine, Error: 560227702 (!dev)
+2026-12-31 21:52:17.897 E  JarvisOrologio Watch App[14715:b16e] (CoreAudio)             HALSystem.cpp:2170   AudioObjectPropertiesChanged: no such object
+2026-12-31 21:52:17.900 E  JarvisOrologio Watch App[14715:b16e] (CoreAudio)             HALSystem.cpp:2170   AudioObjectPropertiesChanged: no such object
+2026-12-31 21:52:17.937 E  JarvisOrologio Watch App[14715:b157] [com.apple.coreaudio:AMCP]  80643          HALC_ProxyIOContext.cpp:1622  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-31 21:52:17.989 E  JarvisOrologio Watch App[14715:b16d] [com.apple.coreaudio:aqme] iOSSimulatorAudioDevice-14715-1: Abandoning I/O cycle because reconfig pending
+2026-12-31 21:52:18.000 E  JarvisOrologio Watch App[14715:b16d] [com.apple.coreaudio:aqme] iOSSimulatorAudioDevice-14715-1: Abandoning I/O cycle because reconfig pending
+2026-12-31 21:52:24.059 E  JarvisOrologio Watch App[14715:b16d] [com.apple.coreaudio:aqme] iOSSimulatorAudioDevice-14715-1: Abandoning I/O cycle because reconfig pending
+2026-12-31 21:52:24.070 E  JarvisOrologio Watch App[14715:b16d] [com.apple.coreaudio:aqme] iOSSimulatorAudioDevice-14715-1: Abandoning I/O cycle because reconfig pending
+2026-12-31 21:52:24.080 E  JarvisOrologio Watch App[14715:b16d] [com.apple.coreaudio:aqme] iOSSimulatorAudioDevice-14715-1: Abandoning I/O cycle because reconfig pending
+2026-12-31 21:52:24.091 E  JarvisOrologio Watch App[14715:b16d] [com.apple.coreaudio:aqme] iOSSimulatorAudioDevice-14715-1: Abandoning I/O cycle because reconfig pending
+2026-12-31 21:52:24.101 E  JarvisOrologio Watch App[14715:b16d] [com.apple.coreaudio:aqme] iOSSimulatorAudioDevice-14715-1: Abandoning I/O cycle because reconfig pending
+2026-12-31 21:52:24.112 E  JarvisOrologio Watch App[14715:b16d] [com.apple.coreaudio:aqme] iOSSimulatorAudioDevice-14715-1: Abandoning I/O cycle because reconfig pending
+2026-12-31 21:52:24.123 E  JarvisOrologio Watch App[14715:b16d] [com.apple.coreaudio:aqme] iOSSimulatorAudioDevice-14715-1: Abandoning I/O cycle because reconfig pending
+2026-12-31 21:52:31.579 E  JarvisOrologio Watch App[14715:b16d] [com.apple.coreaudio:aqme] iOSSimulatorAudioDevice-14715-1: Abandoning I/O cycle because reconfig pending
+2026-12-31 21:52:33.031 E  JarvisOrologio Watch App[14715:b16d] [com.apple.coreaudio:aqme] iOSSimulatorAudioDevice-14715-1: Abandoning I/O cycle because reconfig pending
+2026-12-31 21:52:36.944 E  JarvisOrologio Watch App[14715:b16d] [com.apple.coreaudio:aqme] iOSSimulatorAudioDevice-14715-1: Abandoning I/O cycle because reconfig pending
+2026-12-31 21:52:36.955 E  JarvisOrologio Watch App[14715:b16d] [com.apple.coreaudio:aqme] iOSSimulatorAudioDevice-14715-1: Abandoning I/O cycle because reconfig pending
+2026-12-31 21:52:41.840 E  JarvisOrologio Watch App[14715:b16d] [com.apple.coreaudio:aqme] iOSSimulatorAudioDevice-14715-1: Abandoning I/O cycle because reconfig pending
+2026-12-31 21:52:46.747 E  JarvisOrologio Watch App[14715:b16d] [com.apple.coreaudio:aqme] iOSSimulatorAudioDevice-14715-1: Abandoning I/O cycle because reconfig pending
+2026-12-31 21:52:46.757 E  JarvisOrologio Watch App[14715:b16d] [com.apple.coreaudio:aqme] iOSSimulatorAudioDevice-14715-1: Abandoning I/O cycle because reconfig pending
+2026-12-31 21:52:46.768 E  JarvisOrologio Watch App[14715:b16d] [com.apple.coreaudio:aqme] iOSSimulatorAudioDevice-14715-1: Abandoning I/O cycle because reconfig pending
+2026-12-31 21:52:51.387 E  JarvisOrologio Watch App[14715:b16d] [com.apple.coreaudio:aqme] iOSSimulatorAudioDevice-14715-1: Abandoning I/O cycle because reconfig pending
+2026-12-31 21:52:56.155 E  JarvisOrologio Watch App[14715:b16d] [com.apple.coreaudio:aqme] iOSSimulatorAudioDevice-14715-1: Abandoning I/O cycle because reconfig pending
+2026-12-31 21:52:56.165 E  JarvisOrologio Watch App[14715:b16d] [com.apple.coreaudio:aqme] iOSSimulatorAudioDevice-14715-1: Abandoning I/O cycle because reconfig pending
+2026-12-31 21:53:01.648 E  JarvisOrologio Watch App[14715:b16d] [com.apple.coreaudio:aqme] iOSSimulatorAudioDevice-14715-1: Abandoning I/O cycle because reconfig pending
+2026-12-31 21:53:01.660 E  JarvisOrologio Watch App[14715:b16d] [com.apple.coreaudio:aqme] iOSSimulatorAudioDevice-14715-1: Abandoning I/O cycle because reconfig pending
+2026-12-31 21:53:01.670 E  JarvisOrologio Watch App[14715:b16d] [com.apple.coreaudio:aqme] iOSSimulatorAudioDevice-14715-1: Abandoning I/O cycle because reconfig pending
+2026-12-31 21:53:06.747 E  JarvisOrologio Watch App[14715:b16d] [com.apple.coreaudio:aqme] iOSSimulatorAudioDevice-14715-1: Abandoning I/O cycle because reconfig pending
+2026-12-31 21:53:06.757 E  JarvisOrologio Watch App[14715:b16d] [com.apple.coreaudio:aqme] iOSSimulatorAudioDevice-14715-1: Abandoning I/O cycle because reconfig pending
+2026-12-31 21:53:11.707 E  JarvisOrologio Watch App[14715:b16d] [com.apple.coreaudio:aqme] iOSSimulatorAudioDevice-14715-1: Abandoning I/O cycle because reconfig pending
+2026-12-31 21:53:11.717 E  JarvisOrologio Watch App[14715:b16d] [com.apple.coreaudio:aqme] iOSSimulatorAudioDevice-14715-1: Abandoning I/O cycle because reconfig pending
+2026-12-31 21:53:16.603 E  JarvisOrologio Watch App[14715:b16d] [com.apple.coreaudio:aqme] iOSSimulatorAudioDevice-14715-1: Abandoning I/O cycle because reconfig pending
+2026-12-31 21:53:21.957 E  JarvisOrologio Watch App[14715:b16d] [com.apple.coreaudio:aqme] iOSSimulatorAudioDevice-14715-1: Abandoning I/O cycle because reconfig pending
+2026-12-31 21:53:27.355 E  JarvisOrologio Watch App[14715:b16d] [com.apple.coreaudio:aqme] iOSSimulatorAudioDevice-14715-1: Abandoning I/O cycle because reconfig pending
+2026-12-31 21:53:27.365 E  JarvisOrologio Watch App[14715:b16d] [com.apple.coreaudio:aqme] iOSSimulatorAudioDevice-14715-1: Abandoning I/O cycle because reconfig pending
+2026-12-31 21:53:27.376 E  JarvisOrologio Watch App[14715:b16d] [com.apple.coreaudio:aqme] iOSSimulatorAudioDevice-14715-1: Abandoning I/O cycle because reconfig pending
+2026-12-31 21:53:27.387 E  JarvisOrologio Watch App[14715:b16d] [com.apple.coreaudio:aqme] iOSSimulatorAudioDevice-14715-1: Abandoning I/O cycle because reconfig pending
+2026-12-31 21:53:32.837 E  JarvisOrologio Watch App[14715:b16d] [com.apple.coreaudio:aqme] iOSSimulatorAudioDevice-14715-1: Abandoning I/O cycle because reconfig pending
+2026-12-31 21:53:32.848 E  JarvisOrologio Watch App[14715:b16d] [com.apple.coreaudio:aqme] iOSSimulatorAudioDevice-14715-1: Abandoning I/O cycle because reconfig pending
+2026-12-31 21:53:38.405 E  JarvisOrologio Watch App[14715:b16d] [com.apple.coreaudio:aqme] iOSSimulatorAudioDevice-14715-1: Abandoning I/O cycle because reconfig pending
+2026-12-31 21:53:38.416 E  JarvisOrologio Watch App[14715:b16d] [com.apple.coreaudio:aqme] iOSSimulatorAudioDevice-14715-1: Abandoning I/O cycle because reconfig pending
+2026-12-31 21:53:38.427 E  JarvisOrologio Watch App[14715:b16d] [com.apple.coreaudio:aqme] iOSSimulatorAudioDevice-14715-1: Abandoning I/O cycle because reconfig pending
+2026-12-31 21:53:38.437 E  JarvisOrologio Watch App[14715:b16d] [com.apple.coreaudio:aqme] iOSSimulatorAudioDevice-14715-1: Abandoning I/O cycle because reconfig pending
+2026-12-31 21:53:43.749 E  JarvisOrologio Watch App[14715:b16d] [com.apple.coreaudio:aqme] iOSSimulatorAudioDevice-14715-1: Abandoning I/O cycle because reconfig pending
+2026-12-31 21:53:43.760 E  JarvisOrologio Watch App[14715:b16d] [com.apple.coreaudio:aqme] iOSSimulatorAudioDevice-14715-1: Abandoning I/O cycle because reconfig pending
+2026-12-31 21:53:48.496 E  JarvisOrologio Watch App[14715:b16d] [com.apple.coreaudio:aqme] iOSSimulatorAudioDevice-14715-1: Abandoning I/O cycle because reconfig pending
+2026-12-31 21:53:48.507 E  JarvisOrologio Watch App[14715:b16d] [com.apple.coreaudio:aqme] iOSSimulatorAudioDevice-14715-1: Abandoning I/O cycle because reconfig pending
+2026-12-31 21:53:53.509 E  JarvisOrologio Watch App[14715:b16d] [com.apple.coreaudio:aqme] iOSSimulatorAudioDevice-14715-1: Abandoning I/O cycle because reconfig pending
+2026-12-31 21:54:00.688 E  JarvisOrologio Watch App[14715:b122] [com.apple.ttsasset:catalog] Query for com.apple.MobileAsset.VoiceServicesVocalizerVoice failed: 2
+2026-12-31 21:54:00.696 E  JarvisOrologio Watch App[14715:b122] [com.apple.ttsasset:catalog] Query for com.apple.MobileAsset.VoiceServices.GryphonVoice failed: 2
+2026-12-31 21:54:00.700 E  JarvisOrologio Watch App[14715:b122] [com.apple.ttsasset:catalog] Query for com.apple.MobileAsset.VoiceServices.CustomVoice failed: 2
+2026-12-31 21:54:04.239 E  JarvisOrologio Watch App[14715:b114] [com.apple.ttsasset:catalog] Query for com.apple.MobileAsset.VoiceServicesVocalizerVoice failed: 2
+2026-12-31 21:54:04.249 E  JarvisOrologio Watch App[14715:b114] [com.apple.ttsasset:catalog] Query for com.apple.MobileAsset.VoiceServices.GryphonVoice failed: 2
+2026-12-31 21:54:04.250 E  JarvisOrologio Watch App[14715:b114] [com.apple.ttsasset:catalog] Query for com.apple.MobileAsset.VoiceServices.CustomVoice failed: 2
+2026-12-31 21:54:12.182 E  JarvisOrologio Watch App[14715:b114] [com.apple.ttsasset:catalog] Query for com.apple.MobileAsset.VoiceServicesVocalizerVoice failed: 2
+2026-12-31 21:54:12.195 E  JarvisOrologio Watch App[14715:b114] [com.apple.ttsasset:catalog] Query for com.apple.MobileAsset.VoiceServices.GryphonVoice failed: 2
+2026-12-31 21:54:12.200 E  JarvisOrologio Watch App[14715:b114] [com.apple.ttsasset:catalog] Query for com.apple.MobileAsset.VoiceServices.CustomVoice failed: 2
+2026-12-31 21:54:13.373 E  JarvisOrologio Watch App[14715:b157] [com.apple.coreaudio:AMCP]  73483          HALC_ProxyIOContext.cpp:1622  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-31 21:54:32.246 E  JarvisOrologio Watch App[14715:b16d] [com.apple.coreaudio:aqme] iOSSimulatorAudioDevice-14715-1: Abandoning I/O cycle because reconfig pending
+2026-12-31 21:54:32.256 E  JarvisOrologio Watch App[14715:b16d] [com.apple.coreaudio:aqme] iOSSimulatorAudioDevice-14715-1: Abandoning I/O cycle because reconfig pending
+2026-12-31 21:54:32.267 E  JarvisOrologio Watch App[14715:b16d] [com.apple.coreaudio:aqme] iOSSimulatorAudioDevice-14715-1: Abandoning I/O cycle because reconfig pending
+2026-12-31 21:54:32.278 E  JarvisOrologio Watch App[14715:b16d] [com.apple.coreaudio:aqme] iOSSimulatorAudioDevice-14715-1: Abandoning I/O cycle because reconfig pending
+2026-12-31 21:54:32.288 E  JarvisOrologio Watch App[14715:b16d] [com.apple.coreaudio:aqme] iOSSimulatorAudioDevice-14715-1: Abandoning I/O cycle because reconfig pending
+2026-12-31 21:54:32.299 E  JarvisOrologio Watch App[14715:b16d] [com.apple.coreaudio:aqme] iOSSimulatorAudioDevice-14715-1: Abandoning I/O cycle because reconfig pending
+2026-12-31 21:54:32.309 E  JarvisOrologio Watch App[14715:b16d] [com.apple.coreaudio:aqme] iOSSimulatorAudioDevice-14715-1: Abandoning I/O cycle because reconfig pending
+2026-12-31 21:54:38.372 E  JarvisOrologio Watch App[14715:b16d] [com.apple.coreaudio:aqme] iOSSimulatorAudioDevice-14715-1: Abandoning I/O cycle because reconfig pending
+2026-12-31 21:54:38.379 E  JarvisOrologio Watch App[14715:b16d] [com.apple.coreaudio:aqme] iOSSimulatorAudioDevice-14715-1: Abandoning I/O cycle because reconfig pending
+2026-12-31 21:54:38.389 E  JarvisOrologio Watch App[14715:b16d] [com.apple.coreaudio:aqme] iOSSimulatorAudioDevice-14715-1: Abandoning I/O cycle because reconfig pending
+2026-12-31 21:54:38.400 E  JarvisOrologio Watch App[14715:b16d] [com.apple.coreaudio:aqme] iOSSimulatorAudioDevice-14715-1: Abandoning I/O cycle because reconfig pending
+2026-12-31 21:54:38.412 E  JarvisOrologio Watch App[14715:b16d] [com.apple.coreaudio:aqme] iOSSimulatorAudioDevice-14715-1: Abandoning I/O cycle because reconfig pending
+2026-12-31 21:54:38.422 E  JarvisOrologio Watch App[14715:b16d] [com.apple.coreaudio:aqme] iOSSimulatorAudioDevice-14715-1: Abandoning I/O cycle because reconfig pending
+2026-12-31 21:54:38.433 E  JarvisOrologio Watch App[14715:b16d] [com.apple.coreaudio:aqme] iOSSimulatorAudioDevice-14715-1: Abandoning I/O cycle because reconfig pending
+2026-12-31 21:54:38.443 E  JarvisOrologio Watch App[14715:b16d] [com.apple.coreaudio:aqme] iOSSimulatorAudioDevice-14715-1: Abandoning I/O cycle because reconfig pending
+2026-12-31 21:54:38.453 E  JarvisOrologio Watch App[14715:b16d] [com.apple.coreaudio:aqme] iOSSimulatorAudioDevice-14715-1: Abandoning I/O cycle because reconfig pending
+2026-12-31 21:54:38.464 E  JarvisOrologio Watch App[14715:b16d] [com.apple.coreaudio:aqme] iOSSimulatorAudioDevice-14715-1: Abandoning I/O cycle because reconfig pending
+2026-12-31 21:54:38.474 E  JarvisOrologio Watch App[14715:b16d] [com.apple.coreaudio:aqme] iOSSimulatorAudioDevice-14715-1: Abandoning I/O cycle because reconfig pending
