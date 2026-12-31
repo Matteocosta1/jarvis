@@ -22,3 +22,21 @@
 1405.9560 R pagina ferma dopo trascinata: 0 ms, da 0 a 0 di 577
 1408.0510 R pagina ferma dopo trascinata: 0 ms, da 0 a 0 di 577
 1408.0514 E {"ok":false,"perché":"non lo trovo","prova":"ws-tocco","tasto":"Listino"}
+1416.9174 E {"come":"1h-riga","ok":false,"perché":"niente pagina","prova":"ws-nera"}
+1419.9218 E {"ok":false,"perché":"non lo trovo","prova":"ws-tocco","tasto":"Prove"}
+1423.3023 E {"come":"1i-riga-foglio","ok":false,"perché":"niente pagina","prova":"ws-nera"}
+1428.0765 E {"come":"1l-riga-foglio-6s","ok":false,"perché":"niente pagina","prova":"ws-nera"}
+1431.6243 E {"ok":false,"perché":"non lo trovo","prova":"ws-tocco","tasto":"Torna al Workshop"}
+1433.7753 R pagina ferma dopo in cima: 0 ms, da 0 a 0 di 577
+1434.0341 I isola del Workshop: senza gettone
+1434.1059 E {"frase":"correggi Listino","ms":330,"ok":true,"prova":"ws-voce","risposta":"Correggo Listino, Sir."}
+1458.4249 R pagina ferma dopo in cima: 0 ms, da 0 a 0 di 706
+1459.7546 E {"dove":"110,616 72×34","ferma-ms":378,"ok":true,"prova":"ws-tocco","tasto":"PROVE"}
+1470.0860 E {"carica":true,"come":"2a-foglio-2s","dove":"(7.0, 111.0, 378.66666666666663, 635.0)","finestra":true,"js":"complete visible false 0 379 635","lunga":0,"nascosta":false,"ok":true,"prova":"ws-nera"}
+1474.6729 E {"carica":false,"come":"2b-foglio-7s","dove":"(7.0, 111.0, 378.66666666666663, 635.0)","finestra":true,"js":"complete visible false 23 379 635","lunga":636,"nascosta":false,"ok":true,"prova":"ws-nera"}
+1476.3889 E {"carica":false,"come":"2c-dopo-layout","dove":"(7.0, 111.0, 378.66666666666663, 635.0)","finestra":true,"js":"complete visible false 23 379 635","lunga":636,"nascosta":false,"ok":true,"prova":"ws-nera"}
+1478.1799 E {"carica":false,"come":"2d-dopo-nascosta","dove":"(7.0, 111.0, 378.66666666666663, 635.0)","finestra":true,"js":"complete visible false 23 379 635","lunga":636,"nascosta":false,"ok":true,"prova":"ws-nera"}
+1481.9292 E {"carica":false,"come":"2e-foglio-fine","dove":"(7.0, 111.0, 378.66666666666663, 635.0)","finestra":true,"js":"complete visible false 23 379 635","lunga":636,"nascosta":false,"ok":true,"prova":"ws-nera"}
+1483.3111 E {"carica":false,"come":"2f-chiuso","dove":"(7.0, 111.0, 378.66666666666663, 635.0)","finestra":true,"js":"complete visible false 23 379 635","lunga":636,"nascosta":false,"ok":true,"prova":"ws-nera"}
+1487.6435 E {"carica":false,"come":"2g-chiuso-2s","dove":"(7.0, 111.0, 378.66666666666663, 635.0)","finestra":true,"js":"complete visible false 23 379 635","lunga":636,"nascosta":false,"ok":true,"prova":"ws-nera"}
+1489.1052 E {"dove":"305,59 76×44","ferma-ms":217,"ok":true,"prova":"ws-tocco","tasto":"Torna al Workshop"}
