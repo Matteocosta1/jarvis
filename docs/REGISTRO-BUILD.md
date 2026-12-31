@@ -5657,3 +5657,12 @@ Il numero resta 16.0 (1): sul telefono la 16.0 non è mai arrivata (nessun getto
 - **Non provato:** le voci vere di ElevenLabs (nel robot sono tre finte) e la registrazione vera dell'impronta: codice non toccato, solo lo sfondo.
 - **Costo:** 0 $, repository pubblico (100 minuti di Mac fra prove e controllo, 6,20 $ se fosse stato privato). Crediti API: niente.
 - **Controllo di GitHub:** giro 52693114328, commit `80616107`, verde alle 07:36, 21 minuti, 0 errori, 0 warning. Prima, in sessione, `tutto.sh` tutto verde.
+
+## 31 dic 2026, 19:21–19:45 · cervello 347 · È TORNATO IL CREDITO, I MINUTI VERI IN COSTI (il signore, 19:21: «Jarvis controlla, è tornato il credito.»; la pubblicazione l'aveva approvata il 28 dic alle 15:49)
+- **Il credito** non è tornato il 30 alle 14: alle 19:20:02 del 31 Anthropic rifiutava ancora («credit balance is too low»), alle **19:25:03** la prima risposta vera. La spia gratuita è il giro «riscaldo» (ogni cinque minuti: errore nei registri, o una riga `riscaldo_scritto` in `jarvis_consumi`).
+  Costi segna il rinnovo da sé il 30 alle 01:00: la data e il saldo veri stanno solo nella Console › Fatturazione.
+- **Cervello 347:** il file del ramo `claude/prova-spesa` (commit `038a8a66`, sha `0f017656…`, `source_sha256` `ea760fa8`), prova generale superata. Costo vero **0,445 $** (la stima era al massimo 1,20), più 0,289 $ della prima riscrittura della cache alle 19:25, che ci sarebbe stata comunque.
+- **Letto dal vivo** in Costi › SVILUPPO: 186 minuti su 193, ne restano 7, 11,55 $ su 12, repository «pubblico»; i giri mai partiti sono «non partito», quelli da pubblico «gratis». API di dicembre: 277,34 $ (stima dell'app).
+- **Tornare indietro:** il file di prima è `9cfa1a03:supabase/functions/jarvis/index.ts` (346, sha `53166a469ecc…`), con `jarvis-deploy`.
+- **Il clone** (`jarvis-cervello`, 47) va riallineato dalla sua chat: glielo si dice.
+- **Lui, 19:43:** «io intanto installo la 16.0 1». Da qui in poi una modifica dell'app è la **16.0 (2)**.

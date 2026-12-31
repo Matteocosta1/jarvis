@@ -40,16 +40,16 @@ sul telefono; lui: «la chat nuova mi ha creato solo problemi», e si è tornati
 | **CIELO negli Occhi** | **nell'app** dal 29 dic, uguale al mockup «JARVIS Avvio»; provato col robot anche sul suo iOS 18.6. Nella notte del 30 il pannello è diventato un foglio solo (chiuso e riaperto di corsa a volte restava vuoto). Aspetta le prove sul suo telefono (sezione 11, A, punto 8) | `tools/cielo/LEGGIMI.md`, registro 29 dic 06:07 e 18:49 |
 | Sul suo telefono | **non ancora arrivata**: nessuna misura della 16.0, nessun gettone per le chiamate. L'ultima vista è la 15.0 (34), 22 dic | query 7.6 |
 | Ramo di Xcode | `claude/build-23` (lui fa solo Integrate › Pull) | `git ls-remote` |
-| Cervello `jarvis` | versione 346, `index.ts` sha256 `53166a469ecc…`, uguale al repository; in linea dal 15 dic | sha del file; `source_sha256` `e35e6f3a…` |
+| Cervello `jarvis` | versione 347, `index.ts` sha256 `0f017656…`, uguale al repository; in linea dal 31 dic, 19:25 (i minuti veri in Costi). Prima: 346, `53166a469ecc…`, nel commit `9cfa1a03` | sha del file; `source_sha256` `ea760fa8…` |
 | Cervello di riferimento | versione 333 del 10 dic (copia in `supabase/riferimento/cervello-migliore-10dic-v333`, comando di ritorno in testa al registro) | registro, righe 61–69 |
-| Credito API | **finito dal 21 dic**. Tornano 200 $ il **30 dic verso le 14** | registri delle funzioni: «credit balance is too low» |
+| Credito API | **tornato il 31 dic alle 19:25** (non il 30 alle 14). Si rinnova il 30 di ogni mese, quello che avanza scade | il giro «riscaldo»; il saldo vero nella Console › Fatturazione |
 | Memoria di JARVIS | 432 fatti, 127 nel nucleo | query 7.6 |
 
 **Le funzioni in linea**, con l'impronta che dà `list_edge_functions` (se è uguale, nessuno le ha toccate):
 
 | Funzione | Versione | Impronta | A cosa serve |
 |---|---|---|---|
-| `jarvis` | 346 | source `e35e6f3a` | il cervello: conversazione, strumenti, voce, schede |
+| `jarvis` | 347 | source `ea760fa8` | il cervello: conversazione, strumenti, voce, schede |
 | `jarvis-app` | 29 | source `5af3f570` | Workshop, Obiettivi (`obi_*`), chiamate (`ch_*`, dal 26 dic anche quelle che si ripetono), automazioni. In linea dal 27 dic, 04:04 (registro, 26 dic 08:32, in fondo alla voce) |
 | `jarvis-briefing` | 64 | sha del file `618f8b85` | briefing, maggiordomo, notte, diario, novità, promesse, radar, isola |
 | `jarvis-bea-sos` | 34 | source `238e1526` | il «Tocco d'aiuto» |
@@ -68,8 +68,7 @@ sul telefono; lui: «la chat nuova mi ha creato solo problemi», e si è tornati
 
 **Il numero della build.** La 16.0 (1) non l'aveva ancora caricata (lui, 29 dic 18:49: «la metto domani»; il 30 dic alle 04:24 il database non l'aveva mai vista). Se la carica, il prossimo cambio dell'app è la 16.0 (2); se non l'ha caricata, resta la (1). È l'unica cosa da chiedergli sul numero.
 
-**Cosa aspettiamo da lui:** Pull, Archive, TestFlight della 16.0 (1), poi le prove della sezione 11. Finché il credito non torna non rispondono: chat e voce, Obiettivi (CREA, CERCA),
-Workshop (CREA, MODIFICA, IDEE), CREA dello Studio, «Ti penso», Priorità della posta, CERCA degli Occhi. Funzionano senza: comandi dell'app, icone e cerchi, tab, sezioni, «Prova la chiamata», CIELO (le sue frasi e i suoi conti stanno nel telefono).
+**Cosa aspettiamo da lui:** le prove della sezione 11 sulla 16.0 (1), che ha cominciato a installare il 31 dic alle 19:43. Il credito c'è: chat, voce, Workshop, Obiettivi e Studio rispondono.
 
 ## 3. Come si lavora con lui
 
@@ -371,9 +370,8 @@ Poi si leggono i fotogrammi (7.6): è la prima volta che la MARK XVI si misura a
 4. **negozio che incassa con Stripe.**
 Le altre due idee del 29 dic (menù e carta dei vini, foto notturne con la posa lunga) le ha **scartate**: non riproporle.
 
-**B. Quando torna il credito (30 dic, verso le 14), col suo via, una cosa al giorno:**
-0. **già approvato da lui il 28 dic (15:49):** pubblicare, con la prova generale (al massimo circa 1,2 $), il cervello del ramo `claude/prova-spesa` (`038a8a6`): i minuti di Mac veri in Costi › SVILUPPO e «non partito» anche a voce. Prove gratis: `supabase/prove/prova-minuti.ts` su quel ramo.
-   Fino ad allora in Costi si legge circa 14.370 minuti su 2.000: è falso. Dopo: portare il ramo su quello di Xcode, dirlo per il clone, e questo pezzo si unisce a mano con `claude/conferma-azioni` (toccano lo stesso file);
+**B. Il credito è tornato (31 dic, 19:25). Col suo via, una cosa al giorno:**
+0. **fatto il 31 dic:** il cervello coi minuti di Mac veri (347, 0,445 $). Il suo file e quello di `claude/conferma-azioni` toccano gli stessi pezzi: si uniscono a mano;
 1. pubblicare il cervello del ramo `claude/conferma-azioni` (`e3da3a7`): col sì parte solo l'azione messa da parte, identica e una volta sola; dentro c'è anche il tetto a 1.000 fatti. La prova gratis è
    `node --experimental-strip-types --no-warnings supabase/prove/prova-conferma.mjs` su quel ramo (230 casi). Costo stimato: circa 1,2 $ con la prova generale. Poi il test a voce, il conto del nucleo nel registro e l'avviso per il clone.
    Prima controllare sul progetto il massimo di righe per lettura (di base 1.000);
@@ -404,7 +402,7 @@ archivio dei lavori con le checklist, lo swipe che cancella davvero un messaggio
 - **«Cervello digitale»** lavora sul clone: ramo `cervello/clone`, funzione `jarvis-cervello`, tabelle `clone_*`, funzioni `cervello-*` e `jarvis-sonno`. Da qui non si uniscono, non si pubblicano, non si correggono.
   In quel ramo il file del cervello è di ottobre: unirlo farebbe danni.
 - **FRIDAY** (l'app per Beatrice): rami `friday-app` e `friday-cervello`, un altro progetto Supabase. Altra chat.
-- **`claude/prova-spesa`** (28 dic): il cervello coi minuti veri, da pubblicare il 30 dic (sezione 11, B, punto 0).
+- **`claude/prova-spesa`** (28 dic): il cervello coi minuti veri, in linea dal 31 dic e già dentro il ramo di Xcode.
 - **Una sola chat per volta** scrive sul ramo di Xcode. Se `claude/build-23` è più avanti di quanto ci si aspetta, si guarda chi ha scritto prima di toccare.
 - **Il robot che tocca** (26 dic, fatto dalla chat «JARVIS Mark XIV»): l'app vera su un iPhone 15 Pro simulato di Apple, nei Mac di GitHub, con le dita nel punto esatto. Il ramo `claude/tocco` ha il robot (`ProveTocco.swift`, `RegistaTocco.swift`,
   `tools/tocco/`, il workflow **Tocco**) e il codice di prima; `claude/tocco-dopo` ha il robot sulla build. **Non si uniscono mai al ramo di Xcode.** Per un giro nuovo: si uniscono le novità di `claude/build-23` dentro `claude/tocco-dopo`, si scrive in
