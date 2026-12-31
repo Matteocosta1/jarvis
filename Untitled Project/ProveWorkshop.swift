@@ -46,6 +46,8 @@ nonisolated final class FintoWorkshop: URLProtocol, @unchecked Sendable {
         defer { serratura.unlock() }
         return richieste.filter { $0["azione"] as? String == azione }
     }
+    /// Un progetto tolto dal racconto (la FUCINA mostra prima quella di stanotte: per vedere l'arancione non deve esserci).
+    static func togli(_ id: String) { serratura.lock(); defer { serratura.unlock() }; via.insert(id) }
     static func quanteScene() -> Int { serratura.lock(); defer { serratura.unlock() }; return scene.count }
 
     override class func canInit(with request: URLRequest) -> Bool { request.url?.path.hasSuffix("/functions/v1/jarvis-app") == true }
@@ -243,7 +245,7 @@ extension RegistaTocco {
                 await dormi(0.8)
                 continue
             }
-            if let r = trova(v, nome, inizio: inizio, tasto: tasto), r.midY > 110, r.midY < schermo.height - 24 {
+            if let r = trova(v, nome, inizio: inizio, tasto: tasto), r.midY > (scorri ? 110 : 60), r.midY < schermo.height - 24 {     // la testata (‹ Workshop, Chiudi) sta a 80 punti
                 Self.fermoMax = 0
                 await tocco(centro(r))
                 await dormi(0.45)
@@ -456,6 +458,7 @@ extension RegistaTocco {
         await dormi(0.8)
 
         // 3 · una che non riesce: arancione, si apre lo stesso, CORREGGI
+        FintoWorkshop.togli("gestionale")
         await inCima()
         let presa: Bool = await dico("crea un sito col listino delle serigrafie", "Ci lavoro, Sir") != nil
         let passiL = await segui("listino", "e", massimo: 60)
@@ -575,8 +578,25 @@ extension RegistaTocco {
         esito("ws-elimina", ["ok": chiesta && tolta != nil && FintoWorkshop.chieste("elimina").count == 1, "chiesta": chiesta, "tolta": tolta != nil])
         esito("ws-mai", ["ok": !robotMuto, "errori": OfficinaApp.condivisa.errore ?? "-", "chieste": FintoWorkshop.chieste("elenco").count])
         await chiudiWorkshop()
-        esito("ws-chiuso", ["ok": g.pila.voceDavanti == nil && AppAperta.torna == nil, "davanti": g.pila.voceDavanti?.sezione.nome ?? "-"])
+        esito("ws-chiuso", ["ok": g.pila.voceDavanti == nil && AppAperta.torna == nil, "davanti": g.pila.voceDavanti?.sezione.nome ?? "-", "progetto": AppAperta.torna != nil])
         await foto("z-fine")
+
+        // 6 · Impostazioni › CHIAMATE: la quinta voce, «Lavori del Workshop»
+        await zitto()
+        _ = g.jarvis.comandoScritto("apri le impostazioni")
+        _ = await attendi(8) { g.pila.voceDavanti?.sezione.nome == "Impostazioni" }
+        await dormi(1.5)
+        var vista = false
+        for _ in 0..<14 where !vista && !robotMuto {
+            vista = trova(await censisci("ws-impostazioni"), "Lavori del Workshop", tasto: false).map { $0.midY > 130 && $0.midY < 760 } ?? false
+            if vista { break }
+            await dita([Self.strada(CGPoint(x: 200, y: 640), CGPoint(x: 200, y: 300), durata: 0.35, fermo: (0.02, 0.3))])
+            await dormi(0.5)
+        }
+        await foto("z-impostazioni")
+        esito("ws-impostazioni", ["ok": vista])
+        g.chiudiSezioni()
+        await dormi(1)
     }
 
     /// L'isola: parte col lavoro, si guarda da fuori (piccola e aperta), «Nascondi» la toglie, finito il lavoro lo dice.
@@ -641,6 +661,31 @@ extension RegistaTocco {
             await dormi(0.6)
         }
         await foto("corsa-fine")
+        // 31 dic: nel primo giro, chiuse le sezioni con un progetto aperto, dopo quasi due secondi la sua pagina era ancora sullo schermo. Quanto ci mette, a
+        // tasti e a voce, e cosa si vede
+        for come in ["tasto", "voce", "home"] where !robotMuto {
+            if g.pila.voceDavanti?.sezione.nome != "Workshop" { guard await apriWorkshop("tutto-" + come) else { break } }
+            if AppAperta.torna == nil {
+                await inCima()
+                guard await premi("Magazzino", tasto: false, scorri: true, "tutto-" + come) else { break }
+                _ = await attendi(5) { AppAperta.torna != nil }
+                await dormi(1.2)
+            }
+            await foto("tutto-" + come + "-0")
+            await zitto()
+            Self.fermoMax = 0
+            switch come {
+            case "voce": _ = g.jarvis.comandoScritto("chiudi tutto")
+            case "home": _ = g.jarvis.comandoScritto("torna alla home")
+            default: g.chiudiSezioni()
+            }
+            let vuota = await attendi(10) { g.pila.voceDavanti == nil }
+            let via = await attendi(10) { AppAperta.torna == nil }
+            esito("ws-chiude-tutto", ["ok": vuota != nil && (via ?? 99) < 1.5, "come": come, "pila-ms": ms(vuota), "pagina-ms": ms(via), "ferma-ms": ms(Self.fermoMax), "voci": g.pila.voci.count])
+            await foto("tutto-" + come + "-1")
+            await dormi(1)
+            await foto("tutto-" + come + "-2")
+        }
         await chiudiWorkshop()
         esito("ws-corsa-chiusa", ["ok": g.pila.voceDavanti == nil && AppAperta.torna == nil])
     }
