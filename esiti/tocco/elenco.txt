@@ -1,7 +1,6 @@
-total 36688
-drwxr-xr-x  120 runner  wheel    3840 Dec 31 21:15 .
-drwxrwxrwt   17 root    wheel     544 Dec 31 21:02 ..
--rw-r--r--    1 runner  wheel       3 Dec 31 21:12 bloccato.txt
+total 36680
+drwxr-xr-x  119 runner  wheel    3808 Dec 31 21:15 .
+drwxrwxrwt   19 root    wheel     608 Dec 31 21:15 ..
 -rw-r--r--    1 runner  wheel   22245 Dec 31 21:06 censimento-ws-ancora.json
 -rw-r--r--    1 runner  wheel   24895 Dec 31 21:05 censimento-ws-applica.json
 -rw-r--r--    1 runner  wheel   22060 Dec 31 21:11 censimento-ws-automazione.json
@@ -118,4 +117,4 @@ drwxrwxrwt   17 root    wheel     544 Dec 31 21:02 ..
 -rw-r--r--    1 runner  wheel  340713 Dec 31 21:12 foto-ws-z-impostazioni.jpg
 -rw-r--r--    1 runner  wheel      39 Dec 31 20:57 prove.txt
 -rw-r--r--    1 runner  wheel     663 Dec 31 21:15 robot.log
--rw-r--r--    1 runner  wheel  388268 Dec 31 21:15 spia.log
+-rw-r--r--    1 runner  wheel  388346 Dec 31 21:15 spia.log
