@@ -87,3 +87,22 @@
 856.5295 E {"ok":false,"perché":"non lo trovo","prova":"ws-tocco","tasto":"Notifiche del Workshop, accese"}
 858.5064 E {"leva":"Notifiche del Workshop, accese","ok":false,"prova":"ws-avvisi"}
 858.8742 E {"chieste":"[[\"accesa\": 1, \"azione\": ch_voce, \"voce\": workshop]]","ok":false,"prova":"ws-avvisi-server"}
+875.8138 E {"ok":false,"perché":"non lo trovo","prova":"ws-tocco","tasto":"Acqua"}
+881.6551 E {"ok":false,"prova":"ws-automazione"}
+899.0512 E {"ok":false,"perché":"non lo trovo","prova":"ws-tocco","tasto":"PROVA"}
+919.5484 E {"ok":false,"perché":"non lo trovo","prova":"ws-tocco","tasto":"Denim"}
+924.7611 E {"ok":false,"prova":"ws-spenta"}
+946.3796 E {"ok":false,"perché":"non lo trovo","prova":"ws-tocco","tasto":"Elimina Mostra"}
+950.5207 E {"ok":false,"perché":"non lo trovo","prova":"ws-tocco","tasto":"Conferma: elimina Mostra"}
+954.9372 E {"chiesta":false,"ok":false,"prova":"ws-elimina","tolta":false}
+954.9383 E {"chieste":87,"errori":"-","ok":true,"prova":"ws-mai"}
+955.9721 E {"davanti":"-","ok":false,"progetto":true,"prova":"ws-chiuso"}
+963.2075 E {"ok":true,"prova":"ws-impostazioni"}
+964.2111 I finita workshop in 502.2 s, fotogrammi 10216
+964.2117 I prova workshop-isola
+964.2124 E {"ok":true,"prova":"ws-racconto","scene":9}
+965.6930 E {"davanti":"Workshop","errore":"-","ferma-ms":743,"ms":1477,"ok":false,"presa":true,"prova":"ws-apre"}
+966.2388 E {"ok":true,"prova":"ws-isola-permesso"}
+966.3583 I isola del Workshop: senza gettone
+966.4469 E {"frase":"crea un'app per i lotti in magazzino","ms":207,"ok":true,"prova":"ws-voce","risposta":"Ci lavoro, Sir: di solito un paio di minuti. Può fare altro, Le dico io quando è pronta."}
+969.0697 E {"ok":true,"prova":"ws-isola-nata","quante":1,"stato":"ContentState(tipo: \"workshop\", esci: nil, sigla: nil, coloreSigla: nil, oraMezzo: nil, freccia: nil, via: nil, metri: nil, riga: \"Magazzino · leggo la richiesta\", inizio: nil, pausaSecondi: nil, fase: Optional(\"CAPISCO\"), segno: Optional(\"APP\"), male: Optional(false), passi: Optional([Untitled_Project.AttivitaJarvis.PassoIsola(t: \"CAPISCO\", s: \"fa\"), Untitled_Project.AttivitaJarvis.PassoIsola(t: \"PROGETTO\", s: \"\"), Untitled_Project.AttivitaJarvis.PassoIsola(t: \"CODICE\", s: \"\"), Untitled_Project.AttivitaJarvis.PassoIsola(t: \"PROVA\", s: \"\"), Untitled_Project.AttivitaJarvis.PassoIsola(t: \"PRONTA\", s: \"\")]))"}
