@@ -167,6 +167,7 @@ nonisolated final class FintoWorkshop: URLProtocol, @unchecked Sendable {
 }
 
 private struct Pezzo { let tipo: Int, nome: String, rett: CGRect }
+private final class Corre { var si = true }
 
 /// Dove comincia la tastiera di iOS (infinito: chiusa).
 private final class TastieraIOS {
@@ -738,14 +739,14 @@ extension RegistaTocco {
             let prima = scorre()?.y ?? -1, fondo = scorre()?.fondo ?? -1
             let chi: String = String(describing: type(of: w.hitTest(da, with: nil) ?? w))
             var vivi: Set<String> = []
-            var corre = true
+            let corre = Corre()
             let guarda = Task { @MainActor in
-                while corre { for x in gesti(da, soloVivi: true).split(separator: " ") { vivi.insert(String(x)) }; await dormi(0.012) }
+                while corre.si { for x in gesti(da, soloVivi: true).split(separator: " ") { vivi.insert(String(x)) }; await dormi(0.012) }
             }
             let a = CGPoint(x: da.x, y: min(da.y + 440, 760))
             await dita([piano ? Self.lenta(da, a, durata: 0.6, passi: 14) : Self.strada(da, a, durata: 0.16)])
             await dormi(0.25)
-            corre = false
+            corre.si = false
             _ = await guarda.value
             let subito = scorre()?.y ?? -1
             await pagFerma("su " + nome)
@@ -805,13 +806,13 @@ extension RegistaTocco {
         func colpo(_ nome: String, _ s: UIScrollView, _ p: CGPoint, _ dy: CGFloat, _ velocita: Double) async {
             let prima: CGFloat = s.contentOffset.y
             var stati: Set<Int> = []
-            var corre = true
+            let corre = Corre()
             let guarda = Task { @MainActor in
-                while corre { stati.insert(s.panGestureRecognizer.state.rawValue); await dormi(0.006) }
+                while corre.si { stati.insert(s.panGestureRecognizer.state.rawValue); await dormi(0.006) }
             }
             await dita([Self.strada(p, CGPoint(x: p.x, y: p.y + dy), durata: Double(abs(dy)) / velocita, fermo: (0, 0.02))])
             await dormi(0.12)
-            corre = false
+            corre.si = false
             _ = await guarda.value
             _ = await attendi(4) { !(s.isDragging || s.isTracking || s.isDecelerating) }
             await dormi(0.1)
@@ -954,6 +955,24 @@ extension RegistaTocco {
             await via("a destra", 220, 0, 0.35, toglie: false)
             await via("lungo, ancora", -230, 0, 0.35, toglie: true)
             await foto("s-chat-dopo")
+            // una risposta con le foto: di lato scorrono loro e il messaggio resta
+            func fila(_ v: UIView) -> UIScrollView? {
+                if v.isHidden || v.alpha < 0.05 { return nil }
+                if let s = v as? UIScrollView, s.window != nil, s.contentSize.width > s.bounds.width + 40, s.convert(s.bounds, to: nil).minY > 560 { return s }
+                for x in v.subviews.reversed() { if let s = fila(x) { return s } }
+                return nil
+            }
+            for (nome, durata) in [("piano", 0.5), ("svelto", 0.12)] as [(String, Double)] where !robotMuto {
+                g.jarvis.messaggi = [Messaggio(ruolo: "assistant", testo: "Ecco le foto, Sir.", immagini: (0..<9).map { Immagine(titolo: "foto \($0)", miniatura: "https://esempio.invalid/\($0).jpg") })]
+                await dormi(1.2)
+                guard let h = fila(w) else { esito("ws-chat-foto", ["ok": false, "perché": "la fila delle foto non c'è"]); break }
+                let f: CGRect = h.convert(h.bounds, to: nil), y: CGFloat = min(740, max(660, f.midY))
+                await dita([Self.strada(CGPoint(x: 320, y: y), CGPoint(x: 100, y: y), durata: durata)])
+                await dormi(1)
+                let tolti: Int = g.jarvis.messaggi.filter { $0.tolto == true }.count
+                esito("ws-chat-foto", ["ok": tolti == 0 && h.contentOffset.x > 60, "come": nome, "tolti": tolti, "foto-mosse": Int(h.contentOffset.x), "fila": "\(f)"])
+                await foto("s-chat-foto-" + nome)
+            }
         } else { esito("ws-chat-c'è", ["ok": false]) }
         g.jarvis.messaggi = []
         await dormi(0.6)
