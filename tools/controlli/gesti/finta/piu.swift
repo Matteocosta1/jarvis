@@ -61,6 +61,5 @@ final class Fotogrammi { static let condiviso = Fotogrammi(); func palco(_ m: St
 @MainActor final class UIApplication { enum State { case active, inactive, background }; static let shared = UIApplication(); var applicationState = State.active }
 extension UIView { func isDescendant(of v: UIView) -> Bool { true } }
 extension UIViewController { var view: UIView? { nil } }
-extension UITouch { var view: UIView? { nil } }
 extension Animation { static func easeIn(duration: Double) -> Animation { .easeOut(duration: duration) } }
 extension Rectangle { func inset(by: CGFloat) -> Rectangle { self } }
