@@ -1,40 +1,40 @@
-1555.6840 F 66
-1555.7870 E {"come":"in giù da una riga","da":"200,276","fatti":-643,"ok":true,"pan":"0 1 2","prima":843,"prova":"ws-colpo","velocità":1200}
-1555.8006 F 117
-1555.8673 F 67
-1555.9840 F 117
-1556.0890 G fascia -1 riceve? accesa true spenta false rett (359.8500000000001, 119.16666666666666, 38.0, 105.18465914023201) dito (350.0, 232.0) dentro false foglio false stato 0
-1556.0893 G fascia 1 riceve? accesa false spenta false rett (0.0, 0.0, 0.0, 0.0) dito (350.0, 232.0) dentro false foglio false stato 0
-1556.0117 T giu 350.0 232.0 arrivato 1556.0901
-1556.1051 F 121
-1556.2951 T su 350.0 472.0 arrivato 1556.4943
-1556.4944 M 5
-1556.5174 F 397
-1556.5175 B 304 libsystem_kernel.dylib`kevent_id < libdispatch.dylib`_dispatch_kq_poll < libdispatch.dylib`_dispatch_event_loop_wait_for_ownership < libdispatch.dylib`__DISPATCH_WAIT_FOR_QUEUE__ < libdispatch.dylib`_dispatch_sync_f_slow < QuartzCore`_ZN2CA11Transaction19run_commit_handlersE18CATransactionPhase < QuartzCore`_ZN2CA7Context18commit_transactionEPNS_11TransactionEdPd < QuartzCore`_ZN2CA11Transaction6commitEv < QuartzCore`_ZN2CA11Transaction5flushEv < QuartzCore`_ZN2CA11Transaction25flush_as_runloop_observerEb < UIKitCore`_UIApplicationFlushCATransaction < UIKitCore`__setupUpdateSequence_block_invoke_2 < UIKitCore`_UIUpdateSequenceRunNext < UIKitCore`schedulerStepScheduledMainSectionContinue < UpdateCycle`_ZN2UC10DriverCore18continueProcessingEv < CoreFoundation`__CFRUNLOOP_IS_CALLING_OUT_TO_A_SOURCE0_PERFORM_FUNCTION__ < CoreFoundation`__CFRunLoopDoSource0 < CoreFoundation`__CFRunLoopDoSources0 < CoreFoundation`__CFRunLoopRun < CoreFoundation`_CFRunLoopRunSpecificWithOptions < GraphicsServices`GSEventRunModal < UIKitCore`UIApplicationMain < SwiftUI`$s7SwiftUI17KitRendererCommon33_ACC2C5639A7D76F611E170E831FCA491LLys5NeverOyXlXpFAESpySpys4Int8VGSgGXEfU_ < SwiftUI`$s7SwiftUI6runAppys5NeverOxAA0D0RzlF < SwiftUI`$s7SwiftUI3AppPAAE4mainyyFZ < Untitled Project.debug.dylib`$s16Untitled_Project9JarvisAppV5$mainyyFZ < Untitled Project.debug.dylib`__debug_main_executable_dylib_entry_point < dyld`dyld-internal < 0x1023f9e80
-1556.6672 F 131
-1556.7340 F 47
-1556.8673 F 111
-1556.9172 F 50
-1557.0173 F 100
-1557.0839 F 67
-1557.2006 F 117
-1557.2839 F 65
-1557.4005 F 117
-1557.5006 F 67
-1557.6172 F 117
-1557.6673 F 50
-1557.7839 F 117
-1557.8505 F 67
-1557.9672 F 117
-1558.0172 F 50
-1558.1173 F 100
-1558.1672 F 50
-1558.3006 F 133
-1558.3672 F 67
-1558.4839 F 117
-1558.5673 F 66
-1558.6840 F 117
-1558.7507 F 67
-1558.8673 F 117
-1558.9340 F 67
-1559.0453 E {"come":"in giù da sopra una riga","da":"350,232","fatti":-639,"ok":true,"pan":"0 2","prima":843,"prova":"ws-colpo","velocità":1200}
+1619.5507 F 67
+1619.6505 F 100
+1619.7173 F 67
+1619.8007 F 83
+1619.8672 F 67
+1619.9509 F 83
+1620.0027 F 52
+1620.2005 F 198
+1620.4508 F 233
+1620.7445 E {"aperto":false,"chiesto":false,"come":"in diagonale","ok":true,"passi":0,"più a sinistra":0,"prova":"ws-swipe","torna":16}
+1620.7464 E {"frase":"a che punto è Magazzino","ms":1,"ok":true,"prova":"ws-voce","risposta":"Magazzino è pronta, Sir: 11 prove su 11."}
+1620.7672 F 282
+1620.8840 F 117
+1621.0553 F 171
+1621.2506 F 183
+1621.3507 F 67
+1621.4452 G fascia -1 riceve? accesa true spenta false rett (359.8500000000001, 119.16666666666666, 38.0, 105.18465914023201) dito (90.0, 454.0) dentro false foglio false stato 0
+1621.4456 G fascia 1 riceve? accesa false spenta false rett (0.0, 0.0, 0.0, 0.0) dito (90.0, 454.0) dentro false foglio false stato 0
+1621.3937 T giu 90.0 454.0 arrivato 1621.4468
+1621.4544 F 69
+1621.6119 F 60
+1621.7339 F 49
+1621.8176 F 84
+1621.8937 T su 250.0 454.0 arrivato 1621.9948
+1621.9948 M 22
+1622.0006 F 133
+1622.0506 F 50
+1622.1506 F 100
+1622.2173 F 67
+1622.2839 F 67
+1622.3841 F 100
+1622.4508 F 50
+1622.5173 F 49
+1622.5840 F 50
+1622.6674 F 48
+1622.7841 F 61
+1623.1005 F 217
+1623.2577 F 157
+1623.3918 E {"aperto":false,"chiesto":false,"come":"a destra","ok":true,"passi":0,"più a sinistra":0,"prova":"ws-swipe","torna":16}
+1623.3957 E {"frase":"a che punto è Magazzino","ms":3,"ok":true,"prova":"ws-voce","risposta":"Magazzino è pronta, Sir: 11 prove su 11."}
