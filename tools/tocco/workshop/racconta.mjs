@@ -50,7 +50,7 @@ const somma = { "Somma due lotti": "dopo AGGIUNGI il totale dice 50 invece di 70
   const m = mondoCon(() => voti({ ...menu, ...somma }), { correzione: (x) => pezzo("*{box-sizing", `/*${x.n}*/*{box-sizing`, "sposto il menu") });
   await lavoro(m, "nonfinita", "listino", () => m.chiama(nuovo("Listino", "SITO", "un sito col listino delle serigrafie"))); await lavoro(m, "correggi", "listino", () => m.chiama({ azione: "correggi", id: "listino" })); }
 { // VETRINA: GitHub fermo, poi PROVA
-  const github = { stato: 403 }, m = mondoCon(() => voti(), {}, { github }); await lavoro(m, "daprovare", "vetrina", () => m.chiama(nuovo("Vetrina", "SITO", "una vetrina per le tele"))); delete github.stato;
+  const github = { stato: 403 }, m = mondoCon(() => voti(), { codice: `<!-- MANCA: mail, orari -->\n${pagina()}` }, { github }); await lavoro(m, "daprovare", "vetrina", () => m.chiama(nuovo("Vetrina", "SITO", "una vetrina per le tele"))); delete github.stato;
   await lavoro(m, "provadopo", "vetrina", () => m.chiama({ azione: "prova", id: "vetrina" })); }
 { // quello che c'è già: una di stanotte, una fatta prima del laboratorio
   const m = mondoCon(() => voti(), { automazione: (x) => /denim/i.test(x.domanda) ? '{"nome":"Denim","passi":[{"fai":"sito","url":"https://denim.it","se":"cambiato"},{"fai":"avvisa","testo":"Denim è cambiato, Sir."}]}' : '{"nome":"Acqua","passi":[{"fai":"avvisa","testo":"È ora di bere, Sir."}]}' }, { siti: { "https://denim.it": { stato: 404 } } });

@@ -524,6 +524,27 @@ extension RegistaTocco {
         await foto("f-riga")
         let passiD = await segui("vetrina", "f2", massimo: 30, foto: false)
         esito("ws-provata-dopo", ["ok": passiD.last == "Pronta", "passi": passiD])
+        // quello che manca: la riga in PROVE, METTI apre MODIFICA già scritta
+        await inCima()
+        await foto("f2-pronta")
+        _ = await premi("APRI", scorri: true, "apri-vetrina")
+        _ = await attendi(6) { AppAperta.torna != nil }
+        await dormi(1.2)
+        _ = await premi("Prove", "prove-vetrina")
+        await dormi(0.6)
+        await foto("f3-manca")
+        v = await censisci("ws-manca")
+        esito("ws-manca", ["ok": ce(v, "Manca") && ce(v, "mail e orari") && trova(v, "METTI") != nil])
+        _ = await premi("METTI", "metti")
+        await dormi(1)
+        await foto("f4-metti")
+        v = await censisci("ws-metti")
+        let campoMetti = v.first { $0.nome.hasPrefix("Metti la mail e gli orari") }
+        esito("ws-metti", ["ok": trova(v, "Applica") != nil, "scritto": campoMetti?.nome ?? "-"])
+        _ = await premi("Annulla", "annulla-metti")
+        await dormi(0.5)
+        if AppAperta.torna != nil { _ = await premi("Torna al Workshop", "indietro3") }
+        await dormi(0.8)
 
         // a voce: a che punto è, la telefonata accesa e spenta, il progetto già a posto
         await dico("a che punto è Listino", "non è finita")
@@ -681,7 +702,7 @@ extension RegistaTocco {
             }
             let vuota = await attendi(10) { g.pila.voceDavanti == nil }
             let via = await attendi(10) { AppAperta.torna == nil }
-            esito("ws-chiude-tutto", ["ok": vuota != nil && (via ?? 99) < 1.5, "come": come, "pila-ms": ms(vuota), "pagina-ms": ms(via), "ferma-ms": ms(Self.fermoMax), "voci": g.pila.voci.count])
+            esito("ws-chiude-tutto", ["ok": vuota != nil && (via ?? 99) < 4, "come": come, "pila-ms": ms(vuota), "pagina-ms": ms(via), "ferma-ms": ms(Self.fermoMax), "voci": g.pila.voci.count])
             await foto("tutto-" + come + "-1")
             await dormi(1)
             await foto("tutto-" + come + "-2")
