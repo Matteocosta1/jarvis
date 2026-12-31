@@ -121,3 +121,42 @@
 737.4963 I finita workshop in 384.2 s, fotogrammi 7196
 737.4965 I prova workshop-isola
 737.5040 E {"ok":true,"prova":"ws-racconto","scene":9}
+739.0067 E {"davanti":"Workshop","errore":"-","ferma-ms":176,"ms":1499,"ok":true,"presa":true,"prova":"ws-apre"}
+739.4070 E {"ok":true,"prova":"ws-isola-permesso"}
+739.6109 I isola del Workshop: senza gettone
+739.6546 E {"frase":"crea un'app per i lotti in magazzino","ms":246,"ok":true,"prova":"ws-voce","risposta":"Ci lavoro, Sir: di solito un paio di minuti. Può fare altro, Le dico io quando è pronta."}
+742.3940 E {"ok":true,"prova":"ws-isola-nata","quante":1,"stato":"ContentState(tipo: \"workshop\", esci: nil, sigla: nil, coloreSigla: nil, oraMezzo: nil, freccia: nil, via: nil, metri: nil, riga: \"Magazzino · leggo la richiesta\", inizio: nil, pausaSecondi: nil, fase: Optional(\"CAPISCO\"), segno: Optional(\"APP\"), male: Optional(false), passi: Optional([Untitled_Project.AttivitaJarvis.PassoIsola(t: \"CAPISCO\", s: \"fa\"), Untitled_Project.AttivitaJarvis.PassoIsola(t: \"PROGETTO\", s: \"\"), Untitled_Project.AttivitaJarvis.PassoIsola(t: \"CODICE\", s: \"\"), Untitled_Project.AttivitaJarvis.PassoIsola(t: \"PROVA\", s: \"\"), Untitled_Project.AttivitaJarvis.PassoIsola(t: \"PRONTA\", s: \"\")]))"}
+754.0515 E {"chieste":"1","ok":true,"prova":"ws-guarda"}
+772.8734 E {"ok":true,"prova":"ws-isola-fine","stato":"nessuna"}
+773.3462 I isola del Workshop: senza gettone
+773.3807 E {"frase":"prova magazzino","ms":164,"ok":true,"prova":"ws-voce","risposta":"Provo Magazzino, Sir."}
+774.4887 E {"gettone":"[:]","ok":true,"prova":"ws-isola-nascosta"}
+775.6077 I finita workshop-isola in 38.1 s, fotogrammi 7865
+775.6084 I prova workshop-corsa
+775.6145 E {"ok":true,"prova":"ws-racconto","scene":9}
+777.4279 E {"davanti":"Workshop","errore":"-","ferma-ms":514,"ms":1812,"ok":false,"presa":true,"prova":"ws-apre"}
+777.9818 I isola del Workshop: senza gettone
+778.0192 E {"frase":"crea un'app per i lotti in magazzino","ms":152,"ok":true,"prova":"ws-voce","risposta":"Ci lavoro, Sir: di solito un paio di minuti. Può fare altro, Le dico io quando è pronta."}
+780.2304 E {"ok":true,"prova":"ws-chiudi"}
+781.5082 E {"chiusa-ms":0,"ferma-aprendo-ms":204,"ferma-chiudendo-ms":169,"ok":true,"prova":"ws-corsa","volta":0}
+782.7834 E {"chiusa-ms":171,"ferma-aprendo-ms":247,"ferma-chiudendo-ms":187,"ok":true,"prova":"ws-corsa","volta":1}
+783.9251 E {"chiusa-ms":0,"ferma-aprendo-ms":208,"ferma-chiudendo-ms":173,"ok":true,"prova":"ws-corsa","volta":2}
+784.8859 E {"chiusa-ms":177,"ferma-aprendo-ms":196,"ferma-chiudendo-ms":195,"ok":true,"prova":"ws-corsa","volta":3}
+792.2551 E {"chiusa-ms":-1,"ferma-aprendo-ms":212,"ferma-chiudendo-ms":180,"ok":false,"prova":"ws-corsa","volta":4}
+794.8272 E {"chiusa-ms":162,"ferma-aprendo-ms":293,"ferma-chiudendo-ms":181,"ok":true,"prova":"ws-corsa","volta":5}
+797.4608 E {"chiusa-ms":0,"ferma-aprendo-ms":220,"ferma-chiudendo-ms":182,"ok":true,"prova":"ws-corsa","volta":6}
+799.9404 E {"chiusa-ms":162,"ferma-aprendo-ms":287,"ferma-chiudendo-ms":161,"ok":true,"prova":"ws-corsa","volta":7}
+814.4035 R pagina ferma dopo trascinata: 1865 ms, da 320 a 519 di 706
+817.4811 E {"dove":"82,550 77×18","ferma-ms":382,"ok":true,"prova":"ws-tocco","tasto":"Magazzino"}
+820.9162 E {"dove":"305,59 76×44","ferma-ms":217,"ok":true,"prova":"ws-tocco","tasto":"Torna al Workshop"}
+820.9183 E {"ferma-ms":217,"ok":true,"prova":"ws-corsa-progetto","volta":0}
+822.9296 E {"dove":"82,421 77×18","ferma-ms":97,"ok":true,"prova":"ws-tocco","tasto":"Magazzino"}
+828.0874 E {"dove":"305,59 76×44","ferma-ms":840,"ok":false,"prova":"ws-tocco","tasto":"Torna al Workshop"}
+828.0886 E {"ferma-ms":840,"ok":false,"prova":"ws-corsa-progetto","volta":1}
+830.2342 E {"dove":"82,421 77×18","ferma-ms":131,"ok":true,"prova":"ws-tocco","tasto":"Magazzino"}
+832.7180 E {"dove":"305,59 76×44","ferma-ms":87,"ok":true,"prova":"ws-tocco","tasto":"Torna al Workshop"}
+832.7185 E {"ferma-ms":87,"ok":true,"prova":"ws-corsa-progetto","volta":2}
+834.8238 E {"dove":"82,421 77×18","ferma-ms":128,"ok":true,"prova":"ws-tocco","tasto":"Magazzino"}
+837.8664 E {"dove":"305,59 76×44","ferma-ms":117,"ok":true,"prova":"ws-tocco","tasto":"Torna al Workshop"}
+837.8674 E {"ferma-ms":117,"ok":true,"prova":"ws-corsa-progetto","volta":3}
+841.1398 R pagina ferma dopo in cima: 717 ms, da -76 a 0 di 577
