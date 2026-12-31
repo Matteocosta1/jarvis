@@ -423,6 +423,27 @@ struct ScivolaVia: ViewModifier {
     @GestureState private var tocca = false
 
     func body(content: Content) -> some View {
+        Group {
+            if #available(iOS 26.0, *) {
+                // 1 gen (il robot, iOS 27): un colpo svelto cominciato su un messaggio non faceva scorrere la chat (vedi SwipeSinistra, in GestoFasce)
+                riga(content)
+                    .gesture(SwipeSinistra(attivo: attivo && !esce) { x in
+                        guard attivo, !esce else { return }
+                        dx = min(0, x)
+                    } fine: { s in
+                        guard !esce else { return }
+                        if let s, attivo, -s.x > larghezza * 0.4 { manda() }
+                        else if dx != 0 { withAnimation(.timingCurve(0.2, 0.8, 0.2, 1, duration: 0.26)) { dx = 0 } }
+                    })
+            } else {
+                conTrascinamento(riga(content))
+            }
+        }
+        .onChange(of: attivo) { _, a in if !a, !esce { dx = 0 } }
+        .accessibilityAction(named: Text("Togli dallo schermo")) { if attivo, !esce { manda() } }
+    }
+
+    private func riga(_ content: Content) -> some View {
         content
             // 13.9 (17) (il signore, 01:13: «posso cancellare solo i messaggi di JARVIS e non i miei»): una riga corta (le sue
             // risposte brevi) era larga solo quanto il testo e lo spazio a destra non si poteva prendere col dito. Ora ogni
@@ -432,6 +453,11 @@ struct ScivolaVia: ViewModifier {
             .offset(x: dx)
             .opacity(esce ? 0 : 1)
             .onGeometryChange(for: CGFloat.self) { $0.size.width } action: { larghezza = max(1, $0) }
+    }
+
+    /// Fino a iOS 18.
+    private func conTrascinamento(_ riga: some View) -> some View {
+        riga
             .simultaneousGesture(
                 DragGesture(minimumDistance: 20)                              // come le righe di FILO: lo scorrimento resta libero
                     .updating($tocca) { _, stato, _ in stato = true }
@@ -459,8 +485,6 @@ struct ScivolaVia: ViewModifier {
                 asse = nil
                 if !esce, dx != 0 { withAnimation(.timingCurve(0.2, 0.8, 0.2, 1, duration: 0.26)) { dx = 0 } }
             }
-            .onChange(of: attivo) { _, a in if !a, !esce { dx = 0 } }
-            .accessibilityAction(named: Text("Togli dallo schermo")) { if attivo, !esce { manda() } }
     }
 
     private func manda() {

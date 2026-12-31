@@ -1351,6 +1351,7 @@ struct VistaApp: View {
             dice(a.accesa ? "\(a.nome) non è ancora partita, Sir: la prima volta \(a.quando(orologio))." : "\(a.nome) è spenta, Sir: la riaccende con la leva.")
         }
         autoRiquadro = a.id                                   // 15.0 (14): sotto, il tasto ELIMINA
+        CampoInAlto.porta("riquadroWorkshop")                 // 1 gen: da in fondo all'elenco la risposta non si vedeva (come ELIMINA)
     }
 
     /// La leva: accesa o spenta subito sullo schermo; se la funzione non risponde torna com'era e JARVIS lo dice.
@@ -1934,56 +1935,4 @@ private struct ScorriElimina: ViewModifier {
                 if x <= -Self.soglia, abs(x) > abs(y) { chiedi() }
             }
     }
-}
-
-/// Lo swipe verso sinistra di una riga dentro una pagina che scorre. `muove`: di quanto il dito è a sinistra di dove si è appoggiato; `fine`: alzato,
-/// lo spostamento intero (nil se iOS l'ha interrotto).
-@available(iOS 18.0, *)
-private struct SwipeSinistra: UIGestureRecognizerRepresentable {
-    let attivo: Bool
-    let muove: (CGFloat) -> Void
-    let fine: (CGPoint?) -> Void
-
-    func makeUIGestureRecognizer(context: Context) -> DitoSinistra { DitoSinistra() }
-    func updateUIGestureRecognizer(_ g: DitoSinistra, context: Context) {
-        if g.isEnabled != attivo { g.isEnabled = attivo }
-    }
-    func handleUIGestureRecognizerAction(_ g: DitoSinistra, context: Context) {
-        let s = g.spostamento(da: g.partenza, in: nil)
-        switch g.state {
-        case .began, .changed: muove(s.x)
-        case .ended: fine(s)
-        case .cancelled, .failed: fine(nil)
-        default: break
-        }
-    }
-}
-
-/// Comincia solo se il dito va a sinistra, almeno il doppio di quanto va in su o in giù (contato da dove si è appoggiato: vedi `direzione` in
-/// GestoFasce). Con gli altri gesti convive, come prima.
-private final class DitoSinistra: UIPanGestureRecognizer, UIGestureRecognizerDelegate {
-    private(set) var partenza = CGPoint.zero
-    private var appoggiato = false
-
-    init() {
-        super.init(target: nil, action: nil)
-        maximumNumberOfTouches = 1
-        delegate = self
-    }
-
-    override func touchesBegan(_ touches: Set<UITouch>, with event: UIEvent) {
-        if !appoggiato, let t = touches.first { appoggiato = true; partenza = t.location(in: nil) }       // conta il primo dito
-        super.touchesBegan(touches, with: event)
-    }
-    override func reset() {
-        super.reset()
-        appoggiato = false
-    }
-
-    func gestureRecognizerShouldBegin(_ g: UIGestureRecognizer) -> Bool {
-        let d = direzione(da: partenza, in: nil)
-        return d.x < 0 && abs(d.x) > abs(d.y) * 2
-    }
-
-    func gestureRecognizer(_ g: UIGestureRecognizer, shouldRecognizeSimultaneouslyWith altro: UIGestureRecognizer) -> Bool { true }
 }
