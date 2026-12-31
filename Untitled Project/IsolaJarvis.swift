@@ -32,6 +32,7 @@ enum IsolaJarvis {
             case "ferma": MotoreGuida.condiviso.ferma(); chiudi()
             case "pausa", "riprendi", "stoprec": rec?(a)
             case "ok": chiudiPioggia()
+            case "nascondi": nascondiWorkshop()                     // 30 dic: l'andamento del Workshop
             case "finevoce": fineDialogo?(); chiudiVoci()       // 12.0 (11): si chiude sempre, anche se l'app era stata chiusa
             case "ascolta": Comandi.condiviso.richiesta = .ascolta  // 12.0 (12) · B4: il controllo JARVIS (Centro di Controllo)
             default: break
@@ -270,6 +271,53 @@ enum IsolaJarvis {
         for a in Activity<AttivitaJarvis>.activities where a.content.state.tipo == "pioggia" {
             Task { await a.end(nil, dismissalPolicy: .immediate) }
         }
+    }
+
+    // MARK: WORKSHOP (30 dic): l'andamento di una costruzione, di una modifica o di una prova
+
+    private static var gettoneWorkshop: Task<Void, Never>?
+
+    /// Un lavoro appena partito dall'iPhone: l'isola si accende adesso (iOS lo permette solo con l'app davanti) e il suo gettone va al
+    /// server, che da lì in poi la aggiorna a ogni passo, anche ad app chiusa, e alla fine la chiude. A parte dalle altre, come la
+    /// pioggia; una sola del Workshop per volta. Con le notifiche del Workshop spente (AVVISI) niente isola.
+    static func workshop(_ p: ProgettoApp) {
+        guard permesso, VociChiamate.condivise.accese[VociChiamate.workshopAvvisi] ?? true else { return }
+        chiudiWorkshop()
+        let passi = p.passi.isEmpty ? PassoLavoro.primi(["CAPISCO", "PROGETTO", "CODICE", "PROVA", "PRONTA"]) : p.passi
+        let prova = p.faseOra == "prova"
+        let s = AttivitaJarvis.ContentState(tipo: "workshop", riga: "\(p.nome) · \(prova ? "la provo davvero" : "leggo la richiesta")",
+                                            fase: passi.first(where: { $0.stato == "fa" })?.testo ?? "CAPISCO", segno: p.tipo, male: false,
+                                            passi: passi.map { AttivitaJarvis.PassoIsola(t: $0.testo, s: $0.stato) })
+        let vecchia = Date().addingTimeInterval(480)
+        guard let a = try? Activity.request(attributes: AttivitaJarvis(meta: p.id), content: ActivityContent(state: s, staleDate: vecchia), pushType: .token) else { return }
+        let id = p.id
+        gettoneWorkshop = Task {
+            for await dati in a.pushTokenUpdates {
+                await OfficinaApp.condivisa.isola(id, gettone: dati.map { String(format: "%02x", $0) }.joined())
+            }
+        }
+    }
+
+    /// Il progetto di cui parla l'isola del Workshop («Apri»).
+    static var progettoWorkshop: String? {
+        Activity<AttivitaJarvis>.activities.first(where: { $0.content.state.tipo == "workshop" })?.attributes.meta
+    }
+
+    /// Il lavoro è finito mentre lui guarda (o ne parte un altro): l'isola se ne va subito.
+    static func chiudiWorkshop(_ id: String? = nil) {
+        for a in Activity<AttivitaJarvis>.activities where a.content.state.tipo == "workshop" && (id == nil || a.attributes.meta == id) {
+            Task { await a.end(nil, dismissalPolicy: .immediate) }
+        }
+        gettoneWorkshop?.cancel()
+        gettoneWorkshop = nil
+    }
+
+    /// «Nascondi»: via l'isola; il server lo sa e non manda nemmeno le notifiche d'andamento, solo com'è finita.
+    private static func nascondiWorkshop() {
+        let id = progettoWorkshop
+        chiudiWorkshop()
+        guard let id else { return }
+        Task { await OfficinaApp.condivisa.isola(id, gettone: "") }
     }
 
     // MARK: Accendere e spegnere

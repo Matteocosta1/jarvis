@@ -1,0 +1,15 @@
+import Foundation
+public protocol ObservableObject: AnyObject { associatedtype ObjectWillChangePublisher: Publisher = ObservableObjectPublisher where ObjectWillChangePublisher.Failure == Never; var objectWillChange: ObjectWillChangePublisher { get } }
+extension ObservableObject where ObjectWillChangePublisher == ObservableObjectPublisher { public var objectWillChange: ObservableObjectPublisher { ObservableObjectPublisher() } }
+public final class ObservableObjectPublisher: Publisher { public typealias Output = Void; public typealias Failure = Never; public init() {}; public func send() {} }
+public protocol Publisher<Output, Failure> { associatedtype Output; associatedtype Failure: Error }
+public class AnyCancellable: Hashable { public init() {}; public func cancel() {}; public static func == (a: AnyCancellable, b: AnyCancellable) -> Bool { a === b }; public func hash(into h: inout Hasher) {}; public func store(in s: inout Set<AnyCancellable>) {} }
+public struct Finto<Output, Failure: Error>: Publisher { public init() {} }
+extension Publisher { public func sink(receiveValue: @escaping (Output) -> Void) -> AnyCancellable { AnyCancellable() }; public func map<T>(_ t: @escaping (Output) -> T) -> Finto<T, Failure> { Finto() }; public func autoconnect() -> Finto<Output, Failure> { Finto() }; public func dropFirst(_ n: Int = 1) -> Finto<Output, Failure> { Finto() }; public func throttle<S>(for: S.Passo, scheduler: S, latest: Bool) -> Finto<Output, Failure> where S: Orologio { Finto() }; public func debounce<S>(for: S.Passo, scheduler: S) -> Finto<Output, Failure> where S: Orologio { Finto() }; public func receive<S>(on: S) -> Finto<Output, Failure> where S: Orologio { Finto() }; public func removeDuplicates() -> Finto<Output, Failure> { Finto() } }
+@propertyWrapper public struct Published<Value> { public init(wrappedValue: Value) { self.wrappedValue = wrappedValue }; public init(initialValue: Value) { wrappedValue = initialValue }; public var wrappedValue: Value; public var projectedValue: Publisher { get { Publisher() } set {} }; public struct Publisher: Combine.Publisher { public typealias Output = Value; public typealias Failure = Never } }
+public protocol Orologio { associatedtype Passo }
+public struct PassoFinto: ExpressibleByIntegerLiteral, ExpressibleByFloatLiteral { public init(integerLiteral: Int) {}; public init(floatLiteral: Double) {}; public static func seconds(_ d: Double) -> PassoFinto { 0 }; public static func milliseconds(_ d: Int) -> PassoFinto { 0 } }
+extension DispatchQueue: Orologio { public typealias Passo = PassoFinto }
+extension RunLoop: Orologio { public typealias Passo = PassoFinto }
+public final class PassthroughSubject<Output, Failure: Error>: Publisher { public init() {}; public func send(_ v: Output) {} }
+extension NotificationCenter { public struct Publisher: Combine.Publisher { public typealias Output = Notification; public typealias Failure = Never }; public func publisher(for n: Notification.Name, object: AnyObject? = nil) -> Publisher { Publisher() } }

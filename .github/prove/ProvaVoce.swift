@@ -32,12 +32,14 @@ struct ProvaVoce {
 
     /// Quello che fa la regia col Workshop davanti (Regia.subitoUno): le azioni nell'ordine, per ognuna le sue frasi.
     static func workshop(_ frase: String) -> String {
+        // 30 dic: le chiamate a voce («chiamami alle 8») vengono prima della regia: «chiamami quando è pronta» deve arrivare qui
+        if ComandoChiamata.capisci(frase) != nil { return "chiamata" }
         let parole = Regia.paroleComando(frase)
         guard !parole.isEmpty else { return "cervello" }
         for (nome, frasi) in frasiWorkshop {
             for schema in frasi {
-                // «ora» e «apri» hanno il valore libero (`solo(se:)`): sono loro solo se il nome detto c'è davvero
-                let libero = nome == "ora" || nome == "apri"
+                // «ora», «apri», «punto», «prova» e «correggi» hanno il valore libero (`solo(se:)`): sono loro solo se il nome detto c'è davvero
+                let libero = ["ora", "apri", "punto", "prova", "correggi"].contains(nome)
                 guard let m = Regia.combaciaDove(parole, schema, altro: libero ? [] : nil) else { continue }
                 let v = m.valore
                 switch nome {
@@ -60,6 +62,16 @@ struct ProvaVoce {
                     guard !t.isEmpty else { continue }
                     if Regia.destinazione(v) != nil { continue }      // «apri la spesa»: la sezione, non un progetto
                     return uno(t, "APRE")
+                case "punto":                                          // 30 dic · il laboratorio
+                    let t = OfficinaApp.detti(v, fra: progetti)
+                    guard let a = t.first else { continue }
+                    return "PUNTO \(a.nome)"
+                case "prova", "correggi":
+                    let t = OfficinaApp.detti(v, fra: progetti.filter { $0.siApre })
+                    guard !t.isEmpty else { continue }
+                    return uno(t, nome == "prova" ? "PROVA" : "CORREGGE")
+                case "chiama", "non_chiamare":
+                    return nome == "chiama" ? "CHIAMA acceso" : "CHIAMA spento"
                 default:
                     continue
                 }
@@ -128,6 +140,28 @@ struct ProvaVoce {
             ("costruisci adesso un gestionale per il magazzino", "CREA adesso: gestionale per il magazzino"),
         ]
         for (frase, atteso) in azioni { controlla(frase, atteso, workshop(frase)) }
+
+        // 30 dic · il laboratorio: a che punto è, prova, correggi, la telefonata a lavoro finito; e quello che resta agli altri
+        print("\n== il laboratorio del Workshop: punto, prova, correggi, chiama, non chiamare ==")
+        let laboratorio: [(String, String)] = [
+            ("Jarvis, a che punto è Mostra?", "PUNTO Mostra"), ("a che punto è il sito di Bea", "PUNTO Sito Bea"), ("a che punto sei con Lavori?", "PUNTO Lavori"),
+            ("com'è messa Mostra?", "PUNTO Mostra"), ("com'è messo il portfolio", "PUNTO Portfolio King Rusto"), ("a che punto è la mail di Pier?", "cervello"),
+            ("a che punto è la partita?", "cervello"), ("a che punto siamo?", "cervello"), ("com'è messa la batteria?", "cervello"),
+            ("Jarvis, prova Mostra", "PROVA Mostra"), ("riprova Meteo barca", "PROVA Meteo barca"), ("prova il sito di Bea", "PROVA Sito Bea"),
+            ("collauda il portfolio", "PROVA Portfolio King Rusto"), ("prova il sito", "PROVA: chiede quale (Sito Bea, Mostra)"),
+            // Lavori non è riuscita, Rinomina foto e Regali Bea sono di stanotte: non c'è ancora niente da provare
+            ("prova Lavori", "cervello"), ("prova Rinomina foto", "cervello"), ("prova a chiamare Bea", "cervello"), ("prova la chiamata", "cervello"),
+            ("prova", "cervello"), ("prova di nuovo", "cervello"), ("riprova", "cervello"), ("riprova più tardi", "cervello"),
+            ("Jarvis, correggi Mostra", "CORREGGE Mostra"), ("sistema il sito di Bea", "CORREGGE Sito Bea"), ("aggiusta Meteo barca", "CORREGGE Meteo barca"),
+            ("correggi la mail", "cervello"), ("sistema la stanza", "cervello"), ("correggi il testo della mostra di marzo", "cervello"), ("aggiusta il volume", "cervello"),
+            ("chiamami quando è pronta", "CHIAMA acceso"), ("Jarvis, chiamami quando è pronta", "CHIAMA acceso"), ("chiamami quando hai finito", "CHIAMA acceso"),
+            ("chiamami a lavoro finito", "CHIAMA acceso"), ("Jarvis, non chiamarmi per il Workshop", "CHIAMA spento"),
+            ("niente telefonate dal Workshop", "CHIAMA spento"), ("non chiamarmi quando è pronta", "CHIAMA spento"), ("non chiamarmi quando hai finito", "CHIAMA spento"),
+            ("niente chiamate dal Workshop", "CHIAMA spento"), ("non chiamarmi a lavoro finito", "CHIAMA spento"), ("non chiamarmi", "chiamata"),   // è delle chiamate in programma
+            ("chiamami alle 8", "chiamata"), ("chiamami domani alle 9 per il sito", "chiamata"), ("chiamami tra dieci minuti", "chiamata"),
+            ("annulla la chiamata", "chiamata"), ("non chiamarmi alle 8", "chiamata"),
+        ]
+        for (frase, atteso) in laboratorio { controlla(frase, atteso, workshop(frase)) }
 
         print("\n== i comandi degli Occhi (ComandoOcchi.riconosci): X-RAY (15.0 (23)) e gli altri ==")
         func occhi(_ c: ComandoOcchi?) -> String {
@@ -780,6 +814,11 @@ struct ProvaVoce {
         for (frase, dentro, atteso) in generali {
             let a = generale(frase, dentro)
             controlla(frase + (dentro.map { " [\($0)]" } ?? ""), atteso, a.contains(atteso) ? atteso : a)
+        }
+
+        // 30 dic: le frasi del laboratorio non devono finire ai comandi generali (vengono prima della sezione davanti)
+        for (frase, atteso) in laboratorio where !["cervello", "chiamata"].contains(atteso) {
+            controlla(frase + " [app, comandi generali]", "cervello", generale(frase.replacingOccurrences(of: "Jarvis, ", with: ""), .app))
         }
 
         print("\n== il sì (Regia.eAssenso) ==")

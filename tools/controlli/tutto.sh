@@ -1,6 +1,6 @@
 #!/bin/bash
 # TUTTE LE PROVE in un colpo, sul codice vero dell'app e del server, gratis e senza Xcode (circa due minuti):
-# sintassi di ogni file Swift · dialogo · voce · nomi · palco · frasi del palco · gesti · tipi ed errori del server · pagina dello Studio · giro di debug · dialoghi delle chiamate · scritta dell'avvio · cielo.
+# sintassi di ogni file Swift · dialogo · voce · nomi · palco · frasi del palco · gesti · tipi ed errori del server · pagina dello Studio · giro di debug · dialoghi delle chiamate · scritta dell'avvio · cielo · contratto fra app e server del Workshop.
 # Le prime sei sono le stesse che GitHub rifà a ogni [compila]. Quello che qui NON si vede: la compilazione vera (tipi di SwiftUI, avvisi), i 120 Hz, i suoni.
 #   bash tools/controlli/prepara.sh     (la prima volta)
 #   bash tools/controlli/tutto.sh
@@ -32,6 +32,8 @@ studio()   { python3 -c "import playwright" 2>/dev/null || { echo "saltata: manc
 giro()     { python3 "$QUI/giro.py"; }
 chiamate() { bash "$QUI/chiamate/prova.sh"; }
 scritta()  { "$C" -swift-version 5 -parse-as-library "$A/PassiScritta.swift" "$QUI/scritta/ProvaScritta.swift" -o "$D/scritta" && "$D/scritta"; }
+# 30 dic: le risposte vere del server del Workshop lette col codice vero dell'app (un campo che cambia nome da una parte sola)
+contratto() { python3 "$REPO/tools/workshop/contratto/prova.py"; }
 # CIELO: il motore (C) si compila una volta sola; la scheda grafica qui non c'è, quella parte la fa il Mac di GitHub
 cielo()    { local q="$A/Cielo"; [ "$D/astronomia.o" -nt "$q/astronomy.c" ] || cc -std=gnu17 -O2 -w -c "$q/astronomy.c" -o "$D/astronomia.o" || return 1
              "$C" -swift-version 5 -O -wmo -parse-as-library -import-objc-header "$q/Cielo-Ponte.h" "$q"/Cielo{Conti,Parole,Scena,Luce,Ologramma,Grafica}.swift $P/cielo/*.swift "$D/astronomia.o" -o "$D/cielo" && "$D/cielo" .; }
@@ -40,7 +42,7 @@ male=0
 esito() { # nome codice
   local riga; riga="$(grep -vE '^\s*$|warning:|note:' "$D/$1.log" | tail -1 | cut -c1-150)"
   if [ "$2" = 0 ]; then echo "✓ $1 · $riga"; elif [ "$1" = giro ] && [ "$2" = 3 ]; then echo "→ $1 · $riga"; grep -E '^    ' "$D/$1.log" | head -25 | cut -c1-240; else male=1; echo "✗ $1 · $riga"; grep -E "error:|✗|KO|ROSS" "$D/$1.log" | sort -u | head -12 | cut -c1-240 | sed 's/^/     /'; echo "     tutto in $D/$1.log"; fi; }
-for coppia in "sintassi nomi" "dialogo palco" "voce frasi" "gesti server" "studio errori" "giro chiamate" "scritta cielo"; do
+for coppia in "sintassi nomi" "dialogo palco" "voce frasi" "gesti server" "studio errori" "giro chiamate" "scritta cielo" "contratto"; do
   declare -A pid=(); for n in $coppia; do $n > "$D/$n.log" 2>&1 & pid[$n]=$!; done
   for n in $coppia; do wait "${pid[$n]}"; esito "$n" $?; done
 done

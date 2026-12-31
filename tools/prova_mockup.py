@@ -23,6 +23,11 @@ Controlla:
      con la fotocamera dietro; «spegni i raggi X» li spegne; da chiusi lo dice e non apre niente. Il pannello parte chiuso (una
      scheda lo apre); il SELFIE da vicino è testa e spalle, da lontano la persona intera (CORPO AGGANCIATO).
      Questa prova usa un piccolo server (il modello 3D si legge con fetch) e three.js dal file del repository.
+  10. il LABORATORIO del Workshop (30 dic): un'app nasce storta, si corregge e arriva a tutte le prove; quella non finita si apre lo stesso
+     e dice cosa non va; CORREGGI, METTI, PUBBLICA che chiede; la modifica che rompe lascia la versione di prima; GitHub fermo; le
+     automazioni col giro di prova e gli orari nuovi; le leve degli avvisi; l'isola e la telefonata fuori da JARVIS; la voce; il polso;
+     niente esce dai bordi su telefono, iPad e computer.
+  python3 tools/prova_mockup.py <index.html> laboratorio   → solo quelle (o il nome di un'altra funzione)
 Esce con 1 se una prova non passa. Gli errori delle risorse da internet (font di Google) e dei file audio aperti da disco non
 contano: nell'artifact vero ci sono."""
 import asyncio
@@ -118,7 +123,7 @@ async def workshop(pw):
         await pg.evaluate(f"[...window.sezione.querySelectorAll('button')].find((x) => x.textContent.trim() === {k!r}).click()")
         await pg.wait_for_timeout(900)
     prova(not errori, f"ologrammi ORBITA, FUCINA, ESPLOSO senza errori {errori[:2]}")
-    # ogni progetto: i cinque fogli e «‹ Workshop»
+    # ogni progetto: i sei fogli e «‹ Workshop»
     # i progetti come sullo schermo: il nome e il gruppo (APP, SITI, NEGOZI, PORTFOLIO, PROGRAMMI)
     progetti = await pg.evaluate("""(() => { let g = ''; const r = [];
       for (const e of document.getElementById('axLista').children) {
@@ -135,11 +140,11 @@ async def workshop(pw):
             prova(True, f"{nome}: non pronta, JARVIS dice a che punto è")
             continue
         fogli = []
-        for k in ["MODIFICA", "VERSIONI", "PUBBLICA", "CODICE"]:
+        for k in ["MODIFICA", "PROVE", "VERSIONI", "PUBBLICA", "CODICE"]:
             await dock(k); await pg.wait_for_timeout(700)
             fogli.append((await giu()).startswith("SU"))
             await velo(); await pg.wait_for_timeout(500)
-        prova(all(fogli) and not errori, f"{nome}: MODIFICA, VERSIONI, PUBBLICA, CODICE si aprono {errori[:2]}")
+        prova(all(fogli) and not errori, f"{nome}: MODIFICA, PROVE, VERSIONI, PUBBLICA, CODICE si aprono {errori[:2]}")
         if gruppo in ("SITI", "PORTFOLIO", "PROGRAMMI"):
             await dock("VOCE"); await pg.wait_for_timeout(600)
             atteso = "È un programma, Sir" if gruppo == "PROGRAMMI" else "Questa è una pagina da leggere"
@@ -175,13 +180,11 @@ async def workshop(pw):
     await velo(); await pg.wait_for_timeout(500)
     await dock("MODIFICA"); await pg.wait_for_timeout(500)
     await pg.fill("#axModT", "tasti rossi"); await pg.click("#axModSi"); await pg.wait_for_timeout(300)
-    await velo(); await pg.wait_for_timeout(200)
-    prova("Ci lavoro" in await giu(), "MODIFICA: mentre lavora il velo non chiude")
-    await pg.wait_for_timeout(1000)
+    # 30 dic: il lavoro va avanti sul server coi suoi passi; il foglio dice a che punto è
     g = await giu()
-    prova("Fatto: tasti rossi. È la versione" in g and ".." not in g, f"MODIFICA: {g[9:70]}")
-    await pg.wait_for_timeout(2200)
-    prova((await giu()).startswith("GIU"), "MODIFICA: finita, il foglio si chiude da solo")
+    prova("Ci lavoro" in g and "CODICE" in g and "PROVA" in g, f"MODIFICA: al lavoro, coi passi ({g[3:80]})")
+    prova(await attendi("Fatto: tasti rossi. È la versione 3. 11 prove su 11.", 12000) and ".." not in await giu(), f"MODIFICA: {(await giu())[12:80]}")
+    prova(await attendi("GIU", 5000), "MODIFICA: finita, il foglio si chiude da solo")
     await torna(); await pg.wait_for_timeout(800)
     prova(not errori, f"Workshop col dito senza errori della pagina {errori[:2]}")
     await b.close()
@@ -244,10 +247,12 @@ async def elimina(pw):
         prova("La sto costruendo, Sir: la elimino quando ha finito." in await esito() and await tasto() == "", "in costruzione: «La sto costruendo», niente CONFERMA")
     else:
         prova(False, "CREA non ha messo un progetto in costruzione")
+    # la nuova finisce di costruirsi (31 dic: si aspetta davvero): se finisce mentre JARVIS chiede, il riquadro dice «Pronta» e la domanda se ne va
+    await pg.wait_for_function("!WS.APP.some((a) => a.stato === 'costruzione' || a.lavora)", timeout=180000); await pg.wait_for_timeout(1200)
     await swipe("king-rusto", 130)
     prova("La tolgo anche da internet." in await esito(), "online (King Rusto): «La tolgo anche da internet.»")
     await pg.click("#axEsitoEl"); await pg.wait_for_timeout(400)
-    await pg.wait_for_timeout(15000)                        # la nuova finisce di costruirsi, poi tutti via e gli ologrammi
+    # tutti via, poi gli ologrammi
     for id in await righe():
         await swipe(id, 130)
         await pg.click("#axEsitoEl"); await pg.wait_for_timeout(400)
@@ -633,15 +638,201 @@ async def chiamata(pw):
     s = await pg.evaluate("""(() => { const h = [...document.querySelectorAll('h5.testa-i')].find((x) => x.textContent === 'CHIAMATE'), s = document.querySelector('#impostazioni > .impo');
       s.scrollTop += h.getBoundingClientRect().top - s.getBoundingClientRect().top - 80; const T = document.querySelector('#cornice .telefono').getBoundingClientRect(), r = h.getBoundingClientRect();
       return [r.top > T.top && r.bottom < T.bottom, document.querySelectorAll('#impostazioni [data-ch]').length]; })()""")
-    prova(s == [True, 4], f"CHIAMATA: Impostazioni scorre fino a CHIAMATE, 4 voci {s}")
+    prova(s == [True, 5], f"CHIAMATA: Impostazioni scorre fino a CHIAMATE, 5 voci {s}")
     prova(not errori, f"CHIAMATA: nessun errore della pagina {errori[:2]}")
     await b.close()
 
+FUORI_TEL = """(() => { const s = document.querySelector('#cornice .telefono'), r = s.getBoundingClientRect(), f = [];
+  s.querySelectorAll('#axF *, #sezione *').forEach((e) => { const q = e.getBoundingClientRect(); if (!q.width || !q.height || q.bottom < r.top || q.top > r.bottom) return; const st = getComputedStyle(e); if (st.visibility === 'hidden' || +st.opacity === 0) return;
+    let p = e.parentElement, scorre = false; while (p && p !== s) { const o = getComputedStyle(p).overflowX; if (o === 'auto' || o === 'scroll' || o === 'hidden') { scorre = true; break; } p = p.parentElement; }
+    if (!scorre && (q.right > r.right + 1 || q.left < r.left - 1)) f.push((e.id || e.className || e.tagName).toString().slice(0, 30)); });
+  return f.slice(0, 5); })()"""
+# un testo tagliato: solo i sottotitoli dell'elenco e le note delle versioni possono finire coi puntini
+TAGLIATI = """[...document.querySelectorAll('#axGiu *, #axDock *, #axEsito *, #axSotto')].filter((e) => !e.children.length && e.scrollWidth > e.clientWidth + 1 && getComputedStyle(e).overflow !== 'visible' && !e.closest('.lab-nota, textarea') && e.getBoundingClientRect().width).map((e) => e.textContent.slice(0, 40))"""
+
+
+async def laboratorio(pw):
+    """30 dic · IL LABORATORIO DEL WORKSHOP: le prove vere, le correzioni, gli avvisi, le automazioni (workshop/officina.js)."""
+    b, pg, errori = await pagina(pw, 393, 852)
+    J = pg.evaluate
+    app = lambda n: J(f"(() => {{ const a = WS.APP.find((x) => x.id === '{n}'); return a ? {{ stato: a.stato, fase: a.fase, passo: a.passo, pct: a.pct, v: a.cur + 1, quante: a.vers.length, prove: a.prove && [a.prove.ok, a.prove.tot], manca: a.prove && a.prove.manca, lavora: a.lavora && a.lavora.fase }} : null; }})()")
+    detto = lambda: J("document.getElementById('axEsito').hidden ? '' : document.getElementById('axEsitoT').innerText")
+    giu = lambda: J("(() => { const g = document.getElementById('axGiu'); return g && g.classList.contains('su') ? g.innerText.replace(/\\s+/g, ' ') : ''; })()")
+    tocca = lambda q: J(f"document.querySelector({q!r}).click()")
+    dock = lambda k: tocca(f'#axDock [data-az="{k}"]')
+    riga = lambda n: J(f"document.querySelector('[data-apri=\"{n}\"]')?.innerText.replace(/\\s+/g, ' ') ?? ''")
+    aspetta = lambda js, ms=25000: pg.wait_for_function(js, timeout=ms)
+    lavora = lambda n: aspetta(f"!WS.APP.find((x) => x.id === '{n}').lavora")
+    ora = pg.wait_for_timeout
+    tasto = lambda t: J(f"[...document.querySelectorAll('#axTasti button')].find((x) => !x.hidden && x.textContent.trim() === {t!r}).click()")
+    cornice = lambda: next(f for f in pg.frames if f.parent_frame == pg.main_frame)
+
+    # 1. nasce storta, si corregge, passa tutte le prove
+    await J("LAB.scena('nasce')")
+    visti, righe = [], []
+    for _ in range(400):
+        a = await app("magazzino")
+        if a:
+            k = f"{a['passo']}"
+            if not visti or visti[-1] != k:
+                visti.append(k); righe.append(await riga("magazzino"))
+            if a["stato"] not in ("costruzione",):
+                break
+        await ora(60)
+    prova(visti == ["Capisco", "Progetto", "Codice", "Prova", "Correggo 1 di 3", "Prova", "Pronta"], f"LABORATORIO: i passi veri {' › '.join(visti)}")
+    prova(any("CORREGGO 1 DI 3" in r.upper() for r in righe) and any("%" in r for r in righe), "LABORATORIO: la riga dice il passo e la percentuale")
+    await ora(500)
+    d = await detto()
+    prova(d == "Pronta: Magazzino. 12 prove su 12. La apro, Sir?", f"LABORATORIO: JARVIS nella sezione: {d}")
+    prova(not await J("document.getElementById('notifica').classList.contains('su') || !!CH_STATO.viva"), "LABORATORIO: sta guardando, niente notifica né telefonata")
+    await tasto("APRI"); await ora(1300)
+    f = cornice()
+    for n, q, z in (("Cinghia dentata", "12", "8,50"), ("Cuscinetto", "300", "2")):
+        await f.fill("#i1", n); await f.fill("#i2", q); await f.fill("#i3", z); await f.click("#f button")
+    prova(await f.inner_text("#q2") == "702 €", f"LABORATORIO: Magazzino si usa davvero, totale {await f.inner_text('#q2')}")
+    await f.click("[data-k='0']"); prova(await f.inner_text("#q2") == "102 €", "LABORATORIO: tolto un pezzo il totale torna")
+    await dock("prove"); await ora(500); g = await giu()
+    prova("PROVE 12 SU 12" in g and "GIRI 2" in g and "SOMMA DUE PEZZI" in g.upper() and "CORREGGI" not in g.upper().replace("CORREGGO", ""), f"PROVE: {g[:60]}")
+    muti = await J("""(async () => { const v = []; for (const n of [...document.querySelectorAll('[data-lab-si]')].map((x) => x.dataset.labSi)) { document.querySelector(`[data-lab-si="${CSS.escape(n)}"]`).click(); const c = document.querySelector('.lab-cosa'); if (!c || c.textContent.length < 12) v.push(n); } return v; })()""")
+    prova(not muti, f"PROVE: ogni prova toccata dice cosa guarda {muti}")
+    prova(not await J(TAGLIATI) and not await J(FUORI_TEL), f"PROVE: niente tagliato né fuori dai bordi {await J(TAGLIATI)} {await J(FUORI_TEL)}")
+    await tocca("#axVelo"); await ora(300); await tocca("#axChiudi"); await ora(600)
+
+    # 2. quella non finita si apre lo stesso, dice perché, si corregge
+    r = await riga("mostra"); prova("NON FINITA · SCHERMO, CONTATTI" in r.upper() and "5 SU 7" in r.upper(), f"NON FINITA: la riga dice {r}")
+    await tocca('[data-apri="mostra"]'); await ora(1300)
+    prova(await J("document.getElementById('axF').classList.contains('su')") and (await J("document.getElementById('axSotto').textContent")) == "v1 · non finita · 5 su 7", "NON FINITA: si apre lo stesso, con scritto «non finita · 5 su 7»")
+    prova(await cornice().evaluate("document.documentElement.scrollWidth > innerWidth + 40"), "NON FINITA: il difetto si vede (il menu esce dallo schermo)")
+    await dock("pubblica"); await ora(500); g = await giu()
+    prova("2 prove non passano: «SCHERMO» e «CONTATTI». La metto online lo stesso, Sir?" in g, f"PUBBLICA: chiede prima ({g[10:90]})")
+    await tocca("#axPubNo"); await ora(300)
+    await dock("prove"); await ora(400); await tocca("[data-lab-correggi]"); await aspetta("WS.APP.find((x) => x.id === 'mostra').lavora?.fase === 'correggo'"); await ora(300)
+    g = await giu(); prova("La correggo, Sir." in g and "CORREGGO" in g and "5 SU 7" in g and "stima 0,03 $" in g, f"CORREGGI: al lavoro coi passi ({g[:90]})")
+    await lavora("mostra"); await ora(900); a = await app("mostra"); g = await giu()
+    prova(a["prove"] == [7, 7] and a["v"] == 2 and a["stato"] == "pronta" and "Manca mail" in g, f"CORREGGI: 7 su 7, versione 2, manca la mail {a['prove']} {a['manca']}")
+    prova(not await cornice().evaluate("document.documentElement.scrollWidth > innerWidth + 1") and "esempio.it" not in await cornice().inner_text("body"), "CORREGGI: il menu sta nello schermo, la mail finta non c'è più")
+    await tocca("[data-lab-metti]"); await ora(400); prova(await J("document.getElementById('axModT').value") == "Metti la mail: ", "METTI: apre MODIFICA già scritta")
+    await J("(() => { const t = document.getElementById('axModT'); t.value += 'ciao@mostratracce.it'; document.getElementById('axModSi').click(); })()"); await ora(300); await lavora("mostra"); await ora(500)
+    a = await app("mostra"); g = await giu()
+    prova("Fatto: messa la mail. È la versione 3. 7 prove su 7." in g and not a["manca"], f"METTI: {g[9:90]}")
+    prova("ciao@mostratracce.it" in await cornice().inner_text("body"), "METTI: la mail vera è nella pagina")
+    await ora(2700); await dock("pubblica"); await ora(300); await tocca("#axPubSi"); await ora(1700); g1 = await giu(); await ora(2600); g2 = await giu()
+    prova("CONTROLLO" in g1 and "CONTROLLATA" in g2 and "matteocosta1.github.io/mostra" in g2, "PUBBLICA: online, poi «CONTROLLATA»")
+    await tocca("#axVelo"); await tocca("#axChiudi"); await ora(500)
+
+    # 3. la modifica che rompe: resta la versione di prima, quella nuova sta fra le VERSIONI
+    await J("LAB.scena('rompe')"); await aspetta("WS.APP.find((x) => x.id === 'lavori').lavora"); prova("La sto già cambiando" in await J("LAB.fai('correggi', 'lavori')") or "Ci sto già lavorando" in await J("LAB.fai('prova', 'lavori')"), "MODIFICA: una alla volta")
+    await lavora("lavori"); await ora(300); g = await giu(); a = await app("lavori")
+    prova("Non ci sono riuscito, Sir: la modifica rompe «SCHERMO»: resta la versione di prima." in g and a["v"] == 2 and a["quante"] == 3 and a["prove"] == [11, 11], f"ROMPE: {g[9:120]}")
+    await ora(3900); await dock("versioni"); await ora(400); g = await giu()
+    prova("v3 testi giganti 10 SU 11 TORNA" in g and "11 SU 11 QUESTA" in g, f"VERSIONI: ognuna col suo esito ({g[:80]})")
+    await tocca('[data-torna="2"]'); await ora(900); a = await app("lavori"); prova(a["v"] == 3 and a["stato"] == "parziale", "VERSIONI: tornando a quella rotta è NON FINITA")
+    await dock("versioni"); await ora(300); await tocca('[data-torna="1"]'); await ora(500); a = await app("lavori"); prova(a["v"] == 2 and a["stato"] == "pronta", "VERSIONI: tornando a quella buona è pronta")
+    # il foglio chiuso mentre lavora: si usa la versione di prima, e alla fine lo dice
+    await dock("modifica"); await ora(300); await J("(() => { const t = document.getElementById('axModT'); t.value = 'fondo chiaro'; document.getElementById('axModSi').click(); })()"); await ora(500)
+    await tocca("#axVelo"); await ora(300); prova(await giu() == "" and (await app("lavori"))["lavora"], "MODIFICA: il foglio si chiude e il lavoro va avanti")
+    await lavora("lavori"); await ora(500); n = await J("document.getElementById('notificaT').innerText.replace(/\\s+/g, ' ')")
+    prova("Lavori: fondo chiaro. 11 prove su 11. La apro, Sir?" in n and (await app("lavori"))["v"] == 4, f"MODIFICA: finita, lo dice ({n})")
+    await tocca("#axChiudi"); await ora(500)
+
+    # 4. GitHub fermo: si apre, è da provare, si prova dalla riga
+    await J("LAB.scena('github')"); await aspetta("WS.APP.find((x) => x.id === 'scorte')?.stato === 'parziale'"); await ora(300)
+    prova(await detto() == "Scorte è scritta ma non l'ho provata, Sir: GitHub non è partito. Si apre lo stesso.", f"DA PROVARE: {await detto()}")
+    r = await riga("scorte"); prova("DA PROVARE" in r.upper() and "PROVA" in r.upper().replace("DA PROVARE", ""), f"DA PROVARE: la riga ha il tasto PROVA ({r})")
+    await tocca("[data-lab-riga='scorte']"); await ora(400); prova("Provo Scorte, Sir." in await detto(), "DA PROVARE: PROVA dalla riga"); await lavora("scorte"); await ora(300)
+    a = await app("scorte"); prova(a["stato"] == "pronta" and a["prove"][0] == a["prove"][1], f"DA PROVARE: provata, {a['prove']}")
+
+    # 5. le automazioni: il giro di prova, la notifica che arriva, le prossime tre volte
+    await J("LAB.scena('auto')"); await aspetta("WS.AUTO[0].id.length > 8"); await ora(500); d = await detto(); t = await J("document.getElementById('axLab').innerText.replace(/\\s+/g, ' ')")
+    prova("Fatta, Sir: parte ogni lunedì e giovedì alle 9:00, la prima volta" in d and "0,001 $" in d, f"AUTOMAZIONE: {d}")
+    prova("NOTIFICA Ordini nuovi su Denim" in t and t.count("9:00") == 3 and all(x in t for x in ("ORARIO", "PASSI", "AVVISO", "SILENZIO")), f"AUTOMAZIONE: la notifica e le prossime tre volte ({t})")
+    await tasto("PROVA"); await ora(1900); prova("4 prove su 4, Sir." in await detto(), f"AUTOMAZIONE: PROVA ({await detto()})"); prova((await J("WS.AUTO[0].nome")) == "Ordini", f"AUTOMAZIONE: il nome è la cosa, non il giorno ({await J('WS.AUTO[0].nome')})")
+    crea = lambda t: J(f"(() => {{ const c = document.getElementById('axDesc'); c.value = {t!r}; c.dispatchEvent(new Event('input', {{ bubbles: true }})); document.getElementById('axCrea').click(); }})()")
+    await crea("ogni ora controlla se denim.it risponde e avvisami"); await ora(2300); d = await detto()
+    prova("L'ho scritta ma resta spenta, Sir: denim.it non risponde (404)." in d and not await J("WS.AUTO[0].on"), f"AUTOMAZIONE: quella che non va resta spenta ({d})")
+    await crea("dal lunedì al venerdì alle 8 chiamami con i numeri di Lavori"); await ora(2300); t = await J("document.getElementById('axLab').innerText.replace(/\\s+/g, ' ')")
+    prova("CHIAMATA" in t and "da lunedì a venerdì" in (await detto()).replace("dal", "da").replace(" al ", " a "), f"AUTOMAZIONE: «chiamami» è una telefonata ({await detto()})")
+    await crea("ogni 5 minuti guarda il sito"); await ora(400); prova("«ogni 5 minuti» non lo so ancora fare, Sir" in await detto(), "AUTOMAZIONE: quello che non si può lo dice prima di spendere")
+    for frase, quando in (("ogni giorno alle 9", "ogni giorno 9:00"), ("ogni domenica alle 3", "ogni dom 3:00"), ("ogni ora", "ogni ora"), ("ogni 2 ore", "ogni 2 ore"), ("ogni lunedì e giovedì alle 9", "ogni lun e gio 9:00"), ("dal lunedì al venerdì alle 8", "lun-ven 8:00"),
+                          ("ogni giorno alle 9 e alle 18", "ogni giorno 9:00 e 18:00"), ("ogni 15 del mese alle 10", "ogni 15 del mese 10:00"), ("tutte le sere alle 8", "ogni giorno 20:00"), ("nel weekend alle 10", "ogni sab e dom 10:00")):
+        o = await J(f"LAB.orarioDi({frase!r})"); v = await J(f"LAB.prossime({frase!r})")
+        prova(o["quando"] == quando and len(set(v)) == 3, f"ORARI: «{frase}» → {o['quando']}, {o['prossima']} (poi {', '.join(v[1:])})")
+    await J("OBI_GIRO && 0"); await J("WS.lista()")
+
+    # 6. gli avvisi: le stesse leve nella sezione e nelle Impostazioni
+    leve = lambda: J("[...document.querySelectorAll('[data-lab-leva]')].map((x) => x.getAttribute('aria-pressed')).join() + ' ' + document.querySelector('#impostazioni [data-ch=\"workshop\"]').checked")
+    prova(await leve() == "true,true true", f"AVVISI: accese tutte e due ({await leve()})")
+    await tocca("[data-lab-leva='chiamata']"); prova(await leve() == "true,false false", "AVVISI: Chiamata spenta anche in Impostazioni")
+    await J("document.querySelector('#impostazioni [data-ch=\"workshop\"]').click()"); prova(await leve() == "true,true true", "AVVISI: riaccesa dalle Impostazioni, anche nella sezione")
+
+    # 7. fuori da JARVIS: l'isola coi passi, la telefonata, la notifica se non risponde; spente, silenzio
+    dentro = lambda: J("document.querySelector('.di').innerText.replace(/\\s+/g, ' ')")
+    await J("LAB.scena('fuori')"); await aspetta("DI.fuori() && WS.APP.find((x) => x.id === 'magazzino')?.fase === 'codice'"); await ora(900)
+    stretta = await J("document.querySelector('.di-c-box').innerText.trim()"); prova(stretta == "CODICE" and await J("DI.stato()") == "workshop", f"ISOLA: stretta dice il passo ({stretta})")
+    await tocca(".di"); await ora(400); prova("WORKSHOP · CODICE" in await dentro() and "Magazzino · scrivo il codice" in await dentro() and "%" not in await dentro(), f"ISOLA: aperta, {await dentro()}")
+    passi = lambda: J("[...document.querySelectorAll('.di-e-box .lab-passi span')].map((x) => x.textContent + ':' + x.className).join(' ')")
+    prova(await passi() == "CAPISCO:ok PROGETTO:ok CODICE:fa PROVA: PRONTA:", f"ISOLA: i cinque passi ({await passi()})")
+    await aspetta("CH_STATO.viva"); await ora(300); prova(await J("document.getElementById('chiamata').className") == "chiamata piena", "CHIAMATA: finito il lavoro squilla")
+    alto = await J("(() => { const r = document.querySelector('.ch-in [data-ch=\"accetta\"]').getBoundingClientRect(), e = document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2); return !!e.closest('#chiamata'); })()")
+    prova(alto, "CHIAMATA: sopra la Home, si tocca"); await tocca('.ch-in [data-ch="rifiuta"]'); await ora(500)
+    n = await J("[document.getElementById('notifica').classList.contains('su'), document.getElementById('notificaT').innerText.replace(/\\s+/g, ' ')]"); prova(n[0] and "Pronta: Magazzino. 12 prove su 12." in n[1], f"CHIAMATA: rifiutata, resta la notifica ({n[1]})")
+    await tocca("#notifica"); await ora(1300); prova(await J("!DI.fuori() && WS.aperta()?.id === 'magazzino'"), "NOTIFICA: toccata, apre il progetto"); await tocca("#axChiudi"); await ora(400)
+    await J("LAB.scena('fuori')"); await aspetta("CH_STATO.viva"); await tocca('.ch-in [data-ch="accetta"]'); await ora(1300)
+    v = await J("document.getElementById('chVoce').innerText.trim()"); prova(v == "«Sir, Magazzino è pronta: 12 prove su 12.»", f"CHIAMATA: JARVIS dice {v}")
+    await tocca('.ch-tasti [data-ch="fine"]'); await ora(1200); prova(await J("!DI.fuori() && WS.aperta()?.id === 'magazzino'"), "CHIAMATA: chiusa, apre il progetto"); await tocca("#axChiudi"); await ora(400)
+    await J("document.getElementById('notifica').classList.remove('su')"); await tocca("[data-lab-leva='chiamata']"); await tocca("[data-lab-leva='notifiche']")
+    await J("LAB.scena('fuori')"); await aspetta("DI.fuori()"); await ora(700); prova(await J("DI.stato()") is None, "AVVISI spenti: niente isola"); await aspetta("WS.APP.find((x) => x.id === 'magazzino')?.stato === 'pronta'"); await ora(500)
+    prova(not await J("!!CH_STATO.viva || document.getElementById('notifica').classList.contains('su')"), "AVVISI spenti: né telefonata né notifica"); await J("DI.dentro()")
+    await tocca("[data-lab-leva='notifiche']"); await tocca("[data-lab-leva='chiamata']"); await ora(300)
+
+    # 7 bis. una modifica che rompe, fuori da JARVIS: l'isola non dice «pronta», dice che resta com'era
+    await J("(() => { const a = WS.APP.find((x) => x.id === 'magazzino'); LAB.modifica(a, 'scritte giganti'); DI.fuoriOra(); })()"); await aspetta("!WS.APP.find((x) => x.id === 'magazzino').lavora"); await ora(300)
+    prova("COM'ERA" in await dentro() and "resta la versione di prima" in await dentro() and "PRONTA:" in await passi() and "PROVA:" not in await passi(), f"ISOLA: la modifica rompe, {await dentro()} · {await passi()}")
+    await aspetta("CH_STATO.viva"); await tocca('.ch-in [data-ch="rifiuta"]'); await ora(400); await J("document.getElementById('notifica').classList.remove('su'); DI.dentro()"); await ora(300)
+
+    # 8. a voce (le stesse azioni che può chiamare un gesto)
+    for k, atteso in (("stato", "Magazzino è pronta, Sir: 12 prove su 12."), ("stato:mostra", "Mostra è pronta, Sir: 7 prove su 7."), ("correggi:mostra", "Mostra è a posto, Sir: 7 prove su 7."), ("zitto", "Va bene, Sir: niente telefonate dal Workshop. Le mando la notifica."), ("chiama", "D'accordo, Sir: la chiamo a ogni lavoro finito.")):
+        await J(f"LAB.aVoce({(k if ':' in k or k in ('zitto', 'chiama') else k + ':magazzino')!r})"); await ora(250); prova(await detto() == atteso, f"VOCE «{k}»: {await detto()}")
+    await J("LAB.aVoce('prova:denim')"); await ora(400); prova("Provo Denim, Sir." in await detto() and "PROVA" in await J("document.getElementById('axLab').innerText"), "VOCE: «prova Denim» parte e mostra i passi")
+    await J("document.querySelector('#axHud [data-hud=stato]').click()"); await ora(200); prova("Denim è al" in await detto() and "la sto provando" in await detto(), f"STATO: {await detto()}")
+    await lavora("denim"); await ora(400); prova("Denim: 10 prove su 10, Sir." in await detto(), f"VOCE: finita, {await detto()}")
+    await J("document.querySelector('#axHud [data-hud=costi]').click()"); await ora(200); prova("giri su GitHub" in await detto() and "dentro i gratis" in await detto(), f"COSTI: {(await detto())[-60:]}")
+
+    # 9. gli ologrammi con una non finita, in ogni momento del lavoro
+    await J("(() => { const a = WS.APP.find((x) => x.id === 'mostra'); a.cur = 0; a.prove = a.vers[0].prove; a.stato = 'parziale'; a.fase = 'nonfinita'; WS.lista(); })()")
+    for k in (0, 1, 2):
+        await J(f"document.querySelectorAll('#apProve button')[{k}].click()"); await ora(700)
+    await J("document.querySelectorAll('#apProve button')[1].click()"); await J("LAB.scena('nasce')"); await aspetta("WS.APP.find((x) => x.id === 'magazzino')?.stato === 'costruzione'"); await aspetta("WS.APP.find((x) => x.id === 'magazzino')?.stato === 'pronta'"); await ora(400)
+    prova(not errori, f"OLOGRAMMI: ORBITA, FUCINA, ESPLOSO in ogni momento senza errori {errori[:2]}")
+
+    # 10. il polso e la scheda della 3V
+    await J("LAB.scena('polso')"); await ora(2300); t = await J("document.getElementById('axWl').innerText.replace(/\\s+/g, ' ')")
+    prova("Mostra 5 su 7 Non finita · schermo" in t, f"POLSO: {t[:90]}")
+    q = await J("(() => { const r = document.querySelector('#orologioMock .cassa-c').getBoundingClientRect(); return r.left >= 0 && r.right <= innerWidth && r.top >= 0 && r.bottom <= innerHeight; })()"); prova(q, "POLSO: l'orologio intero nella pagina")
+    await J("LAB.scena('polso')"); await ora(300)
+    prova(not errori, f"LABORATORIO: nessun errore della pagina {errori[:2]}")
+    await b.close()
+    # 11. gli altri schermi: il riquadro dell'automazione, il foglio PROVE, il dock coi sei tasti, il polso
+    for nome, w, h in SCHERMI:
+        b, pg, errori = await pagina(pw, w, h); J = pg.evaluate
+        await J("LAB.scena('auto')"); await pg.wait_for_function("WS.AUTO[0].id.length > 8", timeout=20000); await pg.wait_for_timeout(700); f1 = await J(FUORI_TEL)
+        await J("WS.apri(WS.APP.find((x) => x.id === 'mostra'))"); await pg.wait_for_timeout(1200); await J("document.querySelector('#axDock [data-az=\"prove\"]').click()"); await pg.wait_for_timeout(600); f2 = await J(FUORI_TEL); tg = await J(TAGLIATI)
+        await J("LAB.scena('polso')"); await pg.wait_for_timeout(1200)
+        q = await J("(() => { const r = document.querySelector('#orologioMock .cassa-c').getBoundingClientRect(), p = document.getElementById('scelte').getBoundingClientRect(); return r.left >= 0 && r.top >= 0 && r.bottom <= innerHeight && (r.right <= p.left || r.bottom <= p.top); })()")
+        prova(not f1 and not f2 and not tg and q and not errori, f"LABORATORIO su {nome}: niente fuori dai bordi né tagliato {f1} {f2} {tg} polso {q} {errori[:1]}")
+        await b.close()
+
+
 async def main():
     async with async_playwright() as pw:
+        if len(sys.argv) > 2:                                # solo le prove chieste per nome
+            for n in sys.argv[2:]:
+                await globals()[n](pw)
+            print(f"\n{len(esiti) - esiti.count(False)} su {len(esiti)}"); sys.exit(1 if False in esiti else 0)
         await asyncio.gather(sezioni(pw), workshop(pw), tab(pw), elimina(pw), errori_jarvis(pw), selfie(pw))
         await obiettivi(pw)                 # 21 dic
         await chiamata(pw)                  # 21 dic, MARK XVI
+        await laboratorio(pw)               # 30 dic
         await xray(pw)                      # da sola: WebGL e il modello 3D pesano
         await avvio_olo(pw)                 # da sola: misura tempi veri, con gli altri browser insieme sballano (2 processori)
     sbagliate = esiti.count(False)
