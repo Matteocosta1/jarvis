@@ -1,7 +1,7 @@
-total 28544
-drwxr-xr-x  91 runner  wheel    2912 Dec 31 21:31 .
+total 33384
+drwxr-xr-x  99 runner  wheel    3168 Dec 31 21:32 .
 drwxrwxrwt  19 root    wheel     608 Dec 31 21:20 ..
--rw-r--r--   1 runner  wheel       3 Dec 31 21:31 bloccato.txt
+-rw-r--r--   1 runner  wheel       3 Dec 31 21:32 bloccato.txt
 -rw-r--r--   1 runner  wheel   21964 Dec 31 21:27 censimento-ws-ancora.json
 -rw-r--r--   1 runner  wheel   24631 Dec 31 21:26 censimento-ws-applica.json
 -rw-r--r--   1 runner  wheel   20301 Dec 31 21:30 censimento-ws-automazione.json
@@ -13,6 +13,7 @@ drwxrwxrwt  19 root    wheel     608 Dec 31 21:20 ..
 -rw-r--r--   1 runner  wheel   19113 Dec 31 21:24 censimento-ws-dopo-crea.json
 -rw-r--r--   1 runner  wheel   19770 Dec 31 21:31 censimento-ws-elimina.json
 -rw-r--r--   1 runner  wheel   18536 Dec 31 21:25 censimento-ws-fine.json
+-rw-r--r--   1 runner  wheel   24410 Dec 31 21:31 censimento-ws-impostazioni.json
 -rw-r--r--   1 runner  wheel   21613 Dec 31 21:26 censimento-ws-lavora.json
 -rw-r--r--   1 runner  wheel   19016 Dec 31 21:28 censimento-ws-listino.json
 -rw-r--r--   1 runner  wheel   23864 Dec 31 21:29 censimento-ws-manca.json
@@ -30,9 +31,10 @@ drwxrwxrwt  19 root    wheel     608 Dec 31 21:20 ..
 -rw-r--r--   1 runner  wheel   19562 Dec 31 21:31 censimento-ws-spenta.json
 -rw-r--r--   1 runner  wheel   23892 Dec 31 21:27 censimento-ws-versioni.json
 -rw-r--r--   1 runner  wheel   19716 Dec 31 21:30 censimento-ws.json
--rw-r--r--   1 runner  wheel  102576 Dec 31 21:31 controllo-blocchi.txt
+-rw-r--r--   1 runner  wheel      26 Dec 31 21:32 cmd-209.json
+-rw-r--r--   1 runner  wheel  119133 Dec 31 21:32 controllo-blocchi.txt
 -rw-r--r--   1 runner  wheel  189488 Dec 31 21:24 foto-inizio.jpg
--rw-r--r--   1 runner  wheel  247622 Dec 31 21:24 foto-ws-a1-elenco.jpg
+-rw-r--r--   1 runner  wheel  247594 Dec 31 21:32 foto-ws-a1-elenco.jpg
 -rw-r--r--   1 runner  wheel  243442 Dec 31 21:24 foto-ws-a2-scritta.jpg
 -rw-r--r--   1 runner  wheel  254146 Dec 31 21:24 foto-ws-a3-dopo-crea.jpg
 -rw-r--r--   1 runner  wheel  276536 Dec 31 21:24 foto-ws-b-1-codice.jpg
@@ -86,7 +88,13 @@ drwxrwxrwt  19 root    wheel     608 Dec 31 21:20 ..
 -rw-r--r--   1 runner  wheel  233977 Dec 31 21:31 foto-ws-g-spenta.jpg
 -rw-r--r--   1 runner  wheel  286751 Dec 31 21:30 foto-ws-g-stato.jpg
 -rw-r--r--   1 runner  wheel  280547 Dec 31 21:30 foto-ws-g-voce.jpg
+-rw-r--r--   1 runner  wheel  397812 Dec 31 21:31 foto-ws-isola-codice-aperta.jpg
+-rw-r--r--   1 runner  wheel  449205 Dec 31 21:31 foto-ws-isola-codice-piccola.jpg
+-rw-r--r--   1 runner  wheel  444020 Dec 31 21:32 foto-ws-isola-correggo-aperta.jpg
+-rw-r--r--   1 runner  wheel  449284 Dec 31 21:32 foto-ws-isola-correggo-piccola.jpg
+-rw-r--r--   1 runner  wheel  247147 Dec 31 21:32 foto-ws-isola-fine.jpg
 -rw-r--r--   1 runner  wheel  188547 Dec 31 21:31 foto-ws-z-fine.jpg
+-rw-r--r--   1 runner  wheel  316051 Dec 31 21:31 foto-ws-z-impostazioni.jpg
 -rw-r--r--   1 runner  wheel      39 Dec 31 21:23 prove.txt
 -rw-r--r--   1 runner  wheel     619 Dec 31 21:24 robot.log
--rw-r--r--   1 runner  wheel  661197 Dec 31 21:31 spia.log
+-rw-r--r--   1 runner  wheel  760071 Dec 31 21:32 spia.log

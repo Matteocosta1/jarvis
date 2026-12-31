@@ -121,3 +121,23 @@
 1996.0086 E {"chiesta":true,"ok":true,"prova":"ws-elimina","tolta":true}
 1996.0090 E {"chieste":75,"errori":"-","ok":true,"prova":"ws-mai"}
 1997.0421 E {"davanti":"-","ok":true,"progetto":false,"prova":"ws-chiuso"}
+2032.5015 E {"ok":true,"prova":"ws-impostazioni"}
+2033.7197 I finita workshop in 450.1 s, fotogrammi 4107
+2033.7203 I prova workshop-isola
+2033.7215 E {"ok":true,"prova":"ws-racconto","scene":9}
+2035.3789 E {"davanti":"Workshop","errore":"-","ferma-ms":191,"ms":1655,"ok":true,"presa":true,"prova":"ws-apre"}
+2036.0671 E {"ok":true,"prova":"ws-isola-permesso"}
+2036.4731 I isola del Workshop: senza gettone
+2036.5174 E {"frase":"crea un'app per i lotti in magazzino","ms":449,"ok":true,"prova":"ws-voce","risposta":"Ci lavoro, Sir: di solito un paio di minuti. Può fare altro, Le dico io quando è pronta."}
+2039.1421 E {"ok":true,"prova":"ws-isola-nata","quante":1,"stato":"ContentState(tipo: \"workshop\", esci: nil, sigla: nil, coloreSigla: nil, oraMezzo: nil, freccia: nil, via: nil, metri: nil, riga: \"Magazzino · leggo la richiesta\", inizio: nil, pausaSecondi: nil, fase: Optional(\"CAPISCO\"), segno: Optional(\"APP\"), male: Optional(false), passi: Optional([Untitled_Project.AttivitaJarvis.PassoIsola(t: \"CAPISCO\", s: \"fa\"), Untitled_Project.AttivitaJarvis.PassoIsola(t: \"PROGETTO\", s: \"\"), Untitled_Project.AttivitaJarvis.PassoIsola(t: \"CODICE\", s: \"\"), Untitled_Project.AttivitaJarvis.PassoIsola(t: \"PROVA\", s: \"\"), Untitled_Project.AttivitaJarvis.PassoIsola(t: \"PRONTA\", s: \"\")]))"}
+2049.4845 E {"chieste":"1","ok":true,"prova":"ws-guarda"}
+2073.1381 E {"ok":true,"prova":"ws-isola-fine","stato":"nessuna"}
+2073.8344 I isola del Workshop: senza gettone
+2073.8836 E {"frase":"prova magazzino","ms":194,"ok":true,"prova":"ws-voce","risposta":"Provo Magazzino, Sir."}
+2075.1100 E {"gettone":"[:]","ok":true,"prova":"ws-isola-nascosta"}
+2076.2237 I finita workshop-isola in 42.5 s, fotogrammi 4614
+2076.2240 I prova workshop-corsa
+2076.2242 E {"ok":true,"prova":"ws-racconto","scene":9}
+2077.9655 E {"davanti":"Workshop","errore":"-","ferma-ms":333,"ms":1740,"ok":true,"presa":true,"prova":"ws-apre"}
+2078.7981 I isola del Workshop: senza gettone
+2078.8162 E {"frase":"crea un'app per i lotti in magazzino","ms":218,"ok":true,"prova":"ws-voce","risposta":"Ci lavoro, Sir: di solito un paio di minuti. Può fare altro, Le dico io quando è pronta."}
