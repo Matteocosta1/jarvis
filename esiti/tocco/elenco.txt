@@ -1,5 +1,13 @@
-total 16
-drwxr-xr-x   4 runner  wheel  128 Dec 31 21:03 .
-drwxrwxrwt  17 root    wheel  544 Dec 31 21:02 ..
--rw-r--r--   1 runner  wheel   39 Dec 31 20:57 prove.txt
--rw-r--r--   1 runner  wheel  520 Dec 31 21:03 robot.log
+total 2112
+drwxr-xr-x  12 runner  wheel     384 Dec 31 21:04 .
+drwxrwxrwt  17 root    wheel     544 Dec 31 21:02 ..
+-rw-r--r--   1 runner  wheel   19336 Dec 31 21:04 censimento-ws-dopo-crea.json
+-rw-r--r--   1 runner  wheel   20377 Dec 31 21:04 censimento-ws-scritta.json
+-rw-r--r--   1 runner  wheel   20377 Dec 31 21:04 censimento-ws.json
+-rw-r--r--   1 runner  wheel  189677 Dec 31 21:04 foto-inizio.jpg
+-rw-r--r--   1 runner  wheel  245932 Dec 31 21:04 foto-ws-a1-elenco.jpg
+-rw-r--r--   1 runner  wheel  247407 Dec 31 21:04 foto-ws-a2-scritta.jpg
+-rw-r--r--   1 runner  wheel  254639 Dec 31 21:04 foto-ws-a3-dopo-crea.jpg
+-rw-r--r--   1 runner  wheel      39 Dec 31 20:57 prove.txt
+-rw-r--r--   1 runner  wheel     610 Dec 31 21:04 robot.log
+-rw-r--r--   1 runner  wheel   58700 Dec 31 21:04 spia.log
