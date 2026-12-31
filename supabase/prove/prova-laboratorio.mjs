@@ -403,6 +403,12 @@ caso("voce: i conti si chiedono coi nomi veri", async () => {
   vedi("due numeri: pezzi per prezzo", /\{somma\(lotti, pezzi\*prezzo\)\}/.test(v) && /numeri: imp\.iva/.test(v) && !/\bid\b/.test(v), v); vedi("senza dati", /coi nomi che l'app dà ai campi/.test(q(null)) && !/undefined/.test(q(f({ voci: ["a"] }))), q(f({ voci: ["a"] })));
   uguale("«lista» quando ce n'è una sola", [c("somma(lista, importo)", CASSA), c("conta(lista)", { a: [1], b: [2] })], [92.5, null]);
 });
+caso("voce: numeri a parole, date e ore", async () => {
+  const { contiFatti: f, NUMERI_PAROLE: P } = nuovo().funzioni, m = (t, d, frase = "") => f(t, d, {}, frase).mancano;
+  uguale("i numeri a parole", ["cinque", "ventuno", "ventotto", "ventitre", "centoventi", "duecentocinquanta", "milleduecento", "duemila", "tremilacinquecento", "novantanove", "undicimila"].map((x) => P.get(x)), [5, 21, 28, 23, 120, 250, 1200, 2000, 3500, 99, 11000]);
+  uguale("detti da lui", [m("Ho tolto 5 pezzi: ora sono 15.", { q: 15 }, "togli cinque pezzi"), m("Aggiunti 23.", { q: 40 }, "mettine ventitré"), m("Aggiunti 24.", { q: 40 }, "mettine ventitré")], [[], [], ["24"]]);
+  uguale("un'ora scritta in un altro fuso", [m("Segnato per il 5 gennaio alle 9:30.", { q: "2027-01-05T08:30:00.000Z" }), m("Segnato per il 5 gennaio alle 9:30.", { q: Date.parse("2027-01-05T08:30:00Z") }), m("Alle 10.", { q: "2027-01-05T08:30:00.000Z" })], [[], [], ["10"]]);
+});
 caso("voce: i conti con un sì o no", async () => {
   const { comeContare: q, formaDi: f, contoDati: c } = nuovo().funzioni, d = { ospiti: [{ id: "a", nome: "Rossi", persone: 4, arrivato: false }, { id: "b", nome: "Bianchi", persone: 2, arrivato: true }, { id: "c", nome: "Verdi", persone: 6, arrivato: false }] };
   for (const [x, v] of [["somma(ospiti, persone, arrivato = false)", 10], ["conta(ospiti, arrivato = true)", 1], ["conta(ospiti, arrivato)", 1], ["conta(ospiti, arrivato != true)", 2], ["conta(ospiti, arrivato = false, persone > 5)", 1], ["somma(ospiti, persone, arrivato = falso, nome = 'rossi')", 4], ["conta(ospiti, nome = false)", null], ["conta(ospiti, persone)", null], ["conta(ospiti, arrivato = false, )", null]]) uguale(x, c(x, d), v);

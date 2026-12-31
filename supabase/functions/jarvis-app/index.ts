@@ -547,7 +547,7 @@ function comeContare(f: Forma): string {
     if (v?.t.includes("lista")) { const c = Object.entries(v.voci?.campi ?? {}).filter(([y]) => !/^(id|uid|_id|key|chiave)$/i.test(y)); liste.push({ nome, num: c.filter(([, y]) => y?.t.includes("number")).map(([y]) => y), testi: c.filter(([, y]) => y?.t.includes("string")).map(([y]) => y), si: c.filter(([, y]) => y?.t.includes("boolean")).map(([y]) => y) }); }
     else if (v?.t.includes("number")) numeri.push(nome); else if (v?.campi && n < 2) giu(v, nome, n + 1);
   } };
-  giu(f, "", 0);
+  giu(f, "", 0); numeri.splice(24); liste.splice(8); for (const x of liste) for (const y of [x.num, x.testi, x.si]) y.splice(8);
   const l = liste.find((x) => x.num.length) ?? liste[0], [a, b] = l?.num ?? [], forme = [numeri.length ? `{${numeri.slice(0, 2).join("+")}}` : "",
     ...(l ? [a && `{somma(${l.nome}, ${a})}`, b && `{somma(${l.nome}, ${a}*${b})}`, a && l.testi[0] && `{somma(${l.nome}, ${a}, ${l.testi[0]} = 'parola')}`, `{conta(${l.nome})}`, a && `{conta(${l.nome}, ${a} < 5)}`, l.si[0] && `{conta(${l.nome}, ${l.si[0]} = false)}`, a && l.si[0] && `{somma(${l.nome}, ${a}, ${l.si[0]} = false)}`, a && `{media(${l.nome}, ${a})}`, a && `{max(${l.nome}, ${a})}`, a && `{min(${l.nome}, ${a})}`] : [])].filter(Boolean);
   const cosa = [numeri.length ? `numeri: ${numeri.join(", ")}` : "", ...liste.map((x) => `${x.nome} è una lista${x.num.length + x.testi.length + x.si.length ? `, ogni voce ha ${[...x.testi.map((y) => `${y} (testo)`), ...x.num.map((y) => `${y} (numero)`), ...x.si.map((y) => `${y} (true o false)`)].join(", ")}` : ""}`)].filter(Boolean).join("; ");
@@ -559,13 +559,24 @@ const conVuoti = (dati: any, esempio: any) => ({ ...(esempio && typeof esempio =
 /// «1 pezzi» → «1 pezzo»: chi scrive la frase il numero non lo sa ancora.
 const UNO: Record<string, string> = { pezzi: "pezzo", lotti: "lotto", articoli: "articolo", prodotti: "prodotto", spese: "spesa", voci: "voce", ingressi: "ingresso", persone: "persona", ordini: "ordine", clienti: "cliente", copie: "copia", ore: "ora", giorni: "giorno", minuti: "minuto" };
 const scritto = (n: number) => n.toLocaleString("it-IT", { useGrouping: "always", minimumFractionDigits: Number.isInteger(n) ? 0 : 2, maximumFractionDigits: 2 } as any);
+/// I numeri detti a parole («cinque», «venticinque», «centoventi», «duemilacinquecento»): la voce li scrive spesso così.
+const NUMERI_PAROLE = (() => {
+  const U = "zero uno due tre quattro cinque sei sette otto nove dieci undici dodici tredici quattordici quindici sedici diciassette diciotto diciannove".split(" "), D = "venti trenta quaranta cinquanta sessanta settanta ottanta novanta".split(" ");
+  const sotto = (n: number): string => n < 20 ? U[n] : n < 100 ? (n % 10 === 1 || n % 10 === 8 ? D[Math.floor(n / 10) - 2].slice(0, -1) : D[Math.floor(n / 10) - 2]) + (n % 10 ? U[n % 10] : "") : (n < 200 ? "" : U[Math.floor(n / 100)]) + "cento" + (n % 100 ? sotto(n % 100) : "");
+  const m = new Map<string, number>([["un", 1], ["una", 1], ["mille", 1000], ["mezzo", 0.5], ["mezza", 30], ["dozzina", 12]]);
+  for (let n = 0; n < 1000; n++) { const p = sotto(n); m.set(p, n); if (n) { m.set(`mille${p}`, 1000 + n); m.set(`${n === 1 ? "un" : p}mila`, n * 1000); } }
+  for (let k = 2; k < 10; k++) for (let n = 1; n < 1000; n++) m.set(`${U[k]}mila${sotto(n)}`, k * 1000 + n);
+  return m;
+})();
 /// La risposta coi conti fatti. `mancano`: i conti che non si leggono e i numeri che non stanno né nei dati né in quello che si sa (`altro`: la
 /// sua frase, la descrizione, la pagina); `giusti`: per ognuno il conto da cui viene, se è stato chiesto.
 function contiFatti(risposta: string, dati: any, prima: any, altro: string, giusti = new Map<string, string>()): { testo: string; mancano: string[] } {
   const noti = new Set<number>([0]), letture = (m: string) => [Number(m.replace(/[.,]/g, "")), Number(m.replace(/\./g, "").replace(",", ".")), Number(m.replace(",", "."))].filter(Number.isFinite);
   const metti = (x: string) => { for (const m of x.match(/\d+(?:[.,]\d+)*/g) ?? []) for (const n of [...letture(m), ...m.split(/[.,]/).map(Number)]) noti.add(n); };
-  const giu = (x: any) => { if (Array.isArray(x)) { noti.add(x.length); x.forEach(giu); } else if (x && typeof x === "object") Object.values(x).forEach(giu); else if (typeof x === "number") noti.add(Math.abs(x)); else if (typeof x === "string") metti(x); };
+  const quando = (d: Date) => { if (Number.isNaN(d.getTime())) return; const p = partiRoma(d); for (const n of [p.y, p.mo, p.d, p.h, p.mi]) noti.add(n); };       // un istante nei dati: l'ora che si dice è quella di Roma
+  const giu = (x: any) => { if (Array.isArray(x)) { noti.add(x.length); x.forEach(giu); } else if (x && typeof x === "object") Object.values(x).forEach(giu); else if (typeof x === "number") { noti.add(Math.abs(x)); if (x > 1e11 && x < 1e13) quando(new Date(x)); } else if (typeof x === "string") { metti(x); if (/^\d{4}-\d\d-\d\dT/.test(x)) quando(new Date(x)); } };
   giu(dati); giu(prima); metti(altro); metti(giornoRoma());
+  for (const w of altro.toLowerCase().replace(/é/g, "e").match(/\p{L}+/gu) ?? []) { const n = NUMERI_PAROLE.get(w); if (n !== undefined) noti.add(n); }
   const certo = (n: number) => { for (const k of noti) if (Math.abs(k - n) < 0.006) return true; return false; };
   // un conto fatto di soli numeri («{700}») vale se quei numeri si sanno
   const fa = (c: string) => /[\p{L}_]/u.test(c) || (c.match(/\d+(?:\.\d+)?/g) ?? []).every((n) => certo(Number(n))) ? contoDati(c, dati) : null;
