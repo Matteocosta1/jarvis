@@ -1,0 +1,147 @@
+1298.1596 I regista partito
+1306.3786 E {"angoli":[2.3561944901923448,2.5446900494077322,2.7331856086231197,2.9216811678385071,3.1101767270538945,3.2986722862692819,3.7384952577718527,3.9269908169872401,4.1154863762026279,4.3039819354180153,4.4924774946334027,4.9323004661359739,5.1207960253513614,5.3092915845667488,5.4977871437821362,5.6862827029975236,6.1261056745000948,6.3146012337154822,6.5030967929308696,6.691592352146257,6.8800879113616444,7.0685834705770318,7.476990515543708,7.6654860747590954,7.8539816339744828,8.0424771931898711,8.2309727524052576],"bassa":[10,425,117,150],"chat":[611.5,754],"corona":[-4.8500000000000227,143.16666666666666,402.70000000000016,372],"dock":[209.66666666666666,83,172.33333333333329,34.333333333333329],"fasciaAlta":[359.85000000000008,119.16666666666666,38,105.18465914023201],"fasciaPagine":[0,385,64,230],"fila":[220.66666666666666,242.66666666666666,264.5,286.33333333333331,308.66666666666663,330.33333333333337,350.16666666666663,370.83333333333326],"lato":372,"nomi":["Diario","Confidente","Vitals","Sonno","Cuore","Trainer","Briefing","Meteo","Email","Messaggi","Spesa","Occhi","Cucina","Scanner","Shazam","Foto","Ricordi","Interprete","Browser","Serata","Telefono","LiDAR","Sentinella","Profiler","Wiretap","Satellite","Bea"],"prova":"geometria","schermo":[393,852],"sicura":[59,34],"sottoIcone":117.16666666666666}
+1306.7492 I prova workshop
+1306.7605 E {"ok":true,"prova":"ws-racconto","scene":9}
+1308.7494 E {"davanti":"Workshop","errore":"-","ferma-ms":633,"ms":1987,"ok":false,"presa":true,"prova":"ws-apre"}
+1312.7557 E {"dove":"40,597 313×38","ferma-ms":2216,"ok":false,"prova":"ws-tocco","tasto":"Descrizione della nuova app"}
+1320.4205 E {"ok":true,"prova":"ws-capito","scritto":true}
+1320.4232 E {"ok":true,"prova":"ws-sopra-tastiera","sotto":307,"tastiera":524,"tasto":"Crea"}
+1320.4243 E {"ok":true,"prova":"ws-sopra-tastiera","sotto":307,"tastiera":524,"tasto":"Detta"}
+1320.4253 E {"ok":true,"prova":"ws-sopra-tastiera","sotto":307,"tastiera":524,"tasto":"Stanotte"}
+1321.5128 I isola del Workshop: senza gettone
+1322.7505 E {"dove":"29,268 106×39","ferma-ms":879,"ok":false,"prova":"ws-tocco","tasto":"Crea"}
+1322.7534 E {"crea":"[\"azione\": crea, \"descrizione\": un'app per i lotti in magazzino, con pezzi, prezzo e il totale in euro, \"scelto\": 0, \"stanotte\": 0, \"nome\": Lotti, \"tipo\": APP]","ok":true,"prova":"ws-richiesta"}
+1325.1543 E {"ok":true,"prova":"ws-riquadro-in-vista"}
+1356.3481 E {"ferma-ms":683,"lavoro":"b","ok":false,"passi":["Capisco","Codice","Prova","Correggo 1 di 3","Prova","Pronta"],"prova":"ws-segui","secondi":27}
+1356.3485 E {"ok":true,"passi":["Capisco","Codice","Prova","Correggo 1 di 3","Prova","Pronta"],"prova":"ws-crea"}
+1358.4234 E {"apri":true,"ok":true,"prova":"ws-pronta"}
+1360.8991 E {"dove":"30,616 72×34","ferma-ms":409,"ok":true,"prova":"ws-tocco","tasto":"APRI"}
+1366.1439 E {"dove":"5,756 59×52","ok":true,"prova":"ws-dock","tasto":"Voce"}
+1366.1454 E {"dove":"69,756 59×52","ok":true,"prova":"ws-dock","tasto":"Modifica"}
+1366.1464 E {"dove":"134,756 59×52","ok":true,"prova":"ws-dock","tasto":"Prove"}
+1366.1474 E {"dove":"199,756 59×52","ok":true,"prova":"ws-dock","tasto":"Versioni"}
+1366.1480 E {"dove":"263,756 59×52","ok":true,"prova":"ws-dock","tasto":"Pubblica"}
+1366.1487 E {"dove":"328,756 59×52","ok":true,"prova":"ws-dock","tasto":"Codice"}
+1368.0845 E {"dove":"134,756 59×52","ferma-ms":559,"ok":false,"prova":"ws-tocco","tasto":"Prove"}
+1369.8881 E {"correggi":false,"ok":true,"prova":"ws-foglio-prove"}
+1371.4954 E {"dove":"164,686 131×28","ferma-ms":252,"ok":true,"prova":"ws-tocco","tasto":"Somma due lotti, passata"}
+1372.7437 E {"ok":true,"prova":"ws-pillola"}
+1373.7402 I isola del Workshop: senza gettone
+1374.4076 E {"dove":"12,759 367×39","ferma-ms":198,"ok":true,"prova":"ws-tocco","tasto":"Prova"}
+1376.4434 E {"lavora":true,"ok":true,"prova":"ws-riprova"}
+1390.8965 E {"dove":"69,756 59×52","ferma-ms":502,"ok":false,"prova":"ws-tocco","tasto":"Modifica"}
+1393.4165 E {"ok":true,"prova":"ws-sopra-tastiera","sotto":504,"tastiera":524,"tasto":"Applica"}
+1394.8121 I isola del Workshop: senza gettone
+1395.2885 E {"dove":"199,465 180×39","ferma-ms":402,"ok":true,"prova":"ws-tocco","tasto":"Applica"}
+1397.4456 E {"ok":true,"prova":"ws-modifica-parte"}
+1399.6024 E {"ok":true,"prova":"ws-foglio-chiuso","sotto":"-"}
+1413.0496 E {"ok":false,"prova":"ws-modificata","versione":2}
+1417.5489 E {"dove":"69,756 59×52","ferma-ms":334,"ok":true,"prova":"ws-tocco","tasto":"Modifica"}
+1422.8124 I isola del Workshop: senza gettone
+1423.7747 E {"dove":"199,465 180×39","ferma-ms":378,"ok":true,"prova":"ws-tocco","tasto":"Applica"}
+1451.6578 E {"ok":true,"prova":"ws-resta","versione":2}
+1457.8715 E {"dove":"199,756 59×52","ferma-ms":250,"ok":true,"prova":"ws-tocco","tasto":"Versioni"}
+1459.8727 E {"ok":true,"prova":"ws-versioni"}
+1462.3616 E {"dove":"263,756 59×52","ferma-ms":315,"ok":true,"prova":"ws-tocco","tasto":"Pubblica"}
+1463.9658 E {"ok":true,"prova":"ws-pubblica-dati"}
+1466.4017 E {"dove":"305,59 76×44","ferma-ms":183,"ok":true,"prova":"ws-tocco","tasto":"Torna al Workshop"}
+1466.7584 E {"ok":true,"prova":"ws-indietro"}
+1472.1936 I isola del Workshop: senza gettone
+1472.2163 E {"frase":"crea un sito col listino delle serigrafie","ms":304,"ok":true,"prova":"ws-voce","risposta":"Ci lavoro, Sir: di solito un paio di minuti. Può fare altro, Le dico io quando è pronta."}
+1505.2279 E {"ferma-ms":4382,"lavoro":"e","ok":false,"passi":["Capisco","Codice","Prova","Correggo 1 di 3","Prova","Non finita"],"prova":"ws-segui","secondi":33}
+1510.9123 E {"ok":true,"passi":["Capisco","Codice","Prova","Correggo 1 di 3","Prova","Non finita"],"presa":true,"prova":"ws-non-finita"}
+1525.4823 E {"aperta":false,"ok":false,"prova":"ws-fucina-prove"}
+1527.2625 E {"dove":"110,649 72×34","ferma-ms":717,"ok":false,"prova":"ws-tocco","tasto":"PROVE"}
+1531.0683 I isola del Workshop: senza gettone
+1531.5281 E {"dove":"199,759 180×39","ferma-ms":216,"ok":true,"prova":"ws-tocco","tasto":"Correggi"}
+1547.1053 E {"ok":true,"prova":"ws-correggi"}
+1558.1735 E {"dove":"263,756 59×52","ferma-ms":262,"ok":true,"prova":"ws-tocco","tasto":"Pubblica"}
+1558.8889 E {"frase":"JARVIS: «3 prove non passano: «SCHERMO», «TOCCO» e «Somma due lotti». La metto online lo stesso, Sir?»","ok":true,"prova":"ws-pubblica-storta"}
+1560.0986 E {"dove":"12,759 180×39","ferma-ms":133,"ok":true,"prova":"ws-tocco","tasto":"No"}
+1560.0998 E {"ok":true,"prova":"ws-non-pubblicata"}
+1561.4684 E {"dove":"305,59 76×44","ferma-ms":228,"ok":true,"prova":"ws-tocco","tasto":"Torna al Workshop"}
+1565.6629 I isola del Workshop: senza gettone
+1565.6813 E {"frase":"crea un sito vetrina per le tele","ms":192,"ok":true,"prova":"ws-voce","risposta":"Ci lavoro, Sir: di solito un paio di minuti. Può fare altro, Le dico io quando è pronta."}
+1582.4873 E {"ferma-ms":900,"lavoro":"f","ok":false,"passi":["Capisco","Codice","Da provare"],"prova":"ws-segui","secondi":16}
+1587.0209 E {"ok":true,"passi":["Capisco","Codice","Da provare"],"presa":true,"prova":"ws-da-provare"}
+1592.9613 I isola del Workshop: senza gettone
+1593.5072 E {"dove":"303,419 62×22","ferma-ms":264,"ok":true,"prova":"ws-tocco","tasto":"Prova Vetrina"}
+1606.7654 E {"ferma-ms":149,"lavoro":"f2","ok":true,"passi":["Prova","Pronta"],"prova":"ws-segui","secondi":11}
+1606.7660 E {"ok":true,"passi":["Prova","Pronta"],"prova":"ws-provata-dopo"}
+1611.7824 E {"dove":"30,616 72×34","ferma-ms":189,"ok":true,"prova":"ws-tocco","tasto":"APRI"}
+1614.7478 E {"dove":"134,756 59×52","ferma-ms":247,"ok":true,"prova":"ws-tocco","tasto":"Prove"}
+1616.5336 E {"ok":true,"prova":"ws-manca"}
+1618.8141 E {"dove":"303,710 76×30","ferma-ms":1555,"ok":false,"prova":"ws-tocco","tasto":"METTI"}
+1620.9171 E {"ok":true,"prova":"ws-metti","scritto":"-"}
+1622.4845 E {"dove":"12,465 180×39","ferma-ms":309,"ok":true,"prova":"ws-tocco","tasto":"Annulla"}
+1624.3246 E {"dove":"305,59 76×44","ferma-ms":150,"ok":true,"prova":"ws-tocco","tasto":"Torna al Workshop"}
+1625.2267 E {"frase":"a che punto è Listino","ms":5,"ok":true,"prova":"ws-voce","risposta":"Listino non è finita, Sir: 8 prove su 11, non vanno «SCHERMO», «TOCCO» e «Somma due lotti»."}
+1625.2297 E {"frase":"a che punto è Magazzino","ms":2,"ok":true,"prova":"ws-voce","risposta":"Magazzino è pronta, Sir: 11 prove su 11."}
+1625.2318 E {"frase":"correggi Vetrina","ms":1,"ok":true,"prova":"ws-voce","risposta":"Vetrina è a posto, Sir: 11 prove su 11."}
+1625.2358 E {"frase":"chiamami quando hai finito","ms":3,"ok":true,"prova":"ws-voce","risposta":"D'accordo, Sir: la chiamo a ogni lavoro finito."}
+1630.1370 E {"dove":"16,435 113×100","ferma-ms":168,"ok":true,"prova":"ws-tocco","tasto":"STATO"}
+1633.0883 E {"dove":"139,435 113×100","ferma-ms":191,"ok":true,"prova":"ws-tocco","tasto":"IDEE"}
+1635.7512 E {"dove":"263,435 113×100","ferma-ms":163,"ok":true,"prova":"ws-tocco","tasto":"COSTI"}
+1640.0027 E {"dove":"319,450 44×44","ferma-ms":117,"ok":true,"prova":"ws-tocco","tasto":"Chiamata a lavoro finito, accesa"}
+1640.8753 E {"leva":"Chiamata a lavoro finito, accesa","ok":false,"prova":"ws-avvisi"}
+1641.9786 E {"dove":"147,419 44×44","ferma-ms":82,"ok":true,"prova":"ws-tocco","tasto":"Notifiche del Workshop, accese"}
+1642.8341 E {"leva":"Notifiche del Workshop, accese","ok":true,"prova":"ws-avvisi"}
+1643.6273 E {"chieste":"[[\"azione\": ch_voce, \"accesa\": 1, \"voce\": workshop], [\"azione\": ch_voce, \"accesa\": 0, \"voce\": workshop_avvisi]]","ok":false,"prova":"ws-avvisi-server"}
+1646.5662 E {"dove":"82,646 45×18","ferma-ms":100,"ok":true,"prova":"ws-tocco","tasto":"Acqua"}
+1650.2668 E {"ok":false,"prova":"ws-automazione"}
+1651.3741 E {"dove":"30,793 72×34","ferma-ms":138,"ok":true,"prova":"ws-tocco","tasto":"PROVA"}
+1658.6384 E {"dove":"82,732 46×18","ferma-ms":283,"ok":true,"prova":"ws-tocco","tasto":"Denim"}
+1663.9818 E {"ok":false,"prova":"ws-spenta"}
+1670.3058 E {"ok":false,"perché":"non lo trovo","prova":"ws-tocco","tasto":"Conferma: elimina Mostra"}
+1675.1969 E {"chiesta":true,"ok":false,"prova":"ws-elimina","tolta":false}
+1675.1977 E {"chieste":80,"errori":"-","ok":true,"prova":"ws-mai"}
+1676.2415 E {"davanti":"-","ok":true,"progetto":false,"prova":"ws-chiuso"}
+1684.0756 E {"ok":true,"prova":"ws-impostazioni"}
+1685.0882 I finita workshop in 378.3 s, fotogrammi 5320
+1685.0885 I prova workshop-isola
+1685.0898 E {"ok":true,"prova":"ws-racconto","scene":9}
+1686.5237 E {"davanti":"Workshop","errore":"-","ferma-ms":246,"ms":1432,"ok":true,"presa":true,"prova":"ws-apre"}
+1687.1770 E {"ok":true,"prova":"ws-isola-permesso"}
+1687.3504 E {"frase":"crea un'app per i lotti in magazzino","ms":172,"ok":true,"prova":"ws-voce","risposta":"Ci lavoro, Sir: di solito un paio di minuti. Può fare altro, Le dico io quando è pronta."}
+1698.0613 E {"ok":false,"prova":"ws-isola-nata","quante":0,"stato":"-"}
+1709.1075 E {"chieste":"1","ok":true,"prova":"ws-guarda"}
+1720.6373 E {"ok":true,"prova":"ws-isola-fine","stato":"nessuna"}
+1721.2752 E {"frase":"prova magazzino","ms":125,"ok":true,"prova":"ws-voce","risposta":"Provo Magazzino, Sir."}
+1730.5237 E {"gettone":"[:]","ok":true,"prova":"ws-isola-nascosta"}
+1731.5360 I finita workshop-isola in 46.4 s, fotogrammi 6372
+1731.5364 I prova workshop-corsa
+1731.5369 E {"ok":true,"prova":"ws-racconto","scene":9}
+1733.0369 E {"davanti":"Workshop","errore":"-","ferma-ms":270,"ms":1499,"ok":true,"presa":true,"prova":"ws-apre"}
+1733.6360 E {"frase":"crea un'app per i lotti in magazzino","ms":174,"ok":true,"prova":"ws-voce","risposta":"Ci lavoro, Sir: di solito un paio di minuti. Può fare altro, Le dico io quando è pronta."}
+1735.5505 E {"ok":true,"prova":"ws-chiudi"}
+1736.6230 E {"chiusa-ms":0,"ferma-aprendo-ms":171,"ferma-chiudendo-ms":139,"ok":true,"prova":"ws-corsa","volta":0}
+1737.4686 E {"chiusa-ms":63,"ferma-aprendo-ms":197,"ferma-chiudendo-ms":92,"ok":true,"prova":"ws-corsa","volta":1}
+1738.6266 E {"chiusa-ms":0,"ferma-aprendo-ms":218,"ferma-chiudendo-ms":150,"ok":true,"prova":"ws-corsa","volta":2}
+1739.5132 E {"chiusa-ms":92,"ferma-aprendo-ms":236,"ferma-chiudendo-ms":122,"ok":true,"prova":"ws-corsa","volta":3}
+1741.8600 E {"chiusa-ms":0,"ferma-aprendo-ms":150,"ferma-chiudendo-ms":145,"ok":true,"prova":"ws-corsa","volta":4}
+1743.9977 E {"chiusa-ms":65,"ferma-aprendo-ms":112,"ferma-chiudendo-ms":149,"ok":true,"prova":"ws-corsa","volta":5}
+1746.4628 E {"chiusa-ms":0,"ferma-aprendo-ms":196,"ferma-chiudendo-ms":249,"ok":true,"prova":"ws-corsa","volta":6}
+1748.6189 E {"chiusa-ms":60,"ferma-aprendo-ms":134,"ferma-chiudendo-ms":132,"ok":true,"prova":"ws-corsa","volta":7}
+1770.0286 E {"dove":"82,633 77×18","ferma-ms":115,"ok":true,"prova":"ws-tocco","tasto":"Magazzino"}
+1777.8312 E {"ok":false,"perché":"non lo trovo","prova":"ws-tocco","tasto":"Torna al Workshop"}
+1778.4319 E {"ferma-ms":237,"ok":false,"prova":"ws-corsa-progetto","volta":0}
+1780.6072 E {"dove":"82,607 77×18","ferma-ms":240,"ok":true,"prova":"ws-tocco","tasto":"Magazzino"}
+1782.6048 E {"dove":"305,59 76×44","ferma-ms":227,"ok":true,"prova":"ws-tocco","tasto":"Torna al Workshop"}
+1782.6053 E {"ferma-ms":227,"ok":true,"prova":"ws-corsa-progetto","volta":1}
+1784.6131 E {"dove":"82,478 77×18","ferma-ms":189,"ok":true,"prova":"ws-tocco","tasto":"Magazzino"}
+1787.7107 E {"dove":"305,59 76×44","ferma-ms":183,"ok":true,"prova":"ws-tocco","tasto":"Torna al Workshop"}
+1787.7114 E {"ferma-ms":183,"ok":true,"prova":"ws-corsa-progetto","volta":2}
+1790.0511 E {"dove":"82,478 77×18","ferma-ms":171,"ok":true,"prova":"ws-tocco","tasto":"Magazzino"}
+1792.6641 E {"dove":"305,59 76×44","ferma-ms":133,"ok":true,"prova":"ws-tocco","tasto":"Torna al Workshop"}
+1792.6649 E {"ferma-ms":133,"ok":true,"prova":"ws-corsa-progetto","volta":3}
+1801.6476 E {"dove":"82,486 77×18","ferma-ms":149,"ok":true,"prova":"ws-tocco","tasto":"Magazzino"}
+1808.6738 E {"come":"tasto","ferma-ms":0,"ok":true,"pagina-ms":0,"pila-ms":106,"prova":"ws-chiude-tutto","voci":0}
+1811.7985 E {"davanti":"Workshop","errore":"-","ferma-ms":186,"ms":1431,"ok":true,"presa":true,"prova":"ws-apre"}
+1817.8553 E {"dove":"82,474 77×18","ferma-ms":139,"ok":true,"prova":"ws-tocco","tasto":"Magazzino"}
+1824.8601 E {"come":"voce","ferma-ms":0,"ok":true,"pagina-ms":0,"pila-ms":75,"prova":"ws-chiude-tutto","voci":0}
+1827.8882 E {"davanti":"Workshop","errore":"-","ferma-ms":215,"ms":1403,"ok":true,"presa":true,"prova":"ws-apre"}
+1834.0966 E {"dove":"82,545 77×18","ferma-ms":166,"ok":true,"prova":"ws-tocco","tasto":"Magazzino"}
+1841.3896 E {"come":"home","ferma-ms":103,"ok":true,"pagina-ms":0,"pila-ms":90,"prova":"ws-chiude-tutto","voci":0}
+1844.0555 E {"ok":true,"prova":"ws-corsa-chiusa"}
+1844.0558 I finita workshop-corsa in 112.5 s, fotogrammi 9005
+1844.0561 I fine
