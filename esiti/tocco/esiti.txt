@@ -141,3 +141,30 @@
 2077.9655 E {"davanti":"Workshop","errore":"-","ferma-ms":333,"ms":1740,"ok":true,"presa":true,"prova":"ws-apre"}
 2078.7981 I isola del Workshop: senza gettone
 2078.8162 E {"frase":"crea un'app per i lotti in magazzino","ms":218,"ok":true,"prova":"ws-voce","risposta":"Ci lavoro, Sir: di solito un paio di minuti. Può fare altro, Le dico io quando è pronta."}
+2081.4341 E {"ok":true,"prova":"ws-chiudi"}
+2082.6124 E {"chiusa-ms":0,"ferma-aprendo-ms":244,"ferma-chiudendo-ms":222,"ok":true,"prova":"ws-corsa","volta":0}
+2083.5912 E {"chiusa-ms":79,"ferma-aprendo-ms":291,"ferma-chiudendo-ms":256,"ok":true,"prova":"ws-corsa","volta":1}
+2085.1264 E {"chiusa-ms":0,"ferma-aprendo-ms":486,"ferma-chiudendo-ms":187,"ok":false,"prova":"ws-corsa","volta":2}
+2086.1247 E {"chiusa-ms":113,"ferma-aprendo-ms":228,"ferma-chiudendo-ms":182,"ok":true,"prova":"ws-corsa","volta":3}
+2088.7114 E {"chiusa-ms":0,"ferma-aprendo-ms":333,"ferma-chiudendo-ms":211,"ok":true,"prova":"ws-corsa","volta":4}
+2090.9811 E {"chiusa-ms":112,"ferma-aprendo-ms":405,"ferma-chiudendo-ms":174,"ok":true,"prova":"ws-corsa","volta":5}
+2094.6946 E {"chiusa-ms":0,"ferma-aprendo-ms":254,"ferma-chiudendo-ms":180,"ok":true,"prova":"ws-corsa","volta":6}
+2097.0999 E {"chiusa-ms":279,"ferma-aprendo-ms":153,"ferma-chiudendo-ms":2233,"ok":false,"prova":"ws-corsa","volta":7}
+2116.3921 R pagina ferma dopo trascinata: 1953 ms, da 293 a 501 di 706
+2119.5793 E {"dove":"82,567 77×18","ferma-ms":197,"ok":true,"prova":"ws-tocco","tasto":"Magazzino"}
+2123.1977 E {"dove":"305,59 76×44","ferma-ms":191,"ok":true,"prova":"ws-tocco","tasto":"Torna al Workshop"}
+2123.2837 E {"ferma-ms":191,"ok":true,"prova":"ws-corsa-progetto","volta":0}
+2125.7167 E {"dove":"82,438 77×18","ferma-ms":305,"ok":true,"prova":"ws-tocco","tasto":"Magazzino"}
+2128.7781 E {"dove":"305,59 76×44","ferma-ms":222,"ok":true,"prova":"ws-tocco","tasto":"Torna al Workshop"}
+2128.7801 E {"ferma-ms":222,"ok":true,"prova":"ws-corsa-progetto","volta":1}
+2131.3274 E {"dove":"82,438 77×18","ferma-ms":200,"ok":true,"prova":"ws-tocco","tasto":"Magazzino"}
+2134.5078 E {"dove":"305,59 76×44","ferma-ms":250,"ok":true,"prova":"ws-tocco","tasto":"Torna al Workshop"}
+2134.6006 E {"ferma-ms":250,"ok":true,"prova":"ws-corsa-progetto","volta":2}
+2137.2718 E {"dove":"82,438 77×18","ferma-ms":150,"ok":true,"prova":"ws-tocco","tasto":"Magazzino"}
+2140.1458 E {"dove":"305,59 76×44","ferma-ms":234,"ok":true,"prova":"ws-tocco","tasto":"Torna al Workshop"}
+2140.1467 E {"ferma-ms":234,"ok":true,"prova":"ws-corsa-progetto","volta":3}
+2143.5758 R pagina ferma dopo in cima: 733 ms, da -66 a 0 di 577
+2147.3524 R pagina ferma dopo trascinata: 2004 ms, da 270 a 469 di 577
+2149.8694 E {"dove":"82,470 77×18","ferma-ms":183,"ok":true,"prova":"ws-tocco","tasto":"Magazzino"}
+2153.1596 E {"aperto":true,"come":"tasto","ferma-ms":200,"ok":true,"pagina-ms":962,"pila-ms":165,"prova":"ws-chiude-tutto","voci":0}
+2157.2334 E {"davanti":"Workshop","errore":"-","ferma-ms":255,"ms":1527,"ok":true,"presa":true,"prova":"ws-apre"}

@@ -1,40 +1,40 @@
-2076.2237 I finita workshop-isola in 42.5 s, fotogrammi 4614
-2076.2240 I prova workshop-corsa
-2076.2242 E {"ok":true,"prova":"ws-racconto","scene":9}
-2076.3850 F 333
-2076.7101 F 325
-2076.7101 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezWorkshop n1 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
-2076.7510 B 301 RenderBox`_ZNK2RB12UntypedTable6lookupEPvPS1_ < RenderBox`_ZNK2RB12UntypedTable6lookupEPvPS1_ < RenderBox`_ZN2RB6Device21render_pipeline_stateENS_20FormattedRenderStateERKNS_13shared_vectorIPKNS_8FunctionEE8snapshotEjj < RenderBox`_ZN2RB11RenderQueue6encodeERNS0_12EncoderStateE < RenderBox`_ZN2RB11RenderFrame6encodeERNS0_11EncoderDataERNS_11RenderQueueE < RenderBox`_ZZN2RB11RenderFrame10flush_passERNS_10RenderPassEbEN3$_18__invokeEPv < libdispatch.dylib`_dispatch_client_callout < libdispatch.dylib`_dispatch_lane_barrier_sync_invoke_and_complete < RenderBox`_ZN2RB11RenderFrame10flush_passERNS_10RenderPassEb < RenderBox`_ZN2RB10RenderPassD2Ev < RenderBox`_ZN2RB11DisplayList11RenderState11RootTexture6renderEPvj < RenderBox`_ZN2RB11DisplayList11RenderStateD2Ev < RenderBox`_ZN2RB18SharedSurfaceGroup21render_updates_deviceERNS_6vectorINS0_13SurfaceUpdateELm4EjEE < RenderBox`_ZZN2RB18SharedSurfaceGroup14render_updatesEvEN3$_08__invokeEPv < libdispatch.dylib`_dispatch_client_callout < libdispatch.dylib`_dispatch_sync_invoke_and_complete_recurse < libdispatch.dylib`_dispatch_sync_f_slow < RenderBox`_ZN2RB18SharedSurfaceGroup14render_updatesEv < libdispatch.dylib`_dispatch_client_callout < libdispatch.dylib`_dispatch_lane_barrier_sync_invoke_and_complete < QuartzCore`_ZN2CA11Transaction19run_commit_handlersE18CATransactionPhase < QuartzCore`_ZN2CA7Context18commit_transactionEPNS_11TransactionEdPd < QuartzCore`_ZN2CA11Transaction6commitEv < QuartzCore`_ZN2CA11Transaction5flushEv < QuartzCore`_ZN2CA11Transaction25flush_as_runloop_observerEb < UIKitCore`_UIApplicationFlushCATransaction < UIKitCore`__setupUpdateSequence_block_invoke_2 < UIKitCore`_UIUpdateSequenceRunNext < UIKitCore`schedulerStepScheduledMainSectionContinue < UpdateCycle`_ZN2UC10DriverCore18continueProcessingEv < CoreFoundation`__CFRUNLOOP_IS_CALLING_OUT_TO_A_SOURCE0_PERFORM_FUNCTION__ < CoreFoundation`__CFRunLoopDoSource0 < CoreFoundation`__CFRunLoopDoSources0 < CoreFoundation`__CFRunLoopRun < CoreFoundation`_CFRunLoopRunSpecificWithOptions < GraphicsServices`GSEventRunModal < UIKitCore`UIApplicationMain < SwiftUI`$s7SwiftUI17KitRendererCommon33_ACC2C5639A7D76F611E170E831FCA491LLys5NeverOyXlXpFAESpySpys4Int8VGSgGXEfU_ < SwiftUI`$s7SwiftUI6runAppys5NeverOxAA0D0RzlF < SwiftUI`$s7SwiftUI3AppPAAE4mainyyFZ < Untitled Project.debug.dylib`$s16Untitled_Project9JarvisAppV5$mainyyFZ < Untitled Project.debug.dylib`__debug_main_executable_dylib_entry_point < dyld`dyld-internal < 0x100919e80
-2076.8968 F 146
-2077.1005 F 100
-2077.1238 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezWorkshop n1 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,0
-2077.2547 F 131
-2077.4092 F 155
-2077.4840 F 75
-2077.6006 F 117
-2077.6839 F 66
-2077.8007 F 117
-2077.8677 F 49
-2077.9655 E {"davanti":"Workshop","errore":"-","ferma-ms":333,"ms":1740,"ok":true,"presa":true,"prova":"ws-apre"}
-2077.9839 F 116
-2078.2006 F 217
-2078.2673 F 49
-2078.4006 F 133
-2078.4841 F 67
-2078.6521 F 168
-2078.7981 I isola del Workshop: senza gettone
-2078.8162 E {"frase":"crea un'app per i lotti in magazzino","ms":218,"ok":true,"prova":"ws-voce","risposta":"Ci lavoro, Sir: di solito un paio di minuti. Può fare altro, Le dico io quando è pronta."}
-2078.9007 F 222
-2078.9505 F 50
-2079.0672 F 117
-2079.2340 F 167
-2079.3173 F 63
-2079.5007 F 183
-2079.7841 F 250
-2079.9339 F 125
-2080.0006 F 67
-2080.1172 F 117
-2080.2008 F 84
-2080.2840 F 83
-2080.6482 F 364
-2080.6482 B 321 CoreFoundation`-[__NSCFBoolean retain] < AXCoreUtilities`-[NSObject(AXSideStorage) _accessibilitySetBoolValue:forKey:] < UIAccessibility`-[NSObject(UIAccessibilityAutomation) _accessibilityUserTestingChildrenCount] < UIAccessibility`-[NSObject(AXPrivCategory) _iosAccessibilityAttributeValue:] < UIAccessibility`-[NSObject(UIAccessibilityAutomation) _accessibilityUserTestingSnapshotDescendantsWithAttributes:maxDepth:maxChildren:maxArrayCount:honorsModalViews:] < UIAccessibility`-[NSObject(UIAccessibilityAutomation) _accessibilityUserTestingSnapshotWithOptions:] < UIAccessibility`-[NSObject(AXPrivCategory) _iosAccessibilityAttributeValue:forParameter:] < UIKit`-[UIApplicationAccessibility _iosAccessibilityAttributeValue:forParameter:] < UIAccessibility`_copyParameterizedAttributeValueCallback < AXRuntime`___AXXMIGCopyParameterizedAttributeValue_block_invoke < AXRuntime`_handleNonMainThreadCallback < AXRuntime`_AXXMIGCopyParameterizedAttributeValue < AXRuntime`AXUIElementCopyParameterizedAttributeValueRecursive < AXRuntime`AXUIElementCopyParameterizedAttributeValue < XCTAutomationSupport`-[XCTAccessibilityFramework userTestingSnapshotForElement:options:error:] < XCTAutomationSupport`-[XCTElementSnapshotRequest(PlatformImplementation) accessibilitySnapshotOrError:] < XCTAutomationSupport`__56-[XCTElementSnapshotRequest loadSnapshotAndReturnError:]_block_invoke_2 < XCTAutomationSupport`__XCTPerformOnMainRunLoop_block_invoke < CoreFoundation`__CFRUNLOOP_IS_CALLING_OUT_TO_A_BLOCK__ < CoreFoundation`__CFRunLoopDoBlocks < CoreFoundation`__CFRunLoopRun < CoreFoundation`_CFRunLoopRunSpecificWithOptions < GraphicsServices`GSEventRunModal < UIKitCore`UIApplicationMain < SwiftUI`$s7SwiftUI17KitRendererCommon33_ACC2C5639A7D76F611E170E831FCA491LLys5NeverOyXlXpFAESpySpys4Int8VGSgGXEfU_ < SwiftUI`$s7SwiftUI6runAppys5NeverOxAA0D0RzlF < SwiftUI`$s7SwiftUI3AppPAAE4mainyyFZ < Untitled Project.debug.dylib`$s16Untitled_Project9JarvisAppV5$mainyyFZ < Untitled Project.debug.dylib`__debug_main_executable_dylib_entry_point < dyld`dyld-internal < 0x100919e80
+2150.1506 F 50
+2150.2507 F 100
+2150.3173 F 67
+2150.3672 F 50
+2150.4340 F 67
+2150.5340 F 67
+2150.6506 F 83
+2150.7509 F 67
+2150.8005 F 50
+2150.9007 F 100
+2151.1006 F 175
+2151.2340 F 115
+2151.3672 F 133
+2151.4505 F 83
+2151.6179 F 147
+2151.8674 F 232
+2152.0173 F 133
+2152.2172 F 200
+2152.2172 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
+2152.4340 F 200
+2152.6505 F 198
+2152.7174 F 67
+2152.8007 F 66
+2152.9673 F 64
+2153.1340 F 148
+2153.1596 E {"aperto":true,"come":"tasto","ferma-ms":200,"ok":true,"pagina-ms":962,"pila-ms":165,"prova":"ws-chiude-tutto","voci":0}
+2155.9556 F 255
+2155.9556 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezWorkshop n1 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
+2156.1506 F 72
+2156.2239 F 55
+2156.3339 F 65
+2156.3563 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezWorkshop n1 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,0
+2156.6066 F 250
+2156.6840 F 77
+2156.8006 F 117
+2156.9005 F 75
+2157.0010 F 100
+2157.0672 F 66
+2157.1511 F 84
+2157.2334 E {"davanti":"Workshop","errore":"-","ferma-ms":255,"ms":1527,"ok":true,"presa":true,"prova":"ws-apre"}
