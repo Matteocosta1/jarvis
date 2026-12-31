@@ -56,3 +56,16 @@
 1809.1399 E {"ok":true,"passi":["Capisco","Codice","Prova","Correggo 1 di 3","Prova","Non finita"],"presa":true,"prova":"ws-non-finita"}
 1810.6828 E {"dove":"26,383 109×26","ferma-ms":182,"ok":true,"prova":"ws-tocco","tasto":"ORBITA"}
 1814.6969 E {"dove":"257,383 109×26","ferma-ms":575,"ok":false,"prova":"ws-tocco","tasto":"ESPLOSO"}
+1818.7786 E {"dove":"141,383 109×26","ferma-ms":284,"ok":true,"prova":"ws-tocco","tasto":"FUCINA"}
+1825.7738 E {"aperta":true,"ok":true,"prova":"ws-fucina-prove"}
+1827.4079 I isola del Workshop: senza gettone
+1827.9491 E {"dove":"199,759 180×39","ferma-ms":249,"ok":true,"prova":"ws-tocco","tasto":"Correggi"}
+1843.6051 E {"ok":true,"prova":"ws-correggi"}
+1862.9436 E {"dove":"263,756 59×52","ferma-ms":148,"ok":true,"prova":"ws-tocco","tasto":"Pubblica"}
+1865.6915 E {"frase":"JARVIS: «3 prove non passano: «SCHERMO», «TOCCO» e «Somma due lotti». La metto online lo stesso, Sir?»","ok":true,"prova":"ws-pubblica-storta"}
+1867.2553 E {"dove":"12,759 180×39","ferma-ms":150,"ok":true,"prova":"ws-tocco","tasto":"No"}
+1867.2567 E {"ok":true,"prova":"ws-non-pubblicata"}
+1869.1603 E {"dove":"305,59 76×44","ferma-ms":150,"ok":true,"prova":"ws-tocco","tasto":"Torna al Workshop"}
+1870.8911 R pagina ferma dopo in cima: 0 ms, da 0 a 0 di 577
+1870.9911 I isola del Workshop: senza gettone
+1871.0137 E {"frase":"crea un sito vetrina per le tele","ms":122,"ok":true,"prova":"ws-voce","risposta":"Ci lavoro, Sir: di solito un paio di minuti. Può fare altro, Le dico io quando è pronta."}
