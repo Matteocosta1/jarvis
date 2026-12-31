@@ -1,0 +1,917 @@
+Timestamp               Ty Process[PID:TID]
+2026-12-31 21:35:18.660 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.UIKit:SceneConfiguration] Info.plist contained no UIScene configuration dictionary (looking for configuration named "Default Configuration")
+2026-12-31 21:35:18.820 E  JarvisOrologio Watch App[16748:ca39] [com.apple.Carousel:sessions] could not connect to service for it.discosizer.jarvis.watchkitapp Error Domain=com.apple.CarouselServices.SessionErrorDomain Code=14 "client is not entitled and _clientBundleID JarvisOrologio Watch App does not match requested bundleID it.discosizer.jarvis.watchkita
+2026-12-31 21:35:18.822 E  JarvisOrologio Watch App[16748:ca36] [com.apple.Carousel:sessions] existingSessionsForBundleID encountered server error Error Domain=com.apple.CarouselServices.SessionErrorDomain Code=14 "client is not entitled and _clientBundleID JarvisOrologio Watch App does not match requested bundleID it.discosizer.jarvis.watchkitapp. rejecting
+2026-12-31 21:35:18.823 E  JarvisOrologio Watch App[16748:ca31] [com.apple.Carousel:sessions] existingScheduledSessionsForBundleID encountered server error Error Domain=com.apple.CarouselServices.SessionErrorDomain Code=14 "client is not entitled and _clientBundleID JarvisOrologio Watch App does not match requested bundleID it.discosizer.jarvis.watchkitapp. 
+2026-12-31 21:35:19.756 E  JarvisOrologio Watch App[16748:ca1b] (libCoreFSCache.dylib) fopen failed for data file: errno = 2 (No such file or directory)
+2026-12-31 21:35:19.918 E  JarvisOrologio Watch App[16748:ca1b] (libCoreFSCache.dylib) fopen failed for data file: errno = 2 (No such file or directory)
+2026-12-31 21:35:20.646 E  JarvisOrologio Watch App[16748:ca33] [com.apple.audioanalytics:carc] Invalidation handler: Connection cannot be formed.
+2026-12-31 21:35:20.683 E  JarvisOrologio Watch App[16748:ca33] [com.apple.coreaudio:as_client] AVAudioSessionImpl_Simulator.mm:139   Unsupported property: SupportsInterruptionEndedAfterActivationError
+2026-12-31 21:35:20.842 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.CFBundle:plugin] AddInstanceForFactory: No factory registered for id <CFUUID 0x107a9b940> F8BB1C28-BAE8-11D6-9C31-00039315CD46
+2026-12-31 21:35:20.867 F  JarvisOrologio Watch App[16748:ca1b] [com.apple.runtime-issues:AVAudioSession Hang Risk]     AVAudioSession_iOS.mm:978   This method can lead to UI unresponsiveness if called on the main thread. Consider using the asynchronous activate/deactivate API instead for calls from the main thread.
+2026-12-31 21:35:20.883 F  JarvisOrologio Watch App[16748:ca1b] [com.apple.runtime-issues:AVAudioSession Hang Risk]     AVAudioSession_iOS.mm:978   This method can lead to UI unresponsiveness if called on the main thread. Consider using the asynchronous activate/deactivate API instead for calls from the main thread.
+2026-12-31 21:35:20.923 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreaudio:AQ]        LoudnessManager.mm:1767  ReadPListFile: unable to open stream for LoudnessManager plist
+2026-12-31 21:35:20.924 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreaudio:AQ]        LoudnessManager.mm:1268  GetHardwarePlatformKey: cannot get acoustic ID
+2026-12-31 21:35:20.924 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreaudio:AQ]        LoudnessManager.mm:1222  IsHardwareSupported: no plist loaded, returning false
+2026-12-31 21:35:20.924 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreaudio:AQ]        LoudnessManager.mm:1222  IsHardwareSupported: no plist loaded, returning false
+2026-12-31 21:35:20.941 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreaudio:AQ]        LoudnessManager.mm:1222  IsHardwareSupported: no plist loaded, returning false
+2026-12-31 21:35:20.941 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreaudio:AQ]        LoudnessManager.mm:1222  IsHardwareSupported: no plist loaded, returning false
+2026-12-31 21:35:20.951 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreaudio:AQ]        LoudnessManager.mm:1222  IsHardwareSupported: no plist loaded, returning false
+2026-12-31 21:35:20.951 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreaudio:AQ]        LoudnessManager.mm:1222  IsHardwareSupported: no plist loaded, returning false
+2026-12-31 21:35:20.951 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreaudio:AQ]        LoudnessManager.mm:1222  IsHardwareSupported: no plist loaded, returning false
+2026-12-31 21:35:20.952 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreaudio:AQ]        LoudnessManager.mm:1222  IsHardwareSupported: no plist loaded, returning false
+2026-12-31 21:35:21.004 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreanimation:API] cannot add handler to 0 from 0 - dropping
+2026-12-31 21:35:21.008 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreanimation:API] cannot add handler to 0 from 0 - dropping
+2026-12-31 21:35:21.008 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreanimation:API] cannot add handler to 0 from 0 - dropping
+2026-12-31 21:35:25.089 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.wcd:WC] WCSession has not been activated
+2026-12-31 21:35:39.225 F  JarvisOrologio Watch App[16748:ca1b] [com.apple.runtime-issues:AVAudioSession Hang Risk]            SessionCore.mm:631   This method can lead to UI unresponsiveness if called on the main thread while the audio session is active.
+2026-12-31 21:35:39.226 F  JarvisOrologio Watch App[16748:ca1b] [com.apple.runtime-issues:AVAudioSession Hang Risk]     AVAudioSession_iOS.mm:978   This method can lead to UI unresponsiveness if called on the main thread. Consider using the asynchronous activate/deactivate API instead for calls from the main thread.
+2026-12-31 21:35:39.288 E  JarvisOrologio Watch App[16748:ca37] [com.apple.coreaudio:aqme] iOSSimulatorAudioDevice-16748-0: Abandoning I/O cycle because reconfig pending
+2026-12-31 21:35:39.300 E  JarvisOrologio Watch App[16748:ca1b] (CoreAudio)      HALC_ProxySystem.cpp:175    HALC_ProxySystem::GetObjectInfo: got an error from the server, Error: 560947818 (!obj)
+2026-12-31 21:35:39.300 E  JarvisOrologio Watch App[16748:ca1b] (CoreAudio)       HALC_ShellObject.mm:276    HALC_ShellObject::HasProperty: there is no proxy object
+2026-12-31 21:35:39.300 E  JarvisOrologio Watch App[16748:ca1b] (CoreAudio) AudioHardware-mac-imp.cpp:1369   AudioObjectRemovePropertyListener: no object with given ID 112
+2026-12-31 21:35:39.307 E  JarvisOrologio Watch App[16748:ca1b] (CoreAudio) AudioHardware-mac-imp.cpp:1369   AudioObjectRemovePropertyListener: no object with given ID 112
+2026-12-31 21:35:39.308 E  JarvisOrologio Watch App[16748:ca1b] (CoreAudio) AudioHardware-mac-imp.cpp:1369   AudioObjectRemovePropertyListener: no object with given ID 112
+2026-12-31 21:35:39.308 E  JarvisOrologio Watch App[16748:ca1b] (CoreAudio) AudioHardware-mac-imp.cpp:1369   AudioObjectRemovePropertyListener: no object with given ID 112
+2026-12-31 21:35:39.308 E  JarvisOrologio Watch App[16748:ca1b] (CoreAudio) AudioHardware-mac-imp.cpp:1369   AudioObjectRemovePropertyListener: no object with given ID 112
+2026-12-31 21:35:39.422 F  JarvisOrologio Watch App[16748:ca1b] [com.apple.runtime-issues:AVAudioSession Hang Risk]     AVAudioSession_iOS.mm:978   This method can lead to UI unresponsiveness if called on the main thread. Consider using the asynchronous activate/deactivate API instead for calls from the main thread.
+2026-12-31 21:35:39.465 E  JarvisOrologio Watch App[16748:ca37] [com.apple.coreaudio:aqme] iOSSimulatorAudioDevice-16748-1: Abandoning I/O cycle because reconfig pending
+2026-12-31 21:35:39.475 E  JarvisOrologio Watch App[16748:ca37] [com.apple.coreaudio:aqme] iOSSimulatorAudioDevice-16748-1: Abandoning I/O cycle because reconfig pending
+2026-12-31 21:35:45.582 F  JarvisOrologio Watch App[16748:ca1b] [com.apple.runtime-issues:AVAudioSession Hang Risk]     AVAudioSession_iOS.mm:978   This method can lead to UI unresponsiveness if called on the main thread. Consider using the asynchronous activate/deactivate API instead for calls from the main thread.
+2026-12-31 21:35:45.620 E  JarvisOrologio Watch App[16748:cffd] [com.apple.coreaudio:aqme] iOSSimulatorAudioDevice-16748-1: Abandoning I/O cycle because reconfig pending
+2026-12-31 21:35:45.630 E  JarvisOrologio Watch App[16748:cffd] [com.apple.coreaudio:aqme] iOSSimulatorAudioDevice-16748-1: Abandoning I/O cycle because reconfig pending
+2026-12-31 21:35:47.558 F  JarvisOrologio Watch App[16748:ca1b] [com.apple.runtime-issues:AVAudioSession Hang Risk]     AVAudioSession_iOS.mm:978   This method can lead to UI unresponsiveness if called on the main thread. Consider using the asynchronous activate/deactivate API instead for calls from the main thread.
+2026-12-31 21:35:47.575 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreaudio:AQ]        LoudnessManager.mm:1222  IsHardwareSupported: no plist loaded, returning false
+2026-12-31 21:35:47.575 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreaudio:AQ]        LoudnessManager.mm:1222  IsHardwareSupported: no plist loaded, returning false
+2026-12-31 21:35:47.583 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreaudio:AQ]        LoudnessManager.mm:1222  IsHardwareSupported: no plist loaded, returning false
+2026-12-31 21:35:47.583 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreaudio:AQ]        LoudnessManager.mm:1222  IsHardwareSupported: no plist loaded, returning false
+2026-12-31 21:35:47.591 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreaudio:AQ]        LoudnessManager.mm:1222  IsHardwareSupported: no plist loaded, returning false
+2026-12-31 21:35:47.591 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreaudio:AQ]        LoudnessManager.mm:1222  IsHardwareSupported: no plist loaded, returning false
+2026-12-31 21:35:47.591 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreaudio:AQ]        LoudnessManager.mm:1222  IsHardwareSupported: no plist loaded, returning false
+2026-12-31 21:35:47.591 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreaudio:AQ]        LoudnessManager.mm:1222  IsHardwareSupported: no plist loaded, returning false
+2026-12-31 21:35:47.877 F  JarvisOrologio Watch App[16748:ca1b] [com.apple.runtime-issues:AVAudioSession Hang Risk]     AVAudioSession_iOS.mm:978   This method can lead to UI unresponsiveness if called on the main thread. Consider using the asynchronous activate/deactivate API instead for calls from the main thread.
+2026-12-31 21:35:47.897 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreaudio:AQ]        LoudnessManager.mm:1222  IsHardwareSupported: no plist loaded, returning false
+2026-12-31 21:35:47.898 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreaudio:AQ]        LoudnessManager.mm:1222  IsHardwareSupported: no plist loaded, returning false
+2026-12-31 21:35:47.922 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreaudio:AQ]        LoudnessManager.mm:1222  IsHardwareSupported: no plist loaded, returning false
+2026-12-31 21:35:47.922 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreaudio:AQ]        LoudnessManager.mm:1222  IsHardwareSupported: no plist loaded, returning false
+2026-12-31 21:35:47.937 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreaudio:AQ]        LoudnessManager.mm:1222  IsHardwareSupported: no plist loaded, returning false
+2026-12-31 21:35:47.937 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreaudio:AQ]        LoudnessManager.mm:1222  IsHardwareSupported: no plist loaded, returning false
+2026-12-31 21:35:47.938 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreaudio:AQ]        LoudnessManager.mm:1222  IsHardwareSupported: no plist loaded, returning false
+2026-12-31 21:35:47.939 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreaudio:AQ]        LoudnessManager.mm:1222  IsHardwareSupported: no plist loaded, returning false
+2026-12-31 21:35:48.040 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreanimation:API] cannot add handler to 0 from 0 - dropping
+2026-12-31 21:35:48.040 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreanimation:API] cannot add handler to 0 from 0 - dropping
+2026-12-31 21:35:48.054 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreanimation:API] cannot add handler to 0 from 0 - dropping
+2026-12-31 21:35:48.054 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreanimation:API] cannot add handler to 0 from 0 - dropping
+2026-12-31 21:35:48.513 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreanimation:API] cannot add handler to 0 from 0 - dropping
+2026-12-31 21:35:48.513 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreanimation:API] cannot add handler to 0 from 0 - dropping
+2026-12-31 21:35:48.568 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreanimation:API] cannot add handler to 0 from 0 - dropping
+2026-12-31 21:35:48.569 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreanimation:API] cannot add handler to 0 from 0 - dropping
+2026-12-31 21:35:48.935 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreanimation:API] cannot add handler to 0 from 0 - dropping
+2026-12-31 21:35:48.935 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreanimation:API] cannot add handler to 0 from 0 - dropping
+2026-12-31 21:35:53.556 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreanimation:API] cannot add handler to 0 from 0 - dropping
+2026-12-31 21:35:53.557 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreanimation:API] cannot add handler to 0 from 0 - dropping
+2026-12-31 21:35:53.562 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreanimation:API] cannot add handler to 0 from 0 - dropping
+2026-12-31 21:35:53.562 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreanimation:API] cannot add handler to 0 from 0 - dropping
+2026-12-31 21:35:54.020 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreanimation:API] cannot add handler to 0 from 0 - dropping
+2026-12-31 21:35:54.021 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreanimation:API] cannot add handler to 0 from 0 - dropping
+2026-12-31 21:35:54.023 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreanimation:API] cannot add handler to 0 from 0 - dropping
+2026-12-31 21:35:54.023 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreanimation:API] cannot add handler to 0 from 0 - dropping
+2026-12-31 21:35:54.023 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreanimation:API] cannot add handler to 0 from 0 - dropping
+2026-12-31 21:35:54.038 F  JarvisOrologio Watch App[16748:ca1b] [com.apple.runtime-issues:AVAudioSession Hang Risk]            SessionCore.mm:631   This method can lead to UI unresponsiveness if called on the main thread while the audio session is active.
+2026-12-31 21:35:54.039 F  JarvisOrologio Watch App[16748:ca1b] [com.apple.runtime-issues:AVAudioSession Hang Risk]     AVAudioSession_iOS.mm:978   This method can lead to UI unresponsiveness if called on the main thread. Consider using the asynchronous activate/deactivate API instead for calls from the main thread.
+2026-12-31 21:35:54.040 F  JarvisOrologio Watch App[16748:ca1b] [com.apple.runtime-issues:AVAudioSession Hang Risk]     AVAudioSession_iOS.mm:978   This method can lead to UI unresponsiveness if called on the main thread. Consider using the asynchronous activate/deactivate API instead for calls from the main thread.
+2026-12-31 21:35:54.057 E  JarvisOrologio Watch App[16748:ca37] [com.apple.coreaudio:aqme] iOSSimulatorAudioDevice-16748-1: Abandoning I/O cycle because reconfig pending
+2026-12-31 21:35:54.070 E  JarvisOrologio Watch App[16748:cffd] [com.apple.coreaudio:aqme] iOSSimulatorAudioDevice-16748-1: Abandoning I/O cycle because reconfig pending
+2026-12-31 21:35:54.082 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreanimation:API] cannot add handler to 0 from 0 - dropping
+2026-12-31 21:35:54.082 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreanimation:API] cannot add handler to 0 from 0 - dropping
+2026-12-31 21:35:54.781 F  JarvisOrologio Watch App[16748:ca1b] [com.apple.runtime-issues:AVAudioSession Hang Risk]     AVAudioSession_iOS.mm:978   This method can lead to UI unresponsiveness if called on the main thread. Consider using the asynchronous activate/deactivate API instead for calls from the main thread.
+2026-12-31 21:35:54.798 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreaudio:AQ]        LoudnessManager.mm:1222  IsHardwareSupported: no plist loaded, returning false
+2026-12-31 21:35:54.798 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreaudio:AQ]        LoudnessManager.mm:1222  IsHardwareSupported: no plist loaded, returning false
+2026-12-31 21:35:54.815 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreaudio:AQ]        LoudnessManager.mm:1222  IsHardwareSupported: no plist loaded, returning false
+2026-12-31 21:35:54.815 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreaudio:AQ]        LoudnessManager.mm:1222  IsHardwareSupported: no plist loaded, returning false
+2026-12-31 21:35:54.828 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreaudio:AQ]        LoudnessManager.mm:1222  IsHardwareSupported: no plist loaded, returning false
+2026-12-31 21:35:54.828 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreaudio:AQ]        LoudnessManager.mm:1222  IsHardwareSupported: no plist loaded, returning false
+2026-12-31 21:35:54.828 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreaudio:AQ]        LoudnessManager.mm:1222  IsHardwareSupported: no plist loaded, returning false
+2026-12-31 21:35:54.828 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreaudio:AQ]        LoudnessManager.mm:1222  IsHardwareSupported: no plist loaded, returning false
+2026-12-31 21:35:54.959 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreanimation:API] cannot add handler to 0 from 0 - dropping
+2026-12-31 21:35:54.960 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreanimation:API] cannot add handler to 0 from 0 - dropping
+2026-12-31 21:35:54.964 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreanimation:API] cannot add handler to 0 from 0 - dropping
+2026-12-31 21:35:54.964 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreanimation:API] cannot add handler to 0 from 0 - dropping
+2026-12-31 21:35:55.030 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreanimation:API] cannot add handler to 0 from 0 - dropping
+2026-12-31 21:35:55.031 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreanimation:API] cannot add handler to 0 from 0 - dropping
+2026-12-31 21:35:55.152 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreanimation:API] cannot add handler to 0 from 0 - dropping
+2026-12-31 21:35:55.152 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreanimation:API] cannot add handler to 0 from 0 - dropping
+2026-12-31 21:35:55.158 F  JarvisOrologio Watch App[16748:ca1b] [com.apple.runtime-issues:AVAudioSession Hang Risk]     AVAudioSession_iOS.mm:978   This method can lead to UI unresponsiveness if called on the main thread. Consider using the asynchronous activate/deactivate API instead for calls from the main thread.
+2026-12-31 21:35:55.182 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreaudio:AQ]        LoudnessManager.mm:1222  IsHardwareSupported: no plist loaded, returning false
+2026-12-31 21:35:55.182 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreaudio:AQ]        LoudnessManager.mm:1222  IsHardwareSupported: no plist loaded, returning false
+2026-12-31 21:35:55.204 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreaudio:AQ]        LoudnessManager.mm:1222  IsHardwareSupported: no plist loaded, returning false
+2026-12-31 21:35:55.204 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreaudio:AQ]        LoudnessManager.mm:1222  IsHardwareSupported: no plist loaded, returning false
+2026-12-31 21:35:55.222 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreaudio:AQ]        LoudnessManager.mm:1222  IsHardwareSupported: no plist loaded, returning false
+2026-12-31 21:35:55.222 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreaudio:AQ]        LoudnessManager.mm:1222  IsHardwareSupported: no plist loaded, returning false
+2026-12-31 21:35:55.222 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreaudio:AQ]        LoudnessManager.mm:1222  IsHardwareSupported: no plist loaded, returning false
+2026-12-31 21:35:55.222 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreaudio:AQ]        LoudnessManager.mm:1222  IsHardwareSupported: no plist loaded, returning false
+2026-12-31 21:35:55.442 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreanimation:API] cannot add handler to 0 from 0 - dropping
+2026-12-31 21:35:55.443 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreanimation:API] cannot add handler to 0 from 0 - dropping
+2026-12-31 21:35:55.444 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreanimation:API] cannot add handler to 0 from 0 - dropping
+2026-12-31 21:35:55.444 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreanimation:API] cannot add handler to 0 from 0 - dropping
+2026-12-31 21:35:55.444 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreanimation:API] cannot add handler to 0 from 0 - dropping
+2026-12-31 21:35:55.836 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreanimation:API] cannot add handler to 0 from 0 - dropping
+2026-12-31 21:35:55.836 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreanimation:API] cannot add handler to 0 from 0 - dropping
+2026-12-31 21:35:59.178 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreanimation:API] cannot add handler to 0 from 0 - dropping
+2026-12-31 21:35:59.178 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreanimation:API] cannot add handler to 0 from 0 - dropping
+2026-12-31 21:35:59.191 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreanimation:API] cannot add handler to 0 from 0 - dropping
+2026-12-31 21:35:59.191 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreanimation:API] cannot add handler to 0 from 0 - dropping
+2026-12-31 21:35:59.580 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreanimation:API] cannot add handler to 0 from 0 - dropping
+2026-12-31 21:35:59.580 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreanimation:API] cannot add handler to 0 from 0 - dropping
+2026-12-31 21:35:59.581 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreanimation:API] cannot add handler to 0 from 0 - dropping
+2026-12-31 21:35:59.581 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreanimation:API] cannot add handler to 0 from 0 - dropping
+2026-12-31 21:35:59.581 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreanimation:API] cannot add handler to 0 from 0 - dropping
+2026-12-31 21:35:59.605 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreanimation:API] cannot add handler to 0 from 0 - dropping
+2026-12-31 21:35:59.605 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreanimation:API] cannot add handler to 0 from 0 - dropping
+2026-12-31 21:35:59.656 F  JarvisOrologio Watch App[16748:ca1b] [com.apple.runtime-issues:AVAudioSession Hang Risk]            SessionCore.mm:631   This method can lead to UI unresponsiveness if called on the main thread while the audio session is active.
+2026-12-31 21:35:59.657 F  JarvisOrologio Watch App[16748:ca1b] [com.apple.runtime-issues:AVAudioSession Hang Risk]     AVAudioSession_iOS.mm:978   This method can lead to UI unresponsiveness if called on the main thread. Consider using the asynchronous activate/deactivate API instead for calls from the main thread.
+2026-12-31 21:35:59.657 F  JarvisOrologio Watch App[16748:ca1b] [com.apple.runtime-issues:AVAudioSession Hang Risk]     AVAudioSession_iOS.mm:978   This method can lead to UI unresponsiveness if called on the main thread. Consider using the asynchronous activate/deactivate API instead for calls from the main thread.
+2026-12-31 21:35:59.678 E  JarvisOrologio Watch App[16748:ca31] [com.apple.coreaudio:aqme] iOSSimulatorAudioDevice-16748-1: Abandoning I/O cycle because reconfig pending
+2026-12-31 21:36:00.479 F  JarvisOrologio Watch App[16748:ca1b] [com.apple.runtime-issues:AVAudioSession Hang Risk]     AVAudioSession_iOS.mm:978   This method can lead to UI unresponsiveness if called on the main thread. Consider using the asynchronous activate/deactivate API instead for calls from the main thread.
+2026-12-31 21:36:00.495 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreaudio:AQ]        LoudnessManager.mm:1222  IsHardwareSupported: no plist loaded, returning false
+2026-12-31 21:36:00.495 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreaudio:AQ]        LoudnessManager.mm:1222  IsHardwareSupported: no plist loaded, returning false
+2026-12-31 21:36:00.507 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreaudio:AQ]        LoudnessManager.mm:1222  IsHardwareSupported: no plist loaded, returning false
+2026-12-31 21:36:00.507 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreaudio:AQ]        LoudnessManager.mm:1222  IsHardwareSupported: no plist loaded, returning false
+2026-12-31 21:36:00.524 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreaudio:AQ]        LoudnessManager.mm:1222  IsHardwareSupported: no plist loaded, returning false
+2026-12-31 21:36:00.524 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreaudio:AQ]        LoudnessManager.mm:1222  IsHardwareSupported: no plist loaded, returning false
+2026-12-31 21:36:00.524 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreaudio:AQ]        LoudnessManager.mm:1222  IsHardwareSupported: no plist loaded, returning false
+2026-12-31 21:36:00.525 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreaudio:AQ]        LoudnessManager.mm:1222  IsHardwareSupported: no plist loaded, returning false
+2026-12-31 21:36:00.673 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreanimation:API] cannot add handler to 0 from 0 - dropping
+2026-12-31 21:36:00.673 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreanimation:API] cannot add handler to 0 from 0 - dropping
+2026-12-31 21:36:00.689 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreanimation:API] cannot add handler to 0 from 0 - dropping
+2026-12-31 21:36:00.689 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreanimation:API] cannot add handler to 0 from 0 - dropping
+2026-12-31 21:36:00.771 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreanimation:API] cannot add handler to 0 from 0 - dropping
+2026-12-31 21:36:00.771 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreanimation:API] cannot add handler to 0 from 0 - dropping
+2026-12-31 21:36:00.775 F  JarvisOrologio Watch App[16748:ca1b] [com.apple.runtime-issues:AVAudioSession Hang Risk]     AVAudioSession_iOS.mm:978   This method can lead to UI unresponsiveness if called on the main thread. Consider using the asynchronous activate/deactivate API instead for calls from the main thread.
+2026-12-31 21:36:00.791 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreaudio:AQ]        LoudnessManager.mm:1222  IsHardwareSupported: no plist loaded, returning false
+2026-12-31 21:36:00.791 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreaudio:AQ]        LoudnessManager.mm:1222  IsHardwareSupported: no plist loaded, returning false
+2026-12-31 21:36:00.800 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreaudio:AQ]        LoudnessManager.mm:1222  IsHardwareSupported: no plist loaded, returning false
+2026-12-31 21:36:00.801 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreaudio:AQ]        LoudnessManager.mm:1222  IsHardwareSupported: no plist loaded, returning false
+2026-12-31 21:36:00.817 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreaudio:AQ]        LoudnessManager.mm:1222  IsHardwareSupported: no plist loaded, returning false
+2026-12-31 21:36:00.817 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreaudio:AQ]        LoudnessManager.mm:1222  IsHardwareSupported: no plist loaded, returning false
+2026-12-31 21:36:00.818 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreaudio:AQ]        LoudnessManager.mm:1222  IsHardwareSupported: no plist loaded, returning false
+2026-12-31 21:36:00.818 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreaudio:AQ]        LoudnessManager.mm:1222  IsHardwareSupported: no plist loaded, returning false
+2026-12-31 21:36:00.876 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreanimation:API] cannot add handler to 0 from 0 - dropping
+2026-12-31 21:36:00.876 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreanimation:API] cannot add handler to 0 from 0 - dropping
+2026-12-31 21:36:00.904 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreanimation:API] cannot add handler to 0 from 0 - dropping
+2026-12-31 21:36:00.904 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreanimation:API] cannot add handler to 0 from 0 - dropping
+2026-12-31 21:36:01.020 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreanimation:API] cannot add handler to 0 from 0 - dropping
+2026-12-31 21:36:01.020 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreanimation:API] cannot add handler to 0 from 0 - dropping
+2026-12-31 21:36:01.057 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreanimation:API] cannot add handler to 0 from 0 - dropping
+2026-12-31 21:36:01.057 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreanimation:API] cannot add handler to 0 from 0 - dropping
+2026-12-31 21:36:01.142 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreanimation:API] cannot add handler to 0 from 0 - dropping
+2026-12-31 21:36:01.142 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreanimation:API] cannot add handler to 0 from 0 - dropping
+2026-12-31 21:36:01.144 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreanimation:API] cannot add handler to 0 from 0 - dropping
+2026-12-31 21:36:01.144 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreanimation:API] cannot add handler to 0 from 0 - dropping
+2026-12-31 21:36:01.144 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreanimation:API] cannot add handler to 0 from 0 - dropping
+2026-12-31 21:36:01.536 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreanimation:API] cannot add handler to 0 from 0 - dropping
+2026-12-31 21:36:01.536 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreanimation:API] cannot add handler to 0 from 0 - dropping
+2026-12-31 21:36:04.225 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreanimation:API] cannot add handler to 0 from 0 - dropping
+2026-12-31 21:36:04.225 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreanimation:API] cannot add handler to 0 from 0 - dropping
+2026-12-31 21:36:04.230 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreanimation:API] cannot add handler to 0 from 0 - dropping
+2026-12-31 21:36:04.230 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreanimation:API] cannot add handler to 0 from 0 - dropping
+2026-12-31 21:36:04.664 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreanimation:API] cannot add handler to 0 from 0 - dropping
+2026-12-31 21:36:04.665 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreanimation:API] cannot add handler to 0 from 0 - dropping
+2026-12-31 21:36:04.666 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreanimation:API] cannot add handler to 0 from 0 - dropping
+2026-12-31 21:36:04.666 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreanimation:API] cannot add handler to 0 from 0 - dropping
+2026-12-31 21:36:04.666 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreanimation:API] cannot add handler to 0 from 0 - dropping
+2026-12-31 21:36:04.689 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreanimation:API] cannot add handler to 0 from 0 - dropping
+2026-12-31 21:36:04.689 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreanimation:API] cannot add handler to 0 from 0 - dropping
+2026-12-31 21:36:04.732 F  JarvisOrologio Watch App[16748:ca1b] [com.apple.runtime-issues:AVAudioSession Hang Risk]            SessionCore.mm:631   This method can lead to UI unresponsiveness if called on the main thread while the audio session is active.
+2026-12-31 21:36:04.733 F  JarvisOrologio Watch App[16748:ca1b] [com.apple.runtime-issues:AVAudioSession Hang Risk]     AVAudioSession_iOS.mm:978   This method can lead to UI unresponsiveness if called on the main thread. Consider using the asynchronous activate/deactivate API instead for calls from the main thread.
+2026-12-31 21:36:04.733 F  JarvisOrologio Watch App[16748:ca1b] [com.apple.runtime-issues:AVAudioSession Hang Risk]     AVAudioSession_iOS.mm:978   This method can lead to UI unresponsiveness if called on the main thread. Consider using the asynchronous activate/deactivate API instead for calls from the main thread.
+2026-12-31 21:36:04.766 E  JarvisOrologio Watch App[16748:ca37] [com.apple.coreaudio:aqme] iOSSimulatorAudioDevice-16748-1: Abandoning I/O cycle because reconfig pending
+2026-12-31 21:36:04.777 E  JarvisOrologio Watch App[16748:ca37] [com.apple.coreaudio:aqme] iOSSimulatorAudioDevice-16748-1: Abandoning I/O cycle because reconfig pending
+2026-12-31 21:36:05.545 F  JarvisOrologio Watch App[16748:ca1b] [com.apple.runtime-issues:AVAudioSession Hang Risk]     AVAudioSession_iOS.mm:978   This method can lead to UI unresponsiveness if called on the main thread. Consider using the asynchronous activate/deactivate API instead for calls from the main thread.
+2026-12-31 21:36:05.564 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreaudio:AQ]        LoudnessManager.mm:1222  IsHardwareSupported: no plist loaded, returning false
+2026-12-31 21:36:05.564 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreaudio:AQ]        LoudnessManager.mm:1222  IsHardwareSupported: no plist loaded, returning false
+2026-12-31 21:36:05.584 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreaudio:AQ]        LoudnessManager.mm:1222  IsHardwareSupported: no plist loaded, returning false
+2026-12-31 21:36:05.584 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreaudio:AQ]        LoudnessManager.mm:1222  IsHardwareSupported: no plist loaded, returning false
+2026-12-31 21:36:05.600 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreaudio:AQ]        LoudnessManager.mm:1222  IsHardwareSupported: no plist loaded, returning false
+2026-12-31 21:36:05.600 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreaudio:AQ]        LoudnessManager.mm:1222  IsHardwareSupported: no plist loaded, returning false
+2026-12-31 21:36:05.601 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreaudio:AQ]        LoudnessManager.mm:1222  IsHardwareSupported: no plist loaded, returning false
+2026-12-31 21:36:05.601 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreaudio:AQ]        LoudnessManager.mm:1222  IsHardwareSupported: no plist loaded, returning false
+2026-12-31 21:36:05.729 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreanimation:API] cannot add handler to 0 from 0 - dropping
+2026-12-31 21:36:05.729 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreanimation:API] cannot add handler to 0 from 0 - dropping
+2026-12-31 21:36:05.750 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreanimation:API] cannot add handler to 0 from 0 - dropping
+2026-12-31 21:36:05.750 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreanimation:API] cannot add handler to 0 from 0 - dropping
+2026-12-31 21:36:05.838 F  JarvisOrologio Watch App[16748:ca1b] [com.apple.runtime-issues:AVAudioSession Hang Risk]     AVAudioSession_iOS.mm:978   This method can lead to UI unresponsiveness if called on the main thread. Consider using the asynchronous activate/deactivate API instead for calls from the main thread.
+2026-12-31 21:36:05.861 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreaudio:AQ]        LoudnessManager.mm:1222  IsHardwareSupported: no plist loaded, returning false
+2026-12-31 21:36:05.861 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreaudio:AQ]        LoudnessManager.mm:1222  IsHardwareSupported: no plist loaded, returning false
+2026-12-31 21:36:05.879 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreaudio:AQ]        LoudnessManager.mm:1222  IsHardwareSupported: no plist loaded, returning false
+2026-12-31 21:36:05.879 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreaudio:AQ]        LoudnessManager.mm:1222  IsHardwareSupported: no plist loaded, returning false
+2026-12-31 21:36:05.890 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreaudio:AQ]        LoudnessManager.mm:1222  IsHardwareSupported: no plist loaded, returning false
+2026-12-31 21:36:05.890 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreaudio:AQ]        LoudnessManager.mm:1222  IsHardwareSupported: no plist loaded, returning false
+2026-12-31 21:36:05.891 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreaudio:AQ]        LoudnessManager.mm:1222  IsHardwareSupported: no plist loaded, returning false
+2026-12-31 21:36:05.891 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreaudio:AQ]        LoudnessManager.mm:1222  IsHardwareSupported: no plist loaded, returning false
+2026-12-31 21:36:06.129 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreanimation:API] cannot add handler to 0 from 0 - dropping
+2026-12-31 21:36:06.129 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreanimation:API] cannot add handler to 0 from 0 - dropping
+2026-12-31 21:36:06.130 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreanimation:API] cannot add handler to 0 from 0 - dropping
+2026-12-31 21:36:06.131 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreanimation:API] cannot add handler to 0 from 0 - dropping
+2026-12-31 21:36:06.131 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreanimation:API] cannot add handler to 0 from 0 - dropping
+2026-12-31 21:36:06.553 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreanimation:API] cannot add handler to 0 from 0 - dropping
+2026-12-31 21:36:06.553 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreanimation:API] cannot add handler to 0 from 0 - dropping
+2026-12-31 21:36:08.789 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreanimation:API] cannot add handler to 0 from 0 - dropping
+2026-12-31 21:36:08.790 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreanimation:API] cannot add handler to 0 from 0 - dropping
+2026-12-31 21:36:08.794 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreanimation:API] cannot add handler to 0 from 0 - dropping
+2026-12-31 21:36:08.794 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreanimation:API] cannot add handler to 0 from 0 - dropping
+2026-12-31 21:36:09.229 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreanimation:API] cannot add handler to 0 from 0 - dropping
+2026-12-31 21:36:09.230 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreanimation:API] cannot add handler to 0 from 0 - dropping
+2026-12-31 21:36:09.231 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreanimation:API] cannot add handler to 0 from 0 - dropping
+2026-12-31 21:36:09.231 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreanimation:API] cannot add handler to 0 from 0 - dropping
+2026-12-31 21:36:09.231 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreanimation:API] cannot add handler to 0 from 0 - dropping
+2026-12-31 21:36:09.241 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreanimation:API] cannot add handler to 0 from 0 - dropping
+2026-12-31 21:36:09.241 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreanimation:API] cannot add handler to 0 from 0 - dropping
+2026-12-31 21:36:09.263 F  JarvisOrologio Watch App[16748:ca1b] [com.apple.runtime-issues:AVAudioSession Hang Risk]            SessionCore.mm:631   This method can lead to UI unresponsiveness if called on the main thread while the audio session is active.
+2026-12-31 21:36:09.263 F  JarvisOrologio Watch App[16748:ca1b] [com.apple.runtime-issues:AVAudioSession Hang Risk]     AVAudioSession_iOS.mm:978   This method can lead to UI unresponsiveness if called on the main thread. Consider using the asynchronous activate/deactivate API instead for calls from the main thread.
+2026-12-31 21:36:09.265 F  JarvisOrologio Watch App[16748:ca1b] [com.apple.runtime-issues:AVAudioSession Hang Risk]     AVAudioSession_iOS.mm:978   This method can lead to UI unresponsiveness if called on the main thread. Consider using the asynchronous activate/deactivate API instead for calls from the main thread.
+2026-12-31 21:36:09.289 E  JarvisOrologio Watch App[16748:cffe] [com.apple.coreaudio:aqme] iOSSimulatorAudioDevice-16748-1: Abandoning I/O cycle because reconfig pending
+2026-12-31 21:36:09.299 E  JarvisOrologio Watch App[16748:cffe] [com.apple.coreaudio:aqme] iOSSimulatorAudioDevice-16748-1: Abandoning I/O cycle because reconfig pending
+2026-12-31 21:36:10.061 F  JarvisOrologio Watch App[16748:ca1b] [com.apple.runtime-issues:AVAudioSession Hang Risk]     AVAudioSession_iOS.mm:978   This method can lead to UI unresponsiveness if called on the main thread. Consider using the asynchronous activate/deactivate API instead for calls from the main thread.
+2026-12-31 21:36:10.077 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreaudio:AQ]        LoudnessManager.mm:1222  IsHardwareSupported: no plist loaded, returning false
+2026-12-31 21:36:10.077 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreaudio:AQ]        LoudnessManager.mm:1222  IsHardwareSupported: no plist loaded, returning false
+2026-12-31 21:36:10.086 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreaudio:AQ]        LoudnessManager.mm:1222  IsHardwareSupported: no plist loaded, returning false
+2026-12-31 21:36:10.086 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreaudio:AQ]        LoudnessManager.mm:1222  IsHardwareSupported: no plist loaded, returning false
+2026-12-31 21:36:10.094 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreaudio:AQ]        LoudnessManager.mm:1222  IsHardwareSupported: no plist loaded, returning false
+2026-12-31 21:36:10.094 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreaudio:AQ]        LoudnessManager.mm:1222  IsHardwareSupported: no plist loaded, returning false
+2026-12-31 21:36:10.094 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreaudio:AQ]        LoudnessManager.mm:1222  IsHardwareSupported: no plist loaded, returning false
+2026-12-31 21:36:10.094 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreaudio:AQ]        LoudnessManager.mm:1222  IsHardwareSupported: no plist loaded, returning false
+2026-12-31 21:36:10.211 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreanimation:API] cannot add handler to 0 from 0 - dropping
+2026-12-31 21:36:10.211 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreanimation:API] cannot add handler to 0 from 0 - dropping
+2026-12-31 21:36:10.214 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreanimation:API] cannot add handler to 0 from 0 - dropping
+2026-12-31 21:36:10.214 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreanimation:API] cannot add handler to 0 from 0 - dropping
+2026-12-31 21:36:10.370 F  JarvisOrologio Watch App[16748:ca1b] [com.apple.runtime-issues:AVAudioSession Hang Risk]     AVAudioSession_iOS.mm:978   This method can lead to UI unresponsiveness if called on the main thread. Consider using the asynchronous activate/deactivate API instead for calls from the main thread.
+2026-12-31 21:36:10.388 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreaudio:AQ]        LoudnessManager.mm:1222  IsHardwareSupported: no plist loaded, returning false
+2026-12-31 21:36:10.388 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreaudio:AQ]        LoudnessManager.mm:1222  IsHardwareSupported: no plist loaded, returning false
+2026-12-31 21:36:10.396 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreaudio:AQ]        LoudnessManager.mm:1222  IsHardwareSupported: no plist loaded, returning false
+2026-12-31 21:36:10.396 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreaudio:AQ]        LoudnessManager.mm:1222  IsHardwareSupported: no plist loaded, returning false
+2026-12-31 21:36:10.406 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreaudio:AQ]        LoudnessManager.mm:1222  IsHardwareSupported: no plist loaded, returning false
+2026-12-31 21:36:10.406 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreaudio:AQ]        LoudnessManager.mm:1222  IsHardwareSupported: no plist loaded, returning false
+2026-12-31 21:36:10.406 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreaudio:AQ]        LoudnessManager.mm:1222  IsHardwareSupported: no plist loaded, returning false
+2026-12-31 21:36:10.406 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreaudio:AQ]        LoudnessManager.mm:1222  IsHardwareSupported: no plist loaded, returning false
+2026-12-31 21:36:10.620 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreanimation:API] cannot add handler to 0 from 0 - dropping
+2026-12-31 21:36:10.620 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreanimation:API] cannot add handler to 0 from 0 - dropping
+2026-12-31 21:36:10.621 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreanimation:API] cannot add handler to 0 from 0 - dropping
+2026-12-31 21:36:10.621 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreanimation:API] cannot add handler to 0 from 0 - dropping
+2026-12-31 21:36:10.621 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreanimation:API] cannot add handler to 0 from 0 - dropping
+2026-12-31 21:36:11.036 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreanimation:API] cannot add handler to 0 from 0 - dropping
+2026-12-31 21:36:11.036 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreanimation:API] cannot add handler to 0 from 0 - dropping
+2026-12-31 21:36:15.724 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreanimation:API] cannot add handler to 0 from 0 - dropping
+2026-12-31 21:36:15.724 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreanimation:API] cannot add handler to 0 from 0 - dropping
+2026-12-31 21:36:15.730 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreanimation:API] cannot add handler to 0 from 0 - dropping
+2026-12-31 21:36:15.730 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreanimation:API] cannot add handler to 0 from 0 - dropping
+2026-12-31 21:36:16.173 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreanimation:API] cannot add handler to 0 from 0 - dropping
+2026-12-31 21:36:16.174 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreanimation:API] cannot add handler to 0 from 0 - dropping
+2026-12-31 21:36:16.175 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreanimation:API] cannot add handler to 0 from 0 - dropping
+2026-12-31 21:36:16.175 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreanimation:API] cannot add handler to 0 from 0 - dropping
+2026-12-31 21:36:16.175 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreanimation:API] cannot add handler to 0 from 0 - dropping
+2026-12-31 21:36:16.186 F  JarvisOrologio Watch App[16748:ca1b] [com.apple.runtime-issues:AVAudioSession Hang Risk]            SessionCore.mm:631   This method can lead to UI unresponsiveness if called on the main thread while the audio session is active.
+2026-12-31 21:36:16.188 F  JarvisOrologio Watch App[16748:ca1b] [com.apple.runtime-issues:AVAudioSession Hang Risk]     AVAudioSession_iOS.mm:978   This method can lead to UI unresponsiveness if called on the main thread. Consider using the asynchronous activate/deactivate API instead for calls from the main thread.
+2026-12-31 21:36:16.188 F  JarvisOrologio Watch App[16748:ca1b] [com.apple.runtime-issues:AVAudioSession Hang Risk]     AVAudioSession_iOS.mm:978   This method can lead to UI unresponsiveness if called on the main thread. Consider using the asynchronous activate/deactivate API instead for calls from the main thread.
+2026-12-31 21:36:16.211 E  JarvisOrologio Watch App[16748:cffe] [com.apple.coreaudio:aqme] iOSSimulatorAudioDevice-16748-1: Abandoning I/O cycle because reconfig pending
+2026-12-31 21:36:16.222 E  JarvisOrologio Watch App[16748:ca35] [com.apple.coreaudio:aqme] iOSSimulatorAudioDevice-16748-1: Abandoning I/O cycle because reconfig pending
+2026-12-31 21:36:16.239 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreanimation:API] cannot add handler to 0 from 0 - dropping
+2026-12-31 21:36:16.239 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreanimation:API] cannot add handler to 0 from 0 - dropping
+2026-12-31 21:36:16.972 F  JarvisOrologio Watch App[16748:ca1b] [com.apple.runtime-issues:AVAudioSession Hang Risk]     AVAudioSession_iOS.mm:978   This method can lead to UI unresponsiveness if called on the main thread. Consider using the asynchronous activate/deactivate API instead for calls from the main thread.
+2026-12-31 21:36:16.991 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreaudio:AQ]        LoudnessManager.mm:1222  IsHardwareSupported: no plist loaded, returning false
+2026-12-31 21:36:16.991 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreaudio:AQ]        LoudnessManager.mm:1222  IsHardwareSupported: no plist loaded, returning false
+2026-12-31 21:36:17.005 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreaudio:AQ]        LoudnessManager.mm:1222  IsHardwareSupported: no plist loaded, returning false
+2026-12-31 21:36:17.005 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreaudio:AQ]        LoudnessManager.mm:1222  IsHardwareSupported: no plist loaded, returning false
+2026-12-31 21:36:17.015 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreaudio:AQ]        LoudnessManager.mm:1222  IsHardwareSupported: no plist loaded, returning false
+2026-12-31 21:36:17.015 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreaudio:AQ]        LoudnessManager.mm:1222  IsHardwareSupported: no plist loaded, returning false
+2026-12-31 21:36:17.015 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreaudio:AQ]        LoudnessManager.mm:1222  IsHardwareSupported: no plist loaded, returning false
+2026-12-31 21:36:17.015 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreaudio:AQ]        LoudnessManager.mm:1222  IsHardwareSupported: no plist loaded, returning false
+2026-12-31 21:36:17.129 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreanimation:API] cannot add handler to 0 from 0 - dropping
+2026-12-31 21:36:17.129 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreanimation:API] cannot add handler to 0 from 0 - dropping
+2026-12-31 21:36:17.148 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreanimation:API] cannot add handler to 0 from 0 - dropping
+2026-12-31 21:36:17.149 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreanimation:API] cannot add handler to 0 from 0 - dropping
+2026-12-31 21:36:17.263 F  JarvisOrologio Watch App[16748:ca1b] [com.apple.runtime-issues:AVAudioSession Hang Risk]     AVAudioSession_iOS.mm:978   This method can lead to UI unresponsiveness if called on the main thread. Consider using the asynchronous activate/deactivate API instead for calls from the main thread.
+2026-12-31 21:36:17.286 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreaudio:AQ]        LoudnessManager.mm:1222  IsHardwareSupported: no plist loaded, returning false
+2026-12-31 21:36:17.286 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreaudio:AQ]        LoudnessManager.mm:1222  IsHardwareSupported: no plist loaded, returning false
+2026-12-31 21:36:17.301 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreaudio:AQ]        LoudnessManager.mm:1222  IsHardwareSupported: no plist loaded, returning false
+2026-12-31 21:36:17.301 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreaudio:AQ]        LoudnessManager.mm:1222  IsHardwareSupported: no plist loaded, returning false
+2026-12-31 21:36:17.311 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreaudio:AQ]        LoudnessManager.mm:1222  IsHardwareSupported: no plist loaded, returning false
+2026-12-31 21:36:17.311 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreaudio:AQ]        LoudnessManager.mm:1222  IsHardwareSupported: no plist loaded, returning false
+2026-12-31 21:36:17.311 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreaudio:AQ]        LoudnessManager.mm:1222  IsHardwareSupported: no plist loaded, returning false
+2026-12-31 21:36:17.311 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreaudio:AQ]        LoudnessManager.mm:1222  IsHardwareSupported: no plist loaded, returning false
+2026-12-31 21:36:17.547 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreanimation:API] cannot add handler to 0 from 0 - dropping
+2026-12-31 21:36:17.547 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreanimation:API] cannot add handler to 0 from 0 - dropping
+2026-12-31 21:36:17.548 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreanimation:API] cannot add handler to 0 from 0 - dropping
+2026-12-31 21:36:17.548 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreanimation:API] cannot add handler to 0 from 0 - dropping
+2026-12-31 21:36:17.548 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreanimation:API] cannot add handler to 0 from 0 - dropping
+2026-12-31 21:36:17.953 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreanimation:API] cannot add handler to 0 from 0 - dropping
+2026-12-31 21:36:17.953 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreanimation:API] cannot add handler to 0 from 0 - dropping
+2026-12-31 21:36:20.464 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreanimation:API] cannot add handler to 0 from 0 - dropping
+2026-12-31 21:36:20.464 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreanimation:API] cannot add handler to 0 from 0 - dropping
+2026-12-31 21:36:20.469 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreanimation:API] cannot add handler to 0 from 0 - dropping
+2026-12-31 21:36:20.469 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreanimation:API] cannot add handler to 0 from 0 - dropping
+2026-12-31 21:36:20.889 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreanimation:API] cannot add handler to 0 from 0 - dropping
+2026-12-31 21:36:20.889 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreanimation:API] cannot add handler to 0 from 0 - dropping
+2026-12-31 21:36:20.890 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreanimation:API] cannot add handler to 0 from 0 - dropping
+2026-12-31 21:36:20.890 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreanimation:API] cannot add handler to 0 from 0 - dropping
+2026-12-31 21:36:20.890 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreanimation:API] cannot add handler to 0 from 0 - dropping
+2026-12-31 21:36:20.907 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreanimation:API] cannot add handler to 0 from 0 - dropping
+2026-12-31 21:36:20.907 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreanimation:API] cannot add handler to 0 from 0 - dropping
+2026-12-31 21:36:20.943 F  JarvisOrologio Watch App[16748:ca1b] [com.apple.runtime-issues:AVAudioSession Hang Risk]            SessionCore.mm:631   This method can lead to UI unresponsiveness if called on the main thread while the audio session is active.
+2026-12-31 21:36:20.944 F  JarvisOrologio Watch App[16748:ca1b] [com.apple.runtime-issues:AVAudioSession Hang Risk]     AVAudioSession_iOS.mm:978   This method can lead to UI unresponsiveness if called on the main thread. Consider using the asynchronous activate/deactivate API instead for calls from the main thread.
+2026-12-31 21:36:20.945 F  JarvisOrologio Watch App[16748:ca1b] [com.apple.runtime-issues:AVAudioSession Hang Risk]     AVAudioSession_iOS.mm:978   This method can lead to UI unresponsiveness if called on the main thread. Consider using the asynchronous activate/deactivate API instead for calls from the main thread.
+2026-12-31 21:36:20.969 E  JarvisOrologio Watch App[16748:cffe] [com.apple.coreaudio:aqme] iOSSimulatorAudioDevice-16748-1: Abandoning I/O cycle because reconfig pending
+2026-12-31 21:36:20.979 E  JarvisOrologio Watch App[16748:ca35] [com.apple.coreaudio:aqme] iOSSimulatorAudioDevice-16748-1: Abandoning I/O cycle because reconfig pending
+2026-12-31 21:36:21.803 F  JarvisOrologio Watch App[16748:ca1b] [com.apple.runtime-issues:AVAudioSession Hang Risk]     AVAudioSession_iOS.mm:978   This method can lead to UI unresponsiveness if called on the main thread. Consider using the asynchronous activate/deactivate API instead for calls from the main thread.
+2026-12-31 21:36:21.826 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreaudio:AQ]        LoudnessManager.mm:1222  IsHardwareSupported: no plist loaded, returning false
+2026-12-31 21:36:21.826 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreaudio:AQ]        LoudnessManager.mm:1222  IsHardwareSupported: no plist loaded, returning false
+2026-12-31 21:36:21.836 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreaudio:AQ]        LoudnessManager.mm:1222  IsHardwareSupported: no plist loaded, returning false
+2026-12-31 21:36:21.836 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreaudio:AQ]        LoudnessManager.mm:1222  IsHardwareSupported: no plist loaded, returning false
+2026-12-31 21:36:21.847 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreaudio:AQ]        LoudnessManager.mm:1222  IsHardwareSupported: no plist loaded, returning false
+2026-12-31 21:36:21.847 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreaudio:AQ]        LoudnessManager.mm:1222  IsHardwareSupported: no plist loaded, returning false
+2026-12-31 21:36:21.848 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreaudio:AQ]        LoudnessManager.mm:1222  IsHardwareSupported: no plist loaded, returning false
+2026-12-31 21:36:21.848 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreaudio:AQ]        LoudnessManager.mm:1222  IsHardwareSupported: no plist loaded, returning false
+2026-12-31 21:36:21.995 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreanimation:API] cannot add handler to 0 from 0 - dropping
+2026-12-31 21:36:21.995 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreanimation:API] cannot add handler to 0 from 0 - dropping
+2026-12-31 21:36:22.011 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreanimation:API] cannot add handler to 0 from 0 - dropping
+2026-12-31 21:36:22.011 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreanimation:API] cannot add handler to 0 from 0 - dropping
+2026-12-31 21:36:22.081 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreanimation:API] cannot add handler to 0 from 0 - dropping
+2026-12-31 21:36:22.081 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreanimation:API] cannot add handler to 0 from 0 - dropping
+2026-12-31 21:36:22.087 F  JarvisOrologio Watch App[16748:ca1b] [com.apple.runtime-issues:AVAudioSession Hang Risk]     AVAudioSession_iOS.mm:978   This method can lead to UI unresponsiveness if called on the main thread. Consider using the asynchronous activate/deactivate API instead for calls from the main thread.
+2026-12-31 21:36:22.116 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreaudio:AQ]        LoudnessManager.mm:1222  IsHardwareSupported: no plist loaded, returning false
+2026-12-31 21:36:22.116 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreaudio:AQ]        LoudnessManager.mm:1222  IsHardwareSupported: no plist loaded, returning false
+2026-12-31 21:36:22.124 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreaudio:AQ]        LoudnessManager.mm:1222  IsHardwareSupported: no plist loaded, returning false
+2026-12-31 21:36:22.124 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreaudio:AQ]        LoudnessManager.mm:1222  IsHardwareSupported: no plist loaded, returning false
+2026-12-31 21:36:22.134 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreaudio:AQ]        LoudnessManager.mm:1222  IsHardwareSupported: no plist loaded, returning false
+2026-12-31 21:36:22.134 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreaudio:AQ]        LoudnessManager.mm:1222  IsHardwareSupported: no plist loaded, returning false
+2026-12-31 21:36:22.134 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreaudio:AQ]        LoudnessManager.mm:1222  IsHardwareSupported: no plist loaded, returning false
+2026-12-31 21:36:22.134 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreaudio:AQ]        LoudnessManager.mm:1222  IsHardwareSupported: no plist loaded, returning false
+2026-12-31 21:36:22.194 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreanimation:API] cannot add handler to 0 from 0 - dropping
+2026-12-31 21:36:22.194 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreanimation:API] cannot add handler to 0 from 0 - dropping
+2026-12-31 21:36:22.330 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreanimation:API] cannot add handler to 0 from 0 - dropping
+2026-12-31 21:36:22.330 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreanimation:API] cannot add handler to 0 from 0 - dropping
+2026-12-31 21:36:22.363 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreanimation:API] cannot add handler to 0 from 0 - dropping
+2026-12-31 21:36:22.363 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreanimation:API] cannot add handler to 0 from 0 - dropping
+2026-12-31 21:36:22.460 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreanimation:API] cannot add handler to 0 from 0 - dropping
+2026-12-31 21:36:22.460 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreanimation:API] cannot add handler to 0 from 0 - dropping
+2026-12-31 21:36:22.463 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreanimation:API] cannot add handler to 0 from 0 - dropping
+2026-12-31 21:36:22.463 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreanimation:API] cannot add handler to 0 from 0 - dropping
+2026-12-31 21:36:22.463 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreanimation:API] cannot add handler to 0 from 0 - dropping
+2026-12-31 21:36:22.852 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreanimation:API] cannot add handler to 0 from 0 - dropping
+2026-12-31 21:36:22.852 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreanimation:API] cannot add handler to 0 from 0 - dropping
+2026-12-31 21:36:25.667 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreanimation:API] cannot add handler to 0 from 0 - dropping
+2026-12-31 21:36:25.667 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreanimation:API] cannot add handler to 0 from 0 - dropping
+2026-12-31 21:36:25.670 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreanimation:API] cannot add handler to 0 from 0 - dropping
+2026-12-31 21:36:25.670 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreanimation:API] cannot add handler to 0 from 0 - dropping
+2026-12-31 21:36:26.093 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreanimation:API] cannot add handler to 0 from 0 - dropping
+2026-12-31 21:36:26.093 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreanimation:API] cannot add handler to 0 from 0 - dropping
+2026-12-31 21:36:26.094 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreanimation:API] cannot add handler to 0 from 0 - dropping
+2026-12-31 21:36:26.094 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreanimation:API] cannot add handler to 0 from 0 - dropping
+2026-12-31 21:36:26.094 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreanimation:API] cannot add handler to 0 from 0 - dropping
+2026-12-31 21:36:26.105 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreanimation:API] cannot add handler to 0 from 0 - dropping
+2026-12-31 21:36:26.106 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreanimation:API] cannot add handler to 0 from 0 - dropping
+2026-12-31 21:36:26.136 F  JarvisOrologio Watch App[16748:ca1b] [com.apple.runtime-issues:AVAudioSession Hang Risk]            SessionCore.mm:631   This method can lead to UI unresponsiveness if called on the main thread while the audio session is active.
+2026-12-31 21:36:26.138 F  JarvisOrologio Watch App[16748:ca1b] [com.apple.runtime-issues:AVAudioSession Hang Risk]     AVAudioSession_iOS.mm:978   This method can lead to UI unresponsiveness if called on the main thread. Consider using the asynchronous activate/deactivate API instead for calls from the main thread.
+2026-12-31 21:36:26.139 F  JarvisOrologio Watch App[16748:ca1b] [com.apple.runtime-issues:AVAudioSession Hang Risk]     AVAudioSession_iOS.mm:978   This method can lead to UI unresponsiveness if called on the main thread. Consider using the asynchronous activate/deactivate API instead for calls from the main thread.
+2026-12-31 21:36:26.174 E  JarvisOrologio Watch App[16748:ca31] [com.apple.coreaudio:aqme] iOSSimulatorAudioDevice-16748-1: Abandoning I/O cycle because reconfig pending
+2026-12-31 21:36:26.185 E  JarvisOrologio Watch App[16748:cffe] [com.apple.coreaudio:aqme] iOSSimulatorAudioDevice-16748-1: Abandoning I/O cycle because reconfig pending
+2026-12-31 21:36:26.195 E  JarvisOrologio Watch App[16748:cffe] [com.apple.coreaudio:aqme] iOSSimulatorAudioDevice-16748-1: Abandoning I/O cycle because reconfig pending
+2026-12-31 21:36:26.206 E  JarvisOrologio Watch App[16748:cffe] [com.apple.coreaudio:aqme] iOSSimulatorAudioDevice-16748-1: Abandoning I/O cycle because reconfig pending
+2026-12-31 21:36:26.217 E  JarvisOrologio Watch App[16748:cffe] [com.apple.coreaudio:aqme] iOSSimulatorAudioDevice-16748-1: Abandoning I/O cycle because reconfig pending
+2026-12-31 21:36:26.889 F  JarvisOrologio Watch App[16748:ca1b] [com.apple.runtime-issues:AVAudioSession Hang Risk]     AVAudioSession_iOS.mm:978   This method can lead to UI unresponsiveness if called on the main thread. Consider using the asynchronous activate/deactivate API instead for calls from the main thread.
+2026-12-31 21:36:26.910 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreaudio:AQ]        LoudnessManager.mm:1222  IsHardwareSupported: no plist loaded, returning false
+2026-12-31 21:36:26.910 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreaudio:AQ]        LoudnessManager.mm:1222  IsHardwareSupported: no plist loaded, returning false
+2026-12-31 21:36:26.924 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreaudio:AQ]        LoudnessManager.mm:1222  IsHardwareSupported: no plist loaded, returning false
+2026-12-31 21:36:26.924 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreaudio:AQ]        LoudnessManager.mm:1222  IsHardwareSupported: no plist loaded, returning false
+2026-12-31 21:36:26.931 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreaudio:AQ]        LoudnessManager.mm:1222  IsHardwareSupported: no plist loaded, returning false
+2026-12-31 21:36:26.931 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreaudio:AQ]        LoudnessManager.mm:1222  IsHardwareSupported: no plist loaded, returning false
+2026-12-31 21:36:26.932 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreaudio:AQ]        LoudnessManager.mm:1222  IsHardwareSupported: no plist loaded, returning false
+2026-12-31 21:36:26.932 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreaudio:AQ]        LoudnessManager.mm:1222  IsHardwareSupported: no plist loaded, returning false
+2026-12-31 21:36:27.051 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreanimation:API] cannot add handler to 0 from 0 - dropping
+2026-12-31 21:36:27.051 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreanimation:API] cannot add handler to 0 from 0 - dropping
+2026-12-31 21:36:27.067 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreanimation:API] cannot add handler to 0 from 0 - dropping
+2026-12-31 21:36:27.067 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreanimation:API] cannot add handler to 0 from 0 - dropping
+2026-12-31 21:36:27.202 F  JarvisOrologio Watch App[16748:ca1b] [com.apple.runtime-issues:AVAudioSession Hang Risk]     AVAudioSession_iOS.mm:978   This method can lead to UI unresponsiveness if called on the main thread. Consider using the asynchronous activate/deactivate API instead for calls from the main thread.
+2026-12-31 21:36:27.222 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreaudio:AQ]        LoudnessManager.mm:1222  IsHardwareSupported: no plist loaded, returning false
+2026-12-31 21:36:27.222 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreaudio:AQ]        LoudnessManager.mm:1222  IsHardwareSupported: no plist loaded, returning false
+2026-12-31 21:36:27.230 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreaudio:AQ]        LoudnessManager.mm:1222  IsHardwareSupported: no plist loaded, returning false
+2026-12-31 21:36:27.230 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreaudio:AQ]        LoudnessManager.mm:1222  IsHardwareSupported: no plist loaded, returning false
+2026-12-31 21:36:27.244 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreaudio:AQ]        LoudnessManager.mm:1222  IsHardwareSupported: no plist loaded, returning false
+2026-12-31 21:36:27.244 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreaudio:AQ]        LoudnessManager.mm:1222  IsHardwareSupported: no plist loaded, returning false
+2026-12-31 21:36:27.246 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreaudio:AQ]        LoudnessManager.mm:1222  IsHardwareSupported: no plist loaded, returning false
+2026-12-31 21:36:27.246 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreaudio:AQ]        LoudnessManager.mm:1222  IsHardwareSupported: no plist loaded, returning false
+2026-12-31 21:36:27.327 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreanimation:API] cannot add handler to 0 from 0 - dropping
+2026-12-31 21:36:27.328 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreanimation:API] cannot add handler to 0 from 0 - dropping
+2026-12-31 21:36:27.369 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreanimation:API] cannot add handler to 0 from 0 - dropping
+2026-12-31 21:36:27.370 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreanimation:API] cannot add handler to 0 from 0 - dropping
+2026-12-31 21:36:27.446 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreanimation:API] cannot add handler to 0 from 0 - dropping
+2026-12-31 21:36:27.446 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreanimation:API] cannot add handler to 0 from 0 - dropping
+2026-12-31 21:36:27.447 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreanimation:API] cannot add handler to 0 from 0 - dropping
+2026-12-31 21:36:27.447 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreanimation:API] cannot add handler to 0 from 0 - dropping
+2026-12-31 21:36:27.448 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreanimation:API] cannot add handler to 0 from 0 - dropping
+2026-12-31 21:36:27.856 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreanimation:API] cannot add handler to 0 from 0 - dropping
+2026-12-31 21:36:27.856 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreanimation:API] cannot add handler to 0 from 0 - dropping
+2026-12-31 21:36:31.249 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreanimation:API] cannot add handler to 0 from 0 - dropping
+2026-12-31 21:36:31.249 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreanimation:API] cannot add handler to 0 from 0 - dropping
+2026-12-31 21:36:31.255 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreanimation:API] cannot add handler to 0 from 0 - dropping
+2026-12-31 21:36:31.255 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreanimation:API] cannot add handler to 0 from 0 - dropping
+2026-12-31 21:36:31.669 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreanimation:API] cannot add handler to 0 from 0 - dropping
+2026-12-31 21:36:31.669 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreanimation:API] cannot add handler to 0 from 0 - dropping
+2026-12-31 21:36:31.671 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreanimation:API] cannot add handler to 0 from 0 - dropping
+2026-12-31 21:36:31.671 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreanimation:API] cannot add handler to 0 from 0 - dropping
+2026-12-31 21:36:31.671 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreanimation:API] cannot add handler to 0 from 0 - dropping
+2026-12-31 21:36:31.694 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreanimation:API] cannot add handler to 0 from 0 - dropping
+2026-12-31 21:36:31.694 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreanimation:API] cannot add handler to 0 from 0 - dropping
+2026-12-31 21:36:31.801 F  JarvisOrologio Watch App[16748:ca1b] [com.apple.runtime-issues:AVAudioSession Hang Risk]            SessionCore.mm:631   This method can lead to UI unresponsiveness if called on the main thread while the audio session is active.
+2026-12-31 21:36:31.803 F  JarvisOrologio Watch App[16748:ca1b] [com.apple.runtime-issues:AVAudioSession Hang Risk]     AVAudioSession_iOS.mm:978   This method can lead to UI unresponsiveness if called on the main thread. Consider using the asynchronous activate/deactivate API instead for calls from the main thread.
+2026-12-31 21:36:31.804 F  JarvisOrologio Watch App[16748:ca1b] [com.apple.runtime-issues:AVAudioSession Hang Risk]     AVAudioSession_iOS.mm:978   This method can lead to UI unresponsiveness if called on the main thread. Consider using the asynchronous activate/deactivate API instead for calls from the main thread.
+2026-12-31 21:36:31.828 E  JarvisOrologio Watch App[16748:cffd] [com.apple.coreaudio:aqme] iOSSimulatorAudioDevice-16748-1: Abandoning I/O cycle because reconfig pending
+2026-12-31 21:36:31.838 E  JarvisOrologio Watch App[16748:cffe] [com.apple.coreaudio:aqme] iOSSimulatorAudioDevice-16748-1: Abandoning I/O cycle because reconfig pending
+2026-12-31 21:36:31.849 E  JarvisOrologio Watch App[16748:cffe] [com.apple.coreaudio:aqme] iOSSimulatorAudioDevice-16748-1: Abandoning I/O cycle because reconfig pending
+2026-12-31 21:36:31.859 E  JarvisOrologio Watch App[16748:cffe] [com.apple.coreaudio:aqme] iOSSimulatorAudioDevice-16748-1: Abandoning I/O cycle because reconfig pending
+2026-12-31 21:36:32.472 F  JarvisOrologio Watch App[16748:ca1b] [com.apple.runtime-issues:AVAudioSession Hang Risk]     AVAudioSession_iOS.mm:978   This method can lead to UI unresponsiveness if called on the main thread. Consider using the asynchronous activate/deactivate API instead for calls from the main thread.
+2026-12-31 21:36:32.486 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreaudio:AQ]        LoudnessManager.mm:1222  IsHardwareSupported: no plist loaded, returning false
+2026-12-31 21:36:32.486 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreaudio:AQ]        LoudnessManager.mm:1222  IsHardwareSupported: no plist loaded, returning false
+2026-12-31 21:36:32.496 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreaudio:AQ]        LoudnessManager.mm:1222  IsHardwareSupported: no plist loaded, returning false
+2026-12-31 21:36:32.497 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreaudio:AQ]        LoudnessManager.mm:1222  IsHardwareSupported: no plist loaded, returning false
+2026-12-31 21:36:32.508 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreaudio:AQ]        LoudnessManager.mm:1222  IsHardwareSupported: no plist loaded, returning false
+2026-12-31 21:36:32.509 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreaudio:AQ]        LoudnessManager.mm:1222  IsHardwareSupported: no plist loaded, returning false
+2026-12-31 21:36:32.510 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreaudio:AQ]        LoudnessManager.mm:1222  IsHardwareSupported: no plist loaded, returning false
+2026-12-31 21:36:32.510 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreaudio:AQ]        LoudnessManager.mm:1222  IsHardwareSupported: no plist loaded, returning false
+2026-12-31 21:36:32.632 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreanimation:API] cannot add handler to 0 from 0 - dropping
+2026-12-31 21:36:32.632 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreanimation:API] cannot add handler to 0 from 0 - dropping
+2026-12-31 21:36:32.643 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreanimation:API] cannot add handler to 0 from 0 - dropping
+2026-12-31 21:36:32.643 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreanimation:API] cannot add handler to 0 from 0 - dropping
+2026-12-31 21:36:32.750 F  JarvisOrologio Watch App[16748:ca1b] [com.apple.runtime-issues:AVAudioSession Hang Risk]     AVAudioSession_iOS.mm:978   This method can lead to UI unresponsiveness if called on the main thread. Consider using the asynchronous activate/deactivate API instead for calls from the main thread.
+2026-12-31 21:36:32.771 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreaudio:AQ]        LoudnessManager.mm:1222  IsHardwareSupported: no plist loaded, returning false
+2026-12-31 21:36:32.772 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreaudio:AQ]        LoudnessManager.mm:1222  IsHardwareSupported: no plist loaded, returning false
+2026-12-31 21:36:32.782 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreaudio:AQ]        LoudnessManager.mm:1222  IsHardwareSupported: no plist loaded, returning false
+2026-12-31 21:36:32.782 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreaudio:AQ]        LoudnessManager.mm:1222  IsHardwareSupported: no plist loaded, returning false
+2026-12-31 21:36:32.790 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreaudio:AQ]        LoudnessManager.mm:1222  IsHardwareSupported: no plist loaded, returning false
+2026-12-31 21:36:32.790 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreaudio:AQ]        LoudnessManager.mm:1222  IsHardwareSupported: no plist loaded, returning false
+2026-12-31 21:36:32.790 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreaudio:AQ]        LoudnessManager.mm:1222  IsHardwareSupported: no plist loaded, returning false
+2026-12-31 21:36:32.791 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreaudio:AQ]        LoudnessManager.mm:1222  IsHardwareSupported: no plist loaded, returning false
+2026-12-31 21:36:33.058 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreanimation:API] cannot add handler to 0 from 0 - dropping
+2026-12-31 21:36:33.058 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreanimation:API] cannot add handler to 0 from 0 - dropping
+2026-12-31 21:36:33.112 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreanimation:API] cannot add handler to 0 from 0 - dropping
+2026-12-31 21:36:33.112 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreanimation:API] cannot add handler to 0 from 0 - dropping
+2026-12-31 21:36:37.931 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreanimation:API] cannot add handler to 0 from 0 - dropping
+2026-12-31 21:36:37.931 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreanimation:API] cannot add handler to 0 from 0 - dropping
+2026-12-31 21:36:37.940 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreanimation:API] cannot add handler to 0 from 0 - dropping
+2026-12-31 21:36:37.940 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreanimation:API] cannot add handler to 0 from 0 - dropping
+2026-12-31 21:36:38.342 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreanimation:API] cannot add handler to 0 from 0 - dropping
+2026-12-31 21:36:38.342 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreanimation:API] cannot add handler to 0 from 0 - dropping
+2026-12-31 21:36:38.343 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreanimation:API] cannot add handler to 0 from 0 - dropping
+2026-12-31 21:36:38.343 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreanimation:API] cannot add handler to 0 from 0 - dropping
+2026-12-31 21:36:38.343 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreanimation:API] cannot add handler to 0 from 0 - dropping
+2026-12-31 21:36:38.355 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreanimation:API] cannot add handler to 0 from 0 - dropping
+2026-12-31 21:36:38.355 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreanimation:API] cannot add handler to 0 from 0 - dropping
+2026-12-31 21:36:38.396 F  JarvisOrologio Watch App[16748:ca1b] [com.apple.runtime-issues:AVAudioSession Hang Risk]            SessionCore.mm:631   This method can lead to UI unresponsiveness if called on the main thread while the audio session is active.
+2026-12-31 21:36:38.397 F  JarvisOrologio Watch App[16748:ca1b] [com.apple.runtime-issues:AVAudioSession Hang Risk]     AVAudioSession_iOS.mm:978   This method can lead to UI unresponsiveness if called on the main thread. Consider using the asynchronous activate/deactivate API instead for calls from the main thread.
+2026-12-31 21:36:38.397 F  JarvisOrologio Watch App[16748:ca1b] [com.apple.runtime-issues:AVAudioSession Hang Risk]     AVAudioSession_iOS.mm:978   This method can lead to UI unresponsiveness if called on the main thread. Consider using the asynchronous activate/deactivate API instead for calls from the main thread.
+2026-12-31 21:36:38.430 E  JarvisOrologio Watch App[16748:ca37] [com.apple.coreaudio:aqme] iOSSimulatorAudioDevice-16748-1: Abandoning I/O cycle because reconfig pending
+2026-12-31 21:36:39.195 F  JarvisOrologio Watch App[16748:ca1b] [com.apple.runtime-issues:AVAudioSession Hang Risk]     AVAudioSession_iOS.mm:978   This method can lead to UI unresponsiveness if called on the main thread. Consider using the asynchronous activate/deactivate API instead for calls from the main thread.
+2026-12-31 21:36:39.212 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreaudio:AQ]        LoudnessManager.mm:1222  IsHardwareSupported: no plist loaded, returning false
+2026-12-31 21:36:39.213 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreaudio:AQ]        LoudnessManager.mm:1222  IsHardwareSupported: no plist loaded, returning false
+2026-12-31 21:36:39.224 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreaudio:AQ]        LoudnessManager.mm:1222  IsHardwareSupported: no plist loaded, returning false
+2026-12-31 21:36:39.224 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreaudio:AQ]        LoudnessManager.mm:1222  IsHardwareSupported: no plist loaded, returning false
+2026-12-31 21:36:39.239 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreaudio:AQ]        LoudnessManager.mm:1222  IsHardwareSupported: no plist loaded, returning false
+2026-12-31 21:36:39.239 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreaudio:AQ]        LoudnessManager.mm:1222  IsHardwareSupported: no plist loaded, returning false
+2026-12-31 21:36:39.240 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreaudio:AQ]        LoudnessManager.mm:1222  IsHardwareSupported: no plist loaded, returning false
+2026-12-31 21:36:39.240 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreaudio:AQ]        LoudnessManager.mm:1222  IsHardwareSupported: no plist loaded, returning false
+2026-12-31 21:36:39.345 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreanimation:API] cannot add handler to 0 from 0 - dropping
+2026-12-31 21:36:39.345 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreanimation:API] cannot add handler to 0 from 0 - dropping
+2026-12-31 21:36:39.360 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreanimation:API] cannot add handler to 0 from 0 - dropping
+2026-12-31 21:36:39.360 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreanimation:API] cannot add handler to 0 from 0 - dropping
+2026-12-31 21:36:39.407 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreanimation:API] cannot add handler to 0 from 0 - dropping
+2026-12-31 21:36:39.407 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreanimation:API] cannot add handler to 0 from 0 - dropping
+2026-12-31 21:36:39.513 F  JarvisOrologio Watch App[16748:ca1b] [com.apple.runtime-issues:AVAudioSession Hang Risk]     AVAudioSession_iOS.mm:978   This method can lead to UI unresponsiveness if called on the main thread. Consider using the asynchronous activate/deactivate API instead for calls from the main thread.
+2026-12-31 21:36:39.534 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreaudio:AQ]        LoudnessManager.mm:1222  IsHardwareSupported: no plist loaded, returning false
+2026-12-31 21:36:39.534 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreaudio:AQ]        LoudnessManager.mm:1222  IsHardwareSupported: no plist loaded, returning false
+2026-12-31 21:36:39.546 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreaudio:AQ]        LoudnessManager.mm:1222  IsHardwareSupported: no plist loaded, returning false
+2026-12-31 21:36:39.546 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreaudio:AQ]        LoudnessManager.mm:1222  IsHardwareSupported: no plist loaded, returning false
+2026-12-31 21:36:39.557 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreaudio:AQ]        LoudnessManager.mm:1222  IsHardwareSupported: no plist loaded, returning false
+2026-12-31 21:36:39.557 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreaudio:AQ]        LoudnessManager.mm:1222  IsHardwareSupported: no plist loaded, returning false
+2026-12-31 21:36:39.558 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreaudio:AQ]        LoudnessManager.mm:1222  IsHardwareSupported: no plist loaded, returning false
+2026-12-31 21:36:39.559 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreaudio:AQ]        LoudnessManager.mm:1222  IsHardwareSupported: no plist loaded, returning false
+2026-12-31 21:36:39.581 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreanimation:API] cannot add handler to 0 from 0 - dropping
+2026-12-31 21:36:39.581 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreanimation:API] cannot add handler to 0 from 0 - dropping
+2026-12-31 21:36:39.725 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreanimation:API] cannot add handler to 0 from 0 - dropping
+2026-12-31 21:36:39.725 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreanimation:API] cannot add handler to 0 from 0 - dropping
+2026-12-31 21:36:39.762 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreanimation:API] cannot add handler to 0 from 0 - dropping
+2026-12-31 21:36:39.762 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreanimation:API] cannot add handler to 0 from 0 - dropping
+2026-12-31 21:36:39.770 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreanimation:API] cannot add handler to 0 from 0 - dropping
+2026-12-31 21:36:39.771 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreanimation:API] cannot add handler to 0 from 0 - dropping
+2026-12-31 21:36:39.773 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreanimation:API] cannot add handler to 0 from 0 - dropping
+2026-12-31 21:36:39.773 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreanimation:API] cannot add handler to 0 from 0 - dropping
+2026-12-31 21:36:39.773 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreanimation:API] cannot add handler to 0 from 0 - dropping
+2026-12-31 21:36:40.169 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreanimation:API] cannot add handler to 0 from 0 - dropping
+2026-12-31 21:36:40.169 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreanimation:API] cannot add handler to 0 from 0 - dropping
+2026-12-31 21:36:49.187 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreanimation:API] cannot add handler to 0 from 0 - dropping
+2026-12-31 21:36:49.187 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreanimation:API] cannot add handler to 0 from 0 - dropping
+2026-12-31 21:36:49.194 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreanimation:API] cannot add handler to 0 from 0 - dropping
+2026-12-31 21:36:49.194 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreanimation:API] cannot add handler to 0 from 0 - dropping
+2026-12-31 21:36:49.595 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreanimation:API] cannot add handler to 0 from 0 - dropping
+2026-12-31 21:36:49.595 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreanimation:API] cannot add handler to 0 from 0 - dropping
+2026-12-31 21:36:49.596 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreanimation:API] cannot add handler to 0 from 0 - dropping
+2026-12-31 21:36:49.596 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreanimation:API] cannot add handler to 0 from 0 - dropping
+2026-12-31 21:36:49.596 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreanimation:API] cannot add handler to 0 from 0 - dropping
+2026-12-31 21:36:49.612 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreanimation:API] cannot add handler to 0 from 0 - dropping
+2026-12-31 21:36:49.612 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreanimation:API] cannot add handler to 0 from 0 - dropping
+2026-12-31 21:36:49.695 F  JarvisOrologio Watch App[16748:ca1b] [com.apple.runtime-issues:AVAudioSession Hang Risk]            SessionCore.mm:631   This method can lead to UI unresponsiveness if called on the main thread while the audio session is active.
+2026-12-31 21:36:49.696 F  JarvisOrologio Watch App[16748:ca1b] [com.apple.runtime-issues:AVAudioSession Hang Risk]     AVAudioSession_iOS.mm:978   This method can lead to UI unresponsiveness if called on the main thread. Consider using the asynchronous activate/deactivate API instead for calls from the main thread.
+2026-12-31 21:36:49.696 F  JarvisOrologio Watch App[16748:ca1b] [com.apple.runtime-issues:AVAudioSession Hang Risk]     AVAudioSession_iOS.mm:978   This method can lead to UI unresponsiveness if called on the main thread. Consider using the asynchronous activate/deactivate API instead for calls from the main thread.
+2026-12-31 21:36:49.726 E  JarvisOrologio Watch App[16748:cffd] [com.apple.coreaudio:aqme] iOSSimulatorAudioDevice-16748-1: Abandoning I/O cycle because reconfig pending
+2026-12-31 21:36:49.737 E  JarvisOrologio Watch App[16748:ca35] [com.apple.coreaudio:aqme] iOSSimulatorAudioDevice-16748-1: Abandoning I/O cycle because reconfig pending
+2026-12-31 21:36:50.447 F  JarvisOrologio Watch App[16748:ca1b] [com.apple.runtime-issues:AVAudioSession Hang Risk]     AVAudioSession_iOS.mm:978   This method can lead to UI unresponsiveness if called on the main thread. Consider using the asynchronous activate/deactivate API instead for calls from the main thread.
+2026-12-31 21:36:50.464 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreaudio:AQ]        LoudnessManager.mm:1222  IsHardwareSupported: no plist loaded, returning false
+2026-12-31 21:36:50.465 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreaudio:AQ]        LoudnessManager.mm:1222  IsHardwareSupported: no plist loaded, returning false
+2026-12-31 21:36:50.474 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreaudio:AQ]        LoudnessManager.mm:1222  IsHardwareSupported: no plist loaded, returning false
+2026-12-31 21:36:50.475 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreaudio:AQ]        LoudnessManager.mm:1222  IsHardwareSupported: no plist loaded, returning false
+2026-12-31 21:36:50.480 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreaudio:AQ]        LoudnessManager.mm:1222  IsHardwareSupported: no plist loaded, returning false
+2026-12-31 21:36:50.480 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreaudio:AQ]        LoudnessManager.mm:1222  IsHardwareSupported: no plist loaded, returning false
+2026-12-31 21:36:50.481 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreaudio:AQ]        LoudnessManager.mm:1222  IsHardwareSupported: no plist loaded, returning false
+2026-12-31 21:36:50.481 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreaudio:AQ]        LoudnessManager.mm:1222  IsHardwareSupported: no plist loaded, returning false
+2026-12-31 21:36:50.598 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreanimation:API] cannot add handler to 0 from 0 - dropping
+2026-12-31 21:36:50.598 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreanimation:API] cannot add handler to 0 from 0 - dropping
+2026-12-31 21:36:50.608 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreanimation:API] cannot add handler to 0 from 0 - dropping
+2026-12-31 21:36:50.608 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreanimation:API] cannot add handler to 0 from 0 - dropping
+2026-12-31 21:36:50.791 F  JarvisOrologio Watch App[16748:ca1b] [com.apple.runtime-issues:AVAudioSession Hang Risk]     AVAudioSession_iOS.mm:978   This method can lead to UI unresponsiveness if called on the main thread. Consider using the asynchronous activate/deactivate API instead for calls from the main thread.
+2026-12-31 21:36:50.813 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreaudio:AQ]        LoudnessManager.mm:1222  IsHardwareSupported: no plist loaded, returning false
+2026-12-31 21:36:50.813 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreaudio:AQ]        LoudnessManager.mm:1222  IsHardwareSupported: no plist loaded, returning false
+2026-12-31 21:36:50.826 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreaudio:AQ]        LoudnessManager.mm:1222  IsHardwareSupported: no plist loaded, returning false
+2026-12-31 21:36:50.826 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreaudio:AQ]        LoudnessManager.mm:1222  IsHardwareSupported: no plist loaded, returning false
+2026-12-31 21:36:50.836 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreaudio:AQ]        LoudnessManager.mm:1222  IsHardwareSupported: no plist loaded, returning false
+2026-12-31 21:36:50.836 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreaudio:AQ]        LoudnessManager.mm:1222  IsHardwareSupported: no plist loaded, returning false
+2026-12-31 21:36:50.837 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreaudio:AQ]        LoudnessManager.mm:1222  IsHardwareSupported: no plist loaded, returning false
+2026-12-31 21:36:50.837 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreaudio:AQ]        LoudnessManager.mm:1222  IsHardwareSupported: no plist loaded, returning false
+2026-12-31 21:36:51.028 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreanimation:API] cannot add handler to 0 from 0 - dropping
+2026-12-31 21:36:51.028 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreanimation:API] cannot add handler to 0 from 0 - dropping
+2026-12-31 21:36:51.029 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreanimation:API] cannot add handler to 0 from 0 - dropping
+2026-12-31 21:36:51.029 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreanimation:API] cannot add handler to 0 from 0 - dropping
+2026-12-31 21:36:51.029 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreanimation:API] cannot add handler to 0 from 0 - dropping
+2026-12-31 21:36:51.052 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreanimation:API] cannot add handler to 0 from 0 - dropping
+2026-12-31 21:36:51.052 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreanimation:API] cannot add handler to 0 from 0 - dropping
+2026-12-31 21:36:53.746 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreanimation:API] cannot add handler to 0 from 0 - dropping
+2026-12-31 21:36:53.746 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreanimation:API] cannot add handler to 0 from 0 - dropping
+2026-12-31 21:36:53.759 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreanimation:API] cannot add handler to 0 from 0 - dropping
+2026-12-31 21:36:53.759 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreanimation:API] cannot add handler to 0 from 0 - dropping
+2026-12-31 21:36:54.165 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreanimation:API] cannot add handler to 0 from 0 - dropping
+2026-12-31 21:36:54.165 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreanimation:API] cannot add handler to 0 from 0 - dropping
+2026-12-31 21:36:54.167 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreanimation:API] cannot add handler to 0 from 0 - dropping
+2026-12-31 21:36:54.167 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreanimation:API] cannot add handler to 0 from 0 - dropping
+2026-12-31 21:36:54.167 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreanimation:API] cannot add handler to 0 from 0 - dropping
+2026-12-31 21:36:54.188 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreanimation:API] cannot add handler to 0 from 0 - dropping
+2026-12-31 21:36:54.188 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreanimation:API] cannot add handler to 0 from 0 - dropping
+2026-12-31 21:36:54.251 F  JarvisOrologio Watch App[16748:ca1b] [com.apple.runtime-issues:AVAudioSession Hang Risk]            SessionCore.mm:631   This method can lead to UI unresponsiveness if called on the main thread while the audio session is active.
+2026-12-31 21:36:54.252 F  JarvisOrologio Watch App[16748:ca1b] [com.apple.runtime-issues:AVAudioSession Hang Risk]     AVAudioSession_iOS.mm:978   This method can lead to UI unresponsiveness if called on the main thread. Consider using the asynchronous activate/deactivate API instead for calls from the main thread.
+2026-12-31 21:36:54.252 F  JarvisOrologio Watch App[16748:ca1b] [com.apple.runtime-issues:AVAudioSession Hang Risk]     AVAudioSession_iOS.mm:978   This method can lead to UI unresponsiveness if called on the main thread. Consider using the asynchronous activate/deactivate API instead for calls from the main thread.
+2026-12-31 21:36:54.281 E  JarvisOrologio Watch App[16748:ca37] [com.apple.coreaudio:aqme] iOSSimulatorAudioDevice-16748-1: Abandoning I/O cycle because reconfig pending
+2026-12-31 21:36:55.069 F  JarvisOrologio Watch App[16748:ca1b] [com.apple.runtime-issues:AVAudioSession Hang Risk]     AVAudioSession_iOS.mm:978   This method can lead to UI unresponsiveness if called on the main thread. Consider using the asynchronous activate/deactivate API instead for calls from the main thread.
+2026-12-31 21:36:55.088 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreaudio:AQ]        LoudnessManager.mm:1222  IsHardwareSupported: no plist loaded, returning false
+2026-12-31 21:36:55.089 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreaudio:AQ]        LoudnessManager.mm:1222  IsHardwareSupported: no plist loaded, returning false
+2026-12-31 21:36:55.103 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreaudio:AQ]        LoudnessManager.mm:1222  IsHardwareSupported: no plist loaded, returning false
+2026-12-31 21:36:55.103 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreaudio:AQ]        LoudnessManager.mm:1222  IsHardwareSupported: no plist loaded, returning false
+2026-12-31 21:36:55.110 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreaudio:AQ]        LoudnessManager.mm:1222  IsHardwareSupported: no plist loaded, returning false
+2026-12-31 21:36:55.110 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreaudio:AQ]        LoudnessManager.mm:1222  IsHardwareSupported: no plist loaded, returning false
+2026-12-31 21:36:55.110 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreaudio:AQ]        LoudnessManager.mm:1222  IsHardwareSupported: no plist loaded, returning false
+2026-12-31 21:36:55.110 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreaudio:AQ]        LoudnessManager.mm:1222  IsHardwareSupported: no plist loaded, returning false
+2026-12-31 21:36:55.227 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreanimation:API] cannot add handler to 0 from 0 - dropping
+2026-12-31 21:36:55.227 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreanimation:API] cannot add handler to 0 from 0 - dropping
+2026-12-31 21:36:55.243 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreanimation:API] cannot add handler to 0 from 0 - dropping
+2026-12-31 21:36:55.243 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreanimation:API] cannot add handler to 0 from 0 - dropping
+2026-12-31 21:36:55.383 F  JarvisOrologio Watch App[16748:ca1b] [com.apple.runtime-issues:AVAudioSession Hang Risk]     AVAudioSession_iOS.mm:978   This method can lead to UI unresponsiveness if called on the main thread. Consider using the asynchronous activate/deactivate API instead for calls from the main thread.
+2026-12-31 21:36:55.404 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreaudio:AQ]        LoudnessManager.mm:1222  IsHardwareSupported: no plist loaded, returning false
+2026-12-31 21:36:55.404 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreaudio:AQ]        LoudnessManager.mm:1222  IsHardwareSupported: no plist loaded, returning false
+2026-12-31 21:36:55.415 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreaudio:AQ]        LoudnessManager.mm:1222  IsHardwareSupported: no plist loaded, returning false
+2026-12-31 21:36:55.415 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreaudio:AQ]        LoudnessManager.mm:1222  IsHardwareSupported: no plist loaded, returning false
+2026-12-31 21:36:55.425 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreaudio:AQ]        LoudnessManager.mm:1222  IsHardwareSupported: no plist loaded, returning false
+2026-12-31 21:36:55.425 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreaudio:AQ]        LoudnessManager.mm:1222  IsHardwareSupported: no plist loaded, returning false
+2026-12-31 21:36:55.426 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreaudio:AQ]        LoudnessManager.mm:1222  IsHardwareSupported: no plist loaded, returning false
+2026-12-31 21:36:55.427 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreaudio:AQ]        LoudnessManager.mm:1222  IsHardwareSupported: no plist loaded, returning false
+2026-12-31 21:36:55.578 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreanimation:API] cannot add handler to 0 from 0 - dropping
+2026-12-31 21:36:55.578 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreanimation:API] cannot add handler to 0 from 0 - dropping
+2026-12-31 21:36:55.631 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreanimation:API] cannot add handler to 0 from 0 - dropping
+2026-12-31 21:36:55.631 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreanimation:API] cannot add handler to 0 from 0 - dropping
+2026-12-31 21:36:55.642 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreanimation:API] cannot add handler to 0 from 0 - dropping
+2026-12-31 21:36:55.642 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreanimation:API] cannot add handler to 0 from 0 - dropping
+2026-12-31 21:36:55.644 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreanimation:API] cannot add handler to 0 from 0 - dropping
+2026-12-31 21:36:55.644 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreanimation:API] cannot add handler to 0 from 0 - dropping
+2026-12-31 21:36:55.644 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreanimation:API] cannot add handler to 0 from 0 - dropping
+2026-12-31 21:36:56.036 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreanimation:API] cannot add handler to 0 from 0 - dropping
+2026-12-31 21:36:56.036 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreanimation:API] cannot add handler to 0 from 0 - dropping
+2026-12-31 21:36:58.871 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreanimation:API] cannot add handler to 0 from 0 - dropping
+2026-12-31 21:36:58.871 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreanimation:API] cannot add handler to 0 from 0 - dropping
+2026-12-31 21:36:58.884 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreanimation:API] cannot add handler to 0 from 0 - dropping
+2026-12-31 21:36:58.884 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreanimation:API] cannot add handler to 0 from 0 - dropping
+2026-12-31 21:36:59.279 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreanimation:API] cannot add handler to 0 from 0 - dropping
+2026-12-31 21:36:59.279 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreanimation:API] cannot add handler to 0 from 0 - dropping
+2026-12-31 21:36:59.280 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreanimation:API] cannot add handler to 0 from 0 - dropping
+2026-12-31 21:36:59.280 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreanimation:API] cannot add handler to 0 from 0 - dropping
+2026-12-31 21:36:59.280 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreanimation:API] cannot add handler to 0 from 0 - dropping
+2026-12-31 21:36:59.305 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreanimation:API] cannot add handler to 0 from 0 - dropping
+2026-12-31 21:36:59.305 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreanimation:API] cannot add handler to 0 from 0 - dropping
+2026-12-31 21:36:59.354 F  JarvisOrologio Watch App[16748:ca1b] [com.apple.runtime-issues:AVAudioSession Hang Risk]            SessionCore.mm:631   This method can lead to UI unresponsiveness if called on the main thread while the audio session is active.
+2026-12-31 21:36:59.355 F  JarvisOrologio Watch App[16748:ca1b] [com.apple.runtime-issues:AVAudioSession Hang Risk]     AVAudioSession_iOS.mm:978   This method can lead to UI unresponsiveness if called on the main thread. Consider using the asynchronous activate/deactivate API instead for calls from the main thread.
+2026-12-31 21:36:59.356 F  JarvisOrologio Watch App[16748:ca1b] [com.apple.runtime-issues:AVAudioSession Hang Risk]     AVAudioSession_iOS.mm:978   This method can lead to UI unresponsiveness if called on the main thread. Consider using the asynchronous activate/deactivate API instead for calls from the main thread.
+2026-12-31 21:36:59.390 E  JarvisOrologio Watch App[16748:ca37] [com.apple.coreaudio:aqme] iOSSimulatorAudioDevice-16748-1: Abandoning I/O cycle because reconfig pending
+2026-12-31 21:36:59.401 E  JarvisOrologio Watch App[16748:ca37] [com.apple.coreaudio:aqme] iOSSimulatorAudioDevice-16748-1: Abandoning I/O cycle because reconfig pending
+2026-12-31 21:37:00.066 F  JarvisOrologio Watch App[16748:ca1b] [com.apple.runtime-issues:AVAudioSession Hang Risk]     AVAudioSession_iOS.mm:978   This method can lead to UI unresponsiveness if called on the main thread. Consider using the asynchronous activate/deactivate API instead for calls from the main thread.
+2026-12-31 21:37:00.079 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreaudio:AQ]        LoudnessManager.mm:1222  IsHardwareSupported: no plist loaded, returning false
+2026-12-31 21:37:00.080 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreaudio:AQ]        LoudnessManager.mm:1222  IsHardwareSupported: no plist loaded, returning false
+2026-12-31 21:37:00.095 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreaudio:AQ]        LoudnessManager.mm:1222  IsHardwareSupported: no plist loaded, returning false
+2026-12-31 21:37:00.095 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreaudio:AQ]        LoudnessManager.mm:1222  IsHardwareSupported: no plist loaded, returning false
+2026-12-31 21:37:00.106 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreaudio:AQ]        LoudnessManager.mm:1222  IsHardwareSupported: no plist loaded, returning false
+2026-12-31 21:37:00.106 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreaudio:AQ]        LoudnessManager.mm:1222  IsHardwareSupported: no plist loaded, returning false
+2026-12-31 21:37:00.107 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreaudio:AQ]        LoudnessManager.mm:1222  IsHardwareSupported: no plist loaded, returning false
+2026-12-31 21:37:00.107 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreaudio:AQ]        LoudnessManager.mm:1222  IsHardwareSupported: no plist loaded, returning false
+2026-12-31 21:37:00.255 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreanimation:API] cannot add handler to 0 from 0 - dropping
+2026-12-31 21:37:00.255 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreanimation:API] cannot add handler to 0 from 0 - dropping
+2026-12-31 21:37:00.263 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreanimation:API] cannot add handler to 0 from 0 - dropping
+2026-12-31 21:37:00.263 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreanimation:API] cannot add handler to 0 from 0 - dropping
+2026-12-31 21:37:00.363 F  JarvisOrologio Watch App[16748:ca1b] [com.apple.runtime-issues:AVAudioSession Hang Risk]     AVAudioSession_iOS.mm:978   This method can lead to UI unresponsiveness if called on the main thread. Consider using the asynchronous activate/deactivate API instead for calls from the main thread.
+2026-12-31 21:37:00.403 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreaudio:AQ]        LoudnessManager.mm:1222  IsHardwareSupported: no plist loaded, returning false
+2026-12-31 21:37:00.403 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreaudio:AQ]        LoudnessManager.mm:1222  IsHardwareSupported: no plist loaded, returning false
+2026-12-31 21:37:00.419 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreaudio:AQ]        LoudnessManager.mm:1222  IsHardwareSupported: no plist loaded, returning false
+2026-12-31 21:37:00.419 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreaudio:AQ]        LoudnessManager.mm:1222  IsHardwareSupported: no plist loaded, returning false
+2026-12-31 21:37:00.426 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreaudio:AQ]        LoudnessManager.mm:1222  IsHardwareSupported: no plist loaded, returning false
+2026-12-31 21:37:00.426 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreaudio:AQ]        LoudnessManager.mm:1222  IsHardwareSupported: no plist loaded, returning false
+2026-12-31 21:37:00.427 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreaudio:AQ]        LoudnessManager.mm:1222  IsHardwareSupported: no plist loaded, returning false
+2026-12-31 21:37:00.427 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreaudio:AQ]        LoudnessManager.mm:1222  IsHardwareSupported: no plist loaded, returning false
+2026-12-31 21:37:00.679 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreanimation:API] cannot add handler to 0 from 0 - dropping
+2026-12-31 21:37:00.679 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreanimation:API] cannot add handler to 0 from 0 - dropping
+2026-12-31 21:37:00.681 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreanimation:API] cannot add handler to 0 from 0 - dropping
+2026-12-31 21:37:00.681 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreanimation:API] cannot add handler to 0 from 0 - dropping
+2026-12-31 21:37:00.681 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreanimation:API] cannot add handler to 0 from 0 - dropping
+2026-12-31 21:37:00.731 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreanimation:API] cannot add handler to 0 from 0 - dropping
+2026-12-31 21:37:00.731 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreanimation:API] cannot add handler to 0 from 0 - dropping
+2026-12-31 21:37:03.724 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreanimation:API] cannot add handler to 0 from 0 - dropping
+2026-12-31 21:37:03.724 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreanimation:API] cannot add handler to 0 from 0 - dropping
+2026-12-31 21:37:03.735 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreanimation:API] cannot add handler to 0 from 0 - dropping
+2026-12-31 21:37:03.735 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreanimation:API] cannot add handler to 0 from 0 - dropping
+2026-12-31 21:37:04.143 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreanimation:API] cannot add handler to 0 from 0 - dropping
+2026-12-31 21:37:04.143 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreanimation:API] cannot add handler to 0 from 0 - dropping
+2026-12-31 21:37:04.144 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreanimation:API] cannot add handler to 0 from 0 - dropping
+2026-12-31 21:37:04.145 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreanimation:API] cannot add handler to 0 from 0 - dropping
+2026-12-31 21:37:04.145 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreanimation:API] cannot add handler to 0 from 0 - dropping
+2026-12-31 21:37:04.156 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreanimation:API] cannot add handler to 0 from 0 - dropping
+2026-12-31 21:37:04.156 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreanimation:API] cannot add handler to 0 from 0 - dropping
+2026-12-31 21:37:04.227 F  JarvisOrologio Watch App[16748:ca1b] [com.apple.runtime-issues:AVAudioSession Hang Risk]            SessionCore.mm:631   This method can lead to UI unresponsiveness if called on the main thread while the audio session is active.
+2026-12-31 21:37:04.228 F  JarvisOrologio Watch App[16748:ca1b] [com.apple.runtime-issues:AVAudioSession Hang Risk]     AVAudioSession_iOS.mm:978   This method can lead to UI unresponsiveness if called on the main thread. Consider using the asynchronous activate/deactivate API instead for calls from the main thread.
+2026-12-31 21:37:04.229 F  JarvisOrologio Watch App[16748:ca1b] [com.apple.runtime-issues:AVAudioSession Hang Risk]     AVAudioSession_iOS.mm:978   This method can lead to UI unresponsiveness if called on the main thread. Consider using the asynchronous activate/deactivate API instead for calls from the main thread.
+2026-12-31 21:37:04.254 E  JarvisOrologio Watch App[16748:ca35] [com.apple.coreaudio:aqme] iOSSimulatorAudioDevice-16748-1: Abandoning I/O cycle because reconfig pending
+2026-12-31 21:37:04.265 E  JarvisOrologio Watch App[16748:cffe] [com.apple.coreaudio:aqme] iOSSimulatorAudioDevice-16748-1: Abandoning I/O cycle because reconfig pending
+2026-12-31 21:37:04.964 F  JarvisOrologio Watch App[16748:ca1b] [com.apple.runtime-issues:AVAudioSession Hang Risk]     AVAudioSession_iOS.mm:978   This method can lead to UI unresponsiveness if called on the main thread. Consider using the asynchronous activate/deactivate API instead for calls from the main thread.
+2026-12-31 21:37:04.976 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreaudio:AQ]        LoudnessManager.mm:1222  IsHardwareSupported: no plist loaded, returning false
+2026-12-31 21:37:04.976 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreaudio:AQ]        LoudnessManager.mm:1222  IsHardwareSupported: no plist loaded, returning false
+2026-12-31 21:37:04.983 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreaudio:AQ]        LoudnessManager.mm:1222  IsHardwareSupported: no plist loaded, returning false
+2026-12-31 21:37:04.983 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreaudio:AQ]        LoudnessManager.mm:1222  IsHardwareSupported: no plist loaded, returning false
+2026-12-31 21:37:04.990 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreaudio:AQ]        LoudnessManager.mm:1222  IsHardwareSupported: no plist loaded, returning false
+2026-12-31 21:37:04.990 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreaudio:AQ]        LoudnessManager.mm:1222  IsHardwareSupported: no plist loaded, returning false
+2026-12-31 21:37:04.991 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreaudio:AQ]        LoudnessManager.mm:1222  IsHardwareSupported: no plist loaded, returning false
+2026-12-31 21:37:04.991 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreaudio:AQ]        LoudnessManager.mm:1222  IsHardwareSupported: no plist loaded, returning false
+2026-12-31 21:37:05.092 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreanimation:API] cannot add handler to 0 from 0 - dropping
+2026-12-31 21:37:05.093 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreanimation:API] cannot add handler to 0 from 0 - dropping
+2026-12-31 21:37:05.104 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreanimation:API] cannot add handler to 0 from 0 - dropping
+2026-12-31 21:37:05.104 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreanimation:API] cannot add handler to 0 from 0 - dropping
+2026-12-31 21:37:05.172 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreanimation:API] cannot add handler to 0 from 0 - dropping
+2026-12-31 21:37:05.172 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreanimation:API] cannot add handler to 0 from 0 - dropping
+2026-12-31 21:37:05.241 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreanimation:API] cannot add handler to 0 from 0 - dropping
+2026-12-31 21:37:05.241 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreanimation:API] cannot add handler to 0 from 0 - dropping
+2026-12-31 21:37:05.247 F  JarvisOrologio Watch App[16748:ca1b] [com.apple.runtime-issues:AVAudioSession Hang Risk]     AVAudioSession_iOS.mm:978   This method can lead to UI unresponsiveness if called on the main thread. Consider using the asynchronous activate/deactivate API instead for calls from the main thread.
+2026-12-31 21:37:05.264 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreaudio:AQ]        LoudnessManager.mm:1222  IsHardwareSupported: no plist loaded, returning false
+2026-12-31 21:37:05.264 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreaudio:AQ]        LoudnessManager.mm:1222  IsHardwareSupported: no plist loaded, returning false
+2026-12-31 21:37:05.278 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreaudio:AQ]        LoudnessManager.mm:1222  IsHardwareSupported: no plist loaded, returning false
+2026-12-31 21:37:05.278 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreaudio:AQ]        LoudnessManager.mm:1222  IsHardwareSupported: no plist loaded, returning false
+2026-12-31 21:37:05.290 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreaudio:AQ]        LoudnessManager.mm:1222  IsHardwareSupported: no plist loaded, returning false
+2026-12-31 21:37:05.290 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreaudio:AQ]        LoudnessManager.mm:1222  IsHardwareSupported: no plist loaded, returning false
+2026-12-31 21:37:05.291 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreaudio:AQ]        LoudnessManager.mm:1222  IsHardwareSupported: no plist loaded, returning false
+2026-12-31 21:37:05.292 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreaudio:AQ]        LoudnessManager.mm:1222  IsHardwareSupported: no plist loaded, returning false
+2026-12-31 21:37:05.335 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreanimation:API] cannot add handler to 0 from 0 - dropping
+2026-12-31 21:37:05.335 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreanimation:API] cannot add handler to 0 from 0 - dropping
+2026-12-31 21:37:05.375 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreanimation:API] cannot add handler to 0 from 0 - dropping
+2026-12-31 21:37:05.376 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreanimation:API] cannot add handler to 0 from 0 - dropping
+2026-12-31 21:37:05.394 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreanimation:API] cannot add handler to 0 from 0 - dropping
+2026-12-31 21:37:05.394 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreanimation:API] cannot add handler to 0 from 0 - dropping
+2026-12-31 21:37:05.480 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreanimation:API] cannot add handler to 0 from 0 - dropping
+2026-12-31 21:37:05.480 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreanimation:API] cannot add handler to 0 from 0 - dropping
+2026-12-31 21:37:05.495 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreanimation:API] cannot add handler to 0 from 0 - dropping
+2026-12-31 21:37:05.496 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreanimation:API] cannot add handler to 0 from 0 - dropping
+2026-12-31 21:37:05.497 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreanimation:API] cannot add handler to 0 from 0 - dropping
+2026-12-31 21:37:05.497 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreanimation:API] cannot add handler to 0 from 0 - dropping
+2026-12-31 21:37:05.497 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreanimation:API] cannot add handler to 0 from 0 - dropping
+2026-12-31 21:37:05.886 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreanimation:API] cannot add handler to 0 from 0 - dropping
+2026-12-31 21:37:05.886 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreanimation:API] cannot add handler to 0 from 0 - dropping
+2026-12-31 21:37:08.860 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreanimation:API] cannot add handler to 0 from 0 - dropping
+2026-12-31 21:37:08.860 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreanimation:API] cannot add handler to 0 from 0 - dropping
+2026-12-31 21:37:08.865 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreanimation:API] cannot add handler to 0 from 0 - dropping
+2026-12-31 21:37:08.866 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreanimation:API] cannot add handler to 0 from 0 - dropping
+2026-12-31 21:37:09.279 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreanimation:API] cannot add handler to 0 from 0 - dropping
+2026-12-31 21:37:09.279 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreanimation:API] cannot add handler to 0 from 0 - dropping
+2026-12-31 21:37:09.281 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreanimation:API] cannot add handler to 0 from 0 - dropping
+2026-12-31 21:37:09.281 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreanimation:API] cannot add handler to 0 from 0 - dropping
+2026-12-31 21:37:09.281 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreanimation:API] cannot add handler to 0 from 0 - dropping
+2026-12-31 21:37:09.291 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreanimation:API] cannot add handler to 0 from 0 - dropping
+2026-12-31 21:37:09.291 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreanimation:API] cannot add handler to 0 from 0 - dropping
+2026-12-31 21:37:09.339 F  JarvisOrologio Watch App[16748:ca1b] [com.apple.runtime-issues:AVAudioSession Hang Risk]            SessionCore.mm:631   This method can lead to UI unresponsiveness if called on the main thread while the audio session is active.
+2026-12-31 21:37:09.340 F  JarvisOrologio Watch App[16748:ca1b] [com.apple.runtime-issues:AVAudioSession Hang Risk]     AVAudioSession_iOS.mm:978   This method can lead to UI unresponsiveness if called on the main thread. Consider using the asynchronous activate/deactivate API instead for calls from the main thread.
+2026-12-31 21:37:09.341 F  JarvisOrologio Watch App[16748:ca1b] [com.apple.runtime-issues:AVAudioSession Hang Risk]     AVAudioSession_iOS.mm:978   This method can lead to UI unresponsiveness if called on the main thread. Consider using the asynchronous activate/deactivate API instead for calls from the main thread.
+2026-12-31 21:37:09.363 E  JarvisOrologio Watch App[16748:ca31] [com.apple.coreaudio:aqme] iOSSimulatorAudioDevice-16748-1: Abandoning I/O cycle because reconfig pending
+2026-12-31 21:37:09.374 E  JarvisOrologio Watch App[16748:ca31] [com.apple.coreaudio:aqme] iOSSimulatorAudioDevice-16748-1: Abandoning I/O cycle because reconfig pending
+2026-12-31 21:37:09.385 E  JarvisOrologio Watch App[16748:ca37] [com.apple.coreaudio:aqme] iOSSimulatorAudioDevice-16748-1: Abandoning I/O cycle because reconfig pending
+2026-12-31 21:37:10.105 F  JarvisOrologio Watch App[16748:ca1b] [com.apple.runtime-issues:AVAudioSession Hang Risk]     AVAudioSession_iOS.mm:978   This method can lead to UI unresponsiveness if called on the main thread. Consider using the asynchronous activate/deactivate API instead for calls from the main thread.
+2026-12-31 21:37:10.128 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreaudio:AQ]        LoudnessManager.mm:1222  IsHardwareSupported: no plist loaded, returning false
+2026-12-31 21:37:10.129 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreaudio:AQ]        LoudnessManager.mm:1222  IsHardwareSupported: no plist loaded, returning false
+2026-12-31 21:37:10.141 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreaudio:AQ]        LoudnessManager.mm:1222  IsHardwareSupported: no plist loaded, returning false
+2026-12-31 21:37:10.141 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreaudio:AQ]        LoudnessManager.mm:1222  IsHardwareSupported: no plist loaded, returning false
+2026-12-31 21:37:10.147 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreaudio:AQ]        LoudnessManager.mm:1222  IsHardwareSupported: no plist loaded, returning false
+2026-12-31 21:37:10.147 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreaudio:AQ]        LoudnessManager.mm:1222  IsHardwareSupported: no plist loaded, returning false
+2026-12-31 21:37:10.147 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreaudio:AQ]        LoudnessManager.mm:1222  IsHardwareSupported: no plist loaded, returning false
+2026-12-31 21:37:10.147 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreaudio:AQ]        LoudnessManager.mm:1222  IsHardwareSupported: no plist loaded, returning false
+2026-12-31 21:37:10.268 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreanimation:API] cannot add handler to 0 from 0 - dropping
+2026-12-31 21:37:10.268 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreanimation:API] cannot add handler to 0 from 0 - dropping
+2026-12-31 21:37:10.272 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreanimation:API] cannot add handler to 0 from 0 - dropping
+2026-12-31 21:37:10.272 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreanimation:API] cannot add handler to 0 from 0 - dropping
+2026-12-31 21:37:10.400 F  JarvisOrologio Watch App[16748:ca1b] [com.apple.runtime-issues:AVAudioSession Hang Risk]     AVAudioSession_iOS.mm:978   This method can lead to UI unresponsiveness if called on the main thread. Consider using the asynchronous activate/deactivate API instead for calls from the main thread.
+2026-12-31 21:37:10.424 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreaudio:AQ]        LoudnessManager.mm:1222  IsHardwareSupported: no plist loaded, returning false
+2026-12-31 21:37:10.424 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreaudio:AQ]        LoudnessManager.mm:1222  IsHardwareSupported: no plist loaded, returning false
+2026-12-31 21:37:10.433 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreaudio:AQ]        LoudnessManager.mm:1222  IsHardwareSupported: no plist loaded, returning false
+2026-12-31 21:37:10.434 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreaudio:AQ]        LoudnessManager.mm:1222  IsHardwareSupported: no plist loaded, returning false
+2026-12-31 21:37:10.448 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreaudio:AQ]        LoudnessManager.mm:1222  IsHardwareSupported: no plist loaded, returning false
+2026-12-31 21:37:10.448 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreaudio:AQ]        LoudnessManager.mm:1222  IsHardwareSupported: no plist loaded, returning false
+2026-12-31 21:37:10.449 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreaudio:AQ]        LoudnessManager.mm:1222  IsHardwareSupported: no plist loaded, returning false
+2026-12-31 21:37:10.449 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreaudio:AQ]        LoudnessManager.mm:1222  IsHardwareSupported: no plist loaded, returning false
+2026-12-31 21:37:10.547 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreanimation:API] cannot add handler to 0 from 0 - dropping
+2026-12-31 21:37:10.547 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreanimation:API] cannot add handler to 0 from 0 - dropping
+2026-12-31 21:37:10.590 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreanimation:API] cannot add handler to 0 from 0 - dropping
+2026-12-31 21:37:10.590 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreanimation:API] cannot add handler to 0 from 0 - dropping
+2026-12-31 21:37:10.661 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreanimation:API] cannot add handler to 0 from 0 - dropping
+2026-12-31 21:37:10.661 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreanimation:API] cannot add handler to 0 from 0 - dropping
+2026-12-31 21:37:10.702 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreanimation:API] cannot add handler to 0 from 0 - dropping
+2026-12-31 21:37:10.703 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreanimation:API] cannot add handler to 0 from 0 - dropping
+2026-12-31 21:37:10.704 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreanimation:API] cannot add handler to 0 from 0 - dropping
+2026-12-31 21:37:10.704 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreanimation:API] cannot add handler to 0 from 0 - dropping
+2026-12-31 21:37:10.704 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreanimation:API] cannot add handler to 0 from 0 - dropping
+2026-12-31 21:37:11.106 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreanimation:API] cannot add handler to 0 from 0 - dropping
+2026-12-31 21:37:11.106 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreanimation:API] cannot add handler to 0 from 0 - dropping
+2026-12-31 21:37:14.415 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreanimation:API] cannot add handler to 0 from 0 - dropping
+2026-12-31 21:37:14.416 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreanimation:API] cannot add handler to 0 from 0 - dropping
+2026-12-31 21:37:14.424 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreanimation:API] cannot add handler to 0 from 0 - dropping
+2026-12-31 21:37:14.424 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreanimation:API] cannot add handler to 0 from 0 - dropping
+2026-12-31 21:37:14.855 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreanimation:API] cannot add handler to 0 from 0 - dropping
+2026-12-31 21:37:14.855 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreanimation:API] cannot add handler to 0 from 0 - dropping
+2026-12-31 21:37:14.857 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreanimation:API] cannot add handler to 0 from 0 - dropping
+2026-12-31 21:37:14.857 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreanimation:API] cannot add handler to 0 from 0 - dropping
+2026-12-31 21:37:14.857 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreanimation:API] cannot add handler to 0 from 0 - dropping
+2026-12-31 21:37:14.919 F  JarvisOrologio Watch App[16748:ca1b] [com.apple.runtime-issues:AVAudioSession Hang Risk]            SessionCore.mm:631   This method can lead to UI unresponsiveness if called on the main thread while the audio session is active.
+2026-12-31 21:37:14.920 F  JarvisOrologio Watch App[16748:ca1b] [com.apple.runtime-issues:AVAudioSession Hang Risk]     AVAudioSession_iOS.mm:978   This method can lead to UI unresponsiveness if called on the main thread. Consider using the asynchronous activate/deactivate API instead for calls from the main thread.
+2026-12-31 21:37:14.922 F  JarvisOrologio Watch App[16748:ca1b] [com.apple.runtime-issues:AVAudioSession Hang Risk]     AVAudioSession_iOS.mm:978   This method can lead to UI unresponsiveness if called on the main thread. Consider using the asynchronous activate/deactivate API instead for calls from the main thread.
+2026-12-31 21:37:14.953 E  JarvisOrologio Watch App[16748:ca31] [com.apple.coreaudio:aqme] iOSSimulatorAudioDevice-16748-1: Abandoning I/O cycle because reconfig pending
+2026-12-31 21:37:14.964 E  JarvisOrologio Watch App[16748:ca31] [com.apple.coreaudio:aqme] iOSSimulatorAudioDevice-16748-1: Abandoning I/O cycle because reconfig pending
+2026-12-31 21:37:14.977 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreanimation:API] cannot add handler to 0 from 0 - dropping
+2026-12-31 21:37:14.978 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreanimation:API] cannot add handler to 0 from 0 - dropping
+2026-12-31 21:37:15.598 F  JarvisOrologio Watch App[16748:ca1b] [com.apple.runtime-issues:AVAudioSession Hang Risk]     AVAudioSession_iOS.mm:978   This method can lead to UI unresponsiveness if called on the main thread. Consider using the asynchronous activate/deactivate API instead for calls from the main thread.
+2026-12-31 21:37:15.623 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreaudio:AQ]        LoudnessManager.mm:1222  IsHardwareSupported: no plist loaded, returning false
+2026-12-31 21:37:15.623 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreaudio:AQ]        LoudnessManager.mm:1222  IsHardwareSupported: no plist loaded, returning false
+2026-12-31 21:37:15.630 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreaudio:AQ]        LoudnessManager.mm:1222  IsHardwareSupported: no plist loaded, returning false
+2026-12-31 21:37:15.630 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreaudio:AQ]        LoudnessManager.mm:1222  IsHardwareSupported: no plist loaded, returning false
+2026-12-31 21:37:15.640 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreaudio:AQ]        LoudnessManager.mm:1222  IsHardwareSupported: no plist loaded, returning false
+2026-12-31 21:37:15.640 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreaudio:AQ]        LoudnessManager.mm:1222  IsHardwareSupported: no plist loaded, returning false
+2026-12-31 21:37:15.640 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreaudio:AQ]        LoudnessManager.mm:1222  IsHardwareSupported: no plist loaded, returning false
+2026-12-31 21:37:15.641 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreaudio:AQ]        LoudnessManager.mm:1222  IsHardwareSupported: no plist loaded, returning false
+2026-12-31 21:37:15.767 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreanimation:API] cannot add handler to 0 from 0 - dropping
+2026-12-31 21:37:15.767 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreanimation:API] cannot add handler to 0 from 0 - dropping
+2026-12-31 21:37:15.785 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreanimation:API] cannot add handler to 0 from 0 - dropping
+2026-12-31 21:37:15.785 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreanimation:API] cannot add handler to 0 from 0 - dropping
+2026-12-31 21:37:15.904 F  JarvisOrologio Watch App[16748:ca1b] [com.apple.runtime-issues:AVAudioSession Hang Risk]     AVAudioSession_iOS.mm:978   This method can lead to UI unresponsiveness if called on the main thread. Consider using the asynchronous activate/deactivate API instead for calls from the main thread.
+2026-12-31 21:37:15.928 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreaudio:AQ]        LoudnessManager.mm:1222  IsHardwareSupported: no plist loaded, returning false
+2026-12-31 21:37:15.928 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreaudio:AQ]        LoudnessManager.mm:1222  IsHardwareSupported: no plist loaded, returning false
+2026-12-31 21:37:15.945 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreaudio:AQ]        LoudnessManager.mm:1222  IsHardwareSupported: no plist loaded, returning false
+2026-12-31 21:37:15.945 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreaudio:AQ]        LoudnessManager.mm:1222  IsHardwareSupported: no plist loaded, returning false
+2026-12-31 21:37:15.959 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreaudio:AQ]        LoudnessManager.mm:1222  IsHardwareSupported: no plist loaded, returning false
+2026-12-31 21:37:15.959 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreaudio:AQ]        LoudnessManager.mm:1222  IsHardwareSupported: no plist loaded, returning false
+2026-12-31 21:37:15.960 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreaudio:AQ]        LoudnessManager.mm:1222  IsHardwareSupported: no plist loaded, returning false
+2026-12-31 21:37:15.960 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreaudio:AQ]        LoudnessManager.mm:1222  IsHardwareSupported: no plist loaded, returning false
+2026-12-31 21:37:16.123 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreanimation:API] cannot add handler to 0 from 0 - dropping
+2026-12-31 21:37:16.123 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreanimation:API] cannot add handler to 0 from 0 - dropping
+2026-12-31 21:37:16.195 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreanimation:API] cannot add handler to 0 from 0 - dropping
+2026-12-31 21:37:16.195 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreanimation:API] cannot add handler to 0 from 0 - dropping
+2026-12-31 21:37:16.586 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreanimation:API] cannot add handler to 0 from 0 - dropping
+2026-12-31 21:37:16.586 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreanimation:API] cannot add handler to 0 from 0 - dropping
+2026-12-31 21:37:19.228 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreanimation:API] cannot add handler to 0 from 0 - dropping
+2026-12-31 21:37:19.228 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreanimation:API] cannot add handler to 0 from 0 - dropping
+2026-12-31 21:37:19.233 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreanimation:API] cannot add handler to 0 from 0 - dropping
+2026-12-31 21:37:19.233 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreanimation:API] cannot add handler to 0 from 0 - dropping
+2026-12-31 21:37:19.641 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreanimation:API] cannot add handler to 0 from 0 - dropping
+2026-12-31 21:37:19.641 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreanimation:API] cannot add handler to 0 from 0 - dropping
+2026-12-31 21:37:19.642 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreanimation:API] cannot add handler to 0 from 0 - dropping
+2026-12-31 21:37:19.642 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreanimation:API] cannot add handler to 0 from 0 - dropping
+2026-12-31 21:37:19.642 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreanimation:API] cannot add handler to 0 from 0 - dropping
+2026-12-31 21:37:19.658 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreanimation:API] cannot add handler to 0 from 0 - dropping
+2026-12-31 21:37:19.658 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreanimation:API] cannot add handler to 0 from 0 - dropping
+2026-12-31 21:37:19.708 F  JarvisOrologio Watch App[16748:ca1b] [com.apple.runtime-issues:AVAudioSession Hang Risk]            SessionCore.mm:631   This method can lead to UI unresponsiveness if called on the main thread while the audio session is active.
+2026-12-31 21:37:19.709 F  JarvisOrologio Watch App[16748:ca1b] [com.apple.runtime-issues:AVAudioSession Hang Risk]     AVAudioSession_iOS.mm:978   This method can lead to UI unresponsiveness if called on the main thread. Consider using the asynchronous activate/deactivate API instead for calls from the main thread.
+2026-12-31 21:37:19.709 F  JarvisOrologio Watch App[16748:ca1b] [com.apple.runtime-issues:AVAudioSession Hang Risk]     AVAudioSession_iOS.mm:978   This method can lead to UI unresponsiveness if called on the main thread. Consider using the asynchronous activate/deactivate API instead for calls from the main thread.
+2026-12-31 21:37:19.731 E  JarvisOrologio Watch App[16748:ca35] [com.apple.coreaudio:aqme] iOSSimulatorAudioDevice-16748-1: Abandoning I/O cycle because reconfig pending
+2026-12-31 21:37:19.742 E  JarvisOrologio Watch App[16748:cffd] [com.apple.coreaudio:aqme] iOSSimulatorAudioDevice-16748-1: Abandoning I/O cycle because reconfig pending
+2026-12-31 21:37:20.515 F  JarvisOrologio Watch App[16748:ca1b] [com.apple.runtime-issues:AVAudioSession Hang Risk]     AVAudioSession_iOS.mm:978   This method can lead to UI unresponsiveness if called on the main thread. Consider using the asynchronous activate/deactivate API instead for calls from the main thread.
+2026-12-31 21:37:20.530 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreaudio:AQ]        LoudnessManager.mm:1222  IsHardwareSupported: no plist loaded, returning false
+2026-12-31 21:37:20.530 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreaudio:AQ]        LoudnessManager.mm:1222  IsHardwareSupported: no plist loaded, returning false
+2026-12-31 21:37:20.541 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreaudio:AQ]        LoudnessManager.mm:1222  IsHardwareSupported: no plist loaded, returning false
+2026-12-31 21:37:20.541 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreaudio:AQ]        LoudnessManager.mm:1222  IsHardwareSupported: no plist loaded, returning false
+2026-12-31 21:37:20.547 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreaudio:AQ]        LoudnessManager.mm:1222  IsHardwareSupported: no plist loaded, returning false
+2026-12-31 21:37:20.547 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreaudio:AQ]        LoudnessManager.mm:1222  IsHardwareSupported: no plist loaded, returning false
+2026-12-31 21:37:20.548 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreaudio:AQ]        LoudnessManager.mm:1222  IsHardwareSupported: no plist loaded, returning false
+2026-12-31 21:37:20.549 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreaudio:AQ]        LoudnessManager.mm:1222  IsHardwareSupported: no plist loaded, returning false
+2026-12-31 21:37:20.656 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreanimation:API] cannot add handler to 0 from 0 - dropping
+2026-12-31 21:37:20.656 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreanimation:API] cannot add handler to 0 from 0 - dropping
+2026-12-31 21:37:20.668 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreanimation:API] cannot add handler to 0 from 0 - dropping
+2026-12-31 21:37:20.668 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreanimation:API] cannot add handler to 0 from 0 - dropping
+2026-12-31 21:37:20.756 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreanimation:API] cannot add handler to 0 from 0 - dropping
+2026-12-31 21:37:20.756 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreanimation:API] cannot add handler to 0 from 0 - dropping
+2026-12-31 21:37:20.838 F  JarvisOrologio Watch App[16748:ca1b] [com.apple.runtime-issues:AVAudioSession Hang Risk]     AVAudioSession_iOS.mm:978   This method can lead to UI unresponsiveness if called on the main thread. Consider using the asynchronous activate/deactivate API instead for calls from the main thread.
+2026-12-31 21:37:20.856 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreaudio:AQ]        LoudnessManager.mm:1222  IsHardwareSupported: no plist loaded, returning false
+2026-12-31 21:37:20.856 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreaudio:AQ]        LoudnessManager.mm:1222  IsHardwareSupported: no plist loaded, returning false
+2026-12-31 21:37:20.870 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreaudio:AQ]        LoudnessManager.mm:1222  IsHardwareSupported: no plist loaded, returning false
+2026-12-31 21:37:20.870 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreaudio:AQ]        LoudnessManager.mm:1222  IsHardwareSupported: no plist loaded, returning false
+2026-12-31 21:37:20.880 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreaudio:AQ]        LoudnessManager.mm:1222  IsHardwareSupported: no plist loaded, returning false
+2026-12-31 21:37:20.880 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreaudio:AQ]        LoudnessManager.mm:1222  IsHardwareSupported: no plist loaded, returning false
+2026-12-31 21:37:20.880 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreaudio:AQ]        LoudnessManager.mm:1222  IsHardwareSupported: no plist loaded, returning false
+2026-12-31 21:37:20.880 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreaudio:AQ]        LoudnessManager.mm:1222  IsHardwareSupported: no plist loaded, returning false
+2026-12-31 21:37:20.935 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreanimation:API] cannot add handler to 0 from 0 - dropping
+2026-12-31 21:37:20.935 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreanimation:API] cannot add handler to 0 from 0 - dropping
+2026-12-31 21:37:21.074 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreanimation:API] cannot add handler to 0 from 0 - dropping
+2026-12-31 21:37:21.074 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreanimation:API] cannot add handler to 0 from 0 - dropping
+2026-12-31 21:37:21.075 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreanimation:API] cannot add handler to 0 from 0 - dropping
+2026-12-31 21:37:21.075 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreanimation:API] cannot add handler to 0 from 0 - dropping
+2026-12-31 21:37:21.075 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreanimation:API] cannot add handler to 0 from 0 - dropping
+2026-12-31 21:37:21.486 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreanimation:API] cannot add handler to 0 from 0 - dropping
+2026-12-31 21:37:21.486 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreanimation:API] cannot add handler to 0 from 0 - dropping
+2026-12-31 21:37:25.270 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreanimation:API] cannot add handler to 0 from 0 - dropping
+2026-12-31 21:37:25.270 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreanimation:API] cannot add handler to 0 from 0 - dropping
+2026-12-31 21:37:25.274 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreanimation:API] cannot add handler to 0 from 0 - dropping
+2026-12-31 21:37:25.274 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreanimation:API] cannot add handler to 0 from 0 - dropping
+2026-12-31 21:37:25.688 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreanimation:API] cannot add handler to 0 from 0 - dropping
+2026-12-31 21:37:25.688 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreanimation:API] cannot add handler to 0 from 0 - dropping
+2026-12-31 21:37:25.689 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreanimation:API] cannot add handler to 0 from 0 - dropping
+2026-12-31 21:37:25.689 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreanimation:API] cannot add handler to 0 from 0 - dropping
+2026-12-31 21:37:25.689 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreanimation:API] cannot add handler to 0 from 0 - dropping
+2026-12-31 21:37:25.702 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreanimation:API] cannot add handler to 0 from 0 - dropping
+2026-12-31 21:37:25.702 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreanimation:API] cannot add handler to 0 from 0 - dropping
+2026-12-31 21:37:25.728 F  JarvisOrologio Watch App[16748:ca1b] [com.apple.runtime-issues:AVAudioSession Hang Risk]            SessionCore.mm:631   This method can lead to UI unresponsiveness if called on the main thread while the audio session is active.
+2026-12-31 21:37:25.729 F  JarvisOrologio Watch App[16748:ca1b] [com.apple.runtime-issues:AVAudioSession Hang Risk]     AVAudioSession_iOS.mm:978   This method can lead to UI unresponsiveness if called on the main thread. Consider using the asynchronous activate/deactivate API instead for calls from the main thread.
+2026-12-31 21:37:25.730 F  JarvisOrologio Watch App[16748:ca1b] [com.apple.runtime-issues:AVAudioSession Hang Risk]     AVAudioSession_iOS.mm:978   This method can lead to UI unresponsiveness if called on the main thread. Consider using the asynchronous activate/deactivate API instead for calls from the main thread.
+2026-12-31 21:37:25.758 E  JarvisOrologio Watch App[16748:cffd] [com.apple.coreaudio:aqme] iOSSimulatorAudioDevice-16748-1: Abandoning I/O cycle because reconfig pending
+2026-12-31 21:37:25.769 E  JarvisOrologio Watch App[16748:ca31] [com.apple.coreaudio:aqme] iOSSimulatorAudioDevice-16748-1: Abandoning I/O cycle because reconfig pending
+2026-12-31 21:37:26.525 F  JarvisOrologio Watch App[16748:ca1b] [com.apple.runtime-issues:AVAudioSession Hang Risk]     AVAudioSession_iOS.mm:978   This method can lead to UI unresponsiveness if called on the main thread. Consider using the asynchronous activate/deactivate API instead for calls from the main thread.
+2026-12-31 21:37:26.542 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreaudio:AQ]        LoudnessManager.mm:1222  IsHardwareSupported: no plist loaded, returning false
+2026-12-31 21:37:26.542 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreaudio:AQ]        LoudnessManager.mm:1222  IsHardwareSupported: no plist loaded, returning false
+2026-12-31 21:37:26.549 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreaudio:AQ]        LoudnessManager.mm:1222  IsHardwareSupported: no plist loaded, returning false
+2026-12-31 21:37:26.549 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreaudio:AQ]        LoudnessManager.mm:1222  IsHardwareSupported: no plist loaded, returning false
+2026-12-31 21:37:26.555 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreaudio:AQ]        LoudnessManager.mm:1222  IsHardwareSupported: no plist loaded, returning false
+2026-12-31 21:37:26.555 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreaudio:AQ]        LoudnessManager.mm:1222  IsHardwareSupported: no plist loaded, returning false
+2026-12-31 21:37:26.556 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreaudio:AQ]        LoudnessManager.mm:1222  IsHardwareSupported: no plist loaded, returning false
+2026-12-31 21:37:26.556 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreaudio:AQ]        LoudnessManager.mm:1222  IsHardwareSupported: no plist loaded, returning false
+2026-12-31 21:37:26.681 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreanimation:API] cannot add handler to 0 from 0 - dropping
+2026-12-31 21:37:26.681 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreanimation:API] cannot add handler to 0 from 0 - dropping
+2026-12-31 21:37:26.701 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreanimation:API] cannot add handler to 0 from 0 - dropping
+2026-12-31 21:37:26.701 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreanimation:API] cannot add handler to 0 from 0 - dropping
+2026-12-31 21:37:26.755 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreanimation:API] cannot add handler to 0 from 0 - dropping
+2026-12-31 21:37:26.755 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreanimation:API] cannot add handler to 0 from 0 - dropping
+2026-12-31 21:37:26.871 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreanimation:API] cannot add handler to 0 from 0 - dropping
+2026-12-31 21:37:26.871 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreanimation:API] cannot add handler to 0 from 0 - dropping
+2026-12-31 21:37:26.874 F  JarvisOrologio Watch App[16748:ca1b] [com.apple.runtime-issues:AVAudioSession Hang Risk]     AVAudioSession_iOS.mm:978   This method can lead to UI unresponsiveness if called on the main thread. Consider using the asynchronous activate/deactivate API instead for calls from the main thread.
+2026-12-31 21:37:26.887 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreaudio:AQ]        LoudnessManager.mm:1222  IsHardwareSupported: no plist loaded, returning false
+2026-12-31 21:37:26.888 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreaudio:AQ]        LoudnessManager.mm:1222  IsHardwareSupported: no plist loaded, returning false
+2026-12-31 21:37:26.898 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreaudio:AQ]        LoudnessManager.mm:1222  IsHardwareSupported: no plist loaded, returning false
+2026-12-31 21:37:26.898 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreaudio:AQ]        LoudnessManager.mm:1222  IsHardwareSupported: no plist loaded, returning false
+2026-12-31 21:37:26.906 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreaudio:AQ]        LoudnessManager.mm:1222  IsHardwareSupported: no plist loaded, returning false
+2026-12-31 21:37:26.906 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreaudio:AQ]        LoudnessManager.mm:1222  IsHardwareSupported: no plist loaded, returning false
+2026-12-31 21:37:26.906 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreaudio:AQ]        LoudnessManager.mm:1222  IsHardwareSupported: no plist loaded, returning false
+2026-12-31 21:37:26.906 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreaudio:AQ]        LoudnessManager.mm:1222  IsHardwareSupported: no plist loaded, returning false
+2026-12-31 21:37:26.986 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreanimation:API] cannot add handler to 0 from 0 - dropping
+2026-12-31 21:37:26.986 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreanimation:API] cannot add handler to 0 from 0 - dropping
+2026-12-31 21:37:27.061 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreanimation:API] cannot add handler to 0 from 0 - dropping
+2026-12-31 21:37:27.061 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreanimation:API] cannot add handler to 0 from 0 - dropping
+2026-12-31 21:37:27.147 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreanimation:API] cannot add handler to 0 from 0 - dropping
+2026-12-31 21:37:27.147 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreanimation:API] cannot add handler to 0 from 0 - dropping
+2026-12-31 21:37:27.535 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreanimation:API] cannot add handler to 0 from 0 - dropping
+2026-12-31 21:37:27.535 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreanimation:API] cannot add handler to 0 from 0 - dropping
+2026-12-31 21:37:59.838 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreanimation:API] cannot add handler to 0 from 0 - dropping
+2026-12-31 21:37:59.838 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreanimation:API] cannot add handler to 0 from 0 - dropping
+2026-12-31 21:37:59.845 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreanimation:API] cannot add handler to 0 from 0 - dropping
+2026-12-31 21:37:59.845 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreanimation:API] cannot add handler to 0 from 0 - dropping
+2026-12-31 21:38:00.331 F  JarvisOrologio Watch App[16748:ca1b] [com.apple.runtime-issues:AVAudioSession Hang Risk]            SessionCore.mm:631   This method can lead to UI unresponsiveness if called on the main thread while the audio session is active.
+2026-12-31 21:38:00.332 F  JarvisOrologio Watch App[16748:ca1b] [com.apple.runtime-issues:AVAudioSession Hang Risk]     AVAudioSession_iOS.mm:978   This method can lead to UI unresponsiveness if called on the main thread. Consider using the asynchronous activate/deactivate API instead for calls from the main thread.
+2026-12-31 21:38:00.334 F  JarvisOrologio Watch App[16748:ca1b] [com.apple.runtime-issues:AVAudioSession Hang Risk]     AVAudioSession_iOS.mm:978   This method can lead to UI unresponsiveness if called on the main thread. Consider using the asynchronous activate/deactivate API instead for calls from the main thread.
+2026-12-31 21:38:00.382 E  JarvisOrologio Watch App[16748:ca37] [com.apple.coreaudio:aqme] iOSSimulatorAudioDevice-16748-1: Abandoning I/O cycle because reconfig pending
+2026-12-31 21:38:00.393 E  JarvisOrologio Watch App[16748:ca37] [com.apple.coreaudio:aqme] iOSSimulatorAudioDevice-16748-1: Abandoning I/O cycle because reconfig pending
+2026-12-31 21:38:00.404 E  JarvisOrologio Watch App[16748:ca31] [com.apple.coreaudio:aqme] iOSSimulatorAudioDevice-16748-1: Abandoning I/O cycle because reconfig pending
+2026-12-31 21:38:00.414 E  JarvisOrologio Watch App[16748:ca31] [com.apple.coreaudio:aqme] iOSSimulatorAudioDevice-16748-1: Abandoning I/O cycle because reconfig pending
+2026-12-31 21:38:00.445 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreanimation:API] cannot add handler to 0 from 0 - dropping
+2026-12-31 21:38:00.445 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreanimation:API] cannot add handler to 0 from 0 - dropping
+2026-12-31 21:38:00.446 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreanimation:API] cannot add handler to 0 from 0 - dropping
+2026-12-31 21:38:00.446 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreanimation:API] cannot add handler to 0 from 0 - dropping
+2026-12-31 21:38:00.446 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreanimation:API] cannot add handler to 0 from 0 - dropping
+2026-12-31 21:38:00.496 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreanimation:API] cannot add handler to 0 from 0 - dropping
+2026-12-31 21:38:00.496 E  JarvisOrologio Watch App[16748:ca1b] [com.apple.coreanimation:API] cannot add handler to 0 from 0 - dropping

@@ -1,0 +1,28 @@
+Thu Dec 31 21:26:18 UTC 2026
+Apple-Watch-SE-3-44mm · watchOS-27-0 · CCCE36D2-AE5D-4494-BB78-E91477A4CFF3
+Device already booted, nothing to do.
+
+Thu Dec 31 21:28:03 UTC 2026
+it.discosizer.jarvis.watchkitapp
+it.discosizer.jarvis.watchkitapp: 6138
+/Users/runner/Library/Developer/CoreSimulator/Devices/CCCE36D2-AE5D-4494-BB78-E91477A4CFF3/data/Containers/Data/Application/59F92D37-E07D-4979-8C0A-C1D091D073A5/Documents
+finito
+    1.67  laboratorio · schermo (184.0, 224.0) · watchOS 27.0 · momenti 7
+   34.94  bene  codice alto: davanti Workshop, letture 1, fermo 534.1 ms, memoria 33.1 MB
+   39.81  bene  codice fondo: davanti Workshop, letture 1, fermo 219.1 ms, memoria 33.2 MB
+   46.23  bene  prova alto: davanti Workshop, letture 1, fermo 209.6 ms, memoria 33.2 MB
+   51.13  bene  prova fondo: davanti Workshop, letture 1, fermo 252.0 ms, memoria 33.1 MB
+   55.88  bene  correggo alto: davanti Workshop, letture 1, fermo 202.3 ms, memoria 33.1 MB
+   60.40  bene  correggo fondo: davanti Workshop, letture 1, fermo 224.2 ms, memoria 33.1 MB
+   65.19  bene  modifica alto: davanti Workshop, letture 1, fermo 229.7 ms, memoria 33.1 MB
+   74.90  bene  modifica fondo: davanti Workshop, letture 1, fermo 223.1 ms, memoria 33.2 MB
+   81.39  bene  correggi alto: davanti Workshop, letture 1, fermo 178.5 ms, memoria 33.0 MB
+   85.88  bene  correggi fondo: davanti Workshop, letture 1, fermo 230.9 ms, memoria 33.1 MB
+   90.52  bene  tutte alto: davanti Workshop, letture 1, fermo 210.0 ms, memoria 33.1 MB
+   95.21  bene  tutte fondo: davanti Workshop, letture 1, fermo 217.1 ms, memoria 33.1 MB
+   99.91  bene  errore alto: davanti Workshop, letture 1, fermo 227.0 ms, memoria 37.0 MB
+  104.45  bene  errore fondo: davanti Workshop, letture 1, fermo 179.5 ms, memoria 37.4 MB
+  153.14  bene  finito il lavoro: letture in nove secondi 0
+  154.18  fine · laboratorio, storte 0
+      25
+Thu Dec 31 21:32:22 UTC 2026

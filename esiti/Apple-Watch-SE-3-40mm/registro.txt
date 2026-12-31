@@ -1,0 +1,17 @@
+    1.48  laboratorio · schermo (162.0, 197.0) · watchOS 27.0 · momenti 7
+   34.89  bene  codice alto: davanti Workshop, letture 1, fermo 696.8 ms, memoria 35.8 MB
+   40.53  bene  codice fondo: davanti Workshop, letture 1, fermo 219.2 ms, memoria 36.8 MB
+   45.61  bene  prova alto: davanti Workshop, letture 1, fermo 267.7 ms, memoria 36.8 MB
+   50.13  bene  prova fondo: davanti Workshop, letture 1, fermo 308.8 ms, memoria 38.1 MB
+   57.06  bene  correggo alto: davanti Workshop, letture 1, fermo 191.9 ms, memoria 38.0 MB
+   61.86  bene  correggo fondo: davanti Workshop, letture 1, fermo 202.0 ms, memoria 38.3 MB
+   66.99  bene  modifica alto: davanti Workshop, letture 1, fermo 239.7 ms, memoria 38.7 MB
+   72.55  bene  modifica fondo: davanti Workshop, letture 1, fermo 269.3 ms, memoria 38.6 MB
+   79.30  bene  correggi alto: davanti Workshop, letture 1, fermo 222.5 ms, memoria 38.5 MB
+   90.54  bene  correggi fondo: davanti Workshop, letture 1, fermo 199.1 ms, memoria 38.5 MB
+   95.17  bene  tutte alto: davanti Workshop, letture 1, fermo 207.4 ms, memoria 38.7 MB
+  100.17  bene  tutte fondo: davanti Workshop, letture 1, fermo 230.4 ms, memoria 38.6 MB
+  105.06  bene  errore alto: davanti Workshop, letture 1, fermo 291.1 ms, memoria 38.8 MB
+  110.14  bene  errore fondo: davanti Workshop, letture 1, fermo 196.5 ms, memoria 38.8 MB
+  160.12  bene  finito il lavoro: letture in nove secondi 0
+  161.15  fine · laboratorio, storte 0
