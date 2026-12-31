@@ -371,7 +371,7 @@ caso("correggi: non migliora", async () => {
 
 // ── VOCE, VERSIONI, PUBBLICA ──
 const LOTTI = { lotti: [{ nome: "A", pezzi: 10 }, { nome: "B", pezzi: 5 }] };
-const conDati = (m, dati = LOTTI, altro = {}) => { pronta(m, altro); if (dati) m.tavole.jarvis_app_dati.push({ app: "magazzino", dati, aggiornata: m.iso() }); };
+const conDati = (m, dati = LOTTI, altro = {}) => { pronta(m, altro); if (dati) m.tavole.jarvis_app_dati.push({ app: "magazzino", dati: structuredClone(dati), aggiornata: m.iso() }); };
 const detta = (dati, risposta = "Segnato, Sir.") => JSON.stringify({ dati, risposta });
 caso("voce: la forma giusta", async () => {
   const m = nuovo({ modello: { voce: detta({ lotti: [...LOTTI.lotti, { nome: "C", pezzi: 7 }] }) } }); conDati(m);
@@ -382,6 +382,45 @@ for (const [nome, storti] of [["un numero scritto come testo", { lotti: [...LOTT
   uguale("alla seconda ce la fa", [r.dati?.lotti?.length, m.modello.length], [3, 2]);
   m = nuovo({ modello: { voce: detta(storti) } }); conDati(m); r = await m.chiama({ azione: "voce", id: "magazzino", frase: "aggiungi C da 7" });
   uguale("se no non tocca niente", [r.dati, m.tavole.jarvis_app_dati[0].dati, /non l'ho segnato/i.test(r.risposta)], [null, LOTTI, true]);
+});
+const CASSA = { interi: 20, ridotti: 10, bar: 300, spese: [{ id: "a1", nome: "Musica", importo: 80 }, { id: "a2", nome: "Luci", importo: 12.5 }], note: "" };
+caso("voce: i conti li fa il codice", async () => {
+  const { contoDati: c, contiFatti: f } = nuovo().funzioni, conto = (x) => c(x, CASSA);
+  for (const [x, v] of [["interi*15+ridotti*10+bar", 700], ["interi*15 + ridotti*10 + bar - somma(spese, importo)", 607.5], ["dati.bar/3", 100], ["somma(spese, importo*2)", 185], ["conta(spese)", 2], ["(80+12.5)*2", 185], ["-bar+301", 1], ["somma(spese,importo)/conta(spese)", 46.25], ["somma(note, x)", null], ["alert(1)", null], ["bar/0", null], ["bar +", null], ["guadagno", null], ["bar;1", null], ["constructor.name", null], ["somma(spese, nome)", null], ["conta(spese, importo > 50)", 1], ["somma(spese, importo, nome = 'musica')", 80], ["somma(spese, importo, nome != 'Musica')", 12.5], ["conta(spese, importo*2 >= 25)", 2],
+    ["media(spese, importo)", 46.25], ["max(spese, importo)", 80], ["min(spese, importo)-2", 10.5], ["conta(spese, importo >)", null], ["conta(spese, nome > 'a')", null], ["somma(spese)", null], ["max(spese, importo, nome = 'zzz')", null], ["conta(spese, nome = 'zzz')", 0], ["conta(interi)", null], ["somma(spese, importo) somma(spese, importo)", null]]) uguale(x, conto(x), v);
+  uguale("lista vuota", [c("somma(spese, importo*(1+2))", { spese: [] }), c("conta(spese)", { spese: [] }), c("somma(spese, (importo", { spese: [] })], [0, 0, null]);
+  uguale("i prezzi scritti come testo", c("somma(l, p*q)", { l: [{ p: "12,50", q: 2 }, { p: "3.5 €", q: "2" }] }), 32);
+  uguale("scritti come da noi", f("Entrate {interi*15+ridotti*10+bar} €, uscite {somma(spese, importo)} €, valore {bar*10} €.", CASSA, {}, "").testo, "Entrate 700 €, uscite 92,50 €, valore 3.000 €.");
+  uguale("un numero a mente non passa", [f("Entrate 550 €.", CASSA, {}, "").no, f("Bar {bra} €", CASSA, {}, "").no], ["550 non è nei dati", "il conto {bra} non si legge"]);
+  uguale("quelli veri sì", ["Interi 20, ridotti 10, Luci 12,50 €.", "Due spese: 2 in tutto.", "Ne ha 0.", "Le ho aggiunto i 7 che ha detto."].map((x) => f(x, CASSA, {}, "aggiungine 7").no), ["", "", "", ""]);
+  uguale("date, ore e codici", f("Il 6 marzo alle 9:30, codice 8001234567890, prima erano 5.", { d: "2027-03-06T09:30", c: "8001234567890" }, { x: 5 }, "").no, "");
+});
+caso("voce: il conto sbagliato si richiede", async () => {
+  const nuovi = { lotti: [...LOTTI.lotti, { nome: "C", pezzi: 7 }] };
+  let m = nuovo({ modello: { voce: [detta(nuovi, "Segnato: in tutto 25 pezzi, Sir."), detta(nuovi, "Segnato: in tutto {somma(lotti, pezzi)} pezzi, Sir.")] } }); conDati(m); let r = await m.chiama({ azione: "voce", id: "magazzino", frase: "aggiungi C da 7" });
+  uguale("la seconda volta giusto", [r.risposta, r.dati.lotti.length, m.modello.length], ["Segnato: in tutto 22 pezzi, Sir.", 3, 2]); vedi("gli si dice quale", /Nella risposta 25 non è nei dati/.test(m.modello[1].domanda), m.modello[1].domanda.slice(-200));
+  m = nuovo({ modello: { voce: detta(nuovi, "In tutto 25 pezzi.") } }); conDati(m); r = await m.chiama({ azione: "voce", id: "magazzino", frase: "aggiungi C da 7" });
+  uguale("se insiste: segnato, senza il numero", [r.risposta, m.tavole.jarvis_app_dati[0].dati.lotti.length], ["Segnato, Sir. I conti li vede nella pagina.", 3]);
+  m = nuovo({ modello: { voce: detta(null, "Sono 25 pezzi.") } }); conDati(m); r = await m.chiama({ azione: "voce", id: "magazzino", frase: "quanti pezzi ho?" });
+  uguale("una domanda: non inventa", [r.risposta, r.dati, m.tavole.jarvis_app_dati[0].dati], ["Questo conto a voce non mi torna, Sir: lo guardi nella pagina.", null, LOTTI]);
+  m = nuovo({ modello: { voce: [detta(nuovi, "In tutto 25."), detta({ lotti: [] }, "In tutto {conta(lotti)}.")] } }); conDati(m); r = await m.chiama({ azione: "voce", id: "magazzino", frase: "aggiungi C da 7" });
+  uguale("la seconda volta i dati si rompono: restano i primi", [r.dati.lotti.length, r.risposta], [3, "Segnato, Sir. I conti li vede nella pagina."]);
+});
+caso("voce: un id nuovo per ogni voce nuova", async () => {
+  const { idNuovi: g } = nuovo().funzioni, F = "1798743522490-89772", es = { spese: [{ id: F, nome: "Musica", importo: 50 }] }, id = (d) => d.spese.map((x) => x.id);
+  const uno = g({ spese: [{ id: F, nome: "Musica", importo: 80 }] }, { spese: [] }, es); vedi("quello dell'esempio non si usa", id(uno)[0] !== F && /^\d{13}-/.test(id(uno)[0]), id(uno));
+  const due = g({ spese: [{ id: "x1-9999", nome: "Luci", importo: 9 }, { id: "x1-9999", nome: "Musica", importo: 80 }] }, { spese: [{ id: "x1-9999", nome: "Luci", importo: 9 }] }, es); vedi("quella che c'era tiene il suo, la nuova no", id(due)[0] === "x1-9999" && id(due)[1] !== "x1-9999", id(due));
+  const sopra = g({ spese: [{ id: "x1-9999", nome: "Musica", importo: 80 }, { id: "x1-9999", nome: "Luci", importo: 9 }] }, { spese: [{ id: "x1-9999", nome: "Luci", importo: 9 }] }, es); vedi("anche se la nuova va in cima", id(sopra)[1] === "x1-9999" && id(sopra)[0] !== "x1-9999", id(sopra));
+  uguale("numeri: il prossimo", g({ l: [{ id: 1, n: "a" }, { id: 2, n: "b" }, { id: 2, n: "c" }] }, { l: [{ id: 1, n: "a" }, { id: 2, n: "b" }] }, null).l.map((x) => x.id), [1, 2, 3]);
+  uguale("una voce cambiata tiene il suo", g({ l: [{ id: "k-1", n: 5 }] }, { l: [{ id: "k-1", n: 4 }] }, null), { l: [{ id: "k-1", n: 5 }] });
+  const neg = g({ prodotti: [{ id: F, n: "Luna" }], carrello: [{ id: F, q: 1 }], ultimo: F }, {}, { prodotti: [{ id: F }] }); vedi("catalogo e carrello restano legati", neg.prodotti[0].id === neg.carrello[0].id && neg.ultimo === neg.prodotti[0].id && neg.ultimo !== F, neg);
+  uguale("niente id, niente cambia", g(LOTTI, LOTTI, LOTTI), LOTTI);
+});
+caso("fatto: corto e pulito", async () => {
+  const { fattoDa: f } = nuovo().funzioni;
+  uguale("una frase sola", f('la mostra ora si chiama "Tele di mare", dal 6 al 29 marzo. La prova "nome" ha un elemento.'), "la mostra ora si chiama «Tele di mare», dal 6 al 29 marzo");
+  uguale("i decimali non spezzano", f("prezzo a 12.50 euro. Fatto."), "prezzo a 12.50 euro"); uguale("corto resta", f("fondo chiaro, tasti rossi."), "fondo chiaro, tasti rossi");
+  const lungo = f(`la mostra si chiama Tele di mare con date dal 6 al 29 marzo e luogo Sala del Molo a Viareggio (titolo, intestazione, sezione Dove, piè di pagina, menù, descrizione) e altro`); vedi("si ferma a una parola intera", lungo.length <= 140 && !/[(,\s]$/.test(lungo) && !lungo.includes("(") , lungo);
 });
 caso("voce: togliere si può", async () => { const m = nuovo({ modello: { voce: detta({ lotti: [{ nome: "A", pezzi: 10 }] }, "Tolto B, Sir.") } }); conDati(m); const r = await m.chiama({ azione: "voce", id: "magazzino", frase: "elimina il lotto B" }); uguale("tolto", [r.dati?.lotti?.length, m.modello.length], [1, 1]); });
 caso("voce: app ancora vuota", async () => {
@@ -448,7 +487,15 @@ caso("automazione: chiamami", async () => {
   const a = m.tavole.jarvis_automazioni[0]; a.prossima = m.iso(); await m.chiama({ azione: "giro" }); await m.finisci(); uguale("poi squilla", m.spinte.map((s) => [s.tipo, s.detto]), [["automazione", "Sir, è ora di alzarsi."]]);
 });
 caso("automazione: il riassunto arriva", async () => {
-  const m = nuovo({ modello: { automazione: '{"nome":"Riassunto","passi":[{"fai":"dati","app":"magazzino"},{"fai":"chiedi","domanda":"quanti pezzi in tutto?"}]}', altro: "In magazzino ha 15 pezzi, Sir." } }); conDati(m); const r = await auto(m, "ogni lunedì e giovedì alle 9 dimmi quanti pezzi ho"); uguale("la risposta, non «fatto»", r.automazione.prove.notifica, "In magazzino ha 15 pezzi, Sir.");
+  const m = nuovo({ modello: { automazione: '{"nome":"Riassunto","passi":[{"fai":"dati","app":"magazzino"},{"fai":"chiedi","domanda":"quanti pezzi in tutto?"}]}', altro: "In magazzino ha {somma(lotti, pezzi)} pezzi, Sir." } }); conDati(m); const r = await auto(m, "ogni lunedì e giovedì alle 9 dimmi quanti pezzi ho"); uguale("la risposta, non «fatto»", r.automazione.prove.notifica, "In magazzino ha 15 pezzi, Sir.");
+});
+caso("automazione: i conti a mente non si mandano", async () => {
+  const j = '{"nome":"Riassunto","passi":[{"fai":"dati","app":"magazzino"},{"fai":"chiedi","domanda":"quanti pezzi in tutto?"}]}';
+  let m = nuovo({ modello: { automazione: j, altro: ["In magazzino ha 25 pezzi, Sir.", "In magazzino ha {somma(lotti, pezzi)} pezzi, Sir."] } }); conDati(m); let r = await auto(m, "ogni lunedì alle 9 dimmi quanti pezzi ho"); uguale("alla seconda è giusto", [r.automazione.accesa, r.automazione.prove.notifica], [true, "In magazzino ha 15 pezzi, Sir."]);
+  m = nuovo({ modello: { automazione: j, altro: "In magazzino ha 25 pezzi, Sir." } }); conDati(m); r = await auto(m, "ogni lunedì alle 9 dimmi quanti pezzi ho"); uguale("se insiste resta spenta, e dice perché", [m.tavole.jarvis_automazioni[0].accesa, r.frase, m.notifiche.length], [false, "L'ho scritta ma resta spenta, Sir: il conto non torna.", 0]);
+  m = nuovo({ modello: { automazione: j, altro: "In magazzino ha {somma(lotti, pezzi)} pezzi, Sir." } }); conDati(m, null, { esempio: LOTTI }); r = await auto(m, "ogni lunedì alle 9 dimmi quanti pezzi ho"); uguale("app ancora vuota: provata con dati finti, e lo dice", [r.automazione.prove.notifica, r.automazione.prove.elenco.find((e) => e.n === "PASSI").parziale], ["In magazzino ha 15 pezzi, Sir.", "Magazzino è ancora vuota: provata con dati finti"]);
+  m.tavole.jarvis_automazioni[0].prossima = m.iso(); await m.chiama({ azione: "giro" }); await m.finisci(); uguale("quando parte davvero fa zero", m.notifiche.map((n) => n.testo), ["In magazzino ha 0 pezzi, Sir."]);
+  m = nuovo({ siti: { "https://denim.it": () => ({ testo: "Jeans 1947 a 320 euro" }) }, modello: { automazione: '{"nome":"Denim","passi":[{"fai":"sito","url":"https://denim.it"},{"fai":"chiedi","domanda":"riassumi"}]}', altro: "Sir, un jeans del 1947; un disco del 1977 da ascoltare." } }); r = await auto(m, "ogni lunedì alle 9 riassumi denim.it"); uguale("senza i dati di un'app non c'è conto da fare", r.automazione.accesa, true);
 });
 caso("automazione: programma non finito", async () => {
   const m = nuovo({ ora: 15, macchina: macchina(() => [["SCRITTURA", true], ["PARTENZA", false, "si ferma con un errore"]]), modello: { automazione: '{"nome":"Copia","programma":"copia i file"}', scheda: '{"prove":[]}', codice: "def main():\n    pass\nmain()", correzione: "no" } }); await auto(m, "ogni notte copia i file"); await m.finisci(); const a = m.tavole.jarvis_automazioni[0], p = m.tavole.jarvis_app[0];
