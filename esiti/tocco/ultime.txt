@@ -1,40 +1,40 @@
-394.6281 F 51
-394.7340 F 46
-394.8805 F 62
-395.3505 F 67
-395.4506 F 62
-395.5007 F 50
-395.6698 F 57
-395.8082 F 55
-396.4077 F 49
-396.5339 F 49
-396.7798 F 54
-396.9187 F 67
-397.0141 F 73
-397.0643 F 50
-397.1185 F 54
-397.2010 F 55
-397.2698 F 47
-397.3689 F 71
-397.4806 F 94
-397.6007 F 120
-397.6543 F 54
-397.7374 F 52
-397.8596 F 83
-397.9672 F 81
-398.0173 F 50
-398.0672 F 50
-398.1674 F 70
-398.3435 F 75
-398.4277 F 59
-398.5247 F 74
-398.6395 F 68
-398.7009 F 61
-398.7955 F 95
-398.8517 F 56
-398.9385 F 70
-399.0304 F 54
-399.0793 F 49
-399.1287 F 49
-399.2339 F 80
-399.3042 F 50
+491.3172 F 67
+491.4007 F 50
+491.6979 F 103
+491.8068 F 47
+492.1237 F 317
+492.1865 F 63
+492.1866 B 306 libsystem_kernel.dylib`mach_msg2_trap < libsystem_kernel.dylib`mach_msg2_internal < libsystem_kernel.dylib`mach_msg_overwrite < libsystem_kernel.dylib`mach_msg < CoreFoundation`__CFRunLoopServiceMachPort < CoreFoundation`__CFRunLoopRun < CoreFoundation`CFRunLoopRunSpecific < GraphicsServices`GSEventRunModal < UIKitCore`-[UIApplication _run] < UIKitCore`UIApplicationMain < SwiftUI`$s7SwiftUI17KitRendererCommon33_ACC2C5639A7D76F611E170E831FCA491LLys5NeverOyXlXpFAESpySpys4Int8VGSgGXEfU_ < SwiftUI`$s7SwiftUI6runAppys5NeverOxAA0D0RzlF < SwiftUI`$s7SwiftUI3AppPAAE4mainyyFZ < Untitled Project.debug.dylib`$s16Untitled_Project9JarvisAppV5$mainyyFZ < Untitled Project.debug.dylib`__debug_main_executable_dylib_entry_point < 0x102f053d4 < 0x102ddab98
+492.4438 E {"aperto":false,"chiesto":true,"come":"lungo","ok":false,"passi":0,"più a sinistra":0,"prova":"ws-swipe","torna":16}
+492.5925 F 64
+493.3460 E {"frase":"a che punto è Magazzino","ms":4,"ok":true,"prova":"ws-voce","risposta":"Magazzino è pronta, Sir: 11 prove su 11."}
+493.4183 F 90
+493.4900 F 55
+493.6474 F 109
+493.9343 F 199
+494.1516 G fascia -1 riceve? accesa true spenta false rett (359.8500000000001, 119.16666666666666, 38.0, 105.18465914023201) dito (330.0, 454.0) dentro false foglio false stato 0
+494.1521 G fascia 1 riceve? accesa false spenta false rett (0.0, 0.0, 0.0, 0.0) dito (330.0, 454.0) dentro false foglio false stato 0
+494.1453 T giu 330.0 454.0 arrivato 494.1647
+494.1661 F 49
+494.2574 F 55
+494.3453 T su 130.0 454.0 arrivato 494.3684
+494.3686 M 7
+494.3691 P tick
+494.3708 F 69
+494.4415 F 71
+494.5280 F 60
+494.6093 F 81
+494.6918 F 56
+494.8505 F 64
+494.9008 F 50
+495.0673 F 133
+495.1344 F 67
+495.1839 F 50
+495.2980 F 71
+495.4462 F 120
+495.8174 F 265
+495.9687 E {"aperto":false,"chiesto":true,"come":"svelto","ok":false,"passi":0,"più a sinistra":0,"prova":"ws-swipe","torna":16}
+495.9744 E {"frase":"a che punto è Magazzino","ms":4,"ok":true,"prova":"ws-voce","risposta":"Magazzino è pronta, Sir: 11 prove su 11."}
+496.0201 F 76
+496.1307 F 85
+496.2749 F 117

@@ -7,3 +7,47 @@
 341.0558 E {"frase":"crea un'app per i lotti in magazzino","ms":437,"ok":true,"prova":"ws-voce","risposta":"Ci lavoro, Sir: di solito un paio di minuti. Può fare altro, Le dico io quando è pronta."}
 373.9481 I isola del Workshop: senza gettone
 373.9841 E {"frase":"crea un sito col listino delle serigrafie","ms":236,"ok":true,"prova":"ws-voce","risposta":"Ci lavoro, Sir: di solito un paio di minuti. Può fare altro, Le dico io quando è pronta."}
+407.5218 E {"alta":"(16.1, 244.0, 361.0, 64.0)","bassa":"(16.1, 422.0, 361.0, 64.0)","ok":true,"prova":"ws-scorri-righe"}
+410.4624 E {"come":"in giù da una riga","da":"200,276","fatti":-358,"ok":true,"pan":"0 1 2","prima":843,"prova":"ws-colpo","velocità":500}
+413.4396 E {"come":"in giù da sopra una riga","da":"350,232","fatti":-440,"ok":true,"pan":"0 1 2","prima":843,"prova":"ws-colpo","velocità":500}
+415.3086 E {"come":"in su da una riga","da":"200,576","fatti":300,"ok":true,"pan":"0 1 2","prima":543,"prova":"ws-colpo","velocità":500}
+418.1591 E {"come":"in giù da una riga","da":"200,276","fatti":-408,"ok":true,"pan":"0 1 2","prima":843,"prova":"ws-colpo","velocità":500}
+420.8380 E {"come":"in giù da sopra una riga","da":"350,232","fatti":-352,"ok":true,"pan":"0 1 2","prima":843,"prova":"ws-colpo","velocità":500}
+422.7399 E {"come":"in su da una riga","da":"200,576","fatti":300,"ok":true,"pan":"0 1 2","prima":543,"prova":"ws-colpo","velocità":500}
+425.7288 E {"come":"in giù da una riga","da":"200,276","fatti":-554,"ok":true,"pan":"0 1 2","prima":843,"prova":"ws-colpo","velocità":800}
+426.8786 E {"come":"in giù da sopra una riga","da":"350,232","fatti":-212,"ok":true,"pan":"0 1 2","prima":843,"prova":"ws-colpo","velocità":800}
+428.5010 E {"come":"in su da una riga","da":"200,576","fatti":300,"ok":true,"pan":"0 1 2","prima":543,"prova":"ws-colpo","velocità":800}
+431.5680 E {"come":"in giù da una riga","da":"200,276","fatti":-567,"ok":true,"pan":"0 1 2","prima":843,"prova":"ws-colpo","velocità":800}
+434.5644 E {"come":"in giù da sopra una riga","da":"350,232","fatti":-537,"ok":true,"pan":"0 1 2","prima":843,"prova":"ws-colpo","velocità":800}
+436.1238 E {"come":"in su da una riga","da":"200,576","fatti":300,"ok":true,"pan":"0 1 2","prima":543,"prova":"ws-colpo","velocità":800}
+439.0612 E {"come":"in giù da una riga","da":"200,276","fatti":-663,"ok":true,"pan":"0 1 2","prima":843,"prova":"ws-colpo","velocità":1200}
+442.1682 E {"come":"in giù da sopra una riga","da":"350,232","fatti":-655,"ok":true,"pan":"0 1 2","prima":843,"prova":"ws-colpo","velocità":1200}
+443.6019 E {"come":"in su da una riga","da":"200,576","fatti":300,"ok":true,"pan":"0 1 2","prima":543,"prova":"ws-colpo","velocità":1200}
+446.6025 E {"come":"in giù da una riga","da":"200,276","fatti":-746,"ok":true,"pan":"0 1 2","prima":843,"prova":"ws-colpo","velocità":1200}
+449.6752 E {"come":"in giù da sopra una riga","da":"350,232","fatti":-621,"ok":true,"pan":"0 1 2","prima":843,"prova":"ws-colpo","velocità":1200}
+451.1850 E {"come":"in su da una riga","da":"200,576","fatti":300,"ok":true,"pan":"0 1 2","prima":543,"prova":"ws-colpo","velocità":1200}
+453.4584 E {"come":"in giù da una riga","da":"200,276","fatti":-843,"ok":true,"pan":"0 1 2","prima":843,"prova":"ws-colpo","velocità":1800}
+455.5852 E {"come":"in giù da sopra una riga","da":"350,232","fatti":-843,"ok":true,"pan":"0 1 2","prima":843,"prova":"ws-colpo","velocità":1800}
+457.0375 E {"come":"in su da una riga","da":"200,576","fatti":300,"ok":true,"pan":"0 1 2","prima":543,"prova":"ws-colpo","velocità":1800}
+459.2033 E {"come":"in giù da una riga","da":"200,276","fatti":-843,"ok":true,"pan":"0 2","prima":843,"prova":"ws-colpo","velocità":1800}
+461.6042 E {"come":"in giù da sopra una riga","da":"350,232","fatti":-843,"ok":true,"pan":"0 1 2","prima":843,"prova":"ws-colpo","velocità":1800}
+462.9715 E {"come":"in su da una riga","da":"200,576","fatti":300,"ok":true,"pan":"0 1 2","prima":543,"prova":"ws-colpo","velocità":1800}
+464.6720 E {"come":"in giù da una riga","da":"200,276","fatti":-843,"ok":true,"pan":"0 1 2","prima":843,"prova":"ws-colpo","velocità":2600}
+466.4216 E {"come":"in giù da sopra una riga","da":"350,232","fatti":-843,"ok":true,"pan":"0 1 2","prima":843,"prova":"ws-colpo","velocità":2600}
+467.8147 E {"come":"in su da una riga","da":"200,576","fatti":300,"ok":true,"pan":"0 1 2","prima":543,"prova":"ws-colpo","velocità":2600}
+469.4250 E {"come":"in giù da una riga","da":"200,276","fatti":-843,"ok":true,"pan":"0 1 2","prima":843,"prova":"ws-colpo","velocità":2600}
+471.0520 E {"come":"in giù da sopra una riga","da":"350,232","fatti":-843,"ok":true,"pan":"0 1 2","prima":843,"prova":"ws-colpo","velocità":2600}
+472.4842 E {"come":"in su da una riga","da":"200,576","fatti":300,"ok":true,"pan":"0 1 2","prima":543,"prova":"ws-colpo","velocità":2600}
+474.0079 E {"come":"in giù da una riga","da":"200,276","fatti":-843,"ok":true,"pan":"0 1 2","prima":843,"prova":"ws-colpo","velocità":4000}
+476.1826 E {"come":"in giù da sopra una riga","da":"350,232","fatti":-843,"ok":true,"pan":"0 1 2","prima":843,"prova":"ws-colpo","velocità":4000}
+477.5838 E {"come":"in su da una riga","da":"200,576","fatti":300,"ok":true,"pan":"0 1 2","prima":543,"prova":"ws-colpo","velocità":4000}
+479.2742 E {"come":"in giù da una riga","da":"200,276","fatti":-843,"ok":true,"pan":"0 1 2","prima":843,"prova":"ws-colpo","velocità":4000}
+481.2443 E {"come":"in giù da sopra una riga","da":"350,232","fatti":-843,"ok":true,"pan":"0 1 2","prima":843,"prova":"ws-colpo","velocità":4000}
+482.5829 E {"come":"in su da una riga","da":"200,576","fatti":300,"ok":true,"pan":"0 1 2","prima":543,"prova":"ws-colpo","velocità":4000}
+482.6143 E {"frase":"a che punto è Magazzino","ms":30,"ok":true,"prova":"ws-voce","risposta":"Magazzino è pronta, Sir: 11 prove su 11."}
+489.5288 E {"aperto":false,"chiesto":false,"come":"corto","ok":false,"passi":0,"più a sinistra":0,"prova":"ws-swipe","torna":16}
+489.5342 E {"frase":"a che punto è Magazzino","ms":4,"ok":true,"prova":"ws-voce","risposta":"Magazzino è pronta, Sir: 11 prove su 11."}
+492.4438 E {"aperto":false,"chiesto":true,"come":"lungo","ok":false,"passi":0,"più a sinistra":0,"prova":"ws-swipe","torna":16}
+493.3460 E {"frase":"a che punto è Magazzino","ms":4,"ok":true,"prova":"ws-voce","risposta":"Magazzino è pronta, Sir: 11 prove su 11."}
+495.9687 E {"aperto":false,"chiesto":true,"come":"svelto","ok":false,"passi":0,"più a sinistra":0,"prova":"ws-swipe","torna":16}
+495.9744 E {"frase":"a che punto è Magazzino","ms":4,"ok":true,"prova":"ws-voce","risposta":"Magazzino è pronta, Sir: 11 prove su 11."}
