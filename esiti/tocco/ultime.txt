@@ -1,40 +1,40 @@
-1299.2673 F 124
-1299.4010 F 134
-1299.5172 F 83
-1299.6291 R pagina ferma dopo su fondo 200-260: 585 ms, da -23 a 0 di 843
-1299.6332 E {"catena":"PlatformGroupContainer < SCORRE","come":"fondo 200-260","da":"200,260","dopo":0,"fondo":843,"gesti":"TiraTendina=5 UIScrollViewDelayedTouchesBeganGestureRecognizer=5 UIScrollViewPanGestureRecognizer=1 UIScrollViewPanGestureRecognizer=2 _UISystemGestureGateGestureRecognizer=5","ok":true,"prima":843,"prova":"ws-fondo","sotto":"Magazzino, Supabase · magazzino","subito":-23,"vista":"PlatformGroupContainer"}
-1299.6513 F 134
-1299.7273 G fascia -1 riceve? accesa true spenta false rett (359.8500000000001, 119.16666666666666, 38.0, 105.18465914023201) dito (200.0, 640.0) dentro false foglio false stato 0
-1299.7276 G fascia 1 riceve? accesa false spenta false rett (0.0, 0.0, 0.0, 0.0) dito (200.0, 640.0) dentro false foglio false stato 0
-1299.6755 T giu 200.0 640.0 arrivato 1299.7285
-1299.7387 F 87
-1299.8584 F 120
-1300.0015 F 143
-1300.0861 F 85
-1300.2005 F 114
-1300.2255 T su 200.0 340.0 arrivato 1300.2755
-1300.2758 M 8
-1300.3005 F 100
-1300.4175 F 117
-1300.5339 F 117
-1300.6173 F 83
-1300.6839 F 67
-1300.8009 F 117
-1300.8839 F 83
-1301.0007 F 117
-1301.5172 F 499
-1301.5172 B 325 libsystem_kernel.dylib`mach_msg2_trap < libsystem_kernel.dylib`mach_msg2_internal < libsystem_kernel.dylib`mach_msg_overwrite < libsystem_kernel.dylib`mach_msg < QuartzCore`_ZN2CA7Context4pingEv < QuartzCore`-[CAContext waitForCommitId:timeout:] < RenderBox`_ZN2RB12CommitMarker8Observer14test_displayedEbd < RenderBox`_ZN2RB18SharedSurfaceGroup20wait_for_allocationsERNS_19SharedSurfaceClientE < RenderBox`_ZN2RB18SharedSurfaceGroup14add_subsurfaceERNS_19SharedSurfaceClientE14MTLPixelFormatNS_10ColorSpaceEfNS_9OptionSetINS_15IOSurfaceOptionEhEEDv2_ifPU33objcproto22_RBDisplayListContents11objc_objectNS5_INS_14SubsurfaceFlagEhEEDv4_fU13block_pointerFvRNS_16SharedSubsurfaceEE < RenderBox`-[RBLayer displayWithBounds:callback:] < RenderBox`-[RBLayer display] < QuartzCore`_ZN2CA5Layer28layout_and_display_if_neededEPNS_11TransactionE < QuartzCore`_ZN2CA7Context18commit_transactionEPNS_11TransactionEdPd < QuartzCore`_ZN2CA11Transaction6commitEv < QuartzCore`_ZN2CA11Transaction5flushEv < QuartzCore`_ZN2CA11Transaction25flush_as_runloop_observerEb < UIKitCore`_UIApplicationFlushCATransaction < UIKitCore`__setupUpdateSequence_block_invoke_2 < UIKitCore`_UIUpdateSequenceRunNext < UIKitCore`schedulerStepScheduledMainSectionContinue < UpdateCycle`_ZN2UC10DriverCore18continueProcessingEv < CoreFoundation`__CFRUNLOOP_IS_CALLING_OUT_TO_A_SOURCE0_PERFORM_FUNCTION__ < CoreFoundation`__CFRunLoopDoSource0 < CoreFoundation`__CFRunLoopDoSources0 < CoreFoundation`__CFRunLoopRun < CoreFoundation`_CFRunLoopRunSpecificWithOptions < GraphicsServices`GSEventRunModal < UIKitCore`UIApplicationMain < SwiftUI`$s7SwiftUI17KitRendererCommon33_ACC2C5639A7D76F611E170E831FCA491LLys5NeverOyXlXpFAESpySpys4Int8VGSgGXEfU_ < SwiftUI`$s7SwiftUI6runAppys5NeverOxAA0D0RzlF < SwiftUI`$s7SwiftUI3AppPAAE4mainyyFZ < Untitled Project.debug.dylib`$s16Untitled_Project9JarvisAppV5$mainyyFZ < Untitled Project.debug.dylib`__debug_main_executable_dylib_entry_point < dyld`dyld-internal < 0x1023f9e80
-1301.6678 F 132
-1301.7173 F 50
-1301.8418 F 106
-1301.9674 F 125
-1302.0843 F 97
-1302.2008 F 117
-1302.2839 F 83
-1302.4007 F 117
-1302.5662 R pagina ferma dopo giù: 1748 ms, da 323 a 473 di 843
-1302.5839 F 164
-1302.6851 G fascia -1 riceve? accesa true spenta false rett (359.8500000000001, 119.16666666666666, 38.0, 105.18465914023201) dito (200.0, 640.0) dentro false foglio false stato 0
-1302.6853 G fascia 1 riceve? accesa false spenta false rett (0.0, 0.0, 0.0, 0.0) dito (200.0, 640.0) dentro false foglio false stato 0
-1302.6104 T giu 200.0 640.0 arrivato 1302.6857
-1302.7053 F 121
+1363.0339 F 62
+1363.1569 R pagina ferma dopo giù: 2040 ms, da 317 a 555 di 907
+1363.1676 F 134
+1363.2464 G fascia -1 riceve? accesa true spenta false rett (359.8500000000001, 119.16666666666666, 38.0, 105.18465914023201) dito (200.0, 640.0) dentro false foglio false stato 0
+1363.2465 G fascia 1 riceve? accesa false spenta false rett (0.0, 0.0, 0.0, 0.0) dito (200.0, 640.0) dentro false foglio false stato 0
+1363.2043 T giu 200.0 640.0 arrivato 1363.2478
+1363.2554 F 71
+1363.3489 F 93
+1363.5514 F 151
+1363.6019 F 50
+1363.7543 T su 200.0 340.0 arrivato 1363.8124
+1363.8125 M 11
+1363.8172 F 149
+1364.0172 F 179
+1364.0839 F 50
+1364.2006 F 117
+1364.2505 F 50
+1364.3506 F 100
+1364.4008 F 50
+1364.5173 F 117
+1364.6673 F 116
+1364.7339 F 67
+1364.8508 F 117
+1364.9261 R pagina ferma dopo giù: 711 ms, da 840 a 907 di 907
+1365.0524 F 176
+1365.3005 F 215
+1365.4672 F 115
+1365.5078 G fascia -1 riceve? accesa true spenta false rett (359.8500000000001, 119.16666666666666, 38.0, 105.18465914023201) dito (105.0, 731.6666666666666) dentro false foglio false stato 0
+1365.5080 G fascia 1 riceve? accesa false spenta false rett (0.0, 0.0, 0.0, 0.0) dito (105.0, 731.6666666666666) dentro false foglio false stato 0
+1365.4921 T giu 105.0 731.7 arrivato 1365.5091
+1365.5154 F 48
+1365.5587 T su 105.0 731.7 arrivato 1365.9914
+1365.9914 M 0
+1365.9921 P tick
+1366.0339 F 483
+1366.0339 B 438 libsystem_kernel.dylib`__psynch_mutexwait < libsystem_pthread.dylib`_pthread_mutex_firstfit_lock_wait < libsystem_pthread.dylib`_pthread_mutex_firstfit_lock_slow < libsystem_pthread.dylib`_pthread_cond_wait < Metal`-[_MTLCommandBuffer waitUntilScheduled] < RenderBox`_ZN2RB11RenderFrameD2Ev < RenderBox`_ZN2RB18SharedSurfaceGroup21render_updates_deviceERNS_6vectorINS0_13SurfaceUpdateELm4EjEE < RenderBox`_ZZN2RB18SharedSurfaceGroup14render_updatesEvEN3$_08__invokeEPv < libdispatch.dylib`_dispatch_client_callout < libdispatch.dylib`_dispatch_lane_barrier_sync_invoke_and_complete < RenderBox`_ZN2RB18SharedSurfaceGroup14render_updatesEv < libdispatch.dylib`_dispatch_client_callout < libdispatch.dylib`_dispatch_lane_barrier_sync_invoke_and_complete < QuartzCore`_ZN2CA11Transaction19run_commit_handlersE18CATransactionPhase < QuartzCore`_ZN2CA7Context18commit_transactionEPNS_11TransactionEdPd < QuartzCore`_ZN2CA11Transaction6commitEv < QuartzCore`_ZN2CA11Transaction5flushEv < QuartzCore`_ZN2CA11Transaction25flush_as_runloop_observerEb < UIKitCore`_UIApplicationFlushCATransaction < UIKitCore`__setupUpdateSequence_block_invoke_2 < UIKitCore`_UIUpdateSequenceRunNext < UIKitCore`schedulerStepScheduledMainSectionContinue < UpdateCycle`_ZN2UC10DriverCore18continueProcessingEv < CoreFoundation`__CFMachPortPerform < CoreFoundation`__CFRUNLOOP_IS_CALLING_OUT_TO_A_SOURCE1_PERFORM_FUNCTION__ < CoreFoundation`__CFRunLoopDoSource1 < CoreFoundation`__CFRunLoopRun < CoreFoundation`_CFRunLoopRunSpecificWithOptions < GraphicsServices`GSEventRunModal < UIKitCore`UIApplicationMain < SwiftUI`$s7SwiftUI17KitRendererCommon33_ACC2C5639A7D76F611E170E831FCA491LLys5NeverOyXlXpFAESpySpys4Int8VGSgGXEfU_ < SwiftUI`$s7SwiftUI6runAppys5NeverOxAA0D0RzlF < SwiftUI`$s7SwiftUI3AppPAAE4mainyyFZ < Untitled Project.debug.dylib`$s16Untitled_Project9JarvisAppV5$mainyyFZ < Untitled Project.debug.dylib`__debug_main_executable_dylib_entry_point < dyld`dyld-internal < 0x1023f9e80
+1366.1345 F 56
+1366.2506 F 98
+1366.3339 F 48
+1366.4929 E {"dove":"82,722 46×18","ferma-ms":483,"ok":false,"prova":"ws-tocco","tasto":"Denim"}
