@@ -50,3 +50,15 @@
 1472.2163 E {"frase":"crea un sito col listino delle serigrafie","ms":304,"ok":true,"prova":"ws-voce","risposta":"Ci lavoro, Sir: di solito un paio di minuti. Può fare altro, Le dico io quando è pronta."}
 1505.2279 E {"ferma-ms":4382,"lavoro":"e","ok":false,"passi":["Capisco","Codice","Prova","Correggo 1 di 3","Prova","Non finita"],"prova":"ws-segui","secondi":33}
 1510.9123 E {"ok":true,"passi":["Capisco","Codice","Prova","Correggo 1 di 3","Prova","Non finita"],"presa":true,"prova":"ws-non-finita"}
+1525.4823 E {"aperta":false,"ok":false,"prova":"ws-fucina-prove"}
+1527.2625 E {"dove":"110,649 72×34","ferma-ms":717,"ok":false,"prova":"ws-tocco","tasto":"PROVE"}
+1531.0683 I isola del Workshop: senza gettone
+1531.5281 E {"dove":"199,759 180×39","ferma-ms":216,"ok":true,"prova":"ws-tocco","tasto":"Correggi"}
+1547.1053 E {"ok":true,"prova":"ws-correggi"}
+1558.1735 E {"dove":"263,756 59×52","ferma-ms":262,"ok":true,"prova":"ws-tocco","tasto":"Pubblica"}
+1558.8889 E {"frase":"JARVIS: «3 prove non passano: «SCHERMO», «TOCCO» e «Somma due lotti». La metto online lo stesso, Sir?»","ok":true,"prova":"ws-pubblica-storta"}
+1560.0986 E {"dove":"12,759 180×39","ferma-ms":133,"ok":true,"prova":"ws-tocco","tasto":"No"}
+1560.0998 E {"ok":true,"prova":"ws-non-pubblicata"}
+1561.4684 E {"dove":"305,59 76×44","ferma-ms":228,"ok":true,"prova":"ws-tocco","tasto":"Torna al Workshop"}
+1565.6629 I isola del Workshop: senza gettone
+1565.6813 E {"frase":"crea un sito vetrina per le tele","ms":192,"ok":true,"prova":"ws-voce","risposta":"Ci lavoro, Sir: di solito un paio di minuti. Può fare altro, Le dico io quando è pronta."}
