@@ -52,3 +52,13 @@
 1865.9366 E {"ok":false,"passi":["Capisco","Codice","Prova","Correggo 1 di 3","Prova","Non finita"],"presa":true,"prova":"ws-non-finita"}
 1874.5329 E {"ok":false,"perché":"la zona PROVA non c'è","prova":"ws-fucina-prove","zone":[100,900]}
 1877.0170 E {"ok":false,"perché":"non lo trovo","prova":"ws-tocco","tasto":"Correggi"}
+1900.2148 E {"ok":false,"prova":"ws-correggi"}
+1906.6542 E {"dove":"263,756 59×52","ferma-ms":171,"ok":true,"prova":"ws-tocco","tasto":"Pubblica"}
+1912.5010 E {"frase":"JARVIS: «Un'app coi dati resta in JARVIS, Sir: online si aprirebbe vuota e non salverebbe niente. La usa da qui, anche a voce.»","ok":false,"prova":"ws-pubblica-storta"}
+1915.7626 E {"ok":false,"perché":"non lo trovo","prova":"ws-tocco","tasto":"No"}
+1916.2376 E {"ok":true,"prova":"ws-non-pubblicata"}
+1918.5530 E {"ok":false,"perché":"non lo trovo","prova":"ws-tocco","tasto":"Torna al Workshop"}
+1924.1408 I isola del Workshop: senza gettone
+1924.1889 E {"frase":"crea un sito vetrina per le tele","ms":193,"ok":true,"prova":"ws-voce","risposta":"Ci lavoro, Sir: di solito un paio di minuti. Può fare altro, Le dico io quando è pronta."}
+1939.4556 E {"ferma-ms":684,"lavoro":"f","ok":false,"passi":["Capisco","Codice","Da provare"],"prova":"ws-segui","secondi":15}
+1944.3249 E {"ok":true,"passi":["Capisco","Codice","Da provare"],"presa":true,"prova":"ws-da-provare"}
