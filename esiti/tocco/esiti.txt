@@ -79,3 +79,45 @@
 653.6953 E {"ok":true,"passi":["Prova","Pronta"],"prova":"ws-provata-dopo"}
 655.3644 R pagina ferma dopo in cima: 885 ms, da -51 a 0 di 780
 657.2124 E {"dove":"30,616 72×34","ferma-ms":185,"ok":true,"prova":"ws-tocco","tasto":"APRI"}
+661.2037 E {"dove":"134,756 59×52","ferma-ms":145,"ok":true,"prova":"ws-tocco","tasto":"Prove"}
+663.3362 E {"ok":true,"prova":"ws-manca"}
+665.6393 E {"dove":"303,710 76×30","ferma-ms":130,"ok":true,"prova":"ws-tocco","tasto":"METTI"}
+668.3586 E {"ok":true,"prova":"ws-metti","scritto":"-"}
+670.2697 E {"dove":"12,457 180×39","ferma-ms":246,"ok":true,"prova":"ws-tocco","tasto":"Annulla"}
+672.4935 E {"dove":"305,59 76×44","ferma-ms":117,"ok":true,"prova":"ws-tocco","tasto":"Torna al Workshop"}
+673.3389 E {"frase":"a che punto è Listino","ms":4,"ok":true,"prova":"ws-voce","risposta":"Listino non è finita, Sir: 8 prove su 11, non vanno «SCHERMO», «TOCCO» e «Somma due lotti»."}
+673.3436 E {"frase":"a che punto è Magazzino","ms":4,"ok":true,"prova":"ws-voce","risposta":"Magazzino è pronta, Sir: 11 prove su 11."}
+673.3478 E {"frase":"correggi Vetrina","ms":3,"ok":true,"prova":"ws-voce","risposta":"Vetrina è a posto, Sir: 11 prove su 11."}
+673.3529 E {"frase":"chiamami quando hai finito","ms":4,"ok":true,"prova":"ws-voce","risposta":"D'accordo, Sir: la chiamo a ogni lavoro finito."}
+675.0246 R pagina ferma dopo in cima: 638 ms, da -85 a 0 di 734
+676.5277 E {"dove":"16,435 113×100","ferma-ms":90,"ok":true,"prova":"ws-tocco","tasto":"STATO"}
+679.0384 E {"dove":"139,435 113×100","ferma-ms":137,"ok":true,"prova":"ws-tocco","tasto":"IDEE"}
+682.0141 E {"dove":"263,435 113×100","ferma-ms":86,"ok":true,"prova":"ws-tocco","tasto":"COSTI"}
+686.8727 R pagina ferma dopo trascinata: 1845 ms, da 275 a 465 di 767
+689.2240 E {"dove":"319,472 44×44","ferma-ms":57,"ok":true,"prova":"ws-tocco","tasto":"Chiamata a lavoro finito, accesa"}
+690.2774 E {"leva":"Chiamata a lavoro finito, accesa","ok":true,"prova":"ws-avvisi"}
+691.6879 E {"dove":"147,472 44×44","ferma-ms":70,"ok":true,"prova":"ws-tocco","tasto":"Notifiche del Workshop, accese"}
+692.6718 E {"leva":"Notifiche del Workshop, accese","ok":true,"prova":"ws-avvisi"}
+694.1026 E {"dove":"319,472 44×44","ferma-ms":98,"ok":true,"prova":"ws-tocco","tasto":"Chiamata a lavoro finito, spenta"}
+695.0713 E {"leva":"Chiamata a lavoro finito, spenta","ok":true,"prova":"ws-avvisi"}
+696.3231 E {"dove":"147,472 44×44","ferma-ms":103,"ok":true,"prova":"ws-tocco","tasto":"Notifiche del Workshop, spente"}
+697.6246 E {"leva":"Notifiche del Workshop, spente","ok":true,"prova":"ws-avvisi"}
+698.1425 E {"chieste":"[[\"azione\": ch_voce, \"accesa\": 1, \"voce\": workshop], [\"azione\": ch_voce, \"voce\": workshop, \"accesa\": 0], [\"accesa\": 0, \"azione\": ch_voce, \"voce\": workshop_avvisi], [\"azione\": ch_voce, \"accesa\": 1, \"voce\": workshop], [\"azione\": ch_voce, \"accesa\": 1, \"voce\": workshop_avvisi]]","ok":true,"prova":"ws-avvisi-server"}
+700.5155 R pagina ferma dopo trascinata: 700 ms, da 740 a 767 di 767
+702.7818 E {"dove":"82,646 45×18","ferma-ms":205,"ok":true,"prova":"ws-tocco","tasto":"Acqua"}
+704.2424 R pagina ferma dopo in cima: 759 ms, da 114 a 0 di 957
+705.2521 E {"ok":true,"prova":"ws-automazione"}
+706.5109 E {"dove":"30,793 72×34","ferma-ms":124,"ok":true,"prova":"ws-tocco","tasto":"PROVA"}
+711.3512 R pagina ferma dopo trascinata: 1856 ms, da 291 a 505 di 941
+713.2323 R pagina ferma dopo trascinata: 0 ms, da 721 a 721 di 941
+715.6694 R pagina ferma dopo trascinata: 465 ms, da 955 a 941 di 941
+718.3423 E {"dove":"82,722 46×18","ferma-ms":146,"ok":true,"prova":"ws-tocco","tasto":"Denim"}
+719.9644 R pagina ferma dopo in cima: 874 ms, da 270 a 0 di 877
+720.9454 E {"ok":true,"prova":"ws-spenta"}
+729.1729 E {"chiesta":true,"ok":true,"prova":"ws-elimina","tolta":true}
+729.1742 E {"chieste":83,"errori":"-","ok":true,"prova":"ws-mai"}
+730.2617 E {"davanti":"-","ok":true,"progetto":false,"prova":"ws-chiuso"}
+736.4651 E {"ok":true,"prova":"ws-impostazioni"}
+737.4963 I finita workshop in 384.2 s, fotogrammi 7196
+737.4965 I prova workshop-isola
+737.5040 E {"ok":true,"prova":"ws-racconto","scene":9}
