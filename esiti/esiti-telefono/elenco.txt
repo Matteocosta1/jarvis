@@ -1,6 +1,6 @@
 total 9944
 drwxr-xr-x  31 runner  wheel     992 Dec 31 23:03 .
-drwxrwxrwt  22 root    wheel     704 Dec 31 23:04 ..
+drwxrwxrwt  23 root    wheel     736 Dec 31 23:07 ..
 -rw-r--r--   1 runner  wheel       3 Dec 31 23:02 bloccato.txt
 -rw-r--r--   1 runner  wheel   18137 Dec 31 23:03 censimento-ws.json
 -rw-r--r--   1 runner  wheel   12434 Dec 31 23:02 controllo-blocchi.txt
