@@ -51,3 +51,41 @@
 493.3460 E {"frase":"a che punto è Magazzino","ms":4,"ok":true,"prova":"ws-voce","risposta":"Magazzino è pronta, Sir: 11 prove su 11."}
 495.9687 E {"aperto":false,"chiesto":true,"come":"svelto","ok":false,"passi":0,"più a sinistra":0,"prova":"ws-swipe","torna":16}
 495.9744 E {"frase":"a che punto è Magazzino","ms":4,"ok":true,"prova":"ws-voce","risposta":"Magazzino è pronta, Sir: 11 prove su 11."}
+500.0821 E {"aperto":false,"chiesto":true,"come":"piano","ok":false,"passi":0,"più a sinistra":0,"prova":"ws-swipe","torna":16}
+500.0854 E {"frase":"a che punto è Magazzino","ms":2,"ok":true,"prova":"ws-voce","risposta":"Magazzino è pronta, Sir: 11 prove su 11."}
+503.0505 E {"aperto":false,"chiesto":true,"come":"un po' storto","ok":false,"passi":0,"più a sinistra":0,"prova":"ws-swipe","torna":16}
+503.0578 E {"frase":"a che punto è Magazzino","ms":6,"ok":true,"prova":"ws-voce","risposta":"Magazzino è pronta, Sir: 11 prove su 11."}
+505.9117 E {"aperto":false,"chiesto":true,"come":"in diagonale","ok":false,"passi":0,"più a sinistra":0,"prova":"ws-swipe","torna":16}
+505.9138 E {"frase":"a che punto è Magazzino","ms":1,"ok":true,"prova":"ws-voce","risposta":"Magazzino è pronta, Sir: 11 prove su 11."}
+508.8954 E {"aperto":false,"chiesto":false,"come":"a destra","ok":true,"passi":0,"più a sinistra":0,"prova":"ws-swipe","torna":16}
+508.8995 E {"frase":"a che punto è Magazzino","ms":3,"ok":true,"prova":"ws-voce","risposta":"Magazzino è pronta, Sir: 11 prove su 11."}
+511.5814 E {"aperto":false,"chiesto":true,"come":"un'altra riga","ok":false,"passi":0,"più a sinistra":0,"prova":"ws-swipe","torna":16}
+513.5659 E {"dove":"82,259 77×18","ferma-ms":613,"ok":false,"prova":"ws-tocco","tasto":"Magazzino"}
+513.5665 E {"ok":true,"prova":"ws-tocco-riga"}
+516.2879 E {"dove":"305,59 76×44","ferma-ms":82,"ok":true,"prova":"ws-tocco","tasto":"Torna al Workshop"}
+517.1027 E {"frase":"a che punto è Magazzino","ms":4,"ok":true,"prova":"ws-voce","risposta":"Magazzino è pronta, Sir: 11 prove su 11."}
+538.4114 R robot muto al comando 72
+539.2396 E {"aperto":false,"chiesto":false,"come":"dopo il tocco","ok":false,"passi":0,"più a sinistra":0,"prova":"ws-swipe","torna":16}
+539.2402 E {"ok":false,"prova":"ws-conferma"}
+543.1738 E {"davanti":"Obiettivi","ok":true,"prova":"ws-obiettivi"}
+543.4216 R pagina ferma dopo trascinata: 0 ms, da -1 a -1 di -1
+543.6697 R pagina ferma dopo trascinata: 0 ms, da -1 a -1 di -1
+543.8739 R pagina ferma dopo trascinata: 0 ms, da -1 a -1 di -1
+544.0545 R pagina ferma dopo trascinata: 0 ms, da -1 a -1 di -1
+544.2288 R pagina ferma dopo trascinata: 0 ms, da -1 a -1 di -1
+544.3864 R pagina ferma dopo trascinata: 0 ms, da -1 a -1 di -1
+544.5575 R pagina ferma dopo trascinata: 0 ms, da -1 a -1 di -1
+544.5578 E {"ok":false,"perché":"non lo trovo","prova":"ws-tocco","tasto":"Cosa cerco"}
+546.0365 E {"ok":false,"prova":"ws-obi-tastiera","sotto":-1,"tastiera":-1,"tasto":"Crea"}
+546.0370 E {"ok":false,"prova":"ws-obi-tastiera","sotto":-1,"tastiera":-1,"tasto":"Detta"}
+550.7892 E {"dove":"(7.0, 637.6666666666666, 379.0, 110.33333333333337)","lunga":1017,"ok":true,"prova":"ws-chat-c'è"}
+551.8685 E {"come":"corto","mossa":0,"ok":true,"prova":"ws-chat-swipe","tolti":0}
+552.9548 E {"come":"lungo","mossa":0,"ok":false,"prova":"ws-chat-swipe","tolti":0}
+554.0159 E {"come":"svelto","mossa":0,"ok":false,"prova":"ws-chat-swipe","tolti":0}
+555.1098 E {"come":"piano","mossa":0,"ok":false,"prova":"ws-chat-swipe","tolti":0}
+556.1940 E {"come":"in diagonale","mossa":0,"ok":true,"prova":"ws-chat-swipe","tolti":0}
+557.2528 E {"come":"a destra","mossa":0,"ok":true,"prova":"ws-chat-swipe","tolti":0}
+558.3148 E {"come":"lungo, ancora","mossa":0,"ok":false,"prova":"ws-chat-swipe","tolti":0}
+560.3867 E {"dove":"(188.0, 174.33333333333331, 190.0, 200.0)","lunga":850,"ok":true,"prova":"ws-filo-c'è"}
+560.3922 I finita workshop-scorri in 222.5 s, fotogrammi 4934
+560.6459 I fine
