@@ -1148,7 +1148,9 @@ async function eseguiAutomazione(a: any, m: Mondo = VERO): Promise<GiroAuto> {
       if (no) return { esito: `il programma non parte: ${no}`, memoria, costo, guasto: true };
       return { esito: "programma avviato", memoria, costo };   // l'esito lo manda il programma a fine lavoro (avvio_fine)
     } else if (p.fai === "avvisa" || p.fai === "chiama") {
-      const t = (p.testo || (risposta ? "{risposta}" : `${a.nome}: {dettaglio}, Sir.`)).replaceAll("{dettaglio}", dettaglio || "fatto").replaceAll("{risposta}", risposta || dettaglio || "fatto").replaceAll("{nome}", a.nome)
+      const forma = String(p.testo || (risposta ? "{risposta}" : `${a.nome}: {dettaglio}, Sir.`));
+      const detta = /\bSir\b/.test(forma) ? risposta.replace(/^Sir,\s*/, "").replace(/,\s*Sir(?=[.!?]?$)/, "") : risposta;        // «Sir» una volta sola, quello della frase
+      const t = forma.replaceAll("{dettaglio}", dettaglio || "fatto").replaceAll("{risposta}", detta || dettaglio || "fatto").replaceAll("{nome}", a.nome)
         .replace(/^Sir, (?=[^]*\bSir\b)(\p{L})/u, (_, x) => x.toUpperCase()).replace(/([.!?])[.,]\s*Sir\b/g, "$1").replace(/(\bSir\b[^]*?)(?:,\s*Sir)(?=[.!?]?\s*$)/, "$1").replace(/([.!?])\1+/g, "$1").slice(0, 300);
       if (p.fai === "chiama") await m.chiama(t); else await m.avvisa(t);
       return { esito: `${p.fai === "chiama" ? "chiamato" : "avvisato"}: ${t.slice(0, 200)}`, memoria, costo };
