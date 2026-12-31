@@ -62,3 +62,29 @@
 1561.4684 E {"dove":"305,59 76×44","ferma-ms":228,"ok":true,"prova":"ws-tocco","tasto":"Torna al Workshop"}
 1565.6629 I isola del Workshop: senza gettone
 1565.6813 E {"frase":"crea un sito vetrina per le tele","ms":192,"ok":true,"prova":"ws-voce","risposta":"Ci lavoro, Sir: di solito un paio di minuti. Può fare altro, Le dico io quando è pronta."}
+1582.4873 E {"ferma-ms":900,"lavoro":"f","ok":false,"passi":["Capisco","Codice","Da provare"],"prova":"ws-segui","secondi":16}
+1587.0209 E {"ok":true,"passi":["Capisco","Codice","Da provare"],"presa":true,"prova":"ws-da-provare"}
+1592.9613 I isola del Workshop: senza gettone
+1593.5072 E {"dove":"303,419 62×22","ferma-ms":264,"ok":true,"prova":"ws-tocco","tasto":"Prova Vetrina"}
+1606.7654 E {"ferma-ms":149,"lavoro":"f2","ok":true,"passi":["Prova","Pronta"],"prova":"ws-segui","secondi":11}
+1606.7660 E {"ok":true,"passi":["Prova","Pronta"],"prova":"ws-provata-dopo"}
+1611.7824 E {"dove":"30,616 72×34","ferma-ms":189,"ok":true,"prova":"ws-tocco","tasto":"APRI"}
+1614.7478 E {"dove":"134,756 59×52","ferma-ms":247,"ok":true,"prova":"ws-tocco","tasto":"Prove"}
+1616.5336 E {"ok":true,"prova":"ws-manca"}
+1618.8141 E {"dove":"303,710 76×30","ferma-ms":1555,"ok":false,"prova":"ws-tocco","tasto":"METTI"}
+1620.9171 E {"ok":true,"prova":"ws-metti","scritto":"-"}
+1622.4845 E {"dove":"12,465 180×39","ferma-ms":309,"ok":true,"prova":"ws-tocco","tasto":"Annulla"}
+1624.3246 E {"dove":"305,59 76×44","ferma-ms":150,"ok":true,"prova":"ws-tocco","tasto":"Torna al Workshop"}
+1625.2267 E {"frase":"a che punto è Listino","ms":5,"ok":true,"prova":"ws-voce","risposta":"Listino non è finita, Sir: 8 prove su 11, non vanno «SCHERMO», «TOCCO» e «Somma due lotti»."}
+1625.2297 E {"frase":"a che punto è Magazzino","ms":2,"ok":true,"prova":"ws-voce","risposta":"Magazzino è pronta, Sir: 11 prove su 11."}
+1625.2318 E {"frase":"correggi Vetrina","ms":1,"ok":true,"prova":"ws-voce","risposta":"Vetrina è a posto, Sir: 11 prove su 11."}
+1625.2358 E {"frase":"chiamami quando hai finito","ms":3,"ok":true,"prova":"ws-voce","risposta":"D'accordo, Sir: la chiamo a ogni lavoro finito."}
+1630.1370 E {"dove":"16,435 113×100","ferma-ms":168,"ok":true,"prova":"ws-tocco","tasto":"STATO"}
+1633.0883 E {"dove":"139,435 113×100","ferma-ms":191,"ok":true,"prova":"ws-tocco","tasto":"IDEE"}
+1635.7512 E {"dove":"263,435 113×100","ferma-ms":163,"ok":true,"prova":"ws-tocco","tasto":"COSTI"}
+1640.0027 E {"dove":"319,450 44×44","ferma-ms":117,"ok":true,"prova":"ws-tocco","tasto":"Chiamata a lavoro finito, accesa"}
+1640.8753 E {"leva":"Chiamata a lavoro finito, accesa","ok":false,"prova":"ws-avvisi"}
+1641.9786 E {"dove":"147,419 44×44","ferma-ms":82,"ok":true,"prova":"ws-tocco","tasto":"Notifiche del Workshop, accese"}
+1642.8341 E {"leva":"Notifiche del Workshop, accese","ok":true,"prova":"ws-avvisi"}
+1643.6273 E {"chieste":"[[\"azione\": ch_voce, \"accesa\": 1, \"voce\": workshop], [\"azione\": ch_voce, \"accesa\": 0, \"voce\": workshop_avvisi]]","ok":false,"prova":"ws-avvisi-server"}
+1646.5662 E {"dove":"82,646 45×18","ferma-ms":100,"ok":true,"prova":"ws-tocco","tasto":"Acqua"}

@@ -1,40 +1,40 @@
-1570.0718 F 111
-1570.2005 F 115
-1570.3840 F 167
-1570.5506 F 150
-1570.7005 F 133
-1570.8672 F 149
-1571.1340 F 249
-1571.3172 F 183
-1571.5173 F 182
-1571.6339 F 81
-1571.7313 F 78
-1571.8342 F 84
-1572.0173 F 154
-1572.2339 F 188
-1572.3340 F 100
-1572.4339 F 82
-1572.5838 F 133
-1572.7672 F 183
-1572.9007 F 83
-1573.0672 F 148
-1573.1673 F 83
-1573.3006 F 106
-1573.4340 F 117
-1573.5506 F 98
-1573.6173 F 49
-1573.7507 F 133
-1573.8172 F 49
-1573.9551 F 138
-1574.1838 F 217
-1574.3465 F 145
-1574.4192 F 73
-1574.6172 F 181
-1575.3007 F 666
-1575.3188 B 656 libsystem_kernel.dylib`__psynch_cvwait < libsystem_pthread.dylib`_pthread_cond_wait < Metal`-[_MTLCommandBuffer waitUntilScheduled] < RenderBox`_ZN2RB11RenderFrameD2Ev < RenderBox`_ZN2RB18SharedSurfaceGroup21render_updates_deviceERNS_6vectorINS0_13SurfaceUpdateELm4EjEE < RenderBox`_ZZN2RB18SharedSurfaceGroup14render_updatesEvEN3$_08__invokeEPv < libdispatch.dylib`_dispatch_client_callout < libdispatch.dylib`_dispatch_lane_barrier_sync_invoke_and_complete < RenderBox`_ZN2RB18SharedSurfaceGroup14render_updatesEv < libdispatch.dylib`_dispatch_client_callout < libdispatch.dylib`_dispatch_sync_invoke_and_complete_recurse < libdispatch.dylib`_dispatch_sync_f_slow < QuartzCore`_ZN2CA11Transaction19run_commit_handlersE18CATransactionPhase < QuartzCore`_ZN2CA7Context18commit_transactionEPNS_11TransactionEdPd < QuartzCore`_ZN2CA11Transaction6commitEv < QuartzCore`_ZN2CA11Transaction5flushEv < QuartzCore`_ZN2CA11Transaction25flush_as_runloop_observerEb < UIKitCore`_UIApplicationFlushCATransaction < UIKitCore`__setupUpdateSequence_block_invoke_2 < UIKitCore`_UIUpdateSequenceRunNext < UIKitCore`schedulerStepScheduledMainSectionContinue < UpdateCycle`_ZN2UC10DriverCore18continueProcessingEv < CoreFoundation`__CFRUNLOOP_IS_CALLING_OUT_TO_A_SOURCE0_PERFORM_FUNCTION__ < CoreFoundation`__CFRunLoopDoSource0 < CoreFoundation`__CFRunLoopDoSources0 < CoreFoundation`__CFRunLoopRun < CoreFoundation`_CFRunLoopRunSpecificWithOptions < GraphicsServices`GSEventRunModal < UIKitCore`UIApplicationMain < SwiftUI`$s7SwiftUI17KitRendererCommon33_ACC2C5639A7D76F611E170E831FCA491LLys5NeverOyXlXpFAESpySpys4Int8VGSgGXEfU_ < SwiftUI`$s7SwiftUI6runAppys5NeverOxAA0D0RzlF < SwiftUI`$s7SwiftUI3AppPAAE4mainyyFZ < Untitled Project.debug.dylib`$s16Untitled_Project9JarvisAppV5$mainyyFZ < Untitled Project.debug.dylib`__debug_main_executable_dylib_entry_point < dyld`dyld-internal < 0x10489de80
-1575.4506 F 132
-1575.5672 F 100
-1575.6673 F 82
-1576.5678 F 900
-1576.6839 F 83
-1576.7510 F 50
+1643.8505 F 116
+1643.9410 G fascia -1 riceve? accesa true spenta false rett (359.8500000000001, 119.16666666666666, 38.0, 105.18465914023201) dito (370.0, 640.0) dentro false foglio false stato 0
+1643.9412 G fascia 1 riceve? accesa false spenta false rett (0.0, 0.0, 0.0, 0.0) dito (370.0, 640.0) dentro false foglio false stato 0
+1643.9215 T giu 370.0 640.0 arrivato 1643.9418
+1644.0851 F 84
+1644.2345 F 116
+1644.3839 F 116
+1644.5507 F 133
+1644.6881 T su 370.0 400.0 arrivato 1644.7015
+1644.7015 M 14
+1644.8505 F 115
+1644.9839 F 115
+1645.0505 F 50
+1645.1339 F 83
+1645.2007 F 50
+1645.3172 F 116
+1645.4339 F 98
+1645.5006 F 49
+1645.6172 F 117
+1645.7339 F 117
+1645.8236 G fascia -1 riceve? accesa true spenta false rett (359.8500000000001, 119.16666666666666, 38.0, 105.18465914023201) dito (104.66666666666666, 655.6666666666666) dentro false foglio false stato 0
+1645.8236 G fascia 1 riceve? accesa false spenta false rett (0.0, 0.0, 0.0, 0.0) dito (104.66666666666666, 655.6666666666666) dentro false foglio false stato 0
+1645.8162 T giu 104.7 655.7 arrivato 1645.8240
+1645.8829 T su 104.7 655.7 arrivato 1645.9014
+1645.9017 M 0
+1645.9027 P tick
+1645.9839 F 80
+1646.1006 F 100
+1646.4840 F 49
+1646.5662 E {"dove":"82,646 45×18","ferma-ms":100,"ok":true,"prova":"ws-tocco","tasto":"Acqua"}
+1646.6264 G fascia -1 riceve? accesa true spenta false rett (359.8500000000001, 119.16666666666666, 38.0, 105.18465914023201) dito (370.0, 260.0) dentro false foglio false stato 0
+1646.6266 G fascia 1 riceve? accesa false spenta false rett (0.0, 0.0, 0.0, 0.0) dito (370.0, 260.0) dentro false foglio false stato 0
+1646.6059 T giu 370.0 260.0 arrivato 1646.6279
+1646.6330 F 48
+1646.7186 F 50
+1646.8559 T su 370.0 700.0 arrivato 1646.9423
+1646.9423 M 11
+1646.9505 F 131
+1647.1173 F 148
+1647.3008 F 165
