@@ -874,7 +874,7 @@ extension RegistaTocco {
         await swipe("un'altra riga", "Listino", -170, 0, 0.35, chiede: true)
         // il tocco sulla riga apre ancora il progetto; tornati, lo swipe funziona ancora
         await metti(s, fondo(s))
-        _ = await premi("Magazzino", "apre")
+        _ = await premi("Magazzino", tasto: false, "apre")
         let aperta = await attendi(5) { AppAperta.torna != nil }
         esito("ws-tocco-riga", ["ok": aperta != nil])
         await dormi(1)
@@ -884,9 +884,41 @@ extension RegistaTocco {
         await swipe("dopo il tocco", "Mostra", -170, 0, 0.35, chiede: true)
         v = await censisci("ws-scorri-2")
         esito("ws-conferma", ["ok": trova(v, "Conferma: elimina Mostra") != nil || ce(v, "Elimino «Mostra»")])
+        // 1 gen: un'automazione toccata in fondo all'elenco: la risposta si vede
+        for nome in ["Acqua", "Denim"] where !robotMuto {
+            await dormi(3)
+            await metti(s, fondo(s))
+            _ = await premi(nome, tasto: false, "automazione-in-fondo")
+            await dormi(1.2)
+            let q: [Pezzo] = await censisci("ws-auto-vista")
+            let dove: CGRect? = q.first { $0.nome.hasPrefix(nome) && ($0.nome.contains("ancora partita") || $0.nome.contains("è spenta")) }?.rett
+            esito("ws-auto-vista", ["ok": dove.map { $0.minY > 100 && $0.maxY < schermo.height - 60 } ?? false, "chi": nome, "dove": dove.map { "\(Int($0.minY))" } ?? "-", "pagina": Int(s.contentOffset.y)])
+            await foto("s-auto-" + nome)
+        }
         await chiudiWorkshop()
 
-        // 3 · la chat di JARVIS com'è oggi: gli stessi colpi, cominciati su un messaggio
+        // OBIETTIVI: il campo toccato, CREA resta sopra la tastiera
+        await dormi(0.6)
+        if !g.jarvis.comandoScritto("apri gli obiettivi") { _ = await premi("Obiettivi", "obi-icona") }
+        let obi = await attendi(8) { g.pila.voceDavanti?.sezione.nome == "Obiettivi" }
+        await dormi(1.6)
+        esito("ws-obiettivi", ["ok": obi != nil, "davanti": g.pila.voceDavanti?.sezione.nome ?? "-"])
+        await foto("s-obiettivi")
+        if obi != nil {
+            _ = await premi("Cosa cerco", tasto: false, scorri: true, "obi-campo")
+            await dormi(1.4)
+            let q: [Pezzo] = await censisci("ws-obi")
+            for n in ["Crea", "Detta"] {
+                let r: CGRect? = trova(q, n)
+                esito("ws-obi-tastiera", ["ok": r.map { $0.maxY <= TastieraIOS.sola.alto && $0.minY > 100 } ?? false, "tasto": n, "sotto": r.map { Int($0.maxY) } ?? -1, "tastiera": TastieraIOS.sola.alto < 9999 ? Int(TastieraIOS.sola.alto) : -1])
+            }
+            await foto("s-obi-tastiera")
+            TastieraIOS.chiudi()
+            await dormi(0.8)
+        }
+        await chiudiWorkshop()
+
+        // 3 · la chat di JARVIS: gli stessi colpi, cominciati su un messaggio
         await dormi(1)
         g.jarvis.messaggi = (0..<18).map { k in
             Messaggio(ruolo: k % 2 == 0 ? "user" : "assistant", testo: k % 2 == 0 ? "Domanda numero \(k)" : "Risposta numero \(k), lunga abbastanza da prendere due righe nella chat, Sir.")
@@ -904,8 +936,46 @@ extension RegistaTocco {
                     await colpo("chat in su", q, CGPoint(x: 200, y: r.maxY - 24), -150, k)
                 }
             }
+            // lo swipe che toglie un messaggio: solo di lato, oltre il 40 % della larghezza
+            func via(_ nome: String, _ dx: CGFloat, _ dy: CGFloat, _ durata: Double, toglie: Bool) async {
+                await metti(q, fondo(q) / 2)
+                let prima: Int = g.jarvis.messaggi.filter { $0.tolto == true }.count, y: CGFloat = q.contentOffset.y
+                let p = CGPoint(x: dx < 0 ? 330 : 60, y: r.midY)
+                await dita([Self.strada(p, CGPoint(x: p.x + dx, y: p.y + dy), durata: durata)])
+                await dormi(0.9)
+                let tolti: Int = g.jarvis.messaggi.filter { $0.tolto == true }.count - prima
+                esito("ws-chat-swipe", ["ok": tolti == (toglie ? 1 : 0), "come": nome, "tolti": tolti, "mossa": Int(q.contentOffset.y - y)])
+            }
+            await via("corto", -70, 0, 0.3, toglie: false)
+            await via("lungo", -230, 0, 0.35, toglie: true)
+            await via("svelto", -240, 0, 0.1, toglie: true)
+            await via("piano", -220, 0, 1.2, toglie: true)
+            await via("in diagonale", -110, 100, 0.3, toglie: false)
+            await via("a destra", 220, 0, 0.35, toglie: false)
+            await via("lungo, ancora", -230, 0, 0.35, toglie: true)
+            await foto("s-chat-dopo")
         } else { esito("ws-chat-c'è", ["ok": false]) }
         g.jarvis.messaggi = []
+        await dormi(0.6)
+
+        // 4 · la tab FILO, che ha lo stesso gesto (non toccata: si misura e basta)
+        for (k, nome) in ["Meteo", "Agenda", "Spesa", "Posta", "Musica", "Sonno"].enumerated() {
+            Filo.condiviso.mostra("prova-\(k)", titolo: nome, riga: "una riga di prova\nuna seconda riga\nuna terza riga\nuna quarta riga\nuna quinta riga", sezione: nome, dura: 600, suono: false, resta: true)
+        }
+        await dormi(1.4)
+        if !Filo.condiviso.aperta { _ = Filo.condiviso.richiama(muto: true); await dormi(1) }
+        await foto("s-filo")
+        if let q = cerca(w, { _, r in r.minY > 90 && r.minY < 280 && r.width < 345 && r.width > 120 && r.height > 60 }) {
+            let r: CGRect = q.convert(q.bounds, to: nil)
+            esito("ws-filo-c'è", ["ok": true, "dove": "\(r)", "lunga": Int(q.contentSize.height)])
+            for k in velocita where !robotMuto {
+                await metti(q, fondo(q) / 2)
+                await colpo("FILO in giù", q, CGPoint(x: r.midX, y: r.minY + 24), 170, k)
+                await metti(q, fondo(q) / 2)
+                await colpo("FILO in su", q, CGPoint(x: r.midX, y: r.maxY - 16), -min(170, r.maxY - 90), k)
+            }
+        } else { esito("ws-filo-c'è", ["ok": false, "aperta": Filo.condiviso.aperta]) }
+        for k in 0..<6 { _ = Filo.condiviso.togli("prova-\(k)") }
     }
 
     /// 31 dic: su iOS 27 un progetto aperto già sul foglio PROVE ha la pagina nera finché il foglio non si chiude (su iOS 18.6 no). Cosa ne sa WebKit, e cosa la
@@ -962,7 +1032,7 @@ extension RegistaTocco {
             await torna()
             // aperto dalla riga, e il foglio subito dopo
             await inCima()
-            _ = await premi("Listino", inizio: true, scorri: true, "nera-riga")
+            _ = await premi("Listino", tasto: false, scorri: true, "nera-riga")
             _ = await attendi(5) { AppAperta.torna != nil }
             await dormi(giro == 1 ? 2.5 : 0.35)
             if giro == 1 { await stato("1h-riga") }
