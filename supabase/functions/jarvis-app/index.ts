@@ -556,16 +556,31 @@ const conVuoti = (dati: any, esempio: any) => ({ ...(esempio && typeof esempio =
 /// «1 pezzi» → «1 pezzo»: chi scrive la frase il numero non lo sa ancora.
 const UNO: Record<string, string> = { pezzi: "pezzo", lotti: "lotto", articoli: "articolo", prodotti: "prodotto", spese: "spesa", voci: "voce", ingressi: "ingresso", persone: "persona", ordini: "ordine", clienti: "cliente", copie: "copia", ore: "ora", giorni: "giorno", minuti: "minuto" };
 const scritto = (n: number) => n.toLocaleString("it-IT", { useGrouping: "always", minimumFractionDigits: Number.isInteger(n) ? 0 : 2, maximumFractionDigits: 2 } as any);
-/// La risposta coi conti fatti; `no`: perché non si può dire (un conto che non si legge, o un numero che non sta né nei dati né nella frase).
-function contiFatti(risposta: string, dati: any, prima: any, frase: string): { testo: string; no: string } {
-  const segni: string[] = []; let no = "";
-  const t = risposta.replace(/\{([^{}]{1,600})\}/g, (_, c) => { const v = contoDati(c, dati); if (v === null) { no ||= `il conto {${c.slice(0, 80)}} non si legge`; return ""; } segni.push(scritto(v)); return `\u0001${segni.length - 1}\u0001`; });
-  const noti = new Set<number>([0]), metti = (x: string) => { for (const m of x.match(/\d+(?:[.,]\d+)*/g) ?? []) for (const n of letture(m)) noti.add(n); };
-  const letture = (m: string) => [Number(m.replace(/[.,]/g, "")), Number(m.replace(/\./g, "").replace(",", ".")), Number(m.replace(",", ".")), ...m.split(/[.,]/).map(Number)].filter(Number.isFinite);
+/// La risposta coi conti fatti. `mancano`: i conti che non si leggono e i numeri che non stanno né nei dati né in quello che si sa (`altro`: la
+/// sua frase, la descrizione, la pagina); `giusti`: per ognuno il conto da cui viene, se è stato chiesto.
+function contiFatti(risposta: string, dati: any, prima: any, altro: string, giusti = new Map<string, string>()): { testo: string; mancano: string[] } {
+  const noti = new Set<number>([0]), letture = (m: string) => [Number(m.replace(/[.,]/g, "")), Number(m.replace(/\./g, "").replace(",", ".")), Number(m.replace(",", "."))].filter(Number.isFinite);
+  const metti = (x: string) => { for (const m of x.match(/\d+(?:[.,]\d+)*/g) ?? []) for (const n of [...letture(m), ...m.split(/[.,]/).map(Number)]) noti.add(n); };
   const giu = (x: any) => { if (Array.isArray(x)) { noti.add(x.length); x.forEach(giu); } else if (x && typeof x === "object") Object.values(x).forEach(giu); else if (typeof x === "number") noti.add(Math.abs(x)); else if (typeof x === "string") metti(x); };
-  giu(dati); giu(prima); metti(frase); metti(giornoRoma());
-  for (const m of t.replace(/\u0001\d+\u0001/g, " ").match(/\d+(?:[.,]\d+)*/g) ?? []) if (!letture(m).slice(0, 3).some((n) => [...noti].some((k) => Math.abs(k - n) < 0.006))) no ||= `${m} non è nei dati`;
-  return { testo: t.replace(/\u0001(\d+)\u0001(\s+(\p{L}+))?/gu, (_, k, coda, x) => segni[Number(k)] + (segni[Number(k)] === "1" && UNO[x] ? ` ${UNO[x]}` : coda ?? "")), no };
+  giu(dati); giu(prima); metti(altro); metti(giornoRoma());
+  const certo = (n: number) => { for (const k of noti) if (Math.abs(k - n) < 0.006) return true; return false; };
+  // un conto fatto di soli numeri («{700}») vale se quei numeri si sanno
+  const fa = (c: string) => /[\p{L}_]/u.test(c) || (c.match(/\d+(?:\.\d+)?/g) ?? []).every((n) => certo(Number(n))) ? contoDati(c, dati) : null;
+  const segni: string[] = [], mancano: string[] = [];
+  const metto = (com: string, conto: string | undefined) => { const v = conto === undefined ? null : fa(conto); if (v === null) { mancano.push(com); return com; } segni.push(scritto(v)); return `\u0001${segni.length - 1}\u0001`; };
+  const t = risposta.replace(/\{([^{}]{1,600})\}/g, (tutto, c) => metto(tutto, giusti.get(tutto) ?? c)).split(/(\u0001\d+\u0001|\{[^{}]*\})/)
+    .map((p) => /^[\u0001{]/.test(p) ? p : p.replace(/\d+(?:[.,]\d+)*/g, (m) => letture(m).some(certo) ? m : metto(m, giusti.get(m)))).join("");
+  return { testo: t.replace(/\u0001(\d+)\u0001(\s+(\p{L}+))?/gu, (_, k, coda, x) => segni[Number(k)] + (segni[Number(k)] === "1" && UNO[x] ? ` ${UNO[x]}` : coda ?? "")), mancano: [...new Set(mancano)] };
+}
+/// La frase coi numeri certi: per un numero detto a mente si chiede da che conto viene, e vale il conto. Null: non torna, e non si dice.
+async function fraseCerta(frase: string, dati: any, prima: any, altro: string, richiedi: (domanda: string) => Promise<string>): Promise<string | null> {
+  const c = contiFatti(frase, dati, prima, altro);
+  if (!c.mancano.length) return c.testo;
+  const detto = await richiedi(`Questi numeri della risposta non stanno scritti nei dati:\n${c.mancano.map((x, i) => `${i + 1}) ${x}`).join("\n")}\nPer ognuno scrivi solo una riga col conto da cui viene, coi nomi dei dati: 1 = {…}`), giusti = new Map<string, string>();
+  for (const [, n, x] of detto.matchAll(/(\d+)"?\s*[).:=]+\s*"?\{([^{}]+)\}/g)) if (c.mancano[Number(n) - 1]) giusti.set(c.mancano[Number(n) - 1], x);
+  const d = contiFatti(frase, dati, prima, altro, giusti);
+  if (d.mancano.length) console.warn("jarvis-app conto che non torna", d.mancano.join(" · ").slice(0, 200));
+  return d.mancano.length ? null : d.testo;
 }
 /// Quello che la pagina dice di suo («Interi 15 €, ridotti 10 €»): numeri veri, anche se non stanno nei dati.
 const testoPagina = (codice: string) => codice.replace(/<(script|style|svg)\b[\s\S]*?<\/\1>/gi, " ").replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").slice(0, 4000);
@@ -615,11 +630,13 @@ ${p.codice}` , cache_control: { type: "ephemeral" } },
   ];
   const messaggi: any[] = [{ role: "user", content: `Dati attuali: ${datiTesto}\nOggi è ${giornoRoma()}. Il signore: «${frase}»` }];
   let costo = 0, dati: Record<string, unknown> | null = null, risposta = "";
+  const domanda = async (m: any[], quanti: number, altro: Record<string, unknown> = {}) => {
+    const inizio = Date.now(), r = await chiamaModello({ model: MODELLO_RAPIDO, max_tokens: quanti, thinking: { type: "disabled" }, system: sistema, messages: m }, 45_000);
+    await segnaConsumo(MODELLO_RAPIDO, "app_voce", r.d.usage, inizio, { app: id, ...altro });
+    costo += costoDi(r.d.usage, MODELLO_RAPIDO); return r;
+  };
   for (let k = 0; k < 2; k++) {
-    const inizio = Date.now();
-    const { d, testo } = await chiamaModello({ model: MODELLO_RAPIDO, max_tokens: Math.min(8000, 400 + Math.ceil(datiTesto.length / 2.5)), thinking: { type: "disabled" }, system: sistema, messages: messaggi }, 45_000);
-    await segnaConsumo(MODELLO_RAPIDO, "app_voce", d.usage, inizio, { app: id, ...(k ? { seconda: true } : {}) });
-    costo += costoDi(d.usage, MODELLO_RAPIDO);
+    const { d, testo } = await domanda(messaggi, Math.min(8000, 400 + Math.ceil(datiTesto.length / 2.5)), k ? { seconda: true } : {});
     // 13 dic (debug): la risposta tagliata (i dati da riscrivere erano troppi) non è «non ho capito»
     if (d.stop_reason === "max_tokens") { risposta = "Sono troppi dati da riscrivere a voce, Sir: questa la segni dalla pagina."; break; }
     const r = jsonDa(testo);
@@ -628,15 +645,12 @@ ${p.codice}` , cache_control: { type: "ephemeral" } },
     const perse = !cambia || TOGLIE.test(frase) ? 0 : prima - quanteVoci(r.dati), no = !cambia ? "" : fuoriForma(r.dati, forma) || (perse > 0 ? `sono sparite ${perse} voci che lui non ha tolto` : "");
     if (!no) {
       if (cambia) dati = idNuovi(r.dati, p.dati ?? {}, esempio);
-      const c = contiFatti(r.risposta.slice(0, 900), conVuoti(dati ?? p.dati, esempio), p.dati ?? {}, `${frase} ${p.a.descrizione} ${testoPagina(p.codice)}`);
-      if (!c.no) { risposta = c.testo.slice(0, 400); break; }
-      console.warn("jarvis-app voce conto", id, k, c.no);
-      // un numero che non torna non si dice: si richiede la frase, e se non basta si dice solo quello che è certo
-      risposta = dati ? "Segnato, Sir. I conti li vede nella pagina." : "Questo conto a voce non mi torna, Sir: lo guardi nella pagina.";
-      messaggi.push({ role: "assistant", content: testo }, { role: "user", content: `Nella risposta ${c.no}. Rimanda lo stesso JSON, coi numeri calcolati scritti come conto fra graffe.` });
-      continue;
+      // un numero che non torna non si dice: si dice solo quello che è certo
+      risposta = (await fraseCerta(r.risposta.slice(0, 900), conVuoti(dati ?? p.dati, esempio), p.dati ?? {}, `${frase} ${p.a.descrizione} ${testoPagina(p.codice)}`,
+        async (q) => (await domanda([...messaggi, { role: "assistant", content: testo }, { role: "user", content: q }], 300, { conti: true })).testo).catch(() => null))?.slice(0, 400)
+        ?? (dati ? "Segnato, Sir. I conti li vede nella pagina." : "Questo conto a voce non mi torna, Sir: lo guardi nella pagina.");
+      break;
     }
-    if (dati) break;                                      // la prima volta i dati andavano bene: restano quelli
     risposta = "Non l'ho segnato, Sir: avrei rovinato i dati di questa app. Lo scriva dalla pagina.";
     messaggi.push({ role: "assistant", content: testo }, { role: "user", content: `Così l'app si rompe: ${no}. Rimanda il JSON intero, con la forma dei dati attuali e tutte le voci che c'erano.` });
   }
@@ -1072,19 +1086,17 @@ const VERO: Mondo = {
     const piena = (id: string) => conVuoti(letti[id], ((es ?? []) as any[]).find((x) => x.id === id)?.esempio);
     const base = app.length === 1 ? piena(app[0]) : Object.fromEntries(app.map((id) => [id.replace(/-/g, "_"), piena(id)]));
     const messaggi: any[] = [{ role: "user", content: `${domanda}\n${cosa ? `\n${cosa}\n` : ""}${contesto ? `\nQuello che ho letto:${contesto}` : ""}` }];
-    let costo = 0, no = "";
-    for (let k = 0; k < 2; k++) {
-      const inizio = Date.now();
-      const { d, testo } = await chiamaModello({ model: MODELLO_RAPIDO, max_tokens: 300, thinking: { type: "disabled" },
-        system: `Sei JARVIS, l'assistente di Alessandro. Rispondi col Lei e chiamalo Sir, in una o due frasi brevi, coi numeri, solo con quello che vedi qui.${app.length ? `\n${comeContare(formaDi(base))}` : ""}`,
-        messages: messaggi }, 45_000);
-      await segnaConsumo(MODELLO_RAPIDO, "app_automazione_giro", d.usage, inizio, { automazione: a.id, ...(k ? { seconda: true } : {}) });
-      costo += costoDi(d.usage, MODELLO_RAPIDO);
-      const c = contiFatti(testo.trim(), base, {}, `${domanda} ${contesto} ${cosa}`);
-      if (!app.length || !c.no) return { risposta: (app.length ? c.testo : testo.trim()).slice(0, 400), costo };
-      no = c.no; console.warn("jarvis-app automazione conto", a.id, k, no); messaggi.push({ role: "assistant", content: testo || "(vuoto)" }, { role: "user", content: `Nella risposta ${no}. Riscrivila, coi numeri calcolati come conto fra graffe.` });
-    }
-    return { risposta: "", costo, no };
+    const sistema = `Sei JARVIS, l'assistente di Alessandro. Rispondi col Lei e chiamalo Sir, in una o due frasi brevi, coi numeri, solo con quello che vedi qui.${app.length ? `\n${comeContare(formaDi(base))}` : ""}`;
+    let costo = 0;
+    const domandaA = async (m: any[]) => {
+      const inizio = Date.now(), r = await chiamaModello({ model: MODELLO_RAPIDO, max_tokens: 300, thinking: { type: "disabled" }, system: sistema, messages: m }, 45_000);
+      await segnaConsumo(MODELLO_RAPIDO, "app_automazione_giro", r.d.usage, inizio, { automazione: a.id, ...(m.length > 1 ? { conti: true } : {}) });
+      costo += costoDi(r.d.usage, MODELLO_RAPIDO); return r.testo.trim().replace(/\s+/g, " ");
+    };
+    const testo = await domandaA(messaggi);
+    if (!app.length) return { risposta: testo.slice(0, 400), costo };
+    const certa = await fraseCerta(testo.slice(0, 900), base, {}, `${domanda} ${contesto} ${cosa}`, (q) => domandaA([...messaggi, { role: "assistant", content: testo || "(vuoto)" }, { role: "user", content: q }]));
+    return certa === null ? { risposta: "", costo, no: "il conto non torna" } : { risposta: certa.slice(0, 400), costo };
   },
   avvisa: (t) => avvisa(t, ""),
   chiama: (t) => chiamaCh("automazione", aVoce(t, ""), { titolo: "JARVIS", testo: t, azione: "leggi" }, { ripiego: true }),
