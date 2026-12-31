@@ -21,6 +21,72 @@ extension UIPanGestureRecognizer {
     }
 }
 
+// MARK: - Lo swipe di lato dentro una pagina che scorre
+
+/// 31 dic e 1 gen (il robot, iOS 27): con `DragGesture` sulle righe (il Workshop, i messaggi della chat) un colpo svelto in su o in giù non faceva scorrere la
+/// pagina. Se il dito passa la distanza minima in un fotogramma solo, il gesto di SwiftUI parte insieme allo scorrimento e iOS annulla quest'ultimo. Questo è
+/// uno swipe di iOS che in verticale non comincia mai. Si usa dopo iOS 18: lì, provato con gli stessi colpi, non succede e resta `DragGesture`.
+///
+/// Lo swipe verso sinistra di una riga dentro una pagina che scorre. `muove`: di quanto il dito è a sinistra di dove si è appoggiato; `fine`: alzato,
+/// lo spostamento intero (nil se iOS l'ha interrotto).
+@available(iOS 18.0, *)
+struct SwipeSinistra: UIGestureRecognizerRepresentable {
+    let attivo: Bool
+    let muove: (CGFloat) -> Void
+    let fine: (CGPoint?) -> Void
+
+    func makeUIGestureRecognizer(context: Context) -> DitoSinistra { DitoSinistra() }
+    func updateUIGestureRecognizer(_ g: DitoSinistra, context: Context) {
+        if g.isEnabled != attivo { g.isEnabled = attivo }
+    }
+    func handleUIGestureRecognizerAction(_ g: DitoSinistra, context: Context) {
+        let s = g.spostamento(da: g.partenza, in: nil)
+        switch g.state {
+        case .began, .changed: muove(s.x)
+        case .ended: fine(s)
+        case .cancelled, .failed: fine(nil)
+        default: break
+        }
+    }
+}
+
+/// Comincia solo se il dito va a sinistra, almeno il doppio di quanto va in su o in giù (contato da dove si è appoggiato: `direzione`, qui
+/// sopra). Con gli altri gesti convive.
+final class DitoSinistra: UIPanGestureRecognizer, UIGestureRecognizerDelegate {
+    private(set) var partenza = CGPoint.zero
+    private var appoggiato = false
+    private weak var sotto: UIView?
+
+    init() {
+        super.init(target: nil, action: nil)
+        maximumNumberOfTouches = 1
+        delegate = self
+    }
+
+    override func touchesBegan(_ touches: Set<UITouch>, with event: UIEvent) {
+        if !appoggiato, let t = touches.first { appoggiato = true; partenza = t.location(in: nil); sotto = t.view }       // conta il primo dito
+        super.touchesBegan(touches, with: event)
+    }
+    override func reset() {
+        super.reset()
+        appoggiato = false
+    }
+
+    func gestureRecognizerShouldBegin(_ g: UIGestureRecognizer) -> Bool {
+        let d = direzione(da: partenza, in: nil)
+        guard d.x < 0, abs(d.x) > abs(d.y) * 2 else { return false }
+        // sotto il dito c'è qualcosa che scorre di lato (le foto di una risposta): lo swipe è suo
+        var v = sotto
+        while let q = v {
+            if let s = q as? UIScrollView, s.contentSize.width > s.bounds.width + 1 { return false }
+            v = q.superview
+        }
+        return true
+    }
+
+    func gestureRecognizer(_ g: UIGestureRecognizer, shouldRecognizeSimultaneouslyWith altro: UIGestureRecognizer) -> Bool { true }
+}
+
 // MARK: - Le fasce delle tab
 
 /// 15.0 (1) · MARK XV (il signore, 10 dic 11:30: sì alla correzione delle fasce). Le due fasce invisibili che richiamano le tab (la 3V
