@@ -501,6 +501,10 @@ caso("automazione: programma non finito", async () => {
   const m = nuovo({ ora: 15, macchina: macchina(() => [["SCRITTURA", true], ["PARTENZA", false, "si ferma con un errore"]]), modello: { automazione: '{"nome":"Copia","programma":"copia i file"}', scheda: '{"prove":[]}', codice: "def main():\n    pass\nmain()", correzione: "no" } }); await auto(m, "ogni notte copia i file"); await m.finisci(); const a = m.tavole.jarvis_automazioni[0], p = m.tavole.jarvis_app[0];
   uguale("si spegne e lo dice", [p.stato, a.accesa, a.esito], ["parziale", false, `spenta: ${p.nome} non passa tutte le prove`]);
 });
+caso("automazione: prima i conti non tornano, poi serve un programma", async () => {
+  const m = nuovo({ ora: 15, macchina: macchina(() => [["SCRITTURA", true]]), modello: { automazione: ['{"nome":"Conto","passi":[{"fai":"dati","app":"magazzino"},{"fai":"chiedi","domanda":"quanti pezzi?"}]}', '{"nome":"Conto","programma":"conta i pezzi e scrive un file"}'], altro: "Ha 25 pezzi, Sir.", scheda: '{"prove":[]}', codice: "def main():\n    pass\nmain()" } }); conDati(m);
+  const r = await auto(m, "ogni domenica alle 22 conta i pezzi"); await m.finisci(); uguale("accesa: la prova la fa il programma", [r.automazione?.accesa, r.automazione?.prove, m.tavole.jarvis_automazioni[0].passi.map((x) => x.fai)], [true, null, ["programma"]]);
+});
 caso("automazione: riprovarla", async () => { const m = nuovo(); m.tavole.jarvis_automazioni.push({ id: 5, nome: "Acqua", frase: "ogni giorno alle 10", regola: { ogni: "giorno", h: 10, m: 0 }, passi: [{ fai: "avvisa", testo: "È ora di bere, Sir." }], accesa: true, costo: 0, memoria: {} }); const r = await m.chiama({ azione: "auto_prova", id: 5 }); uguale("cosa arriverà e quando", [r.notifica, r.prossime.length, m.notifiche.length], ["È ora di bere, Sir.", 3, 0]); });
 
 // ── SPENTO, COSTI ──

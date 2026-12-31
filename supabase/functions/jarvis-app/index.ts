@@ -552,6 +552,8 @@ function contiFatti(risposta: string, dati: any, prima: any, frase: string): { t
   for (const m of t.replace(/\u0001\d+\u0001/g, " ").match(/\d+(?:[.,]\d+)*/g) ?? []) if (!letture(m).slice(0, 3).some((n) => [...noti].some((k) => Math.abs(k - n) < 0.006))) no ||= `${m} non è nei dati`;
   return { testo: t.replace(/\u0001(\d+)\u0001/g, (_, k) => segni[Number(k)]), no };
 }
+/// Quello che la pagina dice di suo («Interi 15 €, ridotti 10 €»): numeri veri, anche se non stanno nei dati.
+const testoPagina = (codice: string) => codice.replace(/<(script|style|svg)\b[\s\S]*?<\/\1>/gi, " ").replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").slice(0, 4000);
 /// Una voce nuova segnata a voce ha un id suo: quello copiato dall'esempio delle prove, o doppio nella sua lista, si cambia (31 dic: se no
 /// ELIMINA ne toglieva due).
 function idNuovi(dati: any, prima: any, esempio: any): any {
@@ -590,8 +592,8 @@ async function voce(id: string, frase: string) {
   const sistema = [
     { type: "text", text: `Sei JARVIS dentro l'app «${p.a.nome}» di Alessandro (${p.a.descrizione}). I dati dell'app sono un oggetto JSON: è quello che l'app legge in window.JARVIS_DATI; la forma (nomi dei campi, tipi, liste) la vedi nel codice qui sotto.
 Il signore ti dice a voce cosa segnare, cambiare, togliere o sapere. Mantieni esattamente la forma che l'app si aspetta e non inventare niente che lui non abbia detto.
-Rispondi SOLO con JSON: {"dati": l'oggetto intero aggiornato (null se non cambia niente), "risposta": "una o due frasi brevi col Lei, coi numeri: cosa hai fatto o la risposta"}.
-Nella risposta: ${CONTI} Valgono i dati aggiornati.
+Rispondi SOLO con JSON: {"dati": l'oggetto intero aggiornato (null se non cambia niente), "risposta": "una o due frasi brevi col Lei: cosa hai fatto o la risposta, coi numeri calcolati scritti come conto fra graffe"}.
+${CONTI} I conti si fanno sui dati aggiornati. Esempio di risposta: «Segnato, Sir: il totale adesso è {somma(lotti, pezzi*prezzo)} €.»
 ${esempio ? `\nUn esempio di dati nella forma giusta (finti, servono solo per la forma): ${JSON.stringify(esempio).slice(0, 3000)}\n` : ""}
 Il codice dell'app:
 ${p.codice}` , cache_control: { type: "ephemeral" } },
@@ -611,8 +613,9 @@ ${p.codice}` , cache_control: { type: "ephemeral" } },
     const perse = !cambia || TOGLIE.test(frase) ? 0 : prima - quanteVoci(r.dati), no = !cambia ? "" : fuoriForma(r.dati, forma) || (perse > 0 ? `sono sparite ${perse} voci che lui non ha tolto` : "");
     if (!no) {
       if (cambia) dati = idNuovi(r.dati, p.dati ?? {}, esempio);
-      const c = contiFatti(r.risposta.slice(0, 900), conVuoti(dati ?? p.dati, esempio), p.dati ?? {}, frase);
+      const c = contiFatti(r.risposta.slice(0, 900), conVuoti(dati ?? p.dati, esempio), p.dati ?? {}, `${frase} ${p.a.descrizione} ${testoPagina(p.codice)}`);
       if (!c.no) { risposta = c.testo.slice(0, 400); break; }
+      console.warn("jarvis-app voce conto", id, k, c.no);
       // un numero che non torna non si dice: si richiede la frase, e se non basta si dice solo quello che è certo
       risposta = dati ? "Segnato, Sir. I conti li vede nella pagina." : "Questo conto a voce non mi torna, Sir: lo guardi nella pagina.";
       messaggi.push({ role: "assistant", content: testo }, { role: "user", content: `Nella risposta ${c.no}. Rimanda lo stesso JSON, coi numeri calcolati scritti come conto fra graffe.` });
@@ -984,7 +987,7 @@ ${elenco}`;
         pct: 0, passo: "Capisco", dove: "Archivio", lingua: "Python" }).select("*").single();
       if (error) { console.error("jarvis-app programma", error.message); return { errore: "il database non ha salvato il programma", stato: 500, costo }; }
       EdgeRuntime.waitUntil(costruisci(pid, pnome, "PROGRAMMA", desc));
-      programma = p;
+      programma = p; prove = null;                        // le prove di un tentativo di prima non c'entrano: la prova la fa il programma
       passi = [{ fai: "programma", app: pid }];
       break;
     }
@@ -1042,10 +1045,11 @@ const VERO: Mondo = {
   },
   chiedi: async (a, domanda, contesto, letti) => {
     // 31 dic: i conti sui dati di un'app li fa il codice, anche qui; un numero che non torna due volte non si manda (`no`)
-    const app = Object.keys(letti), { data: es } = app.length ? await db.from("jarvis_app").select("id, esempio").in("id", app) : { data: [] };
+    const app = Object.keys(letti), { data: es } = app.length ? await db.from("jarvis_app").select("id, nome, descrizione, esempio").in("id", app) : { data: [] };
+    const cosa = ((es ?? []) as any[]).map((x) => `«${x.nome}» è: ${String(x.descrizione).slice(0, 400)}`).join("\n");      // i prezzi e le regole stanno lì, non nei dati
     const piena = (id: string) => conVuoti(letti[id], ((es ?? []) as any[]).find((x) => x.id === id)?.esempio);
     const base = app.length === 1 ? piena(app[0]) : Object.fromEntries(app.map((id) => [id.replace(/-/g, "_"), piena(id)]));
-    const messaggi: any[] = [{ role: "user", content: `${domanda}\n${contesto ? `\nQuello che ho letto:${contesto}` : ""}` }];
+    const messaggi: any[] = [{ role: "user", content: `${domanda}\n${cosa ? `\n${cosa}\n` : ""}${contesto ? `\nQuello che ho letto:${contesto}` : ""}` }];
     let costo = 0, no = "";
     for (let k = 0; k < 2; k++) {
       const inizio = Date.now();
@@ -1054,11 +1058,10 @@ const VERO: Mondo = {
         messages: messaggi }, 45_000);
       await segnaConsumo(MODELLO_RAPIDO, "app_automazione_giro", d.usage, inizio, { automazione: a.id, ...(k ? { seconda: true } : {}) });
       costo += costoDi(d.usage, MODELLO_RAPIDO);
-      const c = contiFatti(testo.trim(), base, {}, `${domanda} ${contesto}`);
+      const c = contiFatti(testo.trim(), base, {}, `${domanda} ${contesto} ${cosa}`);
       if (!app.length || !c.no) return { risposta: (app.length ? c.testo : testo.trim()).slice(0, 400), costo };
-      no = c.no; messaggi.push({ role: "assistant", content: testo || "(vuoto)" }, { role: "user", content: `Nella risposta ${no}. Riscrivila, coi numeri calcolati come conto fra graffe.` });
+      no = c.no; console.warn("jarvis-app automazione conto", a.id, k, no); messaggi.push({ role: "assistant", content: testo || "(vuoto)" }, { role: "user", content: `Nella risposta ${no}. Riscrivila, coi numeri calcolati come conto fra graffe.` });
     }
-    console.error("jarvis-app automazione conto", a.id, no);
     return { risposta: "", costo, no };
   },
   avvisa: (t) => avvisa(t, ""),

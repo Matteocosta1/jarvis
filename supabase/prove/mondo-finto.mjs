@@ -107,7 +107,7 @@ export function mondo({ corsa = 1, modello, macchina, siti = {}, github = {} } =
   const Deno = { env: { get: (k) => ({ SUPABASE_URL: "http://finto", GITHUB_TOKEN: "x", JARVIS_TOKEN: "segreto", ANTHROPIC_API_KEY: "x", APNS_KEY_P8: "x", APNS_KEY_ID: "x", APNS_TEAM_ID: "x", JARVIS_BUNDLE_ID: "x", ...m.segreti })[k] }, serve: (f) => { servizio = f; } };
   const EdgeRuntime = { waitUntil: (p) => { const q = Promise.resolve(p).catch((e) => m.errori.push("in sottofondo: " + (e?.stack ?? e))).finally(() => m.dopo.delete(q)); m.dopo.add(q); } };
   class SignJWT { setProtectedHeader() { return this; } setIssuer() { return this; } setIssuedAt() { return this; } async sign() { return "finto"; } }
-  const muta = { ...console, error: (...a) => m.errori.push(a.map((x) => x?.message ?? String(x)).join(" ")) };
+  const muta = { ...console, warn: () => {}, error: (...a) => m.errori.push(a.map((x) => x?.message ?? String(x)).join(" ")) };
   new Function("createClient", "SignJWT", "importPKCS8", "Deno", "EdgeRuntime", "fetch", "Date", "setTimeout", "console", "PROVE", sorgente + "\n;Object.assign(PROVE,{regolaDi,prossimaDa,quandoRoma,nonSo,formaDi,unisciForme,fuoriForma,pezziDa,applicaPezzi,schedaValida,testoProve,capisci,volteAlMese,fraseFine,passiLavoro,contenutoIsola,provaAutomazione,cambiaOrarioObi,partiRoma,quanteVoci,contoDati,contiFatti,idNuovi,fattoDa})")(createClient, SignJWT, async () => "k", Deno, EdgeRuntime, rete, Orologio, aspetta, muta, m.funzioni = {});
   m.tavole.jarvis_dispositivi.push({ token: "b".repeat(64) }); m.tavole.jarvis_voip.push({ token: "a".repeat(64) });
   m.manda = (req) => servizio(req);
