@@ -18,11 +18,14 @@ func CGColorSpaceCreateDeviceRGB() -> Int { 0 }
 enum CGImageAlphaInfo: UInt32 { case premultipliedLast }
 enum CGInterpolationQuality { case high }
 class CGContext { init?(data: UnsafeMutableRawPointer?, width: Int, height: Int, bitsPerComponent: Int, bytesPerRow: Int, space: Int, bitmapInfo: UInt32) {}; var interpolationQuality = CGInterpolationQuality.high; func draw(_ c: CGImage, in: CGRect) {} }
-@MainActor class UIView { var bounds = CGRect(x: 0, y: 0, width: 393, height: 852) }
+@MainActor class UIView { var bounds = CGRect(x: 0, y: 0, width: 393, height: 852); var superview: UIView? }
+@MainActor class UIScrollView: UIView { var contentSize = CGSize.zero }
+struct ContestoGesto {}
+@MainActor protocol UIGestureRecognizerRepresentable { associatedtype Tipo; typealias Context = ContestoGesto; func makeUIGestureRecognizer(context: Context) -> Tipo }
 @MainActor class UIViewController { var presentedViewController: UIViewController? }
 @MainActor final class UIWindow: UIView { var rootViewController: UIViewController? = UIViewController(); var gesti: [UIGestureRecognizer] = []
   func addGestureRecognizer(_ g: UIGestureRecognizer) { g.view = self; gesti.append(g) } }
-@MainActor final class UITouch { var p: CGPoint; init(_ p: CGPoint) { self.p = p }; func location(in: UIView?) -> CGPoint { p } }
+@MainActor final class UITouch { var p: CGPoint; var view: UIView?; init(_ p: CGPoint) { self.p = p }; func location(in: UIView?) -> CGPoint { p } }
 extension UITouch: @preconcurrency Hashable { static func == (a: UITouch, b: UITouch) -> Bool { a === b }; func hash(into h: inout Hasher) { h.combine(ObjectIdentifier(self)) } }
 class UIEvent {}
 @MainActor protocol UIGestureRecognizerDelegate: AnyObject {
@@ -32,7 +35,7 @@ extension UIGestureRecognizerDelegate { func gestureRecognizer(_ g: UIGestureRec
 @MainActor class UIGestureRecognizer { enum State { case possible, began, changed, ended, cancelled, failed }
   let bersaglio: AnyObject?, azione: String
   init(target: AnyObject?, action: String?) { bersaglio = target; azione = action ?? "" }
-  var cancelsTouchesInView = true, delaysTouchesBegan = false, delaysTouchesEnded = true; weak var delegate: UIGestureRecognizerDelegate?; var view: UIView?
+  var isEnabled = true, cancelsTouchesInView = true, delaysTouchesBegan = false, delaysTouchesEnded = true; weak var delegate: UIGestureRecognizerDelegate?; var view: UIView?
   var state = State.possible; var allowedTouchTypes: [NSNumber] = []
   var tocchi: [UITouch] = []; var numberOfTouches: Int { tocchi.count }
   var fine = CGPoint.zero                                                                       // l'ultimo punto, dopo che il dito si è alzato
