@@ -1,0 +1,18 @@
+    2.01  laboratorio · schermo (162.0, 197.0) · watchOS 27.0 · momenti 7
+   39.40  nessuno ha fotografato lab-codice-alto
+   40.33  ROSSA codice alto: davanti Workshop, letture 0, fermo 807.1 ms, memoria 37.0 MB
+   45.89  ROSSA codice fondo: davanti Workshop, letture 0, fermo 218.4 ms, memoria 37.2 MB
+   52.41  ROSSA prova alto: davanti Workshop, letture 0, fermo 340.9 ms, memoria 37.9 MB
+   57.48  ROSSA prova fondo: davanti Workshop, letture 0, fermo 245.2 ms, memoria 38.0 MB
+   62.45  ROSSA correggo alto: davanti Workshop, letture 0, fermo 232.3 ms, memoria 38.0 MB
+   67.44  ROSSA correggo fondo: davanti Workshop, letture 0, fermo 208.7 ms, memoria 38.2 MB
+   72.53  ROSSA modifica alto: davanti Workshop, letture 0, fermo 254.2 ms, memoria 38.5 MB
+   77.95  ROSSA modifica fondo: davanti Workshop, letture 0, fermo 264.8 ms, memoria 38.3 MB
+   82.81  ROSSA correggi alto: davanti Workshop, letture 0, fermo 225.7 ms, memoria 38.8 MB
+   87.70  ROSSA correggi fondo: davanti Workshop, letture 0, fermo 244.8 ms, memoria 38.8 MB
+   92.92  ROSSA tutte alto: davanti Workshop, letture 0, fermo 303.9 ms, memoria 38.8 MB
+   97.91  ROSSA tutte fondo: davanti Workshop, letture 0, fermo 289.6 ms, memoria 38.8 MB
+  103.19  ROSSA errore alto: davanti Workshop, letture 0, fermo 210.9 ms, memoria 38.7 MB
+  108.56  ROSSA errore fondo: davanti Workshop, letture 0, fermo 248.3 ms, memoria 38.7 MB
+  155.68  bene  finito il lavoro: letture in nove secondi 0
+  156.76  fine · laboratorio, storte 14
