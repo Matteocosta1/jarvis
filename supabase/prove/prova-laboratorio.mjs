@@ -145,7 +145,12 @@ caso("crea: file tagliato a metà", async () => {
 caso("crea: quello che manca si dice", async () => {
   const m = nuovo({ ora: 15, macchina: macchina(() => bene), modello: { codice: `<!-- MANCA: mail, telefono -->\n${PAGINA()}` } }), a = await crea(m, "un sito per la mostra", { tipo: "SITO", nome: "Mostra" });
   uguale("scritto a parte, via dal file", [a.prove.manca, m.tavole.jarvis_app_versioni[0].codice.startsWith("<!doctype")], [["mail", "telefono"], true]);
-  uguale("detto", m.spinte.map((s) => s.detto), ["Sir, Mostra è pronta: 3 prove su 3. Mi mancano mail e telefono: me li dica e li metto."]);
+  uguale("detto", m.spinte.map((s) => s.detto), ["Sir, Mostra è pronta: 3 prove su 3. Quello che mi manca: mail e telefono. Me lo dica e lo metto."]);
+});
+caso("crea: tante cose che mancano, la frase resta corta", async () => {
+  const m = nuovo({ ora: 15, macchina: macchina(() => bene), modello: { codice: `<!-- MANCA: nome della mostra, artista, date, orari, contatti (mail, telefono), indirizzo -->\n${PAGINA()}` } }), a = await crea(m, "un sito per la mostra", { tipo: "SITO", nome: "Mostra" });
+  uguale("l'elenco intero nel progetto", a.prove.manca, ["nome della mostra", "artista", "date", "orari", "contatti (mail, telefono)", "indirizzo"]);
+  uguale("tre a voce, e quante altre", m.spinte.map((s) => s.detto), ["Sir, Mostra è pronta: 3 prove su 3. Quello che mi manca: nome della mostra, artista, date e altre 3 cose. Me lo dica e lo metto."]);
 });
 caso("crea: il tipo sbagliato si corregge", async () => {
   const m = nuovo({ ora: 15, macchina: macchina(() => bene), modello: { scheda: JSON.stringify({ tipo: "APP", ...JSON.parse(SCHEDA) }) } });
@@ -344,6 +349,20 @@ caso("prova: una pagina di prima", async () => {
 caso("correggi: sistema e fa la versione 2", async () => {
   const m = nuovo({ ora: 15, macchina: macchina((c) => /dentro/.test(c) ? bene : male("SCHERMO", "esce")), modello: { correzione: pezzo("<p>uno</p>", "<p>dentro</p>") } }); pronta(m, { stato: "parziale", fase: "nonfinita" });
   await m.chiama({ azione: "correggi", id: "magazzino" }); await m.finisci(); const a = m.app("magazzino"); uguale("v2 pronta", [a.versione, a.stato, m.tavole.jarvis_app_versioni[1].nota], [2, "pronta", "Corretta: SCHERMO"]);
+});
+caso("correggi: un dato finto tolto diventa una cosa che manca", async () => {
+  const m = nuovo({ ora: 15, macchina: macchina((c) => /MANCA/.test(c) ? male("SCHERMO", "il commento è rimasto") : /finta@/.test(c) ? male("SCHERMO", "la mail è finta") : bene), modello: { correzione: "FATTO: tolta la mail finta\n<<<<<<< TROVA\n<!doctype html><html><head></head><body><b data-prova=\"totale\">0</b>\n<p>finta@example.com</p>\n=======\n<!-- MANCA: mail -->\n<!doctype html><html><head></head><body><b data-prova=\"totale\">0</b>\n<p></p>\n>>>>>>> FINE" } });
+  pronta(m, { stato: "parziale", fase: "nonfinita" }); m.tavole.jarvis_app_versioni[0].codice = PAGINA("finta@example.com");
+  await m.chiama({ azione: "correggi", id: "magazzino" }); await m.finisci(); const a = m.app("magazzino"), v = m.tavole.jarvis_app_versioni.at(-1);
+  uguale("pronta, e sa cosa manca", [a.stato, a.prove.manca, /MANCA|finta/.test(v.codice)], ["pronta", ["mail"], false]);
+  uguale("lo dice", m.spinte.map((x) => x.detto), ["Sir, Magazzino: sistemato «SCHERMO». 3 prove su 3. Quello che mi manca: mail. Me lo dica e lo metto."]);
+});
+caso("modifica: quello che manca lo aggiorna chi cambia la pagina", async () => {
+  const m = nuovo({ ora: 15, macchina: macchina(() => bene), modello: { modifica: pezzo("<p>uno</p>", "<p>10-19</p>", "messi gli orari\nMANCA: indirizzo, contatti (mail, telefono)") } }); pronta(m, { tipo: "SITO" });
+  m.app("magazzino").prove = { ...m.app("magazzino").prove, manca: ["orari di apertura", "indirizzo", "contatti (mail, telefono)"] };
+  await m.chiama({ azione: "modifica", id: "magazzino", richiesta: "da martedì a domenica dalle 10 alle 19", subito: true }); await m.finisci(); const a = m.app("magazzino"), q = m.modello.find((x) => x.cosa === "modifica");
+  uguale("gli orari non mancano più, le parentesi restano intere", a.prove.manca, ["indirizzo", "contatti (mail, telefono)"]); uguale("fatto senza la riga MANCA", m.tavole.jarvis_prove[0].fatto, "messi gli orari");
+  vedi("chi cambia sa cosa mancava", /Finora mancava: orari di apertura, indirizzo, contatti \(mail, telefono\)\./.test(q.domanda) && /riga «MANCA: …»/.test(q.sistema), q.domanda.slice(-300));
 });
 caso("correggi: non migliora", async () => {
   const m = nuovo({ ora: 15, macchina: macchina(() => male("SCHERMO", "esce")), modello: { correzione: pezzo("<p>uno</p>", "<p>uguale</p>") } }); pronta(m, { stato: "parziale", fase: "nonfinita" });

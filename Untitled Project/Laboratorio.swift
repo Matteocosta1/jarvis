@@ -143,15 +143,19 @@ enum FrasiLab {
         return "\(quante)\(no.count > 3 ? ", tra cui" : ":") \(Battute.elenco(no.prefix(3).map { "«\($0.nome)»" })). La metto online lo stesso, Sir?"
     }
 
+    /// « Quello che mi manca: mail e telefono. Me lo dica e lo metto.» (da cinque cose in su ne dice tre: l'elenco intero sta in PROVE).
+    static func manca(_ m: [String]) -> String {
+        let quali = m.count > 4 ? m.prefix(3).joined(separator: ", ") + " e altre \(m.count - 3) cose" : Battute.elenco(m)
+        return " Quello che mi manca: \(quali). Me lo dica e lo metto."
+    }
+
     /// Finita una costruzione: pronta, non finita o da provare.
     static func finita(_ a: ProgettoApp) -> String {
         guard let p = a.prove, p.tot > 0 else {
             return a.storta ? "\(a.nome) è scritta ma non l'ho provata, Sir: \(perche(a)). Si apre lo stesso." : "Pronta: \(a.nome). La apro, Sir?"
         }
         guard a.storta else {
-            guard !p.manca.isEmpty else { return "Pronta: \(a.nome). \(p.detto). La apro, Sir?" }
-            let una = p.manca.count == 1
-            return "Pronta: \(a.nome). \(p.detto). Mi \(una ? "manca" : "mancano") \(Battute.elenco(p.manca)): me li dica e \(una ? "lo metto" : "li metto")."
+            return "Pronta: \(a.nome). \(p.detto)." + (p.manca.isEmpty ? " La apro, Sir?" : manca(p.manca))
         }
         return "Non finita: \(a.nome). \(p.detto), \(nonVa(p.no)). Si apre lo stesso, Sir."
     }

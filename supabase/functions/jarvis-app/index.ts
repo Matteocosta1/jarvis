@@ -243,12 +243,10 @@ async function scriviFile(id: string, nome: string, tipo: Tipo, descrizione: str
     const r = await chiedi(id, "app_crea", { model: MODELLO, max_tokens: 16000, system: istruzioni(tipo, cartelle) + testoProve(tipo, scheda),
       messages: [{ role: "user", content: k ? `${domanda}\nTienila compatta: solo quello che la richiesta dice, al massimo 500 righe. Il file deve arrivare intero.` : domanda }] }, 300_000, { tipo });
     conto.costo += r.costo;
-    let codice = r.testo.trim().replace(/^```[a-zA-Z]*\s*\n/, "").replace(/\n```\s*$/, "").trim();   // se scrive lo stesso i blocchi di markdown
+    const codice = r.testo.trim().replace(/^```[a-zA-Z]*\s*\n/, "").replace(/\n```\s*$/, "").trim();   // se scrive lo stesso i blocchi di markdown
     // il file è intero (una pagina chiusa, o un programma con main) e non è stato tagliato a metà
     if (codice && !r.troncato && intero(tipo, codice)) {
-      const m = /<!--\s*MANCA:\s*([^<>]{0,240}?)\s*-->\s*/i.exec(codice.slice(0, 900));
-      if (m) codice = codice.replace(m[0], "");
-      return { codice, manca: (m?.[1] ?? "").split(/\s*[,;]\s*/).map((x) => x.trim().toLowerCase().slice(0, 40)).filter((x) => x && !/^(niente|nulla|nessun[oa]?|-)$/.test(x)).slice(0, 6) };
+      return togliManca(codice);
     }
     if (k || conto.costo + 0.17 > LIMITI.crea.costo) throw new Detto(r.troncato ? "il file era troppo lungo ed è stato tagliato" : "il file non è completo");
   }
@@ -540,7 +538,8 @@ const inLavoro = (a: any) => !!a?.lavora && secondiDa(a.lavora.dal) < 420;
 const sistemaModifica = (tipo: Tipo, cartelle: string[], scheda: Scheda | null) => `Sei l'officina di JARVIS, l'assistente di Alessandro. MODIFICHI un file che esiste già: cambia solo quello che chiede, il resto resta identico.
 Le regole del file restano queste:
 ${regole(tipo, cartelle)}${testoProve(tipo, scheda)}
-${PEZZI}`;
+${PEZZI}${tipo === "PROGRAMMA" ? "" : `
+Sotto FATTO aggiungi la riga «MANCA: …»: i dati che servono alla pagina e che lui non ha ancora detto, contando anche questa richiesta («MANCA: niente» se ci sono tutti).`}`;
 
 /// MODIFICA: Sonnet cambia solo i pezzi che servono (le stesse regole della costruzione); ogni modifica è una versione nuova.
 /// 30 dic: dopo la modifica si rifanno le prove; se rompe qualcosa che prima andava si corregge, e se non basta resta la versione di prima.
@@ -574,14 +573,14 @@ async function modificaProvata(p: any, richiesta: string): Promise<any> {
     const c = await apriCorsa(a, "modifica", { scheda: a.scheda ?? { prove: [] }, richiesta, ...(gia ? { base: gia } : { base_codice: p.codice }) });
     if (!c) throw new Detto("il database non risponde");
     corsa = c.id;
-    const s = await aggiornaScheda(a, richiesta);
+    const s = await aggiornaScheda(a, richiesta), mancava = (a.prove?.manca ?? []) as string[];
     costo += s.costo;
     await segnaPasso(a.id, "modifica", corsa, "codice", "Codice", 35);
     const r = await pezziNuovi(a.id, "app_modifica", tipo, sistemaModifica(tipo, tipo === "PROGRAMMA" ? await cartelleArchivio() : [], s.scheda),
-      `Il file attuale (${tipo}, «${a.nome}»):\n${p.codice}\n\nCosa cambiare: «${richiesta}»`, p.codice, 110_000, LIMITI.modifica.costo - costo);
+      `Il file attuale (${tipo}, «${a.nome}»):\n${p.codice}\n\n${mancava.length ? `Finora mancava: ${mancava.join(", ")}.\n` : ""}Cosa cambiare: «${richiesta}»`, p.codice, 110_000, LIMITI.modifica.costo - costo);
     costo += r.costo;
-    // quello che mancava e che lui adesso ha detto («la mail è…») non manca più
-    const manca = ((a.prove?.manca ?? []) as string[]).filter((m) => !richiesta.toLowerCase().includes(m.toLowerCase()));
+    // quello che mancava e che lui adesso ha detto («gli orari sono…») non manca più: lo dice chi ha cambiato la pagina, se no le parole uguali
+    const manca = r.manca ?? mancava.filter((m) => !richiesta.toLowerCase().includes(m.toLowerCase()));
     await db.from("jarvis_prove").update({ costo, fatto: r.fatto, scheda: s.scheda, manca }).eq("id", corsa);
     if (!r.nuovo) await chiudiCorsa(corsa, "il file resta com'era");
     else {
@@ -1822,8 +1821,15 @@ righe esatte del file
 righe nuove
 >>>>>>> FINE
 Un blocco per ogni pezzo da cambiare. TROVA è copiato carattere per carattere dal file, a righe intere, abbastanza lungo da comparire una volta sola; per aggiungere, ripeti la riga vicina anche nelle righe nuove.`;
-/// I blocchi TROVA / FINE di una risposta (riga per riga: dentro può esserci qualunque codice).
-function pezziDa(testo: string): { fatto: string; pezzi: { trova: string; sostituisci: string }[] } {
+/// «mail, telefono» → le cose che mancano, una per una (le virgole fra parentesi non dividono).
+const mancaDa = (t: string) => t.split(/\s*[,;]\s*(?![^()]*\))/).map((x) => x.trim().toLowerCase().replace(/[.\s]+$/, "").slice(0, 60)).filter((x) => x && !/^(niente|nulla|nessun[oa]?|-)$/.test(x)).slice(0, 6);
+/// La prima riga del file «<!-- MANCA: mail -->» (quello che serve e che lui non ha detto): si legge e si toglie dal file.
+function togliManca(codice: string): { codice: string; manca: string[] } {
+  const m = /<!--\s*MANCA:\s*([^<>]{0,240}?)\s*-->\s*/i.exec(codice.slice(0, 900));
+  return m ? { codice: codice.replace(m[0], ""), manca: mancaDa(m[1]) } : { codice, manca: [] };
+}
+/// I blocchi TROVA / FINE di una risposta (riga per riga: dentro può esserci qualunque codice). `manca`: la riga MANCA, se c'è.
+function pezziDa(testo: string): { fatto: string; manca: string[] | null; pezzi: { trova: string; sostituisci: string }[] } {
   const pezzi: { trova: string; sostituisci: string }[] = [];
   let dove = 0, a: string[] = [], b: string[] = [];
   for (const r of testo.split("\n")) {
@@ -1832,7 +1838,8 @@ function pezziDa(testo: string): { fatto: string; pezzi: { trova: string; sostit
     else if (dove === 2 && /^>{6,}\s*FINE\s*$/.test(r)) { pezzi.push({ trova: a.join("\n"), sostituisci: b.join("\n") }); dove = 0; }
     else if (dove === 1) a.push(r); else if (dove === 2) b.push(r);
   }
-  return { fatto: (/^\s*FATTO:\s*(.+)$/m.exec(testo)?.[1] ?? "").trim().replace(/[.!…\s]+$/u, "").slice(0, 200), pezzi };
+  const testa = testo.split(/^<{6,}/m)[0], m = /^\s*MANCA:\s*(.+)$/m.exec(testa)?.[1];
+  return { fatto: (/^\s*FATTO:\s*(.+)$/m.exec(testo)?.[1] ?? "").trim().replace(/[.!…\s]+$/u, "").slice(0, 200), manca: m === undefined ? null : mancaDa(m), pezzi };
 }
 /// Mette i pezzi nel file. Se un TROVA non è uguale uguale, si cerca riga per riga senza guardare gli spazi ai lati (una volta sola).
 function applicaPezzi(codice: string, pezzi: { trova: string; sostituisci: string }[]): { codice: string; mancano: string[] } {
@@ -1854,24 +1861,24 @@ function applicaPezzi(codice: string, pezzi: { trova: string; sostituisci: strin
 /// Quanti token può ancora scrivere il modello con questi dollari, tolto quello che costa leggere la domanda.
 const tokenPer = (dollari: number, lettere: number) => { const [pin, , pout] = prezzoDi(MODELLO); return Math.floor((dollari - lettere / 3 * pin / 1e6) * 1e6 / pout); };
 /// Una richiesta di pezzi al modello, e una seconda se qualcuno non si trova o il file si rompe. `nuovo` vuoto: non ci è riuscito.
-async function pezziNuovi(app: string, esito: string, tipo: string, sistema: string, domanda: string, codice: string, ms: number, resta: number, altro: Record<string, unknown> = {}): Promise<{ nuovo: string; fatto: string; costo: number }> {
+async function pezziNuovi(app: string, esito: string, tipo: string, sistema: string, domanda: string, codice: string, ms: number, resta: number, altro: Record<string, unknown> = {}): Promise<{ nuovo: string; fatto: string; manca: string[] | null; costo: number }> {
   const messaggi: any[] = [{ role: "user", content: domanda }], inizio = Date.now();
-  let costo = 0, fatto = "";
+  let costo = 0, fatto = "", manca: string[] | null = null;
   for (let k = 0; k < 2; k++) {
     const uscita = tokenPer(resta - costo, sistema.length + messaggi.reduce((n, m) => n + m.content.length, 0)), tempo = ms - (Date.now() - inizio);
     if (k && (uscita < 1500 || tempo < 20_000)) break;                  // la seconda volta solo se ci sta, nel costo e nel tempo
     const r = await chiedi(app, esito, { model: MODELLO, max_tokens: Math.max(1500, Math.min(12_000, uscita)), output_config: { effort: "low" }, system: sistema, messages: messaggi }, tempo, altro);
     costo += r.costo;
-    const { fatto: f, pezzi } = pezziDa(r.testo);
-    fatto = f || fatto;
+    const { fatto: f, manca: m, pezzi } = pezziDa(r.testo);
+    fatto = f || fatto; manca = m ?? manca;
     if (r.troncato) break;
     const p = applicaPezzi(codice, pezzi);
-    if (pezzi.length && !p.mancano.length && p.codice !== codice && intero(tipo, p.codice)) return { nuovo: p.codice, fatto, costo };
+    if (pezzi.length && !p.mancano.length && p.codice !== codice && intero(tipo, p.codice)) { const t = togliManca(p.codice); return { nuovo: t.codice, fatto, manca: manca ?? (t.manca.length ? t.manca : null), costo }; }
     messaggi.push({ role: "assistant", content: r.testo || "(vuoto)" }, { role: "user", content: !pezzi.length ? "Rispondi solo coi blocchi TROVA e FINE, come detto."
       : p.mancano.length ? `Questi TROVA non sono nel file o ci sono più volte: ${JSON.stringify(p.mancano)}. Rimanda TUTTI i blocchi, coi TROVA copiati esatti e unici.`
       : "Così il file non cambia o si rompe a metà: rimanda TUTTI i blocchi, col file che resta intero." });
   }
-  return { nuovo: "", fatto, costo };
+  return { nuovo: "", fatto, manca, costo };
 }
 const intero = (tipo: string, codice: string) => tipo === "PROGRAMMA" ? /def\s+main\s*\(/.test(codice) : /<\/html>\s*$/i.test(codice);
 
@@ -1891,7 +1898,7 @@ Le regole del file:
 ${regole(tipo, cartelle)}${testoProve(tipo, scheda)}
 ${PEZZI}`;
     const r = await pezziNuovi(c.app, "app_correzione", tipo, sistema, `Il file (${tipo}, «${(a as any).nome}»):\n${codice}\n\nNon passano:\n${erroriInParole(daSistemare(g.elenco, c.base), scheda)}`, codice, ms, LIMITI[c.lavoro as Lavoro].costo - Number(c.costo), c.lavoro === "crea" ? {} : { modifica: true });
-    await db.from("jarvis_prove").update({ costo: Number(c.costo) + r.costo }).eq("id", id);
+    await db.from("jarvis_prove").update({ costo: Number(c.costo) + r.costo, ...(r.manca?.length ? { manca: [...new Set([...((c.manca ?? []) as string[]), ...r.manca])].slice(0, 6) } : {}) }).eq("id", id);
     if (!r.nuovo) return await chiudiCorsa(id, "non sono riuscito a correggerla");
     await segnaPasso(c.app, c.lavoro, id, "prova", "Prova", Math.min(98, 92 + 2 * (c.giri as any[]).length), proveScritte(c, (c.giri as any[]).at(-1), secondiDa((a as any).inizio ?? c.creata), Number(c.costo) + r.costo));
     await consegna(id, Number(c.giro) + 1, r.nuovo);
@@ -1951,9 +1958,14 @@ async function finisciCrea(a: any, c: any, motivo: string) {
   if (a.tipo === "PROGRAMMA" && !tutte) await fermaAutomazioni(a.id, `${a.nome} ${g ? "non passa tutte le prove" : "è da provare"}`);
   await dilloFine(a, fraseFine(a.nome, prove, fase, motivo));
 }
+/// « Quello che mi manca: mail e telefono. Me lo dica e lo metto.» (da cinque cose in su ne dice tre: l'elenco intero sta in PROVE).
+function fraseManca(v: unknown): string {
+  const m = (Array.isArray(v) ? v : []) as string[];
+  return m.length ? ` Quello che mi manca: ${m.length > 4 ? `${m.slice(0, 3).join(", ")} e altre ${m.length - 3} cose` : elenca(m)}. Me lo dica e lo metto.` : "";
+}
 /// Com'è andata, detto da JARVIS (nella notifica e al telefono).
 function fraseFine(nome: string, p: any, fase: string, motivo: string): string {
-  const manca = Array.isArray(p.manca) && p.manca.length ? ` Mi ${p.manca.length === 1 ? "manca" : "mancano"} ${elenca(p.manca)}: me li dica e ${p.manca.length === 1 ? "lo metto" : "li metto"}.` : "";
+  const manca = fraseManca(p.manca);
   if (fase === "daprovare") return `${nome} è scritta ma non l'ho provata, Sir: ${motivo || "GitHub è fermo"}. Si apre lo stesso.`;
   if (fase === "pronta") return `Pronta: ${nome}. ${p.tot} prove su ${p.tot}.${manca || " La apro, Sir?"}`;
   const no = ((p.elenco ?? []) as Prova[]).filter((e) => !e.ok);
@@ -1984,7 +1996,8 @@ async function finisciModifica(a: any, c: any, motivo: string) {
     const versione = await versioneNuova(a.id, codice, nota, costo, prove);
     Object.assign(riga, { versione, scheda: c.scheda }, g ? com(prove, tutte) : { stato: "parziale", fase: "daprovare", passo: "Da provare", prove });
     risposta = { versione, prove, fatto: String(lavoro === "correggi" ? `sistemato ${elenca(sistemate.map((x) => `«${x}»`))}` : c.fatto || "fatto"), costo };
-    frase = !g ? `${a.nome} è cambiata ma non l'ho provata, Sir: ${motivo || "GitHub è fermo"}.` : `${a.nome}: ${risposta.fatto}. ${proveSu(prove)}. La apro, Sir?`;
+    const nuove = lavoro === "correggi" ? ((prove.manca ?? []) as string[]).filter((x) => !((a.prove?.manca ?? []) as string[]).includes(x)) : [];   // un dato finto tolto: adesso serve quello vero
+    frase = !g ? `${a.nome} è cambiata ma non l'ho provata, Sir: ${motivo || "GitHub è fermo"}.` : `${a.nome}: ${risposta.fatto}. ${proveSu(prove)}.${fraseManca(nuove) || " La apro, Sir?"}`;
   } else {
     // rompe qualcosa che prima andava: resta la versione di prima; quella nuova si tiene fra le VERSIONI, non in uso
     const numero = await versioneNuova(a.id, codice, String(c.richiesta ?? ""), costo, prove);
