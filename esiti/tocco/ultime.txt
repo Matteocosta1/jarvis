@@ -1,40 +1,40 @@
-1484.0175 F 117
-1484.1339 F 98
-1484.2506 F 83
-1484.3006 F 50
-1484.3839 F 83
-1484.4506 F 67
-1484.6005 F 150
-1484.7339 F 117
-1484.8010 F 49
-1487.2340 F 2433
-1487.2340 B 2398 libsystem_kernel.dylib`__psynch_cvwait < libsystem_pthread.dylib`_pthread_cond_wait < Metal`-[_MTLCommandBuffer waitUntilScheduled] < RenderBox`_ZN2RB11RenderFrameD2Ev < RenderBox`__38-[RBLayer displayWithBounds:callback:]_block_invoke.27 < libdispatch.dylib`_dispatch_client_callout < libdispatch.dylib`_dispatch_lane_barrier_sync_invoke_and_complete < RenderBox`-[RBLayer displayWithBounds:callback:] < RenderBox`-[RBLayer display] < QuartzCore`_ZN2CA5Layer28layout_and_display_if_neededEPNS_11TransactionE < QuartzCore`_ZN2CA7Context18commit_transactionEPNS_11TransactionEdPd < QuartzCore`_ZN2CA11Transaction6commitEv < QuartzCore`_ZN2CA11Transaction5flushEv < QuartzCore`_ZN2CA11Transaction25flush_as_runloop_observerEb < UIKitCore`_UIApplicationFlushCATransaction < UIKitCore`__setupUpdateSequence_block_invoke_2 < UIKitCore`_UIUpdateSequenceRunNext < UIKitCore`schedulerStepScheduledMainSectionContinue < UpdateCycle`_ZN2UC10DriverCore18continueProcessingEv < CoreFoundation`__CFRUNLOOP_IS_CALLING_OUT_TO_A_SOURCE0_PERFORM_FUNCTION__ < CoreFoundation`__CFRunLoopDoSource0 < CoreFoundation`__CFRunLoopDoSources0 < CoreFoundation`__CFRunLoopRun < CoreFoundation`_CFRunLoopRunSpecificWithOptions < GraphicsServices`GSEventRunModal < UIKitCore`UIApplicationMain < SwiftUI`$s7SwiftUI17KitRendererCommon33_ACC2C5639A7D76F611E170E831FCA491LLys5NeverOyXlXpFAESpySpys4Int8VGSgGXEfU_ < SwiftUI`$s7SwiftUI6runAppys5NeverOxAA0D0RzlF < SwiftUI`$s7SwiftUI3AppPAAE4mainyyFZ < Untitled Project.debug.dylib`$s16Untitled_Project9JarvisAppV5$mainyyFZ < Untitled Project.debug.dylib`__debug_main_executable_dylib_entry_point < dyld`dyld-internal < 0x102589e80
-1487.2340 B 2416 CoreFoundation`objc_msgSend$objectAtIndex: < CoreFoundation`-[NSMutableArray removeObject:] < AccessibilityUIUtilities`__66+[AXUIContextDrawingAnnotation addLabel:boundingRect:withContext:]_block_invoke < libdispatch.dylib`_dispatch_client_callout < libdispatch.dylib`_dispatch_continuation_pop < libdispatch.dylib`_dispatch_source_invoke < libdispatch.dylib`_dispatch_main_queue_drain < libdispatch.dylib`_dispatch_main_queue_callback_4CF < CoreFoundation`__CFRUNLOOP_IS_SERVICING_THE_MAIN_DISPATCH_QUEUE__ < CoreFoundation`__CFRunLoopRun < CoreFoundation`_CFRunLoopRunSpecificWithOptions < GraphicsServices`GSEventRunModal < UIKitCore`UIApplicationMain < SwiftUI`$s7SwiftUI17KitRendererCommon33_ACC2C5639A7D76F611E170E831FCA491LLys5NeverOyXlXpFAESpySpys4Int8VGSgGXEfU_ < SwiftUI`$s7SwiftUI6runAppys5NeverOxAA0D0RzlF < SwiftUI`$s7SwiftUI3AppPAAE4mainyyFZ < Untitled Project.debug.dylib`$s16Untitled_Project9JarvisAppV5$mainyyFZ < Untitled Project.debug.dylib`__debug_main_executable_dylib_entry_point < dyld`dyld-internal < 0x102589e80
-1487.4506 F 200
-1487.5339 F 67
-1487.6435 E {"carica":false,"come":"2g-chiuso-2s","dove":"(7.0, 111.0, 378.66666666666663, 635.0)","finestra":true,"js":"complete visible false 23 379 635","lunga":636,"nascosta":false,"ok":true,"prova":"ws-nera"}
-1487.6506 F 83
-1487.8173 F 167
-1488.0499 F 198
-1488.2507 F 165
-1488.2760 G fascia -1 riceve? accesa true spenta false rett (359.8500000000001, 119.16666666666666, 38.0, 105.18465914023201) dito (343.66666666666663, 81.0) dentro false foglio false stato 0
-1488.2762 G fascia 1 riceve? accesa false spenta false rett (0.0, 0.0, 0.0, 0.0) dito (343.66666666666663, 81.0) dentro false foglio false stato 0
-1488.2547 T giu 343.7 81.0 arrivato 1488.2783
-1488.3204 T su 343.7 81.0 arrivato 1488.4275
-1488.4276 M 0
-1488.4287 P tick
-1488.4672 F 187
-1488.5672 F 100
-1488.6339 F 48
-1488.7672 F 133
-1488.9840 F 217
-1489.1052 E {"dove":"305,59 76×44","ferma-ms":217,"ok":true,"prova":"ws-tocco","tasto":"Torna al Workshop"}
-1489.1173 F 133
-1489.1840 F 67
-1489.2508 F 67
-1489.3839 F 115
-1489.5672 F 165
-1489.7339 F 148
-1489.9006 F 148
-1490.1173 F 198
-1490.2674 F 133
+1545.1304 F 46
+1545.2173 F 48
+1545.6172 F 165
+1547.6173 F 50
+1548.1084 F 74
+1548.8839 F 115
+1549.5672 F 82
+1549.9005 F 50
+1550.1839 F 65
+1550.5674 F 49
+1550.7005 F 48
+1550.9339 F 82
+1551.0339 F 65
+1551.1339 F 82
+1551.4259 F 224
+1551.7172 F 283
+1551.9195 F 84
+1552.0811 F 81
+1552.5673 F 48
+1552.7500 F 98
+1552.9515 F 50
+1553.6173 F 648
+1553.6513 B 642 libsystem_kernel.dylib`mach_msg2_trap < libsystem_kernel.dylib`mach_msg2_internal < libsystem_kernel.dylib`mach_msg_overwrite < libsystem_kernel.dylib`mach_msg < CoreFoundation`__CFRunLoopServiceMachPort < CoreFoundation`__CFRunLoopRun < CoreFoundation`_CFRunLoopRunSpecificWithOptions < GraphicsServices`GSEventRunModal < UIKitCore`UIApplicationMain < SwiftUI`$s7SwiftUI17KitRendererCommon33_ACC2C5639A7D76F611E170E831FCA491LLys5NeverOyXlXpFAESpySpys4Int8VGSgGXEfU_ < SwiftUI`$s7SwiftUI6runAppys5NeverOxAA0D0RzlF < SwiftUI`$s7SwiftUI3AppPAAE4mainyyFZ < Untitled Project.debug.dylib`$s16Untitled_Project9JarvisAppV5$mainyyFZ < Untitled Project.debug.dylib`__debug_main_executable_dylib_entry_point < dyld`dyld-internal < 0x102589e80
+1553.9172 F 98
+1553.9672 F 50
+1554.0545 F 54
+1554.2838 F 98
+1554.6340 F 66
+1554.9007 F 49
+1555.1952 F 128
+1555.6172 F 66
+1556.0840 F 82
+1556.1322 F 48
+1557.1343 F 1000
+1557.1343 B 992 CoreFoundation`objc_msgSend$yearForWeekOfYear < CoreFoundation`__CFRunLoopServiceMachPort < CoreFoundation`__CFRunLoopRun < CoreFoundation`_CFRunLoopRunSpecificWithOptions < GraphicsServices`GSEventRunModal < UIKitCore`UIApplicationMain < SwiftUI`$s7SwiftUI17KitRendererCommon33_ACC2C5639A7D76F611E170E831FCA491LLys5NeverOyXlXpFAESpySpys4Int8VGSgGXEfU_ < SwiftUI`$s7SwiftUI6runAppys5NeverOxAA0D0RzlF < SwiftUI`$s7SwiftUI3AppPAAE4mainyyFZ < Untitled Project.debug.dylib`$s16Untitled_Project9JarvisAppV5$mainyyFZ < Untitled Project.debug.dylib`__debug_main_executable_dylib_entry_point < dyld`dyld-internal < 0x102589e80
+1557.3006 F 66
+1557.3971 F 62
+1557.8225 F 89
+1557.8907 F 57
+1558.3172 F 67

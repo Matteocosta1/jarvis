@@ -1,0 +1,40 @@
+1528.6673 F 87
+1528.7172 F 50
+1528.8006 F 83
+1528.9172 F 83
+1528.9839 F 67
+1529.0841 F 100
+1529.2506 F 142
+1529.3988 G fascia -1 riceve? accesa true spenta false rett (359.8500000000001, 119.16666666666666, 38.0, 105.18465914023201) dito (350.0, 260.0) dentro false foglio false stato 0
+1529.3989 G fascia 1 riceve? accesa false spenta false rett (0.0, 0.0, 0.0, 0.0) dito (350.0, 260.0) dentro false foglio false stato 0
+1529.2839 T giu 350.0 260.0 arrivato 1529.4012
+1529.4065 F 137
+1529.4841 F 49
+1529.5339 T su 350.0 700.0 arrivato 1529.5643
+1529.5643 M 6
+1529.5672 F 83
+1529.6507 F 65
+1529.7339 F 83
+1529.7840 F 50
+1529.8673 F 83
+1529.9845 R pagina ferma dopo in cima: 0 ms, da 0 a 0 di 577
+1530.5283 F 644
+1530.5283 B 526 SwiftUICore`$s7SwiftUI21_TraitWritingModifierVwxx < libswiftCore.dylib`_ZL13tuple_destroyILb0ELb0EEvPN5swift11OpaqueValueEPKNS0_14TargetMetadataINS0_9InProcessEEE < SwiftUICore`$s7SwiftUI16ExclusiveGestureVwxx < SwiftUICore`$s7SwiftUI16ExclusiveGestureVwxx < SwiftUICore`$s7SwiftUI16ExclusiveGestureVwxx < SwiftUICore`$s7SwiftUI16ExclusiveGestureVwxx < SwiftUICore`$s7SwiftUI16ExclusiveGestureVwxx < SwiftUICore`$s7SwiftUI16ExclusiveGestureVwxx < Untitled Project.debug.dylib`$s7SwiftUI16SubscriptionViewVySo20NSNotificationCenterC10FoundationE9PublisherVACyAhA0D0PAAE8onChange2of7initial_Qrqd___Sbyqd___qd__tctSQRd__lFQOyAA15ModifiedContentVyAOyAOyAOyAA6VStackVyAA05TupleD0VyAOyAjAE19highPriorityGesture_9includingQrqd___AA0S4MaskVtAA0S0Rd__lFQOyAOyAOyAOyAOyAOyAjAE0I15ContinuousHover15coordinateSpace7performQrqd___yAA0W5PhaseOctAA010Coordinate < Untitled Project.debug.dylib`$s16Untitled_Project11ContentViewV9schermata33_A91C547AA0806D1F6F3DD5AF7E8FFC26LLQrvg7SwiftUI0D0PAFE5frame5width6height9alignmentQr12CoreGraphics7CGFloatVSg_ApF9AlignmentVtFQOyAhFE11environmentyQrs15WritableKeyPathCyAF17EnvironmentValuesVqd__G_qd__tlFQOyAF6ZStackVyAF05TupleD0VyAhFE8onChange2of7initial_Qrqd___Sbyqd___qd__tctSQRd__lFQOyAF5GroupVyAF012_ConditionalC0VyAhF < SwiftUICore`$s7SwiftUI6VStackV9alignment7spacing7contentACyxGAA19HorizontalAlignmentV_12CoreGraphics7CGFloatVSgxyXEtcfcxyXEfU_TA < SwiftUICore`$s7SwiftUI13_VariadicViewO4TreeV_7contentAEy_xq_Gx_q_yXEtcfC < SwiftUICore`$s7SwiftUI6ZStackV9alignment7contentACyxGAA9AlignmentV_xyXEtcfC < Untitled Project.debug.dylib`$s16Untitled_Project11ContentViewV9schermata33_A91C547AA0806D1F6F3DD5AF7E8FFC26LLQrvg7SwiftUI0D0PAFE5frame5width6height9alignmentQr12CoreGraphics7CGFloatVSg_ApF9AlignmentVtFQOyAhFE11environmentyQrs15WritableKeyPathCyAF17EnvironmentValuesVqd__G_qd__tlFQOyAF6ZStackVyAF05TupleD0VyAhFE8onChange2of7initial_Qrqd___Sbyqd___qd__tctSQRd__lFQOyAF5GroupVyAF012_ConditionalC0VyAhF < SwiftUICore`$s7SwiftUI14GeometryReaderV5Child33_7D6D22DF7076CCC1FC5284D8E2D1B049LLV11updateValueyyFxyXEfU_xACyxGXEfU_TA < SwiftUICore`$s14AttributeGraph0A0V7SwiftUIE20syncMainIfReferences2doqd__qd__xXE_tlFqd__yXEfU_TA < SwiftUICore`$sSo11AGAttributea7SwiftUIE20syncMainIfReferences5flags19disqualifyAttribute2doxSo19AGChangedValueFlagsV_SbxyXEtlFZyyXEfU_ < SwiftUICore`$sSo11AGAttributea7SwiftUIE20syncMainIfReferences5flags19disqualifyAttribute2doxSo19AGChangedValueFlagsV_SbxyXEtlFZ < SwiftUICore`$s14AttributeGraph0A0V7SwiftUIE20syncMainIfReferences2doqd__qd__xXE_tlF < SwiftUICore`$s7SwiftUI14GeometryReaderV5Child33_7D6D22DF7076CCC1FC5284D8E2D1B049LLV11updateValueyyFxyXEfU_ < SwiftUICore`$s7SwiftUI14GeometryReaderV5Child33_7D6D22DF7076CCC1FC5284D8E2D1B049LLV11updateValueyyF < SwiftUICore`$s14AttributeGraph0A0VyACyxGqd__c5ValueQyd__RszAA12StatefulRuleRd__lufcADSPyqd__GXEfU_ySv_So11AGAttributeatcyXEfU_ySv_AJtcfu_TA < AttributeGraph`_ZN2AG5Graph11UpdateStack6updateEv < AttributeGraph`_ZN2AG8Subgraph6updateEj < SwiftUICore`$s7SwiftUI9GraphHostC17flushTransactionsyyF < SwiftUI`$s7SwiftUI14_UIHostingViewC14_renderForTest8intervalySd_tFyAA9GraphHostCXEfU_ < SwiftUICore`$s7SwiftUI25ViewGraphRootValueUpdaterPAAE06updateD04bodyqd__qd__AA0D4HostCXE_tlFqd__AA0cD0CXEfU_TA < SwiftUICore`$s7SwiftUI25ViewGraphRootValueUpdaterPAAE07_updatecD04bodyqd__Sgqd__AA0cD0CXE_tlF < SwiftUICore`$s7SwiftUI25ViewGraphRootValueUpdaterPAAE06updateD04bodyqd__qd__AA0D4HostCXE_tlF < SwiftUI`$s7SwiftUI14_UIHostingViewC16beginTransactionyyFyycfU_yycfU_ < SwiftUICore`$s7SwiftUI5GroupVAAE7contentACyxGxyXE_tcfC < SwiftUICore`$sSo9NSRunLoopC7SwiftUIE14flushObserversyyFZTf4d_n < SwiftUICore`$sSo9NSRunLoopC7SwiftUIE11addObserveryyyycFZySo05CFRunbF3RefaSg_So0gB8ActivityVSvSgtcfU_To < CoreFoundation`__CFRUNLOOP_IS_CALLING_OUT_TO_AN_OBSERVER_CALLBACK_FUNCTION__ < CoreFoundation`__CFRunLoopDoObservers < CoreFoundation`__CFRunLoopRun < CoreFoundation`_CFRunLoopRunSpecificWithOptions < GraphicsServices`GSEventRunModal < UIKitCore`UIApplicationMain < SwiftUI`$s7SwiftUI17KitRendererCommon33_ACC2C5639A7D76F611E170E831FCA491LLys5NeverOyXlXpFAESpySpys4Int8VGSgGXEfU_ < SwiftUI`$s7SwiftUI6runAppys5NeverOxAA0D0RzlF < SwiftUI`$s7SwiftUI3AppPAAE4mainyyFZ < Untitled Project.debug.dylib`$s16Untitled_Project9JarvisAppV5$mainyyFZ < Untitled Project.debug.dylib`__debug_main_executable_dylib_entry_point < dyld`dyld-internal < 0x102589e80
+1530.5282 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
+1530.5839 F 56
+1530.7839 F 182
+1530.8506 F 48
+1530.9007 F 50
+1531.0006 F 67
+1531.0772 I finita workshop-nera in 214.3 s, fotogrammi 2811
+1531.0791 I fine
+1531.0839 F 83
+1531.1673 F 65
+1531.2174 F 50
+1531.2840 F 67
+1533.7562 F 89
+1533.9173 F 116
+1535.2381 F 770
+1535.2688 B 758 libswiftCore.dylib`$sSTsSL7ElementRpzrlE3minABSgyF < libswiftCore.dylib`$sSTsSL7ElementRpzrlE3minABSgyF < Untitled Project.debug.dylib`$s16Untitled_Project6PagineC4zonaSo6CGRectVyF < Untitled Project.debug.dylib`$s16Untitled_Project6PagineC5postoSo6CGRectVyF < Untitled Project.debug.dylib`$s16Untitled_Project12StratoPagineV4bodyQrvgyyYacfU0_TY2_ < libswift_Concurrency.dylib`_ZN5swift34runJobInEstablishedExecutorContextEPNS_3JobENS_17SerialExecutorRefENS_15TaskExecutorRefE < libswift_Concurrency.dylib`_ZL17swift_job_runImplPN5swift3JobENS_17SerialExecutorRefE < libdispatch.dylib`_dispatch_main_queue_drain < libdispatch.dylib`_dispatch_main_queue_callback_4CF < CoreFoundation`__CFRUNLOOP_IS_SERVICING_THE_MAIN_DISPATCH_QUEUE__ < CoreFoundation`__CFRunLoopRun < CoreFoundation`_CFRunLoopRunSpecificWithOptions < GraphicsServices`GSEventRunModal < UIKitCore`UIApplicationMain < SwiftUI`$s7SwiftUI17KitRendererCommon33_ACC2C5639A7D76F611E170E831FCA491LLys5NeverOyXlXpFAESpySpys4Int8VGSgGXEfU_ < SwiftUI`$s7SwiftUI6runAppys5NeverOxAA0D0RzlF < SwiftUI`$s7SwiftUI3AppPAAE4mainyyFZ < Untitled Project.debug.dylib`$s16Untitled_Project9JarvisAppV5$mainyyFZ < Untitled Project.debug.dylib`__debug_main_executable_dylib_entry_point < dyld`dyld-internal < 0x102589e80
+1536.5174 F 217
+1536.9339 F 83

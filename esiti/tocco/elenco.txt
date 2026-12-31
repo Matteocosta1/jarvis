@@ -1,30 +1,4 @@
-total 8984
-drwxr-xr-x  29 runner  wheel     928 Dec 31 23:02 .
-drwxrwxrwt  19 root    wheel     608 Dec 31 22:58 ..
--rw-r--r--   1 runner  wheel       3 Dec 31 23:02 bloccato.txt
--rw-r--r--   1 runner  wheel   21217 Dec 31 23:02 censimento-ws.json
--rw-r--r--   1 runner  wheel     175 Dec 31 23:02 cmd-55.json
--rw-r--r--   1 runner  wheel   12434 Dec 31 23:02 controllo-blocchi.txt
--rw-r--r--   1 runner  wheel  189463 Dec 31 22:59 foto-inizio.jpg
--rw-r--r--   1 runner  wheel  247414 Dec 31 22:59 foto-ws-a1-elenco.jpg
--rw-r--r--   1 runner  wheel  248383 Dec 31 23:01 foto-ws-manca-nera-dock.jpg
--rw-r--r--   1 runner  wheel  247684 Dec 31 23:01 foto-ws-manca-nera-riga.jpg
--rw-r--r--   1 runner  wheel  249978 Dec 31 23:01 foto-ws-manca-nera-torna.jpg
--rw-r--r--   1 runner  wheel  193041 Dec 31 23:00 foto-ws-nera-1a-foglio-2s.jpg
--rw-r--r--   1 runner  wheel  225893 Dec 31 23:00 foto-ws-nera-1b-foglio-7s.jpg
--rw-r--r--   1 runner  wheel  225924 Dec 31 23:00 foto-ws-nera-1e-foglio-fine.jpg
--rw-r--r--   1 runner  wheel  151569 Dec 31 23:00 foto-ws-nera-1f-chiuso.jpg
--rw-r--r--   1 runner  wheel  151511 Dec 31 23:00 foto-ws-nera-1g-chiuso-2s.jpg
--rw-r--r--   1 runner  wheel  250836 Dec 31 23:01 foto-ws-nera-1h-riga.jpg
--rw-r--r--   1 runner  wheel  248077 Dec 31 23:01 foto-ws-nera-1i-riga-foglio.jpg
--rw-r--r--   1 runner  wheel  250851 Dec 31 23:01 foto-ws-nera-1l-riga-foglio-6s.jpg
--rw-r--r--   1 runner  wheel  193019 Dec 31 23:02 foto-ws-nera-2a-foglio-2s.jpg
--rw-r--r--   1 runner  wheel  225972 Dec 31 23:02 foto-ws-nera-2b-foglio-7s.jpg
--rw-r--r--   1 runner  wheel  225974 Dec 31 23:02 foto-ws-nera-2c-dopo-layout.jpg
--rw-r--r--   1 runner  wheel  225930 Dec 31 23:02 foto-ws-nera-2d-dopo-nascosta.jpg
--rw-r--r--   1 runner  wheel  225967 Dec 31 23:02 foto-ws-nera-2e-foglio-fine.jpg
--rw-r--r--   1 runner  wheel  151509 Dec 31 23:02 foto-ws-nera-2f-chiuso.jpg
--rw-r--r--   1 runner  wheel  151562 Dec 31 23:02 foto-ws-nera-2g-chiuso-2s.jpg
--rw-r--r--   1 runner  wheel      14 Dec 31 22:58 prove.txt
--rw-r--r--   1 runner  wheel     619 Dec 31 22:59 robot.log
--rw-r--r--   1 runner  wheel  157422 Dec 31 23:02 spia.log
+total 8
+drwxr-xr-x   3 runner  wheel    96 Dec 31 23:03 .
+drwxrwxrwt  21 root    wheel   672 Dec 31 23:03 ..
+-rw-r--r--   1 runner  wheel  2236 Dec 31 23:03 spia.log
