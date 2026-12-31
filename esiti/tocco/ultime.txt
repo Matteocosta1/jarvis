@@ -1,40 +1,40 @@
-331.0549 F 57
-331.0549 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr0.34 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
-331.0858 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr0.37 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
-331.1140 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr0.38 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
-331.1600 F 46
-331.1600 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr0.39 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
-331.1891 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr0.40 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
-331.2129 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr0.41 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
-331.3214 F 109
-331.3214 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr0.42 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
-331.3533 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr0.45 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
-331.5570 F 204
-331.5569 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr0.46 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
-331.7284 F 171
-331.7283 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr0.48 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
-331.8917 F 163
-331.8917 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr0.59 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
-331.9124 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr0.61 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
-331.9221 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr0.62 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
-331.9585 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr0.63 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
-332.0172 F 59
-332.0172 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr0.66 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
-332.0507 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr0.70 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
-332.0676 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr0.73 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
-332.0849 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr0.74 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
-332.1341 F 49
-332.1340 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr0.75 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
-332.1839 F 50
-332.1839 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr0.78 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
-332.2344 F 51
-332.2344 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr0.82 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
-332.2839 F 49
-332.2838 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr0.85 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
-332.3339 F 50
-332.3339 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr0.88 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
-332.3764 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr0.92 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
-332.3975 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr0.93 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
-332.5046 F 107
-332.5045 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr0.97 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
-332.5343 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
+394.6281 F 51
+394.7340 F 46
+394.8805 F 62
+395.3505 F 67
+395.4506 F 62
+395.5007 F 50
+395.6698 F 57
+395.8082 F 55
+396.4077 F 49
+396.5339 F 49
+396.7798 F 54
+396.9187 F 67
+397.0141 F 73
+397.0643 F 50
+397.1185 F 54
+397.2010 F 55
+397.2698 F 47
+397.3689 F 71
+397.4806 F 94
+397.6007 F 120
+397.6543 F 54
+397.7374 F 52
+397.8596 F 83
+397.9672 F 81
+398.0173 F 50
+398.0672 F 50
+398.1674 F 70
+398.3435 F 75
+398.4277 F 59
+398.5247 F 74
+398.6395 F 68
+398.7009 F 61
+398.7955 F 95
+398.8517 F 56
+398.9385 F 70
+399.0304 F 54
+399.0793 F 49
+399.1287 F 49
+399.2339 F 80
+399.3042 F 50
