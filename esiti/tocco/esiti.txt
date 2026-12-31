@@ -46,3 +46,12 @@
 620.7834 E {"ok":true,"prova":"ws-pubblica-dati"}
 623.3147 E {"dove":"305,59 76×44","ferma-ms":105,"ok":true,"prova":"ws-tocco","tasto":"Torna al Workshop"}
 623.3154 E {"ok":true,"prova":"ws-indietro"}
+627.3206 I isola del Workshop: senza gettone
+627.3584 E {"frase":"crea un sito col listino delle serigrafie","ms":186,"ok":true,"prova":"ws-voce","risposta":"Ci lavoro, Sir: di solito un paio di minuti. Può fare altro, Le dico io quando è pronta."}
+660.9410 E {"ferma-ms":193,"lavoro":"e","ok":true,"passi":["Capisco","Codice","Prova","Correggo 1 di 3","Prova","Non finita"],"prova":"ws-segui","secondi":33}
+666.0921 E {"ok":true,"passi":["Capisco","Codice","Prova","Correggo 1 di 3","Prova","Non finita"],"presa":true,"prova":"ws-non-finita"}
+680.1803 E {"aperta":false,"ok":false,"prova":"ws-fucina-prove"}
+681.9717 E {"dove":"110,649 72×34","ferma-ms":359,"ok":true,"prova":"ws-tocco","tasto":"PROVE"}
+684.9554 I isola del Workshop: senza gettone
+685.5788 E {"dove":"199,759 180×39","ferma-ms":171,"ok":true,"prova":"ws-tocco","tasto":"Correggi"}
+700.8243 E {"ok":true,"prova":"ws-correggi"}
