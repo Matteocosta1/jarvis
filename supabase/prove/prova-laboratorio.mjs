@@ -67,6 +67,23 @@ caso("crea: lo stesso errore torna", async () => {
   uguale("lo dice chiaro", m.spinte.map((s) => s.detto), ["Sir, Magazzino non è finita: 2 prove su 3, non va «Somma due lotti». Si apre lo stesso."]);
   uguale("si apre lo stesso", (await m.chiama({ azione: "leggi", id: "magazzino" })).codice?.includes("</html>"), true);
 });
+caso("crea: il negozio con due liste", async () => {
+  const passi = [{ fa: "scrivi", in: "titolo", v: "Stampa A" }, { fa: "scrivi", in: "prezzo", v: "$z" }, { fa: "tocca", su: "pubblica" }, { fa: "righe", di: "prodotto", n: 1 }, { fa: "scrivi", in: "quantita", v: "$q", riga: "Stampa A", di: "Prodotto" },
+    { fa: "tocca", su: "compra", riga: "Stampa A", di: "prodotto" }, { fa: "righe", di: "riga", n: 1 }, { fa: "numero", in: "totale", v: "$z*$q" }];
+  const scheda = JSON.stringify({ campi: ["titolo", "prezzo", "quantita"], tasti: ["pubblica", "compra"], numeri: ["totale"], liste: ["prodotto"], prove: [{ n: "Compra una stampa", cosa: "TOTALE è prezzo per quantità", valori: { z: { v: 30, da: 5, a: 90 }, q: { v: 2, da: 2, a: 9 } }, passi }] });
+  let vista = null; const esce = (ok) => [["APERTURA", true], ["Compra una stampa", ok, "dopo COMPRA TOTALE dice 30 invece di 60"]];
+  const m = nuovo({ ora: 15, macchina: macchina((c, g, x) => (vista = x, esce(c.includes("due")))), modello: { scheda, correzione: pezzo("<p></p>", "<p>due</p>") } }), a = await crea(m, "un negozio per le mie stampe", { tipo: "NEGOZIO", nome: "Stampe" });
+  uguale("pronta", [a.stato, a.prove.giri], ["pronta", 2]);
+  uguale("la macchina sa di quale lista", vista.prove[0].passi.map((x) => x.di ?? "-"), ["-", "-", "-", "prodotto", "prodotto", "prodotto", "-", "-"]); uguale("il nome della lista", vista.liste, ["prodotto"]);
+  vedi("chi scrive il file ha i due nomi", /data-prova="riga"/.test(m.modello[1].sistema) && /altra lista hanno il suo nome: data-prova="prodotto"/.test(m.modello[1].sistema), m.modello[1].sistema.slice(-600));
+  const q = m.modello.find((x) => x.cosa === "correzione"); vedi("chi corregge anche", /le righe di prodotto devono essere 1 → scrivi «2» in quantita → tocca compra nella riga «Stampa A» di prodotto/.test(q.domanda) || /le righe di prodotto devono essere 1/.test(q.domanda), q.domanda.slice(-700));
+});
+caso("la frase con tante prove non passate", async () => {
+  const con = async (n) => { const nomi = ["APERTURA", "SCHERMO", "TOCCO", "RETE", "Somma due lotti"], m = nuovo({ ora: 15, macchina: macchina(() => nomi.map((x, k) => [x, k >= n || k === 0 && n > 9])), modello: { correzione: "niente" } }); await crea(m); return m.spinte.map((s) => s.detto)[0]; };
+  uguale("due", await con(2), "Sir, Magazzino non è finita: 3 prove su 5, non vanno «APERTURA» e «SCHERMO». Si apre lo stesso.");
+  uguale("tre: tutte", await con(3), "Sir, Magazzino non è finita: 2 prove su 5, non vanno «APERTURA», «SCHERMO» e «TOCCO». Si apre lo stesso.");
+  uguale("quattro: due e le altre", await con(4), "Sir, Magazzino non è finita: 1 prova su 5, non vanno «APERTURA», «SCHERMO» e altre 2. Si apre lo stesso.");
+});
 caso("crea: al massimo tre correzioni", async () => {
   const nomi = ["APERTURA", "SCHERMO", "Somma due lotti"], m = nuovo({ ora: 15, macchina: macchina((c, g) => male(nomi[g % 3], `errore ${"abcd"[g]}`)), modello: { correzione: (x) => pezzo(x.n === 1 ? "<p></p>" : `<p>${x.n - 1}</p>`, `<p>${x.n}</p>`) } }), a = await crea(m);
   uguale("tre correzioni e basta", [a.stato, a.prove.giri, m.modello.filter((x) => x.cosa === "correzione").length, a.prove.motivo], ["parziale", 4, 3, "dopo 3 correzioni"]);

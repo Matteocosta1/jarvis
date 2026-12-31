@@ -198,7 +198,7 @@ A schermo (print) una riga breve per ogni passo, in italiano, coi numeri (es. «
   const strumento = tipo === "APP";
   return `Scrivi UNA pagina HTML completa in un file solo (CSS e JavaScript dentro, nessuna libreria esterna, nessun font esterno).
 Si apre dentro l'app di JARVIS sull'iPhone: prima di tutto per il telefono (anche 375 px), poi tablet e computer; niente esce dai bordi, i menu che si aprono restano dentro lo schermo e i testi stanno ad almeno 16 px dai lati.
-Sull'iPhone alert(), confirm(), prompt(), window.open() e print() non fanno niente: conferme e messaggi stanno nella pagina, le pagine fuori sono collegamenti <a href>. I campi hanno caratteri da almeno 16 px, i tasti sono alti almeno 40 px.
+Sull'iPhone alert(), confirm(), prompt(), window.open() e print() non fanno niente: conferme e messaggi stanno nella pagina, le pagine fuori sono collegamenti <a href>. I campi hanno caratteri da almeno 16 px, i tasti sono alti almeno 40 px. Se un pezzo si nasconde con hidden, nel CSS c'è [hidden]{display:none !important}.
 Mail, telefoni, indirizzi, prezzi e nomi: solo quelli che dà lui. Quello che manca non si inventa e non si mette: si scrive nella prima riga del file, <!-- MANCA: mail, telefono -->.
 ${strumento
     ? `È uno strumento di JARVIS: colori di JARVIS (fondo #03080c, testo #e6f4f8, ciano #4fe3ff, linee rgba(79,227,255,.25)); tasti vuoti, solo bordo e scritta; titoli ed etichette di una parola.`
@@ -642,7 +642,7 @@ async function pubblica(id: string, prova: boolean, conferma?: boolean) {
   if (!p.codice) return { errore: "l'app non ha ancora una versione", stato: 409 };
   // 30 dic: online va quello che passa le prove; se qualcosa non passa lo dice e aspetta la sua conferma (`conferma`: la chiede l'app 16.0 (2))
   const male = ((p.a.prove?.elenco ?? []) as Prova[]).filter((e) => !e.ok);
-  if (conferma === false && male.length) return { conferma: true, errore: `${male.length === 1 ? "una prova non passa" : `${male.length} prove non passano`}: ${elenca(male.slice(0, 3).map((e) => `«${e.n}»`))}`, stato: 409 };
+  if (conferma === false && male.length) return { conferma: true, errore: `${male.length === 1 ? "una prova non passa" : `${male.length} prove non passano`}${male.length > 3 ? ", tra cui" : ":"} ${elenca(male.slice(0, 3).map((e) => `«${e.n}»`))}`, stato: 409 };
   const percorso = `${id}/index.html`;
   const g = await fetch(`https://api.github.com/repos/${PAGINE}/contents/${percorso}`, { headers: GH_H });
   const sha = g.ok ? (await g.json()).sha : undefined;
@@ -1502,7 +1502,7 @@ async function servi(req: Request): Promise<Response> {
 // niente; con "solo": "prova-" resta acceso per i progetti che cominciano così (per provarlo dal vero senza toccare i suoi).
 type Lavoro = "crea" | "modifica" | "riprova" | "correggi";
 type Prova = { n: string; ok: boolean; detto?: string; tecnico?: string; parziale?: string; guasto?: boolean; passo?: number; valori?: Record<string, unknown> };
-type Scheda = { campi?: string[]; tasti?: string[]; numeri?: string[]; cartella?: string; campioni?: any[]; prove: any[] };
+type Scheda = { campi?: string[]; tasti?: string[]; numeri?: string[]; liste?: string[]; cartella?: string; campioni?: any[]; prove: any[] };
 const LIMITI: Record<Lavoro, { correzioni: number; costo: number; secondi: number }> = {
   crea: { correzioni: 3, costo: 0.40, secondi: 360 }, correggi: { correzioni: 3, costo: 0.40, secondi: 360 },
   modifica: { correzioni: 2, costo: 0.25, secondi: 300 }, riprova: { correzioni: 0, costo: 0, secondi: 300 } };
@@ -1529,10 +1529,10 @@ async function chiedi(app: string, esito: string, corpo: Record<string, unknown>
 const SCHEDA_PAGINA = `Sei il collaudatore dell'officina di JARVIS. Prima che l'app venga scritta, dalla richiesta di Alessandro scrivi le prove che deve passare: quelle che farebbe lui col dito.
 Le esegue una macchina su un telefono: apre l'app da vuota, scrive, tocca, guarda. Chi scrive l'app riceve i nomi degli elementi e «cosa», non i valori.
 Rispondi SOLO con JSON: {"campi":[…],"tasti":[…],"numeri":[…],"prove":[{"n":"…","cosa":"…","valori":{…},"passi":[…]}]}
-- campi, tasti, numeri: i nomi degli elementi (una parola minuscola senza accenti): dove si scrive o si sceglie, cosa si tocca, i numeri calcolati. Una riga di una lista si chiama sempre «riga».
+- campi, tasti, numeri: i nomi degli elementi (una parola minuscola senza accenti): dove si scrive o si sceglie, cosa si tocca, i numeri calcolati. Tasti che fanno cose diverse hanno nomi diversi. Una riga di una lista si chiama «riga»; con due liste l'altra ha il suo nome, scritto in "liste":["prodotto"], e i suoi passi dicono "di":"prodotto".
 - prove: da 3 a 6, le cose che contano di più nella richiesta. "n": due, tre o quattro parole («Somma due lotti»). "cosa": che cosa deve succedere, in una frase, senza i valori.
 - valori: i numeri della prova con i loro limiti, {"p":{"v":10,"da":2,"a":40}}: cambiano da soli a ogni giro. Nei passi si scrivono $p, anche nei conti: "$p*$z".
-- passi, in ordine; ogni prova parte dall'app vuota:
+- passi, in ordine; ogni prova parte dall'app vuota e si crea da sola quello che le serve (in un negozio: prima mette il prodotto in catalogo col suo prezzo, poi lo compra, e il totale è un conto):
   {"fa":"scrivi","in":"nome","v":"Lotto A"}  scrive in un campo (una data: "oggi", "domani", "fra 3 giorni")
   {"fa":"scegli","in":"categoria","v":"Casa"}  sceglie una voce di un menù o di un gruppo di tasti
   {"fa":"tocca","su":"aggiungi"}  tocca un tasto; dentro una riga: {"fa":"tocca","su":"elimina","riga":"Lotto A"}
@@ -1568,10 +1568,12 @@ Prova solo quello che la richiesta dice. Se il lavoro ha bisogno di internet o d
 const nomeProva = (v: unknown) => String(v ?? "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9_-]+/g, "-").replace(/^-+|-+$/g, "").slice(0, 24);
 const CONTO_PROVA = /^[\d\s.,+\-*/()×÷$a-z_]+$/i, GUARDA = new Set(["righe", "vedi", "nonvedi", "numero", "chiamato", "riapri"]);
 /// Un passo di una prova, pulito (null: non è un passo che la macchina sa fare, e la prova si butta).
-function passoProva(p: any, valori: Record<string, unknown>, nomi: { campi: Set<string>; tasti: Set<string>; numeri: Set<string> }): any {
+function passoProva(p: any, valori: Record<string, unknown>, nomi: { campi: Set<string>; tasti: Set<string>; numeri: Set<string>; liste: Set<string> }): any {
   const fa = String(p?.fa ?? ""), noti = (t: unknown) => [...String(t ?? "").matchAll(/\$([a-zA-Z_]\w*)/g)].every((m) => m[1] in valori);
   const conto = (t: unknown) => CONTO_PROVA.test(String(t ?? "")) && noti(t) && !/[a-z_]/i.test(String(t).replace(/\$[a-zA-Z_]\w*/g, ""));
-  const riga = p?.riga === undefined || p?.riga === null || p?.riga === "" ? {} : { riga: typeof p.riga === "number" ? p.riga : String(p.riga).slice(0, 80) };
+  const altra = nomeProva(p?.di), di = altra && altra !== "riga" ? { di: altra } : {};           // la lista, se non è quella principale
+  const riga = p?.riga === undefined || p?.riga === null || p?.riga === "" ? {} : { riga: typeof p.riga === "number" ? p.riga : String(p.riga).slice(0, 80), ...di };
+  if (di.di && (fa === "righe" || "riga" in riga)) nomi.liste.add(di.di);
   if (fa === "scrivi" || fa === "scegli") {
     const c = nomeProva(p.in);
     if (!c || p.v === undefined || p.v === null || !noti(p.v)) return null;
@@ -1579,7 +1581,7 @@ function passoProva(p: any, valori: Record<string, unknown>, nomi: { campi: Set<
   }
   if (fa === "tocca") { const c = nomeProva(p.su ?? p.in); if (!c) return null; nomi.tasti.add(c); return { fa, su: c, ...riga }; }
   if (fa === "vedi" || fa === "nonvedi") { const t = String(p.testo ?? p.v ?? "").trim(); return t && noti(t) ? { fa, testo: t.slice(0, 160) } : null; }
-  if (fa === "righe") return conto(p.n ?? p.v) ? { fa, n: String(p.n ?? p.v) } : null;
+  if (fa === "righe") return conto(p.n ?? p.v) ? { fa, n: String(p.n ?? p.v), ...di } : null;
   if (fa === "numero") { const c = nomeProva(p.in); if (!c || !conto(p.v)) return null; nomi.numeri.add(c); return { fa, in: c, v: String(p.v).slice(0, 120) }; }
   if (fa === "riapri") return { fa };
   if (fa === "chiamato") return ["excel", "promemoria", "scansiona", "web"].includes(p.cosa) ? { fa, cosa: p.cosa, ...(p.righe !== undefined && conto(p.righe) ? { righe: String(p.righe) } : {}) } : null;
@@ -1600,8 +1602,8 @@ function schedaValida(tipo: string, x: any): Scheda {
     }
     return { cartella: testo(x?.cartella, 60), campioni: campioni(x?.campioni), prove };
   }
-  const nomi = { campi: new Set<string>(), tasti: new Set<string>(), numeri: new Set<string>() };
-  for (const k of ["campi", "tasti", "numeri"] as const) for (const v of lista(x?.[k]).slice(0, 24)) { const n = nomeProva(v); if (n && n !== "riga") nomi[k].add(n); }
+  const nomi = { campi: new Set<string>(), tasti: new Set<string>(), numeri: new Set<string>(), liste: new Set<string>() };
+  for (const k of ["campi", "tasti", "numeri", "liste"] as const) for (const v of lista(x?.[k]).slice(0, 24)) { const n = nomeProva(v); if (n && n !== "riga") nomi[k].add(n); }
   for (const t of lista(x?.prove).slice(0, 8)) {
     const n = testo(t?.n, 40), valori: Record<string, unknown> = {};
     for (const [k, v] of Object.entries((t?.valori ?? {}) as Record<string, any>).slice(0, 10)) if (/^[a-z]\w{0,11}$/i.test(k)) valori[k] = v && typeof v === "object" ? { v: v.v, da: v.da, a: v.a } : { v };
@@ -1610,7 +1612,7 @@ function schedaValida(tipo: string, x: any): Scheda {
     for (const p of lista(t?.passi).slice(0, 40)) { const q = passoProva(p, valori, nomi); if (!q) { buona = false; break; } passi.push(q); }
     if (buona && passi.some((p) => GUARDA.has(p.fa))) prove.push({ n, cosa: testo(t.cosa, 240), valori, passi });
   }
-  return { campi: [...nomi.campi], tasti: [...nomi.tasti], numeri: [...nomi.numeri], prove: prove.slice(0, 7) };
+  return { campi: [...nomi.campi], tasti: [...nomi.tasti], numeri: [...nomi.numeri], ...(nomi.liste.size ? { liste: [...nomi.liste] } : {}), prove: prove.slice(0, 7) };
 }
 const letturaDi = (tipo: string) => tipo === "SITO" || tipo === "PORTFOLIO";
 const sistemaScheda = (tipo: string) => tipo === "PROGRAMMA" ? SCHEDA_PROGRAMMA : SCHEDA_PAGINA + (letturaDi(tipo) ? SCHEDA_LETTURA : "");
@@ -1660,7 +1662,7 @@ function testoProve(tipo: string, s: Scheda | null | undefined): string {
   const gruppi: [string, string[] | undefined][] = [["campi (sull'input, select o textarea)", s.campi], ["tasti (sul tasto)", s.tasti], ["numeri (sull'elemento che contiene solo quel numero)", s.numeri]];
   const nomi = gruppi.filter(([, v]) => v?.length).map(([k, v]) => `- ${k}: ${v!.join(", ")}`).join("\n");
   if (!nomi && !cosa) return "";
-  return `\nPrima di consegnarla un collaudatore la prova sul telefono: trova gli elementi con l'attributo data-prova, scritto uguale.\n${nomi}${letturaDi(tipo) ? "" : `\n- ogni riga di una lista: data-prova="riga" sul suo contenitore; i tasti della riga stanno dentro.`}${cosa ? `\nCosa prova, sempre partendo da vuota:\n${cosa}` : ""}`;
+  return `\nPrima di consegnarla un collaudatore la prova sul telefono: trova gli elementi con l'attributo data-prova, scritto uguale.\n${nomi}${letturaDi(tipo) ? "" : `\n- ogni riga di una lista: data-prova="riga" sul suo contenitore; i tasti della riga stanno dentro.${s.liste?.length ? ` Le righe di un'altra lista hanno il suo nome: ${s.liste.map((x) => `data-prova="${x}"`).join(", ")}.` : ""}`}${cosa ? `\nCosa prova, sempre partendo da vuota:\n${cosa}` : ""}`;
 }
 
 // ── la corsa: una macchina di GitHub per tutti i giri di un progetto ──
@@ -1785,8 +1787,8 @@ async function decidi(id: string, giro: number, grezzo: any, lavoroDetto: Lavoro
 /// I passi di una prova detti in parole (per chi corregge).
 function passiInParole(t: any, valori: Record<string, unknown> | undefined, finoA: number | undefined): string {
   const v = (x: unknown) => String(x ?? "").replace(/\$([a-zA-Z_]\w*)/g, (_, k) => String((valori ?? {})[k] ?? `$${k}`));
-  return ((t?.passi ?? []) as any[]).slice(0, finoA ?? 40).map((p) => p.fa === "scrivi" || p.fa === "scegli" ? `${p.fa} «${v(p.v)}» in ${p.in}` : p.fa === "tocca" ? `tocca ${p.su}${p.riga ? ` nella riga «${v(p.riga)}»` : ""}`
-    : p.fa === "numero" ? `${p.in} deve dire ${v(p.v)}` : p.fa === "righe" ? `le righe devono essere ${v(p.n)}` : p.fa === "vedi" ? `si deve leggere «${v(p.testo)}»` : p.fa === "nonvedi" ? `non si deve leggere «${v(p.testo)}»`
+  return ((t?.passi ?? []) as any[]).slice(0, finoA ?? 40).map((p) => p.fa === "scrivi" || p.fa === "scegli" ? `${p.fa} «${v(p.v)}» in ${p.in}` : p.fa === "tocca" ? `tocca ${p.su}${p.riga ? ` nella riga «${v(p.riga)}»${p.di ? ` di ${p.di}` : ""}` : ""}`
+    : p.fa === "numero" ? `${p.in} deve dire ${v(p.v)}` : p.fa === "righe" ? `le righe${p.di ? ` di ${p.di}` : ""} devono essere ${v(p.n)}` : p.fa === "vedi" ? `si deve leggere «${v(p.testo)}»` : p.fa === "nonvedi" ? `non si deve leggere «${v(p.testo)}»`
     : p.fa === "chiamato" ? `deve partire ${p.cosa}` : p.fa).join(" → ");
 }
 function erroriInParole(no: Prova[], scheda: Scheda | null): string {
@@ -1938,7 +1940,7 @@ function fraseFine(nome: string, p: any, fase: string, motivo: string): string {
   if (fase === "daprovare") return `${nome} è scritta ma non l'ho provata, Sir: ${motivo || "GitHub è fermo"}. Si apre lo stesso.`;
   if (fase === "pronta") return `Pronta: ${nome}. ${p.tot} prove su ${p.tot}.${manca || " La apro, Sir?"}`;
   const no = ((p.elenco ?? []) as Prova[]).filter((e) => !e.ok);
-  return `Non finita: ${nome}. ${proveSu(p)}, non ${no.length === 1 ? "va" : "vanno"} ${elenca(no.slice(0, 2).map((e) => `«${e.n}»`))}${no.length > 2 ? ` e altre ${no.length - 2}` : ""}. Si apre lo stesso, Sir.`;
+  return `Non finita: ${nome}. ${proveSu(p)}, non ${no.length === 1 ? "va" : "vanno"} ${no.length > 3 ? `«${no[0].n}», «${no[1].n}» e altre ${no.length - 2}` : elenca(no.map((e) => `«${e.n}»`))}. Si apre lo stesso, Sir.`;
 }
 const proveSu = (p: any) => `${p.ok} ${p.ok === 1 ? "prova" : "prove"} su ${p.tot}`;
 const elenca = (v: string[]) => v.length < 2 ? v.join("") : `${v.slice(0, -1).join(", ")} e ${v[v.length - 1]}`;
