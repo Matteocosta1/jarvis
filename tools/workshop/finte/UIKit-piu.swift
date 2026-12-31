@@ -2,6 +2,7 @@
 @MainActor public class UIScrollView: UIView {
     public enum ContentInsetAdjustmentBehavior: Int, Sendable { case automatic, never, always }
     public var contentInsetAdjustmentBehavior: ContentInsetAdjustmentBehavior = .automatic
+    public var contentSize: CGSize = .zero
     public var bounces = true, isScrollEnabled = true, showsHorizontalScrollIndicator = true, showsVerticalScrollIndicator = true
     public var keyboardDismissMode: KeyboardDismissMode = .none
     public enum KeyboardDismissMode: Int, Sendable { case none, onDrag, interactive }

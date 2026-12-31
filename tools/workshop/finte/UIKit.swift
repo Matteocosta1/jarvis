@@ -2,7 +2,7 @@
 extension NSAttributedString.Key { public static let font = NSAttributedString.Key("NSFont") }
 extension NSCoder {}
 @MainActor open class UIResponder: NSObject { open func touchesBegan(_ touches: Set<UITouch>, with event: UIEvent?) {} }
-@MainActor public class UITouch: NSObject { public func location(in v: UIView?) -> CGPoint { .zero } }
+@MainActor public class UITouch: NSObject { public func location(in v: UIView?) -> CGPoint { .zero }; public var view: UIView? { nil } }
 @MainActor public class UIEvent: NSObject { public var allTouches: Set<UITouch>? { nil } }
 public class UIColor { public init() {}; public static let clear = UIColor(), systemRed = UIColor(), systemGreen = UIColor(), systemOrange = UIColor(); public func setFill() {} }
 public class UIImage: NSObject { public func jpegData(compressionQuality: CGFloat) -> Data? { nil } }
@@ -26,6 +26,7 @@ public class UIFont { public struct Weight: Sendable { public static let bold = 
     public var traitCollection: UITraitCollection { UITraitCollection() }
     open func layoutSubviews() {}
     open func gestureRecognizerShouldBegin(_ g: UIGestureRecognizer) -> Bool { true }
+    public var superview: UIView? { nil }
     open func didMoveToWindow() {}
     open func setNeedsLayout() {}
     public func addGestureRecognizer(_ g: UIGestureRecognizer) {}
