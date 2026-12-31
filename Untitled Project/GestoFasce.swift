@@ -55,6 +55,7 @@ struct SwipeSinistra: UIGestureRecognizerRepresentable {
 final class DitoSinistra: UIPanGestureRecognizer, UIGestureRecognizerDelegate {
     private(set) var partenza = CGPoint.zero
     private var appoggiato = false
+    private weak var sotto: UIView?
 
     init() {
         super.init(target: nil, action: nil)
@@ -63,7 +64,7 @@ final class DitoSinistra: UIPanGestureRecognizer, UIGestureRecognizerDelegate {
     }
 
     override func touchesBegan(_ touches: Set<UITouch>, with event: UIEvent) {
-        if !appoggiato, let t = touches.first { appoggiato = true; partenza = t.location(in: nil) }       // conta il primo dito
+        if !appoggiato, let t = touches.first { appoggiato = true; partenza = t.location(in: nil); sotto = t.view }       // conta il primo dito
         super.touchesBegan(touches, with: event)
     }
     override func reset() {
@@ -73,7 +74,14 @@ final class DitoSinistra: UIPanGestureRecognizer, UIGestureRecognizerDelegate {
 
     func gestureRecognizerShouldBegin(_ g: UIGestureRecognizer) -> Bool {
         let d = direzione(da: partenza, in: nil)
-        return d.x < 0 && abs(d.x) > abs(d.y) * 2
+        guard d.x < 0, abs(d.x) > abs(d.y) * 2 else { return false }
+        // sotto il dito c'è qualcosa che scorre di lato (le foto di una risposta): lo swipe è suo
+        var v = sotto
+        while let q = v {
+            if let s = q as? UIScrollView, s.contentSize.width > s.bounds.width + 1 { return false }
+            v = q.superview
+        }
+        return true
     }
 
     func gestureRecognizer(_ g: UIGestureRecognizer, shouldRecognizeSimultaneouslyWith altro: UIGestureRecognizer) -> Bool { true }
