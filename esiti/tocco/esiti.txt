@@ -16,3 +16,39 @@
 1687.7478 E {"ok":true,"passi":["Codice","Prova","Correggo 1 di 3","Prova","Pronta"],"prova":"ws-crea"}
 1690.6329 E {"apri":true,"ok":true,"prova":"ws-pronta"}
 1703.8808 E {"dove":"30,616 72×34","ferma-ms":7145,"ok":false,"prova":"ws-tocco","tasto":"APRI"}
+1710.6396 E {"dove":"5,756 59×52","ok":true,"prova":"ws-dock","tasto":"Voce"}
+1710.6438 E {"dove":"69,756 59×52","ok":true,"prova":"ws-dock","tasto":"Modifica"}
+1710.6459 E {"dove":"134,756 59×52","ok":true,"prova":"ws-dock","tasto":"Prove"}
+1710.6474 E {"dove":"199,756 59×52","ok":true,"prova":"ws-dock","tasto":"Versioni"}
+1710.6485 E {"dove":"263,756 59×52","ok":true,"prova":"ws-dock","tasto":"Pubblica"}
+1710.6493 E {"dove":"328,756 59×52","ok":true,"prova":"ws-dock","tasto":"Codice"}
+1712.2824 E {"dove":"134,756 59×52","ferma-ms":347,"ok":true,"prova":"ws-tocco","tasto":"Prove"}
+1714.8562 E {"correggi":false,"ok":true,"prova":"ws-foglio-prove"}
+1717.1426 E {"dove":"164,686 131×28","ferma-ms":199,"ok":true,"prova":"ws-tocco","tasto":"Somma due lotti, passata"}
+1718.7628 E {"ok":true,"prova":"ws-pillola"}
+1720.5658 I isola del Workshop: senza gettone
+1720.7929 E {"dove":"12,759 367×39","ferma-ms":355,"ok":true,"prova":"ws-tocco","tasto":"Prova"}
+1723.5202 E {"lavora":true,"ok":true,"prova":"ws-riprova"}
+1739.2628 E {"dove":"69,756 59×52","ferma-ms":207,"ok":true,"prova":"ws-tocco","tasto":"Modifica"}
+1743.3531 E {"ok":true,"prova":"ws-sopra-tastiera","sotto":504,"tastiera":524,"tasto":"Applica"}
+1744.8820 I isola del Workshop: senza gettone
+1745.4083 E {"dove":"199,465 180×39","ferma-ms":729,"ok":false,"prova":"ws-tocco","tasto":"Applica"}
+1747.7185 E {"ok":true,"prova":"ws-modifica-parte"}
+1750.1623 E {"ok":true,"prova":"ws-foglio-chiuso","sotto":"-"}
+1764.6669 E {"ok":true,"prova":"ws-modificata","versione":2}
+1770.0414 E {"dove":"69,756 59×52","ferma-ms":458,"ok":false,"prova":"ws-tocco","tasto":"Modifica"}
+1773.9521 I isola del Workshop: senza gettone
+1774.6051 E {"dove":"199,465 180×39","ferma-ms":506,"ok":false,"prova":"ws-tocco","tasto":"Applica"}
+1803.0786 E {"ok":true,"prova":"ws-resta","versione":2}
+1808.6422 E {"dove":"199,756 59×52","ferma-ms":404,"ok":true,"prova":"ws-tocco","tasto":"Versioni"}
+1810.3641 E {"ok":true,"prova":"ws-versioni"}
+1812.8974 E {"dove":"263,756 59×52","ferma-ms":244,"ok":true,"prova":"ws-tocco","tasto":"Pubblica"}
+1814.2689 E {"ok":true,"prova":"ws-pubblica-dati"}
+1818.4267 E {"ok":false,"perché":"non lo trovo","prova":"ws-tocco","tasto":"Torna al Workshop"}
+1822.9325 E {"ok":false,"prova":"ws-indietro"}
+1827.1483 I isola del Workshop: senza gettone
+1827.1696 E {"frase":"crea un sito col listino delle serigrafie","ms":150,"ok":true,"prova":"ws-voce","risposta":"Ci lavoro, Sir: di solito un paio di minuti. Può fare altro, Le dico io quando è pronta."}
+1859.5321 E {"ferma-ms":600,"lavoro":"e","ok":false,"passi":["Capisco","Codice","Prova","Correggo 1 di 3","Prova","Non finita"],"prova":"ws-segui","secondi":32}
+1865.9366 E {"ok":false,"passi":["Capisco","Codice","Prova","Correggo 1 di 3","Prova","Non finita"],"presa":true,"prova":"ws-non-finita"}
+1874.5329 E {"ok":false,"perché":"la zona PROVA non c'è","prova":"ws-fucina-prove","zone":[100,900]}
+1877.0170 E {"ok":false,"perché":"non lo trovo","prova":"ws-tocco","tasto":"Correggi"}
