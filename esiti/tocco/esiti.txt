@@ -1,0 +1,18 @@
+1617.7655 I regista partito
+1626.2723 E {"angoli":[2.3561944901923448,2.5446900494077322,2.7331856086231197,2.9216811678385071,3.1101767270538945,3.2986722862692819,3.7384952577718527,3.9269908169872401,4.1154863762026279,4.3039819354180153,4.4924774946334027,4.9323004661359739,5.1207960253513614,5.3092915845667488,5.4977871437821362,5.6862827029975236,6.1261056745000948,6.3146012337154822,6.5030967929308696,6.691592352146257,6.8800879113616444,7.0685834705770318,7.476990515543708,7.6654860747590954,7.8539816339744828,8.0424771931898711,8.2309727524052576],"bassa":[10,425,117,150],"chat":[611.5,754],"corona":[-4.8500000000000227,143.16666666666666,402.70000000000016,372],"dock":[209.66666666666666,83,172.33333333333329,34.333333333333329],"fasciaAlta":[359.85000000000008,119.16666666666666,38,105.18465914023201],"fasciaPagine":[0,385,64,230],"fila":[220.66666666666666,242.66666666666666,264.5,286.33333333333331,308.66666666666663,330.33333333333337,350.16666666666663,370.83333333333326],"lato":372,"nomi":["Diario","Confidente","Vitals","Sonno","Cuore","Trainer","Briefing","Meteo","Email","Messaggi","Spesa","Occhi","Cucina","Scanner","Shazam","Foto","Ricordi","Interprete","Browser","Serata","Telefono","LiDAR","Sentinella","Profiler","Wiretap","Satellite","Bea"],"prova":"geometria","schermo":[393,852],"sicura":[59,34],"sottoIcone":117.16666666666666}
+1627.2501 I prova workshop
+1627.2893 E {"ok":true,"prova":"ws-racconto","scene":9}
+1629.8606 E {"davanti":"Workshop","errore":"-","ferma-ms":819,"ms":2568,"ok":false,"presa":true,"prova":"ws-apre"}
+1636.5044 E {"dove":"40,597 313×38","ferma-ms":3836,"ok":false,"prova":"ws-tocco","tasto":"Descrizione della nuova app"}
+1648.1339 E {"ok":true,"prova":"ws-capito","scritto":true}
+1648.1357 E {"ok":true,"prova":"ws-sopra-tastiera","sotto":307,"tastiera":524,"tasto":"Crea"}
+1648.1373 E {"ok":true,"prova":"ws-sopra-tastiera","sotto":307,"tastiera":524,"tasto":"Detta"}
+1648.1388 E {"ok":true,"prova":"ws-sopra-tastiera","sotto":307,"tastiera":524,"tasto":"Stanotte"}
+1650.3381 I isola del Workshop: senza gettone
+1651.5647 E {"dove":"29,268 106×39","ferma-ms":857,"ok":false,"prova":"ws-tocco","tasto":"Crea"}
+1651.5721 E {"crea":"[\"nome\": Lotti, \"descrizione\": un'app per i lotti in magazzino, con pezzi, prezzo e il totale in euro, \"tipo\": APP, \"azione\": crea, \"scelto\": 0, \"stanotte\": 0]","ok":true,"prova":"ws-richiesta"}
+1654.5822 E {"ok":true,"prova":"ws-riquadro-in-vista"}
+1687.7474 E {"ferma-ms":4215,"lavoro":"b","ok":false,"passi":["Codice","Prova","Correggo 1 di 3","Prova","Pronta"],"prova":"ws-segui","secondi":30}
+1687.7478 E {"ok":true,"passi":["Codice","Prova","Correggo 1 di 3","Prova","Pronta"],"prova":"ws-crea"}
+1690.6329 E {"apri":true,"ok":true,"prova":"ws-pronta"}
+1703.8808 E {"dove":"30,616 72×34","ferma-ms":7145,"ok":false,"prova":"ws-tocco","tasto":"APRI"}
