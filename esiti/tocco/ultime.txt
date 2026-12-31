@@ -1,40 +1,40 @@
-613.3339 F 50
-613.4215 F 88
-613.4774 F 56
-613.5258 F 48
-613.5782 F 52
-613.6553 F 77
-613.7624 F 107
-613.8505 F 88
-613.9913 F 103
-614.0792 R pagina ferma dopo giù: 556 ms, da 933 a 907 di 907
-614.0809 F 52
-614.2264 F 145
-614.4007 F 174
-614.5571 F 53
-614.6404 F 83
-614.7439 F 103
-615.0672 F 198
-615.2272 F 126
-615.2558 G fascia -1 riceve? accesa true spenta false rett (359.8500000000001, 119.16666666666666, 38.0, 105.18465914023201) dito (335.0, 228.0) dentro false foglio false stato 0
-615.2560 G fascia 1 riceve? accesa false spenta false rett (0.0, 0.0, 0.0, 0.0) dito (335.0, 228.0) dentro false foglio false stato 0
-615.2501 T giu 335.0 228.0 arrivato 615.2676
-615.2850 F 58
-615.3672 F 82
-615.4999 T su 335.0 668.0 arrivato 615.5030
-615.5031 M 6
-615.5045 F 101
-615.6623 F 128
-615.7772 F 84
-615.9188 F 109
-616.0082 F 89
-616.0724 F 64
-616.2346 F 134
-616.4196 F 144
-616.4890 F 69
-616.5628 F 74
-616.6462 F 45
-616.7758 F 97
-616.8917 F 86
-617.0243 R pagina ferma dopo su testata APP, : 712 ms, da 12 a 0 di 907
-617.0255 E {"catena":"RBDrawingView < _UIInheritedView < PlatformGroupContainer < SCORRE","come":"testata APP, ","da":"335,228","dopo":0,"fondo":907,"gesti":"TiraTendina=5 UIScrollViewDelayedTouchesBeganGestureRecognizer=5 UIScrollViewPanGestureRecognizer=1 UIScrollViewPanGestureRecognizer=2 _UISystemGestureGateGestureRecognizer=5","ok":true,"prima":907,"prova":"ws-fondo","sotto":"APP, 1","subito":12,"vista":"_UIShapeHitTestingView"}
+646.0731 F 53
+646.1387 F 66
+646.2675 F 84
+646.2722 T su 335.0 760.0 arrivato 646.2924
+646.2925 M 5
+646.4839 F 63
+646.6221 F 71
+646.8095 F 187
+646.8554 F 46
+646.9610 F 105
+647.0792 F 65
+647.2543 F 48
+647.3621 F 83
+647.4945 F 81
+647.6172 F 96
+647.7581 F 118
+647.7946 R pagina ferma dopo su più su, testata SITI, : 679 ms, da 48 a 0 di 907
+647.7956 E {"catena":"_UIGraphicsView < PlatformGroupContainer < SCORRE","come":"più su, testata SITI, ","da":"335,382","dopo":0,"fondo":907,"gesti":"TiraTendina=5 UIScrollViewDelayedTouchesBeganGestureRecognizer=5 UIScrollViewPanGestureRecognizer=1 UIScrollViewPanGestureRecognizer=2 _UISystemGestureGateGestureRecognizer=5","ok":true,"prima":857,"prova":"ws-fondo","sotto":"SITI, 2","subito":48,"vista":"_UIShapeHitTestingView"}
+647.8750 F 73
+648.0346 F 101
+648.1173 F 61
+648.6021 F 429
+648.6021 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
+648.7472 F 145
+648.7472 B 329 Untitled Project.debug.dylib`$s16Untitled_Project6PagineC6fasciaySo6CGRectVAFF < Untitled Project.debug.dylib`$s16Untitled_Project12StratoPagineV4bodyQrvg7SwiftUI6ZStackVyAE9TupleViewVyAE5ColorV_AE0J0PAEE6zIndexyQrSdFQOyAE15ModifiedContentVyAmEE16allowsHitTestingyQrSbFQOyAmEE7opacityyQrSdFQOyAmEE9animation_5valueQrAE9AnimationVSg_qd__tSQRd__lFQOyAmEE6offset1x1yQr12CoreGraphics7CGFloatV_A1_tFQOyAmEE19simultaneousGesture_9includingQrqd___AE11GestureMaskVtAE7GestureRd__lFQOyAmEE < SwiftUICore`$s7SwiftUI6VStackV9alignment7spacing7contentACyxGAA19HorizontalAlignmentV_12CoreGraphics7CGFloatVSgxyXEtcfcxyXEfU_ < SwiftUICore`$s7SwiftUI13_VariadicViewO4TreeV_7contentAEy_xq_Gx_q_yXEtcfC < SwiftUICore`$s7SwiftUI6ZStackV9alignment7contentACyxGAA9AlignmentV_xyXEtcfC < Untitled Project.debug.dylib`$s16Untitled_Project12StratoPagineV4bodyQrvg7SwiftUI6ZStackVyAE9TupleViewVyAE5ColorV_AE0J0PAEE6zIndexyQrSdFQOyAE15ModifiedContentVyAmEE16allowsHitTestingyQrSbFQOyAmEE7opacityyQrSdFQOyAmEE9animation_5valueQrAE9AnimationVSg_qd__tSQRd__lFQOyAmEE6offset1x1yQr12CoreGraphics7CGFloatV_A1_tFQOyAmEE19simultaneousGesture_9includingQrqd___AE11GestureMaskVtAE7GestureRd__lFQOyAmEE < SwiftUICore`$s7SwiftUI14GeometryReaderV5Child33_7D6D22DF7076CCC1FC5284D8E2D1B049LLV11updateValueyyFxyXEfU_xACyxGXEfU_TA < SwiftUICore`$s14AttributeGraph0A0V7SwiftUIE20syncMainIfReferences2doqd__qd__xXE_tlFyyXEfU_ < SwiftUICore`$s7SwiftUI6UpdateO8syncMainyyyyXEFZTf4nd_n < SwiftUICore`$s14AttributeGraph0A0V7SwiftUIE20syncMainIfReferences2doqd__qd__xXE_tlF < SwiftUICore`$s7SwiftUI14GeometryReaderV5Child33_7D6D22DF7076CCC1FC5284D8E2D1B049LLV11updateValueyyFxyXEfU_TA < SwiftUICore`$s7SwiftUI16_withObservation2dox5value_0D00D8TrackingV11_AccessListVSg06accessI0txyKXE_tKlFxSpyAJGKXEfU_ < SwiftUICore`$s7SwiftUI16_withObservation2dox5value_0D00D8TrackingV11_AccessListVSg06accessI0txyKXE_tKlFxSpyAJGKXEfU_TA < SwiftUICore`$ss17withUnsafePointer2to_q0_x_q0_SPyxGq_YKXEtq_YKs5ErrorR_Ri_zRi_0_r1_lF < SwiftUICore`$s7SwiftUI14GeometryReaderV5Child33_7D6D22DF7076CCC1FC5284D8E2D1B049LLV11updateValueyyF < SwiftUICore`$s14AttributeGraph0A0VyACyxGqd__c5ValueQyd__RszAA12StatefulRuleRd__lufcADSPyqd__GXEfU_ySv_So11AGAttributeatcyXEfU_ySv_AJtcfu_TA < AttributeGraph`_ZN2AG5Graph11UpdateStack6updateEv < AttributeGraph`_ZN2AG5Graph16update_attributeENS_4data3ptrINS_4NodeEEEj < AttributeGraph`_ZN2AG8Subgraph6updateEj < SwiftUICore`$s7SwiftUI9GraphHostC14runTransaction_2do2idyAA0F0VSg_yyXEs6UInt32VSgtF03$s7a3UI9cD97C17flushTransactionsyyFyycAA16AsyncTransaction33_F9F204BD2F8DB167A76F17F3FB1B3335LLVYbcfu_yycfu0_AA0pF001_rstuvwxyZ5B3335LLVTf1ncnn_nTf4nnng_nTm < SwiftUICore`$s7SwiftUI9GraphHostC17flushTransactionsyyF < SwiftUI`$s7SwiftUI14_UIHostingViewC14_renderForTest8intervalySd_tFyAA9GraphHostCXEfU_ < SwiftUICore`$s7SwiftUI17ViewGraphDelegatePAAE06updateD04bodyqd__qd__AA0D4HostCXE_tlFqd__AA0cD0CXEfU_TA < SwiftUICore`$s7SwiftUI16ViewRendererHostPAAE06updateC5Graph4bodyqd__qd__AA0cG0CXE_tlF < SwiftUICore`$s7SwiftUI17ViewGraphDelegatePAAE06updateD04bodyqd__qd__AA0D4HostCXE_tlF < SwiftUI`$s7SwiftUI14_UIHostingViewC16beginTransactionyyFyycfU_yycfU_yyXEfU_ < SwiftUI`$s7SwiftUI14_UIHostingViewC16beginTransactionyyFyycfU_yycfU_yyXEfU_TA < SwiftUICore`$s7SwiftUI6UpdateO6ensureyxxyKXEKlFZxyKXEfU_ < SwiftUICore`$s7SwiftUI6UpdateO6ensureyxxyKXEKlFZ < SwiftUI`$s7SwiftUI14_UIHostingViewC16beginTransactionyyFyycfU_yycfU_TA < SwiftUICore`$sIg_Ieg_TR < SwiftUICore`$sSo9NSRunLoopC7SwiftUIE11addObserveryyyycFZySo05CFRunbF3RefaSg_So0gB8ActivityVSvSgtcfU_Tf4ddd_n < CoreFoundation`__CFRUNLOOP_IS_CALLING_OUT_TO_AN_OBSERVER_CALLBACK_FUNCTION__ < CoreFoundation`__CFRunLoopDoObservers < CoreFoundation`__CFRunLoopRun < CoreFoundation`CFRunLoopRunSpecific < GraphicsServices`GSEventRunModal < UIKitCore`-[UIApplication _run] < UIKitCore`UIApplicationMain < SwiftUI`$s7SwiftUI17KitRendererCommon33_ACC2C5639A7D76F611E170E831FCA491LLys5NeverOyXlXpFAESpySpys4Int8VGSgGXEfU_ < SwiftUI`$s7SwiftUI6runAppys5NeverOxAA0D0RzlF < SwiftUI`$s7SwiftUI3AppPAAE4mainyyFZ < Untitled Project.debug.dylib`$s16Untitled_Project9JarvisAppV5$mainyyFZ < Untitled Project.debug.dylib`__debug_main_executable_dylib_entry_point < 0x102cf13d4 < 0x102a8ab98
+648.8840 F 137
+648.9300 F 46
+649.0260 F 96
+649.1207 F 95
+649.2505 I finita workshop-fondo in 219.7 s, fotogrammi 3678
+649.2526 I fine
+649.5252 F 121
+649.6356 F 110
+649.7468 F 111
+649.8578 F 111
+649.9685 F 111
+650.0517 F 83
+680.8919 F 58
+681.8430 F 374
+682.2673 F 65
