@@ -1,40 +1,40 @@
-1229.8672 F 83
-1230.0005 F 104
-1230.0841 F 65
-1230.1339 F 50
-1230.2339 F 100
-1230.3172 F 65
-1230.3673 F 50
-1230.5173 F 150
-1230.8006 F 267
-1231.0673 F 248
-1231.2673 F 182
-1231.3340 F 50
-1231.4839 F 150
-1231.6172 F 116
-1231.7005 F 65
-1231.8006 F 100
-1231.8841 F 66
-1232.0839 F 173
-1232.2173 F 115
-1232.3006 F 65
-1232.4340 F 133
-1232.6172 F 167
-1232.8672 F 232
-1233.1839 F 299
-1233.2839 F 100
-1233.4339 F 123
-1233.5505 F 83
-1233.6673 F 83
-1233.7173 F 50
-1233.8174 F 100
-1233.8673 F 50
-1233.9339 F 67
-1234.0506 F 83
-1234.2344 F 150
-1234.3674 F 115
-1234.4506 F 65
-1234.5339 F 50
-1234.6673 F 133
-1234.9006 F 215
-1235.1007 F 183
+1299.2673 F 124
+1299.4010 F 134
+1299.5172 F 83
+1299.6291 R pagina ferma dopo su fondo 200-260: 585 ms, da -23 a 0 di 843
+1299.6332 E {"catena":"PlatformGroupContainer < SCORRE","come":"fondo 200-260","da":"200,260","dopo":0,"fondo":843,"gesti":"TiraTendina=5 UIScrollViewDelayedTouchesBeganGestureRecognizer=5 UIScrollViewPanGestureRecognizer=1 UIScrollViewPanGestureRecognizer=2 _UISystemGestureGateGestureRecognizer=5","ok":true,"prima":843,"prova":"ws-fondo","sotto":"Magazzino, Supabase · magazzino","subito":-23,"vista":"PlatformGroupContainer"}
+1299.6513 F 134
+1299.7273 G fascia -1 riceve? accesa true spenta false rett (359.8500000000001, 119.16666666666666, 38.0, 105.18465914023201) dito (200.0, 640.0) dentro false foglio false stato 0
+1299.7276 G fascia 1 riceve? accesa false spenta false rett (0.0, 0.0, 0.0, 0.0) dito (200.0, 640.0) dentro false foglio false stato 0
+1299.6755 T giu 200.0 640.0 arrivato 1299.7285
+1299.7387 F 87
+1299.8584 F 120
+1300.0015 F 143
+1300.0861 F 85
+1300.2005 F 114
+1300.2255 T su 200.0 340.0 arrivato 1300.2755
+1300.2758 M 8
+1300.3005 F 100
+1300.4175 F 117
+1300.5339 F 117
+1300.6173 F 83
+1300.6839 F 67
+1300.8009 F 117
+1300.8839 F 83
+1301.0007 F 117
+1301.5172 F 499
+1301.5172 B 325 libsystem_kernel.dylib`mach_msg2_trap < libsystem_kernel.dylib`mach_msg2_internal < libsystem_kernel.dylib`mach_msg_overwrite < libsystem_kernel.dylib`mach_msg < QuartzCore`_ZN2CA7Context4pingEv < QuartzCore`-[CAContext waitForCommitId:timeout:] < RenderBox`_ZN2RB12CommitMarker8Observer14test_displayedEbd < RenderBox`_ZN2RB18SharedSurfaceGroup20wait_for_allocationsERNS_19SharedSurfaceClientE < RenderBox`_ZN2RB18SharedSurfaceGroup14add_subsurfaceERNS_19SharedSurfaceClientE14MTLPixelFormatNS_10ColorSpaceEfNS_9OptionSetINS_15IOSurfaceOptionEhEEDv2_ifPU33objcproto22_RBDisplayListContents11objc_objectNS5_INS_14SubsurfaceFlagEhEEDv4_fU13block_pointerFvRNS_16SharedSubsurfaceEE < RenderBox`-[RBLayer displayWithBounds:callback:] < RenderBox`-[RBLayer display] < QuartzCore`_ZN2CA5Layer28layout_and_display_if_neededEPNS_11TransactionE < QuartzCore`_ZN2CA7Context18commit_transactionEPNS_11TransactionEdPd < QuartzCore`_ZN2CA11Transaction6commitEv < QuartzCore`_ZN2CA11Transaction5flushEv < QuartzCore`_ZN2CA11Transaction25flush_as_runloop_observerEb < UIKitCore`_UIApplicationFlushCATransaction < UIKitCore`__setupUpdateSequence_block_invoke_2 < UIKitCore`_UIUpdateSequenceRunNext < UIKitCore`schedulerStepScheduledMainSectionContinue < UpdateCycle`_ZN2UC10DriverCore18continueProcessingEv < CoreFoundation`__CFRUNLOOP_IS_CALLING_OUT_TO_A_SOURCE0_PERFORM_FUNCTION__ < CoreFoundation`__CFRunLoopDoSource0 < CoreFoundation`__CFRunLoopDoSources0 < CoreFoundation`__CFRunLoopRun < CoreFoundation`_CFRunLoopRunSpecificWithOptions < GraphicsServices`GSEventRunModal < UIKitCore`UIApplicationMain < SwiftUI`$s7SwiftUI17KitRendererCommon33_ACC2C5639A7D76F611E170E831FCA491LLys5NeverOyXlXpFAESpySpys4Int8VGSgGXEfU_ < SwiftUI`$s7SwiftUI6runAppys5NeverOxAA0D0RzlF < SwiftUI`$s7SwiftUI3AppPAAE4mainyyFZ < Untitled Project.debug.dylib`$s16Untitled_Project9JarvisAppV5$mainyyFZ < Untitled Project.debug.dylib`__debug_main_executable_dylib_entry_point < dyld`dyld-internal < 0x1023f9e80
+1301.6678 F 132
+1301.7173 F 50
+1301.8418 F 106
+1301.9674 F 125
+1302.0843 F 97
+1302.2008 F 117
+1302.2839 F 83
+1302.4007 F 117
+1302.5662 R pagina ferma dopo giù: 1748 ms, da 323 a 473 di 843
+1302.5839 F 164
+1302.6851 G fascia -1 riceve? accesa true spenta false rett (359.8500000000001, 119.16666666666666, 38.0, 105.18465914023201) dito (200.0, 640.0) dentro false foglio false stato 0
+1302.6853 G fascia 1 riceve? accesa false spenta false rett (0.0, 0.0, 0.0, 0.0) dito (200.0, 640.0) dentro false foglio false stato 0
+1302.6104 T giu 200.0 640.0 arrivato 1302.6857
+1302.7053 F 121
