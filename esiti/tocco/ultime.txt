@@ -1,40 +1,40 @@
-1488.5672 F 165
-1488.7672 F 183
-1488.9673 F 183
-1489.1173 F 132
-1491.6674 F 2550
-1491.7369 F 70
-1491.7370 B 2537 libsystem_kernel.dylib`mach_msg2_trap < libsystem_kernel.dylib`mach_msg2_internal < libsystem_kernel.dylib`mach_msg_overwrite < libsystem_kernel.dylib`mach_msg < libdispatch.dylib`_dispatch_mach_send_and_wait_for_reply < libdispatch.dylib`dispatch_mach_send_with_result_and_wait_for_reply < libxpc.dylib`xpc_connection_send_message_with_reply_sync < IOSurface`_ioSurfaceSendMessageWithReplySync < IOSurface`IOSurfaceClientDecrementUseCount < QuartzCore`_ZL13release_imageP13_CAImageQueuemP20CAImageQueueReleasedb < QuartzCore`CAImageQueueCollect_ < RenderBox`_ZN2RB11SurfacePool16wait_image_queueEP13_CAImageQueue < RenderBox`_ZN2RB11SurfacePool5allocEPNS_6DeviceEDv2_i14MTLPixelFormatNS_10ColorSpaceEfNS_12SurfaceUsageEP8NSStringNS_9OptionSetINS_15IOSurfaceOptionEhEES3_P13_CAImageQueue < RenderBox`__38-[RBLayer displayWithBounds:callback:]_block_invoke_2.cold.1 < RenderBox`__38-[RBLayer displayWithBounds:callback:]_block_invoke_2 < RenderBox`_ZN2RB11DisplayList11RenderState11RootTexture12make_textureEv < RenderBox`_ZN2RB11DisplayList11RenderState11RootTexture6renderEPvj < RenderBox`_ZN2RB11DisplayList11RenderStateD2Ev < RenderBox`_ZN2RB11DisplayList11render_manyERKNS_12RenderParamsEU13block_pointerFPU21objcproto10MTLTexture11objc_objectvENSt3__14spanIKNS0_10RenderableELm18446744073709551615EEE < RenderBox`_ZN2RB11DisplayList6renderERKNS0_8ContentsERKNS_12RenderParamsEU13block_pointerFPU21objcproto10MTLTexture11objc_objectvENS_6BoundsEfNS_10RenderPass12InitialStateEDv4_fPv < RenderBox`__38-[RBLayer displayWithBounds:callback:]_block_invoke.27 < libdispatch.dylib`_dispatch_client_callout < libdispatch.dylib`_dispatch_lane_barrier_sync_invoke_and_complete < RenderBox`-[RBLayer displayWithBounds:callback:] < RenderBox`-[RBLayer display] < QuartzCore`_ZN2CA5Layer28layout_and_display_if_neededEPNS_11TransactionE < QuartzCore`_ZN2CA7Context18commit_transactionEPNS_11TransactionEdPd < QuartzCore`_ZN2CA11Transaction6commitEv < QuartzCore`_ZN2CA11Transaction5flushEv < QuartzCore`_ZN2CA11Transaction25flush_as_runloop_observerEb < UIKitCore`_UIApplicationFlushCATransaction < UIKitCore`__setupUpdateSequence_block_invoke_2 < UIKitCore`_UIUpdateSequenceRunNext < UIKitCore`schedulerStepScheduledMainSectionContinue < UpdateCycle`_ZN2UC10DriverCore18continueProcessingEv < CoreFoundation`__CFMachPortPerform < CoreFoundation`__CFRUNLOOP_IS_CALLING_OUT_TO_A_SOURCE1_PERFORM_FUNCTION__ < CoreFoundation`__CFRunLoopDoSource1 < CoreFoundation`__CFRunLoopRun < CoreFoundation`_CFRunLoopRunSpecificWithOptions < GraphicsServices`GSEventRunModal < UIKitCore`UIApplicationMain < SwiftUI`$s7SwiftUI17KitRendererCommon33_ACC2C5639A7D76F611E170E831FCA491LLys5NeverOyXlXpFAESpySpys4Int8VGSgGXEfU_ < SwiftUI`$s7SwiftUI6runAppys5NeverOxAA0D0RzlF < SwiftUI`$s7SwiftUI3AppPAAE4mainyyFZ < Untitled Project.debug.dylib`$s16Untitled_Project9JarvisAppV5$mainyyFZ < Untitled Project.debug.dylib`__debug_main_executable_dylib_entry_point < dyld`dyld-internal < 0x1023f9e80
-1491.9339 F 197
-1492.0007 F 67
-1492.1009 F 100
-1492.1842 F 57
-1492.2507 F 66
-1492.3022 F 51
-1492.3673 F 65
-1492.4341 F 67
-1492.5339 F 100
-1492.5856 F 52
-1492.6839 F 98
-1492.7377 F 54
-1492.8340 F 96
-1492.9506 F 86
-1493.0007 F 50
-1493.1007 F 100
-1493.1673 F 67
-1493.2839 F 117
-1493.3339 F 50
-1493.4340 F 100
-1493.5347 F 101
-1493.6506 F 116
-1493.8006 F 117
-1494.0007 F 171
-1494.0839 F 83
-1494.1341 F 50
-1494.2339 F 100
-1494.2839 F 50
-1494.4006 F 117
-1494.4506 F 50
-1494.5506 F 100
-1494.6006 F 50
-1494.6839 F 83
+1555.6840 F 66
+1555.7870 E {"come":"in giù da una riga","da":"200,276","fatti":-643,"ok":true,"pan":"0 1 2","prima":843,"prova":"ws-colpo","velocità":1200}
+1555.8006 F 117
+1555.8673 F 67
+1555.9840 F 117
+1556.0890 G fascia -1 riceve? accesa true spenta false rett (359.8500000000001, 119.16666666666666, 38.0, 105.18465914023201) dito (350.0, 232.0) dentro false foglio false stato 0
+1556.0893 G fascia 1 riceve? accesa false spenta false rett (0.0, 0.0, 0.0, 0.0) dito (350.0, 232.0) dentro false foglio false stato 0
+1556.0117 T giu 350.0 232.0 arrivato 1556.0901
+1556.1051 F 121
+1556.2951 T su 350.0 472.0 arrivato 1556.4943
+1556.4944 M 5
+1556.5174 F 397
+1556.5175 B 304 libsystem_kernel.dylib`kevent_id < libdispatch.dylib`_dispatch_kq_poll < libdispatch.dylib`_dispatch_event_loop_wait_for_ownership < libdispatch.dylib`__DISPATCH_WAIT_FOR_QUEUE__ < libdispatch.dylib`_dispatch_sync_f_slow < QuartzCore`_ZN2CA11Transaction19run_commit_handlersE18CATransactionPhase < QuartzCore`_ZN2CA7Context18commit_transactionEPNS_11TransactionEdPd < QuartzCore`_ZN2CA11Transaction6commitEv < QuartzCore`_ZN2CA11Transaction5flushEv < QuartzCore`_ZN2CA11Transaction25flush_as_runloop_observerEb < UIKitCore`_UIApplicationFlushCATransaction < UIKitCore`__setupUpdateSequence_block_invoke_2 < UIKitCore`_UIUpdateSequenceRunNext < UIKitCore`schedulerStepScheduledMainSectionContinue < UpdateCycle`_ZN2UC10DriverCore18continueProcessingEv < CoreFoundation`__CFRUNLOOP_IS_CALLING_OUT_TO_A_SOURCE0_PERFORM_FUNCTION__ < CoreFoundation`__CFRunLoopDoSource0 < CoreFoundation`__CFRunLoopDoSources0 < CoreFoundation`__CFRunLoopRun < CoreFoundation`_CFRunLoopRunSpecificWithOptions < GraphicsServices`GSEventRunModal < UIKitCore`UIApplicationMain < SwiftUI`$s7SwiftUI17KitRendererCommon33_ACC2C5639A7D76F611E170E831FCA491LLys5NeverOyXlXpFAESpySpys4Int8VGSgGXEfU_ < SwiftUI`$s7SwiftUI6runAppys5NeverOxAA0D0RzlF < SwiftUI`$s7SwiftUI3AppPAAE4mainyyFZ < Untitled Project.debug.dylib`$s16Untitled_Project9JarvisAppV5$mainyyFZ < Untitled Project.debug.dylib`__debug_main_executable_dylib_entry_point < dyld`dyld-internal < 0x1023f9e80
+1556.6672 F 131
+1556.7340 F 47
+1556.8673 F 111
+1556.9172 F 50
+1557.0173 F 100
+1557.0839 F 67
+1557.2006 F 117
+1557.2839 F 65
+1557.4005 F 117
+1557.5006 F 67
+1557.6172 F 117
+1557.6673 F 50
+1557.7839 F 117
+1557.8505 F 67
+1557.9672 F 117
+1558.0172 F 50
+1558.1173 F 100
+1558.1672 F 50
+1558.3006 F 133
+1558.3672 F 67
+1558.4839 F 117
+1558.5673 F 66
+1558.6840 F 117
+1558.7507 F 67
+1558.8673 F 117
+1558.9340 F 67
+1559.0453 E {"come":"in giù da sopra una riga","da":"350,232","fatti":-639,"ok":true,"pan":"0 2","prima":843,"prova":"ws-colpo","velocità":1200}
