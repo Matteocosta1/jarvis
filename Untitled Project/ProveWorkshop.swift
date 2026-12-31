@@ -232,6 +232,32 @@ extension RegistaTocco {
     private func foto(_ nome: String) async { await comanda(["foto": "ws-" + nome]) }
     private func progetto(_ id: String) -> ProgettoApp? { OfficinaApp.condivisa.progetti.first { $0.id == id } }
 
+    /// La pagina che scorre sotto il dito: quanto è scesa e se si muove ancora (31 dic: un tocco dato mentre si muove iOS lo usa per fermarla).
+    private func scorre() -> (y: CGFloat, fondo: CGFloat, si: Bool)? {
+        func cerca(_ v: UIView) -> UIScrollView? {
+            if v.isHidden || v.alpha < 0.05 { return nil }
+            if let s = v as? UIScrollView, s.bounds.height > 500, s.bounds.width > 300, s.contentSize.height > s.bounds.height + 40, s.panGestureRecognizer.isEnabled, s.window != nil {
+                let r = s.convert(s.bounds, to: nil)
+                if r.minX < 40, r.maxX > 300 { return s }
+            }
+            for x in v.subviews.reversed() { if let s = cerca(x) { return s } }
+            return nil
+        }
+        guard let w = FasciaAlta.finestra, let s = cerca(w) else { return nil }
+        let alto: CGFloat = s.adjustedContentInset.top, basso: CGFloat = s.adjustedContentInset.bottom
+        let y: CGFloat = s.contentOffset.y + alto
+        let lunga: CGFloat = s.contentSize.height + alto + basso
+        let mossa: Bool = s.isDragging || s.isTracking || s.isDecelerating
+        return (y, lunga - s.bounds.height, mossa)
+    }
+    /// Aspetta che la pagina sia ferma; dice quanto ci ha messo.
+    private func pagFerma(_ dopo: String) async {
+        let y0 = scorre()?.y ?? -1, t = await attendi(5) { !(self.scorre()?.si ?? false) }
+        await dormi(0.15)
+        let s = scorre()
+        segna("R", "pagina ferma dopo \(dopo): \(ms(t)) ms, da \(Int(y0)) a \(Int(s?.y ?? -1)) di \(Int(s?.fondo ?? -1))")
+    }
+
     /// Tocca un tasto per nome; se è più giù (o più su) scorre finché non lo vede. Falso: non c'è.
     @discardableResult
     private func premi(_ nome: String, inizio: Bool = false, tasto: Bool = true, scorri: Bool = false, _ prova: String) async -> Bool {
@@ -245,7 +271,14 @@ extension RegistaTocco {
                 await dormi(0.8)
                 continue
             }
-            if let r = trova(v, nome, inizio: inizio, tasto: tasto), r.midY > (scorri ? 110 : 60), r.midY < schermo.height - 24 {     // la testata (‹ Workshop, Chiudi) sta a 80 punti
+            if var r = trova(v, nome, inizio: inizio, tasto: tasto), r.midY > (scorri ? 110 : 60), r.midY < schermo.height - 24 {     // la testata (‹ Workshop, Chiudi) sta a 80 punti
+                for _ in 0..<5 where giro > 0 {                                     // 31 dic: dopo uno scorrimento la pagina si muoveva ancora: il dito cadeva 30 punti più in là, o la fermava e basta
+                    await dormi(0.5)
+                    guard let q = trova(await censisci("ws"), nome, inizio: inizio, tasto: tasto) else { break }
+                    let ferma: Bool = abs(q.midY - r.midY) < 2
+                    r = q
+                    if ferma { break }
+                }
                 Self.fermoMax = 0
                 await tocco(centro(r))
                 await dormi(0.45)
@@ -254,8 +287,8 @@ extension RegistaTocco {
             }
             guard scorri else { await dormi(0.5); continue }
             let giu: Bool = giro < 4
-            await dita([Self.strada(CGPoint(x: 370, y: giu ? 640 : 300), CGPoint(x: 370, y: giu ? 400 : 640), durata: 0.35, fermo: (0.02, 0.3))])
-            await dormi(0.5)
+            await dita([Self.strada(CGPoint(x: 350, y: giu ? 640 : 300), CGPoint(x: 350, y: giu ? 400 : 640), durata: 0.35, fermo: (0.02, 0.3))])
+            await pagFerma("trascinata")
         }
         esito("ws-tocco", ["ok": false, "tasto": nome, "prova": prova, "perché": "non lo trovo"])
         await foto("manca-" + prova)
@@ -263,8 +296,11 @@ extension RegistaTocco {
     }
     private func inCima() async {
         if TastieraIOS.sola.alto < 9999 { segna("R", "la tastiera era ancora aperta"); TastieraIOS.chiudi(); await dormi(0.8) }
-        for _ in 0..<3 { await dita([Self.strada(CGPoint(x: 370, y: 260), CGPoint(x: 370, y: 700), durata: 0.16)]); await dormi(0.3) }
-        await dormi(0.4)
+        for _ in 0..<5 {
+            await dita([Self.strada(CGPoint(x: 350, y: 260), CGPoint(x: 350, y: 700), durata: 0.16)])
+            await pagFerma("in cima")
+            if (scorre()?.y ?? 0) < 4 { break }
+        }
     }
 
     /// Chi ha la tastiera: ci si scrive dentro come farebbe lei.
@@ -359,7 +395,7 @@ extension RegistaTocco {
         v = await censisci("ws-dopo-crea")
         esito("ws-riquadro-in-vista", ["ok": ce(v, "Ci lavoro, Sir") && ce(v, "Passo: ") && !(TastieraIOS.sola.alto < 9999)])
         await inCima()
-        UserDefaults.standard.set(1, forKey: SezioneOlo.app.chiave)                  // FUCINA davanti mentre lavora
+        _ = await premi("FUCINA", "fucina")                                          // FUCINA davanti mentre lavora
         let passi = await segui("magazzino", "b", massimo: 60)
         esito("ws-crea", ["ok": passi.last == "Pronta" && passi.contains(where: { $0.hasPrefix("Correggo") }), "passi": passi])
         await dormi(1)
@@ -419,7 +455,7 @@ extension RegistaTocco {
         v = await censisci("ws-dietro")
         esito("ws-foglio-chiuso", ["ok": !ce(v, "Ci lavoro, Sir.") && ce(v, "v1 · "), "sotto": v.first { $0.nome.hasPrefix("v1 · ") }?.nome ?? "-"])
         _ = await attendi(25) { self.progetto("magazzino")?.versione == 2 && self.progetto("magazzino")?.lavora == nil }
-        await dormi(1.4)
+        await dormi(3.2)
         await foto("d4-nuova")
         v = await censisci("ws-nuova")
         esito("ws-modificata", ["ok": progetto("magazzino")?.versione == 2 && ce(v, "app · v2"), "versione": progetto("magazzino")?.versione ?? 0])
@@ -467,13 +503,13 @@ extension RegistaTocco {
         await foto("e-fine")
         v = await censisci("ws-listino")
         esito("ws-non-finita", ["ok": presa && passiL.last == "Non finita" && ce(v, "Non finita: Listino. 8 prove su 11") && trova(v, "APRI") != nil && trova(v, "PROVE") != nil, "presa": presa, "passi": passiL])
-        UserDefaults.standard.set(0, forKey: SezioneOlo.app.chiave)
+        _ = await premi("ORBITA", "orbita")
         await dormi(1.4)
         await foto("e-orbita")
-        UserDefaults.standard.set(2, forKey: SezioneOlo.app.chiave)
+        _ = await premi("ESPLOSO", "esploso")
         await dormi(1.6)
         await foto("e-esploso")
-        UserDefaults.standard.set(1, forKey: SezioneOlo.app.chiave)
+        _ = await premi("FUCINA", "fucina2")
         await dormi(1.4)
         await foto("e-fucina")
         // la FUCINA col dito: PROVA toccata due volte apre il foglio PROVE
@@ -560,19 +596,20 @@ extension RegistaTocco {
             await dormi(0.8)
             await foto("g-" + n.lowercased())
         }
-        for (nome, dopo) in [("Chiamata a lavoro finito, accesa", "Chiamata a lavoro finito, spenta"), ("Notifiche del Workshop, accese", "Notifiche del Workshop, spente")] {
+        for (nome, dopo) in [("Chiamata a lavoro finito, accesa", "Chiamata a lavoro finito, spenta"), ("Notifiche del Workshop, accese", "Notifiche del Workshop, spente"),
+                             ("Chiamata a lavoro finito, spenta", "Chiamata a lavoro finito, accesa"), ("Notifiche del Workshop, spente", "Notifiche del Workshop, accese")] {
             _ = await premi(nome, scorri: true, "avvisi")
             await dormi(0.5)
             v = await censisci("ws-avvisi")
             esito("ws-avvisi", ["ok": ce(v, dopo), "leva": nome])
         }
         await foto("g-avvisi")
-        esito("ws-avvisi-server", ["ok": FintoWorkshop.chieste("ch_voce").count == 3, "chieste": "\(FintoWorkshop.chieste("ch_voce"))"])
+        esito("ws-avvisi-server", ["ok": FintoWorkshop.chieste("ch_voce").count == 5, "chieste": "\(FintoWorkshop.chieste("ch_voce"))"])
         _ = await premi("Acqua", tasto: false, scorri: true, "automazione")
         await inCima()
         await foto("g-automazione")
         v = await censisci("ws-automazione")
-        esito("ws-automazione", ["ok": ce(v, "È ora di bere, Sir.") && ce(v, "domani 10:00") && trova(v, "PROVA") != nil && trova(v, "ELIMINA") != nil])
+        esito("ws-automazione", ["ok": ce(v, "È ora di bere, Sir.") && ce(v, "domani 10:00") && trova(v, "PROVA") != nil && trova(v, "Elimina Acqua") != nil])
         _ = await premi("PROVA", scorri: true, "auto-prova")
         await dormi(1)
         await foto("g-auto-provata")
@@ -586,15 +623,18 @@ extension RegistaTocco {
                 await dita([Self.strada(CGPoint(x: 330, y: r.midY), CGPoint(x: 110, y: r.midY), durata: 0.25)])
                 break
             }
-            await dita([Self.strada(CGPoint(x: 370, y: 640), CGPoint(x: 370, y: 400), durata: 0.35, fermo: (0.02, 0.3))])
+            await dita([Self.strada(CGPoint(x: 350, y: 640), CGPoint(x: 350, y: 400), durata: 0.35, fermo: (0.02, 0.3))])
             await dormi(0.5)
         }
         await dormi(1.1)
         await foto("g-elimina")
         v = await censisci("ws-elimina")
         let chiesta: Bool = ce(v, "Elimino «Mostra», Sir?")
-        if trova(v, "Conferma: elimina Mostra") == nil { _ = await premi("Elimina Mostra", "elimina") }
-        _ = await premi("Conferma: elimina Mostra", "conferma")
+        // CONFERMA dura tre secondi, poi torna ELIMINA: si tocca dov'è, senza un altro censimento in mezzo
+        if let r = trova(v, "Conferma: elimina Mostra") ?? trova(v, "Elimina Mostra") {
+            await tocco(centro(r))
+            if await attendi(1.2, { self.progetto("mostra") == nil }) == nil { await tocco(centro(r)) }
+        }
         let tolta = await attendi(4) { self.progetto("mostra") == nil }
         esito("ws-elimina", ["ok": chiesta && tolta != nil && FintoWorkshop.chieste("elimina").count == 1, "chiesta": chiesta, "tolta": tolta != nil])
         esito("ws-mai", ["ok": !robotMuto, "errori": OfficinaApp.condivisa.errore ?? "-", "chieste": FintoWorkshop.chieste("elenco").count])
@@ -693,6 +733,7 @@ extension RegistaTocco {
                 await dormi(1.2)
             }
             await foto("tutto-" + come + "-0")
+            let aperto: Bool = AppAperta.torna != nil
             await zitto()
             Self.fermoMax = 0
             switch come {
@@ -702,7 +743,7 @@ extension RegistaTocco {
             }
             let vuota = await attendi(10) { g.pila.voceDavanti == nil }
             let via = await attendi(10) { AppAperta.torna == nil }
-            esito("ws-chiude-tutto", ["ok": vuota != nil && (via ?? 99) < 4, "come": come, "pila-ms": ms(vuota), "pagina-ms": ms(via), "ferma-ms": ms(Self.fermoMax), "voci": g.pila.voci.count])
+            esito("ws-chiude-tutto", ["ok": aperto && vuota != nil && (via ?? 99) < 4, "come": come, "aperto": aperto, "pila-ms": ms(vuota), "pagina-ms": ms(via), "ferma-ms": ms(Self.fermoMax), "voci": g.pila.voci.count])
             await foto("tutto-" + come + "-1")
             await dormi(1)
             await foto("tutto-" + come + "-2")
