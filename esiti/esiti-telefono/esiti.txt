@@ -126,3 +126,22 @@
 1777.8312 E {"ok":false,"perché":"non lo trovo","prova":"ws-tocco","tasto":"Torna al Workshop"}
 1778.4319 E {"ferma-ms":237,"ok":false,"prova":"ws-corsa-progetto","volta":0}
 1780.6072 E {"dove":"82,607 77×18","ferma-ms":240,"ok":true,"prova":"ws-tocco","tasto":"Magazzino"}
+1782.6048 E {"dove":"305,59 76×44","ferma-ms":227,"ok":true,"prova":"ws-tocco","tasto":"Torna al Workshop"}
+1782.6053 E {"ferma-ms":227,"ok":true,"prova":"ws-corsa-progetto","volta":1}
+1784.6131 E {"dove":"82,478 77×18","ferma-ms":189,"ok":true,"prova":"ws-tocco","tasto":"Magazzino"}
+1787.7107 E {"dove":"305,59 76×44","ferma-ms":183,"ok":true,"prova":"ws-tocco","tasto":"Torna al Workshop"}
+1787.7114 E {"ferma-ms":183,"ok":true,"prova":"ws-corsa-progetto","volta":2}
+1790.0511 E {"dove":"82,478 77×18","ferma-ms":171,"ok":true,"prova":"ws-tocco","tasto":"Magazzino"}
+1792.6641 E {"dove":"305,59 76×44","ferma-ms":133,"ok":true,"prova":"ws-tocco","tasto":"Torna al Workshop"}
+1792.6649 E {"ferma-ms":133,"ok":true,"prova":"ws-corsa-progetto","volta":3}
+1801.6476 E {"dove":"82,486 77×18","ferma-ms":149,"ok":true,"prova":"ws-tocco","tasto":"Magazzino"}
+1808.6738 E {"come":"tasto","ferma-ms":0,"ok":true,"pagina-ms":0,"pila-ms":106,"prova":"ws-chiude-tutto","voci":0}
+1811.7985 E {"davanti":"Workshop","errore":"-","ferma-ms":186,"ms":1431,"ok":true,"presa":true,"prova":"ws-apre"}
+1817.8553 E {"dove":"82,474 77×18","ferma-ms":139,"ok":true,"prova":"ws-tocco","tasto":"Magazzino"}
+1824.8601 E {"come":"voce","ferma-ms":0,"ok":true,"pagina-ms":0,"pila-ms":75,"prova":"ws-chiude-tutto","voci":0}
+1827.8882 E {"davanti":"Workshop","errore":"-","ferma-ms":215,"ms":1403,"ok":true,"presa":true,"prova":"ws-apre"}
+1834.0966 E {"dove":"82,545 77×18","ferma-ms":166,"ok":true,"prova":"ws-tocco","tasto":"Magazzino"}
+1841.3896 E {"come":"home","ferma-ms":103,"ok":true,"pagina-ms":0,"pila-ms":90,"prova":"ws-chiude-tutto","voci":0}
+1844.0555 E {"ok":true,"prova":"ws-corsa-chiusa"}
+1844.0558 I finita workshop-corsa in 112.5 s, fotogrammi 9005
+1844.0561 I fine

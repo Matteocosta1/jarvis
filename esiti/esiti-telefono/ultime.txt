@@ -1,0 +1,40 @@
+1833.1240 F 357
+1833.1505 B 330 SwiftUICore`$s7SwiftUI20TextLayoutPropertiesVwet < libswiftCore.dylib`$sSNsSxRzSZ6StrideRpzrlE5IndexOwcpTm < SwiftUI`$s7SwiftUI23AccessibilityActionKindVSgWOcTm < SwiftUI`$s7SwiftUI17AccessibilityNodeC17resolvedPlainTextySSSgAA0G0VSgF < SwiftUI`$s7SwiftUI17AccessibilityNodeC23resolvedAttributedTexts_7options9separatorSo18NSAttributedStringCSgSayAA4TextVGSg_AA0C4CoreO0L17ResolutionOptionsVAKtFTf4nndn_n < SwiftUI`$s7SwiftUI17AccessibilityNodeC9linkRotorAA05UIKitc4LinkF6BridgeCSgvg < SwiftUI`$s7SwiftUI17AccessibilityNodeC25supplementaryLinkElementsSayAA08PlatformC15ElementProtocol_So8NSObjectCXcGvg < SwiftUI`$s7SwiftUI17AccessibilityNodeC18automationElementsSayypGSgvg < SwiftUI`$s7SwiftUI17AccessibilityNodeC28accessibilityUserInputLabelsSaySSGSgvgToTm < SwiftUI`-[AccessibilityNodeAccessibility automationElements] < UIAccessibility`-[NSObject(AXPrivCategory) _iosAccessibilityAttributeValue:] < UIAccessibility`-[NSObject(UIAccessibilityAutomation) _accessibilityUserTestingSnapshotDescendantsWithAttributes:maxDepth:maxChildren:maxArrayCount:honorsModalViews:] < UIAccessibility`-[NSObject(UIAccessibilityAutomation) _accessibilityUserTestingSnapshotWithOptions:] < UIAccessibility`-[NSObject(AXPrivCategory) _iosAccessibilityAttributeValue:forParameter:] < UIKit`-[UIApplicationAccessibility _iosAccessibilityAttributeValue:forParameter:] < UIAccessibility`_copyParameterizedAttributeValueCallback < AXRuntime`___AXXMIGCopyParameterizedAttributeValue_block_invoke < AXRuntime`_handleNonMainThreadCallback < AXRuntime`_AXXMIGCopyParameterizedAttributeValue < AXRuntime`_XCopyParameterizedAttributeValue < AXRuntime`mshMIGPerform < CoreFoundation`__CFRUNLOOP_IS_CALLING_OUT_TO_A_SOURCE1_PERFORM_FUNCTION__ < CoreFoundation`__CFRunLoopDoSource1 < CoreFoundation`__CFRunLoopRun < CoreFoundation`_CFRunLoopRunSpecificWithOptions < GraphicsServices`GSEventRunModal < UIKitCore`UIApplicationMain < SwiftUI`$s7SwiftUI17KitRendererCommon33_ACC2C5639A7D76F611E170E831FCA491LLys5NeverOyXlXpFAESpySpys4Int8VGSgGXEfU_ < SwiftUI`$s7SwiftUI6runAppys5NeverOxAA0D0RzlF < SwiftUI`$s7SwiftUI3AppPAAE4mainyyFZ < Untitled Project.debug.dylib`$s16Untitled_Project9JarvisAppV5$mainyyFZ < Untitled Project.debug.dylib`__debug_main_executable_dylib_entry_point < dyld`dyld-internal < 0x10489de80
+1833.3340 F 166
+1833.3707 G fascia -1 riceve? accesa true spenta false rett (359.8500000000001, 119.16666666666666, 38.0, 105.18465914023201) dito (120.66666666666666, 554.3333333333333) dentro false foglio false stato 0
+1833.3710 G fascia 1 riceve? accesa false spenta false rett (0.0, 0.0, 0.0, 0.0) dito (120.66666666666666, 554.3333333333333) dentro false foglio false stato 0
+1833.3470 T giu 120.7 554.3 arrivato 1833.3717
+1833.3799 F 46
+1833.4136 T su 120.7 554.3 arrivato 1833.5297
+1833.5297 M 0
+1833.5340 F 117
+1833.6006 F 48
+1833.7175 F 56
+1833.7839 F 48
+1833.8673 F 67
+1833.9839 F 64
+1834.0506 F 50
+1834.0966 E {"dove":"82,545 77×18","ferma-ms":166,"ok":true,"prova":"ws-tocco","tasto":"Magazzino"}
+1834.3673 F 65
+1834.5006 F 47
+1834.5672 F 50
+1834.6838 F 98
+1834.8005 F 99
+1834.9506 F 133
+1835.0672 F 49
+1835.3006 F 65
+1835.6340 F 50
+1836.6173 F 48
+1840.4340 F 70
+1840.7839 F 48
+1841.3725 F 103
+1841.3725 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
+1841.3896 E {"come":"home","ferma-ms":103,"ok":true,"pagina-ms":0,"pila-ms":90,"prova":"ws-chiude-tutto","voci":0}
+1841.5341 F 115
+1841.6339 F 83
+1841.7006 F 48
+1842.0339 F 117
+1844.0555 E {"ok":true,"prova":"ws-corsa-chiusa"}
+1844.0558 I finita workshop-corsa in 112.5 s, fotogrammi 9005
+1844.0561 I fine
+1844.1172 F 67
