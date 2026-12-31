@@ -1,0 +1,2 @@
+Untitled Project/ProveWorkshop.swift:746:19: warning: 'corre' mutated after capture by sendable closure
+Untitled Project/ProveWorkshop.swift:812:19: warning: 'corre' mutated after capture by sendable closure

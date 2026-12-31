@@ -1,0 +1,188 @@
+1200.1581 I regista partito
+1208.7476 E {"angoli":[2.3561944901923448,2.5446900494077322,2.7331856086231197,2.9216811678385071,3.1101767270538945,3.2986722862692819,3.7384952577718527,3.9269908169872401,4.1154863762026279,4.3039819354180153,4.4924774946334027,4.9323004661359739,5.1207960253513614,5.3092915845667488,5.4977871437821362,5.6862827029975236,6.1261056745000948,6.3146012337154822,6.5030967929308696,6.691592352146257,6.8800879113616444,7.0685834705770318,7.476990515543708,7.6654860747590954,7.8539816339744828,8.0424771931898711,8.2309727524052576],"bassa":[10,425,117,150],"chat":[611.5,754],"corona":[-4.8500000000000227,143.16666666666666,402.70000000000016,372],"dock":[209.66666666666666,83,172.33333333333329,34.333333333333329],"fasciaAlta":[359.85000000000008,119.16666666666666,38,105.18465914023201],"fasciaPagine":[0,385,64,230],"fila":[220.66666666666666,242.66666666666666,264.5,286.33333333333331,308.66666666666663,330.33333333333337,350.16666666666663,370.83333333333326],"lato":372,"nomi":["Diario","Confidente","Vitals","Sonno","Cuore","Trainer","Briefing","Meteo","Email","Messaggi","Spesa","Occhi","Cucina","Scanner","Shazam","Foto","Ricordi","Interprete","Browser","Serata","Telefono","LiDAR","Sentinella","Profiler","Wiretap","Satellite","Bea"],"prova":"geometria","schermo":[393,852],"sicura":[59,34],"sottoIcone":117.16666666666666}
+1209.3432 I prova workshop-fondo
+1209.3680 E {"ok":true,"prova":"ws-racconto","scene":9}
+1212.1831 E {"davanti":"Workshop","errore":"-","ferma-ms":1196,"ms":2812,"ok":false,"presa":true,"prova":"ws-apre"}
+1213.0128 I isola del Workshop: senza gettone
+1213.3076 E {"frase":"crea un'app per i lotti in magazzino","ms":643,"ok":true,"prova":"ws-voce","risposta":"Ci lavoro, Sir: di solito un paio di minuti. Può fare altro, Le dico io quando è pronta."}
+1244.8063 I isola del Workshop: senza gettone
+1244.8263 E {"frase":"crea un sito col listino delle serigrafie","ms":200,"ok":true,"prova":"ws-voce","risposta":"Ci lavoro, Sir: di solito un paio di minuti. Può fare altro, Le dico io quando è pronta."}
+1280.3647 R pagina ferma dopo giù: 2093 ms, da 326 a 613 di 843
+1281.9018 R pagina ferma dopo giù: 538 ms, da 875 a 843 di 843
+1282.9014 R chi ascolta in 350,260: UIScrollViewDelayedTouchesBeganGestureRecognizer=0 UIScrollViewPanGestureRecognizer=0 UIScrollViewKnobLongPressGestureRecognizer=0 UIScrollViewKnobLongPressGestureRecognizer=0 UIHoverGestureRecognizer=0 _UIDragAutoScrollGestureRecognizer=0 _UIPressGestureRecognizer=0 UIKitHoverGestureRecognizer=0 _UISystemGestureGateGestureRecognizer=0 _UISystemGestureGateGestureRecognizer=0 UITapGestureRecognizer=0 OsservaTocchi=0 TiraTendina=0 UIPinchGestureRecognizer=0 DitaPalco=0 SpiaDita=0 UIPanGestureRecognizer=0 UIPanGestureRecognizer=0 UIPanGestureRecognizer=0 UIPanGestureRecognizer=0 UIPanGestureRecognizer=0 _UIDoubleTapInteractionGestureRecognizer=0
+1286.7965 R pagina ferma dopo su fondo 350-260: 1925 ms, da 172 a 63 di 843
+1286.8011 E {"catena":"PlatformGroupContainer < SCORRE","come":"fondo 350-260","da":"350,260","dopo":63,"fondo":843,"gesti":"TiraTendina=5 UIScrollViewDelayedTouchesBeganGestureRecognizer=5 UIScrollViewPanGestureRecognizer=1 UIScrollViewPanGestureRecognizer=2 _UISystemGestureGateGestureRecognizer=5","ok":true,"prima":843,"prova":"ws-fondo","sotto":"Magazzino, Supabase · magazzino","subito":172,"vista":"PlatformGroupContainer"}
+1287.8346 R pagina ferma dopo giù: 0 ms, da 326 a 326 di 843
+1289.8033 R pagina ferma dopo giù: 976 ms, da 687 a 843 di 843
+1291.9378 R pagina ferma dopo su fondo 350-260 bis: 643 ms, da 10 a 0 di 843
+1291.9410 E {"catena":"PlatformGroupContainer < SCORRE","come":"fondo 350-260 bis","da":"350,260","dopo":0,"fondo":843,"gesti":"TiraTendina=5 UIScrollViewDelayedTouchesBeganGestureRecognizer=5 UIScrollViewPanGestureRecognizer=1 UIScrollViewPanGestureRecognizer=2 _UISystemGestureGateGestureRecognizer=5","ok":true,"prima":843,"prova":"ws-fondo","sotto":"Magazzino, Supabase · magazzino","subito":10,"vista":"PlatformGroupContainer"}
+1295.1085 R pagina ferma dopo giù: 2052 ms, da 422 a 716 di 843
+1296.8352 R pagina ferma dopo giù: 649 ms, da 906 a 843 di 843
+1299.6291 R pagina ferma dopo su fondo 200-260: 585 ms, da -23 a 0 di 843
+1299.6332 E {"catena":"PlatformGroupContainer < SCORRE","come":"fondo 200-260","da":"200,260","dopo":0,"fondo":843,"gesti":"TiraTendina=5 UIScrollViewDelayedTouchesBeganGestureRecognizer=5 UIScrollViewPanGestureRecognizer=1 UIScrollViewPanGestureRecognizer=2 _UISystemGestureGateGestureRecognizer=5","ok":true,"prima":843,"prova":"ws-fondo","sotto":"Magazzino, Supabase · magazzino","subito":-23,"vista":"PlatformGroupContainer"}
+1302.5662 R pagina ferma dopo giù: 1748 ms, da 323 a 473 di 843
+1304.4098 R pagina ferma dopo giù: 740 ms, da 830 a 843 di 843
+1306.6999 R pagina ferma dopo su fondo 200-420: 568 ms, da -24 a 0 di 843
+1306.7040 E {"catena":"PlatformGroupContainer < SCORRE","come":"fondo 200-420","da":"200,420","dopo":0,"fondo":843,"gesti":"TiraTendina=5 UIScrollViewDelayedTouchesBeganGestureRecognizer=5 UIScrollViewPanGestureRecognizer=1 UIScrollViewPanGestureRecognizer=2 _UISystemGestureGateGestureRecognizer=5","ok":true,"prima":843,"prova":"ws-fondo","sotto":"niente","subito":-24,"vista":"PlatformGroupContainer"}
+1309.8253 R pagina ferma dopo giù: 2056 ms, da 317 a 610 di 843
+1311.3772 R pagina ferma dopo giù: 566 ms, da 851 a 843 di 843
+1314.6105 R pagina ferma dopo su fondo 60-600: 1684 ms, da 506 a 374 di 843
+1314.6163 E {"catena":"PlatformGroupContainer < SCORRE","come":"fondo 60-600","da":"60,600","dopo":374,"fondo":843,"gesti":"TiraTendina=5 UIScrollViewDelayedTouchesBeganGestureRecognizer=5 UIScrollViewPanGestureRecognizer=1 UIScrollViewPanGestureRecognizer=2 _UISystemGestureGateGestureRecognizer=5","ok":true,"prima":843,"prova":"ws-fondo","sotto":"","subito":506,"vista":"PlatformGroupContainer"}
+1316.5729 R pagina ferma dopo giù: 861 ms, da 754 a 843 di 843
+1318.7060 R pagina ferma dopo su fondo 350-300: 563 ms, da -23 a 0 di 843
+1318.7120 E {"catena":"PlatformGroupContainer < SCORRE","come":"fondo 350-300","da":"350,300","dopo":0,"fondo":843,"gesti":"TiraTendina=5 UIScrollViewDelayedTouchesBeganGestureRecognizer=5 UIScrollViewPanGestureRecognizer=1 UIScrollViewPanGestureRecognizer=2 _UISystemGestureGateGestureRecognizer=5","ok":true,"prima":843,"prova":"ws-fondo","sotto":"Magazzino, Supabase · magazzino","subito":-23,"vista":"PlatformGroupContainer"}
+1322.1375 R pagina ferma dopo giù: 2056 ms, da 261 a 652 di 843
+1323.9032 R pagina ferma dopo giù: 692 ms, da 881 a 843 di 843
+1329.1439 R pagina ferma dopo su fondo 350-235: 0 ms, da 0 a 0 di 843
+1329.1461 E {"catena":"PlatformGroupContainer < SCORRE","come":"fondo 350-235","da":"350,235","dopo":0,"fondo":843,"gesti":"TiraTendina=5 UIScrollViewDelayedTouchesBeganGestureRecognizer=5 UIScrollViewPanGestureRecognizer=1 UIScrollViewPanGestureRecognizer=2 _UISystemGestureGateGestureRecognizer=5","ok":true,"prima":843,"prova":"ws-fondo","sotto":"niente","subito":0,"vista":"PlatformGroupContainer"}
+1332.3177 R pagina ferma dopo giù: 2094 ms, da 363 a 649 di 843
+1333.8463 R pagina ferma dopo giù: 409 ms, da 871 a 843 di 843
+1336.0381 R pagina ferma dopo su fondo 200-150: 656 ms, da -17 a 0 di 843
+1336.0405 E {"catena":"PlatformGroupContainer < SCORRE","come":"fondo 200-150","da":"200,150","dopo":0,"fondo":843,"gesti":"TiraTendina=5 UIScrollViewDelayedTouchesBeganGestureRecognizer=5 UIScrollViewPanGestureRecognizer=1 UIScrollViewPanGestureRecognizer=2 _UISystemGestureGateGestureRecognizer=5","ok":true,"prima":843,"prova":"ws-fondo","sotto":"niente","subito":-17,"vista":"PlatformGroupContainer"}
+1339.0771 R pagina ferma dopo giù: 2085 ms, da 410 a 684 di 843
+1340.5700 R pagina ferma dopo giù: 234 ms, da 894 a 843 di 843
+1342.0633 E {"dove":"82,722 46×18","ferma-ms":350,"ok":true,"prova":"ws-tocco","tasto":"Denim"}
+1344.4955 R pagina ferma dopo su dopo il tocco 350-260: 690 ms, da -8 a 0 di 907
+1344.5005 E {"catena":"PlatformGroupContainer < SCORRE","come":"dopo il tocco 350-260","da":"350,260","dopo":0,"fondo":907,"gesti":"TiraTendina=5 UIScrollViewDelayedTouchesBeganGestureRecognizer=5 UIScrollViewPanGestureRecognizer=1 UIScrollViewPanGestureRecognizer=2 _UISystemGestureGateGestureRecognizer=5","ok":true,"prima":843,"prova":"ws-fondo","sotto":"niente","subito":-8,"vista":"PlatformGroupContainer"}
+1350.9446 R pagina ferma dopo giù: 29 ms, da 245 a 245 di 907
+1354.4437 R pagina ferma dopo giù: 1959 ms, da 551 a 858 di 907
+1356.0617 R pagina ferma dopo giù: 507 ms, da 936 a 907 di 907
+1357.3963 E {"dove":"82,722 46×18","ferma-ms":148,"ok":true,"prova":"ws-tocco","tasto":"Denim"}
+1360.0250 R pagina ferma dopo su dopo il tocco 350-260 bis: 272 ms, da -4 a 0 di 907
+1360.0296 E {"catena":"PlatformGroupContainer < SCORRE","come":"dopo il tocco 350-260 bis","da":"350,260","dopo":0,"fondo":907,"gesti":"TiraTendina=5 UIScrollViewDelayedTouchesBeganGestureRecognizer=5 UIScrollViewPanGestureRecognizer=2 _UISystemGestureGateGestureRecognizer=5","ok":true,"prima":907,"prova":"ws-fondo","sotto":"Magazzino, Supabase · magazzino","subito":-4,"vista":"PlatformGroupContainer"}
+1363.1569 R pagina ferma dopo giù: 2040 ms, da 317 a 555 di 907
+1364.9261 R pagina ferma dopo giù: 711 ms, da 840 a 907 di 907
+1366.4929 E {"dove":"82,722 46×18","ferma-ms":483,"ok":false,"prova":"ws-tocco","tasto":"Denim"}
+1368.7945 R pagina ferma dopo su dopo il tocco 200-260: 793 ms, da 48 a 0 di 907
+1368.7996 E {"catena":"PlatformGroupContainer < SCORRE","come":"dopo il tocco 200-260","da":"200,260","dopo":0,"fondo":907,"gesti":"TiraTendina=5 UIScrollViewDelayedTouchesBeganGestureRecognizer=5 UIScrollViewPanGestureRecognizer=1 UIScrollViewPanGestureRecognizer=2 _UISystemGestureGateGestureRecognizer=5","ok":true,"prima":907,"prova":"ws-fondo","sotto":"Magazzino, Supabase · magazzino","subito":48,"vista":"PlatformGroupContainer"}
+1372.0947 R pagina ferma dopo giù: 2054 ms, da 354 a 618 di 907
+1373.6424 R pagina ferma dopo giù: 583 ms, da 921 a 907 di 907
+1375.7137 E {"dove":"82,722 46×18","ferma-ms":129,"ok":true,"prova":"ws-tocco","tasto":"Denim"}
+1378.7135 R pagina ferma dopo su dopo il tocco 200-420: 549 ms, da -15 a 0 di 907
+1378.7196 E {"catena":"PlatformGroupContainer < SCORRE","come":"dopo il tocco 200-420","da":"200,420","dopo":0,"fondo":907,"gesti":"TiraTendina=5 UIScrollViewDelayedTouchesBeganGestureRecognizer=5 UIScrollViewPanGestureRecognizer=2 _UISystemGestureGateGestureRecognizer=5","ok":true,"prima":907,"prova":"ws-fondo","sotto":"niente","subito":-15,"vista":"PlatformGroupContainer"}
+1382.0291 R pagina ferma dopo giù: 2330 ms, da 324 a 545 di 907
+1383.9651 R pagina ferma dopo giù: 882 ms, da 817 a 907 di 907
+1387.9057 R pagina ferma dopo su piano: 817 ms, da 249 a 236 di 907
+1387.9129 E {"catena":"PlatformGroupContainer < SCORRE","come":"piano","da":"350,260","dopo":236,"fondo":907,"gesti":"TiraTendina=5 UIScrollViewDelayedTouchesBeganGestureRecognizer=5 UIScrollViewPanGestureRecognizer=2 _UISystemGestureGateGestureRecognizer=5","ok":true,"prima":907,"prova":"ws-fondo","sotto":"Magazzino, Supabase · magazzino","subito":249,"vista":"PlatformGroupContainer"}
+1391.1027 R pagina ferma dopo giù: 1943 ms, da 557 a 907 di 907
+1393.7266 R pagina ferma dopo su piano dal centro: 0 ms, da 601 a 601 di 907
+1393.7306 E {"catena":"PlatformGroupContainer < SCORRE","come":"piano dal centro","da":"200,420","dopo":601,"fondo":907,"gesti":"TiraTendina=5 UIScrollViewDelayedTouchesBeganGestureRecognizer=5 UIScrollViewPanGestureRecognizer=1 UIScrollViewPanGestureRecognizer=2 _UISystemGestureGateGestureRecognizer=5","ok":true,"prima":907,"prova":"ws-fondo","sotto":"niente","subito":601,"vista":"PlatformGroupContainer"}
+1395.8379 R pagina ferma dopo in cima: 1263 ms, da -79 a 0 di 907
+1399.0945 R pagina ferma dopo giù: 2280 ms, da 290 a 685 di 907
+1400.8248 R pagina ferma dopo giù: 423 ms, da 938 a 907 di 907
+1404.1869 R pagina ferma dopo su testata APP, : 1190 ms, da 79 a 0 di 907
+1404.1937 E {"catena":"PlatformGroupContainer < SCORRE","come":"testata APP, ","da":"335,228","dopo":0,"fondo":907,"gesti":"TiraTendina=5 UIScrollViewDelayedTouchesBeganGestureRecognizer=5 UIScrollViewPanGestureRecognizer=1 UIScrollViewPanGestureRecognizer=2 _UISystemGestureGateGestureRecognizer=5","ok":true,"prima":907,"prova":"ws-fondo","sotto":"APP, 1","subito":79,"vista":"PlatformGroupContainer"}
+1407.3788 R pagina ferma dopo giù: 2092 ms, da 281 a 630 di 907
+1408.3567 R pagina ferma dopo giù: 0 ms, da 907 a 907 di 907
+1411.0348 R pagina ferma dopo su testata SITI, : 498 ms, da -17 a 0 di 907
+1411.0390 E {"catena":"PlatformGroupContainer < SCORRE","come":"testata SITI, ","da":"335,332","dopo":0,"fondo":907,"gesti":"TiraTendina=5 UIScrollViewDelayedTouchesBeganGestureRecognizer=5 UIScrollViewPanGestureRecognizer=1 UIScrollViewPanGestureRecognizer=2 _UISystemGestureGateGestureRecognizer=5","ok":true,"prima":907,"prova":"ws-fondo","sotto":"SITI, 2","subito":-17,"vista":"PlatformGroupContainer"}
+1414.2183 R pagina ferma dopo giù: 2178 ms, da 339 a 714 di 907
+1416.0544 R pagina ferma dopo giù: 795 ms, da 940 a 907 di 907
+1421.1412 R pagina ferma dopo su testata AUTOMAZIONI, : 2552 ms, da 571 a 432 di 907
+1421.1467 E {"catena":"PlatformGroupContainer < SCORRE","come":"testata AUTOMAZIONI, ","da":"335,614","dopo":432,"fondo":907,"gesti":"TiraTendina=5 UIScrollViewDelayedTouchesBeganGestureRecognizer=5 UIScrollViewPanGestureRecognizer=1 UIScrollViewPanGestureRecognizer=2 _UISystemGestureGateGestureRecognizer=5","ok":true,"prima":907,"prova":"ws-fondo","sotto":"Browser","subito":571,"vista":"PlatformGroupContainer"}
+1424.1941 R pagina ferma dopo giù: 1976 ms, da 744 a 905 di 907
+1425.6655 R pagina ferma dopo giù: 405 ms, da 934 a 907 di 907
+1426.9758 R pagina ferma dopo un po' su: 88 ms, da 857 a 857 di 907
+1430.8152 R pagina ferma dopo su più su, testata APP, : 517 ms, da 10 a 0 di 907
+1430.8218 E {"catena":"PlatformGroupContainer < SCORRE","come":"più su, testata APP, ","da":"335,278","dopo":0,"fondo":907,"gesti":"TiraTendina=5 UIScrollViewDelayedTouchesBeganGestureRecognizer=5 UIScrollViewPanGestureRecognizer=2 _UISystemGestureGateGestureRecognizer=5","ok":true,"prima":857,"prova":"ws-fondo","sotto":"APP, 1","subito":10,"vista":"PlatformGroupContainer"}
+1433.9423 R pagina ferma dopo giù: 2070 ms, da 363 a 638 di 907
+1439.9449 R pagina ferma dopo giù: -1 ms, da 638 a 638 di 907
+1443.0463 R dita mai arrivate (1)
+1446.6840 R pagina ferma dopo giù: 651 ms, da 866 a 780 di 780
+1447.8683 R pagina ferma dopo un po' su: 0 ms, da 730 a 730 di 780
+1450.7437 R pagina ferma dopo su più su, testata SITI, : 518 ms, da -16 a 0 di 780
+1450.7476 E {"catena":"PlatformGroupContainer < SCORRE","come":"più su, testata SITI, ","da":"335,382","dopo":0,"fondo":780,"gesti":"TiraTendina=5 UIScrollViewDelayedTouchesBeganGestureRecognizer=5 UIScrollViewPanGestureRecognizer=2 _UISystemGestureGateGestureRecognizer=5","ok":true,"prima":730,"prova":"ws-fondo","sotto":"SITI, 2","subito":-16,"vista":"PlatformGroupContainer"}
+1452.3471 I finita workshop-fondo in 243.0 s, fotogrammi 3024
+1452.3479 I prova workshop-scorri
+1452.3501 E {"ok":true,"prova":"ws-racconto","scene":9}
+1454.4360 E {"davanti":"Workshop","errore":"-","ferma-ms":1106,"ms":2077,"ok":false,"presa":true,"prova":"ws-apre"}
+1455.4400 I isola del Workshop: senza gettone
+1455.5291 E {"frase":"crea un'app per i lotti in magazzino","ms":493,"ok":true,"prova":"ws-voce","risposta":"Ci lavoro, Sir: di solito un paio di minuti. Può fare altro, Le dico io quando è pronta."}
+1486.8387 I isola del Workshop: senza gettone
+1486.8623 E {"frase":"crea un sito col listino delle serigrafie","ms":208,"ok":true,"prova":"ws-voce","risposta":"Ci lavoro, Sir: di solito un paio di minuti. Può fare altro, Le dico io quando è pronta."}
+1520.6558 E {"alta":"(16.0, 244.0, 361.0, 64.0)","bassa":"(16.0, 422.0, 361.0, 64.0)","ok":true,"prova":"ws-scorri-righe"}
+1523.9763 E {"come":"in giù da una riga","da":"200,276","fatti":-473,"ok":true,"pan":"0 2","prima":843,"prova":"ws-colpo","velocità":500}
+1527.0775 E {"come":"in giù da sopra una riga","da":"350,232","fatti":-420,"ok":true,"pan":"0 1 2","prima":843,"prova":"ws-colpo","velocità":500}
+1528.9849 E {"come":"in su da una riga","da":"200,576","fatti":300,"ok":true,"pan":"0 1 2","prima":543,"prova":"ws-colpo","velocità":500}
+1531.7063 E {"come":"in giù da una riga","da":"200,276","fatti":-333,"ok":true,"pan":"0 1 2","prima":843,"prova":"ws-colpo","velocità":500}
+1534.6295 E {"come":"in giù da sopra una riga","da":"350,232","fatti":-322,"ok":true,"pan":"0 1 2","prima":843,"prova":"ws-colpo","velocità":500}
+1536.5967 E {"come":"in su da una riga","da":"200,576","fatti":300,"ok":true,"pan":"0 1 2","prima":543,"prova":"ws-colpo","velocità":500}
+1539.7086 E {"come":"in giù da una riga","da":"200,276","fatti":-510,"ok":true,"pan":"0 1 2","prima":843,"prova":"ws-colpo","velocità":800}
+1542.7141 E {"come":"in giù da sopra una riga","da":"350,232","fatti":-509,"ok":true,"pan":"0 1 2","prima":843,"prova":"ws-colpo","velocità":800}
+1544.5793 E {"come":"in su da una riga","da":"200,576","fatti":300,"ok":true,"pan":"0 2","prima":543,"prova":"ws-colpo","velocità":800}
+1547.7044 E {"come":"in giù da una riga","da":"200,276","fatti":-533,"ok":true,"pan":"0 1 2","prima":843,"prova":"ws-colpo","velocità":800}
+1550.7948 E {"come":"in giù da sopra una riga","da":"350,232","fatti":-571,"ok":true,"pan":"0 2","prima":843,"prova":"ws-colpo","velocità":800}
+1552.6104 E {"come":"in su da una riga","da":"200,576","fatti":300,"ok":true,"pan":"0 1 2","prima":543,"prova":"ws-colpo","velocità":800}
+1555.7870 E {"come":"in giù da una riga","da":"200,276","fatti":-643,"ok":true,"pan":"0 1 2","prima":843,"prova":"ws-colpo","velocità":1200}
+1559.0453 E {"come":"in giù da sopra una riga","da":"350,232","fatti":-639,"ok":true,"pan":"0 2","prima":843,"prova":"ws-colpo","velocità":1200}
+1560.7464 E {"come":"in su da una riga","da":"200,576","fatti":300,"ok":true,"pan":"0 1 2","prima":543,"prova":"ws-colpo","velocità":1200}
+1563.5783 E {"come":"in giù da una riga","da":"200,276","fatti":-539,"ok":true,"pan":"0 2","prima":843,"prova":"ws-colpo","velocità":1200}
+1566.8084 E {"come":"in giù da sopra una riga","da":"350,232","fatti":-813,"ok":true,"pan":"0 1 2","prima":843,"prova":"ws-colpo","velocità":1200}
+1568.3909 E {"come":"in su da una riga","da":"200,576","fatti":300,"ok":true,"pan":"0 1 2","prima":543,"prova":"ws-colpo","velocità":1200}
+1570.6048 E {"come":"in giù da una riga","da":"200,276","fatti":-843,"ok":true,"pan":"0 1 2","prima":843,"prova":"ws-colpo","velocità":1800}
+1573.8510 E {"come":"in giù da sopra una riga","da":"350,232","fatti":-815,"ok":true,"pan":"0 1 2","prima":843,"prova":"ws-colpo","velocità":1800}
+1575.4472 E {"come":"in su da una riga","da":"200,576","fatti":300,"ok":true,"pan":"0 1 2","prima":543,"prova":"ws-colpo","velocità":1800}
+1577.4293 E {"come":"in giù da una riga","da":"200,276","fatti":-843,"ok":true,"pan":"0 1 2","prima":843,"prova":"ws-colpo","velocità":1800}
+1579.7472 E {"come":"in giù da sopra una riga","da":"350,232","fatti":-843,"ok":true,"pan":"0 1 2","prima":843,"prova":"ws-colpo","velocità":1800}
+1581.4110 E {"come":"in su da una riga","da":"200,576","fatti":300,"ok":true,"pan":"0 1 2","prima":543,"prova":"ws-colpo","velocità":1800}
+1583.1450 E {"come":"in giù da una riga","da":"200,276","fatti":-843,"ok":true,"pan":"0 1 2","prima":843,"prova":"ws-colpo","velocità":2600}
+1584.8606 E {"come":"in giù da sopra una riga","da":"350,232","fatti":-843,"ok":true,"pan":"0 1 2","prima":843,"prova":"ws-colpo","velocità":2600}
+1586.3380 E {"come":"in su da una riga","da":"200,576","fatti":300,"ok":true,"pan":"0 1 2","prima":543,"prova":"ws-colpo","velocità":2600}
+1588.0967 E {"come":"in giù da una riga","da":"200,276","fatti":-843,"ok":true,"pan":"0 1 2","prima":843,"prova":"ws-colpo","velocità":2600}
+1589.8286 E {"come":"in giù da sopra una riga","da":"350,232","fatti":-843,"ok":true,"pan":"0 1 2","prima":843,"prova":"ws-colpo","velocità":2600}
+1591.2088 E {"come":"in su da una riga","da":"200,576","fatti":300,"ok":true,"pan":"0 1 2","prima":543,"prova":"ws-colpo","velocità":2600}
+1593.0410 E {"come":"in giù da una riga","da":"200,276","fatti":-843,"ok":true,"pan":"0 1 2","prima":843,"prova":"ws-colpo","velocità":4000}
+1596.4123 E {"come":"in giù da sopra una riga","da":"350,232","fatti":-783,"ok":true,"pan":"0 1 2","prima":843,"prova":"ws-colpo","velocità":4000}
+1597.8567 E {"come":"in su da una riga","da":"200,576","fatti":300,"ok":true,"pan":"0 1 2","prima":543,"prova":"ws-colpo","velocità":4000}
+1599.7297 E {"come":"in giù da una riga","da":"200,276","fatti":-843,"ok":true,"pan":"0 1 2","prima":843,"prova":"ws-colpo","velocità":4000}
+1601.3801 E {"come":"in giù da sopra una riga","da":"350,232","fatti":-843,"ok":true,"pan":"0 1 2","prima":843,"prova":"ws-colpo","velocità":4000}
+1602.7962 E {"come":"in su da una riga","da":"200,576","fatti":300,"ok":true,"pan":"0 1 2","prima":543,"prova":"ws-colpo","velocità":4000}
+1602.8143 E {"frase":"a che punto è Magazzino","ms":17,"ok":true,"prova":"ws-voce","risposta":"Magazzino è pronta, Sir: 11 prove su 11."}
+1605.7900 E {"aperto":false,"chiesto":false,"come":"corto","ok":true,"passi":8,"più a sinistra":-60,"prova":"ws-swipe","torna":16}
+1605.7924 E {"frase":"a che punto è Magazzino","ms":1,"ok":true,"prova":"ws-voce","risposta":"Magazzino è pronta, Sir: 11 prove su 11."}
+1608.2576 E {"aperto":false,"chiesto":true,"come":"lungo","ok":true,"passi":11,"più a sinistra":-99,"prova":"ws-swipe","torna":16}
+1609.0298 E {"frase":"a che punto è Magazzino","ms":3,"ok":true,"prova":"ws-voce","risposta":"Magazzino è pronta, Sir: 11 prove su 11."}
+1611.3760 E {"aperto":false,"chiesto":true,"come":"svelto","ok":true,"passi":4,"più a sinistra":-107,"prova":"ws-swipe","torna":16}
+1611.3780 E {"frase":"a che punto è Magazzino","ms":1,"ok":true,"prova":"ws-voce","risposta":"Magazzino è pronta, Sir: 11 prove su 11."}
+1615.2069 E {"aperto":false,"chiesto":true,"come":"piano","ok":true,"passi":41,"più a sinistra":-94,"prova":"ws-swipe","torna":16}
+1615.2116 E {"frase":"a che punto è Magazzino","ms":3,"ok":true,"prova":"ws-voce","risposta":"Magazzino è pronta, Sir: 11 prove su 11."}
+1617.8836 E {"aperto":false,"chiesto":true,"come":"un po' storto","ok":true,"passi":10,"più a sinistra":-99,"prova":"ws-swipe","torna":16}
+1617.8874 E {"frase":"a che punto è Magazzino","ms":2,"ok":true,"prova":"ws-voce","risposta":"Magazzino è pronta, Sir: 11 prove su 11."}
+1620.7445 E {"aperto":false,"chiesto":false,"come":"in diagonale","ok":true,"passi":0,"più a sinistra":0,"prova":"ws-swipe","torna":16}
+1620.7464 E {"frase":"a che punto è Magazzino","ms":1,"ok":true,"prova":"ws-voce","risposta":"Magazzino è pronta, Sir: 11 prove su 11."}
+1623.3918 E {"aperto":false,"chiesto":false,"come":"a destra","ok":true,"passi":0,"più a sinistra":0,"prova":"ws-swipe","torna":16}
+1623.3957 E {"frase":"a che punto è Magazzino","ms":3,"ok":true,"prova":"ws-voce","risposta":"Magazzino è pronta, Sir: 11 prove su 11."}
+1626.1055 E {"aperto":false,"chiesto":true,"come":"un'altra riga","ok":true,"passi":12,"più a sinistra":-99,"prova":"ws-swipe","torna":16}
+1628.3621 E {"ok":false,"perché":"non lo trovo","prova":"ws-tocco","tasto":"Magazzino"}
+1633.9909 E {"ok":false,"prova":"ws-tocco-riga"}
+1637.3068 E {"ok":false,"perché":"non lo trovo","prova":"ws-tocco","tasto":"Torna al Workshop"}
+1638.8696 E {"frase":"a che punto è Magazzino","ms":4,"ok":true,"prova":"ws-voce","risposta":"Magazzino è pronta, Sir: 11 prove su 11."}
+1641.7280 E {"aperto":false,"chiesto":true,"come":"dopo il tocco","ok":true,"passi":14,"più a sinistra":-99,"prova":"ws-swipe","torna":16}
+1642.2724 E {"ok":true,"prova":"ws-conferma"}
+1646.3028 E {"dove":"(7.0, 637.6666666666666, 379.0, 110.33333333333337)","lunga":1017,"ok":true,"prova":"ws-chat-c'è"}
+1649.0067 E {"come":"chat in giù","da":"200,671","fatti":-352,"ok":true,"pan":"0 1 2","prima":453,"prova":"ws-colpo","velocità":500}
+1651.7331 E {"come":"chat in su","da":"200,724","fatti":363,"ok":true,"pan":"0 1 2","prima":453,"prova":"ws-colpo","velocità":500}
+1654.4557 E {"come":"chat in giù","da":"200,671","fatti":-372,"ok":true,"pan":"0 1 2","prima":453,"prova":"ws-colpo","velocità":500}
+1657.2237 E {"come":"chat in su","da":"200,724","fatti":372,"ok":true,"pan":"0 1 2","prima":453,"prova":"ws-colpo","velocità":500}
+1659.9964 E {"come":"chat in giù","da":"200,671","fatti":-449,"ok":true,"pan":"0 1 2","prima":453,"prova":"ws-colpo","velocità":800}
+1661.9714 E {"come":"chat in su","da":"200,724","fatti":453,"ok":true,"pan":"0 1 2","prima":453,"prova":"ws-colpo","velocità":800}
+1663.9121 E {"come":"chat in giù","da":"200,671","fatti":-453,"ok":true,"pan":"0 1 2","prima":453,"prova":"ws-colpo","velocità":800}
+1665.8016 E {"come":"chat in su","da":"200,724","fatti":453,"ok":true,"pan":"0 1 2","prima":453,"prova":"ws-colpo","velocità":800}
+1666.6363 E {"come":"chat in giù","da":"200,671","fatti":0,"ok":false,"pan":"0 5","prima":453,"prova":"ws-colpo","velocità":1200}
+1667.4513 E {"come":"chat in su","da":"200,724","fatti":0,"ok":false,"pan":"0 5","prima":453,"prova":"ws-colpo","velocità":1200}
+1668.2655 E {"come":"chat in giù","da":"200,671","fatti":0,"ok":false,"pan":"0 5","prima":453,"prova":"ws-colpo","velocità":1200}
+1669.0878 E {"come":"chat in su","da":"200,724","fatti":0,"ok":false,"pan":"0 5","prima":453,"prova":"ws-colpo","velocità":1200}
+1669.8572 E {"come":"chat in giù","da":"200,671","fatti":0,"ok":false,"pan":"0 5","prima":453,"prova":"ws-colpo","velocità":1800}
+1670.6342 E {"come":"chat in su","da":"200,724","fatti":0,"ok":false,"pan":"0 5","prima":453,"prova":"ws-colpo","velocità":1800}
+1671.3815 E {"come":"chat in giù","da":"200,671","fatti":0,"ok":false,"pan":"0 5","prima":453,"prova":"ws-colpo","velocità":1800}
+1672.1431 E {"come":"chat in su","da":"200,724","fatti":0,"ok":false,"pan":"0 5","prima":453,"prova":"ws-colpo","velocità":1800}
+1672.8949 E {"come":"chat in giù","da":"200,671","fatti":0,"ok":false,"pan":"0 5","prima":453,"prova":"ws-colpo","velocità":2600}
+1673.6719 E {"come":"chat in su","da":"200,724","fatti":0,"ok":false,"pan":"0 5","prima":453,"prova":"ws-colpo","velocità":2600}
+1674.4241 E {"come":"chat in giù","da":"200,671","fatti":0,"ok":false,"pan":"0 5","prima":453,"prova":"ws-colpo","velocità":2600}
+1675.1910 E {"come":"chat in su","da":"200,724","fatti":0,"ok":false,"pan":"0 5","prima":453,"prova":"ws-colpo","velocità":2600}
+1675.8351 E {"come":"chat in giù","da":"200,671","fatti":0,"ok":false,"pan":"0 5","prima":453,"prova":"ws-colpo","velocità":4000}
+1676.5046 E {"come":"chat in su","da":"200,724","fatti":0,"ok":false,"pan":"0 5","prima":453,"prova":"ws-colpo","velocità":4000}
+1677.1719 E {"come":"chat in giù","da":"200,671","fatti":0,"ok":false,"pan":"0 5","prima":453,"prova":"ws-colpo","velocità":4000}
+1677.8213 E {"come":"chat in su","da":"200,724","fatti":0,"ok":false,"pan":"0 5","prima":453,"prova":"ws-colpo","velocità":4000}
+1677.8457 I finita workshop-scorri in 225.5 s, fotogrammi 7589
+1677.8464 I fine
