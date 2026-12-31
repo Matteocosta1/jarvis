@@ -62,3 +62,16 @@
 1924.1889 E {"frase":"crea un sito vetrina per le tele","ms":193,"ok":true,"prova":"ws-voce","risposta":"Ci lavoro, Sir: di solito un paio di minuti. Può fare altro, Le dico io quando è pronta."}
 1939.4556 E {"ferma-ms":684,"lavoro":"f","ok":false,"passi":["Capisco","Codice","Da provare"],"prova":"ws-segui","secondi":15}
 1944.3249 E {"ok":true,"passi":["Capisco","Codice","Da provare"],"presa":true,"prova":"ws-da-provare"}
+1953.1377 R dita mai arrivate (1)
+1965.8299 E {"ok":false,"perché":"non lo trovo","prova":"ws-tocco","tasto":"Prova Vetrina"}
+1998.8145 E {"ferma-ms":5533,"lavoro":"f2","ok":false,"passi":["Da provare"],"prova":"ws-segui","secondi":31}
+1998.8151 E {"ok":false,"passi":["Da provare"],"prova":"ws-provata-dopo"}
+1998.8305 E {"frase":"a che punto è Listino","ms":14,"ok":true,"prova":"ws-voce","risposta":"Listino non è finita, Sir: 8 prove su 11, non vanno «SCHERMO» e «TOCCO» e altre 1."}
+1998.8355 E {"frase":"a che punto è Magazzino","ms":3,"ok":true,"prova":"ws-voce","risposta":"Magazzino è pronta, Sir: 11 prove su 11."}
+1998.9535 I isola del Workshop: senza gettone
+1999.0192 E {"frase":"correggi Vetrina","ms":182,"ok":false,"prova":"ws-voce","risposta":"Correggo Vetrina, Sir."}
+1999.0261 E {"frase":"chiamami quando hai finito","ms":5,"ok":true,"prova":"ws-voce","risposta":"La chiamo quando è pronta, Sir."}
+2004.2995 E {"dove":"16,435 113×100","ferma-ms":179,"ok":true,"prova":"ws-tocco","tasto":"STATO"}
+2007.4953 E {"dove":"139,435 113×100","ferma-ms":162,"ok":true,"prova":"ws-tocco","tasto":"IDEE"}
+2010.4778 E {"dove":"263,435 113×100","ferma-ms":276,"ok":true,"prova":"ws-tocco","tasto":"COSTI"}
+2023.9203 R dita mai arrivate (2)
