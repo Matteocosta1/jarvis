@@ -5,3 +5,48 @@
 441.8520 E {"davanti":"Workshop","errore":"-","ferma-ms":569,"ms":2276,"ok":false,"presa":true,"prova":"ws-apre"}
 443.6622 I isola del Workshop: senza gettone
 444.0624 E {"frase":"crea un'app per i lotti in magazzino","ms":723,"ok":true,"prova":"ws-voce","risposta":"Ci lavoro, Sir: di solito un paio di minuti. Può fare altro, Le dico io quando è pronta."}
+474.8549 I isola del Workshop: senza gettone
+474.9053 E {"frase":"crea un sito col listino delle serigrafie","ms":377,"ok":true,"prova":"ws-voce","risposta":"Ci lavoro, Sir: di solito un paio di minuti. Può fare altro, Le dico io quando è pronta."}
+509.9036 R pagina ferma dopo giù: 1997 ms, da 110 a 324 di 843
+512.0172 R pagina ferma dopo giù: 1152 ms, da 639 a 843 di 843
+512.4854 R chi ascolta in 350,260: UIScrollViewDelayedTouchesBeganGestureRecognizer=0 UIScrollViewPanGestureRecognizer=0 UIScrollViewKnobLongPressGestureRecognizer=0 UIScrollViewKnobLongPressGestureRecognizer=0 UIHoverGestureRecognizer=0 _UIDragAutoScrollGestureRecognizer=0 _UIPressGestureRecognizer=0 UIKitHoverGestureRecognizer=0 _UISystemGestureGateGestureRecognizer=0 _UISystemGestureGateGestureRecognizer=0 OsservaTocchi=0 TiraTendina=0 UIPinchGestureRecognizer=0 DitaPalco=0 SpiaDita=0 UIPanGestureRecognizer=0 UIPanGestureRecognizer=0 UIPanGestureRecognizer=0 UIPanGestureRecognizer=0 UIPanGestureRecognizer=0
+516.3350 R pagina ferma dopo su fondo 350-260: 1206 ms, da 243 a 0 di 843
+516.3392 E {"catena":"RBDrawingView < _UIInheritedView < PlatformGroupContainer < SCORRE","come":"fondo 350-260","da":"350,260","dopo":0,"fondo":843,"gesti":"TiraTendina=5 UIScrollViewDelayedTouchesBeganGestureRecognizer=5 UIScrollViewPanGestureRecognizer=1 _UISystemGestureGateGestureRecognizer=5","ok":true,"prima":843,"prova":"ws-fondo","sotto":"Magazzino, Supabase · magazzino","subito":243,"vista":"_UIShapeHitTestingView"}
+517.3757 R pagina ferma dopo giù: 0 ms, da 208 a 208 di 843
+518.3348 R pagina ferma dopo giù: 0 ms, da 485 a 485 di 843
+519.2980 R pagina ferma dopo giù: 0 ms, da 693 a 693 di 843
+520.7619 R pagina ferma dopo giù: 470 ms, da 865 a 843 di 843
+523.1477 R pagina ferma dopo su fondo 350-260 bis: 822 ms, da 132 a 0 di 843
+523.1483 E {"catena":"RBDrawingView < _UIInheritedView < PlatformGroupContainer < SCORRE","come":"fondo 350-260 bis","da":"350,260","dopo":0,"fondo":843,"gesti":"TiraTendina=5 UIScrollViewDelayedTouchesBeganGestureRecognizer=5 UIScrollViewPanGestureRecognizer=1 UIScrollViewPanGestureRecognizer=2 _UISystemGestureGateGestureRecognizer=5","ok":true,"prima":843,"prova":"ws-fondo","sotto":"Magazzino, Supabase · magazzino","subito":132,"vista":"_UIShapeHitTestingView"}
+526.2871 R pagina ferma dopo giù: 2108 ms, da 341 a 691 di 843
+527.8387 R pagina ferma dopo giù: 556 ms, da 879 a 843 di 843
+532.4116 R pagina ferma dopo su fondo 200-260: 0 ms, da 0 a 0 di 843
+532.4170 E {"catena":"RBDrawingView < _UIInheritedView < PlatformGroupContainer < SCORRE","come":"fondo 200-260","da":"200,260","dopo":0,"fondo":843,"gesti":"TiraTendina=5 UIScrollViewDelayedTouchesBeganGestureRecognizer=5 UIScrollViewPanGestureRecognizer=1 UIScrollViewPanGestureRecognizer=2 _UISystemGestureGateGestureRecognizer=5","ok":true,"prima":843,"prova":"ws-fondo","sotto":"Magazzino, Supabase · magazzino","subito":0,"vista":"_UIShapeHitTestingView"}
+535.4755 R pagina ferma dopo giù: 1959 ms, da 281 a 520 di 843
+537.3539 R pagina ferma dopo giù: 822 ms, da 838 a 843 di 843
+541.1232 R pagina ferma dopo su fondo 200-420: 520 ms, da -7 a 0 di 843
+541.1246 E {"catena":"PlatformGroupContainer < SCORRE","come":"fondo 200-420","da":"200,420","dopo":0,"fondo":843,"gesti":"TiraTendina=5 UIScrollViewDelayedTouchesBeganGestureRecognizer=5 UIScrollViewPanGestureRecognizer=1 UIScrollViewPanGestureRecognizer=2 _UISystemGestureGateGestureRecognizer=5","ok":true,"prima":843,"prova":"ws-fondo","sotto":"niente","subito":-7,"vista":"PlatformGroupContainer"}
+544.1616 R pagina ferma dopo giù: 2037 ms, da 363 a 642 di 843
+545.6570 R pagina ferma dopo giù: 527 ms, da 871 a 843 di 843
+549.3173 R pagina ferma dopo su fondo 60-600: 1829 ms, da 366 a 209 di 843
+549.3185 E {"catena":"_UIGraphicsView < PlatformGroupContainer < SCORRE","come":"fondo 60-600","da":"60,600","dopo":209,"fondo":843,"gesti":"TiraTendina=5 UIScrollViewDelayedTouchesBeganGestureRecognizer=5 UIScrollViewPanGestureRecognizer=1 UIScrollViewPanGestureRecognizer=2 _UISystemGestureGateGestureRecognizer=5","ok":true,"prima":843,"prova":"ws-fondo","sotto":"","subito":366,"vista":"PlatformGroupContainer"}
+551.3232 R pagina ferma dopo giù: 928 ms, da 653 a 843 di 843
+553.6439 R pagina ferma dopo su fondo 350-300: 678 ms, da 15 a 0 di 843
+553.6454 E {"catena":"RBDrawingView < _UIInheritedView < PlatformGroupContainer < SCORRE","come":"fondo 350-300","da":"350,300","dopo":0,"fondo":843,"gesti":"TiraTendina=5 UIScrollViewDelayedTouchesBeganGestureRecognizer=5 UIScrollViewPanGestureRecognizer=1 UIScrollViewPanGestureRecognizer=2 _UISystemGestureGateGestureRecognizer=5","ok":true,"prima":843,"prova":"ws-fondo","sotto":"Magazzino, Supabase · magazzino","subito":15,"vista":"_UIShapeHitTestingView"}
+556.4680 R pagina ferma dopo giù: 1837 ms, da 358 a 520 di 843
+558.0094 R pagina ferma dopo giù: 555 ms, da 872 a 843 di 843
+560.6082 R pagina ferma dopo su fondo 350-235: 585 ms, da -10 a 0 di 843
+560.6093 E {"catena":"RBDrawingView < _UIInheritedView < PlatformGroupContainer < SCORRE","come":"fondo 350-235","da":"350,235","dopo":0,"fondo":843,"gesti":"TiraTendina=5 UIScrollViewDelayedTouchesBeganGestureRecognizer=5 UIScrollViewPanGestureRecognizer=1 UIScrollViewPanGestureRecognizer=2 _UISystemGestureGateGestureRecognizer=5","ok":true,"prima":843,"prova":"ws-fondo","sotto":"niente","subito":-10,"vista":"PlatformGroupContainer"}
+563.7387 R pagina ferma dopo giù: 2098 ms, da 340 a 622 di 843
+565.1760 R pagina ferma dopo giù: 466 ms, da 871 a 843 di 843
+567.5088 R pagina ferma dopo su fondo 200-150: 440 ms, da -23 a 0 di 843
+567.5093 E {"catena":"RBDrawingView < _UIInheritedView < PlatformGroupContainer < SCORRE","come":"fondo 200-150","da":"200,150","dopo":0,"fondo":843,"gesti":"TiraTendina=5 UIScrollViewDelayedTouchesBeganGestureRecognizer=5 UIScrollViewPanGestureRecognizer=1 UIScrollViewPanGestureRecognizer=2 _UISystemGestureGateGestureRecognizer=5","ok":true,"prima":843,"prova":"ws-fondo","sotto":"niente","subito":-23,"vista":"_UIGraphicsView"}
+570.4047 R pagina ferma dopo giù: 1873 ms, da 367 a 569 di 843
+571.4162 R pagina ferma dopo giù: 0 ms, da 835 a 835 di 843
+572.9456 R pagina ferma dopo giù: 532 ms, da 893 a 843 di 843
+574.2863 E {"dove":"82,722 46×18","ferma-ms":249,"ok":true,"prova":"ws-tocco","tasto":"Denim"}
+576.3485 R pagina ferma dopo su dopo il tocco 350-260: 345 ms, da -8 a 0 di 907
+576.3493 E {"catena":"RBDrawingView < _UIInheritedView < PlatformGroupContainer < SCORRE","come":"dopo il tocco 350-260","da":"350,260","dopo":0,"fondo":907,"gesti":"TiraTendina=5 UIScrollViewDelayedTouchesBeganGestureRecognizer=5 UIScrollViewPanGestureRecognizer=1 UIScrollViewPanGestureRecognizer=2 _UISystemGestureGateGestureRecognizer=5","ok":true,"prima":843,"prova":"ws-fondo","sotto":"niente","subito":-8,"vista":"_UIGraphicsView"}
+577.3631 R pagina ferma dopo giù: 0 ms, da 262 a 262 di 907
+579.8622 R pagina ferma dopo giù: 1530 ms, da 636 a 907 di 907
+581.2540 E {"dove":"82,722 46×18","ferma-ms":74,"ok":true,"prova":"ws-tocco","tasto":"Denim"}
