@@ -5,6 +5,7 @@ import Foundation
 import QuartzCore
 import SwiftUI
 import UIKit
+import WebKit
 
 // MARK: - IL BANCO DEL TOCCO · IL WORKSHOP CHE SI PROVA DA SOLO (30 dic 2026; solo ramo claude/tocco-dopo)
 // Le risposte sono quelle vere di jarvis-app (RaccontoWorkshop.swift, scritte da tools/tocco/workshop/racconta.mjs), coi loro tempi: al posto della rete
@@ -376,6 +377,7 @@ extension RegistaTocco {
         case "isola": await wsIsola(); return
         case "fondo": await wsFondo(); return
         case "scorri": await wsScorri(); return
+        case "nera": await wsNera(); return
         default: break
         }
 
@@ -904,6 +906,84 @@ extension RegistaTocco {
             }
         } else { esito("ws-chat-c'è", ["ok": false]) }
         g.jarvis.messaggi = []
+    }
+
+    /// 31 dic: su iOS 27 un progetto aperto già sul foglio PROVE ha la pagina nera finché il foglio non si chiude (su iOS 18.6 no). Cosa ne sa WebKit, e cosa la
+    /// sveglia.
+    private func wsNera() async {
+        guard let w = FasciaAlta.finestra else { return }
+        func cerca(_ v: UIView) -> WKWebView? {
+            if let q = v as? WKWebView { return q }
+            for x in v.subviews.reversed() { if let q = cerca(x) { return q } }
+            return nil
+        }
+        func stato(_ nome: String) async {
+            await foto("nera-" + nome)
+            guard let q = cerca(w) else { esito("ws-nera", ["ok": false, "come": nome, "perché": "niente pagina"]); return }
+            let detto = try? await q.evaluateJavaScript("[document.readyState, document.visibilityState, document.hasFocus(), document.body ? document.body.innerText.length : -1, innerWidth, innerHeight].join(' ')")
+            let js: String = (detto as? String) ?? "-"
+            esito("ws-nera", ["ok": true, "come": nome, "js": js, "carica": q.isLoading, "dove": "\(q.convert(q.bounds, to: nil))", "nascosta": q.isHidden, "finestra": q.window != nil, "lunga": Int(q.scrollView.contentSize.height)])
+        }
+        func torna() async {
+            _ = await premi("Torna al Workshop", "nera-torna")
+            _ = await attendi(4) { AppAperta.torna == nil }
+            await dormi(1)
+        }
+        await dico("crea un sito col listino delle serigrafie", "Ci lavoro, Sir")
+        _ = await attendi(60) { self.progetto("listino")?.alLavoro == false }
+        await dormi(1.5)
+        await inCima()
+        for giro in 1...2 where !robotMuto {
+            // già sul foglio, dal tasto PROVE del riquadro
+            _ = await premi("PROVE", scorri: true, "nera-prove")
+            _ = await attendi(5) { AppAperta.torna != nil }
+            await dormi(2)
+            await stato("\(giro)a-foglio-2s")
+            await dormi(4)
+            await stato("\(giro)b-foglio-7s")
+            if giro == 2, let q = cerca(w) {
+                q.setNeedsLayout()
+                q.layoutIfNeeded()
+                await dormi(1.2)
+                await stato("2c-dopo-layout")
+                q.isHidden = true
+                await dormi(0.1)
+                q.isHidden = false
+                await dormi(1.2)
+                await stato("2d-dopo-nascosta")
+            }
+            await dormi(3)
+            await stato("\(giro)e-foglio-fine")
+            await tocco(CGPoint(x: 196, y: 130))
+            await dormi(0.5)
+            await stato("\(giro)f-chiuso")
+            await dormi(1.5)
+            await stato("\(giro)g-chiuso-2s")
+            await torna()
+            // aperto dalla riga, e il foglio subito dopo
+            await inCima()
+            _ = await premi("Listino", scorri: true, "nera-riga")
+            _ = await attendi(5) { AppAperta.torna != nil }
+            await dormi(giro == 1 ? 2.5 : 0.35)
+            if giro == 1 { await stato("1h-riga") }
+            _ = await premi("Prove", "nera-dock")
+            await dormi(1.5)
+            await stato("\(giro)i-riga-foglio")
+            await dormi(4)
+            await stato("\(giro)l-riga-foglio-6s")
+            await tocco(CGPoint(x: 196, y: 130))
+            await dormi(0.6)
+            await torna()
+            await inCima()
+            guard giro == 1 else { break }
+            // una correzione: finita, il riquadro ha di nuovo il tasto PROVE
+            await dico("correggi Listino", "Correggo")
+            _ = await attendi(8) { self.progetto("listino")?.lavora != nil }
+            _ = await attendi(40) { self.progetto("listino")?.lavora == nil }
+            await dormi(1.8)
+            await inCima()
+        }
+        await chiudiWorkshop()
     }
 
     /// Aperta e chiusa di corsa, mentre lavora e da ferma: mai un secondo ferma, niente lasciato in giro.
