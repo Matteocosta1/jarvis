@@ -1,40 +1,40 @@
-777.8964 F 59
-778.0124 F 54
-778.1172 F 63
-778.2453 F 60
-778.3370 F 69
-778.4806 F 100
-778.5897 F 54
-778.7268 F 70
-778.8945 F 93
-779.0073 F 53
-779.1026 F 68
-779.2472 F 62
-779.3506 F 46
-779.4010 F 50
-779.5041 F 52
-779.5726 F 68
-779.6575 F 56
-779.7350 F 51
-779.7597 E {"ferma-ms":123,"lavoro":"f2","ok":false,"passi":["Da provare"],"prova":"ws-segui","secondi":30}
-779.7605 E {"ok":false,"passi":["Da provare"],"prova":"ws-provata-dopo"}
-779.8402 G fascia -1 riceve? accesa true spenta false rett (359.8500000000001, 119.16666666666666, 38.0, 105.18465914023201) dito (370.0, 260.0) dentro false foglio false stato 0
-779.8406 G fascia 1 riceve? accesa false spenta false rett (0.0, 0.0, 0.0, 0.0) dito (370.0, 260.0) dentro false foglio false stato 0
-779.8107 T giu 370.0 260.0 arrivato 779.8431
-779.8596 F 72
-780.0260 F 107
-780.0607 T su 370.0 700.0 arrivato 780.0684
-780.0684 M 8
-780.1302 F 60
-780.2812 F 110
-780.3913 F 80
-780.4878 F 69
-780.6172 F 100
-780.6484 G fascia -1 riceve? accesa true spenta false rett (359.8500000000001, 119.16666666666666, 38.0, 105.18465914023201) dito (370.0, 260.0) dentro false foglio false stato 0
-780.6485 G fascia 1 riceve? accesa false spenta false rett (0.0, 0.0, 0.0, 0.0) dito (370.0, 260.0) dentro false foglio false stato 0
-780.6424 T giu 370.0 260.0 arrivato 780.6488
-780.7856 F 134
-780.8534 F 68
-780.8924 T su 370.0 700.0 arrivato 780.9449
-780.9449 M 7
-780.9462 F 62
+858.7191 F 79
+858.7908 F 52
+858.8742 E {"chieste":"[[\"accesa\": 1, \"azione\": ch_voce, \"voce\": workshop]]","ok":false,"prova":"ws-avvisi-server"}
+858.8764 F 59
+858.9855 F 109
+859.1054 F 51
+859.1674 F 62
+859.3505 F 183
+859.4963 F 49
+859.5885 F 70
+859.6457 G fascia -1 riceve? accesa true spenta false rett (359.8500000000001, 119.16666666666666, 38.0, 105.18465914023201) dito (370.0, 640.0) dentro false foglio false stato 0
+859.6459 G fascia 1 riceve? accesa false spenta false rett (0.0, 0.0, 0.0, 0.0) dito (370.0, 640.0) dentro false foglio false stato 0
+859.6191 T giu 370.0 640.0 arrivato 859.6481
+859.6640 F 45
+859.9006 F 67
+860.1839 F 97
+860.2839 F 66
+860.3858 T su 370.0 400.0 arrivato 860.4034
+860.4035 M 17
+860.4173 F 50
+860.4679 F 51
+860.8343 F 50
+860.9839 F 48
+861.3029 F 169
+861.3865 F 52
+861.4609 F 57
+861.6005 F 140
+861.7398 F 56
+861.8400 F 71
+861.8714 G fascia -1 riceve? accesa true spenta false rett (359.8500000000001, 119.16666666666666, 38.0, 105.18465914023201) dito (370.0, 640.0) dentro false foglio false stato 0
+861.8714 G fascia 1 riceve? accesa false spenta false rett (0.0, 0.0, 0.0, 0.0) dito (370.0, 640.0) dentro false foglio false stato 0
+861.8653 T giu 370.0 640.0 arrivato 861.8721
+862.2863 F 69
+862.3510 F 49
+862.5511 F 61
+862.6320 T su 370.0 400.0 arrivato 862.6428
+862.6428 M 17
+862.6506 F 48
+862.8173 F 48
+863.0505 F 65

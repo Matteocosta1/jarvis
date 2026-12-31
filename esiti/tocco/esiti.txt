@@ -67,3 +67,23 @@
 748.3845 E {"dove":"303,599 62×22","ferma-ms":87,"ok":true,"prova":"ws-tocco","tasto":"Prova Vetrina"}
 779.7597 E {"ferma-ms":123,"lavoro":"f2","ok":false,"passi":["Da provare"],"prova":"ws-segui","secondi":30}
 779.7605 E {"ok":false,"passi":["Da provare"],"prova":"ws-provata-dopo"}
+784.6874 E {"dove":"30,649 72×34","ferma-ms":167,"ok":true,"prova":"ws-tocco","tasto":"APRI"}
+787.7533 E {"dove":"134,756 59×52","ferma-ms":729,"ok":false,"prova":"ws-tocco","tasto":"Prove"}
+789.5872 E {"ok":false,"prova":"ws-manca"}
+792.4132 E {"ok":false,"perché":"non lo trovo","prova":"ws-tocco","tasto":"METTI"}
+795.0281 E {"ok":false,"prova":"ws-metti","scritto":"-"}
+798.0304 E {"ok":false,"perché":"non lo trovo","prova":"ws-tocco","tasto":"Annulla"}
+800.7180 E {"dove":"305,59 76×44","ferma-ms":102,"ok":true,"prova":"ws-tocco","tasto":"Torna al Workshop"}
+801.6175 E {"frase":"a che punto è Listino","ms":5,"ok":true,"prova":"ws-voce","risposta":"Listino non è finita, Sir: 8 prove su 11, non vanno «SCHERMO», «TOCCO» e «Somma due lotti»."}
+801.6205 E {"frase":"a che punto è Magazzino","ms":2,"ok":true,"prova":"ws-voce","risposta":"Magazzino è pronta, Sir: 11 prove su 11."}
+801.7432 I isola del Workshop: senza gettone
+801.7791 E {"frase":"correggi Vetrina","ms":158,"ok":false,"prova":"ws-voce","risposta":"Correggo Vetrina, Sir."}
+801.7861 E {"frase":"chiamami quando hai finito","ms":5,"ok":true,"prova":"ws-voce","risposta":"La chiamo quando è pronta, Sir."}
+807.0599 E {"dove":"16,435 113×100","ferma-ms":258,"ok":true,"prova":"ws-tocco","tasto":"STATO"}
+810.4994 E {"dove":"139,435 113×100","ferma-ms":145,"ok":true,"prova":"ws-tocco","tasto":"IDEE"}
+814.4670 E {"dove":"263,435 113×100","ferma-ms":73,"ok":true,"prova":"ws-tocco","tasto":"COSTI"}
+835.0907 E {"ok":false,"perché":"non lo trovo","prova":"ws-tocco","tasto":"Chiamata a lavoro finito, accesa"}
+837.6148 E {"leva":"Chiamata a lavoro finito, accesa","ok":false,"prova":"ws-avvisi"}
+856.5295 E {"ok":false,"perché":"non lo trovo","prova":"ws-tocco","tasto":"Notifiche del Workshop, accese"}
+858.5064 E {"leva":"Notifiche del Workshop, accese","ok":false,"prova":"ws-avvisi"}
+858.8742 E {"chieste":"[[\"accesa\": 1, \"azione\": ch_voce, \"voce\": workshop]]","ok":false,"prova":"ws-avvisi-server"}
