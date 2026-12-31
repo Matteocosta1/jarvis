@@ -1,40 +1,40 @@
-438.7267 F 149
-438.8196 F 61
-438.9673 F 122
-439.0131 F 46
-439.1597 F 107
-439.2256 F 66
-439.3627 F 65
-439.5176 F 112
-439.5760 F 58
-439.7198 F 144
-439.7845 F 65
-439.9956 F 110
-440.2352 F 217
-440.4134 F 146
-440.7061 F 256
-440.8588 F 125
-441.0560 F 162
-441.1781 F 122
-441.3037 F 85
-441.4118 F 78
-441.5749 F 123
-441.7204 F 109
-441.8375 F 74
-441.9575 F 120
-442.0510 F 66
-442.2220 F 138
-442.3441 F 91
-442.5119 F 128
-442.6506 F 115
-442.8005 F 125
-442.9114 F 87
-443.0682 F 157
-443.2199 F 134
-443.3505 F 100
-443.5059 F 138
-443.8107 F 269
-443.9778 F 167
-444.2172 F 239
-444.6672 F 432
-444.6672 B 306 libsystem_kernel.dylib`__psynch_cvwait < libsystem_pthread.dylib`_pthread_cond_wait < libc++.1.dylib`_ZNSt3__118condition_variable4waitERNS_11unique_lockINS_5mutexEEE < RenderBox`_ZN2RB13ImageProvider10wait_phaseENS0_5PhaseE < RenderBox`_ZN2RB13ImageProvider20copy_image_block_setEP15CGImageProviderRK6CGRectRK6CGSizePK14__CFDictionary < CoreGraphics`imageProvider_retain_data < CoreGraphics`CGDataProviderRetainData < CoreGraphics`CGAccessSessionCreate < CoreGraphics`CGDataProviderCopyData < CoreGraphics`CGImageGetDataProviderInternal < CoreGraphics`img_image < CoreGraphics`CGSImageDataLock < CoreGraphics`ripc_AcquireRIPImageData < CoreGraphics`ripc_DrawImage < CoreGraphics`CGContextDrawImageWithOptions < CoreGraphics`CGContextDrawImage < Untitled Project.debug.dylib`$s16Untitled_Project10AccensioneO5pezzi_5iconaSayAC5PezzoVGSS_xt7SwiftUI4ViewRzlFZySwXEfU_ < Untitled Project.debug.dylib`$s16Untitled_Project10AccensioneO5pezzi_5iconaSayAC5PezzoVGSS_xt7SwiftUI4ViewRzlFZySwXEfU_TA < libswiftCore.dylib`$sSa22withUnsafeMutableBytesyqd__qd__SwKXEKlF < Untitled Project.debug.dylib`$s16Untitled_Project10AccensioneO5pezzi_5iconaSayAC5PezzoVGSS_xt7SwiftUI4ViewRzlFZ < Untitled Project.debug.dylib`$s16Untitled_Project14OlogrammaRuotaV4bodyQrvgyyYacfU2_TY4_ < libswift_Concurrency.dylib`_ZN5swift34runJobInEstablishedExecutorContextEPNS_3JobE < libswift_Concurrency.dylib`_ZL17swift_job_runImplPN5swift3JobENS_17SerialExecutorRefE < libdispatch.dylib`_dispatch_main_queue_drain < libdispatch.dylib`_dispatch_main_queue_callback_4CF < CoreFoundation`__CFRUNLOOP_IS_SERVICING_THE_MAIN_DISPATCH_QUEUE__ < CoreFoundation`__CFRunLoopRun < CoreFoundation`CFRunLoopRunSpecific < GraphicsServices`GSEventRunModal < UIKitCore`-[UIApplication _run] < UIKitCore`UIApplicationMain < SwiftUI`$s7SwiftUI17KitRendererCommon33_ACC2C5639A7D76F611E170E831FCA491LLys5NeverOyXlXpFAESpySpys4Int8VGSgGXEfU_ < SwiftUI`$s7SwiftUI6runAppys5NeverOxAA0D0RzlF < SwiftUI`$s7SwiftUI3AppPAAE4mainyyFZ < Untitled Project.debug.dylib`$s16Untitled_Project9JarvisAppV5$mainyyFZ < Untitled Project.debug.dylib`__debug_main_executable_dylib_entry_point < 0x102cf13d4 < 0x102a8ab98
+545.5363 F 49
+545.6131 F 77
+545.6539 R pagina ferma dopo giù: 2071 ms, da 307 a 604 di 843
+545.6929 G fascia -1 riceve? accesa true spenta false rett (359.8500000000001, 119.16666666666666, 38.0, 105.18465914023201) dito (200.0, 640.0) dentro false foglio false stato 0
+545.6930 G fascia 1 riceve? accesa false spenta false rett (0.0, 0.0, 0.0, 0.0) dito (200.0, 640.0) dentro false foglio false stato 0
+545.6858 T giu 200.0 640.0 arrivato 545.6957
+545.7530 F 52
+545.9023 F 99
+545.9523 F 50
+546.0339 F 82
+546.1182 F 84
+546.2349 T su 200.0 340.0 arrivato 546.2461
+546.2462 M 10
+546.2506 F 133
+546.4128 F 119
+546.6054 F 88
+546.6947 F 59
+546.8057 F 75
+546.9371 F 94
+546.9839 F 47
+547.0516 F 68
+547.1946 R pagina ferma dopo giù: 498 ms, da 868 a 843 di 843
+547.1963 F 116
+547.3006 F 104
+547.4591 F 115
+547.8026 F 343
+547.8530 F 50
+547.8530 B 323 CoreFoundation`___CFBasicHashFindBucket_Linear < CoreFoundation`CFDictionaryGetValue < CoreFoundation`CFDictionaryGetValue < CoreFoundation`_appendObject < CoreFoundation`__CFBinaryPlistWriteOrPresize < CoreFoundation`CFPropertyListWrite < CoreFoundation`CFPropertyListCreateData < Foundation`+[NSPropertyListSerialization dataWithPropertyList:format:options:error:] < AXRuntime`AXSerializeCFType3 < AXRuntime`AXSerializeWrapper < AXRuntime`_AXXMIGCopyParameterizedAttributeValue < AXRuntime`_XCopyParameterizedAttributeValue < AXRuntime`mshMIGPerform < CoreFoundation`__CFRUNLOOP_IS_CALLING_OUT_TO_A_SOURCE1_PERFORM_FUNCTION__ < CoreFoundation`__CFRunLoopDoSource1 < CoreFoundation`__CFRunLoopRun < CoreFoundation`CFRunLoopRunSpecific < GraphicsServices`GSEventRunModal < UIKitCore`-[UIApplication _run] < UIKitCore`UIApplicationMain < SwiftUI`$s7SwiftUI17KitRendererCommon33_ACC2C5639A7D76F611E170E831FCA491LLys5NeverOyXlXpFAESpySpys4Int8VGSgGXEfU_ < SwiftUI`$s7SwiftUI6runAppys5NeverOxAA0D0RzlF < SwiftUI`$s7SwiftUI3AppPAAE4mainyyFZ < Untitled Project.debug.dylib`$s16Untitled_Project9JarvisAppV5$mainyyFZ < Untitled Project.debug.dylib`__debug_main_executable_dylib_entry_point < 0x102cf13d4 < 0x102a8ab98
+548.0173 F 71
+548.2506 F 189
+548.2874 G fascia -1 riceve? accesa true spenta false rett (359.8500000000001, 119.16666666666666, 38.0, 105.18465914023201) dito (350.0, 235.0) dentro false foglio false stato 0
+548.2878 G fascia 1 riceve? accesa false spenta false rett (0.0, 0.0, 0.0, 0.0) dito (350.0, 235.0) dentro false foglio false stato 0
+548.2526 T giu 350.0 235.0 arrivato 548.2927
+548.3016 F 51
+548.4174 F 78
+548.5006 F 83
+548.5026 T su 350.0 675.0 arrivato 548.5252
+548.5252 M 5
+548.5875 F 54
+548.6957 F 84
