@@ -395,7 +395,7 @@ const STRUMENTI_SERVER: any[] = [
     input_schema: { type: "object", properties: { giorni: { type: "number", description: "7-180, default 30" } } } },
   { name: "prodotto_scansiona", description: "Scheda di un prodotto alimentare dal codice a barre (EAN), con i dati aperti di Open Food Facts: nome, marca, voto 0-100 calcolato da JARVIS (eccellente/buono/mediocre/scarso), Nutri-Score, NOVA, additivi con il loro rischio, nutrienti per 100 g, ingredienti, allergeni.",
     input_schema: { type: "object", properties: { codice: { type: "string", description: "il numero del codice a barre" } }, required: ["codice"] } },
-  { name: "costi", description: "Quanto è costato JARVIS in un periodo: il cervello (Claude, per modello, in dollari stimati dai token) e la voce (caratteri letti con ElevenLabs). Per «stamattina», «ieri», «da lunedì», «questo mese»… calcola tu «da» e «a» in ISO 8601 con fuso di Roma partendo dall'ora attuale. Fissi: Supabase Pro 25 $/mese, Apple Developer 99 €/anno. Dà sempre anche lo SVILUPPO del mese (la scheda Costi › SVILUPPO): minuti GitHub che GitHub mette in conto sui 2.000 inclusi (repository pubblico = gratis; privato: Mac ×10; rinnovo il 1° del mese), quanti controlli, verdi, rossi, annullati, e le ultime spese di sviluppo (controlli Compila, pubblicazioni del cervello come «Cervello v191» col loro costo). Usalo per «quanti minuti ho usato/sprecato», «quanti controlli», «quando si rinnova», «parlami di GitHub» nei costi, «quanto è costato il cervello v…» (con «da» = inizio del mese).",
+  { name: "costi", description: "Quanto è costato JARVIS in un periodo: il cervello (Claude, per modello, in dollari stimati dai token) e la voce (caratteri letti con ElevenLabs). Per «stamattina», «ieri», «da lunedì», «questo mese»… calcola tu «da» e «a» in ISO 8601 con fuso di Roma partendo dall'ora attuale. Fissi: Supabase Pro 25 $/mese, Apple Developer 99 €/anno. Dà sempre anche lo SVILUPPO del mese (la scheda Costi › SVILUPPO): minuti di Mac usati su GitHub e quanti ne restano dei 193 inclusi (12 $ al mese; repository pubblico = gratis; rinnovo il 1° del mese), quanti controlli, verdi, rossi, annullati, e le ultime spese di sviluppo (controlli Compila, pubblicazioni del cervello come «Cervello v191» col loro costo). Usalo per «quanti minuti ho usato/sprecato», «quanti controlli», «quando si rinnova», «parlami di GitHub» nei costi, «quanto è costato il cervello v…» (con «da» = inizio del mese).",
     input_schema: { type: "object", properties: { da: { type: "string", description: "inizio del periodo, ISO 8601 (es. 2026-10-19T06:00:00+02:00)" }, a: { type: "string", description: "fine del periodo, ISO 8601; se manca, adesso" } }, required: ["da"] } },
   { name: "credito", description: "Il credito delle API di Anthropic che fa funzionare JARVIS (stima dai token consumati, in dollari). azione stato: quanto resta. azione ricarica: il signore ha appena ricaricato «importo» dollari (si somma al residuo). azione saldo: il signore legge dalla Console il saldo esatto «importo» (riparte da lì). azione mensile: il credito incluso nel piano, «importo» dollari al mese che si rinnovano il «giorno» del mese (ogni mese il conto riparte da lì).",
     input_schema: { type: "object", properties: { azione: { type: "string", enum: ["stato", "ricarica", "saldo", "mensile"] }, importo: { type: "number" }, giorno: { type: "integer", description: "solo per mensile: il giorno del mese in cui si rinnova (1-31)" } }, required: ["azione"] } },
@@ -3006,7 +3006,7 @@ async function immaginiLibere(query: string, quante: number) {
 }
 
 // ───────────────────────── SISTEMI: GitHub, Supabase, Archivio ─────────────────────────
-// Segreti: GITHUB_TOKEN (fine-grained: Contents rw, Issues rw, Pull requests r, Metadata r), JARVIS_SUPABASE_TOKEN (token personale, per log e funzioni).
+// Segreti: GITHUB_TOKEN (fine-grained: Contents rw, Issues rw, Pull requests r, Metadata r; dal 28 dic Actions r e Plan r), JARVIS_SUPABASE_TOKEN (token personale, per log e funzioni).
 // L'Archivio usa Supabase Storage (bucket «archivio») più la tabella jarvis_archivio come indice ricercabile.
 
 const GITHUB = Deno.env.get("GITHUB_TOKEN") || "";
@@ -3296,6 +3296,7 @@ async function ultimoControllo(fullName: string, filtro: string) {
 const statoControllo = (c: any) => c.status !== "completed" ? "in corso" : c.conclusion === "success" ? "verde" : c.conclusion === "failure" ? "rosso"
   : c.conclusion === "cancelled" ? "annullato" : String(c.conclusion ?? "sconosciuto");
 /// 2B: com'è andato il controllo; se è rosso, gli errori e i warning che il controllo scrive come annotazioni (al massimo 10 + 10).
+/// 28 dic: un giro mai partito (GitHub senza Mac, o minuti finiti) non è un rosso (maiPartito, nella parte SVILUPPO).
 async function githubControllo(i: Record<string, any>) {
   const r = await ghRepo(i.repo);
   let commit = String(i.commit ?? "").trim();
@@ -3315,8 +3316,8 @@ async function githubControllo(i: Record<string, any>) {
   if (stato === "in corso") out.nota = "in tutto dura circa 12-15 minuti";
   if (stato === "rosso") {
     try {
-      const j: any = await ghLeggi(`/repos/${r.full_name}/actions/runs/${c.id}/jobs`);
-      const lavoro = (j?.jobs ?? [])[0];
+      const lavori = await lavoriDi(r.full_name, c.id), fermo = maiPartito(lavori), lavoro = lavori[0];
+      if (fermo) return { ...out, stato: "non partito", minuti: 0, nota: `${fermo}: il codice non c'entra` };
       out.passi_rossi = ((lavoro?.steps ?? []) as any[]).filter((p) => p.conclusion === "failure").map((p) => p.name);
       const a: any[] = lavoro ? ((await ghLeggi(`/repos/${r.full_name}/check-runs/${lavoro.id}/annotations?per_page=50`)) ?? []) : [];
       const veri = a.filter((x) => x.path && x.path !== ".github" && (x.annotation_level === "failure" || x.annotation_level === "warning"));
@@ -3367,7 +3368,8 @@ async function githubPorta(i: Record<string, any>, turno: Turno) {
   if (!sha) return { errore: `non leggo l'ultimo commit di ${ramo}` };
   const ctl = await ultimoControllo(r.full_name, `head_sha=${sha}`);
   if (!ctl) return { errore: `l'ultimo commit di ${ramo} non ha il controllo di compilazione: rifai l'ultima scrittura del codice con controlla=true` };
-  const st = statoControllo(ctl);
+  const st = statoControllo(ctl), fermo = st === "rosso" ? maiPartito(await lavoriDi(r.full_name, ctl.id).catch(() => [])) : "";
+  if (fermo) return { errore: `il controllo dell'ultimo commit di ${ramo} non è partito, ${fermo}: va rilanciato, lo porto solo verde` };
   if (st !== "verde") return { errore: st === "in corso" ? `il controllo di ${ramo} è ancora in corso: lo porto quando è verde` : `il controllo dell'ultimo commit di ${ramo} è ${st}: lo porto solo verde` };
   const suBase = await ultimoControllo(r.full_name, `branch=${encodeURIComponent(base)}`);
   if (suBase && suBase.status !== "completed") return { errore: `su ${base} c'è un controllo in corso: portarlo adesso lo annullerebbe. Riprova quando finisce` };
@@ -3867,14 +3869,18 @@ async function consumi() {
 }
 
 // ───────── SVILUPPO (30 nov, il signore: «creiamola con massima competenza»): la scheda Costi › SVILUPPO e le domande a voce ─────────
-// Minuti GitHub del mese come li conta GitHub (30 nov, il signore: «aggiornamento in reale», «controlla bene»): repository pubblico =
-// i controlli non consumano minuti (verificato: billable {}); privato = minuti fatturati di ogni controllo (endpoint timing: Mac ×10,
-// Windows ×2, Linux ×1, ogni job arrotondato al minuto intero) sui 2.000 inclusi del piano GitHub, che si rinnovano il 1° del mese.
+// Minuti GitHub del mese (30 nov, il signore: «aggiornamento in reale», «controlla bene»; 28 dic: «i costi che si aggiornano in minuti»).
+// Da pubblico i controlli sono gratis; da privato si pagano, e il piano gratuito ne regala 12 $ al mese a TUTTI i repository privati
+// dell'account insieme: qui sono minuti di Mac (0,062 $ l'uno), cioè 193. Il repository di JARVIS si conta controllo per controllo, solo
+// quando era privato (i cambi li segna jarvis-briefing, chiave github_visibilita); gli altri privati dal conto di GitHub (permesso
+// «Plan»). Provato su dicembre 2026: 3.285 minuti così, 3.287 nel conto. Si rinnovano il 1° del mese.
 // + le spese di sviluppo che Claude registra a ogni report (tabella jarvis_sviluppo). Nessun modello chiamato: costo zero.
 const REPO_SVILUPPO = Deno.env.get("REPO_SVILUPPO") || "Matteocosta1/jarvis";
-const SOGLIA_MINUTI = Number(Deno.env.get("SOGLIA_MINUTI_GITHUB")) || 2000;   // minuti inclusi nel piano GitHub
+const INCLUSI_GITHUB = Number(Deno.env.get("INCLUSI_GITHUB")) || 12;   // $ al mese del piano gratuito
+const MINUTO_MAC = 0.062;                                               // $ (listino di GitHub, dicembre 2026)
+const SOGLIA_MINUTI = Math.floor(INCLUSI_GITHUB / MINUTO_MAC);
 let svilMemo: { t: number; v: any } | null = null;
-/// Una pagina dell'API di GitHub: col token se può, altrimenti come lettura pubblica (il token non ha il permesso Actions).
+/// Una pagina dell'API di GitHub: col token se può, altrimenti come lettura pubblica.
 async function ghLeggi(q: string) {
   if (GITHUB) { try { const d = await gh(q); if (d) return d; } catch { /* si riprova come lettura pubblica */ } }
   const r = await fetch(`${GH}${q}`, { headers: { accept: "application/vnd.github+json", "x-github-api-version": "2022-11-28", "user-agent": "JARVIS" },
@@ -3891,18 +3897,37 @@ async function corseDi(esito: string, giorno: string) {
   return [prima, ...altre].flatMap((d: any) => d?.workflow_runs ?? []);
 }
 const virgola = (n: number, cifre: number) => n.toFixed(cifre).replace(".", ",");
-const MOLTIPLICA: Record<string, number> = { UBUNTU: 1, LINUX: 1, WINDOWS: 2, MACOS: 10 };
-/// I minuti che GitHub mette in conto per una corsa (repository privato): ogni job arrotondato al minuto intero, per il moltiplicatore
-/// del sistema. null se la lettura non riesce (il token non ha il permesso Actions in lettura).
-async function minutiFatturati(id: number): Promise<number | null> {
+/// Un minuto di macchina in dollari, dalle etichette del lavoro («xcode-27», «macos-15», «ubuntu-latest»…).
+const prezzoMinuto = (etichette: unknown) => { const e = String(etichette ?? "").toLowerCase();
+  return /macos|xcode/.test(e) ? MINUTO_MAC : /windows/.test(e) ? 0.01 : /slim/.test(e) ? 0.002 : 0.006; };
+/// I dollari di una corsa: ogni lavoro che ha avuto una macchina, arrotondato al minuto intero come fa GitHub.
+const costoLavori = (lavori: any[]) => lavori.filter((l) => l.runner_name).reduce((t: number, l) =>
+  t + Math.ceil(Math.max(0, Date.parse(l.completed_at) - Date.parse(l.started_at)) / 60000 || 0) * prezzoMinuto(l.labels), 0);
+/// Un giro può finire «failure» senza essere mai partito (nessuna macchina, nessun passo): non è un rosso. «cancelled» = GitHub non aveva
+/// un Mac libero; «failure» = l'ha fermato lui, di solito per i minuti inclusi finiti. "" = è partito davvero. (Come in jarvis-briefing.)
+const maiPartito = (lavori: any[]) => !lavori.length || !lavori.every((l) => !l.runner_name && !(l.steps ?? []).length) ? ""
+  : lavori.some((l) => l.conclusion === "cancelled") ? "GitHub non aveva un Mac libero" : "GitHub l'ha fermato, di solito perché i minuti inclusi del mese sono finiti";
+const lavoriDi = async (repo: string, id: unknown, tutti = false): Promise<any[]> =>
+  ((await ghLeggi(`/repos/${repo}/actions/runs/${id}/jobs?per_page=100${tutti ? "&filter=all" : ""}`)) as any)?.jobs ?? [];
+/// Il repository era privato in quel momento? Dai cambi segnati; prima del primo cambio era il contrario; senza segni vale com'è adesso.
+function privatoAl(cambi: { dal: string; privato: boolean }[], t: number, adesso: boolean): boolean {
+  const c = cambi.filter((x) => Date.parse(x.dal) <= t).at(-1);
+  return c ? c.privato : cambi.length ? !cambi[0].privato : adesso;
+}
+/// I dollari del mese degli altri repository privati dell'account, dal conto di GitHub. null se la chiave non lo legge. Un repository
+/// reso privato a metà mese conta da quando lo si vede privato (chiave github_privati): i suoi minuti di prima erano gratis.
+async function altriPrivati(anno: number, mese: number): Promise<number | null> {
   try {
-    const d: any = await gh(`/repos/${REPO_SVILUPPO}/actions/runs/${id}/timing`);
-    if (!d) return null;
-    return Object.entries(d.billable ?? {}).reduce((t: number, [so, b]: [string, any]) => {
-      const molt = MOLTIPLICA[so] ?? 1, lavori: any[] = Array.isArray(b?.job_runs) ? b.job_runs : [];
-      const minuti = lavori.length ? lavori.reduce((m: number, j: any) => m + Math.ceil(num(j.duration_ms) / 60000), 0) : Math.ceil(num(b?.total_ms) / 60000);
-      return t + minuti * molt;
-    }, 0);
+    const [repo, conto, segnati]: any[] = await Promise.all([ghLeggi("/user/repos?per_page=100&affiliation=owner"),
+      ghLeggi(`/users/${REPO_SVILUPPO.split("/")[0]}/settings/billing/usage?year=${anno}&month=${mese}`),
+      db.from("jarvis_cache").select("valore").eq("chiave", "github_privati").maybeSingle()]);
+    const prima: Record<string, string> = segnati.data?.valore ?? {}, ora = new Date().toISOString();
+    const dal: Record<string, string> = Object.fromEntries((repo as any[]).filter((r) => r.private && r.full_name !== REPO_SVILUPPO)
+      .map((r) => [String(r.name), prima[r.name] ?? (segnati.data ? ora : "")]));
+    if (!segnati.error && Object.keys(dal).sort().join() !== Object.keys(prima).sort().join())
+      await db.from("jarvis_cache").upsert({ chiave: "github_privati", valore: dal, aggiornato: ora });
+    return ((conto?.usageItems ?? []) as any[]).filter((v) => /minutes/i.test(String(v.unitType)) && String(v.date) >= (dal[v.repositoryName] ?? "~"))
+      .reduce((t, v) => t + num(v.grossAmount), 0);
   } catch { return null; }
 }
 const quandoBreve = (iso: unknown) => quando(iso).replace(",", "");
@@ -3912,43 +3937,45 @@ async function sviluppo() {
   const g = oggiRoma(), anno = Number(g.slice(0, 4)), mese = Number(g.slice(5, 7));
   const rinnovo = new Intl.DateTimeFormat("it-IT", { timeZone: "Europe/Rome", day: "numeric", month: "short" })
     .format(new Date(Date.UTC(mese === 12 ? anno + 1 : anno, mese % 12, 1, 12)));
-  const [corse, righe, repo] = await Promise.all([
+  const [corse, righe, repo, segni, altri] = await Promise.all([
     Promise.all(["success", "failure", "cancelled", "timed_out"].map((e) => corseDi(e, giorno))).then((l) => l.flat())
       .catch((e) => ({ errore: (e as Error).message })),
     db.from("jarvis_sviluppo").select("creato, tipo, cosa, minuti, dollari").gte("creato", inizio.toISOString()).order("creato", { ascending: false }).limit(20),
     ghLeggi(`/repos/${REPO_SVILUPPO}`).catch(() => null),
+    db.from("jarvis_cache").select("valore").eq("chiave", "github_visibilita").maybeSingle(),
+    altriPrivati(anno, mese),
   ]);
   const errore = Array.isArray(corse) ? "" : (corse as any).errore;
   const vere = (Array.isArray(corse) ? corse : []).filter((c: any) => c.run_started_at && new Date(c.run_started_at) >= inizio);
   const durata = (c: any) => Math.max(0, (new Date(c.updated_at).getTime() - new Date(c.run_started_at).getTime()) / 60000);
-  const conta = (...esiti: string[]) => vere.filter((c: any) => esiti.includes(c.conclusion)).length;
   const nome = (c: any) => { const v = String(c.display_title ?? "").match(/^\d+\.\d+ \(\d+\)/)?.[0]; return v ? `${c.name} ${v}` : String(c.name); };
-  // pubblico: gratis; privato: i minuti fatturati (le 100 corse più recenti lette da GitHub, le altre e quelle illeggibili stimate)
+  // i lavori si leggono solo dove servono: i controlli fatti da privato (quanto sono costati) e i rossi (sono partiti davvero?)
   const privato = repo ? !!(repo as any).private : true;
-  const recenti = [...vere].sort((a: any, b: any) => +new Date(b.run_started_at) - +new Date(a.run_started_at));
-  const letti = privato ? await Promise.all(recenti.slice(0, 100).map((c: any) => minutiFatturati(c.id))) : [];
+  const cambi: { dal: string; privato: boolean }[] = Array.isArray((segni as any).data?.valore?.cambi) ? (segni as any).data.valore.cambi : [];
   let stimati = 0;
-  const fatt = new Map<number, number>(recenti.map((c: any, k: number): [number, number] => {
-    if (!privato) return [c.id, 0];
-    const m = k < letti.length ? letti[k] : null;
-    if (m != null) return [c.id, m];
-    stimati++; return [c.id, Math.ceil(durata(c)) * 10];
+  const letti = await Promise.all(vere.map(async (c: any) => {
+    const pagato = privatoAl(cambi, Date.parse(c.run_started_at), privato), rosso = c.conclusion === "failure" || c.conclusion === "timed_out";
+    const lavori = pagato || rosso ? await lavoriDi(REPO_SVILUPPO, c.id, true).catch(() => null) : [];
+    if (pagato && !lavori) stimati++;
+    const dollari = !pagato ? 0 : lavori ? costoLavori(lavori) : Math.ceil(durata(c)) * MINUTO_MAC;
+    return { c, pagato, dollari, rosso, fermo: rosso && lavori ? maiPartito(lavori) : "" };
   }));
-  const daGitHub = vere.map((c: any) => { const m = fatt.get(c.id) ?? 0;
-    return { t: new Date(c.run_started_at).getTime(), quando: quandoBreve(c.run_started_at), cosa: nome(c),
-      costo: m > 0 ? `${m} min` : "gratis", ko: c.conclusion === "failure" || c.conclusion === "timed_out", esito: c.conclusion }; });
+  const daGitHub = letti.map(({ c, pagato, dollari, rosso, fermo }) => ({ t: new Date(c.run_started_at).getTime(), quando: quandoBreve(c.run_started_at), cosa: nome(c),
+    costo: fermo ? "non partito" : !pagato ? "gratis" : `${Math.ceil(dollari / MINUTO_MAC - 1e-6)} min`, ko: rosso && !fermo, esito: fermo ? "non partito" : c.conclusion }));
+  const conta = (f: (x: any) => boolean) => letti.filter(f).length;
   const mie = ((righe as any).data ?? []) as any[];
   const daReport = mie.map((r) => ({ t: new Date(r.creato).getTime(), quando: quandoBreve(r.creato), cosa: String(r.cosa),
     costo: r.dollari != null ? `${virgola(Number(r.dollari), 2)} $` : r.minuti != null ? `${virgola(Number(r.minuti), 1)} min` : "", ko: false, esito: String(r.tipo) }));
-  const minuti = [...fatt.values()].reduce((t, m) => t + m, 0);
+  const dollari = letti.reduce((t, x) => t + x.dollari, 0) + (altri ?? 0), minuti = Math.round(dollari / MINUTO_MAC);
   const v = { mese: g.slice(0, 7), repo: REPO_SVILUPPO, repository: privato ? "privato" : "pubblico", minuti, soglia: SOGLIA_MINUTI,
-    oltre: minuti > SOGLIA_MINUTI, restano: Math.max(0, SOGLIA_MINUTI - minuti), durata_controlli_minuti: Math.round(vere.reduce((t: number, c: any) => t + durata(c), 0)),
-    controlli: vere.length,
-    verdi: conta("success"), rossi: conta("failure", "timed_out"), annullati: conta("cancelled"), rinnovo,
+    oltre: minuti > SOGLIA_MINUTI, restano: Math.max(0, SOGLIA_MINUTI - minuti), dollari: r2(dollari), dollari_inclusi: INCLUSI_GITHUB,
+    durata_controlli_minuti: Math.round(vere.reduce((t: number, c: any) => t + durata(c), 0)), controlli: vere.length,
+    verdi: conta((x) => x.c.conclusion === "success"), rossi: conta((x) => x.rosso && !x.fermo), annullati: conta((x) => x.c.conclusion === "cancelled" || !!x.fermo), rinnovo,
     ultimi: [...daGitHub, ...daReport].sort((a, b) => b.t - a.t).slice(0, 6).map(({ t: _t, ...x }) => x),
     api_dollari_mese: r2(mie.reduce((t, r) => t + (Number(r.dollari) || 0), 0)),
-    nota: (privato ? "minuti = quelli che GitHub mette in conto (Mac ×10) sui 2.000 inclusi del piano" : "repository pubblico: i controlli non consumano minuti")
-      + (stimati ? `; ${stimati} controlli stimati (durata ×10) perché GitHub non li ha dati` : "") + "; i minuti si rinnovano il 1° del mese, i crediti API il 30",
+    nota: `minuti di Mac usati sui ${SOGLIA_MINUTI} inclusi del mese (${INCLUSI_GITHUB} $, 0,062 $ al minuto), per tutti i repository privati insieme; da pubblico i controlli sono gratis`
+      + (altri === null ? "; gli altri repository privati non si sono letti" : "") + (stimati ? `; ${stimati} controlli stimati dalla durata` : "")
+      + "; i minuti si rinnovano il 1° del mese, i crediti API il 30",
     ...(errore ? { errore_github: errore } : {}) };
   if (!errore) svilMemo = { t: Date.now(), v };
   return v;
