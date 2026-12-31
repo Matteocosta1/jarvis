@@ -105,3 +105,24 @@
 1687.3504 E {"frase":"crea un'app per i lotti in magazzino","ms":172,"ok":true,"prova":"ws-voce","risposta":"Ci lavoro, Sir: di solito un paio di minuti. Può fare altro, Le dico io quando è pronta."}
 1698.0613 E {"ok":false,"prova":"ws-isola-nata","quante":0,"stato":"-"}
 1709.1075 E {"chieste":"1","ok":true,"prova":"ws-guarda"}
+1720.6373 E {"ok":true,"prova":"ws-isola-fine","stato":"nessuna"}
+1721.2752 E {"frase":"prova magazzino","ms":125,"ok":true,"prova":"ws-voce","risposta":"Provo Magazzino, Sir."}
+1730.5237 E {"gettone":"[:]","ok":true,"prova":"ws-isola-nascosta"}
+1731.5360 I finita workshop-isola in 46.4 s, fotogrammi 6372
+1731.5364 I prova workshop-corsa
+1731.5369 E {"ok":true,"prova":"ws-racconto","scene":9}
+1733.0369 E {"davanti":"Workshop","errore":"-","ferma-ms":270,"ms":1499,"ok":true,"presa":true,"prova":"ws-apre"}
+1733.6360 E {"frase":"crea un'app per i lotti in magazzino","ms":174,"ok":true,"prova":"ws-voce","risposta":"Ci lavoro, Sir: di solito un paio di minuti. Può fare altro, Le dico io quando è pronta."}
+1735.5505 E {"ok":true,"prova":"ws-chiudi"}
+1736.6230 E {"chiusa-ms":0,"ferma-aprendo-ms":171,"ferma-chiudendo-ms":139,"ok":true,"prova":"ws-corsa","volta":0}
+1737.4686 E {"chiusa-ms":63,"ferma-aprendo-ms":197,"ferma-chiudendo-ms":92,"ok":true,"prova":"ws-corsa","volta":1}
+1738.6266 E {"chiusa-ms":0,"ferma-aprendo-ms":218,"ferma-chiudendo-ms":150,"ok":true,"prova":"ws-corsa","volta":2}
+1739.5132 E {"chiusa-ms":92,"ferma-aprendo-ms":236,"ferma-chiudendo-ms":122,"ok":true,"prova":"ws-corsa","volta":3}
+1741.8600 E {"chiusa-ms":0,"ferma-aprendo-ms":150,"ferma-chiudendo-ms":145,"ok":true,"prova":"ws-corsa","volta":4}
+1743.9977 E {"chiusa-ms":65,"ferma-aprendo-ms":112,"ferma-chiudendo-ms":149,"ok":true,"prova":"ws-corsa","volta":5}
+1746.4628 E {"chiusa-ms":0,"ferma-aprendo-ms":196,"ferma-chiudendo-ms":249,"ok":true,"prova":"ws-corsa","volta":6}
+1748.6189 E {"chiusa-ms":60,"ferma-aprendo-ms":134,"ferma-chiudendo-ms":132,"ok":true,"prova":"ws-corsa","volta":7}
+1770.0286 E {"dove":"82,633 77×18","ferma-ms":115,"ok":true,"prova":"ws-tocco","tasto":"Magazzino"}
+1777.8312 E {"ok":false,"perché":"non lo trovo","prova":"ws-tocco","tasto":"Torna al Workshop"}
+1778.4319 E {"ferma-ms":237,"ok":false,"prova":"ws-corsa-progetto","volta":0}
+1780.6072 E {"dove":"82,607 77×18","ferma-ms":240,"ok":true,"prova":"ws-tocco","tasto":"Magazzino"}
