@@ -962,7 +962,7 @@ extension RegistaTocco {
             await torna()
             // aperto dalla riga, e il foglio subito dopo
             await inCima()
-            _ = await premi("Listino", scorri: true, "nera-riga")
+            _ = await premi("Listino", inizio: true, scorri: true, "nera-riga")
             _ = await attendi(5) { AppAperta.torna != nil }
             await dormi(giro == 1 ? 2.5 : 0.35)
             if giro == 1 { await stato("1h-riga") }
