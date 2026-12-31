@@ -1,0 +1,40 @@
+1673.8539 G fascia 1 riceve? accesa true spenta false rett (0.0, 385.0, 64.0, 230.0) dito (200.0, 671.6666666666666) dentro false foglio false stato 0
+1673.8455 T giu 200.0 671.7 arrivato 1673.8550
+1673.9789 T su 200.0 821.7 arrivato 1673.9846
+1673.9846 M 5
+1674.4241 E {"come":"chat in giù","da":"200,671","fatti":0,"ok":false,"pan":"0 5","prima":453,"prova":"ws-colpo","velocità":2600}
+1674.6275 G fascia -1 riceve? accesa true spenta false rett (360.0, 119.16666666666666, 38.0, 105.18465914023201) dito (200.0, 724.0) dentro false foglio false stato 0
+1674.6276 G fascia 1 riceve? accesa true spenta false rett (0.0, 385.0, 64.0, 230.0) dito (200.0, 724.0) dentro false foglio false stato 0
+1674.6101 T giu 200.0 724.0 arrivato 1674.6292
+1674.7425 T su 200.0 574.0 arrivato 1674.7513
+1674.7514 M 6
+1675.1910 E {"come":"chat in su","da":"200,724","fatti":0,"ok":false,"pan":"0 5","prima":453,"prova":"ws-colpo","velocità":2600}
+1675.3750 G fascia -1 riceve? accesa true spenta false rett (360.0, 119.16666666666666, 38.0, 105.18465914023201) dito (200.0, 671.6666666666666) dentro false foglio false stato 0
+1675.3751 G fascia 1 riceve? accesa true spenta false rett (0.0, 385.0, 64.0, 230.0) dito (200.0, 671.6666666666666) dentro false foglio false stato 0
+1675.3629 T giu 200.0 671.7 arrivato 1675.3763
+1675.3962 T su 200.0 821.7 arrivato 1675.4009
+1675.4009 M 1
+1675.8351 E {"come":"chat in giù","da":"200,671","fatti":0,"ok":false,"pan":"0 5","prima":453,"prova":"ws-colpo","velocità":4000}
+1676.0277 G fascia -1 riceve? accesa true spenta false rett (360.0, 119.16666666666666, 38.0, 105.18465914023201) dito (200.0, 724.0) dentro false foglio false stato 0
+1676.0278 G fascia 1 riceve? accesa true spenta false rett (0.0, 385.0, 64.0, 230.0) dito (200.0, 724.0) dentro false foglio false stato 0
+1676.0111 T giu 200.0 724.0 arrivato 1676.0305
+1676.0439 T su 200.0 574.0 arrivato 1676.0512
+1676.0512 M 1
+1676.5046 E {"come":"chat in su","da":"200,724","fatti":0,"ok":false,"pan":"0 5","prima":453,"prova":"ws-colpo","velocità":4000}
+1676.7052 G fascia -1 riceve? accesa true spenta false rett (360.0, 119.16666666666666, 38.0, 105.18465914023201) dito (200.0, 671.6666666666666) dentro false foglio false stato 0
+1676.7053 G fascia 1 riceve? accesa true spenta false rett (0.0, 385.0, 64.0, 230.0) dito (200.0, 671.6666666666666) dentro false foglio false stato 0
+1676.6870 T giu 200.0 671.7 arrivato 1676.7058
+1676.7203 T su 200.0 821.7 arrivato 1676.7347
+1676.7348 M 1
+1677.1719 E {"come":"chat in giù","da":"200,671","fatti":0,"ok":false,"pan":"0 5","prima":453,"prova":"ws-colpo","velocità":4000}
+1677.3738 G fascia -1 riceve? accesa true spenta false rett (360.0, 119.16666666666666, 38.0, 105.18465914023201) dito (200.0, 724.0) dentro false foglio false stato 0
+1677.3739 G fascia 1 riceve? accesa true spenta false rett (0.0, 385.0, 64.0, 230.0) dito (200.0, 724.0) dentro false foglio false stato 0
+1677.3530 T giu 200.0 724.0 arrivato 1677.3751
+1677.3864 T su 200.0 574.0 arrivato 1677.4019
+1677.4020 M 1
+1677.8213 E {"come":"chat in su","da":"200,724","fatti":0,"ok":false,"pan":"0 5","prima":453,"prova":"ws-colpo","velocità":4000}
+1677.8457 I finita workshop-scorri in 225.5 s, fotogrammi 7589
+1677.8464 I fine
+1677.9840 F 137
+1678.0342 F 50
+1685.6341 F 49

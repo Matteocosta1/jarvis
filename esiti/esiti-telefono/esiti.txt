@@ -152,3 +152,37 @@
 1620.7464 E {"frase":"a che punto è Magazzino","ms":1,"ok":true,"prova":"ws-voce","risposta":"Magazzino è pronta, Sir: 11 prove su 11."}
 1623.3918 E {"aperto":false,"chiesto":false,"come":"a destra","ok":true,"passi":0,"più a sinistra":0,"prova":"ws-swipe","torna":16}
 1623.3957 E {"frase":"a che punto è Magazzino","ms":3,"ok":true,"prova":"ws-voce","risposta":"Magazzino è pronta, Sir: 11 prove su 11."}
+1626.1055 E {"aperto":false,"chiesto":true,"come":"un'altra riga","ok":true,"passi":12,"più a sinistra":-99,"prova":"ws-swipe","torna":16}
+1628.3621 E {"ok":false,"perché":"non lo trovo","prova":"ws-tocco","tasto":"Magazzino"}
+1633.9909 E {"ok":false,"prova":"ws-tocco-riga"}
+1637.3068 E {"ok":false,"perché":"non lo trovo","prova":"ws-tocco","tasto":"Torna al Workshop"}
+1638.8696 E {"frase":"a che punto è Magazzino","ms":4,"ok":true,"prova":"ws-voce","risposta":"Magazzino è pronta, Sir: 11 prove su 11."}
+1641.7280 E {"aperto":false,"chiesto":true,"come":"dopo il tocco","ok":true,"passi":14,"più a sinistra":-99,"prova":"ws-swipe","torna":16}
+1642.2724 E {"ok":true,"prova":"ws-conferma"}
+1646.3028 E {"dove":"(7.0, 637.6666666666666, 379.0, 110.33333333333337)","lunga":1017,"ok":true,"prova":"ws-chat-c'è"}
+1649.0067 E {"come":"chat in giù","da":"200,671","fatti":-352,"ok":true,"pan":"0 1 2","prima":453,"prova":"ws-colpo","velocità":500}
+1651.7331 E {"come":"chat in su","da":"200,724","fatti":363,"ok":true,"pan":"0 1 2","prima":453,"prova":"ws-colpo","velocità":500}
+1654.4557 E {"come":"chat in giù","da":"200,671","fatti":-372,"ok":true,"pan":"0 1 2","prima":453,"prova":"ws-colpo","velocità":500}
+1657.2237 E {"come":"chat in su","da":"200,724","fatti":372,"ok":true,"pan":"0 1 2","prima":453,"prova":"ws-colpo","velocità":500}
+1659.9964 E {"come":"chat in giù","da":"200,671","fatti":-449,"ok":true,"pan":"0 1 2","prima":453,"prova":"ws-colpo","velocità":800}
+1661.9714 E {"come":"chat in su","da":"200,724","fatti":453,"ok":true,"pan":"0 1 2","prima":453,"prova":"ws-colpo","velocità":800}
+1663.9121 E {"come":"chat in giù","da":"200,671","fatti":-453,"ok":true,"pan":"0 1 2","prima":453,"prova":"ws-colpo","velocità":800}
+1665.8016 E {"come":"chat in su","da":"200,724","fatti":453,"ok":true,"pan":"0 1 2","prima":453,"prova":"ws-colpo","velocità":800}
+1666.6363 E {"come":"chat in giù","da":"200,671","fatti":0,"ok":false,"pan":"0 5","prima":453,"prova":"ws-colpo","velocità":1200}
+1667.4513 E {"come":"chat in su","da":"200,724","fatti":0,"ok":false,"pan":"0 5","prima":453,"prova":"ws-colpo","velocità":1200}
+1668.2655 E {"come":"chat in giù","da":"200,671","fatti":0,"ok":false,"pan":"0 5","prima":453,"prova":"ws-colpo","velocità":1200}
+1669.0878 E {"come":"chat in su","da":"200,724","fatti":0,"ok":false,"pan":"0 5","prima":453,"prova":"ws-colpo","velocità":1200}
+1669.8572 E {"come":"chat in giù","da":"200,671","fatti":0,"ok":false,"pan":"0 5","prima":453,"prova":"ws-colpo","velocità":1800}
+1670.6342 E {"come":"chat in su","da":"200,724","fatti":0,"ok":false,"pan":"0 5","prima":453,"prova":"ws-colpo","velocità":1800}
+1671.3815 E {"come":"chat in giù","da":"200,671","fatti":0,"ok":false,"pan":"0 5","prima":453,"prova":"ws-colpo","velocità":1800}
+1672.1431 E {"come":"chat in su","da":"200,724","fatti":0,"ok":false,"pan":"0 5","prima":453,"prova":"ws-colpo","velocità":1800}
+1672.8949 E {"come":"chat in giù","da":"200,671","fatti":0,"ok":false,"pan":"0 5","prima":453,"prova":"ws-colpo","velocità":2600}
+1673.6719 E {"come":"chat in su","da":"200,724","fatti":0,"ok":false,"pan":"0 5","prima":453,"prova":"ws-colpo","velocità":2600}
+1674.4241 E {"come":"chat in giù","da":"200,671","fatti":0,"ok":false,"pan":"0 5","prima":453,"prova":"ws-colpo","velocità":2600}
+1675.1910 E {"come":"chat in su","da":"200,724","fatti":0,"ok":false,"pan":"0 5","prima":453,"prova":"ws-colpo","velocità":2600}
+1675.8351 E {"come":"chat in giù","da":"200,671","fatti":0,"ok":false,"pan":"0 5","prima":453,"prova":"ws-colpo","velocità":4000}
+1676.5046 E {"come":"chat in su","da":"200,724","fatti":0,"ok":false,"pan":"0 5","prima":453,"prova":"ws-colpo","velocità":4000}
+1677.1719 E {"come":"chat in giù","da":"200,671","fatti":0,"ok":false,"pan":"0 5","prima":453,"prova":"ws-colpo","velocità":4000}
+1677.8213 E {"come":"chat in su","da":"200,724","fatti":0,"ok":false,"pan":"0 5","prima":453,"prova":"ws-colpo","velocità":4000}
+1677.8457 I finita workshop-scorri in 225.5 s, fotogrammi 7589
+1677.8464 I fine
