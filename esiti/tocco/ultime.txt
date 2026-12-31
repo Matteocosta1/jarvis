@@ -1,40 +1,40 @@
-2023.3140 F 113
-2023.3839 F 70
-2023.5506 F 124
-2023.6006 F 50
-2023.6507 F 50
-2023.7677 F 117
-2023.9006 F 133
-2023.9203 R dita mai arrivate (2)
-2024.5872 F 662
-2024.5875 B 306 libsystem_kernel.dylib`mach_msg2_trap < libsystem_kernel.dylib`mach_msg2_internal < libsystem_kernel.dylib`mach_msg_overwrite < libsystem_kernel.dylib`mach_msg < QuartzCore`_ZN2CA7Context4pingEv < QuartzCore`-[CAContext waitForCommitId:timeout:] < RenderBox`_ZN2RB12CommitMarker8Observer14test_displayedEbd < RenderBox`_ZN2RB18SharedSurfaceGroup20wait_for_allocationsERNS_19SharedSurfaceClientE < RenderBox`_ZN2RB18SharedSurfaceGroup14add_subsurfaceERNS_19SharedSurfaceClientE14MTLPixelFormatNS_10ColorSpaceEfNS_9OptionSetINS_15IOSurfaceOptionEhEEDv2_ifPU33objcproto22_RBDisplayListContents11objc_objectNS5_INS_14SubsurfaceFlagEhEEDv4_fU13block_pointerFvRNS_16SharedSubsurfaceEE < RenderBox`-[RBLayer displayWithBounds:callback:] < RenderBox`-[RBLayer display] < QuartzCore`_ZN2CA5Layer28layout_and_display_if_neededEPNS_11TransactionE < QuartzCore`_ZN2CA7Context18commit_transactionEPNS_11TransactionEdPd < QuartzCore`_ZN2CA11Transaction6commitEv < QuartzCore`_ZN2CA11Transaction5flushEv < QuartzCore`_ZN2CA11Transaction25flush_as_runloop_observerEb < UIKitCore`_UIApplicationFlushCATransaction < UIKitCore`__setupUpdateSequence_block_invoke_2 < UIKitCore`_UIUpdateSequenceRunNext < UIKitCore`schedulerStepScheduledMainSectionContinue < UpdateCycle`_ZN2UC10DriverCore18continueProcessingEv < CoreFoundation`__CFRUNLOOP_IS_CALLING_OUT_TO_A_SOURCE0_PERFORM_FUNCTION__ < CoreFoundation`__CFRunLoopDoSource0 < CoreFoundation`__CFRunLoopDoSources0 < CoreFoundation`__CFRunLoopRun < CoreFoundation`_CFRunLoopRunSpecificWithOptions < GraphicsServices`GSEventRunModal < UIKitCore`UIApplicationMain < SwiftUI`$s7SwiftUI17KitRendererCommon33_ACC2C5639A7D76F611E170E831FCA491LLys5NeverOyXlXpFAESpySpys4Int8VGSgGXEfU_ < SwiftUI`$s7SwiftUI6runAppys5NeverOxAA0D0RzlF < SwiftUI`$s7SwiftUI3AppPAAE4mainyyFZ < Untitled Project.debug.dylib`$s16Untitled_Project9JarvisAppV5$mainyyFZ < Untitled Project.debug.dylib`__debug_main_executable_dylib_entry_point < dyld`dyld-internal < 0x102ed5e80
-2024.6662 G fascia -1 riceve? accesa true spenta false rett (359.8500000000001, 119.16666666666666, 38.0, 105.18465914023201) dito (196.66666666666666, 542.0) dentro false foglio false stato 0
-2024.6663 G fascia 1 riceve? accesa false spenta false rett (0.0, 0.0, 0.0, 0.0) dito (196.66666666666666, 542.0) dentro false foglio false stato 0
-2024.6364 T giu 196.7 542.0 arrivato 2024.6671
-2024.6868 F 85
-2024.7030 T su 196.7 542.0 arrivato 2024.9150
-2024.9151 M 0
-2024.9206 F 234
-2025.0676 F 133
-2025.3005 F 138
-2025.4341 F 134
-2025.5672 F 117
-2025.6340 F 67
-2025.7508 F 117
-2025.8151 G fascia -1 riceve? accesa true spenta false rett (359.8500000000001, 119.16666666666666, 38.0, 105.18465914023201) dito (370.0, 640.0) dentro false foglio false stato 0
-2025.8153 G fascia 1 riceve? accesa false spenta false rett (0.0, 0.0, 0.0, 0.0) dito (370.0, 640.0) dentro false foglio false stato 0
-2025.7868 T giu 370.0 640.0 arrivato 2025.8175
-2025.8388 F 88
-2025.9517 F 113
-2026.0018 F 50
-2026.1173 F 116
-2026.1839 F 67
-2026.3005 F 117
-2026.3839 F 49
-2026.5005 F 117
-2026.5510 F 50
-2026.5535 T su 370.0 400.0 arrivato 2026.6651
-2026.6651 M 8
-2026.6677 F 117
-2026.7506 F 65
-2026.8674 F 117
+2112.3950 T giu 370.0 300.0 arrivato 2112.4222
+2112.4396 F 55
+2112.6116 F 131
+2112.7357 F 100
+2112.8531 F 117
+2112.9008 F 48
+2112.9680 F 67
+2113.0854 F 118
+2113.1617 T su 370.0 640.0 arrivato 2113.1982
+2113.1982 M 11
+2113.2172 F 98
+2113.3341 F 117
+2113.4342 F 80
+2113.5506 F 117
+2113.6172 F 67
+2113.7268 F 110
+2113.8507 F 83
+2113.9674 F 117
+2114.2411 F 274
+2114.5442 F 270
+2114.7505 F 167
+2114.8369 G fascia -1 riceve? accesa true spenta false rett (359.8500000000001, 119.16666666666666, 38.0, 105.18465914023201) dito (370.0, 300.0) dentro false foglio false stato 0
+2114.8372 G fascia 1 riceve? accesa false spenta false rett (0.0, 0.0, 0.0, 0.0) dito (370.0, 300.0) dentro false foglio false stato 0
+2114.7863 T giu 370.0 300.0 arrivato 2114.8384
+2114.8598 F 91
+2114.9771 F 117
+2115.0847 F 67
+2115.2006 F 116
+2115.3175 F 117
+2115.4678 F 117
+2115.5530 T su 370.0 640.0 arrivato 2115.6194
+2115.6194 M 9
+2115.6339 F 166
+2115.7506 F 117
+2115.9506 F 124
+2116.0970 F 80
+2116.1514 F 54
+2116.2678 F 116
+2116.3762 F 109
+2116.4911 E {"ok":false,"perché":"non lo trovo","prova":"ws-tocco","tasto":"PROVA"}

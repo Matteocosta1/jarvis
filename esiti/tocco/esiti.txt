@@ -75,3 +75,13 @@
 2007.4953 E {"dove":"139,435 113×100","ferma-ms":162,"ok":true,"prova":"ws-tocco","tasto":"IDEE"}
 2010.4778 E {"dove":"263,435 113×100","ferma-ms":276,"ok":true,"prova":"ws-tocco","tasto":"COSTI"}
 2023.9203 R dita mai arrivate (2)
+2042.0816 E {"ok":false,"perché":"non lo trovo","prova":"ws-tocco","tasto":"Chiamata a lavoro finito, accesa"}
+2045.5269 E {"leva":"Chiamata a lavoro finito, accesa","ok":false,"prova":"ws-avvisi"}
+2049.6775 R dita mai arrivate (3)
+2062.1666 R dita mai arrivate (4)
+2072.6850 E {"ok":false,"perché":"non lo trovo","prova":"ws-tocco","tasto":"Notifiche del Workshop, accese"}
+2074.3662 E {"leva":"Notifiche del Workshop, accese","ok":false,"prova":"ws-avvisi"}
+2075.4494 E {"chieste":"[[\"voce\": workshop, \"azione\": ch_voce, \"accesa\": 1]]","ok":false,"prova":"ws-avvisi-server"}
+2092.5369 E {"ok":false,"perché":"non lo trovo","prova":"ws-tocco","tasto":"Acqua"}
+2097.8551 E {"ok":false,"prova":"ws-automazione"}
+2116.4911 E {"ok":false,"perché":"non lo trovo","prova":"ws-tocco","tasto":"PROVA"}
