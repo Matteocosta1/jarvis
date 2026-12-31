@@ -1,0 +1,5 @@
+total 16
+drwxr-xr-x   4 runner  wheel  128 Dec 31 20:08 .
+drwxrwxrwt  24 root    wheel  768 Dec 31 20:08 ..
+-rw-r--r--   1 runner  wheel  845 Dec 31 19:58 controllo-blocchi.txt
+-rw-r--r--   1 runner  wheel  972 Dec 31 20:05 spia.log
