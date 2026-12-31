@@ -1852,32 +1852,58 @@ struct LevaApp: View {
 
 /// La riga trascinata verso sinistra scopre ELIMINA (bordo rosso e cestino, come CONFERMA); lasciata oltre la soglia torna al suo
 /// posto e JARVIS chiede nel riquadro. Conta solo il trascinamento orizzontale: in verticale la pagina scorre come sempre.
+/// 31 dic (il robot, iOS 27): un colpo svelto in su o in giù cominciato su una riga, o appena sopra, non faceva scorrere la pagina. Se il dito passa
+/// i 18 punti in un fotogramma solo, il trascinamento di SwiftUI parte insieme allo scorrimento e iOS annulla quest'ultimo. Da iOS 18 lo swipe è
+/// quello di iOS (`SwipeSinistra`) e comincia solo se il dito va di lato: in verticale non parte mai e la pagina è libera.
 private struct ScorriElimina: ViewModifier {
     let attivo: Bool
     let chiedi: () -> Void
-    /// 14 dic (debug): il trascinamento in uno stato di gesto, non in @State: se lo scorrimento della pagina prende il dito a metà,
+    /// iOS 17 · 14 dic (debug): il trascinamento in uno stato di gesto, non in @State: se lo scorrimento della pagina prende il dito a metà,
     /// iOS annulla il gesto senza chiamare `onEnded` e la riga restava spostata con ELIMINA scoperto. Così torna da sola al suo posto.
-    @GestureState(resetTransaction: Transaction(animation: .timingCurve(0.2, 0.8, 0.2, 1, duration: 0.3))) private var tiro = Tiro()
-    fileprivate static let soglia: CGFloat = 76
+    @GestureState(resetTransaction: Transaction(animation: ScorriElimina.ritorno)) private var tiro = Tiro()
+    /// Da iOS 18: di quanto è spostata la riga.
+    @State private var spostata: CGFloat = 0
+    private static let soglia: CGFloat = 76
+    private static let ritorno: Animation = .timingCurve(0.2, 0.8, 0.2, 1, duration: 0.3)
     private static let rosso = Color(red: 1, green: 107 / 255, blue: 107 / 255)          // #ff6b6b
 
-    fileprivate struct Tiro {
+    private struct Tiro {
         var dx: CGFloat = 0
         var orizzontale: Bool?
-        var oltre: Bool { -dx >= ScorriElimina.soglia }
     }
 
     func body(content: Content) -> some View {
-        content
-            .offset(x: tiro.dx)
-            .background(alignment: .trailing) {
-                if tiro.dx < -1 { zona }
-            }
-            .simultaneousGesture(trascina, including: attivo ? .all : .subviews)
+        if #available(iOS 18.0, *) {
+            scoperta(content, spostata)
+                .gesture(SwipeSinistra(attivo: attivo) { x in
+                    spostata = Self.elastico(x)
+                } fine: { s in
+                    // lasciata oltre la soglia, ancora di lato: chiede. La riga torna al suo posto, anche se iOS interrompe lo swipe
+                    if let s, s.x <= -Self.soglia, abs(s.x) > abs(s.y) { chiedi() }
+                    withAnimation(Self.ritorno) { spostata = 0 }
+                })
+        } else {
+            scoperta(content, tiro.dx)
+                .simultaneousGesture(trascina, including: attivo ? .all : .subviews)
+        }
     }
 
-    private var zona: some View {
-        let largo = max(0, -tiro.dx - 6), oltre = tiro.oltre
+    private func scoperta(_ content: Content, _ dx: CGFloat) -> some View {
+        content
+            .offset(x: dx)
+            .background(alignment: .trailing) {
+                if dx < -1 { zona(dx) }
+            }
+    }
+
+    /// Oltre la soglia, elastico.
+    private static func elastico(_ x: CGFloat) -> CGFloat {
+        let t = min(0, x)
+        return t < -soglia ? -soglia - (-t - soglia) * 0.25 : t
+    }
+
+    private func zona(_ dx: CGFloat) -> some View {
+        let largo = max(0, -dx - 6), oltre = -dx >= Self.soglia
         return ZStack {
             RoundedRectangle(cornerRadius: 14).fill(Self.rosso.opacity(oltre ? 0.12 : 0.05))
             RoundedRectangle(cornerRadius: 14).stroke(Self.rosso.opacity(oltre ? 0.75 : 0.35), lineWidth: 1)
@@ -1899,8 +1925,7 @@ private struct ScorriElimina: ViewModifier {
                 let x = v.translation.width, y = v.translation.height
                 if s.orizzontale == nil { s.orizzontale = x < 0 && abs(x) > abs(y) * 2 }
                 guard s.orizzontale == true else { return }
-                let t = min(0, x)
-                s.dx = t < -Self.soglia ? -Self.soglia - (-t - Self.soglia) * 0.25 : t      // oltre la soglia, elastico
+                s.dx = Self.elastico(x)
             }
             .onEnded { v in
                 // lasciato oltre la soglia, ancora di lato: chiede (la riga torna da sola al suo posto)
@@ -1908,4 +1933,56 @@ private struct ScorriElimina: ViewModifier {
                 if x <= -Self.soglia, abs(x) > abs(y) { chiedi() }
             }
     }
+}
+
+/// Lo swipe verso sinistra di una riga dentro una pagina che scorre. `muove`: di quanto il dito è a sinistra di dove si è appoggiato; `fine`: alzato,
+/// lo spostamento intero (nil se iOS l'ha interrotto).
+@available(iOS 18.0, *)
+private struct SwipeSinistra: UIGestureRecognizerRepresentable {
+    let attivo: Bool
+    let muove: (CGFloat) -> Void
+    let fine: (CGPoint?) -> Void
+
+    func makeUIGestureRecognizer(context: Context) -> DitoSinistra { DitoSinistra() }
+    func updateUIGestureRecognizer(_ g: DitoSinistra, context: Context) {
+        if g.isEnabled != attivo { g.isEnabled = attivo }
+    }
+    func handleUIGestureRecognizerAction(_ g: DitoSinistra, context: Context) {
+        let s = g.spostamento(da: g.partenza, in: nil)
+        switch g.state {
+        case .began, .changed: muove(s.x)
+        case .ended: fine(s)
+        case .cancelled, .failed: fine(nil)
+        default: break
+        }
+    }
+}
+
+/// Comincia solo se il dito va a sinistra, almeno il doppio di quanto va in su o in giù (contato da dove si è appoggiato: vedi `direzione` in
+/// GestoFasce). Con gli altri gesti convive, come prima.
+private final class DitoSinistra: UIPanGestureRecognizer, UIGestureRecognizerDelegate {
+    private(set) var partenza = CGPoint.zero
+    private var appoggiato = false
+
+    init() {
+        super.init(target: nil, action: nil)
+        maximumNumberOfTouches = 1
+        delegate = self
+    }
+
+    override func touchesBegan(_ touches: Set<UITouch>, with event: UIEvent) {
+        if !appoggiato, let t = touches.first { appoggiato = true; partenza = t.location(in: nil) }       // conta il primo dito
+        super.touchesBegan(touches, with: event)
+    }
+    override func reset() {
+        super.reset()
+        appoggiato = false
+    }
+
+    func gestureRecognizerShouldBegin(_ g: UIGestureRecognizer) -> Bool {
+        let d = direzione(da: partenza, in: nil)
+        return d.x < 0 && abs(d.x) > abs(d.y) * 2
+    }
+
+    func gestureRecognizer(_ g: UIGestureRecognizer, shouldRecognizeSimultaneouslyWith altro: UIGestureRecognizer) -> Bool { true }
 }

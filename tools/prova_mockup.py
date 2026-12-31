@@ -247,10 +247,12 @@ async def elimina(pw):
         prova("La sto costruendo, Sir: la elimino quando ha finito." in await esito() and await tasto() == "", "in costruzione: «La sto costruendo», niente CONFERMA")
     else:
         prova(False, "CREA non ha messo un progetto in costruzione")
+    # la nuova finisce di costruirsi (31 dic: si aspetta davvero): se finisce mentre JARVIS chiede, il riquadro dice «Pronta» e la domanda se ne va
+    await pg.wait_for_function("!WS.APP.some((a) => a.stato === 'costruzione' || a.lavora)", timeout=180000); await pg.wait_for_timeout(1200)
     await swipe("king-rusto", 130)
     prova("La tolgo anche da internet." in await esito(), "online (King Rusto): «La tolgo anche da internet.»")
     await pg.click("#axEsitoEl"); await pg.wait_for_timeout(400)
-    await pg.wait_for_timeout(15000)                        # la nuova finisce di costruirsi, poi tutti via e gli ologrammi
+    # tutti via, poi gli ologrammi
     for id in await righe():
         await swipe(id, 130)
         await pg.click("#axEsitoEl"); await pg.wait_for_timeout(400)
