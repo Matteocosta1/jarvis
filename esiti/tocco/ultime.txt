@@ -1,40 +1,40 @@
-1699.9012 F 51
-1700.0035 F 58
-1700.0976 F 73
-1700.2398 F 52
-1700.3226 F 54
-1700.6219 F 299
-1700.6219 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba1000 bo0.00 al01 as1.00 sezWorkshop n3 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa104,0
-1700.7006 F 79
-1700.7839 F 64
-1700.9470 F 145
-1701.0809 F 77
-1701.1340 F 53
-1701.2111 F 77
-1701.3359 F 125
-1701.4389 F 103
-1701.5274 F 60
-1701.6340 F 83
-1701.7383 F 87
-1701.8730 F 106
-1702.0178 F 72
-1702.1050 F 62
-1702.2007 F 66
-1702.2840 F 62
-1702.3704 F 70
-1702.4870 F 99
-1702.5839 F 79
-1702.8716 F 271
-1702.9592 F 57
-1703.1914 F 206
-1703.1914 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba1000 bo0.00 al01 as1.00 sez- n0 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa104,0
-1703.2477 F 56
-1703.3574 F 89
-1703.4431 F 59
-1703.5146 F 46
-1703.6627 E {"attiva":true,"casa":true,"chiudi":true,"davanti":"Workshop","fermo":299,"giro":18,"libero":true,"modo":"normale","ok":true,"prova":"scimmia","storia":"bordo-sx · «apri Bea» · «apri la tab bassa» · scorre↑ · «apri il meteo» · «apri il workshop»","tab":true,"voci":0}
-1703.6675 F 58
-1703.6675 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba1010 bo0.00 al01 as1.00 sez- n0 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa104,0
-1703.7552 F 54
-1703.8007 F 45
-1703.9080 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa104,230
+1766.8507 F 76
+1766.9743 F 81
+1767.0282 F 54
+1767.2292 F 176
+1767.2292 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba1000 bo0.00 al01 as1.00 sez- n1 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa104,0
+1767.4706 F 241
+1767.4706 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba1000 bo0.00 al01 as1.00 sez- n2 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa104,0
+1767.6338 F 163
+1767.6338 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba1000 bo0.00 al01 as1.00 sezBea n3 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa104,0
+1767.8088 F 175
+1767.8750 F 66
+1767.9636 F 46
+1768.0763 F 113
+1768.1840 F 108
+1768.3637 F 180
+1768.4534 F 90
+1768.5184 F 46
+1768.7534 F 51
+1769.5310 F 155
+1769.8092 F 207
+1769.8092 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba1000 bo0.00 al01 as1.00 sez- n0 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa104,0
+1769.8543 F 45
+1769.9026 F 48
+1770.2593 E {"attiva":true,"casa":true,"chiudi":true,"davanti":"Bea","fermo":335,"giro":25,"libero":true,"modo":"normale","ok":true,"prova":"scimmia","storia":"«sezioni aperte» · bordo-dx · bordo-sx · scorre↑ · «apri la serata» · «apri la serata» · «apri il diario» · «apri Bea»","tab":true,"voci":0}
+1770.2672 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba1010 bo0.00 al01 as1.00 sez- n0 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa104,0
+1770.4718 F 46
+1770.4718 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa104,230
+1770.6563 F 71
+1770.7838 F 128
+1770.7838 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezMessaggi n1 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa104,230
+1771.2234 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezMessaggi n1 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa104,0
+1771.3692 F 65
+1771.4201 F 51
+1771.7538 F 103
+1771.7538 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezMessaggi n1 navtira bor0.00 P0.00 riv1.00 ks0 si0 fa104,0
+1771.8674 F 86
+1772.3853 G fascia -1 riceve? accesa true spenta false rett (360.0, 119.16666666666666, 38.0, 104.93309132177578) dito (3.0, 615.6666564941406) dentro false foglio false stato 0
+1772.3854 G fascia 1 riceve? accesa false spenta false rett (0.0, 0.0, 0.0, 0.0) dito (3.0, 615.6666564941406) dentro false foglio false stato 0
+1772.3334 T giu 3.0 615.7 arrivato 1772.3861
+1772.4018 F 68
