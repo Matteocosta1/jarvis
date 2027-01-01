@@ -141,3 +141,15 @@
 970.0937 E {"ok":true,"poi-max":233,"poi-su":197,"poi-tot":1376,"prima-max":372,"prima-su":477,"prima-tot":1579,"prova":"apertura","sez":"email"}
 981.3743 E {"ok":true,"poi-max":247,"poi-su":333,"poi-tot":1274,"prima-max":435,"prima-su":301,"prima-tot":1148,"prova":"apertura","sez":"messaggi"}
 990.2582 E {"ok":true,"poi-max":206,"poi-su":174,"poi-tot":1434,"prima-max":283,"prima-su":343,"prima-tot":1458,"prova":"apertura","sez":"telefono"}
+998.8883 E {"ok":true,"poi-max":153,"poi-su":135,"poi-tot":1152,"prima-max":252,"prima-su":220,"prima-tot":1408,"prova":"apertura","sez":"diario"}
+1007.7643 E {"ok":true,"poi-max":254,"poi-su":166,"poi-tot":1438,"prima-max":257,"prima-su":341,"prima-tot":1410,"prova":"apertura","sez":"confidente"}
+1016.6753 E {"ok":true,"poi-max":227,"poi-su":149,"poi-tot":1501,"prima-max":248,"prima-su":242,"prima-tot":1236,"prova":"apertura","sez":"ricordi"}
+1025.5754 E {"ok":true,"poi-max":260,"poi-su":112,"poi-tot":1535,"prima-max":835,"prima-su":380,"prima-tot":1867,"prova":"apertura","sez":"bea"}
+1034.3153 E {"ok":true,"poi-max":209,"poi-su":153,"poi-tot":839,"prima-max":374,"prima-su":219,"prima-tot":1711,"prova":"apertura","sez":"serata"}
+1043.0163 E {"ok":true,"poi-max":103,"poi-su":121,"poi-tot":416,"prima-max":237,"prima-su":272,"prima-tot":801,"prova":"apertura","sez":"musica"}
+1054.4310 E {"ok":true,"poi-max":111,"poi-su":129,"poi-tot":308,"prima-max":178,"prima-su":298,"prima-tot":875,"prova":"apertura","sez":"foto"}
+1065.4379 E {"ok":true,"poi-max":306,"poi-su":348,"poi-tot":1769,"prima-max":558,"prima-su":547,"prima-tot":1889,"prova":"apertura","sez":"app"}
+1076.5542 E {"ok":true,"poi-max":150,"poi-su":145,"poi-tot":970,"prima-max":213,"prima-su":248,"prima-tot":937,"prova":"apertura","sez":"obiettivi"}
+1087.9001 E {"ok":true,"poi-max":1691,"poi-su":277,"poi-tot":3168,"prima-max":1145,"prima-su":1120,"prima-tot":1964,"prova":"apertura","sez":"satellite"}
+1096.6925 E {"ok":true,"poi-max":335,"poi-su":153,"poi-tot":1159,"prima-max":276,"prima-su":330,"prima-tot":1833,"prova":"apertura","sez":"github"}
+1112.2649 E {"ok":true,"poi-max":1108,"poi-su":1388,"poi-tot":1568,"prima-max":345,"prima-su":233,"prima-tot":1181,"prova":"apertura","sez":"supabase"}
