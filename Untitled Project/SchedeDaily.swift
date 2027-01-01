@@ -217,6 +217,9 @@ struct VistaMeteo: View {
 
 // MARK: - BRIEFING: la giornata su un foglio solo
 
+/// Il calendario di iOS aperto fuori dal filo dello schermo, consegnato alla scheda (da lì in poi lo usa solo lei).
+nonisolated private struct CalendarioAperto: @unchecked Sendable { let negozio: EKEventStore }
+
 struct VistaBriefing: View {
     let chiedi: (String) -> Void
     let apri: (SchedaApp) -> Void
@@ -375,8 +378,8 @@ struct VistaBriefing: View {
 
     private func carica() async {
         async let s = SaluteOggi.leggi()
-        // agenda
-        let negozio = EKEventStore()
+        // agenda. 1 gen 2027 (il robot): aprire il calendario di iOS teneva fermo lo schermo mentre il Briefing si apriva: si apre da dietro
+        let negozio = await Task.detached(priority: .userInitiated) { CalendarioAperto(negozio: EKEventStore()) }.value.negozio
         let ok = await withCheckedContinuation { (c: CheckedContinuation<Bool, Never>) in
             let fine: @Sendable (Bool, (any Error)?) -> Void = { ok, _ in c.resume(returning: ok) }
             negozio.requestFullAccessToEvents(completion: fine)
