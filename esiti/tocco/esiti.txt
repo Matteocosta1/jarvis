@@ -6,3 +6,15 @@
 1292.1117 E {"attesa":0,"blocco":0,"chiusa":false,"davanti":"Spesa","dinuovo":false,"frasi":"apri la spesa · apri il diario","modo":"due","ok":false,"prova":"raffica","voluta":"Diario"}
 1304.8693 E {"attesa":0,"blocco":0,"chiusa":false,"davanti":"GitHub","dinuovo":false,"frasi":"apri GitHub · apri il meteo · apri i costi","modo":"tre","ok":false,"prova":"raffica","voluta":"Costi"}
 1314.4511 E {"attesa":0,"blocco":0,"chiusa":false,"davanti":"Messaggi","dinuovo":true,"frasi":"apri i messaggi · chiudi","modo":"apri-chiudi","ok":false,"prova":"raffica","voluta":"-"}
+1321.7589 E {"attesa":0,"blocco":0,"chiusa":false,"davanti":"Costi","dinuovo":true,"frasi":"chiudi · apri i costi","modo":"chiudi-apri","ok":false,"prova":"raffica","voluta":"Costi"}
+1325.4547 E {"attesa":0.0040000000000000001,"blocco":0,"chiusa":true,"davanti":"Sonno","dinuovo":true,"frasi":"apri il sonno · apri i ricordi","modo":"due","ok":false,"prova":"raffica","voluta":"Ricordi"}
+1328.4796 E {"attesa":0.0040000000000000001,"blocco":0,"chiusa":true,"davanti":"Costi","dinuovo":true,"frasi":"apri i costi · apri GitHub · apri il workshop","modo":"tre","ok":false,"prova":"raffica","voluta":"Workshop"}
+1335.0494 E {"attesa":0.0040000000000000001,"blocco":0,"chiusa":false,"davanti":"Diario","dinuovo":true,"frasi":"apri il diario · chiudi","modo":"apri-chiudi","ok":false,"prova":"raffica","voluta":"-"}
+1344.3922 E {"attesa":0.0040000000000000001,"blocco":0,"chiusa":false,"davanti":"Vitals","dinuovo":true,"frasi":"chiudi · apri i vitals","modo":"chiudi-apri","ok":false,"prova":"raffica","voluta":"Vitals"}
+1348.1703 E {"attesa":0.012,"blocco":0,"chiusa":true,"davanti":"Ricordi","dinuovo":true,"frasi":"apri i ricordi · apri la spesa","modo":"due","ok":false,"prova":"raffica","voluta":"Spesa"}
+1351.4276 E {"attesa":0.012,"blocco":0,"chiusa":true,"davanti":"Meteo","dinuovo":true,"frasi":"apri il meteo · apri il workshop · apri GitHub","modo":"tre","ok":false,"prova":"raffica","voluta":"GitHub"}
+1357.2135 E {"attesa":0.012,"blocco":0,"chiusa":false,"davanti":"Spesa","dinuovo":true,"frasi":"apri la spesa · chiudi","modo":"apri-chiudi","ok":false,"prova":"raffica","voluta":"-"}
+1364.9934 E {"attesa":0.012,"blocco":0,"chiusa":false,"davanti":"Meteo","dinuovo":true,"frasi":"chiudi · apri il meteo","modo":"chiudi-apri","ok":false,"prova":"raffica","voluta":"Meteo"}
+1371.0669 E {"attesa":0.029999999999999999,"blocco":0,"chiusa":false,"davanti":"Messaggi","dinuovo":true,"frasi":"apri i messaggi · apri i messaggi","modo":"due","ok":false,"prova":"raffica","voluta":"Messaggi"}
+1377.5890 E {"attesa":0.029999999999999999,"blocco":0,"chiusa":false,"davanti":"Workshop","dinuovo":true,"frasi":"apri il workshop · apri i costi · apri il meteo","modo":"tre","ok":false,"prova":"raffica","voluta":"Meteo"}
+1384.1674 E {"attesa":0.029999999999999999,"blocco":0,"chiusa":false,"davanti":"Sonno","dinuovo":true,"frasi":"apri il sonno · chiudi","modo":"apri-chiudi","ok":false,"prova":"raffica","voluta":"-"}
