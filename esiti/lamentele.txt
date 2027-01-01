@@ -1,0 +1,22 @@
+getpwuid_r did not find a match for uid 501
+Timestamp               Ty Process[PID:TID]
+2027-01-01 02:06:22.720 E  backboardd[1363:504f] [com.apple.BackBoard:EventDelivery] cycle detected between [1342-7] -> [1342-1]
+2027-01-01 02:06:22.720 E  backboardd[1363:504f] [com.apple.BackBoard:EventDelivery] cycle detected between [1342-7] -> [1342-1]
+2027-01-01 02:06:22.725 E  backboardd[1363:504f] [com.apple.BackBoard:EventDelivery] cycle detected between [1342-7] -> [1342-1]
+2027-01-01 02:06:22.725 E  backboardd[1363:504f] [com.apple.BackBoard:EventDelivery] cycle detected between [1342-7] -> [1342-1]
+2027-01-01 02:06:24.266 E  backboardd[1363:504f] [com.apple.BackBoard:EventDelivery] cycle detected between [1342-7] -> [1342-1]
+2027-01-01 02:06:24.266 E  backboardd[1363:504f] [com.apple.BackBoard:EventDelivery] cycle detected between [1342-7] -> [1342-1]
+2027-01-01 02:06:27.902 E  backboardd[1363:4d12] [com.apple.BackBoard:EventDelivery] cycle detected between [1342-9] -> [1342-1]
+2027-01-01 02:06:27.902 E  backboardd[1363:4d12] [com.apple.BackBoard:EventDelivery] cycle detected between [1342-9] -> [1342-1]
+2027-01-01 02:06:32.531 E  backboardd[1363:4d12] [com.apple.BackBoard:EventDelivery] cycle detected between [1342-A] -> [1342-1]
+2027-01-01 02:06:32.531 E  backboardd[1363:4d12] [com.apple.BackBoard:EventDelivery] cycle detected between [1342-A] -> [1342-1]
+2027-01-01 02:06:32.537 E  backboardd[1363:4d12] [com.apple.BackBoard:EventDelivery] cycle detected between [1342-A] -> [1342-1]
+2027-01-01 02:06:32.537 E  backboardd[1363:4d12] [com.apple.BackBoard:EventDelivery] cycle detected between [1342-A] -> [1342-1]
+2027-01-01 02:07:04.055 F  Untitled Project[5803:52a8] [com.apple.SwiftUI:Invalid Configuration] onChange(of: String) action tried to update multiple times per frame.
+2027-01-01 02:07:04.056 F  Untitled Project[5803:52a8] [com.apple.SwiftUI:Invalid Configuration] onChange(of: String) action tried to update multiple times per frame.
+2027-01-01 02:07:04.330 F  Untitled Project[5803:52a8] [com.apple.SwiftUI:Invalid Configuration] onChange(of: String) action tried to update multiple times per frame.
+2027-01-01 02:09:58.764 E  backboardd[1363:5ecf] [com.apple.BackBoard:EventDelivery] cycle detected between [1342-A] -> [1342-1]
+2027-01-01 02:09:58.764 E  backboardd[1363:5ecf] [com.apple.BackBoard:EventDelivery] cycle detected between [1342-A] -> [1342-1]
+2027-01-01 02:11:17.262 E  backboardd[1363:5ecf] [com.apple.BackBoard:EventDelivery] cycle detected between [1342-A] -> [1342-1]
+2027-01-01 02:11:17.262 E  backboardd[1363:5ecf] [com.apple.BackBoard:EventDelivery] cycle detected between [1342-A] -> [1342-1]
+2027-01-01 02:12:54.366 Df log[9313:0] [com.apple.log:] log run noninteractively, parent: 1336 (launchd_sim), args: 'log' 'show' '--last' '100m' '--style' 'compact' '--predicate' 'eventMessage CONTAINS[c] "times per frame" OR eventMessage CONTAINS[c] "cycle detected" OR eventMessage CONTAINS[c] "from within vi
