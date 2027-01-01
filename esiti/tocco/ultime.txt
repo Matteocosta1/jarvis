@@ -1,40 +1,40 @@
-1404.5339 F 100
-1404.6340 F 79
-1404.7006 F 67
-1404.7005 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezEmail n1 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,0
-1404.7674 F 67
-1404.8943 F 127
-1404.9839 F 90
-1405.2505 F 45
-1405.8839 F 45
-1406.2672 F 46
-1406.6340 F 66
-1406.8728 F 89
-1407.0172 F 64
-1407.1009 F 60
-1407.2006 F 73
-1407.2840 F 66
-1407.3673 F 67
-1407.4505 F 66
-1407.5345 F 66
-1407.6173 F 56
-1407.7005 F 57
-1407.7265 E {"attesa":"app","attiva":true,"chi":"app","con":"email","davanti":"Email","fermo":88,"frase":"apri la posta in arrivo","ok":true,"prova":"incrocio","resta":"Email","si":"","stato":"Sezione Email. cartella Arrivo, ultime 72 ore · 8 mail a schermo (dall'alto) · 1. lui@prova.it – «Oggetto di prova 1» – oggi 08:10 – NON LETTA · 2. lui@prova.it"}
-1407.8006 F 100
-1407.8005 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
-1407.9007 F 67
-1407.9840 F 65
-1408.0672 F 67
-1408.1339 F 50
-1408.3507 F 67
-1408.4507 F 67
-1408.5007 F 50
-1408.6006 F 50
-1409.0864 F 132
-1409.0863 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezEmail n1 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
-1409.1840 F 50
-1409.3533 F 68
-1409.5005 F 50
-1409.5506 F 50
-1409.5506 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezEmail n1 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,0
-1409.6506 F 83
+1467.5005 F 50
+1467.5839 F 56
+1467.6129 E {"attesa":"app","attiva":true,"chi":"app","con":"spesa","davanti":"Messaggi","fermo":307,"frase":"apri WhatsApp","ok":true,"prova":"incrocio","resta":"Messaggi","si":"","stato":""}
+1467.7028 F 119
+1467.7027 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
+1467.8006 F 98
+1467.9172 F 83
+1468.0007 F 67
+1468.0674 F 50
+1468.1506 F 49
+1468.3024 F 46
+1468.3506 F 48
+1468.8571 F 46
+1468.8571 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezSpesa n1 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
+1469.0506 F 193
+1469.1963 F 129
+1469.2839 F 88
+1469.4006 F 94
+1469.5269 F 126
+1469.5268 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezSpesa n1 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,0
+1469.6322 F 82
+1469.7172 F 66
+1469.8006 F 54
+1470.1839 F 48
+1471.0672 F 48
+1472.2340 F 48
+1472.4294 E {"attesa":"app","attiva":true,"chi":"app","con":"spesa","davanti":"Spesa","fermo":48,"frase":"sì, mandala","ok":true,"prova":"incrocio","resta":"Spesa","si":"fatta","stato":""}
+1472.5172 F 122
+1472.5172 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
+1472.6840 F 63
+1472.7672 F 60
+1472.8339 F 47
+1473.2006 F 117
+1473.7631 F 55
+1473.7631 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezCuore n1 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
+1474.0672 F 48
+1474.2672 F 136
+1474.3005 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezCuore n1 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,0
+1474.4810 F 180
+1477.3263 E {"attesa":"app","attiva":true,"chi":"app","con":"cuore","davanti":"Cuore","fermo":33,"frase":"va bene","ok":true,"prova":"incrocio","resta":"Cuore","si":"fatta","stato":""}
