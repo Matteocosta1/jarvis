@@ -51,3 +51,21 @@
 641.1706 R pagina ferma dopo in cima: 679 ms, da -117 a 0 di 607
 641.3280 I isola del Workshop: senza gettone
 641.4009 E {"frase":"crea un sito col listino delle serigrafie","ms":229,"ok":true,"prova":"ws-voce","risposta":"Ci lavoro, Sir: di solito un paio di minuti. Può fare altro, Le dico io quando è pronta."}
+673.6078 E {"ferma-ms":187,"lavoro":"e","ok":true,"passi":["Capisco","Codice","Prova","Correggo 1 di 3","Prova","Non finita"],"prova":"ws-segui","secondi":32}
+675.9326 R pagina ferma dopo in cima: 527 ms, da -71 a 0 di 739
+677.0649 E {"ok":true,"passi":["Capisco","Codice","Prova","Correggo 1 di 3","Prova","Non finita"],"presa":true,"prova":"ws-non-finita"}
+679.2667 E {"dove":"26,383 109×26","ferma-ms":993,"ok":false,"prova":"ws-tocco","tasto":"ORBITA"}
+682.4770 E {"dove":"257,383 109×26","ferma-ms":135,"ok":true,"prova":"ws-tocco","tasto":"ESPLOSO"}
+686.5359 E {"dove":"141,383 109×26","ferma-ms":114,"ok":true,"prova":"ws-tocco","tasto":"FUCINA"}
+694.2973 E {"aperta":true,"ok":true,"prova":"ws-fucina-prove"}
+696.0992 I isola del Workshop: senza gettone
+696.7801 E {"dove":"199,759 180×39","ferma-ms":198,"ok":true,"prova":"ws-tocco","tasto":"Correggi"}
+711.9217 E {"ok":true,"prova":"ws-correggi"}
+722.8112 E {"dove":"263,756 59×52","ferma-ms":107,"ok":true,"prova":"ws-tocco","tasto":"Pubblica"}
+724.4474 E {"frase":"JARVIS: «3 prove non passano: «SCHERMO», «TOCCO» e «Somma due lotti». La metto online lo stesso, Sir?»","ok":true,"prova":"ws-pubblica-storta"}
+726.2136 E {"dove":"12,759 180×39","ferma-ms":77,"ok":true,"prova":"ws-tocco","tasto":"No"}
+726.2145 E {"ok":true,"prova":"ws-non-pubblicata"}
+728.3729 E {"dove":"305,59 76×44","ferma-ms":190,"ok":true,"prova":"ws-tocco","tasto":"Torna al Workshop"}
+730.5994 R pagina ferma dopo in cima: 623 ms, da -98 a 0 di 577
+730.7587 I isola del Workshop: senza gettone
+730.7882 E {"frase":"crea un sito vetrina per le tele","ms":188,"ok":true,"prova":"ws-voce","risposta":"Ci lavoro, Sir: di solito un paio di minuti. Può fare altro, Le dico io quando è pronta."}
