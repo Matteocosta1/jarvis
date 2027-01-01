@@ -177,3 +177,9 @@
 946.0766 I prova detta
 963.0822 E {"accesa":true,"attesa":2.5,"davanti":"Meteo","foglio":false,"modo":"dietro","ok":true,"prova":"detta","resta":false,"sez":"app"}
 970.0027 E {"accesa":true,"attesa":0.050000000000000003,"davanti":"Meteo","foglio":false,"modo":"dietro","ok":true,"prova":"detta","resta":false,"sez":"app"}
+977.1527 E {"accesa":true,"attesa":0.29999999999999999,"davanti":"Meteo","foglio":false,"modo":"dietro","ok":true,"prova":"detta","resta":false,"sez":"app"}
+985.7627 E {"accesa":true,"attesa":1.6000000000000001,"davanti":"Meteo","foglio":false,"modo":"dietro","ok":true,"prova":"detta","resta":false,"sez":"app"}
+992.7178 E {"accesa":true,"attesa":0.050000000000000003,"davanti":"-","foglio":false,"modo":"chiusa","ok":true,"prova":"detta","resta":false,"sez":"app"}
+1001.6029 E {"accesa":true,"attesa":1.6000000000000001,"davanti":"-","foglio":false,"modo":"chiusa","ok":true,"prova":"detta","resta":false,"sez":"app"}
+1008.5704 E {"accesa":true,"attesa":0.050000000000000003,"davanti":"Workshop","foglio":false,"modo":"progetto","ok":true,"prova":"detta","resta":false,"sez":"app"}
+1017.6614 E {"accesa":true,"attesa":1.6000000000000001,"davanti":"Workshop","foglio":false,"modo":"progetto","ok":true,"prova":"detta","resta":false,"sez":"app"}

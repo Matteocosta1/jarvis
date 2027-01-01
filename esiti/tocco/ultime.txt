@@ -1,40 +1,40 @@
-964.9609 F 88
-965.0743 F 49
-965.1628 F 45
-965.4884 F 53
-965.5846 F 66
-965.6675 F 65
-965.8132 F 63
-965.8924 F 57
-966.0361 F 77
-966.1673 F 66
-966.2339 F 49
-966.2794 F 45
-966.3712 F 52
-966.5421 F 55
-966.7058 F 165
-966.8264 F 70
-967.0005 F 174
-967.0902 F 55
-967.1660 G fascia -1 riceve? accesa true spenta false rett (359.8500000000001, 119.16666666666666, 38.0, 105.18465914023201) dito (196.66665649414062, 736.0) dentro false foglio false stato 0
-967.1663 G fascia 1 riceve? accesa false spenta false rett (0.0, 0.0, 0.0, 0.0) dito (196.66665649414062, 736.0) dentro false foglio false stato 0
-967.1202 T giu 196.7 736.0 arrivato 967.1747
-967.1774 F 87
-967.1869 T su 196.7 736.0 arrivato 967.2072
-967.2073 M 0
-967.2081 P tick
-967.2840 F 48
-967.3516 F 46
-967.4264 F 59
-967.6513 F 195
-967.6513 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n1 acc navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
-967.9386 F 287
-967.9385 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezMeteo n2 accMeteo navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
-968.1413 F 56
-968.2707 F 59
-968.3435 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezMeteo n2 accMeteo navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,0
-968.4215 F 46
-968.4839 F 62
-968.6006 F 83
-968.7007 F 100
-970.0027 E {"accesa":true,"attesa":0.050000000000000003,"davanti":"Meteo","foglio":false,"modo":"dietro","ok":true,"prova":"detta","resta":false,"sez":"app"}
+1027.2747 F 57
+1027.3841 F 49
+1027.5765 F 56
+1027.7340 F 62
+1027.8174 F 46
+1027.9195 F 80
+1027.9871 F 68
+1028.0341 F 47
+1028.1843 F 50
+1028.3198 F 68
+1028.4173 F 49
+1028.5582 F 77
+1028.7006 F 81
+1028.8020 F 50
+1029.0705 F 118
+1029.2348 F 66
+1029.3459 F 77
+1029.4358 F 50
+1029.5387 F 53
+1029.6743 F 47
+1029.8339 F 50
+1029.9506 F 82
+1030.1063 F 119
+1030.2427 F 62
+1030.3928 F 51
+1030.6293 F 60
+1030.7392 F 54
+1030.8709 F 61
+1031.4587 F 535
+1031.4587 B 318 0x102513f14 < 0x102513f34 < 0x1025167b4 < 0x1024f0f10 < 0x1024fa1d8 < 0x1024e2f5c < 0x1024fa094 < 0x1024fa358 < libsystem_trace.dylib`_os_activity_stream_reflect < libsystem_trace.dylib`_os_log_impl_stream < libsystem_trace.dylib`_os_log_impl_flatten_and_send < libsystem_trace.dylib`_os_log < libsystem_trace.dylib`_os_log_impl < AudioCodecs`_ZN19ACMP4AACBaseDecoder11SetPropertyEjjPKv < AudioCodecs`_ZL11SetPropertyPvjjPKv < AudioToolboxCore`_ZN4acv219AudioConverterChain11SetPropertyEjjPKv < AudioToolboxCore`_ZN4acv216AudioConverterV211setPropertyEjjPKv < AudioToolboxCore`_ZL13with_resolvedP20OpaqueAudioConverterN5caulk12function_refIFiP17AudioConverterAPIEEE < AudioToolboxCore`AudioConverterSetProperty < AudioToolbox`_Z24setDRCCompressionProfileIP18AQConverterOrCodecEvRKT_j < AudioToolbox`_Z28applyCodecLoudnessPropertiesIP18AQConverterOrCodecEvRKT_RKN15LoudnessManager8SettingsE < AudioToolbox`_ZN16AudioQueueObject26SetCodecLoudnessParametersEPNS_19ConverterConnectionE < AudioToolbox`_ZN16AudioQueueObject19IONode_RouteChangedEv < AudioToolbox`_ZN10AQMEDevice23IO_DefaultDeviceChangedEb < AudioToolbox`_ZN10AQMEIO_HAL25HandleDefaultDeviceChangeEjb < AudioToolbox`_ZNSt3__110__function6__funcIZN10AQMEIO_HAL4InitEvE3$_1NS_9allocatorIS3_EEFbjRKN15CAListenerProxy27DeviceAggregateNotificationEEEclEOjS9_ < AudioToolbox`_ZN15CAListenerProxy23DeviceAggregateListener7calloutEjRKNS_12NotificationE < AudioToolbox`_ZN15CAListenerProxy20dispatchNotificationEbRNS_8ListenerERKNS_12NotificationE < AudioToolbox`_ZNSt3__110__function6__funcIZN15CAListenerProxy23DeviceAggregateListenerC1ERS2_NS_8functionIFbjRKNS2_27DeviceAggregateNotificationEEEEE3$_0NS_9allocatorISB_EEFvjEEclEOj < AudioToolbox`_ZN22DefaultDeviceAggregate13callObserversEv < AudioToolbox`_ZN22DefaultDeviceAggregate21buildDefaultAggregateEv < AudioToolbox`_ZN22DefaultDeviceAggregate39setPrimarySessionActiveAndRequiresInputEb < AudioToolbox`_ZZN5caulk15execution_queue4syncIZNS_7reactorI22DefaultDeviceAggregateE4syncIMS3_FvbEvJbEEEDaT_DpOT1_EUlvE_EENSt3__113invoke_resultIS9_JEE4typeEOS9_ENUlPvE_8__invokeESJ_ < libdispatch.dylib`_dispatch_client_callout < libdispatch.dylib`_dispatch_lane_barrier_sync_invoke_and_complete < AudioToolbox`-[ATDefaultDeviceAggregate primarySessionIsDeactivating] < AudioSession`-[AVAudioSession privateSetActive:withOptions:error:accessor:] < AudioSession`-[AVAudioSession setActive:withOptions:error:] < Untitled Project.debug.dylib`$s16Untitled_Project7WiretapC5fermayyF < Untitled Project.debug.dylib`$s16Untitled_Project14VistaObiettiviV9conLavori33_F04B2A6A326D060CABECB978CE8198C3LLQrvgyycfU3_ < Untitled Project.debug.dylib`$s16Untitled_Project11PausaDietroV4body7contentQr7SwiftUI21_ViewModifier_ContentVyACG_tFySb_SbtcfU_ < Untitled Project.debug.dylib`$s16Untitled_Project11ValoreDettoC5dillo_5primo_yx_Sbyx_xtXEtF < Untitled Project.debug.dylib`$s16Untitled_Project8SeCambia33_D39F519903D496675659FC482C49C8D8LLV4body7contentQr7SwiftUI21_ViewModifier_ContentVyADyxGG_tFyx_xtcfU_ < SwiftUICore`$s7SwiftUI21_ValueActionModifier2V04sendD03oldyACyxGSg_tF < SwiftUICore`$s7SwiftUI21ValueActionDispatcherV06updateC0yyFyycfU0_TA < SwiftUICore`$s7SwiftUI6UpdateO6ActionV14callAsFunctionyyF < SwiftUICore`$s7SwiftUI6UpdateO15dispatchActionsyyFZ < SwiftUICore`$s7SwiftUI6UpdateO3endyyFZ < SwiftUICore`$sSo9NSRunLoopC7SwiftUIE11addObserveryyyycFZySo05CFRunbF3RefaSg_So0gB8ActivityVSvSgtcfU_Tf4ddd_n < CoreFoundation`__CFRUNLOOP_IS_CALLING_OUT_TO_AN_OBSERVER_CALLBACK_FUNCTION__ < CoreFoundation`__CFRunLoopDoObservers < CoreFoundation`__CFRunLoopRun < CoreFoundation`CFRunLoopRunSpecific < GraphicsServices`GSEventRunModal < UIKitCore`-[UIApplication _run] < UIKitCore`UIApplicationMain < SwiftUI`$s7SwiftUI17KitRendererCommon33_ACC2C5639A7D76F611E170E831FCA491LLys5NeverOyXlXpFAESpySpys4Int8VGSgGXEfU_ < SwiftUI`$s7SwiftUI6runAppys5NeverOxAA0D0RzlF < SwiftUI`$s7SwiftUI3AppPAAE4mainyyFZ < Untitled Project.debug.dylib`$s16Untitled_Project9JarvisAppV5$mainyyFZ < Untitled Project.debug.dylib`__debug_main_executable_dylib_entry_point < 0x1024dd3d4 < 0x1025aeb98
+1031.4587 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezMeteo n2 accMeteo navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
+1031.6558 F 197
+1031.8032 F 78
+1031.9467 F 76
+1032.0368 F 53
+1032.0727 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezMeteo n2 accMeteo navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,0
+1032.1960 F 55
+1032.3313 F 135
+1032.4462 F 115
+1033.4408 E {"accesa":true,"attesa":2.5,"davanti":"Meteo","foglio":false,"modo":"dietro","ok":true,"prova":"detta","resta":false,"sez":"obiettivi"}
