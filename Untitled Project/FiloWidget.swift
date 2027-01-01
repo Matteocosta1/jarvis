@@ -724,7 +724,10 @@ private struct ArgomentoVista: View {
                                      lasciato(CGPoint(x: v.translation.width, y: v.translation.height), previsto: v.predictedEndTranslation.width)
                                  },
                                  muove: { _ in Filo.condiviso.corre() },
-                                 fine: { s, v in if let s { lasciato(s, previsto: s.x + v.x * 0.25) } }))      // un quarto di secondo, come `predictedEndTranslation`
+                                 fine: { s, v in
+                                     Filo.condiviso.corsaFinita()
+                                     if let s { lasciato(s, previsto: s.x + v.x * 0.25) }      // un quarto di secondo, come `predictedEndTranslation`
+                                 }))
         // appena arrivato (o aggiornato) si accende un attimo; richiamato col dito dal bordo no (come il mockup)
         .brightness(accesa ? 0.35 : 0)
         .onAppear { if Date().timeIntervalSince(a.aggiornato) < 0.6 { accendi() } }
