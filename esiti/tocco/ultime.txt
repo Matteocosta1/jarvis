@@ -1,40 +1,40 @@
-1120.7417 G fascia 1 riceve? accesa false spenta false rett (0.0, 0.0, 0.0, 0.0) dito (196.66665649414062, 356.6666564941406) dentro false foglio false stato 0
-1120.7316 T giu 196.7 356.7 arrivato 1120.7471
-1120.7982 T su 196.7 356.7 arrivato 1120.8185
-1120.8186 M 0
-1121.9173 F 93
-1121.9975 E {"arrivato":true,"chieste":0,"davanti":"Diario","detti":0,"dove":"16,310 361×93","fermo":37,"foglio":"","fuori":false,"nuove":22,"ok":true,"prova":"tocca","rumori":0,"sez":"diario","tasto":"venerdì 1 gennaio, Sereno, Una giornata di prova, numero 1.","tipo":9,"tolte":18}
-1122.2505 F 100
-1122.2505 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 acc navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
-1122.7839 F 115
-1122.7838 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezDiario n1 accDiario navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
-1122.8717 F 46
-1123.0007 F 57
-1123.1104 F 77
-1123.1104 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezDiario n1 accDiario navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,0
-1123.2173 F 47
-1123.2699 F 53
-1123.4067 F 137
-1123.5014 F 95
-1125.8239 F 57
-1125.9172 F 93
-1125.9918 G fascia -1 riceve? accesa true spenta false rett (360.0, 119.16666666666666, 38.0, 105.18465914023201) dito (196.66665649414062, 466.0) dentro false foglio false stato 0
-1125.9919 G fascia 1 riceve? accesa false spenta false rett (0.0, 0.0, 0.0, 0.0) dito (196.66665649414062, 466.0) dentro false foglio false stato 0
-1125.9783 T giu 196.7 466.0 arrivato 1125.9946
-1126.0445 T su 196.7 466.0 arrivato 1126.0523
-1126.0523 M 0
-1127.1505 F 89
-1127.1811 E {"arrivato":true,"chieste":0,"davanti":"Diario","detti":0,"dove":"16,419 361×93","fermo":39,"foglio":"","fuori":false,"nuove":18,"ok":true,"prova":"tocca","rumori":0,"sez":"diario","tasto":"giovedì 31 dicembre, Sereno, Una giornata di prova, numero 2","tipo":9,"tolte":14}
-1127.4172 F 82
-1127.4171 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 acc navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
-1127.9672 F 115
-1127.9672 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezDiario n1 accDiario navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
-1128.0570 F 51
-1128.1506 F 50
-1128.2341 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezDiario n1 accDiario navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,0
-1128.3114 F 77
-1128.3599 F 49
-1128.4505 F 64
-1128.5095 F 59
-1128.6134 F 104
-1128.6980 F 85
+1194.5177 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezConfidente n1 acc navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa104,0
+1194.6174 F 100
+1194.6174 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 acc navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa104,230
+1194.7006 F 83
+1194.7672 F 50
+1195.1838 F 165
+1195.1838 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezConfidente n1 accConfidente navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa104,230
+1195.2610 F 77
+1195.3965 F 46
+1195.4234 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezConfidente n1 accConfidente navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa104,0
+1195.5146 F 91
+1195.5644 F 50
+1195.7172 F 48
+1195.7929 F 76
+1195.8759 F 83
+1197.2697 F 69
+1197.4173 F 46
+1197.6716 F 83
+1197.8173 F 45
+1198.0173 F 122
+1198.1724 E {"ok":true,"prova":"tocca-finita","schermate":2,"sez":"confidente","tasti":10}
+1198.4612 F 149
+1198.4612 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 acc navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa104,230
+1198.9792 F 145
+1198.9791 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezConfidente n1 accConfidente navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa104,230
+1199.0449 F 66
+1199.1614 F 49
+1199.2428 F 56
+1199.2428 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezConfidente n1 accConfidente navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa104,0
+1199.3547 F 71
+1199.4006 F 46
+1199.5245 F 62
+1199.6559 F 72
+1199.7120 F 56
+1201.2506 F 100
+1201.6672 F 115
+1201.6672 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 acc navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa104,230
+1202.3072 F 107
+1202.4126 F 105
+1202.5361 F 124
