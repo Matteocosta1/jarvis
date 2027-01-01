@@ -123,7 +123,8 @@ extension Notification.Name {
 // Il robot: con lo schermo molto occupato SwiftUI salta l'azione di un `.onChange` («tried to update multiple times per frame») e non la ripete. Una
 // sezione chiusa restava davanti, e «Chiudi» non faceva più niente (per la schermata era già chiusa); oppure le icone di JARVIS prendevano il tocco da sotto
 // una sezione aperta. `seCambia` è lo stesso `.onChange`, con una ronda: il `body` gira anche quando l'azione è saltata, e lì si vede che l'ultimo valore
-// detto non è quello di adesso. Se dopo un quarto di secondo è ancora così l'azione la fa girare lei, una volta sola, dall'ultimo valore detto a questo.
+// detto non è quello di adesso. Se un attimo dopo (due occhiate, a 40 millesimi) è ancora così l'azione la fa girare lei, una volta sola, dall'ultimo valore
+// detto a questo. Sul suo iOS 18.6, in cento giri di dita e comandi a caso: otto volte la sezione chiesta non sarebbe salita, o quella chiusa sarebbe rimasta.
 
 /// L'ultimo valore per cui l'azione è girata, e quello di adesso.
 final class ValoreDetto<V: Equatable> {
@@ -164,7 +165,7 @@ final class ValoreDetto<V: Equatable> {
     private func ricontrolla() async {
         var prima: V?
         while !inPari {
-            try? await Task.sleep(for: .milliseconds(120))
+            try? await Task.sleep(for: .milliseconds(40))
             guard !Task.isCancelled else { return }
             guard !inPari, let v = adesso else { break }
             if let p = prima, p == v, let azione {                          // due volte uguale: l'azione è saltata
@@ -191,10 +192,37 @@ private struct SeCambia<V: Equatable>: ViewModifier {
             .onDisappear { pari.ferma() }
     }
 }
+/// Il compito in corso di `compitoPer`.
+final class CompitoSolo {
+    private var compito: Task<Void, Never>?
+    func parte(_ fai: @escaping () async -> Void) {
+        compito?.cancel()
+        compito = Task { await fai() }
+    }
+    func ferma() {
+        compito?.cancel()
+        compito = nil
+    }
+}
+private struct CompitoPer<V: Equatable>: ViewModifier {
+    let valore: V
+    let fai: () async -> Void
+    @State private var solo = CompitoSolo()
+    func body(content: Content) -> some View {
+        content
+            .seCambia(valore, initial: true) { _, _ in solo.parte(fai) }
+            .onDisappear { solo.ferma() }
+    }
+}
 extension View {
     /// `.onChange(of:)` per lo stato che non può restare indietro: chi sta davanti, chi ha il microfono, di chi sono le dita.
     func seCambia<V: Equatable>(_ valore: V, initial: Bool = false, _ azione: @escaping (V, V) -> Void) -> some View {
         modifier(SeCambia(valore: valore, iniziale: initial, azione: azione))
+    }
+    /// `.task(id:)` allo stesso modo: a ogni valore nuovo si ferma il compito di prima e ne parte uno (anche `.task(id:)` ne saltava: il vetro della tab
+    /// alta restava fermo sul fondo di prima).
+    func compitoPer<V: Equatable>(_ valore: V, _ fai: @escaping () async -> Void) -> some View {
+        modifier(CompitoPer(valore: valore, fai: fai))
     }
 }
 

@@ -512,7 +512,7 @@ private struct SchedaFilo: View {
             .allowsHitTesting(false)
         }
         .onGeometryChange(for: CGRect.self) { $0.frame(in: .global) } action: { filo.rettScheda = $0; RegistaTocco.posto("alta", $0.minX) }
-        .task(id: Momento(nata: nata, fondo: fondoVoluto, bersaglio: filo.bersaglio, caldo: calore.caldo, vetro: vetro, nascosta: nascosta)) {
+        .compitoPer(Momento(nata: nata, fondo: fondoVoluto, bersaglio: filo.bersaglio, caldo: calore.caldo, vetro: vetro, nascosta: nascosta)) {
             quieta = false
             try? await Task.sleep(for: .milliseconds(1100))
             if !Task.isCancelled { quieta = true }

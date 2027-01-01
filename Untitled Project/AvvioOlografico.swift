@@ -321,7 +321,7 @@ struct ScrittaAvvio: View {
             }
             .transaction { $0.animation = nil }                              // i passaggi li disegna il tempo, non un'animazione di SwiftUI
             .accessibilityLabel(testo)
-            .onChange(of: testo) { _, nuovo in
+            .seCambia(testo) { _, nuovo in
                 let ora = Date()
                 verso = nuovo
                 cambio = ora
@@ -332,7 +332,7 @@ struct ScrittaAvvio: View {
                     if cambio == ora { ferma = nuovo }                       // arrivata: il testo fermo, niente più fotogrammi
                 }
             }
-            .onChange(of: nome) { _, nuovo in
+            .seCambia(nome) { _, nuovo in
                 acceso = nuovo
                 click = Date()
             }
