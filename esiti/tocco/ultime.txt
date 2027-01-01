@@ -1,40 +1,40 @@
-270.7981 R pagina ferma dopo in cima: 0 ms, da 448 a 448 di 503
-270.9647 R pagina ferma dopo in cima: 0 ms, da 448 a 448 di 503
-271.1252 R pagina ferma dopo in cima: 0 ms, da 448 a 448 di 503
-271.2829 R pagina ferma dopo in cima: 0 ms, da 448 a 448 di 503
-271.4503 R pagina ferma dopo in cima: 0 ms, da 448 a 448 di 503
-271.9215 E {"dove":"141,383 109×26","ferma-ms":23,"ok":true,"prova":"ws-tocco","tasto":"FUCINA"}
-296.7172 F 49
-320.6627 F 83
-331.9709 E {"ferma-ms":83,"lavoro":"b","ok":false,"passi":[],"prova":"ws-segui","secondi":60}
-331.9717 E {"ok":false,"passi":[],"prova":"ws-crea"}
-332.9779 E {"apri":false,"ok":false,"prova":"ws-pronta"}
-333.1445 R pagina ferma dopo trascinata: 0 ms, da 448 a 448 di 503
-333.3147 R pagina ferma dopo trascinata: 0 ms, da 448 a 448 di 503
-333.4792 R pagina ferma dopo trascinata: 0 ms, da 448 a 448 di 503
-333.6490 R pagina ferma dopo trascinata: 0 ms, da 448 a 448 di 503
-333.8082 R pagina ferma dopo trascinata: 0 ms, da 448 a 448 di 503
-333.9632 R pagina ferma dopo trascinata: 0 ms, da 448 a 448 di 503
-334.1287 R pagina ferma dopo trascinata: 0 ms, da 448 a 448 di 503
-334.1289 E {"ok":false,"perché":"non lo trovo","prova":"ws-tocco","tasto":"APRI"}
-341.7693 E {"dove":"-","ok":false,"prova":"ws-dock","tasto":"Voce"}
-341.7704 E {"dove":"-","ok":false,"prova":"ws-dock","tasto":"Modifica"}
-341.7708 E {"dove":"-","ok":false,"prova":"ws-dock","tasto":"Prove"}
-341.7713 E {"dove":"-","ok":false,"prova":"ws-dock","tasto":"Versioni"}
-341.7717 E {"dove":"-","ok":false,"prova":"ws-dock","tasto":"Pubblica"}
-341.7720 E {"dove":"-","ok":false,"prova":"ws-dock","tasto":"Codice"}
-342.7919 E {"ok":false,"perché":"non lo trovo","prova":"ws-tocco","tasto":"Prove"}
-343.3977 E {"correggi":false,"ok":false,"prova":"ws-foglio-prove"}
-344.4259 E {"ok":false,"perché":"non lo trovo","prova":"ws-tocco","tasto":"Somma due lotti, passata"}
-344.4263 E {"ok":false,"prova":"ws-pillola"}
-345.4758 E {"ok":false,"perché":"non lo trovo","prova":"ws-tocco","tasto":"Prova"}
-347.3139 F 58
-350.6974 E {"lavora":false,"ok":false,"prova":"ws-riprova"}
-354.4476 E {"ok":false,"perché":"non lo trovo","prova":"ws-tocco","tasto":"Modifica"}
-357.2523 E {"ok":false,"prova":"ws-sopra-tastiera","sotto":-1,"tastiera":-1,"tasto":"Applica"}
-358.2943 E {"ok":false,"perché":"non lo trovo","prova":"ws-tocco","tasto":"Applica"}
-363.5276 E {"ok":false,"prova":"ws-modifica-parte"}
-364.3480 E {"ok":false,"prova":"ws-foglio-chiuso","sotto":"-"}
-392.5799 E {"ok":false,"prova":"ws-modificata","versione":0}
-396.6322 E {"ok":false,"perché":"non lo trovo","prova":"ws-tocco","tasto":"Modifica"}
-400.0286 E {"ok":false,"perché":"non lo trovo","prova":"ws-tocco","tasto":"Applica"}
+585.9211 R pagina ferma dopo trascinata: 0 ms, da 448 a 448 di 676
+586.0815 R pagina ferma dopo trascinata: 0 ms, da 448 a 448 di 676
+586.2553 R pagina ferma dopo trascinata: 0 ms, da 448 a 448 di 676
+586.4173 R pagina ferma dopo trascinata: 0 ms, da 448 a 448 di 676
+586.5794 R pagina ferma dopo trascinata: 0 ms, da 448 a 448 di 676
+586.7361 R pagina ferma dopo trascinata: 0 ms, da 448 a 448 di 676
+586.7363 E {"ok":false,"perché":"non lo trovo","prova":"ws-tocco","tasto":"Acqua"}
+586.9078 R pagina ferma dopo in cima: 0 ms, da 448 a 448 di 676
+587.0700 R pagina ferma dopo in cima: 0 ms, da 448 a 448 di 676
+587.2200 F 50
+587.2368 R pagina ferma dopo in cima: 0 ms, da 448 a 448 di 676
+587.3377 F 51
+587.4023 R pagina ferma dopo in cima: 0 ms, da 448 a 448 di 676
+587.4537 F 51
+587.5176 F 46
+587.5676 R pagina ferma dopo in cima: 0 ms, da 448 a 448 di 676
+587.5679 E {"ok":false,"prova":"ws-automazione"}
+587.7344 R pagina ferma dopo trascinata: 0 ms, da 448 a 448 di 676
+587.8951 R pagina ferma dopo trascinata: 0 ms, da 448 a 448 di 676
+588.0672 R pagina ferma dopo trascinata: 0 ms, da 448 a 448 di 676
+588.2312 R pagina ferma dopo trascinata: 0 ms, da 448 a 448 di 676
+588.3985 R pagina ferma dopo trascinata: 0 ms, da 448 a 448 di 676
+588.5672 R pagina ferma dopo trascinata: 0 ms, da 448 a 448 di 676
+588.7287 R pagina ferma dopo trascinata: 0 ms, da 448 a 448 di 676
+588.7289 E {"ok":false,"perché":"non lo trovo","prova":"ws-tocco","tasto":"PROVA"}
+589.9302 R pagina ferma dopo trascinata: 0 ms, da 448 a 448 di 676
+590.1012 R pagina ferma dopo trascinata: 0 ms, da 448 a 448 di 676
+590.2675 R pagina ferma dopo trascinata: 0 ms, da 448 a 448 di 676
+590.4324 R pagina ferma dopo trascinata: 0 ms, da 448 a 448 di 676
+590.5985 R pagina ferma dopo trascinata: 0 ms, da 448 a 448 di 676
+590.7691 R pagina ferma dopo trascinata: 0 ms, da 448 a 448 di 676
+590.9337 R pagina ferma dopo trascinata: 0 ms, da 448 a 448 di 676
+590.9338 E {"ok":false,"perché":"non lo trovo","prova":"ws-tocco","tasto":"Denim"}
+591.0987 R pagina ferma dopo in cima: 0 ms, da 448 a 448 di 676
+591.2690 R pagina ferma dopo in cima: 0 ms, da 448 a 448 di 676
+591.4203 F 51
+591.4523 R pagina ferma dopo in cima: 0 ms, da 448 a 448 di 676
+591.6158 R pagina ferma dopo in cima: 0 ms, da 448 a 448 di 676
+591.7841 R pagina ferma dopo in cima: 0 ms, da 448 a 448 di 676
+591.7844 E {"ok":false,"prova":"ws-spenta"}
