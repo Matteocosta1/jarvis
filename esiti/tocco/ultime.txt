@@ -1,4 +1,40 @@
-292.3327 V voci chieste
-296.5095 I regista partito
-296.6016 V iOS: le voci sono cambiate
-296.6838 V voci arrivate in 4353 ms
+350.2019 G fascia 1 riceve? accesa false spenta false rett (0.0, 0.0, 0.0, 0.0) dito (309.6666564941406, 413.0) dentro false foglio false stato 0
+350.1958 T giu 309.7 413.0 arrivato 350.2023
+350.2624 T su 309.7 413.0 arrivato 350.2677
+350.2678 M 0
+350.2681 P tick
+351.2926 F 58
+351.3839 F 91
+351.4746 E {"arrivato":true,"chieste":0,"davanti":"Sonno","detti":0,"dove":"290,394 38×38","fermo":29,"foglio":"","fuori":false,"nuove":1,"ok":true,"prova":"tocca","rumori":1,"sez":"sonno","tasto":"Shazam","tipo":9,"tolte":1}
+351.5672 F 65
+351.6905 G fascia -1 riceve? accesa true spenta false rett (359.8500000000001, 119.16666666666666, 38.0, 105.18465914023201) dito (328.6666564941406, 450.3333282470703) dentro false foglio false stato 0
+351.6905 G fascia 1 riceve? accesa false spenta false rett (0.0, 0.0, 0.0, 0.0) dito (328.6666564941406, 450.3333282470703) dentro false foglio false stato 0
+351.6646 T giu 328.7 450.3 arrivato 351.6917
+351.7312 T su 328.7 450.3 arrivato 351.7517
+351.7518 M 0
+352.7672 F 49
+352.8339 F 67
+352.8437 E {"arrivato":true,"chieste":0,"davanti":"Sonno","detti":0,"dove":"309,431 38×38","fermo":41,"foglio":"","fuori":false,"nuove":0,"ok":false,"prova":"tocca","rumori":0,"sez":"sonno","tasto":"Foto","tipo":9,"tolte":0}
+353.2172 F 82
+353.2519 G fascia -1 riceve? accesa true spenta false rett (359.8500000000001, 119.16666666666666, 38.0, 105.18465914023201) dito (354.6666564941406, 529.3333282470703) dentro false foglio false stato 0
+353.2520 G fascia 1 riceve? accesa false spenta false rett (0.0, 0.0, 0.0, 0.0) dito (354.6666564941406, 529.3333282470703) dentro false foglio false stato 0
+353.2486 T giu 354.7 529.3 arrivato 353.2527
+353.3153 T su 354.7 529.3 arrivato 353.3343
+353.3343 M 0
+353.3348 P tick
+353.5285 F 193
+353.5285 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
+353.5878 F 59
+353.6342 F 46
+353.7408 F 57
+354.4340 E {"arrivato":true,"chieste":1,"davanti":"-","detti":2,"dove":"335,510 38×38","fermo":192,"foglio":"","fuori":false,"nuove":10,"ok":true,"prova":"tocca","rumori":1,"sez":"sonno","tasto":"Ricordi","tipo":9,"tolte":32}
+358.6793 F 61
+359.1874 F 50
+359.1874 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezSonno n1 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
+359.2340 F 47
+359.2868 F 53
+359.5087 F 52
+359.7030 F 66
+359.7029 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezSonno n1 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,0
+359.8094 F 56
+359.8846 F 75
