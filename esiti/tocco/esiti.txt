@@ -63,3 +63,34 @@
 684.2022 E {"ok":true,"prova":"ws-correggi"}
 697.4576 E {"dove":"263,756 59×52","ferma-ms":133,"ok":true,"prova":"ws-tocco","tasto":"Pubblica"}
 698.7733 E {"frase":"JARVIS: «3 prove non passano: «SCHERMO», «TOCCO» e «Somma due lotti». La metto online lo stesso, Sir?»","ok":true,"prova":"ws-pubblica-storta"}
+700.7405 E {"dove":"12,759 180×39","ferma-ms":93,"ok":true,"prova":"ws-tocco","tasto":"No"}
+700.7412 E {"ok":true,"prova":"ws-non-pubblicata"}
+702.4981 E {"dove":"305,59 76×44","ferma-ms":100,"ok":true,"prova":"ws-tocco","tasto":"Torna al Workshop"}
+704.6117 R pagina ferma dopo in cima: 546 ms, da -55 a 0 di 577
+704.7800 I isola del Workshop: senza gettone
+704.8198 E {"frase":"crea un sito vetrina per le tele","ms":207,"ok":true,"prova":"ws-voce","risposta":"Ci lavoro, Sir: di solito un paio di minuti. Può fare altro, Le dico io quando è pronta."}
+721.5090 E {"ferma-ms":187,"lavoro":"f","ok":true,"passi":["Capisco","Codice","Da provare"],"prova":"ws-segui","secondi":16}
+723.7236 R pagina ferma dopo in cima: 562 ms, da -87 a 0 di 813
+724.1814 E {"ok":true,"passi":["Capisco","Codice","Da provare"],"presa":true,"prova":"ws-da-provare"}
+727.6574 R pagina ferma dopo trascinata: 1609 ms, da 168 a 285 di 813
+731.4761 R pagina ferma dopo trascinata: 1923 ms, da 591 a 794 di 813
+733.9779 I isola del Workshop: senza gettone
+734.4446 E {"dove":"303,418 62×22","ferma-ms":199,"ok":true,"prova":"ws-tocco","tasto":"Prova Vetrina"}
+748.0064 E {"ferma-ms":212,"lavoro":"f2","ok":true,"passi":["Prova","Pronta"],"prova":"ws-segui","secondi":12}
+748.0075 E {"ok":true,"passi":["Prova","Pronta"],"prova":"ws-provata-dopo"}
+749.5811 R pagina ferma dopo in cima: 828 ms, da 205 a 0 di 780
+751.8003 E {"dove":"30,616 72×34","ferma-ms":381,"ok":true,"prova":"ws-tocco","tasto":"APRI"}
+754.4803 E {"dove":"134,756 59×52","ferma-ms":197,"ok":true,"prova":"ws-tocco","tasto":"Prove"}
+756.0867 E {"ok":true,"prova":"ws-manca"}
+757.9634 E {"dove":"303,710 76×30","ferma-ms":99,"ok":true,"prova":"ws-tocco","tasto":"METTI"}
+760.5802 E {"ok":true,"prova":"ws-metti","scritto":"-"}
+762.0040 E {"dove":"12,457 180×39","ferma-ms":267,"ok":true,"prova":"ws-tocco","tasto":"Annulla"}
+763.7868 E {"dove":"305,59 76×44","ferma-ms":72,"ok":true,"prova":"ws-tocco","tasto":"Torna al Workshop"}
+764.6513 E {"frase":"a che punto è Listino","ms":6,"ok":true,"prova":"ws-voce","risposta":"Listino non è finita, Sir: 8 prove su 11, non vanno «SCHERMO», «TOCCO» e «Somma due lotti»."}
+764.6541 E {"frase":"a che punto è Magazzino","ms":2,"ok":true,"prova":"ws-voce","risposta":"Magazzino è pronta, Sir: 11 prove su 11."}
+764.6582 E {"frase":"correggi Vetrina","ms":3,"ok":true,"prova":"ws-voce","risposta":"Vetrina è a posto, Sir: 11 prove su 11."}
+764.6634 E {"frase":"chiamami quando hai finito","ms":4,"ok":true,"prova":"ws-voce","risposta":"D'accordo, Sir: la chiamo a ogni lavoro finito."}
+766.4155 R pagina ferma dopo in cima: 532 ms, da -64 a 0 di 734
+767.8578 E {"dove":"16,435 113×100","ferma-ms":96,"ok":true,"prova":"ws-tocco","tasto":"STATO"}
+770.5360 E {"dove":"139,435 113×100","ferma-ms":89,"ok":true,"prova":"ws-tocco","tasto":"IDEE"}
+773.1136 E {"dove":"263,435 113×100","ferma-ms":99,"ok":true,"prova":"ws-tocco","tasto":"COSTI"}

@@ -1,40 +1,40 @@
-695.9782 F 70
-696.1360 F 124
-696.2173 F 50
-696.4005 F 183
-696.6179 F 66
-696.6434 G fascia -1 riceve? accesa true spenta false rett (359.8500000000001, 119.16666666666666, 38.0, 105.18465914023201) dito (293.0, 782.0) dentro false foglio false stato 0
-696.6436 G fascia 1 riceve? accesa false spenta false rett (0.0, 0.0, 0.0, 0.0) dito (293.0, 782.0) dentro false foglio false stato 0
-696.6328 T giu 293.0 782.0 arrivato 696.6441
-696.7016 F 51
-696.6995 T su 293.0 782.0 arrivato 696.7654
-696.7654 M 0
-696.7662 P tick
-696.7880 F 86
-696.9587 F 116
-697.0735 F 89
-697.2673 F 133
-697.3585 F 74
-697.4576 E {"dove":"263,756 59×52","ferma-ms":133,"ok":true,"prova":"ws-tocco","tasto":"Pubblica"}
-697.4602 F 53
-697.5751 F 89
-697.6687 F 67
-697.7576 F 50
-697.8505 F 93
-697.9414 F 56
-698.1338 F 192
-698.2896 F 89
-698.3352 F 46
-698.4208 F 69
-698.5176 F 57
-698.5774 F 60
-698.6233 F 46
-698.6744 F 51
-698.7733 E {"frase":"JARVIS: «3 prove non passano: «SCHERMO», «TOCCO» e «Somma due lotti». La metto online lo stesso, Sir?»","ok":true,"prova":"ws-pubblica-storta"}
-698.7750 F 101
-698.8796 F 105
-698.9569 F 53
-699.0900 F 133
-699.1621 F 72
-699.4339 F 272
-699.5405 F 73
+772.3803 F 77
+772.3861 T su 320.3 485.0 arrivato 772.4021
+772.4022 M 0
+772.4039 P tick
+772.5054 F 99
+772.6339 F 50
+772.7294 F 45
+772.9095 F 52
+773.0506 F 49
+773.1136 E {"dove":"263,435 113×100","ferma-ms":99,"ok":true,"prova":"ws-tocco","tasto":"COSTI"}
+773.1146 F 47
+773.2774 F 143
+773.4189 F 67
+773.5209 F 102
+773.8173 F 66
+773.8846 F 49
+774.0256 F 58
+774.0771 F 51
+774.2773 F 56
+774.3942 F 48
+774.5692 F 149
+774.6567 F 48
+774.7682 F 66
+774.8505 F 65
+775.0172 F 167
+775.1737 G fascia -1 riceve? accesa true spenta false rett (359.8500000000001, 119.16666666666666, 38.0, 105.18465914023201) dito (350.0, 640.0) dentro false foglio false stato 0
+775.1742 G fascia 1 riceve? accesa false spenta false rett (0.0, 0.0, 0.0, 0.0) dito (350.0, 640.0) dentro false foglio false stato 0
+775.1494 T giu 350.0 640.0 arrivato 775.1755
+775.2864 F 101
+775.3757 F 59
+775.4845 F 80
+775.5842 F 67
+775.6340 F 50
+775.7015 F 67
+775.8173 F 90
+775.9161 T su 350.0 400.0 arrivato 775.9452
+775.9453 M 10
+775.9517 F 62
+776.0609 F 82
+776.1925 F 78
