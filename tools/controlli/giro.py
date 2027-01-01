@@ -269,6 +269,7 @@ def resta():
         for i, r in enumerate(L, 1):
             m = re.match(r"\s*(\w+)\.(\w+) = \{", r)
             if m and m[1] in suoi and "[weak" not in r and not re.search(rf"\b{m[1]}\.(?:{m[2]} = nil|congeda\(\))", T): yield b, i, r.strip()[:160]
+            if re.search(r"\bself\.D = D\b", r) and "D = nil" not in T: yield b, i, r.strip()[:160]
 
 
 GIRI = [attese, chiavi, cicli, collegamenti, risorse, trappole, azioni, occupato, polso, strumenti, tu, simboli, finestra, dito, pagine, cambi, resta]

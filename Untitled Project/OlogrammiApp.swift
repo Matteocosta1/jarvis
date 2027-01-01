@@ -44,6 +44,8 @@ final class ProveApp {
     private var ultimoT = 0.0
 
     func crea(_ k: Int) {}
+    /// 1 gen 2027: il Workshop è chiuso. I dati dell'ultimo disegno portano le sue azioni, cioè lui: senza lasciarli restava in memoria a ogni chiusura.
+    func congeda() { D = nil }
 
     func disegna(_ k: Int, _ gc: inout GraphicsContext, _ W: Double, _ H: Double, _ t: Double, _ M: ManoOlo, _ D: DatiAppOlo, piccolo: Bool) {
         self.D = D

@@ -220,7 +220,7 @@ struct VistaObiettivi: View {
                 if registro.obiettivi.contains(where: { $0.accesa && ($0.prossima ?? .distantFuture) < Date() }) { await registro.aggiorna() }
             }
         }
-        .onDisappear { dettatura.ferma() }
+        .onDisappear { dettatura.ferma(); prove.congeda() }
         .chiudiFoglioDietro { dettatura.ferma() }                     // 1 gen 2027: come i Messaggi
         .seCambia(dettatura.testo) { _, nuovo in
             guard dettatura.attivo else { return }

@@ -33,6 +33,8 @@ final class ProveObiettivi {
     private var idsRadar: [Int] = []       // RADAR: l'id dell'obiettivo di ogni punto (nell'ordine dell'ultimo disegno)
 
     func crea(_ k: Int) {}
+    /// 1 gen 2027: come nel Workshop: chiusa la sezione si lascia andare.
+    func congeda() { D = nil }
 
     func disegna(_ k: Int, _ gc: inout GraphicsContext, _ W: Double, _ H: Double, _ t: Double, _ M: ManoOlo, _ D: DatiObiOlo, piccolo: Bool) {
         self.D = D
