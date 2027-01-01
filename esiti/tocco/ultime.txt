@@ -1,40 +1,40 @@
-1634.2849 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezEmail n2 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa104,0
-1634.4175 F 48
-1635.7023 F 69
-1635.8005 F 98
-1635.9401 F 121
-1635.9401 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa104,230
-1636.3639 E {"attiva":true,"casa":true,"chiudi":true,"davanti":"Email","fermo":237,"giro":8,"libero":true,"modo":"normale","ok":true,"prova":"scimmia","storia":"«apri la posta» · bordo-sx · «apri il cuore» · bordo-sx","tab":false,"voci":0}
-1636.4095 F 59
-1636.5051 F 96
-1636.5051 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezSonno n1 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa104,230
-1636.5638 G fascia -1 riceve? accesa true spenta false rett (360.0, 119.16666666666666, 38.0, 104.93309132177578) dito (3.0, 322.0) dentro false foglio false stato 0
-1636.5639 G fascia 1 riceve? accesa false spenta false rett (0.0, 385.0, 64.0, 230.0) dito (3.0, 322.0) dentro false foglio false stato 0
-1636.5532 T giu 3.0 322.0 arrivato 1636.5648
-1636.7901 F 50
-1636.8172 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezSonno n1 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa104,0
-1636.9032 T su 179.3 339.7 arrivato 1636.9150
-1636.9150 M 13
-1636.9236 F 46
-1636.9869 F 63
-1637.0340 F 47
-1637.1023 F 68
-1637.1548 F 52
-1637.4838 F 100
-1637.4838 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa104,230
-1637.5052 G fascia -1 riceve? accesa true spenta false rett (360.0, 119.16666666666666, 38.0, 104.93309132177578) dito (3.0, 592.3333282470703) dentro false foglio false stato 0
-1637.5052 G fascia 1 riceve? accesa true spenta false rett (0.0, 385.0, 64.0, 230.0) dito (3.0, 592.3333282470703) dentro true foglio false stato 0
-1637.4836 T giu 3.0 592.3 arrivato 1637.5059
-1637.5176 G fascia 1 comincia? t (25.0, 0.0) translation (15.0, 0.0) v (1500.0000000013642, 0.0) lavoro false
-1637.5208 G fascia 1 stato 1 t (25.0, 0.0) v (1500.0000000013642, 0.0) fatto false
-1637.5361 G fascia 1 stato 2 t (54.33332824707031, 0.0) v (1551.9999389662553, 0.0) fatto true
-1637.5364 G fascia 1 stato 2 t (54.33332824707031, 0.0) v (1551.9999389662553, 0.0) fatto true
-1637.5364 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba1000 bo0.00 al01 as1.00 sez- n0 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa104,0
-1637.5542 G fascia 1 stato 2 t (78.66665649414062, 0.0) v (1553.9997253432102, 0.0) fatto true
-1637.5720 G fascia 1 stato 2 t (122.66665649414062, 0.0) v (1111.9998779306989, 0.0) fatto true
-1637.6177 G fascia 1 stato 2 t (201.3333282470703, 0.0) v (2584.0000305199283, 0.0) fatto true
-1637.6343 G fascia 1 stato 2 t (236.0, 0.0) v (2304.000183107564, 0.0) fatto true
-1637.6495 T su 239.0 592.3 arrivato 1637.6509
-1637.6509 M 6
-1637.6512 G fascia 1 stato 3 t (236.0, 0.0) v (2304.000183107564, 0.0) fatto true
-1637.7172 F 65
+1699.9012 F 51
+1700.0035 F 58
+1700.0976 F 73
+1700.2398 F 52
+1700.3226 F 54
+1700.6219 F 299
+1700.6219 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba1000 bo0.00 al01 as1.00 sezWorkshop n3 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa104,0
+1700.7006 F 79
+1700.7839 F 64
+1700.9470 F 145
+1701.0809 F 77
+1701.1340 F 53
+1701.2111 F 77
+1701.3359 F 125
+1701.4389 F 103
+1701.5274 F 60
+1701.6340 F 83
+1701.7383 F 87
+1701.8730 F 106
+1702.0178 F 72
+1702.1050 F 62
+1702.2007 F 66
+1702.2840 F 62
+1702.3704 F 70
+1702.4870 F 99
+1702.5839 F 79
+1702.8716 F 271
+1702.9592 F 57
+1703.1914 F 206
+1703.1914 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba1000 bo0.00 al01 as1.00 sez- n0 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa104,0
+1703.2477 F 56
+1703.3574 F 89
+1703.4431 F 59
+1703.5146 F 46
+1703.6627 E {"attiva":true,"casa":true,"chiudi":true,"davanti":"Workshop","fermo":299,"giro":18,"libero":true,"modo":"normale","ok":true,"prova":"scimmia","storia":"bordo-sx · «apri Bea» · «apri la tab bassa» · scorre↑ · «apri il meteo» · «apri il workshop»","tab":true,"voci":0}
+1703.6675 F 58
+1703.6675 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba1010 bo0.00 al01 as1.00 sez- n0 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa104,0
+1703.7552 F 54
+1703.8007 F 45
+1703.9080 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa104,230
