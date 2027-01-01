@@ -18,6 +18,9 @@ pulisci "$D/fasce.swift" | sed 's/private var dito/var dito/; s/private var fine
 # di NavigaSezioni il riconoscitore dei due bordi (la sezione accanto)
 sed -n '/^final class GestoLatiSezioni/,/^}/p' "$A/NavigaSezioni.swift" > "$D/lati.swift"; [ -s "$D/lati.swift" ] || { echo "GestoLatiSezioni non c'è più in NavigaSezioni.swift: si aggiorna il banco"; exit 1; }
 { echo "import Foundation"; pulisci "$D/lati.swift"; } > "$D/src/GestoLati.swift"
+# di ProveOlo la mano che gira gli ologrammi (il dito dentro una pagina che scorre)
+sed -n '/^final class ManoOlo/,/^}/p' "$A/ProveOlo.swift" > "$D/mano.swift"; [ -s "$D/mano.swift" ] || { echo "ManoOlo non c'è più in ProveOlo.swift: si aggiorna il banco"; exit 1; }
+{ echo "import Foundation"; echo "@MainActor"; cat "$D/mano.swift"; } > "$D/src/ManoOlo.swift"
 python3 "$REPO/.github/prove/estrai_palco.py" "$REPO" "$D/src/ComandoTab.swift" >/dev/null
 sed -i 's/^\(final class \|enum \|struct \|private struct \|    private struct \|extension Suoni\)/@MainActor \1/; s/^extension PalcoIcone/@MainActor extension PalcoIcone/' \
   "$D/src/PalcoIcone.swift" "$D/src/RuotaCorona.swift" "$D/src/LenteDock.swift" "$D/src/TabDaParte.swift" "$D/src/GestoFasce.swift" "$D/src/GestoLati.swift"

@@ -14,7 +14,7 @@ public class UIFont { public struct Weight: Sendable { public static let bold = 
 @MainActor public class UIWindowScene: UIResponder {}
 @MainActor open class UIViewController: UIResponder {}
 @MainActor public class UIWindow: UIView { public struct Level: Sendable { public init(rawValue: Double) {} }; public init(windowScene: UIWindowScene) { super.init(frame: .zero) }; public required init?(coder: NSCoder) { nil }; public var windowScene: UIWindowScene? { nil }; public var windowLevel = Level(rawValue: 0); public var rootViewController: UIViewController? }
-@MainActor open class UIView: UIResponder {
+@MainActor open class UIView: UIResponder { open func convert(_ p: CGPoint, from v: UIView?) -> CGPoint { p };
     public init(frame: CGRect) { super.init() }
     public required init?(coder: NSCoder) { super.init() }
     open class var layerClass: AnyClass { CALayer.self }
@@ -32,9 +32,9 @@ public class UIFont { public struct Weight: Sendable { public static let bold = 
     public func addGestureRecognizer(_ g: UIGestureRecognizer) {}
 }
 @MainActor public protocol UIGestureRecognizerDelegate: AnyObject { func gestureRecognizer(_ g: UIGestureRecognizer, shouldRecognizeSimultaneouslyWith other: UIGestureRecognizer) -> Bool }
-@MainActor open class UIGestureRecognizer: NSObject { public enum State: Int { case possible, began, changed, ended, cancelled, failed }; public init(target: Any?, action: Selector?) { super.init() }; public weak var delegate: (any UIGestureRecognizerDelegate)?; public var state: State { .began }; public var numberOfTouches: Int { 1 }; public var view: UIView? { nil }; public func location(in v: UIView?) -> CGPoint { .zero }
+@MainActor open class UIGestureRecognizer: NSObject { public enum State: Int { case possible, began, changed, ended, cancelled, failed }; public init(target: Any?, action: Selector?) { super.init() }; public weak var delegate: (any UIGestureRecognizerDelegate)?; public var state = State.began; public var numberOfTouches: Int { 1 }; public var view: UIView? { nil }; open func location(in v: UIView?) -> CGPoint { .zero }
     public var isEnabled = true, cancelsTouchesInView = true, delaysTouchesBegan = false, delaysTouchesEnded = true
-    open func touchesBegan(_ touches: Set<UITouch>, with event: UIEvent) {}
+    open func touchesBegan(_ touches: Set<UITouch>, with event: UIEvent) {}; open func touchesMoved(_ touches: Set<UITouch>, with event: UIEvent) {}; open func touchesEnded(_ touches: Set<UITouch>, with event: UIEvent) {}; open func touchesCancelled(_ touches: Set<UITouch>, with event: UIEvent) {}
     open func reset() {} }
 public struct UIScrollTypeMask: OptionSet { public let rawValue: Int; public init(rawValue: Int) { self.rawValue = rawValue }; public static let continuous = UIScrollTypeMask(rawValue: 2) }
 open class UIPanGestureRecognizer: UIGestureRecognizer { public var maximumNumberOfTouches = 1, allowedScrollTypesMask: UIScrollTypeMask = []; public func translation(in v: UIView?) -> CGPoint { .zero }; public func velocity(in v: UIView?) -> CGPoint { .zero } }
