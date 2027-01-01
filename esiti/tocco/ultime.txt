@@ -1,40 +1,40 @@
-660.2881 E {"come":"piano","fila":"(37.0, 636.0, 331.0, 112.0)","foto-mosse":405,"ok":true,"prova":"ws-chat-foto","tolti":0}
-660.6987 F 98
-660.7640 F 65
-660.8172 F 53
-661.8878 G fascia -1 riceve? accesa true spenta false rett (359.8500000000001, 119.16666666666666, 38.0, 105.18465914023201) dito (320.0, 692.0) dentro false foglio false stato 0
-661.8879 G fascia 1 riceve? accesa true spenta false rett (0.0, 385.0, 64.0, 230.0) dito (320.0, 692.0) dentro false foglio false stato 0
-661.8718 T giu 320.0 692.0 arrivato 661.8897
-662.0712 T su 100.0 692.0 arrivato 662.0846
-662.0847 M 10
-663.2880 E {"come":"svelto","fila":"(37.0, 636.0, 331.0, 112.0)","foto-mosse":741,"ok":true,"prova":"ws-chat-foto","tolti":0}
-663.5433 F 59
-664.3944 F 277
-664.3943 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al11 as1.00 sez- n0 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
-664.5259 F 132
-664.6007 F 50
-664.6465 F 46
-664.8173 F 171
-664.8691 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al11 as1.00 sez- n0 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa0,230
-664.9695 F 100
-665.0411 F 72
-665.1299 F 89
-665.2194 F 46
-665.5144 F 64
-665.6708 F 70
-666.0866 E {"dove":"(188.0, 174.33333333333331, 190.0, 200.0)","lunga":850,"ok":true,"prova":"ws-filo-c'è"}
-666.2734 G fascia -1 riceve? accesa false spenta false rett (0.0, 0.0, 0.0, 0.0) dito (283.0, 198.3333282470703) dentro false foglio false stato 0
-666.2735 G fascia 1 riceve? accesa true spenta false rett (0.0, 385.0, 64.0, 230.0) dito (283.0, 198.3333282470703) dentro false foglio false stato 0
-666.2642 T giu 283.0 198.3 arrivato 666.2759
-666.3363 F 49
-666.7475 T su 283.0 368.3 arrivato 666.7515
-666.7515 M 20
-668.4917 E {"come":"FILO in giù","da":"283,198","fatti":-325,"ok":true,"pan":"0 1 2","prima":325,"prova":"ws-colpo","velocità":500}
-668.6862 G fascia -1 riceve? accesa false spenta false rett (0.0, 0.0, 0.0, 0.0) dito (283.0, 358.3333282470703) dentro false foglio false stato 0
-668.6862 G fascia 1 riceve? accesa true spenta false rett (0.0, 385.0, 64.0, 230.0) dito (283.0, 358.3333282470703) dentro false foglio false stato 0
-668.6741 T giu 283.0 358.3 arrivato 668.6879
-668.7523 F 46
-669.1575 T su 283.0 188.3 arrivato 669.1693
-669.1694 M 27
-670.2747 F 58
-670.3763 E {"come":"FILO in su","da":"283,358","fatti":325,"ok":true,"pan":"0 1 2","prima":325,"prova":"ws-colpo","velocità":500}
+729.1962 T su 288.7 66.0 arrivato 729.2359
+729.2360 M 5
+729.2506 F 83
+729.4470 F 96
+729.5602 F 91
+729.9173 F 83
+730.2148 G fascia -1 riceve? accesa true spenta false rett (359.8500000000001, 119.16666666666666, 38.0, 105.18465914023201) dito (151.3333282470703, 249.0) dentro false foglio false stato 0
+730.2149 G fascia 1 riceve? accesa false spenta false rett (0.0, 0.0, 0.0, 0.0) dito (151.3333282470703, 249.0) dentro false foglio false stato 0
+730.1937 T giu 151.3 249.0 arrivato 730.2186
+730.2687 F 45
+730.4352 F 45
+730.5183 F 49
+730.6437 T su 241.3 252.0 arrivato 730.6510
+730.6511 M 21
+731.4234 G fascia -1 riceve? accesa true spenta false rett (359.8500000000001, 119.16666666666666, 38.0, 105.18465914023201) dito (256.3333282470703, 249.0) dentro false foglio false stato 0
+731.4234 G fascia 1 riceve? accesa false spenta false rett (0.0, 0.0, 0.0, 0.0) dito (256.3333282470703, 249.0) dentro false foglio false stato 0
+731.4091 T giu 256.3 249.0 arrivato 731.4254
+731.6138 F 45
+731.6091 T su 136.3 252.0 arrivato 731.6218
+731.6218 M 9
+731.7673 F 94
+731.9007 F 65
+732.2695 F 52
+732.3843 F 46
+732.4546 G fascia -1 riceve? accesa true spenta false rett (359.8500000000001, 119.16666666666666, 38.0, 105.18465914023201) dito (161.3333282470703, 249.0) dentro false foglio false stato 0
+732.4549 G fascia 1 riceve? accesa false spenta false rett (0.0, 0.0, 0.0, 0.0) dito (161.3333282470703, 249.0) dentro false foglio false stato 0
+732.4421 T giu 161.3 249.0 arrivato 732.4576
+732.9700 F 45
+733.0487 F 47
+733.2920 F 56
+733.6412 T su 231.3 252.0 arrivato 733.6551
+733.6552 M 60
+734.1386 F 53
+734.3783 E {"davanti":"Email","gesti":"app","gira":"90:108 -120:-214 70:80","male":0,"ok":true,"pagina":true,"prova":"olo","quadro":[16,119,361,260],"resta":true,"scorre":"1900:198 700:195 2600:198","sezione":"email","tocchi":""}
+734.4412 F 57
+734.6537 F 100
+734.8732 F 205
+734.8732 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
+734.9296 F 56
+735.0506 F 67

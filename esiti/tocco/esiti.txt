@@ -153,3 +153,29 @@
 666.0866 E {"dove":"(188.0, 174.33333333333331, 190.0, 200.0)","lunga":850,"ok":true,"prova":"ws-filo-c'è"}
 668.4917 E {"come":"FILO in giù","da":"283,198","fatti":-325,"ok":true,"pan":"0 1 2","prima":325,"prova":"ws-colpo","velocità":500}
 670.3763 E {"come":"FILO in su","da":"283,358","fatti":325,"ok":true,"pan":"0 1 2","prima":325,"prova":"ws-colpo","velocità":500}
+671.8665 E {"come":"FILO in giù","da":"283,198","fatti":-325,"ok":true,"pan":"0 1 2","prima":325,"prova":"ws-colpo","velocità":800}
+673.3453 E {"come":"FILO in su","da":"283,358","fatti":325,"ok":true,"pan":"0 1 2","prima":325,"prova":"ws-colpo","velocità":800}
+674.7253 E {"come":"FILO in giù","da":"283,198","fatti":-325,"ok":true,"pan":"0 2","prima":325,"prova":"ws-colpo","velocità":1200}
+676.1298 E {"come":"FILO in su","da":"283,358","fatti":325,"ok":true,"pan":"0 1 2","prima":325,"prova":"ws-colpo","velocità":1200}
+677.4513 E {"come":"FILO in giù","da":"283,198","fatti":-325,"ok":true,"pan":"0 1 2","prima":325,"prova":"ws-colpo","velocità":1800}
+678.7707 E {"come":"FILO in su","da":"283,358","fatti":325,"ok":true,"pan":"0 1 2","prima":325,"prova":"ws-colpo","velocità":1800}
+680.0742 E {"come":"FILO in giù","da":"283,198","fatti":-325,"ok":true,"pan":"0 1 2","prima":325,"prova":"ws-colpo","velocità":2600}
+681.3536 E {"come":"FILO in su","da":"283,358","fatti":325,"ok":true,"pan":"0 1 2","prima":325,"prova":"ws-colpo","velocità":2600}
+682.0297 E {"come":"FILO in giù","da":"283,198","fatti":0,"ok":false,"pan":"0 1","prima":325,"prova":"ws-colpo","velocità":4000}
+682.7143 E {"come":"FILO in su","da":"283,358","fatti":0,"ok":false,"pan":"0 1","prima":325,"prova":"ws-colpo","velocità":4000}
+682.7297 I finita workshop-scorri in 308.0 s, fotogrammi 11218
+682.7298 I prova filo
+686.0280 E {"aperta":true,"come":"corto","dopo":3,"ok":true,"prima":3,"prova":"filo-sinistra","tab":[176,123.33333333333333,212,259]}
+689.1689 E {"aperta":true,"come":"lungo","dopo":2,"ok":true,"prima":3,"prova":"filo-sinistra","tab":[176,123.33333333333333,212,259]}
+692.0343 E {"aperta":true,"come":"svelto","dopo":2,"ok":true,"prima":3,"prova":"filo-sinistra","tab":[176,123.33333333333333,212,259]}
+695.7950 E {"aperta":true,"come":"calmo","dopo":2,"ok":true,"prima":3,"prova":"filo-sinistra","tab":[176,123.33333333333333,212,259]}
+698.9300 E {"aperta":true,"come":"in diagonale","dopo":3,"ok":true,"prima":3,"prova":"filo-sinistra","tab":[176,123.33333333333333,212,259]}
+702.1281 E {"come":"corto","dopo":3,"era":[176,123.33333333333333,212,259],"ok":true,"prima":3,"prova":"filo-destra","torna":[176,123.33333333333333,212,259],"via":false}
+706.2095 E {"come":"lungo","dopo":3,"era":[176,123.33333333333333,212,259],"ok":true,"prima":3,"prova":"filo-destra","torna":[176,123.33333333333333,212,259],"via":true}
+709.0483 E {"come":"svelto","dopo":3,"era":[176,123.33333333333333,212,259],"ok":false,"prima":3,"prova":"filo-destra","torna":[176,123.33333333333333,212,259],"via":false}
+713.9354 E {"come":"calmo","dopo":3,"era":[176,123.33333333333333,212,259],"ok":true,"prima":3,"prova":"filo-destra","torna":[176,123.33333333333333,212,259],"via":true}
+717.1297 E {"come":"in diagonale","dopo":3,"era":[176,123.33333333333333,212,259],"ok":true,"prima":3,"prova":"filo-destra","torna":[176,123.33333333333333,212,259],"via":false}
+720.8883 E {"davanti":"Spesa","ok":true,"prova":"filo-riga"}
+722.0959 I finita filo in 39.4 s, fotogrammi 12914
+722.0966 I prova olo
+734.3783 E {"davanti":"Email","gesti":"app","gira":"90:108 -120:-214 70:80","male":0,"ok":true,"pagina":true,"prova":"olo","quadro":[16,119,361,260],"resta":true,"scorre":"1900:198 700:195 2600:198","sezione":"email","tocchi":""}
