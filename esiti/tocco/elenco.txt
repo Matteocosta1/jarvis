@@ -1,5 +1,5 @@
-total 78744
-drwxr-xr-x  212 runner  wheel    6784 Jan  1 12:20 .
+total 84720
+drwxr-xr-x  226 runner  wheel    7232 Jan  1 12:22 .
 drwxrwxrwt   19 root    wheel     608 Jan  1 12:20 ..
 -rw-r--r--    1 runner  wheel   28108 Jan  1 12:19 controllo-blocchi.txt
 -rw-r--r--    1 runner  wheel  189710 Jan  1 12:03 foto-inizio.jpg
@@ -91,6 +91,20 @@ drwxrwxrwt   19 root    wheel     608 Jan  1 12:20 ..
 -rw-r--r--    1 runner  wheel  195548 Jan  1 12:08 foto-tocca-interprete-44.jpg
 -rw-r--r--    1 runner  wheel  277834 Jan  1 12:07 foto-tocca-interprete-9.jpg
 -rw-r--r--    1 runner  wheel  277283 Jan  1 12:07 foto-tocca-interprete.jpg
+-rw-r--r--    1 runner  wheel  221405 Jan  1 12:21 foto-tocca-occhi-15.jpg
+-rw-r--r--    1 runner  wheel  221405 Jan  1 12:21 foto-tocca-occhi-16.jpg
+-rw-r--r--    1 runner  wheel  221405 Jan  1 12:21 foto-tocca-occhi-17.jpg
+-rw-r--r--    1 runner  wheel  221405 Jan  1 12:21 foto-tocca-occhi-18.jpg
+-rw-r--r--    1 runner  wheel  221405 Jan  1 12:21 foto-tocca-occhi-19.jpg
+-rw-r--r--    1 runner  wheel  221405 Jan  1 12:21 foto-tocca-occhi-20.jpg
+-rw-r--r--    1 runner  wheel  221405 Jan  1 12:21 foto-tocca-occhi-21.jpg
+-rw-r--r--    1 runner  wheel  221405 Jan  1 12:21 foto-tocca-occhi-22.jpg
+-rw-r--r--    1 runner  wheel  221405 Jan  1 12:21 foto-tocca-occhi-25.jpg
+-rw-r--r--    1 runner  wheel  192422 Jan  1 12:21 foto-tocca-occhi-27.jpg
+-rw-r--r--    1 runner  wheel  192584 Jan  1 12:21 foto-tocca-occhi-28.jpg
+-rw-r--r--    1 runner  wheel  192382 Jan  1 12:21 foto-tocca-occhi-29.jpg
+-rw-r--r--    1 runner  wheel  192344 Jan  1 12:21 foto-tocca-occhi-30.jpg
+-rw-r--r--    1 runner  wheel  192371 Jan  1 12:21 foto-tocca-occhi-32.jpg
 -rw-r--r--    1 runner  wheel  221405 Jan  1 12:20 foto-tocca-occhi.jpg
 -rw-r--r--    1 runner  wheel  267634 Jan  1 12:17 foto-tocca-profiler-12.jpg
 -rw-r--r--    1 runner  wheel  221408 Jan  1 12:17 foto-tocca-profiler-15.jpg
@@ -210,4 +224,4 @@ drwxrwxrwt   19 root    wheel     608 Jan  1 12:20 ..
 -rw-r--r--    1 runner  wheel  192211 Jan  1 12:10 foto-tocca-wiretap.jpg
 -rw-r--r--    1 runner  wheel      18 Jan  1 11:59 prove.txt
 -rw-r--r--    1 runner  wheel     784 Jan  1 12:13 robot.log
--rw-r--r--    1 runner  wheel  584013 Jan  1 12:20 spia.log
+-rw-r--r--    1 runner  wheel  633964 Jan  1 12:22 spia.log

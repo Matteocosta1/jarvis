@@ -1,40 +1,40 @@
-1355.1624 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezConfidente n1 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa104,0
-1355.2480 F 54
-1355.3084 F 60
-1355.4445 F 68
-1355.5508 F 83
-1355.6069 F 56
-1355.8676 F 50
-1355.9672 F 100
-1356.0062 E {"arrivato":true,"chieste":0,"davanti":"Confidente","detti":0,"dove":"30,402 38×38","fermo":128,"foglio":"","fuori":false,"nuove":37,"ok":true,"prova":"tocca","rumori":2,"sez":"occhi","tasto":"Vitals","tipo":9,"tolte":22}
-1356.2509 F 99
-1356.2509 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa104,230
-1356.7909 F 140
-1356.7909 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezOcchi n1 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa104,230
-1356.8537 F 63
-1356.9184 F 65
-1357.0838 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezOcchi n1 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa104,0
-1357.1340 F 50
-1357.4339 F 65
-1358.9347 F 51
-1358.9346 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa104,230
-1359.4338 F 47
-1359.4531 G fascia -1 riceve? accesa true spenta false rett (360.0, 119.16666666666666, 38.0, 104.93309132177578) dito (40.666656494140625, 406.3333282470703) dentro false foglio false stato 0
-1359.4532 G fascia 1 riceve? accesa true spenta false rett (0.0, 385.0, 64.0, 230.0) dito (40.666656494140625, 406.3333282470703) dentro true foglio false stato 0
-1359.4450 T giu 40.7 406.3 arrivato 1359.4538
-1359.4542 S lib1 dita1 prem2 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa104,230
-1359.5117 T su 40.7 406.3 arrivato 1359.5176
-1359.5176 M 0
-1359.5178 P tick
-1359.5184 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa104,230
-1359.7537 F 235
-1359.7537 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezVitals n1 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa104,230
-1359.8363 F 83
-1359.8635 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezVitals n1 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa104,0
-1360.3608 F 436
-1360.3609 B 302 libsystem_kernel.dylib`__psynch_rw_wrlock < libsystem_pthread.dylib`_pthread_rwlock_lock_wait < libsystem_pthread.dylib`_pthread_rwlock_lock_slow < SceneKit`C3DTransactionFlush < CoreFoundation`__CFRUNLOOP_IS_CALLING_OUT_TO_AN_OBSERVER_CALLBACK_FUNCTION__ < CoreFoundation`__CFRunLoopDoObservers < CoreFoundation`__CFRunLoopRun < CoreFoundation`CFRunLoopRunSpecific < GraphicsServices`GSEventRunModal < UIKitCore`-[UIApplication _run] < UIKitCore`UIApplicationMain < SwiftUI`$s7SwiftUI17KitRendererCommon33_ACC2C5639A7D76F611E170E831FCA491LLys5NeverOyXlXpFAESpySpys4Int8VGSgGXEfU_ < SwiftUI`$s7SwiftUI6runAppys5NeverOxAA0D0RzlF < SwiftUI`$s7SwiftUI3AppPAAE4mainyyFZ < Untitled Project.debug.dylib`$s16Untitled_Project9JarvisAppV5$mainyyFZ < Untitled Project.debug.dylib`__debug_main_executable_dylib_entry_point < 0x10428d3d4 < 0x10442eb98
-1360.4390 F 78
-1360.5424 F 59
-1360.7232 F 181
-1361.0839 F 283
-1361.2635 E {"arrivato":true,"chieste":1,"davanti":"Vitals","detti":0,"dove":"21,387 38×38","fermo":436,"foglio":"","fuori":false,"nuove":121,"ok":true,"prova":"tocca","rumori":2,"sez":"occhi","tasto":"Sonno","tipo":9,"tolte":22}
+1419.2251 G fascia 1 riceve? accesa false spenta false rett (0.0, 385.0, 64.0, 230.0) dito (33.0, 786.0) dentro false foglio false stato 0
+1419.2261 F 58
+1419.6006 F 50
+1420.2449 F 59
+1420.3306 E {"arrivato":true,"chieste":0,"davanti":"-","detti":0,"dove":"11,764 44×44","fermo":58,"foglio":"_UIContextMenuActionsOnlyViewContr","fuori":false,"nuove":13,"ok":true,"prova":"tocca","rumori":0,"sez":"occhi","tasto":"Fotocamera","tipo":9,"tolte":112}
+1421.1720 F 129
+1421.1719 S lib0 dita0 prem-1 att1 v1.00 m1.00 fu1 pr0.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezOcchi n1 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa104,230
+1421.3050 F 47
+1421.3505 F 46
+1421.4505 F 59
+1421.5053 F 55
+1421.5517 F 46
+1421.6038 F 52
+1421.6038 S lib0 dita0 prem-1 att1 v1.00 m1.00 fu1 pr0.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezOcchi n1 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa104,0
+1421.7846 F 92
+1423.2684 F 51
+1423.2684 S lib1 dita0 prem-1 att1 v1.00 m1.00 fu1 pr0.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa104,230
+1423.4870 F 50
+1423.8258 F 72
+1424.0006 F 98
+1424.0718 G fascia -1 riceve? accesa true spenta false rett (360.0, 119.16666666666666, 38.0, 104.93309132177578) dito (33.0, 786.0) dentro false foglio false stato 0
+1424.0718 G fascia 1 riceve? accesa true spenta false rett (0.0, 385.0, 64.0, 230.0) dito (33.0, 786.0) dentro false foglio false stato 0
+1424.0527 T giu 33.0 786.0 arrivato 1424.0725
+1424.1194 T su 33.0 786.0 arrivato 1424.1350
+1424.1350 M 0
+1424.1609 G fascia -1 riceve? accesa false spenta false rett (360.0, 119.16666666666666, 38.0, 104.93309132177578) dito (33.0, 786.0) dentro false foglio false stato 0
+1424.1610 G fascia 1 riceve? accesa false spenta false rett (0.0, 385.0, 64.0, 230.0) dito (33.0, 786.0) dentro false foglio false stato 0
+1424.2173 F 55
+1424.4173 F 50
+1424.4672 F 50
+1424.5174 F 50
+1425.1550 F 53
+1425.2113 E {"arrivato":true,"chieste":0,"davanti":"-","detti":0,"dove":"11,764 44×44","fermo":55,"foglio":"_UIContextMenuActionsOnlyViewContr","fuori":false,"nuove":13,"ok":true,"prova":"tocca","rumori":0,"sez":"occhi","tasto":"","tipo":9,"tolte":109}
+1425.4339 F 48
+1425.9012 F 51
+1426.0185 F 117
+1426.0185 S lib0 dita0 prem-1 att1 v1.00 m1.00 fu1 pr0.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezOcchi n1 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa104,230
+1426.4592 S lib0 dita0 prem-1 att1 v1.00 m1.00 fu1 pr0.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezOcchi n1 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa104,0
+1426.5856 F 56
+1426.6785 F 73
