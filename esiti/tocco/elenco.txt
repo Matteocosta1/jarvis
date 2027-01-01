@@ -1,5 +1,5 @@
-total 100488
-drwxr-xr-x  256 runner  wheel    8192 Jan  1 12:24 .
+total 100744
+drwxr-xr-x  256 runner  wheel    8192 Jan  1 12:25 .
 drwxrwxrwt   19 root    wheel     608 Jan  1 12:20 ..
 -rw-r--r--    1 runner  wheel   28108 Jan  1 12:19 controllo-blocchi.txt
 -rw-r--r--    1 runner  wheel  189710 Jan  1 12:03 foto-inizio.jpg
@@ -254,4 +254,4 @@ drwxrwxrwt   19 root    wheel     608 Jan  1 12:20 ..
 -rw-r--r--    1 runner  wheel  192211 Jan  1 12:10 foto-tocca-wiretap.jpg
 -rw-r--r--    1 runner  wheel      18 Jan  1 11:59 prove.txt
 -rw-r--r--    1 runner  wheel     784 Jan  1 12:13 robot.log
--rw-r--r--    1 runner  wheel  718700 Jan  1 12:24 spia.log
+-rw-r--r--    1 runner  wheel  827211 Jan  1 12:25 spia.log
