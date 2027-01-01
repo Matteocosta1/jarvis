@@ -1,7 +1,6 @@
-total 43000
-drwxr-xr-x  107 runner  wheel    3424 Jan  1 12:11 .
-drwxrwxrwt   17 root    wheel     544 Jan  1 12:02 ..
--rw-r--r--    1 runner  wheel       3 Jan  1 12:10 bloccato.txt
+total 50520
+drwxr-xr-x  126 runner  wheel    4032 Jan  1 12:12 .
+drwxrwxrwt   18 root    wheel     576 Jan  1 12:11 ..
 -rw-r--r--    1 runner  wheel   18780 Jan  1 12:10 controllo-blocchi.txt
 -rw-r--r--    1 runner  wheel  189710 Jan  1 12:03 foto-inizio.jpg
 -rw-r--r--    1 runner  wheel  203112 Jan  1 12:08 foto-sordo-1.jpg
@@ -102,7 +101,27 @@ drwxrwxrwt   17 root    wheel     544 Jan  1 12:02 ..
 -rw-r--r--    1 runner  wheel  184233 Jan  1 12:04 foto-tocca-sonno-36.jpg
 -rw-r--r--    1 runner  wheel  185279 Jan  1 12:03 foto-tocca-sonno-9.jpg
 -rw-r--r--    1 runner  wheel  184974 Jan  1 12:03 foto-tocca-sonno.jpg
+-rw-r--r--    1 runner  wheel  192185 Jan  1 12:11 foto-tocca-wiretap-10.jpg
+-rw-r--r--    1 runner  wheel  192264 Jan  1 12:11 foto-tocca-wiretap-11.jpg
+-rw-r--r--    1 runner  wheel  192272 Jan  1 12:11 foto-tocca-wiretap-13.jpg
+-rw-r--r--    1 runner  wheel  192222 Jan  1 12:11 foto-tocca-wiretap-14.jpg
+-rw-r--r--    1 runner  wheel  192225 Jan  1 12:11 foto-tocca-wiretap-15.jpg
+-rw-r--r--    1 runner  wheel  192181 Jan  1 12:11 foto-tocca-wiretap-16.jpg
+-rw-r--r--    1 runner  wheel  192198 Jan  1 12:11 foto-tocca-wiretap-17.jpg
+-rw-r--r--    1 runner  wheel  192214 Jan  1 12:11 foto-tocca-wiretap-18.jpg
+-rw-r--r--    1 runner  wheel  192243 Jan  1 12:11 foto-tocca-wiretap-19.jpg
+-rw-r--r--    1 runner  wheel  192209 Jan  1 12:11 foto-tocca-wiretap-20.jpg
+-rw-r--r--    1 runner  wheel  192204 Jan  1 12:11 foto-tocca-wiretap-21.jpg
+-rw-r--r--    1 runner  wheel  192232 Jan  1 12:11 foto-tocca-wiretap-22.jpg
+-rw-r--r--    1 runner  wheel  192197 Jan  1 12:11 foto-tocca-wiretap-23.jpg
+-rw-r--r--    1 runner  wheel  192275 Jan  1 12:11 foto-tocca-wiretap-24.jpg
+-rw-r--r--    1 runner  wheel  192223 Jan  1 12:11 foto-tocca-wiretap-25.jpg
+-rw-r--r--    1 runner  wheel  192222 Jan  1 12:11 foto-tocca-wiretap-26.jpg
+-rw-r--r--    1 runner  wheel  193150 Jan  1 12:11 foto-tocca-wiretap-29.jpg
+-rw-r--r--    1 runner  wheel  192226 Jan  1 12:11 foto-tocca-wiretap-32.jpg
+-rw-r--r--    1 runner  wheel  192246 Jan  1 12:12 foto-tocca-wiretap-36.jpg
+-rw-r--r--    1 runner  wheel  192253 Jan  1 12:11 foto-tocca-wiretap-9.jpg
 -rw-r--r--    1 runner  wheel  192211 Jan  1 12:10 foto-tocca-wiretap.jpg
 -rw-r--r--    1 runner  wheel      18 Jan  1 11:59 prove.txt
 -rw-r--r--    1 runner  wheel     699 Jan  1 12:08 robot.log
--rw-r--r--    1 runner  wheel  288860 Jan  1 12:11 spia.log
+-rw-r--r--    1 runner  wheel  315344 Jan  1 12:12 spia.log
