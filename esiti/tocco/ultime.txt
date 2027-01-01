@@ -1,40 +1,40 @@
-1816.9380 F 1337
-1816.9412 E {"attesa":0.10000000000000001,"davanti":"-","microfono":false,"modo":"chiusa","ok":true,"prova":"volo","sentinella":false,"sez":"Profiler"}
-1817.0493 F 111
-1817.0493 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezProfiler n1 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
-1817.1345 F 85
-1817.2189 F 84
-1817.3173 F 98
-1817.4009 F 84
-1817.5340 F 133
-1817.6172 F 83
-1817.6172 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezProfiler n1 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,0
-1817.7840 F 167
-1817.9565 F 173
-1818.0339 F 48
-1818.1507 F 89
-1818.2340 F 55
-1818.3173 F 64
-1818.4505 F 112
-1818.5339 F 62
-1818.6173 F 63
-1818.7007 F 50
-1818.7840 F 67
-1818.9507 F 167
-1819.0506 F 50
-1819.1506 F 65
-1819.2587 F 58
-1819.2586 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
-1819.4174 F 100
-1819.5173 F 63
-1819.5839 F 49
-1819.7506 F 116
-1819.8673 F 117
-1820.0346 F 167
-1820.3674 F 49
-1820.5673 F 49
-1820.6449 E {"attesa":0.5,"davanti":"-","microfono":false,"modo":"dietro","ok":true,"prova":"volo","sentinella":false,"sez":"Profiler"}
-1820.7680 F 84
-1820.7679 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezProfiler n1 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
-1820.8506 F 83
-1820.9672 F 117
+1874.8874 F 52
+1875.3672 F 182
+1875.4956 F 128
+1875.4956 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezSentinella n1 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
+1875.5534 F 58
+1875.6508 F 74
+1875.6839 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezSentinella n1 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,0
+1875.8672 F 183
+1875.9732 F 106
+1876.0339 F 61
+1876.2710 F 237
+1876.5172 F 48
+1876.5699 F 53
+1876.6340 F 50
+1876.7340 F 48
+1876.8339 F 65
+1877.2400 F 89
+1877.2400 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
+1877.4506 F 50
+1877.5839 F 50
+1877.9506 F 61
+1878.3509 F 50
+1878.6106 F 93
+1879.0339 F 116
+1879.1077 F 50
+1879.5032 F 51
+1879.5839 F 49
+1879.7344 F 49
+1879.8840 F 49
+1880.1672 F 66
+1880.1956 E {"attesa":1.6000000000000001,"davanti":"-","microfono":false,"modo":"chiusa","ok":true,"prova":"volo","sentinella":false,"sez":"Sentinella"}
+1880.4339 F 67
+1880.5505 F 83
+1880.9172 F 215
+1881.1530 F 119
+1881.8382 F 88
+1881.8411 I finita volo in 233.6 s, fotogrammi 6713
+1881.8413 I prova riposo
+1881.9506 F 67
+1882.0505 F 66
