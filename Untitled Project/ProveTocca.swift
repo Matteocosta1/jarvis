@@ -479,6 +479,7 @@ extension RegistaTocco {
                                                "davanti": davanti]
                     if davanti != (modo == "chiusa" ? "-" : "Meteo") { riga["ok"] = false }
                     if modo != "chiusa", c.torna {
+                        await taci()                                          // mentre JARVIS parla un comando scritto va al cervello
                         _ = g.jarvis.comandoScritto(c.frase)
                         await dormi(3)
                         riga["tornata"] = davanti
@@ -489,6 +490,46 @@ extension RegistaTocco {
                 }
             }
             await comanda(["avvisi": 1], attesa: 30)
+            scarica()
+        }
+    }
+
+    // MARK: DETTA e il microfono
+
+    /// DETTA acceso col dito (CREA del Workshop e degli Obiettivi) e poi via: un'altra sezione, la sezione chiusa, un progetto aperto, anche mentre si sta
+    /// ancora accendendo. Dopo, il microfono è di JARVIS.
+    func provaDetta() async {
+        guard let g = ganci else { return }
+        FintoCervello.parti()
+        FintoWorkshop.parti()
+        for r in [Reparto.app, .obiettivi] where !robotMuto {
+            var primo = true
+            for (attesa, modo) in [(2.5, "dietro"), (0.05, "dietro"), (0.3, "dietro"), (1.6, "dietro"), (0.05, "chiusa"), (1.6, "chiusa"), (0.05, "progetto"), (1.6, "progetto")] where !robotMuto {
+                await riapri(r, giu: 0)
+                var tasto: Tasto?
+                for _ in 0..<6 {
+                    tasto = (await censito("detta")).first { $0.nome.lowercased() == "detta" && $0.rett.midY > 130 && $0.rett.midY < 740 }
+                    if tasto != nil { break }
+                    guard let s = pagina() else { break }
+                    s.setContentOffset(CGPoint(x: 0, y: min(s.contentOffset.y + 320, s.contentSize.height - s.bounds.height + s.adjustedContentInset.bottom)), animated: false)
+                    await dormi(0.4)
+                }
+                guard let t = tasto else { esito("detta", ["ok": false, "sez": r.rawValue, "modo": modo, "manca": true]); continue }
+                await tocco(CGPoint(x: t.rett.midX, y: t.rett.midY))
+                if primo { await dormi(1.5); await comanda(["avvisi": 1], attesa: 30); await dormi(1); await comanda(["avvisi": 1], attesa: 30); primo = false }
+                await dormi(attesa)
+                let accesa = WiretapAperto.inRegistrazione
+                switch modo {
+                case "dietro": _ = g.jarvis.comandoScritto("apri il meteo")
+                case "chiusa": g.chiudiSezioni()
+                default:
+                    let nome: String = (r == .app ? OfficinaApp.condivisa.progetti.first?.nome : RegistroObiettivi.condiviso.obiettivi.first?.nome) ?? ""
+                    _ = nome.isEmpty ? nil : await Regia.condivisa.subito("apri " + nome)
+                }
+                await dormi(2.5)
+                esito("detta", ["ok": !WiretapAperto.inRegistrazione && !UIApplication.shared.isIdleTimerDisabled, "sez": r.rawValue, "modo": modo, "attesa": attesa, "accesa": accesa,
+                                "resta": WiretapAperto.inRegistrazione, "davanti": davanti])
+            }
             scarica()
         }
     }
