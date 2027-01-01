@@ -1,40 +1,40 @@
-347.6177 F 531
-347.6177 B 324 libsystem_kernel.dylib`mach_msg2_trap < libsystem_kernel.dylib`mach_msg2_internal < libsystem_kernel.dylib`mach_msg_overwrite < libsystem_kernel.dylib`mach_msg < libdispatch.dylib`_dispatch_mach_send_and_wait_for_reply < libdispatch.dylib`dispatch_mach_send_with_result_and_wait_for_reply < libxpc.dylib`xpc_connection_send_message_with_reply_sync < BoardServices`-[BSXPCServiceConnectionMessage _sendWithMode:] < BoardServices`-[BSXPCServiceConnectionMessage sendSynchronouslyWithError:] < BoardServices`__71+[BSXPCServiceConnectionProxy createImplementationOfProtocol:forClass:]_block_invoke < ActivityKit`block_destroy_helper.83 < ActivityKit`block_destroy_helper.83 < ActivityKit`block_destroy_helper.43 < libswiftDispatch.dylib`$sxs5Error_pIgrzo_xsAA_pIegrzo_lTRTA < libswiftDispatch.dylib`$sxs5Error_pIgrzo_xsAA_pIegrzo_lTRTA.64 < libswiftDispatch.dylib`$sSo17OS_dispatch_queueC8DispatchE11_syncHelper33_F417D752D2C4E9330E1C700411CE0C6ALL2fn7execute6rescuexyyyXEXE_xyKXExs5Error_pKXEtKlFyxyKcXEfU_yyXEfU_ < libswiftDispatch.dylib`$sSiIgy_SiIegy_TRTA < libswiftDispatch.dylib`$sIeg_IyB_TR < libdispatch.dylib`_dispatch_client_callout < libdispatch.dylib`_dispatch_lane_barrier_sync_invoke_and_complete < libswiftDispatch.dylib`$sSo17OS_dispatch_queueC8DispatchE12asyncAndWait7executexxyKXE_tKlFyyyXEcABcfu_yyyXEcfu0_Tm < libswiftDispatch.dylib`$sSo17OS_dispatch_queueC8DispatchE4sync7executexxyKXE_tKlFyyyXEcABcfu_yyyXEcfu0_TA < libswiftDispatch.dylib`$sSo17OS_dispatch_queueC8DispatchE11_syncHelper33_F417D752D2C4E9330E1C700411CE0C6ALL2fn7execute6rescuexyyyXEXE_xyKXExs5Error_pKXEtKlF < libswiftDispatch.dylib`$sSo17OS_dispatch_queueC8DispatchE12asyncAndWait7executexxyKXE_tKlFTm < libswiftDispatch.dylib`$sSo17OS_dispatch_queueC8DispatchE4sync7executexxyKXE_tKlF < ActivityKit`block_destroy_helper.43 < ActivityKit`block_destroy_helper.39 < ActivityKit`block_destroy_helper.39 < Untitled Project.debug.dylib`$s16Untitled_Project11IsolaJarvisO8workshopyyAA11ProgettoAppVFZ < Untitled Project.debug.dylib`$s16Untitled_Project9AppApertaV11seguiLavoro33_47BB73821D4695CB9647BE3B20532E2ALLyyF < Untitled Project.debug.dylib`$s16Untitled_Project9AppApertaV7riprova33_47BB73821D4695CB9647BE3B20532E2ALL8correggiySb_tYaFTY2_ < libswift_Concurrency.dylib`_ZN5swift34runJobInEstablishedExecutorContextEPNS_3JobE < libswift_Concurrency.dylib`_ZL17swift_job_runImplPN5swift3JobENS_17SerialExecutorRefE < libdispatch.dylib`_dispatch_main_queue_drain < libdispatch.dylib`_dispatch_main_queue_callback_4CF < CoreFoundation`__CFRUNLOOP_IS_SERVICING_THE_MAIN_DISPATCH_QUEUE__ < CoreFoundation`__CFRunLoopRun < CoreFoundation`CFRunLoopRunSpecific < GraphicsServices`GSEventRunModal < UIKitCore`-[UIApplication _run] < UIKitCore`UIApplicationMain < SwiftUI`$s7SwiftUI17KitRendererCommon33_ACC2C5639A7D76F611E170E831FCA491LLys5NeverOyXlXpFAESpySpys4Int8VGSgGXEfU_ < SwiftUI`$s7SwiftUI6runAppys5NeverOxAA0D0RzlF < SwiftUI`$s7SwiftUI3AppPAAE4mainyyFZ < Untitled Project.debug.dylib`$s16Untitled_Project9JarvisAppV5$mainyyFZ < Untitled Project.debug.dylib`__debug_main_executable_dylib_entry_point < 0x1041f53d4 < 0x1042d2b98
-347.7423 E {"dove":"12,759 367×39","ferma-ms":531,"ok":false,"prova":"ws-tocco","tasto":"Prova"}
-347.7427 F 125
-347.9340 F 150
-348.0626 F 129
-348.1510 F 88
-348.2111 F 60
-348.2602 F 49
-348.4339 F 138
-348.5211 F 87
-348.6429 F 122
-348.7571 F 114
-348.8625 F 105
-348.9635 F 63
-349.1296 F 145
-349.2027 F 73
-349.2694 F 67
-349.3575 F 88
-349.4448 F 87
-349.5173 F 72
-349.6181 F 101
-349.9476 F 329
-350.2289 F 281
-350.2290 B 312 libobjc.A.dylib`objc_msgSend < Foundation`+[NSData(NSData) data] < AXRuntime`-[NSObject(AXPropertyListCoersion) _axRecursivelyPropertyListCoercedRepresentationWithError:] < AXRuntime`-[NSDictionary(AXPropertyListCoersion) _axRecursivelyPropertyListCoercedRepresentationWithError:] < AXRuntime`-[NSDictionary(AXPropertyListCoersion) _axRecursivelyPropertyListCoercedRepresentationWithError:] < AXRuntime`-[NSDictionary(AXPropertyListCoersion) _axRecursivelyPropertyListCoercedRepresentationWithError:] < AXRuntime`-[NSArray(AXPropertyListCoersion) _axRecursivelyPropertyListCoercedRepresentationWithError:] < AXRuntime`-[NSDictionary(AXPropertyListCoersion) _axRecursivelyPropertyListCoercedRepresentationWithError:] < AXRuntime`-[NSArray(AXPropertyListCoersion) _axRecursivelyPropertyListCoercedRepresentationWithError:] < AXRuntime`-[NSDictionary(AXPropertyListCoersion) _axRecursivelyPropertyListCoercedRepresentationWithError:] < AXRuntime`-[NSArray(AXPropertyListCoersion) _axRecursivelyPropertyListCoercedRepresentationWithError:] < AXRuntime`-[NSDictionary(AXPropertyListCoersion) _axRecursivelyPropertyListCoercedRepresentationWithError:] < AXRuntime`-[NSArray(AXPropertyListCoersion) _axRecursivelyPropertyListCoercedRepresentationWithError:] < AXRuntime`-[NSDictionary(AXPropertyListCoersion) _axRecursivelyPropertyListCoercedRepresentationWithError:] < AXRuntime`-[NSArray(AXPropertyListCoersion) _axRecursivelyPropertyListCoercedRepresentationWithError:] < AXRuntime`-[NSDictionary(AXPropertyListCoersion) _axRecursivelyPropertyListCoercedRepresentationWithError:] < AXRuntime`-[NSArray(AXPropertyListCoersion) _axRecursivelyPropertyListCoercedRepresentationWithError:] < AXRuntime`-[NSDictionary(AXPropertyListCoersion) _axRecursivelyPropertyListCoercedRepresentationWithError:] < AXRuntime`-[NSArray(AXPropertyListCoersion) _axRecursivelyPropertyListCoercedRepresentationWithError:] < AXRuntime`-[NSDictionary(AXPropertyListCoersion) _axRecursivelyPropertyListCoercedRepresentationWithError:] < AXRuntime`-[NSArray(AXPropertyListCoersion) _axRecursivelyPropertyListCoercedRepresentationWithError:] < AXRuntime`-[NSDictionary(AXPropertyListCoersion) _axRecursivelyPropertyListCoercedRepresentationWithError:] < AXRuntime`AXSerializeCFType3 < AXRuntime`AXSerializeWrapper < AXRuntime`_AXXMIGCopyParameterizedAttributeValue < AXRuntime`AXUIElementCopyParameterizedAttributeValueRecursive < AXRuntime`AXUIElementCopyParameterizedAttributeValue < XCTAutomationSupport`-[XCTAccessibilityFramework userTestingSnapshotForElement:options:error:] < XCTAutomationSupport`-[XCTElementSnapshotRequest(PlatformImplementation) accessibilitySnapshotOrError:] < XCTAutomationSupport`__56-[XCTElementSnapshotRequest loadSnapshotAndReturnError:]_block_invoke_2 < XCTAutomationSupport`__XCTPerformOnMainRunLoop_block_invoke < CoreFoundation`__CFRUNLOOP_IS_CALLING_OUT_TO_A_BLOCK__ < CoreFoundation`__CFRunLoopDoBlocks < CoreFoundation`__CFRunLoopRun < CoreFoundation`CFRunLoopRunSpecific < GraphicsServices`GSEventRunModal < UIKitCore`-[UIApplication _run] < UIKitCore`UIApplicationMain < SwiftUI`$s7SwiftUI17KitRendererCommon33_ACC2C5639A7D76F611E170E831FCA491LLys5NeverOyXlXpFAESpySpys4Int8VGSgGXEfU_ < SwiftUI`$s7SwiftUI6runAppys5NeverOxAA0D0RzlF < SwiftUI`$s7SwiftUI3AppPAAE4mainyyFZ < Untitled Project.debug.dylib`$s16Untitled_Project9JarvisAppV5$mainyyFZ < Untitled Project.debug.dylib`__debug_main_executable_dylib_entry_point < 0x1041f53d4 < 0x1042d2b98
-350.5587 F 330
-350.5587 B 302 CoreFoundation`__CFStringAppendFormatCore < CoreFoundation`__CFStringAppendFormatCore < CoreFoundation`_CFStringCreateWithFormatAndArgumentsReturningMetadata < CoreFoundation`_CFStringCreateWithFormatAndArgumentsAux2 < Foundation`+[NSString stringWithFormat:] < AXRuntime`-[NSNumber(AXPropertyListCoersion) _axDictionaryKeyReplacementRepresentation] < AXRuntime`-[NSDictionary(AXPropertyListCoersion) _axRecursivelyPropertyListCoercedRepresentationWithError:] < AXRuntime`-[NSDictionary(AXPropertyListCoersion) _axRecursivelyPropertyListCoercedRepresentationWithError:] < AXRuntime`-[NSDictionary(AXPropertyListCoersion) _axRecursivelyPropertyListCoercedRepresentationWithError:] < AXRuntime`-[NSDictionary(AXPropertyListCoersion) _axRecursivelyPropertyListCoercedRepresentationWithError:] < AXRuntime`-[NSArray(AXPropertyListCoersion) _axRecursivelyPropertyListCoercedRepresentationWithError:] < AXRuntime`-[NSDictionary(AXPropertyListCoersion) _axRecursivelyPropertyListCoercedRepresentationWithError:] < AXRuntime`-[NSArray(AXPropertyListCoersion) _axRecursivelyPropertyListCoercedRepresentationWithError:] < AXRuntime`-[NSDictionary(AXPropertyListCoersion) _axRecursivelyPropertyListCoercedRepresentationWithError:] < AXRuntime`-[NSArray(AXPropertyListCoersion) _axRecursivelyPropertyListCoercedRepresentationWithError:] < AXRuntime`-[NSDictionary(AXPropertyListCoersion) _axRecursivelyPropertyListCoercedRepresentationWithError:] < AXRuntime`-[NSArray(AXPropertyListCoersion) _axRecursivelyPropertyListCoercedRepresentationWithError:] < AXRuntime`-[NSDictionary(AXPropertyListCoersion) _axRecursivelyPropertyListCoercedRepresentationWithError:] < AXRuntime`-[NSArray(AXPropertyListCoersion) _axRecursivelyPropertyListCoercedRepresentationWithError:] < AXRuntime`-[NSDictionary(AXPropertyListCoersion) _axRecursivelyPropertyListCoercedRepresentationWithError:] < AXRuntime`-[NSArray(AXPropertyListCoersion) _axRecursivelyPropertyListCoercedRepresentationWithError:] < AXRuntime`-[NSDictionary(AXPropertyListCoersion) _axRecursivelyPropertyListCoercedRepresentationWithError:] < AXRuntime`-[NSArray(AXPropertyListCoersion) _axRecursivelyPropertyListCoercedRepresentationWithError:] < AXRuntime`-[NSDictionary(AXPropertyListCoersion) _axRecursivelyPropertyListCoercedRepresentationWithError:] < AXRuntime`-[NSArray(AXPropertyListCoersion) _axRecursivelyPropertyListCoercedRepresentationWithError:] < AXRuntime`-[NSDictionary(AXPropertyListCoersion) _axRecursivelyPropertyListCoercedRepresentationWithError:] < AXRuntime`AXSerializeCFType3 < AXRuntime`AXSerializeWrapper < AXRuntime`_AXXMIGCopyParameterizedAttributeValue < AXRuntime`_XCopyParameterizedAttributeValue < AXRuntime`mshMIGPerform < CoreFoundation`__CFRUNLOOP_IS_CALLING_OUT_TO_A_SOURCE1_PERFORM_FUNCTION__ < CoreFoundation`__CFRunLoopDoSource1 < CoreFoundation`__CFRunLoopRun < CoreFoundation`CFRunLoopRunSpecific < GraphicsServices`GSEventRunModal < UIKitCore`-[UIApplication _run] < UIKitCore`UIApplicationMain < SwiftUI`$s7SwiftUI17KitRendererCommon33_ACC2C5639A7D76F611E170E831FCA491LLys5NeverOyXlXpFAESpySpys4Int8VGSgGXEfU_ < SwiftUI`$s7SwiftUI6runAppys5NeverOxAA0D0RzlF < SwiftUI`$s7SwiftUI3AppPAAE4mainyyFZ < Untitled Project.debug.dylib`$s16Untitled_Project9JarvisAppV5$mainyyFZ < Untitled Project.debug.dylib`__debug_main_executable_dylib_entry_point < 0x1041f53d4 < 0x1042d2b98
-350.6506 F 64
-350.7730 F 122
-350.8554 F 82
-350.9428 F 87
-351.0698 F 127
-351.1839 F 114
-351.2408 F 57
-351.3525 F 112
-351.5123 F 160
-351.6237 F 111
-351.7508 F 127
-351.8422 F 91
-351.9674 E {"lavora":true,"ok":true,"prova":"ws-riprova"}
+541.9173 F 48
+542.0279 R pagina ferma dopo in cima: 579 ms, da -81 a 0 di 577
+542.0754 F 73
+542.2857 I isola del Workshop: senza gettone
+542.3359 E {"frase":"crea un sito vetrina per le tele","ms":307,"ok":true,"prova":"ws-voce","risposta":"Ci lavoro, Sir: di solito un paio di minuti. Può fare altro, Le dico io quando è pronta."}
+542.4354 F 318
+542.5074 F 72
+542.6189 F 84
+542.7061 F 69
+542.8678 F 67
+542.9131 F 45
+543.0339 F 56
+543.1216 F 68
+543.1839 F 62
+543.3684 F 71
+543.6634 F 108
+543.7374 F 51
+543.8068 F 55
+543.8812 F 46
+543.9626 F 60
+544.0508 F 66
+544.1312 F 62
+544.2471 F 92
+544.3766 F 81
+544.4686 F 66
+544.5780 F 92
+544.7412 F 120
+544.7874 F 46
+544.9408 F 68
+545.0339 F 65
+545.1384 F 83
+545.3073 F 107
+545.4005 F 65
+545.5380 F 69
+545.6899 F 114
+545.8390 F 79
+545.9341 F 65
+545.9977 F 46
+546.0870 F 68
+546.1866 F 85
