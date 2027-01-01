@@ -216,6 +216,12 @@ extension GestoFascia { var trackpadProva: UIPanGestureRecognizer? { nil } }
         ck("a destra \(l)" + s, !parte(p, CGPoint(x: l, y: 0))) }
       ck("fermo" + s, !parte(p, .zero)); ck("secondo dito, la pagina scorre" + s, !parte(p, CGPoint(x: 0, y: 20), secondo: 120)); ck("secondo dito, di lato" + s, parte(p, CGPoint(x: -40, y: 0), secondo: -90))
       ck("sulle foto di una risposta" + s, !parte(p, CGPoint(x: -60, y: 0), su: foto)); ck("sulla riga, dentro la pagina" + s, parte(p, CGPoint(x: -60, y: 0), su: riga)) } } }
+  // 1 gen: lo stesso gesto verso destra (la tab FILO mandata via: 2,5 volte più di lato) e da tutt'e due le parti (la mappa del Satellite, LiDAR)
+  for (verso, rapporto) in [(-1.0, 2.0), (1, 2.5), (0, 1)] as [(CGFloat, CGFloat)] { for da27 in [false, true] { let g = DitoDiLato(verso: verso, rapporto: rapporto), s = " (verso \(Int(verso)), iOS \(da27 ? 27 : 18))"
+    for l in [11.0, 20, 60, 150] { for gradi in stride(from: 1.0, to: 360, by: 7.5) { let a = gradi * .pi / 180, di = CGPoint(x: l * cos(a), y: l * sin(a)), p = CGPoint(x: 200, y: 400)
+      let d = UITouch(p); d.view = riga; g.reset(); g.tocchi = [d]; g.touchesBegan([d], with: UIEvent()); d.p = CGPoint(x: p.x + di.x, y: p.y + di.y); g.tr = da27 ? .zero : di; g.vel = CGPoint(x: di.x * 120, y: di.y * 120)
+      let deve = (verso == 0 || di.x * verso > 0) && abs(di.x) > abs(di.y) * rapporto
+      ck("di lato dalla parte giusta, \(Int(gradi))° \(l)" + s, g.gestureRecognizerShouldBegin(g) == deve) } } } }
 
   b.ordineInverso = false
   b.casa(); b.passa(4); ck("a riposo il tempo si ferma", CADisplayLink.vivi.isEmpty, "\(CADisplayLink.vivi.count)")

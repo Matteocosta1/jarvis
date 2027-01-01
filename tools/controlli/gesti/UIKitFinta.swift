@@ -22,6 +22,8 @@ class CGContext { init?(data: UnsafeMutableRawPointer?, width: Int, height: Int,
 @MainActor class UIScrollView: UIView { var contentSize = CGSize.zero }
 struct ContestoGesto {}
 @MainActor protocol UIGestureRecognizerRepresentable { associatedtype Tipo; typealias Context = ContestoGesto; func makeUIGestureRecognizer(context: Context) -> Tipo }
+protocol Gesture {}                                                            // 1 gen: `TrascinaDiLato` li aggancia, qui basta che si legga
+extension View { func gesture<R: UIGestureRecognizerRepresentable>(_ r: R) -> some View { EmptyView() }; func simultaneousGesture<G: Gesture>(_ g: G) -> some View { EmptyView() } }
 @MainActor class UIViewController { var presentedViewController: UIViewController? }
 @MainActor final class UIWindow: UIView { var rootViewController: UIViewController? = UIViewController(); var gesti: [UIGestureRecognizer] = []
   func addGestureRecognizer(_ g: UIGestureRecognizer) { g.view = self; gesti.append(g) } }
