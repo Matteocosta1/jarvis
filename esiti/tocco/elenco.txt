@@ -1,0 +1,8 @@
+total 872
+drwxr-xr-x   7 runner  wheel     224 Jan  1 12:27 .
+drwxrwxrwt  17 root    wheel     544 Jan  1 12:26 ..
+-rw-r--r--   1 runner  wheel  189699 Jan  1 12:27 foto-inizio.jpg
+-rw-r--r--   1 runner  wheel  217316 Jan  1 12:27 foto-tocca-telefono.jpg
+-rw-r--r--   1 runner  wheel      18 Jan  1 12:23 prove.txt
+-rw-r--r--   1 runner  wheel     610 Jan  1 12:27 robot.log
+-rw-r--r--   1 runner  wheel   22620 Jan  1 12:27 spia.log
