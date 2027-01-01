@@ -1,40 +1,40 @@
-326.7507 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezMeteo n2 accMeteo navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,0
-327.0178 F 56
-327.0673 F 49
-327.1179 F 51
-327.1450 G orecchio allenatore 1587 chiesto: voluto false dietro true chiusa false
-329.3377 F 71
-329.3377 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n2 acc navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
-329.3956 G orecchio allenatore 1587 chiesto: voluto false dietro false chiusa false
-332.0638 F 2726
-332.0638 B 331 libsystem_kernel.dylib`__psynch_cvwait < libsystem_pthread.dylib`_pthread_cond_wait < libAudioToolboxUtility.dylib`_ZN12CADeprecated7CAGuard7WaitForEy < AudioToolbox`_ZN6Waiter14WaitOnFlagsForEjy < AudioToolbox`_ZN10AQMEIO_HAL10StopIO_NowEv < AudioToolbox`_ZN10AQMEIO_HAL25HandleDefaultDeviceChangeEjb < AudioToolbox`_ZNSt3__110__function6__funcIZN10AQMEIO_HAL4InitEvE3$_1NS_9allocatorIS3_EEFbjRKN15CAListenerProxy27DeviceAggregateNotificationEEEclEOjS9_ < AudioToolbox`_ZN15CAListenerProxy23DeviceAggregateListener7calloutEjRKNS_12NotificationE < AudioToolbox`_ZN15CAListenerProxy20dispatchNotificationEbRNS_8ListenerERKNS_12NotificationE < AudioToolbox`_ZNSt3__110__function6__funcIZN15CAListenerProxy23DeviceAggregateListenerC1ERS2_NS_8functionIFbjRKNS2_27DeviceAggregateNotificationEEEEE3$_0NS_9allocatorISB_EEFvjEEclEOj < AudioToolbox`_ZN22DefaultDeviceAggregate13callObserversEv < AudioToolbox`_ZN22DefaultDeviceAggregate21buildDefaultAggregateEv < AudioToolbox`_ZN22DefaultDeviceAggregate39setPrimarySessionActiveAndRequiresInputEb < AudioToolbox`_ZZN5caulk15execution_queue4syncIZNS_7reactorI22DefaultDeviceAggregateE4syncIMS3_FvbEvJRbEEEDaT_DpOT1_EUlvE_EENSt3__113invoke_resultISA_JEE4typeEOSA_ENUlPvE_8__invokeESK_ < libdispatch.dylib`_dispatch_client_callout < libdispatch.dylib`_dispatch_lane_barrier_sync_invoke_and_complete < AudioToolbox`-[ATDefaultDeviceAggregate primarySessionIsActivatingWithInputCategory:] < AudioSession`-[AVAudioSession privateSetActive:withOptions:error:accessor:] < AudioSession`-[AVAudioSession setActive:withOptions:error:] < Untitled Project.debug.dylib`$s16Untitled_Project15OrecchioComandiC7accendi33_88D2FEF9928CBFDDA5970095C37BC472LLSbyF < Untitled Project.debug.dylib`$s16Untitled_Project15OrecchioComandiC5avviayyF < Untitled Project.debug.dylib`$s16Untitled_Project10AllenatoreV4bodyQrvgyycfU4_yyYacfU_TY2_ < libswift_Concurrency.dylib`_ZN5swift34runJobInEstablishedExecutorContextEPNS_3JobE < libswift_Concurrency.dylib`_ZL17swift_job_runImplPN5swift3JobENS_17SerialExecutorRefE < libdispatch.dylib`_dispatch_main_queue_drain < libdispatch.dylib`_dispatch_main_queue_callback_4CF < CoreFoundation`__CFRUNLOOP_IS_SERVICING_THE_MAIN_DISPATCH_QUEUE__ < CoreFoundation`__CFRunLoopRun < CoreFoundation`CFRunLoopRunSpecific < GraphicsServices`GSEventRunModal < UIKitCore`-[UIApplication _run] < UIKitCore`UIApplicationMain < SwiftUI`$s7SwiftUI17KitRendererCommon33_ACC2C5639A7D76F611E170E831FCA491LLys5NeverOyXlXpFAESpySpys4Int8VGSgGXEfU_ < SwiftUI`$s7SwiftUI6runAppys5NeverOxAA0D0RzlF < SwiftUI`$s7SwiftUI3AppPAAE4mainyyFZ < Untitled Project.debug.dylib`$s16Untitled_Project9JarvisAppV5$mainyyFZ < Untitled Project.debug.dylib`__debug_main_executable_dylib_entry_point < 0x102c3d3d4 < 0x102b12b98
-332.0638 B 731 libsystem_kernel.dylib`__psynch_cvwait < libsystem_pthread.dylib`_pthread_cond_wait < libAudioToolboxUtility.dylib`_ZN12CADeprecated7CAGuard7WaitForEy < AudioToolbox`_ZN6Waiter14WaitOnFlagsForEjy < AudioToolbox`_ZN10AQMEIO_HAL10StopIO_NowEv < AudioToolbox`_ZN10AQMEIO_HAL25HandleDefaultDeviceChangeEjb < AudioToolbox`_ZNSt3__110__function6__funcIZN10AQMEIO_HAL4InitEvE3$_1NS_9allocatorIS3_EEFbjRKN15CAListenerProxy27DeviceAggregateNotificationEEEclEOjS9_ < AudioToolbox`_ZN15CAListenerProxy23DeviceAggregateListener7calloutEjRKNS_12NotificationE < AudioToolbox`_ZN15CAListenerProxy20dispatchNotificationEbRNS_8ListenerERKNS_12NotificationE < AudioToolbox`_ZNSt3__110__function6__funcIZN15CAListenerProxy23DeviceAggregateListenerC1ERS2_NS_8functionIFbjRKNS2_27DeviceAggregateNotificationEEEEE3$_0NS_9allocatorISB_EEFvjEEclEOj < AudioToolbox`_ZN22DefaultDeviceAggregate13callObserversEv < AudioToolbox`_ZN22DefaultDeviceAggregate21buildDefaultAggregateEv < AudioToolbox`_ZN22DefaultDeviceAggregate39setPrimarySessionActiveAndRequiresInputEb < AudioToolbox`_ZZN5caulk15execution_queue4syncIZNS_7reactorI22DefaultDeviceAggregateE4syncIMS3_FvbEvJRbEEEDaT_DpOT1_EUlvE_EENSt3__113invoke_resultISA_JEE4typeEOSA_ENUlPvE_8__invokeESK_ < libdispatch.dylib`_dispatch_client_callout < libdispatch.dylib`_dispatch_lane_barrier_sync_invoke_and_complete < AudioToolbox`-[ATDefaultDeviceAggregate primarySessionIsActivatingWithInputCategory:] < AudioSession`-[AVAudioSession privateSetActive:withOptions:error:accessor:] < AudioSession`-[AVAudioSession setActive:withOptions:error:] < Untitled Project.debug.dylib`$s16Untitled_Project15OrecchioComandiC7accendi33_88D2FEF9928CBFDDA5970095C37BC472LLSbyF < Untitled Project.debug.dylib`$s16Untitled_Project15OrecchioComandiC5avviayyF < Untitled Project.debug.dylib`$s16Untitled_Project10AllenatoreV4bodyQrvgyycfU4_yyYacfU_TY2_ < libswift_Concurrency.dylib`_ZN5swift34runJobInEstablishedExecutorContextEPNS_3JobE < libswift_Concurrency.dylib`_ZL17swift_job_runImplPN5swift3JobENS_17SerialExecutorRefE < libdispatch.dylib`_dispatch_main_queue_drain < libdispatch.dylib`_dispatch_main_queue_callback_4CF < CoreFoundation`__CFRUNLOOP_IS_SERVICING_THE_MAIN_DISPATCH_QUEUE__ < CoreFoundation`__CFRunLoopRun < CoreFoundation`CFRunLoopRunSpecific < GraphicsServices`GSEventRunModal < UIKitCore`-[UIApplication _run] < UIKitCore`UIApplicationMain < SwiftUI`$s7SwiftUI17KitRendererCommon33_ACC2C5639A7D76F611E170E831FCA491LLys5NeverOyXlXpFAESpySpys4Int8VGSgGXEfU_ < SwiftUI`$s7SwiftUI6runAppys5NeverOxAA0D0RzlF < SwiftUI`$s7SwiftUI3AppPAAE4mainyyFZ < Untitled Project.debug.dylib`$s16Untitled_Project9JarvisAppV5$mainyyFZ < Untitled Project.debug.dylib`__debug_main_executable_dylib_entry_point < 0x102c3d3d4 < 0x102b12b98
-332.0638 B 1531 libsystem_kernel.dylib`__psynch_cvwait < libsystem_pthread.dylib`_pthread_cond_wait < libAudioToolboxUtility.dylib`_ZN12CADeprecated7CAGuard7WaitForEy < AudioToolbox`_ZN6Waiter14WaitOnFlagsForEjy < AudioToolbox`_ZN10AQMEIO_HAL10StopIO_NowEv < AudioToolbox`_ZN10AQMEIO_HAL25HandleDefaultDeviceChangeEjb < AudioToolbox`_ZNSt3__110__function6__funcIZN10AQMEIO_HAL4InitEvE3$_1NS_9allocatorIS3_EEFbjRKN15CAListenerProxy27DeviceAggregateNotificationEEEclEOjS9_ < AudioToolbox`_ZN15CAListenerProxy23DeviceAggregateListener7calloutEjRKNS_12NotificationE < AudioToolbox`_ZN15CAListenerProxy20dispatchNotificationEbRNS_8ListenerERKNS_12NotificationE < AudioToolbox`_ZNSt3__110__function6__funcIZN15CAListenerProxy23DeviceAggregateListenerC1ERS2_NS_8functionIFbjRKNS2_27DeviceAggregateNotificationEEEEE3$_0NS_9allocatorISB_EEFvjEEclEOj < AudioToolbox`_ZN22DefaultDeviceAggregate13callObserversEv < AudioToolbox`_ZN22DefaultDeviceAggregate21buildDefaultAggregateEv < AudioToolbox`_ZN22DefaultDeviceAggregate39setPrimarySessionActiveAndRequiresInputEb < AudioToolbox`_ZZN5caulk15execution_queue4syncIZNS_7reactorI22DefaultDeviceAggregateE4syncIMS3_FvbEvJRbEEEDaT_DpOT1_EUlvE_EENSt3__113invoke_resultISA_JEE4typeEOSA_ENUlPvE_8__invokeESK_ < libdispatch.dylib`_dispatch_client_callout < libdispatch.dylib`_dispatch_lane_barrier_sync_invoke_and_complete < AudioToolbox`-[ATDefaultDeviceAggregate primarySessionIsActivatingWithInputCategory:] < AudioSession`-[AVAudioSession privateSetActive:withOptions:error:accessor:] < AudioSession`-[AVAudioSession setActive:withOptions:error:] < Untitled Project.debug.dylib`$s16Untitled_Project15OrecchioComandiC7accendi33_88D2FEF9928CBFDDA5970095C37BC472LLSbyF < Untitled Project.debug.dylib`$s16Untitled_Project15OrecchioComandiC5avviayyF < Untitled Project.debug.dylib`$s16Untitled_Project10AllenatoreV4bodyQrvgyycfU4_yyYacfU_TY2_ < libswift_Concurrency.dylib`_ZN5swift34runJobInEstablishedExecutorContextEPNS_3JobE < libswift_Concurrency.dylib`_ZL17swift_job_runImplPN5swift3JobENS_17SerialExecutorRefE < libdispatch.dylib`_dispatch_main_queue_drain < libdispatch.dylib`_dispatch_main_queue_callback_4CF < CoreFoundation`__CFRUNLOOP_IS_SERVICING_THE_MAIN_DISPATCH_QUEUE__ < CoreFoundation`__CFRunLoopRun < CoreFoundation`CFRunLoopRunSpecific < GraphicsServices`GSEventRunModal < UIKitCore`-[UIApplication _run] < UIKitCore`UIApplicationMain < SwiftUI`$s7SwiftUI17KitRendererCommon33_ACC2C5639A7D76F611E170E831FCA491LLys5NeverOyXlXpFAESpySpys4Int8VGSgGXEfU_ < SwiftUI`$s7SwiftUI6runAppys5NeverOxAA0D0RzlF < SwiftUI`$s7SwiftUI3AppPAAE4mainyyFZ < Untitled Project.debug.dylib`$s16Untitled_Project9JarvisAppV5$mainyyFZ < Untitled Project.debug.dylib`__debug_main_executable_dylib_entry_point < 0x102c3d3d4 < 0x102b12b98
-332.0637 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezTrainer n2 accTrainer navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
-332.1221 F 58
-332.1873 F 65
-332.2956 E {"accese":"Meteo","ascolta":true,"attesa":0.10000000000000001,"davanti":"Meteo","microfono":false,"modo":"sua","ok":true,"prova":"volo","sentinella":false,"sez":"Trainer","tornata":"Trainer"}
-332.4045 F 137
-332.4045 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 acc navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
-332.8524 F 52
-332.9382 I volo Trainer dietro 0.5: davanti Trainer
-332.9551 F 103
-332.9551 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezTrainer n1 accTrainer navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
-333.2845 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezTrainer n1 accTrainer navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,0
-333.4461 F 86
-333.5474 F 101
-333.5474 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n1 acc navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
-333.5560 G orecchio allenatore 1587 congedato: voluto true
-333.5830 G orecchio via 1587
-333.6451 F 98
-333.6451 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezMeteo n2 accMeteo navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
-333.7506 F 105
-333.8506 F 61
-334.0640 F 197
-334.0793 G orecchio allenatore 8555 chiesto: voluto false dietro true chiusa false
-334.1173 F 53
-334.1338 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezMeteo n2 accMeteo navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,0
-334.2712 F 54
-334.3173 F 46
-334.8854 F 52
-334.9885 F 46
+386.8473 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n2 acc navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
+386.9708 F 124
+386.9708 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezTrainer n2 accTrainer navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
+386.9862 G orecchio allenatore 3526 chiesto: voluto false dietro false chiusa false
+387.1800 F 209
+387.4338 F 62
+387.5174 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezTrainer n2 accTrainer navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,0
+387.6064 F 71
+389.7488 E {"accese":"Meteo","ascolta":true,"attesa":1.6000000000000001,"davanti":"Meteo","microfono":false,"modo":"dietro","ok":true,"prova":"volo","sentinella":false,"sez":"Trainer","tornata":"Trainer"}
+389.8071 F 73
+389.8071 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 acc navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
+390.3720 F 121
+390.3720 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezTrainer n1 accTrainer navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
+390.4619 I volo Trainer chiusa 1.6: davanti Trainer
+390.5018 F 130
+390.6475 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezTrainer n1 accTrainer navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,0
+390.8005 F 55
+390.8632 F 46
+390.8770 G orecchio allenatore 3526 congedato: voluto true
+390.9439 G orecchio via 3526
+390.9506 F 87
+391.1427 F 116
+391.2007 F 58
+391.4553 G orecchio allenatore 7385 chiesto: voluto false dietro false chiusa false
+391.5916 F 140
+392.1968 F 130
+392.1967 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 acc navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
+393.2733 G orecchio allenatore 7385 congedato: voluto true
+393.2952 G orecchio via 7385
+394.3050 F 221
+395.0951 E {"accese":"","attesa":1.6000000000000001,"davanti":"-","microfono":false,"modo":"chiusa","ok":true,"prova":"volo","sentinella":false,"sez":"Trainer"}
+395.1460 F 62
+395.2553 F 109
+395.2553 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezTrainer n1 accTrainer navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
+395.3481 I volo Trainer sua 1.6: davanti Trainer
+395.3512 F 96
+395.4840 F 46
+395.5646 F 62
+395.7682 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezTrainer n1 accTrainer navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,0
+395.9007 F 46
