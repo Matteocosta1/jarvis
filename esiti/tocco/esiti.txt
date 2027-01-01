@@ -262,3 +262,39 @@
 2259.7787 E {"dove":"303,580 62×22","ferma-ms":185,"ok":true,"prova":"ws-tocco","tasto":"Prova Vetrina"}
 2273.1707 E {"ferma-ms":187,"lavoro":"f2","ok":true,"passi":["Prova","Pronta"],"prova":"ws-segui","secondi":12}
 2273.1711 E {"ok":true,"passi":["Prova","Pronta"],"prova":"ws-provata-dopo"}
+2274.5664 R pagina ferma dopo in cima: 663 ms, da -81 a 0 di 780
+2276.4238 E {"dove":"30,616 72×34","ferma-ms":150,"ok":true,"prova":"ws-tocco","tasto":"APRI"}
+2278.9554 E {"dove":"134,756 59×52","ferma-ms":144,"ok":true,"prova":"ws-tocco","tasto":"Prove"}
+2280.6417 E {"ok":true,"prova":"ws-manca"}
+2283.3217 E {"dove":"303,710 76×30","ferma-ms":184,"ok":true,"prova":"ws-tocco","tasto":"METTI"}
+2286.3371 E {"ok":true,"prova":"ws-metti","scritto":"-"}
+2287.9988 E {"dove":"12,465 180×39","ferma-ms":358,"ok":true,"prova":"ws-tocco","tasto":"Annulla"}
+2289.9786 E {"dove":"305,59 76×44","ferma-ms":232,"ok":true,"prova":"ws-tocco","tasto":"Torna al Workshop"}
+2291.5235 E {"frase":"a che punto è Listino","ms":7,"ok":true,"prova":"ws-voce","risposta":"Listino non è finita, Sir: 8 prove su 11, non vanno «SCHERMO», «TOCCO» e «Somma due lotti»."}
+2291.5296 E {"frase":"a che punto è Magazzino","ms":3,"ok":true,"prova":"ws-voce","risposta":"Magazzino è pronta, Sir: 11 prove su 11."}
+2291.5341 E {"frase":"correggi Vetrina","ms":3,"ok":true,"prova":"ws-voce","risposta":"Vetrina è a posto, Sir: 11 prove su 11."}
+2291.5378 E {"frase":"chiamami quando hai finito","ms":3,"ok":true,"prova":"ws-voce","risposta":"D'accordo, Sir: la chiamo a ogni lavoro finito."}
+2293.2543 R pagina ferma dopo in cima: 0 ms, da 0 a 0 di 734
+2295.3541 E {"dove":"16,435 113×100","ferma-ms":935,"ok":false,"prova":"ws-tocco","tasto":"STATO"}
+2298.2894 E {"dove":"139,435 113×100","ferma-ms":199,"ok":true,"prova":"ws-tocco","tasto":"IDEE"}
+2301.3279 E {"dove":"263,435 113×100","ferma-ms":183,"ok":true,"prova":"ws-tocco","tasto":"COSTI"}
+2306.5175 R pagina ferma dopo trascinata: 2074 ms, da 320 a 545 di 767
+2309.4011 E {"dove":"319,391 44×44","ferma-ms":299,"ok":true,"prova":"ws-tocco","tasto":"Chiamata a lavoro finito, accesa"}
+2310.6154 E {"leva":"Chiamata a lavoro finito, accesa","ok":true,"prova":"ws-avvisi"}
+2311.9452 E {"dove":"147,391 44×44","ferma-ms":100,"ok":true,"prova":"ws-tocco","tasto":"Notifiche del Workshop, accese"}
+2312.9847 E {"leva":"Notifiche del Workshop, accese","ok":true,"prova":"ws-avvisi"}
+2314.4121 E {"dove":"319,391 44×44","ferma-ms":132,"ok":true,"prova":"ws-tocco","tasto":"Chiamata a lavoro finito, spenta"}
+2315.7624 E {"leva":"Chiamata a lavoro finito, spenta","ok":true,"prova":"ws-avvisi"}
+2317.1514 E {"dove":"147,391 44×44","ferma-ms":115,"ok":true,"prova":"ws-tocco","tasto":"Notifiche del Workshop, spente"}
+2318.1478 E {"leva":"Notifiche del Workshop, spente","ok":true,"prova":"ws-avvisi"}
+2318.6594 E {"chieste":"[[\"accesa\": 1, \"voce\": workshop, \"azione\": ch_voce], [\"azione\": ch_voce, \"voce\": workshop, \"accesa\": 0], [\"voce\": workshop_avvisi, \"accesa\": 0, \"azione\": ch_voce], [\"accesa\": 1, \"voce\": workshop, \"azione\": ch_voce], [\"azione\": ch_voce, \"voce\": workshop_avvisi, \"accesa\": 1]]","ok":true,"prova":"ws-avvisi-server"}
+2320.8941 R pagina ferma dopo trascinata: 559 ms, da 785 a 767 di 767
+2323.3561 E {"dove":"82,646 45×18","ferma-ms":163,"ok":true,"prova":"ws-tocco","tasto":"Acqua"}
+2324.6617 R pagina ferma dopo in cima: 614 ms, da -65 a 0 di 957
+2325.7600 E {"ok":true,"prova":"ws-automazione"}
+2327.1315 E {"dove":"30,793 72×34","ferma-ms":165,"ok":true,"prova":"ws-tocco","tasto":"PROVA"}
+2332.3259 R pagina ferma dopo trascinata: 1987 ms, da 280 a 495 di 941
+2335.0641 R pagina ferma dopo trascinata: 943 ms, da 767 a 941 di 941
+2337.5472 E {"dove":"82,722 46×18","ferma-ms":172,"ok":true,"prova":"ws-tocco","tasto":"Denim"}
+2338.9779 R pagina ferma dopo in cima: 718 ms, da -82 a 0 di 877
+2340.4051 E {"ok":true,"prova":"ws-spenta"}
