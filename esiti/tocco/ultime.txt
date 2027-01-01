@@ -1,40 +1,40 @@
-419.4359 G fascia 1 riceve? accesa false spenta false rett (0.0, 0.0, 0.0, 0.0) dito (220.66665649414062, 100.0) dentro false foglio false stato 0
-419.4227 T giu 220.7 100.0 arrivato 419.4374
-419.4894 T su 220.7 100.0 arrivato 419.5019
-419.5020 M 0
-419.5037 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx220.67 dt1 ds0 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezCuore n1 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,0
-419.6704 F 92
-420.6505 F 82
-420.6635 E {"arrivato":true,"chieste":0,"davanti":"Cuore","detti":0,"dove":"209,83 22×34","fermo":91,"foglio":"","fuori":false,"nuove":3,"ok":true,"prova":"tocca","rumori":1,"sez":"cuore","tasto":"Workshop","tipo":9,"tolte":2}
-420.7672 F 81
-420.8024 G fascia -1 riceve? accesa true spenta false rett (359.8500000000001, 119.16666666666666, 38.0, 105.18465914023201) dito (242.66665649414062, 100.0) dentro false foglio false stato 0
-420.8025 G fascia 1 riceve? accesa false spenta false rett (0.0, 0.0, 0.0, 0.0) dito (242.66665649414062, 100.0) dentro false foglio false stato 0
-420.7878 T giu 242.7 100.0 arrivato 420.8030
-420.8545 T su 242.7 100.0 arrivato 420.8676
-420.8676 M 0
-420.8680 P dock1
-420.8683 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezCuore n1 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,0
-421.1076 F 53
-421.2340 F 53
-421.9840 F 82
-422.0304 E {"arrivato":true,"chieste":0,"davanti":"Cuore","detti":0,"dove":"231,83 22×34","fermo":53,"foglio":"","fuori":false,"nuove":2,"ok":true,"prova":"tocca","rumori":0,"sez":"cuore","tasto":"Obiettivi","tipo":9,"tolte":3}
-422.1339 F 63
-422.5193 G fascia -1 riceve? accesa true spenta false rett (359.8500000000001, 119.16666666666666, 38.0, 105.18465914023201) dito (264.6666564941406, 100.0) dentro false foglio false stato 0
-422.5195 G fascia 1 riceve? accesa false spenta false rett (0.0, 0.0, 0.0, 0.0) dito (264.6666564941406, 100.0) dentro false foglio false stato 0
-422.5159 T giu 264.7 100.0 arrivato 422.5229
-422.5825 T su 264.7 100.0 arrivato 422.6019
-422.6019 M 0
-422.6037 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx264.50 dt1 ds2 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezCuore n1 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,0
-422.7465 F 60
-423.8505 F 112
-423.8756 E {"arrivato":true,"chieste":0,"davanti":"Cuore","detti":0,"dove":"253,83 21×34","fermo":59,"foglio":"","fuori":false,"nuove":2,"ok":true,"prova":"tocca","rumori":1,"sez":"cuore","tasto":"Social","tipo":9,"tolte":1}
-423.9839 F 77
-424.0375 G fascia -1 riceve? accesa true spenta false rett (359.8500000000001, 119.16666666666666, 38.0, 105.18465914023201) dito (286.3333282470703, 100.0) dentro false foglio false stato 0
-424.0376 G fascia 1 riceve? accesa false spenta false rett (0.0, 0.0, 0.0, 0.0) dito (286.3333282470703, 100.0) dentro false foglio false stato 0
-424.0314 T giu 286.3 100.0 arrivato 424.0393
-424.0980 T su 286.3 100.0 arrivato 424.1177
-424.1178 M 0
-424.1186 P dock3
-424.1195 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezCuore n1 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,0
-425.2338 F 89
-425.2579 E {"arrivato":true,"chieste":0,"davanti":"Cuore","detti":0,"dove":"275,83 22×34","fermo":34,"foglio":"","fuori":false,"nuove":1,"ok":true,"prova":"tocca","rumori":0,"sez":"cuore","tasto":"Musica","tipo":9,"tolte":2}
+482.1530 F 65
+482.2083 F 55
+482.3674 F 67
+482.6562 F 121
+482.8040 F 87
+482.8925 E {"arrivato":true,"chieste":0,"davanti":"Cuore","detti":0,"dove":"333,598 38×38","fermo":405,"foglio":"PlatformAlertController","fuori":false,"nuove":22,"ok":true,"prova":"tocca","rumori":0,"sez":"cuore","tasto":"Browser","tipo":9,"tolte":119}
+482.9327 F 48
+483.1672 F 115
+483.1672 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
+483.6148 F 48
+483.7258 F 111
+483.7258 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezCuore n1 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
+483.7798 F 54
+483.9569 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezCuore n1 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,0
+484.0023 F 45
+484.0477 F 45
+484.1872 F 65
+484.2347 F 47
+484.3506 F 116
+484.4246 F 74
+486.3480 F 46
+486.4172 F 69
+486.4652 G fascia -1 riceve? accesa true spenta false rett (360.0, 119.16666666666666, 38.0, 105.18465914023201) dito (343.3333282470703, 660.0) dentro false foglio false stato 0
+486.4654 G fascia 1 riceve? accesa false spenta false rett (0.0, 0.0, 0.0, 0.0) dito (343.3333282470703, 660.0) dentro false foglio false stato 0
+486.4374 T giu 343.3 660.0 arrivato 486.4664
+486.5041 T su 343.3 660.0 arrivato 486.5179
+486.5179 M 0
+486.6173 F 83
+487.5904 F 80
+487.7623 E {"arrivato":true,"chieste":0,"davanti":"Cuore","detti":0,"dove":"324,641 38×38","fermo":83,"foglio":"PlatformAlertController","fuori":false,"nuove":22,"ok":true,"prova":"tocca","rumori":0,"sez":"cuore","tasto":"Serata","tipo":9,"tolte":119}
+487.8026 F 52
+488.0341 F 116
+488.0341 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
+488.5282 F 93
+488.5282 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezCuore n1 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
+488.8263 F 45
+488.8592 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezCuore n1 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,0
+489.0340 F 78
+489.1450 F 83
+489.2345 F 90

@@ -1,7 +1,22 @@
-total 10656
-drwxr-xr-x  33 runner  wheel    1056 Jan  1 12:05 .
+total 18480
+drwxr-xr-x  48 runner  wheel    1536 Jan  1 12:06 .
 drwxrwxrwt  17 root    wheel     544 Jan  1 12:02 ..
 -rw-r--r--   1 runner  wheel  189710 Jan  1 12:03 foto-inizio.jpg
+-rw-r--r--   1 runner  wheel  266763 Jan  1 12:05 foto-tocca-cuore-10.jpg
+-rw-r--r--   1 runner  wheel  266508 Jan  1 12:05 foto-tocca-cuore-11.jpg
+-rw-r--r--   1 runner  wheel  266557 Jan  1 12:05 foto-tocca-cuore-12.jpg
+-rw-r--r--   1 runner  wheel  264375 Jan  1 12:05 foto-tocca-cuore-13.jpg
+-rw-r--r--   1 runner  wheel  266380 Jan  1 12:05 foto-tocca-cuore-14.jpg
+-rw-r--r--   1 runner  wheel  266316 Jan  1 12:05 foto-tocca-cuore-15.jpg
+-rw-r--r--   1 runner  wheel  266445 Jan  1 12:05 foto-tocca-cuore-16.jpg
+-rw-r--r--   1 runner  wheel  264885 Jan  1 12:05 foto-tocca-cuore-17.jpg
+-rw-r--r--   1 runner  wheel  264631 Jan  1 12:05 foto-tocca-cuore-18.jpg
+-rw-r--r--   1 runner  wheel  265897 Jan  1 12:05 foto-tocca-cuore-19.jpg
+-rw-r--r--   1 runner  wheel  266700 Jan  1 12:05 foto-tocca-cuore-20.jpg
+-rw-r--r--   1 runner  wheel  266303 Jan  1 12:05 foto-tocca-cuore-21.jpg
+-rw-r--r--   1 runner  wheel  264582 Jan  1 12:05 foto-tocca-cuore-22.jpg
+-rw-r--r--   1 runner  wheel  244054 Jan  1 12:05 foto-tocca-cuore-24.jpg
+-rw-r--r--   1 runner  wheel  264825 Jan  1 12:05 foto-tocca-cuore-9.jpg
 -rw-r--r--   1 runner  wheel  266047 Jan  1 12:05 foto-tocca-cuore.jpg
 -rw-r--r--   1 runner  wheel  185635 Jan  1 12:03 foto-tocca-sonno-10.jpg
 -rw-r--r--   1 runner  wheel  185002 Jan  1 12:03 foto-tocca-sonno-11.jpg
@@ -31,4 +46,4 @@ drwxrwxrwt  17 root    wheel     544 Jan  1 12:02 ..
 -rw-r--r--   1 runner  wheel  184974 Jan  1 12:03 foto-tocca-sonno.jpg
 -rw-r--r--   1 runner  wheel      18 Jan  1 11:59 prove.txt
 -rw-r--r--   1 runner  wheel     610 Jan  1 12:03 robot.log
--rw-r--r--   1 runner  wheel   70084 Jan  1 12:05 spia.log
+-rw-r--r--   1 runner  wheel   96902 Jan  1 12:06 spia.log
