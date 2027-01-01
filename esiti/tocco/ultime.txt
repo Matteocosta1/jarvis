@@ -1,40 +1,40 @@
-637.7647 E {"come":"svelto","fila":"(37.0, 691.6666666666666, 331.0, 112.0)","foto-mosse":542,"ok":false,"prova":"ws-chat-foto","tolti":1}
-637.9807 F 46
-638.6448 F 78
-638.6448 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al11 as1.00 sez- n0 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
-638.7134 F 69
-638.9005 F 133
-638.9959 F 95
-639.0424 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al11 as1.00 sez- n0 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa0,230
-639.3023 F 45
-640.1624 E {"dove":"(188.0, 174.33333333333331, 190.0, 200.0)","lunga":850,"ok":true,"prova":"ws-filo-c'è"}
-640.3593 G fascia -1 riceve? accesa false spenta false rett (0.0, 0.0, 0.0, 0.0) dito (283.0, 198.3333282470703) dentro false foglio false stato 0
-640.3593 G fascia 1 riceve? accesa true spenta false rett (0.0, 385.0, 64.0, 230.0) dito (283.0, 198.3333282470703) dentro false foglio false stato 0
-640.3387 T giu 283.0 198.3 arrivato 640.3636
-640.8221 T su 283.0 368.3 arrivato 640.8343
-640.8343 M 26
-642.0009 E {"come":"FILO in giù","da":"283,198","fatti":-325,"ok":true,"pan":"0 1 2","prima":325,"prova":"ws-colpo","velocità":500}
-642.1881 G fascia -1 riceve? accesa false spenta false rett (0.0, 0.0, 0.0, 0.0) dito (283.0, 358.3333282470703) dentro false foglio false stato 0
-642.1882 G fascia 1 riceve? accesa true spenta false rett (0.0, 385.0, 64.0, 230.0) dito (283.0, 358.3333282470703) dentro false foglio false stato 0
-642.1764 T giu 283.0 358.3 arrivato 642.1911
-642.6597 T su 283.0 188.3 arrivato 642.6687
-642.6687 M 27
-643.8339 E {"come":"FILO in su","da":"283,358","fatti":325,"ok":true,"pan":"0 1 2","prima":325,"prova":"ws-colpo","velocità":500}
-644.0202 G fascia -1 riceve? accesa false spenta false rett (0.0, 0.0, 0.0, 0.0) dito (283.0, 198.3333282470703) dentro false foglio false stato 0
-644.0202 G fascia 1 riceve? accesa true spenta false rett (0.0, 385.0, 64.0, 230.0) dito (283.0, 198.3333282470703) dentro false foglio false stato 0
-644.0031 T giu 283.0 198.3 arrivato 644.0222
-644.2865 T su 283.0 368.3 arrivato 644.3011
-644.3011 M 15
-645.2944 E {"come":"FILO in giù","da":"283,198","fatti":-325,"ok":true,"pan":"0 1 2","prima":325,"prova":"ws-colpo","velocità":800}
-645.4877 G fascia -1 riceve? accesa false spenta false rett (0.0, 0.0, 0.0, 0.0) dito (283.0, 358.3333282470703) dentro false foglio false stato 0
-645.4877 G fascia 1 riceve? accesa true spenta false rett (0.0, 385.0, 64.0, 230.0) dito (283.0, 358.3333282470703) dentro false foglio false stato 0
-645.4777 T giu 283.0 358.3 arrivato 645.4909
-645.7610 T su 283.0 188.3 arrivato 645.7678
-645.7678 M 14
-646.7224 E {"come":"FILO in su","da":"283,358","fatti":325,"ok":true,"pan":"0 1 2","prima":325,"prova":"ws-colpo","velocità":800}
-646.9022 G fascia -1 riceve? accesa false spenta false rett (0.0, 0.0, 0.0, 0.0) dito (283.0, 198.3333282470703) dentro false foglio false stato 0
-646.9023 G fascia 1 riceve? accesa true spenta false rett (0.0, 385.0, 64.0, 230.0) dito (283.0, 198.3333282470703) dentro false foglio false stato 0
-646.8837 T giu 283.0 198.3 arrivato 646.9039
-647.1170 T su 283.0 368.3 arrivato 647.1345
-647.1345 M 11
-648.0675 E {"come":"FILO in giù","da":"283,198","fatti":-325,"ok":true,"pan":"0 1 2","prima":325,"prova":"ws-colpo","velocità":1200}
+667.5339 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al11 as1.00 sez- n0 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa0,230
+667.6189 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt14.00 ba0000 bo0.00 al11 as1.00 sez- n0 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa0,230
+667.7366 F 118
+667.7365 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt28.33 ba0000 bo0.00 al11 as1.00 sez- n0 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa0,0
+667.8373 F 101
+667.8373 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt39.67 ba0000 bo0.00 al11 as1.00 sez- n0 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa0,0
+667.9210 F 84
+667.9209 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt46.00 ba0000 bo0.00 al11 as1.00 sez- n0 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa0,0
+667.9232 T su 270.0 341.3 arrivato 667.9510
+667.9232 T su 270.0 156.3 arrivato 667.9511
+667.9511 M 13
+667.9529 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al11 as1.00 sez- n0 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa0,0
+668.0010 F 48
+668.0010 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al11 as1.50 sez- n0 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa0,230
+668.1713 F 47
+668.9024 E {"aperta":true,"davanti":"-","presi":"","prova":"alta-zoom","scala":1.5,"unoFuori":true}
+669.0839 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al11 as1.00 sez- n0 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa0,230
+669.5048 G fascia -1 riceve? accesa false spenta false rett (0.0, 0.0, 0.0, 0.0) dito (252.0, 247.3333282470703) dentro false foglio false stato 0
+669.5050 G fascia 1 riceve? accesa true spenta false rett (0.0, 385.0, 64.0, 230.0) dito (252.0, 247.3333282470703) dentro false foglio false stato 0
+669.4966 T giu 252.0 247.3 arrivato 669.5086
+669.5632 T su 252.0 247.3 arrivato 669.5853
+669.5854 M 0
+669.5924 P tick
+670.0916 F 471
+670.0915 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al11 as1.00 sezMeteo n1 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa0,230
+670.2305 F 139
+670.2305 B 314 Untitled Project.debug.dylib`$sSo21CLAuthorizationStatusVMa < Untitled Project.debug.dylib`$s16Untitled_Project9PosizioneO7attualeSDySSypGSgyYaFZTY0_ < libswift_Concurrency.dylib`_ZN5swift34runJobInEstablishedExecutorContextEPNS_3JobE < libswift_Concurrency.dylib`_ZL17swift_job_runImplPN5swift3JobENS_17SerialExecutorRefE < libdispatch.dylib`_dispatch_main_queue_drain < libdispatch.dylib`_dispatch_main_queue_callback_4CF < CoreFoundation`__CFRUNLOOP_IS_SERVICING_THE_MAIN_DISPATCH_QUEUE__ < CoreFoundation`__CFRunLoopRun < CoreFoundation`CFRunLoopRunSpecific < GraphicsServices`GSEventRunModal < UIKitCore`-[UIApplication _run] < UIKitCore`UIApplicationMain < SwiftUI`$s7SwiftUI17KitRendererCommon33_ACC2C5639A7D76F611E170E831FCA491LLys5NeverOyXlXpFAESpySpys4Int8VGSgGXEfU_ < SwiftUI`$s7SwiftUI6runAppys5NeverOxAA0D0RzlF < SwiftUI`$s7SwiftUI3AppPAAE4mainyyFZ < Untitled Project.debug.dylib`$s16Untitled_Project9JarvisAppV5$mainyyFZ < Untitled Project.debug.dylib`__debug_main_executable_dylib_entry_point < 0x10113d3d4 < 0x1012e6b98
+670.3673 F 58
+670.4140 F 47
+670.5722 F 88
+670.6195 F 47
+670.6505 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al11 as1.00 sezMeteo n1 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa0,0
+671.0201 F 46
+671.3337 E {"aperta":true,"davanti":"Meteo","presi":"tick","prova":"alta-riga"}
+672.1605 F 110
+672.1605 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al11 as1.00 sez- n0 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa0,230
+672.9172 F 50
+672.9172 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
+673.3891 I finita alta in 17.6 s, fotogrammi 16841
+673.3895 I fine
