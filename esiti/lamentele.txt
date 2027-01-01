@@ -1,0 +1,16 @@
+getpwuid_r did not find a match for uid 501
+Timestamp               Ty Process[PID:TID]
+2027-01-01 02:14:51.107 E  backboardd[1470:595c] [com.apple.BackBoard:EventDelivery] cycle detected between [1449-7] -> [1449-1]
+2027-01-01 02:14:51.107 E  backboardd[1470:595c] [com.apple.BackBoard:EventDelivery] cycle detected between [1449-7] -> [1449-1]
+2027-01-01 02:14:51.110 E  backboardd[1470:595c] [com.apple.BackBoard:EventDelivery] cycle detected between [1449-7] -> [1449-1]
+2027-01-01 02:14:51.110 E  backboardd[1470:595c] [com.apple.BackBoard:EventDelivery] cycle detected between [1449-7] -> [1449-1]
+2027-01-01 02:14:53.024 E  backboardd[1470:5958] [com.apple.BackBoard:EventDelivery] cycle detected between [1449-7] -> [1449-1]
+2027-01-01 02:14:53.024 E  backboardd[1470:5958] [com.apple.BackBoard:EventDelivery] cycle detected between [1449-7] -> [1449-1]
+2027-01-01 02:14:55.677 E  backboardd[1470:5d3c] [com.apple.BackBoard:EventDelivery] cycle detected between [1449-9] -> [1449-1]
+2027-01-01 02:14:55.677 E  backboardd[1470:5d3c] [com.apple.BackBoard:EventDelivery] cycle detected between [1449-9] -> [1449-1]
+2027-01-01 02:14:57.354 F  Untitled Project[6577:5d2d] [com.apple.SwiftUI:Invalid Configuration] onChange(of: String) action tried to update multiple times per frame.
+2027-01-01 02:15:00.325 E  backboardd[1470:5d3b] [com.apple.BackBoard:EventDelivery] cycle detected between [1449-A] -> [1449-1]
+2027-01-01 02:15:00.325 E  backboardd[1470:5d3b] [com.apple.BackBoard:EventDelivery] cycle detected between [1449-A] -> [1449-1]
+2027-01-01 02:15:00.334 E  backboardd[1470:3498] [com.apple.BackBoard:EventDelivery] cycle detected between [1449-A] -> [1449-1]
+2027-01-01 02:15:00.334 E  backboardd[1470:3498] [com.apple.BackBoard:EventDelivery] cycle detected between [1449-A] -> [1449-1]
+2027-01-01 02:15:34.285 Df log[7595:0] [com.apple.log:] log run noninteractively, parent: 1443 (launchd_sim), args: 'log' 'show' '--last' '100m' '--style' 'compact' '--predicate' 'eventMessage CONTAINS[c] "times per frame" OR eventMessage CONTAINS[c] "cycle detected" OR eventMessage CONTAINS[c] "from within vi
