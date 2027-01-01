@@ -1,40 +1,40 @@
-1699.4005 F 76
-1699.5839 F 167
-1699.7211 G fascia -1 riceve? accesa true spenta false rett (360.0, 119.16666666666666, 38.0, 105.18465914023201) dito (312.3333282470703, 396.0) dentro false foglio false stato 0
-1699.7214 G fascia 1 riceve? accesa false spenta false rett (0.0, 0.0, 0.0, 0.0) dito (312.3333282470703, 396.0) dentro false foglio false stato 0
-1699.6858 T giu 312.3 396.0 arrivato 1699.7245
-1699.7273 F 66
-1699.7525 T su 312.3 396.0 arrivato 1699.7679
-1699.7679 M 0
-1699.7683 P tick
-1699.7735 F 46
-1699.9008 F 66
-1700.3014 F 54
-1700.3512 F 50
-1700.9343 F 177
-1701.1175 F 149
-1701.4018 F 71
-1701.4942 E {"arrivato":true,"chieste":0,"davanti":"GitHub","detti":0,"dove":"257,383 109×26","fermo":66,"foglio":"","fuori":false,"nuove":1,"ok":true,"prova":"tocca","rumori":1,"sez":"github","tasto":"PULSAR","tipo":9,"tolte":1}
-1701.4966 F 59
-1701.5547 F 58
-1701.7172 F 163
-1701.8383 G fascia -1 riceve? accesa true spenta false rett (360.0, 119.16666666666666, 38.0, 105.18465914023201) dito (103.66665649414062, 459.0) dentro false foglio false stato 0
-1701.8385 G fascia 1 riceve? accesa false spenta false rett (0.0, 0.0, 0.0, 0.0) dito (103.66665649414062, 459.0) dentro false foglio false stato 0
-1701.8296 T giu 103.7 459.0 arrivato 1701.8407
-1701.8962 T su 103.7 459.0 arrivato 1701.9186
-1701.9188 M 0
-1701.9201 P tick
-1702.1925 F 271
-1702.1924 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
-1702.3086 F 116
-1702.4136 F 63
-1702.5785 F 165
-1702.7289 F 76
-1702.8458 F 53
-1702.9006 F 55
-1702.9780 F 77
-1703.1841 F 132
-1703.3371 E {"arrivato":true,"chieste":1,"davanti":"-","detti":2,"dove":"16,435 175×48","fermo":270,"foglio":"","fuori":false,"nuove":19,"ok":true,"prova":"tocca","rumori":1,"sez":"github","tasto":"A che punto siamo?","tipo":9,"tolte":51}
-1703.4589 F 91
-1703.5674 F 64
-1703.6210 F 54
+1772.7352 F 51
+1772.8722 F 137
+1772.8722 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezSupabase n1 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
+1772.9823 F 82
+1773.0839 F 79
+1773.1904 F 107
+1773.2800 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezSupabase n1 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,0
+1773.3356 F 56
+1773.3868 F 51
+1773.6049 F 218
+1773.6676 F 63
+1773.7972 F 112
+1773.8972 F 49
+1774.0339 F 49
+1774.2437 F 48
+1774.4505 F 66
+1774.5555 F 81
+1774.8210 F 69
+1775.0361 F 49
+1775.0839 F 48
+1775.4635 F 71
+1775.7378 F 236
+1775.9515 F 64
+1776.2340 F 262
+1776.4034 G fascia -1 riceve? accesa true spenta false rett (360.0, 119.16666666666666, 38.0, 105.18465914023201) dito (83.66665649414062, 442.3333282470703) dentro false foglio false stato 0
+1776.4035 G fascia 1 riceve? accesa false spenta false rett (0.0, 0.0, 0.0, 0.0) dito (83.66665649414062, 442.3333282470703) dentro false foglio false stato 0
+1776.3889 T giu 83.7 442.3 arrivato 1776.4047
+1776.4555 T su 83.7 442.3 arrivato 1776.4729
+1776.4729 M 0
+1776.5839 F 64
+1776.8098 F 83
+1777.0736 F 49
+1777.2121 F 57
+1777.2930 F 48
+1777.3461 F 53
+1777.7093 F 265
+1777.9672 F 232
+1778.0557 E {"arrivato":true,"chieste":0,"davanti":"Supabase","detti":0,"dove":"64,423 38×38","fermo":82,"foglio":"","fuori":false,"nuove":0,"ok":false,"prova":"tocca","rumori":0,"sez":"supabase","tasto":"Diario","tipo":9,"tolte":0}
+1778.1672 F 83
+1778.2838 F 55
