@@ -70,8 +70,12 @@ final class JarvisOrologio: NSObject, ObservableObject {
     @Published var svuotaRichiesto = false
     @Published var stato: String?
     @Published var immagini: [FotoOrologio] = []  // immagini della risposta (web, Discogs, Shazam, foto del signore)
-    @Published var repartoRichiesto: Reparto?    // comando vocale: la schermata apre questa sezione
-    @Published var polsoRichiesto: SchermataPolso?   // build 22: comando a frase esatta, la schermata nuova da aprire
+    /// Comando vocale: la schermata apre questa sezione. 1 gen 2027, come sull'iPhone: la schermata guarda il conto delle richieste. Prima guardava la
+    /// sezione e la azzerava: saltato un cambio da SwiftUI, quella sezione non si apriva più nemmeno richiedendola.
+    var repartoRichiesto: Reparto? { didSet { if repartoRichiesto != nil { richieste += 1 } } }
+    /// build 22: comando a frase esatta, la schermata nuova da aprire
+    var polsoRichiesto: SchermataPolso? { didSet { if polsoRichiesto != nil { richieste += 1 } } }
+    @Published private(set) var richieste = 0
     /// La risposta come arriva dal cervello, toni compresi («[whispers]»): serve alla voce; a schermo e in cronologia va senza.
     private var rispostaGrezza = ""
 
