@@ -95,7 +95,7 @@ extension RegistaTocco {
     func provaReattorino() async {
         guard let g = ganci, let w = FasciaAlta.finestra else { return }
         func apre(_ colDito: Bool) async -> Bool {
-            if colDito { await tocco(CGPoint(x: 190, y: 808)) } else { g.scrivi(true) }
+            if colDito { await tocco(CGPoint(x: 190, y: 785)) } else { g.scrivi(true) }
             let t0 = CACurrentMediaTime()
             while CACurrentMediaTime() - t0 < 3, !g.tastiera() { await dormi(0.03) }
             await dormi(1.1)
@@ -109,7 +109,7 @@ extension RegistaTocco {
                 let r = await postoReattorino()
                 guard let r else { esito("reattorino", ["ok": false, "giro": k, "colDito": colDito, "perché": "non lo trovo", "tastiera": su]); g.scrivi(false); await dormi(0.8); continue }
                 presi = []
-                let p = CGPoint(x: r.midX, y: r.midY), occupato: Bool = g.palco.occupato
+                let p = CGPoint(x: r.midX + [0, -7, 7, 0, 0][k], y: r.midY), occupato: Bool = g.palco.occupato
                 await tocco(p)
                 await dormi(0.9)
                 let chiusa: Bool = !g.tastiera()
