@@ -38,3 +38,8 @@
 1620.0794 I finita filo in 40.9 s, fotogrammi 9157
 1620.0797 I prova workshop-scorri
 1620.1180 E {"ok":true,"prova":"ws-racconto","scene":9}
+1622.1211 E {"davanti":"Workshop","errore":"-","ferma-ms":327,"ms":1998,"ok":true,"presa":true,"prova":"ws-apre"}
+1628.7644 I isola del Workshop: senza gettone
+1629.1526 E {"frase":"crea un'app per i lotti in magazzino","ms":809,"ok":true,"prova":"ws-voce","risposta":"Ci lavoro, Sir: di solito un paio di minuti. Può fare altro, Le dico io quando è pronta."}
+1660.6861 I isola del Workshop: senza gettone
+1660.7094 E {"frase":"crea un sito col listino delle serigrafie","ms":151,"ok":true,"prova":"ws-voce","risposta":"Ci lavoro, Sir: di solito un paio di minuti. Può fare altro, Le dico io quando è pronta."}
