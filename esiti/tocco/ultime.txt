@@ -1,40 +1,40 @@
-2298.9340 F 82
-2299.0006 F 48
-2299.0839 F 67
-2299.1673 F 48
-2299.2876 F 70
-2300.6628 E {"accesa":true,"attesa":0.050000000000000003,"davanti":"Meteo","foglio":false,"modo":"dietro","ok":true,"prova":"detta","resta":false,"sez":"app"}
-2300.9571 F 140
-2300.9570 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 acc navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
-2301.5088 F 173
-2301.5088 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezWorkshop n1 accWorkshop navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
-2301.6031 F 94
-2301.6506 F 47
-2301.7338 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezWorkshop n1 accWorkshop navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,0
-2301.8255 F 73
-2301.8839 F 58
-2301.9672 F 67
-2302.0349 F 68
-2302.0840 F 49
-2302.2517 F 168
-2302.4340 F 182
-2302.6006 F 150
-2302.8339 F 215
-2302.9672 F 115
-2303.1006 F 116
-2303.2340 F 117
-2303.3506 F 99
-2303.4839 F 116
-2303.6006 F 100
-2303.8007 F 183
-2304.0006 F 183
-2304.4752 F 456
-2304.4752 B 328 libsystem_kernel.dylib`mach_msg2_trap < libsystem_kernel.dylib`mach_msg2_internal < libsystem_kernel.dylib`mach_msg_overwrite < libsystem_kernel.dylib`mach_msg < CoreFoundation`__CFRunLoopServiceMachPort < CoreFoundation`__CFRunLoopRun < CoreFoundation`_CFRunLoopRunSpecificWithOptions < GraphicsServices`GSEventRunModal < UIKitCore`UIApplicationMain < SwiftUI`$s7SwiftUI17KitRendererCommon33_ACC2C5639A7D76F611E170E831FCA491LLys5NeverOyXlXpFAESpySpys4Int8VGSgGXEfU_ < SwiftUI`$s7SwiftUI6runAppys5NeverOxAA0D0RzlF < SwiftUI`$s7SwiftUI3AppPAAE4mainyyFZ < Untitled Project.debug.dylib`$s16Untitled_Project9JarvisAppV5$mainyyFZ < Untitled Project.debug.dylib`__debug_main_executable_dylib_entry_point < dyld`dyld-internal < 0x104f79e80
-2304.7172 F 233
-2304.7768 G fascia -1 riceve? accesa true spenta false rett (359.8500000000001, 119.16666666666666, 38.0, 105.18465914023201) dito (196.66666666666666, 736.0) dentro false foglio false stato 0
-2304.7772 G fascia 1 riceve? accesa false spenta false rett (0.0, 0.0, 0.0, 0.0) dito (196.66666666666666, 736.0) dentro false foglio false stato 0
-2304.7641 T giu 196.7 736.0 arrivato 2304.7802
-2304.8308 T su 196.7 736.0 arrivato 2305.0083
-2305.0083 M 0
-2305.0095 P tick
-2305.0111 F 227
+2366.9838 F 50
+2367.0507 F 67
+2367.1172 F 46
+2367.2506 F 47
+2367.3673 F 50
+2367.4840 F 50
+2367.5506 F 48
+2367.7173 F 50
+2367.8673 F 47
+2367.9840 F 56
+2368.1007 F 50
+2368.2673 F 100
+2368.3674 F 48
+2368.4339 F 50
+2368.5172 F 65
+2368.5840 F 48
+2368.7342 F 100
+2368.8672 F 133
+2368.9506 F 50
+2369.0220 G fascia -1 riceve? accesa true spenta false rett (359.8500000000001, 119.16666666666666, 38.0, 105.18465914023201) dito (282.0, 650.0) dentro false foglio false stato 0
+2369.0223 G fascia 1 riceve? accesa false spenta false rett (0.0, 0.0, 0.0, 0.0) dito (282.0, 650.0) dentro false foglio false stato 0
+2368.9836 T giu 282.0 650.0 arrivato 2369.0249
+2369.0261 F 59
+2369.0503 T su 282.0 650.0 arrivato 2369.0693
+2369.0693 M 0
+2369.0707 P tick
+2369.0717 F 46
+2369.1172 F 45
+2369.2506 F 46
+2369.4608 F 144
+2369.4607 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n1 accMeteo navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
+2369.6685 F 208
+2369.6685 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezMeteo n2 accMeteo navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
+2369.7173 F 49
+2369.8006 F 50
+2369.9340 F 50
+2370.0506 F 82
+2370.0762 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezMeteo n2 accMeteo navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,0
+2370.2839 F 63
+2371.8533 E {"accesa":true,"attesa":0.050000000000000003,"davanti":"Meteo","foglio":false,"modo":"dietro","ok":true,"prova":"detta","resta":false,"sez":"obiettivi"}
