@@ -1,5 +1,5 @@
-total 42168
-drwxr-xr-x  124 runner  wheel    3968 Jan  1 02:53 .
+total 45592
+drwxr-xr-x  135 runner  wheel    4320 Jan  1 02:54 .
 drwxrwxrwt   22 root    wheel     704 Jan  1 02:52 ..
 -rw-r--r--    1 runner  wheel    9210 Jan  1 02:46 censimento-reattorino.json
 -rw-r--r--    1 runner  wheel   23199 Jan  1 02:48 censimento-ws-ancora.json
@@ -37,7 +37,8 @@ drwxrwxrwt   22 root    wheel     704 Jan  1 02:52 ..
 -rw-r--r--    1 runner  wheel   20607 Jan  1 02:52 censimento-ws-spenta.json
 -rw-r--r--    1 runner  wheel   19530 Jan  1 02:43 censimento-ws-swipe.json
 -rw-r--r--    1 runner  wheel   24995 Jan  1 02:48 censimento-ws-versioni.json
--rw-r--r--    1 runner  wheel   20587 Jan  1 02:52 censimento-ws.json
+-rw-r--r--    1 runner  wheel   19704 Jan  1 02:54 censimento-ws.json
+-rw-r--r--    1 runner  wheel      15 Jan  1 02:54 cmd-547.json
 -rw-r--r--    1 runner  wheel   57867 Jan  1 02:52 controllo-blocchi.txt
 -rw-r--r--    1 runner  wheel  208740 Jan  1 02:40 foto-filo-riga.jpg
 -rw-r--r--    1 runner  wheel  189438 Jan  1 02:35 foto-inizio.jpg
@@ -60,6 +61,7 @@ drwxrwxrwt   22 root    wheel     704 Jan  1 02:52 ..
 -rw-r--r--    1 runner  wheel  168284 Jan  1 02:47 foto-ws-c3-pillola.jpg
 -rw-r--r--    1 runner  wheel   92314 Jan  1 02:47 foto-ws-c4-riprova.jpg
 -rw-r--r--    1 runner  wheel  185962 Jan  1 02:47 foto-ws-c5-riprovata.jpg
+-rw-r--r--    1 runner  wheel  251889 Jan  1 02:54 foto-ws-corsa-fine.jpg
 -rw-r--r--    1 runner  wheel  158594 Jan  1 02:47 foto-ws-d1-modifica.jpg
 -rw-r--r--    1 runner  wheel  132351 Jan  1 02:47 foto-ws-d2-lavora.jpg
 -rw-r--r--    1 runner  wheel  151546 Jan  1 02:47 foto-ws-d3-dietro.jpg
@@ -118,8 +120,17 @@ drwxrwxrwt   22 root    wheel     704 Jan  1 02:52 ..
 -rw-r--r--    1 runner  wheel  224510 Jan  1 02:43 foto-ws-s-obiettivi.jpg
 -rw-r--r--    1 runner  wheel  251652 Jan  1 02:43 foto-ws-s-riga-gestionale.jpg
 -rw-r--r--    1 runner  wheel  249720 Jan  1 02:43 foto-ws-s-riga-ora.jpg
+-rw-r--r--    1 runner  wheel  111167 Jan  1 02:54 foto-ws-tutto-home-0.jpg
+-rw-r--r--    1 runner  wheel  189300 Jan  1 02:54 foto-ws-tutto-home-1.jpg
+-rw-r--r--    1 runner  wheel  189300 Jan  1 02:54 foto-ws-tutto-home-2.jpg
+-rw-r--r--    1 runner  wheel  111173 Jan  1 02:54 foto-ws-tutto-tasto-0.jpg
+-rw-r--r--    1 runner  wheel  188850 Jan  1 02:54 foto-ws-tutto-tasto-1.jpg
+-rw-r--r--    1 runner  wheel  188850 Jan  1 02:54 foto-ws-tutto-tasto-2.jpg
+-rw-r--r--    1 runner  wheel  111116 Jan  1 02:54 foto-ws-tutto-voce-0.jpg
+-rw-r--r--    1 runner  wheel  188660 Jan  1 02:54 foto-ws-tutto-voce-1.jpg
+-rw-r--r--    1 runner  wheel  188894 Jan  1 02:54 foto-ws-tutto-voce-2.jpg
 -rw-r--r--    1 runner  wheel  189310 Jan  1 02:52 foto-ws-z-fine.jpg
 -rw-r--r--    1 runner  wheel  320023 Jan  1 02:52 foto-ws-z-impostazioni.jpg
 -rw-r--r--    1 runner  wheel     112 Jan  1 02:34 prove.txt
 -rw-r--r--    1 runner  wheel     799 Jan  1 02:41 robot.log
--rw-r--r--    1 runner  wheel  943004 Jan  1 02:53 spia.log
+-rw-r--r--    1 runner  wheel  986683 Jan  1 02:54 spia.log
