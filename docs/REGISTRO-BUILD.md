@@ -5666,3 +5666,112 @@ Il numero resta 16.0 (1): sul telefono la 16.0 non è mai arrivata (nessun getto
 - **Tornare indietro:** il file di prima è `9cfa1a03:supabase/functions/jarvis/index.ts` (346, sha `53166a469ecc…`), con `jarvis-deploy`.
 - **Il clone** (`jarvis-cervello`, 47) va riallineato dalla sua chat: glielo si dice.
 - **Lui, 19:43:** «io intanto installo la 16.0 1». Da qui in poi una modifica dell'app è la **16.0 (2)**.
+
+## 30 dic 2026, 07:50 · 16.0 (1) · IL WORKSHOP CHE SI PROVA DA SOLO (il signore: «tutto»; «estendi lo sviluppo anche a tutta la sezione compresa le automazioni ecc»; «deve diventare un vero laboratorio efficiente e preciso»; «consegna solo dopo test e con sicurezza»)
+**Prima:** una risposta sola del modello, un file, e «Pronta» voleva dire solo che il file era intero. «Mostra» era uscita «Pronta» col menù fuori dallo schermo.
+**Le sue decisioni** (07:50, sul piano delle 07:45): tutti i pezzi; le prove su GitHub, `jarvis-programmi`; al massimo 3 correzioni, 0,40 $ e 6 minuti a progetto; se non ci riesce si apre lo stesso, con scritto NON FINITA. In più: JARVIS chiama o notifica l'andamento, e si può spegnere; tenere conto delle gesture.
+
+**Come nasce un progetto, adesso**
+1. **Capisco:** una chiamata a parte legge solo la sua frase e scrive la scheda: campi, tasti, numeri e fino a 7 prove («scrive Lotto A, 10 pezzi a 5 €, tocca AGGIUNGI: il totale passa da 0 a 50»). I numeri cambiano a ogni giro: l'app non può imparare la risposta.
+2. **Codice:** chi scrive l'app riceve i nomi della scheda e che cosa si guarda, mai i numeri.
+3. **Prova:** una macchina di GitHub apre la pagina in Chrome (o fa girare il programma) e fa le prove uguali per tutti più quelle della scheda. Il voto lo dà il codice (`pagina.mjs`, `programma.py`), non il modello.
+4. **Correggo:** riceve solo quello che non va e cambia i pezzi sbagliati, poi si riprova tutto. Stop dopo 3 giri, 0,40 $, 6 minuti, o se lo stesso errore torna uguale. Resta il giro con più prove passate, non l'ultimo.
+5. **Pronta** solo se passano tutte. Se no NON FINITA (con cosa va e cosa no) o DA PROVARE (GitHub fermo): si aprono lo stesso.
+- **Prove uguali per tutti, pagine:** APERTURA, SCHERMO (telefono, tablet, computer), TOCCO (ogni tasto si tocca, 24 punti almeno, i menù si riaprono), RETE, CONTATTI (niente mail e telefoni inventati), MEMORIA (chiusa e riaperta coi suoi dati), PESO (300 voci).
+  **Programmi:** SCRITTURA, PARTENZA, ORIGINALI, REGISTRO, RIPETE, VUOTA, in una cartella finta e senza internet.
+- In prova la pagina parte vuota e non va in rete; promemoria, Excel, scanner e internet sono finti: niente dati suoi, niente mandato, niente pubblicato. La macchina non riceve mai il codice nell'evento (dentro c'è solo la corsa e una chiave usa e getta) e i programmi girano senza chiavi e senza ambiente.
+- **MODIFICA** rifà le prove: se rompe qualcosa resta la versione di prima e il tentativo si trova in VERSIONI col suo voto. **VOCE:** i dati nuovi devono avere la stessa forma di quelli di prima, se no non si salvano. **PUBBLICA:** se una prova non passa lo chiede prima; messa online, il server rilegge la pagina e la confronta (CONTROLLATA). **PROVA** e **CORREGGI** si rilanciano quando vuole lui; una riprova è gratis.
+- **Automazioni:** appena nate fanno un giro finto (ORARIO, PASSI, AVVISO, SILENZIO), si vede la notifica che arriverà e le prossime tre volte; se una prova non passa nascono spente e dicono perché. Dopo due giri falliti di fila lo dicono. Orari nuovi: più giorni, più ore, «dal… al…», un giorno del mese, ogni 2–12 ore. Un passo nuovo: chiamarlo al telefono.
+- **Avvisi:** una notifica sola che si aggiorna in silenzio e suona alla fine; l'isola coi cinque passi, aggiornata dal server anche ad app chiusa, con Apri e Nascondi; la telefonata a lavoro finito. Niente se sta guardando il Workshop. Due leve sotto CREA (Notifiche, Chiamata), e la voce anche in Impostazioni › CHIAMATE. Quelle di STANOTTE si dicono alle 7, tutte insieme.
+- **AVVIA dei programmi:** dal tocco alla fine **16–19 secondi** (misurati tre volte; il 12 dic erano 33–50): l'avvio parte da un evento, non da un file scritto nel repository, sulla macchina leggera, col Python che c'è già.
+
+**App** (iPhone e orologio insieme): `Laboratorio.swift` (nuovo) ha i pezzi del laboratorio; il resto è in `SezioneApp`, `AppAperta` (sesto tasto PROVE), `ModelloApp`, `OlogrammiApp` (FUCINA con uno strato per passo e le croci arancioni, ORBITA con gli angoli arancioni, ESPLOSO), `IsolaJarvis` e `JarvisIsola`, `ChiamataJarvis` (quinta voce), `AppOrologio`.
+  A voce, e quindi anche dalle gesture: «a che punto è…», «prova…», «correggi…», «chiamami quando hai finito», «non chiamarmi per il Workshop» (azioni `punto`, `prova`, `correggi`, `chiama`, `non_chiamare` della sezione Workshop).
+**Server:** `jarvis-app` v30–v45 (storie: `supabase/prove/prova-laboratorio.mjs`, su un Supabase finto con macchina, modello, Apple e orologio finti). Migrazioni `laboratorio_workshop` e `laboratorio_workshop_isola` (colonne e la tabella `jarvis_prove`; niente tolto).
+  **Interruttore:** `jarvis_cache` «workshop_prove» = `{"accese": true|false, "solo": "prova-"}`. Spento, si costruisce come prima. **Tornare indietro:** `jarvis-deploy` con v29 = ref `9cfa1a039e4cf0d7358bc3804ea0ec8c0ac1ad66`, sha `88d780773c789be2…` (le colonne in più non danno fastidio).
+**`jarvis-programmi`** (privato): `.jarvis/pagina.mjs`, `programma.py`, `prova.mjs` (la macchina), `esegui.py` e `avvia.yml` (AVVIA), `prova.yml`; le prove del collaudatore in `.jarvis/banco` (37 pagine con un errore nascosto per una, 6 giuste ma fatte in un altro modo, un negozio, 19 programmi, la macchina intera: 49 controlli sulle pagine).
+**Strumenti nuovi, gratis:** `tools/workshop` (i tipi delle viste senza Xcode, gli ologrammi disegnati dal codice vero, il server e l'app che si capiscono: `LEGGIMI.md`); la prova del mockup ha il capitolo `laboratorio` (79 controlli).
+
+**Le prove vere, col modello (31 dic, 19:28–20:32): 1,14 $ in tutto, su un tetto di 2** (135 chiamate; progetti «Prova …», eliminati alla fine; le notifiche tenute zitte)
+| Progetto | Tipo | Prove | Giri | Secondi | Costo |
+|---|---|---|---|---|---|
+| i lotti in magazzino | APP | 11 su 11 | 1 | 42 | 0,057 $ |
+| la cassa della serata, con l'Excel | APP | 13 su 13 | 1 | 54 | 0,078 $ |
+| l'inventario con lo scanner | APP | 12 su 12 | 1 | 54 | 0,078 $ |
+| le prenotazioni | APP | 12 su 12 | 1 | 48 | 0,068 $ |
+| una mostra di tele | SITO | 8 su 8 | 2 | 58 | 0,064 $ |
+| tele, denim e muri | PORTFOLIO | 9 su 9 | 1 | 47 | 0,062 $ |
+| le serigrafie, col carrello | NEGOZIO | 5 su 11, rifatto 12 su 12 | 2 | 132 | 0,155 $ |
+| foto a 2048 punti | PROGRAMMA | 9 su 9 | 1 | 24 | 0,030 $ |
+| i file doppi | PROGRAMMA | 8 su 8 | 1 | 22 | 0,028 $ |
+- **MODIFICA:** quattro, tutte passate al primo giro in 21–26 secondi (0,024–0,045 $). **CORREGGI** sulla copia della sua «Mostra»: da 2 su 5 a 5 su 5 in 57 secondi (0,027 $); poi la pillola vuota, 32 secondi, 0,020 $. Tutte le pagine guardate a mano, telefono e computer.
+- **Le stime scritte nell'app e nel mockup sono questi costi**: SITO e PORTFOLIO 0,07, APP 0,08, NEGOZIO 0,16, PROGRAMMA 0,04, AUTOMAZIONE 0,001, modifica o correzione 0,03.
+
+**Cosa hanno trovato, e com'è adesso** (server da v33 a v45, la macchina con due passaggi)
+1. **NEGOZIO:** le prove compravano da un catalogo vuoto, impossibili per qualunque pagina. Ora ogni prova si crea quello che le serve, e la macchina distingue due liste (catalogo e carrello), anche quando chi scrive la prova se lo dimentica.
+2. **Pezzi nascosti che si vedono lo stesso** (`hidden` battuto da una regola del CSS): due pagine su sette, fra cui «Mostra» con una pillola vuota sotto i tasti. Ora è una prova di SCHERMO, e la regola sta nelle istruzioni di chi scrive.
+3. **MEMORIA** dava la colpa al salvataggio quando nessuna prova era arrivata a scrivere, e per quell'errore «tornato uguale» il giro si fermava: ora in quel caso non si giudica.
+4. **A voce JARVIS faceva i conti a mente:** cassa da 700 €, lui diceva 550. Ora i conti li fa il codice sui dati (`contoDati`, `fraseCerta`): il modello scrive il conto, mai il numero; un numero che non torna non si dice. Ventitré domande vere dopo la correzione, ventitré giuste (anche coi sì e no, «quante persone aspetto ancora?»). Vale anche per le automazioni che riassumono i dati di un'app.
+5. **Una voce segnata a voce** prendeva l'id finto delle prove: due voci con lo stesso id, ed ELIMINA ne avrebbe tolte due. Ora ognuna ha il suo.
+6. **«Ogni due ore, dalle 9 alle 19»** suonava anche di notte: la fascia non era letta. Ora sì, anche a cavallo della mezzanotte e coi giorni; la tabella delle frasi è in `prova-laboratorio.mjs`.
+7. **Un'automazione sui dati di un'app** a volte diventava un programma Python, che quei dati non li vede (e costa cento volte tanto): non può più succedere.
+8. **Quello che manca** («orari, indirizzo…») restava in elenco anche dopo averglielo detto; ora si aggiorna, e un dato finto tolto da CORREGGI entra in elenco.
+9. **Frasi:** «e altre 1», «La pagina è cambiata: è cambiata», «Sir, Sir», il FATTO lungo tre righe. METTI scriveva «Metti il orari»: ora «Metti gli orari e l'indirizzo».
+
+**Col dito, sull'iPhone e sull'orologio virtuali (31 dic, 0 $: repository pubblico; zero avvisi di Xcode)**
+Le risposte sono quelle vere del server coi loro tempi (`racconta.mjs`), le dita quelle del simulatore: 137 prove a giro, tre giri.
+- **iPhone, iOS 27 e iOS 18.6 (il suo):** CREA scritto e a voce, i cinque passi, PROVE e le pillole, RIPROVA, MODIFICA che si chiude e lavora, una modifica che rompe (resta la versione di prima), VERSIONI, PUBBLICA che chiede, NON FINITA e CORREGGI, DA PROVARE, METTI, STATO, IDEE, COSTI, le due leve degli AVVISI, l'automazione nata, provata e spenta, ELIMINA e CONFERMA, FUCINA toccata due volte, l'isola (nasce, segue, si nasconde, finisce), aperta e chiusa di corsa, tutto chiuso con un progetto davanti. **Tutte passate, tranne quelle qui sotto.**
+- **Orologio, watchOS 27 (casse da 44 e 40):** i sette momenti di un lavoro (codice, prova, correggo, modifica, correggi, più progetti insieme, errore), in alto e in fondo: 14 su 14, e finito il lavoro smette di chiedere al server.
+- **Il suo orologio (watchOS 11.5, Apple Watch SE da 44 e 40):** gli stessi sette momenti, tre giri: 14 su 14 ogni volta. Fotografate le carte: niente testi tagliati, arancione «da provare», «non finita» ed «errore».
+- **Le pause lunghe** (fino a qualche secondo la prima volta che si apre una pagina o la tastiera) sono del Mac virtuale: la scheda video, WebKit e la tastiera che partono. Guardata la pila di ognuna: mai codice del Workshop, tranne una, il ritorno da un progetto (il servizio vocale: letta male quella notte, trovata e corretta il 1 gennaio, voce qui sotto). Si misurano sul suo telefono (`jarvis_fotogrammi`).
+- **Un tocco su Chiudi caduto a vuoto**, una volta su 16 (iOS 18.6): dato 0,35 secondi dopo l'apertura nel punto dove Chiudi arriva, mentre la pagina stava ancora salendo. Vale per tutte le sezioni: lasciato com'è.
+- **Difetto vero, trovato da qui, solo su iOS 27: la pagina che non scorre.** Un colpo di dito svelto cominciato su una riga dell'elenco (o fino a 16 punti sopra) non muoveva la pagina: 13 volte su 19; gli stessi colpi su iOS 18.6: 19 su 19 giusti.
+  Se il dito passa i 18 punti in un fotogramma solo, il `DragGesture` dello swipe di ELIMINA parte insieme allo scorrimento e iOS annulla quest'ultimo (`UIScrollViewPanGestureRecognizer` fallito). C'era dal 14 dicembre.
+  **Corretto:** dopo iOS 18 lo swipe è uno di iOS (`SwipeSinistra`) che comincia solo se il dito va di lato. Riprovato: 19 su 19, più 36 colpi su 36 da 500 a 4.000 punti al secondo, e ELIMINA in otto modi (corto, lungo, svelto, piano, storto, in diagonale, a destra, su un'altra riga). Sul suo iOS 18.6 il gesto resta quello di sempre.
+- **Non è un difetto:** su iOS 27 la pagina di un progetto aperto già sul foglio PROVE restava nera nelle foto. È WebKit che sul Mac virtuale ci mette da 2 a 7 secondi a caricarla: poi compare, col foglio ancora su.
+
+## 1 gen 2027, 00:38–4:24 · 16.0 (1) · TUTTO IN UNA BUILD SOLA, TRE COSE IN PIÙ E IL RICONTROLLO DA CIMA A FONDO (il signore, 31 dic 23:58: «metti tutto nella 16.0(1)», «no nn l ho ancora messa quindi meglio metto tutto insieme»; 1 gen 00:38, sulle tre proposte: «si fai tutto in questa build»; 01:17 «ok verifica tutto»; 01:36 «Controlla e correggi ogni possibile errore con la "massima competenza" / ogni possibile conflitto ecc»; 01:57 «perfetto, "massima competenza" , correggi e consegna solo quando sei sicuro»)
+**Il numero:** la 16.0 (1) del 30 dic (commit `80616107`) e quella verde dell'1:03 di stanotte (`2f0e1682`, giro 53057798883) non sono mai state caricate. Questa le sostituisce, con lo stesso numero, e ha dentro anche il laboratorio (voce qui sopra). Quando è su TestFlight, il prossimo cambio è la 16.0 (2).
+
+**Le tre cose chieste alle 00:38**
+1. **La chat di JARVIS su iOS 27:** un colpo svelto cominciato su un messaggio non la faceva scorrere (colpi giusti 8 su 24). È lo stesso difetto dell'elenco del Workshop, e lo stesso rimedio: lo swipe che toglie un messaggio è `SwipeSinistra`. Adesso 20 su 20 fino a 2.600 punti al secondo; a 4.000 il colpo del robot è troppo corto e non scorre neanche dove non c'è nessun gesto.
+2. **Workshop:** toccata un'automazione in fondo all'elenco, la risposta compariva in alto, fuori dallo schermo. Ora la pagina la porta in vista, come già faceva ELIMINA (`CampoInAlto.porta("riquadroWorkshop")`).
+3. **Obiettivi:** con la tastiera aperta CREA e DETTA restavano coperti. Ora il pannello sale (`creaObiettivi`): i tasti finiscono a 253 punti, la tastiera comincia a 516.
+
+**Gli errori trovati nel ricontrollo, tutti corretti** (i primi cinque valgono sul suo iOS 18)
+1. **Tornando da un progetto al Workshop l'app restava ferma** un attimo al primo tocco: sull'iPhone virtuale con iOS 18.6 in tutti e quattro i giri, 0,3–0,7 secondi, e una volta 20 (giro 53054174421, il robot si è fermato lì). La pagina del progetto ha il suo DETTA; chiudendola iOS liberava il riconoscitore e aspettava sul filo principale il servizio vocale (`SFLocalSpeechRecognitionClient cleanupCacheWithCompletion`). Il codice era così dal 12 dicembre.
+   Ora il riconoscitore è uno solo e resta acceso finché l'app è aperta: `Wiretap.italiano` (DETTA ovunque), `OrecchioComandi.italiano`, e nell'INTERPRETE uno per lingua.
+2. **Nella chat, scorrendo di lato le foto di una risposta il messaggio se ne andava** (2 su 2), e lo swipe lento non lo toglieva. Lo swipe di iOS (`SwipeSinistra`) ora vale anche su iOS 18: se sotto il dito c'è qualcosa che scorre di lato, lo swipe è suo.
+3. **Il reattore piccolo** (quello in alto con la tastiera aperta) **toccato in pieno non chiudeva la tastiera** (0 su 4; preso di lato sì). Il 27 dicembre era stato letto male: «il secondo tocco». Ora lo prende il tasto della testata, che la chiude allo stesso modo.
+4. **Workshop, lo swipe in diagonale** lasciato più di lato che in giù chiedeva «Elimino…?» anche con la riga rimasta ferma. Ora non chiede.
+5. **Le altre risposte fuori dallo schermo:** un progetto in costruzione o di stanotte toccato in fondo all'elenco, le pillole ORA e PROVA. Ora si vedono, uguale nel mockup.
+6. **iOS 27, gli ologrammi in cima alle sezioni:** un colpo svelto partito dal disegno non faceva scorrere la pagina (Email, Messaggi, Confidente, Interprete, Bea, Obiettivi, Cuore…: le 25 sezioni che ne hanno uno). Ora il dito lo sente `DitoOlo`: in su e in giù si tira fuori subito, di lato gira, fermo sceglie, con le soglie di prima.
+7. **iOS 27, la tab FILO:** i colpi svelti cominciati su una riga non la facevano scorrere (4 giusti su 12). Ora 10 su 10 fino a 2.600 punti al secondo. L'argomento chiuso a sinistra e la tab mandata via a destra come prima (`TrascinaDiLato`).
+8. **iOS 27, la mappa del SATELLITE e la stanza di LiDAR nella tab alta:** lo stesso gesto, lo stesso rimedio.
+9. **iOS 27, la voce dell'iPhone:** l'elenco delle voci si chiedeva a iOS sul filo principale a ogni frase (sull'iPhone virtuale appena nato 65–85 secondi, 29 dic). Ora lo prepara da dietro all'avvio (`Jarvis.vociPronte`), e anche Impostazioni lo aspetta senza fermarsi. Quando iOS dice che le voci sono cambiate l'elenco si rilegge, al massimo ogni mezzo minuto: il 18.6 lo dice tre volte anche solo perché l'elenco è stato chiesto, e senza quel limite non si finirebbe mai.
+- **Regola per chi viene dopo** (dossier, sezione 9): `DragGesture` dentro una pagina che scorre, su iOS 27, no. Sul suo iOS 18 FILO, elenco, mappe e ologrammi tengono il gesto di sempre: misurati coi due gesti, vanno uguale.
+
+**Col dito, col codice della build**
+- **iPhone 18.6 (il suo iOS):** il Workshop intero, dal CREA a ELIMINA coi passi, le prove, la modifica che rompe e le automazioni (giri 53074731191 e 53074753127): 169 sì e 19 no, letti uno per uno: pause del Mac virtuale e tempi della prova, nessuno dell'app. L'elenco tutto sì, la chat 20 su 20 fino a 2.600 punti al secondo, le foto di una risposta 2 su 2 col messaggio che resta, il reattore piccolo e quello grande 10 su 10 (giro 53070899478).
+  Le sezioni scorrono da ogni punto: 26 pagine 18 colpi su 18, l'Interprete 17 (c'era davanti l'avviso dei permessi di iOS); le altre 8 non hanno una pagina che scorre (`scorri-tutto`, giro 53070913926).
+  **Rifatto col codice esatto della build** (giri 53080083561 e 53080100731): il Workshop intero 86 sì e 8 no (sette pause del Mac, e la barra dei passi arrivata mezzo secondo dopo la foto), la modifica compresa; l'elenco 36 colpi su 36, la chat 20 su 20 e FILO 10 su 10 fino a 2.600, i due reattori 10 su 10, le foto 2 su 2, gli ologrammi di 14 sezioni scorrono, si toccano e girano (in Musica il primo colpo è caduto sul caricamento, che aspetta Apple Music fino a 4 secondi).
+  Le voci chieste una volta sola anche qui: arrivate da dietro in 3,4 e 4,7 secondi, i tre avvisi «sono cambiate» lasciati cadere.
+- **Il ritorno al Workshop, prima e dopo:** con l'app di prima il servizio vocale fermava il filo principale in tutti e quattro i giri riletti (da 310 a 729 millesimi); con questa mai, in sette giri e 14 ritorni.
+- **iPhone 27, col codice esatto della build** (giro 53076337924): l'elenco del Workshop 36 colpi su 36 (fino a 4.000 punti al secondo), la chat e FILO 20 su 20 e 10 su 10 fino a 2.600, i due reattori 10 su 10, gli swipe tutti giusti, CREA e DETTA di Obiettivi sopra la tastiera.
+  Nel giro grande (53073296307, lo stesso codice meno la rilettura delle voci): gli ologrammi di 14 sezioni scorrono, si toccano e girano; Workshop, isola, corsa, tab, tendina, bordi, pizzico: 292 sì e 18 no, letti: pause del Mac, colpi a 4.000, due prove che si davano fastidio, e **tre colpi della chat su venti mancati** fra 1.800 e 2.600. Negli altri due giri 20 su 20 (53064270217 e 53076337924): in tutto 57 su 60, prima della correzione 8 su 24. Quel Mac era il più lento dei tre; da riguardare su un telefono vero con iOS 27 (dossier, sezione 11, C bis).
+  Le voci dell'iPhone si chiedono una volta sola, all'avvio, e arrivano da dietro in 4,8 secondi senza fermare l'app.
+- **Un rosso spiegato:** dopo una modifica la pagina del progetto restava quella vecchia (giro 53074753127, `ws-modificata`). Era il server finto del robot, che per 0,8 secondi diceva «finito» e dava ancora il file di prima. Quello vero scrive la versione e chiude il lavoro insieme. Corretto nel robot (`650ffccd`).
+
+**Visto e lasciato così**
+- **FILO verso destra, 74 punti in 60 millesimi col dito che si ferma prima di alzarsi:** va via 1 volta su 4. È sotto la sua soglia (80 punti, o un colpo lanciato); con gli altri cinque colpi provati va via sempre.
+- **Il primo ritorno da un progetto** costa circa un secondo una volta sola (1.099 ms, poi 178 e 117): è il controllo degli accessi che iOS fa alla prima pagina web caricata (`AppSSO`), non codice nostro.
+- **La prima tastiera dell'app su un iPhone virtuale 18.6 appena nato:** 37 secondi in un giro e 22 in un altro, poi 1,9 e 0,2 con la stessa app. È iOS che aspetta la sua tastiera (`UIKeyboardTaskQueue waitUntilAllTasksAreFinished`), già visto il 26 e il 30 dicembre: non codice nostro.
+- **Quattro lamentele di SwiftUI sul 18.6** («onChange(of: String) action tried to update multiple times per frame»), anche nei giri di prima: è il testo con cui la sezione dice a JARVIS cosa c'è sullo schermo, può restare indietro di un passo fino al cambio dopo. Non tocca quello che si vede.
+- **Una prova letta male, detta male a lui e corretta alle 01:36:** «una volta su 181 giri, mai nei dati del Suo telefono» valeva solo per il fermo da 20 secondi; quello corto c'era sempre, e il suo telefono quel momento non lo misura.
+
+**Il resto della consegna**
+- **Mockup** «JARVIS Avvio», `1798766697-8779`: le risposte in vista. 266 prove su 266; quella sul tempo dell'avvio balla di qualche centesimo su questa macchina (ripetuta quattro volte: due sì e due no), il codice dell'avvio non è cambiato. Dopo l'ultimo ritocco rifatto il capitolo `laboratorio`: 79 su 79.
+- **`tutto.sh`** tutto verde sul codice finale. Il banco dei gesti è a 14.066 prove: i tre swipe di iOS in ogni direzione e il dito sull'ologramma confrontato punto per punto col gesto di prima.
+- **Controllo di GitHub:** giro 53077134331, commit `97b68c94`, verde alle 03:55, 16 minuti, 0 errori, 0 avvisi del codice.
+- **Il laboratorio acceso per tutti i progetti** e la telefonata «lavoro finito» accesa (1 gen, 03:56): `jarvis_cache` «workshop_prove» = `{"accese": true}`, `jarvis_chiamate_voci` «workshop» = vero. Erano spente dal 30 dicembre, in attesa della build.
+- **Costo:** 0 $ (repository pubblico). Crediti API: niente per questa voce; 1,14 $ le prove vere del laboratorio e 0,445 $ il cervello 347, il 31.
