@@ -1,0 +1,40 @@
+1410.3672 F 48
+1410.5049 G fascia -1 riceve? accesa true spenta false rett (359.8500000000001, 119.16666666666666, 38.0, 105.18465914023201) dito (161.33333333333331, 274.0) dentro false foglio false stato 0
+1410.5055 G fascia 1 riceve? accesa false spenta false rett (0.0, 0.0, 0.0, 0.0) dito (161.33333333333331, 274.0) dentro false foglio false stato 0
+1410.4194 T giu 161.3 274.0 arrivato 1410.5085
+1410.5351 F 117
+1410.7011 F 50
+1410.7506 F 49
+1410.8679 F 49
+1411.0173 F 49
+1411.1182 F 101
+1411.2019 F 51
+1411.5348 F 100
+1411.6014 F 67
+1411.6194 T su 231.3 277.0 arrivato 1411.6345
+1411.6346 M 42
+1411.6506 F 49
+1411.7343 F 66
+1411.8026 F 68
+1411.8840 F 82
+1412.0006 F 50
+1412.2506 F 54
+1412.3006 F 50
+1412.3831 E {"davanti":"Spesa","gesti":"app","gira":"90:109 -120:-228 70:69","male":0,"ok":true,"pagina":true,"prova":"olo","quadro":[31,134,330.66666666666663,280],"resta":true,"scorre":"","sezione":"spesa","tocchi":""}
+1412.5178 F 201
+1412.5177 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
+1412.5672 F 49
+1412.6839 F 117
+1412.8006 F 72
+1412.9006 F 100
+1412.9674 F 67
+1413.0506 F 83
+1413.2035 F 118
+1413.2035 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezCosti n1 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
+1413.4172 F 214
+1413.4927 F 76
+1413.5172 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezCosti n1 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,0
+1413.6704 F 103
+1416.4261 E {"davanti":"Costi","ok":true,"ologramma":false,"prova":"olo","sezione":"costi"}
+1416.4943 F 77
+1416.4942 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
