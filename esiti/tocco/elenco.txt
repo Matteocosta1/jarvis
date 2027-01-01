@@ -323,4 +323,4 @@ drwxrwxrwt   18 root    wheel      576 Jan  1 12:43 ..
 -rw-r--r--    1 runner  wheel   265047 Jan  1 12:39 foto-tocca-vitals.jpg
 -rw-r--r--    1 runner  wheel       16 Jan  1 12:04 prove.txt
 -rw-r--r--    1 runner  wheel      751 Jan  1 12:43 robot.log
--rw-r--r--    1 runner  wheel  1724742 Jan  1 12:43 spia.log
+-rw-r--r--    1 runner  wheel  1725135 Jan  1 12:45 spia.log
