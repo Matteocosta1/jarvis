@@ -1,7 +1,8 @@
-total 12144
-drwxr-xr-x  28 runner  wheel     896 Jan  1 19:00 .
-drwxrwxrwt  37 root    wheel    1184 Jan  1 19:00 ..
+total 12152
+drwxr-xr-x  29 runner  wheel     928 Jan  1 19:00 .
+drwxrwxrwt  38 root    wheel    1216 Jan  1 19:00 ..
 -rw-r--r--   1 runner  wheel  126792 Jan  1 18:59 controllo-blocchi.txt
+-rw-r--r--   1 runner  wheel       4 Jan  1 19:00 fine.txt
 -rw-r--r--   1 runner  wheel  204538 Jan  1 18:58 foto-incrocio-aggiungi_il_burro.jpg
 -rw-r--r--   1 runner  wheel  186385 Jan  1 19:00 foto-incrocio-apri_il_laboratorio.jpg
 -rw-r--r--   1 runner  wheel  215489 Jan  1 18:59 foto-incrocio-apri_la_playlist_allenam.jpg
@@ -25,5 +26,5 @@ drwxrwxrwt  37 root    wheel    1184 Jan  1 19:00 ..
 -rw-r--r--   1 runner  wheel  241408 Jan  1 19:00 foto-incrocio-vai_in_traccia.jpg
 -rw-r--r--   1 runner  wheel  189696 Jan  1 18:44 foto-inizio.jpg
 -rw-r--r--   1 runner  wheel      27 Jan  1 18:40 prove.txt
--rw-r--r--   1 runner  wheel    1199 Jan  1 18:57 robot.log
--rw-r--r--   1 runner  wheel  918787 Jan  1 19:00 spia.log
+-rw-r--r--   1 runner  wheel    1251 Jan  1 19:00 robot.log
+-rw-r--r--   1 runner  wheel  918860 Jan  1 19:00 spia.log

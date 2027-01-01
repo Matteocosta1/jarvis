@@ -243,3 +243,5 @@
 1272.9393 E {"attesa":"app","attiva":false,"chi":"app","con":"-","davanti":"-","fermo":257,"frase":"non ora","ok":false,"prova":"incrocio","resta":"-","si":"","stato":""}
 1278.5659 E {"attesa":"app","attiva":false,"chi":"app","con":"meteo","davanti":"-","fermo":83,"frase":"togli tutto","ok":false,"prova":"incrocio","resta":"-","si":"","stato":""}
 1284.2058 E {"attesa":"app","attiva":false,"chi":"app","con":"spesa","davanti":"-","fermo":225,"frase":"togli tutto","ok":false,"prova":"incrocio","resta":"-","si":"","stato":""}
+1285.2244 I finita incroci in 271.0 s, fotogrammi 35318
+1285.2252 I fine
