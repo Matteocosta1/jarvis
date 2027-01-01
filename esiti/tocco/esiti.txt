@@ -20,3 +20,7 @@
 539.3958 E {"ok":true,"poi-max":131,"poi-su":230,"poi-tot":925,"prima-max":742,"prima-su":394,"prima-tot":1650,"prova":"apertura","sez":"bea"}
 547.9425 E {"ok":true,"poi-max":137,"poi-su":91,"poi-tot":690,"prima-max":272,"prima-su":152,"prima-tot":1100,"prova":"apertura","sez":"serata"}
 556.5345 E {"ok":true,"poi-max":92,"poi-su":111,"poi-tot":260,"prima-max":201,"prima-su":257,"prima-tot":810,"prova":"apertura","sez":"musica"}
+566.7280 E {"ok":true,"poi-max":60,"poi-su":133,"poi-tot":265,"prima-max":117,"prima-su":174,"prima-tot":444,"prova":"apertura","sez":"foto"}
+576.9880 E {"ok":true,"poi-max":109,"poi-su":102,"poi-tot":1126,"prima-max":210,"prima-su":172,"prima-tot":1169,"prova":"apertura","sez":"app"}
+585.7544 E {"ok":true,"poi-max":97,"poi-su":97,"poi-tot":450,"prima-max":200,"prima-su":271,"prima-tot":1097,"prova":"apertura","sez":"obiettivi"}
+624.5430 E {"ok":true,"poi-max":613,"poi-su":640,"poi-tot":1613,"prima-max":407,"prima-su":392,"prima-tot":1319,"prova":"apertura","sez":"satellite"}
