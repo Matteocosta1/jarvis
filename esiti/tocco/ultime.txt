@@ -1,40 +1,40 @@
-299.8510 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr0.41 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
-299.9339 F 83
-299.9338 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr0.47 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
-299.9505 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr0.51 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
-299.9672 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr0.53 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
-300.0172 F 50
-300.0340 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr0.56 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
-300.0511 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr0.57 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
-300.0685 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr0.58 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
-300.1011 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr0.59 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
-300.2839 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr0.60 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
-300.3279 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr0.61 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
-300.3672 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr0.63 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
-300.3838 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr0.65 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
-300.4171 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr0.67 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
-300.4347 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr0.70 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
-300.4741 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr0.71 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
-300.5505 F 76
-300.5505 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr0.74 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
-300.6053 F 55
-300.6053 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr0.78 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
-300.6506 F 45
-300.6506 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr0.82 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
-300.7006 F 50
-300.7005 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr0.85 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
-300.7425 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr0.89 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
-300.8006 F 58
-300.8006 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr0.92 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
-300.8390 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr0.96 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
-300.8910 F 52
-300.8910 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr0.98 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
-300.9175 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
-301.2505 F 98
-302.8297 F 46
-303.4313 F 47
-304.7901 F 56
-304.8803 F 46
-305.8109 E {"angoli":[2.3561944901923448,2.5446900494077322,2.7331856086231197,2.9216811678385071,3.1101767270538945,3.2986722862692819,3.7384952577718527,3.9269908169872401,4.1154863762026279,4.3039819354180153,4.4924774946334027,4.9323004661359739,5.1207960253513614,5.3092915845667488,5.4977871437821362,5.6862827029975236,6.1261056745000948,6.3146012337154822,6.5030967929308696,6.691592352146257,6.8800879113616444,7.0685834705770318,7.476990515543708,7.6654860747590954,7.8539816339744828,8.0424771931898711,8.2309727524052576],"bassa":[10,425,117,150],"chat":[611.5,754],"corona":[-4.8500000000000227,143.16666666666666,402.70000000000016,372],"dock":[209.66666666666666,83,172.33333333333329,34.333333333333329],"fasciaAlta":[359.85000000000008,119.16666666666666,38,105.18465914023201],"fasciaPagine":[0,385,64,230],"fila":[220.66666666666666,242.66666666666666,264.5,286.33333333333331,308.66666666666663,330.33333333333337,350.16666666666663,370.83333333333326],"lato":372,"nomi":["Diario","Confidente","Vitals","Sonno","Cuore","Trainer","Briefing","Meteo","Email","Messaggi","Spesa","Occhi","Cucina","Scanner","Shazam","Foto","Ricordi","Interprete","Browser","Serata","Telefono","LiDAR","Sentinella","Profiler","Wiretap","Satellite","Bea"],"prova":"geometria","schermo":[393,852],"sicura":[59,34],"sottoIcone":117.16666666666666}
-306.0103 I prova workshop-scorri
-306.0236 E {"ok":true,"prova":"ws-racconto","scene":9}
+368.9092 F 75
+369.0948 F 49
+369.6507 F 66
+369.8710 F 54
+370.0505 F 50
+370.1339 F 67
+370.2229 F 56
+370.4694 F 67
+370.5721 F 66
+370.6643 F 92
+370.8185 F 154
+371.0672 F 54
+371.5878 F 48
+371.7374 F 74
+372.0429 F 53
+372.1839 F 67
+372.8141 F 478
+372.8141 B 321 CoreUI`-[CUICatalog initWithName:fromBundle:error:] < UIKitCore`-[_UIAssetManager _initWithName:inBundle:idiom:lock:allowMissingCatalog:] < UIKitCore`____UIKitSharedArtworkManager_block_invoke < libdispatch.dylib`_dispatch_client_callout < libdispatch.dylib`_dispatch_once_callout < UIKitCore`__UIKitSharedArtworkManager < UIKitCore`_UIImageWithNameAndTraitCollection < UIKitCore`_UIImageWithName < UIKit`-[UIButtonAccessibility accessibilityLabel] < MapKitFramework`-[UIButtonAccessibility__MapKit__UIKit accessibilityLabel] < PhotosUIFramework`-[UIButtonAccessibility__PhotosUI__UIKit accessibilityLabel] < SocialFramework`-[UIButtonAccessibility__Social__UIKit accessibilityLabel] < AnnotationKit`-[UIButtonAccessibility__AnnotationKit__UIKit accessibilityLabel] < Foundation`-[NSObject(NSKeyValueCoding) valueForKey:] < SwiftUI`_AXSwiftUIGetObjectFromSelectorAsAny < SwiftUI`$s7SwiftUI36PlatformAccessibilityElementProtocolPAASo8NSObjectCRbzrlE17bridgedPropertiesAA0dI0Vvg < SwiftUI`$s7SwiftUI26AccessibilityChildBehaviorV7CombineV7combine8children7optionsAA0C10AttachmentVSayAA0C4NodeCG_AE7OptionsVtFZ < SwiftUI`$s7SwiftUI26AccessibilityChildBehaviorV7CombineV17initialAttachment3forAA0cH0VSayAA0C4NodeCG_tF < SwiftUI`$s7SwiftUI29AccessibilityChildBehaviorBox33_F0D4BE429651399A5FAD2DF7DCDF699DLLC17initialAttachment3forAA0cO0VSayAA0C4NodeCG_tF < SwiftUI`$s7SwiftUI31AccessibilityAttachmentModifierV07initialD03forAA0cD0VSayAA0C4NodeCG_tF < SwiftUI`$s7SwiftUI19PropertiesTransform33_71F62EDC1DAE3BBC7A74521E45BA5A66LLV11updateValueyyFAA31AccessibilityAttachmentModifierV_Tg5 < SwiftUI`$s14AttributeGraph0A0VyACyxGqd__c5ValueQyd__RszAA12StatefulRuleRd__lufcADSPyqd__GXEfU_ySv_So11AGAttributeatcyXEfU_ySv_AJtcfu_7SwiftUI21AccessibilityNodeListV_AK19PropertiesTransform33_71F62EDC1DAE3BBC7A74521E45BA5A66LLVyAK0I18AttachmentModifierVGTt1g5 < AttributeGraph`_ZN2AG5Graph11UpdateStack6updateEv < AttributeGraph`_ZN2AG5Graph16update_attributeENS_4data3ptrINS_4NodeEEEj < AttributeGraph`_ZN2AG5Graph20input_value_ref_slowENS_4data3ptrINS_4NodeEEENS_11AttributeIDEjjPK15AGSwiftMetadataRhl < AttributeGraph`AGGraphGetValue < SwiftUI`$s7SwiftUI22ViewResponderTransform33_EE68159C4F54001FA5A3813EBA5DD945LLV11updateValueyyF < SwiftUI`$s14AttributeGraph0A0VyACyxGqd__c5ValueQyd__RszAA12StatefulRuleRd__lufcADSPyqd__GXEfU_ySv_So11AGAttributeatcyXEfU_ySv_AJtcfu_7SwiftUI21AccessibilityNodeListV_AK22ViewResponderTransform33_EE68159C4F54001FA5A3813EBA5DD945LLVTt1g5 < AttributeGraph`_ZN2AG5Graph11UpdateStack6updateEv < AttributeGraph`_ZN2AG5Graph16update_attributeENS_4data3ptrINS_4NodeEEEj < AttributeGraph`_ZN2AG5Graph20input_value_ref_slowENS_4data3ptrINS_4NodeEEENS_11AttributeIDEjjPK15AGSwiftMetadataRhl < AttributeGraph`AGGraphGetValue < SwiftUI`$s7SwiftUI19PropertiesTransform33_71F62EDC1DAE3BBC7A74521E45BA5A66LLV11updateValueyyFAA31AccessibilityAttachmentModifierV_Tg5 < SwiftUI`$s14AttributeGraph0A0VyACyxGqd__c5ValueQyd__RszAA12StatefulRuleRd__lufcADSPyqd__GXEfU_ySv_So11AGAttributeatcyXEfU_ySv_AJtcfu_7SwiftUI21AccessibilityNodeListV_AK19PropertiesTransform33_71F62EDC1DAE3BBC7A74521E45BA5A66LLVyAK0I18AttachmentModifierVGTt1g5 < AttributeGraph`_ZN2AG5Graph11UpdateStack6updateEv < AttributeGraph`_ZN2AG5Graph16update_attributeENS_4data3ptrINS_4NodeEEEj < AttributeGraph`_ZN2AG5Graph20input_value_ref_slowENS_4data3ptrINS_4NodeEEENS_11AttributeIDEjjPK15AGSwiftMetadataRhl < AttributeGraph`AGGraphGetValue < SwiftUI`$s7SwiftUI22ViewResponderTransform33_EE68159C4F54001FA5A3813EBA5DD945LLV11updateValueyyF < SwiftUI`$s14AttributeGraph0A0VyACyxGqd__c5ValueQyd__RszAA12StatefulRuleRd__lufcADSPyqd__GXEfU_ySv_So11AGAttributeatcyXEfU_ySv_AJtcfu_7SwiftUI21AccessibilityNodeListV_AK22ViewResponderTransform33_EE68159C4F54001FA5A3813EBA5DD945LLVTt1g5 < AttributeGraph`_ZN2AG5Graph11UpdateStack6updateEv < AttributeGraph`_ZN2AG5Graph16update_attributeENS_4data3ptrINS_4NodeEEEj < AttributeGraph`_ZN2AG5Graph20input_value_ref_slowENS_4data3ptrINS_4NodeEEENS_11AttributeIDEjjPK15AGSwiftMetadataRhl < AttributeGraph`AGGraphGetValue < SwiftUI`$s7SwiftUI19PropertiesTransform33_71F62EDC1DAE3BBC7A74521E45BA5A66LLV11updateValueyyFAA31AccessibilityAttachmentModifierV_Tg5 < SwiftUI`$s14AttributeGraph0A0VyACyxGqd__c5ValueQyd__RszAA12StatefulRuleRd__lufcADSPyqd__GXEfU_ySv_So11AGAttributeatcyXEfU_ySv_AJtcfu_7SwiftUI21AccessibilityNodeListV_AK19PropertiesTransform33_71F62EDC1DAE3BBC7A74521E45BA5A66LLVyAK0I18AttachmentModifierVGTt1g5 < AttributeGraph`_ZN2AG5Graph11UpdateStack6updateEv < AttributeGraph`_ZN2AG5Graph16update_attributeENS_4data3ptrINS_4NodeEEEj < AttributeGraph`_ZN2AG5Graph20input_value_ref_slowENS_4data3ptrINS_4NodeEEENS_11AttributeIDEjjPK15AGSwiftMetadataRhl < AttributeGraph`AGGraphGetValue < SwiftUI`$s7SwiftUI22ViewResponderTransform33_EE68159C4F54001FA5A3813EBA5DD945LLV11updateValueyyF < SwiftUI`$s14AttributeGraph0A0VyACyxGqd__c5ValueQyd__RszAA12StatefulRuleRd__lufcADSPyqd__GXEfU_ySv_So11AGAttributeatcyXEfU_ySv_AJtcfu_7SwiftUI21AccessibilityNodeListV_AK22ViewResponderTransform33_EE68159C4F54001FA5A3813EBA5DD945LLVTt1g5 < AttributeGraph`_ZN2AG5Graph11UpdateStack6updateEv < AttributeGraph`_ZN2AG5Graph16update_attributeENS_4data3ptrINS_4NodeEEEj < AttributeGraph`_ZN2AG5Graph20input_value_ref_slowENS_4data3ptrINS_4NodeEEENS_11AttributeIDEjjPK15AGSwiftMetadataRhl < AttributeGraph`AGGraphGetValue < SwiftUICore`$s7SwiftUI25DynamicPreferenceCombiner33_E7D4CD2D59FB8C77D6C7E9C534464C17LLV5value5ValueQzvg < SwiftUICore`$s14AttributeGraph0A0VyACyxGqd__c5ValueQyd__RszAA4RuleRd__lufcADSPyqd__GXEfU_ySv_So11AGAttributeatcyXEfU_ySv_AJtcfu_ < AttributeGraph`_ZN2AG5Graph11UpdateStack6updateEv < AttributeGraph`_ZN2AG5Graph16update_attributeENS_4data3ptrINS_4NodeEEEj < AttributeGraph`_ZN2AG5Graph20input_value_ref_slowENS_4data3ptrINS_4NodeEEENS_11AttributeIDEjjPK15AGSwiftMetadataRhl < AttributeGraph`AGGraphGetValue < SwiftUICore`$s7SwiftUI25DynamicPreferenceCombiner33_E7D4CD2D59FB8C77D6C7E9C534464C17LLV5value5ValueQzvg < SwiftUICore`$s14AttributeGraph0A0VyACyxGqd__c5ValueQyd__RszAA4RuleRd__lufcADSPyqd__GXEfU_ySv_So11AGAttributeatcyXEfU_ySv_AJtcfu_
+372.9988 F 185
+374.4535 E {"alta":"(16.1, 244.0, 361.0, 64.0)","bassa":"(16.1, 422.0, 361.0, 64.0)","ok":true,"prova":"ws-scorri-righe"}
+374.4542 F 52
+374.9306 G fascia -1 riceve? accesa true spenta false rett (359.8500000000001, 119.16666666666666, 38.0, 105.18465914023201) dito (200.0, 276.0) dentro false foglio false stato 0
+374.9337 G fascia 1 riceve? accesa false spenta false rett (0.0, 0.0, 0.0, 0.0) dito (200.0, 276.0) dentro false foglio false stato 0
+374.8791 T giu 200.0 276.0 arrivato 374.9429
+374.9811 F 97
+375.0549 F 74
+375.1380 F 59
+375.3008 F 49
+375.5124 T su 200.0 516.0 arrivato 375.5319
+375.5320 M 22
+375.5351 F 51
+375.6349 F 49
+375.7743 F 72
+375.8907 F 65
+375.9980 F 62
+376.0784 F 59
+376.1510 F 48
+376.3895 F 56
+376.4923 F 46
+376.6401 F 73
