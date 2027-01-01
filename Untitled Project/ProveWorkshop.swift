@@ -25,6 +25,7 @@ nonisolated final class FintoWorkshop: URLProtocol, @unchecked Sendable {
     nonisolated(unsafe) private static var voci: [String: Bool] = [:]
     nonisolated(unsafe) private static var leve: [Int: Bool] = [:]
     nonisolated(unsafe) private static var partito = Date()
+    nonisolated(unsafe) private static var finisce: [String: Double] = [:]            // scena → il primo «stato» a lavoro finito
     nonisolated(unsafe) private static var richieste: [[String: Any]] = []
     private static let progetto = ["crea": "magazzino", "prova": "magazzino", "modifica": "magazzino", "rompe": "magazzino", "nonfinita": "listino", "correggi": "listino",
                                    "daprovare": "vetrina", "provadopo": "vetrina"]
@@ -37,6 +38,11 @@ nonisolated final class FintoWorkshop: URLProtocol, @unchecked Sendable {
             guard let d = (try? JSONSerialization.jsonObject(with: Data(r.utf8))) as? [String: Any], let s = d["scena"] as? String, let a = d["azione"] as? String, let o = d["risposta"],
                   let j = try? JSONSerialization.data(withJSONObject: o) else { continue }
             scene[s, default: []].append(Riga(azione: a, t: ((d["t"] as? NSNumber)?.doubleValue ?? 0) / 1000, testo: String(decoding: j, as: UTF8.self), ora: ((d["ora"] as? NSNumber)?.doubleValue ?? 0) / 1000))
+            // 1 gen: il file nuovo si dà da quando il server dice finito, come quello vero (li scrive insieme). Prima c'erano 0,8 secondi in mezzo
+            // e la pagina restava quella vecchia: `ws-modificata` rossa per questo (giro 53074753127)
+            if a == "stato", finisce[s] == nil, let p = (o as? [String: Any])?["app"] as? [String: Any], !(p["lavora"] is [String: Any]), p["stato"] as? String != "costruzione" {
+                finisce[s] = ((d["t"] as? NSNumber)?.doubleValue ?? 0) / 1000
+            }
         }
         partito = Date()
         _ = URLProtocol.registerClass(FintoWorkshop.self)
@@ -94,7 +100,7 @@ nonisolated final class FintoWorkshop: URLProtocol, @unchecked Sendable {
         pronti[chiave] = o
         return o
     }
-    private static func fine(_ g: Giro) -> Double { (scene[g.scena] ?? []).map(\.t).max() ?? 0 }
+    private static func fine(_ g: Giro) -> Double { finisce[g.scena] ?? (scene[g.scena] ?? []).map(\.t).max() ?? 0 }
     private static func passati(_ g: Giro) -> Double { CACurrentMediaTime() - g.da }
     private static func finito(_ g: Giro) -> Bool { passati(g) >= fine(g) }
     /// Il lavoro coi file veri: quello di adesso se è finito, se no quello di prima.
