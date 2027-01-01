@@ -1,40 +1,40 @@
-1824.1007 F 50
-1824.1840 F 64
-1824.4019 F 51
-1824.4673 F 47
-1824.5839 F 50
-1824.7339 F 50
-1824.8339 F 48
-1824.9674 F 50
-1825.0674 F 49
-1825.2174 F 50
-1825.5506 F 50
-1825.9341 F 50
-1826.0005 F 50
-1826.5839 F 49
-1826.8174 F 50
-1826.9507 F 49
-1827.4673 F 49
-1827.7007 F 47
-1827.7840 F 67
-1827.9340 F 47
-1828.0340 F 49
-1828.2340 F 49
-1828.3339 F 50
-1828.4006 F 50
-1828.5510 F 49
-1828.7007 F 49
-1828.8173 F 49
-1828.9006 F 48
-1829.1173 F 49
-1829.2340 F 48
-1829.3506 F 50
-1830.1175 F 49
-1830.7339 F 50
-1830.9593 F 58
-1831.2860 F 284
-1831.3840 F 98
-1831.5006 F 49
-1833.0005 F 982
-1833.0005 B 317 libswiftCore.dylib`_ZL52swift_conformsToProtocolMaybeInstantiateSuperclassesPKN5swift14TargetMetadataINS_9InProcessEEEPKNS_24TargetProtocolDescriptorIS1_EEb < libswiftCore.dylib`_ZL52swift_conformsToProtocolMaybeInstantiateSuperclassesPKN5swift14TargetMetadataINS_9InProcessEEEPKNS_24TargetProtocolDescriptorIS1_EEb < libswiftCore.dylib`swift_conformsToProtocolWithExecutionContext < libswiftCore.dylib`_ZN5swift19_conformsToProtocolEPKNS_11OpaqueValueEPKNS_14TargetMetadataINS_9InProcessEEENS_27TargetProtocolDescriptorRefIS4_EEPPKNS_18TargetWitnessTableIS4_EEPNS_27ConformanceExecutionContextE < libswiftCore.dylib`_ZN5swift28_conformsToProtocolInContextEPKNS_11OpaqueValueEPKNS_14TargetMetadataINS_9InProcessEEENS_27TargetProtocolDescriptorRefIS4_EEPPKNS_18TargetWitnessTableIS4_EEb < libswiftCore.dylib`_ZL20_conformsToProtocolsPKN5swift11OpaqueValueEPKNS_14TargetMetadataINS_9InProcessEEEPKNS_29TargetExistentialTypeMetadataIS4_EEPPKNS_18TargetWitnessTableIS4_EEb < libswiftCore.dylib`_ZL37tryCastToConstrainedOpaqueExistentialPN5swift11OpaqueValueEPKNS_14TargetMetadataINS_9InProcessEEES1_S6_RS6_S7_bbb < libswiftCore.dylib`_ZL7tryCastPN5swift11OpaqueValueEPKNS_14TargetMetadataINS_9InProcessEEES1_S6_RS6_S7_bbb < libswiftCore.dylib`swift_dynamicCast < Combine`$s7Combine9PublishedV6access_7keyPath7storageyqd___s020ReferenceWritableKeyE0Cyqd__xGAHyqd__ACyxGGtRld__ClFZTf4nndn_n < Combine`$s7Combine9PublishedV18_enclosingInstance7wrapped7storagexqd___s24ReferenceWritableKeyPathCyqd__xGAHyqd__ACyxGGtcRld__CluigZ < MusicKit`OUTLINED_FUNCTION_23 < MusicKit`OUTLINED_FUNCTION_23 < MusicKit`OUTLINED_FUNCTION_23 < libswift_Concurrency.dylib`_ZN5swift34runJobInEstablishedExecutorContextEPNS_3JobENS_17SerialExecutorRefENS_15TaskExecutorRefE < libswift_Concurrency.dylib`_ZL17swift_job_runImplPN5swift3JobENS_17SerialExecutorRefE < libdispatch.dylib`_dispatch_main_queue_drain < libdispatch.dylib`_dispatch_main_queue_callback_4CF < CoreFoundation`__CFRUNLOOP_IS_SERVICING_THE_MAIN_DISPATCH_QUEUE__ < CoreFoundation`__CFRunLoopRun < CoreFoundation`_CFRunLoopRunSpecificWithOptions < GraphicsServices`GSEventRunModal < UIKitCore`UIApplicationMain < SwiftUI`$s7SwiftUI17KitRendererCommon33_ACC2C5639A7D76F611E170E831FCA491LLys5NeverOyXlXpFAESpySpys4Int8VGSgGXEfU_ < SwiftUI`$s7SwiftUI6runAppys5NeverOxAA0D0RzlF < SwiftUI`$s7SwiftUI3AppPAAE4mainyyFZ < Untitled Project.debug.dylib`$s16Untitled_Project9JarvisAppV5$mainyyFZ < Untitled Project.debug.dylib`__debug_main_executable_dylib_entry_point < dyld`dyld-internal < 0x102669e80
-1833.0005 B 717 libswiftCore.dylib`_ZL52swift_conformsToProtocolMaybeInstantiateSuperclassesPKN5swift14TargetMetadataINS_9InProcessEEEPKNS_24TargetProtocolDescriptorIS1_EEb < libswiftCore.dylib`_ZL52swift_conformsToProtocolMaybeInstantiateSuperclassesPKN5swift14TargetMetadataINS_9InProcessEEEPKNS_24TargetProtocolDescriptorIS1_EEb < libswiftCore.dylib`swift_conformsToProtocolWithExecutionContext < libswiftCore.dylib`_ZN5swift19_conformsToProtocolEPKNS_11OpaqueValueEPKNS_14TargetMetadataINS_9InProcessEEENS_27TargetProtocolDescriptorRefIS4_EEPPKNS_18TargetWitnessTableIS4_EEPNS_27ConformanceExecutionContextE < libswiftCore.dylib`_ZN5swift28_conformsToProtocolInContextEPKNS_11OpaqueValueEPKNS_14TargetMetadataINS_9InProcessEEENS_27TargetProtocolDescriptorRefIS4_EEPPKNS_18TargetWitnessTableIS4_EEb < libswiftCore.dylib`_ZL20_conformsToProtocolsPKN5swift11OpaqueValueEPKNS_14TargetMetadataINS_9InProcessEEEPKNS_29TargetExistentialTypeMetadataIS4_EEPPKNS_18TargetWitnessTableIS4_EEb < libswiftCore.dylib`_ZL37tryCastToConstrainedOpaqueExistentialPN5swift11OpaqueValueEPKNS_14TargetMetadataINS_9InProcessEEES1_S6_RS6_S7_bbb < libswiftCore.dylib`_ZL7tryCastPN5swift11OpaqueValueEPKNS_14TargetMetadataINS_9InProcessEEES1_S6_RS6_S7_bbb < libswiftCore.dylib`swift_dynamicCast < Combine`$s7Combine9PublishedV6access_7keyPath7storageyqd___s020ReferenceWritableKeyE0Cyqd__xGAHyqd__ACyxGGtRld__ClFZTf4nndn_n < Combine`$s7Combine9PublishedV18_enclosingInstance7wrapped7storagexqd___s24ReferenceWritableKeyPathCyqd__xGAHyqd__ACyxGGtcRld__CluigZ < MusicKit`OUTLINED_FUNCTION_23 < MusicKit`OUTLINED_FUNCTION_23 < MusicKit`OUTLINED_FUNCTION_23 < libswift_Concurrency.dylib`_ZN5swift34runJobInEstablishedExecutorContextEPNS_3JobENS_17SerialExecutorRefENS_15TaskExecutorRefE < libswift_Concurrency.dylib`_ZL17swift_job_runImplPN5swift3JobENS_17SerialExecutorRefE < libdispatch.dylib`_dispatch_main_queue_drain < libdispatch.dylib`_dispatch_main_queue_callback_4CF < CoreFoundation`__CFRUNLOOP_IS_SERVICING_THE_MAIN_DISPATCH_QUEUE__ < CoreFoundation`__CFRunLoopRun < CoreFoundation`_CFRunLoopRunSpecificWithOptions < GraphicsServices`GSEventRunModal < UIKitCore`UIApplicationMain < SwiftUI`$s7SwiftUI17KitRendererCommon33_ACC2C5639A7D76F611E170E831FCA491LLys5NeverOyXlXpFAESpySpys4Int8VGSgGXEfU_ < SwiftUI`$s7SwiftUI6runAppys5NeverOxAA0D0RzlF < SwiftUI`$s7SwiftUI3AppPAAE4mainyyFZ < Untitled Project.debug.dylib`$s16Untitled_Project9JarvisAppV5$mainyyFZ < Untitled Project.debug.dylib`__debug_main_executable_dylib_entry_point < dyld`dyld-internal < 0x102669e80
+1893.1349 P reattore
+1893.1361 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
+1893.8555 E {"chi":"_UIHostingView<ModifiedContent<LazyView<","colDito":true,"dove":"196,329","giro":0,"occupato":false,"ok":true,"presi":"reattore","prova":"reattorone","tastiera":false}
+1894.6066 G fascia -1 riceve? accesa true spenta false rett (359.8500000000001, 119.16666666666666, 38.0, 105.18465914023201) dito (190.0, 785.0) dentro false foglio false stato 0
+1894.6067 G fascia 1 riceve? accesa true spenta false rett (0.0, 385.0, 64.0, 230.0) dito (190.0, 785.0) dentro false foglio false stato 0
+1894.5853 T giu 190.0 785.0 arrivato 1894.6073
+1894.6520 T su 190.0 785.0 arrivato 1894.6687
+1894.6687 M 0
+1894.8120 F 161
+1895.4309 F 619
+1895.4309 B 323 libsystem_kernel.dylib`mach_msg2_trap < libsystem_kernel.dylib`mach_msg2_internal < libsystem_kernel.dylib`mach_msg_overwrite < libsystem_kernel.dylib`mach_msg < libdispatch.dylib`_dispatch_mach_send_and_wait_for_reply < libdispatch.dylib`dispatch_mach_send_with_result_and_wait_for_reply < libxpc.dylib`xpc_connection_send_message_with_reply_sync < RunningBoardServices`-[RBSXPCMessage sendToConnection:error:] < RunningBoardServices`-[RBSXPCMessage invokeOnConnection:withReturnCollectionClass:entryClass:error:] < RunningBoardServices`-[RBSXPCMessage invokeOnConnection:withReturnClass:error:] < RunningBoardServices`-[RBSConnection acquireAssertion:error:] < RunningBoardServices`-[RBSAssertion acquireWithError:] < BoardServices`-[BSNSXPCTransport _newAcquiredAssertionWithAttributes:] < BoardServices`-[BSNSXPCTransport _newMessageSessionWithReason:] < BoardServices`-[BSNSXPCTransport _sendMessage:asNotification:] < BoardServices`-[BSNSXPCTransport sendMessage:] < Foundation`-[NSXPCConnection _sendInvocation:orArguments:count:methodSignature:selector:withProxy:] < CoreFoundation`___forwarding___ < CoreFoundation`__forwarding_prep_0___ < UIKitCore`-[_UIRemoteKeyboards prepareToMoveKeyboard:withIAV:isIAVRelevant:showing:notifyRemote:forScene:] < UIKitCore`__50-[_UIRemoteKeyboards controllerDidLayoutSubviews:]_block_invoke < UIKitCore`-[_UIRemoteKeyboards ignoreLayoutNotifications:] < UIKitCore`-[_UIRemoteKeyboards controllerDidLayoutSubviews:] < UIKitCore`-[UIInputWindowControllerHostingItem someViewDidLayoutSubviews] < UIKitCore`__48-[UIInputWindowController viewDidLayoutSubviews]_block_invoke < CoreFoundation`__NSARRAY_IS_CALLING_OUT_TO_A_BLOCK__ < CoreFoundation`-[__NSSingleObjectArrayI enumerateObjectsWithOptions:usingBlock:] < UIKitCore`-[UIInputWindowController viewDidLayoutSubviews] < UIKitCore`block_destroy_helper < UIKitCore`block_destroy_helper < UIKitCore`-[UIView(CALayerDelegate) layoutSublayersOfLayer:] < QuartzCore`-[CALayer layoutSublayers] < QuartzCore`_ZN2CA5Layer15perform_update_EPS0_P7CALayerjNS_17LayerUpdateReasonEPNS_11TransactionE < QuartzCore`_ZN2CA5Layer17update_if_needed_EPNS_11TransactionENS_17LayerUpdateReasonE < UIKitCore`-[UIView(Hierarchy) layoutBelowIfNeeded] < UIKitCore`-[UIInputSetHostView layoutIfNeeded] < UIKitCore`__82-[UIInputWindowController updateToPlacement:withNormalAnimationsAndNotifications:]_block_invoke < UIKitCore`-[UIInputWindowController updateToPlacement:withNormalAnimationsAndNotifications:] < UIKitCore`__77-[UIInputWindowController moveFromPlacement:toPlacement:starting:completion:]_block_invoke.524 < UIKitCore`+[UIView(UIViewAnimationWithBlocksPrivate) _modifyAnimationsWithPreferredFrameRateRange:updateReason:animations:] < UIKitCore`+[UIView(UIViewAnimationWithBlocks) _setupAnimationWithDuration:delay:view:options:factory:animations:start:animationStateGenerator:completion:] < UIKitCore`+[UIView(UIViewAnimationWithBlocks) _animateWithDuration:delay:options:factory:animations:start:completion:] < UIKitCore`-[UIInputViewAnimationStyle launchAnimation:afterStarted:completion:forHost:fromCurrentPosition:] < UIKitCore`__77-[UIInputWindowController moveFromPlacement:toPlacement:starting:completion:]_block_invoke.547 < UIKitCore`-[UIInputWindowController moveFromPlacement:toPlacement:starting:completion:] < UIKitCore`-[UIInputWindowController setInputViewSet:] < UIKitCore`-[UIInputWindowController performOperations:withAnimationStyle:] < UIKitCore`-[UIKeyboardSceneDelegate _setKeyWindowSceneInputViews:animationStyle:] < UIKitCore`__70-[UIKeyboardSceneDelegate setKeyWindowSceneInputViews:animationStyle:]_block_invoke < UIKitCore`-[_UIKeyboardFocusAssistant performWhenReadyForResponder:needsFocus:precedence:reason:readyTask:meanwhileTask:] < UIKitCore`-[UIKeyboardSceneDelegate setKeyWindowSceneInputViews:animationStyle:] < UIKitCore`__56-[UIKeyboardSceneDelegate setInputViews:animationStyle:]_block_invoke < UIKitCore`-[_UIKeyboardFocusAssistant performWhenReadyForResponder:needsFocus:precedence:reason:readyTask:meanwhileTask:] < UIKitCore`-[UIKeyboardSceneDelegate setInputViews:animationStyle:] < UIKit`-[UIKeyboardSceneDelegateAccessibility setInputViews:animationStyle:] < UIKitCore`-[UIKeyboardSceneDelegate setInputViews:animated:] < UIKitCore`-[UIKeyboardSceneDelegate setInputViews:] < UIKitCore`__102-[UIKeyboardSceneDelegate _reloadInputViewsForKeyWindowSceneResponder:force:fromBecomeFirstResponder:]_block_invoke.638 < UIKitCore`__65-[UIPeripheralHost(UIKitInternal) queueDelayedTask:forKey:delay:]_block_invoke < libdispatch.dylib`_dispatch_client_callout < libdispatch.dylib`_dispatch_continuation_pop < libdispatch.dylib`_dispatch_source_invoke < libdispatch.dylib`_dispatch_main_queue_drain < libdispatch.dylib`_dispatch_main_queue_callback_4CF
+1895.4309 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 navnormale bor0.00 P0.00 riv0.00 ks1 si0 fa106,230
+1895.6008 F 131
+1895.7339 F 133
+1896.0507 F 317
+1896.1506 F 100
+1896.6346 F 82
+1896.7841 F 84
+1896.9242 G fascia -1 riceve? accesa true spenta false rett (363.0, 118.16666666666666, 38.0, 106.18465914023201) dito (216.0, 99.0) dentro false foglio false stato 0
+1896.9244 G fascia 1 riceve? accesa true spenta false rett (0.0, 270.0, 64.0, 230.0) dito (216.0, 99.0) dentro false foglio false stato 0
+1896.9109 T giu 216.0 99.0 arrivato 1896.9276
+1896.9776 T su 216.0 99.0 arrivato 1896.9842
+1896.9842 M 0
+1897.2389 F 254
+1897.2388 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
+1897.4196 F 133
+1897.5006 F 83
+1897.7008 F 200
+1897.7674 F 67
+1898.1387 E {"chi":"_UIHostingView<ModifiedContent<LazyView<","colDito":true,"dove":"216,99 19×19","giro":1,"occupato":false,"ok":true,"presi":"","prova":"reattorino","tastiera":true}
+1898.1687 G fascia -1 riceve? accesa true spenta false rett (359.8500000000001, 119.16666666666666, 38.0, 105.18465914023201) dito (196.66666666666666, 329.0) dentro false foglio false stato 0
+1898.1688 G fascia 1 riceve? accesa true spenta false rett (0.0, 385.0, 64.0, 230.0) dito (196.66666666666666, 329.0) dentro false foglio false stato 0
+1898.1619 T giu 196.7 329.0 arrivato 1898.1703
+1898.1736 S lib1 dita1 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
+1898.2284 T su 196.7 329.0 arrivato 1898.2344
+1898.2344 M 0
+1898.2348 P reattore
+1898.2352 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
+1899.9474 F 1230
+1900.1279 E {"chi":"_UIHostingView<ModifiedContent<LazyView<","colDito":true,"dove":"196,329","giro":1,"occupato":false,"ok":true,"presi":"reattore","prova":"reattorone","tastiera":false}

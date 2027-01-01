@@ -21,3 +21,12 @@
 1810.2525 E {"davanti":"Diario","gesti":"app","gira":"90:0! -120:0! 70:0!","male":9,"ok":false,"pagina":true,"prova":"olo","quadro":[16,973,361,260],"resta":true,"scorre":"1900:0! 700:0! 2600:0!","sezione":"diario","tocchi":"0→niente 0→niente 0→niente"}
 1814.2858 E {"davanti":"Serata","ok":true,"ologramma":false,"prova":"olo","sezione":"serata"}
 1821.1534 R dita mai arrivate (2)
+1843.1392 E {"davanti":"Musica","gesti":"app","gira":"90:43! -120:-152 70:47","male":1,"ok":false,"pagina":false,"prova":"olo","quadro":[16,119,361,260],"resta":true,"scorre":"","sezione":"musica","tocchi":""}
+1861.9864 E {"davanti":"Telefono","gesti":"app","gira":"90:118 -120:-211 70:65","male":0,"ok":true,"pagina":true,"prova":"olo","quadro":[16,119,361,260],"resta":true,"scorre":"1900:283 700:244 2600:248","sezione":"telefono","tocchi":"0→0 0→0 0→0"}
+1875.9977 E {"davanti":"Workshop","gesti":"app","gira":"90:90 -120:-219 70:46","male":0,"ok":true,"pagina":true,"prova":"olo","quadro":[16,119,361,260],"resta":true,"scorre":"1900:232 700:215 2600:223","sezione":"app","tocchi":""}
+1876.8187 I finita olo in 300.6 s, fotogrammi 8380
+1876.8196 I prova reattorino
+1893.0212 E {"chi":"_UIHostingView<ModifiedContent<LazyView<","colDito":true,"dove":"223,99 19×19","giro":0,"occupato":false,"ok":true,"presi":"","prova":"reattorino","tastiera":true}
+1893.8555 E {"chi":"_UIHostingView<ModifiedContent<LazyView<","colDito":true,"dove":"196,329","giro":0,"occupato":false,"ok":true,"presi":"reattore","prova":"reattorone","tastiera":false}
+1898.1387 E {"chi":"_UIHostingView<ModifiedContent<LazyView<","colDito":true,"dove":"216,99 19×19","giro":1,"occupato":false,"ok":true,"presi":"","prova":"reattorino","tastiera":true}
+1900.1279 E {"chi":"_UIHostingView<ModifiedContent<LazyView<","colDito":true,"dove":"196,329","giro":1,"occupato":false,"ok":true,"presi":"reattore","prova":"reattorone","tastiera":false}

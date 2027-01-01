@@ -1,14 +1,16 @@
-total 2736
-drwxr-xr-x  13 runner  wheel     416 Jan  1 01:49 .
+total 3504
+drwxr-xr-x  15 runner  wheel     480 Jan  1 01:50 .
 drwxrwxrwt  19 root    wheel     608 Jan  1 01:43 ..
--rw-r--r--   1 runner  wheel       3 Jan  1 01:48 bloccato.txt
--rw-r--r--   1 runner  wheel   15916 Jan  1 01:48 controllo-blocchi.txt
+-rw-r--r--   1 runner  wheel       3 Jan  1 01:50 bloccato.txt
+-rw-r--r--   1 runner  wheel    9187 Jan  1 01:50 censimento-reattorino.json
+-rw-r--r--   1 runner  wheel   37964 Jan  1 01:50 controllo-blocchi.txt
 -rw-r--r--   1 runner  wheel  188721 Jan  1 01:45 foto-inizio.jpg
 -rw-r--r--   1 runner  wheel  264313 Jan  1 01:48 foto-olo-app-cuore.jpg
 -rw-r--r--   1 runner  wheel  254757 Jan  1 01:45 foto-olo-app-email.jpg
+-rw-r--r--   1 runner  wheel  222699 Jan  1 01:50 foto-reattorino-dito.jpg
 -rw-r--r--   1 runner  wheel  214986 Jan  1 01:45 foto-sordo-1.jpg
 -rw-r--r--   1 runner  wheel  166125 Jan  1 01:49 foto-sordo-2.jpg
--rw-r--r--@  1 runner  wheel       6 Jan  1 01:49 ok-120.txt
+-rw-r--r--@  1 runner  wheel       6 Jan  1 01:50 ok-147.txt
 -rw-r--r--   1 runner  wheel      43 Jan  1 01:44 prove.txt
 -rw-r--r--   1 runner  wheel     751 Jan  1 01:49 robot.log
--rw-r--r--   1 runner  wheel  243005 Jan  1 01:49 spia.log
+-rw-r--r--   1 runner  wheel  360870 Jan  1 01:50 spia.log
