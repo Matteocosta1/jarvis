@@ -347,3 +347,7 @@
 2539.5927 E {"attiva":true,"casa":true,"chiudi":true,"davanti":"Messaggi","fermo":1628,"giro":30,"libero":true,"modo":"normale","ok":false,"prova":"scimmia","storia":"bordo-dx · tocco 331,415 · tocco-chiudi · dal-basso · scorre↑ · «apri i messaggi»","tab":false,"voci":0}
 2543.8218 R dita mai arrivate (2)
 2557.8411 E {"attiva":true,"casa":true,"chiudi":true,"davanti":"-","fermo":746,"giro":31,"libero":true,"modo":"normale","ok":false,"prova":"scimmia","storia":"«apri il diario» · «mostra le icone» · «apri il diario» · «apri Perception» · bordo-sx · «torna alla home»","tab":false,"voci":0}
+2565.6826 E {"attiva":true,"casa":true,"chiudi":true,"davanti":"Meteo","fermo":596,"giro":32,"libero":true,"modo":"normale","ok":true,"prova":"scimmia","storia":"«apri la spesa» · bordo-sx · «apri i ricordi» · «solo il reattore» · «apri la serata» · «apri il meteo» · tocco-chiudi · dal-basso","tab":false,"voci":0}
+2574.8994 E {"attiva":true,"casa":true,"chiudi":true,"davanti":"Impostazioni","fermo":1250,"giro":33,"libero":true,"modo":"normale","ok":false,"prova":"scimmia","storia":"«apri il diario» · dal-basso · tocco 58,273 · «apri Edith» · tocco 311,155 · «apri le impostazioni»","tab":false,"voci":0}
+2574.9000 I finita scimmia-1 in 311.2 s, fotogrammi 38327
+2574.9002 I fine
