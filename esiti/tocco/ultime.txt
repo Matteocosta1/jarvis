@@ -1,0 +1,40 @@
+479.0006 F 130
+479.1069 F 106
+479.2172 F 110
+479.3237 F 106
+479.4287 F 105
+479.9946 F 259
+479.9946 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezEmail n1 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
+480.0609 F 66
+480.1762 F 115
+480.2529 F 77
+480.3191 F 66
+480.5480 F 118
+480.6583 F 110
+480.6583 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezEmail n1 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,0
+480.7266 F 68
+481.7888 F 204
+481.7887 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
+482.4625 F 112
+482.5699 F 107
+482.6787 F 109
+482.8135 F 135
+482.9279 F 114
+484.0252 F 91
+484.1724 F 147
+484.1724 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezEmail n1 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
+484.2506 F 78
+484.4283 F 178
+484.5389 F 111
+484.6346 F 96
+484.7215 F 54
+484.7752 F 54
+484.8642 F 89
+484.8641 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezEmail n1 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,0
+485.0007 F 137
+485.8292 E {"ok":true,"poi-max":177,"poi-su":269,"poi-tot":1034,"prima-max":259,"prima-su":250,"prima-tot":880,"prova":"apertura","sez":"email"}
+488.5005 F 182
+488.5005 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
+489.1576 F 107
+489.2628 F 105
+489.3696 F 107
