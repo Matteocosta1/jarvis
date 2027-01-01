@@ -504,6 +504,8 @@ final class RegistaTocco: NSObject, ObservableObject {
             case "olo-ios": await provaOlo(true)
             case "filo-svelto": await provaFiloSvelto(nil)
             case "filo-svelto-ios": await provaFiloSvelto(true)
+            case let q where q.hasPrefix("tocca-"): await provaTocca(Int(q.dropFirst(6)) ?? 1)
+            case let q where q.hasPrefix("scimmia-"): await provaScimmia(Int(q.dropFirst(8)) ?? 1)
             case "workshop": await provaWorkshop("")
             case let q where q.hasPrefix("workshop-"): await provaWorkshop(String(q.dropFirst(9)))
             default: segna("I", "prova sconosciuta " + p)

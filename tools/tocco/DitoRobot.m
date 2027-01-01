@@ -167,7 +167,7 @@ static void scorri(id<XCUIElementSnapshot> n, int livello, NSMutableArray *righe
     // le pagine dentro Impostazioni si provano in silenzio: EDITH si annuncia a voce, e mentre JARVIS parla un comando scritto è un messaggio
     NSString *prove = [NSString stringWithContentsOfFile:[kCartella stringByAppendingPathComponent:@"prove.txt"] encoding:NSUTF8StringEncoding error:nil] ?: @"";
     NSString *quali = [prove stringByTrimmingCharactersInSet:NSCharacterSet.whitespaceAndNewlineCharacterSet];
-    if ([quali isEqualToString:@"strade"] || [quali hasPrefix:@"workshop"])
+    if ([quali isEqualToString:@"strade"] || [quali hasPrefix:@"workshop"] || [quali hasPrefix:@"tocca-"] || [quali hasPrefix:@"scimmia-"])
         _app.launchArguments = [_app.launchArguments arrayByAddingObjectsFromArray:@[@"-muto", @"YES", @"-AppleLanguages", @"(it)", @"-AppleLocale", @"it_IT"]];   // in italiano, come il suo telefono
     // gli orari come a Milano (i Mac di GitHub sono a Londra); con l'app compilata per trovare fili e memoria gli errori finiscono qui, e l'app va avanti
     _app.launchEnvironment = @{@"TZ": @"Europe/Rome", @"TSAN_OPTIONS": @"log_path=/tmp/tocco/controllo-fili:verbosity=1:halt_on_error=0:report_signal_unsafe=0",
@@ -261,6 +261,12 @@ static void scorri(id<XCUIElementSnapshot> n, int livello, NSMutableArray *righe
                 [self gesto:@[@[@[@0, @(mezzo), @640], @[@0.06, @(mezzo), @640]]]];          // un tocco fuori: l'isola si richiude
                 [NSThread sleepForTimeInterval:0.8];
                 [_app activate];
+                esito = @"fatto";
+            }
+            else if (c[@"davanti"]) {               // l'app era finita dietro a un'altra (Mail, Mappe…): la riporta davanti
+                [_app activate];
+                double q = CACurrentMediaTime();
+                while (_app.state != XCUIApplicationStateRunningForeground && CACurrentMediaTime() - q < 8) usleep(50000);
                 esito = @"fatto";
             }
             else if (c[@"casa"]) {                  // esce dall'app col tasto Home, aspetta, la riporta davanti

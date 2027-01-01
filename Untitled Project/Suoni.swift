@@ -245,12 +245,14 @@ enum Suoni {
     /// 15.0 (6): suono e vibrazione delle tab partono dalla loro coda (SuoniTab): lo schermo non aspetta. La vibrazione c'è anche coi
     /// suoni spenti, come prima (Aptica.tabArriva / tabVia, stessa forza).
     private static func suonaTab(_ nome: String, volume: Float, intensita: Float, nitidezza: Float) {
+        Rumori.quanti += 1                                                   // banco
         SuoniTab.condivisi.suona(nome, file: attivi ? file(nome) : nil, volume: volume, colpo: (intensita, nitidezza))
     }
 
     /// Suona `nome` in modo che si senta fra `fra` secondi (o appena possibile): restituisce fra quanto si sente davvero; nil: suoni spenti, o
     /// il file non c'è. 23 dic (MARK XVI): parte dalla coda delle tab (SuoniTab), lo schermo non aspetta.
     private static func suonaPronto(_ nome: String, volume: Float, fra: TimeInterval = 0) -> TimeInterval? {
+        Rumori.quanti += 1                                                   // banco
         guard attivi, let u = file(nome) else { return nil }
         return SuoniTab.condivisi.aTempo(u, volume: volume, fra: fra)
     }
@@ -426,6 +428,7 @@ enum Suoni {
     private static var lettori: [AVAudioPlayer] = []
 
     private static func suona(_ t: Tipo) {
+        Rumori.quanti += 1                                                   // banco
         guard attivi else { return }
         if t == .tocco, let url = file("tick") ?? file("tocco") { riproduci(url, volume: 1.0); return }   // click su icone e SISTEMI: 100%
         let dati = cache[t] ?? genera(t)

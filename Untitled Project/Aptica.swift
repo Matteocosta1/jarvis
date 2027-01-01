@@ -47,6 +47,7 @@ enum Aptica {
 
     /// Un tocco di iOS: lo stile e la forza sono quelli di sempre (senza `forza`: quella di iOS).
     static func tocca(_ stile: UIImpactFeedbackGenerator.FeedbackStyle, _ forza: CGFloat? = nil) {
+        Rumori.quanti += 1                                                   // banco
         guard disponibile else { return }
         SuoniTab.condivisi.colPermesso {
             let g = generatore(stile)
@@ -56,11 +57,13 @@ enum Aptica {
     }
     /// Riuscito, attenzione, errore: le tre notifiche di iOS.
     static func esito(_ tipo: UINotificationFeedbackGenerator.FeedbackType) {
+        Rumori.quanti += 1                                                   // banco
         guard disponibile else { return }
         SuoniTab.condivisi.colPermesso { notifica.notificationOccurred(tipo); notifica.prepare() }
     }
     /// La selezione fine di iOS.
     static func scelta() {
+        Rumori.quanti += 1                                                   // banco
         guard disponibile else { return }
         SuoniTab.condivisi.colPermesso { selezione.selectionChanged(); selezione.prepare() }
     }
