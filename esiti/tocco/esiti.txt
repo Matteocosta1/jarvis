@@ -133,3 +133,11 @@
 821.3656 E {"accese":"Meteo","attesa":1.6000000000000001,"davanti":"Meteo","microfono":false,"modo":"sua","ok":true,"prova":"volo","sentinella":false,"sez":"Sentinella"}
 823.0445 I finita volo in 423.6 s, fotogrammi 17014
 823.0446 I prova aperture
+830.6253 E {"ok":true,"poi-max":510,"poi-su":172,"poi-tot":778,"prima-max":906,"prima-su":797,"prima-tot":1774,"prova":"apertura","sez":"impostazioni"}
+838.8060 E {"ok":true,"poi-max":83,"poi-su":111,"poi-tot":243,"prima-max":63,"prima-su":95,"prima-tot":285,"prova":"apertura","sez":"meteo"}
+847.2925 E {"ok":true,"poi-max":300,"poi-su":85,"poi-tot":664,"prima-max":1226,"prima-su":415,"prima-tot":1651,"prova":"apertura","sez":"spesa"}
+855.7644 E {"ok":true,"poi-max":120,"poi-su":106,"poi-tot":528,"prima-max":216,"prima-su":96,"prima-tot":770,"prova":"apertura","sez":"costi"}
+864.2972 E {"ok":true,"poi-max":66,"poi-su":114,"poi-tot":179,"prima-max":218,"prima-su":208,"prima-tot":489,"prova":"apertura","sez":"briefing"}
+873.1633 E {"ok":true,"poi-max":97,"poi-su":154,"poi-tot":788,"prima-max":274,"prima-su":287,"prima-tot":1003,"prova":"apertura","sez":"email"}
+881.6776 E {"ok":true,"poi-max":94,"poi-su":109,"poi-tot":370,"prima-max":327,"prima-su":185,"prima-tot":623,"prova":"apertura","sez":"messaggi"}
+890.1023 E {"ok":true,"poi-max":120,"poi-su":144,"poi-tot":480,"prima-max":169,"prima-su":194,"prima-tot":650,"prova":"apertura","sez":"telefono"}
