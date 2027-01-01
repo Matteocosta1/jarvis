@@ -1,40 +1,40 @@
-2331.2672 F 63
-2331.3761 F 109
-2331.5537 F 178
-2331.7297 F 176
-2331.7296 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezShazam n1 accShazam navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa104,230
-2331.9079 F 178
-2331.9505 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezShazam n1 accShazam navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa104,0
-2332.0677 F 96
-2332.1147 F 47
-2332.2208 F 69
-2332.2710 F 50
-2332.5136 F 206
-2332.6506 F 137
-2332.7299 F 79
-2332.9224 F 87
-2332.9919 F 70
-2333.1172 F 47
-2333.1929 F 46
-2333.5072 F 45
-2333.7031 F 50
-2333.8116 F 67
-2333.9173 F 67
-2333.9910 F 53
-2334.0681 F 47
-2334.1682 F 66
-2334.3614 F 193
-2334.3614 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 acc navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa104,230
-2334.5253 F 54
-2334.6231 F 61
-2335.0173 F 115
-2335.1279 F 111
-2335.2568 F 129
-2335.5025 F 246
-2335.9882 F 237
-2335.9881 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezWiretap n1 accWiretap navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa104,230
-2336.0506 F 62
-2336.1712 F 70
-2336.4375 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezWiretap n1 accWiretap navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa104,0
-2336.6506 F 65
-2336.7173 F 67
+2395.7277 F 106
+2395.8338 F 106
+2395.9382 F 104
+2397.6668 E {"chieste":"","davanti":"-","ok":false,"prova":"tocca-sezione","reparto":"profiler"}
+2397.7272 F 60
+2397.8338 F 100
+2397.8950 E {"ok":true,"prova":"tocca-finita","schermate":1,"sez":"profiler","tasti":0}
+2398.1521 F 101
+2398.7298 F 179
+2398.7297 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezProfiler n1 accProfiler navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa104,230
+2398.8031 F 73
+2398.8979 F 51
+2398.9440 F 46
+2399.0507 F 66
+2399.1269 F 49
+2399.2005 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezProfiler n1 accProfiler navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa104,0
+2399.4173 F 91
+2399.4672 F 50
+2400.8299 F 46
+2401.0351 F 177
+2401.0351 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 acc navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa104,230
+2401.0899 F 55
+2401.3506 F 65
+2401.4090 F 58
+2401.5712 F 104
+2401.6738 F 103
+2401.7776 F 104
+2401.8839 F 106
+2401.9891 F 105
+2402.0937 F 105
+2402.2005 F 107
+2402.3468 F 80
+2402.7937 F 60
+2403.1692 F 376
+2403.1692 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezTrainer n1 accTrainer navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa104,230
+2403.2522 B 330 libFontParser.dylib`_Z12StretchGlyphP13fsg_SplineKeyP15fnt_ElementTypePK14transformStatePNSt3__110unique_ptrIA_fNS6_14default_deleteIS8_EEEEhPhj < libFontParser.dylib`_Z12StretchGlyphP13fsg_SplineKeyP15fnt_ElementTypePK14transformStatePNSt3__110unique_ptrIA_fNS6_14default_deleteIS8_EEEEhPhj < libFontParser.dylib`_Z18CreateGlyphOutlineP13fsg_SplineKeyth < libFontParser.dylib`_Z18CreateGlyphElementP13fsg_SplineKeyihh < libFontParser.dylib`_Z22CreateScalerGlyphBlockP13fsg_SplineKeyP13memoryContextPK11scalerGlyph < libFontParser.dylib`_Z16AssureGlyphBlockP13fsg_SplineKeyP13memoryContextP11scalerGlyph < libFontParser.dylib`TTRenderGlyphs < libFontParser.dylib`_ZNK19TConcreteFontScaler13CopyGlyphPathEtPK17CGAffineTransform < libFontParser.dylib`_ZNK7TFPFont13CopyGlyphPathEj < libFontParser.dylib`_ZNK7TFPFont13CopyGlyphPathEPK17CGAffineTransformj < libFontParser.dylib`FPFontCopyGlyphPath < CoreGraphics`CGFontCreateGlyphPath < CoreGraphics`CGGlyphBuilderLockBitmaps < CoreGraphics`render_glyphs < CoreGraphics`draw_glyph_bitmaps < CoreGraphics`ripc_DrawGlyphs < CoreGraphics`_ZN2CG11DisplayList14executeEntriesENSt3__111__wrap_iterIPNS1_10shared_ptrIKNS_16DisplayListEntryEEEEES8_P17CGContextDelegateP16CGRenderingStateP8CGGStackPK6CGRectPK14__CFDictionaryb < CoreGraphics`CGDisplayListDrawInContextDelegate < QuartzCore`CABackingStoreUpdate_ < QuartzCore`___ZN2CA5Layer8display_Ev_block_invoke < QuartzCore`-[CALayer _display] < QuartzCore`_ZN2CA5Layer28layout_and_display_if_neededEPNS_11TransactionE < QuartzCore`_ZN2CA7Context18commit_transactionEPNS_11TransactionEdPd < QuartzCore`_ZN2CA11Transaction6commitEv < QuartzCore`_ZN2CA11Transaction25flush_as_runloop_observerEb < UIKitCore`_UIApplicationFlushCATransaction < UIKitCore`__setupUpdateSequence_block_invoke_2 < UIKitCore`_UIUpdateSequenceRun < UIKitCore`schedulerStepScheduledMainSection < UIKitCore`runloopSourceCallback < CoreFoundation`__CFRUNLOOP_IS_CALLING_OUT_TO_A_SOURCE0_PERFORM_FUNCTION__ < CoreFoundation`__CFRunLoopDoSource0 < CoreFoundation`__CFRunLoopDoSources0 < CoreFoundation`__CFRunLoopRun < CoreFoundation`CFRunLoopRunSpecific < GraphicsServices`GSEventRunModal < UIKitCore`-[UIApplication _run] < UIKitCore`UIApplicationMain < SwiftUI`$s7SwiftUI17KitRendererCommon33_ACC2C5639A7D76F611E170E831FCA491LLys5NeverOyXlXpFAESpySpys4Int8VGSgGXEfU_ < SwiftUI`$s7SwiftUI6runAppys5NeverOxAA0D0RzlF < SwiftUI`$s7SwiftUI3AppPAAE4mainyyFZ < Untitled Project.debug.dylib`$s16Untitled_Project9JarvisAppV5$mainyyFZ < Untitled Project.debug.dylib`__debug_main_executable_dylib_entry_point < 0x1028c93d4 < 0x10299eb98
+2403.4941 F 53
+2403.5672 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezTrainer n1 accTrainer navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa104,0
+2403.8008 F 98
+2403.8533 F 53
