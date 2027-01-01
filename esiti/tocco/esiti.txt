@@ -13,3 +13,11 @@
 367.3683 E {"ok":true,"poi-max":449,"poi-su":183,"poi-tot":1073,"prima-max":338,"prima-su":417,"prima-tot":638,"prova":"apertura","sez":"briefing"}
 380.1752 E {"ok":true,"poi-max":160,"poi-su":191,"poi-tot":1151,"prima-max":354,"prima-su":432,"prima-tot":1416,"prova":"apertura","sez":"email"}
 389.5333 E {"ok":true,"poi-max":148,"poi-su":204,"poi-tot":751,"prima-max":339,"prima-su":392,"prima-tot":1042,"prova":"apertura","sez":"messaggi"}
+398.4939 E {"ok":true,"poi-max":94,"poi-su":114,"poi-tot":724,"prima-max":165,"prima-su":175,"prima-tot":849,"prova":"apertura","sez":"telefono"}
+406.9251 E {"ok":true,"poi-max":122,"poi-su":90,"poi-tot":369,"prima-max":182,"prima-su":158,"prima-tot":679,"prova":"apertura","sez":"diario"}
+415.5724 E {"ok":true,"poi-max":98,"poi-su":132,"poi-tot":518,"prima-max":163,"prima-su":168,"prima-tot":582,"prova":"apertura","sez":"confidente"}
+424.2245 E {"ok":true,"poi-max":133,"poi-su":108,"poi-tot":783,"prima-max":159,"prima-su":142,"prima-tot":1026,"prova":"apertura","sez":"ricordi"}
+432.9396 E {"ok":true,"poi-max":150,"poi-su":84,"poi-tot":1087,"prima-max":844,"prima-su":348,"prima-tot":1335,"prova":"apertura","sez":"bea"}
+441.6203 E {"ok":true,"poi-max":150,"poi-su":133,"poi-tot":750,"prima-max":277,"prima-su":182,"prima-tot":1160,"prova":"apertura","sez":"serata"}
+450.2983 E {"ok":true,"poi-max":109,"poi-su":145,"poi-tot":358,"prima-max":194,"prima-su":276,"prima-tot":737,"prova":"apertura","sez":"musica"}
+461.2118 E {"ok":true,"poi-max":109,"poi-su":126,"poi-tot":411,"prima-max":175,"prima-su":203,"prima-tot":411,"prova":"apertura","sez":"foto"}
