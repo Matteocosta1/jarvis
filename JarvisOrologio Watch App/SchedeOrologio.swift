@@ -666,6 +666,8 @@ struct VistaShazamOrologio: View {
     @State private var suona = false                 // MARK X: la canzone suona sull'iPhone; dal polso pausa e play
     @State private var avviso: String?
     @State private var fonte = "APPLE MUSIC"          // 8 nov: o «APPLE · ANTEPRIMA 30 S» (senza Apple Music, come lo Shazam dell'iPhone)
+    /// 1 gen 2027: come sull'iPhone, chiusa la scheda mentre ascolta Shazam smette (prima la canzone trovata partiva lo stesso sul telefono).
+    @State private var compito: Task<Void, Never>?
     private let ciano = TintaOrologio.ciano
 
     var body: some View {
@@ -673,7 +675,7 @@ struct VistaShazamOrologio: View {
             VStack(spacing: 10) {
                 logo
                     .frame(width: 92, height: 92)
-                    .onTapGesture { Task { await ascolta() } }
+                    .onTapGesture { avvia() }
                 switch stato {
                 case .fermo: Text("Tocchi il logo per ascoltare.").font(.footnote).foregroundStyle(.secondary)
                 case .ascolto: Text("Ascolto la musica…").font(.footnote).foregroundStyle(.secondary)
@@ -693,11 +695,17 @@ struct VistaShazamOrologio: View {
                     }
                 case .niente(let m):
                     Text(m).font(.footnote).foregroundStyle(.orange).multilineTextAlignment(.center)
-                    Button("Riprova") { Task { await ascolta() } }.tint(ciano)
+                    Button("Riprova") { avvia() }.tint(ciano)
                 }
             }
             .frame(maxWidth: .infinity)
         }
+        .onDisappear { compito?.cancel() }
+    }
+
+    private func avvia() {
+        guard stato != .ascolto else { return }
+        compito = Task { await ascolta() }
     }
 
     /// Il logo olografico come sull'iPhone (più leggero: 5 strati), gira mentre ascolta e oscilla a riposo.
@@ -723,7 +731,9 @@ struct VistaShazamOrologio: View {
     private func ascolta() async {
         guard stato != .ascolto else { return }
         stato = .ascolto; brano = nil; suona = false; avviso = nil
-        switch await Musica.riconosci(secondi: 12) {
+        let esito = await Musica.riconosci(secondi: 12)
+        guard !Task.isCancelled else { stato = .fermo; return }
+        switch esito {
         case .trovato(let b):
             brano = b; stato = .trovata; WKInterfaceDevice.current().play(.success); SuoniOrologio.pronto()
             // la canzone parte subito sull'iPhone, come il player del telefono: Apple Music intero se può, se no l'anteprima di 30 s

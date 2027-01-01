@@ -3,7 +3,8 @@
 1. le frasi di attese.txt (i conflitti già corretti e le regole da tenere);
 2. ogni frase scritta nelle azioni di una sezione, con quella sezione davanti, deve restare sua;
 3. «apri / aprimi / riapri» + il nome di ogni sezione, con ogni altra davanti, deve aprire quella;
-4. una frase che fa l'app non deve far partire la risposta anticipata del cervello (sarebbe pagata e buttata).
+4. una frase che fa l'app non deve far partire la risposta anticipata del cervello (sarebbe pagata e buttata);
+5. nelle sezioni col loro microfono «Jarvis, apri…» e «Jarvis, chiudi tutto» arrivano alla schermata principale.
    python3 tools/controlli/incroci/prova.py            (tutto)
    python3 tools/controlli/incroci/prova.py "apri la mappa" "vai in fondo"     (dove va una frase, da ogni sezione)"""
 import json, os, pathlib, re, subprocess, sys, collections
@@ -72,6 +73,13 @@ ordini = ["non ora", "non adesso", "basta iniziative", "niente notifiche", "ripr
           "chiamami alle 8", "annulla la chiamata delle 8", "raggi X", "apri il cielo", "torna su", "apri i cerchi", "è tutto, grazie", "leggimi l'ultimo messaggio", "che tempo fa"]
 chi([(f, scena(s)) for f in ordini for s in ["-"] + SEZIONI])
 male += buttate
+# 5. dentro una sezione col suo microfono «Jarvis, apri…» e «Jarvis, chiudi tutto» vanno alla schermata principale; senza «Jarvis» niente
+ORECCHIE = ["Trainer", "Scanner", "Profiler", "Sentinella", "Interprete"]
+dentro = [("Jarvis, apri " + w, s + "+orecchio", "schermata") for k, w in nomi.items() for s in ORECCHIE] \
+    + [(f, s + "+orecchio", "schermata") for f in ("Jarvis, chiudi tutto", "Jarvis, quella di prima", "Jarvis, sezioni aperte", "Jarvis, mettila da parte", "Jarvis, apri Instagram") for s in ORECCHIE] \
+    + [("Jarvis, chiudi", s + "+orecchio", "sezione torna") for s in ORECCHIE] + [(f, s + "+orecchio", "niente") for f in ("apri il meteo", "chiudi tutto", "chiudi") for s in ORECCHIE]
+for (f, s, a), c in zip(dentro, chi([(f, s) for f, s, _ in dentro])):
+    if not c.startswith(a): male.append(f"✗ «{f}» detto dentro {s.split('+')[0]}: «{c}», attesa «{a}»")
 for m in male[:60]: print(m)
-print(f"incroci: {len(attese)} frasi attese, {len(sue)} frasi delle sezioni, {len(aperture)} aperture: " + ("tutte al loro posto" if not male else f"error: {len(male)} fuori posto"))
+print(f"incroci: {len(attese)} frasi attese, {len(sue)} frasi delle sezioni, {len(aperture)} aperture, {len(dentro)} dentro le sezioni col microfono: " + ("tutte al loro posto" if not male else f"error: {len(male)} fuori posto"))
 sys.exit(1 if male else 0)

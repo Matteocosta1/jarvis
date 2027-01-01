@@ -32,9 +32,9 @@ nonisolated enum Musica {
     }
 
     static func riconosci(secondi: Double) async -> Esito {
-        guard await AVAudioApplication.requestRecordPermission() else { return .errore("manca il permesso del microfono") }
         fermata = false
         inPartenza = true
+        guard await AVAudioApplication.requestRecordPermission() else { inPartenza = false; return .errore("manca il permesso del microfono") }
         // 1 gen 2027 (il robot: il tocco sul logo teneva fermo lo schermo): l'audio si accende e Shazam si prepara fuori dal filo dello schermo, come il
         // REC del Wiretap (14.0 (36)): possono aspettare l'hardware
         let sessione = await Task.detached(priority: .userInitiated) { () -> SHManagedSession in

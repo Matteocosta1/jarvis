@@ -496,8 +496,13 @@ struct VistaShazam: View {
         // Ora si chiude come con «Chiudi» (anteprima e video si fermano), come ASCOLTA nel mockup.
         if aperta != nil { chiudiPlayer() }
         withAnimation { stato = .ascolto }
+        // 1 gen 2027: chiesto dalla tab il «Jarvis» in attesa è acceso e resta acceso («smetti di ascoltare» vale a voce). Con Shazam davanti è spento, e
+        // non si riaccende finché l'audio non è chiuso: chiusa la sezione mentre ascolta, uno lo accendeva e l'altro lo spegneva
+        let conJarvis: Bool = Jarvis.attivo?.richiamoAcceso == true
+        if !conJarvis { Jarvis.attivo?.micOccupato = true }
         let esito = await Musica.riconosci(secondi: 12)
         await AscoltoShazam.chiudiMicrofono()  // 9 nov notte: il microfono si chiude, la canzone suona a volume pieno
+        if !conJarvis { Jarvis.attivo?.micOccupato = false }
         if Musica.fermata { withAnimation { stato = .fermo }; return }    // 14.0 (36): FERMA dalla scheda
         switch esito {
         case .trovato(let b):

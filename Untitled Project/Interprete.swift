@@ -109,7 +109,7 @@ struct Interprete: View {
             riaccendiOrecchio()
         }
         .onChange(of: automatico) { _, v in motore.automatico = v }
-        .onDisappear { chiuso = true; orecchio.ferma(); motore.ferma() }
+        .onDisappear { chiuso = true; orecchio.ferma(); motore.ferma(); finitoDallaTab() }
         .pausaDietro(ferma: { orecchio.vaDietro(); motore.ferma() },       // MARK XI: dietro in pausa
                      riprendi: { orecchio.tornaDavanti(); accendiOrecchio() })
         // 14.0 (37) (il signore, 10 dic: «scelgo la lingua e parlo e la gestisce JARVIS, senza aprire la sezione»): nella 3V la lingua
@@ -122,7 +122,13 @@ struct Interprete: View {
                 motore.automatico = false
                 traduceTab = true
                 MicrofonoSezioni.entra(motore)
+                // 1 gen 2027: il «Jarvis» in attesa lascia il microfono, come per La mia voce, e lo riprende a frase tradotta. Prima ascoltavano in due:
+                // JARVIS rispondeva alla frase da tradurre, oppure dopo restava sordo
+                Jarvis.attivo?.micOccupato = true
+                try? await Task.sleep(for: .milliseconds(250))
+                guard traduceTab else { return nil }
                 motore.ascolta(id == "parlo" ? .io : .altro, lingua: l)
+                if motore.fase != .ascolto { finitoDallaTab() }             // il riconoscimento (o il microfono) non c'è: la scheda torna pronta
                 return nil
             }
             guard let l = Lingua.tutte.first(where: { $0.codice == id }) else { return nil }
@@ -130,16 +136,22 @@ struct Interprete: View {
             return nil
         }
         .onChange(of: motore.fase) { _, f in
-            guard traduceTab, f == .attesa else { return }
-            traduceTab = false
-            MicrofonoSezioni.esce(motore)
-            motore.automatico = automatico
+            if f == .attesa { finitoDallaTab() }
         }
         .onChange(of: dietroTab) { _, d in
             guard !d, let l = linguaTab else { return }                    // tornata davanti: la lingua scelta nella 3V
             linguaTab = nil
             if l.codice != lin?.codice { scegli(l) }
         }
+    }
+
+    /// La frase tradotta dalla scheda della tab alta è finita: il microfono torna a JARVIS.
+    private func finitoDallaTab() {
+        guard traduceTab else { return }
+        traduceTab = false
+        MicrofonoSezioni.esce(motore)
+        Jarvis.attivo?.micOccupato = false
+        motore.automatico = automatico
     }
 
     private var perLaTab: MiniSezioni.Dati {
@@ -240,14 +252,14 @@ struct Interprete: View {
 
     private func accendiOrecchio() {
         guard !chiuso, lin != nil, motore.fase == .attesa else { return }
-        motore.prendeAudio()
         orecchio.avvia()
+        if orecchio.attivo { motore.prendeAudio() }                       // dietro (una frase tradotta dalla tab) non si accende
     }
 
     /// I comandi a voce dentro l'Interprete.
     private func comando(_ c: ComandoVocale) {
         // MARK XI: «sezioni aperte», «quella di prima», «chiudi il meteo»… li esegue la schermata principale
-        if c.navigaSezioni { ComandiSezioni.invia(c); return }
+        if c.navigaSezioni || c.apreUnAltra { ComandiSezioni.invia(c); return }
         switch c {
         case .torna:
             chiuso = true; orecchio.ferma(); motore.ferma(); chiudi()

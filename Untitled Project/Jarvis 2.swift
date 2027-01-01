@@ -153,7 +153,7 @@ final class GiroUnicoMac {
 @MainActor
 final class Jarvis: NSObject, ObservableObject {
     @Published var messaggi: [Messaggio] = []
-    @Published var chiudiChiesto = false          // «Jarvis, chiudi» / «torna»: la schermata principale chiude quello che è aperto
+    @Published var chiudiChiesto = 0              // «Jarvis, chiudi» / «torna»: la schermata principale chiude quello che è aperto (un conto, come `repartiChiesti`)
     @Published var micOccupato = false            // una schermata usa il microfono per conto suo (La mia voce): il richiamo tace
     /// La frase detta dentro Occhi o Cucina: parte con la foto scattata a voce.
     private var domandaOcchi: String?
@@ -286,7 +286,11 @@ final class Jarvis: NSObject, ObservableObject {
     @Published var fileInLettura: String?
     @Published var siglaInLettura = "TXT"
     private var compitoFile: Task<Void, Never>?
-    @Published var repartoRichiesto: Reparto?   // comando vocale: la schermata apre questo reparto
+    /// Comando vocale: la schermata apre questo reparto. 1 gen 2027 (il robot): la schermata guarda il conto delle richieste. Prima guardava il reparto e
+    /// lo azzerava: con due comandi nello stesso fotogramma (lo schermo fermo un attimo) SwiftUI saltava il secondo, che restava lì: la sezione non si
+    /// apriva, e poi nemmeno richiedendola.
+    var repartoRichiesto: Reparto? { didSet { if repartoRichiesto != nil { repartiChiesti += 1 } } }
+    @Published private(set) var repartiChiesti = 0
     var guidaTraccia = false                     // build 22: Ricordi › TRACCIA si apre con la Guida (fotocamera) accesa
     var salvaTraccia = false                     // build 22: Ricordi › TRACCIA salva subito il posto dove si trova («ricorda questo luogo»)
     var richiestaTraccia = false                 // 4 nov (strada B): chiesto TRACCIA a voce («traccia», «portami al», «ricorda questo luogo»):
@@ -1861,7 +1865,7 @@ final class Jarvis: NSObject, ObservableObject {
             }
             chiudiInterruzione()
             Aptica.tocca(.medium)
-            chiudiChiesto = true
+            chiudiChiesto += 1
             return true
         case .lidar(let azione)?:
             Aptica.tocca(.medium)
@@ -1888,7 +1892,7 @@ final class Jarvis: NSObject, ObservableObject {
             ComandiSezioni.invia(c)
             return true
         case .domanda(let testo)?:                 // dentro una scheda, come il suo tasto «Chieda a JARVIS»: chiude e chiede
-            chiudiChiesto = true
+            chiudiChiesto += 1
             Task { try? await Task.sleep(for: .milliseconds(350)); await invia(testo) }
             return true
         case .scheda(let azione)?:

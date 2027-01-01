@@ -14,6 +14,7 @@ struct Scena {
     var obiettivi = ["Casa al mare", "Vespa", "Voli"]
     var si = false                // qualcosa aspetta il sì
     var repo = false              // un repository aperto in GitHub
+    var orecchio = false          // la sezione ascolta col suo microfono (OrecchioComandi): la frase non la sente JARVIS
     static let luoghi = ["Lo studio Via Savona 20", "Casa Viareggio Via Bottego", "Il locale Milano Navigli", "Casa di Matteo", "Bea"]
     static let serate = ["Halloween 31/10/2026", "Capodanno 31/12/2026", "Discosizer sabato 20/12/2026"]
     static let repository = ["jarvis", "Discogs", "messina-sistema", "jarvis-programmi"]
@@ -225,7 +226,12 @@ func apreRegia(_ p: [String]) -> String? {
     return nil
 }
 
-func chi(_ f: String, _ s: Scena) -> String { locale(f, s) ?? instrada(f, s) }
+func chi(_ f: String, _ s: Scena) -> String { s.orecchio ? orecchio(f, s) : locale(f, s) ?? instrada(f, s) }
+/// OrecchioComandi.valuta: nel Trainer, nello Scanner, nel Profiler, nella Sentinella e nell'Interprete.
+func orecchio(_ f: String, _ s: Scena) -> String {
+    guard !Pronunce.modalitaDelCervello(f), let c = ComandoVocale.riconosci(f, serveJarvis: true, dentro: s.davanti.flatMap { repartoDi[$0] }) else { return "niente" }
+    return (c.navigaSezioni || c.apreUnAltra ? "schermata " : "sezione ") + "\(c)"
+}
 
 // ── la risposta anticipata del cervello (Jarvis.comandoLocale, Regia.forseLocale): parte mentre lui finisce di parlare. Se la frase la fa l'app
 // è pagata e buttata; se la frase è del cervello e non parte, JARVIS risponde più tardi.
@@ -258,7 +264,7 @@ func pezzoSuo(_ f: String, davanti d: String?, _ s: Scena) -> Bool {          //
     return s.musica && eTastoMusica(f)
 }
 func anticipoParte(_ f: String, _ s: Scena) -> Bool {
-    if s.occhi || s.lidar || s.browser || Jarvis.eSoloSilenzio(f) || f.count < 6 { return false }       // messaggioAnticipabile
+    if s.orecchio || s.occhi || s.lidar || s.browser || Jarvis.eSoloSilenzio(f) || f.count < 6 { return false }       // messaggioAnticipabile
     let (detta, chiede) = Jarvis.togliRichiamo(f)
     if chiede || detta.split(separator: " ").count < 2 || Pronunce.modalitaDelCervello(f) { return !chiede && Pronunce.modalitaDelCervello(f) }
     if s.si, Regia.eAssenso(f) || Regia.eAnnulla(f) { return false }
@@ -290,6 +296,7 @@ func anticipoParte(_ f: String, _ s: Scena) -> Bool {
                 case "filo": s.filoVuoto = false
                 case "si": s.si = true
                 case "repo": s.repo = true
+                case "orecchio": s.orecchio = true
                 case "browser": s.browser = true; s.davanti = "Browser"
                 default: s.davanti = x
                 }

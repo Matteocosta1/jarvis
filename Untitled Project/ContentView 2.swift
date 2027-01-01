@@ -187,9 +187,7 @@ struct ContentView: View {
             }
             .overlay { if RegistaTocco.acceso { BancoCampioni() } }
             #endif
-            .onChange(of: jarvis.chiudiChiesto) { _, si in       // «Jarvis, chiudi» / «torna»: si torna alla schermata principale
-                guard si else { return }
-                jarvis.chiudiChiesto = false
+            .onChange(of: jarvis.chiudiChiesto) {                // «Jarvis, chiudi» / «torna»: si torna alla schermata principale
                 if tendinaAperta { chiudiTendina() }               // decisione 15: «Jarvis, chiudi» manda su anche la tendina PROTOCOLLI
                 if naviga.modo == .sfoglio, pila.voceDavanti == nil { naviga.chiesta = .esci; return }   // le pagine olografiche aperte da JARVIS
                 if jarvis.documento != nil { jarvis.documento = nil; return }   // 23 dic: l'anteprima del documento sta sopra a tutto: «chiudi» chiude lei
@@ -243,8 +241,8 @@ struct ContentView: View {
             // 23 nov (il signore: «fai le 38 miniature dalle sezioni vere… c'è aperto Mail, lì ci va la miniatura di Mail»): la tab
             // PAGINE non fotografa più le sezioni: ogni carta ha la miniatura fissa della sua sezione (Assets «Miniatura-<nome>»)
             // comandi vocali: «attiva la Sentinella», «apri il Wiretap», «fammi un profilo», «fai un giro»
-            .onChange(of: jarvis.repartoRichiesto) { _, r in
-                guard let r else { return }
+            .onChange(of: jarvis.repartiChiesti) {
+                guard let r = jarvis.repartoRichiesto else { return }
                 jarvis.repartoRichiesto = nil
                 apriReparto(r)
             }
@@ -1919,6 +1917,12 @@ struct ContentView: View {
             liberaSopra()
             if parla, let nome = pila.voceDavanti?.sezione.nome { jarvis.annuncia(Battute.messaDaParte(nome)) }   // 12.0 (10)
             naviga.chiesta = .aggancio
+        // 1 gen 2027: «Jarvis, apri la musica» detto nel Trainer, nello Scanner, nel Profiler o nell'Interprete (vedi `apreUnAltra`)
+        case .apri(let r):
+            fatto()
+            apriReparto(r)
+        case .pagina(let nome, let voce, let cosa):              // Studio e Social
+            jarvis.apriPagina(nome, voce: voce, scheda: cosa, parla: false)
         default:
             break
         }
@@ -2137,6 +2141,7 @@ struct ContentView: View {
         jarvis.pagina = nil
         sorgenteFoto = nil
         scegliLingua = false
+        jarvis.interprete = nil                           // 1 gen 2027: con la lingua scelta «chiudi tutto» e «protocollo notte» non lo chiudevano
         chiediPulizia = false
         jarvis.allenatore = false
         mostraLidar = false
@@ -2312,8 +2317,24 @@ struct ContentView: View {
                 try? await Task.sleep(for: .milliseconds(380))
                 richiestaSulPosto(r, guida: guida, salva: salva)
             }
+            await riallineaSezioni()
         }
     }
+
+    /// 1 gen 2027 (il robot, una volta su 34): due sezioni chieste nello stesso fotogramma (lo schermo fermo un attimo) e SwiftUI salta i cambi della seconda
+    /// («tried to update multiple times per frame»): era accesa ma non saliva, e non saliva nemmeno richiedendola. Un attimo dopo l'apertura si ricontrolla:
+    /// se per due volte quella accesa non è quella davanti, si rimettono in pari.
+    private func riallineaSezioni() async {
+        var vista: [Sezione]?
+        for _ in 0..<2 {
+            try? await Task.sleep(for: .milliseconds(120))
+            let accese: [Sezione] = sezioniAccese
+            guard accese != quellaDavanti, vista == nil || vista == accese else { return }
+            vista = accese
+        }
+        sincronizzaSezioni(prima: quellaDavanti, adesso: sezioniAccese)
+    }
+    private var quellaDavanti: [Sezione] { pila.voceDavanti.map { [$0.sezione] } ?? [] }
 
     /// Un comando detto dentro un reparto («Jarvis, torna», «Jarvis, apri il Wiretap»).
     private func comandoDaReparto(_ c: ComandoVocale) {
