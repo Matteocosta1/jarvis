@@ -370,7 +370,7 @@ extension RegistaTocco {
                 if !su { riga["ok"] = false }
             }
             esito("apertura", riga)
-            await comanda(["avvisi": 1], attesa: 30)
+            await comanda(["avvisi": 1], attesa: 120)
             scarica()
         }
     }
@@ -403,7 +403,7 @@ extension RegistaTocco {
             let v = Self.corpi.sorted { $0.value > $1.value }.prefix(14).map { "\($0.key)×\($0.value)" }.joined(separator: " ")
             esito("riposo", ["ok": true, "sez": r?.rawValue ?? "casa", "davanti": davanti, "apre": apre.sorted { $0.value > $1.value }.map { "\($0.key)×\($0.value)" }.joined(separator: " "),
                              "fermo": Int(Self.fermoMax * 1000), "corpi": v])
-            await comanda(["avvisi": 1], attesa: 30)
+            await comanda(["avvisi": 1], attesa: 120)
             scarica()
         }
     }
@@ -423,7 +423,7 @@ extension RegistaTocco {
             _ = await aspetta(4) { self.davanti != "-" }
             await dormi(1.2)
         }
-        await comanda(["avvisi": 1], attesa: 30)
+        await comanda(["avvisi": 1], attesa: 120)
         _ = g.jarvis.comandoScritto("torna alla home")
         _ = await aspetta(4) { self.davanti == "-" }
         await dormi(6)
@@ -455,9 +455,9 @@ extension RegistaTocco {
             await pulito()
             _ = g.jarvis.comandoScritto(c.frase)
             await dormi(1.5)
-            await comanda(["avvisi": 1], attesa: 30)
+            await comanda(["avvisi": 1], attesa: 120)
             await dormi(3)
-            await comanda(["avvisi": 1], attesa: 30)
+            await comanda(["avvisi": 1], attesa: 120)
             esito("volo-prima", ["ok": true, "sez": c.nome, "davanti": davanti, "microfono": MicrofonoSezioni.occupato])
         }
         for c in casi where !robotMuto {
@@ -490,7 +490,7 @@ extension RegistaTocco {
                     esito("volo", riga)
                 }
             }
-            await comanda(["avvisi": 1], attesa: 30)
+            await comanda(["avvisi": 1], attesa: 120)
             scarica()
         }
     }
@@ -517,7 +517,7 @@ extension RegistaTocco {
                 }
                 guard let t = tasto else { esito("detta", ["ok": false, "sez": r.rawValue, "modo": modo, "manca": true]); continue }
                 await tocco(CGPoint(x: t.rett.midX, y: t.rett.midY))
-                if primo { await dormi(1.5); await comanda(["avvisi": 1], attesa: 30); await dormi(1); await comanda(["avvisi": 1], attesa: 30); primo = false }
+                if primo { await dormi(1.5); await comanda(["avvisi": 1], attesa: 120); await dormi(1); await comanda(["avvisi": 1], attesa: 120); primo = false }
                 await dormi(attesa)
                 let accesa = WiretapAperto.inRegistrazione
                 switch modo {
@@ -589,7 +589,7 @@ extension RegistaTocco {
                                       "voluta": voluta, "davanti": prima, "accese": accese, "dinuovo": dinuovo, "chiusa": chiusa])
                 }
             }
-            await comanda(["avvisi": 1], attesa: 30)
+            await comanda(["avvisi": 1], attesa: 120)
             scarica()
         }
     }

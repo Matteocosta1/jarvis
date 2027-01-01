@@ -167,7 +167,12 @@ final class ValoreDetto<V: Equatable> {
             try? await Task.sleep(for: .milliseconds(120))
             guard !Task.isCancelled else { return }
             guard !inPari, let v = adesso else { break }
-            if let p = prima, p == v, let azione { dillo(v, azione) } else { prima = v }      // due volte uguale: l'azione è saltata
+            if let p = prima, p == v, let azione {                          // due volte uguale: l'azione è saltata
+                #if DEBUG
+                RegistaTocco.condiviso.segna("G", "ronda \(V.self): da \(String(describing: detto).prefix(60)) a \(String(describing: v).prefix(60))")
+                #endif
+                dillo(v, azione)
+            } else { prima = v }
         }
         ronda = nil
     }
