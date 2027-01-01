@@ -556,7 +556,7 @@ final class Jarvis: NSObject, ObservableObject {
         cloud.finita = { [weak self] chiave in self?.fraseFinita(chiave, detta: true) }   // il cloud avvisa solo le frasi suonate fino in fondo
         Jarvis.preparaVoce()                                                             // 1 gen: la voce dell'iPhone, chiesta da dietro
         NotificationCenter.default.addObserver(forName: AVSpeechSynthesizer.availableVoicesDidChangeNotification, object: nil, queue: .main) { _ in
-            Task { @MainActor in Jarvis.preparaVoce(daCapo: true) }                      // scaricata (o tolta) una voce da Impostazioni di iOS
+            Task { @MainActor in Jarvis.vociCambiate() }                                 // scaricata (o tolta) una voce da Impostazioni di iOS
         }
         // 13.9 (3): il Wiretap prende il microfono, JARVIS glielo lascia subito; lasciato, il «Jarvis» in attesa torna (se può).
         // 14.0 (31): il Wiretap lo prende solo quando registra (REC), non quando è soltanto aperto
@@ -3587,8 +3587,15 @@ final class Jarvis: NSObject, ObservableObject {
                 VoceLetta(chiesta: chiesta, voce: AVSpeechSynthesisVoice(identifier: chiesta) ?? Jarvis.vociItaliane().first ?? AVSpeechSynthesisVoice(language: "it-IT"))
             }.value
             vocePronta = v
+            vociLette = Date()
             if voceInArrivo == chiesta { voceInArrivo = nil }
         }
+    }
+    /// iOS può dire «le voci sono cambiate» anche per la nostra stessa richiesta: entro mezzo minuto dall'ultima non si richiede (se no non finirebbe mai).
+    private static var vociLette = Date.distantPast
+    private static func vociCambiate() {
+        guard voceInArrivo == nil, Date().timeIntervalSince(vociLette) > 30 else { return }
+        preparaVoce(daCapo: true)
     }
     /// La voce dell'iPhone scelta in Impostazioni. Nei primi istanti, prima che iOS risponda, nil: parla quella di iOS nella sua lingua.
     static func voceScelta() -> AVSpeechSynthesisVoice? {
