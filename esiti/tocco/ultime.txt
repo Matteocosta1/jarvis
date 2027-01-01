@@ -1,40 +1,40 @@
-479.0006 F 130
-479.1069 F 106
-479.2172 F 110
-479.3237 F 106
-479.4287 F 105
-479.9946 F 259
-479.9946 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezEmail n1 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
-480.0609 F 66
-480.1762 F 115
-480.2529 F 77
-480.3191 F 66
-480.5480 F 118
-480.6583 F 110
-480.6583 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezEmail n1 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,0
-480.7266 F 68
-481.7888 F 204
-481.7887 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
-482.4625 F 112
-482.5699 F 107
-482.6787 F 109
-482.8135 F 135
-482.9279 F 114
-484.0252 F 91
-484.1724 F 147
-484.1724 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezEmail n1 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
-484.2506 F 78
-484.4283 F 178
-484.5389 F 111
-484.6346 F 96
-484.7215 F 54
-484.7752 F 54
-484.8642 F 89
-484.8641 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezEmail n1 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,0
-485.0007 F 137
-485.8292 E {"ok":true,"poi-max":177,"poi-su":269,"poi-tot":1034,"prima-max":259,"prima-su":250,"prima-tot":880,"prova":"apertura","sez":"email"}
-488.5005 F 182
-488.5005 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
-489.1576 F 107
-489.2628 F 105
-489.3696 F 107
+546.3172 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezSerata n1 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
+546.5691 F 125
+546.6340 F 65
+546.7804 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezSerata n1 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,0
+546.8339 F 53
+546.9710 F 137
+547.0691 F 98
+547.1172 F 48
+547.4902 F 65
+547.9425 E {"ok":true,"poi-max":137,"poi-su":91,"poi-tot":690,"prima-max":272,"prima-su":152,"prima-tot":1100,"prova":"apertura","sez":"serata"}
+548.5006 F 50
+549.2096 F 59
+549.3412 F 56
+549.4962 F 94
+550.0006 F 133
+550.0005 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
+550.8053 F 218
+551.0192 F 214
+551.1241 F 105
+551.6195 F 202
+551.6195 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezMusica n1 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
+551.7096 F 90
+551.9038 F 46
+552.0938 F 160
+552.1507 F 57
+552.1804 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezMusica n1 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,0
+552.2728 F 68
+552.3339 F 61
+552.4238 F 70
+552.4811 F 57
+553.3840 F 117
+553.3839 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
+554.9095 F 92
+554.9095 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezMusica n1 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
+555.3266 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezMusica n1 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,0
+555.5212 F 57
+555.5673 F 46
+555.9173 F 65
+556.5345 E {"ok":true,"poi-max":92,"poi-su":111,"poi-tot":260,"prima-max":201,"prima-su":257,"prima-tot":810,"prova":"apertura","sez":"musica"}
+558.6096 F 92
