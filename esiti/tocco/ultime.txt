@@ -1,40 +1,40 @@
-379.4225 E {"davanti":"Workshop","errore":"-","ferma-ms":1471,"ms":4658,"ok":false,"presa":true,"prova":"ws-apre"}
-379.4269 F 58
-379.5839 F 131
-379.7307 F 80
-379.7839 F 53
-379.8601 F 59
-379.9510 F 58
-380.0505 F 65
-380.1611 F 51
-380.2591 F 65
-380.4093 F 117
-380.4680 F 59
-380.5589 F 91
-380.6414 F 56
-380.7723 F 87
-380.8409 F 69
-381.0269 F 186
-381.2007 F 174
-381.4544 I isola del Workshop: senza gettone
-381.6466 E {"frase":"crea un'app per i lotti in magazzino","ms":497,"ok":true,"prova":"ws-voce","risposta":"Ci lavoro, Sir: di solito un paio di minuti. Può fare altro, Le dico io quando è pronta."}
-381.7147 F 514
-381.7147 B 327 libsystem_kernel.dylib`mach_msg2_trap < libsystem_kernel.dylib`mach_msg2_internal < libsystem_kernel.dylib`mach_msg_overwrite < libsystem_kernel.dylib`mach_msg < libdispatch.dylib`_dispatch_mach_send_and_wait_for_reply < libdispatch.dylib`dispatch_mach_send_with_result_and_wait_for_reply < libxpc.dylib`xpc_connection_send_message_with_reply_sync < BoardServices`-[BSXPCServiceConnectionMessage _sendWithMode:] < BoardServices`-[BSXPCServiceConnectionMessage sendSynchronouslyWithError:] < BoardServices`__71+[BSXPCServiceConnectionProxy createImplementationOfProtocol:forClass:]_block_invoke < ActivityKit`block_destroy_helper.83 < ActivityKit`block_destroy_helper.83 < ActivityKit`block_destroy_helper.43 < libswiftDispatch.dylib`$sxs5Error_pIgrzo_xsAA_pIegrzo_lTRTA < libswiftDispatch.dylib`$sxs5Error_pIgrzo_xsAA_pIegrzo_lTRTA.64 < libswiftDispatch.dylib`$sSo17OS_dispatch_queueC8DispatchE11_syncHelper33_F417D752D2C4E9330E1C700411CE0C6ALL2fn7execute6rescuexyyyXEXE_xyKXExs5Error_pKXEtKlFyxyKcXEfU_yyXEfU_ < libswiftDispatch.dylib`$sSiIgy_SiIegy_TRTA < libswiftDispatch.dylib`$sIeg_IyB_TR < libdispatch.dylib`_dispatch_client_callout < libdispatch.dylib`_dispatch_lane_barrier_sync_invoke_and_complete < libswiftDispatch.dylib`$sSo17OS_dispatch_queueC8DispatchE12asyncAndWait7executexxyKXE_tKlFyyyXEcABcfu_yyyXEcfu0_Tm < libswiftDispatch.dylib`$sSo17OS_dispatch_queueC8DispatchE4sync7executexxyKXE_tKlFyyyXEcABcfu_yyyXEcfu0_TA < libswiftDispatch.dylib`$sSo17OS_dispatch_queueC8DispatchE11_syncHelper33_F417D752D2C4E9330E1C700411CE0C6ALL2fn7execute6rescuexyyyXEXE_xyKXExs5Error_pKXEtKlF < libswiftDispatch.dylib`$sSo17OS_dispatch_queueC8DispatchE12asyncAndWait7executexxyKXE_tKlFTm < libswiftDispatch.dylib`$sSo17OS_dispatch_queueC8DispatchE4sync7executexxyKXE_tKlF < ActivityKit`block_destroy_helper.43 < ActivityKit`block_destroy_helper.39 < ActivityKit`block_destroy_helper.39 < Untitled Project.debug.dylib`$s16Untitled_Project11IsolaJarvisO8workshopyyAA11ProgettoAppVFZ < Untitled Project.debug.dylib`$s16Untitled_Project8VistaAppV04creaD033_A18D74826334B2C6A3C3CBBD4DCC6FE6LL8stanotte5detta5campoAA08ProgettoD0VSgSb_SSSgSbtYaFTY4_ < libswift_Concurrency.dylib`_ZN5swift34runJobInEstablishedExecutorContextEPNS_3JobE < libswift_Concurrency.dylib`_ZL17swift_job_runImplPN5swift3JobENS_17SerialExecutorRefE < libdispatch.dylib`_dispatch_main_queue_drain < libdispatch.dylib`_dispatch_main_queue_callback_4CF < CoreFoundation`__CFRUNLOOP_IS_SERVICING_THE_MAIN_DISPATCH_QUEUE__ < CoreFoundation`__CFRunLoopRun < CoreFoundation`CFRunLoopRunSpecific < GraphicsServices`GSEventRunModal < UIKitCore`-[UIApplication _run] < UIKitCore`UIApplicationMain < SwiftUI`$s7SwiftUI17KitRendererCommon33_ACC2C5639A7D76F611E170E831FCA491LLys5NeverOyXlXpFAESpySpys4Int8VGSgGXEfU_ < SwiftUI`$s7SwiftUI6runAppys5NeverOxAA0D0RzlF < SwiftUI`$s7SwiftUI3AppPAAE4mainyyFZ < Untitled Project.debug.dylib`$s16Untitled_Project9JarvisAppV5$mainyyFZ < Untitled Project.debug.dylib`__debug_main_executable_dylib_entry_point < 0x100c893d4 < 0x100dbeb98
-381.8023 F 87
-381.9143 F 96
-382.0173 F 73
-382.1551 F 112
-382.2533 F 68
-382.3584 F 85
-382.5005 F 82
-382.6354 F 96
-382.7218 F 58
-382.8339 F 81
-382.9250 F 91
-382.9909 F 66
-383.0946 F 76
-383.1951 F 72
-383.2805 F 59
-383.3840 F 82
-383.4938 F 74
-383.5704 F 50
+461.2101 F 49
+461.2855 F 75
+461.3397 F 54
+461.4504 E {"come":"in giù da sopra una riga","da":"350,232","fatti":-431,"ok":true,"pan":"0 1 2","prima":843,"prova":"ws-colpo","velocità":500}
+461.4672 F 128
+461.6387 F 131
+461.7220 G fascia -1 riceve? accesa true spenta false rett (359.8500000000001, 119.16666666666666, 38.0, 105.18465914023201) dito (200.0, 576.0) dentro false foglio false stato 0
+461.7223 G fascia 1 riceve? accesa false spenta false rett (0.0, 0.0, 0.0, 0.0) dito (200.0, 576.0) dentro false foglio false stato 0
+461.6780 T giu 200.0 576.0 arrivato 461.7290
+461.7337 F 65
+461.8029 F 47
+461.8758 F 73
+462.0029 F 84
+462.1390 F 104
+462.2263 F 59
+462.3114 T su 200.0 336.0 arrivato 462.3419
+462.3420 M 20
+462.3438 F 75
+462.4361 F 61
+462.5229 F 45
+462.6436 F 52
+462.8007 F 50
+462.9855 F 50
+463.2207 F 51
+463.2884 E {"come":"in su da una riga","da":"200,576","fatti":300,"ok":true,"pan":"0 1 2","prima":543,"prova":"ws-colpo","velocità":500}
+463.5166 G fascia -1 riceve? accesa true spenta false rett (359.8500000000001, 119.16666666666666, 38.0, 105.18465914023201) dito (200.0, 276.0) dentro false foglio false stato 0
+463.5167 G fascia 1 riceve? accesa false spenta false rett (0.0, 0.0, 0.0, 0.0) dito (200.0, 276.0) dentro false foglio false stato 0
+463.5097 T giu 200.0 276.0 arrivato 463.5186
+463.7345 F 99
+463.9038 F 50
+463.9430 T su 200.0 516.0 arrivato 463.9816
+463.9817 M 14
+464.0007 F 97
+464.2479 F 62
+464.3440 F 49
+464.4846 F 50
+464.6005 F 49
+464.7035 F 53
+464.8394 F 117
+464.9207 F 53
