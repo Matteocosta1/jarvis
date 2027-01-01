@@ -1,10 +1,34 @@
-total 69432
-drwxr-xr-x  176 runner  wheel    5632 Jan  1 12:18 .
+total 76488
+drwxr-xr-x  203 runner  wheel    6496 Jan  1 12:19 .
 drwxrwxrwt   18 root    wheel     576 Jan  1 12:11 ..
--rw-r--r--    1 runner  wheel      27 Jan  1 12:18 cmd-1158.json
 -rw-r--r--    1 runner  wheel   25519 Jan  1 12:18 controllo-blocchi.txt
 -rw-r--r--    1 runner  wheel  189710 Jan  1 12:03 foto-inizio.jpg
 -rw-r--r--    1 runner  wheel  203112 Jan  1 12:08 foto-sordo-1.jpg
+-rw-r--r--    1 runner  wheel  113204 Jan  1 12:19 foto-tocca-allenatore-1.jpg
+-rw-r--r--    1 runner  wheel  113216 Jan  1 12:19 foto-tocca-allenatore-10.jpg
+-rw-r--r--    1 runner  wheel  113168 Jan  1 12:19 foto-tocca-allenatore-11.jpg
+-rw-r--r--    1 runner  wheel  113198 Jan  1 12:19 foto-tocca-allenatore-12.jpg
+-rw-r--r--    1 runner  wheel  114677 Jan  1 12:19 foto-tocca-allenatore-14.jpg
+-rw-r--r--    1 runner  wheel  114658 Jan  1 12:19 foto-tocca-allenatore-15.jpg
+-rw-r--r--    1 runner  wheel  114710 Jan  1 12:19 foto-tocca-allenatore-16.jpg
+-rw-r--r--    1 runner  wheel  114698 Jan  1 12:19 foto-tocca-allenatore-17.jpg
+-rw-r--r--    1 runner  wheel  114688 Jan  1 12:19 foto-tocca-allenatore-18.jpg
+-rw-r--r--    1 runner  wheel  114696 Jan  1 12:19 foto-tocca-allenatore-19.jpg
+-rw-r--r--    1 runner  wheel  113207 Jan  1 12:19 foto-tocca-allenatore-2.jpg
+-rw-r--r--    1 runner  wheel  114716 Jan  1 12:19 foto-tocca-allenatore-20.jpg
+-rw-r--r--    1 runner  wheel  114730 Jan  1 12:19 foto-tocca-allenatore-21.jpg
+-rw-r--r--    1 runner  wheel  114665 Jan  1 12:19 foto-tocca-allenatore-22.jpg
+-rw-r--r--    1 runner  wheel  114723 Jan  1 12:19 foto-tocca-allenatore-23.jpg
+-rw-r--r--    1 runner  wheel  114643 Jan  1 12:19 foto-tocca-allenatore-24.jpg
+-rw-r--r--    1 runner  wheel  114696 Jan  1 12:19 foto-tocca-allenatore-25.jpg
+-rw-r--r--    1 runner  wheel  114668 Jan  1 12:19 foto-tocca-allenatore-26.jpg
+-rw-r--r--    1 runner  wheel  114729 Jan  1 12:19 foto-tocca-allenatore-27.jpg
+-rw-r--r--    1 runner  wheel  114654 Jan  1 12:19 foto-tocca-allenatore-28.jpg
+-rw-r--r--    1 runner  wheel  114691 Jan  1 12:19 foto-tocca-allenatore-29.jpg
+-rw-r--r--    1 runner  wheel  113167 Jan  1 12:19 foto-tocca-allenatore-3.jpg
+-rw-r--r--    1 runner  wheel  114692 Jan  1 12:19 foto-tocca-allenatore-6.jpg
+-rw-r--r--    1 runner  wheel  113237 Jan  1 12:19 foto-tocca-allenatore-9.jpg
+-rw-r--r--    1 runner  wheel  113217 Jan  1 12:19 foto-tocca-allenatore.jpg
 -rw-r--r--    1 runner  wheel  266763 Jan  1 12:05 foto-tocca-cuore-10.jpg
 -rw-r--r--    1 runner  wheel  266508 Jan  1 12:05 foto-tocca-cuore-11.jpg
 -rw-r--r--    1 runner  wheel  266557 Jan  1 12:05 foto-tocca-cuore-12.jpg
@@ -75,6 +99,9 @@ drwxrwxrwt   18 root    wheel     576 Jan  1 12:11 ..
 -rw-r--r--    1 runner  wheel  192576 Jan  1 12:18 foto-tocca-profiler-30.jpg
 -rw-r--r--    1 runner  wheel  242183 Jan  1 12:18 foto-tocca-profiler-31.jpg
 -rw-r--r--    1 runner  wheel  192393 Jan  1 12:18 foto-tocca-profiler-32.jpg
+-rw-r--r--    1 runner  wheel  192367 Jan  1 12:18 foto-tocca-profiler-36.jpg
+-rw-r--r--    1 runner  wheel  221405 Jan  1 12:18 foto-tocca-profiler-38.jpg
+-rw-r--r--    1 runner  wheel  221405 Jan  1 12:18 foto-tocca-profiler-39.jpg
 -rw-r--r--    1 runner  wheel  221408 Jan  1 12:17 foto-tocca-profiler.jpg
 -rw-r--r--    1 runner  wheel  176996 Jan  1 12:12 foto-tocca-scanner-10.jpg
 -rw-r--r--    1 runner  wheel  177047 Jan  1 12:13 foto-tocca-scanner-11.jpg
@@ -174,4 +201,4 @@ drwxrwxrwt   18 root    wheel     576 Jan  1 12:11 ..
 -rw-r--r--    1 runner  wheel  192211 Jan  1 12:10 foto-tocca-wiretap.jpg
 -rw-r--r--    1 runner  wheel      18 Jan  1 11:59 prove.txt
 -rw-r--r--    1 runner  wheel     784 Jan  1 12:13 robot.log
--rw-r--r--    1 runner  wheel  503609 Jan  1 12:18 spia.log
+-rw-r--r--    1 runner  wheel  537522 Jan  1 12:19 spia.log
