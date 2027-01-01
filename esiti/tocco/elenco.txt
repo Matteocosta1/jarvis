@@ -1,5 +1,5 @@
-total 21944
-drwxr-xr-x  66 runner  wheel    2112 Jan  1 01:10 .
+total 24200
+drwxr-xr-x  70 runner  wheel    2240 Jan  1 01:12 .
 drwxrwxrwt  20 root    wheel     640 Jan  1 01:03 ..
 -rw-r--r--   1 runner  wheel    9240 Jan  1 01:04 censimento-reattorino.json
 -rw-r--r--   1 runner  wheel   19880 Jan  1 01:01 censimento-ws-auto-vista.json
@@ -9,8 +9,7 @@ drwxrwxrwt  20 root    wheel     640 Jan  1 01:03 ..
 -rw-r--r--   1 runner  wheel   19030 Jan  1 01:00 censimento-ws-scorri.json
 -rw-r--r--   1 runner  wheel   19530 Jan  1 01:01 censimento-ws-swipe.json
 -rw-r--r--   1 runner  wheel   13233 Jan  1 01:02 censimento-ws.json
--rw-r--r--   1 runner  wheel     231 Jan  1 01:10 cmd-587.json
--rw-r--r--   1 runner  wheel    2618 Jan  1 01:02 controllo-blocchi.txt
+-rw-r--r--   1 runner  wheel    3455 Jan  1 01:11 controllo-blocchi.txt
 -rw-r--r--   1 runner  wheel  207111 Jan  1 01:04 foto-alta-aperta.jpg
 -rw-r--r--   1 runner  wheel  207111 Jan  1 01:04 foto-alta-richiamata.jpg
 -rw-r--r--   1 runner  wheel  177362 Jan  1 01:04 foto-alta-riga.jpg
@@ -22,11 +21,14 @@ drwxrwxrwt  20 root    wheel     640 Jan  1 01:03 ..
 -rw-r--r--   1 runner  wheel  161044 Jan  1 01:04 foto-reattorino-codice.jpg
 -rw-r--r--   1 runner  wheel  189310 Jan  1 01:03 foto-reattorino-dito.jpg
 -rw-r--r--   1 runner  wheel  233947 Jan  1 01:08 foto-scorri-app.jpg
+-rw-r--r--   1 runner  wheel  134383 Jan  1 01:11 foto-scorri-archivio.jpg
 -rw-r--r--   1 runner  wheel  213468 Jan  1 01:08 foto-scorri-bea.jpg
 -rw-r--r--   1 runner  wheel  161008 Jan  1 01:05 foto-scorri-briefing.jpg
 -rw-r--r--   1 runner  wheel  250104 Jan  1 01:07 foto-scorri-confidente.jpg
 -rw-r--r--   1 runner  wheel  131068 Jan  1 01:05 foto-scorri-costi.jpg
+-rw-r--r--   1 runner  wheel  263136 Jan  1 01:12 foto-scorri-cuore.jpg
 -rw-r--r--   1 runner  wheel  178571 Jan  1 01:06 foto-scorri-diario.jpg
+-rw-r--r--   1 runner  wheel  227412 Jan  1 01:11 foto-scorri-edith.jpg
 -rw-r--r--   1 runner  wheel  256219 Jan  1 01:05 foto-scorri-email.jpg
 -rw-r--r--   1 runner  wheel  156390 Jan  1 01:07 foto-scorri-foto.jpg
 -rw-r--r--   1 runner  wheel  131512 Jan  1 01:10 foto-scorri-github.jpg
@@ -40,9 +42,11 @@ drwxrwxrwt  20 root    wheel     640 Jan  1 01:03 ..
 -rw-r--r--   1 runner  wheel  237792 Jan  1 01:09 foto-scorri-satellite.jpg
 -rw-r--r--   1 runner  wheel  135941 Jan  1 01:08 foto-scorri-serata.jpg
 -rw-r--r--   1 runner  wheel  153234 Jan  1 01:10 foto-scorri-shazam.jpg
+-rw-r--r--   1 runner  wheel  185255 Jan  1 01:11 foto-scorri-sonno.jpg
 -rw-r--r--   1 runner  wheel  180692 Jan  1 01:05 foto-scorri-spesa.jpg
 -rw-r--r--   1 runner  wheel  134352 Jan  1 01:10 foto-scorri-supabase.jpg
 -rw-r--r--   1 runner  wheel  215759 Jan  1 01:06 foto-scorri-telefono.jpg
+-rw-r--r--   1 runner  wheel  271183 Jan  1 01:11 foto-scorri-vitals.jpg
 -rw-r--r--   1 runner  wheel  182229 Jan  1 01:09 foto-scorri-wiretap.jpg
 -rw-r--r--   1 runner  wheel  206039 Jan  1 01:06 foto-sordo-1.jpg
 -rw-r--r--   1 runner  wheel  249188 Jan  1 01:07 foto-sordo-2.jpg
@@ -64,4 +68,4 @@ drwxrwxrwt  20 root    wheel     640 Jan  1 01:03 ..
 -rw-r--r--   1 runner  wheel  249718 Jan  1 01:02 foto-ws-s-riga-ora.jpg
 -rw-r--r--   1 runner  wheel      50 Jan  1 00:57 prove.txt
 -rw-r--r--   1 runner  wheel     875 Jan  1 01:10 robot.log
--rw-r--r--   1 runner  wheel  497080 Jan  1 01:10 spia.log
+-rw-r--r--   1 runner  wheel  569626 Jan  1 01:12 spia.log

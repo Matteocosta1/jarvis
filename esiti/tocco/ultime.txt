@@ -1,40 +1,40 @@
-1590.4869 G fascia -1 riceve? accesa true spenta false rett (359.8500000000001, 119.16666666666666, 38.0, 105.18465914023201) dito (196.66666666666666, 262.3333333333333) dentro false foglio false stato 0
-1590.4870 G fascia 1 riceve? accesa false spenta false rett (0.0, 0.0, 0.0, 0.0) dito (196.66666666666666, 262.3333333333333) dentro false foglio false stato 0
-1590.4688 T giu 196.7 262.3 arrivato 1590.4874
-1590.6022 T su 199.7 432.3 arrivato 1590.6178
-1590.6178 M 6
-1591.1038 G fascia -1 riceve? accesa true spenta false rett (359.8500000000001, 119.16666666666666, 38.0, 105.18465914023201) dito (330.0, 262.3333333333333) dentro false foglio false stato 0
-1591.1039 G fascia 1 riceve? accesa false spenta false rett (0.0, 0.0, 0.0, 0.0) dito (330.0, 262.3333333333333) dentro false foglio false stato 0
-1591.0961 T giu 330.0 262.3 arrivato 1591.1045
-1591.2294 T su 333.0 432.3 arrivato 1591.2342
-1591.2343 M 5
-1591.7379 G fascia -1 riceve? accesa true spenta false rett (359.8500000000001, 119.16666666666666, 38.0, 105.18465914023201) dito (63.0, 377.0) dentro false foglio false stato 0
-1591.7380 G fascia 1 riceve? accesa false spenta false rett (0.0, 0.0, 0.0, 0.0) dito (63.0, 377.0) dentro false foglio false stato 0
-1591.7267 T giu 63.0 377.0 arrivato 1591.7384
-1591.8600 T su 66.0 547.0 arrivato 1591.8681
-1591.8682 M 6
-1592.3726 G fascia -1 riceve? accesa true spenta false rett (359.8500000000001, 119.16666666666666, 38.0, 105.18465914023201) dito (196.66666666666666, 377.0) dentro false foglio false stato 0
-1592.3728 G fascia 1 riceve? accesa false spenta false rett (0.0, 0.0, 0.0, 0.0) dito (196.66666666666666, 377.0) dentro false foglio false stato 0
-1592.3579 T giu 196.7 377.0 arrivato 1592.3733
-1592.4912 T su 199.7 547.0 arrivato 1592.5013
-1592.5013 M 6
-1593.0208 G fascia -1 riceve? accesa true spenta false rett (359.8500000000001, 119.16666666666666, 38.0, 105.18465914023201) dito (330.0, 377.0) dentro false foglio false stato 0
-1593.0208 G fascia 1 riceve? accesa false spenta false rett (0.0, 0.0, 0.0, 0.0) dito (330.0, 377.0) dentro false foglio false stato 0
-1593.0015 T giu 330.0 377.0 arrivato 1593.0212
-1593.1348 T su 333.0 547.0 arrivato 1593.1517
-1593.1518 M 6
-1593.6363 G fascia -1 riceve? accesa true spenta false rett (359.8500000000001, 119.16666666666666, 38.0, 105.18465914023201) dito (63.0, 492.0) dentro false foglio false stato 0
-1593.6366 G fascia 1 riceve? accesa false spenta false rett (0.0, 0.0, 0.0, 0.0) dito (63.0, 492.0) dentro false foglio false stato 0
-1593.6208 T giu 63.0 492.0 arrivato 1593.6372
-1593.7542 T su 66.0 322.0 arrivato 1593.7678
-1593.7679 M 6
-1594.2863 G fascia -1 riceve? accesa true spenta false rett (359.8500000000001, 119.16666666666666, 38.0, 105.18465914023201) dito (196.66666666666666, 492.0) dentro false foglio false stato 0
-1594.2864 G fascia 1 riceve? accesa false spenta false rett (0.0, 0.0, 0.0, 0.0) dito (196.66666666666666, 492.0) dentro false foglio false stato 0
-1594.2675 T giu 196.7 492.0 arrivato 1594.2868
-1594.4008 T su 199.7 322.0 arrivato 1594.4180
-1594.4180 M 6
-1594.9037 G fascia -1 riceve? accesa true spenta false rett (359.8500000000001, 119.16666666666666, 38.0, 105.18465914023201) dito (330.0, 492.0) dentro false foglio false stato 0
-1594.9039 G fascia 1 riceve? accesa false spenta false rett (0.0, 0.0, 0.0, 0.0) dito (330.0, 492.0) dentro false foglio false stato 0
-1594.8893 T giu 330.0 492.0 arrivato 1594.9044
-1595.0226 T su 333.0 322.0 arrivato 1595.0346
-1595.0347 M 6
+1676.2667 T su 333.0 322.0 arrivato 1676.2851
+1676.2851 M 6
+1676.7890 G fascia -1 riceve? accesa true spenta false rett (359.8500000000001, 119.16666666666666, 38.0, 105.18465914023201) dito (63.0, 606.6666666666666) dentro false foglio false stato 0
+1676.7891 G fascia 1 riceve? accesa false spenta false rett (0.0, 0.0, 0.0, 0.0) dito (63.0, 606.6666666666666) dentro false foglio false stato 0
+1676.7681 T giu 63.0 606.7 arrivato 1676.7910
+1676.9014 T su 66.0 436.7 arrivato 1676.9178
+1676.9178 M 5
+1677.4218 G fascia -1 riceve? accesa true spenta false rett (359.8500000000001, 119.16666666666666, 38.0, 105.18465914023201) dito (196.66666666666666, 606.6666666666666) dentro false foglio false stato 0
+1677.4220 G fascia 1 riceve? accesa false spenta false rett (0.0, 0.0, 0.0, 0.0) dito (196.66666666666666, 606.6666666666666) dentro false foglio false stato 0
+1677.4071 T giu 196.7 606.7 arrivato 1677.4234
+1677.5404 T su 199.7 436.7 arrivato 1677.5512
+1677.5513 M 6
+1678.0556 G fascia -1 riceve? accesa true spenta false rett (359.8500000000001, 119.16666666666666, 38.0, 105.18465914023201) dito (330.0, 606.6666666666666) dentro false foglio false stato 0
+1678.0557 G fascia 1 riceve? accesa false spenta false rett (0.0, 0.0, 0.0, 0.0) dito (330.0, 606.6666666666666) dentro false foglio false stato 0
+1678.0413 T giu 330.0 606.7 arrivato 1678.0568
+1678.1746 T su 333.0 436.7 arrivato 1678.1848
+1678.1849 M 6
+1678.6892 G fascia -1 riceve? accesa true spenta false rett (359.8500000000001, 119.16666666666666, 38.0, 105.18465914023201) dito (63.0, 721.3333333333333) dentro false foglio false stato 0
+1678.6894 G fascia 1 riceve? accesa false spenta false rett (0.0, 0.0, 0.0, 0.0) dito (63.0, 721.3333333333333) dentro false foglio false stato 0
+1678.6735 T giu 63.0 721.3 arrivato 1678.6899
+1678.8068 T su 66.0 551.3 arrivato 1678.8181
+1678.8182 M 6
+1679.3221 G fascia -1 riceve? accesa true spenta false rett (359.8500000000001, 119.16666666666666, 38.0, 105.18465914023201) dito (196.66666666666666, 721.3333333333333) dentro false foglio false stato 0
+1679.3222 G fascia 1 riceve? accesa false spenta false rett (0.0, 0.0, 0.0, 0.0) dito (196.66666666666666, 721.3333333333333) dentro false foglio false stato 0
+1679.3036 T giu 196.7 721.3 arrivato 1679.3227
+1679.4368 T su 199.7 551.3 arrivato 1679.4514
+1679.4515 M 6
+1679.9731 G fascia -1 riceve? accesa true spenta false rett (359.8500000000001, 119.16666666666666, 38.0, 105.18465914023201) dito (330.0, 721.3333333333333) dentro false foglio false stato 0
+1679.9735 G fascia 1 riceve? accesa false spenta false rett (0.0, 0.0, 0.0, 0.0) dito (330.0, 721.3333333333333) dentro false foglio false stato 0
+1679.9577 T giu 330.0 721.3 arrivato 1679.9742
+1680.0910 T su 333.0 551.3 arrivato 1680.1011
+1680.1013 M 6
+1680.4581 E {"davanti":"Cuore","dove":"(0.0, 103.0, 393.0, 749.0)","fermi":"62,162↓0[05] 196,162↓0[05] 330,162↓0[05] 62,262↓0[05] 196,262↓0[05] 330,262↓0[05] 62,377↓0[05] 196,377↓0[05] 330,377↓0[05] 62,491↑12[012] 196,491↑20[012] 330,491↑18[012] 62,606↑21[012] 196,606↑16[012] 330,606↑16[012] 62,721↑18[012] 196,721↑14[012] 330,721↑16[012]","giusti":0,"lunga":703,"ok":false,"pagina":true,"pagine":1,"prova":"scorri","sezione":"cuore","su":18}
+1680.5094 F 59
+1680.5094 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
+1681.1672 F 115
+1681.4508 F 183
+1681.4507 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezScanner n1 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
+1681.8223 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezScanner n1 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,0
+1682.0506 F 65
