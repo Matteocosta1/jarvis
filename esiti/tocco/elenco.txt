@@ -1,5 +1,5 @@
-total 6952
-drwxr-xr-x  27 runner  wheel     864 Jan  1 01:06 .
+total 8568
+drwxr-xr-x  31 runner  wheel     992 Jan  1 01:07 .
 drwxrwxrwt  17 root    wheel     544 Jan  1 00:59 ..
 -rw-r--r--   1 runner  wheel    8813 Jan  1 01:01 censimento-reattorino.json
 -rw-r--r--   1 runner  wheel   21441 Jan  1 01:05 censimento-ws-auto-vista.json
@@ -16,8 +16,12 @@ drwxrwxrwt  17 root    wheel     544 Jan  1 00:59 ..
 -rw-r--r--   1 runner  wheel  245918 Jan  1 01:02 foto-ws-a1-elenco.jpg
 -rw-r--r--   1 runner  wheel  256270 Jan  1 01:05 foto-ws-s-auto-Acqua.jpg
 -rw-r--r--   1 runner  wheel  251864 Jan  1 01:05 foto-ws-s-auto-Denim.jpg
+-rw-r--r--   1 runner  wheel  217190 Jan  1 01:06 foto-ws-s-chat-dopo.jpg
+-rw-r--r--   1 runner  wheel  190244 Jan  1 01:06 foto-ws-s-chat-foto-piano.jpg
+-rw-r--r--   1 runner  wheel  190244 Jan  1 01:06 foto-ws-s-chat-foto-svelto.jpg
 -rw-r--r--   1 runner  wheel  217610 Jan  1 01:05 foto-ws-s-chat.jpg
 -rw-r--r--   1 runner  wheel  244631 Jan  1 01:04 foto-ws-s-chiede.jpg
+-rw-r--r--   1 runner  wheel  217844 Jan  1 01:06 foto-ws-s-filo.jpg
 -rw-r--r--   1 runner  wheel  238609 Jan  1 01:03 foto-ws-s-fondo.jpg
 -rw-r--r--   1 runner  wheel  210991 Jan  1 01:05 foto-ws-s-obi-tastiera.jpg
 -rw-r--r--   1 runner  wheel  225503 Jan  1 01:05 foto-ws-s-obiettivi.jpg
@@ -25,4 +29,4 @@ drwxrwxrwt  17 root    wheel     544 Jan  1 00:59 ..
 -rw-r--r--   1 runner  wheel  249814 Jan  1 01:05 foto-ws-s-riga-ora.jpg
 -rw-r--r--   1 runner  wheel      37 Jan  1 00:57 prove.txt
 -rw-r--r--   1 runner  wheel     656 Jan  1 01:03 robot.log
--rw-r--r--   1 runner  wheel  155796 Jan  1 01:06 spia.log
+-rw-r--r--   1 runner  wheel  175989 Jan  1 01:07 spia.log
