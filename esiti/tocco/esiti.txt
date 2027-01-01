@@ -6,3 +6,11 @@
 378.6801 E {"gesti":"app","giusti":4,"in-ms":80,"lungo":96,"ok":true,"prova":"filo-svelto","su":4,"verso":"destra"}
 387.4447 E {"gesti":"app","giusti":4,"in-ms":120,"lungo":110,"ok":true,"prova":"filo-svelto","su":4,"verso":"destra"}
 396.2014 E {"gesti":"app","giusti":4,"in-ms":100,"lungo":74,"ok":true,"prova":"filo-svelto","su":4,"verso":"destra"}
+404.9636 E {"gesti":"app","giusti":4,"in-ms":100,"lungo":140,"ok":true,"prova":"filo-svelto","su":4,"verso":"destra"}
+413.4776 E {"gesti":"app","giusti":4,"in-ms":60,"lungo":74,"ok":true,"prova":"filo-svelto","su":4,"verso":"sinistra"}
+421.7880 E {"gesti":"app","giusti":4,"in-ms":50,"lungo":60,"ok":true,"prova":"filo-svelto","su":4,"verso":"sinistra"}
+430.2202 E {"gesti":"app","giusti":4,"in-ms":80,"lungo":96,"ok":true,"prova":"filo-svelto","su":4,"verso":"sinistra"}
+438.8045 E {"gesti":"app","giusti":4,"in-ms":120,"lungo":110,"ok":true,"prova":"filo-svelto","su":4,"verso":"sinistra"}
+447.4449 E {"gesti":"app","giusti":4,"in-ms":100,"lungo":74,"ok":true,"prova":"filo-svelto","su":4,"verso":"sinistra"}
+456.0842 E {"gesti":"app","giusti":4,"in-ms":100,"lungo":140,"ok":true,"prova":"filo-svelto","su":4,"verso":"sinistra"}
+459.1147 E {"gesti":"app","mossa":206,"ok":true,"prova":"filo-scorre","su":true,"velocità":500}
