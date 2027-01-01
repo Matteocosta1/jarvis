@@ -76,3 +76,10 @@
 2261.9943 E {"apre":"StratoSezioniVista×6 StratoPagine×5 StratoFilo×1","corpi":"","davanti":"Wiretap","fermo":23,"ok":true,"prova":"riposo","sez":"wiretap"}
 2274.7161 E {"apre":"CorniceScheda×8 StratoSezioniVista×8 StratoPagine×7 StratoFilo×3","corpi":"","davanti":"Scanner","fermo":18,"ok":true,"prova":"riposo","sez":"scanner"}
 2287.5961 E {"apre":"StratoSezioniVista×11 StratoPagine×10 StratoFilo×4","corpi":"LettorePosta×1 Momento×1","davanti":"-","fermo":91,"ok":true,"prova":"riposo","sez":"sentinella"}
+2299.9550 E {"apre":"StratoSezioniVista×11 StratoPagine×10 StratoFilo×4","corpi":"","davanti":"-","fermo":33,"ok":true,"prova":"riposo","sez":"profiler"}
+2312.0465 E {"apre":"StratoSezioniVista×8 StratoPagine×7 StratoFilo×3","corpi":"","davanti":"Trainer","fermo":20,"ok":true,"prova":"riposo","sez":"allenatore"}
+2325.3546 E {"apre":"StratoPagine×12 StratoSezioniVista×12 StratoFilo×4","corpi":"","davanti":"-","fermo":27,"ok":true,"prova":"riposo","sez":"occhi"}
+2339.5165 E {"apre":"StratoPagine×8 StratoSezioniVista×8 StratoFilo×3","corpi":"","davanti":"LiDAR","fermo":25,"ok":true,"prova":"riposo","sez":"lidar"}
+2341.3294 I finita riposo in 459.5 s, fotogrammi 21155
+2341.3299 I prova scimmia-1
+2353.0088 E {"attiva":true,"casa":true,"chiudi":true,"davanti":"-","fermo":774,"giro":0,"libero":true,"modo":"normale","ok":false,"prova":"scimmia","storia":"«quella di prima» · scorre↑ · bordo-dx · «apri GitHub» · «scendi»✗ · «apri i ricordi»✗ · bordo-sx · dal-basso · «mostra le icone»","tab":false,"voci":0}
