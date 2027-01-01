@@ -71,3 +71,8 @@
 2198.5724 E {"apre":"StratoSezioniVista×9 StratoPagine×8 StratoFilo×3","corpi":"","davanti":"Vitals","fermo":122,"ok":true,"prova":"riposo","sez":"vitals"}
 2211.1173 E {"apre":"StratoSezioniVista×8 CorniceScheda×8 StratoPagine×7 StratoFilo×3","corpi":"","davanti":"Sonno","fermo":93,"ok":true,"prova":"riposo","sez":"sonno"}
 2223.8964 E {"apre":"CorniceScheda×8 StratoSezioniVista×7 StratoPagine×6 StratoFilo×3","corpi":"Momento×1","davanti":"Cuore","fermo":83,"ok":true,"prova":"riposo","sez":"cuore"}
+2236.5433 E {"apre":"StratoSezioniVista×8 CorniceScheda×8 StratoPagine×7 StratoFilo×3","corpi":"","davanti":"Interprete","fermo":98,"ok":true,"prova":"riposo","sez":"interprete"}
+2249.3036 E {"apre":"StratoSezioniVista×8 StratoPagine×7 CorniceScheda×7 StratoFilo×3","corpi":"","davanti":"Shazam","fermo":131,"ok":true,"prova":"riposo","sez":"shazam"}
+2261.9943 E {"apre":"StratoSezioniVista×6 StratoPagine×5 StratoFilo×1","corpi":"","davanti":"Wiretap","fermo":23,"ok":true,"prova":"riposo","sez":"wiretap"}
+2274.7161 E {"apre":"CorniceScheda×8 StratoSezioniVista×8 StratoPagine×7 StratoFilo×3","corpi":"","davanti":"Scanner","fermo":18,"ok":true,"prova":"riposo","sez":"scanner"}
+2287.5961 E {"apre":"StratoSezioniVista×11 StratoPagine×10 StratoFilo×4","corpi":"LettorePosta×1 Momento×1","davanti":"-","fermo":91,"ok":true,"prova":"riposo","sez":"sentinella"}
