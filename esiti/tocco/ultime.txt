@@ -1,40 +1,40 @@
-1469.8005 F 54
-1469.8497 E {"arrivato":true,"chieste":0,"davanti":"Satellite","detti":0,"dove":"324,641 38×38","fermo":102,"foglio":"","fuori":false,"nuove":1,"ok":true,"prova":"tocca","rumori":1,"sez":"satellite","tasto":"Serata","tipo":9,"tolte":1}
-1469.8513 F 51
-1469.9339 F 83
-1470.1339 F 128
-1470.1839 F 50
-1470.2494 G fascia -1 riceve? accesa true spenta false rett (359.8500000000001, 119.16666666666666, 38.0, 105.18465914023201) dito (328.6666564941406, 700.6666564941406) dentro false foglio false stato 0
-1470.2496 G fascia 1 riceve? accesa false spenta false rett (0.0, 0.0, 0.0, 0.0) dito (328.6666564941406, 700.6666564941406) dentro false foglio false stato 0
-1470.1970 T giu 328.7 700.7 arrivato 1470.2510
-1470.2637 T su 328.7 700.7 arrivato 1470.2680
-1470.2681 M 0
-1470.2687 F 85
-1470.4340 F 48
-1470.5237 F 49
-1470.5717 F 48
-1470.6173 F 46
-1470.6746 F 57
-1470.7341 F 59
-1470.7839 F 50
-1470.8419 F 58
-1470.8938 F 52
-1470.9506 F 57
-1471.0033 F 53
-1471.0506 F 47
-1471.0970 F 46
-1471.1507 F 54
-1471.2007 F 50
-1471.3339 F 92
-1471.4437 F 110
-1471.5005 F 57
-1471.5496 E {"arrivato":true,"chieste":0,"davanti":"Satellite","detti":0,"dove":"309,681 38×38","fermo":84,"foglio":"","fuori":false,"nuove":0,"ok":false,"prova":"tocca","rumori":0,"sez":"satellite","tasto":"Telefono","tipo":9,"tolte":0}
-1471.5506 F 50
-1471.6173 F 67
-1471.6676 F 50
-1471.7313 F 64
-1471.7838 F 52
-1471.8416 F 58
-1471.9339 F 92
-1471.9938 F 60
-1472.1016 F 108
+1548.2508 F 49
+1550.1058 F 59
+1550.8375 F 51
+1551.0624 E {"chieste":"github github+repo github+repo github+repo","davanti":"GitHub","ok":true,"prova":"tocca-sezione","reparto":"github"}
+1551.0674 F 74
+1551.2027 F 119
+1551.4008 F 182
+1551.4878 F 54
+1551.5505 F 63
+1551.7005 F 150
+1551.8314 G fascia -1 riceve? accesa true spenta false rett (359.8500000000001, 119.16666666666666, 38.0, 105.18465914023201) dito (220.66665649414062, 100.0) dentro false foglio false stato 0
+1551.8317 G fascia 1 riceve? accesa false spenta false rett (0.0, 0.0, 0.0, 0.0) dito (220.66665649414062, 100.0) dentro false foglio false stato 0
+1551.8107 T giu 220.7 100.0 arrivato 1551.8356
+1551.8774 T su 220.7 100.0 arrivato 1551.9021
+1551.9021 M 0
+1551.9050 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx220.67 dt1 ds0 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezGitHub n1 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,0
+1552.0556 F 105
+1552.1350 F 79
+1552.2313 F 96
+1552.4441 F 65
+1552.6918 F 74
+1552.8174 F 65
+1552.9203 F 53
+1552.9846 F 64
+1553.1840 F 99
+1553.2690 E {"arrivato":true,"chieste":0,"davanti":"GitHub","detti":0,"dove":"209,83 22×34","fermo":104,"foglio":"","fuori":false,"nuove":3,"ok":true,"prova":"tocca","rumori":1,"sez":"github","tasto":"Workshop","tipo":9,"tolte":2}
+1553.3221 F 51
+1553.4840 F 133
+1553.6200 G fascia -1 riceve? accesa true spenta false rett (359.8500000000001, 119.16666666666666, 38.0, 105.18465914023201) dito (242.66665649414062, 100.0) dentro false foglio false stato 0
+1553.6203 G fascia 1 riceve? accesa false spenta false rett (0.0, 0.0, 0.0, 0.0) dito (242.66665649414062, 100.0) dentro false foglio false stato 0
+1553.6031 T giu 242.7 100.0 arrivato 1553.6214
+1553.6697 T su 242.7 100.0 arrivato 1553.6852
+1553.6853 M 0
+1553.6865 P dock1
+1553.6883 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezGitHub n1 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,0
+1553.8676 F 116
+1554.2855 F 83
+1554.7339 F 65
+1554.9672 F 132
+1555.0198 E {"arrivato":true,"chieste":0,"davanti":"GitHub","detti":0,"dove":"231,83 22×34","fermo":116,"foglio":"","fuori":false,"nuove":2,"ok":true,"prova":"tocca","rumori":0,"sez":"github","tasto":"Obiettivi","tipo":9,"tolte":3}
