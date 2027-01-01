@@ -1,40 +1,40 @@
-1327.1954 E {"arrivato":true,"chieste":0,"davanti":"Bea","detti":0,"dove":"11,196 370×68","fermo":230,"foglio":"PresentationHostingController<AnyV","fuori":false,"nuove":12,"ok":true,"prova":"tocca","rumori":0,"sez":"bea","tasto":"Collega il contatto di Bea","tipo":9,"tolte":183}
-1327.3339 F 148
-1327.3339 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezBea n1 accBea navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa104,0
-1327.5198 F 168
-1327.5198 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 acc navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa104,230
-1327.5705 F 51
-1328.1115 F 227
-1328.1114 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezBea n1 accBea navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa104,230
-1328.1839 F 72
-1328.3343 F 150
-1328.3672 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezBea n1 accBea navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa104,0
-1328.4851 F 51
-1328.5871 F 102
-1328.6340 F 47
-1328.7692 F 100
-1328.8544 F 85
-1328.9758 F 90
-1329.3023 F 50
-1330.0518 F 49
-1330.1902 F 55
-1330.3471 F 63
-1330.5615 F 52
-1330.7931 F 208
-1331.2172 F 179
-1331.4005 F 148
-1331.8452 G fascia -1 riceve? accesa true spenta false rett (360.0, 119.16666666666666, 38.0, 104.93309132177578) dito (196.66665649414062, 341.0) dentro false foglio false stato 0
-1331.8456 G fascia 1 riceve? accesa false spenta false rett (0.0, 0.0, 0.0, 0.0) dito (196.66665649414062, 341.0) dentro false foglio false stato 0
-1331.7993 T giu 196.7 341.0 arrivato 1331.8468
-1331.8505 F 64
-1331.8660 T su 196.7 341.0 arrivato 1331.8765
-1331.8765 M 0
-1331.8798 P tick
-1332.1552 F 305
-1332.1552 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 acc navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa104,230
-1332.2442 F 60
-1332.3674 F 123
-1332.4840 F 50
-1333.0037 F 81
-1333.1339 F 115
-1333.2537 E {"arrivato":true,"chieste":1,"davanti":"-","detti":2,"dove":"11,319 370×44","fermo":304,"foglio":"","fuori":false,"nuove":42,"ok":true,"prova":"tocca","rumori":1,"sez":"bea","tasto":"Cosa le scrivo adesso?","tipo":9,"tolte":97}
+1390.0173 F 165
+1390.1587 G fascia -1 riceve? accesa true spenta false rett (360.0, 119.16666666666666, 38.0, 104.93309132177578) dito (196.66665649414062, 473.0) dentro false foglio false stato 0
+1390.1591 G fascia 1 riceve? accesa false spenta false rett (0.0, 0.0, 0.0, 0.0) dito (196.66665649414062, 473.0) dentro false foglio false stato 0
+1390.1444 T giu 196.7 473.0 arrivato 1390.1639
+1390.2110 T su 196.7 473.0 arrivato 1390.2180
+1390.2181 M 0
+1390.2199 P tick
+1390.2203 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezBea n1 acc navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa104,0
+1390.3787 F 158
+1390.3787 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 acc navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa104,230
+1390.6173 F 239
+1391.3746 F 72
+1391.4839 F 109
+1391.5889 E {"arrivato":true,"chieste":1,"davanti":"-","detti":2,"dove":"11,451 370×44","fermo":238,"foglio":"","fuori":false,"nuove":50,"ok":true,"prova":"tocca","rumori":1,"sez":"bea","tasto":"Come le sto vicino oggi?","tipo":9,"tolte":96}
+1391.6602 F 70
+1391.7173 F 57
+1395.9005 F 98
+1396.3188 F 52
+1396.4343 F 115
+1396.4343 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezBea n1 accBea navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa104,230
+1396.6515 F 217
+1396.7839 F 132
+1396.9793 F 95
+1397.0505 F 71
+1397.1611 F 77
+1397.2582 F 97
+1397.2582 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezBea n1 accBea navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa104,0
+1397.4010 F 143
+1397.6592 F 49
+1397.8840 F 61
+1397.9522 F 50
+1398.0102 F 58
+1398.1197 F 109
+1398.5357 F 46
+1398.6220 F 55
+1398.7338 F 45
+1398.8776 F 68
+1399.3406 F 396
+1399.6673 F 266
+1399.6673 B 301 libswiftCore.dylib`_ZL8getCacheRKN5swift27TargetTypeContextDescriptorINS_9InProcessEEE < libswiftCore.dylib`_ZL25_swift_getGenericMetadataN5swift15MetadataRequestEPKPKvPKNS_27TargetTypeContextDescriptorINS_9InProcessEEE < libswiftCore.dylib`_ZL25_swift_getGenericMetadataN5swift15MetadataRequestEPKPKvPKNS_27TargetTypeContextDescriptorINS_9InProcessEEE < SwiftUICore`__swift_instantiateGenericMetadata < SwiftUICore`$s7SwiftUI5StateV12wrappedValueACyxGx_tcfC < SwiftUI`$s7SwiftUI14_UIHostingViewC08makeRootD0AA15ModifiedContentVyAFyxAA21EditModeScopeModifierVGAA014HitTestBindingL0VGyF < SwiftUI`$s7SwiftUI14_UIHostingViewC010updateRootD0yyF < SwiftUICore`$s7SwiftUI16ViewRendererHostPAAE11updateGraphyyFyyXEfU_ < SwiftUICore`$s7SwiftUI16ViewRendererHostPAAE11updateGraphyyF < SwiftUICore`$s7SwiftUI16ViewRendererHostPAAE06updateC5Graph4bodyqd__qd__AA0cG0CXE_tlF < SwiftUICore`$s7SwiftUI17ViewGraphDelegatePAAE06updateD04bodyqd__qd__AA0D4HostCXE_tlF < SwiftUICore`$s7SwiftUI9GraphHostC19instantiateIfNeededyyF < SwiftUICore`$s7SwiftUI9GraphHostC14runTransaction_2do2idyAA0F0VSg_yyXEs6UInt32VSgtF03$s7a3UI9cD97C17flushTransactionsyyFyycAA16AsyncTransaction33_F9F204BD2F8DB167A76F17F3FB1B3335LLVYbcfu_yycfu0_AA0pF001_rstuvwxyZ5B3335LLVTf1ncnn_nTf4nnng_nTm < SwiftUICore`$s7SwiftUI9GraphHostC17flushTransactionsyyF < SwiftUICore`$s7SwiftUI16ViewRendererHostPAAE6render8interval17updateDisplayList15targetTimestampySd_SbAA4TimeVSgtFyyXEfU_ < SwiftUICore`$s7SwiftUI16ViewRendererHostPAAE6render8interval17updateDisplayList15targetTimestampySd_SbAA4TimeVSgtF < SwiftUI`$s7SwiftUI17UIHostingViewBaseC14layoutSubviewsyyF < SwiftUI`$s7SwiftUI14_UIHostingViewC14layoutSubviewsyyF < SwiftUI`$s7SwiftUI14_UIHostingViewC14layoutSubviewsyyFTo < UIKitCore`-[UIView(CALayerDelegate) layoutSublayersOfLayer:] < QuartzCore`_ZN2CA5Layer16layout_if_neededEPNS_11TransactionE < QuartzCore`_ZN2CA5Layer28layout_and_display_if_neededEPNS_11TransactionE < QuartzCore`_ZN2CA7Context18commit_transactionEPNS_11TransactionEdPd < QuartzCore`_ZN2CA11Transaction6commitEv < QuartzCore`_ZN2CA11Transaction25flush_as_runloop_observerEb < UIKitCore`_UIApplicationFlushCATransaction < UIKitCore`__setupUpdateSequence_block_invoke_2 < UIKitCore`_UIUpdateSequenceRun < UIKitCore`schedulerStepScheduledMainSection < UIKitCore`runloopSourceCallback < CoreFoundation`__CFRUNLOOP_IS_CALLING_OUT_TO_A_SOURCE0_PERFORM_FUNCTION__ < CoreFoundation`__CFRunLoopDoSource0 < CoreFoundation`__CFRunLoopDoSources0 < CoreFoundation`__CFRunLoopRun < CoreFoundation`CFRunLoopRunSpecific < GraphicsServices`GSEventRunModal < UIKitCore`-[UIApplication _run] < UIKitCore`UIApplicationMain < SwiftUI`$s7SwiftUI17KitRendererCommon33_ACC2C5639A7D76F611E170E831FCA491LLys5NeverOyXlXpFAESpySpys4Int8VGSgGXEfU_ < SwiftUI`$s7SwiftUI6runAppys5NeverOxAA0D0RzlF < SwiftUI`$s7SwiftUI3AppPAAE4mainyyFZ < Untitled Project.debug.dylib`$s16Untitled_Project9JarvisAppV5$mainyyFZ < Untitled Project.debug.dylib`__debug_main_executable_dylib_entry_point < 0x1028c93d4 < 0x10299eb98
