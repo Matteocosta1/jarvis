@@ -1,40 +1,40 @@
-2233.3069 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 acc navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa104,230
-2233.4047 F 98
-2233.8009 F 116
-2233.9672 F 166
-2233.9672 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezInterprete n1 accInterprete navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa104,230
-2234.0877 F 121
-2234.1437 F 56
-2234.2022 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezInterprete n1 accInterprete navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa104,0
-2234.3122 F 78
-2234.3672 F 55
-2234.4843 F 83
-2234.6632 F 179
-2234.7672 F 104
-2236.5074 F 71
-2236.5839 F 76
-2236.9220 F 66
-2237.3860 F 150
-2237.5104 F 93
-2237.6140 R dita mai arrivate (5)
-2238.9042 G fascia -1 riceve? accesa true spenta false rett (360.0, 119.16666666666666, 38.0, 104.93309132177578) dito (196.66665649414062, 542.0) dentro false foglio false stato 0
-2238.9044 G fascia 1 riceve? accesa false spenta false rett (0.0, 0.0, 0.0, 0.0) dito (196.66665649414062, 542.0) dentro false foglio false stato 0
-2238.8747 T giu 196.7 542.0 arrivato 2238.9091
-2238.9414 T su 196.7 542.0 arrivato 2238.9516
-2238.9517 M 0
-2238.9525 P tick
-2238.9572 F 45
-2239.1450 F 188
-2239.2513 F 67
-2239.9451 G fascia -1 riceve? accesa true spenta false rett (360.0, 119.16666666666666, 38.0, 104.93309132177578) dito (282.0, 480.0) dentro false foglio false stato 0
-2239.9452 G fascia 1 riceve? accesa false spenta false rett (0.0, 0.0, 0.0, 0.0) dito (282.0, 480.0) dentro false foglio false stato 0
-2239.9025 T giu 282.0 480.0 arrivato 2239.9476
-2239.9512 F 49
-2239.9691 T su 282.0 480.0 arrivato 2239.9853
-2239.9854 M 0
-2240.2296 F 61
-2240.5549 F 54
-2240.8699 F 51
-2241.0581 F 73
-2241.1673 F 82
-2241.2684 E {"arrivato":true,"chieste":0,"davanti":"Interprete","detti":0,"dove":"200,460 163×39","fermo":187,"foglio":"","fuori":false,"nuove":15,"ok":true,"prova":"tocca","rumori":1,"sez":"interprete","tasto":"🇪🇸 Spagnolo","tipo":9,"tolte":22}
+2331.2672 F 63
+2331.3761 F 109
+2331.5537 F 178
+2331.7297 F 176
+2331.7296 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezShazam n1 accShazam navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa104,230
+2331.9079 F 178
+2331.9505 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezShazam n1 accShazam navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa104,0
+2332.0677 F 96
+2332.1147 F 47
+2332.2208 F 69
+2332.2710 F 50
+2332.5136 F 206
+2332.6506 F 137
+2332.7299 F 79
+2332.9224 F 87
+2332.9919 F 70
+2333.1172 F 47
+2333.1929 F 46
+2333.5072 F 45
+2333.7031 F 50
+2333.8116 F 67
+2333.9173 F 67
+2333.9910 F 53
+2334.0681 F 47
+2334.1682 F 66
+2334.3614 F 193
+2334.3614 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 acc navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa104,230
+2334.5253 F 54
+2334.6231 F 61
+2335.0173 F 115
+2335.1279 F 111
+2335.2568 F 129
+2335.5025 F 246
+2335.9882 F 237
+2335.9881 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezWiretap n1 accWiretap navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa104,230
+2336.0506 F 62
+2336.1712 F 70
+2336.4375 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezWiretap n1 accWiretap navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa104,0
+2336.6506 F 65
+2336.7173 F 67
