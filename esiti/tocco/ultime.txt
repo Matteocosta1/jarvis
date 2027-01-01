@@ -1,0 +1,40 @@
+1576.2507 F 50
+1576.3506 F 100
+1576.5418 F 158
+1576.6005 F 59
+1577.0427 E {"chi":"_UIHostingView<ModifiedContent<LazyView<","colDito":false,"dove":"222,99 19×19","giro":0,"occupato":false,"ok":true,"presi":"","prova":"reattorino","tastiera":true}
+1577.0842 G fascia -1 riceve? accesa true spenta false rett (359.8500000000001, 119.16666666666666, 38.0, 105.18465914023201) dito (196.66666666666666, 329.0) dentro false foglio false stato 0
+1577.0843 G fascia 1 riceve? accesa true spenta false rett (0.0, 385.0, 64.0, 230.0) dito (196.66666666666666, 329.0) dentro false foglio false stato 0
+1577.0561 T giu 196.7 329.0 arrivato 1577.0852
+1577.0863 S lib1 dita1 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
+1577.1228 T su 196.7 329.0 arrivato 1577.1344
+1577.1344 M 0
+1577.1347 P reattore
+1577.1351 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
+1577.8532 E {"chi":"_UIHostingView<ModifiedContent<LazyView<","colDito":false,"dove":"196,329","giro":0,"occupato":false,"ok":true,"presi":"reattore","prova":"reattorone","tastiera":false}
+1578.6368 F 70
+1578.9979 F 361
+1578.9977 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 navnormale bor0.00 P0.00 riv0.00 ks1 si0 fa106,230
+1579.0642 F 66
+1579.0642 B 338 CoreFoundation`-[__NSCFString length] < CoreFoundation`comparisonUsingOrderingForStringKeys < libsystem_c.dylib`bsearch < CoreFoundation`-[NSConstantDictionary objectForKey:] < UIKitCore`UIKeyboardShowsTransliterationCandidatesForInputMode < UIKitCore`UIKeyboardShowsTransliterationCandidatesForCurrentInputMode < UIKitCore`+[UIPredictionViewController _currentInputModeShowsMultiscriptOrTransliterationCandidates] < UIKitCore`-[UIPredictionViewController _isVisibleForAutocorrectionType:] < UIKitCore`-[UIPredictionViewController isVisibleForInputDelegate:inputViews:] < UIKitCore`-[UIKeyboardImpl isPredictionViewControllerVisible] < UIKitCore`-[_UIKeyboardStateManager isPredictionViewControllerVisible] < UIKitCore`-[_UIKeyboardStateManager refreshKeyboardStateUpdatingSecureCandidateRenderTraits:] < UIKitCore`-[_UIKeyboardStateManager generateAutocorrectionsWithGenerationContext:completionHandler:] < UIKitCore`-[_UIKeyboardStateManager generateAutocorrectionWithGenerationContext:executionContext:] < UIKitCore`-[UIKeyboardAutocorrectionController requestAutocorrectionWithExecutionContext:] < UIKitCore`__73-[UIKeyboardAutocorrectionController _addCandidateGenerationDeferredTask]_block_invoke_3 < UIKitCore`-[UIKeyboardTaskEntry execute:] < UIKitCore`-[UIKeyboardTaskQueue continueExecutionOnMainThread] < UIKitCore`-[UIKeyboardTaskQueue continueExecutionOnMainThread] < Foundation`__NSThreadPerformPerform < CoreFoundation`__CFRUNLOOP_IS_CALLING_OUT_TO_A_SOURCE0_PERFORM_FUNCTION__ < CoreFoundation`__CFRunLoopDoSource0 < CoreFoundation`__CFRunLoopDoSources0 < CoreFoundation`__CFRunLoopRun < CoreFoundation`_CFRunLoopRunSpecificWithOptions < GraphicsServices`GSEventRunModal < UIKitCore`UIApplicationMain < SwiftUI`$s7SwiftUI17KitRendererCommon33_ACC2C5639A7D76F611E170E831FCA491LLys5NeverOyXlXpFAESpySpys4Int8VGSgGXEfU_ < SwiftUI`$s7SwiftUI6runAppys5NeverOxAA0D0RzlF < SwiftUI`$s7SwiftUI3AppPAAE4mainyyFZ < Untitled Project.debug.dylib`$s16Untitled_Project9JarvisAppV5$mainyyFZ < Untitled Project.debug.dylib`__debug_main_executable_dylib_entry_point < dyld`dyld-internal < 0x1025dde80
+1579.1194 F 55
+1579.1840 F 65
+1579.3172 F 133
+1579.4182 F 101
+1579.4839 F 66
+1579.8467 F 80
+1579.9071 G fascia -1 riceve? accesa true spenta false rett (362.85, 118.16666666666666, 38.0, 106.18465914023201) dito (215.66666666666666, 99.0) dentro false foglio false stato 0
+1579.9072 G fascia 1 riceve? accesa true spenta false rett (0.0, 270.0, 64.0, 230.0) dito (215.66666666666666, 99.0) dentro false foglio false stato 0
+1579.8773 T giu 215.7 99.0 arrivato 1579.9076
+1579.9174 F 49
+1579.9440 T su 215.7 99.0 arrivato 1579.9510
+1579.9511 M 0
+1580.1198 F 168
+1580.1198 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
+1580.2340 F 67
+1580.2839 F 50
+1580.3672 F 83
+1580.4172 F 50
+1580.4839 F 67
+1580.6172 F 133
+1581.0888 E {"chi":"_UIHostingView<ModifiedContent<LazyView<","colDito":false,"dove":"215,99 19×19","giro":1,"occupato":false,"ok":true,"presi":"","prova":"reattorino","tastiera":true}
