@@ -162,3 +162,14 @@
 2229.4358 I volo Sentinella chiusa 1.1: davanti Sentinella
 2233.5881 E {"accese":"","attesa":1.1000000000000001,"davanti":"-","microfono":false,"modo":"chiusa","ok":true,"prova":"volo","sentinella":false,"sez":"Sentinella"}
 2237.8122 I volo Sentinella sua 1.1: davanti Sentinella
+2241.9469 E {"accese":"Meteo","attesa":1.1000000000000001,"davanti":"Meteo","microfono":false,"modo":"sua","ok":true,"prova":"volo","sentinella":false,"sez":"Sentinella"}
+2246.1355 I volo Sentinella dietro 1.6: davanti Sentinella
+2250.7889 E {"accese":"Meteo","attesa":1.6000000000000001,"davanti":"Meteo","microfono":false,"modo":"dietro","ok":true,"prova":"volo","sentinella":false,"sez":"Sentinella"}
+2254.9364 I volo Sentinella chiusa 1.6: davanti Sentinella
+2259.5844 E {"accese":"","attesa":1.6000000000000001,"davanti":"-","microfono":false,"modo":"chiusa","ok":true,"prova":"volo","sentinella":false,"sez":"Sentinella"}
+2263.7339 I volo Sentinella sua 1.6: davanti Sentinella
+2268.3882 E {"accese":"Meteo","attesa":1.6000000000000001,"davanti":"Meteo","microfono":false,"modo":"sua","ok":true,"prova":"volo","sentinella":false,"sez":"Sentinella"}
+2270.2473 I finita volo in 662.8 s, fotogrammi 32833
+2270.2476 I prova detta
+2293.6708 E {"accesa":true,"attesa":2.5,"davanti":"Meteo","foglio":false,"modo":"dietro","ok":true,"prova":"detta","resta":false,"sez":"app"}
+2300.6628 E {"accesa":true,"attesa":0.050000000000000003,"davanti":"Meteo","foglio":false,"modo":"dietro","ok":true,"prova":"detta","resta":false,"sez":"app"}
