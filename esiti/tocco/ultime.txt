@@ -1,40 +1,40 @@
-449.4936 T su 160.0 454.0 arrivato 449.5107
-449.5108 M 27
-449.5115 P tick
-449.5505 F 63
-449.9506 F 46
-450.0672 F 50
-450.5188 F 68
-450.6172 F 98
-450.6725 E {"aperto":false,"chiesto":true,"come":"lungo","ok":true,"passi":24,"più a sinistra":-99,"prova":"ws-swipe","torna":16}
-451.0510 E {"frase":"a che punto è Magazzino","ms":3,"ok":true,"prova":"ws-voce","risposta":"Magazzino è pronta, Sir: 11 prove su 11."}
-451.2947 F 74
-451.3838 F 89
-451.4709 G fascia -1 riceve? accesa true spenta false rett (359.8500000000001, 119.16666666666666, 38.0, 105.18465914023201) dito (330.0, 454.0) dentro false foglio false stato 0
-451.4710 G fascia 1 riceve? accesa false spenta false rett (0.0, 0.0, 0.0, 0.0) dito (330.0, 454.0) dentro false foglio false stato 0
-451.4527 T giu 330.0 454.0 arrivato 451.4720
-451.6527 T su 130.0 454.0 arrivato 451.6681
-451.6683 M 8
-451.6687 P tick
-451.8672 F 47
-452.1339 F 50
-452.3172 F 50
-452.6574 F 57
-452.7672 F 100
-452.7951 E {"aperto":false,"chiesto":true,"come":"svelto","ok":true,"passi":8,"più a sinistra":-107,"prova":"ws-swipe","torna":16}
-452.7979 E {"frase":"a che punto è Magazzino","ms":2,"ok":true,"prova":"ws-voce","risposta":"Magazzino è pronta, Sir: 11 prove su 11."}
-453.0198 F 68
-453.1172 F 97
-453.2056 G fascia -1 riceve? accesa true spenta false rett (359.8500000000001, 119.16666666666666, 38.0, 105.18465914023201) dito (330.0, 454.0) dentro false foglio false stato 0
-453.2057 G fascia 1 riceve? accesa false spenta false rett (0.0, 0.0, 0.0, 0.0) dito (330.0, 454.0) dentro false foglio false stato 0
-453.1997 T giu 330.0 454.0 arrivato 453.2064
-453.6192 F 46
-454.7497 T su 180.0 454.0 arrivato 454.7680
-454.7681 M 76
-454.7686 P tick
-455.3340 F 50
-455.5007 F 67
-455.7860 F 68
-455.8838 F 98
-455.9352 E {"aperto":false,"chiesto":true,"come":"piano","ok":true,"passi":66,"più a sinistra":-94,"prova":"ws-swipe","torna":16}
-455.9387 E {"frase":"a che punto è Magazzino","ms":2,"ok":true,"prova":"ws-voce","risposta":"Magazzino è pronta, Sir: 11 prove su 11."}
+506.7873 T giu 200.0 724.0 arrivato 506.8030
+507.2206 T su 200.0 574.0 arrivato 507.2342
+507.2342 M 24
+509.2802 E {"come":"chat in su","da":"200,724","fatti":372,"ok":true,"pan":"0 1 2","prima":453,"prova":"ws-colpo","velocità":500}
+509.4521 G fascia -1 riceve? accesa true spenta false rett (360.0, 119.16666666666666, 38.0, 105.18465914023201) dito (200.0, 671.6666564941406) dentro false foglio false stato 0
+509.4522 G fascia 1 riceve? accesa true spenta false rett (0.0, 385.0, 64.0, 230.0) dito (200.0, 671.6666564941406) dentro false foglio false stato 0
+509.4470 T giu 200.0 671.7 arrivato 509.4527
+509.7304 T su 200.0 821.7 arrivato 509.7343
+509.7344 M 12
+511.1665 E {"come":"chat in giù","da":"200,671","fatti":-453,"ok":true,"pan":"0 1 2","prima":453,"prova":"ws-colpo","velocità":800}
+511.3521 G fascia -1 riceve? accesa true spenta false rett (360.0, 119.16666666666666, 38.0, 105.18465914023201) dito (200.0, 724.0) dentro false foglio false stato 0
+511.3521 G fascia 1 riceve? accesa true spenta false rett (0.0, 385.0, 64.0, 230.0) dito (200.0, 724.0) dentro false foglio false stato 0
+511.3349 T giu 200.0 724.0 arrivato 511.3526
+511.6182 T su 200.0 574.0 arrivato 511.6342
+511.6343 M 15
+513.0795 E {"come":"chat in su","da":"200,724","fatti":453,"ok":true,"pan":"0 1 2","prima":453,"prova":"ws-colpo","velocità":800}
+513.2519 G fascia -1 riceve? accesa true spenta false rett (360.0, 119.16666666666666, 38.0, 105.18465914023201) dito (200.0, 671.6666564941406) dentro false foglio false stato 0
+513.2520 G fascia 1 riceve? accesa true spenta false rett (0.0, 385.0, 64.0, 230.0) dito (200.0, 671.6666564941406) dentro false foglio false stato 0
+513.2470 T giu 200.0 671.7 arrivato 513.2524
+513.5303 T su 200.0 821.7 arrivato 513.5511
+513.5512 M 12
+515.4694 E {"come":"chat in giù","da":"200,671","fatti":-301,"ok":true,"pan":"0 1 2","prima":453,"prova":"ws-colpo","velocità":800}
+515.6517 G fascia -1 riceve? accesa true spenta false rett (360.0, 119.16666666666666, 38.0, 105.18465914023201) dito (200.0, 724.0) dentro false foglio false stato 0
+515.6518 G fascia 1 riceve? accesa true spenta false rett (0.0, 385.0, 64.0, 230.0) dito (200.0, 724.0) dentro false foglio false stato 0
+515.6358 T giu 200.0 724.0 arrivato 515.6521
+515.9189 T su 200.0 574.0 arrivato 515.9343
+515.9343 M 15
+517.3713 E {"come":"chat in su","da":"200,724","fatti":453,"ok":true,"pan":"0 1 2","prima":453,"prova":"ws-colpo","velocità":800}
+517.5521 G fascia -1 riceve? accesa true spenta false rett (360.0, 119.16666666666666, 38.0, 105.18465914023201) dito (200.0, 671.6666564941406) dentro false foglio false stato 0
+517.5522 G fascia 1 riceve? accesa true spenta false rett (0.0, 385.0, 64.0, 230.0) dito (200.0, 671.6666564941406) dentro false foglio false stato 0
+517.5391 T giu 200.0 671.7 arrivato 517.5526
+517.7224 T su 200.0 821.7 arrivato 517.7344
+517.7344 M 9
+518.8416 E {"come":"chat in giù","da":"200,671","fatti":-453,"ok":true,"pan":"0 1 2","prima":453,"prova":"ws-colpo","velocità":1200}
+519.0187 G fascia -1 riceve? accesa true spenta false rett (360.0, 119.16666666666666, 38.0, 105.18465914023201) dito (200.0, 724.0) dentro false foglio false stato 0
+519.0188 G fascia 1 riceve? accesa true spenta false rett (0.0, 385.0, 64.0, 230.0) dito (200.0, 724.0) dentro false foglio false stato 0
+519.0051 T giu 200.0 724.0 arrivato 519.0192
+519.1884 T su 200.0 574.0 arrivato 519.2008
+519.2009 M 9
+520.3085 E {"come":"chat in su","da":"200,724","fatti":453,"ok":true,"pan":"0 1 2","prima":453,"prova":"ws-colpo","velocità":1200}

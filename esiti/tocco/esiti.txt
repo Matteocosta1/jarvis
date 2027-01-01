@@ -53,3 +53,35 @@
 452.7979 E {"frase":"a che punto è Magazzino","ms":2,"ok":true,"prova":"ws-voce","risposta":"Magazzino è pronta, Sir: 11 prove su 11."}
 455.9352 E {"aperto":false,"chiesto":true,"come":"piano","ok":true,"passi":66,"più a sinistra":-94,"prova":"ws-swipe","torna":16}
 455.9387 E {"frase":"a che punto è Magazzino","ms":2,"ok":true,"prova":"ws-voce","risposta":"Magazzino è pronta, Sir: 11 prove su 11."}
+458.0583 E {"aperto":false,"chiesto":true,"come":"un po' storto","ok":true,"passi":19,"più a sinistra":-99,"prova":"ws-swipe","torna":16}
+458.0611 E {"frase":"a che punto è Magazzino","ms":2,"ok":true,"prova":"ws-voce","risposta":"Magazzino è pronta, Sir: 11 prove su 11."}
+460.1454 E {"aperto":false,"chiesto":true,"come":"in diagonale","ok":true,"passi":0,"più a sinistra":0,"prova":"ws-swipe","torna":16}
+460.1490 E {"frase":"a che punto è Magazzino","ms":3,"ok":true,"prova":"ws-voce","risposta":"Magazzino è pronta, Sir: 11 prove su 11."}
+462.1503 E {"aperto":false,"chiesto":false,"come":"a destra","ok":true,"passi":0,"più a sinistra":0,"prova":"ws-swipe","torna":16}
+462.1536 E {"frase":"a che punto è Magazzino","ms":2,"ok":true,"prova":"ws-voce","risposta":"Magazzino è pronta, Sir: 11 prove su 11."}
+464.2384 E {"aperto":false,"chiesto":true,"come":"un'altra riga","ok":true,"passi":25,"più a sinistra":-99,"prova":"ws-swipe","torna":16}
+465.5515 E {"dove":"82,259 77×18","ferma-ms":254,"ok":true,"prova":"ws-tocco","tasto":"Magazzino"}
+465.5530 E {"ok":true,"prova":"ws-tocco-riga"}
+468.7010 E {"dove":"305,59 76×44","ferma-ms":66,"ok":true,"prova":"ws-tocco","tasto":"Torna al Workshop"}
+469.5690 E {"frase":"a che punto è Magazzino","ms":10,"ok":true,"prova":"ws-voce","risposta":"Magazzino è pronta, Sir: 11 prove su 11."}
+471.6664 E {"aperto":false,"chiesto":true,"come":"dopo il tocco","ok":true,"passi":7,"più a sinistra":-99,"prova":"ws-swipe","torna":16}
+471.8456 E {"ok":true,"prova":"ws-conferma"}
+476.0071 E {"dove":"82,646 45×18","ferma-ms":88,"ok":true,"prova":"ws-tocco","tasto":"Acqua"}
+477.6710 E {"chi":"Acqua","dove":"139","ok":true,"pagina":448,"prova":"ws-auto-vista"}
+482.2896 E {"dove":"82,722 46×18","ferma-ms":50,"ok":true,"prova":"ws-tocco","tasto":"Denim"}
+483.6819 E {"chi":"Denim","dove":"139","ok":true,"pagina":448,"prova":"ws-auto-vista"}
+487.4423 E {"davanti":"Obiettivi","ok":true,"prova":"ws-obiettivi"}
+490.4482 E {"dove":"40,565 313×38","ferma-ms":1470,"ok":false,"prova":"ws-tocco","tasto":"Cosa cerco"}
+493.2424 E {"ok":true,"prova":"ws-obi-tastiera","sotto":253,"tastiera":516,"tasto":"Crea"}
+493.2435 E {"ok":true,"prova":"ws-obi-tastiera","sotto":253,"tastiera":516,"tasto":"Detta"}
+498.9570 E {"dove":"(7.0, 637.6666666666666, 379.0, 110.33333333333337)","lunga":1017,"ok":true,"prova":"ws-chat-c'è"}
+501.6343 E {"come":"chat in giù","da":"200,671","fatti":-372,"ok":true,"pan":"0 1 2","prima":453,"prova":"ws-colpo","velocità":500}
+503.9778 E {"come":"chat in su","da":"200,724","fatti":248,"ok":true,"pan":"0 1 2","prima":453,"prova":"ws-colpo","velocità":500}
+506.6242 E {"come":"chat in giù","da":"200,671","fatti":-372,"ok":true,"pan":"0 1 2","prima":453,"prova":"ws-colpo","velocità":500}
+509.2802 E {"come":"chat in su","da":"200,724","fatti":372,"ok":true,"pan":"0 1 2","prima":453,"prova":"ws-colpo","velocità":500}
+511.1665 E {"come":"chat in giù","da":"200,671","fatti":-453,"ok":true,"pan":"0 1 2","prima":453,"prova":"ws-colpo","velocità":800}
+513.0795 E {"come":"chat in su","da":"200,724","fatti":453,"ok":true,"pan":"0 1 2","prima":453,"prova":"ws-colpo","velocità":800}
+515.4694 E {"come":"chat in giù","da":"200,671","fatti":-301,"ok":true,"pan":"0 1 2","prima":453,"prova":"ws-colpo","velocità":800}
+517.3713 E {"come":"chat in su","da":"200,724","fatti":453,"ok":true,"pan":"0 1 2","prima":453,"prova":"ws-colpo","velocità":800}
+518.8416 E {"come":"chat in giù","da":"200,671","fatti":-453,"ok":true,"pan":"0 1 2","prima":453,"prova":"ws-colpo","velocità":1200}
+520.3085 E {"come":"chat in su","da":"200,724","fatti":453,"ok":true,"pan":"0 1 2","prima":453,"prova":"ws-colpo","velocità":1200}
