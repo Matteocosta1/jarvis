@@ -1,40 +1,40 @@
-959.2175 F 50
-959.2175 S lib0 dita0 prem-1 att1 v0.01 m0.00 fu1 pr0.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezCosti n1 accCosti navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
-959.2673 F 50
-959.3231 F 56
-959.3231 S lib0 dita0 prem-1 att1 v0.00 m0.00 fu1 pr0.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezCosti n1 accCosti navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
-959.3639 T su 254.0 288.7 arrivato 959.4103
-959.4103 M 10
-959.4109 F 88
-959.4109 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezCosti n1 accCosti navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
-959.4673 F 56
-959.5505 F 83
-959.6217 F 71
-959.6217 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezCosti n1 accCosti navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,0
-959.7222 F 100
-959.7838 F 62
-959.8672 F 67
-959.9339 F 50
-960.0505 F 46
-960.1173 F 50
-960.2339 F 46
-960.3006 F 48
-960.3231 G fascia -1 riceve? accesa true spenta false rett (359.8500000000001, 119.16666666666666, 38.0, 105.18465914023201) dito (145.0, 620.0) dentro false foglio false stato 0
-960.3233 G fascia 1 riceve? accesa false spenta false rett (0.0, 0.0, 0.0, 0.0) dito (145.0, 620.0) dentro false foglio false stato 0
-960.3033 T giu 145.0 620.0 arrivato 960.3238
-960.4533 T su 145.0 300.0 arrivato 960.4842
-960.4843 M 6
-960.5673 F 58
-960.6839 F 47
-960.7506 F 49
-960.8672 F 49
-960.9840 F 45
-961.1672 F 48
-961.2339 F 48
-961.3506 F 48
-961.4172 F 49
-961.6782 F 78
-961.6782 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezCosti n1 accCosti navaggancio bor0.00 P0.00 riv0.00 ks0 si0 fa105,0
-961.7339 F 56
-961.8672 F 104
-962.0380 F 137
+1018.3839 F 65
+1018.4172 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezArchivio n2 accArchivio navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,0
+1018.4839 F 67
+1018.5672 F 50
+1018.6631 F 96
+1018.7339 F 57
+1018.8841 F 80
+1018.9375 E {"attesa":"app","attiva":true,"chi":"app","con":"email","davanti":"Archivio","fermo":115,"frase":"apri i documenti","ok":true,"prova":"incrocio","resta":"Archivio","si":"","stato":""}
+1019.0506 F 139
+1019.0506 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 acc navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
+1019.1177 F 67
+1019.2006 F 83
+1019.2673 F 48
+1019.6339 F 46
+1020.2406 F 110
+1020.2405 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezSerata n1 accSerata navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
+1020.3006 F 49
+1020.4152 F 81
+1020.5362 F 51
+1020.6672 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezSerata n1 accSerata navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,0
+1020.9009 F 209
+1020.9506 F 50
+1021.0006 F 50
+1022.9249 F 106
+1023.1006 F 50
+1023.2672 F 50
+1023.4841 F 47
+1023.6006 F 71
+1023.6506 F 50
+1023.7489 E {"attesa":"app","attiva":true,"chi":"app","con":"serata","davanti":"Serata","fermo":106,"frase":"apri gli incassi","ok":true,"prova":"incrocio","resta":"Serata","si":"","stato":""}
+1023.8176 F 100
+1023.8176 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 acc navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
+1023.9874 F 123
+1024.0672 F 58
+1024.4505 F 47
+1024.5006 F 50
+1025.0133 F 62
+1025.0133 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezEmail n1 accEmail navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
+1025.0832 F 70
+1025.1505 F 50
