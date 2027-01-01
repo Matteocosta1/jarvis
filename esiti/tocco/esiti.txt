@@ -146,3 +146,19 @@
 2165.5549 I volo Profiler sua 1.6: davanti Profiler
 2170.1863 E {"accese":"Meteo","attesa":1.6000000000000001,"davanti":"Meteo","microfono":false,"modo":"sua","ok":true,"prova":"volo","sentinella":false,"sez":"Profiler"}
 2176.2093 I volo Sentinella dietro 0.1: davanti Sentinella
+2179.3880 E {"accese":"Meteo","attesa":0.10000000000000001,"davanti":"Meteo","microfono":false,"modo":"dietro","ok":true,"prova":"volo","sentinella":false,"sez":"Sentinella"}
+2183.5471 I volo Sentinella chiusa 0.1: davanti Sentinella
+2186.7079 E {"accese":"","attesa":0.10000000000000001,"davanti":"-","microfono":false,"modo":"chiusa","ok":true,"prova":"volo","sentinella":false,"sez":"Sentinella"}
+2190.8640 I volo Sentinella sua 0.1: davanti Sentinella
+2194.0274 E {"accese":"Meteo","attesa":0.10000000000000001,"davanti":"Meteo","microfono":false,"modo":"sua","ok":true,"prova":"volo","sentinella":false,"sez":"Sentinella"}
+2198.1919 I volo Sentinella dietro 0.5: davanti Sentinella
+2201.7482 E {"accese":"Meteo","attesa":0.5,"davanti":"Meteo","microfono":false,"modo":"dietro","ok":true,"prova":"volo","sentinella":false,"sez":"Sentinella"}
+2205.8589 I volo Sentinella chiusa 0.5: davanti Sentinella
+2209.4282 E {"accese":"","attesa":0.5,"davanti":"-","microfono":false,"modo":"chiusa","ok":true,"prova":"volo","sentinella":false,"sez":"Sentinella"}
+2213.5609 I volo Sentinella sua 0.5: davanti Sentinella
+2217.1082 E {"accese":"Meteo","attesa":0.5,"davanti":"Meteo","microfono":false,"modo":"sua","ok":true,"prova":"volo","sentinella":false,"sez":"Sentinella"}
+2221.2106 I volo Sentinella dietro 1.1: davanti Sentinella
+2225.3484 E {"accese":"Meteo","attesa":1.1000000000000001,"davanti":"Meteo","microfono":false,"modo":"dietro","ok":true,"prova":"volo","sentinella":false,"sez":"Sentinella"}
+2229.4358 I volo Sentinella chiusa 1.1: davanti Sentinella
+2233.5881 E {"accese":"","attesa":1.1000000000000001,"davanti":"-","microfono":false,"modo":"chiusa","ok":true,"prova":"volo","sentinella":false,"sez":"Sentinella"}
+2237.8122 I volo Sentinella sua 1.1: davanti Sentinella
