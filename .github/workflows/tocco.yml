@@ -826,7 +826,7 @@ jobs:
       - name: Raccoglie gli esiti
         if: always()
         run: |
-          cp /tmp/tocco/robot.log /tmp/tocco/foto-*.jpg /tmp/tocco/controllo-*.txt esiti/ 2>/dev/null || true
+          cp /tmp/tocco/robot.log /tmp/tocco/foto-*.jpg /tmp/tocco/controllo-*.txt /tmp/tocco/censimento-ws-impostazioni.json esiti/ 2>/dev/null || true
           if [ -f /tmp/tocco/spia.log ]; then grep -E "^[0-9.]+ (E|I|R|V) " /tmp/tocco/spia.log > esiti/esiti.txt || true; gzip -c /tmp/tocco/spia.log > esiti/spia.log.gz; fi
           for f in ~/Library/Logs/DiagnosticReports/*Untitled* ~/Library/Logs/DiagnosticReports/*JARVIS* ~/Library/Logs/DiagnosticReports/*arvis*; do [ -f "$f" ] && head -c 60000 "$f" > "esiti/crash-$(basename "$f").txt"; done || true
           ls -la esiti
