@@ -1,4 +1,7 @@
-total 8
-drwxr-xr-x   3 runner  wheel   96 Jan  1 16:29 .
-drwxrwxrwt  17 root    wheel  544 Jan  1 16:32 ..
--rw-r--r--   1 runner  wheel   27 Jan  1 16:29 prove.txt
+total 440
+drwxr-xr-x   6 runner  wheel     192 Jan  1 16:35 .
+drwxrwxrwt  17 root    wheel     544 Jan  1 16:32 ..
+-rw-r--r--   1 runner  wheel  190550 Jan  1 16:35 foto-inizio.jpg
+-rw-r--r--   1 runner  wheel      27 Jan  1 16:29 prove.txt
+-rw-r--r--   1 runner  wheel     610 Jan  1 16:35 robot.log
+-rw-r--r--   1 runner  wheel   22968 Jan  1 16:35 spia.log
