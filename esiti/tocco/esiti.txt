@@ -20,3 +20,21 @@
 1521.7538 E {"davanti":"Diario","ok":true,"ologramma":false,"prova":"olo","sezione":"diario"}
 1525.8368 E {"davanti":"Serata","ok":true,"ologramma":false,"prova":"olo","sezione":"serata"}
 1541.7827 E {"davanti":"Musica","gesti":"app","gira":"90:106 -120:-258 70:65","male":0,"ok":true,"pagina":false,"prova":"olo","quadro":[16,119,361,260],"resta":true,"scorre":"","sezione":"musica","tocchi":""}
+1561.8873 E {"davanti":"Telefono","gesti":"app","gira":"90:114 -120:-235 70:70","male":0,"ok":true,"pagina":true,"prova":"olo","quadro":[16,119,361,260],"resta":true,"scorre":"1900:249 700:247 2600:249","sezione":"telefono","tocchi":"0→0 0→0 0→0"}
+1578.4009 E {"davanti":"Workshop","gesti":"app","gira":"90:103 -120:-737 70:48","male":0,"ok":true,"pagina":true,"prova":"olo","quadro":[16,119,361,260],"resta":true,"scorre":"1900:250 700:219 2600:232","sezione":"app","tocchi":""}
+1579.1510 I finita olo in 228.3 s, fotogrammi 7581
+1579.1512 I prova filo
+1582.3191 E {"aperta":true,"come":"corto","dopo":3,"ok":true,"prima":3,"prova":"filo-sinistra","tab":[176,123.33333333333333,212,259]}
+1585.4802 E {"aperta":true,"come":"lungo","dopo":2,"ok":true,"prima":3,"prova":"filo-sinistra","tab":[176,123.33333333333333,212,259]}
+1588.3205 E {"aperta":true,"come":"svelto","dopo":2,"ok":true,"prima":3,"prova":"filo-sinistra","tab":[176,123.33333333333333,212,259]}
+1592.0923 E {"aperta":true,"come":"calmo","dopo":2,"ok":true,"prima":3,"prova":"filo-sinistra","tab":[176,123.33333333333333,212,259]}
+1595.6001 E {"aperta":true,"come":"in diagonale","dopo":3,"ok":true,"prima":3,"prova":"filo-sinistra","tab":[176,123.33333333333333,212,259]}
+1598.7844 E {"come":"corto","dopo":3,"era":[176,123.33333333333333,212,259],"ok":true,"prima":3,"prova":"filo-destra","torna":[176,123.33333333333333,212,259],"via":false}
+1602.9173 E {"come":"lungo","dopo":3,"era":[176,123.33333333333333,212,259],"ok":true,"prima":3,"prova":"filo-destra","torna":[176,123.33333333333333,212,259],"via":true}
+1606.8165 E {"come":"svelto","dopo":3,"era":[176,123.33333333333333,212,259],"ok":true,"prima":3,"prova":"filo-destra","torna":[176,123.33333333333333,212,259],"via":true}
+1611.7342 E {"come":"calmo","dopo":3,"era":[176,123.33333333333333,212,259],"ok":true,"prima":3,"prova":"filo-destra","torna":[176,123.33333333333333,212,259],"via":true}
+1614.8893 E {"come":"in diagonale","dopo":3,"era":[176,123.33333333333333,212,259],"ok":true,"prima":3,"prova":"filo-destra","torna":[176,123.33333333333333,212,259],"via":false}
+1618.7387 E {"davanti":"Spesa","ok":true,"prova":"filo-riga"}
+1620.0794 I finita filo in 40.9 s, fotogrammi 9157
+1620.0797 I prova workshop-scorri
+1620.1180 E {"ok":true,"prova":"ws-racconto","scene":9}
