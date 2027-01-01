@@ -1,16 +1,21 @@
-total 4960
-drwxr-xr-x  15 runner  wheel     480 Jan  1 01:57 .
+total 6768
+drwxr-xr-x  20 runner  wheel     640 Jan  1 01:58 .
 drwxrwxrwt  17 root    wheel     544 Jan  1 01:46 ..
+-rw-r--r--   1 runner  wheel     296 Jan  1 01:58 cmd-400.json
 -rw-r--r--   1 runner  wheel  189680 Jan  1 01:48 foto-inizio.jpg
 -rw-r--r--   1 runner  wheel  265863 Jan  1 01:50 foto-olo-app-cuore.jpg
 -rw-r--r--   1 runner  wheel  251499 Jan  1 01:48 foto-olo-app-email.jpg
 -rw-r--r--   1 runner  wheel  266090 Jan  1 01:54 foto-olo-ios-cuore.jpg
 -rw-r--r--   1 runner  wheel  250492 Jan  1 01:52 foto-olo-ios-email.jpg
+-rw-r--r--   1 runner  wheel  162826 Jan  1 01:57 foto-scorri-briefing.jpg
 -rw-r--r--   1 runner  wheel  132201 Jan  1 01:57 foto-scorri-costi.jpg
+-rw-r--r--   1 runner  wheel  256561 Jan  1 01:57 foto-scorri-email.jpg
 -rw-r--r--   1 runner  wheel  276135 Jan  1 01:56 foto-scorri-impostazioni.jpg
+-rw-r--r--   1 runner  wheel  216411 Jan  1 01:58 foto-scorri-messaggi.jpg
 -rw-r--r--   1 runner  wheel  191628 Jan  1 01:57 foto-scorri-meteo.jpg
 -rw-r--r--   1 runner  wheel  181142 Jan  1 01:57 foto-scorri-spesa.jpg
+-rw-r--r--   1 runner  wheel  215699 Jan  1 01:58 foto-scorri-telefono.jpg
 -rw-r--r--   1 runner  wheel  174472 Jan  1 01:51 foto-sordo-1.jpg
 -rw-r--r--   1 runner  wheel      25 Jan  1 01:43 prove.txt
 -rw-r--r--   1 runner  wheel     751 Jan  1 01:51 robot.log
--rw-r--r--   1 runner  wheel  318523 Jan  1 01:57 spia.log
+-rw-r--r--   1 runner  wheel  357411 Jan  1 01:58 spia.log
