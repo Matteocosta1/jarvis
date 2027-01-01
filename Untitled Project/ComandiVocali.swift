@@ -212,6 +212,15 @@ enum ComandoVocale: Equatable {
         }
     }
 
+    /// 1 gen 2027: «Jarvis, apri il meteo» detto dentro una sezione col suo microfono: la fa la schermata principale, e la sezione va dietro viva, come
+    /// dal Wiretap e dalla Sentinella. Nel Trainer, nello Scanner, nel Profiler e nell'Interprete cadeva nel vuoto.
+    var apreUnAltra: Bool {
+        switch self {
+        case .apri, .pagina: return true
+        default: return false
+        }
+    }
+
     /// Il nome della sezione (come `Sezione.nome`) detto a voce dopo «chiudi»: «meteo» → «Meteo», «posta» → «Email»… nil: non è
     /// il nome di una sezione («app», «scheda», «sistemi», «fotocamera»…), e allora si chiude quella davanti.
     static func nomeSezione(_ p: String) -> String? {
@@ -951,6 +960,7 @@ final class OrecchioComandi {
     }
     /// Di nuovo davanti: si può riaccendere (lo fa la sezione, quando è pronta).
     func tornaDavanti() { dietro = false }
+    var attivo: Bool { voluto }
 
     func avvia() {
         guard !voluto, !dietro else { return }
@@ -1087,7 +1097,7 @@ final class OrecchioComandi {
         compito = nil
         if !Pronunce.modalitaDelCervello(frase), let c = ComandoVocale.riconosci(frase, serveJarvis: true, dentro: dentro) {
             // MARK XI: «sezioni aperte», «quella di prima», «chiudi il meteo»… li esegue la schermata principale
-            if c.navigaSezioni { ComandiSezioni.invia(c) } else { comando?(c) }
+            if c.navigaSezioni || c.apreUnAltra { ComandiSezioni.invia(c) } else { comando?(c) }
         }
         guard acceso, compito == nil else { return }       // il comando ha fermato l'orecchio, o ne ha già aperta un'altra
         // una frase chiusa appena aperta (un errore del riconoscimento): la prossima tra mezzo secondo, non a raffica

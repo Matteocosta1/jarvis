@@ -22,12 +22,12 @@ final class ProcessInfo: @unchecked Sendable {
 final class AVAudioSession: @unchecked Sendable {
     enum Category { case playAndRecord, record, playback, ambient }
     enum Mode { case `default`, measurement, spokenAudio }
-    struct CategoryOptions: OptionSet { let rawValue: Int; static let defaultToSpeaker = Self(rawValue: 1), duckOthers = Self(rawValue: 2), mixWithOthers = Self(rawValue: 4) }
+    struct CategoryOptions: OptionSet { let rawValue: Int; static let defaultToSpeaker = Self(rawValue: 1), duckOthers = Self(rawValue: 2), mixWithOthers = Self(rawValue: 4), allowBluetoothA2DP = Self(rawValue: 8) }
     struct SetActiveOptions: OptionSet { let rawValue: Int; static let notifyOthersOnDeactivation = Self(rawValue: 1) }
     nonisolated(unsafe) static let unica = AVAudioSession()
     static func sharedInstance() -> AVAudioSession { unica }
     var category = Category.ambient, accesa = false, spegnimenti = 0
-    func setCategory(_ c: Category, mode: Mode, options: CategoryOptions) throws { category = c }
+    func setCategory(_ c: Category, mode: Mode, options: CategoryOptions = []) throws { category = c }
     func setActive(_ si: Bool, options: SetActiveOptions = []) throws { if !si { spegnimenti += 1 }; accesa = si }
 }
 @MainActor final class Jarvis { static var attivo: Jarvis? = Jarvis(); var richiamoAcceso = false; static func voceScelta() -> Int? { nil } }
@@ -131,6 +131,27 @@ final class CameraPosa { var esito: ((Int) -> Void)?, esitoOlo: ((Int) -> Void)?
     func configura(frontale: Bool) { camera.accesa = true }
 //«TRAINER»
 }
+// ── Shazam: l'ascolto (ShazamKit finto: risponde dopo 60 ms, o quando lo si ferma)
+enum AVAudioApplication { static func requestRecordPermission() async -> Bool { await ms(4); return true } }
+struct Voce: Sendable { var title: String?, artist: String?, subtitle: String?, appleMusicURL: URL?, webURL: URL?, artworkURL: URL?, genres: [String] = [], appleMusicID: String? }
+struct Trovato: Sendable { let mediaItems: [Voce] }
+enum SHSession { enum Result: Sendable { case match(Trovato), noMatch(Int), error(NSError, Int) } }
+let SHErrorDomain = "sh"; enum SHError { enum Code: Int { case matchAttemptFailed = 202 } }
+final class SHManagedSession: @unchecked Sendable {
+    nonisolated(unsafe) static var aperte = 0
+    private let chiave = NSLock(); private var ferma = false
+    init() { Self.aperte += 1 }
+    private var fermata: Bool { chiave.lock(); defer { chiave.unlock() }; return ferma }
+    func prepare() async { await ms(15) }
+    func result() async -> SHSession.Result { for _ in 0..<20 { if fermata { return .noMatch(0) }; await ms(3) }; return .match(Trovato(mediaItems: [Voce(title: "Popstar", artist: "Sfera")])) }
+    func cancel() { chiave.lock(); if !ferma { ferma = true; Self.aperte -= 1 }; chiave.unlock() }
+}
+final class UnaVolta: @unchecked Sendable { private let l = NSLock(); private var u = false; func prendi() -> Bool { l.lock(); defer { l.unlock() }; if u { return false }; u = true; return true } }
+enum Musica {
+    struct Brano: Sendable { let titolo: String, artista: String, album: String?, appleMusic: URL?, web: URL?, copertina: URL?, generi: [String], appleMusicID: String? }
+    enum Esito: Sendable { case trovato(Brano), nessuno, errore(String) }
+//«RICONOSCI»
+}
 @MainActor enum AscoltoShazam {
 //«SHAZAM»
 }
@@ -221,6 +242,14 @@ enum CatalogoMusica { static let senzaPermesso = "permesso", nonRisponde = "no";
             Jarvis.attivo!.richiamoAcceso = richiamo; try? s.setCategory(.playAndRecord, mode: .default, options: []); try? s.setActive(true); s.spegnimenti = 0
             await AscoltoShazam.chiudiMicrofono(); ok((s.spegnimenti == 1) == (!richiamo && !sezione), "Shazam finito (Jarvis \(richiamo), sezione \(sezione)): spegnimenti \(s.spegnimenti)"); o.ferma()
         }
+        // …e fermata (FERMA, o la sezione chiusa) in ogni momento: torna subito, niente canzone, nessun ascolto lasciato aperto
+        for d in stride(from: 0, through: 110, by: 5) {
+            let t0 = Date(); let a = Task { () -> String in switch await Musica.riconosci(secondi: 12) { case .trovato(let b): return b.titolo; case .nessuno: return "-"; case .errore(let e): return e } }
+            await ms(d); let gia = Date().timeIntervalSince(t0) > 0.075; Musica.ferma(); let t1 = Date(); let r = await a.value
+            ok(r == "-" || (gia && r == "Popstar"), "Shazam fermata dopo \(d) ms: \(r)"); ok(Date().timeIntervalSince(t1) < 0.06, "Shazam fermata dopo \(d) ms: continua per \(Int(Date().timeIntervalSince(t1) * 1000)) ms")
+            await ms(5); ok(SHManagedSession.aperte == 0, "Shazam fermata dopo \(d) ms: \(SHManagedSession.aperte) ascolti aperti")
+        }
+        if case .trovato(let b) = await Musica.riconosci(secondi: 12) { ok(b.titolo == "Popstar", "Shazam: \(b.titolo)") } else { ok(false, "Shazam non riconosce più") }
         Jarvis.attivo!.richiamoAcceso = false
         // 6 · la musica: un brano scelto e Musica chiusa (o in pausa) in ogni momento mentre parte: non suona; scelto un altro, suona quello
         for d in stride(from: 0, through: 120, by: 6) { for modo in ["chiusa", "pausa"] {

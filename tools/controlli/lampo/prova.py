@@ -46,10 +46,11 @@ def prendi(file, dentro, firme):
     if not a: sys.exit(f"error: {file}: non trovo {dentro}")
     corpo = t[a.start():chiusa(t, a.start())]; fuori = []
     for f in firme:
-        m = re.search(r"(?m)^[ \t]*(?:(?:private|fileprivate|static|nonisolated)\s+)*" + f, corpo)
+        m = re.search(r"(?m)^[ \t]*(?:(?:private(?:\(set\))?|fileprivate|static|nonisolated(?:\(unsafe\))?)\s+)*" + f, corpo)
         if not m: sys.exit(f"error: {file}: non trovo «{f}»")
         fine = corpo.index("\n", m.start()) if f.startswith("var ") else chiusa(corpo, m.start())
-        fuori.append(re.sub(r"^(\s*)(?:private|fileprivate)\s+", r"\1", corpo[m.start():fine]))
+        v = corpo[m.start():fine]; testa, resto = v[:v.index(f[:4].strip())], v[v.index(f[:4].strip()):]
+        fuori.append(re.sub(r"\b(?:private(?:\(set\))?|fileprivate)\s+", "", testa) + resto)
     return "\n".join(fuori)
 
 pezzi = {
@@ -59,6 +60,7 @@ pezzi = {
     "TRAINER": prendi("Allenatore.swift", r"final class MotoreAllenatore:", [r"func avvia\(\) async", r"func ferma\(\)", "var fermato", r"func parla\("]),
     "ORECCHIO": prendi("ComandiVocali.swift", r"final class OrecchioComandi", ["var voluto", "var dietro", r"func vaDietro\(", r"func tornaDavanti\(", r"func avvia\(\)", r"func ferma\(\)"]),
     "MUSICA": prendi("MusicaJarvis.swift", r"final class LettoreMusica", ["var voluta", r"func ferma\(\)", r"func playPausa\(", r"func play\(\)", r"func avvia\(\)", r"func pausa\(\)", r"func metti<T: PlayableMusicItem>\(_ lista"]),
+    "RICONOSCI": prendi("Musica 2.swift", r"enum Musica\b|struct Musica\b|class Musica\b", ["var corrente", "var fermata", "var inPartenza", r"func ferma\(\)", r"func riconosci\("]),
     "SHAZAM": prendi("AscoltoShazam.swift", r"final class AscoltoShazam", [r"func chiudiMicrofono\(\)"]),
 }
 m = (QUI / "Lampo.swift").read_text(encoding="utf-8")
