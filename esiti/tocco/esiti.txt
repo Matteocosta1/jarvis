@@ -321,3 +321,54 @@
 1092.8931 E {"arrivato":true,"chieste":0,"davanti":"-","detti":0,"dove":"76,209 240×240","fermo":60,"foglio":"","fuori":false,"nuove":22,"ok":true,"prova":"tocca","rumori":0,"sez":"sentinella","tasto":"Parla con Jarvis","tipo":9,"tolte":21}
 1093.0076 V iOS: le voci sono cambiate
 1095.5886 V iOS: le voci sono cambiate
+1096.9720 V iOS: le voci sono cambiate
+1097.4985 E {"arrivato":true,"chieste":0,"davanti":"-","detti":0,"dove":"334,550 44×44","fermo":51,"foglio":"","fuori":false,"nuove":25,"ok":true,"prova":"tocca","rumori":0,"sez":"sentinella","tasto":"Vista a cerchi","tipo":9,"tolte":18}
+1099.8520 V iOS: le voci sono cambiate
+1101.3257 V iOS: le voci sono cambiate
+1102.1311 E {"arrivato":true,"chieste":0,"davanti":"-","detti":0,"dove":"338,59 44×44","fermo":61,"foglio":"","fuori":false,"nuove":22,"ok":true,"prova":"tocca","rumori":1,"sez":"sentinella","tasto":"Disattiva la sentinella","tipo":9,"tolte":21}
+1102.7536 V iOS: le voci sono cambiate
+1105.1290 V iOS: le voci sono cambiate
+1106.3419 V iOS: le voci sono cambiate
+1106.7342 E {"arrivato":true,"chieste":0,"davanti":"-","detti":0,"dove":"140,658 43×54","fermo":99,"foglio":"","fuori":false,"nuove":25,"ok":true,"prova":"tocca","rumori":1,"sez":"sentinella","tasto":"Registro","tipo":9,"tolte":18}
+1106.7678 V iOS: le voci sono cambiate
+1107.0732 V iOS: le voci sono cambiate
+1107.5075 V iOS: le voci sono cambiate
+1108.2685 V iOS: le voci sono cambiate
+1108.4186 V iOS: le voci sono cambiate
+1108.5630 V iOS: le voci sono cambiate
+1108.7492 V iOS: le voci sono cambiate
+1108.9267 V iOS: le voci sono cambiate
+1109.0782 V iOS: le voci sono cambiate
+1109.2370 V iOS: le voci sono cambiate
+1109.4602 V iOS: le voci sono cambiate
+1109.6400 V iOS: le voci sono cambiate
+1109.8259 V iOS: le voci sono cambiate
+1110.0020 V iOS: le voci sono cambiate
+1110.2220 V iOS: le voci sono cambiate
+1110.4299 V iOS: le voci sono cambiate
+1110.5857 V iOS: le voci sono cambiate
+1110.7924 V iOS: le voci sono cambiate
+1110.9279 V iOS: le voci sono cambiate
+1111.0546 V iOS: le voci sono cambiate
+1111.1652 V iOS: le voci sono cambiate
+1111.2802 V iOS: le voci sono cambiate
+1111.3726 E {"arrivato":true,"chieste":0,"davanti":"-","detti":0,"dove":"210,658 41×54","fermo":49,"foglio":"","fuori":false,"nuove":22,"ok":true,"prova":"tocca","rumori":1,"sez":"sentinella","tasto":"Schermo nero","tipo":9,"tolte":21}
+1115.9549 E {"arrivato":true,"chieste":0,"davanti":"-","detti":0,"dove":"360,119 38×105","fermo":47,"foglio":"","fuori":false,"nuove":25,"ok":true,"prova":"tocca","rumori":0,"sez":"sentinella","tasto":"FILO","tipo":9,"tolte":18}
+1119.1945 V iOS: le voci sono cambiate
+1119.1945 V voci chieste
+1119.2024 V voci arrivate in 7 ms
+1119.3458 V iOS: le voci sono cambiate
+1119.3467 E {"ok":true,"prova":"tocca-finita","schermate":1,"sez":"sentinella","tasti":40}
+1129.3282 E {"chieste":"","davanti":"-","ok":false,"prova":"tocca-sezione","reparto":"profiler"}
+1130.6106 E {"arrivato":true,"chieste":0,"davanti":"-","detti":0,"dove":"210,83 22×34","fermo":64,"foglio":"","fuori":false,"nuove":3,"ok":true,"prova":"tocca","rumori":1,"sez":"profiler","tasto":"Workshop","tipo":9,"tolte":2}
+1131.7972 E {"arrivato":true,"chieste":0,"davanti":"-","detti":0,"dove":"232,83 22×34","fermo":33,"foglio":"","fuori":false,"nuove":2,"ok":true,"prova":"tocca","rumori":0,"sez":"profiler","tasto":"Obiettivi","tipo":9,"tolte":3}
+1132.9722 E {"arrivato":true,"chieste":0,"davanti":"-","detti":0,"dove":"254,83 21×34","fermo":42,"foglio":"","fuori":false,"nuove":3,"ok":true,"prova":"tocca","rumori":1,"sez":"profiler","tasto":"Social","tipo":9,"tolte":2}
+1134.1676 E {"arrivato":true,"chieste":0,"davanti":"-","detti":0,"dove":"275,83 22×34","fermo":32,"foglio":"","fuori":false,"nuove":2,"ok":true,"prova":"tocca","rumori":0,"sez":"profiler","tasto":"Musica","tipo":9,"tolte":3}
+1135.3287 E {"arrivato":true,"chieste":0,"davanti":"-","detti":0,"dove":"297,83 22×34","fermo":33,"foglio":"","fuori":false,"nuove":2,"ok":true,"prova":"tocca","rumori":1,"sez":"profiler","tasto":"Studio","tipo":9,"tolte":1}
+1136.5157 E {"arrivato":true,"chieste":0,"davanti":"-","detti":0,"dove":"320,85 20×29","fermo":44,"foglio":"","fuori":false,"nuove":1,"ok":true,"prova":"tocca","rumori":0,"sez":"profiler","tasto":"Sistemi","tipo":9,"tolte":2}
+1137.6941 E {"arrivato":true,"chieste":0,"davanti":"-","detti":0,"dove":"340,83 19×34","fermo":32,"foglio":"","fuori":false,"nuove":3,"ok":true,"prova":"tocca","rumori":1,"sez":"profiler","tasto":"Pulisci la conversazione","tipo":9,"tolte":2}
+1138.8919 E {"arrivato":true,"chieste":0,"davanti":"-","detti":0,"dove":"360,83 22×33","fermo":32,"foglio":"","fuori":false,"nuove":2,"ok":true,"prova":"tocca","rumori":0,"sez":"profiler","tasto":"Impostazioni","tipo":9,"tolte":3}
+1140.1979 E {"arrivato":true,"chieste":1,"davanti":"Diario","detti":0,"dove":"64,423 38×38","fermo":280,"foglio":"","fuori":false,"nuove":42,"ok":true,"prova":"tocca","rumori":2,"sez":"profiler","tasto":"Diario","tipo":9,"tolte":22}
+1145.5810 E {"arrivato":true,"chieste":0,"davanti":"Confidente","detti":0,"dove":"45,414 38×38","fermo":215,"foglio":"","fuori":false,"nuove":35,"ok":true,"prova":"tocca","rumori":2,"sez":"profiler","tasto":"Confidente","tipo":9,"tolte":22}
+1151.1189 E {"arrivato":true,"chieste":0,"davanti":"Confidente","detti":0,"dove":"30,402 38×38","fermo":116,"foglio":"","fuori":false,"nuove":35,"ok":true,"prova":"tocca","rumori":2,"sez":"profiler","tasto":"Vitals","tipo":9,"tolte":22}
+1158.0715 E {"arrivato":true,"chieste":1,"davanti":"Vitals","detti":0,"dove":"21,387 38×38","fermo":1031,"foglio":"","fuori":false,"nuove":120,"ok":false,"prova":"tocca","rumori":2,"sez":"profiler","tasto":"Sonno","tipo":9,"tolte":22}
