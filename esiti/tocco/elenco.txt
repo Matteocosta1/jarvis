@@ -1,0 +1,11 @@
+total 2616
+drwxr-xr-x  10 runner  wheel     320 Jan  1 12:07 .
+drwxrwxrwt  17 root    wheel     544 Jan  1 12:06 ..
+-rw-r--r--   1 runner  wheel  189699 Jan  1 12:07 foto-inizio.jpg
+-rw-r--r--   1 runner  wheel  277121 Jan  1 12:07 foto-tocca-impostazioni-1.jpg
+-rw-r--r--   1 runner  wheel  277044 Jan  1 12:07 foto-tocca-impostazioni-2.jpg
+-rw-r--r--   1 runner  wheel  277100 Jan  1 12:07 foto-tocca-impostazioni-3.jpg
+-rw-r--r--   1 runner  wheel  277063 Jan  1 12:07 foto-tocca-impostazioni.jpg
+-rw-r--r--   1 runner  wheel      16 Jan  1 12:04 prove.txt
+-rw-r--r--   1 runner  wheel     610 Jan  1 12:07 robot.log
+-rw-r--r--   1 runner  wheel   22114 Jan  1 12:07 spia.log
