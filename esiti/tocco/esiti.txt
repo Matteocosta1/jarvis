@@ -44,3 +44,40 @@
 449.2671 E {"come":"in giù da una riga","da":"200,276","fatti":-220,"ok":true,"pan":"0 1 2","prima":843,"prova":"ws-colpo","velocità":500}
 451.9120 E {"come":"in giù da sopra una riga","da":"350,232","fatti":-349,"ok":true,"pan":"0 1 2","prima":843,"prova":"ws-colpo","velocità":500}
 453.7096 E {"come":"in su da una riga","da":"200,576","fatti":300,"ok":true,"pan":"0 1 2","prima":543,"prova":"ws-colpo","velocità":500}
+456.8896 E {"come":"in giù da una riga","da":"200,276","fatti":-575,"ok":true,"pan":"0 1 2","prima":843,"prova":"ws-colpo","velocità":800}
+459.9040 E {"come":"in giù da sopra una riga","da":"350,232","fatti":-603,"ok":true,"pan":"0 1 2","prima":843,"prova":"ws-colpo","velocità":800}
+461.4171 E {"come":"in su da una riga","da":"200,576","fatti":300,"ok":true,"pan":"0 1 2","prima":543,"prova":"ws-colpo","velocità":800}
+464.5500 E {"come":"in giù da una riga","da":"200,276","fatti":-497,"ok":true,"pan":"0 1 2","prima":843,"prova":"ws-colpo","velocità":800}
+467.4022 E {"come":"in giù da sopra una riga","da":"350,232","fatti":-478,"ok":true,"pan":"0 1 2","prima":843,"prova":"ws-colpo","velocità":800}
+468.9488 E {"come":"in su da una riga","da":"200,576","fatti":300,"ok":true,"pan":"0 1 2","prima":543,"prova":"ws-colpo","velocità":800}
+471.9912 E {"come":"in giù da una riga","da":"200,276","fatti":-811,"ok":true,"pan":"0 1 2","prima":843,"prova":"ws-colpo","velocità":1200}
+475.0833 E {"come":"in giù da sopra una riga","da":"350,232","fatti":-761,"ok":true,"pan":"0 1 2","prima":843,"prova":"ws-colpo","velocità":1200}
+476.4665 E {"come":"in su da una riga","da":"200,576","fatti":300,"ok":true,"pan":"0 1 2","prima":543,"prova":"ws-colpo","velocità":1200}
+479.2961 E {"come":"in giù da una riga","da":"200,276","fatti":-530,"ok":true,"pan":"0 1 2","prima":843,"prova":"ws-colpo","velocità":1200}
+482.3226 E {"come":"in giù da sopra una riga","da":"350,232","fatti":-718,"ok":true,"pan":"0 1 2","prima":843,"prova":"ws-colpo","velocità":1200}
+483.7614 E {"come":"in su da una riga","da":"200,576","fatti":300,"ok":true,"pan":"0 1 2","prima":543,"prova":"ws-colpo","velocità":1200}
+485.5705 E {"come":"in giù da una riga","da":"200,276","fatti":-843,"ok":true,"pan":"0 1 2","prima":843,"prova":"ws-colpo","velocità":1800}
+487.4743 E {"come":"in giù da sopra una riga","da":"350,232","fatti":-843,"ok":true,"pan":"0 1 2","prima":843,"prova":"ws-colpo","velocità":1800}
+488.8337 E {"come":"in su da una riga","da":"200,576","fatti":300,"ok":true,"pan":"0 1 2","prima":543,"prova":"ws-colpo","velocità":1800}
+490.6875 E {"come":"in giù da una riga","da":"200,276","fatti":-843,"ok":true,"pan":"0 1 2","prima":843,"prova":"ws-colpo","velocità":1800}
+492.6158 E {"come":"in giù da sopra una riga","da":"350,232","fatti":-843,"ok":true,"pan":"0 1 2","prima":843,"prova":"ws-colpo","velocità":1800}
+493.9849 E {"come":"in su da una riga","da":"200,576","fatti":300,"ok":true,"pan":"0 1 2","prima":543,"prova":"ws-colpo","velocità":1800}
+495.5897 E {"come":"in giù da una riga","da":"200,276","fatti":-843,"ok":true,"pan":"0 1 2","prima":843,"prova":"ws-colpo","velocità":2600}
+497.2547 E {"come":"in giù da sopra una riga","da":"350,232","fatti":-843,"ok":true,"pan":"0 1 2","prima":843,"prova":"ws-colpo","velocità":2600}
+498.5574 E {"come":"in su da una riga","da":"200,576","fatti":300,"ok":true,"pan":"0 1 2","prima":543,"prova":"ws-colpo","velocità":2600}
+500.2553 E {"come":"in giù da una riga","da":"200,276","fatti":-843,"ok":true,"pan":"0 1 2","prima":843,"prova":"ws-colpo","velocità":2600}
+501.9996 E {"come":"in giù da sopra una riga","da":"350,232","fatti":-843,"ok":true,"pan":"0 1 2","prima":843,"prova":"ws-colpo","velocità":2600}
+503.3886 E {"come":"in su da una riga","da":"200,576","fatti":300,"ok":true,"pan":"0 1 2","prima":543,"prova":"ws-colpo","velocità":2600}
+504.8911 E {"come":"in giù da una riga","da":"200,276","fatti":-843,"ok":true,"pan":"0 1 2","prima":843,"prova":"ws-colpo","velocità":4000}
+506.4410 E {"come":"in giù da sopra una riga","da":"350,232","fatti":-843,"ok":true,"pan":"0 1 2","prima":843,"prova":"ws-colpo","velocità":4000}
+507.7974 E {"come":"in su da una riga","da":"200,576","fatti":300,"ok":true,"pan":"0 1 2","prima":543,"prova":"ws-colpo","velocità":4000}
+509.2769 E {"come":"in giù da una riga","da":"200,276","fatti":-843,"ok":true,"pan":"0 1 2","prima":843,"prova":"ws-colpo","velocità":4000}
+510.8973 E {"come":"in giù da sopra una riga","da":"350,232","fatti":-843,"ok":true,"pan":"0 1 2","prima":843,"prova":"ws-colpo","velocità":4000}
+512.3139 E {"come":"in su da una riga","da":"200,576","fatti":300,"ok":true,"pan":"0 1 2","prima":543,"prova":"ws-colpo","velocità":4000}
+512.3357 E {"frase":"a che punto è Magazzino","ms":20,"ok":true,"prova":"ws-voce","risposta":"Magazzino è pronta, Sir: 11 prove su 11."}
+515.0421 E {"aperto":false,"chiesto":false,"come":"corto","ok":true,"passi":9,"più a sinistra":-60,"prova":"ws-swipe","torna":16}
+515.0464 E {"frase":"a che punto è Magazzino","ms":2,"ok":true,"prova":"ws-voce","risposta":"Magazzino è pronta, Sir: 11 prove su 11."}
+517.5528 E {"aperto":false,"chiesto":true,"come":"lungo","ok":true,"passi":17,"più a sinistra":-99,"prova":"ws-swipe","torna":16}
+518.0108 E {"frase":"a che punto è Magazzino","ms":3,"ok":true,"prova":"ws-voce","risposta":"Magazzino è pronta, Sir: 11 prove su 11."}
+520.4701 E {"aperto":false,"chiesto":true,"come":"svelto","ok":true,"passi":7,"più a sinistra":-107,"prova":"ws-swipe","torna":16}
+520.4731 E {"frase":"a che punto è Magazzino","ms":2,"ok":true,"prova":"ws-voce","risposta":"Magazzino è pronta, Sir: 11 prove su 11."}

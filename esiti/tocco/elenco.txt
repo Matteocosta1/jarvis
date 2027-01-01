@@ -1,14 +1,17 @@
-total 2816
-drwxr-xr-x  13 runner  wheel     416 Jan  1 01:03 .
+total 3344
+drwxr-xr-x  16 runner  wheel     512 Jan  1 01:04 .
 drwxrwxrwt  17 root    wheel     544 Jan  1 00:59 ..
 -rw-r--r--   1 runner  wheel    8813 Jan  1 01:01 censimento-reattorino.json
 -rw-r--r--   1 runner  wheel   20438 Jan  1 01:03 censimento-ws-scorri.json
+-rw-r--r--   1 runner  wheel   19981 Jan  1 01:04 censimento-ws-swipe.json
+-rw-r--r--   1 runner  wheel     860 Jan  1 01:04 cmd-92.json
 -rw-r--r--   1 runner  wheel  209435 Jan  1 01:02 foto-filo-riga.jpg
 -rw-r--r--   1 runner  wheel  189684 Jan  1 01:00 foto-inizio.jpg
 -rw-r--r--   1 runner  wheel  168841 Jan  1 01:01 foto-reattorino-codice.jpg
 -rw-r--r--   1 runner  wheel  189838 Jan  1 01:00 foto-reattorino-dito.jpg
 -rw-r--r--   1 runner  wheel  245918 Jan  1 01:02 foto-ws-a1-elenco.jpg
+-rw-r--r--   1 runner  wheel  244631 Jan  1 01:04 foto-ws-s-chiede.jpg
 -rw-r--r--   1 runner  wheel  238609 Jan  1 01:03 foto-ws-s-fondo.jpg
 -rw-r--r--   1 runner  wheel      37 Jan  1 00:57 prove.txt
 -rw-r--r--   1 runner  wheel     656 Jan  1 01:03 robot.log
--rw-r--r--   1 runner  wheel  100978 Jan  1 01:03 spia.log
+-rw-r--r--   1 runner  wheel  125962 Jan  1 01:04 spia.log
