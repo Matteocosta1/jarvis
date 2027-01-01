@@ -178,3 +178,17 @@
 1202.2896 E {"accesa":true,"attesa":0.050000000000000003,"davanti":"Workshop","foglio":false,"modo":"progetto","ok":true,"prova":"detta","resta":false,"sez":"app"}
 1211.1505 E {"accesa":true,"attesa":1.6000000000000001,"davanti":"Workshop","foglio":false,"modo":"progetto","ok":true,"prova":"detta","resta":false,"sez":"app"}
 1227.3185 E {"accesa":true,"attesa":2.5,"davanti":"Meteo","foglio":false,"modo":"dietro","ok":true,"prova":"detta","resta":false,"sez":"obiettivi"}
+1234.2024 E {"accesa":true,"attesa":0.050000000000000003,"davanti":"Meteo","foglio":false,"modo":"dietro","ok":true,"prova":"detta","resta":false,"sez":"obiettivi"}
+1241.2797 E {"accesa":true,"attesa":0.29999999999999999,"davanti":"-","foglio":false,"modo":"dietro","ok":true,"prova":"detta","resta":false,"sez":"obiettivi"}
+1249.4054 E {"accesa":true,"attesa":1.6000000000000001,"davanti":"Meteo","foglio":false,"modo":"dietro","ok":true,"prova":"detta","resta":false,"sez":"obiettivi"}
+1255.8069 E {"accesa":true,"attesa":0.050000000000000003,"davanti":"-","foglio":false,"modo":"chiusa","ok":true,"prova":"detta","resta":false,"sez":"obiettivi"}
+1265.3519 E {"accesa":true,"attesa":1.6000000000000001,"davanti":"-","foglio":false,"modo":"chiusa","ok":true,"prova":"detta","resta":false,"sez":"obiettivi"}
+1271.8840 E {"accesa":true,"attesa":0.050000000000000003,"davanti":"Obiettivi","foglio":false,"modo":"progetto","ok":false,"prova":"detta","resta":true,"sez":"obiettivi"}
+1279.9661 E {"accesa":true,"attesa":1.6000000000000001,"davanti":"Obiettivi","foglio":false,"modo":"progetto","ok":false,"prova":"detta","resta":true,"sez":"obiettivi"}
+1279.9670 I finita detta in 140.7 s, fotogrammi 34492
+1279.9673 I prova raffica
+1284.8128 E {"accese":"Diario","attesa":0,"blocco":0,"chiusa":true,"davanti":"Diario","dinuovo":true,"frasi":"Spesa · Diario","modo":"due","ok":true,"prova":"raffica","voluta":"Diario"}
+1287.6624 E {"accese":"Costi","attesa":0,"blocco":0,"chiusa":true,"davanti":"Costi","dinuovo":true,"frasi":"GitHub · Meteo · Costi","modo":"tre","ok":true,"prova":"raffica","voluta":"Costi"}
+1290.3641 E {"accese":"","attesa":0,"blocco":0,"chiusa":true,"davanti":"-","dinuovo":true,"frasi":"Messaggi · -","modo":"apri-chiudi","ok":true,"prova":"raffica","voluta":"-"}
+1293.9818 E {"accese":"Costi","attesa":0,"blocco":0,"chiusa":true,"davanti":"Costi","dinuovo":true,"frasi":"- · Costi","modo":"chiudi-apri","ok":true,"prova":"raffica","voluta":"Costi"}
+1296.5735 E {"accese":"Ricordi","attesa":0.0040000000000000001,"blocco":0,"chiusa":true,"davanti":"Ricordi","dinuovo":true,"frasi":"Sonno · Ricordi","modo":"due","ok":true,"prova":"raffica","voluta":"Ricordi"}
