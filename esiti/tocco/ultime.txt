@@ -1,40 +1,40 @@
-314.4623 F 68
-315.1228 F 56
-315.2005 F 67
-315.2548 G fascia -1 riceve? accesa true spenta false rett (362.85, 118.16666666666666, 38.0, 106.18465914023201) dito (222.66665649414062, 99.0) dentro false foglio false stato 0
-315.2550 G fascia 1 riceve? accesa true spenta false rett (0.0, 262.0, 64.0, 230.0) dito (222.66665649414062, 99.0) dentro false foglio false stato 0
-315.2359 T giu 222.7 99.0 arrivato 315.2559
-315.3020 T su 222.7 99.0 arrivato 315.3179
-315.3179 M 0
-316.4147 E {"chi":"_UIShapeHitTestingView","colDito":false,"dove":"222,99 19×19","giro":2,"occupato":false,"ok":false,"presi":"","prova":"reattorino","tastiera":true}
-316.4380 G fascia -1 riceve? accesa true spenta false rett (362.85, 118.16666666666666, 38.0, 106.18465914023201) dito (196.66665649414062, 329.0) dentro false foglio false stato 0
-316.4381 G fascia 1 riceve? accesa true spenta false rett (0.0, 262.0, 64.0, 230.0) dito (196.66665649414062, 329.0) dentro false foglio false stato 0
-316.4305 T giu 196.7 329.0 arrivato 316.4389
-316.4972 T su 196.7 329.0 arrivato 316.5177
-316.5177 M 0
-317.2158 E {"chi":"HostingScrollView","colDito":false,"dove":"196,329","giro":2,"occupato":false,"ok":false,"presi":"","prova":"reattorone","tastiera":true}
-317.3237 F 123
-317.3237 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 navnormale bor0.00 P0.00 riv0.00 ks1 si0 fa105,230
-317.3599 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
-317.4802 F 95
-317.5845 F 67
-318.2042 F 231
-318.2041 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 navnormale bor0.00 P0.00 riv0.00 ks1 si0 fa106,230
-318.3025 F 84
-318.4457 F 143
-318.5282 F 83
-318.6344 F 106
-318.7173 F 48
-319.2172 F 50
-319.2699 G fascia -1 riceve? accesa true spenta false rett (362.85, 118.16666666666666, 38.0, 106.18465914023201) dito (222.66665649414062, 99.0) dentro false foglio false stato 0
-319.2700 G fascia 1 riceve? accesa true spenta false rett (0.0, 262.0, 64.0, 230.0) dito (222.66665649414062, 99.0) dentro false foglio false stato 0
-319.2592 T giu 222.7 99.0 arrivato 319.2705
-319.3259 T su 222.7 99.0 arrivato 319.3343
-319.3343 M 0
-320.4547 E {"chi":"_UIShapeHitTestingView","colDito":false,"dove":"222,99 19×19","giro":3,"occupato":false,"ok":false,"presi":"","prova":"reattorino","tastiera":true}
-320.4685 G fascia -1 riceve? accesa true spenta false rett (362.85, 118.16666666666666, 38.0, 106.18465914023201) dito (196.66665649414062, 329.0) dentro false foglio false stato 0
-320.4686 G fascia 1 riceve? accesa true spenta false rett (0.0, 262.0, 64.0, 230.0) dito (196.66665649414062, 329.0) dentro false foglio false stato 0
-320.4616 T giu 196.7 329.0 arrivato 320.4690
-320.5282 T su 196.7 329.0 arrivato 320.5342
-320.5342 M 0
-321.2546 E {"chi":"HostingScrollView","colDito":false,"dove":"196,329","giro":3,"occupato":false,"ok":false,"presi":"","prova":"reattorone","tastiera":true}
+377.6390 F 72
+378.0509 F 47
+378.4473 F 45
+378.5673 F 61
+378.6574 F 50
+379.3343 F 50
+379.6027 F 56
+379.7412 F 52
+379.8674 F 49
+380.2838 F 49
+380.3851 F 56
+380.4710 F 46
+380.6731 F 56
+381.0370 F 53
+381.2085 F 50
+381.5506 F 50
+381.7744 F 57
+381.9112 F 85
+382.0699 F 61
+382.2521 F 66
+382.3340 F 50
+382.3913 F 57
+382.6399 F 54
+382.7295 F 62
+382.7844 F 55
+382.8807 F 68
+382.9459 F 45
+383.0760 F 47
+383.2078 F 71
+383.6236 F 56
+383.7264 F 65
+383.7715 F 45
+383.9520 F 66
+384.0840 F 71
+384.2132 F 46
+384.3534 F 49
+384.6200 F 65
+384.7047 F 65
+384.8005 F 66
+384.8772 F 77

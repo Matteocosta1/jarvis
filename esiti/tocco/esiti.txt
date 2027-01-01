@@ -14,3 +14,24 @@
 317.2158 E {"chi":"HostingScrollView","colDito":false,"dove":"196,329","giro":2,"occupato":false,"ok":false,"presi":"","prova":"reattorone","tastiera":true}
 320.4547 E {"chi":"_UIShapeHitTestingView","colDito":false,"dove":"222,99 19×19","giro":3,"occupato":false,"ok":false,"presi":"","prova":"reattorino","tastiera":true}
 321.2546 E {"chi":"HostingScrollView","colDito":false,"dove":"196,329","giro":3,"occupato":false,"ok":false,"presi":"","prova":"reattorone","tastiera":true}
+324.4547 E {"chi":"_UIShapeHitTestingView","colDito":false,"dove":"222,99 19×19","giro":4,"occupato":false,"ok":false,"presi":"","prova":"reattorino","tastiera":true}
+325.2433 E {"chi":"HostingScrollView","colDito":false,"dove":"196,329","giro":4,"occupato":false,"ok":false,"presi":"","prova":"reattorone","tastiera":true}
+325.9553 I finita reattorino in 48.4 s, fotogrammi 2868
+325.9558 I prova filo
+329.0132 E {"aperta":true,"come":"corto","dopo":3,"ok":true,"prima":3,"prova":"filo-sinistra","tab":[176,123.33333333333333,212,259]}
+332.1328 E {"aperta":true,"come":"lungo","dopo":2,"ok":true,"prima":3,"prova":"filo-sinistra","tab":[176,123.33333333333333,212,259]}
+334.9675 E {"aperta":true,"come":"svelto","dopo":2,"ok":true,"prima":3,"prova":"filo-sinistra","tab":[176,123.33333333333333,212,259]}
+338.7342 E {"aperta":true,"come":"calmo","dopo":2,"ok":true,"prima":3,"prova":"filo-sinistra","tab":[176,123.33333333333333,212,259]}
+341.8545 E {"aperta":true,"come":"in diagonale","dopo":3,"ok":true,"prima":3,"prova":"filo-sinistra","tab":[176,123.33333333333333,212,259]}
+345.0139 E {"come":"corto","dopo":3,"era":[176,123.33333333333333,212,259],"ok":true,"prima":3,"prova":"filo-destra","torna":[176,123.33333333333333,212,259],"via":false}
+349.1409 E {"come":"lungo","dopo":3,"era":[176,123.33333333333333,212,259],"ok":true,"prima":3,"prova":"filo-destra","torna":[176,123.33333333333333,212,259],"via":true}
+351.9738 E {"come":"svelto","dopo":3,"era":[176,123.33333333333333,212,259],"ok":false,"prima":3,"prova":"filo-destra","torna":[176,123.33333333333333,212,259],"via":false}
+356.8554 E {"come":"calmo","dopo":3,"era":[176,123.33333333333333,212,259],"ok":true,"prima":3,"prova":"filo-destra","torna":[176,123.33333333333333,212,259],"via":true}
+360.0145 E {"come":"in diagonale","dopo":3,"era":[176,123.33333333333333,212,259],"ok":true,"prima":3,"prova":"filo-destra","torna":[176,123.33333333333333,212,259],"via":false}
+364.9010 E {"davanti":"Spesa","ok":true,"prova":"filo-riga"}
+366.1577 I finita filo in 40.2 s, fotogrammi 4788
+366.1584 I prova workshop-scorri
+366.1844 E {"ok":true,"prova":"ws-racconto","scene":9}
+368.2736 E {"davanti":"Workshop","errore":"-","ferma-ms":424,"ms":2084,"ok":true,"presa":true,"prova":"ws-apre"}
+375.1716 I isola del Workshop: senza gettone
+375.3265 E {"frase":"crea un'app per i lotti in magazzino","ms":463,"ok":true,"prova":"ws-voce","risposta":"Ci lavoro, Sir: di solito un paio di minuti. Può fare altro, Le dico io quando è pronta."}
