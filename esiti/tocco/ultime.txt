@@ -1,40 +1,40 @@
-1525.0684 F 269
-1525.0682 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezMusica n1 accMusica navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa104,230
-1525.1221 F 54
-1525.2392 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezMusica n1 accMusica navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa104,0
-1525.4673 F 54
-1525.7172 F 48
-1527.3536 F 103
-1527.6006 F 182
-1527.6005 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 acc navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa104,230
-1527.6530 F 52
-1527.7442 F 57
-1527.7927 F 49
-1527.9255 F 72
-1528.2935 F 108
-1528.4213 F 128
-1528.6724 F 251
-1528.7788 F 106
-1529.1419 F 224
-1529.1418 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezFoto n1 accFoto navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa104,230
-1529.1899 F 48
-1529.5753 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezFoto n1 accFoto navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa104,0
-1529.7839 F 65
-1535.4510 F 48
-1535.5505 F 99
-1535.9946 E {"chieste":"","davanti":"Foto","ok":true,"prova":"tocca-sezione","reparto":"foto"}
-1536.3005 F 115
-1536.3335 E {"ok":true,"prova":"tocca-finita","schermate":1,"sez":"foto","tasti":0}
-1536.5843 F 100
-1536.5843 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 acc navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa104,230
-1537.1173 F 115
-1537.1172 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezFoto n1 accFoto navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa104,230
-1537.1725 F 55
-1537.3808 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezFoto n1 accFoto navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa104,0
-1537.7176 F 65
-1539.8506 F 133
-1539.8505 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 acc navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa104,230
-1540.4446 I finita tocca-2 in 530.2 s, fotogrammi 47994
-1540.4448 I prova tocca-3
-1541.3135 F 45
-1541.3838 F 70
+1617.2172 F 46
+1617.2172 B 330 libobjc.A.dylib`objc_msgSend < MTLSimDriver`-[MTLSimTexture dealloc] < RenderBox`_ZN2RB7TextureD0Ev < RenderBox`_ZN2RB6Device20alloc_shared_textureE14MTLPixelFormatDv2_ijNS_10ColorSpaceENS_7Texture5UsageE < RenderBox`_ZN2RB10RenderPass21set_extra_attachmentsENS0_16ExtraAttachmentsE < RenderBox`_ZN2RB11DisplayList11RootTexture6renderEPv < RenderBox`_ZN2RB11DisplayList11render_manyERKNS_12RenderParamsEU13block_pointerFPU21objcproto10MTLTexture11objc_objectvEmPKNS0_10RenderableE < RenderBox`_ZN2RB11DisplayList6renderERKNS0_8ContentsERKNS_12RenderParamsEU13block_pointerFPU21objcproto10MTLTexture11objc_objectvENS_6BoundsENS_10RenderPass12InitialStateEDv4_fPv < RenderBox`__38-[RBLayer displayWithBounds:callback:]_block_invoke.25 < libdispatch.dylib`_dispatch_client_callout < libdispatch.dylib`_dispatch_lane_barrier_sync_invoke_and_complete < RenderBox`-[RBLayer displayWithBounds:callback:] < RenderBox`-[RBLayer display] < QuartzCore`_ZN2CA5Layer28layout_and_display_if_neededEPNS_11TransactionE < QuartzCore`_ZN2CA7Context18commit_transactionEPNS_11TransactionEdPd < QuartzCore`_ZN2CA11Transaction6commitEv < QuartzCore`_ZN2CA11Transaction25flush_as_runloop_observerEb < UIKitCore`_UIApplicationFlushCATransaction < UIKitCore`__setupUpdateSequence_block_invoke_2 < UIKitCore`_UIUpdateSequenceRun < UIKitCore`schedulerStepScheduledMainSection < UIKitCore`runloopSourceCallback < CoreFoundation`__CFRUNLOOP_IS_CALLING_OUT_TO_A_SOURCE0_PERFORM_FUNCTION__ < CoreFoundation`__CFRunLoopDoSource0 < CoreFoundation`__CFRunLoopDoSources0 < CoreFoundation`__CFRunLoopRun < CoreFoundation`CFRunLoopRunSpecific < GraphicsServices`GSEventRunModal < UIKitCore`-[UIApplication _run] < UIKitCore`UIApplicationMain < SwiftUI`$s7SwiftUI17KitRendererCommon33_ACC2C5639A7D76F611E170E831FCA491LLys5NeverOyXlXpFAESpySpys4Int8VGSgGXEfU_ < SwiftUI`$s7SwiftUI6runAppys5NeverOxAA0D0RzlF < SwiftUI`$s7SwiftUI3AppPAAE4mainyyFZ < Untitled Project.debug.dylib`$s16Untitled_Project9JarvisAppV5$mainyyFZ < Untitled Project.debug.dylib`__debug_main_executable_dylib_entry_point < 0x1028c93d4 < 0x10299eb98
+1617.2895 F 72
+1617.4005 F 111
+1617.5006 F 100
+1617.6172 F 117
+1617.7172 F 100
+1617.8007 F 83
+1617.8766 F 76
+1618.0897 F 213
+1618.3172 F 209
+1618.4152 E {"arrivato":true,"chieste":0,"davanti":"Workshop","detti":0,"dove":"29,252 106×39","fermo":376,"foglio":"","fuori":false,"nuove":145,"ok":true,"prova":"tocca","rumori":1,"sez":"app","tasto":"Crea","tipo":9,"tolte":119}
+1618.4172 F 66
+1618.5106 F 60
+1618.8215 F 266
+1618.8215 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 acc navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa104,230
+1618.8871 F 66
+1619.0406 F 55
+1619.1205 F 52
+1619.2364 F 95
+1619.5095 F 273
+1619.5095 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezWorkshop n1 accWorkshop navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa104,230
+1619.6137 F 63
+1619.7813 F 128
+1619.7812 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezWorkshop n1 accWorkshop navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa104,0
+1619.9712 F 104
+1620.3009 F 330
+1620.3840 F 83
+1620.3840 B 313 0x1028fff08 < 0x1028fff34 < 0x1029027b4 < 0x1028dcf10 < 0x1028e61d8 < 0x1028cef5c < 0x1028e6094 < 0x1028e6358 < libsystem_trace.dylib`_os_activity_stream_reflect < libsystem_trace.dylib`_os_log_impl_stream < libsystem_trace.dylib`_os_log_impl_flatten_and_send < libsystem_trace.dylib`_os_log < libsystem_trace.dylib`_os_log_impl < UIAccessibility`_UIAXBroadcastMainThread < libdispatch.dylib`_dispatch_call_block_and_release < libdispatch.dylib`_dispatch_client_callout < libdispatch.dylib`_dispatch_main_queue_drain.cold.7 < libdispatch.dylib`_dispatch_main_queue_drain < libdispatch.dylib`_dispatch_main_queue_callback_4CF < CoreFoundation`__CFRUNLOOP_IS_SERVICING_THE_MAIN_DISPATCH_QUEUE__ < CoreFoundation`__CFRunLoopRun < CoreFoundation`CFRunLoopRunSpecific < GraphicsServices`GSEventRunModal < UIKitCore`-[UIApplication _run] < UIKitCore`UIApplicationMain < SwiftUI`$s7SwiftUI17KitRendererCommon33_ACC2C5639A7D76F611E170E831FCA491LLys5NeverOyXlXpFAESpySpys4Int8VGSgGXEfU_ < SwiftUI`$s7SwiftUI6runAppys5NeverOxAA0D0RzlF < SwiftUI`$s7SwiftUI3AppPAAE4mainyyFZ < Untitled Project.debug.dylib`$s16Untitled_Project9JarvisAppV5$mainyyFZ < Untitled Project.debug.dylib`__debug_main_executable_dylib_entry_point < 0x1028c93d4 < 0x10299eb98
+1620.4960 F 61
+1620.5505 F 55
+1620.6176 F 67
+1620.6698 F 52
+1620.7307 F 61
+1620.7838 F 53
+1620.9339 F 73
+1621.0172 F 55
+1621.2524 F 46
+1621.7672 F 50
+1622.0266 F 58

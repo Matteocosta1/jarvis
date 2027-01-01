@@ -305,3 +305,27 @@
 1536.3335 E {"ok":true,"prova":"tocca-finita","schermate":1,"sez":"foto","tasti":0}
 1540.4446 I finita tocca-2 in 530.2 s, fotogrammi 47994
 1540.4448 I prova tocca-3
+1550.2590 E {"chieste":"","davanti":"Workshop","ok":true,"prova":"tocca-sezione","reparto":"app"}
+1553.1472 E {"arrivato":true,"chieste":0,"davanti":"Workshop","detti":0,"dove":"26,383 109×26","fermo":76,"foglio":"","fuori":false,"nuove":0,"ok":false,"prova":"tocca","rumori":0,"sez":"app","tasto":"ORBITA","tipo":9,"tolte":0}
+1555.6803 E {"arrivato":true,"chieste":0,"davanti":"Workshop","detti":0,"dove":"142,383 109×26","fermo":170,"foglio":"","fuori":false,"nuove":1,"ok":true,"prova":"tocca","rumori":1,"sez":"app","tasto":"FUCINA","tipo":9,"tolte":1}
+1557.5340 E {"arrivato":true,"chieste":0,"davanti":"Workshop","detti":0,"dove":"257,383 109×26","fermo":95,"foglio":"","fuori":false,"nuove":1,"ok":true,"prova":"tocca","rumori":1,"sez":"app","tasto":"ESPLOSO","tipo":9,"tolte":1}
+1559.6491 E {"arrivato":true,"chieste":0,"davanti":"Workshop","detti":0,"dove":"16,435 113×100","fermo":104,"foglio":"","fuori":false,"nuove":58,"ok":true,"prova":"tocca","rumori":1,"sez":"app","tasto":"STATO: 7:00, stanotte","tipo":9,"tolte":56}
+1565.8865 E {"arrivato":true,"chieste":0,"davanti":"Workshop","detti":0,"dove":"140,435 113×100","fermo":110,"foglio":"","fuori":false,"nuove":71,"ok":true,"prova":"tocca","rumori":1,"sez":"app","tasto":"IDEE: 3, nuove","tipo":9,"tolte":57}
+1571.5368 E {"arrivato":true,"chieste":0,"davanti":"Workshop","detti":0,"dove":"263,435 113×100","fermo":149,"foglio":"","fuori":false,"nuove":58,"ok":true,"prova":"tocca","rumori":1,"sez":"app","tasto":"COSTI: < 0,001 $, gennaio","tipo":9,"tolte":56}
+1576.7070 E {"arrivato":true,"chieste":0,"davanti":"Workshop","detti":0,"dove":"30,663 49×44","fermo":65,"foglio":"","fuori":false,"nuove":1,"ok":true,"prova":"tocca","rumori":1,"sez":"app","tasto":"app","tipo":9,"tolte":0}
+1578.6470 E {"arrivato":true,"chieste":0,"davanti":"Workshop","detti":0,"dove":"87,663 49×44","fermo":80,"foglio":"","fuori":false,"nuove":1,"ok":true,"prova":"tocca","rumori":1,"sez":"app","tasto":"sito","tipo":9,"tolte":1}
+1580.4804 E {"arrivato":true,"chieste":0,"davanti":"Workshop","detti":0,"dove":"143,663 49×44","fermo":60,"foglio":"","fuori":false,"nuove":1,"ok":true,"prova":"tocca","rumori":1,"sez":"app","tasto":"negozio","tipo":9,"tolte":1}
+1582.1607 E {"arrivato":true,"chieste":0,"davanti":"Workshop","detti":0,"dove":"200,663 49×44","fermo":59,"foglio":"","fuori":false,"nuove":1,"ok":true,"prova":"tocca","rumori":1,"sez":"app","tasto":"portfolio","tipo":9,"tolte":1}
+1583.7646 E {"arrivato":true,"chieste":0,"davanti":"Workshop","detti":0,"dove":"257,663 49×44","fermo":73,"foglio":"","fuori":false,"nuove":1,"ok":true,"prova":"tocca","rumori":1,"sez":"app","tasto":"programma","tipo":9,"tolte":1}
+1585.3220 E {"arrivato":true,"chieste":0,"davanti":"Workshop","detti":0,"dove":"313,663 49×44","fermo":85,"foglio":"","fuori":false,"nuove":1,"ok":true,"prova":"tocca","rumori":1,"sez":"app","tasto":"automazione","tipo":9,"tolte":1}
+1587.6335 E {"arrivato":true,"chieste":0,"davanti":"Workshop","detti":0,"dove":"29,716 106×39","fermo":629,"foglio":"","fuori":false,"nuove":146,"ok":true,"prova":"tocca","rumori":1,"sez":"app","tasto":"Crea","tipo":9,"tolte":123}
+1593.9120 E {"arrivato":true,"chieste":0,"davanti":"Workshop","detti":0,"dove":"143,716 106×39","fermo":117,"foglio":"","fuori":true,"nuove":5,"ok":true,"prova":"tocca","rumori":2,"sez":"app","tasto":"Detta","tipo":9,"tolte":3}
+1598.7662 R dita mai arrivate (4)
+1602.4631 E {"arrivato":true,"chieste":0,"davanti":"Workshop","detti":0,"dove":"257,716 106×39","fermo":316,"foglio":"","fuori":false,"nuove":144,"ok":true,"prova":"tocca","rumori":1,"sez":"app","tasto":"Stanotte","tipo":9,"tolte":121}
+1608.5193 E {"arrivato":true,"chieste":0,"davanti":"Workshop","detti":0,"dove":"30,198 49×44","fermo":55,"foglio":"","fuori":false,"nuove":1,"ok":true,"prova":"tocca","rumori":1,"sez":"app","tasto":"app","tipo":9,"tolte":0}
+1610.1025 E {"arrivato":true,"chieste":0,"davanti":"Workshop","detti":0,"dove":"87,198 49×44","fermo":54,"foglio":"","fuori":false,"nuove":1,"ok":true,"prova":"tocca","rumori":1,"sez":"app","tasto":"sito","tipo":9,"tolte":1}
+1611.7970 E {"arrivato":true,"chieste":0,"davanti":"Workshop","detti":0,"dove":"143,198 49×44","fermo":40,"foglio":"","fuori":false,"nuove":1,"ok":true,"prova":"tocca","rumori":1,"sez":"app","tasto":"negozio","tipo":9,"tolte":1}
+1613.3539 E {"arrivato":true,"chieste":0,"davanti":"Workshop","detti":0,"dove":"200,198 49×44","fermo":41,"foglio":"","fuori":false,"nuove":1,"ok":true,"prova":"tocca","rumori":1,"sez":"app","tasto":"portfolio","tipo":9,"tolte":1}
+1614.8749 E {"arrivato":true,"chieste":0,"davanti":"Workshop","detti":0,"dove":"257,198 49×44","fermo":42,"foglio":"","fuori":false,"nuove":1,"ok":true,"prova":"tocca","rumori":1,"sez":"app","tasto":"programma","tipo":9,"tolte":1}
+1616.3965 E {"arrivato":true,"chieste":0,"davanti":"Workshop","detti":0,"dove":"313,198 49×44","fermo":44,"foglio":"","fuori":false,"nuove":1,"ok":true,"prova":"tocca","rumori":1,"sez":"app","tasto":"automazione","tipo":9,"tolte":1}
+1618.4152 E {"arrivato":true,"chieste":0,"davanti":"Workshop","detti":0,"dove":"29,252 106×39","fermo":376,"foglio":"","fuori":false,"nuove":145,"ok":true,"prova":"tocca","rumori":1,"sez":"app","tasto":"Crea","tipo":9,"tolte":119}
