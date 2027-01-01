@@ -215,3 +215,16 @@
 2046.4771 I isola del Workshop: senza gettone
 2047.2012 E {"dove":"12,759 367×39","ferma-ms":318,"ok":true,"prova":"ws-tocco","tasto":"Prova"}
 2050.3166 E {"lavora":true,"ok":true,"prova":"ws-riprova"}
+2065.4232 E {"dove":"69,756 59×52","ferma-ms":806,"ok":false,"prova":"ws-tocco","tasto":"Modifica"}
+2068.5533 E {"ok":true,"prova":"ws-sopra-tastiera","sotto":504,"tastiera":524,"tasto":"Applica"}
+2069.8423 I isola del Workshop: senza gettone
+2070.3612 E {"dove":"199,465 180×39","ferma-ms":366,"ok":true,"prova":"ws-tocco","tasto":"Applica"}
+2072.9958 E {"ok":true,"prova":"ws-modifica-parte"}
+2075.1979 E {"ok":true,"prova":"ws-foglio-chiuso","sotto":"-"}
+2090.1452 E {"ok":true,"prova":"ws-modificata","versione":2}
+2095.0222 E {"dove":"69,756 59×52","ferma-ms":217,"ok":true,"prova":"ws-tocco","tasto":"Modifica"}
+2097.6330 I isola del Workshop: senza gettone
+2098.0997 E {"dove":"199,465 180×39","ferma-ms":332,"ok":true,"prova":"ws-tocco","tasto":"Applica"}
+2127.1797 E {"ok":true,"prova":"ws-resta","versione":2}
+2133.0893 E {"dove":"199,756 59×52","ferma-ms":225,"ok":true,"prova":"ws-tocco","tasto":"Versioni"}
+2135.3701 E {"ok":true,"prova":"ws-versioni"}
