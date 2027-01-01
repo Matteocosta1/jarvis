@@ -128,3 +128,11 @@
 703.4920 E {"accese":"","attesa":1.6000000000000001,"davanti":"-","microfono":false,"modo":"chiusa","ok":true,"prova":"volo","sentinella":false,"sez":"Sentinella"}
 703.5610 I volo Sentinella sua 1.6: davanti Sentinella
 708.1712 E {"accese":"Meteo","attesa":1.6000000000000001,"davanti":"Meteo","microfono":false,"modo":"sua","ok":true,"prova":"volo","sentinella":false,"sez":"Sentinella"}
+709.7863 I finita volo in 424.9 s, fotogrammi 21361
+709.7865 I prova scimmia-2
+719.8991 E {"attiva":true,"casa":true,"chiudi":true,"davanti":"Spesa","fermo":1039,"giro":0,"libero":true,"modo":"normale","ok":false,"prova":"scimmia","storia":"«apri la spesa» · «apri il briefing»✗ · «apri le impostazioni»✗ · «apri i costi»✗ · «apri Supabase» · bordo-dx · bordo-dx · scorre↑","tab":true,"voci":0}
+730.0450 E {"attiva":true,"casa":true,"chiudi":true,"davanti":"Sonno","fermo":433,"giro":1,"libero":true,"modo":"normale","ok":true,"prova":"scimmia","storia":"«apri il sonno»✗ · «apri Bea»✗ · bordo-sx · scorre↑ · «riapri la tab» · «apri Perception» · tocco 85,435 · «apri i cerchi» · dal-basso · «apri il sonno»","tab":true,"voci":0}
+735.0293 E {"attiva":true,"casa":true,"chiudi":false,"davanti":"-","fermo":127,"giro":2,"libero":true,"modo":"normale","ok":true,"prova":"scimmia","storia":"«apri l'archivio»✗ · «apri i cerchi»✗ · dal-basso · dal-basso","tab":false,"voci":0}
+753.6330 E {"attiva":true,"casa":false,"chiudi":true,"davanti":"-","fermo":315,"giro":3,"libero":true,"modo":"normale","ok":false,"prova":"scimmia","storia":"«apri il diario» · «sezioni aperte»✗ · dal-basso · bordo-dx · «apri gli obiettivi» · bordo-sx · tocco 275,178","tab":false,"voci":1}
+764.0848 E {"attiva":true,"casa":true,"chiudi":false,"davanti":"Messaggi","fermo":353,"giro":4,"libero":true,"modo":"sfoglio","ok":true,"prova":"scimmia","storia":"«apri i messaggi» · «chiudi»✗ · bordo-dx · «sezioni aperte» · «quella di prima» · «torna alla home»✗ · «apri il briefing»✗ · bordo-dx · dal-basso · «sezioni aperte»","tab":false,"voci":0}
+771.4130 E {"attiva":true,"casa":true,"chiudi":true,"davanti":"Satellite","fermo":691,"giro":5,"libero":true,"modo":"normale","ok":true,"prova":"scimmia","storia":"«apri il cuore»✗ · «apri GitHub»✗ · bordo-sx · «chiudi i cerchi» · tocco-chiudi · «chiudi» · scorre↓ · «apri il satellite»","tab":true,"voci":0}
