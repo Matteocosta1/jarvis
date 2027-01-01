@@ -1,0 +1,40 @@
+1313.1336 F 90
+1313.2506 F 67
+1313.3505 F 80
+1313.4839 F 115
+1313.5672 F 65
+1313.6173 F 50
+1313.6839 F 67
+1313.8173 F 100
+1313.9506 F 100
+1314.0007 F 50
+1314.1172 F 117
+1314.1672 F 50
+1314.2507 F 83
+1314.3007 F 50
+1314.3507 F 50
+1314.4511 E {"attesa":0,"blocco":0,"chiusa":false,"davanti":"Messaggi","dinuovo":true,"frasi":"apri i messaggi · chiudi","modo":"apri-chiudi","ok":false,"prova":"raffica","voluta":"-"}
+1314.5339 F 100
+1314.5338 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
+1314.6673 F 50
+1314.7673 F 67
+1314.8672 F 80
+1314.9340 F 46
+1315.2488 F 298
+1315.2488 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezWorkshop n1 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
+1315.3728 F 124
+1315.4339 F 61
+1315.4338 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezWorkshop n1 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,0
+1315.6007 F 167
+1315.8566 F 219
+1316.0172 F 161
+1316.3087 F 225
+1316.3087 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
+1316.4400 F 131
+1316.4400 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezCosti n1 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
+1316.6505 F 166
+1316.7343 F 50
+1316.8673 F 133
+1316.9006 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezCosti n1 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,0
+1317.1079 F 207
+1317.1839 F 76
