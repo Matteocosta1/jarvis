@@ -1,40 +1,40 @@
-1089.0258 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 acc navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
-1089.1005 F 75
-1089.2291 F 65
-1089.2788 F 50
-1089.3339 F 55
-1089.6330 F 64
-1089.7473 F 114
-1090.3216 F 236
-1090.3216 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezMeteo n1 accMeteo navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
-1090.4673 F 146
-1090.7838 F 57
-1090.8582 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezMeteo n1 accMeteo navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,0
-1090.9515 F 93
-1091.0310 F 80
-1092.9589 F 125
-1092.9589 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n1 acc navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
-1093.3477 F 389
-1093.3477 B 322 libsystem_kernel.dylib`madvise < CoreUI`_ReadPage < CoreUI`_findPage < CoreUI`_findPagesForKey < CoreUI`BOMTreeValueExists < CoreUI`-[CUICommonAssetStorage assetExistsForKeyData:length:] < CoreUI`-[CUIStructuredThemeStore assetExistsForKey:] < CoreUI`-[CUIStructuredThemeStore canGetRenditionWithKey:] < CoreUI`-[CUICatalog _private_resolvedRenditionKeyFromThemeRef:withBaseKey:scaleFactor:deviceIdiom:deviceSubtype:displayGamut:layoutDirection:sizeClassHorizontal:sizeClassVertical:memoryClass:graphicsClass:graphicsFallBackOrder:deviceSubtypeFallBackOrder:localizationIdentifier:adjustRenditionKeyWithBlock:] < CoreUI`-[CUICatalog namedVectorGlyphWithName:scaleFactor:deviceIdiom:layoutDirection:glyphContinuousSize:glyphContinuousWeight:glyphPointSize:appearanceName:locale:] < SwiftUICore`$s7SwiftUI10NamedImageO9VectorKeyV04loadE4Info33_8E7DCD4CEB1ACDE07B249BFF4CBC75C0LL4from5idiomAC0eH0AGLLVSgSo10CUICatalogC_SitFSo08CUINamedE5GlyphCSgSSXEfU_ < SwiftUICore`$sSo10CUICatalogC7SwiftUIE9findAsset3key10matchTypes11assetLookupxSgAC10CatalogKeyV_q_AHSSXEtSo08CUINamedJ0CRbzSlR_AC0kE9MatchTypeO7ElementRt_r0_lFSo0M11VectorGlyphC_s15CollectionOfOneVyANGTB5 < SwiftUICore`$s7SwiftUI10NamedImageO9VectorKeyV04loadE4Info33_8E7DCD4CEB1ACDE07B249BFF4CBC75C0LL4from5idiomAC0eH0AGLLVSgSo10CUICatalogC_SitF < SwiftUICore`$s7SwiftUI10NamedImageO5CacheVyAC10VectorInfo33_8E7DCD4CEB1ACDE07B249BFF4CBC75C0LLVSgAC0F3KeyV_So10CUICatalogCtcAGLlig < SwiftUICore`$s7SwiftUI5ImageV05NamedC8ProviderVAAE10vectorInfo33_8E7DCD4CEB1ACDE07B249BFF4CBC75C0LL4name2in4from2atAA0dC0O06VectorG0AGLLVSgSS_AA0C17ResolutionContextVSo10CUICatalogCAC8LocationOtF < SwiftUICore`$s7SwiftUI5ImageV05NamedC8ProviderVAAE10vectorInfo33_8E7DCD4CEB1ACDE07B249BFF4CBC75C0LL2in4from2atAA0dC0O06VectorG0AGLLVSgAA0C17ResolutionContextV_So10CUICatalogCAC8LocationOtFAOSSXEfU_TA < SwiftUICore`$s7SwiftUI5ImageV8LocationO27findShapeAndFillVariantName_4base4bodyxSgAA14SymbolVariantsV_SSAISSXEtlFAA05NamedC0O10VectorInfo33_8E7DCD4CEB1ACDE07B249BFF4CBC75C0LLV_TB5 < SwiftUICore`$s7SwiftUI5ImageV8LocationO8findName_4base4bodyxSgAA14SymbolVariantsV_SSAISSXEtlFAA05NamedC0O10VectorInfo33_8E7DCD4CEB1ACDE07B249BFF4CBC75C0LLV_TB5 < SwiftUICore`$s7SwiftUI5ImageV05NamedC8ProviderVAAE10vectorInfo33_8E7DCD4CEB1ACDE07B249BFF4CBC75C0LL2in4from2atAA0dC0O06VectorG0AGLLVSgAA0C17ResolutionContextV_So10CUICatalogCAC8LocationOtF < SwiftUICore`$s7SwiftUI5ImageV05NamedC8ProviderV7resolve2inAcAE8ResolvedVAA0C17ResolutionContextV_tF < SwiftUICore`$s7SwiftUI16ImageProviderBoxC7resolve2inAA0C0VAAE8ResolvedVAA0C17ResolutionContextV_tF < SwiftUICore`$s7SwiftUI5ImageV0C9ViewChild33_BE2D783904D422377BBEBAC3C942583CLLV11updateValueyyF < SwiftUICore`$s14AttributeGraph0A0VyACyxGqd__c5ValueQyd__RszAA12StatefulRuleRd__lufcADSPyqd__GXEfU_ySv_So11AGAttributeatcyXEfU_ySv_AJtcfu_TA < AttributeGraph`_ZN2AG5Graph11UpdateStack6updateEv < AttributeGraph`_ZN2AG5Graph16update_attributeENS_4data3ptrINS_4NodeEEEj < AttributeGraph`_ZN2AG5Graph20input_value_ref_slowENS_4data3ptrINS_4NodeEEENS_11AttributeIDEjjPK15AGSwiftMetadataRhl < AttributeGraph`AGGraphGetValue < SwiftUICore`$s14AttributeGraph0A0VyACyxGqd__c5ValueQyd__RszAA12StatefulRuleRd__lufcADSPyqd__GXEfU_ySv_So11AGAttributeatcyXEfU_ySv_AJtcfu_7SwiftUI14LayoutComputerV_AK013ResolvedImageiJ033_A3C1DB6976F54697C11EFA754256BBD1LLVTt1g5 < AttributeGraph`_ZN2AG5Graph11UpdateStack6updateEv < AttributeGraph`_ZN2AG5Graph16update_attributeENS_4data3ptrINS_4NodeEEEj < AttributeGraph`_ZN2AG5Graph20input_value_ref_slowENS_4data3ptrINS_4NodeEEENS_11AttributeIDEjjPK15AGSwiftMetadataRhl < AttributeGraph`AGGraphGetInputValue < SwiftUICore`$s7SwiftUI11LayoutProxyV14layoutPrioritySdvg < SwiftUICore`$s7SwiftUI13_ZStackLayoutV12sizeThatFits8proposal8subviews5cacheSo6CGSizeVAA16ProposedViewSizeV_AA0D8SubviewsVytztF < SwiftUICore`$s7SwiftUI16ViewLayoutEngineV12sizeThatFitsySo6CGSizeVAA13_ProposedSizeVFAFyXEfU_ < SwiftUICore`$s7SwiftUI16ViewLayoutEngineV12sizeThatFitsySo6CGSizeVAA13_ProposedSizeVF < SwiftUICore`$s7SwiftUI15LayoutEngineBox33_91FCB5522C30220AE13689E45789FEF2LLC12sizeThatFitsySo6CGSizeVAA13_ProposedSizeVF < SwiftUICore`$s7SwiftUI11LayoutProxyV10dimensions2inAA14ViewDimensionsVAA13_ProposedSizeV_tF < SwiftUICore`$s7SwiftUI17FrameLayoutCommon33_73C64038119BBD0A6D8557B14379A404LLPAAE15commonPlacement2of2in13childProposalAA01_M0VAA0D5ProxyV_AA0M7ContextVAA13_ProposedSizeVtFAA01_cD0V_TB5 < SwiftUICore`$s7SwiftUI12_FrameLayoutVAA05UnaryD0A2aDP9placement2of2inAA10_PlacementVAA0D5ProxyV_0I11ContextTypeQztFTW < SwiftUICore`$s7SwiftUI17UnaryLayoutEngine33_1C3B77B617AD058A6802F719E38F5D79LLV14childPlacement2atAA01_P0VAA8ViewSizeV_tF < SwiftUICore`$s7SwiftUI17UnaryLayoutEngine33_1C3B77B617AD058A6802F719E38F5D79LLV17explicitAlignment_2at12CoreGraphics7CGFloatVSgAA0P3KeyV_AA8ViewSizeVtF < SwiftUICore`$s7SwiftUI17UnaryLayoutEngine33_1C3B77B617AD058A6802F719E38F5D79LLVyxGAA0dE0A2aFP17explicitAlignment_2at12CoreGraphics7CGFloatVSgAA0P3KeyV_AA8ViewSizeVtFTW < SwiftUICore`$s7SwiftUI15LayoutEngineBox33_91FCB5522C30220AE13689E45789FEF2LLC17explicitAlignment_2at12CoreGraphics7CGFloatVSgAA0L3KeyV_AA8ViewSizeVtF < SwiftUICore`$s7SwiftUI11StackLayoutV23UnmanagedImplementation33_00690F480F8D293143B214DBE6D72CD0LLV46sizeChildrenGenerallyWithConcreteMajorProposal2in05minorT8ForChildyAA16ProposedViewSizeV_12CoreGraphics7CGFloatVSgAC0X0AELLVXEtF03$s7a4UI11cd3V23e22Implementation33_00690ghijklm26LLV13placeChildren2inyAA16yz36SizeV_tF12CoreGraphics7CGFloatVSgAC5X10AELLVXEfU_AOTf1ncn_n < SwiftUICore`$s7SwiftUI11StackLayoutV23UnmanagedImplementation33_00690F480F8D293143B214DBE6D72CD0LLV14placeChildren12in21minorProposalForChildyAA16ProposedViewSizeV_12CoreGraphics7CGFloatVSgAC0T0AELLVXEtF03$s7a4UI11cd3V23e22Implementation33_00690ghijklm26LLV13placeChildren2inyAA16uvw6V_tF12x9Graphics7z6VSgAC5T10AELLVXEfU_AOTf1ncn_n < SwiftUICore`$s7SwiftUI11StackLayoutV12sizeThatFitsySo6CGSizeVAA16ProposedViewSizeVFAfC23UnmanagedImplementation33_00690F480F8D293143B214DBE6D72CD0LLVXEfU_ < SwiftUICore`$s7SwiftUI13DerivedLayoutPAAE12sizeThatFits8proposal8subviews5cacheSo6CGSizeVAA16ProposedViewSizeV_AA0D8SubviewsV5CacheQzztFAA6VStackVyAA05EmptyM0VG_TB5Tf4ndnd_nTm < SwiftUICore`$s7SwiftUI6VStackVyxGAA6LayoutA2A9EmptyViewVRszrlAaEP12sizeThatFits8proposal8subviews5cacheSo6CGSizeVAA08ProposedF4SizeV_AA0D8SubviewsV5CacheQzztFTWTm < SwiftUICore`$s7SwiftUI16ViewLayoutEngineV12sizeThatFitsySo6CGSizeVAA13_ProposedSizeVFAFyXEfU_ < SwiftUICore`$s7SwiftUI16ViewLayoutEngineV12sizeThatFitsySo6CGSizeVAA13_ProposedSizeVF < SwiftUICore`$s7SwiftUI15LayoutEngineBox33_91FCB5522C30220AE13689E45789FEF2LLC12sizeThatFitsySo6CGSizeVAA13_ProposedSizeVF < SwiftUICore`$s7SwiftUI11LayoutProxyV4size2inSo6CGSizeVAA13_ProposedSizeV_tF < SwiftUICore`$s7SwiftUI14_PaddingLayoutV12sizeThatFits2in7context5childSo6CGSizeVAA13_ProposedSizeV_AA0M17AndSpacingContextVAA0D5ProxyVtF < SwiftUICore`$s7SwiftUI14_PaddingLayoutVAA05UnaryD0A2aDP12sizeThatFits2in7context5childSo6CGSizeVAA13_ProposedSizeV_AA0N17AndSpacingContextVAA0D5ProxyVtFTW < SwiftUICore`$s7SwiftUI17UnaryLayoutEngine33_1C3B77B617AD058A6802F719E38F5D79LLV12sizeThatFitsySo6CGSizeVAA13_ProposedSizeVFTm < SwiftUICore`$s7SwiftUI17UnaryLayoutEngine33_1C3B77B617AD058A6802F719E38F5D79LLVyxGAA0dE0A2aFP12sizeThatFitsySo6CGSizeVAA13_ProposedSizeVFTW < SwiftUICore`$s7SwiftUI15LayoutEngineBox33_91FCB5522C30220AE13689E45789FEF2LLC12sizeThatFitsySo6CGSizeVAA13_ProposedSizeVF < SwiftUICore`$s7SwiftUI11LayoutProxyV4size2inSo6CGSizeVAA13_ProposedSizeV_tF < SwiftUICore`$s7SwiftUI14_PaddingLayoutV12sizeThatFits2in7context5childSo6CGSizeVAA13_ProposedSizeV_AA0M17AndSpacingContextVAA0D5ProxyVtF < SwiftUICore`$s7SwiftUI14_PaddingLayoutVAA05UnaryD0A2aDP12sizeThatFits2in7context5childSo6CGSizeVAA13_ProposedSizeV_AA0N17AndSpacingContextVAA0D5ProxyVtFTW < SwiftUICore`$s7SwiftUI17UnaryLayoutEngine33_1C3B77B617AD058A6802F719E38F5D79LLV12sizeThatFitsySo6CGSizeVAA13_ProposedSizeVFTm < SwiftUICore`$s7SwiftUI17UnaryLayoutEngine33_1C3B77B617AD058A6802F719E38F5D79LLVyxGAA0dE0A2aFP12sizeThatFitsySo6CGSizeVAA13_ProposedSizeVFTW < SwiftUICore`$s7SwiftUI15LayoutEngineBox33_91FCB5522C30220AE13689E45789FEF2LLC12sizeThatFitsySo6CGSizeVAA13_ProposedSizeVF
-1093.3477 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezEmail n2 accEmail navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
-1093.4195 F 72
-1093.5017 F 82
-1093.6078 F 106
-1093.7400 F 132
-1093.8039 F 64
-1093.8038 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezEmail n2 accEmail navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,0
-1093.8975 F 50
-1094.0411 F 144
-1094.2507 F 209
-1094.3045 F 54
-1094.3232 E {"attesa":"app","attiva":true,"chi":"app","con":"meteo","davanti":"Email","fermo":388,"frase":"Ok Jarvis, apri la posta","ok":true,"prova":"incrocio","resta":"Email","si":"","stato":""}
-1094.4711 F 167
-1094.4711 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 acc navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
-1094.7173 F 120
-1094.7959 F 60
-1095.1116 F 61
-1095.2230 F 111
-1095.3278 F 105
-1095.4339 F 106
-1095.5409 F 107
-1095.9048 F 364
+1154.7171 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 acc navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
+1154.7901 F 73
+1154.9419 F 69
+1155.0392 F 97
+1155.0958 F 57
+1155.3130 F 76
+1155.4672 F 154
+1155.7172 F 49
+1155.7633 F 46
+1155.9045 F 141
+1156.0912 F 187
+1156.0912 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezEmail n1 accEmail navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
+1156.2007 F 109
+1156.2775 F 77
+1156.3298 F 52
+1156.3800 F 50
+1156.5173 F 49
+1156.6222 F 105
+1156.7357 F 113
+1156.7356 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezEmail n1 accEmail navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,0
+1156.8115 F 76
+1157.1097 F 76
+1157.9881 F 51
+1158.1568 F 105
+1158.2731 F 54
+1158.3845 F 49
+1158.5352 F 76
+1158.5486 P tick
+1158.6682 F 133
+1158.7695 F 48
+1158.8918 F 104
+1159.0269 F 92
+1159.1707 F 118
+1159.3005 F 64
+1159.4506 F 82
+1159.4711 E {"attesa":"app","attiva":true,"chi":"app","con":"email","davanti":"Email","fermo":133,"frase":"apri la cartella inviata","ok":true,"prova":"incrocio","resta":"Email","si":"","stato":"Sezione Email. cartella Inviata, ultimi 30 giorni · 8 mail a schermo (dall'alto) · 1. lui@prova.it – «Oggetto di prova 1» – oggi 08:10 – NON LETTA · 2. lui@prov"}
+1159.5910 F 140
+1159.5909 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 acc navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
+1159.6376 F 46
+1159.7691 F 50
