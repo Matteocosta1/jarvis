@@ -1,40 +1,40 @@
-2494.0074 M 0
-2494.0083 P tick
-2494.1631 F 207
-2494.3174 F 117
-2494.4172 F 100
-2494.5172 F 100
-2494.7342 F 217
-2494.7777 E {"dove":"82,753 77×18","ferma-ms":217,"ok":true,"prova":"ws-tocco","tasto":"Magazzino"}
-2494.8839 F 150
-2495.0341 F 124
-2495.1507 F 117
-2495.2343 F 84
-2495.3506 F 116
-2495.4006 F 50
-2495.5173 F 117
-2495.5678 F 50
-2495.6673 F 100
-2495.7840 F 117
-2495.9173 F 133
-2496.0174 F 83
-2496.5673 F 550
-2496.5673 B 301 libsystem_kernel.dylib`mach_msg2_trap < libsystem_kernel.dylib`mach_msg2_internal < libsystem_kernel.dylib`mach_msg_overwrite < libsystem_kernel.dylib`mach_msg < QuartzCore`CAImageQueuePing_ < RenderBox`_ZN2RB11SurfacePool16wait_image_queueEP13_CAImageQueue < RenderBox`_ZN2RB11SurfacePool5allocEPNS_6DeviceEDv2_i14MTLPixelFormatNS_10ColorSpaceEfNS_12SurfaceUsageEP8NSStringNS_9OptionSetINS_15IOSurfaceOptionEhEES3_P13_CAImageQueue < RenderBox`__38-[RBLayer displayWithBounds:callback:]_block_invoke_2.cold.1 < RenderBox`__38-[RBLayer displayWithBounds:callback:]_block_invoke_2 < RenderBox`_ZN2RB11DisplayList11RenderState11RootTexture12make_textureEv < RenderBox`_ZN2RB11DisplayList11RenderState11RootTexture6renderEPvj < RenderBox`_ZN2RB11DisplayList11RenderStateD2Ev < RenderBox`_ZN2RB11DisplayList11render_manyERKNS_12RenderParamsEU13block_pointerFPU21objcproto10MTLTexture11objc_objectvENSt3__14spanIKNS0_10RenderableELm18446744073709551615EEE < RenderBox`_ZN2RB11DisplayList6renderERKNS0_8ContentsERKNS_12RenderParamsEU13block_pointerFPU21objcproto10MTLTexture11objc_objectvENS_6BoundsEfNS_10RenderPass12InitialStateEDv4_fPv < RenderBox`__38-[RBLayer displayWithBounds:callback:]_block_invoke.27 < libdispatch.dylib`_dispatch_client_callout < libdispatch.dylib`_dispatch_lane_barrier_sync_invoke_and_complete < RenderBox`-[RBLayer displayWithBounds:callback:] < RenderBox`-[RBLayer display] < QuartzCore`_ZN2CA5Layer28layout_and_display_if_neededEPNS_11TransactionE < QuartzCore`_ZN2CA7Context18commit_transactionEPNS_11TransactionEdPd < QuartzCore`_ZN2CA11Transaction6commitEv < QuartzCore`_ZN2CA11Transaction5flushEv < QuartzCore`_ZN2CA11Transaction25flush_as_runloop_observerEb < UIKitCore`_UIApplicationFlushCATransaction < UIKitCore`__setupUpdateSequence_block_invoke_2 < UIKitCore`_UIUpdateSequenceRunNext < UIKitCore`schedulerStepScheduledMainSectionContinue < UpdateCycle`_ZN2UC10DriverCore18continueProcessingEv < CoreFoundation`__CFMachPortPerform < CoreFoundation`__CFRUNLOOP_IS_CALLING_OUT_TO_A_SOURCE1_PERFORM_FUNCTION__ < CoreFoundation`__CFRunLoopDoSource1 < CoreFoundation`__CFRunLoopRun < CoreFoundation`_CFRunLoopRunSpecificWithOptions < GraphicsServices`GSEventRunModal < UIKitCore`UIApplicationMain < SwiftUI`$s7SwiftUI17KitRendererCommon33_ACC2C5639A7D76F611E170E831FCA491LLys5NeverOyXlXpFAESpySpys4Int8VGSgGXEfU_ < SwiftUI`$s7SwiftUI6runAppys5NeverOxAA0D0RzlF < SwiftUI`$s7SwiftUI3AppPAAE4mainyyFZ < Untitled Project.debug.dylib`$s16Untitled_Project9JarvisAppV5$mainyyFZ < Untitled Project.debug.dylib`__debug_main_executable_dylib_entry_point < dyld`dyld-internal < 0x102255e80
-2496.6506 F 65
-2496.7173 F 67
-2497.0403 F 322
-2497.0396 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
-2497.0839 B 323 libswiftCore.dylib`$sSS21_builtinStringLiteral17utf8CodeUnitCount7isASCIISSBp_BwBi1_tcfC < Untitled Project.debug.dylib`$s16Untitled_Project12RegistaToccoC5passo33_543BF8F8E02030372C2A97EDF67B2E3FLLyySo13CADisplayLinkCF < Untitled Project.debug.dylib`$s16Untitled_Project12RegistaToccoC5passo33_543BF8F8E02030372C2A97EDF67B2E3FLLyySo13CADisplayLinkCF < Untitled Project.debug.dylib`$s16Untitled_Project12RegistaToccoC5passo33_543BF8F8E02030372C2A97EDF67B2E3FLLyySo13CADisplayLinkCFTo < QuartzCore`_ZN2CA7Display15DisplayLinkItem9dispatch_ERNS_8SignPost8IntervalILNS2_11CAEventCodeE835322056EEE < QuartzCore`_ZN2CA7Display11DisplayLink14dispatch_itemsEyyy < QuartzCore`_ZN2CA7Display11DisplayLink31dispatch_deferred_display_linksEj < UIKitCore`_UIUpdateSequenceRunNext < UIKitCore`schedulerStepScheduledMainSectionContinue < UpdateCycle`_ZN2UC10DriverCore18continueProcessingEv < CoreFoundation`__CFRUNLOOP_IS_CALLING_OUT_TO_A_SOURCE0_PERFORM_FUNCTION__ < CoreFoundation`__CFRunLoopDoSource0 < CoreFoundation`__CFRunLoopDoSources0 < CoreFoundation`__CFRunLoopRun < CoreFoundation`_CFRunLoopRunSpecificWithOptions < GraphicsServices`GSEventRunModal < UIKitCore`UIApplicationMain < SwiftUI`$s7SwiftUI17KitRendererCommon33_ACC2C5639A7D76F611E170E831FCA491LLys5NeverOyXlXpFAESpySpys4Int8VGSgGXEfU_ < SwiftUI`$s7SwiftUI6runAppys5NeverOxAA0D0RzlF < SwiftUI`$s7SwiftUI3AppPAAE4mainyyFZ < Untitled Project.debug.dylib`$s16Untitled_Project9JarvisAppV5$mainyyFZ < Untitled Project.debug.dylib`__debug_main_executable_dylib_entry_point < dyld`dyld-internal < 0x102255e80
-2497.3344 F 250
-2497.4172 F 66
-2497.5172 F 100
-2497.6005 F 66
-2497.7179 F 94
-2497.9172 F 145
-2497.9674 E {"aperto":true,"come":"home","ferma-ms":322,"ok":true,"pagina-ms":935,"pila-ms":193,"prova":"ws-chiude-tutto","voci":0}
-2497.9839 F 67
-2500.6713 E {"ok":true,"prova":"ws-corsa-chiusa"}
-2500.6719 I finita workshop-corsa in 100.0 s, fotogrammi 25606
-2500.6721 I prova chat
-2501.1006 F 433
-2501.1006 B 332 libobjc.A.dylib`objc_release < UIKitCore`-[_UIClickPresentationInteraction willMoveToView:] < UIKitCore`_setInteractionView < UIKitCore`-[UIView(Dragging) addInteraction:] < UIKitCore`-[UIContextMenuInteraction didMoveToView:] < UIKitCore`_setInteractionView < UIKitCore`-[UIView(Dragging) addInteraction:] < UIKitCore`-[UITextContextMenuInteraction didMoveToView:] < UIKitCore`_setInteractionView < UIKitCore`-[UIView(Dragging) addInteraction:] < UIKitCore`-[UITextInteractionAssistant(UITextInteractionAssistant_Internal) addGestureRecognizersToView:] < UIKitCore`-[UITextInteractionAssistant(UITextInteractionAssistant_Internal) setGestureRecognizers] < UIKitCore`-[UITextInteractionAssistant(UITextInteractionAssistant_Internal) initWithView:textInteractionMode:] < UIKitCore`-[UIResponder(UITextInputAdditions) __createInteractionAssistantIfNecessaryWithMode:] < UIKitCore`-[UITextInteraction didMoveToView:] < UIKitCore`_setInteractionView < UIKitCore`-[UIView(Dragging) addInteraction:] < SwiftUI`$s7SwiftUI26TextSelectionRepresentable33_ACB31533DB70E029184E072EF83FF254LLV17updateInteraction_3tagyyXl_SitF < SwiftUI`$s7SwiftUI26TextSelectionRepresentable33_ACB31533DB70E029184E072EF83FF254LLVAA015CoreInteractionE0A2aEP06updateM0_3tagyyXl_SitFTW < SwiftUICore`$s7SwiftUI34CoreInteractionRepresentableEffectV19updatePlatformGroupyyyXlzFyyScMYcXEfU1_TA < SwiftUICore`$sxs5Error_pIgrzo_xsAA_pIegrzo_s8SendableRzlTRyt_Tg5 < SwiftUICore`$sScM14assumeIsolated_4file4linexxyKScMYcXE_s12StaticStringVSutKs8SendableRzlFZyt_Tg5 < SwiftUICore`$s7SwiftUI34CoreInteractionRepresentableEffectV19updatePlatformGroupyyyXlzF < SwiftUICore`$s7SwiftUI11DisplayListV11ViewUpdaterC8PlatformV010updateItemE0_5index4item5stateyAE0E4InfoVz_AC5IndexVAC0I0VSPyAE5ModelO5StateVGtF < SwiftUICore`$s7SwiftUI11DisplayListV11ViewUpdaterC0E5CacheV6update4item8platform5state3tag2inAG6ResultVSgAC4ItemV_AE8PlatformVSPyAE5ModelO5StateVGAG3TagOAE0E4InfoV2IDVtF < SwiftUICore`$s7SwiftUI11DisplayListV11ViewUpdaterC010updateItemE033_B86250B2E056EB47628ECF46032DFA4CLL9container4from10localStateyAE9ContainerAGLLVz_AC0H0VAE5ModelO0R0VztF < SwiftUICore`$s7SwiftUI11DisplayListV11ViewUpdaterC015updateInheritedE033_B86250B2E056EB47628ECF46032DFA4CLL9container4from11parentStateyAE9ContainerAGLLVz_AC4ItemVSPyAE5ModelO0R0VGtF < SwiftUICore`$s7SwiftUI11DisplayListV11ViewUpdaterC6update33_B86250B2E056EB47628ECF46032DFA4CLL9container4from11parentStateyAE9ContainerAGLLVz_ACSPyAE5ModelO0Q0VGtF < SwiftUICore`$s7SwiftUI11DisplayListV11ViewUpdaterC015updateInheritedE033_B86250B2E056EB47628ECF46032DFA4CLL9container4from11parentStateyAE9ContainerAGLLVz_AC4ItemVSPyAE5ModelO0R0VGtF < SwiftUICore`$s7SwiftUI11DisplayListV11ViewUpdaterC6update33_B86250B2E056EB47628ECF46032DFA4CLL9container4from11parentStateyAE9ContainerAGLLVz_ACSPyAE5ModelO0Q0VGtF < SwiftUICore`$s7SwiftUI11DisplayListV11ViewUpdaterC015updateInheritedE033_B86250B2E056EB47628ECF46032DFA4CLL9container4from11parentStateyAE9ContainerAGLLVz_AC4ItemVSPyAE5ModelO0R0VGtF < SwiftUICore`$s7SwiftUI11DisplayListV11ViewUpdaterC010updateItemE033_B86250B2E056EB47628ECF46032DFA4CLL9container4from10localStateyAE9ContainerAGLLVz_AC0H0VAE5ModelO0R0VztF < SwiftUICore`$s7SwiftUI11DisplayListV11ViewUpdaterC015updateInheritedE033_B86250B2E056EB47628ECF46032DFA4CLL9container4from11parentStateyAE9ContainerAGLLVz_AC4ItemVSPyAE5ModelO0R0VGtF < SwiftUICore`$s7SwiftUI11DisplayListV11ViewUpdaterC010updateItemE033_B86250B2E056EB47628ECF46032DFA4CLL9container4from10localStateyAE9ContainerAGLLVz_AC0H0VAE5ModelO0R0VztF < SwiftUICore`$s7SwiftUI11DisplayListV11ViewUpdaterC015updateInheritedE033_B86250B2E056EB47628ECF46032DFA4CLL9container4from11parentStateyAE9ContainerAGLLVz_AC4ItemVSPyAE5ModelO0R0VGtF < SwiftUICore`$s7SwiftUI11DisplayListV11ViewUpdaterC6update33_B86250B2E056EB47628ECF46032DFA4CLL9container4from11parentStateyAE9ContainerAGLLVz_ACSPyAE5ModelO0Q0VGtF < SwiftUICore`$s7SwiftUI11DisplayListV11ViewUpdaterC015updateInheritedE033_B86250B2E056EB47628ECF46032DFA4CLL9container4from11parentStateyAE9ContainerAGLLVz_AC4ItemVSPyAE5ModelO0R0VGtF < SwiftUICore`$s7SwiftUI11DisplayListV11ViewUpdaterC6update33_B86250B2E056EB47628ECF46032DFA4CLL9container4from11parentStateyAE9ContainerAGLLVz_ACSPyAE5ModelO0Q0VGtF < SwiftUICore`$s7SwiftUI11DisplayListV11ViewUpdaterC015updateInheritedE033_B86250B2E056EB47628ECF46032DFA4CLL9container4from11parentStateyAE9ContainerAGLLVz_AC4ItemVSPyAE5ModelO0R0VGtF < SwiftUICore`$s7SwiftUI11DisplayListV11ViewUpdaterC6update33_B86250B2E056EB47628ECF46032DFA4CLL9container4from11parentStateyAE9ContainerAGLLVz_ACSPyAE5ModelO0Q0VGtF < SwiftUICore`$s7SwiftUI11DisplayListV11ViewUpdaterC6render04rootE04from4time7version10maxVersion11environmentAA4TimeVyXl_AcnC0M0VApcAE0E8RendererC11EnvironmentVtF < SwiftUICore`$s7SwiftUI9ViewGraphC17renderDisplayList_14asynchronously4time8nextTime15targetTimestamp7version10maxVersionAA0K0VAA0fG0V_SbA3LSgAN0P0VAQtF0E12OnMainThreadL_ALyFALyXEfU_ < UIKitCore`__swift_closure_destructor.55 < UIKitCore`__swift_closure_destructor.95 < UIKitCore`__swift_closure_destructor.95 < UIKitCore`+[UIView(Animation) performWithoutAnimation:] < UIKitCore`__swift_closure_destructor.55 < SwiftUICore`$s7SwiftUI9ViewGraphC17renderDisplayList_14asynchronously4time8nextTime15targetTimestamp7version10maxVersionAA0K0VAA0fG0V_SbA3LSgAN0P0VAQtF < SwiftUICore`$s7SwiftUI9ViewGraphCAA0cD10RenderHostA2aDP17renderDisplayList_14asynchronously4time8nextTime15targetTimestamp7version10maxVersionAA0M0VAA0hI0V_SbA3NSgAP0R0VAStFTW < SwiftUICore`$s7SwiftUI25ViewGraphRootValueUpdaterPAAE6render8interval17updateDisplayList15targetTimestampySd_SbAA4TimeVSgtFyyXEfU_ < SwiftUICore`$s7SwiftUI25ViewGraphRootValueUpdaterPAAE6render8interval17updateDisplayList15targetTimestampySd_SbAA4TimeVSgtF < UIKitCore`__swift_closure_destructor.55 < SwiftUI`$s7SwiftUI14_UIHostingViewC14layoutSubviewsyyFTm < SwiftUI`$s7SwiftUI14_UIHostingViewC14layoutSubviewsyyFTo < UIKitCore`block_destroy_helper < UIKitCore`block_destroy_helper < UIKitCore`-[UIView(CALayerDelegate) layoutSublayersOfLayer:] < QuartzCore`-[CALayer layoutSublayers] < QuartzCore`_ZN2CA5Layer15perform_update_EPS0_P7CALayerjNS_17LayerUpdateReasonEPNS_11TransactionE < QuartzCore`_ZN2CA5Layer17update_if_needed_EPNS_11TransactionENS_17LayerUpdateReasonE < QuartzCore`_ZN2CA5Layer28layout_and_display_if_neededEPNS_11TransactionE < QuartzCore`_ZN2CA7Context18commit_transactionEPNS_11TransactionEdPd < QuartzCore`_ZN2CA11Transaction6commitEv < QuartzCore`_ZN2CA11Transaction5flushEv
+2601.7339 F 200
+2601.8537 E {"davanti":"-","dx":0,"dy":10,"fatto":"chiudi","prova":"tab-alta-tasti","tasto":"chiudi"}
+2601.8542 F 120
+2601.8542 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo2.00 al11 as1.00 sez- n4 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
+2601.9172 F 63
+2602.0340 F 98
+2602.0688 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo2.00 al11 as1.00 sez- n4 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa0,230
+2602.2009 F 132
+2602.3172 F 94
+2602.4300 G fascia -1 riceve? accesa false spenta false rett (0.0, 0.0, 0.0, 0.0) dito (324.0, 171.33333333333331) dentro false foglio false stato 0
+2602.4301 G fascia 1 riceve? accesa true spenta false rett (0.0, 385.0, 64.0, 230.0) dito (324.0, 171.33333333333331) dentro false foglio false stato 0
+2602.3392 T giu 324.0 171.3 arrivato 2602.4314
+2602.4059 T su 324.0 171.3 arrivato 2602.4367
+2602.4369 M 0
+2602.5095 F 192
+2602.5094 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo2.00 al01 as1.00 sez- n4 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
+2602.5679 F 58
+2602.7006 F 133
+2602.7507 F 50
+2602.9200 F 169
+2603.0512 E {"davanti":"-","dx":0,"dy":14,"fatto":"chiudi","prova":"tab-alta-tasti","tasto":"chiudi"}
+2603.1506 F 231
+2603.1506 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo2.00 al11 as1.00 sez- n4 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
+2603.2007 F 50
+2603.2354 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo2.00 al11 as1.00 sez- n4 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa0,230
+2603.3840 F 148
+2603.5013 F 91
+2603.7007 F 199
+2603.8369 G fascia -1 riceve? accesa false spenta false rett (0.0, 0.0, 0.0, 0.0) dito (324.0, 175.33333333333331) dentro false foglio false stato 0
+2603.8371 G fascia 1 riceve? accesa true spenta false rett (0.0, 385.0, 64.0, 230.0) dito (324.0, 175.33333333333331) dentro false foglio false stato 0
+2603.7213 T giu 324.0 175.3 arrivato 2603.8392
+2603.7880 T su 324.0 175.3 arrivato 2603.9105
+2603.9105 M 0
+2603.9209 F 220
+2603.9673 F 46
+2604.0356 F 68
+2604.0840 F 48
+2604.1340 F 50
+2604.2007 F 50
+2604.3436 E {"davanti":"-","dx":0,"dy":18,"fatto":"apri","prova":"tab-alta-tasti","tasto":"chiudi"}
