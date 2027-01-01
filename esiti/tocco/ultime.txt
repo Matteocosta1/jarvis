@@ -1,40 +1,40 @@
-700.2304 F 61
-700.3172 F 87
-700.3547 E {"arrivato":true,"chieste":1,"davanti":"-","detti":2,"dove":"16,686 175×48","fermo":207,"foglio":"","fuori":false,"nuove":16,"ok":true,"prova":"tocca","rumori":1,"sez":"costi","tasto":"Stamattina?","tipo":9,"tolte":59}
-700.5666 F 60
-704.5838 F 55
-705.0646 F 47
-705.1547 F 90
-705.1546 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezCosti n1 accCosti navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
-705.2006 F 46
-705.3101 F 73
-705.4691 F 67
-705.5178 F 49
-705.6408 F 53
-705.6408 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezCosti n1 accCosti navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,0
-705.7520 F 76
-705.8507 F 99
-705.9135 F 63
-706.6428 F 49
-707.0055 F 49
-707.1422 F 74
-707.2840 F 83
-707.8779 F 59
-708.1101 F 75
-708.3078 F 136
-708.5006 F 165
-708.6395 G fascia -1 riceve? accesa true spenta false rett (359.8500000000001, 119.16666666666666, 38.0, 105.18465914023201) dito (289.3333282470703, 710.3333282470703) dentro false foglio false stato 0
-708.6396 G fascia 1 riceve? accesa false spenta false rett (0.0, 0.0, 0.0, 0.0) dito (289.3333282470703, 710.3333282470703) dentro false foglio false stato 0
-708.6271 T giu 289.3 710.3 arrivato 708.6432
-708.6933 T su 289.3 710.3 arrivato 708.7018
-708.7018 M 0
-708.7029 P tick
-708.7040 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezCosti n1 acc navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,0
-708.8754 F 171
-708.8754 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 acc navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
-708.9309 F 55
-709.0755 F 75
-709.1505 F 75
-709.7186 F 50
-709.8672 F 92
-709.8968 E {"arrivato":true,"chieste":1,"davanti":"-","detti":2,"dove":"201,686 175×48","fermo":171,"foglio":"","fuori":false,"nuove":17,"ok":true,"prova":"tocca","rumori":1,"sez":"costi","tasto":"Dove spendo?","tipo":9,"tolte":57}
+766.1896 G fascia -1 riceve? accesa true spenta false rett (359.8500000000001, 119.16666666666666, 38.0, 105.18465914023201) dito (74.33332824707031, 510.6666564941406) dentro false foglio false stato 0
+766.1897 G fascia 1 riceve? accesa false spenta false rett (0.0, 0.0, 0.0, 0.0) dito (74.33332824707031, 510.6666564941406) dentro false foglio false stato 0
+766.1692 T giu 74.3 510.7 arrivato 766.1956
+766.2359 T su 74.3 510.7 arrivato 766.2524
+766.2524 M 0
+766.2531 P tick
+766.3189 F 65
+766.4599 F 91
+766.7174 F 46
+766.9138 F 46
+767.3006 F 81
+767.4339 F 133
+767.5527 E {"arrivato":true,"chieste":1,"davanti":"Email","detti":0,"dove":"16,496 116×28","fermo":90,"foglio":"","fuori":false,"nuove":79,"ok":true,"prova":"tocca","rumori":1,"sez":"email","tasto":"BOZZE","tipo":9,"tolte":86}
+767.8707 F 169
+767.8706 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 acc navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
+768.0356 F 67
+768.0870 F 51
+768.1467 F 60
+768.3193 F 96
+768.4506 F 131
+768.4505 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezEmail n1 accEmail navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
+768.5749 F 124
+768.6702 F 95
+768.7577 F 88
+768.7577 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezEmail n1 accEmail navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,0
+768.8172 F 60
+768.8681 F 51
+768.9434 F 75
+769.0895 F 146
+769.2814 F 192
+769.3778 F 74
+769.8024 F 57
+770.0339 F 46
+770.2448 F 54
+770.3685 F 51
+770.6006 F 57
+770.7890 F 55
+771.0406 F 55
+771.0883 F 48
+771.2006 F 48
