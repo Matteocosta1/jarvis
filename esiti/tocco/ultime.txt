@@ -1,40 +1,40 @@
-1799.5756 F 57
-1799.6339 F 58
-1799.7242 F 51
-1799.8172 F 57
-1799.9339 F 76
-1799.9839 F 50
-1800.3505 F 71
-1800.4863 F 109
-1800.6310 G fascia -1 riceve? accesa true spenta false rett (360.0, 119.16666666666666, 38.0, 104.93309132177578) dito (154.3333282470703, 452.3333282470703) dentro false foglio false stato 0
-1800.6311 G fascia 1 riceve? accesa false spenta false rett (0.0, 0.0, 0.0, 0.0) dito (154.3333282470703, 452.3333282470703) dentro false foglio false stato 0
-1800.6037 T giu 154.3 452.3 arrivato 1800.6323
-1800.6341 F 49
-1800.6704 T su 154.3 452.3 arrivato 1800.6729
-1800.6729 M 0
-1800.6739 P tick
-1800.7005 F 66
-1800.8173 F 117
-1800.9920 F 57
-1801.1506 F 78
-1801.2339 F 50
-1801.3172 F 48
-1801.4255 F 75
-1801.5006 F 75
-1801.5690 F 68
-1801.7005 F 63
-1801.9007 F 122
-1801.9736 F 73
-1802.0674 F 94
-1802.1397 F 72
-1802.2173 F 78
-1802.3563 F 139
-1802.4369 F 81
-1802.5478 F 111
-1802.6612 F 77
-1802.7686 F 107
-1802.8340 F 65
-1802.9543 E {"arrivato":true,"chieste":0,"davanti":"Satellite","detti":0,"dove":"115,433 78×38","fermo":116,"foglio":"PresentationHostingController<AnyV","fuori":false,"nuove":28,"ok":true,"prova":"tocca","rumori":1,"sez":"satellite","tasto":"Naviga","tipo":9,"tolte":145}
-1803.0019 F 94
-1803.4505 F 449
-1803.4505 B 322 libsystem_kernel.dylib`__ulock_wait < libdispatch.dylib`_dlock_wait < libdispatch.dylib`_dispatch_thread_event_wait_slow < libdispatch.dylib`__DISPATCH_WAIT_FOR_QUEUE__ < libdispatch.dylib`_dispatch_sync_f_slow < VectorKit`_ZN3geo9TaskQueue11barrierSyncENSt3__18functionIFvvEEE < VectorKit`_ZN2md11TaskContext21flushTileDecodeQueuesEv < VectorKit`_ZN2md5WorldD1Ev < VectorKit`_ZNSt3__116__variant_detail12__visitation6__base12__dispatcherIJLm1EEE10__dispatchB8nn190102IONS1_9__variant15__value_visitorIRZN2md24RunnableMapEngineCommandclENS_8functionIFvvEEEE3$_0EEJRNS0_6__baseILNS0_6_TraitE1EJNS8_16DisplayLinkFiredENS8_16DestroyMapEngineENS8_11RenderSceneENS8_20RenderSceneInContextEEEEEEEDcT_DpT0_ < VectorKit`___ZN2md35InteractiveMapEngineCommandExecutor11nextCommandEPU28objcproto17OS_dispatch_queue8NSObjectPKvRKNSt3__110shared_ptrIN3geo21concurrent_queue_baseINS_24RunnableMapEngineCommandENS8_19UniqueStoragePolicyISA_NS8_23ReplaceDuplicatesPolicyISA_EENS_20MapEngineCommandHashENS_21MapEngineCommandEqualEEEEEEERKNS7_INS8_9SemaphoreEEE_block_invoke < libdispatch.dylib`_dispatch_call_block_and_release < libdispatch.dylib`_dispatch_client_callout < libdispatch.dylib`_dispatch_main_queue_drain.cold.7 < libdispatch.dylib`_dispatch_main_queue_drain < libdispatch.dylib`_dispatch_main_queue_callback_4CF < CoreFoundation`__CFRUNLOOP_IS_SERVICING_THE_MAIN_DISPATCH_QUEUE__ < CoreFoundation`__CFRunLoopRun < CoreFoundation`CFRunLoopRunSpecific < GraphicsServices`GSEventRunModal < UIKitCore`-[UIApplication _run] < UIKitCore`UIApplicationMain < SwiftUI`$s7SwiftUI17KitRendererCommon33_ACC2C5639A7D76F611E170E831FCA491LLys5NeverOyXlXpFAESpySpys4Int8VGSgGXEfU_ < SwiftUI`$s7SwiftUI6runAppys5NeverOxAA0D0RzlF < SwiftUI`$s7SwiftUI3AppPAAE4mainyyFZ < Untitled Project.debug.dylib`$s16Untitled_Project9JarvisAppV5$mainyyFZ < Untitled Project.debug.dylib`__debug_main_executable_dylib_entry_point < 0x1028c93d4 < 0x10299eb98
+1866.9200 F 81
+1867.0672 F 147
+1867.0672 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezGitHub n1 accGitHub navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa104,230
+1867.1596 F 64
+1867.2055 F 46
+1867.3411 F 64
+1867.4049 F 64
+1867.4048 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezGitHub n1 accGitHub navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa104,0
+1867.4892 F 50
+1867.5539 F 65
+1867.7193 F 135
+1867.8005 F 81
+1869.6672 F 65
+1869.7839 F 117
+1869.8584 G fascia -1 riceve? accesa true spenta false rett (360.0, 119.16666666666666, 38.0, 104.93309132177578) dito (196.66665649414062, 807.0) dentro false foglio false stato 0
+1869.8585 G fascia 1 riceve? accesa false spenta false rett (0.0, 0.0, 0.0, 0.0) dito (196.66665649414062, 807.0) dentro false foglio false stato 0
+1869.8419 T giu 196.7 807.0 arrivato 1869.8607
+1869.9086 T su 196.7 807.0 arrivato 1869.9187
+1869.9188 M 0
+1869.9198 P tick
+1869.9723 F 51
+1870.1506 F 138
+1870.9838 F 67
+1871.0839 F 100
+1871.1518 E {"arrivato":true,"chieste":1,"davanti":"GitHub","detti":0,"dove":"15,769 362×75","fermo":138,"foglio":"","fuori":false,"nuove":84,"ok":true,"prova":"tocca","rumori":1,"sez":"github","tasto":"prova-quattro, 4 ore fa, Un commit di prova, Python, 3 issue","tipo":9,"tolte":36}
+1871.4338 F 132
+1871.4338 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 acc navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa104,230
+1871.9028 F 80
+1872.0365 F 134
+1872.0365 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezGitHub n1 accGitHub navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa104,230
+1872.1517 F 81
+1872.2005 F 49
+1872.2799 F 45
+1872.3307 F 51
+1872.3305 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezGitHub n1 accGitHub navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa104,0
+1872.3912 F 61
+1872.5248 F 71
+1872.5754 F 51
+1872.6736 F 98
+1872.7597 F 86
