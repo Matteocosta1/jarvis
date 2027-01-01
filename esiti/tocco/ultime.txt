@@ -1,40 +1,40 @@
-869.3851 M 0
-869.3873 F 49
-869.4771 F 73
-869.6724 F 52
-869.8679 F 51
-870.1360 F 49
-870.3070 F 110
-870.4072 F 55
-870.5506 F 143
-870.6689 E {"arrivato":true,"chieste":0,"davanti":"Bea","detti":0,"dove":"17,371 38×38","fermo":110,"foglio":"","fuori":false,"nuove":0,"ok":false,"prova":"tocca","rumori":0,"sez":"bea","tasto":"Cuore","tipo":9,"tolte":0}
-870.6705 F 52
-870.7565 F 73
-870.9228 F 54
-871.1006 F 111
-871.1839 F 83
-871.3083 F 90
-871.4505 F 142
-871.5415 F 58
-871.6834 G fascia -1 riceve? accesa true spenta false rett (359.8500000000001, 119.16666666666666, 38.0, 105.18465914023201) dito (38.33332824707031, 374.6666564941406) dentro false foglio false stato 0
-871.6836 G fascia 1 riceve? accesa false spenta false rett (0.0, 0.0, 0.0, 0.0) dito (38.33332824707031, 374.6666564941406) dentro false foglio false stato 0
-871.6349 T giu 38.3 374.7 arrivato 871.6853
-871.6888 F 81
-871.7015 T su 38.3 374.7 arrivato 871.7181
-871.7181 M 0
-871.9199 F 58
-871.9759 F 56
-872.0340 F 58
-872.1737 F 82
-872.3675 F 107
-872.5011 F 49
-872.6071 F 106
-872.6674 F 60
-872.8480 F 145
-873.0339 F 149
-873.1281 E {"arrivato":true,"chieste":0,"davanti":"Bea","detti":0,"dove":"19,355 38×38","fermo":106,"foglio":"","fuori":false,"nuove":0,"ok":false,"prova":"tocca","rumori":0,"sez":"bea","tasto":"Trainer","tipo":9,"tolte":0}
-873.1306 F 47
-873.2173 F 49
-873.5932 F 84
-873.6840 F 91
-873.7953 F 73
+931.3403 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezBea n1 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,0
+931.4192 F 79
+931.5173 F 98
+931.7172 F 182
+931.8230 F 71
+931.8753 F 52
+932.1344 F 193
+932.2907 F 156
+932.3437 F 53
+932.4432 F 83
+932.5645 F 80
+932.8558 F 52
+933.0172 F 50
+933.1646 F 109
+933.3338 F 114
+933.6339 F 208
+933.7858 F 66
+933.8230 G fascia -1 riceve? accesa true spenta false rett (359.8500000000001, 119.16666666666666, 38.0, 105.18465914023201) dito (33.0, 786.0) dentro false foglio false stato 0
+933.8231 G fascia 1 riceve? accesa false spenta false rett (0.0, 0.0, 0.0, 0.0) dito (33.0, 786.0) dentro false foglio false stato 0
+933.8137 T giu 33.0 786.0 arrivato 933.8242
+933.8804 T su 33.0 786.0 arrivato 933.8861
+933.8861 M 0
+933.8881 P tick
+934.0753 F 206
+934.0753 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
+934.3507 F 275
+934.9506 F 79
+935.0106 F 60
+935.1505 F 79
+935.1651 E {"arrivato":true,"chieste":1,"davanti":"-","detti":2,"dove":"11,764 44×44","fermo":275,"foglio":"","fuori":false,"nuove":22,"ok":true,"prova":"tocca","rumori":1,"sez":"bea","tasto":"Fotocamera","tipo":9,"tolte":44}
+935.3673 F 50
+935.4338 F 67
+939.4055 F 88
+939.5342 F 129
+939.8853 F 51
+940.0505 F 165
+940.0505 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezBea n1 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
+940.2924 F 242
+940.3506 F 58
+940.3964 F 46

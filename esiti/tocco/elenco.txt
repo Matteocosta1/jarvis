@@ -1,5 +1,5 @@
-total 46712
-drwxr-xr-x  105 runner  wheel    3360 Jan  1 12:37 .
+total 52376
+drwxr-xr-x  117 runner  wheel    3744 Jan  1 12:38 .
 drwxrwxrwt   17 root    wheel     544 Jan  1 12:26 ..
 -rw-r--r--    1 runner  wheel    2514 Jan  1 12:33 controllo-blocchi.txt
 -rw-r--r--    1 runner  wheel  189699 Jan  1 12:27 foto-inizio.jpg
@@ -9,6 +9,19 @@ drwxrwxrwt   17 root    wheel     544 Jan  1 12:26 ..
 -rw-r--r--    1 runner  wheel  226782 Jan  1 12:37 foto-tocca-bea-12.jpg
 -rw-r--r--    1 runner  wheel  229845 Jan  1 12:37 foto-tocca-bea-13.jpg
 -rw-r--r--    1 runner  wheel  229266 Jan  1 12:37 foto-tocca-bea-14.jpg
+-rw-r--r--    1 runner  wheel  225807 Jan  1 12:37 foto-tocca-bea-15.jpg
+-rw-r--r--    1 runner  wheel  226366 Jan  1 12:37 foto-tocca-bea-16.jpg
+-rw-r--r--    1 runner  wheel  232423 Jan  1 12:37 foto-tocca-bea-17.jpg
+-rw-r--r--    1 runner  wheel  228836 Jan  1 12:37 foto-tocca-bea-18.jpg
+-rw-r--r--    1 runner  wheel  227794 Jan  1 12:37 foto-tocca-bea-19.jpg
+-rw-r--r--    1 runner  wheel  233915 Jan  1 12:37 foto-tocca-bea-20.jpg
+-rw-r--r--    1 runner  wheel  229929 Jan  1 12:37 foto-tocca-bea-21.jpg
+-rw-r--r--    1 runner  wheel  226186 Jan  1 12:37 foto-tocca-bea-22.jpg
+-rw-r--r--    1 runner  wheel  227442 Jan  1 12:37 foto-tocca-bea-23.jpg
+-rw-r--r--    1 runner  wheel  224652 Jan  1 12:37 foto-tocca-bea-26.jpg
+-rw-r--r--    1 runner  wheel  228537 Jan  1 12:37 foto-tocca-bea-28.jpg
+-rw-r--r--    1 runner  wheel   71283 Jan  1 12:37 foto-tocca-bea-29.jpg
+-rw-r--r--    1 runner  wheel  227400 Jan  1 12:37 foto-tocca-bea-30.jpg
 -rw-r--r--    1 runner  wheel  226666 Jan  1 12:36 foto-tocca-bea-9.jpg
 -rw-r--r--    1 runner  wheel  227683 Jan  1 12:36 foto-tocca-bea.jpg
 -rw-r--r--    1 runner  wheel  249013 Jan  1 12:32 foto-tocca-confidente-10.jpg
@@ -100,7 +113,6 @@ drwxrwxrwt   17 root    wheel     544 Jan  1 12:26 ..
 -rw-r--r--    1 runner  wheel  245842 Jan  1 12:29 foto-tocca-telefono-36.jpg
 -rw-r--r--    1 runner  wheel  246224 Jan  1 12:29 foto-tocca-telefono-37.jpg
 -rw-r--r--    1 runner  wheel  217316 Jan  1 12:27 foto-tocca-telefono.jpg
--rw-r--r--@   1 runner  wheel       6 Jan  1 12:37 ok-686.txt
 -rw-r--r--    1 runner  wheel      18 Jan  1 12:23 prove.txt
 -rw-r--r--    1 runner  wheel     610 Jan  1 12:27 robot.log
--rw-r--r--    1 runner  wheel  327556 Jan  1 12:37 spia.log
+-rw-r--r--    1 runner  wheel  377016 Jan  1 12:38 spia.log
