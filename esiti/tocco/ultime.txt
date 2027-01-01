@@ -1,40 +1,40 @@
-2056.6174 F 75
-2056.8508 F 165
-2056.9890 E {"arrivato":true,"chieste":0,"davanti":"EDITH","detti":0,"dove":"297,83 22×34","fermo":65,"foglio":"","fuori":false,"nuove":2,"ok":true,"prova":"tocca","rumori":1,"sez":"edith","tasto":"Studio","tipo":9,"tolte":1}
-2057.0680 F 77
-2057.3506 F 206
-2057.5531 G fascia -1 riceve? accesa true spenta false rett (360.0, 119.16666666666666, 38.0, 104.93309132177578) dito (330.3333282470703, 100.33332824707031) dentro false foglio false stato 0
-2057.5532 G fascia 1 riceve? accesa false spenta false rett (0.0, 0.0, 0.0, 0.0) dito (330.3333282470703, 100.33332824707031) dentro false foglio false stato 0
-2057.5436 T giu 330.3 100.3 arrivato 2057.5545
-2057.6103 T su 330.3 100.3 arrivato 2057.6186
-2057.6186 M 0
-2057.6197 P dock5
-2057.6223 F 55
-2057.6223 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezEDITH n1 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa104,0
-2057.8531 F 46
-2058.3310 F 45
-2058.6602 F 71
-2058.7688 F 83
-2058.9565 F 155
-2059.0421 E {"arrivato":true,"chieste":0,"davanti":"EDITH","detti":0,"dove":"320,85 20×29","fermo":54,"foglio":"","fuori":false,"nuove":1,"ok":true,"prova":"tocca","rumori":0,"sez":"edith","tasto":"Sistemi","tipo":9,"tolte":2}
-2059.1085 F 65
-2059.2005 F 92
-2059.2527 G fascia -1 riceve? accesa true spenta false rett (360.0, 119.16666666666666, 38.0, 104.93309132177578) dito (350.3333282470703, 100.0) dentro false foglio false stato 0
-2059.2529 G fascia 1 riceve? accesa false spenta false rett (0.0, 0.0, 0.0, 0.0) dito (350.3333282470703, 100.0) dentro false foglio false stato 0
-2059.2436 T giu 350.3 100.0 arrivato 2059.2538
-2059.3103 T su 350.3 100.0 arrivato 2059.3185
-2059.3186 M 0
-2059.3192 P tick
-2059.4890 F 168
-2059.4890 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa104,230
-2059.6508 F 65
-2060.1435 F 109
-2060.2511 F 108
-2060.3618 F 111
-2060.4955 F 134
-2060.6056 F 110
-2060.7172 F 112
-2060.7392 E {"arrivato":true,"chieste":0,"davanti":"-","detti":0,"dove":"340,83 19×34","fermo":168,"foglio":"","fuori":false,"nuove":36,"ok":true,"prova":"tocca","rumori":1,"sez":"edith","tasto":"Pulisci la conversazione","tipo":9,"tolte":61}
-2060.9636 F 78
-2061.5769 F 134
-2061.5769 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezEDITH n1 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa104,230
+2137.6463 T giu 196.7 773.3 arrivato 2137.6628
+2137.7130 T su 196.7 773.3 arrivato 2137.7181
+2137.7182 M 0
+2137.7188 P tick
+2137.9098 F 74
+2138.7792 F 93
+2138.9506 F 116
+2139.0492 E {"arrivato":true,"chieste":1,"davanti":"EDITH","detti":0,"dove":"30,752 333×42","fermo":74,"foglio":"","fuori":false,"nuove":0,"ok":true,"prova":"tocca","rumori":1,"sez":"edith","tasto":"Controlla","tipo":9,"tolte":0}
+2139.1206 F 68
+2139.2507 F 115
+2139.4396 G fascia -1 riceve? accesa true spenta false rett (360.0, 119.16666666666666, 38.0, 104.93309132177578) dito (379.0, 171.66665649414062) dentro true foglio false stato 0
+2139.4416 G fascia 1 riceve? accesa false spenta false rett (0.0, 0.0, 0.0, 0.0) dito (379.0, 171.66665649414062) dentro false foglio false stato 0
+2139.4180 T giu 379.0 171.7 arrivato 2139.4440
+2139.4846 T su 379.0 171.7 arrivato 2139.5010
+2139.5011 M 0
+2140.5508 F 74
+2140.6839 F 116
+2140.8331 E {"arrivato":true,"chieste":0,"davanti":"EDITH","detti":0,"dove":"360,119 38×104","fermo":38,"foglio":"","fuori":false,"nuove":0,"ok":false,"prova":"tocca","rumori":0,"sez":"edith","tasto":"FILO","tipo":9,"tolte":0}
+2141.1841 F 48
+2141.2746 F 57
+2141.7688 F 85
+2142.0505 F 148
+2142.1395 F 56
+2142.2515 F 112
+2142.3558 G fascia -1 riceve? accesa true spenta false rett (360.0, 119.16666666666666, 38.0, 104.93309132177578) dito (221.0, 100.0) dentro false foglio false stato 0
+2142.3561 G fascia 1 riceve? accesa false spenta false rett (0.0, 0.0, 0.0, 0.0) dito (221.0, 100.0) dentro false foglio false stato 0
+2142.3347 T giu 221.0 100.0 arrivato 2142.3589
+2142.4014 T su 221.0 100.0 arrivato 2142.4176
+2142.4177 M 0
+2142.4369 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx221.00 dt1 ds0 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezEDITH n1 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa104,0
+2142.5237 F 71
+2142.7387 F 215
+2142.8312 F 93
+2142.9466 F 46
+2143.1069 F 59
+2143.3646 F 47
+2143.5011 F 49
+2143.5745 F 73
+2143.7340 F 115
+2143.8150 E {"arrivato":true,"chieste":0,"davanti":"EDITH","detti":0,"dove":"210,83 22×34","fermo":214,"foglio":"","fuori":false,"nuove":3,"ok":true,"prova":"tocca","rumori":1,"sez":"edith","tasto":"Workshop","tipo":9,"tolte":2}
