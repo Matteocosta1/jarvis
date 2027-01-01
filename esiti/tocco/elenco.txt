@@ -1,5 +1,9 @@
-total 16
-drwxr-xr-x   4 runner  wheel  128 Jan  1 02:14 .
-drwxrwxrwt  17 root    wheel  544 Jan  1 02:13 ..
--rw-r--r--   1 runner  wheel   18 Jan  1 02:09 prove.txt
--rw-r--r--   1 runner  wheel  499 Jan  1 02:14 robot.log
+total 824
+drwxr-xr-x   8 runner  wheel     256 Jan  1 02:14 .
+drwxrwxrwt  18 root    wheel     576 Jan  1 02:15 ..
+-rw-r--r--   1 runner  wheel       4 Jan  1 02:14 fine.txt
+-rw-r--r--   1 runner  wheel  189693 Jan  1 02:14 foto-inizio.jpg
+-rw-r--r--   1 runner  wheel  168841 Jan  1 02:14 foto-tastiera.jpg
+-rw-r--r--   1 runner  wheel      18 Jan  1 02:09 prove.txt
+-rw-r--r--   1 runner  wheel     659 Jan  1 02:14 robot.log
+-rw-r--r--   1 runner  wheel   42569 Jan  1 02:15 spia.log

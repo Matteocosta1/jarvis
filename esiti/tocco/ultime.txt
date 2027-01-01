@@ -1,0 +1,40 @@
+366.9890 F 50
+367.1371 F 107
+367.2246 E {"i":5,"ingrandita":5,"prova":"tastiera-dock-tocco"}
+367.2410 F 57
+367.2409 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 navnormale bor0.00 P0.00 riv0.00 ks1 si0 fa106,230
+367.5544 F 53
+367.5965 G fascia -1 riceve? accesa true spenta false rett (362.85, 118.16666666666666, 38.0, 106.18465914023201) dito (357.3333282470703, 99.0) dentro false foglio false stato 0
+367.5965 G fascia 1 riceve? accesa true spenta false rett (0.0, 262.0, 64.0, 230.0) dito (357.3333282470703, 99.0) dentro false foglio false stato 0
+367.5769 T giu 357.3 99.0 arrivato 367.5972
+367.6009 F 47
+367.6435 T su 357.3 99.0 arrivato 367.6513
+367.6514 M 0
+367.6534 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx357.50 dt1 ds6 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 navnormale bor0.00 P0.00 riv0.00 ks1 si0 fa106,230
+367.7640 F 46
+367.9467 E {"i":6,"ingrandita":6,"prova":"tastiera-dock-tocco"}
+367.9748 F 74
+367.9748 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 navnormale bor0.00 P0.00 riv0.00 ks1 si0 fa106,230
+368.1368 F 100
+368.2071 F 55
+368.3380 G fascia -1 riceve? accesa true spenta false rett (362.85, 118.16666666666666, 38.0, 106.18465914023201) dito (375.3333282470703, 99.0) dentro false foglio false stato 0
+368.3381 G fascia 1 riceve? accesa true spenta false rett (0.0, 262.0, 64.0, 230.0) dito (375.3333282470703, 99.0) dentro false foglio false stato 0
+368.3099 T giu 375.3 99.0 arrivato 368.3395
+368.3766 T su 375.3 99.0 arrivato 368.3859
+368.3860 M 0
+368.3902 F 49
+368.3901 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx375.33 dt1 ds7 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 navnormale bor0.00 P0.00 riv0.00 ks1 si0 fa106,230
+368.5401 F 52
+368.6675 E {"i":7,"ingrandita":7,"prova":"tastiera-dock-tocco"}
+368.8592 F 256
+368.8591 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 navnormale bor0.00 P0.00 riv0.00 ks1 si0 fa105,230
+368.9505 F 91
+368.9505 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
+369.0845 F 117
+369.2349 F 150
+369.3544 F 120
+369.4533 F 69
+369.4765 I finita tastiera in 7.9 s, fotogrammi 798
+369.4771 I fine
+389.0836 F 133
+390.4518 F 117
