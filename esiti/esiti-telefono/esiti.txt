@@ -84,3 +84,10 @@
 1545.5934 E {"attesa":"app","attiva":true,"chi":"app","con":"-","davanti":"Satellite","fermo":431,"frase":"come arrivo allo studio","ok":true,"prova":"incrocio","resta":"Satellite","si":"","stato":""}
 1550.5040 E {"attesa":"cervello","attiva":true,"chi":"cervello","con":"meteo","davanti":"Meteo","fermo":80,"frase":"rispondi alla mail di Marco","ok":true,"prova":"incrocio","resta":"Meteo","si":"","stato":""}
 1555.3802 E {"attesa":"cervello","attiva":true,"chi":"cervello","con":"meteo","davanti":"Meteo","fermo":87,"frase":"scrivile un messaggio d'auguri","ok":true,"prova":"incrocio","resta":"Meteo","si":"","stato":""}
+1639.2098 E {"attesa":"app","attiva":true,"chi":"app","con":"meteo","davanti":"Studio","fermo":692,"frase":"apri il laboratorio","ok":true,"prova":"incrocio","resta":"Studio","si":"","stato":""}
+1644.8492 E {"attesa":"app","attiva":true,"chi":"app","con":"spesa","davanti":"Ricordi","fermo":352,"frase":"vai in traccia","ok":true,"prova":"incrocio","resta":"Ricordi","si":"","stato":""}
+1647.1329 E {"attesa":"app","attiva":true,"chi":"app","con":"-","davanti":"-","fermo":66,"frase":"non ora","ok":true,"prova":"incrocio","resta":"-","si":"","stato":""}
+1651.5248 E {"attesa":"app","attiva":true,"chi":"app","con":"meteo","davanti":"-","fermo":97,"frase":"togli tutto","ok":true,"prova":"incrocio","resta":"-","si":"","stato":""}
+1655.9716 E {"attesa":"app","attiva":true,"chi":"app","con":"spesa","davanti":"-","fermo":115,"frase":"togli tutto","ok":true,"prova":"incrocio","resta":"-","si":"","stato":""}
+1655.9720 I finita incroci in 315.4 s, fotogrammi 17560
+1655.9722 I fine

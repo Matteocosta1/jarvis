@@ -1,0 +1,10 @@
+total 2008
+drwxr-xr-x   9 runner  wheel     288 Jan  1 12:53 .
+drwxrwxrwt  22 root    wheel     704 Jan  1 12:53 ..
+-rw-r--r--   1 runner  wheel   28728 Jan  1 12:48 controllo-blocchi.txt
+-rw-r--r--   1 runner  wheel       4 Jan  1 12:53 fine.txt
+-rw-r--r--   1 runner  wheel  196440 Jan  1 12:50 foto-incrocio-aggiungi_il_burro.jpg
+-rw-r--r--   1 runner  wheel  189491 Jan  1 12:42 foto-inizio.jpg
+-rw-r--r--   1 runner  wheel      17 Jan  1 12:42 prove.txt
+-rw-r--r--   1 runner  wheel    1400 Jan  1 12:53 robot.log
+-rw-r--r--   1 runner  wheel  589008 Jan  1 12:53 spia.log
