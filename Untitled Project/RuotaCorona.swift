@@ -110,10 +110,12 @@ final class RuotaCorona: NSObject, ObservableObject {
     /// Spegne l'ologramma (toccato, una sezione si apre, 5 s senza scegliere niente). 7 nov (il signore: «se giro la ruota non
     /// torna più alla posizione iniziale»): spenta, la corona torna da sola com'era prima di girarla, con la stessa molla dello
     /// scatto (circa mezzo secondo, senza suoni né vibrazioni): a riposo le icone sono sempre al loro posto, coi gruppi di sempre.
+    /// 1 gen 2027: si scrive solo quello che cambia. A ogni sezione aperta la ruota era già spenta, ma riscriverla faceva rifare i conti allo schermo una
+    /// volta in più, proprio mentre la sezione sale.
     func spegni() {
-        vivo = false
-        creataDa = nil
-        scelta = -1
+        if vivo { vivo = false }
+        if creataDa != nil { creataDa = nil }
+        if scelta != -1 { scelta = -1 }
         dito = nil
         molla = nil
         torna()
