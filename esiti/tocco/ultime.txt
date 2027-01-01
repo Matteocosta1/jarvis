@@ -1,40 +1,40 @@
-2395.7277 F 106
-2395.8338 F 106
-2395.9382 F 104
-2397.6668 E {"chieste":"","davanti":"-","ok":false,"prova":"tocca-sezione","reparto":"profiler"}
-2397.7272 F 60
-2397.8338 F 100
-2397.8950 E {"ok":true,"prova":"tocca-finita","schermate":1,"sez":"profiler","tasti":0}
-2398.1521 F 101
-2398.7298 F 179
-2398.7297 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezProfiler n1 accProfiler navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa104,230
-2398.8031 F 73
-2398.8979 F 51
-2398.9440 F 46
-2399.0507 F 66
-2399.1269 F 49
-2399.2005 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezProfiler n1 accProfiler navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa104,0
-2399.4173 F 91
-2399.4672 F 50
-2400.8299 F 46
-2401.0351 F 177
-2401.0351 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 acc navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa104,230
-2401.0899 F 55
-2401.3506 F 65
-2401.4090 F 58
-2401.5712 F 104
-2401.6738 F 103
-2401.7776 F 104
-2401.8839 F 106
-2401.9891 F 105
-2402.0937 F 105
-2402.2005 F 107
-2402.3468 F 80
-2402.7937 F 60
-2403.1692 F 376
-2403.1692 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezTrainer n1 accTrainer navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa104,230
-2403.2522 B 330 libFontParser.dylib`_Z12StretchGlyphP13fsg_SplineKeyP15fnt_ElementTypePK14transformStatePNSt3__110unique_ptrIA_fNS6_14default_deleteIS8_EEEEhPhj < libFontParser.dylib`_Z12StretchGlyphP13fsg_SplineKeyP15fnt_ElementTypePK14transformStatePNSt3__110unique_ptrIA_fNS6_14default_deleteIS8_EEEEhPhj < libFontParser.dylib`_Z18CreateGlyphOutlineP13fsg_SplineKeyth < libFontParser.dylib`_Z18CreateGlyphElementP13fsg_SplineKeyihh < libFontParser.dylib`_Z22CreateScalerGlyphBlockP13fsg_SplineKeyP13memoryContextPK11scalerGlyph < libFontParser.dylib`_Z16AssureGlyphBlockP13fsg_SplineKeyP13memoryContextP11scalerGlyph < libFontParser.dylib`TTRenderGlyphs < libFontParser.dylib`_ZNK19TConcreteFontScaler13CopyGlyphPathEtPK17CGAffineTransform < libFontParser.dylib`_ZNK7TFPFont13CopyGlyphPathEj < libFontParser.dylib`_ZNK7TFPFont13CopyGlyphPathEPK17CGAffineTransformj < libFontParser.dylib`FPFontCopyGlyphPath < CoreGraphics`CGFontCreateGlyphPath < CoreGraphics`CGGlyphBuilderLockBitmaps < CoreGraphics`render_glyphs < CoreGraphics`draw_glyph_bitmaps < CoreGraphics`ripc_DrawGlyphs < CoreGraphics`_ZN2CG11DisplayList14executeEntriesENSt3__111__wrap_iterIPNS1_10shared_ptrIKNS_16DisplayListEntryEEEEES8_P17CGContextDelegateP16CGRenderingStateP8CGGStackPK6CGRectPK14__CFDictionaryb < CoreGraphics`CGDisplayListDrawInContextDelegate < QuartzCore`CABackingStoreUpdate_ < QuartzCore`___ZN2CA5Layer8display_Ev_block_invoke < QuartzCore`-[CALayer _display] < QuartzCore`_ZN2CA5Layer28layout_and_display_if_neededEPNS_11TransactionE < QuartzCore`_ZN2CA7Context18commit_transactionEPNS_11TransactionEdPd < QuartzCore`_ZN2CA11Transaction6commitEv < QuartzCore`_ZN2CA11Transaction25flush_as_runloop_observerEb < UIKitCore`_UIApplicationFlushCATransaction < UIKitCore`__setupUpdateSequence_block_invoke_2 < UIKitCore`_UIUpdateSequenceRun < UIKitCore`schedulerStepScheduledMainSection < UIKitCore`runloopSourceCallback < CoreFoundation`__CFRUNLOOP_IS_CALLING_OUT_TO_A_SOURCE0_PERFORM_FUNCTION__ < CoreFoundation`__CFRunLoopDoSource0 < CoreFoundation`__CFRunLoopDoSources0 < CoreFoundation`__CFRunLoopRun < CoreFoundation`CFRunLoopRunSpecific < GraphicsServices`GSEventRunModal < UIKitCore`-[UIApplication _run] < UIKitCore`UIApplicationMain < SwiftUI`$s7SwiftUI17KitRendererCommon33_ACC2C5639A7D76F611E170E831FCA491LLys5NeverOyXlXpFAESpySpys4Int8VGSgGXEfU_ < SwiftUI`$s7SwiftUI6runAppys5NeverOxAA0D0RzlF < SwiftUI`$s7SwiftUI3AppPAAE4mainyyFZ < Untitled Project.debug.dylib`$s16Untitled_Project9JarvisAppV5$mainyyFZ < Untitled Project.debug.dylib`__debug_main_executable_dylib_entry_point < 0x1028c93d4 < 0x10299eb98
-2403.4941 F 53
-2403.5672 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezTrainer n1 accTrainer navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa104,0
-2403.8008 F 98
-2403.8533 F 53
+2472.0688 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezLiDAR n1 accLiDAR navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa104,230
+2472.3390 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezLiDAR n1 accLiDAR navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa104,0
+2472.6672 F 50
+2474.8193 F 63
+2474.9030 G fascia -1 riceve? accesa true spenta false rett (360.0, 119.16666666666666, 38.0, 104.93309132177578) dito (102.33332824707031, 205.66665649414062) dentro false foglio false stato 0
+2474.9030 G fascia 1 riceve? accesa false spenta false rett (0.0, 0.0, 0.0, 0.0) dito (102.33332824707031, 205.66665649414062) dentro false foglio false stato 0
+2474.8847 T giu 102.3 205.7 arrivato 2474.9041
+2474.9508 T su 102.3 205.7 arrivato 2474.9675
+2474.9676 M 0
+2474.9679 P tick
+2476.0206 F 67
+2476.0757 E {"arrivato":true,"chieste":0,"davanti":"LiDAR","detti":0,"dove":"11,185 182×41","fermo":20,"foglio":"","fuori":false,"nuove":0,"ok":true,"prova":"tocca","rumori":1,"sez":"lidar","tasto":"OLOGRAMMA","tipo":9,"tolte":0}
+2476.1672 F 67
+2476.2196 G fascia -1 riceve? accesa true spenta false rett (360.0, 119.16666666666666, 38.0, 104.93309132177578) dito (291.0, 205.66665649414062) dentro false foglio false stato 0
+2476.2197 G fascia 1 riceve? accesa false spenta false rett (0.0, 0.0, 0.0, 0.0) dito (291.0, 205.66665649414062) dentro false foglio false stato 0
+2476.2089 T giu 291.0 205.7 arrivato 2476.2207
+2476.2756 T su 291.0 205.7 arrivato 2476.2846
+2476.2846 M 0
+2476.2851 P tick
+2477.3130 F 46
+2477.3889 F 72
+2477.4471 E {"arrivato":true,"chieste":0,"davanti":"LiDAR","detti":0,"dove":"199,185 182×41","fermo":33,"foglio":"","fuori":false,"nuove":0,"ok":true,"prova":"tocca","rumori":1,"sez":"lidar","tasto":"TEXTURE","tipo":9,"tolte":0}
+2477.5417 F 70
+2477.6886 G fascia -1 riceve? accesa true spenta false rett (360.0, 119.16666666666666, 38.0, 104.93309132177578) dito (196.66665649414062, 732.3333282470703) dentro false foglio false stato 0
+2477.6887 G fascia 1 riceve? accesa false spenta false rett (0.0, 0.0, 0.0, 0.0) dito (196.66665649414062, 732.3333282470703) dentro false foglio false stato 0
+2477.6746 T giu 196.7 732.3 arrivato 2477.6901
+2477.7413 T su 196.7 732.3 arrivato 2477.7521
+2477.7521 M 0
+2477.7526 P tick
+2477.8374 F 82
+2478.7838 F 45
+2478.8016 E {"arrivato":true,"chieste":0,"davanti":"LiDAR","detti":0,"dove":"11,714 371×36","fermo":81,"foglio":"","fuori":false,"nuove":7,"ok":true,"prova":"tocca","rumori":1,"sez":"lidar","tasto":"SCANSIONA","tipo":9,"tolte":35}
+2479.0517 F 101
+2479.0516 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 acc navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa104,230
+2479.6635 F 195
+2479.6635 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezLiDAR n1 accLiDAR navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa104,230
+2479.7839 F 120
+2479.8672 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezLiDAR n1 accLiDAR navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa104,0
+2480.3672 F 48
+2482.2084 E {"ok":true,"prova":"tocca-finita","schermate":1,"sez":"lidar","tasti":9}

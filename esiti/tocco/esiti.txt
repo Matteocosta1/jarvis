@@ -506,3 +506,25 @@
 2387.5823 E {"ok":true,"prova":"tocca-finita","schermate":1,"sez":"sentinella","tasti":0}
 2397.6668 E {"chieste":"","davanti":"-","ok":false,"prova":"tocca-sezione","reparto":"profiler"}
 2397.8950 E {"ok":true,"prova":"tocca-finita","schermate":1,"sez":"profiler","tasti":0}
+2408.1546 E {"chieste":"","davanti":"Trainer","ok":true,"prova":"tocca-sezione","reparto":"allenatore"}
+2409.8980 E {"arrivato":true,"chieste":0,"davanti":"Trainer","detti":0,"dove":"284,59 44×44","fermo":55,"foglio":"","fuori":false,"nuove":0,"ok":true,"prova":"tocca","rumori":1,"sez":"allenatore","tasto":"Cambia fotocamera","tipo":9,"tolte":0}
+2411.2005 E {"arrivato":true,"chieste":0,"davanti":"Trainer","detti":0,"dove":"15,713 89×32","fermo":31,"foglio":"","fuori":false,"nuove":0,"ok":false,"prova":"tocca","rumori":0,"sez":"allenatore","tasto":"Busto","tipo":9,"tolte":0}
+2412.6167 E {"arrivato":true,"chieste":0,"davanti":"Trainer","detti":0,"dove":"105,713 90×32","fermo":33,"foglio":"","fuori":false,"nuove":1,"ok":true,"prova":"tocca","rumori":0,"sez":"allenatore","tasto":"Mani","tipo":9,"tolte":1}
+2413.8585 E {"arrivato":true,"chieste":0,"davanti":"Trainer","detti":0,"dove":"196,713 89×32","fermo":19,"foglio":"","fuori":false,"nuove":0,"ok":false,"prova":"tocca","rumori":0,"sez":"allenatore","tasto":"Ginocchia","tipo":9,"tolte":0}
+2415.6016 E {"arrivato":true,"chieste":0,"davanti":"Trainer","detti":0,"dove":"286,713 91×32","fermo":126,"foglio":"","fuori":false,"nuove":12,"ok":true,"prova":"tocca","rumori":0,"sez":"allenatore","tasto":"Ologramma","tipo":9,"tolte":18}
+2420.3317 E {"arrivato":true,"chieste":0,"davanti":"Trainer","detti":0,"dove":"15,754 174×48","fermo":33,"foglio":"","fuori":false,"nuove":1,"ok":true,"prova":"tocca","rumori":1,"sez":"allenatore","tasto":"Azzera","tipo":9,"tolte":1}
+2424.1479 E {"arrivato":true,"chieste":1,"davanti":"Trainer","detti":0,"dove":"203,754 174×48","fermo":2771,"foglio":"","fuori":false,"nuove":1,"ok":false,"prova":"tocca","rumori":1,"sez":"allenatore","tasto":"Fine serie","tipo":9,"tolte":1}
+2424.3041 E {"ok":true,"prova":"tocca-finita","schermate":1,"sez":"allenatore","tasti":7}
+2434.2247 E {"chieste":"","davanti":"-","ok":false,"prova":"tocca-sezione","reparto":"occhi"}
+2434.3881 E {"ok":true,"prova":"tocca-finita","schermate":1,"sez":"occhi","tasti":0}
+2444.3370 E {"chieste":"","davanti":"LiDAR","ok":true,"prova":"tocca-sezione","reparto":"lidar"}
+2449.2194 E {"arrivato":true,"chieste":0,"davanti":"LiDAR","detti":0,"dove":"11,113 119×40","fermo":97,"foglio":"","fuori":false,"nuove":0,"ok":true,"prova":"tocca","rumori":1,"sez":"lidar","tasto":"INTERNO","tipo":9,"tolte":0}
+2450.9321 E {"arrivato":true,"chieste":0,"davanti":"LiDAR","detti":0,"dove":"136,113 119×40","fermo":48,"foglio":"","fuori":false,"nuove":10,"ok":true,"prova":"tocca","rumori":1,"sez":"lidar","tasto":"ESTERNO","tipo":9,"tolte":9}
+2456.0678 E {"arrivato":true,"chieste":0,"davanti":"LiDAR","detti":0,"dove":"262,113 119×40","fermo":45,"foglio":"","fuori":false,"nuove":9,"ok":true,"prova":"tocca","rumori":1,"sez":"lidar","tasto":"SETUP","tipo":9,"tolte":9}
+2461.1160 E {"arrivato":true,"chieste":0,"davanti":"LiDAR","detti":0,"dove":"11,147 119×40","fermo":39,"foglio":"","fuori":false,"nuove":9,"ok":true,"prova":"tocca","rumori":1,"sez":"lidar","tasto":"OGGETTO","tipo":9,"tolte":9}
+2466.2692 E {"arrivato":true,"chieste":0,"davanti":"LiDAR","detti":0,"dove":"136,147 119×40","fermo":45,"foglio":"","fuori":false,"nuove":12,"ok":true,"prova":"tocca","rumori":1,"sez":"lidar","tasto":"CORPO","tipo":9,"tolte":11}
+2471.3004 E {"arrivato":true,"chieste":0,"davanti":"LiDAR","detti":0,"dove":"262,147 119×40","fermo":44,"foglio":"","fuori":false,"nuove":20,"ok":true,"prova":"tocca","rumori":1,"sez":"lidar","tasto":"MISURA","tipo":9,"tolte":22}
+2476.0757 E {"arrivato":true,"chieste":0,"davanti":"LiDAR","detti":0,"dove":"11,185 182×41","fermo":20,"foglio":"","fuori":false,"nuove":0,"ok":true,"prova":"tocca","rumori":1,"sez":"lidar","tasto":"OLOGRAMMA","tipo":9,"tolte":0}
+2477.4471 E {"arrivato":true,"chieste":0,"davanti":"LiDAR","detti":0,"dove":"199,185 182×41","fermo":33,"foglio":"","fuori":false,"nuove":0,"ok":true,"prova":"tocca","rumori":1,"sez":"lidar","tasto":"TEXTURE","tipo":9,"tolte":0}
+2478.8016 E {"arrivato":true,"chieste":0,"davanti":"LiDAR","detti":0,"dove":"11,714 371×36","fermo":81,"foglio":"","fuori":false,"nuove":7,"ok":true,"prova":"tocca","rumori":1,"sez":"lidar","tasto":"SCANSIONA","tipo":9,"tolte":35}
+2482.2084 E {"ok":true,"prova":"tocca-finita","schermate":1,"sez":"lidar","tasti":9}
