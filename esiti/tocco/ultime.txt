@@ -1,40 +1,40 @@
-477.1777 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr0.28 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
-477.2755 F 98
-477.2754 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr0.34 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
-477.3039 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr0.38 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
-477.3259 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr0.39 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
-477.3589 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr0.40 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
-477.3899 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr0.41 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
-477.6045 F 183
-477.6044 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr0.42 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
-477.7737 F 169
-477.7737 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr0.46 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
-477.8339 F 60
-477.8339 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr0.53 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
-477.8623 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr0.56 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
-477.8911 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr0.57 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
-477.9183 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr0.58 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
-477.9346 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr0.59 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
-478.0673 F 49
-478.1131 F 46
-478.1131 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr0.61 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
-478.1673 F 54
-478.1672 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr0.63 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
-478.2183 F 51
-478.2183 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr0.67 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
-478.2519 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr0.71 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
-478.2687 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr0.73 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
-478.3092 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr0.74 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
-478.3605 F 51
-478.3604 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr0.76 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
-478.4339 F 73
-478.4339 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr0.80 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
-478.4874 F 54
-478.4874 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr0.84 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
-478.5340 F 47
-478.5339 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr0.89 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
-478.5753 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr0.92 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
-478.6115 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr0.96 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
-478.6853 F 74
-478.6853 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr0.97 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
-478.7180 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
+542.9424 F 75
+543.0719 F 54
+543.1839 F 82
+543.2579 F 52
+543.3563 G fascia -1 riceve? accesa true spenta false rett (359.8500000000001, 119.16666666666666, 38.0, 105.18465914023201) dito (343.6666564941406, 81.0) dentro false foglio false stato 0
+543.3569 G fascia 1 riceve? accesa false spenta false rett (0.0, 0.0, 0.0, 0.0) dito (343.6666564941406, 81.0) dentro false foglio false stato 0
+543.2724 T giu 343.7 81.0 arrivato 543.3656
+543.3391 T su 343.7 81.0 arrivato 543.3684
+543.3685 M 0
+543.3691 P tick
+543.4356 F 178
+543.4942 F 59
+543.6228 F 105
+543.7732 F 121
+543.8840 F 111
+543.9509 F 67
+544.0029 F 52
+544.0963 E {"dove":"305,59 76×44","ferma-ms":178,"ok":true,"prova":"ws-tocco","tasto":"Torna al Workshop"}
+544.0971 E {"ferma-ms":178,"ok":true,"prova":"ws-corsa-progetto","volta":2}
+544.1506 F 148
+544.2073 F 57
+544.3103 F 103
+544.4568 F 147
+544.6339 F 177
+544.7505 F 117
+544.8839 F 133
+544.9883 F 66
+545.2008 F 183
+545.3279 G fascia -1 riceve? accesa true spenta false rett (359.8500000000001, 119.16666666666666, 38.0, 105.18465914023201) dito (120.66665649414062, 470.3333282470703) dentro false foglio false stato 0
+545.3281 G fascia 1 riceve? accesa false spenta false rett (0.0, 0.0, 0.0, 0.0) dito (120.66665649414062, 470.3333282470703) dentro false foglio false stato 0
+545.3090 T giu 120.7 470.3 arrivato 545.3311
+545.3756 T su 120.7 470.3 arrivato 545.3849
+545.3850 M 0
+545.3859 P tick
+545.5236 F 136
+545.6339 F 79
+545.7507 F 76
+545.9235 F 139
+546.0803 F 101
+546.1193 E {"dove":"82,461 77×18","ferma-ms":139,"ok":true,"prova":"ws-tocco","tasto":"Magazzino"}

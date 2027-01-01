@@ -1,1 +1,27 @@
 475.6872 I regista partito
+483.8143 E {"angoli":[2.3561944901923448,2.5446900494077322,2.7331856086231197,2.9216811678385071,3.1101767270538945,3.2986722862692819,3.7384952577718527,3.9269908169872401,4.1154863762026279,4.3039819354180153,4.4924774946334027,4.9323004661359739,5.1207960253513614,5.3092915845667488,5.4977871437821362,5.6862827029975236,6.1261056745000948,6.3146012337154822,6.5030967929308696,6.691592352146257,6.8800879113616444,7.0685834705770318,7.476990515543708,7.6654860747590954,7.8539816339744828,8.0424771931898711,8.2309727524052576],"bassa":[10,425,117,150],"chat":[611.5,754],"corona":[-4.8500000000000227,143.16666666666666,402.70000000000016,372],"dock":[209.66666666666666,83,172.33333333333329,34.333333333333329],"fasciaAlta":[359.85000000000008,119.16666666666666,38,105.18465914023201],"fasciaPagine":[0,385,64,230],"fila":[220.66666666666666,242.66666666666666,264.5,286.33333333333331,308.66666666666663,330.33333333333337,350.16666666666663,370.83333333333326],"lato":372,"nomi":["Diario","Confidente","Vitals","Sonno","Cuore","Trainer","Briefing","Meteo","Email","Messaggi","Spesa","Occhi","Cucina","Scanner","Shazam","Foto","Ricordi","Interprete","Browser","Serata","Telefono","LiDAR","Sentinella","Profiler","Wiretap","Satellite","Bea"],"prova":"geometria","schermo":[393,852],"sicura":[59,34],"sottoIcone":117.16666666666666}
+484.0658 I prova workshop-corsa
+484.0801 E {"ok":true,"prova":"ws-racconto","scene":9}
+486.3461 E {"davanti":"Workshop","errore":"-","ferma-ms":739,"ms":2264,"ok":false,"presa":true,"prova":"ws-apre"}
+486.9423 I isola del Workshop: senza gettone
+487.1398 E {"frase":"crea un'app per i lotti in magazzino","ms":460,"ok":true,"prova":"ws-voce","risposta":"Ci lavoro, Sir: di solito un paio di minuti. Può fare altro, Le dico io quando è pronta."}
+489.7938 E {"ok":true,"prova":"ws-chiudi"}
+491.0637 E {"chiusa-ms":0,"ferma-aprendo-ms":282,"ferma-chiudendo-ms":243,"ok":true,"prova":"ws-corsa","volta":0}
+491.9903 E {"chiusa-ms":156,"ferma-aprendo-ms":209,"ferma-chiudendo-ms":210,"ok":true,"prova":"ws-corsa","volta":1}
+498.0156 E {"chiusa-ms":-1,"ferma-aprendo-ms":142,"ferma-chiudendo-ms":411,"ok":false,"prova":"ws-corsa","volta":2}
+499.1431 E {"chiusa-ms":131,"ferma-aprendo-ms":221,"ferma-chiudendo-ms":164,"ok":true,"prova":"ws-corsa","volta":3}
+501.7497 E {"chiusa-ms":0,"ferma-aprendo-ms":198,"ferma-chiudendo-ms":175,"ok":true,"prova":"ws-corsa","volta":4}
+504.1788 E {"chiusa-ms":165,"ferma-aprendo-ms":331,"ferma-chiudendo-ms":217,"ok":true,"prova":"ws-corsa","volta":5}
+506.8319 E {"chiusa-ms":0,"ferma-aprendo-ms":244,"ferma-chiudendo-ms":218,"ok":true,"prova":"ws-corsa","volta":6}
+509.2307 E {"chiusa-ms":205,"ferma-aprendo-ms":321,"ferma-chiudendo-ms":237,"ok":true,"prova":"ws-corsa","volta":7}
+523.6540 R pagina ferma dopo trascinata: 1838 ms, da 292 a 479 di 736
+526.8356 E {"dove":"82,590 77×18","ferma-ms":595,"ok":false,"prova":"ws-tocco","tasto":"Magazzino"}
+531.1213 E {"dove":"305,59 76×44","ferma-ms":1099,"ok":false,"prova":"ws-tocco","tasto":"Torna al Workshop"}
+531.2144 E {"ferma-ms":1099,"ok":false,"prova":"ws-corsa-progetto","volta":0}
+534.0359 E {"dove":"82,461 77×18","ferma-ms":555,"ok":false,"prova":"ws-tocco","tasto":"Magazzino"}
+539.3330 E {"dove":"305,59 76×44","ferma-ms":873,"ok":false,"prova":"ws-tocco","tasto":"Torna al Workshop"}
+539.4100 E {"ferma-ms":873,"ok":false,"prova":"ws-corsa-progetto","volta":1}
+541.5971 E {"dove":"82,461 77×18","ferma-ms":151,"ok":true,"prova":"ws-tocco","tasto":"Magazzino"}
+544.0963 E {"dove":"305,59 76×44","ferma-ms":178,"ok":true,"prova":"ws-tocco","tasto":"Torna al Workshop"}
+544.0971 E {"ferma-ms":178,"ok":true,"prova":"ws-corsa-progetto","volta":2}
+546.1193 E {"dove":"82,461 77×18","ferma-ms":139,"ok":true,"prova":"ws-tocco","tasto":"Magazzino"}
