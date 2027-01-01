@@ -186,7 +186,7 @@ struct ContentView: View {
                 if let b = UserDefaults.standard.string(forKey: "provaBanco") { BancoProveOlo(sezione: b) }
             }
             #endif
-            .onChange(of: jarvis.chiudiChiesto) {                // «Jarvis, chiudi» / «torna»: si torna alla schermata principale
+            .onChange(of: jarvis.chiudiChiesto) { _, _ in        // «Jarvis, chiudi» / «torna»: si torna alla schermata principale
                 if tendinaAperta { chiudiTendina() }               // decisione 15: «Jarvis, chiudi» manda su anche la tendina PROTOCOLLI
                 if naviga.modo == .sfoglio, pila.voceDavanti == nil { naviga.chiesta = .esci; return }   // le pagine olografiche aperte da JARVIS
                 if jarvis.documento != nil { jarvis.documento = nil; return }   // 23 dic: l'anteprima del documento sta sopra a tutto: «chiudi» chiude lei
@@ -240,11 +240,7 @@ struct ContentView: View {
             // 23 nov (il signore: «fai le 38 miniature dalle sezioni vere… c'è aperto Mail, lì ci va la miniatura di Mail»): la tab
             // PAGINE non fotografa più le sezioni: ogni carta ha la miniatura fissa della sua sezione (Assets «Miniatura-<nome>»)
             // comandi vocali: «attiva la Sentinella», «apri il Wiretap», «fammi un profilo», «fai un giro»
-            .onChange(of: jarvis.repartiChiesti) {
-                guard let r = jarvis.repartoRichiesto else { return }
-                jarvis.repartoRichiesto = nil
-                apriReparto(r)
-            }
+            .onChange(of: jarvis.repartiChiesti) { _, _ in repartoChiesto() }
             .onChange(of: mostraLidar, initial: true) { _, aperto in jarvis.lidarAperto = aperto }
             // 4 nov: gli Occhi e l'Interprete aperti da JARVIS («cosa vedi?», «traduci in inglese») salgono nel contenitore e la
             // sezione davanti va dietro da sola; si chiude solo quello che starebbe sopra di loro (la pagina web, il menu SISTEMI…)
@@ -285,32 +281,36 @@ struct ContentView: View {
                 }
                 .ignoresSafeArea()
             }
-            .onAppear {
-                Aptica.prepara()
-                preparaPalco()                                                              // MARK XVI: icone, cerchi, ruota e dita
-                MotoreGuida.condiviso.parla = { [jarvis] frase in jarvis.annuncia(frase) }   // build 23: la GUIDA di SATELLITE parla
-                Regia.condivisa.pila = pila                                                 // 12.0 (10): la regia vede le sezioni aperte
-                Regia.condivisa.vai = { strada in regiaVai(strada) }                        // e le muove
-                MiniSezioni.chiedi = { frase in chiedi(frase) }                              // 14.0 (33): le domande dai tasti della 3V
-                MiniSezioni.chiediDiario = { domanda in jarvis.chiediDiario(domanda) }       // 14.0 (36): il Diario dalla 3V, senza chiuderlo
-                MiniSezioni.annuncia = { [jarvis] frase, seguito in seguito ? jarvis.annunciaConSeguito(frase) : jarvis.annuncia(frase) }   // 14.0 (37): frasi fisse dei tasti della 3V
-                MiniSezioni.mandaDietro = { mandaDietroDavanti() }                           // 15.0 (2): dopo lo scatto torna nella tab alta
-                // 14 nov (il signore: «avvio l'Apple Watch e l'iPhone appoggiato, con JARVIS chiuso, fa il suono di avvio; a volte
-                // anche mentre ascolto le canzoni»): l'orologio, parlando con l'iPhone (parola d'ordine, MUSICA), sveglia l'app in
-                // sottofondo e iOS ne costruisce la schermata: partiva la sequenza d'avvio con la sua musica. Dietro, l'avvio aspetta:
-                // parte solo quando lui apre davvero JARVIS.
-                if UIApplication.shared.applicationState == .background { avvioRimandato = true } else { accendi() }
-                if Portachiavi.leggi().isEmpty, !UserDefaults.standard.bool(forKey: "provaTastiera") { mostraImpostazioni = true; return }
-                if primaApertura {
-                    primaApertura = false
-                    if comandi.richiesta == nil && ascoltaApertura {
-                        // sul Mac il microfono non cancella l'eco: aperto subito registrerebbe la musica d'avvio e la chat che si carica,
-                        // e dalla trascrizione vuota verrebbe «Non ho capito, Sir». Lì si apre a sequenza finita.
-                        ascoltaDopoAvvio = true                         // iPhone e Mac: dopo l'avvio, così musica e pulsazioni escono a pieno volume
-                    }
-                }
-                eseguiComando()
+            .onAppear { allaComparsa() }
+    }
+
+    /// La schermata compare: chi la comanda da fuori si aggancia, poi l'avvio. (1 gen 2027: fuori dalla catena qui sopra, che per il compilatore era al limite:
+    /// sul Mac di GitHub una riga in più l'ha fermato.)
+    private func allaComparsa() {
+        Aptica.prepara()
+        preparaPalco()                                                              // MARK XVI: icone, cerchi, ruota e dita
+        MotoreGuida.condiviso.parla = { [jarvis] frase in jarvis.annuncia(frase) }   // build 23: la GUIDA di SATELLITE parla
+        Regia.condivisa.pila = pila                                                 // 12.0 (10): la regia vede le sezioni aperte
+        Regia.condivisa.vai = { strada in regiaVai(strada) }                        // e le muove
+        MiniSezioni.chiedi = { frase in chiedi(frase) }                              // 14.0 (33): le domande dai tasti della 3V
+        MiniSezioni.chiediDiario = { domanda in jarvis.chiediDiario(domanda) }       // 14.0 (36): il Diario dalla 3V, senza chiuderlo
+        MiniSezioni.annuncia = { [jarvis] frase, seguito in seguito ? jarvis.annunciaConSeguito(frase) : jarvis.annuncia(frase) }   // 14.0 (37): frasi fisse dei tasti della 3V
+        MiniSezioni.mandaDietro = { mandaDietroDavanti() }                           // 15.0 (2): dopo lo scatto torna nella tab alta
+        // 14 nov (il signore: «avvio l'Apple Watch e l'iPhone appoggiato, con JARVIS chiuso, fa il suono di avvio; a volte
+        // anche mentre ascolto le canzoni»): l'orologio, parlando con l'iPhone (parola d'ordine, MUSICA), sveglia l'app in
+        // sottofondo e iOS ne costruisce la schermata: partiva la sequenza d'avvio con la sua musica. Dietro, l'avvio aspetta:
+        // parte solo quando lui apre davvero JARVIS.
+        if UIApplication.shared.applicationState == .background { avvioRimandato = true } else { accendi() }
+        if Portachiavi.leggi().isEmpty, !UserDefaults.standard.bool(forKey: "provaTastiera") { mostraImpostazioni = true; return }
+        if primaApertura {
+            primaApertura = false
+            if comandi.richiesta == nil && ascoltaApertura {
+                // sul Mac il microfono non cancella l'eco: aperto subito registrerebbe la musica d'avvio e la chat che si carica,
+                // e dalla trascrizione vuota verrebbe «Non ho capito, Sir». Lì si apre a sequenza finita.
+                ascoltaDopoAvvio = true                         // iPhone e Mac: dopo l'avvio, così musica e pulsazioni escono a pieno volume
             }
+        }
+        eseguiComando()
     }
 
     /// La schermata di JARVIS (reattore, chat, tendina, contenitore delle sezioni) con i primi collegamenti: protocolli, pagina
@@ -2219,6 +2219,13 @@ struct ContentView: View {
     private func richiestaSulPosto(_ r: Reparto, guida: Bool, salva: Bool) {
         NotificationCenter.default.post(name: .jarvisRichiestaSezione, object: nil,
                                         userInfo: ["reparto": r.rawValue, "guida": guida, "salva": salva])
+    }
+
+    /// JARVIS chiede un reparto («attiva la Sentinella», «apri il meteo»).
+    private func repartoChiesto() {
+        guard let r = jarvis.repartoRichiesto else { return }
+        jarvis.repartoRichiesto = nil
+        apriReparto(r)
     }
 
     /// Apre un reparto chiesto a voce; se ce n'è già uno aperto, prima lo chiude.

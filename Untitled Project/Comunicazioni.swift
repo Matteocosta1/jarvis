@@ -282,6 +282,9 @@ struct VistaMessaggi: View {
             ricevuti = Registro.leggi(RegistroMessaggi.ricevuti)
         }
         .onDisappear { dettatura.ferma() }
+        // 1 gen 2027: con un'altra sezione davanti (o JARVIS) la dettatura si ferma, le parole restano nel messaggio. Prima il microfono restava acceso da
+        // dietro: JARVIS non sentiva più, e toccando il reattore diceva che era del Wiretap
+        .chiudiFoglioDietro { dettatura.ferma() }
         // 4 nov (il signore): la bozza resta, come in Messaggi di iOS
         .onChange(of: testo) { salvaBozza() }
         .onChange(of: numeroScelto) { salvaBozza() }

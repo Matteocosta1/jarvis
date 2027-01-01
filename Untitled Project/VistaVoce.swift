@@ -15,6 +15,7 @@ struct VistaLaMiaVoce: View {
     @State private var secondi = 0.0
     @State private var esitoProva: String?
     @State private var registratore = Registratore()
+    @State private var giro: Task<Void, Never>?            // la registrazione in corso
 
     enum FaseVoce { case ferma, registro, calcolo, prova }
 
@@ -115,7 +116,19 @@ struct VistaLaMiaVoce: View {
         .modifier(PaginaDentroImpostazioni())
         .navigationTitle("La mia voce")
         .onAppear { jarvis.micOccupato = true }
-        .onDisappear { registratore.ferma(); jarvis.micOccupato = false }
+        .onDisappear { lascia() }
+        // 1 gen 2027: la pagina rimasta aperta dentro Impostazioni, con un'altra sezione davanti, teneva JARVIS senza microfono: il «Jarvis» in attesa
+        // restava spento finché non si tornava qui
+        .pausaDietro(ferma: { lascia() }, riprendi: { jarvis.micOccupato = true })
+    }
+
+    /// Via di qui: il microfono torna a JARVIS. 1 gen 2027: una registrazione lasciata a metà si butta (prima finiva da sola venti secondi dopo, e
+    /// l'impronta fatta con quattro parole prendeva il posto di quella buona).
+    private func lascia() {
+        giro?.cancel()
+        if fase == .registro || fase == .prova { fase = .ferma }
+        registratore.ferma()
+        jarvis.micOccupato = false
     }
 
     private func avvia(prova: Bool) {
@@ -123,9 +136,10 @@ struct VistaLaMiaVoce: View {
         secondi = 0
         guard registratore.avvia() else { esitoProva = "Microfono non disponibile."; return }
         fase = prova ? .prova : .registro
-        Task {
+        giro = Task {
             while fase == .registro || fase == .prova {
                 try? await Task.sleep(for: .milliseconds(250))
+                guard !Task.isCancelled else { return }
                 secondi += 0.25
                 if fase == .prova && secondi >= 3 { await fineProva(); return }
                 if fase == .registro && secondi >= 20 { await fine(); return }

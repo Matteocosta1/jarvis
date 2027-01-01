@@ -105,6 +105,7 @@ struct VistaStudio: View {
             scopri()
         }
         .onDisappear { BattitoMani.paginaAperta(false) }
+        .chiudiFoglioDietro { telecomando.vaDietro() }
     }
 
     /// La pagina è sullo schermo: dopo il caricamento minimo di tutte le sezioni, il suono di «pronta», il caricamento sparisce
@@ -233,6 +234,7 @@ final class BancoStudio: ObservableObject {
 final class TelecomandoStudio {
     var chiudi: () -> Void = {}
     var archivio: () -> Void = {}
+    var vaDietro: () -> Void = {}                // 1 gen 2027: un'altra sezione davanti: il microfono dei comandi a voce si ferma
 }
 
 /// 8 nov: ARCHIVIO di Studio nella riga in alto, uguale a quello della pagina (.sd-arch: alto 28, 8 punti, icona 12, bordo 0,4).
@@ -344,6 +346,7 @@ final class RegiaStudio: NSObject, WKURLSchemeHandler, WKScriptMessageHandler, W
         // 8 nov: «Chiudi» e ARCHIVIO della riga in alto (dell'app) premono quelli della pagina, che resta padrona della chiusura
         // (Studio: «Salvare in archivio?»). Prima che la pagina sia aperta «Chiudi» chiude e basta.
         telecomando?.chiudi = { [weak self] in self?.premiChiudi() }
+        telecomando?.vaDietro = { [weak self] in self?.dettatura.ferma() }
         telecomando?.archivio = { [weak self] in self?.web?.evaluateJavaScript("window.__jarvisArchivio && window.__jarvisArchivio()", completionHandler: nil) }
     }
 

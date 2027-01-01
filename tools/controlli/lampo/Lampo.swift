@@ -95,9 +95,13 @@ struct Lingua { let nome: String, codice: String, locale: String; static let ita
 struct ComandoVocale { enum Dentro { case interprete }; static func riconosci(_ t: String, serveJarvis: Bool, dentro: Dentro) -> ComandoVocale? { nil } }
 final class Ingresso { func outputFormat(forBus: Int) -> Int { 0 }; func removeTap(onBus: Int) {} }
 final class MotoreAudio { var isRunning = false; let inputNode = Ingresso(); func prepare() {}; func start() throws { isRunning = true }; func stop() { isRunning = false } }
-final class SFSpeechRecognizer { let isAvailable = true }
+final class SFSpeechRecognizer: @unchecked Sendable {
+    enum Stato { case authorized, denied }
+    let isAvailable = true
+    static func requestAuthorization(_ b: @escaping @Sendable (Stato) -> Void) { DispatchQueue.global().asyncAfter(deadline: .now() + 0.004) { b(.authorized) } }
+}
 final class SFSpeechAudioBufferRecognitionRequest { var shouldReportPartialResults = false; func endAudio() {} }
-final class SFSpeechRecognitionTask { func cancel() {} }
+final class SFSpeechRecognitionTask { func cancel() {}; func finish() {} }
 final class Orologio { func invalidate() {} }
 enum Timer { @MainActor static func vivo(withTimeInterval: Double, repeats: Bool, _ b: @escaping @Sendable (Int) -> Void) -> Orologio { Orologio() } }
 @MainActor final class MotoreInterprete: SentePlayer {
@@ -119,6 +123,18 @@ enum Timer { @MainActor static func vivo(withTimeInterval: Double, repeats: Bool
     /// Il signore parla e la frase finisce.
     func sente(_ t: String) { aggiorna(t, finale: true, errore: false, turno: turno) }
 //«INTERPRETE»
+}
+
+// ── il Wiretap e DETTA
+@MainActor enum WiretapAperto { static var inRegistrazione = false; static func microfono(_ si: Bool) { inRegistrazione = si } }
+@MainActor final class Fotogrammi { static let condiviso = Fotogrammi(); func segna(_ s: String) {} }
+final class Presa { @discardableResult func metti(_ r: SFSpeechAudioBufferRecognitionRequest?) -> SFSpeechAudioBufferRecognitionRequest? { nil } }
+@MainActor final class Wiretap {
+    var attivo = false, problema: String?, ripartenzeFallite = 0, confermato: [String] = [], parziale = "", inizio: Date?, fine: Date?, inPausa = false, pausaDa: Date?, pause = 0.0, livello: Float = 0, turno = 0
+    let motore = MotoreAudio(), presa = Presa(); var compito: SFSpeechRecognitionTask?; let riconoscitore: SFSpeechRecognizer? = SFSpeechRecognizer()
+    func accendiMicrofono(categoria: Bool) throws { try motore.start() }
+    func sorveglia() {}; func smettiDiSorvegliare() {}; func nuovaFrase() {}
+//«WIRETAP»
 }
 
 // ── il Trainer
@@ -243,7 +259,7 @@ enum CatalogoMusica { static let senzaPermesso = "permesso", nonRisponde = "no";
             await AscoltoShazam.chiudiMicrofono(); ok((s.spegnimenti == 1) == (!richiamo && !sezione), "Shazam finito (Jarvis \(richiamo), sezione \(sezione)): spegnimenti \(s.spegnimenti)"); o.ferma()
         }
         // …e fermata (FERMA, o la sezione chiusa) in ogni momento: torna subito, niente canzone, nessun ascolto lasciato aperto
-        for d in stride(from: 0, through: 110, by: 5) {
+        for d in stride(from: 3, through: 113, by: 5) {
             let t0 = Date(); let a = Task { () -> String in switch await Musica.riconosci(secondi: 12) { case .trovato(let b): return b.titolo; case .nessuno: return "-"; case .errore(let e): return e } }
             await ms(d); let gia = Date().timeIntervalSince(t0) > 0.075; Musica.ferma(); let t1 = Date(); let r = await a.value
             ok(r == "-" || (gia && r == "Popstar"), "Shazam fermata dopo \(d) ms: \(r)"); ok(Date().timeIntervalSince(t1) < 0.06, "Shazam fermata dopo \(d) ms: continua per \(Int(Date().timeIntervalSince(t1) * 1000)) ms")
@@ -261,6 +277,19 @@ enum CatalogoMusica { static let senzaPermesso = "permesso", nonRisponde = "no";
             let b = Task { @MainActor in await l.metti([Brano(nome: "due")], da: nil) }; await a.value; await b.value; await ms(5)
             ok(l.suona && l.lettore.queue.entries.first?.nome == "due", "Musica chiusa dopo \(d) ms e un altro brano: suona \(l.suona) \(l.lettore.queue.entries.first?.nome ?? "")"); l.ferma()
         } }
+        // 7 · DETTA fermato in ogni momento mentre parte: microfono a JARVIS e audio spento; col Wiretap che registra dietro, a lui non succede niente
+        for conWiretap in [false, true] { for d in stride(from: 0, through: 330, by: 15) {
+            let w = Wiretap(); if conWiretap { await w.avvia(); ok(w.attivo && WiretapAperto.inRegistrazione && s.accesa, "Wiretap: non parte") }
+            s.spegnimenti = 0; let dettato = Wiretap(); let a = Task { @MainActor in await dettato.avvia() }; await ms(d); dettato.ferma(); await a.value; await ms(2)
+            ok(!dettato.attivo && !dettato.motore.isRunning, "DETTA fermato dopo \(d) ms: ascolta lo stesso")
+            ok(WiretapAperto.inRegistrazione == conWiretap && UIApplication.shared.isIdleTimerDisabled == conWiretap, "DETTA fermato dopo \(d) ms (Wiretap \(conWiretap)): il microfono resta a chi non deve")
+            if conWiretap {
+                ok(w.attivo && s.accesa && s.spegnimenti == 0, "DETTA fermato dopo \(d) ms: spegne il Wiretap che registra"); w.ferma()
+                ok(!WiretapAperto.inRegistrazione && !s.accesa && !UIApplication.shared.isIdleTimerDisabled, "Wiretap fermato: il microfono resta suo")
+            } else if d > 300 { ok(!s.accesa, "DETTA fermato: l'audio resta preso") }
+        } }
+        do { let lasciato = Wiretap(); await lasciato.avvia() }                     // una pagina sparita senza fermarlo: non blocca gli altri
+        let dopo = Wiretap(); await dopo.avvia(); dopo.ferma(); ok(!WiretapAperto.inRegistrazione && !s.accesa, "DETTA: uno sparito tiene il microfono per sempre")
         let l = LettoreMusica(); await l.playPausa(); ok(l.suona, "Musica, play con la coda vuota: non riparte dai recenti"); await l.playPausa(); ok(!l.suona, "Musica, pausa: suona ancora")
         print(male == 0 ? "TUTTE VERDI \(giuste)" : "ROSSE \(male) su \(giuste + male)")
     }

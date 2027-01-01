@@ -105,6 +105,7 @@ struct PannelliTraccia: View {
         }
         .onAppear { bussola.accendi() }
         .onDisappear { bussola.spegni() }
+        .pausaDietro(ferma: { bussola.gira(false) }, riprendi: { bussola.gira(true) })       // la posizione resta: «ricorda questo luogo» la vuole di adesso
         .task(id: bussola.lat != nil) {
             // «ricorda questo luogo»: appena arriva la posizione, una volta sola
             guard salvaSubito, bussola.lat != nil else { return }

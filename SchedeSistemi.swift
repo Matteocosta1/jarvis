@@ -77,6 +77,7 @@ struct VistaGitHub: View {
         }
         .task { await carica() }
         .onDisappear { dettatura.ferma() }
+        .chiudiFoglioDietro { dettatura.ferma() }                     // 1 gen 2027: come i Messaggi
         .onChange(of: dettatura.testo) { _, nuovo in if dettatura.attivo { titoloIssue = (baseIssue + " " + nuovo).trimmingCharacters(in: .whitespaces) } }
         .regia("GitHub", stato: testoSchermo, azioni: [                 // 12.0 (10): la regia
             AzioneRegia("apri", "apre un repository (per nome o posizione)", valore: "repo", frasi: ["apri il repository *", "apri *", "mostrami *"]) { v in

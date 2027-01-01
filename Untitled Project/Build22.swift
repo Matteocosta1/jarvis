@@ -607,10 +607,17 @@ final class Bussola: NSObject, ObservableObject, CLLocationManagerDelegate {
         gestore.headingFilter = 2
     }
 
-    func accendi() {
+    /// `direzione` falso: solo la posizione (SATELLITE, che non ha un ago da girare).
+    func accendi(direzione si: Bool = true) {
         if gestore.authorizationStatus == .notDetermined { gestore.requestWhenInUseAuthorization() }
         gestore.startUpdatingLocation()
-        if CLLocationManager.headingAvailable() { gestore.startUpdatingHeading() }
+        if si { gira(true) }
+    }
+
+    /// 1 gen 2027: la direzione cambia ogni 2 gradi, cioè di continuo col telefono in mano, e ogni volta ridisegna la pagina: serve solo davanti. Prima
+    /// SATELLITE e TRACCIA lasciati aperti dietro si ridisegnavano intanto che lui stava in un'altra sezione.
+    func gira(_ si: Bool) {
+        if !si { gestore.stopUpdatingHeading() } else if CLLocationManager.headingAvailable() { gestore.startUpdatingHeading() }
     }
 
     func spegni() {
