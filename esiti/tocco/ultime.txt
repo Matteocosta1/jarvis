@@ -1,40 +1,40 @@
-882.5008 F 63
-882.6042 F 62
-882.7174 F 65
-882.7914 F 50
-882.9046 F 47
-882.9959 F 55
-883.0840 F 53
-883.2084 F 58
-883.3862 F 61
-883.5006 F 53
-883.5900 F 52
-883.7037 F 68
-883.7935 F 58
-883.8840 F 50
-884.0220 F 69
-884.1006 F 48
-884.2873 F 66
-884.4858 F 52
-884.5899 F 67
-884.7288 F 70
-884.7973 F 47
-884.9186 F 56
-884.9839 F 48
-885.0750 F 73
-885.2807 F 47
-885.3969 F 52
-885.4859 F 48
-885.5901 F 59
-885.7910 F 57
-886.1005 F 65
-886.3006 F 48
-886.3935 F 58
-886.4944 F 59
-886.6128 F 56
-886.7142 F 62
-886.8965 F 46
-887.0785 F 60
-887.3191 F 66
-887.4199 F 68
-887.6076 F 74
+944.7715 F 99
+944.8880 F 46
+945.1505 F 48
+945.3586 F 56
+945.6400 F 54
+945.8160 E {"accesa":true,"attesa":1.6000000000000001,"davanti":"Workshop","foglio":false,"modo":"progetto","ok":true,"prova":"detta","resta":false,"sez":"app"}
+945.9063 F 70
+945.9630 F 57
+946.1339 F 171
+946.1338 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 acc navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
+946.1839 F 50
+946.5422 F 74
+946.8390 F 297
+946.8389 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezObiettivi n1 accObiettivi navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
+947.3673 F 528
+947.3673 B 328 libsystem_kernel.dylib`mach_msg2_trap < libsystem_kernel.dylib`mach_msg2_internal < libsystem_kernel.dylib`mach_msg_overwrite < libsystem_kernel.dylib`mach_msg < libdispatch.dylib`_dispatch_mach_send_and_wait_for_reply < libdispatch.dylib`dispatch_mach_send_with_result_and_wait_for_reply < libxpc.dylib`xpc_connection_send_message_with_reply_sync < MTLSimDriver`_Z27sendXPCMessageWithReplySyncPU24objcproto13OS_xpc_object8NSObjectS1_ < MTLSimDriver`-[MTLSimDevice newBufferWithLength:options:pointer:copyBytes:deallocator:] < RenderBox`_ZN2RB6Buffer5allocEPNS_6DeviceEm < RenderBox`_ZN2RB6Device19alloc_shared_bufferEv < RenderBox`_ZN2RB11RenderFrame19alloc_buffer_regionEmmj < RenderBox`_ZN2RB12_GLOBAL__N_111draw_strokeERNS_10RenderPassERKNS_8Coverage15StrokeGeneratorERKNS3_10StrokeInfoERKNS0_14StrokeRendererERKNS_15AffineTransformEb < RenderBox`_ZN2RB13render_strokeERNS_10RenderPassERKNS_15AffineTransformERKNS_8Coverage15StrokeGeneratorERKNS5_10StrokeInfoERKNS_4Fill5ColorEbNS_9BlendModeE < RenderBox`_ZNK2RB11DisplayList12GenericItem1INS_8Coverage6StrokeINS2_14StrokeablePathEEENS_4Fill5ColorEE6renderERNS0_11RenderStateERNS_10RenderPassEDv2_ibNS_9BlendModeE < RenderBox`_ZN2RB11DisplayList9LayerTask6renderERNS_10RenderPassEPv < RenderBox`_ZN2RB17RenderTaskTexture16render_all_tasksERNS_10RenderPassEPv < RenderBox`_ZN2RB11DisplayList11RootTexture6renderEPv < RenderBox`_ZN2RB11DisplayList11render_manyERKNS_12RenderParamsEU13block_pointerFPU21objcproto10MTLTexture11objc_objectvEmPKNS0_10RenderableE < RenderBox`_ZN2RB11DisplayList6renderERKNS0_8ContentsERKNS_12RenderParamsEU13block_pointerFPU21objcproto10MTLTexture11objc_objectvENS_6BoundsENS_10RenderPass12InitialStateEDv4_fPv < RenderBox`__38-[RBLayer displayWithBounds:callback:]_block_invoke.25 < libdispatch.dylib`_dispatch_client_callout < libdispatch.dylib`_dispatch_lane_barrier_sync_invoke_and_complete < RenderBox`-[RBLayer displayWithBounds:callback:] < RenderBox`-[RBLayer display] < QuartzCore`_ZN2CA5Layer28layout_and_display_if_neededEPNS_11TransactionE < QuartzCore`_ZN2CA7Context18commit_transactionEPNS_11TransactionEdPd < QuartzCore`_ZN2CA11Transaction6commitEv < QuartzCore`_ZN2CA11Transaction25flush_as_runloop_observerEb < UIKitCore`_UIApplicationFlushCATransaction < UIKitCore`__setupUpdateSequence_block_invoke_2 < UIKitCore`_UIUpdateSequenceRun < UIKitCore`schedulerStepScheduledMainSection < UIKitCore`runloopSourceCallback < CoreFoundation`__CFRUNLOOP_IS_CALLING_OUT_TO_A_SOURCE0_PERFORM_FUNCTION__ < CoreFoundation`__CFRunLoopDoSource0 < CoreFoundation`__CFRunLoopDoSources0 < CoreFoundation`__CFRunLoopRun < CoreFoundation`CFRunLoopRunSpecific < GraphicsServices`GSEventRunModal < UIKitCore`-[UIApplication _run] < UIKitCore`UIApplicationMain < SwiftUI`$s7SwiftUI17KitRendererCommon33_ACC2C5639A7D76F611E170E831FCA491LLys5NeverOyXlXpFAESpySpys4Int8VGSgGXEfU_ < SwiftUI`$s7SwiftUI6runAppys5NeverOxAA0D0RzlF < SwiftUI`$s7SwiftUI3AppPAAE4mainyyFZ < Untitled Project.debug.dylib`$s16Untitled_Project9JarvisAppV5$mainyyFZ < Untitled Project.debug.dylib`__debug_main_executable_dylib_entry_point < 0x1007593d4 < 0x1009b6b98
+947.4892 F 122
+947.4892 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezObiettivi n1 accObiettivi navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,0
+947.5505 F 61
+949.3279 F 59
+949.4506 F 97
+949.5893 F 55
+949.6482 G fascia -1 riceve? accesa true spenta false rett (359.8500000000001, 119.16666666666666, 38.0, 105.18465914023201) dito (282.0, 650.0) dentro false foglio false stato 0
+949.6485 G fascia 1 riceve? accesa false spenta false rett (0.0, 0.0, 0.0, 0.0) dito (282.0, 650.0) dentro false foglio false stato 0
+949.6141 T giu 282.0 650.0 arrivato 949.6571
+949.6697 F 80
+949.6807 T su 282.0 650.0 arrivato 949.7023
+949.7024 M 0
+949.7031 P tick
+950.0173 F 65
+950.1507 F 50
+950.2689 F 85
+950.4418 F 61
+950.5342 F 50
+950.6678 F 84
+950.7546 F 54
+951.6007 F 48
+953.2007 F 50
+953.7674 F 53
+956.2971 F 45
