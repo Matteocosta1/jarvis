@@ -1,40 +1,40 @@
-681.2696 F 102
-681.3722 F 103
-681.8355 F 134
-681.8355 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezCuore n1 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
-682.2533 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezCuore n1 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,0
-682.3005 F 47
-682.4425 F 59
-682.5008 F 58
-682.5579 F 57
-682.7702 F 51
-683.5259 F 75
-683.5259 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
-684.2544 F 104
-684.3568 F 102
-684.4597 F 103
-684.5672 F 107
-684.6695 F 102
-685.0566 F 73
-685.0566 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezCuore n1 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
-685.4904 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezCuore n1 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,0
-685.6007 F 72
-685.6570 F 56
-686.6736 E {"ok":true,"poi-max":72,"poi-su":86,"poi-tot":200,"prima-max":133,"prima-su":125,"prima-tot":406,"prova":"apertura","sez":"cuore"}
-688.5557 F 55
-688.5557 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
-689.2054 F 105
-689.3096 F 104
-689.4130 F 103
-689.5172 F 104
-689.6199 F 103
-689.7231 F 103
-690.2192 F 200
-690.2192 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezInterprete n1 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
-690.4756 F 75
-690.5284 F 53
-690.6250 F 97
-690.7098 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezInterprete n1 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,0
-690.7702 F 60
-690.8506 F 80
-690.9169 F 66
+741.5463 F 103
+741.6505 F 104
+741.7543 F 104
+741.8575 F 103
+741.9839 F 126
+743.0672 F 59
+743.0672 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezProfiler n1 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
+743.3342 F 50
+743.4596 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezProfiler n1 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,0
+743.5435 F 47
+743.6581 F 45
+744.6549 E {"ok":true,"poi-max":58,"poi-su":84,"poi-tot":201,"prima-max":123,"prima-su":225,"prima-tot":350,"prova":"apertura","sez":"profiler"}
+745.1126 F 62
+745.1126 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
+745.5723 F 104
+745.6752 F 103
+745.7804 F 105
+745.8838 F 103
+745.9875 F 104
+746.0919 F 104
+746.1964 F 104
+747.3505 F 50
+747.6338 F 283
+747.6338 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezTrainer n1 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
+747.6848 F 51
+747.9339 F 63
+748.0006 F 48
+748.0778 F 55
+748.1040 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezTrainer n1 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,0
+748.1506 F 47
+748.2511 F 76
+749.3108 F 94
+749.3108 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
+749.5506 F 49
+750.7912 F 57
+750.8562 F 65
+750.8561 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezTrainer n1 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
+751.2958 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezTrainer n1 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,0
+751.4839 F 47
+752.5065 E {"ok":true,"poi-max":64,"poi-su":131,"poi-tot":169,"prima-max":283,"prima-su":314,"prima-tot":672,"prova":"apertura","sez":"allenatore"}

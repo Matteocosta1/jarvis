@@ -31,3 +31,10 @@
 670.1090 E {"ok":true,"poi-max":145,"poi-su":105,"poi-tot":546,"prima-max":971,"prima-su":577,"prima-tot":2012,"prova":"apertura","sez":"vitals"}
 678.4271 E {"ok":true,"poi-max":76,"poi-su":83,"poi-tot":202,"prima-max":101,"prima-su":113,"prima-tot":209,"prova":"apertura","sez":"sonno"}
 686.6736 E {"ok":true,"poi-max":72,"poi-su":86,"poi-tot":200,"prima-max":133,"prima-su":125,"prima-tot":406,"prova":"apertura","sez":"cuore"}
+695.0682 E {"ok":true,"poi-max":147,"poi-su":128,"poi-tot":633,"prima-max":200,"prima-su":190,"prima-tot":631,"prova":"apertura","sez":"interprete"}
+703.5141 E {"ok":true,"poi-max":69,"poi-su":84,"poi-tot":417,"prima-max":132,"prima-su":145,"prima-tot":635,"prova":"apertura","sez":"shazam"}
+713.5303 E {"ok":true,"poi-max":64,"poi-su":78,"poi-tot":160,"prima-max":99,"prima-su":109,"prima-tot":213,"prova":"apertura","sez":"wiretap"}
+726.0933 E {"ok":true,"poi-max":175,"poi-su":135,"poi-tot":491,"prima-max":167,"prima-su":202,"prima-tot":281,"prova":"apertura","sez":"scanner"}
+734.4267 E {"ok":true,"poi-max":42,"poi-su":63,"poi-tot":0,"prima-max":245,"prima-su":217,"prima-tot":727,"prova":"apertura","sez":"sentinella"}
+744.6549 E {"ok":true,"poi-max":58,"poi-su":84,"poi-tot":201,"prima-max":123,"prima-su":225,"prima-tot":350,"prova":"apertura","sez":"profiler"}
+752.5065 E {"ok":true,"poi-max":64,"poi-su":131,"poi-tot":169,"prima-max":283,"prima-su":314,"prima-tot":672,"prova":"apertura","sez":"allenatore"}
