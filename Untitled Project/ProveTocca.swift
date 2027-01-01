@@ -341,6 +341,87 @@ extension RegistaTocco {
         }
     }
 
+    // MARK: gli incroci a voce, nell'app vera
+
+    private struct Incrocio { let davanti: Reparto?; let frase: String; let chi: String; let resta: String; var stato = ""; var si = false }
+
+    /// Le frasi che una sezione rubava all'altra (tools/controlli/incroci/attese.txt), dette nell'app vera: chi le prende («app» o «cervello»), che
+    /// sezione resta davanti e, dove serve, cosa mostra. `si`: c'è una proposta che aspetta un sì.
+    func provaIncroci() async {
+        guard let g = ganci else { return }
+        FintoCervello.parti()
+        FintoWorkshop.parti()
+        var casi: [Incrocio] = []
+        func c(_ d: Reparto?, _ f: String, _ chi: String, _ resta: String, _ stato: String = "", si: Bool = false) { casi.append(Incrocio(davanti: d, frase: f, chi: chi, resta: resta, stato: stato, si: si)) }
+        c(nil, "Jarvis, apri la spesa", "app", "Spesa")
+        c(.meteo, "Ok Jarvis, apri la posta", "app", "Email")
+        c(.cuore, "riapri la spesa", "app", "Spesa")
+        c(nil, "apri la rubrica", "app", "Telefono", "pagina Rubrica")
+        c(.meteo, "apri le chiamate recenti", "app", "Telefono", "pagina Recenti")
+        c(.telefono, "apri la rubrica", "app", "Telefono", "pagina Rubrica")
+        c(.telefono, "vai in fondo", "app", "Telefono")
+        c(.telefono, "cerca su internet le serate di sabato", "cervello", "Telefono")
+        c(.meteo, "apri la mappa", "app", "Satellite")
+        c(.email, "apri i documenti", "app", "Archivio")
+        c(.serata, "apri gli incassi", "app", "Serata")
+        c(.email, "vai in fondo", "app", "Email")
+        c(.email, "mostrami i fascicoli", "app", "Email")
+        c(.email, "apri la posta in arrivo", "app", "Email", "Arrivo")
+        c(.email, "apri la cartella inviata", "app", "Email", "Inviata")
+        c(.email, "apri la serata di sabato", "app", "Serata")
+        c(.serata, "mostrami le torri", "app", "Serata")
+        c(.ricordi, "vai ai posti", "app", "Ricordi", "Posti")
+        c(.ricordi, "vai in fondo", "app", "Ricordi")
+        c(.ricordi, "cerca su internet le serate", "cervello", "Ricordi")
+        c(.satellite, "mostrami gli incassi", "cervello", "Satellite")
+        c(.spesa, "togli l'audio del Mac", "cervello", "Spesa")
+        c(.spesa, "manca qualcosa?", "cervello", "Spesa")
+        c(.spesa, "aggiungi un evento", "cervello", "Spesa")
+        c(.spesa, "aggiungi il burro", "app", "Spesa", "burro")
+        c(.spesa, "apri WhatsApp", "app", "Messaggi")
+        c(.spesa, "sì, mandala", "app", "Spesa", si: true)
+        c(.cuore, "va bene", "app", "Cuore", si: true)
+        c(.briefing, "vai", "app", "Briefing", si: true)
+        c(.meteo, "spegni la sentinella", "app", "Meteo")
+        c(.meteo, "chiudi la sentinella", "app", "Meteo")
+        c(.github, "indietro", "app", "-")
+        c(.github, "apri la prima", "app", "GitHub", "repository aperto")
+        c(.supabase, "ultimi commit", "cervello", "Supabase")
+        c(.supabase, "ultimi 3 giorni", "app", "Supabase")
+        c(.vitals, "ultimi commit di JARVIS", "cervello", "Vitals")
+        c(.allenatore, "metti in pausa la musica", "cervello", "Trainer")
+        c(.profiler, "vai al meteo", "app", "Meteo")
+        c(.profiler, "apri le foto", "app", "Foto")
+        c(.meteo, "apri la playlist allenamento", "cervello", "Meteo")
+        c(.meteo, "guidami passo passo", "cervello", "Meteo")
+        c(nil, "come vado vestito stasera", "cervello", "-")
+        c(nil, "come arrivo allo studio", "app", "Satellite")
+        c(.meteo, "rispondi alla mail di Marco", "cervello", "Meteo")
+        c(.meteo, "scrivile un messaggio d'auguri", "cervello", "Meteo")
+        c(.meteo, "togli tutto", "app", "-")
+        c(.spesa, "togli tutto", "app", "-")
+        for x in casi where !robotMuto {
+            await pulito()
+            FintoCervello.azzera()
+            if let r = x.davanti { await riapri(r, giu: 0) } else { foglio()?.dismiss(animated: false); g.chiudiSezioni(); await taci(); await dormi(0.8) }
+            var fatta = false
+            if x.si { Regia.condivisa.proposta = ("prova", Date(), { fatta = true; return "" }) }
+            Self.fermoMax = 0
+            let chi = await g.jarvis.provaFrase(x.frase)
+            _ = await aspetta(2.5) { self.davanti == x.resta }
+            await dormi(0.9)
+            let attiva = UIApplication.shared.applicationState == .active
+            let d = davanti, stato = Regia.condivisa.statoDi(d) ?? ""
+            let ok = attiva && chi == x.chi && d == x.resta && (x.stato.isEmpty || stato.lowercased().contains(x.stato.lowercased())) && (!x.si || fatta)
+            esito("incrocio", ["ok": ok, "frase": x.frase, "con": x.davanti?.rawValue ?? "-", "chi": chi, "attesa": x.chi, "davanti": d, "resta": x.resta, "attiva": attiva, "si": x.si ? (fatta ? "fatta" : "NON FATTA") : "",
+                               "fermo": Int(Self.fermoMax * 1000), "stato": x.stato.isEmpty ? "" : String(stato.prefix(160))])
+            if !ok { await comanda(["foto": "incrocio-" + x.frase.prefix(24).replacingOccurrences(of: " ", with: "_")]) }
+            if !attiva { await comanda(["davanti": 1], attesa: 30); await dormi(0.8) }
+            g.jarvis.interrompi()
+            scarica()
+        }
+    }
+
     // MARK: la scimmia
 
     /// Comandi a voce e dita uno sull'altro, anche a metà delle animazioni. Poi si aspetta e si guarda se lo schermo è coerente.

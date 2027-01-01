@@ -86,8 +86,12 @@ struct VistaGitHub: View {
                 await caricaDettaglio(r.s("nome"))
                 return .fatto("repository \(r.s("nome")): " + (dettaglio.map { Schermo.esito($0.d, massimo: 800) } ?? "dettaglio non disponibile"),
                               battuta: { Battute.repoAperto(r.s("nome")) })
-            },
-            AzioneRegia("tutti", "torna all'elenco dei repository", frasi: ["tutti i repository", "torna all elenco", "indietro"]) { _ in
+            }
+            // 1 gen 2027: solo se il repository c'è: «mostrami l'atomo» cambia la vista, «apri i file» non è di GitHub
+            .solo(conTutto: false) { detto in Regia.scegli(detto, fra: pagina?.lista("repository") ?? [], testo: { $0.s("nome") }) != nil },
+            // «indietro» con un repository aperto torna all'elenco, come il tasto (1 gen 2027: chiudeva GitHub); sull'elenco chiude, come ovunque
+            AzioneRegia("tutti", "torna all'elenco dei repository",
+                        frasi: ["tutti i repository", "torna all elenco"] + (repoScelto == nil ? [] : ["indietro"])) { _ in
                 guard repoScelto != nil else { return .no("l'elenco è già a schermo") }
                 repoScelto = nil
                 dettaglio = nil
@@ -413,15 +417,13 @@ struct VistaSupabase: View {
         }
         .regia("Supabase", stato: testoSchermo, azioni: [               // 12.0 (10): la regia
             AzioneRegia("periodo", "gli errori delle ultime 6 ore, 24 ore o 3 giorni", valore: "ore", frasi: ["ultime *", "ultimi *"]) { v in
-                let k = Regia.chiave(v["ore"] ?? "")                      // «6», «sei ore», «24», «un giorno», «tre giorni», «72»
-                let cifre = Int(k.filter(\.isNumber)) ?? 0
-                let nuovo = cifre >= 48 || k.contains("3giorn") || k.contains("tregiorn") || k.contains("settantadue") ? 72
-                    : (cifre == 6 || k.contains("sei") ? 6 : 24)
+                let nuovo = Self.periodoDetto(v["ore"] ?? "") ?? 24
                 if nuovo != ore { saltaRicarica = true; ore = nuovo }
                 await carica()
                 let errori = erroriNelPeriodo, periodo = ore
                 return .fatto("periodo \(periodo) ore: \(errori) errori", battuta: { Battute.salaMacchine(errori: errori, ore: periodo) })
-            },
+            }
+            .solo(conTutto: false) { Self.periodoDetto($0) != nil },     // 1 gen 2027: «ultimi commit», «ultime notizie» non sono un periodo
             AzioneRegia("aggiorna", "ricarica la sala macchine", frasi: ["aggiorna", "ricarica"]) { _ in
                 await carica()
                 let errori = erroriNelPeriodo, periodo = ore
@@ -433,6 +435,14 @@ struct VistaSupabase: View {
             MiniSezioni.chiedi?("Come sta il cervello su Supabase? Stato, spazio, errori recenti: in poche frasi, prima ciò che non va.")
             return "Chiesto a JARVIS: risponde a voce"
         }
+    }
+
+    /// Il periodo detto: «6», «sei ore», «24», «un giorno», «tre giorni», «72»; nil: non è un periodo.
+    private static func periodoDetto(_ detto: String) -> Int? {
+        let k = Regia.chiave(detto), cifre = Int(k.filter(\.isNumber)) ?? 0
+        if cifre >= 48 || k.contains("3giorn") || k.contains("tregiorn") || k.contains("settantadue") { return 72 }
+        if cifre == 6 || k.hasPrefix("seiore") || k == "sei" { return 6 }
+        return cifre == 24 || k.contains("ventiquattr") || k.contains("giorn") || k.hasSuffix("ore") || k.contains("error") ? 24 : nil      // «ultimi errori»
     }
 
     /// 12.0 (10): gli errori del periodo scelto (richieste e console), come nell'ologramma.
@@ -779,6 +789,9 @@ struct VistaArchivio: View {
                 guard let c = Regia.scegli(v["nome"] ?? "", fra: cartelle, testo: { $0.s("nome") }) else { return .no("cartella non trovata") }
                 cartella = c.s("nome")
                 return .fatto("cartella \(c.s("nome"))", battuta: { Battute.lampo() })
+            }
+            .solo(conTutto: false) { detto in
+                Regia.chiave(detto).contains("tutt") || Regia.scegli(detto, fra: cartelle, testo: { $0.s("nome") }) != nil      // 1 gen 2027
             },
             AzioneRegia("cerca", "cerca nell'archivio", valore: "cosa", frasi: ["cerca *", "cercami *", "trova *", "trovami *"]) { v in
                 cerca = v["cosa"] ?? ""
@@ -790,7 +803,9 @@ struct VistaArchivio: View {
                 guard let f = Regia.scegli(v["file"] ?? "", fra: file ?? [], testo: { $0.s("nome") }) else { return .no("file non trovato") }
                 await apriFile(f)
                 return .fatto("aperto \(f.s("nome"))", battuta: { Battute.lampo() })
-            },
+            }
+            // 1 gen 2027: solo se il file c'è: «fammi vedere la nuvola» cambia la vista, «apri la mappa» non è un file
+            .solo(conTutto: false) { detto in Regia.scegli(detto, fra: file ?? [], testo: { $0.s("nome") }) != nil },
             AzioneRegia("condividi", "prepara il link per condividere un file (valido un'ora)", valore: "file") { v in
                 guard let f = Regia.scegli(v["file"] ?? "", fra: file ?? [], testo: { $0.s("nome") }) else { return .no("file non trovato") }
                 await condividi(f)

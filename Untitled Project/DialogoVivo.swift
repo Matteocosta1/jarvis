@@ -381,8 +381,18 @@ nonisolated enum FineFrase {
             if j < p.count, verbiComposti.contains(p[j]) { return true }
         }
         // 14 nov: anche con la virgola, come la scrive la dettatura («apri il meteo, fissalo e torna su»)
-        return dopoVirgola(testo).contains { $0 >= (primoVerbo ? 1 : 2) }
+        // 1 gen 2027: il nome e le cortesie prima della virgola non sono un comando: «Jarvis, apri la spesa», «ok Jarvis, vai al meteo» (dal
+        // reattore, dal Mac, scritte in chat) passavano per due comandi in fila e andavano al cervello invece di aprirsi subito
+        let parole = testo.split(whereSeparator: { $0.isWhitespace }).map(String.init)
+        return dopoVirgola(testo).contains { taglio in
+            let prima = paroleNude(parole.prefix(taglio).joined(separator: " ")).filter { !primaDellaVirgola.contains($0) }
+            return prima.count >= (primoVerbo ? 1 : 2)
+        }
     }
+
+    /// Le parole davanti a una virgola che non sono un comando («ok,», «va bene,», «sì,», «senti Jarvis,»).
+    private static let primaDellaVirgola: Set<String> = ["ok", "okay", "dai", "allora", "ehi", "hey", "per", "favore", "senti", "ecco", "va", "bene",
+                                                         "perfetto", "sir", "si", "no", "grazie", "scusa", "ascolta"]
 
     /// 14 nov: dove la frase si taglia a una virgola seguita da un verbo di comando (gli indici delle parole dette, quelle col verbo).
     static func dopoVirgola(_ testo: String) -> [Int] {
