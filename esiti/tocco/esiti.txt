@@ -1,0 +1,25 @@
+380.0562 I regista partito
+388.0460 E {"angoli":[2.3561944901923448,2.5446900494077322,2.7331856086231197,2.9216811678385071,3.1101767270538945,3.2986722862692819,3.7384952577718527,3.9269908169872401,4.1154863762026279,4.3039819354180153,4.4924774946334027,4.9323004661359739,5.1207960253513614,5.3092915845667488,5.4977871437821362,5.6862827029975236,6.1261056745000948,6.3146012337154822,6.5030967929308696,6.691592352146257,6.8800879113616444,7.0685834705770318,7.476990515543708,7.6654860747590954,7.8539816339744828,8.0424771931898711,8.2309727524052576],"bassa":[10,425,117,150],"chat":[611.5,754],"corona":[-4.8500000000000227,143.16666666666666,402.70000000000016,372],"dock":[209.66666666666666,83,172.33333333333329,34.333333333333329],"fasciaAlta":[359.85000000000008,119.16666666666666,38,105.18465914023201],"fasciaPagine":[0,385,64,230],"fila":[220.66666666666666,242.66666666666666,264.5,286.33333333333331,308.66666666666663,330.33333333333337,350.16666666666663,370.83333333333326],"lato":372,"nomi":["Diario","Confidente","Vitals","Sonno","Cuore","Trainer","Briefing","Meteo","Email","Messaggi","Spesa","Occhi","Cucina","Scanner","Shazam","Foto","Ricordi","Interprete","Browser","Serata","Telefono","LiDAR","Sentinella","Profiler","Wiretap","Satellite","Bea"],"prova":"geometria","schermo":[393,852],"sicura":[59,34],"sottoIcone":117.16666666666666}
+388.3133 I prova tastiera
+390.3734 E {"fila":[245.16666666666666,264.16666666666663,283.16666666666663,302.16666666666663,321.66666666666663,340.5,357.5,375.33333333333326],"posto":[235.66666666666666,82,149.33333333333329,34.333333333333329],"prova":"tastiera-dock"}
+390.8827 E {"i":0,"ingrandita":0,"prova":"tastiera-dock-tocco"}
+391.5953 E {"i":1,"ingrandita":1,"prova":"tastiera-dock-tocco"}
+392.2997 E {"i":2,"ingrandita":2,"prova":"tastiera-dock-tocco"}
+393.0533 E {"i":3,"ingrandita":3,"prova":"tastiera-dock-tocco"}
+393.8176 E {"i":4,"ingrandita":4,"prova":"tastiera-dock-tocco"}
+394.5756 E {"i":5,"ingrandita":5,"prova":"tastiera-dock-tocco"}
+395.3342 E {"i":6,"ingrandita":6,"prova":"tastiera-dock-tocco"}
+396.1337 E {"i":7,"ingrandita":7,"prova":"tastiera-dock-tocco"}
+396.9484 I finita tastiera in 8.6 s, fotogrammi 599
+396.9489 I prova tastiera
+398.5948 E {"fila":[245.16666666666666,264.16666666666663,283.16666666666663,302.16666666666663,321.66666666666663,340.5,357.5,375.33333333333326],"posto":[235.66666666666666,82,149.33333333333329,34.333333333333329],"prova":"tastiera-dock"}
+398.9734 E {"i":0,"ingrandita":0,"prova":"tastiera-dock-tocco"}
+399.7552 E {"i":1,"ingrandita":1,"prova":"tastiera-dock-tocco"}
+400.5640 E {"i":2,"ingrandita":2,"prova":"tastiera-dock-tocco"}
+401.2930 E {"i":3,"ingrandita":3,"prova":"tastiera-dock-tocco"}
+402.0245 E {"i":4,"ingrandita":4,"prova":"tastiera-dock-tocco"}
+402.7305 E {"i":5,"ingrandita":5,"prova":"tastiera-dock-tocco"}
+403.4721 E {"i":6,"ingrandita":6,"prova":"tastiera-dock-tocco"}
+404.2879 E {"i":7,"ingrandita":7,"prova":"tastiera-dock-tocco"}
+405.1264 I finita tastiera in 8.2 s, fotogrammi 882
+405.1274 I fine

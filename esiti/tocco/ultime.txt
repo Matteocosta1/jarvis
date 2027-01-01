@@ -1,0 +1,40 @@
+402.7437 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 navnormale bor0.00 P0.00 riv0.00 ks1 si0 fa106,230
+403.0007 F 59
+403.1636 G fascia -1 riceve? accesa true spenta false rett (362.85, 118.16666666666666, 38.0, 106.18465914023201) dito (357.3333282470703, 99.0) dentro false foglio false stato 0
+403.1638 G fascia 1 riceve? accesa true spenta false rett (0.0, 262.0, 64.0, 230.0) dito (357.3333282470703, 99.0) dentro false foglio false stato 0
+403.0760 T giu 357.3 99.0 arrivato 403.1648
+403.1427 T su 357.3 99.0 arrivato 403.1657
+403.1657 M 0
+403.1680 F 116
+403.1680 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx357.50 dt1 ds6 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 navnormale bor0.00 P0.00 riv0.00 ks1 si0 fa106,230
+403.4721 E {"i":6,"ingrandita":6,"prova":"tastiera-dock-tocco"}
+403.4846 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 navnormale bor0.00 P0.00 riv0.00 ks1 si0 fa106,230
+403.7624 F 162
+403.8349 F 73
+403.9277 G fascia -1 riceve? accesa true spenta false rett (362.85, 118.16666666666666, 38.0, 106.18465914023201) dito (375.3333282470703, 99.0) dentro false foglio false stato 0
+403.9278 G fascia 1 riceve? accesa true spenta false rett (0.0, 262.0, 64.0, 230.0) dito (375.3333282470703, 99.0) dentro false foglio false stato 0
+403.8562 T giu 375.3 99.0 arrivato 403.9287
+403.9303 F 95
+403.9229 T su 375.3 99.0 arrivato 403.9580
+403.9581 M 0
+404.0602 F 130
+404.0601 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx375.33 dt1 ds7 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 navnormale bor0.00 P0.00 riv0.00 ks1 si0 fa106,230
+404.1342 F 49
+404.1808 F 47
+404.2879 E {"i":7,"ingrandita":7,"prova":"tastiera-dock-tocco"}
+404.4393 F 258
+404.4391 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 navnormale bor0.00 P0.00 riv0.00 ks1 si0 fa105,230
+404.5506 F 111
+404.5505 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
+404.6645 F 96
+404.7708 F 106
+404.8339 F 63
+404.9032 F 69
+404.9968 F 59
+405.0906 F 55
+405.1264 I finita tastiera in 8.2 s, fotogrammi 882
+405.1274 I fine
+424.6995 F 149
+424.7840 F 48
+426.0739 F 105
+426.2008 F 49
