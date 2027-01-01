@@ -55,8 +55,13 @@ final class LettoreMusica: ObservableObject {
         fermataDaJarvis = false
         await play()
     }
+    /// 1 gen 2027: un brano scelto ci mette un attimo a partire (Apple Music lo prepara). Chiusa Musica, chiuso il player di Shazam o messo in pausa
+    /// proprio in quell'attimo, prima suonava lo stesso, anche a sezione chiusa. Vero finché si vuole che suoni.
+    private var voluta = false
+
     /// «Chiudi» sulla sezione: la musica finisce (come chiudere Apple Music).
     func ferma() {
+        voluta = false
         fermataDaJarvis = false
         lettore.stop()
         aggiorna()
@@ -204,6 +209,7 @@ final class LettoreMusica: ObservableObject {
     }
 
     func play() async {
+        voluta = true
         fermataDaJarvis = false     // 26 nov: la musica la fa ripartire qualcuno (JARVIS a voce o un tasto): non è più «ferma per JARVIS»
         LettoreMusica.preparaAudio()
         // 12 nov (screenshot del signore: «Apple Music: Impossibile completare l'operazione. MPMusicPlayerControllerErrorDomain 1»):
@@ -240,7 +246,9 @@ final class LettoreMusica: ObservableObject {
         LettoreMusica.preparaAudio()
         do {
             if !lettore.isPreparedToPlay { try await lettore.prepareToPlay() }
+            guard voluta else { aggiorna(); return }               // 1 gen: fermata mentre si preparava
             try await lettore.play()
+            if !voluta { lettore.pause() }                         // o mentre partiva
             errore = nil
         } catch {
             errore = CatalogoMusica.nonRisponde
@@ -251,7 +259,7 @@ final class LettoreMusica: ObservableObject {
     /// 12.0 (11): una coda è stata messa almeno una volta da quando JARVIS è aperto (il lettore è nostro: all'avvio è vuoto).
     private var codaMessa = false
 
-    func pausa() { fermataDaJarvis = false; lettore.pause(); aggiorna() }
+    func pausa() { voluta = false; fermataDaJarvis = false; lettore.pause(); aggiorna() }
 
     func avanti() async {
         do { try await lettore.skipToNextEntry() } catch { errore = CatalogoMusica.nonRisponde }
@@ -292,6 +300,7 @@ final class LettoreMusica: ObservableObject {
     /// Una lista (brani di una playlist, di un album, della libreria…) a partire da `da`.
     func metti<T: PlayableMusicItem>(_ lista: [T], da: T?) async {
         guard !lista.isEmpty else { return }
+        voluta = true
         guard await CatalogoMusica.autorizzato() else { errore = CatalogoMusica.senzaPermesso; return }
         lettore.queue = ApplicationMusicPlayer.Queue(for: lista, startingAt: da)
         codaMessa = true
@@ -339,6 +348,7 @@ final class LettoreMusica: ObservableObject {
 
     /// Una cosa sola: un brano, una radio, una playlist intera.
     func metti<T: PlayableMusicItem>(_ cosa: T) async {
+        voluta = true
         guard await CatalogoMusica.autorizzato() else { errore = CatalogoMusica.senzaPermesso; return }
         if let p = cosa as? Playlist { Abitudini.segna("playlist", p.name) }      // 12.0 (12) · B6: le sue abitudini
         lettore.queue = [cosa]

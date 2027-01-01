@@ -89,7 +89,11 @@ struct VistaShazam: View {
             VistaShazam.salva([])
         }
         // 9 nov notte: chiusa la sezione col player aperto, l'assaggio si ferma come con «Chiudi» del player
-        .onDisappear { if aperta != nil { ascolto.chiudi() } }
+        // 1 gen 2027: chiusa mentre ascoltava, il microfono restava acceso fino a 12 s e la canzone trovata partiva da sola, a Shazam chiuso
+        .onDisappear {
+            if stato == .ascolto { Musica.ferma() }
+            if aperta != nil { ascolto.chiudi() }
+        }
         .regia("Shazam", stato: testoSchermo, azioni: azioniRegia)       // 12.0 (10): la regia
         // 14.0 (33): la scheda nella 3V (come la pagina di prova): ASCOLTA come il tocco sul logo; le ultime riconosciute, un tocco la
         // rimette (il player di Shazam)
@@ -493,7 +497,7 @@ struct VistaShazam: View {
         if aperta != nil { chiudiPlayer() }
         withAnimation { stato = .ascolto }
         let esito = await Musica.riconosci(secondi: 12)
-        AscoltoShazam.chiudiMicrofono()        // 9 nov notte: il microfono si chiude, la canzone suona a volume pieno
+        await AscoltoShazam.chiudiMicrofono()  // 9 nov notte: il microfono si chiude, la canzone suona a volume pieno
         if Musica.fermata { withAnimation { stato = .fermo }; return }    // 14.0 (36): FERMA dalla scheda
         switch esito {
         case .trovato(let b):

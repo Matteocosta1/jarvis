@@ -134,12 +134,17 @@ final class AscoltoShazam: ObservableObject {
     /// (il pallino arancione restava acceso), e appena si usciva dall'app la canzone tornava al volume pieno. Finito l'ascolto il
     /// microfono si chiude e l'audio torna come a riposo («ambient», la musica del lettore di sistema suona piena); l'anteprima e il
     /// video, che suonano dentro JARVIS, lo prendono come musica («playback», come Vinyl Hustler).
-    static func chiudiMicrofono() {
+    /// 1 gen 2027: fuori dal filo dello schermo (spegnere l'audio aspetta l'hardware, e teneva fermo lo schermo proprio quando compare la canzone). Se
+    /// il «Jarvis» in attesa è acceso (Shazam chiesto dalla tab, o chiuso mentre ascoltava) l'audio è suo: spegnerlo lo lasciava sordo fino a 50 s.
+    static func chiudiMicrofono() async {
         let s = AVAudioSession.sharedInstance()
         guard s.category == .playAndRecord || s.category == .record else { return }
-        guard !MicrofonoSezioni.occupato else { return }   // 13.9 (3–4): il Wiretap o l'orecchio di una sezione: il loro audio non si spegne
-        try? s.setActive(false, options: .notifyOthersOnDeactivation)
-        try? s.setCategory(.ambient, mode: .default, options: [])
+        guard !MicrofonoSezioni.occupato, Jarvis.attivo?.richiamoAcceso != true else { return }   // 13.9 (3–4): né quello del Wiretap o di una sezione
+        await Task.detached(priority: .userInitiated) {
+            let s = AVAudioSession.sharedInstance()
+            try? s.setActive(false, options: .notifyOthersOnDeactivation)
+            try? s.setCategory(.ambient, mode: .default, options: [])
+        }.value
     }
 
     /// L'audio di JARVIS come musica (anteprima e video). Se l'ascolto di JARVIS ha l'audio (registrazione), non si tocca.

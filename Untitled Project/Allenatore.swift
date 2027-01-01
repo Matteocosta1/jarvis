@@ -146,8 +146,8 @@ struct Allenatore: View {
             orecchio.avvia()
         }
         .onDisappear { orecchio.ferma(); motore.ferma() }
-        .pausaDietro(ferma: { orecchio.ferma(); motore.ferma() },                         // MARK XI: dietro in pausa
-                     riprendi: { Task { await motore.avvia(); Suoni.aperturaCamera(); orecchio.avvia() } })
+        .pausaDietro(ferma: { orecchio.vaDietro(); motore.ferma() },                      // MARK XI: dietro in pausa
+                     riprendi: { orecchio.tornaDavanti(); Task { await motore.avvia(); Suoni.aperturaCamera(); orecchio.avvia() } })
         .aperturaHUD("Trainer", icona: "figure.pilates", conX: true, fotocamera: true)
         // 14.0 (34): la scheda nella 3V (come la pagina di prova): l'ultima serie e SALVA IN VITALS (un allenamento nell'app Salute,
         // che Vitals legge)
@@ -775,7 +775,9 @@ final class MotoreAllenatore: NSObject, ObservableObject {
     }
 
     func avvia() async {
+        fermato = false
         guard await AVCaptureDevice.requestAccess(for: .video) else { commento = "Serve il permesso fotocamera, Sir."; return }
+        guard !fermato else { return }                       // 1 gen 2027: chiuso (o dietro) mentre iOS chiedeva il permesso
         camera.esito = { [weak self] punti in Task { @MainActor [weak self] in self?.ricevi(punti) } }
         camera.esitoOlo = { [weak self] scena in Task { @MainActor [weak self] in self?.riceviOlo(scena) } }
         avviato = true
@@ -785,10 +787,13 @@ final class MotoreAllenatore: NSObject, ObservableObject {
     }
 
     func ferma() {
+        fermato = true
         camera.ferma()
         lettore?.stop(); lettore = nil
         sintesi.stopSpeaking(at: .immediate)
     }
+    /// 1 gen 2027: chiuso o andato dietro: un commento ancora da scaricare non parla più (prima si sentiva a Trainer chiuso).
+    private var fermato = false
 
     func cambiaCamera() { configura(frontale: !frontale) }
 
@@ -960,6 +965,7 @@ final class MotoreAllenatore: NSObject, ObservableObject {
     }
 
     private func parla(_ testo: String) async {
+        guard !fermato else { return }
         voceInCorso = true
         defer { voceInCorso = false }
         let s = AVAudioSession.sharedInstance()
@@ -972,6 +978,7 @@ final class MotoreAllenatore: NSObject, ObservableObject {
         try? s.setActive(true)
         if Impostazioni.voceCloud, let url = URL(string: Impostazioni.indirizzo) {
             let (dati, _) = await VoceCloud.scarica(testo, id: Impostazioni.idVoceCloud, url: url, token: Portachiavi.leggi())
+            guard !fermato else { return }
             if let dati, let p = try? AVAudioPlayer(data: dati) {
                 lettore = p
                 p.play()

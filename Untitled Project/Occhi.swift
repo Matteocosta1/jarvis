@@ -1209,6 +1209,8 @@ struct Occhi: View {
         if !davanti && abs(zoomIniziale - 1) > 0.05 { imposta(zoomIniziale, animato: true) }
         let resta = Apertura.caricamento - Date().timeIntervalSince(inizio)          // 26 ott notte: sotto c'è il caricamento delle schede (AperturaHUD)
         if resta > 0 { try? await Task.sleep(for: .seconds(resta)) }
+        // 1 gen 2027: chiusi mentre la fotocamera partiva: niente suono e niente comandi a voce lasciati accesi da Occhi che non ci sono più
+        guard !chiuso, !Task.isCancelled else { return }
         agganciato = true
         Suoni.aperturaCamera()
         if let s = recSecondi {
