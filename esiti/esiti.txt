@@ -1,0 +1,231 @@
+387.3643 V voci chieste
+390.9050 I regista partito
+391.6748 V iOS: le voci sono cambiate
+391.7226 V voci arrivate in 4359 ms
+392.1042 V iOS: le voci sono cambiate
+393.0691 V iOS: le voci sono cambiate
+399.2075 E {"angoli":[2.3561944901923448,2.5446900494077322,2.7331856086231197,2.9216811678385071,3.1101767270538945,3.2986722862692819,3.7384952577718527,3.9269908169872401,4.1154863762026279,4.3039819354180153,4.4924774946334027,4.9323004661359739,5.1207960253513614,5.3092915845667488,5.4977871437821362,5.6862827029975236,6.1261056745000948,6.3146012337154822,6.5030967929308696,6.691592352146257,6.8800879113616444,7.0685834705770318,7.476990515543708,7.6654860747590954,7.8539816339744828,8.0424771931898711,8.2309727524052576],"bassa":[10,425,117,150],"chat":[611.5,754],"corona":[-4.8500000000000227,143.16666666666666,402.70000000000016,372],"dock":[209.66666666666666,83,172.33333333333329,34.333333333333329],"fasciaAlta":[359.85000000000008,119.16666666666666,38,105.18465914023201],"fasciaPagine":[0,385,64,230],"fila":[220.66666666666666,242.66666666666666,264.5,286.33333333333331,308.66666666666663,330.33333333333337,350.16666666666663,370.83333333333326],"lato":372,"nomi":["Diario","Confidente","Vitals","Sonno","Cuore","Trainer","Briefing","Meteo","Email","Messaggi","Spesa","Occhi","Cucina","Scanner","Shazam","Foto","Ricordi","Interprete","Browser","Serata","Telefono","LiDAR","Sentinella","Profiler","Wiretap","Satellite","Bea"],"prova":"geometria","schermo":[393,852],"sicura":[59,34],"sottoIcone":117.16666666666666}
+399.4323 I prova volo
+408.8352 E {"davanti":"Trainer","microfono":true,"ok":true,"prova":"volo-prima","sez":"Trainer"}
+417.3021 E {"davanti":"Scanner","microfono":true,"ok":true,"prova":"volo-prima","sez":"Scanner"}
+432.7137 E {"davanti":"Interprete","microfono":true,"ok":true,"prova":"volo-prima","sez":"Interprete"}
+441.0281 E {"davanti":"-","microfono":false,"ok":true,"prova":"volo-prima","sez":"Profiler"}
+448.9381 E {"davanti":"-","microfono":false,"ok":true,"prova":"volo-prima","sez":"Sentinella"}
+449.1904 I volo Trainer dietro 0.1: davanti Trainer
+455.3685 E {"accese":"Meteo","ascolta":true,"attesa":0.10000000000000001,"davanti":"Meteo","microfono":false,"modo":"dietro","ok":true,"prova":"volo","sentinella":false,"sez":"Trainer","tornata":"Trainer"}
+456.0652 I volo Trainer chiusa 0.1: davanti Trainer
+459.2072 E {"accese":"","attesa":0.10000000000000001,"davanti":"-","microfono":false,"modo":"chiusa","ok":true,"prova":"volo","sentinella":false,"sez":"Trainer"}
+459.3898 I volo Trainer sua 0.1: davanti Trainer
+465.5384 E {"accese":"Meteo","ascolta":true,"attesa":0.10000000000000001,"davanti":"Meteo","microfono":false,"modo":"sua","ok":true,"prova":"volo","sentinella":false,"sez":"Trainer","tornata":"Trainer"}
+466.2455 I volo Trainer dietro 0.5: davanti Trainer
+472.8393 E {"accese":"Meteo","ascolta":true,"attesa":0.5,"davanti":"Meteo","microfono":false,"modo":"dietro","ok":true,"prova":"volo","sentinella":false,"sez":"Trainer","tornata":"Trainer"}
+473.5353 I volo Trainer chiusa 0.5: davanti Trainer
+477.1267 E {"accese":"","attesa":0.5,"davanti":"-","microfono":false,"modo":"chiusa","ok":true,"prova":"volo","sentinella":false,"sez":"Trainer"}
+480.0252 I volo Trainer sua 0.5: davanti Trainer
+486.6142 E {"accese":"Meteo","ascolta":true,"attesa":0.5,"davanti":"Meteo","microfono":false,"modo":"sua","ok":true,"prova":"volo","sentinella":false,"sez":"Trainer","tornata":"Trainer"}
+487.1889 I volo Trainer dietro 1.1: davanti Trainer
+499.6393 E {"accese":"Meteo","ascolta":true,"attesa":1.1000000000000001,"davanti":"Meteo","microfono":false,"modo":"dietro","ok":true,"prova":"volo","sentinella":false,"sez":"Trainer","tornata":"Trainer"}
+500.4153 I volo Trainer chiusa 1.1: davanti Trainer
+504.5654 E {"accese":"","attesa":1.1000000000000001,"davanti":"-","microfono":false,"modo":"chiusa","ok":true,"prova":"volo","sentinella":false,"sez":"Trainer"}
+504.7592 I volo Trainer sua 1.1: davanti Trainer
+512.5668 E {"accese":"Meteo","ascolta":true,"attesa":1.1000000000000001,"davanti":"Meteo","microfono":false,"modo":"sua","ok":true,"prova":"volo","sentinella":false,"sez":"Trainer","tornata":"Trainer"}
+513.2805 I volo Trainer dietro 1.6: davanti Trainer
+521.2532 E {"accese":"Meteo","ascolta":true,"attesa":1.6000000000000001,"davanti":"Meteo","microfono":false,"modo":"dietro","ok":true,"prova":"volo","sentinella":false,"sez":"Trainer","tornata":"Trainer"}
+522.0484 I volo Trainer chiusa 1.6: davanti Trainer
+526.7265 E {"accese":"","attesa":1.6000000000000001,"davanti":"-","microfono":false,"modo":"chiusa","ok":true,"prova":"volo","sentinella":false,"sez":"Trainer"}
+527.2379 I volo Trainer sua 1.6: davanti Trainer
+536.0472 E {"accese":"Meteo","ascolta":true,"attesa":1.6000000000000001,"davanti":"Meteo","microfono":false,"modo":"sua","ok":true,"prova":"volo","sentinella":false,"sez":"Trainer","tornata":"Trainer"}
+539.0185 I volo Scanner dietro 0.1: davanti Scanner
+545.2050 E {"accese":"Meteo","ascolta":true,"attesa":0.10000000000000001,"davanti":"Meteo","microfono":false,"modo":"dietro","ok":true,"prova":"volo","sentinella":false,"sez":"Scanner","tornata":"Scanner"}
+546.0017 I volo Scanner chiusa 0.1: davanti Scanner
+549.7459 E {"accese":"","attesa":0.10000000000000001,"davanti":"-","microfono":true,"modo":"chiusa","ok":false,"prova":"volo","sentinella":false,"sez":"Scanner"}
+550.1216 I volo Scanner sua 0.1: davanti Scanner
+556.2686 E {"accese":"Meteo","ascolta":true,"attesa":0.10000000000000001,"davanti":"Meteo","microfono":false,"modo":"sua","ok":true,"prova":"volo","sentinella":false,"sez":"Scanner","tornata":"Scanner"}
+557.0492 I volo Scanner dietro 0.5: davanti Scanner
+563.8071 E {"accese":"Meteo","ascolta":true,"attesa":0.5,"davanti":"Meteo","microfono":false,"modo":"dietro","ok":true,"prova":"volo","sentinella":false,"sez":"Scanner","tornata":"Scanner"}
+564.4326 I volo Scanner chiusa 0.5: davanti Scanner
+568.0049 E {"accese":"","attesa":0.5,"davanti":"-","microfono":false,"modo":"chiusa","ok":true,"prova":"volo","sentinella":false,"sez":"Scanner"}
+568.3459 I volo Scanner sua 0.5: davanti Scanner
+574.9211 E {"accese":"Meteo","ascolta":true,"attesa":0.5,"davanti":"Meteo","microfono":false,"modo":"sua","ok":true,"prova":"volo","sentinella":false,"sez":"Scanner","tornata":"Scanner"}
+575.5805 I volo Scanner dietro 1.1: davanti Scanner
+585.3539 E {"accese":"Meteo","ascolta":true,"attesa":1.1000000000000001,"davanti":"Meteo","microfono":false,"modo":"dietro","ok":true,"prova":"volo","sentinella":false,"sez":"Scanner","tornata":"Scanner"}
+589.6231 I volo Scanner chiusa 1.1: davanti Scanner
+593.8810 E {"accese":"","attesa":1.1000000000000001,"davanti":"-","microfono":false,"modo":"chiusa","ok":true,"prova":"volo","sentinella":false,"sez":"Scanner"}
+594.0060 I volo Scanner sua 1.1: davanti Scanner
+603.9286 E {"accese":"Meteo","ascolta":true,"attesa":1.1000000000000001,"davanti":"Meteo","microfono":false,"modo":"sua","ok":true,"prova":"volo","sentinella":false,"sez":"Scanner","tornata":"Scanner"}
+604.6167 I volo Scanner dietro 1.6: davanti Scanner
+612.2620 E {"accese":"Meteo","ascolta":true,"attesa":1.6000000000000001,"davanti":"Meteo","microfono":false,"modo":"dietro","ok":true,"prova":"volo","sentinella":false,"sez":"Scanner","tornata":"Scanner"}
+616.5498 I volo Scanner chiusa 1.6: davanti Scanner
+621.1807 E {"accese":"","attesa":1.6000000000000001,"davanti":"-","microfono":false,"modo":"chiusa","ok":true,"prova":"volo","sentinella":false,"sez":"Scanner"}
+621.7978 I volo Scanner sua 1.6: davanti Scanner
+629.6164 E {"accese":"Meteo","ascolta":true,"attesa":1.6000000000000001,"davanti":"Meteo","microfono":false,"modo":"sua","ok":true,"prova":"volo","sentinella":false,"sez":"Scanner","tornata":"Scanner"}
+632.3448 I volo Interprete dietro 0.1: davanti Interprete
+638.4956 E {"accese":"Meteo","ascolta":true,"attesa":0.10000000000000001,"davanti":"Meteo","microfono":false,"modo":"dietro","ok":true,"prova":"volo","sentinella":false,"sez":"Interprete","tornata":"Interprete"}
+639.1164 I volo Interprete chiusa 0.1: davanti Interprete
+642.2679 E {"accese":"","attesa":0.10000000000000001,"davanti":"-","microfono":false,"modo":"chiusa","ok":true,"prova":"volo","sentinella":false,"sez":"Interprete"}
+642.4280 I volo Interprete sua 0.1: davanti Interprete
+648.5622 E {"accese":"Meteo","ascolta":true,"attesa":0.10000000000000001,"davanti":"Meteo","microfono":false,"modo":"sua","ok":true,"prova":"volo","sentinella":false,"sez":"Interprete","tornata":"Interprete"}
+649.1720 I volo Interprete dietro 0.5: davanti Interprete
+655.7119 E {"accese":"Meteo","ascolta":true,"attesa":0.5,"davanti":"Meteo","microfono":false,"modo":"dietro","ok":true,"prova":"volo","sentinella":false,"sez":"Interprete","tornata":"Interprete"}
+656.3764 I volo Interprete chiusa 0.5: davanti Interprete
+659.9130 E {"accese":"","attesa":0.5,"davanti":"-","microfono":true,"modo":"chiusa","ok":false,"prova":"volo","sentinella":false,"sez":"Interprete"}
+660.0496 I volo Interprete sua 0.5: davanti Interprete
+666.6248 E {"accese":"Meteo","ascolta":true,"attesa":0.5,"davanti":"Meteo","microfono":false,"modo":"sua","ok":true,"prova":"volo","sentinella":false,"sez":"Interprete","tornata":"Interprete"}
+667.2166 I volo Interprete dietro 1.1: davanti Interprete
+674.4932 E {"accese":"Meteo","ascolta":true,"attesa":1.1000000000000001,"davanti":"Meteo","microfono":false,"modo":"dietro","ok":true,"prova":"volo","sentinella":false,"sez":"Interprete","tornata":"Interprete"}
+675.0953 I volo Interprete chiusa 1.1: davanti Interprete
+680.0171 E {"accese":"","attesa":1.1000000000000001,"davanti":"-","microfono":false,"modo":"chiusa","ok":true,"prova":"volo","sentinella":false,"sez":"Interprete"}
+680.1320 I volo Interprete sua 1.1: davanti Interprete
+689.0632 E {"accese":"Meteo","ascolta":true,"attesa":1.1000000000000001,"davanti":"Meteo","microfono":false,"modo":"sua","ok":true,"prova":"volo","sentinella":false,"sez":"Interprete","tornata":"Interprete"}
+689.8419 I volo Interprete dietro 1.6: davanti Interprete
+697.4948 E {"accese":"Meteo","ascolta":true,"attesa":1.6000000000000001,"davanti":"Meteo","microfono":false,"modo":"dietro","ok":true,"prova":"volo","sentinella":false,"sez":"Interprete","tornata":"Interprete"}
+698.1056 I volo Interprete chiusa 1.6: davanti Interprete
+702.7264 E {"accese":"","attesa":1.6000000000000001,"davanti":"-","microfono":false,"modo":"chiusa","ok":true,"prova":"volo","sentinella":false,"sez":"Interprete"}
+702.8364 I volo Interprete sua 1.6: davanti Interprete
+710.4619 E {"accese":"Meteo","ascolta":true,"attesa":1.6000000000000001,"davanti":"Meteo","microfono":false,"modo":"sua","ok":true,"prova":"volo","sentinella":false,"sez":"Interprete","tornata":"Interprete"}
+713.4146 I volo Profiler dietro 0.1: davanti Profiler
+716.5545 E {"accese":"Meteo","attesa":0.10000000000000001,"davanti":"Meteo","microfono":false,"modo":"dietro","ok":true,"prova":"volo","sentinella":false,"sez":"Profiler"}
+720.5484 I volo Profiler chiusa 0.1: davanti Profiler
+723.6680 E {"accese":"","attesa":0.10000000000000001,"davanti":"-","microfono":false,"modo":"chiusa","ok":true,"prova":"volo","sentinella":false,"sez":"Profiler"}
+723.7781 I volo Profiler sua 0.1: davanti Profiler
+726.8859 E {"accese":"Meteo","attesa":0.10000000000000001,"davanti":"Meteo","microfono":false,"modo":"sua","ok":true,"prova":"volo","sentinella":false,"sez":"Profiler"}
+727.4914 I volo Profiler dietro 0.5: davanti Profiler
+731.0460 E {"accese":"Meteo","attesa":0.5,"davanti":"Meteo","microfono":false,"modo":"dietro","ok":true,"prova":"volo","sentinella":false,"sez":"Profiler"}
+731.6994 I volo Profiler chiusa 0.5: davanti Profiler
+735.2468 E {"accese":"","attesa":0.5,"davanti":"-","microfono":false,"modo":"chiusa","ok":true,"prova":"volo","sentinella":false,"sez":"Profiler"}
+735.3660 I volo Profiler sua 0.5: davanti Profiler
+738.9248 E {"accese":"Meteo","attesa":0.5,"davanti":"Meteo","microfono":false,"modo":"sua","ok":true,"prova":"volo","sentinella":false,"sez":"Profiler"}
+739.5516 I volo Profiler dietro 1.1: davanti Profiler
+743.6857 E {"accese":"Meteo","attesa":1.1000000000000001,"davanti":"Meteo","microfono":false,"modo":"dietro","ok":true,"prova":"volo","sentinella":false,"sez":"Profiler"}
+744.3444 I volo Profiler chiusa 1.1: davanti Profiler
+748.4870 E {"accese":"","attesa":1.1000000000000001,"davanti":"-","microfono":false,"modo":"chiusa","ok":true,"prova":"volo","sentinella":false,"sez":"Profiler"}
+748.6158 I volo Profiler sua 1.1: davanti Profiler
+752.7524 E {"accese":"Meteo","attesa":1.1000000000000001,"davanti":"Meteo","microfono":false,"modo":"sua","ok":true,"prova":"volo","sentinella":false,"sez":"Profiler"}
+753.3845 I volo Profiler dietro 1.6: davanti Profiler
+758.0064 E {"accese":"Meteo","attesa":1.6000000000000001,"davanti":"Meteo","microfono":false,"modo":"dietro","ok":true,"prova":"volo","sentinella":false,"sez":"Profiler"}
+758.6349 I volo Profiler chiusa 1.6: davanti Profiler
+763.2418 E {"accese":"","attesa":1.6000000000000001,"davanti":"-","microfono":false,"modo":"chiusa","ok":true,"prova":"volo","sentinella":false,"sez":"Profiler"}
+763.4000 I volo Profiler sua 1.6: davanti Profiler
+768.0469 E {"accese":"Meteo","attesa":1.6000000000000001,"davanti":"Meteo","microfono":false,"modo":"sua","ok":true,"prova":"volo","sentinella":false,"sez":"Profiler"}
+770.3683 I volo Sentinella dietro 0.1: davanti Sentinella
+773.5231 E {"accese":"Meteo","attesa":0.10000000000000001,"davanti":"Meteo","microfono":false,"modo":"dietro","ok":true,"prova":"volo","sentinella":false,"sez":"Sentinella"}
+774.1778 I volo Sentinella chiusa 0.1: davanti Sentinella
+777.3239 E {"accese":"","attesa":0.10000000000000001,"davanti":"-","microfono":false,"modo":"chiusa","ok":true,"prova":"volo","sentinella":false,"sez":"Sentinella"}
+777.3973 I volo Sentinella sua 0.1: davanti Sentinella
+780.5667 E {"accese":"Meteo","attesa":0.10000000000000001,"davanti":"Meteo","microfono":false,"modo":"sua","ok":true,"prova":"volo","sentinella":false,"sez":"Sentinella"}
+781.1719 I volo Sentinella dietro 0.5: davanti Sentinella
+784.7273 E {"accese":"Meteo","attesa":0.5,"davanti":"Meteo","microfono":false,"modo":"dietro","ok":true,"prova":"volo","sentinella":false,"sez":"Sentinella"}
+785.3375 I volo Sentinella chiusa 0.5: davanti Sentinella
+788.8858 E {"accese":"","attesa":0.5,"davanti":"-","microfono":false,"modo":"chiusa","ok":true,"prova":"volo","sentinella":false,"sez":"Sentinella"}
+788.9791 I volo Sentinella sua 0.5: davanti Sentinella
+792.5274 E {"accese":"Meteo","attesa":0.5,"davanti":"Meteo","microfono":false,"modo":"sua","ok":true,"prova":"volo","sentinella":false,"sez":"Sentinella"}
+793.1161 I volo Sentinella dietro 1.1: davanti Sentinella
+797.2464 E {"accese":"Meteo","attesa":1.1000000000000001,"davanti":"Meteo","microfono":false,"modo":"dietro","ok":true,"prova":"volo","sentinella":false,"sez":"Sentinella"}
+797.8532 I volo Sentinella chiusa 1.1: davanti Sentinella
+801.9657 E {"accese":"","attesa":1.1000000000000001,"davanti":"-","microfono":false,"modo":"chiusa","ok":true,"prova":"volo","sentinella":false,"sez":"Sentinella"}
+802.0933 I volo Sentinella sua 1.1: davanti Sentinella
+806.2467 E {"accese":"Meteo","attesa":1.1000000000000001,"davanti":"Meteo","microfono":false,"modo":"sua","ok":true,"prova":"volo","sentinella":false,"sez":"Sentinella"}
+806.8409 I volo Sentinella dietro 1.6: davanti Sentinella
+811.4479 E {"accese":"Meteo","attesa":1.6000000000000001,"davanti":"Meteo","microfono":false,"modo":"dietro","ok":true,"prova":"volo","sentinella":false,"sez":"Sentinella"}
+812.0598 I volo Sentinella chiusa 1.6: davanti Sentinella
+816.6857 E {"accese":"","attesa":1.6000000000000001,"davanti":"-","microfono":false,"modo":"chiusa","ok":true,"prova":"volo","sentinella":false,"sez":"Sentinella"}
+816.7532 I volo Sentinella sua 1.6: davanti Sentinella
+821.3656 E {"accese":"Meteo","attesa":1.6000000000000001,"davanti":"Meteo","microfono":false,"modo":"sua","ok":true,"prova":"volo","sentinella":false,"sez":"Sentinella"}
+823.0445 I finita volo in 423.6 s, fotogrammi 17014
+823.0446 I prova aperture
+830.6253 E {"ok":true,"poi-max":510,"poi-su":172,"poi-tot":778,"prima-max":906,"prima-su":797,"prima-tot":1774,"prova":"apertura","sez":"impostazioni"}
+838.8060 E {"ok":true,"poi-max":83,"poi-su":111,"poi-tot":243,"prima-max":63,"prima-su":95,"prima-tot":285,"prova":"apertura","sez":"meteo"}
+847.2925 E {"ok":true,"poi-max":300,"poi-su":85,"poi-tot":664,"prima-max":1226,"prima-su":415,"prima-tot":1651,"prova":"apertura","sez":"spesa"}
+855.7644 E {"ok":true,"poi-max":120,"poi-su":106,"poi-tot":528,"prima-max":216,"prima-su":96,"prima-tot":770,"prova":"apertura","sez":"costi"}
+864.2972 E {"ok":true,"poi-max":66,"poi-su":114,"poi-tot":179,"prima-max":218,"prima-su":208,"prima-tot":489,"prova":"apertura","sez":"briefing"}
+873.1633 E {"ok":true,"poi-max":97,"poi-su":154,"poi-tot":788,"prima-max":274,"prima-su":287,"prima-tot":1003,"prova":"apertura","sez":"email"}
+881.6776 E {"ok":true,"poi-max":94,"poi-su":109,"poi-tot":370,"prima-max":327,"prima-su":185,"prima-tot":623,"prova":"apertura","sez":"messaggi"}
+890.1023 E {"ok":true,"poi-max":120,"poi-su":144,"poi-tot":480,"prima-max":169,"prima-su":194,"prima-tot":650,"prova":"apertura","sez":"telefono"}
+898.9623 E {"ok":true,"poi-max":126,"poi-su":91,"poi-tot":452,"prima-max":133,"prima-su":163,"prima-tot":645,"prova":"apertura","sez":"diario"}
+907.4795 E {"ok":true,"poi-max":97,"poi-su":93,"poi-tot":303,"prima-max":188,"prima-su":247,"prima-tot":670,"prova":"apertura","sez":"confidente"}
+915.8798 E {"ok":true,"poi-max":111,"poi-su":106,"poi-tot":492,"prima-max":155,"prima-su":122,"prima-tot":703,"prova":"apertura","sez":"ricordi"}
+924.4649 E {"ok":true,"poi-max":199,"poi-su":104,"poi-tot":585,"prima-max":299,"prima-su":290,"prima-tot":1125,"prova":"apertura","sez":"bea"}
+932.9665 E {"ok":true,"poi-max":159,"poi-su":123,"poi-tot":539,"prima-max":263,"prima-su":129,"prima-tot":857,"prova":"apertura","sez":"serata"}
+941.3186 E {"ok":true,"poi-max":77,"poi-su":88,"poi-tot":173,"prima-max":154,"prima-su":137,"prima-tot":286,"prova":"apertura","sez":"musica"}
+949.8608 E {"ok":true,"poi-max":80,"poi-su":93,"poi-tot":342,"prima-max":123,"prima-su":144,"prima-tot":275,"prova":"apertura","sez":"foto"}
+958.4901 E {"ok":true,"poi-max":174,"poi-su":133,"poi-tot":779,"prima-max":234,"prima-su":247,"prima-tot":1139,"prova":"apertura","sez":"app"}
+966.9496 E {"ok":true,"poi-max":184,"poi-su":109,"poi-tot":628,"prima-max":266,"prima-su":177,"prima-tot":588,"prova":"apertura","sez":"obiettivi"}
+980.6748 E {"ok":true,"poi-max":203,"poi-su":157,"poi-tot":1209,"prima-max":4104,"prima-su":4084,"prima-tot":5675,"prova":"apertura","sez":"satellite"}
+994.6645 E {"ok":true,"poi-max":146,"poi-su":112,"poi-tot":1340,"prima-max":207,"prima-su":358,"prima-tot":891,"prova":"apertura","sez":"github"}
+1007.4309 E {"ok":true,"poi-max":228,"poi-su":86,"poi-tot":765,"prima-max":204,"prima-su":147,"prima-tot":943,"prova":"apertura","sez":"supabase"}
+1016.7267 E {"ok":true,"poi-max":149,"poi-su":115,"poi-tot":666,"prima-max":255,"prima-su":227,"prima-tot":1164,"prova":"apertura","sez":"archivio"}
+1025.6142 E {"ok":true,"poi-max":131,"poi-su":118,"poi-tot":526,"prima-max":294,"prima-su":250,"prima-tot":936,"prova":"apertura","sez":"edith"}
+1035.0012 E {"ok":true,"poi-max":213,"poi-su":119,"poi-tot":931,"prima-max":1338,"prima-su":820,"prima-tot":2347,"prova":"apertura","sez":"vitals"}
+1043.8778 E {"ok":true,"poi-max":82,"poi-su":91,"poi-tot":314,"prima-max":199,"prima-su":235,"prima-tot":589,"prova":"apertura","sez":"sonno"}
+1052.5764 E {"ok":true,"poi-max":132,"poi-su":156,"poi-tot":598,"prima-max":215,"prima-su":380,"prima-tot":666,"prova":"apertura","sez":"cuore"}
+1061.8574 E {"ok":true,"poi-max":120,"poi-su":156,"poi-tot":563,"prima-max":599,"prima-su":617,"prima-tot":1077,"prova":"apertura","sez":"interprete"}
+1075.1805 E {"ok":true,"poi-max":2276,"poi-su":109,"poi-tot":2661,"prima-max":356,"prima-su":436,"prima-tot":1111,"prova":"apertura","sez":"shazam"}
+1084.3247 E {"ok":true,"poi-max":98,"poi-su":109,"poi-tot":147,"prima-max":229,"prima-su":235,"prima-tot":344,"prova":"apertura","sez":"wiretap"}
+1093.8068 E {"ok":true,"poi-max":297,"poi-su":213,"poi-tot":739,"prima-max":406,"prima-su":231,"prima-tot":1054,"prova":"apertura","sez":"scanner"}
+1104.7077 E {"ok":true,"poi-max":73,"poi-su":92,"poi-tot":196,"prima-max":2670,"prima-su":2794,"prima-tot":3211,"prova":"apertura","sez":"sentinella"}
+1112.5806 E {"ok":true,"poi-max":98,"poi-su":85,"poi-tot":277,"prima-max":207,"prima-su":234,"prima-tot":517,"prova":"apertura","sez":"profiler"}
+1120.4420 E {"ok":true,"poi-max":320,"poi-su":269,"poi-tot":629,"prima-max":363,"prima-su":138,"prima-tot":759,"prova":"apertura","sez":"allenatore"}
+1129.2699 E {"ok":true,"poi-max":165,"poi-su":258,"poi-tot":668,"prima-max":354,"prima-su":515,"prima-tot":698,"prova":"apertura","sez":"occhi"}
+1137.3869 E {"ok":true,"poi-max":100,"poi-su":124,"poi-tot":529,"prima-max":555,"prima-su":573,"prima-tot":1031,"prova":"apertura","sez":"lidar"}
+1139.2995 I finita aperture in 316.3 s, fotogrammi 29669
+1139.3013 I prova detta
+1156.1528 E {"accesa":true,"attesa":2.5,"davanti":"Meteo","foglio":false,"modo":"dietro","ok":true,"prova":"detta","resta":false,"sez":"app"}
+1162.8041 E {"accesa":true,"attesa":0.050000000000000003,"davanti":"Meteo","foglio":false,"modo":"dietro","ok":true,"prova":"detta","resta":false,"sez":"app"}
+1170.1187 E {"accesa":true,"attesa":0.29999999999999999,"davanti":"-","foglio":false,"modo":"dietro","ok":true,"prova":"detta","resta":false,"sez":"app"}
+1178.5924 E {"accesa":true,"attesa":1.6000000000000001,"davanti":"-","foglio":false,"modo":"dietro","ok":true,"prova":"detta","resta":false,"sez":"app"}
+1186.6408 E {"accesa":true,"attesa":0.050000000000000003,"davanti":"-","foglio":false,"modo":"chiusa","ok":true,"prova":"detta","resta":false,"sez":"app"}
+1195.2103 E {"accesa":true,"attesa":1.6000000000000001,"davanti":"-","foglio":false,"modo":"chiusa","ok":true,"prova":"detta","resta":false,"sez":"app"}
+1202.2896 E {"accesa":true,"attesa":0.050000000000000003,"davanti":"Workshop","foglio":false,"modo":"progetto","ok":true,"prova":"detta","resta":false,"sez":"app"}
+1211.1505 E {"accesa":true,"attesa":1.6000000000000001,"davanti":"Workshop","foglio":false,"modo":"progetto","ok":true,"prova":"detta","resta":false,"sez":"app"}
+1227.3185 E {"accesa":true,"attesa":2.5,"davanti":"Meteo","foglio":false,"modo":"dietro","ok":true,"prova":"detta","resta":false,"sez":"obiettivi"}
+1234.2024 E {"accesa":true,"attesa":0.050000000000000003,"davanti":"Meteo","foglio":false,"modo":"dietro","ok":true,"prova":"detta","resta":false,"sez":"obiettivi"}
+1241.2797 E {"accesa":true,"attesa":0.29999999999999999,"davanti":"-","foglio":false,"modo":"dietro","ok":true,"prova":"detta","resta":false,"sez":"obiettivi"}
+1249.4054 E {"accesa":true,"attesa":1.6000000000000001,"davanti":"Meteo","foglio":false,"modo":"dietro","ok":true,"prova":"detta","resta":false,"sez":"obiettivi"}
+1255.8069 E {"accesa":true,"attesa":0.050000000000000003,"davanti":"-","foglio":false,"modo":"chiusa","ok":true,"prova":"detta","resta":false,"sez":"obiettivi"}
+1265.3519 E {"accesa":true,"attesa":1.6000000000000001,"davanti":"-","foglio":false,"modo":"chiusa","ok":true,"prova":"detta","resta":false,"sez":"obiettivi"}
+1271.8840 E {"accesa":true,"attesa":0.050000000000000003,"davanti":"Obiettivi","foglio":false,"modo":"progetto","ok":false,"prova":"detta","resta":true,"sez":"obiettivi"}
+1279.9661 E {"accesa":true,"attesa":1.6000000000000001,"davanti":"Obiettivi","foglio":false,"modo":"progetto","ok":false,"prova":"detta","resta":true,"sez":"obiettivi"}
+1279.9670 I finita detta in 140.7 s, fotogrammi 34492
+1279.9673 I prova raffica
+1284.8128 E {"accese":"Diario","attesa":0,"blocco":0,"chiusa":true,"davanti":"Diario","dinuovo":true,"frasi":"Spesa · Diario","modo":"due","ok":true,"prova":"raffica","voluta":"Diario"}
+1287.6624 E {"accese":"Costi","attesa":0,"blocco":0,"chiusa":true,"davanti":"Costi","dinuovo":true,"frasi":"GitHub · Meteo · Costi","modo":"tre","ok":true,"prova":"raffica","voluta":"Costi"}
+1290.3641 E {"accese":"","attesa":0,"blocco":0,"chiusa":true,"davanti":"-","dinuovo":true,"frasi":"Messaggi · -","modo":"apri-chiudi","ok":true,"prova":"raffica","voluta":"-"}
+1293.9818 E {"accese":"Costi","attesa":0,"blocco":0,"chiusa":true,"davanti":"Costi","dinuovo":true,"frasi":"- · Costi","modo":"chiudi-apri","ok":true,"prova":"raffica","voluta":"Costi"}
+1296.5735 E {"accese":"Ricordi","attesa":0.0040000000000000001,"blocco":0,"chiusa":true,"davanti":"Ricordi","dinuovo":true,"frasi":"Sonno · Ricordi","modo":"due","ok":true,"prova":"raffica","voluta":"Ricordi"}
+1299.3196 E {"accese":"Workshop","attesa":0.0040000000000000001,"blocco":0,"chiusa":true,"davanti":"Workshop","dinuovo":true,"frasi":"Costi · GitHub · Workshop","modo":"tre","ok":true,"prova":"raffica","voluta":"Workshop"}
+1302.1988 E {"accese":"","attesa":0.0040000000000000001,"blocco":0,"chiusa":true,"davanti":"-","dinuovo":true,"frasi":"Diario · -","modo":"apri-chiudi","ok":true,"prova":"raffica","voluta":"-"}
+1306.6154 E {"accese":"Vitals","attesa":0.0040000000000000001,"blocco":0,"chiusa":true,"davanti":"Vitals","dinuovo":true,"frasi":"- · Vitals","modo":"chiudi-apri","ok":true,"prova":"raffica","voluta":"Vitals"}
+1309.8342 E {"accese":"Spesa","attesa":0.012,"blocco":0,"chiusa":true,"davanti":"Spesa","dinuovo":true,"frasi":"Ricordi · Spesa","modo":"due","ok":true,"prova":"raffica","voluta":"Spesa"}
+1312.4582 E {"accese":"GitHub","attesa":0.012,"blocco":0,"chiusa":true,"davanti":"GitHub","dinuovo":true,"frasi":"Meteo · Workshop · GitHub","modo":"tre","ok":true,"prova":"raffica","voluta":"GitHub"}
+1315.2873 E {"accese":"","attesa":0.012,"blocco":0,"chiusa":true,"davanti":"-","dinuovo":true,"frasi":"Spesa · -","modo":"apri-chiudi","ok":true,"prova":"raffica","voluta":"-"}
+1318.7492 E {"accese":"Meteo","attesa":0.012,"blocco":0,"chiusa":true,"davanti":"Meteo","dinuovo":true,"frasi":"- · Meteo","modo":"chiudi-apri","ok":true,"prova":"raffica","voluta":"Meteo"}
+1321.4892 E {"accese":"Messaggi","attesa":0.029999999999999999,"blocco":0,"chiusa":true,"davanti":"Messaggi","dinuovo":true,"frasi":"Messaggi · Messaggi","modo":"due","ok":true,"prova":"raffica","voluta":"Messaggi"}
+1324.4526 E {"accese":"Meteo","attesa":0.029999999999999999,"blocco":0,"chiusa":true,"davanti":"Meteo","dinuovo":true,"frasi":"Workshop · Costi · Meteo","modo":"tre","ok":true,"prova":"raffica","voluta":"Meteo"}
+1327.3627 E {"accese":"","attesa":0.029999999999999999,"blocco":0,"chiusa":true,"davanti":"-","dinuovo":true,"frasi":"Sonno · -","modo":"apri-chiudi","ok":true,"prova":"raffica","voluta":"-"}
+1331.0061 E {"accese":"GitHub","attesa":0.029999999999999999,"blocco":0,"chiusa":true,"davanti":"GitHub","dinuovo":true,"frasi":"- · GitHub","modo":"chiudi-apri","ok":true,"prova":"raffica","voluta":"GitHub"}
+1333.7573 E {"accese":"Sonno","attesa":0.080000000000000002,"blocco":0,"chiusa":true,"davanti":"Sonno","dinuovo":true,"frasi":"Diario · Sonno","modo":"due","ok":true,"prova":"raffica","voluta":"Sonno"}
+1337.2677 E {"accese":"Vitals","attesa":0.080000000000000002,"blocco":0,"chiusa":true,"davanti":"Vitals","dinuovo":true,"frasi":"Vitals · Vitals · Vitals","modo":"tre","ok":true,"prova":"raffica","voluta":"Vitals"}
+1340.3883 E {"accese":"","attesa":0.080000000000000002,"blocco":0,"chiusa":true,"davanti":"-","dinuovo":true,"frasi":"Ricordi · -","modo":"apri-chiudi","ok":true,"prova":"raffica","voluta":"-"}
+1344.1818 E {"accese":"Workshop","attesa":0.080000000000000002,"blocco":0,"chiusa":true,"davanti":"Workshop","dinuovo":true,"frasi":"- · Workshop","modo":"chiudi-apri","ok":true,"prova":"raffica","voluta":"Workshop"}
+1348.7846 E {"accese":"Diario","attesa":0,"blocco":0.12,"chiusa":true,"davanti":"Diario","dinuovo":true,"frasi":"Spesa · Diario","modo":"due","ok":true,"prova":"raffica","voluta":"Diario"}
+1351.9352 E {"accese":"Costi","attesa":0,"blocco":0.12,"chiusa":true,"davanti":"Costi","dinuovo":true,"frasi":"GitHub · Meteo · Costi","modo":"tre","ok":true,"prova":"raffica","voluta":"Costi"}
+1354.9833 E {"accese":"","attesa":0,"blocco":0.12,"chiusa":true,"davanti":"-","dinuovo":true,"frasi":"Messaggi · -","modo":"apri-chiudi","ok":true,"prova":"raffica","voluta":"-"}
+1358.9668 E {"accese":"Costi","attesa":0,"blocco":0.12,"chiusa":true,"davanti":"Costi","dinuovo":true,"frasi":"- · Costi","modo":"chiudi-apri","ok":true,"prova":"raffica","voluta":"Costi"}
+1361.8256 E {"accese":"Ricordi","attesa":0.0040000000000000001,"blocco":0.12,"chiusa":true,"davanti":"Ricordi","dinuovo":true,"frasi":"Sonno · Ricordi","modo":"due","ok":true,"prova":"raffica","voluta":"Ricordi"}
+1365.0172 E {"accese":"Workshop","attesa":0.0040000000000000001,"blocco":0.12,"chiusa":true,"davanti":"Workshop","dinuovo":true,"frasi":"Costi · GitHub · Workshop","modo":"tre","ok":true,"prova":"raffica","voluta":"Workshop"}
+1368.3008 E {"accese":"","attesa":0.0040000000000000001,"blocco":0.12,"chiusa":true,"davanti":"-","dinuovo":true,"frasi":"Diario · -","modo":"apri-chiudi","ok":true,"prova":"raffica","voluta":"-"}
+1373.0241 E {"accese":"Vitals","attesa":0.0040000000000000001,"blocco":0.12,"chiusa":true,"davanti":"Vitals","dinuovo":true,"frasi":"- · Vitals","modo":"chiudi-apri","ok":true,"prova":"raffica","voluta":"Vitals"}
+1376.3717 E {"accese":"Spesa","attesa":0.012,"blocco":0.12,"chiusa":true,"davanti":"Spesa","dinuovo":true,"frasi":"Ricordi · Spesa","modo":"due","ok":true,"prova":"raffica","voluta":"Spesa"}
+1379.5925 E {"accese":"GitHub","attesa":0.012,"blocco":0.12,"chiusa":true,"davanti":"GitHub","dinuovo":true,"frasi":"Meteo · Workshop · GitHub","modo":"tre","ok":true,"prova":"raffica","voluta":"GitHub"}
+1382.8052 E {"accese":"","attesa":0.012,"blocco":0.12,"chiusa":true,"davanti":"-","dinuovo":true,"frasi":"Spesa · -","modo":"apri-chiudi","ok":true,"prova":"raffica","voluta":"-"}
+1386.5346 E {"accese":"Meteo","attesa":0.012,"blocco":0.12,"chiusa":true,"davanti":"Meteo","dinuovo":true,"frasi":"- · Meteo","modo":"chiudi-apri","ok":true,"prova":"raffica","voluta":"Meteo"}
+1389.5486 E {"accese":"Messaggi","attesa":0.029999999999999999,"blocco":0.12,"chiusa":true,"davanti":"Messaggi","dinuovo":true,"frasi":"Messaggi · Messaggi","modo":"due","ok":true,"prova":"raffica","voluta":"Messaggi"}
+1392.8168 E {"accese":"Meteo","attesa":0.029999999999999999,"blocco":0.12,"chiusa":true,"davanti":"Meteo","dinuovo":true,"frasi":"Workshop · Costi · Meteo","modo":"tre","ok":true,"prova":"raffica","voluta":"Meteo"}
+1395.7750 E {"accese":"","attesa":0.029999999999999999,"blocco":0.12,"chiusa":true,"davanti":"-","dinuovo":true,"frasi":"Sonno · -","modo":"apri-chiudi","ok":true,"prova":"raffica","voluta":"-"}
+1399.5848 E {"accese":"GitHub","attesa":0.029999999999999999,"blocco":0.12,"chiusa":true,"davanti":"GitHub","dinuovo":true,"frasi":"- · GitHub","modo":"chiudi-apri","ok":true,"prova":"raffica","voluta":"GitHub"}
+1402.6582 E {"accese":"Sonno","attesa":0.080000000000000002,"blocco":0.12,"chiusa":true,"davanti":"Sonno","dinuovo":true,"frasi":"Diario · Sonno","modo":"due","ok":true,"prova":"raffica","voluta":"Sonno"}
+1406.4429 E {"accese":"Vitals","attesa":0.080000000000000002,"blocco":0.12,"chiusa":true,"davanti":"Vitals","dinuovo":true,"frasi":"Vitals · Vitals · Vitals","modo":"tre","ok":true,"prova":"raffica","voluta":"Vitals"}
+1410.0403 E {"accese":"","attesa":0.080000000000000002,"blocco":0.12,"chiusa":true,"davanti":"-","dinuovo":true,"frasi":"Ricordi · -","modo":"apri-chiudi","ok":true,"prova":"raffica","voluta":"-"}
+1414.2246 E {"accese":"Workshop","attesa":0.080000000000000002,"blocco":0.12,"chiusa":true,"davanti":"Workshop","dinuovo":true,"frasi":"- · Workshop","modo":"chiudi-apri","ok":true,"prova":"raffica","voluta":"Workshop"}
+1415.9173 I finita raffica in 135.9 s, fotogrammi 38018
+1415.9175 I fine
