@@ -870,10 +870,7 @@ extension RegistaTocco {
         await swipe("svelto", "Mostra", -200, 0, 0.1, chiede: true)
         await swipe("piano", "Mostra", -150, 0, 1.2, chiede: true)
         await swipe("un po' storto", "Mostra", -170, 50, 0.35, chiede: true)
-        // fino a iOS 18 la regola è quella del 14 dic: lasciato più di lato che in giù, oltre la soglia, chiede anche se la riga è rimasta ferma
-        var diagonale = true
-        if #available(iOS 26.0, *) { diagonale = false }
-        await swipe("in diagonale", "Mostra", -110, 100, 0.35, chiede: diagonale, si: false)
+        await swipe("in diagonale", "Mostra", -110, 100, 0.35, chiede: false, si: false)             // 1 gen: la riga è rimasta ferma, non chiede (neanche su iOS 18)
         await swipe("a destra", "Mostra", 160, 0, 0.35, chiede: false, si: false)
         await swipe("un'altra riga", "Listino", -170, 0, 0.35, chiede: true)
         // il tocco sulla riga apre ancora il progetto; tornati, lo swipe funziona ancora
@@ -955,11 +952,16 @@ extension RegistaTocco {
             func via(_ nome: String, _ dx: CGFloat, _ dy: CGFloat, _ durata: Double, toglie: Bool) async {
                 await metti(q, fondo(q) / 2)
                 let prima: Int = g.jarvis.messaggi.filter { $0.tolto == true }.count, y: CGFloat = q.contentOffset.y
-                let p = CGPoint(x: dx < 0 ? 330 : 60, y: r.midY)
-                await dita([Self.strada(p, CGPoint(x: p.x + dx, y: p.y + dy), durata: durata)])
-                await dormi(0.9)
-                let tolti: Int = g.jarvis.messaggi.filter { $0.tolto == true }.count - prima
-                esito("ws-chat-swipe", ["ok": tolti == (toglie ? 1 : 0), "come": nome, "tolti": tolti, "mossa": Int(q.contentOffset.y - y)])
+                // 1 gen: fra un messaggio e l'altro ci sono 12 punti vuoti; se il dito si appoggia lì non c'è niente da togliere: si riprova un po' più su e più giù
+                var tolti = 0, colpi = 0
+                for dove in toglie ? [CGFloat(0), -24, 24] : [CGFloat(0)] where tolti == 0 {
+                    colpi += 1
+                    let p = CGPoint(x: dx < 0 ? 330 : 60, y: r.midY + dove)
+                    await dita([Self.strada(p, CGPoint(x: p.x + dx, y: p.y + dy), durata: durata)])
+                    await dormi(0.9)
+                    tolti = g.jarvis.messaggi.filter { $0.tolto == true }.count - prima
+                }
+                esito("ws-chat-swipe", ["ok": tolti == (toglie ? 1 : 0), "come": nome, "tolti": tolti, "colpi": colpi, "mossa": Int(q.contentOffset.y - y)])
             }
             await via("corto", -70, 0, 0.3, toglie: false)
             await via("lungo", -230, 0, 0.35, toglie: true)

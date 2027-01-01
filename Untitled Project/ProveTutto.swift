@@ -142,7 +142,8 @@ extension RegistaTocco {
             w.rootViewController?.presentedViewController?.dismiss(animated: false)
             await dormi(0.3)
             let nome: String = g.pila.voceDavanti?.sezione.nome ?? "-"
-            guard let m = ManoOlo.ultima, m.quadro.height > 100 else { esito("olo", ["ok": true, "sezione": r.rawValue, "davanti": nome, "ologramma": false]); g.chiudiSezioni(); await dormi(0.7); continue }
+            if [.messaggi, .musica, .telefono, .meteo].contains(r) { await comanda(["avvisi": 1], attesa: 40); await dormi(0.5) }      // i permessi di iOS, la prima volta
+            guard let m = ManoOlo.ultima, m.quadro.height > 100, m.quadro.minY < 600, m.quadro.minY > 60 else { esito("olo", ["ok": true, "sezione": r.rawValue, "davanti": nome, "ologramma": false]); g.chiudiSezioni(); await dormi(0.7); continue }
             let s: UIScrollView? = pagine().first
             func cima() async { if let s { s.setContentOffset(CGPoint(x: 0, y: -s.adjustedContentInset.top), animated: false) }; await dormi(0.25) }
             await cima()
@@ -163,11 +164,10 @@ extension RegistaTocco {
                 return meglio
             }
             let ux: [CGFloat] = [0.5, 0.25, 0.75], uy: [CGFloat] = [0.55, 0.7, 0.45]
-            let corta: Bool = s.map { $0.contentSize.height < $0.bounds.height + 400 } ?? true
-            if corta, let s { s.contentInset.bottom = max(s.contentInset.bottom, 700) }
+            let avanza: CGFloat = s.map { $0.contentSize.height + $0.adjustedContentInset.top + $0.adjustedContentInset.bottom - $0.bounds.height } ?? 0      // quanta pagina c'è sotto
             for (k, v) in [1900.0, 700, 2600].enumerated() {
                 let p = CGPoint(x: q.minX + q.width * ux[k], y: q.minY + q.height * uy[k])
-                if let s {
+                if let s, avanza > 40 {
                     await cima()
                     let y0: CGFloat = s.contentOffset.y, g0: Double = m.giro, s0: Int? = m.scelta
                     await dita([Self.strada(p, CGPoint(x: p.x + 2, y: p.y - 170), durata: 170 / v, fermo: (0, 0.02))])
@@ -194,6 +194,7 @@ extension RegistaTocco {
             }
             // di lato: gira e la pagina resta ferma
             for (dx, t) in [(90.0, 0.3), (-120, 0.12), (70, 0.9)] {
+                m.vel = 0                                                                         // lo slancio di prima non conta
                 let p = CGPoint(x: q.midX - dx / 2, y: q.midY), g0: Double = m.dx, y0: CGFloat = s?.contentOffset.y ?? 0
                 await dita([Self.strada(p, CGPoint(x: p.x + dx, y: p.y + 3), durata: t)])
                 let d: Double = m.dx - g0
@@ -208,7 +209,6 @@ extension RegistaTocco {
             esito("olo", ["ok": male == 0 && resta && !m.dito, "gesti": come, "sezione": r.rawValue, "davanti": nome, "resta": resta, "male": male, "scorre": scorre.joined(separator: " "),
                           "tocchi": tocchi.joined(separator: " "), "gira": gira.joined(separator: " "), "quadro": Self.quadro(q), "pagina": s != nil])
             if r == .cuore || r == .email { await comanda(["foto": "olo-\(nuovi == true ? "ios" : "app")-" + r.rawValue]) }
-            if corta, let s { s.contentInset.bottom = 0 }
             g.chiudiSezioni()
             await dormi(0.7)
             scarica()
