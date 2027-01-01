@@ -2,3 +2,14 @@
 314.7942 I regista partito
 314.9171 V iOS: le voci sono cambiate
 314.9201 V voci arrivate in 4583 ms
+315.5449 V iOS: le voci sono cambiate
+316.5552 V iOS: le voci sono cambiate
+323.2562 E {"angoli":[2.3561944901923448,2.5446900494077322,2.7331856086231197,2.9216811678385071,3.1101767270538945,3.2986722862692819,3.7384952577718527,3.9269908169872401,4.1154863762026279,4.3039819354180153,4.4924774946334027,4.9323004661359739,5.1207960253513614,5.3092915845667488,5.4977871437821362,5.6862827029975236,6.1261056745000948,6.3146012337154822,6.5030967929308696,6.691592352146257,6.8800879113616444,7.0685834705770318,7.476990515543708,7.6654860747590954,7.8539816339744828,8.0424771931898711,8.2309727524052576],"bassa":[10,425,117,150],"chat":[611.5,754],"corona":[-4.8500000000000227,143.16666666666666,402.70000000000016,372],"dock":[209.66666666666666,83,172.33333333333329,34.333333333333329],"fasciaAlta":[359.85000000000008,119.16666666666666,38,105.18465914023201],"fasciaPagine":[0,385,64,230],"fila":[220.66666666666666,242.66666666666666,264.5,286.33333333333331,308.66666666666663,330.33333333333337,350.16666666666663,370.83333333333326],"lato":372,"nomi":["Diario","Confidente","Vitals","Sonno","Cuore","Trainer","Briefing","Meteo","Email","Messaggi","Spesa","Occhi","Cucina","Scanner","Shazam","Foto","Ricordi","Interprete","Browser","Serata","Telefono","LiDAR","Sentinella","Profiler","Wiretap","Satellite","Bea"],"prova":"geometria","schermo":[393,852],"sicura":[59,34],"sottoIcone":117.16666666666666}
+323.5674 I prova aperture
+332.5894 E {"ok":true,"poi-max":250,"poi-su":117,"poi-tot":718,"prima-max":1918,"prima-su":846,"prima-tot":2165,"prova":"apertura","sez":"impostazioni"}
+340.9897 E {"ok":true,"poi-max":75,"poi-su":90,"poi-tot":500,"prima-max":257,"prima-su":380,"prima-tot":1250,"prova":"apertura","sez":"meteo"}
+349.5765 E {"ok":true,"poi-max":134,"poi-su":178,"poi-tot":810,"prima-max":548,"prima-su":427,"prima-tot":1179,"prova":"apertura","sez":"spesa"}
+358.1435 E {"ok":true,"poi-max":106,"poi-su":93,"poi-tot":698,"prima-max":171,"prima-su":98,"prima-tot":679,"prova":"apertura","sez":"costi"}
+367.3683 E {"ok":true,"poi-max":449,"poi-su":183,"poi-tot":1073,"prima-max":338,"prima-su":417,"prima-tot":638,"prova":"apertura","sez":"briefing"}
+380.1752 E {"ok":true,"poi-max":160,"poi-su":191,"poi-tot":1151,"prima-max":354,"prima-su":432,"prima-tot":1416,"prova":"apertura","sez":"email"}
+389.5333 E {"ok":true,"poi-max":148,"poi-su":204,"poi-tot":751,"prima-max":339,"prima-su":392,"prima-tot":1042,"prova":"apertura","sez":"messaggi"}

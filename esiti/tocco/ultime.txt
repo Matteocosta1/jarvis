@@ -1,4 +1,40 @@
-310.3385 V voci chieste
-314.7942 I regista partito
-314.9171 V iOS: le voci sono cambiate
-314.9201 V voci arrivate in 4583 ms
+385.0874 F 86
+385.1566 F 69
+385.2136 F 57
+385.2673 F 54
+385.2672 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezMessaggi n1 accMessaggi navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,0
+386.1172 F 48
+386.2804 F 112
+386.2803 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 acc navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
+386.9288 F 111
+387.0339 F 105
+387.1415 F 108
+387.2477 F 106
+387.3533 F 105
+387.8442 F 142
+387.8442 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezMessaggi n1 accMessaggi navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
+387.9785 F 134
+388.2214 F 108
+388.4505 F 148
+388.5413 F 91
+388.5412 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezMessaggi n1 accMessaggi navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,0
+388.6172 F 76
+389.1373 F 52
+389.5333 E {"ok":true,"poi-max":148,"poi-su":204,"poi-tot":751,"prima-max":339,"prima-su":392,"prima-tot":1042,"prova":"apertura","sez":"messaggi"}
+390.0507 F 82
+390.2140 F 45
+390.6840 F 54
+391.0518 F 89
+392.0553 F 171
+392.0553 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 acc navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
+392.2100 F 59
+392.7103 F 108
+392.8190 F 109
+392.9249 F 106
+393.0346 F 110
+393.1423 F 108
+393.6239 F 166
+393.6239 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezTelefono n1 accTelefono navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
+393.6709 F 47
+393.7507 F 80
+393.8022 F 52
