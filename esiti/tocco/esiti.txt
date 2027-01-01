@@ -185,3 +185,9 @@
 781.8055 E {"davanti":"Spesa","gesti":"app","gira":"90:107 -120:-224 70:70","male":0,"ok":true,"pagina":true,"prova":"olo","quadro":[31,130,330.66666666666663,280],"resta":true,"scorre":"","sezione":"spesa","tocchi":""}
 785.9018 E {"davanti":"Costi","ok":true,"ologramma":false,"prova":"olo","sezione":"costi"}
 802.0802 E {"davanti":"Bea","gesti":"app","gira":"90:127 -120:-177 70:69","male":0,"ok":true,"pagina":true,"prova":"olo","quadro":[31,130,330.66666666666663,480],"resta":true,"scorre":"1900:868 700:344 2600:400","sezione":"bea","tocchi":"100→100 100→100 100→100"}
+817.2312 E {"davanti":"Interprete","gesti":"app","gira":"90:106 -120:-214 70:78","male":0,"ok":true,"pagina":true,"prova":"olo","quadro":[16,119,361,250],"resta":true,"scorre":"1900:64 700:65 2600:66","sezione":"interprete","tocchi":"11→11 11→11 11→11"}
+826.7287 E {"davanti":"Obiettivi","gesti":"app","gira":"90:95 -120:-198 70:70","male":0,"ok":true,"pagina":true,"prova":"olo","quadro":[16,119,361,260],"resta":true,"scorre":"","sezione":"obiettivi","tocchi":""}
+836.4602 E {"davanti":"Cuore","gesti":"app","gira":"90:121 -120:-215 70:79","male":0,"ok":true,"pagina":true,"prova":"olo","quadro":[16,119,361,260],"resta":true,"scorre":"","sezione":"cuore","tocchi":""}
+846.1767 E {"davanti":"Sonno","gesti":"app","gira":"90:101 -120:-199 70:78","male":0,"ok":true,"pagina":true,"prova":"olo","quadro":[16,119,361,280],"resta":true,"scorre":"","sezione":"sonno","tocchi":""}
+861.6733 E {"davanti":"Vitals","gesti":"app","gira":"90:106 -120:-209 70:70","male":0,"ok":true,"pagina":true,"prova":"olo","quadro":[11,119,370.66666666666663,260],"resta":true,"scorre":"1900:484 700:361 2600:479","sezione":"vitals","tocchi":"0→0 0→0 0→0"}
+865.7253 E {"davanti":"GitHub","ok":true,"ologramma":false,"prova":"olo","sezione":"github"}
