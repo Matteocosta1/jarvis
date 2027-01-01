@@ -1,40 +1,40 @@
-574.2519 F 68
-574.2519 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 acc navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
-575.8216 F 77
-575.8215 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezWiretap n1 accWiretap navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
-575.8673 F 46
-576.2021 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezWiretap n1 accWiretap navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,0
-576.4175 F 66
-576.4674 F 50
-577.4299 E {"ok":true,"poi-max":77,"poi-su":91,"poi-tot":239,"prima-max":229,"prima-su":252,"prima-tot":405,"prova":"apertura","sez":"wiretap"}
-579.1377 F 54
-579.1377 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 acc navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
-580.7858 F 143
-580.7858 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezScanner n1 accScanner navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
-580.8848 F 99
-581.2689 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezScanner n1 accScanner navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,0
-581.4028 F 66
-581.4979 F 95
-581.7915 G orecchio scanner 145 chiesto: voluto false dietro false chiusa false
-582.4273 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 acc navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
-583.4897 G orecchio scanner 145 congedato: voluto true
-583.4922 G orecchio via 145
-585.0838 F 60
-585.0838 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezScanner n1 accScanner navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
-585.3922 F 50
-585.4799 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezScanner n1 accScanner navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,0
-585.6684 F 66
-586.0478 F 47
-586.0723 G orecchio scanner 8453 chiesto: voluto false dietro false chiusa false
-586.7115 E {"ok":true,"poi-max":66,"poi-su":82,"poi-tot":223,"prima-max":142,"prima-su":168,"prima-tot":403,"prova":"apertura","sez":"scanner"}
-588.4263 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 acc navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
-589.4886 G orecchio scanner 8453 congedato: voluto true
-589.4905 G orecchio via 8453
-590.1081 F 206
-590.1081 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezSentinella n1 accSentinella navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
-590.2977 F 45
-590.4006 F 66
-590.5256 F 125
-590.5930 F 67
-590.5930 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezSentinella n1 accSentinella navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,0
-590.7339 F 48
+653.9087 F 49
+654.0099 F 53
+654.0840 F 74
+654.1303 F 46
+654.2384 F 108
+654.3672 F 129
+654.4753 F 63
+654.6462 F 62
+654.7965 F 61
+654.8851 F 67
+655.0680 F 55
+655.1340 F 46
+655.3350 F 91
+655.4342 F 80
+655.6595 F 56
+655.7595 F 74
+655.8348 F 49
+655.9780 F 60
+656.3209 F 123
+656.4095 F 57
+656.7172 F 238
+656.8852 G fascia -1 riceve? accesa true spenta false rett (359.8500000000001, 119.16666666666666, 38.0, 105.18465914023201) dito (196.66665649414062, 736.0) dentro false foglio false stato 0
+656.8856 G fascia 1 riceve? accesa false spenta false rett (0.0, 0.0, 0.0, 0.0) dito (196.66665649414062, 736.0) dentro false foglio false stato 0
+656.8330 T giu 196.7 736.0 arrivato 656.8974
+656.9008 F 112
+656.8996 T su 196.7 736.0 arrivato 656.9192
+656.9192 M 0
+656.9210 P tick
+657.0006 F 46
+657.1006 F 65
+657.3225 F 162
+657.3225 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n1 acc navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
+657.5748 F 252
+657.5747 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezMeteo n2 accMeteo navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
+657.6353 F 61
+657.7379 F 48
+657.9847 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezMeteo n2 accMeteo navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,0
+658.2364 F 67
+658.2911 F 55
+659.7027 E {"accesa":true,"attesa":0.050000000000000003,"davanti":"Meteo","foglio":false,"modo":"dietro","ok":true,"prova":"detta","resta":false,"sez":"app"}

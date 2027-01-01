@@ -35,3 +35,12 @@
 566.7870 E {"ok":true,"poi-max":159,"poi-su":95,"poi-tot":583,"prima-max":181,"prima-su":167,"prima-tot":1138,"prova":"apertura","sez":"shazam"}
 577.4299 E {"ok":true,"poi-max":77,"poi-su":91,"poi-tot":239,"prima-max":229,"prima-su":252,"prima-tot":405,"prova":"apertura","sez":"wiretap"}
 586.7115 E {"ok":true,"poi-max":66,"poi-su":82,"poi-tot":223,"prima-max":142,"prima-su":168,"prima-tot":403,"prova":"apertura","sez":"scanner"}
+595.0057 E {"ok":true,"poi-max":138,"poi-su":104,"poi-tot":314,"prima-max":206,"prima-su":220,"prima-tot":558,"prova":"apertura","sez":"sentinella"}
+607.3453 E {"ok":true,"poi-max":66,"poi-su":86,"poi-tot":175,"prima-max":137,"prima-su":162,"prima-tot":343,"prova":"apertura","sez":"profiler"}
+615.0141 E {"ok":true,"poi-max":69,"poi-su":91,"poi-tot":179,"prima-max":154,"prima-su":172,"prima-tot":154,"prova":"apertura","sez":"allenatore"}
+623.3525 E {"ok":true,"poi-max":97,"poi-su":101,"poi-tot":296,"prima-max":277,"prima-su":292,"prima-tot":640,"prova":"apertura","sez":"occhi"}
+631.3917 E {"ok":true,"poi-max":107,"poi-su":121,"poi-tot":228,"prima-max":462,"prima-su":481,"prima-tot":913,"prova":"apertura","sez":"lidar"}
+633.0227 I finita aperture in 309.5 s, fotogrammi 12587
+633.0229 I prova detta
+652.7873 E {"accesa":true,"attesa":2.5,"davanti":"-","foglio":false,"modo":"dietro","ok":true,"prova":"detta","resta":false,"sez":"app"}
+659.7027 E {"accesa":true,"attesa":0.050000000000000003,"davanti":"Meteo","foglio":false,"modo":"dietro","ok":true,"prova":"detta","resta":false,"sez":"app"}
