@@ -1,40 +1,40 @@
-350.2019 G fascia 1 riceve? accesa false spenta false rett (0.0, 0.0, 0.0, 0.0) dito (309.6666564941406, 413.0) dentro false foglio false stato 0
-350.1958 T giu 309.7 413.0 arrivato 350.2023
-350.2624 T su 309.7 413.0 arrivato 350.2677
-350.2678 M 0
-350.2681 P tick
-351.2926 F 58
-351.3839 F 91
-351.4746 E {"arrivato":true,"chieste":0,"davanti":"Sonno","detti":0,"dove":"290,394 38×38","fermo":29,"foglio":"","fuori":false,"nuove":1,"ok":true,"prova":"tocca","rumori":1,"sez":"sonno","tasto":"Shazam","tipo":9,"tolte":1}
-351.5672 F 65
-351.6905 G fascia -1 riceve? accesa true spenta false rett (359.8500000000001, 119.16666666666666, 38.0, 105.18465914023201) dito (328.6666564941406, 450.3333282470703) dentro false foglio false stato 0
-351.6905 G fascia 1 riceve? accesa false spenta false rett (0.0, 0.0, 0.0, 0.0) dito (328.6666564941406, 450.3333282470703) dentro false foglio false stato 0
-351.6646 T giu 328.7 450.3 arrivato 351.6917
-351.7312 T su 328.7 450.3 arrivato 351.7517
-351.7518 M 0
-352.7672 F 49
-352.8339 F 67
-352.8437 E {"arrivato":true,"chieste":0,"davanti":"Sonno","detti":0,"dove":"309,431 38×38","fermo":41,"foglio":"","fuori":false,"nuove":0,"ok":false,"prova":"tocca","rumori":0,"sez":"sonno","tasto":"Foto","tipo":9,"tolte":0}
-353.2172 F 82
-353.2519 G fascia -1 riceve? accesa true spenta false rett (359.8500000000001, 119.16666666666666, 38.0, 105.18465914023201) dito (354.6666564941406, 529.3333282470703) dentro false foglio false stato 0
-353.2520 G fascia 1 riceve? accesa false spenta false rett (0.0, 0.0, 0.0, 0.0) dito (354.6666564941406, 529.3333282470703) dentro false foglio false stato 0
-353.2486 T giu 354.7 529.3 arrivato 353.2527
-353.3153 T su 354.7 529.3 arrivato 353.3343
-353.3343 M 0
-353.3348 P tick
-353.5285 F 193
-353.5285 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
-353.5878 F 59
-353.6342 F 46
-353.7408 F 57
-354.4340 E {"arrivato":true,"chieste":1,"davanti":"-","detti":2,"dove":"335,510 38×38","fermo":192,"foglio":"","fuori":false,"nuove":10,"ok":true,"prova":"tocca","rumori":1,"sez":"sonno","tasto":"Ricordi","tipo":9,"tolte":32}
-358.6793 F 61
-359.1874 F 50
-359.1874 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezSonno n1 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
-359.2340 F 47
-359.2868 F 53
-359.5087 F 52
-359.7030 F 66
-359.7029 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezSonno n1 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,0
-359.8094 F 56
-359.8846 F 75
+419.4359 G fascia 1 riceve? accesa false spenta false rett (0.0, 0.0, 0.0, 0.0) dito (220.66665649414062, 100.0) dentro false foglio false stato 0
+419.4227 T giu 220.7 100.0 arrivato 419.4374
+419.4894 T su 220.7 100.0 arrivato 419.5019
+419.5020 M 0
+419.5037 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx220.67 dt1 ds0 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezCuore n1 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,0
+419.6704 F 92
+420.6505 F 82
+420.6635 E {"arrivato":true,"chieste":0,"davanti":"Cuore","detti":0,"dove":"209,83 22×34","fermo":91,"foglio":"","fuori":false,"nuove":3,"ok":true,"prova":"tocca","rumori":1,"sez":"cuore","tasto":"Workshop","tipo":9,"tolte":2}
+420.7672 F 81
+420.8024 G fascia -1 riceve? accesa true spenta false rett (359.8500000000001, 119.16666666666666, 38.0, 105.18465914023201) dito (242.66665649414062, 100.0) dentro false foglio false stato 0
+420.8025 G fascia 1 riceve? accesa false spenta false rett (0.0, 0.0, 0.0, 0.0) dito (242.66665649414062, 100.0) dentro false foglio false stato 0
+420.7878 T giu 242.7 100.0 arrivato 420.8030
+420.8545 T su 242.7 100.0 arrivato 420.8676
+420.8676 M 0
+420.8680 P dock1
+420.8683 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezCuore n1 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,0
+421.1076 F 53
+421.2340 F 53
+421.9840 F 82
+422.0304 E {"arrivato":true,"chieste":0,"davanti":"Cuore","detti":0,"dove":"231,83 22×34","fermo":53,"foglio":"","fuori":false,"nuove":2,"ok":true,"prova":"tocca","rumori":0,"sez":"cuore","tasto":"Obiettivi","tipo":9,"tolte":3}
+422.1339 F 63
+422.5193 G fascia -1 riceve? accesa true spenta false rett (359.8500000000001, 119.16666666666666, 38.0, 105.18465914023201) dito (264.6666564941406, 100.0) dentro false foglio false stato 0
+422.5195 G fascia 1 riceve? accesa false spenta false rett (0.0, 0.0, 0.0, 0.0) dito (264.6666564941406, 100.0) dentro false foglio false stato 0
+422.5159 T giu 264.7 100.0 arrivato 422.5229
+422.5825 T su 264.7 100.0 arrivato 422.6019
+422.6019 M 0
+422.6037 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx264.50 dt1 ds2 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezCuore n1 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,0
+422.7465 F 60
+423.8505 F 112
+423.8756 E {"arrivato":true,"chieste":0,"davanti":"Cuore","detti":0,"dove":"253,83 21×34","fermo":59,"foglio":"","fuori":false,"nuove":2,"ok":true,"prova":"tocca","rumori":1,"sez":"cuore","tasto":"Social","tipo":9,"tolte":1}
+423.9839 F 77
+424.0375 G fascia -1 riceve? accesa true spenta false rett (359.8500000000001, 119.16666666666666, 38.0, 105.18465914023201) dito (286.3333282470703, 100.0) dentro false foglio false stato 0
+424.0376 G fascia 1 riceve? accesa false spenta false rett (0.0, 0.0, 0.0, 0.0) dito (286.3333282470703, 100.0) dentro false foglio false stato 0
+424.0314 T giu 286.3 100.0 arrivato 424.0393
+424.0980 T su 286.3 100.0 arrivato 424.1177
+424.1178 M 0
+424.1186 P dock3
+424.1195 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezCuore n1 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,0
+425.2338 F 89
+425.2579 E {"arrivato":true,"chieste":0,"davanti":"Cuore","detti":0,"dove":"275,83 22×34","fermo":34,"foglio":"","fuori":false,"nuove":1,"ok":true,"prova":"tocca","rumori":0,"sez":"cuore","tasto":"Musica","tipo":9,"tolte":2}
