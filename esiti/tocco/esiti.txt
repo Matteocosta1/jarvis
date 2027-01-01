@@ -80,3 +80,28 @@
 689.8419 I volo Interprete dietro 1.6: davanti Interprete
 697.4948 E {"accese":"Meteo","ascolta":true,"attesa":1.6000000000000001,"davanti":"Meteo","microfono":false,"modo":"dietro","ok":true,"prova":"volo","sentinella":false,"sez":"Interprete","tornata":"Interprete"}
 698.1056 I volo Interprete chiusa 1.6: davanti Interprete
+702.7264 E {"accese":"","attesa":1.6000000000000001,"davanti":"-","microfono":false,"modo":"chiusa","ok":true,"prova":"volo","sentinella":false,"sez":"Interprete"}
+702.8364 I volo Interprete sua 1.6: davanti Interprete
+710.4619 E {"accese":"Meteo","ascolta":true,"attesa":1.6000000000000001,"davanti":"Meteo","microfono":false,"modo":"sua","ok":true,"prova":"volo","sentinella":false,"sez":"Interprete","tornata":"Interprete"}
+713.4146 I volo Profiler dietro 0.1: davanti Profiler
+716.5545 E {"accese":"Meteo","attesa":0.10000000000000001,"davanti":"Meteo","microfono":false,"modo":"dietro","ok":true,"prova":"volo","sentinella":false,"sez":"Profiler"}
+720.5484 I volo Profiler chiusa 0.1: davanti Profiler
+723.6680 E {"accese":"","attesa":0.10000000000000001,"davanti":"-","microfono":false,"modo":"chiusa","ok":true,"prova":"volo","sentinella":false,"sez":"Profiler"}
+723.7781 I volo Profiler sua 0.1: davanti Profiler
+726.8859 E {"accese":"Meteo","attesa":0.10000000000000001,"davanti":"Meteo","microfono":false,"modo":"sua","ok":true,"prova":"volo","sentinella":false,"sez":"Profiler"}
+727.4914 I volo Profiler dietro 0.5: davanti Profiler
+731.0460 E {"accese":"Meteo","attesa":0.5,"davanti":"Meteo","microfono":false,"modo":"dietro","ok":true,"prova":"volo","sentinella":false,"sez":"Profiler"}
+731.6994 I volo Profiler chiusa 0.5: davanti Profiler
+735.2468 E {"accese":"","attesa":0.5,"davanti":"-","microfono":false,"modo":"chiusa","ok":true,"prova":"volo","sentinella":false,"sez":"Profiler"}
+735.3660 I volo Profiler sua 0.5: davanti Profiler
+738.9248 E {"accese":"Meteo","attesa":0.5,"davanti":"Meteo","microfono":false,"modo":"sua","ok":true,"prova":"volo","sentinella":false,"sez":"Profiler"}
+739.5516 I volo Profiler dietro 1.1: davanti Profiler
+743.6857 E {"accese":"Meteo","attesa":1.1000000000000001,"davanti":"Meteo","microfono":false,"modo":"dietro","ok":true,"prova":"volo","sentinella":false,"sez":"Profiler"}
+744.3444 I volo Profiler chiusa 1.1: davanti Profiler
+748.4870 E {"accese":"","attesa":1.1000000000000001,"davanti":"-","microfono":false,"modo":"chiusa","ok":true,"prova":"volo","sentinella":false,"sez":"Profiler"}
+748.6158 I volo Profiler sua 1.1: davanti Profiler
+752.7524 E {"accese":"Meteo","attesa":1.1000000000000001,"davanti":"Meteo","microfono":false,"modo":"sua","ok":true,"prova":"volo","sentinella":false,"sez":"Profiler"}
+753.3845 I volo Profiler dietro 1.6: davanti Profiler
+758.0064 E {"accese":"Meteo","attesa":1.6000000000000001,"davanti":"Meteo","microfono":false,"modo":"dietro","ok":true,"prova":"volo","sentinella":false,"sez":"Profiler"}
+758.6349 I volo Profiler chiusa 1.6: davanti Profiler
+763.2418 E {"accese":"","attesa":1.6000000000000001,"davanti":"-","microfono":false,"modo":"chiusa","ok":true,"prova":"volo","sentinella":false,"sez":"Profiler"}
