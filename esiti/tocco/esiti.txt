@@ -27,3 +27,18 @@
 1577.0427 E {"chi":"_UIHostingView<ModifiedContent<LazyView<","colDito":false,"dove":"222,99 19×19","giro":0,"occupato":false,"ok":true,"presi":"","prova":"reattorino","tastiera":true}
 1577.8532 E {"chi":"_UIHostingView<ModifiedContent<LazyView<","colDito":false,"dove":"196,329","giro":0,"occupato":false,"ok":true,"presi":"reattore","prova":"reattorone","tastiera":false}
 1581.0888 E {"chi":"_UIHostingView<ModifiedContent<LazyView<","colDito":false,"dove":"215,99 19×19","giro":1,"occupato":false,"ok":true,"presi":"","prova":"reattorino","tastiera":true}
+1581.9172 E {"chi":"_UIHostingView<ModifiedContent<LazyView<","colDito":false,"dove":"196,329","giro":1,"occupato":false,"ok":true,"presi":"reattore","prova":"reattorone","tastiera":false}
+1585.1432 E {"chi":"_UIHostingView<ModifiedContent<LazyView<","colDito":false,"dove":"229,99 19×19","giro":2,"occupato":false,"ok":true,"presi":"","prova":"reattorino","tastiera":true}
+1585.9581 E {"chi":"_UIHostingView<ModifiedContent<LazyView<","colDito":false,"dove":"196,329","giro":2,"occupato":false,"ok":true,"presi":"reattore","prova":"reattorone","tastiera":false}
+1589.2232 E {"chi":"_UIHostingView<ModifiedContent<LazyView<","colDito":false,"dove":"222,99 19×19","giro":3,"occupato":false,"ok":true,"presi":"","prova":"reattorino","tastiera":true}
+1590.0518 E {"chi":"_UIHostingView<ModifiedContent<LazyView<","colDito":false,"dove":"196,329","giro":3,"occupato":false,"ok":true,"presi":"reattore","prova":"reattorone","tastiera":false}
+1593.3019 E {"chi":"_UIHostingView<ModifiedContent<LazyView<","colDito":false,"dove":"222,99 19×19","giro":4,"occupato":false,"ok":true,"presi":"","prova":"reattorino","tastiera":true}
+1594.1298 E {"chi":"_UIHostingView<ModifiedContent<LazyView<","colDito":false,"dove":"196,329","giro":4,"occupato":false,"ok":true,"presi":"reattore","prova":"reattorone","tastiera":false}
+1594.8550 I finita reattorino in 43.5 s, fotogrammi 2241
+1594.8552 I prova workshop-scorri
+1594.8663 E {"ok":true,"prova":"ws-racconto","scene":9}
+1597.3836 E {"davanti":"Workshop","errore":"-","ferma-ms":782,"ms":2515,"ok":false,"presa":true,"prova":"ws-apre"}
+1599.3592 I isola del Workshop: senza gettone
+1599.5523 E {"frase":"crea un'app per i lotti in magazzino","ms":475,"ok":true,"prova":"ws-voce","risposta":"Ci lavoro, Sir: di solito un paio di minuti. Può fare altro, Le dico io quando è pronta."}
+1632.4472 I isola del Workshop: senza gettone
+1632.4637 E {"frase":"crea un sito col listino delle serigrafie","ms":150,"ok":true,"prova":"ws-voce","risposta":"Ci lavoro, Sir: di solito un paio di minuti. Può fare altro, Le dico io quando è pronta."}
