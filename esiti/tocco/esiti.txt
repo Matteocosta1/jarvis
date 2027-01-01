@@ -84,3 +84,8 @@
 1359.9007 E {"davanti":"Profiler","ok":true,"pagina":false,"prova":"scorri","sezione":"profiler"}
 1364.0704 E {"davanti":"Trainer","ok":true,"pagina":false,"prova":"scorri","sezione":"allenatore"}
 1370.3978 R dita mai arrivate (5)
+1389.7137 E {"davanti":"LiDAR","dove":"(0.0, 103.0, 393.0, 749.0)","fermi":"196,491↑18[012]","giusti":17,"lunga":769,"ok":false,"pagina":true,"pagine":1,"prova":"scorri","sezione":"lidar","su":18}
+1393.9225 E {"davanti":"-","ok":true,"pagina":false,"prova":"scorri","sezione":"occhi"}
+1398.7642 E {"davanti":"Browser","ok":true,"pagina":false,"prova":"scorri","sezione":"browser"}
+1399.5128 I finita scorri-tutto in 518.2 s, fotogrammi 46449
+1399.5139 I fine
