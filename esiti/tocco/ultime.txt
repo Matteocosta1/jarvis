@@ -1,40 +1,40 @@
-381.4009 M 0
-382.4672 F 58
-382.4802 E {"arrivato":true,"chieste":0,"davanti":"Telefono","detti":0,"dove":"11,764 44×44","fermo":31,"foglio":"","fuori":false,"nuove":0,"ok":false,"prova":"tocca","rumori":0,"sez":"telefono","tasto":"Fotocamera","tipo":9,"tolte":0}
-382.7838 F 50
-382.8370 G fascia -1 riceve? accesa true spenta false rett (359.8500000000001, 119.16666666666666, 38.0, 105.18465914023201) dito (33.0, 786.0) dentro false foglio false stato 0
-382.8371 G fascia 1 riceve? accesa false spenta false rett (0.0, 0.0, 0.0, 0.0) dito (33.0, 786.0) dentro false foglio false stato 0
-382.8334 T giu 33.0 786.0 arrivato 382.8383
-382.9001 T su 33.0 786.0 arrivato 382.9175
-382.9175 M 0
-383.9672 F 59
-383.9804 E {"arrivato":true,"chieste":0,"davanti":"Telefono","detti":0,"dove":"11,764 44×44","fermo":33,"foglio":"","fuori":false,"nuove":0,"ok":false,"prova":"tocca","rumori":0,"sez":"telefono","tasto":"Fotocamera","tipo":9,"tolte":0}
-384.4005 F 57
-384.4546 G fascia -1 riceve? accesa true spenta false rett (359.8500000000001, 119.16666666666666, 38.0, 105.18465914023201) dito (33.0, 786.0) dentro false foglio false stato 0
-384.4547 G fascia 1 riceve? accesa false spenta false rett (0.0, 0.0, 0.0, 0.0) dito (33.0, 786.0) dentro false foglio false stato 0
-384.4472 T giu 33.0 786.0 arrivato 384.4569
-384.5139 T su 33.0 786.0 arrivato 384.5185
-384.5186 M 0
-385.6172 F 64
-385.6490 E {"arrivato":true,"chieste":0,"davanti":"Telefono","detti":0,"dove":"11,764 44×44","fermo":37,"foglio":"","fuori":false,"nuove":0,"ok":false,"prova":"tocca","rumori":0,"sez":"telefono","tasto":"","tipo":9,"tolte":0}
-386.2005 F 73
-386.2376 G fascia -1 riceve? accesa true spenta false rett (359.8500000000001, 119.16666666666666, 38.0, 105.18465914023201) dito (196.66665649414062, 329.3333282470703) dentro false foglio false stato 0
-386.2378 G fascia 1 riceve? accesa false spenta false rett (0.0, 0.0, 0.0, 0.0) dito (196.66665649414062, 329.3333282470703) dentro false foglio false stato 0
-386.2179 T giu 196.7 329.3 arrivato 386.2410
-386.2846 T su 196.7 329.3 arrivato 386.3015
-386.3016 M 0
-387.4215 F 53
-387.5006 F 79
-387.5958 E {"arrivato":true,"chieste":0,"davanti":"Telefono","detti":0,"dove":"76,209 240×240","fermo":33,"foglio":"","fuori":false,"nuove":0,"ok":false,"prova":"tocca","rumori":0,"sez":"telefono","tasto":"Parla con Jarvis","tipo":9,"tolte":0}
-387.7439 F 77
-388.0284 F 60
-388.6338 F 117
-388.8084 G fascia -1 riceve? accesa true spenta false rett (359.8500000000001, 119.16666666666666, 38.0, 105.18465914023201) dito (356.6666564941406, 572.3333282470703) dentro false foglio false stato 0
-388.8086 G fascia 1 riceve? accesa false spenta false rett (0.0, 0.0, 0.0, 0.0) dito (356.6666564941406, 572.3333282470703) dentro false foglio false stato 0
-388.7713 T giu 356.7 572.3 arrivato 388.8120
-388.8135 F 53
-388.8380 T su 356.7 572.3 arrivato 388.8515
-388.8515 M 0
-389.9363 F 89
-390.0672 F 116
-390.0771 E {"arrivato":true,"chieste":0,"davanti":"Telefono","detti":0,"dove":"334,550 44×44","fermo":53,"foglio":"","fuori":false,"nuove":0,"ok":false,"prova":"tocca","rumori":0,"sez":"telefono","tasto":"Vista a cerchi","tipo":9,"tolte":0}
+463.4538 E {"arrivato":true,"chieste":0,"davanti":"Diario","detti":0,"dove":"142,294 38×38","fermo":87,"foglio":"","fuori":false,"nuove":0,"ok":false,"prova":"tocca","rumori":0,"sez":"diario","tasto":"Spesa","tipo":9,"tolte":0}
+463.4585 F 73
+463.5878 F 91
+463.7357 F 89
+463.8449 F 60
+463.9710 F 69
+464.0690 F 65
+464.1609 F 92
+464.3673 F 206
+464.5252 F 53
+464.5878 G fascia -1 riceve? accesa true spenta false rett (359.8500000000001, 119.16666666666666, 38.0, 105.18465914023201) dito (231.3333282470703, 328.0) dentro false foglio false stato 0
+464.5880 G fascia 1 riceve? accesa false spenta false rett (0.0, 0.0, 0.0, 0.0) dito (231.3333282470703, 328.0) dentro false foglio false stato 0
+464.5597 T giu 231.3 328.0 arrivato 464.5906
+464.6264 T su 231.3 328.0 arrivato 464.6389
+464.6389 M 0
+464.6505 F 59
+464.7717 F 47
+465.0447 F 59
+465.2381 F 81
+465.3673 F 66
+465.4840 F 67
+465.6062 F 71
+465.7125 F 62
+465.8839 F 150
+466.0016 E {"arrivato":true,"chieste":0,"davanti":"Diario","detti":0,"dove":"212,309 38×38","fermo":80,"foglio":"","fuori":false,"nuove":0,"ok":false,"prova":"tocca","rumori":0,"sez":"diario","tasto":"Occhi","tipo":9,"tolte":0}
+466.1291 F 67
+466.2008 F 72
+466.5356 F 49
+466.7172 F 165
+466.8570 G fascia -1 riceve? accesa true spenta false rett (359.8500000000001, 119.16666666666666, 38.0, 105.18465914023201) dito (260.0, 351.3333282470703) dentro false foglio false stato 0
+466.8578 G fascia 1 riceve? accesa false spenta false rett (0.0, 0.0, 0.0, 0.0) dito (260.0, 351.3333282470703) dentro false foglio false stato 0
+466.8451 T giu 260.0 351.3 arrivato 466.8642
+466.9118 T su 260.0 351.3 arrivato 466.9179
+466.9179 M 0
+467.1432 F 74
+467.4709 F 45
+467.7588 F 57
+468.0672 F 123
+468.1211 E {"arrivato":true,"chieste":0,"davanti":"Diario","detti":0,"dove":"241,332 38×38","fermo":74,"foglio":"","fuori":false,"nuove":0,"ok":false,"prova":"tocca","rumori":0,"sez":"diario","tasto":"Cucina","tipo":9,"tolte":0}
+468.2177 F 54
