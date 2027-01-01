@@ -1,40 +1,40 @@
-692.5358 F 50
-692.6035 F 52
-692.7692 F 50
-692.8466 F 46
-692.9258 F 55
-693.0866 F 50
-693.2506 F 48
-693.3449 F 75
-693.4125 F 45
-693.4843 F 50
-693.6503 R pagina ferma dopo trascinata: 1862 ms, da 292 a 501 di 813
-693.7339 F 82
-694.0338 F 115
-694.8196 F 86
-695.0673 F 217
-695.1973 F 45
-695.2439 G fascia -1 riceve? accesa true spenta false rett (359.8500000000001, 119.16666666666666, 38.0, 105.18465914023201) dito (334.3333282470703, 722.0) dentro false foglio false stato 0
-695.2440 G fascia 1 riceve? accesa false spenta false rett (0.0, 0.0, 0.0, 0.0) dito (334.3333282470703, 722.0) dentro false foglio false stato 0
-695.2213 T giu 334.3 722.0 arrivato 695.2456
-695.2677 F 49
-695.2880 T su 334.3 722.0 arrivato 695.3010
-695.3010 M 0
-695.3040 P tick
-695.3784 F 72
-695.5341 I isola del Workshop: senza gettone
-695.6795 F 192
-695.8967 F 53
-695.9507 F 54
-696.0983 E {"dove":"303,711 62×22","ferma-ms":192,"ok":true,"prova":"ws-tocco","tasto":"Prova Vetrina"}
-696.1840 F 50
-696.3672 F 50
-696.8029 F 68
-697.8572 F 69
-700.0624 F 48
-700.2439 F 58
-701.4017 F 49
-701.5470 F 62
-701.7947 F 49
-702.2007 F 55
-703.0839 F 48
+777.0555 F 128
+777.1534 F 64
+777.2637 F 62
+777.3505 F 59
+777.4340 F 47
+777.4533 R pagina ferma dopo in cima: 610 ms, da -58 a 0 di 877
+777.5172 F 63
+777.6678 F 117
+777.7505 F 46
+777.8250 F 56
+777.9343 F 82
+778.0638 F 105
+778.1678 F 104
+778.2637 F 49
+778.7599 F 454
+778.7599 B 321 libswiftCore.dylib`_ZL31tuple_storeEnumTagSinglePayloadILb1ELb1EEvPN5swift11OpaqueValueEjjPKNS0_14TargetMetadataINS0_9InProcessEEE < SwiftUI`$s7SwiftUI30AccessibilityNullableOptionSetVA2A0c5TraitF0VRszrlE14automationTypeSo012AXAutomationI0VSgvg < SwiftUI`$s7SwiftUI30AccessibilityNullableOptionSetVA2A0c5TraitF0VRszrlE14automationTypeSo012AXAutomationI0VSgvg < SwiftUI`$s7SwiftUI17AccessibilityNodeC28_accessibilityAutomationTypeSo012AXAutomationG0VyF < SwiftUI`$s7SwiftUI17AccessibilityNodeC28_accessibilityAutomationTypeSo012AXAutomationG0VyFTo < UIAccessibility`-[NSObject(AXPrivCategory) _iosAccessibilityAttributeValue:] < UIAccessibility`_accessibilityAttributesForObject < UIAccessibility`-[NSObject(UIAccessibilityAutomation) _accessibilityUserTestingSnapshotDescendantsWithAttributes:maxDepth:maxChildren:maxArrayCount:honorsModalViews:] < UIAccessibility`-[NSObject(UIAccessibilityAutomation) _accessibilityUserTestingSnapshotWithOptions:] < UIAccessibility`-[NSObject(AXPrivCategory) _iosAccessibilityAttributeValue:forParameter:] < UIKit`-[UIApplicationAccessibility _iosAccessibilityAttributeValue:forParameter:] < UIAccessibility`_copyParameterizedAttributeValueCallback < AXRuntime`___AXXMIGCopyParameterizedAttributeValue_block_invoke < AXRuntime`_handleNonMainThreadCallback < AXRuntime`_AXXMIGCopyParameterizedAttributeValue < AXRuntime`_XCopyParameterizedAttributeValue < AXRuntime`mshMIGPerform < CoreFoundation`__CFRUNLOOP_IS_CALLING_OUT_TO_A_SOURCE1_PERFORM_FUNCTION__ < CoreFoundation`__CFRunLoopDoSource1 < CoreFoundation`__CFRunLoopRun < CoreFoundation`CFRunLoopRunSpecific < GraphicsServices`GSEventRunModal < UIKitCore`-[UIApplication _run] < UIKitCore`UIApplicationMain < SwiftUI`$s7SwiftUI17KitRendererCommon33_ACC2C5639A7D76F611E170E831FCA491LLys5NeverOyXlXpFAESpySpys4Int8VGSgGXEfU_ < SwiftUI`$s7SwiftUI6runAppys5NeverOxAA0D0RzlF < SwiftUI`$s7SwiftUI3AppPAAE4mainyyFZ < Untitled Project.debug.dylib`$s16Untitled_Project9JarvisAppV5$mainyyFZ < Untitled Project.debug.dylib`__debug_main_executable_dylib_entry_point < 0x10018d3d4 < 0x100276b98
+778.8928 F 65
+778.9958 E {"ok":true,"prova":"ws-spenta"}
+779.0009 F 83
+779.0931 F 92
+779.2898 F 197
+779.3851 F 50
+779.4776 F 60
+779.5785 G fascia -1 riceve? accesa true spenta false rett (359.8500000000001, 119.16666666666666, 38.0, 105.18465914023201) dito (350.0, 640.0) dentro false foglio false stato 0
+779.5786 G fascia 1 riceve? accesa false spenta false rett (0.0, 0.0, 0.0, 0.0) dito (350.0, 640.0) dentro false foglio false stato 0
+779.5086 T giu 350.0 640.0 arrivato 779.5792
+779.5909 F 90
+779.6684 F 48
+779.7684 F 100
+779.8846 F 84
+779.9345 F 50
+780.0181 F 49
+780.0844 F 66
+780.1342 F 50
+780.2390 F 71
+780.2753 T su 350.0 400.0 arrivato 780.2851
+780.2851 M 15
+780.2860 F 47
+780.4022 F 67
+780.6006 F 150

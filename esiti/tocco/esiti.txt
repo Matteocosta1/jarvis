@@ -80,3 +80,42 @@
 693.6503 R pagina ferma dopo trascinata: 1862 ms, da 292 a 501 di 813
 695.5341 I isola del Workshop: senza gettone
 696.0983 E {"dove":"303,711 62×22","ferma-ms":192,"ok":true,"prova":"ws-tocco","tasto":"Prova Vetrina"}
+709.4129 E {"ferma-ms":183,"lavoro":"f2","ok":true,"passi":["Prova","Pronta"],"prova":"ws-segui","secondi":12}
+709.4135 E {"ok":true,"passi":["Prova","Pronta"],"prova":"ws-provata-dopo"}
+710.7897 R pagina ferma dopo in cima: 650 ms, da -70 a 0 di 780
+712.9870 E {"dove":"30,616 72×34","ferma-ms":570,"ok":false,"prova":"ws-tocco","tasto":"APRI"}
+715.7092 E {"dove":"134,756 59×52","ferma-ms":116,"ok":true,"prova":"ws-tocco","tasto":"Prove"}
+717.4567 E {"ok":true,"prova":"ws-manca"}
+719.5639 E {"dove":"303,710 76×30","ferma-ms":189,"ok":true,"prova":"ws-tocco","tasto":"METTI"}
+722.6813 E {"ok":true,"prova":"ws-metti","scritto":"-"}
+724.1518 E {"dove":"12,457 180×39","ferma-ms":255,"ok":true,"prova":"ws-tocco","tasto":"Annulla"}
+725.9034 E {"dove":"305,59 76×44","ferma-ms":118,"ok":true,"prova":"ws-tocco","tasto":"Torna al Workshop"}
+726.7413 E {"frase":"a che punto è Listino","ms":21,"ok":true,"prova":"ws-voce","risposta":"Listino non è finita, Sir: 8 prove su 11, non vanno «SCHERMO», «TOCCO» e «Somma due lotti»."}
+726.7462 E {"frase":"a che punto è Magazzino","ms":3,"ok":true,"prova":"ws-voce","risposta":"Magazzino è pronta, Sir: 11 prove su 11."}
+726.7526 E {"frase":"correggi Vetrina","ms":5,"ok":true,"prova":"ws-voce","risposta":"Vetrina è a posto, Sir: 11 prove su 11."}
+726.7606 E {"frase":"chiamami quando hai finito","ms":7,"ok":true,"prova":"ws-voce","risposta":"D'accordo, Sir: la chiamo a ogni lavoro finito."}
+728.6288 R pagina ferma dopo in cima: 570 ms, da -63 a 0 di 734
+730.5961 E {"dove":"16,435 113×100","ferma-ms":170,"ok":true,"prova":"ws-tocco","tasto":"STATO"}
+732.9470 E {"dove":"139,435 113×100","ferma-ms":103,"ok":true,"prova":"ws-tocco","tasto":"IDEE"}
+735.4408 E {"dove":"263,435 113×100","ferma-ms":86,"ok":true,"prova":"ws-tocco","tasto":"COSTI"}
+740.3677 R pagina ferma dopo trascinata: 1930 ms, da 312 a 551 di 767
+743.1972 E {"dove":"319,385 44×44","ferma-ms":170,"ok":true,"prova":"ws-tocco","tasto":"Chiamata a lavoro finito, accesa"}
+744.3803 E {"leva":"Chiamata a lavoro finito, accesa","ok":true,"prova":"ws-avvisi"}
+745.7436 E {"dove":"147,385 44×44","ferma-ms":103,"ok":true,"prova":"ws-tocco","tasto":"Notifiche del Workshop, accese"}
+746.9675 E {"leva":"Notifiche del Workshop, accese","ok":true,"prova":"ws-avvisi"}
+748.1930 E {"dove":"319,385 44×44","ferma-ms":84,"ok":true,"prova":"ws-tocco","tasto":"Chiamata a lavoro finito, spenta"}
+749.6793 E {"leva":"Chiamata a lavoro finito, spenta","ok":true,"prova":"ws-avvisi"}
+751.1583 E {"dove":"147,385 44×44","ferma-ms":105,"ok":true,"prova":"ws-tocco","tasto":"Notifiche del Workshop, spente"}
+752.3834 E {"leva":"Notifiche del Workshop, spente","ok":true,"prova":"ws-avvisi"}
+753.2461 E {"chieste":"[[\"accesa\": 1, \"voce\": workshop, \"azione\": ch_voce], [\"voce\": workshop, \"azione\": ch_voce, \"accesa\": 0], [\"voce\": workshop_avvisi, \"accesa\": 0, \"azione\": ch_voce], [\"accesa\": 1, \"voce\": workshop, \"azione\": ch_voce], [\"accesa\": 1, \"azione\": ch_voce, \"voce\": workshop_avvisi]]","ok":true,"prova":"ws-avvisi-server"}
+755.5381 R pagina ferma dopo trascinata: 484 ms, da 784 a 767 di 767
+758.8269 E {"dove":"82,646 45×18","ferma-ms":819,"ok":false,"prova":"ws-tocco","tasto":"Acqua"}
+760.2443 R pagina ferma dopo in cima: 663 ms, da -59 a 0 di 957
+761.3830 E {"ok":true,"prova":"ws-automazione"}
+762.9079 E {"dove":"30,793 72×34","ferma-ms":111,"ok":true,"prova":"ws-tocco","tasto":"PROVA"}
+766.1192 R pagina ferma dopo trascinata: 0 ms, da 216 a 216 di 941
+769.8504 R pagina ferma dopo trascinata: 1924 ms, da 474 a 687 di 941
+773.1959 R pagina ferma dopo trascinata: 504 ms, da 958 a 941 di 941
+776.1372 E {"dove":"82,722 46×18","ferma-ms":234,"ok":true,"prova":"ws-tocco","tasto":"Denim"}
+777.4533 R pagina ferma dopo in cima: 610 ms, da -58 a 0 di 877
+778.9958 E {"ok":true,"prova":"ws-spenta"}
