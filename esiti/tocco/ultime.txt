@@ -1,40 +1,40 @@
-820.2066 G fascia -1 riceve? accesa true spenta false rett (359.8500000000001, 119.16666666666666, 38.0, 105.18465914023201) dito (220.66665649414062, 100.0) dentro false foglio false stato 0
-820.2071 G fascia 1 riceve? accesa false spenta false rett (0.0, 0.0, 0.0, 0.0) dito (220.66665649414062, 100.0) dentro false foglio false stato 0
-820.1724 T giu 220.7 100.0 arrivato 820.2122
-820.2156 F 45
-820.2391 T su 220.7 100.0 arrivato 820.2520
-820.2522 M 0
-820.2708 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx220.67 dt1 ds0 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezEmail n1 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,0
-820.3410 F 55
-820.4731 F 132
-820.5348 F 62
-820.6006 F 66
-820.6939 F 93
-820.8445 F 85
-820.9396 F 62
-821.0888 F 53
-821.2282 F 70
-821.3283 F 100
-821.4123 F 84
-821.5341 F 82
-821.5860 F 52
-821.6465 F 61
-821.9360 F 289
-822.2191 E {"arrivato":true,"chieste":0,"davanti":"Email","detti":0,"dove":"209,83 22×34","fermo":132,"foglio":"","fuori":false,"nuove":3,"ok":true,"prova":"tocca","rumori":1,"sez":"email","tasto":"Workshop","tipo":9,"tolte":2}
-822.2227 F 54
-822.3469 F 124
-822.5672 F 183
-822.8172 F 111
-822.8172 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezEmail n1 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,0
-822.8811 G fascia -1 riceve? accesa true spenta false rett (359.8500000000001, 119.16666666666666, 38.0, 105.18465914023201) dito (242.66665649414062, 100.0) dentro false foglio false stato 0
-822.8813 G fascia 1 riceve? accesa false spenta false rett (0.0, 0.0, 0.0, 0.0) dito (242.66665649414062, 100.0) dentro false foglio false stato 0
-822.8269 T giu 242.7 100.0 arrivato 822.8832
-822.8854 F 68
-822.8935 T su 242.7 100.0 arrivato 822.9633
-822.9636 M 0
-822.9716 F 86
-822.9716 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx242.67 dt1 ds1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezEmail n1 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,0
-823.0359 F 64
-823.1008 F 65
-823.1674 F 67
-823.2126 F 45
+891.4333 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezEmail n1 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,0
+891.8181 F 385
+891.8181 B 319 UIKitCore`-[UIEventEnvironment _clearTouchesOfView:onWindow:] < UIKitCore`-[UIView(Internal) _didMoveFromWindow:toWindow:] < UIKitCore`-[UIImageView _didMoveFromWindow:toWindow:] < UIKitCore`-[UIView(Internal) _didMoveFromWindow:toWindow:] < UIKitCore`-[UIView(Internal) _didMoveFromWindow:toWindow:] < UIKitCore`-[UIView(Internal) _didMoveFromWindow:toWindow:] < UIKitCore`-[UIView(Internal) _didMoveFromWindow:toWindow:] < UIKitCore`-[UIView(Internal) _didMoveFromWindow:toWindow:] < UIKitCore`-[UIView(Internal) _didMoveFromWindow:toWindow:] < UIKitCore`__45-[UIView(Hierarchy) _postMovedFromSuperview:]_block_invoke < CoreAutoLayout`-[NSISEngine withBehaviors:performModifications:] < UIKitCore`-[UIView _postMovedFromSuperview:] < UIKitCore`__UIViewWasRemovedFromSuperview < UIKitCore`-[UIView(Hierarchy) removeFromSuperview] < UIKitCore`__46-[UIInputWindowController invalidateInputView]_block_invoke < UIKitCore`-[UIResponder _preserveResponderOverridesWhilePerforming:] < UIKitCore`-[UIInputWindowController invalidateInputView] < UIKitCore`-[UIInputWindowController changeToInputViewSet:] < UIKitCore`__43-[UIInputWindowController setInputViewSet:]_block_invoke_3 < UIKitCore`__77-[UIInputWindowController moveFromPlacement:toPlacement:starting:completion:]_block_invoke.470 < UIKitCore`__97-[UIInputViewAnimationStyle launchAnimation:afterStarted:completion:forHost:fromCurrentPosition:]_block_invoke_2 < UIKitCore`__UIVIEW_IS_EXECUTING_ANIMATION_COMPLETION_BLOCK__ < UIKitCore`-[UIViewAnimationBlockDelegate _sendDeferredCompletion:] < libdispatch.dylib`_dispatch_call_block_and_release < libdispatch.dylib`_dispatch_client_callout < libdispatch.dylib`_dispatch_main_queue_drain.cold.7 < libdispatch.dylib`_dispatch_main_queue_drain < libdispatch.dylib`_dispatch_main_queue_callback_4CF < CoreFoundation`__CFRUNLOOP_IS_SERVICING_THE_MAIN_DISPATCH_QUEUE__ < CoreFoundation`__CFRunLoopRun < CoreFoundation`CFRunLoopRunSpecific < GraphicsServices`GSEventRunModal < UIKitCore`-[UIApplication _run] < UIKitCore`UIApplicationMain < SwiftUI`$s7SwiftUI17KitRendererCommon33_ACC2C5639A7D76F611E170E831FCA491LLys5NeverOyXlXpFAESpySpys4Int8VGSgGXEfU_ < SwiftUI`$s7SwiftUI6runAppys5NeverOxAA0D0RzlF < SwiftUI`$s7SwiftUI3AppPAAE4mainyyFZ < Untitled Project.debug.dylib`$s16Untitled_Project9JarvisAppV5$mainyyFZ < Untitled Project.debug.dylib`__debug_main_executable_dylib_entry_point < 0x1005a13d4 < 0x1006aab98
+892.0172 F 199
+892.1509 F 100
+892.2839 F 133
+892.3635 F 80
+892.4433 F 80
+892.4967 F 53
+892.5506 F 54
+892.6956 F 117
+892.8374 F 47
+892.9429 F 86
+893.4506 F 99
+893.6839 F 177
+893.8118 G fascia -1 riceve? accesa true spenta false rett (359.8500000000001, 119.16666666666666, 38.0, 105.18465914023201) dito (352.6666564941406, 617.3333282470703) dentro false foglio false stato 0
+893.8124 G fascia 1 riceve? accesa false spenta false rett (0.0, 0.0, 0.0, 0.0) dito (352.6666564941406, 617.3333282470703) dentro false foglio false stato 0
+893.7865 T giu 352.7 617.3 arrivato 893.8144
+893.8531 T su 352.7 617.3 arrivato 893.8676
+893.8677 M 0
+893.9788 F 62
+894.0299 F 51
+894.1268 F 55
+894.2009 F 50
+894.3508 F 65
+894.4728 F 55
+894.6284 F 78
+894.6877 F 59
+894.9289 F 90
+895.1176 F 149
+895.2080 E {"arrivato":true,"chieste":0,"davanti":"Email","detti":0,"dove":"333,598 38×38","fermo":77,"foglio":"","fuori":false,"nuove":0,"ok":false,"prova":"tocca","rumori":0,"sez":"email","tasto":"Browser","tipo":9,"tolte":0}
+895.6586 F 104
+895.8010 F 142
+896.0386 G fascia -1 riceve? accesa true spenta false rett (359.8500000000001, 119.16666666666666, 38.0, 105.18465914023201) dito (343.3333282470703, 660.0) dentro false foglio false stato 0
+896.0388 G fascia 1 riceve? accesa false spenta false rett (0.0, 0.0, 0.0, 0.0) dito (343.3333282470703, 660.0) dentro false foglio false stato 0
+896.0282 T giu 343.3 660.0 arrivato 896.0397
+896.0948 T su 343.3 660.0 arrivato 896.1016
+896.1017 M 0
+896.4315 F 70
+896.5013 F 49
