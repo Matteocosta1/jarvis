@@ -1,0 +1,17 @@
+getpwuid_r did not find a match for uid 501
+Timestamp               Ty Process[PID:TID]
+2027-01-01 00:28:59.832 E  backboardd[4465:7371] [com.apple.BackBoard:EventDelivery] cycle detected between [4444-7] -> [4444-1]
+2027-01-01 00:28:59.832 E  backboardd[4465:7371] [com.apple.BackBoard:EventDelivery] cycle detected between [4444-7] -> [4444-1]
+2027-01-01 00:28:59.838 E  backboardd[4465:7426] [com.apple.BackBoard:EventDelivery] cycle detected between [4444-7] -> [4444-1]
+2027-01-01 00:28:59.838 E  backboardd[4465:7426] [com.apple.BackBoard:EventDelivery] cycle detected between [4444-7] -> [4444-1]
+2027-01-01 00:29:02.243 E  backboardd[4465:811f] [com.apple.BackBoard:EventDelivery] cycle detected between [4444-7] -> [4444-1]
+2027-01-01 00:29:02.243 E  backboardd[4465:811f] [com.apple.BackBoard:EventDelivery] cycle detected between [4444-7] -> [4444-1]
+2027-01-01 00:29:07.348 E  backboardd[4465:8228] [com.apple.BackBoard:EventDelivery] cycle detected between [4444-9] -> [4444-1]
+2027-01-01 00:29:07.348 E  backboardd[4465:8228] [com.apple.BackBoard:EventDelivery] cycle detected between [4444-9] -> [4444-1]
+2027-01-01 00:29:12.274 E  backboardd[4465:811f] [com.apple.BackBoard:EventDelivery] cycle detected between [4444-A] -> [4444-1]
+2027-01-01 00:29:12.274 E  backboardd[4465:811f] [com.apple.BackBoard:EventDelivery] cycle detected between [4444-A] -> [4444-1]
+2027-01-01 00:29:12.279 E  backboardd[4465:811f] [com.apple.BackBoard:EventDelivery] cycle detected between [4444-A] -> [4444-1]
+2027-01-01 00:29:12.279 E  backboardd[4465:811f] [com.apple.BackBoard:EventDelivery] cycle detected between [4444-A] -> [4444-1]
+2027-01-01 00:29:19.465 E  backboardd[4465:8227] [com.apple.BackBoard:EventDelivery] cycle detected between [4444-A] -> [4444-1]
+2027-01-01 00:29:19.465 E  backboardd[4465:8227] [com.apple.BackBoard:EventDelivery] cycle detected between [4444-A] -> [4444-1]
+2027-01-01 00:31:08.053 Df log[12888:0] [com.apple.log:] log run noninteractively, parent: 4439 (launchd_sim), args: 'log' 'show' '--last' '100m' '--style' 'compact' '--predicate' 'eventMessage CONTAINS[c] "times per frame" OR eventMessage CONTAINS[c] "cycle detected" OR eventMessage CONTAINS[c] "from within vi
