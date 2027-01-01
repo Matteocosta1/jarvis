@@ -1,40 +1,40 @@
-368.9092 F 75
-369.0948 F 49
-369.6507 F 66
-369.8710 F 54
-370.0505 F 50
-370.1339 F 67
-370.2229 F 56
-370.4694 F 67
-370.5721 F 66
-370.6643 F 92
-370.8185 F 154
-371.0672 F 54
-371.5878 F 48
-371.7374 F 74
-372.0429 F 53
-372.1839 F 67
-372.8141 F 478
-372.8141 B 321 CoreUI`-[CUICatalog initWithName:fromBundle:error:] < UIKitCore`-[_UIAssetManager _initWithName:inBundle:idiom:lock:allowMissingCatalog:] < UIKitCore`____UIKitSharedArtworkManager_block_invoke < libdispatch.dylib`_dispatch_client_callout < libdispatch.dylib`_dispatch_once_callout < UIKitCore`__UIKitSharedArtworkManager < UIKitCore`_UIImageWithNameAndTraitCollection < UIKitCore`_UIImageWithName < UIKit`-[UIButtonAccessibility accessibilityLabel] < MapKitFramework`-[UIButtonAccessibility__MapKit__UIKit accessibilityLabel] < PhotosUIFramework`-[UIButtonAccessibility__PhotosUI__UIKit accessibilityLabel] < SocialFramework`-[UIButtonAccessibility__Social__UIKit accessibilityLabel] < AnnotationKit`-[UIButtonAccessibility__AnnotationKit__UIKit accessibilityLabel] < Foundation`-[NSObject(NSKeyValueCoding) valueForKey:] < SwiftUI`_AXSwiftUIGetObjectFromSelectorAsAny < SwiftUI`$s7SwiftUI36PlatformAccessibilityElementProtocolPAASo8NSObjectCRbzrlE17bridgedPropertiesAA0dI0Vvg < SwiftUI`$s7SwiftUI26AccessibilityChildBehaviorV7CombineV7combine8children7optionsAA0C10AttachmentVSayAA0C4NodeCG_AE7OptionsVtFZ < SwiftUI`$s7SwiftUI26AccessibilityChildBehaviorV7CombineV17initialAttachment3forAA0cH0VSayAA0C4NodeCG_tF < SwiftUI`$s7SwiftUI29AccessibilityChildBehaviorBox33_F0D4BE429651399A5FAD2DF7DCDF699DLLC17initialAttachment3forAA0cO0VSayAA0C4NodeCG_tF < SwiftUI`$s7SwiftUI31AccessibilityAttachmentModifierV07initialD03forAA0cD0VSayAA0C4NodeCG_tF < SwiftUI`$s7SwiftUI19PropertiesTransform33_71F62EDC1DAE3BBC7A74521E45BA5A66LLV11updateValueyyFAA31AccessibilityAttachmentModifierV_Tg5 < SwiftUI`$s14AttributeGraph0A0VyACyxGqd__c5ValueQyd__RszAA12StatefulRuleRd__lufcADSPyqd__GXEfU_ySv_So11AGAttributeatcyXEfU_ySv_AJtcfu_7SwiftUI21AccessibilityNodeListV_AK19PropertiesTransform33_71F62EDC1DAE3BBC7A74521E45BA5A66LLVyAK0I18AttachmentModifierVGTt1g5 < AttributeGraph`_ZN2AG5Graph11UpdateStack6updateEv < AttributeGraph`_ZN2AG5Graph16update_attributeENS_4data3ptrINS_4NodeEEEj < AttributeGraph`_ZN2AG5Graph20input_value_ref_slowENS_4data3ptrINS_4NodeEEENS_11AttributeIDEjjPK15AGSwiftMetadataRhl < AttributeGraph`AGGraphGetValue < SwiftUI`$s7SwiftUI22ViewResponderTransform33_EE68159C4F54001FA5A3813EBA5DD945LLV11updateValueyyF < SwiftUI`$s14AttributeGraph0A0VyACyxGqd__c5ValueQyd__RszAA12StatefulRuleRd__lufcADSPyqd__GXEfU_ySv_So11AGAttributeatcyXEfU_ySv_AJtcfu_7SwiftUI21AccessibilityNodeListV_AK22ViewResponderTransform33_EE68159C4F54001FA5A3813EBA5DD945LLVTt1g5 < AttributeGraph`_ZN2AG5Graph11UpdateStack6updateEv < AttributeGraph`_ZN2AG5Graph16update_attributeENS_4data3ptrINS_4NodeEEEj < AttributeGraph`_ZN2AG5Graph20input_value_ref_slowENS_4data3ptrINS_4NodeEEENS_11AttributeIDEjjPK15AGSwiftMetadataRhl < AttributeGraph`AGGraphGetValue < SwiftUI`$s7SwiftUI19PropertiesTransform33_71F62EDC1DAE3BBC7A74521E45BA5A66LLV11updateValueyyFAA31AccessibilityAttachmentModifierV_Tg5 < SwiftUI`$s14AttributeGraph0A0VyACyxGqd__c5ValueQyd__RszAA12StatefulRuleRd__lufcADSPyqd__GXEfU_ySv_So11AGAttributeatcyXEfU_ySv_AJtcfu_7SwiftUI21AccessibilityNodeListV_AK19PropertiesTransform33_71F62EDC1DAE3BBC7A74521E45BA5A66LLVyAK0I18AttachmentModifierVGTt1g5 < AttributeGraph`_ZN2AG5Graph11UpdateStack6updateEv < AttributeGraph`_ZN2AG5Graph16update_attributeENS_4data3ptrINS_4NodeEEEj < AttributeGraph`_ZN2AG5Graph20input_value_ref_slowENS_4data3ptrINS_4NodeEEENS_11AttributeIDEjjPK15AGSwiftMetadataRhl < AttributeGraph`AGGraphGetValue < SwiftUI`$s7SwiftUI22ViewResponderTransform33_EE68159C4F54001FA5A3813EBA5DD945LLV11updateValueyyF < SwiftUI`$s14AttributeGraph0A0VyACyxGqd__c5ValueQyd__RszAA12StatefulRuleRd__lufcADSPyqd__GXEfU_ySv_So11AGAttributeatcyXEfU_ySv_AJtcfu_7SwiftUI21AccessibilityNodeListV_AK22ViewResponderTransform33_EE68159C4F54001FA5A3813EBA5DD945LLVTt1g5 < AttributeGraph`_ZN2AG5Graph11UpdateStack6updateEv < AttributeGraph`_ZN2AG5Graph16update_attributeENS_4data3ptrINS_4NodeEEEj < AttributeGraph`_ZN2AG5Graph20input_value_ref_slowENS_4data3ptrINS_4NodeEEENS_11AttributeIDEjjPK15AGSwiftMetadataRhl < AttributeGraph`AGGraphGetValue < SwiftUI`$s7SwiftUI19PropertiesTransform33_71F62EDC1DAE3BBC7A74521E45BA5A66LLV11updateValueyyFAA31AccessibilityAttachmentModifierV_Tg5 < SwiftUI`$s14AttributeGraph0A0VyACyxGqd__c5ValueQyd__RszAA12StatefulRuleRd__lufcADSPyqd__GXEfU_ySv_So11AGAttributeatcyXEfU_ySv_AJtcfu_7SwiftUI21AccessibilityNodeListV_AK19PropertiesTransform33_71F62EDC1DAE3BBC7A74521E45BA5A66LLVyAK0I18AttachmentModifierVGTt1g5 < AttributeGraph`_ZN2AG5Graph11UpdateStack6updateEv < AttributeGraph`_ZN2AG5Graph16update_attributeENS_4data3ptrINS_4NodeEEEj < AttributeGraph`_ZN2AG5Graph20input_value_ref_slowENS_4data3ptrINS_4NodeEEENS_11AttributeIDEjjPK15AGSwiftMetadataRhl < AttributeGraph`AGGraphGetValue < SwiftUI`$s7SwiftUI22ViewResponderTransform33_EE68159C4F54001FA5A3813EBA5DD945LLV11updateValueyyF < SwiftUI`$s14AttributeGraph0A0VyACyxGqd__c5ValueQyd__RszAA12StatefulRuleRd__lufcADSPyqd__GXEfU_ySv_So11AGAttributeatcyXEfU_ySv_AJtcfu_7SwiftUI21AccessibilityNodeListV_AK22ViewResponderTransform33_EE68159C4F54001FA5A3813EBA5DD945LLVTt1g5 < AttributeGraph`_ZN2AG5Graph11UpdateStack6updateEv < AttributeGraph`_ZN2AG5Graph16update_attributeENS_4data3ptrINS_4NodeEEEj < AttributeGraph`_ZN2AG5Graph20input_value_ref_slowENS_4data3ptrINS_4NodeEEENS_11AttributeIDEjjPK15AGSwiftMetadataRhl < AttributeGraph`AGGraphGetValue < SwiftUICore`$s7SwiftUI25DynamicPreferenceCombiner33_E7D4CD2D59FB8C77D6C7E9C534464C17LLV5value5ValueQzvg < SwiftUICore`$s14AttributeGraph0A0VyACyxGqd__c5ValueQyd__RszAA4RuleRd__lufcADSPyqd__GXEfU_ySv_So11AGAttributeatcyXEfU_ySv_AJtcfu_ < AttributeGraph`_ZN2AG5Graph11UpdateStack6updateEv < AttributeGraph`_ZN2AG5Graph16update_attributeENS_4data3ptrINS_4NodeEEEj < AttributeGraph`_ZN2AG5Graph20input_value_ref_slowENS_4data3ptrINS_4NodeEEENS_11AttributeIDEjjPK15AGSwiftMetadataRhl < AttributeGraph`AGGraphGetValue < SwiftUICore`$s7SwiftUI25DynamicPreferenceCombiner33_E7D4CD2D59FB8C77D6C7E9C534464C17LLV5value5ValueQzvg < SwiftUICore`$s14AttributeGraph0A0VyACyxGqd__c5ValueQyd__RszAA4RuleRd__lufcADSPyqd__GXEfU_ySv_So11AGAttributeatcyXEfU_ySv_AJtcfu_
-372.9988 F 185
-374.4535 E {"alta":"(16.1, 244.0, 361.0, 64.0)","bassa":"(16.1, 422.0, 361.0, 64.0)","ok":true,"prova":"ws-scorri-righe"}
-374.4542 F 52
-374.9306 G fascia -1 riceve? accesa true spenta false rett (359.8500000000001, 119.16666666666666, 38.0, 105.18465914023201) dito (200.0, 276.0) dentro false foglio false stato 0
-374.9337 G fascia 1 riceve? accesa false spenta false rett (0.0, 0.0, 0.0, 0.0) dito (200.0, 276.0) dentro false foglio false stato 0
-374.8791 T giu 200.0 276.0 arrivato 374.9429
-374.9811 F 97
-375.0549 F 74
-375.1380 F 59
-375.3008 F 49
-375.5124 T su 200.0 516.0 arrivato 375.5319
-375.5320 M 22
-375.5351 F 51
-375.6349 F 49
-375.7743 F 72
-375.8907 F 65
-375.9980 F 62
-376.0784 F 59
-376.1510 F 48
-376.3895 F 56
-376.4923 F 46
-376.6401 F 73
+449.4936 T su 160.0 454.0 arrivato 449.5107
+449.5108 M 27
+449.5115 P tick
+449.5505 F 63
+449.9506 F 46
+450.0672 F 50
+450.5188 F 68
+450.6172 F 98
+450.6725 E {"aperto":false,"chiesto":true,"come":"lungo","ok":true,"passi":24,"più a sinistra":-99,"prova":"ws-swipe","torna":16}
+451.0510 E {"frase":"a che punto è Magazzino","ms":3,"ok":true,"prova":"ws-voce","risposta":"Magazzino è pronta, Sir: 11 prove su 11."}
+451.2947 F 74
+451.3838 F 89
+451.4709 G fascia -1 riceve? accesa true spenta false rett (359.8500000000001, 119.16666666666666, 38.0, 105.18465914023201) dito (330.0, 454.0) dentro false foglio false stato 0
+451.4710 G fascia 1 riceve? accesa false spenta false rett (0.0, 0.0, 0.0, 0.0) dito (330.0, 454.0) dentro false foglio false stato 0
+451.4527 T giu 330.0 454.0 arrivato 451.4720
+451.6527 T su 130.0 454.0 arrivato 451.6681
+451.6683 M 8
+451.6687 P tick
+451.8672 F 47
+452.1339 F 50
+452.3172 F 50
+452.6574 F 57
+452.7672 F 100
+452.7951 E {"aperto":false,"chiesto":true,"come":"svelto","ok":true,"passi":8,"più a sinistra":-107,"prova":"ws-swipe","torna":16}
+452.7979 E {"frase":"a che punto è Magazzino","ms":2,"ok":true,"prova":"ws-voce","risposta":"Magazzino è pronta, Sir: 11 prove su 11."}
+453.0198 F 68
+453.1172 F 97
+453.2056 G fascia -1 riceve? accesa true spenta false rett (359.8500000000001, 119.16666666666666, 38.0, 105.18465914023201) dito (330.0, 454.0) dentro false foglio false stato 0
+453.2057 G fascia 1 riceve? accesa false spenta false rett (0.0, 0.0, 0.0, 0.0) dito (330.0, 454.0) dentro false foglio false stato 0
+453.1997 T giu 330.0 454.0 arrivato 453.2064
+453.6192 F 46
+454.7497 T su 180.0 454.0 arrivato 454.7680
+454.7681 M 76
+454.7686 P tick
+455.3340 F 50
+455.5007 F 67
+455.7860 F 68
+455.8838 F 98
+455.9352 E {"aperto":false,"chiesto":true,"come":"piano","ok":true,"passi":66,"più a sinistra":-94,"prova":"ws-swipe","torna":16}
+455.9387 E {"frase":"a che punto è Magazzino","ms":2,"ok":true,"prova":"ws-voce","risposta":"Magazzino è pronta, Sir: 11 prove su 11."}
