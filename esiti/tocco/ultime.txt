@@ -1,40 +1,40 @@
-948.8526 F 52
-948.9005 F 48
-949.8608 E {"ok":true,"poi-max":80,"poi-su":93,"poi-tot":342,"prima-max":123,"prima-su":144,"prima-tot":275,"prova":"apertura","sez":"foto"}
-951.8958 F 95
-951.8958 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 acc navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
-953.5839 F 234
-953.5838 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezWorkshop n1 accWorkshop navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
-953.8446 F 93
-953.8961 F 51
-954.0729 F 125
-954.1907 F 118
-954.1907 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezWorkshop n1 accWorkshop navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,0
-954.3006 F 110
-954.4942 F 99
-954.5981 F 46
-954.6681 F 49
-954.7962 F 46
-954.8727 F 53
-955.0173 F 115
-955.3172 F 182
-955.3172 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 acc navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
-955.4703 F 51
-956.0072 F 107
-956.1176 F 110
-956.2230 F 105
-956.3338 F 111
-956.4397 F 106
-956.8273 F 109
-956.8273 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezWorkshop n1 accWorkshop navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
-957.1529 F 61
-957.2703 F 63
-957.3132 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezWorkshop n1 accWorkshop navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,0
-957.4876 F 174
-957.6005 F 113
-957.6673 F 48
-957.7694 F 57
-958.0678 F 50
-958.1471 F 47
-958.3452 F 58
-958.4901 E {"ok":true,"poi-max":174,"poi-su":133,"poi-tot":779,"prima-max":234,"prima-su":247,"prima-tot":1139,"prova":"apertura","sez":"app"}
+1012.3210 F 115
+1012.3505 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezArchivio n1 accArchivio navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,0
+1012.5425 F 129
+1012.6552 F 113
+1012.7172 F 62
+1012.7971 F 80
+1012.8505 F 53
+1013.0520 F 59
+1013.1715 F 50
+1013.6344 F 172
+1013.6343 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 acc navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
+1014.2838 F 107
+1014.3894 F 106
+1014.4947 F 105
+1014.6279 F 133
+1014.7339 F 106
+1015.0966 F 96
+1015.0966 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezArchivio n1 accArchivio navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
+1015.3506 F 149
+1015.4074 F 57
+1015.5351 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezArchivio n1 accArchivio navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,0
+1015.6006 F 65
+1015.7714 F 114
+1015.8672 F 96
+1016.1505 F 88
+1016.7267 E {"ok":true,"poi-max":149,"poi-su":115,"poi-tot":666,"prima-max":255,"prima-su":227,"prima-tot":1164,"prova":"apertura","sez":"archivio"}
+1019.2586 F 273
+1019.2585 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 acc navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
+1019.9095 F 107
+1020.0195 F 110
+1020.1267 F 107
+1020.2338 F 107
+1020.3386 F 105
+1020.7660 F 265
+1020.7660 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezEDITH n1 accEDITH navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
+1020.8193 F 53
+1021.1023 F 67
+1021.1706 F 68
+1021.2006 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezEDITH n1 accEDITH navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,0
+1021.4953 F 295
