@@ -1,40 +1,40 @@
-791.5187 G fascia 1 riceve? accesa false spenta false rett (0.0, 0.0, 0.0, 0.0) dito (196.3333282470703, 851.9999999999999) dentro false foglio false stato 0
-791.5036 T giu 196.3 852.0 arrivato 791.5194
-791.5703 T su 196.3 852.0 arrivato 791.5843
-791.5844 M 1
-792.4515 G fascia -1 riceve? accesa true spenta false rett (359.8500000000001, 119.16666666666666, 38.0, 105.18465914023201) dito (289.0, 851.9999999999999) dentro false foglio false stato 0
-792.4516 G fascia 1 riceve? accesa false spenta false rett (0.0, 0.0, 0.0, 0.0) dito (289.0, 851.9999999999999) dentro false foglio false stato 0
-792.4379 T giu 289.0 852.0 arrivato 792.4521
-792.5713 T su 291.0 852.0 arrivato 792.5843
-792.5843 M 4
-793.4351 G fascia -1 riceve? accesa true spenta false rett (359.8500000000001, 119.16666666666666, 38.0, 105.18465914023201) dito (196.3333282470703, 851.9999999999999) dentro false foglio false stato 0
-793.4352 G fascia 1 riceve? accesa false spenta false rett (0.0, 0.0, 0.0, 0.0) dito (196.3333282470703, 851.9999999999999) dentro false foglio false stato 0
-793.4332 T giu 196.3 852.0 arrivato 793.4360
-793.4999 T su 196.3 852.0 arrivato 793.5181
-793.5181 M 1
-794.1182 G fascia -1 riceve? accesa true spenta false rett (359.8500000000001, 119.16666666666666, 38.0, 105.18465914023201) dito (151.3333282470703, 851.9999999999999) dentro false foglio false stato 0
-794.1182 G fascia 1 riceve? accesa false spenta false rett (0.0, 0.0, 0.0, 0.0) dito (151.3333282470703, 851.9999999999999) dentro false foglio false stato 0
-794.1010 T giu 151.3 852.0 arrivato 794.1190
-794.1899 T annullato 167.7 852.0 arrivato 794.2012
-794.6718 F 86
-795.3205 G fascia -1 riceve? accesa true spenta false rett (359.8500000000001, 119.16666666666666, 38.0, 105.18465914023201) dito (256.6448516845703, 851.9999999999999) dentro false foglio false stato 0
-795.3208 G fascia 1 riceve? accesa false spenta false rett (0.0, 0.0, 0.0, 0.0) dito (256.6448516845703, 851.9999999999999) dentro false foglio false stato 0
-795.3084 T giu 256.6 852.0 arrivato 795.3234
-795.3644 T annullato 221.5 852.0 arrivato 795.3677
-795.6172 F 83
-796.2861 G fascia -1 riceve? accesa true spenta false rett (359.8500000000001, 119.16666666666666, 38.0, 105.18465914023201) dito (161.035888671875, 851.9999999999999) dentro false foglio false stato 0
-796.2864 G fascia 1 riceve? accesa false spenta false rett (0.0, 0.0, 0.0, 0.0) dito (161.035888671875, 851.9999999999999) dentro false foglio false stato 0
-796.2822 T giu 161.0 852.0 arrivato 796.2885
-796.4499 T annullato 170.0 852.0 arrivato 796.4510
-797.6029 F 84
-798.2076 E {"davanti":"GitHub","gesti":"di iOS","gira":"90:0! -120:0! 70:0!","male":9,"ok":false,"pagina":true,"prova":"olo","quadro":[11,973,370.66666666666663,260],"resta":true,"scorre":"1900:0! 700:0! 2600:0!","sezione":"github","tocchi":"0→niente 0→niente 0→niente"}
-798.3006 F 100
-798.3006 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
-799.0339 F 75
-799.0339 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezSupabase n1 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
-799.2861 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezSupabase n1 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,0
-802.2852 E {"davanti":"Supabase","ok":true,"ologramma":false,"prova":"olo","sezione":"supabase"}
-802.3463 F 62
-802.3463 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
-803.0752 F 90
-803.0752 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezArchivio n1 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
+860.3835 T giu 196.7 168.7 arrivato 860.3907
+860.4501 T su 196.7 168.7 arrivato 860.4681
+860.4681 M 0
+860.4685 P tick
+860.8236 F 55
+861.3339 F 49
+861.3880 G fascia -1 riceve? accesa true spenta false rett (359.8500000000001, 119.16666666666666, 38.0, 105.18465914023201) dito (286.6666564941406, 236.0) dentro false foglio false stato 0
+861.3882 G fascia 1 riceve? accesa false spenta false rett (0.0, 0.0, 0.0, 0.0) dito (286.6666564941406, 236.0) dentro false foglio false stato 0
+861.3501 T giu 286.7 236.0 arrivato 861.3908
+861.3939 F 60
+861.4834 T su 288.7 66.0 arrivato 861.5098
+861.5098 M 5
+861.8506 F 83
+862.4064 G fascia -1 riceve? accesa true spenta false rett (359.8500000000001, 119.16666666666666, 38.0, 105.18465914023201) dito (196.66665649414062, 168.66665649414062) dentro false foglio false stato 0
+862.4067 G fascia 1 riceve? accesa false spenta false rett (0.0, 0.0, 0.0, 0.0) dito (196.66665649414062, 168.66665649414062) dentro false foglio false stato 0
+862.3900 T giu 196.7 168.7 arrivato 862.4091
+862.4566 T su 196.7 168.7 arrivato 862.4687
+862.4688 M 0
+862.4693 P tick
+862.8558 F 54
+863.0908 G fascia -1 riceve? accesa true spenta false rett (359.8500000000001, 119.16666666666666, 38.0, 105.18465914023201) dito (151.3333282470703, 249.0) dentro false foglio false stato 0
+863.0909 G fascia 1 riceve? accesa false spenta false rett (0.0, 0.0, 0.0, 0.0) dito (151.3333282470703, 249.0) dentro false foglio false stato 0
+863.0771 T giu 151.3 249.0 arrivato 863.0922
+863.5271 T su 241.3 252.0 arrivato 863.5352
+863.5352 M 24
+864.3068 G fascia -1 riceve? accesa true spenta false rett (359.8500000000001, 119.16666666666666, 38.0, 105.18465914023201) dito (256.3333282470703, 249.0) dentro false foglio false stato 0
+864.3076 G fascia 1 riceve? accesa false spenta false rett (0.0, 0.0, 0.0, 0.0) dito (256.3333282470703, 249.0) dentro false foglio false stato 0
+864.2947 T giu 256.3 249.0 arrivato 864.3104
+864.4947 T su 136.3 252.0 arrivato 864.5177
+864.5177 M 8
+864.9339 F 49
+865.3217 G fascia -1 riceve? accesa true spenta false rett (359.8500000000001, 119.16666666666666, 38.0, 105.18465914023201) dito (161.3333282470703, 249.0) dentro false foglio false stato 0
+865.3220 G fascia 1 riceve? accesa false spenta false rett (0.0, 0.0, 0.0, 0.0) dito (161.3333282470703, 249.0) dentro false foglio false stato 0
+865.3144 T giu 161.3 249.0 arrivato 865.3240
+866.5144 T su 231.3 252.0 arrivato 866.5350
+866.5350 M 54
+867.1092 F 107
+867.2458 E {"davanti":"Telefono","gesti":"di iOS","gira":"90:107 -120:-209 70:72","male":0,"ok":true,"pagina":true,"prova":"olo","quadro":[16,119,361,260],"resta":true,"scorre":"1900:248 700:247 2600:250","sezione":"telefono","tocchi":"0→0 0→0 0→0"}
+867.3506 F 116
+867.3505 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230

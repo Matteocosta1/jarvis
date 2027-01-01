@@ -39,3 +39,9 @@
 783.6974 E {"davanti":"Vitals","gesti":"di iOS","gira":"90:117 -120:-221 70:67","male":0,"ok":true,"pagina":true,"prova":"olo","quadro":[11,119,370.66666666666663,260],"resta":true,"scorre":"1900:483 700:335 2600:475","sezione":"vitals","tocchi":"0→0 0→0 0→0"}
 798.2076 E {"davanti":"GitHub","gesti":"di iOS","gira":"90:0! -120:0! 70:0!","male":9,"ok":false,"pagina":true,"prova":"olo","quadro":[11,973,370.66666666666663,260],"resta":true,"scorre":"1900:0! 700:0! 2600:0!","sezione":"github","tocchi":"0→niente 0→niente 0→niente"}
 802.2852 E {"davanti":"Supabase","ok":true,"ologramma":false,"prova":"olo","sezione":"supabase"}
+806.3213 E {"davanti":"Archivio","ok":true,"ologramma":false,"prova":"olo","sezione":"archivio"}
+821.2069 E {"davanti":"EDITH","gesti":"di iOS","gira":"90:107 -120:-222 70:73","male":0,"ok":true,"pagina":true,"prova":"olo","quadro":[16,119,361,260],"resta":true,"scorre":"1900:679 700:392 2600:881","sezione":"edith","tocchi":"1→1 1→1 1→1"}
+835.5575 E {"davanti":"Diario","gesti":"di iOS","gira":"90:0! -120:0! 70:0!","male":9,"ok":false,"pagina":true,"prova":"olo","quadro":[16,973,361,260],"resta":true,"scorre":"1900:0! 700:0! 2600:0!","sezione":"diario","tocchi":"0→niente 0→niente 0→niente"}
+839.6300 E {"davanti":"Serata","ok":true,"ologramma":false,"prova":"olo","sezione":"serata"}
+852.4378 E {"davanti":"Musica","gesti":"di iOS","gira":"90:116 -120:-222 70:77","male":0,"ok":true,"pagina":true,"prova":"olo","quadro":[16,119,361,260],"resta":true,"scorre":"1900:540 700:278 2600:541","sezione":"musica","tocchi":""}
+867.2458 E {"davanti":"Telefono","gesti":"di iOS","gira":"90:107 -120:-209 70:72","male":0,"ok":true,"pagina":true,"prova":"olo","quadro":[16,119,361,260],"resta":true,"scorre":"1900:248 700:247 2600:250","sezione":"telefono","tocchi":"0→0 0→0 0→0"}
