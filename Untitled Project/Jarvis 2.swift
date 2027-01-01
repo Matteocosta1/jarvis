@@ -3582,18 +3582,22 @@ final class Jarvis: NSObject, ObservableObject {
         let chiesta = Impostazioni.voce
         guard daCapo || voceInArrivo != chiesta else { return }
         voceInArrivo = chiesta
+        let t0 = CACurrentMediaTime()
+        RegistaTocco.condiviso.segna("V", "voci chieste")                                 // banco
         Task {
             let v = await Task.detached(priority: .userInitiated) {
                 VoceLetta(chiesta: chiesta, voce: AVSpeechSynthesisVoice(identifier: chiesta) ?? Jarvis.vociItaliane().first ?? AVSpeechSynthesisVoice(language: "it-IT"))
             }.value
             vocePronta = v
             vociLette = Date()
+            RegistaTocco.condiviso.segna("V", "voci arrivate in \(Int((CACurrentMediaTime() - t0) * 1000)) ms")      // banco
             if voceInArrivo == chiesta { voceInArrivo = nil }
         }
     }
     /// iOS può dire «le voci sono cambiate» anche per la nostra stessa richiesta: entro mezzo minuto dall'ultima non si richiede (se no non finirebbe mai).
     private static var vociLette = Date.distantPast
     private static func vociCambiate() {
+        RegistaTocco.condiviso.segna("V", "iOS: le voci sono cambiate")                   // banco
         guard voceInArrivo == nil, Date().timeIntervalSince(vociLette) > 30 else { return }
         preparaVoce(daCapo: true)
     }
