@@ -1,40 +1,40 @@
-2157.5584 T giu 196.7 720.7 arrivato 2157.5733
-2157.6251 T su 196.7 720.7 arrivato 2157.6349
-2157.6349 M 0
-2157.6362 P tick
-2157.7007 F 63
-2157.7839 F 67
-2158.7006 F 82
-2158.7838 F 83
-2158.8186 E {"arrivato":true,"chieste":0,"davanti":"Messaggi","detti":0,"dove":"16,701 361×38","fermo":66,"foglio":"","fuori":false,"nuove":23,"ok":true,"prova":"tocca","rumori":1,"sez":"messaggi","tasto":"D, David Taylor, 555-610-6679","tipo":9,"tolte":32}
-2159.0505 F 78
-2159.0505 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
-2159.2006 F 50
-2159.2672 F 50
-2159.5865 F 101
-2159.5865 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezMessaggi n1 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
-2159.7505 F 62
-2159.9005 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezMessaggi n1 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,0
-2160.0172 F 64
-2160.1007 F 58
-2160.2339 F 103
-2162.1506 F 46
-2162.3771 F 151
-2162.4507 F 49
-2162.4751 G fascia -1 riceve? accesa true spenta false rett (359.8500000000001, 119.16666666666666, 38.0, 105.18465914023201) dito (196.66666666666666, 791.0) dentro false foglio false stato 0
-2162.4756 G fascia 1 riceve? accesa false spenta false rett (0.0, 0.0, 0.0, 0.0) dito (196.66666666666666, 791.0) dentro false foglio false stato 0
-2162.4599 T giu 196.7 791.0 arrivato 2162.4776
-2162.5265 T su 196.7 791.0 arrivato 2162.5349
-2162.5350 M 0
-2162.5356 P tick
-2162.6174 F 80
-2162.7007 F 67
-2163.1506 F 50
-2163.2172 F 48
-2163.6006 F 83
-2163.7005 F 100
-2163.7318 E {"arrivato":true,"chieste":0,"davanti":"Messaggi","detti":0,"dove":"16,772 361×38","fermo":80,"foglio":"","fuori":false,"nuove":25,"ok":true,"prova":"tocca","rumori":1,"sez":"messaggi","tasto":"H, Hank Zakroff, (555) 766-4823","tipo":9,"tolte":32}
-2163.9840 F 98
-2163.9839 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
-2164.1507 F 50
-2164.2172 F 50
+2254.4427 T su 33.0 786.0 arrivato 2254.4513
+2254.4514 M 0
+2254.4522 P tick
+2254.5172 F 64
+2254.6007 F 66
+2255.5172 F 94
+2255.6138 F 97
+2255.6856 E {"arrivato":true,"chieste":0,"davanti":"Messaggi","detti":0,"dove":"11,764 44×44","fermo":65,"foglio":"","fuori":false,"nuove":25,"ok":true,"prova":"tocca","rumori":1,"sez":"messaggi","tasto":"Fotocamera","tipo":9,"tolte":32}
+2255.7006 F 49
+2255.9506 F 115
+2255.9505 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
+2256.0673 F 57
+2256.1672 F 79
+2256.2172 F 50
+2256.4860 F 135
+2256.4860 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezMessaggi n1 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
+2256.5346 F 49
+2256.7173 F 48
+2256.7378 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezMessaggi n1 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,0
+2256.9673 F 66
+2257.0839 F 98
+2257.6007 F 47
+2257.8506 F 45
+2258.2172 F 49
+2258.6840 F 46
+2259.2005 F 48
+2259.5907 E {"ok":true,"prova":"tocca-finita","schermate":1,"sez":"messaggi","tasti":44}
+2259.7942 F 60
+2259.7942 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
+2259.9839 F 50
+2260.0506 F 48
+2260.3505 F 100
+2260.3505 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezMessaggi n1 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
+2260.4006 F 50
+2260.4672 F 47
+2260.6340 F 46
+2260.6672 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezMessaggi n1 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,0
+2260.8006 F 67
+2260.9173 F 65
+2261.0006 F 83
