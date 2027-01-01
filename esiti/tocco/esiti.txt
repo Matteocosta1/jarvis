@@ -21,3 +21,10 @@
 579.7193 E {"davanti":"Serata","ok":true,"ologramma":false,"prova":"olo","sezione":"serata"}
 586.1179 R dita mai arrivate (1)
 599.6352 E {"davanti":"Musica","gesti":"app","gira":"90:0! -120:-256 70:55","male":1,"ok":false,"pagina":false,"prova":"olo","quadro":[16,119,361,260],"resta":true,"scorre":"","sezione":"musica","tocchi":""}
+614.5250 E {"davanti":"Telefono","gesti":"app","gira":"90:106 -120:-222 70:75","male":0,"ok":true,"pagina":true,"prova":"olo","quadro":[16,119,361,260],"resta":true,"scorre":"1900:247 700:247 2600:246","sezione":"telefono","tocchi":"0→0 0→0 0→0"}
+627.5501 E {"davanti":"Workshop","gesti":"app","gira":"90:120 -120:-211 70:71","male":0,"ok":true,"pagina":true,"prova":"olo","quadro":[16,119,361,260],"resta":true,"scorre":"1900:217 700:218 2600:218","sezione":"app","tocchi":""}
+628.3352 I finita olo in 260.3 s, fotogrammi 12044
+628.3354 I prova olo-ios
+640.6466 E {"davanti":"Email","gesti":"di iOS","gira":"90:110 -120:-224 70:70","male":0,"ok":true,"pagina":true,"prova":"olo","quadro":[16,119,361,260],"resta":true,"scorre":"1900:197 700:198 2600:198","sezione":"email","tocchi":""}
+653.7606 E {"davanti":"Messaggi","gesti":"di iOS","gira":"90:121 -120:-205 70:71","male":0,"ok":true,"pagina":true,"prova":"olo","quadro":[16,119,361,260],"resta":true,"scorre":"1900:198 700:197 2600:198","sezione":"messaggi","tocchi":""}
+668.9764 E {"davanti":"Confidente","gesti":"di iOS","gira":"90:118 -120:-224 70:66","male":0,"ok":true,"pagina":true,"prova":"olo","quadro":[11,185.33333333333331,370.66666666666663,250],"resta":true,"scorre":"1900:195 700:196 2600:199","sezione":"confidente","tocchi":"1→1 1→1 1→1"}
