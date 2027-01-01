@@ -1,0 +1,40 @@
+339.7241 I regista partito
+339.8321 V iOS: le voci sono cambiate
+339.9063 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr0.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
+340.0005 F 94
+340.0533 F 53
+340.1108 F 57
+340.1159 V voci arrivate in 4561 ms
+340.2302 F 79
+340.7490 V iOS: le voci sono cambiate
+340.9299 F 700
+340.9299 B 330 libEmbeddedSystemAUs.dylib`_ZN18PropertyMarshallerC2EPKvm < libEmbeddedSystemAUs.dylib`_ZN10AURemoteIO11SetPropertyEjjjPKvj < libEmbeddedSystemAUs.dylib`_ZN10AURemoteIO10InitializeEv < libEmbeddedSystemAUs.dylib`_ZN5ausdk6AUBase12DoInitializeEv < libEmbeddedSystemAUs.dylib`_ZN5ausdkL18AUMethodInitializeEPv < AudioToolboxCore`AudioUnitInitialize < AudioToolboxCore`-[AUAudioUnitV2Bridge allocateRenderResourcesAndReturnError:] < AVFAudio`_ZN17AUInterfaceBaseV310InitializeEv < AVFAudio`_ZN17AVAudioIONodeImpl14GetInputFormatEm < AVFAudio`-[AVAudioNode inputFormatForBus:] < AVFAudio`_ZN17AVAudioEngineImpl15UpdateInputNodeEb < AVFAudio`-[AVAudioEngine inputNode] < Untitled Project.debug.dylib`$s16Untitled_Project8RichiamoC6spegni33_E37920F4DA7CC398C508886DDD798BB4LLyyF < Untitled Project.debug.dylib`$s16Untitled_Project8RichiamoC5fermayyF < Untitled Project.debug.dylib`$s16Untitled_Project6JarvisC16aggiornaRichiamo33_DCD3275B527494AE2945936A47061B4FLLyyF < Untitled Project.debug.dylib`$s16Untitled_Project6JarvisC18richiamoConsentitoSbvW < Untitled Project.debug.dylib`$s16Untitled_Project6JarvisC18richiamoConsentitoSbvs < Untitled Project.debug.dylib`$s16Untitled_Project11ContentViewV16consentiRichiamo33_A91C547AA0806D1F6F3DD5AF7E8FFC26LLyySbFyyYacfU_TY2_ < libswift_Concurrency.dylib`_ZN5swift34runJobInEstablishedExecutorContextEPNS_3JobE < libswift_Concurrency.dylib`_ZL17swift_job_runImplPN5swift3JobENS_17SerialExecutorRefE < libdispatch.dylib`_dispatch_main_queue_drain < libdispatch.dylib`_dispatch_main_queue_callback_4CF < CoreFoundation`__CFRUNLOOP_IS_SERVICING_THE_MAIN_DISPATCH_QUEUE__ < CoreFoundation`__CFRunLoopRun < CoreFoundation`CFRunLoopRunSpecific < GraphicsServices`GSEventRunModal < UIKitCore`-[UIApplication _run] < UIKitCore`UIApplicationMain < SwiftUI`$s7SwiftUI17KitRendererCommon33_ACC2C5639A7D76F611E170E831FCA491LLys5NeverOyXlXpFAESpySpys4Int8VGSgGXEfU_ < SwiftUI`$s7SwiftUI6runAppys5NeverOxAA0D0RzlF < SwiftUI`$s7SwiftUI3AppPAAE4mainyyFZ < Untitled Project.debug.dylib`$s16Untitled_Project9JarvisAppV5$mainyyFZ < Untitled Project.debug.dylib`__debug_main_executable_dylib_entry_point < 0x1042713d4 < 0x104372b98
+340.9299 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr0.02 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
+341.2675 F 338
+341.2674 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr0.23 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
+341.3853 F 118
+341.3853 B 312 UIKitCore`objc_msgSend$valueForKey: < UIKitCore`-[UITextView font] < UIKitCore`-[UITextView _layoutPlaceholder] < UIKitCore`-[UITextView _layoutText] < UIKitCore`-[_UITextLayoutView layoutSubviews] < UIKitCore`-[UIView(CALayerDelegate) layoutSublayersOfLayer:] < QuartzCore`_ZN2CA5Layer16layout_if_neededEPNS_11TransactionE < QuartzCore`_ZN2CA5Layer28layout_and_display_if_neededEPNS_11TransactionE < QuartzCore`_ZN2CA7Context18commit_transactionEPNS_11TransactionEdPd < QuartzCore`_ZN2CA11Transaction6commitEv < QuartzCore`_ZN2CA11Transaction25flush_as_runloop_observerEb < UIKitCore`_UIApplicationFlushCATransaction < UIKitCore`__setupUpdateSequence_block_invoke_2 < UIKitCore`_UIUpdateSequenceRun < UIKitCore`schedulerStepScheduledMainSection < UIKitCore`runloopSourceCallback < CoreFoundation`__CFRUNLOOP_IS_CALLING_OUT_TO_A_SOURCE0_PERFORM_FUNCTION__ < CoreFoundation`__CFRunLoopDoSource0 < CoreFoundation`__CFRunLoopDoSources0 < CoreFoundation`__CFRunLoopRun < CoreFoundation`CFRunLoopRunSpecific < GraphicsServices`GSEventRunModal < UIKitCore`-[UIApplication _run] < UIKitCore`UIApplicationMain < SwiftUI`$s7SwiftUI17KitRendererCommon33_ACC2C5639A7D76F611E170E831FCA491LLys5NeverOyXlXpFAESpySpys4Int8VGSgGXEfU_ < SwiftUI`$s7SwiftUI6runAppys5NeverOxAA0D0RzlF < SwiftUI`$s7SwiftUI3AppPAAE4mainyyFZ < Untitled Project.debug.dylib`$s16Untitled_Project9JarvisAppV5$mainyyFZ < Untitled Project.debug.dylib`__debug_main_executable_dylib_entry_point < 0x1042713d4 < 0x104372b98
+341.3852 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr0.35 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
+341.4413 F 56
+341.4413 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr0.42 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
+341.5020 F 61
+341.5020 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr0.43 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
+341.6470 F 145
+341.6469 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr0.46 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
+341.8030 F 156
+341.8029 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr0.51 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
+341.8677 F 64
+341.8672 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr0.57 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
+341.9109 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr0.59 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
+342.0007 V iOS: le voci sono cambiate
+342.1439 F 170
+342.3465 F 203
+342.3464 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr0.63 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
+342.4847 F 138
+342.4847 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr0.78 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
+342.5050 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr0.91 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
+342.6672 F 162
+342.6672 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr0.92 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
+342.7860 F 119
+342.7859 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
+343.0505 F 149

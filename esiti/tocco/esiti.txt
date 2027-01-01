@@ -1,0 +1,3 @@
+335.5545 V voci chieste
+339.7241 I regista partito
+339.8321 V iOS: le voci sono cambiate
