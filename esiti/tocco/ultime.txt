@@ -1,40 +1,40 @@
-1481.3872 F 53
-1481.5007 F 83
-1481.5839 F 65
-1481.6339 F 50
-1481.7005 F 67
-1481.8005 F 75
-1481.8840 F 67
-1481.9839 F 72
-1482.0840 F 73
-1482.1839 F 77
-1482.2673 F 67
-1482.3685 G fascia -1 riceve? accesa true spenta false rett (359.8500000000001, 119.16666666666666, 38.0, 105.18465914023201) dito (103.66666666666666, 301.0) dentro false foglio false stato 0
-1482.3688 G fascia 1 riceve? accesa false spenta false rett (0.0, 0.0, 0.0, 0.0) dito (103.66666666666666, 301.0) dentro false foglio false stato 0
-1482.3029 T giu 103.7 301.0 arrivato 1482.3698
-1482.3775 F 81
-1482.4690 F 71
-1482.5517 F 50
-1482.6362 T su 105.7 131.0 arrivato 1482.6511
-1482.6513 M 10
-1482.6533 F 69
-1482.7672 F 92
-1482.8674 F 73
-1482.9673 F 67
-1483.0506 F 50
-1483.1339 F 59
-1483.2173 F 64
-1483.3006 F 63
-1483.3839 F 65
-1483.4672 F 65
-1483.5516 F 61
-1483.5835 G fascia -1 riceve? accesa true spenta false rett (359.8500000000001, 119.16666666666666, 38.0, 105.18465914023201) dito (196.33333333333331, 164.0) dentro false foglio false stato 0
-1483.5837 G fascia 1 riceve? accesa false spenta false rett (0.0, 0.0, 0.0, 0.0) dito (196.33333333333331, 164.0) dentro false foglio false stato 0
-1483.5736 T giu 196.3 164.0 arrivato 1483.5843
-1483.6008 F 49
-1483.6402 T su 196.3 164.0 arrivato 1483.6515
-1483.6515 M 0
-1483.6524 P tick
-1483.6533 F 52
-1483.7339 F 50
-1483.7840 F 50
+1541.2173 F 83
+1541.2839 F 67
+1541.4006 F 117
+1541.4673 F 48
+1541.5173 F 50
+1541.5876 F 53
+1541.6840 F 82
+1541.7827 E {"davanti":"Musica","gesti":"app","gira":"90:106 -120:-258 70:65","male":0,"ok":true,"pagina":false,"prova":"olo","quadro":[16,119,361,260],"resta":true,"scorre":"","sezione":"musica","tocchi":""}
+1541.8506 F 142
+1541.8505 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
+1541.9840 F 99
+1542.1006 F 74
+1542.2007 F 66
+1542.8952 F 426
+1542.8952 B 331 AttributeGraph`_ZN2AG4data4zone16alloc_persistentEmm < AttributeGraph`_ZN2AG4data4zone16alloc_persistentEmm < AttributeGraph`_ZN2AG4Node14allocate_valueERNS_5GraphERNS_4data4zoneE < AttributeGraph`AGGraphSetOutputValue < SwiftUICore`$s7SwiftUI16ViewBodyAccessorV06updateD02of7changedyx_SbtFyyScMYcXEfU_ < SwiftUICore`$s7SwiftUI16ViewBodyAccessorV06updateD02of7changedyx_SbtF < SwiftUICore`$s7SwiftUI11DynamicBody33_A4C1D658B3717A3062FEFC91A812D6EBLLV11updateValueyyFyyXEfU_ < SwiftUICore`$s7SwiftUI11DynamicBody33_A4C1D658B3717A3062FEFC91A812D6EBLLV11updateValueyyF < SwiftUICore`$s14AttributeGraph0A0VyACyxGqd__c5ValueQyd__RszAA12StatefulRuleRd__lufcADSPyqd__GXEfU_ySv_So11AGAttributeatcyXEfU_ySv_AJtcfu_TA < AttributeGraph`_ZN2AG5Graph11UpdateStack6updateEv < AttributeGraph`_ZN2AG5Graph16update_attributeENS_4data3ptrINS_4NodeEEEj < AttributeGraph`_ZN2AG5Graph20input_value_ref_slowENS_4data3ptrINS_4NodeEEENS_11AttributeIDEjjPK15AGSwiftMetadataRhl < AttributeGraph`AGGraphGetValue < SwiftUICore`$s7SwiftUI19UnaryLayoutComputer33_1C3B77B617AD058A6802F719E38F5D79LLV11updateValueyyFAA06_FrameD0V_Tg5Tm < SwiftUICore`$s14AttributeGraph0A0VyACyxGqd__c5ValueQyd__RszAA12StatefulRuleRd__lufcADSPyqd__GXEfU_ySv_So11AGAttributeatcyXEfU_ySv_AJtcfu_7SwiftUI14LayoutComputerV_AK05UnaryiJ033_1C3B77B617AD058A6802F719E38F5D79LLVyAK06_FrameI0VGTt1g5 < AttributeGraph`_ZN2AG5Graph11UpdateStack6updateEv < AttributeGraph`_ZN2AG5Graph16update_attributeENS_4data3ptrINS_4NodeEEEj < AttributeGraph`_ZN2AG5Graph20input_value_ref_slowENS_4data3ptrINS_4NodeEEENS_11AttributeIDEjjPK15AGSwiftMetadataRhl < AttributeGraph`AGGraphGetInputValue < SwiftUICore`$s7SwiftUI11StackLayoutV12makeChildren33_00690F480F8D293143B214DBE6D72CD0LLyyF < SwiftUICore`$s7SwiftUI16ViewLayoutEngineV6layout7context8childrenACyxGx_AA21SizeAndSpacingContextVAA0D15ProxyCollectionVtcfCAA07_HStackD0V_Tt3B5Tm < SwiftUICore`$s7SwiftUI6LayoutPAAE06updateC8Computer4rule13layoutContext8childrenyqd__z_AA014SizeAndSpacingH0VAA0C15ProxyCollectionVt14AttributeGraph12StatefulRuleRd__AA0cE0V5ValueRtd__lFAA07_HStackC0V_AA07DynamiccE033_FF3C661D9D8317A1C8FE2B7FD4EDE12CLLVyASGTB5 < SwiftUICore`$s14AttributeGraph12StatefulRuleP7SwiftUIAD14LayoutComputerV5ValueRtzrlE06updategH06layout11environment10attributesyqd___AA0A0VyAD17EnvironmentValuesVGSayAD0G15ProxyAttributesVGtAD0G0Rd__lFAD07DynamicgH033_FF3C661D9D8317A1C8FE2B7FD4EDE12CLLVyAD07_HStackG0VG_AZTg5Tm < SwiftUICore`$s7SwiftUI21DynamicLayoutComputer33_FF3C661D9D8317A1C8FE2B7FD4EDE12CLLV11updateValueyyFAA07_HStackD0V_Tg5Tm < SwiftUICore`$s14AttributeGraph0A0VyACyxGqd__c5ValueQyd__RszAA12StatefulRuleRd__lufcADSPyqd__GXEfU_ySv_So11AGAttributeatcyXEfU_ySv_AJtcfu_7SwiftUI14LayoutComputerV_AK07DynamiciJ033_FF3C661D9D8317A1C8FE2B7FD4EDE12CLLVyAK07_HStackI0VGTt1g5 < AttributeGraph`_ZN2AG5Graph11UpdateStack6updateEv < AttributeGraph`_ZN2AG5Graph16update_attributeENS_4data3ptrINS_4NodeEEEj < AttributeGraph`_ZN2AG5Graph20input_value_ref_slowENS_4data3ptrINS_4NodeEEENS_11AttributeIDEjjPK15AGSwiftMetadataRhl < AttributeGraph`AGGraphGetInputValue < SwiftUICore`$s7SwiftUI11StackLayoutV12makeChildren33_00690F480F8D293143B214DBE6D72CD0LLyyF < SwiftUICore`$s7SwiftUI16ViewLayoutEngineV6layout7context8childrenACyxGx_AA21SizeAndSpacingContextVAA0D15ProxyCollectionVtcfCAA07_HStackD0V_Tt3B5Tm < SwiftUICore`$s7SwiftUI6LayoutPAAE06updateC8Computer4rule13layoutContext8childrenyqd__z_AA014SizeAndSpacingH0VAA0C15ProxyCollectionVt14AttributeGraph12StatefulRuleRd__AA0cE0V5ValueRtd__lFAA07_VStackC0V_AA07DynamiccE033_FF3C661D9D8317A1C8FE2B7FD4EDE12CLLVyASGTB5 < SwiftUICore`$s14AttributeGraph12StatefulRuleP7SwiftUIAD14LayoutComputerV5ValueRtzrlE06updategH06layout11environment10attributesyqd___AA0A0VyAD17EnvironmentValuesVGSayAD0G15ProxyAttributesVGtAD0G0Rd__lFAD07DynamicgH033_FF3C661D9D8317A1C8FE2B7FD4EDE12CLLVyAD07_HStackG0VG_AZTg5Tm < SwiftUICore`$s7SwiftUI21DynamicLayoutComputer33_FF3C661D9D8317A1C8FE2B7FD4EDE12CLLV11updateValueyyFAA07_HStackD0V_Tg5Tm < SwiftUICore`$s14AttributeGraph0A0VyACyxGqd__c5ValueQyd__RszAA12StatefulRuleRd__lufcADSPyqd__GXEfU_ySv_So11AGAttributeatcyXEfU_ySv_AJtcfu_7SwiftUI14LayoutComputerV_AK07DynamiciJ033_FF3C661D9D8317A1C8FE2B7FD4EDE12CLLVyAK07_VStackI0VGTt1g5 < AttributeGraph`_ZN2AG5Graph11UpdateStack6updateEv < AttributeGraph`_ZN2AG5Graph16update_attributeENS_4data3ptrINS_4NodeEEEj < AttributeGraph`_ZN2AG5Graph20input_value_ref_slowENS_4data3ptrINS_4NodeEEENS_11AttributeIDEjjPK15AGSwiftMetadataRhl < AttributeGraph`AGGraphGetInputValue < SwiftUICore`$s7SwiftUI16_FlexFrameLayoutV12sizeThatFits2in7context5childSo6CGSizeVAA13_ProposedSizeV_AA0N17AndSpacingContextVAA0E5ProxyVtF < SwiftUICore`$s7SwiftUI16_FlexFrameLayoutVAA05UnaryE0A2aDP12sizeThatFits2in7context5childSo6CGSizeVAA13_ProposedSizeV_AA0O17AndSpacingContextVAA0E5ProxyVtFTW < SwiftUICore`$s7SwiftUI17UnaryLayoutEngine33_1C3B77B617AD058A6802F719E38F5D79LLV12sizeThatFitsySo6CGSizeVAA13_ProposedSizeVFTm < SwiftUICore`$s7SwiftUI17UnaryLayoutEngine33_1C3B77B617AD058A6802F719E38F5D79LLVyxGAA0dE0A2aFP7spacingAA7SpacingVyFTW < SwiftUICore`$s7SwiftUI15LayoutEngineBox33_91FCB5522C30220AE13689E45789FEF2LLC12sizeThatFitsySo6CGSizeVAA13_ProposedSizeVF < SwiftUICore`$s7SwiftUI11LayoutProxyV10dimensions2inAA14ViewDimensionsVAA13_ProposedSizeV_tF < SwiftUICore`$s7SwiftUI11StackLayoutV23UnmanagedImplementation33_00690F480F8D293143B214DBE6D72CD0LLV6resize_8proposal5proxyyAC5ChildAELLVz_AA16ProposedViewSizeVAA0D7SubviewVtF < SwiftUICore`$s7SwiftUI11StackLayoutV23UnmanagedImplementation33_00690F480F8D293143B214DBE6D72CD0LLV34sizeChildrenUsingMajorAxisProposal_05minorS8ForChildy12CoreGraphics7CGFloatVSg_AlC0V0AELLVXEtF < SwiftUICore`$s7SwiftUI11StackLayoutV23UnmanagedImplementation33_00690F480F8D293143B214DBE6D72CD0LLV14placeChildren12in21minorProposalForChildyAA16ProposedViewSizeV_12CoreGraphics7CGFloatVSgAC0T0AELLVXEtF03$s7a4UI11cd3V23e22Implementation33_00690ghijklm26LLV13placeChildren2inyAA16uvw6V_tF12x9Graphics7z6VSgAC5T10AELLVXEfU_AOTf1ncn_n < SwiftUICore`$s7SwiftUI11StackLayoutV23UnmanagedImplementation33_00690F480F8D293143B214DBE6D72CD0LLV13placeChildren2inyAA16ProposedViewSizeV_tF < SwiftUICore`$s7SwiftUI12VStackLayoutVAA0D0A2aDP12sizeThatFits8proposal8subviews5cacheSo6CGSizeVAA16ProposedViewSizeV_AA0D8SubviewsV5CacheQzztFTWTm < SwiftUICore`$s7SwiftUI16ViewLayoutEngineV12sizeThatFitsySo6CGSizeVAA13_ProposedSizeVFAFyXEfU_ < SwiftUICore`$s7SwiftUI16ViewLayoutEngineV12sizeThatFitsySo6CGSizeVAA13_ProposedSizeVF < SwiftUICore`$s7SwiftUI15LayoutEngineBox33_91FCB5522C30220AE13689E45789FEF2LLC12sizeThatFitsySo6CGSizeVAA13_ProposedSizeVF < SwiftUICore`$s7SwiftUI14_PaddingLayoutV12sizeThatFits2in7context5childSo6CGSizeVAA13_ProposedSizeV_AA0M17AndSpacingContextVAA0D5ProxyVtF < SwiftUICore`$s7SwiftUI14_PaddingLayoutVAA05UnaryD0A2aDP12sizeThatFits2in7context5childSo6CGSizeVAA13_ProposedSizeV_AA0N17AndSpacingContextVAA0D5ProxyVtFTW < SwiftUICore`$s7SwiftUI17UnaryLayoutEngine33_1C3B77B617AD058A6802F719E38F5D79LLV12sizeThatFitsySo6CGSizeVAA13_ProposedSizeVFTm < SwiftUICore`$s7SwiftUI17UnaryLayoutEngine33_1C3B77B617AD058A6802F719E38F5D79LLVyxGAA0dE0A2aFP7spacingAA7SpacingVyFTW < SwiftUICore`$s7SwiftUI15LayoutEngineBox33_91FCB5522C30220AE13689E45789FEF2LLC12sizeThatFitsySo6CGSizeVAA13_ProposedSizeVF < SwiftUICore`$s7SwiftUI14_PaddingLayoutV12sizeThatFits2in7context5childSo6CGSizeVAA13_ProposedSizeV_AA0M17AndSpacingContextVAA0D5ProxyVtF < SwiftUICore`$s7SwiftUI14_PaddingLayoutVAA05UnaryD0A2aDP12sizeThatFits2in7context5childSo6CGSizeVAA13_ProposedSizeV_AA0N17AndSpacingContextVAA0D5ProxyVtFTW < SwiftUICore`$s7SwiftUI17UnaryLayoutEngine33_1C3B77B617AD058A6802F719E38F5D79LLV12sizeThatFitsySo6CGSizeVAA13_ProposedSizeVFTm < SwiftUICore`$s7SwiftUI17UnaryLayoutEngine33_1C3B77B617AD058A6802F719E38F5D79LLVyxGAA0dE0A2aFP7spacingAA7SpacingVyFTW < SwiftUICore`$s7SwiftUI15LayoutEngineBox33_91FCB5522C30220AE13689E45789FEF2LLC12sizeThatFitsySo6CGSizeVAA13_ProposedSizeVF < SwiftUICore`$s7SwiftUI12_FrameLayoutV12sizeThatFits2in7context5childSo6CGSizeVAA13_ProposedSizeV_AA0M17AndSpacingContextVAA0D5ProxyVtF
+1542.8952 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezTelefono n1 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
+1542.9840 F 89
+1543.0024 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezTelefono n1 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,0
+1543.1507 F 50
+1543.2163 F 47
+1543.4173 F 83
+1543.4672 F 50
+1543.6114 F 144
+1543.6672 F 56
+1543.8007 F 48
+1544.1007 F 47
+1544.1672 F 48
+1544.4291 F 195
+1544.5173 F 48
+1544.6340 F 58
+1544.8008 F 46
+1544.8674 F 50
+1545.0006 F 46
+1545.4510 F 49
+1545.5172 F 50
+1545.9771 F 226
+1546.0673 F 50
+1546.4506 F 48
+1546.5506 F 48
+1548.6672 F 2025

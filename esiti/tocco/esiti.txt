@@ -12,3 +12,11 @@
 1456.1133 E {"davanti":"Obiettivi","gesti":"app","gira":"90:131 -120:-220 70:71","male":0,"ok":true,"pagina":true,"prova":"olo","quadro":[16,119,361,260],"resta":true,"scorre":"","sezione":"obiettivi","tocchi":""}
 1465.4215 E {"davanti":"Cuore","gesti":"app","gira":"90:109 -120:-217 70:71","male":0,"ok":true,"pagina":true,"prova":"olo","quadro":[16,119,361,260],"resta":true,"scorre":"","sezione":"cuore","tocchi":""}
 1475.5281 E {"davanti":"Sonno","gesti":"app","gira":"90:109 -120:-219 70:72","male":0,"ok":true,"pagina":true,"prova":"olo","quadro":[16,119,361,280],"resta":true,"scorre":"","sezione":"sonno","tocchi":""}
+1490.6282 E {"davanti":"Vitals","gesti":"app","gira":"90:83 -120:-205 70:71","male":0,"ok":true,"pagina":true,"prova":"olo","quadro":[11,119,370.66666666666663,260],"resta":true,"scorre":"1900:469 700:304 2600:471","sezione":"vitals","tocchi":"0→0 0→0 0→0"}
+1494.7198 E {"davanti":"GitHub","ok":true,"ologramma":false,"prova":"olo","sezione":"github"}
+1498.7832 E {"davanti":"Supabase","ok":true,"ologramma":false,"prova":"olo","sezione":"supabase"}
+1502.8659 E {"davanti":"Archivio","ok":true,"ologramma":false,"prova":"olo","sezione":"archivio"}
+1517.6627 E {"davanti":"EDITH","gesti":"app","gira":"90:108 -120:-216 70:71","male":0,"ok":true,"pagina":true,"prova":"olo","quadro":[16,119,361,260],"resta":true,"scorre":"1900:670 700:389 2600:776","sezione":"edith","tocchi":"1→1 1→1 1→1"}
+1521.7538 E {"davanti":"Diario","ok":true,"ologramma":false,"prova":"olo","sezione":"diario"}
+1525.8368 E {"davanti":"Serata","ok":true,"ologramma":false,"prova":"olo","sezione":"serata"}
+1541.7827 E {"davanti":"Musica","gesti":"app","gira":"90:106 -120:-258 70:65","male":0,"ok":true,"pagina":false,"prova":"olo","quadro":[16,119,361,260],"resta":true,"scorre":"","sezione":"musica","tocchi":""}
