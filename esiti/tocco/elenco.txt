@@ -3,5 +3,5 @@ drwxr-xr-x   6 runner  wheel     192 Jan  1 21:19 .
 drwxrwxrwt  21 root    wheel     672 Jan  1 21:16 ..
 -rw-r--r--   1 runner  wheel  189713 Jan  1 21:16 foto-inizio.jpg
 -rw-r--r--   1 runner  wheel       5 Jan  1 21:11 prove.txt
--rw-r--r--   1 runner  wheel     923 Jan  1 21:18 robot.log
--rw-r--r--   1 runner  wheel   90728 Jan  1 21:19 spia.log
+-rw-r--r--   1 runner  wheel     969 Jan  1 21:20 robot.log
+-rw-r--r--   1 runner  wheel  110681 Jan  1 21:20 spia.log

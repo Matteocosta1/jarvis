@@ -1,40 +1,40 @@
-489.2795 F 93
-489.2795 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezTrainer n1 accTrainer navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
-489.6521 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezTrainer n1 accTrainer navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,0
-490.2918 G orecchio allenatore 6262 chiesto: voluto false dietro false chiusa false
-490.3400 F 56
-491.0047 F 104
-491.0047 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezMeteo n2 accMeteo navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
-491.1741 F 52
-491.3294 F 78
-491.4101 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezMeteo n2 accMeteo navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,0
-493.9933 F 76
-493.9932 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n2 acc navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
-494.0326 G orecchio allenatore 6262 chiesto: voluto false dietro false chiusa false
-494.0641 F 71
-494.0641 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezTrainer n2 accTrainer navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
-494.4339 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezTrainer n2 accTrainer navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,0
-496.9558 E {"accese":"Meteo","ascolta":true,"attesa":1.6000000000000001,"davanti":"Meteo","microfono":false,"modo":"sua","ok":true,"prova":"volo","sentinella":false,"sez":"Trainer","tornata":"Trainer"}
-498.3919 F 58
-499.0005 F 100
-499.0005 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 acc navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
-499.5931 I volo Scanner dietro 0.1: davanti Scanner
-499.5985 F 165
-499.5984 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezScanner n1 accScanner navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
-499.6719 F 73
-499.8447 F 173
-499.8447 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezMeteo n2 accMeteo navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
-499.9439 F 99
-500.0690 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezMeteo n2 accMeteo navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,0
-500.0841 G orecchio allenatore 6262 congedato: voluto true
-500.1327 G orecchio via 6262
-500.1546 F 86
-500.3140 F 47
-500.5268 F 59
-500.5961 G orecchio scanner 2935 chiesto: voluto false dietro true chiusa false
-502.8015 F 101
-502.8014 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n2 acc navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
-502.8362 G orecchio scanner 2935 chiesto: voluto false dietro false chiusa false
-502.8722 F 71
-502.8722 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezScanner n2 accScanner navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
-503.2507 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezScanner n2 accScanner navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,0
+555.0451 G orecchio scanner 6332 congedato: voluto true
+555.1058 G orecchio via 6332
+555.1077 F 73
+555.2006 F 93
+555.5159 G orecchio scanner 8353 chiesto: voluto false dietro false chiusa false
+555.5498 F 49
+556.3103 F 210
+556.3102 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezMeteo n2 accMeteo navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
+556.7683 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezMeteo n2 accMeteo navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,0
+556.9672 F 67
+559.2084 F 108
+559.2084 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n2 acc navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
+559.2470 G orecchio scanner 8353 chiesto: voluto false dietro false chiusa false
+559.2920 F 84
+559.2920 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezScanner n2 accScanner navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
+559.6674 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezScanner n2 accScanner navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,0
+562.1558 E {"accese":"Meteo","ascolta":true,"attesa":1.6000000000000001,"davanti":"Meteo","microfono":false,"modo":"dietro","ok":true,"prova":"volo","sentinella":false,"sez":"Scanner","tornata":"Scanner"}
+562.2338 F 83
+562.2338 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 acc navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
+562.7815 I volo Scanner chiusa 1.6: davanti Scanner
+562.7843 F 117
+562.7843 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezScanner n1 accScanner navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
+562.8343 F 50
+563.0346 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezScanner n1 accScanner navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,0
+563.3169 G orecchio scanner 8353 congedato: voluto true
+563.3456 G orecchio via 8353
+563.3804 F 78
+563.7948 G orecchio scanner 7199 chiesto: voluto false dietro false chiusa false
+564.4673 F 83
+564.4673 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 acc navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
+565.5391 G orecchio scanner 7199 congedato: voluto true
+565.5485 G orecchio via 7199
+567.3945 E {"accese":"","attesa":1.6000000000000001,"davanti":"-","microfono":false,"modo":"chiusa","ok":true,"prova":"volo","sentinella":false,"sez":"Scanner"}
+567.4761 F 91
+567.6632 I volo Scanner sua 1.6: davanti Scanner
+567.6677 F 192
+567.6677 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezScanner n1 accScanner navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
+567.8897 F 71
+568.0857 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezScanner n1 accScanner navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,0
+568.2870 F 52
