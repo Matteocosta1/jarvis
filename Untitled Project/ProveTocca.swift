@@ -268,6 +268,11 @@ extension RegistaTocco {
         FintoWorkshop.parti()
         // quelli che aprono la fotocamera di iOS (sul simulatore non c'è e l'app si ferma) e il Chiudi, già provato
         let mai = ["chiudi", "scatta", "scatta una foto", "fai una foto", "chiudi la sezione"]
+        // quello che si vede in casa (icone, dock, scie) resta nell'elenco anche con una sezione sopra: sotto di lei non si tocca
+        g.chiudiSezioni()
+        await dormi(0.8)
+        let casa: [Tasto] = await censito("casa")
+        func diCasa(_ t: Tasto) -> Bool { casa.contains { $0.tipo == t.tipo && $0.nome == t.nome && abs($0.rett.midX - t.rett.midX) < 9 && abs($0.rett.midY - t.rett.midY) < 9 } }
         for r in Self.gruppiTocca[quale - 1] where !robotMuto {
             FintoCervello.azzera()
             await riapri(r, giu: 0)
@@ -283,7 +288,7 @@ extension RegistaTocco {
                 let sopra = Set(prima.filter { $0.tipo == 9 && $0.nome.lowercased().hasPrefix("chiudi") }.map(\.nome))
                 let buoni = prima.filter { t in
                     [9, 40, 75].contains(t.tipo) && t.acceso && t.rett.width > 8 && t.rett.height > 8 && t.rett.midY > 58 && t.rett.midY < w.bounds.height - 30 && t.rett.midX > 4 && t.rett.midX < w.bounds.width - 4
-                        && !mai.contains(t.nome.lowercased()) && !sopra.contains(t.nome)
+                        && !mai.contains(t.nome.lowercased()) && !sopra.contains(t.nome) && !diCasa(t)
                 }
                 for t in buoni where !robotMuto && contati < 44 {
                     let chiave = "\(t.tipo) " + (t.nome.isEmpty ? "senza nome \(Int(t.rett.midX)),\(Int(t.rett.midY + giu))" : t.nome)
@@ -291,11 +296,16 @@ extension RegistaTocco {
                     guard fatti[chiave, default: 0] < (t.nome.isEmpty ? 1 : 2) else { continue }
                     fatti[chiave, default: 0] += 1
                     contati += 1
-                    let firme = Set((await censito("tocca-prima")).map(\.firma))
+                    let ora: [Tasto] = await censito("tocca-prima")
+                    let firme = Set(ora.map(\.firma))
+                    // una riga arrivata dopo sposta le altre: si tocca dov'è adesso (se non c'è più, si salta)
+                    func lontano(_ x: Tasto) -> CGFloat { abs(x.rett.midX - t.rett.midX) + abs(x.rett.midY - t.rett.midY) }
+                    let uguali = ora.filter { $0.tipo == t.tipo && $0.nome == t.nome && abs($0.rett.width - t.rett.width) < 30 && abs($0.rett.height - t.rett.height) < 30 }
+                    guard let adesso = uguali.min(by: { lontano($0) < lontano($1) }), lontano(adesso) < 220, adesso.rett.midY > 58, adesso.rett.midY < w.bounds.height - 30 else { continue }
                     Rumori.quanti = 0
                     Self.fermoMax = 0
                     let s0 = g.pila.voci.count, chieste0 = FintoCervello.chieste.count, detti0 = g.jarvis.messaggi.count
-                    let arrivato = await tocco(CGPoint(x: t.rett.midX, y: t.rett.midY))
+                    let arrivato = await tocco(CGPoint(x: adesso.rett.midX, y: adesso.rett.midY))
                     await dormi(0.75)
                     let fermo = Self.fermoMax, rumori = Rumori.quanti
                     let attiva = UIApplication.shared.applicationState == .active
