@@ -200,6 +200,23 @@ extension GestoFascia { var trackpadProva: UIPanGestureRecognizer? { nil } }
     // richiamata dal bordo con la ruota ancora accesa: chi arriva dopo vince, la ruota torna a posto (come il mockup)
     aperte(false); gira(0.9, 20); b.su(1); b.passa(0.5); ck("accesa" + s, b.palco.ruota.vivo); b.palco.ruotaAPosto(); aperte(true); ck("richiamata: la ruota torna a posto e le tab si vedono" + s, !b.palco.ruota.vivo && abs(b.palco.ruota.giro) < 0.001 && T.viaBassa == 0 && T.alta == 0)
     gira(0.9, 10); b.palco.ruotaAPosto(); ck("col dito sulla ruota non si spegne" + s, b.palco.ruota.vivo); b.su(1); b.passa(4); aperte(false); b.casa() }
+  // 1 gen: lo swipe verso sinistra delle righe (Workshop) e dei messaggi (chat): comincia solo di lato. In su, in giù, in diagonale e a destra mai, se no iOS 27
+  // ferma la pagina; conta il primo dito; sopra le foto che scorrono di lato no; dopo `reset` si riparte da dove il dito si appoggia. Come contano iOS 18 e iOS 27
+  let pagina = UIScrollView(), riga = UIView(), fila = UIScrollView(), foto = UIView()
+  pagina.contentSize = CGSize(width: 393, height: 2000); riga.superview = pagina; fila.contentSize = CGSize(width: 1080, height: 112); fila.superview = riga; foto.superview = fila
+  for da27 in [false, true] { let s = da27 ? " (iOS 27)" : " (iOS 18)", g = DitoDiLato()
+    func parte(_ da: CGPoint, _ di: CGPoint, passi: Int = 4, su: UIView? = nil, secondo: CGFloat? = nil) -> Bool {
+      let d = UITouch(da); d.view = su ?? riga; g.reset(); g.tocchi = [d]; g.touchesBegan([d], with: UIEvent())
+      if let k = secondo { let u = UITouch(CGPoint(x: da.x + k, y: da.y)); u.view = riga; g.touchesBegan([u], with: UIEvent()) }
+      for i in 1...passi { let prima = d.p; d.p = CGPoint(x: da.x + di.x * CGFloat(i) / CGFloat(passi), y: da.y + di.y * CGFloat(i) / CGFloat(passi)); g.tr = da27 ? .zero : d.p - da; g.vel = CGPoint(x: (d.p.x - prima.x) * 120, y: (d.p.y - prima.y) * 120) }
+      return g.gestureRecognizerShouldBegin(g) }
+    for x in [40.0, 200, 330] { for y in [150.0, 400, 700] { let p = CGPoint(x: x, y: y)
+      for l in [10.0, 18, 40, 110] { ck("di lato \(l)" + s, parte(p, CGPoint(x: -l, y: 0))); ck("di lato, un colpo solo \(l)" + s, parte(p, CGPoint(x: -l, y: 0), passi: 1)); ck("un po' storto \(l)" + s, parte(p, CGPoint(x: -l, y: l * 0.45)))
+        for v in [-1.0, 1] { ck("in su o in giù \(l)" + s, !parte(p, CGPoint(x: 0, y: l * v))); ck("in su o in giù, un colpo solo \(l)" + s, !parte(p, CGPoint(x: 0, y: l * v), passi: 1)); ck("in giù, un po' a sinistra \(l)" + s, !parte(p, CGPoint(x: -l * 0.4, y: l * v))); ck("in diagonale \(l)" + s, !parte(p, CGPoint(x: -l, y: l * 0.6 * v))) }
+        ck("a destra \(l)" + s, !parte(p, CGPoint(x: l, y: 0))) }
+      ck("fermo" + s, !parte(p, .zero)); ck("secondo dito, la pagina scorre" + s, !parte(p, CGPoint(x: 0, y: 20), secondo: 120)); ck("secondo dito, di lato" + s, parte(p, CGPoint(x: -40, y: 0), secondo: -90))
+      ck("sulle foto di una risposta" + s, !parte(p, CGPoint(x: -60, y: 0), su: foto)); ck("sulla riga, dentro la pagina" + s, parte(p, CGPoint(x: -60, y: 0), su: riga)) } } }
+
   b.ordineInverso = false
   b.casa(); b.passa(4); ck("a riposo il tempo si ferma", CADisplayLink.vivi.isEmpty, "\(CADisplayLink.vivi.count)")
   print(ko == 0 ? "TUTTE VERDI" : "KO \(ko)", tot)

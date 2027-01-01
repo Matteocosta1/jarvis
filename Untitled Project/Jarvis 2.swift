@@ -554,6 +554,10 @@ final class Jarvis: NSObject, ObservableObject {
             }
         }
         cloud.finita = { [weak self] chiave in self?.fraseFinita(chiave, detta: true) }   // il cloud avvisa solo le frasi suonate fino in fondo
+        Jarvis.preparaVoce()                                                             // 1 gen: la voce dell'iPhone, chiesta da dietro
+        NotificationCenter.default.addObserver(forName: AVSpeechSynthesizer.availableVoicesDidChangeNotification, object: nil, queue: .main) { _ in
+            Task { @MainActor in Jarvis.preparaVoce(daCapo: true) }                      // scaricata (o tolta) una voce da Impostazioni di iOS
+        }
         // 13.9 (3): il Wiretap prende il microfono, JARVIS glielo lascia subito; lasciato, il «Jarvis» in attesa torna (se può).
         // 14.0 (31): il Wiretap lo prende solo quando registra (REC), non quando è soltanto aperto
         WiretapAperto.quandoSiApre = { [weak self] in self?.cediMicrofonoAlWiretap() }
@@ -3556,15 +3560,40 @@ final class Jarvis: NSObject, ObservableObject {
         }
     }
 
-    static func vociItaliane() -> [AVSpeechSynthesisVoice] {
+    /// L'elenco lo dà un servizio di iOS, e può metterci: si chiede sempre da dietro (`vociPronte`).
+    nonisolated private static func vociItaliane() -> [AVSpeechSynthesisVoice] {
         AVSpeechSynthesisVoice.speechVoices()
             .filter { $0.language.hasPrefix("it") }
             .sorted { ($0.quality.rawValue, $0.name) > ($1.quality.rawValue, $1.name) }
     }
+    nonisolated private struct VociLette: @unchecked Sendable { let elenco: [AVSpeechSynthesisVoice] }
+    nonisolated private struct VoceLetta: @unchecked Sendable { let chiesta: String; let voce: AVSpeechSynthesisVoice? }
 
+    /// Le voci italiane, per Impostazioni.
+    static func vociPronte() async -> [AVSpeechSynthesisVoice] {
+        await Task.detached(priority: .userInitiated) { VociLette(elenco: Jarvis.vociItaliane()) }.value.elenco
+    }
+
+    /// 1 gen 2027 (il robot, iOS 27): su un iPhone appena nato iOS ci ha messo più di un minuto a dare le voci, e JARVIS le chiedeva sul filo principale a
+    /// ogni frase, anche quando parla la voce del cloud. Ora si chiedono da dietro: all'avvio, quando lui ne sceglie un'altra, quando iOS ne scarica una.
+    private static var vocePronta: VoceLetta?
+    private static var voceInArrivo: String?
+    static func preparaVoce(daCapo: Bool = false) {
+        let chiesta = Impostazioni.voce
+        guard daCapo || voceInArrivo != chiesta else { return }
+        voceInArrivo = chiesta
+        Task {
+            let v = await Task.detached(priority: .userInitiated) {
+                VoceLetta(chiesta: chiesta, voce: AVSpeechSynthesisVoice(identifier: chiesta) ?? Jarvis.vociItaliane().first ?? AVSpeechSynthesisVoice(language: "it-IT"))
+            }.value
+            vocePronta = v
+            if voceInArrivo == chiesta { voceInArrivo = nil }
+        }
+    }
+    /// La voce dell'iPhone scelta in Impostazioni. Nei primi istanti, prima che iOS risponda, nil: parla quella di iOS nella sua lingua.
     static func voceScelta() -> AVSpeechSynthesisVoice? {
-        if let v = AVSpeechSynthesisVoice(identifier: Impostazioni.voce) { return v }
-        return Jarvis.vociItaliane().first ?? AVSpeechSynthesisVoice(language: "it-IT")
+        if vocePronta?.chiesta != Impostazioni.voce { preparaVoce() }
+        return vocePronta?.voce
     }
 
     // MARK: Foto

@@ -1237,9 +1237,9 @@ struct VistaApp: View {
             Text("\(pct)%").font(.system(size: 15, weight: .bold, design: .monospaced)).foregroundStyle(ColoriHUD.chiaro)
                 .contentTransition(.numericText(value: Double(pct)))
         } else if a.inAttesa || a.inErrore {
-            pillolaRiga("ORA", "Costruisci ora \(a.nome)") { Task { await oraApp(a) } }
+            pillolaRiga("ORA", "Costruisci ora \(a.nome)") { Task { await oraApp(a); CampoInAlto.porta("riquadroWorkshop") } }      // 1 gen: la risposta in vista
         } else if a.daProvare {
-            pillolaRiga("PROVA", "Prova \(a.nome)") { Task { await riprova(a, correggi: false) } }      // 30 dic: GitHub era fermo
+            pillolaRiga("PROVA", "Prova \(a.nome)") { Task { await riprova(a, correggi: false); CampoInAlto.porta("riquadroWorkshop") } }      // 30 dic: GitHub era fermo
         } else if a.storta {
             Text("\(a.prove?.ok ?? 0) SU \(a.prove?.tot ?? 0)").font(etichetta).tracking(1.4).foregroundStyle(Color.arancioLab)
         } else {
@@ -1367,6 +1367,7 @@ struct VistaApp: View {
         if let s = nonPronta(a) {
             dice(s)
             if a.inCostruzione { segue = a.id }                // 30 dic: coi passi sotto la frase
+            CampoInAlto.porta("riquadroWorkshop")              // 1 gen: da in fondo all'elenco la risposta non si vedeva (come le automazioni)
             return
         }
         apri(a)
@@ -1873,6 +1874,10 @@ private struct ScorriElimina: ViewModifier {
         var dx: CGFloat = 0
         var orizzontale: Bool?
     }
+    /// 1 gen (il robot, iOS 18.6): deciso al primo movimento, serve alla fine, quando iOS ha già azzerato `tiro`. Un trascinamento in diagonale lasciava ferma
+    /// la riga e chiedeva lo stesso se eliminarla. È una classe: scriverci non ridisegna niente.
+    private final class Verso { var diLato: Bool? }
+    @State private var verso = Verso()
 
     func body(content: Content) -> some View {
         if #available(iOS 26.0, *) {
@@ -1928,7 +1933,7 @@ private struct ScorriElimina: ViewModifier {
         DragGesture(minimumDistance: 18)
             .updating($tiro) { v, s, _ in
                 let x = v.translation.width, y = v.translation.height
-                if s.orizzontale == nil { s.orizzontale = x < 0 && abs(x) > abs(y) * 2 }
+                if s.orizzontale == nil { s.orizzontale = x < 0 && abs(x) > abs(y) * 2; verso.diLato = s.orizzontale }
                 guard s.orizzontale == true else { return }
                 s.dx = Self.elastico(x)
                 #if DEBUG && targetEnvironment(simulator)
@@ -1938,7 +1943,9 @@ private struct ScorriElimina: ViewModifier {
             .onEnded { v in
                 // lasciato oltre la soglia, ancora di lato: chiede (la riga torna da sola al suo posto)
                 let x = v.translation.width, y = v.translation.height
-                if x <= -Self.soglia, abs(x) > abs(y) { chiedi() }
+                let seguiva = verso.diLato ?? (abs(x) > abs(y) * 2)           // la riga ha seguito il dito: se è rimasta ferma non chiede
+                verso.diLato = nil
+                if seguiva, x <= -Self.soglia, abs(x) > abs(y) { chiedi() }
             }
     }
 }

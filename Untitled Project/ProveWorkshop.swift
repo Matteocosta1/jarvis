@@ -899,6 +899,17 @@ extension RegistaTocco {
             esito("ws-auto-vista", ["ok": dove.map { $0.minY > 100 && $0.maxY < schermo.height - 60 } ?? false, "chi": nome, "dove": dove.map { "\(Int($0.minY))" } ?? "-", "pagina": Int(s.contentOffset.y)])
             await foto("s-auto-" + nome)
         }
+        // 1 gen: un progetto che non si apre ancora, toccato in fondo, poi il suo ORA: la risposta si vede
+        for (nome, tasto, deve) in [("Gestionale", false, "stanotte"), ("Costruisci ora Gestionale", true, "Sir")] as [(String, Bool, String)] where !robotMuto {
+            await dormi(1)
+            await metti(s, fondo(s))
+            _ = await premi(nome, tasto: tasto, "riga-in-fondo")
+            await dormi(1.8)
+            let q: [Pezzo] = await censisci("ws-riga-vista")
+            let dove: CGRect? = q.filter { $0.nome.contains(deve) && ($0.nome.contains("lavoro") || $0.nome.contains("raggiungo")) }.min { $0.rett.height < $1.rett.height }?.rett
+            esito("ws-riga-vista", ["ok": dove.map { $0.minY > 100 && $0.maxY < schermo.height - 60 } ?? false, "chi": nome, "dove": dove.map { "\(Int($0.minY))" } ?? "-", "pagina": Int(s.contentOffset.y)])
+            await foto("s-riga-" + (tasto ? "ora" : "gestionale"))
+        }
         await chiudiWorkshop()
 
         // OBIETTIVI: il campo toccato, CREA resta sopra la tastiera
