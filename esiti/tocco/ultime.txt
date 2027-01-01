@@ -1,40 +1,40 @@
-730.9539 F 135
-731.2978 F 344
-731.2978 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezObiettivi n1 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
-731.3247 B 331 UIFoundation`-[NSTextParagraph dealloc] < UIFoundation`-[NSTextParagraph dealloc] < libobjc.A.dylib`_ZN19AutoreleasePoolPage12releaseUntilEPP11objc_object < libobjc.A.dylib`objc_autoreleasePoolPop < QuartzCore`_ZN2CA7Context18commit_transactionEPNS_11TransactionEdPd < QuartzCore`_ZN2CA11Transaction6commitEv < QuartzCore`_ZN2CA11Transaction25flush_as_runloop_observerEb < UIKitCore`_UIApplicationFlushCATransaction < UIKitCore`__setupUpdateSequence_block_invoke_2 < UIKitCore`_UIUpdateSequenceRun < UIKitCore`schedulerStepScheduledMainSection < UIKitCore`runloopSourceCallback < CoreFoundation`__CFRUNLOOP_IS_CALLING_OUT_TO_A_SOURCE0_PERFORM_FUNCTION__ < CoreFoundation`__CFRunLoopDoSource0 < CoreFoundation`__CFRunLoopDoSources0 < CoreFoundation`__CFRunLoopRun < CoreFoundation`CFRunLoopRunSpecific < GraphicsServices`GSEventRunModal < UIKitCore`-[UIApplication _run] < UIKitCore`UIApplicationMain < SwiftUI`$s7SwiftUI17KitRendererCommon33_ACC2C5639A7D76F611E170E831FCA491LLys5NeverOyXlXpFAESpySpys4Int8VGSgGXEfU_ < SwiftUI`$s7SwiftUI6runAppys5NeverOxAA0D0RzlF < SwiftUI`$s7SwiftUI3AppPAAE4mainyyFZ < Untitled Project.debug.dylib`$s16Untitled_Project9JarvisAppV5$mainyyFZ < Untitled Project.debug.dylib`__debug_main_executable_dylib_entry_point < 0x1049e93d4 < 0x104afeb98
-731.5780 F 61
-731.6472 F 69
-731.7082 F 61
-731.7441 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezObiettivi n1 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,0
-731.8353 F 91
-731.8838 F 49
-731.9299 F 46
-732.0465 F 62
-733.0604 F 60
-734.8087 G fascia -1 riceve? accesa true spenta false rett (359.8500000000001, 119.16666666666666, 38.0, 105.18465914023201) dito (196.66665649414062, 262.0) dentro false foglio false stato 0
-734.8088 G fascia 1 riceve? accesa false spenta false rett (0.0, 0.0, 0.0, 0.0) dito (196.66665649414062, 262.0) dentro false foglio false stato 0
-734.7864 T giu 196.7 262.0 arrivato 734.8117
-734.9197 T su 198.3 92.0 arrivato 734.9348
-734.9348 M 6
-735.1111 F 76
-736.1450 G fascia -1 riceve? accesa true spenta false rett (359.8500000000001, 119.16666666666666, 38.0, 105.18465914023201) dito (106.33332824707031, 301.0) dentro false foglio false stato 0
-736.1451 G fascia 1 riceve? accesa false spenta false rett (0.0, 0.0, 0.0, 0.0) dito (106.33332824707031, 301.0) dentro false foglio false stato 0
-736.1029 T giu 106.3 301.0 arrivato 736.1472
-736.1529 F 67
-736.2869 F 46
-736.4362 T su 108.3 131.0 arrivato 736.4513
-736.4513 M 18
-736.6173 F 65
-737.1731 F 76
-737.6233 G fascia -1 riceve? accesa true spenta false rett (359.8500000000001, 119.16666666666666, 38.0, 105.18465914023201) dito (286.6666564941406, 236.0) dentro false foglio false stato 0
-737.6236 G fascia 1 riceve? accesa false spenta false rett (0.0, 0.0, 0.0, 0.0) dito (286.6666564941406, 236.0) dentro false foglio false stato 0
-737.6099 T giu 286.7 236.0 arrivato 737.6263
-737.7432 T su 288.7 66.0 arrivato 737.7510
-737.7510 M 6
-738.1795 F 77
-738.6879 G fascia -1 riceve? accesa true spenta false rett (359.8500000000001, 119.16666666666666, 38.0, 105.18465914023201) dito (151.3333282470703, 249.0) dentro false foglio false stato 0
-738.6881 G fascia 1 riceve? accesa false spenta false rett (0.0, 0.0, 0.0, 0.0) dito (151.3333282470703, 249.0) dentro false foglio false stato 0
-738.6717 T giu 151.3 249.0 arrivato 738.6898
-739.1217 T su 241.3 252.0 arrivato 739.1347
-739.1348 M 24
-739.2230 F 56
+791.5187 G fascia 1 riceve? accesa false spenta false rett (0.0, 0.0, 0.0, 0.0) dito (196.3333282470703, 851.9999999999999) dentro false foglio false stato 0
+791.5036 T giu 196.3 852.0 arrivato 791.5194
+791.5703 T su 196.3 852.0 arrivato 791.5843
+791.5844 M 1
+792.4515 G fascia -1 riceve? accesa true spenta false rett (359.8500000000001, 119.16666666666666, 38.0, 105.18465914023201) dito (289.0, 851.9999999999999) dentro false foglio false stato 0
+792.4516 G fascia 1 riceve? accesa false spenta false rett (0.0, 0.0, 0.0, 0.0) dito (289.0, 851.9999999999999) dentro false foglio false stato 0
+792.4379 T giu 289.0 852.0 arrivato 792.4521
+792.5713 T su 291.0 852.0 arrivato 792.5843
+792.5843 M 4
+793.4351 G fascia -1 riceve? accesa true spenta false rett (359.8500000000001, 119.16666666666666, 38.0, 105.18465914023201) dito (196.3333282470703, 851.9999999999999) dentro false foglio false stato 0
+793.4352 G fascia 1 riceve? accesa false spenta false rett (0.0, 0.0, 0.0, 0.0) dito (196.3333282470703, 851.9999999999999) dentro false foglio false stato 0
+793.4332 T giu 196.3 852.0 arrivato 793.4360
+793.4999 T su 196.3 852.0 arrivato 793.5181
+793.5181 M 1
+794.1182 G fascia -1 riceve? accesa true spenta false rett (359.8500000000001, 119.16666666666666, 38.0, 105.18465914023201) dito (151.3333282470703, 851.9999999999999) dentro false foglio false stato 0
+794.1182 G fascia 1 riceve? accesa false spenta false rett (0.0, 0.0, 0.0, 0.0) dito (151.3333282470703, 851.9999999999999) dentro false foglio false stato 0
+794.1010 T giu 151.3 852.0 arrivato 794.1190
+794.1899 T annullato 167.7 852.0 arrivato 794.2012
+794.6718 F 86
+795.3205 G fascia -1 riceve? accesa true spenta false rett (359.8500000000001, 119.16666666666666, 38.0, 105.18465914023201) dito (256.6448516845703, 851.9999999999999) dentro false foglio false stato 0
+795.3208 G fascia 1 riceve? accesa false spenta false rett (0.0, 0.0, 0.0, 0.0) dito (256.6448516845703, 851.9999999999999) dentro false foglio false stato 0
+795.3084 T giu 256.6 852.0 arrivato 795.3234
+795.3644 T annullato 221.5 852.0 arrivato 795.3677
+795.6172 F 83
+796.2861 G fascia -1 riceve? accesa true spenta false rett (359.8500000000001, 119.16666666666666, 38.0, 105.18465914023201) dito (161.035888671875, 851.9999999999999) dentro false foglio false stato 0
+796.2864 G fascia 1 riceve? accesa false spenta false rett (0.0, 0.0, 0.0, 0.0) dito (161.035888671875, 851.9999999999999) dentro false foglio false stato 0
+796.2822 T giu 161.0 852.0 arrivato 796.2885
+796.4499 T annullato 170.0 852.0 arrivato 796.4510
+797.6029 F 84
+798.2076 E {"davanti":"GitHub","gesti":"di iOS","gira":"90:0! -120:0! 70:0!","male":9,"ok":false,"pagina":true,"prova":"olo","quadro":[11,973,370.66666666666663,260],"resta":true,"scorre":"1900:0! 700:0! 2600:0!","sezione":"github","tocchi":"0→niente 0→niente 0→niente"}
+798.3006 F 100
+798.3006 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
+799.0339 F 75
+799.0339 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezSupabase n1 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
+799.2861 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezSupabase n1 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,0
+802.2852 E {"davanti":"Supabase","ok":true,"ologramma":false,"prova":"olo","sezione":"supabase"}
+802.3463 F 62
+802.3463 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
+803.0752 F 90
+803.0752 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezArchivio n1 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230

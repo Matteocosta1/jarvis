@@ -33,3 +33,9 @@
 700.1653 E {"davanti":"Costi","ok":true,"ologramma":false,"prova":"olo","sezione":"costi"}
 715.3919 E {"davanti":"Bea","gesti":"di iOS","gira":"90:122 -120:-192 70:69","male":0,"ok":true,"pagina":true,"prova":"olo","quadro":[31,130,330.66666666666663,480],"resta":true,"scorre":"1900:722 700:354 2600:562","sezione":"bea","tocchi":"100→100 100→100 100→100"}
 730.1396 E {"davanti":"Interprete","gesti":"di iOS","gira":"90:108 -120:-194 70:76","male":0,"ok":true,"pagina":true,"prova":"olo","quadro":[16,119,361,250],"resta":true,"scorre":"1900:66 700:63 2600:64","sezione":"interprete","tocchi":"11→11 11→11 11→11"}
+742.7765 E {"davanti":"Obiettivi","gesti":"di iOS","gira":"90:104 -120:-195 70:73","male":3,"ok":false,"pagina":true,"prova":"olo","quadro":[16,119,361,260],"resta":true,"scorre":"1900:2! 700:1! 2600:2!","sezione":"obiettivi","tocchi":""}
+755.4504 E {"davanti":"Cuore","gesti":"di iOS","gira":"90:118 -120:-235 70:72","male":3,"ok":false,"pagina":true,"prova":"olo","quadro":[16,119,361,260],"resta":true,"scorre":"1900:2! 700:1! 2600:1!","sezione":"cuore","tocchi":""}
+768.7261 E {"davanti":"Sonno","gesti":"di iOS","gira":"90:106 -120:-226 70:74","male":3,"ok":false,"pagina":true,"prova":"olo","quadro":[16,119,361,280],"resta":true,"scorre":"1900:1! 700:1! 2600:2!","sezione":"sonno","tocchi":""}
+783.6974 E {"davanti":"Vitals","gesti":"di iOS","gira":"90:117 -120:-221 70:67","male":0,"ok":true,"pagina":true,"prova":"olo","quadro":[11,119,370.66666666666663,260],"resta":true,"scorre":"1900:483 700:335 2600:475","sezione":"vitals","tocchi":"0→0 0→0 0→0"}
+798.2076 E {"davanti":"GitHub","gesti":"di iOS","gira":"90:0! -120:0! 70:0!","male":9,"ok":false,"pagina":true,"prova":"olo","quadro":[11,973,370.66666666666663,260],"resta":true,"scorre":"1900:0! 700:0! 2600:0!","sezione":"github","tocchi":"0→niente 0→niente 0→niente"}
+802.2852 E {"davanti":"Supabase","ok":true,"ologramma":false,"prova":"olo","sezione":"supabase"}
