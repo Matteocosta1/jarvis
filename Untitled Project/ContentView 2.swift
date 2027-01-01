@@ -2314,6 +2314,10 @@ struct ContentView: View {
             vista = accese
         }
         sincronizzaSezioni(prima: quellaDavanti, adesso: sezioniAccese)
+        // gli stessi cambi li hanno saltati anche questi: JARVIS credeva davanti la sezione di prima
+        jarvis.schermataAperta = qualcosaAperto
+        jarvis.sezioneAperta = sezioneAperta
+        jarvis.lidarAperto = mostraLidar
     }
     private var quellaDavanti: [Sezione] { pila.voceDavanti.map { [$0.sezione] } ?? [] }
 
