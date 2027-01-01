@@ -1,9 +1,10 @@
-total 100936
-drwxr-xr-x  218 runner  wheel    6976 Jan  1 12:25 .
+total 108744
+drwxr-xr-x  235 runner  wheel    7520 Jan  1 12:26 .
 drwxrwxrwt   17 root    wheel     544 Jan  1 12:06 ..
 -rw-r--r--    1 runner  wheel    7417 Jan  1 12:22 controllo-blocchi.txt
 -rw-r--r--    1 runner  wheel  189699 Jan  1 12:07 foto-inizio.jpg
 -rw-r--r--    1 runner  wheel  186821 Jan  1 12:14 foto-sordo-1.jpg
+-rw-r--r--    1 runner  wheel  225299 Jan  1 12:25 foto-sordo-2.jpg
 -rw-r--r--    1 runner  wheel  246902 Jan  1 12:22 foto-tocca-app-11.jpg
 -rw-r--r--    1 runner  wheel  246484 Jan  1 12:22 foto-tocca-app-12.jpg
 -rw-r--r--    1 runner  wheel  246240 Jan  1 12:22 foto-tocca-app-13.jpg
@@ -184,8 +185,25 @@ drwxrwxrwt   17 root    wheel     544 Jan  1 12:06 ..
 -rw-r--r--    1 runner  wheel  225494 Jan  1 12:25 foto-tocca-obiettivi-16.jpg
 -rw-r--r--    1 runner  wheel  227519 Jan  1 12:25 foto-tocca-obiettivi-17.jpg
 -rw-r--r--    1 runner  wheel  224539 Jan  1 12:25 foto-tocca-obiettivi-18.jpg
+-rw-r--r--    1 runner  wheel  227906 Jan  1 12:25 foto-tocca-obiettivi-19.jpg
+-rw-r--r--    1 runner  wheel  226399 Jan  1 12:25 foto-tocca-obiettivi-20.jpg
+-rw-r--r--    1 runner  wheel  225401 Jan  1 12:25 foto-tocca-obiettivi-21.jpg
+-rw-r--r--    1 runner  wheel  225887 Jan  1 12:25 foto-tocca-obiettivi-22.jpg
+-rw-r--r--    1 runner  wheel  208988 Jan  1 12:25 foto-tocca-obiettivi-24.jpg
+-rw-r--r--    1 runner  wheel  208391 Jan  1 12:25 foto-tocca-obiettivi-25.jpg
+-rw-r--r--    1 runner  wheel  208131 Jan  1 12:25 foto-tocca-obiettivi-26.jpg
+-rw-r--r--    1 runner  wheel  208975 Jan  1 12:25 foto-tocca-obiettivi-29.jpg
+-rw-r--r--    1 runner  wheel  209566 Jan  1 12:25 foto-tocca-obiettivi-30.jpg
+-rw-r--r--    1 runner  wheel  208706 Jan  1 12:25 foto-tocca-obiettivi-31.jpg
+-rw-r--r--    1 runner  wheel  208251 Jan  1 12:25 foto-tocca-obiettivi-32.jpg
+-rw-r--r--    1 runner  wheel  208246 Jan  1 12:25 foto-tocca-obiettivi-33.jpg
+-rw-r--r--    1 runner  wheel  208996 Jan  1 12:25 foto-tocca-obiettivi-34.jpg
+-rw-r--r--    1 runner  wheel  206922 Jan  1 12:25 foto-tocca-obiettivi-35.jpg
+-rw-r--r--    1 runner  wheel  206703 Jan  1 12:26 foto-tocca-obiettivi-36.jpg
+-rw-r--r--    1 runner  wheel  206924 Jan  1 12:26 foto-tocca-obiettivi-42.jpg
 -rw-r--r--    1 runner  wheel  226185 Jan  1 12:24 foto-tocca-obiettivi-9.jpg
 -rw-r--r--    1 runner  wheel  229439 Jan  1 12:24 foto-tocca-obiettivi.jpg
+-rw-r--r--    1 runner  wheel  263996 Jan  1 12:26 foto-tocca-satellite.jpg
 -rw-r--r--    1 runner  wheel  205407 Jan  1 12:11 foto-tocca-spesa-10.jpg
 -rw-r--r--    1 runner  wheel  203329 Jan  1 12:11 foto-tocca-spesa-11.jpg
 -rw-r--r--    1 runner  wheel  200281 Jan  1 12:11 foto-tocca-spesa-12.jpg
@@ -213,7 +231,6 @@ drwxrwxrwt   17 root    wheel     544 Jan  1 12:06 ..
 -rw-r--r--    1 runner  wheel  227974 Jan  1 12:12 foto-tocca-spesa-43.jpg
 -rw-r--r--    1 runner  wheel  202856 Jan  1 12:11 foto-tocca-spesa-9.jpg
 -rw-r--r--    1 runner  wheel  204427 Jan  1 12:10 foto-tocca-spesa.jpg
--rw-r--r--    1 runner  wheel       6 Jan  1 12:25 ok-1302.txt
 -rw-r--r--    1 runner  wheel      16 Jan  1 12:04 prove.txt
 -rw-r--r--    1 runner  wheel     610 Jan  1 12:07 robot.log
--rw-r--r--    1 runner  wheel  650675 Jan  1 12:25 spia.log
+-rw-r--r--    1 runner  wheel  716129 Jan  1 12:26 spia.log
