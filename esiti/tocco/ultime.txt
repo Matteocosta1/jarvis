@@ -1,40 +1,40 @@
-527.3430 F 116
-527.4243 F 50
-527.4764 F 52
-527.5582 F 82
-527.7058 F 104
-527.8479 E {"come":"in su da una riga","da":"200,576","fatti":300,"ok":true,"pan":"0 1 2","prima":543,"prova":"ws-colpo","velocità":4000}
-527.8583 E {"frase":"a che punto è Magazzino","ms":9,"ok":true,"prova":"ws-voce","risposta":"Magazzino è pronta, Sir: 11 prove su 11."}
-527.9087 F 174
-528.0005 F 92
-528.1307 F 130
-528.3387 F 208
-528.5506 F 212
-528.6131 F 63
-528.7288 F 93
-528.8236 F 95
-528.9068 G fascia -1 riceve? accesa true spenta false rett (359.8500000000001, 119.16666666666666, 38.0, 105.18465914023201) dito (330.0, 454.0) dentro false foglio false stato 0
-528.9071 G fascia 1 riceve? accesa false spenta false rett (0.0, 0.0, 0.0, 0.0) dito (330.0, 454.0) dentro false foglio false stato 0
-528.8691 T giu 330.0 454.0 arrivato 528.9125
-528.9164 F 93
-529.0006 F 47
-529.0902 F 90
-529.2019 F 67
-529.2561 F 54
-529.3191 T su 270.0 454.0 arrivato 529.3446
-529.3446 M 12
-529.3678 F 112
-529.4839 F 89
-529.5339 F 50
-529.6647 F 113
-529.7469 F 62
-529.9005 F 117
-529.9465 F 46
-530.0339 F 48
-530.2098 F 58
-530.3728 F 121
-530.7339 F 361
-530.7556 B 315 libsystem_platform.dylib`_platform_memmove < CoreFoundation`CFStringGetBytes < CoreFoundation`_appendString < CoreFoundation`_appendObject < CoreFoundation`__CFBinaryPlistWriteOrPresize < CoreFoundation`CFPropertyListWrite < CoreFoundation`CFPropertyListCreateData < Foundation`+[NSPropertyListSerialization dataWithPropertyList:format:options:error:] < AXRuntime`AXSerializeCFType3 < AXRuntime`AXSerializeWrapper < AXRuntime`_AXXMIGCopyParameterizedAttributeValue < AXRuntime`_XCopyParameterizedAttributeValue < AXRuntime`mshMIGPerform < CoreFoundation`__CFRUNLOOP_IS_CALLING_OUT_TO_A_SOURCE1_PERFORM_FUNCTION__ < CoreFoundation`__CFRunLoopDoSource1 < CoreFoundation`__CFRunLoopRun < CoreFoundation`CFRunLoopRunSpecific < GraphicsServices`GSEventRunModal < UIKitCore`-[UIApplication _run] < UIKitCore`UIApplicationMain < SwiftUI`$s7SwiftUI17KitRendererCommon33_ACC2C5639A7D76F611E170E831FCA491LLys5NeverOyXlXpFAESpySpys4Int8VGSgGXEfU_ < SwiftUI`$s7SwiftUI6runAppys5NeverOxAA0D0RzlF < SwiftUI`$s7SwiftUI3AppPAAE4mainyyFZ < Untitled Project.debug.dylib`$s16Untitled_Project9JarvisAppV5$mainyyFZ < Untitled Project.debug.dylib`__debug_main_executable_dylib_entry_point < 0x100c893d4 < 0x100dbeb98
-530.8685 F 60
-530.9517 E {"aperto":false,"chiesto":false,"come":"corto","ok":true,"passi":8,"più a sinistra":-60,"prova":"ws-swipe","torna":16}
-530.9561 E {"frase":"a che punto è Magazzino","ms":3,"ok":true,"prova":"ws-voce","risposta":"Magazzino è pronta, Sir: 11 prove su 11."}
+592.9353 F 188
+593.1009 F 166
+593.1008 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezObiettivi n1 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,0
+593.1963 F 53
+593.3853 F 100
+593.5340 F 110
+593.8225 F 128
+593.8751 F 53
+593.8849 E {"davanti":"Obiettivi","ok":true,"prova":"ws-obiettivi"}
+593.9478 F 47
+594.0540 F 80
+594.2141 F 59
+594.3396 F 102
+594.3969 F 57
+594.5370 F 140
+594.7784 G fascia -1 riceve? accesa true spenta false rett (359.8500000000001, 119.16666666666666, 38.0, 105.18465914023201) dito (196.66665649414062, 584.0) dentro false foglio false stato 0
+594.7787 G fascia 1 riceve? accesa false spenta false rett (0.0, 0.0, 0.0, 0.0) dito (196.66665649414062, 584.0) dentro false foglio false stato 0
+594.7062 T giu 196.7 584.0 arrivato 594.7801
+594.7866 F 105
+594.7727 T su 196.7 584.0 arrivato 594.8101
+594.8102 M 0
+595.7708 F 984
+595.7708 B 301 UIKitCore`+[TIKeyboardCandidate(UIKeyboardAdditions) textEffectsButtonCandidate] < UIKitCore`-[UIPredictionViewController _performThrottledUpdateUIWithAutocorrectionList:] < UIKitCore`-[UIPredictionViewController _throttledUpdateUIWithAutocorrectionList:] < UIKitCore`-[UIPredictionViewController _updateAutocorrectionList:] < UIKitCore`-[UIKeyboardAutocorrectionController _notifyObserversOfUpdatedAutocorrectionList:] < UIKitCore`-[UIKeyboardAutocorrectionController setTextSuggestionList:] < UIKitCore`-[_UIKeyboardStateManager clearInputWithCandidatesCleared:] < UIKitCore`-[_UIKeyboardStateManager updateForChangedSelectionWithExecutionContext:] < UIKitCore`__140-[_UIKeyboardStateManager _setupDelegate:delegateSame:hardwareKeyboardStateChanged:endingInputSessionIdentifier:force:delayEndInputSession:]_block_invoke_3 < UIKitCore`-[UIKeyboardTaskEntry execute:] < UIKitCore`-[UIKeyboardTaskQueue continueExecutionOnMainThread] < UIKitCore`-[UIKeyboardTaskQueue addTask:breadcrumb:] < UIKitCore`-[_UIKeyboardStateManager _setupDelegate:delegateSame:hardwareKeyboardStateChanged:endingInputSessionIdentifier:force:delayEndInputSession:] < UIKitCore`-[_UIKeyboardStateManager setDelegate:force:delayEndInputSession:] < UIKitCore`-[UIKeyboardSceneDelegate _reloadInputViewsForKeyWindowSceneResponder:force:fromBecomeFirstResponder:] < UIKitCore`-[UIKeyboardSceneDelegate _reloadInputViewsForResponder:force:fromBecomeFirstResponder:] < UIKitCore`-[UIResponder(UIResponderInputViewAdditions) _reloadInputViewsFromFirstResponder:] < UIKitCore`-[UIResponder becomeFirstResponder] < UIKitCore`-[UIView(Hierarchy) becomeFirstResponder] < UIKitCore`-[UITextView becomeFirstResponder] < SwiftUI`$s7SwiftUI13UIKitTextViewC20becomeFirstResponderSbyFTo < UIKitCore`-[UITextInteractionAssistant(UITextInteractionAssistant_Internal) setFirstResponderIfNecessaryActivatingSelection:] < UIKitCore`-[UITextSelectionInteraction _checkForRepeatedTap:gestureLocationOut:] < UIKitCore`-[UITextSelectionInteraction _handleMultiTapGesture:] < UIKitCore`-[UIApplication sendAction:to:from:forEvent:] < UIKitCore`-[UITextMultiTapRecognizer onStateUpdate:] < UIKitCore`-[UIGestureRecognizerTarget _sendActionWithGestureRecognizer:] < UIKitCore`_UIGestureRecognizerSendTargetActions < UIKitCore`_UIGestureRecognizerSendActions < UIKitCore`-[UIGestureRecognizer _updateGestureForActiveEvents] < UIKitCore`_UIGestureEnvironmentUpdate < UIKitCore`-[UIGestureEnvironment _deliverEvent:toGestureRecognizers:usingBlock:] < UIKitCore`-[UIGestureEnvironment _updateForEvent:window:] < UIKitCore`-[UIWindow sendEvent:] < UIKitCore`-[UIApplication sendEvent:] < UIKit`-[UIApplicationAccessibility sendEvent:] < UIKitCore`__dispatchPreprocessedEventFromEventQueue < UIKitCore`__processEventQueue < UIKitCore`updateCycleEntry < UIKitCore`_UIUpdateSequenceRun < UIKitCore`schedulerStepScheduledMainSection < UIKitCore`runloopSourceCallback < CoreFoundation`__CFRUNLOOP_IS_CALLING_OUT_TO_A_SOURCE0_PERFORM_FUNCTION__ < CoreFoundation`__CFRunLoopDoSource0 < CoreFoundation`__CFRunLoopDoSources0 < CoreFoundation`__CFRunLoopRun < CoreFoundation`CFRunLoopRunSpecific < GraphicsServices`GSEventRunModal < UIKitCore`-[UIApplication _run] < UIKitCore`UIApplicationMain < SwiftUI`$s7SwiftUI17KitRendererCommon33_ACC2C5639A7D76F611E170E831FCA491LLys5NeverOyXlXpFAESpySpys4Int8VGSgGXEfU_ < SwiftUI`$s7SwiftUI6runAppys5NeverOxAA0D0RzlF < SwiftUI`$s7SwiftUI3AppPAAE4mainyyFZ < Untitled Project.debug.dylib`$s16Untitled_Project9JarvisAppV5$mainyyFZ < Untitled Project.debug.dylib`__debug_main_executable_dylib_entry_point < 0x100c893d4 < 0x100dbeb98
+595.7708 B 703 SwiftUICore`$s7SwiftUI15TextRenderLayerC6action3for0G3KeySo8CAAction_pSgSo7CALayerC_SStFToTm < QuartzCore`-[CALayer actionForKey:] < QuartzCore`_ZN2CA5Layer12mark_visibleEPNS_11TransactionEbb < QuartzCore`_ZN2CA5Layer12mark_visibleEPNS_11TransactionEbb < QuartzCore`_ZN2CA5Layer12mark_visibleEPNS_11TransactionEbb < QuartzCore`_ZN2CA5Layer12mark_visibleEPNS_11TransactionEbb < QuartzCore`_ZN2CA5Layer12mark_visibleEPNS_11TransactionEbb < QuartzCore`_ZN2CA5Layer12mark_visibleEPNS_11TransactionEbb < QuartzCore`_ZN2CA5Layer12mark_visibleEPNS_11TransactionEbb < QuartzCore`_ZN2CA5Layer12mark_visibleEPNS_11TransactionEbb < QuartzCore`_ZN2CA5Layer12mark_visibleEPNS_11TransactionEbb < QuartzCore`_ZN2CA5Layer12mark_visibleEPNS_11TransactionEbb < QuartzCore`_ZN2CA5Layer12mark_visibleEPNS_11TransactionEbb < QuartzCore`_ZN2CA5Layer12mark_visibleEPNS_11TransactionEbb < QuartzCore`_ZN2CA5Layer12mark_visibleEPNS_11TransactionEbb < QuartzCore`_ZN2CA5Layer12mark_visibleEPNS_11TransactionEbb < QuartzCore`_ZN2CA5Layer12mark_visibleEPNS_11TransactionEbb < QuartzCore`_ZN2CA5Layer21update_added_sublayerEPNS_11TransactionEPS0_j < QuartzCore`_ZN2CA5Layer15insert_sublayerEPNS_11TransactionEP7CALayerm < QuartzCore`-[CALayer addSublayer:] < UIKitCore`-[UIView _backing_addSubview:] < UIKitCore`-[UIView(Internal) _addSubview:positioned:relativeTo:] < UIKitCore`-[UIInputWindowControllerHostingItem setInputAssistantView:] < UIKitCore`-[UIInputWindowController updateInputAssistantView:] < UIKitCore`-[UIInputWindowController changeToInputViewSet:] < UIKitCore`__43-[UIInputWindowController setInputViewSet:]_block_invoke_4 < UIKitCore`-[UIInputWindowController moveFromPlacement:toPlacement:starting:completion:] < UIKitCore`-[UIInputWindowController setInputViewSet:] < UIKitCore`-[UIInputWindowController performOperations:withAnimationStyle:] < UIKitCore`-[UIKeyboardSceneDelegate setKeyWindowSceneInputViews:animationStyle:] < UIKitCore`-[UIKeyboardSceneDelegate setInputViews:animationStyle:] < UIKit`-[UIKeyboardSceneDelegateAccessibility setInputViews:animationStyle:] < UIKitCore`-[UIKeyboardSceneDelegate setInputViews:animated:] < UIKitCore`-[UIKeyboardSceneDelegate setInputViews:] < UIKitCore`__102-[UIKeyboardSceneDelegate _reloadInputViewsForKeyWindowSceneResponder:force:fromBecomeFirstResponder:]_block_invoke.548 < UIKitCore`__65-[UIPeripheralHost(UIKitInternal) queueDelayedTask:forKey:delay:]_block_invoke < libdispatch.dylib`_dispatch_client_callout < libdispatch.dylib`_dispatch_continuation_pop < libdispatch.dylib`_dispatch_source_invoke < libdispatch.dylib`_dispatch_main_queue_drain < libdispatch.dylib`_dispatch_main_queue_callback_4CF < CoreFoundation`__CFRUNLOOP_IS_SERVICING_THE_MAIN_DISPATCH_QUEUE__ < CoreFoundation`__CFRunLoopRun < CoreFoundation`CFRunLoopRunSpecific < GraphicsServices`GSEventRunModal < UIKitCore`-[UIApplication _run] < UIKitCore`UIApplicationMain < SwiftUI`$s7SwiftUI17KitRendererCommon33_ACC2C5639A7D76F611E170E831FCA491LLys5NeverOyXlXpFAESpySpys4Int8VGSgGXEfU_ < SwiftUI`$s7SwiftUI6runAppys5NeverOxAA0D0RzlF < SwiftUI`$s7SwiftUI3AppPAAE4mainyyFZ < Untitled Project.debug.dylib`$s16Untitled_Project9JarvisAppV5$mainyyFZ < Untitled Project.debug.dylib`__debug_main_executable_dylib_entry_point < 0x100c893d4 < 0x100dbeb98
+596.0575 E {"dove":"40,565 313×38","ferma-ms":984,"ok":false,"prova":"ws-tocco","tasto":"Cosa cerco"}
+596.0677 F 297
+596.3673 F 267
+596.5006 F 133
+596.7007 F 200
+596.8007 F 100
+596.9187 F 61
+596.9901 F 49
+597.0902 F 71
+597.1844 F 50
+597.2638 F 54
+597.5070 F 54
+597.6466 F 140
+597.7840 F 137
+597.9168 E {"ok":true,"prova":"ws-obi-tastiera","sotto":253,"tastiera":516,"tasto":"Crea"}
+597.9174 E {"ok":true,"prova":"ws-obi-tastiera","sotto":253,"tastiera":516,"tasto":"Detta"}
