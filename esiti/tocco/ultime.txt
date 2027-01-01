@@ -1,40 +1,40 @@
-2420.6173 F 65
-2420.7386 F 99
-2420.8507 F 83
-2420.9007 F 50
-2420.9508 F 50
-2421.0173 F 67
-2421.0839 F 67
-2421.2006 F 91
-2421.4087 F 208
-2421.5743 F 166
-2421.6840 F 83
-2421.9173 F 199
-2421.9172 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
-2421.9840 F 67
-2422.1006 F 117
-2422.1673 F 67
-2422.2841 F 117
-2422.3596 E {"attiva":true,"casa":true,"chiudi":true,"davanti":"Obiettivi","fermo":354,"giro":9,"libero":true,"modo":"normale","ok":true,"prova":"scimmia","storia":"«chiudi la tab»✗ · «apri i costi»✗ · dal-basso · «apri gli obiettivi» · «apri il telefono»✗ · scorre↑","tab":false,"voci":0}
-2422.3673 F 83
-2422.4506 F 83
-2422.5172 F 48
-2422.6705 F 52
-2422.7513 F 81
-2422.8507 F 99
-2422.9509 F 84
-2423.2172 F 65
-2423.3007 F 61
-2423.3507 F 50
-2423.4510 F 46
-2423.5172 F 49
-2423.6506 F 60
-2423.9526 F 202
-2423.9525 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezSupabase n1 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
-2424.0346 F 82
-2424.2044 F 143
-2424.3054 F 101
-2424.4858 F 180
-2424.5339 F 48
-2424.5339 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezSupabase n1 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,0
-2424.7451 F 211
+2491.3896 G fascia -1 riceve? accesa true spenta false rett (359.8500000000001, 119.16666666666666, 38.0, 105.18465914023201) dito (270.3333333333333, 828.0) dentro false foglio false stato 0
+2491.3898 G fascia 1 riceve? accesa false spenta false rett (0.0, 0.0, 0.0, 0.0) dito (270.3333333333333, 828.0) dentro false foglio false stato 0
+2491.3711 T giu 270.3 828.0 arrivato 2491.3903
+2491.4917 F 56
+2491.5522 F 61
+2491.7173 F 133
+2491.8677 F 83
+2491.8711 T su 195.3 543.3 arrivato 2491.8971
+2491.8971 M 14
+2491.9841 F 83
+2492.0340 F 50
+2492.1172 F 83
+2492.2173 F 83
+2492.3340 F 97
+2492.4009 F 67
+2492.4839 F 83
+2492.5345 F 51
+2492.6172 F 83
+2492.7006 F 64
+2492.7840 F 64
+2492.8870 F 70
+2492.9358 F 49
+2492.9841 F 48
+2493.1006 F 66
+2493.2523 G fascia -1 riceve? accesa true spenta false rett (359.8500000000001, 119.16666666666666, 38.0, 105.18465914023201) dito (3.0, 558.3333333333333) dentro false foglio false stato 0
+2493.2524 G fascia 1 riceve? accesa false spenta false rett (0.0, 0.0, 0.0, 0.0) dito (3.0, 558.3333333333333) dentro false foglio false stato 0
+2493.1769 T giu 3.0 558.3 arrivato 2493.2532
+2493.2601 F 108
+2493.2600 S lib1 dita1 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba1000 bo0.00 al01 as1.00 sez- n0 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,0
+2493.4176 F 65
+2493.4269 T su 154.7 565.0 arrivato 2493.4372
+2493.4373 M 8
+2493.4506 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba1000 bo0.00 al01 as1.00 sez- n0 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,0
+2493.6340 F 50
+2493.7173 F 64
+2493.8673 F 65
+2494.1673 F 82
+2495.2005 F 115
+2495.4673 F 48
+2495.5840 F 49
