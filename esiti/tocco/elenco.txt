@@ -1,7 +1,6 @@
-total 18928
-drwxr-xr-x  45 runner  wheel    1440 Jan  1 11:56 .
-drwxrwxrwt  19 root    wheel     608 Jan  1 11:51 ..
--rw-r--r--   1 runner  wheel       3 Jan  1 11:55 bloccato.txt
+total 29216
+drwxr-xr-x  71 runner  wheel    2272 Jan  1 11:57 .
+drwxrwxrwt  20 root    wheel     640 Jan  1 11:56 ..
 -rw-r--r--   1 runner  wheel   27257 Jan  1 11:55 controllo-blocchi.txt
 -rw-r--r--   1 runner  wheel  189457 Jan  1 11:53 foto-inizio.jpg
 -rw-r--r--   1 runner  wheel  262113 Jan  1 11:53 foto-tocca-impostazioni-1.jpg
@@ -39,8 +38,35 @@ drwxrwxrwt  19 root    wheel     608 Jan  1 11:51 ..
 -rw-r--r--   1 runner  wheel  189953 Jan  1 11:56 foto-tocca-meteo-1.jpg
 -rw-r--r--   1 runner  wheel  190668 Jan  1 11:56 foto-tocca-meteo-10.jpg
 -rw-r--r--   1 runner  wheel  190749 Jan  1 11:56 foto-tocca-meteo-11.jpg
+-rw-r--r--   1 runner  wheel  190686 Jan  1 11:56 foto-tocca-meteo-12.jpg
+-rw-r--r--   1 runner  wheel  190029 Jan  1 11:56 foto-tocca-meteo-13.jpg
+-rw-r--r--   1 runner  wheel  189969 Jan  1 11:56 foto-tocca-meteo-14.jpg
+-rw-r--r--   1 runner  wheel  189960 Jan  1 11:56 foto-tocca-meteo-15.jpg
+-rw-r--r--   1 runner  wheel  190031 Jan  1 11:56 foto-tocca-meteo-16.jpg
+-rw-r--r--   1 runner  wheel  189996 Jan  1 11:56 foto-tocca-meteo-17.jpg
+-rw-r--r--   1 runner  wheel  190040 Jan  1 11:56 foto-tocca-meteo-18.jpg
+-rw-r--r--   1 runner  wheel  189989 Jan  1 11:56 foto-tocca-meteo-19.jpg
+-rw-r--r--   1 runner  wheel  189974 Jan  1 11:56 foto-tocca-meteo-20.jpg
+-rw-r--r--   1 runner  wheel  190030 Jan  1 11:56 foto-tocca-meteo-21.jpg
+-rw-r--r--   1 runner  wheel  190025 Jan  1 11:56 foto-tocca-meteo-22.jpg
+-rw-r--r--   1 runner  wheel  190002 Jan  1 11:56 foto-tocca-meteo-23.jpg
+-rw-r--r--   1 runner  wheel  189971 Jan  1 11:57 foto-tocca-meteo-24.jpg
+-rw-r--r--   1 runner  wheel  190014 Jan  1 11:57 foto-tocca-meteo-25.jpg
+-rw-r--r--   1 runner  wheel  190036 Jan  1 11:57 foto-tocca-meteo-26.jpg
+-rw-r--r--   1 runner  wheel  189938 Jan  1 11:57 foto-tocca-meteo-27.jpg
+-rw-r--r--   1 runner  wheel  189960 Jan  1 11:57 foto-tocca-meteo-28.jpg
+-rw-r--r--   1 runner  wheel  189983 Jan  1 11:57 foto-tocca-meteo-29.jpg
+-rw-r--r--   1 runner  wheel  189967 Jan  1 11:57 foto-tocca-meteo-30.jpg
+-rw-r--r--   1 runner  wheel  190011 Jan  1 11:57 foto-tocca-meteo-31.jpg
+-rw-r--r--   1 runner  wheel  189946 Jan  1 11:57 foto-tocca-meteo-32.jpg
+-rw-r--r--   1 runner  wheel  190052 Jan  1 11:57 foto-tocca-meteo-33.jpg
+-rw-r--r--   1 runner  wheel  189993 Jan  1 11:57 foto-tocca-meteo-34.jpg
+-rw-r--r--   1 runner  wheel  190028 Jan  1 11:57 foto-tocca-meteo-35.jpg
+-rw-r--r--   1 runner  wheel  189955 Jan  1 11:57 foto-tocca-meteo-36.jpg
+-rw-r--r--   1 runner  wheel  189977 Jan  1 11:57 foto-tocca-meteo-37.jpg
 -rw-r--r--   1 runner  wheel  190717 Jan  1 11:56 foto-tocca-meteo-9.jpg
 -rw-r--r--   1 runner  wheel  159782 Jan  1 11:56 foto-tocca-meteo.jpg
+-rw-r--r--   1 runner  wheel  197400 Jan  1 11:57 foto-tocca-spesa.jpg
 -rw-r--r--   1 runner  wheel      18 Jan  1 11:52 prove.txt
 -rw-r--r--   1 runner  wheel     619 Jan  1 11:53 robot.log
--rw-r--r--   1 runner  wheel  324374 Jan  1 11:56 spia.log
+-rw-r--r--   1 runner  wheel  366967 Jan  1 11:57 spia.log
