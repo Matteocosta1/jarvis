@@ -45,3 +45,8 @@
 537.1311 E {"attesa":0.080000000000000002,"blocco":0.12,"chiusa":false,"davanti":"Diario","dinuovo":true,"frasi":"apri il diario · apri il sonno","modo":"due","ok":false,"prova":"raffica","voluta":"Sonno"}
 544.6287 E {"attesa":0.080000000000000002,"blocco":0.12,"chiusa":false,"davanti":"Vitals","dinuovo":true,"frasi":"apri i vitals · apri i vitals · apri i vitals","modo":"tre","ok":false,"prova":"raffica","voluta":"Vitals"}
 548.7755 E {"attesa":0.080000000000000002,"blocco":0.12,"chiusa":true,"davanti":"Ricordi","dinuovo":true,"frasi":"apri i ricordi · chiudi","modo":"apri-chiudi","ok":false,"prova":"raffica","voluta":"-"}
+557.7258 E {"attesa":0.080000000000000002,"blocco":0.12,"chiusa":false,"davanti":"Workshop","dinuovo":true,"frasi":"chiudi · apri il workshop","modo":"chiudi-apri","ok":false,"prova":"raffica","voluta":"Workshop"}
+560.1467 I finita raffica in 211.3 s, fotogrammi 4968
+560.1473 I prova volo
+572.4382 E {"davanti":"Trainer","microfono":true,"ok":true,"prova":"volo-prima","sez":"Trainer"}
+581.4879 E {"davanti":"Scanner","microfono":true,"ok":true,"prova":"volo-prima","sez":"Scanner"}
