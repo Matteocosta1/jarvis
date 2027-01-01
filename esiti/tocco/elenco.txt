@@ -1,7 +1,8 @@
-total 23424
-drwxr-xr-x  58 runner  wheel    1856 Jan  1 12:07 .
+total 36776
+drwxr-xr-x  87 runner  wheel    2784 Jan  1 12:08 .
 drwxrwxrwt  17 root    wheel     544 Jan  1 12:02 ..
 -rw-r--r--   1 runner  wheel  189710 Jan  1 12:03 foto-inizio.jpg
+-rw-r--r--   1 runner  wheel  203112 Jan  1 12:08 foto-sordo-1.jpg
 -rw-r--r--   1 runner  wheel  266763 Jan  1 12:05 foto-tocca-cuore-10.jpg
 -rw-r--r--   1 runner  wheel  266508 Jan  1 12:05 foto-tocca-cuore-11.jpg
 -rw-r--r--   1 runner  wheel  266557 Jan  1 12:05 foto-tocca-cuore-12.jpg
@@ -26,6 +27,34 @@ drwxrwxrwt  17 root    wheel     544 Jan  1 12:02 ..
 -rw-r--r--   1 runner  wheel  243373 Jan  1 12:07 foto-tocca-cuore-42.jpg
 -rw-r--r--   1 runner  wheel  264825 Jan  1 12:05 foto-tocca-cuore-9.jpg
 -rw-r--r--   1 runner  wheel  266047 Jan  1 12:05 foto-tocca-cuore.jpg
+-rw-r--r--   1 runner  wheel  278117 Jan  1 12:07 foto-tocca-interprete-10.jpg
+-rw-r--r--   1 runner  wheel  277533 Jan  1 12:07 foto-tocca-interprete-11.jpg
+-rw-r--r--   1 runner  wheel  277092 Jan  1 12:07 foto-tocca-interprete-12.jpg
+-rw-r--r--   1 runner  wheel  277840 Jan  1 12:07 foto-tocca-interprete-13.jpg
+-rw-r--r--   1 runner  wheel  277841 Jan  1 12:07 foto-tocca-interprete-14.jpg
+-rw-r--r--   1 runner  wheel  276317 Jan  1 12:07 foto-tocca-interprete-15.jpg
+-rw-r--r--   1 runner  wheel  276431 Jan  1 12:07 foto-tocca-interprete-16.jpg
+-rw-r--r--   1 runner  wheel  276718 Jan  1 12:07 foto-tocca-interprete-17.jpg
+-rw-r--r--   1 runner  wheel  276145 Jan  1 12:07 foto-tocca-interprete-18.jpg
+-rw-r--r--   1 runner  wheel  276086 Jan  1 12:07 foto-tocca-interprete-19.jpg
+-rw-r--r--   1 runner  wheel  276018 Jan  1 12:08 foto-tocca-interprete-20.jpg
+-rw-r--r--   1 runner  wheel  276538 Jan  1 12:08 foto-tocca-interprete-21.jpg
+-rw-r--r--   1 runner  wheel  267326 Jan  1 12:08 foto-tocca-interprete-23.jpg
+-rw-r--r--   1 runner  wheel  199016 Jan  1 12:08 foto-tocca-interprete-26.jpg
+-rw-r--r--   1 runner  wheel  195745 Jan  1 12:08 foto-tocca-interprete-28.jpg
+-rw-r--r--   1 runner  wheel  195180 Jan  1 12:08 foto-tocca-interprete-29.jpg
+-rw-r--r--   1 runner  wheel  195305 Jan  1 12:08 foto-tocca-interprete-30.jpg
+-rw-r--r--   1 runner  wheel  195880 Jan  1 12:08 foto-tocca-interprete-31.jpg
+-rw-r--r--   1 runner  wheel  195783 Jan  1 12:08 foto-tocca-interprete-32.jpg
+-rw-r--r--   1 runner  wheel  195460 Jan  1 12:08 foto-tocca-interprete-33.jpg
+-rw-r--r--   1 runner  wheel  196131 Jan  1 12:08 foto-tocca-interprete-34.jpg
+-rw-r--r--   1 runner  wheel  194078 Jan  1 12:08 foto-tocca-interprete-35.jpg
+-rw-r--r--   1 runner  wheel  193963 Jan  1 12:08 foto-tocca-interprete-36.jpg
+-rw-r--r--   1 runner  wheel  195318 Jan  1 12:08 foto-tocca-interprete-40.jpg
+-rw-r--r--   1 runner  wheel  195506 Jan  1 12:08 foto-tocca-interprete-41.jpg
+-rw-r--r--   1 runner  wheel  195938 Jan  1 12:08 foto-tocca-interprete-42.jpg
+-rw-r--r--   1 runner  wheel  195352 Jan  1 12:08 foto-tocca-interprete-43.jpg
+-rw-r--r--   1 runner  wheel  195548 Jan  1 12:08 foto-tocca-interprete-44.jpg
 -rw-r--r--   1 runner  wheel  277834 Jan  1 12:07 foto-tocca-interprete-9.jpg
 -rw-r--r--   1 runner  wheel  277283 Jan  1 12:07 foto-tocca-interprete.jpg
 -rw-r--r--   1 runner  wheel  185635 Jan  1 12:03 foto-tocca-sonno-10.jpg
@@ -55,5 +84,5 @@ drwxrwxrwt  17 root    wheel     544 Jan  1 12:02 ..
 -rw-r--r--   1 runner  wheel  185279 Jan  1 12:03 foto-tocca-sonno-9.jpg
 -rw-r--r--   1 runner  wheel  184974 Jan  1 12:03 foto-tocca-sonno.jpg
 -rw-r--r--   1 runner  wheel      18 Jan  1 11:59 prove.txt
--rw-r--r--   1 runner  wheel     610 Jan  1 12:03 robot.log
--rw-r--r--   1 runner  wheel  121549 Jan  1 12:07 spia.log
+-rw-r--r--   1 runner  wheel     699 Jan  1 12:08 robot.log
+-rw-r--r--   1 runner  wheel  164237 Jan  1 12:08 spia.log
