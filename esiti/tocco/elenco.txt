@@ -1,4 +1,18 @@
-total 8
-drwxr-xr-x   3 runner  wheel   96 Jan  1 02:17 .
-drwxrwxrwt  17 root    wheel  544 Jan  1 02:22 ..
--rw-r--r--   1 runner  wheel    9 Jan  1 02:17 prove.txt
+total 3928
+drwxr-xr-x  17 runner  wheel     544 Jan  1 02:24 .
+drwxrwxrwt  17 root    wheel     544 Jan  1 02:22 ..
+-rw-r--r--   1 runner  wheel       3 Jan  1 02:24 bloccato.txt
+-rw-r--r--   1 runner  wheel   19421 Jan  1 02:24 censimento-ws-dopo-crea.json
+-rw-r--r--   1 runner  wheel   20307 Jan  1 02:24 censimento-ws-scritta.json
+-rw-r--r--   1 runner  wheel   19467 Jan  1 02:24 censimento-ws.json
+-rw-r--r--   1 runner  wheel    3147 Jan  1 02:24 controllo-blocchi.txt
+-rw-r--r--   1 runner  wheel  189692 Jan  1 02:24 foto-inizio.jpg
+-rw-r--r--   1 runner  wheel  245906 Jan  1 02:24 foto-ws-a1-elenco.jpg
+-rw-r--r--   1 runner  wheel  247376 Jan  1 02:24 foto-ws-a2-scritta.jpg
+-rw-r--r--   1 runner  wheel  254640 Jan  1 02:24 foto-ws-a3-dopo-crea.jpg
+-rw-r--r--   1 runner  wheel  280353 Jan  1 02:24 foto-ws-b-1-capisco.jpg
+-rw-r--r--   1 runner  wheel  282741 Jan  1 02:24 foto-ws-b-2-codice.jpg
+-rw-r--r--   1 runner  wheel  277033 Jan  1 02:24 foto-ws-b-3-prova.jpg
+-rw-r--r--   1 runner  wheel       9 Jan  1 02:17 prove.txt
+-rw-r--r--   1 runner  wheel     610 Jan  1 02:24 robot.log
+-rw-r--r--   1 runner  wheel   86473 Jan  1 02:24 spia.log

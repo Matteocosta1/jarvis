@@ -1,0 +1,9 @@
+448.226 neutro XCUIApplicationProcess waitForQuiescenceIncludingAnimationsIdle:isPreEvent: v24@0:8B16B20
+448.243 neutro XCUIApplicationProcess waitForQuiescenceIncludingAnimationsIdle:usingActivity:isPreEvent: v28@0:8B16B20B24
+448.248 neutro XCUIApplication _waitForQuiescence v16@0:8
+448.255 neutro XCUIApplication _waitForQuiescenceAsPreEvent: v20@0:8B16
+448.412 neutro XCAXClient_iOS waitForQuiescenceOnAllForegroundApplicationsAsPreEvent: v20@0:8B16
+448.416 neutralizzati 5
+448.466 lancio l'app
+452.328 app lanciata
+460.872 avviso «“Jarvis” Would Like to Send You Notifications» → Allow in 264,506
