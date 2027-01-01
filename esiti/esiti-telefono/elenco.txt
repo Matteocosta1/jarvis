@@ -1,6 +1,6 @@
 total 49840
 drwxr-xr-x  141 runner  wheel     4512 Jan  1 03:00 .
-drwxrwxrwt   24 root    wheel      768 Jan  1 03:00 ..
+drwxrwxrwt   25 root    wheel      800 Jan  1 03:04 ..
 -rw-r--r--    1 runner  wheel     9210 Jan  1 02:46 censimento-reattorino.json
 -rw-r--r--    1 runner  wheel    11628 Jan  1 02:57 censimento-tendina.json
 -rw-r--r--    1 runner  wheel    23199 Jan  1 02:48 censimento-ws-ancora.json
