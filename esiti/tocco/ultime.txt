@@ -1,25 +1,3 @@
-1833.4838 F 67
-1833.5359 F 52
-1833.6474 F 69
-1833.6913 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezEmail n1 navnormale bor0.00 P2.00 riv0.00 ks0 si0 fa104,0
-1833.8203 F 70
-1833.8673 F 47
-1833.9943 F 86
-1834.0619 F 68
-1834.2606 F 110
-1834.2606 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n1 navnormale bor0.00 P2.00 riv0.00 ks0 si0 fa104,230
-1834.3838 F 123
-1834.3838 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezImpostazioni n2 navnormale bor0.00 P2.00 riv0.00 ks0 si0 fa104,230
-1834.6003 G fascia -1 riceve? accesa true spenta false rett (360.0, 119.16666666666666, 38.0, 104.93309132177578) dito (390.0, 302.6666564941406) dentro false foglio false stato 0
-1834.6005 G fascia 1 riceve? accesa false spenta false rett (0.0, 385.0, 64.0, 230.0) dito (390.0, 302.6666564941406) dentro false foglio false stato 0
-1834.5891 T giu 390.0 302.7 arrivato 1834.6018
-1834.6025 F 219
-1834.6640 F 47
-1834.6640 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezImpostazioni n2 navbordo bor-0.11 P2.00 riv0.00 ks0 si0 fa104,230
-1834.8391 T su 167.7 302.7 arrivato 1834.8903
-1834.8903 M 5
-1834.9091 F 245
-1834.9090 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezImpostazioni n2 navbordo bor-1.00 P2.00 riv0.00 ks0 si0 fa104,230
 1835.0506 F 142
 1835.0976 F 47
 1835.0976 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezImpostazioni n2 navbordo bor-1.00 P2.00 riv0.00 ks0 si0 fa104,0
@@ -38,3 +16,25 @@
 1835.7338 F 65
 1835.8839 F 83
 1836.0933 F 209
+1836.0933 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezImpostazioni n2 navbordo bor1.00 P2.00 riv0.00 ks0 si0 fa104,230
+1836.1341 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezImpostazioni n2 navnormale bor0.00 P2.00 riv0.00 ks0 si0 fa104,230
+1836.2672 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezImpostazioni n2 navnormale bor0.00 P2.00 riv0.00 ks0 si0 fa104,0
+1836.2873 G fascia -1 riceve? accesa true spenta false rett (360.0, 119.16666666666666, 38.0, 104.93309132177578) dito (248.0, 828.0) dentro false foglio false stato 0
+1836.2874 G fascia 1 riceve? accesa false spenta false rett (0.0, 0.0, 0.0, 0.0) dito (248.0, 828.0) dentro false foglio false stato 0
+1836.2813 T giu 248.0 828.0 arrivato 1836.2878
+1836.4506 F 48
+1836.5019 F 51
+1836.6185 F 45
+1836.7313 T su 155.7 324.3 arrivato 1836.7463
+1836.7463 M 18
+1836.7467 F 91
+1836.8005 F 54
+1836.8839 F 45
+1839.0750 F 91
+1839.1838 F 104
+1839.3943 F 159
+1839.3942 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 navnormale bor0.00 P2.00 riv0.00 ks0 si0 fa104,230
+1839.8416 E {"attiva":true,"casa":true,"chiudi":true,"davanti":"Impostazioni","fermo":326,"giro":33,"libero":true,"modo":"normale","ok":true,"prova":"scimmia","storia":"«apri la posta» · «apri le impostazioni» · bordo-dx · bordo-sx · dal-basso","tab":false,"voci":0}
+1839.8423 I finita scimmia-3 in 279.7 s, fotogrammi 72697
+1839.8427 I fine
+1840.5868 F 70

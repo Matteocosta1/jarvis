@@ -1,7 +1,8 @@
-total 102408
-drwxr-xr-x  259 runner  wheel     8288 Jan  1 12:28 .
-drwxrwxrwt   19 root    wheel      608 Jan  1 12:20 ..
+total 102416
+drwxr-xr-x  260 runner  wheel     8320 Jan  1 12:28 .
+drwxrwxrwt   20 root    wheel      640 Jan  1 12:29 ..
 -rw-r--r--    1 runner  wheel    28108 Jan  1 12:19 controllo-blocchi.txt
+-rw-r--r--    1 runner  wheel        4 Jan  1 12:28 fine.txt
 -rw-r--r--    1 runner  wheel   189710 Jan  1 12:03 foto-inizio.jpg
 -rw-r--r--    1 runner  wheel   192394 Jan  1 12:26 foto-scimmia-3-13.jpg
 -rw-r--r--    1 runner  wheel   203112 Jan  1 12:08 foto-sordo-1.jpg
@@ -256,5 +257,5 @@ drwxrwxrwt   19 root    wheel      608 Jan  1 12:20 ..
 -rw-r--r--    1 runner  wheel   192253 Jan  1 12:11 foto-tocca-wiretap-9.jpg
 -rw-r--r--    1 runner  wheel   192211 Jan  1 12:10 foto-tocca-wiretap.jpg
 -rw-r--r--    1 runner  wheel       18 Jan  1 11:59 prove.txt
--rw-r--r--    1 runner  wheel      926 Jan  1 12:26 robot.log
--rw-r--r--    1 runner  wheel  1027969 Jan  1 12:28 spia.log
+-rw-r--r--    1 runner  wheel      981 Jan  1 12:28 robot.log
+-rw-r--r--    1 runner  wheel  1029747 Jan  1 12:28 spia.log
