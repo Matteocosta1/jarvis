@@ -1,40 +1,40 @@
-1700.2339 F 49
-1700.3507 F 98
-1700.4006 F 50
-1700.7673 F 100
-1700.9005 F 133
-1701.0068 G fascia -1 riceve? accesa true spenta false rett (359.8500000000001, 119.16666666666666, 38.0, 105.18465914023201) dito (64.33333333333333, 323.66666666666663) dentro false foglio false stato 0
-1701.0069 G fascia 1 riceve? accesa false spenta false rett (0.0, 0.0, 0.0, 0.0) dito (64.33333333333333, 323.66666666666663) dentro false foglio false stato 0
-1700.9867 T giu 64.3 323.7 arrivato 1701.0080
-1701.0533 T su 64.3 323.7 arrivato 1701.0681
-1701.0682 M 0
-1701.1005 F 50
-1701.2507 F 50
-1701.3006 F 50
-1701.7340 F 50
-1702.1339 F 94
-1702.2672 F 133
-1702.3414 E {"arrivato":true,"chieste":0,"davanti":"Spesa","detti":0,"dove":"45,304 38×38","fermo":50,"foglio":"","fuori":false,"nuove":0,"ok":false,"prova":"tocca","rumori":0,"sez":"spesa","tasto":"Briefing","tipo":9,"tolte":0}
-1702.3506 F 49
-1702.4506 F 82
-1702.8441 F 125
-1702.9672 F 117
-1703.0894 G fascia -1 riceve? accesa true spenta false rett (359.8500000000001, 119.16666666666666, 38.0, 105.18465914023201) dito (231.33333333333331, 328.0) dentro false foglio false stato 0
-1703.0897 G fascia 1 riceve? accesa false spenta false rett (0.0, 0.0, 0.0, 0.0) dito (231.33333333333331, 328.0) dentro false foglio false stato 0
-1703.0633 T giu 231.3 328.0 arrivato 1703.0922
-1703.1008 F 49
-1703.1300 T su 231.3 328.0 arrivato 1703.1514
-1703.1515 M 0
-1703.3174 F 83
-1703.4674 F 48
-1703.6340 F 47
-1703.7339 F 49
-1703.9174 F 67
-1704.0008 F 61
-1704.2339 F 103
-1704.3674 F 133
-1704.5021 E {"arrivato":true,"chieste":0,"davanti":"Spesa","detti":0,"dove":"212,309 38×38","fermo":82,"foglio":"","fuori":false,"nuove":0,"ok":false,"prova":"tocca","rumori":0,"sez":"spesa","tasto":"Occhi","tipo":9,"tolte":0}
-1704.5173 F 115
-1704.6172 F 82
-1704.7006 F 65
-1704.7672 F 49
+1779.9505 F 132
+1780.0839 F 133
+1780.1475 E {"arrivato":true,"chieste":0,"davanti":"Costi","detti":0,"dove":"64,295 38×38","fermo":66,"foglio":"","fuori":false,"nuove":0,"ok":false,"prova":"tocca","rumori":0,"sez":"costi","tasto":"Meteo","tipo":9,"tolte":0}
+1780.2672 F 98
+1780.3339 F 48
+1780.5339 F 66
+1780.6673 F 106
+1780.8005 F 133
+1780.8675 G fascia -1 riceve? accesa true spenta false rett (359.8500000000001, 119.16666666666666, 38.0, 105.18465914023201) dito (106.66666666666666, 309.3333333333333) dentro false foglio false stato 0
+1780.8676 G fascia 1 riceve? accesa false spenta false rett (0.0, 0.0, 0.0, 0.0) dito (106.66666666666666, 309.3333333333333) dentro false foglio false stato 0
+1780.8521 T giu 106.7 309.3 arrivato 1780.8688
+1780.8841 F 50
+1780.9187 T su 106.7 309.3 arrivato 1780.9445
+1780.9445 M 0
+1780.9674 F 50
+1781.1173 F 48
+1781.3007 F 50
+1781.4008 F 46
+1781.5672 F 66
+1782.1016 F 201
+1782.1636 E {"arrivato":true,"chieste":0,"davanti":"Costi","detti":0,"dove":"87,290 38×38","fermo":66,"foglio":"","fuori":false,"nuove":0,"ok":false,"prova":"tocca","rumori":0,"sez":"costi","tasto":"Email","tipo":9,"tolte":0}
+1782.2506 F 66
+1782.7692 F 219
+1782.8675 F 66
+1782.9165 G fascia -1 riceve? accesa true spenta false rett (359.8500000000001, 119.16666666666666, 38.0, 105.18465914023201) dito (133.0, 309.0) dentro false foglio false stato 0
+1782.9166 G fascia 1 riceve? accesa false spenta false rett (0.0, 0.0, 0.0, 0.0) dito (133.0, 309.0) dentro false foglio false stato 0
+1782.8950 T giu 133.0 309.0 arrivato 1782.9178
+1782.9616 T su 133.0 309.0 arrivato 1782.9681
+1782.9681 M 0
+1783.1006 F 66
+1783.1673 F 50
+1783.2840 F 56
+1783.4840 F 67
+1783.6839 F 66
+1783.9340 F 49
+1784.1172 F 161
+1784.2339 F 98
+1784.3042 E {"arrivato":true,"chieste":0,"davanti":"Costi","detti":0,"dove":"114,290 38×38","fermo":66,"foglio":"","fuori":false,"nuove":0,"ok":false,"prova":"tocca","rumori":0,"sez":"costi","tasto":"Messaggi","tipo":9,"tolte":0}
+1784.3172 F 49
+1784.4506 F 100
