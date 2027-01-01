@@ -1,40 +1,40 @@
-1338.4901 E {"ok":true,"poi-max":223,"poi-su":234,"poi-tot":990,"prima-max":2774,"prima-su":2893,"prima-tot":4119,"prova":"apertura","sez":"lidar"}
-1340.1842 F 49
-1340.3013 F 50
-1340.3673 F 50
-1340.5266 I finita aperture in 320.4 s, fotogrammi 8842
-1340.5273 I prova incroci
-1340.5834 F 116
-1340.5834 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
-1340.7006 F 66
-1340.7505 F 50
-1340.8339 F 83
-1340.9341 F 72
-1341.3041 F 53
-1342.4857 F 586
-1342.4857 B 311 SwiftUI`$s7SwiftUI14UndoManagerKey33_4E20D03623A4C946F20770AFFC4EBEB5LLVAA011EnvironmentE0A2aEP12_valuesEqualySb5ValueQz_AItFZTW < SwiftUICore`$s7SwiftUI22EnvironmentPropertyKeyV11valuesEqualySb5ValueQz_AFtFZ < SwiftUICore`$s7SwiftUI12PropertyListVy5ValueQzxmcAA0C3KeyRzluisTf4gnn_n < SwiftUICore`$s7SwiftUI17EnvironmentValuesV4_set33_0CBA6217BE011883F496E97230B6CF8FLL_3fory5ValueQz_xmtAA0C3KeyRzlF < SwiftUICore`$s7SwiftUI17EnvironmentValuesVy5ValueQzxmcAA0C3KeyRzluis < SwiftUI`$s7SwiftUI14_UIHostingViewC24baseDidUpdateEnvironmentyyAA0H6ValuesVzF < UIKitCore`__swift_closure_destructor.55 < SwiftUI`$s7SwiftUI14_UIHostingViewC17updateEnvironmentyyF < SwiftUICore`$s7SwiftUI25ViewGraphRootValueUpdaterPAAE06updateD0yyFyyXEfU_ < SwiftUICore`$s7SwiftUI25ViewGraphRootValueUpdaterPAAE06updateD0yyF < SwiftUICore`$s7SwiftUI25ViewGraphRootValueUpdaterPAAE07_updatecD04bodyqd__Sgqd__AA0cD0CXE_tlF < SwiftUICore`$s7SwiftUI25ViewGraphRootValueUpdaterPAAE13_sizeThatFitsySo6CGSizeVAA08ProposedC4SizeVF < SwiftUI`$s7SwiftUI20PlatformListViewBasePAASo6UIViewCRbzrlE16hostSizeThatFits5widthSo6CGSizeV12CoreGraphics7CGFloatV_tF < SwiftUI`$s7SwiftUI20PlatformListViewBasePAASo020UICollectionReusableE0CRbzrlE29hostPreferredLayoutAttributes7fitting6insetsSo0gekL0CAJ_AA10EdgeInsetsVtF < SwiftUI`$s7SwiftUI26ListCollectionViewCellBaseC32preferredLayoutAttributesFittingySo012UICollectioneiJ0CAFF < SwiftUI`$s7SwiftUI26ListCollectionViewCellBaseC32preferredLayoutAttributesFittingySo012UICollectioneiJ0CAFFTo < UIKitCore`-[UICollectionReusableView _preferredLayoutAttributesFittingAttributes:isAnimatingExistingView:] < UIKitCore`-[UICollectionViewListCell _preferredLayoutAttributesFittingAttributes:isAnimatingExistingView:] < UIKitCore`-[UICollectionView _checkForPreferredAttributesInView:originalAttributes:] < UIKitCore`+[UIView(Animation) performWithoutAnimation:] < UIKitCore`-[UICollectionView _createPreparedCellForItemAtIndexPath:withLayoutAttributes:applyAttributes:isFocused:notify:] < UIKitCore`-[UICollectionView _createVisibleViewsForSingleCategoryAttributes:limitCreation:fadeForBoundsChange:] < UIKitCore`-[UICollectionView _createVisibleViewsForAttributes:fadeForBoundsChange:notifyLayoutForVisibleCellsPass:] < UIKitCore`-[UICollectionView _updateVisibleCellsNow:] < UIKitCore`-[UICollectionView layoutSubviews] < SwiftUI`$s7SwiftUI30UpdateCoalescingCollectionViewC14layoutSubviewsyyF < SwiftUI`$s7SwiftUI30UpdateCoalescingCollectionViewC14layoutSubviewsyyFTo < UIKitCore`block_destroy_helper < UIKitCore`block_destroy_helper < UIKitCore`-[UIView(CALayerDelegate) layoutSublayersOfLayer:] < QuartzCore`-[CALayer layoutSublayers] < QuartzCore`_ZN2CA5Layer15perform_update_EPS0_P7CALayerjNS_17LayerUpdateReasonEPNS_11TransactionE < QuartzCore`_ZN2CA5Layer17update_if_needed_EPNS_11TransactionENS_17LayerUpdateReasonE < QuartzCore`_ZN2CA5Layer28layout_and_display_if_neededEPNS_11TransactionE < QuartzCore`_ZN2CA7Context18commit_transactionEPNS_11TransactionEdPd < QuartzCore`_ZN2CA11Transaction6commitEv < QuartzCore`_ZN2CA11Transaction5flushEv < QuartzCore`_ZN2CA11Transaction25flush_as_runloop_observerEb < UIKitCore`_UIApplicationFlushCATransaction < UIKitCore`__setupUpdateSequence_block_invoke_2 < UIKitCore`_UIUpdateSequenceRunNext < UIKitCore`schedulerStepScheduledMainSectionContinue < UpdateCycle`_ZN2UC10DriverCore18continueProcessingEv < CoreFoundation`__CFRUNLOOP_IS_CALLING_OUT_TO_A_SOURCE0_PERFORM_FUNCTION__ < CoreFoundation`__CFRunLoopDoSource0 < CoreFoundation`__CFRunLoopDoSources0 < CoreFoundation`__CFRunLoopRun < CoreFoundation`_CFRunLoopRunSpecificWithOptions < GraphicsServices`GSEventRunModal < UIKitCore`UIApplicationMain < SwiftUI`$s7SwiftUI17KitRendererCommon33_ACC2C5639A7D76F611E170E831FCA491LLys5NeverOyXlXpFAESpySpys4Int8VGSgGXEfU_ < SwiftUI`$s7SwiftUI6runAppys5NeverOxAA0D0RzlF < SwiftUI`$s7SwiftUI3AppPAAE4mainyyFZ < Untitled Project.debug.dylib`$s16Untitled_Project9JarvisAppV5$mainyyFZ < Untitled Project.debug.dylib`__debug_main_executable_dylib_entry_point < dyld`dyld-internal < 0x102b99e80
-1342.4857 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezSpesa n1 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
-1342.5505 F 65
-1342.6173 F 67
-1342.7308 F 114
-1342.8172 F 50
-1343.0180 F 201
-1343.0674 F 49
-1343.0674 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezSpesa n1 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,0
-1343.1339 F 66
-1343.2341 F 74
-1343.2655 E {"attesa":"app","attiva":true,"chi":"app","con":"-","davanti":"Spesa","fermo":585,"frase":"Jarvis, apri la spesa","ok":true,"prova":"incrocio","resta":"Spesa","si":"","stato":""}
-1343.4839 F 250
-1343.4839 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
-1343.6507 F 167
-1343.7840 F 100
-1343.8674 F 58
-1344.2506 F 115
-1344.6563 F 89
-1344.6563 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezMeteo n1 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
-1344.8673 F 49
-1344.9673 F 48
-1345.0339 F 50
-1345.1005 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezMeteo n1 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,0
-1345.2547 F 53
-1345.3842 F 49
+1404.5339 F 100
+1404.6340 F 79
+1404.7006 F 67
+1404.7005 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezEmail n1 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,0
+1404.7674 F 67
+1404.8943 F 127
+1404.9839 F 90
+1405.2505 F 45
+1405.8839 F 45
+1406.2672 F 46
+1406.6340 F 66
+1406.8728 F 89
+1407.0172 F 64
+1407.1009 F 60
+1407.2006 F 73
+1407.2840 F 66
+1407.3673 F 67
+1407.4505 F 66
+1407.5345 F 66
+1407.6173 F 56
+1407.7005 F 57
+1407.7265 E {"attesa":"app","attiva":true,"chi":"app","con":"email","davanti":"Email","fermo":88,"frase":"apri la posta in arrivo","ok":true,"prova":"incrocio","resta":"Email","si":"","stato":"Sezione Email. cartella Arrivo, ultime 72 ore · 8 mail a schermo (dall'alto) · 1. lui@prova.it – «Oggetto di prova 1» – oggi 08:10 – NON LETTA · 2. lui@prova.it"}
+1407.8006 F 100
+1407.8005 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
+1407.9007 F 67
+1407.9840 F 65
+1408.0672 F 67
+1408.1339 F 50
+1408.3507 F 67
+1408.4507 F 67
+1408.5007 F 50
+1408.6006 F 50
+1409.0864 F 132
+1409.0863 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezEmail n1 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
+1409.1840 F 50
+1409.3533 F 68
+1409.5005 F 50
+1409.5506 F 50
+1409.5506 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezEmail n1 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,0
+1409.6506 F 83
