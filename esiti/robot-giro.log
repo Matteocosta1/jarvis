@@ -1,0 +1,99 @@
+Command line invocation:
+    /Applications/Xcode_26.3.app/Contents/Developer/usr/bin/xcodebuild test-without-building -project robot/Dito.xcodeproj -scheme Dito -destination id=0EC76033-7C89-4287-9CDC-A74BB0974567 -derivedDataPath ddRobot
+
+--- xcodebuild: WARNING: Using the first of multiple matching destinations:
+{ platform:iOS Simulator, arch:arm64, id:0EC76033-7C89-4287-9CDC-A74BB0974567, OS:18.6, name:Tocco }
+{ platform:iOS Simulator, arch:x86_64, id:0EC76033-7C89-4287-9CDC-A74BB0974567, OS:18.6, name:Tocco }
+2027-01-01 15:19:36.666258+0000 Dito-Runner[6293:22611] [Default] Running tests...
+    t =      nans Interface orientation changed to Portrait
+Test Suite 'All tests' started at 2027-01-01 15:19:43.715.
+Test Suite 'Dito.xctest' started at 2027-01-01 15:19:43.717.
+Test Suite 'DitoRobot' started at 2027-01-01 15:19:43.717.
+Test Case '-[DitoRobot testRobot]' started.
+    t =     0.00s Start Test at 2027-01-01 15:19:43.718
+    t =     0.56s Set Up
+    t =     0.77s Open it.discosizer.jarvis
+    t =     0.77s     Launch it.discosizer.jarvis
+    t =     1.71s         Setting up automation session
+    t =    10.49s Waiting 1.5s for Alert (First Match) to exist
+    t =    11.55s     Checking `Expect predicate `existsNoRetry == 1` for object Alert (First Match)`
+    t =    11.55s         Checking existence of `Alert (First Match)`
+    t =    11.73s Find the Alert (First Match)
+    t =    13.20s Waiting 0.8s for Alert (First Match) to exist
+    t =    14.01s     Checking existence of `Alert (First Match)`
+    t =    14.13s Collecting debug information to assist test failure triage
+    t =    14.14s     Requesting snapshot of accessibility hierarchy for app with pid 1639
+    t =   111.70s Waiting 1.5s for Alert (First Match) to exist
+    t =   112.93s     Checking `Expect predicate `existsNoRetry == 1` for object Alert (First Match)`
+    t =   112.93s         Checking existence of `Alert (First Match)`
+    t =   113.68s         Capturing element debug description
+    t =   113.71s     Checking existence of `Alert (First Match)`
+    t =   114.10s Collecting debug information to assist test failure triage
+    t =   114.10s     Requesting snapshot of accessibility hierarchy for app with pid 1639
+    t =   225.47s Waiting 1.5s for Alert (First Match) to exist
+    t =   226.64s     Checking `Expect predicate `existsNoRetry == 1` for object Alert (First Match)`
+    t =   226.65s         Checking existence of `Alert (First Match)`
+    t =   227.38s         Capturing element debug description
+    t =   227.39s     Checking existence of `Alert (First Match)`
+    t =   227.56s Collecting debug information to assist test failure triage
+    t =   227.56s     Requesting snapshot of accessibility hierarchy for app with pid 1639
+    t =   230.38s Waiting 1.5s for Alert (First Match) to exist
+    t =   231.51s     Checking `Expect predicate `existsNoRetry == 1` for object Alert (First Match)`
+    t =   231.63s         Checking existence of `Alert (First Match)`
+    t =   232.50s         Capturing element debug description
+    t =   232.52s     Checking existence of `Alert (First Match)`
+    t =   232.63s Find the Alert (First Match)
+    t =   233.97s Waiting 0.8s for Alert (First Match) to exist
+    t =   234.82s     Checking existence of `Alert (First Match)`
+    t =   235.10s Collecting debug information to assist test failure triage
+    t =   235.10s     Requesting snapshot of accessibility hierarchy for app with pid 1639
+    t =   238.28s Waiting 1.5s for Alert (First Match) to exist
+    t =   239.35s     Checking `Expect predicate `existsNoRetry == 1` for object Alert (First Match)`
+    t =   239.35s         Checking existence of `Alert (First Match)`
+    t =   239.56s         Capturing element debug description
+    t =   239.80s     Checking existence of `Alert (First Match)`
+    t =   239.91s Collecting debug information to assist test failure triage
+    t =   239.91s     Requesting snapshot of accessibility hierarchy for app with pid 1639
+    t =   242.36s Waiting 1.5s for Alert (First Match) to exist
+    t =   243.47s     Checking `Expect predicate `existsNoRetry == 1` for object Alert (First Match)`
+    t =   243.47s         Checking existence of `Alert (First Match)`
+    t =   243.75s         Capturing element debug description
+    t =   243.89s     Checking existence of `Alert (First Match)`
+    t =   244.14s Collecting debug information to assist test failure triage
+    t =   244.14s     Requesting snapshot of accessibility hierarchy for app with pid 1639
+    t =   247.38s Waiting 1.5s for Alert (First Match) to exist
+    t =   248.45s     Checking `Expect predicate `existsNoRetry == 1` for object Alert (First Match)`
+    t =   248.46s         Checking existence of `Alert (First Match)`
+    t =   248.59s         Capturing element debug description
+    t =   248.89s     Checking existence of `Alert (First Match)`
+    t =   249.05s Collecting debug information to assist test failure triage
+    t =   249.05s     Requesting snapshot of accessibility hierarchy for app with pid 1639
+    t =   251.25s Waiting 1.5s for Alert (First Match) to exist
+    t =   252.32s     Checking `Expect predicate `existsNoRetry == 1` for object Alert (First Match)`
+    t =   252.32s         Checking existence of `Alert (First Match)`
+    t =   252.37s Find the Alert (First Match)
+    t =   253.44s Waiting 0.8s for Alert (First Match) to exist
+    t =   254.25s     Checking existence of `Alert (First Match)`
+    t =   254.31s Find the Alert (First Match)
+    t =   255.33s Waiting 0.8s for Alert (First Match) to exist
+    t =   256.35s     Checking existence of `Alert (First Match)`
+    t =   256.80s Collecting debug information to assist test failure triage
+    t =   256.80s     Requesting snapshot of accessibility hierarchy for app with pid 1639
+    t =   308.42s Tear Down
+Test Case '-[DitoRobot testRobot]' passed (308.823 seconds).
+Test Suite 'DitoRobot' passed at 2027-01-01 15:24:52.542.
+	 Executed 1 test, with 0 failures (0 unexpected) in 308.823 (308.825) seconds
+Test Suite 'Dito.xctest' passed at 2027-01-01 15:24:52.543.
+	 Executed 1 test, with 0 failures (0 unexpected) in 308.823 (308.826) seconds
+Test Suite 'All tests' passed at 2027-01-01 15:24:52.543.
+	 Executed 1 test, with 0 failures (0 unexpected) in 308.823 (308.828) seconds
+2027-01-01 15:24:53.788 xcodebuild[5707:20984] [MT] IDETestOperationsObserverDebug: 324.556 elapsed -- Testing started completed.
+2027-01-01 15:24:53.789 xcodebuild[5707:20984] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2027-01-01 15:24:53.789 xcodebuild[5707:20984] [MT] IDETestOperationsObserverDebug: 324.556 sec, +324.556 sec -- end
+
+Test session results, code coverage, and logs:
+	/Users/runner/work/jarvis/jarvis/ddRobot/Logs/Test/Test-Dito-2027.01.01_15-19-24-+0000.xcresult
+
+** TEST EXECUTE SUCCEEDED **
+
+Testing started
