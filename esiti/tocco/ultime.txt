@@ -1,40 +1,40 @@
-542.9424 F 75
-543.0719 F 54
-543.1839 F 82
-543.2579 F 52
-543.3563 G fascia -1 riceve? accesa true spenta false rett (359.8500000000001, 119.16666666666666, 38.0, 105.18465914023201) dito (343.6666564941406, 81.0) dentro false foglio false stato 0
-543.3569 G fascia 1 riceve? accesa false spenta false rett (0.0, 0.0, 0.0, 0.0) dito (343.6666564941406, 81.0) dentro false foglio false stato 0
-543.2724 T giu 343.7 81.0 arrivato 543.3656
-543.3391 T su 343.7 81.0 arrivato 543.3684
-543.3685 M 0
-543.3691 P tick
-543.4356 F 178
-543.4942 F 59
-543.6228 F 105
-543.7732 F 121
-543.8840 F 111
-543.9509 F 67
-544.0029 F 52
-544.0963 E {"dove":"305,59 76×44","ferma-ms":178,"ok":true,"prova":"ws-tocco","tasto":"Torna al Workshop"}
-544.0971 E {"ferma-ms":178,"ok":true,"prova":"ws-corsa-progetto","volta":2}
-544.1506 F 148
-544.2073 F 57
-544.3103 F 103
-544.4568 F 147
-544.6339 F 177
-544.7505 F 117
-544.8839 F 133
-544.9883 F 66
-545.2008 F 183
-545.3279 G fascia -1 riceve? accesa true spenta false rett (359.8500000000001, 119.16666666666666, 38.0, 105.18465914023201) dito (120.66665649414062, 470.3333282470703) dentro false foglio false stato 0
-545.3281 G fascia 1 riceve? accesa false spenta false rett (0.0, 0.0, 0.0, 0.0) dito (120.66665649414062, 470.3333282470703) dentro false foglio false stato 0
-545.3090 T giu 120.7 470.3 arrivato 545.3311
-545.3756 T su 120.7 470.3 arrivato 545.3849
-545.3850 M 0
-545.3859 P tick
-545.5236 F 136
-545.6339 F 79
-545.7507 F 76
-545.9235 F 139
-546.0803 F 101
-546.1193 E {"dove":"82,461 77×18","ferma-ms":139,"ok":true,"prova":"ws-tocco","tasto":"Magazzino"}
+581.9250 G fascia 1 riceve? accesa false spenta false rett (0.0, 0.0, 0.0, 0.0) dito (120.66665649414062, 422.3333282470703) dentro false foglio false stato 0
+581.9092 T giu 120.7 422.3 arrivato 581.9260
+581.9758 T su 120.7 422.3 arrivato 581.9955
+581.9956 M 0
+581.9965 P tick
+582.1297 F 161
+582.2813 F 151
+582.3696 F 57
+582.4276 F 58
+582.4813 F 54
+582.5963 F 93
+582.6950 F 77
+582.7840 F 66
+582.8490 E {"dove":"82,413 77×18","ferma-ms":161,"ok":true,"prova":"ws-tocco","tasto":"Magazzino"}
+583.1509 F 58
+583.2711 F 46
+584.1452 F 59
+584.2112 F 66
+584.3788 F 51
+584.7026 F 66
+585.1684 F 56
+585.2239 F 55
+585.2767 F 53
+585.3294 F 53
+585.4246 F 56
+585.6415 F 189
+585.6415 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
+585.7339 F 92
+585.8672 F 117
+585.9178 F 51
+585.9675 F 50
+586.3591 F 109
+586.4694 F 110
+586.5777 F 108
+586.6838 F 106
+586.7912 F 107
+586.8283 E {"aperto":true,"come":"home","ferma-ms":189,"ok":true,"pagina-ms":1123,"pila-ms":223,"prova":"ws-chiude-tutto","voci":0}
+589.2857 E {"ok":true,"prova":"ws-corsa-chiusa"}
+589.2869 I finita workshop-corsa in 105.2 s, fotogrammi 2698
+589.2875 I fine

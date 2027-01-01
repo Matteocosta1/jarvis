@@ -1,10 +1,21 @@
-total 1232
-drwxr-xr-x   9 runner  wheel     288 Jan  1 00:30 .
-drwxrwxrwt  17 root    wheel     544 Jan  1 00:28 ..
+total 4640
+drwxr-xr-x  20 runner  wheel     640 Jan  1 00:31 .
+drwxrwxrwt  18 root    wheel     576 Jan  1 00:31 ..
 -rw-r--r--   1 runner  wheel   18825 Jan  1 00:29 censimento-ws-chiudi.json
--rw-r--r--   1 runner  wheel   18287 Jan  1 00:30 censimento-ws.json
+-rw-r--r--   1 runner  wheel   19344 Jan  1 00:30 censimento-ws.json
+-rw-r--r--   1 runner  wheel       4 Jan  1 00:31 fine.txt
 -rw-r--r--   1 runner  wheel  189688 Jan  1 00:29 foto-inizio.jpg
 -rw-r--r--   1 runner  wheel  246368 Jan  1 00:29 foto-ws-a1-elenco.jpg
+-rw-r--r--   1 runner  wheel  239560 Jan  1 00:30 foto-ws-corsa-fine.jpg
+-rw-r--r--   1 runner  wheel  111902 Jan  1 00:30 foto-ws-tutto-home-0.jpg
+-rw-r--r--   1 runner  wheel  189838 Jan  1 00:30 foto-ws-tutto-home-1.jpg
+-rw-r--r--   1 runner  wheel  189838 Jan  1 00:30 foto-ws-tutto-home-2.jpg
+-rw-r--r--   1 runner  wheel  111911 Jan  1 00:30 foto-ws-tutto-tasto-0.jpg
+-rw-r--r--   1 runner  wheel  189838 Jan  1 00:30 foto-ws-tutto-tasto-1.jpg
+-rw-r--r--   1 runner  wheel  189838 Jan  1 00:30 foto-ws-tutto-tasto-2.jpg
+-rw-r--r--   1 runner  wheel  111911 Jan  1 00:30 foto-ws-tutto-voce-0.jpg
+-rw-r--r--   1 runner  wheel  189838 Jan  1 00:30 foto-ws-tutto-voce-1.jpg
+-rw-r--r--   1 runner  wheel  189838 Jan  1 00:30 foto-ws-tutto-voce-2.jpg
 -rw-r--r--   1 runner  wheel      15 Jan  1 00:22 prove.txt
--rw-r--r--   1 runner  wheel     610 Jan  1 00:29 robot.log
--rw-r--r--   1 runner  wheel   84884 Jan  1 00:30 spia.log
+-rw-r--r--   1 runner  wheel     660 Jan  1 00:31 robot.log
+-rw-r--r--   1 runner  wheel   96747 Jan  1 00:31 spia.log
