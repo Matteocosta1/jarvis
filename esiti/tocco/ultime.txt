@@ -1,40 +1,40 @@
-1768.5339 F 54
-1768.6840 F 50
-1769.1008 F 60
-1769.1839 F 59
-1769.4176 F 58
-1769.5182 F 45
-1769.6840 F 50
-1769.8847 F 67
-1769.9340 F 50
-1769.9839 F 50
-1770.1005 F 50
-1770.2057 E {"ascolta":true,"attesa":0.10000000000000001,"davanti":"Meteo","microfono":false,"modo":"sua","ok":true,"prova":"volo","sentinella":false,"sez":"Interprete","tornata":"Interprete"}
-1770.2690 F 168
-1770.2690 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
-1770.4506 F 92
-1770.5005 F 50
-1770.5505 F 50
-1770.6008 F 50
-1770.6507 F 50
-1770.7956 F 95
-1770.7956 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezInterprete n1 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
-1770.8703 F 75
-1771.0006 F 111
-1771.2315 F 231
-1771.2847 F 53
-1771.2847 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezInterprete n1 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,0
-1771.6120 F 311
-1771.7549 F 143
-1771.7548 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n1 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
-1771.9173 F 162
-1771.9172 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezMeteo n2 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
-1771.9845 F 67
-1772.0339 F 49
-1772.1352 F 80
-1772.2510 F 93
-1772.4006 F 116
-1772.4507 F 50
-1772.4506 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezMeteo n2 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,0
-1772.5616 F 111
-1772.6673 F 48
+1834.7672 F 117
+1834.7672 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
+1834.9341 F 100
+1835.1006 F 124
+1835.2342 F 86
+1835.3339 F 100
+1835.3841 F 50
+1835.4340 F 50
+1835.4840 F 50
+1835.5672 F 65
+1835.6173 F 50
+1835.6531 E {"attesa":0.10000000000000001,"davanti":"-","microfono":false,"modo":"dietro","ok":false,"prova":"volo","sentinella":false,"sez":"Profiler"}
+1835.7036 F 86
+1835.8676 F 164
+1835.8676 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezProfiler n1 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
+1836.0421 F 174
+1836.0420 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
+1836.1672 F 50
+1836.2674 F 100
+1836.3340 F 67
+1836.4486 F 115
+1836.5344 F 50
+1836.6507 F 50
+1836.7173 F 48
+1836.8674 F 45
+1837.1839 F 66
+1837.3339 F 49
+1837.6173 F 50
+1839.0148 E {"attesa":0.10000000000000001,"davanti":"-","microfono":false,"modo":"chiusa","ok":true,"prova":"volo","sentinella":false,"sez":"Profiler"}
+1839.1081 F 89
+1839.1081 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezProfiler n1 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
+1839.1681 F 60
+1839.2506 F 83
+1839.4405 F 190
+1839.4404 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezMeteo n2 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
+1839.5840 F 143
+1839.8033 F 219
+1839.8673 F 64
+1839.8672 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezMeteo n2 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,0
+1840.0007 F 133
