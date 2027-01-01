@@ -205,3 +205,17 @@
 1145.0458 E {"attesa":"cervello","attiva":true,"chi":"cervello","con":"vitals","davanti":"Vitals","fermo":154,"frase":"ultimi commit di JARVIS","ok":true,"prova":"incrocio","resta":"Vitals","si":"","stato":""}
 1149.8827 E {"attesa":"cervello","attiva":true,"chi":"cervello","con":"allenatore","davanti":"Trainer","fermo":68,"frase":"metti in pausa la musica","ok":true,"prova":"incrocio","resta":"Trainer","si":"","stato":""}
 1155.0874 E {"attesa":"app","attiva":true,"chi":"app","con":"profiler","davanti":"Meteo","fermo":324,"frase":"vai al meteo","ok":true,"prova":"incrocio","resta":"Meteo","si":"","stato":""}
+1160.2447 E {"attesa":"app","attiva":true,"chi":"app","con":"profiler","davanti":"Foto","fermo":372,"frase":"apri le foto","ok":true,"prova":"incrocio","resta":"Foto","si":"","stato":""}
+1165.0598 E {"attesa":"cervello","attiva":true,"chi":"cervello","con":"meteo","davanti":"Meteo","fermo":41,"frase":"apri la playlist allenamento","ok":true,"prova":"incrocio","resta":"Meteo","si":"","stato":""}
+1169.9119 E {"attesa":"cervello","attiva":true,"chi":"cervello","con":"meteo","davanti":"Meteo","fermo":43,"frase":"guidami passo passo","ok":true,"prova":"incrocio","resta":"Meteo","si":"","stato":""}
+1172.2080 E {"attesa":"cervello","attiva":true,"chi":"cervello","con":"-","davanti":"-","fermo":86,"frase":"come vado vestito stasera","ok":true,"prova":"incrocio","resta":"-","si":"","stato":""}
+1174.2554 E {"attesa":"app","attiva":true,"chi":"app","con":"-","davanti":"Satellite","fermo":235,"frase":"come arrivo allo studio","ok":true,"prova":"incrocio","resta":"Satellite","si":"","stato":""}
+1179.0817 E {"attesa":"cervello","attiva":true,"chi":"cervello","con":"meteo","davanti":"Meteo","fermo":49,"frase":"rispondi alla mail di Marco","ok":true,"prova":"incrocio","resta":"Meteo","si":"","stato":""}
+1183.9414 E {"attesa":"cervello","attiva":true,"chi":"cervello","con":"meteo","davanti":"Meteo","fermo":47,"frase":"scrivile un messaggio d'auguri","ok":true,"prova":"incrocio","resta":"Meteo","si":"","stato":""}
+1189.7851 E {"attesa":"app","attiva":true,"chi":"app","con":"meteo","davanti":"Studio","fermo":635,"frase":"apri il laboratorio","ok":true,"prova":"incrocio","resta":"Studio","si":"","stato":""}
+1194.9238 E {"attesa":"app","attiva":true,"chi":"app","con":"spesa","davanti":"Ricordi","fermo":197,"frase":"vai in traccia","ok":true,"prova":"incrocio","resta":"Ricordi","si":"","stato":""}
+1197.1592 E {"attesa":"app","attiva":true,"chi":"app","con":"-","davanti":"-","fermo":49,"frase":"non ora","ok":true,"prova":"incrocio","resta":"-","si":"","stato":""}
+1201.5314 E {"attesa":"app","attiva":true,"chi":"app","con":"meteo","davanti":"-","fermo":65,"frase":"togli tutto","ok":true,"prova":"incrocio","resta":"-","si":"","stato":""}
+1206.0127 E {"attesa":"app","attiva":true,"chi":"app","con":"spesa","davanti":"-","fermo":174,"frase":"togli tutto","ok":true,"prova":"incrocio","resta":"-","si":"","stato":""}
+1206.0131 I finita incroci in 231.3 s, fotogrammi 40774
+1206.0132 I fine
