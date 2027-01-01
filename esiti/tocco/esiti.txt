@@ -30,3 +30,13 @@
 1252.4057 E {"ok":true,"poi-max":206,"poi-su":124,"poi-tot":1424,"prima-max":422,"prima-su":430,"prima-tot":1784,"prova":"apertura","sez":"cuore"}
 1261.5968 E {"ok":true,"poi-max":164,"poi-su":164,"poi-tot":1525,"prima-max":543,"prima-su":594,"prima-tot":1928,"prova":"apertura","sez":"interprete"}
 1270.4936 E {"ok":true,"poi-max":184,"poi-su":122,"poi-tot":1509,"prima-max":204,"prima-su":221,"prima-tot":1484,"prova":"apertura","sez":"shazam"}
+1281.7316 E {"ok":true,"poi-max":754,"poi-su":110,"poi-tot":1495,"prima-max":206,"prima-su":129,"prima-tot":650,"prova":"apertura","sez":"wiretap"}
+1290.4019 E {"ok":true,"poi-max":147,"poi-su":124,"poi-tot":1028,"prima-max":260,"prima-su":295,"prima-tot":777,"prova":"apertura","sez":"scanner"}
+1299.3219 E {"ok":true,"poi-max":186,"poi-su":183,"poi-tot":1342,"prima-max":672,"prima-su":604,"prima-tot":1981,"prova":"apertura","sez":"sentinella"}
+1308.9942 E {"ok":true,"poi-max":216,"poi-su":190,"poi-tot":1595,"prima-max":383,"prima-su":547,"prima-tot":1960,"prova":"apertura","sez":"profiler"}
+1317.4757 E {"ok":true,"poi-max":201,"poi-su":178,"poi-tot":1339,"prima-max":622,"prima-su":630,"prima-tot":1937,"prova":"apertura","sez":"allenatore"}
+1326.4023 E {"ok":true,"poi-max":288,"poi-su":252,"poi-tot":1395,"prima-max":647,"prima-su":703,"prima-tot":1381,"prova":"apertura","sez":"occhi"}
+1338.4901 E {"ok":true,"poi-max":223,"poi-su":234,"poi-tot":990,"prima-max":2774,"prima-su":2893,"prima-tot":4119,"prova":"apertura","sez":"lidar"}
+1340.5266 I finita aperture in 320.4 s, fotogrammi 8842
+1340.5273 I prova incroci
+1343.2655 E {"attesa":"app","attiva":true,"chi":"app","con":"-","davanti":"Spesa","fermo":585,"frase":"Jarvis, apri la spesa","ok":true,"prova":"incrocio","resta":"Spesa","si":"","stato":""}
