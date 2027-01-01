@@ -1,40 +1,40 @@
-1055.1817 E {"arrivato":true,"chieste":0,"davanti":"Telefono","detti":0,"dove":"138,190 116×29","fermo":67,"foglio":"","fuori":false,"nuove":36,"ok":true,"prova":"tocca","rumori":1,"sez":"telefono","tasto":"RUBRICA","tipo":9,"tolte":50}
-1055.4506 F 116
-1055.4506 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 acc navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
-1056.0266 F 193
-1056.0266 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezTelefono n1 accTelefono navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
-1056.1132 F 87
-1056.2172 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezTelefono n1 accTelefono navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,0
-1056.2840 F 45
-1056.3511 F 67
-1056.4027 F 52
-1056.4792 F 51
-1056.5245 F 45
-1056.5808 F 56
-1056.7014 F 95
-1056.8250 F 124
-1057.8963 F 59
-1058.0894 F 55
-1058.7384 F 71
-1059.0601 F 91
-1059.2005 F 140
-1059.2945 G fascia -1 riceve? accesa true spenta false rett (360.0, 119.16666666666666, 38.0, 105.18465914023201) dito (319.0, 205.3333282470703) dentro false foglio false stato 0
-1059.2947 G fascia 1 riceve? accesa false spenta false rett (0.0, 0.0, 0.0, 0.0) dito (319.0, 205.3333282470703) dentro false foglio false stato 0
-1059.2821 T giu 319.0 205.3 arrivato 1059.2991
-1059.3487 T su 319.0 205.3 arrivato 1059.3681
-1059.3682 M 0
-1059.3694 P tick
-1060.4172 F 50
-1060.5173 F 83
-1060.5245 E {"arrivato":true,"chieste":0,"davanti":"Telefono","detti":0,"dove":"261,190 116×29","fermo":32,"foglio":"","fuori":false,"nuove":14,"ok":true,"prova":"tocca","rumori":1,"sez":"telefono","tasto":"RECENTI","tipo":9,"tolte":53}
-1060.7672 F 99
-1060.7672 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 acc navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
-1061.3072 F 122
-1061.3072 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezTelefono n1 accTelefono navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
-1061.3582 F 51
-1061.6108 F 56
-1061.6108 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezTelefono n1 accTelefono navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,0
-1061.6571 F 46
-1061.8039 F 76
-1061.9306 F 91
-1062.0080 F 77
+1120.7417 G fascia 1 riceve? accesa false spenta false rett (0.0, 0.0, 0.0, 0.0) dito (196.66665649414062, 356.6666564941406) dentro false foglio false stato 0
+1120.7316 T giu 196.7 356.7 arrivato 1120.7471
+1120.7982 T su 196.7 356.7 arrivato 1120.8185
+1120.8186 M 0
+1121.9173 F 93
+1121.9975 E {"arrivato":true,"chieste":0,"davanti":"Diario","detti":0,"dove":"16,310 361×93","fermo":37,"foglio":"","fuori":false,"nuove":22,"ok":true,"prova":"tocca","rumori":0,"sez":"diario","tasto":"venerdì 1 gennaio, Sereno, Una giornata di prova, numero 1.","tipo":9,"tolte":18}
+1122.2505 F 100
+1122.2505 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 acc navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
+1122.7839 F 115
+1122.7838 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezDiario n1 accDiario navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
+1122.8717 F 46
+1123.0007 F 57
+1123.1104 F 77
+1123.1104 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezDiario n1 accDiario navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,0
+1123.2173 F 47
+1123.2699 F 53
+1123.4067 F 137
+1123.5014 F 95
+1125.8239 F 57
+1125.9172 F 93
+1125.9918 G fascia -1 riceve? accesa true spenta false rett (360.0, 119.16666666666666, 38.0, 105.18465914023201) dito (196.66665649414062, 466.0) dentro false foglio false stato 0
+1125.9919 G fascia 1 riceve? accesa false spenta false rett (0.0, 0.0, 0.0, 0.0) dito (196.66665649414062, 466.0) dentro false foglio false stato 0
+1125.9783 T giu 196.7 466.0 arrivato 1125.9946
+1126.0445 T su 196.7 466.0 arrivato 1126.0523
+1126.0523 M 0
+1127.1505 F 89
+1127.1811 E {"arrivato":true,"chieste":0,"davanti":"Diario","detti":0,"dove":"16,419 361×93","fermo":39,"foglio":"","fuori":false,"nuove":18,"ok":true,"prova":"tocca","rumori":0,"sez":"diario","tasto":"giovedì 31 dicembre, Sereno, Una giornata di prova, numero 2","tipo":9,"tolte":14}
+1127.4172 F 82
+1127.4171 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 acc navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
+1127.9672 F 115
+1127.9672 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezDiario n1 accDiario navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
+1128.0570 F 51
+1128.1506 F 50
+1128.2341 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezDiario n1 accDiario navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,0
+1128.3114 F 77
+1128.3599 F 49
+1128.4505 F 64
+1128.5095 F 59
+1128.6134 F 104
+1128.6980 F 85
