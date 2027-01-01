@@ -28,3 +28,20 @@
 500.4153 I volo Trainer chiusa 1.1: davanti Trainer
 504.5654 E {"accese":"","attesa":1.1000000000000001,"davanti":"-","microfono":false,"modo":"chiusa","ok":true,"prova":"volo","sentinella":false,"sez":"Trainer"}
 504.7592 I volo Trainer sua 1.1: davanti Trainer
+512.5668 E {"accese":"Meteo","ascolta":true,"attesa":1.1000000000000001,"davanti":"Meteo","microfono":false,"modo":"sua","ok":true,"prova":"volo","sentinella":false,"sez":"Trainer","tornata":"Trainer"}
+513.2805 I volo Trainer dietro 1.6: davanti Trainer
+521.2532 E {"accese":"Meteo","ascolta":true,"attesa":1.6000000000000001,"davanti":"Meteo","microfono":false,"modo":"dietro","ok":true,"prova":"volo","sentinella":false,"sez":"Trainer","tornata":"Trainer"}
+522.0484 I volo Trainer chiusa 1.6: davanti Trainer
+526.7265 E {"accese":"","attesa":1.6000000000000001,"davanti":"-","microfono":false,"modo":"chiusa","ok":true,"prova":"volo","sentinella":false,"sez":"Trainer"}
+527.2379 I volo Trainer sua 1.6: davanti Trainer
+536.0472 E {"accese":"Meteo","ascolta":true,"attesa":1.6000000000000001,"davanti":"Meteo","microfono":false,"modo":"sua","ok":true,"prova":"volo","sentinella":false,"sez":"Trainer","tornata":"Trainer"}
+539.0185 I volo Scanner dietro 0.1: davanti Scanner
+545.2050 E {"accese":"Meteo","ascolta":true,"attesa":0.10000000000000001,"davanti":"Meteo","microfono":false,"modo":"dietro","ok":true,"prova":"volo","sentinella":false,"sez":"Scanner","tornata":"Scanner"}
+546.0017 I volo Scanner chiusa 0.1: davanti Scanner
+549.7459 E {"accese":"","attesa":0.10000000000000001,"davanti":"-","microfono":true,"modo":"chiusa","ok":false,"prova":"volo","sentinella":false,"sez":"Scanner"}
+550.1216 I volo Scanner sua 0.1: davanti Scanner
+556.2686 E {"accese":"Meteo","ascolta":true,"attesa":0.10000000000000001,"davanti":"Meteo","microfono":false,"modo":"sua","ok":true,"prova":"volo","sentinella":false,"sez":"Scanner","tornata":"Scanner"}
+557.0492 I volo Scanner dietro 0.5: davanti Scanner
+563.8071 E {"accese":"Meteo","ascolta":true,"attesa":0.5,"davanti":"Meteo","microfono":false,"modo":"dietro","ok":true,"prova":"volo","sentinella":false,"sez":"Scanner","tornata":"Scanner"}
+564.4326 I volo Scanner chiusa 0.5: davanti Scanner
+568.0049 E {"accese":"","attesa":0.5,"davanti":"-","microfono":false,"modo":"chiusa","ok":true,"prova":"volo","sentinella":false,"sez":"Scanner"}
