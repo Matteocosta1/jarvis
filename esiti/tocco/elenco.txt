@@ -1,5 +1,5 @@
-total 2640
-drwxr-xr-x  10 runner  wheel     320 Jan  1 01:53 .
+total 2768
+drwxr-xr-x  10 runner  wheel     320 Jan  1 01:54 .
 drwxrwxrwt  17 root    wheel     544 Jan  1 01:46 ..
 -rw-r--r--   1 runner  wheel  189680 Jan  1 01:48 foto-inizio.jpg
 -rw-r--r--   1 runner  wheel  265863 Jan  1 01:50 foto-olo-app-cuore.jpg
@@ -8,4 +8,4 @@ drwxrwxrwt  17 root    wheel     544 Jan  1 01:46 ..
 -rw-r--r--   1 runner  wheel  174472 Jan  1 01:51 foto-sordo-1.jpg
 -rw-r--r--   1 runner  wheel      25 Jan  1 01:43 prove.txt
 -rw-r--r--   1 runner  wheel     751 Jan  1 01:51 robot.log
--rw-r--r--   1 runner  wheel  189741 Jan  1 01:53 spia.log
+-rw-r--r--   1 runner  wheel  212505 Jan  1 01:54 spia.log

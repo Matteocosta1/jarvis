@@ -1,40 +1,40 @@
-665.1376 T su 241.3 313.3 arrivato 665.1528
-665.1529 M 24
-665.3303 F 54
-666.0552 G fascia -1 riceve? accesa true spenta false rett (359.8500000000001, 119.16666666666666, 38.0, 105.18465914023201) dito (256.3333282470703, 310.3333282470703) dentro false foglio false stato 0
-666.0555 G fascia 1 riceve? accesa false spenta false rett (0.0, 0.0, 0.0, 0.0) dito (256.3333282470703, 310.3333282470703) dentro false foglio false stato 0
-666.0359 T giu 256.3 310.3 arrivato 666.0585
-666.2359 T su 136.3 313.3 arrivato 666.2519
-666.2519 M 10
-667.0548 G fascia -1 riceve? accesa true spenta false rett (359.8500000000001, 119.16666666666666, 38.0, 105.18465914023201) dito (161.3333282470703, 310.3333282470703) dentro false foglio false stato 0
-667.0550 G fascia 1 riceve? accesa false spenta false rett (0.0, 0.0, 0.0, 0.0) dito (161.3333282470703, 310.3333282470703) dentro false foglio false stato 0
-667.0387 T giu 161.3 310.3 arrivato 667.0576
-668.2387 T su 231.3 313.3 arrivato 668.2511
-668.2512 M 68
-668.4268 F 60
-668.9764 E {"davanti":"Confidente","gesti":"di iOS","gira":"90:118 -120:-224 70:66","male":0,"ok":true,"pagina":true,"prova":"olo","quadro":[11,185.33333333333331,370.66666666666663,250],"resta":true,"scorre":"1900:195 700:196 2600:199","sezione":"confidente","tocchi":"1→1 1→1 1→1"}
-669.1006 F 132
-669.1006 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
-669.7898 F 155
-670.2184 F 429
-670.2184 B 336 libsystem_kernel.dylib`__semwait_signal < libsystem_c.dylib`nanosleep < libsystem_c.dylib`usleep < RenderBox`_ZN2RB11SurfacePool16wait_image_queueEP13_CAImageQueue < RenderBox`_ZN2RB11SurfacePool5allocEPNS_6DeviceEDv2_i14MTLPixelFormatNS_10ColorSpaceEjS3_P13_CAImageQueue < RenderBox`__38-[RBLayer displayWithBounds:callback:]_block_invoke_2.cold.1 < RenderBox`__38-[RBLayer displayWithBounds:callback:]_block_invoke_2 < RenderBox`__38-[RBLayer displayWithBounds:callback:]_block_invoke.25 < libdispatch.dylib`_dispatch_client_callout < libdispatch.dylib`_dispatch_lane_barrier_sync_invoke_and_complete < RenderBox`-[RBLayer displayWithBounds:callback:] < RenderBox`-[RBLayer display] < QuartzCore`_ZN2CA5Layer28layout_and_display_if_neededEPNS_11TransactionE < QuartzCore`_ZN2CA7Context18commit_transactionEPNS_11TransactionEdPd < QuartzCore`_ZN2CA11Transaction6commitEv < QuartzCore`_ZN2CA11Transaction25flush_as_runloop_observerEb < UIKitCore`_UIApplicationFlushCATransaction < UIKitCore`__setupUpdateSequence_block_invoke_2 < UIKitCore`_UIUpdateSequenceRun < UIKitCore`schedulerStepScheduledMainSection < UIKitCore`runloopSourceCallback < CoreFoundation`__CFRUNLOOP_IS_CALLING_OUT_TO_A_SOURCE0_PERFORM_FUNCTION__ < CoreFoundation`__CFRunLoopDoSource0 < CoreFoundation`__CFRunLoopDoSources0 < CoreFoundation`__CFRunLoopRun < CoreFoundation`CFRunLoopRunSpecific < GraphicsServices`GSEventRunModal < UIKitCore`-[UIApplication _run] < UIKitCore`UIApplicationMain < SwiftUI`$s7SwiftUI17KitRendererCommon33_ACC2C5639A7D76F611E170E831FCA491LLys5NeverOyXlXpFAESpySpys4Int8VGSgGXEfU_ < SwiftUI`$s7SwiftUI6runAppys5NeverOxAA0D0RzlF < SwiftUI`$s7SwiftUI3AppPAAE4mainyyFZ < Untitled Project.debug.dylib`$s16Untitled_Project9JarvisAppV5$mainyyFZ < Untitled Project.debug.dylib`__debug_main_executable_dylib_entry_point < 0x1049e93d4 < 0x104afeb98
-670.2183 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezMeteo n1 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
-670.4486 F 63
-670.6272 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezMeteo n1 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,0
-670.7839 F 49
-670.8430 F 59
-673.6732 G fascia -1 riceve? accesa true spenta false rett (359.8500000000001, 119.16666666666666, 38.0, 105.18465914023201) dito (196.3333282470703, 851.9999999999999) dentro false foglio false stato 0
-673.6733 G fascia 1 riceve? accesa false spenta false rett (0.0, 0.0, 0.0, 0.0) dito (196.3333282470703, 851.9999999999999) dentro false foglio false stato 0
-673.6535 T giu 196.3 852.0 arrivato 673.6747
-673.7869 T su 198.3 852.0 arrivato 673.8011
-673.8011 M 7
-674.6350 G fascia -1 riceve? accesa true spenta false rett (359.8500000000001, 119.16666666666666, 38.0, 105.18465914023201) dito (168.66665649414062, 851.9999999999999) dentro false foglio false stato 0
-674.6351 G fascia 1 riceve? accesa false spenta false rett (0.0, 0.0, 0.0, 0.0) dito (168.66665649414062, 851.9999999999999) dentro false foglio false stato 0
-674.6212 T giu 168.7 852.0 arrivato 674.6359
-674.6879 T su 168.7 852.0 arrivato 674.7014
-674.7015 M 1
-675.5524 G fascia -1 riceve? accesa true spenta false rett (359.8500000000001, 119.16666666666666, 38.0, 105.18465914023201) dito (103.66665649414062, 851.9999999999999) dentro false foglio false stato 0
-675.5525 G fascia 1 riceve? accesa false spenta false rett (0.0, 0.0, 0.0, 0.0) dito (103.66665649414062, 851.9999999999999) dentro false foglio false stato 0
-675.5475 T giu 103.7 852.0 arrivato 675.5539
-675.8808 T su 105.7 852.0 arrivato 675.9011
-675.9012 M 7
+730.9539 F 135
+731.2978 F 344
+731.2978 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezObiettivi n1 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
+731.3247 B 331 UIFoundation`-[NSTextParagraph dealloc] < UIFoundation`-[NSTextParagraph dealloc] < libobjc.A.dylib`_ZN19AutoreleasePoolPage12releaseUntilEPP11objc_object < libobjc.A.dylib`objc_autoreleasePoolPop < QuartzCore`_ZN2CA7Context18commit_transactionEPNS_11TransactionEdPd < QuartzCore`_ZN2CA11Transaction6commitEv < QuartzCore`_ZN2CA11Transaction25flush_as_runloop_observerEb < UIKitCore`_UIApplicationFlushCATransaction < UIKitCore`__setupUpdateSequence_block_invoke_2 < UIKitCore`_UIUpdateSequenceRun < UIKitCore`schedulerStepScheduledMainSection < UIKitCore`runloopSourceCallback < CoreFoundation`__CFRUNLOOP_IS_CALLING_OUT_TO_A_SOURCE0_PERFORM_FUNCTION__ < CoreFoundation`__CFRunLoopDoSource0 < CoreFoundation`__CFRunLoopDoSources0 < CoreFoundation`__CFRunLoopRun < CoreFoundation`CFRunLoopRunSpecific < GraphicsServices`GSEventRunModal < UIKitCore`-[UIApplication _run] < UIKitCore`UIApplicationMain < SwiftUI`$s7SwiftUI17KitRendererCommon33_ACC2C5639A7D76F611E170E831FCA491LLys5NeverOyXlXpFAESpySpys4Int8VGSgGXEfU_ < SwiftUI`$s7SwiftUI6runAppys5NeverOxAA0D0RzlF < SwiftUI`$s7SwiftUI3AppPAAE4mainyyFZ < Untitled Project.debug.dylib`$s16Untitled_Project9JarvisAppV5$mainyyFZ < Untitled Project.debug.dylib`__debug_main_executable_dylib_entry_point < 0x1049e93d4 < 0x104afeb98
+731.5780 F 61
+731.6472 F 69
+731.7082 F 61
+731.7441 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezObiettivi n1 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,0
+731.8353 F 91
+731.8838 F 49
+731.9299 F 46
+732.0465 F 62
+733.0604 F 60
+734.8087 G fascia -1 riceve? accesa true spenta false rett (359.8500000000001, 119.16666666666666, 38.0, 105.18465914023201) dito (196.66665649414062, 262.0) dentro false foglio false stato 0
+734.8088 G fascia 1 riceve? accesa false spenta false rett (0.0, 0.0, 0.0, 0.0) dito (196.66665649414062, 262.0) dentro false foglio false stato 0
+734.7864 T giu 196.7 262.0 arrivato 734.8117
+734.9197 T su 198.3 92.0 arrivato 734.9348
+734.9348 M 6
+735.1111 F 76
+736.1450 G fascia -1 riceve? accesa true spenta false rett (359.8500000000001, 119.16666666666666, 38.0, 105.18465914023201) dito (106.33332824707031, 301.0) dentro false foglio false stato 0
+736.1451 G fascia 1 riceve? accesa false spenta false rett (0.0, 0.0, 0.0, 0.0) dito (106.33332824707031, 301.0) dentro false foglio false stato 0
+736.1029 T giu 106.3 301.0 arrivato 736.1472
+736.1529 F 67
+736.2869 F 46
+736.4362 T su 108.3 131.0 arrivato 736.4513
+736.4513 M 18
+736.6173 F 65
+737.1731 F 76
+737.6233 G fascia -1 riceve? accesa true spenta false rett (359.8500000000001, 119.16666666666666, 38.0, 105.18465914023201) dito (286.6666564941406, 236.0) dentro false foglio false stato 0
+737.6236 G fascia 1 riceve? accesa false spenta false rett (0.0, 0.0, 0.0, 0.0) dito (286.6666564941406, 236.0) dentro false foglio false stato 0
+737.6099 T giu 286.7 236.0 arrivato 737.6263
+737.7432 T su 288.7 66.0 arrivato 737.7510
+737.7510 M 6
+738.1795 F 77
+738.6879 G fascia -1 riceve? accesa true spenta false rett (359.8500000000001, 119.16666666666666, 38.0, 105.18465914023201) dito (151.3333282470703, 249.0) dentro false foglio false stato 0
+738.6881 G fascia 1 riceve? accesa false spenta false rett (0.0, 0.0, 0.0, 0.0) dito (151.3333282470703, 249.0) dentro false foglio false stato 0
+738.6717 T giu 151.3 249.0 arrivato 738.6898
+739.1217 T su 241.3 252.0 arrivato 739.1347
+739.1348 M 24
+739.2230 F 56
