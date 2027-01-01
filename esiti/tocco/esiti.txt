@@ -192,3 +192,16 @@
 1081.9073 E {"attesa":"cervello","attiva":true,"chi":"cervello","con":"spesa","davanti":"Spesa","fermo":80,"frase":"manca qualcosa?","ok":true,"prova":"incrocio","resta":"Spesa","si":"","stato":""}
 1086.7570 E {"attesa":"cervello","attiva":true,"chi":"cervello","con":"spesa","davanti":"Spesa","fermo":75,"frase":"aggiungi un evento","ok":true,"prova":"incrocio","resta":"Spesa","si":"","stato":""}
 1091.6313 E {"attesa":"app","attiva":true,"chi":"app","con":"spesa","davanti":"Spesa","fermo":81,"frase":"aggiungi il burro","ok":false,"prova":"incrocio","resta":"Spesa","si":"","stato":"Sezione Spesa. da comprare: latte, uova, pane, pasta, caffè"}
+1097.0471 E {"attesa":"app","attiva":true,"chi":"app","con":"spesa","davanti":"Messaggi","fermo":175,"frase":"apri WhatsApp","ok":true,"prova":"incrocio","resta":"Messaggi","si":"","stato":""}
+1101.8388 E {"attesa":"app","attiva":true,"chi":"app","con":"spesa","davanti":"Spesa","fermo":16,"frase":"sì, mandala","ok":true,"prova":"incrocio","resta":"Spesa","si":"fatta","stato":""}
+1106.6629 E {"attesa":"app","attiva":true,"chi":"app","con":"cuore","davanti":"Cuore","fermo":16,"frase":"va bene","ok":true,"prova":"incrocio","resta":"Cuore","si":"fatta","stato":""}
+1111.5234 E {"attesa":"app","attiva":true,"chi":"app","con":"briefing","davanti":"Briefing","fermo":39,"frase":"vai","ok":true,"prova":"incrocio","resta":"Briefing","si":"fatta","stato":""}
+1116.4036 E {"attesa":"app","attiva":true,"chi":"app","con":"meteo","davanti":"Meteo","fermo":24,"frase":"spegni la sentinella","ok":true,"prova":"incrocio","resta":"Meteo","si":"","stato":""}
+1121.2122 E {"attesa":"app","attiva":true,"chi":"app","con":"meteo","davanti":"Meteo","fermo":26,"frase":"chiudi la sentinella","ok":true,"prova":"incrocio","resta":"Meteo","si":"","stato":""}
+1126.1109 E {"attesa":"app","attiva":true,"chi":"app","con":"github","davanti":"-","fermo":124,"frase":"indietro","ok":true,"prova":"incrocio","resta":"-","si":"","stato":""}
+1130.5494 E {"attesa":"app","attiva":true,"chi":"app","con":"github","davanti":"GitHub","fermo":217,"frase":"apri la prima","ok":true,"prova":"incrocio","resta":"GitHub","si":"","stato":"Sezione GitHub. repository aperto: prova-uno · dettaglio a schermo: {\"attivita\":[{\"commit\":0,\"giorno\":\"2027-01-01\"},{\"commit\":2,\"giorno\":\"2026-12-31\"},{\"commit\""}
+1135.3554 E {"attesa":"cervello","attiva":true,"chi":"cervello","con":"supabase","davanti":"Supabase","fermo":84,"frase":"ultimi commit","ok":true,"prova":"incrocio","resta":"Supabase","si":"","stato":""}
+1140.2067 E {"attesa":"app","attiva":true,"chi":"app","con":"supabase","davanti":"Supabase","fermo":112,"frase":"ultimi 3 giorni","ok":true,"prova":"incrocio","resta":"Supabase","si":"","stato":""}
+1145.0458 E {"attesa":"cervello","attiva":true,"chi":"cervello","con":"vitals","davanti":"Vitals","fermo":154,"frase":"ultimi commit di JARVIS","ok":true,"prova":"incrocio","resta":"Vitals","si":"","stato":""}
+1149.8827 E {"attesa":"cervello","attiva":true,"chi":"cervello","con":"allenatore","davanti":"Trainer","fermo":68,"frase":"metti in pausa la musica","ok":true,"prova":"incrocio","resta":"Trainer","si":"","stato":""}
+1155.0874 E {"attesa":"app","attiva":true,"chi":"app","con":"profiler","davanti":"Meteo","fermo":324,"frase":"vai al meteo","ok":true,"prova":"incrocio","resta":"Meteo","si":"","stato":""}
