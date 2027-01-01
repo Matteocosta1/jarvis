@@ -1,40 +1,40 @@
-741.5463 F 103
-741.6505 F 104
-741.7543 F 104
-741.8575 F 103
-741.9839 F 126
-743.0672 F 59
-743.0672 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezProfiler n1 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
-743.3342 F 50
-743.4596 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezProfiler n1 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,0
-743.5435 F 47
-743.6581 F 45
-744.6549 E {"ok":true,"poi-max":58,"poi-su":84,"poi-tot":201,"prima-max":123,"prima-su":225,"prima-tot":350,"prova":"apertura","sez":"profiler"}
-745.1126 F 62
-745.1126 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
-745.5723 F 104
-745.6752 F 103
-745.7804 F 105
-745.8838 F 103
-745.9875 F 104
-746.0919 F 104
-746.1964 F 104
-747.3505 F 50
-747.6338 F 283
-747.6338 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezTrainer n1 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
-747.6848 F 51
-747.9339 F 63
-748.0006 F 48
-748.0778 F 55
-748.1040 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezTrainer n1 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,0
-748.1506 F 47
-748.2511 F 76
-749.3108 F 94
-749.3108 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
-749.5506 F 49
-750.7912 F 57
-750.8562 F 65
-750.8561 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezTrainer n1 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
-751.2958 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezTrainer n1 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,0
-751.4839 F 47
-752.5065 E {"ok":true,"poi-max":64,"poi-su":131,"poi-tot":169,"prima-max":283,"prima-su":314,"prima-tot":672,"prova":"apertura","sez":"allenatore"}
+807.6912 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezMeteo n1 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,0
+807.7713 F 53
+810.2721 F 505
+810.2721 B 339 libsystem_kernel.dylib`stat < Foundation`$s10Foundation16_FileManagerImplV11_fileExists33_077756E011E42199796D928CD0BFE2BBLLySb6exists_Sb11isDirectorytSSF < Foundation`$s10Foundation20_NSFileManagerBridgeC10fileExists6atPathSbSS_tFTo < GeoServices`-[GEOResourceManifestManager pathForResourceWithName:] < GeoServices`-[GEOResourceManager pathForResourceWithName:fallbackBundle:fallbackNameHandler:] < GeoServices`-[GEOResourceManager dataForResourceWithName:fallbackBundle:fallbackNameHandler:] < VectorKit`-[VKResourceManager dataForResourceWithName:fallbackNameHandler:] < VectorKit`_ZN2md9MapEngineC2Efffb16VKMapViewPurposeRKNSt3__110shared_ptrINS_11TaskContextEEE12VKMapPurposeNS2_10unique_ptrINS_16AnimationManagerENS2_14default_deleteISA_EEEERKN3geo10linear_mapINS_16MapEngineSettingExNS2_8equal_toISG_EENS2_9allocatorINS2_4pairISG_xEEEENS2_6vectorISL_SM_EEEEyP24GEOApplicationAuditTokenPKc < VectorKit`-[VKMapView initWithDescriptor:] < MapKit`-[MKBasicMapView initWithFrame:andGlobe:shouldRasterize:allowsAntialiasing:carDisplayType:] < MapKit`-[MKMapView _commonInitFromIB:gestureRecognizerHostView:locationManager:showsAttribution:showsAppleLogo:allowsAntialiasing:carDisplayType:] < MapKit`-[MKMapView _initWithFrame:allowsAntialiasing:] < _MapKit_SwiftUI`__swift_memcpy16_4 < _MapKit_SwiftUI`get_enum_tag_for_layout_string 15_MapKit_SwiftUI18ResolvedShapeStyleO < SwiftUI`$s7SwiftUI32PlatformViewRepresentableAdaptor33_19642D833A8FE469B137699ED1426762LLV04makeD8Provider7context10UIViewTypeQzAA0cdE7ContextVyADyxGG_tF < SwiftUI`$s7SwiftUI32PlatformViewRepresentableAdaptor33_19642D833A8FE469B137699ED1426762LLVyxGAA0cdE0A2aFP04makeD8Provider7context0cdM0QzAA0cdE7ContextVyxG_tFTW < SwiftUI`$s7SwiftUI17PlatformViewChildV11updateValueyyFyyXEfU_AA0cD4HostCyxGSgyXEfU2_AHyXEfU_AGyXEfU_ < SwiftUI`$s7SwiftUI17PlatformViewChildV11updateValueyyFyyXEfU_AA0cD4HostCyxGSgyXEfU2_AHyXEfU_AGyXEfU_TA < SwiftUI`$s7SwiftUI26RepresentableContextValuesV9asCurrent2doxxyXE_tlF < SwiftUI`$s7SwiftUI17PlatformViewChildV11updateValueyyFyyXEfU_AA0cD4HostCyxGSgyXEfU2_AHyXEfU_ < SwiftUI`$s7SwiftUI17PlatformViewChildV11updateValueyyFyyXEfU_AA0cD4HostCyxGSgyXEfU2_TA < SwiftUICore`$s7SwiftUI16_withObservation2dox5value_0D00D8TrackingV11_AccessListVSg06accessI0txyKXE_tKlFxSpyAJGKXEfU_ < SwiftUICore`$s7SwiftUI16_withObservation2dox5value_0D00D8TrackingV11_AccessListVSg06accessI0txyKXE_tKlFxSpyAJGKXEfU_TA < SwiftUICore`$ss17withUnsafePointer2to_q0_x_q0_SPyxGq_YKXEtq_YKs5ErrorR_Ri_zRi_0_r1_lF < SwiftUICore`$s14AttributeGraph12StatefulRuleP7SwiftUIE15withObservation2doqd__qd__yKXE_tKlFTm < SwiftUICore`$s14AttributeGraph12StatefulRuleP7SwiftUIE15withObservation2doqd__qd__yKXE_tKlF < SwiftUI`$s7SwiftUI17PlatformViewChildV11updateValueyyFyyXEfU_ < SwiftUICore`$s7SwiftUI8SignpostV13traceInterval6object__7closurexyXlSg_s12StaticStringVSays7CVarArg_pGyXKxyXEtlF < SwiftUI`$s7SwiftUI17PlatformViewChildV11updateValueyyF < SwiftUI`$s14AttributeGraph0A0VyACyxGqd__c5ValueQyd__RszAA12StatefulRuleRd__lufcADSPyqd__GXEfU_ySv_So11AGAttributeatcyXEfU_ySv_AJtcfu_TA < AttributeGraph`_ZN2AG5Graph11UpdateStack6updateEv < AttributeGraph`_ZN2AG5Graph16update_attributeENS_4data3ptrINS_4NodeEEEj < AttributeGraph`_ZN2AG5Graph20input_value_ref_slowENS_4data3ptrINS_4NodeEEENS_11AttributeIDEjjPK15AGSwiftMetadataRhl < AttributeGraph`AGGraphGetValue < SwiftUI`$s7SwiftUI31InvalidatableLeafLayoutComputer33_A513612C07DFA438E70B9FA90719B40DLLV4viewAA04ViewdO0VyxGvgTm < SwiftUI`$s7SwiftUI31InvalidatableLeafLayoutComputer33_A513612C07DFA438E70B9FA90719B40DLLV11updateValueyyF < SwiftUI`$s14AttributeGraph0A0VyACyxGqd__c5ValueQyd__RszAA12StatefulRuleRd__lufcADSPyqd__GXEfU_ySv_So11AGAttributeatcyXEfU_ySv_AJtcfu_TA < AttributeGraph`_ZN2AG5Graph11UpdateStack6updateEv < AttributeGraph`_ZN2AG5Graph16update_attributeENS_4data3ptrINS_4NodeEEEj < AttributeGraph`_ZN2AG5Graph20input_value_ref_slowENS_4data3ptrINS_4NodeEEENS_11AttributeIDEjjPK15AGSwiftMetadataRhl < AttributeGraph`AGGraphGetInputValue < SwiftUICore`$s7SwiftUI20GeometryReaderLayout33_7D6D22DF7076CCC1FC5284D8E2D1B049LLV13placeSubviews2in8proposal8subviews5cacheySo6CGRectV_AA16ProposedViewSizeVAA0eP0VytztFTf4ndnnd_n < SwiftUICore`$s7SwiftUI16ViewLayoutEngineV15childGeometries2at6originSayAA0C8GeometryVGAA0C4SizeV_So7CGPointVtFySpyAA13PlacementData33_57DDCF0A00C1B77B475771403C904EF9LLVGXEfU_ < SwiftUICore`$s7SwiftUI16ViewLayoutEngineV15childGeometries2at6originSayAA0C8GeometryVGAA0C4SizeV_So7CGPointVtF < SwiftUICore`$s7SwiftUI15LayoutEngineBox33_91FCB5522C30220AE13689E45789FEF2LLC15childGeometries2at6originSayAA12ViewGeometryVGAA0O4SizeV_So7CGPointVtF < SwiftUICore`$s7SwiftUI21LayoutChildGeometriesV5valueSayAA12ViewGeometryVGvg < SwiftUICore`$s14AttributeGraph0A0VyACyxGqd__c5ValueQyd__RszAA4RuleRd__lufcADSPyqd__GXEfU_ySv_So11AGAttributeatcyXEfU_ySv_AJtcfu_Say7SwiftUI12ViewGeometryVG_AK21LayoutChildGeometriesVTt1g5 < AttributeGraph`_ZN2AG5Graph11UpdateStack6updateEv < AttributeGraph`_ZN2AG5Graph16update_attributeENS_4data3ptrINS_4NodeEEEj < AttributeGraph`_ZN2AG5Graph20input_value_ref_slowENS_4data3ptrINS_4NodeEEENS_11AttributeIDEjjPK15AGSwiftMetadataRhl < AttributeGraph`AGGraphGetValue < SwiftUICore`$s14AttributeGraph0A0VyACyxGqd__c5ValueQyd__RszAA4RuleRd__lufcADSPyqd__GXEfU_ySv_So11AGAttributeatcyXEfU_ySv_AJtcfu_7SwiftUI12ViewGeometryV_AK011LayoutChildI033_A7DFBD5AC47BCDAAE5525781FBD33CF6LLVTt1g5 < AttributeGraph`_ZN2AG5Graph11UpdateStack6updateEv < AttributeGraph`_ZN2AG5Graph16update_attributeENS_4data3ptrINS_4NodeEEEj < AttributeGraph`_ZN2AG5Graph20input_value_ref_slowENS_4data3ptrINS_4NodeEEENS_11AttributeIDEjjPK15AGSwiftMetadataRhl < AttributeGraph`AGGraphGetValue < SwiftUICore`$s7SwiftUI24AnimatableFrameAttributeV11updateValueyyF < SwiftUICore`$s14AttributeGraph0A0VyACyxGqd__c5ValueQyd__RszAA12StatefulRuleRd__lufcADSPyqd__GXEfU_ySv_So11AGAttributeatcyXEfU_ySv_AJtcfu_7SwiftUI9ViewFrameV_AK010AnimatablejA0VTt1g5 < AttributeGraph`_ZN2AG5Graph11UpdateStack6updateEv < AttributeGraph`_ZN2AG5Graph16update_attributeENS_4data3ptrINS_4NodeEEEj < AttributeGraph`_ZN2AG8Subgraph6updateEj < SwiftUICore`$s7SwiftUI9GraphHostC14runTransaction_2do2idyAA0F0VSg_yyXEs6UInt32VSgtF03$s7a3UI9cD97C17flushTransactionsyyFyycAA16AsyncTransaction33_F9F204BD2F8DB167A76F17F3FB1B3335LLVYbcfu_yycfu0_AA0pF001_rstuvwxyZ5B3335LLVTf1ncnn_nTf4nnng_nTm < SwiftUICore`$s7SwiftUI9GraphHostC17flushTransactionsyyF < SwiftUICore`$s7SwiftUI9GraphHostC16asyncTransaction_2id8mutation5style14mayDeferUpdates6UInt32VAA0F0V_AL2IDVxAA01_C14Mutation_StyleOSbtAA0cO0RzlFAA012InvalidatingcO0V_TB5
+810.2720 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezSatellite n2 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
+810.4431 F 171
+810.7172 F 274
+810.7728 F 56
+810.9005 F 128
+811.0342 F 134
+811.1712 E {"attesa":"app","attiva":true,"chi":"app","con":"meteo","davanti":"Satellite","fermo":504,"frase":"apri la mappa","ok":true,"prova":"incrocio","resta":"Satellite","si":"","stato":""}
+811.3172 F 283
+811.3172 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
+811.3672 F 50
+811.4432 F 76
+811.5507 F 108
+811.6340 F 83
+811.7338 F 100
+811.7926 F 59
+811.9340 F 59
+812.3839 F 232
+812.4675 F 84
+812.6172 F 150
+812.6172 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezEmail n1 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
+812.7883 F 171
+813.2120 F 68
+813.2505 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezEmail n1 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,0
+815.4595 F 326
+815.4595 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezArchivio n2 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
+815.5083 F 49
+815.6506 F 142
+815.7464 F 96
+815.8339 F 87
+815.9339 F 62
+816.0010 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezArchivio n2 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,0
+816.0776 F 77
+816.1339 F 56
+816.2172 F 56
+816.3823 E {"attesa":"app","attiva":true,"chi":"app","con":"email","davanti":"Archivio","fermo":325,"frase":"apri i documenti","ok":true,"prova":"incrocio","resta":"Archivio","si":"","stato":""}
+816.4841 F 117

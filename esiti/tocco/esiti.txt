@@ -38,3 +38,17 @@
 734.4267 E {"ok":true,"poi-max":42,"poi-su":63,"poi-tot":0,"prima-max":245,"prima-su":217,"prima-tot":727,"prova":"apertura","sez":"sentinella"}
 744.6549 E {"ok":true,"poi-max":58,"poi-su":84,"poi-tot":201,"prima-max":123,"prima-su":225,"prima-tot":350,"prova":"apertura","sez":"profiler"}
 752.5065 E {"ok":true,"poi-max":64,"poi-su":131,"poi-tot":169,"prima-max":283,"prima-su":314,"prima-tot":672,"prova":"apertura","sez":"allenatore"}
+760.9475 E {"ok":true,"poi-max":130,"poi-su":149,"poi-tot":483,"prima-max":309,"prima-su":339,"prima-tot":559,"prova":"apertura","sez":"occhi"}
+769.2521 E {"ok":true,"poi-max":782,"poi-su":115,"poi-tot":1494,"prima-max":416,"prima-su":592,"prima-tot":1108,"prova":"apertura","sez":"lidar"}
+771.1050 I finita aperture in 339.6 s, fotogrammi 12300
+771.1052 I prova incroci
+773.6408 E {"attesa":"app","attiva":true,"chi":"app","con":"-","davanti":"Spesa","fermo":210,"frase":"Jarvis, apri la spesa","ok":true,"prova":"incrocio","resta":"Spesa","si":"","stato":""}
+778.7058 E {"attesa":"app","attiva":true,"chi":"app","con":"meteo","davanti":"Email","fermo":108,"frase":"Ok Jarvis, apri la posta","ok":true,"prova":"incrocio","resta":"Email","si":"","stato":""}
+783.7053 E {"attesa":"app","attiva":true,"chi":"app","con":"cuore","davanti":"Spesa","fermo":169,"frase":"riapri la spesa","ok":true,"prova":"incrocio","resta":"Spesa","si":"","stato":""}
+786.0747 E {"attesa":"app","attiva":true,"chi":"app","con":"-","davanti":"Telefono","fermo":126,"frase":"apri la rubrica","ok":true,"prova":"incrocio","resta":"Telefono","si":"","stato":"Sezione Telefono. pagina Rubrica"}
+791.0774 E {"attesa":"app","attiva":true,"chi":"app","con":"meteo","davanti":"Telefono","fermo":76,"frase":"apri le chiamate recenti","ok":true,"prova":"incrocio","resta":"Telefono","si":"","stato":"Sezione Telefono. pagina Recenti"}
+795.9331 E {"attesa":"app","attiva":true,"chi":"app","con":"telefono","davanti":"Telefono","fermo":114,"frase":"apri la rubrica","ok":true,"prova":"incrocio","resta":"Telefono","si":"","stato":"Sezione Telefono. pagina Rubrica"}
+800.9025 E {"attesa":"app","attiva":true,"chi":"app","con":"telefono","davanti":"Telefono","fermo":113,"frase":"vai in fondo","ok":true,"prova":"incrocio","resta":"Telefono","si":"","stato":""}
+805.8499 E {"attesa":"cervello","attiva":true,"chi":"cervello","con":"telefono","davanti":"Telefono","fermo":200,"frase":"cerca su internet le serate di sabato","ok":true,"prova":"incrocio","resta":"Telefono","si":"","stato":""}
+811.1712 E {"attesa":"app","attiva":true,"chi":"app","con":"meteo","davanti":"Satellite","fermo":504,"frase":"apri la mappa","ok":true,"prova":"incrocio","resta":"Satellite","si":"","stato":""}
+816.3823 E {"attesa":"app","attiva":true,"chi":"app","con":"email","davanti":"Archivio","fermo":325,"frase":"apri i documenti","ok":true,"prova":"incrocio","resta":"Archivio","si":"","stato":""}
