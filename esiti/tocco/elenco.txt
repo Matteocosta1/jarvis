@@ -8,5 +8,5 @@ drwxrwxrwt  17 root    wheel     544 Jan  1 02:05 ..
 -rw-r--r--   1 runner  wheel  245537 Jan  1 02:06 foto-ws-a1-elenco.jpg
 -rw-r--r--@  1 runner  wheel       6 Jan  1 02:06 ok-5.txt
 -rw-r--r--   1 runner  wheel      39 Jan  1 02:03 prove.txt
--rw-r--r--   1 runner  wheel     655 Jan  1 02:07 robot.log
--rw-r--r--   1 runner  wheel   46693 Jan  1 02:07 spia.log
+-rw-r--r--   1 runner  wheel     700 Jan  1 02:08 robot.log
+-rw-r--r--   1 runner  wheel   48960 Jan  1 02:09 spia.log

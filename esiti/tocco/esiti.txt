@@ -19,3 +19,34 @@
 271.2829 R pagina ferma dopo in cima: 0 ms, da 448 a 448 di 503
 271.4503 R pagina ferma dopo in cima: 0 ms, da 448 a 448 di 503
 271.9215 E {"dove":"141,383 109×26","ferma-ms":23,"ok":true,"prova":"ws-tocco","tasto":"FUCINA"}
+331.9709 E {"ferma-ms":83,"lavoro":"b","ok":false,"passi":[],"prova":"ws-segui","secondi":60}
+331.9717 E {"ok":false,"passi":[],"prova":"ws-crea"}
+332.9779 E {"apri":false,"ok":false,"prova":"ws-pronta"}
+333.1445 R pagina ferma dopo trascinata: 0 ms, da 448 a 448 di 503
+333.3147 R pagina ferma dopo trascinata: 0 ms, da 448 a 448 di 503
+333.4792 R pagina ferma dopo trascinata: 0 ms, da 448 a 448 di 503
+333.6490 R pagina ferma dopo trascinata: 0 ms, da 448 a 448 di 503
+333.8082 R pagina ferma dopo trascinata: 0 ms, da 448 a 448 di 503
+333.9632 R pagina ferma dopo trascinata: 0 ms, da 448 a 448 di 503
+334.1287 R pagina ferma dopo trascinata: 0 ms, da 448 a 448 di 503
+334.1289 E {"ok":false,"perché":"non lo trovo","prova":"ws-tocco","tasto":"APRI"}
+341.7693 E {"dove":"-","ok":false,"prova":"ws-dock","tasto":"Voce"}
+341.7704 E {"dove":"-","ok":false,"prova":"ws-dock","tasto":"Modifica"}
+341.7708 E {"dove":"-","ok":false,"prova":"ws-dock","tasto":"Prove"}
+341.7713 E {"dove":"-","ok":false,"prova":"ws-dock","tasto":"Versioni"}
+341.7717 E {"dove":"-","ok":false,"prova":"ws-dock","tasto":"Pubblica"}
+341.7720 E {"dove":"-","ok":false,"prova":"ws-dock","tasto":"Codice"}
+342.7919 E {"ok":false,"perché":"non lo trovo","prova":"ws-tocco","tasto":"Prove"}
+343.3977 E {"correggi":false,"ok":false,"prova":"ws-foglio-prove"}
+344.4259 E {"ok":false,"perché":"non lo trovo","prova":"ws-tocco","tasto":"Somma due lotti, passata"}
+344.4263 E {"ok":false,"prova":"ws-pillola"}
+345.4758 E {"ok":false,"perché":"non lo trovo","prova":"ws-tocco","tasto":"Prova"}
+350.6974 E {"lavora":false,"ok":false,"prova":"ws-riprova"}
+354.4476 E {"ok":false,"perché":"non lo trovo","prova":"ws-tocco","tasto":"Modifica"}
+357.2523 E {"ok":false,"prova":"ws-sopra-tastiera","sotto":-1,"tastiera":-1,"tasto":"Applica"}
+358.2943 E {"ok":false,"perché":"non lo trovo","prova":"ws-tocco","tasto":"Applica"}
+363.5276 E {"ok":false,"prova":"ws-modifica-parte"}
+364.3480 E {"ok":false,"prova":"ws-foglio-chiuso","sotto":"-"}
+392.5799 E {"ok":false,"prova":"ws-modificata","versione":0}
+396.6322 E {"ok":false,"perché":"non lo trovo","prova":"ws-tocco","tasto":"Modifica"}
+400.0286 E {"ok":false,"perché":"non lo trovo","prova":"ws-tocco","tasto":"Applica"}
