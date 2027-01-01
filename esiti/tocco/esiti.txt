@@ -9,3 +9,9 @@
 439.6439 E {"davanti":"Costi","ok":true,"ologramma":false,"prova":"olo","sezione":"costi"}
 454.7183 E {"davanti":"Bea","gesti":"app","gira":"90:107 -120:-198 70:63","male":0,"ok":true,"pagina":true,"prova":"olo","quadro":[31,130,330.66666666666663,480],"resta":true,"scorre":"1900:728 700:366 2600:632","sezione":"bea","tocchi":"100→100 100→100 100→100"}
 469.7261 E {"davanti":"Interprete","gesti":"app","gira":"90:108 -120:-223 70:69","male":0,"ok":true,"pagina":true,"prova":"olo","quadro":[16,119,361,250],"resta":true,"scorre":"1900:65 700:64 2600:64","sezione":"interprete","tocchi":"11→11 11→11 11→11"}
+482.5473 E {"davanti":"Obiettivi","gesti":"app","gira":"90:107 -120:-223 70:71","male":3,"ok":false,"pagina":true,"prova":"olo","quadro":[16,119,361,260],"resta":true,"scorre":"1900:2! 700:1! 2600:1!","sezione":"obiettivi","tocchi":""}
+495.3738 E {"davanti":"Cuore","gesti":"app","gira":"90:107 -120:-222 70:71","male":3,"ok":false,"pagina":true,"prova":"olo","quadro":[16,119,361,260],"resta":true,"scorre":"1900:2! 700:1! 2600:1!","sezione":"cuore","tocchi":""}
+508.3505 E {"davanti":"Sonno","gesti":"app","gira":"90:134 -120:-210 70:68","male":3,"ok":false,"pagina":true,"prova":"olo","quadro":[16,119,361,280],"resta":true,"scorre":"1900:1! 700:0! 2600:2!","sezione":"sonno","tocchi":""}
+523.4085 E {"davanti":"Vitals","gesti":"app","gira":"90:105 -120:-206 70:65","male":0,"ok":true,"pagina":true,"prova":"olo","quadro":[11,119,370.66666666666663,260],"resta":true,"scorre":"1900:486 700:312 2600:538","sezione":"vitals","tocchi":"0→0 0→0 0→0"}
+537.8469 E {"davanti":"GitHub","gesti":"app","gira":"90:0! -120:0! 70:0!","male":9,"ok":false,"pagina":true,"prova":"olo","quadro":[11,973,370.66666666666663,260],"resta":true,"scorre":"1900:0! 700:0! 2600:0!","sezione":"github","tocchi":"0→niente 0→niente 0→niente"}
+541.9649 E {"davanti":"Supabase","ok":true,"ologramma":false,"prova":"olo","sezione":"supabase"}
