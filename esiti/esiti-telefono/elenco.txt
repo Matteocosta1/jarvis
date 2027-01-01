@@ -1,6 +1,6 @@
 total 4216
 drwxr-xr-x  13 runner  wheel     416 Jan  1 19:27 .
-drwxrwxrwt  23 root    wheel     736 Jan  1 19:30 ..
+drwxrwxrwt  23 root    wheel     736 Jan  1 19:31 ..
 -rw-r--r--   1 runner  wheel       4 Jan  1 19:27 fine.txt
 -rw-r--r--   1 runner  wheel  197802 Jan  1 19:25 foto-incrocio-aggiungi_il_burro.jpg
 -rw-r--r--   1 runner  wheel  189421 Jan  1 19:12 foto-inizio.jpg
