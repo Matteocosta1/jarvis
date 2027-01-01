@@ -528,3 +528,68 @@
 2477.4471 E {"arrivato":true,"chieste":0,"davanti":"LiDAR","detti":0,"dove":"199,185 182×41","fermo":33,"foglio":"","fuori":false,"nuove":0,"ok":true,"prova":"tocca","rumori":1,"sez":"lidar","tasto":"TEXTURE","tipo":9,"tolte":0}
 2478.8016 E {"arrivato":true,"chieste":0,"davanti":"LiDAR","detti":0,"dove":"11,714 371×36","fermo":81,"foglio":"","fuori":false,"nuove":7,"ok":true,"prova":"tocca","rumori":1,"sez":"lidar","tasto":"SCANSIONA","tipo":9,"tolte":35}
 2482.2084 E {"ok":true,"prova":"tocca-finita","schermate":1,"sez":"lidar","tasti":9}
+2486.3506 I finita tocca-4 in 327.3 s, fotogrammi 81127
+2486.3523 I fine
+2508.9643 V iOS: le voci sono cambiate
+2508.9650 V voci chieste
+2508.9956 V voci arrivate in 30 ms
+2509.3200 V iOS: le voci sono cambiate
+2521.0738 V iOS: le voci sono cambiate
+2523.0863 V iOS: le voci sono cambiate
+2524.2535 V iOS: le voci sono cambiate
+2526.9099 V iOS: le voci sono cambiate
+2528.1836 V iOS: le voci sono cambiate
+2529.7202 V iOS: le voci sono cambiate
+2531.2468 V iOS: le voci sono cambiate
+2533.3215 V iOS: le voci sono cambiate
+2535.6461 V iOS: le voci sono cambiate
+2537.3085 V iOS: le voci sono cambiate
+2538.5303 V iOS: le voci sono cambiate
+2539.2613 V iOS: le voci sono cambiate
+2539.2613 V voci chieste
+2539.2706 V voci arrivate in 9 ms
+2539.7033 V iOS: le voci sono cambiate
+2540.0900 V iOS: le voci sono cambiate
+2540.5592 V iOS: le voci sono cambiate
+2541.0542 V iOS: le voci sono cambiate
+2541.4710 V iOS: le voci sono cambiate
+2541.8299 V iOS: le voci sono cambiate
+2542.3466 V iOS: le voci sono cambiate
+2542.5365 V iOS: le voci sono cambiate
+2542.7684 V iOS: le voci sono cambiate
+2542.8723 V iOS: le voci sono cambiate
+2542.9756 V iOS: le voci sono cambiate
+2543.0909 V iOS: le voci sono cambiate
+2543.1933 V iOS: le voci sono cambiate
+2543.2973 V iOS: le voci sono cambiate
+2543.4252 V iOS: le voci sono cambiate
+2543.5344 V iOS: le voci sono cambiate
+2543.6380 V iOS: le voci sono cambiate
+2543.7431 V iOS: le voci sono cambiate
+2543.8442 V iOS: le voci sono cambiate
+2543.9476 V iOS: le voci sono cambiate
+2544.0573 V iOS: le voci sono cambiate
+2544.1743 V iOS: le voci sono cambiate
+2544.2764 V iOS: le voci sono cambiate
+2544.4148 V iOS: le voci sono cambiate
+2544.5311 V iOS: le voci sono cambiate
+2544.6566 V iOS: le voci sono cambiate
+2544.7601 V iOS: le voci sono cambiate
+2544.8588 V iOS: le voci sono cambiate
+2544.9623 V iOS: le voci sono cambiate
+2545.0709 V iOS: le voci sono cambiate
+2545.1713 V iOS: le voci sono cambiate
+2545.2714 V iOS: le voci sono cambiate
+2545.3900 V iOS: le voci sono cambiate
+2545.5024 V iOS: le voci sono cambiate
+2545.6038 V iOS: le voci sono cambiate
+2545.7101 V iOS: le voci sono cambiate
+2545.8192 V iOS: le voci sono cambiate
+2545.9224 V iOS: le voci sono cambiate
+2546.0242 V iOS: le voci sono cambiate
+2546.1648 V iOS: le voci sono cambiate
+2546.2660 V iOS: le voci sono cambiate
+2546.4694 V iOS: le voci sono cambiate
+2546.6703 V iOS: le voci sono cambiate
+2546.9765 V iOS: le voci sono cambiate
+2547.3058 V iOS: le voci sono cambiate
