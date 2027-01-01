@@ -61,3 +61,22 @@
 629.6164 E {"accese":"Meteo","ascolta":true,"attesa":1.6000000000000001,"davanti":"Meteo","microfono":false,"modo":"sua","ok":true,"prova":"volo","sentinella":false,"sez":"Scanner","tornata":"Scanner"}
 632.3448 I volo Interprete dietro 0.1: davanti Interprete
 638.4956 E {"accese":"Meteo","ascolta":true,"attesa":0.10000000000000001,"davanti":"Meteo","microfono":false,"modo":"dietro","ok":true,"prova":"volo","sentinella":false,"sez":"Interprete","tornata":"Interprete"}
+639.1164 I volo Interprete chiusa 0.1: davanti Interprete
+642.2679 E {"accese":"","attesa":0.10000000000000001,"davanti":"-","microfono":false,"modo":"chiusa","ok":true,"prova":"volo","sentinella":false,"sez":"Interprete"}
+642.4280 I volo Interprete sua 0.1: davanti Interprete
+648.5622 E {"accese":"Meteo","ascolta":true,"attesa":0.10000000000000001,"davanti":"Meteo","microfono":false,"modo":"sua","ok":true,"prova":"volo","sentinella":false,"sez":"Interprete","tornata":"Interprete"}
+649.1720 I volo Interprete dietro 0.5: davanti Interprete
+655.7119 E {"accese":"Meteo","ascolta":true,"attesa":0.5,"davanti":"Meteo","microfono":false,"modo":"dietro","ok":true,"prova":"volo","sentinella":false,"sez":"Interprete","tornata":"Interprete"}
+656.3764 I volo Interprete chiusa 0.5: davanti Interprete
+659.9130 E {"accese":"","attesa":0.5,"davanti":"-","microfono":true,"modo":"chiusa","ok":false,"prova":"volo","sentinella":false,"sez":"Interprete"}
+660.0496 I volo Interprete sua 0.5: davanti Interprete
+666.6248 E {"accese":"Meteo","ascolta":true,"attesa":0.5,"davanti":"Meteo","microfono":false,"modo":"sua","ok":true,"prova":"volo","sentinella":false,"sez":"Interprete","tornata":"Interprete"}
+667.2166 I volo Interprete dietro 1.1: davanti Interprete
+674.4932 E {"accese":"Meteo","ascolta":true,"attesa":1.1000000000000001,"davanti":"Meteo","microfono":false,"modo":"dietro","ok":true,"prova":"volo","sentinella":false,"sez":"Interprete","tornata":"Interprete"}
+675.0953 I volo Interprete chiusa 1.1: davanti Interprete
+680.0171 E {"accese":"","attesa":1.1000000000000001,"davanti":"-","microfono":false,"modo":"chiusa","ok":true,"prova":"volo","sentinella":false,"sez":"Interprete"}
+680.1320 I volo Interprete sua 1.1: davanti Interprete
+689.0632 E {"accese":"Meteo","ascolta":true,"attesa":1.1000000000000001,"davanti":"Meteo","microfono":false,"modo":"sua","ok":true,"prova":"volo","sentinella":false,"sez":"Interprete","tornata":"Interprete"}
+689.8419 I volo Interprete dietro 1.6: davanti Interprete
+697.4948 E {"accese":"Meteo","ascolta":true,"attesa":1.6000000000000001,"davanti":"Meteo","microfono":false,"modo":"dietro","ok":true,"prova":"volo","sentinella":false,"sez":"Interprete","tornata":"Interprete"}
+698.1056 I volo Interprete chiusa 1.6: davanti Interprete
