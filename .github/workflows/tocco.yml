@@ -584,6 +584,7 @@ jobs:
     runs-on: xcode-27
     timeout-minutes: 130
     env:
+      GH_TOKEN: ${{ github.token }}
       MESSAGGIO: ${{ github.event.head_commit.message }}
     steps:
       - uses: actions/checkout@v4
@@ -622,6 +623,12 @@ jobs:
       - name: Compila JARVIS
         run: |
           set -o pipefail
+          # 1 gen 2027: l'app già compilata in un giro di oggi («[tocco-cielo] app 123456 27: volo»): venti minuti di Mac in meno
+          ALTRO=$(echo "$MESSAGGIO" | head -1 | grep -oE "app [0-9]+" | grep -oE "[0-9]+" | head -1 || true)
+          if [ -n "$ALTRO" ]; then
+            mkdir -p /tmp/app-cielo /tmp/scarica; for i in 1 2 3 4 5; do gh run download "$ALTRO" -R "${{ github.repository }}" -n app-cielo -D /tmp/scarica && break; sleep 10; done
+            cp /tmp/scarica/app-cielo.tgz /tmp/app-cielo.tgz; tar -C /tmp/app-cielo -xzf /tmp/app-cielo.tgz; ls -d /tmp/app-cielo/*.app; echo "app dal giro $ALTRO" > esiti/avvisi.txt; exit 0
+          fi
           # 29 dic sera: [fili] trova due fili che toccano la stessa cosa insieme, [memoria] la memoria usata dopo averla lasciata (l'app va molto più piano)
           PIU=(); echo "$MESSAGGIO" | grep -q "\[fili\]" && PIU=(-enableThreadSanitizer YES ENABLE_DEBUG_DYLIB=NO); echo "$MESSAGGIO" | grep -q "\[memoria\]" && PIU=(-enableAddressSanitizer YES ENABLE_DEBUG_DYLIB=NO); echo "in più: ${PIU[*]:-}"
           xcodebuild -project "Untitled Project.xcodeproj" -scheme "Untitled Project" -configuration Debug -destination "id=$UDID" ${PIU[@]+"${PIU[@]}"} \
@@ -685,7 +692,10 @@ jobs:
             xcrun simctl status_bar "$1" override --time "21:30" --batteryLevel 100 --cellularBars 4 || true
           }
           prepara "$UDID"; cp /tmp/prove27.txt /tmp/tocco/prove.txt
-          perl -e 'alarm shift; exec @ARGV' 4500 xcodebuild test-without-building -project robot/Dito.xcodeproj -scheme Dito -destination "id=$UDID" -derivedDataPath ddRobot > esiti/robot-giro.log 2>&1 || true
+          prova() { perl -e 'alarm shift; exec @ARGV' 4500 xcodebuild test-without-building -project robot/Dito.xcodeproj -scheme Dito -destination "id=$UDID" -derivedDataPath ddRobot > esiti/robot-giro.log 2>&1 || true; }
+          cp /tmp/tocco/prove.txt /tmp/prove27.txt 2>/dev/null || true; prova
+          # 1 gen 2027: su un Mac molto lento il robot non risponde al primo comando e il giro finisce vuoto: si rifà una volta
+          if grep -qE "robot muto al comando [1-3]$" /tmp/tocco/spia.log 2>/dev/null; then echo "muto all'inizio: si rifà"; mkdir -p esiti/muto; mv /tmp/tocco/* esiti/muto/ || true; cp /tmp/prove27.txt /tmp/tocco/prove.txt; sleep 20; prova; fi
           tail -5 esiti/robot-giro.log; tail -5 /tmp/tocco/robot.log; grep " I " /tmp/tocco/spia.log | tail -20
           mkdir -p /tmp/esiti-telefono; mv /tmp/tocco/* /tmp/esiti-telefono/ || true
           # quello che SwiftUI si è lamentato di fare, prima che l'iPhone si spenga
@@ -811,7 +821,10 @@ jobs:
           xcrun simctl install "$UDID" "$APP"; xcrun simctl privacy "$UDID" grant all "$ID" || true; xcrun simctl privacy "$UDID" grant contacts "$ID" || true
           xcrun simctl location "$UDID" set 45.4642,9.19 || true
           xcrun simctl status_bar "$UDID" override --time "21:30" --batteryLevel 100 --cellularBars 4 || true
-          perl -e 'alarm shift; exec @ARGV' 4500 xcodebuild test-without-building -project robot/Dito.xcodeproj -scheme Dito -destination "id=$UDID" -derivedDataPath ddRobot > esiti/robot-giro.log 2>&1 || true
+          prova() { perl -e 'alarm shift; exec @ARGV' 4500 xcodebuild test-without-building -project robot/Dito.xcodeproj -scheme Dito -destination "id=$UDID" -derivedDataPath ddRobot > esiti/robot-giro.log 2>&1 || true; }
+          cp /tmp/tocco/prove.txt /tmp/prove18.txt 2>/dev/null || true; prova
+          # 1 gen 2027: su un Mac molto lento il robot non risponde al primo comando e il giro finisce vuoto: si rifà una volta
+          if grep -qE "robot muto al comando [1-3]$" /tmp/tocco/spia.log 2>/dev/null; then echo "muto all'inizio: si rifà"; mkdir -p esiti/muto; mv /tmp/tocco/* esiti/muto/ || true; cp /tmp/prove18.txt /tmp/tocco/prove.txt; sleep 20; prova; fi
           tail -5 esiti/robot-giro.log; tail -5 /tmp/tocco/robot.log; grep " I " /tmp/tocco/spia.log | tail -20
 
       - name: Le lamentele di SwiftUI
