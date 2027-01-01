@@ -1,40 +1,40 @@
-517.8593 F 104
-517.9634 F 104
-518.0672 F 104
-518.1735 F 106
-518.2767 F 103
-518.7166 F 181
-518.7166 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezEDITH n1 accEDITH navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
-518.7839 F 67
-519.0342 F 50
-519.1716 F 90
-519.2266 F 55
-519.2265 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezEDITH n1 accEDITH navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,0
-519.4672 F 105
-519.6056 F 53
-520.4761 F 109
-520.4760 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 acc navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
-521.1562 F 106
-521.2612 F 105
-521.3672 F 106
-521.4750 F 108
-521.5798 F 105
-522.0108 F 110
-522.0108 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezEDITH n1 accEDITH navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
-522.3456 F 58
-522.4508 F 46
-522.4508 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezEDITH n1 accEDITH navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,0
-522.4979 F 47
-522.6006 F 103
-522.6672 F 67
-522.7134 F 46
-523.6457 E {"ok":true,"poi-max":110,"poi-su":139,"poi-tot":477,"prima-max":181,"prima-su":220,"prima-tot":602,"prova":"apertura","sez":"edith"}
-525.5672 F 115
-525.5672 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 acc navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
-526.2092 F 108
-526.3172 F 108
-526.4237 F 106
-526.5295 F 106
-526.6343 F 105
-527.4597 F 476
-527.4597 B 325 libsystem_kernel.dylib`__psynch_cvwait < libsystem_pthread.dylib`_pthread_cond_wait < libc++.1.dylib`_ZNSt3__118condition_variable4waitERNS_11unique_lockINS_5mutexEEE < RenderBox`_ZN2RB13ImageProvider10wait_phaseENS0_5PhaseE < RenderBox`_ZN2RB13ImageProvider20copy_image_block_setEP15CGImageProviderRK6CGRectRK6CGSizePK14__CFDictionary < CoreGraphics`imageProvider_retain_data < CoreGraphics`CGDataProviderRetainData < CoreGraphics`provider_for_destination_retain_data < CoreGraphics`CGDataProviderRetainData < CoreGraphics`CGAccessSessionCreate < CoreGraphics`img_data_lock < CoreGraphics`CGSImageDataLock < CoreGraphics`ripc_AcquireRIPImageData < CoreGraphics`ripc_DrawImage < CoreGraphics`CGContextDrawImageWithOptions < CoreGraphics`CGContextDrawImage < SceneKit`C3DCreateCGBitmapContextRefFromCGImageRef < SceneKit`C3DImageCacheBitmap < SceneKit`-[SCNMaterialProperty _updateC3DImageWithContents:] < Untitled Project.debug.dylib`$s16Untitled_Project18OlogrammaOrganismoC9etichetta33_A199FCF0A341CAE467567E6B11A9955CLLySo7SCNNodeCSgSS_AA12EtichettaOloV5StileOs5SIMD3VySfGtF < Untitled Project.debug.dylib`$s16Untitled_Project18OlogrammaOrganismoC8aggiornayyAA04DatiD0VF < Untitled Project.debug.dylib`$s16Untitled_Project17PannelloOrganismoV4bodyQrvgyycfU1_ < SwiftUICore`$s7SwiftUI25_AppearanceActionModifierV9MergedBox33_3EDE22C3B37C9BBEF12EC9D1A4B340F3LLC6updateyyFyycfU_ < SwiftUICore`$s7SwiftUI6UpdateO6ActionV14callAsFunctionyyF < SwiftUICore`$s7SwiftUI6UpdateO15dispatchActionsyyFZ < SwiftUICore`$s7SwiftUI6UpdateO3endyyFZ < SwiftUICore`$sSo9NSRunLoopC7SwiftUIE11addObserveryyyycFZySo05CFRunbF3RefaSg_So0gB8ActivityVSvSgtcfU_Tf4ddd_n < CoreFoundation`__CFRUNLOOP_IS_CALLING_OUT_TO_AN_OBSERVER_CALLBACK_FUNCTION__ < CoreFoundation`__CFRunLoopDoObservers < CoreFoundation`__CFRunLoopRun < CoreFoundation`CFRunLoopRunSpecific < GraphicsServices`GSEventRunModal < UIKitCore`-[UIApplication _run] < UIKitCore`UIApplicationMain < SwiftUI`$s7SwiftUI17KitRendererCommon33_ACC2C5639A7D76F611E170E831FCA491LLys5NeverOyXlXpFAESpySpys4Int8VGSgGXEfU_ < SwiftUI`$s7SwiftUI6runAppys5NeverOxAA0D0RzlF < SwiftUI`$s7SwiftUI3AppPAAE4mainyyFZ < Untitled Project.debug.dylib`$s16Untitled_Project9JarvisAppV5$mainyyFZ < Untitled Project.debug.dylib`__debug_main_executable_dylib_entry_point < 0x1030293d4 < 0x103156b98
+574.2519 F 68
+574.2519 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 acc navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
+575.8216 F 77
+575.8215 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezWiretap n1 accWiretap navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
+575.8673 F 46
+576.2021 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezWiretap n1 accWiretap navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,0
+576.4175 F 66
+576.4674 F 50
+577.4299 E {"ok":true,"poi-max":77,"poi-su":91,"poi-tot":239,"prima-max":229,"prima-su":252,"prima-tot":405,"prova":"apertura","sez":"wiretap"}
+579.1377 F 54
+579.1377 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 acc navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
+580.7858 F 143
+580.7858 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezScanner n1 accScanner navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
+580.8848 F 99
+581.2689 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezScanner n1 accScanner navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,0
+581.4028 F 66
+581.4979 F 95
+581.7915 G orecchio scanner 145 chiesto: voluto false dietro false chiusa false
+582.4273 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 acc navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
+583.4897 G orecchio scanner 145 congedato: voluto true
+583.4922 G orecchio via 145
+585.0838 F 60
+585.0838 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezScanner n1 accScanner navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
+585.3922 F 50
+585.4799 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezScanner n1 accScanner navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,0
+585.6684 F 66
+586.0478 F 47
+586.0723 G orecchio scanner 8453 chiesto: voluto false dietro false chiusa false
+586.7115 E {"ok":true,"poi-max":66,"poi-su":82,"poi-tot":223,"prima-max":142,"prima-su":168,"prima-tot":403,"prova":"apertura","sez":"scanner"}
+588.4263 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 acc navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
+589.4886 G orecchio scanner 8453 congedato: voluto true
+589.4905 G orecchio via 8453
+590.1081 F 206
+590.1081 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezSentinella n1 accSentinella navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
+590.2977 F 45
+590.4006 F 66
+590.5256 F 125
+590.5930 F 67
+590.5930 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezSentinella n1 accSentinella navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,0
+590.7339 F 48
