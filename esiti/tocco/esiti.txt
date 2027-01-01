@@ -298,3 +298,33 @@
 2337.5472 E {"dove":"82,722 46×18","ferma-ms":172,"ok":true,"prova":"ws-tocco","tasto":"Denim"}
 2338.9779 R pagina ferma dopo in cima: 718 ms, da -82 a 0 di 877
 2340.4051 E {"ok":true,"prova":"ws-spenta"}
+2350.7615 E {"chiesta":true,"ok":true,"prova":"ws-elimina","tolta":true}
+2350.7623 E {"chieste":112,"errori":"-","ok":true,"prova":"ws-mai"}
+2351.7659 E {"davanti":"-","ok":true,"progetto":false,"prova":"ws-chiuso"}
+2358.4970 E {"ok":true,"prova":"ws-impostazioni"}
+2359.5204 I finita workshop in 374.6 s, fotogrammi 23344
+2359.5206 I prova workshop-isola
+2359.5218 E {"ok":true,"prova":"ws-racconto","scene":9}
+2362.6017 E {"davanti":"Workshop","errore":"-","ferma-ms":1786,"ms":3078,"ok":false,"presa":true,"prova":"ws-apre"}
+2363.1327 E {"ok":true,"prova":"ws-isola-permesso"}
+2363.3082 I isola del Workshop: senza gettone
+2363.3436 E {"frase":"crea un'app per i lotti in magazzino","ms":210,"ok":true,"prova":"ws-voce","risposta":"Ci lavoro, Sir: di solito un paio di minuti. Può fare altro, Le dico io quando è pronta."}
+2365.9880 E {"ok":true,"prova":"ws-isola-nata","quante":1,"stato":"ContentState(tipo: \"workshop\", esci: nil, sigla: nil, coloreSigla: nil, oraMezzo: nil, freccia: nil, via: nil, metri: nil, riga: \"Magazzino · leggo la richiesta\", inizio: nil, pausaSecondi: nil, fase: Optional(\"CAPISCO\"), segno: Optional(\"APP\"), male: Optional(false), passi: Optional([Untitled_Project.AttivitaJarvis.PassoIsola(t: \"CAPISCO\", s: \"fa\"), Untitled_Project.AttivitaJarvis.PassoIsola(t: \"PROGETTO\", s: \"\"), Untitled_Project.AttivitaJarvis.PassoIsola(t: \"CODICE\", s: \"\"), Untitled_Project.AttivitaJarvis.PassoIsola(t: \"PROVA\", s: \"\"), Untitled_Project.AttivitaJarvis.PassoIsola(t: \"PRONTA\", s: \"\")]))"}
+2379.1343 E {"chieste":"1","ok":true,"prova":"ws-guarda"}
+2397.7854 E {"ok":true,"prova":"ws-isola-fine","stato":"nessuna"}
+2398.3796 I isola del Workshop: senza gettone
+2398.4039 E {"frase":"prova magazzino","ms":167,"ok":true,"prova":"ws-voce","risposta":"Provo Magazzino, Sir."}
+2399.6671 E {"gettone":"[\"gettone\": , \"id\": magazzino, \"azione\": isola]","ok":true,"prova":"ws-isola-nascosta"}
+2400.6866 I finita workshop-isola in 41.2 s, fotogrammi 23999
+2400.6868 I prova workshop-corsa
+2400.6875 E {"ok":true,"prova":"ws-racconto","scene":9}
+2402.2752 E {"davanti":"Workshop","errore":"-","ferma-ms":285,"ms":1586,"ok":true,"presa":true,"prova":"ws-apre"}
+2403.5864 I isola del Workshop: senza gettone
+2403.6058 E {"frase":"crea un'app per i lotti in magazzino","ms":99,"ok":true,"prova":"ws-voce","risposta":"Ci lavoro, Sir: di solito un paio di minuti. Può fare altro, Le dico io quando è pronta."}
+2405.7684 E {"ok":true,"prova":"ws-chiudi"}
+2407.1287 E {"chiusa-ms":0,"ferma-aprendo-ms":307,"ferma-chiudendo-ms":194,"ok":true,"prova":"ws-corsa","volta":0}
+2408.1122 E {"chiusa-ms":92,"ferma-aprendo-ms":235,"ferma-chiudendo-ms":176,"ok":true,"prova":"ws-corsa","volta":1}
+2409.3262 E {"chiusa-ms":0,"ferma-aprendo-ms":249,"ferma-chiudendo-ms":191,"ok":true,"prova":"ws-corsa","volta":2}
+2410.2962 E {"chiusa-ms":140,"ferma-aprendo-ms":221,"ferma-chiudendo-ms":138,"ok":true,"prova":"ws-corsa","volta":3}
+2417.7649 E {"chiusa-ms":-1,"ferma-aprendo-ms":210,"ferma-chiudendo-ms":183,"ok":false,"prova":"ws-corsa","volta":4}
+2420.0451 E {"chiusa-ms":114,"ferma-aprendo-ms":254,"ferma-chiudendo-ms":200,"ok":true,"prova":"ws-corsa","volta":5}

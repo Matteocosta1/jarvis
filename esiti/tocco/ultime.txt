@@ -1,40 +1,40 @@
-2336.7956 F 70
-2336.7920 T su 105.0 731.7 arrivato 2336.8417
-2336.8418 M 0
-2336.8437 P tick
-2336.9673 F 172
-2337.1007 F 117
-2337.1506 F 50
-2337.2840 F 90
-2337.5472 E {"dove":"82,722 46×18","ferma-ms":172,"ok":true,"prova":"ws-tocco","tasto":"Denim"}
-2337.5507 F 150
-2337.6150 G fascia -1 riceve? accesa true spenta false rett (359.8500000000001, 119.16666666666666, 38.0, 105.18465914023201) dito (350.0, 260.0) dentro false foglio false stato 0
-2337.6151 G fascia 1 riceve? accesa false spenta false rett (0.0, 0.0, 0.0, 0.0) dito (350.0, 260.0) dentro false foglio false stato 0
-2337.5764 T giu 350.0 260.0 arrivato 2337.6158
-2337.6346 F 67
-2337.7016 F 67
-2337.8264 T su 350.0 700.0 arrivato 2337.8603
-2337.8603 M 8
-2337.8685 F 133
-2337.9506 F 82
-2338.0506 F 100
-2338.1173 F 67
-2338.2173 F 100
-2338.2673 F 50
-2338.3674 F 100
-2338.4339 F 67
-2338.5511 F 117
-2338.6172 F 66
-2338.7339 F 117
-2338.9006 F 133
-2338.9779 R pagina ferma dopo in cima: 718 ms, da -82 a 0 di 877
-2338.9840 F 83
-2339.2505 F 267
-2339.4006 F 133
-2339.5340 F 117
-2339.6506 F 99
-2339.8516 F 183
-2340.1009 F 232
-2340.2508 F 100
-2340.3007 F 50
-2340.4051 E {"ok":true,"prova":"ws-spenta"}
+2417.8498 F 199
+2417.8497 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
+2418.0005 F 99
+2418.2005 F 200
+2418.3172 F 117
+2418.4340 F 117
+2418.4839 F 50
+2418.7340 F 49
+2419.0376 F 254
+2419.0376 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezWorkshop n1 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
+2419.0839 F 46
+2419.1545 F 71
+2419.3437 F 148
+2419.5009 F 94
+2419.5338 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezWorkshop n1 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,0
+2419.7773 F 243
+2419.8514 F 74
+2420.0006 F 126
+2420.0451 E {"chiusa-ms":114,"ferma-aprendo-ms":254,"ferma-chiudendo-ms":200,"ok":true,"prova":"ws-corsa","volta":5}
+2420.0505 F 50
+2420.1553 G fascia -1 riceve? accesa true spenta false rett (359.8500000000001, 119.16666666666666, 38.0, 105.18465914023201) dito (359.66666666666663, 81.0) dentro false foglio false stato 0
+2420.1554 G fascia 1 riceve? accesa false spenta false rett (0.0, 0.0, 0.0, 0.0) dito (359.66666666666663, 81.0) dentro false foglio false stato 0
+2420.0670 T giu 359.7 81.0 arrivato 2420.1559
+2420.1337 T su 359.7 81.0 arrivato 2420.1590
+2420.1590 M 0
+2420.1595 P tick
+2420.2646 F 214
+2420.2645 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
+2420.3339 F 69
+2420.4339 F 100
+2420.4840 F 50
+2420.5839 F 100
+2420.6505 F 67
+2420.7339 F 83
+2420.8173 F 63
+2420.9339 F 98
+2421.0173 F 67
+2421.1172 F 65
+2421.3992 F 49
+2421.5984 F 199
