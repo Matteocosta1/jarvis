@@ -1,4 +1,14 @@
-total 8
-drwxr-xr-x   3 runner  wheel   96 Jan  1 16:19 .
-drwxrwxrwt  17 root    wheel  544 Jan  1 16:23 ..
--rw-r--r--   1 runner  wheel   32 Jan  1 16:19 prove.txt
+total 4320
+drwxr-xr-x  13 runner  wheel     416 Jan  1 16:25 .
+drwxrwxrwt  17 root    wheel     544 Jan  1 16:23 ..
+-rw-r--r--   1 runner  wheel  189696 Jan  1 16:25 foto-inizio.jpg
+-rw-r--r--   1 runner  wheel  277085 Jan  1 16:25 foto-tocca-impostazioni-1.jpg
+-rw-r--r--   1 runner  wheel  277341 Jan  1 16:25 foto-tocca-impostazioni-2.jpg
+-rw-r--r--   1 runner  wheel  277030 Jan  1 16:25 foto-tocca-impostazioni-3.jpg
+-rw-r--r--   1 runner  wheel  277050 Jan  1 16:25 foto-tocca-impostazioni-4.jpg
+-rw-r--r--   1 runner  wheel  277368 Jan  1 16:25 foto-tocca-impostazioni-5.jpg
+-rw-r--r--   1 runner  wheel  277373 Jan  1 16:25 foto-tocca-impostazioni-6.jpg
+-rw-r--r--   1 runner  wheel  277070 Jan  1 16:25 foto-tocca-impostazioni.jpg
+-rw-r--r--   1 runner  wheel      32 Jan  1 16:19 prove.txt
+-rw-r--r--   1 runner  wheel     610 Jan  1 16:25 robot.log
+-rw-r--r--   1 runner  wheel   58588 Jan  1 16:25 spia.log
