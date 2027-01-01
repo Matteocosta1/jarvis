@@ -533,7 +533,7 @@ struct VistaMessaggi: View {
                 }
             }
         }
-        .onChange(of: dettatura.testo) { _, nuovo in if dettatura.attivo { testo = (base + " " + nuovo).trimmingCharacters(in: .whitespaces) } }
+        .seCambia(dettatura.testo) { _, nuovo in if dettatura.attivo { testo = (base + " " + nuovo).trimmingCharacters(in: .whitespaces) } }
     }
 
     @State private var base = ""
@@ -645,7 +645,7 @@ struct VistaTelefono: View {
         }
         .task { contatti = await Rubrica.tutti(); caricato = true }
         .onAppear { prendiRichiesta() }
-        .onChange(of: dietro) { _, d in if !d { prendiRichiesta() } }
+        .seCambia(dietro) { _, d in if !d { prendiRichiesta() } }
         .confirmationDialog(daChiamare.map { "Chiamo \($0.0)?" } ?? "", isPresented: Binding(get: { daChiamare != nil }, set: { if !$0 { daChiamare = nil } }), titleVisibility: .visible) {
             Button("Chiama") { if let d = daChiamare { chiama(nome: d.0, numero: d.1) } }
             Button("Annulla", role: .cancel) {}

@@ -96,19 +96,19 @@ struct Interprete: View {
             if !Task.isCancelled { accendiOrecchio() }
         }
         // il microfono dei comandi resta acceso solo tra un turno e l'altro: nei turni il microfono è dell'Interprete
-        .onChange(of: motore.fase) { _, f in
+        .seCambia(motore.fase) { _, f in
             if f != .attesa { orecchio.ferma(); return }
             riaccendiOrecchio()
         }
         // la lingua arrivata da fuori mentre il pannello è aperto («Jarvis, inglese» detto a JARVIS): si parte con quella
-        .onChange(of: lingua) { _, l in
+        .seCambia(lingua) { _, l in
             guard let l, l != cambiata else { return }
             cambiata = l
             scegliendo = false
             motore.prepara(lingua: l)
             riaccendiOrecchio()
         }
-        .onChange(of: automatico) { _, v in motore.automatico = v }
+        .seCambia(automatico) { _, v in motore.automatico = v }
         .onDisappear { chiuso = true; orecchio.ferma(); motore.ferma(); finitoDallaTab() }
         .pausaDietro(ferma: { orecchio.vaDietro(); motore.ferma() },       // MARK XI: dietro in pausa
                      riprendi: { orecchio.tornaDavanti(); accendiOrecchio() })
@@ -135,10 +135,10 @@ struct Interprete: View {
             linguaTab = l
             return nil
         }
-        .onChange(of: motore.fase) { _, f in
+        .seCambia(motore.fase) { _, f in
             if f == .attesa { finitoDallaTab() }
         }
-        .onChange(of: dietroTab) { _, d in
+        .seCambia(dietroTab) { _, d in
             guard !d, let l = linguaTab else { return }                    // tornata davanti: la lingua scelta nella 3V
             linguaTab = nil
             if l.codice != lin?.codice { scegli(l) }

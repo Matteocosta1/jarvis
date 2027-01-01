@@ -1287,7 +1287,7 @@ struct VinileDock: View {
         TimelineView(.animation(minimumInterval: nil, paused: da == nil)) { t in
             IconaVinile().rotationEffect(.degrees(angolo(t.date)))
         }
-        .onChange(of: (lettore.suona || shazam.suonaDentro) && !ridotto, initial: true) { _, gira in
+        .seCambia((lettore.suona || shazam.suonaDentro) && !ridotto, initial: true) { _, gira in
             if gira {
                 if da == nil { da = Date() }
             } else if da != nil {

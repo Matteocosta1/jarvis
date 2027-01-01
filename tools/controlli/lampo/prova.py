@@ -3,6 +3,7 @@
 Una sezione con la fotocamera o il microfono ci mette un attimo ad accendersi, a tradurre, a scaricare la voce: se in quell'attimo la si chiude o la si
 manda dietro, niente deve accendersi, parlare o ascoltare dopo. Prende le funzioni VERE di Sentinella, Interprete, Trainer, Shazam, Musica, Wiretap (e
 DETTA, che è lo stesso) e dell'orecchio dei comandi, ci mette sotto una fotocamera, un microfono e una voce finti coi loro tempi, e prova tutti i momenti (gratis, pochi secondi).
+E `seCambia` (PaginaPiena.swift), l'`.onChange` che non si perde: uno SwiftUI finto che salta le azioni a caso, in 400 storie di cambi.
    python3 tools/controlli/lampo/prova.py
 Se si ferma, un pezzo ha cambiato nome: si aggiorna qui insieme al codice."""
 import os, pathlib, re, subprocess, sys
@@ -64,6 +65,9 @@ pezzi = {
     "WIRETAP": prendi("Wiretap.swift", r"final class Wiretap: ObservableObject", ["var partenza", "var fermataAlla", "final class Debole", "var accesi", "var unAltroAscolta", r"func avvia\(da", r"func ferma\(\)"]),
     "SHAZAM": prendi("AscoltoShazam.swift", r"final class AscoltoShazam", [r"func chiudiMicrofono\(\)"]),
 }
+t = (APP / "PaginaPiena.swift").read_text(encoding="utf-8"); i = t.find("final class ValoreDetto<")
+if i < 0: sys.exit("error: PaginaPiena.swift: non trovo ValoreDetto")
+pezzi["VALOREDETTO"] = "@MainActor " + t[i:chiusa(t, i)]
 m = (QUI / "Lampo.swift").read_text(encoding="utf-8")
 for k, v in pezzi.items():
     if f"//«{k}»" not in m: sys.exit("error: Lampo.swift senza " + k)

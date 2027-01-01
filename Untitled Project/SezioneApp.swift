@@ -535,8 +535,8 @@ struct VistaApp: View {
         conLavori
             .onChange(of: desc) { _, _ in leggiTipo() }
             // 15.0 (13): la notifica toccata apre l'app di cui parla (pronta) o dice com'è andata (errore), come il mockup
-            .onChange(of: officina.daAprire, initial: true) { _, _ in apriDaNotifica() }
-            .onChange(of: progetti) { prima, ora in apriDaNotifica(); finiti(prima, ora) }
+            .seCambia(officina.daAprire, initial: true) { _, _ in apriDaNotifica() }
+            .seCambia(progetti) { prima, ora in apriDaNotifica(); finiti(prima, ora) }
             .regia("Workshop", stato: testoSchermo, azioni: azioniRegia)
             .schedaTab("Workshop", perLaTab) { await toccoTab($0) }              // 15.0 (12): la scheda nella 3V
             // 15.0 (11): l'app aperta sale dal basso sopra la sezione (come `#appF` del mockup: 0,35 s, la curva dei fogli)
@@ -607,7 +607,7 @@ struct VistaApp: View {
             if alLavoro { officina.esco() }
         }
         .chiudiFoglioDietro { if !daTab { dettatura.ferma() } }         // 1 gen 2027: come i Messaggi (CREA A VOCE della tab alta invece ascolta da dietro)
-        .onChange(of: dettatura.testo) { _, nuovo in
+        .seCambia(dettatura.testo) { _, nuovo in
             guard dettatura.attivo, !daTab else { return }          // dalla tab la frase non va nel campo CREA di qui
             desc = (baseDettatura + " " + nuovo).trimmingCharacters(in: .whitespaces)
         }
@@ -627,11 +627,11 @@ struct VistaApp: View {
             Task { await creaDaTab() }
         }
         // l'ascolto finito da solo (iOS, un'altra sezione col microfono): quello che ha detto si crea lo stesso
-        .onChange(of: dettatura.attivo) { _, acceso in
+        .seCambia(dettatura.attivo) { _, acceso in
             if !acceso && daTab { Task { await creaDaTab() } }
         }
         // l'app creata dalla tab: «Pronta» (o l'errore) arriva anche lì
-        .onChange(of: statoTabApp) { _, _ in
+        .seCambia(statoTabApp) { _, _ in
             guard let id = tabApp, let a = progetti.first(where: { $0.id == id }) else { return }
             if a.pronta { tabTesto = "Pronta: \(a.nome). La trova nel Workshop."; tabApp = nil }
             else if a.storta { tabTesto = "\(a.daProvare ? "Da provare" : "Non finita"): \(a.nome). Si apre lo stesso, nel Workshop."; tabApp = nil }

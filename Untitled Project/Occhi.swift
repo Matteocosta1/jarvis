@@ -545,7 +545,7 @@ struct Occhi: View {
                                 .onChanged { _ in premeREC() }
                                 .onEnded { _ in lasciaREC() }
                         )
-                        .onChange(of: ditoREC) { _, giu in if !giu { ditoPerso() } }
+                        .seCambia(ditoREC) { _, giu in if !giu { ditoPerso() } }
                         .allowsHitTesting(agganciato && !scattando && !registrando)
                         .accessibilityElement()
                         .accessibilityAddTraits(.isButton)
@@ -601,12 +601,12 @@ struct Occhi: View {
         .animation(.spring(duration: 0.45, bounce: 0.4), value: tastoAereo)
         .animation(.easeOut(duration: 0.3), value: cielo.foglio)
         .onChange(of: zoom) { if stelle.acceso { stelle.zoomato(Double(zoom)) } else { aggiornaCampo() } }
-        .onChange(of: zoomDelCielo) { _, suo in
+        .seCambia(zoomDelCielo) { _, suo in
             // senza bussola lo zoom è solo del cielo (0,5 · 1 · 2 · 3); chiuso il cielo tornano quelli della fotocamera
             if suo { preselezioni = [0.5, 1, 2, 3]; zoomMassimo = 8; zoom = 1 } else { leggiZoom(); motore.zoom(1, animato: false) }
         }
-        .onChange(of: stelle.acceso) { _, si in if !si, senzaCamera { chiudiSenzaCamera() } }
-        .onChange(of: fotoAperte) { _, aperte in stelle.pausa(.foto, aperte) }        // sotto FOTO il cielo sta fermo
+        .seCambia(stelle.acceso) { _, si in if !si, senzaCamera { chiudiSenzaCamera() } }
+        .seCambia(fotoAperte) { _, aperte in stelle.pausa(.foto, aperte) }        // sotto FOTO il cielo sta fermo
         // MARK XI: dietro la fotocamera si ferma (l'ultima immagine resta), davanti riparte col suo suono
         .pausaDietro(ferma: { dietroOra = true; motore.ferma(); fonte = nil; stelle.pausa(.dietro, true) },  // 4 nov: anche la pagina della fonte (iOS) si chiude
                      riprendi: {
@@ -616,7 +616,7 @@ struct Occhi: View {
                          stelle.pausa(.dietro, false)
                          Suoni.aperturaCamera()
                      })
-        .onChange(of: raggi.guasto) { _, g in
+        .seCambia(raggi.guasto) { _, g in
             // l'anatomia non si è caricata: come il mockup, JARVIS lo dice e i raggi X si spengono
             guard g else { return }
             raggi.guasto = false

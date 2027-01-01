@@ -311,7 +311,7 @@ struct BarraSezione<Tasti: View>: View {
             fondo = y
             if !dietro { TendinaOvunque.fondoTestata = y }
         }
-        .onChange(of: dietro) { _, d in
+        .seCambia(dietro) { _, d in
             if !d, let fondo { TendinaOvunque.fondoTestata = fondo }
         }
     }

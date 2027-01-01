@@ -765,35 +765,35 @@ struct StratoPagine: View {
             }
         }
         // MARK XVI: il palco e la tab alta sanno dov'è
-        .onChange(of: Posto(su: p.su && p.avvio == nil && !sezioneDavanti, piccola: p.piccola, tastiera: tastiera), initial: true) { diciPosto() }
+        .seCambia(Posto(su: p.su && p.avvio == nil && !sezioneDavanti, piccola: p.piccola, tastiera: tastiera), initial: true) { _, _ in diciPosto() }
         // 14.0 (36) (il signore, 10 dic: «quando apro una sezione e torno indietro la tab bassa sparisce… le tab devono sempre rimanere,
         // sono io che gestisco le tab»): con una sezione davanti la tab bassa non si chiude più da sola (sta sopra la sezione, come la 3V)
-        .onChange(of: tastiera, initial: true) { prima, si in
+        .seCambia(tastiera, initial: true) { prima, si in
             // 13.9 (23) (il signore, 08:48: «apro entrambe le tab, passo alla tastiera: quella piccola viene chiusa, voglio che rimanga
             // aperta»): la tab aperta resta aperta, grande o piccola com'era, e scivola al suo posto con la tastiera (sul fondo della
             // chat) e di nuovo al suo posto di sempre quando la tastiera si chiude
             p.tastiera = si
             if prima != si { p.cambiaTastiera() }
         }
-        .onChange(of: Set(visibili.map(\.id))) { _, ids in p.tieni(ids) }
+        .seCambia(Set(visibili.map(\.id))) { _, ids in p.tieni(ids) }
         // 14.0 (31): una sezione chiusa (anche a voce, «chiudi il meteo») o venuta davanti («apri il meteo») lascia la 3V
-        .onChange(of: Set(voci.map(\.id))) { _, ids in
+        .seCambia(Set(voci.map(\.id))) { _, ids in
             Trascina.condiviso.allinea(aperte: ids, davanti: davanti)
             MiniSezioni.condivise.tieniSolo(Set(voci.map { Regia.chiave($0.nomeVisto) }))   // 14.0 (36): via le schede delle chiuse
         }
-        .onChange(of: davanti) { _, d in Trascina.condiviso.allinea(aperte: Set(voci.map(\.id)), davanti: d) }
+        .seCambia(davanti) { _, d in Trascina.condiviso.allinea(aperte: Set(voci.map(\.id)), davanti: d) }
         // 5 dic: quello che serve alla voce (l'ordine delle carte, l'ultima davanti, aprire e chiudere)
-        .onChange(of: visibili.map(\.id), initial: true) { _, ids in
+        .seCambia(visibili.map(\.id), initial: true) { _, ids in
             p.ordine = ids
             p.indiceUltima = ids.firstIndex { $0 == ultima } ?? max(0, ids.count - 1)
         }
-        .onChange(of: ultima, initial: true) { _, u in p.indiceUltima = p.ordine.firstIndex { $0 == u } ?? max(0, p.ordine.count - 1) }
+        .seCambia(ultima, initial: true) { _, u in p.indiceUltima = p.ordine.firstIndex { $0 == u } ?? max(0, p.ordine.count - 1) }
         .onAppear {
             p.apriPagina = apri
             p.chiudiPagina = chiudi
         }
-        .onChange(of: p.su, initial: true) { _, su in if su { pronta = true } }   // 15.0 (5): costruita una volta, poi resta pronta
-        .onChange(of: pizzica) { _, si in
+        .seCambia(p.su, initial: true) { _, su in if su { pronta = true } }   // 15.0 (5): costruita una volta, poi resta pronta
+        .seCambia(pizzica) { _, si in
             ZoomTab.pizzico(si)                                           // intanto i tocchi non aprono e non chiudono pagine
             if si { if zoomPossibile { ZoomTab.tocca(true) } }
             else { pizzicoNo = false; if viva != nil { posaZoom() } }    // interrotto: resta dov'è
@@ -864,11 +864,11 @@ private struct FasciaPagine: View {
         // sotto; lo swipe verso destra lo prende la finestra (GestoFascia.pagine), solo se parte qui dentro, come il bordo di iOS
         Color.clear
             .allowsHitTesting(false)
-            .onChange(of: rett, initial: true) {
+            .seCambia(rett, initial: true) { _, _ in
                 GestoFascia.pagine.rett = rett
                 GestoFascia.pagine.installa()
             }
-            .onChange(of: totale * 10_000 + ultima, initial: true) {
+            .seCambia(totale * 10_000 + ultima, initial: true) { _, _ in
                 let (n, u) = (totale, ultima)
                 GestoFascia.pagine.apri = { Pagine.condivisa.apri(davanti: min(u, max(0, n - 1))) }
             }
@@ -993,7 +993,7 @@ private struct TabPagineVista: View {
             withAnimation(.timingCurve(0.2, 0.8, 0.2, 1, duration: 0.22)) { p.fissaOSgancia() }
         })
         .allowsHitTesting(p.avvio == nil && p.chiusura == nil)
-        .onChange(of: p.bersaglio, initial: true) { _, n in
+        .seCambia(p.bersaglio, initial: true) { _, n in
             let ora = Date()
             luceBersaglio = n == 3 ? (da: 1.6, a: 0, t0: ora, dura: 0.5)
                                    : (da: Self.luce(luceBersaglio, ora), a: n == 2 ? 1 : (n == 1 ? 0.45 : 0), t0: ora, dura: 0.18)
@@ -1005,7 +1005,7 @@ private struct TabPagineVista: View {
         .modifier(TremolioAvvio(nata: p.avvio == nil ? nil : p.nataDa, spenta: p.avvioSpegne))   // MARK XVI: all'avvio nasce e muore come gli ologrammi in alto
         .modifier(ChiusuraPagine(p: p.chiusura == nil ? 0 : 1, fuori: fuoriPagine))   // 15.0 (8): rientra dritta, intera
         .coordinateSpace(.named("tabFerma"))
-        .onChange(of: p.chiusura == nil) { _, aperta in if aperta { viaDito = 0; viaChiusa = 0 } }   // 15.0 (3): riaperta mentre andava via
+        .seCambia(p.chiusura == nil) { _, aperta in if aperta { viaDito = 0; viaChiusa = 0 } }   // 15.0 (3): riaperta mentre andava via
         .onAppear {
             ReteTab.condivisa.avvia()
             if !nascosta { withAnimation(.timingCurve(0.2, 0.8, 0.2, 1, duration: TempiTab.nascita)) { nascita = 1 } }
@@ -1013,7 +1013,7 @@ private struct TabPagineVista: View {
             // retroilluminati»): le carte arrivano accese insieme alla tab, senza tremolio
         }
         // 15.0 (5): nascosta riparte da zero (invisibile); mostrata nasce, dal suo angolo, come la prima volta
-        .onChange(of: nascosta) { _, n in
+        .seCambia(nascosta) { _, n in
             var t = Transaction()
             t.disablesAnimations = true
             withTransaction(t) {

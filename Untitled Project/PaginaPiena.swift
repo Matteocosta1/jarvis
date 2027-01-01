@@ -119,13 +119,87 @@ extension Notification.Name {
     /// Una sezione del contenitore chiede di chiudersi (userInfo «id»: UUID).
     static let jarvisChiudiSezione = Notification.Name("JarvisChiudiSezione")
 }
+// MARK: - 1 gen 2027 · un `.onChange` che non si perde
+// Il robot: con lo schermo molto occupato SwiftUI salta l'azione di un `.onChange` («tried to update multiple times per frame») e non la ripete. Una
+// sezione chiusa restava davanti, e «Chiudi» non faceva più niente (per la schermata era già chiusa); oppure le icone di JARVIS prendevano il tocco da sotto
+// una sezione aperta. `seCambia` è lo stesso `.onChange`, con una ronda: il `body` gira anche quando l'azione è saltata, e lì si vede che l'ultimo valore
+// detto non è quello di adesso. Se dopo un quarto di secondo è ancora così l'azione la fa girare lei, una volta sola, dall'ultimo valore detto a questo.
+
+/// L'ultimo valore per cui l'azione è girata, e quello di adesso.
+final class ValoreDetto<V: Equatable> {
+    private var partito = false
+    private var detto: V?
+    private var adesso: V?
+    private var azione: ((V, V) -> Void)?
+    private var ronda: Task<Void, Never>?
+    private var inPari: Bool { !partito || detto == adesso }
+
+    /// Dal `body`, a ogni ridisegno: qualche confronto, e la ronda solo se serve.
+    func visto(_ v: V, iniziale: Bool, azione: @escaping (V, V) -> Void) {
+        adesso = v
+        self.azione = azione
+        if !partito, !iniziale {                                  // come `.onChange`: il primo valore non è un cambio
+            partito = true
+            detto = v
+        }
+        guard ronda == nil, !inPari else { return }
+        ronda = Task { [weak self] in await self?.ricontrolla() }
+    }
+
+    /// L'azione, una volta per ogni valore: dall'ultimo detto a questo. `primo`: la chiamata di quando la vista compare (`initial: true`).
+    func dillo(_ v: V, primo: Bool = false, _ azione: (V, V) -> Void) {
+        let da: V = detto ?? v
+        guard primo || !partito || da != v else { return }
+        partito = true
+        detto = v
+        azione(da, v)
+    }
+
+    /// La vista è andata via: niente azioni dopo.
+    func ferma() {
+        ronda?.cancel()
+        ronda = nil
+    }
+
+    private func ricontrolla() async {
+        var prima: V?
+        while !inPari {
+            try? await Task.sleep(for: .milliseconds(120))
+            guard !Task.isCancelled else { return }
+            guard !inPari, let v = adesso else { break }
+            if let p = prima, p == v, let azione { dillo(v, azione) } else { prima = v }      // due volte uguale: l'azione è saltata
+        }
+        ronda = nil
+    }
+}
+
+private struct SeCambia<V: Equatable>: ViewModifier {
+    let valore: V
+    let iniziale: Bool
+    let azione: (V, V) -> Void
+    @State private var pari = ValoreDetto<V>()
+
+    func body(content: Content) -> some View {
+        let _ = pari.visto(valore, iniziale: iniziale, azione: azione)
+        content
+            .onChange(of: valore, initial: iniziale) { prima, adesso in pari.dillo(adesso, primo: prima == adesso, azione) }
+            .onDisappear { pari.ferma() }
+    }
+}
+extension View {
+    /// `.onChange(of:)` per lo stato che non può restare indietro: chi sta davanti, chi ha il microfono, di chi sono le dita.
+    func seCambia<V: Equatable>(_ valore: V, initial: Bool = false, _ azione: @escaping (V, V) -> Void) -> some View {
+        modifier(SeCambia(valore: valore, iniziale: initial, azione: azione))
+    }
+}
+
 /// MARK XI: una sezione con fotocamera o microfono, mandata dietro, va in pausa; tornata davanti riprende (come nel mockup).
 struct PausaDietro: ViewModifier {
     @Environment(\.sezioneDietro) private var dietro
     let ferma: () -> Void
     let riprendi: () -> Void
     func body(content: Content) -> some View {
-        content.onChange(of: dietro) { _, d in if d { ferma() } else { riprendi() } }
+        content.seCambia(dietro) { _, d in if d { ferma() } else { riprendi() } }
     }
 }
 extension View {

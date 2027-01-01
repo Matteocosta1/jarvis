@@ -157,8 +157,8 @@ struct VistaObiettivi: View {
 
     var body: some View { let _ = RegistaTocco.conta("VistaObiettivi");
         conLavori
-            .onChange(of: registro.daAprire, initial: true) { _, _ in apriDaNotifica() }
-            .onChange(of: registro.obiettivi) { _, nuovi in
+            .seCambia(registro.daAprire, initial: true) { _, _ in apriDaNotifica() }
+            .seCambia(registro.obiettivi) { _, nuovi in
                 apriDaNotifica()
                 if let id = aperto, !nuovi.contains(where: { $0.id == id }) { aperto = nil }     // eliminato da un altro dispositivo
             }
@@ -222,7 +222,7 @@ struct VistaObiettivi: View {
         }
         .onDisappear { dettatura.ferma() }
         .chiudiFoglioDietro { dettatura.ferma() }                     // 1 gen 2027: come i Messaggi
-        .onChange(of: dettatura.testo) { _, nuovo in
+        .seCambia(dettatura.testo) { _, nuovo in
             guard dettatura.attivo else { return }
             desc = (baseDettatura + " " + nuovo).trimmingCharacters(in: .whitespaces)
         }
@@ -571,9 +571,9 @@ struct PaginaObiettivo: View {
             guard !Task.isCancelled, sente else { return }
             Task { await mandaVoce() }                  // a parte: mandaVoce spegne l'ascolto, che cancellerebbe questo compito a metà
         }
-        .onChange(of: dettatura.testo) { _, nuovo in if sente { detto = nuovo } }
+        .seCambia(dettatura.testo) { _, nuovo in if sente { detto = nuovo } }
         .onAppear { registraTorna() }
-        .onChange(of: dietro) { registraTorna() }
+        .seCambia(dietro) { _, _ in registraTorna() }
         .onDisappear {
             if PaginaObiettivo.tornaDi == mio { PaginaObiettivo.torna = nil; PaginaObiettivo.tornaDi = nil }
             dettatura.ferma()

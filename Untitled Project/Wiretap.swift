@@ -621,10 +621,10 @@ struct VistaWiretap: View {
                 return nil
             }
         }
-        .onChange(of: dietro, initial: true) { _, d in w.dietro = d }
+        .seCambia(dietro, initial: true) { _, d in w.dietro = d }
         // 26 ott sera: REC nella Dynamic Island. Fuori dall'app la registrazione continua e l'isola mostra il tempo, Pausa e Stop;
         // tornando in JARVIS l'isola si spegne (qui si vede tutto)
-        .onChange(of: scena) { _, f in
+        .seCambia(scena) { _, f in
             if f == .background, w.attivo { isolaRec() } else if f == .active { IsolaJarvis.fineRec() }
         }
         .aperturaHUD("Wiretap", icona: "waveform.and.mic")

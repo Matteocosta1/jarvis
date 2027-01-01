@@ -340,7 +340,7 @@ struct StratoSezioniVista<Vista: View>: View {
         .gesture(gestoSfoglio, including: naviga.modo == .sfoglio ? .all : .subviews)
         .onAppear { preparaTrackpad(); preparaBasso(); preparaLati() }
         // 15.0 (1) · MARK XV (il signore, 11:30: sì al pezzo 1 della fluidità): ogni movimento delle pagine si misura (Fotogrammi)
-        .onChange(of: naviga.modo) { _, m in
+        .seCambia(naviga.modo) { _, m in
             let nome: String? = switch m {
             case .normale: nil
             case .tira: "tira"
@@ -370,17 +370,17 @@ struct StratoSezioniVista<Vista: View>: View {
                 }
             }
         }
-        .onChange(of: pila.davanti, initial: true) { _, d in                // PILA: l'ordine d'uso
+        .seCambia(pila.davanti, initial: true) { _, d in                // PILA: l'ordine d'uso
             guard let d else { return }
             usate.removeAll { $0 == d }
             usate.append(d)
         }
-        .onChange(of: pila.voci.map(\.id)) { _, aperte in                   // chiusa una sezione, esce anche dall'ordine d'uso
+        .seCambia(pila.voci.map(\.id)) { _, aperte in                   // chiusa una sezione, esce anche dall'ordine d'uso
             usate.removeAll { !aperte.contains($0) }
         }
-        .onChange(of: reattore, initial: true) { _, r in naviga.reattore = r }
-        .onChange(of: diametroReattore, initial: true) { _, d in naviga.diametroReattore = d }
-        .onChange(of: pila.voci.isEmpty) { _, vuota in
+        .seCambia(reattore, initial: true) { _, r in naviga.reattore = r }
+        .seCambia(diametroReattore, initial: true) { _, d in naviga.diametroReattore = d }
+        .seCambia(pila.voci.isEmpty) { _, vuota in
             basso.installa()                                              // se all'avvio la finestra non c'era ancora
             lati.installa()
             // tutte chiuse a voce («Jarvis, chiudi tutto») con le pagine olografiche aperte: si torna a JARVIS
@@ -389,7 +389,7 @@ struct StratoSezioniVista<Vista: View>: View {
                 withAnimation(.easeOut(duration: 0.3)) { naviga.modo = .normale; naviga.alzata = 0; naviga.rivela = 0; tiro.fondo = 0 }
             }
         }
-        .onChange(of: naviga.chiesta) { _, c in
+        .seCambia(naviga.chiesta) { _, c in
             guard let c else { return }
             naviga.chiesta = nil
             switch c {

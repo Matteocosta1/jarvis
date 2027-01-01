@@ -151,18 +151,18 @@ struct ContentView: View {
             .onChange(of: comandi.richiesta) { eseguiComando() }
             .fullScreenCover(item: $aiutoBea) { a in VistaAiutoBea(aiuto: a) { aiutoBea = nil } }
             .overlay { FotoDallaChat() }                          // 13.9 (22): FOTO aperto toccando una foto di Occhi in chat
-            .onChange(of: jarvis.fase) { _, nuova in if nuova == .attesa { iconaAttiva = nil } }
-            .onChange(of: schermoLibero, initial: true) { _, libero in consentiRichiamo(libero) }
-            .onChange(of: qualcosaAperto, initial: true) { _, aperto in jarvis.schermataAperta = aperto }
-            .onChange(of: sezioneAperta, initial: true) { _, r in jarvis.sezioneAperta = r }
-            .onChange(of: aiutoBea != nil, initial: true) { _, aperto in jarvis.soccorsoAperto = aperto }
+            .seCambia(jarvis.fase) { _, nuova in if nuova == .attesa { iconaAttiva = nil } }
+            .seCambia(schermoLibero, initial: true) { _, libero in consentiRichiamo(libero) }
+            .seCambia(qualcosaAperto, initial: true) { _, aperto in jarvis.schermataAperta = aperto }
+            .seCambia(sezioneAperta, initial: true) { _, r in jarvis.sezioneAperta = r }
+            .seCambia(aiutoBea != nil, initial: true) { _, aperto in jarvis.soccorsoAperto = aperto }
             // si apre una schermata da sola (pagina web, Occhi, Interprete, Allenatore, l'SOS di Bea): la tastiera si chiude
-            .onChange(of: schermataDaSola) { _, aperta in
+            .seCambia(schermataDaSola) { _, aperta in
                 if aperta && telefono { tastiera = false }
             }
             // decisione 15 (24 ott): JARVIS apre una schermata da solo (Occhi, pagina web, Interprete, l'SOS di Bea, qualsiasi foglio
             // o schermata intera): la tendina PROTOCOLLI risale da sola, anche se era solo tirata a metà
-            .onChange(of: qualcosaAperto || schermataDaSola) { _, aperta in
+            .seCambia(qualcosaAperto || schermataDaSola) { _, aperta in
                 if aperta && (tendinaAperta || tendinaTrascina != 0) { chiudiTendina() }
             }
             .task {                                               // il menu SISTEMI si prepara da solo, a avvio finito: all'apertura è già fresco
@@ -187,7 +187,7 @@ struct ContentView: View {
             }
             .overlay { if RegistaTocco.acceso { BancoCampioni() } }
             #endif
-            .onChange(of: jarvis.chiudiChiesto) { _, _ in        // «Jarvis, chiudi» / «torna»: si torna alla schermata principale
+            .seCambia(jarvis.chiudiChiesto) { _, _ in        // «Jarvis, chiudi» / «torna»: si torna alla schermata principale
                 if tendinaAperta { chiudiTendina() }               // decisione 15: «Jarvis, chiudi» manda su anche la tendina PROTOCOLLI
                 if naviga.modo == .sfoglio, pila.voceDavanti == nil { naviga.chiesta = .esci; return }   // le pagine olografiche aperte da JARVIS
                 if jarvis.documento != nil { jarvis.documento = nil; return }   // 23 dic: l'anteprima del documento sta sopra a tutto: «chiudi» chiude lei
@@ -198,14 +198,14 @@ struct ContentView: View {
     /// MARK XVI: il palco sa cosa c'è intorno (si scrive, si parla, una sezione davanti, Occhi o Cucina al lavoro).
     private var colPalco: some View {
         collegata
-            .onChange(of: tastiera, initial: true) { _, aperta in
+            .seCambia(tastiera, initial: true) { _, aperta in
                 if aperta { ruota.spegni() }                                   // MARK XI: si scrive, l'ologramma della ruota si spegne
                 palco.chat = aperta && telefono
             }
-            .onChange(of: jarvis.fase, initial: true) { _, f in palco.voce = f != .attesa }
-            .onChange(of: pilaCopre, initial: true) { _, c in palco.coperto = c }
-            .onChange(of: palcoLibero, initial: true) { _, si in palco.libera(si) }
-            .onChange(of: iconaAlLavoro, initial: true) { _, k in palco.alLavoro = k }
+            .seCambia(jarvis.fase, initial: true) { _, f in palco.voce = f != .attesa }
+            .seCambia(pilaCopre, initial: true) { _, c in palco.coperto = c }
+            .seCambia(palcoLibero, initial: true) { _, si in palco.libera(si) }
+            .seCambia(iconaAlLavoro, initial: true) { _, k in palco.alLavoro = k }
     }
     private var iconaAlLavoro: Int { jarvis.fase == .attesa ? -1 : (iconaAttiva ?? -1) }
 
@@ -218,9 +218,9 @@ struct ContentView: View {
     /// sistema, l'avvio (vedi `body`).
     private var collegata: some View {
         schermata
-            .onChange(of: mostraWiretap) { _, aperto in if !aperto { jarvis.riunioneSubito = false } }
+            .seCambia(mostraWiretap) { _, aperto in if !aperto { jarvis.riunioneSubito = false } }
             // MARK XI: lo stato di ogni sezione acceso = davanti nel contenitore; spento = dietro (se ci sta andando) o chiusa
-            .onChange(of: sezioniAccese) { prima, adesso in sincronizzaSezioni(prima: prima, adesso: adesso) }
+            .seCambia(sezioniAccese) { prima, adesso in sincronizzaSezioni(prima: prima, adesso: adesso) }
             // 14.0 (36): niente più tetto di 10 sezioni vive; se iOS chiede memoria (come fa con le app dietro nell'App Switcher)
             // si chiudono le 3 più vecchie che stanno dietro, mai quella davanti, il Wiretap o quelle nella tab alta
             .onReceive(NotificationCenter.default.publisher(for: UIApplication.didReceiveMemoryWarningNotification)) { _ in
@@ -234,21 +234,21 @@ struct ContentView: View {
             .onReceive(NotificationCenter.default.publisher(for: .jarvisComandoSezioni)) { n in
                 if let c = n.userInfo?["comando"] as? ComandoVocale { comandoSezioni(c) }
             }
-            .onChange(of: pila.davanti) { prima, d in
+            .seCambia(pila.davanti) { prima, d in
                 if let prima { ultimaDavanti = prima }                // 13.7: la tab PAGINE si apre su questa
                 davantiCambiata(d)
             }
             // 23 nov (il signore: «fai le 38 miniature dalle sezioni vere… c'è aperto Mail, lì ci va la miniatura di Mail»): la tab
             // PAGINE non fotografa più le sezioni: ogni carta ha la miniatura fissa della sua sezione (Assets «Miniatura-<nome>»)
             // comandi vocali: «attiva la Sentinella», «apri il Wiretap», «fammi un profilo», «fai un giro»
-            .onChange(of: jarvis.repartiChiesti) { _, _ in repartoChiesto() }
-            .onChange(of: mostraLidar, initial: true) { _, aperto in jarvis.lidarAperto = aperto }
+            .seCambia(jarvis.repartiChiesti) { _, _ in repartoChiesto() }
+            .seCambia(mostraLidar, initial: true) { _, aperto in jarvis.lidarAperto = aperto }
             // 4 nov: gli Occhi e l'Interprete aperti da JARVIS («cosa vedi?», «traduci in inglese») salgono nel contenitore e la
             // sezione davanti va dietro da sola; si chiude solo quello che starebbe sopra di loro (la pagina web, il menu SISTEMI…)
-            .onChange(of: jarvis.occhi != nil) { _, aperti in if aperti { liberaSopra() } }
-            .onChange(of: jarvis.interprete != nil) { _, aperto in if aperto { liberaSopra() } }
+            .seCambia(jarvis.occhi != nil) { _, aperti in if aperti { liberaSopra() } }
+            .seCambia(jarvis.interprete != nil) { _, aperto in if aperto { liberaSopra() } }
             // 9 nov: la lingua c'è (scelta nel pannello, a voce o cambiata dentro): la sezione la ricorda, la scelta è finita
-            .onChange(of: jarvis.interprete) { _, l in if let l { scegliLingua = false; pila.linguaInterprete(l) } }
+            .seCambia(jarvis.interprete) { _, l in if let l { scegliLingua = false; pila.linguaInterprete(l) } }
             .fullScreenCover(isPresented: Binding(get: { sorgenteFoto != nil }, set: { if !$0 { sorgenteFoto = nil } })) {
                 // 27 nov · FOTO INSIEME: dalla libreria il selettore di iOS con la scelta multipla (fino a 6); la fotocamera, una foto
                 Group {
@@ -404,7 +404,7 @@ struct ContentView: View {
                     // build 23: il reattore sopra la schermata, nel suo posto grande o in quello piccolo (vola dall'uno all'altro)
                     .overlayPreferenceValue(PostiReattore.self) { posti in reattoreVolante(posti) }
                     .overlayPreferenceValue(PostiTesta.self) { posti in ologrammiAvvio(posti) }   // 20 nov: avvio SINGOLO, sopra il reattore
-                    .onChange(of: tastiera) { _, aperta in
+                    .seCambia(tastiera) { _, aperta in
                         guard telefono else { return }                      // iPad: come prima, niente reattore piccolo
                         if aperta {
                             // di solito keyboardWillShow è appena arrivata (o arriva subito dopo): il volo parte con la sua durata
@@ -489,11 +489,11 @@ struct ContentView: View {
         // MARK XI (3 nov sera, «DEFINITIVA»): il bordo in basso è tutto di iOS (si esce dall'app al primo swipe); lo swipe su delle
         // sezioni parte poco sopra la barretta (GestoBassoSezioni). Con la tendina aperta o tirata, è fermo (come nel mockup).
         // debug 13.8 (8), punto 8: anche col menu SISTEMI aperto (la PILA usciva sopra il menu)
-        .onChange(of: tendinaAperta || tendinaTrascina != 0 || mostraSistemi) { _, ferma in naviga.bassoFermo = ferma }
+        .seCambia(tendinaAperta || tendinaTrascina != 0 || mostraSistemi) { _, ferma in naviga.bassoFermo = ferma }
         // 4 nov: quando cambia la sezione davanti (aperta, chiusa, mandata dietro con lo swipe) le icone del Dock tornano allineate
-        .onChange(of: pila.davanti) { if dock.x != nil { dock.lascia() } }
+        .seCambia(pila.davanti) { _, _ in if dock.x != nil { dock.lascia() } }
         // app in sottofondo a metà di una tirata: il gesto non finisce mai, la tendina non deve restare appesa
-        .onChange(of: scena) { _, fase in
+        .seCambia(scena) { _, fase in
             if fase != .active && !tendinaAperta { tendinaTrascina = 0 }
             if fase == .background { jarvis.vaInSottofondo() }      // 25 ott: niente risposte a frasi vecchie al ritorno
             if fase == .active { jarvis.tornaDavanti() }            // 11 nov (#16): il dialogo fuori dall'app finisce qui
@@ -508,7 +508,7 @@ struct ContentView: View {
             TendinaOvunque.segue = { s in tendinaSegue(s) }
             TendinaOvunque.lascia = { s, p in tendinaLasciata(s, previsto: p) }
         }
-        .onChange(of: pila.davanti != nil && tendinaLibera && aiutoBea == nil, initial: true) { _, si in TendinaOvunque.attiva = si }
+        .seCambia(pila.davanti != nil && tendinaLibera && aiutoBea == nil, initial: true) { _, si in TendinaOvunque.attiva = si }
         // «Jarvis, protocollo notte»: si chiude quello che è aperto, scende la tendina e il protocollo parte (come nel mockup)
         .onReceive(protocolli.$richiesta.dropFirst()) { _ in
             chiudiTutto()
@@ -2324,28 +2324,8 @@ struct ContentView: View {
                 try? await Task.sleep(for: .milliseconds(380))
                 richiestaSulPosto(r, guida: guida, salva: salva)
             }
-            await riallineaSezioni()
         }
     }
-
-    /// 1 gen 2027 (il robot, una volta su 34): due sezioni chieste nello stesso fotogramma (lo schermo fermo un attimo) e SwiftUI salta i cambi della seconda
-    /// («tried to update multiple times per frame»): era accesa ma non saliva, e non saliva nemmeno richiedendola. Un attimo dopo l'apertura si ricontrolla:
-    /// se per due volte quella accesa non è quella davanti, si rimettono in pari.
-    private func riallineaSezioni() async {
-        var vista: [Sezione]?
-        for _ in 0..<2 {
-            try? await Task.sleep(for: .milliseconds(120))
-            let accese: [Sezione] = sezioniAccese
-            guard accese != quellaDavanti, vista == nil || vista == accese else { return }
-            vista = accese
-        }
-        sincronizzaSezioni(prima: quellaDavanti, adesso: sezioniAccese)
-        // gli stessi cambi li hanno saltati anche questi: JARVIS credeva davanti la sezione di prima
-        jarvis.schermataAperta = qualcosaAperto
-        jarvis.sezioneAperta = sezioneAperta
-        jarvis.lidarAperto = mostraLidar
-    }
-    private var quellaDavanti: [Sezione] { pila.voceDavanti.map { [$0.sezione] } ?? [] }
 
     /// Un comando detto dentro un reparto («Jarvis, torna», «Jarvis, apri il Wiretap»).
     private func comandoDaReparto(_ c: ComandoVocale) {

@@ -2,6 +2,22 @@ import Foundation
 
 // ── le finte: fotocamera, microfono, audio e voce coi loro tempi (in millisecondi)
 enum Tempi { nonisolated(unsafe) static var camera = 60, traduzione = 60, voce = 60, parlato = 60 }
+//«VALOREDETTO»
+/// Numeri a caso sempre uguali per lo stesso seme.
+struct Caso { var seme: UInt64; mutating func fino(_ n: Int) -> Int { seme = seme &* 6_364_136_223_846_793_005 &+ 1_442_695_040_888_963_407; return Int((seme >> 33) % UInt64(n)) } }
+/// Una vista con `seCambia`: il `body` gira a ogni valore; l'azione dell'`.onChange` solo se il valore è cambiato, e a volte SwiftUI la salta.
+@MainActor final class VistaFinta {
+    let pari = ValoreDetto<Int?>(), iniziale: Bool; var detti: [(Int?, Int?)] = [], ora: Int?, primo: Int?, cambi = 0, nata = false
+    init(iniziale: Bool) { self.iniziale = iniziale }
+    func mostra(_ v: Int?, salta: Bool) {
+        let prima = ora; ora = v; let azione = { (a: Int?, b: Int?) in self.detti.append((a, b)) }
+        pari.visto(v, iniziale: iniziale, azione: azione)
+        if !nata { nata = true; primo = v; if iniziale { pari.dillo(v, primo: true, azione) }; return }
+        guard prima != v else { return }
+        cambi += 1; if !salta { pari.dillo(v, azione) }
+    }
+    func sparisce() { pari.ferma() }
+}
 @MainActor enum Diario { static var fatti: [String] = []; static func scrivi(_ s: String) { fatti.append(s) } }
 func ms(_ n: Int) async { try? await Task.sleep(nanoseconds: UInt64(n) * 1_000_000) }
 
@@ -290,6 +306,21 @@ enum CatalogoMusica { static let senzaPermesso = "permesso", nonRisponde = "no";
         } }
         do { let lasciato = Wiretap(); await lasciato.avvia() }                     // una pagina sparita senza fermarlo: non blocca gli altri
         let dopo = Wiretap(); await dopo.avvia(); dopo.ferma(); ok(!WiretapAperto.inRegistrazione && !s.accesa, "DETTA: uno sparito tiene il microfono per sempre")
+        // 8 · `seCambia`: SwiftUI salta le azioni a caso (il `body` gira lo stesso). Alla fine è detto l'ultimo valore, ogni azione riparte da dove era arrivata
+        // quella prima, nessuna due volte; niente saltato = uguale a `.onChange`; sparita la vista, più niente
+        await withTaskGroup(of: Void.self) { g in
+            for seme in 0..<400 { g.addTask { @MainActor in
+                var caso = Caso(seme: UInt64(seme) &* 7_919 &+ 3); let salti = [0, 25, 60, 100][seme % 4], v = VistaFinta(iniziale: seme % 3 == 0), via = seme % 10 == 9
+                for _ in 0..<(3 + caso.fino(9)) { v.mostra(caso.fino(4) == 0 ? nil : caso.fino(3), salta: caso.fino(100) < salti); await ms(caso.fino(5) == 0 ? 140 + caso.fino(260) : caso.fino(12)) }
+                let erano = v.detti.count; if via { v.sparisce() }
+                await ms(520); let d = v.detti, chi = "seCambia, storia \(seme) (saltate \(salti) su 100)"
+                if via { ok(d.count == erano, chi + ": dice ancora a vista sparita"); return }
+                let ultimo: Int? = d.isEmpty ? v.primo : d[d.count - 1].1
+                ok(ultimo == v.ora, chi + ": resta indietro, \(String(describing: d.last)) e adesso è \(String(describing: v.ora))")
+                ok(zip(d, d.dropFirst()).allSatisfy { $0.1 == $1.0 } && d.dropFirst(seme % 3 == 0 ? 1 : 0).allSatisfy { $0.0 != $0.1 }, chi + ": salta un passo o si ripete, \(d)")
+                if salti == 0 { ok(d.count == v.cambi + (seme % 3 == 0 ? 1 : 0), chi + ": \(d.count) azioni per \(v.cambi) cambi") }
+            } }
+        }
         let l = LettoreMusica(); await l.playPausa(); ok(l.suona, "Musica, play con la coda vuota: non riparte dai recenti"); await l.playPausa(); ok(!l.suona, "Musica, pausa: suona ancora")
         print(male == 0 ? "TUTTE VERDI \(giuste)" : "ROSSE \(male) su \(giuste + male)")
     }
