@@ -71,6 +71,12 @@ struct SwipeDiLato: UIGestureRecognizerRepresentable {
     }
 }
 
+/// Banco (solo il robot): quale dei due gesti provare. Di suo quello dell'app.
+enum ProvaGesti {
+    static var forza: Bool?
+    static var nuovi: Bool { if let f = forza { return f }; if #available(iOS 26.0, *) { return true }; return false }
+}
+
 /// Un trascinamento di lato dentro una pagina che scorre: fino a iOS 18 quello di sempre, dopo lo swipe di iOS (`SwipeDiLato`).
 struct TrascinaDiLato<Sempre: Gesture>: ViewModifier {
     let verso: CGFloat
@@ -80,7 +86,7 @@ struct TrascinaDiLato<Sempre: Gesture>: ViewModifier {
     let fine: (CGPoint?, CGPoint) -> Void
 
     func body(content: Content) -> some View {
-        if #available(iOS 26.0, *) {
+        if #available(iOS 18.0, *), ProvaGesti.nuovi {
             content.gesture(SwipeDiLato(verso: verso, rapporto: rapporto, muove: muove, fine: fine))
         } else {
             content.simultaneousGesture(diSempre)

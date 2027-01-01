@@ -126,6 +126,152 @@ extension RegistaTocco {
         }
     }
 
+    /// Gli ologrammi dentro le pagine: la pagina scorre partendo da lì (svelto e calmo), il tocco subito dopo sceglie, di lato gira e la pagina resta ferma.
+    /// `nuovi`: nil i gesti dell'app, vero quelli di iOS anche su iOS 18, falso il trascinamento di SwiftUI.
+    func provaOlo(_ nuovi: Bool?) async {
+        guard let g = ganci, let w = FasciaAlta.finestra else { return }
+        ProvaGesti.forza = nuovi
+        defer { ProvaGesti.forza = nil }
+        let come: String = nuovi == nil ? "app" : (nuovi == true ? "di iOS" : "di SwiftUI")
+        let quali: [Reparto] = [.email, .messaggi, .confidente, .meteo, .spesa, .costi, .bea, .interprete, .obiettivi, .cuore, .sonno, .vitals, .github, .supabase, .archivio, .edith, .diario, .serata,
+                                .musica, .telefono, .app]
+        for r in quali where !robotMuto {
+            ManoOlo.ultima = nil
+            await apri(r, attesa: 2)
+            await dormi(1)
+            w.rootViewController?.presentedViewController?.dismiss(animated: false)
+            await dormi(0.3)
+            let nome: String = g.pila.voceDavanti?.sezione.nome ?? "-"
+            guard let m = ManoOlo.ultima, m.quadro.height > 100 else { esito("olo", ["ok": true, "sezione": r.rawValue, "davanti": nome, "ologramma": false]); g.chiudiSezioni(); await dormi(0.7); continue }
+            let s: UIScrollView? = pagine().first
+            func cima() async { if let s { s.setContentOffset(CGPoint(x: 0, y: -s.adjustedContentInset.top), animated: false) }; await dormi(0.25) }
+            await cima()
+            let q: CGRect = m.quadro
+            var scorre: [String] = [], tocchi: [String] = [], gira: [String] = []
+            var male = 0
+            // in su dall'ologramma: la pagina segue (dove c'è abbastanza pagina); poi un tocco vale subito
+            func zona() -> ManoOlo.Zona? {
+                let largo: Double = Double(m.quadro.width), alto: Double = Double(m.quadro.height), cima: Double = Double(m.quadro.minY), mezzo: Double = largo / 2
+                var meglio: ManoOlo.Zona?
+                for z in m.zone {
+                    let dentro: Bool = z.r > 3 && z.x > 16 && z.x < largo - 16
+                    let alta: Bool = z.y > 16 && z.y < alto - 16 && cima + z.y > 130
+                    guard dentro, alta else { continue }
+                    if let q = meglio, abs(q.x - mezzo) <= abs(z.x - mezzo) { continue }
+                    meglio = z
+                }
+                return meglio
+            }
+            let ux: [CGFloat] = [0.5, 0.25, 0.75], uy: [CGFloat] = [0.55, 0.7, 0.45]
+            let corta: Bool = s.map { $0.contentSize.height < $0.bounds.height + 400 } ?? true
+            if corta, let s { s.contentInset.bottom = max(s.contentInset.bottom, 700) }
+            for (k, v) in [1900.0, 700, 2600].enumerated() {
+                let p = CGPoint(x: q.minX + q.width * ux[k], y: q.minY + q.height * uy[k])
+                if let s {
+                    await cima()
+                    let y0: CGFloat = s.contentOffset.y, g0: Double = m.giro, s0: Int? = m.scelta
+                    await dita([Self.strada(p, CGPoint(x: p.x + 2, y: p.y - 170), durata: 170 / v, fermo: (0, 0.02))])
+                    await dormi(0.35)
+                    let mossa: Int = Int(s.contentOffset.y - y0)
+                    let t0 = CACurrentMediaTime()
+                    while CACurrentMediaTime() - t0 < 1.5, s.isDecelerating || s.isDragging { s.setContentOffset(s.contentOffset, animated: false); await dormi(0.03) }
+                    let fermo: Bool = abs(m.giro - g0) < 0.02
+                    let bene: Bool = mossa > 24 && fermo && m.scelta == s0
+                    if !bene { male += 1 }
+                    scorre.append("\(Int(v)):\(mossa)\(bene ? "" : "!")\(m.dito ? " DITO" : "")")
+                }
+                await cima()
+                // le azioni vere (Spesa spunta la voce, EDITH accende) no
+                if m.suTocco == nil, let z = zona() {
+                    m.scelta = nil
+                    await tocco(CGPoint(x: Double(m.quadro.minX) + z.x, y: Double(m.quadro.minY) + z.y))
+                    await dormi(0.35)
+                    let si: Bool = m.scelta != nil
+                    if !si { male += 1 }
+                    tocchi.append("\(z.id)→\(m.scelta.map { String($0) } ?? "niente")")
+                    m.scelta = nil
+                }
+            }
+            // di lato: gira e la pagina resta ferma
+            for (dx, t) in [(90.0, 0.3), (-120, 0.12), (70, 0.9)] {
+                let p = CGPoint(x: q.midX - dx / 2, y: q.midY), g0: Double = m.dx, y0: CGFloat = s?.contentOffset.y ?? 0
+                await dita([Self.strada(p, CGPoint(x: p.x + dx, y: p.y + 3), durata: t)])
+                let d: Double = m.dx - g0
+                let y1: CGFloat = s?.contentOffset.y ?? 0
+                let segue: Bool = d * dx > 0 && abs(d) > abs(dx) * 0.6
+                let bene: Bool = segue && abs(y1 - y0) < 2
+                if !bene { male += 1 }
+                gira.append("\(Int(dx)):\(Int(d))\(bene ? "" : "!")")
+                await dormi(0.5)
+            }
+            let resta: Bool = (g.pila.voceDavanti?.sezione.nome ?? "-") == nome
+            esito("olo", ["ok": male == 0 && resta && !m.dito, "gesti": come, "sezione": r.rawValue, "davanti": nome, "resta": resta, "male": male, "scorre": scorre.joined(separator: " "),
+                          "tocchi": tocchi.joined(separator: " "), "gira": gira.joined(separator: " "), "quadro": Self.quadro(q), "pagina": s != nil])
+            if r == .cuore || r == .email { await comanda(["foto": "olo-\(nuovi == true ? "ios" : "app")-" + r.rawValue]) }
+            if corta, let s { s.contentInset.bottom = 0 }
+            g.chiudiSezioni()
+            await dormi(0.7)
+            scarica()
+        }
+    }
+
+    /// FILO: i colpi svelti verso destra (la tab va via) e verso sinistra (l'argomento si chiude), tante volte, e la lista che scorre; coi due gesti.
+    func provaFiloSvelto(_ nuovi: Bool?) async {
+        let f = Filo.condiviso
+        ProvaGesti.forza = nuovi
+        defer { ProvaGesti.forza = nil }
+        _ = f.togliTutti()
+        await dormi(1)
+        let come: String = nuovi == nil ? "app" : (nuovi == true ? "di iOS" : "di SwiftUI")
+        func metti(_ n: Int = 3) async {
+            for (k, nome) in ["Meteo", "Agenda", "Spesa", "Posta", "Musica", "Sonno"].prefix(n).enumerated() {
+                f.mostra("prova-\(k)", titolo: nome, riga: "una riga di prova\nuna seconda riga\nuna terza riga", sezione: nome, dura: 600, suono: false, resta: true)
+            }
+            await dormi(0.9)
+            if !f.aperta { _ = f.richiama(muto: true); await dormi(0.9) }
+            if !f.fuoco { f.apri(); await dormi(0.5) }
+        }
+        for (verso, dx) in [("destra", 1.0), ("sinistra", -1.0)] {
+            for (lungo, t) in [(74.0, 0.06), (60, 0.05), (96, 0.08), (110, 0.12), (74, 0.1), (140, 0.1)] {
+                var si = 0
+                let volte = 4
+                for k in 0..<volte where !robotMuto {
+                    await metti()
+                    let q = f.rettScheda, prima = f.visti.count
+                    let p = CGPoint(x: Double(q.midX) - dx * 50, y: Double(q.minY) + 62 + Double(k) * 18)
+                    await dita([Self.strada(p, CGPoint(x: Double(p.x) + dx * lungo, y: Double(p.y) + 2), durata: t)])
+                    await dormi(0.8)
+                    if dx > 0 ? !f.aperta : f.visti.count == prima - 1 { si += 1 }
+                }
+                esito("filo-svelto", ["ok": si == volte, "gesti": come, "verso": verso, "lungo": Int(lungo), "in-ms": Int(t * 1000), "giusti": si, "su": volte])
+            }
+        }
+        _ = f.togliTutti()
+        await dormi(0.6)
+        await metti(6)
+        if let w = FasciaAlta.finestra {
+            func cerca(_ v: UIView) -> UIScrollView? {
+                if let s = v as? UIScrollView, s.window != nil { let r = s.convert(s.bounds, to: nil); if r.minY > 90, r.minY < 280, r.width < 345, r.width > 120, r.height > 60 { return s } }
+                for x in v.subviews.reversed() { if let s = cerca(x) { return s } }
+                return nil
+            }
+            if let s = cerca(w) {
+                let r: CGRect = s.convert(s.bounds, to: nil), fondo: CGFloat = max(0, s.contentSize.height - s.bounds.height)
+                for v in [500.0, 1200, 1900, 2600] { for su in [true, false] {
+                    s.setContentOffset(CGPoint(x: 0, y: fondo / 2), animated: false)
+                    await dormi(0.3)
+                    let y0: CGFloat = s.contentOffset.y, p = CGPoint(x: r.midX, y: su ? r.maxY - 16 : r.minY + 20), l: Double = min(170, Double(r.height) - 40)
+                    await dita([Self.strada(p, CGPoint(x: p.x + 2, y: p.y + (su ? -l : l)), durata: l / v)])
+                    await dormi(0.5)
+                    let d: Int = Int(s.contentOffset.y - y0)
+                    esito("filo-scorre", ["ok": abs(d) > 24 && (d > 0) == su, "gesti": come, "velocità": Int(v), "su": su, "mossa": d])
+                } }
+            } else { esito("filo-scorre", ["ok": false, "perché": "la lista non c'è"]) }
+        }
+        _ = f.togliTutti()
+        await dormi(0.6)
+    }
+
     func provaFilo() async {
         let f = Filo.condiviso
         func metti() async {

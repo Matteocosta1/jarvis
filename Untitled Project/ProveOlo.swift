@@ -395,6 +395,7 @@ final class ManoOlo {
 
     /// Banco (solo il robot): la mano dell'ologramma disegnato per ultimo, per sapere dove toccare.
     static weak var ultima: ManoOlo?
+    var quadro: CGRect = .zero
     var giro = 0.0
     var vel = 0.0
     var dx = 0.0
@@ -600,7 +601,11 @@ struct DitaOlo: ViewModifier {
     let toccato: (CGPoint) -> Void
 
     func body(content: Content) -> some View {
-        if #available(iOS 26.0, *) {
+        gesti(content).onGeometryChange(for: CGRect.self) { $0.frame(in: .global) } action: { mano.quadro = $0 }      // banco
+    }
+
+    @ViewBuilder private func gesti(_ content: Content) -> some View {
+        if #available(iOS 18.0, *), ProvaGesti.nuovi {
             content.gesture(ToccaOlo(segue: { da, a in mano.muove(inizio: da, punto: a) }, perso: { mano.perde() }, alzato: { da, a, qui in
                 if mano.lascia(inizio: da, punto: a) != nil { toccato(qui) }
             }))
