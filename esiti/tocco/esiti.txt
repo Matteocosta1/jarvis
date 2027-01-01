@@ -101,3 +101,32 @@
 692.5159 E {"accese":"","attesa":1.1000000000000001,"davanti":"-","microfono":false,"modo":"chiusa","ok":true,"prova":"volo","sentinella":false,"sez":"Profiler"}
 692.6253 I volo Profiler sua 1.1: davanti Profiler
 696.7547 E {"accese":"Meteo","attesa":1.1000000000000001,"davanti":"Meteo","microfono":false,"modo":"sua","ok":true,"prova":"volo","sentinella":false,"sez":"Profiler"}
+697.3584 I volo Profiler dietro 1.6: davanti Profiler
+701.9947 E {"accese":"Meteo","attesa":1.6000000000000001,"davanti":"Meteo","microfono":false,"modo":"dietro","ok":true,"prova":"volo","sentinella":false,"sez":"Profiler"}
+702.5912 I volo Profiler chiusa 1.6: davanti Profiler
+707.2342 E {"accese":"","attesa":1.6000000000000001,"davanti":"-","microfono":false,"modo":"chiusa","ok":true,"prova":"volo","sentinella":false,"sez":"Profiler"}
+707.2999 I volo Profiler sua 1.6: davanti Profiler
+711.9159 E {"accese":"Meteo","attesa":1.6000000000000001,"davanti":"Meteo","microfono":false,"modo":"sua","ok":true,"prova":"volo","sentinella":false,"sez":"Profiler"}
+714.2669 I volo Sentinella dietro 0.1: davanti Sentinella
+717.3959 E {"accese":"Meteo","attesa":0.10000000000000001,"davanti":"Meteo","microfono":false,"modo":"dietro","ok":true,"prova":"volo","sentinella":false,"sez":"Sentinella"}
+717.9700 I volo Sentinella chiusa 0.1: davanti Sentinella
+721.1155 E {"accese":"","attesa":0.10000000000000001,"davanti":"-","microfono":false,"modo":"chiusa","ok":true,"prova":"volo","sentinella":false,"sez":"Sentinella"}
+721.1836 I volo Sentinella sua 0.1: davanti Sentinella
+724.3153 E {"accese":"Meteo","attesa":0.10000000000000001,"davanti":"Meteo","microfono":false,"modo":"sua","ok":true,"prova":"volo","sentinella":false,"sez":"Sentinella"}
+724.9002 I volo Sentinella dietro 0.5: davanti Sentinella
+728.4353 E {"accese":"Meteo","attesa":0.5,"davanti":"Meteo","microfono":false,"modo":"dietro","ok":true,"prova":"volo","sentinella":false,"sez":"Sentinella"}
+729.0519 I volo Sentinella chiusa 0.5: davanti Sentinella
+732.5979 E {"accese":"","attesa":0.5,"davanti":"-","microfono":false,"modo":"chiusa","ok":true,"prova":"volo","sentinella":false,"sez":"Sentinella"}
+732.7069 I volo Sentinella sua 0.5: davanti Sentinella
+736.2668 E {"accese":"Meteo","attesa":0.5,"davanti":"Meteo","microfono":false,"modo":"sua","ok":true,"prova":"volo","sentinella":false,"sez":"Sentinella"}
+736.9105 I volo Sentinella dietro 1.1: davanti Sentinella
+741.0447 E {"accese":"Meteo","attesa":1.1000000000000001,"davanti":"Meteo","microfono":false,"modo":"dietro","ok":true,"prova":"volo","sentinella":false,"sez":"Sentinella"}
+741.6509 I volo Sentinella chiusa 1.1: davanti Sentinella
+745.7947 E {"accese":"","attesa":1.1000000000000001,"davanti":"-","microfono":false,"modo":"chiusa","ok":true,"prova":"volo","sentinella":false,"sez":"Sentinella"}
+745.8898 I volo Sentinella sua 1.1: davanti Sentinella
+750.0423 E {"accese":"Meteo","attesa":1.1000000000000001,"davanti":"Meteo","microfono":false,"modo":"sua","ok":true,"prova":"volo","sentinella":false,"sez":"Sentinella"}
+750.6487 I volo Sentinella dietro 1.6: davanti Sentinella
+755.2759 E {"accese":"Meteo","attesa":1.6000000000000001,"davanti":"Meteo","microfono":false,"modo":"dietro","ok":true,"prova":"volo","sentinella":false,"sez":"Sentinella"}
+755.8692 I volo Sentinella chiusa 1.6: davanti Sentinella
+760.5069 E {"accese":"","attesa":1.6000000000000001,"davanti":"-","microfono":false,"modo":"chiusa","ok":true,"prova":"volo","sentinella":false,"sez":"Sentinella"}
+760.5966 I volo Sentinella sua 1.6: davanti Sentinella
