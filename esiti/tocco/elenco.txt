@@ -5,5 +5,5 @@ drwxrwxrwt  20 root    wheel     640 Jan  1 12:48 ..
 -rw-r--r--   1 runner  wheel  196440 Jan  1 12:50 foto-incrocio-aggiungi_il_burro.jpg
 -rw-r--r--   1 runner  wheel  189491 Jan  1 12:42 foto-inizio.jpg
 -rw-r--r--   1 runner  wheel      17 Jan  1 12:42 prove.txt
--rw-r--r--   1 runner  wheel    1254 Jan  1 12:51 robot.log
--rw-r--r--   1 runner  wheel  546683 Jan  1 12:51 spia.log
+-rw-r--r--   1 runner  wheel    1301 Jan  1 12:52 robot.log
+-rw-r--r--   1 runner  wheel  575602 Jan  1 12:52 spia.log

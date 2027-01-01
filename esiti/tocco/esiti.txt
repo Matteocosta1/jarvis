@@ -80,3 +80,7 @@
 1531.2855 E {"attesa":"app","attiva":true,"chi":"app","con":"profiler","davanti":"Foto","fermo":301,"frase":"apri le foto","ok":true,"prova":"incrocio","resta":"Foto","si":"","stato":""}
 1536.1381 E {"attesa":"cervello","attiva":true,"chi":"cervello","con":"meteo","davanti":"Meteo","fermo":73,"frase":"apri la playlist allenamento","ok":true,"prova":"incrocio","resta":"Meteo","si":"","stato":""}
 1540.9712 E {"attesa":"cervello","attiva":true,"chi":"cervello","con":"meteo","davanti":"Meteo","fermo":100,"frase":"guidami passo passo","ok":true,"prova":"incrocio","resta":"Meteo","si":"","stato":""}
+1543.2578 E {"attesa":"cervello","attiva":true,"chi":"cervello","con":"-","davanti":"-","fermo":134,"frase":"come vado vestito stasera","ok":true,"prova":"incrocio","resta":"-","si":"","stato":""}
+1545.5934 E {"attesa":"app","attiva":true,"chi":"app","con":"-","davanti":"Satellite","fermo":431,"frase":"come arrivo allo studio","ok":true,"prova":"incrocio","resta":"Satellite","si":"","stato":""}
+1550.5040 E {"attesa":"cervello","attiva":true,"chi":"cervello","con":"meteo","davanti":"Meteo","fermo":80,"frase":"rispondi alla mail di Marco","ok":true,"prova":"incrocio","resta":"Meteo","si":"","stato":""}
+1555.3802 E {"attesa":"cervello","attiva":true,"chi":"cervello","con":"meteo","davanti":"Meteo","fermo":87,"frase":"scrivile un messaggio d'auguri","ok":true,"prova":"incrocio","resta":"Meteo","si":"","stato":""}
