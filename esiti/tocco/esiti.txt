@@ -443,3 +443,39 @@
 1291.9545 E {"arrivato":true,"chieste":0,"davanti":"Trainer","detti":0,"dove":"333,598 38×38","fermo":19,"foglio":"","fuori":false,"nuove":0,"ok":false,"prova":"tocca","rumori":0,"sez":"allenatore","tasto":"Browser","tipo":9,"tolte":0}
 1293.3697 E {"arrivato":true,"chieste":0,"davanti":"Trainer","detti":0,"dove":"324,641 38×38","fermo":31,"foglio":"","fuori":false,"nuove":0,"ok":false,"prova":"tocca","rumori":0,"sez":"allenatore","tasto":"Serata","tipo":9,"tolte":0}
 1294.7328 E {"arrivato":true,"chieste":0,"davanti":"Trainer","detti":0,"dove":"310,681 38×38","fermo":32,"foglio":"","fuori":false,"nuove":0,"ok":false,"prova":"tocca","rumori":0,"sez":"allenatore","tasto":"Telefono","tipo":9,"tolte":0}
+1296.3698 E {"arrivato":true,"chieste":0,"davanti":"Trainer","detti":0,"dove":"290,719 38×38","fermo":98,"foglio":"","fuori":false,"nuove":12,"ok":true,"prova":"tocca","rumori":0,"sez":"allenatore","tasto":"LiDAR","tipo":9,"tolte":18}
+1303.7111 E {"arrivato":true,"chieste":0,"davanti":"Trainer","detti":0,"dove":"236,768 38×38","fermo":2789,"foglio":"","fuori":false,"nuove":1,"ok":false,"prova":"tocca","rumori":1,"sez":"allenatore","tasto":"Sentinella","tipo":9,"tolte":1}
+1305.5814 E {"arrivato":true,"chieste":0,"davanti":"Trainer","detti":0,"dove":"207,791 38×38","fermo":68,"foglio":"","fuori":false,"nuove":0,"ok":false,"prova":"tocca","rumori":0,"sez":"allenatore","tasto":"Profiler","tipo":9,"tolte":0}
+1307.0219 E {"arrivato":true,"chieste":0,"davanti":"Trainer","detti":0,"dove":"11,764 44×44","fermo":36,"foglio":"","fuori":false,"nuove":1,"ok":true,"prova":"tocca","rumori":1,"sez":"allenatore","tasto":"Fotocamera","tipo":9,"tolte":1}
+1307.1615 V iOS: le voci sono cambiate
+1308.2833 E {"arrivato":true,"chieste":0,"davanti":"Trainer","detti":0,"dove":"11,764 44×44","fermo":33,"foglio":"","fuori":false,"nuove":1,"ok":true,"prova":"tocca","rumori":1,"sez":"allenatore","tasto":"","tipo":9,"tolte":1}
+1309.5853 E {"arrivato":true,"chieste":0,"davanti":"Trainer","detti":0,"dove":"76,209 240×240","fermo":21,"foglio":"","fuori":false,"nuove":0,"ok":false,"prova":"tocca","rumori":0,"sez":"allenatore","tasto":"Parla con Jarvis","tipo":9,"tolte":0}
+1311.0834 E {"arrivato":true,"chieste":0,"davanti":"Trainer","detti":0,"dove":"334,550 44×44","fermo":32,"foglio":"","fuori":false,"nuove":0,"ok":false,"prova":"tocca","rumori":0,"sez":"allenatore","tasto":"Vista a cerchi","tipo":9,"tolte":0}
+1312.6430 E {"arrivato":true,"chieste":0,"davanti":"Trainer","detti":0,"dove":"284,59 44×44","fermo":221,"foglio":"","fuori":false,"nuove":0,"ok":true,"prova":"tocca","rumori":1,"sez":"allenatore","tasto":"Cambia fotocamera","tipo":9,"tolte":0}
+1313.9608 E {"arrivato":true,"chieste":0,"davanti":"Trainer","detti":0,"dove":"15,713 89×32","fermo":25,"foglio":"","fuori":false,"nuove":0,"ok":false,"prova":"tocca","rumori":0,"sez":"allenatore","tasto":"Busto","tipo":9,"tolte":0}
+1315.3174 E {"arrivato":true,"chieste":0,"davanti":"Trainer","detti":0,"dove":"105,713 90×32","fermo":32,"foglio":"","fuori":false,"nuove":0,"ok":false,"prova":"tocca","rumori":0,"sez":"allenatore","tasto":"Mani","tipo":9,"tolte":0}
+1316.6885 E {"arrivato":true,"chieste":0,"davanti":"Trainer","detti":0,"dove":"196,713 89×32","fermo":33,"foglio":"","fuori":false,"nuove":0,"ok":false,"prova":"tocca","rumori":0,"sez":"allenatore","tasto":"Ginocchia","tipo":9,"tolte":0}
+1318.2950 E {"arrivato":true,"chieste":0,"davanti":"Trainer","detti":0,"dove":"286,713 91×32","fermo":62,"foglio":"","fuori":false,"nuove":12,"ok":true,"prova":"tocca","rumori":0,"sez":"allenatore","tasto":"Ologramma","tipo":9,"tolte":18}
+1319.2139 V iOS: le voci sono cambiate
+1319.2140 V voci chieste
+1319.2186 V iOS: le voci sono cambiate
+1319.3646 V voci arrivate in 150 ms
+1320.8522 V iOS: le voci sono cambiate
+1321.1021 V iOS: le voci sono cambiate
+1322.9723 E {"arrivato":true,"chieste":0,"davanti":"Trainer","detti":0,"dove":"15,754 174×48","fermo":33,"foglio":"","fuori":false,"nuove":1,"ok":true,"prova":"tocca","rumori":1,"sez":"allenatore","tasto":"Azzera","tipo":9,"tolte":1}
+1324.2502 E {"arrivato":true,"chieste":0,"davanti":"Trainer","detti":0,"dove":"203,754 174×48","fermo":32,"foglio":"","fuori":false,"nuove":1,"ok":true,"prova":"tocca","rumori":1,"sez":"allenatore","tasto":"Fine serie","tipo":9,"tolte":1}
+1325.5335 E {"arrivato":true,"chieste":0,"davanti":"Trainer","detti":0,"dove":"360,119 38×104","fermo":23,"foglio":"","fuori":false,"nuove":0,"ok":false,"prova":"tocca","rumori":0,"sez":"allenatore","tasto":"FILO","tipo":9,"tolte":0}
+1325.7020 E {"ok":true,"prova":"tocca-finita","schermate":1,"sez":"allenatore","tasti":44}
+1335.6011 E {"chieste":"","davanti":"-","ok":false,"prova":"tocca-sezione","reparto":"occhi"}
+1336.8579 E {"arrivato":true,"chieste":0,"davanti":"-","detti":0,"dove":"210,83 22×34","fermo":82,"foglio":"","fuori":false,"nuove":3,"ok":true,"prova":"tocca","rumori":1,"sez":"occhi","tasto":"Workshop","tipo":9,"tolte":2}
+1338.0578 E {"arrivato":true,"chieste":0,"davanti":"-","detti":0,"dove":"232,83 22×34","fermo":33,"foglio":"","fuori":false,"nuove":2,"ok":true,"prova":"tocca","rumori":0,"sez":"occhi","tasto":"Obiettivi","tipo":9,"tolte":3}
+1339.2537 E {"arrivato":true,"chieste":0,"davanti":"-","detti":0,"dove":"254,83 21×34","fermo":33,"foglio":"","fuori":false,"nuove":3,"ok":true,"prova":"tocca","rumori":1,"sez":"occhi","tasto":"Social","tipo":9,"tolte":2}
+1340.4537 E {"arrivato":true,"chieste":0,"davanti":"-","detti":0,"dove":"275,83 22×34","fermo":48,"foglio":"","fuori":false,"nuove":2,"ok":true,"prova":"tocca","rumori":0,"sez":"occhi","tasto":"Musica","tipo":9,"tolte":3}
+1341.6527 E {"arrivato":true,"chieste":0,"davanti":"-","detti":0,"dove":"297,83 22×34","fermo":31,"foglio":"","fuori":false,"nuove":2,"ok":true,"prova":"tocca","rumori":1,"sez":"occhi","tasto":"Studio","tipo":9,"tolte":1}
+1342.8263 E {"arrivato":true,"chieste":0,"davanti":"-","detti":0,"dove":"320,85 20×29","fermo":34,"foglio":"","fuori":false,"nuove":1,"ok":true,"prova":"tocca","rumori":0,"sez":"occhi","tasto":"Sistemi","tipo":9,"tolte":2}
+1344.0235 E {"arrivato":true,"chieste":0,"davanti":"-","detti":0,"dove":"340,83 19×34","fermo":33,"foglio":"","fuori":false,"nuove":3,"ok":true,"prova":"tocca","rumori":1,"sez":"occhi","tasto":"Pulisci la conversazione","tipo":9,"tolte":2}
+1345.2432 E {"arrivato":true,"chieste":0,"davanti":"-","detti":0,"dove":"360,83 22×33","fermo":32,"foglio":"","fuori":false,"nuove":2,"ok":true,"prova":"tocca","rumori":0,"sez":"occhi","tasto":"Impostazioni","tipo":9,"tolte":3}
+1346.5526 E {"arrivato":true,"chieste":1,"davanti":"Diario","detti":0,"dove":"64,423 38×38","fermo":199,"foglio":"","fuori":false,"nuove":44,"ok":true,"prova":"tocca","rumori":2,"sez":"occhi","tasto":"Diario","tipo":9,"tolte":22}
+1351.2681 E {"arrivato":true,"chieste":0,"davanti":"Confidente","detti":0,"dove":"45,414 38×38","fermo":170,"foglio":"","fuori":false,"nuove":37,"ok":true,"prova":"tocca","rumori":2,"sez":"occhi","tasto":"Confidente","tipo":9,"tolte":22}
+1356.0062 E {"arrivato":true,"chieste":0,"davanti":"Confidente","detti":0,"dove":"30,402 38×38","fermo":128,"foglio":"","fuori":false,"nuove":37,"ok":true,"prova":"tocca","rumori":2,"sez":"occhi","tasto":"Vitals","tipo":9,"tolte":22}
+1361.2635 E {"arrivato":true,"chieste":1,"davanti":"Vitals","detti":0,"dove":"21,387 38×38","fermo":436,"foglio":"","fuori":false,"nuove":121,"ok":true,"prova":"tocca","rumori":2,"sez":"occhi","tasto":"Sonno","tipo":9,"tolte":22}

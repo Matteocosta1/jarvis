@@ -1,40 +1,40 @@
-1288.9673 F 63
-1289.0071 E {"arrivato":true,"chieste":0,"davanti":"Trainer","detti":0,"dove":"335,510 38×38","fermo":31,"foglio":"","fuori":false,"nuove":0,"ok":false,"prova":"tocca","rumori":0,"sez":"allenatore","tasto":"Ricordi","tipo":9,"tolte":0}
-1289.3172 F 76
-1289.3865 G fascia -1 riceve? accesa true spenta false rett (360.0, 119.16666666666666, 38.0, 104.93309132177578) dito (356.6666564941406, 573.3333282470703) dentro false foglio false stato 0
-1289.3866 G fascia 1 riceve? accesa false spenta false rett (0.0, 0.0, 0.0, 0.0) dito (356.6666564941406, 573.3333282470703) dentro false foglio false stato 0
-1289.3721 T giu 356.7 573.3 arrivato 1289.3873
-1289.4388 T su 356.7 573.3 arrivato 1289.4512
-1289.4514 M 0
-1290.5172 F 59
-1290.5420 E {"arrivato":true,"chieste":0,"davanti":"Trainer","detti":0,"dove":"337,554 38×38","fermo":32,"foglio":"","fuori":false,"nuove":0,"ok":false,"prova":"tocca","rumori":0,"sez":"allenatore","tasto":"Interprete","tipo":9,"tolte":0}
-1290.7839 F 67
-1290.8188 G fascia -1 riceve? accesa true spenta false rett (360.0, 119.16666666666666, 38.0, 104.93309132177578) dito (352.6666564941406, 617.3333282470703) dentro false foglio false stato 0
-1290.8189 G fascia 1 riceve? accesa false spenta false rett (0.0, 0.0, 0.0, 0.0) dito (352.6666564941406, 617.3333282470703) dentro false foglio false stato 0
-1290.8095 T giu 352.7 617.3 arrivato 1290.8194
-1290.8762 T su 352.7 617.3 arrivato 1290.8846
-1290.8846 M 0
-1291.9545 E {"arrivato":true,"chieste":0,"davanti":"Trainer","detti":0,"dove":"333,598 38×38","fermo":19,"foglio":"","fuori":false,"nuove":0,"ok":false,"prova":"tocca","rumori":0,"sez":"allenatore","tasto":"Browser","tipo":9,"tolte":0}
-1292.2176 F 75
-1292.2526 G fascia -1 riceve? accesa true spenta false rett (360.0, 119.16666666666666, 38.0, 104.93309132177578) dito (343.3333282470703, 660.0) dentro false foglio false stato 0
-1292.2529 G fascia 1 riceve? accesa false spenta false rett (0.0, 0.0, 0.0, 0.0) dito (343.3333282470703, 660.0) dentro false foglio false stato 0
-1292.2464 T giu 343.3 660.0 arrivato 1292.2535
-1292.3131 T su 343.3 660.0 arrivato 1292.3178
-1292.3178 M 0
-1293.3673 F 66
-1293.3697 E {"arrivato":true,"chieste":0,"davanti":"Trainer","detti":0,"dove":"324,641 38×38","fermo":31,"foglio":"","fuori":false,"nuove":0,"ok":false,"prova":"tocca","rumori":0,"sez":"allenatore","tasto":"Serata","tipo":9,"tolte":0}
-1293.6034 G fascia -1 riceve? accesa true spenta false rett (360.0, 119.16666666666666, 38.0, 104.93309132177578) dito (329.0, 700.6666564941406) dentro false foglio false stato 0
-1293.6034 G fascia 1 riceve? accesa false spenta false rett (0.0, 0.0, 0.0, 0.0) dito (329.0, 700.6666564941406) dentro false foglio false stato 0
-1293.5883 T giu 329.0 700.7 arrivato 1293.6041
-1293.6549 T su 329.0 700.7 arrivato 1293.6679
-1293.6680 M 0
-1294.7173 F 67
-1294.7328 E {"arrivato":true,"chieste":0,"davanti":"Trainer","detti":0,"dove":"310,681 38×38","fermo":32,"foglio":"","fuori":false,"nuove":0,"ok":false,"prova":"tocca","rumori":0,"sez":"allenatore","tasto":"Telefono","tipo":9,"tolte":0}
-1294.9839 F 67
-1295.0373 G fascia -1 riceve? accesa true spenta false rett (360.0, 119.16666666666666, 38.0, 104.93309132177578) dito (309.6666564941406, 738.0) dentro false foglio false stato 0
-1295.0375 G fascia 1 riceve? accesa false spenta false rett (0.0, 0.0, 0.0, 0.0) dito (309.6666564941406, 738.0) dentro false foglio false stato 0
-1295.0234 T giu 309.7 738.0 arrivato 1295.0384
-1295.0901 T su 309.7 738.0 arrivato 1295.1016
-1295.1017 M 0
-1295.1935 F 85
-1295.2923 F 99
+1355.1624 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezConfidente n1 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa104,0
+1355.2480 F 54
+1355.3084 F 60
+1355.4445 F 68
+1355.5508 F 83
+1355.6069 F 56
+1355.8676 F 50
+1355.9672 F 100
+1356.0062 E {"arrivato":true,"chieste":0,"davanti":"Confidente","detti":0,"dove":"30,402 38×38","fermo":128,"foglio":"","fuori":false,"nuove":37,"ok":true,"prova":"tocca","rumori":2,"sez":"occhi","tasto":"Vitals","tipo":9,"tolte":22}
+1356.2509 F 99
+1356.2509 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa104,230
+1356.7909 F 140
+1356.7909 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezOcchi n1 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa104,230
+1356.8537 F 63
+1356.9184 F 65
+1357.0838 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezOcchi n1 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa104,0
+1357.1340 F 50
+1357.4339 F 65
+1358.9347 F 51
+1358.9346 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa104,230
+1359.4338 F 47
+1359.4531 G fascia -1 riceve? accesa true spenta false rett (360.0, 119.16666666666666, 38.0, 104.93309132177578) dito (40.666656494140625, 406.3333282470703) dentro false foglio false stato 0
+1359.4532 G fascia 1 riceve? accesa true spenta false rett (0.0, 385.0, 64.0, 230.0) dito (40.666656494140625, 406.3333282470703) dentro true foglio false stato 0
+1359.4450 T giu 40.7 406.3 arrivato 1359.4538
+1359.4542 S lib1 dita1 prem2 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa104,230
+1359.5117 T su 40.7 406.3 arrivato 1359.5176
+1359.5176 M 0
+1359.5178 P tick
+1359.5184 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa104,230
+1359.7537 F 235
+1359.7537 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezVitals n1 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa104,230
+1359.8363 F 83
+1359.8635 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezVitals n1 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa104,0
+1360.3608 F 436
+1360.3609 B 302 libsystem_kernel.dylib`__psynch_rw_wrlock < libsystem_pthread.dylib`_pthread_rwlock_lock_wait < libsystem_pthread.dylib`_pthread_rwlock_lock_slow < SceneKit`C3DTransactionFlush < CoreFoundation`__CFRUNLOOP_IS_CALLING_OUT_TO_AN_OBSERVER_CALLBACK_FUNCTION__ < CoreFoundation`__CFRunLoopDoObservers < CoreFoundation`__CFRunLoopRun < CoreFoundation`CFRunLoopRunSpecific < GraphicsServices`GSEventRunModal < UIKitCore`-[UIApplication _run] < UIKitCore`UIApplicationMain < SwiftUI`$s7SwiftUI17KitRendererCommon33_ACC2C5639A7D76F611E170E831FCA491LLys5NeverOyXlXpFAESpySpys4Int8VGSgGXEfU_ < SwiftUI`$s7SwiftUI6runAppys5NeverOxAA0D0RzlF < SwiftUI`$s7SwiftUI3AppPAAE4mainyyFZ < Untitled Project.debug.dylib`$s16Untitled_Project9JarvisAppV5$mainyyFZ < Untitled Project.debug.dylib`__debug_main_executable_dylib_entry_point < 0x10428d3d4 < 0x10442eb98
+1360.4390 F 78
+1360.5424 F 59
+1360.7232 F 181
+1361.0839 F 283
+1361.2635 E {"arrivato":true,"chieste":1,"davanti":"Vitals","detti":0,"dove":"21,387 38×38","fermo":436,"foglio":"","fuori":false,"nuove":121,"ok":true,"prova":"tocca","rumori":2,"sez":"occhi","tasto":"Sonno","tipo":9,"tolte":22}
